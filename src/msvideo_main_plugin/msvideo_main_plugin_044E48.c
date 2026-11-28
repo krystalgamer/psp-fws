@@ -6931,12 +6931,8 @@ s32 func_0006ED10(struct Unk_func_0006ED10_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION == 352
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin_044E48", func_0006ED1C);
-#else
 void func_0006ED1C(s32 arg0, s32 arg1, s32 arg2) {
     func_0006ED38(arg0, arg1, arg2, 0);
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_044E48", func_0006ED38);
