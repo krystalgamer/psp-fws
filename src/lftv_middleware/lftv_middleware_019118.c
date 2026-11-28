@@ -363,14 +363,14 @@ void func_00019D38(void) {
 }
 #endif
 
-#if FW_VERSION >= 260 && FW_VERSION < 303
-INCLUDE_ASM("nonmatchings/lftv_middleware_019118", func_000352A8);
-#endif
-
-#if FW_VERSION == 250
+#if FW_VERSION < 282
 void func_000352A8(void) {
     M2C_FIELD(*D_0005BC40, M2C_UNK (**)(void **), 0xB0)(D_0005BC40);
 }
+#endif
+
+#if FW_VERSION == 282
+INCLUDE_ASM("nonmatchings/lftv_middleware_019118", func_000352A8);
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 303

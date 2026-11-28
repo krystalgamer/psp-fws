@@ -3,13 +3,13 @@
 #include "common.h"
 #include "lftv_middleware_decls.h"
 
-#if FW_VERSION >= 260
-INCLUDE_ASM("nonmatchings/lftv_middleware_039E3C", func_00039E3C);
-#else
+#if FW_VERSION < 352
 void func_00039E3C(s32 **arg0) {
     *arg0 = &D_00056628;
     _ZdlPv(arg0);
 }
+#else
+INCLUDE_ASM("nonmatchings/lftv_middleware_039E3C", func_00039E3C);
 #endif
 
 #if FW_VERSION < 303
