@@ -24,41 +24,24 @@ s32 func_00006414(SceNetDhcpCtx *dc, void *tpa) {
     ret = sceNetBpfRead(dc->arpBpf, dc->unk5F8, dc->unkBD4) > 0;
     return -ret;
 }
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 282
-s32 func_00006414(SceNetDhcpCtx *dc, void *tpa) {
-    s32 spa = 0;
-    s32 ret;
-
-    ret = func_0000487C(dc, &spa, tpa);
-    if (ret < 0) {
-        return 0;
-    }
-    ret = 0;
-    if (sceNetBpfRead(dc->arpBpf, dc->unk5F8, dc->unkBD4) > 0) {
-        ret = -1;
-    }
-    return ret;
-}
-#endif
-
-#if FW_VERSION >= 282
-s32 func_00006414(SceNetDhcpCtx *dc, void *tpa) {
-    s32 spa = 0;
-    s32 ret;
-
-    ret = func_0000487C(dc, &spa, tpa);
-    if (ret < 0) {
-        return 0;
-    }
-    ret = 0;
-    if (sceNetBpfRead(dc->arpBpf, dc->unk5F8, dc->unkBD4) > 0) {
-        ret = -1;
-    }
-    return ret;
-}
 #else
+s32 func_00006414(SceNetDhcpCtx *dc, void *tpa) {
+    s32 spa = 0;
+    s32 ret;
+
+    ret = func_0000487C(dc, &spa, tpa);
+    if (ret < 0) {
+        return 0;
+    }
+    ret = 0;
+    if (sceNetBpfRead(dc->arpBpf, dc->unk5F8, dc->unkBD4) > 0) {
+        ret = -1;
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_000045B8);
 #endif
 
@@ -415,7 +398,53 @@ s32 func_00005064(s8 *opt, SceNetDhcpLease *l) {
 #endif
 
 #if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00004AEC);
+s32 func_00004AEC(void *pkt, s32 len, SceNetDhcpLease *l) {
+    SceNetBootp *bp = pkt;
+    u32 overload;
+    s32 ret;
+
+    overload = 0;
+    sceNetMemset(l, 0, 9);
+    ret = func_00007358(bp, len, l, 0, &overload);
+    if (ret < 0) {
+        return ret;
+    }
+    sceNetMemset(l->file, 0, sizeof(l->file));
+    if (overload & 1) {
+        ret = func_00007358(bp, len, l, 1, NULL);
+        if (ret < 0) {
+            return ret;
+        }
+    } else {
+        sceNetStrncpy(l->file, bp->file, sceNetStrlen(bp->file) + 1);
+    }
+    sceNetMemset(l->sname, 0, sizeof(l->sname));
+    if (overload & 2) {
+        ret = func_00007358(bp, len, l, 2, NULL);
+        if (ret < 0) {
+            return ret;
+        }
+    } else {
+        sceNetStrncpy(l->sname, bp->sname, sceNetStrlen(bp->sname) + 1);
+    }
+    l->ciaddr.s_addr = bp->ciaddr;
+    l->yiaddr.s_addr = bp->yiaddr;
+    l->siaddr.s_addr = bp->siaddr;
+    l->giaddr.s_addr = bp->giaddr;
+    if (!(l->flags & 0x20)) {
+        l->flags |= 0x20;
+        l->unk3E0 = l->unk3DC / 2;
+    }
+    l->unk3E0 = (l->unk3E0 * 3 + 9) / 4 + (u32)sceNetRand() % (u32)((l->unk3E0 + 3) / 4);
+    if (!(l->flags & 0x10)) {
+        l->flags |= 0x10;
+        l->unk3E4 = l->unk3DC / 8 * 7;
+    }
+    if (l->unk3E0 > l->unk3E4) {
+        l->unk3E0 = l->unk3E4 * 3 / 4;
+    }
+    return 0;
+}
 
 s32 func_00006BD8(s8 tag, u8 len) {
     switch (tag) {

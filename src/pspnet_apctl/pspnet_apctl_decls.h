@@ -610,6 +610,12 @@ struct Unk_func_0000E8E8_0 {
     u32 unk10;
 };
 
+extern s32 (*D_00010A70[])(SceNetApctlCtx *ctx, s32 prev, s32 *state, s32 *event);
+
+extern s32 (*D_00010A70[])(SceNetApctlCtx *ctx, s32 prev, s32 *state, s32 *event);
+
+extern s32 (*D_00010A70[])(SceNetApctlCtx *ctx, s32 prev, s32 *state, s32 *event);
+
 /* clears the resolver configuration (inlined at every use) */
 static __inline s32 apctlResetDns(void) {
     u32 dns1[4];
@@ -733,6 +739,7 @@ s32 func_00001BB0(SceNetApctlCtx *ctx);
 s32 func_00001BC0(void);
 s32 func_00001C3C(SceNetApctlCtx *ctx, s32 prev);
 s32 func_00001C54(SceNetApctlCtx *ctx);
+s32 func_00001D64(SceNetApctlCtx *ctx, s32 prev);
 void func_00001D84(SceNetApctlCtx *ctx);
 void func_00001DB8(SceNetApctlCtx *ctx);
 void func_00001DE8(SceNetApctlCtx *ctx);
@@ -779,7 +786,7 @@ s32 func_000045B8(SceNetDhcpCtx *dc, void *addr);
 s32 func_00004704(s32 sock, SceNetInAddrPacked *dst, void *buf);
 s32 func_000047D8(SceNetDhcpCtx *dc);
 s32 func_0000487C(SceNetDhcpCtx *dc, void *spa, void *tpa);
-s32 func_00004AEC(void *bp, s32 len, SceNetDhcpLease *l);
+s32 func_00004AEC(void *pkt, s32 len, SceNetDhcpLease *l);
 s32 func_00004CDC(s8 *opt, SceNetDhcpLease *l);
 s32 func_00004DE0(s8 *opt, SceNetDhcpLease *l);
 s32 func_00004E50(s8 *opt, SceNetDhcpLease *l);
