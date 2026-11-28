@@ -390,7 +390,18 @@ void func_00001EB4(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00001ED8);
+void func_00001ED8(void *p, s32 n) {
+    u8 *d = p;
+
+    if (p == NULL)
+        return;
+    if (n > 0) {
+        do {
+            n--;
+            *d++ = 0;
+        } while (n > 0);
+    }
+}
 #endif
 
 #if FW_VERSION >= 282
