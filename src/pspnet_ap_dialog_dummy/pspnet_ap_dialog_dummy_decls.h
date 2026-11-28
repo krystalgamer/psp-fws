@@ -112,7 +112,14 @@ extern s32 D_000009B0;
 
 void func_00000228(s32 oldState, s32 newState, s32 event, s32 error);
 s32 func_00000294(struct SceNetApDialogDummyParam *param);
+s32 func_00000570(const char *a, const char *b);
+char *func_000005F0(const char *s, char c);
+char *func_00000620(const char *s, char c);
+s32 func_00000668(const char *a, const char *b, s32 n);
+char *func_00000700(char *dst, const char *src, s32 n);
+char *func_0000077C(const char *s, char c);
 u8 *func_000007AC(u8 *arg0, u8 *arg1);
+s32 func_000007E4(const char *s);
 s32 module_start(void);
 s32 module_stop(void);
 int sceNetApDialogDummyTerm(void);
@@ -121,5 +128,8 @@ s32 sceNetApctlConnect(s32 index);
 s32 sceNetApctlDelHandler(s32 id);
 M2C_UNK sceNetApctlDelInternalHandler(s32);
 s32 sceNetApctlGetState(s32 *state);
+s32 sceUtilityCreateNetParam(s32 id);
+s32 sceUtilityDeleteNetParam(s32 id);
+s32 sceUtilitySetNetParam(s32 param, void *val);
 
 #endif
