@@ -27,7 +27,9 @@ void func_00000178(s32 arg0) {
     _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_00004048);
 }
 #else
-INCLUDE_ASM("nonmatchings/game_install_plugin", func_00000178);
+void func_00000178(s32 arg0) {
+    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_0000404C);
+}
 
 INCLUDE_RODATA("nonmatchings/game_install_plugin", D_000036D8);
 
