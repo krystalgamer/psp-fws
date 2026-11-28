@@ -320,7 +320,39 @@ s32 sceNetApctlScan(void) {
     return func_00000FF8();
 }
 #else
-INCLUDE_ASM("nonmatchings/pspnet_apctl", sceNetApctlScanSSID);
+#if FW_VERSION >= 282
+s32 sceNetApctlScanSSID(const char *ssid) {
+    s32 len;
+
+    if (sceKernelCheckThreadStack() < 0x13F0) {
+        return 0x80410005;
+    }
+    if (D_00011DD0 == 0) {
+        return 0x80410A0D;
+    }
+    len = 0;
+    if (ssid != NULL) {
+        len = sceNetStrlen(ssid);
+    }
+    return func_000022B4((s32)ssid, len);
+}
+#else
+s32 sceNetApctlScanSSID(const char *ssid) {
+    s32 len;
+
+    if (sceKernelCheckThreadStack() < 0x13F0) {
+        return 0x80410005;
+    }
+    if (D_00011870 == 0) {
+        return 0x80410A0D;
+    }
+    len = 0;
+    if (ssid != NULL) {
+        len = sceNetStrlen(ssid);
+    }
+    return func_000020D8((s32)ssid, len);
+}
+#endif
 #endif
 
 #if FW_VERSION == 201 || FW_VERSION >= 282
