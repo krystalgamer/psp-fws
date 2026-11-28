@@ -127,3 +127,4 @@ func_00003CF4 = 0x000040BC; // type:func rom:0x413C
 func_00003D30 = 0x000040F8; // type:func rom:0x4178
 func_00003D3C = 0x00004104; // type:func rom:0x4184
 // shared names (tools/add_version.py) end
+g_ataDrive = 0x00004780;

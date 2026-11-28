@@ -3,7 +3,7 @@
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -Os -frename-registers -mext */
 /* cflags[100-103]: -O2 */
-/* cflags[152]: -O2 -frename-registers */
+/* cflags[152,201]: -O2 -frename-registers */
 /* cflags[151]: -O2 -frename-registers */
 /* cflags[150]: -O2 -frename-registers */
 /* cflags: -Os -frename-registers */
@@ -522,11 +522,7 @@ INCLUDE_ASM("nonmatchings/loadcore", func_00001AA0);
 INCLUDE_ASM("nonmatchings/loadcore", func_00001560);
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/loadcore", sceKernelUnLinkLibraryEntries);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 250
 s32 sceKernelUnLinkLibraryEntries(u32 arg0, u32 arg1) {
     u32 temp_s1;
     u32 var_s0;
@@ -543,6 +539,10 @@ s32 sceKernelUnLinkLibraryEntries(u32 arg0, u32 arg1) {
     }
     return 0;
 }
+#endif
+
+#if FW_VERSION >= 250 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/loadcore", sceKernelUnLinkLibraryEntries);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282

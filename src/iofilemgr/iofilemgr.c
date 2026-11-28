@@ -1055,8 +1055,24 @@ s32 sceIoChstat(const char *file, SceIoStat *stat, u32 bits) {
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
+#if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/iofilemgr", sceIoSync);
+#endif
+
+/* 2.01+: moved after sceIoChstat, checks the user pointer itself and calls the devctl body */
+#if FW_VERSION == 201
+s32 sceIoSync(const char *device, u32 unk) {
+    u32 oldK1 = shiftK1();
+    s32 ret;
+    if (k1IsUserMode() && (s32)device < 0) {
+        Kprintf(D_00004554, "sceIoSync", device);
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    ret = func_0000098C(device, 0x100, &unk, 4, NULL, 0);
+    setK1(oldK1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 150 || (FW_VERSION >= 282 && FW_VERSION < 350)
@@ -1716,7 +1732,7 @@ INCLUDE_ASM("nonmatchings/iofilemgr", do_read);
 INCLUDE_ASM("nonmatchings/iofilemgr", do_write);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 270
 SceOff do_lseek(SceUID fd, SceOff offset, s32 whence, s32 async) {
     SceIoIob *iob;
     u32 oldK1;
@@ -1730,11 +1746,11 @@ SceOff do_lseek(SceUID fd, SceOff offset, s32 whence, s32 async) {
     }
     if ((u32)whence >= 3) {
         setK1(oldK1);
-        return 0x80020324;
+        return IO_OFF_ERR(0x80020324);
     }
     if (iob->i_de->d_dp->dt_func->df_lseek == NULL) {
         setK1(oldK1);
-        return 0x80020325;
+        return IO_OFF_ERR(0x80020325);
     }
     if (!async) {
         ret = iob->i_de->d_dp->dt_func->df_lseek(iob, offset, whence);
@@ -1748,7 +1764,7 @@ SceOff do_lseek(SceUID fd, SceOff offset, s32 whence, s32 async) {
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
+#if FW_VERSION >= 270 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/iofilemgr", do_lseek);
 #endif
 

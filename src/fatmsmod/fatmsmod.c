@@ -60,24 +60,20 @@ INCLUDE_ASM("nonmatchings/fatmsmod", func_00000020_v150);
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/fatmsmod", func_00000020);
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/fatmsmod", func_000004B8);
-#endif
+/* 2.01+ delete one driver instead of two */
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 void func_000004B8(void) {
+#if FW_VERSION >= 201
+    sceIoDelDrv((const char *)D_0002BD1C);
+#else
     sceIoDelDrv((const char *)D_0001B790);
     sceIoDelDrv((const char *)D_0001B6A4);
+#endif
 }
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
-void func_000004B8(void) {
-    sceIoDelDrv((const char *)D_0002BD1C);
-}
-
 INCLUDE_RODATA("nonmatchings/fatmsmod", D_00022F3C);
 #endif
 
@@ -318,9 +314,46 @@ s32 func_00000264(void) {
     sceKernelDeleteThread(D_00019960);
     sceKernelChangeThreadPriority(0, prio);
     free_heap_all();
+#if FW_VERSION >= 201
+    func_0001BB34();
+#endif
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
+s32 func_00000264(void) {
+    s32 intr;
+    s32 prio;
+
+    intr = sceKernelCpuSuspendIntr();
+    if (D_0002B310 != 0x1001) {
+        sceKernelCpuResumeIntr(intr);
+        return 0x80020001;
+    }
+    D_0002B310 = 0x1000;
+    func_000039E8();
+    sceKernelCpuResumeIntr(intr);
+    func_000052D0();
+    func_00004544(0);
+    prio = sceKernelGetThreadCurrentPriority();
+    sceKernelChangeThreadPriority(0, 4);
+    func_0000465C();
+    sceKernelTerminateThread(D_0002BD10);
+    sceKernelDeleteThread(D_0002BD10);
+    func_0000326C();
+    sceKernelTerminateThread(D_0002BD18);
+    sceKernelDeleteThread(D_0002BD18);
+    sceKernelChangeThreadPriority(0, prio);
+    free_heap_all();
+#if FW_VERSION >= 201
+    func_0001BB34();
+#endif
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/fatmsmod", func_00000264);
 #endif
 
@@ -3783,7 +3816,17 @@ s32 func_0000AAC4(void) {
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/fatmsmod", func_0000AAC4);
+s32 func_0000AAC4(void) {
+    D_0003F728 = &D_00027934;
+    D_0004139C = D_00027934.unk58;
+    if (D_00019E0C != (s8)D_000193F8) {
+        if (func_00009FF4() == -1) {
+            D_00019E08 = D_00019E04;
+            return -1;
+        }
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -5325,7 +5368,31 @@ s32 func_0000F7D8(PfFile *fp) {
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/fatmsmod", func_0000F7D8);
+s32 func_0000F7D8(PfFile *fp) {
+    s32 err;
+
+    if (func_0000ABF8(fp) == -1) {
+        return -1;
+    }
+    func_00009DC0();
+    D_0004139C = D_00027934.unk58;
+    D_0003F728 = &D_00027934;
+    if (fp->flags & 1) {
+        func_00007814((PfDirCursor *)fp);
+    }
+    err = func_00009BF0();
+    err |= func_00009DC0();
+    fp->unk54 = 0;
+    fp->drive = 0;
+    fp->flags = 0;
+    if (err != 0) {
+        D_00019E08 = D_00019E04;
+        func_0000B5CC();
+        return -1;
+    }
+    func_0000B5CC();
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201

@@ -152,9 +152,33 @@ s32 sceGeGetReg(s32 regId) {
     setK1(oldK1);
     return val;
 }
+#elif FW_VERSION < 282
+/* 2.01+: argument check before the $k1 shift, register read with interrupts disabled */
+s32 sceGeGetReg(s32 regId) {
+    u32 oldK1;
+    s32 oldIntr;
+    s32 oldBus;
+    u32 val;
+
+    if ((u32)regId >= 32) {
+        return 0x80000102;
+    }
+    oldK1 = geShiftK1();
+    oldIntr = sceKernelCpuSuspendIntr();
+    oldBus = sceSysregAwRegABusClockEnable();
+    val = *g_pAwRegAdr[regId];
+    if (oldBus == 0) {
+        sceSysregAwRegABusClockDisable();
+    }
+    sceKernelCpuResumeIntr(oldIntr);
+    setK1(oldK1);
+    return val;
+}
 #else
 INCLUDE_ASM("nonmatchings/ge", sceGeGetReg);
+#endif
 
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/ge", sceGeSetReg);
 #endif
 
@@ -176,13 +200,44 @@ s32 sceGeGetCmd(u32 cmdOff) {
     return cmd;
 }
 #else
-INCLUDE_ASM("nonmatchings/ge", sceGeGetCmd);
+s32 sceGeGetCmd(u32 cmdOff) {
+    u32 oldK1;
+    s32 oldIntr;
+    s32 oldBus;
+    u32 cmd;
+
+    if (cmdOff >= 0x100) {
+        return 0x80000102;
+    }
+    oldK1 = geShiftK1();
+    oldIntr = sceKernelCpuSuspendIntr();
+    oldBus = sceSysregAwRegABusClockEnable();
+    cmd = HW_GE_CMD(cmdOff);
+    if (oldBus == 0) {
+        sceSysregAwRegABusClockDisable();
+    }
+    sceKernelCpuResumeIntr(oldIntr);
+    setK1(oldK1);
+    return cmd;
+}
 
 INCLUDE_ASM("nonmatchings/ge", sceGeSetCmd);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 271
 s32 sceGeGetMtx(s32 id, s32 *mtx) {
+#if FW_VERSION >= 201
+    u32 oldK1;
+    s32 oldIntr;
+    s32 oldBus;
+    s32 i;
+
+    /* 2.01+: argument check before the $k1 shift, registers read with interrupts disabled */
+    if ((u32)id >= 12) {
+        return 0x80000102;
+    }
+    oldK1 = geShiftK1();
+#else
     u32 oldK1 = geShiftK1();
     s32 oldBus;
     s32 i;
@@ -191,10 +246,14 @@ s32 sceGeGetMtx(s32 id, s32 *mtx) {
         setK1(oldK1);
         return 0x80000102;
     }
+#endif
     if (k1IsUserMode() && (s32)mtx < 0) {
         setK1(oldK1);
         return 0x80000023;
     }
+#if FW_VERSION >= 201
+    oldIntr = sceKernelCpuSuspendIntr();
+#endif
     oldBus = sceSysregAwRegABusClockEnable();
     if (id < 10) {
         volatile s32 *src = (volatile s32 *)(0xBD400C00 + id * 48);
@@ -214,12 +273,17 @@ s32 sceGeGetMtx(s32 id, s32 *mtx) {
     if (oldBus == 0) {
         sceSysregAwRegABusClockDisable();
     }
+#if FW_VERSION >= 201
+    sceKernelCpuResumeIntr(oldIntr);
+#endif
     setK1(oldK1);
     return 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/ge", sceGeGetMtx);
+#endif
 
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/ge", sceGeSetMtx);
 #endif
 
@@ -302,7 +366,7 @@ INCLUDE_RODATA("nonmatchings/ge", D_000058B8);
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/ge", D_00004CC4);
 
-INCLUDE_RODATA("nonmatchings/ge", D_00004CE4);
+INCLUDE_RODATA("nonmatchings/ge", g_pAwRegAdr);
 
 INCLUDE_RODATA("nonmatchings/ge", D_00004D64);
 

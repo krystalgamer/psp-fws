@@ -1,4 +1,4 @@
-/* cflags[201]: -O2 */
+/* cflags[201]: -Os */
 /* compiler[271]: 1.9.2 */
 /* cflags[271]: -O2 -frename-registers -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
@@ -126,7 +126,7 @@ s32 func_000000AC(s32 slot) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 250
 s32 func_000000AC(s32 slot) {
     SceMScmHC *hc;
     s32 pow;
@@ -146,8 +146,6 @@ s32 func_000000AC(s32 slot) {
 #endif
 
 #if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/mscm", func_000000AC);
-
 INCLUDE_ASM("nonmatchings/mscm", func_0000015C);
 
 INCLUDE_ASM("nonmatchings/mscm", func_000001E0);
@@ -282,7 +280,7 @@ s32 sceMScmStopModule(SceSize args, void *argp) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 250
 s32 sceMScmStopModule(SceSize args, void *argp) {
     SceMScmCLDM *p;
     SceMScmCLDM *list;
@@ -335,7 +333,7 @@ s32 sceMScmStopModule(SceSize args, void *argp) {
 }
 #endif
 
-#if FW_VERSION >= 201
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/mscm", sceMScmStopModule);
 #endif
 
@@ -390,7 +388,10 @@ void func_00000930(s32 arg0) {
 static const char cldRegisterName[] = "sceMScmRegisterCLD";
 static const char cldFile[] = "cld.c";
 static const char cldAssertFmt[] = "Assertion failed at %s:%s:%04d\n";
+#endif
 
+/* 2.01+ are built without asserts */
+#if FW_VERSION < 250
 s32 sceMScmRegisterCLD(s32 slot, SceMScmCLD *cld) {
     s32 ret;
     s32 ok;
@@ -406,6 +407,7 @@ s32 sceMScmRegisterCLD(s32 slot, SceMScmCLD *cld) {
         ret = 0x80220081;
         goto end;
     }
+#if FW_VERSION < 201
     ok = (D_00006ED8[slot].attached == 0);
     {
         const char *fn = cldRegisterName, *file = cldFile;
@@ -414,6 +416,7 @@ s32 sceMScmRegisterCLD(s32 slot, SceMScmCLD *cld) {
             sceKernelAssert(ok, 0);
         }
     }
+#endif
     len = strlen(cld->name);
     if (sceKernelTryAllocateVpl(D_00006B50, (len < 0x100) ? len + 1 : 0x100, &buf) < 0) {
         ret = 0x80220082;
@@ -433,7 +436,7 @@ end:
 INCLUDE_ASM("nonmatchings/mscm", sceMScmRegisterCLD);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 s32 sceMScmUnRegisterCLD(s32 slot, SceMScmCLD *cld) {
     SceMScmSlotCB *cb;
 
@@ -485,7 +488,7 @@ s32 sceMScmDetachCLD(s32 slot, SceMScmCLD *cld) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 250
 s32 sceMScmDetachCLD(s32 slot, SceMScmCLD *cld) {
     SceMScmSlotCB *cb;
     s32 buf[4];
@@ -511,7 +514,7 @@ s32 sceMScmDetachCLD(s32 slot, SceMScmCLD *cld) {
 }
 #endif
 
-#if FW_VERSION >= 201
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/mscm", sceMScmDetachCLD);
 #endif
 
@@ -523,9 +526,7 @@ INCLUDE_ASM("nonmatchings/mscm", sceMScmUnRegisterCLDM);
 INCLUDE_ASM("nonmatchings/mscm", func_000015C8);
 #else
 INCLUDE_ASM("nonmatchings/mscm", func_0000123C);
-#endif
 
-#if FW_VERSION < 201
 s32 sceMScmGetRegisteredCLDMCount(s32 slot) {
     s32 count;
     s32 i;
@@ -541,11 +542,11 @@ s32 sceMScmGetRegisteredCLDMCount(s32 slot) {
     sceKernelSignalSema(D_00006ECC[slot], 1);
     return count;
 }
-#else
-INCLUDE_ASM("nonmatchings/mscm", sceMScmGetRegisteredCLDMCount);
 #endif
 
 #if FW_VERSION >= 250
+INCLUDE_ASM("nonmatchings/mscm", sceMScmGetRegisteredCLDMCount);
+
 INCLUDE_ASM("nonmatchings/mscm", func_00001804);
 #endif
 
@@ -556,7 +557,9 @@ INCLUDE_RODATA("nonmatchings/mscm", D_000070F8);
 #if FW_VERSION < 201
 static const char cldmFile[] = "cldm.c";
 static const char cldmAssertFmt[] = "Assertion failed at %s:%s:%04d\n";
+#endif
 
+#if FW_VERSION < 250
 s32 _sceMScmGetCLDMHelper(s32 slot, s32 n, SceMScmCLDMInfo **out) {
     s32 ret;
     s32 sum;
@@ -595,20 +598,18 @@ s32 _sceMScmGetCLDMHelper(s32 slot, s32 n, SceMScmCLDMInfo **out) {
             goto end;
         }
     }
+#if FW_VERSION < 201
     ok = (p != NULL);
     if (!ok) {
         Kprintf(cldmAssertFmt, cldmFile, "_sceMScmGetCLDMHelper", 0x14E);
         sceKernelAssert(ok, 0);
     }
+#endif
     *out = &p->info;
 end:
     sceKernelSignalSema(D_00006ECC[slot], 1);
     return ret;
 }
-#endif
-
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/mscm", _sceMScmGetCLDMHelper);
 #endif
 
 #if FW_VERSION >= 282
@@ -700,7 +701,7 @@ INCLUDE_ASM("nonmatchings/mscm", func_00001F10);
 INCLUDE_ASM("nonmatchings/mscm", func_00002114);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 s32 func_0000179C(SceSize args, void *argp) {
     s32 index = ((SceMScmHC *)argp)->index;
     SceUID evf = D_00006F14[index].evf;
@@ -709,7 +710,11 @@ s32 func_0000179C(SceSize args, void *argp) {
 
     for (;;) {
         bits = 0;
+#if FW_VERSION >= 201
+        sceKernelWaitEventFlag(g_mainEvf[index], 0xC0107FF1, 0x21, &bits, NULL);
+#else
         sceKernelWaitEventFlag(g_mainEvf[index], 0xC0007FF1, 0x21, &bits, NULL);
+#endif
         if (bits & 1) {
             func_00005C8C(index, &st);
             if (st != 0) {
@@ -719,6 +724,11 @@ s32 func_0000179C(SceSize args, void *argp) {
         if (bits & 0x7FF0) {
             sceKernelSetEventFlag(evf, bits & 0x7FF0);
         }
+#if FW_VERSION >= 201
+        if (bits & 0x100000) {
+            sceKernelSetEventFlag(g_mediaEvf[index], 0x100000);
+        }
+#endif
         if ((s32)bits < 0) {
             sceKernelSetEventFlag(g_mediaEvf[index], 0x80000000);
         }
@@ -733,8 +743,6 @@ s32 func_0000179C(SceSize args, void *argp) {
 #endif
 
 #if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/mscm", func_0000179C);
-
 INCLUDE_ASM("nonmatchings/mscm", func_00001B88);
 #endif
 
@@ -927,7 +935,7 @@ INCLUDE_ASM("nonmatchings/mscm", func_000028E0);
 INCLUDE_ASM("nonmatchings/mscm", func_000025F0);
 #endif
 
-#if FW_VERSION < 201 || (FW_VERSION >= 250 && FW_VERSION < 282)
+#if FW_VERSION < 282
 s32 sceMScmReadMSReg(SceMScmHC *hc, s32 addr, s32 size, u8 *buf, s32 force, s32 timeout) {
     SceMScmHC *h;
     u8 adr[4];
@@ -949,9 +957,7 @@ s32 sceMScmReadMSReg(SceMScmHC *hc, s32 addr, s32 size, u8 *buf, s32 force, s32 
     }
     return sceMScmReadMSRegHelper(hc, buf, size, timeout);
 }
-#endif
-
-#if FW_VERSION >= 282
+#else
 s32 sceMScmReadMSReg(SceMScmHC *hc, s32 addr, s32 size, u8 *buf, s32 force, s32 timeout) {
     SceMScmHC *h;
     u8 adr[4];
@@ -973,15 +979,11 @@ s32 sceMScmReadMSReg(SceMScmHC *hc, s32 addr, s32 size, u8 *buf, s32 force, s32 
     }
     return sceMScmReadMSRegHelper(hc, buf, size, timeout);
 }
-#endif
-
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/mscm", sceMScmReadMSReg);
 #endif
 
 INCLUDE_ASM("nonmatchings/mscm", sceMScmReadMSRegHelper);
 
-#if FW_VERSION < 201 || (FW_VERSION >= 250 && FW_VERSION < 282)
+#if FW_VERSION < 282
 s32 sceMScmWriteMSReg(SceMScmHC *hc, s32 addr, s32 size, u8 *buf, s32 force, s32 timeout) {
     SceMScmHC *h;
     u8 adr[4];
@@ -1023,9 +1025,7 @@ s32 sceMScmWriteMSReg(SceMScmHC *hc, s32 addr, s32 size, u8 *buf, s32 force, s32
     }
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 282
+#else
 s32 sceMScmWriteMSReg(SceMScmHC *hc, s32 addr, s32 size, u8 *buf, s32 force, s32 timeout) {
     SceMScmHC *h;
     u8 adr[4];
@@ -1069,11 +1069,7 @@ s32 sceMScmWriteMSReg(SceMScmHC *hc, s32 addr, s32 size, u8 *buf, s32 force, s32
 }
 #endif
 
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/mscm", sceMScmWriteMSReg);
-#endif
-
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 s32 sceMScmWriteMSRegHelper(SceMScmHC *hc, u8 *buf, s32 size, s32 timeout) {
     s32 retry;
     s32 ret;
@@ -1118,7 +1114,7 @@ s32 sceMScmSendTPCDMA(SceMScmHC *hc, u8 dmaCh, s32 a2, s32 a3) {
 }
 #endif
 
-#if FW_VERSION < 201 || (FW_VERSION >= 250 && FW_VERSION < 282)
+#if FW_VERSION < 282
 s32 sceMScmSendTPC(SceMScmHC *hc, u8 tpc, s32 size, s32 timeout) {
     u32 start;
 
@@ -1192,7 +1188,7 @@ s32 sceMScmWaitHCIntr(SceMScmHC *hc, u32 *pattern, s32 timeout) {
 }
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION >= 152 && FW_VERSION < 250
 s32 sceMScmWaitHCIntr(SceMScmHC *hc, u32 *pattern, s32 timeout) {
     s32 index = hc->index;
     u32 outBits;
@@ -1230,7 +1226,7 @@ s32 sceMScmWaitHCIntr(SceMScmHC *hc, u32 *pattern, s32 timeout) {
 }
 #endif
 
-#if FW_VERSION >= 201
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/mscm", sceMScmWaitHCIntr);
 #endif
 
@@ -1245,7 +1241,7 @@ s32 func_000029F8(SceMScmHC *hc, s32 timeout) {
 INCLUDE_ASM("nonmatchings/mscm", func_00002FE0);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 s32 sceMScmTPCSetRWRegAdrs(SceMScmHC *hc, u8 *adr, s32 timeout) {
     SceMScmHC *h;
     s32 retry;
@@ -1288,7 +1284,7 @@ s32 sceMScmTPCSetRWRegAdrs(SceMScmHC *hc, u8 *adr, s32 timeout) {
 INCLUDE_ASM("nonmatchings/mscm", sceMScmTPCSetRWRegAdrs);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 s32 sceMScmTPCReadShortData(SceMScmHC *hc, u8 *buf, s32 size, s32 timeout) {
     s32 retry;
     s32 ret;
@@ -1324,7 +1320,7 @@ s32 sceMScmTPCReadShortData(SceMScmHC *hc, u8 *buf, s32 size, s32 timeout) {
 INCLUDE_ASM("nonmatchings/mscm", sceMScmTPCReadShortData);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 s32 sceMScmTPCWriteShortData(SceMScmHC *hc, u8 *buf, s32 size, s32 timeout) {
     s32 retry;
     s32 ret;
@@ -1369,7 +1365,7 @@ INCLUDE_ASM("nonmatchings/mscm", sceMScmTPCWriteShortData);
 
 INCLUDE_ASM("nonmatchings/mscm", sceMScmReadDataPIO);
 
-#if FW_VERSION < 201 || (FW_VERSION >= 250 && FW_VERSION < 282)
+#if FW_VERSION < 282
 s32 sceMScmWriteDataPIO(SceMScmHC *hc, u8 *buf, s32 size, s32 timeout) {
     u32 w[2];
     u32 start;
@@ -1423,7 +1419,7 @@ INCLUDE_ASM("nonmatchings/mscm", func_00003624);
 
 INCLUDE_ASM("nonmatchings/mscm", sceMScmStartReadDataDMA);
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 s32 sceMScmWaitAndEndDMA(SceMScmHC *hc, u32 mode, s32 nowait) {
     SceMScmHC *h;
     s32 ret;
@@ -1478,7 +1474,7 @@ INCLUDE_ASM("nonmatchings/mscm", sceMScmWaitAndEndDMA);
 
 INCLUDE_ASM("nonmatchings/mscm", sceMScmStartWriteDataDMA);
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 s32 sceMScmSetHCTransferMode(SceMScmHC *hc, s32 a, s32 b, s32 c) {
     s32 ret;
 
@@ -1524,7 +1520,6 @@ s32 sceMScm_driver_D6DB3199(SceMScmHC *hc, s32 *arg1, s32 *arg2, s32 *arg3) {
 }
 #endif
 
-#if FW_VERSION != 201
 s32 func_00004430(SceMScmHC *hc, s32 mode) {
     s32 intr;
     s32 ret;
@@ -1548,15 +1543,12 @@ s32 func_00004430(SceMScmHC *hc, s32 mode) {
     sceKernelCpuResumeIntr(intr);
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/mscm", func_00004430);
-#endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/mscm", func_000044E8);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 s32 func_00003E58(SceMScmHC *hc, s32 *out) {
     s32 intr;
 
@@ -1569,13 +1561,7 @@ s32 func_00003E58(SceMScmHC *hc, s32 *out) {
     sceKernelCpuResumeIntr(intr);
     return 0;
 }
-#endif
 
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/mscm", func_00003E58);
-#endif
-
-#if FW_VERSION < 201
 s32 func_00003EB0(SceMScmHC *hc, s32 mode) {
     s32 intr;
     s32 ret;
@@ -1597,13 +1583,7 @@ s32 func_00003EB0(SceMScmHC *hc, s32 mode) {
     sceKernelCpuResumeIntr(intr);
     return ret;
 }
-#endif
 
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/mscm", func_00003EB0);
-#endif
-
-#if FW_VERSION < 201
 s32 func_00003F48(SceMScmHC *hc, s32 *out) {
     s32 intr;
 
@@ -1618,15 +1598,9 @@ s32 func_00003F48(SceMScmHC *hc, s32 *out) {
 }
 #endif
 
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/mscm", func_00003F48);
-#endif
-
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/mscm", func_000044D8);
-#endif
-
-#if FW_VERSION < 201 || (FW_VERSION >= 250 && FW_VERSION < 282)
+#else
 s32 sceMScmResetHC(SceMScmHC *hc, u32 mode) {
     s32 ret;
     u32 start;
@@ -1671,13 +1645,15 @@ s32 sceMScmResetHC(SceMScmHC *hc, u32 mode) {
     }
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/mscm", sceMScmResetHC);
 #endif
 
 INCLUDE_ASM("nonmatchings/mscm", sceMScmTPCSetCmd);
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 s32 sceMScmTPCSetCmdHelper(SceMScmHC *hc, u8 cmd, s32 timeout) {
     u8 buf[4];
     s32 retry;
@@ -1739,7 +1715,7 @@ s32 sceMScmTPCExSetCmd(SceMScmHC *hc, u8 cmd, s8 *arg, u8 *intr, s32 timeout) {
     return sceMScmTPCGetInt(hc, intr, 0, timeout);
 }
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 s32 sceMScmTPCExSetCmdHelper(SceMScmHC *hc, u8 cmd, s8 *arg, s32 timeout) {
     s8 buf[8];
     s32 retry;
@@ -1781,7 +1757,7 @@ INCLUDE_ASM("nonmatchings/mscm", sceMScmTPCExSetCmdHelper);
 
 INCLUDE_ASM("nonmatchings/mscm", sceMScmTPCGetInt);
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 s32 sceMScmTPCGetIntHelper(SceMScmHC *hc, u8 *intr, s32 timeout) {
     s32 retry;
     s32 ret;
@@ -1822,7 +1798,7 @@ INCLUDE_ASM("nonmatchings/mscm", sceMScmTPCGetIntHelper);
 INCLUDE_ASM("nonmatchings/mscm", func_00004DAC);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 s32 func_000047C0(SceMScmHC *hc, s32 timeout) {
     s32 ret;
     u32 start;
@@ -1842,25 +1818,17 @@ s32 func_000047C0(SceMScmHC *hc, s32 timeout) {
 }
 #endif
 
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/mscm", func_000047C0);
-
-INCLUDE_ASM("nonmatchings/mscm", sceMScmHCLastStatus);
-#endif
-
-#if FW_VERSION < 201 || (FW_VERSION >= 250 && FW_VERSION < 282)
+#if FW_VERSION < 282
 s32 sceMScmHCLastStatus(SceMScmHC *hc) {
     return hc->hc->lastStatus;
 }
-#endif
 
-#if FW_VERSION < 282
 s32 func_00004870(void) {
     return sceKernelGetSystemTimeLow();
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 s32 func_0000488C(u32 start, s32 timeout) {
     u32 limit;
 
@@ -1869,7 +1837,7 @@ s32 func_0000488C(u32 start, s32 timeout) {
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
+#if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/mscm", func_0000488C);
 #endif
 
@@ -1927,7 +1895,6 @@ INCLUDE_ASM("nonmatchings/mscm", func_00005030);
 INCLUDE_ASM("nonmatchings/mscm", func_00005088);
 #endif
 
-#if FW_VERSION != 201
 s32 sceMScmIconLoadUcode(SceMScmHC *hc, u32 addr, u16 *code, s32 count) {
     s32 i;
 
@@ -1950,11 +1917,7 @@ s32 sceMScmIconLoadUcode(SceMScmHC *hc, u32 addr, u16 *code, s32 count) {
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/mscm", sceMScmIconLoadUcode);
-#endif
 
-#if FW_VERSION != 201
 s32 sceMScmIconStartUcode(SceMScmHC *hc, u32 addr) {
     if (hcRead16(&hc->reg->unk4) & 1) {
         return 0x80220086;
@@ -1966,11 +1929,7 @@ s32 sceMScmIconStartUcode(SceMScmHC *hc, u32 addr) {
     hcOr16(&hc->reg->unk0, 1);
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/mscm", sceMScmIconStartUcode);
-#endif
 
-#if FW_VERSION != 201
 s32 sceMScmIconStopUcode(SceMScmHC *hc) {
     if (!(hcRead16(&hc->reg->unk4) & 1)) {
         return 0x80220081;
@@ -1978,9 +1937,6 @@ s32 sceMScmIconStopUcode(SceMScmHC *hc) {
     hcAnd16(&hc->reg->unk4, 0xFFFE);
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/mscm", sceMScmIconStopUcode);
-#endif
 
 void sceMScmIconResetIcon(SceMScmHC *hc) {
     sceMScmResetHC(hc, 4);
@@ -2060,7 +2016,10 @@ s32 sceMScmHCIrqPrimaryHandler(s32 intno, SceMScmHC *hc) {
 #if FW_VERSION == 152
 /* intr.c is its own object: its assert format is not merged with init.c's */
 static const char intrAssertFmt[] = "Assertion failed at %s:%s:%04d\n";
+#endif
 
+/* 2.01+ are built without asserts */
+#if FW_VERSION >= 152 && FW_VERSION < 250
 s32 sceMScmHCIrqPrimaryHandler(s32 intno, SceMScmHC *hc) {
     s32 index = hc->index;
     s32 slot;
@@ -2076,8 +2035,10 @@ s32 sceMScmHCIrqPrimaryHandler(s32 intno, SceMScmHC *hc) {
         slot = 1;
         break;
     default:
+#if FW_VERSION < 201
         Kprintf(intrAssertFmt, "intr.c", "sceMScmHCIrqPrimaryHandler", 0x39);
         sceKernelAssert(0, 0);
+#endif
         return -2;
     }
     if (index != slot) {
@@ -2103,10 +2064,6 @@ s32 sceMScmHCIrqPrimaryHandler(s32 intno, SceMScmHC *hc) {
     }
     return -1;
 }
-#endif
-
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/mscm", sceMScmHCIrqPrimaryHandler);
 #endif
 
 #if FW_VERSION < 150
@@ -2144,7 +2101,7 @@ s32 func_00004D30(s32 intno, SceMScmHC *hc) {
 INCLUDE_ASM("nonmatchings/mscm", func_00004D30);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 u32 func_00004E50(u32 bits) {
     u32 ret = 0;
     s32 i;
@@ -2158,11 +2115,7 @@ u32 func_00004E50(u32 bits) {
 }
 #endif
 
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/mscm", func_00004E50);
-#endif
-
-#if FW_VERSION == 152
+#if FW_VERSION >= 152 && FW_VERSION < 250
 u32 func_0000514C(s32 index) {
     SceMScmHCReg *reg = D_00006F14[index].reg;
     u32 ret;
@@ -2202,10 +2155,6 @@ u32 func_0000514C(s32 index) {
     }
     return ret;
 }
-#endif
-
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/mscm", func_0000514C);
 #endif
 
 #if FW_VERSION < 152
@@ -2266,9 +2215,7 @@ INCLUDE_ASM("nonmatchings/mscm", func_00005658);
 INCLUDE_ASM("nonmatchings/mscm", func_00005718);
 #endif
 
-#if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/mscm", func_00005804);
-#else
+#if FW_VERSION < 250
 s32 func_00005804(s32 arg0) {
     s32 var_v1;
 
@@ -2281,6 +2228,8 @@ s32 func_00005804(s32 arg0) {
     }
     return var_v1;
 }
+#else
+INCLUDE_ASM("nonmatchings/mscm", func_00005804);
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -2291,7 +2240,7 @@ INCLUDE_ASM("nonmatchings/mscm", func_00005938);
 INCLUDE_ASM("nonmatchings/mscm", func_000059F8);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 s32 func_00005094(s32 slot, u32 mask, s32 enable) {
     s32 no;
     s32 gpio[2];
@@ -2328,13 +2277,7 @@ s32 func_00005094(s32 slot, u32 mask, s32 enable) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/mscm", func_00005094);
-#endif
-
-#if FW_VERSION < 201
 s32 func_00005174(SceMScmHC *hc, u32 flags, s32 on) {
     s32 intr;
 
@@ -2359,10 +2302,6 @@ s32 func_00005174(SceMScmHC *hc, u32 flags, s32 on) {
 }
 #endif
 
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/mscm", func_00005174);
-#endif
-
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/mscm", func_0000584C);
 
@@ -2371,9 +2310,7 @@ INCLUDE_ASM("nonmatchings/mscm", func_0000591C);
 INCLUDE_ASM("nonmatchings/mscm", func_000059C0);
 #endif
 
-#if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/mscm", func_00005A44);
-#else
+#if FW_VERSION < 250
 s32 func_00005A44(s32 arg0, s32 arg1, s32 arg2) {
     s32 var_v1;
 
@@ -2386,6 +2323,8 @@ s32 func_00005A44(s32 arg0, s32 arg1, s32 arg2) {
     }
     return var_v1;
 }
+#else
+INCLUDE_ASM("nonmatchings/mscm", func_00005A44);
 #endif
 
 #if FW_VERSION >= 282
@@ -2663,9 +2602,7 @@ s32 func_000059CC(void) {
 s32 func_000059D8(void) {
     return 0;
 }
-#endif
 
-#if FW_VERSION < 201
 s32 func_000059E0(s32 n) {
     if (n >= 2) {
         return 0x80220081;
@@ -2679,10 +2616,6 @@ s32 func_000059E0(s32 n) {
     }
     return sceIoAddDrv(&D_00006B24);
 }
-#endif
-
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/mscm", func_000059E0);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
@@ -2717,7 +2650,7 @@ s32 func_00005AA8(SceMScmHC *hc, s32 mode) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 s32 func_00005AD0(s32 slot, u32 mode) {
     s32 ret;
     s32 clk;
@@ -2744,13 +2677,7 @@ s32 func_00005AD0(s32 slot, u32 mode) {
     }
     return ret;
 }
-#endif
 
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/mscm", func_00005AD0);
-#endif
-
-#if FW_VERSION < 250
 s32 func_00005B3C(SceMScmHC *hc, s32 *out) {
     s32 var_v0;
 
@@ -2792,7 +2719,7 @@ s32 sceMScmSetPullDownRegByDesc(SceMScmHC *hc, s32 on) {
 INCLUDE_ASM("nonmatchings/mscm", sceMScmSetPullDownRegByDesc);
 #endif
 
-#if FW_VERSION < 201 || (FW_VERSION >= 250 && FW_VERSION < 282)
+#if FW_VERSION < 282
 s32 sceMScmSetPullDownReg(s32 slot, s32 on) {
     s32 ret;
 
@@ -2807,13 +2734,7 @@ s32 sceMScmSetPullDownReg(s32 slot, s32 on) {
     }
     return ret;
 }
-#endif
 
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/mscm", sceMScmSetPullDownReg);
-#endif
-
-#if FW_VERSION < 282
 s32 func_00005C58(s32 slot) {
     if (slot != 0) {
         return 0x80220081;
@@ -2823,13 +2744,17 @@ s32 func_00005C58(s32 slot) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 s32 func_00005C8C(s32 slot, s32 *out) {
     s32 ret;
 
     ret = 0x80220081;
     if (slot == 0) {
+#if FW_VERSION >= 201
+        if (D_00006F0C == 1) {
+#else
         if (D_00006F0C != 0) {
+#endif
             *out = 0;
         } else {
             *out = sceSysregMsifGetConnectStatus(slot);
@@ -2840,11 +2765,11 @@ s32 func_00005C8C(s32 slot, s32 *out) {
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
+#if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/mscm", func_00005C8C);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 s32 func_00005CE4(s32 slot, s32 *a, s32 *b) {
     s32 ret;
     u32 v;
@@ -2860,11 +2785,11 @@ s32 func_00005CE4(s32 slot, s32 *a, s32 *b) {
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
+#if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/mscm", func_00005CE4);
 #endif
 
-#if FW_VERSION < 201 || (FW_VERSION >= 250 && FW_VERSION < 282)
+#if FW_VERSION < 282
 s32 sceMScmSetSlotPower(SceMScmHC *hc, s32 on) {
     switch (hc->index) {
     case 0:
@@ -2878,11 +2803,7 @@ s32 sceMScmSetSlotPower(SceMScmHC *hc, s32 on) {
 }
 #endif
 
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/mscm", sceMScmSetSlotPower);
-#endif
-
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 s32 sceMScmGetSlotPower(SceMScmHC *hc, s32 *out) {
     s32 v;
 
@@ -2904,13 +2825,7 @@ s32 sceMScmGetSlotPower(SceMScmHC *hc, s32 *out) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/mscm", sceMScmGetSlotPower);
-#endif
-
-#if FW_VERSION < 201
 s32 sceMScmGetSlotState(SceMScmHC *hc, s32 *out) {
     s32 st;
     s32 ret;
@@ -2926,13 +2841,7 @@ s32 sceMScmGetSlotState(SceMScmHC *hc, s32 *out) {
     }
     return ret;
 }
-#endif
 
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/mscm", sceMScmGetSlotState);
-#endif
-
-#if FW_VERSION < 201
 s32 func_00005E58(s32 slot, s32 on) {
     s32 ret;
 
@@ -2949,10 +2858,6 @@ s32 func_00005E58(s32 slot, s32 on) {
     }
     return ret;
 }
-#endif
-
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/mscm", func_00005E58);
 #endif
 
 #if FW_VERSION < 282

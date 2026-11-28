@@ -49,3 +49,4 @@ sceKernelGetThreadmanIdType = 0x00000CC4; // type:func
 // shared names (tools/add_version.py) begin
 func_000019AC = 0x00000438; // type:func rom:0x4B8
 // shared names (tools/add_version.py) end
+g_mediaMan = 0x00000FA0;

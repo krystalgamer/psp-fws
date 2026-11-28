@@ -94,3 +94,4 @@ sceUmdManGetInquiry = 0x0000569C; // type:func
 sceUmdManIsUmdDrive = 0x000056A4; // type:func
 sceUmdMan_driver_F4AFF62D = 0x000056AC; // type:func
 sceUmdManValidateUMD = 0x000056B4; // type:func
+g_umd9660Drives = 0x00007108;

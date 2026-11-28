@@ -197,3 +197,5 @@ func_00005CE4 = 0x000063D0; // type:func rom:0x6450
 func_00005E58 = 0x00006544; // type:func rom:0x65C4
 func_00005EB0 = 0x0000659C; // type:func rom:0x661C
 // shared names (tools/add_version.py) end
+D_00006F0C = 0x000073EC;
+g_irqMissCount = 0x00006EA4; // rom:0x6F24
