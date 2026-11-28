@@ -309,8 +309,42 @@ INCLUDE_RODATA("nonmatchings/threadman", D_00014928);
 INCLUDE_RODATA("nonmatchings/threadman", D_00014948);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/threadman", func_00000614);
+#if FW_VERSION == 150
+extern char D_0001524C[];
+extern SceSysmemUidLookupFunc D_00015C80[];
+const char D_0001528C[] = "WaitQ";
+
+s32 func_00000614(void) {
+    s32 ok = sceKernelCreateUIDtype(D_0001528C, 0x14, D_00015C80, NULL, &g_threadmanInfo.uidWaitQType) == 0;
+
+    THREADMAN_ASSERT(ok, D_00014928, D_0001524C, "initWaitQ", 0x120);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 151
+extern char D_0001524C[];
+const char D_000151FC[] = "WaitQ";
+
+s32 func_00000614(void) {
+    s32 ok = sceKernelCreateUIDtype(D_000151FC, 0x14, (SceSysmemUidLookupFunc *)&D_00015BF0, NULL, &g_threadmanInfo.uidWaitQType) == 0;
+
+    THREADMAN_ASSERT(ok, D_00014928, D_0001524C, "initWaitQ", 0x120);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 152
+extern char D_0001524C[];
+extern SceSysmemUidLookupFunc D_00015D80[];
+const char D_0001538C[] = "WaitQ";
+
+s32 func_00000614(void) {
+    s32 ok = sceKernelCreateUIDtype(D_0001538C, 0x14, D_00015D80, NULL, &g_threadmanInfo.uidWaitQType) == 0;
+
+    THREADMAN_ASSERT(ok, D_00014928, D_0001524C, "initWaitQ", 0x120);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -2483,8 +2517,40 @@ INCLUDE_RODATA("nonmatchings/threadman", D_00015470);
 INCLUDE_ASM("nonmatchings/threadman", func_00004894);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/threadman", func_00004A80);
+#if FW_VERSION == 150
+extern SceSysmemUidLookupFunc D_00015CE0[];
+const char D_00015614[] = "WaitQ";
+
+s32 func_00004A80(void) {
+    s32 ok = sceKernelCreateUIDtypeInherit(D_00015614, "Semaphore", 0x30, D_00015CE0, NULL, &g_threadmanInfo.uidSemaType) == 0;
+
+    THREADMAN_ASSERT(ok, D_00014CBC, D_00014CB0, "initSema", 0x23F);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 151
+extern SceSysmemUidLookupFunc D_00015C50[];
+const char D_00015584[] = "WaitQ";
+
+s32 func_00004A80(void) {
+    s32 ok = sceKernelCreateUIDtypeInherit(D_00015584, "Semaphore", 0x30, D_00015C50, NULL, &g_threadmanInfo.uidSemaType) == 0;
+
+    THREADMAN_ASSERT(ok, D_00014CBC, D_00014CB0, "initSema", 0x23F);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 152
+extern SceSysmemUidLookupFunc D_00015DE0[];
+const char D_00015714[] = "WaitQ";
+
+s32 func_00004A80(void) {
+    s32 ok = sceKernelCreateUIDtypeInherit(D_00015714, "Semaphore", 0x30, D_00015DE0, NULL, &g_threadmanInfo.uidSemaType) == 0;
+
+    THREADMAN_ASSERT(ok, D_00014CBC, D_00014CB0, "initSema", 0x23F);
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 282
@@ -2546,7 +2612,14 @@ const char D_00014CF0[] = "WaitQ";
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/threadman", func_000048B0);
+const char D_00014D80[] = "WaitQ";
+
+s32 func_000048B0(void) {
+    s32 ok = sceKernelCreateUIDtypeInherit(D_00014D80, "Semaphore", 0x30, D_00015440, NULL, &g_threadmanInfo.uidSemaType) == 0;
+
+    THREADMAN_ASSERT(ok, D_00014CBC, D_00014CB0, "initSema", 0x23E);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -2847,8 +2920,40 @@ INCLUDE_RODATA("nonmatchings/threadman", D_00015490);
 INCLUDE_ASM("nonmatchings/threadman", func_000059FC);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/threadman", func_00005C44);
+#if FW_VERSION == 150
+extern SceSysmemUidLookupFunc D_00015D00[];
+const char D_0001567C[] = "WaitQ";
+
+s32 func_00005C44(void) {
+    s32 ok = sceKernelCreateUIDtypeInherit(D_0001567C, "EventFlag", 0x30, D_00015D00, NULL, &g_threadmanInfo.uidEventFlagType) == 0;
+
+    THREADMAN_ASSERT(ok, D_00014D1C, D_00014D10, "initEventFlag", 0x23B);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 151
+extern SceSysmemUidLookupFunc D_00015C70[];
+const char D_000155EC[] = "WaitQ";
+
+s32 func_00005C44(void) {
+    s32 ok = sceKernelCreateUIDtypeInherit(D_000155EC, "EventFlag", 0x30, D_00015C70, NULL, &g_threadmanInfo.uidEventFlagType) == 0;
+
+    THREADMAN_ASSERT(ok, D_00014D1C, D_00014D10, "initEventFlag", 0x23B);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 152
+extern SceSysmemUidLookupFunc D_00015E00_v152[];
+const char D_0001577C[] = "WaitQ";
+
+s32 func_00005C44(void) {
+    s32 ok = sceKernelCreateUIDtypeInherit(D_0001577C, "EventFlag", 0x30, D_00015E00_v152, NULL, &g_threadmanInfo.uidEventFlagType) == 0;
+
+    THREADMAN_ASSERT(ok, D_00014D1C, D_00014D10, "initEventFlag", 0x23B);
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 282
@@ -2905,7 +3010,14 @@ const char D_00014D58[] = "WaitQ";
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/threadman", func_000059D4);
+const char D_00014DE8[] = "WaitQ";
+
+s32 func_000059D4(void) {
+    s32 ok = sceKernelCreateUIDtypeInherit(D_00014DE8, "EventFlag", 0x30, D_00015460, NULL, &g_threadmanInfo.uidEventFlagType) == 0;
+
+    THREADMAN_ASSERT(ok, D_00014D1C, D_00014D10, "initEventFlag", 0x23A);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -3192,8 +3304,40 @@ INCLUDE_RODATA("nonmatchings/threadman", D_000154A8);
 INCLUDE_ASM("nonmatchings/threadman", func_000067BC);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/threadman", func_00006A50);
+#if FW_VERSION == 150
+extern SceSysmemUidLookupFunc D_00015D18[];
+const char D_00015718[] = "WaitQ";
+
+s32 func_00006A50(void) {
+    s32 ok = sceKernelCreateUIDtypeInherit(D_00015718, "Mbx", 0x30, D_00015D18, NULL, &g_threadmanInfo.uidMbxType) == 0;
+
+    THREADMAN_ASSERT(ok, D_00014D88, D_00014D7C, "initMbx", 0x1F6);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 151
+extern SceSysmemUidLookupFunc D_00015C88[];
+const char D_00015688[] = "WaitQ";
+
+s32 func_00006A50(void) {
+    s32 ok = sceKernelCreateUIDtypeInherit(D_00015688, "Mbx", 0x30, D_00015C88, NULL, &g_threadmanInfo.uidMbxType) == 0;
+
+    THREADMAN_ASSERT(ok, D_00014D88, D_00014D7C, "initMbx", 0x1F6);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 152
+extern SceSysmemUidLookupFunc D_00015E18[];
+const char D_00015818[] = "WaitQ";
+
+s32 func_00006A50(void) {
+    s32 ok = sceKernelCreateUIDtypeInherit(D_00015818, "Mbx", 0x30, D_00015E18, NULL, &g_threadmanInfo.uidMbxType) == 0;
+
+    THREADMAN_ASSERT(ok, D_00014D88, D_00014D7C, "initMbx", 0x1F6);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -3218,7 +3362,14 @@ const char D_00014DF4[] = "WaitQ";
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/threadman", func_000068C0);
+const char D_00014E84[] = "WaitQ";
+
+s32 func_000068C0(void) {
+    s32 ok = sceKernelCreateUIDtypeInherit(D_00014E84, "Mbx", 0x30, D_00015478, NULL, &g_threadmanInfo.uidMbxType) == 0;
+
+    THREADMAN_ASSERT(ok, D_00014D88, D_00014D7C, "initMbx", 0x1F5);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -3421,8 +3572,40 @@ INCLUDE_ASM("nonmatchings/threadman", func_0000860C);
 INCLUDE_ASM("nonmatchings/threadman", func_000086E4);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/threadman", func_00008A44);
+#if FW_VERSION == 150
+extern SceSysmemUidLookupFunc D_00015D30[];
+const char D_00015780[] = "WaitQ";
+
+s32 func_00008A44(void) {
+    s32 ok = sceKernelCreateUIDtypeInherit(D_00015780, "MsgPipe", 0x30, D_00015D30, NULL, &g_threadmanInfo.uidMsgPipeType) == 0;
+
+    THREADMAN_ASSERT(ok, D_00014E24, D_00014E18, "initMsgPipe", 0x4C7);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 151
+extern SceSysmemUidLookupFunc D_00015CA0[];
+const char D_000156F0[] = "WaitQ";
+
+s32 func_00008A44(void) {
+    s32 ok = sceKernelCreateUIDtypeInherit(D_000156F0, "MsgPipe", 0x30, D_00015CA0, NULL, &g_threadmanInfo.uidMsgPipeType) == 0;
+
+    THREADMAN_ASSERT(ok, D_00014E24, D_00014E18, "initMsgPipe", 0x4C7);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 152
+extern SceSysmemUidLookupFunc D_00015E30[];
+const char D_00015880[] = "WaitQ";
+
+s32 func_00008A44(void) {
+    s32 ok = sceKernelCreateUIDtypeInherit(D_00015880, "MsgPipe", 0x30, D_00015E30, NULL, &g_threadmanInfo.uidMsgPipeType) == 0;
+
+    THREADMAN_ASSERT(ok, D_00014E24, D_00014E18, "initMsgPipe", 0x4C7);
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 282
@@ -3813,8 +3996,40 @@ INCLUDE_RODATA("nonmatchings/threadman", D_000154E8);
 INCLUDE_ASM("nonmatchings/threadman", func_000097A4);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/threadman", func_00009AEC);
+#if FW_VERSION == 150
+extern SceSysmemUidLookupFunc D_00015D58[];
+const char D_000157EC[] = "WaitQ";
+
+s32 func_00009AEC(void) {
+    s32 ok = sceKernelCreateUIDtypeInherit(D_000157EC, "Vpl", 0x30, D_00015D58, NULL, &g_threadmanInfo.uidVplType) == 0;
+
+    THREADMAN_ASSERT(ok, D_00014E80, D_00014E78, "initVpl", 0x1ED);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 151
+extern SceSysmemUidLookupFunc D_00015CC8[];
+const char D_0001575C[] = "WaitQ";
+
+s32 func_00009AEC(void) {
+    s32 ok = sceKernelCreateUIDtypeInherit(D_0001575C, "Vpl", 0x30, D_00015CC8, NULL, &g_threadmanInfo.uidVplType) == 0;
+
+    THREADMAN_ASSERT(ok, D_00014E80, D_00014E78, "initVpl", 0x1ED);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 152
+extern SceSysmemUidLookupFunc D_00015E58[];
+const char D_000158EC[] = "WaitQ";
+
+s32 func_00009AEC(void) {
+    s32 ok = sceKernelCreateUIDtypeInherit(D_000158EC, "Vpl", 0x30, D_00015E58, NULL, &g_threadmanInfo.uidVplType) == 0;
+
+    THREADMAN_ASSERT(ok, D_00014E80, D_00014E78, "initVpl", 0x1ED);
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 282
@@ -3840,7 +4055,14 @@ const char D_00014EC8[] = "WaitQ";
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/threadman", func_00009918);
+const char D_00014F58[] = "WaitQ";
+
+s32 func_00009918(void) {
+    s32 ok = sceKernelCreateUIDtypeInherit(D_00014F58, "Vpl", 0x30, D_000154B8, NULL, &g_threadmanInfo.uidVplType) == 0;
+
+    THREADMAN_ASSERT(ok, D_00014E80, D_00014E78, "initVpl", 0x1EC);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -4424,8 +4646,40 @@ INCLUDE_RODATA("nonmatchings/threadman", D_00015500);
 INCLUDE_ASM("nonmatchings/threadman", func_0000A814);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/threadman", func_0000AB0C);
+#if FW_VERSION == 150
+extern SceSysmemUidLookupFunc D_00015D70[];
+const char D_0001583C[] = "WaitQ";
+
+s32 func_0000AB0C(void) {
+    s32 ok = sceKernelCreateUIDtypeInherit(D_0001583C, "Fpl", 0x30, D_00015D70, NULL, &g_threadmanInfo.uidFplType) == 0;
+
+    THREADMAN_ASSERT(ok, D_00014EE4, D_00014EDC, "initFpl", 0x231);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 151
+extern SceSysmemUidLookupFunc D_00015CE0[];
+const char D_000157AC[] = "WaitQ";
+
+s32 func_0000AB0C(void) {
+    s32 ok = sceKernelCreateUIDtypeInherit(D_000157AC, "Fpl", 0x30, D_00015CE0, NULL, &g_threadmanInfo.uidFplType) == 0;
+
+    THREADMAN_ASSERT(ok, D_00014EE4, D_00014EDC, "initFpl", 0x231);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 152
+extern SceSysmemUidLookupFunc D_00015E70[];
+const char D_0001593C[] = "WaitQ";
+
+s32 func_0000AB0C(void) {
+    s32 ok = sceKernelCreateUIDtypeInherit(D_0001593C, "Fpl", 0x30, D_00015E70, NULL, &g_threadmanInfo.uidFplType) == 0;
+
+    THREADMAN_ASSERT(ok, D_00014EE4, D_00014EDC, "initFpl", 0x231);
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 282
@@ -4459,7 +4713,14 @@ const char D_00014F18[] = "WaitQ";
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/threadman", func_0000A968);
+const char D_00014FA8[] = "WaitQ";
+
+s32 func_0000A968(void) {
+    s32 ok = sceKernelCreateUIDtypeInherit(D_00014FA8, "Fpl", 0x30, D_000154D0, NULL, &g_threadmanInfo.uidFplType) == 0;
+
+    THREADMAN_ASSERT(ok, D_00014EE4, D_00014EDC, "initFpl", 0x230);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -6321,8 +6582,39 @@ INCLUDE_RODATA("nonmatchings/threadman", D_00015578);
 INCLUDE_ASM("nonmatchings/threadman", func_00012904);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/threadman", func_00012F30);
+#if FW_VERSION == 150
+extern SceSysmemUidLookupFunc D_00015DE8[];
+const char D_00015B08[] = "WaitQ";
+
+s32 func_00012F30(void) {
+    s32 ok = sceKernelCreateUIDtypeInherit(D_00015B08, "Thread", 0x10C, D_00015DE8, NULL, &g_threadmanInfo.uidThreadType) == 0;
+
+    THREADMAN_ASSERT(ok, D_00016928, D_000150BC, "initThread", 0xCDA);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 151
+extern SceSysmemUidLookupFunc D_00015D58[];
+const char D_00015A78[] = "WaitQ";
+
+s32 func_00012F30(void) {
+    s32 ok = sceKernelCreateUIDtypeInherit(D_00015A78, "Thread", 0x10C, D_00015D58, NULL, &g_threadmanInfo.uidThreadType) == 0;
+
+    THREADMAN_ASSERT(ok, D_00016928, D_000150BC, "initThread", 0xCDA);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 152
+extern SceSysmemUidLookupFunc D_00015EE8[];
+const char D_00015C08[] = "WaitQ";
+s32 func_00012F30(void) {
+    s32 ok = sceKernelCreateUIDtypeInherit(D_00015C08, "Thread", 0x10C, D_00015EE8, NULL, &g_threadmanInfo.uidThreadType) == 0;
+
+    THREADMAN_ASSERT(ok, D_00016928, D_000150BC, "initThread", 0xCDB);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
