@@ -1203,6 +1203,9 @@ struct tcp_opt_info {
     u16 maxseg;
 };
 #define TCP_MAX_WINSHIFT 14
+#define TCP_RTT_SHIFT 3
+#define TCP_RTTVAR_SHIFT 2
+#define TCP_REXMTVAL(tp) ((((tp)->t_srtt >> TCP_RTT_SHIFT) + (tp)->t_rttvar) >> 2)
 #define TCPOPT_EOL 0
 #define TCPOLEN_MAXSEG 4
 #define TCPOPT_SACK_PERMITTED 4
@@ -2400,6 +2403,7 @@ void func_0001AA20(struct Unk_func_0001AA20_0 *arg0);
 void func_0001C208(void);
 void func_0001C57C(struct Unk_func_0001C57C_0 *arg0, s16 arg1);
 void func_0001F088(struct tcpcb *tp, u8 *cp, s32 cnt, struct tcphdr *th, struct tcp_opt_info *oi);
+void func_0001F3B0(struct tcpcb *tp, s16 rtt);
 s32 func_000232C0(struct Unk_func_000232C0_0 *arg0);
 s32 func_00023828(struct Unk_func_00023828_0 *arg0);
 void func_00023AB8(struct Unk_func_00023AB8_0 *arg0);

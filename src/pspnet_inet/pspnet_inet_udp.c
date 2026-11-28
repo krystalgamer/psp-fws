@@ -1124,7 +1124,37 @@ void tcp_pulloutofband(struct socket *so, struct tcphdr *th, struct mbuf *m, s32
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_udp", func_0001F3B0);
+void func_0001F3B0(struct tcpcb *tp, s16 rtt)
+{
+	s16 delta;
+	s16 rttmin;
+
+	tcp_stat.tcps_rttupdated++;
+	--rtt;
+	if (tp->t_srtt != 0) {
+		delta = (rtt << 2) - (tp->t_srtt >> TCP_RTT_SHIFT);
+		if ((tp->t_srtt += delta) <= 0)
+			tp->t_srtt = 1 << 2;
+		if (delta < 0)
+			delta = -delta;
+		delta -= (tp->t_rttvar >> TCP_RTTVAR_SHIFT);
+		if ((tp->t_rttvar += delta) <= 0)
+			tp->t_rttvar = 1 << 2;
+	} else {
+		tp->t_srtt = rtt << (TCP_RTT_SHIFT + 2);
+		tp->t_rttvar = rtt << (TCP_RTTVAR_SHIFT + 2 - 1);
+	}
+	tp->t_rtt = 0;
+	tp->t_rxtshift = 0;
+
+	if (tp->t_rttmin > rtt + 2)
+		rttmin = tp->t_rttmin;
+	else
+		rttmin = rtt + 2;
+	TCPT_RANGESET(tp->t_rxtcur, TCP_REXMTVAL(tp), rttmin, TCPTV_REXMTMAX);
+
+	tp->t_softerror = 0;
+}
 
 #if FW_VERSION >= 151 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_inet_udp", func_0001F0A4);
