@@ -1,14 +1,24 @@
 {
  "funcs": {
+  "Kprintf": "s32 Kprintf(const char *fmt, ...);",
+  "look_ctype_table": "s32 look_ctype_table(s32 c);",
   "module_start": "s32 module_start(void);",
   "sceBLKInit": "M2C_UNK sceBLKInit();",
   "sceBLKUnRegister": "s32 sceBLKUnRegister(s32 *, s32);",
+  "sceKernelAssert": "void sceKernelAssert(s32 test, s32 lvl);",
   "sceKernelDeleteHeap": "s32 sceKernelDeleteHeap(s32);",
-  "sceKernelDeleteSema": "s32 sceKernelDeleteSema(s32);"
+  "sceKernelDeleteSema": "s32 sceKernelDeleteSema(s32);",
+  "sceKernelSignalSema": "s32 sceKernelSignalSema(SceUID semaid, s32 signal);",
+  "sceKernelWaitSema": "s32 sceKernelWaitSema(SceUID semaid, s32 signal, u32 *timeout);",
+  "strlen": "u32 strlen(const char *s);",
+  "strncmp": "s32 strncmp(const char *a, const char *b, u32 n);",
+  "strtol": "s32 strtol(const char *s, char **end, s32 base);"
  },
  "vars": {
   "D_00000F10": "extern s32 D_00000F10;",
   "D_00000F30": "extern s32 D_00000F30;",
-  "D_00001000": "extern s32 *D_00001000[];"
+  "D_00001000": "extern s32 *D_00001000[];",
+  "D_00001014": "extern char D_00001014[];",
+  "D_00001034": "extern char D_00001034[];"
  }
 }
