@@ -436,7 +436,19 @@ void func_00012B60(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     sceVshCommonUtil_0587F20C(&D_000236A4, 4, 0);
 }
 #else
-INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_00012B60);
+void func_00012B60(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    func_0000BFF0(0);
+    func_00001960();
+    sceKernelDelayThread(0x2625A0U);
+    InputDevice_PspPad_Unlock();
+    sceKernelPowerUnlock(0);
+    if (arg3 != 2) {
+
+    } else {
+        func_000027BC((s32) "msgcamera_new_folder_over", func_0000C7E0()->unk114, 0);
+    }
+    sceVshCommonUtil_0587F20C(&D_00024C5C, 4, 0);
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_00012BF0);

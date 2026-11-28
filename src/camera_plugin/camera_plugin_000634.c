@@ -216,7 +216,10 @@ void func_00001E54(s32 **arg0) {
 #endif
 
 #if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/camera_plugin_000634", func_00001E54);
+void func_00001E54(s32 **arg0) {
+    *arg0 = &D_000217F8;
+    _ZN3paf8PhWidgetD2Ev();
+}
 #endif
 
 #if FW_VERSION == 352
@@ -235,7 +238,11 @@ void func_00001E7C(s32 **arg0) {
 #endif
 
 #if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/camera_plugin_000634", func_00001E7C);
+void func_00001E7C(s32 **arg0) {
+    *arg0 = &D_000217F8;
+    _ZN3paf8PhWidgetD2Ev();
+    _ZdlPv(arg0);
+}
 #endif
 
 #if FW_VERSION < 352
