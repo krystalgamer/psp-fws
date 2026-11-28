@@ -6119,7 +6119,24 @@ s32 sceUmdManSPKEndCmd(s32 n, void *reply, s32 a2) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/umdman", sceUmdManSPKEndCmd);
+s32 sceUmdManSPKEndCmd(s32 n, void *reply, s32 a2) {
+    s32 ret;
+
+    *(u32 *)reply = 0;
+    if (sceAtaGetIntrFlag() == 1 && n == 0xA) {
+        sceUmdManSPKStopCmd();
+        sceAtaDoSoftResetBit();
+        return 0x80211006;
+    }
+    ret = func_0000A630(n, a2);
+    if (ret != 0) {
+        sceAtaAhbEnableIntr(0x1330000);
+        return ret;
+    }
+    func_000087C4(reply);
+    sceAtaAhbEnableIntr(0x1330000);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -6410,7 +6427,23 @@ s32 sceUmdManSPKStartStep5(void) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/umdman", sceUmdManSPKStartStep5);
+s32 sceUmdManSPKStartStep5(void) {
+    u8 buf[0x30];
+    u8 reply[0x10];
+    s32 ret;
+
+    sceSysregAtaBusClockEnable();
+    sceUmdManSPKEnableIntr(0xF0003);
+    if (sceAtaGetIntrFlag() == 3)
+        return 0;
+    ret = sceUmdManSPKSetupCmd(9, 0, buf);
+    if (ret != 0)
+        return ret;
+    ret = sceUmdManSPKStartCmd(9);
+    if (ret != 0)
+        return ret;
+    return sceUmdManSPKEndCmd(9, reply, 0);
+}
 #endif
 
 #if FW_VERSION >= 201
