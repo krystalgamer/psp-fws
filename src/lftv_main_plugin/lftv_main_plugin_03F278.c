@@ -795,7 +795,7 @@ INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_00046A30);
 
 void func_00036A88(M2C_UNK **arg0) {
     *arg0 = &D_00046A30;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -1082,7 +1082,7 @@ void func_00037DD0(M2C_UNK **arg0) {
 void func_00037DF8(M2C_UNK **arg0) {
     *arg0 = &D_00047020;
     func_00043DF0((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -1194,7 +1194,7 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_00044470);
 
 void func_00044480(M2C_UNK **arg0) {
     *arg0 = &D_00057290;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_00036C28);
@@ -1285,7 +1285,7 @@ void func_00044470(M2C_UNK **arg0) {
 
 void func_00044480(M2C_UNK **arg0) {
     *arg0 = &D_00057290;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_000444A8);
@@ -1363,7 +1363,7 @@ void func_00039098(M2C_UNK **arg0) {
     *arg0 = &D_0005D164;
     func_000003C0((s32) ((u8 *) arg0 + 0x10));
     func_000003C0((s32) ((u8 *) arg0 + 4));
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_000390DC);
@@ -1410,7 +1410,7 @@ void func_00039610(M2C_UNK **arg0) {
     *arg0 = &D_0005D2F0;
     func_000003C0((s32) ((u8 *) arg0 + 0x10));
     func_000003C0((s32) ((u8 *) arg0 + 4));
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -1740,8 +1740,8 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_0004BAC4);
 #endif
 
 void func_00048658(void) {
-    _ZN3paf13PhApplication14FinishDispListEv();
-    _ZN3paf13PhApplication13StartDispListEv();
+    paf::PhApplication::FinishDispList();
+    paf::PhApplication::StartDispList();
 }
 
 #if FW_VERSION >= 350
@@ -1770,7 +1770,7 @@ void func_0004867C(M2C_UNK **arg0) {
 
 void func_0004868C(M2C_UNK **arg0) {
     *arg0 = &D_0005D4E8;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 void func_000486B4(struct Unk_func_000486B4_0 *arg0) {
@@ -1781,7 +1781,7 @@ void func_000486B4(struct Unk_func_000486B4_0 *arg0) {
 void func_000486D0(struct Unk_func_000486D0_0 *arg0) {
     arg0->unk0 = &D_0005D450;
     arg0->unk8 = &D_00057B50;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 void func_00048704(struct Unk_func_00048704_0 *arg0, s32 arg1) {
@@ -1936,7 +1936,7 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_00039D0C);
 
 #if FW_VERSION < 270
 void func_0003B664(s32 arg0) {
-    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_000481D4);
+    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_000481D4));
 }
 #endif
 
@@ -2407,7 +2407,7 @@ void func_0004A9AC(struct Unk_func_0004A9AC_0 *arg0, s32 arg1) {
 
     arg0->unk8 = arg1;
     arg0->unk0 = &D_0005D5C8;
-    temp_v0 = _Znaj(arg1);
+    temp_v0 = ((s32) operator new[]((unsigned int) (arg1)));
     arg0->unk4 = temp_v0;
     sce_paf_private_memset(temp_v0, 0, arg1);
 }
@@ -2417,7 +2417,7 @@ void func_0004AA04(struct Unk_func_0004AA04_0 *arg0, s32 arg1) {
 
     arg0->unk8 = arg1;
     arg0->unk0 = &D_0005D5C8;
-    temp_v0 = _Znaj(arg1);
+    temp_v0 = ((s32) operator new[]((unsigned int) (arg1)));
     arg0->unk4 = temp_v0;
     sce_paf_private_memset(temp_v0, 0, arg1);
 }
@@ -2427,7 +2427,7 @@ void func_0004AA5C(struct Unk_func_0004AA5C_0 *arg0, s32 arg1, s32 arg2) {
 
     arg0->unk8 = arg2;
     arg0->unk0 = &D_0005D5C8;
-    temp_v0 = _Znaj(arg2);
+    temp_v0 = ((s32) operator new[]((unsigned int) (arg2)));
     arg0->unk4 = temp_v0;
     sce_paf_private_memcpy(temp_v0, arg1, arg2);
 }
@@ -2437,7 +2437,7 @@ void func_0004AAC0(struct Unk_func_0004AAC0_0 *arg0, s32 arg1, s32 arg2) {
 
     arg0->unk8 = arg2;
     arg0->unk0 = &D_0005D5C8;
-    temp_v0 = _Znaj(arg2);
+    temp_v0 = ((s32) operator new[]((unsigned int) (arg2)));
     arg0->unk4 = temp_v0;
     sce_paf_private_memcpy(temp_v0, arg1, arg2);
 }
@@ -2454,7 +2454,7 @@ void func_0004AC7C(struct Unk_func_0004AC7C_0 *arg0) {
     if (temp_a1 == 0) {
 
     } else {
-        _ZdaPv(temp_a1);
+        operator delete[]((void *) (temp_a1));
     }
 }
 
@@ -2464,9 +2464,9 @@ void func_0004ACBC(struct Unk_func_0004ACBC_0 *arg0) {
     temp_v1 = arg0->unk4;
     arg0->unk0 = &D_0005D5C8;
     if (temp_v1 != 0) {
-        _ZdaPv(temp_v1);
+        operator delete[]((void *) (temp_v1));
     }
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_0004AD0C);
@@ -2604,7 +2604,7 @@ void func_0004C194(struct Unk_func_0004C194_0 *arg0) {
         func_0004C1E8((s32) arg0);
     }
     func_000504B0((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D698);
@@ -2673,7 +2673,7 @@ void func_0004D77C(struct Unk_func_0004D77C_0 *arg0, s32 arg1, s32 arg2) {
     void **temp_v0;
 
     arg0->unk0 = &D_0005D758;
-    temp_v0 = _Znwj(0xC);
+    temp_v0 = ((void **) operator new((unsigned int) (0xC)));
     func_0004AA5C((Unk_func_0004AA5C_0*) temp_v0, arg1, arg2);
     arg0->unk4 = temp_v0;
     *temp_v0 = &D_0005D778;
@@ -2684,7 +2684,7 @@ void func_0004D7F8(struct Unk_func_0004D7F8_0 *arg0, s32 arg1, s32 arg2) {
     void **temp_v0;
 
     arg0->unk0 = &D_0005D758;
-    temp_v0 = _Znwj(0xC);
+    temp_v0 = ((void **) operator new((unsigned int) (0xC)));
     func_0004AA5C((Unk_func_0004AA5C_0*) temp_v0, arg1, arg2);
     arg0->unk4 = temp_v0;
     *temp_v0 = &D_0005D778;
@@ -2710,7 +2710,7 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_0004DB48);
 void func_0004DC4C(M2C_UNK **arg0) {
     *arg0 = &D_0005D778;
     func_0004AC3C((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 void func_0004DC84(M2C_UNK **arg0) {
@@ -2740,7 +2740,7 @@ void func_0004DD1C(M2C_UNK **arg0) {
 void func_0004DD44(M2C_UNK **arg0) {
     *arg0 = &D_0005D738;
     func_0004D874((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_0004DD7C);
@@ -2843,14 +2843,14 @@ void func_0004EBCC(M2C_UNK **arg0) {
 void func_0004EBF4(M2C_UNK **arg0) {
     *arg0 = &D_0005D7B0;
     func_0004E518((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 void func_0004EC2C(struct Unk_func_0004EC2C_0 *arg0, s32 arg1, s32 arg2) {
     void **temp_v0;
 
     arg0->unk0 = &D_0005D820;
-    temp_v0 = _Znwj(0xC);
+    temp_v0 = ((void **) operator new((unsigned int) (0xC)));
     func_0004AA5C((Unk_func_0004AA5C_0*) temp_v0, arg1, arg2);
     arg0->unk4 = temp_v0;
     *temp_v0 = &D_0005D840;
@@ -2861,7 +2861,7 @@ void func_0004ECA8(struct Unk_func_0004ECA8_0 *arg0, s32 arg1, s32 arg2) {
     void **temp_v0;
 
     arg0->unk0 = &D_0005D820;
-    temp_v0 = _Znwj(0xC);
+    temp_v0 = ((void **) operator new((unsigned int) (0xC)));
     func_0004AA5C((Unk_func_0004AA5C_0*) temp_v0, arg1, arg2);
     arg0->unk4 = temp_v0;
     *temp_v0 = &D_0005D840;
@@ -2893,7 +2893,7 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_0004F08C);
 void func_0004F1A4(M2C_UNK **arg0) {
     *arg0 = &D_0005D840;
     func_0004AC3C((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 void func_0004F1DC(M2C_UNK **arg0) {
@@ -2923,7 +2923,7 @@ void func_0004F274(M2C_UNK **arg0) {
 void func_0004F29C(M2C_UNK **arg0) {
     *arg0 = &D_0005D800;
     func_0004ED24((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 void func_0004F2D4(M2C_UNK **arg0) {
@@ -2934,7 +2934,7 @@ void func_0004F2D4(M2C_UNK **arg0) {
 void func_0004F2FC(M2C_UNK **arg0) {
     *arg0 = &D_0005D7E0;
     func_0004ED24((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_0004F334);
@@ -2952,7 +2952,7 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_0004F5DC);
 void func_0004F650(struct Unk_func_0004F650_0 *arg0) {
     struct Unk_vt_func_0004F650_temp_v0 **temp_v0;
 
-    temp_v0 = _Znwj(0xC);
+    temp_v0 = ((void **) operator new((unsigned int) (0xC)));
     func_000515E0(temp_v0, arg0->unk10, arg0->unk8);
     sce_paf_private_memcpy((s32) ((u8 *)arg0 + 0xC), (*temp_v0)->unk8(temp_v0), 4);
     (*temp_v0)->unk4(temp_v0);
@@ -2962,7 +2962,7 @@ s32 func_0004F6C8(struct Unk_func_0004F6C8_0 *arg0) {
     s32 temp_s0;
     struct Unk_vt_func_0004F6C8_temp_v0 **temp_v0;
 
-    temp_v0 = _Znwj(0xC);
+    temp_v0 = ((void **) operator new((unsigned int) (0xC)));
     func_000515E0(temp_v0, arg0->unk10, arg0->unk8);
     temp_s0 = sce_paf_private_memcmp((u8 *)arg0 + 0xC, (*temp_v0)->unk8(temp_v0), 4) == 0;
     (*temp_v0)->unk4(temp_v0);
@@ -3030,7 +3030,7 @@ s32 func_0004FFE0(struct Unk_func_0004FFE0_0 *arg0) {
 void func_0004FFE8(M2C_UNK **arg0) {
     *arg0 = &D_0005D8E8;
     func_00051BF4((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 void func_00050020(M2C_UNK **arg0) {
@@ -3060,7 +3060,7 @@ void func_000500CC(M2C_UNK **arg0) {
 void func_000500F4(M2C_UNK **arg0) {
     *arg0 = &D_0005D8C0;
     func_0004FA28((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 s32 func_0005012C(struct Unk_func_0005012C_0 *arg0) {
@@ -3106,7 +3106,7 @@ void func_00050500(s32 **arg0) {
     temp_v1 = M2C_FIELD(arg0, s32 *, 8);
     M2C_FIELD(arg0, s32 **, 0) = &D_0005D918;
     if (temp_v1 != 0) {
-        _ZdaPv(temp_v1);
+        operator delete[]((void *) (temp_v1));
     }
     _ZN14Class_0005D948D2Ev(arg0);
 }
@@ -3117,10 +3117,10 @@ void func_00050550(s32 **arg0) {
     temp_v1 = M2C_FIELD(arg0, s32 *, 8);
     M2C_FIELD(arg0, s32 **, 0) = &D_0005D918;
     if (temp_v1 != 0) {
-        _ZdaPv(temp_v1);
+        operator delete[]((void *) (temp_v1));
     }
     _ZN14Class_0005D948D2Ev(arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 void func_000505A8(struct Unk_func_000505A8_0 *arg0) {
@@ -3199,7 +3199,7 @@ void func_000508C8(s32 arg0) {
 void func_000508E4(M2C_UNK **arg0) {
     *arg0 = &D_0005D968;
     func_00051118((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 void func_0005091C(M2C_UNK **arg0) {
@@ -3226,7 +3226,7 @@ void func_00050BD4(struct Unk_func_00050BD4_0 *arg0, s32 arg1, s32 arg2, s32 arg
     arg0->unk8 = arg1;
     func_00050ECC((s32) arg0, arg2);
     arg0->unk14 = arg3;
-    temp_v0 = _Znaj(arg0->unk8 + arg0->unk10 + arg3);
+    temp_v0 = ((s32) operator new[]((unsigned int) (arg0->unk8 + arg0->unk10 + arg3)));
     arg0->unk4 = temp_v0;
     sce_paf_private_memset(temp_v0, 0, arg0->unk8 + arg0->unk10);
     func_00050F0C((s32) arg0);
@@ -3239,7 +3239,7 @@ void func_00050C58(struct Unk_func_00050C58_0 *arg0, s32 arg1, s32 arg2, s32 arg
     arg0->unk8 = arg1;
     func_00050ECC((s32) arg0, arg2);
     arg0->unk14 = arg3;
-    temp_v0 = _Znaj(arg0->unk8 + arg0->unk10 + arg3);
+    temp_v0 = ((s32) operator new[]((unsigned int) (arg0->unk8 + arg0->unk10 + arg3)));
     arg0->unk4 = temp_v0;
     sce_paf_private_memset(temp_v0, 0, arg0->unk8 + arg0->unk10);
     func_00050F0C((s32) arg0);
@@ -3252,7 +3252,7 @@ void func_00050CDC(struct Unk_func_00050CDC_0 *arg0, s32 arg1, s32 arg2, s32 arg
     arg0->unk0 = &D_0005D9E8;
     func_00050ECC((s32) arg0, arg3);
     arg0->unk14 = arg4;
-    temp_v0 = _Znaj(arg0->unk8 + arg0->unk10 + arg4);
+    temp_v0 = ((s32) operator new[]((unsigned int) (arg0->unk8 + arg0->unk10 + arg4)));
     arg0->unk4 = temp_v0;
     sce_paf_private_memcpy(temp_v0, arg1, arg2);
     func_00050F0C((s32) arg0);
@@ -3265,7 +3265,7 @@ void func_00050D6C(struct Unk_func_00050D6C_0 *arg0, s32 arg1, s32 arg2, s32 arg
     arg0->unk0 = &D_0005D9E8;
     func_00050ECC((s32) arg0, arg3);
     arg0->unk14 = arg4;
-    temp_v0 = _Znaj(arg0->unk8 + arg0->unk10 + arg4);
+    temp_v0 = ((s32) operator new[]((unsigned int) (arg0->unk8 + arg0->unk10 + arg4)));
     arg0->unk4 = temp_v0;
     sce_paf_private_memcpy(temp_v0, arg1, arg2);
     func_00050F0C((s32) arg0);
@@ -3279,7 +3279,7 @@ void func_00050DFC(struct Unk_func_00050DFC_0 *arg0) {
     if (temp_a1 == 0) {
 
     } else {
-        _ZdaPv(temp_a1);
+        operator delete[]((void *) (temp_a1));
     }
 }
 
@@ -3291,7 +3291,7 @@ void func_00050E3C(struct Unk_func_00050E3C_0 *arg0) {
     if (temp_a1 == 0) {
 
     } else {
-        _ZdaPv(temp_a1);
+        operator delete[]((void *) (temp_a1));
     }
 }
 
@@ -3301,9 +3301,9 @@ void func_00050E7C(struct Unk_func_00050E7C_0 *arg0) {
     temp_v1 = arg0->unk4;
     arg0->unk0 = &D_0005D9E8;
     if (temp_v1 != 0) {
-        _ZdaPv(temp_v1);
+        operator delete[]((void *) (temp_v1));
     }
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_00050ECC);
@@ -3349,7 +3349,7 @@ void func_0005134C(struct Unk_func_0005134C_0 *arg0, s32 arg1, s32 arg2) {
     void **temp_v0;
 
     arg0->unk0 = &D_0005DA58;
-    temp_v0 = _Znwj(0xC);
+    temp_v0 = ((void **) operator new((unsigned int) (0xC)));
     func_0004AA5C((Unk_func_0004AA5C_0*) temp_v0, arg1, arg2);
     arg0->unk4 = temp_v0;
     *temp_v0 = &D_0005DA78;
@@ -3360,7 +3360,7 @@ void func_000513C8(struct Unk_func_000513C8_0 *arg0, s32 arg1, s32 arg2) {
     void **temp_v0;
 
     arg0->unk0 = &D_0005DA58;
-    temp_v0 = _Znwj(0xC);
+    temp_v0 = ((void **) operator new((unsigned int) (0xC)));
     func_0004AA5C((Unk_func_0004AA5C_0*) temp_v0, arg1, arg2);
     arg0->unk4 = temp_v0;
     *temp_v0 = &D_0005DA78;
@@ -3380,7 +3380,7 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_00051618);
 void func_000516DC(M2C_UNK **arg0) {
     *arg0 = &D_0005DA78;
     func_0004AC3C((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 void func_00051714(M2C_UNK **arg0) {
@@ -3405,7 +3405,7 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_00051770);
 void func_000517D4(M2C_UNK **arg0) {
     *arg0 = &D_0005DA38;
     func_00051444((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 void func_0005180C(struct Unk_func_0005180C_0 *arg0, s32 arg1) {

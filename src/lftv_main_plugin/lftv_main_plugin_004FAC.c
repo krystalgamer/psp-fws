@@ -906,6 +906,6 @@ void func_000075E0(M2C_UNK **arg0) {
 
 void func_000075F0(M2C_UNK **arg0) {
     *arg0 = &D_000576E8;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif

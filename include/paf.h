@@ -64,6 +64,7 @@ public:
     void SetScale_ontimer(vec4 const&);
     s32 HandleFocusSwitchEvent(paf::PhEvent*);
     void UpdateCameras();
+    void * FindChild(char const*, int);
 };
 
 class View {
@@ -77,6 +78,11 @@ public:
     s32 GetModel(char const*) const;
     int GetSound(char const*);
     void * FindWidget(char const*) const;
+    int PageActivate(void*);
+    int PageClose(void*);
+    int PageOpen(void*, int, int);
+    int PageRoot(char const*) const;
+    static int Find(char const*);
 };
 
 class SurfacePool {
@@ -87,6 +93,7 @@ public:
 class Module {
 public:
     ~Module();
+    int SetInterface(int, void*);
 };
 
 } // namespace paf

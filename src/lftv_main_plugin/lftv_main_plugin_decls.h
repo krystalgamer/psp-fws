@@ -12,6 +12,37 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
+class psjsname_impl {
+public:
+    int DecRef();
+};
+class PSJSValueImpl {
+public:
+    int DecRef();
+};
+namespace paf {
+class PhHandler {
+public:
+    int IsTimerCB(int);
+    int KillTimerCB(int);
+};
+}
+extern "C++" {
+namespace vsh {
+    int BusyIcon_Dec();
+    int BusyIcon_Inc();
+}
+}
+namespace paf {
+class PhApplication {
+public:
+    static int FinishDispList();
+    static int StartDispList();
+};
+}
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_00057290 is data (vptr = label - 8 + 8) */
 class Class_00057290 {
 public:
@@ -1704,6 +1735,10 @@ typedef struct Class_0005BD70 Class_0005BD70;
 typedef struct Class_0005C018 Class_0005C018;
 typedef struct Class_0005D8A0 Class_0005D8A0;
 typedef struct Class_0005D948 Class_0005D948;
+typedef struct PSJSValueImpl PSJSValueImpl;
+typedef struct PhApplication PhApplication;
+typedef struct PhHandler PhHandler;
+typedef struct psjsname_impl psjsname_impl;
 struct Class_000419D0 {
     void *vptr;
     s32 unk4;
@@ -1873,6 +1908,18 @@ struct Class_0005D8A0 {
 struct Class_0005D948 {
     void *vptr;
     s32 unk4;
+};
+struct PSJSValueImpl {
+    void *vptr;
+};
+struct PhApplication {
+    void *vptr;
+};
+struct PhHandler {
+    void *vptr;
+};
+struct psjsname_impl {
+    void *vptr;
 };
 #endif
 
@@ -2144,8 +2191,6 @@ M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, s32, M2C_UNK, M2C_UNK, M2C_UNK *);
 s32 _Z19netconf_write_apcnfi(s32);
 M2C_UNK _Z29netconf_clear_temporary_apcnfv(void);
 s32 _Z29netconf_write_temporary_apcnfv(void);
-M2C_UNK _ZN13PSJSValueImpl6DecRefEv(s32);
-M2C_UNK _ZN13psjsname_impl6DecRefEv(s32);
 void _ZN14Class_000419D0D0Ev(M2C_UNK **arg0);
 void _ZN14Class_000419D0D1Ev(M2C_UNK **arg0);
 void _ZN14Class_000419D0D2Ev(M2C_UNK **arg0);
@@ -2238,37 +2283,18 @@ void _ZN14Class_0005D8A0C1Ev(M2C_UNK **arg0);
 void _ZN14Class_0005D8A0C2Ev(M2C_UNK **arg0);
 void _ZN14Class_0005D948D2Ev(void *self);
 M2C_UNK _ZN3paf10PhMenuListD2Ev(void);
-M2C_UNK _ZN3paf13PhApplication13StartDispListEv(void);
-M2C_UNK _ZN3paf13PhApplication14FinishDispListEv(void);
-M2C_UNK _ZN3paf4View12PageActivateEPv(s32, s32);
-s32 _ZN3paf4View4FindEPKc(M2C_UNK *);
 M2C_UNK _ZN3paf4View6UnloadEPKcPFvS2_E(M2C_UNK *, M2C_UNK);
 M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(s32, M2C_UNK);
-M2C_UNK _ZN3paf4View8PageOpenEPvii(s32, s32, M2C_UNK, M2C_UNK);
-M2C_UNK _ZN3paf4View9PageCloseEPv(s32, s32);
-M2C_UNK _ZN3paf4View9PlaySoundEPKc(s32, M2C_UNK *);
-s32 _ZN3paf6Module12SetInterfaceEiPv(s32, s32, s32);
-M2C_UNK _ZN3paf6ModuleD1Ev(s32);
 s32 _ZN3paf8PhWidget13UpdateCamerasEv(void *);
-void **_ZN3paf8PhWidget9FindChildEPKci(s32, M2C_UNK *, M2C_UNK);
 M2C_UNK _ZN3paf8PhWidgetD2Ev(void *self);
-M2C_UNK _ZN3paf9PhHandler11KillTimerCBEi(s32, M2C_UNK);
 s32 _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(s32, s32, s32, s32);
-s32 _ZN3paf9PhHandler9IsTimerCBEi(s32, M2C_UNK);
 M2C_UNK _ZN3paf9PhSRender8SetStyleEiRK4vec4(s32);
 M2C_UNK _ZN3paf9PhSRender8SetStyleEif(s32);
 M2C_UNK _ZN3paf9PhSRender8SetStyleEii(s32);
-M2C_UNK _ZN3vsh12BusyIcon_DecEv(void);
-M2C_UNK _ZN3vsh12BusyIcon_IncEv(void);
-s32 _ZNK3paf4View8PageRootEPKc(s32, M2C_UNK *);
 M2C_UNK _ZNK3paf9PhSRender8GetStyleEiR4vec4(s32);
 M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRb(s32);
 M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRf(s32);
 M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRi(s32);
-M2C_UNK _ZdaPv(s32);
-M2C_UNK _ZdlPv(void *);
-s32 _Znaj(s32);
-void **_Znwj(M2C_UNK);
 M2C_UNK func_00000000(...);
 void func_00000168(s32 arg0);
 void func_0000035C(void);

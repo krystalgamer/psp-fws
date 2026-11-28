@@ -23,11 +23,11 @@ s32 module_stop(void) {
 
 #if FW_VERSION < 350
 void func_00000168(s32 arg0) {
-    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_0005EAF8);
+    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_0005EAF8));
 }
 #else
 void func_00000168(s32 arg0) {
-    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_00061F14);
+    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_00061F14));
 }
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin", D_00057C1C);
@@ -805,8 +805,8 @@ void func_0000035C(void) {
     vshMePowerSetBusClockGear(1, 2);
     temp_s0 = D_0005EE9C;
     if (temp_s0 != 0) {
-        _ZN3paf6ModuleD1Ev(temp_s0);
-        _ZdlPv((void *) temp_s0);
+        ((paf::Module *) (temp_s0))->paf::Module::~Module();
+        operator delete((void *) ((void *) temp_s0));
         D_0005EE9C = 0;
     }
 }
@@ -875,7 +875,7 @@ void func_00000FA0(struct Unk_func_00000FA0_0 *arg0) {
     arg0->unk100 = &D_00057280;
     arg0->unkB4 = &D_00057280;
     arg0->unk0 = &D_00057290;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -1314,7 +1314,7 @@ void func_00002D58(M2C_UNK **arg0) {
 
 void func_00002D68(M2C_UNK **arg0) {
     *arg0 = &D_00057290;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 #if FW_VERSION >= 270 && FW_VERSION < 282
@@ -1338,7 +1338,7 @@ void func_00002D90(M2C_UNK **arg0) {
 
 void func_00002DA0(M2C_UNK **arg0) {
     *arg0 = &D_00057280;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 void func_00002DC8(M2C_UNK **arg0) {
@@ -1349,7 +1349,7 @@ void func_00002DC8(M2C_UNK **arg0) {
 void func_00002DF0(M2C_UNK **arg0) {
     *arg0 = &D_00057270;
     func_00043DF0((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -1380,7 +1380,7 @@ s32 func_00003444(void *arg0, s32 arg1) {
     if (D_000482A4 != NULL) {
         var_s3 = M2C_FIELD(D_000482A4, s32 *, 0x1C);
     }
-    temp_v0 = _Znwj(0x38);
+    temp_v0 = ((void **) operator new((unsigned int) (0x38)));
     func_0003A340(temp_v0, arg1, arg0 + 0x4C, var_s3);
     M2C_FIELD(arg0, s32 *, 0x48) = temp_v0;
     return (temp_v0 != 0) ? 0 : 0x8007000E;
@@ -1410,57 +1410,57 @@ s32 func_00003388(struct Unk_func_00003388_0 *arg0) {
         if (temp_a0 == 0) {
 
         } else {
-            _ZN13psjsname_impl6DecRefEv(temp_a0);
+            ((psjsname_impl *) (temp_a0))->psjsname_impl::DecRef();
         }
         if (M2C_FIELD(temp_s0, s32 *, 0x24) == 0) {
 
         } else {
-            _ZN13psjsname_impl6DecRefEv(M2C_FIELD(temp_s0, s32 *, 0x24));
+            ((psjsname_impl *) (M2C_FIELD(temp_s0, s32 *, 0x24)))->psjsname_impl::DecRef();
         }
         if (M2C_FIELD(temp_s0, s32 *, 0x20) == 0) {
 
         } else {
-            _ZN13psjsname_impl6DecRefEv(M2C_FIELD(temp_s0, s32 *, 0x20));
+            ((psjsname_impl *) (M2C_FIELD(temp_s0, s32 *, 0x20)))->psjsname_impl::DecRef();
         }
         if (M2C_FIELD(temp_s0, s32 *, 0x1C) == 0) {
 
         } else {
-            _ZN13psjsname_impl6DecRefEv(M2C_FIELD(temp_s0, s32 *, 0x1C));
+            ((psjsname_impl *) (M2C_FIELD(temp_s0, s32 *, 0x1C)))->psjsname_impl::DecRef();
         }
         if (M2C_FIELD(temp_s0, s32 *, 0x18) == 0) {
 
         } else {
-            _ZN13psjsname_impl6DecRefEv(M2C_FIELD(temp_s0, s32 *, 0x18));
+            ((psjsname_impl *) (M2C_FIELD(temp_s0, s32 *, 0x18)))->psjsname_impl::DecRef();
         }
         if (M2C_FIELD(temp_s0, s32 *, 0x14) == 0) {
 
         } else {
-            _ZN13psjsname_impl6DecRefEv(M2C_FIELD(temp_s0, s32 *, 0x14));
+            ((psjsname_impl *) (M2C_FIELD(temp_s0, s32 *, 0x14)))->psjsname_impl::DecRef();
         }
         if (M2C_FIELD(temp_s0, s32 *, 0x10) == 0) {
 
         } else {
-            _ZN13psjsname_impl6DecRefEv(M2C_FIELD(temp_s0, s32 *, 0x10));
+            ((psjsname_impl *) (M2C_FIELD(temp_s0, s32 *, 0x10)))->psjsname_impl::DecRef();
         }
         if (M2C_FIELD(temp_s0, s32 *, 0xC) == 0) {
 
         } else {
-            _ZN13psjsname_impl6DecRefEv(M2C_FIELD(temp_s0, s32 *, 0xC));
+            ((psjsname_impl *) (M2C_FIELD(temp_s0, s32 *, 0xC)))->psjsname_impl::DecRef();
         }
         if (M2C_FIELD(temp_s0, s32 *, 8) == 0) {
 
         } else {
-            _ZN13psjsname_impl6DecRefEv(M2C_FIELD(temp_s0, s32 *, 8));
+            ((psjsname_impl *) (M2C_FIELD(temp_s0, s32 *, 8)))->psjsname_impl::DecRef();
         }
         if (M2C_FIELD(temp_s0, s32 *, 4) == 0) {
 
         } else {
-            _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(temp_s0, s32 *, 4));
+            ((PSJSValueImpl *) (M2C_FIELD(temp_s0, s32 *, 4)))->PSJSValueImpl::DecRef();
         }
         if (M2C_FIELD(temp_s0, s32 *, 0) != 0) {
-            _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(temp_s0, s32 *, 0));
+            ((PSJSValueImpl *) (M2C_FIELD(temp_s0, s32 *, 0)))->PSJSValueImpl::DecRef();
         }
-        _ZdlPv(temp_s0);
+        operator delete((void *) (temp_s0));
         M2C_FIELD(arg0, void **, 0x48) = NULL;
     }
     return 0;
@@ -1479,57 +1479,57 @@ s32 func_00003388(struct Unk_func_00003388_0 *arg0) {
             if (temp_a0 == 0) {
 
             } else {
-                _ZN13psjsname_impl6DecRefEv(temp_a0);
+                ((psjsname_impl *) (temp_a0))->psjsname_impl::DecRef();
             }
             if (temp_s0->unk24 == 0) {
 
             } else {
-                _ZN13psjsname_impl6DecRefEv(temp_s0->unk24);
+                ((psjsname_impl *) (temp_s0->unk24))->psjsname_impl::DecRef();
             }
             if (temp_s0->unk20 == 0) {
 
             } else {
-                _ZN13psjsname_impl6DecRefEv(temp_s0->unk20);
+                ((psjsname_impl *) (temp_s0->unk20))->psjsname_impl::DecRef();
             }
             if (temp_s0->unk1C == 0) {
 
             } else {
-                _ZN13psjsname_impl6DecRefEv(temp_s0->unk1C);
+                ((psjsname_impl *) (temp_s0->unk1C))->psjsname_impl::DecRef();
             }
             if (temp_s0->unk18 == 0) {
 
             } else {
-                _ZN13psjsname_impl6DecRefEv(temp_s0->unk18);
+                ((psjsname_impl *) (temp_s0->unk18))->psjsname_impl::DecRef();
             }
             if (temp_s0->unk14 == 0) {
 
             } else {
-                _ZN13psjsname_impl6DecRefEv(temp_s0->unk14);
+                ((psjsname_impl *) (temp_s0->unk14))->psjsname_impl::DecRef();
             }
             if (temp_s0->unk10 == 0) {
 
             } else {
-                _ZN13psjsname_impl6DecRefEv(temp_s0->unk10);
+                ((psjsname_impl *) (temp_s0->unk10))->psjsname_impl::DecRef();
             }
             if (temp_s0->unkC == 0) {
 
             } else {
-                _ZN13psjsname_impl6DecRefEv(temp_s0->unkC);
+                ((psjsname_impl *) (temp_s0->unkC))->psjsname_impl::DecRef();
             }
             if (temp_s0->unk8 == 0) {
 
             } else {
-                _ZN13psjsname_impl6DecRefEv(temp_s0->unk8);
+                ((psjsname_impl *) (temp_s0->unk8))->psjsname_impl::DecRef();
             }
             if (temp_s0->unk4 == 0) {
 
             } else {
-                _ZN13PSJSValueImpl6DecRefEv(temp_s0->unk4);
+                ((PSJSValueImpl *) (temp_s0->unk4))->PSJSValueImpl::DecRef();
             }
             if (temp_s0->unk0 != 0) {
-                _ZN13PSJSValueImpl6DecRefEv(temp_s0->unk0);
+                ((PSJSValueImpl *) (temp_s0->unk0))->PSJSValueImpl::DecRef();
             }
-            _ZdlPv(temp_s0);
+            operator delete((void *) (temp_s0));
             arg0->unk80 = NULL;
         }
     }

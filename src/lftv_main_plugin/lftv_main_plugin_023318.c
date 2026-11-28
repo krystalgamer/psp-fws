@@ -13,12 +13,12 @@ void func_00023318(void) {
     struct Unk_func_00023318_temp_s0 *temp_s0;
 
     func_00038A9C(0);
-    _ZN3vsh12BusyIcon_IncEv();
+    vsh::BusyIcon_Inc();
     InputDevice_PspPad_Lock();
     temp_s0 = D_0005F848;
     if ((temp_s0 == NULL) || (temp_v0 = Job_Start(0, &func_000234F8, 0, -1, -1, &func_0002365C), temp_s0->unk3C = temp_v0, (temp_v0 == 0))) {
         InputDevice_PspPad_Unlock();
-        _ZN3vsh12BusyIcon_DecEv();
+        vsh::BusyIcon_Dec();
     }
 }
 #endif
@@ -90,9 +90,9 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_023318", func_000210DC);
 void func_0001D590(s32 arg0, s32 arg1, s32 *arg2) {
     s32 temp_v0;
 
-    temp_v0 = _ZN3paf4View4FindEPKc(&D_00043A80);
+    temp_v0 = ((s32) paf::View::Find((char const*) (&D_00043A80)));
     if (temp_v0 != 0) {
-        _ZN3paf4View9PlaySoundEPKc(temp_v0, arg2);
+        ((paf::View *) (temp_v0))->paf::View::PlaySound((char const*) (arg2));
     }
 }
 #endif
@@ -218,7 +218,7 @@ void func_0001E898(M2C_UNK **arg0) {
 void func_0001E8C0(M2C_UNK **arg0) {
     *arg0 = &D_00043D80;
     func_0002CD70((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -367,7 +367,7 @@ void func_000242DC(M2C_UNK **arg0) {
 void func_00024304(M2C_UNK **arg0) {
     *arg0 = &D_0005A850;
     func_0002CD70((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 

@@ -6,7 +6,7 @@
 void func_00037634(M2C_UNK **arg0) {
     *arg0 = &D_0005BF60;
     func_0004AC3C((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 void func_0003766C(M2C_UNK **arg0) {
@@ -336,7 +336,7 @@ void func_0002C698(s32 **arg0) {
     func_0002C71C((s32) ((u8 *) arg0 + 0x340));
     func_0002C71C((s32) ((u8 *) arg0 + 0x330));
     _ZN3paf8PhWidgetD2Ev(arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_037634", func_000383C8);
@@ -353,17 +353,17 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_037634", func_0002C84C);
 
 void func_0002C98C(M2C_UNK **arg0) {
     *arg0 = &D_0005C300;
-    _ZN3paf9PhHandler11KillTimerCBEi((s32) arg0, 0x01000009);
-    _ZN3paf9PhHandler11KillTimerCBEi((s32) arg0, 0x0100000A);
+    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x01000009);
+    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x0100000A);
     _ZN3paf8PhWidgetD2Ev(arg0);
 }
 
 void func_000383F0(s32 **arg0) {
     *arg0 = &D_0005C300;
-    _ZN3paf9PhHandler11KillTimerCBEi((s32) arg0, 0x01000009);
-    _ZN3paf9PhHandler11KillTimerCBEi((s32) arg0, 0x0100000A);
+    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x01000009);
+    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x0100000A);
     _ZN3paf8PhWidgetD2Ev(arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_037634", func_0002CA34);
@@ -407,7 +407,7 @@ void func_000388CC(M2C_UNK **arg0) {
 
 void func_000388DC(M2C_UNK **arg0) {
     *arg0 = &D_0005C0F0;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -608,7 +608,7 @@ void func_00039B00(M2C_UNK **arg0) {
 void func_00039B28(M2C_UNK **arg0) {
     *arg0 = &D_0005F5C0;
     _ZN3paf8PhWidgetD2Ev(arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -616,7 +616,7 @@ void func_00039B28(M2C_UNK **arg0) {
 void func_00039B28(M2C_UNK **arg0) {
     *arg0 = &D_0005C300;
     _ZN3paf8PhWidgetD2Ev(arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 

@@ -755,7 +755,7 @@ void func_0000AD70(M2C_UNK **arg0) {
 
 void func_0000AD80(M2C_UNK **arg0) {
     *arg0 = &D_00057B50;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 void func_0000ADA8(void) {
@@ -1131,9 +1131,9 @@ void func_0000C374(Class_0005B860 *arg0) {
 
     temp_v0 = arg0->unk4;
     if (temp_v0 != 0) {
-        temp_v0_2 = _ZNK3paf4View8PageRootEPKc(temp_v0, &D_00057B58);
+        temp_v0_2 = ((s32) ((paf::View *) (temp_v0))->paf::View::PageRoot((char const*) (&D_00057B58)));
         if (temp_v0_2 != 0) {
-            _ZN3paf9PhHandler11KillTimerCBEi(temp_v0_2, 0x3E8);
+            ((paf::PhHandler *) (temp_v0_2))->paf::PhHandler::KillTimerCB(0x3E8);
         }
     }
     func_0002D230(arg0);
@@ -1453,7 +1453,7 @@ void func_0000A1E0(s32 arg0) {
     if (arg0 != 0) {
 
     } else {
-        _ZN3vsh12BusyIcon_IncEv();
+        vsh::BusyIcon_Inc();
         InputDevice_PspPad_Lock();
         temp_v1 = Job_Start(0, &func_0000DBF4, (s32) func_0000A1E0, -1, -1, &func_0000A544);
         if (D_00048960 != NULL) {
@@ -1559,7 +1559,7 @@ void func_0000E1F0(M2C_UNK **arg0) {
 void func_0000E218(M2C_UNK **arg0) {
     *arg0 = &D_000582A0;
     func_0002CD70((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -1805,8 +1805,8 @@ void func_0000F02C(struct Unk_func_0000F02C_0 *arg0) {
     temp_v0 = arg0->unk10;
     if (temp_v0 == 0) {
 
-    } else if (_ZN3paf9PhHandler9IsTimerCBEi(temp_v0, 0x3E8) != 0) {
-        _ZN3paf9PhHandler11KillTimerCBEi(arg0->unk10, 0x3E8);
+    } else if (((s32) ((paf::PhHandler *) (temp_v0))->paf::PhHandler::IsTimerCB(0x3E8)) != 0) {
+        ((paf::PhHandler *) (arg0->unk10))->paf::PhHandler::KillTimerCB(0x3E8);
         func_0002D99C(0, 0, 0, arg0);
     }
 }
@@ -1819,7 +1819,7 @@ void func_0000F090(M2C_UNK **arg0) {
 void func_0000F0B8(M2C_UNK **arg0) {
     *arg0 = &D_00058488;
     func_0002CD70((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_007618", D_00058440);
@@ -1973,9 +1973,9 @@ void func_0000FA48(void) {
         if (D_0005F11C->unk1C == 0) {
 
         } else {
-            temp_v0 = _ZN3paf4View4FindEPKc(&D_00041B2C);
+            temp_v0 = ((s32) paf::View::Find((char const*) (&D_00041B2C)));
             if (temp_v0 != 0) {
-                _ZN3paf4View9PlaySoundEPKc(temp_v0, &D_00041B48);
+                ((paf::View *) (temp_v0))->paf::View::PlaySound((char const*) (&D_00041B48));
             }
         }
     }
@@ -2007,12 +2007,12 @@ void func_0000FA88(void) {
     s32 temp_v0;
 
     if ((D_0005F11C != NULL) && (D_0005F11C->unk1C != 0)) {
-        temp_v0 = _ZN3paf4View4FindEPKc(&D_00041B2C);
+        temp_v0 = ((s32) paf::View::Find((char const*) (&D_00041B2C)));
         if (temp_v0 != 0) {
-            _ZN3paf4View9PlaySoundEPKc(temp_v0, &D_00041B3C);
+            ((paf::View *) (temp_v0))->paf::View::PlaySound((char const*) (&D_00041B3C));
         }
     }
-    _ZN3vsh12BusyIcon_IncEv();
+    vsh::BusyIcon_Inc();
     InputDevice_PspPad_Lock();
     Job_Start(0, &func_000100E4, 0, -1, -1, &func_0000C5A8);
 }
@@ -2023,13 +2023,13 @@ void func_0000FA88(void) {
     if ((D_0005F11C != 0) && (D_0005F11C->unk1C != 0)) {
         func_00038A9C(0);
     }
-    _ZN3vsh12BusyIcon_IncEv();
+    vsh::BusyIcon_Inc();
     InputDevice_PspPad_Lock();
     if (Job_Start(0, &func_000100E4, 0, -1, -1, &func_00010130) != 0) {
 
     } else {
         InputDevice_PspPad_Unlock();
-        _ZN3vsh12BusyIcon_DecEv();
+        vsh::BusyIcon_Dec();
     }
 }
 #endif
@@ -2050,9 +2050,9 @@ void func_0000FB54(void) {
         if (D_0005F11C->unk1C == 0) {
 
         } else {
-            temp_v0 = _ZN3paf4View4FindEPKc(&D_00041B2C);
+            temp_v0 = ((s32) paf::View::Find((char const*) (&D_00041B2C)));
             if (temp_v0 != 0) {
-                _ZN3paf4View9PlaySoundEPKc(temp_v0, &D_00041B48);
+                ((paf::View *) (temp_v0))->paf::View::PlaySound((char const*) (&D_00041B48));
             }
         }
     }
@@ -2138,8 +2138,8 @@ void func_00010528(struct Unk_func_00010528_0 *arg0) {
     temp_v0 = arg0->unk10;
     if (temp_v0 == 0) {
 
-    } else if (_ZN3paf9PhHandler9IsTimerCBEi(temp_v0, 0x3E8) != 0) {
-        _ZN3paf9PhHandler11KillTimerCBEi(arg0->unk10, 0x3E8);
+    } else if (((s32) ((paf::PhHandler *) (temp_v0))->paf::PhHandler::IsTimerCB(0x3E8)) != 0) {
+        ((paf::PhHandler *) (arg0->unk10))->paf::PhHandler::KillTimerCB(0x3E8);
         func_0002D99C(0, 0, 0, arg0);
     }
 }
@@ -2154,7 +2154,7 @@ void func_0001058C(M2C_UNK **arg0) {
 void func_000105B4(M2C_UNK **arg0) {
     *arg0 = &D_000586B8;
     func_0002CD70((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -2538,7 +2538,7 @@ void func_00010BF0(M2C_UNK **arg0) {
 void func_00010C18(M2C_UNK **arg0) {
     *arg0 = &D_00058820;
     func_0002CD70((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -2647,7 +2647,7 @@ void func_00011388(M2C_UNK **arg0) {
 void func_000113B0(M2C_UNK **arg0) {
     *arg0 = &D_000588E8;
     func_0002CD70((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_007618", D_000588E8);
@@ -2761,13 +2761,13 @@ void func_00011D74(void) {
     if ((D_0005F7B8 != NULL) && (D_0005F7B8->unk28 != 0)) {
         func_00038A9C(0);
     }
-    _ZN3vsh12BusyIcon_IncEv();
+    vsh::BusyIcon_Inc();
     InputDevice_PspPad_Lock();
     if (Job_Start(0, &func_00011FF4, 0, -1, -1, &func_000120B4) != 0) {
 
     } else {
         InputDevice_PspPad_Unlock();
-        _ZN3vsh12BusyIcon_DecEv();
+        vsh::BusyIcon_Dec();
     }
 }
 #endif
@@ -2839,7 +2839,7 @@ void func_00012364(M2C_UNK **arg0) {
 void func_0001238C(M2C_UNK **arg0) {
     *arg0 = &D_00058970;
     func_0002CD70((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -2931,7 +2931,7 @@ void func_00012EDC(M2C_UNK **arg0) {
 void func_00012F04(M2C_UNK **arg0) {
     *arg0 = &D_00058AF8;
     func_0002CD70((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_007618", D_00058AF8);
@@ -3032,7 +3032,7 @@ void func_00013928(M2C_UNK **arg0) {
 void func_00013950(M2C_UNK **arg0) {
     *arg0 = &D_00058C90;
     func_0002CD70((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_007618", D_00058C90);
@@ -3071,7 +3071,7 @@ void func_0001418C(M2C_UNK **arg0) {
 void func_000141B4(M2C_UNK **arg0) {
     *arg0 = &D_00058DA0;
     func_0002CD70((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_007618", D_00058DA0);
@@ -3215,10 +3215,10 @@ void func_00015184(s32 arg0, s32 arg1) {
             func_00026380();
             func_0002D8D4();
             func_00038B30(1, 1, 1);
-            _ZN3vsh12BusyIcon_IncEv();
+            vsh::BusyIcon_Inc();
             temp_s0 = D_0005F7C8;
             if ((temp_s0 == NULL) || (temp_v0 = Job_Start(0, &func_0001527C, 0, -1, -1, &func_00015444), temp_s0->unk24 = temp_v0, (temp_v0 == 0))) {
-                _ZN3vsh12BusyIcon_DecEv();
+                vsh::BusyIcon_Dec();
             }
         }
     }
@@ -3317,7 +3317,7 @@ void func_0001583C(M2C_UNK **arg0) {
 void func_00015864(M2C_UNK **arg0) {
     *arg0 = &D_00059118;
     func_0002CD70((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -3358,7 +3358,7 @@ void func_0001583C(M2C_UNK **arg0) {
 void func_00015864(M2C_UNK **arg0) {
     *arg0 = &D_00059118;
     func_0002CD70((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -3559,7 +3559,7 @@ void func_000185E8(s32 **arg0) {
     *arg0 = &D_00059830;
     func_0000ABA4((s32) ((u8 *) arg0 + 0x20));
     _ZN14Class_0005B860D2Ev((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -3567,7 +3567,7 @@ void func_000185E8(s32 **arg0) {
 void func_00016AD0(M2C_UNK **arg0) {
     *arg0 = &D_00059530;
     func_0002CD70((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_007618", D_00059530);
@@ -3626,7 +3626,7 @@ void func_0001757C(M2C_UNK **arg0) {
 void func_000175A4(M2C_UNK **arg0) {
     *arg0 = &D_00059668;
     func_0002CD70((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_000175DC);
@@ -3649,7 +3649,7 @@ void func_00017788(s32 arg0) {
     } else {
         func_0002D1AC((s32) D_0005F7D4, arg0);
     }
-    temp_v0 = _ZN3paf8PhWidget9FindChildEPKci(arg0, (M2C_UNK*) ("lftv_page190_group000_text000"), 0);
+    temp_v0 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) ((M2C_UNK*) ("lftv_page190_group000_text000")), 0));
     if (temp_v0 != NULL) {
         M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0x70)(temp_v0, 0xF, 0x20);
     }
@@ -3820,8 +3820,8 @@ void func_000184AC(struct Unk_func_000184AC_0 *arg0) {
     temp_v0 = arg0->unk10;
     if (temp_v0 == 0) {
 
-    } else if (_ZN3paf9PhHandler9IsTimerCBEi(temp_v0, 0x3E8) != 0) {
-        _ZN3paf9PhHandler11KillTimerCBEi(arg0->unk10, 0x3E8);
+    } else if (((s32) ((paf::PhHandler *) (temp_v0))->paf::PhHandler::IsTimerCB(0x3E8)) != 0) {
+        ((paf::PhHandler *) (arg0->unk10))->paf::PhHandler::KillTimerCB(0x3E8);
         func_0002D99C(0, 0, 0, arg0);
     }
 }
@@ -3911,7 +3911,7 @@ void func_00019734(M2C_UNK **arg0) {
 void func_0001978C(M2C_UNK **arg0) {
     *arg0 = &D_00059930;
     func_0002CD70((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -4052,7 +4052,7 @@ void func_000121B8(s32 arg0, void *arg1) {
     if (!(((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80)) {
         if (D_0005F7D8 != 0) {
             if (M2C_FIELD(D_0005F7D8, u8 *, 0x28) != 0) {
-                _ZN3vsh12BusyIcon_IncEv();
+                vsh::BusyIcon_Inc();
                 InputDevice_PspPad_Lock();
                 M2C_FIELD(D_0005F7D8, s32 *, 0x2C) = Job_Start(0, &func_0001290C, 0, -1, -1, &func_000129AC);
             }
@@ -4161,7 +4161,7 @@ void func_00012CC8(M2C_UNK **arg0) {
 void func_00012CF0(M2C_UNK **arg0) {
     *arg0 = &D_00042B28;
     func_0002CD70((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_000181FC);
@@ -4244,7 +4244,7 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_0001892C);
 #if FW_VERSION < 270
 void func_0001303C(s32 arg0, void *arg1) {
     if ((D_00049024 != NULL) && !(((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80)) {
-        _ZN3vsh12BusyIcon_IncEv();
+        vsh::BusyIcon_Inc();
         InputDevice_PspPad_Lock();
         M2C_FIELD(D_00049024, s32 *, 0x28) = Job_Start(0, &func_00013764, 0, -1, -1, &func_00013860);
     }
@@ -4471,7 +4471,7 @@ void func_0001B480(M2C_UNK **arg0) {
     func_000003C0((s32) ((u8 *) arg0 + 0x30));
     func_000003C0((s32) ((u8 *) arg0 + 0x24));
     _ZN14Class_0005B860D2Ev((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -4481,7 +4481,7 @@ void func_0001B480(M2C_UNK **arg0) {
     func_000003C0((s32) ((u8 *) arg0 + 0x30));
     func_000003C0((s32) ((u8 *) arg0 + 0x24));
     func_0002CD70((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -4714,7 +4714,7 @@ void func_0001BD80(M2C_UNK **arg0) {
 void func_0001BDA8(M2C_UNK **arg0) {
     *arg0 = &D_00059D20;
     func_0002CD70((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -4800,7 +4800,7 @@ void func_00015450(s32 arg0) {
     } else {
         func_0002D1AC(D_00049030, arg0);
     }
-    temp_v0 = _ZN3paf8PhWidget9FindChildEPKci(arg0, (M2C_UNK*) ("lftv_page195_group000_text000"), 0);
+    temp_v0 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) ((M2C_UNK*) ("lftv_page195_group000_text000")), 0));
     if (temp_v0 != NULL) {
         M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0x70)(temp_v0, 0xF, 0x20);
     }
@@ -4969,7 +4969,7 @@ void func_00016B20(M2C_UNK **arg0) {
 void func_00016B48(M2C_UNK **arg0) {
     *arg0 = &D_00043158;
     _ZN3paf10PhMenuListD2Ev();
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 s32 func_00016B80(u32 arg0) {
@@ -4999,8 +4999,8 @@ void func_0001CAD0(struct Unk_func_0001CAD0_0 *arg0) {
     temp_v0 = arg0->unk10;
     if (temp_v0 == 0) {
 
-    } else if (_ZN3paf9PhHandler9IsTimerCBEi(temp_v0, 0x3E8) != 0) {
-        _ZN3paf9PhHandler11KillTimerCBEi(arg0->unk10, 0x3E8);
+    } else if (((s32) ((paf::PhHandler *) (temp_v0))->paf::PhHandler::IsTimerCB(0x3E8)) != 0) {
+        ((paf::PhHandler *) (arg0->unk10))->paf::PhHandler::KillTimerCB(0x3E8);
         func_0002D99C(0, 0, 0, arg0);
     }
 }
@@ -5015,7 +5015,7 @@ void func_0001CB34(M2C_UNK **arg0) {
 void func_0001CB5C(M2C_UNK **arg0) {
     *arg0 = &D_00059E48;
     func_0002CD70((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -5094,7 +5094,7 @@ void func_0001D0B0(s32 arg0, s32 arg1, s32 arg2, u32 arg3) {
     s32 temp_s0;
     s32 temp_v0;
 
-    _ZN3paf9PhHandler11KillTimerCBEi(arg0, 0x3E9);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(0x3E9);
     if (D_0005F82C == NULL) {
 
     } else {
@@ -5209,7 +5209,7 @@ void func_0001DBF0(M2C_UNK **arg0) {
 void func_0001DC18(M2C_UNK **arg0) {
     *arg0 = &D_00059F28;
     func_0002CD70((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -5319,7 +5319,7 @@ void func_0001E260(M2C_UNK **arg0) {
 void func_0001E288(M2C_UNK **arg0) {
     *arg0 = &D_0005A080;
     func_0002CD70((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -5480,8 +5480,8 @@ void func_0001ED54(struct Unk_func_0001ED54_0 *arg0) {
     temp_v0 = arg0->unk10;
     if (temp_v0 == 0) {
 
-    } else if (_ZN3paf9PhHandler9IsTimerCBEi(temp_v0, 0x3E8) != 0) {
-        _ZN3paf9PhHandler11KillTimerCBEi(arg0->unk10, 0x3E8);
+    } else if (((s32) ((paf::PhHandler *) (temp_v0))->paf::PhHandler::IsTimerCB(0x3E8)) != 0) {
+        ((paf::PhHandler *) (arg0->unk10))->paf::PhHandler::KillTimerCB(0x3E8);
         func_0002D99C(0, 0, 0, arg0);
     }
 }
@@ -5496,7 +5496,7 @@ void func_0001EDB8(M2C_UNK **arg0) {
 void func_0001EDE0(M2C_UNK **arg0) {
     *arg0 = &D_0005A190;
     func_0002CD70((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -5619,7 +5619,7 @@ void func_0001FBE4(M2C_UNK **arg0) {
 void func_0001FC0C(M2C_UNK **arg0) {
     *arg0 = &D_0005A308;
     func_0002CD70((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -5790,7 +5790,7 @@ void func_00020A9C(M2C_UNK **arg0) {
 void func_00020AC4(M2C_UNK **arg0) {
     *arg0 = &D_0005A3F8;
     func_0002CD70((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -5876,7 +5876,7 @@ void func_0001AD84(s32 arg0, void *arg1) {
     if (!(((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80)) {
         if (D_0005F840 != 0) {
             if (M2C_FIELD(D_0005F840, u8 *, 0x24) != 0) {
-                _ZN3vsh12BusyIcon_IncEv();
+                vsh::BusyIcon_Inc();
                 InputDevice_PspPad_Lock();
                 M2C_FIELD(D_0005F840, s32 *, 0x28) = Job_Start(0, &func_0001B3D0, 0, -1, -1, &func_0001B470);
             }
@@ -5965,7 +5965,7 @@ void func_00022C48(M2C_UNK **arg0) {
 void func_00022CA0(M2C_UNK **arg0) {
     *arg0 = &D_0005A620;
     func_0002CD70((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -6020,7 +6020,7 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_0001BAEC);
 #if FW_VERSION < 270
 void func_0001BC48(s32 arg0, void *arg1) {
     if ((D_00049090 != NULL) && !(((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80)) {
-        _ZN3vsh12BusyIcon_IncEv();
+        vsh::BusyIcon_Inc();
         InputDevice_PspPad_Lock();
         M2C_FIELD(D_00049090, s32 *, 0x28) = Job_Start(0, &func_0001C1E8, 0, -1, -1, &func_0001C2E4);
     }
@@ -6189,7 +6189,7 @@ void func_00023754(M2C_UNK **arg0) {
     func_000003C0((s32) ((u8 *) arg0 + 0x30));
     func_000003C0((s32) ((u8 *) arg0 + 0x24));
     _ZN14Class_0005B860D2Ev((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -6199,7 +6199,7 @@ void func_00023754(M2C_UNK **arg0) {
     func_000003C0((s32) ((u8 *) arg0 + 0x30));
     func_000003C0((s32) ((u8 *) arg0 + 0x24));
     func_0002CD70((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 

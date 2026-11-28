@@ -7,7 +7,7 @@
 s32 func_00003ADC(void) {
     s32 temp_v0;
 
-    temp_v0 = _ZN3paf4View4FindEPKc(&D_000572A0);
+    temp_v0 = ((s32) paf::View::Find((char const*) (&D_000572A0)));
     if (temp_v0 != 0) {
         _ZN3paf4View6UnloadEPS0_PFvPKcE(temp_v0, (s32) &func_00003A28);
     }
