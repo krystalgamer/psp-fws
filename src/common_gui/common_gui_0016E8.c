@@ -237,11 +237,7 @@ s32 vsh::OptionMenu::IsOpen() {
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", func_00006DB8);
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_gui_0016E8", _ZN3vsh10OptionMenu12ShadowRenderEv);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 282
 s32 *_ZN3vsh10OptionMenu12ShadowRenderEv(void) {
     return &D_0000826C;
 }
@@ -345,11 +341,7 @@ INCLUDE_ASM("nonmatchings/common_gui_0016E8", func_00002EDC);
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", func_00002F50);
 #endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/common_gui_0016E8", func_00002D38);
-#endif
-
-#if FW_VERSION >= 282 && FW_VERSION < 350
+#if FW_VERSION >= 282
 void func_00002D38(M2C_UNK **arg0) {
     *arg0 = &D_000037F0;
     _ZdlPv(arg0);
