@@ -6135,7 +6135,34 @@ INCLUDE_ASM("nonmatchings/umdman", func_000066A8);
 #if FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/umdman", func_00008F0C);
 
-INCLUDE_ASM("nonmatchings/umdman", func_00009018);
+s32 func_00009018(u32 a0, SceUmdSpkParam *param) {
+    u32 addr0 = (u32)param->addr[0];
+    u32 len0 = param->len[0];
+    u32 addr1 = (u32)param->addr[1];
+    u32 len1 = param->len[1];
+    u32 addr2 = (u32)param->addr[2];
+    u32 len2 = param->len[2];
+    u32 addr3 = (u32)param->addr[3];
+    u32 len3 = param->len[3];
+
+    __asm__ volatile("sync");
+    *(volatile u32 *)0xBDF00040 = __builtin_allegrex_ext(addr0, 0, 29);
+    *(volatile u32 *)0xBDF00044 = len0;
+    __asm__ volatile("sync");
+    *(volatile u32 *)0xBDF00048 = __builtin_allegrex_ext(addr1, 0, 29);
+    *(volatile u32 *)0xBDF0004C = len1;
+    __asm__ volatile("sync");
+    *(volatile u32 *)0xBDF00050 = __builtin_allegrex_ext(addr2, 0, 29);
+    *(volatile u32 *)0xBDF00054 = len2;
+    __asm__ volatile("sync");
+    *(volatile u32 *)0xBDF00058 = __builtin_allegrex_ext(addr3, 0, 29);
+    *(volatile u32 *)0xBDF0005C = len3;
+    __asm__ volatile("sync");
+    __asm__ volatile("sync");
+    *(volatile u32 *)0xBDF00090 = a0;
+    __asm__ volatile("sync");
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 201
@@ -6157,7 +6184,34 @@ INCLUDE_ASM("nonmatchings/umdman", func_00006968);
 #endif
 
 #if FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/umdman", func_00009138);
+s32 func_00009138(u32 a0, SceUmdSpkParam *param) {
+    u32 addr0 = (u32)param->addr[0];
+    u32 len0 = param->len[0];
+    u32 addr1 = (u32)param->addr[1];
+    u32 len1 = param->len[1];
+    u32 addr2 = (u32)param->addr[2];
+    u32 len2 = param->len[2];
+    u32 addr3 = (u32)param->addr[3];
+    u32 len3 = param->len[3];
+
+    __asm__ volatile("sync");
+    *(volatile u32 *)0xBDF00040 = __builtin_allegrex_ext(addr0, 0, 29);
+    *(volatile u32 *)0xBDF00044 = len0;
+    __asm__ volatile("sync");
+    *(volatile u32 *)0xBDF00048 = __builtin_allegrex_ext(addr1, 0, 29);
+    *(volatile u32 *)0xBDF0004C = len1;
+    __asm__ volatile("sync");
+    *(volatile u32 *)0xBDF00050 = __builtin_allegrex_ext(addr2, 0, 29);
+    *(volatile u32 *)0xBDF00054 = len2;
+    __asm__ volatile("sync");
+    *(volatile u32 *)0xBDF00058 = __builtin_allegrex_ext(addr3, 0, 29);
+    *(volatile u32 *)0xBDF0005C = len3;
+    __asm__ volatile("sync");
+    __asm__ volatile("sync");
+    *(volatile u32 *)0xBDF00090 = a0;
+    __asm__ volatile("sync");
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/umdman", func_000091F8);
 

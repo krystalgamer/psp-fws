@@ -85,16 +85,10 @@ typedef struct {
     u8 pad6[0xA];
 } SceUmdModeParam;
 
-/* SPK command parameter block (sceUmdManSPKSetupCmd) */
+/* SPK DMA descriptor block (sceUmdManSPKSetupCmd): four buffers -> 0xBDF00040.. (addr, len) pairs */
 typedef struct {
-    u8 *p0;
-    u8 *p4;
-    u8 *p8;
-    u8 *pC;
-    u32 size;
-    u32 unk14;
-    u32 unk18;
-    u32 unk1C;
+    u8 *addr[4];
+    u32 len[4];
 } SceUmdSpkParam;
 
 struct Unk_func_0000888C_0 {
@@ -385,8 +379,10 @@ s32 func_00008D8C(struct Unk_func_00008D8C_0 *arg0, struct Unk_func_00008D8C_1 *
 M2C_UNK *func_00008E58(void);
 s32 func_00008EC4(void);
 M2C_UNK *func_00008FE8(void);
+s32 func_00009018(u32 a0, SceUmdSpkParam *param);
 M2C_UNK *func_000090AC(void);
 s32 func_000090CC(SceUmdDrive *drive);
+s32 func_00009138(u32 a0, SceUmdSpkParam *param);
 M2C_UNK *func_0000995C(void);
 s32 func_00009968(void);
 s32 func_00009970(void);
