@@ -28,7 +28,7 @@ s32 module_start(void) {
 }
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION < 310
 s32 module_reboot_before(void) {
     if (D_00000930.mutex >= 0) {
         sceKernelDeleteSema(D_00000930.mutex);
@@ -45,7 +45,7 @@ INCLUDE_ASM("nonmatchings/clockgen", module_reboot_before);
 INCLUDE_ASM("nonmatchings/clockgen", sceClockgenInit);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION < 310
 s32 sceClockgenEnd(void) {
     if (D_00000930.mutex >= 0) {
         sceKernelDeleteSema(D_00000930.mutex);
