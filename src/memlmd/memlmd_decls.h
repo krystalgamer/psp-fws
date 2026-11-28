@@ -26,6 +26,7 @@ void memlmd_6A811217(s32 arg0, s32 arg1, s32 arg2);
 void memlmd_7CF1CD3E(s32 arg0, s32 arg1, s32 arg2);
 void module_reboot_before(void);
 void module_start(void);
+s32 sceKernelPollSema(SceUID id, s32 signal);
 s32 sceKernelReleaseIntrHandler(s32);
 s32 sceKernelSignalSema(SceUID id, s32 signal);
 s32 sceKernelUnregisterSysEventHandler(void *);

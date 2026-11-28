@@ -1,6 +1,6 @@
 /* compiler[352]: 1.9.2 */
 /* cflags[352]: -O2 -frename-registers -mext */
-/* cflags[100,102,103]: -O2 */
+/* cflags[100,102,103,152]: -O2 */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "memlmd_decls.h"
@@ -162,7 +162,7 @@ INCLUDE_ASM("nonmatchings/memlmd", func_000015E8);
 
 INCLUDE_ASM("nonmatchings/memlmd", func_00001760);
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 sceUtilsBufferCopy(void *inbuf, void *outbuf, s32 cmd) {
     s32 ret = -1;
 
@@ -194,11 +194,27 @@ s32 sceUtilsBufferCopyByPolling(void *inbuf, void *outbuf, s32 cmd) {
 end:
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/memlmd", sceUtilsBufferCopyByPolling);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION == 152
+s32 sceUtilsBufferCopyByPolling(void *inbuf, void *outbuf, s32 cmd) {
+    s32 ret = -1;
+
+    if (sceKernelPollSema(D_0000305C.sema, 1) != 0)
+        goto end;
+    func_00001218(0x80, 1);
+    ret = func_000015E8(inbuf, 0, outbuf, 0, cmd, 1);
+    func_00001218(0x80, 0);
+    if (sceKernelSignalSema(D_0000305C.sema, 1) != 0)
+        ret = -1;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/memlmd", sceUtilsBufferCopyByPolling);
+#else
 s32 sceUtilsBufferCopyWithRange(void *inbuf, SceSize insize, void *outbuf, s32 outsize, s32 cmd) {
     s32 ret = -1;
 
@@ -212,7 +228,9 @@ s32 sceUtilsBufferCopyWithRange(void *inbuf, SceSize insize, void *outbuf, s32 o
 end:
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/memlmd", sceUtilsBufferCopyWithRange);
 #endif
 
@@ -230,7 +248,25 @@ s32 sceUtilsBufferCopyByPollingWithRange(void *inbuf, SceSize insize, void *outb
 end:
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION == 152
+s32 sceUtilsBufferCopyByPollingWithRange(void *inbuf, SceSize insize, void *outbuf, s32 outsize, s32 cmd) {
+    s32 ret = -1;
+
+    if (sceKernelPollSema(D_0000305C.sema, 1) != 0)
+        goto end;
+    func_00001218(0x80, 1);
+    ret = func_000015E8(inbuf, insize, outbuf, outsize, cmd, 0);
+    func_00001218(0x80, 0);
+    if (sceKernelSignalSema(D_0000305C.sema, 1) != 0)
+        ret = -1;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/memlmd", sceUtilsBufferCopyByPollingWithRange);
 #endif
 
