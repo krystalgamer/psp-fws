@@ -278,8 +278,7 @@ struct in_multi *func_00012108(struct in_addr *ap, struct ifnet *ifp) {
         ((struct sockaddr_in *)&ifr.ifr_addr)->sin_len = sizeof(struct sockaddr_in);
         ((struct sockaddr_in *)&ifr.ifr_addr)->sin_family = AF_INET;
         ((struct sockaddr_in *)&ifr.ifr_addr)->sin_addr = *ap;
-        if ((ifp->if_ioctl == NULL) ||
-            (*ifp->if_ioctl)(ifp, 0x80206931, (void *)&ifr) != 0) {
+        if (IF_MULTI_IOCTL_FAILED(ifp, 0x80206931, (void *)&ifr)) {
             LIST_REMOVE(inm, inm_list);
             sceNetFreeInternal(inm);
             _sce_pspnet_splunlock(s);
@@ -333,8 +332,7 @@ struct in_multi *in_addmulti(struct in_addr *ap, struct ifnet *ifp) {
         ((struct sockaddr_in *)&ifr.ifr_addr)->sin_len = sizeof(struct sockaddr_in);
         ((struct sockaddr_in *)&ifr.ifr_addr)->sin_family = AF_INET;
         ((struct sockaddr_in *)&ifr.ifr_addr)->sin_addr = *ap;
-        if ((ifp->if_ioctl == NULL) ||
-            (*ifp->if_ioctl)(ifp, 0x80206931, (void *)&ifr) != 0) {
+        if (IF_MULTI_IOCTL_FAILED(ifp, 0x80206931, (void *)&ifr)) {
             LIST_REMOVE(inm, inm_list);
             sceNetFreeInternal(inm);
             _sce_pspnet_splunlock(s);
@@ -363,7 +361,7 @@ void in_delmulti(struct in_multi *inm) {
             _sce_pspnet_ifafree(&inm->inm_ia->ia_ifa);
         ((struct sockaddr_in *)&ifr.ifr_addr)->sin_family = AF_INET;
         ((struct sockaddr_in *)&ifr.ifr_addr)->sin_addr = inm->inm_addr;
-        (*inm->inm_ifp->if_ioctl)(inm->inm_ifp, 0x80206932, (void *)&ifr);
+        IF_MULTI_IOCTL(inm->inm_ifp, 0x80206932, (void *)&ifr);
         sceNetFreeInternal(inm);
     }
     _sce_pspnet_splunlock(s);

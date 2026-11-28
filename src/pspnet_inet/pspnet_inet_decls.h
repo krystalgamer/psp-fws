@@ -1727,6 +1727,16 @@ struct SceNetInetWaiter *_sce_pspnet_thread_enter(void);
 #endif
 #define SSIZEOF(x) SCMP(sizeof(x))
 
+/* SCE 2.01+: multicast ioctls go through pspnet (sceNet_lib_E9D457B6) instead of ifp->if_ioctl */
+s32 sceNet_lib_E9D457B6(struct ifnet *ifp, u32 cmd, void *data);
+#if FW_VERSION >= 201
+#define IF_MULTI_IOCTL(ifp, cmd, d) sceNet_lib_E9D457B6((ifp), (cmd), (d))
+#define IF_MULTI_IOCTL_FAILED(ifp, cmd, d) (sceNet_lib_E9D457B6((ifp), (cmd), (d)) < 0)
+#else
+#define IF_MULTI_IOCTL(ifp, cmd, d) (*(ifp)->if_ioctl)((ifp), (cmd), (d))
+#define IF_MULTI_IOCTL_FAILED(ifp, cmd, d) (((ifp)->if_ioctl == NULL) || (*(ifp)->if_ioctl)((ifp), (cmd), (d)) != 0)
+#endif
+
 struct SceTailqHead {
     void *tqh_first;
     void **tqh_last;
