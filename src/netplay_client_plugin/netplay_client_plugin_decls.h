@@ -17,6 +17,12 @@ namespace vsh {
     int ShowButtonNavigation_Enter(bool);
 }
 }
+extern "C++" {
+namespace vsh {
+    int BusyIcon_Inc();
+    int GetString_Back();
+}
+}
 #endif
 
 struct Unk_func_00004BA8_0 {
@@ -172,21 +178,11 @@ extern s32 func_00002528;
 s32 Job_Cancel(M2C_UNK, s32);
 M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, s32, M2C_UNK, M2C_UNK, M2C_UNK *);
 M2C_UNK _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(M2C_UNK *, s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
-M2C_UNK _ZN3paf4View12PageActivateEPKc(void *self, char *);
-M2C_UNK _ZN3paf4View12PageCloseAllEv(s32);
-s32 _ZN3paf4View4FindEPKc(M2C_UNK *);
-s32 _ZN3paf4View8PageOpenEPKcii(s32, s32, s32, s32);
 M2C_UNK _ZN3paf4View9PageCloseEPKc(s32);
-s32 _ZN3paf6Module12SetInterfaceEiPv(s32, s32, s32);
-void **_ZN3paf8PhWidget9FindChildEPKci(s32, M2C_UNK *, M2C_UNK);
 M2C_UNK _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(s32, M2C_UNK, M2C_UNK *, M2C_UNK);
-M2C_UNK _ZN3vsh12BusyIcon_IncEv(void);
 s32 _ZN3vsh14GetString_BackE6Locale(M2C_UNK);
-s32 _ZN3vsh14GetString_BackEv(void);
 M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
-void **_ZNK3paf4View10FindWidgetEPKc(s32, M2C_UNK *);
 M2C_UNK _ZNK3paf4View8PageRootEPKc(s32);
-M2C_UNK _ZdlPv(M2C_UNK **);
 M2C_UNK func_00000000(...);
 void func_0000015C(void);
 u8 func_000001D4(void);
