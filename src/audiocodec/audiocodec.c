@@ -1,3 +1,4 @@
+/* cflags[201]: -O2 -frename-registers */
 /* cflags[152]: -Os -frename-registers */
 /* cflags[100,102,103]: -O2 -frename-registers */
 /* cflags[150]: -Os -frename-registers */
@@ -17,7 +18,7 @@ INCLUDE_ASM("nonmatchings/audiocodec", sceAudiocodecDecode);
 
 INCLUDE_ASM("nonmatchings/audiocodec", sceAudiocodecGetInfo);
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 s32 sceAudiocodec_6CD2A861(u32 *buf, s32 type, s32 *out) {
     u32 oldK1;
     s32 ret;
@@ -41,11 +42,11 @@ s32 sceAudiocodec_6CD2A861(u32 *buf, s32 type, s32 *out) {
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 260
+#if FW_VERSION == 250
 INCLUDE_ASM("nonmatchings/audiocodec", sceAudiocodec_6CD2A861);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 s32 sceAudiocodecAlcExtendParameter(u32 *buf, s32 type, s32 *out) {
     u32 oldK1;
     s32 ret;
@@ -107,9 +108,7 @@ INCLUDE_ASM("nonmatchings/audiocodec", func_000007D4);
 INCLUDE_ASM("nonmatchings/audiocodec", func_000008B4);
 
 INCLUDE_ASM("nonmatchings/audiocodec", func_00000970);
-#endif
 
-#if FW_VERSION < 201
 s32 func_00000A58(s32 a, s32 b) {
     s32 ret = 0;
 
@@ -117,13 +116,7 @@ s32 func_00000A58(s32 a, s32 b) {
         ret = D_00000D1C[a / 2][b];
     return ret;
 }
-#endif
 
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/audiocodec", func_00000A58);
-#endif
-
-#if FW_VERSION < 201
 s32 func_00000AAC(s32 a, s32 b) {
     s32 ret = 0;
 
@@ -131,13 +124,7 @@ s32 func_00000AAC(s32 a, s32 b) {
         ret = D_00000D94[a][b];
     return ret;
 }
-#endif
 
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/audiocodec", func_00000AAC);
-#endif
-
-#if FW_VERSION < 250
 s32 sceAudiocodecStartEntry(void) {
     return 0;
 }
