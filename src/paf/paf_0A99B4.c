@@ -957,11 +957,29 @@ s32 func_0006664C(void) {
 
 #if FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/paf_0A99B4", func_00066654);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/paf_0A99B4", func_00066674);
+#endif
 
+#if FW_VERSION == 100
+void func_00066674(s32 arg0, s32 arg1, s32 arg2) {
+    sce_paf_private_malloc(arg1 * arg2);
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/paf_0A99B4", func_00066694);
+#endif
 
+#if FW_VERSION == 100
+void func_00066694(s32 arg0, s32 arg1) {
+    sce_paf_private_free(arg1);
+}
+#endif
+
+#if FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/paf_0A99B4", func_000666B0);
 #endif
 

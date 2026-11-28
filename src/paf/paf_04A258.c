@@ -246,8 +246,16 @@ void func_0003A3C8(void *arg0) {
 }
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_04A258", _ZN14Class_00126EC8D2Ev);
+#endif
+
+#if FW_VERSION == 100
+s32 _ZN14Class_00126EC8D2Ev(s32 arg0) {
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 **, 0) = &D_00126EC8;
+    return (s32) &D_00126EC8;
+}
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
@@ -2378,8 +2386,30 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_00053E2C);
 INCLUDE_ASM("nonmatchings/paf_04A258", func_00053E6C);
 #endif
 
-#if FW_VERSION < 200
+#if FW_VERSION >= 150 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_04A258", func_00043228);
+#endif
+
+#if FW_VERSION == 100
+s32 func_00043228(s32 arg0, s32 arg1, u32 arg2, s32 arg3, u32 arg4) {
+    s32 var_a0;
+    u32 temp_a1;
+    u32 var_a4;
+
+    var_a4 = arg4;
+    temp_a1 = arg1 & arg3;
+    var_a0 = 0;
+    if (arg2 < var_a4) {
+        do {
+            var_a4 -= arg2;
+            var_a0 |= temp_a1 << var_a4;
+        } while (arg2 < var_a4);
+    }
+    if (var_a4 != 0) {
+        var_a0 |= temp_a1 >> (arg2 - var_a4);
+    }
+    return var_a0;
+}
 #endif
 
 #if FW_VERSION == 282

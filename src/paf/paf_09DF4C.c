@@ -277,9 +277,21 @@ void func_0009EAD4(struct Unk_func_0009EAD4_0 *arg0) {
     arg0->unk42C = temp_s1;
 }
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_09DF4C", func_0009EB14);
+#else
+void func_0009EB14(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    sce_paf_private_memcpy(arg1, arg2, arg3);
+}
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_09DF4C", func_0009EB38);
+#else
+void func_0009EB38(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    sce_paf_private_memset(arg1, arg2, arg3);
+}
+#endif
 
 void func_0009EB5C(struct Unk_func_0009EB5C_0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     arg0->unk600 = arg1;
@@ -353,9 +365,29 @@ INCLUDE_ASM("nonmatchings/paf_09DF4C", func_000A0900);
 
 INCLUDE_ASM("nonmatchings/paf_09DF4C", png_set_read_fn);
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_09DF4C", func_000A0B68);
+#else
+s32 func_000A0B68(s32 arg0) {
+    s32 temp_v0;
 
+    temp_v0 = M2C_FIELD(arg0, s32 *, 0x430) | 0x400;
+    M2C_FIELD(arg0, s32 *, 0x430) = temp_v0;
+    return temp_v0;
+}
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_09DF4C", func_000A0B78);
+#else
+s32 func_000A0B78(s32 arg0) {
+    s32 temp_v0;
+
+    temp_v0 = M2C_FIELD(arg0, s32 *, 0x430) | 0x40000;
+    M2C_FIELD(arg0, s32 *, 0x430) = temp_v0;
+    return temp_v0;
+}
+#endif
 
 INCLUDE_RODATA("nonmatchings/paf_09DF4C", D_0019340C);
 
@@ -469,8 +501,18 @@ void func_00058314(void *arg0) {
 }
 #endif
 
-#if FW_VERSION != 280
+#if (FW_VERSION >= 150 && FW_VERSION < 280) || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_09DF4C", func_000A15C8);
+#endif
+
+#if FW_VERSION == 100
+s32 func_000A15C8(s32 arg0) {
+    s32 temp_v0;
+
+    temp_v0 = M2C_FIELD(arg0, s32 *, 0x430) | 0x1000;
+    M2C_FIELD(arg0, s32 *, 0x430) = temp_v0;
+    return temp_v0;
+}
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
@@ -495,7 +537,17 @@ void func_000A15E0(struct Unk_func_000A15E0_0 *arg0) {
 }
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_09DF4C", func_000A15F8);
+#else
+s32 func_000A15F8(s32 arg0) {
+    s32 temp_v0;
+
+    temp_v0 = M2C_FIELD(arg0, s32 *, 0x430) | 0x4000;
+    M2C_FIELD(arg0, s32 *, 0x430) = temp_v0;
+    return temp_v0;
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_09DF4C", func_000A1608);
 
