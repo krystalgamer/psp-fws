@@ -908,7 +908,34 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl", func_00000B24);
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl", func_000016AC);
 
-INCLUDE_ASM("nonmatchings/pspnet_apctl", func_00001914);
+s32 func_00001914(void) {
+    SceNetApctlCtx *ctx = &D_00011DD4;
+    s32 ret;
+
+    if ((ctx->flags & 1) == 0) {
+        sceNetApctlDisconnect();
+    }
+    sceKernelSetEventFlag(ctx->evf, 0x40);
+    if (ctx->thid >= 0) {
+        ret = sceKernelWaitThreadEnd(ctx->thid, NULL);
+        if (ret < 0) {
+            return ret;
+        }
+        sceKernelDeleteThread(ctx->thid);
+        sceNetFreeThreadinfo(ctx->thid);
+        ctx->thid = -1;
+    }
+    if (ctx->evf >= 0) {
+        sceKernelDeleteEventFlag(ctx->evf);
+        ctx->evf = -1;
+    }
+    if (ctx->sema >= 0) {
+        sceKernelDeleteSema(ctx->sema);
+        ctx->sema = -1;
+    }
+    func_00001BC0();
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl", func_000019DC);
 
