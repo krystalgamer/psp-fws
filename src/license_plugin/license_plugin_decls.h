@@ -10,6 +10,19 @@
 extern "C" {
 #endif
 
+#ifdef __cplusplus
+extern "C++" {
+namespace vsh {
+    int BusyIcon_Inc();
+}
+}
+class PageManager {
+public:
+    int Exit();
+    static int Clear();
+};
+#endif
+
 struct Unk_func_00005468_1 {
     u8 pad0[0x4];
     u16 unk4;
@@ -112,6 +125,13 @@ struct Unk_func_0000778C_0 {
     s32 unk4;
 };
 
+#ifndef __cplusplus
+typedef struct PageManager PageManager;
+struct PageManager {
+    void *vptr;
+};
+#endif
+
 extern M2C_UNK D_0000F498;
 extern M2C_UNK D_0000F890;
 extern M2C_UNK D_0000FE54;
@@ -133,16 +153,9 @@ extern M2C_UNK func_000053B0;
 
 M2C_UNK InputDevice_PspPad_Lock(...);
 M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, s32 *, M2C_UNK, M2C_UNK, M2C_UNK *);
-M2C_UNK _ZN11PageManager4ExitEv(void *);
-M2C_UNK _ZN11PageManager5ClearEv(void);
 M2C_UNK _ZN3paf4View12PageActivateEPKc(s32);
-s32 _ZN3paf4View8PageOpenEPKcii(s32, s32, s32, s32);
 M2C_UNK _ZN3paf4View9PageCloseEPKc(s32);
-s32 _ZN3paf6Module12SetInterfaceEiPv(s32, s32, s32);
-M2C_UNK _ZN3vsh12BusyIcon_IncEv(void);
 M2C_UNK _ZNK3paf4View8PageRootEPKc(s32);
-M2C_UNK _ZdlPv(void *);
-s32 *_Znwj(M2C_UNK);
 void func_000003B4(void);
 void func_000003D4(s32 arg0);
 s32 func_00000478(s32 arg0);

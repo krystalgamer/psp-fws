@@ -26,10 +26,10 @@ void func_000003D4(s32 arg0) {
 
     InputDevice_PspPad_Lock();
     D_00010048 = arg0;
-    temp_v0 = _Znwj(4);
+    temp_v0 = ((s32 *) operator new((unsigned int) (4)));
     *temp_v0 = 0;
     Job_Start(0, &func_0000015C, temp_v0, -1, -1, &func_00000330);
-    _ZN3vsh12BusyIcon_IncEv();
+    vsh::BusyIcon_Inc();
 }
 
 INCLUDE_ASM("nonmatchings/license_plugin", func_00000438);
@@ -74,7 +74,7 @@ void func_00000608(void) {
 #endif
 
 void func_00000644(s32 arg0) {
-    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_0000FE54);
+    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_0000FE54));
 }
 
 INCLUDE_ASM("nonmatchings/license_plugin", func_00000668);
@@ -93,7 +93,7 @@ INCLUDE_ASM("nonmatchings/license_plugin", func_0000099C);
 
 void func_000009F8(M2C_UNK **arg0) {
     *arg0 = &D_0000F498;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/license_plugin", func_00000A20);
@@ -389,7 +389,7 @@ INCLUDE_ASM("nonmatchings/license_plugin", func_00004850);
 
 void func_00004914(M2C_UNK **arg0) {
     *arg0 = &D_0000F890;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/license_plugin", func_0000493C);
@@ -630,7 +630,7 @@ void func_000071B4(struct Unk_func_000071B4_0 *arg0) {
     func_00007680((u8 *)arg0 + 0x5C, 0);
     func_00007680((u8 *)arg0 + 0x60, 0);
     arg0->unk30 = -1;
-    _ZN11PageManager4ExitEv(arg0);
+    ((PageManager *) (arg0))->PageManager::Exit();
 }
 
 INCLUDE_ASM("nonmatchings/license_plugin", func_00007274);
@@ -642,7 +642,7 @@ void func_000072A0(struct Unk_func_000072A0_0 *arg0, s32 arg1) {
 
 void func_000072C0(struct Unk_func_000072C0_0 *arg0) {
     arg0->unk30 = -1;
-    _ZN11PageManager5ClearEv();
+    PageManager::Clear();
 }
 
 INCLUDE_ASM("nonmatchings/license_plugin", func_000072E4);
@@ -686,7 +686,7 @@ s32 func_00007728(struct Unk_func_00007728_0 *arg0) {
 }
 
 void func_00007730(void *arg0, s32 arg1) {
-    _ZN3paf4View8PageOpenEPKcii(M2C_FIELD(arg0, s32 *, 4), arg1, 0, 0);
+    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageOpen((char const*) (arg1), 0, 0);
 }
 
 void func_00007754(struct Unk_func_00007754_0 *arg0) {
