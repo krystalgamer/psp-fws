@@ -165,10 +165,10 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000001AC);
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000001E4);
 
 s32 func_000001F0(void) {
-    _ZN3paf4View8PageOpenEPKcii(D_00003D10, (s32) &D_0000375C, 0, 0);
-    _ZN3paf4View12PageActivateEPKc((void *) D_00003D10, &D_0000375C);
-    _ZN3paf4View8PageOpenEPKcii(D_00003D10, (s32) &D_00003770, 0, 0);
-    _ZN3paf4View12PageActivateEPKc((void *) D_00003D10, &D_00003770);
+    ((paf::View *) (D_00003D10))->paf::View::PageOpen((char const*) ((s32) &D_0000375C), 0, 0);
+    ((paf::View *) ((void *) D_00003D10))->paf::View::PageActivate((char const*) (&D_0000375C));
+    ((paf::View *) (D_00003D10))->paf::View::PageOpen((char const*) ((s32) &D_00003770), 0, 0);
+    ((paf::View *) ((void *) D_00003D10))->paf::View::PageActivate((char const*) (&D_00003770));
     return 0;
 }
 #endif
@@ -219,11 +219,11 @@ void func_000004D0(void) {
 
 #if FW_VERSION < 350
 void func_000004DC(s32 arg0) {
-    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_00004570);
+    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_00004570));
 }
 #else
 void func_000004DC(s32 arg0) {
-    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_00004588);
+    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_00004588));
 }
 #endif
 
@@ -273,9 +273,9 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00000834);
 
 #if FW_VERSION >= 350
 void func_00000678(s32 arg0, s32 arg1) {
-    _ZN3paf4View9PageCloseEPKc(D_000045F0, arg0);
-    _ZN3paf4View8PageOpenEPKcii(D_000045F0, arg1, 0, 0);
-    _ZN3paf4View12PageActivateEPKc(D_000045F0, arg1);
+    ((paf::View *) (D_000045F0))->paf::View::PageClose((char const*) (arg0));
+    ((paf::View *) (D_000045F0))->paf::View::PageOpen((char const*) (arg1), 0, 0);
+    ((paf::View *) (D_000045F0))->paf::View::PageActivate((char const*) (arg1));
 }
 #endif
 
@@ -600,7 +600,7 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000015BC);
 void func_00001790(s32 arg0) {
     void *sp0;
     D_00004160 = 4;
-    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, _ZN3vsh16GetString_CancelEv());
+    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, ((s32) vsh::GetString_Cancel()));
     func_000017D0(&sp0);
     vsh::ShowButtonNavigation_Enter((bool) 0);
     Job_Start(0, &func_00000E6C, arg0, -1, -1, &func_00000FD8);
@@ -611,7 +611,7 @@ void func_00001790(s32 arg0) {
 void func_00001790(s32 arg0) {
     void *sp0;
     D_00004160 = 4;
-    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, scePaf_BB3CBD19(_ZN3paf4View4FindEPKc(&D_000037C0), &D_000037E4, -1));
+    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, scePaf_BB3CBD19(((s32) paf::View::Find((char const*) (&D_000037C0))), &D_000037E4, -1));
     func_000017D0(&sp0);
     vsh::ShowButtonNavigation_Enter((bool) 0);
     Job_Start(0, &func_00000E6C, arg0, -1, -1, &func_00000FD8);
@@ -704,8 +704,8 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00000F58);
 
 #if FW_VERSION >= 350
 s32 func_00001048(void) {
-    _ZN3paf5SleepEi(0xC8);
-    _ZN3paf4View12PageCloseAllEv(D_000045F0);
+    paf::Sleep(0xC8);
+    ((paf::View *) (D_000045F0))->paf::View::PageCloseAll();
     func_00002A38();
     return 0;
 }
@@ -713,8 +713,8 @@ s32 func_00001048(void) {
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
 s32 func_00001048(void) {
-    _ZN3paf5SleepEi(0xC8);
-    _ZN3paf4View12PageCloseAllEv(D_000045D0);
+    paf::Sleep(0xC8);
+    ((paf::View *) (D_000045D0))->paf::View::PageCloseAll();
     func_00002A38();
     return 0;
 }
@@ -748,7 +748,7 @@ void func_00001724(void) {
 void func_0000172C(s32 arg0) {
     void *sp0;
     D_000045E4 = 4;
-    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, _ZN3vsh16GetString_CancelEv());
+    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, ((s32) vsh::GetString_Cancel()));
     func_000017D0(&sp0);
     vsh::ShowButtonNavigation_Enter((bool) 0);
     Job_Start(0, &func_00000E38, arg0, -1, -1, &func_00000F58);
@@ -930,16 +930,16 @@ s32 func_00001EF8(struct Unk_func_00001EF8_0 *arg0) {
 #endif
 
 void func_00001F00(void *arg0, s32 arg1) {
-    _ZN3paf4View8PageOpenEPKcii(M2C_FIELD(arg0, s32 *, 4), arg1, 0, 0);
+    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageOpen((char const*) (arg1), 0, 0);
 }
 
 #if FW_VERSION < 282
 void func_00001A98(void *arg0, s32 arg1) {
-    _ZN3paf4View12PageActivateEPKc(M2C_FIELD(arg0, s32 *, 4), arg1);
+    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageActivate((char const*) (arg1));
 }
 
 void func_00001AB4(void *arg0, s32 arg1) {
-    _ZN3paf4View9PageCloseEPKc(M2C_FIELD(arg0, s32 *, 4), arg1);
+    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageClose((char const*) (arg1));
 }
 
 void func_00001AD0(void *arg0) {
@@ -947,11 +947,11 @@ void func_00001AD0(void *arg0) {
 }
 #else
 void func_00001F24(struct Unk_func_00001F24_0 *arg0, s32 arg1) {
-    _ZN3paf4View12PageActivateEPKc(arg0->unk4, arg1);
+    ((paf::View *) (arg0->unk4))->paf::View::PageActivate((char const*) (arg1));
 }
 
 void func_00001F40(struct Unk_func_00001F40_0 *arg0, s32 arg1) {
-    _ZN3paf4View9PageCloseEPKc(arg0->unk4, arg1);
+    ((paf::View *) (arg0->unk4))->paf::View::PageClose((char const*) (arg1));
 }
 
 void func_00001F5C(struct Unk_func_00001F5C_0 *arg0) {
@@ -967,7 +967,7 @@ void func_00001F78(M2C_UNK **arg0) {
 void func_00001FA0(M2C_UNK **arg0) {
     *arg0 = &D_00004490;
     func_000005FC((s32) ((u8 *) arg0 + 0x20));
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -1154,13 +1154,13 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000032A0);
 
 #if FW_VERSION < 282
 void func_000025E4(void *arg0) {
-    _ZN3paf4View12PageCloseAllEv(M2C_FIELD(arg0, s32 *, 4));
+    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageCloseAll();
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     func_00003558(arg0 + 0x20);
 }
 #else
 void func_000032C0(struct Unk_func_000032C0_0 *arg0) {
-    _ZN3paf4View12PageCloseAllEv(arg0->unk4);
+    ((paf::View *) (arg0->unk4))->paf::View::PageCloseAll();
     arg0->unk1C = 0;
     func_00003558((u8 *)arg0 + 0x20);
 }
@@ -1220,5 +1220,5 @@ void func_0000399C(M2C_UNK **arg0) {
 void func_000039C4(s32 **arg0) {
     *arg0 = &D_00004490;
     func_000005FC((s32) ((u8 *) arg0 + 0x20));
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
