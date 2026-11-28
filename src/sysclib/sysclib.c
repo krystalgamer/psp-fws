@@ -55,7 +55,20 @@ INCLUDE_ASM("nonmatchings/sysclib", func_000007A8);
 
 INCLUDE_ASM("nonmatchings/sysclib", strcat);
 
-INCLUDE_ASM("nonmatchings/sysclib", strcspn);
+u32 strcspn(const char *s, const char *set) {
+    const char *p = s;
+    const char *q;
+
+    for (; *p != '\0'; p++) {
+        for (q = set; *q != '\0'; q++) {
+            if (*q == *p)
+                break;
+        }
+        if (*q != '\0')
+            break;
+    }
+    return p - s;
+}
 
 char *index(const char *s, char c) {
     if (s == NULL)
@@ -82,11 +95,32 @@ char *rindex(const char *s, char c) {
     return NULL;
 }
 
-INCLUDE_ASM("nonmatchings/sysclib", strnlen);
+u32 strnlen(const char *s, u32 max) {
+    u32 i = 0;
+
+    if (s == NULL)
+        return 0;
+    for (; *s++ != '\0' && i < max; i++)
+        ;
+    return i;
+}
 
 INCLUDE_ASM("nonmatchings/sysclib", strpbrk);
 
-INCLUDE_ASM("nonmatchings/sysclib", strspn);
+u32 strspn(const char *s, const char *set) {
+    const char *p = s;
+    const char *q;
+
+    for (; *p != '\0'; p++) {
+        for (q = set; *q != '\0'; q++) {
+            if (*q == *p)
+                break;
+        }
+        if (*q == '\0')
+            break;
+    }
+    return p - s;
+}
 
 INCLUDE_ASM("nonmatchings/sysclib", strstr);
 
