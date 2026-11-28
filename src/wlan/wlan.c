@@ -1100,7 +1100,22 @@ INCLUDE_ASM("nonmatchings/wlan", sceWlanGPPrevEstablishActive);
 INCLUDE_ASM("nonmatchings/wlan", sceWlanDrv_driver_6D5C839E);
 #endif
 
+#if FW_VERSION < 150
+s32 sceWlanGPSend(s32 arg0, void *buf, u32 size) {
+    SceWlanSoftc *sc = D_000191B0;
+    s32 ret = 0;
+    u32 oldK1 = shiftK1();
+
+    if (k1IsUserMode() && ((((u32)buf | size | ((u32)buf + size)) >> 31) ^ 1) == 0)
+        ret = 0x80410D13;
+    else
+        func_00006258(sc, arg0, buf, size);
+    setK1(oldK1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/wlan", sceWlanGPSend);
+#endif
 
 #if FW_VERSION < 150
 s32 sceWlanGPRecv(s32 arg0, void *buf, u32 size, s32 *out) {
