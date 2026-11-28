@@ -790,8 +790,97 @@ s32 add_drive_name(char *buf, const char *name, s32 unit) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/fatmsmod", prErr);
+#if FW_VERSION == 260
+s32 prErr(s32 err) {
+    s32 ret;
+
+    switch (err) {
+    case 0x2:
+        return 0x80010002;
+    case 0x9:
+        return 0x80010009;
+    case 0xD:
+        return 0x8001000D;
+    case 0x11:
+        return 0x80010011;
+    case 0x16:
+        return 0x80010016;
+    case 0x18:
+        return 0x80010018;
+    case 0x1C:
+        return 0x8001001C;
+    case 0x1000:
+        ret = func_0000C108(0);
+        Kprintf("prfile_mod.c:%s:DFNC_ERR,0x%x \n", "prErr", ret);
+        if (ret < 0) {
+            return ret;
+        }
+        return 0x800002FF;
+    default:
+        return 0x800002FF;
+    }
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 260
+s32 prErr(s32 err) {
+    s32 ret;
+
+    switch (err) {
+    case 0x2:
+        return 0x80010002;
+    case 0x9:
+        return 0x80010009;
+    case 0xD:
+        return 0x8001000D;
+    case 0x11:
+        return 0x80010011;
+    case 0x16:
+        return 0x80010016;
+    case 0x18:
+        return 0x80010018;
+    case 0x1C:
+        return 0x8001001C;
+    case 0x1000:
+        ret = func_0000C108(0);
+        if (ret < 0) {
+            return ret;
+        }
+        return 0x800002FF;
+    default:
+        return 0x800002FF;
+    }
+}
+#endif
+
+#if FW_VERSION == 271
+s32 prErr(s32 err) {
+    switch (err) {
+    case 0x2:
+        return 0x80010002;
+    case 0x9:
+        return 0x80010009;
+    case 0xD:
+        return 0x8001000D;
+    case 0x11:
+        return 0x80010011;
+    case 0x16:
+        return 0x80010016;
+    case 0x18:
+        return 0x80010018;
+    case 0x1C:
+        return 0x8001001C;
+    case 0x1000:
+        Kprintf("prfile_mod.c:%s:SCE_ERROR_DFUNC\n", "prErr");
+        return 0x800002FF;
+    default:
+        if (err < 0) {
+            Kprintf("prfile_mod.c:%s:%04d:DFNC_ERR,0x%x \n", "prErr", 691, err);
+            return err;
+        }
+        return 0x800002FF;
+    }
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -868,9 +957,7 @@ s32 add_drive_name(char *buf, const char *name, s32 unit) {
 
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/fatmsmod", func_0000058C);
-#endif
 
-#if FW_VERSION >= 282
 s32 add_drive_name(char *buf, const char *name, s32 unit) {
     if (unit != 0) {
         return 0x80020001;
@@ -887,9 +974,125 @@ s32 add_drive_name(char *buf, const char *name, s32 unit) {
 }
 #endif
 
+#if FW_VERSION == 100
+s32 prErr(s32 err) {
+    s32 ret;
 
-#if FW_VERSION < 150 || FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/fatmsmod", prErr);
+    switch (err) {
+    case 0x2:
+        return 0x80010002;
+    case 0x9:
+        return 0x80010009;
+    case 0xD:
+        return 0x8001000D;
+    case 0x11:
+        return 0x80010011;
+    case 0x16:
+        return 0x80010016;
+    case 0x18:
+        return 0x80010018;
+    case 0x1C:
+        return 0x8001001C;
+    case 0x1000:
+        ret = func_0000C108(0);
+        Kprintf("prfile_mod.c:%s:DFNC_ERR,0x%x \n", "prErr", ret);
+        if (ret < 0) {
+            return ret;
+        }
+        return 0x800002FF;
+    default:
+        return 0x800002FF;
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 prErr(s32 err) {
+    s32 ret;
+
+    switch (err) {
+    case 0x2:
+        return 0x80010002;
+    case 0x9:
+        return 0x80010009;
+    case 0xD:
+        return 0x8001000D;
+    case 0x11:
+        return 0x80010011;
+    case 0x16:
+        return 0x80010016;
+    case 0x18:
+        return 0x80010018;
+    case 0x1C:
+        return 0x8001001C;
+    case 0x1000:
+        ret = func_0000C108(0);
+        if (ret < 0) {
+            return ret;
+        }
+        return 0x800002FF;
+    default:
+        return 0x800002FF;
+    }
+}
+#endif
+
+#if FW_VERSION == 282
+s32 prErr(s32 err) {
+    switch (err) {
+    case 0x2:
+        return 0x80010002;
+    case 0x9:
+        return 0x80010009;
+    case 0xD:
+        return 0x8001000D;
+    case 0x11:
+        return 0x80010011;
+    case 0x16:
+        return 0x80010016;
+    case 0x18:
+        return 0x80010018;
+    case 0x1C:
+        return 0x8001001C;
+    case 0x1000:
+        Kprintf("prfile_mod.c:%s:SCE_ERROR_DFUNC\n", "prErr");
+        return 0x800002FF;
+    default:
+        if (err < 0) {
+            Kprintf("prfile_mod.c:%s:%04d:DFNC_ERR,0x%x \n", "prErr", 691, err);
+            return err;
+        }
+        return 0x800002FF;
+    }
+}
+#endif
+
+#if FW_VERSION >= 300
+s32 prErr(s32 err) {
+    switch (err) {
+    case 0x2:
+        return 0x80010002;
+    case 0x9:
+        return 0x80010009;
+    case 0xD:
+        return 0x8001000D;
+    case 0x11:
+        return 0x80010011;
+    case 0x16:
+        return 0x80010016;
+    case 0x18:
+        return 0x80010018;
+    case 0x1C:
+        return 0x8001001C;
+    case 0x1000:
+        return 0x800002FF;
+    default:
+        if (err < 0) {
+            return err;
+        }
+        return 0x800002FF;
+    }
+}
 #endif
 
 #if FW_VERSION < 201
@@ -899,6 +1102,7 @@ INCLUDE_ASM("nonmatchings/fatmsmod", func_000009A0);
 #if FW_VERSION >= 282
 /* the C string rodata before this ends unaligned */
 __asm__(".section .rodata\n.align 2\n.section .text");
+
 INCLUDE_RODATA("nonmatchings/fatmsmod", D_00023B74);
 
 INCLUDE_ASM("nonmatchings/fatmsmod", func_000007E4);
