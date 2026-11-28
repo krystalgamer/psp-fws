@@ -375,7 +375,20 @@ s32 sceKernelDmaOpAssign(SceDmaOp *op, s32 chMask0, s32 chMask1, u32 config)
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/dmacman", _sceKernelDmaOpQueue);
+void _sceKernelDmaOpQueue(SceDmaOp *op) {
+    if (g_dmaQueueTail != NULL)
+        g_dmaQueueTail->next = op;
+    op->next = NULL;
+    op->prev = g_dmaQueueTail;
+    if (op->prev != NULL)
+        op->prev->next = op;
+    g_dmaQueueTail = op;
+    op->flag |= 1;
+    if (g_dmaQueueHead == NULL)
+        g_dmaQueueHead = op;
+    else
+        op->prev->next = op;
+}
 
 s32 sceKernelDmaOpEnQueue(SceDmaOp *op)
 {
