@@ -1036,7 +1036,7 @@ INCLUDE_ASM("nonmatchings/sysmem", func_00001C60);
 #endif
 
 #if FW_VERSION < 201
-SceUID func_00002190(s32 mpid, const char *name, s32 type, u32 size, u32 addr) {
+SceUID sceKernelAllocPartitionMemoryForUser(s32 mpid, const char *name, s32 type, u32 size, u32 addr) {
     SceSysmemPartitionInfo info;
     s32 ret;
     u32 oldK1;
@@ -1169,7 +1169,7 @@ INCLUDE_ASM("nonmatchings/sysmem", sceKernelSizeLockMemoryBlock);
 #endif
 
 #if FW_VERSION < 150
-s32 func_00003A1C(void *addr) {
+s32 _FreePartitionMemory(void *addr) {
     SceSysmemMemoryPartition *kpart = MpidToCB(1);
     SceSysmemMemoryPartition *part = func_0000109C((u32)addr);
     SceSysmemCtlBlk *ctl;
@@ -1189,7 +1189,7 @@ s32 func_00003A1C(void *addr) {
     return ret;
 }
 #else
-INCLUDE_ASM("nonmatchings/sysmem", func_00003A1C);
+INCLUDE_ASM("nonmatchings/sysmem", _FreePartitionMemory);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -1369,7 +1369,7 @@ INCLUDE_ASM("nonmatchings/sysmem", func_0000421C);
 s32 func_00003D50(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
     SceSysmemMemoryBlock *blk = UID_CB_TO_DATA(uid, g_MemBlockType, SceSysmemMemoryBlock);
     if (blk->addr != 0) {
-        s32 ret = func_00003A1C((void *)blk->addr);
+        s32 ret = _FreePartitionMemory((void *)blk->addr);
         if (ret != 0) {
             return ret;
         }
