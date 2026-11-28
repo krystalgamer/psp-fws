@@ -185,22 +185,12 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00009B90);
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00009C6C);
 #endif
 
-#if FW_VERSION == 282 || FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000A25C);
-#endif
-
-#if FW_VERSION < 150 || (FW_VERSION >= 300 && FW_VERSION < 350)
+#if FW_VERSION < 150 || FW_VERSION >= 282
 void func_0000A25C(s32 arg0) {
     _ZN3paf9PhHandler11KillTimerCBEi(arg0, 0xDC);
     _ZN3paf9PhHandler11KillTimerCBEi(arg0, 0xCC);
 }
-#endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000A290);
-#endif
-
-#if FW_VERSION == 100
 s32 func_0000A290(s32 arg0) {
     _ZN3paf9PhHandler11KillTimerCBEi(arg0, 0xC9);
     return _ZN3paf9PhHandler11KillTimerCBEi(arg0, 0xCA);
@@ -524,22 +514,22 @@ void func_0000AED4(struct Unk_func_0000AED4_0 *arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000AEE8);
 #endif
 
-#if FW_VERSION >= 102
-INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000AF30);
-#else
+#if FW_VERSION < 250
 void func_0000AF30(M2C_UNK **arg0, s32 arg1, s32 arg2) {
     _ZN14Class_0001FC80C2Eii(arg0, arg1, arg2);
     *arg0 = &D_00024F40;
 }
+#else
+INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000AF30);
 #endif
 
-#if FW_VERSION >= 102
-INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000AF60);
-#else
+#if FW_VERSION < 250
 void func_0000AF60(M2C_UNK **arg0, s32 arg1, s32 arg2) {
     _ZN14Class_0001FC80C2Eii(arg0, arg1, arg2);
     *arg0 = &D_00024F40;
 }
+#else
+INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000AF60);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -1062,7 +1052,10 @@ s32 func_0000CFD4(struct Unk_func_0000CFD4_0 *arg0) {
 #endif
 
 #if FW_VERSION >= 310
-INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000D1C8);
+void func_0000D1C8(s32 *arg0, s32 *arg1) {
+    *arg0 = *arg1;
+    _ZN3paf12SurfaceRCPtrINS_7SurfaceEE6AddRefEv(arg0);
+}
 #endif
 
 #if FW_VERSION >= 282
@@ -1073,16 +1066,14 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000D0B8);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000D108);
 
-#if FW_VERSION >= 102 && FW_VERSION < 310
-INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000D1C8);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 310
 void func_0000D1C8(s32 *arg0, s32 *arg1) {
     *arg0 = *arg1;
     _ZN3paf12SurfaceRCPtrINS_7SurfaceEE6AddRefEv(arg0);
 }
+#endif
 
+#if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000849C);
 #endif
 
