@@ -846,8 +846,150 @@ INCLUDE_RODATA("nonmatchings/isofs", D_00006128);
 
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/isofs", sceIsofsLookupDir);
+#endif
 
-INCLUDE_ASM("nonmatchings/isofs", sceIsofsGetPathTable);
+#if FW_VERSION < 103
+s32 sceIsofsGetPathTable(IsofsUnit *unit, u32 *req) {
+    s32 ret = 0;
+    s32 count;
+    lookupAssert(unit != NULL, D_000060FC, "sceIsofsGetPathTable", 0x1D9);
+    if (unit == NULL) {
+        return 0x80010016;
+    }
+    req[2] = unit->pathTableLbn;
+    req[4] = unit->pathTableSize;
+    req[6] = 0;
+    if (req[4] <= 0x800) {
+        req[3] = 1;
+        req[7] = 0x800;
+        req[5] = 0;
+    } else {
+        req[6] = 0;
+        if ((req[4] & 0x7FF) == 0) {
+            req[5] = unit->pathTableSize;
+            req[7] = 0;
+            req[3] = unit->pathTableSize >> 11;
+        } else {
+            req[7] = unit->pathTableSize & 0x7FF;
+            req[5] = unit->pathTableSize - req[7];
+            req[3] = (req[5] >> 11) + 1;
+        }
+    }
+    unit->pathTable = isofs_new_ptbl(unit, req, &ret);
+    if (unit->pathTable == NULL) {
+        return ret;
+    }
+    count = isofs_get_direc_count(unit->pathTable, unit->pathTableSize, &ret);
+    if (count <= 0) {
+        goto fail;
+    }
+    unit->pathTableEntryCount = count;
+    unit->paths = isofs_create_ptbl(unit, unit->pathTable, unit->pathTableSize, count, &ret);
+    if (unit->paths == NULL) {
+        goto fail;
+    }
+    ret = isofs_set_topend_dirsize(unit, req);
+    return ret;
+fail:
+    func_00001A4C(unit);
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 103
+s32 sceIsofsGetPathTable(IsofsUnit *unit, u32 *req) {
+    s32 ret = 0;
+    s32 count;
+    lookupAssert(unit != NULL, D_000060FC, "sceIsofsGetPathTable", 0x1D8);
+    if (unit == NULL) {
+        return 0x80010016;
+    }
+    req[2] = unit->pathTableLbn;
+    req[4] = unit->pathTableSize;
+    req[6] = 0;
+    if (req[4] <= 0x800) {
+        req[3] = 1;
+        req[7] = 0x800;
+        req[5] = 0;
+    } else {
+        req[6] = 0;
+        if ((req[4] & 0x7FF) == 0) {
+            req[5] = unit->pathTableSize;
+            req[7] = 0;
+            req[3] = unit->pathTableSize >> 11;
+        } else {
+            req[7] = unit->pathTableSize & 0x7FF;
+            req[5] = unit->pathTableSize - req[7];
+            req[3] = (req[5] >> 11) + 1;
+        }
+    }
+    unit->pathTable = isofs_new_ptbl(unit, req, &ret);
+    if (unit->pathTable == NULL) {
+        return ret;
+    }
+    count = isofs_get_direc_count(unit->pathTable, unit->pathTableSize, &ret);
+    if (count <= 0) {
+        goto fail;
+    }
+    unit->pathTableEntryCount = count;
+    unit->paths = isofs_create_ptbl(unit, unit->pathTable, unit->pathTableSize, count, &ret);
+    if (unit->paths == NULL) {
+        goto fail;
+    }
+    ret = isofs_set_topend_dirsize(unit, req);
+    return ret;
+fail:
+    func_00001A4C(unit);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceIsofsGetPathTable(IsofsUnit *unit, u32 *req) {
+    s32 ret = 0;
+    s32 count;
+    lookupAssert(unit != NULL, D_000060FC, "sceIsofsGetPathTable", 0x1DA);
+    if (unit == NULL) {
+        return 0x80010016;
+    }
+    req[2] = unit->pathTableLbn;
+    req[4] = unit->pathTableSize;
+    req[6] = 0;
+    if (req[4] <= 0x800) {
+        req[3] = 1;
+        req[7] = 0x800;
+        req[5] = 0;
+    } else {
+        req[6] = 0;
+        if ((req[4] & 0x7FF) == 0) {
+            req[5] = unit->pathTableSize;
+            req[7] = 0;
+            req[3] = unit->pathTableSize >> 11;
+        } else {
+            req[7] = unit->pathTableSize & 0x7FF;
+            req[5] = unit->pathTableSize - req[7];
+            req[3] = (req[5] >> 11) + 1;
+        }
+    }
+    unit->pathTable = isofs_new_ptbl(unit, req, &ret);
+    if (unit->pathTable == NULL) {
+        return ret;
+    }
+    count = isofs_get_direc_count(unit->pathTable, unit->pathTableSize, &ret);
+    if (count <= 0) {
+        goto fail;
+    }
+    unit->pathTableEntryCount = count;
+    unit->paths = isofs_create_ptbl(unit, unit->pathTable, unit->pathTableSize, count, &ret);
+    if (unit->paths == NULL) {
+        goto fail;
+    }
+    ret = isofs_set_topend_dirsize(unit, req);
+    return ret;
+fail:
+    func_00001A4C(unit);
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 103
