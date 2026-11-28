@@ -82,7 +82,13 @@ void func_0001737C(void *arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_016744", func_000173AC);
+#else
+void func_000173AC(void *arg0, s32 arg1, s32 arg2) {
+    _ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b(arg2 + 0xF0, (s32) &func_000179AC, arg2, M2C_FIELD(arg0, s32 *, 0x1C), 0, 0);
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_016744", func_000173DC);
 
