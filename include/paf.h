@@ -7,6 +7,7 @@
 #include "common.h"
 
 #ifdef __cplusplus
+namespace paf { class PhAppear; }
 namespace paf { class EventFunctionEntry; }
 inline void *operator new(unsigned int, void *p) { return p; }  /* no throw(): no NULL check */
 
@@ -68,6 +69,7 @@ public:
     void * FindChild(char const*, int);
     int UpdateState();
     int GetChild(int) const;
+    int DestroyWidget();
 };
 
 class View {
