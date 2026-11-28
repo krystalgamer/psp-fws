@@ -6,7 +6,40 @@
 #include "common.h"
 #include "led_decls.h"
 
+#if FW_VERSION < 271
+s32 func_00000000(void) {
+    SceLed *l;
+    s32 i;
+
+    for (i = 0; i < 2; i++) {
+        if (D_000008E0[i].mode == 3)
+            func_00000118(&D_000008E0[i]);
+    }
+    for (i = 0; i < 2; i++) {
+        l = &D_000008E0[i];
+        if (l->blinkTime > 0) {
+            l->blinkTime--;
+        } else if (l->blinkTime == 0) {
+            l->counter = 0;
+            l->onTime = 0;
+            l->offTime = 0;
+            if (l->endBlinkState == 0)
+                l->offTime = 1;
+            else
+                l->onTime = 1;
+        }
+        if (++l->counter >= l->onTime + l->offTime)
+            l->counter = 0;
+        if (l->counter < l->onTime)
+            sceGpioPortSet(1 << (i + 6));
+        else
+            sceGpioPortClear(1 << (i + 6));
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/led", func_00000000);
+#endif
 
 #if FW_VERSION >= 350
 INCLUDE_RODATA("nonmatchings/led", D_0000099C);
@@ -40,9 +73,160 @@ INCLUDE_RODATA("nonmatchings/led", D_00000A9C);
 
 INCLUDE_RODATA("nonmatchings/led", D_00000A90);
 
-#if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/led", func_00000118);
-#else
+#if FW_VERSION < 250
+s32 func_00000118(SceLed *led) {
+    u8 *ptr;
+    u8 cmd;
+
+    if (led->waitCount > 0 && --led->waitCount > 0)
+        return 0;
+    ptr = led->config;
+    while (ptr != NULL) {
+        cmd = *ptr++;
+        if ((s8)cmd >= 0) { /* sic: 1.00 treats bytes < 0x80 as wait counts */
+            led->waitCount = cmd & 0x7F;
+            goto out;
+        }
+        switch (cmd) {
+        case 0:
+            ptr = NULL;
+            goto out;
+        case 1:
+            led->savedConfig = ptr;
+            break;
+        case 2:
+            ptr = led->savedConfig;
+            break;
+        case 3:
+            if (led->index >= 4) {
+                ptr = NULL;
+                goto out;
+            }
+            led->controlCmds[led->index].numExecs = *ptr++;
+            led->controlCmds[led->index].customLedCmd = ptr;
+            led->index++;
+            break;
+        case 4:
+            if (led->index <= 0) {
+                ptr = NULL;
+                goto out;
+            }
+            led->controlCmds[led->index - 1].numExecs--;
+            if (led->controlCmds[led->index - 1].numExecs <= 0)
+                led->index--;
+            else
+                ptr = led->controlCmds[led->index].customLedCmd;
+            break;
+        case 0x10:
+            led->curLedMode = 1;
+            break;
+        case 0x11:
+            led->curLedMode = 0;
+            break;
+        case 0x12:
+            if (led->curLedMode == 1)
+                led->curLedMode = 0;
+            else
+                led->curLedMode = 1;
+            break;
+        case 0x13:
+            led->curLedMode = 2;
+            led->onTime = *ptr++;
+            led->offTime = *ptr++;
+            break;
+        default:
+            ptr = NULL;
+            break;
+        }
+    }
+out:
+    led->config = ptr;
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 250 && FW_VERSION < 282
+s32 func_00000118(SceLed *led) {
+    u8 *ptr;
+    u8 cmd;
+
+    if (led->waitCount > 0 && --led->waitCount > 0)
+        return 0;
+    ptr = led->config;
+    while (ptr != NULL) {
+        cmd = *ptr++;
+        if ((s8)cmd < 0) {
+            led->waitCount = cmd & 0x7F;
+            goto out;
+        }
+        switch (cmd) {
+        case 0:
+            ptr = NULL;
+            goto out;
+        case 1:
+            led->savedConfig = ptr;
+            break;
+        case 2:
+            ptr = led->savedConfig;
+            break;
+        case 3:
+            if (led->index >= 4) {
+                ptr = NULL;
+                goto out;
+            }
+            led->controlCmds[led->index].numExecs = *ptr++;
+            led->controlCmds[led->index].customLedCmd = ptr;
+            led->index++;
+            break;
+        case 4:
+            if (led->index <= 0) {
+                ptr = NULL;
+                goto out;
+            }
+            led->controlCmds[led->index - 1].numExecs--;
+            if (led->controlCmds[led->index - 1].numExecs <= 0)
+                led->index--;
+            else
+                ptr = led->controlCmds[led->index].customLedCmd;
+            break;
+        case 0x10:
+            led->curLedMode = 1;
+            led->onTime = 1;
+            led->offTime = 0;
+            break;
+        case 0x11:
+            led->offTime = 1;
+            led->curLedMode = 0;
+            led->onTime = 0;
+            break;
+        case 0x12:
+            if (led->curLedMode == 1) {
+                led->onTime = 1;
+                led->curLedMode = 0;
+                led->offTime = 0;
+            } else {
+                led->curLedMode = 1;
+                led->offTime = 1;
+                led->onTime = 0;
+            }
+            break;
+        case 0x13:
+            led->curLedMode = 2;
+            led->onTime = *ptr++;
+            led->offTime = *ptr++;
+            break;
+        default:
+            ptr = NULL;
+            break;
+        }
+    }
+out:
+    led->config = ptr;
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/led", func_00000144);
 #endif
 
