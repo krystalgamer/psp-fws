@@ -10,27 +10,23 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00000024);
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_000000AC);
 
-#if FW_VERSION >= 103
-INCLUDE_ASM("nonmatchings/photo_plugin", module_start);
-#else
 s32 module_start(s32 arg0, s32 *arg1) {
     func_00000000();
     func_0000015C(*arg1);
     return 0;
 }
-#endif
 
 s32 module_stop(void) {
     func_0002D248();
     return 0;
 }
 
-#if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/photo_plugin", func_0000015C);
-#else
+#if FW_VERSION < 350
 void func_0000015C(s32 arg0) {
     _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_00031750);
 }
+#else
+INCLUDE_ASM("nonmatchings/photo_plugin", func_0000015C);
 #endif
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00000180);
@@ -185,14 +181,14 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00000300);
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00000458);
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/photo_plugin", func_000004EC);
-#endif
-
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 void func_000004EC(s32 arg0) {
     _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x80004, (s32) &func_00000180, 0);
 }
+#endif
+
+#if FW_VERSION >= 250 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/photo_plugin", func_000004EC);
 #endif
 
 #if FW_VERSION == 103
@@ -213,9 +209,6 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_000006D4);
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00000724);
 
-#if FW_VERSION >= 103
-INCLUDE_ASM("nonmatchings/photo_plugin", func_0000076C);
-#else
 void func_0000076C(s32 arg0, void *arg1) {
     if ((((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) || (D_00031B38 == NULL)) {
 
@@ -224,6 +217,7 @@ void func_0000076C(s32 arg0, void *arg1) {
     }
 }
 
+#if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/photo_plugin", D_0002E540);
 #endif
 
@@ -501,9 +495,6 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_000008EC);
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_0000093C);
 
-#if FW_VERSION >= 103
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00000984);
-#else
 void func_00000984(s32 arg0, void *arg1) {
     if ((((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) || (D_00031B3C == NULL)) {
 
@@ -511,7 +502,6 @@ void func_00000984(s32 arg0, void *arg1) {
         func_0000C488(D_00031B3C);
     }
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_000009C8);
 
@@ -525,9 +515,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_000009FC);
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00000A64);
 #endif
 
-#if FW_VERSION >= 103
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00000B28);
-#else
+#if FW_VERSION < 201
 void func_00000B28(s32 arg0, void *arg1) {
     if ((((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) || (D_00031B40 == NULL)) {
 
@@ -535,29 +523,23 @@ void func_00000B28(s32 arg0, void *arg1) {
         func_0001D144((s32) D_00031B40);
     }
 }
+#else
+INCLUDE_ASM("nonmatchings/photo_plugin", func_00000B28);
 #endif
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00000B78);
 
-#if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00000D2C);
-#else
 void func_00000D2C(s32 arg0) {
     _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x2000C, (s32) &func_00000B78, 0);
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00000D58);
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00000D80);
 
-#if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00000EBC);
-#else
 void func_00000EBC(s32 arg0) {
     _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x2000C, (s32) &func_00000D80, 0);
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00000EE8);
 
@@ -572,11 +554,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00001038);
 INCLUDE_ASM("nonmatchings/photo_plugin", func_000010D8);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin", func_0000104C);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000104C(s32 arg0, void *arg1) {
     s32 temp_v0;
 
@@ -589,9 +567,7 @@ void func_0000104C(s32 arg0, void *arg1) {
         }
     }
 }
-#endif
 
-#if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00001088);
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_000010B8);
@@ -627,9 +603,6 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_0000140C);
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00001470);
 
-#if FW_VERSION >= 103
-INCLUDE_ASM("nonmatchings/photo_plugin", func_000014D4);
-#else
 void func_000014D4(s32 arg0, void *arg1) {
     if ((((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) || (D_00031B40 == NULL)) {
 
@@ -637,7 +610,6 @@ void func_000014D4(s32 arg0, void *arg1) {
         func_0001B778((s32) D_00031B40);
     }
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00001518);
 
@@ -697,9 +669,6 @@ void func_00001F80(s32 arg0, void *arg1) {
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00002118);
 #endif
 
-#if FW_VERSION >= 103
-INCLUDE_ASM("nonmatchings/photo_plugin", func_0000215C);
-#else
 void func_0000215C(s32 arg0, void *arg1) {
     if ((((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) || (D_00031B40 == NULL)) {
 
@@ -707,11 +676,7 @@ void func_0000215C(s32 arg0, void *arg1) {
         func_000182F8(D_00031B40);
     }
 }
-#endif
 
-#if FW_VERSION >= 103
-INCLUDE_ASM("nonmatchings/photo_plugin", func_000021A0);
-#else
 void func_000021A0(s32 arg0, void *arg1) {
     if ((((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) || (D_00031B40 == NULL)) {
 
@@ -719,7 +684,6 @@ void func_000021A0(s32 arg0, void *arg1) {
         func_0001BE10((s32) D_00031B40);
     }
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_000021E4);
 
@@ -727,9 +691,6 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00002230);
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_0000227C);
 
-#if FW_VERSION >= 103
-INCLUDE_ASM("nonmatchings/photo_plugin", func_000022C8);
-#else
 void func_000022C8(s32 arg0, void *arg1) {
     if (!(((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80)) {
         if (D_00031B40 == NULL) {
@@ -739,11 +700,7 @@ void func_000022C8(s32 arg0, void *arg1) {
         }
     }
 }
-#endif
 
-#if FW_VERSION >= 103
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00002314);
-#else
 void func_00002314(s32 arg0, void *arg1) {
     if (!(((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80)) {
         if (D_00031B40 == NULL) {
@@ -753,11 +710,7 @@ void func_00002314(s32 arg0, void *arg1) {
         }
     }
 }
-#endif
 
-#if FW_VERSION >= 103
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00002360);
-#else
 void func_00002360(s32 arg0, void *arg1) {
     if (!(((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80)) {
         if (D_00031B40 == NULL) {
@@ -767,11 +720,7 @@ void func_00002360(s32 arg0, void *arg1) {
         }
     }
 }
-#endif
 
-#if FW_VERSION >= 103
-INCLUDE_ASM("nonmatchings/photo_plugin", func_000023AC);
-#else
 void func_000023AC(s32 arg0, void *arg1) {
     if (!(((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80)) {
         if (D_00031B40 == NULL) {
@@ -781,11 +730,7 @@ void func_000023AC(s32 arg0, void *arg1) {
         }
     }
 }
-#endif
 
-#if FW_VERSION >= 103
-INCLUDE_ASM("nonmatchings/photo_plugin", func_000023F8);
-#else
 void func_000023F8(s32 arg0, void *arg1) {
     if (!(((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80)) {
         if (D_00031B40 == NULL) {
@@ -795,11 +740,7 @@ void func_000023F8(s32 arg0, void *arg1) {
         }
     }
 }
-#endif
 
-#if FW_VERSION >= 103
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00002444);
-#else
 void func_00002444(s32 arg0, void *arg1) {
     if (!(((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80)) {
         if (D_00031B40 == NULL) {
@@ -809,7 +750,6 @@ void func_00002444(s32 arg0, void *arg1) {
         }
     }
 }
-#endif
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00002490);
@@ -877,13 +817,9 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00002B54);
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00002B98);
 
-#if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00002E40);
-#else
 void func_00002E40(s32 arg0) {
     _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x2000C, (s32) &func_00002B98, 0);
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00002E6C);
 
@@ -1086,13 +1022,7 @@ void func_00003DB0(struct Unk_func_00003DB0_0 *arg0, s32 arg1) {
     arg0->unk4 = 0;
     arg0->unkC = 0;
 }
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00003DCC);
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 350
 void func_00003DCC(struct Unk_func_00003DCC_0 *arg0) {
     s32 temp_v1;
 
@@ -1103,13 +1033,7 @@ void func_00003DCC(struct Unk_func_00003DCC_0 *arg0) {
         arg0->unk4 = 0;
     }
 }
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00003E14);
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 350
 void func_00003E14(struct Unk_func_00003E14_0 *arg0) {
     s32 temp_v1;
 
@@ -1120,13 +1044,7 @@ void func_00003E14(struct Unk_func_00003E14_0 *arg0) {
         arg0->unk4 = 0;
     }
 }
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00003E5C);
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 350
 void func_00003E5C(struct Unk_func_00003E5C_0 *arg0) {
     s32 temp_v1;
 
@@ -1138,9 +1056,7 @@ void func_00003E5C(struct Unk_func_00003E5C_0 *arg0) {
     }
     _ZdlPv((s32) arg0);
 }
-#endif
 
-#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00003EAC);
 
 void func_00003F20(struct Unk_func_00003F20_0 *arg0, s32 arg1) {
@@ -1410,13 +1326,7 @@ void func_00004CA4(void) {
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00004CC0);
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00004CF4);
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00004E1C);
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 350
 void func_00004E1C(struct Unk_func_00003DCC_0 *arg0) {
     s32 temp_v0;
 
@@ -1429,13 +1339,7 @@ void func_00004E1C(struct Unk_func_00003DCC_0 *arg0) {
     }
     func_00003DCC(arg0);
 }
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00004E70);
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 350
 void func_00004E70(struct Unk_func_00003DCC_0 *arg0) {
     s32 temp_v0;
 
@@ -1448,13 +1352,7 @@ void func_00004E70(struct Unk_func_00003DCC_0 *arg0) {
     }
     func_00003DCC(arg0);
 }
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00004EC4);
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 350
 void func_00004EC4(struct Unk_func_00003DCC_0 *arg0) {
     s32 temp_v0;
 
@@ -1468,9 +1366,7 @@ void func_00004EC4(struct Unk_func_00003DCC_0 *arg0) {
     func_00003DCC(arg0);
     _ZdlPv((s32) arg0);
 }
-#endif
 
-#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00004F20);
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00004FD0);
@@ -2539,21 +2435,13 @@ void func_0000B3E8(M2C_UNK **arg0) {
     *arg0 = &D_0002F1E8;
     func_00006E78((s32) arg0);
 }
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/photo_plugin", func_0000B410);
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 350
 void func_0000B410(M2C_UNK **arg0) {
     *arg0 = &D_0002F1E8;
     func_00006E78((s32) arg0);
     _ZdlPv((s32) arg0);
 }
-#endif
 
-#if FW_VERSION >= 201
 s32 func_0000B448(void) {
     return 0;
 }
@@ -3475,13 +3363,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00012174);
 INCLUDE_ASM("nonmatchings/photo_plugin", func_000122F0);
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00012518);
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/photo_plugin", func_0001262C);
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 350
 void func_0001262C(s32 arg0, M2C_UNK arg1) {
     _ZN3vsh12BusyIcon_DecEv();
     if (arg0 != 0) {
@@ -3490,9 +3372,7 @@ void func_0001262C(s32 arg0, M2C_UNK arg1) {
         func_00012674(arg1);
     }
 }
-#endif
 
-#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/photo_plugin", D_0002FD34);
 #endif
 
