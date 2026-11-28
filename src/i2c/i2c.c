@@ -209,7 +209,13 @@ INCLUDE_ASM("nonmatchings/i2c", sceI2cInit);
 #endif
 
 #if FW_VERSION == 282
-INCLUDE_ASM("nonmatchings/i2c", sceI2cEnd);
+s32 sceI2cEnd(void) {
+    sceKernelUnregisterSysEventHandler(&D_000016F0);
+    sceKernelReleaseIntrHandler(0xC);
+    sceKernelDeleteSema(M2C_VFIELD(&D_00001730, s32, 4));
+    sceKernelDeleteEventFlag(M2C_VFIELD(&D_00001730, s32, 0));
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 340
@@ -309,9 +315,7 @@ s32 sceI2cResume(void) {
 #endif
     return 0;
 }
-#endif
 
-#if FW_VERSION < 282
 s32 sceI2cSetDebugHandlers(s32 arg0) {
     D_000015B8 = arg0;
     return 0;
