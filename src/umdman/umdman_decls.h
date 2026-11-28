@@ -4,6 +4,16 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+/* ata.prx command block (caller's stack), drive->cmd */
+typedef struct {
+    u8 tf[8];           /* 0x00: SceAtaTaskFile */
+    u32 unk8;
+#if FW_VERSION < 150
+    u32 unkC;
+#endif
+    u8 *buf;            /* 0x10 (1.50: 0x0C): packet (CDB) buffer */
+} SceAtaCmd;
+
 /* per-command completion state on the caller's stack (ata.prx: drive->unk20) */
 typedef struct {
     u32 unk0;
@@ -39,7 +49,8 @@ typedef struct {
     SceAtaDrive *ataDrive;
     u8 pad4[0x14];
     SceUID semaId;
-    u8 pad1C[0xC];
+    SceAtaCmd *cmd;           /* 0x1C */
+    u8 pad20[0x8];
     u8 sense[0x12];
     u8 pad3A[0x6];
 } SceUmdDrive;
@@ -115,6 +126,7 @@ struct Unk_func_00008D8C_temp_v0 {
 };
 
 extern s32 D_0000E940;
+extern s32 D_0000E950;
 extern SceUmdDrive D_0000E9C0[2];
 extern s32 D_0000EA80;
 extern s32 D_0000EB00;
@@ -218,12 +230,13 @@ extern s32 D_0001C048;
 extern s32 D_0001C050;
 extern s32 D_0001C058;
 
-M2C_UNK Kprintf(M2C_UNK *, M2C_UNK *, M2C_UNK *, s32);
+s32 Kprintf(const char *fmt, ...);
 M2C_UNK LoadExecForKernel_11412288(s32 (*)());
 void func_000008D0(s32 arg0, s32 arg1);
 void func_00000968(s32 arg0, s32 arg1);
 s32 func_00001968(void);
 void func_000019DC(s32 arg0);
+s32 func_00001A44(void);
 s32 func_00001B54(void);
 void func_00001B6C(s32 arg0);
 void func_00001BD8(s32 arg0);
@@ -254,6 +267,9 @@ s32 func_00002774(void);
 void func_0000279C(void);
 s32 func_000027F4(void);
 s32 func_00002BC4(void);
+s32 func_00002D00(s32 op, SceUmdDrive *drive);
+void func_00002DF4(SceUmdDrive *drive);
+void func_00003188(void) __attribute__((noreturn));
 void func_00004EC8(s32 id, s32 *stat);
 s32 func_00004EFC(s32 id, s32 stat);
 s32 func_00005024(SceUmdDrive *drive);
@@ -295,6 +311,7 @@ s32 func_00007C78(void);
 void func_00007CA8(void);
 s32 func_00007CA8_v100(s32 id, s32 stat);
 void func_00007CD0(void);
+s32 func_00007E38(s32 a, s32 b);
 s32 func_00007F24(s32, s32);
 s32 func_000080B8(s32 arg0);
 s32 func_00008274(s32 arg0);
@@ -321,6 +338,7 @@ s32 func_00009970(void);
 s32 func_00009978(void);
 M2C_UNK *func_00009980(void);
 M2C_UNK *func_0000998C(void);
+void func_00009B70(u32 mask);
 s32 func_00009C3C(void);
 void func_00009C78(s32 arg0);
 void func_00009CA8(void);
@@ -452,6 +470,7 @@ s32 sceGpioSetPortMode(M2C_UNK, M2C_UNK);
 s32 sceKernelAllocateFpl(s32, void *, void *);
 s32 sceKernelCancelAlarm(s32);
 s32 sceKernelCancelMutex(s32, s32, void *);
+s32 sceKernelChangeThreadPriority(SceUID thid, s32 prio);
 s32 sceKernelClearEventFlag(s32, u32);
 void sceKernelCpuResumeIntr(s32);
 s32 sceKernelCpuSuspendIntr(void);
@@ -519,6 +538,7 @@ s32 sceUmdManLPNReadAlive(void);
 s32 sceUmdManLeptonAliveOnOff(void);
 s32 sceUmdManLeptonReset(void);
 void sceUmdManPollSema(void);
+s32 sceUmdManPowerOnOff(s32 a, s32 b);
 s32 sceUmdManProbeRemainIcache(SceUmdDrive *drive);
 s32 sceUmdManReset(void);
 s32 sceUmdManSPKCheckAuth(void);
