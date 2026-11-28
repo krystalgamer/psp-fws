@@ -23,9 +23,39 @@ INCLUDE_ASM("nonmatchings/lftv_middleware_03BBB8", func_0003BE50);
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_03BBB8", func_0003BF14);
 
-#if FW_VERSION != 303
+#if (FW_VERSION >= 260 && FW_VERSION < 303) || FW_VERSION >= 311
 INCLUDE_ASM("nonmatchings/lftv_middleware_03BBB8", func_0003C01C);
-#else
+#endif
+
+#if FW_VERSION == 250
+void func_0003C01C(void *arg0) {
+    s32 temp_v0;
+
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s16 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    M2C_FIELD(arg0, s8 *, 0x20) = 0;
+    M2C_FIELD(arg0, s32 *, 0x24) = 0;
+    M2C_FIELD(arg0, s16 *, 0x28) = 0;
+    M2C_FIELD(arg0, s32 *, 0x2C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x30) = 0;
+    M2C_FIELD(arg0, s32 *, 0x34) = 0;
+    M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x50) = 0;
+    temp_v0 = _Znwj(0x414);
+    func_0004A268(temp_v0);
+    M2C_FIELD(arg0, s32 *, 0x3C) = temp_v0;
+    D_000852FC += 1;
+}
+#endif
+
+#if FW_VERSION == 303
 void func_0003C01C(void *arg0) {
     s32 temp_v0;
 
@@ -122,9 +152,24 @@ s32 func_0003CAEC(struct Unk_func_0003CAEC_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_03BBB8", func_0003CB20);
 
-#if FW_VERSION != 303
+#if (FW_VERSION >= 260 && FW_VERSION < 303) || FW_VERSION >= 311
 INCLUDE_ASM("nonmatchings/lftv_middleware_03BBB8", func_0003CBB0);
-#else
+#endif
+
+#if FW_VERSION == 250
+s32 func_0003CBB0(void) {
+    s32 temp_v0;
+
+    temp_v0 = _Znaj(0xE);
+    if (temp_v0 != 0) {
+        sce_paf_private_srand(func_000695B4(0));
+        sce_paf_private_snprintf(temp_v0, 4, "%d", sce_paf_private_rand());
+    }
+    return temp_v0;
+}
+#endif
+
+#if FW_VERSION == 303
 s32 func_0003CBB0(void) {
     s32 temp_v0;
 

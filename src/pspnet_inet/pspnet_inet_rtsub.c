@@ -905,9 +905,15 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_rtsub", func_0000F1F8);
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_rtsub", func_0000F204);
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_rtsub", raw_setsockaddr);
+__inline void raw_setsockaddr(struct rawcb *rp, struct mbuf *nam) {
+    nam->m_len = rp->rcb_laddr->sa_len;
+    sceNetBcopy(rp->rcb_laddr, mtod(nam, u8 *), nam->m_len);
+}
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_rtsub", raw_setpeeraddr);
+__inline void raw_setpeeraddr(struct rawcb *rp, struct mbuf *nam) {
+    nam->m_len = rp->rcb_faddr->sa_len;
+    sceNetBcopy(rp->rcb_faddr, mtod(nam, u8 *), nam->m_len);
+}
 
 #endif
 #endif

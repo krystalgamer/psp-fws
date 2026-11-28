@@ -193,7 +193,15 @@ def one(a, cfile, decls):
     given = bool(decls) and re.search(rf"\b{re.escape(name)}\s*\(", re.sub(r"/\*.*?\*/|//[^\n]*", "",
                                                                          Path(decls).read_text(), flags=re.S))
     unproto = re.search(rf"\b{re.escape(name)}\s*\(\s*\)\s*;", old_p) or "#if" in old_p
-    if sig and name in store["funcs"] and old_p != " ".join(sig[1].split()) + ";" and not unproto and not given:
+    cxx = any("/* lang: c++ */" in f.read_text() for f in sd.glob("*.c"))
+    if sig and cxx and name not in store["funcs"] and not given and "::" not in sig[1]:
+        # C++ units: the decls are extern "C"; an undeclared definition would get a mangled name
+        print(f"{name}: prototype `{' '.join(sig[1].split())};` added (C++ unit, C linkage)")
+        store["funcs"][name] = " ".join(sig[1].split()) + ";"
+        import structify
+        structify.SRC[a.module] = sd
+        structify.write_decls(a.module, store)
+    elif sig and name in store["funcs"] and old_p != " ".join(sig[1].split()) + ";" and not unproto and not given:
         print(f"{name}: prototype `{old_p}` replaced by `{' '.join(sig[1].split())};` (from the definition)")
         store["funcs"][name] = " ".join(sig[1].split()) + ";"
         import structify

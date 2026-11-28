@@ -159,6 +159,7 @@ extern s32 D_000080FC;
 extern s32 D_00008100;
 extern M2C_UNK D_000095B8;
 extern M2C_UNK D_000095D8;
+extern s32 D_00009B50;
 
 M2C_UNK Kprintf(M2C_UNK *, s32, s32, s32);
 s32 func_000000B4(s32, s32);
@@ -182,6 +183,7 @@ s32 func_0000171C(s32);
 s32 func_0000197C(void);
 s32 func_00001994(void);
 s32 func_00001A3C(s32);
+void func_00001BA4(void);
 s32 func_00001C48(s32 arg0, s32 arg1, void *arg2);
 s32 func_00001C5C(void);
 s32 func_00001CB8(s32 arg0, s32 arg1, void *arg2);

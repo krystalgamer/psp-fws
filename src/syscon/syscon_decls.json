@@ -31,7 +31,7 @@
   "sceSysconCtrlGSensor": "void sceSysconCtrlGSensor(s32 arg0, s32 arg1, s32 arg2);",
   "sceSysconCtrlLED": "s32 sceSysconCtrlLED(s32, s32);",
   "sceSysconCtrlTachyonWDT": "s32 sceSysconCtrlTachyonWDT(u32 arg0);",
-  "sceSysconCtrlVoltage": "void sceSysconCtrlVoltage(s32 arg0, s32 arg1);",
+  "sceSysconCtrlVoltage": "s32 sceSysconCtrlVoltage(s32 arg0, s32 arg1);",
   "sceSysconGetBaryonStatus": "s32 sceSysconGetBaryonStatus(void);",
   "sceSysconGetBaryonStatus2": "s32 sceSysconGetBaryonStatus2(void);",
   "sceSysconGetBaryonVersion": "void sceSysconGetBaryonVersion(s32 arg0);",

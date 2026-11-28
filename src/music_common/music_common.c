@@ -21,7 +21,13 @@ s32 module_stop(void) {
     return 0;
 }
 
+#if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/music_common", func_00000164);
+#else
+s32 func_00000164(s32 arg0, s32 arg1) {
+    return 0;
+}
+#endif
 
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/music_common", music_common_1CA1DCA3);
@@ -107,8 +113,17 @@ INCLUDE_ASM("nonmatchings/music_common", music_common_DF0D3D08);
 INCLUDE_ASM("nonmatchings/music_common", music_common_9D16129F);
 #endif
 
-#if FW_VERSION < 350
+#if FW_VERSION >= 271 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/music_common", music_common_1BF4D165);
+#endif
+
+#if FW_VERSION == 260
+s32 music_common_1BF4D165(s32 arg0) {
+    s32 temp_v0;
+
+    temp_v0 = sce_paf_private_wcsrchr(arg0, 0x2E);
+    return (temp_v0 == 0) ? 0 : (temp_v0 + 2);
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/music_common", func_00000624);

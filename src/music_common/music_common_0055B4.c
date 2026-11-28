@@ -34,9 +34,21 @@ INCLUDE_ASM("nonmatchings/music_common_0055B4", func_000056CC);
 INCLUDE_ASM("nonmatchings/music_common_0055B4", music_common_9E5A3EE2);
 #endif
 
-#if FW_VERSION < 350
+#if FW_VERSION >= 271 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/music_common_0055B4", music_common_74CC985E);
+#endif
 
+#if FW_VERSION == 260
+s32 music_common_74CC985E(s32 arg0) {
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0001F2C8;
+    return (s32) &D_0001F2C8;
+}
+#endif
+
+#if FW_VERSION < 350
 Class_0001F2C8::~Class_0001F2C8() {
 }
 

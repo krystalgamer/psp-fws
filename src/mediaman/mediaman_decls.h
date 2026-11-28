@@ -4,7 +4,28 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-extern M2C_UNK D_00000FA0;
+/* media manager control block (uOFW SceMediaMan); 1.5x: no replace callback */
+typedef struct {
+    u32 activateGp; /* 0x00 */
+    u32 deactivateGp; /* 0x04 */
+    u32 infoGp; /* 0x08 */
+    u32 mediaPresentGp; /* 0x0C */
+#if FW_VERSION >= 201
+    u32 replaceGp; /* 0x10 */
+#endif
+    void *activateParam; /* 0x10 (2.01+: 0x14) */
+    void *deactivateParam; /* 0x14 (2.01+: 0x18) */
+    void *infoDiscInfo; /* 0x18 (2.01+: 0x1C) */
+    void *mediaPresentParam; /* 0x1C (2.01+: 0x20) */
+    s32 (*infoCb)(void *discInfo); /* 0x20 (2.01+: 0x24) */
+    s32 (*mediaPresentCb)(void *param); /* 0x24 (2.01+: 0x28) */
+    s32 (*activateCb)(s32 mode, void *param); /* 0x28 (2.01+: 0x2C) */
+    s32 (*deactivateCb)(s32 mode, void *param); /* 0x2C (2.01+: 0x30) */
+#if FW_VERSION >= 201
+    s32 (*replaceCb)(s32 status); /* 0x34 */
+#endif
+} SceMediaMan;
+
 extern s32 D_00000FD0;
 extern s32 D_00000FD4;
 extern s32 D_00000FD8;
@@ -25,6 +46,7 @@ extern s32 D_00002B60;
 extern s32 D_00002B70;
 extern s32 D_00002B90;
 extern M2C_UNK D_00002BC0;
+extern SceMediaMan g_mediaMan;
 
 s32 func_00000000(s32);
 s32 func_00000138(void);

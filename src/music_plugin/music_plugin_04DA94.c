@@ -233,10 +233,24 @@ INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_00054A74);
 INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_0004EF10);
 #endif
 
-#if FW_VERSION < 260
+#if FW_VERSION >= 103 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_0004EF64);
+#endif
 
+#if FW_VERSION == 100
+s32 func_0004EF64(s32 arg0) {
+    return (s32) ((u32) ~M2C_FIELD(arg0, s32 *, 0x1C) >> 0x1F);
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_0004EF74);
+#endif
+
+#if FW_VERSION == 100
+s32 func_0004EF74(s32 arg0) {
+    return (s32) ((u32) ~M2C_FIELD(arg0, s32 *, 0x1C) >> 0x1F);
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260

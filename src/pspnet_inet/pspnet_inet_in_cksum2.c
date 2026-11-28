@@ -402,7 +402,6 @@ void in_rtchange(struct inpcb *inp, s32 errno) {
     }
 }
 
-#if FW_VERSION < 282
 struct inpcb *in_pcblookup_port(struct inpcbtable *table, struct in_addr laddr, u32 lport_arg, s32 lookup_wildcard) {
     struct inpcb *inp, *match = NULL;
     s32 matchwild = 3, wildcard;
@@ -493,98 +492,6 @@ out:
     }
     return inp;
 }
-#else
-struct inpcb *in_pcblookup_port(struct inpcbtable *table, struct in_addr laddr, u32 lport_arg, s32 lookup_wildcard) {
-    struct inpcb *inp, *match = NULL;
-    s32 matchwild = 3, wildcard;
-    u16 lport = lport_arg;
-
-    for (inp = table->inpt_queue.cqh_first; inp != (struct inpcb *)&table->inpt_queue; inp = inp->inp_queue.cqe_next) {
-        if (inp->inp_lport != lport) {
-            continue;
-        }
-        wildcard = 0;
-        if (inp->inp_faddr.s_addr != __builtin_allegrex_wsbw(0)) {
-            wildcard++;
-        }
-        if (inp->inp_laddr.s_addr == __builtin_allegrex_wsbw(0)) {
-            if (laddr.s_addr != __builtin_allegrex_wsbw(0)) {
-                wildcard++;
-            }
-        } else {
-            if (laddr.s_addr == __builtin_allegrex_wsbw(0)) {
-                wildcard++;
-            } else {
-                if (inp->inp_laddr.s_addr != laddr.s_addr) {
-                    continue;
-                }
-            }
-        }
-        if (wildcard && !lookup_wildcard) {
-            continue;
-        }
-        if (wildcard < matchwild) {
-            match = inp;
-            matchwild = wildcard;
-            if (matchwild == 0) {
-                break;
-            }
-        }
-    }
-    return match;
-}
-
-struct inpcb *in_pcblookup_connect(struct inpcbtable *table, struct in_addr faddr, u32 fport_arg, struct in_addr laddr, u32 lport_arg) {
-    struct inpcbhead *head;
-    struct inpcb *inp;
-    u16 fport = fport_arg, lport = lport_arg;
-
-    head = INPCBHASH_CONNECT(table, faddr, fport, laddr, lport);
-    for (inp = head->lh_first; inp != NULL; inp = inp->inp_hash.le_next) {
-        if (inp->inp_faddr.s_addr == faddr.s_addr &&
-            inp->inp_fport == fport &&
-            inp->inp_lport == lport &&
-            inp->inp_laddr.s_addr == laddr.s_addr) {
-            goto out;
-        }
-    }
-    return NULL;
-
-out:
-    if (inp != head->lh_first) {
-        LIST_REMOVE(inp, inp_hash);
-        LIST_INSERT_HEAD(head, inp, inp_hash);
-    }
-    return inp;
-}
-
-struct inpcb *in_pcblookup_bind(struct inpcbtable *table, struct in_addr laddr, u32 lport_arg) {
-    struct inpcbhead *head;
-    struct inpcb *inp;
-    u16 lport = lport_arg;
-
-    head = INPCBHASH_BIND(table, laddr, lport);
-    for (inp = head->lh_first; inp != NULL; inp = inp->inp_hash.le_next) {
-        if (inp->inp_lport == lport && inp->inp_laddr.s_addr == laddr.s_addr) {
-            goto out;
-        }
-    }
-    head = INPCBHASH_BIND(table, zeroin_addr, lport);
-    for (inp = head->lh_first; inp != NULL; inp = inp->inp_hash.le_next) {
-        if (inp->inp_lport == lport && inp->inp_laddr.s_addr == zeroin_addr.s_addr) {
-            goto out;
-        }
-    }
-    return NULL;
-
-out:
-    if (inp != head->lh_first) {
-        LIST_REMOVE(inp, inp_hash);
-        LIST_INSERT_HEAD(head, inp, inp_hash);
-    }
-    return inp;
-}
-#endif
 
 void in_pcbstate(struct inpcb *inp, s32 state) {
     if (inp->inp_state > INP_ATTACHED) {
@@ -601,7 +508,6 @@ void in_pcbstate(struct inpcb *inp, s32 state) {
     inp->inp_state = state;
 }
 
-#if FW_VERSION < 282
 struct sockaddr_in *in_selectsrc(struct sockaddr_in *sin, struct route *ro, s32 soopts, struct ip_moptions *mopts, s32 *errorp) {
     struct in_ifaddr *ia;
 
@@ -655,6 +561,7 @@ struct sockaddr_in *in_selectsrc(struct sockaddr_in *sin, struct route *ro, s32 
     return &ia->ia_addr;
 }
 
+#if FW_VERSION < 282
 void in_pcbinit(struct inpcbtable *table, s32 bindhashsize, s32 connecthashsize) {
     table->inpt_queue.cqh_first = (struct inpcb *)table;
     table->inpt_queue.cqh_last = (struct inpcb *)table;
@@ -664,59 +571,6 @@ void in_pcbinit(struct inpcbtable *table, s32 bindhashsize, s32 connecthashsize)
     table->inpt_lastport = (u16)D_0002E5EC + (sceNetRand() % (u32)((D_0002E5F0 - D_0002E5EC) + 1));
 }
 #else
-struct sockaddr_in *in_selectsrc(struct sockaddr_in *sin, struct route *ro, s32 soopts, struct ip_moptions *mopts, s32 *errorp) {
-    struct in_ifaddr *ia;
-
-    ia = NULL;
-    if (ro->ro_rt &&
-        (((struct sockaddr_in *)&ro->ro_dst)->sin_addr.s_addr != sin->sin_addr.s_addr || soopts & 0x10)) {
-        RTFREE(ro->ro_rt);
-        ro->ro_rt = NULL;
-    }
-    if ((soopts & 0x10) == 0 && (ro->ro_rt == NULL || ro->ro_rt->rt_ifp == NULL)) {
-        ro->ro_dst.sa_family = AF_INET;
-        ro->ro_dst.sa_len = sizeof(struct sockaddr_in);
-        ((struct sockaddr_in *)&ro->ro_dst)->sin_addr = sin->sin_addr;
-        rtalloc(ro);
-    }
-    if (ro->ro_rt && !(ro->ro_rt->rt_ifp->if_flags & IFF_LOOPBACK)) {
-        ia = (struct in_ifaddr *)ro->ro_rt->rt_ifa;
-    }
-    if (ia == NULL) {
-        u16 fport = sin->sin_port;
-
-        sin->sin_port = 0;
-        ia = (struct in_ifaddr *)ifa_ifwithladdr((struct sockaddr *)sin);
-        sin->sin_port = fport;
-        if (ia == 0) {
-            for (ia = in_ifaddrhead.tqh_first; ia != NULL; ia = ia->ia_list.tqe_next) {
-                if (!(ia->ia_ifp->if_flags & IFF_LOOPBACK)) {
-                    break;
-                }
-            }
-        }
-        if (ia == NULL) {
-            *errorp = 125;
-            return NULL;
-        }
-    }
-    if (IN_MULTICAST(sin->sin_addr.s_addr) && mopts != NULL) {
-        struct ip_moptions *imo;
-        struct ifnet *ifp;
-
-        imo = mopts;
-        if (imo->imo_multicast_ifp != NULL) {
-            ifp = imo->imo_multicast_ifp;
-            IFP_TO_IA(ifp, ia);
-            if (ia == 0) {
-                *errorp = 125;
-                return NULL;
-            }
-        }
-    }
-    return &ia->ia_addr;
-}
-
 void in_pcbinit(struct inpcbtable *table, s32 bindhashsize, s32 connecthashsize) {
     table->inpt_queue.cqh_first = (struct inpcb *)table;
     table->inpt_queue.cqh_last = (struct inpcb *)table;
@@ -727,7 +581,6 @@ void in_pcbinit(struct inpcbtable *table, s32 bindhashsize, s32 connecthashsize)
 }
 #endif
 
-#if FW_VERSION < 201
 s32 in_pcballoc(struct socket *so, void *v) {
     struct inpcbtable *table = v;
     struct inpcb *inp;
@@ -737,7 +590,7 @@ s32 in_pcballoc(struct socket *so, void *v) {
     if (inp == NULL) {
         return 105; /* ENOBUFS */
     }
-    func_0002C94C(inp, 0, sizeof(*inp));
+    bzero(inp, sizeof(*inp));
     inp->inp_table = table;
     inp->inp_socket = so;
     inp->inp_errormtu = -1;
@@ -748,9 +601,6 @@ s32 in_pcballoc(struct socket *so, void *v) {
     _sce_pspnet_splunlock(s);
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", in_pcballoc);
-#endif
 
 void in_pcbdisconnect(void *v) {
     struct inpcb *inp = v;
@@ -812,7 +662,7 @@ void in_setsockaddr(struct inpcb *inp, struct mbuf *nam) {
 
     nam->m_len = sizeof(*sin);
     sin = mtod(nam, struct sockaddr_in *);
-    __builtin_memset(sin, 0, sizeof(*sin));
+    bzero_i(sin, sizeof(*sin));
     sin->sin_family = AF_INET;
     sin->sin_len = sizeof(*sin);
     sin->sin_port = inp->inp_lport;
@@ -824,7 +674,7 @@ void in_setpeeraddr(struct inpcb *inp, struct mbuf *nam) {
 
     nam->m_len = sizeof(*sin);
     sin = mtod(nam, struct sockaddr_in *);
-    __builtin_memset(sin, 0, sizeof(*sin));
+    bzero_i(sin, sizeof(*sin));
     sin->sin_family = AF_INET;
     sin->sin_len = sizeof(*sin);
     sin->sin_port = inp->inp_fport;
@@ -869,16 +719,14 @@ void in_pcbnotifyall(struct inpcbtable *table, struct in_addr faddr, s32 errno, 
         }
     }
 }
-#endif
 
-#if FW_VERSION < 201
 void in_losing(struct inpcb *inp) {
     struct rtentry *rt;
     struct rt_addrinfo info;
 
     if ((rt = inp->inp_route.ro_rt)) {
         inp->inp_route.ro_rt = NULL;
-        __builtin_memset(&info, 0, sizeof(info));
+        bzero_i(&info, sizeof(info));
         info.rti_info[0] = &inp->inp_route.ro_dst;
         info.rti_info[1] = rt->rt_gateway;
         info.rti_info[2] = (struct sockaddr *)rt->rt_nodes[0].rn_mask;
@@ -890,13 +738,7 @@ void in_losing(struct inpcb *inp) {
         }
     }
 }
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", in_losing);
-#endif
-
-#if FW_VERSION >= 282
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_000141EC);
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00014258);
@@ -938,7 +780,24 @@ void in_pcbnotifyall(struct inpcbtable *table, struct in_addr faddr, s32 errno, 
     }
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00014480);
+void in_losing(struct inpcb *inp) {
+    struct rtentry *rt;
+    struct rt_addrinfo info;
+
+    if ((rt = inp->inp_route.ro_rt)) {
+        inp->inp_route.ro_rt = NULL;
+        bzero_i(&info, sizeof(info));
+        info.rti_info[0] = &inp->inp_route.ro_dst;
+        info.rti_info[1] = rt->rt_gateway;
+        info.rti_info[2] = (struct sockaddr *)rt->rt_nodes[0].rn_mask;
+        rt_missmsg(5, &info, rt->rt_flags, 0);
+        if (rt->rt_flags & RTF_DYNAMIC) {
+            (void)rtrequest(RTM_DELETE, rt->rt_nodes[0].rn_key, rt->rt_gateway, rt->rt_nodes[0].rn_mask, rt->rt_flags, NULL);
+        } else {
+            rtfree(rt);
+        }
+    }
+}
 #endif
 
 struct rtentry *in_pcbrtentry(struct inpcb *inp) {
@@ -1823,7 +1682,7 @@ s32 ip_pcbopts(struct mbuf **pcbopt, struct mbuf *m) {
     m->m_len += sizeof(struct in_addr);
     cp = mtod(m, u8 *) + sizeof(struct in_addr);
     func_0002C864(cp, mtod(m, u8 *), (u32)cnt);
-    __builtin_memset(mtod(m, u8 *), 0, sizeof(struct in_addr));
+    bzero_i(mtod(m, u8 *), sizeof(struct in_addr));
 
     for (; cnt > 0; cnt -= optlen, cp += optlen) {
         opt = cp[0];
@@ -1864,11 +1723,78 @@ bad:
     (void)sceNetMFree(m);
     return (0x16);
 }
-#else
+#endif
+
+#if FW_VERSION == 201
+s32 ip_pcbopts(struct mbuf **pcbopt, struct mbuf *m) {
+    s32 cnt, optlen;
+    u8 *cp;
+    u8 opt;
+
+    if (*pcbopt)
+        (void)sceNetMFree(*pcbopt);
+    *pcbopt = 0;
+    if (m == (struct mbuf *)0 || m->m_len == 0) {
+        if (m)
+            (void)sceNetMFree(m);
+        return (0);
+    }
+    if (m->m_len % sizeof(s32))
+        goto bad;
+    if (m->m_data + m->m_len + sizeof(struct in_addr) >= (u8 *)&m->m_pkthdr + MLEN)
+        goto bad;
+    cnt = m->m_len;
+    m->m_len += sizeof(struct in_addr);
+    cp = mtod(m, u8 *) + sizeof(struct in_addr);
+    sceNetMemmove(cp, mtod(m, u8 *), (u32)cnt);
+    bzero_i(mtod(m, u8 *), sizeof(struct in_addr));
+
+    for (; cnt > 0; cnt -= optlen, cp += optlen) {
+        opt = cp[0];
+        if (opt == 0)
+            break;
+        if (opt == 1)
+            optlen = 1;
+        else {
+            if (cnt < 1 + sizeof(*cp))
+                goto bad;
+            optlen = cp[1];
+            if (optlen < 1 + sizeof(*cp) || optlen > cnt)
+                goto bad;
+        }
+        switch (opt) {
+        default:
+            break;
+        case 0x83:
+        case 0x89:
+            if (optlen < 4 - 1 + sizeof(struct in_addr))
+                goto bad;
+            m->m_len -= sizeof(struct in_addr);
+            cnt -= sizeof(struct in_addr);
+            optlen -= sizeof(struct in_addr);
+            cp[1] = optlen;
+            sceNetBcopy((char *)&cp[2 + 1], mtod(m, char *), sizeof(struct in_addr));
+            sceNetMemmove(&cp[2 + 1], (char *)(&cp[2 + 1] + sizeof(struct in_addr)),
+                          (u32)cnt + sizeof(struct in_addr));
+            break;
+        }
+    }
+    if (m->m_len > 40 + sizeof(struct in_addr))
+        goto bad;
+    *pcbopt = m;
+    return (0);
+
+bad:
+    (void)sceNetMFree(m);
+    return (0x16);
+}
+#endif
+
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", ip_pcbopts);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 282
 s32 ip_setmoptions(s32 optname, struct ip_moptions **imop, struct mbuf *m) {
     s32 error = 0;
     u8 loop;
@@ -1935,7 +1861,7 @@ s32 ip_setmoptions(s32 optname, struct ip_moptions **imop, struct mbuf *m) {
             break;
         }
         if (mreq->imr_interface.s_addr == __builtin_allegrex_wsbw(0)) {
-            __builtin_memset((char *)&ro, 0, sizeof(ro));
+            bzero_i((char *)&ro, sizeof(ro));
             ro.ro_rt = NULL;
             dst = (struct sockaddr_in *)&ro.ro_dst;
             dst->sin_len = sizeof(*dst);
@@ -2023,10 +1949,6 @@ s32 ip_setmoptions(s32 optname, struct ip_moptions **imop, struct mbuf *m) {
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", ip_setmoptions);
-#endif
-
 #if FW_VERSION < 151
 s32 ip_setmoptions(s32 optname, struct ip_moptions **imop, struct mbuf *m) {
     s32 error = 0;
@@ -2094,7 +2016,7 @@ s32 ip_setmoptions(s32 optname, struct ip_moptions **imop, struct mbuf *m) {
             break;
         }
         if (mreq->imr_interface.s_addr == __builtin_allegrex_wsbw(0)) {
-            __builtin_memset((char *)&ro, 0, sizeof(ro));
+            bzero_i((char *)&ro, sizeof(ro));
             ro.ro_rt = NULL;
             dst = (struct sockaddr_in *)&ro.ro_dst;
             dst->sin_len = sizeof(*dst);
@@ -2183,7 +2105,158 @@ s32 ip_setmoptions(s32 optname, struct ip_moptions **imop, struct mbuf *m) {
 #endif
 
 #if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00017DA0);
+s32 ip_setmoptions(s32 optname, struct ip_moptions **imop, struct mbuf *m) {
+    s32 error = 0;
+    u8 loop;
+    s32 i;
+    struct in_addr addr;
+    struct ip_mreq *mreq;
+    struct ifnet *ifp;
+    struct ip_moptions *imo = *imop;
+    struct route ro;
+    struct sockaddr_in *dst;
+
+    if (imo == NULL) {
+        imo = (struct ip_moptions *)sceNetMallocInternal(sizeof(*imo));
+        if (imo == NULL)
+            return (0x69);
+        *imop = imo;
+        imo->imo_multicast_ifp = NULL;
+        imo->imo_multicast_ttl = 1;
+        imo->imo_multicast_loop = 1;
+        imo->imo_num_memberships = 0;
+    }
+
+    switch (optname) {
+    case 9:
+        if (m == NULL || m->m_len != sizeof(struct in_addr)) {
+            error = 0x16;
+            break;
+        }
+        addr = *(mtod(m, struct in_addr *));
+        if (addr.s_addr == __builtin_allegrex_wsbw(0)) {
+            imo->imo_multicast_ifp = NULL;
+            break;
+        }
+        INADDR_TO_IFP(addr, ifp);
+        if (ifp == NULL || (ifp->if_flags & IFF_MULTICAST) == 0) {
+            error = 0x7D;
+            break;
+        }
+        imo->imo_multicast_ifp = ifp;
+        break;
+    case 10:
+        if (m == NULL || m->m_len != 1) {
+            error = 0x16;
+            break;
+        }
+        imo->imo_multicast_ttl = *(mtod(m, u8 *));
+        break;
+    case 11:
+        if (m == NULL || m->m_len != 1 ||
+            (loop = *(mtod(m, u8 *))) > 1) {
+            error = 0x16;
+            break;
+        }
+        imo->imo_multicast_loop = loop;
+        break;
+    case 12:
+        if (m == NULL || m->m_len != sizeof(struct ip_mreq)) {
+            error = 0x16;
+            break;
+        }
+        mreq = mtod(m, struct ip_mreq *);
+        if (!IN_MULTICAST(mreq->imr_multiaddr.s_addr)) {
+            error = 0x16;
+            break;
+        }
+        if (mreq->imr_interface.s_addr == __builtin_allegrex_wsbw(0)) {
+            bzero_i((char *)&ro, sizeof(ro));
+            ro.ro_rt = NULL;
+            dst = (struct sockaddr_in *)&ro.ro_dst;
+            dst->sin_len = sizeof(*dst);
+            dst->sin_family = AF_INET;
+            dst->sin_addr = mreq->imr_multiaddr;
+            rtalloc(&ro);
+            if (ro.ro_rt == NULL) {
+                error = 0x7D;
+                break;
+            }
+            ifp = ro.ro_rt->rt_ifp;
+            rtfree(ro.ro_rt);
+        } else {
+            INADDR_TO_IFP(mreq->imr_interface, ifp);
+        }
+        if (ifp == NULL || (ifp->if_flags & IFF_MULTICAST) == 0) {
+            error = 0x7D;
+            break;
+        }
+        for (i = 0; i < imo->imo_num_memberships; ++i) {
+            if (imo->imo_membership[i]->inm_ifp == ifp &&
+                imo->imo_membership[i]->inm_addr.s_addr == mreq->imr_multiaddr.s_addr)
+                break;
+        }
+        if (i < imo->imo_num_memberships) {
+            error = 0x70;
+            break;
+        }
+        if (i == 20) {
+            error = 0x81;
+            break;
+        }
+        if ((imo->imo_membership[i] = func_00012478(&mreq->imr_multiaddr, ifp)) == NULL) {
+            error = 0x69;
+            break;
+        }
+        ++imo->imo_num_memberships;
+        break;
+    case 13:
+        if (m == NULL || m->m_len != sizeof(struct ip_mreq)) {
+            error = 0x16;
+            break;
+        }
+        mreq = mtod(m, struct ip_mreq *);
+        if (!IN_MULTICAST(mreq->imr_multiaddr.s_addr)) {
+            error = 0x16;
+            break;
+        }
+        if (mreq->imr_interface.s_addr == __builtin_allegrex_wsbw(0))
+            ifp = NULL;
+        else {
+            INADDR_TO_IFP(mreq->imr_interface, ifp);
+            if (ifp == NULL) {
+                error = 0x7D;
+                break;
+            }
+        }
+        for (i = 0; i < imo->imo_num_memberships; ++i) {
+            if ((ifp == NULL || imo->imo_membership[i]->inm_ifp == ifp) &&
+                imo->imo_membership[i]->inm_addr.s_addr == mreq->imr_multiaddr.s_addr)
+                break;
+        }
+        if (i == imo->imo_num_memberships) {
+            error = 0x7D;
+            break;
+        }
+        in_delmulti(imo->imo_membership[i]);
+        for (++i; i < imo->imo_num_memberships; ++i)
+            imo->imo_membership[i - 1] = imo->imo_membership[i];
+        --imo->imo_num_memberships;
+        break;
+    default:
+        error = 0x5F;
+        break;
+    }
+
+    if (imo->imo_multicast_ifp == NULL &&
+        imo->imo_multicast_ttl == 1 &&
+        imo->imo_multicast_loop == 1 &&
+        imo->imo_num_memberships == 0) {
+        sceNetFreeInternal(*imop);
+        *imop = NULL;
+    }
+    return (error);
+}
 #endif
 
 s32 ip_getmoptions(s32 optname, struct ip_moptions *imo, struct mbuf **mp) {
@@ -2222,13 +2295,12 @@ s32 ip_getmoptions(s32 optname, struct ip_moptions *imo, struct mbuf **mp) {
     }
 }
 
-#if FW_VERSION < 250
 void ip_mloopback(struct ifnet *ifp, struct mbuf *m, struct sockaddr_in *dst) {
     struct ip *ip;
     struct mbuf *copym;
 
     copym = sceNetMCopym(m, 0, 1000000000, 1);
-    if (copym != NULL && (copym->m_flags & M_EXT || copym->m_len < sizeof(struct ip)))
+    if (copym != NULL && (copym->m_flags & M_EXT || copym->m_len < SSIZEOF(struct ip)))
         copym = sceNetMPullup(copym, sizeof(struct ip));
     if (copym != NULL) {
         ip = mtod(copym, struct ip *);
@@ -2239,9 +2311,6 @@ void ip_mloopback(struct ifnet *ifp, struct mbuf *m, struct sockaddr_in *dst) {
         (void)looutput(ifp, copym, (struct sockaddr *)dst, NULL);
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", ip_mloopback);
-#endif
 
 #if FW_VERSION < 250
 s32 ip_optlen(void *arg0) {
@@ -2820,7 +2889,7 @@ s32 rip_output(struct mbuf *m, ...) {
     return (ip_output(m, opts, &inp->inp_route, flags, inp->inp_moptions, &inp->inp_errormtu));
 }
 
-#if FW_VERSION < 250
+#if FW_VERSION < 271
 s32 rip_ctloutput(s32 op, struct socket *so, s32 level, s32 optname, struct mbuf **m) {
     struct inpcb *inp = (struct inpcb *)so->so_pcb;
     s32 error = 0;
@@ -2833,7 +2902,7 @@ s32 rip_ctloutput(s32 op, struct socket *so, s32 level, s32 optname, struct mbuf
     case 1:
         switch (optname) {
         case 2:
-            if (*m == 0 || (*m)->m_len < sizeof(s32))
+            if (*m == 0 || (*m)->m_len < SSIZEOF(s32))
                 error = 0x16;
             else {
                 if (*mtod(*m, s32 *))
@@ -2869,7 +2938,53 @@ s32 rip_ctloutput(s32 op, struct socket *so, s32 level, s32 optname, struct mbuf
     return (error);
 }
 #else
-INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", rip_ctloutput);
+s32 rip_ctloutput(s32 op, struct socket *so, s32 level, s32 optname, struct mbuf **m) {
+    struct inpcb *inp = (struct inpcb *)so->so_pcb;
+    s32 error = 0;
+
+    if (level != 0) {
+        error = 0x6D;
+        if (op == 1 && *m != 0)
+            (void)sceNetMFree(*m);
+    } else switch (op) {
+    case 1:
+        switch (optname) {
+        case 2:
+            if (*m == 0 || (*m)->m_len < SSIZEOF(s32))
+                error = 0x16;
+            else {
+                if (*mtod(*m, s32 *))
+                    inp->inp_flags |= 0x8;
+                else
+                    inp->inp_flags &= ~0x8;
+            }
+            if (*m != 0)
+                (void)sceNetMFree(*m);
+            break;
+        default:
+            error = func_0001788C(op, so, level, optname, m);
+            break;
+        }
+        break;
+    case 0:
+        switch (optname) {
+        case 2:
+            *m = sceNetMGet(0, 10);
+            if (*m == NULL) {
+                error = 0x69;
+                break;
+            }
+            (*m)->m_len = sizeof(s32);
+            *mtod(*m, s32 *) = (inp->inp_flags & 0x8) ? 1 : 0;
+            break;
+        default:
+            error = func_0001788C(op, so, level, optname, m);
+            break;
+        }
+        break;
+    }
+    return (error);
+}
 #endif
 
 #if FW_VERSION < 151

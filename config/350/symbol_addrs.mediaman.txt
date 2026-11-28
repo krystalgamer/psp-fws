@@ -56,7 +56,7 @@ sceKernelClearEventFlag = 0x00000FBC; // type:func
 sceKernelCancelEventFlag = 0x00000FC4; // type:func
 // shared names (tools/add_version.py) begin
 D_0000129C = 0x00001354; // rom:0x13F4
-D_000012C0 = 0x00001390;
+g_mediaMan = 0x00001390;
 D_000012F8 = 0x000013C8;
 D_000012FC = 0x000013CC;
 D_00001300 = 0x000013D0;

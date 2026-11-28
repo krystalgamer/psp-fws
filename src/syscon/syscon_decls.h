@@ -95,7 +95,7 @@ void sceSysconCtrlAnalogXYPolling(s32 arg0);
 void sceSysconCtrlGSensor(s32 arg0, s32 arg1, s32 arg2);
 s32 sceSysconCtrlLED(s32, s32);
 s32 sceSysconCtrlTachyonWDT(u32 arg0);
-void sceSysconCtrlVoltage(s32 arg0, s32 arg1);
+s32 sceSysconCtrlVoltage(s32 arg0, s32 arg1);
 s32 sceSysconGetBaryonStatus(void);
 s32 sceSysconGetBaryonStatus2(void);
 void sceSysconGetBaryonVersion(s32 arg0);

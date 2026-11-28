@@ -6,13 +6,11 @@
 #include "common.h"
 #include "pspnet_inet_decls.h"
 
-#if FW_VERSION < 201
+#if FW_VERSION < 201 || FW_VERSION >= 282
 s32 sce_alignbytes(void) {
     return 3;
 }
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_00005C9C);
 #endif
 
@@ -21,15 +19,67 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetSocket);
 #endif
 
 #if FW_VERSION >= 282
-s32 sce_alignbytes(void) {
-    return 3;
-}
-
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_00005B94);
 #endif
 
-#if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetBind);
+#if FW_VERSION >= 201 && FW_VERSION < 282
+s32 sceNetInetBind(s32 s, const struct sockaddr *name, s32 namelen) {
+    struct SceNetInetWaiter *w;
+    struct socket *so;
+    struct mbuf *nam;
+    s32 error;
+
+    INET_THREAD_ENTER(w, error, 0xFD0);
+    if (w == NULL) {
+        return -1;
+    }
+    so = getsock(s);
+    if (so == NULL) {
+        error = 9; /* EBADF */
+    } else {
+        SO_WAITER_ATTACH(w, so);
+        error = sockargs(&nam, name, namelen, MT_SONAME);
+        if (error) {
+            goto bad;
+        }
+        error = func_0000431C(so, nam);
+        sceNetMFreem(nam);
+    bad:
+        SO_WAITER_DETACH(w, so);
+    }
+    error = _sce_pspnet_thread_leave(w, error);
+    return error;
+}
+#endif
+
+#if FW_VERSION >= 282
+s32 sceNetInetBind(s32 s, const struct sockaddr *name, s32 namelen) {
+    struct SceNetInetWaiter *w;
+    struct socket *so;
+    struct mbuf *nam;
+    s32 error;
+
+    INET_THREAD_ENTER(w, error, 0xFD0);
+    if (w == NULL) {
+        return -1;
+    }
+    so = getsock(s);
+    if (so == NULL) {
+        error = 9; /* EBADF */
+    } else {
+        SO_WAITER_ATTACH(w, so);
+        error = sockargs(&nam, name, namelen, MT_SONAME);
+        if (error) {
+            goto bad;
+        }
+        error = func_00004124(so, nam);
+        sceNetMFreem(nam);
+    bad:
+        SO_WAITER_DETACH(w, so);
+    }
+    error = _sce_pspnet_thread_leave(w, error);
+    return error;
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetAccept);
@@ -37,9 +87,55 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetAccept);
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetConnect);
 
 #if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetSend);
+s32 sceNetInetSend(s32 s, const void *buf, u32 len, s32 flags) {
+    struct SceNetInetWaiter *w;
+    struct msghdr msg;
+    struct iovec aiov;
+    s32 retsize;
+    s32 error;
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetSendto);
+    INET_THREAD_ENTER(w, error, 0xFA0);
+    if (w == NULL) {
+        return -1;
+    }
+    msg.msg_name = NULL;
+    msg.msg_namelen = 0;
+    msg.msg_iov = &aiov;
+    msg.msg_iovlen = 1;
+    aiov.iov_base = (void *)buf;
+    aiov.iov_len = len;
+    msg.msg_control = NULL;
+    error = func_00006568(w, s, &msg, flags, &retsize);
+    if (_sce_pspnet_thread_leave(w, error) < 0) {
+        return -1;
+    }
+    return retsize;
+}
+
+s32 sceNetInetSendto(s32 s, const void *buf, u32 len, s32 flags, const struct sockaddr *to, u32 tolen) {
+    struct SceNetInetWaiter *w;
+    struct msghdr msg;
+    struct iovec aiov;
+    s32 retsize;
+    s32 error;
+
+    INET_THREAD_ENTER(w, error, 0xFA0);
+    if (w == NULL) {
+        return -1;
+    }
+    msg.msg_name = (void *)to;
+    msg.msg_namelen = tolen;
+    msg.msg_iov = &aiov;
+    msg.msg_iovlen = 1;
+    aiov.iov_base = (void *)buf;
+    aiov.iov_len = len;
+    msg.msg_control = NULL;
+    error = func_00006568(w, s, &msg, flags, &retsize);
+    if (_sce_pspnet_thread_leave(w, error) < 0) {
+        return -1;
+    }
+    return retsize;
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetSendmsg);
@@ -47,9 +143,61 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetSendmsg);
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_00006568);
 
 #if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetRecv);
+s32 sceNetInetRecv(s32 s, void *buf, u32 len, s32 flags) {
+    struct SceNetInetWaiter *w;
+    struct msghdr msg;
+    struct iovec aiov;
+    s32 retsize;
+    s32 error;
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetRecvfrom);
+    INET_THREAD_ENTER(w, error, 0xFA0);
+    if (w == NULL) {
+        return -1;
+    }
+    msg.msg_name = NULL;
+    msg.msg_namelen = 0;
+    msg.msg_iov = &aiov;
+    msg.msg_iovlen = 1;
+    aiov.iov_base = buf;
+    aiov.iov_len = len;
+    msg.msg_control = NULL;
+    msg.msg_flags = flags;
+    error = func_00006AB0(w, s, &msg, NULL, &retsize);
+    if (_sce_pspnet_thread_leave(w, error) < 0) {
+        return -1;
+    }
+    return retsize;
+}
+
+s32 sceNetInetRecvfrom(s32 s, void *buf, u32 len, s32 flags, struct sockaddr *from, u32 *fromlenaddr) {
+    struct SceNetInetWaiter *w;
+    struct msghdr msg;
+    struct iovec aiov;
+    s32 retsize;
+    s32 error;
+
+    INET_THREAD_ENTER(w, error, 0xFA0);
+    if (w == NULL) {
+        return -1;
+    }
+    if (fromlenaddr) {
+        msg.msg_namelen = *fromlenaddr;
+    } else {
+        msg.msg_namelen = 0;
+    }
+    msg.msg_name = from;
+    msg.msg_iov = &aiov;
+    msg.msg_iovlen = 1;
+    aiov.iov_base = buf;
+    aiov.iov_len = len;
+    msg.msg_control = NULL;
+    msg.msg_flags = flags;
+    error = func_00006AB0(w, s, &msg, fromlenaddr, &retsize);
+    if (_sce_pspnet_thread_leave(w, error) < 0) {
+        return -1;
+    }
+    return retsize;
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetRecvmsg);
@@ -63,13 +211,14 @@ s32 sceNetInetSetsockopt(s32 s, s32 level, s32 name, const void *val, u32 valsiz
     struct mbuf *m = NULL;
     s32 error;
 
-    w = _sce_pspnet_thread_enter();
+    INET_THREAD_ENTER(w, error, 0xFD0);
     if (w == NULL) {
         return -1;
     }
     so = getsock(s);
-    error = 9; /* EBADF */
-    if (so != NULL) {
+    if (so == NULL) {
+        error = 9; /* EBADF */
+    } else {
         SO_WAITER_ATTACH(w, so);
         if (valsize > MLEN) {
             error = 22; /* EINVAL */
@@ -88,10 +237,45 @@ s32 sceNetInetSetsockopt(s32 s, s32 level, s32 name, const void *val, u32 valsiz
     out:
         SO_WAITER_DETACH(w, so);
     }
-    return _sce_pspnet_thread_leave(w, error);
+    error = _sce_pspnet_thread_leave(w, error);
+    return error;
 }
 #else
-INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetSetsockopt);
+s32 sceNetInetSetsockopt(s32 s, s32 level, s32 name, const void *val, u32 valsize) {
+    struct SceNetInetWaiter *w;
+    struct socket *so;
+    struct mbuf *m = NULL;
+    s32 error;
+
+    INET_THREAD_ENTER(w, error, 0xFD0);
+    if (w == NULL) {
+        return -1;
+    }
+    so = getsock(s);
+    if (so == NULL) {
+        error = 9; /* EBADF */
+    } else {
+        SO_WAITER_ATTACH(w, so);
+        if (valsize > MLEN) {
+            error = 22; /* EINVAL */
+            goto out;
+        }
+        if (val) {
+            m = sceNetMGet(M_WAITOK, MT_SOOPTS);
+            if (m == NULL) {
+                error = 12; /* ENOMEM */
+                goto out;
+            }
+            sceNetBcopy(val, mtod(m, u8 *), valsize);
+            m->m_len = valsize;
+        }
+        error = func_00003A00(so, level, name, m);
+    out:
+        SO_WAITER_DETACH(w, so);
+    }
+    error = _sce_pspnet_thread_leave(w, error);
+    return error;
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetGetsockopt);
@@ -106,13 +290,14 @@ s32 sceNetInetGetpeername(s32 s, struct sockaddr *asa, u32 *alen) {
     u32 len;
     s32 error;
 
-    w = _sce_pspnet_thread_enter();
+    INET_THREAD_ENTER(w, error, 0xFD0);
     if (w == NULL) {
         return -1;
     }
     so = getsock(s);
-    error = 9; /* EBADF */
-    if (so != NULL) {
+    if (so == NULL) {
+        error = 9; /* EBADF */
+    } else {
         SO_WAITER_ATTACH(w, so);
         if ((so->so_state & (SS_ISCONNECTED | SS_ISCONFIRMING)) == 0) {
             error = 128; /* ENOTCONN */
@@ -138,10 +323,53 @@ s32 sceNetInetGetpeername(s32 s, struct sockaddr *asa, u32 *alen) {
     out:
         SO_WAITER_DETACH(w, so);
     }
-    return _sce_pspnet_thread_leave(w, error);
+    error = _sce_pspnet_thread_leave(w, error);
+    return error;
 }
 #else
-INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetGetpeername);
+s32 sceNetInetGetpeername(s32 s, struct sockaddr *asa, u32 *alen) {
+    struct SceNetInetWaiter *w;
+    struct socket *so;
+    struct mbuf *m;
+    u32 len;
+    s32 error;
+
+    INET_THREAD_ENTER(w, error, 0xFD0);
+    if (w == NULL) {
+        return -1;
+    }
+    so = getsock(s);
+    if (so == NULL) {
+        error = 9; /* EBADF */
+    } else {
+        SO_WAITER_ATTACH(w, so);
+        if ((so->so_state & (SS_ISCONNECTED | SS_ISCONFIRMING)) == 0) {
+            error = 128; /* ENOTCONN */
+            goto out;
+        }
+        len = *alen;
+        m = sceNetMGetclr(M_WAITOK, MT_SONAME);
+        if (m == NULL) {
+            error = 12; /* ENOMEM */
+            goto out;
+        }
+        error = so->so_proto->pr_usrreq(so, 16 /* PRU_PEERADDR */, NULL, m, NULL);
+        if (error) {
+            goto bad;
+        }
+        if (len > m->m_len) {
+            len = m->m_len;
+        }
+        sceNetBcopy(mtod(m, u8 *), asa, len);
+        *alen = len;
+    bad:
+        sceNetMFreem(m);
+    out:
+        SO_WAITER_DETACH(w, so);
+    }
+    error = _sce_pspnet_thread_leave(w, error);
+    return error;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -274,13 +502,14 @@ s32 sceNetInetBind(s32 s, const struct sockaddr *name, s32 namelen) {
     struct mbuf *nam;
     s32 error;
 
-    w = _sce_pspnet_thread_enter();
+    INET_THREAD_ENTER(w, error, 0xFD0);
     if (w == NULL) {
         return -1;
     }
     so = getsock(s);
-    error = 9; /* EBADF */
-    if (so != NULL) {
+    if (so == NULL) {
+        error = 9; /* EBADF */
+    } else {
         SO_WAITER_ATTACH(w, so);
         error = sockargs(&nam, name, namelen, MT_SONAME);
         if (error) {
@@ -291,39 +520,41 @@ s32 sceNetInetBind(s32 s, const struct sockaddr *name, s32 namelen) {
     bad:
         SO_WAITER_DETACH(w, so);
     }
-    return _sce_pspnet_thread_leave(w, error);
+    error = _sce_pspnet_thread_leave(w, error);
+    return error;
 }
+#endif
 
 s32 sceNetInetListen(s32 s, s32 backlog) {
     struct SceNetInetWaiter *w;
     struct socket *so;
     s32 error;
 
-    w = _sce_pspnet_thread_enter();
+    INET_THREAD_ENTER(w, error, 0xFE0);
     if (w == NULL) {
         return -1;
     }
     so = getsock(s);
-    error = 9; /* EBADF */
-    if (so != NULL) {
+    if (so == NULL) {
+        error = 9; /* EBADF */
+    } else {
         SO_WAITER_ATTACH(w, so);
         error = solisten(so, backlog);
         SO_WAITER_DETACH(w, so);
     }
-    return _sce_pspnet_thread_leave(w, error);
+    error = _sce_pspnet_thread_leave(w, error);
+    return error;
 }
-#endif
 
-#if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetListen);
-#else
+#if FW_VERSION < 201
 s32 sceNetInetSend(s32 s, const void *buf, u32 len, s32 flags) {
     struct SceNetInetWaiter *w;
     struct msghdr msg;
     struct iovec aiov;
     s32 retsize;
+    s32 error;
 
-    w = _sce_pspnet_thread_enter();
+    INET_THREAD_ENTER(w, error, 0xFA0);
     if (w == NULL) {
         return -1;
     }
@@ -334,7 +565,8 @@ s32 sceNetInetSend(s32 s, const void *buf, u32 len, s32 flags) {
     aiov.iov_base = (void *)buf;
     aiov.iov_len = len;
     msg.msg_control = NULL;
-    if (_sce_pspnet_thread_leave(w, func_00006568(w, s, &msg, flags, &retsize)) < 0) {
+    error = func_00006568(w, s, &msg, flags, &retsize);
+    if (_sce_pspnet_thread_leave(w, error) < 0) {
         return -1;
     }
     return retsize;
@@ -345,8 +577,9 @@ s32 sceNetInetSendto(s32 s, const void *buf, u32 len, s32 flags, const struct so
     struct msghdr msg;
     struct iovec aiov;
     s32 retsize;
+    s32 error;
 
-    w = _sce_pspnet_thread_enter();
+    INET_THREAD_ENTER(w, error, 0xFA0);
     if (w == NULL) {
         return -1;
     }
@@ -357,7 +590,8 @@ s32 sceNetInetSendto(s32 s, const void *buf, u32 len, s32 flags, const struct so
     aiov.iov_base = (void *)buf;
     aiov.iov_len = len;
     msg.msg_control = NULL;
-    if (_sce_pspnet_thread_leave(w, func_00006568(w, s, &msg, flags, &retsize)) < 0) {
+    error = func_00006568(w, s, &msg, flags, &retsize);
+    if (_sce_pspnet_thread_leave(w, error) < 0) {
         return -1;
     }
     return retsize;
@@ -368,8 +602,9 @@ s32 sceNetInetRecv(s32 s, void *buf, u32 len, s32 flags) {
     struct msghdr msg;
     struct iovec aiov;
     s32 retsize;
+    s32 error;
 
-    w = _sce_pspnet_thread_enter();
+    INET_THREAD_ENTER(w, error, 0xFA0);
     if (w == NULL) {
         return -1;
     }
@@ -381,7 +616,8 @@ s32 sceNetInetRecv(s32 s, void *buf, u32 len, s32 flags) {
     aiov.iov_len = len;
     msg.msg_control = NULL;
     msg.msg_flags = flags;
-    if (_sce_pspnet_thread_leave(w, func_00006AB0(w, s, &msg, NULL, &retsize)) < 0) {
+    error = func_00006AB0(w, s, &msg, NULL, &retsize);
+    if (_sce_pspnet_thread_leave(w, error) < 0) {
         return -1;
     }
     return retsize;
@@ -392,8 +628,9 @@ s32 sceNetInetRecvfrom(s32 s, void *buf, u32 len, s32 flags, struct sockaddr *fr
     struct msghdr msg;
     struct iovec aiov;
     s32 retsize;
+    s32 error;
 
-    w = _sce_pspnet_thread_enter();
+    INET_THREAD_ENTER(w, error, 0xFA0);
     if (w == NULL) {
         return -1;
     }
@@ -409,35 +646,34 @@ s32 sceNetInetRecvfrom(s32 s, void *buf, u32 len, s32 flags, struct sockaddr *fr
     aiov.iov_len = len;
     msg.msg_control = NULL;
     msg.msg_flags = flags;
-    if (_sce_pspnet_thread_leave(w, func_00006AB0(w, s, &msg, fromlenaddr, &retsize)) < 0) {
+    error = func_00006AB0(w, s, &msg, fromlenaddr, &retsize);
+    if (_sce_pspnet_thread_leave(w, error) < 0) {
         return -1;
     }
     return retsize;
 }
+#endif
 
 s32 sceNetInetShutdown(s32 s, s32 how) {
     struct SceNetInetWaiter *w;
     struct socket *so;
     s32 error;
 
-    w = _sce_pspnet_thread_enter();
+    INET_THREAD_ENTER(w, error, 0xFE0);
     if (w == NULL) {
         return -1;
     }
     so = getsock(s);
-    error = 9; /* EBADF */
-    if (so != NULL) {
+    if (so == NULL) {
+        error = 9; /* EBADF */
+    } else {
         SO_WAITER_ATTACH(w, so);
         error = soshutdown(so, how);
         SO_WAITER_DETACH(w, so);
     }
-    return _sce_pspnet_thread_leave(w, error);
+    error = _sce_pspnet_thread_leave(w, error);
+    return error;
 }
-#endif
-
-#if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetShutdown);
-#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_000085D0);
@@ -453,42 +689,42 @@ s32 sceNetInetClose(s32 s) {
     struct socket *so;
     s32 error;
 
-    t = _sce_pspnet_thread_enter();
+    INET_THREAD_ENTER(t, error, 0xFE0);
     if (t == NULL) {
         return -1;
     }
     so = getsock(s);
-    error = 9;
-    if (so != NULL) {
+    if (so == NULL) {
+        error = 9; /* EBADF */
+    } else {
         error = soclose(so);
     }
-    return _sce_pspnet_thread_leave(t, error);
+    error = _sce_pspnet_thread_leave(t, error);
+    return error;
 }
 #else
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetClose);
 #endif
 
-#if FW_VERSION < 201
 s32 sceNetInetCloseWithRST(s32 s) {
     struct SceNetInetWaiter *t;
     struct socket *so;
     s32 error;
 
-    t = _sce_pspnet_thread_enter();
+    INET_THREAD_ENTER(t, error, 0xFE0);
     if (t == NULL) {
         return -1;
     }
     so = getsock(s);
-    error = 9;
-    if (so != NULL) {
+    if (so == NULL) {
+        error = 9; /* EBADF */
+    } else {
         soabort(so);
         error = soclose(so);
     }
-    return _sce_pspnet_thread_leave(t, error);
+    error = _sce_pspnet_thread_leave(t, error);
+    return error;
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetCloseWithRST);
-#endif
 
 #if FW_VERSION < 201
 s32 sceNetInetSocketAbort(s32 s) {
@@ -497,7 +733,7 @@ s32 sceNetInetSocketAbort(s32 s) {
     s32 x;
     struct socket *so;
 
-    t = _sce_pspnet_thread_enter();
+    INET_THREAD_ENTER(t, error, 0xFE0);
     if (t == NULL) {
         return -1;
     }
@@ -509,7 +745,8 @@ s32 sceNetInetSocketAbort(s32 s) {
         error = 9;
     }
     _sce_pspnet_splunlock(x);
-    return _sce_pspnet_thread_leave(t, error);
+    error = _sce_pspnet_thread_leave(t, error);
+    return error;
 }
 #else
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetSocketAbort);
@@ -948,15 +1185,7 @@ void func_0000999C(void) {
 s32 func_000099D4(void) {
     return _sce_pspnet_stop_of_inet_module_in_if_ethersubr_core();
 }
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
-struct ifqueue *sceNetInet_lib_D7928A6D(void) {
-    return &ipintrq;
-}
-#endif
-
-#if FW_VERSION >= 282
+#else
 s32 func_00009AF0(s32 arg0) {
     D_0002C51C = (SceNetInetHook)arg0;
     D_0002C520 = 1;
@@ -978,11 +1207,9 @@ void func_00009B5C(void) {
 }
 #endif
 
-#if FW_VERSION < 201 || FW_VERSION >= 282
 struct ifqueue *sceNetInet_lib_D7928A6D(void) {
     return &ipintrq;
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_00009B84);
 
@@ -1127,13 +1354,39 @@ void rn_init(void) {
     if (max_keylen == 0)
         return;
     rn_zeros = sceNetMallocInternal(3 * max_keylen);
-    func_0002C94C(rn_zeros, 0, 3 * max_keylen);
+    bzero(rn_zeros, 3 * max_keylen);
     rn_ones = cp = rn_zeros + max_keylen;
     addmask_key = cplim = rn_ones + max_keylen;
     while (cp < cplim)
         *cp++ = -1;
     rn_inithead((void **)&mask_rnhead, 0);
 }
-#else
+#endif
+
+#if FW_VERSION == 201
+void rn_init(void) {
+    char *cp, *cplim;
+    struct domain *dom;
+
+    D_0002CCFC = 0;
+    for (dom = domains; dom; dom = dom->dom_next)
+        if (dom->dom_maxrtkey > D_0002CCFC)
+            D_0002CCFC = dom->dom_maxrtkey;
+    D_0002CCF8 = 0;
+    D_0002C574 = 0;
+    D_0002CCF4 = 0;
+    if (D_0002CCFC == 0)
+        return;
+    D_0002C57C_v201 = sceNetMallocInternal(3 * D_0002CCFC);
+    bzero(D_0002C57C_v201, 3 * D_0002CCFC);
+    rn_ones = cp = D_0002C57C_v201 + D_0002CCFC;
+    D_0002C578 = cplim = rn_ones + D_0002CCFC;
+    while (cp < cplim)
+        *cp++ = -1;
+    rn_inithead((void **)&D_0002CCF4, 0);
+}
+#endif
+
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", rn_init);
 #endif

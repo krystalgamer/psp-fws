@@ -385,8 +385,15 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_00019244);
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_00021928);
 #endif
 
-#if FW_VERSION < 260
+#if FW_VERSION >= 103 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_00021964);
+#endif
+
+#if FW_VERSION == 100
+s32 func_00021964(s32 arg0, s32 *arg1) {
+    *arg1 = 0;
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 150 || (FW_VERSION >= 201 && FW_VERSION < 260)

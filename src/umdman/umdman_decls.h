@@ -249,6 +249,8 @@ s32 func_000027F4(void);
 s32 func_00002BC4(void);
 void func_00004EC8(s32 id, s32 *stat);
 s32 func_00004EFC(s32 id, s32 stat);
+s32 func_00005024(SceUmdDrive *drive);
+s32 func_00005050(SceUmdDrive *drive, s32 ret);
 s32 func_0000530C(SceUmdDrive *drive);
 s32 func_00005338(SceUmdDrive *drive, s32 ret);
 s32 func_00005358(s32 cmd, SceUmdDrive *drive);

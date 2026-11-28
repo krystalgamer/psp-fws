@@ -40,3 +40,4 @@ sceKernelRegisterResumeHandler = 0x00001C90; // type:func
 // shared names (tools/add_version.py) begin
 _sceDmacManSuspendHandler = 0x00001A74; // type:func rom:0x1AF4
 // shared names (tools/add_version.py) end
+g_dmaCh = 0x00001F60; // size:0x2A58

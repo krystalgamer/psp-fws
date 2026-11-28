@@ -34,11 +34,28 @@ void func_00005EA4(void *arg0) {
 
 INCLUDE_ASM("nonmatchings/music_common_005E68", func_00005EE4);
 
+#if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/music_common_005E68", func_00005F24);
+#else
+void func_00005F24(M2C_UNK **arg0) {
+    *arg0 = &D_0001F2A8;
+    _ZN14Class_0001F2C8D1Ev((s32) ((u8 *) arg0 + 0x18));
+    _ZN14Class_0001F2C8D1Ev((s32) ((u8 *) arg0 + 4));
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/music_common_005E68", func_00005F64);
 
+#if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/music_common_005E68", func_00005FA4);
+#else
+void func_00005FA4(M2C_UNK **arg0) {
+    *arg0 = &D_0001F2A8;
+    _ZN14Class_0001F2C8D1Ev((s32) ((u8 *) arg0 + 0x18));
+    _ZN14Class_0001F2C8D1Ev((s32) ((u8 *) arg0 + 4));
+    _ZdlPv(arg0);
+}
+#endif
 
 #if FW_VERSION >= 350
 s32 music_common_C3E80AAC(s32 arg0) {
@@ -461,23 +478,68 @@ void music_common_DD1980DD(struct Unk_music_common_DD1980DD_0 *arg0) {
 }
 #endif
 
+#if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/music_common_005E68", func_00006210);
+#else
+void func_00006210(M2C_UNK **arg0) {
+    *arg0 = &D_0001F298;
+    music_common_74CC985E((s32) ((u8 *) arg0 + 4));
+    music_common_74CC985E((s32) ((u8 *) arg0 + 0x14));
+}
+#endif
 
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/music_common_005E68", music_common_894E982E);
-#else
+#endif
+
+#if FW_VERSION >= 271 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/music_common_005E68", music_common_F1FD2E7C);
 #endif
 
+#if FW_VERSION == 260
+void music_common_F1FD2E7C(M2C_UNK **arg0) {
+    *arg0 = &D_0001F298;
+    music_common_74CC985E((s32) ((u8 *) arg0 + 4));
+    music_common_74CC985E((s32) ((u8 *) arg0 + 0x14));
+}
+#else
 INCLUDE_ASM("nonmatchings/music_common_005E68", func_00006290);
+#endif
+
+#if FW_VERSION == 260
+void func_00006290(M2C_UNK **arg0) {
+    *arg0 = &D_0001F298;
+    _ZN14Class_0001F2C8D1Ev((s32) ((u8 *) arg0 + 0x14));
+    _ZN14Class_0001F2C8D1Ev((s32) ((u8 *) arg0 + 4));
+}
+#endif
 
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/music_common_005E68", music_common_B3A3E115);
-#else
+#endif
+
+#if FW_VERSION >= 271 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/music_common_005E68", music_common_682D82BC);
 #endif
 
+#if FW_VERSION == 260
+void music_common_682D82BC(M2C_UNK **arg0) {
+    *arg0 = &D_0001F298;
+    _ZN14Class_0001F2C8D1Ev((s32) ((u8 *) arg0 + 0x14));
+    _ZN14Class_0001F2C8D1Ev((s32) ((u8 *) arg0 + 4));
+}
+#else
 INCLUDE_ASM("nonmatchings/music_common_005E68", func_00006310);
+#endif
+
+#if FW_VERSION == 260
+void func_00006310(M2C_UNK **arg0) {
+    *arg0 = &D_0001F298;
+    _ZN14Class_0001F2C8D1Ev((s32) ((u8 *) arg0 + 0x14));
+    _ZN14Class_0001F2C8D1Ev((s32) ((u8 *) arg0 + 4));
+    _ZdlPv(arg0);
+}
+#endif
 
 s32 func_00006354(s32 arg0) {
     return arg0 + 4;
@@ -3089,7 +3151,14 @@ s32 func_00018830(struct Unk_func_00018830_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/music_common_005E68", func_00018838);
 
+#if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/music_common_005E68", func_00018904);
+#else
+s32 func_00018904(s32 arg0) {
+    M2C_FIELD(arg0, s32 *, 0x40) = 0;
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/music_common_005E68", func_00018910);
 
@@ -3443,7 +3512,13 @@ void func_0001B9CC(s32 arg0, s32 arg1) {
     func_0001B56C(D_00020A24, arg0, arg1);
 }
 
+#if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/music_common_005E68", func_0001B9F8);
+#else
+s32 func_0001B9F8(s32 arg0) {
+    return func_0001B45C(D_00020A24, arg0);
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/music_common_005E68", func_0001BA1C);
 
@@ -3589,7 +3664,30 @@ INCLUDE_RODATA("nonmatchings/music_common_005E68", D_00025078);
 
 INCLUDE_ASM("nonmatchings/music_common_005E68", func_0001C634);
 
+#if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/music_common_005E68", func_0001C6A8);
+#else
+s32 func_0001C6A8(s32 arg0) {
+    s32 temp_v0;
+    s32 var_v0;
+
+    temp_v0 = M2C_FIELD(arg0, s32 *, 0x10);
+    if (temp_v0 == 0) {
+        var_v0 = M2C_FIELD(arg0, s32 *, 0x14);
+    } else {
+        func_0001BA1C(temp_v0);
+        var_v0 = M2C_FIELD(arg0, s32 *, 0x14);
+    }
+    if (var_v0 == 0) {
+        M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    } else {
+        var_v0 = func_0001BA1C(var_v0);
+        M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    }
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    return var_v0;
+}
+#endif
 
 void func_0001C708(struct Unk_func_0001C708_0 *arg0) {
     arg0->unkC = 0;

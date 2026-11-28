@@ -17,6 +17,13 @@ static inline void lflashAssert(s32 ok, const char *file, const char *func, s32 
     }
 }
 
+/* "not supported" status of the unimplemented lflash/UFat entries */
+#if FW_VERSION >= 201
+#define LFATFS_ENOTSUP 0x80010086
+#else
+#define LFATFS_ENOTSUP 0x8001B000
+#endif
+
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/lfatfs", D_0000BF7C);
 #endif
@@ -2053,21 +2060,23 @@ s32 UFatChstat(SceIoIob *iob, char *file, SceIoStat *stat, s32 bits) {
 INCLUDE_ASM("nonmatchings/lfatfs", UFatChstat);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 300
 s32 UFatRename(SceIoIob *iob, const char *oldname, const char *newname) {
+#if FW_VERSION >= 201
+    Kprintf("lfatfs.c:%s:(iob=%p oldname=%s newname=%s)\n", "UFatRename", iob, oldname, newname);
+#else
     Kprintf("%s: iob=%p oldname=%s newname=%s\n", "UFatRename", iob, oldname, newname);
-    return 0x8001B000;
+#endif
+    return LFATFS_ENOTSUP;
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 300
-INCLUDE_ASM("nonmatchings/lfatfs", UFatRename);
-#endif
-
-#if FW_VERSION < 201
 s32 UFatChdir(SceIoIob *iob, char *name) {
+#if FW_VERSION >= 201
+    Kprintf("lfatfs.c:%s:(iob=%p name=%s)\n", "UFatChdir", iob, name);
+#else
     Kprintf("%s: iob=%p name=%s\n", "UFatChdir", iob, name);
-    return 0x8001B000;
+#endif
+    return LFATFS_ENOTSUP;
 }
 #endif
 
@@ -2079,9 +2088,6 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_00002998);
 INCLUDE_ASM("nonmatchings/lfatfs", func_00002A84);
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 300
-INCLUDE_ASM("nonmatchings/lfatfs", UFatChdir);
-#endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", func_00002D18);
@@ -2258,15 +2264,9 @@ INCLUDE_ASM("nonmatchings/lfatfs", UFatUmount);
 INCLUDE_ASM("nonmatchings/lfatfs", func_00002DAC);
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
+#if FW_VERSION < 282
 s32 func_000028E8(void) {
-    return 0x80010086;
-}
-#endif
-
-#if FW_VERSION < 201
-s32 func_000028E8(void) {
-    return 0x8001B000;
+    return LFATFS_ENOTSUP;
 }
 #endif
 
@@ -4633,27 +4633,13 @@ s32 func_0000AC4C(SceIoIob *iob, s32 cmd, void *indata, SceSize inlen, void *out
 INCLUDE_ASM("nonmatchings/lfatfs", func_0000AC4C);
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
+#if FW_VERSION >= 152 && FW_VERSION < 282
 s32 df_remove(SceIoIob *iob, char *name) {
-    return 0x80010086;
+    return LFATFS_ENOTSUP;
 }
-#endif
 
-#if FW_VERSION == 152
-s32 df_remove(SceIoIob *iob, char *name) {
-    return 0x8001B000;
-}
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
 s32 df_mkdir(SceIoIob *iob, char *name) {
-    return 0x80010086;
-}
-#endif
-
-#if FW_VERSION == 152
-s32 df_mkdir(SceIoIob *iob, char *name) {
-    return 0x8001B000;
+    return LFATFS_ENOTSUP;
 }
 #endif
 
@@ -4664,130 +4650,64 @@ INCLUDE_RODATA("nonmatchings/lfatfs", D_0000D03C);
 #if FW_VERSION < 152
 s32 df_remove(SceIoIob *iob, char *name) {
     Kprintf(D_0000D03C, "df_remove", name);
-    return 0x8001B000;
+    return LFATFS_ENOTSUP;
 }
 
 s32 df_mkdir(SceIoIob *iob, char *name) {
     Kprintf(D_0000D03C, "df_mkdir", name);
-    return 0x8001B000;
+    return LFATFS_ENOTSUP;
 }
-#endif
-
-#if FW_VERSION < 201
-s32 df_rmdir(SceIoIob *iob, char *name) {
-    Kprintf(D_0000D03C, "df_rmdir", name);
-    return 0x8001B000;
-}
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/lfatfs", df_rmdir);
-#endif
-
-#if FW_VERSION < 201
-s32 df_dopen(SceIoIob *iob, char *name) {
-    Kprintf(D_0000D03C, "df_dopen", name);
-    return 0x8001B000;
-}
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/lfatfs", df_dopen);
 #endif
 
 #if FW_VERSION < 282
+s32 df_rmdir(SceIoIob *iob, char *name) {
+    Kprintf(D_0000D03C, "df_rmdir", name);
+    return LFATFS_ENOTSUP;
+}
+
+s32 df_dopen(SceIoIob *iob, char *name) {
+    Kprintf(D_0000D03C, "df_dopen", name);
+    return LFATFS_ENOTSUP;
+}
+
 INCLUDE_RODATA("nonmatchings/lfatfs", D_0000D084);
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
 s32 df_dclose(void *arg0) {
     Kprintf(D_0000D084, "df_dclose", **M2C_FIELD(arg0, s32 ***, 8));
-    return 0x80010086;
+    return LFATFS_ENOTSUP;
 }
-#endif
 
-#if FW_VERSION < 201
-s32 df_dclose(void *arg0) {
-    Kprintf(D_0000D084, "df_dclose", **M2C_FIELD(arg0, s32 ***, 8));
-    return 0x8001B000;
-}
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
 s32 df_dread(void *arg0) {
     Kprintf(D_0000D084, "df_dread", **M2C_FIELD(arg0, s32 ***, 8));
-    return 0x80010086;
-}
-#endif
-
-#if FW_VERSION < 201
-s32 df_dread(void *arg0) {
-    Kprintf(D_0000D084, "df_dread", **M2C_FIELD(arg0, s32 ***, 8));
-    return 0x8001B000;
+    return LFATFS_ENOTSUP;
 }
 
 s32 df_getstat(SceIoIob *iob, char *name, SceIoStat *stat) {
     Kprintf("lflash.c:%s:\n", "df_getstat");
-    return (stat == NULL) ? 0x80010016 : 0x8001B000;
+    return (stat == NULL) ? 0x80010016 : LFATFS_ENOTSUP;
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/lfatfs", df_getstat);
-#endif
-
-#if FW_VERSION < 201
 s32 df_chstat(SceIoIob *iob, char *name) {
     Kprintf("lflash.c:%s:filename:%s\n", "df_chstat", name);
-    return 0x8001B000;
+    return LFATFS_ENOTSUP;
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/lfatfs", df_chstat);
-#endif
-
-#if FW_VERSION < 201
 s32 df_rename(SceIoIob *iob, const char *oldname) {
     Kprintf("lflash.c:%s:oldfile: %s\n", "df_rename", oldname);
-    return 0x8001B000;
+    return LFATFS_ENOTSUP;
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/lfatfs", df_rename);
-#endif
-
-#if FW_VERSION < 201
 s32 df_chdir(SceIoIob *iob, char *name) {
     Kprintf("lflash.c:%s:, path name: %s\n", "df_chdir", name);
-    return 0x8001B000;
+    return LFATFS_ENOTSUP;
 }
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/lfatfs", df_chdir);
 
 s32 func_0000AF24(void) {
-    return 0x80010086;
+    return LFATFS_ENOTSUP;
 }
-#endif
 
-#if FW_VERSION < 201
-s32 func_0000AF24(void) {
-    return 0x8001B000;
-}
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
 s32 func_0000AF30(void) {
-    return 0x80010086;
-}
-#endif
-
-#if FW_VERSION < 201
-s32 func_0000AF30(void) {
-    return 0x8001B000;
+    return LFATFS_ENOTSUP;
 }
 #endif
 
@@ -4795,20 +4715,14 @@ s32 func_0000AF30(void) {
 INCLUDE_ASM("nonmatchings/lfatfs", func_0000AF3C);
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
+#if FW_VERSION < 282
 s32 func_0000AF98(void) {
-    return 0x80010086;
+    return LFATFS_ENOTSUP;
 }
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", func_0000A568);
-#endif
-
-#if FW_VERSION < 201
-s32 func_0000AF98(void) {
-    return 0x8001B000;
-}
 #endif
 
 #if FW_VERSION < 250

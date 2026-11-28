@@ -54,3 +54,4 @@ sceKernelCreateEventFlag = 0x00000EF8; // type:func
 sceKernelGetThreadmanIdType = 0x00000F00; // type:func
 sceKernelClearEventFlag = 0x00000F08; // type:func
 sceKernelCancelEventFlag = 0x00000F10; // type:func
+g_mediaMan = 0x000012C0;

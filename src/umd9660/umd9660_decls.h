@@ -60,9 +60,11 @@ typedef char chk_SceUmd9660DiscInfo[(sizeof(SceUmd9660DiscInfo) == 0x24) ? 1 : -
 typedef char chk_SceUmd9660DiscInfo[(sizeof(SceUmd9660DiscInfo) == 0x28) ? 1 : -1];
 #endif
 
-/* one per unit (g_umd9660Drives[2], 0x864 bytes in 1.00, 0x868 in 1.02+); the sceBLK device data */
+/* one per unit (g_umd9660Drives[2], 0x864 bytes in 1.00, 0x868 in 1.02-1.52, 0x68 in 2.01+ (no sector buffer)); the sceBLK device data */
 typedef struct {
+#if FW_VERSION < 201
     u8 sectorBuf[0x800]; /* 0x000 */
+#endif
     char name[0x20]; /* 0x800: "umd%01x:" (sceBLKRegister name) */
     union {
         SceUID semaId; /* 0x820 */
@@ -72,7 +74,7 @@ typedef struct {
     SceUmd9660DiscInfo disc; /* 0x83C */
     struct SceUmdDrive *umdDrive; /* 0x860 (1.02+: 0x864) */
 } SceUmd9660Drive;
-typedef char chk_SceUmd9660Drive[(sizeof(SceUmd9660Drive) == ((FW_VERSION == 100) ? 0x864 : 0x868)) ? 1 : -1];
+typedef char chk_SceUmd9660Drive[(sizeof(SceUmd9660Drive) == ((FW_VERSION == 100) ? 0x864 : (FW_VERSION < 201) ? 0x868 : 0x68)) ? 1 : -1];
 
 /* umd9660_exec_devctl arguments for sceKernelExtendKernelStack */
 typedef struct {
@@ -269,7 +271,6 @@ extern M2C_UNK D_00005CA0;
 extern M2C_UNK D_00005D38;
 extern s32 D_00005D80;
 extern SceUmd9660Mgr D_00005D90;
-extern SceUmd9660Drive D_00005DC0[2];
 extern s32 D_00006318;
 extern s32 D_00006CC0;
 extern SceUmd9660BlkOps D_00006EC0[2];
@@ -300,6 +301,7 @@ extern s32 D_000083D0;
 extern s32 D_00008CA0;
 extern s32 D_00008CB0;
 extern M2C_UNK func_000036D8;
+extern SceUmd9660Drive g_umd9660Drives[2];
 extern u8 *g_umd9660DvdDirBuf;
 extern u8 *g_umd9660DvdSectorBuf;
 

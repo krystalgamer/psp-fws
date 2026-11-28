@@ -196,8 +196,15 @@ void func_0000A25C(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION < 150 || FW_VERSION >= 282
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000A290);
+#endif
+
+#if FW_VERSION == 100
+s32 func_0000A290(s32 arg0) {
+    _ZN3paf9PhHandler11KillTimerCBEi(arg0, 0xC9);
+    return _ZN3paf9PhHandler11KillTimerCBEi(arg0, 0xCA);
+}
 #endif
 
 #if FW_VERSION < 150
@@ -517,9 +524,23 @@ void func_0000AED4(struct Unk_func_0000AED4_0 *arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000AEE8);
 #endif
 
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000AF30);
+#else
+void func_0000AF30(M2C_UNK **arg0, s32 arg1, s32 arg2) {
+    _ZN14Class_0001FC80C2Eii(arg0, arg1, arg2);
+    *arg0 = &D_00024F40;
+}
+#endif
 
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000AF60);
+#else
+void func_0000AF60(M2C_UNK **arg0, s32 arg1, s32 arg2) {
+    _ZN14Class_0001FC80C2Eii(arg0, arg1, arg2);
+    *arg0 = &D_00024F40;
+}
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000777C);
@@ -1052,11 +1073,16 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000D0B8);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000D108);
 
-#if FW_VERSION < 310
+#if FW_VERSION >= 102 && FW_VERSION < 310
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000D1C8);
 #endif
 
 #if FW_VERSION == 100
+void func_0000D1C8(s32 *arg0, s32 *arg1) {
+    *arg0 = *arg1;
+    _ZN3paf12SurfaceRCPtrINS_7SurfaceEE6AddRefEv(arg0);
+}
+
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000849C);
 #endif
 
@@ -1637,8 +1663,30 @@ void func_00011374(s32 **arg0) {
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00008E24);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00008E40);
+#endif
+
+#if FW_VERSION == 100
+s32 func_00008E40(s32 arg0) {
+    s32 temp_v0;
+    s32 var_v0;
+
+    temp_v0 = M2C_FIELD(arg0, s32 *, 0xC);
+    if (temp_v0 != 0) {
+        _ZdaPv(temp_v0);
+        M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    }
+    var_v0 = M2C_FIELD(arg0, s32 *, 0x14);
+    if (var_v0 != 0) {
+        var_v0 = _ZdaPv(var_v0);
+        M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    }
+    M2C_FIELD(arg0, s8 *, 4) = 0;
+    return var_v0;
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282

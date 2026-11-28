@@ -31,7 +31,7 @@ fail:
 INCLUDE_ASM("nonmatchings/regio", regCreateFile);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 330
 s32 regOpenFile(const char *name) {
     char *path;
     s32 fd;
@@ -41,6 +41,9 @@ s32 regOpenFile(const char *name) {
         return 0x80082712;
     sprintf(path, D_000066DC, D_00006F8C, name);
     fd = sceIoOpen(path, 3, 0);
+#if FW_VERSION >= 201
+    memset(path, 0, 0x108);
+#endif
     regFree(path);
     return fd;
 }
@@ -141,7 +144,7 @@ s32 regSeekFile(s32 fd, s32 offset, s32 whence) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 310
 s32 regStatFile(const char *name, u32 *size) {
     SceRegIoStat st;
     char *path;
@@ -157,8 +160,12 @@ s32 regStatFile(const char *name, u32 *size) {
             ret = 0;
         }
     }
-    if (path != NULL)
+    if (path != NULL) {
+#if FW_VERSION >= 201
+        memset(path, 0, 0x108);
+#endif
         regFree(path);
+    }
     return ret;
 }
 #else
@@ -188,7 +195,7 @@ INCLUDE_RODATA("nonmatchings/regio", D_00006F8C);
 #endif
 
 #if FW_VERSION >= 282
-INCLUDE_RODATA("nonmatchings/regio", D_00006F94);
+INCLUDE_RODATA("nonmatchings/regio", D_000066DC);
 #endif
 
 #if FW_VERSION < 150
