@@ -48,12 +48,46 @@ def _items(text, vers, out):
         out.append(Entry(vers, "other", None, text[pos:].strip("\n") + "\n"))
 
 
+def brace_delta(text):
+    """{ minus } outside comments, strings and character literals; of an #if/#elif/#else chain only the first
+    branch counts (alternative branches repeat the same braces, e.g. per-version `if (...) {` heads)."""
+    t = re.sub(r"/\*.*?\*/|//[^\n]*", "", text, flags=re.S)
+    t = re.sub(r'"(?:[^"\\\n]|\\.)*"|\'(?:[^\'\\\n]|\\.)*\'', "", t)
+    n, skip = 0, []  # skip: per open chain, whether we are in a non-first branch
+    for ln in t.splitlines():
+        m = re.match(r"\s*#\s*(if|ifdef|ifndef|elif|else|endif)\b", ln)
+        if m:
+            if m[1].startswith("if"):
+                skip.append(False)
+            elif m[1] in ("elif", "else") and skip:
+                skip[-1] = True
+            elif m[1] == "endif" and skip:
+                skip.pop()
+            continue
+        if not any(skip):
+            n += ln.count("{") - ln.count("}")
+    return n
+
+
 def parse(text, versions):
     allv = frozenset(versions)
     out = []
     lines = text.splitlines(keepends=True)
     i, buf = 0, []
     braces = 0  # brace depth of buf: preprocessor lines inside a function body are body text
+    pskip = []  # #if chains open inside buf: whether in a non-first branch (its braces repeat the first's)
+
+    def count(ln):
+        m2 = re.match(r"\s*#\s*(if|ifdef|ifndef|elif|else|endif)\b", ln)
+        if m2:
+            if m2[1].startswith("if"):
+                pskip.append(False)
+            elif m2[1] in ("elif", "else") and pskip:
+                pskip[-1] = True
+            elif m2[1] == "endif" and pskip:
+                pskip.pop()
+            return 0
+        return 0 if any(pskip) else brace_delta(ln)
 
     def flush(vs):
         if buf:
@@ -62,7 +96,7 @@ def parse(text, versions):
     while i < len(lines):
         if braces > 0:
             buf.append(lines[i])
-            braces += lines[i].count("{") - lines[i].count("}")
+            braces += count(lines[i])
             i += 1
             continue
         m = FWCOND.match(lines[i].rstrip("\n"))
@@ -70,6 +104,7 @@ def parse(text, versions):
             flush(allv)
             # collect the whole #if ... #endif (no nesting of FW conditions inside)
             branches, cur, cond, depth = [], [], m[2], 0
+            start = i
             i += 1
             while i < len(lines):
                 ln = lines[i]
@@ -88,6 +123,30 @@ def parse(text, versions):
                 cur.append(ln)
                 i += 1
             branches.append((cond, cur))
+            deltas = [brace_delta("".join(b)) for _, b in branches]
+            if any(deltas):
+                if len(set(deltas)) == 1 and deltas[0] > 0:
+                    # per-version function heads (`#if A / T f(a) { / #else / T f(a, b) { / #endif` + one body):
+                    # one C entry, kept verbatim, up to the body's closing brace
+                    d = deltas[0]
+                    j = i + 1
+                    while j < len(lines) and d > 0:
+                        d += brace_delta(lines[j])
+                        j += 1
+                    text_ = "".join(lines[start:j])
+                    nm = re.search(r"\b(\w+)\s*\([^;{}]*\)\s*\{", "".join(branches[0][1]))
+                    taken, vs_all = set(), set()
+                    for cond, body in branches:
+                        vs = {v for v in allv - taken if cond is None or evaluate(cond, v)}
+                        taken |= vs
+                        vs_all |= vs
+                    if d == 0 and nm:
+                        out.append(Entry(frozenset(vs_all), "cfunc", nm[1], text_))
+                        i = j
+                        continue
+                import sys
+                print(f"fwmodel: WARNING: an `#if {m[2]}` block at line {start + 1} has unbalanced braces per "
+                      f"branch {deltas}: entries after it may be assigned to the wrong versions", file=sys.stderr)
             taken = set()
             for cond, body in branches:
                 vs = frozenset(v for v in allv - taken if cond is None or evaluate(cond, v))
@@ -117,9 +176,13 @@ def parse(text, versions):
                 out.append(Entry(allv, "other", None, "".join(blk)))
             continue
         buf.append(lines[i])
-        braces += lines[i].count("{") - lines[i].count("}")
+        braces += count(lines[i])
         i += 1
     flush(allv)
+    if braces < 0:
+        import sys
+        print(f"fwmodel: WARNING: {-braces} more '}}' than '{{' at file scope: entries may be assigned to the wrong "
+              f"versions", file=sys.stderr)
     return [e for e in out if e.vers]
 
 
