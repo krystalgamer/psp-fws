@@ -1,6 +1,6 @@
 /* compiler[201]: 1.6.1 */
 /* cflags[201]: -O2 */
-/* newlib-1.12.0 object (the same source as src/rinit/rinit_0082BC.c; still asm here) */
+/* newlib-1.12.0 (BSD-style licence, see the newlib COPYING.NEWLIB); the same source as src/rinit/rinit_0082BC.c */
 #include "common.h"
 
 #if FW_VERSION == 201
