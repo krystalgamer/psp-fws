@@ -277,7 +277,7 @@ s32 func_000090DC(struct Unk_func_000090DC_0 *arg0);
 u8 *func_00009134(u8 *arg0, u8 *arg1, s32 arg2);
 s32 func_00009194(s32, s32);
 s32 func_00009214(s32 arg0);
-s32 func_00009530(s32);
+s32 func_00009530(s32 arg0);
 s32 func_00009548(s32);
 s32 func_00009568(s32);
 s32 module_stop(void);
