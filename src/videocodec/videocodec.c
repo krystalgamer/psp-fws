@@ -1,10 +1,29 @@
 /* cflags: -O2 -frename-registers */
 #include "common.h"
+#include "k1.h"
 #include "videocodec_decls.h"
 
 INCLUDE_ASM("nonmatchings/videocodec", sceVideocodecGetEDRAM);
 
+#if FW_VERSION < 150
+s32 sceVideocodecReleaseEDRAM(u32 *buf) {
+    u32 oldK1 = shiftK1();
+    s32 ret = 0x806201FE;
+
+    if (k1IsUserMode() && (s32)((u32)buf | ((u32)buf + 0x54)) < 0) {
+        ret = 0x80000023;
+    } else if (buf[20] != 0) {
+        sceMeWrapper_driver_5AD660FA(buf[20]);
+        buf[20] = 0;
+        ret = 0;
+        buf[5] = 0;
+    }
+    setK1(oldK1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/videocodec", sceVideocodecReleaseEDRAM);
+#endif
 
 INCLUDE_ASM("nonmatchings/videocodec", sceVideocodecOpen);
 

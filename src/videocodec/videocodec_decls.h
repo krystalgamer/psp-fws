@@ -26,6 +26,7 @@ s32 module_stop(void);
 s32 sceKernelDcacheInvalidateRange(void *, u32);
 M2C_UNK sceMePowerControlAvcPower(M2C_UNK);
 M2C_UNK sceMePowerControlDmacplusClock(M2C_UNK);
+s32 sceMeWrapper_driver_5AD660FA(u32 a);
 s32 sceVideocodecEndEntry(void);
 s32 sceVideocodecStartEntry(void);
 
