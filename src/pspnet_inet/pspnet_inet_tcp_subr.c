@@ -3174,7 +3174,17 @@ char *sceNetInet_lib_2595064C(struct in_addr in) {
     sceNetInetInetNtop(AF_INET, &in, D_0002F288, sizeof(D_0002F288));
     return D_0002F288;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
+char *sceNetInet_lib_2595064C(struct in_addr in) {
+    strcpy_i(D_0002CC88, "[inet_ntoa error]");
+    sceNetInetInetNtop(AF_INET, &in, D_0002CC88, sizeof(D_0002CC88));
+    return D_0002CC88;
+}
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", sceNetInet_lib_2595064C);
 #endif
 

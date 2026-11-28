@@ -1983,6 +1983,8 @@ struct inpcb *in_pcblookup_port(struct inpcbtable *table, struct in_addr laddr, 
 
 struct in_multi *func_00012108(struct in_addr *ap, struct ifnet *ifp);
 
+extern char D_0002CC88[18] __attribute__((aligned(4)));
+
 struct mbuf *func_00022714(struct tcpcb *tp);
 
 struct mbuf *func_00022714(struct tcpcb *tp);
