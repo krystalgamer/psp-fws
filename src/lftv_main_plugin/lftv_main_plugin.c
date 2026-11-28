@@ -17,7 +17,13 @@ s32 module_stop(void) {
     return 0;
 }
 
+#if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/lftv_main_plugin", func_00000168);
+#else
+void func_00000168(s32 arg0) {
+    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_0005EAF8);
+}
+#endif
 
 #if FW_VERSION >= 350
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin", D_00057C1C);
@@ -787,7 +793,22 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin", func_0000025C);
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin", func_000002D4);
 
+#if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/lftv_main_plugin", func_0000035C);
+#else
+void func_0000035C(void) {
+    s32 temp_s0;
+
+    vshMePowerSetCpuClockGear(1, 2);
+    vshMePowerSetBusClockGear(1, 2);
+    temp_s0 = D_0005EE9C;
+    if (temp_s0 != 0) {
+        _ZN3paf6ModuleD1Ev(temp_s0);
+        _ZdlPv((void *) temp_s0);
+        D_0005EE9C = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin", func_000003C0);
 
@@ -1089,7 +1110,16 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin", func_00002338);
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin", func_000023C0);
 
+#if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/lftv_main_plugin", func_00002750);
+#else
+void func_00002750(s32 arg0, s32 arg1) {
+    if (D_0005EB08 >= 0) {
+        D_0005F01C = arg1;
+        sceKernelSetEventFlag(D_0005EB08, 1);
+    }
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin", func_00002788);
 
@@ -1100,7 +1130,19 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin", func_000022EC);
 #if FW_VERSION == 250
 INCLUDE_ASM("nonmatchings/lftv_main_plugin", func_000027BC);
 
-INCLUDE_ASM("nonmatchings/lftv_main_plugin", func_000028AC);
+void func_000028AC(void *arg0, s32 arg1) {
+    void *temp_v0;
+    void *temp_v0_2;
+
+    temp_v0 = M2C_FIELD(arg0, void **, 0x84);
+    if ((temp_v0 == NULL) || (temp_v0_2 = M2C_FIELD(temp_v0, void **, 0x1C), (((temp_v0 != NULL) & (temp_v0_2 != NULL)) == 0))) {
+
+    } else {
+        func_0002CDC0(temp_v0_2, arg1);
+        M2C_FIELD(arg0, s32 *, 0x9C) = arg1;
+        func_00005D5C(arg0 + 0xB4, arg1);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin", func_0000291C);
 #endif
