@@ -57,9 +57,30 @@ INCLUDE_ASM("nonmatchings/sysclib", strcat);
 
 INCLUDE_ASM("nonmatchings/sysclib", strcspn);
 
-INCLUDE_ASM("nonmatchings/sysclib", index);
+char *index(const char *s, char c) {
+    if (s == NULL)
+        return NULL;
+    do {
+        if (*s == c)
+            return (char *)s;
+    } while (*s++ != '\0');
+    return NULL;
+}
 
-INCLUDE_ASM("nonmatchings/sysclib", rindex);
+char *rindex(const char *s, char c) {
+    const char *p = s;
+
+    if (s == NULL)
+        return NULL;
+    while (*p++ != '\0')
+        ;
+    p--;
+    do {
+        if (*p == c)
+            return (char *)p;
+    } while (s < p--);
+    return NULL;
+}
 
 INCLUDE_ASM("nonmatchings/sysclib", strnlen);
 
@@ -91,9 +112,19 @@ void bcopy(s32 arg0, s32 arg1) {
     memmove(arg1, arg0);
 }
 
-INCLUDE_ASM("nonmatchings/sysclib", bzero);
+void bzero(void *p, u32 n) {
+    memset(p, 0, n);
+}
 
-INCLUDE_ASM("nonmatchings/sysclib", strchr);
+char *strchr(const char *s, char c) {
+    if (s == NULL)
+        return NULL;
+    do {
+        if (*s == c)
+            return (char *)s;
+    } while (*s++ != '\0');
+    return NULL;
+}
 
 INCLUDE_ASM("nonmatchings/sysclib", strcmp);
 
@@ -143,9 +174,30 @@ u8 *strcpy(u8 *arg0, u8 *arg1) {
 
 INCLUDE_ASM("nonmatchings/sysclib", strncpy);
 
-INCLUDE_ASM("nonmatchings/sysclib", strlen);
+s32 strlen(const char *s) {
+    s32 n = 0;
 
-INCLUDE_ASM("nonmatchings/sysclib", strrchr);
+    if (s == NULL)
+        return 0;
+    while (*s++ != '\0')
+        n++;
+    return n;
+}
+
+char *strrchr(const char *s, char c) {
+    const char *p = s;
+
+    if (s == NULL)
+        return NULL;
+    while (*p++ != '\0')
+        ;
+    p--;
+    do {
+        if (*p == c)
+            return (char *)p;
+    } while (s < p--);
+    return NULL;
+}
 
 INCLUDE_ASM("nonmatchings/sysclib", strncat);
 
