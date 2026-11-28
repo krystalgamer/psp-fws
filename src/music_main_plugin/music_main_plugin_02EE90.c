@@ -4045,7 +4045,7 @@ INCLUDE_RODATA("nonmatchings/music_main_plugin_02EE90", D_000B6620);
 #if FW_VERSION >= 300 && FW_VERSION < 330
 void func_000431E0(M2C_UNK **arg0) {
     *arg0 = &D_0009D9E8;
-    _ZN3vsh25ShowButtonNavigation_BackEb(0);
+    vsh::ShowButtonNavigation_Back((bool) 0);
     _ZN19Class_00097DC8_v271D2Ev((s32) arg0);
 }
 #endif
@@ -4053,7 +4053,7 @@ void func_000431E0(M2C_UNK **arg0) {
 #if FW_VERSION == 282
 void func_000431E0(M2C_UNK **arg0) {
     *arg0 = &D_0009D9E8;
-    _ZN3vsh25ShowButtonNavigation_BackEb(0);
+    vsh::ShowButtonNavigation_Back((bool) 0);
     func_00006DC8((s32) arg0);
 }
 #endif
@@ -4061,7 +4061,7 @@ void func_000431E0(M2C_UNK **arg0) {
 #if FW_VERSION >= 300 && FW_VERSION < 330
 void func_0004321C(M2C_UNK **arg0) {
     *arg0 = &D_0009D9E8;
-    _ZN3vsh25ShowButtonNavigation_BackEb(0);
+    vsh::ShowButtonNavigation_Back((bool) 0);
     _ZN19Class_00097DC8_v271D2Ev((s32) arg0);
     _ZdlPv(arg0);
 }
@@ -4070,7 +4070,7 @@ void func_0004321C(M2C_UNK **arg0) {
 #if FW_VERSION == 282
 void func_0004321C(M2C_UNK **arg0) {
     *arg0 = &D_0009D9E8;
-    _ZN3vsh25ShowButtonNavigation_BackEb(0);
+    vsh::ShowButtonNavigation_Back((bool) 0);
     func_00006DC8((s32) arg0);
     _ZdlPv(arg0);
 }
@@ -4121,7 +4121,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00043424);
 void func_00043644(struct Unk_func_00043644_0 *arg0) {
     arg0->unk0 = &D_0009DB80;
     func_000079AC();
-    _ZN3vsh25ShowButtonNavigation_BackEb(0);
+    vsh::ShowButtonNavigation_Back((bool) 0);
     _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(_ZNK3paf8PhWidget8GetChildEi(arg0->unk8, 1), 0x2000C, 0, 0);
     _ZN19Class_00097DC8_v271D2Ev((s32) arg0);
 }
@@ -4131,7 +4131,7 @@ void func_00043644(struct Unk_func_00043644_0 *arg0) {
 void func_00043644(struct Unk_func_00043644_0 *arg0) {
     arg0->unk0 = &D_0009DB80;
     func_000079AC();
-    _ZN3vsh25ShowButtonNavigation_BackEb(0);
+    vsh::ShowButtonNavigation_Back((bool) 0);
     _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(_ZNK3paf8PhWidget8GetChildEi(arg0->unk8, 1), 0x2000C, 0, 0);
     func_00006DC8((s32) arg0);
 }
@@ -4141,7 +4141,7 @@ void func_00043644(struct Unk_func_00043644_0 *arg0) {
 void func_000436A8(struct Unk_func_000436A8_0 *arg0) {
     arg0->unk0 = &D_0009DB80;
     func_000079AC();
-    _ZN3vsh25ShowButtonNavigation_BackEb(0);
+    vsh::ShowButtonNavigation_Back((bool) 0);
     _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(_ZNK3paf8PhWidget8GetChildEi(arg0->unk8, 1), 0x2000C, 0, 0);
     _ZN19Class_00097DC8_v271D2Ev((s32) arg0);
     _ZdlPv(arg0);
@@ -4152,7 +4152,7 @@ void func_000436A8(struct Unk_func_000436A8_0 *arg0) {
 void func_000436A8(struct Unk_func_000436A8_0 *arg0) {
     arg0->unk0 = &D_0009DB80;
     func_000079AC();
-    _ZN3vsh25ShowButtonNavigation_BackEb(0);
+    vsh::ShowButtonNavigation_Back((bool) 0);
     _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(_ZNK3paf8PhWidget8GetChildEi(arg0->unk8, 1), 0x2000C, 0, 0);
     func_00006DC8((s32) arg0);
     _ZdlPv(arg0);
@@ -4472,7 +4472,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00030308);
 
 void func_00030374(void) {
     D_000A423C->unk10(0xD);
-    _ZN3vsh25ShowButtonNavigation_BackEb(0);
+    vsh::ShowButtonNavigation_Back((bool) 0);
     D_0009A114 = 0;
 }
 
@@ -4533,8 +4533,8 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00033018);
 
 void func_0003309C_v260(void) {
     if (D_0009A114 != 0) {
-        _ZN3vsh26ShowButtonNavigation_EnterEb(0);
-        _ZN3vsh25ShowButtonNavigation_BackEb(0);
+        vsh::ShowButtonNavigation_Enter((bool) 0);
+        vsh::ShowButtonNavigation_Back((bool) 0);
         _ZN3vsh13MessageDialog10HideDeleteEv(D_0009A114);
         D_0009A114 = 0;
     }

@@ -2,7 +2,7 @@
 #include "common.h"
 #include "music_main_plugin_decls.h"
 
-#if FW_VERSION >= 350
+#if FW_VERSION >= 282
 void _ZN14Class_000A20E0D0Ev(M2C_UNK **arg0) {
     *arg0 = &D_000A20E0;
     _ZdlPv(arg0);
@@ -11,16 +11,7 @@ void _ZN14Class_000A20E0D0Ev(M2C_UNK **arg0) {
 
 #if FW_VERSION == 260
 INCLUDE_ASM("nonmatchings/music_main_plugin_0873D4", func_000873D4);
-#endif
 
-#if FW_VERSION >= 282 && FW_VERSION < 350
-void _ZN14Class_000A20E0D0Ev(M2C_UNK **arg0) {
-    *arg0 = &D_000A20E0;
-    _ZdlPv(arg0);
-}
-#endif
-
-#if FW_VERSION == 260
 INCLUDE_ASM("nonmatchings/music_main_plugin_0873D4", func_00076C10);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_0873D4", func_00076CEC);

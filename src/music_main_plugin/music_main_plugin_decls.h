@@ -12,6 +12,16 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
+extern "C++" {
+namespace vsh {
+    int Infobar_Close(bool);
+    int ShowButtonNavigation_Back(bool);
+    int ShowButtonNavigation_Enter(bool);
+}
+}
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_00092948 is data (vptr = label - 8 + 8) */
 class Class_00092948 {
 public:
@@ -5519,11 +5529,8 @@ M2C_UNK _ZN3vsh10FixedAlloc6UnlockEPKc(s32, s32);
 s32 _ZN3vsh10FixedAlloc8InstanceEv(void);
 M2C_UNK _ZN3vsh10OptionMenu4ShowEv(void);
 M2C_UNK _ZN3vsh12BusyIcon_DecEv(void);
-M2C_UNK _ZN3vsh13Infobar_CloseEb(M2C_UNK);
 M2C_UNK _ZN3vsh13MessageDialog10HideDeleteEv(s32);
 s32 _ZN3vsh16Infobar_IsOpenedEv(void);
-M2C_UNK _ZN3vsh25ShowButtonNavigation_BackEb(M2C_UNK);
-M2C_UNK _ZN3vsh26ShowButtonNavigation_EnterEb(M2C_UNK);
 M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);
 s32 _ZNK3paf8PhWidget8GetChildEi(s32, M2C_UNK);
 M2C_UNK _ZNK3paf9PhSRender8GetStyleEiR4vec4(s32);

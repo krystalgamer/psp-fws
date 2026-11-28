@@ -106,7 +106,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_0092E8", func_000094D0);
 void func_000094D0(M2C_UNK **arg0) {
     *arg0 = &D_0009A4B0;
     if (_ZN3vsh16Infobar_IsOpenedEv() != 0) {
-        _ZN3vsh13Infobar_CloseEb(0);
+        vsh::Infobar_Close((bool) 0);
     }
     func_00006DC8((s32) arg0);
 }
@@ -120,7 +120,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_0092E8", func_00009520);
 void func_00009520(M2C_UNK **arg0) {
     *arg0 = &D_0009A4B0;
     if (_ZN3vsh16Infobar_IsOpenedEv() != 0) {
-        _ZN3vsh13Infobar_CloseEb(0);
+        vsh::Infobar_Close((bool) 0);
     }
     func_00006DC8((s32) arg0);
 }
@@ -134,7 +134,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_0092E8", func_00009570);
 void func_00009570(M2C_UNK **arg0) {
     *arg0 = &D_0009A4B0;
     if (_ZN3vsh16Infobar_IsOpenedEv() != 0) {
-        _ZN3vsh13Infobar_CloseEb(0);
+        vsh::Infobar_Close((bool) 0);
     }
     func_00006DC8((s32) arg0);
     _ZdlPv(arg0);

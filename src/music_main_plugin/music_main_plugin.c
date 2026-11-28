@@ -1896,7 +1896,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin", func_00003B68);
 
 void func_00003BD4(void) {
     D_000A423C->unk10(0xD);
-    _ZN3vsh25ShowButtonNavigation_BackEb(0);
+    vsh::ShowButtonNavigation_Back((bool) 0);
     D_000A4234 = 0;
 }
 
@@ -2334,8 +2334,8 @@ INCLUDE_ASM("nonmatchings/music_main_plugin", func_00006844);
 #if FW_VERSION >= 282
 void func_000068C8(void) {
     if (D_000A4234 != 0) {
-        _ZN3vsh26ShowButtonNavigation_EnterEb(0);
-        _ZN3vsh25ShowButtonNavigation_BackEb(0);
+        vsh::ShowButtonNavigation_Enter((bool) 0);
+        vsh::ShowButtonNavigation_Back((bool) 0);
         _ZN3vsh13MessageDialog10HideDeleteEv(D_000A4234);
         D_000A4234 = 0;
     }

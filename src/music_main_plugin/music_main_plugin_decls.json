@@ -365,11 +365,8 @@
   "_ZN3vsh10FixedAlloc8InstanceEv": "s32 _ZN3vsh10FixedAlloc8InstanceEv();",
   "_ZN3vsh10OptionMenu4ShowEv": "M2C_UNK _ZN3vsh10OptionMenu4ShowEv();",
   "_ZN3vsh12BusyIcon_DecEv": "M2C_UNK _ZN3vsh12BusyIcon_DecEv();",
-  "_ZN3vsh13Infobar_CloseEb": "M2C_UNK _ZN3vsh13Infobar_CloseEb(M2C_UNK);",
   "_ZN3vsh13MessageDialog10HideDeleteEv": "M2C_UNK _ZN3vsh13MessageDialog10HideDeleteEv(s32);",
   "_ZN3vsh16Infobar_IsOpenedEv": "s32 _ZN3vsh16Infobar_IsOpenedEv();",
-  "_ZN3vsh25ShowButtonNavigation_BackEb": "M2C_UNK _ZN3vsh25ShowButtonNavigation_BackEb(M2C_UNK);",
-  "_ZN3vsh26ShowButtonNavigation_EnterEb": "M2C_UNK _ZN3vsh26ShowButtonNavigation_EnterEb(M2C_UNK);",
   "_ZN3vsh31SetButtonNavigationString_EnterEPKw": "M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);",
   "_ZNK3paf8PhWidget8GetChildEi": "s32 _ZNK3paf8PhWidget8GetChildEi(s32, M2C_UNK);",
   "_ZNK3paf9PhSRender8GetStyleEiR4vec4": "M2C_UNK _ZNK3paf9PhSRender8GetStyleEiR4vec4(s32);",
@@ -2507,6 +2504,7 @@
   "vsh_D8D84529": "M2C_UNK vsh_D8D84529();"
  },
  "types": {
+  "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int Infobar_Close(bool);\n    int ShowButtonNavigation_Back(bool);\n    int ShowButtonNavigation_Enter(bool);\n}\n}\n#endif",
   "Class_00092948": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00092948 is data (vptr = label - 8 + 8) */\nclass Class_00092948 {\npublic:\n    virtual ~Class_00092948();\n};\n#endif",
   "Class_000935E8": "#ifdef __cplusplus\n/* vtable _ZTV14Class_000935E8 is data (vptr = label - 8 + 8) */\nclass Class_000935E8 : public Class_00092948 {\npublic:\n    virtual ~Class_000935E8();\n};\n#endif",
   "Class_00093600": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00093600 is data (vptr = label - 8 + 8) */\nclass Class_00093600 : public Class_000A04F0 {\npublic:\n    virtual ~Class_00093600();\n};\n#endif",
