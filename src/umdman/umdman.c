@@ -1784,7 +1784,7 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 280
+#if FW_VERSION >= 201
 s32 sceUmdExecReqSenseCmd(SceUmdDrive *drive, void *buf, u32 size) {
     volatile SceAtaCmdState state;
     s32 ret;
@@ -1814,10 +1814,6 @@ end:
     func_00005050(drive, ret);
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 280
-INCLUDE_ASM("nonmatchings/umdman", sceUmdExecReqSenseCmd);
 #endif
 
 #if FW_VERSION == 100
@@ -1909,7 +1905,7 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 280
+#if FW_VERSION >= 201
 s32 sceUmdExecInquiryCmd(SceUmdDrive *drive, u8 *param, void *buf) {
     volatile SceAtaCmdState state;
     s32 ret;
@@ -1939,10 +1935,6 @@ end:
     func_00005050(drive, ret);
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 280
-INCLUDE_ASM("nonmatchings/umdman", sceUmdExecInquiryCmd);
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION >= 201
@@ -2096,7 +2088,7 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 280
+#if FW_VERSION >= 201
 s32 sceUmdExecReadCapacityCmd(s32 cmd, SceUmdDrive *drive, u32 size, void *buf) {
     volatile SceAtaCmdState state;
     s32 ret;
@@ -2126,10 +2118,6 @@ end:
     func_00005050(drive, ret);
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 280
-INCLUDE_ASM("nonmatchings/umdman", sceUmdExecReadCapacityCmd);
 #endif
 
 #if FW_VERSION == 100
@@ -2183,7 +2171,7 @@ release:
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 280
+#if FW_VERSION >= 201
 s32 sceUmdExecModSenseCmd(SceUmdDrive *drive, SceUmdModeParam *param, void *buf) {
     volatile SceAtaCmdState state;
     s32 ret;
@@ -2213,10 +2201,6 @@ end:
     func_00005050(drive, ret);
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 280
-INCLUDE_ASM("nonmatchings/umdman", sceUmdExecModSenseCmd);
 #endif
 
 #if FW_VERSION == 100
@@ -2270,7 +2254,7 @@ release:
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 280
+#if FW_VERSION >= 201
 s32 sceUmdExecModSelectCmd(SceUmdDrive *drive, SceUmdModeParam *param, void *buf) {
     volatile SceAtaCmdState state;
     s32 ret;
@@ -2300,10 +2284,6 @@ end:
     func_00005050(drive, ret);
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 280
-INCLUDE_ASM("nonmatchings/umdman", sceUmdExecModSelectCmd);
 #endif
 
 #if FW_VERSION == 100
@@ -2345,7 +2325,7 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 280
+#if FW_VERSION >= 201
 s32 sceUmdExecGetEventStatusCmd(SceUmdDrive *drive, u16 *param, void *buf) {
     volatile SceAtaCmdState state;
     s32 ret;
@@ -2373,10 +2353,6 @@ end:
     func_00005050(drive, ret);
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 280
-INCLUDE_ASM("nonmatchings/umdman", sceUmdExecGetEventStatusCmd);
 #endif
 
 #if FW_VERSION == 100
@@ -2462,7 +2438,7 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 280
+#if FW_VERSION >= 201
 s32 sceUmdExecMechaStatCmd(SceUmdDrive *drive, u32 size, void *buf) {
     volatile SceAtaCmdState state;
     s32 ret;
@@ -2492,10 +2468,6 @@ end:
     func_00005050(drive, ret);
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 280
-INCLUDE_ASM("nonmatchings/umdman", sceUmdExecMechaStatCmd);
 #endif
 
 #if FW_VERSION == 100
@@ -2577,7 +2549,7 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 280
+#if FW_VERSION >= 201
 s32 sceUmdExecPreventAllowMediaCmd(SceUmdDrive *drive, u8 prevent) {
     volatile SceAtaCmdState state;
     u8 param = prevent;
@@ -2605,10 +2577,6 @@ end:
     func_00005050(drive, ret);
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 280
-INCLUDE_ASM("nonmatchings/umdman", sceUmdExecPreventAllowMediaCmd);
 #endif
 
 #if FW_VERSION == 100
@@ -2685,7 +2653,7 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 280
+#if FW_VERSION >= 201
 s32 sceUmdExecPrefetch10Cmd(SceUmdDrive *drive, void *param) {
     volatile SceAtaCmdState state;
     s32 ret;
@@ -2712,10 +2680,6 @@ end:
     func_00005050(drive, ret);
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 280
-INCLUDE_ASM("nonmatchings/umdman", sceUmdExecPrefetch10Cmd);
 #endif
 
 #if FW_VERSION == 100
@@ -2909,7 +2873,7 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 280
+#if FW_VERSION >= 201
 s32 sceUmdExecReportCacheCmd(SceUmdDrive *drive, u16 *param, void *buf) {
     volatile SceAtaCmdState state;
     s32 ret;
@@ -2944,10 +2908,6 @@ end:
     func_00005050(drive, ret);
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 280
-INCLUDE_ASM("nonmatchings/umdman", sceUmdExecReportCacheCmd);
 #endif
 
 #if FW_VERSION == 100
@@ -3091,7 +3051,7 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 280
+#if FW_VERSION >= 201
 s32 sceUmdExecGetMediaInfoCmd(SceUmdDrive *drive, s32 size, void *buf) {
     volatile SceAtaCmdState state;
     s32 len = size;
@@ -3125,10 +3085,6 @@ end:
     func_00005050(drive, ret);
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 280
-INCLUDE_ASM("nonmatchings/umdman", sceUmdExecGetMediaInfoCmd);
 #endif
 
 #if FW_VERSION == 100
@@ -3247,7 +3203,7 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 280
+#if FW_VERSION >= 201
 s32 sceUmdExecSetLockLengthCmd(SceUmdDrive *drive, u32 length) {
     volatile SceAtaCmdState state;
     s32 ret;
@@ -3276,10 +3232,6 @@ end:
     func_00005050(drive, ret);
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 280
-INCLUDE_ASM("nonmatchings/umdman", sceUmdExecSetLockLengthCmd);
 #endif
 
 #if FW_VERSION == 100
@@ -3363,7 +3315,7 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 280
+#if FW_VERSION >= 201
 s32 sceUmdExecSetAccessLimitCmd(SceUmdDrive *drive, u8 *param) {
     volatile SceAtaCmdState state;
     s32 ret;
@@ -3394,7 +3346,7 @@ end:
 }
 #endif
 
-#if FW_VERSION == 102 || FW_VERSION >= 280
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/umdman", sceUmdExecSetAccessLimitCmd);
 #endif
 
@@ -3479,7 +3431,7 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 280
+#if FW_VERSION >= 201
 s32 sceUmdExecSetAreaLimitCmd(SceUmdDrive *drive, void *param) {
     volatile SceAtaCmdState state;
     s32 ret;
@@ -3510,7 +3462,7 @@ end:
 }
 #endif
 
-#if FW_VERSION == 102 || FW_VERSION >= 280
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/umdman", sceUmdExecSetAreaLimitCmd);
 #endif
 
@@ -3635,7 +3587,7 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 280
+#if FW_VERSION >= 201
 s32 sceUmdExecClearCacheInfoCmd(SceUmdDrive *drive, void *param) {
     volatile SceAtaCmdState state;
     s32 ret;
@@ -3664,10 +3616,6 @@ end:
     func_00005050(drive, ret);
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 280
-INCLUDE_ASM("nonmatchings/umdman", sceUmdExecClearCacheInfoCmd);
 #endif
 
 #if FW_VERSION == 100
@@ -3788,7 +3736,7 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 280
+#if FW_VERSION >= 201
 s32 sceUmdExecSeekCmd(SceUmdDrive *drive, u32 lba, s8 unk) {
     volatile SceAtaCmdState state;
     s32 ret;
@@ -3815,10 +3763,6 @@ end:
     func_00005050(drive, ret);
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 280
-INCLUDE_ASM("nonmatchings/umdman", sceUmdExecSeekCmd);
 #endif
 
 #if FW_VERSION == 100

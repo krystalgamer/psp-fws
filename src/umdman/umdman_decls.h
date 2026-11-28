@@ -26,9 +26,12 @@ typedef struct {
 #else
     SceUID semaId;            /* 0x10 */
 #endif
-    u32 byteLimit;            /* 0x18 (1.50: 0x14): sceAtaGetByteLimitCount() */
-    void *cmd;                /* 0x1C (1.50: 0x18) */
-    SceAtaCmdState * volatile cmdState; /* 0x20 (1.50: 0x1C): caller's stack state */
+    u32 byteLimit;            /* 0x18 (1.50+: 0x14): sceAtaGetByteLimitCount() */
+    void *cmd;                /* 0x1C (1.50+: 0x18) */
+#if FW_VERSION >= 280
+    u32 unk1C;                /* 2.80+: 0x1C */
+#endif
+    SceAtaCmdState * volatile cmdState; /* 0x20 (1.50-2.71: 0x1C, 2.80+: 0x20): caller's stack state */
 } SceAtaDrive;
 
 /* 1.00: g_umdDrive[2], 0x40 bytes each */
