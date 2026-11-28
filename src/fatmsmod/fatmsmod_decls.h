@@ -354,6 +354,13 @@ struct Unk_func_00013798_0 {
     s32 unkFAE0;
 };
 
+/* extra trailing argument of the PrFILE path calls (1.50+) */
+#if FW_VERSION >= 150
+#define PF_ARG(x) , x
+#else
+#define PF_ARG(x)
+#endif
+
 /* "prfile_mod.c:%s:driver deleted\n" (shared rodata entry, label differs per version) */
 #if FW_VERSION >= 250 && FW_VERSION < 282
 #define STR_DRIVER_DELETED D_000243D8
@@ -440,6 +447,11 @@ extern s32 D_00019500; /* mount count */
 extern s32 D_00019508;
 extern FatmsMountInfo D_0001950C;
 extern FatmsHeapEnt D_00019558[128];
+extern s32 D_00019608;
+extern FatmsMountInfo D_0001960C;
+extern FatmsHeapEnt D_00019658[128];
+extern s32 D_00019688;
+extern FatmsMountInfo D_0001968C; /* 1.03 */
 extern SceUID D_00019958;
 extern SceUID D_00019960;
 extern M2C_UNK D_00019AD4;
@@ -455,11 +467,14 @@ extern PfSavedEnt D_00019E2C;
 extern s32 D_0001A040;
 extern u32 *D_0001A07C; /* card status word */
 extern s32 D_0001B0C8;
+extern FatmsMountInfo D_0001B0CC;
 extern s32 D_0001B248;
+extern FatmsMountInfo D_0001B24C;
 extern FatmsHeapEnt D_0001B298[128];
 extern s32 D_0001B6A4;
 extern s32 D_0001B790;
 extern PfFatInfo D_0001BCC4;
+extern PfFatInfo D_0001BCC8;
 extern s32 D_0001BCE4;
 extern PfCwd D_0001BCE8;
 extern PfFile D_0001BEFC[10];
@@ -472,10 +487,13 @@ extern PfVolume *D_000276E4; /* current volume */
 extern s32 (*D_000276E8)(s32, s32, s32);
 extern s32 (*D_000276EC)(s32, s32, s32);
 extern char D_000276FC[0x104];
+extern s32 (*D_000277EC)(s32, s32, s32);
 extern PfDirCursor *D_00027800;
 extern char D_00027804[0x104]; /* current path */
+extern s32 (*D_0002786C)(s32, s32, s32);
 extern s32 D_00027908;
 extern PfGeometry D_0002790C;
+extern PfGeometry D_0002790E;
 extern PfDirCursor D_00027934;
 extern char D_00027B98[]; /* name being created */
 extern s8 D_00027C98;
@@ -485,9 +503,11 @@ extern PfDrive *D_00027CC8[1]; /* per drive (index drive - A; one drive in 1.00)
 extern s32 D_00027DCC; /* short-name tail position */
 extern s8 D_00027DD0[1]; /* per drive: 1 = flush after each operation */
 extern s32 D_00027DD4;
+extern FatmsHeapEnt D_0002B088[128];
 extern s32 D_0002B310;
 extern SceIoDeviceTable D_0002B568; /* the fatms driver */
 extern s32 D_0002B5CC;
+extern FatmsHeapEnt D_0002B608[128];
 extern s32 D_0002B8C8;
 extern s32 D_0002BA10[1][32];
 extern s32 D_0002BA90[1]; /* per-unit media status, 0x1022 = ? */
@@ -595,7 +615,11 @@ s32 func_00005238(); /* FcpSendMsg wrapper; 1.50+ take one more argument */
 s32 func_000052D0(); /* FcpSendMsg wrapper; 1.50+ take one more argument */
 void func_000053FC(void);
 s32 func_0000565C(void);
-void func_000057CC(s32 arg0);
+#if FW_VERSION == 260
+void func_000057CC(s32 arg0); /* 2.60: another function under this name */
+#else
+s32 func_000057CC(char *path);
+#endif
 s32 func_00005D18(s32 *flag);
 s32 func_00006148(char *name, s32 *index, u8 *kind);
 s32 func_0000635C(void);
@@ -648,10 +672,10 @@ s32 func_0000A3AC(PfDirCursor *cur);
 s32 func_0000A460(s8 drive, s32 a1, s32 a2, s32 a3, s32 a4);
 s32 func_0000A698(s32 a0, s32 a1, s32 a2);
 s32 func_0000A714(s32 a0, s32 a1, s32 n);
-s32 func_0000A744(s32 a0, s32 a1, s32 a2); /* driver write (buf, sector, count) */
+s32 func_0000A744(s32 a0, s32 a1, s32 a2);
 s32 func_0000A7C0(const u8 *s);
 s32 func_0000A8F8(s32);
-void func_0000A90C(u8 *buf, s32 len); /* add the ~ tail of a short name */
+void func_0000A90C(u8 *buf, s32 len);
 s32 func_0000A99C(PfDirCursor *cur);
 s32 func_0000AAC4(void);
 s32 func_0000ABF8(PfFile *fp);
@@ -738,6 +762,17 @@ void func_00013798(struct Unk_func_00013798_0 *arg0, u32 arg1);
 void func_000137DC(void *arg0);
 s32 func_00013A44(s32, s32);
 void func_00013B38(s32 arg0, s32 arg1);
+void *func_0001443C(SceUID heapid, SceSize size);
+char *func_0001444C(char *d, const char *s);
+SceUID func_00014484(const char *name, s32 attr, s32 bits, void *opt);
+s32 func_0001449C(SceUID evf, u32 bits, u32 wait, u32 *outBits, u32 *timeout);
+s32 func_000144A8(const char *fmt, ...);
+SceUID func_000144B0(SceUID partitionid, SceSize size, s32 unk, const char *name);
+s32 func_000144B4(SceUID mbx, void *msg);
+void *func_000144C0(SceUID heapid, SceSize size);
+SceUID func_00014508(const char *name, s32 attr, s32 bits, void *opt);
+s32 func_00014520(SceUID evf, u32 bits, u32 wait, u32 *outBits, u32 *timeout);
+s32 func_00014538(SceUID mbx, void *msg);
 void func_000149D4(void);
 void func_000149E0(void);
 s32 func_00014AF8(s32);

@@ -1,0 +1,1067 @@
+/* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
+/* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -mext */
+/* cflags[271-352]: -O2 -mext */
+#include "common.h"
+#include "fatmsmod_decls.h"
+#include "k1.h"
+
+s32 func_00004B88(s32 a0, s32 a1) {
+    SceMsStubMsg msg;
+
+    msg.cmd = 0x10;
+    msg.drive = a0;
+    msg.p0 = a1;
+    if (FcpSendMsg(&msg) == -1) {
+        return -1;
+    }
+    return msg.ret;
+}
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00002C18);
+#endif
+
+#if FW_VERSION < 150
+s32 stub_pf_chdmod(s32 a0, s32 a1) {
+    SceMsStubMsg msg;
+
+    msg.cmd = 0x18;
+    msg.p2 = a0;
+    msg.p0 = a1;
+    if (FcpSendMsg(&msg) == -1) {
+        return -1;
+    }
+    return msg.ret;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
+s32 func_00002B98(s32 a0, s32 a1) {
+    SceMsStubMsg msg;
+
+    msg.cmd = 0xb;
+    msg.p2 = a0;
+    msg.p7 = a1;
+    if (FcpSendMsg(&msg) == -1) {
+        return -1;
+    }
+    return msg.ret;
+}
+
+s32 stub_pf_chdmod(s32 a0, s32 a1, s32 a2) {
+    SceMsStubMsg msg;
+
+    msg.cmd = 0x18;
+    msg.p2 = a0;
+    msg.p0 = a1;
+    msg.p7 = a2;
+    if (FcpSendMsg(&msg) == -1) {
+        return -1;
+    }
+    return msg.ret;
+}
+#endif
+
+#if FW_VERSION >= 282
+s32 func_00004BCC(s32 a0, s32 a1) {
+    SceMsStubMsg msg;
+
+    msg.cmd = 0xb;
+    msg.p2 = a0;
+    msg.p7 = a1;
+    if (FcpSendMsg(&msg) == -1) {
+        return -1;
+    }
+    return msg.ret;
+}
+
+s32 func_00004C10(s32 a0, s32 a1, s32 a2) {
+    SceMsStubMsg msg;
+
+    msg.cmd = 0x18;
+    msg.p2 = a0;
+    msg.p0 = a1;
+    msg.p7 = a2;
+    if (FcpSendMsg(&msg) == -1) {
+        return -1;
+    }
+    return msg.ret;
+}
+#endif
+
+s32 func_00004C58(s32 a0, s32 a1) {
+    SceMsStubMsg msg;
+
+    msg.cmd = 0xf;
+    msg.drive = a0;
+    msg.p2 = a1;
+    if (FcpSendMsg(&msg) == -1) {
+        return -1;
+    }
+    return msg.ret;
+}
+
+#if FW_VERSION < 150
+s32 stub_pf_mkdir(s32 a0) {
+    SceMsStubMsg msg;
+
+    msg.cmd = 0x9;
+    msg.p2 = a0;
+    if (FcpSendMsg(&msg) == -1) {
+        return -1;
+    }
+    return msg.ret;
+}
+#else
+s32 stub_pf_mkdir(s32 a0, s32 a1) {
+    SceMsStubMsg msg;
+
+    msg.cmd = 0x9;
+    msg.p2 = a0;
+    msg.p7 = a1;
+    if (FcpSendMsg(&msg) == -1) {
+        return -1;
+    }
+    return msg.ret;
+}
+#endif
+
+#if FW_VERSION < 150
+s32 stub_pf_rmdir(s32 a0) {
+    SceMsStubMsg msg;
+
+    msg.cmd = 0xa;
+    msg.p2 = a0;
+    if (FcpSendMsg(&msg) == -1) {
+        return -1;
+    }
+    return msg.ret;
+}
+#else
+s32 stub_pf_rmdir(s32 a0, s32 a1) {
+    SceMsStubMsg msg;
+
+    msg.cmd = 0xa;
+    msg.p2 = a0;
+    msg.p7 = a1;
+    if (FcpSendMsg(&msg) == -1) {
+        return -1;
+    }
+    return msg.ret;
+}
+#endif
+
+#if FW_VERSION < 150
+s32 stub_pf_chmod(s32 a0, s32 a1) {
+    SceMsStubMsg msg;
+
+    msg.cmd = 0xd;
+    msg.p2 = a0;
+    msg.p0 = a1;
+    if (FcpSendMsg(&msg) == -1) {
+        return -1;
+    }
+    return msg.ret;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
+s32 stub_pf_chmod(s32 a0, s32 a1, s32 a2) {
+    SceMsStubMsg msg;
+
+    msg.cmd = 0xd;
+    msg.p2 = a0;
+    msg.p0 = a1;
+    msg.p7 = a2;
+    if (FcpSendMsg(&msg) == -1) {
+        return -1;
+    }
+    return msg.ret;
+}
+#endif
+
+#if FW_VERSION >= 282
+s32 func_00004D24(s32 a0, s32 a1, s32 a2) {
+    SceMsStubMsg msg;
+
+    msg.cmd = 0xd;
+    msg.p2 = a0;
+    msg.p0 = a1;
+    msg.p7 = a2;
+    if (FcpSendMsg(&msg) == -1) {
+        return -1;
+    }
+    return msg.ret;
+}
+#endif
+
+s32 stub_pf_fclose(s32 a0) {
+    SceMsStubMsg msg;
+
+    msg.cmd = 0x2;
+    msg.p2 = a0;
+    if (FcpSendMsg(&msg) == -1) {
+        return -1;
+    }
+    return msg.ret;
+}
+
+#if FW_VERSION < 150
+s32 func_00002D24(s32 a0) {
+    SceMsStubMsg msg;
+
+    msg.cmd = 0x1b;
+    msg.x2 = a0;
+    if (FcpSendMsg(&msg) == -1) {
+        return -1;
+    }
+    return msg.ret;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
+s32 func_00002D24(s32 a0, s32 a1) {
+    SceMsStubMsg msg;
+
+    msg.cmd = 0x1b;
+    msg.x2 = a0;
+    msg.p7 = a1;
+    if (FcpSendMsg(&msg) == -1) {
+        return -1;
+    }
+    return msg.ret;
+}
+#endif
+
+#if FW_VERSION >= 282
+s32 func_00004DAC(s32 a0, s32 a1) {
+    SceMsStubMsg msg;
+
+    msg.cmd = 0x1b;
+    msg.x2 = a0;
+    msg.p7 = a1;
+    if (FcpSendMsg(&msg) == -1) {
+        return -1;
+    }
+    return msg.ret;
+}
+#endif
+
+s32 stub_pf_feof(s32 a0) {
+    SceMsStubMsg msg;
+
+    msg.cmd = 0x12;
+    msg.p2 = a0;
+    if (FcpSendMsg(&msg) == -1) {
+        return -1;
+    }
+    return msg.ret;
+}
+
+s32 stub_pf_ferror(s32 a0) {
+    SceMsStubMsg msg;
+
+    msg.cmd = 0x11;
+    msg.p2 = a0;
+    if (FcpSendMsg(&msg) == -1) {
+        return -1;
+    }
+    return msg.ret;
+}
+
+#if FW_VERSION < 150
+s32 stub_pf_fopen(s32 a0, s32 a1) {
+    SceMsStubMsg msg;
+
+    msg.cmd = 0x1;
+    msg.p2 = a0;
+    msg.p3 = a1;
+    if (FcpSendMsg(&msg) == -1) {
+        return 0;
+    }
+    return msg.ret;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
+s32 stub_pf_fopen(s32 a0, s32 a1, s32 a2) {
+    SceMsStubMsg msg;
+
+    msg.cmd = 0x1;
+    msg.p2 = a0;
+    msg.p3 = a1;
+    msg.p7 = a2;
+    if (FcpSendMsg(&msg) == -1) {
+        return 0;
+    }
+    return msg.ret;
+}
+#endif
+
+#if FW_VERSION >= 282
+INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00004E70);
+#endif
+
+s32 stub_pf_fread(s32 a0, s32 a1, s32 a2, s32 a3) {
+    SceMsStubMsg msg;
+
+    msg.p2 = a3;
+    msg.cmd = 0x3;
+    msg.p3 = a0;
+    msg.p0 = a1;
+    msg.p1 = a2;
+    if (FcpSendMsg(&msg) == -1) {
+        return -1;
+    }
+    return msg.ret;
+}
+
+#if FW_VERSION < 150
+s32 stub_pf_remove(s32 a0) {
+    SceMsStubMsg msg;
+
+    msg.cmd = 0x7;
+    msg.p2 = a0;
+    if (FcpSendMsg(&msg) == -1) {
+        return -1;
+    }
+    return msg.ret;
+}
+#else
+s32 stub_pf_remove(s32 a0, s32 a1) {
+    SceMsStubMsg msg;
+
+    msg.cmd = 0x7;
+    msg.p2 = a0;
+    msg.p7 = a1;
+    if (FcpSendMsg(&msg) == -1) {
+        return -1;
+    }
+    return msg.ret;
+}
+#endif
+
+s32 func_00004F40(s32 a0, s32 a1, s32 a2) {
+    SceMsStubMsg msg;
+
+    msg.cmd = 0x5;
+    msg.p2 = a0;
+    msg.p1 = a1;
+    msg.p0 = a2;
+    if (FcpSendMsg(&msg) == -1) {
+        return -1;
+    }
+    return msg.ret;
+}
+
+#if FW_VERSION < 201
+s32 func_00002EFC(s32 a0, s32 a1, s32 a2) {
+    SceMsStubMsg msg;
+
+    msg.cmd = 0x1a;
+    msg.p3 = a0;
+    msg.x1 = a1;
+    msg.p0 = a2;
+    if (FcpSendMsg(&msg) == -1) {
+        return -1;
+    }
+    return msg.ret;
+}
+#endif
+
+#if FW_VERSION < 150
+s32 stub_pf_find(s32 a0, s32 a1, s32 a2) {
+    SceMsStubMsg msg;
+
+    msg.cmd = 0x6;
+    msg.p2 = a0;
+    msg.p0 = a1;
+    msg.p3 = a2;
+    if (FcpSendMsg(&msg) == -1) {
+        return -1;
+    }
+    return msg.ret;
+}
+#else
+s32 stub_pf_find(s32 a0, s32 a1, s32 a2, s32 a3) {
+    SceMsStubMsg msg;
+
+    msg.cmd = 0x6;
+    msg.p2 = a0;
+    msg.p0 = a1;
+    msg.p3 = a2;
+    msg.p7 = a3;
+    if (FcpSendMsg(&msg) == -1) {
+        return -1;
+    }
+    return msg.ret;
+}
+#endif
+
+#if FW_VERSION < 150
+s32 stub_pf_fstat(s32 a0, s32 a1) {
+    SceMsStubMsg msg;
+
+    msg.cmd = 0xc;
+    msg.p2 = a0;
+    msg.p3 = a1;
+    if (FcpSendMsg(&msg) == -1) {
+        return -1;
+    }
+    return msg.ret;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
+s32 stub_pf_fstat(s32 a0, s32 a1, s32 a2) {
+    SceMsStubMsg msg;
+
+    msg.cmd = 0xc;
+    msg.p2 = a0;
+    msg.p3 = a1;
+    msg.p7 = a2;
+    if (FcpSendMsg(&msg) == -1) {
+        return -1;
+    }
+    return msg.ret;
+}
+#endif
+
+#if FW_VERSION >= 282
+s32 func_00004FD4(s32 a0, s32 a1, s32 a2) {
+    SceMsStubMsg msg;
+
+    msg.cmd = 0xc;
+    msg.p2 = a0;
+    msg.p3 = a1;
+    msg.p7 = a2;
+    if (FcpSendMsg(&msg) == -1) {
+        return -1;
+    }
+    return msg.ret;
+}
+#endif
+
+s32 stub_pf_fwrite(s32 a0, s32 a1, s32 a2, s32 a3) {
+    SceMsStubMsg msg;
+
+    msg.p2 = a3;
+    msg.cmd = 0x4;
+    msg.p3 = a0;
+    msg.p0 = a1;
+    msg.p1 = a2;
+    if (FcpSendMsg(&msg) == -1) {
+        return -1;
+    }
+    return msg.ret;
+}
+
+s32 func_00005068(s32 a0, s32 a1) {
+    SceMsStubMsg msg;
+
+    msg.cmd = 0x14;
+    msg.drive = a0;
+    msg.p2 = a1;
+    if (FcpSendMsg(&msg) == -1) {
+        return -1;
+    }
+    return msg.ret;
+}
+
+s32 stub_pf_errnum(void) {
+    SceMsStubMsg msg;
+
+    msg.cmd = 0x13;
+    if (FcpSendMsg(&msg) == -1) {
+        return -1;
+    }
+    return msg.ret;
+}
+
+s32 func_000050E4(s32 a0) {
+    SceMsStubMsg msg;
+
+    msg.cmd = 0x19;
+    msg.x0 = a0;
+    if (FcpSendMsg(&msg) == -1) {
+        return -1;
+    }
+    return msg.ret;
+}
+
+s32 func_00005124(s32 a0, s32 a1) {
+    SceMsStubMsg msg;
+
+    msg.cmd = 0x16;
+    msg.drive = a0;
+    msg.p2 = a1;
+    if (FcpSendMsg(&msg) == -1) {
+        return -1;
+    }
+    return msg.ret;
+}
+
+#if FW_VERSION >= 250 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00004DA8);
+#endif
+
+#if FW_VERSION < 150
+s32 stub_pf_rename(s32 a0, s32 a1) {
+    SceMsStubMsg msg;
+
+    msg.cmd = 0x8;
+    msg.p2 = a0;
+    msg.p3 = a1;
+    if (FcpSendMsg(&msg) == -1) {
+        return -1;
+    }
+    return msg.ret;
+}
+#endif
+
+#if FW_VERSION >= 282
+s32 func_00005168(s32 a0, s32 a1, s32 a2) {
+    SceMsStubMsg msg;
+
+    msg.cmd = 0x20;
+    msg.p2 = a0;
+    msg.p3 = a1;
+    msg.p7 = a2;
+    if (FcpSendMsg(&msg) == -1) {
+        return -1;
+    }
+    return msg.ret;
+}
+#endif
+
+#if FW_VERSION >= 150
+s32 stub_pf_rename(s32 a0, s32 a1, s32 a2) {
+    SceMsStubMsg msg;
+
+    msg.cmd = 0x8;
+    msg.p2 = a0;
+    msg.p3 = a1;
+    msg.p7 = a2;
+    if (FcpSendMsg(&msg) == -1) {
+        return -1;
+    }
+    return msg.ret;
+}
+#endif
+
+s32 func_000051F8(s32 a0) {
+    SceMsStubMsg msg;
+
+    msg.cmd = 0x17;
+    msg.drive = a0;
+    if (FcpSendMsg(&msg) == -1) {
+        return -1;
+    }
+    return msg.ret;
+}
+
+s32 func_00005238(s32 a0, s32 a1) {
+    SceMsStubMsg msg;
+
+    msg.cmd = 0x15;
+    msg.drive = a0;
+    msg.p2 = a1;
+    if (FcpSendMsg(&msg) == -1) {
+        return -1;
+    }
+    return msg.ret;
+}
+
+#if FW_VERSION < 150
+s32 stub_pf_settime(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+    SceMsStubMsg msg;
+
+    msg.cmd = 0x22;
+    msg.p2 = a0;
+    msg.p3 = a1;
+    msg.p4 = a2;
+    msg.p5 = a3;
+    msg.p6 = a4;
+    if (FcpSendMsg(&msg) == -1) {
+        return -1;
+    }
+    return msg.ret;
+}
+#else
+s32 stub_pf_settime(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
+    SceMsStubMsg msg;
+
+    msg.cmd = 0x22;
+    msg.p2 = a0;
+    msg.p3 = a1;
+    msg.p4 = a2;
+    msg.p5 = a3;
+    msg.p6 = a4;
+    msg.p7 = a5;
+    if (FcpSendMsg(&msg) == -1) {
+        return -1;
+    }
+    return msg.ret;
+}
+#endif
+
+s32 func_000052D0(void) {
+    SceMsStubMsg msg;
+
+    msg.cmd = 0x30;
+    if (FcpSendMsg(&msg) == -1) {
+        return -1;
+    }
+    return msg.ret;
+}
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00004E24);
+#endif
+
+#if FW_VERSION < 282
+void func_0000326C(void) {
+    sceIoDevctl(&D_0002411C, 0x0201D803, &D_00019AD4, 4U, NULL, 0U);
+    sceKernelDeleteEventFlag(D_0001A040);
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_RODATA("nonmatchings/fatmsmod_pf", D_00023F2C);
+#endif
+
+#if FW_VERSION >= 282
+INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00005308);
+
+void func_000053FC(void) {
+    sceIoDevctl(&D_0002411C, 0x0201D803, &D_0002BAA0, 4U, NULL, 0U);
+    sceKernelDeleteEventFlag(D_0002DC10);
+}
+
+INCLUDE_RODATA("nonmatchings/fatmsmod_pf", D_00024110);
+#endif
+
+INCLUDE_RODATA("nonmatchings/fatmsmod_pf", D_0002411C);
+
+INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00005444);
+
+#if FW_VERSION >= 310
+INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00005B74);
+#else
+INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00005614);
+#endif
+
+#if FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_000037AC);
+#else
+INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_000059A8);
+#endif
+
+s32 func_00005D18(s32 *flag) {
+    s32 v;
+    s32 ret;
+
+    if (*flag != 0) {
+        v = 1;
+    } else {
+        v = 0;
+    }
+    ret = sceIoDevctl(D_000241C8, 0x0211D814, &v, 4, NULL, 0);
+    if (ret < 0) {
+        return ret;
+    }
+    ret = sceIoDevctl(D_000241C8, 0x0210D816, NULL, 0, NULL, 0);
+    if (ret >= 0) {
+        return 0;
+    }
+    return ret;
+}
+
+INCLUDE_RODATA("nonmatchings/fatmsmod_pf", D_000241C8);
+
+INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00005DA4);
+
+#if FW_VERSION >= 310
+INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_000063E8);
+#else
+INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00006240);
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00005134);
+#endif
+
+#if FW_VERSION < 151
+INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_000041D8);
+#endif
+
+#if FW_VERSION >= 282
+INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_0000643C);
+#endif
+
+#if FW_VERSION == 100
+static inline s32 ms_is_inserted(void) {
+    s32 val;
+    s32 ret;
+
+    ret = sceIoDevctl("mscmhc0:", 0x2025801, NULL, 0, &val, 4);
+    if (ret < 0) {
+        return ret;
+    }
+    return val == 4;
+}
+
+static inline SceUID ms_open(void) {
+    if (ms_is_inserted()) {
+        return sceIoOpen(D_000241C8, 1, 0);
+    }
+    return -1;
+}
+
+void func_000065E4(void) {
+    SceUID fd;
+
+    fd = ms_open();
+    if (fd < 0) {
+        *D_0001A07C = 0x4000;
+    } else {
+        *D_0001A07C |= 0x2000;
+        sceIoClose(fd);
+    }
+}
+#else
+INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_000065E4);
+#endif
+
+INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00006694);
+
+#if FW_VERSION < 282
+s32 func_00004544(s32 unit) {
+    sceIoClose(D_0002B5CC);
+    D_0002B5CC = -1;
+    D_00019B00 = 0;
+    D_00019B04 = 0;
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 300
+s32 func_00006724(void) {
+    if (D_0002B5CC != -1) {
+        sceIoClose(D_0002B5CC);
+        D_0002B5CC = -1;
+    }
+    D_0002BAC0 = 0;
+    D_0002D730 = 0;
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 282
+s32 func_00006724(void) {
+    sceIoClose(D_0002B5CC);
+    D_0002B5CC = -1;
+    D_0002BAC0 = 0;
+    D_0002D730 = 0;
+    return 0;
+}
+#endif
+
+s32 func_0000676C(void) {
+    s32 val;
+
+    val = 0;
+    if (D_0002B5CC == -1) {
+        return -1;
+    }
+    if (sceIoIoctl(D_0002B5CC, 0x2125001, NULL, 0, &val, 4) < 0 || val == 0) {
+        return -1;
+    }
+    return 0;
+}
+
+#if FW_VERSION < 282
+s8 *func_000045F4(void) {
+    return &D_00019B04;
+}
+#endif
+
+#if FW_VERSION >= 260 && FW_VERSION < 282
+s32 func_0000635C(void) {
+    return D_00019B00;
+}
+
+s32 func_00004600(void) {
+    return D_0002B5CC;
+}
+#endif
+
+#if FW_VERSION < 260
+s32 func_00004600(void) {
+    return D_00019B00;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_000062F8);
+
+INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00006338);
+
+INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00006378);
+
+INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_000063C8);
+#endif
+
+#if FW_VERSION >= 282
+s8 *func_000067D4(void) {
+    return &D_0002D730;
+}
+
+s32 func_000067E0(void) {
+    return D_0002BAC0;
+}
+
+s32 func_000067EC(void) {
+    return D_0002B5CC;
+}
+
+s32 func_000067F8(s32 a0) {
+    SceMsStubMsg msg;
+
+    msg.cmd = 0x31;
+    msg.p0 = a0;
+    if (FcpSendMsg(&msg) == -1) {
+        return -1;
+    }
+    return msg.ret;
+}
+
+s32 func_00006838(s32 a0) {
+    SceMsStubMsg msg;
+
+    msg.cmd = 0x32;
+    msg.p2 = a0;
+    if (FcpSendMsg(&msg) == -1) {
+        return -1;
+    }
+    return msg.ret;
+}
+
+INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00006878);
+
+INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_000068C8);
+#endif
+
+#if FW_VERSION >= 300
+INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00006868);
+#endif
+
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 151
+INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00006918);
+#endif
+
+#if FW_VERSION == 150
+s32 func_00006918(void) {
+    s32 temp_v0;
+    s32 var_v0;
+
+    temp_v0 = sceKernelCreateMbx("SceMsStub", 0x100U, NULL);
+    g_msStubMbx = temp_v0;
+    var_v0 = 0;
+    if (temp_v0 <= 0) {
+        var_v0 = 0x80020001;
+        if (temp_v0 != 0) {
+            var_v0 = temp_v0;
+        }
+    }
+    return var_v0;
+}
+#endif
+
+#if FW_VERSION == 100
+s32 func_00006918(void) {
+    s32 temp_v0;
+    s32 var_v0;
+
+    temp_v0 = sceKernelCreateMbx("SceMsStubMsg", 0x100U, NULL);
+    g_msStubMbx = temp_v0;
+    var_v0 = 0;
+    if (temp_v0 <= 0) {
+        var_v0 = 0x80020001;
+        if (temp_v0 != 0) {
+            var_v0 = temp_v0;
+        }
+    }
+    return var_v0;
+}
+#endif
+
+#if FW_VERSION < 282
+s32 func_0000465C(void) {
+    return __builtin_allegrex_min(sceKernelDeleteMbx(g_msStubMbx), 0);
+}
+#else
+s32 func_00006960(void) {
+    return __builtin_allegrex_min(sceKernelDeleteMbx(g_msStubMbx), 0);
+}
+#endif
+
+#if FW_VERSION == 103
+s32 FcpSendMsg(SceMsStubMsg *msg) {
+    SceMsStubPacket pkt;
+    SceUID evf;
+
+#if FW_VERSION >= 330
+    evf = func_00014508("SceFatmsSendMsg", 1, 0, NULL);
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 330
+    evf = func_00014508("FcpSendMsg", 1, 0, NULL);
+#endif
+
+#if FW_VERSION < 201
+    evf = func_00014508("FcpSendMsg", 0, 0, NULL);
+#endif
+
+    if (evf < 0) {
+        return evf;
+    }
+    msg->evf = evf;
+    pkt.hdr.msgPriority = 0;
+    msg->prio = sceKernelGetThreadCurrentPriority();
+    func_00007718(pkt.body, msg, sizeof(pkt.body));
+    if (func_00014538(g_msStubMbx, &pkt) != 0) {
+        return -1;
+    }
+    func_00014520(evf, 0x105A, 0, NULL, NULL);
+    sceKernelDeleteEventFlag(evf);
+    func_00007718(msg, pkt.body, sizeof(pkt.body));
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 102
+s32 FcpSendMsg(SceMsStubMsg *msg) {
+    SceMsStubPacket pkt;
+    SceUID evf;
+
+#if FW_VERSION >= 330
+    evf = func_00014484("SceFatmsSendMsg", 1, 0, NULL);
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 330
+    evf = func_00014484("FcpSendMsg", 1, 0, NULL);
+#endif
+
+#if FW_VERSION < 201
+    evf = func_00014484("FcpSendMsg", 0, 0, NULL);
+#endif
+
+    if (evf < 0) {
+        return evf;
+    }
+    msg->evf = evf;
+    pkt.hdr.msgPriority = 0;
+    msg->prio = sceKernelGetThreadCurrentPriority();
+    func_00007718(pkt.body, msg, sizeof(pkt.body));
+    if (func_000144B4(g_msStubMbx, &pkt) != 0) {
+        return -1;
+    }
+    func_0001449C(evf, 0x105A, 0, NULL, NULL);
+    sceKernelDeleteEventFlag(evf);
+    func_00007718(msg, pkt.body, sizeof(pkt.body));
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 100 || FW_VERSION >= 150
+s32 FcpSendMsg(SceMsStubMsg *msg) {
+    SceMsStubPacket pkt;
+    SceUID evf;
+
+#if FW_VERSION >= 330
+    evf = sceKernelCreateEventFlag("SceFatmsSendMsg", 1, 0, NULL);
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 330
+    evf = sceKernelCreateEventFlag("FcpSendMsg", 1, 0, NULL);
+#endif
+
+#if FW_VERSION < 201
+    evf = sceKernelCreateEventFlag("FcpSendMsg", 0, 0, NULL);
+#endif
+
+    if (evf < 0) {
+        return evf;
+    }
+    msg->evf = evf;
+    pkt.hdr.msgPriority = 0;
+    msg->prio = sceKernelGetThreadCurrentPriority();
+    func_00007718(pkt.body, msg, sizeof(pkt.body));
+    if (sceKernelSendMbx(g_msStubMbx, &pkt) != 0) {
+        return -1;
+    }
+    sceKernelWaitEventFlag(evf, 0x105A, 0, NULL, NULL);
+    sceKernelDeleteEventFlag(evf);
+    func_00007718(msg, pkt.body, sizeof(pkt.body));
+    return 0;
+}
+#endif
+
+INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00006A54);
+
+void func_00006B10(PfDate *d, PfTime *t) {
+    ScePspDateTime now;
+
+    if (sceRtcGetCurrentClockLocalTime(&now) != 0) {
+        d->year = 1985;
+        d->month = 1;
+        d->day = 1;
+        t->hour = 0;
+        t->minute = 0;
+        t->second = 0;
+        return;
+    }
+    if ((u16)(now.year - 1980) >= 128) {
+        d->year = 1980;
+    } else {
+        d->year = now.year;
+    }
+    d->month = now.month;
+    d->day = now.day;
+    t->hour = now.hour;
+    t->minute = now.minute;
+    t->second = now.second;
+}
+
+#if FW_VERSION >= 300
+INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00006B44);
+#endif
+
+#if FW_VERSION == 271
+INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00006BB0);
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_000066BC);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_000057F0);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00005868);
+#endif
+
+#if FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_000048B8);
+#endif
+
+#if FW_VERSION == 282
+INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00006BBC);
+#endif
+
+#if FW_VERSION >= 282
+INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00006C68);
+#endif
