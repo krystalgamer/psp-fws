@@ -79,7 +79,6 @@ extern M2C_UNK D_00003DB0;
 
 s32 Job_isCanceled(...);
 s32 _ZN3paf6Module12SetInterfaceEiPv(s32, s32, s32);
-M2C_UNK _ZdlPv(void *);
 M2C_UNK func_00000000(...);
 s32 func_0000028C(void);
 M2C_UNK func_000002B0(M2C_UNK, M2C_UNK);

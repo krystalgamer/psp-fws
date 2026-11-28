@@ -2,7 +2,6 @@
  "funcs": {
   "Job_isCanceled": "s32 Job_isCanceled();",
   "_ZN3paf6Module12SetInterfaceEiPv": "s32 _ZN3paf6Module12SetInterfaceEiPv(s32, s32, s32);",
-  "_ZdlPv": "M2C_UNK _ZdlPv();",
   "func_00000000": "M2C_UNK func_00000000();",
   "func_0000028C": "s32 func_0000028C(void);",
   "func_000002B0": "M2C_UNK func_000002B0(M2C_UNK, M2C_UNK);",

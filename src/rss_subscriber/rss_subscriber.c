@@ -399,7 +399,7 @@ INCLUDE_ASM("nonmatchings/rss_subscriber", func_00002C5C);
 
 void func_00002D28(M2C_UNK **arg0) {
     *arg0 = &D_00003D40;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 s32 func_00002D50(void) {
@@ -413,7 +413,7 @@ void func_00002D70(M2C_UNK **arg0) {
 #if FW_VERSION == 271 || FW_VERSION >= 330
 void func_00002D80(M2C_UNK **arg0) {
     *arg0 = &D_00003D30;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #else
 INCLUDE_ASM("nonmatchings/rss_subscriber", func_00002D80);
