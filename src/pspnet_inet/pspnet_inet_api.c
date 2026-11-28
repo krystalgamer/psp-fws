@@ -117,7 +117,41 @@ s32 sceNetInetSetsockopt(s32 s, s32 level, s32 name, const void *val, u32 valsiz
     return error;
 }
 #else
-INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetSetsockopt);
+s32 sceNetInetSetsockopt(s32 s, s32 level, s32 name, const void *val, u32 valsize) {
+    struct SceNetInetWaiter *w;
+    struct socket *so;
+    struct mbuf *m = NULL;
+    s32 error;
+
+    INET_THREAD_ENTER(w, error, 0xFD0);
+    if (w == NULL) {
+        return -1;
+    }
+    so = getsock(s);
+    if (so == NULL) {
+        error = 9; /* EBADF */
+    } else {
+        SO_WAITER_ATTACH(w, so);
+        if (valsize > MLEN) {
+            error = 22; /* EINVAL */
+            goto out;
+        }
+        if (val) {
+            m = sceNetMGet(M_WAITOK, MT_SOOPTS);
+            if (m == NULL) {
+                error = 12; /* ENOMEM */
+                goto out;
+            }
+            sceNetBcopy(val, mtod(m, u8 *), valsize);
+            m->m_len = valsize;
+        }
+        error = func_00003A00(so, level, name, m);
+    out:
+        SO_WAITER_DETACH(w, so);
+    }
+    error = _sce_pspnet_thread_leave(w, error);
+    return error;
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetGetsockopt);
@@ -169,7 +203,49 @@ s32 sceNetInetGetpeername(s32 s, struct sockaddr *asa, u32 *alen) {
     return error;
 }
 #else
-INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetGetpeername);
+s32 sceNetInetGetpeername(s32 s, struct sockaddr *asa, u32 *alen) {
+    struct SceNetInetWaiter *w;
+    struct socket *so;
+    struct mbuf *m;
+    u32 len;
+    s32 error;
+
+    INET_THREAD_ENTER(w, error, 0xFD0);
+    if (w == NULL) {
+        return -1;
+    }
+    so = getsock(s);
+    if (so == NULL) {
+        error = 9; /* EBADF */
+    } else {
+        SO_WAITER_ATTACH(w, so);
+        if ((so->so_state & (SS_ISCONNECTED | SS_ISCONFIRMING)) == 0) {
+            error = 128; /* ENOTCONN */
+            goto out;
+        }
+        len = *alen;
+        m = sceNetMGetclr(M_WAITOK, MT_SONAME);
+        if (m == NULL) {
+            error = 12; /* ENOMEM */
+            goto out;
+        }
+        error = so->so_proto->pr_usrreq(so, 16 /* PRU_PEERADDR */, NULL, m, NULL);
+        if (error) {
+            goto bad;
+        }
+        if (len > m->m_len) {
+            len = m->m_len;
+        }
+        sceNetBcopy(mtod(m, u8 *), asa, len);
+        *alen = len;
+    bad:
+        sceNetMFreem(m);
+    out:
+        SO_WAITER_DETACH(w, so);
+    }
+    error = _sce_pspnet_thread_leave(w, error);
+    return error;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -323,6 +399,7 @@ s32 sceNetInetBind(s32 s, const struct sockaddr *name, s32 namelen) {
     error = _sce_pspnet_thread_leave(w, error);
     return error;
 }
+#endif
 
 s32 sceNetInetListen(s32 s, s32 backlog) {
     struct SceNetInetWaiter *w;
@@ -344,11 +421,8 @@ s32 sceNetInetListen(s32 s, s32 backlog) {
     error = _sce_pspnet_thread_leave(w, error);
     return error;
 }
-#endif
 
-#if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetListen);
-#else
+#if FW_VERSION < 201
 s32 sceNetInetSend(s32 s, const void *buf, u32 len, s32 flags) {
     struct SceNetInetWaiter *w;
     struct msghdr msg;
@@ -446,6 +520,7 @@ s32 sceNetInetRecvfrom(s32 s, void *buf, u32 len, s32 flags, struct sockaddr *fr
     }
     return retsize;
 }
+#endif
 
 s32 sceNetInetShutdown(s32 s, s32 how) {
     struct SceNetInetWaiter *w;
@@ -467,11 +542,6 @@ s32 sceNetInetShutdown(s32 s, s32 how) {
     error = _sce_pspnet_thread_leave(w, error);
     return error;
 }
-#endif
-
-#if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetShutdown);
-#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_000085D0);
@@ -504,7 +574,6 @@ s32 sceNetInetClose(s32 s) {
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetClose);
 #endif
 
-#if FW_VERSION < 201
 s32 sceNetInetCloseWithRST(s32 s) {
     struct SceNetInetWaiter *t;
     struct socket *so;
@@ -524,9 +593,6 @@ s32 sceNetInetCloseWithRST(s32 s) {
     error = _sce_pspnet_thread_leave(t, error);
     return error;
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetCloseWithRST);
-#endif
 
 #if FW_VERSION < 201
 s32 sceNetInetSocketAbort(s32 s) {
