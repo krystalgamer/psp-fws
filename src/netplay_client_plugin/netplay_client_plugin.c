@@ -313,7 +313,9 @@ void func_00000390(s32 arg0) {
     _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_0000E864);
 }
 #else
-INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00000390);
+void func_00000390(s32 arg0) {
+    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_0000EA4C);
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_000003B4);
@@ -1442,7 +1444,13 @@ void func_00002834(s32 arg0, void *arg1) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00002834);
+void func_00002834(s32 arg0, void *arg1) {
+    if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
+
+    } else {
+        func_000005D8();
+    }
+}
 #endif
 
 #if FW_VERSION < 201
@@ -2138,9 +2146,36 @@ s32 func_00005748(void) {
 }
 
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_0000576C);
+#endif
 
+#if FW_VERSION >= 282 && FW_VERSION < 350
+s32 func_00005874(void) {
+    s32 temp_v0;
+    s32 var_s0;
+
+    temp_v0 = sceNetAdhocDownloadAbortRecv();
+    var_s0 = temp_v0;
+    if (temp_v0 >= 0) {
+        if (D_0000EAD0 < 0) {
+            var_s0 = D_0000EAD0;
+        }
+        if (Job_Cancel(0, D_0000EAE0) != 0) {
+            M2C_VFIELD(&D_0000EAE4, s32, 0) = 4;
+            M2C_VFIELD(&D_0000EAE4, s32, 4) = var_s0;
+            var_s0 = 0;
+        } else {
+            var_s0 = 0x80108604;
+        }
+    }
+    return var_s0;
+}
+#endif
+
+#if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00005874);
+#endif
 
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_000058EC);
 
 void func_00005930(void) {
