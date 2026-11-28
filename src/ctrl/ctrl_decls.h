@@ -38,6 +38,10 @@ struct D_00001D70_s {
     volatile s32 unkA40;
 };
 
+#define IS_USER_ADDR(p) (((u32)(p) >> 31) ^ 1)
+
+extern s32 D_00001928;
+extern s32 D_0000192C;
 extern u32 D_00001BFC;
 extern struct D_00001D70_s D_00001D70;
 extern s8 D_00001D7F;
