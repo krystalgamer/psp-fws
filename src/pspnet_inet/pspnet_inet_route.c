@@ -38,7 +38,6 @@ __inline s32 rtioctl(u32 cmd, void *data) {
 }
 #endif
 
-#if FW_VERSION < 282
 struct rtentry *rtalloc1(struct sockaddr *dst, s32 report) {
     struct radix_node_head *rnh = rt_tables[dst->sa_family];
     struct rtentry *rt;
@@ -75,9 +74,6 @@ struct rtentry *rtalloc1(struct sockaddr *dst, s32 report) {
     _sce_pspnet_splunlock(s);
     return (newrt);
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_inet_route", rtalloc1);
-#endif
 
 #if FW_VERSION < 201
 void rtredirect(struct sockaddr *dst, struct sockaddr *gateway, struct sockaddr *netmask, s32 flags,
@@ -290,7 +286,6 @@ void rt_timer_remove_all(struct rtentry *rt) {
     }
 }
 
-#if FW_VERSION < 282
 s32 rt_timer_add(struct rtentry *rt, void (*func)(), struct rttimer_queue *queue) {
     struct rttimer *r;
     s32 current_time;
@@ -332,9 +327,6 @@ s32 rt_timer_add(struct rtentry *rt, void (*func)(), struct rttimer_queue *queue
 
     return (0);
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_inet_route", rt_timer_add);
-#endif
 
 void rt_timer_timer(void *arg) {
     struct rttimer_queue *rtq;

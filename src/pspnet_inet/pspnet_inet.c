@@ -467,7 +467,25 @@ void sorflush(struct socket *so) {
     func_00004A3C(&asb);
 }
 #else
-INCLUDE_ASM("nonmatchings/pspnet_inet", sorflush);
+void sorflush(struct socket *so) {
+    struct sockbuf *sb = &so->so_rcv;
+    struct protosw *pr = so->so_proto;
+    s32 s;
+    struct sockbuf asb;
+
+    sb->sb_flags |= SB_NOINTR;
+    (void)sblock(sb, M_WAITOK);
+    s = _sce_pspnet_spllock();
+    func_000058CC(so);
+    sbunlock(sb);
+    asb = *sb;
+    memset_i(sb, 0, sizeof(*sb));
+    _sce_pspnet_splunlock(s);
+    if (pr->pr_flags & PR_RIGHTS && pr->pr_domain->dom_dispose) {
+        pr->pr_domain->dom_dispose(asb.sb_mb);
+    }
+    func_00004A3C(&asb);
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/pspnet_inet", func_00003A00);

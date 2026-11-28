@@ -936,7 +936,6 @@ done:
     _sce_pspnet_splunlock(s);
 }
 
-#if FW_VERSION < 282
 struct tcpcb *tcp_timers(struct tcpcb *tp, s32 timer) {
     s16 rto;
 
@@ -1038,109 +1037,6 @@ struct tcpcb *tcp_timers(struct tcpcb *tp, s32 timer) {
     }
     return (tp);
 }
-#else
-struct tcpcb *tcp_timers(struct tcpcb *tp, s32 timer) {
-    s16 rto;
-
-    switch (timer) {
-    case 3:
-        if (tp->t_state != 10 &&
-            ((tcp_maxidle == 0) || (tp->t_idle <= tcp_maxidle)))
-            tp->t_timer[3] = pfslowtimo_now + tcp_keepintvl;
-        else
-            tp = tcp_close(tp);
-        break;
-
-    case 0:
-        if (++tp->t_rxtshift > 12) {
-            tp->t_rxtshift = 12;
-            tcp_stat.tcps_timeoutdrop++;
-            tp = tcp_drop(tp, tp->t_softerror ? tp->t_softerror : 0x74);
-            break;
-        }
-        tcp_stat.tcps_rexmttimeo++;
-        rto = ((tp->t_srtt >> 3) + tp->t_rttvar) >> 2;
-        if (rto < tp->t_rttmin)
-            rto = tp->t_rttmin;
-        TCPT_RANGESET(tp->t_rxtcur, rto * tcp_backoff[tp->t_rxtshift], tp->t_rttmin, 128);
-        tp->t_timer[0] = pfslowtimo_now + tp->t_rxtcur;
-        if (ip_mtudisc && tp->t_rxtshift > 12 / 6) {
-            tcp_stat.tcps_pmtublackhole++;
-            if (tp->t_inpcb)
-                tp->t_mtudisc = 0;
-        }
-        if (tp->t_rxtshift > 12 / 4) {
-            if (tp->t_inpcb)
-                in_losing(tp->t_inpcb);
-            tp->t_rttvar += (tp->t_srtt >> 3);
-            tp->t_srtt = 0;
-        }
-        tp->snd_nxt = tp->snd_una;
-        tp->t_rtt = 0;
-        if (tp->t_state == 2)
-            tp->t_flags |= 0x400;
-        {
-            u32 win = min(tp->snd_wnd, tp->snd_cwnd) / 2 / tp->t_segsz;
-            if (win < 2)
-                win = 2;
-            tp->snd_cwnd = tp->t_segsz;
-            tp->snd_ssthresh = win * tp->t_segsz;
-            tp->t_dupacks = 0;
-        }
-        (void)tcp_output(tp);
-        break;
-
-    case 1:
-        rto = ((tp->t_srtt >> 3) + tp->t_rttvar) >> 2;
-        if (rto < tp->t_rttmin)
-            rto = tp->t_rttmin;
-        if (tp->t_rxtshift == 12 &&
-            (tp->t_idle >= tcp_maxpersistidle ||
-             tp->t_idle >= rto * tcp_totbackoff)) {
-            tcp_stat.tcps_persistdrops++;
-            tp = tcp_drop(tp, 0x74);
-            break;
-        }
-        tcp_stat.tcps_persisttimeo++;
-        tcp_setpersist(tp);
-        tp->t_force = 1;
-        (void)tcp_output(tp);
-        tp->t_force = 0;
-        break;
-
-    case 2: {
-        struct socket *so = NULL;
-
-        tcp_stat.tcps_keeptimeo++;
-        if (TCPS_HAVEESTABLISHED(tp->t_state) == 0)
-            goto dropit;
-        if (tp->t_inpcb)
-            so = tp->t_inpcb->inp_socket;
-        if (so->so_options & 0x8 && tp->t_state <= 5) {
-            if ((tcp_maxidle > 0) &&
-                (tp->t_idle >= tcp_keepidle + tcp_maxidle))
-                goto dropit;
-            tcp_stat.tcps_keepprobe++;
-            if (tcp_compat_42) {
-                (void)tcp_respond(tp, tp->t_template, (struct mbuf *)NULL, NULL,
-                                    tp->rcv_nxt - 1, tp->snd_una - 1, 0);
-            } else {
-                (void)tcp_respond(tp, tp->t_template, (struct mbuf *)NULL, NULL,
-                                    tp->rcv_nxt, tp->snd_una - 1, 0);
-            }
-            tp->t_timer[2] = pfslowtimo_now + tcp_keepintvl;
-        } else
-            tp->t_timer[2] = pfslowtimo_now + tcp_keepidle;
-        break;
-    }
-    dropit:
-        tcp_stat.tcps_keepdrops++;
-        tp = tcp_drop(tp, 0x74);
-        break;
-    }
-    return (tp);
-}
-#endif
 
 void tcp_fasttimo(void) {
     s32 s = _sce_pspnet_spllock();
@@ -3650,7 +3546,16 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_0002AA4C);
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", sceNetInetInit);
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", sceNetInetTerm);
+s32 sceNetInetTerm(void) {
+    INET_STACK_CHECK(0xFF0);
+    _sce_pspnet_stop_of_inet_module_in_netintr();
+    func_00009B5C();
+    func_00009850();
+    _sce_pspnet_stop_of_inet_module_in_ifhandle_ether();
+    func_00001BC8();
+    func_00001DF4();
+    return 0;
+}
 
 void func_0002AF14(void) {
     _sce_pspnet_get_thread_errno();

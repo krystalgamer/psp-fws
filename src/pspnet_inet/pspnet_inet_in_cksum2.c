@@ -780,7 +780,24 @@ void in_pcbnotifyall(struct inpcbtable *table, struct in_addr faddr, s32 errno, 
     }
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", in_losing);
+void in_losing(struct inpcb *inp) {
+    struct rtentry *rt;
+    struct rt_addrinfo info;
+
+    if ((rt = inp->inp_route.ro_rt)) {
+        inp->inp_route.ro_rt = NULL;
+        bzero_i(&info, sizeof(info));
+        info.rti_info[0] = &inp->inp_route.ro_dst;
+        info.rti_info[1] = rt->rt_gateway;
+        info.rti_info[2] = (struct sockaddr *)rt->rt_nodes[0].rn_mask;
+        rt_missmsg(5, &info, rt->rt_flags, 0);
+        if (rt->rt_flags & RTF_DYNAMIC) {
+            (void)rtrequest(RTM_DELETE, rt->rt_nodes[0].rn_key, rt->rt_gateway, rt->rt_nodes[0].rn_mask, rt->rt_flags, NULL);
+        } else {
+            rtfree(rt);
+        }
+    }
+}
 #endif
 
 struct rtentry *in_pcbrtentry(struct inpcb *inp) {
@@ -2088,7 +2105,158 @@ s32 ip_setmoptions(s32 optname, struct ip_moptions **imop, struct mbuf *m) {
 #endif
 
 #if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", ip_setmoptions);
+s32 ip_setmoptions(s32 optname, struct ip_moptions **imop, struct mbuf *m) {
+    s32 error = 0;
+    u8 loop;
+    s32 i;
+    struct in_addr addr;
+    struct ip_mreq *mreq;
+    struct ifnet *ifp;
+    struct ip_moptions *imo = *imop;
+    struct route ro;
+    struct sockaddr_in *dst;
+
+    if (imo == NULL) {
+        imo = (struct ip_moptions *)sceNetMallocInternal(sizeof(*imo));
+        if (imo == NULL)
+            return (0x69);
+        *imop = imo;
+        imo->imo_multicast_ifp = NULL;
+        imo->imo_multicast_ttl = 1;
+        imo->imo_multicast_loop = 1;
+        imo->imo_num_memberships = 0;
+    }
+
+    switch (optname) {
+    case 9:
+        if (m == NULL || m->m_len != sizeof(struct in_addr)) {
+            error = 0x16;
+            break;
+        }
+        addr = *(mtod(m, struct in_addr *));
+        if (addr.s_addr == __builtin_allegrex_wsbw(0)) {
+            imo->imo_multicast_ifp = NULL;
+            break;
+        }
+        INADDR_TO_IFP(addr, ifp);
+        if (ifp == NULL || (ifp->if_flags & IFF_MULTICAST) == 0) {
+            error = 0x7D;
+            break;
+        }
+        imo->imo_multicast_ifp = ifp;
+        break;
+    case 10:
+        if (m == NULL || m->m_len != 1) {
+            error = 0x16;
+            break;
+        }
+        imo->imo_multicast_ttl = *(mtod(m, u8 *));
+        break;
+    case 11:
+        if (m == NULL || m->m_len != 1 ||
+            (loop = *(mtod(m, u8 *))) > 1) {
+            error = 0x16;
+            break;
+        }
+        imo->imo_multicast_loop = loop;
+        break;
+    case 12:
+        if (m == NULL || m->m_len != sizeof(struct ip_mreq)) {
+            error = 0x16;
+            break;
+        }
+        mreq = mtod(m, struct ip_mreq *);
+        if (!IN_MULTICAST(mreq->imr_multiaddr.s_addr)) {
+            error = 0x16;
+            break;
+        }
+        if (mreq->imr_interface.s_addr == __builtin_allegrex_wsbw(0)) {
+            bzero_i((char *)&ro, sizeof(ro));
+            ro.ro_rt = NULL;
+            dst = (struct sockaddr_in *)&ro.ro_dst;
+            dst->sin_len = sizeof(*dst);
+            dst->sin_family = AF_INET;
+            dst->sin_addr = mreq->imr_multiaddr;
+            rtalloc(&ro);
+            if (ro.ro_rt == NULL) {
+                error = 0x7D;
+                break;
+            }
+            ifp = ro.ro_rt->rt_ifp;
+            rtfree(ro.ro_rt);
+        } else {
+            INADDR_TO_IFP(mreq->imr_interface, ifp);
+        }
+        if (ifp == NULL || (ifp->if_flags & IFF_MULTICAST) == 0) {
+            error = 0x7D;
+            break;
+        }
+        for (i = 0; i < imo->imo_num_memberships; ++i) {
+            if (imo->imo_membership[i]->inm_ifp == ifp &&
+                imo->imo_membership[i]->inm_addr.s_addr == mreq->imr_multiaddr.s_addr)
+                break;
+        }
+        if (i < imo->imo_num_memberships) {
+            error = 0x70;
+            break;
+        }
+        if (i == 20) {
+            error = 0x81;
+            break;
+        }
+        if ((imo->imo_membership[i] = func_00012478(&mreq->imr_multiaddr, ifp)) == NULL) {
+            error = 0x69;
+            break;
+        }
+        ++imo->imo_num_memberships;
+        break;
+    case 13:
+        if (m == NULL || m->m_len != sizeof(struct ip_mreq)) {
+            error = 0x16;
+            break;
+        }
+        mreq = mtod(m, struct ip_mreq *);
+        if (!IN_MULTICAST(mreq->imr_multiaddr.s_addr)) {
+            error = 0x16;
+            break;
+        }
+        if (mreq->imr_interface.s_addr == __builtin_allegrex_wsbw(0))
+            ifp = NULL;
+        else {
+            INADDR_TO_IFP(mreq->imr_interface, ifp);
+            if (ifp == NULL) {
+                error = 0x7D;
+                break;
+            }
+        }
+        for (i = 0; i < imo->imo_num_memberships; ++i) {
+            if ((ifp == NULL || imo->imo_membership[i]->inm_ifp == ifp) &&
+                imo->imo_membership[i]->inm_addr.s_addr == mreq->imr_multiaddr.s_addr)
+                break;
+        }
+        if (i == imo->imo_num_memberships) {
+            error = 0x7D;
+            break;
+        }
+        in_delmulti(imo->imo_membership[i]);
+        for (++i; i < imo->imo_num_memberships; ++i)
+            imo->imo_membership[i - 1] = imo->imo_membership[i];
+        --imo->imo_num_memberships;
+        break;
+    default:
+        error = 0x5F;
+        break;
+    }
+
+    if (imo->imo_multicast_ifp == NULL &&
+        imo->imo_multicast_ttl == 1 &&
+        imo->imo_multicast_loop == 1 &&
+        imo->imo_num_memberships == 0) {
+        sceNetFreeInternal(*imop);
+        *imop = NULL;
+    }
+    return (error);
+}
 #endif
 
 s32 ip_getmoptions(s32 optname, struct ip_moptions *imo, struct mbuf **mp) {
