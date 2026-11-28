@@ -443,7 +443,14 @@ s32 func_00000E18(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, 
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysmem", func_00000E18);
+s32 func_00000E18(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+    SceSysmemHeap *heap = UID_CB_TO_DATA(uid, g_HeapType, SceSysmemHeap);
+    if (heap->firstBlock != NULL) {
+        func_00000EA0(heap);
+    }
+    sceKernelCallUIDObjCommonFunction(uid, uidWithFunc, funcId, ap);
+    return uid->uid;
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/sysmem", func_00000CC0);
@@ -958,7 +965,14 @@ s32 func_00001AE4(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, 
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysmem", func_00001AE4);
+s32 func_00001AE4(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+    s32 ret = func_000013E4(UID_CB_TO_DATA(uid, g_PartType, SceSysmemMemoryPartition));
+    if (ret != 0) {
+        return ret;
+    }
+    sceKernelCallUIDObjCommonFunction(uid, uidWithFunc, funcId, ap);
+    return uid->uid;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1544,7 +1558,6 @@ s32 func_00004500(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, 
 INCLUDE_ASM("nonmatchings/sysmem", func_00004500);
 #endif
 
-#if FW_VERSION < 150
 s32 func_00004538(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
     u32 addr = __builtin_va_arg(ap, u32);
     SceUID *partId = __builtin_va_arg(ap, SceUID *);
@@ -1552,9 +1565,6 @@ s32 func_00004538(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, 
     _QueryMemoryInfo(addr, partId, blockId);
     return uid->uid;
 }
-#else
-INCLUDE_ASM("nonmatchings/sysmem", func_00004538);
-#endif
 
 s32 func_00004574(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
     s32 ret = sceKernelQueryMemoryBlockInfo(uid->uid, __builtin_va_arg(ap, void *));
@@ -2200,24 +2210,24 @@ INCLUDE_ASM("nonmatchings/sysmem", func_000067E8);
 INCLUDE_ASM("nonmatchings/sysmem", func_00005C64);
 #endif
 
-#if FW_VERSION >= 270
-INCLUDE_ASM("nonmatchings/sysmem", sceKernelMemoryExtendSize);
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 270
+#if FW_VERSION >= 201 && FW_VERSION < 280
 void sceKernelMemoryExtendSize(void) {
     *(s32 *)0xBC100040 = (*(s32 *)0xBC100040 & ~3) | 2;
 }
 #endif
 
-#if FW_VERSION >= 270
-INCLUDE_ASM("nonmatchings/sysmem", sceKernelMemoryShrinkSize);
+#if FW_VERSION >= 280
+INCLUDE_ASM("nonmatchings/sysmem", sceKernelMemoryExtendSize);
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 270
+#if FW_VERSION >= 201 && FW_VERSION < 280
 void sceKernelMemoryShrinkSize(void) {
     *(s32 *)0xBC100040 = (*(s32 *)0xBC100040 & ~3) | 1;
 }
+#endif
+
+#if FW_VERSION >= 280
+INCLUDE_ASM("nonmatchings/sysmem", sceKernelMemoryShrinkSize);
 #endif
 
 #if FW_VERSION >= 201
@@ -2312,7 +2322,25 @@ char *AllocSceUIDnamestr(const char *str1, const char *str2) {
 }
 #endif
 
-#if FW_VERSION >= 250
+#if FW_VERSION >= 250 && FW_VERSION < 300
+char *AllocSceUIDnamestr(const char *str1, const char *str2) {
+    u32 len1 = strnlen(str1, 31);
+    u32 len2 = strnlen(str2, 31);
+    char *buf;
+    if (len1 + len2 >= 32) {
+        return NULL;
+    }
+    buf = _AllocHeapMemory(&EHeap4UID, len1 + len2 + 1, 0);
+    if (buf != NULL) {
+        strncpy(buf, str1, len1);
+        strncpy(buf + len1, str2, len2);
+        buf[len1 + len2] = '\0';
+    }
+    return buf;
+}
+#endif
+
+#if FW_VERSION >= 300
 INCLUDE_ASM("nonmatchings/sysmem", AllocSceUIDnamestr);
 #endif
 
@@ -3568,7 +3596,14 @@ INCLUDE_ASM("nonmatchings/sysmem", strtok_r);
 
 INCLUDE_ASM("nonmatchings/sysmem", strtok);
 
-INCLUDE_ASM("nonmatchings/sysmem", wmemclear);
+void wmemclear(void *dst, u32 size) {
+    s32 *p = dst;
+    u32 n = size >> 2;
+    while (n != 0) {
+        n--;
+        *p++ = 0;
+    }
+}
 #endif
 
 #if FW_VERSION >= 260
