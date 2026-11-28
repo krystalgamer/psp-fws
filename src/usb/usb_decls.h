@@ -321,6 +321,7 @@ void func_00008AA8(void);
 void func_00008ACC(void);
 s32 func_00008ADC(void);
 s32 func_00008B28(void);
+void func_00008B4C(void);
 s32 func_00008BD8(void);
 s32 func_00008BFC(void);
 s32 func_00008D38(s32 arg0);
