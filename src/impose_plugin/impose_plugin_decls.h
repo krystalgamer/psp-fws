@@ -25,12 +25,20 @@ struct Unk_func_00000180_0 {
 typedef void (*func_ptr)(void);
 
 extern func_ptr D_00001364[];
+extern void *D_00001370[]; /* __JCR_LIST__ */
+extern char D_00001374[]; /* __EH_FRAME_BEGIN__ */
 extern s32 D_000013A4;
 extern s32 D_00001434;
+extern func_ptr *D_00001494; /* crtstuff p = __DTOR_LIST__ + 1 */
 extern M2C_UNK D_000014A0;
+extern u8 D_000014B0; /* crtstuff completed */
+extern char D_000014B4[]; /* crtstuff frame_dummy object */
 extern M2C_UNK D_000016F4;
 extern M2C_UNK D_00001734;
 extern s32 D_0000189C;
+extern void _Jv_RegisterClasses(void *) __attribute__((weak));
+extern void __deregister_frame_info(const void *begin) __attribute__((weak));
+extern void __register_frame_info(const void *begin, void *object) __attribute__((weak));
 
 M2C_UNK InputDevice_PspHprm_Unlock(...);
 M2C_UNK InputDevice_PspPad_Unlock(...);
@@ -43,6 +51,8 @@ M2C_UNK _ZN3paf8PhWidget13UpdateCamerasEv(void);
 M2C_UNK _ZN3paf9PhHandler11KillTimerCBEi(s32, M2C_UNK);
 void *_ZNK3paf4View12GetInterfaceEi(s32, M2C_UNK);
 M2C_UNK func_00000000(...);
+void func_00000024(void);
+void func_000000AC(void);
 void func_0000015C(struct Unk_func_0000015C_0 *arg0);
 void func_00000180(struct Unk_func_00000180_0 *arg0);
 void func_000003BC_v150(s32 arg0);

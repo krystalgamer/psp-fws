@@ -54,6 +54,7 @@ segments:
     vram: 0x0
     subsegments:
       - [0xA0, c, impose_plugin]
+      - [0x1DC, c, impose_plugin_main]
       - [0x1480, c, impose_plugin_crtend]
       - { start: 0x14F4, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x15EC, type: prxpad, order: .text }
@@ -64,7 +65,7 @@ segments:
       - { start: 0x160C, type: rodata, name: lib_stub, linker_section: .lib.stub }
       - { start: 0x1678, type: rodata, name: lib_stub_btm, linker_section: .lib.stub.btm }
       - { start: 0x167C, type: rodata, name: module_info, linker_section: .rodata.sceModuleInfo }
-      - [0x16B0, .rodata, impose_plugin]
+      - [0x16B0, .rodata, impose_plugin_main]
       - { start: 0x18E4, type: prxpad, order: .rodata }
   - name: impose_plugin_seg1
     type: code
