@@ -138,7 +138,6 @@ void arp_ifinit(struct ifnet *ifp, struct ifaddr *ifa) {
 }
 #endif
 
-#if FW_VERSION < 250
 void arpintr(struct mbuf *m) {
     struct arphdr *ar;
 
@@ -155,9 +154,6 @@ void arpintr(struct mbuf *m) {
     }
     sceNetMFreem(m);
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", arpintr);
-#endif
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_000107F8);
 

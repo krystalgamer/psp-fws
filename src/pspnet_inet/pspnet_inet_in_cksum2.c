@@ -2127,7 +2127,6 @@ s32 ip_getmoptions(s32 optname, struct ip_moptions *imo, struct mbuf **mp) {
     }
 }
 
-#if FW_VERSION < 250
 void ip_mloopback(struct ifnet *ifp, struct mbuf *m, struct sockaddr_in *dst) {
     struct ip *ip;
     struct mbuf *copym;
@@ -2144,9 +2143,6 @@ void ip_mloopback(struct ifnet *ifp, struct mbuf *m, struct sockaddr_in *dst) {
         (void)looutput(ifp, copym, (struct sockaddr *)dst, NULL);
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", ip_mloopback);
-#endif
 
 #if FW_VERSION < 250
 s32 ip_optlen(void *arg0) {
@@ -2725,7 +2721,7 @@ s32 rip_output(struct mbuf *m, ...) {
     return (ip_output(m, opts, &inp->inp_route, flags, inp->inp_moptions, &inp->inp_errormtu));
 }
 
-#if FW_VERSION < 250
+#if FW_VERSION < 271
 s32 rip_ctloutput(s32 op, struct socket *so, s32 level, s32 optname, struct mbuf **m) {
     struct inpcb *inp = (struct inpcb *)so->so_pcb;
     s32 error = 0;

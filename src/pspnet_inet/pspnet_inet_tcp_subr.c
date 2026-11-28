@@ -2336,7 +2336,7 @@ struct tcpcb *tcp_usrclosed(struct tcpcb *tp) {
     return (tp);
 }
 
-#if FW_VERSION < 250
+#if FW_VERSION < 271
 s32 tcp_sysctl(s32 *name, u32 namelen, void *oldp, u32 *oldlenp, void *newp, u32 newlen) {
     if (namelen != 1)
         return (0x14);
