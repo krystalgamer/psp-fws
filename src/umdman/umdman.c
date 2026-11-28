@@ -868,19 +868,19 @@ INCLUDE_ASM("nonmatchings/umdman", func_000057A0);
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/umdman", sceUmdExecReqSenseCmd);
 
-INCLUDE_ASM("nonmatchings/umdman", func_00006938);
+INCLUDE_ASM("nonmatchings/umdman", sceUmdExecStartStopUnitCmd);
 
-INCLUDE_ASM("nonmatchings/umdman", func_00006A88);
+INCLUDE_ASM("nonmatchings/umdman", sceUmdExecInquiryCmd);
 
-INCLUDE_ASM("nonmatchings/umdman", func_00006BC4);
+INCLUDE_ASM("nonmatchings/umdman", sceUmdExecRead10Cmd);
 
-INCLUDE_ASM("nonmatchings/umdman", func_00006EB0);
+INCLUDE_ASM("nonmatchings/umdman", sceUmdExecReadMKICmd);
 
-INCLUDE_ASM("nonmatchings/umdman", func_00007118);
+INCLUDE_ASM("nonmatchings/umdman", sceUmdExecTestCmd);
 
-INCLUDE_ASM("nonmatchings/umdman", func_000072A0);
+INCLUDE_ASM("nonmatchings/umdman", sceUmdExecAllocateFromReadCmd);
 
-INCLUDE_ASM("nonmatchings/umdman", func_00007430);
+INCLUDE_ASM("nonmatchings/umdman", sceUmdExecReadCapacityCmd);
 
 INCLUDE_ASM("nonmatchings/umdman", sceUmdExecModSenseCmd);
 
@@ -888,29 +888,29 @@ INCLUDE_ASM("nonmatchings/umdman", sceUmdExecModSelectCmd);
 
 INCLUDE_ASM("nonmatchings/umdman", sceUmdExecGetEventStatusCmd);
 
-INCLUDE_ASM("nonmatchings/umdman", func_00007A74);
+INCLUDE_ASM("nonmatchings/umdman", sceUmdExecMechaStatCmd);
 
-INCLUDE_ASM("nonmatchings/umdman", func_00007BE0);
+INCLUDE_ASM("nonmatchings/umdman", sceUmdExecPreventAllowMediaCmd);
 
-INCLUDE_ASM("nonmatchings/umdman", func_00007D10);
+INCLUDE_ASM("nonmatchings/umdman", sceUmdExecPrefetch10Cmd);
 
-INCLUDE_ASM("nonmatchings/umdman", func_00007E54);
+INCLUDE_ASM("nonmatchings/umdman", sceUmdExecReadUMDStructureCmd);
 
-INCLUDE_ASM("nonmatchings/umdman", func_00007FF8);
+INCLUDE_ASM("nonmatchings/umdman", sceUmdExecReportCacheCmd);
 
-INCLUDE_ASM("nonmatchings/umdman", func_00008194);
+INCLUDE_ASM("nonmatchings/umdman", sceUmdExecGetMediaInfoCmd);
 
-INCLUDE_ASM("nonmatchings/umdman", func_0000832C);
+INCLUDE_ASM("nonmatchings/umdman", sceUmdExecSetLockLengthCmd);
 
-INCLUDE_ASM("nonmatchings/umdman", func_0000845C);
+INCLUDE_ASM("nonmatchings/umdman", sceUmdExecSetAccessLimitCmd);
 
-INCLUDE_ASM("nonmatchings/umdman", func_000085B8);
+INCLUDE_ASM("nonmatchings/umdman", sceUmdExecSetAreaLimitCmd);
 
-INCLUDE_ASM("nonmatchings/umdman", func_00008714);
+INCLUDE_ASM("nonmatchings/umdman", sceUmdExecClearCacheInfoCmd);
 
-INCLUDE_ASM("nonmatchings/umdman", func_00008868);
+INCLUDE_ASM("nonmatchings/umdman", sceUmdExecSeekCmd);
 
-INCLUDE_ASM("nonmatchings/umdman", func_000089A8);
+INCLUDE_ASM("nonmatchings/umdman", sceUmdExecGetErrorLogCmd);
 #endif
 
 #if FW_VERSION >= 201
@@ -1928,11 +1928,11 @@ s32 func_00007CA8_v100(s32 id, s32 stat) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/umdman", func_00008BE4);
+INCLUDE_ASM("nonmatchings/umdman", sceUmdExecSetCDSpeedCmd);
 
-INCLUDE_ASM("nonmatchings/umdman", func_00008D84);
+INCLUDE_ASM("nonmatchings/umdman", sceUmdExecSetStreamingCmd);
 
-INCLUDE_ASM("nonmatchings/umdman", func_00008F4C);
+INCLUDE_ASM("nonmatchings/umdman", sceUmdExecAdjustDataCmd);
 
 INCLUDE_ASM("nonmatchings/umdman", func_000090CC);
 
