@@ -26,7 +26,9 @@ void func_0000015C(s32 arg0) {
     _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_00031750);
 }
 #else
-INCLUDE_ASM("nonmatchings/photo_plugin", func_0000015C);
+void func_0000015C(s32 arg0) {
+    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_00032B78);
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00000180);

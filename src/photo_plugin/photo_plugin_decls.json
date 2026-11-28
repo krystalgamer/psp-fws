@@ -761,6 +761,7 @@
   "D_00031E5C": "extern s32 D_00031E5C;",
   "D_00031E60": "extern void *D_00031E60;",
   "D_00032258": "extern M2C_UNK D_00032258;",
+  "D_00032B78": "extern M2C_UNK D_00032B78;",
   "D_00032F68": "extern s32 D_00032F68;",
   "D_00032FC5": "extern u8 D_00032FC5;",
   "D_0003304C": "extern s8 D_0003304C;",
