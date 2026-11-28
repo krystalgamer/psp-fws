@@ -40,6 +40,11 @@ public:
     static int StartDispList();
 };
 }
+extern "C++" {
+int netconf_clear_temporary_apcnf();
+int netconf_write_apcnf(int);
+int netconf_write_temporary_apcnf();
+}
 #endif
 
 #ifdef __cplusplus
@@ -2188,9 +2193,6 @@ M2C_UNK Heap_Alloc(s32, M2C_UNK, s32);
 M2C_UNK InputDevice_PspPad_Lock(...);
 M2C_UNK InputDevice_PspPad_Unlock(...);
 M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, s32, M2C_UNK, M2C_UNK, M2C_UNK *);
-s32 _Z19netconf_write_apcnfi(s32);
-M2C_UNK _Z29netconf_clear_temporary_apcnfv(void);
-s32 _Z29netconf_write_temporary_apcnfv(void);
 void _ZN14Class_000419D0D0Ev(M2C_UNK **arg0);
 void _ZN14Class_000419D0D1Ev(M2C_UNK **arg0);
 void _ZN14Class_000419D0D2Ev(M2C_UNK **arg0);

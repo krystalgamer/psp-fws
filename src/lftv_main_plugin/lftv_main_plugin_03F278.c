@@ -1299,12 +1299,12 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_00044608);
 
 s32 func_000446F8(s32 arg0, s32 arg1) {
     func_00044770();
-    return (_Z19netconf_write_apcnfi(arg1) >= 0) ? 0 : 0x80004005;
+    return (((s32) ::netconf_write_apcnf((int) (arg1))) >= 0) ? 0 : 0x80004005;
 }
 
 s32 func_00044738(void) {
     func_00044860();
-    return (_Z29netconf_write_temporary_apcnfv() >= 0) ? 0 : 0x80004005;
+    return (((s32) ::netconf_write_temporary_apcnf()) >= 0) ? 0 : 0x80004005;
 }
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_00044770);
@@ -1312,7 +1312,7 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_00044770);
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_00044860);
 
 s32 func_0004494C(void) {
-    _Z29netconf_clear_temporary_apcnfv();
+    ::netconf_clear_temporary_apcnf();
     return 0;
 }
 

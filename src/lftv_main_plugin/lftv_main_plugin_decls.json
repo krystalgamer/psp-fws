@@ -7,9 +7,6 @@
   "InputDevice_PspPad_Lock": "M2C_UNK InputDevice_PspPad_Lock();",
   "InputDevice_PspPad_Unlock": "M2C_UNK InputDevice_PspPad_Unlock();",
   "Job_Start": "M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, s32, M2C_UNK, M2C_UNK, M2C_UNK *);",
-  "_Z19netconf_write_apcnfi": "s32 _Z19netconf_write_apcnfi(s32);",
-  "_Z29netconf_clear_temporary_apcnfv": "M2C_UNK _Z29netconf_clear_temporary_apcnfv();",
-  "_Z29netconf_write_temporary_apcnfv": "s32 _Z29netconf_write_temporary_apcnfv();",
   "_ZN14Class_000419D0D0Ev": "void _ZN14Class_000419D0D0Ev(M2C_UNK **arg0);",
   "_ZN14Class_000419D0D1Ev": "void _ZN14Class_000419D0D1Ev(M2C_UNK **arg0);",
   "_ZN14Class_000419D0D2Ev": "void _ZN14Class_000419D0D2Ev(M2C_UNK **arg0);",
@@ -1197,7 +1194,7 @@
   "vsh_58925420": "M2C_UNK vsh_58925420();"
  },
  "types": {
-  "0_cxx_calls": "#ifdef __cplusplus\nclass psjsname_impl {\npublic:\n    int DecRef();\n};\nclass PSJSValueImpl {\npublic:\n    int DecRef();\n};\nnamespace paf {\nclass PhHandler {\npublic:\n    int IsTimerCB(int);\n    int KillTimerCB(int);\n};\n}\nextern \"C++\" {\nnamespace vsh {\n    int BusyIcon_Dec();\n    int BusyIcon_Inc();\n}\n}\nnamespace paf {\nclass PhApplication {\npublic:\n    static int FinishDispList();\n    static int StartDispList();\n};\n}\n#endif",
+  "0_cxx_calls": "#ifdef __cplusplus\nclass psjsname_impl {\npublic:\n    int DecRef();\n};\nclass PSJSValueImpl {\npublic:\n    int DecRef();\n};\nnamespace paf {\nclass PhHandler {\npublic:\n    int IsTimerCB(int);\n    int KillTimerCB(int);\n};\n}\nextern \"C++\" {\nnamespace vsh {\n    int BusyIcon_Dec();\n    int BusyIcon_Inc();\n}\n}\nnamespace paf {\nclass PhApplication {\npublic:\n    static int FinishDispList();\n    static int StartDispList();\n};\n}\nextern \"C++\" {\nint netconf_clear_temporary_apcnf();\nint netconf_write_apcnf(int);\nint netconf_write_temporary_apcnf();\n}\n#endif",
   "Class_000419D0": "#ifdef __cplusplus\n/* vtable _ZTV14Class_000419D0 is data (vptr = label - 8 + 8) */\nclass Class_000419D0 : public Class_0005B860 {\npublic:\n    virtual ~Class_000419D0();\n};\n#endif",
   "Class_00042B28": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00042B28 is data (vptr = label - 8 + 8) */\nclass Class_00042B28 : public Class_0005B860 {\npublic:\n    virtual ~Class_00042B28();\n};\n#endif",
   "Class_00042E88": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00042E88 is data (vptr = label - 8 + 8) */\nclass Class_00042E88 : public Class_0005B860 {\npublic:\n    virtual ~Class_00042E88();\n};\n#endif",
