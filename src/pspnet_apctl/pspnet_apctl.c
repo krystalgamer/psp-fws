@@ -623,7 +623,7 @@ s32 sceNetApctl_lib_C519EDCD(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION < 260
+#if FW_VERSION < 260 || FW_VERSION >= 282
 s32 func_00000964(SceNetApctlCtx *ctx, u32 *bits) {
     s32 ret;
     s32 i;
@@ -652,10 +652,6 @@ s32 func_00000964(SceNetApctlCtx *ctx, u32 *bits) {
 end:
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/pspnet_apctl", func_00000964);
 #endif
 
 #if FW_VERSION < 260
