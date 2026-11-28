@@ -602,3 +602,4 @@ route_dst = 0x0002E4B4; // rom:0x2E534
 route_cb = 0x0002F3B8;
 tcp_reass = 0x0001D258; // type:func
 tcp_newreno = 0x00020A20; // type:func
+icmp_ratelimit = 0x0001A410; // type:func

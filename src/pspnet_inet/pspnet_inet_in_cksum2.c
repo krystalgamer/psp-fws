@@ -2517,7 +2517,7 @@ s32 ip_next_mtu(s32 mtu, s32 dir) {
 #endif
 
 #if FW_VERSION < 282
-s32 func_0001A410(const struct in_addr *dst, s32 type, s32 code) {
+s32 icmp_ratelimit(const struct in_addr *dst, s32 type, s32 code) {
     return 0;
 }
 #else
