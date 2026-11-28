@@ -328,8 +328,92 @@ INCLUDE_ASM("nonmatchings/umdman", func_00001748);
 
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/umdman", func_00001564);
+#endif
 
-INCLUDE_ASM("nonmatchings/umdman", func_000016C0);
+#if FW_VERSION == 100
+s32 func_000016C0(SceUmdDrive *drive) {
+    u8 param[0x10];
+    s32 alarm;
+    s32 ret;
+
+    if (drive == NULL)
+        return 0x80010016;
+    param[0] = 1;
+    param[1] = 1;
+    param[2] = 0x80;
+    param[3] = 0;
+    alarm = sceUmdManSetAlarm(30000000);
+    for (;;) {
+        ret = 0x8001006E;
+        if (sceUmdManGetCommandTimerFlag() == 1)
+            break;
+        ret = sceUmdExecStartStopUnitCmd(drive, param);
+        if (ret == 0)
+            break;
+        sceUmdExecReqSenseCmd(drive, drive->sense, 0x12);
+        sceKernelDelayThread(1000);
+    }
+    sceUmdManCancelAlarm(alarm);
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 102
+s32 func_000016C0(SceUmdDrive *drive) {
+    u8 param[0x10];
+    s32 alarm;
+    s32 ret;
+
+    if (drive == NULL)
+        return 0x80010016;
+    param[0] = 1;
+    param[1] = 1;
+    param[2] = 0x80;
+    param[3] = 0;
+    alarm = sceUmdManSetAlarm(20000000);
+    for (;;) {
+        ret = 0x8001006E;
+        if (sceUmdManGetCommandTimerFlag() == 1)
+            break;
+        ret = sceUmdExecStartStopUnitCmd(drive, param);
+        if (ret == 0)
+            break;
+        if (ret == 0x8021100F)
+            sceUmdExecReqSenseCmd(drive, drive->sense, 0x12);
+        sceKernelDelayThread(100);
+    }
+    sceUmdManCancelAlarm(alarm);
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 103
+s32 func_000016C0(SceUmdDrive *drive) {
+    u8 param[0x10];
+    s32 alarm;
+    s32 ret;
+
+    if (drive == NULL)
+        return 0x80010016;
+    param[0] = 1;
+    param[1] = 1;
+    param[2] = 0x80;
+    param[3] = 0;
+    alarm = sceUmdManSetAlarm(20000000);
+    for (;;) {
+        ret = 0x8001006E;
+        if (sceUmdManGetCommandTimerFlag() == 1)
+            break;
+        ret = sceUmdExecStartStopUnitCmd(drive, param);
+        if (ret == 0)
+            break;
+        if (ret == 0x8021100F)
+            sceUmdExecReqSenseCmd(drive, drive->sense, 0x12);
+        sceKernelDelayThread(50000);
+    }
+    sceUmdManCancelAlarm(alarm);
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
