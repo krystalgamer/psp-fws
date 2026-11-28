@@ -10,11 +10,28 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000024);
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000000AC);
 
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/netconf_plugin", module_start);
-
-#if FW_VERSION != 282
-INCLUDE_ASM("nonmatchings/netconf_plugin", module_stop);
 #else
+s32 module_start(s32 arg0, s32 *arg1) {
+    func_00000000();
+    func_00001C10(*arg1);
+    return 0;
+}
+#endif
+
+#if (FW_VERSION >= 102 && FW_VERSION < 282) || FW_VERSION >= 300
+INCLUDE_ASM("nonmatchings/netconf_plugin", module_stop);
+#endif
+
+#if FW_VERSION == 100
+s32 module_stop(void) {
+    func_0000EE28();
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 282
 s32 module_stop(void) {
     func_0001A060();
     return 0;
@@ -347,12 +364,31 @@ s32 func_00000168(void) {
 }
 #endif
 
-#if FW_VERSION < 150 || FW_VERSION >= 300
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 300
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000015C);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+s32 func_0000015C(void) {
+    return D_00012C18 != 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00001C4C);
+#endif
+
+#if FW_VERSION == 100
+s32 func_00001C4C(s32 arg0) {
+    s32 temp_s1;
+
+    temp_s1 = D_00012C1C;
+    D_00012C1C = arg0;
+    if (func_0000015C() != 0) {
+        M2C_FIELD(D_00012C18, s32 *, 0x1C) = arg0;
+    }
+    return temp_s1;
+}
 #endif
 
 #if FW_VERSION == 282
@@ -371,11 +407,11 @@ s32 func_00001C4C(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000001BC);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 282)
 s32 func_000001BC(void) {
     return D_00012C1C;
 }
