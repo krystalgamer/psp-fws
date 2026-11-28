@@ -429,14 +429,42 @@ s32 vshChkregCheckRegion(u32 umdRegion, u32 psp) {
     return ret;
 }
 #else
-INCLUDE_ASM("nonmatchings/vshbridge", vshChkregCheckRegion);
+s32 vshChkregCheckRegion(u32 umdRegion, u32 psp) {
+    u32 oldK1;
+    s32 ret;
+
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    oldK1 = shiftK1();
+    ret = sceChkregCheckRegion(umdRegion, psp);
+    setK1(oldK1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/vshbridge", vshChkregGetPsCode);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 152
+s32 vshPowerSetWakeupCondition(s32 a0) {
+    u32 oldK1;
+    s32 ret;
+
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    oldK1 = shiftK1();
+    ret = scePowerSetWakeupCondition(a0);
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/vshbridge", vshPowerSetWakeupCondition);
 #endif
 
@@ -470,7 +498,23 @@ INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_38B9DCB1);
 INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_DAE3A119);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 330
+#if FW_VERSION >= 152 && FW_VERSION < 330
+s32 vshMePowerControlAvcPower(s32 a0) {
+    u32 oldK1;
+    s32 ret;
+
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    oldK1 = shiftK1();
+    ret = sceMePowerControlAvcPower(a0);
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/vshbridge", vshMePowerControlAvcPower);
 #endif
 
@@ -494,7 +538,23 @@ s32 vshCtrlReadBufferPositive(void *data, s32 count) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 330
+#if FW_VERSION >= 152 && FW_VERSION < 330
+s32 vshDisplaySetHoldMode(s32 a0) {
+    u32 oldK1;
+    s32 ret;
+
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    oldK1 = shiftK1();
+    ret = sceDisplaySetHoldMode(a0);
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/vshbridge", vshDisplaySetHoldMode);
 #endif
 
@@ -563,7 +623,19 @@ s32 vshImposeSetStatus(s32 status) {
     return ret;
 }
 #else
-INCLUDE_ASM("nonmatchings/vshbridge", vshImposeSetStatus);
+s32 vshImposeSetStatus(s32 status) {
+    u32 oldK1;
+    s32 ret;
+
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    oldK1 = shiftK1();
+    ret = sceImposeSetStatus(status);
+    setK1(oldK1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 152
@@ -575,7 +647,19 @@ s32 vshImposeGetParam(s32 param) {
     return ret;
 }
 #else
-INCLUDE_ASM("nonmatchings/vshbridge", vshImposeGetParam);
+s32 vshImposeGetParam(s32 param) {
+    u32 oldK1;
+    s32 ret;
+
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    oldK1 = shiftK1();
+    ret = sceImposeGetParam(param);
+    setK1(oldK1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 152
@@ -587,7 +671,19 @@ s32 vshImposeSetParam(s32 param, s32 value) {
     return ret;
 }
 #else
-INCLUDE_ASM("nonmatchings/vshbridge", vshImposeSetParam);
+s32 vshImposeSetParam(s32 param, s32 value) {
+    u32 oldK1;
+    s32 ret;
+
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    oldK1 = shiftK1();
+    ret = sceImposeSetParam(param, value);
+    setK1(oldK1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 152
@@ -633,7 +729,19 @@ s32 vshRtcSetConf(s32 a0, s32 a1, s32 a2, s32 a3) {
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 330
-INCLUDE_ASM("nonmatchings/vshbridge", vshRtcSetConf);
+s32 vshRtcSetConf(s32 a0, s32 a1, s32 a2, s32 a3) {
+    u32 oldK1;
+    s32 ret;
+
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    oldK1 = shiftK1();
+    ret = sceRtcSetConf(a0, a1, a2, a3);
+    setK1(oldK1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 152
@@ -685,7 +793,19 @@ s32 vshAudioSetFrequency(s32 freq) {
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 330
-INCLUDE_ASM("nonmatchings/vshbridge", vshAudioSetFrequency);
+s32 vshAudioSetFrequency(s32 freq) {
+    u32 oldK1;
+    s32 ret;
+
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    oldK1 = shiftK1();
+    ret = sceAudioSetFrequency(freq);
+    setK1(oldK1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 152
@@ -1151,7 +1271,19 @@ s32 vshVaudioChReserve(s32 samples, s32 freq, s32 channels) {
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 330
-INCLUDE_ASM("nonmatchings/vshbridge", vshVaudioChReserve);
+s32 vshVaudioChReserve(s32 samples, s32 freq, s32 channels) {
+    u32 oldK1;
+    s32 ret;
+
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    oldK1 = shiftK1();
+    ret = sceVaudioChReserve(samples, freq, channels);
+    setK1(oldK1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 152
@@ -1187,7 +1319,19 @@ s32 vshAudioSRCChReserve(s32 samples, s32 freq, s32 channels) {
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 330
-INCLUDE_ASM("nonmatchings/vshbridge", vshAudioSRCChReserve);
+s32 vshAudioSRCChReserve(s32 samples, s32 freq, s32 channels) {
+    u32 oldK1;
+    s32 ret;
+
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    oldK1 = shiftK1();
+    ret = sceAudioSRCChReserve(samples, freq, channels);
+    setK1(oldK1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 152
@@ -1255,9 +1399,9 @@ INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_03FD7346);
 #endif
 
 #if FW_VERSION < 150
-s32 vshMeRpcLock(s32 a0, s32 a1, s32 a2, s32 a3) {
+s32 vshMeRpcLock(void) {
     u32 oldK1 = shiftK1Noreorder();
-    s32 ret = sceMeWrapper_driver_04AFF68E(a0, a1, a2, a3);
+    s32 ret = sceMeWrapper_driver_04AFF68E();
 
     setK1(oldK1);
     return ret;
@@ -1269,9 +1413,9 @@ INCLUDE_ASM("nonmatchings/vshbridge", vshMeRpcLock);
 #endif
 
 #if FW_VERSION < 150
-s32 vshMeRpcUnlock(s32 a0, s32 a1, s32 a2, s32 a3) {
+s32 vshMeRpcUnlock(void) {
     u32 oldK1 = shiftK1Noreorder();
-    s32 ret = sceMeWrapper_driver_B97B15D7(a0, a1, a2, a3);
+    s32 ret = sceMeWrapper_driver_B97B15D7();
 
     setK1(oldK1);
     return ret;
