@@ -1,0 +1,494 @@
+#!/usr/bin/env python3
+"""Rewrite raw calls of mangled names in C++ units into C++ (the demangled signature).
+
+    tools/cxx_calls.py MODULE [--apply] [--no-build] [-v]
+
+`_ZN3paf4View8GetSoundEPKc(v, s)` (an extern "C" prototype of the mangled name) becomes
+`((paf::View *) (v))->paf::View::GetSound((char const*) (s))`: a qualified call, so a virtual
+method still compiles to the direct `jal` of the asm. Forms:
+- member (call passes one argument more than the signature): `((Q *) (a0))->Q::f(args)`
+- static member / function in a namespace: `Q::f(args)`
+- D1 (complete-object destructor): `((Q *) (p))->Q::~X()`
+- C1 (complete-object constructor): `new ((void *) (p)) Q(args)` with a placement operator new
+  that has no throw() (gcc 3.3 adds a NULL check only for a nothrow operator new)
+- `_Znwj`/`_Znaj`/`_ZdlPv`/`_ZdaPv`: `operator new`/`new[]`/`delete`/`delete[]`
+Arguments get the parameter types (casts); references take `*(T *) (arg)`; bool/char/short by
+value only for literal arguments (a cast of a computed value adds a truncation the asm lacks).
+Results are cast back to the C prototype's return type. D0/D2/C2, other operators and templates
+stay raw. Members are declared in their class: include/paf.h / vsh.h (namespace paf/vsh classes,
+created there unless some module defines the class itself), else the module's class or a
+generated block. Prototypes of names no C calls or defines any more are removed.
+Every new form is compiled once in a test unit first (forms that don't compile stay raw); --apply
+then rebuilds every version, reverts the calls of the functions that mismatch first and retries.
+"""
+import argparse
+import importlib.util
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import auto_decomp as AD  # noqa: E402
+import fwmodel as FM  # noqa: E402
+import structify  # noqa: E402
+from srcdir import sharing_versions, src_dir  # noqa: E402
+
+
+def load(name):
+    spec = importlib.util.spec_from_file_location(name, ROOT / f"tools/{name}.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+CM = load("cxx_methods")
+CC = load("cxx_classes")
+SHARED = {"paf": ROOT / "include/paf.h", "vsh": ROOT / "include/vsh.h"}
+CALL = re.compile(r"(?<![\w.>])(_Z\w+)\s*\(")
+SMALL = re.compile(r"^(?:bool|char|signed char|unsigned char|short|unsigned short|short int|wchar_t)$")
+OPS = {"_Znwj": "operator new", "_Znaj": "operator new[]", "_ZdlPv": "operator delete", "_ZdaPv": "operator delete[]"}
+PLACEMENT = "inline void *operator new(unsigned int, void *p) { return p; }  /* no throw(): no NULL check */"
+
+
+def args_of(text, i):
+    """(args, end) of the call whose '(' is at text[i]."""
+    depth, j, cur, out = 0, i, "", []
+    while j < len(text):
+        ch = text[j]
+        if ch == "(":
+            depth += 1
+            if depth == 1:
+                j += 1
+                continue
+        elif ch == ")":
+            depth -= 1
+            if depth == 0:
+                if cur.strip() or out:
+                    out.append(cur.strip())
+                return out, j + 1
+        if ch == "," and depth == 1:
+            out.append(cur.strip())
+            cur = ""
+        else:
+            cur += ch
+        j += 1
+    return None, i
+
+
+def ctype_ret(proto):
+    m = re.match(r"^\s*(.*?)\s*\b_Z\w+\s*\(", proto or "")
+    return m[1].strip() if m else "M2C_UNK"
+
+
+def decl_ret(cret):
+    if cret == "void":
+        return "void"
+    if cret.endswith("*"):
+        return "void *"
+    if cret in ("f32", "float"):
+        return "float"
+    return "int"
+
+
+class Form:
+    """How one mangled name is called in C++ (None: stays raw)."""
+
+    def __init__(self, name, proto, namespaces, classes):
+        self.name, self.why = name, None
+        self.cret = ctype_ret(proto)
+        self.kind = None
+        if name in OPS:
+            self.kind, self.qual, self.params = "op", None, None
+            return
+        dm = structify._demangle(name)
+        m = re.match(r"^((?:\w+::)*\w+)::(~?\w+)\((.*)\)( const)?$", dm or "")
+        if not m or "<" in dm or "operator" in dm or "(" in m[3]:
+            self.why = "form"
+            return
+        self.qual, self.meth, self.const = m[1], m[2], bool(m[4])
+        self.params = [] if m[3] in ("", "void") else CM.split_top(m[3])
+        cls = self.qual.split("::")[-1]
+        tail = re.search(r"([CD][0-2])E", name)
+        if self.meth == cls or self.meth == "~" + cls:
+            k = tail[1] if tail else None
+            if k == "D1" and self.meth.startswith("~"):
+                self.kind = "dtor"
+            elif k == "C1" and not self.meth.startswith("~"):
+                self.kind = "ctor"
+            else:
+                self.why = f"clone {k}"
+            return
+        for t in self.params:
+            if CM.param_ok(t, namespaces) is None and not SMALL.match(t.replace(" const", "").strip()):
+                self.why = "parameter type"
+                return
+        self.kind = "ns" if self.qual in namespaces else "method"
+        if self.qual.split("::")[0] not in namespaces and "::" in self.qual and self.qual not in classes:
+            self.why = "nested"
+            self.kind = None
+
+    def fwd(self):
+        out = set()
+        for t in self.params or []:
+            out |= set(CM.param_ok(t, set(SHARED)) or [])
+        return out
+
+    def cast_args(self, args):
+        out = []
+        for a, t in zip(args, self.params):
+            tt = t.strip()
+            if tt.endswith("&"):
+                out.append(f"*({tt[:-1].strip()} *) ({a})")
+            elif SMALL.match(tt.replace(" const", "").strip()):
+                if not re.fullmatch(r"-?(?:0x[0-9A-Fa-f]+|\d+)", a):
+                    return None
+                out.append(f"({tt}) {a}")
+            elif re.fullmatch(r"-?(?:0x[0-9A-Fa-f]+|\d+)", a) and tt in ("int", "unsigned int", "long", "unsigned long"):
+                out.append(a)
+            else:
+                out.append(f"({tt}) ({a})")
+        return out
+
+    def rewrite(self, args, statement):
+        """C++ expression for the call (None: keep raw)."""
+        if self.kind == "op":
+            op = OPS[self.name]
+            if len(args) != 1:
+                return None
+            e = f"{op}(({'unsigned int' if 'new' in op else 'void *'}) ({args[0]}))"
+            return e if statement or "delete" in op else f"(({self.cret}) {e})"
+        if self.kind is None:
+            return None
+        n = len(self.params)
+        if self.kind == "dtor":
+            if len(args) != 1:
+                return None
+            return f"(({self.qual} *) ({args[0]}))->{self.qual}::{self.meth}()" if statement else None
+        if self.kind == "ctor":
+            if len(args) != n + 1 or not statement:
+                return None
+            ca = self.cast_args(args[1:])
+            return None if ca is None else f"new ((void *) ({args[0]})) {self.qual}({', '.join(ca)})"
+        if self.kind == "method" and len(args) == n + 1:
+            ca = self.cast_args(args[1:])
+            e = None if ca is None else f"(({self.qual} *) ({args[0]}))->{self.qual}::{self.meth}({', '.join(ca)})"
+            self.member = True
+        elif len(args) == n:
+            ca = self.cast_args(args)
+            e = None if ca is None else f"{self.qual}::{self.meth}({', '.join(ca)})"
+            self.member = False
+        else:
+            return None
+        if e is None:
+            return None
+        if statement or self.cret == "void" or self.dret == "void":
+            return e if statement else None
+        return f"(({self.cret}) {e})"
+
+    def member_decl(self):
+        cq = " const" if self.const else ""
+        if self.kind == "dtor":
+            return f"    {self.meth}();"
+        if self.kind == "ctor":
+            return f"    {self.meth}({', '.join(self.params)});"
+        st = "static " if self.kind == "method" and not self.member else ""
+        return f"    {st}{self.dret} {self.meth}({', '.join(self.params)}){cq};"
+
+
+def existing_ret(text, cls_block, meth, params):
+    """Return type of an existing declaration of meth(params) in a class block, or None."""
+    body = text[cls_block[0]:cls_block[1]]
+    norm = lambda s: re.sub(r"\s+", "", s).replace("constchar", "charconst")  # noqa: E731
+    for m in re.finditer(rf"^\s*(?:virtual\s+|static\s+)?(.*?)\b{re.escape(meth)}\s*\(([^)]*)\)", body, re.M):
+        ps = [re.sub(r"\s*\b\w+$", "", p.strip()) if re.search(r"[\w*&]\s+\w+$", p.strip()) else p.strip()
+              for p in m[2].split(",") if p.strip()]
+        if [norm(p) for p in ps] == [norm(p) for p in params]:
+            return m[1].strip() or "void"
+    return None
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("module")
+    ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--no-build", action="store_true")
+    ap.add_argument("-v", action="store_true")
+    a = ap.parse_args()
+    mod = a.module
+    have = sorted((p.parent.name for p in ROOT.glob(f"config/*/{mod}.yaml")), key=lambda v: (CC.fwnum(v), v))
+    ver = next(v for v in have if sharing_versions(v, mod))
+    vers = sharing_versions(ver, mod)
+    fv = sorted({CC.fwnum(v) for v in vers})
+    sd = src_dir(ver, mod)
+    files = sorted(sd.glob("*.c"))
+    ents = {f: FM.parse(f.read_text(), fv) for f in files}
+    sp = sd / f"{mod}_decls.json"
+    store = json.loads(sp.read_text())
+    types = store.setdefault("types", {})
+    shared = {k: p.read_text() for k, p in SHARED.items()}
+    namespaces = set(SHARED) | {m[1] for t in shared.values() for m in re.finditer(r"^namespace (\w+) \{", t, re.M)}
+    keep = {q: q.read_text() for q in [sp, *files, sd / f"{mod}_decls.h"]} | {p: shared[k] for k, p in SHARED.items()}
+
+    # call sites
+    sites, before = {}, 0
+    for f, es in ents.items():
+        for e in es:
+            if e.kind != "cfunc":
+                continue
+            body = e.text.split("{", 1)[1] if "{" in e.text else ""
+            for m in CALL.finditer(body):
+                before += 1
+                sites.setdefault(m[1], 0)
+                sites[m[1]] += 1
+    classes = set()
+    for t in list(shared.values()) + list(types.values()):
+        for m in re.finditer(r"^\s*class (\w+)\b[^;]*\{", t, re.M):
+            classes.add(m[1])
+    forms = {n: Form(n, store["funcs"].get(n), namespaces, classes) for n in sites}
+
+    # where each class's members go
+    def home(qual):
+        for k, t in types.items():
+            cb = CM.class_block(t, qual)
+            if cb:
+                return ("types", k)
+        ns = qual.split("::")[0]
+        if ns in SHARED and CM.class_block(shared[ns], qual):
+            return ("shared", ns)
+        if ns in SHARED and "::" in qual:
+            local = any(CM.class_block(json.loads(p.read_text()).get("types", {}).get(k, ""), qual)
+                        for p in ROOT.glob("src/*/*_decls.json") if p != sp
+                        for k in json.loads(p.read_text()).get("types", {}))
+            return ("types", None) if local else ("shared-new", ns)
+        return ("types", None)
+    for fm in forms.values():
+        if fm.kind in ("method", "ns", "dtor", "ctor"):
+            fm.dret = decl_ret(fm.cret)
+            if fm.kind in ("method", "dtor", "ctor"):
+                where = home(fm.qual)
+                fm.home = where
+                text = shared[where[1]] if where[0] == "shared" else (types[where[1]] if where[0] == "types" and where[1] else "")
+                cb = CM.class_block(text, fm.qual) if text else None
+                if cb and fm.kind == "method":
+                    r = existing_ret(text, cb, fm.meth, fm.params)
+                    if r:
+                        fm.dret = r.replace("virtual ", "").strip()
+
+    # rewrite (per entry, all call sites; nested calls inside arguments first)
+    def rewrite_text(text, skip=frozenset()):
+        changed, raw = 0, 0
+        out, i = "", 0
+        while True:
+            m = CALL.search(text, i)
+            if not m:
+                out += text[i:]
+                break
+            args, end = args_of(text, m.end() - 1)
+            if args is None:
+                out += text[i:m.end()]
+                i = m.end()
+                continue
+            fm = forms.get(m[1])
+            sub = []
+            for x in args:
+                s, c, r = rewrite_text(x, skip)
+                sub.append(s)
+                changed += c
+                raw += r
+            line_start = text.rfind("\n", 0, m.start()) + 1
+            statement = not text[line_start:m.start()].strip() and text[end:end + 1] == ";"
+            new = fm.rewrite(sub, statement) if fm and m[1] not in skip else None
+            if new is None:
+                raw += 1
+                out += text[i:m.start()] + f"{m[1]}({', '.join(sub)})"
+            else:
+                changed += 1
+                fm.used = True
+                out += text[i:m.start()] + new
+            i = end
+        return out, changed, raw
+
+    def apply_all(skip_funcs, skip_names):
+        tot_c = tot_r = 0
+        for f, es in ents.items():
+            for e in es:
+                if e.kind != "cfunc" or "{" not in e.text:
+                    continue
+                head, body = e.text.split("{", 1)
+                if e.name in skip_funcs:
+                    tot_r += len(CALL.findall(body))
+                    continue
+                nb, c, r = rewrite_text(body, skip_names)
+                tot_c += c
+                tot_r += r
+                e.new = head + "{" + nb
+        return tot_c, tot_r
+
+    # declarations of what is used
+    def declare():
+        tshared = dict(shared)
+        gen, fwds, need_place = [], set(), False
+        members = {}
+        for fm in forms.values():
+            if not getattr(fm, "used", False) or fm.kind == "op":
+                continue
+            fwds |= fm.fwd()
+            if fm.kind == "ctor":
+                need_place = True
+            if fm.kind == "ns":
+                members.setdefault(("ns", fm.qual), []).append(fm.member_decl())
+            else:
+                members.setdefault(fm.home + (fm.qual,), []).append(fm.member_decl())
+        for key, ms in members.items():
+            ms = sorted(set(ms))
+            if key[0] == "ns":
+                gen.append(f'extern "C++" {{\nnamespace {key[1]} {{\n' + "".join(m + "\n" for m in ms) + "}\n}\n")
+                continue
+            where, k, qual = key
+            if where == "shared":
+                t = tshared[k]
+                cb = CM.class_block(t, qual)
+                have = {l.strip() for l in t[cb[0]:cb[1]].split("\n")}
+                add = [m for m in ms if m.strip() not in have]
+                tshared[k] = t[:cb[1]] + "".join(m + "\n" for m in add) + t[cb[1]:]
+            elif where == "shared-new":
+                ns, cn = qual.rsplit("::", 1)
+                t = tshared[k]
+                blk = f"class {cn} {{\npublic:\n" + "".join(m + "\n" for m in ms) + "};\n\n"
+                pos = t.rindex(f"}} // namespace {ns}")
+                tshared[k] = t[:pos] + blk + t[pos:]
+            elif k is not None:
+                cb = CM.class_block(types[k], qual)
+                have = {l.strip() for l in types[k][cb[0]:cb[1]].split("\n")}
+                types[k] = types[k][:cb[1]] + "".join(m + "\n" for m in ms if m.strip() not in have) + types[k][cb[1]:]
+            else:
+                ns, _, cn = qual.rpartition("::")
+                cls = f"class {cn} {{\npublic:\n" + "".join(m + "\n" for m in ms) + "};\n"
+                gen.append(f"namespace {ns} {{\n{cls}}}\n" if ns else cls)
+        for c in sorted(fwds):
+            ns, _, cn = c.rpartition("::")
+            if ns in SHARED:
+                t = tshared[ns]
+                if not CM.class_block(t, c) and not re.search(rf"\bclass {cn};", t):
+                    tshared[ns] = t.replace("#ifdef __cplusplus\n", f"#ifdef __cplusplus\nnamespace {ns} {{ class {cn}; }}\n", 1)
+            elif not ns:
+                gen.insert(0, f"class {cn};\n")
+        if need_place and "operator new(unsigned int, void *p)" not in tshared["paf"]:
+            tshared["paf"] = tshared["paf"].replace("#ifdef __cplusplus\n", "#ifdef __cplusplus\n" + PLACEMENT + "\n", 1)
+        if gen:
+            types["0_cxx_calls"] = "#ifdef __cplusplus\n" + "".join(gen) + "#endif"
+        for k, p in SHARED.items():
+            p.write_text(tshared[k])
+        # prototypes nobody calls or defines any more
+        alltext = "".join(getattr(e, "new", e.text) for es in ents.values() for e in es if e.kind == "cfunc")
+        defined = {e.name for es in ents.values() for e in es if e.kind == "cfunc"}
+        for n in list(store["funcs"]):
+            if n.startswith("_Z") and n in forms and n not in defined and not re.search(rf"\b{n}\b", alltext):
+                del store["funcs"][n]
+
+    # 1) compile every form once (test unit)
+    hdr = '/* lang: c++ */\n#include "common.h"\n#include "k1.h"\n#include "m2c_macros.h"\n'
+    bad_names = set()
+    for _ in range(3):
+        for fm in forms.values():
+            fm.used = False
+        c, r = apply_all(set(), bad_names)
+        declare()
+        structify.SRC[mod] = sd
+        body = "\n".join(structify.decls_body(mod, store, True))
+        tests = []
+        for n, fm in forms.items():
+            if not getattr(fm, "used", False) or n in bad_names:
+                continue
+            n0 = len(fm.params) if fm.params is not None else 0
+            e = None
+            for kk in ((1,) if fm.kind == "op" else (n0 + 1, n0)):
+                e = fm.rewrite([f"x{i}" for i in range(kk)], True)
+                if e:
+                    break
+            if e:
+                tests.append((n, f"void __t_{len(tests)}(" + ", ".join(f"s32 x{i}" for i in range(kk)) + f") {{ {e}; }}\n"))
+        failed = set()
+        for n, t in tests:
+            w, err = AD.compile_words(hdr + body + "\n" + t)
+            if w is None:
+                failed.add(n)
+                if a.v:
+                    print(f"  {n}: {err.strip().splitlines()[-1][:120] if err.strip() else '?'}")
+        # restore declarations for the next round
+        for q, txt in keep.items():
+            if q in SHARED.values():
+                q.write_text(txt)
+        store = json.loads(keep[sp])
+        types = store.setdefault("types", {})
+        shared = {k: p.read_text() for k, p in SHARED.items()}
+        for fm in forms.values():
+            if hasattr(fm, "home") and fm.home[0] == "types" and fm.home[1] and fm.home[1] not in types:
+                fm.home = ("types", None)
+        if not failed:
+            break
+        bad_names |= failed
+    for fm in forms.values():
+        fm.used = False
+    c, r = apply_all(set(), bad_names)
+    print(f"{mod}: {before} raw calls of mangled names, {c} rewritable, {r} stay raw "
+          f"({len(bad_names)} names don't compile)")
+    if not a.apply:
+        return
+
+    def write():
+        declare()
+        for f in files:
+            for e in ents[f]:
+                if hasattr(e, "new"):
+                    e.text = e.new
+            f.write_text(FM.emit(FM.dedupe(ents[f]), fv))
+        structify.SRC[mod] = sd
+        structify.write_decls(mod, store)
+
+    def restore():
+        for q, txt in keep.items():
+            q.write_text(txt)
+    orig_text = {id(e): e.text for es in ents.values() for e in es}
+    skip_funcs = set()
+    for rnd in range(6):
+        write()
+        if a.no_build:
+            return
+        env = dict(os.environ, REGRESS_JOBS=os.environ.get("REGRESS_JOBS", "4"), MAKE_JOBS="2")
+        rr = subprocess.run(["tools/regress.sh", "--shared", f"{ver}:{mod}"], cwd=ROOT, capture_output=True, text=True, env=env)
+        bad = [l for l in rr.stdout.splitlines() if l.strip() and not l.endswith(": OK")]
+        if not bad:
+            n_raw = before - c
+            print(f"{mod}: every version byte-matching; raw calls {before} -> {n_raw}")
+            return
+        culprits = set()
+        for l in bad:
+            m = re.match(r"^(\w+):\S+: FAIL (.*)", l)
+            if m and "MISMATCH" in m[2]:
+                n = CC.first_mismatch(m[1], mod) or ""
+                culprits.add(re.sub(r"\(.*", "", n))
+        print(f"round {rnd}: {len(bad)} versions fail; first mismatches in {sorted(culprits)[:6]}")
+        restore()
+        store = json.loads(keep[sp])
+        types = store.setdefault("types", {})
+        shared = {k: p.read_text() for k, p in SHARED.items()}
+        ents = {f: FM.parse(keep[f], fv) for f in files}
+        if not culprits:
+            print("\n".join(bad[:4]))
+            break
+        skip_funcs |= culprits
+        for fm in forms.values():
+            fm.used = False
+        c, r = apply_all(skip_funcs, bad_names)
+    restore()
+    print(f"{mod}: restored")
+    sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
