@@ -18,8 +18,12 @@ typedef struct {
 } SceSysmemPartitionInfo;
 
 extern char D_00001DC8[];
+extern char D_00001EB8[];
 extern s32 D_00002248[];
+extern s32 D_000023B0;
+extern s32 D_000023D4;
 extern s32 D_00002450;
+extern s32 D_00002520;
 extern s32 D_00002620;
 extern s32 D_00002644;
 

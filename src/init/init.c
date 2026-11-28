@@ -1,3 +1,4 @@
+/* cflags[201,250,260]: -O2 -frename-registers -mno-split-addresses */
 /* compiler[280,281]: 1.9.2 */
 /* cflags[280,281]: -O2 -mext */
 /* compiler[270,271]: 1.9.2 */
@@ -11,7 +12,7 @@
 #include "common.h"
 #include "init_decls.h"
 
-#if FW_VERSION < 201
+#if FW_VERSION < 270
 void func_00000000(void) {
     s32 i;
 
@@ -28,9 +29,7 @@ INCLUDE_RODATA("nonmatchings/init", D_00001EB8);
 
 #if FW_VERSION < 250
 INCLUDE_RODATA("nonmatchings/init", D_00001DC8);
-#endif
 
-#if FW_VERSION < 201
 s32 sceKernelGetChunk(s32 arg0) {
     s32 var_v0;
 
@@ -42,11 +41,27 @@ s32 sceKernelGetChunk(s32 arg0) {
     }
     return var_v0;
 }
-#else
+#endif
+
+#if FW_VERSION == 260
+s32 sceKernelGetChunk(s32 arg0) {
+    s32 var_v0;
+
+    if ((u32) arg0 < 0x10U) {
+        var_v0 = D_00002248[arg0];
+    } else {
+        Kprintf(D_00001EB8, "sceKernelGetChunk");
+        var_v0 = 0x800200DE;
+    }
+    return var_v0;
+}
+#endif
+
+#if FW_VERSION == 250 || FW_VERSION >= 270
 INCLUDE_ASM("nonmatchings/init", sceKernelGetChunk);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 s32 sceKernelRegisterChunk(u32 chunkId, s32 blockId) {
     if (chunkId < 16) {
         D_00002248[chunkId] = blockId;
@@ -55,7 +70,20 @@ s32 sceKernelRegisterChunk(u32 chunkId, s32 blockId) {
     Kprintf(D_00001DC8, "sceKernelRegisterChunk");
     return 0x800200DE;
 }
-#else
+#endif
+
+#if FW_VERSION == 260
+s32 sceKernelRegisterChunk(u32 chunkId, s32 blockId) {
+    if (chunkId < 16) {
+        D_00002248[chunkId] = blockId;
+        return blockId;
+    }
+    Kprintf(D_00001EB8, "sceKernelRegisterChunk");
+    return 0x800200DE;
+}
+#endif
+
+#if FW_VERSION == 250 || FW_VERSION >= 270
 INCLUDE_ASM("nonmatchings/init", sceKernelRegisterChunk);
 #endif
 
@@ -240,7 +268,7 @@ INCLUDE_ASM("nonmatchings/init", func_00001968);
 INCLUDE_ASM("nonmatchings/init", module_bootstart);
 #endif
 
-#if FW_VERSION >= 350
+#if FW_VERSION >= 270
 INCLUDE_ASM("nonmatchings/init", sceKernelApplicationType);
 #endif
 
@@ -334,10 +362,10 @@ INCLUDE_ASM("nonmatchings/init", func_00001E80);
 
 #if FW_VERSION >= 201 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/init", func_00000584);
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 350
-INCLUDE_ASM("nonmatchings/init", sceKernelApplicationType);
+s32 sceKernelApplicationType(void) {
+    return D_00002520;
+}
 #endif
 
 #if FW_VERSION >= 250
@@ -372,7 +400,13 @@ s32 module_reboot_before(void) {
 }
 #endif
 
-#if FW_VERSION >= 201
+#if FW_VERSION >= 201 && FW_VERSION < 270
+s32 sceKernelInitApitype(void) {
+    return D_000023B0;
+}
+#endif
+
+#if FW_VERSION >= 270
 INCLUDE_ASM("nonmatchings/init", sceKernelInitApitype);
 #endif
 
@@ -388,7 +422,13 @@ INCLUDE_ASM("nonmatchings/init", sceKernelBootFrom);
 INCLUDE_ASM("nonmatchings/init", func_00000FCC);
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 350
+#if FW_VERSION >= 201 && FW_VERSION < 270
+s32 sceKernelInitFileName(void) {
+    return D_000023D4;
+}
+#endif
+
+#if FW_VERSION >= 270 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/init", sceKernelInitFileName);
 #endif
 
