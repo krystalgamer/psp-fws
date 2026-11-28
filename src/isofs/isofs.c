@@ -2597,8 +2597,40 @@ s32 isofs_get_umdpfi(void *arg0, const char *dev, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/isofs", isofs_get_umdpfi);
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 isofs_get_umdpfi(void *arg0, const char *dev, s32 arg2) {
+    isofsAssert(arg2 >= 0, D_00006200, "isofs_get_umdpfi", 0x84F);
+    isofsAssert(arg0 != NULL, D_00006200, "isofs_get_umdpfi", 0x850);
+    isofsAssert(dev != NULL, D_00006200, "isofs_get_umdpfi", 0x851);
+    if (arg0 == NULL || dev == NULL || arg2 < 0) {
+        return 0x80010016;
+    }
+    return sceIoDevctl(dev, 0x1E38012, NULL, 0, (u8 *)arg0 + 0x83C, 0x28);
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 152
+s32 isofs_get_umdpfi(void *arg0, const char *dev, s32 arg2) {
+    isofsAssert(arg2 >= 0, D_00006200, "isofs_get_umdpfi", 0x8A5);
+    isofsAssert(arg0 != NULL, D_00006200, "isofs_get_umdpfi", 0x8A6);
+    isofsAssert(dev != NULL, D_00006200, "isofs_get_umdpfi", 0x8A7);
+    if (arg0 == NULL || dev == NULL || arg2 < 0) {
+        return 0x80010016;
+    }
+    return sceIoDevctl(dev, 0x1E38012, NULL, 0, (u8 *)arg0 + 0x83C, 0x28);
+}
+#endif
+
+#if FW_VERSION == 152
+s32 isofs_get_umdpfi(void *arg0, const char *dev, s32 arg2) {
+    isofsAssert(arg2 >= 0, D_00006200, "isofs_get_umdpfi", 0x8D6);
+    isofsAssert(arg0 != NULL, D_00006200, "isofs_get_umdpfi", 0x8D7);
+    isofsAssert(dev != NULL, D_00006200, "isofs_get_umdpfi", 0x8D8);
+    if (arg0 == NULL || dev == NULL || arg2 < 0) {
+        return 0x80010016;
+    }
+    return sceIoDevctl(dev, 0x1E38012, NULL, 0, (u8 *)arg0 + 0x83C, 0x28);
+}
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
@@ -2685,9 +2717,159 @@ s32 func_00007748(void) {
 }
 #endif
 
-#if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/isofs", isofs_parse_argument);
+#if FW_VERSION == 100
+s32 isofs_parse_argument(s32 argc, char **argv, s32 *t, s32 *m, s32 *o, s32 *l) {
+    isofsAssert(o != NULL, D_00006200, "isofs_parse_argument", 0x8CF);
+    isofsAssert(m != NULL, D_00006200, "isofs_parse_argument", 0x8D0);
+    isofsAssert(l != NULL, D_00006200, "isofs_parse_argument", 0x8D1);
+    *m = 2;
+    *l = 2;
+    *o = 0x20;
+    *t = 1;
+    argc--;
+    argv++;
+    while (argc > 0 && (*argv)[0] == '-') {
+        if (strcmp("-m", *argv) == 0) {
+            argc--;
+            if (argc <= 0) {
+                return 0x80010016;
+            }
+            argv++;
+            *m = strtol(*argv, NULL, 10);
+        } else if (strcmp("-o", *argv) == 0) {
+            argv++;
+            *o = strtol(*argv, NULL, 10);
+        } else if (strcmp("-t", *argv) == 0) {
+            argv++;
+            *t = strtol(*argv, NULL, 10);
+        } else if (strcmp("-l", *argv) == 0) {
+            argv++;
+            *l = strtol(*argv, NULL, 10);
+        } else {
+            return 0x80010016;
+        }
+        argc--;
+        argv++;
+    }
+    return 0;
+}
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 isofs_parse_argument(s32 argc, char **argv, s32 *t, s32 *m, s32 *o, s32 *l) {
+    isofsAssert(o != NULL, D_00006200, "isofs_parse_argument", 0x8D6);
+    isofsAssert(m != NULL, D_00006200, "isofs_parse_argument", 0x8D7);
+    isofsAssert(l != NULL, D_00006200, "isofs_parse_argument", 0x8D8);
+    *l = 2;
+    *m = 2;
+    *o = 0x20;
+    *t = 1;
+    argc--;
+    argv++;
+    while (argc > 0 && (*argv)[0] == '-') {
+        if (strcmp("-m", *argv) == 0) {
+            argc--;
+            if (argc <= 0) {
+                return 0x80010016;
+            }
+            argv++;
+            *m = strtol(*argv, NULL, 10);
+        } else if (strcmp("-o", *argv) == 0) {
+            argv++;
+            *o = strtol(*argv, NULL, 10);
+        } else if (strcmp("-t", *argv) == 0) {
+            argv++;
+            *t = strtol(*argv, NULL, 10);
+        } else if (strcmp("-l", *argv) == 0) {
+            argv++;
+            *l = strtol(*argv, NULL, 10);
+        } else {
+            return 0x80010016;
+        }
+        argc--;
+        argv++;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 152
+s32 isofs_parse_argument(s32 argc, char **argv, s32 *t, s32 *m, s32 *o, s32 *l) {
+    isofsAssert(o != NULL, D_00006200, "isofs_parse_argument", 0x92C);
+    isofsAssert(m != NULL, D_00006200, "isofs_parse_argument", 0x92D);
+    isofsAssert(l != NULL, D_00006200, "isofs_parse_argument", 0x92E);
+    *l = 2;
+    *m = 2;
+    *o = 0x20;
+    *t = 1;
+    argc--;
+    argv++;
+    while (argc > 0 && (*argv)[0] == '-') {
+        if (strcmp("-m", *argv) == 0) {
+            argc--;
+            if (argc <= 0) {
+                return 0x80010016;
+            }
+            argv++;
+            *m = strtol(*argv, NULL, 10);
+        } else if (strcmp("-o", *argv) == 0) {
+            argv++;
+            *o = strtol(*argv, NULL, 10);
+        } else if (strcmp("-t", *argv) == 0) {
+            argv++;
+            *t = strtol(*argv, NULL, 10);
+        } else if (strcmp("-l", *argv) == 0) {
+            argv++;
+            *l = strtol(*argv, NULL, 10);
+        } else {
+            return 0x80010016;
+        }
+        argc--;
+        argv++;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 152
+s32 isofs_parse_argument(s32 argc, char **argv, s32 *t, s32 *m, s32 *o, s32 *l) {
+    isofsAssert(o != NULL, D_00006200, "isofs_parse_argument", 0x95D);
+    isofsAssert(m != NULL, D_00006200, "isofs_parse_argument", 0x95E);
+    isofsAssert(l != NULL, D_00006200, "isofs_parse_argument", 0x95F);
+    *l = 2;
+    *m = 1;
+    *o = 0x20;
+    *t = 1;
+    argc--;
+    argv++;
+    while (argc > 0 && (*argv)[0] == '-') {
+        if (strcmp("-m", *argv) == 0) {
+            argc--;
+            if (argc <= 0) {
+                return 0x80010016;
+            }
+            argv++;
+            *m = strtol(*argv, NULL, 10);
+        } else if (strcmp("-o", *argv) == 0) {
+            argv++;
+            *o = strtol(*argv, NULL, 10);
+        } else if (strcmp("-t", *argv) == 0) {
+            argv++;
+            *t = strtol(*argv, NULL, 10);
+        } else if (strcmp("-l", *argv) == 0) {
+            argv++;
+            *l = strtol(*argv, NULL, 10);
+        } else {
+            return 0x80010016;
+        }
+        argc--;
+        argv++;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION < 201
 s32 isofs_setup_manager(s32 arg0, s32 maxUnits, s32 maxFiles, s32 fdwCount) {
     SceUID heapId;
 
