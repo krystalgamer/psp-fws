@@ -699,7 +699,39 @@ INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_000041D8);
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_0000643C);
 #endif
 
+#if FW_VERSION == 100
+static inline s32 ms_is_inserted(void) {
+    s32 val;
+    s32 ret;
+
+    ret = sceIoDevctl("mscmhc0:", 0x2025801, NULL, 0, &val, 4);
+    if (ret < 0) {
+        return ret;
+    }
+    return val == 4;
+}
+
+static inline SceUID ms_open(void) {
+    if (ms_is_inserted()) {
+        return sceIoOpen(D_000241C8, 1, 0);
+    }
+    return -1;
+}
+
+void func_000065E4(void) {
+    SceUID fd;
+
+    fd = ms_open();
+    if (fd < 0) {
+        *D_0001A07C = 0x4000;
+    } else {
+        *D_0001A07C |= 0x2000;
+        sceIoClose(fd);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_000065E4);
+#endif
 
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00006694);
 
