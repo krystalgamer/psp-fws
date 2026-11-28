@@ -34,11 +34,28 @@ void func_00005EA4(void *arg0) {
 
 INCLUDE_ASM("nonmatchings/music_common_005E68", func_00005EE4);
 
+#if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/music_common_005E68", func_00005F24);
+#else
+void func_00005F24(M2C_UNK **arg0) {
+    *arg0 = &D_0001F2A8;
+    _ZN14Class_0001F2C8D1Ev((s32) ((u8 *) arg0 + 0x18));
+    _ZN14Class_0001F2C8D1Ev((s32) ((u8 *) arg0 + 4));
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/music_common_005E68", func_00005F64);
 
+#if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/music_common_005E68", func_00005FA4);
+#else
+void func_00005FA4(M2C_UNK **arg0) {
+    *arg0 = &D_0001F2A8;
+    _ZN14Class_0001F2C8D1Ev((s32) ((u8 *) arg0 + 0x18));
+    _ZN14Class_0001F2C8D1Ev((s32) ((u8 *) arg0 + 4));
+    _ZdlPv(arg0);
+}
+#endif
 
 #if FW_VERSION >= 350
 s32 music_common_C3E80AAC(s32 arg0) {
@@ -461,20 +478,56 @@ void music_common_DD1980DD(struct Unk_music_common_DD1980DD_0 *arg0) {
 }
 #endif
 
+#if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/music_common_005E68", func_00006210);
+#else
+void func_00006210(M2C_UNK **arg0) {
+    *arg0 = &D_0001F298;
+    music_common_74CC985E((s32) ((u8 *) arg0 + 4));
+    music_common_74CC985E((s32) ((u8 *) arg0 + 0x14));
+}
+#endif
 
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/music_common_005E68", music_common_894E982E);
-#else
+#endif
+
+#if FW_VERSION >= 271 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/music_common_005E68", music_common_F1FD2E7C);
 #endif
 
+#if FW_VERSION == 260
+void music_common_F1FD2E7C(M2C_UNK **arg0) {
+    *arg0 = &D_0001F298;
+    music_common_74CC985E((s32) ((u8 *) arg0 + 4));
+    music_common_74CC985E((s32) ((u8 *) arg0 + 0x14));
+}
+#else
 INCLUDE_ASM("nonmatchings/music_common_005E68", func_00006290);
+#endif
+
+#if FW_VERSION == 260
+void func_00006290(M2C_UNK **arg0) {
+    *arg0 = &D_0001F298;
+    _ZN14Class_0001F2C8D1Ev((s32) ((u8 *) arg0 + 0x14));
+    _ZN14Class_0001F2C8D1Ev((s32) ((u8 *) arg0 + 4));
+}
+#endif
 
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/music_common_005E68", music_common_B3A3E115);
-#else
+#endif
+
+#if FW_VERSION >= 271 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/music_common_005E68", music_common_682D82BC);
+#endif
+
+#if FW_VERSION == 260
+void music_common_682D82BC(M2C_UNK **arg0) {
+    *arg0 = &D_0001F298;
+    _ZN14Class_0001F2C8D1Ev((s32) ((u8 *) arg0 + 0x14));
+    _ZN14Class_0001F2C8D1Ev((s32) ((u8 *) arg0 + 4));
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/music_common_005E68", func_00006310);
