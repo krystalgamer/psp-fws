@@ -1097,7 +1097,9 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_0000C26C);
 #endif
 
 #if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_0000BF6C);
+void func_0000BF6C(void) {
+
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282

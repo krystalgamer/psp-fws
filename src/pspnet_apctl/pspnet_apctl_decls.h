@@ -881,6 +881,7 @@ s32 func_0000BD34(void);
 s32 func_0000BD70(s32, s32);
 void func_0000BE2C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 s32 func_0000BE5C(s32);
+void func_0000BF6C(void);
 s32 func_0000BF90(s32, s32, s32, s32);
 s32 func_0000C174(void);
 void func_0000C20C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
