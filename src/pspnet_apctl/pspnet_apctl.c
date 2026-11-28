@@ -2,7 +2,7 @@
 /* cflags[271]: -O2 -frename-registers -mext */
 /* cflags[250,260,201]: -O2 -frename-registers */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
-/* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -Os -frename-registers -mext */
+/* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
 /* cflags[152]: -O2 -frename-registers */
 /* cflags[151]: -O2 -frename-registers */
 /* cflags[150]: -O2 -frename-registers */
@@ -507,13 +507,10 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl", func_00000A68);
 
 #if FW_VERSION == 282
 s32 sceNetApctl_lib_C519EDCD(s32 arg0) {
-    s32 var_v1;
-
-    var_v1 = 0x80410005;
-    if (sceKernelCheckThreadStack() >= 0x13F0) {
-        var_v1 = func_00002514(arg0);
+    if (sceKernelCheckThreadStack() < 0x13F0) {
+        return 0x80410005;
     }
-    return var_v1;
+    return func_00002514(arg0);
 }
 #endif
 
