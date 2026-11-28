@@ -206,7 +206,21 @@ u8 *strcpy(u8 *arg0, u8 *arg1) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/sysclib", strncpy);
+char *strncpy(char *dst, const char *src, s32 n) {
+    char *d = dst;
+    s32 i;
+
+    if (dst == NULL || src == NULL)
+        return NULL;
+    for (i = 0; i < n; i++) {
+        if ((*d++ = *src++) == '\0') {
+            for (i++; i < n; i++)
+                *d++ = '\0';
+            return dst;
+        }
+    }
+    return dst;
+}
 
 s32 strlen(const char *s) {
     s32 n = 0;
