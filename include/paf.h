@@ -26,6 +26,8 @@ public:
     virtual ~Surface();
 
     s32 refCount;
+    int Lock(int);
+    int Unlock();
 };
 
 /* intrusive smart pointer; the destructor releases inline, the constructor,
