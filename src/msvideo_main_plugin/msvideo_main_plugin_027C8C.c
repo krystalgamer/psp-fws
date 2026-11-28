@@ -1321,7 +1321,18 @@ void func_0002CC5C(void *arg0) {
     M2C_FIELD(arg0, u8 *, 5) = (u8) M2C_FIELD(arg0, u8 *, 4);
 }
 #else
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_0002CC5C);
+void func_0002CC5C(void *arg0) {
+    u8 temp_a0;
+    void *temp_v0;
+
+    func_0002B460();
+    temp_v0 = _ZN3paf9Framework8InstanceEv();
+    temp_a0 = M2C_FIELD(temp_v0, u8 *, 0x94);
+    M2C_FIELD(temp_v0, u8 *, 0x94) = 1U;
+    M2C_FIELD(arg0, u8 *, 4) = temp_a0;
+    M2C_FIELD(_ZN3paf9Framework8InstanceEv(), u8 *, 0x94) = (u8) M2C_FIELD(arg0, u8 *, 4);
+    M2C_FIELD(arg0, u8 *, 5) = (u8) M2C_FIELD(arg0, u8 *, 4);
+}
 #endif
 
 void func_0002CCAC(struct Unk_func_0002CCAC_0 *arg0) {
