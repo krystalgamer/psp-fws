@@ -1042,12 +1042,7 @@ INCLUDE_ASM("nonmatchings/fatmsmod", func_0000203C);
 #endif
 
 #if FW_VERSION < 151
-#if FW_VERSION >= 150
-
 s32 df_getstat(SceIoIob *iob, char *name, SceIoStat *stat, s32 arg) {
-#else
-s32 df_getstat(SceIoIob *iob, char *name, SceIoStat *stat) {
-#endif
     PfStat st;
     SceUID heap;
     char *path;
