@@ -4,6 +4,7 @@
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
+#include "k1.h"
 #include "vshbridge_decls.h"
 
 #if FW_VERSION >= 350
@@ -360,16 +361,16 @@ INCLUDE_ASM("nonmatchings/vshbridge", vshKernelLoadModuleVSH);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-void vshKernelLoadModuleVSH(void) {
-    sceKernelLoadModuleVSH();
+s32 vshKernelLoadModuleVSH(const char *path, s32 flags, void *opt) {
+    return sceKernelLoadModuleVSH(path, flags, opt);
 }
 #else
 INCLUDE_ASM("nonmatchings/vshbridge", vshKernelLoadModuleVSHByID);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-void vshKernelLoadModuleVSHByID(void) {
-    sceKernelLoadModuleVSHByID();
+s32 vshKernelLoadModuleVSHByID(SceUID fid, s32 flags, void *opt) {
+    return sceKernelLoadModuleVSHByID(fid, flags, opt);
 }
 #else
 INCLUDE_ASM("nonmatchings/vshbridge", vshKernelLoadModuleBufferVSH);
@@ -380,8 +381,8 @@ INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_A77FD0D9);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-void vshKernelLoadModuleBufferVSH(void) {
-    sceKernelLoadModuleBufferVSH();
+s32 vshKernelLoadModuleBufferVSH(s32 size, void *buf, s32 flags, void *opt) {
+    return sceKernelLoadModuleBufferVSH(size, buf, flags, opt);
 }
 #endif
 
@@ -765,11 +766,21 @@ INCLUDE_ASM("nonmatchings/vshbridge", vshVaudioChRelease);
 
 #if FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/vshbridge", vshAudioSRCOutputBlocking);
+
+s32 vshAudioSRCChReserve(s32 samples, s32 freq, s32 channels) {
+    u32 oldK1 = shiftK1Noreorder();
+    s32 ret = sceAudioSRCChReserve(samples, freq, channels);
+
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 330
+INCLUDE_ASM("nonmatchings/vshbridge", vshAudioSRCChReserve);
 #endif
 
 #if FW_VERSION < 330
-INCLUDE_ASM("nonmatchings/vshbridge", vshAudioSRCChReserve);
-
 INCLUDE_ASM("nonmatchings/vshbridge", vshAudioSRCChRelease);
 #endif
 
@@ -834,8 +845,8 @@ INCLUDE_ASM("nonmatchings/vshbridge", vshKernelLoadExecBufferPlain0);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-void vshKernelLoadExecBufferPlain0(void) {
-    sceKernelLoadExecBufferPlain0();
+s32 vshKernelLoadExecBufferPlain0(s32 size, void *buf, void *param) {
+    return sceKernelLoadExecBufferPlain0(size, buf, param);
 }
 #endif
 
@@ -844,8 +855,8 @@ INCLUDE_ASM("nonmatchings/vshbridge", vshKernelLoadExecBufferPlain);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-void vshKernelLoadExecBufferPlain(void) {
-    sceKernelLoadExecBufferPlain();
+s32 vshKernelLoadExecBufferPlain(s32 size, void *buf, void *param) {
+    return sceKernelLoadExecBufferPlain(size, buf, param);
 }
 #endif
 
@@ -854,8 +865,8 @@ INCLUDE_ASM("nonmatchings/vshbridge", vshKernelLoadExec);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-void vshKernelLoadExec(void *arg0, void *arg1) {
-    sceKernelLoadExec(arg0, arg1);
+s32 vshKernelLoadExec(const char *file, void *param) {
+    return sceKernelLoadExec(file, param);
 }
 #endif
 
@@ -864,8 +875,8 @@ INCLUDE_ASM("nonmatchings/vshbridge", vshKernelLoadExecFromHost);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-void vshKernelLoadExecFromHost(void) {
-    sceKernelLoadExecFromHost();
+s32 vshKernelLoadExecFromHost(const char *file, void *param) {
+    return sceKernelLoadExecFromHost(file, param);
 }
 #endif
 
@@ -902,32 +913,32 @@ INCLUDE_ASM("nonmatchings/vshbridge", vshKernelLoadExecVSHMs3);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-void func_0000095C(void) {
-    sceKernelExitGame();
+s32 func_0000095C(void) {
+    return sceKernelExitGame();
 }
 
-void vshKernelExitVSH(void) {
-    sceKernelExitGame();
+s32 vshKernelExitVSH(void) {
+    return sceKernelExitGame();
 }
 
-void vshKernelLoadExecVSHDiscUpdater(void) {
-    sceKernelLoadExecVSHDiscUpdater();
+s32 vshKernelLoadExecVSHDiscUpdater(const char *file, void *param) {
+    return sceKernelLoadExecVSHDiscUpdater(file, param);
 }
 
-void vshKernelLoadExecVSHDisk(void) {
-    sceKernelLoadExecVSHDisc();
+s32 vshKernelLoadExecVSHDisk(const char *file, void *param) {
+    return sceKernelLoadExecVSHDisc(file, param);
 }
 
-void vshKernelLoadExecBufferVSHUsbWlan(void) {
-    sceKernelLoadExecBufferVSHUsbWlan();
+s32 vshKernelLoadExecBufferVSHUsbWlan(s32 size, void *buf, void *param) {
+    return sceKernelLoadExecBufferVSHUsbWlan(size, buf, param);
 }
 
-void vshKernelLoadExecVSHMs1(void) {
-    sceKernelLoadExecVSHMs1();
+s32 vshKernelLoadExecVSHMs1(const char *file, void *param) {
+    return sceKernelLoadExecVSHMs1(file, param);
 }
 
-void vshKernelLoadExecVSHMs2(void) {
-    sceKernelLoadExecVSHMs2();
+s32 vshKernelLoadExecVSHMs2(const char *file, void *param) {
+    return sceKernelLoadExecVSHMs2(file, param);
 }
 #endif
 
@@ -938,8 +949,8 @@ INCLUDE_ASM("nonmatchings/vshbridge", vshKernelLoadExecVSHMs5);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-void vshKernelLoadExecVSHMs3(void) {
-    sceKernelLoadExecVSHMs3();
+s32 vshKernelLoadExecVSHMs3(const char *file, void *param) {
+    return sceKernelLoadExecVSHMs3(file, param);
 }
 #endif
 
@@ -948,8 +959,8 @@ INCLUDE_ASM("nonmatchings/vshbridge", vshKernelExitVSHVSH);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-void vshKernelExitVSHVSH(void) {
-    sceKernelExitVSHVSH();
+s32 vshKernelExitVSHVSH(void *param) {
+    return sceKernelExitVSHVSH(param);
 }
 #endif
 
@@ -958,8 +969,8 @@ INCLUDE_ASM("nonmatchings/vshbridge", vshKernelLoadExecBufferVSHPlain);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-void vshKernelLoadExecBufferVSHPlain(void) {
-    sceKernelLoadExecBufferVSHPlain();
+s32 vshKernelLoadExecBufferVSHPlain(s32 size, void *buf, void *param) {
+    return sceKernelLoadExecBufferVSHPlain(size, buf, param);
 }
 #endif
 
@@ -1027,8 +1038,8 @@ INCLUDE_ASM("nonmatchings/vshbridge", vshKernelLoadExecBufferVSHFromHost);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-void vshKernelLoadExecBufferVSHFromHost(void) {
-    sceKernelLoadExecBufferVSHFromHost();
+s32 vshKernelLoadExecBufferVSHFromHost(s32 size, void *buf, void *param) {
+    return sceKernelLoadExecBufferVSHFromHost(size, buf, param);
 }
 #endif
 
