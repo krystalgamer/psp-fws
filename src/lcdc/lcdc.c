@@ -130,7 +130,10 @@ s32 module_reboot_before(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/lcdc", sceLcdcEnd);
+s32 sceLcdcEnd(void) {
+    sceKernelUnregisterSysEventHandler(&D_00000EF0);
+    return 0;
+}
 
 s32 sceLcdcSuspend(void) {
     sceSysregLcdcIoDisable();
@@ -155,7 +158,6 @@ s32 sceLcdcDisable(void) {
 INCLUDE_ASM("nonmatchings/lcdc", sceLcdcSetHOffset);
 #endif
 
-#if FW_VERSION < 271
 s32 sceLcdcReset(void) {
     s32 intr = sceKernelCpuSuspendIntr();
     u32 v = *(volatile u32 *)0xBE140000;
@@ -165,9 +167,6 @@ s32 sceLcdcReset(void) {
     sceKernelCpuResumeIntr(intr);
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/lcdc", sceLcdcReset);
-#endif
 
 #if FW_VERSION == 271
 s32 sceLcdcGetCyclesPerPixel(void) {
