@@ -521,6 +521,9 @@ def main():
         if not culprits:
             print("\n".join(bad[:4]))
             break
+        if culprits <= skip_funcs or all(c.startswith(("D_", "jtbl_")) for c in culprits):
+            print("  no progress (data or the same functions differ)")
+            break
         skip_funcs |= culprits
         for fm in forms.values():
             fm.used = False
