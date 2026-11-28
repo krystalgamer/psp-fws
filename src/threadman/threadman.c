@@ -33,16 +33,25 @@ static inline void u64ToSysClock(volatile SceKernelSysClock *clock, u64 value) {
 /* 1 if p is a user-space address (bit 31 clear) */
 #define IS_USER_ADDR(p) (((u32)(p) >> 31) ^ 1)
 
-/* the original assert loads the file and function name before testing; compiled out in 2.01+ */
-#define THREADMAN_ASSERT(ok, fmt, file, func, line) \
-    do { \
-        const char *__file = (file); \
-        const char *__func = (func); \
-        if (FW_VERSION < 201 && !(ok)) { \
-            Kprintf((fmt), __file, __func, (line)); \
-            sceKernelAssert((ok), 0); \
+/* SCE assert: one inline helper per original source file (each object has its own format string);
+   the inlined __FILE__/__FUNCTION__ arguments are loaded before the test. Compiled out in 2.01+. */
+#define THREADMAN_DEFINE_ASSERT(name, fmt) \
+    static inline void name(s32 ok, const char *file, const char *func, s32 line) { \
+        if (FW_VERSION < 201 && !ok) { \
+            Kprintf(fmt, file, func, line); \
+            sceKernelAssert(ok, 0); \
         } \
-    } while (0)
+    }
+THREADMAN_DEFINE_ASSERT(thutilsAssert, D_00014928)
+THREADMAN_DEFINE_ASSERT(thsemaAssert, D_00014CBC)
+THREADMAN_DEFINE_ASSERT(theventAssert, D_00014D1C)
+THREADMAN_DEFINE_ASSERT(thmboxAssert, D_00014D88)
+THREADMAN_DEFINE_ASSERT(thmpipeAssert, D_00014E24)
+THREADMAN_DEFINE_ASSERT(thvplAssert, D_00014E80)
+THREADMAN_DEFINE_ASSERT(thfplAssert, D_00014EE4)
+THREADMAN_DEFINE_ASSERT(thtimerAssert, D_00014F74)
+THREADMAN_DEFINE_ASSERT(threadmanAssert, D_00016928)
+THREADMAN_DEFINE_ASSERT(thcallbackAssert, "Assertion failed at %s:%s:%04d\n")
 
 #if FW_VERSION < 150
 void func_00000000(SceThreadQueue *queue, s32 waitType) {
@@ -317,7 +326,7 @@ const char D_0001528C[] = "WaitQ";
 s32 func_00000614(void) {
     s32 ok = sceKernelCreateUIDtype(D_0001528C, 0x14, D_00015C80, NULL, &g_threadmanInfo.uidWaitQType) == 0;
 
-    THREADMAN_ASSERT(ok, D_00014928, D_0001524C, "initWaitQ", 0x120);
+    thutilsAssert(ok, D_0001524C, "initWaitQ", 0x120);
     return 0;
 }
 #endif
@@ -329,7 +338,7 @@ const char D_000151FC[] = "WaitQ";
 s32 func_00000614(void) {
     s32 ok = sceKernelCreateUIDtype(D_000151FC, 0x14, (SceSysmemUidLookupFunc *)&D_00015BF0, NULL, &g_threadmanInfo.uidWaitQType) == 0;
 
-    THREADMAN_ASSERT(ok, D_00014928, D_0001524C, "initWaitQ", 0x120);
+    thutilsAssert(ok, D_0001524C, "initWaitQ", 0x120);
     return 0;
 }
 #endif
@@ -342,7 +351,7 @@ const char D_0001538C[] = "WaitQ";
 s32 func_00000614(void) {
     s32 ok = sceKernelCreateUIDtype(D_0001538C, 0x14, D_00015D80, NULL, &g_threadmanInfo.uidWaitQType) == 0;
 
-    THREADMAN_ASSERT(ok, D_00014928, D_0001524C, "initWaitQ", 0x120);
+    thutilsAssert(ok, D_0001524C, "initWaitQ", 0x120);
     return 0;
 }
 #endif
@@ -358,7 +367,7 @@ void func_00000474(SceThread *thread) {
     thread->unk54 = 0;
     if (thread->unk38 != 0) {
         ok = func_0000BEBC(thread->unk38, thread->unk3C) == 0;
-        THREADMAN_ASSERT(ok, D_00014928, D_00014948, "releaseWaitState", 0xCD);
+        thutilsAssert(ok, D_00014948, "releaseWaitState", 0xCD);
         thread->unk38 = 0;
         thread->unk3C = NULL;
     }
@@ -465,7 +474,7 @@ INCLUDE_ASM("nonmatchings/threadman", func_000006A8);
 s32 func_000006A8(void) {
     s32 ok = sceKernelCreateUIDtype("WaitQ", 0x14, D_00015390, NULL, &g_threadmanInfo.uidWaitQType) == 0;
 
-    THREADMAN_ASSERT(ok, D_00014928, D_00014948, "initWaitQ", 0x120);
+    thutilsAssert(ok, D_00014948, "initWaitQ", 0x120);
     return 0;
 }
 #endif
@@ -1679,9 +1688,9 @@ s32 func_00002614(void) {
 
     ok = sceKernelCreateUIDtypeInherit(D_0001497C, "ThreadEventHandler", 0x30, D_000153C0, NULL,
                                        &g_threadmanInfo.uidThreadEventHandlerType) == 0;
-    THREADMAN_ASSERT(ok, "Assertion failed at %s:%s:%04d\n", "thcallback.c", "initCallback", 0x40A);
+    thcallbackAssert(ok, "thcallback.c", "initCallback", 0x40A);
     ok = sceKernelCreateUIDtypeInherit(D_0001497C, "Callback", 0x30, D_000153D8, NULL, &g_threadmanInfo.uidCallbackType) == 0;
-    THREADMAN_ASSERT(ok, "Assertion failed at %s:%s:%04d\n", "thcallback.c", "initCallback", 0x40B);
+    thcallbackAssert(ok, "thcallback.c", "initCallback", 0x40B);
     return 0;
 }
 #endif
@@ -2080,7 +2089,7 @@ s32 sceKernelDeleteSema(SceUID semaid) {
         g_threadmanInfo.logHandler(0x37, ra, 1, semaid);
     }
     ok = sceKernelDeleteUID(semaid) == 0;
-    THREADMAN_ASSERT(ok, D_00014CBC, D_00014CB0, "sceKernelDeleteSema", 0x78);
+    thsemaAssert(ok, D_00014CB0, "sceKernelDeleteSema", 0x78);
     sceKernelCpuResumeIntr(intr);
     setK1(oldK1);
     return 0;
@@ -2195,7 +2204,7 @@ s32 sceKernelDeleteSema(SceUID semaid) {
         g_threadmanInfo.logHandler(0x37, ra, 1, semaid);
     }
     ok = sceKernelDeleteUID(semaid) == 0;
-    THREADMAN_ASSERT(ok, D_00014CBC, D_00014CB0, "sceKernelDeleteSema", 0x78);
+    thsemaAssert(ok, D_00014CB0, "sceKernelDeleteSema", 0x78);
     sceKernelCpuResumeIntr(intr);
     setK1(oldK1);
     return 0;
@@ -2524,7 +2533,7 @@ const char D_00015614[] = "WaitQ";
 s32 func_00004A80(void) {
     s32 ok = sceKernelCreateUIDtypeInherit(D_00015614, "Semaphore", 0x30, D_00015CE0, NULL, &g_threadmanInfo.uidSemaType) == 0;
 
-    THREADMAN_ASSERT(ok, D_00014CBC, D_00014CB0, "initSema", 0x23F);
+    thsemaAssert(ok, D_00014CB0, "initSema", 0x23F);
     return 0;
 }
 #endif
@@ -2536,7 +2545,7 @@ const char D_00015584[] = "WaitQ";
 s32 func_00004A80(void) {
     s32 ok = sceKernelCreateUIDtypeInherit(D_00015584, "Semaphore", 0x30, D_00015C50, NULL, &g_threadmanInfo.uidSemaType) == 0;
 
-    THREADMAN_ASSERT(ok, D_00014CBC, D_00014CB0, "initSema", 0x23F);
+    thsemaAssert(ok, D_00014CB0, "initSema", 0x23F);
     return 0;
 }
 #endif
@@ -2548,7 +2557,7 @@ const char D_00015714[] = "WaitQ";
 s32 func_00004A80(void) {
     s32 ok = sceKernelCreateUIDtypeInherit(D_00015714, "Semaphore", 0x30, D_00015DE0, NULL, &g_threadmanInfo.uidSemaType) == 0;
 
-    THREADMAN_ASSERT(ok, D_00014CBC, D_00014CB0, "initSema", 0x23F);
+    thsemaAssert(ok, D_00014CB0, "initSema", 0x23F);
     return 0;
 }
 #endif
@@ -2617,7 +2626,7 @@ const char D_00014D80[] = "WaitQ";
 s32 func_000048B0(void) {
     s32 ok = sceKernelCreateUIDtypeInherit(D_00014D80, "Semaphore", 0x30, D_00015440, NULL, &g_threadmanInfo.uidSemaType) == 0;
 
-    THREADMAN_ASSERT(ok, D_00014CBC, D_00014CB0, "initSema", 0x23E);
+    thsemaAssert(ok, D_00014CB0, "initSema", 0x23E);
     return 0;
 }
 #endif
@@ -2626,7 +2635,7 @@ s32 func_000048B0(void) {
 s32 func_000048B0(void) {
     s32 ok = sceKernelCreateUIDtypeInherit(D_00014CF0, "Semaphore", 0x30, D_000153F0, NULL, &g_threadmanInfo.uidSemaType) == 0;
 
-    THREADMAN_ASSERT(ok, D_00014CBC, D_00014CB0, "initSema", 0x23E);
+    thsemaAssert(ok, D_00014CB0, "initSema", 0x23E);
     return 0;
 }
 #endif
@@ -2668,7 +2677,7 @@ s32 sceKernelDeleteEventFlag(SceUID evid) {
         g_threadmanInfo.logHandler(0x3F, ra, 1, evid);
     }
     ok = sceKernelDeleteUID(evid) == 0;
-    THREADMAN_ASSERT(ok, D_00014D1C, D_00014D10, "sceKernelDeleteEventFlag", 0x73);
+    theventAssert(ok, D_00014D10, "sceKernelDeleteEventFlag", 0x73);
     sceKernelCpuResumeIntr(intr);
     setK1(oldK1);
     return 0;
@@ -2709,7 +2718,7 @@ s32 sceKernelDeleteEventFlag(SceUID evid) {
         g_threadmanInfo.logHandler(0x3F, ra, 1, evid);
     }
     ok = sceKernelDeleteUID(evid) == 0;
-    THREADMAN_ASSERT(ok, D_00014D1C, D_00014D10, "sceKernelDeleteEventFlag", 0x73);
+    theventAssert(ok, D_00014D10, "sceKernelDeleteEventFlag", 0x73);
     sceKernelCpuResumeIntr(intr);
     setK1(oldK1);
     return 0;
@@ -2927,7 +2936,7 @@ const char D_0001567C[] = "WaitQ";
 s32 func_00005C44(void) {
     s32 ok = sceKernelCreateUIDtypeInherit(D_0001567C, "EventFlag", 0x30, D_00015D00, NULL, &g_threadmanInfo.uidEventFlagType) == 0;
 
-    THREADMAN_ASSERT(ok, D_00014D1C, D_00014D10, "initEventFlag", 0x23B);
+    theventAssert(ok, D_00014D10, "initEventFlag", 0x23B);
     return 0;
 }
 #endif
@@ -2939,7 +2948,7 @@ const char D_000155EC[] = "WaitQ";
 s32 func_00005C44(void) {
     s32 ok = sceKernelCreateUIDtypeInherit(D_000155EC, "EventFlag", 0x30, D_00015C70, NULL, &g_threadmanInfo.uidEventFlagType) == 0;
 
-    THREADMAN_ASSERT(ok, D_00014D1C, D_00014D10, "initEventFlag", 0x23B);
+    theventAssert(ok, D_00014D10, "initEventFlag", 0x23B);
     return 0;
 }
 #endif
@@ -2951,7 +2960,7 @@ const char D_0001577C[] = "WaitQ";
 s32 func_00005C44(void) {
     s32 ok = sceKernelCreateUIDtypeInherit(D_0001577C, "EventFlag", 0x30, D_00015E00_v152, NULL, &g_threadmanInfo.uidEventFlagType) == 0;
 
-    THREADMAN_ASSERT(ok, D_00014D1C, D_00014D10, "initEventFlag", 0x23B);
+    theventAssert(ok, D_00014D10, "initEventFlag", 0x23B);
     return 0;
 }
 #endif
@@ -3015,7 +3024,7 @@ const char D_00014DE8[] = "WaitQ";
 s32 func_000059D4(void) {
     s32 ok = sceKernelCreateUIDtypeInherit(D_00014DE8, "EventFlag", 0x30, D_00015460, NULL, &g_threadmanInfo.uidEventFlagType) == 0;
 
-    THREADMAN_ASSERT(ok, D_00014D1C, D_00014D10, "initEventFlag", 0x23A);
+    theventAssert(ok, D_00014D10, "initEventFlag", 0x23A);
     return 0;
 }
 #endif
@@ -3024,7 +3033,7 @@ s32 func_000059D4(void) {
 s32 func_000059D4(void) {
     s32 ok = sceKernelCreateUIDtypeInherit(D_00014D58, "EventFlag", 0x30, D_00015410, NULL, &g_threadmanInfo.uidEventFlagType) == 0;
 
-    THREADMAN_ASSERT(ok, D_00014D1C, D_00014D10, "initEventFlag", 0x23A);
+    theventAssert(ok, D_00014D10, "initEventFlag", 0x23A);
     return 0;
 }
 #endif
@@ -3068,7 +3077,7 @@ s32 sceKernelDeleteMbx(SceUID id) {
         g_threadmanInfo.logHandler(0x48, ra, 1, id);
     }
     ok = sceKernelDeleteUID(id) == 0;
-    THREADMAN_ASSERT(ok, D_00014D88, D_00014D7C, "sceKernelDeleteMbx", 0x73);
+    thmboxAssert(ok, D_00014D7C, "sceKernelDeleteMbx", 0x73);
     sceKernelCpuResumeIntr(intr);
     setK1(oldK1);
     return 0;
@@ -3109,7 +3118,7 @@ s32 sceKernelDeleteMbx(SceUID id) {
         g_threadmanInfo.logHandler(0x50, ra, 1, id);
     }
     ok = sceKernelDeleteUID(id) == 0;
-    THREADMAN_ASSERT(ok, D_00014D88, D_00014D7C, "sceKernelDeleteMbx", 0x73);
+    thmboxAssert(ok, D_00014D7C, "sceKernelDeleteMbx", 0x73);
     sceKernelCpuResumeIntr(intr);
     setK1(oldK1);
     return 0;
@@ -3311,7 +3320,7 @@ const char D_00015718[] = "WaitQ";
 s32 func_00006A50(void) {
     s32 ok = sceKernelCreateUIDtypeInherit(D_00015718, "Mbx", 0x30, D_00015D18, NULL, &g_threadmanInfo.uidMbxType) == 0;
 
-    THREADMAN_ASSERT(ok, D_00014D88, D_00014D7C, "initMbx", 0x1F6);
+    thmboxAssert(ok, D_00014D7C, "initMbx", 0x1F6);
     return 0;
 }
 #endif
@@ -3323,7 +3332,7 @@ const char D_00015688[] = "WaitQ";
 s32 func_00006A50(void) {
     s32 ok = sceKernelCreateUIDtypeInherit(D_00015688, "Mbx", 0x30, D_00015C88, NULL, &g_threadmanInfo.uidMbxType) == 0;
 
-    THREADMAN_ASSERT(ok, D_00014D88, D_00014D7C, "initMbx", 0x1F6);
+    thmboxAssert(ok, D_00014D7C, "initMbx", 0x1F6);
     return 0;
 }
 #endif
@@ -3335,7 +3344,7 @@ const char D_00015818[] = "WaitQ";
 s32 func_00006A50(void) {
     s32 ok = sceKernelCreateUIDtypeInherit(D_00015818, "Mbx", 0x30, D_00015E18, NULL, &g_threadmanInfo.uidMbxType) == 0;
 
-    THREADMAN_ASSERT(ok, D_00014D88, D_00014D7C, "initMbx", 0x1F6);
+    thmboxAssert(ok, D_00014D7C, "initMbx", 0x1F6);
     return 0;
 }
 #endif
@@ -3367,7 +3376,7 @@ const char D_00014E84[] = "WaitQ";
 s32 func_000068C0(void) {
     s32 ok = sceKernelCreateUIDtypeInherit(D_00014E84, "Mbx", 0x30, D_00015478, NULL, &g_threadmanInfo.uidMbxType) == 0;
 
-    THREADMAN_ASSERT(ok, D_00014D88, D_00014D7C, "initMbx", 0x1F5);
+    thmboxAssert(ok, D_00014D7C, "initMbx", 0x1F5);
     return 0;
 }
 #endif
@@ -3376,7 +3385,7 @@ s32 func_000068C0(void) {
 s32 func_000068C0(void) {
     s32 ok = sceKernelCreateUIDtypeInherit(D_00014DF4, "Mbx", 0x30, D_00015428, NULL, &g_threadmanInfo.uidMbxType) == 0;
 
-    THREADMAN_ASSERT(ok, D_00014D88, D_00014D7C, "initMbx", 0x1F5);
+    thmboxAssert(ok, D_00014D7C, "initMbx", 0x1F5);
     return 0;
 }
 #endif
@@ -3420,7 +3429,7 @@ s32 sceKernelDeleteMsgPipe(SceUID id) {
         g_threadmanInfo.logHandler(0x50, ra, 1, id);
     }
     ok = sceKernelDeleteUID(id) == 0;
-    THREADMAN_ASSERT(ok, D_00014E24, D_00014E18, "sceKernelDeleteMsgPipe", 0xA1);
+    thmpipeAssert(ok, D_00014E18, "sceKernelDeleteMsgPipe", 0xA1);
     sceKernelCpuResumeIntr(intr);
     setK1(oldK1);
     return 0;
@@ -3461,7 +3470,7 @@ s32 sceKernelDeleteMsgPipe(SceUID id) {
         g_threadmanInfo.logHandler(0x58, ra, 1, id);
     }
     ok = sceKernelDeleteUID(id) == 0;
-    THREADMAN_ASSERT(ok, D_00014E24, D_00014E18, "sceKernelDeleteMsgPipe", 0xA1);
+    thmpipeAssert(ok, D_00014E18, "sceKernelDeleteMsgPipe", 0xA1);
     sceKernelCpuResumeIntr(intr);
     setK1(oldK1);
     return 0;
@@ -3579,7 +3588,7 @@ const char D_00015780[] = "WaitQ";
 s32 func_00008A44(void) {
     s32 ok = sceKernelCreateUIDtypeInherit(D_00015780, "MsgPipe", 0x30, D_00015D30, NULL, &g_threadmanInfo.uidMsgPipeType) == 0;
 
-    THREADMAN_ASSERT(ok, D_00014E24, D_00014E18, "initMsgPipe", 0x4C7);
+    thmpipeAssert(ok, D_00014E18, "initMsgPipe", 0x4C7);
     return 0;
 }
 #endif
@@ -3591,7 +3600,7 @@ const char D_000156F0[] = "WaitQ";
 s32 func_00008A44(void) {
     s32 ok = sceKernelCreateUIDtypeInherit(D_000156F0, "MsgPipe", 0x30, D_00015CA0, NULL, &g_threadmanInfo.uidMsgPipeType) == 0;
 
-    THREADMAN_ASSERT(ok, D_00014E24, D_00014E18, "initMsgPipe", 0x4C7);
+    thmpipeAssert(ok, D_00014E18, "initMsgPipe", 0x4C7);
     return 0;
 }
 #endif
@@ -3603,7 +3612,7 @@ const char D_00015880[] = "WaitQ";
 s32 func_00008A44(void) {
     s32 ok = sceKernelCreateUIDtypeInherit(D_00015880, "MsgPipe", 0x30, D_00015E30, NULL, &g_threadmanInfo.uidMsgPipeType) == 0;
 
-    THREADMAN_ASSERT(ok, D_00014E24, D_00014E18, "initMsgPipe", 0x4C7);
+    thmpipeAssert(ok, D_00014E18, "initMsgPipe", 0x4C7);
     return 0;
 }
 #endif
@@ -3665,7 +3674,7 @@ INCLUDE_ASM("nonmatchings/threadman", func_000089F0);
 s32 func_000089F0(void) {
     s32 ok = sceKernelCreateUIDtypeInherit(D_00014E5C, "MsgPipe", 0x30, D_00015440, NULL, &g_threadmanInfo.uidMsgPipeType) == 0;
 
-    THREADMAN_ASSERT(ok, D_00014E24, D_00014E18, "initMsgPipe", 0x4C5);
+    thmpipeAssert(ok, D_00014E18, "initMsgPipe", 0x4C5);
     return 0;
 }
 #endif
@@ -3709,7 +3718,7 @@ s32 sceKernelDeleteVpl(SceUID id) {
         g_threadmanInfo.logHandler(0x5A, ra, 1, id);
     }
     ok = sceKernelDeleteUID(id) == 0;
-    THREADMAN_ASSERT(ok, D_00014E80, D_00014E78, "sceKernelDeleteVpl", 0x8D);
+    thvplAssert(ok, D_00014E78, "sceKernelDeleteVpl", 0x8D);
     sceKernelCpuResumeIntr(intr);
     setK1(oldK1);
     return 0;
@@ -3750,7 +3759,7 @@ s32 sceKernelDeleteVpl(SceUID id) {
         g_threadmanInfo.logHandler(0x62, ra, 1, id);
     }
     ok = sceKernelDeleteUID(id) == 0;
-    THREADMAN_ASSERT(ok, D_00014E80, D_00014E78, "sceKernelDeleteVpl", 0x8D);
+    thvplAssert(ok, D_00014E78, "sceKernelDeleteVpl", 0x8D);
     sceKernelCpuResumeIntr(intr);
     setK1(oldK1);
     return 0;
@@ -4003,7 +4012,7 @@ const char D_000157EC[] = "WaitQ";
 s32 func_00009AEC(void) {
     s32 ok = sceKernelCreateUIDtypeInherit(D_000157EC, "Vpl", 0x30, D_00015D58, NULL, &g_threadmanInfo.uidVplType) == 0;
 
-    THREADMAN_ASSERT(ok, D_00014E80, D_00014E78, "initVpl", 0x1ED);
+    thvplAssert(ok, D_00014E78, "initVpl", 0x1ED);
     return 0;
 }
 #endif
@@ -4015,7 +4024,7 @@ const char D_0001575C[] = "WaitQ";
 s32 func_00009AEC(void) {
     s32 ok = sceKernelCreateUIDtypeInherit(D_0001575C, "Vpl", 0x30, D_00015CC8, NULL, &g_threadmanInfo.uidVplType) == 0;
 
-    THREADMAN_ASSERT(ok, D_00014E80, D_00014E78, "initVpl", 0x1ED);
+    thvplAssert(ok, D_00014E78, "initVpl", 0x1ED);
     return 0;
 }
 #endif
@@ -4027,7 +4036,7 @@ const char D_000158EC[] = "WaitQ";
 s32 func_00009AEC(void) {
     s32 ok = sceKernelCreateUIDtypeInherit(D_000158EC, "Vpl", 0x30, D_00015E58, NULL, &g_threadmanInfo.uidVplType) == 0;
 
-    THREADMAN_ASSERT(ok, D_00014E80, D_00014E78, "initVpl", 0x1ED);
+    thvplAssert(ok, D_00014E78, "initVpl", 0x1ED);
     return 0;
 }
 #endif
@@ -4060,7 +4069,7 @@ const char D_00014F58[] = "WaitQ";
 s32 func_00009918(void) {
     s32 ok = sceKernelCreateUIDtypeInherit(D_00014F58, "Vpl", 0x30, D_000154B8, NULL, &g_threadmanInfo.uidVplType) == 0;
 
-    THREADMAN_ASSERT(ok, D_00014E80, D_00014E78, "initVpl", 0x1EC);
+    thvplAssert(ok, D_00014E78, "initVpl", 0x1EC);
     return 0;
 }
 #endif
@@ -4069,7 +4078,7 @@ s32 func_00009918(void) {
 s32 func_00009918(void) {
     s32 ok = sceKernelCreateUIDtypeInherit(D_00014EC8, "Vpl", 0x30, D_00015468, NULL, &g_threadmanInfo.uidVplType) == 0;
 
-    THREADMAN_ASSERT(ok, D_00014E80, D_00014E78, "initVpl", 0x1EC);
+    thvplAssert(ok, D_00014E78, "initVpl", 0x1EC);
     return 0;
 }
 #endif
@@ -4113,7 +4122,7 @@ s32 sceKernelDeleteFpl(SceUID id) {
         g_threadmanInfo.logHandler(0x62, ra, 1, id);
     }
     ok = sceKernelDeleteUID(id) == 0;
-    THREADMAN_ASSERT(ok, D_00014EE4, D_00014EDC, "sceKernelDeleteFpl", 0xAE);
+    thfplAssert(ok, D_00014EDC, "sceKernelDeleteFpl", 0xAE);
     sceKernelCpuResumeIntr(intr);
     setK1(oldK1);
     return 0;
@@ -4367,7 +4376,7 @@ s32 sceKernelDeleteFpl(SceUID id) {
         g_threadmanInfo.logHandler(0x6A, ra, 1, id);
     }
     ok = sceKernelDeleteUID(id) == 0;
-    THREADMAN_ASSERT(ok, D_00014EE4, D_00014EDC, "sceKernelDeleteFpl", 0xAE);
+    thfplAssert(ok, D_00014EDC, "sceKernelDeleteFpl", 0xAE);
     sceKernelCpuResumeIntr(intr);
     setK1(oldK1);
     return 0;
@@ -4653,7 +4662,7 @@ const char D_0001583C[] = "WaitQ";
 s32 func_0000AB0C(void) {
     s32 ok = sceKernelCreateUIDtypeInherit(D_0001583C, "Fpl", 0x30, D_00015D70, NULL, &g_threadmanInfo.uidFplType) == 0;
 
-    THREADMAN_ASSERT(ok, D_00014EE4, D_00014EDC, "initFpl", 0x231);
+    thfplAssert(ok, D_00014EDC, "initFpl", 0x231);
     return 0;
 }
 #endif
@@ -4665,7 +4674,7 @@ const char D_000157AC[] = "WaitQ";
 s32 func_0000AB0C(void) {
     s32 ok = sceKernelCreateUIDtypeInherit(D_000157AC, "Fpl", 0x30, D_00015CE0, NULL, &g_threadmanInfo.uidFplType) == 0;
 
-    THREADMAN_ASSERT(ok, D_00014EE4, D_00014EDC, "initFpl", 0x231);
+    thfplAssert(ok, D_00014EDC, "initFpl", 0x231);
     return 0;
 }
 #endif
@@ -4677,7 +4686,7 @@ const char D_0001593C[] = "WaitQ";
 s32 func_0000AB0C(void) {
     s32 ok = sceKernelCreateUIDtypeInherit(D_0001593C, "Fpl", 0x30, D_00015E70, NULL, &g_threadmanInfo.uidFplType) == 0;
 
-    THREADMAN_ASSERT(ok, D_00014EE4, D_00014EDC, "initFpl", 0x231);
+    thfplAssert(ok, D_00014EDC, "initFpl", 0x231);
     return 0;
 }
 #endif
@@ -4718,7 +4727,7 @@ const char D_00014FA8[] = "WaitQ";
 s32 func_0000A968(void) {
     s32 ok = sceKernelCreateUIDtypeInherit(D_00014FA8, "Fpl", 0x30, D_000154D0, NULL, &g_threadmanInfo.uidFplType) == 0;
 
-    THREADMAN_ASSERT(ok, D_00014EE4, D_00014EDC, "initFpl", 0x230);
+    thfplAssert(ok, D_00014EDC, "initFpl", 0x230);
     return 0;
 }
 #endif
@@ -4727,7 +4736,7 @@ s32 func_0000A968(void) {
 s32 func_0000A968(void) {
     s32 ok = sceKernelCreateUIDtypeInherit(D_00014F18, "Fpl", 0x30, D_00015480, NULL, &g_threadmanInfo.uidFplType) == 0;
 
-    THREADMAN_ASSERT(ok, D_00014EE4, D_00014EDC, "initFpl", 0x230);
+    thfplAssert(ok, D_00014EDC, "initFpl", 0x230);
     return 0;
 }
 #endif
@@ -5019,7 +5028,7 @@ s32 sceKernelCancelAlarm(SceUID alarmid) {
     } else {
         ret = sceKernelDeleteUID(alarmid);
         ok = ret == 0;
-        THREADMAN_ASSERT(ok, D_00014F74, D_00014F2C, "sceKernelCancelAlarm", FW_VERSION < 150 ? 0x366 : FW_VERSION < 152 ? 0x372 : 0x380);
+        thtimerAssert(ok, D_00014F2C, "sceKernelCancelAlarm", FW_VERSION < 150 ? 0x366 : FW_VERSION < 152 ? 0x372 : 0x380);
     }
     if (ret == 0) {
         timerUpdate();
@@ -5087,7 +5096,7 @@ s32 sceKernelCancelAlarm(SceUID alarmid) {
     } else {
         ret = sceKernelDeleteUID(alarmid);
         ok = ret == 0;
-        THREADMAN_ASSERT(ok, D_00014F74, D_00014F2C, "sceKernelCancelAlarm", FW_VERSION < 150 ? 0x366 : FW_VERSION < 152 ? 0x372 : 0x380);
+        thtimerAssert(ok, D_00014F2C, "sceKernelCancelAlarm", FW_VERSION < 150 ? 0x366 : FW_VERSION < 152 ? 0x372 : 0x380);
     }
     if (ret == 0) {
         timerUpdate();
@@ -5244,7 +5253,7 @@ s32 sceKernelDeleteVTimer(SceUID id) {
         g_threadmanInfo.logHandler(0x75, ra, 1, id);
     }
     ok = sceKernelDeleteUID(id) == 0;
-    THREADMAN_ASSERT(ok, D_00014F74, D_00014F2C, "sceKernelDeleteVTimer", FW_VERSION < 150 ? 0x46E : FW_VERSION < 152 ? 0x47A : 0x492);
+    thtimerAssert(ok, D_00014F2C, "sceKernelDeleteVTimer", FW_VERSION < 150 ? 0x46E : FW_VERSION < 152 ? 0x47A : 0x492);
     timerUpdate();
     sceKernelCpuResumeIntr(intr);
     setK1(oldK1);
@@ -5297,7 +5306,7 @@ s32 sceKernelDeleteVTimer(SceUID vtid) {
         timerUpdate();
     }
     ok = sceKernelDeleteUID(vtid) == 0;
-    THREADMAN_ASSERT(ok, D_00014F74, D_00014F2C, "sceKernelDeleteVTimer", FW_VERSION < 150 ? 0x46E : FW_VERSION < 152 ? 0x47A : 0x492);
+    thtimerAssert(ok, D_00014F2C, "sceKernelDeleteVTimer", FW_VERSION < 150 ? 0x46E : FW_VERSION < 152 ? 0x47A : 0x492);
     sceKernelCpuResumeIntr(intr);
     setK1(oldK1);
     return 0;
@@ -5353,7 +5362,7 @@ s32 sceKernelDeleteVTimer(SceUID vtid) {
         timerUpdate();
     }
     ok = sceKernelDeleteUID(vtid) == 0;
-    THREADMAN_ASSERT(ok, D_00014F74, D_00014F2C, "sceKernelDeleteVTimer", FW_VERSION < 150 ? 0x46E : FW_VERSION < 152 ? 0x47A : 0x492);
+    thtimerAssert(ok, D_00014F2C, "sceKernelDeleteVTimer", FW_VERSION < 150 ? 0x46E : FW_VERSION < 152 ? 0x47A : 0x492);
     sceKernelCpuResumeIntr(intr);
     setK1(oldK1);
     return 0;
@@ -6028,13 +6037,13 @@ s32 func_0000DF3C(void) {
     s32 ok;
 
     ok = sceKernelCreateUIDtype("Timer", 0x14, D_000154E0, NULL, &g_threadmanInfo.uidTimerType) == 0;
-    THREADMAN_ASSERT(ok, D_00014F74, D_00014F2C, "initAlarm", 0x752);
+    thtimerAssert(ok, D_00014F2C, "initAlarm", 0x752);
     ok = sceKernelCreateUIDtypeInherit("Timer", "Delay", 0x30, D_00015498, NULL, &g_threadmanInfo.uidDelayType) == 0;
-    THREADMAN_ASSERT(ok, D_00014F74, D_00014F2C, "initAlarm", 0x754);
+    thtimerAssert(ok, D_00014F2C, "initAlarm", 0x754);
     ok = sceKernelCreateUIDtypeInherit("Timer", "Alarm", 0x30, D_000154B0, NULL, &g_threadmanInfo.uidAlarmType) == 0;
-    THREADMAN_ASSERT(ok, D_00014F74, D_00014F2C, "initAlarm", 0x755);
+    thtimerAssert(ok, D_00014F2C, "initAlarm", 0x755);
     ok = sceKernelCreateUIDtypeInherit("Timer", "VTimer", 0x30, D_000154C8, NULL, &g_threadmanInfo.uidVTimerType) == 0;
-    THREADMAN_ASSERT(ok, D_00014F74, D_00014F2C, "initAlarm", 0x756);
+    thtimerAssert(ok, D_00014F2C, "initAlarm", 0x756);
     return 0;
 }
 #endif
@@ -6589,7 +6598,7 @@ const char D_00015B08[] = "WaitQ";
 s32 func_00012F30(void) {
     s32 ok = sceKernelCreateUIDtypeInherit(D_00015B08, "Thread", 0x10C, D_00015DE8, NULL, &g_threadmanInfo.uidThreadType) == 0;
 
-    THREADMAN_ASSERT(ok, D_00016928, D_000150BC, "initThread", 0xCDA);
+    threadmanAssert(ok, D_000150BC, "initThread", 0xCDA);
     return 0;
 }
 #endif
@@ -6601,7 +6610,7 @@ const char D_00015A78[] = "WaitQ";
 s32 func_00012F30(void) {
     s32 ok = sceKernelCreateUIDtypeInherit(D_00015A78, "Thread", 0x10C, D_00015D58, NULL, &g_threadmanInfo.uidThreadType) == 0;
 
-    THREADMAN_ASSERT(ok, D_00016928, D_000150BC, "initThread", 0xCDA);
+    threadmanAssert(ok, D_000150BC, "initThread", 0xCDA);
     return 0;
 }
 #endif
@@ -6612,7 +6621,7 @@ const char D_00015C08[] = "WaitQ";
 s32 func_00012F30(void) {
     s32 ok = sceKernelCreateUIDtypeInherit(D_00015C08, "Thread", 0x10C, D_00015EE8, NULL, &g_threadmanInfo.uidThreadType) == 0;
 
-    THREADMAN_ASSERT(ok, D_00016928, D_000150BC, "initThread", 0xCDB);
+    threadmanAssert(ok, D_000150BC, "initThread", 0xCDB);
     return 0;
 }
 #endif
@@ -7585,7 +7594,7 @@ INCLUDE_ASM("nonmatchings/threadman", func_00013C88);
 s32 func_00013C88(void) {
     s32 ok = sceKernelCreateUIDtypeInherit(D_0001536C, "Thread", 0x10C, D_000154F8, NULL, &g_threadmanInfo.uidThreadType) == 0;
 
-    THREADMAN_ASSERT(ok, D_00016928, D_000150BC, "initThread", 0xCB7);
+    threadmanAssert(ok, D_000150BC, "initThread", 0xCB7);
     return 0;
 }
 #endif
