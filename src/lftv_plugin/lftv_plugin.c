@@ -20,11 +20,11 @@ s32 module_stop(void) {
 
 #if FW_VERSION < 350
 void func_0000015C(s32 arg0) {
-    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_000033B8);
+    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_000033B8));
 }
 #else
 void func_0000015C(s32 arg0) {
-    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_00003C78);
+    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_00003C78));
 }
 
 INCLUDE_RODATA("nonmatchings/lftv_plugin", D_0000378C);
@@ -145,9 +145,9 @@ void func_00000C8C(void) {
     s32 temp_v0;
     void *temp_v0_2;
 
-    temp_v0 = _ZN3paf4View4FindEPKc(&D_000031AC);
+    temp_v0 = ((s32) paf::View::Find((char const*) (&D_000031AC)));
     if (temp_v0 != 0) {
-        temp_v0_2 = _ZNK3paf4View12GetInterfaceEi(temp_v0, 1);
+        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
         if (temp_v0_2 != NULL) {
             M2C_FIELD(temp_v0_2, M2C_UNK (**)(), 0x6C)();
         }
@@ -305,7 +305,7 @@ s32 func_000012C0(void) {
 
     var_v1 = -1;
     if (D_00003CD0 != 0) {
-        _ZN3vsh13MessageDialog10HideDeleteEv(D_00003CD0);
+        ((vsh::MessageDialog *) (D_00003CD0))->vsh::MessageDialog::HideDelete();
         D_00003CD0 = 0;
         var_v1 = 0;
     }
@@ -317,7 +317,7 @@ s32 func_000012C0(void) {
 
     var_v1 = -1;
     if (D_00003410 != 0) {
-        _ZN3vsh13MessageDialog10HideDeleteEv(D_00003410);
+        ((vsh::MessageDialog *) (D_00003410))->vsh::MessageDialog::HideDelete();
         D_00003410 = 0;
         var_v1 = 0;
     }
@@ -339,14 +339,14 @@ void func_000016F4(s32 arg0) {
     void *temp_v0;
     void *temp_v0_3;
 
-    temp_v0 = _ZNK3paf4View12GetInterfaceEi(arg0, 1);
+    temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
     if (temp_v0 != NULL) {
         M2C_FIELD(temp_v0, M2C_UNK (**)(M2C_UNK *, M2C_UNK), 4)(&func_00001640, 0);
     }
     func_000012C0();
-    temp_v0_2 = _ZN3paf4View4FindEPKc(&D_000031AC);
+    temp_v0_2 = ((s32) paf::View::Find((char const*) (&D_000031AC)));
     if (temp_v0_2 != 0) {
-        temp_v0_3 = _ZNK3paf4View12GetInterfaceEi(temp_v0_2, 1);
+        temp_v0_3 = ((void *) ((paf::View *) (temp_v0_2))->paf::View::GetInterface(1));
         if (temp_v0_3 != NULL) {
             M2C_FIELD(temp_v0_3, M2C_UNK (**)(), 0x70)();
         }
@@ -365,14 +365,14 @@ void func_000016F4(s32 arg0) {
     void *temp_v0_3;
 
     func_00003138(0x10000, 0);
-    temp_v0 = _ZNK3paf4View12GetInterfaceEi(arg0, 1);
+    temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
     if (temp_v0 != NULL) {
         M2C_FIELD(temp_v0, M2C_UNK (**)(M2C_UNK *, M2C_UNK), 4)(&func_00001770, 0);
     }
     func_000012C0();
-    temp_v0_2 = _ZN3paf4View4FindEPKc(&D_000031AC);
+    temp_v0_2 = ((s32) paf::View::Find((char const*) (&D_000031AC)));
     if (temp_v0_2 != 0) {
-        temp_v0_3 = _ZNK3paf4View12GetInterfaceEi(temp_v0_2, 1);
+        temp_v0_3 = ((void *) ((paf::View *) (temp_v0_2))->paf::View::GetInterface(1));
         if (temp_v0_3 != NULL) {
             M2C_FIELD(temp_v0_3, M2C_UNK (**)(), 0x70)();
         }
@@ -397,14 +397,14 @@ void func_0000186C(void) {
     s32 temp_v0_3;
     void *temp_v0_2;
 
-    temp_v0 = _ZN3paf4View4FindEPKc(&D_000031AC);
+    temp_v0 = ((s32) paf::View::Find((char const*) (&D_000031AC)));
     if (temp_v0 != 0) {
-        temp_v0_2 = _ZNK3paf4View12GetInterfaceEi(temp_v0, 1);
+        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
         if (temp_v0_2 != NULL) {
             M2C_FIELD(temp_v0_2, M2C_UNK (**)(), 0x70)();
         }
     }
-    temp_v0_3 = _ZN3paf4View4FindEPKc(&D_0000329C);
+    temp_v0_3 = ((s32) paf::View::Find((char const*) (&D_0000329C)));
     if (temp_v0_3 != 0) {
         _ZN3paf4View6UnloadEPS0_PFvPKcE(temp_v0_3, &func_000018E0);
     }
@@ -417,14 +417,14 @@ void func_0000186C(void) {
     s32 temp_v0_3;
     struct Unk_func_0000186C_temp_v0_2 *temp_v0_2;
 
-    temp_v0 = _ZN3paf4View4FindEPKc(&D_000031AC);
+    temp_v0 = ((s32) paf::View::Find((char const*) (&D_000031AC)));
     if (temp_v0 != 0) {
-        temp_v0_2 = _ZNK3paf4View12GetInterfaceEi(temp_v0, 1);
+        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
         if (temp_v0_2 != NULL) {
             temp_v0_2->unk70();
         }
     }
-    temp_v0_3 = _ZN3paf4View4FindEPKc(&D_0000329C);
+    temp_v0_3 = ((s32) paf::View::Find((char const*) (&D_0000329C)));
     if (temp_v0_3 != 0) {
         D_000033F9 = 1;
         _ZN3paf4View6UnloadEPS0_PFvPKcE(temp_v0_3, &func_000018E0);
@@ -453,15 +453,15 @@ void func_00001C54(void) {
     s32 temp_v0;
     void *temp_v0_2;
 
-    temp_v0 = _ZN3paf4View4FindEPKc(&D_000031AC);
+    temp_v0 = ((s32) paf::View::Find((char const*) (&D_000031AC)));
     if (temp_v0 != 0) {
-        temp_v0_2 = _ZNK3paf4View12GetInterfaceEi(temp_v0, 1);
+        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
         if (temp_v0_2 != NULL) {
             M2C_FIELD(temp_v0_2, M2C_UNK (**)(), 0x6C)();
         }
     }
-    _ZN3vsh26ShowButtonNavigation_EnterEb(0);
-    _ZN3vsh25ShowButtonNavigation_BackEb(0);
+    vsh::ShowButtonNavigation_Enter((bool) 0);
+    vsh::ShowButtonNavigation_Back((bool) 0);
     Job_Start(0, func_00001CD0, 0, -1, -1, &func_00001F04);
 }
 #endif
@@ -624,9 +624,9 @@ s32 func_000031CC(void) {
     s32 temp_v0;
     void *temp_v0_2;
 
-    temp_v0 = _ZN3paf4View4FindEPKc(( M2C_UNK*) ("netconf_plugin"));
+    temp_v0 = ((s32) paf::View::Find((char const*) (( M2C_UNK*) ("netconf_plugin"))));
     if (temp_v0 != 0) {
-        temp_v0_2 = _ZNK3paf4View12GetInterfaceEi(temp_v0, 1);
+        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
         if (temp_v0_2 != NULL) {
             func_000030E8(0x04000000, -1);
             M2C_FIELD(temp_v0_2, M2C_UNK (**)(), 4)();
@@ -640,9 +640,9 @@ s32 func_0000323C(void) {
     s32 temp_v0;
     void *temp_v0_2;
 
-    temp_v0 = _ZN3paf4View4FindEPKc(( M2C_UNK*) ("osk"));
+    temp_v0 = ((s32) paf::View::Find((char const*) (( M2C_UNK*) ("osk"))));
     if (temp_v0 != 0) {
-        temp_v0_2 = _ZNK3paf4View12GetInterfaceEi(temp_v0, 1);
+        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
         if (temp_v0_2 != NULL) {
             func_000030E8(0x400000, -1);
             M2C_FIELD(temp_v0_2, M2C_UNK (**)(), 4)();

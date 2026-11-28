@@ -10,10 +10,32 @@
 extern "C" {
 #endif
 
+#ifdef __cplusplus
+namespace vsh {
+class MessageDialog {
+public:
+    int HideDelete();
+};
+}
+extern "C++" {
+namespace vsh {
+    int ShowButtonNavigation_Back(bool);
+    int ShowButtonNavigation_Enter(bool);
+}
+}
+#endif
+
 struct Unk_func_0000186C_temp_v0_2 {
     u8 pad0[0x70];
     M2C_UNK (*unk70)();
 };
+
+#ifndef __cplusplus
+typedef struct MessageDialog MessageDialog;
+struct MessageDialog {
+    void *vptr;
+};
+#endif
 
 extern M2C_UNK D_00003188_v260;
 extern s32 D_000031AC;
@@ -36,13 +58,7 @@ extern s32 func_00001F04;
 extern M2C_UNK func_00003164;
 
 M2C_UNK Job_Start(M2C_UNK, s32 (*)(), M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *);
-s32 _ZN3paf4View4FindEPKc(M2C_UNK *);
 M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(s32, M2C_UNK *);
-s32 _ZN3paf6Module12SetInterfaceEiPv(s32, s32, s32);
-M2C_UNK _ZN3vsh13MessageDialog10HideDeleteEv(s32);
-M2C_UNK _ZN3vsh25ShowButtonNavigation_BackEb(M2C_UNK);
-M2C_UNK _ZN3vsh26ShowButtonNavigation_EnterEb(M2C_UNK);
-void *_ZNK3paf4View12GetInterfaceEi(s32, M2C_UNK);
 void func_0000015C(s32 arg0);
 s32 func_00000AB0(s32 arg0);
 s32 func_00000AC0(s32 arg0);
