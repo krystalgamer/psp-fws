@@ -73,7 +73,13 @@ void func_00000608(void) {
 }
 #endif
 
+#if FW_VERSION >= 301
 INCLUDE_ASM("nonmatchings/license_plugin", func_00000644);
+#else
+void func_00000644(s32 arg0) {
+    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_0000FE54);
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/license_plugin", func_00000668);
 
@@ -330,7 +336,18 @@ INCLUDE_ASM("nonmatchings/license_plugin", func_00003D30);
 
 INCLUDE_ASM("nonmatchings/license_plugin", func_00003E08);
 
+#if FW_VERSION >= 301
 INCLUDE_ASM("nonmatchings/license_plugin", func_00003E40);
+#else
+s32 func_00003E40(void) {
+    if (D_000110C8 != 0) {
+        sceVshCommonUtil_9E42444E(&D_0000FF30, 2, 0);
+        func_000031BC(D_000110C8, (s32) &func_00003008, 1);
+        D_000110C8 = 0;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_RODATA("nonmatchings/license_plugin", D_0000F814);
 
@@ -478,7 +495,18 @@ s32 func_000057E0(void) {
     return D_000110DC == 0;
 }
 
+#if FW_VERSION >= 301
 INCLUDE_ASM("nonmatchings/license_plugin", func_000057F0);
+#else
+s32 func_000057F0(void) {
+    if (D_000110D8 != 0) {
+        sceVshCommonUtil_9E42444E(&D_0000FF30, 4, 0);
+        func_00005410(D_000110D8, (s32) &func_000053B0, 1);
+        D_000110D8 = 0;
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/license_plugin", func_00005850);
 
@@ -669,7 +697,13 @@ s32 func_00007728(struct Unk_func_00007728_0 *arg0) {
     return arg0->unk1C;
 }
 
+#if FW_VERSION >= 301
 INCLUDE_ASM("nonmatchings/license_plugin", func_00007730);
+#else
+void func_00007730(void *arg0, s32 arg1) {
+    _ZN3paf4View8PageOpenEPKcii(M2C_FIELD(arg0, s32 *, 4), arg1, 0, 0);
+}
+#endif
 
 void func_00007754(struct Unk_func_00007754_0 *arg0) {
     _ZN3paf4View12PageActivateEPKc(arg0->unk4);
