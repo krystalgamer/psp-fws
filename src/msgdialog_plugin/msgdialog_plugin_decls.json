@@ -12,6 +12,8 @@
   "_ZN3vsh30SetButtonNavigationString_BackEPKw": "M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);",
   "_ZN3vsh31SetButtonNavigationString_EnterEPKw": "M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);",
   "func_00000000": "M2C_UNK func_00000000();",
+  "func_00000024": "void func_00000024(void);",
+  "func_000000AC": "void func_000000AC(void);",
   "func_0000015C": "void func_0000015C(void);",
   "func_000001AC": "void func_000001AC(void);",
   "func_000001E4": "s32 func_000001E4(void);",
@@ -40,10 +42,18 @@
  },
  "vars": {
   "D_000012A8": "extern func_ptr D_000012A8[];",
+  "D_000012B4": "extern void *D_000012B4[]; /* __JCR_LIST__ */",
+  "D_000012B8": "extern char D_000012B8[]; /* __EH_FRAME_BEGIN__ */",
   "D_000012F0": "extern s32 D_000012F0;",
+  "D_000019F4": "extern func_ptr *D_000019F4; /* crtstuff p = __DTOR_LIST__ + 1 */",
   "D_00001A2C": "extern M2C_UNK D_00001A2C;",
+  "D_00001A40": "extern u8 D_00001A40; /* crtstuff completed */",
+  "D_00001A44": "extern char D_00001A44[]; /* crtstuff frame_dummy object */",
   "D_00001A5C": "extern s32 D_00001A5C;",
   "D_00001A68": "extern s8 D_00001A68;",
-  "D_00001A6C": "extern s32 D_00001A6C;"
+  "D_00001A6C": "extern s32 D_00001A6C;",
+  "_Jv_RegisterClasses": "extern void _Jv_RegisterClasses(void *) __attribute__((weak));",
+  "__deregister_frame_info": "extern void __deregister_frame_info(const void *begin) __attribute__((weak));",
+  "__register_frame_info": "extern void __register_frame_info(const void *begin, void *object) __attribute__((weak));"
  }
 }

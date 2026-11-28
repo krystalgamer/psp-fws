@@ -55,6 +55,7 @@ segments:
     subsegments:
       - { start: 0xA0, type: asm, name: init, linker_section: .init }
       - [0xC4, c, msgdialog_plugin]
+      - [0x1DC, c, msgdialog_plugin_main]
       - [0x105C, c, msgdialog_plugin_crtend]
       - { start: 0x10B4, type: asm, name: fini, linker_section: .fini }
       - { start: 0x10D0, type: asm, name: sceStub, linker_section: .sceStub.text }
@@ -72,7 +73,7 @@ segments:
       - { start: 0x134C, type: rodata, name: dtors, linker_section: .dtors }
       - { start: 0x1354, type: rodata, name: jcr, linker_section: .jcr }
       - { start: 0x1358, type: rodata, name: eh_frame, linker_section: .eh_frame }
-      - [0x135C, .rodata, msgdialog_plugin]
+      - [0x135C, .rodata, msgdialog_plugin_main]
       - { start: 0x1A88, type: prxpad, order: .rodata }
   - name: msgdialog_plugin_seg1
     type: code

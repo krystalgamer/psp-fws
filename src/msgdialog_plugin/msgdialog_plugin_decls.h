@@ -13,11 +13,19 @@ extern "C" {
 typedef void (*func_ptr)(void);
 
 extern func_ptr D_000012A8[];
+extern void *D_000012B4[]; /* __JCR_LIST__ */
+extern char D_000012B8[]; /* __EH_FRAME_BEGIN__ */
 extern s32 D_000012F0;
+extern func_ptr *D_000019F4; /* crtstuff p = __DTOR_LIST__ + 1 */
 extern M2C_UNK D_00001A2C;
+extern u8 D_00001A40; /* crtstuff completed */
+extern char D_00001A44[]; /* crtstuff frame_dummy object */
 extern s32 D_00001A5C;
 extern s8 D_00001A68;
 extern s32 D_00001A6C;
+extern void _Jv_RegisterClasses(void *) __attribute__((weak));
+extern void __deregister_frame_info(const void *begin) __attribute__((weak));
+extern void __register_frame_info(const void *begin, void *object) __attribute__((weak));
 
 M2C_UNK _ZN3paf4View12PageActivateEPKc(s32, M2C_UNK *);
 M2C_UNK _ZN3paf4View12PageCloseAllEv(s32);
@@ -31,6 +39,8 @@ M2C_UNK _ZN3vsh25ShowButtonNavigation_BackEb(M2C_UNK);
 M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
 M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);
 M2C_UNK func_00000000(...);
+void func_00000024(void);
+void func_000000AC(void);
 void func_0000015C(void);
 void func_000001AC(void);
 s32 func_000001E4(void);
