@@ -1,151 +1,580 @@
-/* lang: c++ */
+/* compiler[150]: 1.5.1 */
+/* cflags[150]: -O2 */
+/* SDK gim_picture.o (cc1 1.5.1), after psp-compiler-ground decomp_src/umdt/graphics_model/gim_picture.c */
 #include "common.h"
-#include "paf_decls.h"
 
 #if FW_VERSION == 150
+/* SDK gim_picture library: devkit 0.6.0's src/gim_picture/gim_picture.c, preprocessed (macros expanded);
+   func_00118054, sceGimPictureActivate and the pixel accessors are the newer revision (clz, pitch_align) */
+#include "paf_gim_private.h"
+
+/* __psp_libinfo__ (the encoded library record) stays in the asm rodata */
+
+extern char D_00138E84[]; /* Bpps (func_00117A40) */
+extern char D_00138E8C[]; /* Bpps (func_0015B154) */
+static void func_00118054( SceGimPicture *picture ) ;
+
+enum {
+ HAS_IMAGE_LEVELS = SCEGIM_PICTURE_HAS_IMAGE_LEVELS,
+ HAS_IMAGE_FRAMES = SCEGIM_PICTURE_HAS_IMAGE_FRAMES,
+ HAS_PALETTE_LEVELS = SCEGIM_PICTURE_HAS_PALETTE_LEVELS,
+ HAS_PALETTE_FRAMES = SCEGIM_PICTURE_HAS_PALETTE_FRAMES,
+
+ HAS_ANIMATION = SCEGIM_PICTURE_HAS_ANIMATION,
+ HAS_CROPPING = SCEGIM_PICTURE_HAS_CROPPING,
+ HAS_NONPOW2 = SCEGIM_PICTURE_HAS_NONPOW2,
+} ;
+
+enum {
+ TM2_FORMAT_SIGNATURE = 0x324d4954,
+ BMP_FORMAT_SIGNATURE = 0x4d42
+} ;
+
+SceGimPicture *func_0015A4BC( SceGimChunk *chunk );
+_Bool func_0015A7B0( SceGimPicture *picture, const void *buf, int size, int index );
+_Bool func_0015A8AC( SceGimPicture *picture, SceGimChunk *chunk );
+void sceGimPictureActivate( SceGimPicture *picture );
+void sceGimPictureSetEnableBits( SceGimPicture *picture, int bits, int value );
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 INCLUDE_ASM("nonmatchings/paf_150_gim_picture", func_0015A4BC);
 
-INCLUDE_ASM("nonmatchings/paf_150_gim_picture", func_0015A5E4);
+void func_0015A5E4( SceGimPicture *picture )
+{
+ if ( picture == 0 ) return ;
+ if ( -- picture->m_reference == 0 ) {
+  func_0015AB20( picture ) ;
+  func_0015A46C( picture ) ;
+ }
+}
 
-INCLUDE_ASM("nonmatchings/paf_150_gim_picture", func_0015A630);
+SceGimPicture *func_0015A630( SceGimPicture *picture, int flags )
+{
+ if ( picture == 0 ) return 0 ;
+
+ if ( flags & SCEGIM_DUPLICATE_AUTOMATIC ) {
+  flags &= ~SCEGIM_DUPLICATE_AUTOMATIC ;
+  if ( func_0015B334( picture ) ) {
+   flags |= SCEGIM_DUPLICATE_STRUCTURE ;
+  }
+ }
+ if ( flags == SCEGIM_DUPLICATE_REFERENCE ) {
+  picture->m_reference ++ ;
+  return picture ;
+ }
+
+ SceGimPicture *picture2 = func_0015A4BC( 0 ) ;
+ if ( picture2 == 0 ) return 0 ;
+ SceGimImageHeader *image = picture->m_image ;
+ SceGimPaletteHeader *palette = picture->m_palette ;
+ SceGimSequenceHeader *sequence = picture->m_sequence ;
+ if ( image != 0 ) image->reference ++ ;
+ if ( palette != 0 ) palette->reference ++ ;
+ if ( sequence != 0 ) sequence->reference ++ ;
+ picture2->m_flags = picture->m_flags ;
+ picture2->m_image = image ;
+ picture2->m_palette = palette ;
+ picture2->m_sequence = sequence ;
+ picture2->m_buf_width = picture->m_buf_width ;
+ picture2->m_clut_load = picture->m_clut_load ;
+ picture2->m_frame_loop[ 0 ] = picture->m_frame_loop[ 0 ] ;
+ picture2->m_frame_loop[ 1 ] = picture->m_frame_loop[ 1 ] ;
+ picture2->m_frame_rate = picture->m_frame_rate ;
+ picture2->m_frame = picture->m_frame ;
+ picture2->m_enable_bits = picture->m_enable_bits ;
+ picture2->m_image_frame = picture->m_image_frame ;
+ picture2->m_image_frame2 = picture->m_image_frame2 ;
+ picture2->m_palette_frame = picture->m_palette_frame ;
+ picture2->m_palette_frame2 = picture->m_palette_frame2 ;
+ picture2->m_dissolve = picture->m_dissolve ;
+ memcpy( picture2->m_image_crop, picture->m_image_crop, sizeof( picture->m_image_crop ) ) ;
+ return picture2 ;
+}
 
 INCLUDE_ASM("nonmatchings/paf_150_gim_picture", func_0015A7B0);
 
 INCLUDE_ASM("nonmatchings/paf_150_gim_picture", func_0015A8AC);
 
-INCLUDE_ASM("nonmatchings/paf_150_gim_picture", func_0015AB20);
+void func_0015AB20( SceGimPicture *picture )
+{
+ if ( picture == 0 ) return ;
+ SceGimImageHeader *image = picture->m_image ;
+ if ( image != 0 ) {
+  if ( -- image->reference == 0 ) func_0015A494( image ) ;
+  picture->m_image = 0 ;
+ }
+ SceGimPaletteHeader *palette = picture->m_palette ;
+ if ( palette != 0 ) {
+  if ( -- palette->reference == 0 ) func_0015A494( palette ) ;
+  picture->m_palette = 0 ;
+ }
+ SceGimSequenceHeader *sequence = picture->m_sequence ;
+ if ( sequence != 0 ) {
+  if ( -- sequence->reference == 0 ) func_0015A494( sequence ) ;
+  picture->m_sequence = 0 ;
+ }
+}
 
-INCLUDE_ASM("nonmatchings/paf_150_gim_picture", func_0015B9B0);
+void func_0015B9B0( SceGimPicture *picture, float step )
+{
+ if ( picture == 0 ) return ;
+ if ( !( picture->m_flags & HAS_ANIMATION ) ) return ;
+
+ float frame = picture->m_frame + picture->m_frame_rate * step ;
+ float start = picture->m_frame_loop[ 0 ] ;
+ float end = picture->m_frame_loop[ 1 ] ;
+ if ( frame >= end && picture->m_frame < end ) {
+  frame = start ;
+ } else if ( frame < start && picture->m_frame >= start ) {
+  frame = end ;
+ }
+ picture->m_frame = frame ;
+
+ int f = (int)frame ;
+ if ( frame < 0.0f ) f -= 1 ;
+ picture->m_image_frame = f ;
+ picture->m_image_frame2 = f + 1 ;
+ picture->m_palette_frame = f ;
+ picture->m_palette_frame2 = f + 1 ;
+ picture->m_dissolve = frame - (float)f ;
+}
 
 INCLUDE_ASM("nonmatchings/paf_150_gim_picture", func_0015BEC4);
 
-s32 func_00117814(void *arg0) {
-    s32 var_v0;
-
-    var_v0 = 0;
-    if (arg0 != NULL) {
-        var_v0 = M2C_FIELD(arg0, s32 *, 0x2C);
-    }
-    return var_v0;
+int func_00117814( SceGimPicture *picture )
+{
+ if ( picture == 0 ) return 0 ;
+ return picture->m_enable_bits ;
 }
 
-s32 func_0015AC44(struct Unk_func_0015AC44_0 *arg0) {
-    s32 var_v0;
-
-    var_v0 = 0;
-    if (arg0 != NULL) {
-        var_v0 = arg0->unk8;
-    }
-    return var_v0;
+SceGimImageHeader *func_0015AC44( SceGimPicture *picture )
+{
+ if ( picture == 0 ) return 0 ;
+ return picture->m_image ;
 }
 
-s32 func_0015ACD0(struct Unk_func_0015ACD0_0 *arg0) {
-    s32 var_v0;
-
-    var_v0 = 0;
-    if (arg0 != NULL) {
-        var_v0 = M2C_FIELD(arg0, s32 *, 0xC);
-    }
-    return var_v0;
+SceGimPaletteHeader *func_0015ACD0( SceGimPicture *picture )
+{
+ if ( picture == 0 ) return 0 ;
+ return picture->m_palette ;
 }
 
-INCLUDE_ASM("nonmatchings/paf_150_gim_picture", func_0015ACF8);
+void *func_0015ACF8(SceGimPicture *picture, int level, int frame)
+{
+	SceGimImageHeader *image;
+	int n_levels;
+	int n_frames;
+	void **offsets;
 
-INCLUDE_ASM("nonmatchings/paf_150_gim_picture", func_0015AD70);
-
-INCLUDE_ASM("nonmatchings/paf_150_gim_picture", func_00117940);
-
-INCLUDE_ASM("nonmatchings/paf_150_gim_picture", func_001179C0);
-
-INCLUDE_ASM("nonmatchings/paf_150_gim_picture", func_00117A40);
-
-INCLUDE_ASM("nonmatchings/paf_150_gim_picture", func_0015B154);
-
-INCLUDE_ASM("nonmatchings/paf_150_gim_picture", func_0015B334);
-
-INCLUDE_ASM("nonmatchings/paf_150_gim_picture", func_0015B350);
-
-INCLUDE_ASM("nonmatchings/paf_150_gim_picture", func_00117ED0);
-
-INCLUDE_ASM("nonmatchings/paf_150_gim_picture", func_0015B374);
-
-INCLUDE_ASM("nonmatchings/paf_150_gim_picture", func_0015B384);
-
-INCLUDE_ASM("nonmatchings/paf_150_gim_picture", func_0015B3E8);
-
-INCLUDE_ASM("nonmatchings/paf_150_gim_picture", func_0015B3F8);
-
-void func_0015B40C(struct Unk_func_0015B40C_0 *arg0, s32 arg1) {
-    if (arg0 != NULL) {
-        M2C_FIELD(arg0, s32 *, 0x30) = arg1;
-    }
+	if (picture == 0)
+		return 0;
+	image = picture->m_image;
+	if (image == 0)
+		return 0;
+	n_levels = image->level_count;
+	n_frames = image->frame_count;
+	if (level < 0 || level >= n_levels)
+		return 0;
+	frame %= n_frames; if (frame & 0x8000) frame = (frame + n_frames) & 0x7fff;
+	offsets = (void **)((char *)image + image->offsets);
+	return offsets[n_levels * frame + level];
 }
 
-s32 func_0015B41C(struct Unk_func_0015B41C_0 *arg0) {
-    s32 var_v0;
+void *func_0015AD70(SceGimPicture *picture, int level, int frame)
+{
+	SceGimPaletteHeader *palette;
+	int n_levels;
+	int n_frames;
+	void **offsets;
 
-    var_v0 = 0;
-    if (arg0 != NULL) {
-        var_v0 = M2C_FIELD(arg0, s32 *, 0x30);
-    }
-    return var_v0;
+	if (picture == 0)
+		return 0;
+	palette = picture->m_palette;
+	if (palette == 0)
+		return 0;
+	n_levels = palette->level_count;
+	n_frames = palette->frame_count;
+	if (level < 0 || level >= n_levels)
+		return 0;
+	frame %= n_frames; if (frame & 0x8000) frame = (frame + n_frames) & 0x7fff;
+	offsets = (void **)((char *)palette + palette->offsets);
+	return offsets[n_levels * frame + level];
 }
 
-void func_0015B430(struct Unk_func_0015B430_0 *arg0, s32 arg1) {
-    if (arg0 != NULL) {
-        M2C_FIELD(arg0, s32 *, 0x34) = arg1;
-    }
+void func_00117940(SceGimPicture *picture, int level, int frame, void *pixels)
+{
+	SceGimImageHeader *image;
+	int n_levels;
+	int n_frames;
+	void **offsets;
+
+	if (picture == 0)
+		return;
+	if (pixels == 0)
+		return;
+	image = picture->m_image;
+	if (image == 0)
+		return;
+	n_levels = image->level_count;
+	n_frames = image->frame_count;
+	if (level < 0 || level >= n_levels)
+		return;
+	frame %= n_frames; if (frame & 0x8000) frame = (frame + n_frames) & 0x7fff;
+	offsets = (void **)((char *)image + image->offsets);
+	offsets[n_levels * frame + level] = pixels;
 }
 
-s32 func_0015B440(struct Unk_func_0015B440_0 *arg0) {
-    s32 var_v0;
+void func_001179C0(SceGimPicture *picture, int level, int frame, void *pixels)
+{
+	SceGimPaletteHeader *palette;
+	int n_levels;
+	int n_frames;
+	void **offsets;
 
-    var_v0 = 0;
-    if (arg0 != NULL) {
-        var_v0 = M2C_FIELD(arg0, s32 *, 0x34);
-    }
-    return var_v0;
+	if (picture == 0)
+		return;
+	if (pixels == 0)
+		return;
+	palette = picture->m_palette;
+	if (palette == 0)
+		return;
+	n_levels = palette->level_count;
+	n_frames = palette->frame_count;
+	if (level < 0 || level >= n_levels)
+		return;
+	frame %= n_frames; if (frame & 0x8000) frame = (frame + n_frames) & 0x7fff;
+	offsets = (void **)((char *)palette + palette->offsets);
+	offsets[n_levels * frame + level] = pixels;
 }
 
-void func_0015B454(struct Unk_func_0015B454_0 *arg0, s32 arg1) {
-    if (arg0 != NULL) {
-        M2C_FIELD(arg0, s32 *, 0x38) = arg1;
-    }
+_Bool func_00117A40( SceGimPicture *picture, int format, int w, int h, int level, int frame, void *pixels )
+{
+ if ( picture == 0 ) return 0 ;
+ if ( w <= 0 || w > 512 ) return 0 ;
+ if ( h <= 0 || h > 512 ) return 0 ;
+ if ( level <= 0 || level > 8 ) return 0 ;
+ if ( frame <= 0 ) return 0 ;
+
+ int size1 = sizeof( SceGimImageHeader ) + level * frame * 4 ;
+ size1 = ( size1 + 15 ) & ~15 ;
+
+ int bpp = D_00138E84[ 7 & format ] ;
+ int level_sizes[ 8 ] ;
+ int size2 = 0 ;
+ int w2 = w ;
+ int h2 = h ;
+ { int i ; for ( i = 0 ; i < level ; i ++ ) {
+  int level_size = ( ( ( bpp * w2 + 7 ) / 8 + 15 ) & ~15 ) * h2 ;
+  level_sizes[ i ] = level_size ;
+  size2 += level_size ;
+  w2 = ( w2 + 1 ) / 2 ;
+  h2 = ( h2 + 1 ) / 2 ;
+ } }
+ size2 *= frame ;
+ if ( pixels != 0 ) size2 = 0 ;
+
+ func_0015A494( picture->m_image ) ;
+ picture->m_image = (SceGimImageHeader *)func_0015A438( size1 + size2 ) ;
+ if ( picture->m_image == 0 ) {
+  ;
+  return 0 ;
+ }
+
+ SceGimImageHeader *img = picture->m_image ;
+ img->header_size = sizeof( SceGimImageHeader ) ;
+ img->reference = 1 ;
+ img->format = format ;
+ img->order = SCEGIM_ORDER_NORMAL ;
+ img->width = w ;
+ img->height = h ;
+ img->bpp = bpp ;
+ img->pitch_align = 16 ;
+ img->height_align = 1 ;
+ img->dim_count = 2 ;
+ img->reserved = 0 ;
+ img->reserved2 = 0 ;
+ img->offsets = sizeof( SceGimImageHeader ) ;
+ img->images = size1 ;
+ img->total = size1 + size2 ;
+ img->plane_mask = 0 ;
+ img->level_type = SCEGIM_TYPE_MIPMAP ;
+ img->level_count = level ;
+ img->frame_type = SCEGIM_TYPE_SEQUENCE ;
+ img->frame_count = frame ;
+
+ char *offset = ( pixels != 0 ) ? (char *)pixels : (char *)img + size1 ;
+ int *offsets = (int *)( img + 1 ) ;
+ int count = level * frame ;
+ { int i ; for ( i = 0 ; i < count ; i ++ ) {
+  *( offsets ++ ) = (int)offset ;
+  offset += level_sizes[ i % level ] ;
+ } }
+ func_00118054( picture ) ;
+ return 1 ;
 }
 
-s32 func_0015B464(struct Unk_func_0015B464_0 *arg0) {
-    s32 var_v0;
+_Bool func_0015B154( SceGimPicture *picture, int format, int w, int level, int frame, void *pixels )
+{
+ if ( picture == 0 ) return 0 ;
+ if ( w <= 0 || w > 256 ) return 0 ;
+ if ( level <= 0 || level > 8 ) return 0 ;
+ if ( frame <= 0 ) return 0 ;
 
-    var_v0 = 0;
-    if (arg0 != NULL) {
-        var_v0 = M2C_FIELD(arg0, s32 *, 0x38);
-    }
-    return var_v0;
+ int size1 = sizeof( SceGimPaletteHeader ) + level * frame * 4 ;
+ size1 = ( size1 + 15 ) / 16 * 16 ;
+
+ int bpp = D_00138E8C[ 7 & format ] ;
+ int level_size = ( ( bpp * w + 7 ) / 8 + 15 ) & ~15 ;
+ int size2 = ( pixels != 0 ) ? 0 : level_size * frame ;
+
+ func_0015A494( picture->m_palette ) ;
+ picture->m_palette = (SceGimPaletteHeader *)func_0015A438( size1 + size2 ) ;
+ if ( picture->m_palette == 0 ) {
+  ;
+  return 0 ;
+ }
+
+ SceGimPaletteHeader *pal = picture->m_palette ;
+ pal->header_size = sizeof( SceGimPaletteHeader ) ;
+ pal->reference = 1 ;
+ pal->format = format ;
+ pal->order = SCEGIM_ORDER_NORMAL ;
+ pal->width = w ;
+ pal->height = 1 ;
+ pal->bpp = bpp ;
+ pal->pitch_align = 16 ;
+ pal->height_align = 1 ;
+ pal->dim_count = 2 ;
+ pal->reserved = 0 ;
+ pal->reserved2 = 0 ;
+ pal->offsets = sizeof( SceGimPaletteHeader ) ;
+ pal->images = size1 ;
+ pal->total = size1 + size2 ;
+ pal->plane_mask = 0 ;
+ pal->level_type = SCEGIM_TYPE_MIPMAP2 ;
+ pal->level_count = level ;
+ pal->frame_type = SCEGIM_TYPE_SEQUENCE ;
+ pal->frame_count = frame ;
+
+ char *offset = ( pixels != 0 ) ? (char *)pixels : (char *)pal + size1 ;
+ int *offsets = (int *)( pal + 1 ) ;
+ int count = level * frame ;
+ { int i ; for ( i = 0 ; i < count ; i ++ ) {
+  *( offsets ++ ) = (int)offset ;
+  offset += level_size ;
+ } }
+ func_00118054( picture ) ;
+ return 1 ;
 }
 
-void func_0015B478(struct Unk_func_0015B478_0 *arg0, s32 arg1) {
-    if (arg0 != NULL) {
-        M2C_FIELD(arg0, s32 *, 0x38) = arg1;
-    }
+_Bool func_0015B334( SceGimPicture *picture )
+{
+ if ( picture == 0 ) return 0 ;
+ return ( picture->m_flags & HAS_ANIMATION ) ;
 }
 
-s32 func_0015B488(struct Unk_func_0015B488_0 *arg0) {
-    s32 var_v0;
-
-    var_v0 = 0;
-    if (arg0 != NULL) {
-        var_v0 = M2C_FIELD(arg0, s32 *, 0x38);
-    }
-    return var_v0;
+void func_0015B350( SceGimPicture *picture, float start, float end )
+{
+ if ( picture == 0 ) return ;
+ picture->m_frame_loop[ 0 ] = start ;
+ picture->m_frame_loop[ 1 ] = end ;
 }
 
-INCLUDE_ASM("nonmatchings/paf_150_gim_picture", func_0015B49C);
+const float *func_00117ED0( SceGimPicture *picture )
+{
+ if ( picture == 0 ) return 0 ;
+ return picture->m_frame_loop ;
+}
 
-INCLUDE_ASM("nonmatchings/paf_150_gim_picture", func_0015B4AC);
+void func_0015B374( SceGimPicture *picture, float fps )
+{
+ if ( picture == 0 ) return ;
+ picture->m_frame_rate = fps ;
+}
 
-INCLUDE_ASM("nonmatchings/paf_150_gim_picture", func_00117FE0);
+float func_0015B384( SceGimPicture *picture )
+{
+ if ( picture == 0 ) return 0.0f ;
+ return picture->m_frame_rate ;
+}
 
-INCLUDE_ASM("nonmatchings/paf_150_gim_picture", func_0015ACAC);
+void func_0015B3E8( SceGimPicture *picture, float frame )
+{
+ if ( picture == 0 ) return ;
+ picture->m_frame = frame ;
+}
 
-INCLUDE_ASM("nonmatchings/paf_150_gim_picture", func_00118054);
+float func_0015B3F8( SceGimPicture *picture )
+{
+ if ( picture == 0 ) return 0.0f ;
+ return picture->m_frame ;
+}
+
+void func_0015B40C( SceGimPicture *picture, int frame )
+{
+ if ( picture == 0 ) return ;
+ picture->m_image_frame = frame ;
+}
+
+int func_0015B41C( SceGimPicture *picture )
+{
+ if ( picture == 0 ) return 0 ;
+ return picture->m_image_frame ;
+}
+
+void func_0015B430( SceGimPicture *picture, int frame )
+{
+ if ( picture == 0 ) return ;
+ picture->m_image_frame2 = frame ;
+}
+
+int func_0015B440( SceGimPicture *picture )
+{
+ if ( picture == 0 ) return 0 ;
+ return picture->m_image_frame2 ;
+}
+
+void func_0015B454( SceGimPicture *picture, int frame )
+{
+ if ( picture == 0 ) return ;
+ picture->m_palette_frame = frame ;
+}
+
+int func_0015B464( SceGimPicture *picture )
+{
+ if ( picture == 0 ) return 0 ;
+ return picture->m_palette_frame ;
+}
+
+void func_0015B478( SceGimPicture *picture, int frame )
+{
+ if ( picture == 0 ) return ;
+ picture->m_palette_frame = frame ;
+}
+
+int func_0015B488( SceGimPicture *picture )
+{
+ if ( picture == 0 ) return 0 ;
+ return picture->m_palette_frame ;
+}
+
+void func_0015B49C( SceGimPicture *picture, float dissolve )
+{
+ if ( picture == 0 ) return ;
+ picture->m_dissolve = dissolve ;
+}
+
+float func_0015B4AC( SceGimPicture *picture )
+{
+ if ( picture == 0 ) return 0.0f ;
+ return picture->m_dissolve ;
+}
+
+void func_00117FE0( SceGimPicture *picture, const float *crop )
+{
+ if ( picture == 0 ) return ;
+ if ( crop == 0 ) {
+  picture->m_flags &= ~HAS_CROPPING ;
+ } else {
+  memcpy( picture->m_image_crop, crop, sizeof( float ) * 4 ) ;
+  picture->m_flags |= HAS_CROPPING ;
+ }
+}
+
+const float *func_0015ACAC( SceGimPicture *picture )
+{
+ if ( picture == 0 ) return 0 ;
+ if ( !( picture->m_flags & HAS_CROPPING ) ) return 0 ;
+ return picture->m_image_crop ;
+}
+
+static void func_00118054(SceGimPicture *picture)
+{
+	SceGimImageHeader *image;
+	SceGimPaletteHeader *palette;
+
+	picture->m_flags = 0;
+	image = picture->m_image;
+	if (image != 0) {
+		int w;
+		int h;
+		int w2;
+		int h2;
+		int align;
+
+		if (image->level_count >= 2)
+			picture->m_flags |= 1;
+		if (image->frame_count >= 2)
+			picture->m_flags |= 2;
+		w = image->width;
+		h = image->height;
+		w2 = 1 << (32 - __builtin_allegrex_clz(w - 1));
+		h2 = 1 << (32 - __builtin_allegrex_clz(h - 1));
+		if (w != w2 || h != h2) {
+			picture->m_flags |= 0x60;
+			picture->m_image_crop[0] = 0.0f;
+			picture->m_image_crop[1] = 0.0f;
+			picture->m_image_crop[2] = (float)w / (float)w2;
+			picture->m_image_crop[3] = (float)h / (float)h2;
+		}
+		align = image->pitch_align * 8 / image->bpp - 1;
+		picture->m_buf_width = (w + align) & ~align;
+	}
+	palette = picture->m_palette;
+	if (palette != 0) {
+		int count;
+
+		if (palette->level_count >= 2)
+			picture->m_flags |= 4;
+		if (palette->frame_count >= 2)
+			picture->m_flags |= 8;
+		count = palette->width / 16 * palette->level_count;
+		if (palette->format == 3)
+			count *= 2;
+		if (count > 32)
+			count = 32;
+		picture->m_clut_load = count;
+	}
+	if (picture->m_flags & 0xa)
+		picture->m_flags |= 0x10;
+}
+
 #endif

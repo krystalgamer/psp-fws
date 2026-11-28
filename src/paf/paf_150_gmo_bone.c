@@ -1,31 +1,183 @@
-/* lang: c++ */
+/* compiler[150]: 1.6.1 */
+/* cflags[150]: -O2 */
+/* SDK gmo_bone.o (cc1 1.6.1), after psp-compiler-ground decomp_src/umdt/graphics_model/gmo_bone.c */
 #include "common.h"
-#include "paf_decls.h"
 
 #if FW_VERSION == 150
+/* SDK gmo_model library: devkit 0.6.0's src/gmo_model/gmo_bone.c, preprocessed (macros expanded), with the newer
+   revision's SCEGMO_SCALE_3 (0xe1) support: HAS_SCALE_3 flag, vec3_div, flags renumbered */
+#include "paf_gmo_private.h"
+#define g_identity D_00138DB0
+#define g_identity D_00138DB0
+
+extern float D_00017C10[]; /* Weights.0 (func_00154718), Pivot.1 (func_00154AD0) at +0x20 */
+#define Pivot ( *(mat4 *)&D_00017C10[ 8 ] )
+void func_00154718( SceGmoBone *bone ) ;
+static void func_001549BC( SceGmoBone *bone ) ;
+void func_00154AD0( SceGmoBone *bone, SceGmoModel *model ) ;
+
+static _Bool func_00154D0C( SceGmoBone *bone, const int *bones, int n_bones ) ;
+static _Bool func_00154D90( SceGmoBone *bone, const mat4 *offsets, int n_offsets ) ;
+static _Bool func_00154E14( SceGmoBone *bone, const float *weights, int n_weights ) ;
+void func_00154EA4( float *weights, int n_weights, float index ) ;
+
+static mat4 *func_00154F30( mat4 *dst, const mat4 *src1, const mat4 *src2 ) ;
+static vec4 *func_00154FF0( vec4 *dst, const mat4 *src1, const vec4 *src2 ) ;
+static vec3 *func_001550C8( vec3 *dst, const vec3 *src1, const vec3 *src2 ) ;
+vec3 *vec3_div( vec3 *dst, const vec3 *src1, const vec3 *src2 ) ;
+static vec4 *func_00155100( vec4 *dst, const vec4 *src1, float src2 ) ;
+float *func_00155138( float *dst, const float *src1, const float *src2, int dim, float rate ) ;
+
+mat4 *func_001551DC( mat4 *dst, const quat *src ) ;
+quat *func_0015529C( quat *dst, const vec3 *src ) ;
+quat *func_001553B0( quat *dst, const vec3 *src ) ;
+quat *func_001554C0( quat *dst, const quat *src1, const quat *src2, float rate ) ;
+enum {
+ STACK_SCALE_ACTIVE = 0x80000000,
+ LOCAL_MATRIX_DIRTY = 0x40000000,
+ WORLD_MATRIX_DIRTY = 0x20000000,
+
+ HAS_PIVOT = 0x0001,
+ HAS_MULT_MATRIX = 0x0002,
+ HAS_TRANSLATE = 0x0004,
+ HAS_ROTATE = 0x0008,
+ HAS_SCALE = 0x0010,
+ HAS_SCALE_2 = 0x0020,
+ HAS_SCALE_3 = 0x0040,
+ HAS_MORPH_WEIGHTS = 0x0100,
+ HAS_VISIBILITY = 0x0200,
+} ;
+
+enum {
+ ANIM_MODIFIED = 0x0000ffff,
+ ANIM_COMPLETE = 0xffff0000,
+} ;
+
+extern mat4 g_identity;
+
+SceGmoBone *func_001535F8( SceGmoChunk *chunk );
+_Bool sceGmoBoneLoad( SceGmoBone *bone, SceGmoChunk *chunk );
+void func_00153FA4( SceGmoBone *bone );
+void sceGmoBoneDraw( SceGmoBone *bone, SceGmoModel *model );
+void func_001541D4( SceGmoBone *bone, SceGmoModel *model, const int *indices, int n_indices );
+void sceGmoBoneAnimate( SceGmoBone *bone, int type, int idx, const float *val, int cnt, float weight );
+void func_00155A78( SceGmoBone *bone, SceGmoModel *parent );
+SceGmoModel *func_00155A98( SceGmoBone *bone );
+const mat4 *func_00154598( SceGmoBone *bone );
+void func_00154718( SceGmoBone *bone );
+void func_00154AD0( SceGmoBone *bone, SceGmoModel *model );
+void func_00154EA4( float *weights, int n_weights, float index );
+vec3 *vec3_div( vec3 *dst, const vec3 *src1, const vec3 *src2 );
+float *func_00155138( float *dst, const float *src1, const float *src2, int dim, float rate );
+mat4 *func_001551DC( mat4 *dst, const quat *src );
+quat *func_0015529C( quat *dst, const vec3 *src );
+quat *func_001553B0( quat *dst, const vec3 *src );
+quat *func_001554C0( quat *dst, const quat *src1, const quat *src2, float rate );
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 INCLUDE_RODATA("nonmatchings/paf_150_gmo_bone", D_00123EA4);
 
 INCLUDE_ASM("nonmatchings/paf_150_gmo_bone", func_001535F8);
 
-void func_0015383C(struct Unk_func_0015383C_0 *arg0) {
-    s32 temp_v0;
-
-    if ((arg0 == NULL) || (temp_v0 = arg0->unk14 - 1, arg0->unk14 = temp_v0, (temp_v0 != 0))) {
-
-    } else {
-        func_00153FA4();
-        func_0015A118(arg0);
-        func_00151E1C(arg0);
-    }
+void func_0015383C( SceGmoBone *bone )
+{
+ if ( bone == 0 ) return ;
+ if ( -- bone->m_reference == 0 ) {
+  func_00153FA4( bone ) ;
+  func_0015A118( &( bone->m_base ) ) ;
+  func_00151E1C( bone ) ;
+ }
 }
 
-INCLUDE_ASM("nonmatchings/paf_150_gmo_bone", func_00153890);
+SceGmoBone *func_00153890( SceGmoBone *bone, int flags )
+{
+
+ if ( bone == 0 ) return 0 ;
+ if ( !( SCEGMO_DUPLICATE_STRUCTURE & flags )
+   && !( SCEGMO_DUPLICATE_BONE & flags ) ) {
+  bone->m_reference ++ ;
+  return bone ;
+ }
+
+ SceGmoBone *bone2 = func_001535F8( 0 ) ;
+ if ( bone2 == 0 ) return 0 ;
+ func_0015A150( &( bone2->m_base ), &( bone->m_base ) ) ;
+
+ if ( !func_001595F4( &( bone2->m_draw_parts ), bone->m_draw_parts,
+     bone->m_n_draw_parts * sizeof( int ) )
+   || !func_001595F4( &( bone2->m_morph_weights ), bone->m_morph_weights,
+     bone->m_n_morph_weights * sizeof( float ) )
+   || !func_001595F4( &( bone2->m_blend_bones ), bone->m_blend_bones,
+     bone->m_n_blend_bones * sizeof( int ) )
+   || !func_001595F4( &( bone2->m_blend_offsets ), bone->m_blend_offsets,
+     bone->m_n_blend_offsets * sizeof( mat4 ) ) ) {
+  func_0015383C( bone2 ) ;
+  return 0 ;
+ }
+ bone2->m_initial = func_00153890( bone->m_initial, SCEGMO_DUPLICATE_REFERENCE ) ;
+ bone2->m_flags = bone->m_flags ;
+
+ bone2->m_parent_bone = bone->m_parent_bone ;
+ bone2->m_visibility = bone->m_visibility ;
+ bone2->m_pivot = bone->m_pivot ;
+ bone2->m_translate = bone->m_translate ;
+ bone2->m_rotate = bone->m_rotate ;
+ bone2->m_scale = bone->m_scale ;
+
+ bone2->m_local_matrix = bone->m_local_matrix ;
+ bone2->m_stack_matrix = bone->m_stack_matrix ;
+ bone2->m_stack_scale = bone->m_stack_scale ;
+ bone2->m_world_matrix = bone->m_world_matrix ;
+
+ bone2->m_n_draw_parts = bone->m_n_draw_parts ;
+ bone2->m_n_morph_weights = bone->m_n_morph_weights ;
+ bone2->m_n_blend_bones = bone->m_n_blend_bones ;
+ bone2->m_n_blend_offsets = bone->m_n_blend_offsets ;
+
+ bone2->m_anim_flags = bone->m_anim_flags ;
+ memcpy( bone2->m_anim_weights, bone->m_anim_weights, sizeof( bone->m_anim_weights ) ) ;
+ return bone2 ;
+}
 
 INCLUDE_ASM("nonmatchings/paf_150_gmo_bone", func_00153B18);
 
 INCLUDE_ASM("nonmatchings/paf_150_gmo_bone", func_00153FA4);
 
-INCLUDE_ASM("nonmatchings/paf_150_gmo_bone", func_00154020);
+void func_00154020( SceGmoBone *bone, SceGmoModel *model )
+{
+ if ( bone == 0 ) return ;
+ func_00154718( bone ) ;
+ func_001549BC( bone ) ;
+ func_00154AD0( bone, model ) ;
+}
 
 INCLUDE_ASM("nonmatchings/paf_150_gmo_bone", func_0015406C);
 
@@ -33,39 +185,133 @@ INCLUDE_ASM("nonmatchings/paf_150_gmo_bone", func_001541D4);
 
 INCLUDE_ASM("nonmatchings/paf_150_gmo_bone", func_0015432C);
 
-s32 func_00154584(struct Unk_func_00154584_0 *arg0) {
-    s32 var_v0;
-
-    var_v0 = 0;
-    if (arg0 != NULL) {
-        var_v0 = arg0->unk8;
-    }
-    return var_v0;
-}
+INCLUDE_ASM("nonmatchings/paf_150_gmo_bone", func_00154584);
 
 INCLUDE_ASM("nonmatchings/paf_150_gmo_bone", func_00154598);
 
 INCLUDE_ASM("nonmatchings/paf_150_gmo_bone", func_00154718);
 
-INCLUDE_ASM("nonmatchings/paf_150_gmo_bone", func_001549BC);
+void func_001549BC( SceGmoBone *bone )
+{
+ int flags = bone->m_flags ;
+ if ( !( flags & LOCAL_MATRIX_DIRTY ) ) return ;
+ bone->m_flags = flags & ~LOCAL_MATRIX_DIRTY ;
+
+ if ( flags & HAS_MULT_MATRIX ) return ;
+
+ mat4 *local = &( bone->m_local_matrix ) ;
+ if ( flags & HAS_ROTATE ) {
+  func_001551DC( local, &( bone->m_rotate ) ) ;
+ } else {
+  *local = g_identity ;
+ }
+ if ( flags & HAS_SCALE ) {
+  func_00155100( &( local->x ), &( local->x ), bone->m_scale.x ) ;
+  func_00155100( &( local->y ), &( local->y ), bone->m_scale.y ) ;
+  func_00155100( &( local->z ), &( local->z ), bone->m_scale.z ) ;
+ }
+ if ( flags & HAS_TRANSLATE ) {
+  *(vec3 *)&( local->w ) = bone->m_translate ;
+ }
+}
 
 INCLUDE_ASM("nonmatchings/paf_150_gmo_bone", func_00154AD0);
 
-INCLUDE_ASM("nonmatchings/paf_150_gmo_bone", func_00154D0C);
+_Bool func_00154D0C( SceGmoBone *bone, const int *bones, int n_bones )
+{
+ if ( bone->m_n_blend_bones != n_bones ) {
+  int size = sizeof( int ) * n_bones ;
+  if ( !func_0015952C( &( bone->m_blend_bones ), size ) ) {
+   bone->m_n_blend_bones = 0 ;
+   return 0 ;
+  }
+  bone->m_n_blend_bones = n_bones ;
+ }
+ if ( bones != 0 ) {
+  memcpy( bone->m_blend_bones, bones, sizeof( int ) * n_bones ) ;
+ }
+ return 1 ;
+}
 
-INCLUDE_ASM("nonmatchings/paf_150_gmo_bone", func_00154D90);
+_Bool func_00154D90( SceGmoBone *bone, const mat4 *offsets, int n_offsets )
+{
+ if ( bone->m_n_blend_offsets != n_offsets ) {
+  int size = sizeof( mat4 ) * n_offsets ;
+  if ( !func_0015952C( &( bone->m_blend_offsets ), size ) ) {
+   bone->m_n_blend_offsets = 0 ;
+   return 0 ;
+  }
+  bone->m_n_blend_offsets = n_offsets ;
+ }
+ if ( offsets != 0 ) {
+  memcpy( bone->m_blend_offsets, offsets, sizeof( mat4 ) * n_offsets ) ;
+ }
+ return 1 ;
+}
 
-INCLUDE_ASM("nonmatchings/paf_150_gmo_bone", func_00154E14);
+_Bool func_00154E14( SceGmoBone *bone, const float *weights, int n_weights )
+{
+ if ( n_weights > (8) ) n_weights = (8) ;
+ if ( bone->m_n_morph_weights < n_weights ) {
+  int size = sizeof( float ) * n_weights ;
+  if ( !func_0015952C( &( bone->m_morph_weights ), size ) ) {
+   bone->m_n_morph_weights = 0 ;
+   return 0 ;
+  }
+  bone->m_n_morph_weights = n_weights ;
+ }
+ if ( weights != 0 ) {
+  memcpy( bone->m_morph_weights, weights, sizeof( float ) * n_weights ) ;
+ }
+ return 1 ;
+}
 
 INCLUDE_ASM("nonmatchings/paf_150_gmo_bone", func_00154EA4);
 
-INCLUDE_ASM("nonmatchings/paf_150_gmo_bone", func_00154F30);
+mat4 *func_00154F30( mat4 *dst, const mat4 *src1, const mat4 *src2 )
+{
+ mat4 tmp ;
+ if ( src1 == dst ) {
+  tmp = *src1 ;
+  src1 = &tmp ;
+ }
+ func_00154FF0( &( dst->x ), src1, &( src2->x ) ) ;
+ func_00154FF0( &( dst->y ), src1, &( src2->y ) ) ;
+ func_00154FF0( &( dst->z ), src1, &( src2->z ) ) ;
+ func_00154FF0( &( dst->w ), src1, &( src2->w ) ) ;
+ return dst ;
+}
 
-INCLUDE_ASM("nonmatchings/paf_150_gmo_bone", func_00154FF0);
+vec4 *func_00154FF0( vec4 *dst, const mat4 *src1, const vec4 *src2 )
+{
+ float x = src2->x ;
+ float y = src2->y ;
+ float z = src2->z ;
+ float w = src2->w ;
+ const float *m = (const float *)src1 ;
+ dst->x = m[ 0 ] * x + m[ 4 ] * y + m[ 8 ] * z + m[ 12 ] * w ;
+ dst->y = m[ 1 ] * x + m[ 5 ] * y + m[ 9 ] * z + m[ 13 ] * w ;
+ dst->z = m[ 2 ] * x + m[ 6 ] * y + m[ 10 ] * z + m[ 14 ] * w ;
+ dst->w = m[ 3 ] * x + m[ 7 ] * y + m[ 11 ] * z + m[ 15 ] * w ;
+ return dst ;
+}
 
-INCLUDE_ASM("nonmatchings/paf_150_gmo_bone", func_001550C8);
+vec3 *func_001550C8( vec3 *dst, const vec3 *src1, const vec3 *src2 )
+{
+ dst->x = src1->x * src2->x ;
+ dst->y = src1->y * src2->y ;
+ dst->z = src1->z * src2->z ;
+ return dst ;
+}
 
-INCLUDE_ASM("nonmatchings/paf_150_gmo_bone", func_00155100);
+vec4 *func_00155100( vec4 *dst, const vec4 *src1, float src2 )
+{
+ dst->x = src1->x * src2 ;
+ dst->y = src1->y * src2 ;
+ dst->z = src1->z * src2 ;
+ dst->w = src1->w * src2 ;
+ return dst ;
+}
 
 INCLUDE_ASM("nonmatchings/paf_150_gmo_bone", func_00155138);
 
@@ -76,4 +322,5 @@ INCLUDE_ASM("nonmatchings/paf_150_gmo_bone", func_0015529C);
 INCLUDE_ASM("nonmatchings/paf_150_gmo_bone", func_001553B0);
 
 INCLUDE_ASM("nonmatchings/paf_150_gmo_bone", func_001554C0);
+
 #endif
