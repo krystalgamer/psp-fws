@@ -12068,7 +12068,10 @@ void func_00023C44(struct Unk_func_00023C44_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/vshmain", func_00023CB8);
 
-INCLUDE_ASM("nonmatchings/vshmain", func_00023DDC);
+void func_00023DDC(M2C_UNK **arg0) {
+    *arg0 = &D_0002B928;
+    func_0000E07C((u8 *) arg0 + 0x20);
+}
 
 INCLUDE_ASM("nonmatchings/vshmain", func_00023E04);
 

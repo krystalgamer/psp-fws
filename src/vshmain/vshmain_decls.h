@@ -1056,6 +1056,7 @@ void func_00023AF4(struct Unk_func_00023AF4_0 *arg0, s32 arg1);
 M2C_UNK func_00023B28(void *);
 void func_00023C44(struct Unk_func_00023C44_0 *arg0);
 s32 func_00023CB8(s32, s32);
+void func_00023DDC(M2C_UNK **arg0);
 s32 func_00023E40(struct Unk_func_00023E40_0 *arg0);
 s32 func_00023E48(struct Unk_func_00023E48_0 *arg0);
 s32 func_00023E50(struct Unk_func_00023E50_0 *arg0);
