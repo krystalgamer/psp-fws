@@ -15,6 +15,7 @@ options:
   cache_path: tmp/build/201/.splat_cache.fatmsmod
   symbol_addrs_path:
     - config/201/symbol_addrs.fatmsmod.txt
+    - config/201/func_starts.fatmsmod.txt
     - tmp/build/201/prx_syms.fatmsmod.txt
   reloc_addrs_path: [tmp/build/201/reloc_addrs.fatmsmod.txt]
   asset_path: tmp/assets/201/fatmsmod
@@ -53,6 +54,9 @@ segments:
     vram: 0x0
     subsegments:
       - [0x80, c, fatmsmod]
+      - [0x476C, c, fatmsmod_pf]
+      - [0x71E4, c, fatmsmod_libc]
+      - [0x8CEC, c, fatmsmod_prfile]
       - { start: 0x23420, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x235C8, type: prxpad, order: .text }
       - { start: 0x235D0, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
@@ -65,6 +69,9 @@ segments:
       - { start: 0x23700, type: rodata, name: resident, linker_section: .rodata.sceResident }
       - { start: 0x23814, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - [0x238E8, .rodata, fatmsmod]
+      - [0x23FAC, .rodata, fatmsmod_pf]
+      - [0x243DC, .rodata, fatmsmod_libc]
+      - [0x24B08, .rodata, fatmsmod_prfile]
   - name: fatmsmod_seg1
     type: code
     start: 0x2B380
