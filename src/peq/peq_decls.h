@@ -4,6 +4,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#define IS_USER_ADDR(p) (((u32)(p) >> 31) ^ 1)
+
 
 s32 func_00000238(s32 ret);
 void sceKernelDcacheInvalidateRange(const void *p, u32 size);

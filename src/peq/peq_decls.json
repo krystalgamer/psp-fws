@@ -9,5 +9,8 @@
   "sceMeWrapper_driver_D1EA3DFD": "s32 sceMeWrapper_driver_D1EA3DFD(s32 cmd, ...);",
   "scePeqEntry": "s32 scePeqEntry(void);"
  },
+ "types": {
+  "IS_USER_ADDR": "#define IS_USER_ADDR(p) (((u32)(p) >> 31) ^ 1)"
+ },
  "vars": {}
 }

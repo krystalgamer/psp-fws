@@ -90,7 +90,23 @@ INCLUDE_ASM("nonmatchings/peq", scePEQ_FC45514B);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/peq", scePeqProc);
+s32 scePeqProc(s32 *buf, void *in, void *out) {
+    u32 oldK1 = shiftK1();
+    s32 ret;
+
+    ret = (k1IsUserMode() && IS_USER_ADDR((u32)in | ((u32)in + 0x4000)) == 0)
+        || (k1IsUserMode() && IS_USER_ADDR((u32)out | ((u32)out + 0x4000)) == 0);
+    if (ret) {
+        setK1(oldK1);
+        return 0x80000023;
+    }
+    sceKernelDcacheWritebackRange(in, buf[0] * buf[1]);
+    sceKernelDcacheInvalidateRange(out, buf[0] * buf[2]);
+    ret = sceMeWrapper_driver_3D5F109C(0x122, buf + 4, in, out);
+    ret = func_00000238(ret);
+    setK1(oldK1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 201
