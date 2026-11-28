@@ -3357,14 +3357,14 @@ s32 func_00008A84(void *arg0, s32 arg1, s32 *arg2) {
 #endif
 
 #if FW_VERSION < 150
-static inline void func_00008AF8_wr(SceWlanBus *bus, u32 v) {
+static inline void busWriteData(SceWlanBus *bus, u32 v) {
     s32 intr = sceKernelCpuSuspendIntr();
 
     *bus->reg10 = v;
     sceKernelCpuResumeIntrWithSync(intr);
 }
 
-static inline void func_00008AF8_wait(SceWlanBus *bus, s32 ms) {
+static inline void busWaitFifo(SceWlanBus *bus, s32 ms) {
     u32 timeout = ms * 1000;
     u32 bits;
     s32 intr;
@@ -3411,14 +3411,62 @@ s32 func_00008AF8(SceWlanBus *bus, u32 *data, s32 unused) {
     intr = sceKernelCpuSuspendIntr();
     *bus->cmdReg = 0x9007;
     sceKernelCpuResumeIntrWithSync(intr);
-    func_00008AF8_wait(bus, 1);
-    func_00008AF8_wr(bus, data[0]);
-    func_00008AF8_wait(bus, 1);
-    func_00008AF8_wr(bus, data[1]);
+    busWaitFifo(bus, 1);
+    busWriteData(bus, data[0]);
+    busWaitFifo(bus, 1);
+    busWriteData(bus, data[1]);
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/wlan", func_00008CC8);
+static inline u32 busReadData(SceWlanBus *bus) {
+    s32 intr = sceKernelCpuSuspendIntr();
+    u32 v = *bus->reg10;
+
+    sceKernelCpuResumeIntrWithSync(intr);
+    return v;
+}
+
+static inline void busWriteCmd(SceWlanBus *bus, u32 v) {
+    s32 intr = sceKernelCpuSuspendIntr();
+
+    *bus->cmdReg = v;
+    sceKernelCpuResumeIntrWithSync(intr);
+}
+
+s32 func_00008CC8(SceWlanBus *bus, u8 *buf, u32 len, u32 unused) {
+    s32 intr;
+    s32 n;
+    s32 i;
+    u32 w[2];
+
+    intr = sceKernelCpuSuspendIntr();
+    *bus->reg |= 0xA00;
+    sceKernelCpuResumeIntrWithSync(intr);
+    for (;;) {
+        u32 st;
+
+        intr = sceKernelCpuSuspendIntr();
+        st = *bus->reg;
+        sceKernelCpuResumeIntrWithSync(intr);
+        if ((st & 0x200) == 0)
+            break;
+        sceKernelDelayThread(10000);
+    }
+    intr = sceKernelCpuSuspendIntr();
+    *bus->reg &= ~0x100;
+    sceKernelCpuResumeIntrWithSync(intr);
+    busWriteCmd(bus, len | 0x5000);
+    n = (len >> 3) + ((len & 7) != 0);
+    for (i = 0; i < n; i++) {
+        busWaitFifo(bus, 1);
+        w[0] = busReadData(bus);
+        busWaitFifo(bus, 1);
+        w[1] = busReadData(bus);
+        *(SceWlanBytes4 *)&buf[i * 8] = *(SceWlanBytes4 *)&w[0];
+        *(SceWlanBytes4 *)&buf[i * 8 + 4] = *(SceWlanBytes4 *)&w[1];
+    }
+    return len;
+}
 
 s32 func_00008EEC(SceWlanBus *bus, s32 unused, u32 val) {
     s32 intr;
