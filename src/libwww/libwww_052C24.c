@@ -8449,9 +8449,7 @@ void func_000C0508(s32 *arg0) {
     *arg0 = 0;
 }
 
-#if FW_VERSION != 303
-INCLUDE_ASM("nonmatchings/libwww_052C24", func_000C0540);
-#else
+#if FW_VERSION >= 271
 void func_000C0540(s32 *arg0, s32 arg1) {
     s32 temp_v0;
 
@@ -8461,6 +8459,8 @@ void func_000C0540(s32 *arg0, s32 arg1) {
         sceHVNetfront_Module_08549708(*arg0);
     }
 }
+#else
+INCLUDE_ASM("nonmatchings/libwww_052C24", func_000C0540);
 #endif
 
 s32 func_000C059C(void) {
@@ -8487,9 +8487,7 @@ s32 func_000C0668(s32 *arg0) {
 
 INCLUDE_RODATA("nonmatchings/libwww_052C24", D_000E1148);
 
-#if FW_VERSION != 303
-INCLUDE_ASM("nonmatchings/libwww_052C24", func_000C069C);
-#else
+#if FW_VERSION >= 271
 void func_000C069C(void **arg0) {
     void *sp0;
     struct Unk_func_000C069C_temp_s0 *temp_s0;
@@ -8504,6 +8502,8 @@ void func_000C069C(void **arg0) {
         sceHVWWW_Library_24AAD78B(arg0, temp_s0->unk0->unk0);
     }
 }
+#else
+INCLUDE_ASM("nonmatchings/libwww_052C24", func_000C069C);
 #endif
 
 INCLUDE_ASM("nonmatchings/libwww_052C24", func_000C0720);
