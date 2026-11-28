@@ -311,7 +311,14 @@ INCLUDE_ASM("nonmatchings/sysmem", func_00000E18);
 
 INCLUDE_ASM("nonmatchings/sysmem", func_00000CC0);
 
-INCLUDE_ASM("nonmatchings/sysmem", func_00000D30);
+s32 func_00000D30(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+    void *addr = __builtin_va_arg(ap, void *);
+    s32 ret = _FreeHeapMemory(UID_CB_TO_DATA(uid, g_HeapType, SceSysmemHeap), addr);
+    if (ret != 0) {
+        return ret;
+    }
+    return uid->uid;
+}
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/sysmem", func_00000D80);
@@ -885,7 +892,15 @@ u32 func_00001CC0(SceUID id) {
     return blk->addr;
 }
 
-INCLUDE_ASM("nonmatchings/sysmem", func_00001D10);
+u32 func_00001D10(SceUID id) {
+    SceSysmemUidCB *uid;
+    SceSysmemMemoryBlock *blk;
+    if (sceKernelGetUIDcontrolBlockWithType(id, g_MemBlockType, &uid) != 0) {
+        return -1;
+    }
+    blk = UID_CB_TO_DATA(uid, g_MemBlockType, SceSysmemMemoryBlock);
+    return blk->size;
+}
 
 SceUID func_00001D60(u32 addr) {
     SceSysmemUidCB *cur;
@@ -898,7 +913,16 @@ SceUID func_00001D60(u32 addr) {
     return -1;
 }
 
-INCLUDE_ASM("nonmatchings/sysmem", func_00001DC8);
+SceUID func_00001DC8(u32 addr) {
+    SceSysmemMemoryPartition *part = func_0000109C(addr);
+    SceSysmemUidCB *cur;
+    for (cur = g_PartType->PARENT0; cur != g_PartType; cur = cur->PARENT0) {
+        if (UID_CB_TO_DATA(cur, g_PartType, SceSysmemMemoryPartition) == part) {
+            return cur->uid;
+        }
+    }
+    return -1;
+}
 
 INCLUDE_ASM("nonmatchings/sysmem", func_00001E2C);
 #endif
@@ -1345,7 +1369,12 @@ INCLUDE_ASM("nonmatchings/sysmem", func_0000405C);
 INCLUDE_ASM("nonmatchings/sysmem", func_000041A8);
 #endif
 
-INCLUDE_ASM("nonmatchings/sysmem", func_00004A38);
+s32 func_00004A38(SceSysmemLowheap *lowh) {
+    if (lowh == NULL || lowh->addr != (u32)lowh - 1) {
+        return 0;
+    }
+    return lowh->busyBlocks == 0;
+}
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_000048E0(void *arg0) {
@@ -1463,7 +1492,14 @@ s32 func_0000435C(void *arg0) {
     return ((((u32) (M2C_FIELD(arg0, s32 *, 4) - 0x10) >> 3) - M2C_FIELD(arg0, s32 *, 8)) * 8) - 8;
 }
 
-INCLUDE_ASM("nonmatchings/sysmem", func_0000437C);
+void func_0000437C(void) {
+    *(volatile u32 *)0xBC000030 = 0;
+    *(volatile u32 *)0xBC000034 = 0;
+    *(volatile u32 *)0xBC000038 = 0x400;
+    *(volatile u32 *)0xBC00003C = 0x4000000;
+    *(volatile u32 *)0xBC000040 = 0;
+    *(volatile u32 *)0xBC000044 &= ~0x60;
+}
 
 INCLUDE_ASM("nonmatchings/sysmem", func_000043DC);
 
