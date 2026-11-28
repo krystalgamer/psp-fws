@@ -178,10 +178,15 @@ typedef struct {
     s32 connIndex;              /* 0x7D0 */
     s32 error;                  /* 0x7D4 */
     s32 unk7D8;                 /* 0x7D8 */
-    u32 idle : 1;               /* 0x7DC bit 0 */
-    u32 linkUp : 1;             /* 0x7DC bit 1 */
-    u32 exitReq : 1;            /* 0x7DC bit 2 */
-    u32 flags7DC : 29;
+    union {
+        struct {
+            u32 idle : 1;       /* 0x7DC bit 0 */
+            u32 linkUp : 1;     /* 0x7DC bit 1 */
+            u32 exitReq : 1;    /* 0x7DC bit 2 */
+            u32 : 29;
+        };
+        u32 flags;              /* 0x7DC */
+    };
     s32 unk7E0;                 /* 0x7E0 */
     SceNetApctlNetConf conf;    /* 0x7E4 */
 #if FW_VERSION >= 300
@@ -634,6 +639,7 @@ extern SceNetApctlCtx *D_00008B34;
 extern SceNetDhcpCtx D_00008B38;
 extern SceNetApctlHandlerEntry D_00008B80[2];
 extern SceNetApctlHandlerEntry D_00008B98[1]; /* 1.50+ internal handler */
+extern s32 (*D_00010510[])(SceNetApctlCtx *ctx, s32 prev, s32 *state, s32 *event);
 extern char D_00010A8C[]; /* "wlan" */
 extern u8 D_00010ADC[4]; /* DHCP magic cookie 63 82 53 63 */
 extern s32 D_00011710;
@@ -710,6 +716,7 @@ s32 func_00001940(SceNetApctlCtx *ctx);
 s32 func_00001A68(SceNetApctlCtx *ctx);
 s32 func_00001BB0(SceNetApctlCtx *ctx);
 s32 func_00001BC0(void);
+s32 func_00001C3C(SceNetApctlCtx *ctx, s32 prev);
 s32 func_00001C54(SceNetApctlCtx *ctx);
 void func_00001D84(SceNetApctlCtx *ctx);
 void func_00001DB8(SceNetApctlCtx *ctx);
