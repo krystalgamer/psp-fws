@@ -327,9 +327,27 @@ s32 func_000018E4(struct Unk_func_000018E4_0 *arg0) {
 }
 #endif
 
+#if FW_VERSION < 271
+void func_0000193C(void) {
+    if (D_00002720.powerLocked == 0) {
+        sceKernelPowerLock(0);
+        D_00002720.powerLocked = 1;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/sircs", func_0000193C);
+#endif
 
+#if FW_VERSION < 271
+void func_00001980(void) {
+    if (D_00002720.powerLocked != 0) {
+        sceKernelPowerUnlock(0);
+        D_00002720.powerLocked = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/sircs", func_00001980);
+#endif
 
 INCLUDE_ASM("nonmatchings/sircs", func_000019C0);
 
@@ -407,9 +425,13 @@ void func_00001B6C(void) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/sircs", func_00001B88);
+s32 func_00001B88(s32 unused, s32 a, s32 b) {
+    return func_00001DDC(a, b);
+}
 
-INCLUDE_ASM("nonmatchings/sircs", func_00001BA8);
+s32 func_00001BA8(s32 unused, s32 a, s32 b) {
+    return func_00001EEC(a, b);
+}
 
 INCLUDE_ASM("nonmatchings/sircs", func_00001BC8);
 
@@ -421,7 +443,13 @@ INCLUDE_ASM("nonmatchings/sircs", func_00001DDC);
 
 INCLUDE_ASM("nonmatchings/sircs", func_00001EEC);
 
-INCLUDE_ASM("nonmatchings/sircs", func_00002018);
+s32 func_00002018(s32 unused, s32 arg) {
+    volatile u32 *hw = (volatile u32 *)0xBE540000;
+
+    hw[17] = hw[16];
+    func_00002140(arg);
+    return -1;
+}
 
 INCLUDE_ASM("nonmatchings/sircs", func_00002044);
 

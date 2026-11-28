@@ -11,6 +11,11 @@ struct D_00002770_s {
     volatile s32 unk20;
 };
 
+typedef struct {
+    u32 unk0[5];
+    s32 powerLocked;
+} SceSircs; /* partial */
+
 struct Unk_func_000018E4_0 {
     u8 pad0[0x4C];
     s32 unk4C;
@@ -23,6 +28,7 @@ extern s32 D_00002148;
 extern s32 D_00002160;
 extern s32 D_000026A8;
 extern M2C_UNK D_000026E0;
+extern SceSircs D_00002720;
 extern s32 D_00002724;
 extern s32 D_00002728;
 extern s32 D_00002768;
@@ -47,7 +53,7 @@ void func_00001524(void);
 void func_00001540(void);
 s32 func_00001718(void);
 s32 func_000018E4(struct Unk_func_000018E4_0 *arg0);
-s32 func_00001980(void);
+void func_00001980(void);
 s32 func_000019C0(void);
 s32 func_00001A74(void);
 void func_00001A80(s32 arg0);
@@ -58,6 +64,9 @@ void func_00001B50(void);
 void func_00001B6C(void);
 s32 func_00001C34(void);
 s32 func_00001D5C(void);
+s32 func_00001DDC(s32 a, s32 b);
+s32 func_00001EEC(s32 a, s32 b);
+s32 func_00002140(s32 a);
 s32 module_reboot_before(void);
 M2C_UNK sceGpioPortSet(M2C_UNK);
 M2C_UNK sceIoAddDrv(M2C_UNK *);
