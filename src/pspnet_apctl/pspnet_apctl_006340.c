@@ -2,7 +2,7 @@
 /* cflags[271]: -O2 -frename-registers -mext */
 /* cflags[250,260,201]: -O2 -frename-registers */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
-/* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -Os -frename-registers -mext */
+/* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
 /* cflags[100,102,103,150,151,152]: -O2 -frename-registers */
 /* cflags: -Os -frename-registers */
 #include "common.h"
@@ -595,13 +595,10 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00008834);
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00008BE0);
 
 s32 func_00008E00(void) {
-    s32 var_v0;
-
-    var_v0 = 0x8041030B;
-    if (D_00013F20 != NULL) {
-        var_v0 = sceKernelSignalSema(D_00013F20->sema, 1);
+    if (D_00013F20 == NULL) {
+        return 0x8041030B;
     }
-    return var_v0;
+    return sceKernelSignalSema(D_00013F20->sema, 1);
 }
 #endif
 
