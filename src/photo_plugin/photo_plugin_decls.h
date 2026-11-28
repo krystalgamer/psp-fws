@@ -577,12 +577,14 @@ struct Unk_vt_func_0002550C_arg1 {
 typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
-typedef struct Class_00025020 {
+typedef struct Class_00025020 Class_00025020;
+typedef struct Class_000250D0 Class_000250D0;
+struct Class_00025020 {
     void *vptr;
-} Class_00025020;
-typedef struct Class_000250D0 {
+};
+struct Class_000250D0 {
     void *vptr;
-} Class_000250D0;
+};
 #endif
 
 extern s32 D_00022E94;
@@ -635,6 +637,8 @@ extern M2C_UNK D_000316C0;
 extern M2C_UNK D_00031750;
 extern s32 D_00031AEC;
 extern s32 D_00031B30;
+extern void *D_00031B38;
+extern void *D_00031B3C;
 extern struct Unk_D_00031B40 *D_00031B40;
 extern struct Unk_D_00031B84 *D_00031B84;
 extern u8 D_00031BB9;
@@ -677,6 +681,7 @@ extern M2C_UNK func_00011470;
 extern s32 func_0001AD40;
 extern s32 func_0001C96C;
 extern s32 func_0001D000;
+extern M2C_UNK func_00025028;
 extern M2C_UNK func_00026590;
 
 s32 Heap_Create(M2C_UNK, s32, s32);
@@ -725,15 +730,23 @@ void *_Znwj(M2C_UNK);
 M2C_UNK func_00000000(...);
 void func_0000015C(s32 arg0);
 void func_000004EC(s32 arg0);
+void func_0000076C(s32 arg0, void *arg1);
+void func_00000984(s32 arg0, void *arg1);
 void func_000009D0(s32 arg0);
+void func_00000B28(s32 arg0, void *arg1);
 void func_00000D2C(s32 arg0);
 void func_00000EBC(s32 arg0);
 void func_00000FC0(void);
+void func_0000104C(s32 arg0, void *arg1);
+void func_000014D4(s32 arg0, void *arg1);
 void func_000015B0(s32 arg0, s32 arg1);
 void func_000015D4(s32 arg0, s32 arg1);
 void func_000015F8(s32 arg0, s32 arg1);
 void func_0000161C(s32 arg0, s32 arg1);
 s32 func_00001640(s32, s32, s32, s32);
+void func_00001F80(s32 arg0, void *arg1);
+void func_0000215C(s32 arg0, void *arg1);
+void func_000021A0(s32 arg0, void *arg1);
 void func_000022C8(s32 arg0, void *arg1);
 void func_00002314(s32 arg0, void *arg1);
 void func_00002360(s32 arg0, void *arg1);
@@ -930,6 +943,7 @@ void func_00011578(M2C_UNK **arg0);
 void func_000115A0(M2C_UNK **arg0);
 void func_000115B0(M2C_UNK **arg0);
 void func_000115D8(M2C_UNK **arg0);
+s32 func_00011848(void);
 s32 func_00011B28(void);
 s32 func_00011E20(s32, s32, s32);
 void func_0001206C(struct Unk_func_0001206C_0 *arg0, struct Unk_vt_func_0001206C_arg1 **arg1);
@@ -1032,11 +1046,13 @@ void func_0001B52C(s32 arg0);
 void func_0001B674(struct Unk_func_0001B674_0 *arg0);
 s32 func_0001B718(s32);
 void func_0001B74C(struct Unk_func_0001B74C_0 *arg0);
+s32 func_0001B778(s32);
 s32 func_0001B7B4(s32);
 void func_0001B880(s32 arg0, s32 arg1);
 void func_0001B8BC(void);
 s32 func_0001BD20(s32);
 void func_0001BDB4(struct Unk_func_0001BDB4_0 *arg0, s32 arg1);
+s32 func_0001BE10(s32);
 s32 func_0001C054(void *arg0);
 s32 func_0001C3E0(void **arg0);
 void func_0001C81C(struct Unk_func_0001BDB4_0 *arg0);
@@ -1050,6 +1066,7 @@ void func_0001CEE4(s32 arg0, s32 arg1, s32 arg2);
 void func_0001CF54(void ***);
 void func_0001D0BC(s32 arg0);
 void func_0001D0D8(s32 arg0);
+s32 func_0001D144(s32);
 M2C_UNK func_0001D298(...);
 void func_0001D8DC(void **arg0, s32 arg1, s32 arg2);
 s32 func_0001DABC(s32, s32);
@@ -1133,11 +1150,12 @@ void func_00024C4C(struct Unk_func_00024C4C_0 *arg0, struct Unk_vt_func_00024C4C
 void func_00024CB8(struct Unk_func_00024CB8_0 *arg0);
 M2C_UNK func_00024CFC(void *);
 void func_00024FA0(s32 arg0, M2C_UNK arg1);
-M2C_UNK func_00024FC4(M2C_UNK, s32);
+s32 func_00024FC4(s32 arg0, s32 arg1);
 void func_0002522C(struct Unk_func_0001036C_0 *arg0);
 void func_0002550C(struct Unk_func_0002550C_0 *arg0, struct Unk_vt_func_0002550C_arg1 **arg1);
 void func_00025584(struct Unk_func_00025584_0 *arg0);
 M2C_UNK func_000255C8(void *, void **);
+void func_00025900(s32 arg0, s32 arg1, Unk_func_0002591C_0 *arg2);
 void func_0002591C(struct Unk_func_0002591C_0 *arg0, s32 arg1);
 s32 func_00025948(void *arg0);
 s32 func_00025950(void *arg0);
@@ -1163,8 +1181,9 @@ s32 func_0002687C(void);
 s32 func_000269D8(s32);
 s32 func_00026CEC(void *arg0);
 void func_00026D98(void);
-M2C_UNK func_00027044(s32);
+s32 func_00027044(s32 arg0);
 s32 func_00027590(void);
+s32 func_00027600(s32, s32, s32, s32, s32, s32, s32);
 s32 func_00027978(s32, u8, s32, M2C_UNK);
 s32 func_00027FD0(struct Unk_func_00027FD0_0 *arg0, M2C_UNK arg1);
 s32 func_00028090(s32);
