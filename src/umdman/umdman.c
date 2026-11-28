@@ -980,7 +980,26 @@ INCLUDE_ASM("nonmatchings/umdman", func_00002178);
 #endif
 
 #if FW_VERSION < 150 || (FW_VERSION >= 201 && FW_VERSION < 271)
-INCLUDE_ASM("nonmatchings/umdman", func_00002358);
+s32 func_00002358(SceUmdDrive *drive, SceUmdModeParam *param) {
+    s32 ret = 0x80010016;
+
+    if (drive == NULL || drive->cmd == NULL || param == NULL)
+        return ret;
+    drive->cmd->buf[0] = 0x55;
+    ret = 0;
+    drive->cmd->buf[1] = param->unk0;
+    drive->cmd->buf[2] = 0;
+    drive->cmd->buf[3] = 0;
+    drive->cmd->buf[4] = 0;
+    drive->cmd->buf[5] = 0;
+    drive->cmd->buf[6] = 0;
+    drive->cmd->buf[7] = param->size >> 8;
+    drive->cmd->buf[8] = param->size;
+    drive->cmd->buf[9] = 0;
+    drive->cmd->buf[10] = 0;
+    drive->cmd->buf[11] = 0;
+    return ret;
+}
 
 s32 func_0000242C(SceUmdDrive *drive, u32 size) {
     s32 ret = 0x80010016;
@@ -1048,15 +1067,110 @@ end:
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/umdman", func_00002654);
+s32 func_00002654(SceUmdDrive *drive, u8 *param) {
+    s32 ret = 0x80010016;
 
-INCLUDE_ASM("nonmatchings/umdman", func_00002724);
+    if (drive == NULL || drive->cmd == NULL || param == NULL)
+        return ret;
+    drive->cmd->buf[0] = 0x12;
+    ret = 0;
+    drive->cmd->buf[1] = param[0];
+    drive->cmd->buf[2] = param[1];
+    drive->cmd->buf[3] = 0;
+    drive->cmd->buf[4] = param[2];
+    drive->cmd->buf[5] = 0;
+    drive->cmd->buf[6] = 0;
+    drive->cmd->buf[7] = 0;
+    drive->cmd->buf[8] = 0;
+    drive->cmd->buf[9] = 0;
+    drive->cmd->buf[10] = 0;
+    drive->cmd->buf[11] = 0;
+    return ret;
+}
 
-INCLUDE_ASM("nonmatchings/umdman", func_00002800);
+s32 func_00002724(SceUmdDrive *drive, u16 *param) {
+    s32 ret = 0x80010016;
 
-INCLUDE_ASM("nonmatchings/umdman", func_000028D8);
+    if (drive == NULL || drive->cmd == NULL || param == NULL)
+        return ret;
+    drive->cmd->buf[0] = 0x46;
+    ret = 0;
+    drive->cmd->buf[1] = ((u8 *)param)[4];
+    drive->cmd->buf[2] = param[1] >> 8;
+    drive->cmd->buf[3] = param[1];
+    drive->cmd->buf[4] = 0;
+    drive->cmd->buf[5] = 0;
+    drive->cmd->buf[6] = 0;
+    drive->cmd->buf[7] = param[0] >> 8;
+    drive->cmd->buf[8] = param[0];
+    drive->cmd->buf[9] = 0;
+    drive->cmd->buf[10] = 0;
+    drive->cmd->buf[11] = 0;
+    return ret;
+}
 
-INCLUDE_ASM("nonmatchings/umdman", func_000029AC);
+s32 func_00002800(SceUmdDrive *drive, u16 *param) {
+    s32 ret = 0x80010016;
+
+    if (drive == NULL || drive->cmd == NULL || param == NULL)
+        return ret;
+    drive->cmd->buf[0] = 0x4A;
+    ret = 0;
+    drive->cmd->buf[1] = ((u8 *)param)[3] & 1;
+    drive->cmd->buf[2] = 0;
+    drive->cmd->buf[3] = 0;
+    drive->cmd->buf[4] = ((u8 *)param)[2];
+    drive->cmd->buf[5] = 0;
+    drive->cmd->buf[6] = 0;
+    drive->cmd->buf[7] = param[0] >> 8;
+    drive->cmd->buf[8] = param[0];
+    drive->cmd->buf[9] = 0;
+    drive->cmd->buf[10] = 0;
+    drive->cmd->buf[11] = 0;
+    return ret;
+}
+
+s32 func_000028D8(SceUmdDrive *drive, u16 *param) {
+    s32 ret = 0x80010016;
+
+    if (drive == NULL || drive->cmd == NULL || param == NULL)
+        return ret;
+    drive->cmd->buf[0] = 0xB6;
+    ret = 0;
+    drive->cmd->buf[1] = 0;
+    drive->cmd->buf[2] = 0;
+    drive->cmd->buf[3] = 0;
+    drive->cmd->buf[4] = 0;
+    drive->cmd->buf[5] = 0;
+    drive->cmd->buf[6] = 0;
+    drive->cmd->buf[7] = 0;
+    drive->cmd->buf[8] = ((u8 *)param)[1];
+    drive->cmd->buf[9] = param[3] >> 8;
+    drive->cmd->buf[10] = param[3];
+    drive->cmd->buf[11] = 0;
+    return ret;
+}
+
+s32 func_000029AC(SceUmdDrive *drive, SceUmdModeParam *param) {
+    s32 ret = 0x80010016;
+
+    if (drive == NULL || drive->cmd == NULL || param == NULL)
+        return ret;
+    drive->cmd->buf[0] = 0x5A;
+    ret = 0;
+    drive->cmd->buf[1] = param->unk0;
+    drive->cmd->buf[2] = param->pageCode;
+    drive->cmd->buf[3] = 0;
+    drive->cmd->buf[4] = 0;
+    drive->cmd->buf[5] = 0;
+    drive->cmd->buf[6] = 0;
+    drive->cmd->buf[7] = param->size >> 8;
+    drive->cmd->buf[8] = param->size;
+    drive->cmd->buf[9] = 0;
+    drive->cmd->buf[10] = 0;
+    drive->cmd->buf[11] = 0;
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 150
