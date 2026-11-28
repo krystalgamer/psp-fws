@@ -1,85 +1,101 @@
-/* lang: c++ */
+/* compiler[100]: 1.5.1 */
+/* cflags[100]: -O2 */
+/* SDK libgmo_model gmo_texture.o (psp-gcc 1.5.1.internal), after psp-compiler-ground decomp_src/umdt/graphics_model/gmo_texture.c */
 #include "common.h"
-#include "paf_decls.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/paf_gmo_texture", func_00157F90);
+/* SDK gmo_model library: devkit 0.6.0's src/gmo_model/gmo_texture.c, preprocessed (macros expanded) */
+#include "paf_gmo_private.h"
 
-void func_00158018(struct Unk_func_00158018_0 *arg0) {
-    s32 temp_v0;
 
-    if ((arg0 == NULL) || (temp_v0 = arg0->unk14 - 1, arg0->unk14 = temp_v0, (temp_v0 != 0))) {
 
-    } else {
-        func_001582AC();
-        func_0015A118(arg0);
-        func_00151E1C(arg0);
-    }
+
+
+
+
+
+
+
+
+
+
+
+SceGmoTexture *func_00157F90( SceGmoChunk *chunk )
+{
+ SceGmoTexture *texture = (SceGmoTexture *)func_00151DB4( sizeof( SceGmoTexture ) ) ;
+ if ( texture == 0 ) {
+  ;
+  return 0 ;
+ }
+ func_0015A0E4( &( texture->m_base ) ) ;
+ texture->m_picture = 0 ;
+ texture->m_reference = 1 ;
+ texture->m_flags = 0 ;
+
+ if ( chunk != 0 && !func_00158158( texture, chunk ) ) {
+  func_00158018( texture ) ;
+  return 0 ;
+ }
+ return texture ;
+}
+
+void func_00158018( SceGmoTexture *texture )
+{
+ if ( texture == 0 ) return ;
+ if ( -- texture->m_reference == 0 ) {
+  func_001582AC( texture ) ;
+  func_0015A118( &( texture->m_base ) ) ;
+  func_00151E1C( texture ) ;
+ }
 }
 
 INCLUDE_ASM("nonmatchings/paf_gmo_texture", func_0015806C);
 
 INCLUDE_ASM("nonmatchings/paf_gmo_texture", func_00158158);
 
-INCLUDE_ASM("nonmatchings/paf_gmo_texture", func_001582AC);
-
-void func_001582DC(struct Unk_func_001582DC_0 *arg0) {
-    if (arg0 != NULL) {
-        func_0015B9B0(arg0->unk10);
-    }
+void func_001582AC( SceGmoTexture *texture )
+{
+ if ( texture == 0 ) return ;
+ func_0015A5E4( texture->m_picture ) ;
+ texture->m_picture = 0 ;
 }
 
-void func_001582FC(struct Unk_func_001582FC_0 *arg0) {
-    s32 temp_s0;
+INCLUDE_ASM("nonmatchings/paf_gmo_texture", func_001582DC);
 
-    if (arg0 != NULL) {
-        temp_s0 = arg0->unk10;
-        func_0015BEC4(temp_s0);
-        func_00159C00(func_0015ACAC(temp_s0));
-    }
+void func_001582FC( SceGmoTexture *texture, SceGmoModel *model )
+{
+ if ( texture == 0 ) return ;
+ SceGimPicture *picture = texture->m_picture ;
+ func_0015BEC4( picture ) ;
+ func_00159C00( (rect *)func_0015ACAC( picture ) ) ;
 }
 
-INCLUDE_ASM("nonmatchings/paf_gmo_texture", func_00158338);
-
-s32 func_00158358(struct Unk_func_00158358_0 *arg0) {
-    s32 var_v0;
-
-    var_v0 = 0;
-    if (arg0 != NULL) {
-        var_v0 = arg0->unk8;
-    }
-    return var_v0;
+void func_00158338( SceGmoTexture *texture, SceGmoModel *parent )
+{
+ if ( texture == 0 ) return ;
+ func_0015A1E8( &( texture->m_base ), (SceGmoSubject *)parent ) ;
 }
 
-void func_0015836C(struct Unk_func_0015836C_0 *arg0, s32 arg1, M2C_UNK arg2) {
-    s32 temp_v0;
-
-    if (arg0 != NULL) {
-        temp_v0 = arg0->unk10;
-        if (arg1 != temp_v0) {
-            func_0015A5E4(temp_v0);
-            arg0->unk10 = func_0015A630(arg1, arg2);
-        }
-    }
+SceGmoModel *func_00158358( SceGmoTexture *texture )
+{
+ if ( texture == 0 ) return 0 ;
+ return (SceGmoModel *)sceGmoBaseGetParent( &( texture->m_base ) ) ;
 }
 
-s32 func_001583CC(struct Unk_func_001583CC_0 *arg0) {
-    s32 var_v0;
-
-    var_v0 = 0;
-    if (arg0 != NULL) {
-        var_v0 = arg0->unk10;
-    }
-    return var_v0;
+void func_0015836C( SceGmoTexture *texture, SceGimPicture *picture, int flags )
+{
+ if ( texture == 0 ) return ;
+ if ( picture == texture->m_picture ) return ;
+ func_0015A5E4( texture->m_picture ) ;
+ texture->m_picture = func_0015A630( picture, flags ) ;
 }
 
-s32 func_001583E0(struct Unk_func_001583E0_0 *arg0) {
-    s32 var_v0;
-
-    var_v0 = 0;
-    if (arg0 != NULL) {
-        var_v0 = func_0015B334(arg0->unk10);
-    }
-    return var_v0;
+SceGimPicture *func_001583CC( SceGmoTexture *texture )
+{
+ if ( texture == 0 ) return 0 ;
+ return texture->m_picture ;
 }
+
+INCLUDE_ASM("nonmatchings/paf_gmo_texture", func_001583E0);
+
 #endif
