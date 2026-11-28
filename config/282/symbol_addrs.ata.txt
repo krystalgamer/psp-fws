@@ -73,3 +73,5 @@ sceSysregAtaBusClockDisable = 0x000040FC; // type:func
 sceSysregAtaIoDisable = 0x00004104; // type:func
 sceSysregAtaResetEnable = 0x0000410C; // type:func
 sceSysregAtaClkDisable = 0x00004114; // type:func
+g_ataDrive = 0x00004680;
+func_0000171C = 0x00001E3C; // type:func
