@@ -44,6 +44,13 @@ typedef struct {
     SceAtaCmdState * volatile cmdState; /* 0x20 (1.50-2.71: 0x1C, 2.80+: 0x20): caller's stack state */
 } SceAtaDrive;
 
+/* opcode -> ATA data-phase protocol tables (D_00010C90: < 0xF0, D_00010D68: vendor 0xF0+) */
+typedef struct {
+    s32 cmd;
+    u32 protocol;
+    const char *name;
+} SceUmdCmdInfo;
+
 /* g_umdDrive[2], 0x40 bytes each (1.00-1.03 layout; 1.50+ have no semaphore) */
 typedef struct {
     SceAtaDrive *ataDrive;
@@ -69,6 +76,18 @@ typedef struct {
     u16 size;
     u8 pad6[0xA];
 } SceUmdModeParam;
+
+/* SPK command parameter block (sceUmdManSPKSetupCmd) */
+typedef struct {
+    u8 *p0;
+    u8 *p4;
+    u8 *p8;
+    u8 *pC;
+    u32 size;
+    u32 unk14;
+    u32 unk18;
+    u32 unk1C;
+} SceUmdSpkParam;
 
 struct Unk_func_0000888C_0 {
     u8 pad0[0x18];
@@ -168,6 +187,8 @@ extern s32 D_000109C0;
 extern s32 D_00010AC0;
 extern s32 D_00010B80;
 extern s32 D_00010C00;
+extern const SceUmdCmdInfo D_00010C90[];
+extern const SceUmdCmdInfo D_00010D68[];
 extern s32 D_00011014;
 extern s32 D_000110A0;
 extern M2C_UNK D_000110B4;
@@ -261,6 +282,7 @@ s32 func_00001E18(void);
 void func_00001E24(s32 arg0);
 s32 func_00001E94(void);
 void func_00001EC0(void);
+u32 func_00001FD0(s32 cmd);
 s32 func_0000222C(void);
 s32 func_00002358(SceUmdDrive *drive, SceUmdModeParam *param);
 s32 func_00002550(void);
@@ -333,6 +355,7 @@ void func_00007CD0(void);
 s32 func_00007E38(s32 a, s32 b);
 s32 func_00007F24(s32, s32);
 s32 func_000080B8(s32 arg0);
+s32 func_000081EC(void *buf);
 s32 func_00008274(s32 arg0);
 s32 func_00008284(); /* 1.00: (s32, s32 *) callback */
 s32 func_000082AC(void);

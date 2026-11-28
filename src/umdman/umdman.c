@@ -863,7 +863,26 @@ void sceUmdMan_driver_528503B3(void) {
 INCLUDE_ASM("nonmatchings/umdman", func_00001EE8);
 #endif
 
+#if FW_VERSION < 250
+u32 func_00001FD0(s32 cmd) {
+    u32 i;
+
+    if (cmd >= 0xF0) {
+        for (i = 0; i < 0xE; i++) {
+            if (D_00010D68[i].cmd == cmd)
+                return D_00010D68[i].protocol;
+        }
+    } else {
+        for (i = 0; i < 0x12; i++) {
+            if (D_00010C90[i].cmd == cmd)
+                return D_00010C90[i].protocol;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/umdman", func_00001FD0);
+#endif
 
 #if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/umdman", func_00002050);
@@ -6503,7 +6522,25 @@ INCLUDE_ASM("nonmatchings/umdman", func_00007E18);
 INCLUDE_ASM("nonmatchings/umdman", func_00007FC8);
 #endif
 
+#if FW_VERSION < 150
+s32 func_000081EC(void *buf) {
+    u8 reply[0x10];
+    s32 ret;
+
+    if (buf == NULL)
+        return 0x80010016;
+    sceUmdManSPKEnableIntr(0xF0003);
+    ret = sceUmdManSPKSetupCmd(1, 0, buf);
+    if (ret != 0)
+        return ret;
+    ret = sceUmdManSPKStartCmd(1);
+    if (ret != 0)
+        return ret;
+    return sceUmdManSPKEndCmd(1, reply, 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/umdman", func_000081EC);
+#endif
 
 #if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/umdman", func_000080B8);
