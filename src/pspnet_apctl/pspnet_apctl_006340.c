@@ -90,7 +90,7 @@ s32 func_000047D8(SceNetDhcpCtx *dc) {
     }
     *(u16 *)(dc->tx.bootp + 8) = __builtin_allegrex_wsbh((u16)(now - dc->startTime));
     dc->tx.udp->sum = 0;
-    dc->tx.udp->sum = func_00005E00(&dc->pseudo, dc->tx.udp, (u16)__builtin_allegrex_wsbh(dc->pseudo.len));
+    dc->tx.udp->sum = func_00005E00(&dc->tx.ph, dc->tx.udp, (u16)__builtin_allegrex_wsbh(dc->tx.ph.len));
     sceNetBpfWrite(dc->bpf, dc->pkt, dc->pktLen);
     return 0;
 }

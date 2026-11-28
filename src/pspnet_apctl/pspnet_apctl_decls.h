@@ -290,7 +290,8 @@ typedef struct {
 } SceNetBootp;
 
 typedef struct {
-    u8 vhl;
+    u8 hl : 4;
+    u8 v : 4;
     u8 tos;
     u16 len;
     u16 id;
@@ -324,6 +325,13 @@ typedef struct {
     u8 *ip;
     SceNetDhcpUdpHdr *udp;
     u8 *bootp;
+    struct {
+        u32 src;
+        u32 dst;
+        u8 zero;
+        u8 proto;
+        u16 len;
+    } ph;                       /* 0x10 UDP pseudo header */
 } SceNetDhcpFrame;
 
 typedef struct {
@@ -380,15 +388,7 @@ typedef struct {
     u8 pkt[0x24E];              /* 0xBDA outgoing frame */
     s32 pktLen;                 /* 0xE28 */
     SceNetDhcpFrame rx;         /* 0xE2C received frame */
-    u8 unkE3C[0xC];
     SceNetDhcpFrame tx;         /* 0xE48 frame being sent (in pkt) */
-    struct {
-        u32 src;
-        u32 dst;
-        u8 zero;
-        u8 proto;
-        u16 len;
-    } pseudo;                   /* 0xE58 UDP pseudo header */
     u8 htype;                   /* 0xE64 */
     u8 hlen;                    /* 0xE65 */
     u8 hwaddr[6];               /* 0xE66 own MAC */
