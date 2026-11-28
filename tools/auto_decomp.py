@@ -303,6 +303,10 @@ def run_m2c(mod, name, ctx, target="mips-gcc-c"):
         tags = set(re.findall(r"\bstruct (\w+) \{", ctx))
         tds = set(re.findall(r"\btypedef\b[^;{]*?\b(\w+);", ctx)) | set(re.findall(r"\}\s*(\w+);", ctx))
         ctx = "".join(f"typedef struct {t} {t};\n" for t in sorted(tags - tds)) + ctx
+    if cxx_ctx:
+        # hand-written C++ prototypes: `paf::View *v`, `const SurfaceRCPtr<Surface> &t` -> void *
+        ctx = re.sub(r"(?:\bconst\s+)?\b(?:\w+::)+\w+(?:<[^<>;]*>)?\s*[*&]", "void *", ctx)
+        ctx = re.sub(r"(?:\bconst\s+)?\b\w+<[^<>;]*>\s*[*&]", "void *", ctx)
     if re.search(r"\bbool\b", ctx) and not re.search(r"typedef[^;]*\bbool;", ctx):
         ctx = "typedef unsigned char bool;\n" + ctx  # demangled prototypes (cxx_proto) use C++'s bool
     # the context lives at a path keyed by its content, so m2c's typemap cache
