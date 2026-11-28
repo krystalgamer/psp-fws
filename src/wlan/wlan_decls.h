@@ -14,13 +14,65 @@ struct D_0001925C_s {
     s32 unk18;
 };
 
-/* the part of the pspnet mbuf the driver touches */
-typedef struct {
-    u8 unk0[0x12];
-    u16 flags;                  /* 0x12 M_PKTHDR = 2 */
-    u8 unk14[4];
-    s32 len;                    /* 0x18 m_pkthdr.len */
-} SceWlanMbuf;
+/* NetBSD 1.5 mbuf as in pspnet (partial; layout from pspnet_adhoc) */
+struct m_ext {
+    u8 *ext_buf;                /* 0x30 */
+    void (*ext_free)(u8 *buf, u32 size, void *arg); /* 0x34 */
+    void *ext_arg;              /* 0x38 */
+    u32 ext_size;               /* 0x3C */
+    s32 ext_type;               /* 0x40 */
+    struct mbuf *ext_nextref;   /* 0x44 */
+    struct mbuf *ext_prevref;   /* 0x48 */
+};
+
+struct mbuf {
+    struct mbuf *m_next;        /* 0x00 */
+    struct mbuf *m_nextpkt;     /* 0x04 */
+    u8 *m_data;                 /* 0x08 */
+    s32 m_len;                  /* 0x0C */
+    s16 m_type;                 /* 0x10 */
+    s16 m_flags;                /* 0x12 */
+    struct {
+        void *rcvif;            /* 0x14 */
+        s32 len;                /* 0x18 */
+        struct mbuf *aux;       /* 0x1C */
+        s16 unk20;              /* 0x20 rx info from the MAC */
+        s16 unk22;
+        u32 unk24;
+        u32 unk28[2];
+    } m_pkthdr;
+    union {
+        struct m_ext MH_ext;    /* 0x30 (M_EXT) */
+        u8 MH_databuf[0x100 - 0x30];
+    } M_dat;
+};
+typedef struct mbuf SceWlanMbuf;
+#define MT_DATA 1
+#define M_PKTHDR 0x0002
+#define m_ext M_dat.MH_ext
+#define m_dat M_dat.MH_databuf
+#define M_EXT 0x0001
+#define M_CLUSTER 0x0008
+#define MSIZE 0x100
+#define MHLEN (MSIZE - 0x30)
+#define MCLBYTES 0x800
+#define MCLINITREFERENCE(m) do { \
+        (m)->m_ext.ext_prevref = (m); \
+        (m)->m_ext.ext_nextref = (m); \
+    } while (0)
+#define MCLGET(m) do { \
+    (m)->m_ext.ext_buf = sceNetMallocInternal(MCLBYTES); \
+    if ((m)->m_ext.ext_buf == NULL) \
+        (m)->m_ext.ext_buf = sceNetMallocInternal(MCLBYTES); \
+    if ((m)->m_ext.ext_buf != NULL) { \
+        (m)->m_data = (m)->m_ext.ext_buf; \
+        (m)->m_flags |= M_EXT | M_CLUSTER; \
+        (m)->m_ext.ext_size = MCLBYTES; \
+        (m)->m_ext.ext_free = NULL; \
+        (m)->m_ext.ext_arg = NULL; \
+        MCLINITREFERENCE(m); \
+    } \
+} while (0)
 
 typedef struct {
     s32 val;
@@ -38,6 +90,33 @@ typedef struct SceWlanMsg {
     u32 arg;                    /* 0x14 */
     u32 state;                  /* 0x18 bit 0: queued */
 } SceWlanMsg;
+
+typedef struct {
+    u32 r[6];
+} SceWlanRateTbl;
+
+typedef struct {
+    u32 r[3];
+} SceWlanU32x3;
+
+/* DMA link-list descriptor */
+typedef struct SceWlanDmaLink {
+    u32 addr0;                  /* 0x00 */
+    u32 addr4;                  /* 0x04 */
+    struct SceWlanDmaLink *next; /* 0x08 */
+    u32 ctrl;                   /* 0x0C */
+} SceWlanDmaLink;
+
+/* 0xC4-byte MLME request (cmd 0x105/0x106) */
+typedef struct {
+    u8 unk0[8];
+    u32 cmd;                    /* 0x08 */
+    u32 unkC;                   /* 0x0C */
+    u8 unk10;
+    u8 rateIdx;                 /* 0x11 index into D_00018FEC */
+    u16 rate;                   /* 0x12 */
+    u8 unk14[0xC4 - 0x14];
+} SceWlanMlmeReq;
 
 typedef struct {
     u8 addr[6];
@@ -220,8 +299,8 @@ typedef struct {
     void (*gameStop)(SceWlanMac *, s32);        /* 0x30 */
 } SceWlanChipOps;
 
-#if FW_VERSION >= 201
-/* only the common head is known for 2.00+ */
+#if FW_VERSION >= 282
+/* only the common head is known for 2.82+ */
 struct SceWlanMac {
     u32 status;                 /* 0x000 bit 0: powered */
     u32 unk4;
@@ -256,7 +335,12 @@ typedef struct {
     u32 unk4C;                  /* 0x4C */
     void *unk50;                /* 0x50 */
     void *unk54;                /* 0x54 */
-    u8 unk58[0x78 - 0x58];
+    s32 reqType;                /* 0x58 request handed to the MLME thread */
+    void *reqData;              /* 0x5C */
+    s32 reqResult;              /* 0x60 */
+    u32 unk64[2];
+    s32 unk6C;                  /* 0x6C */
+    u8 unk70[0x78 - 0x70];
     u32 unk78;                  /* 0x78 */
 #if FW_VERSION >= 150
     u32 unk7C;                  /* 0x7C */
@@ -266,26 +350,31 @@ typedef struct {
 typedef char chk_SceWlanMlmeSync[(sizeof(SceWlanMlmeSync) == 0x7C) ? 1 : -1];
 #endif
 
-/* MAC/chip state (D_000191B0->mac); offsets are 1.00's, 1.50 inserts 0x3C bytes before 0x7C */
+/* MAC/chip state (D_000191B0->mac); offsets are 1.00's, 1.50 inserts 0x3C bytes before 0x7C,
+   2.01-2.71 add an op after prevEstablish and a word before unkE8 */
 struct SceWlanMac {
     u32 status;                 /* 0x000 bit 0: powered */
     u32 unk4;
     u32 flags;                  /* 0x008 bit 0: clock on, bit 0x20: ... */
     SceWlanBus bus;             /* 0x00C */
-    SceWlanChipInfo chip;       /* 0x03C */
-    u8 unk07A[2];
 #if FW_VERSION >= 150
     u8 unk_v150[0x3C];
 #endif
+    SceWlanChipInfo chip;       /* 0x03C (1.50+: 0x078) */
+    u8 unk07A[2];
     SceWlanMlmeSync *sync;      /* 0x07C mode data */
     void (*modeStop)(SceWlanMac *);  /* 0x080 */
     s32 (*reset)(SceWlanMac *); /* 0x084 */
-    u32 unk88[3];               /* 0x088 */
+    s32 (*op88)(SceWlanMac *);  /* 0x088 */
+    u32 unk8C[2];               /* 0x08C */
     s32 (*regWrite)(SceWlanMac *, s32, void *);  /* 0x094 */
     s32 (*gpSend)(SceWlanMac *, s32, void *, u32);              /* 0x098 */
     s32 (*gpRecv)(SceWlanMac *, s32, void *, u32, s32 *);       /* 0x09C */
     void (*gameStop)(SceWlanMac *, s32);        /* 0x0A0 */
     s32 (*prevEstablish)(SceWlanMac *, void *);  /* 0x0A4 */
+#if FW_VERSION >= 201
+    void *opV201;
+#endif
     s32 dmaOp;                  /* 0x0A8 */
     void *dmaBuf;               /* 0x0AC */
     u32 unkB0;                  /* 0x0B0 */
@@ -297,11 +386,15 @@ struct SceWlanMac {
     u8 *rxBuf;                  /* 0x0C8 */
     u8 unk0CC[0xCE - 0xCC];
     s16 nAddrs;                 /* 0x0CE */
-    u8 unk0D0[2];
+    s16 txLen;                  /* 0x0D0 */
     s16 unkD2;                  /* 0x0D2 */
-    u8 unk0D4[0xE0 - 0xD4];
+    SceWlanEtherAddr txDst;     /* 0x0D4 */
+    u8 unk0DA[0xE0 - 0xDA];
     SceWlanBssEnt **bss;        /* 0x0E0 */
     u8 unk0E4[4];
+#if FW_VERSION >= 201
+    u32 unkV201;
+#endif
     u16 unkE8[3];               /* 0x0E8 */
     u8 unk0EE[2];
     s32 unkF0;                  /* 0x0F0 */
@@ -323,11 +416,16 @@ struct SceWlanMac {
 typedef char chk_SceWlanMac[(sizeof(SceWlanMac) == 0x16C) ? 1 : -1];
 #endif
 
-/* driver state (1.00-1.52), pointed to by D_000191B0; offsets are 1.00's */
+/* driver state (1.00-2.71), pointed to by D_000191B0; offsets are 1.00's
+   (2.01-2.71: +0x10 before 0x90, 0xAE..0x178 and 0x18C..0x228 shrink, no lock268) */
 struct SceWlanSoftc {
     u32 flags;                  /* 0x000 0x800: game mode, 0x200: MAC address valid, 0x2000: ... */
     u32 unk004;
+#if FW_VERSION < 201
     u8 unk008[0x88];            /* 0x008 cleared on power-down */
+#else
+    u8 unk008[0x98];
+#endif
     u32 unk90;                  /* 0x090 */
     u32 unk94;                  /* 0x094 */
     u32 unk98;                  /* 0x098 */
@@ -337,7 +435,11 @@ struct SceWlanSoftc {
     u8 unkA3;
     u32 unkA4;
     SceWlanEtherAddr etherAddr; /* 0x0A8 */
+#if FW_VERSION < 201
     u8 unk0AE[0x178 - 0xAE];
+#else
+    u8 unk0AE[2];
+#endif
     u32 unk178;                 /* 0x178 */
     u32 unk17C;                 /* 0x17C */
     u16 unk180;                 /* 0x180 */
@@ -347,7 +449,11 @@ struct SceWlanSoftc {
     u16 unk186;                 /* 0x186 */
     u16 unk188;                 /* 0x188 */
     u16 unk18A;                 /* 0x18A */
+#if FW_VERSION < 201
     u8 unk18C[0x228 - 0x18C];
+#else
+    u8 unk18C[0x60];
+#endif
     SceUID poolSema;            /* 0x228 */
     s32 poolStride;             /* 0x22C */
     s32 poolCount;              /* 0x230 */
@@ -365,7 +471,9 @@ struct SceWlanSoftc {
     SceUID thread264;           /* 1.50+: second thread, terminated by func_0000368C */
 #endif
     SceUID lock264;             /* 0x264 */
+#if FW_VERSION < 201
     SceUID lock268;             /* 0x268 */
+#endif
     SceUID mbx;                 /* 0x26C */
     SceUID vpl;                 /* 0x270 */
     u32 unk274;
@@ -383,6 +491,9 @@ struct SceWlanSoftc {
 };
 #if FW_VERSION < 150
 typedef char chk_SceWlanSoftc[((u32)&((SceWlanSoftc *)0)->gpCallback == 0x2C0) ? 1 : -1];
+#elif FW_VERSION >= 201
+typedef char chk_SceWlanSoftc[((u32)&((SceWlanSoftc *)0)->switchState == 0x1D0) ? 1 : -1];
+typedef char chk_SceWlanMac[((u32)&((SceWlanMac *)0)->unk15C == 0x1A0) ? 1 : -1];
 #endif
 #endif
 
@@ -638,14 +749,18 @@ extern u8 D_0001373C[];
 extern u32 D_0001378C[];
 extern SceWlanChipOps D_0001379C;
 extern s32 (*D_000137D0[0x50])(SceWlanMac *, u8 *, s32, s32);
+extern const char D_0001387C[];
 extern u32 D_00013D3C[];
 extern const u32 D_00018A00[15];
 extern const u16 D_00018A3C[6];
 extern const u8 D_00018A48[][14];
+extern const SceWlanU32x3 D_00018CC8;
 extern const SceWlanU32x4 D_00018CF0;
 extern char D_00018DE4[];
+extern const u16 D_00018FEC[8];
 extern const SceWlanKeyVal D_000190C4[5];
-#if FW_VERSION < 201
+extern const SceWlanRateTbl D_000190F8;
+#if FW_VERSION < 282
 extern SceWlanSoftc *D_000191B0;
 #else
 extern struct Unk_D_000191B0 *D_000191B0;
@@ -667,8 +782,10 @@ extern SceWlanMsg D_0002A098;
 extern s32 D_0002A0B4;
 extern s32 D_0002A0B8;
 extern u16 D_0002A0C0;
+extern u8 D_0002A0C2;
 extern SceWlanMsg D_0002A820;
 extern SceWlanMsg D_0002A83C;
+extern SceWlanMsg D_0002D75C;
 extern s32 D_0002D7A8;
 extern s32 D_0002D7AC;
 extern s32 D_0002D7B0;
@@ -799,6 +916,7 @@ s32 sceKernelClearEventFlag(s32, u32);
 void sceKernelCpuResumeIntr(s32);
 s32 sceKernelCpuSuspendIntr(void);
 s32 sceKernelCreateVpl(void *, s32, u32, u32, void *);
+void sceKernelDcacheWritebackInvalidateRange(const void *p, u32 size);
 s32 sceKernelDelayThread(u32);
 s32 sceKernelDeleteEventFlag(u32);
 s32 sceKernelDeleteMbx(u32);
@@ -809,6 +927,7 @@ s32 sceKernelDmaOpAssign(s32 op, s32 a, s32 b, u32 attr, s32 c);
 s32 sceKernelDmaOpEnQueue(s32 op);
 M2C_UNK sceKernelDmaOpFree(s32);
 s32 sceKernelDmaOpSetCallback(s32 op, void *cb, void *arg);
+s32 sceKernelDmaOpSetupLink(s32 op, u32 attr, void *link);
 s32 sceKernelDmaOpSetupNormal(s32 op, u32 attr, u32 dst, u32 src, u32 ctrl);
 s32 sceKernelFreeVpl(u32, void *);
 u32 sceKernelGetSystemTimeLow(void);
@@ -823,9 +942,12 @@ M2C_UNK sceNetDetachIfhandleEther(void *);
 M2C_UNK sceNetFlagIfEvent(void *, M2C_UNK, M2C_UNK);
 void *sceNetGetIfhandleOpt(void *ifh);
 SceWlanMbuf *sceNetIfDequeue(void *ifh);
+s32 sceNetIfEnqueue(void *ifh, SceWlanMbuf *m);
 s32 sceNetIfPrepend(void *ifh, SceWlanMbuf *m);
 s32 sceNetMCopydata(SceWlanMbuf *m, s32 off, s32 len, void *buf);
+SceWlanMbuf *sceNetMFree(SceWlanMbuf *m);
 s32 sceNetMFreem(SceWlanMbuf *m);
+void *sceNetMallocInternal(u32 size);
 s32 sceNetSendIfEvent(void *ifh, s32 ev, s32 arg);
 M2C_UNK sceSysconResetDevice(M2C_UNK, M2C_UNK);
 M2C_UNK sceSysregMsifBusClockDisable(M2C_UNK);
