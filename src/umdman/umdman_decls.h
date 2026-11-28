@@ -44,6 +44,10 @@ typedef struct {
     SceAtaCmdState * volatile cmdState; /* 0x20 (1.50-2.71: 0x1C, 2.80+: 0x20): caller's stack state */
 } SceAtaDrive;
 
+typedef struct {
+    u8 data[0x100];
+} SceUmdBlock256;
+
 /* opcode -> ATA data-phase protocol tables (D_00010C90: < 0xF0, D_00010D68: vendor 0xF0+) */
 typedef struct {
     s32 cmd;
@@ -176,7 +180,7 @@ extern M2C_UNK D_0000EC30;
 extern s32 D_0000EC40;
 extern u8 D_0000EC80[];
 extern M2C_UNK D_0000FC80;
-extern M2C_UNK D_0000FCC0;
+extern SceUmdBlock256 D_0000FCC0;
 extern s32 D_0000FDB0;
 extern s32 D_0000FDC0;
 extern s32 D_0000FE00;
@@ -400,6 +404,7 @@ void func_00009F10(s32 arg0);
 s32 func_00009F58(void);
 s32 func_00009FC4(void);
 s32 func_00009FE8(void);
+s32 func_00009FF4(s32 type, u32 a, u32 b, u32 c, u32 d, u8 *out);
 s32 func_0000A084(void);
 s32 func_0000A0B4(u32 addr0, u32 len0, u32 addr1, u32 len1, u32 addr2, u32 len2, u32 addr3, u32 len3);
 s32 func_0000A190(s32 arg0, s32 arg1, s32 arg2);
@@ -454,6 +459,7 @@ u32 func_0000B330(void *common);
 s32 func_0000B344(void);
 s32 func_0000B378(s32, s32, s32);
 s32 func_0000B3F4(void *arg0, void *arg1);
+s32 func_0000B5A4(const SceUmdBlock256 *src);
 void func_0000B620(void);
 M2C_UNK *func_0000B634(void);
 void func_0000BA08(s32 arg0);

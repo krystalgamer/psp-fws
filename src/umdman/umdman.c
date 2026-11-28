@@ -7837,9 +7837,15 @@ INCLUDE_ASM("nonmatchings/umdman", sceUmdManLPNSetVersion);
 M2C_UNK *sceUmdManLPNGetVersion(void) {
     return &D_0000FC80;
 }
+
+s32 func_0000B5A4(const SceUmdBlock256 *src) {
+    if (src == NULL)
+        return 0x80010016;
+    D_0000FCC0 = *src;
+}
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/umdman", func_0000B5A4);
 #endif
 
@@ -7988,7 +7994,30 @@ s32 func_00009FE8(void) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/umdman", func_00009FF4);
+s32 func_00009FF4(s32 type, u32 a, u32 b, u32 c, u32 d, u8 *out) {
+    out[0xB] = 2;
+    out[0xC] = a >> 24;
+    out[0xD] = a >> 16;
+    out[0xE] = a >> 8;
+    out[0xF] = a;
+    if (type == 0xB0) {
+        out[0x14] = b >> 24;
+        out[0x15] = b >> 16;
+        out[0x16] = b >> 8;
+        out[0x17] = b;
+        out[0x18] = c >> 24;
+        out[0x19] = c >> 16;
+        out[0x1A] = c >> 8;
+        out[0x1B] = c;
+    } else if (type == 0xC0) {
+        out[0x10] = d >> 24;
+        out[0x11] = d >> 16;
+        out[0x12] = d >> 8;
+        out[0x13] = d;
+    } else
+        return 0x80010016;
+    return 0;
+}
 
 #if FW_VERSION >= 250
 INCLUDE_RODATA("nonmatchings/umdman", D_000119A8);
