@@ -166,7 +166,7 @@ def match(funcs, lib, near):
             res.append((addr, name, len(w), hit, 1.0))
             continue
         best = (0, None)
-        if near and len(w) <= 1500:
+        if near and 16 <= len(w) <= 1500:  # small functions are near-alike by accident
             sm = difflib.SequenceMatcher(None, autojunk=False)
             sm.set_seq2(w)
             lo, hi = int(len(w) * 0.9), int(len(w) / 0.9) + 1
@@ -194,11 +194,13 @@ def rank(res):
         if labels:
             near = set()
             for j in (i - 1, i + 1, i - 2, i + 2):
-                if 0 <= j < len(res) and res[j][3] and len(res[j][3]) <= 2:  # unambiguous neighbours only
+                # unambiguous neighbours big enough not to match by accident
+                if 0 <= j < len(res) and res[j][3] and len(res[j][3]) <= 2 and (res[j][2] >= 12 or res[j][1] in
+                                                                                {x.rsplit(":", 1)[1] for x in res[j][3]}):
                     near |= {member(l) for l in res[j][3]}
             labels = sorted(labels, key=lambda l: (l.rsplit(":", 1)[1] != name, member(l) not in near, l))
             confirmed = labels[0].rsplit(":", 1)[1] == name or member(labels[0]) in near
-            if (len(labels) >= 4 or n <= 3) and not confirmed:
+            if (len(labels) >= 4 or n < 12) and not confirmed:
                 r = -len(labels)  # ambiguous: a tiny function many members share
         out.append((addr, name, n, labels, r))
     return out
