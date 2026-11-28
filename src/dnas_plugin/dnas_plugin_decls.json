@@ -1,8 +1,5 @@
 {
  "funcs": {
-  "_ZN3paf4View12PageActivateEPKc": "M2C_UNK _ZN3paf4View12PageActivateEPKc(s32, M2C_UNK *);",
-  "_ZN3paf4View8PageOpenEPKcii": "M2C_UNK _ZN3paf4View8PageOpenEPKcii(s32, M2C_UNK *, M2C_UNK, M2C_UNK);",
-  "_ZN3paf6Module12SetInterfaceEiPv": "s32 _ZN3paf6Module12SetInterfaceEiPv(s32, s32, s32);",
   "func_0000015C": "void func_0000015C(void);",
   "func_000001AC": "void func_000001AC(void);",
   "func_000001BC": "s32 func_000001BC(void);",

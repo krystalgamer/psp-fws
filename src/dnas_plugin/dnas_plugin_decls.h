@@ -21,9 +21,6 @@ extern M2C_UNK D_00001E50;
 extern s32 D_00001F4C;
 extern s32 D_00001F50;
 
-M2C_UNK _ZN3paf4View12PageActivateEPKc(s32, M2C_UNK *);
-M2C_UNK _ZN3paf4View8PageOpenEPKcii(s32, M2C_UNK *, M2C_UNK, M2C_UNK);
-s32 _ZN3paf6Module12SetInterfaceEiPv(s32, s32, s32);
 void func_0000015C(void);
 void func_000001AC(void);
 s32 func_000001BC(void);

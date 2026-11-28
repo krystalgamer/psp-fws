@@ -18,8 +18,8 @@ s32 module_stop(void) {
 }
 
 void func_0000015C(void) {
-    _ZN3paf4View8PageOpenEPKcii(D_00001F4C, &D_00001AB4, 0, 0);
-    _ZN3paf4View12PageActivateEPKc(D_00001F4C, &D_00001AB4);
+    ((paf::View *) (D_00001F4C))->paf::View::PageOpen((char const*) (&D_00001AB4), 0, 0);
+    ((paf::View *) (D_00001F4C))->paf::View::PageActivate((char const*) (&D_00001AB4));
 }
 
 void func_000001AC(void) {
@@ -27,8 +27,8 @@ void func_000001AC(void) {
 }
 
 s32 func_000001BC(void) {
-    _ZN3paf4View8PageOpenEPKcii(D_00001F4C, &D_00001AB4, 0, 0);
-    _ZN3paf4View12PageActivateEPKc(D_00001F4C, &D_00001AB4);
+    ((paf::View *) (D_00001F4C))->paf::View::PageOpen((char const*) (&D_00001AB4), 0, 0);
+    ((paf::View *) (D_00001F4C))->paf::View::PageActivate((char const*) (&D_00001AB4));
     return 0;
 }
 
@@ -128,11 +128,11 @@ INCLUDE_ASM("nonmatchings/dnas_plugin", func_000003E8);
 
 #if FW_VERSION < 350
 void func_00000448(s32 arg0) {
-    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_00001E4C);
+    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_00001E4C));
 }
 #else
 void func_00000448(s32 arg0) {
-    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_00001E50);
+    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_00001E50));
 }
 #endif
 
