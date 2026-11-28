@@ -368,6 +368,7 @@
   "Unk_func_0000E8E8_0": "struct Unk_func_0000E8E8_0 {\n    u8 pad0[0x10];\n    u32 unk10;\n};",
   "hand_func_00001710": "extern s32 (*D_00010A70[])(SceNetApctlCtx *ctx, s32 prev, s32 *state, s32 *event);",
   "hand_func_00002024": "extern s32 (*D_00010578[7])(SceNetDhcpCtx *dc, s32 prev);",
+  "hand_func_00003754": "extern s32 (*D_000081A8[7])(SceNetDhcpCtx *dc, s32 prev);",
   "hand_func_00003AA8": "extern s32 (*D_00010A70[])(SceNetApctlCtx *ctx, s32 prev, s32 *state, s32 *event);",
   "hand_func_00004AEC": "extern s32 (*D_00010A70[])(SceNetApctlCtx *ctx, s32 prev, s32 *state, s32 *event);",
   "hand_func_00005394": "extern s32 (*D_00010578[7])(SceNetDhcpCtx *dc, s32 prev);",
