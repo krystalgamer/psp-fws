@@ -1029,8 +1029,7 @@ INCLUDE_ASM("nonmatchings/paf_14A044", func_0010E36C);
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0010E3D8);
 
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0010E3F8);
-#endif
-
+#else
 INCLUDE_ASM("nonmatchings/paf_14A044", func_00151D28);
 
 INCLUDE_ASM("nonmatchings/paf_14A044", func_00151D6C);
@@ -1248,6 +1247,7 @@ INCLUDE_ASM("nonmatchings/paf_14A044", func_001533F4);
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0015348C);
 
 INCLUDE_RODATA("nonmatchings/paf_14A044", D_001A1EDC);
+#endif
 
 #if FW_VERSION == 282
 INCLUDE_RODATA("nonmatchings/paf_14A044", D_001A1EE8);
@@ -1259,7 +1259,7 @@ INCLUDE_RODATA("nonmatchings/paf_14A044", D_001A1AF8);
 INCLUDE_RODATA("nonmatchings/paf_14A044", D_001A1B34);
 #endif
 
-#if FW_VERSION < 280
+#if FW_VERSION >= 150 && FW_VERSION < 280
 INCLUDE_RODATA("nonmatchings/paf_14A044", D_00136518);
 #endif
 
@@ -1299,14 +1299,11 @@ INCLUDE_RODATA("nonmatchings/paf_14A044", D_00122024);
 INCLUDE_RODATA("nonmatchings/paf_14A044", D_00123EA4);
 #endif
 
-#if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/paf_14A044", D_00136554);
-#endif
-
 #if FW_VERSION == 282
 INCLUDE_RODATA("nonmatchings/paf_14A044", D_001A1F24);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_14A044", func_001535F8);
 
 void func_0015383C(struct Unk_func_0015383C_0 *arg0) {
@@ -1409,3 +1406,4 @@ INCLUDE_ASM("nonmatchings/paf_14A044", func_001557B0);
 INCLUDE_ASM("nonmatchings/paf_14A044", func_00155938);
 
 INCLUDE_ASM("nonmatchings/paf_14A044", func_001559EC);
+#endif
