@@ -1796,7 +1796,13 @@ void paf::View::PageInactivate(char const* cxxp1) {
 
 INCLUDE_ASM("nonmatchings/pafmini", func_00005D80);
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini", func_00005E10);
+#else
+void func_00005E10(s32 arg0, s32 arg1, s32 arg2) {
+    func_000050EC(arg2, arg0);
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View16PlayAnimSequenceEPNS_8PhWidgetEPKc);
 
@@ -1806,7 +1812,13 @@ INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View16StopAnimSequenceEPNS_8PhWidget
 INCLUDE_ASM("nonmatchings/pafmini", func_000050EC);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini", _ZNK3paf4View8PageRootEPv);
+#else
+s32 _ZNK3paf4View8PageRootEPv(s32 arg0, s32 arg1) {
+    return *func_0000ED54(arg1);
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini", _ZNK3paf4View8PageRootEPKc);
 
@@ -2163,7 +2175,9 @@ INCLUDE_ASM("nonmatchings/pafmini", _ZNK3paf4View9GetWidgetEPv);
 #else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000B054);
 
-INCLUDE_ASM("nonmatchings/pafmini", func_0000B0CC);
+s32 func_0000B0CC(s32 arg0, s32 arg1) {
+    return *func_0000ED54(arg1);
+}
 
 INCLUDE_ASM("nonmatchings/pafmini", func_0000B0EC);
 #endif
@@ -2923,7 +2937,23 @@ void func_0000CB28(struct Unk_func_0000CB28_0 *arg0) {
     }
 }
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini", func_0000CB68);
+#else
+s32 func_0000CB68(void *arg0) {
+    s32 var_v0;
+
+    var_v0 = M2C_FIELD(arg0, s32 *, 0x14);
+    if (var_v0 > 0) {
+        do {
+            InputDevice_PspPad_Unlock();
+            var_v0 = M2C_FIELD(arg0, s32 *, 0x14) - 1;
+            M2C_FIELD(arg0, s32 *, 0x14) = var_v0;
+        } while (var_v0 > 0);
+    }
+    return var_v0;
+}
+#endif
 
 void func_0000CBA8(struct Unk_func_0000CBA8_0 *arg0) {
     PAF_Resource_DOMGetNodeFirstChild(arg0->unk8, (u8 *)arg0 + 0xC);
