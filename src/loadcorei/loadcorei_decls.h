@@ -4,6 +4,23 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+/* loadcore control block (only the heap fields typed; see src/loadcore) */
+typedef struct {
+    u8 unk0[0x28];
+    SceUID loadCoreHeapId; /* 0x28 */
+    u32 linkedLoadCoreStubs; /* 0x2C */
+} SceLoadCore;
+
+typedef struct {
+    const char *libName; /* 0x0 */
+    u16 version; /* 0x4 */
+    u16 attribute; /* 0x6 */
+    u8 len; /* 0x8 */
+    u8 vStubCount; /* 0x9 */
+    u16 stubCount; /* 0xA */
+    u32 *entryTable; /* 0xC */
+} SceResidentLibraryEntryTable;
+
 struct Unk_LoadCoreForKernel_6B2371C2_0 {
     u8 pad0[0x2C];
     s32 unk2C;
@@ -79,11 +96,14 @@ struct Unk_func_000053CC_0 {
     s32 unkC;
 };
 
+extern char D_00006EE4[];
+extern char D_00006F04[];
+extern char D_00006F10[];
 extern s32 D_00007FF0;
-extern M2C_UNK D_0000967C;
+extern SceLoadCore D_0000967C;
 extern s32 D_00009694;
 
-M2C_UNK Kprintf(M2C_UNK *, M2C_UNK *);
+s32 Kprintf(const char *fmt, ...);
 s32 func_00000340(void);
 void func_00000674(s32 arg0, s32 arg1);
 void func_00000690(s32 arg0, s32 arg1);
@@ -110,7 +130,9 @@ s32 func_00005F98(s32, s32, s32, s32, s32, s32);
 s32 func_000061CC();
 M2C_UNK func_000061F8(s32);
 s32 func_00006258(s32 arg0);
+void sceKernelAssert(s32 test, s32 lvl);
 M2C_UNK sceKernelCallUIDObjCommonFunction();
+SceUID sceKernelCreateHeap(SceUID partitionid, SceSize size, s32 unk, const char *name);
 void sceKernelDeleteModule(struct Unk_LoadCoreForKernel_6B2371C2_0 *arg0);
 M2C_UNK sceKernelDeleteUID(s32);
 s32 sceKernelFindModuleByName(s32 arg0);
@@ -119,7 +141,7 @@ void sceKernelLinkLibraryEntries(s32 arg0, s32 arg1);
 void sceKernelLinkLibraryEntriesForUser(s32 arg0, s32 arg1);
 s32 sceKernelModuleCount(void);
 M2C_UNK *sceKernelQueryLoadCoreCB(void);
-void sceKernelRegisterLibrary(s32 arg0);
+s32 sceKernelRegisterLibrary(s32 arg0);
 void sceKernelRegisterLibraryForUser(s32 arg0);
 M2C_UNK sceKernelRenameUID(s32, void *);
 s32 sceKernelUnLinkLibraryEntries(u32 arg0, u32 arg1);

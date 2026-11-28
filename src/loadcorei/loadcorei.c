@@ -1,6 +1,15 @@
 #include "common.h"
 #include "loadcorei_decls.h"
 
+/* SCE assert helper (loadcore.c): the inlined __FILE__/__FUNCTION__ arguments end up in
+   callee-saved registers loaded in the prologue. */
+static inline void loadcoreAssert(s32 ok, const char *file, const char *func, s32 line) {
+    if (!ok) {
+        Kprintf(D_00006EE4, file, func, line);
+        sceKernelAssert(ok, 0);
+    }
+}
+
 INCLUDE_ASM("nonmatchings/loadcorei", func_00000000);
 
 INCLUDE_ASM("nonmatchings/loadcorei", func_00000048);
@@ -68,7 +77,15 @@ INCLUDE_ASM("nonmatchings/loadcorei", func_00000B58);
 
 INCLUDE_ASM("nonmatchings/loadcorei", func_00000B98);
 
-INCLUDE_ASM("nonmatchings/loadcorei", func_00000C08);
+SceUID func_00000C08(void) {
+    if (D_0000967C.linkedLoadCoreStubs != 1) {
+        Kprintf("loadcore.c:%s:Cannot allocate heap\n", "LoadCoreHeap");
+        loadcoreAssert(0, D_00006F04, "LoadCoreHeap", 0xE7);
+    } else if (D_0000967C.loadCoreHeapId <= 0) {
+        D_0000967C.loadCoreHeapId = sceKernelCreateHeap(1, 0x1000, 1, D_00006F10);
+    }
+    return D_0000967C.loadCoreHeapId;
+}
 
 INCLUDE_ASM("nonmatchings/loadcorei", func_00000CC0);
 
@@ -92,8 +109,8 @@ INCLUDE_ASM("nonmatchings/loadcorei", func_000014B0);
 
 INCLUDE_ASM("nonmatchings/loadcorei", func_000014F8);
 
-void sceKernelRegisterLibrary(s32 arg0) {
-    func_000014F8(arg0, 0);
+s32 sceKernelRegisterLibrary(s32 arg0) {
+    return func_000014F8(arg0, 0);
 }
 
 void sceKernelRegisterLibraryForUser(s32 arg0) {
@@ -138,7 +155,7 @@ s32 sceKernelUnLinkLibraryEntries(u32 arg0, u32 arg1) {
 }
 
 M2C_UNK *sceKernelQueryLoadCoreCB(void) {
-    return &D_0000967C;
+    return (M2C_UNK *)&D_0000967C;
 }
 
 s32 func_00001ECC(void) {
@@ -149,7 +166,19 @@ INCLUDE_ASM("nonmatchings/loadcorei", func_00001ED4);
 
 INCLUDE_ASM("nonmatchings/loadcorei", func_00001F94);
 
-INCLUDE_ASM("nonmatchings/loadcorei", func_00002144);
+void func_00002144(void *start, u32 size) {
+    SceResidentLibraryEntryTable *lib = start;
+    void *end = (u32 *)start + (size >> 2);
+
+    while ((void *)lib < end) {
+        if (lib->attribute & 1) {
+            if (sceKernelRegisterLibrary((s32)lib) != 0) {
+                loadcoreAssert(0, D_00006F04, "AutoExportLibrary", 0x520);
+            }
+        }
+        lib = (SceResidentLibraryEntryTable *)((u32 *)lib + lib->len);
+    }
+}
 
 void func_00002204(u32 arg0, u32 arg1, M2C_UNK arg2) {
     u32 temp_s1;

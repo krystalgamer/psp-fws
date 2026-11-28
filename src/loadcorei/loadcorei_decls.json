@@ -1,6 +1,6 @@
 {
  "funcs": {
-  "Kprintf": "M2C_UNK Kprintf(M2C_UNK *, M2C_UNK *);",
+  "Kprintf": "s32 Kprintf(const char *fmt, ...);",
   "func_00000340": "s32 func_00000340(void);",
   "func_00000674": "void func_00000674(s32 arg0, s32 arg1);",
   "func_00000690": "void func_00000690(s32 arg0, s32 arg1);",
@@ -27,7 +27,9 @@
   "func_000061CC": "s32 func_000061CC();",
   "func_000061F8": "M2C_UNK func_000061F8(s32);",
   "func_00006258": "s32 func_00006258(s32 arg0);",
+  "sceKernelAssert": "void sceKernelAssert(s32 test, s32 lvl);",
   "sceKernelCallUIDObjCommonFunction": "M2C_UNK sceKernelCallUIDObjCommonFunction();",
+  "sceKernelCreateHeap": "SceUID sceKernelCreateHeap(SceUID partitionid, SceSize size, s32 unk, const char *name);",
   "sceKernelDeleteModule": "void sceKernelDeleteModule(struct Unk_LoadCoreForKernel_6B2371C2_0 *arg0);",
   "sceKernelDeleteUID": "M2C_UNK sceKernelDeleteUID(s32);",
   "sceKernelFindModuleByName": "s32 sceKernelFindModuleByName(s32 arg0);",
@@ -36,12 +38,14 @@
   "sceKernelLinkLibraryEntriesForUser": "void sceKernelLinkLibraryEntriesForUser(s32 arg0, s32 arg1);",
   "sceKernelModuleCount": "s32 sceKernelModuleCount(void);",
   "sceKernelQueryLoadCoreCB": "M2C_UNK *sceKernelQueryLoadCoreCB(void);",
-  "sceKernelRegisterLibrary": "void sceKernelRegisterLibrary(s32 arg0);",
+  "sceKernelRegisterLibrary": "s32 sceKernelRegisterLibrary(s32 arg0);",
   "sceKernelRegisterLibraryForUser": "void sceKernelRegisterLibraryForUser(s32 arg0);",
   "sceKernelRenameUID": "M2C_UNK sceKernelRenameUID(s32, void *);",
   "sceKernelUnLinkLibraryEntries": "s32 sceKernelUnLinkLibraryEntries(u32 arg0, u32 arg1);"
  },
  "types": {
+  "SceLoadCore": "/* loadcore control block (only the heap fields typed; see src/loadcore) */\ntypedef struct {\n    u8 unk0[0x28];\n    SceUID loadCoreHeapId; /* 0x28 */\n    u32 linkedLoadCoreStubs; /* 0x2C */\n} SceLoadCore;",
+  "SceResidentLibraryEntryTable": "typedef struct {\n    const char *libName; /* 0x0 */\n    u16 version; /* 0x4 */\n    u16 attribute; /* 0x6 */\n    u8 len; /* 0x8 */\n    u8 vStubCount; /* 0x9 */\n    u16 stubCount; /* 0xA */\n    u32 *entryTable; /* 0xC */\n} SceResidentLibraryEntryTable;",
   "Unk_LoadCoreForKernel_6B2371C2_0": "struct Unk_LoadCoreForKernel_6B2371C2_0 {\n    u8 pad0[0x2C];\n    s32 unk2C;\n};",
   "Unk_func_00000AAC_0": "struct Unk_func_00000AAC_0 {\n    u8 pad0[0x4];\n    s32 unk4;\n};",
   "Unk_func_00000AAC_1": "struct Unk_func_00000AAC_1 {\n    u8 pad0[0x4];\n    s32 unk4;\n};",
@@ -59,8 +63,11 @@
   "Unk_func_000053CC_0": "struct Unk_func_000053CC_0 {\n    u8 pad0[0xC];\n    s32 unkC;\n};"
  },
  "vars": {
+  "D_00006EE4": "extern char D_00006EE4[];",
+  "D_00006F04": "extern char D_00006F04[];",
+  "D_00006F10": "extern char D_00006F10[];",
   "D_00007FF0": "extern s32 D_00007FF0;",
-  "D_0000967C": "extern M2C_UNK D_0000967C;",
+  "D_0000967C": "extern SceLoadCore D_0000967C;",
   "D_00009694": "extern s32 D_00009694;"
  }
 }
