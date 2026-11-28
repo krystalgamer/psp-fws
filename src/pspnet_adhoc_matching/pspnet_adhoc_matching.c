@@ -1217,8 +1217,14 @@ void func_000030C8(void) {
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00003104);
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002824);
+#endif
+
+#if FW_VERSION == 100
+s32 func_00002824(s32 arg0) {
+    return sceKernelFreeVpl((u32) D_00003DB0, (void *) arg0);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
