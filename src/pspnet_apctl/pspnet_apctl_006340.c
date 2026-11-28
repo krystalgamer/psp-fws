@@ -50,7 +50,19 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00006088);
 #endif
 
 #if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_000047D8);
+s32 func_000047D8(SceNetDhcpCtx *dc) {
+    s32 now;
+
+    now = sceNetGetSystemClockSec();
+    if (now == -1) {
+        return 0x80410586;
+    }
+    *(u16 *)(dc->tx.bootp + 8) = __builtin_allegrex_wsbh((u16)(now - dc->startTime));
+    dc->tx.udp->sum = 0;
+    dc->tx.udp->sum = func_00005E00(&dc->tx.ph, dc->tx.udp, (u16)__builtin_allegrex_wsbh(dc->tx.ph.len));
+    sceNetBpfWrite(dc->bpf, dc->pkt, dc->pktLen);
+    return 0;
+}
 #elif FW_VERSION >= 250 && FW_VERSION < 282
 
 s32 func_000047D8(SceNetDhcpCtx *dc) {
