@@ -17,7 +17,13 @@ s32 module_stop(void) {
     return 0;
 }
 
+#if FW_VERSION >= 301
 INCLUDE_ASM("nonmatchings/camera_plugin", func_0000015C);
+#else
+void func_0000015C(s32 arg0) {
+    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_000233CC);
+}
+#endif
 
 #if FW_VERSION >= 350
 INCLUDE_RODATA("nonmatchings/camera_plugin", D_00020B5C);
