@@ -59,22 +59,19 @@ INCLUDE_ASM("nonmatchings/fatmsmod", func_00000020_v150);
 INCLUDE_ASM("nonmatchings/fatmsmod", func_00000020);
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/fatmsmod", func_000004B8);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 282
+/* 2.01+ delete one driver instead of two */
 void func_000004B8(void) {
+#if FW_VERSION >= 201
+    sceIoDelDrv(D_0002BD1C);
+#else
     sceIoDelDrv(D_0001B790);
     sceIoDelDrv(D_0001B6A4);
+#endif
 }
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
-void func_000004B8(void) {
-    sceIoDelDrv(D_0002BD1C);
-}
-
 INCLUDE_RODATA("nonmatchings/fatmsmod", D_00022F3C);
 #endif
 
