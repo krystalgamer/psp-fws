@@ -8,15 +8,15 @@
 #include "htmlviewer_ui_decls.h"
 
 #if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_nl005788", func_00058384);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_nl005788", std);
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_nl005788", func_000583DC);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_nl005788", __sfmoreglue);
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_nl005788", func_00058450);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_nl005788", __sfp);
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_nl005788", func_00058534);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_nl005788", _cleanup_r);
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_nl005788", func_00058554);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_nl005788", _cleanup);
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_nl005788", func_00058578);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_nl005788", __sinit);
 #endif

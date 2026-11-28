@@ -7,11 +7,11 @@
 #include "htmlviewer_ui_decls.h"
 
 #if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_04BAE8", func_00055BFC);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_04BAE8", cosf);
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_04BAE8", func_00055CC4);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_04BAE8", sinf);
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_04BAE8", func_00055D90);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_04BAE8", sqrtf);
 
 INCLUDE_RODATA("nonmatchings/htmlviewer_ui_04BAE8", D_00060460);
 

@@ -8,5 +8,5 @@
 #include "htmlviewer_ui_decls.h"
 
 #if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_nl001718", func_000577C0);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_nl001718", memset);
 #endif

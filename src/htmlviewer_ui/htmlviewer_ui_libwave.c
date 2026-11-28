@@ -50,8 +50,8 @@ int sceAudioChRelease(int channel);
 int sceAudioSetChannelDataLen(int channel, int samplecount);
 int sceAudioChangeChannelVolume(int channel, int leftvol, int rightvol);
 
-int func_00054408(unsigned int ch);
-int func_000546A0(unsigned int ch);
+int sceWaveGetStat(unsigned int ch);
+int sceWaveStop(unsigned int ch);
 int sceAudioOutputPanned(int channel, int leftvol, int rightvol, void *buffer);
 int sceAudioOutputPannedBlocking(int channel, int leftvol, int rightvol, void *buffer);
 int sceAudioOutputBlocking(int channel, int vol, void *buffer);
@@ -128,7 +128,7 @@ extern const signed char D_00060438[2][5];
 
 
 
-int func_00053E88(void)
+int sceWaveInit(void)
 {
 	int i;
 	char *p;
@@ -168,7 +168,7 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui_libwave", func_00053FF8);
 
 INCLUDE_ASM("nonmatchings/htmlviewer_ui_libwave", func_000541F0);
 
-int func_0005433C(unsigned int ch, int *left, int *right)
+int sceWaveGetVolumeEx(unsigned int ch, int *left, int *right)
 {
 	if (ch >= 8)
 		return 0x80440005;
@@ -181,7 +181,7 @@ int func_0005433C(unsigned int ch, int *left, int *right)
 	return 0;
 }
 
-int func_0005439C(unsigned int ch, int *rest)
+int sceWaveGetRestByte(unsigned int ch, int *rest)
 {
 	if (ch >= 8)
 		return 0x80440005;
@@ -196,7 +196,7 @@ int func_0005439C(unsigned int ch, int *rest)
 	return 0;
 }
 
-int func_00054408(unsigned int ch)
+int sceWaveGetStat(unsigned int ch)
 {
 	if (ch >= 8)
 		return 0x80440005;
@@ -205,9 +205,9 @@ int func_00054408(unsigned int ch)
 
 INCLUDE_ASM("nonmatchings/htmlviewer_ui_libwave", func_0005443C);
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_libwave", func_000546A0);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_libwave", sceWaveStop);
 
-int func_0005479C(unsigned int ch, unsigned int left, unsigned int right)
+int sceWaveAudioSetVolume(unsigned int ch, unsigned int left, unsigned int right)
 {
 	if (ch >= 4)
 		return 0x80440010;
@@ -218,7 +218,7 @@ int func_0005479C(unsigned int ch, unsigned int left, unsigned int right)
 	return sceAudioChangeChannelVolume(D_0006D990[ch], left, right);
 }
 
-int func_00054804(unsigned int ch, unsigned int left, unsigned int right, void *buf)
+int sceWaveAudioWrite(unsigned int ch, unsigned int left, unsigned int right, void *buf)
 {
 	if (ch >= 4)
 		return 0x80440010;
@@ -229,7 +229,7 @@ int func_00054804(unsigned int ch, unsigned int left, unsigned int right, void *
 	return sceAudioOutputPanned(D_0006D990[ch], left, right, buf);
 }
 
-int func_0005486C(unsigned int ch, unsigned int left, unsigned int right, void *buf)
+int sceWaveAudioWriteBlocking(unsigned int ch, unsigned int left, unsigned int right, void *buf)
 {
 	if (ch >= 4)
 		return 0x80440010;
@@ -240,7 +240,7 @@ int func_0005486C(unsigned int ch, unsigned int left, unsigned int right, void *
 	return sceAudioOutputPannedBlocking(D_0006D990[ch], left, right, buf);
 }
 
-int func_000548D4(int prio)
+int sceWaveStart(int prio)
 {
 	if (D_0006C634 != 1)
 		return 0x80440003;
@@ -249,14 +249,14 @@ int func_000548D4(int prio)
 	return func_00054BF0(prio);
 }
 
-int func_00054924(void)
+int sceWaveEnd(void)
 {
 	int i;
 
 	if (D_0006C634 != 3)
 		return 0x80440004;
 	for (i = 0; i < 8; i++)
-		func_000546A0(i);
+		sceWaveStop(i);
 	D_0006C638 = 1;
 	sceKernelWaitThreadEnd(D_0006D97C.thid, NULL);
 	sceKernelDeleteThread(D_0006D97C.thid);
@@ -265,7 +265,7 @@ int func_00054924(void)
 	return 0;
 }
 
-int func_000549C0(void)
+int sceWaveExit(void)
 {
 	if (D_0006C634 != 1)
 		return 0x80440002;
@@ -279,7 +279,7 @@ int func_000549C0(void)
 	return 0;
 }
 
-int func_0004A97C(unsigned int ch, int mode)
+int sceWaveSetLoopMode(unsigned int ch, int mode)
 {
 	if (ch >= 8)
 		return 0x80440005;
@@ -289,7 +289,7 @@ int func_0004A97C(unsigned int ch, int mode)
 	return 0;
 }
 
-int func_00054A9C(unsigned int ch)
+int sceWavePause(unsigned int ch)
 {
 	if (ch >= 8)
 		return 0x80440005;
@@ -300,7 +300,7 @@ int func_00054A9C(unsigned int ch)
 	return 0;
 }
 
-int func_00054AFC(unsigned int ch)
+int sceWaveReplay(unsigned int ch)
 {
 	if (ch >= 8)
 		return 0x80440005;
@@ -309,22 +309,22 @@ int func_00054AFC(unsigned int ch)
 	return 0;
 }
 
-void func_00054B40(void)
+void sceWaveAllStop(void)
 {
 	int i;
 
 	for (i = 0; i < 8; i++)
-		func_000546A0(i);
+		sceWaveStop(i);
 }
 
-int func_00054B78(unsigned int ch, int format)
+int sceWaveAudioSetFormat(unsigned int ch, int format)
 {
 	if (ch >= 4)
 		return 0x80440010;
 	return sceAudioChangeChannelConfig(D_0006D990[ch], format);
 }
 
-int func_00054BB4(unsigned int ch)
+int sceWaveAudioGetRestSample(unsigned int ch)
 {
 	if (ch >= 4)
 		return 0x80440010;

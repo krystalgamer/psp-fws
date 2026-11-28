@@ -267,15 +267,15 @@
 #define POINTER_UINT unsigned _POINTER_INT
 #define SEPARATE_OBJECTS
 #define HAVE_MMAP 0
-#define MORECORE(size) func_0005A424(reent_ptr, (size))
+#define MORECORE(size) _sbrk_r(reent_ptr, (size))
 #define MORECORE_CLEARS 0
-#define MALLOC_LOCK func_000594A0(reent_ptr)
-#define MALLOC_UNLOCK func_000594DC(reent_ptr)
+#define MALLOC_LOCK __malloc_lock(reent_ptr)
+#define MALLOC_UNLOCK __malloc_unlock(reent_ptr)
 
 #define malloc_getpagesize (4096)
 
-extern void func_000594A0(struct _reent *);
-extern void func_000594DC(struct _reent *);
+extern void __malloc_lock(struct _reent *);
+extern void __malloc_unlock(struct _reent *);
 
 #define RARG struct _reent *reent_ptr,
 #define RONEARG struct _reent *reent_ptr
@@ -662,7 +662,7 @@ struct mallinfo {
 #define MORECORE_FAILURE -1
 
 #define cALLOc		_calloc_r
-#define fREe		func_0004E180
+#define fREe		_free_r
 #define mALLOc		_malloc_r
 #define mEMALIGn	_memalign_r
 #define rEALLOc		_realloc_r
@@ -672,7 +672,7 @@ struct mallinfo {
 #define mALLOPt		_mallopt_r
 
 #define malloc_stats			_malloc_stats_r
-#define malloc_trim			func_00058878
+#define malloc_trim			_malloc_trim_r
 #define malloc_usable_size		_malloc_usable_size_r
 
 #define malloc_update_mallinfo		__malloc_update_mallinfo
@@ -1365,8 +1365,8 @@ History:
 */
 
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_nl005A00", func_0004E180);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_nl005A00", _free_r);
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_nl005A00", func_00058878);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_nl005A00", _malloc_trim_r);
 
 #endif

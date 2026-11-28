@@ -267,15 +267,15 @@
 #define POINTER_UINT unsigned _POINTER_INT
 #define SEPARATE_OBJECTS
 #define HAVE_MMAP 0
-#define MORECORE(size) func_0005A424(reent_ptr, (size))
+#define MORECORE(size) _sbrk_r(reent_ptr, (size))
 #define MORECORE_CLEARS 0
-#define MALLOC_LOCK func_000594A0(reent_ptr)
-#define MALLOC_UNLOCK func_000594DC(reent_ptr)
+#define MALLOC_LOCK __malloc_lock(reent_ptr)
+#define MALLOC_UNLOCK __malloc_unlock(reent_ptr)
 
 #define malloc_getpagesize (4096)
 
-extern void func_000594A0(struct _reent *);
-extern void func_000594DC(struct _reent *);
+extern void __malloc_lock(struct _reent *);
+extern void __malloc_unlock(struct _reent *);
 
 #define RARG struct _reent *reent_ptr,
 #define RONEARG struct _reent *reent_ptr
@@ -662,8 +662,8 @@ struct mallinfo {
 #define MORECORE_FAILURE -1
 
 #define cALLOc		_calloc_r
-#define fREe		func_0004E180
-#define mALLOc		func_00058E4C
+#define fREe		_free_r
+#define mALLOc		_malloc_r
 #define mEMALIGn	_memalign_r
 #define rEALLOc		_realloc_r
 #define vALLOc		_valloc_r
@@ -799,7 +799,7 @@ nextchunk-> +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
         next contiguous chunk that would have to index off it. (After
         initialization, `top' is forced to always exist.  If it would
         become less than MINSIZE bytes long, it is replenished via
-        func_00058C24.)
+        malloc_extend_top.)
 
      2. Chunks allocated via mmap, which have the second-lowest-order
         bit (IS_MMAPPED) set in their size fields.  Because they are
@@ -1023,7 +1023,7 @@ typedef struct malloc_chunk* mbinptr;
    Because top initially points to its own bin with initial
    zero size, thus forcing extension on the first malloc request, 
    we avoid having any special code in malloc to check whether 
-   it even exists yet. But we still need to in func_00058C24.
+   it even exists yet. But we still need to in malloc_extend_top.
 */
 
 #define initial_top    ((mchunkptr)(bin_at(0)))
@@ -1309,7 +1309,7 @@ History:
       * Added 64bit pointer support mainly from Wolfram Gloger
       * Added anonymously donated WIN32 sbrk emulation
       * Malloc, calloc, getpagesize: add optimizations from Raymond Nijssen
-      * func_00058C24: fix mask error that caused wastage after
+      * malloc_extend_top: fix mask error that caused wastage after
         foreign sbrks
       * Add linux mremap support code from HJ Liu
    
@@ -1389,7 +1389,7 @@ History:
 */
 
 
-static void func_00058C24(RARG INTERNAL_SIZE_T nb)
+static void malloc_extend_top(RARG INTERNAL_SIZE_T nb)
 {
   char*     brk;                  /* return value from sbrk */
   INTERNAL_SIZE_T front_misalign; /* unusable bytes at front of sbrked space */
@@ -1501,8 +1501,8 @@ static void func_00058C24(RARG INTERNAL_SIZE_T nb)
 	 || correction_failed);
 }
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_nl006564", func_00058E4C);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_nl006564", _malloc_r);
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_nl006564", func_00059394);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_nl006564", memcpy);
 
 #endif

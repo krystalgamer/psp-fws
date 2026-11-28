@@ -7,9 +7,9 @@
 #include "htmlviewer_ui_decls.h"
 
 #if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_04F3D0", func_0005A810);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_04F3D0", _lseek_r);
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_04F3D0", func_0005A878);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_04F3D0", _read_r);
 
 INCLUDE_ASM("nonmatchings/htmlviewer_ui_04F3D0", func_0004F4A0);
 
@@ -25,9 +25,9 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui_04F3D0", func_00000424);
 
 INCLUDE_ASM("nonmatchings/htmlviewer_ui_04F3D0", func_000004C8);
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_04F3D0", func_0000054C);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_04F3D0", _fstat);
 
-s32 func_0004FB48(void) {
+s32 isatty(void) {
     return 1;
 }
 

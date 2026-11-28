@@ -184,11 +184,11 @@
      malloc(0), so does realloc(p, 0).
   HAVE_MEMCPY               (default: defined)
      Define if you are not otherwise using ANSI STD C, but still 
-     have func_00059394 and memset in your C library and want to use them.
+     have memcpy and memset in your C library and want to use them.
      Otherwise, simple internal versions are supplied.
   USE_MEMCPY               (default: 1 if HAVE_MEMCPY is defined, 0 otherwise)
      Define as 1 if you want the C library versions of memset and
-     func_00059394 called in realloc and calloc (otherwise macro versions are used). 
+     memcpy called in realloc and calloc (otherwise macro versions are used). 
      At least on some platforms, the simple macro versions usually
      outperform libc versions.
   HAVE_MMAP                 (default: defined as 1)
@@ -269,13 +269,13 @@
 #define HAVE_MMAP 0
 #define MORECORE(size) _sbrk_r(reent_ptr, (size))
 #define MORECORE_CLEARS 0
-#define MALLOC_LOCK func_000594A0(reent_ptr)
-#define MALLOC_UNLOCK func_000594DC(reent_ptr)
+#define MALLOC_LOCK __malloc_lock(reent_ptr)
+#define MALLOC_UNLOCK __malloc_unlock(reent_ptr)
 
 #define malloc_getpagesize (4096)
 
-extern void func_000594A0(struct _reent *);
-extern void func_000594DC(struct _reent *);
+extern void __malloc_lock(struct _reent *);
+extern void __malloc_unlock(struct _reent *);
 
 #define RARG struct _reent *reent_ptr,
 #define RONEARG struct _reent *reent_ptr
@@ -369,12 +369,12 @@ extern void func_000594DC(struct _reent *);
 
 /*
   HAVE_MEMCPY should be defined if you are not otherwise using
-  ANSI STD C, but still have func_00059394 and memset in your C library
+  ANSI STD C, but still have memcpy and memset in your C library
   and want to use them in calloc and realloc. Otherwise simple
   macro versions are defined here.
 
   USE_MEMCPY should be defined as 1 if you actually want to
-  have memset and func_00059394 called. People report that the macro
+  have memset and memcpy called. People report that the macro
   versions are often enough faster than libc versions on many
   systems that it is better to use them. 
 
@@ -385,7 +385,7 @@ extern void func_000594DC(struct _reent *);
 #define USE_MEMCPY 1
 
 void* memset(void*, int, size_t);
-void* func_00059394(void*, const void*, size_t);
+void* memcpy(void*, const void*, size_t);
 
 /* The following macros are only invoked with (2n+1)-multiples of
    INTERNAL_SIZE_T units, with a positive integer n. This is exploited
@@ -423,7 +423,7 @@ do {                                                                          \
                                      *mcdst++ = *mcsrc++;                     \
                                      *mcdst++ = *mcsrc++;                     \
                                      *mcdst   = *mcsrc  ;                     \
-  } else func_00059394(dest, src, mcsz);                                             \
+  } else memcpy(dest, src, mcsz);                                             \
 } while(0)
 
 /*
@@ -662,10 +662,10 @@ struct mallinfo {
 #define MORECORE_FAILURE -1
 
 #define cALLOc		_calloc_r
-#define fREe		func_0004E180
-#define mALLOc		func_00058E4C
+#define fREe		_free_r
+#define mALLOc		_malloc_r
 #define mEMALIGn	_memalign_r
-#define rEALLOc		func_0004D778
+#define rEALLOc		_realloc_r
 #define vALLOc		_valloc_r
 #define pvALLOc		_pvalloc_r
 #define mALLINFo	_mallinfo_r
@@ -1352,7 +1352,7 @@ History:
 */
 
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_nl0082BC", func_0004D778);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_nl0082BC", _realloc_r);
 
 INCLUDE_ASM("nonmatchings/htmlviewer_ui_nl0082BC", func_00058150);
 
