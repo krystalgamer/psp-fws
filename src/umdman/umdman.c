@@ -62,9 +62,17 @@ INCLUDE_ASM("nonmatchings/umdman", sceUmdManStart);
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManStop);
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/umdman", module_reboot_before);
+s32 module_reboot_before(void) {
+    if (func_00001968() > 0 && sceUmdManGetPower(0) == 1) {
+        if (sceUmd_3CE40626() < 0)
+            sceAtaDoSoftResetBit();
+    }
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/umdman", func_00001968);
+s32 func_00001968(void) {
+    return D_0000E940;
+}
 #endif
 
 #if FW_VERSION >= 150
@@ -520,7 +528,13 @@ INCLUDE_ASM("nonmatchings/umdman", sceUmdManAbort);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/umdman", sceUmdManDeleteStateManThread);
+void sceUmdManDeleteStateManThread(void) {
+    sceKernelDeleteSema(D_0000EB50);
+    sceKernelDeleteSema(D_000179A0);
+    sceKernelDeleteSema(D_0000EB30);
+    sceKernelDeleteEventFlag(D_0000EB60);
+    sceKernelDeleteThread(D_0000EB20);
+}
 #endif
 
 #if FW_VERSION < 103
@@ -3644,9 +3658,32 @@ s32 func_000090CC(SceUmdDrive *drive) {
     sceSysregAtaBusClockEnable();
     return 0;
 }
+#endif
 
-INCLUDE_ASM("nonmatchings/umdman", sceUmdMan_driver_815AA6D3);
+#if FW_VERSION == 103
+s32 sceUmdMan_driver_815AA6D3(SceUmdDrive *drive, s32 ret) {
+    if (drive == NULL)
+        return 0x80010016;
+    if (ret == 0x802110D0 || ret == 0x8001006E || ret == 0x80210001)
+        sceAtaDoSoftResetBit();
+    sceSysregAtaBusClockDisable();
+    return sceKernelSignalSema(drive->semaId, 1);
+}
+#endif
 
+#if FW_VERSION == 102
+s32 sceUmdMan_driver_815AA6D3(SceUmdDrive *drive) {
+    s32 ret = 0x80010016;
+
+    if (drive != NULL) {
+        sceSysregAtaBusClockDisable();
+        ret = sceKernelSignalSema(drive->semaId, 1);
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/umdman", func_00009154);
 #endif
 

@@ -281,7 +281,7 @@
   "sceUmdManGetFmtVersion": "s32 sceUmdManGetFmtVersion(void);",
   "sceUmdManGetIntrStateFlag": "void sceUmdManGetIntrStateFlag(void);",
   "sceUmdManGetMediaFormat": "void sceUmdManGetMediaFormat(void);",
-  "sceUmdManGetPower": "s32 sceUmdManGetPower(void);",
+  "sceUmdManGetPower": "s32 sceUmdManGetPower(); /* 1.03 module_reboot_before passes 0 */",
   "sceUmdManGetPowerOnOffStat": "s32 sceUmdManGetPowerOnOffStat(void);",
   "sceUmdManGetProcessingTaskId": "s32 sceUmdManGetProcessingTaskId(void);",
   "sceUmdManGetQueueingTask": "s32 sceUmdManGetQueueingTask(void);",
@@ -331,7 +331,8 @@
   "sceUmdMan_driver_C634697D": "s32 sceUmdMan_driver_C634697D(void);",
   "sceUmdNegateLeptonWakeup": "M2C_UNK sceUmdNegateLeptonWakeup();",
   "sceUmdRegisterReplaceCallBack": "M2C_UNK sceUmdRegisterReplaceCallBack(void (*)(s32));",
-  "sceUmd_0F7E578A": "s32 sceUmd_0F7E578A();"
+  "sceUmd_0F7E578A": "s32 sceUmd_0F7E578A();",
+  "sceUmd_3CE40626": "s32 sceUmd_3CE40626(void);"
  },
  "types": {
   "SceAtaCmdState": "/* per-command completion state on the caller's stack (ata.prx: drive->unk20) */\ntypedef struct {\n    u32 unk0;\n    u32 driveStat;  /* 0x4 */\n    u32 unk8;\n    u32 unkC;       /* 0xC: PIO data pointer */\n} SceAtaCmdState;",
@@ -405,6 +406,7 @@
   "D_00012CD0": "extern s32 D_00012CD0;",
   "D_00012CD4": "extern s32 D_00012CD4;",
   "D_00012D00": "extern s32 D_00012D00;",
+  "D_000179A0": "extern s32 D_000179A0;",
   "D_0001874C": "extern M2C_UNK D_0001874C;",
   "D_0001878C": "extern s32 D_0001878C;",
   "D_000187C0": "extern s32 D_000187C0;",

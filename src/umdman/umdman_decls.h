@@ -165,6 +165,7 @@ extern u32 D_00012CC0[];
 extern s32 D_00012CD0;
 extern s32 D_00012CD4;
 extern s32 D_00012D00;
+extern s32 D_000179A0;
 extern M2C_UNK D_0001874C;
 extern s32 D_0001878C;
 extern s32 D_000187C0;
@@ -495,7 +496,7 @@ s32 sceUmdManGetErrorStatus(void);
 s32 sceUmdManGetFmtVersion(void);
 void sceUmdManGetIntrStateFlag(void);
 void sceUmdManGetMediaFormat(void);
-s32 sceUmdManGetPower(void);
+s32 sceUmdManGetPower(); /* 1.03 module_reboot_before passes 0 */
 s32 sceUmdManGetPowerOnOffStat(void);
 s32 sceUmdManGetProcessingTaskId(void);
 s32 sceUmdManGetQueueingTask(void);
@@ -546,5 +547,6 @@ s32 sceUmdMan_driver_C634697D(void);
 M2C_UNK sceUmdNegateLeptonWakeup();
 M2C_UNK sceUmdRegisterReplaceCallBack(void (*)(s32));
 s32 sceUmd_0F7E578A();
+s32 sceUmd_3CE40626(void);
 
 #endif
