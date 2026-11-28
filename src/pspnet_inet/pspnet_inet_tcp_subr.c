@@ -668,19 +668,14 @@ void tcp_rmx_rtt(struct tcpcb *tp) {
     }
 }
 
-#if FW_VERSION >= 151 && FW_VERSION < 250
-s32 tcp_optlen(void *arg0) {
-    return (((M2C_FIELD(arg0, u16 *, 0x28) & 0x188) ^ 0x180) != 0) ? 0 : 0xC;
-}
-#endif
-
-#if FW_VERSION >= 250 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", tcp_optlen);
-#endif
-
-#if FW_VERSION < 151
-s32 tcp_optlen(void *arg0) {
-    return -((M2C_FIELD(arg0, u16 *, 0x28) & 0x188) == 0x180) & 0xC;
+#if FW_VERSION < 282
+s32 tcp_optlen(struct tcpcb *tp)
+{
+	if ((tp->t_flags & (TF_REQ_TSTMP|TF_RCVD_TSTMP|TF_NOOPT)) ==
+	    (TF_REQ_TSTMP|TF_RCVD_TSTMP))
+		return TCPOLEN_TSTAMP_APPA;
+	else
+		return 0;
 }
 #endif
 

@@ -2716,7 +2716,7 @@ void tcp_mtudisc_callback(struct in_addr addr);
 u32 tcp_new_iss(void *m, u32 len, u32 addin);
 struct tcpcb *tcp_newtcpcb(s32 family, void *aux);
 void tcp_notify(struct inpcb *inp, s32 error);
-s32 tcp_optlen(void *arg0);
+s32 tcp_optlen(struct tcpcb *tp);
 s32 tcp_output(struct tcpcb *tp);
 void tcp_pulloutofband(struct socket *so, struct tcphdr *th, struct mbuf *m, s32 off);
 void tcp_quench(struct inpcb *inp, s32 errno);
