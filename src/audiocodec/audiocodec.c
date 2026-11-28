@@ -1,5 +1,5 @@
 /* cflags[152]: -Os -frename-registers */
-/* cflags[100,102,103]: -O3 */
+/* cflags[100,102,103]: -O2 -frename-registers */
 /* cflags[150]: -Os -frename-registers */
 #include "common.h"
 #include "k1.h"
@@ -17,7 +17,7 @@ INCLUDE_ASM("nonmatchings/audiocodec", sceAudiocodecDecode);
 
 INCLUDE_ASM("nonmatchings/audiocodec", sceAudiocodecGetInfo);
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION < 201
 s32 sceAudiocodec_6CD2A861(u32 *buf, s32 type, s32 *out) {
     u32 oldK1;
     s32 ret;
@@ -41,11 +41,11 @@ s32 sceAudiocodec_6CD2A861(u32 *buf, s32 type, s32 *out) {
 }
 #endif
 
-#if FW_VERSION < 150 || (FW_VERSION >= 201 && FW_VERSION < 260)
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/audiocodec", sceAudiocodec_6CD2A861);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION < 201
 s32 sceAudiocodecAlcExtendParameter(u32 *buf, s32 type, s32 *out) {
     u32 oldK1;
     s32 ret;
