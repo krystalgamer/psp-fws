@@ -94,6 +94,7 @@
   "func_00008EC4": "s32 func_00008EC4(void);",
   "func_00008FE8": "M2C_UNK *func_00008FE8(void);",
   "func_000090AC": "M2C_UNK *func_000090AC(void);",
+  "func_000090CC": "s32 func_000090CC(SceUmdDrive *drive);",
   "func_0000995C": "M2C_UNK *func_0000995C(void);",
   "func_00009968": "s32 func_00009968(void);",
   "func_00009970": "s32 func_00009970(void);",

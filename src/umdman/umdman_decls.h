@@ -308,6 +308,7 @@ M2C_UNK *func_00008E58(void);
 s32 func_00008EC4(void);
 M2C_UNK *func_00008FE8(void);
 M2C_UNK *func_000090AC(void);
+s32 func_000090CC(SceUmdDrive *drive);
 M2C_UNK *func_0000995C(void);
 s32 func_00009968(void);
 s32 func_00009970(void);
