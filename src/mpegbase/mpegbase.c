@@ -1,3 +1,4 @@
+/* cflags[201,250,260]: -O2 -frename-registers */
 /* cflags[152]: -O2 -frename-registers */
 /* cflags[150]: -O2 -frename-registers */
 /* cflags[100,102,103]: -O2 -frename-registers */
@@ -73,33 +74,15 @@ INCLUDE_ASM("nonmatchings/mpegbase", sceMpegBaseCscAvcRange);
 INCLUDE_ASM("nonmatchings/mpegbase", func_00000C04);
 
 INCLUDE_ASM("nonmatchings/mpegbase", func_00000C54);
-#endif
 
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/mpegbase", func_00000C7C);
-#endif
-
-#if FW_VERSION < 201
 void func_00000C7C(void) {
     sceKernelWaitSema(D_000020A0, 1, NULL);
 }
-#endif
 
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/mpegbase", func_00000CA4);
-#endif
-
-#if FW_VERSION < 201
 void func_00000CA4(void) {
     sceKernelSignalSema(D_000020A0, 1);
 }
-#endif
 
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/mpegbase", func_00000CC8);
-#endif
-
-#if FW_VERSION < 201
 void func_00000CC8(void) {
     sceKernelPollSema(D_000020A0, 1);
 }
@@ -173,33 +156,15 @@ INCLUDE_ASM("nonmatchings/mpegbase", sceMpegBasePESpacketCopy);
 INCLUDE_ASM("nonmatchings/mpegbase", func_000014C0);
 
 INCLUDE_ASM("nonmatchings/mpegbase", func_00001500);
-#endif
 
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/mpegbase", func_00001528);
-#endif
-
-#if FW_VERSION < 201
 void func_00001528(void) {
     sceKernelWaitSema(D_00002710, 1, NULL);
 }
-#endif
 
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/mpegbase", func_00001550);
-#endif
-
-#if FW_VERSION < 201
 void func_00001550(void) {
     sceKernelSignalSema(D_00002710, 1);
 }
-#endif
 
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/mpegbase", func_00001574);
-#endif
-
-#if FW_VERSION < 201
 void func_00001574(void) {
     sceKernelPollSema(D_00002710, 1);
 }
@@ -241,38 +206,18 @@ INCLUDE_RODATA("nonmatchings/mpegbase", D_00001B9C);
 INCLUDE_ASM("nonmatchings/mpegbase", func_00001B98);
 
 INCLUDE_ASM("nonmatchings/mpegbase", func_00001BD4);
-#endif
 
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/mpegbase", func_00001BFC);
-#endif
-
-#if FW_VERSION < 201
 void func_00001BFC(void) {
     sceKernelWaitSema(D_00002740, 1, NULL);
 }
-#endif
 
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/mpegbase", func_00001C24);
-#endif
-
-#if FW_VERSION < 201
 void func_00001C24(void) {
     sceKernelSignalSema(D_00002740, 1);
 }
-#endif
 
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/mpegbase", func_00001C48);
-#endif
-
-#if FW_VERSION < 201
 void func_00001C48(void) {
     sceKernelPollSema(D_00002740, 1);
 }
-#endif
 
-#if FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/mpegbase", func_00001C6C);
 #endif
