@@ -109,9 +109,9 @@ void func_0000076C(void) {
     s32 temp_v0;
     void *temp_v0_2;
 
-    temp_v0 = _ZN3paf4View4FindEPKc("topmenu_plugin");
+    temp_v0 = ((s32) paf::View::Find((char const*) ("topmenu_plugin")));
     if (temp_v0 != 0) {
-        temp_v0_2 = _ZNK3paf4View12GetInterfaceEi(temp_v0, 1);
+        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
         if (temp_v0_2 != NULL) {
             M2C_FIELD(temp_v0_2, M2C_UNK (**)(M2C_UNK), 0x10)(0xD);
         }
@@ -124,9 +124,9 @@ void func_0000076C(void) {
     s32 temp_v0;
     void *temp_v0_2;
 
-    temp_v0 = _ZN3paf4View4FindEPKc("topmenu_plugin");
+    temp_v0 = ((s32) paf::View::Find((char const*) ("topmenu_plugin")));
     if (temp_v0 != 0) {
-        temp_v0_2 = _ZNK3paf4View12GetInterfaceEi(temp_v0, 1);
+        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
         if (temp_v0_2 != NULL) {
             M2C_FIELD(temp_v0_2, M2C_UNK (**)(M2C_UNK), 0x14)(0xD);
         }
@@ -139,9 +139,9 @@ void func_0000076C(void) {
     s32 temp_v0;
     void *temp_v0_2;
 
-    temp_v0 = _ZN3paf4View4FindEPKc("topmenu_plugin");
+    temp_v0 = ((s32) paf::View::Find((char const*) ("topmenu_plugin")));
     if (temp_v0 != 0) {
-        temp_v0_2 = _ZNK3paf4View12GetInterfaceEi(temp_v0, 1);
+        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
         if (temp_v0_2 != NULL) {
             M2C_FIELD(temp_v0_2, M2C_UNK (**)(M2C_UNK), 0x1C)(0xC);
         }
@@ -154,9 +154,9 @@ void func_0000076C(void) {
     s32 temp_v0;
     void *temp_v0_2;
 
-    temp_v0 = _ZN3paf4View4FindEPKc("topmenu_plugin");
+    temp_v0 = ((s32) paf::View::Find((char const*) ("topmenu_plugin")));
     if (temp_v0 != 0) {
-        temp_v0_2 = _ZNK3paf4View12GetInterfaceEi(temp_v0, 1);
+        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
         if (temp_v0_2 != NULL) {
             M2C_FIELD(temp_v0_2, M2C_UNK (**)(M2C_UNK), 0x18)(0xA);
         }
@@ -173,9 +173,9 @@ void func_00000790(void) {
     s32 temp_v0;
     struct Unk_func_00000790_temp_v0_2 *temp_v0_2;
 
-    temp_v0 = _ZN3paf4View4FindEPKc("topmenu_plugin");
+    temp_v0 = ((s32) paf::View::Find((char const*) ("topmenu_plugin")));
     if (temp_v0 != 0) {
-        temp_v0_2 = _ZNK3paf4View12GetInterfaceEi(temp_v0, 1);
+        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
         if (temp_v0_2 != NULL) {
             temp_v0_2->unk10(0xD);
         }
@@ -418,7 +418,7 @@ INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000E28);
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000E84);
 #else
 void func_00000E84(s32 arg0) {
-    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_000017A8);
+    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_000017A8));
 }
 #endif
 
@@ -607,6 +607,6 @@ INCLUDE_ASM("nonmatchings/opening_plugin_main", func_000035DC);
 #if FW_VERSION < 250
 void func_00000FFC(M2C_UNK **arg0) {
     *arg0 = &D_00001648;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif

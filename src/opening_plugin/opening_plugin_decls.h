@@ -36,10 +36,6 @@ extern void _Jv_RegisterClasses(void *) __attribute__((weak));
 extern void __deregister_frame_info(const void *begin) __attribute__((weak));
 extern void __register_frame_info(const void *begin, void *object) __attribute__((weak));
 
-s32 _ZN3paf4View4FindEPKc(const char *);
-s32 _ZN3paf6Module12SetInterfaceEiPv(s32, s32, s32);
-void *_ZNK3paf4View12GetInterfaceEi(s32, M2C_UNK);
-M2C_UNK _ZdlPv(void *);
 void func_00000024(void);
 void func_000000AC(void);
 s32 func_00000570(void);
