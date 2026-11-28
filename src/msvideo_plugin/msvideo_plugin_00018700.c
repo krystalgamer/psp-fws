@@ -2158,9 +2158,23 @@ s32 func_000252FC(void) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00025324);
+#endif
 
+#if FW_VERSION == 100
+s32 func_00025324(s32 arg0, s32 arg1) {
+    s32 var_v1;
+
+    var_v1 = 0;
+    if (sceKernelClearEventFlag(arg0, (u32) arg1) != 0) {
+        var_v1 = -5;
+    }
+    return var_v1;
+}
+#endif
+
+#if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0002534C);
 #endif
 

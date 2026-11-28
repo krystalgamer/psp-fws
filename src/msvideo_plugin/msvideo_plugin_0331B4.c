@@ -750,7 +750,13 @@ void *func_00035EF0(struct Unk_func_00035EF0_0 *arg0) {
 }
 #endif
 
+#if FW_VERSION >= 103
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00035F00);
+#else
+s32 func_00035F00(s32 arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x5C);
+}
+#endif
 
 #if FW_VERSION == 201
 s32 func_00035F08(struct Unk_func_00035F08_0 *arg0) {
@@ -758,7 +764,13 @@ s32 func_00035F08(struct Unk_func_00035F08_0 *arg0) {
 }
 #endif
 
+#if FW_VERSION >= 103
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00035F10);
+#else
+s32 func_00035F10(s32 arg0) {
+    return M2C_FIELD(arg0, s32 *, 8);
+}
+#endif
 
 #if FW_VERSION == 201
 s32 func_00035F18(struct Unk_func_00035F18_0 *arg0) {
@@ -782,7 +794,13 @@ s32 func_00035F38(struct Unk_func_00035F38_0 *arg0) {
 }
 #endif
 
+#if FW_VERSION >= 103
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00035F40);
+#else
+s32 func_00035F40(s32 arg0) {
+    return (s32) M2C_FIELD(arg0, s16 *, 0x50);
+}
+#endif
 
 #if FW_VERSION == 201
 u16 func_00035F48(struct Unk_func_00035F48_0 *arg0) {
@@ -792,7 +810,13 @@ u16 func_00035F48(struct Unk_func_00035F48_0 *arg0) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00035F50);
 #endif
 
+#if FW_VERSION >= 103
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00035FA4);
+#else
+s32 func_00035FA4(s32 arg0) {
+    return (s32) M2C_FIELD(arg0, s16 *, 0x4E);
+}
+#endif
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_0002CEBC);
