@@ -11,7 +11,7 @@ void func_0002E200(struct Unk_func_0002E200_0 *arg0) {
     if (temp_v0 == 0) {
         arg0->unk14 = 0;
     } else {
-        _ZN13PSJSValueImpl6DecRefEv(temp_v0);
+        ((PSJSValueImpl *) (temp_v0))->PSJSValueImpl::DecRef();
         arg0->unk14 = 0;
     }
 }

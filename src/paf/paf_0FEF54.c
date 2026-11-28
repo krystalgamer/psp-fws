@@ -150,7 +150,7 @@ void func_00100A88(struct Unk_func_00100A88_0 *arg0) {
 
         } else {
             func_00100918(arg0);
-            _ZdlPv(arg0);
+            operator delete((void *) (arg0));
         }
     }
 }
@@ -172,7 +172,7 @@ void func_00100A88(struct Unk_func_00100A88_0 *arg0) {
 
         } else {
             func_00100918(arg0);
-            _ZdlPv(arg0);
+            operator delete((void *) (arg0));
         }
     }
 }
@@ -344,7 +344,7 @@ void func_001017B4(struct Unk_func_001017B4_0 *arg0) {
 
         } else {
             func_00101718(arg0);
-            _ZdlPv(arg0);
+            operator delete((void *) (arg0));
         }
     }
 }

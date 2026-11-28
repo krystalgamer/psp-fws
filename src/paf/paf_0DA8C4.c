@@ -5,7 +5,7 @@
 void func_000DA8C4(M2C_UNK **arg0) {
     *arg0 = &D_00199D28;
     _ZN3paf8PhWidgetD2Ev((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf8PhButton18HandleKeycodeEventEPNS_7PhEventE);
@@ -23,7 +23,7 @@ s32 func_000DAC28(s32 arg0, s32 arg1) {
 
     var_v0 = 1;
     if (D_001A47B8 != arg1) {
-        var_v0 = _ZNK3paf8PhWidget9IsInheritEPKc(arg0, arg1);
+        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }
@@ -117,7 +117,7 @@ s32 func_000DC0B8(s32 arg0, s32 arg1) {
 
     var_v0 = 1;
     if (D_001A47BC != arg1) {
-        var_v0 = _ZNK3paf8PhWidget9IsInheritEPKc(arg0, arg1);
+        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }
@@ -327,7 +327,7 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DDA68);
 
 void func_000DDAF0(s32 arg0) {
     func_000DDB1C();
-    _ZN3paf8PhWidget11UpdateStateEv(arg0);
+    ((paf::PhWidget *) (arg0))->paf::PhWidget::UpdateState();
 }
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DDB1C);
@@ -373,11 +373,11 @@ void func_000DE2B0(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 void func_000DE2D0(s32 arg0, s32 arg1, s32 arg2) {
-    _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x20005, arg1);
+    ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x20005, (paf::PhEvent*) (arg1));
 }
 
 void func_000DE2FC(s32 arg0, s32 arg1, s32 arg2) {
-    _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x20006, arg1);
+    ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x20006, (paf::PhEvent*) (arg1));
 }
 
 #if FW_VERSION < 200
@@ -412,15 +412,15 @@ void func_000DE418(s32 arg0, void *arg1, s32 arg2) {
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DE438);
 
 void func_000DE490(s32 arg0, s32 arg1, s32 arg2) {
-    _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x80004, arg1);
+    ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80004, (paf::PhEvent*) (arg1));
 }
 
 void func_000DE4BC(s32 arg0, s32 arg1, s32 arg2) {
-    _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x80005, arg1);
+    ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80005, (paf::PhEvent*) (arg1));
 }
 
 void func_000DE4E8(s32 arg0, s32 arg1, s32 arg2) {
-    _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x80006, arg1);
+    ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80006, (paf::PhEvent*) (arg1));
 }
 
 s32 func_000DE514(s32 arg0, s32 arg1) {
@@ -428,7 +428,7 @@ s32 func_000DE514(s32 arg0, s32 arg1) {
 
     var_v0 = 1;
     if (D_001A47C0 != arg1) {
-        var_v0 = _ZNK3paf8PhWidget9IsInheritEPKc(arg0, arg1);
+        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }
@@ -493,7 +493,7 @@ void func_000DE780(M2C_UNK **arg0) {
     func_000E1520((s32) ((u8 *) arg0 + 0x370));
     func_00087510((s32) ((u8 *) arg0 + 0x360));
     _ZN3paf8PhWidgetD2Ev((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -520,7 +520,7 @@ s32 func_00085428(void *arg0, s32 arg1, s32 arg2) {
     s32 var_v0;
 
     if (arg1 != 0xE) {
-        var_v0 = _ZN3paf8PhWidget8SetStyleEii(arg0, arg1, arg2);
+        var_v0 = ((M2C_UNK) ((paf::PhWidget *) (arg0))->paf::PhWidget::SetStyle((int) (arg1), (int) (arg2)));
     } else {
         M2C_FIELD(arg0, s32 *, 0x354) = arg2;
         func_00086FB8((s32) arg0);
@@ -730,7 +730,7 @@ s32 func_000E1B08(s32 arg0, s32 arg1) {
 
     var_v0 = 1;
     if (D_001A47C4 != arg1) {
-        var_v0 = _ZNK3paf8PhWidget9IsInheritEPKc(arg0, arg1);
+        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }
@@ -860,7 +860,7 @@ void func_000E2878(void *arg0) {
         temp_a1 = M2C_FIELD(var_s0, s32 *, 0x338);
         var_s1 -= 1;
         var_s0 += 4;
-        _ZN3paf6PhSpin11SetSelectedEi(temp_a0, temp_a1);
+        ((paf::PhSpin *) (temp_a0))->paf::PhSpin::SetSelected((int) (temp_a1));
     } while (var_s1 >= 0);
 }
 #endif
@@ -926,17 +926,17 @@ void func_000E2D44(s32 arg0, void *arg1, s32 arg2) {
 
     } else if (func_000E2B1C(arg2, 0) != -1) {
         M2C_FIELD(arg1, s32 *, 0xC) = (s32) M2C_FIELD(arg2, s32 *, 0x334);
-        _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x80006, (s32) arg1);
-        _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x80003, (s32) arg1);
+        ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80006, (paf::PhEvent*) ((s32) arg1));
+        ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80003, (paf::PhEvent*) ((s32) arg1));
     }
 }
 
 void func_000E2DD0(s32 arg0, s32 arg1, s32 arg2) {
-    _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x80005, arg1);
+    ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80005, (paf::PhEvent*) (arg1));
 }
 
 void func_000E2DFC(s32 arg0, s32 arg1, s32 arg2) {
-    _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x80007, arg1);
+    ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80007, (paf::PhEvent*) (arg1));
 }
 
 #if FW_VERSION >= 270 && FW_VERSION < 282
@@ -958,19 +958,19 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E2E80);
 #endif
 
 void func_000E2ED8(s32 arg0, s32 arg1, s32 arg2) {
-    _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x20003, arg1);
+    ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x20003, (paf::PhEvent*) (arg1));
 }
 
 void func_000E2F04(s32 arg0, s32 arg1, s32 arg2) {
-    _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x20004, arg1);
+    ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x20004, (paf::PhEvent*) (arg1));
 }
 
 void func_000E2F30(s32 arg0, s32 arg1, s32 arg2) {
-    _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x20005, arg1);
+    ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x20005, (paf::PhEvent*) (arg1));
 }
 
 void func_000E2F5C(s32 arg0, s32 arg1, s32 arg2) {
-    _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x20006, arg1);
+    ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x20006, (paf::PhEvent*) (arg1));
 }
 
 #if FW_VERSION < 270
@@ -979,7 +979,7 @@ void func_000E2F88(s32 arg0, void *arg1, s32 arg2) {
 
     } else {
         M2C_FIELD(arg1, s32 *, 0xC) = (s32) M2C_FIELD(arg2, s32 *, 0x334);
-        _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x80004, (s32) arg1);
+        ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80004, (paf::PhEvent*) ((s32) arg1));
     }
 }
 #else
@@ -992,7 +992,7 @@ void func_000E2FFC(s32 arg0, void *arg1, s32 arg2) {
 
     } else {
         M2C_FIELD(arg1, s32 *, 0xC) = (s32) M2C_FIELD(arg2, s32 *, 0x334);
-        _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x80004, (s32) arg1);
+        ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80004, (paf::PhEvent*) ((s32) arg1));
     }
 }
 #else
@@ -1003,20 +1003,20 @@ void func_000E3070(s32 arg0, void *arg1, s32 arg2) {
     if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
 
     } else if (func_000E2B1C(arg2, 2) != -1) {
-        _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x80006, (s32) arg1);
-        _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x80001, (s32) arg1);
+        ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80006, (paf::PhEvent*) ((s32) arg1));
+        ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80001, (paf::PhEvent*) ((s32) arg1));
     }
 }
 
 void func_000E30F8(s32 arg0, s32 arg1, s32 arg2) {
     if (func_000E2B1C(arg2, 1) != -1) {
-        _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x80005, arg1);
-        _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x80002, arg1);
+        ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80005, (paf::PhEvent*) (arg1));
+        ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80002, (paf::PhEvent*) (arg1));
     }
 }
 
 void func_000E3164(s32 arg0, s32 arg1, s32 arg2) {
-    _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x80008, arg1);
+    ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80008, (paf::PhEvent*) (arg1));
 }
 
 #if FW_VERSION < 270

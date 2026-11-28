@@ -15,7 +15,7 @@ void func_000EE3AC(struct Unk_func_000EE3AC_0 *arg0) {
     arg0->unk0 = &D_0019AE48;
     sceKernelDeleteSema(arg0->unk370);
     _ZN3paf8PhWidgetD2Ev((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EE3F0);
@@ -68,7 +68,7 @@ s32 func_000EE950(s32 arg0, s32 arg1) {
 
     var_v0 = 1;
     if (D_001A4814 != arg1) {
-        var_v0 = _ZNK3paf8PhWidget9IsInheritEPKc(arg0, arg1);
+        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }
@@ -143,8 +143,8 @@ INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EF18C);
 
 #if FW_VERSION < 250
 s32 func_000EF208(s32 arg0, s32 arg1) {
-    _ZN3paf9PhHandler17HandleSystemEventEPNS_7PhEventE(arg0, arg1);
-    _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg0, 0x80004, arg1);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::HandleSystemEvent((paf::PhEvent*) (arg1));
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::DoCallBack(0x80004, (paf::PhEvent*) (arg1));
     return 1;
 }
 #endif
@@ -155,8 +155,8 @@ INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EF208);
 
 #if FW_VERSION == 282
 s32 func_000EF208(s32 arg0, M2C_UNK arg1) {
-    _ZN3paf9PhHandler17HandleSystemEventEPNS_7PhEventE(arg0, arg1);
-    _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg0, 0x80005, arg1);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::HandleSystemEvent((paf::PhEvent*) (arg1));
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::DoCallBack(0x80005, (paf::PhEvent*) (arg1));
     return 1;
 }
 #endif
@@ -180,7 +180,7 @@ s32 func_000EF4C0(s32 arg0, s32 arg1) {
 
     var_v0 = 1;
     if (D_001A4818 != arg1) {
-        var_v0 = _ZNK3paf8PhWidget9IsInheritEPKc(arg0, arg1);
+        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }

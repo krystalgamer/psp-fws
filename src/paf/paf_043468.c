@@ -30,7 +30,7 @@ s32 paf::Image::CopyWithEdge() {
     s32 **temp_v0;
     s32 var_v0;
 
-    temp_v0 = _Znwj(8);
+    temp_v0 = ((s32) operator new((unsigned int) (8)));
     func_0004B580(temp_v0);
     var_v0 = 0;
     if (temp_v0 != NULL) {
@@ -44,7 +44,7 @@ s32 paf::Image::Mirror() {
     s32 **temp_v0;
     s32 var_v0;
 
-    temp_v0 = _Znwj(8);
+    temp_v0 = ((s32) operator new((unsigned int) (8)));
     func_000439FC(temp_v0);
     var_v0 = 0;
     if (temp_v0 != NULL) {
@@ -150,7 +150,7 @@ void func_00044680(M2C_UNK **arg0) {
 
 void func_00044690(M2C_UNK **arg0) {
     *arg0 = &D_00171380;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/paf_043468", func_000446B8);

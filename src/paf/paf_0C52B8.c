@@ -618,7 +618,7 @@ s32 paf::PhHandler::HandlePointEvent(paf::PhEvent* cxxp1) {
     s32 arg1 = (s32) cxxp1;
     u32 temp_a0;
 
-    _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg0, 0x1000B, arg1);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::DoCallBack(0x1000B, (paf::PhEvent*) (arg1));
     temp_a0 = M2C_FIELD(arg1, u32 *, 4);
     if ((temp_a0 >> 0x10) & 1) {
         M2C_FIELD(arg1, u32 *, 4) = (u32) ((temp_a0 & 0xFFF0FFFF) | 0x40000);
@@ -637,7 +637,7 @@ s32 paf::PhHandler::HandleCommandEvent(paf::PhEvent* cxxp1) {
     s32 arg1 = (s32) cxxp1;
     u32 temp_a0;
 
-    _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg0, 0x2000E, arg1);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::DoCallBack(0x2000E, (paf::PhEvent*) (arg1));
     temp_a0 = M2C_FIELD(arg1, u32 *, 4);
     if ((temp_a0 >> 0x10) & 1) {
         M2C_FIELD(arg1, u32 *, 4) = (u32) ((temp_a0 & 0xFFF0FFFF) | 0x20000);
@@ -1034,7 +1034,7 @@ void func_000CAC40(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     if (temp_v0 == 0) {
 
     } else {
-        _ZN3paf8PhWidget13DestroyWidgetEv(temp_v0);
+        ((paf::PhWidget *) (temp_v0))->paf::PhWidget::DestroyWidget();
     }
 }
 #else
@@ -2131,7 +2131,7 @@ void func_0007B0E4(void) {
     s32 temp_v0;
 
     if (D_00139804 == NULL) {
-        temp_v0 = _Znwj(0xC);
+        temp_v0 = ((s32) operator new((unsigned int) (0xC)));
         func_00078140(temp_v0);
         D_00139804 = (void *) temp_v0;
     }

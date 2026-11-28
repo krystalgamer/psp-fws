@@ -209,7 +209,7 @@ void func_000273B8(struct Unk_func_000273B8_0 *arg0) {
                 temp_v1 = M2C_FIELD((var_a1 + var_v0), s32 *, 4);
                 var_s0 -= 1;
                 if (temp_v1 != 0) {
-                    _ZN13PSJSValueImpl6DecRefEv(temp_v1);
+                    ((PSJSValueImpl *) (temp_v1))->PSJSValueImpl::DecRef();
                     var_a1 = arg0->unk0;
                 }
                 var_v0 = var_s0 * 8;

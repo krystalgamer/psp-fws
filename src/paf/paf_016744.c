@@ -307,7 +307,7 @@ void _ZN11PSJSContextD1Ev(s32 **arg0) {
 
         } else {
             func_0001B198(temp_s0);
-            _ZdlPv(temp_s0);
+            operator delete((void *) (temp_s0));
         }
     }
 }
@@ -338,7 +338,7 @@ void func_0001B2F8(s32 **arg0) {
 
         } else {
             func_0001B198(temp_s0);
-            _ZdlPv(temp_s0);
+            operator delete((void *) (temp_s0));
         }
     }
 }

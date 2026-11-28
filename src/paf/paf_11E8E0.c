@@ -4,5 +4,5 @@
 
 void func_0011E8E0(M2C_UNK **arg0) {
     *arg0 = &D_0019D390;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }

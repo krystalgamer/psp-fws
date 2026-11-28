@@ -5,7 +5,7 @@
 void func_000F29E0(M2C_UNK **arg0) {
     *arg0 = &D_0019B398;
     _ZN3paf8PhWidgetD2Ev((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 s32 func_000F2A18(s32 arg0, s32 arg1) {
@@ -13,7 +13,7 @@ s32 func_000F2A18(s32 arg0, s32 arg1) {
 
     var_v0 = 1;
     if (D_001A4824 != arg1) {
-        var_v0 = _ZNK3paf8PhWidget9IsInheritEPKc(arg0, arg1);
+        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }
@@ -96,7 +96,7 @@ void func_000F2D44(M2C_UNK **arg0) {
     *arg0 = &D_0019B548;
     func_000F4D30((s32) ((u8 *) arg0 + 0x360));
     _ZN3paf8PhWidgetD2Ev((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F2D88);
@@ -216,15 +216,15 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F4BD4);
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F4C38);
 
 void func_000F4C9C(s32 arg0, s32 arg1, s32 arg2) {
-    _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x80006, arg1);
+    ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80006, (paf::PhEvent*) (arg1));
 }
 
 void func_000F4CC8(s32 arg0, s32 arg1, s32 arg2) {
-    _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x80007, arg1);
+    ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80007, (paf::PhEvent*) (arg1));
 }
 
 void func_000F4CF4(s32 arg0, s32 arg1, s32 arg2) {
-    _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x80008, arg1);
+    ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80008, (paf::PhEvent*) (arg1));
 }
 
 void func_000F4D20(struct Unk_func_000F4D20_0 *arg0) {
@@ -246,7 +246,7 @@ s32 func_000F4EDC(s32 arg0, s32 arg1) {
 
     var_v0 = 1;
     if (D_001A4828 != arg1) {
-        var_v0 = _ZNK3paf8PhWidget9IsInheritEPKc(arg0, arg1);
+        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }
@@ -268,7 +268,7 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F5144);
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F5218);
 
 s32 func_000F52F4(void* arg0, void* arg1) {
-    _ZN3paf9PhHandler18HandleKeycodeEventEPNS_7PhEventE(arg0, arg1);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::HandleKeycodeEvent((paf::PhEvent*) (arg1));
     return 1;
 }
 
@@ -409,7 +409,7 @@ s32 func_000F6184(struct Unk_func_000F6184_0 *arg0, s32 arg1, float arg2, float 
             var_v0 = (*temp_v1)->unk84(temp_v1);
         }
     } else {
-        var_v0 = _ZN3paf8PhWidget7SetAnimEiffiRK4vec4(arg0, arg1, arg2, arg3, arg4, arg5);
+        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::SetAnim((int) (arg1), (float) (arg2), (float) (arg3), (int) (arg4), *(vec4 const *) (arg5)));
     }
     return var_v0;
 }
@@ -422,7 +422,7 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", scePaf_F89014B3);
 void scePaf_F577BC82(s32 arg0) {
     s32 temp_v1;
 
-    _ZN3paf9PhHandler11KillTimerCBEi(arg0, 0x01000016);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(0x01000016);
     temp_v1 = M2C_FIELD(arg0, s32 *, 0x1E8);
     if (temp_v1 == 0) {
 
@@ -436,7 +436,7 @@ void scePaf_F577BC82(s32 arg0) {
 void scePaf_F89014B3(struct Unk_scePaf_F89014B3_0 *arg0, s32 arg1) {
     s32 temp_v1;
 
-    _ZN3paf9PhHandler11KillTimerCBEi(arg0, 0x01000016);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(0x01000016);
     temp_v1 = arg0->unk1E8;
     if (temp_v1 == 0) {
 
@@ -490,7 +490,7 @@ s32 func_000F62F0(s32 arg0, s32 arg1) {
 
     var_v0 = 1;
     if (D_001A482C != arg1) {
-        var_v0 = _ZNK3paf8PhWidget9IsInheritEPKc(arg0, arg1);
+        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }
@@ -647,7 +647,7 @@ s32 paf::PhXmList::SetItemNum(int cxxp1) {
     var_v0 = -1;
     if (arg1 >= 0) {
         arg0->unk330 = arg1;
-        _ZN3paf8PhXmList6RedrawEi((s32) arg0, 0);
+        ((paf::PhXmList *) ((s32) arg0))->paf::PhXmList::Redraw(0);
         var_v0 = 0;
     }
     return var_v0;
@@ -736,7 +736,7 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList11UpdateItemsEv);
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList13GetItemWidgetEi);
 
 void func_000FA414(s32 arg0) {
-    _ZN3paf8PhWidget11UpdateStateEv(arg0);
+    ((paf::PhWidget *) (arg0))->paf::PhWidget::UpdateState();
 }
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList7FocusInEf);
@@ -750,7 +750,7 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList11FocusGlobalEf);
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList10FocusLocalEf);
 
 void _ZN3paf8PhXmList9SelectOutEf(void* arg0, float arg1) {
-    _ZN3paf8PhXmList7FocusInEf(arg0, arg1);
+    ((paf::PhXmList *) (arg0))->paf::PhXmList::FocusIn((float) (arg1));
 }
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FA800);
@@ -899,7 +899,7 @@ s32 func_000FC018(struct Unk_func_000FC018_0 *arg0, s32 arg1, float arg2, float 
             var_v0 = (*temp_v1)->unk84(temp_v1);
         }
     } else {
-        var_v0 = _ZN3paf8PhWidget7SetAnimEiffiRK4vec4(arg0, arg1, arg2, arg3, arg4, arg5);
+        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::SetAnim((int) (arg1), (float) (arg2), (float) (arg3), (int) (arg4), *(vec4 const *) (arg5)));
     }
     return var_v0;
 }
@@ -975,8 +975,8 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FC7A8);
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FC870);
 
 void func_000FC918(s32 arg0, M2C_UNK arg1) {
-    _ZN3paf7PhSPrim8SetStyleEiRK4vec4(arg0 + 0x30, 0x12, arg1);
-    _ZN3paf7PhSPrim8SetStyleEiRK4vec4(arg0 + 0xF0, 0x12, arg1);
+    ((paf::PhSPrim *) (arg0 + 0x30))->paf::PhSPrim::SetStyle(0x12, *(vec4 const *) (arg1));
+    ((paf::PhSPrim *) (arg0 + 0xF0))->paf::PhSPrim::SetStyle(0x12, *(vec4 const *) (arg1));
     func_000FDE34(arg0, arg1);
 }
 
@@ -1099,7 +1099,7 @@ void func_000A1C0C(s32 arg0, s32 arg1) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 void func_000A1C28(s32 arg0, s32 arg1, float arg2) {
-    _ZN3paf7PhSPrim8SetStyleEif(arg0 + 0x20, arg1, arg2);
+    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::SetStyle((int) (arg1), (float) (arg2));
 }
 #endif
 
@@ -1111,13 +1111,13 @@ void func_000A1C28(s32 arg0, s32 arg1, float arg2) {
 
 #if FW_VERSION < 200
 void func_000A1C44(s32 arg0, s32 arg1, void* arg2) {
-    _ZN3paf7PhSPrim8SetStyleEiRK4vec4(arg0 + 0x20, arg1, arg2);
+    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::SetStyle((int) (arg1), *(vec4 const *) (arg2));
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 void func_000A1C60(s32 arg0, s32 arg1, bool* arg2) {
-    _ZNK3paf7PhSPrim8GetStyleEiRb(arg0 + 0x20, arg1, arg2);
+    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::GetStyle((int) (arg1), *(bool *) (arg2));
 }
 #endif
 
@@ -1141,7 +1141,7 @@ void func_000A1C7C(s32 arg0, s32 arg1) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 void func_000A1C98(s32 arg0, s32 arg1, float* arg2) {
-    _ZNK3paf7PhSPrim8GetStyleEiRf(arg0 + 0x20, arg1, arg2);
+    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::GetStyle((int) (arg1), *(float *) (arg2));
 }
 #endif
 
@@ -1153,7 +1153,7 @@ void func_000A1C98(s32 arg0, s32 arg1, float* arg2) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 void func_000A1CB4(s32 arg0, s32 arg1, void* arg2) {
-    _ZNK3paf7PhSPrim8GetStyleEiR4vec4(arg0 + 0x20, arg1, arg2);
+    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::GetStyle((int) (arg1), *(vec4 *) (arg2));
 }
 #endif
 
@@ -1172,7 +1172,7 @@ s32 func_000A1D04(void *arg0, s32 arg1) {
 }
 
 void func_000A1D2C(s32 arg0, s32 arg1) {
-    _ZN3paf7PhSPrim8SetStyleEiRK4vec4(arg0 + 0x20, 0x12, arg1);
+    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::SetStyle(0x12, *(vec4 const *) (arg1));
 }
 #endif
 
@@ -1192,7 +1192,7 @@ void func_000A1F20(s32 arg0) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 270
 void func_000A1F3C(s32 arg0, s32 arg1, float arg2) {
-    _ZN3paf7PhSPrim8SetStyleEif(arg0 + 0x20, arg1, arg2);
+    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::SetStyle((int) (arg1), (float) (arg2));
 }
 #endif
 
@@ -1204,13 +1204,13 @@ void func_000A1F3C(s32 arg0, s32 arg1, float arg2) {
 
 #if FW_VERSION < 270
 void func_000A1F58(s32 arg0, s32 arg1, void* arg2) {
-    _ZN3paf7PhSPrim8SetStyleEiRK4vec4(arg0 + 0x20, arg1, arg2);
+    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::SetStyle((int) (arg1), *(vec4 const *) (arg2));
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 270
 void func_000A1F74(s32 arg0, s32 arg1, bool* arg2) {
-    _ZNK3paf7PhSPrim8GetStyleEiRb(arg0 + 0x20, arg1, arg2);
+    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::GetStyle((int) (arg1), *(bool *) (arg2));
 }
 #endif
 
@@ -1228,7 +1228,7 @@ void func_000A1F90(s32 arg0) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 270
 void func_000A1FAC(s32 arg0, s32 arg1, float* arg2) {
-    _ZNK3paf7PhSPrim8GetStyleEiRf(arg0 + 0x20, arg1, arg2);
+    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::GetStyle((int) (arg1), *(float *) (arg2));
 }
 #endif
 
@@ -1240,7 +1240,7 @@ void func_000A1FAC(s32 arg0, s32 arg1, float* arg2) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 270
 void func_000A1FC8(s32 arg0, s32 arg1, void* arg2) {
-    _ZNK3paf7PhSPrim8GetStyleEiR4vec4(arg0 + 0x20, arg1, arg2);
+    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::GetStyle((int) (arg1), *(vec4 *) (arg2));
 }
 #endif
 
@@ -1259,7 +1259,7 @@ s32 func_000A2018(void *arg0, s32 arg1) {
 }
 
 void func_000A2040(s32 arg0, s32 arg1) {
-    _ZN3paf7PhSPrim8SetStyleEiRK4vec4(arg0 + 0x20, 0x12, arg1);
+    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::SetStyle(0x12, *(vec4 const *) (arg1));
 }
 #endif
 

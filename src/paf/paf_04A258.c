@@ -21,7 +21,7 @@ void func_0004A280(M2C_UNK **arg0) {
 void func_0004A2A8(M2C_UNK **arg0) {
     *arg0 = &D_00171640;
     _ZN14Class_00126EC8D2Ev((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -88,7 +88,7 @@ void func_0004AF2C(M2C_UNK **arg0) {
 void func_0004AF54(M2C_UNK **arg0) {
     *arg0 = &D_00171684;
     _ZN14Class_00126EC8D2Ev((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -264,7 +264,7 @@ void _ZN14Class_00126EC8D1Ev(struct Unk_func_00044190_0 *arg0) {
 void _ZN14Class_00126EC8D0Ev(struct Unk_func_000441A4_0 *arg0) {
     M2C_FIELD(arg0, s32 **, 0) = &D_00126EC8;
     M2C_FIELD(arg0, s32 *, 4) = 0;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -272,7 +272,7 @@ void _ZN14Class_00126EC8D0Ev(struct Unk_func_000441A4_0 *arg0) {
 void _ZN14Class_00126EC8D0Ev(struct Unk_func_000441A4_0 *arg0) {
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00126EC8;
     M2C_FIELD(arg0, s32 *, 4) = 0;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -321,7 +321,7 @@ void func_0003A8A0(s32 **arg0) {
 
 void func_0003A8B0(s32 **arg0) {
     *arg0 = &D_00126EC8;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004B550);
@@ -360,7 +360,7 @@ void func_0004B5D8(M2C_UNK **arg0) {
 void func_0004B600(M2C_UNK **arg0) {
     *arg0 = &D_001716C0;
     _ZN14Class_00126EC8D2Ev((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -506,7 +506,7 @@ void func_0003C52C(s32 **arg0) {
 void func_0003C554(s32 **arg0) {
     *arg0 = &D_001717B4;
     _ZN14Class_00126EC8D2Ev((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -1175,7 +1175,7 @@ void func_0004D70C(M2C_UNK **arg0) {
 
 void func_0004D71C(M2C_UNK **arg0) {
     *arg0 = &D_00171704;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 s32 func_0004D744(void) {
@@ -1261,7 +1261,7 @@ void func_0004D78C(M2C_UNK **arg0) {
 
 void func_0004D79C(M2C_UNK **arg0) {
     *arg0 = &D_00171704;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_RODATA("nonmatchings/paf_04A258", D_00171704);
@@ -1413,7 +1413,7 @@ void func_0004ECF4(M2C_UNK **arg0) {
 
 void func_0004ED04(M2C_UNK **arg0) {
     *arg0 = &D_00171704;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
@@ -1450,7 +1450,7 @@ void func_0004EDD4(M2C_UNK **arg0) {
 
 void func_0004EDE4(M2C_UNK **arg0) {
     *arg0 = &D_00171704;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 void func_0004EE0C(void **arg0) {
@@ -1682,7 +1682,7 @@ void func_00051328(M2C_UNK **arg0) {
 
 void func_00051338(M2C_UNK **arg0) {
     *arg0 = &D_00171704;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 s32 func_00051360(s32 arg0, u32 arg1) {
@@ -1956,13 +1956,11 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_000535C0);
 INCLUDE_ASM("nonmatchings/paf_04A258", func_00053628);
 #endif
 
-#if FW_VERSION >= 200 && FW_VERSION < 282
+#if FW_VERSION >= 200
 void func_00053690(s32 **arg0) {
     *arg0 = &D_00171704;
 }
-#endif
-
-#if FW_VERSION < 200
+#else
 void func_00053690(s32 **arg0) {
     *arg0 = &D_00171A5C;
 }
@@ -2063,17 +2061,13 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_00051A6C);
 #endif
 
 #if FW_VERSION == 282
-void func_00053690(s32 **arg0) {
-    *arg0 = &D_00171704;
-}
-
 void func_000536A0(M2C_UNK **arg0) {
     *arg0 = &D_00171704;
 }
 
 void func_000536B0(M2C_UNK **arg0) {
     *arg0 = &D_00171704;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/paf_04A258", func_000536D8);
@@ -2225,7 +2219,7 @@ void func_00055CFC(M2C_UNK **arg0) {
 
 void func_00055D0C(M2C_UNK **arg0) {
     *arg0 = &D_00171704;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/paf_04A258", func_00055D34);

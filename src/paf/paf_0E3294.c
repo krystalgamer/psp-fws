@@ -7,7 +7,7 @@ void func_000E3294(s32 **arg0) {
     *arg0 = &D_0019A3B8;
     func_000E1730((s32) ((u8 *) arg0 + 0x678));
     func_000F022C((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -19,7 +19,7 @@ INCLUDE_ASM("nonmatchings/paf_0E3294", func_000E3294);
 void func_000E3294(M2C_UNK **arg0) {
     *arg0 = &D_0019A3B8;
     func_000F022C((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -119,7 +119,7 @@ s32 func_000E4168(s32 arg0, s32 arg1) {
 
     var_v0 = 1;
     if (D_001A47CC != arg1) {
-        var_v0 = _ZNK3paf8PhWidget9IsInheritEPKc(arg0, arg1);
+        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }

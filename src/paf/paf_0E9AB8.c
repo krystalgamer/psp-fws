@@ -5,7 +5,7 @@
 void func_000E9AB8(M2C_UNK **arg0) {
     *arg0 = &D_0019AA20;
     func_000E49B0((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 #if FW_VERSION == 280
@@ -164,7 +164,7 @@ s32 func_000EA314(s32 arg0, s32 arg1, s32 arg2) {
         temp_v0 = M2C_FIELD(arg0, struct Unk_scePaf_86B41BA3_0 **, 0x700);
         M2C_FIELD(temp_v0, s8 *, 0x1FE) = 0;
         M2C_FIELD(temp_v0, s8 *, 0x1FF) = 0;
-        _ZN3paf8PhWidget13UpdateCamerasEv(temp_v0);
+        ((paf::PhWidget *) (temp_v0))->paf::PhWidget::UpdateCameras();
         break;
     case 14:
         M2C_FIELD(M2C_FIELD(arg0, void **, 0), M2C_UNK (**)(s32, M2C_UNK, M2C_UNK, s32), 0x7C)(arg0, 0xA, 0xE, arg2 & ~0xF0);
@@ -367,9 +367,9 @@ s32 paf::PhMenuList::SetItemNum(int cxxp1) {
     s32 arg1 = (s32) cxxp1;
     s32 temp_v0;
 
-    temp_v0 = _ZN3paf6PhList10SetItemNumEi(arg0, arg1);
+    temp_v0 = ((s32) ((paf::PhList *) (arg0))->paf::PhList::SetItemNum((int) (arg1)));
     if (temp_v0 >= 0) {
-        _ZN3paf9PhHandler11KillTimerCBEi(arg0, 0x0100000C);
+        ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(0x0100000C);
     }
     return temp_v0;
 }
@@ -470,7 +470,7 @@ s32 func_000EBB74(s32 arg0, s32 arg1) {
 
     var_v0 = 1;
     if (D_001A47DC != arg1) {
-        var_v0 = _ZNK3paf8PhWidget9IsInheritEPKc(arg0, arg1);
+        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }
@@ -489,7 +489,7 @@ void func_000EBBB8(struct Unk_func_000EBBB8_0 *arg0, s32 arg1, s32 arg2) {
 
     var_a2 = arg2;
     if (var_a2 == 0) {
-        temp_v0 = _Znwj(0x1AC);
+        temp_v0 = ((s32) operator new((unsigned int) (0x1AC)));
         func_001026B4(temp_v0, arg0);
         var_a2 = temp_v0;
     }

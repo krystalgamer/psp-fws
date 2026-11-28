@@ -4,7 +4,7 @@
 
 void func_000D6370(M2C_UNK **arg0) {
     *arg0 = &D_00199AF8;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 void func_000D6398(void) {
@@ -436,7 +436,7 @@ void func_000DA234(struct Unk_func_000DA234_0 *arg0) {
 void func_000DA250(struct Unk_func_000DA250_0 *arg0) {
     arg0->unk0 = &D_00199C78;
     arg0->unk8 = &D_0016EE58;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 void func_000DA284(struct Unk_func_000DA284_0 *arg0, s32 arg1) {

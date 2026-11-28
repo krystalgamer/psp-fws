@@ -5,7 +5,7 @@
 void func_000EF6AC(M2C_UNK **arg0) {
     *arg0 = &D_0019B058;
     _ZN3paf8PhWidgetD2Ev((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 #if FW_VERSION >= 270
@@ -45,7 +45,7 @@ s32 func_000EFBA8(s32 arg0, s32 arg1) {
 
     var_v0 = 1;
     if (D_001A481C != arg1) {
-        var_v0 = _ZNK3paf8PhWidget9IsInheritEPKc(arg0, arg1);
+        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }
@@ -158,7 +158,7 @@ INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F0684);
 
 s32 func_000F0920(struct Unk_func_000E4F0C_0 *arg0, struct Unk_func_000E4F0C_1 *arg1) {
     if (((u32) (arg1->unk8 - 1) >= 4U) || (arg0->unk331 == 0) || (arg0->unk1EC != 5)) {
-        _ZN3paf8PhWidget22HandleFocusSwitchEventEPNS_7PhEventE(arg0, arg1);
+        ((paf::PhWidget *) (arg0))->paf::PhWidget::HandleFocusSwitchEvent((paf::PhEvent*) (arg1));
     }
     arg0->unk334 = 0;
     return 0;
@@ -341,7 +341,7 @@ s32 func_000F1C74(s32 arg0, s32 arg1) {
 
     var_v0 = 1;
     if (D_001A4820 != arg1) {
-        var_v0 = _ZNK3paf8PhWidget9IsInheritEPKc(arg0, arg1);
+        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }
@@ -383,7 +383,7 @@ void func_000F202C(struct Unk_func_000F202C_0 *arg0, s32 arg1, s32 arg2) {
 
 void func_000F2050(struct Unk_func_000F2050_0 *arg0, s32 arg1, s32 arg2) {
     arg0->unk334 = 1;
-    _ZN3paf8PhWidget8SetStyleEii(arg0, arg1, arg2);
+    ((paf::PhWidget *) (arg0))->paf::PhWidget::SetStyle((int) (arg1), (int) (arg2));
 }
 
 void func_000F2074(struct Unk_func_000F2074_0 *arg0) {

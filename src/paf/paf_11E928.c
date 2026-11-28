@@ -4,7 +4,7 @@
 
 void func_0011E928(M2C_UNK **arg0) {
     *arg0 = &D_0019D390;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 #if FW_VERSION >= 271 && FW_VERSION < 282

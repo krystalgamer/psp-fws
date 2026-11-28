@@ -75,7 +75,7 @@ void func_00101C14(struct Unk_func_00101BC4_0 *arg0) {
             sceKernelCancelSema(temp_v0_2, -1, &sp0);
         }
         func_00101BC4(arg0);
-        _ZdlPv(arg0);
+        operator delete((void *) (arg0));
     }
 }
 
@@ -152,7 +152,7 @@ void func_001020E4(struct Unk_func_00102094_0 *arg0) {
 
         } else {
             func_00102094(arg0);
-            _ZdlPv(arg0);
+            operator delete((void *) (arg0));
         }
     }
 }
@@ -379,7 +379,7 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103820);
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001038BC);
 
 void func_00103960(s32 arg0, M2C_UNK arg1) {
-    _ZN3paf7PhSPrim8SetStyleEiRK4vec4(arg0 + 0x20, 0x12, arg1);
+    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::SetStyle(0x12, *(vec4 const *) (arg1));
 }
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103984);
@@ -416,7 +416,7 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103BA8);
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103C44);
 
 void func_00103CE8(s32 arg0, M2C_UNK arg1) {
-    _ZN3paf7PhSPrim8SetStyleEiRK4vec4(arg0 + 0x20, 0x12, arg1);
+    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::SetStyle(0x12, *(vec4 const *) (arg1));
 }
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103D0C);

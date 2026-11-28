@@ -34,6 +34,7 @@ class Cond {
 public:
     s32 Wait();
     void Notify();
+    ~Cond();
 };
 }
 namespace paf {
@@ -99,6 +100,10 @@ public:
     s32 HandleCommandEvent(paf::PhEvent*);
     s32 PauseTimerAll();
     s32 StartTimerAll();
+    int DoCallBack(int, paf::PhEvent*);
+    int HandleKeycodeEvent(paf::PhEvent*);
+    int HandleSystemEvent(paf::PhEvent*);
+    int KillTimerCB(int);
 };
 }
 namespace paf {
@@ -130,6 +135,7 @@ namespace paf {
 class PhList {
 public:
     void Redraw();
+    int SetItemNum(int);
 };
 }
 namespace paf {
@@ -208,6 +214,7 @@ namespace paf {
 class PhSpin {
 public:
     s32 WidgetType();
+    int SetSelected(int);
 };
 }
 namespace paf {
@@ -240,6 +247,8 @@ public:
     s32 WidgetType();
     s32 SetItemNum(int);
     s32 SetKeyMask(int);
+    int FocusIn(float);
+    int Redraw(int);
 };
 }
 namespace paf {
@@ -257,6 +266,24 @@ public:
 class psjsstring_impl {
 public:
     void DecRef();
+};
+#endif
+
+#ifdef __cplusplus
+class vec4;
+class PSJSValueImpl;
+class PSJSContext;
+class PSJSObject {
+public:
+    int IsSubClass(unsigned short const*) const;
+};
+class PSJSValueImpl {
+public:
+    int DecRef();
+};
+class PSJSValue {
+public:
+    int Assign(PSJSContext const&, PSJSValueImpl*);
 };
 #endif
 
@@ -4589,7 +4616,10 @@ typedef struct Image Image;
 typedef struct MiconPointee MiconPointee;
 typedef struct PSJSContext PSJSContext;
 typedef struct PSJSError PSJSError;
+typedef struct PSJSObject PSJSObject;
 typedef struct PSJSPage PSJSPage;
+typedef struct PSJSValue PSJSValue;
+typedef struct PSJSValueImpl PSJSValueImpl;
 typedef struct PhAppear PhAppear;
 typedef struct PhApplication PhApplication;
 typedef struct PhButton PhButton;
@@ -4658,7 +4688,16 @@ struct PSJSContext {
 struct PSJSError {
     void *vptr;
 };
+struct PSJSObject {
+    void *vptr;
+};
 struct PSJSPage {
+    void *vptr;
+};
+struct PSJSValue {
+    void *vptr;
+};
+struct PSJSValueImpl {
     void *vptr;
 };
 struct PhAppear {
@@ -5299,9 +5338,7 @@ void _ZN3paf8PhScroll15SetShadowRenderEPNS_9PhSRenderE(struct Unk_scePaf_C07B716
 s32 _ZN3paf8PhWidget10WidgetTypeEv(void);
 M2C_UNK _ZN3paf8PhWidget11UpdateStateEv(s32);
 s32 _ZN3paf8PhWidget13DestroyWidgetEv(s32);
-void _ZN3paf8PhWidget13UpdateCamerasEv(struct Unk_scePaf_86B41BA3_0 *arg0);
 void _ZN3paf8PhWidget16SetScale_ontimerERK4vec4(struct Unk_scePaf_58BFC2AC_0 *arg0, struct Unk_scePaf_58BFC2AC_1 *arg1);
-s32 _ZN3paf8PhWidget22HandleFocusSwitchEventEPNS_7PhEventE(struct Unk_func_000E4F0C_0 *arg0, struct Unk_func_000E4F0C_1 *arg1);
 s32 _ZN3paf8PhWidget7SetAnimEiffiRK4vec4(void *self, s32, float, float, s32, void *);
 M2C_UNK _ZN3paf8PhWidget8GetStyleEiR4vec4(void *self, s32, void *);
 M2C_UNK _ZN3paf8PhWidget8GetStyleEiRb(void *self, s32, bool *);

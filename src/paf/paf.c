@@ -157,7 +157,7 @@ INCLUDE_ASM("nonmatchings/paf", func_00000CE0);
 s32 func_00000CE0(struct Unk_func_00000CE0_0 *arg0) {
     s32 temp_v0;
 
-    temp_v0 = _Znwj(0x1E8);
+    temp_v0 = ((s32) operator new((unsigned int) (0x1E8)));
     func_00002EBC(temp_v0, arg0->unk8);
     arg0->unk4 = temp_v0;
     return 0;
@@ -168,7 +168,7 @@ s32 func_00000CE0(struct Unk_func_00000CE0_0 *arg0) {
 s32 func_00000CE0(struct Unk_func_00000CE0_0 *arg0) {
     s32 temp_v0;
 
-    temp_v0 = _Znwj(0x1E4);
+    temp_v0 = ((s32) operator new((unsigned int) (0x1E4)));
     func_00002EBC(temp_v0, arg0->unk8);
     arg0->unk4 = temp_v0;
     return 0;
@@ -179,7 +179,7 @@ s32 func_00000CE0(struct Unk_func_00000CE0_0 *arg0) {
 s32 func_00000CE0(struct Unk_func_00000CE0_0 *arg0) {
     s32 temp_v0;
 
-    temp_v0 = _Znwj(0x1D4);
+    temp_v0 = ((s32) operator new((unsigned int) (0x1D4)));
     func_00003724(temp_v0, arg0->unk8);
     arg0->unk4 = temp_v0;
     return 0;
@@ -566,7 +566,7 @@ void _ZN3paf4View8PageOpenEPKcii(Unk_scePaf_F609FA81_0 *arg0, s32 arg1, s32 arg2
     if (temp_v0 == 0) {
 
     } else if (PAF_Resource_GetPageNodeByID(temp_v0, arg1, &sp0) == 0) {
-        _ZN3paf4View8PageOpenEPvii((s32) arg0, sp0, arg2, arg3);
+        ((paf::View *) ((s32) arg0))->paf::View::PageOpen((void*) (sp0), (int) (arg2), (int) (arg3));
     }
 }
 #endif
@@ -584,7 +584,7 @@ void paf::View::PageOpen(char const* cxxp1, int cxxp2, int cxxp3) {
     if (temp_v0 == 0) {
 
     } else if (PAF_Resource_GetPageNodeByID(temp_v0, arg1, &sp0) == 0) {
-        _ZN3paf4View8PageOpenEPvii((s32) arg0, sp0, arg2, arg3);
+        ((paf::View *) ((s32) arg0))->paf::View::PageOpen((void*) (sp0), (int) (arg2), (int) (arg3));
     }
 }
 #endif
@@ -612,7 +612,7 @@ void _ZN3paf4View9PageCloseEPKc(Unk_scePaf_3481F595_0 *arg0, s32 arg1) {
     if (temp_v0 == 0) {
 
     } else if (PAF_Resource_GetPageNodeByID(temp_v0, arg1, &sp0) == 0) {
-        _ZN3paf4View9PageCloseEPv((s32) arg0, sp0);
+        ((paf::View *) ((s32) arg0))->paf::View::PageClose((void*) (sp0));
     }
 }
 #endif
@@ -628,7 +628,7 @@ void paf::View::PageClose(char const* cxxp1) {
     if (temp_v0 == 0) {
 
     } else if (PAF_Resource_GetPageNodeByID(temp_v0, arg1, &sp0) == 0) {
-        _ZN3paf4View9PageCloseEPv((s32) arg0, sp0);
+        ((paf::View *) ((s32) arg0))->paf::View::PageClose((void*) (sp0));
     }
 }
 #endif
@@ -650,7 +650,7 @@ void _ZN3paf4View12PageActivateEPKc(Unk_scePaf_CAF05F1D_0 *arg0, s32 arg1) {
     if (temp_v0 == 0) {
 
     } else if (PAF_Resource_GetPageNodeByID(temp_v0, arg1, &sp0) == 0) {
-        _ZN3paf4View12PageActivateEPv((s32) arg0, sp0);
+        ((paf::View *) ((s32) arg0))->paf::View::PageActivate((void*) (sp0));
     }
 }
 #endif
@@ -666,7 +666,7 @@ void paf::View::PageActivate(char const* cxxp1) {
     if (temp_v0 == 0) {
 
     } else if (PAF_Resource_GetPageNodeByID(temp_v0, arg1, &sp0) == 0) {
-        _ZN3paf4View12PageActivateEPv((s32) arg0, sp0);
+        ((paf::View *) ((s32) arg0))->paf::View::PageActivate((void*) (sp0));
     }
 }
 #endif
@@ -706,7 +706,7 @@ void paf::View::PageInactivate(char const* cxxp1) {
     if (temp_v0 == 0) {
 
     } else if (PAF_Resource_GetPageNodeByID(temp_v0, arg1, &sp0) == 0) {
-        _ZN3paf4View14PageInactivateEPv((s32) arg0, sp0);
+        ((paf::View *) ((s32) arg0))->paf::View::PageInactivate((void*) (sp0));
     }
 }
 #endif
@@ -964,7 +964,7 @@ s32 func_0000A6DC(struct Unk_func_0000A6DC_0 *arg0) {
 
     temp_s2 = func_0001F474((s32) &arg0->pad0[0xEC]);
     if (M2C_FIELD(arg0, s32 *, 0xF4) == 0) {
-        temp_v0 = _Znwj(0x40);
+        temp_v0 = ((s32) operator new((unsigned int) (0x40)));
         func_00010B58(temp_v0, 0x44, 0xA000);
         M2C_FIELD(arg0, s32 *, 0xF4) = temp_v0;
     }
@@ -979,7 +979,7 @@ s32 func_0000A6DC(struct Unk_func_0000A6DC_0 *arg0) {
 
     temp_s2 = func_0001F474((s32) &arg0->pad0[0xE8]);
     if (M2C_FIELD(arg0, s32 *, 0xF0) == 0) {
-        temp_v0 = _Znwj(0x40);
+        temp_v0 = ((s32) operator new((unsigned int) (0x40)));
         func_00010B58(temp_v0, 0x44, 0xA000);
         M2C_FIELD(arg0, s32 *, 0xF0) = temp_v0;
     }
@@ -994,7 +994,7 @@ s32 func_0000A6DC(struct Unk_func_0000A6DC_0 *arg0) {
 
     temp_s2 = _Z9PSJS_ExecRK11PSJSContext((u8 *)arg0 + 0xF0);
     if (arg0->unkF8 == 0) {
-        temp_v0 = _Znwj(0x40);
+        temp_v0 = ((s32) operator new((unsigned int) (0x40)));
         func_00010B58(temp_v0, 0x44, 0xC800);
         arg0->unkF8 = temp_v0;
     }
@@ -1085,7 +1085,7 @@ void paf::View::PlaySound(char const* cxxp1) {
     if (M2C_FIELD(arg0, u8 *, 0x1D4) == 0) {
 
     } else {
-        temp_v0 = _ZN3paf4View8GetSoundEPKc(arg0, arg1);
+        temp_v0 = ((s32) ((paf::View *) (arg0))->paf::View::GetSound((char const*) (arg1)));
         if (temp_v0 != 0) {
             func_0000B914(arg0, temp_v0);
         }
@@ -1102,7 +1102,7 @@ void paf::View::PlaySound(char const* cxxp1) {
     if (M2C_FIELD(arg0, u8 *, 0x1D0) == 0) {
 
     } else {
-        temp_v0 = _ZN3paf4View8GetSoundEPKc(arg0, arg1);
+        temp_v0 = ((s32) ((paf::View *) (arg0))->paf::View::GetSound((char const*) (arg1)));
         if (temp_v0 != 0) {
             func_0000B914(arg0, temp_v0);
         }
@@ -1119,7 +1119,7 @@ void paf::View::PlaySound(char const* cxxp1) {
     if (arg0->unk1C0 == 0) {
 
     } else {
-        temp_v0 = _ZN3paf4View8GetSoundEPKc(arg0, arg1);
+        temp_v0 = ((s32) ((paf::View *) (arg0))->paf::View::GetSound((char const*) (arg1)));
         if (temp_v0 != 0) {
             func_0000B914(arg0, temp_v0);
         }
@@ -2005,7 +2005,7 @@ void func_0000E9D4(M2C_UNK **arg0) {
 
 void func_0000E9E4(M2C_UNK **arg0) {
     *arg0 = &D_0016EE68;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 void func_0000EA0C(M2C_UNK **arg0) {
@@ -2014,7 +2014,7 @@ void func_0000EA0C(M2C_UNK **arg0) {
 
 void func_0000EA1C(M2C_UNK **arg0) {
     *arg0 = &D_0016EE58;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/paf", func_0000EA44);
@@ -2053,12 +2053,12 @@ void func_0000EB14(struct Unk_func_0000EB14_0 *arg0) {
 }
 
 void func_0000EB48(struct Unk_func_0000EB48_0 *arg0) {
-    _ZN3paf9PhHandler11KillTimerCBEi(arg0->unk4, 0x3039);
+    ((paf::PhHandler *) (arg0->unk4))->paf::PhHandler::KillTimerCB(0x3039);
     if (arg0->unk11 != 0) {
         arg0->unk10 = 1;
     } else if (arg0 != NULL) {
         func_0000EAD4(arg0);
-        _ZdlPv(arg0);
+        operator delete((void *) (arg0));
     }
 }
 
@@ -2571,7 +2571,7 @@ s32 func_00011D34(s32 arg0, s32 arg1) {
 
     var_a2 = 1;
     if ((s32) arg1 != (s32) &D_0016EFE0) {
-        var_a2 = _ZNK10PSJSObject10IsSubClassEPKt(arg0, arg1);
+        var_a2 = ((s32) ((PSJSObject *) (arg0))->PSJSObject::IsSubClass((unsigned short const*) (arg1)));
     }
     return var_a2;
 }
@@ -2597,7 +2597,7 @@ s32 func_00011FBC(s32 arg0, s32 arg1) {
 
     var_a2 = 1;
     if ((s32) arg1 != (s32) &D_0016EFF4) {
-        var_a2 = _ZNK10PSJSObject10IsSubClassEPKt(arg0, arg1);
+        var_a2 = ((s32) ((PSJSObject *) (arg0))->PSJSObject::IsSubClass((unsigned short const*) (arg1)));
     }
     return var_a2;
 }
@@ -2637,7 +2637,7 @@ s32 func_00012234(s32 arg0, s32 arg1) {
 
     var_a2 = 1;
     if ((s32) arg1 != (s32) &D_0016F010) {
-        var_a2 = _ZNK10PSJSObject10IsSubClassEPKt(arg0, arg1);
+        var_a2 = ((s32) ((PSJSObject *) (arg0))->PSJSObject::IsSubClass((unsigned short const*) (arg1)));
     }
     return var_a2;
 }
@@ -2659,7 +2659,7 @@ s32 func_00012370(s32 arg0, s32 arg1) {
 
     var_a2 = 1;
     if ((s32) arg1 != (s32) &D_0016F020) {
-        var_a2 = _ZNK10PSJSObject10IsSubClassEPKt(arg0, arg1);
+        var_a2 = ((s32) ((PSJSObject *) (arg0))->PSJSObject::IsSubClass((unsigned short const*) (arg1)));
     }
     return var_a2;
 }
@@ -2721,7 +2721,7 @@ s32 func_00012688(s32 arg0, s32 arg1) {
 
     var_a2 = 1;
     if ((s32) arg1 != (s32) &D_0016F034) {
-        var_a2 = _ZNK10PSJSObject10IsSubClassEPKt(arg0, arg1);
+        var_a2 = ((s32) ((PSJSObject *) (arg0))->PSJSObject::IsSubClass((unsigned short const*) (arg1)));
     }
     return var_a2;
 }
@@ -2802,7 +2802,7 @@ s32 func_00012BF0(s32 arg0, s32 arg1) {
 
     var_a2 = 1;
     if ((s32) arg1 != (s32) &D_0016F090) {
-        var_a2 = _ZNK10PSJSObject10IsSubClassEPKt(arg0, arg1);
+        var_a2 = ((s32) ((PSJSObject *) (arg0))->PSJSObject::IsSubClass((unsigned short const*) (arg1)));
     }
     return var_a2;
 }
@@ -2842,7 +2842,7 @@ s32 func_00012E58(s32 arg0, s32 arg1) {
 
     var_a2 = 1;
     if ((s32) arg1 != (s32) &D_0016F0A4) {
-        var_a2 = _ZNK10PSJSObject10IsSubClassEPKt(arg0, arg1);
+        var_a2 = ((s32) ((PSJSObject *) (arg0))->PSJSObject::IsSubClass((unsigned short const*) (arg1)));
     }
     return var_a2;
 }
@@ -2864,7 +2864,7 @@ s32 func_000130A0(s32 arg0, s32 arg1) {
 
     var_a2 = 1;
     if ((s32) arg1 != (s32) &D_0016F0BC) {
-        var_a2 = _ZNK10PSJSObject10IsSubClassEPKt(arg0, arg1);
+        var_a2 = ((s32) ((PSJSObject *) (arg0))->PSJSObject::IsSubClass((unsigned short const*) (arg1)));
     }
     return var_a2;
 }
@@ -2904,7 +2904,7 @@ s32 func_00013308(s32 arg0, s32 arg1) {
 
     var_a2 = 1;
     if ((s32) arg1 != (s32) &D_0016F0D4) {
-        var_a2 = _ZNK10PSJSObject10IsSubClassEPKt(arg0, arg1);
+        var_a2 = ((s32) ((PSJSObject *) (arg0))->PSJSObject::IsSubClass((unsigned short const*) (arg1)));
     }
     return var_a2;
 }
@@ -3022,7 +3022,7 @@ s32 func_00013DDC(s32 arg0, s32 arg1) {
 
     var_a2 = 1;
     if ((s32) arg1 != (s32) &D_0016F2F0) {
-        var_a2 = _ZNK10PSJSObject10IsSubClassEPKt(arg0, arg1);
+        var_a2 = ((s32) ((PSJSObject *) (arg0))->PSJSObject::IsSubClass((unsigned short const*) (arg1)));
     }
     return var_a2;
 }
@@ -3102,7 +3102,7 @@ s32 func_00014A38(s32 arg0, s32 arg1) {
 
     var_a2 = 1;
     if ((s32) arg1 != (s32) &D_0016F328) {
-        var_a2 = _ZNK10PSJSObject10IsSubClassEPKt(arg0, arg1);
+        var_a2 = ((s32) ((PSJSObject *) (arg0))->PSJSObject::IsSubClass((unsigned short const*) (arg1)));
     }
     return var_a2;
 }
@@ -3130,7 +3130,7 @@ void ***func_00014C08(void ***arg0, struct Unk_func_00014C08_1 *arg1, void **arg
     *temp_s1 = temp_s0->unk0;
     M2C_FIELD(temp_s0->unk0, void ***, 4) = temp_s1;
     if (temp_v1 != 0) {
-        _ZN13PSJSValueImpl6DecRefEv(temp_v1);
+        ((PSJSValueImpl *) (temp_v1))->PSJSValueImpl::DecRef();
     }
     _ZN8PSJSHeap12private_freeEPv(temp_s0);
     *arg0 = temp_s1;
@@ -3155,7 +3155,7 @@ void func_00014D64(void **arg0) {
             temp_v0 = var_s0->unk8;
             temp_s1 = var_s0->unk4;
             if (temp_v0 != 0) {
-                _ZN13PSJSValueImpl6DecRefEv(temp_v0);
+                ((PSJSValueImpl *) (temp_v0))->PSJSValueImpl::DecRef();
             }
             _ZN8PSJSHeap12private_freeEPv(var_s0);
             var_a0 = *arg0;
@@ -3178,7 +3178,7 @@ s32 func_00014F04(s32 arg0, s32 arg1) {
 
     var_a2 = 1;
     if ((s32) arg1 != (s32) &D_0016F3E8) {
-        var_a2 = _ZNK10PSJSObject10IsSubClassEPKt(arg0, arg1);
+        var_a2 = ((s32) ((PSJSObject *) (arg0))->PSJSObject::IsSubClass((unsigned short const*) (arg1)));
     }
     return var_a2;
 }

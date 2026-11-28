@@ -134,7 +134,7 @@ void func_00048724(M2C_UNK **arg0) {
 void func_0004874C(M2C_UNK **arg0) {
     *arg0 = &D_001715E0;
     _ZN14Class_00126EC8D2Ev((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/paf_0466F4", func_00048784);

@@ -555,7 +555,7 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_001110AC);
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0011126C);
 #else
 void func_0011126C(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
-    _ZN3paf9PhHandler11KillTimerCBEi(arg0, 0x0100001A);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(0x0100001A);
     M2C_FIELD(arg3, s32 *, 0x788) = 0;
 }
 #endif
@@ -1109,7 +1109,7 @@ s32 func_00117274(s32 arg0, s32 arg1) {
 
     var_v0 = 1;
     if (D_001A4930 != arg1) {
-        var_v0 = _ZNK3paf8PhWidget9IsInheritEPKc(arg0, arg1);
+        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }

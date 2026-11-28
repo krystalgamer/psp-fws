@@ -4,14 +4,14 @@
 
 void func_000C31CC(M2C_UNK **arg0) {
     *arg0 = &D_00199150;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 #if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C31F4);
 #else
 void func_000C31F4(void) {
-    _ZN3paf8PhWidget13DestroyWidgetEv(D_001A53FC);
+    ((paf::PhWidget *) (D_001A53FC))->paf::PhWidget::DestroyWidget();
     func_0007DD34(D_001A53FC);
     sceDisplayWaitVblankStart();
     D_001A53FC = 0;
@@ -219,7 +219,7 @@ void func_000C4644(M2C_UNK **arg0) {
 void func_000C466C(M2C_UNK **arg0) {
     *arg0 = &D_00199160;
     func_000C4588((s32) ((u8 *) arg0 + 4));
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 s32 func_000C46A8(s32 arg0, s32 arg1) {

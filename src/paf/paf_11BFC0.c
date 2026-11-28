@@ -31,7 +31,7 @@ INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011BFC0);
 void func_0011C02C(M2C_UNK **arg0) {
     *arg0 = &D_0019D328;
     func_000C3694((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 

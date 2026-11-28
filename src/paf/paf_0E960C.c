@@ -5,7 +5,7 @@
 #if FW_VERSION == 282
 void func_000E960C(M2C_UNK **arg0) {
     *arg0 = &D_0019A890;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 

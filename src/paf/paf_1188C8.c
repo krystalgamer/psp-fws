@@ -5,7 +5,7 @@
 void func_001188C8(struct Unk_func_001188C8_0 *arg0) {
     arg0->unk0 = &D_0019D238;
     sceKernelDeleteThread(arg0->unk4);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 #if FW_VERSION >= 150

@@ -148,7 +148,7 @@ void func_00022654(void *arg0, s32 arg1, s32 *arg2) {
         if (arg1 >= M2C_FIELD(temp_s1, s32 *, 4)) {
 
         } else {
-            _ZN9PSJSValue6AssignERK11PSJSContextP13PSJSValueImpl(M2C_FIELD(arg0, s32 *, 0x20) + (arg1 * 4), M2C_FIELD(arg0, s32 *, 0x18), *arg2);
+            ((PSJSValue *) (M2C_FIELD(arg0, s32 *, 0x20) + (arg1 * 4)))->PSJSValue::Assign(*(PSJSContext const *) (M2C_FIELD(arg0, s32 *, 0x18)), (PSJSValueImpl*) (*arg2));
         }
     }
 }
@@ -212,7 +212,7 @@ void func_00022C40(void *arg0, s32 arg1, s32 *arg2) {
         if (arg1 >= M2C_FIELD(temp_s1, s32 *, 4)) {
 
         } else {
-            _ZN9PSJSValue6AssignERK11PSJSContextP13PSJSValueImpl(M2C_FIELD(arg0, s32 *, 0x1C) + (arg1 * 4), M2C_FIELD(arg0, s32 *, 0x18), *arg2);
+            ((PSJSValue *) (M2C_FIELD(arg0, s32 *, 0x1C) + (arg1 * 4)))->PSJSValue::Assign(*(PSJSContext const *) (M2C_FIELD(arg0, s32 *, 0x18)), (PSJSValueImpl*) (*arg2));
         }
     }
 }
@@ -557,7 +557,7 @@ s32 func_00028C38(s32 arg0, s32 arg1) {
 
     var_a2 = 1;
     if ((s32) arg1 != (s32) &D_0016FD08) {
-        var_a2 = _ZNK10PSJSObject10IsSubClassEPKt(arg0, arg1);
+        var_a2 = ((s32) ((PSJSObject *) (arg0))->PSJSObject::IsSubClass((unsigned short const*) (arg1)));
     }
     return var_a2;
 }
@@ -613,7 +613,7 @@ s32 func_000295B8(s32 arg0, s32 arg1) {
 
     var_a2 = 1;
     if ((s32) arg1 != (s32) &D_0016FE80) {
-        var_a2 = _ZNK10PSJSObject10IsSubClassEPKt(arg0, arg1);
+        var_a2 = ((s32) ((PSJSObject *) (arg0))->PSJSObject::IsSubClass((unsigned short const*) (arg1)));
     }
     return var_a2;
 }
