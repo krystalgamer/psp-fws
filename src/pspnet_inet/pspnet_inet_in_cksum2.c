@@ -719,9 +719,7 @@ void in_pcbnotifyall(struct inpcbtable *table, struct in_addr faddr, s32 errno, 
         }
     }
 }
-#endif
 
-#if FW_VERSION < 201
 void in_losing(struct inpcb *inp) {
     struct rtentry *rt;
     struct rt_addrinfo info;
@@ -740,13 +738,7 @@ void in_losing(struct inpcb *inp) {
         }
     }
 }
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", in_losing);
-#endif
-
-#if FW_VERSION >= 282
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_000141EC);
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00014258);
