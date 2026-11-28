@@ -3,21 +3,17 @@
 #include "common.h"
 #include "lftv_middleware_decls.h"
 
-#if FW_VERSION >= 260 && FW_VERSION < 303
-INCLUDE_ASM("nonmatchings/lftv_middleware_019118", func_00019118);
-#endif
-
-#if FW_VERSION == 250
+#if FW_VERSION < 303
 void func_00019118(void) {
     M2C_FIELD(*D_0005BC40, M2C_UNK (**)(void **), 4)(D_0005BC40);
 }
-#endif
-
-#if FW_VERSION >= 303
+#else
 void func_00019118(void) {
     M2C_FIELD(*D_0005BC40, M2C_UNK (**)(void **), 8)(D_0005BC40);
 }
-#else
+#endif
+
+#if FW_VERSION < 303
 INCLUDE_ASM("nonmatchings/lftv_middleware_019118", func_00034614);
 #endif
 
@@ -27,13 +23,7 @@ void func_0001915C(void) {
 
 #if FW_VERSION >= 303
 INCLUDE_ASM("nonmatchings/lftv_middleware_019118", func_000191A0);
-#endif
-
-#if FW_VERSION >= 260 && FW_VERSION < 303
-INCLUDE_ASM("nonmatchings/lftv_middleware_019118", func_000191EC);
-#endif
-
-#if FW_VERSION == 250
+#else
 void func_000191EC(void) {
     M2C_FIELD(*D_0005BC40, M2C_UNK (**)(void **), 0x10)(D_0005BC40);
 }
@@ -55,55 +45,29 @@ INCLUDE_ASM("nonmatchings/lftv_middleware_019118", func_000192C0);
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_019118", func_0001930C);
 
-#if FW_VERSION >= 260 && FW_VERSION < 303
-INCLUDE_ASM("nonmatchings/lftv_middleware_019118", func_00019368);
-#endif
-
-#if FW_VERSION == 250
+#if FW_VERSION < 303
 void func_00019368(void) {
     M2C_FIELD(*D_0005BC40, M2C_UNK (**)(void **), 0x20)(D_0005BC40);
 }
-#endif
 
-#if FW_VERSION >= 260 && FW_VERSION < 303
-INCLUDE_ASM("nonmatchings/lftv_middleware_019118", func_000193AC);
-#endif
-
-#if FW_VERSION == 250
 void func_000193AC(void) {
     M2C_FIELD(*D_0005BC40, M2C_UNK (**)(void **), 0x24)(D_0005BC40);
 }
-#endif
 
-#if FW_VERSION >= 260 && FW_VERSION < 303
-INCLUDE_ASM("nonmatchings/lftv_middleware_019118", func_000193F0);
-#endif
-
-#if FW_VERSION == 250
 void func_000193F0(void) {
     M2C_FIELD(*D_0005BC40, M2C_UNK (**)(void **), 0x28)(D_0005BC40);
 }
-#endif
 
-#if FW_VERSION < 303
 INCLUDE_ASM("nonmatchings/lftv_middleware_019118", func_00019434);
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_019118", func_00019490);
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_019118", func_00034950);
-#endif
 
-#if FW_VERSION >= 260 && FW_VERSION < 303
-INCLUDE_ASM("nonmatchings/lftv_middleware_019118", func_00019528);
-#endif
-
-#if FW_VERSION == 250
 s32 func_00019528(void) {
     return M2C_FIELD(*D_0005BC40, s32 (**)(void **), 0x38)(D_0005BC40);
 }
-#endif
 
-#if FW_VERSION < 303
 INCLUDE_ASM("nonmatchings/lftv_middleware_019118", func_0001956C);
 #endif
 
@@ -151,17 +115,11 @@ INCLUDE_ASM("nonmatchings/lftv_middleware_019118", func_000195FC);
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_019118", func_0001967C);
 
-#if FW_VERSION >= 260 && FW_VERSION < 303
-INCLUDE_ASM("nonmatchings/lftv_middleware_019118", func_000196D0);
-#endif
-
-#if FW_VERSION == 250
+#if FW_VERSION < 303
 void func_000196D0(void) {
     M2C_FIELD(*D_0005BC40, M2C_UNK (**)(void **), 0x4C)(D_0005BC40);
 }
-#endif
-
-#if FW_VERSION >= 303
+#else
 void func_000196D0(void) {
     M2C_FIELD(*D_0005BC40, M2C_UNK (**)(void **), 0x54)(D_0005BC40);
 }
@@ -615,11 +573,7 @@ void func_0001A4A0(void) {
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_019118", func_0001A4E4);
 
-#if FW_VERSION >= 260 && FW_VERSION < 303
-INCLUDE_ASM("nonmatchings/lftv_middleware_019118", func_0001A534);
-#endif
-
-#if FW_VERSION == 250
+#if FW_VERSION < 271
 s32 func_0001A534(void) {
     if (D_0008453C != NULL) {
         M2C_FIELD(*D_0008453C, M2C_UNK (**)(void **), 0x18)(D_0008453C);
@@ -631,6 +585,10 @@ s32 func_0001A534(void) {
     _ZdlPv((s32 **) D_0005BC40);
     return 0;
 }
+#endif
+
+#if FW_VERSION >= 271 && FW_VERSION < 303
+INCLUDE_ASM("nonmatchings/lftv_middleware_019118", func_0001A534);
 #endif
 
 #if FW_VERSION >= 303

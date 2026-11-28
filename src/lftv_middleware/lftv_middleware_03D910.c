@@ -702,13 +702,7 @@ void _ZN14Class_00056AD0D1Ev(struct Unk_func_00041C24_0 *arg0) {
 
 #if FW_VERSION == 352
 INCLUDE_ASM("nonmatchings/lftv_middleware_03D910", func_00041C84);
-#endif
-
-#if FW_VERSION >= 260 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/lftv_middleware_03D910", _ZN14Class_00056AD0D0Ev);
-#endif
-
-#if FW_VERSION == 250
+#else
 void _ZN14Class_00056AD0D0Ev(s32 **arg0) {
     M2C_FIELD(arg0, s32 **, 0) = &D_00056AD0;
     func_0003DC80((s32) ((u8 *) arg0 + 0x34));

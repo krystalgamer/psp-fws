@@ -7,18 +7,12 @@
 INCLUDE_ASM("nonmatchings/lftv_middleware_037D88", func_00037D88);
 #endif
 
-#if FW_VERSION >= 260 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/lftv_middleware_037D88", _ZN14Class_00056480D0Ev);
-#endif
-
-#if FW_VERSION == 250
+#if FW_VERSION < 282
 void _ZN14Class_00056480D0Ev(s32 **arg0) {
     *arg0 = &D_00056480;
     _ZdlPv(arg0);
 }
-#endif
 
-#if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lftv_middleware_037D88", func_00037DB0);
 #endif
 

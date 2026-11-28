@@ -67,11 +67,7 @@ void func_0001C594(struct Unk_func_0001C594_0 *arg0, s32 arg1) {
     func_00049648();
     sce_paf_private_printf(&D_00054E18, &D_00054E2C);
 }
-#endif
 
-#if FW_VERSION >= 260
-INCLUDE_ASM("nonmatchings/lftv_middleware_01C52C", func_0001C684);
-#else
 void func_0001C684(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x40) = arg1;
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00054DD0;
@@ -111,6 +107,8 @@ void func_0001C684(void *arg0, s32 arg1) {
     func_00049648();
     sce_paf_private_printf(&D_00054E18, &D_00054E2C);
 }
+#else
+INCLUDE_ASM("nonmatchings/lftv_middleware_01C52C", func_0001C684);
 #endif
 
 INCLUDE_RODATA("nonmatchings/lftv_middleware_01C52C", D_00054874);
