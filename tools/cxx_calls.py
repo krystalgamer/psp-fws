@@ -179,7 +179,7 @@ class Form:
             ca = self.cast_args(args[1:])
             e = None if ca is None else f"(({self.qual} *) ({args[0]}))->{self.qual}::{self.meth}({', '.join(ca)})"
             self.member = True
-        elif len(args) == n:
+        elif len(args) == n and not (self.kind == "method" and getattr(self, "decl_static", None) is False):
             ca = self.cast_args(args)
             e = None if ca is None else f"{self.qual}::{self.meth}({', '.join(ca)})"
             self.member = False
@@ -297,7 +297,9 @@ def main():
                 if cb and fm.kind == "method":
                     r = existing_ret(text, cb, fm.meth, fm.params)
                     if r:
-                        fm.dret = r.replace("virtual ", "").strip()
+                        fm.decl_static = r.startswith("static") or bool(re.search(
+                            rf"^\s*static\b[^;]*\b{re.escape(fm.meth)}\s*\(", text[cb[0]:cb[1]], re.M))
+                        fm.dret = re.sub(r"\b(?:virtual|static)\s+", "", r).strip()
 
     # rewrite (per entry, all call sites; nested calls inside arguments first)
     def rewrite_text(text, skip=frozenset()):
@@ -507,6 +509,13 @@ def main():
         types = store.setdefault("types", {})
         shared = {k: p.read_text() for k, p in SHARED.items()}
         ents = {f: FM.parse(keep[f], fv) for f in files}
+        if not culprits:  # compile errors: the functions they are in
+            for l in bad[:2]:
+                m = re.match(r"^(\w+):", l)
+                mk = subprocess.run(["make", "-k", f"VERSION={m[1]}", f"MODULE={mod}"], cwd=ROOT, capture_output=True, text=True)
+                for fn in re.findall(r"In (?:member )?function `[^']*?(~?\w+)\(", mk.stdout + mk.stderr):
+                    culprits.add(fn)
+            print(f"  compile errors in {sorted(culprits)[:8]}")
         if not culprits:
             print("\n".join(bad[:4]))
             break
