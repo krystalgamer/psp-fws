@@ -1304,7 +1304,7 @@ void func_0001C57C(struct Unk_func_0001C57C_0 *arg0, s16 arg1) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_udp", func_0001C5F0);
+INCLUDE_ASM("nonmatchings/pspnet_inet_udp", tcp_reass);
 #endif
 
 #if FW_VERSION >= 271
@@ -1673,7 +1673,7 @@ void syn_cache_insert(struct syn_cache *sc, struct tcpcb *tp)
 #endif
 
 #if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/pspnet_inet_udp", func_0001F4CC);
+INCLUDE_ASM("nonmatchings/pspnet_inet_udp", tcp_newreno);
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_udp", func_0001F5A0);
 #endif
