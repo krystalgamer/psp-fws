@@ -4,6 +4,7 @@
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
+#include "k1.h"
 #include "ctrl_decls.h"
 
 INCLUDE_ASM("nonmatchings/ctrl", sceCtrlInit);
@@ -170,10 +171,28 @@ s32 sceCtrlSetSamplingMode(u32 mode) {
     return prev;
 }
 
-INCLUDE_ASM("nonmatchings/ctrl", sceCtrlGetSamplingMode);
+s32 sceCtrlGetSamplingMode(s32 *mode) {
+    u32 oldK1 = shiftK1();
+
+    if (!(k1IsUserMode() && IS_USER_ADDR(mode) == 0))
+        *mode = D_0000192C;
+    setK1(oldK1);
+    return 0;
+}
 #endif
 
+#if FW_VERSION < 271
+s32 sceCtrlGetSamplingCycle(s32 *cycle) {
+    u32 oldK1 = shiftK1();
+
+    if (!(k1IsUserMode() && IS_USER_ADDR(cycle) == 0))
+        *cycle = D_00001928;
+    setK1(oldK1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/ctrl", sceCtrlGetSamplingCycle);
+#endif
 
 #if FW_VERSION < 282
 s32 sceCtrlPeekBufferPositive(void *arg0, s32 arg1) {
