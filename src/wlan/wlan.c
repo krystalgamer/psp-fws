@@ -3357,7 +3357,66 @@ s32 func_00008A84(void *arg0, s32 arg1, s32 *arg2) {
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/wlan", func_00008AF8);
+static inline void func_00008AF8_wr(SceWlanBus *bus, u32 v) {
+    s32 intr = sceKernelCpuSuspendIntr();
+
+    *bus->reg10 = v;
+    sceKernelCpuResumeIntrWithSync(intr);
+}
+
+static inline void func_00008AF8_wait(SceWlanBus *bus, s32 ms) {
+    u32 timeout = ms * 1000;
+    u32 bits;
+    s32 intr;
+    u32 st;
+
+    intr = sceKernelCpuSuspendIntr();
+    st = *bus->statusReg;
+    sceKernelCpuResumeIntrWithSync(intr);
+    if ((st & 0x4000) == 0) {
+        sceKernelWaitEventFlag(bus->evf, 4, 1, &bits, (timeout != 0) ? &timeout : NULL);
+        sceKernelClearEventFlag(bus->evf, ~4);
+    }
+}
+
+s32 func_00008AF8(SceWlanBus *bus, u32 *data, s32 unused) {
+    s32 intr;
+
+    intr = sceKernelCpuSuspendIntr();
+    *bus->reg |= 0xA00;
+    sceKernelCpuResumeIntrWithSync(intr);
+    for (;;) {
+        u32 st;
+
+        intr = sceKernelCpuSuspendIntr();
+        st = *bus->reg;
+        sceKernelCpuResumeIntrWithSync(intr);
+        if ((st & 0x200) == 0)
+            break;
+        sceKernelDelayThread(10000);
+    }
+    intr = sceKernelCpuSuspendIntr();
+    *bus->reg |= 0x100;
+    sceKernelCpuResumeIntrWithSync(intr);
+    for (;;) {
+        u32 st;
+
+        intr = sceKernelCpuSuspendIntr();
+        st = *bus->statusReg;
+        sceKernelCpuResumeIntrWithSync(intr);
+        if (st & 0x1000)
+            break;
+        sceKernelDelayThread(10000);
+    }
+    intr = sceKernelCpuSuspendIntr();
+    *bus->cmdReg = 0x9007;
+    sceKernelCpuResumeIntrWithSync(intr);
+    func_00008AF8_wait(bus, 1);
+    func_00008AF8_wr(bus, data[0]);
+    func_00008AF8_wait(bus, 1);
+    func_00008AF8_wr(bus, data[1]);
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/wlan", func_00008CC8);
 
@@ -4961,9 +5020,7 @@ s32 func_0000F5E4(SceWlanMac *mac) {
     } while (mac->unkB0 != 0);
     return 0;
 }
-#endif
 
-#if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/wlan", func_0000F7A0);
 
 s32 func_00010364(SceWlanMac *mac, s32 type, void *data) {

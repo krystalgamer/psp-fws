@@ -95,6 +95,14 @@ typedef struct {
     u32 r[6];
 } SceWlanRateTbl;
 
+/* DMA link-list descriptor */
+typedef struct SceWlanDmaLink {
+    u32 addr0;                  /* 0x00 */
+    u32 addr4;                  /* 0x04 */
+    struct SceWlanDmaLink *next; /* 0x08 */
+    u32 ctrl;                   /* 0x0C */
+} SceWlanDmaLink;
+
 /* 0xC4-byte MLME request (cmd 0x105/0x106) */
 typedef struct {
     u8 unk0[8];
@@ -902,6 +910,7 @@ s32 sceKernelClearEventFlag(s32, u32);
 void sceKernelCpuResumeIntr(s32);
 s32 sceKernelCpuSuspendIntr(void);
 s32 sceKernelCreateVpl(void *, s32, u32, u32, void *);
+void sceKernelDcacheWritebackInvalidateRange(const void *p, u32 size);
 s32 sceKernelDelayThread(u32);
 s32 sceKernelDeleteEventFlag(u32);
 s32 sceKernelDeleteMbx(u32);
@@ -912,6 +921,7 @@ s32 sceKernelDmaOpAssign(s32 op, s32 a, s32 b, u32 attr, s32 c);
 s32 sceKernelDmaOpEnQueue(s32 op);
 M2C_UNK sceKernelDmaOpFree(s32);
 s32 sceKernelDmaOpSetCallback(s32 op, void *cb, void *arg);
+s32 sceKernelDmaOpSetupLink(s32 op, u32 attr, void *link);
 s32 sceKernelDmaOpSetupNormal(s32 op, u32 attr, u32 dst, u32 src, u32 ctrl);
 s32 sceKernelFreeVpl(u32, void *);
 u32 sceKernelGetSystemTimeLow(void);
