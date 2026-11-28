@@ -10,6 +10,15 @@
 extern "C" {
 #endif
 
+#ifdef __cplusplus
+extern "C++" {
+namespace vsh {
+    int ShowButtonNavigation_Back(bool);
+    int ShowButtonNavigation_Enter(bool);
+}
+}
+#endif
+
 struct Unk_func_00004BA8_0 {
     s32 unk0;
     s32 unk4;
@@ -174,8 +183,6 @@ M2C_UNK _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(s32
 M2C_UNK _ZN3vsh12BusyIcon_IncEv(void);
 s32 _ZN3vsh14GetString_BackE6Locale(M2C_UNK);
 s32 _ZN3vsh14GetString_BackEv(void);
-M2C_UNK _ZN3vsh25ShowButtonNavigation_BackEb(M2C_UNK);
-M2C_UNK _ZN3vsh26ShowButtonNavigation_EnterEb(M2C_UNK);
 M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
 void **_ZNK3paf4View10FindWidgetEPKc(s32, M2C_UNK *);
 M2C_UNK _ZNK3paf4View8PageRootEPKc(s32);

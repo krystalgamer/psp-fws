@@ -909,7 +909,7 @@ INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00001540);
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_000014B4);
 
 void func_00001524(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    _ZN3vsh25ShowButtonNavigation_BackEb(1);
+    vsh::ShowButtonNavigation_Back((bool) 1);
     if (arg3 == 0) {
         D_00006CD0 = 1;
     } else {
@@ -1029,7 +1029,7 @@ void func_00001824(s32 arg0) {
     void *sp0;
     _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, _ZN3vsh14GetString_BackE6Locale(-1));
     func_00003E08(&sp0);
-    _ZN3vsh26ShowButtonNavigation_EnterEb(1);
+    vsh::ShowButtonNavigation_Enter((bool) 1);
     _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10001, &func_000023B0, 0);
 }
 #endif
@@ -1293,7 +1293,7 @@ void func_0000209C(s32 arg0) {
     void *sp0;
     _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, scePaf_BB3CBD19(_ZN3paf4View4FindEPKc(&D_0000E140), &D_0000E158, -1));
     func_00003E08(&sp0);
-    _ZN3vsh26ShowButtonNavigation_EnterEb(0);
+    vsh::ShowButtonNavigation_Enter((bool) 0);
     _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10001, &func_000012BC, 0);
     Job_Start(0, &func_00002528, arg0, -1, -1, &func_000015D4);
 }
@@ -1386,7 +1386,7 @@ void func_000024C8(s32 arg0) {
 
     _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp10, _ZN3vsh14GetString_BackE6Locale(-1));
     func_00003E08((s32) &sp10);
-    _ZN3vsh26ShowButtonNavigation_EnterEb(1);
+    vsh::ShowButtonNavigation_Enter((bool) 1);
     temp_v0 = _ZNK3paf4View10FindWidgetEPKc(D_0000E900, &D_00006718);
     M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0x6C)(temp_v0, 0xF, 0x20);
     _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(&sp10, scePaf_BB3CBD19(D_0000E900, &D_00006730, -1), 0, 0, 0, 0, 0, 0, 0, 0, 0);
@@ -1406,7 +1406,7 @@ void func_000024C8(s32 arg0) {
 
     _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp10, _ZN3vsh14GetString_BackE6Locale(-1));
     func_00003E08((s32) &sp10);
-    _ZN3vsh26ShowButtonNavigation_EnterEb(1);
+    vsh::ShowButtonNavigation_Enter((bool) 1);
     _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(&sp10, scePaf_BB3CBD19(D_0000E900, &D_00006730, -1), 0, 0, 0, 0, 0, 0, 0, 0, 0);
     temp_v0 = _ZN3paf8PhWidget9FindChildEPKci(arg0, &D_00006748, 0);
     if (temp_v0 != NULL) {

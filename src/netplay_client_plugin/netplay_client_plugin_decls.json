@@ -14,8 +14,6 @@
   "_ZN3vsh12BusyIcon_IncEv": "M2C_UNK _ZN3vsh12BusyIcon_IncEv();",
   "_ZN3vsh14GetString_BackE6Locale": "s32 _ZN3vsh14GetString_BackE6Locale(M2C_UNK);",
   "_ZN3vsh14GetString_BackEv": "s32 _ZN3vsh14GetString_BackEv();",
-  "_ZN3vsh25ShowButtonNavigation_BackEb": "M2C_UNK _ZN3vsh25ShowButtonNavigation_BackEb(M2C_UNK);",
-  "_ZN3vsh26ShowButtonNavigation_EnterEb": "M2C_UNK _ZN3vsh26ShowButtonNavigation_EnterEb(M2C_UNK);",
   "_ZN3vsh30SetButtonNavigationString_BackEPKw": "M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);",
   "_ZNK3paf4View10FindWidgetEPKc": "void **_ZNK3paf4View10FindWidgetEPKc(s32, M2C_UNK *);",
   "_ZNK3paf4View8PageRootEPKc": "M2C_UNK _ZNK3paf4View8PageRootEPKc(s32);",
@@ -190,6 +188,7 @@
   "sce_paf_private_printf": "M2C_UNK sce_paf_private_printf(M2C_UNK *);"
  },
  "types": {
+  "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int ShowButtonNavigation_Back(bool);\n    int ShowButtonNavigation_Enter(bool);\n}\n}\n#endif",
   "Unk_func_00004BA8_0": "struct Unk_func_00004BA8_0 {\n    s32 unk0;\n    s32 unk4;\n    s32 unk8;\n};",
   "Unk_func_00004BB8_0": "struct Unk_func_00004BB8_0 {\n    s32 unk0;\n    s32 unk4;\n    s32 unk8;\n};",
   "Unk_func_000051AC_0": "struct Unk_func_000051AC_0 {\n    u8 pad0[0x4];\n    s32 unk4;\n};",
