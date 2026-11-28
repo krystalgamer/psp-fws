@@ -100,23 +100,7 @@ void func_00000130(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/dialogmain", func_00000130);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/dialogmain", D_00007E0C);
-
-INCLUDE_RODATA("nonmatchings/dialogmain", D_00007E24);
-
-INCLUDE_RODATA("nonmatchings/dialogmain", D_00007E38);
-
-INCLUDE_RODATA("nonmatchings/dialogmain", D_00007E48);
-
-INCLUDE_RODATA("nonmatchings/dialogmain", D_00007E5C);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_00000130(void) {
     void *sp0;
     M2C_UNK sp4;
@@ -131,6 +115,18 @@ void func_00000130(void) {
         sceCccSetCTable(D_00008918, D_0000891C);
     }
 }
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/dialogmain", D_00007E0C);
+
+INCLUDE_RODATA("nonmatchings/dialogmain", D_00007E24);
+
+INCLUDE_RODATA("nonmatchings/dialogmain", D_00007E38);
+
+INCLUDE_RODATA("nonmatchings/dialogmain", D_00007E48);
+
+INCLUDE_RODATA("nonmatchings/dialogmain", D_00007E5C);
 #endif
 
 #if FW_VERSION < 201
@@ -2073,7 +2069,10 @@ void func_000059A0(s32 *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 310
-INCLUDE_ASM("nonmatchings/dialogmain", func_00005A40);
+void func_00005A40(s32 *arg0, s32 *arg1) {
+    *arg0 = *arg1;
+    func_00005B74((s32) arg0);
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/dialogmain", func_000059C0);
@@ -2436,7 +2435,63 @@ s32 func_00005420(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 102
+s32 func_00005420(void) {
+    s32 temp_s0;
+    s32 temp_s0_2;
+    s32 temp_s0_3;
+    s32 temp_s0_4;
+    s32 temp_v0;
+    s32 var_s2;
+
+    var_s2 = 0;
+    if (D_000097F0 == 1) {
+        temp_v0 = sceNetAdhocctlTerm();
+        var_s2 = temp_v0;
+        if (temp_v0 == 0) {
+
+        } else {
+            sce_paf_private_printf("sceNetAdhocctlTerm() failed. ret = %d\n", temp_v0);
+        }
+        temp_s0 = D_00009818;
+        if (temp_s0 == 0) {
+
+        } else {
+            _ZN3paf6ModuleD1Ev(temp_s0);
+            _ZdlPv(temp_s0);
+        }
+        temp_s0_2 = D_00009824;
+        D_00009818 = 0;
+        if (temp_s0_2 == 0) {
+
+        } else {
+            _ZN3paf6ModuleD1Ev(temp_s0_2);
+            _ZdlPv(temp_s0_2);
+        }
+        temp_s0_3 = D_00009820;
+        D_00009824 = 0;
+        if (temp_s0_3 == 0) {
+
+        } else {
+            _ZN3paf6ModuleD1Ev(temp_s0_3);
+            _ZdlPv(temp_s0_3);
+        }
+        temp_s0_4 = D_0000981C;
+        D_00009820 = 0;
+        if (temp_s0_4 == 0) {
+            D_0000981C = 0;
+        } else {
+            _ZN3paf6ModuleD1Ev(temp_s0_4);
+            _ZdlPv(temp_s0_4);
+            D_0000981C = 0;
+        }
+    }
+    D_000097F0 -= 1;
+    return var_s2;
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/dialogmain", func_00005420);
 #endif
 
