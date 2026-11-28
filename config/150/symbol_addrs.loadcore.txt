@@ -106,3 +106,6 @@ D_00006D10_v150 = 0x00006D10; // rom:0x6D90
 D_00006D78_v150 = 0x00006D78; // rom:0x6DF8
 D_00006E0C_v150 = 0x00006E0C; // rom:0x6E8C
 // shared names (tools/add_version.py) end
+g_FreeLibEnt = 0x000075A0;
+g_LoadCoreLibEntries = 0x000075BC;
+g_FreeLibStub = 0x000075A4;

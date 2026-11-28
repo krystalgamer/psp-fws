@@ -10,7 +10,7 @@
 #include "common.h"
 #include "loadcore_decls.h"
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 s32 func_00000000(void) {
     s32 i;
 
@@ -37,7 +37,24 @@ SceResidentLibrary *func_00000048(void) {
     }
     return lib;
 }
-#else
+#endif
+
+#if FW_VERSION == 150
+SceResidentLibrary *func_00000048(void) {
+    SceResidentLibrary *lib;
+
+    if (g_FreeLibEnt != NULL) {
+        lib = g_FreeLibEnt;
+        g_FreeLibEnt = lib->next;
+        lib->next = NULL;
+    } else {
+        lib = sceKernelAllocHeapMemory(func_000020A0(), sizeof(SceResidentLibrary));
+    }
+    return lib;
+}
+#endif
+
+#if FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/loadcore", func_00000048);
 #endif
 
@@ -53,7 +70,19 @@ SceResidentLibrary *func_00000098(SceResidentLibrary *lib) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION == 150
+SceResidentLibrary *func_00000098(SceResidentLibrary *lib) {
+    if (lib >= &g_LoadCoreLibEntries[0] && lib < &g_LoadCoreLibEntries[30]) {
+        lib->next = g_FreeLibEnt;
+        g_FreeLibEnt = lib;
+        return lib;
+    }
+    sceKernelFreeHeapMemory(func_000020A0(), lib);
+    return g_FreeLibEnt;
+}
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/loadcore", func_00000098);
 #endif
 
@@ -93,7 +122,23 @@ SceStubLibrary *func_0000019C(void) {
     }
     return stub;
 }
-#else
+#endif
+
+#if FW_VERSION == 150
+SceStubLibrary *func_0000019C(void) {
+    SceStubLibrary *stub;
+
+    if (g_FreeLibStub != NULL) {
+        stub = g_FreeLibStub;
+        g_FreeLibStub = stub->freeNext;
+    } else {
+        stub = sceKernelAllocHeapMemory(func_000020A0(), sizeof(SceStubLibrary));
+    }
+    return stub;
+}
+#endif
+
+#if FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/loadcore", func_0000019C);
 #endif
 
