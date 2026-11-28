@@ -862,6 +862,7 @@ func_000E448C = 0x000E448C; // type:func
 func_000E44CC = 0x000E44CC; // type:func
 func_000E4530 = 0x000E4530; // type:func
 func_000E4694 = 0x000E4694; // type:func
+sceGumUpdateMatrix = 0x000E4E88; // type:func
 func_000E5228 = 0x000E5228; // type:func
 func_000E53A4 = 0x000E53A4; // type:func
 func_000E5F94 = 0x000E5F94; // type:func
