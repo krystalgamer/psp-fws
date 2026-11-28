@@ -55,6 +55,8 @@ segments:
     subsegments:
       - [0x80, c, fatmsmod]
       - [0x39C8, c, fatmsmod_pf]
+      - [0x5BAC, c, fatmsmod_libc]
+      - [0x6060, c, fatmsmod_prfile]
       - { start: 0x157C0, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x15930, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
       - { start: 0x15934, type: rodata, name: lib_ent, linker_section: .lib.ent }
@@ -67,6 +69,8 @@ segments:
       - { start: 0x15B40, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - [0x15BF8, .rodata, fatmsmod]
       - [0x16108, .rodata, fatmsmod_pf]
+      - [0x1642C, .rodata, fatmsmod_libc]
+      - [0x16644, .rodata, fatmsmod_prfile]
   - name: fatmsmod_seg1
     type: code
     start: 0x1AFC0
