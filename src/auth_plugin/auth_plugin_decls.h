@@ -42,11 +42,6 @@ extern void _Jv_RegisterClasses(void *) __attribute__((weak));
 extern void __deregister_frame_info(const void *begin) __attribute__((weak));
 extern void __register_frame_info(const void *begin, void *object) __attribute__((weak));
 
-M2C_UNK _ZN3paf4View12PageActivateEPKc(s32, M2C_UNK *);
-M2C_UNK _ZN3paf4View8PageOpenEPKcii(s32, M2C_UNK *, M2C_UNK, M2C_UNK);
-M2C_UNK _ZN3paf4View9PageCloseEPKc(s32, M2C_UNK *);
-M2C_UNK _ZN3paf4View9PlaySoundEPKc(s32, M2C_UNK *);
-s32 _ZN3paf6Module12SetInterfaceEiPv(s32, s32, s32);
 M2C_UNK func_00000000(...);
 void func_00000024(void);
 void func_000000AC(void);

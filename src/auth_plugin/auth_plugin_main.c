@@ -52,9 +52,9 @@ INCLUDE_ASM("nonmatchings/auth_plugin_main", func_00000238);
 void func_00000238(void) {
     func_00001494((s32) &D_00001E98, (s32) &D_00002AEC);
     func_00001494((s32) &D_00001EA4, (s32) &D_00002AEC);
-    _ZN3paf4View9PageCloseEPKc(D_00001E8C, &D_00002AE0);
-    _ZN3paf4View8PageOpenEPKcii(D_00001E8C, &D_00002AE0, 0, 0);
-    _ZN3paf4View12PageActivateEPKc(D_00001E8C, &D_00002AE0);
+    ((paf::View *) (D_00001E8C))->paf::View::PageClose((char const*) (&D_00002AE0));
+    ((paf::View *) (D_00001E8C))->paf::View::PageOpen((char const*) (&D_00002AE0), 0, 0);
+    ((paf::View *) (D_00001E8C))->paf::View::PageActivate((char const*) (&D_00002AE0));
 }
 #endif
 
@@ -156,9 +156,9 @@ INCLUDE_ASM("nonmatchings/auth_plugin_main", func_000004B0);
 void func_00000574(void) {
     func_0000222C((s32) &D_00002C88, (s32) &D_00002AEC);
     func_0000222C((s32) &D_00002C94, (s32) &D_00002AEC);
-    _ZN3paf4View9PageCloseEPKc(D_00002C7C, &D_00002AE0);
-    _ZN3paf4View8PageOpenEPKcii(D_00002C7C, &D_00002AE0, 0, 0);
-    _ZN3paf4View12PageActivateEPKc(D_00002C7C, &D_00002AE0);
+    ((paf::View *) (D_00002C7C))->paf::View::PageClose((char const*) (&D_00002AE0));
+    ((paf::View *) (D_00002C7C))->paf::View::PageOpen((char const*) (&D_00002AE0), 0, 0);
+    ((paf::View *) (D_00002C7C))->paf::View::PageActivate((char const*) (&D_00002AE0));
 }
 
 INCLUDE_ASM("nonmatchings/auth_plugin_main", func_000005F8);
@@ -372,7 +372,7 @@ INCLUDE_ASM("nonmatchings/auth_plugin_main", func_00001448);
 
 #if FW_VERSION == 201
 void func_00002364(void) {
-    _ZN3paf4View9PlaySoundEPKc(D_00001E90, &D_00001D38);
+    ((paf::View *) (D_00001E90))->paf::View::PlaySound((char const*) (&D_00001D38));
     func_0000015C(1);
     if (D_000032D8 != NULL) {
         M2C_FIELD(D_000032D8, s32 *, 0x1C) = 1;
@@ -486,7 +486,7 @@ INCLUDE_ASM("nonmatchings/auth_plugin_main", func_00001FCC);
 INCLUDE_ASM("nonmatchings/auth_plugin_main", func_00002058);
 #else
 void func_00002058(s32 arg0) {
-    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_00002C4C);
+    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_00002C4C));
 }
 #endif
 
