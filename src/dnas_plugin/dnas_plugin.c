@@ -131,7 +131,9 @@ void func_00000448(s32 arg0) {
     _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_00001E4C);
 }
 #else
-INCLUDE_ASM("nonmatchings/dnas_plugin", func_00000448);
+void func_00000448(s32 arg0) {
+    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_00001E50);
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/dnas_plugin", func_0000046C);
