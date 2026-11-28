@@ -232,7 +232,7 @@ void rt_maskedcopy(struct sockaddr *src, struct sockaddr *dst, struct sockaddr *
     }
 }
 #else
-INCLUDE_ASM("nonmatchings/pspnet_inet_route", func_0000C8F8);
+INCLUDE_ASM("nonmatchings/pspnet_inet_route", rt_maskedcopy);
 #endif
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_route", rtinit);
