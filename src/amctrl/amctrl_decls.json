@@ -1,8 +1,10 @@
 {
  "funcs": {
+  "func_000003F0": "s32 func_000003F0(void *arg0);",
   "module_start": "s32 module_start(void);",
+  "sceDrmBBCipherFinal": "s32 sceDrmBBCipherFinal(struct Unk_sceAmctrl_driver_9951C50F_0 *arg0);",
   "sceDrmBBMacInit": "s32 sceDrmBBMacInit(struct Unk_sceAmctrl_driver_525B8218_0 *arg0, s32 arg1);",
-  "sceDrmBBCipherFinal": "s32 sceDrmBBCipherFinal(struct Unk_sceAmctrl_driver_9951C50F_0 *arg0);"
+  "sceUtilsBufferCopyWithRange": "s32 sceUtilsBufferCopyWithRange(void *, s32, void *, s32, s32);"
  },
  "types": {
   "Unk_sceAmctrl_driver_525B8218_0": "struct Unk_sceAmctrl_driver_525B8218_0 {\n    s32 unk0;\n    u8 pad4[0x20];\n    s32 unk24;\n};",
