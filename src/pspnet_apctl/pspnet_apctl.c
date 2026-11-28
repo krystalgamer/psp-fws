@@ -844,7 +844,15 @@ end:
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pspnet_apctl", func_00000A30);
+s32 func_00000A30(SceNetApctlCtx *ctx, s32 event, s32 error) {
+    if (event == 6) {
+        if ((ctx->flags & 0xA) == 2) {
+            func_00002480(ctx);
+        }
+    }
+    sceWlanDevDetach();
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201
