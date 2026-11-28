@@ -575,7 +575,9 @@ void func_00001A5C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 #endif
 
 #if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/htmlviewer_utility", func_00001AC4);
+void func_00001AC4(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
+    func_000030E8(arg0, arg1, arg2, (sceUtility_private_167260AF() < 0x118) * 2);
+}
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
