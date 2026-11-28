@@ -2,7 +2,9 @@
 /* cflags[271]: -O2 -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -mext */
+/* cflags: -O2 -frename-registers */
 #include "common.h"
+#include "k1.h"
 #include "vaudio_decls.h"
 
 INCLUDE_ASM("nonmatchings/vaudio", sceVaudioOutputBlocking);
@@ -13,7 +15,39 @@ INCLUDE_ASM("nonmatchings/vaudio", func_0000020C);
 INCLUDE_ASM("nonmatchings/vaudio", func_00000340);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 310)
+#if FW_VERSION == 100
+s32 sceVaudioChReserve(s32 samples, s32 freq, s32 channels) {
+    u32 oldK1;
+    s32 ret;
+    s32 f;
+
+    if ((u32)(samples - 0x100) >= 0x701)
+        return 0x80000104;
+    if (channels != 4 && channels != 2)
+        return 0x80000108;
+    oldK1 = shiftK1();
+    if (freq == 48000 || freq == 44100) {
+        sceAudioSetFrequency(freq);
+        f = 0;
+    } else {
+        sceAudioSetFrequency(44100);
+        f = freq;
+    }
+    ret = sceAudioSRCChReserve(samples, f, 2);
+    if (ret < 0)
+        return ret;
+    D_00000990.samples = samples;
+    D_00000990.channels = channels;
+    D_00000990.rateIdx = func_000005DC(freq);
+    D_00000990.changed = 1;
+    D_00000990.unk11 = 0;
+    scePEQ_F7EA0632((u8 *)D_00000990.work + 0x4000, channels * 8, 0x10);
+    setK1(oldK1);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 310
 INCLUDE_ASM("nonmatchings/vaudio", sceVaudioChReserve);
 #endif
 
@@ -21,7 +55,24 @@ INCLUDE_ASM("nonmatchings/vaudio", sceVaudioChReserve);
 INCLUDE_ASM("nonmatchings/vaudio", sceVaudioChRelease);
 #endif
 
+#if FW_VERSION < 201
+s32 sceVaudioSetEffectType(u32 type, s32 vol) {
+    u32 oldK1 = shiftK1();
+
+    if (type >= 5)
+        return 0x80000102;
+    sceKernelWaitSema(D_00000990.sema, 1, NULL);
+    if (D_00000990.effect != type) {
+        D_00000990.effect = type;
+        D_00000990.changed = 1;
+    }
+    sceKernelSignalSema(D_00000990.sema, 1);
+    setK1(oldK1);
+    return vol;
+}
+#else
 INCLUDE_ASM("nonmatchings/vaudio", sceVaudioSetEffectType);
+#endif
 
 #if FW_VERSION >= 350
 INCLUDE_RODATA("nonmatchings/vaudio", D_00000ED8);
@@ -82,7 +133,18 @@ INCLUDE_ASM("nonmatchings/vaudio", sceVaudioInit);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/vaudio", sceVaudioChRelease);
+s32 sceVaudioChRelease(void) {
+    u32 oldK1 = shiftK1();
+    s32 ret;
+
+    sceKernelWaitSema(D_00000990.sema, 1, NULL);
+    ret = sceAudioSRCChRelease();
+    if (D_00000990.rateIdx == 1)
+        sceAudioSetFrequency(44100);
+    sceKernelSignalSema(D_00000990.sema, 1);
+    setK1(oldK1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 282
@@ -101,11 +163,34 @@ INCLUDE_ASM("nonmatchings/vaudio", func_000005EC);
 INCLUDE_ASM("nonmatchings/vaudio", module_stop);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 271)
-INCLUDE_ASM("nonmatchings/vaudio", sceVaudioGetEffectString);
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+const char *sceVaudioGetEffectString(u32 type) {
+    const char *s = NULL;
+
+    switch (type) {
+    case 3:
+        s = "JAZZ";
+        break;
+    case 2:
+        s = "POPS";
+        break;
+    case 1:
+        s = "HEAVY";
+        break;
+    case 4:
+        s = "UNIQUE";
+        break;
+    case 0:
+        s = "THRU";
+        break;
+    }
+    return s;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/vaudio", sceVaudioGetEffectString);
+
 INCLUDE_ASM("nonmatchings/vaudio", func_000006CC);
 
 INCLUDE_ASM("nonmatchings/vaudio", func_000006D8);
@@ -113,7 +198,19 @@ INCLUDE_ASM("nonmatchings/vaudio", func_000006D8);
 INCLUDE_ASM("nonmatchings/vaudio", func_000006E4);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 271)
+#if FW_VERSION == 100
+s32 sceVaudioEnd(void) {
+    if (D_00000990.channels != 0) {
+        D_00000990.channels = 0;
+        sceAudioSRCChRelease();
+    }
+    sceKernelDeleteSema(D_00000990.sema);
+    sceKernelDeleteFpl(D_00000990.fpl);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/vaudio", sceVaudioEnd);
 #endif
 
@@ -144,7 +241,41 @@ INCLUDE_RODATA("nonmatchings/vaudio", D_00000AE8);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vaudio", func_000005DC);
+s32 func_000005DC(s32 freq) {
+    s32 idx;
+
+    switch (freq) {
+    case 48000:
+        idx = 1;
+        break;
+    case 32000:
+        idx = 2;
+        break;
+    case 22050:
+        idx = 3;
+        break;
+    case 24000:
+        idx = 4;
+        break;
+    case 16000:
+        idx = 5;
+        break;
+    case 11025:
+        idx = 6;
+        break;
+    case 12000:
+        idx = 7;
+        break;
+    case 8000:
+        idx = 8;
+        break;
+    case 44100:
+    default:
+        idx = 0;
+        break;
+    }
+    return idx;
+}
 #endif
 
 #if FW_VERSION >= 282
