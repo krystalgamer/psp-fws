@@ -116,7 +116,7 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_0000646C);
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00006088);
 
-INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_0000667C);
+INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_000047D8);
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_0000487C);
 #endif
@@ -415,7 +415,7 @@ s32 func_00005064(s8 *opt, SceNetDhcpLease *l) {
 #endif
 
 #if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_0000693C);
+INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00004AEC);
 
 s32 func_00006BD8(s8 tag, u8 len) {
     switch (tag) {

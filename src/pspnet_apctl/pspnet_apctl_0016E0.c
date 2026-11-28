@@ -808,7 +808,7 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00002F5C);
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_000030EC);
 
-INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00003244);
+INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00001710);
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_000032E8);
 
@@ -1967,15 +1967,15 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00003F70);
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00003FDC);
 
-INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_000040BC);
+INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_000021A4);
 
-INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_000043C4);
+INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_000024C0);
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_0000479C);
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00004A10);
 
-INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00004E18);
+INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00002FAC);
 #endif
 
 INCLUDE_RODATA("nonmatchings/pspnet_apctl_0016E0", D_00010ADC);
@@ -2410,9 +2410,9 @@ fail:
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_000058B8);
 
-INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00005984);
+INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00003AA8);
 
-INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00005B6C);
+INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00003CD0);
 #endif
 
 #if FW_VERSION < 201
