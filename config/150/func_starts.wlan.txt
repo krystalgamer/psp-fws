@@ -1,3 +1,36 @@
-// hidden second functions inside func_00008524 / func_0000F984
+// function starts pinned by tools/split_tu.py
+func_00000000 = 0x00000000; // type:func
+func_000008C8 = 0x000008C8; // type:func
+func_00000E7C = 0x00000E7C; // type:func
+func_000010E0 = 0x000010E0; // type:func
+func_00001B5C = 0x00001B5C; // type:func
+func_00001EC8 = 0x00001EC8; // type:func
+func_00002188 = 0x00002188; // type:func
+func_000021AC = 0x000021AC; // type:func
+func_00002C50 = 0x00002C50; // type:func
+func_000030AC = 0x000030AC; // type:func
+func_000033A0 = 0x000033A0; // type:func
+func_000036EC = 0x000036EC; // type:func
+func_000037A4 = 0x000037A4; // type:func
+func_000037F0 = 0x000037F0; // type:func
+func_000052EC = 0x000052EC; // type:func
+func_00006278 = 0x00006278; // type:func
+func_00006338 = 0x00006338; // type:func
+func_00006980 = 0x00006980; // type:func
+func_00006B94 = 0x00006B94; // type:func
+func_0000868C = 0x0000868C; // type:func
+func_000088CC = 0x000088CC; // type:func
 func_000085CC = 0x00008F84; // type:func
+func_00009678 = 0x00009678; // type:func
+func_0000970C = 0x0000970C; // type:func
+func_0000A620 = 0x0000A620; // type:func
+func_0000B050 = 0x0000B050; // type:func
+func_0000B1CC = 0x0000B1CC; // type:func
+func_0000B328 = 0x0000B328; // type:func
 func_0000CD60 = 0x0000D2D0; // type:func
+func_0000FAA4 = 0x0000FAA4; // type:func
+func_0000FC6C = 0x0000FC6C; // type:func
+func_000108EC = 0x000108EC; // type:func
+func_000116BC = 0x000116BC; // type:func
+func_00011E64 = 0x00011E64; // type:func
+func_000122C8 = 0x000122C8; // type:func

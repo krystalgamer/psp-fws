@@ -1,3 +1,18 @@
-// hidden second functions inside func_00008524 / func_0000F984
+// function starts pinned by tools/split_tu.py
+func_00000000 = 0x00000000; // type:func
+func_00003448 = 0x00003448; // type:func
+func_000034CC = 0x000034CC; // type:func
+func_000035F4 = 0x000035F4; // type:func
+func_00003664 = 0x00003664; // type:func
+func_00003F08 = 0x00003F08; // type:func
+func_00004DAC = 0x00004DAC; // type:func
+func_00004F18 = 0x00004F18; // type:func
+func_00007F08 = 0x00007F08; // type:func
+func_00008234 = 0x00008234; // type:func
 func_000085CC = 0x0000AC3C; // type:func
+func_0000ED98 = 0x0000ED98; // type:func
 func_0000CD60 = 0x000100B4; // type:func
+func_00010DE0 = 0x00010DE0; // type:func
+func_000117CC = 0x000117CC; // type:func
+func_0001232C = 0x0001232C; // type:func
+func_00015218 = 0x00015218; // type:func
