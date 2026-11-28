@@ -1573,7 +1573,45 @@ INCLUDE_ASM("nonmatchings/wlan", func_00002C50);
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/wlan", func_00002DC4);
 
-INCLUDE_ASM("nonmatchings/wlan", func_00002F60);
+void func_00002F60(void *ifh, u8 *data, u32 len, s32 rx0, s32 rx1) {
+    u32 *opt;
+    SceWlanMbuf *m;
+    s32 off;
+
+    if (*(s32 *)ifh == 0)
+        return;
+    opt = sceNetGetIfhandleOpt(ifh);
+    if (!(*opt & 0x200))
+        return;
+    if (!(*opt & 9))
+        return;
+    off = 2;
+    m = sceNetMallocInternal(MSIZE);
+    if (m == NULL)
+        return;
+    m->m_type = MT_DATA;
+    m->m_data = m->m_dat;
+    m->m_next = NULL;
+    m->m_nextpkt = NULL;
+    m->m_flags = M_PKTHDR;
+    m->m_pkthdr.aux = NULL;
+    m->m_pkthdr.len = len;
+    if (len >= 14 && data[12] == 0x88)
+        off = (data[13] != 0xC8) << 1;
+    if (MHLEN - off < len) {
+        MCLGET(m);
+        if (!(m->m_flags & M_EXT)) {
+            sceNetMFree(m);
+            return;
+        }
+    }
+    m->m_len = len;
+    m->m_data += off;
+    memcpy(m->m_data, data, len);
+    m->m_pkthdr.unk20 = rx0;
+    m->m_pkthdr.unk22 = rx1;
+    sceNetIfEnqueue(ifh, m);
+}
 #endif
 
 #if FW_VERSION < 271
@@ -4793,9 +4831,55 @@ INCLUDE_ASM("nonmatchings/wlan", func_0000FC6C);
 INCLUDE_ASM("nonmatchings/wlan", func_0000F5E4);
 
 INCLUDE_ASM("nonmatchings/wlan", func_0000F7A0);
+
+s32 func_00010364(SceWlanMac *mac, s32 type, void *data) {
+    SceWlanMlmeSync *sync;
+    s32 flag = 0;
+    u32 timeout;
+    s32 ret;
+
+    sync = mac->sync;
+    if (sync->flags & 2)
+        func_00016F70(mac, type, &flag);
+    if (sync->flags & 4) {
+        timeout = 5000000;
+        sync->reqType = type;
+        sync->reqData = data;
+        sceKernelSetEventFlag(sync->evf34, 0x100);
+        ret = sceKernelWaitEventFlag(sync->evf34, 0x200, 1, NULL, &timeout);
+        sceKernelClearEventFlag(sync->evf34, ~0x300);
+        if (ret != 0) {
+            ret = -3;
+            goto out;
+        }
+        ret = sync->reqResult;
+    } else {
+        ret = func_0000F7A0(mac, type, data);
+    }
+    if (ret == 0)
+        ret = func_000122B8(mac, type, data);
+    if (ret != -2000 && flag != 0) {
+        u16 v[1];
+
+        v[0] = 1;
+        if (func_0000F7A0(mac, 0xC, v) == 0)
+            func_000122B8(mac, 0xC, v);
+    }
+    if (ret >= 0)
+        ret = 0;
+    else if (ret == -2)
+        ret = -3;
+    else if (ret == -2000)
+        ret = -5;
+    else
+        ret = -1;
+    sceKernelRotateThreadReadyQueue(0);
+out:
+    return ret;
+}
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/wlan", func_00010364);
 #endif
 
@@ -5253,7 +5337,39 @@ INCLUDE_ASM("nonmatchings/wlan", func_000143E4);
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/wlan", func_00011A08);
 
-INCLUDE_ASM("nonmatchings/wlan", func_00011E2C);
+s32 func_00011E2C(SceWlanMac *mac) {
+    SceWlanMlmeSync *sync = mac->sync;
+    u8 v[2];
+    s32 ret;
+    s32 intr;
+
+    for (;;) {
+        if (mac->flags & 1) {
+            ret = func_0000ADB0(mac, 0x32);
+        } else {
+            ret = func_0000AE60(mac, 0x32);
+            if (ret != 0 && func_0000ACEC(mac) == 0)
+                continue;
+        }
+        if (ret == -3)
+            return 0;
+        func_000090E8(mac, 0x54, (s8 *)&v[0]);
+        if (v[0] == 0)
+            continue;
+        if (!(sync->flags & 1) && (s8)v[0] < 0) {
+            intr = sceKernelCpuSuspendIntr();
+            sync->flags |= 1;
+            sceKernelCpuResumeIntr(intr);
+            sceKernelSetEventFlag(sync->evf34, 0x80);
+        }
+        if (v[0] & 0x1F)
+            return v[0];
+        if (v[0] == 0)
+            continue;
+        v[1] = ~v[0];
+        func_00009160(mac, 0x54, &v[1]);
+    }
+}
 #endif
 
 #if FW_VERSION < 201
