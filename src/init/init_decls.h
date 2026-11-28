@@ -4,6 +4,19 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct {
+    u32 unk0;
+    u32 unk4; /* base address */
+    u32 unk8; /* size */
+} InitModInfo; /* partial */
+
+typedef struct {
+    u32 size;
+    u32 startAddr;
+    u32 memSize;
+    u32 attr;
+} SceSysmemPartitionInfo;
+
 extern char D_00001DC8[];
 extern s32 D_00002248[];
 extern s32 D_00002450;
@@ -13,6 +26,7 @@ extern s32 D_00002644;
 M2C_UNK Kprintf(s8 *, M2C_UNK *);
 s32 func_00001208(void);
 s32 func_00001284(void);
+s32 func_000012D0(InitModInfo *mod);
 M2C_UNK memset(M2C_UNK, M2C_UNK, M2C_UNK);
 s32 module_reboot_before(void);
 s32 sceKernelApplicationType(void);
@@ -20,6 +34,7 @@ s32 sceKernelFillFreeBlock(M2C_UNK, M2C_UNK);
 s32 sceKernelGetChunk(s32 arg0);
 s32 sceKernelInitApitype(void);
 s32 sceKernelInitFileName(void);
+s32 sceKernelQueryMemoryPartitionInfo(s32 pid, SceSysmemPartitionInfo *info);
 s32 sceKernelRegisterChunk(u32 chunkId, s32 blockId);
 s32 sceKernelReleaseChunk(u32 chunkId);
 s32 sceKernelShowIntrHandlerInfo(void);

@@ -11,7 +11,16 @@
 #include "common.h"
 #include "init_decls.h"
 
+#if FW_VERSION < 201
+void func_00000000(void) {
+    s32 i;
+
+    for (i = 0; i < 16; i++)
+        D_00002248[i] = -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/init", func_00000000);
+#endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 271
 INCLUDE_RODATA("nonmatchings/init", D_00001EB8);
@@ -210,7 +219,13 @@ INCLUDE_RODATA("nonmatchings/init", D_00002280);
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/init", func_00001008);
 
-INCLUDE_ASM("nonmatchings/init", func_000012D0);
+s32 func_000012D0(InitModInfo *mod) {
+    SceSysmemPartitionInfo info;
+
+    info.size = sizeof(info);
+    sceKernelQueryMemoryPartitionInfo(6, &info);
+    return ((mod->unk4 + mod->unk8) & 0x1FFFFFFF) >= info.startAddr;
+}
 
 INCLUDE_ASM("nonmatchings/init", func_00001328);
 
