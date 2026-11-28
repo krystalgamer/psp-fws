@@ -1238,7 +1238,92 @@ void func_0001F088(struct tcpcb *tp, u8 *cp, s32 cnt, struct tcphdr *th, struct 
 	}
 }
 #else
-INCLUDE_ASM("nonmatchings/pspnet_inet_udp", func_0001F088);
+void func_0001F088(struct tcpcb *tp, u8 *cp, s32 cnt, struct tcphdr *th, struct tcp_opt_info *oi)
+{
+	u16 mss;
+	int opt, optlen;
+
+	for (; cnt > 0; cnt -= optlen, cp += optlen) {
+		opt = cp[0];
+		if (opt == TCPOPT_EOL)
+			break;
+		if (opt == TCPOPT_NOP)
+			optlen = 1;
+		else {
+			if (cnt < 2)
+				break;
+			optlen = cp[1];
+			if (optlen < 2 || optlen > cnt)
+				break;
+		}
+		switch (opt) {
+
+		default:
+			continue;
+
+		case TCPOPT_MAXSEG:
+			if (optlen != TCPOLEN_MAXSEG)
+				continue;
+			if (!(th->th_flags & TH_SYN))
+				continue;
+			sceNetBcopy(cp + 2, &mss, sizeof(mss));
+			oi->maxseg = ntohs(mss);
+			break;
+
+		case TCPOPT_WINDOW:
+			if (optlen != TCPOLEN_WINDOW)
+				continue;
+			if (!(th->th_flags & TH_SYN))
+				continue;
+			tp->t_flags |= TF_RCVD_SCALE;
+			tp->requested_s_scale = cp[2];
+			if (tp->requested_s_scale > TCP_MAX_WINSHIFT) {
+				tp->requested_s_scale = TCP_MAX_WINSHIFT;
+			}
+			break;
+
+		case TCPOPT_TIMESTAMP:
+			if (optlen != TCPOLEN_TIMESTAMP)
+				continue;
+			oi->ts_present = 1;
+			sceNetBcopy(cp + 2, &oi->ts_val, sizeof(oi->ts_val));
+			oi->ts_val = ntohl(oi->ts_val);
+			sceNetBcopy(cp + 6, &oi->ts_ecr, sizeof(oi->ts_ecr));
+			oi->ts_ecr = ntohl(oi->ts_ecr);
+
+			if (th->th_flags & TH_SYN) {
+				tp->t_flags |= TF_RCVD_TSTMP;
+				tp->ts_recent = oi->ts_val;
+				tp->ts_recent_age = tcp_now;
+			}
+			break;
+		case TCPOPT_SACK_PERMITTED:
+			if (optlen != TCPOLEN_SACK_PERMITTED)
+				continue;
+			if (!(th->th_flags & TH_SYN))
+				continue;
+			tp->t_flags &= ~TF_CANT_TXSACK;
+			break;
+
+		case TCPOPT_SACK:
+			if (tp->t_flags & TF_IGNR_RXSACK)
+				continue;
+			if (optlen % 8 != 2 || optlen < 10)
+				continue;
+			cp += 2;
+			optlen -= 2;
+			for (; optlen > 0; cp -= 8, optlen -= 8) {
+				tcp_seq lwe, rwe;
+				sceNetBcopy((char *)cp, (char *) &lwe, sizeof(lwe));
+				lwe = ntohl(lwe);
+				sceNetBcopy((char *)cp, (char *) &rwe, sizeof(rwe));
+				rwe = ntohl(rwe);
+
+			}
+			break;
+		}
+	}
+}
 #endif
 
 #if FW_VERSION < 201
