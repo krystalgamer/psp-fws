@@ -1819,6 +1819,25 @@ s32 sceNet_lib_E9D457B6(struct ifnet *ifp, u32 cmd, void *data);
 #define satosin(sa) ((struct sockaddr_in *)(sa))
 #define HTONS(x) (x) = htons((u16)(x))
 #define NTOHS(x) (x) = htons((u16)(x))
+#define IN_CLASSA_NET __builtin_allegrex_wsbw(0xff000000)
+#define IN_CLASSA_NSHIFT 24
+#define IN_LOOPBACKNET 127
+#define MAXTTL 255
+#define IPOPT_OPTVAL 0
+#define IPOPT_OLEN 1
+#define IPOPT_EOL 0
+#define IPOPT_NOP 1
+#define IPOPT_RR 7
+#define IPOPT_TS 68
+#define IPOPT_SECURITY 130
+#define NEXT_IA_WITH_SAME_ADDR(ia) \
+{ \
+	struct in_addr addr; \
+	addr = ia->ia_addr.sin_addr; \
+	do { \
+		ia = ia->ia_hash.le_next; \
+	} while ((ia != NULL) && !in_hosteq(ia->ia_addr.sin_addr, addr)); \
+}
 
 struct SceTailqHead {
     void *tqh_first;

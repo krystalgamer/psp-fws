@@ -2391,7 +2391,159 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00018BE8);
 #if FW_VERSION < 151
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_000192B8);
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_000198F4);
+void func_000198F4(struct mbuf *m)
+{
+	struct ip *ip = mtod(m, struct ip *);
+	struct in_ifaddr *ia;
+	struct ifaddr *ifa;
+	struct sockaddr_in *sin = 0;
+	struct in_addr t;
+	struct mbuf *opts = 0;
+	int optlen = ((ip->ip_hl_v & 0xf) << 2) - sizeof(struct ip);
+
+	if (!in_canforward(ip->ip_src) &&
+	    ((ip->ip_src.s_addr & IN_CLASSA_NET) !=
+	     htonl(IN_LOOPBACKNET << IN_CLASSA_NSHIFT))) {
+		sceNetMFreem(m);
+		goto done;
+	}
+	t = ip->ip_dst;
+	ip->ip_dst = ip->ip_src;
+
+	INADDR_TO_IA(t, ia);
+
+	if (ia == NULL && (m->m_pkthdr.rcvif->if_flags & IFF_BROADCAST)) {
+		for (ifa = m->m_pkthdr.rcvif->if_addrlist.tqh_first;
+		    ifa != NULL; ifa = ifa->ifa_list.tqe_next) {
+			if (ifa->ifa_addr->sa_family != AF_INET)
+				continue;
+			if (in_hosteq(t,ifatoia(ifa)->ia_broadaddr.sin_addr)) {
+				ia = ifatoia(ifa);
+				break;
+			}
+		}
+	}
+
+	if (ia)
+		sin = &ia->ia_addr;
+
+	D_0002E844.sin_addr = t;
+
+	if (sin == (struct sockaddr_in *)0) {
+		struct sockaddr_in sin_dst;
+		struct route icmproute;
+		int errornum;
+
+		sin_dst.sin_family = AF_INET;
+		sin_dst.sin_len = sizeof(struct sockaddr_in);
+		sin_dst.sin_addr = ip->ip_dst;
+		bzero_i(&icmproute, sizeof(icmproute));
+		errornum = 0;
+		sin = in_selectsrc(&sin_dst, &icmproute, 0, NULL, &errornum);
+
+		if (icmproute.ro_rt)
+			RTFREE(icmproute.ro_rt);
+
+		if (sin) {
+			t = sin->sin_addr;
+			sin = (struct sockaddr_in *)0;
+			INADDR_TO_IA(t, ia);
+			while (ia) {
+				if (ia->ia_ifp == m->m_pkthdr.rcvif) {
+					sin = &ia->ia_addr;
+					break;
+				}
+				NEXT_IA_WITH_SAME_ADDR(ia);
+			}
+		}
+	}
+
+	if (sin == (struct sockaddr_in *)0) {
+		for (ifa = m->m_pkthdr.rcvif->if_addrlist.tqh_first;
+		     ifa != NULL; ifa = ifa->ifa_list.tqe_next) {
+			if (ifa->ifa_addr->sa_family != AF_INET)
+				continue;
+			sin = &(ifatoia(ifa)->ia_addr);
+			break;
+		}
+	}
+
+	if (sin == (struct sockaddr_in *)0)
+		for (ia = in_ifaddrhead.tqh_first; ia != NULL;
+		    ia = ia->ia_list.tqe_next) {
+			if (ia->ia_ifp->if_flags & IFF_LOOPBACK)
+				continue;
+			sin = &ia->ia_addr;
+			break;
+		}
+
+	if (sin == (struct sockaddr_in *)0) {
+		sceNetMFreem(m);
+		goto done;
+	}
+
+	ip->ip_src = sin->sin_addr;
+	ip->ip_ttl = MAXTTL;
+
+	if (optlen > 0) {
+		u8 *cp;
+		int opt, cnt;
+		u32 len;
+
+		cp = (u8 *) (ip + 1);
+		if ((opts = ip_srcroute()) == 0 &&
+		    (opts = sceNetMGethdr(M_DONTWAIT, MT_HEADER))) {
+			opts->m_len = sizeof(struct in_addr);
+			*mtod(opts, struct in_addr *) = zeroin_addr;
+		}
+		if (opts) {
+		    for (cnt = optlen; cnt > 0; cnt -= len, cp += len) {
+			    opt = cp[IPOPT_OPTVAL];
+			    if (opt == IPOPT_EOL)
+				    break;
+			    if (opt == IPOPT_NOP)
+				    len = 1;
+			    else {
+				    if (cnt < IPOPT_OLEN + sizeof(*cp))
+					    break;
+				    len = cp[IPOPT_OLEN];
+				    if (len < IPOPT_OLEN + sizeof(*cp) ||
+				        len > cnt)
+					    break;
+			    }
+
+			    if (opt == IPOPT_RR || opt == IPOPT_TS ||
+				opt == IPOPT_SECURITY) {
+				    func_0002C9B8((char *)cp,
+					mtod(opts, char *) + opts->m_len, len);
+				    opts->m_len += len;
+			    }
+		    }
+
+		    if ((cnt = opts->m_len % 4) != 0) {
+			    for (; cnt < 4; cnt++) {
+				    *(mtod(opts, char *) + opts->m_len) =
+					IPOPT_EOL;
+				    opts->m_len++;
+			    }
+		    }
+		}
+
+		ip->ip_len -= optlen;
+		((struct ip_hlv *)ip)->ip_hl = sizeof(struct ip) >> 2;
+		m->m_len -= optlen;
+		if (m->m_flags & M_PKTHDR)
+			m->m_pkthdr.len -= optlen;
+		optlen += sizeof(struct ip);
+		func_0002C9B8((char *)ip + optlen, (char *)(ip + 1),
+			 (unsigned)(m->m_len - sizeof(struct ip)));
+	}
+	m->m_flags &= ~(M_BCAST|M_MCAST);
+	icmp_send(m, opts);
+done:
+	if (opts)
+		(void)sceNetMFree(opts);
+}
 #endif
 
 #if FW_VERSION >= 282
