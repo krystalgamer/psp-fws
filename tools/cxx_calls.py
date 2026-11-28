@@ -411,7 +411,7 @@ def main():
         for k, p in SHARED.items():
             p.write_text(tshared[k])
         # prototypes nobody calls or defines any more
-        alltext = "".join(getattr(e, "new", e.text) for es in ents.values() for e in es if e.kind == "cfunc")
+        alltext = "".join(getattr(e, "new", e.text) for es in ents.values() for e in es)  # any use (tables too)
         defined = {e.name for es in ents.values() for e in es if e.kind == "cfunc"}
         for n in list(store["funcs"]):
             if n.startswith("_Z") and n in forms and n not in defined and not re.search(rf"\b{n}\b", alltext):
