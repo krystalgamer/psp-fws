@@ -687,3 +687,4 @@ route_cb = 0x0002CDB8;
 rt_stat = 0x0002CDAC;
 dns_primary = 0x0002C548;
 dns_secondary = 0x0002C54C;
+D_0002E844 = 0x0002C2D4; // rom:0x2C354

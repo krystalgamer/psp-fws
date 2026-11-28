@@ -407,3 +407,4 @@ icmp_reflect = 0x00019034; // type:func
 icmp_error = 0x00018628; // type:func
 in_localaddr = 0x00012758; // type:func
 in_canforward = 0x000127EC; // type:func
+D_0002E844 = 0x0002C284; // rom:0x2C324
