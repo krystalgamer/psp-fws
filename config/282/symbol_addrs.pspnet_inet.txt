@@ -403,3 +403,7 @@ tcp_dooptions = 0x0001F088; // type:func
 tcp_xmit_timer = 0x0001F3B0; // type:func
 tcp_reass = 0x0001C5F0; // type:func
 tcp_newreno = 0x0001F4CC; // type:func
+icmp_reflect = 0x00019034; // type:func
+icmp_error = 0x00018628; // type:func
+in_localaddr = 0x00012758; // type:func
+in_canforward = 0x000127EC; // type:func

@@ -2080,6 +2080,8 @@ struct inpcb *in_pcblookup_port(struct inpcbtable *table, struct in_addr laddr, 
 
 struct in_multi *func_00012108(struct in_addr *ap, struct ifnet *ifp);
 
+extern struct sockaddr_in D_0002CA48 __attribute__((aligned(4)));
+
 extern char D_0002CC88[18] __attribute__((aligned(4)));
 
 struct mbuf *func_00022714(struct tcpcb *tp);
@@ -2471,6 +2473,7 @@ s32 func_00010874(struct socket *so, s32 cmd, void *data, struct ifnet *ifp);
 s32 func_00010C08(struct socket *so, s32 cmd, void *data, struct ifnet *ifp);
 s32 func_00010D50(struct socket *so, s32 cmd, void *data, struct ifnet *ifp);
 s32 func_000123FC(struct in_addr in);
+s32 func_00012490(struct in_addr in);
 s32 func_00013114(void *v, struct mbuf *nam);
 s32 func_00013338(void *v, struct mbuf *nam);
 s32 func_0001358C(void *v, struct mbuf *nam);
@@ -2480,7 +2483,6 @@ void func_00014260(struct inpcb *inp, struct mbuf *nam);
 void func_000142CC(struct inpcb *inp, struct mbuf *nam);
 void func_00014480(struct inpcb *inp);
 s32 func_0001788C(s32 op, struct socket *so, s32 level, s32 optname, struct mbuf **mp);
-void func_000198F4(struct mbuf *m);
 s32 func_00019A98(const struct in_addr *dst, s32 type, s32 code);
 void func_00019C00(struct rtentry *rt);
 void func_0001A49C(void);
@@ -2539,6 +2541,7 @@ struct socket *getsock(s32 s);
 void icmp_mtudisc_callback_register(void *key);
 void icmp_mtudisc_timeout(struct rtentry *rt);
 s32 icmp_ratelimit(const struct in_addr *dst, s32 type, s32 code);
+void icmp_reflect(struct mbuf *m);
 void icmp_send(struct mbuf *m, struct mbuf *opts);
 s32 icmp_sysctl(s32 *name, u32 namelen, void *oldp, u32 *oldlenp, void *newp, u32 newlen);
 s32 if_rtdel(struct rtentry *rt, void *arg);

@@ -2278,7 +2278,7 @@ void ip_freemoptions(struct ip_moptions *imo) {
     }
 }
 
-#if FW_VERSION < 151
+#if FW_VERSION < 250
 void icmp_error(struct mbuf *n, s32 type, s32 code, u32 dest, struct ifnet *destifp)
 {
 	struct ip *oip = mtod(n, struct ip *), *nip;
@@ -2365,14 +2365,12 @@ void icmp_error(struct mbuf *n, s32 type, s32 code, u32 dest, struct ifnet *dest
 	nip->ip_p = IPPROTO_ICMP;
 	nip->ip_src = oip->ip_src;
 	nip->ip_dst = oip->ip_dst;
-	func_000198F4(m);
+	icmp_reflect(m);
 
 freeit:
 	sceNetMFreem(n);
 }
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", icmp_error);
 #endif
 
@@ -2384,14 +2382,13 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00018B28);
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00018640);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00018BE8);
-#endif
-
 #if FW_VERSION < 151
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_000192B8);
+#endif
 
-void func_000198F4(struct mbuf *m)
+#if FW_VERSION < 201
+
+void icmp_reflect(struct mbuf *m)
 {
 	struct ip *ip = mtod(m, struct ip *);
 	struct in_ifaddr *ia;
@@ -2547,11 +2544,11 @@ done:
 #endif
 
 #if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00018628);
-
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00018A90);
+#endif
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00019034);
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", icmp_reflect);
 #endif
 
 void icmp_send(struct mbuf *m, struct mbuf *opts) {

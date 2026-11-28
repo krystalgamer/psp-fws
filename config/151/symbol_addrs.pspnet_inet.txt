@@ -727,3 +727,6 @@ syn_cache_add = 0x00020788; // type:func
 in_pcbconnect = 0x00013114; // type:func
 tcp_reass = 0x0001C188; // type:func
 tcp_newreno = 0x0001F0A4; // type:func
+icmp_reflect = 0x00018BE8; // type:func
+in_localaddr = 0x000123FC; // type:func
+in_canforward = 0x00012490; // type:func

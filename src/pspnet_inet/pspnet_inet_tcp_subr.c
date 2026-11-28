@@ -97,7 +97,7 @@ void tcp_segsize(struct tcpcb *tp, int *txsegsizep, int *rxsegsizep)
 		size = rt->rt_rmx.rmx_mtu - iphlen - sizeof(struct tcphdr);
 	else if (tp->t_mtudisc || ifp->if_flags & IFF_LOOPBACK)
 		size = ifp->if_mtu - iphlen - sizeof(struct tcphdr);
-	else if (inp && func_000123FC(inp->inp_faddr))
+	else if (inp && in_localaddr(inp->inp_faddr))
 		size = ifp->if_mtu - iphlen - sizeof(struct tcphdr);
 	size -= tcp_optlen(tp);
 	if (inp) {
