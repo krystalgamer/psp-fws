@@ -12,7 +12,6 @@
   "_ZN3paf4View9PlaySoundEPKc": "M2C_UNK _ZN3paf4View9PlaySoundEPKc(s32, M2C_UNK *);",
   "_ZN3paf6Module12SetInterfaceEiPv": "s32 _ZN3paf6Module12SetInterfaceEiPv(s32, s32, s32);",
   "_ZN3paf9PhHandler11KillTimerCBEi": "M2C_UNK _ZN3paf9PhHandler11KillTimerCBEi(s32, M2C_UNK);",
-  "_ZN3vsh25ShowButtonNavigation_BackEb": "M2C_UNK _ZN3vsh25ShowButtonNavigation_BackEb(M2C_UNK);",
   "_ZN3vsh26ShowButtonNavigation_EnterEb": "M2C_UNK _ZN3vsh26ShowButtonNavigation_EnterEb(M2C_UNK);",
   "_ZNK3paf4View12GetInterfaceEi": "void *_ZNK3paf4View12GetInterfaceEi(s32, M2C_UNK);",
   "_ZNK3paf4View8PageRootEPKc": "M2C_UNK _ZNK3paf4View8PageRootEPKc(s32);",
@@ -217,6 +216,7 @@
   "vsh_B55C095C": "M2C_UNK vsh_B55C095C(M2C_UNK *);"
  },
  "types": {
+  "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int ShowButtonNavigation_Back(bool);\n    int ShowButtonNavigation_Enter(bool);\n}\n}\n#endif",
   "Unk_func_00005C88_temp_v0_2": "struct Unk_func_00005C88_temp_v0_2 {\n    u8 pad0[0xC];\n    M2C_UNK (*unkC)(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK);\n};",
   "Unk_func_00006584_temp_v0_2": "struct Unk_func_00006584_temp_v0_2 {\n    u8 pad0[0xC];\n    M2C_UNK (*unkC)(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK);\n};",
   "Unk_func_00006974_temp_v0_2": "struct Unk_func_00006974_temp_v0_2 {\n    u8 pad0[0xC];\n    M2C_UNK (*unkC)(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK);\n};",

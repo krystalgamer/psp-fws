@@ -316,7 +316,7 @@ void func_000043D4(void) {
 void func_000043D4(void) {
     func_00006768();
     _ZN3paf4View9PlaySoundEPKc(D_00012984, &D_00010C3C);
-    _ZN3vsh25ShowButtonNavigation_BackEb(0);
+    vsh::ShowButtonNavigation_Back((bool) 0);
     func_000042D8();
 }
 #endif
@@ -324,7 +324,7 @@ void func_000043D4(void) {
 #if FW_VERSION < 103
 void func_000043D4(void) {
     func_00006768();
-    _ZN3vsh25ShowButtonNavigation_BackEb(0);
+    vsh::ShowButtonNavigation_Back((bool) 0);
     func_000042D8();
 }
 #endif
@@ -1313,8 +1313,8 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006768);
 #if FW_VERSION >= 201 && FW_VERSION < 282
 s32 func_00006768(void) {
     D_0001176C = 0;
-    _ZN3vsh26ShowButtonNavigation_EnterEb(0);
-    return _ZN3vsh25ShowButtonNavigation_BackEb(0);
+    vsh::ShowButtonNavigation_Enter((bool) 0);
+    return ((M2C_UNK) vsh::ShowButtonNavigation_Back((bool) 0));
 }
 #endif
 

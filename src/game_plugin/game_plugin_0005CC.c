@@ -663,7 +663,7 @@ void func_00001730(s32 arg0) {
     if (arg0 == 0) {
         D_00015B0C = 1;
         _ZN3vsh26ShowButtonNavigation_EnterEb(arg0);
-        _ZN3vsh25ShowButtonNavigation_BackEb(0);
+        vsh::ShowButtonNavigation_Back((bool) 0);
         M2C_FIELD(D_0001A180, M2C_UNK (**)(M2C_UNK, void *), 0x10)(0xE, D_0001A180);
         func_000012D0(D_0001A42C);
     } else {
@@ -678,7 +678,7 @@ void func_00001730(s32 arg0) {
     if (arg0 == 0) {
         D_00015B0C = 1;
         _ZN3vsh26ShowButtonNavigation_EnterEb(arg0);
-        _ZN3vsh25ShowButtonNavigation_BackEb(0);
+        vsh::ShowButtonNavigation_Back((bool) 0);
         M2C_FIELD(D_00015840, M2C_UNK (**)(M2C_UNK, void *), 0x10)(1, D_00015840);
         func_000012D0(D_00015AEC);
     } else {
@@ -1066,8 +1066,8 @@ void func_00002880(s32 arg0) {
             _ZdlPv(temp_s0);
         }
         D_00011678 = 0;
-        _ZN3vsh26ShowButtonNavigation_EnterEb(0);
-        _ZN3vsh25ShowButtonNavigation_BackEb(0);
+        vsh::ShowButtonNavigation_Enter((bool) 0);
+        vsh::ShowButtonNavigation_Back((bool) 0);
         _ZN11PageManager13ReturnTopmenuEi(&D_0001157C, 2);
         InputDevice_PspPad_Unlock();
     }
