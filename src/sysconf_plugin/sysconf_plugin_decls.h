@@ -152,6 +152,7 @@ extern s32 D_0001BEA0;
 extern s32 D_0001CC14;
 extern M2C_UNK D_0001CE90;
 extern s32 D_0001E0EC;
+extern M2C_UNK D_0001EC60;
 extern s32 D_0001EE04;
 extern struct D_0001F31C_s D_0001F31C;
 extern void *D_0001F320;

@@ -243,7 +243,9 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000048C);
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000054C);
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000005EC);
+void func_000005EC(s32 arg0) {
+    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_0001EC60);
+}
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00000610);
 
