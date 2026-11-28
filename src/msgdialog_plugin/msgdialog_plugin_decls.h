@@ -10,6 +10,16 @@
 extern "C" {
 #endif
 
+#ifdef __cplusplus
+extern "C++" {
+namespace vsh {
+    int GetString_Back();
+    int GetString_Enter();
+    int ShowButtonNavigation_Back(bool);
+}
+}
+#endif
+
 typedef void (*func_ptr)(void);
 
 extern func_ptr D_000012A8[];
@@ -27,15 +37,8 @@ extern void _Jv_RegisterClasses(void *) __attribute__((weak));
 extern void __deregister_frame_info(const void *begin) __attribute__((weak));
 extern void __register_frame_info(const void *begin, void *object) __attribute__((weak));
 
-M2C_UNK _ZN3paf4View12PageActivateEPKc(s32, M2C_UNK *);
-M2C_UNK _ZN3paf4View12PageCloseAllEv(s32);
-M2C_UNK _ZN3paf4View8PageOpenEPKcii(s32, M2C_UNK *, M2C_UNK, M2C_UNK);
-s32 _ZN3paf6Module12SetInterfaceEiPv(s32, s32, s32);
 s32 _ZN3vsh14GetString_BackE6Locale(M2C_UNK);
-s32 _ZN3vsh14GetString_BackEv(void);
 s32 _ZN3vsh15GetString_EnterE6Locale(M2C_UNK);
-s32 _ZN3vsh15GetString_EnterEv(void);
-M2C_UNK _ZN3vsh25ShowButtonNavigation_BackEb(M2C_UNK);
 M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
 M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);
 M2C_UNK func_00000000(...);

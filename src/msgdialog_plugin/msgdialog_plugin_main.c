@@ -29,15 +29,15 @@ INCLUDE_ASM("nonmatchings/msgdialog_plugin_main", func_0000015C);
 
 #if FW_VERSION < 201 || (FW_VERSION >= 282 && FW_VERSION < 350)
 void func_0000015C(void) {
-    _ZN3paf4View8PageOpenEPKcii(D_00001A5C, &D_000012F0, 0, 0);
-    _ZN3paf4View12PageActivateEPKc(D_00001A5C, &D_000012F0);
+    ((paf::View *) (D_00001A5C))->paf::View::PageOpen((char const*) (&D_000012F0), 0, 0);
+    ((paf::View *) (D_00001A5C))->paf::View::PageActivate((char const*) (&D_000012F0));
 }
 #endif
 
 #if FW_VERSION >= 350
 void func_0000015C(void) {
-    _ZN3paf4View8PageOpenEPKcii(D_00001A6C, &D_000012F0, 0, 0);
-    _ZN3paf4View12PageActivateEPKc(D_00001A6C, &D_000012F0);
+    ((paf::View *) (D_00001A6C))->paf::View::PageOpen((char const*) (&D_000012F0), 0, 0);
+    ((paf::View *) (D_00001A6C))->paf::View::PageActivate((char const*) (&D_000012F0));
 }
 #endif
 
@@ -45,7 +45,7 @@ void func_0000015C(void) {
 INCLUDE_ASM("nonmatchings/msgdialog_plugin_main", func_000001AC);
 #else
 void func_000001AC(void) {
-    _ZN3paf4View12PageCloseAllEv(D_00001A5C);
+    ((paf::View *) (D_00001A5C))->paf::View::PageCloseAll();
     D_00001A68 = 0;
 }
 #endif
@@ -54,8 +54,8 @@ void func_000001AC(void) {
 INCLUDE_ASM("nonmatchings/msgdialog_plugin_main", func_000001E4);
 #else
 s32 func_000001E4(void) {
-    _ZN3paf4View8PageOpenEPKcii(D_00001A5C, &D_000012F0, 0, 0);
-    _ZN3paf4View12PageActivateEPKc(D_00001A5C, &D_000012F0);
+    ((paf::View *) (D_00001A5C))->paf::View::PageOpen((char const*) (&D_000012F0), 0, 0);
+    ((paf::View *) (D_00001A5C))->paf::View::PageActivate((char const*) (&D_000012F0));
     return 0;
 }
 #endif
@@ -106,21 +106,21 @@ INCLUDE_ASM("nonmatchings/msgdialog_plugin_main", func_000002E8);
 
 #if FW_VERSION < 282
 void func_00000384(void) {
-    _ZN3paf4View12PageCloseAllEv(D_00001A5C);
+    ((paf::View *) (D_00001A5C))->paf::View::PageCloseAll();
     D_00001A68 = 0;
 }
 #endif
 
 #if FW_VERSION >= 350
 void func_000003C8(void) {
-    _ZN3paf4View12PageCloseAllEv(D_00001A6C);
+    ((paf::View *) (D_00001A6C))->paf::View::PageCloseAll();
     D_00001A68 = 0;
 }
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
 void func_000003C8(void) {
-    _ZN3paf4View12PageCloseAllEv(D_00001A5C);
+    ((paf::View *) (D_00001A5C))->paf::View::PageCloseAll();
     D_00001A68 = 0;
 }
 #endif
@@ -129,7 +129,7 @@ void func_000003C8(void) {
 INCLUDE_ASM("nonmatchings/msgdialog_plugin_main", func_000003F0);
 #else
 void func_000003F0(s32 arg0) {
-    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_00001A2C);
+    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_00001A2C));
 }
 #endif
 
@@ -160,7 +160,7 @@ INCLUDE_ASM("nonmatchings/msgdialog_plugin_main", func_00000ADC);
 #else
 void func_00000ADC(s32 arg0, s32 arg1) {
     func_00000B98(arg1);
-    _ZN3vsh25ShowButtonNavigation_BackEb(0);
+    vsh::ShowButtonNavigation_Back((bool) 0);
 }
 #endif
 
@@ -447,9 +447,9 @@ INCLUDE_ASM("nonmatchings/msgdialog_plugin_main", func_00000BE4);
 #if FW_VERSION >= 260 && FW_VERSION < 282
 void func_00000998(void) {
     void *sp0;
-    _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, _ZN3vsh15GetString_EnterEv());
+    _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, ((s32) vsh::GetString_Enter()));
     func_00000E88(&sp0);
-    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, _ZN3vsh14GetString_BackEv());
+    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, ((s32) vsh::GetString_Back()));
     func_00000E88(&sp0);
 }
 #endif
@@ -467,9 +467,9 @@ void func_00000998(void) {
 #if FW_VERSION >= 282
 void func_00000C0C(void) {
     void *sp0;
-    _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, _ZN3vsh15GetString_EnterEv());
+    _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, ((s32) vsh::GetString_Enter()));
     func_00000E88(&sp0);
-    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, _ZN3vsh14GetString_BackEv());
+    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, ((s32) vsh::GetString_Back()));
     func_00000E88(&sp0);
 }
 #endif
