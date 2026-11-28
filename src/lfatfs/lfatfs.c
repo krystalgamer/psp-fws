@@ -9,6 +9,7 @@
 #include "lfatfs_decls.h"
 
 /* "not supported" status of the unimplemented lflash/UFat entries */
+
 #if FW_VERSION >= 201
 #define LFATFS_ENOTSUP 0x80010086
 #else
@@ -593,15 +594,11 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_00001AF0);
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", func_00001C30);
-
-INCLUDE_RODATA("nonmatchings/lfatfs", D_0000CB64);
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/lfatfs", D_0000D09C_v152);
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 282
+INCLUDE_RODATA("nonmatchings/lfatfs", g_lfatfsEaccessFmt);
+
 INCLUDE_ASM("nonmatchings/lfatfs", func_00001C6C);
 
 INCLUDE_ASM("nonmatchings/lfatfs", func_00001CC0);
@@ -1139,7 +1136,7 @@ s32 UFatIoctl2(SceIoIob *iob, s32 cmd, void *indata, SceSize inlen, void *outdat
     s32 ret;
 
     if (func_00009514(iob) != 0) {
-        Kprintf(D_0000D09C_v152, "UFatIoctl2");
+        Kprintf(g_lfatfsEaccessFmt, "UFatIoctl2");
         return 0x8001000D;
     }
     ret = wait_sema(D_0000E094);
@@ -1161,7 +1158,35 @@ s32 UFatIoctl2(SceIoIob *iob, s32 cmd, void *indata, SceSize inlen, void *outdat
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
+#if FW_VERSION == 201
+s32 UFatIoctl2(SceIoIob *iob, s32 cmd, void *indata, SceSize inlen, void *outdata, SceSize outlen) {
+    s32 args[6];
+    s32 ret;
+
+    if (func_00009514(iob) != 0) {
+        Kprintf(g_lfatfsEaccessFmt, "UFatIoctl2");
+        return 0x8001000D;
+    }
+    ret = wait_sema(D_0000E554);
+    if (ret != 0) {
+        Kprintf(D_0000CF9C, "UFatIoctl2", ret);
+        return 0x80010005;
+    }
+    args[0] = (s32)iob;
+    args[1] = (s32)cmd;
+    args[2] = (s32)indata;
+    args[3] = (s32)inlen;
+    args[4] = (s32)outdata;
+    args[5] = (s32)outlen;
+    func_00009150();
+    ret = sceKernelExtendKernelStack(0x1000, func_00003B3C, args);
+    func_00009150();
+    signal_sema(D_0000E554);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", UFatIoctl2);
 #endif
 
@@ -2079,7 +2104,6 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_00002998);
 INCLUDE_ASM("nonmatchings/lfatfs", func_00002A84);
 #endif
 
-
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", func_00002D18);
 #endif
@@ -2136,7 +2160,7 @@ s32 UFatMount(SceIoIob *iob, const char *fs, const char *blockDev, s32 mode, voi
     s32 ret;
 
     if (func_00009514(iob) != 0) {
-        Kprintf(D_0000D09C_v152, "UFatMount");
+        Kprintf(g_lfatfsEaccessFmt, "UFatMount");
         return 0x8001000D;
     }
     ret = wait_sema(D_0000E094);
@@ -2158,7 +2182,30 @@ s32 UFatMount(SceIoIob *iob, const char *fs, const char *blockDev, s32 mode, voi
 #endif
 
 #if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/lfatfs", UFatMount);
+s32 UFatMount(SceIoIob *iob, const char *fs, const char *blockDev, s32 mode, void *data, s32 len) {
+    s32 args[6];
+    s32 ret;
+
+    if (func_00009514(iob) != 0) {
+        Kprintf(g_lfatfsEaccessFmt, "UFatMount");
+        return 0x8001000D;
+    }
+    ret = wait_sema(D_0000E554);
+    if (ret != 0) {
+        Kprintf(D_0000CF9C, "UFatMount", ret);
+        return 0x80010005;
+    }
+    args[0] = (s32)iob;
+    args[1] = (s32)fs;
+    args[2] = (s32)blockDev;
+    args[3] = (s32)mode;
+    args[4] = (s32)data;
+    args[5] = (s32)len;
+    ret = sceKernelExtendKernelStack(0x1000, func_00003C6C, args);
+    func_00009150();
+    signal_sema(D_0000E554);
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 282
