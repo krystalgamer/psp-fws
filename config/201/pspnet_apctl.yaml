@@ -15,6 +15,7 @@ options:
   cache_path: tmp/build/201/.splat_cache.pspnet_apctl
   symbol_addrs_path:
     - config/201/symbol_addrs.pspnet_apctl.txt
+    - config/201/func_starts.pspnet_apctl.txt
     - tmp/build/201/prx_syms.pspnet_apctl.txt
   reloc_addrs_path: [tmp/build/201/reloc_addrs.pspnet_apctl.txt]
   asset_path: tmp/assets/201/pspnet_apctl
@@ -52,7 +53,9 @@ segments:
     start: 0x80
     vram: 0x0
     subsegments:
-      - [0x80, asm, pspnet_apctl]
+      - [0x80, c, pspnet_apctl]
+      - [0x1F58, c, pspnet_apctl_0016E0]
+      - [0x5D84, c, pspnet_apctl_006340]
       - { start: 0xE47C, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0xE724, type: prxpad, order: .text }
       - { start: 0xE730, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
@@ -64,7 +67,9 @@ segments:
       - { start: 0xE834, type: rodata, name: module_info, linker_section: .rodata.sceModuleInfo }
       - { start: 0xE868, type: rodata, name: resident, linker_section: .rodata.sceResident }
       - { start: 0xE9F8, type: rodata, name: nid, linker_section: .rodata.sceNid }
-      - [0xEB4C, rodata, pspnet_apctl]
+      - [0xEB4C, .rodata, pspnet_apctl]
+      - [0xEBFC, .rodata, pspnet_apctl_0016E0]
+      - [0xECB0, .rodata, pspnet_apctl_006340]
       - { start: 0xF00C, type: prxpad, order: .rodata }
   - name: pspnet_apctl_seg1
     type: code

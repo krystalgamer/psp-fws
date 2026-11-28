@@ -208,7 +208,7 @@
   "SceUmd9660ClearCacheArg": "/* devctl 0x1E180D3 input (0x18 bytes checked) */\ntypedef struct {\n    u32 unk0[3];\n    u32 mode; /* 0x0C: < 4 */\n    u32 unk10; /* 0x10 */\n    u32 unk14; /* 0x14 */\n} SceUmd9660ClearCacheArg;",
   "SceUmd9660DevctlArgs": "/* umd9660_exec_devctl arguments for sceKernelExtendKernelStack */\ntypedef struct {\n    SceIoIob *iob; /* 0x00 */\n    s32 cmd; /* 0x04 */\n    SceSize inlen; /* 0x08 */\n    SceSize outlen; /* 0x0C */\n    const char *name; /* 0x10 */\n    void *indata; /* 0x14 */\n    void *outdata; /* 0x18 */\n    SceUmd9660Drive *drive; /* 0x1C */\n} SceUmd9660DevctlArgs;",
   "SceUmd9660DiscInfo": "/* copy of the umdman disc info (sceUmdMan_driver_E192C10A() + 0x64); 1.00: 0x24 bytes, 1.02+: 0x28 */\ntypedef struct {\n    u8 unk0; /* 0x0 */\n    u8 unk1; /* 0x1 */\n    u8 unk2; /* 0x2 */\n    u8 unk3; /* 0x3 */\n#if FW_VERSION == 100\n    u16 unk4; /* 0x4 */\n    u16 unk6; /* 0x6 */\n#else\n    u32 unk4; /* 0x4 */\n    u32 unk6; /* 0x8 */\n#endif\n    u8 unk8[0x10]; /* 0x8 (1.02+: 0xC) */\n    u32 maxLbn; /* 0x18 (1.02+: 0x1C) */\n    u32 unk1C; /* 0x1C */\n    u32 numSectors; /* 0x20 (1.02+: 0x24) */\n} SceUmd9660DiscInfo;\n#if FW_VERSION == 100\ntypedef char chk_SceUmd9660DiscInfo[(sizeof(SceUmd9660DiscInfo) == 0x24) ? 1 : -1];\n#else\ntypedef char chk_SceUmd9660DiscInfo[(sizeof(SceUmd9660DiscInfo) == 0x28) ? 1 : -1];\n#endif",
-  "SceUmd9660Drive": "/* one per unit (g_umd9660Drives[2], 0x864 bytes in 1.00, 0x868 in 1.02+); the sceBLK device data */\ntypedef struct {\n    u8 sectorBuf[0x800]; /* 0x000 */\n    char name[0x20]; /* 0x800: \"umd%01x:\" (sceBLKRegister name) */\n    union {\n        SceUID semaId; /* 0x820 */\n        s32 unk820[4]; /* 0x820: [1] = -1, [2] = 1 at init (an array: Init/BLK close index it) */\n    };\n    s32 unk830[3]; /* 0x830: [2] = BLK open count */\n    SceUmd9660DiscInfo disc; /* 0x83C */\n    struct SceUmdDrive *umdDrive; /* 0x860 (1.02+: 0x864) */\n} SceUmd9660Drive;\ntypedef char chk_SceUmd9660Drive[(sizeof(SceUmd9660Drive) == ((FW_VERSION == 100) ? 0x864 : 0x868)) ? 1 : -1];",
+  "SceUmd9660Drive": "/* one per unit (g_umd9660Drives[2], 0x864 bytes in 1.00, 0x868 in 1.02-1.52, 0x68 in 2.01+ (no sector buffer)); the sceBLK device data */\ntypedef struct {\n#if FW_VERSION < 201\n    u8 sectorBuf[0x800]; /* 0x000 */\n#endif\n    char name[0x20]; /* 0x800: \"umd%01x:\" (sceBLKRegister name) */\n    union {\n        SceUID semaId; /* 0x820 */\n        s32 unk820[4]; /* 0x820: [1] = -1, [2] = 1 at init (an array: Init/BLK close index it) */\n    };\n    s32 unk830[3]; /* 0x830: [2] = BLK open count */\n    SceUmd9660DiscInfo disc; /* 0x83C */\n    struct SceUmdDrive *umdDrive; /* 0x860 (1.02+: 0x864) */\n} SceUmd9660Drive;\ntypedef char chk_SceUmd9660Drive[(sizeof(SceUmd9660Drive) == ((FW_VERSION == 100) ? 0x864 : (FW_VERSION < 201) ? 0x868 : 0x68)) ? 1 : -1];",
   "SceUmd9660File": "/* open file (g_umd9660Files[maxFiles], 0x60 bytes) */\ntypedef struct {\n    u64 pos; /* 0x00: current sector */\n    char devName[0x20]; /* 0x08 */\n    char path[0x20]; /* 0x28 */\n    s32 state; /* 0x48: 1 = free, 0x80 = allocated */\n    s32 mode; /* 0x4C: (flags >> 16) & 0xF */\n    u32 numSectors; /* 0x50 */\n    u32 size; /* 0x54: numSectors * 0x800 */\n    SceIoIob *iob; /* 0x58 */\n    SceUmd9660Drive *drive; /* 0x5C */\n} SceUmd9660File;\ntypedef char chk_SceUmd9660File[(sizeof(SceUmd9660File) == 0x60) ? 1 : -1];",
   "SceUmd9660Mgr": "/* g_umd9660Mgr */\ntypedef struct {\n    SceUID semaId; /* 0x00: \"SceUmd9660Mgr\" */\n    u32 unk4; /* 0x04 */\n    u32 unk8; /* 0x08 */\n    u32 unkC; /* 0x0C */\n    u32 unk10; /* 0x10 */\n    s32 maxFiles; /* 0x14 */\n    SceUID heapId; /* 0x18 */\n} SceUmd9660Mgr;",
   "SceUmd9660PrefetchArg": "/* devctl 0x1E180C1 input (0x1C bytes checked) */\ntypedef struct {\n    u8 unk0; /* 0x0: nonzero -> flag 4 */\n    u8 unk1; /* 0x1: nonzero -> flag 1 */\n    u8 pad2[2];\n    u32 lbn; /* 0x4 */\n    u16 count; /* 0x8 */\n} SceUmd9660PrefetchArg;",
@@ -245,7 +245,6 @@
   "D_00005D38": "extern M2C_UNK D_00005D38;",
   "D_00005D80": "extern s32 D_00005D80;",
   "D_00005D90": "extern SceUmd9660Mgr D_00005D90;",
-  "D_00005DC0": "extern SceUmd9660Drive D_00005DC0[2];",
   "D_00006318": "extern s32 D_00006318;",
   "D_00006CC0": "extern s32 D_00006CC0;",
   "D_00006EC0": "extern SceUmd9660BlkOps D_00006EC0[2];",
@@ -276,6 +275,7 @@
   "D_00008CA0": "extern s32 D_00008CA0;",
   "D_00008CB0": "extern s32 D_00008CB0;",
   "func_000036D8": "extern M2C_UNK func_000036D8;",
+  "g_umd9660Drives": "extern SceUmd9660Drive g_umd9660Drives[2];",
   "g_umd9660DvdDirBuf": "extern u8 *g_umd9660DvdDirBuf;",
   "g_umd9660DvdSectorBuf": "extern u8 *g_umd9660DvdSectorBuf;"
  }

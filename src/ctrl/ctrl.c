@@ -242,20 +242,18 @@ s32 sceCtrlSetIdleCancelKey(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/ctrl", sceCtrlSetSuspendingExtraSamples);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 282
 s32 sceCtrlSetSuspendingExtraSamples(u32 arg0) {
-    s32 var_v1;
-
-    var_v1 = 0x800001FE;
-    if (arg0 < 0x12DU) {
-        D_00001BFC = arg0;
-        var_v1 = 0;
+    if (arg0 >= 0x12DU) {
+        return 0x800001FE;
     }
-    return var_v1;
+#if FW_VERSION >= 201
+    if (arg0 == 1) {
+        arg0 = 0;
+    }
+#endif
+    D_00001BFC = arg0;
+    return 0;
 }
 #endif
 

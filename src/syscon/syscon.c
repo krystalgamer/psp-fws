@@ -966,11 +966,19 @@ void sceSysconGetPolestarVersion(s32 arg0) {
     func_00001444(arg0, 0x41);
 }
 
-#if FW_VERSION >= 201
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/syscon", sceSysconCtrlVoltage);
 #else
-void sceSysconCtrlVoltage(s32 arg0, s32 arg1) {
-    func_0000193C(((arg1 & 0xFFFF) << 8) | (arg0 & 0xFF), 0x42, 5);
+s32 sceSysconCtrlVoltage(s32 arg0, s32 arg1) {
+#if FW_VERSION >= 201
+    s32 data = ((arg1 & 0xFFFF) << 8) | (arg0 & 0xFF);
+    if (func_00002CE4() != 1 && (arg0 == 4 || arg0 == 5)) {
+        return 0x80000004;
+    }
+    return func_0000193C(data, 0x42, 5);
+#else
+    return func_0000193C(((arg1 & 0xFFFF) << 8) | (arg0 & 0xFF), 0x42, 5);
+#endif
 }
 #endif
 
@@ -1159,8 +1167,30 @@ INCLUDE_ASM("nonmatchings/syscon", func_00002CF4);
 INCLUDE_ASM("nonmatchings/syscon", sceSyscon_driver_9C4E3CA9);
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 271
+s32 func_00002CE4(void) {
+    s32 ver = _sceSysconGetBaryonVersion();
+    if (__builtin_allegrex_ext(ver, 16, 8) < 0x10) {
+        return __builtin_allegrex_ext(ver, 8, 8) != 1;
+    }
+    return 2;
+}
+#endif
+
+#if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/syscon", func_00002CE4);
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
+s32 func_00003078(void) {
+    s32 var_s0;
+
+    var_s0 = 0;
+    if ((__builtin_allegrex_ext(_sceSysconGetBaryonVersion(), 8, 8) == 1) || (__builtin_allegrex_ext(_sceSysconGetBaryonVersion(), 8, 8) == 0x11)) {
+        var_s0 = 1;
+    }
+    return var_s0;
+}
 #endif
 
 #if FW_VERSION == 271

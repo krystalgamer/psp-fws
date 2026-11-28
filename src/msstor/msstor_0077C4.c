@@ -1,3 +1,4 @@
+/* cflags[201,250,260]: -Os */
 /* compiler[280]: 1.9.2 */
 /* cflags[280]: -O2 -mext */
 /* compiler[271]: 1.9.2 */
@@ -8,7 +9,6 @@
 #include "common.h"
 #include "msstor_decls.h"
 
-#if FW_VERSION < 201
 s32 func_000077C4(s32 err) {
     s32 ret;
 
@@ -38,11 +38,7 @@ s32 func_000077C4(s32 err) {
     }
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/msstor_0077C4", func_000077C4);
-#endif
 
-#if FW_VERSION < 201
 s32 func_00007850(s32 err) {
     switch (err) {
     case -1:
@@ -81,11 +77,7 @@ s32 func_00007850(s32 err) {
     }
     return err;
 }
-#else
-INCLUDE_ASM("nonmatchings/msstor_0077C4", func_00007850);
-#endif
 
-#if FW_VERSION < 201
 s32 sceMSstorRegisterCLDMSelf(char *path) {
     D_00009A28.path = path;
     if (path != NULL) {
@@ -94,13 +86,9 @@ s32 sceMSstorRegisterCLDMSelf(char *path) {
     }
     return sceMScmRegisterCLDM(&D_00009A28);
 }
-#else
-INCLUDE_ASM("nonmatchings/msstor_0077C4", sceMSstorRegisterCLDMSelf);
-#endif
 
 INCLUDE_ASM("nonmatchings/msstor_0077C4", func_00007928);
 
-#if FW_VERSION < 201
 s32 func_00007B38(SceMSstorDev *dev, s32 lba, s32 count, void *buf) {
     SceMScmHCReg *reg;
     s32 retry;
@@ -155,11 +143,7 @@ s32 func_00007B38(SceMSstorDev *dev, s32 lba, s32 count, void *buf) {
 end:
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/msstor_0077C4", func_00007B38);
-#endif
 
-#if FW_VERSION < 201
 s32 func_00007D38(SceMSstorDev *dev, s32 lba, s32 count, void *buf) {
     SceMScmHCReg *reg;
     s32 retry;
@@ -217,9 +201,8 @@ s32 func_00007D38(SceMSstorDev *dev, s32 lba, s32 count, void *buf) {
 end:
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/msstor_0077C4", func_00007D38);
 
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/msstor_0077C4", func_00007F38);
 #endif
 

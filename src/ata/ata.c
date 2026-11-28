@@ -170,18 +170,22 @@ SceAtaDrive *sceAtaGetAtaDrive(u32 id) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if (FW_VERSION >= 150 && FW_VERSION < 201) || FW_VERSION >= 271
 SceAtaDrive *sceAtaGetAtaDrive(u32 id) {
     SceAtaDrive *drive = NULL;
     if (id == 0) {
-        drive = &D_000042C0;
+        drive = &g_ataDrive;
     }
     return drive;
 }
-#endif
-
-#if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/ata", sceAtaGetAtaDrive);
+#elif FW_VERSION >= 201
+SceAtaDrive *sceAtaGetAtaDrive(u32 id) {
+    if (id != 0) {
+        Kprintf("%sERROR: %s: invalid device number: %d\n", D_00003F1C, "sceAtaGetAtaDrive", id);
+        return NULL;
+    }
+    return &g_ataDrive;
+}
 #endif
 
 #if FW_VERSION >= 350
@@ -238,13 +242,12 @@ INCLUDE_ASM("nonmatchings/ata", sceAtaAccessDataPort);
 
 INCLUDE_ASM("nonmatchings/ata", sceAtaCheckPacketCmdComplete);
 
-#if FW_VERSION < 201
 s32 sceAtaScanDevice(SceAtaDrive *drive) {
     s32 ret;
     if (drive == NULL) {
         return 0x80010016;
     }
-    while ((ret = sceAtaWaitBusBusy2()) == 0x8001006E) {
+    while ((ret = sceAtaWaitBusBusy2()) == ATA_ETIMEDOUT) {
     }
     if (ret != 0) {
         return ret;
@@ -253,13 +256,10 @@ s32 sceAtaScanDevice(SceAtaDrive *drive) {
     if (ret != 0) {
         return ret;
     }
-    while ((ret = sceAtaWaitBusBusy2()) == 0x8001006E) {
+    while ((ret = sceAtaWaitBusBusy2()) == ATA_ETIMEDOUT) {
     }
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/ata", sceAtaScanDevice);
-#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/ata", func_00000D24);
@@ -790,7 +790,7 @@ s32 module_start(void) {
     func_00003C58();
     var_v1 = 0;
     if (func_00000000(1) != 0) {
-        Kprintf("%sERROR: %s: ATA initialization failed\n", &D_00003F1C, "sceAtaEntry");
+        Kprintf("%sERROR: %s: ATA initialization failed\n", D_00003F1C, "sceAtaEntry");
         var_v1 = 1;
     }
     return var_v1;
@@ -927,7 +927,7 @@ INCLUDE_ASM("nonmatchings/ata", sceAtaAhbSetAHBCtl);
 #endif
 
 #if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/ata", func_00001E3C);
+INCLUDE_ASM("nonmatchings/ata", func_0000171C);
 
 INCLUDE_ASM("nonmatchings/ata", sceAtaAhbSetupBus);
 

@@ -51,7 +51,7 @@ sceKernelPowerUnlock = 0x00006C50; // type:func
 sceKernelPowerLock = 0x00006C58; // type:func
 // shared names (tools/add_version.py) begin
 D_00006F8C = 0x00007034; // rom:0x70D4
-D_00006F94 = 0x0000703C; // rom:0x70DC
+D_000066DC = 0x0000703C; // rom:0x70DC
 g_vplId = 0x00007060; // rom:0x7100
 g_vplMaxUsed = 0x00007064; // rom:0x7104
 g_initialized = 0x00007070;

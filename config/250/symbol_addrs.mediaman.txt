@@ -69,3 +69,4 @@ func_000019AC = 0x00000514; // type:func rom:0x594
 D_00000F5C_v250 = 0x00000F5C; // rom:0xFDC
 D_00001000_v250 = 0x00001000; // rom:0x1080
 // shared names (tools/add_version.py) end
+g_mediaMan = 0x000012A0;

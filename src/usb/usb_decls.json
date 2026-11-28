@@ -44,6 +44,7 @@
   "func_00008ACC": "void func_00008ACC(void);",
   "func_00008ADC": "s32 func_00008ADC(void);",
   "func_00008B28": "s32 func_00008B28(void);",
+  "func_00008B4C": "void func_00008B4C(void);",
   "func_00008BD8": "s32 func_00008BD8(void);",
   "func_00008BFC": "s32 func_00008BFC(void);",
   "func_00008D38": "s32 func_00008D38(s32 arg0);",

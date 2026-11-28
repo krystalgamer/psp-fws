@@ -3352,7 +3352,7 @@ void _sce_pspnet_if_detach(struct ifnet *ifp) {
     _sce_pspnet_splunlock(s);
 }
 
-#if FW_VERSION < 271
+#if FW_VERSION < 282
 void _sce_pspnet_if_down(struct ifnet *ifp) {
     ifp->if_flags &= ~IFF_UP;
     if (D_0000B3AC > 0)
@@ -3361,25 +3361,12 @@ void _sce_pspnet_if_down(struct ifnet *ifp) {
     if (D_0000B3AC > 0)
         D_0000B394(ifp);
 }
-#endif
-
-#if FW_VERSION >= 282
+#else
 void _sce_pspnet_if_down(struct ifnet *ifp) {
     ifp->if_flags &= ~IFF_UP;
     if (D_0000B3AC > 0)
         D_0000B390(ifp);
     func_00005744(&ifp->if_snd);
-    if (D_0000B3AC > 0)
-        D_0000B394(ifp);
-}
-#endif
-
-#if FW_VERSION == 271
-void _sce_pspnet_if_down(struct ifnet *ifp) {
-    ifp->if_flags &= ~IFF_UP;
-    if (D_0000B3AC > 0)
-        D_0000B390(ifp);
-    func_00005404(&ifp->if_snd);
     if (D_0000B3AC > 0)
         D_0000B394(ifp);
 }
@@ -3425,7 +3412,6 @@ void func_00005744(struct Unk_func_00005744_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/pspnet", _sce_pspnet_ifioctl);
 
-#if FW_VERSION < 201
 s32 ifconf(u32 cmd, void *data) {
     struct ifconf *ifc = (struct ifconf *)data;
     struct ifnet *ifp;
@@ -3437,7 +3423,11 @@ s32 ifconf(u32 cmd, void *data) {
     for (ifp = D_0000BE54.tqh_first; ifp != 0; ifp = ifp->if_list.tqe_next) {
         sceNetBcopy(ifp->if_xname, ifr.ifr_name, IFNAMSIZ);
         if ((ifa = ifp->if_addrlist.tqh_first) == 0) {
+#if FW_VERSION >= 201
+            sceNetBzero(&ifr.ifr_addr, sizeof(ifr.ifr_addr));
+#else
             __builtin_memset(&ifr.ifr_addr, 0, sizeof(ifr.ifr_addr));
+#endif
             if (space >= (s32)sizeof(ifr))
                 sceNetBcopy(&ifr, ifrp, sizeof(ifr));
             space -= sizeof(ifr), ifrp++;
@@ -3465,9 +3455,6 @@ s32 ifconf(u32 cmd, void *data) {
     ifc->ifc_len -= space;
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet", ifconf);
-#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet", func_00005AD4);
@@ -3793,10 +3780,38 @@ void ether_ifattach(struct ifnet *ifp, const u8 *lla) {
         sdl->sdl_alen = ifp->if_addrlen;
         sceNetBcopy(lla, LLADDR(sdl), ifp->if_addrlen);
     }
+#if FW_VERSION < 201
     ((struct ethercom *)ifp)->ec_multiaddrs.lh_first = NULL;
+#endif
     ifp->if_broadcastaddr = D_0000A0F0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
+void ether_ifattach(struct ifnet *ifp, const u8 *lla) {
+    struct sockaddr_dl *sdl;
+
+    ifp->if_type = IFT_ETHER;
+    ifp->if_addrlen = 6;
+    ifp->if_hdrlen = 14;
+    ifp->if_mtu = 1500;
+    ifp->if_output = func_00007020;
+    ifp->if_input = ether_input;
+    if (ifp->if_baudrate == 0)
+        ifp->if_baudrate = 10000000;
+    if ((sdl = ifp->if_sadl) && sdl->sdl_family == AF_LINK) {
+        sdl->sdl_type = IFT_ETHER;
+        sdl->sdl_alen = ifp->if_addrlen;
+        sceNetBcopy(lla, LLADDR(sdl), ifp->if_addrlen);
+    }
+#if FW_VERSION < 201
+    ((struct ethercom *)ifp)->ec_multiaddrs.lh_first = NULL;
+#endif
+    ifp->if_broadcastaddr = D_0000A7E4;
+}
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/pspnet", ether_ifattach);
 #endif
 

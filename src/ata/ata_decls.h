@@ -4,6 +4,13 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+/* SCE errno codes moved to the newlib numbering in 2.01 (ETIMEDOUT 110 -> 116) */
+#if FW_VERSION >= 201
+#define ATA_ETIMEDOUT 0x80010074
+#else
+#define ATA_ETIMEDOUT 0x8001006E
+#endif
+
 struct D_000046A8_s {
     s32 unk0;
     s32 unk4;
@@ -147,7 +154,7 @@ static inline u32 pspSetGp(u32 gp) {
     return old;
 }
 
-extern M2C_UNK D_00003F1C;
+extern char D_00003F1C[];
 extern u32 D_00004140[3];
 extern s32 D_00004180;
 extern SceAtaDrive D_00004200[2];
@@ -155,7 +162,6 @@ extern s32 D_00004250;
 extern s32 D_00004260;
 extern SceAtaAhbBlock D_00004280;
 extern s32 D_000042A0;
-extern SceAtaDrive D_000042C0;
 extern SceUID D_000042E0;
 extern SceAtaSubIntrTable D_000042F0;
 extern s32 D_00004324;
@@ -169,8 +175,9 @@ extern s32 D_000046EC;
 extern SceAtaAhbBlock D_00004700;
 extern s32 D_00004728;
 extern M2C_UNK func_00003D3C;
+extern SceAtaDrive g_ataDrive;
 
-M2C_UNK Kprintf(M2C_UNK *, M2C_UNK *, M2C_UNK *);
+s32 Kprintf(const char *fmt, ...);
 s32 func_00000000(s32);
 s32 func_00000280(void);
 s32 func_00000E8C(SceAtaDrive *drive, s32 mode, s32 size);

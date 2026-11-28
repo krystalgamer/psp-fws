@@ -500,6 +500,7 @@ extern PfDrive *D_00027CC8[1]; /* per drive (index drive - A; one drive in 1.00)
 extern s32 D_00027DCC; /* short-name tail position */
 extern s8 D_00027DD0[1]; /* per drive: 1 = flush after each operation */
 extern s32 D_00027DD4;
+extern s32 D_0002B310;
 extern SceIoDeviceTable D_0002B568; /* the fatms driver */
 extern s32 D_0002B5CC;
 extern s32 D_0002B8C8;
@@ -507,6 +508,8 @@ extern s32 D_0002BA10[1][32];
 extern s32 D_0002BA90[1]; /* per-unit media status, 0x1022 = ? */
 extern M2C_UNK D_0002BAA0;
 extern s32 D_0002BAC0;
+extern SceUID D_0002BD10;
+extern SceUID D_0002BD18;
 extern s32 D_0002BD1C;
 extern s32 D_0002C7CC;
 extern s32 D_0002D054;
@@ -516,6 +519,7 @@ extern s32 D_0002EF50;
 extern PfFile D_0002F578[10];
 extern s32 (*D_0003F610)(s32, s32, s32);
 extern void *D_0003F728;
+extern s32 D_0004139C;
 extern M2C_UNK D_00042A80;
 extern SceUID g_msStubMbx;
 

@@ -80,7 +80,7 @@ func_00000D40 = 0x00000D48; // type:func rom:0xDE8
 func_00000E3C = 0x00000E44; // type:func rom:0xEE4
 func_00000FFC = 0x00001004; // type:func rom:0x10A4
 func_000019F0 = 0x000019F8; // type:func rom:0x1A98
-func_00001E3C = 0x00001E44; // type:func rom:0x1EE4
+func_0000171C = 0x00001E44; // type:func rom:0x1EE4
 func_00002000 = 0x00002008; // type:func rom:0x20A8
 func_00002094 = 0x0000209C; // type:func rom:0x213C
 func_000020F4 = 0x000020FC; // type:func rom:0x219C
@@ -114,3 +114,4 @@ func_00003680 = 0x00003670; // type:func rom:0x3710
 func_000036FC = 0x000036EC; // type:func rom:0x378C
 func_00003818 = 0x00003808; // type:func rom:0x38A8
 // shared names (tools/add_version.py) end
+g_ataDrive = 0x00004680;
