@@ -6,6 +6,8 @@
   "_ZN3paf4View9PlaySoundEPKc": "M2C_UNK _ZN3paf4View9PlaySoundEPKc(s32, M2C_UNK *);",
   "_ZN3paf6Module12SetInterfaceEiPv": "s32 _ZN3paf6Module12SetInterfaceEiPv(s32, s32, s32);",
   "func_00000000": "M2C_UNK func_00000000();",
+  "func_00000024": "void func_00000024(void);",
+  "func_000000AC": "void func_000000AC(void);",
   "func_0000015C": "s32 func_0000015C(s32);",
   "func_00000238": "void func_00000238(void);",
   "func_000004B0": "s32 func_000004B0(s32);",
@@ -58,13 +60,21 @@
   "D_00001E98": "extern M2C_UNK D_00001E98;",
   "D_00001EA4": "extern M2C_UNK D_00001EA4;",
   "D_00002A70": "extern func_ptr D_00002A70[];",
+  "D_00002A80": "extern void *D_00002A80[]; /* __JCR_LIST__ */",
+  "D_00002A84": "extern char D_00002A84[]; /* __EH_FRAME_BEGIN__ */",
   "D_00002AE0": "extern s32 D_00002AE0;",
   "D_00002AEC": "extern M2C_UNK D_00002AEC;",
+  "D_00002C34": "extern func_ptr *D_00002C34; /* crtstuff p = __DTOR_LIST__ + 1 */",
   "D_00002C4C": "extern M2C_UNK D_00002C4C;",
+  "D_00002C60": "extern u8 D_00002C60; /* crtstuff completed */",
+  "D_00002C64": "extern char D_00002C64[]; /* crtstuff frame_dummy object */",
   "D_00002C7C": "extern s32 D_00002C7C;",
   "D_00002C88": "extern M2C_UNK D_00002C88;",
   "D_00002C94": "extern M2C_UNK D_00002C94;",
   "D_00002D50": "extern struct Unk_D_00002D50 *D_00002D50;",
-  "D_000032D8": "extern void *D_000032D8;"
+  "D_000032D8": "extern void *D_000032D8;",
+  "_Jv_RegisterClasses": "extern void _Jv_RegisterClasses(void *) __attribute__((weak));",
+  "__deregister_frame_info": "extern void __deregister_frame_info(const void *begin) __attribute__((weak));",
+  "__register_frame_info": "extern void __register_frame_info(const void *begin, void *object) __attribute__((weak));"
  }
 }

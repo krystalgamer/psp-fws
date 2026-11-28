@@ -25,14 +25,22 @@ extern s32 D_00001E90;
 extern M2C_UNK D_00001E98;
 extern M2C_UNK D_00001EA4;
 extern func_ptr D_00002A70[];
+extern void *D_00002A80[]; /* __JCR_LIST__ */
+extern char D_00002A84[]; /* __EH_FRAME_BEGIN__ */
 extern s32 D_00002AE0;
 extern M2C_UNK D_00002AEC;
+extern func_ptr *D_00002C34; /* crtstuff p = __DTOR_LIST__ + 1 */
 extern M2C_UNK D_00002C4C;
+extern u8 D_00002C60; /* crtstuff completed */
+extern char D_00002C64[]; /* crtstuff frame_dummy object */
 extern s32 D_00002C7C;
 extern M2C_UNK D_00002C88;
 extern M2C_UNK D_00002C94;
 extern struct Unk_D_00002D50 *D_00002D50;
 extern void *D_000032D8;
+extern void _Jv_RegisterClasses(void *) __attribute__((weak));
+extern void __deregister_frame_info(const void *begin) __attribute__((weak));
+extern void __register_frame_info(const void *begin, void *object) __attribute__((weak));
 
 M2C_UNK _ZN3paf4View12PageActivateEPKc(s32, M2C_UNK *);
 M2C_UNK _ZN3paf4View8PageOpenEPKcii(s32, M2C_UNK *, M2C_UNK, M2C_UNK);
@@ -40,6 +48,8 @@ M2C_UNK _ZN3paf4View9PageCloseEPKc(s32, M2C_UNK *);
 M2C_UNK _ZN3paf4View9PlaySoundEPKc(s32, M2C_UNK *);
 s32 _ZN3paf6Module12SetInterfaceEiPv(s32, s32, s32);
 M2C_UNK func_00000000(...);
+void func_00000024(void);
+void func_000000AC(void);
 s32 func_0000015C(s32);
 void func_00000238(void);
 s32 func_000004B0(s32);

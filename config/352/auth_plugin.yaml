@@ -54,6 +54,7 @@ segments:
     vram: 0x0
     subsegments:
       - [0xA0, c, auth_plugin]
+      - [0x1DC, c, auth_plugin_main]
       - [0x26F8, c, auth_plugin_crtend]
       - { start: 0x276C, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x28DC, type: prxpad, order: .text }
@@ -64,7 +65,7 @@ segments:
       - { start: 0x28FC, type: rodata, name: lib_stub, linker_section: .lib.stub }
       - { start: 0x2940, type: rodata, name: lib_stub_btm, linker_section: .lib.stub.btm }
       - { start: 0x2944, type: rodata, name: module_info, linker_section: .rodata.sceModuleInfo }
-      - [0x2978, .rodata, auth_plugin]
+      - [0x2978, .rodata, auth_plugin_main]
       - [0x2CA8, .rodata, auth_plugin_crtend]
   - name: auth_plugin_seg1
     type: code
