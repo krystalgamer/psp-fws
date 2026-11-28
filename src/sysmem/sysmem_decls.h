@@ -382,6 +382,7 @@ s32 func_00003D50(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, 
 s32 func_00003ED4(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
 s32 func_00003F14(SceUID id);
 u32 func_00003FBC(SceUID id);
+s32 func_000041A8(SceSysmemLowheap *lowh, void *addr);
 void func_00004238(s32 arg0, s32 arg1);
 s32 func_00004350(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
 s32 func_0000435C(void *lowheap);

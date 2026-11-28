@@ -71,6 +71,7 @@
   "func_00003ED4": "s32 func_00003ED4(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);",
   "func_00003F14": "s32 func_00003F14(SceUID id);",
   "func_00003FBC": "u32 func_00003FBC(SceUID id);",
+  "func_000041A8": "s32 func_000041A8(SceSysmemLowheap *lowh, void *addr);",
   "func_00004238": "void func_00004238(s32 arg0, s32 arg1);",
   "func_00004350": "s32 func_00004350(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);",
   "func_0000435C": "s32 func_0000435C(void *lowheap);",

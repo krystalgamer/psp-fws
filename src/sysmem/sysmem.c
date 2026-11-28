@@ -212,9 +212,30 @@ INCLUDE_ASM("nonmatchings/sysmem", sceKernelAllocHeapMemoryWithOption);
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelAllocHeapMemory);
+#else
+s32 _FreeHeapMemory(SceSysmemHeap *heap, void *addr) {
+    SceSysmemHeapBlock *cur = heap->firstBlock->next;
+    s32 ret;
+    while ((ret = func_000041A8((SceSysmemLowheap *)(cur + 1), addr)) != 0) {
+        if (cur == heap->firstBlock) {
+            if (ret == -1) {
+                Kprintf("heap.c:%s:illegal segment (0x%08x). This is not heap memory ... Maybe buffer overrun occured\n", "_FreeHeapMemory", addr);
+            }
+            return 0x800200D3;
+        }
+        cur = cur->next;
+    }
+    if (cur != heap->firstBlock && func_00004A38((SceSysmemLowheap *)(cur + 1)) != 0) {
+        ((SceSysmemLowheap *)(cur + 1))->addr = 0;
+        cur->next->prev = cur->prev;
+        cur->prev->next = cur->next;
+        _FreePartitionMemory(cur);
+    }
+    return 0;
+}
 #endif
 
-#if FW_VERSION < 330
+#if FW_VERSION >= 150 && FW_VERSION < 330
 INCLUDE_ASM("nonmatchings/sysmem", _FreeHeapMemory);
 #endif
 
@@ -3669,7 +3690,7 @@ INCLUDE_RODATA("nonmatchings/sysmem", D_00012EE0);
 INCLUDE_RODATA("nonmatchings/sysmem", D_00012EE4);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 270
 void sceKernelSysMemDumpBlock(void) {
     SceSysmemMemoryPartition *part;
     SceSysmemCtlBlk *ctl;
@@ -3681,7 +3702,7 @@ void sceKernelSysMemDumpBlock(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 350
+#if FW_VERSION >= 270 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelSysMemDumpBlock);
 #endif
 
