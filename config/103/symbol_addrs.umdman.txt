@@ -365,7 +365,7 @@ sceKernelWaitSema = 0x0000E580; // type:func rom:0xE600
 sceKernelPollSema = 0x0000E588; // type:func rom:0xE608
 sceKernelDeleteEventFlag = 0x0000E598; // type:func rom:0xE618
 sceKernelSetEventFlag = 0x0000E5A0; // type:func rom:0xE620
-func_0000DEE8 = 0x0000E5A8; // type:func rom:0xE628
+sceKernelClearEventFlag = 0x0000E5A8; // type:func rom:0xE628
 sceKernelWaitEventFlag = 0x0000E5B0; // type:func rom:0xE630
 func_0000DEF8 = 0x0000E5B8; // type:func rom:0xE638
 sceKernelSetAlarm = 0x0000E5C0; // type:func rom:0xE640
@@ -426,7 +426,7 @@ func_0000E190 = 0x0000E840; // type:func rom:0xE8C0
 func_0000E198 = 0x0000E848; // type:func rom:0xE8C8
 func_0000E1A0 = 0x0000E850; // type:func rom:0xE8D0
 func_0000E1A8 = 0x0000E858; // type:func rom:0xE8D8
-func_0000E1B0 = 0x0000E860; // type:func rom:0xE8E0
+sceUmd_0F7E578A = 0x0000E860; // type:func rom:0xE8E0
 D_0000EA50_v103 = 0x0000EA50; // rom:0xEAD0
 // shared names (tools/add_version.py) end
 

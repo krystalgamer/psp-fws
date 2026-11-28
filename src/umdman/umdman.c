@@ -52,7 +52,7 @@ s32 sceUmdManUMDDriveStart(void) {
 }
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 sceUmdManUMDDriveStart(void) {
     s32 evf;
 
@@ -71,10 +71,6 @@ s32 sceUmdManUMDDriveStart(void) {
     }
     return 0;
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/umdman", sceUmdManUMDDriveStart);
 #endif
 
 #if FW_VERSION < 150
