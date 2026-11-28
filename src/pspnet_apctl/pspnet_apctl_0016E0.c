@@ -1306,7 +1306,9 @@ timeout:
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_000021A4);
-#elif FW_VERSION == 271
+#endif
+
+#if FW_VERSION == 271
 s32 func_000021A4(SceNetDhcpCtx *dc, s32 prev) {
     u32 now;
     u32 wait;
@@ -2064,7 +2066,83 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00003F70);
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00003FDC);
 
-INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_000021A4);
+s32 func_000021A4(SceNetDhcpCtx *dc, s32 prev) {
+    u32 now;
+    u32 wait;
+    s32 n;
+    s32 ret;
+    u8 *p;
+    u8 *q;
+
+    if (prev == 0) {
+        if (dc->lease != NULL) {
+            func_000070C0(dc->lease);
+            dc->lease = NULL;
+        }
+        dc->interval = dc->initInterval;
+    } else {
+        dc->interval += (u32)sceNetRand() % (u32)(dc->interval * 2);
+        if (dc->maxInterval < dc->interval) {
+            dc->interval = dc->maxInterval / 2 + (u32)sceNetRand() % (u32)dc->maxInterval;
+        }
+    }
+    now = sceNetGetSystemClockSec();
+    if (dc->timeout == 0 || now + dc->interval < dc->startTime + dc->timeout) {
+        wait = dc->interval;
+    } else {
+        if (now >= dc->startTime + dc->timeout) {
+            goto timeout;
+        }
+        wait = dc->startTime + dc->timeout - now;
+    }
+    for (; wait > 0; wait--) {
+        n = sceNetBpfRead(dc->bpf, dc->rxBuf, dc->rxLen);
+        if (n < 0) {
+            return 0x80410582;
+        }
+        if (sceKernelPollSema(dc->sema, 1) == 0) {
+            func_00005D14(dc, 1, 0);
+        }
+        for (p = dc->rxBuf; n > 0; n -= p - q) {
+            u32 hl = *(u16 *)(p + 0x10);
+
+            q = p;
+            dc->rx.ether = p + hl;
+            dc->rx.ip = dc->rx.ether + 14;
+            dc->rx.udp = (SceNetDhcpUdpHdr *)(p + (hl + (dc->rx.ether[14] & 0xF) * 4) + 14);
+            dc->rx.bootp = p + (hl + (dc->rx.ether[14] & 0xF) * 4) + 22;
+            if (func_00003AA8(dc) == 0) {
+                SceNetDhcpLease *l = &dc->offer;
+
+                sceNetMemset(l, 0, sizeof(*l));
+                if (func_00006870(dc->rx.bootp, (u16)__builtin_allegrex_wsbh(dc->rx.udp->len) - 8) == 0) {
+                    ret = func_00004AEC(dc->rx.bootp, (u16)__builtin_allegrex_wsbh(dc->rx.udp->len) - 8, l);
+                    if (ret < 0) {
+                        return ret;
+                    }
+                    if (l->unk3E8 != 0 && l->unk3DC != 0) {
+                        dc->lease = l;
+                        return 2;
+                    }
+                    func_000070C0(l);
+                }
+            }
+            p += (*(u16 *)(p + 0x10) + *(u32 *)(p + 8) + 3) & ~3;
+        }
+    }
+    now = sceNetGetSystemClockSec();
+    if (dc->timeout != 0 && now >= dc->startTime + dc->timeout) {
+        goto timeout;
+    }
+    ret = func_000047D8(dc);
+    if (ret < 0) {
+        return ret;
+    }
+    return 1;
+timeout:
+    func_00005D14(dc, 1, 0x80410502);
+    return 0x80410502;
+}
 
 s32 func_000024C0(SceNetDhcpCtx *dc, s32 prev) {
     u8 msg[0x100];
