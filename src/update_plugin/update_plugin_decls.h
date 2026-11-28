@@ -10,6 +10,31 @@
 extern "C" {
 #endif
 
+#ifdef __cplusplus
+extern "C++" {
+namespace vsh {
+    int BusyIcon_Dec();
+    int BusyIcon_Inc();
+    int GetString_Cancel();
+    int GetString_Enter();
+    int Infobar_Close(bool);
+    int ShowButtonNavigation_Back(bool);
+}
+}
+namespace paf {
+class PhHandler {
+public:
+    int KillTimerCB(int);
+};
+}
+namespace vsh {
+class MessageDialog {
+public:
+    int HideDelete();
+};
+}
+#endif
+
 struct Unk_func_000002A4_temp_v0 {
     u8 pad0[0x40];
     u8 unk40;
@@ -94,6 +119,17 @@ struct Unk_vt_func_0000086C_temp_v0 {
 
 typedef void (*func_ptr)(void);
 
+#ifndef __cplusplus
+typedef struct MessageDialog MessageDialog;
+typedef struct PhHandler PhHandler;
+struct MessageDialog {
+    void *vptr;
+};
+struct PhHandler {
+    void *vptr;
+};
+#endif
+
 extern M2C_UNK D_00005224;
 extern M2C_UNK D_000059F8;
 extern M2C_UNK D_00005BB0;
@@ -153,23 +189,9 @@ extern M2C_UNK func_00002870;
 M2C_UNK InputDevice_PspPad_Lock(...);
 M2C_UNK InputDevice_PspPad_Unlock(...);
 M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *);
-s32 _ZN3paf4View4FindEPKc(const char *);
-M2C_UNK _ZN3paf6Module12SetInterfaceEiPv(s32, M2C_UNK, M2C_UNK *);
-M2C_UNK _ZN3paf6ModuleD1Ev(s32);
-void **_ZN3paf8PhWidget9FindChildEPKci(s32, const char *, M2C_UNK);
-M2C_UNK _ZN3paf9PhHandler11KillTimerCBEi(s32, M2C_UNK);
 M2C_UNK _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(s32, M2C_UNK, void (*)(s32, void *), M2C_UNK);
-M2C_UNK _ZN3vsh12BusyIcon_DecEv(void);
-M2C_UNK _ZN3vsh12BusyIcon_IncEv(void);
-M2C_UNK _ZN3vsh13Infobar_CloseEb(M2C_UNK);
-M2C_UNK _ZN3vsh13MessageDialog10HideDeleteEv(s32);
-s32 _ZN3vsh15GetString_EnterEv(void);
-s32 _ZN3vsh16GetString_CancelEv(void);
-M2C_UNK _ZN3vsh25ShowButtonNavigation_BackEb(M2C_UNK);
 M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
 M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);
-void *_ZNK3paf4View12GetInterfaceEi(s32, M2C_UNK);
-M2C_UNK _ZdlPv(s32);
 M2C_UNK func_00000000(...);
 void func_0000015C(s32 arg0);
 s32 func_00000180(void);
