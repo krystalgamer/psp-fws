@@ -292,7 +292,19 @@ s32 sceUmdManValidateUMD(s32 unused, s32 *param) {
 #endif
 
 #if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/umdman", sceUmdManValidateUMD);
+s32 sceUmdManValidateUMD(s32 unused, s32 *param) {
+    s32 ret;
+
+    if (param == NULL)
+        return 0x80010016;
+    ret = 1;
+    if (sceAtaIsDvdDrive() == 0) {
+        ret = 0;
+        if (sceUmdManMediaPresent(0) != 0)
+            ret = func_00007E38(param[1], param[2]);
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -688,7 +700,23 @@ INCLUDE_ASM("nonmatchings/umdman", func_0000272C);
 s32 func_0000272C(void) {
     return D_0000EB30;
 }
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceUmdManTerm(void) {
+    sceAta_driver_B5982381();
+    sceUmdUnRegisterMediaPresentCallBack();
+    sceUmdUnRegisterActivateCallBack();
+    sceUmdUnRegisterGetUMDInfoCallBack();
+    func_0000A938();
+    func_0000AAC8();
+    func_00007B94();
+    func_00008F04(0, 0);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManTerm);
 #endif
 
@@ -6534,7 +6562,27 @@ s32 func_000081EC(void *buf) {
         return ret;
     return sceUmdManSPKEndCmd(1, reply, 0);
 }
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_000081EC(void *buf) {
+    u8 reply[0x10];
+    s32 ret;
+
+    if (buf == NULL)
+        return 0x80010016;
+    func_0000763C(0xF0003);
+    ret = func_0000625C(1, 0, buf);
+    if (ret != 0)
+        return ret;
+    ret = func_00005CE4(1);
+    if (ret != 0)
+        return ret;
+    return func_00005EAC(1, reply, 0);
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/umdman", func_000081EC);
 #endif
 
