@@ -159,7 +159,7 @@ void func_0000A418(s32 arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/pspnet_apctl_009850", func_0000A418);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION < 201
 void func_00007594(void *dst, s32 n) {
     u8 *p = dst;
 
@@ -190,7 +190,7 @@ s32 func_000075BC(const char *a, const char *b) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 250
+#if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pspnet_apctl_009850", func_000075BC);
 #endif
 
@@ -210,7 +210,7 @@ char *func_0000763C(const char *s, s32 c) {
 }
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION < 201
 char *func_0000766C(const char *s, s32 c) {
     const char *p = s;
     char ch = c;
@@ -230,7 +230,7 @@ char *func_0000766C(const char *s, s32 c) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 250
+#if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pspnet_apctl_009850", func_00007310);
 #endif
 
@@ -238,7 +238,7 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl_009850", func_00007310);
 INCLUDE_ASM("nonmatchings/pspnet_apctl_009850", func_000076B4);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION < 201
 char *func_0000774C(char *dst, const char *src, s32 n) {
     u8 *d = (u8 *)dst;
     s32 i;
@@ -649,7 +649,12 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl_009850", func_0000E3FC);
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl_009850", func_0000E454);
 
-INCLUDE_ASM("nonmatchings/pspnet_apctl_009850", func_0000E4BC);
+extern u8 D_00017C5C[0x10];
+
+s32 func_0000E4BC(s32 a0, void **out) {
+    *out = D_00017C5C;
+    return 0;
+}
 
 s32 func_0000E4D0(void) {
     return 0;
