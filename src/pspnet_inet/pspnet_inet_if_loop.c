@@ -110,21 +110,11 @@ void arp_drain(void) {
 s32 func_000106E0(void) {
     return 0x5F;
 }
-
-void arp_ifinit(struct ifnet *ifp, struct ifaddr *ifa) {
-    struct in_addr *ip;
-
-    ip = &((struct in_ifaddr *)ifa)->ia_addr.sin_addr;
-    if (ip->s_addr != __builtin_allegrex_wsbw(0)) {
-        func_0000FA70(ifp, ip, ip, LLADDR(ifp->if_sadl));
-    }
-    ifa->ifa_rtrequest = func_0000F730;
-    ifa->ifa_flags |= RTF_CLONING;
-}
 #else
 s32 func_00010700(void) {
     return 0x5F;
 }
+#endif
 
 void arp_ifinit(struct ifnet *ifp, struct ifaddr *ifa) {
     struct in_addr *ip;
@@ -136,7 +126,6 @@ void arp_ifinit(struct ifnet *ifp, struct ifaddr *ifa) {
     ifa->ifa_rtrequest = func_0000F730;
     ifa->ifa_flags |= RTF_CLONING;
 }
-#endif
 
 void arpintr(struct mbuf *m) {
     struct arphdr *ar;
@@ -241,7 +230,7 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_00012230);
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_00012354);
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 282
 struct in_multi *func_00012108(struct in_addr *ap, struct ifnet *ifp) {
     struct in_multi *inm;
     struct ifreq ifr;
@@ -289,10 +278,6 @@ struct in_multi *func_00012108(struct in_addr *ap, struct ifnet *ifp) {
     _sce_pspnet_splunlock(s);
     return (inm);
 }
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_00012108);
 #endif
 
 #if FW_VERSION < 151
@@ -347,9 +332,7 @@ struct in_multi *in_addmulti(struct in_addr *ap, struct ifnet *ifp) {
 
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_00012478);
-#endif
-
-#if FW_VERSION < 201
+#else
 void in_delmulti(struct in_multi *inm) {
     struct ifreq ifr;
     s32 s = _sce_pspnet_spllock();
@@ -366,7 +349,9 @@ void in_delmulti(struct in_multi *inm) {
     }
     _sce_pspnet_splunlock(s);
 }
-#else
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", in_delmulti);
 #endif
 
