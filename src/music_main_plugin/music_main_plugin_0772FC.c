@@ -1985,9 +1985,16 @@ void func_00081DC8(struct Unk_func_00081DC8_0 *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 260
-INCLUDE_ASM("nonmatchings/music_main_plugin_0772FC", func_00074550);
+void func_00074550(M2C_UNK **arg0) {
+    *arg0 = &D_000A1F70;
+    func_00074700((s32) arg0);
+}
 
-INCLUDE_ASM("nonmatchings/music_main_plugin_0772FC", func_00074578);
+void func_00074578(M2C_UNK **arg0) {
+    *arg0 = &D_000A1F70;
+    func_00074700((s32) arg0);
+    _ZdlPv(arg0);
+}
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_0772FC", func_000745B0);
 
@@ -2003,9 +2010,31 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_0772FC", func_00074700);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_0772FC", func_00074728);
 
-INCLUDE_ASM("nonmatchings/music_main_plugin_0772FC", func_00074750);
+void func_00074750(M2C_UNK **arg0) {
+    *arg0 = &D_000A1F80;
+    _ZN14Class_00094DD0D2Ev((s32) arg0);
+    _ZdlPv(arg0);
+}
 
-INCLUDE_ASM("nonmatchings/music_main_plugin_0772FC", func_00074788);
+s32 func_00074788(s32 arg0) {
+    s32 temp_v0;
+    s32 var_a2;
+
+    temp_v0 = func_00056AC8(arg0, 0x4000);
+    var_a2 = temp_v0;
+    if (temp_v0 >= 0) {
+        var_a2 = 0x8000FFFF;
+        if ((M2C_FIELD(arg0, s32 *, 0xC) != 0) && (M2C_FIELD(arg0, s32 *, 0x10) == 0x4000)) {
+            M2C_FIELD(arg0, s32 *, 0x18) = func_00056C70(arg0, 0x10);
+            M2C_FIELD(arg0, s32 *, 0x1C) = func_00056C70(arg0, 0x12);
+            M2C_FIELD(arg0, s32 *, 0x20) = func_00056C70(arg0, 0x14);
+            M2C_FIELD(arg0, s32 *, 0x24) = func_00056C70(arg0, 0x16);
+            M2C_FIELD(arg0, s32 *, 0x28) = func_00056CAC(arg0, 0x18);
+            var_a2 = 0;
+        }
+    }
+    return var_a2;
+}
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_0772FC", func_00074834);
 
@@ -2015,7 +2044,10 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_0772FC", func_00074884);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_0772FC", func_00074A14);
 
-INCLUDE_ASM("nonmatchings/music_main_plugin_0772FC", func_00074B04);
+void func_00074B04(void *arg0) {
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000A1EF8;
+    M2C_FIELD(arg0, s32 *, 4) = 0xFF;
+}
 #endif
 
 #if FW_VERSION >= 282
