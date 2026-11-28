@@ -36,7 +36,21 @@ INCLUDE_ASM("nonmatchings/paf_106A54", func_001047C4);
 INCLUDE_ASM("nonmatchings/paf_106A54", func_00106B04);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_106A54", func_00106B1C);
+#else
+s32 func_00106B1C(s32 arg0) {
+    s32 var_v0;
+    void *temp_v1;
+
+    temp_v1 = M2C_FIELD(arg0, void **, 0x1C);
+    var_v0 = 0;
+    if (temp_v1 != NULL) {
+        var_v0 = M2C_FIELD(temp_v1, s32 *, 0x38);
+    }
+    return var_v0;
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_106A54", func_00106B34);
 
