@@ -10,6 +10,8 @@ asm uses gets a new `NEW = 0xXXXXXXXX;` line instead. OLD is renamed to NEW in
 the module's source directories (c/h/json), so a shared source may use NEW for
 all versions once every version that resolves OLD has been renamed. Every
 version is re-split and rebuilt; on any mismatch everything is restored.
+INCLUDE_RODATA entries are renamed too (the re-split writes NEW.s), unless versions
+outside VERS still include the data under OLD.
 """
 import argparse
 import re
@@ -81,7 +83,8 @@ def main():
                 ann = ["type:func"] if old.startswith("func_") else []
                 if old.startswith("D_"):
                     # data VMAs overlap other segments: pin the rom offset splat printed for the label
-                    for s in (ROOT / "tmp/asm" / v / mod / "data").glob("*.s"):
+                    for s in list((ROOT / "tmp/asm" / v / mod / "data").glob("*.s")) + \
+                            list((ROOT / "tmp/asm" / v / mod / "nonmatchings").glob(f"*/{old}.s")):
                         rm = re.search(rf"^dlabel {old}\n\s*/\* ([0-9A-F]+) {old[2:]} ", s.read_text(), re.M)
                         if rm:
                             ann.append(f"rom:0x{int(rm[1], 16):X}")
@@ -109,15 +112,16 @@ def main():
                 for e in FM.parse(t, fv):
                     if a.scoped:
                         break
-                    if e.name == old and e.kind in ("cfunc", "asm") and (e.vers & restn) and not (e.vers <= mine):
+                    if e.name == old and e.kind in ("cfunc", "asm", "rodata") and (e.vers & restn) and not (e.vers <= mine):
                         other = sorted(e.vers & restn)
                         sys.exit(f"{old}: {p2.name} has its own {e.kind} entry for versions {other} not being renamed; "
                                  f"the source rename is global — include those versions (if it is the same function) "
                                  f"or give that entry a different name first")
+        # an INCLUDE_RODATA entry is renamed with the rest (splat writes NEW.s after the re-split); the check
+        # above refused entries that versions outside VERS still include under OLD
         joined = "\n".join(t for p2, t in texts.items() if p2.suffix == ".c")
-        if re.search(rf"INCLUDE_RODATA\([^)]*\b{old}\)", joined) and not old.startswith("func_"):
-            sys.exit(f"{old}: also an INCLUDE_RODATA entry in the shared source; renaming the C identifier would break "
-                     f"the versions that include it as data — rename per version by hand")
+        if re.search(rf"INCLUDE_RODATA\([^)]*\b{old}\)", joined):
+            print(f"{old}: INCLUDE_RODATA entry renamed too (its rodata file becomes {nw}.s)")
         if AUTO.match(old) and old.startswith("func_") and len(vers) > 1:
             sizes = {}
             for v in vers:
