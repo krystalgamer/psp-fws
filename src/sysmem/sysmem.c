@@ -1167,14 +1167,30 @@ INCLUDE_ASM("nonmatchings/sysmem", func_000038C0);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysmem", _QueryMemoryInfo);
+void _QueryMemoryInfo(u32 addr, SceUID *partId, SceUID *blockId) {
+    *partId = func_00001DC8(addr);
+    *blockId = func_00001D60(addr);
+}
 #endif
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/sysmem", func_00003B50);
 #endif
 
+#if FW_VERSION < 310
+s32 SysMemForKernel_2A3E5280(u32 addr, SceUID *partId, SceUID *blockId) {
+    s32 oldIntr;
+    if (partId == NULL || blockId == NULL) {
+        return 0x800200D2;
+    }
+    oldIntr = suspendIntr();
+    _QueryMemoryInfo(addr, partId, blockId);
+    resumeIntr(oldIntr);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/sysmem", SysMemForKernel_2A3E5280);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/sysmem", D_0000E5E0);
@@ -1361,7 +1377,7 @@ s32 func_00004574(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysmem", func_00004434);
 
-INCLUDE_ASM("nonmatchings/sysmem", func_000044A4);
+INCLUDE_ASM("nonmatchings/sysmem", _QueryMemoryInfo);
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
@@ -1398,7 +1414,7 @@ INCLUDE_ASM("nonmatchings/sysmem", func_00004824);
 #endif
 
 #if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/sysmem", func_00004620);
+INCLUDE_ASM("nonmatchings/sysmem", _QueryMemoryInfo);
 #endif
 
 #if FW_VERSION >= 270
@@ -2749,7 +2765,13 @@ INCLUDE_ASM("nonmatchings/sysmem", func_00007C98);
 INCLUDE_ASM("nonmatchings/sysmem", func_00007E54);
 #endif
 
-INCLUDE_ASM("nonmatchings/sysmem", func_00007F4C);
+s32 func_00007F4C(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+    SceSysmemHoldHead **head;
+    sceKernelCallUIDObjCommonFunction(uid, uidWithFunc, funcId, ap);
+    head = UID_CB_TO_DATA(uid, g_uidTypeList.basic, SceSysmemHoldHead *);
+    *head = NULL;
+    return uid->uid;
+}
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelUnregisterSysEventHandler);
@@ -3011,8 +3033,8 @@ void sceKernelRegisterDebugPutchar(s32 arg0) {
 }
 
 void sceKernelRegisterKprintfHandler(s32 arg0, s32 arg1) {
-    D_0000C510 = arg0;
-    D_0000C514 = arg1;
+    g_kprintfHandler = (SceKernelKprintfHandler)arg0;
+    g_kprintfArg = (void *)arg1;
 }
 
 void *func_000070E0(const void *s, s32 c, s32 n) {
@@ -3043,19 +3065,40 @@ s32 func_00007118(const char *s) {
 
 INCLUDE_ASM("nonmatchings/sysmem", func_0000714C);
 
-INCLUDE_ASM("nonmatchings/sysmem", Kprintf);
+s32 Kprintf(const char *fmt, ...) {
+    __builtin_va_list ap;
+    s32 oldIntr;
+    s32 ret = 0;
+    __builtin_va_start(ap, fmt);
+    oldIntr = suspendIntr();
+    if (g_kprintfHandler != NULL) {
+        ret = g_kprintfHandler(g_kprintfArg, fmt, ap);
+    }
+    resumeIntr(oldIntr);
+    return ret;
+}
 
-INCLUDE_ASM("nonmatchings/sysmem", sceKernelDebugWrite);
+s32 sceKernelDebugWrite(s32 fd, void *data, s32 len) {
+    if (g_debugWrite == NULL) {
+        return 0x80020001;
+    }
+    return g_debugWrite(fd, data, len);
+}
 
 s32 sceKernelRegisterDebugWrite(s32 arg0) {
-    D_0000C830 = arg0;
+    g_debugWrite = (SceKernelDebugIoHandler)arg0;
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/sysmem", sceKernelDebugRead);
+s32 sceKernelDebugRead(s32 fd, void *data, s32 len) {
+    if (g_debugRead == NULL) {
+        return 0x80020001;
+    }
+    return g_debugRead(fd, data, len);
+}
 
 s32 sceKernelRegisterDebugRead(s32 arg0) {
-    D_0000C834 = arg0;
+    g_debugRead = (SceKernelDebugIoHandler)arg0;
     return 0;
 }
 
@@ -3067,17 +3110,11 @@ s32 sceKernelDebugEchoSet(s32 arg0) {
     D_0000C518 = arg0;
     return arg0;
 }
-
-void sceKernelRegisterAssertHandler(s32 arg0) {
-    D_0000C838 = arg0;
-}
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 void sceKernelRegisterAssertHandler(s32 arg0) {
-    D_0000FB80 = arg0;
+    g_assertHandler = (SceKernelAssertHandler)arg0;
 }
-#endif
 
 #if FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/sysmem", D_0000BAD0);
@@ -3091,13 +3128,26 @@ INCLUDE_RODATA("nonmatchings/sysmem", D_0000BDF8);
 INCLUDE_RODATA("nonmatchings/sysmem", D_0000BAD8);
 #endif
 
-#if FW_VERSION >= 201
-void sceKernelRegisterAssertHandler(s32 arg0) {
-    D_0000FC38 = arg0;
+#if FW_VERSION < 150
+void sceKernelAssert(s32 test, s32 lvl) {
+    u32 dipLvl = ((u32)sceKernelDipswAll() & 0x300) >> 8;
+    if (test != 0) {
+        return;
+    }
+    if ((u32)lvl < dipLvl) {
+        if (g_assertHandler != NULL) {
+            g_assertHandler(0);
+            return;
+        }
+        Kprintf("There is no assert handler, stop\n");
+        for (;;) {
+        }
+    }
+    Kprintf("assertion ignore (level %d >= %d)\n", lvl, dipLvl);
 }
-#endif
-
+#else
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelAssert);
+#endif
 
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/sysmem", SysMemUserForUser_FE707FDF);
@@ -3481,9 +3531,23 @@ INCLUDE_RODATA("nonmatchings/sysmem", D_00012EE0);
 INCLUDE_RODATA("nonmatchings/sysmem", D_00012EE4);
 #endif
 
-#if FW_VERSION < 350
-INCLUDE_ASM("nonmatchings/sysmem", sceKernelSysMemDumpBlock);
+#if FW_VERSION < 150
+void sceKernelSysMemDumpBlock(void) {
+    SceSysmemMemoryPartition *part;
+    SceSysmemCtlBlk *ctl;
+    for (part = g_MemInfo_partList; part != NULL; part = part->next) {
+        for (ctl = part->firstCtlBlk; ctl != NULL; ctl = ctl->next) {
+            Kprintf("0x%06p == \n", ctl);
+        }
+    }
+}
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 350
+INCLUDE_ASM("nonmatchings/sysmem", sceKernelSysMemDumpBlock);
+#endif
+
+#if FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelSysMemDumpTail);
 #endif
 
@@ -3541,7 +3605,18 @@ INCLUDE_ASM("nonmatchings/sysmem", func_0000AB74);
 
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelPrintf);
 
-INCLUDE_ASM("nonmatchings/sysmem", Kprintf);
+s32 Kprintf(const char *fmt, ...) {
+    __builtin_va_list ap;
+    s32 oldIntr;
+    s32 ret = 0;
+    __builtin_va_start(ap, fmt);
+    oldIntr = suspendIntr();
+    if (g_kprintfHandler != NULL) {
+        ret = ((s32 (*)(void *, const char *, __builtin_va_list, s32))g_kprintfHandler)(g_kprintfArg, fmt, ap, 0);
+    }
+    resumeIntr(oldIntr);
+    return ret;
+}
 
 s32 sceKernelGetDebugPutchar(void) {
     return D_0000FB90;
@@ -3552,21 +3627,31 @@ void sceKernelRegisterDebugPutchar(s32 arg0) {
 }
 
 void sceKernelRegisterKprintfHandler(s32 arg0, s32 arg1) {
-    D_0000F860 = arg0;
-    D_0000F864 = arg1;
+    g_kprintfHandler = (SceKernelKprintfHandler)arg0;
+    g_kprintfArg = (void *)arg1;
 }
 
-INCLUDE_ASM("nonmatchings/sysmem", sceKernelDebugWrite);
+s32 sceKernelDebugWrite(s32 fd, void *data, s32 len) {
+    if (g_debugWrite == NULL) {
+        return 0x80020001;
+    }
+    return g_debugWrite(fd, data, len);
+}
 
 s32 sceKernelRegisterDebugWrite(s32 arg0) {
-    D_0000FB94 = arg0;
+    g_debugWrite = (SceKernelDebugIoHandler)arg0;
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/sysmem", sceKernelDebugRead);
+s32 sceKernelDebugRead(s32 fd, void *data, s32 len) {
+    if (g_debugRead == NULL) {
+        return 0x80020001;
+    }
+    return g_debugRead(fd, data, len);
+}
 
 s32 sceKernelRegisterDebugRead(s32 arg0) {
-    D_0000FB98 = arg0;
+    g_debugRead = (SceKernelDebugIoHandler)arg0;
     return 0;
 }
 
@@ -3725,8 +3810,8 @@ void sceKernelRegisterDebugPutcharByBootloader(s32 arg0) {
 
 #if FW_VERSION >= 201
 void sceKernelRegisterKprintfHandler(s32 arg0, s32 arg1) {
-    D_0000F8B0 = arg0;
-    D_0000F8B4 = arg1;
+    g_kprintfHandler = (SceKernelKprintfHandler)arg0;
+    g_kprintfArg = (void *)arg1;
 }
 #endif
 
@@ -3735,17 +3820,27 @@ INCLUDE_ASM("nonmatchings/sysmem", func_0000E3C4);
 #endif
 
 #if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/sysmem", sceKernelDebugWrite);
+s32 sceKernelDebugWrite(s32 fd, void *data, s32 len) {
+    if (g_debugWrite == NULL) {
+        return 0x80020001;
+    }
+    return g_debugWrite(fd, data, len);
+}
 
 s32 sceKernelRegisterDebugWrite(s32 arg0) {
-    D_0000FC4C = arg0;
+    g_debugWrite = (SceKernelDebugIoHandler)arg0;
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/sysmem", sceKernelDebugRead);
+s32 sceKernelDebugRead(s32 fd, void *data, s32 len) {
+    if (g_debugRead == NULL) {
+        return 0x80020001;
+    }
+    return g_debugRead(fd, data, len);
+}
 
 s32 sceKernelRegisterDebugRead(s32 arg0) {
-    D_0000FC50 = arg0;
+    g_debugRead = (SceKernelDebugIoHandler)arg0;
     return 0;
 }
 
