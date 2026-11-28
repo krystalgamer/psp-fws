@@ -457,13 +457,7 @@ INCLUDE_ASM("nonmatchings/common_util", _ZN3vsh17FormatFreeSize_KBEPwij);
 INCLUDE_ASM("nonmatchings/common_util", func_00000724);
 
 INCLUDE_ASM("nonmatchings/common_util", _ZN3vsh9PowerLockC1Ei);
-#endif
 
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/common_util", _ZN3vsh9PowerLockD1Ev);
-#endif
-
-#if FW_VERSION >= 250 && FW_VERSION < 282
 void _ZN3vsh9PowerLockD1Ev(s32 *arg0) {
     if ((*arg0 & 1) == 0) {
 
@@ -476,9 +470,7 @@ void _ZN3vsh9PowerLockD1Ev(s32 *arg0) {
         sceKernelPowerUnlock(0);
     }
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
 void _ZN3vsh9PowerLock10SetHandlerEPFiiES2_(s32 arg0, s32 arg1) {
     D_000080C0 = arg0;
     D_000080C4 = arg1;
