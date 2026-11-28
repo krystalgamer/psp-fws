@@ -39,6 +39,24 @@ def masked_words(mod, start, end):
     return out
 
 
+def prologue_start(mod, addr, prom):
+    """splat's guess for a hidden start can be one instruction late: if the word before ADDR is the hidden
+    function's `addiu sp, sp, -N` and the previous function ends right before it (jr ra / j / b + delay slot),
+    the function starts at the addiu."""
+    rom = mod.text_off + addr
+    if rom - 12 < prom:
+        return addr
+    w = lambda r: struct.unpack_from("<I", mod.base, r)[0]  # noqa: E731
+    cur, prev, jr = w(rom), w(rom - 4), w(rom - 12)
+    # the previous function ends with an unconditional jump (jr ra, j, b) and its delay slot
+    ends = jr == 0x03E00008 or jr >> 26 == 2 or jr >> 16 == 0x1000
+    if prev >> 16 == 0x27BD and prev & 0x8000 and ends and not (cur >> 16 == 0x27BD and cur & 0x8000):
+        print(f"0x{addr:X}: the word before is the prologue `addiu sp, sp, -{0x10000 - (prev & 0xFFFF):#x}` "
+              f"after the previous function's last jump: using 0x{addr - 4:X}")
+        return addr - 4
+    return addr
+
+
 def containing(mod, vaddr):
     """(name, rom, end) of the asm entry containing vaddr in this version."""
     rom = mod.text_off + vaddr
@@ -106,6 +124,7 @@ def main():
     if not c:
         sys.exit(f"0x{addr:X} is not inside an asm function of {a.ver}:{a.module}")
     parent, prom, pend = c
+    addr = prologue_start(ref, addr, prom)
     if prom == ref.text_off + addr:
         sys.exit(f"0x{addr:X} already starts {parent}")
     hid = masked_words(ref, ref.text_off + addr, pend)
