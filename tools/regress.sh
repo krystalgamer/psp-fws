@@ -28,3 +28,7 @@ one() {
 }
 export -f one
 printf '%s\n' "$@" | xargs -P "${REGRESS_JOBS:-4}" -I{} bash -c 'one {}'
+# TU headers: a C file lacking compiler[..] lines its sibling TUs have (stderr: callers parse stdout)
+rc=$?
+python3 tools/check_headers.py $(printf '%s\n' "$@" | sed 's/.*://' | sort -u) >&2 || true
+exit $rc

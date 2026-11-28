@@ -26,7 +26,7 @@ TOOLS = ad.TOOLS
 
 def write_perm_dir(mod, n, text, compiler, opt):
     """Write tmp/perm/<module>/<n>/ for decomp-permuter from full C text; None if the target won't assemble."""
-    pre = subprocess.run(["cpp", "-P", "-undef", "-nostdinc", f"-I{ROOT / 'include'}", "-"],
+    pre = subprocess.run(["cpp", "-P", "-undef", "-nostdinc", f"-I{ROOT / 'include'}", *ad.cpp_inc(), "-"],
                          input=text, capture_output=True, text=True).stdout
     d = ROOT / "tmp/perm" / mod.mod / n
     shutil.rmtree(d, ignore_errors=True)

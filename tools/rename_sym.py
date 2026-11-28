@@ -10,6 +10,8 @@ asm uses gets a new `NEW = 0xXXXXXXXX;` line instead. OLD is renamed to NEW in
 the module's source directories (c/h/json), so a shared source may use NEW for
 all versions once every version that resolves OLD has been renamed. Every
 version is re-split and rebuilt; on any mismatch everything is restored.
+INCLUDE_RODATA entries are renamed too (the re-split writes NEW.s), unless versions
+outside VERS still include the data under OLD.
 """
 import argparse
 import re
@@ -22,6 +24,16 @@ sys.path.insert(0, str(ROOT / "tools"))
 from srcdir import src_dir  # noqa: E402
 
 AUTO = re.compile(r"^(?:D|func)_([0-9A-F]{8})$")
+
+
+def type_rank(decl):
+    """How specific a variable declaration's type is: 0 M2C_UNK, 1 a plain scalar (an m2c guess), 2 anything else."""
+    t = re.sub(r"^\s*extern\s+", "", decl.split("\n")[0])
+    if re.match(r"(?:volatile\s+)?M2C_UNK\b", t):
+        return 0
+    if re.match(r"(?:volatile\s+|unsigned\s+|signed\s+)*(?:s8|u8|s16|u16|s32|u32|int|char|short|long)\s+\w+\s*;", t):
+        return 1
+    return 2
 
 
 def main():
@@ -81,7 +93,8 @@ def main():
                 ann = ["type:func"] if old.startswith("func_") else []
                 if old.startswith("D_"):
                     # data VMAs overlap other segments: pin the rom offset splat printed for the label
-                    for s in (ROOT / "tmp/asm" / v / mod / "data").glob("*.s"):
+                    for s in list((ROOT / "tmp/asm" / v / mod / "data").glob("*.s")) + \
+                            list((ROOT / "tmp/asm" / v / mod / "nonmatchings").glob(f"*/{old}.s")):
                         rm = re.search(rf"^dlabel {old}\n\s*/\* ([0-9A-F]+) {old[2:]} ", s.read_text(), re.M)
                         if rm:
                             ann.append(f"rom:0x{int(rm[1], 16):X}")
@@ -109,15 +122,16 @@ def main():
                 for e in FM.parse(t, fv):
                     if a.scoped:
                         break
-                    if e.name == old and e.kind in ("cfunc", "asm") and (e.vers & restn) and not (e.vers <= mine):
+                    if e.name == old and e.kind in ("cfunc", "asm", "rodata") and (e.vers & restn) and not (e.vers <= mine):
                         other = sorted(e.vers & restn)
                         sys.exit(f"{old}: {p2.name} has its own {e.kind} entry for versions {other} not being renamed; "
                                  f"the source rename is global — include those versions (if it is the same function) "
                                  f"or give that entry a different name first")
+        # an INCLUDE_RODATA entry is renamed with the rest (splat writes NEW.s after the re-split); the check
+        # above refused entries that versions outside VERS still include under OLD
         joined = "\n".join(t for p2, t in texts.items() if p2.suffix == ".c")
-        if re.search(rf"INCLUDE_RODATA\([^)]*\b{old}\)", joined) and not old.startswith("func_"):
-            sys.exit(f"{old}: also an INCLUDE_RODATA entry in the shared source; renaming the C identifier would break "
-                     f"the versions that include it as data — rename per version by hand")
+        if re.search(rf"INCLUDE_RODATA\([^)]*\b{old}\)", joined):
+            print(f"{old}: INCLUDE_RODATA entry renamed too (its rodata file becomes {nw}.s)")
         if AUTO.match(old) and old.startswith("func_") and len(vers) > 1:
             sizes = {}
             for v in vers:
@@ -166,7 +180,9 @@ def main():
                 store = json.loads(t)
                 for sec in ("funcs", "vars"):
                     for o, n in src_renames.items():
-                        if o in store.get(sec, {}) and n not in store[sec]:
+                        if o in store.get(sec, {}) and (n not in store[sec] or (
+                                sec == "vars" and type_rank(store[sec][o]) > type_rank(store[sec][n]))):
+                            # NEW keeps its own declaration unless OLD's type is more specific
                             store[sec][n] = re.sub(rf"\b{o}\b", n, store[sec][o])
                 new[p] = json.dumps(store, indent=1, sort_keys=True)
         src_renames = {}
@@ -188,6 +204,14 @@ def main():
                     for o, n in src_renames.items():
                         k = re.sub(rf"\b{o}\b", n, k)
                         val = re.sub(rf"\b{o}\b", n, val) if isinstance(val, str) else val
+                    if k in out and out[k] != val and isinstance(val, str) and sec == "vars" \
+                            and type_rank(val) != type_rank(out[k]):
+                        # two declarations for one global: the more specific type wins (a struct over an
+                        # m2c guess like s32/M2C_UNK), whichever name it came from
+                        if type_rank(val) > type_rank(out[k]):
+                            out[k] = val
+                        renamed.add(k)
+                        continue
                     if k in out and out[k] != val:
                         # renaming into an existing name: the existing (named, typed) declaration wins
                         if k0 != k and k not in renamed:

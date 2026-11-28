@@ -14,7 +14,7 @@ from dataclasses import dataclass, field
 
 FWCOND = re.compile(r"^#(if|elif)\s+(.*FW_VERSION.*)$")
 ITEM = re.compile(r'^INCLUDE_ASM\("[^"]+", (\w+)\);\n|^INCLUDE_RODATA\("[^"]+", (\w+)\);\n|'
-                  r'^(?!static\s+inline)(?=[A-Za-z_])[^\n;#]*?\b(\w+)\([^;{}]*\)\s*\{\n.*?^\}\n', re.M | re.S)
+                  r'^(?!static\s+inline)(?=[A-Za-z_])[^\n;#]*?\b(\w+)\([^;{}]*\)\s*\{\n.*?^\}[ \t]*\n', re.M | re.S)
 
 
 @functools.lru_cache(maxsize=None)
@@ -48,12 +48,46 @@ def _items(text, vers, out):
         out.append(Entry(vers, "other", None, text[pos:].strip("\n") + "\n"))
 
 
+def brace_delta(text):
+    """{ minus } outside comments, strings and character literals; of an #if/#elif/#else chain only the first
+    branch counts (alternative branches repeat the same braces, e.g. per-version `if (...) {` heads)."""
+    t = re.sub(r"/\*.*?\*/|//[^\n]*", "", text, flags=re.S)
+    t = re.sub(r'"(?:[^"\\\n]|\\.)*"|\'(?:[^\'\\\n]|\\.)*\'', "", t)
+    n, skip = 0, []  # skip: per open chain, whether we are in a non-first branch
+    for ln in t.splitlines():
+        m = re.match(r"\s*#\s*(if|ifdef|ifndef|elif|else|endif)\b", ln)
+        if m:
+            if m[1].startswith("if"):
+                skip.append(False)
+            elif m[1] in ("elif", "else") and skip:
+                skip[-1] = True
+            elif m[1] == "endif" and skip:
+                skip.pop()
+            continue
+        if not any(skip):
+            n += ln.count("{") - ln.count("}")
+    return n
+
+
 def parse(text, versions):
     allv = frozenset(versions)
     out = []
     lines = text.splitlines(keepends=True)
     i, buf = 0, []
     braces = 0  # brace depth of buf: preprocessor lines inside a function body are body text
+    pskip = []  # #if chains open inside buf: whether in a non-first branch (its braces repeat the first's)
+
+    def count(ln):
+        m2 = re.match(r"\s*#\s*(if|ifdef|ifndef|elif|else|endif)\b", ln)
+        if m2:
+            if m2[1].startswith("if"):
+                pskip.append(False)
+            elif m2[1] in ("elif", "else") and pskip:
+                pskip[-1] = True
+            elif m2[1] == "endif" and pskip:
+                pskip.pop()
+            return 0
+        return 0 if any(pskip) else brace_delta(ln)
 
     def flush(vs):
         if buf:
@@ -62,7 +96,7 @@ def parse(text, versions):
     while i < len(lines):
         if braces > 0:
             buf.append(lines[i])
-            braces += lines[i].count("{") - lines[i].count("}")
+            braces += count(lines[i])
             i += 1
             continue
         m = FWCOND.match(lines[i].rstrip("\n"))
@@ -70,6 +104,7 @@ def parse(text, versions):
             flush(allv)
             # collect the whole #if ... #endif (no nesting of FW conditions inside)
             branches, cur, cond, depth = [], [], m[2], 0
+            start = i
             i += 1
             while i < len(lines):
                 ln = lines[i]
@@ -88,6 +123,30 @@ def parse(text, versions):
                 cur.append(ln)
                 i += 1
             branches.append((cond, cur))
+            deltas = [brace_delta("".join(b)) for _, b in branches]
+            if any(deltas):
+                if len(set(deltas)) == 1 and deltas[0] > 0:
+                    # per-version function heads (`#if A / T f(a) { / #else / T f(a, b) { / #endif` + one body):
+                    # one C entry, kept verbatim, up to the body's closing brace
+                    d = deltas[0]
+                    j = i + 1
+                    while j < len(lines) and d > 0:
+                        d += brace_delta(lines[j])
+                        j += 1
+                    text_ = "".join(lines[start:j])
+                    nm = re.search(r"\b(\w+)\s*\([^;{}]*\)\s*\{", "".join(branches[0][1]))
+                    taken, vs_all = set(), set()
+                    for cond, body in branches:
+                        vs = {v for v in allv - taken if cond is None or evaluate(cond, v)}
+                        taken |= vs
+                        vs_all |= vs
+                    if d == 0 and nm:
+                        out.append(Entry(frozenset(vs_all), "cfunc", nm[1], text_))
+                        i = j
+                        continue
+                import sys
+                print(f"fwmodel: WARNING: an `#if {m[2]}` block at line {start + 1} has unbalanced braces per "
+                      f"branch {deltas}: entries after it may be assigned to the wrong versions", file=sys.stderr)
             taken = set()
             for cond, body in branches:
                 vs = frozenset(v for v in allv - taken if cond is None or evaluate(cond, v))
@@ -117,9 +176,13 @@ def parse(text, versions):
                 out.append(Entry(allv, "other", None, "".join(blk)))
             continue
         buf.append(lines[i])
-        braces += lines[i].count("{") - lines[i].count("}")
+        braces += count(lines[i])
         i += 1
     flush(allv)
+    if braces < 0:
+        import sys
+        print(f"fwmodel: WARNING: {-braces} more '}}' than '{{' at file scope: entries may be assigned to the wrong "
+              f"versions", file=sys.stderr)
     return [e for e in out if e.vers]
 
 
@@ -247,3 +310,84 @@ def dedupe(entries):
             seen.setdefault(key, []).append(j)
         ents = merge(ents)
     return ents
+
+
+def simplify_fw(text, versions):
+    """TEXT (e.g. a function body) for a block compiled only by VERSIONS: every `#if FW_VERSION` chain inside
+    whose branch is the same for all of them is replaced by that branch; branches none of them takes are
+    dropped. Other preprocessor blocks are kept (their contents simplified too)."""
+    vs = sorted(versions)
+    lines = text.splitlines(keepends=True)
+    pos = [0]
+    kw_re = re.compile(r"^\s*#\s*(if|ifdef|ifndef|elif|else|endif)\b(.*)$")
+
+    def parse(stop):
+        out = []
+        while pos[0] < len(lines):
+            l = lines[pos[0]]
+            m = kw_re.match(l.rstrip("\n"))
+            if m and m[1] in stop:
+                return out
+            pos[0] += 1
+            if m and m[1] in ("if", "ifdef", "ifndef"):
+                fwc = m[1] == "if" and "FW_VERSION" in m[2]
+                branches = [(m[2].strip() if m[1] == "if" else None, l, parse(("elif", "else", "endif")))]
+                while True:
+                    if pos[0] >= len(lines):
+                        raise ValueError("unterminated #if")
+                    l2 = lines[pos[0]]
+                    m2 = kw_re.match(l2.rstrip("\n"))
+                    pos[0] += 1
+                    if m2[1] == "endif":
+                        out.append(("chain", fwc, branches, l2))
+                        break
+                    if m2[1] == "elif" and "FW_VERSION" not in m2[2]:
+                        fwc = False
+                    branches.append((m2[2].strip() if m2[1] == "elif" else "1", l2, parse(("elif", "else", "endif"))))
+                continue
+            out.append(l)
+        return out
+
+    def taken(branches, v):
+        for i, (cond, _, _) in enumerate(branches):
+            if cond == "1" or evaluate(cond, v):
+                return i
+        return None
+
+    def emit(nodes):
+        s = ""
+        for n in nodes:
+            if isinstance(n, str):
+                s += n
+                continue
+            _, fwc, branches, endl = n
+            if not fwc:
+                s += "".join(hdr + emit(body) for _, hdr, body in branches) + endl
+                continue
+            try:
+                picks = {v: taken(branches, v) for v in vs}
+            except ValueError:
+                s += "".join(hdr + emit(body) for _, hdr, body in branches) + endl
+                continue
+            used = sorted({p for p in picks.values() if p is not None})
+            if len(set(picks.values())) == 1:
+                p = next(iter(picks.values()))
+                if p is not None:
+                    s += emit(branches[p][2])
+                continue
+            kept = [b for i, b in enumerate(branches) if i in used]
+            for j, (cond, hdr, body) in enumerate(kept):
+                if j == 0:
+                    hdr = re.sub(r"#\s*(?:elif|else)\b.*", f"#if {cond}" if cond != "1" else "#if 1", hdr, count=1) \
+                        if not re.match(r"\s*#\s*if\b", hdr) else hdr
+                s += hdr + emit(body)
+            s += endl
+        return s
+
+    try:
+        tree = parse(())
+        if pos[0] < len(lines):
+            return text  # a stray #elif/#else/#endif: leave the text alone
+        return emit(tree)
+    except (ValueError, TypeError):
+        return text

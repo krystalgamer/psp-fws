@@ -13,6 +13,8 @@ first (e.g. a helper that was renamed). With --apply, every function that
 reaches MATCH is inserted for DST_VER with one tools/hand.py call.
 A body with `#if FW_VERSION` lines is tried with them first (evaluated for DST, so
 the carried C keeps them), then resolved for SRC_VER.
+--transform FILE.py tries systematic source changes (see expand()): e.g. a
+family of functions where DST dropped a sync loop or changed an argument.
 Work files go to tmp/port/MODULE/DST_VER/.
 """
 import argparse
@@ -32,7 +34,40 @@ def fw(v):
     return int(re.match(r"\d+", v)[0])
 
 
-def c_body(mod, ver, name, raw=False):
+def file_units(text):
+    """(name, text) of the top-level units of file-scope text: #define macros, static functions, initialized
+    data; other units get name None."""
+    out, cur, depth, i = [], "", 0, 0
+    lines = text.splitlines(keepends=True)
+    while i < len(lines):
+        l = lines[i]
+        if depth == 0 and l.lstrip().startswith("#") and not re.sub(r"/\*.*?\*/", "", cur, flags=re.S).strip():
+            if cur:
+                out.append((None, cur))
+                cur = ""
+            t = l
+            while t.rstrip("\n").endswith("\\") and i + 1 < len(lines):
+                i += 1
+                t += lines[i]
+            m = re.match(r"\s*#\s*define\s+(\w+)", t)
+            out.append((m[1] if m else None, t))
+            i += 1
+            continue
+        cur += l
+        depth += l.count("{") - l.count("}")
+        if depth == 0 and (cur.rstrip().endswith(";") or cur.rstrip().endswith("}")):
+            code = re.sub(r"/\*.*?\*/", "", cur, flags=re.S)
+            m = re.search(r"\b(\w+)\s*\([^;{]*\)\s*\{", code) if "{" in code and re.search(r"\)\s*\{", code) \
+                else re.search(r"\b(\w+)\s*(?:\[[^\]]*\])*\s*=", code)
+            out.append((m[1] if m else None, cur))
+            cur = ""
+        i += 1
+    if cur:
+        out.append((None, cur))
+    return out
+
+
+def c_body(mod, ver, name, raw=False, dst=None):
     sd = src_dir(ver, mod)
     fv = sorted({fw(v) for v in sharing_versions(ver, mod)})
     for f in sd.glob("*.c"):
@@ -40,18 +75,37 @@ def c_body(mod, ver, name, raw=False):
         for k, e in enumerate(ents):
             if e.kind == "cfunc" and e.name == name and fw(ver) in e.vers:
                 body = e.text if raw else resolve_fw(e.text, fw(ver))
-                # file-scope data right before the function that it uses (e.g. per-file assert strings)
-                pre = ""
+                # file-scope helpers right before the function that it uses: static (inline) functions,
+                # macros, initialized data (e.g. per-file assert strings), also used by each other
+                units = []
                 j = k - 1
-                while j >= 0 and ents[j].name == name:  # other versions' entries of the same function
+                while j >= 0:
+                    x = ents[j]
+                    if x.name == name or fw(ver) not in x.vers:  # other versions' entries
+                        j -= 1
+                        continue
+                    if x.kind == "cfunc" and re.match(r"static\b", x.text):
+                        units.insert(0, (x.name, x.text if raw else resolve_fw(x.text, fw(ver))))
+                    elif x.kind == "other":
+                        units[0:0] = file_units(x.text if raw else resolve_fw(x.text, fw(ver)))
+                    else:
+                        break
                     j -= 1
-                if j >= 0 and ents[j].kind == "other" and fw(ver) in ents[j].vers:
-                    prev = ents[j].text
-                    keep = [d for d in re.findall(r"^[^\n#]*\b(\w+)\s*(?:\[[^\]]*\])*\s*=[^;]*;\s*$", prev, re.M)
-                            if re.search(rf"\b{d}\b", body)]
-                    if keep:
-                        pre = "".join(l + "\n" for l in prev.splitlines()
-                                      if any(re.search(rf"\b{d}\b\s*(?:\[[^\]]*\])*\s*=", l) for d in keep))
+                need, text_used = set(), body
+                changed = True
+                while changed:
+                    changed = False
+                    for n, t in units:
+                        if n and n not in need and re.search(rf"\b{re.escape(n)}\b", text_used):
+                            need.add(n)
+                            text_used += t
+                            changed = True
+                # a macro the shared file also defines for DST (per-version #defines) comes from DST's context
+                if dst is not None:
+                    dtext = resolve_fw(f.read_text(), fw(dst))
+                    need = {n for n in need if not any(n == u and t.lstrip().startswith("#") for u, t in units)
+                            or not re.search(rf"^\s*#\s*define\s+{re.escape(n)}\b", dtext, re.M)}
+                pre = "".join(t if t.endswith("\n") else t + "\n" for n, t in units if n in need)
                 return pre + body
     return None
 
@@ -90,6 +144,24 @@ def resolve_fw(text, v):
     return "".join(out)
 
 
+def expand(body, dst_ver, xform):
+    """Candidate bodies from a --transform module: transform(text, dst_ver) -> [texts], or every combination of
+    VARIANTS (axes of alternatives, each a list of (pattern, repl) applied in order). The untouched body is
+    tried first unless transform() leaves it out."""
+    import itertools
+    if hasattr(xform, "transform"):
+        out = xform.transform(body, dst_ver)
+        return [out] if isinstance(out, str) else list(out)
+    outs = []
+    for combo in itertools.product(*xform.VARIANTS):
+        t = body
+        for alt in combo:
+            for pat, repl in alt or []:
+                t = re.sub(pat, repl, t, flags=re.M)
+        outs.append(t)
+    return [body] + [t for t in outs if t != body]
+
+
 def hand_try(mod, ver, cfile, decls):
     cmd = [str(ROOT / ".venv/bin/python"), str(ROOT / "tools/hand_try.py"), ver, mod, str(cfile)]
     if decls.read_text().strip():
@@ -105,8 +177,20 @@ def main():
     ap.add_argument("funcs", nargs="+")
     ap.add_argument("--sub", action="append", default=[], help="OLD=NEW text substitution applied first")
     ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--transform", type=Path,
+                    help="FILE.py with transform(text, dst_ver) -> [candidate bodies], or VARIANTS = [axis, ...] where "
+                         "each axis is a list of alternatives, each a list of (pattern, repl) regexes (or []): every "
+                         "combination is tried; the first MATCH (else the best) is kept")
     a = ap.parse_args()
     store = json.loads((src_dir(a.dst_ver, a.module) / f"{a.module}_decls.json").read_text())
+    xform = None
+    if a.transform:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("port_transform", a.transform)
+        xform = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(xform)
+        if not hasattr(xform, "transform") and not hasattr(xform, "VARIANTS"):
+            sys.exit(f"{a.transform}: needs transform(text, dst_ver) or VARIANTS")
     work = ROOT / "tmp/port" / a.module / a.dst_ver
     work.mkdir(parents=True, exist_ok=True)
     matched = []
@@ -115,18 +199,25 @@ def main():
     for spec in a.funcs:
         name, _, dname = spec.partition("=")
         dname = dname or name
-        body = c_body(a.module, a.src_ver, name)
+        body = c_body(a.module, a.src_ver, name, dst=a.dst_ver)
         if body is None:
             print(f"{name}: no C for {a.src_ver}")
             continue
         # a body with `#if FW_VERSION` lines is tried as it is first (hand_try evaluates them for DST, and the
         # shared entry keeps them), then resolved for SRC
-        rawb = c_body(a.module, a.src_ver, name, raw=True)
+        rawb = c_body(a.module, a.src_ver, name, raw=True, dst=a.dst_ver)
+        cands = []
         for body in ([rawb] if rawb != body and re.search(r"^\s*#\s*if.*FW_VERSION", rawb, re.M) else []) + [body]:
             body = re.sub(rf"\b{name}\b(?=\s*\()", dname, body, count=1)
             for s in a.sub:
                 o, n = s.split("=", 1)
                 body = re.sub(rf"\b{re.escape(o)}\b", n, body)
+            cands += expand(body, a.dst_ver, xform) if xform else [body]
+        cands = list(dict.fromkeys(cands))
+        if xform and len(cands) > 1:
+            print(f"{name}: {len(cands)} transformed candidates")
+        best = None
+        for ci, body in enumerate(cands):
             cf, df = work / f"{dname}.c", work / f"{dname}.h"
             protos = []
             result = "?"
@@ -169,8 +260,19 @@ def main():
                     proto = store["funcs"].get(mine) or store["vars"].get(mine)
                     if proto and tgt not in store["funcs"] and tgt not in store["vars"]:
                         protos.append(re.sub(rf"\b{mine}\b", tgt, proto))
+            sc = 0 if "RESULT: MATCH" in result else 0.5 if "words match" in result \
+                else int(m3[1]) if (m3 := re.search(r"(\d+) off", result)) else 10 ** 6
+            if best is None or sc < best[0]:
+                best = (sc, body, list(protos), result, inside)
             if "RESULT: MATCH" in result:
+                if xform and len(cands) > 1:
+                    print(f"{name}: candidate {ci + 1} of {len(cands)} matches")
                 break
+        if best is not None and "RESULT: MATCH" not in result:
+            # the best candidate's files stay in tmp/port for a look
+            _, body, protos, result, inside = best
+            cf.write_text(body)
+            df.write_text("\n".join(protos) + "\n")
         need = sorted(set(inside)) if "RESULT: MATCH" in result else []
         base, exact = {}, {}
         for t, m, off in need:
