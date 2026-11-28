@@ -507,7 +507,25 @@ s32 func_00001710(SceSize args, void *argp) {
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00001710);
+s32 func_00001710(SceSize args, void *argp) {
+    SceNetApctlCtx *ctx = *(SceNetApctlCtx **)argp;
+    s32 prev = 0;
+    s32 state;
+    s32 event;
+
+    for (;;) {
+        D_00010510[ctx->state](ctx, prev, &state, &event);
+        if (ctx->flags & 4) {
+            break;
+        }
+        prev = ctx->state;
+        ctx->state = state;
+        ctx->event = event;
+        func_00001C3C(ctx, prev);
+    }
+    sceNetConfigSetIfEventFlag(ctx, 0, 0);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
