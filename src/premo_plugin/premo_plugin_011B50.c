@@ -208,14 +208,10 @@ INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_000132B8);
 
 INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_00013328);
 
-#if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_00013398);
-#else
 void func_00013398(void) {
     _ZN3paf13PhApplication14FinishDispListEv();
     _ZN3paf13PhApplication13StartDispListEv();
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_000133BC);
 
@@ -315,29 +311,17 @@ void func_00013AAC(struct Unk_func_00013AAC_0 *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_00013AB4);
 
-#if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_00013AD4);
-#else
 void func_00013AD4(s32 arg0) {
     _ZN3paf9PhSRender8SetStyleEii(arg0 + 8);
 }
-#endif
 
-#if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_00013AF0);
-#else
 void func_00013AF0(s32 arg0) {
     _ZN3paf9PhSRender8SetStyleEif(arg0 + 8);
 }
-#endif
 
-#if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_00013B0C);
-#else
 void func_00013B0C(s32 arg0) {
     _ZN3paf9PhSRender8SetStyleEiRK4vec4(arg0 + 8);
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_00013B28);
 
@@ -375,37 +359,21 @@ void func_00013D24(struct Unk_vt_func_00013D24_arg0 **arg0) {
     (*arg0)->unk28();
 }
 
-#if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_00013D48);
-#else
 void func_00013D48(s32 arg0) {
     _ZNK3paf9PhSRender8GetStyleEiRb(arg0 + 8);
 }
-#endif
 
-#if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_00013D64);
-#else
 void func_00013D64(s32 arg0) {
     _ZNK3paf9PhSRender8GetStyleEiRi(arg0 + 8);
 }
-#endif
 
-#if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_00013D80);
-#else
 void func_00013D80(s32 arg0) {
     _ZNK3paf9PhSRender8GetStyleEiRf(arg0 + 8);
 }
-#endif
 
-#if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_00013D9C);
-#else
 void func_00013D9C(s32 arg0) {
     _ZNK3paf9PhSRender8GetStyleEiR4vec4(arg0 + 8);
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_00013DB8);
 

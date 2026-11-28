@@ -146,9 +146,7 @@ INCLUDE_RODATA("nonmatchings/premo_plugin_014B14", D_0002AAE0);
 
 INCLUDE_RODATA("nonmatchings/premo_plugin_014B14", D_0002AAF0);
 
-#if FW_VERSION >= 310
 __asm__(".globl _ZTV14Class_0002AAF0\n_ZTV14Class_0002AAF0 = D_0002AAF0 - 8\n");
-#endif
 
 INCLUDE_RODATA("nonmatchings/premo_plugin_014B14", D_0002AAF8);
 
@@ -156,9 +154,6 @@ INCLUDE_RODATA("nonmatchings/premo_plugin_014B14", D_0002AB04);
 
 INCLUDE_ASM("nonmatchings/premo_plugin_014B14", func_00014C6C);
 
-#if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_014B14", func_00014D6C);
-#else
 s32 func_00014D6C(struct Unk_func_00014D6C_0 *arg0) {
     s32 temp_a0;
     s32 temp_a0_2;
@@ -201,7 +196,6 @@ s32 func_00014D6C(struct Unk_func_00014D6C_0 *arg0) {
     }
     return 0;
 }
-#endif
 
 #if FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/premo_plugin_014B14", func_0000D910);
@@ -625,7 +619,10 @@ s32 func_000182E4(struct Unk_func_000182E4_0 *arg0, s32 arg1) {
 }
 
 #if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_014B14", func_000182F0);
+s32 func_000182F0(struct Unk_func_000182F0_0 *arg0, s32 *arg1) {
+    sce_paf_private_memcpy(arg0->unk1C, (u8 *) arg1, *arg1);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 352
