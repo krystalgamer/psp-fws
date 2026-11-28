@@ -741,7 +741,7 @@ void func_00002B14(void) {
 }
 #endif
 
-#if FW_VERSION >= 350 && FW_VERSION < 352
+#if FW_VERSION >= 350
 void func_00002B68(void) {
     s32 temp_s0;
 
@@ -752,9 +752,7 @@ void func_00002B68(void) {
         D_000B5FE4 = 0;
     }
 }
-#endif
-
-#if FW_VERSION < 350
+#else
 void func_00002B68(void) {
     s32 temp_s0;
 
@@ -767,34 +765,13 @@ void func_00002B68(void) {
 }
 #endif
 
-#if FW_VERSION == 352
-void func_00002B68(void) {
-    s32 temp_s0;
-
-    temp_s0 = D_000B5FE4;
-    if (temp_s0 != 0) {
-        sceVshCommonUtil_1EBD43EA(temp_s0);
-        _ZdlPv(temp_s0);
-        D_000B5FE4 = 0;
-    }
-}
-#endif
-
-#if FW_VERSION >= 350 && FW_VERSION < 352
+#if FW_VERSION >= 350
 void func_00002BB4(s32 arg0) {
     sceVshCommonUtil_8584376D(D_000B5FE4, arg0);
 }
-#endif
-
-#if FW_VERSION < 350
+#else
 void func_00002BB4(s32 arg0) {
     sceVshCommonUtil_8584376D(D_000B6824, arg0);
-}
-#endif
-
-#if FW_VERSION == 352
-void func_00002BB4(s32 arg0) {
-    sceVshCommonUtil_8584376D(D_000B5FE4, arg0);
 }
 #endif
 

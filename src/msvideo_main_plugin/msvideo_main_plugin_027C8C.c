@@ -492,8 +492,8 @@ void func_0002A22C(struct Unk_func_0002A22C_0 *arg0) {
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_0002A25C);
 
 s32 func_0002A35C(void) {
-    _ZN3vsh26ShowButtonNavigation_EnterEb(0);
-    _ZN3vsh25ShowButtonNavigation_BackEb(0);
+    vsh::ShowButtonNavigation_Enter((bool) 0);
+    vsh::ShowButtonNavigation_Back((bool) 0);
     return 1;
 }
 
@@ -599,7 +599,7 @@ INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_027C8C", D_000B0F80);
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_0002A760);
 
 void func_0002A784(void) {
-    _ZN3vsh13Infobar_CloseEb(0);
+    vsh::Infobar_Close((bool) 0);
     func_000027D4();
 }
 
@@ -612,7 +612,7 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_0002A950);
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_0002AA08);
 
 s32 func_0002AAA0(s32 arg0) {
-    _ZN3vsh13Infobar_CloseEb(0);
+    vsh::Infobar_Close((bool) 0);
     func_0000283C();
     func_0002A940(arg0);
     return 1;

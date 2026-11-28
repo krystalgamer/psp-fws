@@ -122,12 +122,9 @@
   "_ZN3vsh10OptionMenu4HideEv": "M2C_UNK _ZN3vsh10OptionMenu4HideEv();",
   "_ZN3vsh10OptionMenu4ShowEv": "M2C_UNK _ZN3vsh10OptionMenu4ShowEv();",
   "_ZN3vsh10OptionMenu5CloseEPN3paf4ViewEPKcS5_": "M2C_UNK _ZN3vsh10OptionMenu5CloseEPN3paf4ViewEPKcS5_(s32, s32, M2C_UNK);",
-  "_ZN3vsh13Infobar_CloseEb": "M2C_UNK _ZN3vsh13Infobar_CloseEb(M2C_UNK);",
   "_ZN3vsh13MessageDialog10HideDeleteEv": "M2C_UNK _ZN3vsh13MessageDialog10HideDeleteEv(s32);",
   "_ZN3vsh14GetString_BackEv": "s32 _ZN3vsh14GetString_BackEv();",
   "_ZN3vsh15GetString_EnterEv": "s32 _ZN3vsh15GetString_EnterEv();",
-  "_ZN3vsh25ShowButtonNavigation_BackEb": "M2C_UNK _ZN3vsh25ShowButtonNavigation_BackEb(M2C_UNK);",
-  "_ZN3vsh26ShowButtonNavigation_EnterEb": "M2C_UNK _ZN3vsh26ShowButtonNavigation_EnterEb(M2C_UNK);",
   "_ZN3vsh30SetButtonNavigationString_BackEPKw": "M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);",
   "_ZN3vsh31SetButtonNavigationString_EnterEPKw": "M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);",
   "_ZN3vsh9PowerLockC1Ei": "M2C_UNK _ZN3vsh9PowerLockC1Ei(void *, M2C_UNK);",
@@ -2114,6 +2111,7 @@
   "vsh_3B9060A8": "M2C_UNK vsh_3B9060A8(M2C_UNK);"
  },
  "types": {
+  "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int Infobar_Close(bool);\n    int ShowButtonNavigation_Back(bool);\n    int ShowButtonNavigation_Enter(bool);\n}\n}\n#endif",
   "Class_000AE948": "#ifdef __cplusplus\n/* dtor still asm/m2c (not trivial) */\nclass Class_000AE948 {\npublic:\n    s32 unk4;\n    u8 pad8[0x4];\n    s32 unkC;\n    virtual ~Class_000AE948();\n};\n#endif",
   "Class_000AF080": "#ifdef __cplusplus\n/* dtor still asm/m2c (not trivial) */\nclass Class_000AF080 {\npublic:\n    virtual ~Class_000AF080();\n};\n#endif",
   "Class_000AF408": "#ifdef __cplusplus\n/* dtor still asm/m2c (not trivial) */\nclass Class_000AF408 {\npublic:\n    virtual ~Class_000AF408();\n};\n#endif",

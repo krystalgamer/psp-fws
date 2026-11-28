@@ -1091,13 +1091,13 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_0105E0", func_00017498);
 #if FW_VERSION < 352
 void func_000174DC(s32 **arg0) {
     *arg0 = &D_000AFD48;
-    _ZN3vsh25ShowButtonNavigation_BackEb(0);
+    vsh::ShowButtonNavigation_Back((bool) 0);
     D_000B60F4 = 0;
     _ZN14Class_000AE948D2Ev((s32) arg0);
 }
 #else
 Class_000AFD48::~Class_000AFD48() {
-    _ZN3vsh25ShowButtonNavigation_BackEb(0);
+    vsh::ShowButtonNavigation_Back((bool) 0);
     D_000B60F4 = 0;
 }
 #endif
@@ -1105,7 +1105,7 @@ Class_000AFD48::~Class_000AFD48() {
 #if FW_VERSION < 352
 void func_00017520(s32 **arg0) {
     *arg0 = &D_000AFD48;
-    _ZN3vsh25ShowButtonNavigation_BackEb(0);
+    vsh::ShowButtonNavigation_Back((bool) 0);
     D_000B60F4 = 0;
     _ZN14Class_000AE948D2Ev((s32) arg0);
 }
