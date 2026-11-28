@@ -112,7 +112,7 @@ void func_00020B88(struct Unk_func_00020B88_0 *arg0) {
     func_00020C14((s32) ((u8 *)arg0 + 0x340));
     func_00020C14((s32) ((u8 *)arg0 + 0x330));
     _ZN3paf8PhWidgetD2Ev(arg0);
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
@@ -145,14 +145,14 @@ void func_00020E40(s32 **arg0) {
     *arg0 = &D_000B0700;
     D_000B6140 = NULL;
     _ZN14Class_000AE948D2Ev((s32) arg0);
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #else
 void func_00020E40(M2C_UNK **arg0) {
     *arg0 = &D_000B0700;
     D_000B6140 = 0;
     _ZN14Class_000AE948D2Ev((s32) arg0);
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
@@ -276,13 +276,13 @@ void func_00021A30(M2C_UNK **arg0) {
 void func_00021A58(s32 **arg0) {
     *arg0 = &D_000B0700;
     _ZN14Class_000AE948D2Ev((s32) arg0);
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #else
 void func_00021A58(M2C_UNK **arg0) {
     *arg0 = &D_000B0700;
     _ZN14Class_000AE948D2Ev((s32) arg0);
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
@@ -484,14 +484,14 @@ void func_00023FF4(s32 **arg0) {
     *arg0 = &D_000B0700;
     D_000B61E4 = 0;
     _ZN14Class_000AE948D2Ev((s32) arg0);
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #else
 void func_00023FF4(M2C_UNK **arg0) {
     *arg0 = &D_000B0700;
     D_000B61E4 = 0;
     _ZN14Class_000AE948D2Ev((s32) arg0);
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
@@ -502,7 +502,7 @@ s32 func_00024034(s32 arg0, s32 arg1) {
 
     var_v0 = D_000B61E4;
     if (var_v0 == 0) {
-        temp_v0 = _Znwj(0xD0);
+        temp_v0 = ((s32) operator new((unsigned int) (0xD0)));
         func_00023EB0(temp_v0, arg0, arg1);
         D_000B61E4 = temp_v0;
         var_v0 = temp_v0;
@@ -516,7 +516,7 @@ s32 func_00024034(s32 arg0, s32 arg1) {
 
     var_v0 = D_000B61E4;
     if (var_v0 == 0) {
-        temp_v0 = _Znwj(0x120);
+        temp_v0 = ((s32) operator new((unsigned int) (0x120)));
         func_00023EB0(temp_v0, arg0, arg1);
         D_000B61E4 = temp_v0;
         var_v0 = temp_v0;
@@ -571,7 +571,7 @@ void func_000258A0(struct Unk_func_000258A0_0 *arg0) {
                 temp_v0->unk1FE = 0;
                 scePaf_BE0D7212(temp_v0);
             } else {
-                _ZN3paf6PhSpin11SetSelectedEi(temp_s1, func_0001EBE0(temp_a0));
+                ((paf::PhSpin *) (temp_s1))->paf::PhSpin::SetSelected((int) (func_0001EBE0(temp_a0)));
             }
         }
         if ((arg0->unk6C != 0) || (arg0->unk70 != 0) || (arg0->unk74 != 0)) {
@@ -596,9 +596,9 @@ void func_000258A0(struct Unk_func_000258A0_0 *arg0) {
                 temp_v0 = arg0->unk48;
                 temp_v0->unk1FD = 0;
                 temp_v0->unk1FE = 0;
-                _ZN3paf8PhWidget13UpdateCamerasEv(temp_v0);
+                ((paf::PhWidget *) (temp_v0))->paf::PhWidget::UpdateCameras();
             } else {
-                _ZN3paf6PhSpin11SetSelectedEi(temp_s1, func_0001EBE0(temp_a0));
+                ((paf::PhSpin *) (temp_s1))->paf::PhSpin::SetSelected((int) (func_0001EBE0(temp_a0)));
             }
         }
         if ((arg0->unk6C != 0) || (arg0->unk70 != 0) || (arg0->unk74 != 0)) {

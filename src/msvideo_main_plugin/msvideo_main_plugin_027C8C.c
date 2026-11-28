@@ -38,14 +38,14 @@ void func_0002846C(s32 **arg0) {
     *arg0 = &D_000B0700;
     D_000B61F0 = 0;
     _ZN14Class_000AE948D2Ev((s32) arg0);
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #else
 void func_0002846C(M2C_UNK **arg0) {
     *arg0 = &D_000B0700;
     D_000B61F0 = 0;
     _ZN14Class_000AE948D2Ev((s32) arg0);
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
@@ -74,7 +74,7 @@ void *func_00028540(s32 arg0, s32 arg1) {
 
     var_v0 = D_000B61F4;
     if (var_v0 == 0) {
-        temp_v0 = _Znwj(0x10);
+        temp_v0 = ((s32) operator new((unsigned int) (0x10)));
         func_000284C8(temp_v0, arg0, arg1);
         D_000B61F4 = (s32) temp_v0;
         var_v0 = (s32) temp_v0;
@@ -90,7 +90,7 @@ void *func_00028540(s32 arg0, s32 arg1) {
 
     var_v0 = D_000B61F4;
     if (var_v0 == 0) {
-        temp_v0 = _Znwj(0x10);
+        temp_v0 = ((s32) operator new((unsigned int) (0x10)));
         func_000284C8(temp_v0, arg0, arg1);
         D_000B61F4 = (s32) temp_v0;
         var_v0 = (s32) temp_v0;
@@ -106,7 +106,7 @@ void *func_00028540(s32 arg0, s32 arg1) {
 
     var_v0 = D_000B61F4;
     if (var_v0 == 0) {
-        temp_v0 = _Znwj(0x10);
+        temp_v0 = ((s32) operator new((unsigned int) (0x10)));
         func_000284C8(temp_v0, arg0, arg1);
         D_000B61F4 = (s32) temp_v0;
         var_v0 = (s32) temp_v0;
@@ -240,14 +240,14 @@ void func_0002915C(s32 **arg0) {
     *arg0 = &D_000B1378;
     D_000B61F8 = 0;
     _ZN14Class_000AE948D2Ev((s32) arg0);
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #else
 void func_0002915C(M2C_UNK **arg0) {
     *arg0 = &D_000B1378;
     D_000B61F8 = 0;
     _ZN14Class_000AE948D2Ev((s32) arg0);
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
@@ -339,7 +339,7 @@ s32 func_000296F0(struct Unk_func_000296F0_0 *arg0) {
 
     temp_v0 = arg0->unk2C;
     if (temp_v0 != 0) {
-        _ZN3vsh13MessageDialog10HideDeleteEv(temp_v0);
+        ((vsh::MessageDialog *) (temp_v0))->vsh::MessageDialog::HideDelete();
         arg0->unk2C = 0;
     }
     arg0->unk20 = 0;
@@ -364,14 +364,14 @@ void func_00029778(s32 **arg0) {
     *arg0 = &D_000B13E0;
     D_000B61FC = NULL;
     _ZN14Class_000AE948D2Ev((s32) arg0);
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #else
 void func_00029778(M2C_UNK **arg0) {
     *arg0 = &D_000B13E0;
     D_000B61FC = NULL;
     _ZN14Class_000AE948D2Ev((s32) arg0);
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
@@ -474,7 +474,7 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_0002B9E8);
 #endif
 
 void func_0002A19C(void) {
-    _ZN3paf4View4FindEPKc(&D_000B1450);
+    paf::View::Find((char const*) (&D_000B1450));
 }
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_0002A1BC);
@@ -523,14 +523,14 @@ void func_0002A3E0(s32 **arg0) {
     *arg0 = &D_000B1520;
     D_000B6200 = 0;
     _ZN14Class_000AE948D2Ev((s32) arg0);
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #else
 void func_0002A3E0(M2C_UNK **arg0) {
     *arg0 = &D_000B1520;
     D_000B6200 = 0;
     _ZN14Class_000AE948D2Ev((s32) arg0);
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
@@ -631,13 +631,13 @@ void func_0002ABCC(M2C_UNK **arg0) {
 void func_0002ABE4(s32 **arg0) {
     *arg0 = &D_000B1600;
     D_000B6208 = 0;
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #else
 void func_0002ABE4(M2C_UNK **arg0) {
     *arg0 = &D_000B1600;
     D_000B6208 = 0;
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
@@ -891,7 +891,7 @@ void func_0002B788(void) {
 }
 
 s32 func_0002B7B8(void) {
-    return M2C_FIELD(_ZN3paf9Framework8InstanceEv(), s32 *, 0x9C);
+    return M2C_FIELD(((void *) paf::Framework::Instance()), s32 *, 0x9C);
 }
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_0002B7D8);
@@ -899,7 +899,7 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_0002B7D8);
 void func_0002B840(s32 arg0) {
     struct Unk_func_0002B840_temp_v0 *temp_v0;
 
-    temp_v0 = _ZN3paf9Framework8InstanceEv();
+    temp_v0 = ((void *) paf::Framework::Instance());
     if (temp_v0->unk9C == 0) {
 
     } else {
@@ -1026,7 +1026,7 @@ void func_0002B788(void) {
 }
 
 s32 func_0002B7B8(void) {
-    return M2C_FIELD(_ZN3paf9Framework8InstanceEv(), s32 *, 0x9C);
+    return M2C_FIELD(((void *) paf::Framework::Instance()), s32 *, 0x9C);
 }
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_0002B7D8);
@@ -1034,7 +1034,7 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_0002B7D8);
 void func_0002B840(s32 arg0) {
     struct Unk_func_0002B840_temp_v0 *temp_v0;
 
-    temp_v0 = (_ZN3paf9Framework8InstanceEv());
+    temp_v0 = (((void *) paf::Framework::Instance()));
     if (temp_v0->unk9C == 0) {
 
     } else {
@@ -1111,7 +1111,7 @@ void func_0002BDA4(struct Unk_func_0002BDA4_0 *arg0) {
     arg0->unk0 = &D_000B1690;
     sceKernelDeleteSema(arg0->unk3C);
     arg0->unk0 = &D_000B16C0;
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
@@ -1142,12 +1142,12 @@ void func_0002C280(M2C_UNK **arg0) {
 #if FW_VERSION < 352
 void func_0002C290(s32 **arg0) {
     *arg0 = &D_000B16C0;
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #else
 void func_0002C290(M2C_UNK **arg0) {
     *arg0 = &D_000B16C0;
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
@@ -1313,11 +1313,11 @@ void func_0002CC5C(void *arg0) {
     void *temp_v0;
 
     func_0002D084();
-    temp_v0 = _ZN3paf9Framework8InstanceEv();
+    temp_v0 = ((void *) paf::Framework::Instance());
     temp_a0 = M2C_FIELD(temp_v0, u8 *, 0x94);
     M2C_FIELD(temp_v0, u8 *, 0x94) = 1U;
     M2C_FIELD(arg0, u8 *, 4) = temp_a0;
-    M2C_FIELD(_ZN3paf9Framework8InstanceEv(), u8 *, 0x94) = (u8) M2C_FIELD(arg0, u8 *, 4);
+    M2C_FIELD(((void *) paf::Framework::Instance()), u8 *, 0x94) = (u8) M2C_FIELD(arg0, u8 *, 4);
     M2C_FIELD(arg0, u8 *, 5) = (u8) M2C_FIELD(arg0, u8 *, 4);
 }
 #else
@@ -1326,11 +1326,11 @@ void func_0002CC5C(void *arg0) {
     void *temp_v0;
 
     func_0002B460();
-    temp_v0 = _ZN3paf9Framework8InstanceEv();
+    temp_v0 = ((void *) paf::Framework::Instance());
     temp_a0 = M2C_FIELD(temp_v0, u8 *, 0x94);
     M2C_FIELD(temp_v0, u8 *, 0x94) = 1U;
     M2C_FIELD(arg0, u8 *, 4) = temp_a0;
-    M2C_FIELD(_ZN3paf9Framework8InstanceEv(), u8 *, 0x94) = (u8) M2C_FIELD(arg0, u8 *, 4);
+    M2C_FIELD(((void *) paf::Framework::Instance()), u8 *, 0x94) = (u8) M2C_FIELD(arg0, u8 *, 4);
     M2C_FIELD(arg0, u8 *, 5) = (u8) M2C_FIELD(arg0, u8 *, 4);
 }
 #endif
@@ -1429,9 +1429,9 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_0002D498);
 #if FW_VERSION >= 301 && FW_VERSION < 350
 void func_0002D4CC(void) {
     void *sp0;
-    _ZN3vsh9PowerLockC1Ei(&sp0, 0);
+    new ((void *) (&sp0)) vsh::PowerLock(0);
     func_0002ED98();
-    _ZN3vsh9PowerLockD1Ev(&sp0);
+    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 #endif
 
@@ -1444,18 +1444,18 @@ INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_027C8C", D_000B13FC);
 #if FW_VERSION == 300
 void func_0002D4CC(void) {
     void *sp0;
-    _ZN3vsh9PowerLockC1Ei(&sp0, 0);
+    new ((void *) (&sp0)) vsh::PowerLock(0);
     func_0002ED98();
-    _ZN3vsh9PowerLockD1Ev(&sp0);
+    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 #endif
 
 #if FW_VERSION >= 350
 void func_0002D4CC(void) {
     void *sp0;
-    _ZN3vsh9PowerLockC1Ei(&sp0, 0);
+    new ((void *) (&sp0)) vsh::PowerLock(0);
     func_0002D550();
-    _ZN3vsh9PowerLockD1Ev(&sp0);
+    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 #endif
 
@@ -1469,9 +1469,9 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_0002D550);
 
 s32 func_0002D5BC(void) {
     void *sp0;
-    _ZN3vsh9PowerLockC1Ei(&sp0, 0);
+    new ((void *) (&sp0)) vsh::PowerLock(0);
     func_0002D4FC();
-    _ZN3vsh9PowerLockD1Ev(&sp0);
+    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
     return 0;
 }
 

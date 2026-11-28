@@ -19,6 +19,44 @@ namespace vsh {
     int ShowButtonNavigation_Enter(bool);
 }
 }
+namespace paf {
+class PhHandler {
+public:
+    int KillTimerCB(int);
+};
+}
+namespace paf {
+class PhSpin {
+public:
+    int SetSelected(int);
+};
+}
+namespace vsh {
+class MessageDialog {
+public:
+    int HideDelete();
+};
+}
+namespace paf {
+class Framework {
+public:
+    static void * Instance();
+};
+}
+namespace vsh {
+class FixedAlloc {
+public:
+    int Instance();
+    int Unlock(char const*);
+};
+}
+namespace paf {
+class PhApplication {
+public:
+    static int FinishDispList();
+    static int StartDispList();
+};
+}
 #endif
 
 #ifdef __cplusplus
@@ -3459,6 +3497,12 @@ typedef struct Class_000B40E0 Class_000B40E0;
 typedef struct Class_000B40F0 Class_000B40F0;
 typedef struct Class_000B4708 Class_000B4708;
 typedef struct Class_000B4A08 Class_000B4A08;
+typedef struct FixedAlloc FixedAlloc;
+typedef struct Framework Framework;
+typedef struct MessageDialog MessageDialog;
+typedef struct PhApplication PhApplication;
+typedef struct PhHandler PhHandler;
+typedef struct PhSpin PhSpin;
 struct Class_000AE948 {
     void *vptr;
     s32 unk4;
@@ -3593,6 +3637,24 @@ struct Class_000B4708 {
     void *vptr;
 };
 struct Class_000B4A08 {
+    void *vptr;
+};
+struct FixedAlloc {
+    void *vptr;
+};
+struct Framework {
+    void *vptr;
+};
+struct MessageDialog {
+    void *vptr;
+};
+struct PhApplication {
+    void *vptr;
+};
+struct PhHandler {
+    void *vptr;
+};
+struct PhSpin {
     void *vptr;
 };
 #endif
@@ -3834,7 +3896,6 @@ void _ZN14Class_000B40E0D0Ev(struct Unk_func_00060F68_0 *arg0);
 void _ZN14Class_000B40E0D1Ev(struct Unk_func_00060F40_0 *arg0);
 void _ZN14Class_000B40E0D2Ev(struct Unk_func_00060F18_0 *arg0);
 void _ZN14Class_000B40F0D0Ev(struct Unk_func_000611DC_0 *arg0);
-s32 _ZN14Class_000B40F0D1Ev(s32);
 void _ZN14Class_000B40F0D2Ev(struct Unk_func_0006118C_0 *arg0);
 void _ZN14Class_000B4708D0Ev(M2C_UNK **arg0);
 void _ZN14Class_000B4708D1Ev(M2C_UNK **arg0);
@@ -3842,48 +3903,23 @@ void _ZN14Class_000B4708D2Ev(M2C_UNK **arg0);
 void _ZN14Class_000B4A08D0Ev(M2C_UNK **arg0);
 void _ZN14Class_000B4A08D1Ev(M2C_UNK **arg0);
 void _ZN14Class_000B4A08D2Ev(M2C_UNK **arg0);
-M2C_UNK _ZN3paf13PhApplication13StartDispListEv(void);
-M2C_UNK _ZN3paf13PhApplication14FinishDispListEv(void);
-M2C_UNK _ZN3paf4View12PageActivateEPv(s32, s32);
-M2C_UNK _ZN3paf4View4FindEPKc(M2C_UNK *);
-M2C_UNK _ZN3paf4View8PageOpenEPvii(s32, s32, M2C_UNK, M2C_UNK);
-M2C_UNK _ZN3paf4View9PageCloseEPv(s32, s32);
-s32 _ZN3paf6Module12SetInterfaceEiPv(s32, s32, s32);
-M2C_UNK _ZN3paf6PhSpin11SetSelectedEi(s32, s32);
-s32 _ZN3paf7Surface4LockEi(void *, M2C_UNK);
-M2C_UNK _ZN3paf7Surface6UnlockEv(void *);
 M2C_UNK _ZN3paf8PhWidget10SetTimeoutEifPFvPS0_PNS_7PhTimerEiPvES4_(s32);
 M2C_UNK _ZN3paf8PhWidget11SetIntervalEifPFvPS0_PNS_7PhTimerEiPvES4_(s32);
-M2C_UNK _ZN3paf8PhWidget13UpdateCamerasEv(struct Unk_func_000258A0_temp_v0 *);
 s32 _ZN3paf8PhWidget9FindChildEPKci(s32, M2C_UNK *, M2C_UNK);
 M2C_UNK _ZN3paf8PhWidgetD2Ev(void *);
-void *_ZN3paf9Framework8InstanceEv(void);
-M2C_UNK _ZN3paf9PhHandler11KillTimerCBEi(s32, M2C_UNK);
 M2C_UNK _ZN3paf9PhSRender8SetStyleEiRK4vec4(s32);
 M2C_UNK _ZN3paf9PhSRender8SetStyleEif(s32);
 M2C_UNK _ZN3paf9PhSRender8SetStyleEii(s32);
-M2C_UNK _ZN3vsh10FixedAlloc6UnlockEPKc(s32, M2C_UNK *);
-s32 _ZN3vsh10FixedAlloc8InstanceEv(void *self);
-M2C_UNK _ZN3vsh10OptionMenu4HideEv(void);
-M2C_UNK _ZN3vsh10OptionMenu4ShowEv(void);
-M2C_UNK _ZN3vsh10OptionMenu5CloseEPN3paf4ViewEPKcS5_(s32, s32, M2C_UNK);
-M2C_UNK _ZN3vsh13MessageDialog10HideDeleteEv(s32);
 s32 _ZN3vsh14GetString_BackEv(void);
 s32 _ZN3vsh15GetString_EnterEv(void);
 M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
 M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);
-M2C_UNK _ZN3vsh9PowerLockC1Ei(void *, M2C_UNK);
-M2C_UNK _ZN3vsh9PowerLockD1Ev(void *);
 s32 _ZNK3paf4View10GetTextureEPKc(s32, s32);
 s32 _ZNK3paf4View12GetInterfaceEi(s32, M2C_UNK);
-s32 _ZNK3paf4View9GetStringEPKc(s32, M2C_UNK *);
 M2C_UNK _ZNK3paf9PhSRender8GetStyleEiR4vec4(s32);
 M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRb(s32);
 M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRf(s32);
 M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRi(s32);
-M2C_UNK _ZdaPv(s32);
-M2C_UNK _ZdlPv(s32);
-s32 _Znwj(M2C_UNK);
 s32 func_000001B8(s32);
 M2C_UNK func_0000029C(M2C_UNK);
 void func_000007E0(void);

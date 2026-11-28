@@ -734,7 +734,7 @@ void func_00002B14(void) {
     s32 temp_v0;
 
     D_000B5FE4 = 0;
-    temp_v0 = _Znwj(0x110);
+    temp_v0 = ((s32) operator new((unsigned int) (0x110)));
     sceVshCommonUtil_B9B916C5(temp_v0);
     D_000B5FE4 = temp_v0;
     sceVshCommonUtil_622815DD(temp_v0, &func_00002C30);
@@ -748,7 +748,7 @@ void func_00002B68(void) {
     temp_s0 = D_000B5FE4;
     if (temp_s0 != 0) {
         sceVshCommonUtil_1EBD43EA(temp_s0);
-        _ZdlPv(temp_s0);
+        operator delete((void *) (temp_s0));
         D_000B5FE4 = 0;
     }
 }
@@ -759,7 +759,7 @@ void func_00002B68(void) {
     temp_s0 = D_000B6824;
     if (temp_s0 != 0) {
         sceVshCommonUtil_1EBD43EA(temp_s0);
-        _ZdlPv(temp_s0);
+        operator delete((void *) (temp_s0));
         D_000B6824 = 0;
     }
 }
@@ -803,7 +803,7 @@ void func_00002E80(void) {
 void func_00002E9C(s32 arg0) {
     s32 temp_v0;
 
-    temp_v0 = _Znwj(8);
+    temp_v0 = ((s32) operator new((unsigned int) (8)));
     func_0002CB90(temp_v0);
     D_000B5FE8 = temp_v0;
     if (temp_v0 == 0) {
@@ -853,11 +853,11 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_00003C3C);
 
 #if FW_VERSION < 350
 void func_00003CDC(s32 arg0) {
-    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_000B62DC);
+    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_000B62DC));
 }
 #else
 void func_00003CDC(s32 arg0) {
-    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_000B5A9C);
+    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_000B5A9C));
 }
 #endif
 
@@ -928,7 +928,7 @@ s32 func_00004B1C(Class_000AE948 *arg0) {
         if (temp_v0 == 0) {
 
         } else {
-            _ZN3paf4View8PageOpenEPvii(temp_v1, temp_v0, 0, 0);
+            ((paf::View *) (temp_v1))->paf::View::PageOpen((void*) (temp_v0), 0, 0);
         }
     }
     return 0;
@@ -951,7 +951,7 @@ void func_00004B78(Class_000AE948 *arg0) {
         if (temp_v0 == 0) {
 
         } else {
-            _ZN3paf4View9PageCloseEPv(temp_v1, temp_v0);
+            ((paf::View *) (temp_v1))->paf::View::PageClose((void*) (temp_v0));
         }
     }
 }
@@ -969,7 +969,7 @@ void func_00004BC0(Class_000AE948 *arg0) {
         if (temp_v0 == 0) {
 
         } else {
-            _ZN3paf4View12PageActivateEPv(temp_v1, temp_v0);
+            ((paf::View *) (temp_v1))->paf::View::PageActivate((void*) (temp_v0));
         }
     }
 }
@@ -1780,7 +1780,7 @@ void func_00009528(struct Unk_func_00009528_0 *arg0) {
     if (temp_v0 == 0) {
 
     } else {
-        _ZN3paf9PhHandler11KillTimerCBEi(temp_v0, 0x03000014);
+        ((paf::PhHandler *) (temp_v0))->paf::PhHandler::KillTimerCB(0x03000014);
     }
     if (arg0->unk54 != NULL) {
         arg0->unk54(arg0->unk58);
@@ -1810,7 +1810,7 @@ void func_0000966C(struct Unk_func_0000966C_0 *arg0) {
     if (temp_v0 == 0) {
 
     } else {
-        _ZN3paf9PhHandler11KillTimerCBEi(temp_v0, 0x03000015);
+        ((paf::PhHandler *) (temp_v0))->paf::PhHandler::KillTimerCB(0x03000015);
         temp_v0_2 = arg0->unk5C;
         if (temp_v0_2 != NULL) {
             temp_v0_2(arg0->unk60);
@@ -1829,7 +1829,7 @@ void func_0000966C(struct Unk_func_0000966C_0 *arg0) {
     if (temp_v0 == 0) {
 
     } else {
-        _ZN3paf9PhHandler11KillTimerCBEi(temp_v0, 0x03000015);
+        ((paf::PhHandler *) (temp_v0))->paf::PhHandler::KillTimerCB(0x03000015);
         temp_v0_2 = arg0->unk5C;
         if (temp_v0_2 != NULL) {
             temp_v0_2(arg0->unk60);
@@ -1985,7 +1985,7 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_0000B074);
 
 #if FW_VERSION < 350
 void func_0000B0D4(void *arg0, s32 arg1) {
-    func_0000B16C((s32) arg0, arg1, _ZNK3paf4View9GetStringEPKc(M2C_FIELD(arg0, s32 *, 4), &D_000AE208));
+    func_0000B16C((s32) arg0, arg1, ((s32) ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::GetString((char const*) (&D_000AE208))));
 }
 #else
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_0000B0D4);
@@ -1993,7 +1993,7 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_0000B0D4);
 
 #if FW_VERSION < 350
 void func_0000B120(void *arg0, s32 arg1) {
-    func_0000B16C((s32) arg0, arg1, _ZNK3paf4View9GetStringEPKc(M2C_FIELD(arg0, s32 *, 4), &D_000AE224));
+    func_0000B16C((s32) arg0, arg1, ((s32) ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::GetString((char const*) (&D_000AE224))));
 }
 #else
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_0000B120);
@@ -2015,7 +2015,7 @@ void func_0000B248(s32 arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_0000B26C);
 #else
 void func_0000B26C(struct Unk_func_0000B26C_0 *arg0, s32 arg1, s32 arg2) {
-    func_0000B2C8((s32) arg0, arg1, _ZNK3paf4View9GetStringEPKc(arg0->unk4, (M2C_UNK*) ("msg_error_data_updated")), arg2);
+    func_0000B2C8((s32) arg0, arg1, ((s32) ((paf::View *) (arg0->unk4))->paf::View::GetString((char const*) ((M2C_UNK*) ("msg_error_data_updated")))), arg2);
 }
 #endif
 
@@ -2051,7 +2051,7 @@ void func_0000B3CC(struct Unk_func_0000B3CC_0 *arg0, s32 arg1) {
     if (temp_v0 == 0) {
 
     } else {
-        _ZN3paf9PhHandler11KillTimerCBEi(temp_v0, arg1);
+        ((paf::PhHandler *) (temp_v0))->paf::PhHandler::KillTimerCB((int) (arg1));
     }
 }
 #else

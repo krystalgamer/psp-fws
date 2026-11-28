@@ -137,8 +137,8 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", _ZN14Class_000B2040D2Ev);
 #if FW_VERSION < 350
 void _ZN14Class_000B2040D1Ev(s32 **arg0) {
     *arg0 = &D_000B2040;
-    _ZN3paf9PhHandler11KillTimerCBEi((s32) arg0, 0x01000009);
-    _ZN3paf9PhHandler11KillTimerCBEi((s32) arg0, 0x0100000A);
+    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x01000009);
+    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x0100000A);
     _ZN3paf8PhWidgetD2Ev(arg0);
 }
 #endif
@@ -146,8 +146,8 @@ void _ZN14Class_000B2040D1Ev(s32 **arg0) {
 #if FW_VERSION == 350
 void _ZN14Class_000B2040D1Ev(s32 **arg0) {
     *arg0 = &D_000B2188_v350;
-    _ZN3paf9PhHandler11KillTimerCBEi((s32) arg0, 0x01000009);
-    _ZN3paf9PhHandler11KillTimerCBEi((s32) arg0, 0x0100000A);
+    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x01000009);
+    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x0100000A);
     _ZN3paf8PhWidgetD2Ev(arg0);
 }
 #endif
@@ -155,8 +155,8 @@ void _ZN14Class_000B2040D1Ev(s32 **arg0) {
 #if FW_VERSION == 351
 void _ZN14Class_000B2040D1Ev(s32 **arg0) {
     *arg0 = &D_000B2188_v351;
-    _ZN3paf9PhHandler11KillTimerCBEi((s32) arg0, 0x01000009);
-    _ZN3paf9PhHandler11KillTimerCBEi((s32) arg0, 0x0100000A);
+    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x01000009);
+    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x0100000A);
     _ZN3paf8PhWidgetD2Ev(arg0);
 }
 #endif
@@ -164,8 +164,8 @@ void _ZN14Class_000B2040D1Ev(s32 **arg0) {
 #if FW_VERSION == 352
 void _ZN14Class_000B2040D1Ev(M2C_UNK **arg0) {
     *arg0 = &D_000B2188;
-    _ZN3paf9PhHandler11KillTimerCBEi((s32) arg0, 0x01000009);
-    _ZN3paf9PhHandler11KillTimerCBEi((s32) arg0, 0x0100000A);
+    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x01000009);
+    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x0100000A);
     _ZN3paf8PhWidgetD2Ev(arg0);
 }
 #endif
@@ -173,40 +173,40 @@ void _ZN14Class_000B2040D1Ev(M2C_UNK **arg0) {
 #if FW_VERSION < 350
 void _ZN14Class_000B2040D0Ev(s32 **arg0) {
     *arg0 = &D_000B2040;
-    _ZN3paf9PhHandler11KillTimerCBEi((s32) arg0, 0x01000009);
-    _ZN3paf9PhHandler11KillTimerCBEi((s32) arg0, 0x0100000A);
+    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x01000009);
+    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x0100000A);
     _ZN3paf8PhWidgetD2Ev(arg0);
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
 #if FW_VERSION == 350
 void _ZN14Class_000B2040D0Ev(s32 **arg0) {
     *arg0 = &D_000B2188_v350;
-    _ZN3paf9PhHandler11KillTimerCBEi((s32) arg0, 0x01000009);
-    _ZN3paf9PhHandler11KillTimerCBEi((s32) arg0, 0x0100000A);
+    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x01000009);
+    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x0100000A);
     _ZN3paf8PhWidgetD2Ev(arg0);
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
 #if FW_VERSION == 351
 void _ZN14Class_000B2040D0Ev(s32 **arg0) {
     *arg0 = &D_000B2188_v351;
-    _ZN3paf9PhHandler11KillTimerCBEi((s32) arg0, 0x01000009);
-    _ZN3paf9PhHandler11KillTimerCBEi((s32) arg0, 0x0100000A);
+    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x01000009);
+    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x0100000A);
     _ZN3paf8PhWidgetD2Ev(arg0);
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
 #if FW_VERSION == 352
 void _ZN14Class_000B2040D0Ev(M2C_UNK **arg0) {
     *arg0 = &D_000B2188;
-    _ZN3paf9PhHandler11KillTimerCBEi((s32) arg0, 0x01000009);
-    _ZN3paf9PhHandler11KillTimerCBEi((s32) arg0, 0x0100000A);
+    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x01000009);
+    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x0100000A);
     _ZN3paf8PhWidgetD2Ev(arg0);
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
@@ -430,7 +430,7 @@ void _ZN14Class_000B2390D0Ev(void *arg0) {
     func_0003E5C8((s32) (arg0 + 0x6A0));
     func_00074998(arg0 + 0x1C);
     func_00074998(arg0 + 8);
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
@@ -449,7 +449,7 @@ void _ZN14Class_000B2390D0Ev(void *arg0) {
     func_0003E5C8((s32) (arg0 + 0x598));
     func_00074998(arg0 + 0x1C);
     func_00074998(arg0 + 8);
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
@@ -821,7 +821,7 @@ void func_000358B8(M2C_UNK **arg0) {
 #if FW_VERSION < 352
 void func_000358C8(s32 **arg0) {
     *arg0 = &D_000B24C0;
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
@@ -834,7 +834,7 @@ s32 func_00037628(void) {
 #if FW_VERSION == 352
 void func_000358C8(M2C_UNK **arg0) {
     *arg0 = &D_000B24C0;
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 
 s32 func_000358F0(void) {
@@ -880,7 +880,7 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", func_000359A8);
 void func_000359A8(M2C_UNK **arg0) {
     *arg0 = &D_000B24E0;
     func_000318D4((s32) arg0);
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
@@ -1007,7 +1007,7 @@ void func_00036170(struct Unk_func_00036170_0 *arg0) {
     arg0->unk0 = &D_000B25E0;
     scePaf_4729E549(arg0->unk6DC);
     func_000318D4((s32) arg0);
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
@@ -1744,7 +1744,7 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", func_00039EA8);
 void func_00039EA8(M2C_UNK **arg0) {
     *arg0 = &D_000B2870;
     func_0003E250((s32) arg0);
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
@@ -1924,7 +1924,7 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", func_0003A348);
 void func_0003A348(M2C_UNK **arg0) {
     *arg0 = &D_000B2960;
     func_000318D4((s32) arg0);
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
@@ -2114,13 +2114,13 @@ void func_0003BA48(s32 **arg0) {
     temp_v1 = M2C_FIELD(arg0, s32 *, 0x10);
     M2C_FIELD(arg0, s32 **, 0) = &D_000B2CE8;
     if (temp_v1 != 0) {
-        _ZdaPv(temp_v1);
+        operator delete[]((void *) (temp_v1));
         M2C_FIELD(arg0, s32 *, 0x10) = 0;
     }
     temp_v0 = M2C_FIELD(arg0, s32 *, 0x14);
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     if (temp_v0 != 0) {
-        _ZdaPv(temp_v0);
+        operator delete[]((void *) (temp_v0));
         M2C_FIELD(arg0, s32 *, 0x14) = 0;
     }
     _ZN14Class_000B27F8D2Ev(arg0);
@@ -2133,13 +2133,13 @@ void func_0003BA48(s32 **arg0) {
     temp_v1 = M2C_FIELD(arg0, s32 *, 0x10);
     M2C_FIELD(arg0, s32 **, 0) = &D_000B2B30;
     if (temp_v1 != 0) {
-        _ZdaPv(temp_v1);
+        operator delete[]((void *) (temp_v1));
         M2C_FIELD(arg0, s32 *, 0x10) = 0;
     }
     temp_v0 = M2C_FIELD(arg0, s32 *, 0x14);
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     if (temp_v0 != 0) {
-        _ZdaPv(temp_v0);
+        operator delete[]((void *) (temp_v0));
         M2C_FIELD(arg0, s32 *, 0x14) = 0;
     }
     _ZN14Class_000B27F8D2Ev(arg0);
@@ -2152,13 +2152,13 @@ void func_0003BAB8(s32 **arg0) {
     temp_v1 = M2C_FIELD(arg0, s32 *, 0x10);
     M2C_FIELD(arg0, s32 **, 0) = &D_000B2B30;
     if (temp_v1 != 0) {
-        _ZdaPv(temp_v1);
+        operator delete[]((void *) (temp_v1));
         M2C_FIELD(arg0, s32 *, 0x10) = 0;
     }
     temp_v0 = M2C_FIELD(arg0, s32 *, 0x14);
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     if (temp_v0 != 0) {
-        _ZdaPv(temp_v0);
+        operator delete[]((void *) (temp_v0));
         M2C_FIELD(arg0, s32 *, 0x14) = 0;
     }
     _ZN14Class_000B27F8D2Ev(arg0);
@@ -2171,17 +2171,17 @@ void func_0003BB28(s32 **arg0) {
     temp_v1 = M2C_FIELD(arg0, s32 *, 0x10);
     M2C_FIELD(arg0, s32 **, 0) = &D_000B2B30;
     if (temp_v1 != 0) {
-        _ZdaPv(temp_v1);
+        operator delete[]((void *) (temp_v1));
         M2C_FIELD(arg0, s32 *, 0x10) = 0;
     }
     temp_v0 = M2C_FIELD(arg0, s32 *, 0x14);
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     if (temp_v0 != 0) {
-        _ZdaPv(temp_v0);
+        operator delete[]((void *) (temp_v0));
         M2C_FIELD(arg0, s32 *, 0x14) = 0;
     }
     _ZN14Class_000B27F8D2Ev(arg0);
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
@@ -2193,13 +2193,13 @@ void func_0003D0F4(s32 **arg0) {
     temp_v1 = M2C_FIELD(arg0, s32 *, 0x10);
     M2C_FIELD(arg0, s32 **, 0) = &D_000B2CE8;
     if (temp_v1 != 0) {
-        _ZdaPv(temp_v1);
+        operator delete[]((void *) (temp_v1));
         M2C_FIELD(arg0, s32 *, 0x10) = 0;
     }
     temp_v0 = M2C_FIELD(arg0, s32 *, 0x14);
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     if (temp_v0 != 0) {
-        _ZdaPv(temp_v0);
+        operator delete[]((void *) (temp_v0));
         M2C_FIELD(arg0, s32 *, 0x14) = 0;
     }
     _ZN14Class_000B27F8D2Ev(arg0);
@@ -2212,17 +2212,17 @@ void func_0003D148(s32 **arg0) {
     temp_v1 = M2C_FIELD(arg0, s32 *, 0x10);
     M2C_FIELD(arg0, s32 **, 0) = &D_000B2CE8;
     if (temp_v1 != 0) {
-        _ZdaPv(temp_v1);
+        operator delete[]((void *) (temp_v1));
         M2C_FIELD(arg0, s32 *, 0x10) = 0;
     }
     temp_v0 = M2C_FIELD(arg0, s32 *, 0x14);
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     if (temp_v0 != 0) {
-        _ZdaPv(temp_v0);
+        operator delete[]((void *) (temp_v0));
         M2C_FIELD(arg0, s32 *, 0x14) = 0;
     }
     _ZN14Class_000B27F8D2Ev(arg0);
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
@@ -2384,7 +2384,7 @@ void func_0003D0A0(s32 **arg0) {
     temp_v1 = M2C_FIELD(arg0, s32 *, 0x10);
     M2C_FIELD(arg0, s32 **, 0) = &D_000B2CE8;
     if (temp_v1 != 0) {
-        _ZdaPv(temp_v1);
+        operator delete[]((void *) (temp_v1));
         M2C_FIELD(arg0, s32 *, 0x10) = 0;
     }
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
@@ -2397,7 +2397,7 @@ void func_0003D0F4(s32 **arg0) {
     temp_v1 = M2C_FIELD(arg0, s32 *, 0x10);
     M2C_FIELD(arg0, s32 **, 0) = &D_000B2CE8;
     if (temp_v1 != 0) {
-        _ZdaPv(temp_v1);
+        operator delete[]((void *) (temp_v1));
         M2C_FIELD(arg0, s32 *, 0x10) = 0;
     }
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
@@ -2410,12 +2410,12 @@ void func_0003D148(s32 **arg0) {
     temp_v1 = M2C_FIELD(arg0, s32 *, 0x10);
     M2C_FIELD(arg0, s32 **, 0) = &D_000B2CE8;
     if (temp_v1 != 0) {
-        _ZdaPv(temp_v1);
+        operator delete[]((void *) (temp_v1));
         M2C_FIELD(arg0, s32 *, 0x10) = 0;
     }
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     _ZN14Class_000B27F8D2Ev(arg0);
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", func_0003D1A4);
@@ -2513,7 +2513,7 @@ void func_0003D0A0(s32 **arg0) {
     temp_v1 = M2C_FIELD(arg0, s32 *, 0x10);
     M2C_FIELD(arg0, s32 **, 0) = &D_000B2CE8;
     if (temp_v1 != 0) {
-        _ZdaPv(temp_v1);
+        operator delete[]((void *) (temp_v1));
         M2C_FIELD(arg0, s32 *, 0x10) = 0;
     }
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
@@ -2526,7 +2526,7 @@ void func_0003D0F4(s32 **arg0) {
     temp_v1 = M2C_FIELD(arg0, s32 *, 0x10);
     M2C_FIELD(arg0, s32 **, 0) = &D_000B2CE8;
     if (temp_v1 != 0) {
-        _ZdaPv(temp_v1);
+        operator delete[]((void *) (temp_v1));
         M2C_FIELD(arg0, s32 *, 0x10) = 0;
     }
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
@@ -2539,12 +2539,12 @@ void func_0003D148(s32 **arg0) {
     temp_v1 = M2C_FIELD(arg0, s32 *, 0x10);
     M2C_FIELD(arg0, s32 **, 0) = &D_000B2CE8;
     if (temp_v1 != 0) {
-        _ZdaPv(temp_v1);
+        operator delete[]((void *) (temp_v1));
         M2C_FIELD(arg0, s32 *, 0x10) = 0;
     }
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     _ZN14Class_000B27F8D2Ev(arg0);
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_02FA08", D_000B2A7C);
@@ -2659,7 +2659,7 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", func_0003E2A0);
 void func_0003E2A0(M2C_UNK **arg0) {
     *arg0 = &D_000B2D20;
     func_000318D4((s32) arg0);
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
@@ -3089,13 +3089,13 @@ void func_00041838(M2C_UNK **arg0) {
 void func_00041860(s32 **arg0) {
     *arg0 = &D_000B2F00;
     func_00041904((s32) arg0);
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #else
 void func_00041860(M2C_UNK **arg0) {
     *arg0 = &D_000B2F00;
     func_00041904((s32) arg0);
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
@@ -3234,13 +3234,13 @@ void func_00042550(M2C_UNK **arg0) {
 void func_00042578(s32 **arg0) {
     *arg0 = &D_000B2F30;
     func_0004276C((Unk_func_0004276C_0 *) arg0);
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #else
 void func_00042578(M2C_UNK **arg0) {
     *arg0 = &D_000B2F30;
     func_0004276C((Unk_func_0004276C_0*) arg0);
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
@@ -3400,7 +3400,7 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", func_00043034);
 #if FW_VERSION < 350
 void func_000430C8(void *arg0) {
     if (D_000BD250 != 0) {
-        _ZN3vsh10FixedAlloc6UnlockEPKc(_ZN3vsh10FixedAlloc8InstanceEv(arg0), &D_000B2B98);
+        ((vsh::FixedAlloc *) (((s32) ((vsh::FixedAlloc *) (arg0))->vsh::FixedAlloc::Instance())))->vsh::FixedAlloc::Unlock((char const*) (&D_000B2B98));
         D_000BD250 = 0;
         D_000BD254 = 0;
         D_000BD258 = 0;
@@ -3409,7 +3409,7 @@ void func_000430C8(void *arg0) {
 #else
 void func_000430C8(void *arg0) {
     if (D_000BD250 != 0) {
-        _ZN3vsh10FixedAlloc6UnlockEPKc(_ZN3vsh10FixedAlloc8InstanceEv(arg0), &D_000B2F38);
+        ((vsh::FixedAlloc *) (((s32) ((vsh::FixedAlloc *) (arg0))->vsh::FixedAlloc::Instance())))->vsh::FixedAlloc::Unlock((char const*) (&D_000B2F38));
         D_000BD250 = 0;
         D_000BD254 = 0;
         D_000BD258 = 0;
