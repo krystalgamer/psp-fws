@@ -1,6 +1,6 @@
 /* compiler[201]: 1.6.1 */
 /* cflags[201]: -O2 */
-/* SDK rinit_001718.o (cc1 1.6.1), after psp-compiler-ground decomp_src/src/rinit/rinit_001718.c */
+/* newlib-1.12.0 libc/machine/mips/memset.c (BSD-style licence, see the newlib COPYING.NEWLIB), source as in src/rinit/rinit_001718.c */
 #include "common.h"
 
 #if FW_VERSION == 201

@@ -1,6 +1,6 @@
 /* compiler[201]: 1.6.1 */
 /* cflags[201]: -O2 */
-/* SDK rinit_008D68.o (cc1 1.6.1), after psp-compiler-ground decomp_src/src/rinit/rinit_008D68.c */
+/* newlib-1.12.0 libc/reent/fstatr.c (BSD-style licence, see the newlib COPYING.NEWLIB), source as in src/rinit/rinit_008D68.c */
 #include "common.h"
 
 #if FW_VERSION == 201
