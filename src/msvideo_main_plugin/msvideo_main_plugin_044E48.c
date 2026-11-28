@@ -6692,9 +6692,13 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_044E48", func_0006BB0C);
 #if FW_VERSION >= 310 && FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_044E48", func_0006BD68);
 
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin_044E48", func_0006BDB8);
+void func_0006BDB8(s32 arg0) {
+    func_0006B980(arg0 - 0x3C);
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin_044E48", func_0006BDD4);
+void func_0006BDD4(s32 arg0) {
+    func_0006B9B0(arg0 - 0x3C);
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_044E48", func_0006BE1C);
 
