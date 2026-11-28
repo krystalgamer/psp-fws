@@ -66,6 +66,7 @@ public:
     s32 HandleFocusSwitchEvent(paf::PhEvent*);
     void UpdateCameras();
     void * FindChild(char const*, int);
+    int UpdateState();
 };
 
 class View {

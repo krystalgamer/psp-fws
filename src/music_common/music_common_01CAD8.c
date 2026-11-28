@@ -32,7 +32,7 @@ void func_0001CB50(M2C_UNK **arg0) {
     *arg0 = &D_000202B0;
     func_0001CD88();
     *arg0 = &D_0001F8D8;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/music_common_01CAD8", func_0001CB94);

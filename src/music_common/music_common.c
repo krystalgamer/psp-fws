@@ -265,7 +265,7 @@ INCLUDE_ASM("nonmatchings/music_common", func_00001168);
 
 void func_00001178(M2C_UNK **arg0) {
     *arg0 = &D_0001C538;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -387,7 +387,7 @@ void music_common_F6EAB2FA(void) {
     s32 temp_v0;
 
     if (D_00016DFC == 0) {
-        temp_v0 = _Znwj(0x14);
+        temp_v0 = ((s32) operator new((unsigned int) (0x14)));
         func_000033B4(temp_v0);
         D_00016DFC = temp_v0;
     }
