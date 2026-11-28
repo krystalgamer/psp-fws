@@ -296,7 +296,13 @@ void func_0001F6A4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     func_0001F640(arg0, 0, arg1, arg2, arg3, arg4);
 }
 
+#if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/mcore_0199D0", func_0001F6D8);
+#else
+s32 func_0001F6D8(s32 arg0) {
+    return func_0001F174(arg0, (s32) &func_0001F220, 0);
+}
+#endif
 
 s32 func_0001F6FC(s32 arg0) {
     func_0000274C(arg0);
