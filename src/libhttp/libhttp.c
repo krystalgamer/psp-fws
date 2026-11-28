@@ -2780,7 +2780,63 @@ end:
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/libhttp", _try_resolve_hostname);
+int _try_resolve_hostname(SceHttpConn *connection) {
+    int ret;
+    long resolver_id = 0;
+    char *hostname;
+    void *resolver_buf = NULL;
+    u16 port;
+
+    if (connection->tmpl.use_netcnf == 1) {
+        ret = GetProxyInfoFromSystem(&connection->tmpl);
+        if (ret < 0) {
+            return ret;
+        }
+    }
+    if (connection->tmpl.proxy_status == 1) {
+        hostname = connection->tmpl.proxy_host;
+    } else {
+        hostname = (char *)connection->hostname;
+    }
+    ret = func_0000D94C(2, hostname, &connection->sin.sin_addr);
+    if (ret != 1) {
+        resolver_buf = _sceHttpMallocInternal(5000);
+        if (resolver_buf == NULL) {
+            ret = 0x80431022;
+            goto end;
+        }
+        ret = func_0000D954((int *)&resolver_id, resolver_buf, 5000);
+        if (ret < 0) {
+            goto end;
+        }
+        connection->status = 1;
+        connection->resolver_id = resolver_id;
+        ret = func_0000D964(resolver_id, hostname, &connection->sin.sin_addr,
+                                      connection->tmpl.resolver_timeo, connection->tmpl.resolver_retry);
+        connection->status = 2;
+        if (ret < 0) {
+            func_0000D95C(resolver_id);
+            goto end;
+        }
+        ret = func_0000D95C(resolver_id);
+        if (ret < 0) {
+            goto end;
+        }
+    }
+    connection->sin.sin_family = 2;
+    connection->resolved = 1;
+    if (connection->tmpl.proxy_status == 1) {
+        port = connection->tmpl.proxy_port;
+    } else {
+        port = connection->port;
+    }
+    connection->sin.sin_port = __builtin_allegrex_wsbh(port);
+end:
+    if (resolver_buf != NULL) {
+        _sceHttpFreeInternal(resolver_buf);
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
@@ -2808,7 +2864,32 @@ end:
 }
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || (FW_VERSION >= 201 && FW_VERSION < 282)
+#if FW_VERSION == 102
+int func_0000786C(SceHttpAuth100 *auth, unsigned char *header, SceSize size) {
+    unsigned char *value = NULL;
+    SceSize len;
+    int proxy = 0;
+    int ret;
+
+    ret = func_0000D7E4(header, size, (const unsigned char *)"WWW-Authenticate", &value, &len);
+    if (ret < 0) {
+        proxy = 1;
+        ret = func_0000D7E4(header, size, (const unsigned char *)"Proxy-WWW-Authenticate", &value, &len);
+        if (ret < 0) {
+            ret = 0x80431025;
+            goto end;
+        }
+    }
+    ret = func_00007918(auth, value, len);
+    if (ret >= 0) {
+        auth->proxy = proxy;
+    }
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 103 || (FW_VERSION >= 201 && FW_VERSION < 282)
 INCLUDE_ASM("nonmatchings/libhttp", func_0000786C);
 #endif
 
@@ -3712,7 +3793,33 @@ int sceHttpsEnd(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/libhttp", sceHttpsEnd);
+int sceHttpsEnd(void) {
+    int i;
+    int ret = 0x80431001;
+
+    if (D_0000F194 == 1) {
+        if (D_0000F19C != NULL) {
+            for (i = 0; i < D_0000F198; i++) {
+                if (D_0000F19C[i] != NULL) {
+                    SSLCERT_free(D_0000F19C[i]);
+                }
+            }
+            func_00006388(D_0000F19C);
+            D_0000F19C = NULL;
+        }
+        if (D_0000E0B0 != NULL) {
+            SSLCERT_free(D_0000E0B0);
+            D_0000E0B0 = NULL;
+        }
+        if (D_0000E0B4 != NULL) {
+            EVP_PKEY_free(D_0000E0B4);
+            D_0000E0B4 = NULL;
+        }
+        D_0000F194 = 0;
+        ret = 0;
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 282
