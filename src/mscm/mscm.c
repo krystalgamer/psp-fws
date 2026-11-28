@@ -3306,8 +3306,22 @@ s32 func_00005E58(s32 slot, s32 on) {
 }
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/mscm", func_00005EB0);
+#endif
+
+#if FW_VERSION == 100
+s32 func_00005EB0(s32 slot) {
+    s32 var_v1;
+
+    var_v1 = 0x80220081;
+    if (slot == 0) {
+        sceSysregMsifResetEnable(slot);
+        sceSysregMsifResetDisable(0);
+        var_v1 = 0;
+    }
+    return var_v1;
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282

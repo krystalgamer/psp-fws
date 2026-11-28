@@ -1,6 +1,8 @@
 {
  "funcs": {
   "_sceMScmGetCLDMHelper": "s32 _sceMScmGetCLDMHelper(s32 slot, s32 n, SceMScmCLDMInfo **out);",
+  "_sceMScmIomanExit": "s32 _sceMScmIomanExit(void *arg);",
+  "_sceMScmIomanOpen": "s32 _sceMScmIomanOpen(SceIoIob *iob);",
   "_sceMScmReinitializeHC": "s32 _sceMScmReinitializeHC(s32 slot);",
   "func_00000000": "s32 func_00000000(s32 slot);",
   "func_000000AC": "s32 func_000000AC(s32 slot);",
@@ -68,6 +70,7 @@
   "func_0000652C": "s32 func_0000652C(s32, s32);",
   "func_000066DC": "s32 func_000066DC(SceMScmHC *hc);",
   "func_00006704": "s32 func_00006704(SceMScmHC *hc, s32 arg1);",
+  "module_reboot_before": "s32 module_reboot_before(void);",
   "sceKernelChangeThreadPriority": "s32 sceKernelChangeThreadPriority(u32, s32);",
   "sceKernelClearEventFlag": "s32 sceKernelClearEventFlag(u32, u32);",
   "sceKernelDelayThread": "s32 sceKernelDelayThread(u32);",
@@ -77,6 +80,7 @@
   "sceKernelGetThreadCurrentPriority": "s32 sceKernelGetThreadCurrentPriority(void);",
   "sceKernelReleaseIntrHandler": "M2C_UNK sceKernelReleaseIntrHandler(M2C_UNK);",
   "sceMScmClearALEvents": "s32 sceMScmClearALEvents(SceMScmHC *hc);",
+  "sceMScmDetachCLD": "s32 sceMScmDetachCLD(s32 slot, SceMScmCLD *cld);",
   "sceMScmGetCLDM": "s32 sceMScmGetCLDM(s32 slot, s32 n, SceMScmCLDMInfo *out);",
   "sceMScmGetRegisteredCLDMCount": "s32 sceMScmGetRegisteredCLDMCount(s32 slot);",
   "sceMScmGetSlotPower": "s32 sceMScmGetSlotPower(SceMScmHC *hc, s32 *out);",
@@ -88,6 +92,7 @@
   "sceMScmIconResetIcon": "void sceMScmIconResetIcon(SceMScmHC *hc);",
   "sceMScmIconStartUcode": "s32 sceMScmIconStartUcode(SceMScmHC *hc, u32 addr);",
   "sceMScmIconStopUcode": "s32 sceMScmIconStopUcode(SceMScmHC *hc);",
+  "sceMScmQueryMSCMStatus": "s32 sceMScmQueryMSCMStatus(s32 slot, s32 *out);",
   "sceMScmReadDataPIO": "s32 sceMScmReadDataPIO(SceMScmHC *hc, u8 *buf, s32 size, s32 timeout);",
   "sceMScmReadMSReg": "s32 sceMScmReadMSReg(SceMScmHC *hc, s32 addr, s32 size, u8 *buf, s32 force, s32 timeout);",
   "sceMScmReadMSRegHelper": "s32 sceMScmReadMSRegHelper(SceMScmHC *hc, u8 *buf, s32 size, s32 timeout);",
@@ -100,6 +105,7 @@
   "sceMScmSetPullDownReg": "s32 sceMScmSetPullDownReg(s32 slot, s32 on);",
   "sceMScmSetPullDownRegByDesc": "s32 sceMScmSetPullDownRegByDesc(SceMScmHC *hc, s32 on);",
   "sceMScmSetSlotPower": "s32 sceMScmSetSlotPower(SceMScmHC *hc, s32 on);",
+  "sceMScmStopModule": "s32 sceMScmStopModule(SceSize args, void *argp);",
   "sceMScmTPCExSetCmd": "s32 sceMScmTPCExSetCmd(SceMScmHC *hc, u8 cmd, s8 *arg, u8 *intr, s32 timeout);",
   "sceMScmTPCExSetCmdHelper": "s32 sceMScmTPCExSetCmdHelper(SceMScmHC *hc, u8 cmd, s8 *arg, s32 timeout);",
   "sceMScmTPCGetInt": "s32 sceMScmTPCGetInt(SceMScmHC *hc, u8 *intr, s32 mode, s32 timeout);",
@@ -118,7 +124,9 @@
   "sceMScmWriteMSRegHelper": "s32 sceMScmWriteMSRegHelper(SceMScmHC *hc, u8 *buf, s32 size, s32 timeout);",
   "sceMScm_driver_D6DB3199": "s32 sceMScm_driver_D6DB3199(SceMScmHC *hc, s32 *arg1, s32 *arg2, s32 *arg3);",
   "sceSysregMsifIoDisable": "M2C_UNK sceSysregMsifIoDisable(s32);",
-  "sceSysregMsifIoEnable": "M2C_UNK sceSysregMsifIoEnable(s32);"
+  "sceSysregMsifIoEnable": "M2C_UNK sceSysregMsifIoEnable(s32);",
+  "sceSysregMsifResetDisable": "s32 sceSysregMsifResetDisable(s32);",
+  "sceSysregMsifResetEnable": "s32 sceSysregMsifResetEnable(s32);"
  },
  "types": {
   "SceIoIob": "/* iofilemgr file descriptor block (leading fields only; see src/iofilemgr) */\ntypedef struct SceIoIob {\n    s32 i_flgs;     /* 0x0 */\n    s32 i_unit;     /* 0x4 */\n    void *i_de;     /* 0x8 */\n    s32 d_type;     /* 0xC */\n    void *i_private; /* 0x10 */\n} SceIoIob;",

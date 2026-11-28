@@ -220,6 +220,8 @@ extern SceUID g_notifyCb[1][32]; /* notify callbacks (devctl register) */
 extern SceUID g_notifyEvf[1][32]; /* notify event flags (devctl register) */
 
 s32 _sceMScmGetCLDMHelper(s32 slot, s32 n, SceMScmCLDMInfo **out);
+s32 _sceMScmIomanExit(void *arg);
+s32 _sceMScmIomanOpen(SceIoIob *iob);
 s32 _sceMScmReinitializeHC(s32 slot);
 s32 func_00000000(s32 slot);
 s32 func_000000AC(s32 slot);
@@ -287,6 +289,7 @@ s32 func_000064D8(s32 slot, s32 *out);
 s32 func_0000652C(s32, s32);
 s32 func_000066DC(SceMScmHC *hc);
 s32 func_00006704(SceMScmHC *hc, s32 arg1);
+s32 module_reboot_before(void);
 s32 sceKernelChangeThreadPriority(u32, s32);
 s32 sceKernelClearEventFlag(u32, u32);
 s32 sceKernelDelayThread(u32);
@@ -296,6 +299,7 @@ u64 sceKernelGetSystemTimeWide(void);
 s32 sceKernelGetThreadCurrentPriority(void);
 M2C_UNK sceKernelReleaseIntrHandler(M2C_UNK);
 s32 sceMScmClearALEvents(SceMScmHC *hc);
+s32 sceMScmDetachCLD(s32 slot, SceMScmCLD *cld);
 s32 sceMScmGetCLDM(s32 slot, s32 n, SceMScmCLDMInfo *out);
 s32 sceMScmGetRegisteredCLDMCount(s32 slot);
 s32 sceMScmGetSlotPower(SceMScmHC *hc, s32 *out);
@@ -307,6 +311,7 @@ s32 sceMScmIconLoadUcode(SceMScmHC *hc, u32 addr, u16 *code, s32 count);
 void sceMScmIconResetIcon(SceMScmHC *hc);
 s32 sceMScmIconStartUcode(SceMScmHC *hc, u32 addr);
 s32 sceMScmIconStopUcode(SceMScmHC *hc);
+s32 sceMScmQueryMSCMStatus(s32 slot, s32 *out);
 s32 sceMScmReadDataPIO(SceMScmHC *hc, u8 *buf, s32 size, s32 timeout);
 s32 sceMScmReadMSReg(SceMScmHC *hc, s32 addr, s32 size, u8 *buf, s32 force, s32 timeout);
 s32 sceMScmReadMSRegHelper(SceMScmHC *hc, u8 *buf, s32 size, s32 timeout);
@@ -319,6 +324,7 @@ s32 sceMScmSetHCTransferMode(SceMScmHC *hc, s32 a, s32 b, s32 c);
 s32 sceMScmSetPullDownReg(s32 slot, s32 on);
 s32 sceMScmSetPullDownRegByDesc(SceMScmHC *hc, s32 on);
 s32 sceMScmSetSlotPower(SceMScmHC *hc, s32 on);
+s32 sceMScmStopModule(SceSize args, void *argp);
 s32 sceMScmTPCExSetCmd(SceMScmHC *hc, u8 cmd, s8 *arg, u8 *intr, s32 timeout);
 s32 sceMScmTPCExSetCmdHelper(SceMScmHC *hc, u8 cmd, s8 *arg, s32 timeout);
 s32 sceMScmTPCGetInt(SceMScmHC *hc, u8 *intr, s32 mode, s32 timeout);
@@ -338,5 +344,7 @@ s32 sceMScmWriteMSRegHelper(SceMScmHC *hc, u8 *buf, s32 size, s32 timeout);
 s32 sceMScm_driver_D6DB3199(SceMScmHC *hc, s32 *arg1, s32 *arg2, s32 *arg3);
 M2C_UNK sceSysregMsifIoDisable(s32);
 M2C_UNK sceSysregMsifIoEnable(s32);
+s32 sceSysregMsifResetDisable(s32);
+s32 sceSysregMsifResetEnable(s32);
 
 #endif
