@@ -165,11 +165,7 @@ s32 func_0003CBB0(void) {
 }
 #endif
 
-#if FW_VERSION >= 311
-INCLUDE_ASM("nonmatchings/lftv_middleware_03BBB8", func_0003CBB0);
-#endif
-
-#if FW_VERSION == 303
+#if FW_VERSION >= 303 && FW_VERSION < 352
 s32 func_0003CBB0(void) {
     s32 temp_v0;
 
@@ -180,4 +176,8 @@ s32 func_0003CBB0(void) {
     }
     return temp_v0;
 }
+#endif
+
+#if FW_VERSION == 352
+INCLUDE_ASM("nonmatchings/lftv_middleware_03BBB8", func_0003CBB0);
 #endif

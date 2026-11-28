@@ -267,13 +267,7 @@ void sceVshLftvMw_AEAC8F33(void) {
 void sceVshLftvMw_2B27ADF6(void) {
     func_000031E8(func_00003300(D_0005B6BC));
 }
-#endif
 
-#if FW_VERSION >= 311
-INCLUDE_ASM("nonmatchings/lftv_middleware_000300", sceVshLftvMw_657DD3BE);
-#endif
-
-#if FW_VERSION == 303
 void sceVshLftvMw_657DD3BE(void) {
     func_00003210(func_00003300(D_0005B6BC));
 }
