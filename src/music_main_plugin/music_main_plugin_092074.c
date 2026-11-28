@@ -1292,11 +1292,32 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_00088FAC);
 INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_0008A294);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_0008900C);
+#endif
 
+#if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_0008A2EC);
+#endif
 
+#if FW_VERSION == 260
+void func_0008A2EC(s32 **arg0) {
+    *arg0 = &D_00097FB0;
+    _ZN14Class_00097CF0D2Ev();
+}
+#endif
+
+#if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_0008905C);
+#endif
 
+#if FW_VERSION == 260
+void func_0008905C(s32 **arg0) {
+    *arg0 = &D_00097FB0;
+    _ZN14Class_00097CF0D2Ev();
+    _ZdlPv(arg0);
+}
+#endif
+
+#if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_00089094);
 #endif
 
