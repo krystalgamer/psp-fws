@@ -8469,7 +8469,7 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00019D98);
 
 void func_00019DE8(void) {
     func_00019D58();
-    _ZN3vsh26ShowButtonNavigation_EnterEb(0);
+    vsh::ShowButtonNavigation_Enter((bool) 0);
 }
 #endif
 

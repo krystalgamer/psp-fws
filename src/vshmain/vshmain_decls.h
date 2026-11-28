@@ -11,6 +11,14 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
+extern "C++" {
+namespace vsh {
+    int ShowButtonNavigation_Enter(bool);
+}
+}
+#endif
+
+#ifdef __cplusplus
 class PageManager {
 public:
     void Clear();
@@ -715,7 +723,6 @@ M2C_UNK _ZN3vsh13MessageDialog10HideDeleteEv(s32);
 void _ZN3vsh15RaiseFatalErrorENS_14FatalErrorTypeE(s32 arg0);
 void _ZN3vsh15RaiseFatalErrorEj(s32 arg0);
 M2C_UNK _ZN3vsh19DeallocateCccBufferEv(void);
-M2C_UNK _ZN3vsh26ShowButtonNavigation_EnterEb(M2C_UNK);
 M2C_UNK _ZN3vsh9PowerLockC1Ei(void *, M2C_UNK);
 M2C_UNK _ZN3vsh9PowerLockD1Ev(void *);
 void **_ZNK3paf4View10FindWidgetEPKc(s32, const char *);
