@@ -10,9 +10,9 @@ void func_00001F84(void) {
     struct Unk_func_00001F84_temp_v0_2 *temp_v0_2;
 
     D_00065E18 = 0;
-    temp_v0 = _ZN3paf4View4FindEPKc(&D_000615CC);
+    temp_v0 = ((s32) paf::View::Find((char const*) (&D_000615CC)));
     if (temp_v0 != 0) {
-        temp_v0_2 = _ZNK3paf4View12GetInterfaceEi(temp_v0, 1);
+        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
         if (temp_v0_2 != NULL) {
             D_00065E18 = temp_v0_2->unk30();
         }
@@ -35,7 +35,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_0000230C);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_000024A8);
 
 void func_00002844(s32 arg0) {
-    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_00065C8C);
+    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_00065C8C));
 }
 
 void func_00002868(s32 *arg0, s32 arg1) {

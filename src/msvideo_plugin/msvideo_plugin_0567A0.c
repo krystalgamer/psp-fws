@@ -438,7 +438,7 @@ void _ZN14Class_000657F8C2Ev(struct Unk_func_00059F54_0 *arg0) {
     arg0->unk78C = 0;
     sce_paf_private_memset((u8 *)arg0 + 4, 0, 0x74);
     sce_paf_private_memset((u8 *)arg0 + 0x78, 0, 0x708);
-    temp_v0 = _Znaj(0xD000);
+    temp_v0 = ((s32) operator new[]((unsigned int) (0xD000)));
     arg0->unk780 = temp_v0;
     arg0->unk784 = 0x400;
 }
@@ -454,7 +454,7 @@ void _ZN14Class_000657F8C1Ev(struct Unk_func_00059FCC_0 *arg0) {
     arg0->unk78C = 0;
     sce_paf_private_memset((u8 *)arg0 + 4, 0, 0x74);
     sce_paf_private_memset((u8 *)arg0 + 0x78, 0, 0x708);
-    temp_v0 = _Znaj(0xD000);
+    temp_v0 = ((s32) operator new[]((unsigned int) (0xD000)));
     arg0->unk780 = temp_v0;
     arg0->unk784 = 0x400;
 }
@@ -469,7 +469,7 @@ void _ZN14Class_000657F8D1Ev(struct Unk_func_0005A084_0 *arg0) {
     if (temp_a1 == 0) {
 
     } else {
-        _ZdaPv(temp_a1);
+        operator delete[]((void *) (temp_a1));
     }
 }
 
@@ -479,9 +479,9 @@ void _ZN14Class_000657F8D0Ev(s32 **arg0) {
     temp_v1 = M2C_FIELD(arg0, s32 *, 0x780);
     M2C_FIELD(arg0, s32 **, 0) = &D_000657F8;
     if (temp_v1 != 0) {
-        _ZdaPv(temp_v1);
+        operator delete[]((void *) (temp_v1));
     }
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -800,7 +800,7 @@ void func_000418A4(void *arg0) {
             do {
                 temp_s0 = M2C_FIELD(var_v0, s32 ***, 8);
                 if (var_v0 != NULL) {
-                    _ZdlPv(var_v0);
+                    operator delete((void *) (var_v0));
                 }
                 var_v0 = temp_s0;
             } while (temp_s0 != NULL);
@@ -819,7 +819,7 @@ void func_000418FC(void *arg0) {
             do {
                 temp_s0 = M2C_FIELD(var_v0, s32 ***, 8);
                 if (var_v0 != NULL) {
-                    _ZdlPv(var_v0);
+                    operator delete((void *) (var_v0));
                 }
                 var_v0 = temp_s0;
             } while (temp_s0 != NULL);

@@ -18,6 +18,25 @@ namespace vsh {
     int ShowButtonNavigation_Enter(bool);
 }
 }
+namespace vsh {
+class MessageDialog {
+public:
+    int HideDelete();
+};
+}
+namespace paf {
+class PhApplication {
+public:
+    static int FinishDispList();
+    static int StartDispList();
+};
+}
+namespace paf {
+class PhHandler {
+public:
+    int KillTimerCB(int);
+};
+}
 #endif
 
 #ifdef __cplusplus
@@ -2094,6 +2113,9 @@ typedef struct Class_00064420 Class_00064420;
 typedef struct Class_000657F8 Class_000657F8;
 typedef struct Class_000658B0 Class_000658B0;
 typedef struct Class_00065968 Class_00065968;
+typedef struct MessageDialog MessageDialog;
+typedef struct PhApplication PhApplication;
+typedef struct PhHandler PhHandler;
 struct Class_00061BA0 {
     void *vptr;
 };
@@ -2116,6 +2138,15 @@ struct Class_000658B0 {
     void *vptr;
 };
 struct Class_00065968 {
+    void *vptr;
+};
+struct MessageDialog {
+    void *vptr;
+};
+struct PhApplication {
+    void *vptr;
+};
+struct PhHandler {
     void *vptr;
 };
 #endif
@@ -2249,39 +2280,22 @@ void _ZN14Class_000658B0D1Ev(M2C_UNK **arg0);
 void _ZN14Class_000658B0D2Ev(M2C_UNK **arg0);
 void _ZN14Class_00065968D1Ev(M2C_UNK **arg0);
 void _ZN14Class_00065968D2Ev(M2C_UNK **arg0);
-M2C_UNK _ZN3paf13PhApplication13StartDispListEv(void);
-M2C_UNK _ZN3paf13PhApplication14FinishDispListEv(void);
-M2C_UNK _ZN3paf4View12PageActivateEPv(s32, s32);
-s32 _ZN3paf4View4FindEPKc(M2C_UNK *);
-M2C_UNK _ZN3paf4View8PageOpenEPvii(s32, s32, M2C_UNK, M2C_UNK);
-M2C_UNK _ZN3paf4View9PageCloseEPv(s32, s32);
-s32 _ZN3paf6Module12SetInterfaceEiPv(s32, s32, s32);
 s32 _ZN3paf7Surface4LockEv(void *);
 M2C_UNK _ZN3paf7Surface6UnlockEv(void *);
 M2C_UNK _ZN3paf8PhButtonD2Ev(M2C_UNK **);
 s32 _ZN3paf8PhWidget9FindChildEPKci(s32, M2C_UNK *, M2C_UNK);
 M2C_UNK _ZN3paf8PhWidgetD2Ev(M2C_UNK **);
-s32 _ZN3paf9PhHandler11KillTimerCBEi(s32, s32);
 M2C_UNK _ZN3paf9PhSRender8SetStyleEiRK4vec4(s32);
 M2C_UNK _ZN3paf9PhSRender8SetStyleEif(s32);
 M2C_UNK _ZN3paf9PhSRender8SetStyleEii(s32);
-M2C_UNK _ZN3vsh10OptionMenu4HideEv(void);
-M2C_UNK _ZN3vsh10OptionMenu4ShowEv(void);
-M2C_UNK _ZN3vsh10OptionMenu5CloseEPN3paf4ViewEPKcS5_(s32, s32, M2C_UNK);
-M2C_UNK _ZN3vsh13MessageDialog10HideDeleteEv(s32);
 s32 _ZN3vsh14GetString_BackE6Locale(M2C_UNK);
 s32 _ZN3vsh15GetString_EnterE6Locale(M2C_UNK);
 M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
 M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);
-void *_ZNK3paf4View12GetInterfaceEi(s32, M2C_UNK);
 M2C_UNK _ZNK3paf9PhSRender8GetStyleEiR4vec4(s32);
 M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRb(s32);
 M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRf(s32);
 M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRi(s32);
-M2C_UNK _ZdaPv(s32);
-M2C_UNK _ZdlPv(M2C_UNK **);
-s32 _Znaj(M2C_UNK);
-s32 _Znwj(M2C_UNK);
 M2C_UNK func_00000000(...);
 s32 func_000004F8(void);
 s32 func_00000AD0(void);

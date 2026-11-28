@@ -644,7 +644,7 @@ void func_0001842C(M2C_UNK **arg0) {
 
 void func_0001843C(s32 **arg0) {
     *arg0 = &D_00063588;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 #if FW_VERSION < 201
@@ -1031,7 +1031,7 @@ void func_000186B8(M2C_UNK **arg0) {
 
 void func_000186C8(s32 **arg0) {
     *arg0 = &D_000636E0;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 #if FW_VERSION < 201

@@ -288,7 +288,7 @@ void func_00006D98(struct Unk_func_00006D98_0 *arg0) {
         if (temp_v0 == 0) {
 
         } else {
-            _ZN3paf4View8PageOpenEPvii(temp_v1, temp_v0, 0, 0);
+            ((paf::View *) (temp_v1))->paf::View::PageOpen((void*) (temp_v0), 0, 0);
         }
     }
 }
@@ -303,7 +303,7 @@ void func_00006DE0(struct Unk_func_00006DE0_0 *arg0) {
         if (temp_v0 == 0) {
 
         } else {
-            _ZN3paf4View9PageCloseEPv(temp_v1, temp_v0);
+            ((paf::View *) (temp_v1))->paf::View::PageClose((void*) (temp_v0));
         }
     }
 }
@@ -327,7 +327,7 @@ void func_00006E28(struct Unk_func_00006E28_0 *arg0) {
         if (temp_v0 == 0) {
 
         } else {
-            _ZN3paf4View12PageActivateEPv(temp_v1, temp_v0);
+            ((paf::View *) (temp_v1))->paf::View::PageActivate((void*) (temp_v0));
         }
     }
 }
@@ -353,7 +353,7 @@ void func_00006F00(s32 **arg0) {
     *arg0 = &D_00061AA8;
     D_00065FB0 = 0;
     _ZN14Class_00062640D2Ev((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -362,7 +362,7 @@ void func_00006F00(s32 **arg0) {
     *arg0 = &D_00061AA8;
     D_00065FB0 = 0;
     func_0000EC84((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -393,7 +393,7 @@ void func_0000707C(s32 **arg0) {
     *arg0 = &D_00061BA0;
     D_00065FB4 = 0;
     func_0000EC84((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -462,15 +462,15 @@ void func_0000788C(struct Unk_func_0000788C_0 *arg0) {
 #endif
 
 void func_000078C8(struct Unk_func_000078C8_0 *arg0) {
-    _ZN3vsh10OptionMenu5CloseEPN3paf4ViewEPKcS5_(arg0->unk4, arg0->unk8, 0);
+    vsh::OptionMenu::Close((paf::View*) (arg0->unk4), (char const*) (arg0->unk8), (char const*) (0));
 }
 
 void func_000078EC(void) {
-    _ZN3vsh10OptionMenu4ShowEv();
+    vsh::OptionMenu::Show();
 }
 
 void func_00007908(void) {
-    _ZN3vsh10OptionMenu4HideEv();
+    vsh::OptionMenu::Hide();
 }
 
 void func_00007924(struct Unk_func_00007924_0 *arg0) {
@@ -538,7 +538,7 @@ void func_00008064(s32 **arg0) {
     *arg0 = &D_00061C48;
     D_00065FB8 = 0;
     _ZN14Class_00062640D2Ev((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -547,7 +547,7 @@ void func_00008064(s32 **arg0) {
     *arg0 = &D_00061C48;
     D_00065FB8 = 0;
     func_0000EC84((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -578,7 +578,7 @@ void func_000081F8(s32 **arg0) {
     *arg0 = &D_00061CC8;
     D_00065FBC = 0;
     func_0000EC84((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -805,7 +805,7 @@ void func_0000936C(s32 **arg0) {
     *arg0 = &D_00062138;
     D_00065FC0 = 0;
     _ZN14Class_00062640D2Ev((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -814,7 +814,7 @@ void func_0000936C(s32 **arg0) {
     *arg0 = &D_00062138;
     D_00065FC0 = 0;
     func_0000EC84((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 void func_000093AC(void) {
@@ -845,7 +845,7 @@ void func_000093BC(s32 **arg0) {
 void func_000093E4(s32 **arg0) {
     *arg0 = &D_00062138;
     _ZN14Class_00062640D2Ev((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -853,7 +853,7 @@ void func_000093E4(s32 **arg0) {
 void func_000093E4(s32 **arg0) {
     *arg0 = &D_00062138;
     func_0000EC84((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -887,7 +887,7 @@ void func_00009594(s32 **arg0) {
     M2C_FIELD(arg0, s32 **, 0) = &D_00062180;
     sceKernelDeleteSema(M2C_FIELD(arg0, s32 *, 0x3C));
     M2C_FIELD(arg0, s32 **, 0) = &D_000621A8;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000095DC);
@@ -914,7 +914,7 @@ void func_00009A58(s32 **arg0) {
 
 void func_00009A68(s32 **arg0) {
     *arg0 = &D_000621A8;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 s32 func_00009A90(void) {
@@ -1671,7 +1671,7 @@ void func_0000F5F0(s32 **arg0) {
     *arg0 = &D_00062138;
     D_000663F8 = NULL;
     _ZN14Class_00062640D2Ev((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -1680,7 +1680,7 @@ void func_0000F5F0(s32 **arg0) {
     *arg0 = &D_00062138;
     D_000663F8 = NULL;
     func_0000EC84((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -1883,17 +1883,17 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D518);
 
 void func_0000D638(s32 **arg0) {
     *arg0 = &D_00047050;
-    _ZN3paf9PhHandler11KillTimerCBEi((s32) arg0, 0x01000009);
-    _ZN3paf9PhHandler11KillTimerCBEi((s32) arg0, 0x0100000A);
+    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x01000009);
+    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x0100000A);
     _ZN3paf8PhWidgetD2Ev(arg0);
 }
 
 void func_0000D688(s32 **arg0) {
     *arg0 = &D_00047050;
-    _ZN3paf9PhHandler11KillTimerCBEi((s32) arg0, 0x01000009);
-    _ZN3paf9PhHandler11KillTimerCBEi((s32) arg0, 0x0100000A);
+    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x01000009);
+    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x0100000A);
     _ZN3paf8PhWidgetD2Ev(arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D6E0);
@@ -1960,7 +1960,7 @@ void func_0000DA48(s32 **arg0) {
 
 void func_0000DA58(s32 **arg0) {
     *arg0 = &D_00047120;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 s32 func_0000DA80(void *arg0) {
@@ -2015,17 +2015,17 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0001028C);
 
 void func_0001068C(s32 **arg0) {
     *arg0 = &D_000628C0;
-    _ZN3paf9PhHandler11KillTimerCBEi((s32) arg0, 0x01000009);
-    _ZN3paf9PhHandler11KillTimerCBEi((s32) arg0, 0x0100000A);
+    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x01000009);
+    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x0100000A);
     _ZN3paf8PhWidgetD2Ev(arg0);
 }
 
 void func_000106DC(s32 **arg0) {
     *arg0 = &D_000628C0;
-    _ZN3paf9PhHandler11KillTimerCBEi((s32) arg0, 0x01000009);
-    _ZN3paf9PhHandler11KillTimerCBEi((s32) arg0, 0x0100000A);
+    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x01000009);
+    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x0100000A);
     _ZN3paf8PhWidgetD2Ev(arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00010734);
@@ -2103,7 +2103,7 @@ void func_00011710(M2C_UNK **arg0) {
 
 void func_00011720(s32 **arg0) {
     *arg0 = &D_00062A70;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00011748);
@@ -2128,7 +2128,7 @@ void func_000117BC(s32 **arg0) {
     *arg0 = &D_00062998;
     func_00006A14((s32) ((u8 *) arg0 + 0x334));
     _ZN3paf8PhButtonD2Ev(arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00011800);

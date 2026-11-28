@@ -113,7 +113,7 @@ void func_000307C0(s32 **arg0) {
         func_00030AF8(temp_v1);
     }
     func_000245A8((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -131,7 +131,7 @@ void func_000307C0(s32 **arg0) {
         func_000267C8(temp_v1);
     }
     func_000245A8((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -140,7 +140,7 @@ void func_000307C0(s32 **arg0) {
     M2C_FIELD(arg0, s32 **, 0) = &D_00065060;
     func_000267C8(M2C_FIELD(arg0, s32 *, 0x38));
     func_000245A8((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_030680", D_00048EB0);
