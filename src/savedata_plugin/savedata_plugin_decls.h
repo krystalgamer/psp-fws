@@ -730,6 +730,7 @@ extern s32 D_00022F0C;
 extern M2C_UNK D_00022F1C;
 extern struct D_00023028_s D_00023028;
 extern M2C_UNK D_00023078;
+extern M2C_UNK D_00023634;
 extern M2C_UNK func_000010A0;
 extern M2C_UNK func_000011A8;
 extern M2C_UNK func_00004980;

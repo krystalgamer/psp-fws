@@ -265,7 +265,9 @@ void func_00000348(s32 arg0) {
     _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_00022E0C);
 }
 #else
-INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000348);
+void func_00000348(s32 arg0) {
+    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_00023634);
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000036C);
