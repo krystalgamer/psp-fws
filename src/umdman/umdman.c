@@ -31,9 +31,32 @@ INCLUDE_ASM("nonmatchings/umdman", func_000003B0);
 INCLUDE_ASM("nonmatchings/umdman", func_000001C8);
 
 INCLUDE_ASM("nonmatchings/umdman", func_00000270);
+#endif
 
+#if FW_VERSION == 100
+s32 sceUmdManUMDDriveStart(void) {
+    s32 evf;
+
+    func_0000272C();
+    func_00002714();
+    evf = func_00002738();
+    sceKernelSetEventFlag(sceUmd_0F7E578A(), 0x40000);
+    if (func_0000222C() != 0) {
+        sceUmdMan_driver_7E2A680C(0x40);
+        sceKernelSetEventFlag(evf, 0x40);
+    } else {
+        sceUmdMan_driver_7E2A680C(0x800);
+        sceKernelSetEventFlag(evf, 0x800);
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManUMDDriveStart);
+#endif
 
+#if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManSyncState);
 #endif
 
@@ -462,7 +485,23 @@ INCLUDE_ASM("nonmatchings/umdman", func_00001C00);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/umdman", func_00001A44);
+s32 func_00001A44(void) {
+    s32 dipsw = sceKernelDipswAll();
+
+    sceAta_driver_B5982381();
+    if ((dipsw & 0x10000) != 0) {
+        sceUmd_F8FD25E7();
+        sceUmdUnRegisterActivateDVDCallBack();
+    } else {
+        sceUmdUnRegisterGetUMDInfoCallBack();
+    }
+    sceUmdUnRegisterPowerOnOffUMDCallBack();
+    sceUmdUnRegisterGetUMDPowerOnOffCallBack();
+    sceUmdUnRegisterInsertEjectUMDCallBack(D_0000E960);
+    sceUmdUnRegisterSuspendResumeUMDCallBack(D_0000E980);
+    sceUmdUnRegisterSuspendResumeUMDCallBack(D_0000E970);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
