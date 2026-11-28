@@ -876,13 +876,93 @@ INCLUDE_ASM("nonmatchings/umdman", func_00002178);
 
 #if FW_VERSION < 150 || (FW_VERSION >= 201 && FW_VERSION < 271)
 INCLUDE_ASM("nonmatchings/umdman", func_00002358);
+#endif
 
+#if FW_VERSION < 150
+s32 func_0000242C(SceUmdDrive *drive, u32 size) {
+    s32 ret = 0x80010016;
+
+    if (drive == NULL || drive->cmd == NULL)
+        goto end;
+        drive->cmd->buf[0] = 0xBD;
+        ret = 0;
+        drive->cmd->buf[1] = 0;
+        drive->cmd->buf[2] = 0;
+        drive->cmd->buf[3] = 0;
+        drive->cmd->buf[4] = 0;
+        drive->cmd->buf[5] = 0;
+        drive->cmd->buf[6] = 0;
+        drive->cmd->buf[7] = 0;
+        drive->cmd->buf[8] = size >> 8;
+        drive->cmd->buf[9] = size;
+        drive->cmd->buf[10] = 0;
+        drive->cmd->buf[11] = 0;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/umdman", func_0000242C);
+#endif
 
+#if FW_VERSION < 150
+s32 func_000024E4(SceUmdDrive *drive, u32 size) {
+    s32 ret = 0x80010016;
+
+    if (drive == NULL || drive->cmd == NULL || drive->cmd->buf == NULL)
+        goto end;
+        drive->cmd->buf[0] = 0x23;
+        ret = 0;
+        drive->cmd->buf[1] = 0;
+        drive->cmd->buf[2] = 0;
+        drive->cmd->buf[3] = 0;
+        drive->cmd->buf[4] = 0;
+        drive->cmd->buf[5] = 0;
+        drive->cmd->buf[6] = 0;
+        drive->cmd->buf[7] = size >> 8;
+        drive->cmd->buf[8] = size;
+        drive->cmd->buf[9] = 0;
+        drive->cmd->buf[10] = 0;
+        drive->cmd->buf[11] = 0;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/umdman", func_000024E4);
+#endif
 
+#if FW_VERSION < 150
+s32 func_000025A0(SceUmdDrive *drive, u32 size) {
+    s32 ret = 0x80010016;
+
+    if (drive == NULL || drive->cmd == NULL)
+        goto end;
+        drive->cmd->buf[0] = 3;
+        ret = 0;
+        drive->cmd->buf[1] = 0;
+        drive->cmd->buf[2] = 0;
+        drive->cmd->buf[3] = 0;
+        drive->cmd->buf[4] = size;
+        drive->cmd->buf[5] = 0;
+        drive->cmd->buf[6] = 0;
+        drive->cmd->buf[7] = 0;
+        drive->cmd->buf[8] = 0;
+        drive->cmd->buf[9] = 0;
+        drive->cmd->buf[10] = 0;
+        drive->cmd->buf[11] = 0;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/umdman", func_000025A0);
+#endif
 
+#if FW_VERSION < 150 || (FW_VERSION >= 201 && FW_VERSION < 271)
 INCLUDE_ASM("nonmatchings/umdman", func_00002654);
 
 INCLUDE_ASM("nonmatchings/umdman", func_00002724);
