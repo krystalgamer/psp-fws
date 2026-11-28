@@ -99,7 +99,9 @@ struct Unk_func_000053CC_0 {
 extern char D_00006EE4[];
 extern char D_00006F04[];
 extern char D_00006F10[];
+extern u8 D_00007FC4[];
 extern s32 D_00007FF0;
+extern void *D_00007FF4;
 extern SceLoadCore D_0000967C;
 extern s32 D_00009694;
 
@@ -133,6 +135,7 @@ s32 func_00006258(s32 arg0);
 void sceKernelAssert(s32 test, s32 lvl);
 M2C_UNK sceKernelCallUIDObjCommonFunction();
 SceUID sceKernelCreateHeap(SceUID partitionid, SceSize size, s32 unk, const char *name);
+s32 sceKernelCreateUIDtype(const char *name, s32 size, void *funcTable, void *parent, void *type);
 void sceKernelDeleteModule(struct Unk_LoadCoreForKernel_6B2371C2_0 *arg0);
 M2C_UNK sceKernelDeleteUID(s32);
 s32 sceKernelFindModuleByName(s32 arg0);

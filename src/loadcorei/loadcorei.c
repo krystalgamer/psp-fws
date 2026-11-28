@@ -10,6 +10,14 @@ static inline void loadcoreAssert(s32 ok, const char *file, const char *func, s3
     }
 }
 
+/* module.c has its own copy of the format string */
+static inline void moduleAssert(s32 ok, const char *file, const char *func, s32 line) {
+    if (!ok) {
+        Kprintf("Assertion failed at %s:%s:%04d\n", file, func, line);
+        sceKernelAssert(ok, 0);
+    }
+}
+
 INCLUDE_ASM("nonmatchings/loadcorei", func_00000000);
 
 INCLUDE_ASM("nonmatchings/loadcorei", func_00000048);
@@ -290,7 +298,10 @@ s32 func_000053CC(struct Unk_func_000053CC_0 *arg0) {
     return arg0->unkC;
 }
 
-INCLUDE_ASM("nonmatchings/loadcorei", func_000053F4);
+void func_000053F4(void) {
+    sceKernelCreateUIDtype("SceModule", 0xC0, D_00007FC4, NULL, &D_00007FF4);
+    moduleAssert(D_00007FF4 != NULL, "module.c", "ModuleServiceInit", 0x68);
+}
 
 INCLUDE_ASM("nonmatchings/loadcorei", func_00005478);
 
