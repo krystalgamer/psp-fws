@@ -615,7 +615,11 @@ s32 func_00005238(); /* FcpSendMsg wrapper; 1.50+ take one more argument */
 s32 func_000052D0(); /* FcpSendMsg wrapper; 1.50+ take one more argument */
 void func_000053FC(void);
 s32 func_0000565C(void);
-void func_000057CC(s32 arg0);
+#if FW_VERSION == 260
+void func_000057CC(s32 arg0); /* 2.60: another function under this name */
+#else
+s32 func_000057CC(char *path);
+#endif
 s32 func_00005D18(s32 *flag);
 s32 func_00006148(char *name, s32 *index, u8 *kind);
 s32 func_0000635C(void);

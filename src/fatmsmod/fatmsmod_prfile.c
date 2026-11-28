@@ -891,7 +891,28 @@ s32 func_0000AD4C(void) {
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000AD4C);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION < 260
+s32 func_0000AE30(const char *path) {
+    char buf[0x104];
+    s32 len;
+    s32 err;
+
+    len = func_00004E68((s8 *)path);
+    if (len >= 0x104) {
+        D_00019E08 = 0x16;
+        return -1;
+    }
+    func_00007718(buf, path, len + 1);
+    err = func_000057CC(buf);
+    if (err != 0) {
+        D_00019E08 = err;
+        return -1;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 260
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000AE30);
 #endif
 

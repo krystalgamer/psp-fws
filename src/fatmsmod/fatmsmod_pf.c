@@ -735,7 +735,18 @@ s32 func_00006724(void) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_0000676C);
+s32 func_0000676C(void) {
+    s32 val;
+
+    val = 0;
+    if (D_0002B5CC == -1) {
+        return -1;
+    }
+    if (sceIoIoctl(D_0002B5CC, 0x2125001, NULL, 0, &val, 4) < 0 || val == 0) {
+        return -1;
+    }
+    return 0;
+}
 
 #if FW_VERSION < 282
 s8 *func_000045F4(void) {
