@@ -520,6 +520,36 @@ def same_decl(a, b):
     return norm(a) == norm(b)
 
 
+def fill_params(body, name):
+    """m2c lists only the parameters it sees used (`f(M2C_UNK arg2)`): the earlier registers are
+    parameters too, else arg2 would be passed in $a0."""
+    m = re.match(rf"^(.*?\b{name}\()([^)]*)(\).*)$", body, re.S)
+    if not m or m[2].strip() in ("", "void"):
+        return body
+    ps = [x.strip() for x in m[2].split(",")]
+    idx = {}
+    for x in ps:
+        pm = re.search(r"\barg(\d+)$", x)
+        if not pm:
+            return body
+        idx[int(pm[1])] = x
+    if sorted(idx) == list(range(len(idx))):
+        return body
+    full = [idx.get(i, f"s32 arg{i}") for i in range(max(idx) + 1)]
+    return m[1] + ", ".join(full) + m[3]
+
+
+def byte_offsets(body, name):
+    """`(arg0 + 4)` on a `T **` parameter: m2c means bytes (the asm adds 4), C scales by the element."""
+    m = re.match(rf"^.*?\b{name}\(([^)]*)\)", body, re.S)
+    if not m:
+        return body
+    dbl = [pm[1] for pm in re.finditer(r"\*\*\s*(arg\d+)", m[1])]
+    for a in dbl:
+        body = re.sub(rf"\(({a}) \+ (0x[0-9A-Fa-f]+|\d+)\)", r"((u8 *) \1 + \2)", body)
+    return body
+
+
 def try_func(mod, name, header_ctx):
     """Try each m2c target, with the SDK prototype of the function first."""
     own = protos.sdk_protos().get(name) if name not in mod.store["funcs"] else None
@@ -546,6 +576,9 @@ def _try_func(mod, name, header_ctx, target, seen):
     # cc1 emits its own divide-by-zero check (bnez + break 7)
     out = re.sub(r"^\s*if \([^()]+ == 0\) \{\n\s*M2C_BREAK\((?:0, )?7\);\n\s*\}\n", "", out, flags=re.M)
     decls, body = split_m2c(out, name)
+    if body is not None:
+        body = fill_params(body, name)
+        body = byte_offsets(body, name)
     if body is not None and name in mod.store.get("dwarf", []) and "{" in body:
         # the original prototype (devkit DWARF) instead of m2c's types
         body = mod.store["funcs"][name][:-1] + " {" + body.split("{", 1)[1]
