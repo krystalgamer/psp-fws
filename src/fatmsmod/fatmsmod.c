@@ -569,9 +569,65 @@ void *get_heap(SceUID *heap, SceSize size) {
 }
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 free_heap(SceUID heap, void *mem) {
+    s32 ret;
+    s32 intr;
+    FatmsHeapEnt *p;
+
+    intr = sceKernelCpuSuspendIntr();
+    p = D_00019658;
+    while (p->heap != heap) {
+        p++;
+        if (p > &D_00019658[128]) {
+            sceKernelCpuResumeIntr(intr);
+            return 0x800002FF;
+        }
+    }
+    ret = sceKernelDeleteHeap(heap);
+    if (ret != 0) {
+        sceKernelCpuResumeIntr(intr);
+        return ret;
+    }
+    p->heap = 0;
+    p->mem = NULL;
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 260
+s32 free_heap(SceUID heap, void *mem) {
+    s32 ret;
+    s32 intr;
+    FatmsHeapEnt *p;
+
+    intr = sceKernelCpuSuspendIntr();
+    p = D_0001B298;
+    while (p->heap != heap) {
+        p++;
+        if (p > &D_0001B298[128]) {
+            sceKernelCpuResumeIntr(intr);
+            return 0x800002FF;
+        }
+    }
+    ret = sceKernelDeleteHeap(heap);
+    if (ret != 0) {
+        sceKernelCpuResumeIntr(intr);
+        return ret;
+    }
+    p->heap = 0;
+    p->mem = NULL;
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/fatmsmod", free_heap);
-#else
+#endif
+
+#if FW_VERSION == 100
 s32 free_heap(SceUID heap, void *mem) {
     s32 ret;
     s32 intr;
