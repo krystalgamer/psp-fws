@@ -780,6 +780,7 @@ def main():
                     fail_path.write_text(json.dumps(sorted(failed)))
             if res:
                 new_funcs, new_vars, sig, body = res
+                record_intro(mod, name, dict(new_funcs, **{name: sig}), new_vars)
                 mod.store["funcs"].update(new_funcs)
                 mod.store["funcs"][name] = sig
                 mod.store["vars"].update(new_vars)
@@ -863,7 +864,68 @@ def prescreen(mod, names, jobs, failed, key_of, stats_only):
     return [n for n in names if n in hits] if not stats_only else []
 
 
+# draft name -> {"funcs"/"vars": {key: value before the draft (None: absent)}}: the
+# prototypes/externs a draft added or changed, undone when the draft is reverted
+INTRO = {}
+
+
+def record_intro(mod, name, funcs, vars_):
+    rec = {"funcs": {}, "vars": {}}
+    for kind, new in (("funcs", funcs), ("vars", vars_)):
+        for k, v in new.items():
+            if mod.store[kind].get(k) != v:
+                rec[kind][k] = mod.store[kind].get(k)
+    INTRO[name] = rec
+
+
+def undo_intro(mod, names):
+    """Restore the decls entries the reverted drafts `names` introduced, unless a kept
+    draft introduced the same entry too. Returns the keys given back their old value."""
+    gone = set(names)
+    kept = [r for n, r in INTRO.items() if n not in gone]
+    restored = set()
+    for name in names:
+        rec = INTRO.pop(name, None)
+        if not rec:
+            continue
+        for kind, prev in rec.items():
+            for k, v in prev.items():
+                if any(k in r[kind] for r in kept):
+                    continue
+                if v is None:
+                    if not (kind == "funcs" and mod.defined_elsewhere(k)):
+                        mod.store[kind].pop(k, None)
+                else:
+                    mod.store[kind][k] = v
+                    restored.add(k)
+    return restored
+
+
+def error_culprits(out, live):
+    """Drafts named by a compile/link error: the function the error is in ("In function"),
+    identifiers on the error line and its continuation lines, linker "undefined reference";
+    plus the drafts that introduced a prototype/extern for a named identifier."""
+    words, ctx, in_err = set(), set(), False
+    for line in out.splitlines():
+        ids = set(re.findall(r"[A-Za-z_]\w*", line))
+        if re.search(r"In (?:member )?function|in function", line):
+            ctx = ids
+            in_err = False
+            continue
+        if re.search(r"\berror\b|undefined reference|multiple definition|conflicting types", line):
+            words |= ids | ctx
+            in_err = True
+        elif in_err and not re.match(r"\S+:\d+:", line) and not line.startswith("make"):
+            words |= ids
+        else:
+            in_err = False
+    hit = [n for n in live if n in words]
+    hit += [n for n in live if n not in hit and any(k in words for r in INTRO.get(n, {}).values() for k in r)]
+    return hit
+
+
 def revert(mod, args, names):
+    restored = undo_intro(mod, names)
     if mod.shared and len(names) > 1:
         byfile = {}
         for name in names:
@@ -871,14 +933,14 @@ def revert(mod, args, names):
         for f, ns in byfile.items():
             f.write_text(FB.put_asm_many(f.read_text(), mod.ver, mod.fwvers, ns, mod.folder(f)))
         for name in names:
-            if not mod.defined_elsewhere(name):
+            if name not in restored and not mod.defined_elsewhere(name):
                 mod.store["funcs"].pop(name, None)
         mod.write_decls()
         return
     for name in names:
         f = mod.file_of(name)
         mod.revert_def(f, name)
-        if not mod.defined_elsewhere(name):
+        if name not in restored and not mod.defined_elsewhere(name):
             mod.store["funcs"].pop(name, None)
     mod.write_decls()
 
@@ -917,6 +979,7 @@ def find_culprits(mod, args, names, max_builds=80):
     import copy
     texts = {f: f.read_text() for f in mod.files if f.exists()}
     store = copy.deepcopy(mod.store)
+    intro = copy.deepcopy(INTRO)
     builds = 0
 
     def state(reverted):
@@ -924,6 +987,8 @@ def find_culprits(mod, args, names, max_builds=80):
         for f, t in texts.items():
             f.write_text(t)
         mod.store = copy.deepcopy(store)
+        INTRO.clear()
+        INTRO.update(copy.deepcopy(intro))
         if reverted:
             revert(mod, args, list(reverted))
         else:
@@ -980,6 +1045,7 @@ def _verify_functions(mod, args, max_rounds=200, only=None):
         # is known to match
         accepted = [n for n in accepted if n in only]
     built_path = ROOT / "tmp/build" / args.version / f"{args.module}.prx"
+    bisect_left = 6
     for rnd in range(max_rounds):
         built_path.unlink(missing_ok=True)
         r = subprocess.run(["make", f"VERSION={args.version}", f"MODULE={args.module}"], cwd=ROOT,
@@ -992,15 +1058,21 @@ def _verify_functions(mod, args, max_rounds=200, only=None):
         if not built:
             # compile/link error: revert the accepted functions it names
             out = r.stdout + r.stderr
-            names = [n for n in accepted if re.search(rf"[`']{n}'|\b{n}\b[^\n]*(?:error|undefined)", out)
-                     and (FB.has_c(mod.file_of(n).read_text(), args.version, mod.fwvers, n) if mod.shared
-                          else f", {n});" not in src)]
+            live = [n for n in accepted if (FB.has_c(mod.file_of(n).read_text(), args.version, mod.fwvers, n) if mod.shared
+                                            else f", {n});" not in src)]
+            names = error_culprits(out, live)
+            if not names and live and only is not None and bisect_left > 0:
+                # nothing named: revert the first half of this run's live drafts and retry
+                bisect_left -= 1
+                names = live[:max(1, len(live) // 2)]
+                print(f"build error names no draft; reverting {len(names)} of {len(live)} drafts")
             if not names:
                 print("build failed outside accepted functions:", out[-500:])
                 return
+            restored = undo_intro(mod, names)
             for name in names:
                 mod.revert_def(mod.file_of(name), name)
-                if not mod.defined_elsewhere(name):
+                if name not in restored and not mod.defined_elsewhere(name):
                     mod.store["funcs"].pop(name, None)
                 print(f"reverted {name} (build error)")
             mod.write_decls()
