@@ -1418,11 +1418,11 @@ void func_0000BC38(s32 a0, const char *path) {
 }
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || (FW_VERSION >= 201 && FW_VERSION < 271)
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000BC84);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 void func_0000BC84(void) {
     if (D_00027800->sector < D_0001BCC4.dataStart) {
         D_0001BCE8.unk4 = 0;
