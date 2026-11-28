@@ -663,6 +663,7 @@ extern s32 D_00031E24;
 extern s32 D_00031E5C;
 extern void *D_00031E60;
 extern M2C_UNK D_00032258;
+extern M2C_UNK D_00032B78;
 extern s32 D_00032F68;
 extern u8 D_00032FC5;
 extern s8 D_0003304C;

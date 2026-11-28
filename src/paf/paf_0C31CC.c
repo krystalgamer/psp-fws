@@ -46,11 +46,7 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C3338);
 INCLUDE_ASM("nonmatchings/paf_0C31CC", _ZN3paf13PhApplication14GetRootSurfaceEv);
 #endif
 
-#if FW_VERSION >= 200 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/paf_0C31CC", func_0006B024);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 200
+#if FW_VERSION >= 150 && FW_VERSION < 250
 s32 *func_0006B024(void) {
     return &D_001A542C;
 }
@@ -146,11 +142,7 @@ s32 func_000C3D20(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C3D30);
 
-#if FW_VERSION >= 200 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_0C31CC", func_0006B960);
-#endif
-
-#if FW_VERSION < 200
+#if FW_VERSION < 250
 s32 func_0006B960(s32 arg0) {
     s32 temp_s0;
 
@@ -161,6 +153,10 @@ s32 func_0006B960(s32 arg0) {
     }
     return temp_s0;
 }
+#endif
+
+#if FW_VERSION >= 250 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/paf_0C31CC", func_0006B960);
 #endif
 
 #if FW_VERSION == 282
@@ -215,9 +211,16 @@ void func_000C45F4(struct Unk_func_000C45F4_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4604);
 
-INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4644);
+void func_000C4644(M2C_UNK **arg0) {
+    *arg0 = &D_00199160;
+    func_000C4588((s32) ((u8 *) arg0 + 4));
+}
 
-INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C466C);
+void func_000C466C(M2C_UNK **arg0) {
+    *arg0 = &D_00199160;
+    func_000C4588((s32) ((u8 *) arg0 + 4));
+    _ZdlPv(arg0);
+}
 
 s32 func_000C46A8(s32 arg0, s32 arg1) {
     s32 var_v0;

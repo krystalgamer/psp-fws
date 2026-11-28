@@ -564,7 +564,9 @@ void func_0011C128(u32 arg0) {
     func_00119930(0x5D, (s32) (arg0 >> 0x18));
 }
 
-INCLUDE_ASM("nonmatchings/paf_15BEBC", func_0011C16C);
+s32 func_0011C16C(s32 arg0) {
+    return func_0011C1AC(7, arg0);
+}
 
 void func_0011C18C(s32 arg0) {
     func_00119930(0x53, arg0);

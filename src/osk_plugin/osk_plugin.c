@@ -10,7 +10,11 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00000024);
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000000AC);
 
-INCLUDE_ASM("nonmatchings/osk_plugin", module_start);
+s32 module_start(s32 arg0, s32 *arg1) {
+    func_00000000();
+    func_00006B90(*arg1);
+    return 0;
+}
 
 #if FW_VERSION < 282
 s32 module_stop(void) {
@@ -1735,7 +1739,9 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_000064F0);
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00006614);
 
-INCLUDE_ASM("nonmatchings/osk_plugin", func_00006B90);
+void func_00006B90(s32 arg0) {
+    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_000163E0);
+}
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000066FC);
 
@@ -2038,20 +2044,12 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00006F7C);
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00007030);
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000070FC);
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/osk_plugin", func_000071C8);
-#endif
-
-#if FW_VERSION >= 282 && FW_VERSION < 350
 void func_000071C8(M2C_UNK **arg0) {
     *arg0 = &D_00012220;
     _ZdlPv(arg0);
 }
-#endif
 
-#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000071F0);
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00007310);
@@ -2376,7 +2374,13 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00003E90);
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00003F24);
 
-INCLUDE_ASM("nonmatchings/osk_plugin", func_000040E8);
+void func_000040E8(s32 arg0, s32 arg1) {
+    if (arg1 == 0) {
+        func_000012F4();
+    } else {
+        func_00001244();
+    }
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
@@ -2459,7 +2463,13 @@ void func_00004A18(void) {
 #if FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00004AE8);
 
-INCLUDE_ASM("nonmatchings/osk_plugin", func_00004C04);
+void func_00004C04(s32 arg0, s32 arg1) {
+    if (arg1 != 0) {
+        D_0000F2A8 = 1;
+        return;
+    }
+    D_0000F2A9 = 1;
+}
 
 void func_00004C24(s32 arg0, s32 arg1) {
     if (arg1 == 0) {
@@ -2487,19 +2497,11 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00004C70);
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00004DE0);
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00004F50);
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/osk_plugin", func_00004FB4);
-#endif
-
-#if FW_VERSION < 201
 s8 func_00004FB4(s32 arg0) {
     return M2C_FIELD(sce_paf_private_bsearch(arg0, &D_0000D384, 0x15, 0x14, func_00001B34), s8 *, 0x10);
 }
-#endif
 
-#if FW_VERSION < 260
 s32 func_00004FE8(s32 arg0, s32 arg1) {
     return arg0 != M2C_FIELD(sce_paf_private_bsearch(arg1, &D_0000D384, 0x15, 0x14, func_00001B34), s8 *, 0x10);
 }
@@ -2507,19 +2509,11 @@ s32 func_00004FE8(s32 arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000503C);
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000515C);
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/osk_plugin", func_00006B90);
-#endif
-
-#if FW_VERSION < 201
 void func_00006B90(s32 arg0) {
     _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_0000E3FC);
 }
-#endif
 
-#if FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00005244);
 
 void func_00005364(void) {
@@ -2541,11 +2535,7 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_000053DC);
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000540C);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/osk_plugin", func_0000547C);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 260
+#if FW_VERSION >= 102 && FW_VERSION < 260
 void func_0000547C(s32 *arg0, s32 *arg1) {
     *arg0 = *arg1;
     func_00005664((s32) arg0);
@@ -2616,9 +2606,15 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00006B90_v150);
 #endif
 
 #if FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/osk_plugin", func_00005864);
+void func_00005864(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
+    M2C_FIELD(arg3, s8 *, 0x10) = 1;
+    M2C_FIELD(arg3, s8 *, 0x11) = 0;
+}
 
-INCLUDE_ASM("nonmatchings/osk_plugin", func_00005874);
+void func_00005874(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
+    M2C_FIELD(arg3, s8 *, 0x12) = 0;
+    M2C_FIELD(arg3, s8 *, 0x10) = 0;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -3094,23 +3090,29 @@ void func_000079F0(void *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/osk_plugin", func_0000A164);
-#endif
-
-#if FW_VERSION >= 282 && FW_VERSION < 350
+#if FW_VERSION >= 282
 void func_0000A164(struct Unk_func_0000A164_0 *arg0, M2C_UNK arg1) {
     scePaf_D1EE972C(arg0->unk41C, arg1, 0, _ZNK3paf6PhText13GetTextLengthEv(arg0->unk41C));
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/osk_plugin", func_0000A1AC);
+void func_0000A1AC(s32 arg0, s32 arg1) {
+    sce_paf_private_malloc(arg1);
+}
 
-INCLUDE_ASM("nonmatchings/osk_plugin", func_0000A1C8);
+void func_0000A1C8(s32 arg0, s32 arg1) {
+    sce_paf_private_free(arg1);
+}
 
-INCLUDE_ASM("nonmatchings/osk_plugin", func_0000A1E4);
+s32 func_0000A1E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    sce_paf_private_memcpy(arg1, arg2, arg3);
+    return arg1;
+}
 
-INCLUDE_ASM("nonmatchings/osk_plugin", func_0000A218);
+s32 func_0000A218(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    sce_paf_private_memset(arg1, arg2 & 0xFF, arg3);
+    return arg1;
+}
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00008904);
@@ -3121,14 +3123,36 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00009454);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/osk_plugin", func_00007ADC);
+s32 func_00007ADC(s32 arg0, void *arg1, s32 arg2) {
+    s32 var_s0;
+
+    var_s0 = 0;
+    if (sce_paf_private_strcmp(arg2, &D_0000CAA8) == 0) {
+        var_s0 = 1;
+    } else if (sce_paf_private_strcmp(arg2, &D_0000CAAC) == 0) {
+        var_s0 = 1;
+    }
+    return __builtin_allegrex_max(sceIoOpen(arg1, var_s0, 0), 0);
+}
 #endif
 
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000A250);
 #endif
 
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000A270);
+#else
+s32 func_0000A270(s32 arg0, s32 arg1) {
+    s32 var_v1;
+
+    var_v1 = 0;
+    if (sceIoClose(arg1) < 0) {
+        var_v1 = -1;
+    }
+    return var_v1;
+}
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00008940);
@@ -3323,9 +3347,13 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_0000826C);
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000AC4C);
 #endif
 
-INCLUDE_ASM("nonmatchings/osk_plugin", func_0000AD20);
+void func_0000AD20(s32 arg0, void *arg1, s32 arg2, void *arg3) {
+    sceCccSJIStoUTF16(arg1, arg2, arg3);
+}
 
-INCLUDE_ASM("nonmatchings/osk_plugin", func_0000AD44);
+void func_0000AD44(s32 arg0, void *arg1, s32 arg2, void *arg3) {
+    sceCccUTF16toSJIS(arg1, arg2, arg3);
+}
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000ADC4);
@@ -3412,13 +3440,7 @@ void func_0000AEF8(struct Unk_func_0000AEF8_0 *arg0) {
 void func_0000AF50(struct Unk_func_0000AF50_0 *arg0) {
     _ZN3paf6PhText9EraseTextEjj(arg0->unk41C, 0, _ZNK3paf6PhText13GetTextLengthEv(arg0->unk41C));
 }
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/osk_plugin", func_0000AF88);
-#endif
-
-#if FW_VERSION >= 282 && FW_VERSION < 350
 s32 func_0000AF88(struct Unk_func_0000AF88_0 *arg0, s32 arg1) {
     s32 temp_s1;
 
@@ -3426,9 +3448,7 @@ s32 func_0000AF88(struct Unk_func_0000AF88_0 *arg0, s32 arg1) {
     _ZN3paf6PhText13EnsureVisibleEv(arg0->unk41C);
     return temp_s1;
 }
-#endif
 
-#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000AFC8);
 #endif
 
@@ -3951,13 +3971,7 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_0000A504);
 
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000C67C);
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/osk_plugin", func_0000C710);
-#endif
-
-#if FW_VERSION >= 282 && FW_VERSION < 350
 s32 func_0000C710(struct Unk_func_0000C710_0 *arg0) {
     s32 temp_v0;
 
@@ -3970,9 +3984,7 @@ s32 func_0000C710(struct Unk_func_0000C710_0 *arg0) {
     arg0->unk6 = 0;
     return 1;
 }
-#endif
 
-#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000C758);
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000C79C);

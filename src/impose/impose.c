@@ -1676,7 +1676,13 @@ INCLUDE_ASM("nonmatchings/impose", func_000048AC);
 INCLUDE_ASM("nonmatchings/impose", func_00004954);
 #endif
 
-INCLUDE_ASM("nonmatchings/impose", func_00004A08);
+void func_00004A08(s32 arg0, s32 arg1) {
+    if (arg1 == 0) {
+
+    } else if (scePowerIsPowerOnline() == 0) {
+        scePowerRequestSuspend();
+    }
+}
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/impose", func_00003B48);
@@ -1709,9 +1715,20 @@ INCLUDE_ASM("nonmatchings/impose", func_000046A4);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/impose", func_0000367C);
+void func_0000367C(s32 arg0, s32 arg1) {
+    if (arg1 == 0) {
 
-INCLUDE_ASM("nonmatchings/impose", func_000036A8);
+    } else {
+        func_00000028(1);
+    }
+}
+
+void func_000036A8(s32 arg0, s32 arg1) {
+    if (arg1 != 0) {
+        func_00000028(2);
+        M2C_FIELD(D_00018648, s32 *, 0x70) = (s32) (M2C_FIELD(D_00018648, s32 *, 0x70) | 0x40000000);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/impose", func_000036E8);
 #endif

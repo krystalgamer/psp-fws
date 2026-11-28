@@ -487,6 +487,7 @@ extern s32 D_00023FC0;
 extern M2C_UNK D_00024008;
 extern s32 D_00024148;
 extern M2C_UNK D_000241E0;
+extern M2C_UNK D_0002498C;
 extern s32 D_00024AF4;
 extern u8 D_00024BD0;
 extern M2C_UNK D_00024C5C;

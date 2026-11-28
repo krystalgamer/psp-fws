@@ -175,7 +175,9 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_000092B8);
 
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00009504);
 
-INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00009530);
+s32 func_00009530(s32 arg0) {
+    return (M2C_FIELD(arg0, u8 *, 1) + (M2C_FIELD(arg0, u8 *, 0) << 8)) & 0xFFFF;
+}
 
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00009548);
 

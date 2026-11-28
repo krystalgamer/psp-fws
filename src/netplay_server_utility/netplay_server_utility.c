@@ -11,7 +11,11 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00000024);
 
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000000AC);
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility", module_start);
+s32 module_start(s32 arg0, s32 *arg1) {
+    func_00000000();
+    func_000004DC(*arg1);
+    return 0;
+}
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 s32 module_stop(void) {
@@ -160,7 +164,13 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000001AC);
 
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000001E4);
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000001F0);
+s32 func_000001F0(void) {
+    _ZN3paf4View8PageOpenEPKcii(D_00003D10, (s32) &D_0000375C, 0, 0);
+    _ZN3paf4View12PageActivateEPKc((void *) D_00003D10, &D_0000375C);
+    _ZN3paf4View8PageOpenEPKcii(D_00003D10, (s32) &D_00003770, 0, 0);
+    _ZN3paf4View12PageActivateEPKc((void *) D_00003D10, &D_00003770);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION >= 282
@@ -207,11 +217,13 @@ void func_000004D0(void) {
 }
 #endif
 
-#if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000004DC);
-#else
+#if FW_VERSION < 350
 void func_000004DC(s32 arg0) {
     _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_00004570);
+}
+#else
+void func_000004DC(s32 arg0) {
+    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_00004588);
 }
 #endif
 
@@ -917,13 +929,9 @@ s32 func_00001EF8(struct Unk_func_00001EF8_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 350
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001F00);
-#else
 void func_00001F00(void *arg0, s32 arg1) {
     _ZN3paf4View8PageOpenEPKcii(M2C_FIELD(arg0, s32 *, 4), arg1, 0, 0);
 }
-#endif
 
 #if FW_VERSION < 282
 void func_00001A98(void *arg0, s32 arg1) {
@@ -937,37 +945,30 @@ void func_00001AB4(void *arg0, s32 arg1) {
 void func_00001AD0(void *arg0) {
     _ZNK3paf4View8PageRootEPKc(M2C_FIELD(arg0, s32 *, 4));
 }
-#endif
-
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001F24);
-#endif
-
-#if FW_VERSION >= 282 && FW_VERSION < 350
+#else
 void func_00001F24(struct Unk_func_00001F24_0 *arg0, s32 arg1) {
     _ZN3paf4View12PageActivateEPKc(arg0->unk4, arg1);
 }
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001F40);
-#endif
-
-#if FW_VERSION >= 282 && FW_VERSION < 350
 void func_00001F40(struct Unk_func_00001F40_0 *arg0, s32 arg1) {
     _ZN3paf4View9PageCloseEPKc(arg0->unk4, arg1);
 }
-#endif
 
-#if FW_VERSION >= 282
 void func_00001F5C(struct Unk_func_00001F5C_0 *arg0) {
     _ZNK3paf4View8PageRootEPKc(arg0->unk4);
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001F78);
+void func_00001F78(M2C_UNK **arg0) {
+    *arg0 = &D_00004490;
+    func_000005FC((s32) ((u8 *) arg0 + 0x20));
+}
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001FA0);
+void func_00001FA0(M2C_UNK **arg0) {
+    *arg0 = &D_00004490;
+    func_000005FC((s32) ((u8 *) arg0 + 0x20));
+    _ZdlPv(arg0);
+}
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_0000204C);
@@ -1083,13 +1084,27 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00002A38);
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00002B78);
 #endif
 
+#if FW_VERSION < 201
+void func_00002C18(s32 arg0, s32 arg1, s32 arg2) {
+    if (arg1 != 0) {
+        sce_paf_private_memcpy((s32) &D_00003E30, arg1, 6);
+        sce_paf_private_memcpy((s32) &D_00003E38, arg2, 0x80);
+        D_00003E2C = 1;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00002C18);
+#endif
 
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00002C88);
 
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00002DB4);
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00002E64);
+void func_00002E64(s32 arg0, s32 arg1) {
+    if (arg1 != 0) {
+        sce_paf_private_free(arg1);
+    }
+}
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000028AC);
@@ -1143,13 +1158,7 @@ void func_000025E4(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     func_00003558(arg0 + 0x20);
 }
-#endif
-
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000032C0);
-#endif
-
-#if FW_VERSION >= 282 && FW_VERSION < 350
+#else
 void func_000032C0(struct Unk_func_000032C0_0 *arg0) {
     _ZN3paf4View12PageCloseAllEv(arg0->unk4);
     arg0->unk1C = 0;
@@ -1203,6 +1212,13 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_0000385C);
 
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000038F0);
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_0000399C);
+void func_0000399C(M2C_UNK **arg0) {
+    *arg0 = &D_00004490;
+    func_000005FC((s32) ((u8 *) arg0 + 0x20));
+}
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000039C4);
+void func_000039C4(s32 **arg0) {
+    *arg0 = &D_00004490;
+    func_000005FC((s32) ((u8 *) arg0 + 0x20));
+    _ZdlPv(arg0);
+}

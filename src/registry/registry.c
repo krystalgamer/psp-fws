@@ -10,7 +10,34 @@
 
 #define IS_USER_ADDR(p) (((u32)(p) >> 31) ^ 1)
 
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || (FW_VERSION >= 282 && FW_VERSION < 310)
+#if FW_VERSION == 102
+s32 sceRegInit(void) {
+    s32 id;
+    u32 oldK1;
+
+    oldK1 = shiftK1();
+    g_semaId = -1;
+    g_openMode = 0;
+    g_hiveCount = 0;
+    g_hiveHead = NULL;
+    g_hiveTail = NULL;
+    g_catCount = 0;
+    g_catHead = NULL;
+    g_catTail = NULL;
+    g_initialized = 0;
+    id = sceKernelCreateSema("SceRegBlockAPI", 0, 1, 1, NULL);
+    if (id < 0)
+        return 0x80082732;
+    g_semaId = id;
+    if (func_00006358(0, 0x8000) < 0)
+        return 0x8008272B;
+    g_initialized = 1;
+    setK1(oldK1);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 103 || (FW_VERSION >= 282 && FW_VERSION < 310)
 INCLUDE_ASM("nonmatchings/registry", sceRegInit);
 #endif
 
@@ -609,20 +636,12 @@ s32 regFindHive(SceRegParam *param, SceRegHive **hive, s32 *index) {
 INCLUDE_ASM("nonmatchings/registry", func_00000D10);
 #endif
 
-#if FW_VERSION != 271
 void regHiveAddRef(SceRegHive *h) {
     h->openCount++;
 }
-#endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/registry", regLoadHive);
-#endif
-
-#if FW_VERSION == 271
-void regHiveAddRef(SceRegHive *h) {
-    h->openCount++;
-}
 #endif
 
 #if FW_VERSION >= 201
@@ -806,17 +825,7 @@ s32 regOpenFileFd(const char *arg0, s32 *arg1) {
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/registry", regAddHive);
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/registry", regGetFileNames);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/registry", func_00001CC8);
-#endif
-
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 282)
 void regGetFileNames(s32 type, const char **ireg, const char **dreg) {
     if (type == 1) {
         *ireg = "/registry/system.ireg";
@@ -826,6 +835,10 @@ void regGetFileNames(s32 type, const char **ireg, const char **dreg) {
     *ireg = NULL;
     *dreg = NULL;
 }
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/registry", func_00001CC8);
 #endif
 
 #if FW_VERSION < 103
@@ -849,13 +862,7 @@ INCLUDE_ASM("nonmatchings/registry", regClearOpenedCategories);
 
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/registry", func_000018B4);
-#endif
 
-#if FW_VERSION >= 300
-INCLUDE_ASM("nonmatchings/registry", regGetFileNames);
-#endif
-
-#if FW_VERSION == 282
 void regGetFileNames(s32 type, const char **ireg, const char **dreg) {
     if (type == 1) {
         *ireg = "/registry/system.ireg";
@@ -865,9 +872,7 @@ void regGetFileNames(s32 type, const char **ireg, const char **dreg) {
     *ireg = NULL;
     *dreg = NULL;
 }
-#endif
 
-#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/registry", func_00001A74);
 #endif
 

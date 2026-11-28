@@ -767,7 +767,33 @@ s32 module_stop(void) {
 }
 #endif
 
-#if FW_VERSION >= 271 && FW_VERSION < 300
+#if FW_VERSION == 271
+s32 module_stop(void) {
+    s32 ret;
+    u32 timeout = 1000000;
+
+    ret = sceKernelWaitSema(g_usbbd.sema, 1, &timeout);
+    if (ret < 0) {
+        Kprintf("usbbd ERROR : Exit() wait semaphore : 0x%08x\n", ret);
+        return 1;
+    }
+    if (g_usbbd.started == 1) {
+        Kprintf("usbbd ERROR : bus driver is not stopped\n");
+        sceKernelSignalSema(g_usbbd.sema, 1);
+        return 1;
+    }
+    func_00008A40();
+    func_00005B6C();
+    ret = sceKernelDeleteSema(g_usbbd.sema);
+    if (ret < 0) {
+        Kprintf(D_00009B28, ret);
+    }
+    g_usbbd.sema = 0;
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/usb", module_stop);
 #endif
 
@@ -900,7 +926,26 @@ s32 func_00002E80(s32 n) {
     return 0;
 }
 
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION == 271
+#if FW_VERSION < 150
+s32 module_start(void) {
+    s32 temp_v0;
+    s32 var_v0;
+
+    temp_v0 = sceKernelCreateSema(D_00009A3C, 1U, 1, 1, NULL);
+    if (temp_v0 >= 0) {
+        g_usbbd.sema = temp_v0;
+        func_00005AF0();
+        func_00008A24();
+        var_v0 = 0;
+    } else {
+        Kprintf("usbbd ERROR : Cannot create semaphore : 0x%08x\n", temp_v0);
+        var_v0 = 1;
+    }
+    return var_v0;
+}
+#endif
+
+#if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/usb", module_start);
 #endif
 
@@ -961,25 +1006,6 @@ s32 module_start(void) {
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/usb", func_00002E4C);
-#endif
-
-#if FW_VERSION == 100
-s32 module_start(void) {
-    s32 temp_v0;
-    s32 var_v0;
-
-    temp_v0 = sceKernelCreateSema(D_00009A3C, 1U, 1, 1, NULL);
-    if (temp_v0 >= 0) {
-        g_usbbd.sema = temp_v0;
-        func_00005AF0();
-        func_00008A24();
-        var_v0 = 0;
-    } else {
-        Kprintf("usbbd ERROR : Cannot create semaphore : 0x%08x\n", temp_v0);
-        var_v0 = 1;
-    }
-    return var_v0;
-}
 #endif
 
 #if FW_VERSION < 250
@@ -1101,9 +1127,7 @@ INCLUDE_ASM("nonmatchings/usb", func_000034D8);
 
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/usb", func_000036A0);
-#endif
-
-#if FW_VERSION < 282
+#else
 s32 func_00003734(SceUsbdDeviceRequest *req) {
     switch (req->bRequest) {
     case 6:
@@ -1128,8 +1152,31 @@ s32 func_00003734(SceUsbdDeviceRequest *req) {
         return -1;
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/usb", func_00003734);
+#endif
+
+#if FW_VERSION >= 282
+s32 func_00003734(SceUsbdDeviceRequest *req) {
+    switch (req->bRequest) {
+    case 6:
+        if (sceUsbBus_driver_8A3EB5D2() == 0) {
+            func_00008B28();
+        }
+        return func_00001FC4();
+    case 0:
+    case 1:
+    case 3:
+    case 5:
+    case 8:
+    case 9:
+    case 10:
+    case 11:
+    case 12:
+        Kprintf("usbbd ERROR : standard request 0x%x is handled by hardware only\n", req->bRequest);
+    default:
+        func_00001D94();
+        return -1;
+    }
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/usb", func_000037C4);
@@ -1154,9 +1201,7 @@ INCLUDE_ASM("nonmatchings/usb", func_00003EB8);
 INCLUDE_ASM("nonmatchings/usb", func_00003DA0);
 
 INCLUDE_ASM("nonmatchings/usb", func_00004100);
-#endif
 
-#if FW_VERSION < 271
 void func_00003F5C(s32 n) {
     UsbbdHwEp *ep = &g_usbbdHw.eps[n];
 
@@ -1166,13 +1211,7 @@ void func_00003F5C(s32 n) {
         ep->flags &= ~1;
     }
 }
-#endif
-
-#if FW_VERSION == 271
-INCLUDE_ASM("nonmatchings/usb", func_00003F5C);
-#endif
-
-#if FW_VERSION >= 282
+#else
 INCLUDE_ASM("nonmatchings/usb", func_00004050);
 
 INCLUDE_ASM("nonmatchings/usb", func_00004100);
@@ -1562,9 +1601,7 @@ INCLUDE_ASM("nonmatchings/usb", func_00006544);
 INCLUDE_ASM("nonmatchings/usb", func_000067B0);
 
 INCLUDE_ASM("nonmatchings/usb", func_00006C28);
-#endif
-
-#if FW_VERSION < 282
+#else
 s32 func_000070E8(void) {
     sceSysregUsbAcquireIntr(1);
     g_usbbd.cableState = 0x20;
@@ -1585,8 +1622,24 @@ s32 func_000070E8(void) {
     }
     return -1;
 }
-#else
-INCLUDE_ASM("nonmatchings/usb", func_000070E8);
+#endif
+
+#if FW_VERSION >= 282
+s32 func_000070E8(void) {
+    sceSysregUsbAcquireIntr(1);
+    g_usbbd.cableState = 0x20;
+    func_00000688();
+    if (g_usbbd.actState == 0x200 && g_usbbd.unkE4 == 0x10) {
+        func_00008AA8();
+        sceSysregUsbResetDisable();
+        if (sceSysregUsbQueryIntr() & 4) {
+            sceSysregUsbAcquireIntr(4);
+        }
+        __asm__ __volatile__("sync");
+        sceKernelEnableIntr(0x39);
+    }
+    return -1;
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/usb", func_00007188);
@@ -1703,7 +1756,17 @@ s32 func_0000751C(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/usb", func_0000751C);
+s32 func_0000751C(void) {
+    s32 temp_v0;
+
+    temp_v0 = sceKernelRegisterSysEventHandler(&D_0000AA2C);
+    if (temp_v0 >= 0) {
+
+    } else {
+        Kprintf("usbbd ERROR : cannot register system event handler : 0x%08x\n", temp_v0);
+    }
+    return temp_v0;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -1777,7 +1840,17 @@ s32 func_0000756C(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/usb", func_0000756C);
+s32 func_0000756C(void) {
+    s32 temp_v0;
+
+    temp_v0 = sceKernelUnregisterSysEventHandler(&D_0000AA2C);
+    if (temp_v0 >= 0) {
+
+    } else {
+        Kprintf("usbbd ERROR : cannot unregister system event handler : 0x%08x\n", temp_v0);
+    }
+    return temp_v0;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -2116,7 +2189,47 @@ s32 sceUsbbdUnregister(SceUsbdDriver *drv) {
     sceKernelSignalSema(g_usbbd.sema, 1);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION == 271
+s32 sceUsbbdUnregister(SceUsbdDriver *drv) {
+    u32 timeout = 1000000;
+    SceUsbdDriver *prev;
+    SceUsbdDriver *d;
+    s32 ret;
+
+    if (drv == NULL) {
+        Kprintf(D_0000A86C);
+        return 0x80243002;
+    }
+    ret = sceKernelWaitSema(g_usbbd.sema, 1, &timeout);
+    if (ret < 0) {
+        Kprintf(D_0000A7C8, ret);
+        return ret;
+    }
+    d = func_000082A4(g_usbbdRegistered, &prev, drv->name);
+    if (d == NULL) {
+        if (func_00008244(g_usbbd.drivers, drv->name) != NULL) {
+            Kprintf("usbbd ERROR : driver is in progress\n");
+            ret = 0x80243006;
+        } else {
+            Kprintf(D_0000A2B8);
+            ret = 0x80243005;
+        }
+    } else {
+        if (prev != NULL) {
+            prev->link = d->link;
+        } else {
+            g_usbbdRegistered = d->link;
+        }
+        ret = 0;
+    }
+    sceKernelSignalSema(g_usbbd.sema, 1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/usb", sceUsbbdUnregister);
 #endif
 

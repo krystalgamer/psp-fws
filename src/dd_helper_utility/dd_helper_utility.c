@@ -11,15 +11,11 @@ INCLUDE_ASM("nonmatchings/dd_helper_utility", func_00000024);
 
 INCLUDE_ASM("nonmatchings/dd_helper_utility", func_000000AC);
 
-#if FW_VERSION >= 300
-INCLUDE_ASM("nonmatchings/dd_helper_utility", module_start);
-#else
 s32 module_start(s32 arg0, s32 *arg1) {
     func_00000000();
     func_00000580(*arg1);
     return 0;
 }
-#endif
 
 s32 module_stop(void) {
     func_00004100();
@@ -120,9 +116,6 @@ s32 func_00000320(void) {
     return 0;
 }
 
-#if FW_VERSION >= 300
-INCLUDE_ASM("nonmatchings/dd_helper_utility", func_00000340);
-#else
 s32 func_00000340(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s32 *arg5) {
     s32 var_v1;
 
@@ -134,7 +127,6 @@ s32 func_00000340(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s32 *arg5) 
     }
     return var_v1;
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/dd_helper_utility", func_00000368);
 
@@ -178,11 +170,13 @@ void func_00000558(void) {
 
 INCLUDE_ASM("nonmatchings/dd_helper_utility", func_00000574);
 
-#if FW_VERSION >= 300
-INCLUDE_ASM("nonmatchings/dd_helper_utility", func_00000580);
-#else
+#if FW_VERSION < 350
 void func_00000580(s32 arg0) {
     _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_00004B08);
+}
+#else
+void func_00000580(s32 arg0) {
+    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_00006ECC);
 }
 #endif
 
@@ -224,14 +218,14 @@ void func_000005F4(M2C_UNK **arg0) {
     *arg0 = &D_000047C8;
     _ZdlPv(arg0);
 }
-#else
-INCLUDE_ASM("nonmatchings/dd_helper_utility", func_0000061C);
 #endif
 
-#if FW_VERSION == 282
+#if FW_VERSION < 330
 void func_0000061C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     sceHtmlViewerHelper_E26BCED1(M2C_FIELD(arg0, s32 *, 8), arg1, arg2, arg3, arg4, (s32) arg0);
 }
+#else
+INCLUDE_ASM("nonmatchings/dd_helper_utility", func_0000061C);
 #endif
 
 INCLUDE_RODATA("nonmatchings/dd_helper_utility", D_00004770);
@@ -354,9 +348,6 @@ s32 func_000008C4(s32 arg0, struct Unk_func_000008C4_1 *arg1) {
     return arg0;
 }
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/dd_helper_utility", func_00000944);
-#else
 void func_00000944(s32 arg0, s32 arg1, M2C_UNK arg2) {
     s32 temp_s0;
     s32 temp_v0;
@@ -369,7 +360,6 @@ void func_00000944(s32 arg0, s32 arg1, M2C_UNK arg2) {
         sce_paf_private_free(temp_v0);
     }
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/dd_helper_utility", func_000009E4);
 
@@ -550,9 +540,6 @@ INCLUDE_ASM("nonmatchings/dd_helper_utility", func_00001C28);
 INCLUDE_ASM("nonmatchings/dd_helper_utility", func_00001C84);
 #endif
 
-#if FW_VERSION >= 300
-INCLUDE_ASM("nonmatchings/dd_helper_utility", func_00001CFC);
-#else
 s32 func_00001CFC(s32 arg0, s32 arg1) {
     s32 var_v0;
 
@@ -562,7 +549,6 @@ s32 func_00001CFC(s32 arg0, s32 arg1) {
     }
     return func_00001E18(arg0, arg1, var_v0);
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/dd_helper_utility", func_00001D4C);
 
@@ -937,36 +923,24 @@ INCLUDE_ASM("nonmatchings/dd_helper_utility", func_00003D8C);
 
 INCLUDE_ASM("nonmatchings/dd_helper_utility", func_00003E00);
 
-#if FW_VERSION >= 300
-INCLUDE_ASM("nonmatchings/dd_helper_utility", func_00003E74);
-#else
 void func_00003E74(M2C_UNK **arg0) {
     *arg0 = &D_00004AF0;
     func_00000790((s32) ((u8 *) arg0 + 0x10));
     func_00000790((s32) ((u8 *) arg0 + 4));
 }
-#endif
 
-#if FW_VERSION >= 300
-INCLUDE_ASM("nonmatchings/dd_helper_utility", func_00003EB4);
-#else
 void func_00003EB4(M2C_UNK **arg0) {
     *arg0 = &D_00004AF0;
     func_00000790((s32) ((u8 *) arg0 + 0x10));
     func_00000790((s32) ((u8 *) arg0 + 4));
 }
-#endif
 
-#if FW_VERSION >= 300
-INCLUDE_ASM("nonmatchings/dd_helper_utility", func_00003EF4);
-#else
 void func_00003EF4(M2C_UNK **arg0) {
     *arg0 = &D_00004AF0;
     func_00000790((s32) ((u8 *) arg0 + 0x10));
     func_00000790((s32) ((u8 *) arg0 + 4));
     _ZdlPv(arg0);
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/dd_helper_utility", func_00003F38);
 

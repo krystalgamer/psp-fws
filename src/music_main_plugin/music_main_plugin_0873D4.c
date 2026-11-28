@@ -3,7 +3,10 @@
 #include "music_main_plugin_decls.h"
 
 #if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/music_main_plugin_0873D4", _ZN14Class_000A20E0D0Ev);
+void _ZN14Class_000A20E0D0Ev(M2C_UNK **arg0) {
+    *arg0 = &D_000A20E0;
+    _ZdlPv(arg0);
+}
 #endif
 
 #if FW_VERSION == 260
@@ -40,17 +43,29 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_0873D4", func_00077B00);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_0873D4", func_00077CD0);
 
-INCLUDE_ASM("nonmatchings/music_main_plugin_0873D4", func_00077D90);
+s32 func_00077D90(s32 arg0) {
+    return (arg0 & 0xFFE0) == 0xFFE0;
+}
 
-INCLUDE_ASM("nonmatchings/music_main_plugin_0873D4", func_00077DA0);
+s32 func_00077DA0(s32 arg0) {
+    return (arg0 & 0xFFE00000) == 0xFFE00000;
+}
 
-INCLUDE_ASM("nonmatchings/music_main_plugin_0873D4", func_00077DB4);
+s32 func_00077DB4(s32 arg0) {
+    return (4 - ((s32) (arg0 & 0x18) >> 3)) & 0xFF;
+}
 
-INCLUDE_ASM("nonmatchings/music_main_plugin_0873D4", func_00077DCC);
+s32 func_00077DCC(u32 arg0) {
+    return (4 - ((arg0 >> 0x13) & 3)) & 0xFF;
+}
 
-INCLUDE_ASM("nonmatchings/music_main_plugin_0873D4", func_00077DE4);
+s32 func_00077DE4(s32 arg0) {
+    return (4 - ((s32) (arg0 & 6) >> 1)) & 0xFF;
+}
 
-INCLUDE_ASM("nonmatchings/music_main_plugin_0873D4", func_00077DFC);
+s32 func_00077DFC(u32 arg0) {
+    return (4 - ((arg0 >> 0x11) & 3)) & 0xFF;
+}
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_0873D4", func_00077E14);
 

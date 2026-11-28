@@ -28,13 +28,7 @@ s32 func_00001B94(u32 bit) {
     }
     return 0x80020001;
 }
-#endif
-
-#if FW_VERSION == 151
-INCLUDE_ASM("nonmatchings/reboot_001CB4", func_00001CE8);
-#endif
-
-#if FW_VERSION == 150
+#else
 s32 func_00001CE8(u32 arg0) {
     s32 var_a0;
 

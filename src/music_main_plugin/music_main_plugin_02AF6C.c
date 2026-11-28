@@ -150,14 +150,10 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02AF6C", func_0002C6C0);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02AF6C", func_0002C7A8);
 
-#if FW_VERSION >= 271
-INCLUDE_ASM("nonmatchings/music_main_plugin_02AF6C", func_0002C7FC);
-#else
 s32 func_0002C7FC(s32 arg0, s32 *arg1) {
     *arg1 = 0;
     return 0;
 }
-#endif
 
 void func_0002C808(void) {
     func_00030D4C(0);

@@ -653,6 +653,7 @@
   "D_00024008": "extern M2C_UNK D_00024008;",
   "D_00024148": "extern s32 D_00024148;",
   "D_000241E0": "extern M2C_UNK D_000241E0;",
+  "D_0002498C": "extern M2C_UNK D_0002498C;",
   "D_00024AF4": "extern s32 D_00024AF4;",
   "D_00024BD0": "extern u8 D_00024BD0;",
   "D_00024C5C": "extern M2C_UNK D_00024C5C;",

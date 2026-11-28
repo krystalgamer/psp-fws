@@ -85,7 +85,6 @@ INCLUDE_ASM("nonmatchings/sysreg", sceSysregSetAwEdramSize);
 
 INCLUDE_ASM("nonmatchings/sysreg", sceSysregGetTachyonVersion);
 
-#if FW_VERSION < 282
 s32 sceSysregVblankIRQPolar(s32 on) {
     s32 intr;
     u32 v;
@@ -102,13 +101,10 @@ s32 sceSysregVblankIRQPolar(s32 on) {
     sceKernelCpuResumeIntrWithSync(intr);
     return old;
 }
-#else
-INCLUDE_ASM("nonmatchings/sysreg", sceSysregVblankIRQPolar);
 
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/sysreg", sceSysregGenerateVblankIRQ);
-#endif
-
-#if FW_VERSION < 282
+#else
 s32 sceSysregSetMasterPriv(u32 mask, s32 on) {
     u32 v;
     asm volatile("sync");
@@ -122,7 +118,9 @@ s32 sceSysregSetMasterPriv(u32 mask, s32 on) {
     asm volatile("sync");
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/sysreg", sceSysregSetMasterPriv);
 #endif
 
@@ -1025,7 +1023,6 @@ end:
 
 INCLUDE_ASM("nonmatchings/sysreg", sceSysregLcdcClkSelect);
 
-#if FW_VERSION < 282
 s32 sceSysregAtaClkSelect(u32 sel) {
     s32 intr;
     u32 v;
@@ -1044,15 +1041,10 @@ s32 sceSysregAtaClkSelect(u32 sel) {
 end:
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/sysreg", sceSysregAtaClkSelect);
-#endif
 
 #if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/sysreg", sceSysregAtahddClkSelect);
-#endif
 
-#if FW_VERSION == 271
 s32 sceSysregAudioClkoutClkSelect(u32 sel) {
     s32 intr;
     u32 v;
@@ -1071,179 +1063,173 @@ s32 sceSysregAudioClkoutClkSelect(u32 sel) {
 end:
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/sysreg", sceSysregAudioClkoutClkSelect);
-#endif
-
-#if FW_VERSION < 271
+#else
 s32 sceSysregEmcsmIoEnable(void) {
     return sysregSetIoBit(0x2, 1);
 }
-#else
-INCLUDE_ASM("nonmatchings/sysreg", sceSysregEmcsmIoEnable);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION >= 271
+INCLUDE_ASM("nonmatchings/sysreg", sceSysregEmcsmIoEnable);
+#else
 s32 sceSysregEmcsmIoDisable(void) {
     return sysregSetIoBit(0x2, 0);
 }
-#else
-INCLUDE_ASM("nonmatchings/sysreg", sceSysregEmcsmIoDisable);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION >= 271
+INCLUDE_ASM("nonmatchings/sysreg", sceSysregEmcsmIoDisable);
+#else
 s32 sceSysregUsbIoEnable(void) {
     return sysregSetIoBit(0x4, 1);
 }
-#else
-INCLUDE_ASM("nonmatchings/sysreg", sceSysregUsbIoEnable);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION >= 271
+INCLUDE_ASM("nonmatchings/sysreg", sceSysregUsbIoEnable);
+#else
 s32 sceSysregUsbIoDisable(void) {
     return sysregSetIoBit(0x4, 0);
 }
-#else
-INCLUDE_ASM("nonmatchings/sysreg", sceSysregUsbIoDisable);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION >= 271
+INCLUDE_ASM("nonmatchings/sysreg", sceSysregUsbIoDisable);
+#else
 s32 sceSysregAtaIoEnable(void) {
     return sysregSetIoBit(0x8, 1);
 }
-#else
-INCLUDE_ASM("nonmatchings/sysreg", sceSysregAtaIoEnable);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION >= 271
+INCLUDE_ASM("nonmatchings/sysreg", sceSysregAtaIoEnable);
+#else
 s32 sceSysregAtaIoDisable(void) {
     return sysregSetIoBit(0x8, 0);
 }
-#else
-INCLUDE_ASM("nonmatchings/sysreg", sceSysregAtaIoDisable);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION >= 271
+INCLUDE_ASM("nonmatchings/sysreg", sceSysregAtaIoDisable);
+#else
 s32 sceSysregMsifIoEnable(u32 n) {
     if (n < 2) {
         return sysregSetIoBit(0x10 << n, 1);
     }
     return 0x80000102;
 }
-#else
-INCLUDE_ASM("nonmatchings/sysreg", sceSysregMsifIoEnable);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION >= 271
+INCLUDE_ASM("nonmatchings/sysreg", sceSysregMsifIoEnable);
+#else
 s32 sceSysregMsifIoDisable(u32 n) {
     if (n < 2) {
         return sysregSetIoBit(0x10 << n, 0);
     }
     return 0x80000102;
 }
-#else
-INCLUDE_ASM("nonmatchings/sysreg", sceSysregMsifIoDisable);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION >= 271
+INCLUDE_ASM("nonmatchings/sysreg", sceSysregMsifIoDisable);
+#else
 s32 sceSysregLcdcIoEnable(void) {
     return sysregSetIoBit(0x40, 1);
 }
-#else
-INCLUDE_ASM("nonmatchings/sysreg", sceSysregLcdcIoEnable);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION >= 271
+INCLUDE_ASM("nonmatchings/sysreg", sceSysregLcdcIoEnable);
+#else
 s32 sceSysregLcdcIoDisable(void) {
     return sysregSetIoBit(0x40, 0);
 }
-#else
-INCLUDE_ASM("nonmatchings/sysreg", sceSysregLcdcIoDisable);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION >= 271
+INCLUDE_ASM("nonmatchings/sysreg", sceSysregLcdcIoDisable);
+#else
 s32 sceSysregAudioIoEnable(u32 n) {
     if (n < 2) {
         return sysregSetIoBit(0x80 << n, 1);
     }
     return 0x80000102;
 }
-#else
-INCLUDE_ASM("nonmatchings/sysreg", sceSysregAudioIoEnable);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION >= 271
+INCLUDE_ASM("nonmatchings/sysreg", sceSysregAudioIoEnable);
+#else
 s32 sceSysregAudioIoDisable(u32 n) {
     if (n < 2) {
         return sysregSetIoBit(0x80 << n, 0);
     }
     return 0x80000102;
 }
-#else
-INCLUDE_ASM("nonmatchings/sysreg", sceSysregAudioIoDisable);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION >= 271
+INCLUDE_ASM("nonmatchings/sysreg", sceSysregAudioIoDisable);
+#else
 s32 sceSysregIicIoEnable(void) {
     return sysregSetIoBit(0x200, 1);
 }
-#else
-INCLUDE_ASM("nonmatchings/sysreg", sceSysregIicIoEnable);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION >= 271
+INCLUDE_ASM("nonmatchings/sysreg", sceSysregIicIoEnable);
+#else
 s32 sceSysregIicIoDisable(void) {
     return sysregSetIoBit(0x200, 0);
 }
-#else
-INCLUDE_ASM("nonmatchings/sysreg", sceSysregIicIoDisable);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION >= 271
+INCLUDE_ASM("nonmatchings/sysreg", sceSysregIicIoDisable);
+#else
 s32 sceSysregSircsIoEnable(void) {
     return sysregSetIoBit(0x400, 1);
 }
-#else
-INCLUDE_ASM("nonmatchings/sysreg", sceSysregSircsIoEnable);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION >= 271
+INCLUDE_ASM("nonmatchings/sysreg", sceSysregSircsIoEnable);
+#else
 s32 sceSysregSircsIoDisable(void) {
     return sysregSetIoBit(0x400, 0);
 }
-#else
-INCLUDE_ASM("nonmatchings/sysreg", sceSysregSircsIoDisable);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION >= 271
+INCLUDE_ASM("nonmatchings/sysreg", sceSysregSircsIoDisable);
+#else
 s32 sceSysregAudioClkoutIoEnable(void) {
     return sysregSetIoBit(0x800, 1);
 }
-#else
-INCLUDE_ASM("nonmatchings/sysreg", sceSysregAudioClkoutIoEnable);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION >= 271
+INCLUDE_ASM("nonmatchings/sysreg", sceSysregAudioClkoutIoEnable);
+#else
 s32 sceSysregAudioClkoutIoDisable(void) {
     return sysregSetIoBit(0x800, 0);
 }
-#else
+#endif
+
+#if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/sysreg", sceSysregAudioClkoutIoDisable);
 
 INCLUDE_ASM("nonmatchings/sysreg", sceSysregKeyIoEnable);
-#endif
-
-#if FW_VERSION < 271
+#else
 s32 sceSysregKeyIoEnable(void) {
     return 0x80000004;
 }
-#else
-INCLUDE_ASM("nonmatchings/sysreg", sceSysregKeyIoDisable);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION >= 271
+INCLUDE_ASM("nonmatchings/sysreg", sceSysregKeyIoDisable);
+#else
 s32 sceSysregKeyIoDisable(void) {
     return 0x80000004;
 }
@@ -1251,77 +1237,77 @@ s32 sceSysregKeyIoDisable(void) {
 s32 sceSysregPwmIoEnable(void) {
     return sysregSetIoBit(0x2000, 1);
 }
-#else
-INCLUDE_ASM("nonmatchings/sysreg", sceSysregPwmIoEnable);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION >= 271
+INCLUDE_ASM("nonmatchings/sysreg", sceSysregPwmIoEnable);
+#else
 s32 sceSysregPwmIoDisable(void) {
     return sysregSetIoBit(0x2000, 0);
 }
-#else
+#endif
+
+#if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/sysreg", sceSysregPwmIoDisable);
 
 INCLUDE_ASM("nonmatchings/sysreg", sceSysregAtahddIoEnable);
 
 INCLUDE_ASM("nonmatchings/sysreg", sceSysregAtahddIoDisable);
-#endif
-
-#if FW_VERSION < 271
+#else
 s32 sceSysregUartIoEnable(u32 n) {
     if (n < 6) {
         return sysregSetIoBit(0x10000 << n, 1);
     }
     return 0x80000102;
 }
-#else
-INCLUDE_ASM("nonmatchings/sysreg", sceSysregUartIoEnable);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION >= 271
+INCLUDE_ASM("nonmatchings/sysreg", sceSysregUartIoEnable);
+#else
 s32 sceSysregUartIoDisable(u32 n) {
     if (n < 6) {
         return sysregSetIoBit(0x10000 << n, 0);
     }
     return 0x80000102;
 }
-#else
-INCLUDE_ASM("nonmatchings/sysreg", sceSysregUartIoDisable);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION >= 271
+INCLUDE_ASM("nonmatchings/sysreg", sceSysregUartIoDisable);
+#else
 s32 sceSysregSpiIoEnable(u32 n) {
     if (n < 6) {
         return sysregSetIoBit(0x1000000 << n, 1);
     }
     return 0x80000102;
 }
-#else
-INCLUDE_ASM("nonmatchings/sysreg", sceSysregSpiIoEnable);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION >= 271
+INCLUDE_ASM("nonmatchings/sysreg", sceSysregSpiIoEnable);
+#else
 s32 sceSysregSpiIoDisable(u32 n) {
     if (n < 6) {
         return sysregSetIoBit(0x1000000 << n, 0);
     }
     return 0x80000102;
 }
-#else
+#endif
+
+#if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/sysreg", sceSysregSpiIoDisable);
 
 INCLUDE_ASM("nonmatchings/sysreg", sceSysregGpioIoEnable);
-#endif
-
-#if FW_VERSION < 271
+#else
 void sceSysregGpioIoEnable(s32 arg0) {
     sysregSetGpioIoBit(arg0, 1);
 }
-#else
-INCLUDE_ASM("nonmatchings/sysreg", sceSysregGpioIoDisable);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION >= 271
+INCLUDE_ASM("nonmatchings/sysreg", sceSysregGpioIoDisable);
+#else
 void sceSysregGpioIoDisable(s32 arg0) {
     sysregSetGpioIoBit(arg0, 0);
 }
@@ -1336,22 +1322,22 @@ s32 sceSysreg_driver_55B18B84(u32 n) {
     }
     return 0x80000102;
 }
-#else
-INCLUDE_ASM("nonmatchings/sysreg", sceSysreg_driver_55B18B84);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION >= 271
+INCLUDE_ASM("nonmatchings/sysreg", sceSysreg_driver_55B18B84);
+#else
 s32 sceSysreg_driver_2112E686(u32 n) {
     if (n < 2) {
         return sysregSetUnk74Bit(1 << (n * 4), 1);
     }
     return 0x80000102;
 }
-#else
-INCLUDE_ASM("nonmatchings/sysreg", sceSysreg_driver_2112E686);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION >= 271
+INCLUDE_ASM("nonmatchings/sysreg", sceSysreg_driver_2112E686);
+#else
 INCLUDE_ASM("nonmatchings/sysreg", sysregSetUnk74Bit);
 
 s32 sceSysreg_driver_7B9E9A53(u32 n) {
@@ -1360,34 +1346,36 @@ s32 sceSysreg_driver_7B9E9A53(u32 n) {
     }
     return 0x80000102;
 }
-#else
-INCLUDE_ASM("nonmatchings/sysreg", sceSysreg_driver_7B9E9A53);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION >= 271
+INCLUDE_ASM("nonmatchings/sysreg", sceSysreg_driver_7B9E9A53);
+#else
 s32 sceSysreg_driver_7BDF0556(u32 n) {
     if (n < 2) {
         return sysregSetUnk74Bit(2 << (n * 4), 1);
     }
     return 0x80000102;
 }
-#else
-INCLUDE_ASM("nonmatchings/sysreg", sceSysreg_driver_7BDF0556);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION >= 271
+INCLUDE_ASM("nonmatchings/sysreg", sceSysreg_driver_7BDF0556);
+#else
 s32 sceSysreg_driver_8D0FED1E(void) {
     return sysregSetUnk74Bit(0x100, 1);
 }
-#else
-INCLUDE_ASM("nonmatchings/sysreg", sceSysreg_driver_8D0FED1E);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION >= 271
+INCLUDE_ASM("nonmatchings/sysreg", sceSysreg_driver_8D0FED1E);
+#else
 s32 sceSysreg_driver_A46E9CA8(void) {
     return sysregSetUnk74Bit(0x100, 0);
 }
-#else
+#endif
+
+#if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/sysreg", sceSysreg_driver_A46E9CA8);
 
 INCLUDE_ASM("nonmatchings/sysreg", sceSysregUsbGetConnectStatus);
@@ -1399,31 +1387,29 @@ INCLUDE_ASM("nonmatchings/sysreg", sceSysregUsbAcquireIntr);
 INCLUDE_ASM("nonmatchings/sysreg", sceSysregUsbhostQueryIntr);
 
 INCLUDE_ASM("nonmatchings/sysreg", sceSysregUsbhostAcquireIntr);
-#endif
-
-#if FW_VERSION < 271
+#else
 s32 sceSysregMsifGetConnectStatus(u32 n) {
     if (n < 2) {
         return (*(volatile u32 *)0xBC100080 >> (n * 8 + 8)) & 1;
     }
     return 0x80000102;
 }
-#else
-INCLUDE_ASM("nonmatchings/sysreg", sceSysregMsifGetConnectStatus);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION >= 271
+INCLUDE_ASM("nonmatchings/sysreg", sceSysregMsifGetConnectStatus);
+#else
 s32 sceSysregMsifQueryConnectIntr(u32 n) {
     if (n < 2) {
         return (*(volatile u32 *)0xBC100080 >> (n * 8 + 9)) & 3;
     }
     return 0x80000102;
 }
-#else
-INCLUDE_ASM("nonmatchings/sysreg", sceSysregMsifQueryConnectIntr);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION >= 271
+INCLUDE_ASM("nonmatchings/sysreg", sceSysregMsifQueryConnectIntr);
+#else
 s32 sceSysregMsifAcquireConnectIntr(u32 n, s32 mask) {
     s32 intr;
     s32 ret;
@@ -1442,11 +1428,11 @@ s32 sceSysregMsifAcquireConnectIntr(u32 n, s32 mask) {
 end:
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/sysreg", sceSysregMsifAcquireConnectIntr);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION >= 271
+INCLUDE_ASM("nonmatchings/sysreg", sceSysregMsifAcquireConnectIntr);
+#else
 s32 sceSysregUsbGetConnectStatus(void) {
 //V{
     return *(u32 *)0xBC100080 & 1;

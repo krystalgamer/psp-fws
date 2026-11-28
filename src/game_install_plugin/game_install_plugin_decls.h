@@ -12,6 +12,7 @@ extern "C" {
 
 extern M2C_UNK D_00003CC0;
 extern M2C_UNK D_00004048;
+extern M2C_UNK D_0000404C;
 extern s32 D_000040C8;
 extern M2C_UNK D_000040DC;
 extern s32 D_000041E4;

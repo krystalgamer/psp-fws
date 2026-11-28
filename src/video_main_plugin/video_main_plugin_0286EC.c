@@ -91,7 +91,10 @@ void func_00029370(M2C_UNK **arg0) {
 #endif
 
 #if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/video_main_plugin_0286EC", func_00029380);
+void func_00029380(M2C_UNK **arg0) {
+    *arg0 = &D_00053D78;
+    scePaf_6261C0A5((s32) arg0);
+}
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
@@ -268,13 +271,7 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_0286EC", func_0002A864);
 INCLUDE_ASM("nonmatchings/video_main_plugin_0286EC", func_0002A8AC);
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_0286EC", func_0002AB9C);
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/video_main_plugin_0286EC", func_0002AEE0);
-#endif
-
-#if FW_VERSION >= 282 && FW_VERSION < 350
 void func_0002AEE0(struct Unk_func_0002AEE0_0 *arg0, struct Unk_func_0002AEE0_1 *arg1) {
     if (arg1->unk1C != 2) {
 
@@ -289,9 +286,7 @@ void func_0002AEE0(struct Unk_func_0002AEE0_0 *arg0, struct Unk_func_0002AEE0_1 
         _ZN3paf8PhWidget13UpdateCamerasEv(arg0);
     }
 }
-#endif
 
-#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/video_main_plugin_0286EC", func_0002AF30);
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_0286EC", func_0002AF8C);
@@ -1301,7 +1296,12 @@ void func_000328B0(M2C_UNK **arg0) {
 #endif
 
 #if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/video_main_plugin_0286EC", func_000328DC);
+void func_000328DC(M2C_UNK **arg0) {
+    *arg0 = &D_00054E28;
+    D_00081DF0 = 0;
+    func_00036CC0((s32) arg0);
+    scePaf_6261C0A5((s32) arg0);
+}
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
@@ -1332,7 +1332,12 @@ void func_00032A64(struct Unk_func_00032A64_0 *arg0) {
 #endif
 
 #if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/video_main_plugin_0286EC", func_00032AA4);
+void func_00032AA4(struct Unk_func_00032AA4_0 *arg0) {
+    arg0->unk0 = &D_00054E60;
+    sceKernelDeleteSema(arg0->unk44);
+    arg0->unk0 = &D_00054E90;
+    scePaf_6261C0A5((s32) arg0);
+}
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
@@ -1376,7 +1381,10 @@ void func_00032FF8(M2C_UNK **arg0) {
 #endif
 
 #if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/video_main_plugin_0286EC", func_00033008);
+void func_00033008(M2C_UNK **arg0) {
+    *arg0 = &D_00054E90;
+    scePaf_6261C0A5((s32) arg0);
+}
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
@@ -1732,7 +1740,10 @@ void func_00036B10(M2C_UNK **arg0) {
 #endif
 
 #if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/video_main_plugin_0286EC", func_00036B20);
+void func_00036B20(M2C_UNK **arg0) {
+    *arg0 = &D_00055220;
+    scePaf_6261C0A5((s32) arg0);
+}
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350

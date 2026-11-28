@@ -10,15 +10,11 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_00000024);
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_000000AC);
 
-#if FW_VERSION >= 270
-INCLUDE_ASM("nonmatchings/dd_helper", module_start);
-#else
 s32 module_start(s32 arg0, s32 *arg1) {
     func_00000000();
     func_000005EC(*arg1);
     return 0;
 }
-#endif
 
 s32 module_stop(void) {
     func_00009F6C();
@@ -188,11 +184,7 @@ s32 func_0000038C(void) {
 }
 #endif
 
-#if FW_VERSION >= 270 && FW_VERSION < 280
-INCLUDE_ASM("nonmatchings/dd_helper", func_000002C4);
-#endif
-
-#if FW_VERSION == 260
+#if FW_VERSION < 280
 void func_000002C4(void) {
     _ZN3paf4View8PageOpenEPKcii(D_0000B60C, &D_0000AA40, 0, 0);
     _ZN3paf4View12PageActivateEPKc(D_0000B60C, &D_0000AA40);
@@ -242,17 +234,11 @@ u8 func_000005E0(void) {
 }
 #endif
 
-#if FW_VERSION >= 270 && FW_VERSION < 330
-INCLUDE_ASM("nonmatchings/dd_helper", func_000005EC);
-#endif
-
-#if FW_VERSION == 260
+#if FW_VERSION < 330
 void func_000005EC(s32 arg0) {
     _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_0000B578);
 }
-#endif
 
-#if FW_VERSION < 330
 void func_00000610(struct Unk_func_00000610_0 *arg0, s32 arg1, s32 arg2) {
     arg0->unk0 = &D_0000AAB8;
     arg0->unk4 = arg1;
@@ -286,11 +272,7 @@ void func_00000660(M2C_UNK **arg0) {
 }
 #endif
 
-#if FW_VERSION >= 270 && FW_VERSION < 330
-INCLUDE_ASM("nonmatchings/dd_helper", func_00000688);
-#endif
-
-#if FW_VERSION == 260
+#if FW_VERSION < 330
 void func_00000688(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     sceHtmlViewerHelper_E26BCED1(M2C_FIELD(arg0, s32 *, 8), arg1, arg2, arg3, arg4, (s32) arg0);
 }
@@ -345,11 +327,7 @@ void func_000006A8(void) {
 }
 #endif
 
-#if FW_VERSION >= 270 && FW_VERSION < 280
-INCLUDE_ASM("nonmatchings/dd_helper", func_0000046C);
-#endif
-
-#if FW_VERSION == 260
+#if FW_VERSION < 280
 void func_0000046C(void *arg0) {
     _ZN3paf4View12PageActivateEPKc(M2C_FIELD(arg0, s32 *, 4), &D_0000AA40);
 }
@@ -658,9 +636,19 @@ void func_00000850(void) {
 }
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_0000086C);
+#endif
 
+#if FW_VERSION >= 330 && FW_VERSION < 350
+void func_000005EC(s32 arg0) {
+    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_0002D31C);
+}
+#endif
+
+#if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/dd_helper", func_000005EC);
+#endif
 
+#if FW_VERSION >= 330
 INCLUDE_ASM("nonmatchings/dd_helper", func_0000089C);
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_000008E8);
@@ -702,13 +690,7 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_0000085C);
 INCLUDE_ASM("nonmatchings/dd_helper", func_00000B8C);
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_00000BBC);
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/dd_helper", func_00000BF0);
-#endif
-
-#if FW_VERSION >= 330 && FW_VERSION < 350
 s32 func_00000BF0(s32 arg0, void *arg1) {
     s32 temp_s0;
     void *temp_v0;
@@ -1187,17 +1169,17 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_00002184);
 INCLUDE_ASM("nonmatchings/dd_helper", func_00001D50);
 #endif
 
-#if FW_VERSION >= 270 && FW_VERSION < 330
-INCLUDE_ASM("nonmatchings/dd_helper", func_00002268);
-#endif
-
-#if FW_VERSION == 260
+#if FW_VERSION < 271 || (FW_VERSION >= 280 && FW_VERSION < 300)
 void func_00002268(s32 arg0, void *arg1) {
     if (M2C_FIELD(arg1, s32 *, 0x9C) != 0) {
         M2C_FIELD(arg1, s32 *, 0x9C) = 0;
     }
     sceHtmlViewerHelper_C92C71B7(M2C_FIELD(arg1, s32 *, 8));
 }
+#endif
+
+#if FW_VERSION == 271 || (FW_VERSION >= 300 && FW_VERSION < 330)
+INCLUDE_ASM("nonmatchings/dd_helper", func_00002268);
 #endif
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_00002290);
@@ -1295,20 +1277,12 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_00002740);
 void func_00005F30(M2C_UNK **arg0) {
     *arg0 = &D_00013880;
 }
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/dd_helper", func_00005F40);
-#endif
-
-#if FW_VERSION >= 300 && FW_VERSION < 350
 void func_00005F40(M2C_UNK **arg0) {
     *arg0 = &D_00013880;
     _ZdlPv(arg0);
 }
-#endif
-
-#if FW_VERSION < 300
+#else
 INCLUDE_ASM("nonmatchings/dd_helper", func_00002800);
 #endif
 
@@ -1328,9 +1302,6 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_00002ABC);
 INCLUDE_ASM("nonmatchings/dd_helper", func_000027CC);
 #endif
 
-#if FW_VERSION >= 270
-INCLUDE_ASM("nonmatchings/dd_helper", func_00002B2C);
-#else
 s32 func_00002B2C(void *arg0, s32 arg1) {
     s32 var_v0;
 
@@ -1343,7 +1314,6 @@ s32 func_00002B2C(void *arg0, s32 arg1) {
     }
     return var_v0;
 }
-#endif
 
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0000AFD0);
 
@@ -1423,14 +1393,10 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_00006EFC);
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_00003638);
 
-#if FW_VERSION >= 270
-INCLUDE_ASM("nonmatchings/dd_helper", func_00003830);
-#else
 s32 func_00003830(s32 arg0) {
     M2C_FIELD(arg0, s8 *, 0x5C) = 1;
     return func_00008494(arg0 + 0x14);
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_00003854);
 
@@ -1465,11 +1431,7 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_00003A34);
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_00003AB4);
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/dd_helper", func_00007BDC);
-#endif
-
-#if FW_VERSION >= 300 && FW_VERSION < 350
+#if FW_VERSION >= 300
 s32 func_00007BDC(s32 arg0, void *arg1) {
     s32 temp_s0;
     void *temp_v0;
@@ -1483,9 +1445,7 @@ s32 func_00007BDC(s32 arg0, void *arg1) {
     }
     return arg0;
 }
-#endif
 
-#if FW_VERSION >= 300
 INCLUDE_RODATA("nonmatchings/dd_helper", D_00013930);
 #else
 INCLUDE_ASM("nonmatchings/dd_helper", func_00003BB8);
@@ -1613,13 +1573,7 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_000083CC);
 INCLUDE_ASM("nonmatchings/dd_helper", func_000085AC);
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_000085D8);
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/dd_helper", func_00008604);
-#endif
-
-#if FW_VERSION >= 300 && FW_VERSION < 350
 void func_00008604(void *arg0) {
     s32 temp_a0;
     s32 temp_a0_2;
@@ -1657,13 +1611,7 @@ void func_00008604(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x28) = 0;
     }
 }
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/dd_helper", func_000086D8);
-#endif
-
-#if FW_VERSION >= 300 && FW_VERSION < 350
 void func_000086D8(void *arg0) {
     s32 temp_a0;
     s32 temp_a0_2;
@@ -1757,9 +1705,6 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_000054AC);
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_000055E8);
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/dd_helper", func_00005908);
-#else
 s32 func_00005908(struct Unk_func_00005908_0 *arg0, struct Unk_func_00005908_1 *arg1) {
     s32 temp_a1;
     s32 temp_v0;
@@ -1782,7 +1727,6 @@ s32 func_00005908(struct Unk_func_00005908_0 *arg0, struct Unk_func_00005908_1 *
     }
     return var_v1;
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_000059CC);
 
@@ -2152,13 +2096,7 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_00007B70);
 
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/dd_helper", func_000060C0);
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/dd_helper", func_000060F0);
-#endif
-
-#if FW_VERSION >= 282 && FW_VERSION < 350
 s32 func_000060F0(s32 arg0, struct Unk_func_000060F0_1 *arg1) {
     s32 temp_s0;
     void *temp_v0;
@@ -2520,13 +2458,7 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_0000E400);
 
 #if FW_VERSION >= 330
 INCLUDE_ASM("nonmatchings/dd_helper", func_0000E798);
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/dd_helper", func_0000E7C8);
-#endif
-
-#if FW_VERSION >= 330 && FW_VERSION < 350
 s32 func_0000E7C8(s32 arg0, void *arg1) {
     s32 temp_s0;
     void *temp_v0;
@@ -3060,20 +2992,12 @@ void func_00013758(void) {
 void func_00013760(M2C_UNK **arg0) {
     *arg0 = &D_0002B880;
 }
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/dd_helper", func_00013770);
-#endif
-
-#if FW_VERSION >= 330 && FW_VERSION < 350
 void func_00013770(M2C_UNK **arg0) {
     *arg0 = &D_0002B880;
     _ZdlPv(arg0);
 }
-#endif
 
-#if FW_VERSION >= 330
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002B830);
 
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002B880);
@@ -3245,20 +3169,12 @@ void func_00014AF4(s32 arg0, s32 arg1) {
 void func_00014B10(M2C_UNK **arg0) {
     *arg0 = &D_0002B9F8;
 }
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/dd_helper", func_00014B20);
-#endif
-
-#if FW_VERSION >= 330 && FW_VERSION < 350
 void func_00014B20(M2C_UNK **arg0) {
     *arg0 = &D_0002B9F8;
     _ZdlPv(arg0);
 }
-#endif
 
-#if FW_VERSION >= 330
 INCLUDE_ASM("nonmatchings/dd_helper", func_00014B48);
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_00014BB4);
@@ -4351,13 +4267,7 @@ INCLUDE_RODATA("nonmatchings/dd_helper", D_0002BE40);
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002BE50);
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_0001B130);
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/dd_helper", func_0001B258);
-#endif
-
-#if FW_VERSION >= 330 && FW_VERSION < 350
 s32 func_0001B258(s32 arg0, void *arg1) {
     s32 temp_s0;
     void *temp_v0;
@@ -4371,9 +4281,7 @@ s32 func_0001B258(s32 arg0, void *arg1) {
     }
     return arg0;
 }
-#endif
 
-#if FW_VERSION >= 330
 INCLUDE_ASM("nonmatchings/dd_helper", func_0001B2D8);
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_0001B368);
@@ -4616,20 +4524,12 @@ void func_0001CE00(s32 arg0) {
 void func_0001CE1C(M2C_UNK **arg0) {
     *arg0 = &D_0002BFA0;
 }
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/dd_helper", func_0001CE2C);
-#endif
-
-#if FW_VERSION >= 330 && FW_VERSION < 350
 void func_0001CE2C(M2C_UNK **arg0) {
     *arg0 = &D_0002BFA0;
     _ZdlPv(arg0);
 }
-#endif
 
-#if FW_VERSION >= 330
 INCLUDE_ASM("nonmatchings/dd_helper", func_0001CE54);
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_0001CF08);
@@ -4838,13 +4738,7 @@ void func_0001E754(M2C_UNK **arg0) {
 void func_0001E764(M2C_UNK **arg0) {
     *arg0 = &D_0002C0A8;
 }
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/dd_helper", func_0001E774);
-#endif
-
-#if FW_VERSION >= 330 && FW_VERSION < 350
 void func_0001E774(M2C_UNK **arg0) {
     *arg0 = &D_0002C0A8;
     _ZdlPv(arg0);
@@ -5168,9 +5062,6 @@ void func_00007E4C(struct Unk_func_00007E4C_0 *arg0) {
     sceKernelDeleteSema(arg0->unk18);
 }
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/dd_helper", func_00007EB0);
-#else
 void func_00007EB0(struct Unk_func_00007EB0_0 *arg0) {
     s32 temp_v0;
     s32 temp_v1;
@@ -5188,7 +5079,6 @@ void func_00007EB0(struct Unk_func_00007EB0_0 *arg0) {
     sceKernelDeleteSema(arg0->unk18);
     _ZdlPv(arg0);
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_00007F1C);
 
@@ -5354,14 +5244,10 @@ s32 *func_00008D18(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_00008D50);
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/dd_helper", func_00008DA8);
-#else
 void func_00008DA8(s32 *arg0) {
     func_00008B24();
     sce_paf_private_free2(*arg0);
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_00008DD4);
 
@@ -5599,21 +5485,13 @@ void func_00022F88(M2C_UNK **arg0) {
     *arg0 = &D_0002C6C8;
     func_00014D94((s32) arg0);
 }
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/dd_helper", func_00022FB0);
-#endif
-
-#if FW_VERSION >= 330 && FW_VERSION < 350
 void func_00022FB0(M2C_UNK **arg0) {
     *arg0 = &D_0002C6C8;
     func_00014D94((s32) arg0);
     _ZdlPv(arg0);
 }
-#endif
 
-#if FW_VERSION >= 330
 INCLUDE_ASM("nonmatchings/dd_helper", func_00022FE8);
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_00023070);
@@ -5684,21 +5562,13 @@ void func_00023CEC(M2C_UNK **arg0) {
     *arg0 = &D_0002C870;
     func_00014D94((s32) arg0);
 }
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/dd_helper", func_00023D14);
-#endif
-
-#if FW_VERSION >= 330 && FW_VERSION < 350
 void func_00023D14(M2C_UNK **arg0) {
     *arg0 = &D_0002C870;
     func_00014D94((s32) arg0);
     _ZdlPv(arg0);
 }
-#endif
 
-#if FW_VERSION >= 330
 INCLUDE_ASM("nonmatchings/dd_helper", func_00023D4C);
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_00023DD8);
@@ -5714,21 +5584,13 @@ void func_00023F20(M2C_UNK **arg0) {
     *arg0 = &D_0002CAA0;
     func_00014D94((s32) arg0);
 }
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/dd_helper", func_00023F48);
-#endif
-
-#if FW_VERSION >= 330 && FW_VERSION < 350
 void func_00023F48(M2C_UNK **arg0) {
     *arg0 = &D_0002CAA0;
     func_00014D94((s32) arg0);
     _ZdlPv(arg0);
 }
-#endif
 
-#if FW_VERSION >= 330
 INCLUDE_ASM("nonmatchings/dd_helper", func_00023F80);
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_00023FEC);
@@ -5748,21 +5610,13 @@ void func_00024264(M2C_UNK **arg0) {
     *arg0 = &D_0002CBA0;
     func_00014D94((s32) arg0);
 }
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/dd_helper", func_0002428C);
-#endif
-
-#if FW_VERSION >= 330 && FW_VERSION < 350
 void func_0002428C(M2C_UNK **arg0) {
     *arg0 = &D_0002CBA0;
     func_00014D94((s32) arg0);
     _ZdlPv(arg0);
 }
-#endif
 
-#if FW_VERSION >= 330
 INCLUDE_ASM("nonmatchings/dd_helper", func_000242C4);
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_00024330);
@@ -5782,21 +5636,13 @@ void func_00024554(M2C_UNK **arg0) {
     *arg0 = &D_0002CBF0;
     func_00014D94((s32) arg0);
 }
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/dd_helper", func_0002457C);
-#endif
-
-#if FW_VERSION >= 330 && FW_VERSION < 350
 void func_0002457C(M2C_UNK **arg0) {
     *arg0 = &D_0002CBF0;
     func_00014D94((s32) arg0);
     _ZdlPv(arg0);
 }
-#endif
 
-#if FW_VERSION >= 330
 INCLUDE_ASM("nonmatchings/dd_helper", func_000245B4);
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_0002466C);
@@ -5810,21 +5656,13 @@ void func_000246C4(M2C_UNK **arg0) {
     *arg0 = &D_0002CCA0;
     func_00014D94((s32) arg0);
 }
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/dd_helper", func_000246EC);
-#endif
-
-#if FW_VERSION >= 330 && FW_VERSION < 350
 void func_000246EC(M2C_UNK **arg0) {
     *arg0 = &D_0002CCA0;
     func_00014D94((s32) arg0);
     _ZdlPv(arg0);
 }
-#endif
 
-#if FW_VERSION >= 330
 INCLUDE_ASM("nonmatchings/dd_helper", func_00024724);
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_00024790);
@@ -5844,21 +5682,13 @@ void func_000248F8(M2C_UNK **arg0) {
     *arg0 = &D_0002CD10;
     func_00014D94((s32) arg0);
 }
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/dd_helper", func_00024920);
-#endif
-
-#if FW_VERSION >= 330 && FW_VERSION < 350
 void func_00024920(M2C_UNK **arg0) {
     *arg0 = &D_0002CD10;
     func_00014D94((s32) arg0);
     _ZdlPv(arg0);
 }
-#endif
 
-#if FW_VERSION >= 330
 INCLUDE_ASM("nonmatchings/dd_helper", func_00024958);
 
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002C740);
@@ -6096,21 +5926,13 @@ void func_00024C1C(M2C_UNK **arg0) {
     *arg0 = &D_0002CEA0;
     func_00014D94((s32) arg0);
 }
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/dd_helper", func_00024C44);
-#endif
-
-#if FW_VERSION >= 330 && FW_VERSION < 350
 void func_00024C44(M2C_UNK **arg0) {
     *arg0 = &D_0002CEA0;
     func_00014D94((s32) arg0);
     _ZdlPv(arg0);
 }
-#endif
 
-#if FW_VERSION >= 330
 INCLUDE_ASM("nonmatchings/dd_helper", func_00024C7C);
 
 void func_00024CD0(void *arg0) {

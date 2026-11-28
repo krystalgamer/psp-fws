@@ -614,6 +614,8 @@ extern s32 (*D_00010A70[])(SceNetApctlCtx *ctx, s32 prev, s32 *state, s32 *event
 
 extern s32 (*D_00010578[7])(SceNetDhcpCtx *dc, s32 prev);
 
+extern s32 (*D_000081A8[7])(SceNetDhcpCtx *dc, s32 prev);
+
 extern s32 (*D_00010A70[])(SceNetApctlCtx *ctx, s32 prev, s32 *state, s32 *event);
 
 extern s32 (*D_00010A70[])(SceNetApctlCtx *ctx, s32 prev, s32 *state, s32 *event);

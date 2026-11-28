@@ -374,9 +374,6 @@ void func_0001AEF0(struct Unk_func_0001AEF0_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_0001AF1C);
-#else
 s32 func_0001AF1C(struct Unk_func_0001AF1C_0 *arg0, s32 arg1) {
     s32 temp_v0;
 
@@ -386,11 +383,7 @@ s32 func_0001AF1C(struct Unk_func_0001AF1C_0 *arg0, s32 arg1) {
     arg0->unkC = temp_v0;
     return (temp_v0 != 0) ? 0 : 0x8007000E;
 }
-#endif
 
-#if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_0001AF60);
-#else
 s32 func_0001AF60(struct Unk_func_0001AF60_0 *arg0) {
     s32 temp_v0;
 
@@ -402,7 +395,6 @@ s32 func_0001AF60(struct Unk_func_0001AF60_0 *arg0) {
     }
     return 0;
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_0001AF94);
 
@@ -544,17 +536,11 @@ void func_0001C368(void) {
     func_0001C3A0();
 }
 
-#if FW_VERSION >= 330 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_0001C384);
-#endif
-
-#if FW_VERSION == 352
+#if FW_VERSION >= 330
 void func_0001C384(void) {
     sceVshBridge_82314DEE();
 }
-#endif
-
-#if FW_VERSION < 330
+#else
 void func_0001C384(void) {
     vshVaudioChRelease();
 }
@@ -562,7 +548,13 @@ void func_0001C384(void) {
 
 INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_0001C3A0);
 
-#if FW_VERSION >= 330 && FW_VERSION < 352
+#if FW_VERSION >= 330 && FW_VERSION < 350
+void func_0001C3D4(struct Unk_func_0001C3D4_0 *arg0) {
+    sceVshBridge_4CA1F6DA(M2C_FIELD(arg0, s32 *, 0x8C));
+}
+#endif
+
+#if FW_VERSION >= 350 && FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_0001C3D4);
 #endif
 
@@ -1684,15 +1676,11 @@ INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_0001B874);
 
 #if FW_VERSION < 330
 INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_0001A818);
-#else
-INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_00022244);
 #endif
 
-#if FW_VERSION < 330
 s32 func_00022244(void) {
     return 0x80108C1A;
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_00022250);
 

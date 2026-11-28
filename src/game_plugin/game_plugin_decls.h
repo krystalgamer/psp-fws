@@ -210,6 +210,7 @@ extern void *D_00015840;
 extern s32 D_00015AEC;
 extern s8 D_00015B0C;
 extern u8 D_00015B0D;
+extern M2C_UNK D_00019308;
 extern void *D_0001A180;
 extern M2C_UNK D_0001A314;
 extern s32 D_0001A42C;

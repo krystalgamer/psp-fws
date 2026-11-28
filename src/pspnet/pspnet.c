@@ -3256,11 +3256,74 @@ void _sce_pspnet_if_attach(struct ifnet *ifp) {
 }
 #endif
 
-#if FW_VERSION >= 250
+#if FW_VERSION >= 250 && FW_VERSION < 282
+void _sce_pspnet_if_attach(struct ifnet *ifp) {
+    u32 socksize, ifasize;
+    s32 namelen, masklen;
+    struct sockaddr_dl *sdl;
+    struct ifaddr *ifa;
+    struct ifnet *p;
+    s32 index;
+
+    TAILQ_INIT(&ifp->if_addrlist);
+    for (index = 1; index < 8; index++) {
+        for (p = TAILQ_FIRST(&D_0000BE54); p != NULL; p = TAILQ_NEXT(p, if_list)) {
+            if (p->if_index == index)
+                break;
+        }
+        if (p == NULL)
+            break;
+    }
+    if (D_0000B0B0 < index)
+        D_0000B0B0 = index;
+    TAILQ_INSERT_TAIL(&D_0000BE54, ifp, if_list);
+    ifp->if_index = index;
+    D_0000B0B8[ifp->if_index] = ifp;
+
+    namelen = sceNetStrlen(ifp->if_xname);
+    masklen = 8 + namelen;
+    socksize = masklen + ifp->if_addrlen;
+#define ROUNDUP(a) (1 + (((a) - 1) | (sizeof(long) - 1)))
+    if (socksize < sizeof(*sdl))
+        socksize = sizeof(*sdl);
+    socksize = ROUNDUP(socksize);
+    ifasize = sizeof(*ifa) + 2 * socksize;
+    ifa = sceNetMallocInternal(ifasize);
+    sceNetBzero(ifa, ifasize);
+    sdl = (struct sockaddr_dl *)(ifa + 1);
+    sdl->sdl_len = socksize;
+    sdl->sdl_family = AF_LINK;
+    sceNetBcopy(ifp->if_xname, sdl->sdl_data, namelen);
+    sdl->sdl_nlen = namelen;
+    sdl->sdl_index = ifp->if_index;
+    sdl->sdl_type = ifp->if_type;
+    D_0000B3B8[ifp->if_index] = ifa;
+    IFAREF(ifa);
+    ifa->ifa_ifp = ifp;
+    ifa->ifa_rtrequest = _sce_pspnet_link_rtrequest;
+    TAILQ_INSERT_HEAD(&ifp->if_addrlist, ifa, ifa_list);
+    IFAREF(ifa);
+    ifa->ifa_addr = (struct sockaddr *)sdl;
+    ifp->if_sadl = sdl;
+    sdl = (struct sockaddr_dl *)(socksize + (char *)sdl);
+    ifa->ifa_netmask = (struct sockaddr *)sdl;
+    sdl->sdl_len = masklen;
+    while (namelen != 0)
+        sdl->sdl_data[--namelen] = 0xff;
+    if (ifp->if_snd.ifq_maxlen == 0)
+        ifp->if_snd.ifq_maxlen = D_0000A7E0;
+    ifp->if_broadcastaddr = 0;
+    ifp->if_link_state = 0;
+    if (D_0000B3AC > 0)
+        D_0000B37C(ifp);
+}
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/pspnet", _sce_pspnet_if_attach);
 #endif
 
-#if FW_VERSION == 152 || FW_VERSION == 201
+#if FW_VERSION >= 152 && FW_VERSION < 250
 void _sce_pspnet_if_attach(struct ifnet *ifp) {
     u32 socksize, ifasize;
     s32 namelen, masklen;
@@ -3816,7 +3879,24 @@ void ether_ifattach(struct ifnet *ifp, const u8 *lla) {
 #endif
 
 #if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/pspnet", ether_ifattach);
+void ether_ifattach(struct ifnet *ifp, const u8 *lla) {
+    struct sockaddr_dl *sdl;
+
+    ifp->if_type = IFT_ETHER;
+    ifp->if_addrlen = 6;
+    ifp->if_hdrlen = 14;
+    ifp->if_mtu = 1500;
+    ifp->if_output = func_00007020;
+    ifp->if_input = ether_input;
+    if (ifp->if_baudrate == 0)
+        ifp->if_baudrate = 10000000;
+    if ((sdl = ifp->if_sadl) && sdl->sdl_family == AF_LINK) {
+        sdl->sdl_type = IFT_ETHER;
+        sdl->sdl_alen = ifp->if_addrlen;
+        sceNetBcopy(lla, LLADDR(sdl), ifp->if_addrlen);
+    }
+    ifp->if_broadcastaddr = D_0000A884;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -4097,7 +4177,7 @@ u32 sceNetGetSystemClockSec(void) {
     return sec;
 }
 
-#if FW_VERSION < 271
+#if FW_VERSION < 282
 s32 func_00007A68(char c) {
     s32 r;
 
@@ -4111,10 +4191,6 @@ s32 func_00007A68(char c) {
         r = 9999999;
     return r;
 }
-#endif
-
-#if FW_VERSION == 271
-INCLUDE_ASM("nonmatchings/pspnet", func_00007A68);
 #endif
 
 #if FW_VERSION < 201

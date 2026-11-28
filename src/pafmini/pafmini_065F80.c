@@ -224,16 +224,16 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_0007E9F8);
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067230);
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pafmini_065F80", func_000672AC);
-#endif
-
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 s32 func_000672AC(s32 arg0, s32 arg1) {
     _ZN3paf9PhHandler17HandleSystemEventEPNS_7PhEventE(arg0, arg1);
     _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg0, 0x80004, arg1);
     return 1;
 }
+#endif
+
+#if FW_VERSION == 250
+INCLUDE_ASM("nonmatchings/pafmini_065F80", func_000672AC);
 #endif
 
 #if FW_VERSION == 282
@@ -333,9 +333,6 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067AA4);
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067BEC);
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067C4C);
-#else
 s32 func_00067C4C(s32 arg0, s32 arg1) {
     s32 var_v0;
 
@@ -345,7 +342,6 @@ s32 func_00067C4C(s32 arg0, s32 arg1) {
     }
     return var_v0;
 }
-#endif
 
 s32 func_00067C78(void) {
     return D_000E1280;

@@ -10,18 +10,38 @@ INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00000024);
 
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_000000AC);
 
-INCLUDE_ASM("nonmatchings/visualizer_plugin", module_start);
+s32 module_start(s32 arg0, s32 *arg1) {
+    func_00000000();
+    func_0000015C(*arg1);
+    return 0;
+}
 
 s32 module_stop(void) {
     func_0000C7B0();
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/visualizer_plugin", func_0000015C);
+#if FW_VERSION < 350
+void func_0000015C(s32 arg0) {
+    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_0000DB30);
+}
+#else
+void func_0000015C(s32 arg0) {
+    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_0000DBF0);
+}
+#endif
 
-INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00000180);
+#if FW_VERSION < 350
+void func_00000180(s32 arg0) {
+    _ZN3paf4View15SetEventHandlerEPKNS_18EventFunctionEntryE(arg0, (s32) &D_0000DB40);
+    _ZN3paf4View12SetInterfaceEiPv(arg0, 1, &D_0000DAFC);
+}
+#else
+void func_00000180(s32 arg0) {
+    _ZN3paf4View15SetEventHandlerEPKNS_18EventFunctionEntryE(arg0, (s32) &D_0000DC00);
+    _ZN3paf4View12SetInterfaceEiPv(arg0, 1, &D_0000DBBC);
+}
 
-#if FW_VERSION >= 350
 INCLUDE_RODATA("nonmatchings/visualizer_plugin", D_0000CC04);
 
 INCLUDE_RODATA("nonmatchings/visualizer_plugin", D_0000CC08);
@@ -104,9 +124,37 @@ INCLUDE_ASM("nonmatchings/visualizer_plugin", func_0000050C);
 
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00000534);
 
-INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00000564);
+#if FW_VERSION < 350
+void func_00000564(void *arg0, s32 arg1, s32 arg2) {
+    s32 temp_v0;
 
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0000CEB0;
+    M2C_FIELD(arg0, s32 *, 8) = arg2;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    temp_v0 = _Znwj(0x340);
+    func_00000948(temp_v0, M2C_FIELD(arg0, s32 *, 8), 0);
+    M2C_FIELD(arg0, s32 *, 4) = temp_v0;
+    func_00000CC0(M2C_FIELD(arg0, s32 *, 4), _ZN3paf4View4FindEPKc(&D_0000CE90));
+}
+#else
+INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00000564);
+#endif
+
+#if FW_VERSION < 350
+void func_000005D8(void *arg0, s32 arg1, s32 arg2) {
+    s32 temp_v0;
+
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0000CEB0;
+    M2C_FIELD(arg0, s32 *, 8) = arg2;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    temp_v0 = _Znwj(0x340);
+    func_00000948(temp_v0, M2C_FIELD(arg0, s32 *, 8), 0);
+    M2C_FIELD(arg0, s32 *, 4) = temp_v0;
+    func_00000CC0(M2C_FIELD(arg0, s32 *, 4), _ZN3paf4View4FindEPKc(&D_0000CE90));
+}
+#else
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_000005D8);
+#endif
 
 void func_0000064C(struct Unk_func_0000064C_0 *arg0) {
     arg0->unk0 = &D_0000CEB0;
@@ -245,9 +293,19 @@ INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00000A94);
 
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00000AB0);
 
-INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00000ACC);
+s32 func_00000ACC(s32 arg0) {
+    return func_0000183C(M2C_FIELD(arg0, s32 *, 0x330));
+}
 
-INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00000AE8);
+s32 func_00000AE8(s32 arg0) {
+    void *temp_v0;
+
+    temp_v0 = func_0000183C(M2C_FIELD(arg0, s32 *, 0x330));
+    M2C_FIELD(temp_v0, M2C_UNK **, 0) = &D_0000E260;
+    M2C_FIELD(temp_v0, s32 *, 4) = 0x1000;
+    M2C_FIELD(temp_v0, s32 *, 8) = 0xAC44;
+    return (s32) temp_v0;
+}
 
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00000B20);
 
@@ -263,9 +321,13 @@ INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00000C54);
 
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00000C94);
 
-INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00000CC0);
+void func_00000CC0(s32 arg0, s32 arg1) {
+    D_0000F268 = arg1;
+}
 
-INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00000CCC);
+s32 func_00000CCC(s32 arg0) {
+    return 5;
+}
 
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00000CD4);
 
@@ -438,7 +500,10 @@ void func_000019B8(M2C_UNK **arg0) {
 }
 
 #if FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/visualizer_plugin", func_000019C8);
+void func_000019C8(s32 **arg0) {
+    *arg0 = &D_0000D1D0;
+    _ZdlPv((void **) arg0);
+}
 #else
 void func_000019C8(M2C_UNK **arg0) {
     *arg0 = &D_0000D1D0;
@@ -677,7 +742,10 @@ void func_00005928(M2C_UNK **arg0) {
 }
 
 #if FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00005938);
+void func_00005938(s32 **arg0) {
+    *arg0 = &D_0000D518;
+    _ZdlPv((void **) arg0);
+}
 #else
 void func_00005938(M2C_UNK **arg0) {
     *arg0 = &D_0000D518;
@@ -690,7 +758,10 @@ void func_00005960(M2C_UNK **arg0) {
 }
 
 #if FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00005970);
+void func_00005970(s32 **arg0) {
+    *arg0 = &D_0000D508;
+    _ZdlPv((void **) arg0);
+}
 #else
 void func_00005970(M2C_UNK **arg0) {
     *arg0 = &D_0000D508;

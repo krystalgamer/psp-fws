@@ -10,7 +10,11 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00000024);
 
 INCLUDE_ASM("nonmatchings/update_plugin", func_000000AC);
 
-INCLUDE_ASM("nonmatchings/update_plugin", module_start);
+s32 module_start(s32 arg0, s32 *arg1) {
+    func_00000000();
+    func_0000015C(*arg1);
+    return 0;
+}
 
 #if FW_VERSION < 282
 s32 module_stop(void) {
@@ -53,17 +57,17 @@ s32 module_stop(void) {
 }
 #endif
 
-#if FW_VERSION == 282 || FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/update_plugin", func_0000015C);
-#endif
-
-#if FW_VERSION >= 300 && FW_VERSION < 350
+#if FW_VERSION >= 282 && FW_VERSION < 350
 void func_0000015C(s32 arg0) {
     _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, &D_00007DF8);
 }
 #endif
 
 #if FW_VERSION >= 350
+void func_0000015C(s32 arg0) {
+    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, &D_0000836C);
+}
+
 INCLUDE_RODATA("nonmatchings/update_plugin", D_000073E0);
 
 INCLUDE_RODATA("nonmatchings/update_plugin", D_000073E4);
@@ -1091,11 +1095,19 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00001784);
 INCLUDE_ASM("nonmatchings/update_plugin", func_000014C4);
 #endif
 
-#if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/update_plugin", func_00001404);
+#if FW_VERSION < 201
+void func_00001404(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    if (arg3 == 0) {
+
+    } else {
+        func_00002D84();
+    }
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/update_plugin", func_00001404);
+
 INCLUDE_ASM("nonmatchings/update_plugin", func_00001A40);
 #endif
 
@@ -1459,7 +1471,15 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00002464);
 #endif
 
 #if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/update_plugin", func_0000292C);
+void func_0000292C(s32 arg0) {
+    void *temp_v0;
+
+    temp_v0 = _ZNK3paf4View12GetInterfaceEi(arg0, 1);
+    if (temp_v0 != NULL) {
+        M2C_FIELD(temp_v0, M2C_UNK (**)(void (*)(s32)), 0x10)(func_000027B8);
+    }
+    sceVshCommonUtil_0587F20C(&D_00008454, 4, 0);
+}
 #endif
 
 #if FW_VERSION >= 300 && FW_VERSION < 350
@@ -1580,13 +1600,7 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00002828);
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/update_plugin", func_00002558);
-#endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/update_plugin", func_0000268C);
-#endif
-
-#if FW_VERSION == 150
 s32 func_0000268C(void) {
     s32 sp0;
     s32 temp_v0;
@@ -1602,9 +1616,7 @@ s32 func_0000268C(void) {
     }
     return var_a1;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/update_plugin", func_000026EC);
 
 INCLUDE_ASM("nonmatchings/update_plugin", func_0000277C);
@@ -1699,13 +1711,7 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_000031FC);
 INCLUDE_ASM("nonmatchings/update_plugin", func_0000328C);
 
 INCLUDE_ASM("nonmatchings/update_plugin", func_00003318);
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/update_plugin", func_00003358);
-#endif
-
-#if FW_VERSION >= 282 && FW_VERSION < 350
 void func_00003358(s32 arg0) {
     struct Unk_func_00003358_temp_v0 *temp_v0;
 
@@ -1717,9 +1723,7 @@ void func_00003358(s32 arg0) {
         func_00004B3C((s32) temp_v0, (s32) &D_00007788);
     }
 }
-#endif
 
-#if FW_VERSION >= 282
 void func_000033B8(s32 arg0) {
     if (func_00005364()->unk40 != 0) {
 
@@ -1940,11 +1944,17 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00004AB8);
 
 INCLUDE_ASM("nonmatchings/update_plugin", func_00004B3C);
 
-INCLUDE_ASM("nonmatchings/update_plugin", func_00004BF0);
+void func_00004BF0(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
+    func_000043D4((s32) arg3, M2C_FIELD(arg3, s32 *, 0x14));
+    func_0000493C((s32) arg3);
+}
 
 INCLUDE_ASM("nonmatchings/update_plugin", func_00004C24);
 
-INCLUDE_ASM("nonmatchings/update_plugin", func_00004C94);
+void func_00004C94(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    func_00004490(arg3);
+    func_0000493C(arg3);
+}
 
 INCLUDE_ASM("nonmatchings/update_plugin", func_00004CC4);
 
@@ -2404,11 +2414,7 @@ s32 func_00004010(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/update_plugin", func_00004010);
-#endif
-
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 s32 func_00004010(void) {
     s32 var_v1;
     void *temp_v0;

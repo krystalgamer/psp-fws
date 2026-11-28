@@ -85,7 +85,15 @@ INCLUDE_ASM("nonmatchings/ifhandle", sceNetIfhandlePollSema);
 
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetDestroyIfhandleEther);
 
-INCLUDE_ASM("nonmatchings/ifhandle", sceNetSendIfEvent);
+void sceNetSendIfEvent(void **arg0, s32 arg1, s32 arg2) {
+    void *temp_v1;
+
+    if (arg0 != NULL) {
+        temp_v1 = *arg0;
+        M2C_FIELD(temp_v1, s32 *, 0x10C) = arg2;
+        sceKernelSignalSema(M2C_FIELD(temp_v1, s32 *, 0x100), 1);
+    }
+}
 
 #if FW_VERSION < 282
 void sceNetIfPrepend(struct Unk_sceNetIfhandle_driver_16246B99_0 *arg0, struct Unk_sceNetIfhandle_driver_16246B99_1 *arg1) {
@@ -231,20 +239,6 @@ s32 sceNetIfhandle_driver_29ED84C5(void) {
 }
 #endif
 
-#if FW_VERSION >= 300
-s32 sceNetIfhandle_driver_29ED84C5(void) {
-    u32 temp_s0;
-
-    temp_s0 = shiftK1();
-    if (D_000034E8 > 0) {
-        sceKernelDeleteVpl(D_000034E8);
-        D_000034E8 = -1;
-    }
-    setK1(temp_s0);
-    return 0;
-}
-#endif
-
 #if FW_VERSION == 282
 s32 sceNetIfhandle_driver_0C391E9F(s32 arg0, u32 arg1) {
     s32 temp_v0;
@@ -259,7 +253,9 @@ s32 sceNetIfhandle_driver_0C391E9F(s32 arg0, u32 arg1) {
     setK1(temp_s0);
     return temp_v0;
 }
+#endif
 
+#if FW_VERSION >= 282
 s32 sceNetIfhandle_driver_29ED84C5(void) {
     u32 temp_s0;
 

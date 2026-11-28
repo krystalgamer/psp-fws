@@ -40,7 +40,9 @@ INCLUDE_RODATA("nonmatchings/paf_02CFF4", D_001702B8);
 
 INCLUDE_ASM("nonmatchings/paf_02CFF4", func_0002D478);
 
-INCLUDE_ASM("nonmatchings/paf_02CFF4", func_0002D524);
+s32 func_0002D524(s32 arg0, s32 arg1) {
+    return arg1 == (s32) &D_001702B8;
+}
 
 s32 func_0002D538(s32 arg0, s32 arg1) {
     s32 var_a2;
@@ -74,9 +76,13 @@ INCLUDE_ASM("nonmatchings/paf_02CFF4", _ZN10PSJSObjectC2ERK11PSJSContext);
 
 INCLUDE_ASM("nonmatchings/paf_02CFF4", func_0002DC70);
 
-INCLUDE_ASM("nonmatchings/paf_02CFF4", func_0002DCE0);
+s32 func_0002DCE0(s32 arg0, s32 arg1) {
+    return arg1 == (s32) &D_001703B0;
+}
 
-INCLUDE_ASM("nonmatchings/paf_02CFF4", _ZNK10PSJSObject10IsSubClassEPKt);
+s32 _ZNK10PSJSObject10IsSubClassEPKt(s32 arg0, s32 arg1) {
+    return arg1 == (s32) &D_001703B0;
+}
 
 M2C_UNK *func_0002DD08(void) {
     return &D_001703B0;

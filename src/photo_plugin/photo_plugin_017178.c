@@ -1050,7 +1050,19 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000186D0);
 #endif
 
 #if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000191D0);
+void func_000191D0(void) {
+    void **temp_v0;
+
+    temp_v0 = _ZNK3paf4View10FindWidgetEPKc(D_00032F68, &D_000302C8);
+    if (temp_v0 != NULL) {
+        if ((_ZN3paf9PhHandler9IsTimerCBEi(temp_v0, 1) & 0xFF) == 0) {
+
+        } else {
+            _ZN3paf9PhHandler11KillTimerCBEi(temp_v0, 1);
+        }
+        _ZN3paf4View9PageCloseEPKc(D_00032F68, &D_000302C8);
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 350
@@ -1847,19 +1859,11 @@ void func_0000B720(void *arg0) {
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000B73C);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000BB6C);
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000BCCC);
-#endif
-
-#if FW_VERSION == 100
 void func_0000BCCC(s32 arg0, s32 arg1, s32 arg2) {
     func_0000BB6C(arg2, arg1);
 }
-#endif
 
-#if FW_VERSION < 201
 void func_0000BCE8(s32 arg0) {
     func_0000BD04(arg0);
 }
@@ -2449,20 +2453,12 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00011690);
 
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00011714);
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00027044);
-#endif
-
-#if FW_VERSION == 100
 s32 func_00027044(s32 arg0) {
     func_00011848();
     return Job_Cancel2(0, arg0);
 }
-#endif
 
-#if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00011848);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000118C0);
@@ -3371,7 +3367,9 @@ void func_00024B7C(void) {
 #endif
 
 #if FW_VERSION >= 271
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00024BD0);
+void func_00024BD0(void) {
+    D_00031C48 = 0;
+}
 #else
 void func_00024BD0(void) {
     D_00031DEC = 0;
@@ -3556,13 +3554,9 @@ void func_00025584(struct Unk_func_00025584_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000255C8);
 
-#if FW_VERSION >= 103
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00025900);
-#else
 void func_00025900(s32 arg0, s32 arg1, Unk_func_0002591C_0 *arg2) {
     func_0002591C(arg2, arg1);
 }
-#endif
 
 #if FW_VERSION < 260
 void func_0002591C(struct Unk_func_0002591C_0 *arg0, s32 arg1) {

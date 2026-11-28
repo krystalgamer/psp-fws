@@ -2,18 +2,12 @@
 #include "common.h"
 #include "music_main_plugin_decls.h"
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/music_main_plugin_083810", func_00083810);
-#endif
-
-#if FW_VERSION >= 282 && FW_VERSION < 350
+#if FW_VERSION >= 282
 void func_00083810(M2C_UNK **arg0) {
     *arg0 = &D_000A1F70;
     _ZdlPv(arg0);
 }
-#endif
 
-#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/music_main_plugin_083810", func_00083838);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_083810", func_00083BE0);
@@ -91,13 +85,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_083810", func_00084340);
 INCLUDE_ASM("nonmatchings/music_main_plugin_083810", func_00084370);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_083810", func_000843A0);
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/music_main_plugin_083810", func_000843D0);
-#endif
-
-#if FW_VERSION >= 282 && FW_VERSION < 350
 void func_000843D0(struct Unk_func_000843D0_0 *arg0) {
     s32 temp_v1;
 
@@ -110,9 +98,7 @@ void func_000843D0(struct Unk_func_000843D0_0 *arg0) {
         arg0->unk2C = 0;
     }
 }
-#endif
 
-#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/music_main_plugin_083810", func_0008441C);
 
 s32 func_000844C4(s32 arg0) {
@@ -134,13 +120,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_083810", func_0008494C);
 INCLUDE_ASM("nonmatchings/music_main_plugin_083810", func_00084984);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_083810", func_000849BC);
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/music_main_plugin_083810", func_000849F4);
-#endif
-
-#if FW_VERSION >= 282 && FW_VERSION < 350
 void func_000849F4(struct Unk_func_000849F4_0 *arg0) {
     s32 temp_v1;
 
@@ -153,9 +133,7 @@ void func_000849F4(struct Unk_func_000849F4_0 *arg0) {
         arg0->unk24 = 0;
     }
 }
-#endif
 
-#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/music_main_plugin_083810", func_00084A40);
 
 s32 func_00084AE8(s32 arg0) {
@@ -333,18 +311,16 @@ void func_00086794(M2C_UNK **arg0) {
     *arg0 = &D_000A2040;
     _ZN14Class_000A2130D2Ev((s32) arg0);
 }
-#endif
 
-#if FW_VERSION == 260 || FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/music_main_plugin_083810", func_000867BC);
-#endif
-
-#if FW_VERSION >= 282 && FW_VERSION < 350
 void func_000867BC(M2C_UNK **arg0) {
     *arg0 = &D_000A2040;
     _ZN14Class_000A2130D2Ev((s32) arg0);
     _ZdlPv(arg0);
 }
+#endif
+
+#if FW_VERSION == 260
+INCLUDE_ASM("nonmatchings/music_main_plugin_083810", func_000867BC);
 #endif
 
 #if FW_VERSION >= 282

@@ -107,15 +107,13 @@ s32 func_0002BC78(void *arg0) {
     func_00030974(M2C_FIELD(arg0, s32 *, 0x94), M2C_FIELD(arg0, s32 *, 0x98));
     return 0;
 }
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 s32 func_00028784(void *arg0) {
     func_000309A8(M2C_FIELD(arg0, s32 *, 0x94));
     return 0;
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_032F68", func_00028784);
 #endif
 
 #if FW_VERSION == 100

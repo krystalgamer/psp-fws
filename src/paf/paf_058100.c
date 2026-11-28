@@ -42,11 +42,40 @@ INCLUDE_ASM("nonmatchings/paf_058100", func_00058760);
 
 INCLUDE_ASM("nonmatchings/paf_058100", func_000588B4);
 
-INCLUDE_ASM("nonmatchings/paf_058100", func_00058998);
+u32 func_00058998(s32 arg0, s32 arg1) {
+    s32 var_a2;
+    u32 var_a0;
+
+    var_a2 = 1;
+    var_a0 = 0;
+    if (((arg1 & 1) ^ 1) != 0) {
+        do {
+            var_a2 *= 2;
+            var_a0 += 1;
+        } while (!(arg1 & var_a2) & (var_a0 < 0x20U));
+    }
+    return var_a0;
+}
 
 INCLUDE_ASM("nonmatchings/paf_058100", func_000589D4);
 
-INCLUDE_ASM("nonmatchings/paf_058100", func_00058A38);
+s32 func_00058A38(s32 arg0, u32 arg1) {
+    s32 var_a0;
+    s32 var_a2;
+    u32 var_v1;
+
+    var_a2 = 0;
+    var_a0 = 1;
+    var_v1 = 0;
+    if (arg1 != 0) {
+        do {
+            var_v1 += 1;
+            var_a2 |= var_a0;
+            var_a0 *= 2;
+        } while (var_v1 < arg1);
+    }
+    return var_a2;
+}
 
 INCLUDE_ASM("nonmatchings/paf_058100", func_00058A64);
 
@@ -54,9 +83,13 @@ INCLUDE_ASM("nonmatchings/paf_058100", func_00058AC0);
 
 INCLUDE_ASM("nonmatchings/paf_058100", func_00058B08);
 
-INCLUDE_ASM("nonmatchings/paf_058100", func_00058B68);
+void func_00058B68(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
+    M2C_FIELD(arg1, M2C_UNK (**)(s32, s32, s32), 4)(M2C_FIELD(arg1, s32 *, 0xC), arg2, arg3);
+}
 
-INCLUDE_ASM("nonmatchings/paf_058100", func_00058B90);
+void func_00058B90(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
+    M2C_FIELD(arg1, M2C_UNK (**)(s32, s32, s32), 8)(M2C_FIELD(arg1, s32 *, 0xC), arg2, arg3);
+}
 
 #if FW_VERSION >= 271 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_058100", func_00058D2C);
@@ -3066,11 +3099,7 @@ INCLUDE_ASM("nonmatchings/paf_058100", func_000851AC);
 INCLUDE_ASM("nonmatchings/paf_058100", func_00043D70);
 #endif
 
-#if FW_VERSION >= 200 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_058100", func_00043E98);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 200
+#if FW_VERSION >= 150 && FW_VERSION < 282
 void func_00043E98(s32 arg0) {
     func_00044DD8(arg0);
 }
@@ -3082,11 +3111,7 @@ void func_00043E98(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 200 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_058100", func_00043EB4);
-#endif
-
-#if FW_VERSION < 200
+#if FW_VERSION < 282
 void func_00043EB4(s32 arg0) {
     func_0004EAC0(arg0);
 }

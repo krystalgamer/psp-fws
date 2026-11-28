@@ -42,17 +42,53 @@ void func_00017270(struct Unk_func_00017270_0 *arg0, struct Unk_func_00017270_1 
 }
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_016744", func_000172BC);
+#else
+void func_000172BC(void *arg0, s32 arg1, s32 arg2) {
+    _ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b(arg2 + 0xF0, (s32) &func_000174D4, arg2, M2C_FIELD(arg0, s32 *, 0x1C), 0, 0);
+}
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_016744", func_000172EC);
+#else
+void func_000172EC(void *arg0, s32 arg1, s32 arg2) {
+    _ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b(arg2 + 0xF0, (s32) &func_000175CC, arg2, M2C_FIELD(arg0, s32 *, 0x1C), 0, 0);
+}
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_016744", func_0001731C);
+#else
+void func_0001731C(void *arg0, s32 arg1, s32 arg2) {
+    _ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b(arg2 + 0xF0, (s32) &func_000176C4, arg2, M2C_FIELD(arg0, s32 *, 0x1C), 0, 0);
+}
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_016744", func_0001734C);
+#else
+void func_0001734C(void *arg0, s32 arg1, s32 arg2) {
+    _ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b(arg2 + 0xF0, (s32) &func_000177BC, arg2, M2C_FIELD(arg0, s32 *, 0x1C), 0, 0);
+}
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_016744", func_0001737C);
+#else
+void func_0001737C(void *arg0, s32 arg1, s32 arg2) {
+    _ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b(arg2 + 0xF0, (s32) &func_000178B4, arg2, M2C_FIELD(arg0, s32 *, 0x1C), 0, 0);
+}
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_016744", func_000173AC);
+#else
+void func_000173AC(void *arg0, s32 arg1, s32 arg2) {
+    _ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b(arg2 + 0xF0, (s32) &func_000179AC, arg2, M2C_FIELD(arg0, s32 *, 0x1C), 0, 0);
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_016744", func_000173DC);
 

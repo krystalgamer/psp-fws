@@ -7,52 +7,30 @@ void func_0002BC40(M2C_UNK **arg0) {
     *arg0 = &D_000316C0;
     func_0002B53C((Unk_func_0002B53C_0*) arg0);
 }
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002BC68);
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 350
 void func_0002BC68(M2C_UNK **arg0) {
     *arg0 = &D_000316C0;
     func_0002B53C((Unk_func_0002B53C_0*) arg0);
     _ZdlPv((s32) arg0);
 }
-#endif
 
-#if FW_VERSION >= 201
 void func_0002BCA0(M2C_UNK **arg0) {
     *arg0 = &D_000316C0;
     func_0002B53C((Unk_func_0002B53C_0*) arg0);
 }
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002BCC8);
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 350
 void func_0002BCC8(M2C_UNK **arg0) {
     *arg0 = &D_000316C0;
     func_0002B53C((Unk_func_0002B53C_0*) arg0);
     _ZdlPv((s32) arg0);
 }
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002BD00);
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 350
 void func_0002BD00(M2C_UNK **arg0) {
     *arg0 = &D_00031678;
     func_0002B53C((Unk_func_0002B53C_0*) arg0);
     _ZdlPv((s32) arg0);
 }
-#endif
 
-#if FW_VERSION >= 201
 void func_0002BD38(M2C_UNK **arg0) {
     *arg0 = &D_00031678;
     func_0002B53C((Unk_func_0002B53C_0*) arg0);
@@ -62,21 +40,13 @@ void func_0002BD60(M2C_UNK **arg0) {
     *arg0 = &D_000316C0;
     func_0002B53C((Unk_func_0002B53C_0*) arg0);
 }
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002BD88);
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 350
 void func_0002BD88(M2C_UNK **arg0) {
     *arg0 = &D_000316C0;
     func_0002B53C((Unk_func_0002B53C_0*) arg0);
     _ZdlPv((s32) arg0);
 }
-#endif
 
-#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/photo_plugin_02BC40", D_00031648);
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_02BC40", D_00031660);
@@ -791,11 +761,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C978);
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001CA08);
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001CB00);
-#endif
-
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 func_0001CB00(void) {
     s32 sp0;
     s32 temp_v0;
@@ -811,9 +777,7 @@ s32 func_0001CB00(void) {
     }
     return var_a1;
 }
-#endif
 
-#if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001CB60);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001CBF0);
@@ -1079,22 +1043,12 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001E4A4);
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001E518);
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C948);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_0001C948(M2C_UNK **arg0) {
     *arg0 = &D_00024EC8;
     func_0000389C((s32) ((u8 *) arg0 + 4));
 }
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C970);
-#endif
-
-#if FW_VERSION == 100
 void func_0001C970(M2C_UNK **arg0) {
     *arg0 = &D_00024EC8;
     func_0000389C((s32) ((u8 *) arg0 + 4));
@@ -1108,13 +1062,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001E5D8);
 
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C9E8);
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001E614);
-#endif
-
-#if FW_VERSION == 100
 void func_0001E614(s32 **arg0) {
     *arg0 = &D_00025008;
     func_0000389C((s32) ((u8 *) arg0 + 4));
@@ -1128,11 +1076,7 @@ void func_0001E614(M2C_UNK **arg0) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001E63C);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_0001E63C(s32 **arg0) {
     *arg0 = &D_00025008;
     func_0000389C((s32) ((u8 *) arg0 + 4));
@@ -1779,11 +1723,7 @@ void func_00021DC8(M2C_UNK **arg0) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00021E00);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_00021E00(s32 **arg0) {
     *arg0 = &D_00024EC8;
     func_0000389C((s32) ((u8 *) arg0 + 4));
@@ -1799,11 +1739,7 @@ void func_00021E00(M2C_UNK **arg0) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00021E38);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_00021E38(s32 **arg0) {
     *arg0 = &D_00024EC8;
     func_0000389C((s32) ((u8 *) arg0 + 4));

@@ -63,8 +63,9 @@ s32 func_000047D8(SceNetDhcpCtx *dc) {
     sceNetBpfWrite(dc->bpf, dc->pkt, dc->pktLen);
     return 0;
 }
-#elif FW_VERSION >= 250 && FW_VERSION < 282
+#endif
 
+#if FW_VERSION >= 250 && FW_VERSION < 282
 s32 func_000047D8(SceNetDhcpCtx *dc) {
     s32 now;
 
@@ -124,7 +125,6 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_0000487C);
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_0000646C);
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00006088);
-
 
 s32 func_000047D8(SceNetDhcpCtx *dc) {
     s32 now;
@@ -279,7 +279,35 @@ s32 func_00006BD8(s8 tag, u8 len) {
 #endif
 
 #if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00006C50);
+s32 func_00006C50(s8 *opt, SceNetDhcpLease *l) {
+    s32 ret = 0;
+
+    switch (opt[0]) {
+    case 53:
+        l->msgType = opt[2];
+        break;
+    case 1:
+    case 28:
+    case 54:
+        ret = func_000068D4(opt, l);
+        break;
+    case 3:
+    case 6:
+        ret = func_00006948(opt, l);
+        break;
+    case 12:
+    case 15:
+    case 56:
+        ret = func_00004CDC(opt, l);
+        break;
+    case 51:
+    case 58:
+    case 59:
+        ret = func_00006F34(opt, l);
+        break;
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 151
@@ -1515,17 +1543,9 @@ s32 module_stop(void) {
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_000073E4);
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_0000741C);
-#endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00007490);
-#endif
 
-#if FW_VERSION < 151
-INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00007490);
-#endif
-
-#if FW_VERSION < 201
 u8 *func_000074D0(u8 *arg0, u8 *arg1, s32 arg2) {
     s32 var_a2;
     u8 *var_a1;

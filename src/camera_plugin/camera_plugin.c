@@ -10,30 +10,26 @@ INCLUDE_ASM("nonmatchings/camera_plugin", func_00000024);
 
 INCLUDE_ASM("nonmatchings/camera_plugin", func_000000AC);
 
-#if FW_VERSION >= 301
-INCLUDE_ASM("nonmatchings/camera_plugin", module_start);
-#else
 s32 module_start(s32 arg0, s32 *arg1) {
     func_00000000();
     func_0000015C(*arg1);
     return 0;
 }
-#endif
 
 s32 module_stop(void) {
     func_0002014C();
     return 0;
 }
 
-#if FW_VERSION >= 301
-INCLUDE_ASM("nonmatchings/camera_plugin", func_0000015C);
-#else
+#if FW_VERSION < 350
 void func_0000015C(s32 arg0) {
     _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_000233CC);
 }
-#endif
+#else
+void func_0000015C(s32 arg0) {
+    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_0002498C);
+}
 
-#if FW_VERSION >= 350
 INCLUDE_RODATA("nonmatchings/camera_plugin", D_00020B5C);
 
 INCLUDE_RODATA("nonmatchings/camera_plugin", D_00020B60);

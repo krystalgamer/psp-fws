@@ -17,6 +17,7 @@ struct Unk_func_000014F0_temp_a0 {
 
 extern s32 D_00001AB4;
 extern M2C_UNK D_00001E4C;
+extern M2C_UNK D_00001E50;
 extern s32 D_00001F4C;
 extern s32 D_00001F50;
 

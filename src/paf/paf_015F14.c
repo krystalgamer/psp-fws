@@ -25,7 +25,9 @@ void func_00015F64(struct Unk_func_00015F64_0 *arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/paf_015F14", func_00015FB4);
+s32 func_00015FB4(s32 arg0, s32 arg1) {
+    return arg1 == (s32) &D_0016F410;
+}
 
 s32 func_00015FC8(s32 arg0, s32 arg1) {
     s32 var_a2;
@@ -49,7 +51,9 @@ INCLUDE_ASM("nonmatchings/paf_015F14", func_00016360);
 
 INCLUDE_ASM("nonmatchings/paf_015F14", func_000165A4);
 
-INCLUDE_ASM("nonmatchings/paf_015F14", func_000166F0);
+s32 func_000166F0(s32 arg0, s32 arg1) {
+    return arg1 == (s32) &D_0016F41C;
+}
 
 s32 func_00016704(s32 arg0, s32 arg1) {
     s32 var_a2;

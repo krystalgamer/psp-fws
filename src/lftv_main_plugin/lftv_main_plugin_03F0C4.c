@@ -104,11 +104,7 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F0C4", func_00032AAC);
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F0C4", func_00032BF0);
 #endif
 
-#if FW_VERSION >= 300
-INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F0C4", func_0003F168);
-#endif
-
-#if FW_VERSION == 282
+#if FW_VERSION >= 282
 s32 func_0003F168(void) {
     s32 temp_v0;
     s32 var_v0;
@@ -121,9 +117,7 @@ s32 func_0003F168(void) {
     }
     return var_v0;
 }
-#endif
 
-#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F0C4", func_0003F1B0);
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F0C4", func_0003F1F8);

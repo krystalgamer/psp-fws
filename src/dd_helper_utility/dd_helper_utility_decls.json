@@ -138,6 +138,7 @@
   "D_00004B08": "extern M2C_UNK D_00004B08;",
   "D_00004B7C": "extern M2C_UNK D_00004B7C;",
   "D_00004B88": "extern M2C_UNK D_00004B88;",
+  "D_00006ECC": "extern M2C_UNK D_00006ECC;",
   "D_00006F3C": "extern s32 D_00006F3C;"
  }
 }

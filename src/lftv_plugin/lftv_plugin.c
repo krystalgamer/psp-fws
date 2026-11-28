@@ -18,15 +18,15 @@ s32 module_stop(void) {
     return 0;
 }
 
-#if FW_VERSION >= 260
-INCLUDE_ASM("nonmatchings/lftv_plugin", func_0000015C);
-#else
+#if FW_VERSION < 350
 void func_0000015C(s32 arg0) {
     _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_000033B8);
 }
-#endif
+#else
+void func_0000015C(s32 arg0) {
+    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_00003C78);
+}
 
-#if FW_VERSION >= 350
 INCLUDE_RODATA("nonmatchings/lftv_plugin", D_0000378C);
 
 INCLUDE_RODATA("nonmatchings/lftv_plugin", D_00003790);
@@ -140,11 +140,7 @@ void func_00000C00(void) {
 INCLUDE_ASM("nonmatchings/lftv_plugin", func_00000C78);
 #endif
 
-#if FW_VERSION == 260
-INCLUDE_ASM("nonmatchings/lftv_plugin", func_00000C8C);
-#endif
-
-#if FW_VERSION == 250
+#if FW_VERSION < 271
 void func_00000C8C(void) {
     s32 temp_v0;
     void *temp_v0_2;
@@ -159,9 +155,7 @@ void func_00000C8C(void) {
     func_00000F1C();
     Job_Start(0, func_00000D00, 0, -1, -1, &func_00000D34);
 }
-#endif
 
-#if FW_VERSION < 271
 s32 func_00000D00(void) {
     sceKernelPowerLock(0);
     sceKernelDelayThread(0x4C4B40);
@@ -339,11 +333,7 @@ INCLUDE_ASM("nonmatchings/lftv_plugin", func_00001324);
 INCLUDE_ASM("nonmatchings/lftv_plugin", func_0000138C);
 #endif
 
-#if FW_VERSION >= 260 && FW_VERSION < 350
-INCLUDE_ASM("nonmatchings/lftv_plugin", func_000016F4);
-#endif
-
-#if FW_VERSION == 250
+#if FW_VERSION < 271
 void func_000016F4(s32 arg0) {
     s32 temp_v0_2;
     void *temp_v0;
@@ -362,6 +352,10 @@ void func_000016F4(s32 arg0) {
         }
     }
 }
+#endif
+
+#if FW_VERSION >= 271 && FW_VERSION < 350
+INCLUDE_ASM("nonmatchings/lftv_plugin", func_000016F4);
 #endif
 
 #if FW_VERSION >= 350

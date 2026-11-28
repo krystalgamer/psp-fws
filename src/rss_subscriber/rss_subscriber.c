@@ -256,7 +256,10 @@ INCLUDE_ASM("nonmatchings/rss_subscriber", func_000016AC);
 #endif
 
 #if FW_VERSION == 260
-INCLUDE_ASM("nonmatchings/rss_subscriber", func_000016A0);
+void func_000016A0(s32 arg0, void *arg1) {
+    M2C_FIELD(arg1, s32 *, 0x14) = 0;
+    func_0000130C((s32) arg1);
+}
 #endif
 
 #if FW_VERSION >= 282
@@ -265,7 +268,13 @@ INCLUDE_ASM("nonmatchings/rss_subscriber", func_000016A8);
 
 INCLUDE_ASM("nonmatchings/rss_subscriber", func_000016E0);
 
+#if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/rss_subscriber", func_00001738);
+#else
+void func_00001738(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
+    sceHtmlViewerHelper_C92C71B7(M2C_FIELD(arg3, s32 *, 0x20));
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/rss_subscriber", func_00001758);
 
@@ -302,7 +311,6 @@ void func_000027A4(s32 *arg0, s32 arg1) {
     func_00002A58();
 }
 
-#if FW_VERSION >= 350
 void func_000027C4(s32 arg0, s32 arg1) {
     s32 var_v0;
 
@@ -312,23 +320,11 @@ void func_000027C4(s32 arg0, s32 arg1) {
     }
     func_00002A78(arg0, arg1, var_v0);
 }
-#else
-void func_000027C4(s32 arg0, s32 arg1) {
-    s32 var_v0;
-
-    var_v0 = 0;
-    if (arg1 != 0) {
-        var_v0 = sce_paf_private_strlen(arg1);
-    }
-    func_00002A78(arg0, arg1, var_v0);
-}
-#endif
 
 INCLUDE_ASM("nonmatchings/rss_subscriber", func_00002814);
 
 INCLUDE_ASM("nonmatchings/rss_subscriber", func_0000288C);
 
-#if FW_VERSION >= 350
 void func_000028BC(s32 arg0, s32 arg1) {
     s32 var_v0;
 
@@ -338,17 +334,6 @@ void func_000028BC(s32 arg0, s32 arg1) {
     }
     func_00002B24(arg0, arg1, var_v0);
 }
-#else
-void func_000028BC(s32 arg0, s32 arg1) {
-    s32 var_v0;
-
-    var_v0 = 0;
-    if (arg1 != 0) {
-        var_v0 = sce_paf_private_wcslen(arg1);
-    }
-    func_00002B24(arg0, arg1, var_v0);
-}
-#endif
 
 INCLUDE_ASM("nonmatchings/rss_subscriber", func_0000290C);
 
@@ -412,36 +397,26 @@ INCLUDE_ASM("nonmatchings/rss_subscriber", func_00002C30);
 
 INCLUDE_ASM("nonmatchings/rss_subscriber", func_00002C5C);
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/rss_subscriber", func_00002D28);
-#else
 void func_00002D28(M2C_UNK **arg0) {
     *arg0 = &D_00003D40;
     _ZdlPv(arg0);
 }
-#endif
 
-#if FW_VERSION >= 350
 s32 func_00002D50(void) {
     return Job_isCanceled() != 0;
 }
-#else
-s32 func_00002D50(void) {
-    return Job_isCanceled() != 0;
-}
-#endif
 
 void func_00002D70(M2C_UNK **arg0) {
     *arg0 = &D_00003D30;
 }
 
-#if FW_VERSION != 271
-INCLUDE_ASM("nonmatchings/rss_subscriber", func_00002D80);
-#else
+#if FW_VERSION == 271 || FW_VERSION >= 330
 void func_00002D80(M2C_UNK **arg0) {
     *arg0 = &D_00003D30;
     _ZdlPv(arg0);
 }
+#else
+INCLUDE_ASM("nonmatchings/rss_subscriber", func_00002D80);
 #endif
 
 INCLUDE_ASM("nonmatchings/rss_subscriber", func_00002DB0);

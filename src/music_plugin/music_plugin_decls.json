@@ -1413,6 +1413,7 @@
   "D_00002238": "extern M2C_UNK D_00002238;",
   "D_0000269C": "extern M2C_UNK D_0000269C;",
   "D_000027FC": "extern s32 D_000027FC;",
+  "D_000029B0": "extern M2C_UNK D_000029B0;",
   "D_00002C10": "extern M2C_UNK D_00002C10;",
   "D_0005AF74": "extern s32 D_0005AF74;",
   "D_0005C2D8": "extern s32 D_0005C2D8;",

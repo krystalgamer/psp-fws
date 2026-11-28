@@ -879,11 +879,7 @@ s32 func_000038EC(SceNetApctlCtx *ctx, SceNetInAddrPacked *ip, SceNetInAddrPacke
 }
 #endif
 
-#if FW_VERSION >= 301
-INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_000038EC);
-#endif
-
-#if FW_VERSION >= 282 && FW_VERSION < 301
+#if FW_VERSION >= 282
 s32 func_000038EC(SceNetApctlCtx *ctx, SceNetInAddrPacked *ip, SceNetInAddrPacked *bcast, SceNetInAddrPacked *mask, SceNetInAddrPacked *route, SceNetInAddrPacked *dns1, SceNetInAddrPacked *dns2) {
     s32 temp_v0;
     s32 temp_v0_2;
@@ -2450,7 +2446,36 @@ s32 func_00003754(SceSize args, void *argp) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00003754);
+s32 func_00003754(SceSize args, void *argp) {
+    SceNetDhcpCtx *dc = &D_00008B38;
+    s32 prev = 0;
+    s32 ret;
+
+    dc->state = 0;
+    dc->startTime = sceNetGetSystemClockSec();
+    ret = 0x80410586;
+    if (dc->startTime < 0) {
+        goto end;
+    }
+    for (;;) {
+        ret = D_000081A8[dc->state](dc, prev);
+        if (ret < 0) {
+            break;
+        }
+        prev = dc->state;
+        dc->state = ret;
+        if (sceKernelPollSema(dc->sema, 1) == 0) {
+            func_00005D14(dc, dc->state, 0);
+        }
+    }
+end:
+    if (dc->callback != NULL) {
+        dc->callback(4, ret);
+    }
+    func_00004424(dc->ifname);
+    sceKernelExitThread(0);
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -2704,7 +2729,6 @@ fail:
 #endif
 
 #if FW_VERSION < 151
-
 s32 func_00003CD0(SceNetDhcpCtx *dc) {
     struct {
         u32 src;

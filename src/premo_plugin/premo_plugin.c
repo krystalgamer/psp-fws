@@ -373,7 +373,18 @@ INCLUDE_ASM("nonmatchings/premo_plugin", func_00000320);
 
 INCLUDE_ASM("nonmatchings/premo_plugin", func_00000394);
 
-#if FW_VERSION >= 330 && FW_VERSION < 352
+#if FW_VERSION >= 330 && FW_VERSION < 350
+void func_00000474(void) {
+    sceVshBridge_002381F2(1, 2);
+    sceVshBridge_60C6E226(1, 2);
+    func_00001988();
+    func_00009A60();
+    func_00001958();
+    func_00009364();
+}
+#endif
+
+#if FW_VERSION >= 350 && FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/premo_plugin", func_00000474);
 #endif
 
@@ -801,11 +812,7 @@ void func_000019F8(void) {
     }
 }
 
-#if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin", func_00001A24);
-#endif
-
-#if FW_VERSION < 350
+#if FW_VERSION < 352
 void func_00001A24(struct Unk_func_00001A24_0 *arg0) {
     arg0->unk0 = 0;
     arg0->unk4 = sceKernelCreateSema(&D_0002970C, 0x100U, 1, 1, NULL);
@@ -816,9 +823,7 @@ void func_00001A24(struct Unk_func_00001A24_0 *arg0) {
     arg0->unk0 = vsh_8A06C72F(0, &func_00001DC4, &func_00001E50, 0);
     func_00001CA8(arg0);
 }
-#endif
-
-#if FW_VERSION == 352
+#else
 void func_00001A24(struct Unk_func_00001A24_0 *arg0) {
     arg0->unk0 = 0;
     arg0->unk4 = sceKernelCreateSema(&D_0002970C, 0x100U, 1, 1, NULL);
@@ -833,9 +838,6 @@ void func_00001A24(struct Unk_func_00001A24_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/premo_plugin", func_00001AC4);
 
-#if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin", func_00001B64);
-#else
 void func_00001B64(struct Unk_func_00001B64_0 *arg0) {
     s32 temp_v0;
 
@@ -848,11 +850,7 @@ void func_00001B64(struct Unk_func_00001B64_0 *arg0) {
     sceKernelDeleteSema(arg0->unk8);
     sceKernelDeleteSema(arg0->unk4);
 }
-#endif
 
-#if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin", func_00001BB4);
-#else
 void func_00001BB4(struct Unk_func_00001B64_0 *arg0) {
     s32 temp_v0;
 
@@ -865,17 +863,12 @@ void func_00001BB4(struct Unk_func_00001B64_0 *arg0) {
     sceKernelDeleteSema(arg0->unk8);
     sceKernelDeleteSema(arg0->unk4);
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/premo_plugin", func_00001C04);
 
 INCLUDE_ASM("nonmatchings/premo_plugin", func_00001C5C);
 
-#if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin", func_00001CA8);
-#endif
-
-#if FW_VERSION < 350
+#if FW_VERSION < 352
 void func_00001CA8(struct Unk_func_00001A24_0 *arg0) {
     s32 temp_a0;
 
@@ -887,9 +880,7 @@ void func_00001CA8(struct Unk_func_00001A24_0 *arg0) {
         }
     }
 }
-#endif
-
-#if FW_VERSION == 352
+#else
 void func_00001CA8(struct Unk_func_00001A24_0 *arg0) {
     s32 temp_a0;
 
@@ -903,11 +894,7 @@ void func_00001CA8(struct Unk_func_00001A24_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin", func_00001CF4);
-#endif
-
-#if FW_VERSION < 350
+#if FW_VERSION < 352
 void func_00001CF4(struct Unk_func_00001B64_0 *arg0) {
     s32 temp_a0;
 
@@ -919,9 +906,7 @@ void func_00001CF4(struct Unk_func_00001B64_0 *arg0) {
         }
     }
 }
-#endif
-
-#if FW_VERSION == 352
+#else
 void func_00001CF4(struct Unk_func_00001B64_0 *arg0) {
     s32 temp_a0;
 
@@ -971,11 +956,16 @@ INCLUDE_RODATA("nonmatchings/premo_plugin", D_00029720);
 INCLUDE_ASM("nonmatchings/premo_plugin", func_00002040);
 
 #if FW_VERSION >= 340 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin", func_00002094);
+s32 func_00002094(struct Unk_func_00002094_0 *arg0, s32 arg1) {
+    arg0->unk1EC = arg1;
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/premo_plugin", func_000020A0);
 
-INCLUDE_ASM("nonmatchings/premo_plugin", func_000020CC);
+s32 func_000020CC(void) {
+    return D_0002C850;
+}
 
 INCLUDE_ASM("nonmatchings/premo_plugin", func_00001474);
 
@@ -1952,20 +1942,12 @@ INCLUDE_ASM("nonmatchings/premo_plugin", func_00004BDC);
 INCLUDE_ASM("nonmatchings/premo_plugin", func_00004C2C);
 
 INCLUDE_ASM("nonmatchings/premo_plugin", func_00004CA0);
-#endif
 
-#if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin", func_00004D0C);
-#endif
-
-#if FW_VERSION < 350
 void func_00004D0C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x1C) = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) + 1);
     InputDevice_PspPad_Lock();
 }
-#endif
 
-#if FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/premo_plugin", func_00004D30);
 #endif
 

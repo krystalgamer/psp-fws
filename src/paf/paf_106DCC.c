@@ -33,7 +33,17 @@ s32 func_00106E84(struct Unk_func_00106E84_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00106EBC);
 
-INCLUDE_ASM("nonmatchings/paf_106DCC", func_00106ED4);
+s32 func_00106ED4(s32 arg0) {
+    s32 var_v0;
+
+    var_v0 = M2C_FIELD(arg0, s32 *, 0x1C);
+    if (var_v0 == 0) {
+
+    } else {
+        var_v0 = func_000D0648(var_v0);
+    }
+    return var_v0;
+}
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_000AD534);
@@ -541,7 +551,14 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_00110EF8);
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_001110AC);
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0011126C);
+#else
+void func_0011126C(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
+    _ZN3paf9PhHandler11KillTimerCBEi(arg0, 0x0100001A);
+    M2C_FIELD(arg3, s32 *, 0x788) = 0;
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0011129C);
 

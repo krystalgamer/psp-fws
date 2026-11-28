@@ -1547,9 +1547,7 @@ s32 func_00003D28(SceIoIob *iob) {
 
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/umd9660", func_00003D28);
-#endif
-
-#if FW_VERSION < 282
+#else
 s32 func_00003F7C(const char *name) {
     s32 ret = 0x80010016;
     if (name != NULL) {
@@ -2255,7 +2253,7 @@ INCLUDE_ASM("nonmatchings/umd9660", func_00004664);
 INCLUDE_ASM("nonmatchings/umd9660", func_00004824);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION < 260
 s32 func_00004C88(void) {
     char name[0x20];
     u32 off = 0;
@@ -2280,7 +2278,7 @@ s32 func_00004C88(void) {
 INCLUDE_ASM("nonmatchings/umd9660", func_00004C88);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION < 260
 s32 func_00004DDC(void) {
     char name[0x20];
     u32 off = 0;

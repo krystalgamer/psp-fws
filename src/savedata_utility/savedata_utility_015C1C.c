@@ -55,11 +55,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_0000E820);
 /* 1.00-2.60: the class is built -O2 but this splat TU is -Os (the real TU starts at the
    C2 ctor), so it stays asm/m2c there */
 
-#if FW_VERSION >= 102 && FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_0001FC80C2Eii);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 271
 void _ZN14Class_0001FC80C2Eii(void *self, s32 owner, s32 arg2) {
     _ZN14Class_00025160C2Ei(self, owner);
     M2C_FIELD(self, M2C_UNK **, 0) = &D_0001FC80;
@@ -68,9 +64,7 @@ void _ZN14Class_0001FC80C2Eii(void *self, s32 owner, s32 arg2) {
     M2C_FIELD(self, s32 *, 0x1C) = 0;
     _ZN14Class_0001FC8011LoadTextureEv(self);
 }
-#endif
 
-#if FW_VERSION < 271
 void _ZN14Class_0001FC80C1Eii(void *arg0, s32 arg1, s32 arg2) {
     _ZN14Class_00025160C2Ei(arg0, arg1);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0001FC80;

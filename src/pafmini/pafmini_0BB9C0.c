@@ -627,11 +627,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_fputc);
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_ftell);
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000DBA10);
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 282
 void func_000DBA10(void *arg0) {
     if ((arg0 != NULL) && (M2C_FIELD(arg0, s32 *, 0) != 0) && (M2C_FIELD(arg0, s32 *, 4) >= 0)) {
         M2C_FIELD(arg0, s32 *, 8) = 0;
@@ -717,11 +713,7 @@ s32 sce_paf_private_abs(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000DBB04);
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 250
 s32 func_000DBB04(s32 arg0) {
     return __builtin_allegrex_max(arg0, -arg0);
 }
@@ -2088,7 +2080,10 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000CAC94);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sceGumDrawArray);
+void sceGumDrawArray(s32 arg0, s32 arg1, s32 arg2, void *arg3, void *arg4) {
+    func_000CAEB8();
+    sceGuDrawArray(arg0, arg1, arg2, (s32) arg3, (s32) arg4);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -2105,17 +2100,16 @@ void sceGumDrawArray(s32 arg0, s32 arg1, s32 arg2, void *arg3, void *arg4) {
 }
 #endif
 
-#if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000CAD44);
-#else
 void func_000CAD44(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     func_000CAEB8();
     func_000C4EA8(arg0, arg1, arg2, arg3, arg4, arg5);
 }
-#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000CADC0);
+void func_000CADC0(s32 arg0, s32 arg1, s32 arg2, void *arg3, void *arg4) {
+    func_000CAEB8();
+    sceGuDrawBezier(arg0, arg1, arg2, (s32) arg3, (s32) arg4);
+}
 #endif
 
 #if FW_VERSION < 201

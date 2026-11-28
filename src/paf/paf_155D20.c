@@ -834,7 +834,15 @@ INCLUDE_ASM("nonmatchings/paf_155D20", func_0015AED8);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015B154);
 
-INCLUDE_ASM("nonmatchings/paf_155D20", func_0015B334);
+s32 func_0015B334(s32 arg0) {
+    s32 var_v0;
+
+    var_v0 = 0;
+    if (arg0 != 0) {
+        var_v0 = ((u32) M2C_FIELD(arg0, u32 *, 4) >> 4) & 1;
+    }
+    return var_v0;
+}
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015B350);
 
