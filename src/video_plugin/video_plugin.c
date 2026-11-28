@@ -4215,7 +4215,7 @@ void *func_00010D44(s32 arg0, s32 arg1) {
 
     var_v0 = D_00045A98;
     if (var_v0 == 0) {
-        temp_v0 = _Znwj(0x10);
+        temp_v0 = ((s32) operator new((unsigned int) (0x10)));
         func_00010CCC(temp_v0, arg0, arg1);
         D_00045A98 = (s32) temp_v0;
         var_v0 = (s32) temp_v0;

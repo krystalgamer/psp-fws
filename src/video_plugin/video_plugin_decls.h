@@ -59,6 +59,12 @@ public:
     static int StartDispList();
 };
 }
+extern "C++" {
+namespace vsh {
+    int GetString_Back();
+    int GetString_Enter();
+}
+}
 #endif
 
 #ifdef __cplusplus
@@ -331,9 +337,7 @@ M2C_UNK _ZN3paf9PhSRender8SetStyleEiRK4vec4(s32);
 M2C_UNK _ZN3paf9PhSRender8SetStyleEif(s32);
 M2C_UNK _ZN3paf9PhSRender8SetStyleEii(s32);
 s32 _ZN3vsh14GetString_BackE6Locale(M2C_UNK);
-s32 _ZN3vsh14GetString_BackEv(void);
 s32 _ZN3vsh15GetString_EnterE6Locale(M2C_UNK);
-s32 _ZN3vsh15GetString_EnterEv(void);
 M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
 M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);
 M2C_UNK _ZNK3paf9PhSRender8GetStyleEiR4vec4(s32);
@@ -341,7 +345,6 @@ M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRb(s32);
 M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRf(s32);
 M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRi(s32);
 M2C_UNK _ZdlPv(void *);
-s32 _Znwj(M2C_UNK);
 M2C_UNK func_00000000(...);
 s32 func_0000019C(s32, s32);
 s32 func_000001DC(s32);
