@@ -58,7 +58,18 @@ void sceVshLftvMw_323FA41B(void) {
 #endif
 
 #if FW_VERSION == 352
-INCLUDE_ASM("nonmatchings/lftv_middleware_04B4AC", sceVshLftvMw_323FA41B);
+void sceVshLftvMw_323FA41B(void) {
+    scePaf_9479C11B(&D_0005ECB8, 0, 0x2020);
+    D_0005ECB8 = 0x8002;
+    D_0005ECBC = 0;
+    D_00060CD8 = 0x4002;
+    D_00060CDC = 1;
+    D_00062CF8 = 0x4002;
+    D_00062CFC = 2;
+    D_00064D20 = &D_0005ECB8;
+    D_000626E0 = &D_00060CD8;
+    D_00064D1C = &D_00062CF8;
+}
 #endif
 
 #if FW_VERSION < 271
