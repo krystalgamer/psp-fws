@@ -213,3 +213,5 @@ g_debugWrite = 0x0000FB94;
 g_debugRead = 0x0000FB98;
 g_assertHandler = 0x0000FB80;
 _QueryMemoryInfo = 0x000044A4; // type:func
+g_MemInfo_partList = 0x0000FDB4;
+g_MemInfo_memSize = 0x0000FDB0;

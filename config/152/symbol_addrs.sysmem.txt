@@ -298,3 +298,5 @@ g_MemPartOther2 = 0x0000FDEC;
 g_MemPartVshell = 0x0000FDF0;
 g_MemPartScUser = 0x0000FDF4;
 g_MemPartMeUser = 0x0000FDF8;
+g_MemInfo_partList = 0x0000FDD4;
+g_MemInfo_memSize = 0x0000FDD0;

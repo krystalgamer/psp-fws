@@ -501,7 +501,7 @@ INCLUDE_RODATA("nonmatchings/sysmem", D_0000F3C0);
 #endif
 
 #if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/sysmem", func_00000E08);
+INCLUDE_ASM("nonmatchings/sysmem", MpidToCB);
 #endif
 
 #if FW_VERSION >= 280
@@ -553,7 +553,7 @@ INCLUDE_ASM("nonmatchings/sysmem", sceKernelQueryMemoryPartitionInfo);
 #if FW_VERSION >= 270
 INCLUDE_ASM("nonmatchings/sysmem", func_000012CC);
 
-INCLUDE_ASM("nonmatchings/sysmem", func_0000135C);
+INCLUDE_ASM("nonmatchings/sysmem", PartitionQueryMaxFreeMemSize);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -603,7 +603,11 @@ u32 PartitionQueryMaxFreeMemSize(SceSysmemMemoryPartition *part) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
+#if FW_VERSION >= 201 && FW_VERSION < 270
+INCLUDE_ASM("nonmatchings/sysmem", func_000012BC);
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 270
 u32 PartitionQueryMaxFreeMemSize(SceSysmemMemoryPartition *part) {
     SceSysmemSeg *seg = part->firstCtlBlk->segs;
     u32 max = 0;
@@ -617,29 +621,6 @@ u32 PartitionQueryMaxFreeMemSize(SceSysmemMemoryPartition *part) {
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 270
-INCLUDE_ASM("nonmatchings/sysmem", func_000012BC);
-
-s32 func_00001318(struct Unk_func_00001318_0 *arg0) {
-    u32 temp_a3;
-    u32 var_a1;
-    struct Unk_func_00001318_var_a0 *var_a0;
-
-    var_a0 = arg0->unk10 + 4;
-    var_a1 = 0;
-    if (var_a0 != NULL) {
-        do {
-            if (!(var_a0->unk4 & 1)) {
-                temp_a3 = (u32) var_a0->unk8 >> 2;
-                var_a1 = (var_a1 < temp_a3) ? temp_a3 : var_a1;
-            }
-            var_a0 = var_a0->unk0;
-        } while (var_a0 != NULL);
-    }
-    return var_a1 << 8;
-}
-#endif
-
 #if FW_VERSION < 150
 u32 SysMemForKernel_E6581468(s32 mpid) {
     s32 oldIntr = suspendIntr();
@@ -649,31 +630,10 @@ u32 SysMemForKernel_E6581468(s32 mpid) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 270
 u32 SysMemForKernel_E6581468(s32 mpid) {
     s32 oldIntr = suspendIntr();
     SceSysmemMemoryPartition *part = MpidToCB(mpid);
-    SceSysmemSeg *seg = part->firstCtlBlk->segs;
-    u32 max = 0;
-    u32 ret;
-    while (seg != NULL) {
-        if (!seg->used) {
-            if (max < seg->size) {
-                max = seg->size;
-            }
-        }
-        seg = seg->next;
-    }
-    ret = max << 8;
-    resumeIntr(oldIntr);
-    return ret;
-}
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 270
-u32 SysMemForKernel_E6581468(s32 mpid) {
-    s32 oldIntr = suspendIntr();
-    SceSysmemMemoryPartition *part = func_00000E08(mpid);
     SceSysmemSeg *seg = part->firstCtlBlk->segs;
     u32 max = 0;
     u32 ret;
@@ -718,7 +678,7 @@ INCLUDE_ASM("nonmatchings/sysmem", SysMemUserForUser_ACBD88CA);
 #endif
 
 #if FW_VERSION >= 270
-INCLUDE_ASM("nonmatchings/sysmem", func_000014BC);
+INCLUDE_ASM("nonmatchings/sysmem", PartitionQueryTotalFreeMemSize);
 #endif
 
 #if FW_VERSION < 150
@@ -731,7 +691,7 @@ void SysMemUserForUser_E6581468(void) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 270
 u32 PartitionQueryTotalFreeMemSize(SceSysmemMemoryPartition *part) {
     SceSysmemSeg *seg = part->firstCtlBlk->segs;
     s32 total = 0;
@@ -745,25 +705,6 @@ u32 PartitionQueryTotalFreeMemSize(SceSysmemMemoryPartition *part) {
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 270
-s32 func_00001478(struct Unk_func_00001478_0 *arg0) {
-    s32 var_a0;
-    struct Unk_func_00001478_var_v1 *var_v1;
-
-    var_v1 = arg0->unk10 + 4;
-    var_a0 = 0;
-    if (var_v1 != NULL) {
-        do {
-            if (!(var_v1->unk4 & 1)) {
-                var_a0 += (u32) var_v1->unk8 >> 2;
-            }
-            var_v1 = var_v1->unk0;
-        } while (var_v1 != NULL);
-    }
-    return var_a0 << 8;
-}
-#endif
-
 #if FW_VERSION < 150
 u32 SysMemForKernel_9697CD32(s32 mpid) {
     s32 oldIntr = suspendIntr();
@@ -773,29 +714,10 @@ u32 SysMemForKernel_9697CD32(s32 mpid) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 270
 u32 SysMemForKernel_9697CD32(s32 mpid) {
     s32 oldIntr = suspendIntr();
     SceSysmemMemoryPartition *part = MpidToCB(mpid);
-    SceSysmemSeg *seg = part->firstCtlBlk->segs;
-    s32 total = 0;
-    u32 ret;
-    while (seg != NULL) {
-        if (!seg->used) {
-            total += seg->size;
-        }
-        seg = seg->next;
-    }
-    ret = total << 8;
-    resumeIntr(oldIntr);
-    return ret;
-}
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 270
-u32 SysMemForKernel_9697CD32(s32 mpid) {
-    s32 oldIntr = suspendIntr();
-    SceSysmemMemoryPartition *part = func_00000E08(mpid);
     SceSysmemSeg *seg = part->firstCtlBlk->segs;
     s32 total = 0;
     u32 ret;
@@ -3951,11 +3873,62 @@ INCLUDE_RODATA("nonmatchings/sysmem", D_00010138);
 INCLUDE_RODATA("nonmatchings/sysmem", D_0001014C);
 #endif
 
+#if FW_VERSION < 201
+u32 sceKernelSysMemMemSize(void) {
+    if (MpidToCB(1)->firstCtlBlk == NULL) {
+        Kprintf("sysmem.c:%s:%04d:no contol data\n", "sceKernelSysMemMemSize", SYSMEM_C_LINE(764));
+        Kprintf(D_0000BF1C, D_0000BF10, "sceKernelSysMemMemSize", SYSMEM_C_LINE(765));
+        sceKernelAssert(0, 0);
+        return 0;
+    }
+    return g_MemInfo_memSize;
+}
+#else
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelSysMemMemSize);
+#endif
 
+#if FW_VERSION < 300
+u32 sceKernelSysMemMaxFreeMemSize(void) {
+    SceSysmemMemoryPartition *part;
+    u32 max = 0;
+    s32 oldIntr = suspendIntr();
+    if (MpidToCB(1)->firstCtlBlk == NULL) {
+        Kprintf("sysmem.c:%s:%04d:: no contol data \n", "sceKernelSysMemMaxFreeMemSize", SYSMEM_C_LINE(782));
+        resumeIntr(oldIntr);
+        return 0;
+    }
+    for (part = g_MemInfo_partList; part != NULL; part = part->next) {
+        u32 size = PartitionQueryMaxFreeMemSize(part);
+        if (max < size) {
+            max = size;
+        }
+    }
+    resumeIntr(oldIntr);
+    return max;
+}
+#else
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelSysMemMaxFreeMemSize);
+#endif
 
+#if FW_VERSION < 300
+u32 sceKernelSysMemTotalFreeMemSize(void) {
+    SceSysmemMemoryPartition *part;
+    u32 total = 0;
+    s32 oldIntr = suspendIntr();
+    if (MpidToCB(1)->firstCtlBlk == NULL) {
+        Kprintf("sysmem.c:%s:%04d:no contol data \n", "sceKernelSysMemTotalFreeMemSize", SYSMEM_C_LINE(809));
+        resumeIntr(oldIntr);
+        return 0;
+    }
+    for (part = g_MemInfo_partList; part != NULL; part = part->next) {
+        total += PartitionQueryTotalFreeMemSize(part);
+    }
+    resumeIntr(oldIntr);
+    return total;
+}
+#else
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelSysMemTotalFreeMemSize);
+#endif
 
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelGetSysMemoryInfo);
@@ -4331,7 +4304,24 @@ INCLUDE_ASM("nonmatchings/sysmem", func_0000C990);
 
 INCLUDE_ASM("nonmatchings/sysmem", func_0000CEE0);
 
-INCLUDE_RODATA("nonmatchings/sysmem", D_0000F240);
+const u8 D_0000F240[256] = {
+    0, 1, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4,
+    5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5,
+    6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6,
+    6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6,
+    7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7,
+    7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7,
+    7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7,
+    7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7,
+    8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
+    8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
+    8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
+    8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
+    8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
+    8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
+    8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
+    8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
+};
 #endif
 
 #if FW_VERSION == 201
@@ -4343,5 +4333,22 @@ INCLUDE_ASM("nonmatchings/sysmem", func_0000CA84);
 
 INCLUDE_ASM("nonmatchings/sysmem", func_0000CFF8);
 
-INCLUDE_RODATA("nonmatchings/sysmem", D_0000F290);
+const u8 D_0000F290[256] = {
+    0, 1, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4,
+    5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5,
+    6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6,
+    6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6,
+    7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7,
+    7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7,
+    7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7,
+    7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7,
+    8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
+    8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
+    8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
+    8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
+    8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
+    8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
+    8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
+    8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
+};
 #endif
