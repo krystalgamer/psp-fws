@@ -5,6 +5,12 @@
 #include "fatmsmod_decls.h"
 #include "k1.h"
 
+#if FW_VERSION >= 150
+#define PF_ARG(x) , x
+#else
+#define PF_ARG(x)
+#endif
+
 #if FW_VERSION >= 300
 s32 module_start(void) {
     func_00000020();
@@ -805,11 +811,7 @@ s32 df_remove(SceIoIob *iob, char *name, s32 arg) {
         return 0x80010016;
     }
 
-#if FW_VERSION >= 150
-    if (stub_pf_remove(path, arg) < 0) {
-#else
-    if (stub_pf_remove(path) < 0) {
-#endif
+    if (stub_pf_remove(path PF_ARG(arg)) < 0) {
 
         err = stub_pf_errnum();
         free_heap(heap, path);
@@ -838,11 +840,7 @@ s32 df_mkdir(SceIoIob *iob, char *name, SceMode mode, s32 arg) {
         return 0x80010016;
     }
 
-#if FW_VERSION >= 150
-    if (stub_pf_mkdir(path, arg) < 0) {
-#else
-    if (stub_pf_mkdir(path) < 0) {
-#endif
+    if (stub_pf_mkdir(path PF_ARG(arg)) < 0) {
 
         err = stub_pf_errnum();
         free_heap(heap, path);
@@ -871,11 +869,7 @@ s32 df_rmdir(SceIoIob *iob, char *name, s32 arg) {
         return 0x80010016;
     }
 
-#if FW_VERSION >= 150
-    if (stub_pf_rmdir(path, arg) < 0) {
-#else
-    if (stub_pf_rmdir(path) < 0) {
-#endif
+    if (stub_pf_rmdir(path PF_ARG(arg)) < 0) {
 
         err = stub_pf_errnum();
         free_heap(heap, path);
@@ -1062,11 +1056,7 @@ s32 df_getstat(SceIoIob *iob, char *name, SceIoStat *stat, s32 arg) {
         free_heap(heap, path);
         return 0x80010016;
     }
-#if FW_VERSION >= 150
-    if (stub_pf_fstat(path, &st, arg) < 0) {
-#else
-    if (stub_pf_fstat(path, &st) < 0) {
-#endif
+    if (stub_pf_fstat(path, &st PF_ARG(arg)) < 0) {
         err = stub_pf_errnum();
         free_heap(heap, path);
         return prErr(err);
@@ -1207,11 +1197,7 @@ s32 df_rename(SceIoIob *iob, const char *name, const char *newName, s32 arg) {
         return 0x80010016;
     }
 
-#if FW_VERSION >= 150
-    if (stub_pf_rename(path, newName, arg) < 0) {
-#else
-    if (stub_pf_rename(path, newName) < 0) {
-#endif
+    if (stub_pf_rename(path, newName PF_ARG(arg)) < 0) {
 
         err = stub_pf_errnum();
         free_heap(heap, path);
