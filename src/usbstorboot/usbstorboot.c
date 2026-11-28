@@ -1,11 +1,10 @@
-/* compiler[302,303,311,340]: 1.9.2 */
-/* cflags[302,303,311,340]: -O2 -frename-registers -mext */
-/* cflags[152]: -O2 -frename-registers */
+/* compiler[282,302,303,311,340,352]: 1.9.2 */
+/* cflags[282,302,303,311,340,352]: -O2 -frename-registers -mext */
+/* cflags[152,250]: -O2 -frename-registers */
 /* cflags[100,102,103]: -O2 -frename-registers */
 #include "common.h"
 #include "usbstorboot_decls.h"
 
-#if FW_VERSION < 250 || (FW_VERSION >= 302 && FW_VERSION < 352)
 s32 func_00000000(void) {
     s32 ret;
 
@@ -17,11 +16,8 @@ s32 func_00000000(void) {
     }
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/usbstorboot", func_00000000);
-#endif
 
-#if FW_VERSION < 250 || (FW_VERSION >= 302 && FW_VERSION < 352)
+#if FW_VERSION != 282
 s32 func_0000005C(void) {
     s32 ret = 0;
 
@@ -129,7 +125,7 @@ INCLUDE_ASM("nonmatchings/usbstorboot", sceUsbstorBootRegisterNotify);
 
 INCLUDE_ASM("nonmatchings/usbstorboot", sceUsbstorBootUnregisterNotify);
 
-#if (FW_VERSION >= 102 && FW_VERSION < 152) || FW_VERSION == 352
+#if FW_VERSION == 352
 INCLUDE_ASM("nonmatchings/usbstorboot", module_start);
 
 INCLUDE_ASM("nonmatchings/usbstorboot", module_stop);
@@ -139,11 +135,7 @@ INCLUDE_ASM("nonmatchings/usbstorboot", module_stop);
 INCLUDE_ASM("nonmatchings/usbstorboot", sceUsbstorBootGetDownloadSize);
 #endif
 
-#if FW_VERSION >= 250 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/usbstorboot", module_start);
-#endif
-
-#if FW_VERSION == 152
+#if FW_VERSION >= 102 && FW_VERSION < 302
 s32 module_start(void) {
     s32 var_v1;
 
@@ -155,6 +147,10 @@ s32 module_start(void) {
     }
     return var_v1;
 }
+#endif
+
+#if FW_VERSION >= 302 && FW_VERSION < 352
+INCLUDE_ASM("nonmatchings/usbstorboot", module_start);
 #endif
 
 #if FW_VERSION == 100
@@ -171,11 +167,7 @@ s32 module_start(void) {
 }
 #endif
 
-#if FW_VERSION >= 250 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/usbstorboot", module_stop);
-#endif
-
-#if FW_VERSION == 100 || FW_VERSION == 152
+#if FW_VERSION < 302
 s32 module_stop(void) {
     s32 var_v1;
 
@@ -186,6 +178,10 @@ s32 module_stop(void) {
     }
     return var_v1;
 }
+#endif
+
+#if FW_VERSION >= 302 && FW_VERSION < 352
+INCLUDE_ASM("nonmatchings/usbstorboot", module_stop);
 #endif
 
 #if FW_VERSION == 250
