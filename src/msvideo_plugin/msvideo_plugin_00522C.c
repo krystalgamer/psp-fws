@@ -407,7 +407,7 @@ void func_000075F4(void) {
     void *sp0;
     _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, _ZN3vsh14GetString_BackE6Locale(-1));
     func_00006A14(&sp0);
-    _ZN3vsh25ShowButtonNavigation_BackEb(1);
+    vsh::ShowButtonNavigation_Back((bool) 1);
 }
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00061B08);

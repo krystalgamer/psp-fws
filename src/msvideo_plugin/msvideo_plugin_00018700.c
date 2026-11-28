@@ -591,8 +591,8 @@ void func_0001BED0(struct Unk_func_0001BED0_0 *arg0) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001BF00);
 
 s32 func_0001BFF8(void) {
-    _ZN3vsh26ShowButtonNavigation_EnterEb(0);
-    _ZN3vsh25ShowButtonNavigation_BackEb(0);
+    vsh::ShowButtonNavigation_Enter((bool) 0);
+    vsh::ShowButtonNavigation_Back((bool) 0);
     return 1;
 }
 

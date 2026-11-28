@@ -48,8 +48,6 @@
   "_ZN3vsh13MessageDialog10HideDeleteEv": "M2C_UNK _ZN3vsh13MessageDialog10HideDeleteEv(s32);",
   "_ZN3vsh14GetString_BackE6Locale": "s32 _ZN3vsh14GetString_BackE6Locale(M2C_UNK);",
   "_ZN3vsh15GetString_EnterE6Locale": "s32 _ZN3vsh15GetString_EnterE6Locale(M2C_UNK);",
-  "_ZN3vsh25ShowButtonNavigation_BackEb": "M2C_UNK _ZN3vsh25ShowButtonNavigation_BackEb(M2C_UNK);",
-  "_ZN3vsh26ShowButtonNavigation_EnterEb": "M2C_UNK _ZN3vsh26ShowButtonNavigation_EnterEb(M2C_UNK);",
   "_ZN3vsh30SetButtonNavigationString_BackEPKw": "M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);",
   "_ZN3vsh31SetButtonNavigationString_EnterEPKw": "M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);",
   "_ZNK3paf4View12GetInterfaceEi": "void *_ZNK3paf4View12GetInterfaceEi(s32, M2C_UNK);",
@@ -1769,6 +1767,7 @@
   "sce_paf_private_strlen": "s32 sce_paf_private_strlen(s32);"
  },
  "types": {
+  "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int ShowButtonNavigation_Back(bool);\n    int ShowButtonNavigation_Enter(bool);\n}\n}\n#endif",
   "Class_00061BA0": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00061BA0 is data (vptr = label - 8 + 8) */\nclass Class_00061BA0 : public Class_00062640 {\npublic:\n    virtual ~Class_00061BA0();\n};\n#endif",
   "Class_00061CC8": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00061CC8 is data (vptr = label - 8 + 8) */\nclass Class_00061CC8 : public Class_00062640 {\npublic:\n    virtual ~Class_00061CC8();\n};\n#endif",
   "Class_00062640": "#ifdef __cplusplus\n/* dtor still asm/m2c (not trivial) */\nclass Class_00062640 {\npublic:\n    virtual ~Class_00062640();\n};\n#endif",
