@@ -1120,8 +1120,8 @@ void func_00000DE4(void) {
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00000DEC);
 
 void func_00000E78(void) {
-    _ZN3vsh26ShowButtonNavigation_EnterEb(0);
-    _ZN3vsh25ShowButtonNavigation_BackEb(0);
+    vsh::ShowButtonNavigation_Enter((bool) 0);
+    vsh::ShowButtonNavigation_Back((bool) 0);
     func_00017A18((struct Unk_func_00017A18_0 *) &D_0001F31C);
 }
 
@@ -1206,16 +1206,16 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00000DD8);
 
 #if FW_VERSION >= 350
 void func_00000E64(void) {
-    _ZN3vsh26ShowButtonNavigation_EnterEb(0);
-    _ZN3vsh25ShowButtonNavigation_BackEb(0);
+    vsh::ShowButtonNavigation_Enter((bool) 0);
+    vsh::ShowButtonNavigation_Back((bool) 0);
     func_00017A18((struct Unk_func_00017A18_0 *) &D_0001F31C);
 }
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
 void func_00000E64(void) {
-    _ZN3vsh26ShowButtonNavigation_EnterEb(0);
-    _ZN3vsh25ShowButtonNavigation_BackEb(0);
+    vsh::ShowButtonNavigation_Enter((bool) 0);
+    vsh::ShowButtonNavigation_Back((bool) 0);
     func_00017A18((Unk_func_00017A18_0*) &D_0001F31C);
 }
 #endif
@@ -2443,8 +2443,8 @@ void func_00005464(void) {
     func_00000B48(&sp0);
     _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, _ZN3vsh14GetString_BackEv());
     func_00000B48(&sp0);
-    _ZN3vsh26ShowButtonNavigation_EnterEb(1);
-    _ZN3vsh25ShowButtonNavigation_BackEb(1);
+    vsh::ShowButtonNavigation_Enter((bool) 1);
+    vsh::ShowButtonNavigation_Back((bool) 1);
     InputDevice_PspPad_Unlock();
 }
 #endif
@@ -2850,8 +2850,8 @@ void func_00005650(void) {
     func_00000B48(&sp0);
     _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, _ZN3vsh14GetString_BackEv());
     func_00000B48(&sp0);
-    _ZN3vsh26ShowButtonNavigation_EnterEb(1);
-    _ZN3vsh25ShowButtonNavigation_BackEb(1);
+    vsh::ShowButtonNavigation_Enter((bool) 1);
+    vsh::ShowButtonNavigation_Back((bool) 1);
     InputDevice_PspPad_Unlock();
 }
 #endif
@@ -5566,8 +5566,8 @@ void func_0000F64C(void) {
     func_00000B48(&sp0);
     _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, _ZN3vsh14GetString_BackEv());
     func_00000B48(&sp0);
-    _ZN3vsh26ShowButtonNavigation_EnterEb(1);
-    _ZN3vsh25ShowButtonNavigation_BackEb(1);
+    vsh::ShowButtonNavigation_Enter((bool) 1);
+    vsh::ShowButtonNavigation_Back((bool) 1);
     InputDevice_PspPad_Unlock();
 }
 
@@ -5605,8 +5605,8 @@ void func_0000F8F8(void) {
     func_00000B48(&sp0);
     _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, _ZN3vsh14GetString_BackEv());
     func_00000B48(&sp0);
-    _ZN3vsh26ShowButtonNavigation_EnterEb(1);
-    _ZN3vsh25ShowButtonNavigation_BackEb(1);
+    vsh::ShowButtonNavigation_Enter((bool) 1);
+    vsh::ShowButtonNavigation_Back((bool) 1);
     InputDevice_PspPad_Unlock();
 }
 #endif
@@ -6009,8 +6009,8 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00014240);
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 void func_0000FF64(void) {
-    _ZN3vsh26ShowButtonNavigation_EnterEb(0);
-    _ZN3vsh25ShowButtonNavigation_BackEb(0);
+    vsh::ShowButtonNavigation_Enter((bool) 0);
+    vsh::ShowButtonNavigation_Back((bool) 0);
     func_00017A18((struct Unk_func_00017A18_0 *) &D_0001F31C);
 }
 
@@ -6019,8 +6019,8 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000FF94);
 
 #if FW_VERSION < 250
 void func_0000BB8C(void) {
-    _ZN3vsh26ShowButtonNavigation_EnterEb(0);
-    _ZN3vsh25ShowButtonNavigation_BackEb(0);
+    vsh::ShowButtonNavigation_Enter((bool) 0);
+    vsh::ShowButtonNavigation_Back((bool) 0);
     _ZN3paf4View9PlaySoundEPKc(D_0001F31C.unk8, &D_0001CC14);
     func_00017A18((struct Unk_func_00017A18_0 *) &D_0001F31C);
 }
@@ -6060,16 +6060,16 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00014240);
 
 #if FW_VERSION >= 350
 void func_00014338(void) {
-    _ZN3vsh26ShowButtonNavigation_EnterEb(0);
-    _ZN3vsh25ShowButtonNavigation_BackEb(0);
+    vsh::ShowButtonNavigation_Enter((bool) 0);
+    vsh::ShowButtonNavigation_Back((bool) 0);
     func_00017A18((struct Unk_func_00017A18_0 *) &D_0001F31C);
 }
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
 void func_00014338(void) {
-    _ZN3vsh26ShowButtonNavigation_EnterEb(0);
-    _ZN3vsh25ShowButtonNavigation_BackEb(0);
+    vsh::ShowButtonNavigation_Enter((bool) 0);
+    vsh::ShowButtonNavigation_Back((bool) 0);
     func_00017A18((Unk_func_00017A18_0*) &D_0001F31C);
 }
 #endif
@@ -6501,8 +6501,8 @@ void func_00015C5C(void) {
 #if FW_VERSION >= 201 && FW_VERSION < 282
 s32 func_0000FDF8(void) {
     D_00018854 = 0;
-    _ZN3vsh26ShowButtonNavigation_EnterEb(0);
-    return _ZN3vsh25ShowButtonNavigation_BackEb(0);
+    vsh::ShowButtonNavigation_Enter((bool) 0);
+    return ((M2C_UNK) vsh::ShowButtonNavigation_Back((bool) 0));
 }
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000FE24);

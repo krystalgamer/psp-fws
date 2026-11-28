@@ -10,6 +10,15 @@
 extern "C" {
 #endif
 
+#ifdef __cplusplus
+extern "C++" {
+namespace vsh {
+    int ShowButtonNavigation_Back(bool);
+    int ShowButtonNavigation_Enter(bool);
+}
+}
+#endif
+
 struct D_0001F31C_s {
     u8 pad0[0x8];
     volatile s32 unk8;
@@ -196,8 +205,6 @@ M2C_UNK _ZN3vsh12BusyIcon_IncEv(void);
 M2C_UNK _ZN3vsh12RemoveConfigEi(M2C_UNK);
 s32 _ZN3vsh14GetString_BackEv(void);
 s32 _ZN3vsh15GetString_EnterEv(void);
-M2C_UNK _ZN3vsh25ShowButtonNavigation_BackEb(M2C_UNK);
-M2C_UNK _ZN3vsh26ShowButtonNavigation_EnterEb(M2C_UNK);
 M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
 M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);
 M2C_UNK _ZN3vsh9PowerLockC1Ei(void *, M2C_UNK);

@@ -20,8 +20,6 @@
   "_ZN3vsh12RemoveConfigEi": "M2C_UNK _ZN3vsh12RemoveConfigEi(M2C_UNK);",
   "_ZN3vsh14GetString_BackEv": "s32 _ZN3vsh14GetString_BackEv();",
   "_ZN3vsh15GetString_EnterEv": "s32 _ZN3vsh15GetString_EnterEv();",
-  "_ZN3vsh25ShowButtonNavigation_BackEb": "M2C_UNK _ZN3vsh25ShowButtonNavigation_BackEb(M2C_UNK);",
-  "_ZN3vsh26ShowButtonNavigation_EnterEb": "M2C_UNK _ZN3vsh26ShowButtonNavigation_EnterEb(M2C_UNK);",
   "_ZN3vsh30SetButtonNavigationString_BackEPKw": "M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);",
   "_ZN3vsh31SetButtonNavigationString_EnterEPKw": "M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);",
   "_ZN3vsh9PowerLockC1Ei": "M2C_UNK _ZN3vsh9PowerLockC1Ei(void *, M2C_UNK);",
@@ -341,6 +339,7 @@
   "vsh_8F76CA2A": "M2C_UNK vsh_8F76CA2A();"
  },
  "types": {
+  "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int ShowButtonNavigation_Back(bool);\n    int ShowButtonNavigation_Enter(bool);\n}\n}\n#endif",
   "D_0001F31C_s": "struct D_0001F31C_s {\n    u8 pad0[0x8];\n    volatile s32 unk8;\n};",
   "Unk_func_00000824_temp_a0": "struct Unk_func_00000824_temp_a0 {\n    u8 pad0[0x4];\n    s32 unk4;\n};",
   "Unk_func_00006CFC_0": "struct Unk_func_00006CFC_0 {\n    u8 pad0[0x1D0];\n    s32 unk1D0;\n};",
