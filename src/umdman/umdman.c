@@ -939,12 +939,12 @@ s32 sceUmdExecReqSenseCmd(SceUmdDrive *drive, void *buf, u32 size) {
         s32 st = stat;
         ret = 0x80010016;
         if (drive->ataDrive != NULL) {
-            drive->ataDrive->cmd = (SceAtaCmdState *)&state;
+            drive->ataDrive->cmdState = (SceAtaCmdState *)&state;
             state.unkC = (u32)buf;
-            drive->ataDrive->cmd->driveStat = st;
+            drive->ataDrive->cmdState->driveStat = st;
             ret = sceAtaExecPacketCmd(drive->ataDrive, 0, 0x2000, 0, 0, 3, &size);
             if (ret == 0) {
-                ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->timeout, 2, size);
+                ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->protocol, 2, size);
                 if (ret == 0)
                     ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, size);
             }
@@ -989,9 +989,9 @@ s32 sceUmdExecStartStopUnitCmd(SceUmdDrive *drive, void *param) {
         s32 st = stat;
         ret = 0x80010016;
         if (drive->ataDrive != NULL) {
-            drive->ataDrive->cmd = (SceAtaCmdState *)&state;
+            drive->ataDrive->cmdState = (SceAtaCmdState *)&state;
             state.unkC = 0;
-            drive->ataDrive->cmd->driveStat = st;
+            drive->ataDrive->cmdState->driveStat = st;
             ret = sceAtaExecPacketCmd(drive->ataDrive, 0, 0x2000, 0, 0, 27, param);
             if (ret == 0)
                 ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, 0);
@@ -1032,12 +1032,12 @@ s32 sceUmdExecInquiryCmd(SceUmdDrive *drive, u8 *param, void *buf) {
         s32 st = stat;
         ret = 0x80010016;
         if (drive->ataDrive != NULL) {
-            drive->ataDrive->cmd = (SceAtaCmdState *)&state;
+            drive->ataDrive->cmdState = (SceAtaCmdState *)&state;
             state.unkC = (u32)buf;
-            drive->ataDrive->cmd->driveStat = st;
+            drive->ataDrive->cmdState->driveStat = st;
             ret = sceAtaExecPacketCmd(drive->ataDrive, 0, 0x2000, 0, 0, 18, param);
             if (ret == 0) {
-                ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->timeout, 2, param[2]);
+                ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->protocol, 2, param[2]);
                 if (ret == 0)
                     ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, param[2]);
             }
@@ -1079,21 +1079,21 @@ s32 sceUmdExecTestCmd(s32 cmd, SceUmdDrive *drive, u32 *param, void *buf) {
     if (ata->unk8 != 0xB0)
         goto end;
     if (cmd == 0xFA)
-        ata->timeout = 2;
+        ata->protocol = 2;
     else if (cmd == 0xFB)
-        ata->timeout = 4;
+        ata->protocol = 4;
     else
         return 0x80010016;
     {
         s32 st = stat;
         ret = 0x80010016;
         if (ata != NULL) {
-            ata->cmd = (SceAtaCmdState *)&state;
+            ata->cmdState = (SceAtaCmdState *)&state;
             state.unkC = (u32)buf;
-            ata->cmd->driveStat = st;
+            ata->cmdState->driveStat = st;
             ret = sceAtaExecPacketCmd(drive->ataDrive, 0, 0x8000, 0, 0, cmd, param);
             if (ret == 0) {
-                ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->timeout, 2, param[1]);
+                ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->protocol, 2, param[1]);
                 if (ret == 0)
                     ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, param[1]);
             }
@@ -1139,14 +1139,14 @@ s32 sceUmdExecAllocateFromReadCmd(SceUmdDrive *drive, void *param) {
         state.unk0 = 0xF0;
         if (ata == NULL || s == NULL)
             goto end;
-        ata->cmd = (SceAtaCmdState *)s;
+        ata->cmdState = (SceAtaCmdState *)s;
         s->unkC = (u32)buf;
-        ata->cmd->driveStat = st;
+        ata->cmdState->driveStat = st;
     }
     ret = sceAtaExecPacketCmd(drive->ataDrive, 0, 0x2000, 0, 0, 0xF0, param);
     if (ret != 0)
         goto end;
-    ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->timeout, 2, 2);
+    ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->protocol, 2, 2);
     if (ret != 0)
         goto end;
     ret = 0x80211022;
@@ -1187,12 +1187,12 @@ s32 sceUmdExecReadCapacityCmd(s32 cmd, SceUmdDrive *drive, u32 size, void *buf) 
         s32 st = stat;
         ret = 0x80010016;
         if (drive->ataDrive != NULL) {
-            drive->ataDrive->cmd = (SceAtaCmdState *)&state;
+            drive->ataDrive->cmdState = (SceAtaCmdState *)&state;
             state.unkC = (u32)buf;
-            drive->ataDrive->cmd->driveStat = st;
+            drive->ataDrive->cmdState->driveStat = st;
             ret = sceAtaExecPacketCmd(drive->ataDrive, 0, 0x2000, 0, 0, cmd, &size);
             if (ret == 0) {
-                ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->timeout, 2, size);
+                ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->protocol, 2, size);
                 if (ret == 0)
                     ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, size);
             }
@@ -1239,12 +1239,12 @@ s32 sceUmdExecModSenseCmd(SceUmdDrive *drive, SceUmdModeParam *param, void *buf)
         s32 st = stat;
         ret = 0x80010016;
         if (drive->ataDrive != NULL) {
-            drive->ataDrive->cmd = (SceAtaCmdState *)&state;
+            drive->ataDrive->cmdState = (SceAtaCmdState *)&state;
             state.unkC = (u32)buf;
-            drive->ataDrive->cmd->driveStat = st;
+            drive->ataDrive->cmdState->driveStat = st;
             ret = sceAtaExecPacketCmd(drive->ataDrive, 0, 0x2000, 0, 0, 90, param);
             if (ret == 0) {
-                ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->timeout, 2, param->size);
+                ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->protocol, 2, param->size);
                 if (ret == 0)
                     ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, param->size);
             }
@@ -1294,12 +1294,12 @@ s32 sceUmdExecModSelectCmd(SceUmdDrive *drive, SceUmdModeParam *param, void *buf
         s32 st = stat;
         ret = 0x80010016;
         if (drive->ataDrive != NULL) {
-            drive->ataDrive->cmd = (SceAtaCmdState *)&state;
+            drive->ataDrive->cmdState = (SceAtaCmdState *)&state;
             state.unkC = (u32)buf;
-            drive->ataDrive->cmd->driveStat = st;
+            drive->ataDrive->cmdState->driveStat = st;
             ret = sceAtaExecPacketCmd(drive->ataDrive, 0, 0x2000, 0, 0, 85, param);
             if (ret == 0) {
-                ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->timeout, 2, param->size);
+                ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->protocol, 2, param->size);
                 if (ret == 0)
                     ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, param->size);
             }
@@ -1340,12 +1340,12 @@ s32 sceUmdExecGetEventStatusCmd(SceUmdDrive *drive, u16 *param, void *buf) {
         s32 st = stat;
         ret = 0x80010016;
         if (drive->ataDrive != NULL) {
-            drive->ataDrive->cmd = (SceAtaCmdState *)&state;
+            drive->ataDrive->cmdState = (SceAtaCmdState *)&state;
             state.unkC = (u32)buf;
-            drive->ataDrive->cmd->driveStat = st;
+            drive->ataDrive->cmdState->driveStat = st;
             ret = sceAtaExecPacketCmd(drive->ataDrive, 1, 0x2000, 0, 0, 74, param);
             if (ret == 0) {
-                ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->timeout, 2, param[0]);
+                ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->protocol, 2, param[0]);
                 if (ret == 0)
                     ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, param[0]);
             }
@@ -1385,12 +1385,12 @@ s32 sceUmdExecMechaStatCmd(SceUmdDrive *drive, u32 size, void *buf) {
         s32 st = stat;
         ret = 0x80010016;
         if (drive->ataDrive != NULL) {
-            drive->ataDrive->cmd = (SceAtaCmdState *)&state;
+            drive->ataDrive->cmdState = (SceAtaCmdState *)&state;
             state.unkC = (u32)buf;
-            drive->ataDrive->cmd->driveStat = st;
+            drive->ataDrive->cmdState->driveStat = st;
             ret = sceAtaExecPacketCmd(drive->ataDrive, 1, 0x2000, 0, 0, 189, &size);
             if (ret == 0) {
-                ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->timeout, 2, size);
+                ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->protocol, 2, size);
                 if (ret == 0)
                     ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, size);
             }
@@ -1431,9 +1431,9 @@ s32 sceUmdExecPreventAllowMediaCmd(SceUmdDrive *drive, u8 prevent) {
         s32 st = stat;
         ret = 0x80010016;
         if (drive->ataDrive != NULL) {
-            drive->ataDrive->cmd = (SceAtaCmdState *)&state;
+            drive->ataDrive->cmdState = (SceAtaCmdState *)&state;
             state.unkC = 0;
-            drive->ataDrive->cmd->driveStat = st;
+            drive->ataDrive->cmdState->driveStat = st;
             ret = sceAtaExecPacketCmd(drive->ataDrive, 0, 0x2000, 0, 0, 0x1E, &param);
             if (ret == 0)
                 ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, 0);
@@ -1473,9 +1473,9 @@ s32 sceUmdExecPrefetch10Cmd(SceUmdDrive *drive, void *param) {
         s32 st = stat;
         ret = 0x80010016;
         if (drive->ataDrive != NULL) {
-            drive->ataDrive->cmd = (SceAtaCmdState *)&state;
+            drive->ataDrive->cmdState = (SceAtaCmdState *)&state;
             state.unkC = 0;
-            drive->ataDrive->cmd->driveStat = st;
+            drive->ataDrive->cmdState->driveStat = st;
             ret = sceAtaExecPacketCmd(drive->ataDrive, 0, 0x2000, 0, 0, 52, param);
             if (ret == 0)
                 ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, 0);
@@ -1514,14 +1514,14 @@ s32 sceUmdExecReadUMDStructureCmd(SceUmdDrive *drive, u16 *param, void *buf) {
         s32 st = stat;
         ret = 0x80010016;
         if (drive->ataDrive != NULL) {
-            drive->ataDrive->cmd = (SceAtaCmdState *)&state;
+            drive->ataDrive->cmdState = (SceAtaCmdState *)&state;
             state.unkC = (u32)buf;
-            drive->ataDrive->cmd->driveStat = st;
+            drive->ataDrive->cmdState->driveStat = st;
             ret = sceAtaExecPacketCmd(drive->ataDrive, 0, (u16)drive->ataDrive->byteLimit, 0, 0, 173, param);
             if (ret == 0) {
-                ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->timeout, 2, 4);
+                ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->protocol, 2, 4);
                 if (ret == 0) {
-                    ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->timeout, 2, param[4]);
+                    ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->protocol, 2, param[4]);
                     if (ret == 0)
                         ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, param[4]);
                 }
@@ -1566,15 +1566,15 @@ s32 sceUmdExecReportCacheCmd(SceUmdDrive *drive, u16 *param, void *buf) {
         ret = 0x80010016;
         if (ata == NULL)
             goto end;
-        ata->cmd = (SceAtaCmdState *)&state;
+        ata->cmdState = (SceAtaCmdState *)&state;
         state.unkC = (u32)buf;
-        ata->cmd->driveStat = st;
+        ata->cmdState->driveStat = st;
         ata->byteLimit = sceAtaGetByteLimitCount(param[2]);
     }
     ret = sceAtaExecPacketCmd(drive->ataDrive, 0, (u16)drive->ataDrive->byteLimit, 0, 0, 0xF2, param);
     if (ret != 0)
         goto end;
-    ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->timeout, 2, param[2]);
+    ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->protocol, 2, param[2]);
     if (ret != 0)
         goto end;
     ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, param[2]);
@@ -1616,14 +1616,14 @@ s32 sceUmdExecGetMediaInfoCmd(SceUmdDrive *drive, s32 size, void *buf) {
         ret = 0x80010016;
         if (drive->ataDrive == NULL)
             goto end;
-        drive->ataDrive->cmd = (SceAtaCmdState *)&state;
+        drive->ataDrive->cmdState = (SceAtaCmdState *)&state;
         state.unkC = (u32)buf;
-        drive->ataDrive->cmd->driveStat = st;
+        drive->ataDrive->cmdState->driveStat = st;
     }
     ret = sceAtaExecPacketCmd(drive->ataDrive, 0, (u16)sceAtaGetByteLimitCount(size), 0, 0, 0xF4, &len);
     if (ret != 0)
         goto end;
-    ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->timeout, 2, size);
+    ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->protocol, 2, size);
     if (ret != 0)
         goto end;
     ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, size);
@@ -1661,9 +1661,9 @@ s32 sceUmdExecSetLockLengthCmd(SceUmdDrive *drive, u32 length) {
         s32 st = stat;
         ret = 0x80010016;
         if (drive->ataDrive != NULL) {
-            drive->ataDrive->cmd = (SceAtaCmdState *)&state;
+            drive->ataDrive->cmdState = (SceAtaCmdState *)&state;
             state.unkC = 0;
-            drive->ataDrive->cmd->driveStat = st;
+            drive->ataDrive->cmdState->driveStat = st;
             ret = sceAtaExecPacketCmd(drive->ataDrive, 0, 0x2000, 0, 0, 0xF7, &length);
             if (ret == 0)
                 ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, 0);
@@ -1705,9 +1705,9 @@ s32 sceUmdExecSetAccessLimitCmd(SceUmdDrive *drive, u8 *param) {
         s32 st = stat;
         ret = 0x80010016;
         if (drive->ataDrive != NULL) {
-            drive->ataDrive->cmd = (SceAtaCmdState *)&state;
+            drive->ataDrive->cmdState = (SceAtaCmdState *)&state;
             state.unkC = 0;
-            drive->ataDrive->cmd->driveStat = st;
+            drive->ataDrive->cmdState->driveStat = st;
             ret = sceAtaExecPacketCmd(drive->ataDrive, 0, 0x2000, 0, 0, 246, param);
             if (ret == 0)
                 ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, 0);
@@ -1749,9 +1749,9 @@ s32 sceUmdExecSetAreaLimitCmd(SceUmdDrive *drive, void *param) {
         s32 st = stat;
         ret = 0x80010016;
         if (drive->ataDrive != NULL) {
-            drive->ataDrive->cmd = (SceAtaCmdState *)&state;
+            drive->ataDrive->cmdState = (SceAtaCmdState *)&state;
             state.unkC = 0;
-            drive->ataDrive->cmd->driveStat = st;
+            drive->ataDrive->cmdState->driveStat = st;
             ret = sceAtaExecPacketCmd(drive->ataDrive, 0, 0x2000, 0, 0, 248, param);
             if (ret == 0)
                 ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, 0);
@@ -1793,9 +1793,9 @@ s32 sceUmdExecClearCacheInfoCmd(SceUmdDrive *drive, void *param) {
         s32 st = stat;
         ret = 0x80010016;
         if (drive->ataDrive != NULL) {
-            drive->ataDrive->cmd = (SceAtaCmdState *)&state;
+            drive->ataDrive->cmdState = (SceAtaCmdState *)&state;
             state.unkC = 0;
-            drive->ataDrive->cmd->driveStat = st;
+            drive->ataDrive->cmdState->driveStat = st;
             ret = sceAtaExecPacketCmd(drive->ataDrive, 0, 0x2000, 0, 0, 243, param);
             if (ret == 0)
                 ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, 0);
@@ -1835,9 +1835,9 @@ s32 sceUmdExecSeekCmd(SceUmdDrive *drive, u32 lba, s8 unk) {
         s32 st = stat;
         ret = 0x80010016;
         if (drive->ataDrive != NULL) {
-            drive->ataDrive->cmd = (SceAtaCmdState *)&state;
+            drive->ataDrive->cmdState = (SceAtaCmdState *)&state;
             state.unkC = 0;
-            drive->ataDrive->cmd->driveStat = st;
+            drive->ataDrive->cmdState->driveStat = st;
             ret = sceAtaExecPacketCmd(drive->ataDrive, 0, 0x2000, 0, 0, 0x2B, &lba);
             if (ret == 0)
                 ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, 0);
@@ -1879,15 +1879,15 @@ s32 sceUmdExecGetErrorLogCmd(SceUmdDrive *drive, u16 *param, void *buf) {
         ret = 0x80010016;
         if (ata == NULL)
             goto end;
-        ata->cmd = (SceAtaCmdState *)&state;
+        ata->cmdState = (SceAtaCmdState *)&state;
         state.unkC = (u32)buf;
-        ata->cmd->driveStat = st;
+        ata->cmdState->driveStat = st;
         ata->byteLimit = sceAtaGetByteLimitCount(param[1]);
     }
     ret = sceAtaExecPacketCmd(drive->ataDrive, 0, (u16)drive->ataDrive->byteLimit, 0, 0, 0xF9, param);
     if (ret != 0)
         goto end;
-    ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->timeout, 2, param[1]);
+    ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->protocol, 2, param[1]);
     if (ret != 0)
         goto end;
     ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, param[1]);
@@ -1978,9 +1978,9 @@ s32 sceUmdExecSetCDSpeedCmd(SceUmdDrive *drive, void *param) {
         ret = 0x80010016;
         if (ata == NULL)
             goto end;
-        ata->cmd = (SceAtaCmdState *)&state;
+        ata->cmdState = (SceAtaCmdState *)&state;
         state.unkC = 0;
-        ata->cmd->driveStat = st;
+        ata->cmdState->driveStat = st;
         ata->byteLimit = sceAtaGetByteLimitCount(0x2000);
     }
     ret = sceAtaExecPacketCmd(drive->ataDrive, 0, (u16)drive->ataDrive->byteLimit, 0, 0, 0xBB, param);
@@ -2028,21 +2028,21 @@ s32 sceUmdExecAdjustDataCmd(s32 cmd, SceUmdDrive *drive, u16 *param, void *buf) 
     if (ata->unk8 != 0xB0)
         goto end;
     if (cmd == 0xFC)
-        ata->timeout = 2;
+        ata->protocol = 2;
     else if (cmd == 0xFD)
-        ata->timeout = 4;
+        ata->protocol = 4;
     else
         return 0x80010016;
     {
         s32 st = stat;
         ret = 0x80010016;
         if (ata != NULL) {
-            ata->cmd = (SceAtaCmdState *)&state;
+            ata->cmdState = (SceAtaCmdState *)&state;
             state.unkC = (u32)buf;
-            ata->cmd->driveStat = st;
+            ata->cmdState->driveStat = st;
             ret = sceAtaExecPacketCmd(drive->ataDrive, 0, 0x8000, 0, 0, cmd, param);
             if (ret == 0) {
-                ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->timeout, 2, param[1]);
+                ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->protocol, 2, param[1]);
                 if (ret == 0)
                     ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, param[1]);
             }
@@ -2245,12 +2245,12 @@ s32 sceUmdExecReqSenseCmd(SceUmdDrive *drive, void *buf, u32 size) {
         s32 st = stat;
         ret = 0x80010016;
         if (drive->ataDrive != NULL) {
-            drive->ataDrive->cmd = (SceAtaCmdState *)&state;
+            drive->ataDrive->cmdState = (SceAtaCmdState *)&state;
             state.unkC = (u32)buf;
-            drive->ataDrive->cmd->driveStat = st;
+            drive->ataDrive->cmdState->driveStat = st;
             ret = sceAtaExecPacketCmd(drive->ataDrive, 1, 0x2000, 0, 0, 3, &size);
             if (ret == 0) {
-                ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->timeout, 2, size);
+                ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->protocol, 2, size);
                 if (ret == 0)
                     ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, size);
             }
@@ -2284,12 +2284,12 @@ s32 sceUmdExecInquiryCmd(SceUmdDrive *drive, u8 *param, void *buf) {
         s32 st = stat;
         ret = 0x80010016;
         if (drive->ataDrive != NULL) {
-            drive->ataDrive->cmd = (SceAtaCmdState *)&state;
+            drive->ataDrive->cmdState = (SceAtaCmdState *)&state;
             state.unkC = (u32)buf;
-            drive->ataDrive->cmd->driveStat = st;
+            drive->ataDrive->cmdState->driveStat = st;
             ret = sceAtaExecPacketCmd(drive->ataDrive, 1, 0x2000, 0, 0, 18, param);
             if (ret == 0) {
-                ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->timeout, 2, param[2]);
+                ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->protocol, 2, param[2]);
                 if (ret == 0)
                     ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, param[2]);
             }
@@ -2323,21 +2323,21 @@ s32 sceUmdExecTestCmd(s32 cmd, SceUmdDrive *drive, u32 *param, void *buf) {
     if (ata->unk8 != 0xB0)
         goto end;
     if (cmd == 0xFA)
-        ata->timeout = 2;
+        ata->protocol = 2;
     else if (cmd == 0xFB)
-        ata->timeout = 4;
+        ata->protocol = 4;
     else
         return 0x80010016;
     {
         s32 st = stat;
         ret = 0x80010016;
         if (ata != NULL) {
-            ata->cmd = (SceAtaCmdState *)&state;
+            ata->cmdState = (SceAtaCmdState *)&state;
             state.unkC = (u32)buf;
-            ata->cmd->driveStat = st;
+            ata->cmdState->driveStat = st;
             ret = sceAtaExecPacketCmd(drive->ataDrive, 1, 0x8000, 0, 0, cmd, param);
             if (ret == 0) {
-                ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->timeout, 2, param[1]);
+                ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->protocol, 2, param[1]);
                 if (ret == 0)
                     ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, param[1]);
             }
@@ -2377,14 +2377,14 @@ s32 sceUmdExecAllocateFromReadCmd(SceUmdDrive *drive, void *param) {
         state.unk0 = 0xF0;
         if (ata == NULL || s == NULL)
             goto end;
-        ata->cmd = (SceAtaCmdState *)s;
+        ata->cmdState = (SceAtaCmdState *)s;
         s->unkC = (u32)buf;
-        ata->cmd->driveStat = st;
+        ata->cmdState->driveStat = st;
     }
     ret = sceAtaExecPacketCmd(drive->ataDrive, 1, 0x2000, 0, 0, 0xF0, param);
     if (ret != 0)
         goto end;
-    ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->timeout, 2, 2);
+    ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->protocol, 2, 2);
     if (ret != 0)
         goto end;
     ret = 0x80211022;
@@ -2417,12 +2417,12 @@ s32 sceUmdExecReadCapacityCmd(s32 cmd, SceUmdDrive *drive, u32 size, void *buf) 
         s32 st = stat;
         ret = 0x80010016;
         if (drive->ataDrive != NULL) {
-            drive->ataDrive->cmd = (SceAtaCmdState *)&state;
+            drive->ataDrive->cmdState = (SceAtaCmdState *)&state;
             state.unkC = (u32)buf;
-            drive->ataDrive->cmd->driveStat = st;
+            drive->ataDrive->cmdState->driveStat = st;
             ret = sceAtaExecPacketCmd(drive->ataDrive, 1, 0x2000, 0, 0, cmd, &size);
             if (ret == 0) {
-                ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->timeout, 2, size);
+                ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->protocol, 2, size);
                 if (ret == 0)
                     ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, size);
             }
@@ -2454,12 +2454,12 @@ s32 sceUmdExecModSenseCmd(SceUmdDrive *drive, SceUmdModeParam *param, void *buf)
         s32 st = stat;
         ret = 0x80010016;
         if (drive->ataDrive != NULL) {
-            drive->ataDrive->cmd = (SceAtaCmdState *)&state;
+            drive->ataDrive->cmdState = (SceAtaCmdState *)&state;
             state.unkC = (u32)buf;
-            drive->ataDrive->cmd->driveStat = st;
+            drive->ataDrive->cmdState->driveStat = st;
             ret = sceAtaExecPacketCmd(drive->ataDrive, 1, 0x2000, 0, 0, 90, param);
             if (ret == 0) {
-                ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->timeout, 2, param->size);
+                ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->protocol, 2, param->size);
                 if (ret == 0)
                     ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, param->size);
             }
@@ -2491,12 +2491,12 @@ s32 sceUmdExecModSelectCmd(SceUmdDrive *drive, SceUmdModeParam *param, void *buf
         s32 st = stat;
         ret = 0x80010016;
         if (drive->ataDrive != NULL) {
-            drive->ataDrive->cmd = (SceAtaCmdState *)&state;
+            drive->ataDrive->cmdState = (SceAtaCmdState *)&state;
             state.unkC = (u32)buf;
-            drive->ataDrive->cmd->driveStat = st;
+            drive->ataDrive->cmdState->driveStat = st;
             ret = sceAtaExecPacketCmd(drive->ataDrive, 1, 0x2000, 0, 0, 85, param);
             if (ret == 0) {
-                ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->timeout, 2, param->size);
+                ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->protocol, 2, param->size);
                 if (ret == 0)
                     ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, param->size);
             }
@@ -2528,12 +2528,12 @@ s32 sceUmdExecGetEventStatusCmd(SceUmdDrive *drive, u16 *param, void *buf) {
         s32 st = stat;
         ret = 0x80010016;
         if (drive->ataDrive != NULL) {
-            drive->ataDrive->cmd = (SceAtaCmdState *)&state;
+            drive->ataDrive->cmdState = (SceAtaCmdState *)&state;
             state.unkC = (u32)buf;
-            drive->ataDrive->cmd->driveStat = st;
+            drive->ataDrive->cmdState->driveStat = st;
             ret = sceAtaExecPacketCmd(drive->ataDrive, 1, 0x2000, 0, 0, 74, param);
             if (ret == 0) {
-                ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->timeout, 2, param[0]);
+                ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->protocol, 2, param[0]);
             }
         }
     }
@@ -2563,12 +2563,12 @@ s32 sceUmdExecMechaStatCmd(SceUmdDrive *drive, u32 size, void *buf) {
         s32 st = stat;
         ret = 0x80010016;
         if (drive->ataDrive != NULL) {
-            drive->ataDrive->cmd = (SceAtaCmdState *)&state;
+            drive->ataDrive->cmdState = (SceAtaCmdState *)&state;
             state.unkC = (u32)buf;
-            drive->ataDrive->cmd->driveStat = st;
+            drive->ataDrive->cmdState->driveStat = st;
             ret = sceAtaExecPacketCmd(drive->ataDrive, 1, 0x2000, 0, 0, 189, &size);
             if (ret == 0) {
-                ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->timeout, 2, size);
+                ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->protocol, 2, size);
                 if (ret == 0)
                     ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, size);
             }
@@ -2601,9 +2601,9 @@ s32 sceUmdExecPreventAllowMediaCmd(SceUmdDrive *drive, u8 prevent) {
         s32 st = stat;
         ret = 0x80010016;
         if (drive->ataDrive != NULL) {
-            drive->ataDrive->cmd = (SceAtaCmdState *)&state;
+            drive->ataDrive->cmdState = (SceAtaCmdState *)&state;
             state.unkC = 0;
-            drive->ataDrive->cmd->driveStat = st;
+            drive->ataDrive->cmdState->driveStat = st;
             ret = sceAtaExecPacketCmd(drive->ataDrive, 1, 0x2000, 0, 0, 0x1E, &param);
             if (ret == 0)
                 ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, 0);
@@ -2635,9 +2635,9 @@ s32 sceUmdExecPrefetch10Cmd(SceUmdDrive *drive, void *param) {
         s32 st = stat;
         ret = 0x80010016;
         if (drive->ataDrive != NULL) {
-            drive->ataDrive->cmd = (SceAtaCmdState *)&state;
+            drive->ataDrive->cmdState = (SceAtaCmdState *)&state;
             state.unkC = 0;
-            drive->ataDrive->cmd->driveStat = st;
+            drive->ataDrive->cmdState->driveStat = st;
             ret = sceAtaExecPacketCmd(drive->ataDrive, 1, 0x2000, 0, 0, 52, param);
             if (ret == 0)
                 ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, 0);
@@ -2675,15 +2675,15 @@ s32 sceUmdExecReportCacheCmd(SceUmdDrive *drive, u16 *param, void *buf) {
         ret = 0x80010016;
         if (ata == NULL)
             goto end;
-        ata->cmd = (SceAtaCmdState *)&state;
+        ata->cmdState = (SceAtaCmdState *)&state;
         state.unkC = (u32)buf;
-        ata->cmd->driveStat = st;
+        ata->cmdState->driveStat = st;
         ata->byteLimit = sceAtaGetByteLimitCount(param[2]);
     }
     ret = sceAtaExecPacketCmd(drive->ataDrive, 1, (u16)drive->ataDrive->byteLimit, 0, 0, 0xF2, param);
     if (ret != 0)
         goto end;
-    ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->timeout, 2, param[2]);
+    ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->protocol, 2, param[2]);
     if (ret != 0)
         goto end;
     ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, param[2]);
@@ -2717,14 +2717,14 @@ s32 sceUmdExecGetMediaInfoCmd(SceUmdDrive *drive, s32 size, void *buf) {
         ret = 0x80010016;
         if (drive->ataDrive == NULL)
             goto end;
-        drive->ataDrive->cmd = (SceAtaCmdState *)&state;
+        drive->ataDrive->cmdState = (SceAtaCmdState *)&state;
         state.unkC = (u32)buf;
-        drive->ataDrive->cmd->driveStat = st;
+        drive->ataDrive->cmdState->driveStat = st;
     }
     ret = sceAtaExecPacketCmd(drive->ataDrive, 1, (u16)sceAtaGetByteLimitCount(size), 0, 0, 0xF4, &len);
     if (ret != 0)
         goto end;
-    ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->timeout, 2, size);
+    ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->protocol, 2, size);
     if (ret != 0)
         goto end;
     ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, size);
@@ -2756,9 +2756,9 @@ s32 sceUmdExecSetLockLengthCmd(SceUmdDrive *drive, u32 length) {
         s32 st = stat;
         ret = 0x80010016;
         if (drive->ataDrive != NULL) {
-            drive->ataDrive->cmd = (SceAtaCmdState *)&state;
+            drive->ataDrive->cmdState = (SceAtaCmdState *)&state;
             state.unkC = 0;
-            drive->ataDrive->cmd->driveStat = st;
+            drive->ataDrive->cmdState->driveStat = st;
             ret = sceAtaExecPacketCmd(drive->ataDrive, 1, 0x2000, 0, 0, 0xF7, &length);
             if (ret == 0)
                 ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, 0);
@@ -2792,9 +2792,9 @@ s32 sceUmdExecSetAccessLimitCmd(SceUmdDrive *drive, u8 *param) {
         s32 st = stat;
         ret = 0x80010016;
         if (drive->ataDrive != NULL) {
-            drive->ataDrive->cmd = (SceAtaCmdState *)&state;
+            drive->ataDrive->cmdState = (SceAtaCmdState *)&state;
             state.unkC = 0;
-            drive->ataDrive->cmd->driveStat = st;
+            drive->ataDrive->cmdState->driveStat = st;
             ret = sceAtaExecPacketCmd(drive->ataDrive, 1, 0x2000, 0, 0, 246, param);
             if (ret == 0)
                 ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, 0);
@@ -2828,9 +2828,9 @@ s32 sceUmdExecSetAreaLimitCmd(SceUmdDrive *drive, void *param) {
         s32 st = stat;
         ret = 0x80010016;
         if (drive->ataDrive != NULL) {
-            drive->ataDrive->cmd = (SceAtaCmdState *)&state;
+            drive->ataDrive->cmdState = (SceAtaCmdState *)&state;
             state.unkC = 0;
-            drive->ataDrive->cmd->driveStat = st;
+            drive->ataDrive->cmdState->driveStat = st;
             ret = sceAtaExecPacketCmd(drive->ataDrive, 1, 0x2000, 0, 0, 248, param);
             if (ret == 0)
                 ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, 0);
@@ -2864,9 +2864,9 @@ s32 sceUmdExecClearCacheInfoCmd(SceUmdDrive *drive, void *param) {
         s32 st = stat;
         ret = 0x80010016;
         if (drive->ataDrive != NULL) {
-            drive->ataDrive->cmd = (SceAtaCmdState *)&state;
+            drive->ataDrive->cmdState = (SceAtaCmdState *)&state;
             state.unkC = 0;
-            drive->ataDrive->cmd->driveStat = st;
+            drive->ataDrive->cmdState->driveStat = st;
             ret = sceAtaExecPacketCmd(drive->ataDrive, 1, 0x2000, 0, 0, 243, param);
             if (ret == 0)
                 ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, 0);
@@ -2898,9 +2898,9 @@ s32 sceUmdExecSeekCmd(SceUmdDrive *drive, u32 lba, s8 unk) {
         s32 st = stat;
         ret = 0x80010016;
         if (drive->ataDrive != NULL) {
-            drive->ataDrive->cmd = (SceAtaCmdState *)&state;
+            drive->ataDrive->cmdState = (SceAtaCmdState *)&state;
             state.unkC = 0;
-            drive->ataDrive->cmd->driveStat = st;
+            drive->ataDrive->cmdState->driveStat = st;
             ret = sceAtaExecPacketCmd(drive->ataDrive, 1, 0x2000, 0, 0, 0x2B, &lba);
             if (ret == 0)
                 ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, 0);
@@ -2934,15 +2934,15 @@ s32 sceUmdExecGetErrorLogCmd(SceUmdDrive *drive, u16 *param, void *buf) {
         ret = 0x80010016;
         if (ata == NULL)
             goto end;
-        ata->cmd = (SceAtaCmdState *)&state;
+        ata->cmdState = (SceAtaCmdState *)&state;
         state.unkC = (u32)buf;
-        ata->cmd->driveStat = st;
+        ata->cmdState->driveStat = st;
         ata->byteLimit = sceAtaGetByteLimitCount(param[1]);
     }
     ret = sceAtaExecPacketCmd(drive->ataDrive, 1, (u16)drive->ataDrive->byteLimit, 0, 0, 0xF9, param);
     if (ret != 0)
         goto end;
-    ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->timeout, 2, param[1]);
+    ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->protocol, 2, param[1]);
     if (ret != 0)
         goto end;
     ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, param[1]);
@@ -2989,9 +2989,9 @@ s32 sceUmdExecSetCDSpeedCmd(SceUmdDrive *drive, void *param) {
         ret = 0x80010016;
         if (ata == NULL)
             goto end;
-        ata->cmd = (SceAtaCmdState *)&state;
+        ata->cmdState = (SceAtaCmdState *)&state;
         state.unkC = 0;
-        ata->cmd->driveStat = st;
+        ata->cmdState->driveStat = st;
         ata->byteLimit = sceAtaGetByteLimitCount(0x2000);
     }
     ret = sceAtaExecPacketCmd(drive->ataDrive, 1, (u16)drive->ataDrive->byteLimit, 0, 0, 0xBB, param);
@@ -3030,21 +3030,21 @@ s32 sceUmdExecAdjustDataCmd(s32 cmd, SceUmdDrive *drive, u16 *param, void *buf) 
     if (ata->unk8 != 0xB0)
         goto end;
     if (cmd == 0xFC)
-        ata->timeout = 2;
+        ata->protocol = 2;
     else if (cmd == 0xFD)
-        ata->timeout = 4;
+        ata->protocol = 4;
     else
         return 0x80010016;
     {
         s32 st = stat;
         ret = 0x80010016;
         if (ata != NULL) {
-            ata->cmd = (SceAtaCmdState *)&state;
+            ata->cmdState = (SceAtaCmdState *)&state;
             state.unkC = (u32)buf;
-            ata->cmd->driveStat = st;
+            ata->cmdState->driveStat = st;
             ret = sceAtaExecPacketCmd(drive->ataDrive, 1, 0x8000, 0, 0, cmd, param);
             if (ret == 0) {
-                ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->timeout, 2, param[1]);
+                ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->protocol, 2, param[1]);
             }
         }
     }

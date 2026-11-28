@@ -4,28 +4,31 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-/* per-command completion state, lives on the caller's stack; ata->cmd points to it */
+/* per-command completion state on the caller's stack (ata.prx: drive->unk20) */
 typedef struct {
     u32 unk0;
-    u32 driveStat;
+    u32 driveStat;  /* 0x4 */
     u32 unk8;
-    u32 unkC;
+    u32 unkC;       /* 0xC: PIO data pointer */
 } SceAtaCmdState;
 
-/* ata.prx drive descriptor (only the fields umdman touches) */
+/* ata.prx drive descriptor (see src/ata decls) */
 typedef struct {
-    s8 driveId;
-    u8 pad1[0x7];
-    u32 unk8;
-    u32 timeout;              /* 0x0C: per-command timeout, func_00005358 table */
+    s8 driveId;               /* 0x00 */
+    s8 state;                 /* 0x01 */
+    u8 pad2[2];
+    u32 driveStat;            /* 0x04 */
+    u32 unk8;                 /* 0x08: 0xB0 / 0xC0 */
+    u32 protocol;             /* 0x0C: data phase: 2 PIO in, 4 PIO out, ... (func_00005358 table) */
 #if FW_VERSION < 150
-    u8 pad10[0x8];
+    SceUID semaId;            /* 0x10 */
+    SceUID evfId;             /* 0x14 */
 #else
-    u8 pad10[0x4];
+    SceUID semaId;            /* 0x10 */
 #endif
     u32 byteLimit;            /* 0x18 (1.50: 0x14): sceAtaGetByteLimitCount() */
-    u8 pad1C[0x4];
-    SceAtaCmdState * volatile cmd; /* 0x20 (1.50: 0x1C): caller's stack state */
+    void *cmd;                /* 0x1C (1.50: 0x18) */
+    SceAtaCmdState * volatile cmdState; /* 0x20 (1.50: 0x1C): caller's stack state */
 } SceAtaDrive;
 
 /* 1.00: g_umdDrive[2], 0x40 bytes each */
