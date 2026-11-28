@@ -12,6 +12,21 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
+namespace paf {
+class PhHandler {
+public:
+    int KillTimerCB(int);
+};
+}
+namespace vsh {
+class MessageDialog {
+public:
+    int HideDelete();
+};
+}
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_0001FE08 is data (vptr = label - 8 + 8) */
 class Class_0001FE08 {
 public:
@@ -214,6 +229,8 @@ typedef struct Class_0001FE90 Class_0001FE90;
 typedef struct Class_0001FEA0 Class_0001FEA0;
 typedef struct Class_0001FFC8 Class_0001FFC8;
 typedef struct Class_00020010 Class_00020010;
+typedef struct MessageDialog MessageDialog;
+typedef struct PhHandler PhHandler;
 struct Class_0001F5F8 {
     void *vptr;
 };
@@ -239,6 +256,12 @@ struct Class_0001FFC8 {
     void *vptr;
 };
 struct Class_00020010 {
+    void *vptr;
+};
+struct MessageDialog {
+    void *vptr;
+};
+struct PhHandler {
     void *vptr;
 };
 #endif
@@ -398,15 +421,7 @@ void _ZN14Class_0001FFC8D1Ev(M2C_UNK **arg0);
 s32 _ZN14Class_0001FFC8D2Ev(void);
 s32 _ZN14Class_00020010D2Ev(s32);
 M2C_UNK _ZN3paf4View12PageActivateEPKc(s32);
-M2C_UNK _ZN3paf4View12PageCloseAllEv(s32);
-s32 _ZN3paf4View8PageOpenEPKcii(s32, s32, s32, s32);
 M2C_UNK _ZN3paf4View9PageCloseEPKc(s32);
-s32 _ZN3paf6Module12SetInterfaceEiPv(s32, s32, s32);
-s32 _ZN3paf9PhHandler11KillTimerCBEi(s32, s32);
-M2C_UNK _ZN3vsh10OptionMenu4HideEv(void);
-M2C_UNK _ZN3vsh10OptionMenu4ShowEv(void);
-M2C_UNK _ZN3vsh10OptionMenu5CloseEPN3paf4ViewEPKcS5_(s32, s32, s32);
-s32 _ZN3vsh13MessageDialog10HideDeleteEv(s32);
 s32 _ZN3vsh14GetString_BackE6Locale(M2C_UNK);
 s32 _ZN3vsh15GetString_EnterE6Locale(M2C_UNK);
 s32 _ZN3vsh16GetString_OptionE6Locale(M2C_UNK);
@@ -414,9 +429,7 @@ M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
 M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);
 M2C_UNK _ZN3vsh32SetButtonNavigationString_OptionEPKw(void *, s32);
 M2C_UNK _ZNK3paf4View10GetTextureEPKc(s32 *, s32, M2C_UNK *);
-s32 _ZNK3paf4View8PageRootEPKc(s32, M2C_UNK *);
 M2C_UNK _ZdaPv(s32);
-M2C_UNK _ZdlPv(M2C_UNK **);
 M2C_UNK func_00000000(...);
 void func_0000010C(void);
 void func_0000015C(void);

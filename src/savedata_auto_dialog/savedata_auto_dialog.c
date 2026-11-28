@@ -407,7 +407,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000225C);
 
 #if FW_VERSION < 201
 void func_00000518(s32 arg0) {
-    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_000208A8);
+    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_000208A8));
 }
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000053C);
@@ -942,7 +942,7 @@ void func_000005F4(M2C_UNK **arg0) {
 void func_0000061C(M2C_UNK **arg0) {
     *arg0 = &D_0001F5F8;
     func_0000E6EC((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -1628,7 +1628,7 @@ void func_00002828(M2C_UNK **arg0) {
 void func_00002850(s32 **arg0) {
     *arg0 = &D_0001F790;
     func_0000C664();
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -1664,13 +1664,13 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001F770);
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00002EE4);
 
 void func_00003328(s32 arg0) {
-    _ZN3paf9PhHandler11KillTimerCBEi(arg0, 0xDC);
-    _ZN3paf9PhHandler11KillTimerCBEi(arg0, 0xCC);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(0xDC);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(0xCC);
 }
 
 void func_0000335C(s32 arg0) {
-    _ZN3paf9PhHandler11KillTimerCBEi(arg0, 0xC9);
-    _ZN3paf9PhHandler11KillTimerCBEi(arg0, 0xCA);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(0xC9);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(0xCA);
 }
 #endif
 
@@ -1754,7 +1754,7 @@ void func_00003CA8(M2C_UNK **arg0) {
 void func_00003CD0(s32 **arg0) {
     *arg0 = &D_0001F988;
     func_0000A1DC((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -1871,7 +1871,7 @@ void func_000059E4(void *arg0) {
     void **temp_a0;
 
     temp_a0 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), void ***, 0x1C);
-    temp_v0 = _ZNK3paf4View8PageRootEPKc(M2C_FIELD(*temp_a0, s32 (**)(void **), 0x24)(temp_a0), &D_0001F9E0);
+    temp_v0 = ((s32) ((paf::View *) (M2C_FIELD(*temp_a0, s32 (**)(void **), 0x24)(temp_a0)))->paf::View::PageRoot((char const*) (&D_0001F9E0)));
     if (temp_v0 == 0) {
 
     } else {
@@ -2344,7 +2344,7 @@ void func_00008274(void *arg0) {
         func_0000CC40(M2C_FIELD(arg0, void **, 0x2C));
         func_0000CAE4(3, 1);
         temp_a0 = M2C_FIELD(arg0, void ***, 0x1C);
-        temp_v0 = _ZNK3paf4View8PageRootEPKc(M2C_FIELD(*temp_a0, s32 (**)(void **), 0x24)(temp_a0), &D_0001FC30);
+        temp_v0 = ((s32) ((paf::View *) (M2C_FIELD(*temp_a0, s32 (**)(void **), 0x24)(temp_a0)))->paf::View::PageRoot((char const*) (&D_0001FC30)));
         if (temp_v0 != 0) {
             func_00003924(temp_v0, (s32) arg0, 0);
         }
@@ -2462,7 +2462,7 @@ void func_00008A7C(M2C_UNK **arg0) {
 void func_00008AA4(s32 **arg0) {
     *arg0 = &D_0001FDE0;
     func_0000BEF4((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -2470,7 +2470,7 @@ void func_00008AA4(s32 **arg0) {
 void func_00008AA4(s32 **arg0) {
     *arg0 = &D_0001FDE0;
     _ZN14Class_0001FE90D2Ev((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000980C);
@@ -2500,7 +2500,7 @@ void func_00008D1C(M2C_UNK **arg0) {
 
 void func_00008D2C(s32 **arg0) {
     *arg0 = &D_0001FE08;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -2535,7 +2535,7 @@ void func_000091A4(M2C_UNK **arg0) {
 void func_000091CC(s32 **arg0) {
     *arg0 = &D_0001FDF8;
     func_00009220((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00009204);
@@ -2552,7 +2552,7 @@ s32 func_00009220(s32 arg0) {
 
     temp_v0 = M2C_FIELD(arg0, s32 *, 0xC);
     if (temp_v0 != 0) {
-        _ZdaPv(temp_v0);
+        operator delete[]((void *) (temp_v0));
         M2C_FIELD(arg0, s32 *, 0xC) = 0;
     }
     var_v0 = M2C_FIELD(arg0, s32 *, 0x14);
@@ -2651,7 +2651,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00009FD0);
 
 void func_0000A074(s32 **arg0) {
     *arg0 = &D_0001FE18;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000A09C);
@@ -3015,7 +3015,7 @@ void func_0000BD10(M2C_UNK **arg0) {
 
 void func_0000BD20(s32 **arg0) {
     *arg0 = &D_0001FEA0;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -3093,7 +3093,7 @@ void func_0000BF1C(s32 **arg0) {
 void func_0000BF44(s32 **arg0) {
     *arg0 = &D_0001FE90;
     func_0000BD00(arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -3158,7 +3158,7 @@ void func_0000C674(M2C_UNK **arg0) {
 
 void func_0000C684(s32 **arg0) {
     *arg0 = &D_0001FFC8;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -3210,7 +3210,7 @@ s32 func_0000CC04(s32 arg0) {
 
     var_v0 = M2C_FIELD(arg0, s32 *, 0xC);
     if (var_v0 != 0) {
-        var_v0 = _ZN3vsh13MessageDialog10HideDeleteEv(var_v0);
+        var_v0 = ((s32) ((vsh::MessageDialog *) (var_v0))->vsh::MessageDialog::HideDelete());
         M2C_FIELD(arg0, s32 *, 0xC) = 0;
     }
     return var_v0;
@@ -3593,7 +3593,7 @@ void func_0000E764(s32 **arg0) {
     *arg0 = &D_00020010;
     func_0000E834(arg0);
     func_0000053C((s32) ((u8 *) arg0 + 4));
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -3645,7 +3645,7 @@ void func_0000E9F8(void *arg0) {
 
     temp_v0 = M2C_FIELD(arg0, s32 *, 0xA20);
     if (temp_v0 != 0) {
-        _ZdaPv(temp_v0);
+        operator delete[]((void *) (temp_v0));
         M2C_FIELD(arg0, s32 *, 0xA20) = 0;
         M2C_FIELD(arg0, s32 *, 0xA24) = 0;
         M2C_FIELD(arg0, s32 *, 0xA28) = 0;
@@ -3914,13 +3914,13 @@ void func_00010150(M2C_UNK **arg0) {
 void func_00010178(s32 **arg0) {
     *arg0 = &D_000201C8;
     func_00010458((s32) ((u8 *) arg0 + 0x20));
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000101B4);
 
 s32 func_000101F8(void *arg0) {
-    _ZN3paf4View12PageCloseAllEv(M2C_FIELD(arg0, s32 *, 4));
+    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageCloseAll();
     return 0;
 }
 
@@ -3938,7 +3938,7 @@ void func_00010304(void *arg0) {
     if (M2C_FIELD(temp_s1, s32 *, 4) == 0) {
         M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     } else {
-        _ZN3paf4View12PageCloseAllEv(M2C_FIELD(arg0, s32 *, 4));
+        ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageCloseAll();
         M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     }
     func_000104D4((s32) temp_s1);
@@ -3954,15 +3954,15 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00010374);
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00010398);
 
 void func_000103E0(void) {
-    _ZN3vsh10OptionMenu4ShowEv();
+    vsh::OptionMenu::Show();
 }
 
 void func_000103FC(void) {
-    _ZN3vsh10OptionMenu4HideEv();
+    vsh::OptionMenu::Hide();
 }
 
 void func_00010418(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    _ZN3vsh10OptionMenu5CloseEPN3paf4ViewEPKcS5_(arg1, arg2, arg3);
+    vsh::OptionMenu::Close((paf::View*) (arg1), (char const*) (arg2), (char const*) (arg3));
     M2C_FIELD(arg0, s8 *, 0x34) = 0;
 }
 
@@ -4003,7 +4003,7 @@ s32 func_0001058C(void *arg0) {
 }
 
 void func_00010594(void *arg0, s32 arg1) {
-    _ZN3paf4View8PageOpenEPKcii(M2C_FIELD(arg0, s32 *, 4), arg1, 0, 0);
+    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageOpen((char const*) (arg1), 0, 0);
 }
 
 void func_000105B8(void *arg0) {
@@ -4015,7 +4015,7 @@ void func_000105D4(void *arg0) {
 }
 
 void func_000105F0(void *arg0, s32 *arg1) {
-    _ZNK3paf4View8PageRootEPKc(M2C_FIELD(arg0, s32 *, 4), arg1);
+    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageRoot((char const*) (arg1));
 }
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0001060C);
@@ -4067,7 +4067,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00010CCC);
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00010D60);
 
 void func_00010D80(void *arg0) {
-    _ZN3paf4View12PageCloseAllEv(M2C_FIELD(arg0, s32 *, 4));
+    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageCloseAll();
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     func_000104D4((s32) (arg0 + 0x20));
 }
@@ -4123,7 +4123,7 @@ void func_0001142C(s32 **arg0) {
 void func_00011454(s32 **arg0) {
     *arg0 = &D_000201C8;
     func_00010458((s32) ((u8 *) arg0 + 0x20));
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
