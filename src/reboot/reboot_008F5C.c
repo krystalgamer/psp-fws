@@ -266,14 +266,10 @@ s32 func_000092DC(s32 a0, s32 a1, s32 a2, s32 a3) {
     return ret;
 }
 
-#if FW_VERSION == 151
-INCLUDE_ASM("nonmatchings/reboot_008F5C", UFatRename);
-#else
 s32 UFatRename(s32 arg0, s32 arg1, s32 arg2) {
     Kprintf("%s: iob=%p oldname=%s newname=%s\n", "UFatRename", arg0, arg1, arg2);
     return 0x8001B000;
 }
-#endif
 
 s32 UFatChdir(s32 arg0, s32 arg1) {
     Kprintf((s32) "%s: iob=%p name=%s\n", (s32) "UFatChdir", arg0, arg1);
@@ -535,9 +531,6 @@ s32 func_0000D964(LFlashDev *dev) {
     return 0;
 }
 
-#if FW_VERSION == 151
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000D9E0);
-#else
 void func_0000D9E0(void *arg0, s32 arg1, u8 *arg2) {
     s32 temp_v1;
     u8 temp_a5;
@@ -553,7 +546,6 @@ void func_0000D9E0(void *arg0, s32 arg1, u8 *arg2) {
         }
     }
 }
-#endif
 
 s32 func_0000DA70(LFlashDev *dev) {
     dev->unk1D0 = -1;
@@ -682,9 +674,6 @@ s32 func_0000E098(void) {
     return 0;
 }
 
-#if FW_VERSION == 151
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000E0B8);
-#else
 s32 func_0000E0B8(void) {
     M2C_UNK *temp_v0;
 
@@ -692,7 +681,6 @@ s32 func_0000E0B8(void) {
     Kprintf("lflash.c:%s:()\n", temp_v0, temp_v0);
     return 0;
 }
-#endif
 
 void func_0000E0E8(void) {
     func_0000E2F0((s32) &D_0001D890);
@@ -1069,9 +1057,6 @@ s32 sceNandReadPages(u32 ppn, void *user, void *spare, u32 len) {
     return ret;
 }
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/reboot_008F5C", sceNandWritePages);
-#else
 s32 sceNandWritePages(u32 ppn, void *user, void *spare, u32 len) {
     s32 var_a4;
 
@@ -1081,7 +1066,6 @@ s32 sceNandWritePages(u32 ppn, void *user, void *spare, u32 len) {
     }
     return func_000115B8(ppn, user, spare, len, var_a4);
 }
-#endif
 
 s32 sceNandReadPagesRawExtra(u32 ppn, void *user, void *spare, u32 len) {
     return func_000113DC(ppn, user, spare, len, 0x20);
