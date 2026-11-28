@@ -19,6 +19,14 @@ static inline void loadcoreAssert(s32 ok, const char *file, const char *func, s3
     }
 }
 
+/* module.c has its own copy of the format string */
+static inline void moduleAssert(s32 ok, const char *file, const char *func, s32 line) {
+    if (!ok) {
+        Kprintf("Assertion failed at %s:%s:%04d\n", file, func, line);
+        sceKernelAssert(ok, 0);
+    }
+}
+
 #if FW_VERSION < 150
 s32 func_00000000(void) {
     s32 i;
@@ -1554,9 +1562,28 @@ SceUID func_00004B28(SceSysmemUidCB *cb, SceSysmemUidCB *uidWithFunc, s32 funcId
 }
 #endif
 
-#if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/loadcore", func_00004B50);
+#if FW_VERSION == 100
+void func_00004B50(void) {
+    sceKernelCreateUIDtype("SceModule", sizeof(SceModule), D_00007244, NULL, &g_ModuleType);
+    moduleAssert(g_ModuleType != NULL, "module.c", "ModuleServiceInit", 0x68);
+}
+#endif
 
+#if FW_VERSION == 102
+void func_00004B50(void) {
+    sceKernelCreateUIDtype("SceModule", sizeof(SceModule), D_000072C4, NULL, &g_ModuleType);
+    moduleAssert(g_ModuleType != NULL, "module.c", "ModuleServiceInit", 0x68);
+}
+#endif
+
+#if FW_VERSION == 103
+void func_00004B50(void) {
+    sceKernelCreateUIDtype("SceModule", sizeof(SceModule), D_000073C4, NULL, &g_ModuleType);
+    moduleAssert(g_ModuleType != NULL, "module.c", "ModuleServiceInit", 0x68);
+}
+#endif
+
+#if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/loadcore", func_00004BD4);
 #endif
 

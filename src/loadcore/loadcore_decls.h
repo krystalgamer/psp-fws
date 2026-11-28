@@ -222,9 +222,12 @@ struct Unk_func_0000630C_0 {
 extern char D_000065E4[];
 extern char D_00006604[];
 extern char D_00006610[];
+extern u8 D_00007244[];
 extern SceSysCallEntryTable *D_00007268; /* g_pFreeSysEnt */
 extern void *D_00007270;
+extern u8 D_000072C4[];
 extern M2C_UNK D_000073A0;
+extern u8 D_000073C4[];
 extern s32 D_000074B4;
 extern s32 D_000074B8;
 extern s32 D_000075B4;
