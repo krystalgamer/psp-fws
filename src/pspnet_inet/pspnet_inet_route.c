@@ -210,7 +210,7 @@ s32 rt_setgate(struct rtentry *rt0, struct sockaddr *dst, struct sockaddr *gate)
 INCLUDE_ASM("nonmatchings/pspnet_inet_route", rt_setgate);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 282
 void rt_maskedcopy(struct sockaddr *src, struct sockaddr *dst, struct sockaddr *netmask) {
     u8 *cp1 = (u8 *)src;
     u8 *cp2 = (u8 *)dst;
@@ -231,13 +231,7 @@ void rt_maskedcopy(struct sockaddr *src, struct sockaddr *dst, struct sockaddr *
         bzero(cp2, (u32)(cplim2 - cp2));
     }
 }
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pspnet_inet_route", rt_maskedcopy);
-#endif
-
-#if FW_VERSION >= 282
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_route", func_0000C8F8);
 #endif
 
