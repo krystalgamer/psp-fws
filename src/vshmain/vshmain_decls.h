@@ -16,6 +16,42 @@ namespace vsh {
     int ShowButtonNavigation_Enter(bool);
 }
 }
+namespace paf {
+class Framework {
+public:
+    static int Instance();
+    ~Framework();
+};
+}
+extern "C++" {
+namespace vsh {
+    int DeallocateCccBuffer();
+}
+}
+namespace paf {
+class PhHandler {
+public:
+    int KillTimerCB(int);
+};
+}
+namespace paf {
+class PhXmBar {
+public:
+    int GetFocusedItemIndex(int);
+};
+}
+namespace vsh {
+class MessageDialog {
+public:
+    int HideDelete();
+};
+}
+namespace paf {
+class PhList {
+public:
+    int SetItemNum(int);
+};
+}
 #endif
 
 #ifdef __cplusplus
@@ -380,11 +416,31 @@ typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
 typedef struct FixedAlloc FixedAlloc;
+typedef struct Framework Framework;
+typedef struct MessageDialog MessageDialog;
 typedef struct PageManager PageManager;
+typedef struct PhHandler PhHandler;
+typedef struct PhList PhList;
+typedef struct PhXmBar PhXmBar;
 struct FixedAlloc {
     void *vptr;
 };
+struct Framework {
+    void *vptr;
+};
+struct MessageDialog {
+    void *vptr;
+};
 struct PageManager {
+    void *vptr;
+};
+struct PhHandler {
+    void *vptr;
+};
+struct PhList {
+    void *vptr;
+};
+struct PhXmBar {
     void *vptr;
 };
 #endif
@@ -700,36 +756,17 @@ extern M2C_UNK func_00025388;
 s32 Job_isCanceled(M2C_UNK);
 M2C_UNK PhiPostSystemEvent(M2C_UNK, s32, s32);
 void _ZN11PageManager5ClearEv(struct Unk_vsh_7ADF6A69_0 *arg0);
-M2C_UNK _ZN3paf11SurfacePoolC1EPviPKc(s32, s32, M2C_UNK, M2C_UNK);
 M2C_UNK _ZN3paf4View12PageActivateEPKc(s32);
-M2C_UNK _ZN3paf4View12PageCloseAllEv(s32);
 M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(s32, M2C_UNK *);
-s32 _ZN3paf4View8GetSoundEPKc(s32, M2C_UNK *);
-s32 _ZN3paf4View8PageOpenEPKcii(s32, s32, s32, s32);
 M2C_UNK _ZN3paf4View9PageCloseEPKc(s32);
-M2C_UNK _ZN3paf6ModuleD1Ev(s32);
-M2C_UNK _ZN3paf6PhList10SetItemNumEi(void **, s32);
-s32 _ZN3paf7PhXmBar19GetFocusedItemIndexEi(void *, M2C_UNK);
 M2C_UNK _ZN3paf7PhXmBar6RedrawEii(s32, s32, M2C_UNK, s32);
-M2C_UNK _ZN3paf8PhWidget13UpdateCamerasEv(void **);
-s32 _ZN3paf9Framework8InstanceEv(void);
-M2C_UNK _ZN3paf9FrameworkD1Ev(s32);
-M2C_UNK _ZN3paf9PhHandler11KillTimerCBEi(s32, M2C_UNK);
 s32 _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(s32, s32, s32, s32);
 void _ZN3vsh10FixedAlloc6UnlockEPKc(struct Unk_vsh_6286E89D_0 *arg0);
 void *_ZN3vsh10FixedAlloc8InstanceEv(void);
 void _ZN3vsh11ContentInfo13SetOnplayFuncEPFvPvES1_(struct Unk_vsh_FA1DE461_0 *arg0, s32 arg1, s32 arg2);
-M2C_UNK _ZN3vsh13MessageDialog10HideDeleteEv(s32);
 void _ZN3vsh15RaiseFatalErrorENS_14FatalErrorTypeE(s32 arg0);
 void _ZN3vsh15RaiseFatalErrorEj(s32 arg0);
-M2C_UNK _ZN3vsh19DeallocateCccBufferEv(void);
-M2C_UNK _ZN3vsh9PowerLockC1Ei(void *, M2C_UNK);
 M2C_UNK _ZN3vsh9PowerLockD1Ev(void *);
-void **_ZNK3paf4View10FindWidgetEPKc(s32, const char *);
-void *_ZNK3paf4View12GetInterfaceEi(s32, M2C_UNK);
-M2C_UNK _ZNK3paf4View8PageRootEPKc(void *self, char *);
-M2C_UNK _ZdlPv(s32);
-s32 _Znwj(M2C_UNK);
 M2C_UNK func_00000000(...);
 s32 func_000002B4(void);
 void func_00000310(void);

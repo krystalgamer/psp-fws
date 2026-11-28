@@ -311,7 +311,7 @@ void func_00000310(void) {
     if (D_000208B4 == 0) {
 
     } else {
-        temp_v0 = _ZNK3paf4View12GetInterfaceEi(D_000208B4, 1);
+        temp_v0 = ((void *) ((paf::View *) (D_000208B4))->paf::View::GetInterface(1));
         if (temp_v0 != NULL) {
             M2C_FIELD(temp_v0, M2C_UNK (**)(M2C_UNK), 0x34)(0);
         }
@@ -1303,7 +1303,7 @@ void func_00002760(void) {
     if (D_00030304 == 0) {
 
     } else {
-        temp_v0 = _ZNK3paf4View12GetInterfaceEi(D_00030304, 1);
+        temp_v0 = ((void *) ((paf::View *) (D_00030304))->paf::View::GetInterface(1));
         if (temp_v0 != NULL) {
             M2C_FIELD(temp_v0, M2C_UNK (**)(M2C_UNK), 8)(0);
         }
@@ -1318,7 +1318,7 @@ void func_00002760(void) {
     if (D_00030304 == 0) {
 
     } else {
-        temp_v0 = _ZNK3paf4View12GetInterfaceEi(D_00030304, 1);
+        temp_v0 = ((void *) ((paf::View *) (D_00030304))->paf::View::GetInterface(1));
         if (temp_v0 != NULL) {
             temp_v0->unkC(0);
         }
@@ -1509,7 +1509,7 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00001014);
 void func_000011FC(s32 arg0) {
     void *temp_v0;
 
-    temp_v0 = _ZNK3paf4View12GetInterfaceEi(arg0, 1);
+    temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
     if (temp_v0 != NULL) {
         M2C_FIELD(temp_v0, M2C_UNK (**)(M2C_UNK *), 4)(&func_0000155C);
     }
@@ -1706,7 +1706,7 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0000362C);
 void func_0000362C(s32 arg0) {
     void *temp_v0;
 
-    temp_v0 = _ZNK3paf4View12GetInterfaceEi(arg0, 1);
+    temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
     if (temp_v0 != NULL) {
         M2C_FIELD(temp_v0, M2C_UNK (**)(M2C_UNK *), 4)(&func_0000436C);
     }
@@ -1718,7 +1718,7 @@ void func_0000362C(s32 arg0) {
 void func_0000362C(s32 arg0) {
     struct Unk_func_0000362C_temp_v0 *temp_v0;
 
-    temp_v0 = _ZNK3paf4View12GetInterfaceEi(arg0, 1);
+    temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
     if (temp_v0 != NULL) {
         temp_v0->unk4(func_00003994);
     }
@@ -2370,7 +2370,7 @@ s32 func_00009704(void) {
 #if FW_VERSION >= 350
 s32 vsh_EBF37120(void) {
     void *sp0;
-    _ZN3vsh9PowerLockC1Ei(&sp0, 0);
+    new ((void *) (&sp0)) vsh::PowerLock(0);
     func_000096A8();
     sceVshBridge_4EC06FA4(3);
     func_00009704();
@@ -2380,20 +2380,20 @@ s32 vsh_EBF37120(void) {
 
 void vsh_CA0FB42F(void) {
     void *sp0;
-    _ZN3vsh9PowerLockC1Ei(&sp0, 0);
+    new ((void *) (&sp0)) vsh::PowerLock(0);
     func_000096A8();
     sceVshBridge_4EC06FA4(1);
     func_00009704();
-    _ZN3vsh9PowerLockD1Ev(&sp0);
+    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 
 void vsh_EB0F68C2(void) {
     void *sp0;
-    _ZN3vsh9PowerLockC1Ei(&sp0, 0);
+    new ((void *) (&sp0)) vsh::PowerLock(0);
     func_000096A8();
     sceVshBridge_4EC06FA4(4);
     func_00009704();
-    _ZN3vsh9PowerLockD1Ev(&sp0);
+    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 #endif
 
@@ -2469,13 +2469,13 @@ INCLUDE_ASM("nonmatchings/vshmain", vsh_58925420);
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void vsh_78A67F41(void) {
     void *sp0;
-    _ZN3vsh9PowerLockC1Ei(&sp0, 0);
+    new ((void *) (&sp0)) vsh::PowerLock(0);
     func_0000286C();
     vshMeRpcLock();
     func_00002750((s32) "flash0:/kd/mebooter_umdvideo.prx", 0);
     vshMeRpcUnlock();
     func_00002950();
-    _ZN3vsh9PowerLockD1Ev(&sp0);
+    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 #endif
 
@@ -2490,11 +2490,11 @@ void vsh_78A67F41(void) {
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_000028EC(void) {
     void *sp0;
-    _ZN3vsh9PowerLockC1Ei(&sp0, 0);
+    new ((void *) (&sp0)) vsh::PowerLock(0);
     func_000095F0(D_00020930);
     D_00020930 = 0;
     func_0000286C();
-    _ZN3vsh9PowerLockD1Ev(&sp0);
+    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 #endif
 
@@ -2509,7 +2509,7 @@ void func_00002A6C(void) {
 #if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_00002AA0(void) {
     void *sp0;
-    _ZN3vsh9PowerLockC1Ei(&sp0, 0);
+    new ((void *) (&sp0)) vsh::PowerLock(0);
     D_00020934 = func_00002750((s32) "flash0:/kd/usbstor.prx", 0);
     D_00020938 = func_00002750((s32) "flash0:/kd/usbstormgr.prx", 0);
     D_0002093C = func_00002750((s32) "flash0:/kd/usbstorms.prx", 0);
@@ -2556,7 +2556,7 @@ INCLUDE_RODATA("nonmatchings/vshmain", D_00019C5C);
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_000029B8(void) {
     void *sp0;
-    _ZN3vsh9PowerLockC1Ei(&sp0, 0);
+    new ((void *) (&sp0)) vsh::PowerLock(0);
     func_000095F0(D_00020940);
     D_00020940 = 0;
     func_000095F0(D_0002093C);
@@ -2565,22 +2565,22 @@ void func_000029B8(void) {
     D_00020938 = 0;
     func_000095F0(D_00020934);
     D_00020934 = 0;
-    _ZN3vsh9PowerLockD1Ev(&sp0);
+    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 
 void func_00002A40(void) {
     void *sp0;
-    _ZN3vsh9PowerLockC1Ei(&sp0, 0);
+    new ((void *) (&sp0)) vsh::PowerLock(0);
     D_00020944 = func_00002750((s32) "flash0:/kd/lflash_fatfmt.prx", 0);
-    _ZN3vsh9PowerLockD1Ev(&sp0);
+    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 
 void func_00002A80(void) {
     void *sp0;
-    _ZN3vsh9PowerLockC1Ei(&sp0, 0);
+    new ((void *) (&sp0)) vsh::PowerLock(0);
     func_000095F0(D_00020944);
     D_00020944 = 0;
-    _ZN3vsh9PowerLockD1Ev(&sp0);
+    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 #endif
 
@@ -2600,97 +2600,97 @@ void func_00002B14(void) {
 #if FW_VERSION >= 330 && FW_VERSION < 350
 void vsh_78A67F41(void) {
     void *sp0;
-    _ZN3vsh9PowerLockC1Ei(&sp0, 0);
+    new ((void *) (&sp0)) vsh::PowerLock(0);
     func_000096A8();
     sceVshBridge_4EC06FA4(1);
     func_00009704();
-    _ZN3vsh9PowerLockD1Ev(&sp0);
+    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 330
 void vsh_78A67F41(void) {
     void *sp0;
-    _ZN3vsh9PowerLockC1Ei(&sp0, 0);
+    new ((void *) (&sp0)) vsh::PowerLock(0);
     func_000096A8();
     vshMeBootStart(1);
     func_00009704();
-    _ZN3vsh9PowerLockD1Ev(&sp0);
+    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 #endif
 
 #if FW_VERSION >= 330 && FW_VERSION < 350
 void vsh_D4854F34(void) {
     void *sp0;
-    _ZN3vsh9PowerLockC1Ei(&sp0, 0);
+    new ((void *) (&sp0)) vsh::PowerLock(0);
     func_000096A8();
     sceVshBridge_4EC06FA4(4);
     func_00009704();
-    _ZN3vsh9PowerLockD1Ev(&sp0);
+    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 #endif
 
 #if FW_VERSION >= 280 && FW_VERSION < 330
 void vsh_D4854F34(void) {
     void *sp0;
-    _ZN3vsh9PowerLockC1Ei(&sp0, 0);
+    new ((void *) (&sp0)) vsh::PowerLock(0);
     func_000096A8();
     vshMeBootStart(4);
     func_00009704();
-    _ZN3vsh9PowerLockD1Ev(&sp0);
+    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 #endif
 
 #if FW_VERSION == 201
 void vsh_78A67F41(void) {
     void *sp0;
-    _ZN3vsh9PowerLockC1Ei(&sp0, 0);
+    new ((void *) (&sp0)) vsh::PowerLock(0);
     func_0000966C();
     vshMeRpcLock();
     func_00009544((s32) "flash0:/kd/mebooter_umdvideo.prx", 0, 0, 0);
     vshMeRpcUnlock();
     func_0000973C();
-    _ZN3vsh9PowerLockD1Ev(&sp0);
+    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 
 void func_00009908(void) {
     void *sp0;
-    _ZN3vsh9PowerLockC1Ei(&sp0, 0);
+    new ((void *) (&sp0)) vsh::PowerLock(0);
     func_000095F0(D_00030370);
     D_00030370 = 0;
     func_0000966C();
-    _ZN3vsh9PowerLockD1Ev(&sp0);
+    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 #endif
 
 #if FW_VERSION >= 350
 void func_0000994C(void) {
     void *sp0;
-    _ZN3vsh9PowerLockC1Ei(&sp0, 0);
+    new ((void *) (&sp0)) vsh::PowerLock(0);
     D_0003C7C8 = func_00009544((s32) "flash0:/kd/usbstor.prx", 0, 0, 0);
     D_0003C7CC = func_00009544((s32) "flash0:/kd/usbstormgr.prx", 0, 0, 0);
     D_0003C7D0 = func_00009544((s32) "flash0:/kd/usbstorms.prx", 0, 0, 0);
     D_0003C7D4 = func_00009544((s32) "flash0:/kd/usbstorboot.prx", 0, 0, 0);
-    _ZN3vsh9PowerLockD1Ev(&sp0);
+    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 350
 void func_0000994C(void) {
     void *sp0;
-    _ZN3vsh9PowerLockC1Ei(&sp0, 0);
+    new ((void *) (&sp0)) vsh::PowerLock(0);
     D_00030378 = func_00009544((s32) "flash0:/kd/usbstor.prx", 0, 0, 0);
     D_0003037C = func_00009544((s32) "flash0:/kd/usbstormgr.prx", 0, 0, 0);
     D_00030380 = func_00009544((s32) "flash0:/kd/usbstorms.prx", 0, 0, 0);
     D_00030384 = func_00009544((s32) "flash0:/kd/usbstorboot.prx", 0, 0, 0);
-    _ZN3vsh9PowerLockD1Ev(&sp0);
+    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 #endif
 
 #if FW_VERSION >= 350
 void func_000099F4(void) {
     void *sp0;
-    _ZN3vsh9PowerLockC1Ei(&sp0, 0);
+    new ((void *) (&sp0)) vsh::PowerLock(0);
     func_000095F0(D_0003C7D4);
     D_0003C7D4 = 0;
     func_000095F0(D_0003C7D0);
@@ -2699,14 +2699,14 @@ void func_000099F4(void) {
     D_0003C7CC = 0;
     func_000095F0(D_0003C7C8);
     D_0003C7C8 = 0;
-    _ZN3vsh9PowerLockD1Ev(&sp0);
+    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 350
 void func_000099F4(void) {
     void *sp0;
-    _ZN3vsh9PowerLockC1Ei(&sp0, 0);
+    new ((void *) (&sp0)) vsh::PowerLock(0);
     func_000095F0(D_00030384);
     D_00030384 = 0;
     func_000095F0(D_00030380);
@@ -2715,7 +2715,7 @@ void func_000099F4(void) {
     D_0003037C = 0;
     func_000095F0(D_00030378);
     D_00030378 = 0;
-    _ZN3vsh9PowerLockD1Ev(&sp0);
+    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 #endif
 
@@ -2726,74 +2726,74 @@ INCLUDE_ASM("nonmatchings/vshmain", vsh_E7C72B2B);
 #if FW_VERSION >= 351
 void vsh_E7C72B2B(void) {
     void *sp0;
-    _ZN3vsh9PowerLockC1Ei(&sp0, 0);
+    new ((void *) (&sp0)) vsh::PowerLock(0);
     D_0003C7D8 = func_00009544((s32) "flash0:/kd/usbserial.prx", 0, 0, 0);
-    _ZN3vsh9PowerLockD1Ev(&sp0);
+    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 #endif
 
 #if FW_VERSION >= 350
 void vsh_16DB2437(void) {
     void *sp0;
-    _ZN3vsh9PowerLockC1Ei(&sp0, 0);
+    new ((void *) (&sp0)) vsh::PowerLock(0);
     func_000095F0(D_0003C7D8);
     D_0003C7D8 = 0;
-    _ZN3vsh9PowerLockD1Ev(&sp0);
+    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 350
 void vsh_5F6E172F(void) {
     void *sp0;
-    _ZN3vsh9PowerLockC1Ei(&sp0, 0);
+    new ((void *) (&sp0)) vsh::PowerLock(0);
     D_00030388 = func_00009544((s32) "flash0:/kd/usbserial.prx", 0, 0, 0);
-    _ZN3vsh9PowerLockD1Ev(&sp0);
+    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 
 void vsh_8432F0B2(void) {
     void *sp0;
-    _ZN3vsh9PowerLockC1Ei(&sp0, 0);
+    new ((void *) (&sp0)) vsh::PowerLock(0);
     func_000095F0(D_00030388);
     D_00030388 = 0;
-    _ZN3vsh9PowerLockD1Ev(&sp0);
+    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 #endif
 
 #if FW_VERSION >= 350
 void func_00009B04(void) {
     void *sp0;
-    _ZN3vsh9PowerLockC1Ei(&sp0, 0);
+    new ((void *) (&sp0)) vsh::PowerLock(0);
     D_0003C7DC = func_00009544((s32) "flash0:/kd/lflash_fatfmt.prx", 0, 0, 0);
-    _ZN3vsh9PowerLockD1Ev(&sp0);
+    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 350
 void func_00009B04(void) {
     void *sp0;
-    _ZN3vsh9PowerLockC1Ei(&sp0, 0);
+    new ((void *) (&sp0)) vsh::PowerLock(0);
     D_0003038C = func_00009544((s32) "flash0:/kd/lflash_fatfmt.prx", 0, 0, 0);
-    _ZN3vsh9PowerLockD1Ev(&sp0);
+    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 #endif
 
 #if FW_VERSION >= 350
 void func_00009B4C(void) {
     void *sp0;
-    _ZN3vsh9PowerLockC1Ei(&sp0, 0);
+    new ((void *) (&sp0)) vsh::PowerLock(0);
     func_000095F0(D_0003C7DC);
     D_0003C7DC = 0;
-    _ZN3vsh9PowerLockD1Ev(&sp0);
+    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 350
 void func_00009B4C(void) {
     void *sp0;
-    _ZN3vsh9PowerLockC1Ei(&sp0, 0);
+    new ((void *) (&sp0)) vsh::PowerLock(0);
     func_000095F0(D_0003038C);
     D_0003038C = 0;
-    _ZN3vsh9PowerLockD1Ev(&sp0);
+    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 #endif
 
@@ -3144,112 +3144,112 @@ void func_0000377C(void) {
     if (temp_s0 == 0) {
 
     } else {
-        _ZN3paf6ModuleD1Ev(temp_s0);
-        _ZdlPv(temp_s0);
+        ((paf::Module *) (temp_s0))->paf::Module::~Module();
+        operator delete((void *) (temp_s0));
     }
     temp_s0_2 = D_0001A954;
     D_0001A958 = 0;
     if (temp_s0_2 == 0) {
 
     } else {
-        _ZN3paf6ModuleD1Ev(temp_s0_2);
-        _ZdlPv(temp_s0_2);
+        ((paf::Module *) (temp_s0_2))->paf::Module::~Module();
+        operator delete((void *) (temp_s0_2));
     }
     temp_s0_3 = D_0001A950;
     D_0001A954 = 0;
     if (temp_s0_3 == 0) {
 
     } else {
-        _ZN3paf6ModuleD1Ev(temp_s0_3);
-        _ZdlPv(temp_s0_3);
+        ((paf::Module *) (temp_s0_3))->paf::Module::~Module();
+        operator delete((void *) (temp_s0_3));
     }
     temp_s0_4 = D_0001A95C;
     D_0001A950 = 0;
     if (temp_s0_4 == 0) {
 
     } else {
-        _ZN3paf6ModuleD1Ev(temp_s0_4);
-        _ZdlPv(temp_s0_4);
+        ((paf::Module *) (temp_s0_4))->paf::Module::~Module();
+        operator delete((void *) (temp_s0_4));
     }
     temp_s0_5 = D_0001A960;
     D_0001A95C = 0;
     if (temp_s0_5 == 0) {
 
     } else {
-        _ZN3paf6ModuleD1Ev(temp_s0_5);
-        _ZdlPv(temp_s0_5);
+        ((paf::Module *) (temp_s0_5))->paf::Module::~Module();
+        operator delete((void *) (temp_s0_5));
     }
     temp_s0_6 = D_0001A964;
     D_0001A960 = 0;
     if (temp_s0_6 == 0) {
 
     } else {
-        _ZN3paf6ModuleD1Ev(temp_s0_6);
-        _ZdlPv(temp_s0_6);
+        ((paf::Module *) (temp_s0_6))->paf::Module::~Module();
+        operator delete((void *) (temp_s0_6));
     }
     temp_s0_7 = D_0001A96C;
     D_0001A964 = 0;
     if (temp_s0_7 == 0) {
 
     } else {
-        _ZN3paf6ModuleD1Ev(temp_s0_7);
-        _ZdlPv(temp_s0_7);
+        ((paf::Module *) (temp_s0_7))->paf::Module::~Module();
+        operator delete((void *) (temp_s0_7));
     }
     temp_s0_8 = D_0001A970;
     D_0001A96C = 0;
     if (temp_s0_8 == 0) {
 
     } else {
-        _ZN3paf6ModuleD1Ev(temp_s0_8);
-        _ZdlPv(temp_s0_8);
+        ((paf::Module *) (temp_s0_8))->paf::Module::~Module();
+        operator delete((void *) (temp_s0_8));
     }
     temp_s0_9 = D_0001A974;
     D_0001A970 = 0;
     if (temp_s0_9 == 0) {
 
     } else {
-        _ZN3paf6ModuleD1Ev(temp_s0_9);
-        _ZdlPv(temp_s0_9);
+        ((paf::Module *) (temp_s0_9))->paf::Module::~Module();
+        operator delete((void *) (temp_s0_9));
     }
     temp_s0_10 = D_0001A978;
     D_0001A974 = 0;
     if (temp_s0_10 == 0) {
 
     } else {
-        _ZN3paf6ModuleD1Ev(temp_s0_10);
-        _ZdlPv(temp_s0_10);
+        ((paf::Module *) (temp_s0_10))->paf::Module::~Module();
+        operator delete((void *) (temp_s0_10));
     }
     temp_s0_11 = D_0001A968;
     D_0001A978 = 0;
     if (temp_s0_11 == 0) {
 
     } else {
-        _ZN3paf6ModuleD1Ev(temp_s0_11);
-        _ZdlPv(temp_s0_11);
+        ((paf::Module *) (temp_s0_11))->paf::Module::~Module();
+        operator delete((void *) (temp_s0_11));
     }
     temp_s0_12 = D_0001A97C;
     D_0001A968 = 0;
     if (temp_s0_12 == 0) {
 
     } else {
-        _ZN3paf6ModuleD1Ev(temp_s0_12);
-        _ZdlPv(temp_s0_12);
+        ((paf::Module *) (temp_s0_12))->paf::Module::~Module();
+        operator delete((void *) (temp_s0_12));
     }
     temp_s0_13 = D_0001A980;
     D_0001A97C = 0;
     if (temp_s0_13 == 0) {
 
     } else {
-        _ZN3paf6ModuleD1Ev(temp_s0_13);
-        _ZdlPv(temp_s0_13);
+        ((paf::Module *) (temp_s0_13))->paf::Module::~Module();
+        operator delete((void *) (temp_s0_13));
     }
     temp_s0_14 = D_0001A984;
     D_0001A980 = 0;
     if (temp_s0_14 == 0) {
         D_0001A984 = 0;
     } else {
-        _ZN3paf6ModuleD1Ev(temp_s0_14);
-        _ZdlPv(temp_s0_14);
+        ((paf::Module *) (temp_s0_14))->paf::Module::~Module();
+        operator delete((void *) (temp_s0_14));
         D_0001A984 = 0;
     }
 }
@@ -4516,7 +4516,7 @@ s32 vsh_51D34381(void) {
     var_s2 = 1;
     var_s1 = 0;
     if (D_0003CD70 != 0) {
-        temp_s0 = scePaf_701BF220(_ZN3paf9Framework8InstanceEv());
+        temp_s0 = scePaf_701BF220(((s32) paf::Framework::Instance()));
         temp_v0 = vshImposeGetParam(0x4000);
         if (temp_s0 == 1) {
             var_s1 = 3;
@@ -4540,8 +4540,8 @@ s32 vsh_51D34381(void) {
             break;
         }
     }
-    scePaf_0D3A3A55(_ZN3paf9Framework8InstanceEv(), var_s1);
-    scePaf_0A4868F1(_ZN3paf9Framework8InstanceEv(), var_s2);
+    scePaf_0D3A3A55(((s32) paf::Framework::Instance()), var_s1);
+    scePaf_0A4868F1(((s32) paf::Framework::Instance()), var_s2);
     return 0;
 }
 
@@ -4572,7 +4572,7 @@ s32 vsh_087B3BF6(void) {
     var_s2 = 1;
     var_s1 = 0;
     if (D_0003A648 != 0) {
-        temp_s0 = scePaf_FD205FAA(_ZN3paf9Framework8InstanceEv());
+        temp_s0 = scePaf_FD205FAA(((s32) paf::Framework::Instance()));
         temp_v0 = vshImposeGetParam(0x4000);
         if (temp_s0 == 1) {
             var_s1 = 3;
@@ -4596,8 +4596,8 @@ s32 vsh_087B3BF6(void) {
             break;
         }
     }
-    scePaf_95E2FC53(_ZN3paf9Framework8InstanceEv(), var_s1);
-    scePaf_0CC722C1(_ZN3paf9Framework8InstanceEv(), var_s2);
+    scePaf_95E2FC53(((s32) paf::Framework::Instance()), var_s1);
+    scePaf_0CC722C1(((s32) paf::Framework::Instance()), var_s2);
     return 0;
 }
 
@@ -4637,8 +4637,8 @@ void func_00005504(void) {
 
     temp_s0 = D_0001A98C;
     if (temp_s0 != 0) {
-        _ZN3paf9FrameworkD1Ev(temp_s0);
-        _ZdlPv(temp_s0);
+        ((paf::Framework *) (temp_s0))->paf::Framework::~Framework();
+        operator delete((void *) (temp_s0));
     }
     sce_paf_private_free(D_0001A9A0);
     D_0001A9A0 = 0;
@@ -4710,7 +4710,7 @@ void func_0000E340(void) {
     temp_s0 = D_0003CD74;
     if (temp_s0 != 0) {
         scePaf_A80BB01F(temp_s0);
-        _ZdlPv(temp_s0);
+        operator delete((void *) (temp_s0));
     }
     sceVshCommonUtil_7A17D5B8();
     func_00025354();
@@ -4725,10 +4725,10 @@ void func_0000E340(void) {
 
     temp_s0 = D_0003A224;
     if (temp_s0 != 0) {
-        _ZN3paf9FrameworkD1Ev(temp_s0);
-        _ZdlPv(temp_s0);
+        ((paf::Framework *) (temp_s0))->paf::Framework::~Framework();
+        operator delete((void *) (temp_s0));
     }
-    _ZN3vsh19DeallocateCccBufferEv();
+    vsh::DeallocateCccBuffer();
     func_00025354();
     func_0000CD88();
     func_0000B89C();
@@ -4745,10 +4745,10 @@ void func_0000E340(void) {
 
     temp_s0 = D_0003086C;
     if (temp_s0 != 0) {
-        _ZN3paf9FrameworkD1Ev(temp_s0);
-        _ZdlPv(temp_s0);
+        ((paf::Framework *) (temp_s0))->paf::Framework::~Framework();
+        operator delete((void *) (temp_s0));
     }
-    _ZN3vsh19DeallocateCccBufferEv();
+    vsh::DeallocateCccBuffer();
     func_00025354();
     func_0000B89C();
 }
@@ -5023,7 +5023,7 @@ void func_00005ED8(s32 arg0) {
 
             } else {
                 func_0000A0A8((s32) D_0003089C);
-                _ZN3paf9PhHandler11KillTimerCBEi(arg0, 0x76);
+                ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(0x76);
             }
         }
     }
@@ -5643,7 +5643,7 @@ void func_000090AC(void) {
     if (D_0003089C->pad0[0x68] != 0) {
 
     } else {
-        _ZN3paf9PhHandler11KillTimerCBEi(M2C_FIELD(D_0003089C, s32 *, 0xA8), 0x78);
+        ((paf::PhHandler *) (M2C_FIELD(D_0003089C, s32 *, 0xA8)))->paf::PhHandler::KillTimerCB(0x78);
     }
 }
 #endif
@@ -5656,7 +5656,7 @@ void func_000090AC(void) {
     if (D_0003089C->pad0[0x64] != 0) {
 
     } else {
-        _ZN3paf9PhHandler11KillTimerCBEi(D_0003089C->unkA4, 0x78);
+        ((paf::PhHandler *) (D_0003089C->unkA4))->paf::PhHandler::KillTimerCB(0x78);
     }
 }
 #endif
@@ -6963,7 +6963,7 @@ INCLUDE_ASM("nonmatchings/vshmain", func_000142D8);
 
 #if FW_VERSION >= 350
 void func_000142D8(void) {
-    _ZNK3paf4View8PageRootEPKc(D_0003CDB8, (char*) &D_00029CC4);
+    ((paf::View *) (D_0003CDB8))->paf::View::PageRoot((char const*) ((char*) &D_00029CC4));
 }
 #endif
 
@@ -7142,12 +7142,12 @@ void func_000090F0(M2C_UNK **arg0) {
 #if FW_VERSION < 201
 void func_00009100(M2C_UNK **arg0) {
     *arg0 = &D_0002A540;
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #else
 void func_00014610(M2C_UNK **arg0) {
     *arg0 = &D_0002A540;
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
@@ -7872,7 +7872,7 @@ void func_000162C8(struct Unk_func_000162C8_0 *arg0) {
 
     temp_a0 = M2C_FIELD(arg0, void **, 0x5E0);
     temp_s1 = M2C_FIELD(temp_a0, s32 *, 0x338);
-    func_00016310(arg0, temp_s1, _ZN3paf7PhXmBar19GetFocusedItemIndexEi(temp_a0, -1));
+    func_00016310(arg0, temp_s1, ((s32) ((paf::PhXmBar *) (temp_a0))->paf::PhXmBar::GetFocusedItemIndex(-1)));
 }
 #endif
 
@@ -7883,7 +7883,7 @@ void func_000162C8(struct Unk_func_000162C8_0 *arg0) {
 
     temp_a0 = M2C_FIELD(arg0, void **, 0x55C);
     temp_s1 = M2C_FIELD(temp_a0, s32 *, 0x338);
-    func_00016310(arg0, temp_s1, _ZN3paf7PhXmBar19GetFocusedItemIndexEi(temp_a0, -1));
+    func_00016310(arg0, temp_s1, ((s32) ((paf::PhXmBar *) (temp_a0))->paf::PhXmBar::GetFocusedItemIndex(-1)));
 }
 #endif
 
@@ -7894,7 +7894,7 @@ void func_000162C8(struct Unk_func_000162C8_0 *arg0) {
 
     temp_a0 = M2C_FIELD(arg0, void **, 0x548);
     temp_s1 = M2C_FIELD(temp_a0, s32 *, 0x338);
-    func_00016310(arg0, temp_s1, _ZN3paf7PhXmBar19GetFocusedItemIndexEi(temp_a0, -1));
+    func_00016310(arg0, temp_s1, ((s32) ((paf::PhXmBar *) (temp_a0))->paf::PhXmBar::GetFocusedItemIndex(-1)));
 }
 #endif
 
@@ -7905,7 +7905,7 @@ void func_000162C8(struct Unk_func_000162C8_0 *arg0) {
 
     temp_a0 = M2C_FIELD(arg0, void **, 0x124);
     temp_s1 = M2C_FIELD(temp_a0, s32 *, 0x338);
-    func_00016310(arg0, temp_s1, _ZN3paf7PhXmBar19GetFocusedItemIndexEi(temp_a0, -1));
+    func_00016310(arg0, temp_s1, ((s32) ((paf::PhXmBar *) (temp_a0))->paf::PhXmBar::GetFocusedItemIndex(-1)));
 }
 #endif
 
@@ -7916,7 +7916,7 @@ void func_000162C8(struct Unk_func_000162C8_0 *arg0) {
 
     temp_a0 = M2C_FIELD(arg0, void **, 0x120);
     temp_s1 = M2C_FIELD(temp_a0, s32 *, 0x338);
-    func_00016310(arg0, temp_s1, _ZN3paf7PhXmBar19GetFocusedItemIndexEi(temp_a0, -1));
+    func_00016310(arg0, temp_s1, ((s32) ((paf::PhXmBar *) (temp_a0))->paf::PhXmBar::GetFocusedItemIndex(-1)));
 }
 #endif
 
@@ -7927,7 +7927,7 @@ void func_000162C8(struct Unk_func_000162C8_0 *arg0) {
 
     temp_a0 = M2C_FIELD(arg0, void **, 0x11C);
     temp_s1 = M2C_FIELD(temp_a0, s32 *, 0x338);
-    func_00016310(arg0, temp_s1, _ZN3paf7PhXmBar19GetFocusedItemIndexEi(temp_a0, -1));
+    func_00016310(arg0, temp_s1, ((s32) ((paf::PhXmBar *) (temp_a0))->paf::PhXmBar::GetFocusedItemIndex(-1)));
 }
 #endif
 
@@ -7938,7 +7938,7 @@ void func_000162C8(struct Unk_func_000162C8_0 *arg0) {
 
     temp_a0 = arg0->unk114;
     temp_s1 = temp_a0->unk338;
-    func_00016310(arg0, temp_s1, _ZN3paf7PhXmBar19GetFocusedItemIndexEi(temp_a0, -1));
+    func_00016310(arg0, temp_s1, ((s32) ((paf::PhXmBar *) (temp_a0))->paf::PhXmBar::GetFocusedItemIndex(-1)));
 }
 #endif
 
@@ -8169,7 +8169,7 @@ s32 func_0000FD84(void *arg0) {
     if (M2C_FIELD(arg0, u8 *, 0x69) != 0) {
         temp_v0 = M2C_FIELD(arg0, s32 *, 0x338);
         if (temp_v0 != 0) {
-            _ZN3vsh13MessageDialog10HideDeleteEv(temp_v0);
+            ((vsh::MessageDialog *) (temp_v0))->vsh::MessageDialog::HideDelete();
             M2C_FIELD(arg0, s32 *, 0x338) = 0;
             func_0000FDE0(0, (s32) arg0);
             var_v1 = 1;
@@ -8188,7 +8188,7 @@ s32 func_0000FD84(void *arg0) {
     if (M2C_FIELD(arg0, u8 *, 0x65) != 0) {
         temp_v0 = M2C_FIELD(arg0, s32 *, 0x334);
         if (temp_v0 != 0) {
-            _ZN3vsh13MessageDialog10HideDeleteEv(temp_v0);
+            ((vsh::MessageDialog *) (temp_v0))->vsh::MessageDialog::HideDelete();
             M2C_FIELD(arg0, s32 *, 0x334) = 0;
             func_0000FDE0(0, (s32) arg0);
             var_v1 = 1;
@@ -9068,7 +9068,7 @@ void func_0000DD94(void *arg0) {
     temp_s0 = M2C_FIELD(arg0, s32 *, 0x33C);
     if (temp_s0 != 0) {
         func_0001C8D4(temp_s0);
-        _ZdlPv(temp_s0);
+        operator delete((void *) (temp_s0));
         M2C_FIELD(arg0, s32 *, 0x33C) = 0;
     }
 }
@@ -9081,7 +9081,7 @@ void func_0000DD94(void *arg0) {
     temp_s0 = M2C_FIELD(arg0, s32 *, 0x338);
     if (temp_s0 != 0) {
         func_0001C8D4(temp_s0);
-        _ZdlPv(temp_s0);
+        operator delete((void *) (temp_s0));
         M2C_FIELD(arg0, s32 *, 0x338) = 0;
     }
 }
@@ -9102,7 +9102,7 @@ void func_0000DD94(void *arg0) {
     temp_s0 = M2C_FIELD(arg0, s32 *, 0xC0);
     if (temp_s0 != 0) {
         func_0001C8D4(temp_s0);
-        _ZdlPv(temp_s0);
+        operator delete((void *) (temp_s0));
         M2C_FIELD(arg0, s32 *, 0xC0) = 0;
     }
 }
@@ -9179,7 +9179,7 @@ void func_0001C118(struct Unk_func_0001C118_0 *arg0) {
     temp_s0 = M2C_FIELD(arg0, s32 *, 0x990);
     if (temp_s0 != 0) {
         func_0001C8D4(temp_s0);
-        _ZdlPv(temp_s0);
+        operator delete((void *) (temp_s0));
         M2C_FIELD(arg0, s32 *, 0x990) = 0;
     }
 }
@@ -9192,7 +9192,7 @@ void func_0001C118(struct Unk_func_0001C118_0 *arg0) {
     temp_s0 = M2C_FIELD(arg0, s32 *, 0x90C);
     if (temp_s0 != 0) {
         func_0001C8D4(temp_s0);
-        _ZdlPv(temp_s0);
+        operator delete((void *) (temp_s0));
         M2C_FIELD(arg0, s32 *, 0x90C) = 0;
     }
 }
@@ -9205,7 +9205,7 @@ void func_0001C118(struct Unk_func_0001C118_0 *arg0) {
     temp_s0 = M2C_FIELD(arg0, s32 *, 0x8F8);
     if (temp_s0 != 0) {
         func_0001C8D4(temp_s0);
-        _ZdlPv(temp_s0);
+        operator delete((void *) (temp_s0));
         M2C_FIELD(arg0, s32 *, 0x8F8) = 0;
     }
 }
@@ -9218,7 +9218,7 @@ void func_0001C118(struct Unk_func_0001C118_0 *arg0) {
     temp_s0 = M2C_FIELD(arg0, s32 *, 0x4D4);
     if (temp_s0 != 0) {
         func_0001C8D4(temp_s0);
-        _ZdlPv(temp_s0);
+        operator delete((void *) (temp_s0));
         M2C_FIELD(arg0, s32 *, 0x4D4) = 0;
     }
 }
@@ -9231,7 +9231,7 @@ void func_0001C118(struct Unk_func_0001C118_0 *arg0) {
     temp_s0 = M2C_FIELD(arg0, s32 *, 0x4D0);
     if (temp_s0 != 0) {
         func_0001C8D4(temp_s0);
-        _ZdlPv(temp_s0);
+        operator delete((void *) (temp_s0));
         M2C_FIELD(arg0, s32 *, 0x4D0) = 0;
     }
 }
@@ -9244,7 +9244,7 @@ void func_0001C118(struct Unk_func_0001C118_0 *arg0) {
     temp_s0 = M2C_FIELD(arg0, s32 *, 0x4CC);
     if (temp_s0 != 0) {
         func_0001C8D4(temp_s0);
-        _ZdlPv(temp_s0);
+        operator delete((void *) (temp_s0));
         M2C_FIELD(arg0, s32 *, 0x4CC) = 0;
     }
 }
@@ -9257,7 +9257,7 @@ void func_0001C118(struct Unk_func_0001C118_0 *arg0) {
     temp_s0 = arg0->unk4C4;
     if (temp_s0 != 0) {
         func_0001C8D4(temp_s0);
-        _ZdlPv(temp_s0);
+        operator delete((void *) (temp_s0));
         arg0->unk4C4 = 0;
     }
 }
@@ -9701,12 +9701,12 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0001D9DC);
 #if FW_VERSION < 201
 void func_0000F6B0(M2C_UNK **arg0) {
     *arg0 = &D_0002ABF0;
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #else
 void func_0001DB5C(M2C_UNK **arg0) {
     *arg0 = &D_0002ABF0;
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
@@ -9892,9 +9892,9 @@ void func_0001E734(s32 arg0) {
     if (M2C_FIELD(D_0003089C, s32 *, 0xA8) == 0) {
 
     } else {
-        temp_v0 = _ZNK3paf4View10FindWidgetEPKc(D_00020E80, "mlist_optionmenu");
+        temp_v0 = ((void **) ((paf::View *) (D_00020E80))->paf::View::FindWidget((char const*) ("mlist_optionmenu")));
         if (temp_v0 != NULL) {
-            _ZN3paf6PhList10SetItemNumEi(temp_v0, func_000165C8((s32) D_0003089C));
+            ((paf::PhList *) (temp_v0))->paf::PhList::SetItemNum((int) (func_000165C8((s32) D_0003089C)));
         }
     }
 }
@@ -9908,9 +9908,9 @@ void func_0001E734(s32 arg0) {
     if (D_0003089C->unkA4 == 0) {
 
     } else {
-        temp_v0 = _ZNK3paf4View10FindWidgetEPKc(D_00020E80, "mlist_optionmenu");
+        temp_v0 = ((void **) ((paf::View *) (D_00020E80))->paf::View::FindWidget((char const*) ("mlist_optionmenu")));
         if (temp_v0 != NULL) {
-            _ZN3paf6PhList10SetItemNumEi(temp_v0, func_000165C8((s32) D_0003089C));
+            ((paf::PhList *) (temp_v0))->paf::PhList::SetItemNum((int) (func_000165C8((s32) D_0003089C)));
         }
     }
 }
@@ -9924,9 +9924,9 @@ void func_0001E734(s32 arg0) {
     if (M2C_FIELD(D_0003089C, s32 *, 0x60) == 0) {
 
     } else {
-        temp_v0 = _ZNK3paf4View10FindWidgetEPKc(D_0001A9C0, "mlist_optionmenu");
+        temp_v0 = ((void **) ((paf::View *) (D_0001A9C0))->paf::View::FindWidget((char const*) ("mlist_optionmenu")));
         if (temp_v0 != NULL) {
-            _ZN3paf6PhList10SetItemNumEi(temp_v0, func_000165C8((s32) D_0003089C));
+            ((paf::PhList *) (temp_v0))->paf::PhList::SetItemNum((int) (func_000165C8((s32) D_0003089C)));
         }
     }
 }
@@ -10031,17 +10031,17 @@ void func_0001EBF0(void) {
     void **temp_v0;
     void **temp_v0_2;
 
-    temp_v0 = _ZNK3paf4View10FindWidgetEPKc(D_0003CDD8, D_0002ACEC);
+    temp_v0 = ((void **) ((paf::View *) (D_0003CDD8))->paf::View::FindWidget((char const*) (D_0002ACEC)));
     if (temp_v0 != NULL) {
         M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0x70)(temp_v0, 0x19, 3);
         M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0x70)(temp_v0, 7, 0x10);
     }
-    temp_v0_2 = _ZNK3paf4View10FindWidgetEPKc(D_0003CDD8, D_0002AD04);
+    temp_v0_2 = ((void **) ((paf::View *) (D_0003CDD8))->paf::View::FindWidget((char const*) (D_0002AD04)));
     if (temp_v0_2 != NULL) {
         M2C_FIELD(M2C_FIELD(temp_v0_2, void **, 0), M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0x70)(temp_v0_2, 0x19, 9);
         M2C_FIELD(temp_v0_2, s8 *, 0x1FD) = 0;
         M2C_FIELD(temp_v0_2, s8 *, 0x1FE) = 0;
-        _ZN3paf8PhWidget13UpdateCamerasEv(temp_v0_2);
+        ((paf::PhWidget *) (temp_v0_2))->paf::PhWidget::UpdateCameras();
     }
 }
 #endif
@@ -10051,17 +10051,17 @@ void func_0001EBF0(void) {
     struct Unk_vt_func_0001EBF0_temp_v0 **temp_v0;
     void **temp_v0_2;
 
-    temp_v0 = _ZNK3paf4View10FindWidgetEPKc(D_000308B8, (const char*) D_0002ACEC);
+    temp_v0 = ((void **) ((paf::View *) (D_000308B8))->paf::View::FindWidget((char const*) ((const char*) D_0002ACEC)));
     if (temp_v0 != NULL) {
         (*temp_v0)->unk70(temp_v0, 0x19, 3);
         (*temp_v0)->unk70(temp_v0, 7, 0x10);
     }
-    temp_v0_2 = _ZNK3paf4View10FindWidgetEPKc(D_000308B8, (const char*) D_0002AD04);
+    temp_v0_2 = ((void **) ((paf::View *) (D_000308B8))->paf::View::FindWidget((char const*) ((const char*) D_0002AD04)));
     if (temp_v0_2 != NULL) {
         M2C_FIELD(M2C_FIELD(temp_v0_2, void **, 0), M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0x70)(temp_v0_2, 0x19, 9);
         M2C_FIELD(temp_v0_2, s8 *, 0x1FD) = 0;
         M2C_FIELD(temp_v0_2, s8 *, 0x1FE) = 0;
-        _ZN3paf8PhWidget13UpdateCamerasEv(temp_v0_2);
+        ((paf::PhWidget *) (temp_v0_2))->paf::PhWidget::UpdateCameras();
     }
 }
 #endif
@@ -10629,8 +10629,8 @@ void func_0001FAAC(void) {
             D_0003CE0C = ((s32 (*)(s32)) D_000308D8)(D_000308E4);
         }
         if (D_0003CE10 == 0) {
-            temp_v0 = _Znwj(0x1C);
-            _ZN3paf11SurfacePoolC1EPviPKc(temp_v0, D_0003CE0C, 0x84800, 0);
+            temp_v0 = ((s32) operator new((unsigned int) (0x1C)));
+            new ((void *) (temp_v0)) paf::SurfacePool((void*) (D_0003CE0C), 0x84800, (char const*) (0));
             D_0003CE10 = temp_v0;
         }
     }
@@ -10648,8 +10648,8 @@ void func_0001FAAC(void) {
             D_000308E8 = ((s32 (*)(s32)) D_000308D8)(D_000308E4);
         }
         if (D_000308EC == 0) {
-            temp_v0 = _Znwj(0x1C);
-            _ZN3paf11SurfacePoolC1EPviPKc(temp_v0, D_000308E8, 0x84800, 0);
+            temp_v0 = ((s32) operator new((unsigned int) (0x1C)));
+            new ((void *) (temp_v0)) paf::SurfacePool((void*) (D_000308E8), 0x84800, (char const*) (0));
             D_000308EC = temp_v0;
         }
     }
@@ -10667,8 +10667,8 @@ void func_0001FAAC(void) {
             D_000308E8 = ((s32 (*)(s32)) D_000308D8)(D_000308E4);
         }
         if (D_000308EC == 0) {
-            temp_v0 = _Znwj(0x1C);
-            _ZN3paf11SurfacePoolC1EPviPKc(temp_v0, D_000308E8, 0x81400, 0);
+            temp_v0 = ((s32) operator new((unsigned int) (0x1C)));
+            new ((void *) (temp_v0)) paf::SurfacePool((void*) (D_000308E8), 0x81400, (char const*) (0));
             D_000308EC = temp_v0;
         }
     }
@@ -10752,28 +10752,28 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00020578);
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00011988(void *arg0) {
     if (arg0 != NULL) {
-        M2C_FIELD(arg0, s32 *, 0x94) = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B1F4);
-        M2C_FIELD(arg0, s32 *, 0x98) = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B200);
-        M2C_FIELD(arg0, s32 *, 0x9C) = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B20C);
-        M2C_FIELD(arg0, s32 *, 0xA0) = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B20C);
-        M2C_FIELD(arg0, s32 *, 0xA4) = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B218);
-        M2C_FIELD(arg0, s32 *, 0xA8) = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B20C);
-        M2C_FIELD(arg0, s32 *, 0xAC) = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B1F4);
-        M2C_FIELD(arg0, s32 *, 0xB0) = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B20C);
-        M2C_FIELD(arg0, s32 *, 0xB4) = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B200);
-        M2C_FIELD(arg0, s32 *, 0xB8) = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B200);
-        M2C_FIELD(arg0, s32 *, 0xBC) = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B200);
-        M2C_FIELD(arg0, s32 *, 0xC0) = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B1F4);
-        M2C_FIELD(arg0, s32 *, 0xC4) = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B20C);
-        M2C_FIELD(arg0, s32 *, 0xC8) = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B1F4);
-        M2C_FIELD(arg0, s32 *, 0xCC) = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B200);
-        M2C_FIELD(arg0, s32 *, 0xD0) = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B20C);
-        M2C_FIELD(arg0, s32 *, 0xD4) = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B1F4);
-        M2C_FIELD(arg0, s32 *, 0xD8) = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B200);
-        M2C_FIELD(arg0, s32 *, 0xDC) = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B20C);
-        M2C_FIELD(arg0, s32 *, 0xE0) = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B1F4);
-        M2C_FIELD(arg0, s32 *, 0xE4) = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B200);
-        M2C_FIELD(arg0, s32 *, 0xE8) = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B20C);
+        M2C_FIELD(arg0, s32 *, 0x94) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B1F4)));
+        M2C_FIELD(arg0, s32 *, 0x98) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B200)));
+        M2C_FIELD(arg0, s32 *, 0x9C) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
+        M2C_FIELD(arg0, s32 *, 0xA0) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
+        M2C_FIELD(arg0, s32 *, 0xA4) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B218)));
+        M2C_FIELD(arg0, s32 *, 0xA8) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
+        M2C_FIELD(arg0, s32 *, 0xAC) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B1F4)));
+        M2C_FIELD(arg0, s32 *, 0xB0) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
+        M2C_FIELD(arg0, s32 *, 0xB4) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B200)));
+        M2C_FIELD(arg0, s32 *, 0xB8) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B200)));
+        M2C_FIELD(arg0, s32 *, 0xBC) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B200)));
+        M2C_FIELD(arg0, s32 *, 0xC0) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B1F4)));
+        M2C_FIELD(arg0, s32 *, 0xC4) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
+        M2C_FIELD(arg0, s32 *, 0xC8) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B1F4)));
+        M2C_FIELD(arg0, s32 *, 0xCC) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B200)));
+        M2C_FIELD(arg0, s32 *, 0xD0) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
+        M2C_FIELD(arg0, s32 *, 0xD4) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B1F4)));
+        M2C_FIELD(arg0, s32 *, 0xD8) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B200)));
+        M2C_FIELD(arg0, s32 *, 0xDC) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
+        M2C_FIELD(arg0, s32 *, 0xE0) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B1F4)));
+        M2C_FIELD(arg0, s32 *, 0xE4) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B200)));
+        M2C_FIELD(arg0, s32 *, 0xE8) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
     }
 }
 #endif
@@ -10785,28 +10785,28 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00011988);
 #if FW_VERSION < 103
 void func_00011988(void *arg0) {
     if (arg0 != NULL) {
-        M2C_FIELD(arg0, s32 *, 0x90) = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B1F4);
-        M2C_FIELD(arg0, s32 *, 0x94) = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B200);
-        M2C_FIELD(arg0, s32 *, 0x98) = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B20C);
-        M2C_FIELD(arg0, s32 *, 0x9C) = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B20C);
-        M2C_FIELD(arg0, s32 *, 0xA0) = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B218);
-        M2C_FIELD(arg0, s32 *, 0xA4) = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B20C);
-        M2C_FIELD(arg0, s32 *, 0xA8) = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B1F4);
-        M2C_FIELD(arg0, s32 *, 0xAC) = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B20C);
-        M2C_FIELD(arg0, s32 *, 0xB0) = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B200);
-        M2C_FIELD(arg0, s32 *, 0xB4) = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B200);
-        M2C_FIELD(arg0, s32 *, 0xB8) = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B200);
-        M2C_FIELD(arg0, s32 *, 0xBC) = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B1F4);
-        M2C_FIELD(arg0, s32 *, 0xC0) = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B20C);
-        M2C_FIELD(arg0, s32 *, 0xC4) = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B1F4);
-        M2C_FIELD(arg0, s32 *, 0xC8) = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B200);
-        M2C_FIELD(arg0, s32 *, 0xCC) = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B20C);
-        M2C_FIELD(arg0, s32 *, 0xD0) = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B1F4);
-        M2C_FIELD(arg0, s32 *, 0xD4) = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B200);
-        M2C_FIELD(arg0, s32 *, 0xD8) = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B20C);
-        M2C_FIELD(arg0, s32 *, 0xDC) = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B1F4);
-        M2C_FIELD(arg0, s32 *, 0xE0) = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B200);
-        M2C_FIELD(arg0, s32 *, 0xE4) = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B20C);
+        M2C_FIELD(arg0, s32 *, 0x90) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B1F4)));
+        M2C_FIELD(arg0, s32 *, 0x94) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B200)));
+        M2C_FIELD(arg0, s32 *, 0x98) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
+        M2C_FIELD(arg0, s32 *, 0x9C) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
+        M2C_FIELD(arg0, s32 *, 0xA0) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B218)));
+        M2C_FIELD(arg0, s32 *, 0xA4) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
+        M2C_FIELD(arg0, s32 *, 0xA8) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B1F4)));
+        M2C_FIELD(arg0, s32 *, 0xAC) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
+        M2C_FIELD(arg0, s32 *, 0xB0) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B200)));
+        M2C_FIELD(arg0, s32 *, 0xB4) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B200)));
+        M2C_FIELD(arg0, s32 *, 0xB8) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B200)));
+        M2C_FIELD(arg0, s32 *, 0xBC) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B1F4)));
+        M2C_FIELD(arg0, s32 *, 0xC0) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
+        M2C_FIELD(arg0, s32 *, 0xC4) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B1F4)));
+        M2C_FIELD(arg0, s32 *, 0xC8) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B200)));
+        M2C_FIELD(arg0, s32 *, 0xCC) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
+        M2C_FIELD(arg0, s32 *, 0xD0) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B1F4)));
+        M2C_FIELD(arg0, s32 *, 0xD4) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B200)));
+        M2C_FIELD(arg0, s32 *, 0xD8) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
+        M2C_FIELD(arg0, s32 *, 0xDC) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B1F4)));
+        M2C_FIELD(arg0, s32 *, 0xE0) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B200)));
+        M2C_FIELD(arg0, s32 *, 0xE4) = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
     }
 }
 #endif
@@ -10814,28 +10814,28 @@ void func_00011988(void *arg0) {
 #if FW_VERSION >= 350
 void func_00020944(struct Unk_func_00020944_0 *arg0) {
     if (arg0 != NULL) {
-        arg0->unk98 = _ZN3paf4View8GetSoundEPKc(D_0003CDD4, &D_0002B1F4);
-        arg0->unk9C = _ZN3paf4View8GetSoundEPKc(D_0003CDD4, &D_0002B200);
-        arg0->unkA0 = _ZN3paf4View8GetSoundEPKc(D_0003CDD4, &D_0002B20C);
-        arg0->unkA4 = _ZN3paf4View8GetSoundEPKc(D_0003CDD4, &D_0002B20C);
-        arg0->unkA8 = _ZN3paf4View8GetSoundEPKc(D_0003CDD4, &D_0002B218);
-        arg0->unkAC = _ZN3paf4View8GetSoundEPKc(D_0003CDD4, &D_0002B20C);
-        arg0->unkB0 = _ZN3paf4View8GetSoundEPKc(D_0003CDD4, &D_0002B1F4);
-        arg0->unkB4 = _ZN3paf4View8GetSoundEPKc(D_0003CDD4, &D_0002B20C);
-        arg0->unkB8 = _ZN3paf4View8GetSoundEPKc(D_0003CDD4, &D_0002B200);
-        arg0->unkBC = _ZN3paf4View8GetSoundEPKc(D_0003CDD4, &D_0002B200);
-        arg0->unkC0 = _ZN3paf4View8GetSoundEPKc(D_0003CDD4, &D_0002B200);
-        arg0->unkC4 = _ZN3paf4View8GetSoundEPKc(D_0003CDD4, &D_0002B1F4);
-        arg0->unkC8 = _ZN3paf4View8GetSoundEPKc(D_0003CDD4, &D_0002B20C);
-        arg0->unkCC = _ZN3paf4View8GetSoundEPKc(D_0003CDD4, &D_0002B1F4);
-        arg0->unkD0 = _ZN3paf4View8GetSoundEPKc(D_0003CDD4, &D_0002B200);
-        arg0->unkD4 = _ZN3paf4View8GetSoundEPKc(D_0003CDD4, &D_0002B20C);
-        arg0->unkD8 = _ZN3paf4View8GetSoundEPKc(D_0003CDD4, &D_0002B1F4);
-        arg0->unkDC = _ZN3paf4View8GetSoundEPKc(D_0003CDD4, &D_0002B200);
-        arg0->unkE0 = _ZN3paf4View8GetSoundEPKc(D_0003CDD4, &D_0002B20C);
-        arg0->unkE4 = _ZN3paf4View8GetSoundEPKc(D_0003CDD4, &D_0002B1F4);
-        arg0->unkE8 = _ZN3paf4View8GetSoundEPKc(D_0003CDD4, &D_0002B200);
-        arg0->unkEC = _ZN3paf4View8GetSoundEPKc(D_0003CDD4, &D_0002B20C);
+        arg0->unk98 = ((s32) ((paf::View *) (D_0003CDD4))->paf::View::GetSound((char const*) (&D_0002B1F4)));
+        arg0->unk9C = ((s32) ((paf::View *) (D_0003CDD4))->paf::View::GetSound((char const*) (&D_0002B200)));
+        arg0->unkA0 = ((s32) ((paf::View *) (D_0003CDD4))->paf::View::GetSound((char const*) (&D_0002B20C)));
+        arg0->unkA4 = ((s32) ((paf::View *) (D_0003CDD4))->paf::View::GetSound((char const*) (&D_0002B20C)));
+        arg0->unkA8 = ((s32) ((paf::View *) (D_0003CDD4))->paf::View::GetSound((char const*) (&D_0002B218)));
+        arg0->unkAC = ((s32) ((paf::View *) (D_0003CDD4))->paf::View::GetSound((char const*) (&D_0002B20C)));
+        arg0->unkB0 = ((s32) ((paf::View *) (D_0003CDD4))->paf::View::GetSound((char const*) (&D_0002B1F4)));
+        arg0->unkB4 = ((s32) ((paf::View *) (D_0003CDD4))->paf::View::GetSound((char const*) (&D_0002B20C)));
+        arg0->unkB8 = ((s32) ((paf::View *) (D_0003CDD4))->paf::View::GetSound((char const*) (&D_0002B200)));
+        arg0->unkBC = ((s32) ((paf::View *) (D_0003CDD4))->paf::View::GetSound((char const*) (&D_0002B200)));
+        arg0->unkC0 = ((s32) ((paf::View *) (D_0003CDD4))->paf::View::GetSound((char const*) (&D_0002B200)));
+        arg0->unkC4 = ((s32) ((paf::View *) (D_0003CDD4))->paf::View::GetSound((char const*) (&D_0002B1F4)));
+        arg0->unkC8 = ((s32) ((paf::View *) (D_0003CDD4))->paf::View::GetSound((char const*) (&D_0002B20C)));
+        arg0->unkCC = ((s32) ((paf::View *) (D_0003CDD4))->paf::View::GetSound((char const*) (&D_0002B1F4)));
+        arg0->unkD0 = ((s32) ((paf::View *) (D_0003CDD4))->paf::View::GetSound((char const*) (&D_0002B200)));
+        arg0->unkD4 = ((s32) ((paf::View *) (D_0003CDD4))->paf::View::GetSound((char const*) (&D_0002B20C)));
+        arg0->unkD8 = ((s32) ((paf::View *) (D_0003CDD4))->paf::View::GetSound((char const*) (&D_0002B1F4)));
+        arg0->unkDC = ((s32) ((paf::View *) (D_0003CDD4))->paf::View::GetSound((char const*) (&D_0002B200)));
+        arg0->unkE0 = ((s32) ((paf::View *) (D_0003CDD4))->paf::View::GetSound((char const*) (&D_0002B20C)));
+        arg0->unkE4 = ((s32) ((paf::View *) (D_0003CDD4))->paf::View::GetSound((char const*) (&D_0002B1F4)));
+        arg0->unkE8 = ((s32) ((paf::View *) (D_0003CDD4))->paf::View::GetSound((char const*) (&D_0002B200)));
+        arg0->unkEC = ((s32) ((paf::View *) (D_0003CDD4))->paf::View::GetSound((char const*) (&D_0002B20C)));
     }
 }
 #endif
@@ -10843,28 +10843,28 @@ void func_00020944(struct Unk_func_00020944_0 *arg0) {
 #if FW_VERSION >= 201 && FW_VERSION < 350
 void func_00020944(struct Unk_func_00020944_0 *arg0) {
     if (arg0 != NULL) {
-        arg0->unk98 = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B1F4);
-        arg0->unk9C = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B200);
-        arg0->unkA0 = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B20C);
-        arg0->unkA4 = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B20C);
-        arg0->unkA8 = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B218);
-        arg0->unkAC = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B20C);
-        arg0->unkB0 = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B1F4);
-        arg0->unkB4 = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B20C);
-        arg0->unkB8 = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B200);
-        arg0->unkBC = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B200);
-        arg0->unkC0 = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B200);
-        arg0->unkC4 = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B1F4);
-        arg0->unkC8 = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B20C);
-        arg0->unkCC = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B1F4);
-        arg0->unkD0 = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B200);
-        arg0->unkD4 = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B20C);
-        arg0->unkD8 = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B1F4);
-        arg0->unkDC = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B200);
-        arg0->unkE0 = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B20C);
-        arg0->unkE4 = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B1F4);
-        arg0->unkE8 = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B200);
-        arg0->unkEC = _ZN3paf4View8GetSoundEPKc(D_000308B4, &D_0002B20C);
+        arg0->unk98 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B1F4)));
+        arg0->unk9C = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B200)));
+        arg0->unkA0 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
+        arg0->unkA4 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
+        arg0->unkA8 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B218)));
+        arg0->unkAC = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
+        arg0->unkB0 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B1F4)));
+        arg0->unkB4 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
+        arg0->unkB8 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B200)));
+        arg0->unkBC = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B200)));
+        arg0->unkC0 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B200)));
+        arg0->unkC4 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B1F4)));
+        arg0->unkC8 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
+        arg0->unkCC = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B1F4)));
+        arg0->unkD0 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B200)));
+        arg0->unkD4 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
+        arg0->unkD8 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B1F4)));
+        arg0->unkDC = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B200)));
+        arg0->unkE0 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
+        arg0->unkE4 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B1F4)));
+        arg0->unkE8 = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B200)));
+        arg0->unkEC = ((s32) ((paf::View *) (D_000308B4))->paf::View::GetSound((char const*) (&D_0002B20C)));
     }
 }
 #endif
@@ -10926,7 +10926,7 @@ s32 *func_00012094(s32 *arg0) {
     void **temp_v0;
 
     func_00013700(arg0, 0);
-    temp_v0 = _ZNK3paf4View10FindWidgetEPKc(D_000308BC, (const char*) &D_00018CA0);
+    temp_v0 = ((void **) ((paf::View *) (D_000308BC))->paf::View::FindWidget((char const*) ((const char*) &D_00018CA0)));
     if (temp_v0 != NULL) {
         M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, s32 *, M2C_UNK), 0xAC)(temp_v0, arg0, 0);
     }
@@ -10943,7 +10943,7 @@ s32 *func_00012094(s32 *arg0) {
     void **temp_v0;
 
     func_0000F360(arg0, 0);
-    temp_v0 = _ZNK3paf4View10FindWidgetEPKc(D_000308BC, (const char*) &D_00018CA0);
+    temp_v0 = ((void **) ((paf::View *) (D_000308BC))->paf::View::FindWidget((char const*) ((const char*) &D_00018CA0)));
     if (temp_v0 != NULL) {
         M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, s32 *, M2C_UNK), 0xAC)(temp_v0, arg0, 0);
     }
@@ -10964,7 +10964,7 @@ s32 *func_0002129C(s32 *arg0) {
     void **temp_v0;
 
     func_00009464(arg0, 0);
-    temp_v0 = _ZNK3paf4View10FindWidgetEPKc(D_0003CDDC, D_0002B25C);
+    temp_v0 = ((void **) ((paf::View *) (D_0003CDDC))->paf::View::FindWidget((char const*) (D_0002B25C)));
     if (temp_v0 != NULL) {
         M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, s32 *, M2C_UNK), 0xB0)(temp_v0, arg0, 0);
     }
@@ -10977,7 +10977,7 @@ s32 *func_0002129C(s32 *arg0) {
     struct Unk_vt_func_0002129C_temp_v0 **temp_v0;
 
     func_00009464(arg0, 0);
-    temp_v0 = _ZNK3paf4View10FindWidgetEPKc(D_000308BC, (const char*) D_0002B25C);
+    temp_v0 = ((void **) ((paf::View *) (D_000308BC))->paf::View::FindWidget((char const*) ((const char*) D_0002B25C)));
     if (temp_v0 != NULL) {
         (*temp_v0)->unkB0(temp_v0, arg0, 0);
     }
@@ -11264,32 +11264,32 @@ s32 func_000139D0(void) {
         if (temp_s0 == 0) {
 
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0);
-            _ZdlPv(temp_s0);
+            ((paf::Module *) (temp_s0))->paf::Module::~Module();
+            operator delete((void *) (temp_s0));
         }
         temp_s0_2 = D_00021258;
         D_0002124C = 0;
         if (temp_s0_2 == 0) {
 
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0_2);
-            _ZdlPv(temp_s0_2);
+            ((paf::Module *) (temp_s0_2))->paf::Module::~Module();
+            operator delete((void *) (temp_s0_2));
         }
         temp_s0_3 = D_00021254;
         D_00021258 = 0;
         if (temp_s0_3 == 0) {
 
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0_3);
-            _ZdlPv(temp_s0_3);
+            ((paf::Module *) (temp_s0_3))->paf::Module::~Module();
+            operator delete((void *) (temp_s0_3));
         }
         temp_s0_4 = D_00021250;
         D_00021254 = 0;
         if (temp_s0_4 == 0) {
             D_00021250 = 0;
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0_4);
-            _ZdlPv(temp_s0_4);
+            ((paf::Module *) (temp_s0_4))->paf::Module::~Module();
+            operator delete((void *) (temp_s0_4));
             D_00021250 = 0;
         }
     }
@@ -11320,32 +11320,32 @@ s32 func_000139D0(void) {
         if (temp_s0 == 0) {
 
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0);
-            _ZdlPv(temp_s0);
+            ((paf::Module *) (temp_s0))->paf::Module::~Module();
+            operator delete((void *) (temp_s0));
         }
         temp_s0_2 = D_00020EA8;
         D_00020E9C = 0;
         if (temp_s0_2 == 0) {
 
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0_2);
-            _ZdlPv(temp_s0_2);
+            ((paf::Module *) (temp_s0_2))->paf::Module::~Module();
+            operator delete((void *) (temp_s0_2));
         }
         temp_s0_3 = D_00020EA4;
         D_00020EA8 = 0;
         if (temp_s0_3 == 0) {
 
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0_3);
-            _ZdlPv(temp_s0_3);
+            ((paf::Module *) (temp_s0_3))->paf::Module::~Module();
+            operator delete((void *) (temp_s0_3));
         }
         temp_s0_4 = D_00020EA0;
         D_00020EA4 = 0;
         if (temp_s0_4 == 0) {
             D_00020EA0 = 0;
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0_4);
-            _ZdlPv(temp_s0_4);
+            ((paf::Module *) (temp_s0_4))->paf::Module::~Module();
+            operator delete((void *) (temp_s0_4));
             D_00020EA0 = 0;
         }
     }
@@ -11376,32 +11376,32 @@ s32 func_000139D0(void) {
         if (temp_s0 == 0) {
 
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0);
-            _ZdlPv(temp_s0);
+            ((paf::Module *) (temp_s0))->paf::Module::~Module();
+            operator delete((void *) (temp_s0));
         }
         temp_s0_2 = D_00020F98;
         D_00020F8C = 0;
         if (temp_s0_2 == 0) {
 
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0_2);
-            _ZdlPv(temp_s0_2);
+            ((paf::Module *) (temp_s0_2))->paf::Module::~Module();
+            operator delete((void *) (temp_s0_2));
         }
         temp_s0_3 = D_00020F94;
         D_00020F98 = 0;
         if (temp_s0_3 == 0) {
 
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0_3);
-            _ZdlPv(temp_s0_3);
+            ((paf::Module *) (temp_s0_3))->paf::Module::~Module();
+            operator delete((void *) (temp_s0_3));
         }
         temp_s0_4 = D_00020F90;
         D_00020F94 = 0;
         if (temp_s0_4 == 0) {
             D_00020F90 = 0;
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0_4);
-            _ZdlPv(temp_s0_4);
+            ((paf::Module *) (temp_s0_4))->paf::Module::~Module();
+            operator delete((void *) (temp_s0_4));
             D_00020F90 = 0;
         }
     }
@@ -11432,32 +11432,32 @@ s32 func_000139D0(void) {
         if (temp_s0 == 0) {
 
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0);
-            _ZdlPv(temp_s0);
+            ((paf::Module *) (temp_s0))->paf::Module::~Module();
+            operator delete((void *) (temp_s0));
         }
         temp_s0_2 = D_0001DFF8;
         D_0001DFEC = 0;
         if (temp_s0_2 == 0) {
 
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0_2);
-            _ZdlPv(temp_s0_2);
+            ((paf::Module *) (temp_s0_2))->paf::Module::~Module();
+            operator delete((void *) (temp_s0_2));
         }
         temp_s0_3 = D_0001DFF4;
         D_0001DFF8 = 0;
         if (temp_s0_3 == 0) {
 
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0_3);
-            _ZdlPv(temp_s0_3);
+            ((paf::Module *) (temp_s0_3))->paf::Module::~Module();
+            operator delete((void *) (temp_s0_3));
         }
         temp_s0_4 = D_0001DFF0;
         D_0001DFF4 = 0;
         if (temp_s0_4 == 0) {
             D_0001DFF0 = 0;
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0_4);
-            _ZdlPv(temp_s0_4);
+            ((paf::Module *) (temp_s0_4))->paf::Module::~Module();
+            operator delete((void *) (temp_s0_4));
             D_0001DFF0 = 0;
         }
     }
@@ -11492,32 +11492,32 @@ s32 func_000139D0(void) {
         if (temp_s0 == 0) {
 
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0);
-            _ZdlPv(temp_s0);
+            ((paf::Module *) (temp_s0))->paf::Module::~Module();
+            operator delete((void *) (temp_s0));
         }
         temp_s0_2 = D_0001AA7C;
         D_0001AA70 = 0;
         if (temp_s0_2 == 0) {
 
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0_2);
-            _ZdlPv(temp_s0_2);
+            ((paf::Module *) (temp_s0_2))->paf::Module::~Module();
+            operator delete((void *) (temp_s0_2));
         }
         temp_s0_3 = D_0001AA78;
         D_0001AA7C = 0;
         if (temp_s0_3 == 0) {
 
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0_3);
-            _ZdlPv(temp_s0_3);
+            ((paf::Module *) (temp_s0_3))->paf::Module::~Module();
+            operator delete((void *) (temp_s0_3));
         }
         temp_s0_4 = D_0001AA74;
         D_0001AA78 = 0;
         if (temp_s0_4 == 0) {
             D_0001AA74 = 0;
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0_4);
-            _ZdlPv(temp_s0_4);
+            ((paf::Module *) (temp_s0_4))->paf::Module::~Module();
+            operator delete((void *) (temp_s0_4));
             D_0001AA74 = 0;
         }
     }
@@ -11548,32 +11548,32 @@ s32 func_00022FC4(void) {
         if (temp_s0 == 0) {
 
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0);
-            _ZdlPv(temp_s0);
+            ((paf::Module *) (temp_s0))->paf::Module::~Module();
+            operator delete((void *) (temp_s0));
         }
         temp_s0_2 = D_0003A7DC;
         D_0003A7D0 = 0;
         if (temp_s0_2 == 0) {
 
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0_2);
-            _ZdlPv(temp_s0_2);
+            ((paf::Module *) (temp_s0_2))->paf::Module::~Module();
+            operator delete((void *) (temp_s0_2));
         }
         temp_s0_3 = D_0003A7D8;
         D_0003A7DC = 0;
         if (temp_s0_3 == 0) {
 
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0_3);
-            _ZdlPv(temp_s0_3);
+            ((paf::Module *) (temp_s0_3))->paf::Module::~Module();
+            operator delete((void *) (temp_s0_3));
         }
         temp_s0_4 = D_0003A7D4;
         D_0003A7D8 = 0;
         if (temp_s0_4 == 0) {
             D_0003A7D4 = 0;
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0_4);
-            _ZdlPv(temp_s0_4);
+            ((paf::Module *) (temp_s0_4))->paf::Module::~Module();
+            operator delete((void *) (temp_s0_4));
             D_0003A7D4 = 0;
         }
     }
@@ -11604,32 +11604,32 @@ s32 func_00022FC4(void) {
         if (temp_s0 == 0) {
 
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0);
-            _ZdlPv(temp_s0);
+            ((paf::Module *) (temp_s0))->paf::Module::~Module();
+            operator delete((void *) (temp_s0));
         }
         temp_s0_2 = D_0003A61C;
         D_0003A610 = 0;
         if (temp_s0_2 == 0) {
 
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0_2);
-            _ZdlPv(temp_s0_2);
+            ((paf::Module *) (temp_s0_2))->paf::Module::~Module();
+            operator delete((void *) (temp_s0_2));
         }
         temp_s0_3 = D_0003A618;
         D_0003A61C = 0;
         if (temp_s0_3 == 0) {
 
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0_3);
-            _ZdlPv(temp_s0_3);
+            ((paf::Module *) (temp_s0_3))->paf::Module::~Module();
+            operator delete((void *) (temp_s0_3));
         }
         temp_s0_4 = D_0003A614;
         D_0003A618 = 0;
         if (temp_s0_4 == 0) {
             D_0003A614 = 0;
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0_4);
-            _ZdlPv(temp_s0_4);
+            ((paf::Module *) (temp_s0_4))->paf::Module::~Module();
+            operator delete((void *) (temp_s0_4));
             D_0003A614 = 0;
         }
     }
@@ -11664,32 +11664,32 @@ s32 func_00022FC4(void) {
         if (temp_s0 == 0) {
 
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0);
-            _ZdlPv(temp_s0);
+            ((paf::Module *) (temp_s0))->paf::Module::~Module();
+            operator delete((void *) (temp_s0));
         }
         temp_s0_2 = D_0003CF04;
         D_0003CEF8 = 0;
         if (temp_s0_2 == 0) {
 
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0_2);
-            _ZdlPv(temp_s0_2);
+            ((paf::Module *) (temp_s0_2))->paf::Module::~Module();
+            operator delete((void *) (temp_s0_2));
         }
         temp_s0_3 = D_0003CF00;
         D_0003CF04 = 0;
         if (temp_s0_3 == 0) {
 
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0_3);
-            _ZdlPv(temp_s0_3);
+            ((paf::Module *) (temp_s0_3))->paf::Module::~Module();
+            operator delete((void *) (temp_s0_3));
         }
         temp_s0_4 = D_0003CEFC;
         D_0003CF00 = 0;
         if (temp_s0_4 == 0) {
             D_0003CEFC = 0;
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0_4);
-            _ZdlPv(temp_s0_4);
+            ((paf::Module *) (temp_s0_4))->paf::Module::~Module();
+            operator delete((void *) (temp_s0_4));
             D_0003CEFC = 0;
         }
     }
@@ -11720,32 +11720,32 @@ s32 func_00022FC4(void) {
         if (temp_s0 == 0) {
 
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0);
-            _ZdlPv(temp_s0);
+            ((paf::Module *) (temp_s0))->paf::Module::~Module();
+            operator delete((void *) (temp_s0));
         }
         temp_s0_2 = D_0003A608;
         D_0003A5FC = 0;
         if (temp_s0_2 == 0) {
 
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0_2);
-            _ZdlPv(temp_s0_2);
+            ((paf::Module *) (temp_s0_2))->paf::Module::~Module();
+            operator delete((void *) (temp_s0_2));
         }
         temp_s0_3 = D_0003A604;
         D_0003A608 = 0;
         if (temp_s0_3 == 0) {
 
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0_3);
-            _ZdlPv(temp_s0_3);
+            ((paf::Module *) (temp_s0_3))->paf::Module::~Module();
+            operator delete((void *) (temp_s0_3));
         }
         temp_s0_4 = D_0003A600;
         D_0003A604 = 0;
         if (temp_s0_4 == 0) {
             D_0003A600 = 0;
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0_4);
-            _ZdlPv(temp_s0_4);
+            ((paf::Module *) (temp_s0_4))->paf::Module::~Module();
+            operator delete((void *) (temp_s0_4));
             D_0003A600 = 0;
         }
     }
@@ -11776,32 +11776,32 @@ s32 func_00022FC4(void) {
         if (temp_s0 == 0) {
 
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0);
-            _ZdlPv(temp_s0);
+            ((paf::Module *) (temp_s0))->paf::Module::~Module();
+            operator delete((void *) (temp_s0));
         }
         temp_s0_2 = D_0003A3A4;
         D_0003A398 = 0;
         if (temp_s0_2 == 0) {
 
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0_2);
-            _ZdlPv(temp_s0_2);
+            ((paf::Module *) (temp_s0_2))->paf::Module::~Module();
+            operator delete((void *) (temp_s0_2));
         }
         temp_s0_3 = D_0003A3A0;
         D_0003A3A4 = 0;
         if (temp_s0_3 == 0) {
 
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0_3);
-            _ZdlPv(temp_s0_3);
+            ((paf::Module *) (temp_s0_3))->paf::Module::~Module();
+            operator delete((void *) (temp_s0_3));
         }
         temp_s0_4 = D_0003A39C;
         D_0003A3A0 = 0;
         if (temp_s0_4 == 0) {
             D_0003A39C = 0;
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0_4);
-            _ZdlPv(temp_s0_4);
+            ((paf::Module *) (temp_s0_4))->paf::Module::~Module();
+            operator delete((void *) (temp_s0_4));
             D_0003A39C = 0;
         }
     }
@@ -11832,32 +11832,32 @@ s32 func_00022FC4(void) {
         if (temp_s0 == 0) {
 
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0);
-            _ZdlPv(temp_s0);
+            ((paf::Module *) (temp_s0))->paf::Module::~Module();
+            operator delete((void *) (temp_s0));
         }
         temp_s0_2 = D_00034EC0;
         D_00034EB4 = 0;
         if (temp_s0_2 == 0) {
 
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0_2);
-            _ZdlPv(temp_s0_2);
+            ((paf::Module *) (temp_s0_2))->paf::Module::~Module();
+            operator delete((void *) (temp_s0_2));
         }
         temp_s0_3 = D_00034EBC;
         D_00034EC0 = 0;
         if (temp_s0_3 == 0) {
 
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0_3);
-            _ZdlPv(temp_s0_3);
+            ((paf::Module *) (temp_s0_3))->paf::Module::~Module();
+            operator delete((void *) (temp_s0_3));
         }
         temp_s0_4 = D_00034EB8;
         D_00034EBC = 0;
         if (temp_s0_4 == 0) {
             D_00034EB8 = 0;
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0_4);
-            _ZdlPv(temp_s0_4);
+            ((paf::Module *) (temp_s0_4))->paf::Module::~Module();
+            operator delete((void *) (temp_s0_4));
             D_00034EB8 = 0;
         }
     }
@@ -11888,32 +11888,32 @@ s32 func_00022FC4(void) {
         if (temp_s0 == 0) {
 
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0);
-            _ZdlPv(temp_s0);
+            ((paf::Module *) (temp_s0))->paf::Module::~Module();
+            operator delete((void *) (temp_s0));
         }
         temp_s0_2 = D_00033990;
         D_00033984 = 0;
         if (temp_s0_2 == 0) {
 
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0_2);
-            _ZdlPv(temp_s0_2);
+            ((paf::Module *) (temp_s0_2))->paf::Module::~Module();
+            operator delete((void *) (temp_s0_2));
         }
         temp_s0_3 = D_0003398C;
         D_00033990 = 0;
         if (temp_s0_3 == 0) {
 
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0_3);
-            _ZdlPv(temp_s0_3);
+            ((paf::Module *) (temp_s0_3))->paf::Module::~Module();
+            operator delete((void *) (temp_s0_3));
         }
         temp_s0_4 = D_00033988;
         D_0003398C = 0;
         if (temp_s0_4 == 0) {
             D_00033988 = 0;
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0_4);
-            _ZdlPv(temp_s0_4);
+            ((paf::Module *) (temp_s0_4))->paf::Module::~Module();
+            operator delete((void *) (temp_s0_4));
             D_00033988 = 0;
         }
     }
@@ -11944,32 +11944,32 @@ s32 func_00022FC4(void) {
         if (temp_s0 == 0) {
 
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0);
-            _ZdlPv(temp_s0);
+            ((paf::Module *) (temp_s0))->paf::Module::~Module();
+            operator delete((void *) (temp_s0));
         }
         temp_s0_2 = D_00033508;
         D_000334FC = 0;
         if (temp_s0_2 == 0) {
 
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0_2);
-            _ZdlPv(temp_s0_2);
+            ((paf::Module *) (temp_s0_2))->paf::Module::~Module();
+            operator delete((void *) (temp_s0_2));
         }
         temp_s0_3 = D_00033504;
         D_00033508 = 0;
         if (temp_s0_3 == 0) {
 
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0_3);
-            _ZdlPv(temp_s0_3);
+            ((paf::Module *) (temp_s0_3))->paf::Module::~Module();
+            operator delete((void *) (temp_s0_3));
         }
         temp_s0_4 = D_00033500;
         D_00033504 = 0;
         if (temp_s0_4 == 0) {
             D_00033500 = 0;
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0_4);
-            _ZdlPv(temp_s0_4);
+            ((paf::Module *) (temp_s0_4))->paf::Module::~Module();
+            operator delete((void *) (temp_s0_4));
             D_00033500 = 0;
         }
     }
@@ -12000,32 +12000,32 @@ s32 func_00022FC4(void) {
         if (temp_s0 == 0) {
 
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0);
-            _ZdlPv(temp_s0);
+            ((paf::Module *) (temp_s0))->paf::Module::~Module();
+            operator delete((void *) (temp_s0));
         }
         temp_s0_2 = D_00032424;
         D_00032418 = 0;
         if (temp_s0_2 == 0) {
 
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0_2);
-            _ZdlPv(temp_s0_2);
+            ((paf::Module *) (temp_s0_2))->paf::Module::~Module();
+            operator delete((void *) (temp_s0_2));
         }
         temp_s0_3 = D_00032420;
         D_00032424 = 0;
         if (temp_s0_3 == 0) {
 
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0_3);
-            _ZdlPv(temp_s0_3);
+            ((paf::Module *) (temp_s0_3))->paf::Module::~Module();
+            operator delete((void *) (temp_s0_3));
         }
         temp_s0_4 = D_0003241C;
         D_00032420 = 0;
         if (temp_s0_4 == 0) {
             D_0003241C = 0;
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0_4);
-            _ZdlPv(temp_s0_4);
+            ((paf::Module *) (temp_s0_4))->paf::Module::~Module();
+            operator delete((void *) (temp_s0_4));
             D_0003241C = 0;
         }
     }
@@ -12056,32 +12056,32 @@ s32 func_00022FC4(void) {
         if (temp_s0 == 0) {
 
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0);
-            _ZdlPv(temp_s0);
+            ((paf::Module *) (temp_s0))->paf::Module::~Module();
+            operator delete((void *) (temp_s0));
         }
         temp_s0_2 = D_00031B74;
         D_00031B68 = 0;
         if (temp_s0_2 == 0) {
 
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0_2);
-            _ZdlPv(temp_s0_2);
+            ((paf::Module *) (temp_s0_2))->paf::Module::~Module();
+            operator delete((void *) (temp_s0_2));
         }
         temp_s0_3 = D_00031B70;
         D_00031B74 = 0;
         if (temp_s0_3 == 0) {
 
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0_3);
-            _ZdlPv(temp_s0_3);
+            ((paf::Module *) (temp_s0_3))->paf::Module::~Module();
+            operator delete((void *) (temp_s0_3));
         }
         temp_s0_4 = D_00031B6C;
         D_00031B70 = 0;
         if (temp_s0_4 == 0) {
             D_00031B6C = 0;
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0_4);
-            _ZdlPv(temp_s0_4);
+            ((paf::Module *) (temp_s0_4))->paf::Module::~Module();
+            operator delete((void *) (temp_s0_4));
             D_00031B6C = 0;
         }
     }
@@ -12112,32 +12112,32 @@ s32 func_00022FC4(void) {
         if (temp_s0 == 0) {
 
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0);
-            _ZdlPv(temp_s0);
+            ((paf::Module *) (temp_s0))->paf::Module::~Module();
+            operator delete((void *) (temp_s0));
         }
         temp_s0_2 = D_000309C4;
         D_000309B8 = 0;
         if (temp_s0_2 == 0) {
 
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0_2);
-            _ZdlPv(temp_s0_2);
+            ((paf::Module *) (temp_s0_2))->paf::Module::~Module();
+            operator delete((void *) (temp_s0_2));
         }
         temp_s0_3 = D_000309C0;
         D_000309C4 = 0;
         if (temp_s0_3 == 0) {
 
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0_3);
-            _ZdlPv(temp_s0_3);
+            ((paf::Module *) (temp_s0_3))->paf::Module::~Module();
+            operator delete((void *) (temp_s0_3));
         }
         temp_s0_4 = D_000309BC;
         D_000309C0 = 0;
         if (temp_s0_4 == 0) {
             D_000309BC = 0;
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0_4);
-            _ZdlPv(temp_s0_4);
+            ((paf::Module *) (temp_s0_4))->paf::Module::~Module();
+            operator delete((void *) (temp_s0_4));
             D_000309BC = 0;
         }
     }
@@ -12301,7 +12301,7 @@ INCLUDE_ASM("nonmatchings/vshmain", _ZN11PageManager5ClearEv);
 #if FW_VERSION >= 201 && FW_VERSION < 350
 void PageManager::Clear() {
     struct Unk_vsh_7ADF6A69_0 *arg0 = (struct Unk_vsh_7ADF6A69_0 *) this;
-    _ZN3paf4View12PageCloseAllEv(arg0->unk4);
+    ((paf::View *) (arg0->unk4))->paf::View::PageCloseAll();
     arg0->unk1C = 0;
     func_00023B28((u8 *)arg0 + 0x20);
 }
@@ -12358,7 +12358,7 @@ void func_00023DDC(M2C_UNK **arg0) {
 void func_00023E04(M2C_UNK **arg0) {
     *arg0 = &D_0002B928;
     func_0000E07C((u8 *) arg0 + 0x20);
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 
 #if FW_VERSION < 201
@@ -12421,11 +12421,11 @@ s32 func_00023E70(struct Unk_func_00023E70_0 *arg0) {
 
 #if FW_VERSION < 350
 void func_00023E78(void *arg0, s32 *arg1) {
-    _ZN3paf4View8PageOpenEPKcii(M2C_FIELD(arg0, s32 *, 4), (s32) arg1, 0, 0);
+    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageOpen((char const*) ((s32) arg1), 0, 0);
 }
 #else
 void func_00023E78(void *arg0, s32 *arg1) {
-    _ZN3paf4View8PageOpenEPKcii(M2C_FIELD(arg0, s32 *, 4), arg1, 0, 0);
+    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageOpen((char const*) (arg1), 0, 0);
 }
 #endif
 
@@ -12439,7 +12439,7 @@ void func_00014AB4(void *arg0) {
 }
 
 void func_00014AD0(void *arg0, s32 arg1) {
-    _ZNK3paf4View8PageRootEPKc(M2C_FIELD(arg0, s32 *, 4), arg1);
+    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageRoot((char const*) (arg1));
 }
 #else
 void func_00023E9C(struct Unk_func_00023E9C_0 *arg0) {
@@ -12451,7 +12451,7 @@ void func_00023EB8(struct Unk_func_00023EB8_0 *arg0) {
 }
 
 void func_00023ED4(struct Unk_func_00023ED4_0 *arg0, s32 arg1) {
-    _ZNK3paf4View8PageRootEPKc(arg0->unk4, arg1);
+    ((paf::View *) (arg0->unk4))->paf::View::PageRoot((char const*) (arg1));
 }
 #endif
 

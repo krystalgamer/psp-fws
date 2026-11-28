@@ -22,6 +22,7 @@ public:
 class PowerLock {
 public:
     PowerLock(int);
+    ~PowerLock();
 };
 
 } // namespace vsh
