@@ -478,6 +478,7 @@ extern M2C_UNK D_0002411C;
 extern const char D_000241C8[]; /* "msstor0:" */
 extern char D_000243D8[]; /* 2.50-2.71 "prfile_mod.c:%s:driver deleted\n" */
 extern const char D_00024BF0[]; /* characters not allowed in names */
+extern const u16 D_00024DC0[]; /* 1.03: 94 x 94 code table */
 extern PfVolume *D_000276E4; /* current volume */
 extern s32 (*D_000276E8)(s32, s32, s32);
 extern s32 (*D_000276EC)(s32, s32, s32);

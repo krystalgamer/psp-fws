@@ -2273,9 +2273,96 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000EC18);
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000F2CC);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION < 103
+void func_0000F58C(u8 hi, u8 lo, u8 *out0, u8 *out1) {
+    s32 h;
+    s32 l;
+    u32 code;
+
+    h = hi;
+    l = lo;
+    if (h == 0x05) {
+        h = 0xE5;
+    }
+    if (h < 0x81 || (u32)(h - 0xA0) < 0x40) {
+        if ((u32)(h - 0xA1) < 0x3F) {
+            h += 0xFEC0;
+            *out0 = h;
+            *out1 = (u32)h >> 8;
+        } else {
+            *out0 = h;
+            *out1 = 0;
+        }
+        return;
+    }
+    h = h * 2 - (h < 0xA0 ? 0xE1 : 0x161);
+    if (l < 0x9F) {
+        l = (l >= 0x80) ? l - 0x20 : l - 0x1F;
+    } else {
+        l = l - 0x7E;
+        h++;
+    }
+    h -= 0x21;
+    l -= 0x21;
+    if (h < 0 || l < 0 || h >= 0x5E || l >= 0x5E) {
+        code = 0x25A0;
+    } else {
+        code = 0x25A0;
+    }
+    *out0 = code;
+    *out1 = code >> 8;
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 151
+void func_0000F58C(u8 hi, u8 lo, u8 *out0, u8 *out1) {
+    s32 h;
+    s32 l;
+    u32 code;
+
+    h = hi;
+    l = lo;
+    if (h == 0x05) {
+        h = 0xE5;
+    }
+    if (h < 0x81 || (u32)(h - 0xA0) < 0x40) {
+        if ((u32)(h - 0xA1) < 0x3F) {
+            h += 0xFEC0;
+            *out0 = h;
+            *out1 = (u32)h >> 8;
+        } else {
+            *out0 = h;
+            *out1 = 0;
+        }
+        return;
+    }
+    h = h * 2 - (h < 0xA0 ? 0xE1 : 0x161);
+    if (l < 0x9F) {
+        l = (l >= 0x80) ? l - 0x20 : l - 0x1F;
+    } else {
+        l = l - 0x7E;
+        h++;
+    }
+    h -= 0x21;
+    l -= 0x21;
+    if (h < 0 || l < 0 || h >= 0x5E || l >= 0x5E) {
+        code = 0x25A0;
+    } else {
+        code = D_00024DC0[h * 0x5E + l];
+        if (code == 0) {
+            code = 0x25A0;
+        }
+    }
+    *out0 = code;
+    *out1 = code >> 8;
+}
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000F58C);
-#else
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00019B50);
 
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0001A234);
