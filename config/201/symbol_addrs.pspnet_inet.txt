@@ -685,3 +685,5 @@ route_src = 0x0002BF54; // rom:0x2BFD4
 route_proto = 0x0002BF64; // rom:0x2BFE4
 route_cb = 0x0002CDB8;
 rt_stat = 0x0002CDAC;
+dns_primary = 0x0002C548;
+dns_secondary = 0x0002C54C;

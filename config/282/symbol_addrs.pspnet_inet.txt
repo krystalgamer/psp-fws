@@ -396,3 +396,5 @@ rt_stat = 0x0002CD5C;
 rt_timer_add = 0x0000CD64; // type:func
 in_losing = 0x00014480; // type:func
 ip_setmoptions = 0x00017DA0; // type:func
+dns_primary = 0x0002C4F8;
+dns_secondary = 0x0002C4FC;
