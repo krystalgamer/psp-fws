@@ -47,7 +47,7 @@ sceKernelWaitEventFlagCB = 0x00000C94; // type:func
 sceKernelCancelEventFlag = 0x00000C9C; // type:func
 sceKernelGetThreadmanIdType = 0x00000CA4; // type:func
 // shared names (tools/add_version.py) begin
-D_00000FA0 = 0x00000F80;
+g_mediaMan = 0x00000F80;
 D_00000FD0 = 0x00000FB0;
 D_00000FD4 = 0x00000FB4;
 D_00000FD8 = 0x00000FB8;
