@@ -367,7 +367,19 @@ INCLUDE_ASM("nonmatchings/i2c", func_000011B0);
 #endif
 
 #if FW_VERSION < 103
-INCLUDE_ASM("nonmatchings/i2c", func_0000109C);
+s32 func_0000109C(s32 ev) {
+    switch (ev) {
+    case 0x4004:
+        sceSysregIicIoDisable();
+        sceSysregIicClkDisable();
+        break;
+    case 0x10004:
+        sceSysregIicClkEnable();
+        sceSysregIicIoEnable();
+        break;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 282
