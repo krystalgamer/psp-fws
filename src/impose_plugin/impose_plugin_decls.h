@@ -10,6 +10,15 @@
 extern "C" {
 #endif
 
+#ifdef __cplusplus
+namespace paf {
+class PhHandler {
+public:
+    int KillTimerCB(int);
+};
+}
+#endif
+
 struct Unk_func_0000015C_0 {
     u8 pad0[0x1FD];
     s8 unk1FD;
@@ -23,6 +32,13 @@ struct Unk_func_00000180_0 {
 };
 
 typedef void (*func_ptr)(void);
+
+#ifndef __cplusplus
+typedef struct PhHandler PhHandler;
+struct PhHandler {
+    void *vptr;
+};
+#endif
 
 extern func_ptr D_00001364[];
 extern void *D_00001370[]; /* __JCR_LIST__ */
@@ -43,13 +59,7 @@ extern void __register_frame_info(const void *begin, void *object) __attribute__
 M2C_UNK InputDevice_PspHprm_Unlock(...);
 M2C_UNK InputDevice_PspPad_Unlock(...);
 M2C_UNK PhiPostSystemEvent(M2C_UNK, s32, s32);
-s32 _ZN3paf4View4FindEPKc(M2C_UNK *);
-M2C_UNK _ZN3paf4View9PageCloseEPKc(s32, M2C_UNK *);
-M2C_UNK _ZN3paf4View9PlaySoundEPKc(s32, M2C_UNK *);
-s32 _ZN3paf6Module12SetInterfaceEiPv(s32, s32, s32);
 M2C_UNK _ZN3paf8PhWidget13UpdateCamerasEv(void);
-M2C_UNK _ZN3paf9PhHandler11KillTimerCBEi(s32, M2C_UNK);
-void *_ZNK3paf4View12GetInterfaceEi(s32, M2C_UNK);
 M2C_UNK func_00000000(...);
 void func_00000024(void);
 void func_000000AC(void);

@@ -184,9 +184,9 @@ void func_000003BC_v152(s32 arg0) {
     s32 temp_v0;
     void *temp_v0_2;
 
-    temp_v0 = _ZN3paf4View4FindEPKc(&D_000013A4);
+    temp_v0 = ((s32) paf::View::Find((char const*) (&D_000013A4)));
     if (temp_v0 != 0) {
-        temp_v0_2 = _ZNK3paf4View12GetInterfaceEi(temp_v0, 1);
+        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
         if (temp_v0_2 != NULL) {
             M2C_FIELD(temp_v0_2, M2C_UNK (**)(s32), 0xA4)(arg0 != 0);
         }
@@ -199,9 +199,9 @@ void func_000003BC_v150(s32 arg0) {
     s32 temp_v0;
     void *temp_v0_2;
 
-    temp_v0 = _ZN3paf4View4FindEPKc(&D_000013A4);
+    temp_v0 = ((s32) paf::View::Find((char const*) (&D_000013A4)));
     if (temp_v0 != 0) {
-        temp_v0_2 = _ZNK3paf4View12GetInterfaceEi(temp_v0, 1);
+        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
         if (temp_v0_2 != NULL) {
             M2C_FIELD(temp_v0_2, M2C_UNK (**)(s32), 0xA4)(arg0 != 0);
         }
@@ -247,7 +247,7 @@ void func_00000964(void) {
     void *temp_v0;
 
     temp_s1 = vshImposeGetParam(0x40000000);
-    temp_v0 = _ZNK3paf4View12GetInterfaceEi(_ZN3paf4View4FindEPKc(&D_00001734), 1);
+    temp_v0 = ((void *) ((paf::View *) (((s32) paf::View::Find((char const*) (&D_00001734)))))->paf::View::GetInterface(1));
     if (temp_s1 == 0) {
         if (temp_v0 != NULL) {
             M2C_FIELD(temp_v0, M2C_UNK (**)(M2C_UNK, M2C_UNK), 0x10C)(0x1F, 1);
@@ -270,7 +270,7 @@ void func_00000964(void) {
     void *temp_v0;
 
     temp_s1 = vshImposeGetParam(0x40000000);
-    temp_v0 = _ZNK3paf4View12GetInterfaceEi(_ZN3paf4View4FindEPKc(&D_000013A4), 1);
+    temp_v0 = ((void *) ((paf::View *) (((s32) paf::View::Find((char const*) (&D_000013A4)))))->paf::View::GetInterface(1));
     if (temp_s1 == 0) {
         if (temp_v0 != NULL) {
             M2C_FIELD(temp_v0, M2C_UNK (**)(M2C_UNK, M2C_UNK), 0x10C)(0x1F, 1);
@@ -295,8 +295,8 @@ INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000BAC);
 void func_00000BAC(s32 arg0) {
     InputDevice_PspPad_Unlock();
     InputDevice_PspHprm_Unlock();
-    _ZN3paf9PhHandler11KillTimerCBEi(arg0, 0x64);
-    _ZN3paf4View9PageCloseEPKc(D_0000189C, &D_000016F4);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(0x64);
+    ((paf::View *) (D_0000189C))->paf::View::PageClose((char const*) (&D_000016F4));
     vsh_6D4C06F7(1);
 }
 #endif
@@ -329,9 +329,9 @@ INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000CDC);
 void func_00000CDC(void) {
     s32 temp_v0;
 
-    temp_v0 = _ZN3paf4View4FindEPKc(&D_000013A4);
+    temp_v0 = ((s32) paf::View::Find((char const*) (&D_000013A4)));
     if (temp_v0 != 0) {
-        _ZN3paf4View9PlaySoundEPKc(temp_v0, &D_00001434);
+        ((paf::View *) (temp_v0))->paf::View::PlaySound((char const*) (&D_00001434));
     }
 }
 #endif
@@ -355,6 +355,6 @@ void func_0000104C(void) {
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00001054);
 #else
 void func_00001054(s32 arg0) {
-    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_000014A0);
+    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_000014A0));
 }
 #endif
