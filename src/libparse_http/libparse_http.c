@@ -59,13 +59,37 @@ s32 module_start(void) {
 s32 module_stop(void) {
     return 0;
 }
-
-INCLUDE_ASM("nonmatchings/libparse_http", func_000005F0);
 #endif
 
-INCLUDE_ASM("nonmatchings/libparse_http", func_000006C4);
+#if FW_VERSION < 152
+char func_000005F0(char c) {
+    s32 t = D_00000D60[c + 1];
 
-INCLUDE_ASM("nonmatchings/libparse_http", func_000006F0);
+    if (t & 2)
+        c -= 0x20;
+    return c;
+}
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/libparse_http", func_000005F0);
+#else
+char func_000006C4(char c) {
+    s32 t = D_00000D60[c + 1];
+
+    if (t & 1)
+        c += 0x20;
+    return c;
+}
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/libparse_http", func_000006C4);
+#endif
+
+s32 func_000006F0(s32 c) {
+    return D_00000D60[c + 1];
+}
 
 #if FW_VERSION < 282
 M2C_UNK *func_0000065C(void) {
@@ -81,15 +105,44 @@ INCLUDE_ASM("nonmatchings/libparse_http", func_00000710);
 
 INCLUDE_ASM("nonmatchings/libparse_http", func_000007B0);
 
-INCLUDE_ASM("nonmatchings/libparse_http", func_0000090C);
+char *func_0000090C(const char *s, char c) {
+    const char *p = s;
 
-INCLUDE_ASM("nonmatchings/libparse_http", func_00000954);
+    if (s == NULL)
+        return NULL;
+    while (*p++ != '\0')
+        ;
+    p--;
+    do {
+        if (*p == c)
+            return (char *)p;
+    } while (s < p--);
+    return NULL;
+}
+
+s32 func_00000954(const char *s) {
+    s32 n = 0;
+
+    if (s == NULL)
+        return 0;
+    while (*s++ != '\0')
+        n++;
+    return n;
+}
 
 INCLUDE_ASM("nonmatchings/libparse_http", func_00000988);
 
 INCLUDE_ASM("nonmatchings/libparse_http", func_000009F0);
 
-INCLUDE_ASM("nonmatchings/libparse_http", func_00000BD0);
+char *func_00000BD0(const char *s, char c) {
+    if (s == NULL)
+        return NULL;
+    do {
+        if (*s == c)
+            return (char *)s;
+    } while (*s++ != '\0');
+    return NULL;
+}
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/libparse_http", func_00000C28);
