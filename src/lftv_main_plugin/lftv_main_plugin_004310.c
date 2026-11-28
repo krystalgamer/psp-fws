@@ -2,11 +2,7 @@
 #include "common.h"
 #include "lftv_main_plugin_decls.h"
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/lftv_main_plugin_004310", func_00004310);
-#endif
-
-#if FW_VERSION >= 282 && FW_VERSION < 350
+#if FW_VERSION >= 282
 void func_00004310(s32 arg0) {
     InputDevice_PspPad_Unlock();
     if (arg0 != 0) {

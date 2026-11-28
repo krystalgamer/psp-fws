@@ -2037,6 +2037,7 @@ extern s32 D_0005F110;
 extern struct Unk_D_0005F114 *D_0005F114;
 extern struct Unk_D_0005F118 *D_0005F118;
 extern struct Unk_D_0005F11C *D_0005F11C;
+extern s32 D_0005F5C0;
 extern s32 D_0005F7B0;
 extern struct Unk_D_0005F7B4 *D_0005F7B4;
 extern struct Unk_D_0005F7B8 *D_0005F7B8;
