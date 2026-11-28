@@ -258,9 +258,27 @@ INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00000A94);
 
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00000AB0);
 
+#if FW_VERSION >= 340
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00000ACC);
+#else
+s32 func_00000ACC(s32 arg0) {
+    return func_0000183C(M2C_FIELD(arg0, s32 *, 0x330));
+}
+#endif
 
+#if FW_VERSION >= 340
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00000AE8);
+#else
+s32 func_00000AE8(s32 arg0) {
+    void *temp_v0;
+
+    temp_v0 = func_0000183C(M2C_FIELD(arg0, s32 *, 0x330));
+    M2C_FIELD(temp_v0, M2C_UNK **, 0) = &D_0000E260;
+    M2C_FIELD(temp_v0, s32 *, 4) = 0x1000;
+    M2C_FIELD(temp_v0, s32 *, 8) = 0xAC44;
+    return (s32) temp_v0;
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00000B20);
 
@@ -276,9 +294,21 @@ INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00000C54);
 
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00000C94);
 
+#if FW_VERSION >= 340
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00000CC0);
+#else
+void func_00000CC0(s32 arg0, s32 arg1) {
+    D_0000F268 = arg1;
+}
+#endif
 
+#if FW_VERSION >= 340
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00000CCC);
+#else
+s32 func_00000CCC(s32 arg0) {
+    return 5;
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00000CD4);
 
@@ -450,9 +480,18 @@ void func_000019B8(M2C_UNK **arg0) {
     *arg0 = &D_0000D1D0;
 }
 
-#if FW_VERSION < 352
+#if FW_VERSION >= 340 && FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_000019C8);
-#else
+#endif
+
+#if FW_VERSION == 330
+void func_000019C8(s32 **arg0) {
+    *arg0 = &D_0000D1D0;
+    _ZdlPv((void **) arg0);
+}
+#endif
+
+#if FW_VERSION == 352
 void func_000019C8(M2C_UNK **arg0) {
     *arg0 = &D_0000D1D0;
     _ZdlPv(arg0);
