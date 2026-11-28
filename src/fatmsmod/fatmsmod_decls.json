@@ -391,7 +391,7 @@
   "D_0001960C": "extern FatmsMountInfo D_0001960C;",
   "D_00019658": "extern FatmsHeapEnt D_00019658[128];",
   "D_00019688": "extern s32 D_00019688;",
-  "D_0001968C": "extern FatmsMountInfo D_0001968C; /* 1.03 */",
+  "D_0001968C": "extern FatmsMountInfo D_0001968C;",
   "D_00019958": "extern SceUID D_00019958;",
   "D_00019960": "extern SceUID D_00019960;",
   "D_00019AD4": "extern M2C_UNK D_00019AD4;",

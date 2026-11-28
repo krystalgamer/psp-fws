@@ -451,7 +451,7 @@ extern s32 D_00019608;
 extern FatmsMountInfo D_0001960C;
 extern FatmsHeapEnt D_00019658[128];
 extern s32 D_00019688;
-extern FatmsMountInfo D_0001968C; /* 1.03 */
+extern FatmsMountInfo D_0001968C;
 extern SceUID D_00019958;
 extern SceUID D_00019960;
 extern M2C_UNK D_00019AD4;
