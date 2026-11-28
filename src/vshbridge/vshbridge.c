@@ -667,7 +667,13 @@ s32 vshIoDevctl(const char *dev, u32 cmd, void *indata, s32 inlen, void *outdata
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/vshbridge", vshIdStorageLookup);
+s32 vshIdStorageLookup(u16 key, u32 offset, void *buf, u32 len) {
+    u32 oldK1 = shiftK1Noreorder();
+    s32 ret = sceIdStorageLookup(key, offset, buf, len);
+
+    setK1(oldK1);
+    return ret;
+}
 
 s32 vshAudioSetFrequency(s32 freq) {
     u32 oldK1 = shiftK1Noreorder();
