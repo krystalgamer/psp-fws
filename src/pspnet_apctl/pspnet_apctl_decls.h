@@ -949,7 +949,7 @@ s32 func_0000E4E0(struct Unk_func_0000E4E0_0 *arg0);
 s32 func_0000E524(s32 *arg0);
 s32 func_0000E55C(s32 *arg0);
 s32 func_0000E8E8(struct Unk_func_0000E8E8_0 *arg0);
-M2C_UNK *func_0000ECFC(void);
+s32 *func_0000ECFC(void);
 s32 module_start(void);
 s32 module_stop(void);
 s32 sceKernelCheckThreadStack(void);

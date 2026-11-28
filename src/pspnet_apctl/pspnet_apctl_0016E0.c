@@ -1,3 +1,4 @@
+/* cflags[300]: -O2 -frename-registers */
 /* cflags[282]: -O2 -frename-registers */
 /* compiler[271]: 1.9.2 */
 /* cflags[271]: -O2 -frename-registers -mext */
@@ -794,11 +795,11 @@ s32 func_000038EC(SceNetApctlCtx *ctx, SceNetInAddrPacked *ip, SceNetInAddrPacke
 }
 #endif
 
-#if FW_VERSION >= 300
+#if FW_VERSION >= 301
 INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_000038EC);
 #endif
 
-#if FW_VERSION == 282
+#if FW_VERSION >= 282 && FW_VERSION < 301
 s32 func_000038EC(SceNetApctlCtx *ctx, SceNetInAddrPacked *ip, SceNetInAddrPacked *bcast, SceNetInAddrPacked *mask, SceNetInAddrPacked *route, SceNetInAddrPacked *dns1, SceNetInAddrPacked *dns2) {
     s32 temp_v0;
     s32 temp_v0_2;
