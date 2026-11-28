@@ -2049,7 +2049,7 @@ void func_00005634(void) {
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 260
+#if FW_VERSION >= 201 && FW_VERSION < 282
 void func_00005634(void) {
     SceNetDhcpCtx *dc = &D_0001243C;
 
@@ -2080,8 +2080,35 @@ void func_00005634(void) {
 }
 #endif
 
-#if FW_VERSION >= 260
-INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00005634);
+#if FW_VERSION >= 282
+void func_00005634(void) {
+    SceNetDhcpCtx *dc = &D_00012A18;
+
+    if (D_00011C70 < 0) {
+        return;
+    }
+    sceKernelSignalSema(dc->sema, 1);
+    if (dc->thid >= 0) {
+        sceKernelWaitThreadEnd(dc->thid, NULL);
+        sceKernelDeleteThread(dc->thid);
+        sceNetFreeThreadinfo(dc->thid);
+    }
+    if (dc->sema >= 0) {
+        sceKernelDeleteSema(dc->sema);
+    }
+    if (dc->bpf >= 0) {
+        sceNetBpfClose(dc->bpf);
+    }
+    if (dc->arpBpf >= 0) {
+        sceNetBpfClose(dc->arpBpf);
+    }
+    if (dc->sock >= 0) {
+        sceNetInetClose(dc->sock);
+        dc->sock = -1;
+    }
+    sceNetMemset(dc, 0, sizeof(SceNetDhcpCtx));
+    D_00011C70 = -1;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -2140,22 +2167,7 @@ s32 func_0000585C(SceNetDhcpCtx *dc) {
     ret = sceNetBpfWrite(dc->bpf, dc->pkt, dc->pktLen);
     return (ret < dc->pktLen) ? 0x80410582 : 3;
 }
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 282
-s32 func_0000585C(SceNetDhcpCtx *dc) {
-    s32 ret;
-
-    ret = func_00005434(dc, 3);
-    if (ret < 0) {
-        return ret;
-    }
-    ret = sceNetBpfWrite(dc->bpf, dc->pkt, dc->pktLen);
-    return (ret < dc->pktLen) ? 0x80410582 : 3;
-}
-#endif
-
-#if FW_VERSION >= 282
+#else
 s32 func_0000585C(SceNetDhcpCtx *dc) {
     s32 ret;
 
@@ -2401,11 +2413,7 @@ void func_00005D14(SceNetDhcpCtx *dc, s32 state, s32 err) {
 }
 #endif
 
-#if FW_VERSION == 201 || FW_VERSION >= 260
-INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00005D14);
-#endif
-
-#if FW_VERSION == 250
+#if FW_VERSION >= 201 && FW_VERSION < 282
 void func_00005D14(SceNetDhcpCtx *dc, s32 state, s32 err) {
     s32 sock;
 
@@ -2437,6 +2445,49 @@ void func_00005D14(SceNetDhcpCtx *dc, s32 state, s32 err) {
     }
     sceNetConfigDelArp(dc->arpAddr, dc->arpHw);
     func_00004424(dc->ifname);
+    if (dc->callback != NULL) {
+        if (err == 0) {
+            dc->callback(1, 0);
+        } else {
+            dc->callback(4, err);
+        }
+    }
+    sceKernelExitThread(0);
+}
+#endif
+
+#if FW_VERSION >= 282
+void func_00005D14(SceNetDhcpCtx *dc, s32 state, s32 err) {
+    s32 sock;
+
+    switch (state) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 7:
+        break;
+    case 4:
+    case 5:
+    case 6:
+        if (func_00007CD0(dc) < 0) {
+            break;
+        }
+        sock = func_00006050(dc->sock);
+        dc->sock = sock;
+        if (sock < 0) {
+            break;
+        }
+        func_0000659C(sock, &dc->lease->unk3E8, dc->tx.bootp);
+        sceKernelDelayThread(100000);
+        if (dc->sock >= 0) {
+            sceNetInetClose(dc->sock);
+            dc->sock = -1;
+        }
+        break;
+    }
+    sceNetConfigDelArp(dc->arpAddr, dc->arpHw);
+    func_00006304(dc->ifname);
     if (dc->callback != NULL) {
         if (err == 0) {
             dc->callback(1, 0);
