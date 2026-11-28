@@ -1,5 +1,6 @@
 {
  "funcs": {
+  "func_000001B8": "void func_000001B8(void);",
   "func_0000030C": "s32 func_0000030C(void);",
   "func_00000AE4": "s32 func_00000AE4(void);",
   "func_00000AF4": "s32 func_00000AF4(void);",

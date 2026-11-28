@@ -68,7 +68,18 @@ INCLUDE_ASM("nonmatchings/hpremote", sceHprmInit);
 INCLUDE_ASM("nonmatchings/hpremote", sceHprmResume);
 #endif
 
-INCLUDE_ASM("nonmatchings/hpremote", func_000001B8);
+void func_000001B8(void) {
+    volatile u32 *hw = (volatile u32 *)0xBE500000;
+
+    hw[12] = 0x300;
+    hw[9] = 0x138;
+    hw[10] = 0x20;
+    hw[11] = 0x70;
+    hw[13] = 0;
+    hw[14] = 0x10;
+    hw[1] = hw[1];
+    hw[12] = 0x301;
+}
 
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/hpremote", func_00000368);
@@ -251,7 +262,16 @@ s32 sceHprmSuspend(void) {
 }
 #endif
 
-#if FW_VERSION < 350
+#if FW_VERSION < 103
+s32 sceHprmResume(void) {
+    sceSysregUartClkEnable(4);
+    func_000001B8();
+    sceKernelSetEventFlag(D_00002078, 8);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/hpremote", sceHprmResume);
 #endif
 
@@ -391,7 +411,13 @@ s32 func_0000134C(s32 arg0) {
 INCLUDE_ASM("nonmatchings/hpremote", func_000013AC);
 #endif
 
-INCLUDE_ASM("nonmatchings/hpremote", func_000013F0);
+s32 func_000013F0(void) {
+    volatile u32 *hw = (volatile u32 *)0xBE500000;
+
+    hw[17] = hw[16];
+    func_0000030C();
+    return -1;
+}
 
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/hpremote", func_00001720);

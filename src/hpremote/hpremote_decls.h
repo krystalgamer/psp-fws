@@ -35,6 +35,7 @@ extern s32 D_000022B0;
 extern s32 D_000025B4;
 extern s8 D_0000263C;
 
+void func_000001B8(void);
 s32 func_0000030C(void);
 s32 func_00000AE4(void);
 s32 func_00000AF4(void);
