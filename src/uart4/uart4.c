@@ -1,9 +1,9 @@
+/* cflags[201,250]: -O2 -frename-registers */
 /* cflags[152]: -O2 -frename-registers */
 /* cflags[150]: -O2 -frename-registers */
 #include "common.h"
 #include "uart4_decls.h"
 
-#if FW_VERSION < 201
 void func_00000000(Uart4Buf *b, s32 c) {
     if (c == 0x200) {
         b->pos = 0;
@@ -20,9 +20,6 @@ void func_00000000(Uart4Buf *b, s32 c) {
         sceKernelUart4SendBytesFix(b->port, b->data, 255);
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/uart4", func_00000000);
-#endif
 
 #if FW_VERSION < 150
 void func_00000088(s32 mode) {
@@ -97,7 +94,6 @@ INCLUDE_ASM("nonmatchings/uart4", sceKernelUart4Init);
 INCLUDE_ASM("nonmatchings/uart4", sceKernelUart4End);
 #endif
 
-#if FW_VERSION < 201
 s32 sceKernelUart4SetBps(s32 bps) {
     volatile u32 *hw = (volatile u32 *)0xBE4C0000;
     u32 div = 96000000 / bps;
@@ -108,11 +104,7 @@ s32 sceKernelUart4SetBps(s32 bps) {
     sceKernelCpuResumeIntr(intr);
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/uart4", sceKernelUart4SetBps);
-#endif
 
-#if FW_VERSION < 201
 s32 sceKernelUart4PostChar(s8 c) {
     volatile u32 *hw = (volatile u32 *)0xBE4C0000;
 
@@ -121,9 +113,6 @@ s32 sceKernelUart4PostChar(s8 c) {
     hw[0] = c;
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/uart4", sceKernelUart4PostChar);
-#endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/uart4", sceKernelUart4SendChar);
@@ -224,9 +213,6 @@ s32 sceKernelUart4ReceiveBytesFix(s32 port, void *data, s32 len) {
 INCLUDE_ASM("nonmatchings/uart4", sceKernelUartStart);
 #endif
 
-#if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/uart4", module_bootstart);
-#else
 s32 module_bootstart(void) {
     s32 temp_s0;
 
@@ -239,7 +225,6 @@ s32 module_bootstart(void) {
     sceKernelCpuResumeIntr(temp_s0);
     return 0;
 }
-#endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/uart4", func_0000047C);
