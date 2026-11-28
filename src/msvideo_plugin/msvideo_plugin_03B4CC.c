@@ -657,7 +657,20 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_00033DBC);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_000419C0);
 #endif
 
+#if FW_VERSION >= 103
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_00041C08);
+#else
+s32 func_00041C08(void *arg0) {
+    s32 var_v1;
+
+    var_v1 = 0x5001;
+    if (arg0 != NULL) {
+        sce_paf_private_free(arg0);
+        var_v1 = 0;
+    }
+    return var_v1;
+}
+#endif
 
 #if FW_VERSION < 201
 s32 func_00033FFC(s32 arg0, void *arg1) {

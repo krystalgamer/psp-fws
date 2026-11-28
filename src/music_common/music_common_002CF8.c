@@ -71,11 +71,44 @@ INCLUDE_ASM("nonmatchings/music_common_002CF8", music_common_7DBFD08B);
 INCLUDE_ASM("nonmatchings/music_common_002CF8", music_common_CC674C55);
 #endif
 
+#if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/music_common_002CF8", func_00003560);
+#else
+void func_00003560(s32 **arg0) {
+    _ZN14Class_0001FA68C2Ev(arg0);
+    M2C_FIELD(arg0, s32 **, 0) = &D_00016090;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s8 *, 8) = 0;
+    func_000106A8((s32) ((u8 *) arg0 + 0xC));
+    M2C_FIELD(arg0, s32 *, 0x20) = -1;
+}
+#endif
 
+#if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/music_common_002CF8", func_000035A8);
+#else
+void func_000035A8(s32 **arg0) {
+    _ZN14Class_0001FA68C2Ev(arg0);
+    M2C_FIELD(arg0, s32 **, 0) = &D_00016090;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s8 *, 8) = 0;
+    func_000106A8((s32) ((u8 *) arg0 + 0xC));
+    M2C_FIELD(arg0, s32 *, 0x20) = -1;
+}
+#endif
 
+#if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/music_common_002CF8", func_000035F0);
+#else
+void func_000035F0(s32 **arg0) {
+    _ZN14Class_0001FA68C2Ev(arg0);
+    M2C_FIELD(arg0, s32 **, 0) = &D_00016090;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s8 *, 8) = 0;
+    func_000106A8((s32) ((u8 *) arg0 + 0xC));
+    M2C_FIELD(arg0, s32 *, 0x20) = -1;
+}
+#endif
 
 #if FW_VERSION >= 350
 u8 music_common_4C27C0B8(void *arg0) {

@@ -30,7 +30,13 @@ void func_00027DF4(s32 arg0) {
     func_00027E28(arg0 + 6);
 }
 
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/video_main_plugin_0279FC", func_00027E10);
+#else
+s32 func_00027E10(s32 arg0) {
+    return (M2C_FIELD(arg0, u8 *, 1) + (M2C_FIELD(arg0, u8 *, 0) << 8)) & 0xFFFF;
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_0279FC", func_00027E28);
 

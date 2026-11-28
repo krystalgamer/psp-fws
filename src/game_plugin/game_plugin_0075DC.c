@@ -287,9 +287,18 @@ void func_00008078(struct Unk_func_00008078_0 *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_000080B0);
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_00007490);
-#else
+#endif
+
+#if FW_VERSION == 100
+s32 func_00007490(s32 arg0) {
+    M2C_FIELD(arg0, s32 *, 0x30) = -1;
+    return _ZN11PageManager4ExitEv();
+}
+#endif
+
+#if FW_VERSION >= 282
 void func_000080FC(struct Unk_func_000080FC_0 *arg0) {
     arg0->unk30 = -1;
     _ZN11PageManager4ExitEv();

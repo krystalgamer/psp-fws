@@ -11,7 +11,15 @@ INCLUDE_ASM("nonmatchings/msgdialog_plugin", func_00000024);
 
 INCLUDE_ASM("nonmatchings/msgdialog_plugin", func_000000AC);
 
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/msgdialog_plugin", module_start);
+#else
+s32 module_start(s32 arg0, s32 *arg1) {
+    func_00000000();
+    func_000003F0(*arg1);
+    return 0;
+}
+#endif
 
 #if FW_VERSION < 282
 s32 module_stop(void) {
@@ -157,7 +165,14 @@ INCLUDE_ASM("nonmatchings/msgdialog_plugin", func_000005F4);
 INCLUDE_ASM("nonmatchings/msgdialog_plugin", func_000009E0_v271);
 #endif
 
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/msgdialog_plugin", func_00000ADC);
+#else
+void func_00000ADC(s32 arg0, s32 arg1) {
+    func_00000B98(arg1);
+    _ZN3vsh25ShowButtonNavigation_BackEb(0);
+}
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/msgdialog_plugin", func_00000984);

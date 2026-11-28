@@ -15,9 +15,20 @@ void func_00074998(M2C_UNK **arg0) {
     *arg0 = &D_000AF3E8;
 }
 
-#if FW_VERSION < 352
+#if FW_VERSION >= 301 && FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_07495C", func_000749D4);
-#else
+#endif
+
+#if FW_VERSION == 300
+void func_000749D4(s32 **arg0) {
+    *arg0 = &D_000B48E0;
+    func_00075144();
+    *arg0 = &D_000AF3E8;
+    _ZdlPv((s32) arg0);
+}
+#endif
+
+#if FW_VERSION == 352
 void func_000749D4(M2C_UNK **arg0) {
     *arg0 = &D_000B48E0;
     func_00075144();

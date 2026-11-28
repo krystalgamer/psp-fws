@@ -1324,8 +1324,14 @@ void func_000405EC(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_00040608);
+#endif
+
+#if FW_VERSION == 100
+s32 func_00040608(s32 arg0) {
+    return func_0004CF60(arg0 + 8);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
