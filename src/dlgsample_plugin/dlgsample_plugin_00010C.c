@@ -19,21 +19,20 @@ s32 module_stop(void) {
 }
 
 void func_0000015C(void) {
-    _ZN3paf4View9PageCloseEPKc(D_0000053C, &D_000004CC);
+    ((paf::View *) (D_0000053C))->paf::View::PageClose((char const*) (&D_000004CC));
     D_00000540 = 0;
 }
 
 void func_0000018C(void) {
     void *sp0;
-    _ZN3paf4View8PageOpenEPKcii(D_0000053C, &D_000004CC, 0, 0);
-    _ZN3paf4View12PageActivateEPKc(D_0000053C, &D_000004CC);
-    _ZN3vsh25ShowButtonNavigation_BackEb(1);
+    ((paf::View *) (D_0000053C))->paf::View::PageOpen((char const*) (&D_000004CC), 0, 0);
+    ((paf::View *) (D_0000053C))->paf::View::PageActivate((char const*) (&D_000004CC));
+    vsh::ShowButtonNavigation_Back((bool) 1);
     _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, _ZN3vsh14GetString_BackE6Locale(-1));
     func_000002C4(&sp0);
 }
 
 void func_00000200(void) {
-    _ZN3paf4View9PageCloseEPKc(D_0000053C, &D_000004CC);
+    ((paf::View *) (D_0000053C))->paf::View::PageClose((char const*) (&D_000004CC));
     D_00000540 = 0;
 }
-

@@ -16,7 +16,7 @@ void func_00000298(void) {
 }
 
 void func_000002A0(s32 arg0) {
-    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, &D_0000050C);
+    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) (&D_0000050C));
 }
 
 void func_000002C4(void **p) {

@@ -10,6 +10,14 @@
 extern "C" {
 #endif
 
+#ifdef __cplusplus
+extern "C++" {
+namespace vsh {
+    int ShowButtonNavigation_Back(bool);
+}
+}
+#endif
+
 typedef void (*func_ptr)(void);
 
 extern func_ptr D_000004B8[];
@@ -29,14 +37,9 @@ extern char _ZNSbIwSt11char_traitsIwESaIwEE4_Rep20_S_empty_rep_storageE[] __attr
 extern void __deregister_frame_info(const void *begin) __attribute__((weak));
 extern void __register_frame_info(const void *begin, void *object) __attribute__((weak));
 
-M2C_UNK _ZN3paf4View12PageActivateEPKc(s32, M2C_UNK *);
 s32 _ZN3paf4View12SetInterfaceEiPv(s32 view, s32 id, void *iface);
 s32 _ZN3paf4View15SetEventHandlerEPKNS_18EventFunctionEntryE(s32 view, const void *entries);
-M2C_UNK _ZN3paf4View8PageOpenEPKcii(s32, M2C_UNK *, M2C_UNK, M2C_UNK);
-M2C_UNK _ZN3paf4View9PageCloseEPKc(s32, M2C_UNK *);
-s32 _ZN3paf6Module12SetInterfaceEiPv(s32, s32, void *);
 s32 _ZN3vsh14GetString_BackE6Locale(M2C_UNK);
-M2C_UNK _ZN3vsh25ShowButtonNavigation_BackEb(M2C_UNK);
 M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
 M2C_UNK func_00000000(...);
 void func_00000024(void);
