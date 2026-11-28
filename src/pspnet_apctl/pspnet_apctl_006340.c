@@ -80,7 +80,7 @@ s32 func_000047D8(SceNetDhcpCtx *dc) {
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_000046F4);
+INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_0000487C);
 #endif
 
 #if FW_VERSION < 151
