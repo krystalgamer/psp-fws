@@ -417,7 +417,7 @@ void in_delmulti(struct in_multi *inm) {
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 282
-s32 func_000123FC(struct in_addr in) {
+s32 in_localaddr(struct in_addr in) {
     struct in_ifaddr *ia;
 
     if (D_0002C01C) {
@@ -438,7 +438,7 @@ s32 func_000123FC(struct in_addr in) {
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
-s32 func_00012490(struct in_addr in) {
+s32 in_canforward(struct in_addr in) {
     u32 net;
 
     if (((in.s_addr & __builtin_allegrex_wsbw(0xF0000000)) == __builtin_allegrex_wsbw(0xF0000000)) || IN_MULTICAST(in.s_addr)) {
@@ -455,7 +455,7 @@ s32 func_00012490(struct in_addr in) {
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_00012490);
+INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", in_canforward);
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 282
@@ -525,7 +525,7 @@ void in_socktrim(struct sockaddr_in *ap) {
 #endif
 
 #if FW_VERSION >= 282
-s32 func_00012758(struct in_addr in) {
+s32 in_localaddr(struct in_addr in) {
     struct in_ifaddr *ia;
 
     if (D_0002C01C) {
@@ -544,7 +544,7 @@ s32 func_00012758(struct in_addr in) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_000127EC);
+INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", in_canforward);
 #endif
 
 INCLUDE_RODATA("nonmatchings/pspnet_inet_if_loop", D_0002B754);

@@ -97,7 +97,7 @@ void tcp_segsize(struct tcpcb *tp, int *txsegsizep, int *rxsegsizep)
 		size = rt->rt_rmx.rmx_mtu - iphlen - sizeof(struct tcphdr);
 	else if (tp->t_mtudisc || ifp->if_flags & IFF_LOOPBACK)
 		size = ifp->if_mtu - iphlen - sizeof(struct tcphdr);
-	else if (inp && func_000123FC(inp->inp_faddr))
+	else if (inp && in_localaddr(inp->inp_faddr))
 		size = ifp->if_mtu - iphlen - sizeof(struct tcphdr);
 	size -= tcp_optlen(tp);
 	if (inp) {
@@ -619,7 +619,7 @@ void tcp_mss_from_peer(struct tcpcb *tp, s32 offer) {
     }
     mss = max(mss, 32);
     tp->t_peermss = mss;
-    mss -= func_00023828(tp);
+    mss -= tcp_optlen(tp);
     if (tp->t_inpcb) {
         mss -= ip_optlen(tp->t_inpcb);
     }
@@ -668,27 +668,14 @@ void tcp_rmx_rtt(struct tcpcb *tp) {
     }
 }
 
-#if FW_VERSION >= 151 && FW_VERSION < 250
-s32 tcp_optlen(void *arg0) {
-    return (((M2C_FIELD(arg0, u16 *, 0x28) & 0x188) ^ 0x180) != 0) ? 0 : 0xC;
+s32 tcp_optlen(struct tcpcb *tp)
+{
+	if ((tp->t_flags & (TF_REQ_TSTMP|TF_RCVD_TSTMP|TF_NOOPT)) ==
+	    (TF_REQ_TSTMP|TF_RCVD_TSTMP))
+		return TCPOLEN_TSTAMP_APPA;
+	else
+		return 0;
 }
-#endif
-
-#if FW_VERSION >= 250 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", tcp_optlen);
-#endif
-
-#if FW_VERSION < 151
-s32 tcp_optlen(void *arg0) {
-    return -((M2C_FIELD(arg0, u16 *, 0x28) & 0x188) == 0x180) & 0xC;
-}
-#endif
-
-#if FW_VERSION >= 282
-s32 func_00023828(struct Unk_func_00023828_0 *arg0) {
-    return (((arg0->unk2A & 0x188) ^ 0x180) != 0) ? 0 : 0xC;
-}
-#endif
 
 struct tcpcb *tcp_drop(struct tcpcb *tp, s32 errno) {
     struct socket *so;

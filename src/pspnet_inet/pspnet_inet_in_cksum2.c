@@ -682,66 +682,11 @@ void in_setpeeraddr(struct inpcb *inp, struct mbuf *nam) {
 }
 #endif
 
-#if FW_VERSION < 282
-s32 in_pcbnotify(struct inpcbtable *table, struct in_addr faddr, u32 fport_arg, struct in_addr laddr, u32 lport_arg,
-                  s32 errno, void (*notify)(struct inpcb *, s32)) {
-    struct inpcbhead *head;
-    struct inpcb *inp, *ninp;
-    u16 fport = fport_arg, lport = lport_arg;
-    s32 nmatch;
-
-    if (faddr.s_addr == __builtin_allegrex_wsbw(0) || notify == NULL) {
-        return 0;
-    }
-    nmatch = 0;
-    head = INPCBHASH_CONNECT(table, faddr, fport, laddr, lport);
-    for (inp = head->lh_first; inp != NULL; inp = ninp) {
-        ninp = inp->inp_hash.le_next;
-        if (inp->inp_faddr.s_addr == faddr.s_addr && inp->inp_fport == fport &&
-            inp->inp_lport == lport && inp->inp_laddr.s_addr == laddr.s_addr) {
-            (*notify)(inp, errno);
-            nmatch++;
-        }
-    }
-    return nmatch;
-}
-
-void in_pcbnotifyall(struct inpcbtable *table, struct in_addr faddr, s32 errno, void (*notify)(struct inpcb *, s32)) {
-    struct inpcb *inp, *ninp;
-
-    if (faddr.s_addr == __builtin_allegrex_wsbw(0) || notify == NULL) {
-        return;
-    }
-    for (inp = table->inpt_queue.cqh_first; inp != (struct inpcb *)&table->inpt_queue; inp = ninp) {
-        ninp = inp->inp_queue.cqe_next;
-        if (inp->inp_faddr.s_addr == faddr.s_addr) {
-            (*notify)(inp, errno);
-        }
-    }
-}
-
-void in_losing(struct inpcb *inp) {
-    struct rtentry *rt;
-    struct rt_addrinfo info;
-
-    if ((rt = inp->inp_route.ro_rt)) {
-        inp->inp_route.ro_rt = NULL;
-        bzero_i(&info, sizeof(info));
-        info.rti_info[0] = &inp->inp_route.ro_dst;
-        info.rti_info[1] = rt->rt_gateway;
-        info.rti_info[2] = (struct sockaddr *)rt->rt_nodes[0].rn_mask;
-        rt_missmsg(5, &info, rt->rt_flags, 0);
-        if (rt->rt_flags & RTF_DYNAMIC) {
-            (void)rtrequest(RTM_DELETE, rt->rt_nodes[0].rn_key, rt->rt_gateway, rt->rt_nodes[0].rn_mask, rt->rt_flags, NULL);
-        } else {
-            rtfree(rt);
-        }
-    }
-}
-#else
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_000141EC);
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00014258);
+#endif
 
 s32 in_pcbnotify(struct inpcbtable *table, struct in_addr faddr, u32 fport_arg, struct in_addr laddr, u32 lport_arg,
                   s32 errno, void (*notify)(struct inpcb *, s32)) {
@@ -798,7 +743,6 @@ void in_losing(struct inpcb *inp) {
         }
     }
 }
-#endif
 
 struct rtentry *in_pcbrtentry(struct inpcb *inp) {
     struct route *ro = &inp->inp_route;
@@ -2334,7 +2278,99 @@ void ip_freemoptions(struct ip_moptions *imo) {
     }
 }
 
-#if FW_VERSION < 282
+#if FW_VERSION < 250
+void icmp_error(struct mbuf *n, s32 type, s32 code, u32 dest, struct ifnet *destifp)
+{
+	struct ip *oip = mtod(n, struct ip *), *nip;
+	unsigned oiplen = (oip->ip_hl_v & 0xf) << 2;
+	struct icmp *icp;
+	struct mbuf *m;
+	unsigned icmplen, mblen;
+
+	if (type != ICMP_REDIRECT)
+		D_0002DA50.icps_error++;
+
+	if (n->m_flags & M_DECRYPTED)
+		goto freeit;
+	if (oip->ip_off &~ (IP_MF|IP_DF))
+		goto freeit;
+	if (oip->ip_p == IPPROTO_ICMP && type != ICMP_REDIRECT &&
+	  n->m_len >= oiplen + ICMP_MINLEN &&
+	  !ICMP_INFOTYPE(((struct icmp *)((char *)oip + oiplen))->icmp_type)) {
+		D_0002DA50.icps_oldicmp++;
+		goto freeit;
+	}
+
+	if (n->m_flags & (M_BCAST|M_MCAST))
+		goto freeit;
+
+	if (icmp_ratelimit(&oip->ip_src, type, code)) {
+		goto freeit;
+	}
+
+	icmplen = oiplen + min(D_0002C270, oip->ip_len - oiplen);
+
+	mblen = 0;
+	for (m = n; m && (mblen < icmplen); m = m->m_next)
+		mblen += m->m_len;
+	icmplen = min(mblen, icmplen);
+
+	if (icmplen + ICMP_MINLEN > MCLBYTES)
+		icmplen = MCLBYTES - ICMP_MINLEN;
+
+	m = sceNetMGethdr(M_DONTWAIT, MT_HEADER);
+	if (m && (icmplen + ICMP_MINLEN > MHLEN)) {
+		MCLGET(m, M_DONTWAIT);
+		if ((m->m_flags & M_EXT) == 0) {
+			sceNetMFreem(m);
+			m = NULL;
+		}
+	}
+	if (m == NULL)
+		goto freeit;
+	m->m_len = icmplen + ICMP_MINLEN;
+	if ((m->m_flags & M_EXT) == 0)
+		MH_ALIGN(m, m->m_len);
+	icp = mtod(m, struct icmp *);
+	D_0002DA50.icps_outhist[type]++;
+	icp->icmp_type = type;
+	if (type == ICMP_REDIRECT)
+		*(u32 *)&icp->icmp_pmvoid = dest;
+	else {
+		*(u32 *)&icp->icmp_pmvoid = 0;
+		if (type == ICMP_PARAMPROB) {
+			*(u8 *)&icp->icmp_pmvoid = code;
+			code = 0;
+		} else if (type == ICMP_UNREACH &&
+		    code == ICMP_UNREACH_NEEDFRAG && destifp)
+			icp->icmp_nextmtu = htons(destifp->if_mtu);
+	}
+
+	oip->ip_off = htons(oip->ip_off);
+	oip->ip_len = htons(oip->ip_len);
+	icp->icmp_code = code;
+	sceNetMCopydata(n, 0, icmplen, (char *)&icp->icmp_ip);
+	nip = &icp->icmp_ip;
+
+	m->m_data -= sizeof(struct ip);
+	m->m_len += sizeof(struct ip);
+	m->m_pkthdr.len = m->m_len;
+	m->m_pkthdr.rcvif = n->m_pkthdr.rcvif;
+	nip = mtod(m, struct ip *);
+
+	((struct ip_hlv *)nip)->ip_hl = sizeof(struct ip) >> 2;
+	nip->ip_tos = 0;
+	nip->ip_len = m->m_len;
+	nip->ip_off = 0;
+	nip->ip_p = IPPROTO_ICMP;
+	nip->ip_src = oip->ip_src;
+	nip->ip_dst = oip->ip_dst;
+	icmp_reflect(m);
+
+freeit:
+	sceNetMFreem(n);
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", icmp_error);
 #endif
 
@@ -2346,23 +2382,174 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00018B28);
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00018640);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00018BE8);
-#endif
-
 #if FW_VERSION < 151
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_000192B8);
+#endif
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_000198F4);
+#if FW_VERSION < 271
+void icmp_reflect(struct mbuf *m)
+{
+	struct ip *ip = mtod(m, struct ip *);
+	struct in_ifaddr *ia;
+	struct ifaddr *ifa;
+	struct sockaddr_in *sin = 0;
+	struct in_addr t;
+	struct mbuf *opts = 0;
+	int optlen = ((ip->ip_hl_v & 0xf) << 2) - sizeof(struct ip);
+
+	if (!in_canforward(ip->ip_src) &&
+	    ((ip->ip_src.s_addr & IN_CLASSA_NET) !=
+	     htonl(IN_LOOPBACKNET << IN_CLASSA_NSHIFT))) {
+		sceNetMFreem(m);
+		goto done;
+	}
+	t = ip->ip_dst;
+	ip->ip_dst = ip->ip_src;
+
+	INADDR_TO_IA(t, ia);
+
+	if (ia == NULL && (m->m_pkthdr.rcvif->if_flags & IFF_BROADCAST)) {
+		for (ifa = m->m_pkthdr.rcvif->if_addrlist.tqh_first;
+		    ifa != NULL; ifa = ifa->ifa_list.tqe_next) {
+			if (ifa->ifa_addr->sa_family != AF_INET)
+				continue;
+			if (in_hosteq(t,ifatoia(ifa)->ia_broadaddr.sin_addr)) {
+				ia = ifatoia(ifa);
+				break;
+			}
+		}
+	}
+
+	if (ia)
+		sin = &ia->ia_addr;
+
+	D_0002E844.sin_addr = t;
+
+	if (sin == (struct sockaddr_in *)0) {
+		struct sockaddr_in sin_dst;
+		struct route icmproute;
+		int errornum;
+
+		sin_dst.sin_family = AF_INET;
+		sin_dst.sin_len = sizeof(struct sockaddr_in);
+		sin_dst.sin_addr = ip->ip_dst;
+		bzero_i(&icmproute, sizeof(icmproute));
+		errornum = 0;
+		sin = in_selectsrc(&sin_dst, &icmproute, 0, NULL, &errornum);
+
+		if (icmproute.ro_rt)
+			RTFREE(icmproute.ro_rt);
+
+		if (sin) {
+			t = sin->sin_addr;
+			sin = (struct sockaddr_in *)0;
+			INADDR_TO_IA(t, ia);
+			while (ia) {
+				if (ia->ia_ifp == m->m_pkthdr.rcvif) {
+					sin = &ia->ia_addr;
+					break;
+				}
+				NEXT_IA_WITH_SAME_ADDR(ia);
+			}
+		}
+	}
+
+	if (sin == (struct sockaddr_in *)0) {
+		for (ifa = m->m_pkthdr.rcvif->if_addrlist.tqh_first;
+		     ifa != NULL; ifa = ifa->ifa_list.tqe_next) {
+			if (ifa->ifa_addr->sa_family != AF_INET)
+				continue;
+			sin = &(ifatoia(ifa)->ia_addr);
+			break;
+		}
+	}
+
+	if (sin == (struct sockaddr_in *)0)
+		for (ia = in_ifaddrhead.tqh_first; ia != NULL;
+		    ia = ia->ia_list.tqe_next) {
+			if (ia->ia_ifp->if_flags & IFF_LOOPBACK)
+				continue;
+			sin = &ia->ia_addr;
+			break;
+		}
+
+	if (sin == (struct sockaddr_in *)0) {
+		sceNetMFreem(m);
+		goto done;
+	}
+
+	ip->ip_src = sin->sin_addr;
+	ip->ip_ttl = MAXTTL;
+
+	if (optlen > 0) {
+		u8 *cp;
+		int opt, cnt;
+		u32 len;
+
+		cp = (u8 *) (ip + 1);
+		if ((opts = ip_srcroute()) == 0 &&
+		    (opts = sceNetMGethdr(M_DONTWAIT, MT_HEADER))) {
+			opts->m_len = sizeof(struct in_addr);
+			*mtod(opts, struct in_addr *) = zeroin_addr;
+		}
+		if (opts) {
+		    for (cnt = optlen; cnt > 0; cnt -= len, cp += len) {
+			    opt = cp[IPOPT_OPTVAL];
+			    if (opt == IPOPT_EOL)
+				    break;
+			    if (opt == IPOPT_NOP)
+				    len = 1;
+			    else {
+				    if (cnt < SCMP(IPOPT_OLEN + sizeof(*cp)))
+					    break;
+				    len = cp[IPOPT_OLEN];
+				    if (len < SCMP(IPOPT_OLEN + sizeof(*cp)) ||
+				        SCMP(len) > cnt)
+					    break;
+			    }
+
+			    if (opt == IPOPT_RR || opt == IPOPT_TS ||
+				opt == IPOPT_SECURITY) {
+				    bcopy((char *)cp,
+					mtod(opts, char *) + opts->m_len, len);
+				    opts->m_len += len;
+			    }
+		    }
+
+		    if ((cnt = opts->m_len % 4) != 0) {
+			    for (; cnt < 4; cnt++) {
+				    *(mtod(opts, char *) + opts->m_len) =
+					IPOPT_EOL;
+				    opts->m_len++;
+			    }
+		    }
+		}
+
+		ip->ip_len -= optlen;
+		((struct ip_hlv *)ip)->ip_hl = sizeof(struct ip) >> 2;
+		m->m_len -= optlen;
+		if (m->m_flags & M_PKTHDR)
+			m->m_pkthdr.len -= optlen;
+		optlen += sizeof(struct ip);
+		bcopy((char *)ip + optlen, (char *)(ip + 1),
+			 (unsigned)(m->m_len - sizeof(struct ip)));
+	}
+	m->m_flags &= ~(M_BCAST|M_MCAST);
+	icmp_send(m, opts);
+done:
+	if (opts)
+		(void)sceNetMFree(opts);
+}
 #endif
 
 #if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00018628);
-
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00018A90);
-
-INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00019034);
 #endif
+
+#if FW_VERSION >= 271
+INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", icmp_reflect);
+#endif
+
 
 void icmp_send(struct mbuf *m, struct mbuf *opts) {
     struct ip *ip = mtod(m, struct ip *);
@@ -2414,7 +2601,7 @@ s32 icmp_sysctl(s32 *name, u32 namelen, void *oldp, u32 *oldlenp, void *newp, u3
         error = sysctl_int(oldp, oldlenp, newp, newlen, &D_0002C1E8);
         break;
     case 5: /* SCE: icmpstat */
-        error = sysctl_rdstruct(oldp, oldlenp, newp, D_0002DA50, 0x170);
+        error = sysctl_rdstruct(oldp, oldlenp, newp, &D_0002DA50, 0x170);
         break;
     default:
         error = 109; /* ENOPROTOOPT */
@@ -2517,11 +2704,11 @@ s32 ip_next_mtu(s32 mtu, s32 dir) {
 #endif
 
 #if FW_VERSION < 282
-s32 func_0001A410(void) {
+s32 icmp_ratelimit(const struct in_addr *dst, s32 type, s32 code) {
     return 0;
 }
 #else
-s32 func_00019A98(void) {
+s32 func_00019A98(const struct in_addr *dst, s32 type, s32 code) {
     return 0;
 }
 #endif
@@ -2552,7 +2739,7 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00019BCC);
 void func_0001A49C(void) {
     D_0002C270 = 8;
     D_0002C5B4 = 0;
-    func_0002C94C(D_0002DA50, 0, 0x170);
+    func_0002C94C(&D_0002DA50, 0, 0x170);
     __builtin_memset(&D_0002E834, 0, sizeof(D_0002E834));
     D_0002E834.sin_len = sizeof(struct sockaddr_in);
     D_0002E834.sin_family = AF_INET;

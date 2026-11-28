@@ -24,6 +24,7 @@ static __inline s32 imax(s32 a, s32 b) {
 static __inline u16 htons(u16 x) {
     return (u16)__builtin_allegrex_wsbh(x);
 }
+#define ntohs(x) htons(x)
 
 #define TAILQ_HEAD(name, type) struct name { struct type *tqh_first; struct type **tqh_last; }
 #define TAILQ_ENTRY(type) struct { struct type *tqe_next; struct type **tqe_prev; }
@@ -898,7 +899,12 @@ struct ipqent {
     struct mbuf *ipqe_m;            /* 0x0C */
     u8 ipqe_mff;                    /* 0x10 */
     struct { struct ipqent *le_next; struct ipqent **le_prev; } ipqe_timeq; /* 0x14 */
+    u32 ipqe_seq;                   /* 0x1C TCP reassembly */
+    u32 ipqe_len;                   /* 0x20 */
+    u32 ipqe_flags;                 /* 0x24 */
 };
+typedef char chk_ipqent[(sizeof(struct ipqent) == 0x28) ? 1 : -1];
+struct ipqehead { struct ipqent *lh_first; };
 
 /* struct tcpcb (NetBSD 1.5 tcp_var.h; SCE timers hold absolute pfslowtimo ticks) */
 #define TCPT_NTIMERS 4
@@ -959,7 +965,7 @@ struct tcpcb {
     u32 ts_recent;              /* 0x9C */
     u32 ts_recent_age;          /* 0xA0 */
     u32 last_ack_sent;          /* 0xA4 */
-    void *timeq;                /* 0xA8 LIST_HEAD */
+    struct ipqent *timeq;       /* 0xA8 LIST_HEAD */
     s32 t_mtudisc;              /* 0xAC */
     struct { struct syn_cache *lh_first; } t_sc; /* 0xB0 */
 };
@@ -1141,6 +1147,12 @@ struct inpcbtable {
     *(elm)->field.le_prev = (elm)->field.le_next; \
 } while (0)
 #define LIST_INIT(head) do { (head)->lh_first = NULL; } while (0)
+#define LIST_INSERT_AFTER(listelm, elm, field) do { \
+    if (((elm)->field.le_next = (listelm)->field.le_next) != NULL) \
+        (listelm)->field.le_next->field.le_prev = &(elm)->field.le_next; \
+    (listelm)->field.le_next = (elm); \
+    (elm)->field.le_prev = &(listelm)->field.le_next; \
+} while (0)
 #define LIST_FIRST(head) ((head)->lh_first)
 #define LIST_NEXT(elm, field) ((elm)->field.le_next)
 #define TAILQ_INIT(head) do { \
@@ -1202,6 +1214,16 @@ struct tcp_opt_info {
     u16 maxseg;
 };
 #define TCP_MAX_WINSHIFT 14
+#define TCP_RTT_SHIFT 3
+#define TCP_RTTVAR_SHIFT 2
+#define TCP_REXMTVAL(tp) ((((tp)->t_srtt >> TCP_RTT_SHIFT) + (tp)->t_rttvar) >> 2)
+#define TCPOPT_EOL 0
+#define TCPOLEN_MAXSEG 4
+#define TCPOPT_SACK_PERMITTED 4
+#define TCPOLEN_SACK_PERMITTED 2
+#define TCPOPT_SACK 5
+#define TF_CANT_TXSACK 0x1000
+#define TF_IGNR_RXSACK 0x2000
 #define tcp_rcvseqinit(tp) (tp)->rcv_adv = (tp)->rcv_nxt = (tp)->irs + 1
 #define tcp_sendseqinit(tp) (tp)->snd_una = (tp)->snd_nxt = (tp)->snd_max = (tp)->snd_up = (tp)->snd_recover = (tp)->iss
 #define SCF_UNREACH 0x0001
@@ -1302,6 +1324,36 @@ struct icmp {
     u16 icmp_nextmtu;                   /* 0x6 icmp_hun.ih_pmtu.ipm_nextmtu */
     struct ip icmp_ip;                  /* 0x8 icmp_dun.id_ip.idi_ip */
 };
+
+struct icmpstat {
+    u64 icps_error;
+    u64 icps_oldshort;
+    u64 icps_oldicmp;
+    u64 icps_outhist[19];
+    u64 icps_badcode;
+    u64 icps_tooshort;
+    u64 icps_checksum;
+    u64 icps_badlen;
+    u64 icps_reflect;
+    u64 icps_inhist[19];
+};
+#define ICMP_REDIRECT 5
+#define ICMP_UNREACH 3
+#define ICMP_PARAMPROB 12
+#define ICMP_UNREACH_NEEDFRAG 4
+#define ICMP_MINLEN 8
+#define ICMP_MAXTYPE 18
+#define IPPROTO_ICMP 1
+#define M_DECRYPTED 0x0020
+#define ICMP_INFOTYPE(type) \
+	((type) == 0 || (type) == 8 || \
+	 (type) == 9 || (type) == 10 || \
+	 (type) == 13 || (type) == 14 || \
+	 (type) == 15 || (type) == 16 || \
+	 (type) == 17 || (type) == 18)
+#define MH_ALIGN(m, len) \
+	{ (m)->m_data += (MHLEN - (len)) &~ (sizeof(long) - 1); }
+struct ip_hlv { u8 ip_hl : 4, ip_v : 4; } __attribute__((packed)); /* SCE writes ip_hl as a bitfield in icmp_error */
 
 /* struct ipq (NetBSD 1.5 ip_var.h, partial) */
 struct ipq {
@@ -1684,6 +1736,12 @@ typedef u32 tcp_seq;
 #define EISCONN 0x7F
 #define ENOTCONN 0x80
 
+/* bcopy: a local copy in 1.x, sceNetBcopy from 2.01 */
+#if FW_VERSION >= 201
+#define bcopy(s, d, n) sceNetBcopy((s), (d), (n))
+#else
+#define bcopy(s, d, n) func_0002C9B8((s), (d), (n))
+#endif
 /* bzero: a local memset in 1.x, sceNetBzero from 2.01 */
 #if FW_VERSION >= 201
 #define bzero(p, n) sceNetBzero((p), (n))
@@ -1741,6 +1799,51 @@ s32 sceNet_lib_E9D457B6(struct ifnet *ifp, u32 cmd, void *data);
 #else
 #define strcpy_i(d, s) __builtin_strcpy((d), (s))
 #endif
+
+/* ip_output/icmp constants */
+#define IFF_BROADCAST 0x2
+#define ENETUNREACH 0x72
+#define EADDRNOTAVAIL 0x7D
+#define EACCES 0xD
+#define EMSGSIZE 0x7A
+#define IP_FORWARDING 0x1
+#define IP_RAWOUTPUT 0x2
+#define IP_RETURNMTU 0x4
+#define IP_ROUTETOIF 0x10
+#define IP_ALLOWBROADCAST 0x20
+#define IPVERSION 4
+#define IP_DF 0x4000
+#define IP_MF 0x2000
+#define M_BCAST 0x0100
+#define M_MCAST 0x0200
+#define IP_DEFAULT_MULTICAST_TTL 1
+#define INADDR_BROADCAST __builtin_allegrex_wsbw(0xffffffff)
+#define in_nullhost(x) ((x).s_addr == __builtin_allegrex_wsbw(0))
+#define in_hosteq(s, t) ((s).s_addr == (t).s_addr)
+#define ifatoia(ifa) ((struct in_ifaddr *)(ifa))
+#define sintosa(sin) ((struct sockaddr *)(sin))
+#define satosin(sa) ((struct sockaddr_in *)(sa))
+#define HTONS(x) (x) = htons((u16)(x))
+#define NTOHS(x) (x) = htons((u16)(x))
+#define IN_CLASSA_NET __builtin_allegrex_wsbw(0xff000000)
+#define IN_CLASSA_NSHIFT 24
+#define IN_LOOPBACKNET 127
+#define MAXTTL 255
+#define IPOPT_OPTVAL 0
+#define IPOPT_OLEN 1
+#define IPOPT_EOL 0
+#define IPOPT_NOP 1
+#define IPOPT_RR 7
+#define IPOPT_TS 68
+#define IPOPT_SECURITY 130
+#define NEXT_IA_WITH_SAME_ADDR(ia) \
+{ \
+	struct in_addr addr; \
+	addr = ia->ia_addr.sin_addr; \
+	do { \
+		ia = ia->ia_hash.le_next; \
+	} while ((ia != NULL) && !in_hosteq(ia->ia_addr.sin_addr, addr)); \
+}
 
 struct SceTailqHead {
     void *tqh_first;
@@ -1983,6 +2086,8 @@ struct inpcb *in_pcblookup_port(struct inpcbtable *table, struct in_addr laddr, 
 
 struct in_multi *func_00012108(struct in_addr *ap, struct ifnet *ifp);
 
+extern struct sockaddr_in D_0002CA48 __attribute__((aligned(4)));
+
 extern char D_0002CC88[18] __attribute__((aligned(4)));
 
 struct mbuf *func_00022714(struct tcpcb *tp);
@@ -2095,7 +2200,7 @@ extern s32 D_0002CF10;
 extern s32 D_0002D944; /* ipq_locked */
 extern struct ipstat D_0002D960; /* ipstat */
 extern struct { struct ipq *lh_first; } D_0002DA48; /* ipq */
-extern u8 D_0002DA50[0x170]; /* icmpstat */
+extern struct icmpstat D_0002DA50;
 extern M2C_UNK D_0002DBC8;
 extern struct inpcbtable D_0002DC78;
 extern s32 D_0002DC94;
@@ -2374,6 +2479,7 @@ s32 func_00010874(struct socket *so, s32 cmd, void *data, struct ifnet *ifp);
 s32 func_00010C08(struct socket *so, s32 cmd, void *data, struct ifnet *ifp);
 s32 func_00010D50(struct socket *so, s32 cmd, void *data, struct ifnet *ifp);
 s32 func_000123FC(struct in_addr in);
+s32 func_00012490(struct in_addr in);
 s32 func_00013114(void *v, struct mbuf *nam);
 s32 func_00013338(void *v, struct mbuf *nam);
 s32 func_0001358C(void *v, struct mbuf *nam);
@@ -2383,17 +2489,18 @@ void func_00014260(struct inpcb *inp, struct mbuf *nam);
 void func_000142CC(struct inpcb *inp, struct mbuf *nam);
 void func_00014480(struct inpcb *inp);
 s32 func_0001788C(s32 op, struct socket *so, s32 level, s32 optname, struct mbuf **mp);
-s32 func_00019A98(void);
+s32 func_00019A98(const struct in_addr *dst, s32 type, s32 code);
 void func_00019C00(struct rtentry *rt);
-s32 func_0001A410(void);
 void func_0001A49C(void);
 void func_0001A8AC(void);
 void func_0001AA20(struct Unk_func_0001AA20_0 *arg0);
 void func_0001C208(void);
 void func_0001C57C(struct Unk_func_0001C57C_0 *arg0, s16 arg1);
+s32 func_0001D258(struct tcpcb *tp, struct tcphdr *th, struct mbuf *m, s32 *tlen);
 void func_0001F088(struct tcpcb *tp, u8 *cp, s32 cnt, struct tcphdr *th, struct tcp_opt_info *oi);
+void func_0001F3B0(struct tcpcb *tp, s16 rtt);
+s32 func_00020A20(struct tcpcb *tp, struct tcphdr *th);
 s32 func_000232C0(struct Unk_func_000232C0_0 *arg0);
-s32 func_00023828(struct Unk_func_00023828_0 *arg0);
 void func_00023AB8(struct Unk_func_00023AB8_0 *arg0);
 void func_00023AD4(struct in_addr addr);
 u32 func_00023D1C(void *m, u32 len, u32 addin);
@@ -2439,6 +2546,8 @@ void func_0002D420();
 struct socket *getsock(s32 s);
 void icmp_mtudisc_callback_register(void *key);
 void icmp_mtudisc_timeout(struct rtentry *rt);
+s32 icmp_ratelimit(const struct in_addr *dst, s32 type, s32 code);
+void icmp_reflect(struct mbuf *m);
 void icmp_send(struct mbuf *m, struct mbuf *opts);
 s32 icmp_sysctl(s32 *name, u32 namelen, void *oldp, u32 *oldlenp, void *newp, u32 newlen);
 s32 if_rtdel(struct rtentry *rt, void *arg);
@@ -2593,6 +2702,7 @@ s32 sceNetInetTerm(void);
 char *sceNetInet_lib_2595064C(struct in_addr in);
 struct ifqueue *sceNetInet_lib_D7928A6D(void);
 void sceNetMAdj(struct mbuf *mp, s32 req_len);
+void sceNetMCat(struct mbuf *m, struct mbuf *n);
 void sceNetMCopyback(struct mbuf *m0, s32 off, s32 len, char *cp);
 s32 sceNetMCopydata(struct mbuf *m, s32 off, s32 len, void *cp);
 struct mbuf *sceNetMCopym(struct mbuf *m, s32 off, s32 len, s32 wait);
@@ -2678,6 +2788,7 @@ void tcp_canceltimers(u8 *arg0);
 struct tcpcb *tcp_close(struct tcpcb *tp);
 s32 tcp_ctloutput(s32 op, struct socket *so, s32 level, s32 optname, struct mbuf **mp);
 struct tcpcb *tcp_disconnect(struct tcpcb *tp);
+void tcp_dooptions(struct tcpcb *tp, u8 *cp, s32 cnt, struct tcphdr *th, struct tcp_opt_info *oi);
 struct tcpcb *tcp_drop(struct tcpcb *tp, s32 errno);
 void tcp_established(struct tcpcb *tp);
 void tcp_fasttimo(void);
@@ -2688,12 +2799,14 @@ u32 tcp_mss_to_advertise(struct ifnet *ifp, s32 af);
 void tcp_mtudisc(struct inpcb *inp, s32 errno);
 void tcp_mtudisc_callback(struct in_addr addr);
 u32 tcp_new_iss(void *m, u32 len, u32 addin);
+s32 tcp_newreno(struct tcpcb *tp, struct tcphdr *th);
 struct tcpcb *tcp_newtcpcb(s32 family, void *aux);
 void tcp_notify(struct inpcb *inp, s32 error);
-s32 tcp_optlen(void *arg0);
+s32 tcp_optlen(struct tcpcb *tp);
 s32 tcp_output(struct tcpcb *tp);
 void tcp_pulloutofband(struct socket *so, struct tcphdr *th, struct mbuf *m, s32 off);
 void tcp_quench(struct inpcb *inp, s32 errno);
+s32 tcp_reass(struct tcpcb *tp, struct tcphdr *th, struct mbuf *m, s32 *tlen);
 s32 tcp_respond(struct tcpcb *tp, struct mbuf *template, struct mbuf *m, struct tcphdr *th0, u32 ack, u32 seq, s32 flags);
 void tcp_rmx_rtt(struct tcpcb *tp);
 void tcp_setpersist(struct tcpcb *tp);
@@ -2704,6 +2817,7 @@ void tcp_timer_init(void);
 struct tcpcb *tcp_timers(struct tcpcb *tp, s32 timer);
 struct tcpcb *tcp_usrclosed(struct tcpcb *tp);
 s32 tcp_usrreq(struct socket *so, s32 req, struct mbuf *m, struct mbuf *nam, struct mbuf *control);
+void tcp_xmit_timer(struct tcpcb *tp, s16 rtt);
 s32 udp4_realinput(struct sockaddr_in *src, struct sockaddr_in *dst, struct mbuf *m, s32 off);
 void udp4_sendup(struct mbuf *m, s32 off, struct sockaddr *src, struct socket *so);
 void *udp_ctlinput(s32 cmd, struct sockaddr *sa, void *v);
