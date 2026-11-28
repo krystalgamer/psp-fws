@@ -68,7 +68,20 @@ INCLUDE_RODATA("nonmatchings/np", D_00010A28);
 
 INCLUDE_RODATA("nonmatchings/np", D_00010A2C);
 
+#if FW_VERSION >= 351
 INCLUDE_ASM("nonmatchings/np", func_00000030);
+#else
+s32 func_00000030(s32 arg0, s32 arg1) {
+    s32 temp_v0;
+
+    temp_v0 = sceKernelCreateVpl("SceNet", arg0, 0U, (u32) arg1, NULL);
+    if (temp_v0 >= 0) {
+        D_00012E50 = temp_v0;
+        D_00012E54 = 0;
+    }
+    return temp_v0;
+}
+#endif
 
 void func_00000078(void) {
     if (D_00012E50 > 0) {
@@ -837,7 +850,17 @@ INCLUDE_RODATA("nonmatchings/np", D_000129F8);
 
 INCLUDE_ASM("nonmatchings/np", func_0000E300);
 
+#if FW_VERSION >= 351
 INCLUDE_ASM("nonmatchings/np", func_0000EA4C);
+#else
+s32 func_0000EA4C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    sceNetMemset((void *) arg0, 0, 0x244);
+    M2C_FIELD(arg0, s32 *, 0) = arg1;
+    M2C_FIELD(arg0, s32 *, 0x23C) = arg2;
+    M2C_FIELD(arg0, s32 *, 0x240) = arg3;
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/np", func_0000EAAC);
 

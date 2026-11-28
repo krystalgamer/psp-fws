@@ -348,6 +348,7 @@ struct Unk_vt_func_00026278_arg0 {
 };
 
 extern M2C_UNK D_0002DC50;
+extern M2C_UNK func_0001F220;
 
 s32 func_00000514(void);
 s32 func_0000068C();
@@ -357,6 +358,7 @@ s32 func_00000C24(void);
 s32 func_00000C2C(void);
 s32 func_00000C8C(s32 arg0, M2C_UNK arg1);
 s32 func_00000EAC(struct Unk_func_00000EAC_0 *arg0);
+s32 func_00001994(void);
 s32 func_000019C8(s32 *arg0);
 s32 func_00001C0C(void);
 s32 func_00001C2C(void);
@@ -448,6 +450,7 @@ M2C_UNK func_00018674();
 s32 func_00018AA4(s32 *arg0, s32 arg1);
 s32 func_00018ABC(struct Unk_func_00018ABC_0 *arg0, s32 arg1);
 s32 func_00018AD4(struct Unk_func_00018AD4_0 *arg0);
+void func_00018C58(s32 arg0, s32 *arg1);
 void func_00018D74(void);
 s32 func_00018D90(void);
 s32 func_00018D98(struct Unk_func_00018D98_0 *arg0, s32 arg1, s32 arg2, s32 *arg3);
@@ -494,13 +497,14 @@ s32 func_0001E720(s32 arg0);
 s32 func_0001ED0C(s32, s32, s32, s32, s32);
 M2C_UNK func_0001EFBC(M2C_UNK, M2C_UNK, M2C_UNK, s32);
 s32 func_0001F068(s32, s32, s32, s32, s32, s32, s32);
+s32 func_0001F174(s32, s32, s32);
 void func_0001F36C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_0001F3A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_0001F3D4(s32 arg0, s32 arg1, s32 arg2);
 s32 func_0001F640(s32, s32, s32, s32, s32, s32);
 void func_0001F680(s32 arg0, s32 arg1, s32 arg2);
 void func_0001F6A4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-M2C_UNK func_0001F6D8(s32);
+s32 func_0001F6D8(s32 arg0);
 s32 func_0001F6FC(s32 arg0);
 void func_0001FBA8(s32 arg0, s32 arg1, s32 arg2);
 void func_0001FC10(s32 arg0);
@@ -556,11 +560,11 @@ s32 mcore_EA2E7E4D(s32 arg0);
 s32 module_start(void);
 s32 module_stop(void);
 M2C_UNK sceIoClose(s32);
+s32 sceRtcGetCurrentTick(void *);
 M2C_UNK sce_paf_private_free(s32);
 M2C_UNK sce_paf_private_malloc();
+M2C_UNK sce_paf_private_memcpy(M2C_UNK, s32, M2C_UNK);
 M2C_UNK sce_paf_private_memset(s32, s32, s32);
 M2C_UNK sce_paf_private_realloc();
-M2C_UNK sce_paf_private_memcpy(M2C_UNK, s32, M2C_UNK);
-s32 sceRtcGetCurrentTick(void *);
 
 #endif

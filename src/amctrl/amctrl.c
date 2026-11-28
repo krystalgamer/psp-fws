@@ -17,7 +17,13 @@ INCLUDE_ASM("nonmatchings/amctrl", func_000002A8);
 
 INCLUDE_ASM("nonmatchings/amctrl", func_00000344);
 
+#if FW_VERSION == 352
 INCLUDE_ASM("nonmatchings/amctrl", func_000003F0);
+#else
+s32 func_000003F0(void *arg0) {
+    return (sceUtilsBufferCopyWithRange(arg0, 0x14, NULL, 0, 0xE) == 0) ? 0 : 0x80510315;
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/amctrl", func_00000428);
 

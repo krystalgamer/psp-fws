@@ -2673,11 +2673,29 @@ INCLUDE_ASM("nonmatchings/pops_017A50", func_00030B18);
 INCLUDE_ASM("nonmatchings/pops_017A50", func_00030BA8);
 
 INCLUDE_ASM("nonmatchings/pops_017A50", func_00030BFC);
+#endif
 
+#if FW_VERSION >= 303 && FW_VERSION < 330
 INCLUDE_ASM("nonmatchings/pops_017A50", func_00030C38);
+#endif
 
+#if FW_VERSION == 302
+void func_00030C38(s32 arg0, s32 arg1) {
+    malloc(arg1);
+}
+#endif
+
+#if FW_VERSION >= 303 && FW_VERSION < 330
 INCLUDE_ASM("nonmatchings/pops_017A50", func_00030C54);
+#endif
 
+#if FW_VERSION == 302
+void func_00030C54(s32 arg0, s32 arg1) {
+    free(arg1);
+}
+#endif
+
+#if FW_VERSION < 330
 INCLUDE_ASM("nonmatchings/pops_017A50", func_00030C70);
 #endif
 

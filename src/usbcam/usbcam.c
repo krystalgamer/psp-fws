@@ -498,8 +498,22 @@ void func_000039F0(struct Unk_func_000039F0_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/usbcam", func_000039F0);
+#endif
+
+#if FW_VERSION == 270
+void func_000039F0(struct Unk_func_000039F0_0 *arg0) {
+    s32 temp_v1;
+
+    temp_v1 = arg0->unk18;
+    if (temp_v1 >= 0) {
+
+    } else {
+        Kprintf("%sInterrupt IN Cmd. ret->status = %d\n", &D_0000A658, temp_v1);
+    }
+    sceKernelSignalSema(D_0000B644, 1);
+}
 #endif
 
 #if FW_VERSION == 282
@@ -799,13 +813,32 @@ s32 func_00008E1C(void) {
 }
 #endif
 
+#if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/usbcam", func_00008E6C);
+#else
+void func_00008E6C(void *arg0, s32 arg1, s32 arg2) {
+    if (M2C_FIELD(arg0, s32 *, 0x18) >= 0) {
+
+    } else {
+        Kprintf("%sInterrupt IN cmd\n", &D_0000B454, arg2);
+    }
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/usbcam", func_00008EA8);
 
 INCLUDE_ASM("nonmatchings/usbcam", func_00009124);
 
+#if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/usbcam", func_000091A8);
+#else
+void func_000091A8(s32 arg0, s32 arg1, void **arg2) {
+    void *temp_a2;
+
+    temp_a2 = M2C_FIELD(*arg2, void **, 0x10);
+    M2C_FIELD(temp_a2, u8 *, 8) = (u8) (M2C_FIELD(temp_a2, u8 *, 8) + D_0000BA78);
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/usbcam", func_000091C8);
 
