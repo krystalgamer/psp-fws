@@ -98,8 +98,8 @@ void func_001582FC( SceGmoTexture *texture, SceGmoModel *model )
 {
  if ( texture == 0 ) return ;
  SceGimPicture *picture = texture->m_picture ;
- func_0015BEC4( picture ) ;
- func_00159C00( (rect *)func_0015ACAC( picture ) ) ;
+ sceGimPictureActivate( picture ) ;
+ func_00159C00( (rect *)sceGimPictureGetImageCrop( picture ) ) ;
 }
 
 void func_00158338( SceGmoTexture *texture, SceGmoModel *parent )

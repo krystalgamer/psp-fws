@@ -105,7 +105,7 @@ _Bool func_0015CE68( SceGimPicture *picture, const void *buf, int size )
  }
  int width = header.width ;
  int height = header.height ;
- func_00117A40( picture, format, width, height, 1, 1, 0 ) ;
+ sceGimPictureReallocImage( picture, format, width, height, 1, 1, 0 ) ;
  void *ptr2 = func_0015ACF8( picture, 0, 0 ) ;
  if ( ptr2 == 0 ) return 0 ;
  int pitch = width * src_step ;

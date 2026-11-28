@@ -26,7 +26,7 @@ typedef struct {
 	int D_00173504[4];
 } SceGumContext;
 
-void func_0011AAB0(int type, const ScePspFMatrix4 *matrix);
+void sceGuSetMatrix(int type, const ScePspFMatrix4 *matrix);
 void func_0011ADA8(int prim, int vtype, int count, const void *indices, const void *vertices);
 void func_0015F3E4(int prim, int vtype, int count, int n, const void *indices, const void *vertices);
 void func_0011AF64(int vtype, int ucount, int vcount, const void *indices, const void *vertices);
@@ -54,38 +54,38 @@ void func_0011D80C(void);
 static void func_0011D0DC(ScePspFMatrix4 *d, const ScePspFMatrix4 *a, const ScePspFMatrix4 *b);
 static void func_0011D460(int type);
 static void func_001653F4(void);
-void func_0011D6CC(void);
+void sceGumSetCurMatrix(void);
 void func_00169128(void);
-void func_0011D70C(const SceGumContext *context);
-void func_0011D78C(SceGumContext *context);
-void func_0011D868(float angle);
-void func_0011D920(float angle);
+void sceGumLoadContext(const SceGumContext *context);
+void sceGumStoreContext(SceGumContext *context);
+void sceGumRotateX(float angle);
+void sceGumRotateY(float angle);
 void sceGumRotateZ(float angle);
 void func_0011DA90(const ScePspFVector3 *v);
 void sceGumTranslate(const ScePspFVector3 *v);
 void sceGumScale(const ScePspFVector3 *v);
-void func_0011DEE4(const ScePspFMatrix4 *m);
-void func_0011E040(float left, float right, float bottom, float top, float near, float far);
+void sceGumMultMatrix(const ScePspFMatrix4 *m);
+void sceGumOrtho(float left, float right, float bottom, float top, float near, float far);
 void func_0011E438(int mode);
 void sceGumPushMatrix(void);
 void sceGumPopMatrix(void);
-void func_0011E548(const ScePspFMatrix4 *m);
-void func_0011E598(ScePspFMatrix4 *m);
+void sceGumLoadMatrix(const ScePspFMatrix4 *m);
+void sceGumStoreMatrix(ScePspFMatrix4 *m);
 void sceGumDrawArray(int prim, int vtype, int count, const void *indices, const void *vertices);
 void func_00165280(int prim, int vtype, int count, int n, const void *indices, const void *vertices);
-void func_001652FC(int vtype, int ucount, int vcount, const void *indices, const void *vertices);
+void sceGumDrawBezier(int vtype, int ucount, int vcount, const void *indices, const void *vertices);
 void func_00165368(int vtype, int ucount, int vcount, int uedge, int vedge, const void *indices, const void *vertices);
 
 void sceGumSetMatrixStack(ScePspFMatrix4 *m, int proj, int view, int world, int tex);
 void func_0011D80C(void);
-void func_0011D868(float angle);
-void func_0011D920(float angle);
+void sceGumRotateX(float angle);
+void sceGumRotateY(float angle);
 void sceGumRotateZ(float angle);
 void func_0011DA90(const ScePspFVector3 *v);
 void func_0011DBE4(const ScePspFVector3 *vec);
-void func_0011DF2C(float fovy, float aspect, float r_near, float r_far);
-void func_0011E040(float left, float right, float bottom, float top, float near, float far);
-void func_0011E120(const ScePspFVector3 *eye, const ScePspFVector3 *center,
+void sceGumPerspective(float fovy, float aspect, float r_near, float r_far);
+void sceGumOrtho(float left, float right, float bottom, float top, float near, float far);
+void sceGumLookAt(const ScePspFVector3 *eye, const ScePspFVector3 *center,
 					const ScePspFVector3 *up);
 
 
@@ -105,10 +105,10 @@ void func_0011DBE4(const ScePspFVector3 *v);
 
 
 
-void func_0011DF2C(float fovy, float aspect, float near, float far);
+void sceGumPerspective(float fovy, float aspect, float near, float far);
 
 
-void func_0011E120(const ScePspFVector3 *eye, const ScePspFVector3 *center, const ScePspFVector3 *up);
+void sceGumLookAt(const ScePspFVector3 *eye, const ScePspFVector3 *center, const ScePspFVector3 *up);
 
 
 
@@ -148,7 +148,7 @@ static void func_0011D0DC(ScePspFMatrix4 *d, const ScePspFMatrix4 *a, const SceP
 static void func_0011D460(int type)
 {
 	D_001734D4[D_001734CC].cur = D_001734D0;
-	func_0011AAB0(type, D_001734D4[type].cur);
+	sceGuSetMatrix(type, D_001734D4[type].cur);
 }
 
 static void func_001653F4(void)
@@ -163,11 +163,11 @@ static void func_001653F4(void)
 	}
 }
 
-INCLUDE_ASM("nonmatchings/paf_libgum", func_0011D514);
+INCLUDE_ASM("nonmatchings/paf_libgum", sceGumSetMatrixStack);
 
 INCLUDE_ASM("nonmatchings/paf_libgum", func_001690E8);
 
-void func_0011D6CC(void)
+void sceGumSetCurMatrix(void)
 {
 	func_0011D460(D_001734CC);
 }
@@ -177,7 +177,7 @@ void func_00169128(void)
 	func_001653F4();
 }
 
-void func_0011D70C(const SceGumContext *context)
+void sceGumLoadContext(const SceGumContext *context)
 {
 	int i;
 
@@ -191,7 +191,7 @@ void func_0011D70C(const SceGumContext *context)
 	}
 }
 
-void func_0011D78C(SceGumContext *context)
+void sceGumStoreContext(SceGumContext *context)
 {
 	int i;
 
@@ -207,9 +207,9 @@ void func_0011D78C(SceGumContext *context)
 
 INCLUDE_ASM("nonmatchings/paf_libgum", func_0011D80C);
 
-INCLUDE_ASM("nonmatchings/paf_libgum", func_0011D868);
+INCLUDE_ASM("nonmatchings/paf_libgum", sceGumRotateX);
 
-INCLUDE_ASM("nonmatchings/paf_libgum", func_0011D920);
+INCLUDE_ASM("nonmatchings/paf_libgum", sceGumRotateY);
 
 INCLUDE_ASM("nonmatchings/paf_libgum", sceGumRotateZ);
 
@@ -249,17 +249,17 @@ void sceGumScale(const ScePspFVector3 *v)
 	D_00173504[D_001734CC] = 1;
 }
 
-void func_0011DEE4(const ScePspFMatrix4 *m)
+void sceGumMultMatrix(const ScePspFMatrix4 *m)
 {
 	func_0011D0DC(D_001734D0, D_001734D0, m);
 	D_00173504[D_001734CC] = 1;
 }
 
-INCLUDE_ASM("nonmatchings/paf_libgum", func_0011DF2C);
+INCLUDE_ASM("nonmatchings/paf_libgum", sceGumPerspective);
 
-INCLUDE_ASM("nonmatchings/paf_libgum", func_0011E040);
+INCLUDE_ASM("nonmatchings/paf_libgum", sceGumOrtho);
 
-INCLUDE_ASM("nonmatchings/paf_libgum", func_0011E120);
+INCLUDE_ASM("nonmatchings/paf_libgum", sceGumLookAt);
 
 INCLUDE_RODATA("nonmatchings/paf_libgum", D_001370B4);
 
@@ -296,7 +296,7 @@ void sceGumPopMatrix(void)
 	D_00173504[D_001734CC] = 1;
 }
 
-void func_0011E548(const ScePspFMatrix4 *m)
+void sceGumLoadMatrix(const ScePspFMatrix4 *m)
 {
 	int i;
 
@@ -305,7 +305,7 @@ void func_0011E548(const ScePspFMatrix4 *m)
 	D_00173504[D_001734CC] = 1;
 }
 
-void func_0011E598(ScePspFMatrix4 *m)
+void sceGumStoreMatrix(ScePspFMatrix4 *m)
 {
 	int i;
 
@@ -325,7 +325,7 @@ void func_00165280(int prim, int vtype, int count, int n, const void *indices, c
 	func_0015F3E4(prim, vtype, count, n, indices, vertices);
 }
 
-void func_001652FC(int vtype, int ucount, int vcount, const void *indices, const void *vertices)
+void sceGumDrawBezier(int vtype, int ucount, int vcount, const void *indices, const void *vertices)
 {
 	func_001653F4();
 	func_0011AF64(vtype, ucount, vcount, indices, vertices);

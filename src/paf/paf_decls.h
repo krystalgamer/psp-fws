@@ -4577,131 +4577,171 @@ struct Unk_vt_scePaf_C2E4423A_temp_v1 {
 typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
-typedef struct Class_00126EC8 {
+typedef struct Class_00126EC8 Class_00126EC8;
+typedef struct Class_0016AAE0 Class_0016AAE0;
+typedef struct Class_00171640 Class_00171640;
+typedef struct Class_00171684 Class_00171684;
+typedef struct Class_001716C0 Class_001716C0;
+typedef struct Cond Cond;
+typedef struct CriticalSection CriticalSection;
+typedef struct Framework Framework;
+typedef struct Image Image;
+typedef struct MiconPointee MiconPointee;
+typedef struct PSJSContext PSJSContext;
+typedef struct PSJSError PSJSError;
+typedef struct PSJSPage PSJSPage;
+typedef struct PhAppear PhAppear;
+typedef struct PhApplication PhApplication;
+typedef struct PhButton PhButton;
+typedef struct PhClock PhClock;
+typedef struct PhHandler PhHandler;
+typedef struct PhIPAddr PhIPAddr;
+typedef struct PhInfoList PhInfoList;
+typedef struct PhItemSpin PhItemSpin;
+typedef struct PhLabelText PhLabelText;
+typedef struct PhList PhList;
+typedef struct PhMenuList PhMenuList;
+typedef struct PhMicon PhMicon;
+typedef struct PhModel PhModel;
+typedef struct PhNumSpin PhNumSpin;
+typedef struct PhPlane PhPlane;
+typedef struct PhProgress PhProgress;
+typedef struct PhSRender PhSRender;
+typedef struct PhScene PhScene;
+typedef struct PhScroll PhScroll;
+typedef struct PhSpin PhSpin;
+typedef struct PhText PhText;
+typedef struct PhXmBar PhXmBar;
+typedef struct PhXmItem PhXmItem;
+typedef struct PhXmList PhXmList;
+typedef struct SurfaceBase SurfaceBase;
+typedef struct Thread Thread;
+typedef struct psjsstring_impl psjsstring_impl;
+struct Class_00126EC8 {
     void *vptr;
     s32 unk4;
-} Class_00126EC8;
-typedef struct Class_0016AAE0 {
+};
+struct Class_0016AAE0 {
     void *vptr;
     s32 unk4;
-} Class_0016AAE0;
-typedef struct Class_00171640 {
+};
+struct Class_00171640 {
     void *vptr;
     s32 unk4;
-} Class_00171640;
-typedef struct Class_00171684 {
+};
+struct Class_00171684 {
     void *vptr;
     s32 unk4;
-} Class_00171684;
-typedef struct Class_001716C0 {
+};
+struct Class_001716C0 {
     void *vptr;
     s32 unk4;
-} Class_001716C0;
-typedef struct Cond {
+};
+struct Cond {
     void *vptr;
-} Cond;
-typedef struct CriticalSection {
+};
+struct CriticalSection {
     void *vptr;
-} CriticalSection;
-typedef struct Framework {
+};
+struct Framework {
     void *vptr;
-} Framework;
-typedef struct Image {
+};
+struct Image {
     void *vptr;
-} Image;
-typedef struct MiconPointee {
+};
+struct MiconPointee {
     void *vptr;
-} MiconPointee;
-typedef struct PSJSContext {
+};
+struct PSJSContext {
     void *vptr;
-} PSJSContext;
-typedef struct PSJSError {
+};
+struct PSJSError {
     void *vptr;
-} PSJSError;
-typedef struct PSJSPage {
+};
+struct PSJSPage {
     void *vptr;
-} PSJSPage;
-typedef struct PhAppear {
+};
+struct PhAppear {
     void *vptr;
-} PhAppear;
-typedef struct PhApplication {
+};
+struct PhApplication {
     void *vptr;
-} PhApplication;
-typedef struct PhButton {
+};
+struct PhButton {
     void *vptr;
-} PhButton;
-typedef struct PhClock {
+};
+struct PhClock {
     void *vptr;
-} PhClock;
-typedef struct PhHandler {
+};
+struct PhHandler {
     void *vptr;
-} PhHandler;
-typedef struct PhIPAddr {
+};
+struct PhIPAddr {
     void *vptr;
-} PhIPAddr;
-typedef struct PhInfoList {
+};
+struct PhInfoList {
     void *vptr;
-} PhInfoList;
-typedef struct PhItemSpin {
+};
+struct PhItemSpin {
     void *vptr;
-} PhItemSpin;
-typedef struct PhLabelText {
+};
+struct PhLabelText {
     void *vptr;
-} PhLabelText;
-typedef struct PhList {
+};
+struct PhList {
     void *vptr;
-} PhList;
-typedef struct PhMenuList {
+};
+struct PhMenuList {
     void *vptr;
-} PhMenuList;
-typedef struct PhMicon {
+};
+struct PhMicon {
     void *vptr;
-} PhMicon;
-typedef struct PhModel {
+};
+struct PhModel {
     void *vptr;
-} PhModel;
-typedef struct PhNumSpin {
+};
+struct PhNumSpin {
     void *vptr;
-} PhNumSpin;
-typedef struct PhPlane {
+};
+struct PhPlane {
     void *vptr;
-} PhPlane;
-typedef struct PhProgress {
+};
+struct PhProgress {
     void *vptr;
-} PhProgress;
-typedef struct PhSRender {
+};
+struct PhSRender {
     void *vptr;
-} PhSRender;
-typedef struct PhScene {
+};
+struct PhScene {
     void *vptr;
-} PhScene;
-typedef struct PhScroll {
+};
+struct PhScroll {
     void *vptr;
-} PhScroll;
-typedef struct PhSpin {
+};
+struct PhSpin {
     void *vptr;
-} PhSpin;
-typedef struct PhText {
+};
+struct PhText {
     void *vptr;
-} PhText;
-typedef struct PhXmBar {
+};
+struct PhXmBar {
     void *vptr;
-} PhXmBar;
-typedef struct PhXmItem {
+};
+struct PhXmItem {
     void *vptr;
-} PhXmItem;
-typedef struct PhXmList {
+};
+struct PhXmList {
     void *vptr;
-} PhXmList;
-typedef struct SurfaceBase {
+};
+struct SurfaceBase {
     void *vptr;
-} SurfaceBase;
-typedef struct Thread {
+};
+struct Thread {
     void *vptr;
-} Thread;
-typedef struct psjsstring_impl {
+};
+struct psjsstring_impl {
     void *vptr;
-} psjsstring_impl;
+};
 #endif
 
 extern M2C_UNK D_0011F128;
@@ -6979,7 +7019,6 @@ s32 func_00117484(void);
 void func_001175B8(M2C_UNK **arg0);
 void func_001175E0(M2C_UNK **arg0);
 void func_00117618(struct Unk_func_00117618_0 *arg0, s32 arg1);
-s32 func_00117814(void *arg0);
 void func_0011794C(s32 arg0);
 void func_00117968(s32 arg0, s32 arg1, float arg2);
 void func_00117984(s32 arg0, s32 arg1, void* arg2);
@@ -6998,7 +7037,6 @@ void func_00117E28(s32 arg0);
 void func_00117E44(s32 arg0, s32 arg1, float* arg2);
 void func_00117E60(s32 arg0, s32 arg1, void* arg2);
 s32 func_00117EB0(struct Unk_func_00117EB0_0 *arg0, s32 arg1);
-s32 func_00117ED0(s32 arg0);
 void func_00117ED8(s32 arg0, M2C_UNK arg1);
 void func_00117F74(struct Unk_func_00117F74_0 *arg0);
 void func_0011802C(struct Unk_func_0011802C_0 *arg0);
@@ -7051,29 +7089,19 @@ void func_0011C0B0(s32 arg0, s32 arg1);
 void func_0011C128(u32 arg0);
 s32 func_0011C16C(s32);
 void func_0011C18C(s32 arg0);
-s32 func_0011C1AC(s32, s32);
 void func_0011C2A4(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_0011C37C(s32 arg0);
 void func_0011C40C(struct Unk_func_0011C40C_0 *arg0);
-void func_0011C484(s32 arg0);
 void func_0011C6A8(void *arg0, void *arg1);
 void func_0011C6C4(s32 arg0, s32 arg1);
 void func_0011C6E4(s32 arg0, s32 arg1);
 void func_0011C758(s32 arg0);
 void func_0011C784(s32 arg0, s32 arg1);
 void func_0011C8D4(void);
-void func_0011CA70(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_0011CAA8(s32 arg0, u32 arg1);
 void func_0011CB88(s32 arg0, s32 arg1, s32 arg2);
 void func_0011CBF4(s32 arg0, s32 arg1, s32 arg2);
-void func_0011CC2C(s32 arg0);
-void func_0011CC4C(s32 arg0);
-void func_0011CC6C(u32 arg0);
 void func_0011CD88(s32 arg0);
 void func_0011CDAC(s32 arg0, s32 arg1, s32 arg2);
-void func_0011CDDC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 func_0011CE28(s32);
-s32 func_0011D0A0(s32 arg0, s32 arg1);
 s32 func_0011D398(void);
 void func_0011D4E8(s32 arg0);
 s32 func_0011D80C(void);
@@ -7419,7 +7447,6 @@ void func_001584C8(struct Unk_func_001584C8_0 *arg0);
 M2C_UNK func_001587E4(...);
 s32 func_00158A80(struct Unk_func_00158A80_0 *arg0);
 s32 func_00158AAC(s32 arg0);
-void func_00158ADC(struct Unk_func_00158ADC_0 *arg0, s32 arg1);
 s32 func_00158B08(struct Unk_func_00158B08_0 *arg0);
 s32 func_00158B84(struct Unk_func_00158B84_0 *arg0);
 s32 func_00158B98(struct Unk_func_00158B98_0 *arg0);
@@ -7437,21 +7464,10 @@ void func_0015A2D0(void);
 M2C_UNK func_0015A2D8(M2C_UNK, s32);
 M2C_UNK func_0015A5E4(s32);
 s32 func_0015A630(s32, M2C_UNK);
-s32 func_0015AC44(struct Unk_func_0015AC44_0 *arg0);
-s32 func_0015ACAC(s32);
-s32 func_0015ACD0(struct Unk_func_0015ACD0_0 *arg0);
 s32 func_0015ACE4(struct Unk_func_0015ACE4_0 *arg0);
 s32 func_0015B334(s32);
 s32 func_0015B368(s32 arg0);
 s32 func_0015B3C8(struct Unk_func_0015B3C8_0 *arg0);
-void func_0015B40C(struct Unk_func_0015B40C_0 *arg0, s32 arg1);
-s32 func_0015B41C(struct Unk_func_0015B41C_0 *arg0);
-void func_0015B430(struct Unk_func_0015B430_0 *arg0, s32 arg1);
-s32 func_0015B440(struct Unk_func_0015B440_0 *arg0);
-void func_0015B454(struct Unk_func_0015B454_0 *arg0, s32 arg1);
-s32 func_0015B464(struct Unk_func_0015B464_0 *arg0);
-void func_0015B478(struct Unk_func_0015B478_0 *arg0, s32 arg1);
-s32 func_0015B488(struct Unk_func_0015B488_0 *arg0);
 s32 func_0015B4C0(struct Unk_func_0015B4C0_0 *arg0);
 void func_0015B720(struct Unk_func_0015B720_0 *arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_0015B73C(s32 arg0);
@@ -7463,10 +7479,8 @@ void func_0015B788(struct Unk_func_0015B788_0 *arg0, s32 arg1, s32 arg2);
 s32 func_0015B7A0(s32 arg0);
 void func_0015B7AC(struct Unk_func_0015B7AC_0 *arg0, s32 arg1, s32 arg2);
 s32 func_0015B7C4(s32 arg0);
-M2C_UNK func_0015B9B0(s32);
 s32 func_0015BEB4(void);
 void func_0015BEBC(void);
-M2C_UNK func_0015BEC4(s32);
 void *func_0015D298(u8 *arg0, u8 *arg1);
 s32 func_0015D9E8(struct Unk_func_0015D9E8_0 *arg0, s32 arg1);
 s32 func_0015DC94(void);
@@ -7479,7 +7493,6 @@ s32 func_0015F3E4(s32, s32, s32, s32, s32, s32);
 s32 func_0015F644(s32, s32, s32, s32, s32, s32, s32);
 M2C_UNK func_001607C4(M2C_UNK, s32);
 void func_00165280(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
-void func_001652FC(s32 arg0, s32 arg1, s32 arg2, void *arg3, void *arg4);
 void func_00165368(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 M2C_UNK func_001653F4(...);
 s32 func_001654B8(s32, s32, s32);
@@ -7576,18 +7589,44 @@ s32 sceGeListEnQueue(void *, void *, s32, void *);
 s32 sceGeListSync(s32, s32);
 s32 sceGeListUpdateStallAddr(s32, void *);
 s32 sceGeUnsetCallback(s32);
+M2C_UNK sceGimPictureActivate(s32);
+M2C_UNK sceGimPictureAnimate(s32);
+s32 sceGimPictureGetEnableBits(void *arg0);
+s32 sceGimPictureGetFrameLoop(s32 arg0);
+s32 sceGimPictureGetImage(struct Unk_func_0015AC44_0 *arg0);
+s32 sceGimPictureGetImageCrop(s32);
+s32 sceGimPictureGetImageFrame(struct Unk_func_0015B41C_0 *arg0);
+s32 sceGimPictureGetImageFrame2(struct Unk_func_0015B440_0 *arg0);
+s32 sceGimPictureGetPalette(struct Unk_func_0015ACD0_0 *arg0);
+s32 sceGimPictureGetPaletteFrame(struct Unk_func_0015B464_0 *arg0);
+s32 sceGimPictureGetPaletteFrame2(struct Unk_func_0015B488_0 *arg0);
+void sceGimPictureSetImageFrame(struct Unk_func_0015B40C_0 *arg0, s32 arg1);
+void sceGimPictureSetImageFrame2(struct Unk_func_0015B430_0 *arg0, s32 arg1);
+void sceGimPictureSetPaletteFrame(struct Unk_func_0015B454_0 *arg0, s32 arg1);
+void sceGimPictureSetPaletteFrame2(struct Unk_func_0015B478_0 *arg0, s32 arg1);
+void sceGmoMotionSetFrameRepeat(struct Unk_func_00158ADC_0 *arg0, s32 arg1);
+void sceGuBlendFunc(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void sceGuCallMode(s32 arg0);
+void sceGuClutLoad(s32 arg0, u32 arg1);
+void sceGuClutMode(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void sceGuColor(s32 arg0);
+void sceGuDepthFunc(s32 arg0);
+void sceGuDepthMask(s32 arg0);
 void sceGuDisable(s32);
 void sceGuDispBuffer(s32, s32, void *, s32);
 void sceGuDrawArray(s32, s32, s32, void *, void *);
 void sceGuDrawBezier(s32, s32, s32, void *, void *);
 M2C_UNK sceGuFinish(...);
+void sceGuLightMode(s32 arg0);
+s32 sceGuMaterial(s32, s32);
+void sceGuPatchFrontFace(s32 arg0);
+void sceGuPixelMask(u32 arg0);
 s32 sceGuSetCallback(s32 arg0, s32 arg1);
 s32 sceGuStart(s32, void *, s32);
 M2C_UNK sceGuSync(M2C_UNK, M2C_UNK);
 s32 sceGuTerm(void);
 void sceGumDrawArray(s32 arg0, s32 arg1, s32 arg2, void *arg3, void *arg4);
+void sceGumDrawBezier(s32 arg0, s32 arg1, s32 arg2, void *arg3, void *arg4);
 M2C_UNK sceGumLoadIdentity(...);
 M2C_UNK sceGumMatrixMode(M2C_UNK);
 void sceGumUpdateMatrix(void);

@@ -10,7 +10,7 @@
 
 /* __psp_libinfo__ (the encoded library record) stays in the asm rodata */
 
-extern char D_00138E84[]; /* Bpps (func_00117A40) */
+extern char D_00138E84[]; /* Bpps (sceGimPictureReallocImage) */
 extern char D_00138E8C[]; /* Bpps (func_0015B154) */
 static void func_00118054( SceGimPicture *picture ) ;
 
@@ -153,7 +153,7 @@ void func_0015AB20( SceGimPicture *picture )
  }
 }
 
-void func_0015B9B0( SceGimPicture *picture, float step )
+void sceGimPictureAnimate( SceGimPicture *picture, float step )
 {
  if ( picture == 0 ) return ;
  if ( !( picture->m_flags & HAS_ANIMATION ) ) return ;
@@ -177,21 +177,21 @@ void func_0015B9B0( SceGimPicture *picture, float step )
  picture->m_dissolve = frame - (float)f ;
 }
 
-INCLUDE_ASM("nonmatchings/paf_150_gim_picture", func_0015BEC4);
+INCLUDE_ASM("nonmatchings/paf_150_gim_picture", sceGimPictureActivate);
 
-int func_00117814( SceGimPicture *picture )
+int sceGimPictureGetEnableBits( SceGimPicture *picture )
 {
  if ( picture == 0 ) return 0 ;
  return picture->m_enable_bits ;
 }
 
-SceGimImageHeader *func_0015AC44( SceGimPicture *picture )
+SceGimImageHeader *sceGimPictureGetImage( SceGimPicture *picture )
 {
  if ( picture == 0 ) return 0 ;
  return picture->m_image ;
 }
 
-SceGimPaletteHeader *func_0015ACD0( SceGimPicture *picture )
+SceGimPaletteHeader *sceGimPictureGetPalette( SceGimPicture *picture )
 {
  if ( picture == 0 ) return 0 ;
  return picture->m_palette ;
@@ -239,7 +239,7 @@ void *func_0015AD70(SceGimPicture *picture, int level, int frame)
 	return offsets[n_levels * frame + level];
 }
 
-void func_00117940(SceGimPicture *picture, int level, int frame, void *pixels)
+void sceGimPictureSetImagePixels(SceGimPicture *picture, int level, int frame, void *pixels)
 {
 	SceGimImageHeader *image;
 	int n_levels;
@@ -262,7 +262,7 @@ void func_00117940(SceGimPicture *picture, int level, int frame, void *pixels)
 	offsets[n_levels * frame + level] = pixels;
 }
 
-void func_001179C0(SceGimPicture *picture, int level, int frame, void *pixels)
+void sceGimPictureSetPalettePixels(SceGimPicture *picture, int level, int frame, void *pixels)
 {
 	SceGimPaletteHeader *palette;
 	int n_levels;
@@ -285,7 +285,7 @@ void func_001179C0(SceGimPicture *picture, int level, int frame, void *pixels)
 	offsets[n_levels * frame + level] = pixels;
 }
 
-_Bool func_00117A40( SceGimPicture *picture, int format, int w, int h, int level, int frame, void *pixels )
+_Bool sceGimPictureReallocImage( SceGimPicture *picture, int format, int w, int h, int level, int frame, void *pixels )
 {
  if ( picture == 0 ) return 0 ;
  if ( w <= 0 || w > 512 ) return 0 ;
@@ -418,7 +418,7 @@ void func_0015B350( SceGimPicture *picture, float start, float end )
  picture->m_frame_loop[ 1 ] = end ;
 }
 
-const float *func_00117ED0( SceGimPicture *picture )
+const float *sceGimPictureGetFrameLoop( SceGimPicture *picture )
 {
  if ( picture == 0 ) return 0 ;
  return picture->m_frame_loop ;
@@ -448,49 +448,49 @@ float func_0015B3F8( SceGimPicture *picture )
  return picture->m_frame ;
 }
 
-void func_0015B40C( SceGimPicture *picture, int frame )
+void sceGimPictureSetImageFrame( SceGimPicture *picture, int frame )
 {
  if ( picture == 0 ) return ;
  picture->m_image_frame = frame ;
 }
 
-int func_0015B41C( SceGimPicture *picture )
+int sceGimPictureGetImageFrame( SceGimPicture *picture )
 {
  if ( picture == 0 ) return 0 ;
  return picture->m_image_frame ;
 }
 
-void func_0015B430( SceGimPicture *picture, int frame )
+void sceGimPictureSetImageFrame2( SceGimPicture *picture, int frame )
 {
  if ( picture == 0 ) return ;
  picture->m_image_frame2 = frame ;
 }
 
-int func_0015B440( SceGimPicture *picture )
+int sceGimPictureGetImageFrame2( SceGimPicture *picture )
 {
  if ( picture == 0 ) return 0 ;
  return picture->m_image_frame2 ;
 }
 
-void func_0015B454( SceGimPicture *picture, int frame )
+void sceGimPictureSetPaletteFrame( SceGimPicture *picture, int frame )
 {
  if ( picture == 0 ) return ;
  picture->m_palette_frame = frame ;
 }
 
-int func_0015B464( SceGimPicture *picture )
+int sceGimPictureGetPaletteFrame( SceGimPicture *picture )
 {
  if ( picture == 0 ) return 0 ;
  return picture->m_palette_frame ;
 }
 
-void func_0015B478( SceGimPicture *picture, int frame )
+void sceGimPictureSetPaletteFrame2( SceGimPicture *picture, int frame )
 {
  if ( picture == 0 ) return ;
  picture->m_palette_frame = frame ;
 }
 
-int func_0015B488( SceGimPicture *picture )
+int sceGimPictureGetPaletteFrame2( SceGimPicture *picture )
 {
  if ( picture == 0 ) return 0 ;
  return picture->m_palette_frame ;
@@ -508,7 +508,7 @@ float func_0015B4AC( SceGimPicture *picture )
  return picture->m_dissolve ;
 }
 
-void func_00117FE0( SceGimPicture *picture, const float *crop )
+void sceGimPictureSetImageCrop( SceGimPicture *picture, const float *crop )
 {
  if ( picture == 0 ) return ;
  if ( crop == 0 ) {
@@ -519,7 +519,7 @@ void func_00117FE0( SceGimPicture *picture, const float *crop )
  }
 }
 
-const float *func_0015ACAC( SceGimPicture *picture )
+const float *sceGimPictureGetImageCrop( SceGimPicture *picture )
 {
  if ( picture == 0 ) return 0 ;
  if ( !( picture->m_flags & HAS_CROPPING ) ) return 0 ;

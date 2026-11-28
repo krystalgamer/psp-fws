@@ -202,7 +202,7 @@ float func_00158AC8( SceGmoMotion *motion )
  return motion->m_frame_rate ;
 }
 
-void func_00158ADC( SceGmoMotion *motion, int mode )
+void sceGmoMotionSetFrameRepeat( SceGmoMotion *motion, int mode )
 {
  if ( motion == 0 ) return ;
  if ( mode == 0 ) {

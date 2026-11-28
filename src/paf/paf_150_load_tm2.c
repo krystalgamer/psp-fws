@@ -75,7 +75,7 @@ _Bool func_0015D428( SceGimPicture *picture, const void *buf, int size, int inde
   int width = pict->image_width ;
   int height = pict->image_height ;
   int level = pict->n_mipmaps ;
-  if ( !func_00117A40( picture, format, width, height, level, 1, 0 ) ) return 0 ;
+  if ( !sceGimPictureReallocImage( picture, format, width, height, level, 1, 0 ) ) return 0 ;
 
   Tm2MipMap *mipmap = 0 ;
   if ( pict->n_mipmaps > 1 ) mipmap = (Tm2MipMap *)( pict + 1 ) ;

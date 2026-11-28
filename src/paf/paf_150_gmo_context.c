@@ -197,66 +197,66 @@ void func_00159D14( int mask, int bits )
 {
  if ( mask & SCEGMO_ENABLE_LIGHTING ) {
   if ( bits & SCEGMO_ENABLE_LIGHTING ) {
-   func_0011A680( 10 ) ;
+   sceGuEnable( 10 ) ;
   } else {
    sceGuDisable( 10 ) ;
   }
  }
  if ( mask & SCEGMO_ENABLE_FOG ) {
   if ( bits & SCEGMO_ENABLE_FOG ) {
-   func_0011A680( 7 ) ;
+   sceGuEnable( 7 ) ;
   } else {
    sceGuDisable( 7 ) ;
   }
  }
  if ( mask & SCEGMO_ENABLE_TEXTURE ) {
   if ( bits & SCEGMO_ENABLE_TEXTURE ) {
-   func_0011A680( 9 ) ;
+   sceGuEnable( 9 ) ;
   } else {
    sceGuDisable( 9 ) ;
   }
  }
  if ( mask & SCEGMO_ENABLE_CULL_FACE ) {
   if ( bits & SCEGMO_ENABLE_CULL_FACE ) {
-   func_0011A680( 5 ) ;
+   sceGuEnable( 5 ) ;
   } else {
    sceGuDisable( 5 ) ;
   }
  }
  if ( mask & SCEGMO_ENABLE_DEPTH_TEST ) {
   if ( bits & SCEGMO_ENABLE_DEPTH_TEST ) {
-   func_0011A680( 1 ) ;
+   sceGuEnable( 1 ) ;
   } else {
    sceGuDisable( 1 ) ;
   }
  }
  if ( mask & SCEGMO_ENABLE_DEPTH_MASK ) {
   int mask = ( bits & SCEGMO_ENABLE_DEPTH_MASK ) ? 0 : 1 ;
-  func_0011CC4C( mask ) ;
+  sceGuDepthMask( mask ) ;
  }
  if ( mask & SCEGMO_ENABLE_ALPHA_TEST ) {
   if ( bits & SCEGMO_ENABLE_ALPHA_TEST ) {
-   func_0011A680( 0 ) ;
+   sceGuEnable( 0 ) ;
   } else {
    sceGuDisable( 0 ) ;
   }
  }
  if ( mask & SCEGMO_ENABLE_ALPHA_MASK ) {
   int mask = ( bits & SCEGMO_ENABLE_ALPHA_MASK ) ? 0 : 0xff000000 ;
-  func_0011CC6C( mask ) ;
+  sceGuPixelMask( mask ) ;
  }
  if ( mask & SCEGMO_ENABLE_SEPARATE_SPECULAR ) {
   if ( bits & SCEGMO_ENABLE_SEPARATE_SPECULAR ) {
-   func_0011C484( 1 ) ;
+   sceGuLightMode( 1 ) ;
   } else {
-   func_0011C484( 0 ) ;
+   sceGuLightMode( 0 ) ;
   }
  }
  if ( mask & SCEGMO_ENABLE_SHADE_MAP ) {
   if ( bits & SCEGMO_ENABLE_SHADE_MAP ) {
-   func_0011C804( 2, 2, 3 ) ;
+   sceGuTexMapMode( 2, 2, 3 ) ;
   } else {
-   func_0011C804( 0, 0, 0 ) ;
+   sceGuTexMapMode( 0, 0, 0 ) ;
   }
  }
 }
