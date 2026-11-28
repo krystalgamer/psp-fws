@@ -218,7 +218,10 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_00DFD4", func_00011610);
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_00DFD4", func_0000FC38);
 
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin_00DFD4", func_0000FC48);
+void func_0000FC48(s32 **arg0) {
+    *arg0 = &D_000AF3E8;
+    _ZdlPv((s32) arg0);
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_00DFD4", func_0000FC70);
 
@@ -459,11 +462,7 @@ void func_0000FC38(M2C_UNK **arg0) {
 }
 #endif
 
-#if FW_VERSION >= 301 && FW_VERSION < 330
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin_00DFD4", func_0000FC48);
-#endif
-
-#if FW_VERSION == 300
+#if FW_VERSION < 330
 void func_0000FC48(s32 **arg0) {
     *arg0 = &D_000AF3E8;
     _ZdlPv((s32) arg0);

@@ -414,18 +414,12 @@ void func_00047190(M2C_UNK **arg0) {
     *arg0 = &D_000B3350;
 }
 
-#if FW_VERSION >= 301 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin_044E48", func_000471A0);
-#endif
-
-#if FW_VERSION == 300
+#if FW_VERSION < 352
 void func_000471A0(s32 **arg0) {
     *arg0 = &D_000B3350;
     _ZdlPv((s32) arg0);
 }
-#endif
-
-#if FW_VERSION == 352
+#else
 void func_000471A0(M2C_UNK **arg0) {
     *arg0 = &D_000B3350;
     _ZdlPv((s32) arg0);
