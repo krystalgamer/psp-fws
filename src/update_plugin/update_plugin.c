@@ -10,7 +10,15 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00000024);
 
 INCLUDE_ASM("nonmatchings/update_plugin", func_000000AC);
 
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/update_plugin", module_start);
+#else
+s32 module_start(s32 arg0, s32 *arg1) {
+    func_00000000();
+    func_0000015C(*arg1);
+    return 0;
+}
+#endif
 
 #if FW_VERSION < 282
 s32 module_stop(void) {
@@ -1091,8 +1099,18 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00001784);
 INCLUDE_ASM("nonmatchings/update_plugin", func_000014C4);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/update_plugin", func_00001404);
+#endif
+
+#if FW_VERSION == 100
+void func_00001404(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    if (arg3 == 0) {
+
+    } else {
+        func_00002D84();
+    }
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -1940,11 +1958,25 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00004AB8);
 
 INCLUDE_ASM("nonmatchings/update_plugin", func_00004B3C);
 
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/update_plugin", func_00004BF0);
+#else
+void func_00004BF0(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
+    func_000043D4((s32) arg3, M2C_FIELD(arg3, s32 *, 0x14));
+    func_0000493C((s32) arg3);
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/update_plugin", func_00004C24);
 
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/update_plugin", func_00004C94);
+#else
+void func_00004C94(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    func_00004490(arg3);
+    func_0000493C(arg3);
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/update_plugin", func_00004CC4);
 
