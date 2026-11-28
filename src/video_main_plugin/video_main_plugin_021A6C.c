@@ -896,7 +896,11 @@ void func_000251F8(void *arg0) {
     _ZdlPv((s32) arg0);
 }
 #else
-INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_000251F8);
+void func_000251F8(void *arg0) {
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00053718;
+    func_00025910(M2C_FIELD(arg0, s32 *, 4));
+    scePaf_6261C0A5((s32) arg0);
+}
 #endif
 
 void func_00025234(void) {

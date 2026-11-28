@@ -748,9 +748,20 @@ INCLUDE_ASM("nonmatchings/video_main_plugin", func_00000838);
 
 INCLUDE_ASM("nonmatchings/video_main_plugin", func_00000894);
 
-INCLUDE_ASM("nonmatchings/video_main_plugin", func_000004A4);
+void func_000004A4(M2C_UNK **arg0) {
+    *arg0 = &D_00051ED8;
+    D_00057420 = 0;
+    func_00005878((s32) ((u8 *) arg0 + 0x28));
+    func_00036CC0((s32) arg0);
+}
 
-INCLUDE_ASM("nonmatchings/video_main_plugin", func_000004E8);
+void func_000004E8(M2C_UNK **arg0) {
+    *arg0 = &D_00051ED8;
+    D_00057420 = 0;
+    func_00005878((s32) ((u8 *) arg0 + 0x28));
+    func_00036CC0((s32) arg0);
+    scePaf_6261C0A5((s32) arg0);
+}
 
 INCLUDE_ASM("nonmatchings/video_main_plugin", func_00000534);
 
@@ -1211,7 +1222,21 @@ s32 func_0000442C(void) {
     return var_s0;
 }
 #else
-INCLUDE_ASM("nonmatchings/video_main_plugin", func_0000442C);
+s32 func_0000442C(void) {
+    s32 var_s0;
+    void *temp_v0;
+    void *temp_v0_2;
+
+    var_s0 = 0;
+    temp_v0 = scePaf_88784487(&D_00052680);
+    if (temp_v0 != NULL) {
+        temp_v0_2 = scePaf_DCE3D225(temp_v0, 1);
+        if (temp_v0_2 != NULL) {
+            var_s0 = M2C_FIELD(temp_v0_2, s32 (**)(), 0x78)() != 0;
+        }
+    }
+    return var_s0;
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/video_main_plugin", func_00004488);
@@ -1307,7 +1332,9 @@ void func_00005824(s32 arg0) {
     _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_000569BC);
 }
 #else
-INCLUDE_ASM("nonmatchings/video_main_plugin", func_00005824);
+void func_00005824(s32 arg0) {
+    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_00056BE8);
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/video_main_plugin", func_00005848);

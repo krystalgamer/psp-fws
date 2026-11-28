@@ -2166,7 +2166,12 @@ void func_0004B128(s32 **arg0) {
     _ZN3paf8PhWidgetD2Ev(arg0);
 }
 #else
-INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_0004B128);
+void func_0004B128(s32 **arg0) {
+    *arg0 = &D_00056410;
+    _ZN3paf9PhHandler11KillTimerCBEi((s32) arg0, 0x01000009);
+    _ZN3paf9PhHandler11KillTimerCBEi((s32) arg0, 0x0100000A);
+    _ZN3paf8PhWidgetD2Ev(arg0);
+}
 #endif
 
 #if FW_VERSION < 350
@@ -2178,7 +2183,13 @@ void func_0004B178(s32 **arg0) {
     _ZdlPv((s32) arg0);
 }
 #else
-INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_0004B178);
+void func_0004B178(s32 **arg0) {
+    *arg0 = &D_00056410;
+    _ZN3paf9PhHandler11KillTimerCBEi((s32) arg0, 0x01000009);
+    _ZN3paf9PhHandler11KillTimerCBEi((s32) arg0, 0x0100000A);
+    _ZN3paf8PhWidgetD2Ev(arg0);
+    scePaf_6261C0A5((s32) arg0);
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_0004B1D0);
@@ -2302,7 +2313,11 @@ void func_0004C70C(M2C_UNK **arg0) {
     _ZN3paf8PhButtonD2Ev(arg0);
 }
 #else
-INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_0004C70C);
+void func_0004C70C(M2C_UNK **arg0) {
+    *arg0 = &D_000564E8;
+    func_00005878((s32) ((u8 *) arg0 + 0x334));
+    _ZN3paf8PhButtonD2Ev(arg0);
+}
 #endif
 
 #if FW_VERSION < 350
@@ -2313,7 +2328,12 @@ void func_0004C748(s32 **arg0) {
     _ZdlPv((s32) arg0);
 }
 #else
-INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_0004C748);
+void func_0004C748(s32 **arg0) {
+    *arg0 = &D_000564E8;
+    func_00005878((s32) ((u8 *) arg0 + 0x334));
+    _ZN3paf8PhButtonD2Ev(arg0);
+    scePaf_6261C0A5((s32) arg0);
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_0004C78C);

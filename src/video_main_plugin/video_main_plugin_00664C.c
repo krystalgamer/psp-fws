@@ -22,7 +22,12 @@ void func_0000666C(M2C_UNK **arg0) {
     _ZN3paf8PhWidgetD2Ev(arg0);
 }
 #else
-INCLUDE_ASM("nonmatchings/video_main_plugin_00664C", func_0000666C);
+void func_0000666C(M2C_UNK **arg0) {
+    *arg0 = &D_00052BE0;
+    func_00006734((s32) ((u8 *) arg0 + 0x340));
+    func_00006734((s32) ((u8 *) arg0 + 0x330));
+    _ZN3paf8PhWidgetD2Ev(arg0);
+}
 #endif
 
 #if FW_VERSION < 350
@@ -34,7 +39,13 @@ void func_000066B0(s32 **arg0) {
     _ZdlPv((s32) arg0);
 }
 #else
-INCLUDE_ASM("nonmatchings/video_main_plugin_00664C", func_000066B0);
+void func_000066B0(s32 **arg0) {
+    *arg0 = &D_00052BE0;
+    func_00006734((s32) ((u8 *) arg0 + 0x340));
+    func_00006734((s32) ((u8 *) arg0 + 0x330));
+    _ZN3paf8PhWidgetD2Ev(arg0);
+    scePaf_6261C0A5((s32) arg0);
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_00664C", func_000066FC);
