@@ -513,6 +513,7 @@ void func_00000784(s32 arg0, struct Unk_func_00000784_1 *arg1, s32 arg2);
 s32 func_000007CC(void *);
 s32 func_00000820(void);
 s32 func_0000097C(s32);
+void func_00000AA4(void);
 void func_00000C60(void);
 void func_00000C80(void);
 s32 func_00000CE4(s32 arg0);

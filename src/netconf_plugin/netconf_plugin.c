@@ -1502,11 +1502,11 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00001B90);
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000065F4);
 #endif
 
-#if FW_VERSION < 150 || (FW_VERSION >= 201 && FW_VERSION < 260) || FW_VERSION >= 282
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || (FW_VERSION >= 201 && FW_VERSION < 260) || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00001C10);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 void func_00001C10(s32 arg0) {
     _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_0001FFCC);
 }
@@ -1524,8 +1524,14 @@ s32 func_0000015C(void) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000480);
+#endif
+
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 260)
+s32 func_00000480(void) {
+    return D_00012C14 & 1;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -1533,10 +1539,6 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000448);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 260
-s32 func_00000480(void) {
-    return D_00012C14 & 1;
-}
-
 s32 func_0000040C(void) {
     return ((u32) D_00012C14 >> 1) & 1;
 }
@@ -2498,8 +2500,18 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000A10);
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000A20);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000AA4);
+#endif
+
+#if FW_VERSION == 100
+void func_00000AA4(void) {
+    func_0000CAFC();
+    D_00012C18 = 0;
+    D_00020404 = 0;
+    D_000203E4 = 0;
+    func_00001C4C(0);
+}
 #endif
 
 #if FW_VERSION >= 282
@@ -2714,11 +2726,11 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000354C);
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000035F0);
 
-#if FW_VERSION < 150 || (FW_VERSION >= 250 && FW_VERSION < 282)
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || (FW_VERSION >= 250 && FW_VERSION < 282)
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000C60);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 250)
 void func_00000C60(void) {
     sceNetAdhocctlConnect(&D_00012C30);
 }
@@ -2736,11 +2748,11 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00003648);
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00003698);
 #endif
 
-#if FW_VERSION < 150 || (FW_VERSION >= 250 && FW_VERSION < 282)
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || (FW_VERSION >= 250 && FW_VERSION < 282)
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000C80);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 250)
 void func_00000C80(void) {
     sceNetAdhocctlDisconnect();
 }
