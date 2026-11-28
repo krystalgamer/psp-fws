@@ -76,6 +76,7 @@
   "D_000033FC": "extern s32 D_000033FC;",
   "D_00003410": "extern s32 D_00003410;",
   "D_0000343C": "extern M2C_UNK D_0000343C;",
+  "D_00003C78": "extern M2C_UNK D_00003C78;",
   "D_00003CD0": "extern s32 D_00003CD0;",
   "D_00003D1C": "extern M2C_UNK D_00003D1C;",
   "func_00000D34": "extern M2C_UNK func_00000D34;",

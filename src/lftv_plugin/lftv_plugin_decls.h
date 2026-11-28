@@ -25,6 +25,7 @@ extern s8 D_000033F9;
 extern s32 D_000033FC;
 extern s32 D_00003410;
 extern M2C_UNK D_0000343C;
+extern M2C_UNK D_00003C78;
 extern s32 D_00003CD0;
 extern M2C_UNK D_00003D1C;
 extern M2C_UNK func_00000D34;
