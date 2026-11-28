@@ -51,14 +51,67 @@ s32 scePeqInit(u32 *buf, u32 a, u32 b) {
 INCLUDE_ASM("nonmatchings/peq", scePeqInit);
 #endif
 
+#if FW_VERSION < 150
+s32 scePEQ_FC45514B(u32 *buf, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5) {
+    u32 oldK1 = shiftK1();
+    s32 ret;
+
+    if (k1IsUserMode() && (s32)((u32)buf | ((u32)buf + 0x28F)) < 0) {
+        setK1(oldK1);
+        return 0x80000023;
+    }
+    ret = sceMeWrapper_driver_D1EA3DFD(0x121, buf + 4, a1, a2, a3, a4, a5);
+    buf[0] = a1;
+    ret = func_00000238(ret);
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 scePEQ_FC45514B(u32 *buf, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5) {
+    u32 oldK1 = shiftK1();
+    s32 ret;
+
+    if (k1IsUserMode() && (s32)((u32)buf | ((u32)buf + 0x28F)) < 0) {
+        setK1(oldK1);
+        return 0x80000023;
+    }
+    ret = sceMeCore_driver_D1EA3DFD(0x121, buf + 4, a1, a2, a3, a4, a5);
+    buf[0] = a1;
+    ret = func_00000238(ret);
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/peq", scePEQ_FC45514B);
+#endif
 
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/peq", scePeqProc);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/peq", func_00000238);
+s32 func_00000238(s32 ret) {
+    switch (ret) {
+    case -1:
+        return 0x80000104;
+    case -2:
+        return 0x80000103;
+    case -3:
+        return 0x80000001;
+    case -4:
+        return 0x80000108;
+    case -5:
+        return 0x80000002;
+    case -6:
+    case -7:
+        return 0x800002FF;
+    }
+    return ret;
+}
 #else
 INCLUDE_ASM("nonmatchings/peq", func_00000274);
 
