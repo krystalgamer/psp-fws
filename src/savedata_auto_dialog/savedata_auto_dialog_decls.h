@@ -205,33 +205,42 @@ struct Unk_func_00018204_0 {
 };
 
 #ifndef __cplusplus
-typedef struct Class_0001F5F8 {
+typedef struct Class_0001F5F8 Class_0001F5F8;
+typedef struct Class_0001F790 Class_0001F790;
+typedef struct Class_0001F988 Class_0001F988;
+typedef struct Class_0001FE08 Class_0001FE08;
+typedef struct Class_0001FE30 Class_0001FE30;
+typedef struct Class_0001FE90 Class_0001FE90;
+typedef struct Class_0001FEA0 Class_0001FEA0;
+typedef struct Class_0001FFC8 Class_0001FFC8;
+typedef struct Class_00020010 Class_00020010;
+struct Class_0001F5F8 {
     void *vptr;
-} Class_0001F5F8;
-typedef struct Class_0001F790 {
+};
+struct Class_0001F790 {
     void *vptr;
-} Class_0001F790;
-typedef struct Class_0001F988 {
+};
+struct Class_0001F988 {
     void *vptr;
-} Class_0001F988;
-typedef struct Class_0001FE08 {
+};
+struct Class_0001FE08 {
     void *vptr;
-} Class_0001FE08;
-typedef struct Class_0001FE30 {
+};
+struct Class_0001FE30 {
     void *vptr;
-} Class_0001FE30;
-typedef struct Class_0001FE90 {
+};
+struct Class_0001FE90 {
     void *vptr;
-} Class_0001FE90;
-typedef struct Class_0001FEA0 {
+};
+struct Class_0001FEA0 {
     void *vptr;
-} Class_0001FEA0;
-typedef struct Class_0001FFC8 {
+};
+struct Class_0001FFC8 {
     void *vptr;
-} Class_0001FFC8;
-typedef struct Class_00020010 {
+};
+struct Class_00020010 {
     void *vptr;
-} Class_00020010;
+};
 #endif
 
 extern s8 D_00010839;
@@ -277,7 +286,9 @@ extern s32 D_0001FF1C;
 extern s32 D_0001FF30;
 extern s32 D_0001FF44;
 extern s32 D_0001FFC8;
+extern s32 D_00020010;
 extern M2C_UNK D_000200B8;
+extern s32 D_000201C8;
 extern M2C_UNK D_000202BC;
 extern M2C_UNK D_00020530;
 extern M2C_UNK D_000208A8;
@@ -395,6 +406,7 @@ s32 _ZN3paf9PhHandler11KillTimerCBEi(s32, s32);
 M2C_UNK _ZN3vsh10OptionMenu4HideEv(void);
 M2C_UNK _ZN3vsh10OptionMenu4ShowEv(void);
 M2C_UNK _ZN3vsh10OptionMenu5CloseEPN3paf4ViewEPKcS5_(s32, s32, s32);
+s32 _ZN3vsh13MessageDialog10HideDeleteEv(s32);
 s32 _ZN3vsh14GetString_BackE6Locale(M2C_UNK);
 s32 _ZN3vsh15GetString_EnterE6Locale(M2C_UNK);
 s32 _ZN3vsh16GetString_OptionE6Locale(M2C_UNK);
@@ -527,6 +539,7 @@ void func_00005A0C(s32 arg0);
 s32 func_00005A50(s32, s32, s32, s32);
 s32 func_00005B84(s32 arg0);
 void func_00005C50(s32 *arg0, s32 *arg1);
+void func_00005E74(s32 arg0, void *arg1);
 u32 func_0000641C(struct Unk_func_0000641C_0 *arg0, u32 arg1);
 void func_00006674(void *arg0, void *arg1);
 M2C_UNK *func_000066AC(void);
@@ -548,6 +561,7 @@ void func_00008274(void *arg0);
 s32 func_00008434(s32);
 void func_000086DC(s32 arg0);
 s32 func_00008724(s32, s32, s32);
+void func_000087B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_000088A8(s32 arg0, u32 arg1);
 void func_00008A24(s32 **arg0, s32 arg1);
 void func_00008A54(M2C_UNK **arg0);
@@ -561,7 +575,7 @@ void func_0000917C(M2C_UNK **arg0);
 void func_000091A4(M2C_UNK **arg0);
 void func_000091CC(s32 **arg0);
 s32 func_00009204(s32);
-s32 func_00009220(s32);
+s32 func_00009220(s32 arg0);
 s32 func_000092F0(void *arg0);
 s32 func_000092F8(void *arg0, s32 arg1);
 s32 func_000093CC(s32 arg0);
@@ -592,6 +606,7 @@ s32 func_0000A174(...);
 s32 func_0000A1DC(s32);
 M2C_UNK func_0000A284(s32);
 void func_0000A374(s32 arg0);
+void func_0000A564(s32 arg0, s32 arg1, s32 *arg2);
 void func_0000A670(void *arg0);
 void func_0000A6C0(void *arg0);
 s32 func_0000A734(s32);
@@ -625,10 +640,11 @@ void func_0000B428(void *arg0);
 s32 func_0000B4A4(s32, s32, s32, s32);
 void func_0000B590(void **arg0);
 void func_0000B5E8(void *arg0);
-s32 func_0000B6CC(s32);
+s32 func_0000B6CC(s32 arg0);
 void ***func_0000B740(void ***arg0, void *arg1, void **arg2);
 void func_0000B7A8(void *arg0);
 void func_0000B910(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+s32 func_0000B914(s32, s32);
 s32 func_0000B944(s32, s32, s32, s32);
 s32 func_0000BA7C(s32, s32, s32);
 s32 func_0000BB14(s32, s32);
@@ -654,18 +670,18 @@ s32 func_0000BEF4(s32);
 void func_0000BF1C(s32 **arg0);
 void func_0000BF44(s32 **arg0);
 void func_0000BF7C(void *arg0);
-s32 func_0000C60C(s32, s32);
+s32 func_0000C60C(s32 arg0, s32 arg1);
 void func_0000C638(void *arg0, s32 arg1);
 s32 func_0000C664(void);
 void func_0000C674(M2C_UNK **arg0);
 void func_0000C684(s32 **arg0);
-s32 func_0000C6AC(s32);
+s32 func_0000C6AC(s32 arg0);
 s32 func_0000C6BC(s32, s32);
 s32 func_0000C82C(s32, s32, s32);
 void func_0000CA7C(void);
 s32 func_0000CAE4(s32, s32);
 void func_0000CB64(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
-s32 func_0000CC04(s32);
+s32 func_0000CC04(s32 arg0);
 void func_0000CC40(void *arg0);
 M2C_UNK *func_0000CD0C(s32 arg0);
 M2C_UNK *func_0000CD48(s32 arg0);
@@ -675,6 +691,8 @@ void func_0000E254(void *arg0);
 void func_0000E3E0(s32 *arg0, s32 arg1);
 s32 func_0000E65C(s32);
 s32 func_0000E6EC(s32);
+void func_0000E728(M2C_UNK **arg0);
+void func_0000E764(s32 **arg0);
 void func_0000E834(void *arg0);
 void func_0000E9F8(void *arg0);
 s32 func_0000EA3C(s32, s32);
@@ -692,6 +710,9 @@ M2C_UNK func_0000FEAC(s32);
 void func_0000FF94(void **arg0);
 void func_0000FFEC(void *arg0);
 void ***func_00010048(void ***arg0, void *arg1, void **arg2);
+void func_00010128(M2C_UNK **arg0);
+void func_00010150(M2C_UNK **arg0);
+void func_00010178(s32 **arg0);
 s32 func_000101F8(void *arg0);
 s32 func_00010218(s32 arg0, s32 arg1);
 void func_00010304(void *arg0);
@@ -700,6 +721,7 @@ void func_000103E0(void);
 void func_000103FC(void);
 void func_00010418(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 u8 func_00010450(void *arg0);
+s32 func_00010458(s32);
 s32 func_000104D4(s32);
 s32 func_0001055C(void *arg0);
 s32 func_00010564(void *arg0);
@@ -720,6 +742,8 @@ void func_000111BC(void *arg0);
 void func_000111CC(void *arg0, s32 arg1);
 void func_00011294(void *arg0);
 s32 func_00011308(s32, s32);
+void func_0001142C(s32 **arg0);
+void func_00011454(s32 **arg0);
 void func_0001151C(s32 arg0);
 s32 func_00011710(void);
 void func_00011814(void);
