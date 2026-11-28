@@ -1,5 +1,3 @@
-/* cflags[300]: -O2 -frename-registers */
-/* cflags[282]: -O2 -frename-registers */
 /* compiler[271]: 1.9.2 */
 /* cflags[271]: -O2 -frename-registers -mext */
 /* cflags[250,260,201]: -O2 -frename-registers */
