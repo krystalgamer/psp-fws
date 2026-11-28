@@ -302,6 +302,10 @@ def main():
                         fm.decl_static = r.startswith("static") or bool(re.search(
                             rf"^\s*static\b[^;]*\b{re.escape(fm.meth)}\s*\(", text[cb[0]:cb[1]], re.M))
                         fm.dret = re.sub(r"\b(?:virtual|static)\s+", "", r).strip()
+                        if not (fm.dret.endswith(("*", "&")) or re.fullmatch(
+                                r"(?:const\s+)?(?:unsigned\s+|signed\s+)?(?:void|int|char|short|long|float|bool|[su](?:8|16|32)|f32|M2C_UNK)",
+                                fm.dret)):
+                            fm.kind, fm.why = None, "returns a class by value"  # hidden return pointer, temporaries
 
     # rewrite (per entry, all call sites; nested calls inside arguments first)
     def rewrite_text(text, skip=frozenset()):
