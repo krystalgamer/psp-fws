@@ -4,8 +4,43 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct {
+    s32 enabled;
+    u32 unk4;
+    u32 unk8;
+    u32 unkC;
+    u32 unk10;
+    u32 unk14;
+    union {
+        u32 w18;
+        struct {
+            u8 unk18;
+            u8 unk19;
+            u8 unk1A;
+            u8 unk1B;
+        };
+    };
+    u32 unk1C;
+    u32 unk20;
+    union {
+        u32 w24;
+        struct {
+            u16 unk24;
+            u16 unk26;
+        };
+    };
+    union {
+        u32 w28;
+        struct {
+            u16 unk28;
+            u16 unk2A;
+        };
+    };
+} SceLcdc;
+typedef char chk_SceLcdc[(sizeof(SceLcdc) == 0x2C) ? 1 : -1];
+
 extern s32 D_00000C30;
-extern s32 D_00000C70;
+extern SceLcdc D_00000C70;
 extern s32 D_00000DA8;
 extern M2C_UNK D_00000EF0;
 extern s32 D_00000F30;

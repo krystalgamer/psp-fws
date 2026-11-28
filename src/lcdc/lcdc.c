@@ -115,13 +115,13 @@ s32 sceLcdcSuspend(void) {
 
 s32 sceLcdcEnable(void) {
     sceSysregLcdcIoEnable();
-    D_00000C70 = 1;
+    D_00000C70.enabled = 1;
     return 0;
 }
 
 s32 sceLcdcDisable(void) {
     sceSysregLcdcIoDisable();
-    D_00000C70 = 0;
+    D_00000C70.enabled = 0;
     return 0;
 }
 #else
