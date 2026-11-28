@@ -138,7 +138,32 @@ void func_00000968(s32 arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManCheckDeviceReady);
 
+#if FW_VERSION == 100
+s32 sceUmdManGetInquiry(SceUmdDrive *drive, u8 len, void *buf) {
+    u8 param[0x10];
+    s32 alarm;
+    s32 ret;
+
+    param[2] = len;
+    param[0] = 0;
+    param[1] = 0;
+    alarm = sceUmdManSetAlarm(20000000);
+    for (;;) {
+        ret = 0x8001006E;
+        if (sceUmdManGetCommandTimerFlag() == 1)
+            break;
+        ret = sceUmdExecInquiryCmd(drive, param, buf);
+        if (ret == 0)
+            break;
+        sceUmdExecReqSenseCmd(drive, drive->sense, 0x12);
+        sceKernelDelayThread(1000);
+    }
+    sceUmdManCancelAlarm(alarm);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManGetInquiry);
+#endif
 
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManSetUnCachedRead);
 
@@ -8068,27 +8093,27 @@ void func_0000C118(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void sceUmdManSetAlarm(u32 arg0) {
+s32 sceUmdManSetAlarm(u32 arg0) {
     s32 temp_a0;
 
     temp_a0 = sceKernelCpuSuspendIntr();
     D_0000FE10 = 0;
     sceKernelCpuResumeIntr(temp_a0);
-    sceKernelSetAlarm(arg0, (s32) &func_0000B2FC, NULL);
+    return sceKernelSetAlarm(arg0, (s32) &func_0000B2FC, NULL);
 }
 #endif
 
 #if FW_VERSION < 150
-void sceUmdManSetAlarm(u32 arg0) {
+s32 sceUmdManSetAlarm(u32 arg0) {
     func_0000C06C(0);
-    sceKernelSetAlarm(arg0, (s32) &func_0000B2FC, NULL);
+    return sceKernelSetAlarm(arg0, (s32) &func_0000B2FC, NULL);
 }
 #endif
 
 #if FW_VERSION < 201
-void func_0000C174(u32 arg0) {
+s32 func_0000C174(u32 arg0) {
     D_0001BE68 = 0;
-    sceKernelSetAlarm(arg0, (s32) &func_0000B330, NULL);
+    return sceKernelSetAlarm(arg0, (s32) &func_0000B330, NULL);
 }
 #endif
 
@@ -8450,13 +8475,13 @@ void func_0000AEA4(s32 arg0) {
     sceKernelCancelAlarm(arg0);
 }
 
-void sceUmdManSetAlarm(u32 arg0) {
+s32 sceUmdManSetAlarm(u32 arg0) {
     s32 temp_a0;
 
     temp_a0 = sceKernelCpuSuspendIntr();
     D_0001BE6C = 0;
     sceKernelCpuResumeIntr(temp_a0);
-    sceKernelSetAlarm(arg0, (s32) &func_0000B2FC, NULL);
+    return sceKernelSetAlarm(arg0, (s32) &func_0000B2FC, NULL);
 }
 
 void func_0000AF0C(u32 arg0) {
