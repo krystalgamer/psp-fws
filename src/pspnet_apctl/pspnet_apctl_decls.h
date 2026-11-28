@@ -418,9 +418,16 @@ typedef struct {
     u8 *cidHw;                  /* 0x13D8 -> hwaddr */
     void (*callback)(s32 event, s32 arg); /* 0x13DC */
     SceNetApctlIpParam *param;  /* 0x13E0 */
-    s32 sock;                   /* 0x13E4 */
+#if FW_VERSION >= 260
+    u8 unk13E4[0x120];
+#endif
+    s32 sock;                   /* 0x13E4 (2.60+: 0x1504) */
 } SceNetDhcpCtx;
+#if FW_VERSION >= 260
+typedef char chk_SceNetDhcpCtx[(sizeof(SceNetDhcpCtx) == 0x1508) ? 1 : -1];
+#else
 typedef char chk_SceNetDhcpCtx[(sizeof(SceNetDhcpCtx) == 0x13E8) ? 1 : -1];
+#endif
 
 typedef struct {
     void *iov_base;
