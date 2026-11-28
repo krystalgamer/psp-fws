@@ -95,6 +95,10 @@ typedef struct {
     u32 r[6];
 } SceWlanRateTbl;
 
+typedef struct {
+    u32 r[3];
+} SceWlanU32x3;
+
 /* DMA link-list descriptor */
 typedef struct SceWlanDmaLink {
     u32 addr0;                  /* 0x00 */
@@ -749,6 +753,7 @@ extern u32 D_00013D3C[];
 extern const u32 D_00018A00[15];
 extern const u16 D_00018A3C[6];
 extern const u8 D_00018A48[][14];
+extern const SceWlanU32x3 D_00018CC8;
 extern const SceWlanU32x4 D_00018CF0;
 extern char D_00018DE4[];
 extern const u16 D_00018FEC[8];
