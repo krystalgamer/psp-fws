@@ -1403,7 +1403,12 @@ INCLUDE_ASM("nonmatchings/lftv_middleware_000300", func_0000C5C4);
 INCLUDE_ASM("nonmatchings/lftv_middleware_000300", func_0000C644);
 
 #if FW_VERSION == 352
-INCLUDE_ASM("nonmatchings/lftv_middleware_000300", func_0000C6A8);
+s32 func_0000C6A8(void) {
+    D_0005DE94 = 0;
+    scePaf_763E82C9(&D_0005DE98, 0x100);
+    D_0005DF98 = 0;
+    return 0;
+}
 #else
 s32 func_0000C6A8(void) {
     D_0005B874 = 0;

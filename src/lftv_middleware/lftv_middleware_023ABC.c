@@ -611,7 +611,10 @@ void func_00027CA8(s32 **arg0) {
     _ZdlPv(arg0);
 }
 #else
-INCLUDE_ASM("nonmatchings/lftv_middleware_023ABC", func_00027CA8);
+void func_00027CA8(s32 **arg0) {
+    *arg0 = &D_00055948;
+    scePaf_6261C0A5(arg0);
+}
 #endif
 
 #if FW_VERSION < 352
@@ -620,7 +623,10 @@ void func_00027CD0(s32 **arg0) {
     _ZdlPv(arg0);
 }
 #else
-INCLUDE_ASM("nonmatchings/lftv_middleware_023ABC", func_00027CD0);
+void func_00027CD0(s32 **arg0) {
+    *arg0 = &D_00055948;
+    scePaf_6261C0A5(arg0);
+}
 #endif
 
 void func_00027CF8(M2C_UNK **arg0) {

@@ -9,7 +9,10 @@ void func_00039E3C(s32 **arg0) {
     _ZdlPv(arg0);
 }
 #else
-INCLUDE_ASM("nonmatchings/lftv_middleware_039E3C", func_00039E3C);
+void func_00039E3C(s32 **arg0) {
+    *arg0 = &D_00056628;
+    scePaf_6261C0A5(arg0);
+}
 #endif
 
 #if FW_VERSION < 303

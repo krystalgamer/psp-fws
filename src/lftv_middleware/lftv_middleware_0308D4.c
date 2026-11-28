@@ -20,7 +20,18 @@ void func_00030904(M2C_UNK **arg0) {
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_0308D4", func_00030934);
 
-INCLUDE_ASM("nonmatchings/lftv_middleware_0308D4", func_00030978);
+s32 func_00030978(void) {
+    s32 temp_v0;
+    s32 var_v0;
+
+    var_v0 = D_0005C1AC;
+    if (var_v0 == 0) {
+        temp_v0 = scePaf_61A8E8EC(0x10);
+        var_v0 = func_00030880(temp_v0);
+        D_0005C1AC = temp_v0;
+    }
+    return var_v0;
+}
 #endif
 
 #if FW_VERSION < 352
