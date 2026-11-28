@@ -1643,7 +1643,21 @@ void func_0000437C(void) {
     *(volatile u32 *)0xBC000044 &= ~0x60;
 }
 
-INCLUDE_ASM("nonmatchings/sysmem", func_000043DC);
+void func_000043DC(void) {
+    *(volatile u32 *)0xBC000030 = 0x300;
+    *(volatile u32 *)0xBC000034 = 0xF00;
+    *(volatile u32 *)0xBC000038 = 0;
+    *(volatile u32 *)0xBC000040 = 0;
+    *(volatile u32 *)0xBC000044 &= ~0x1F;
+    *(volatile u32 *)0xBC000010 = ~0xC;
+    *(volatile u32 *)0xBC000014 = 0xFFFFFFFF;
+    *(volatile u32 *)0xBC000018 = 0xFFFFFFFF;
+    *(volatile u32 *)0xBC00001C = 0xFFFFFFFF;
+    *(volatile u32 *)0xBC000020 = 0xFFFFFFFF;
+    *(volatile u32 *)0xBC000024 = 0xFFFFFFFF;
+    *(volatile u32 *)0xBC000028 = 0xFFFFFFFF;
+    *(volatile u32 *)0xBC00002C = 0xFFFFFFFF;
+}
 
 INCLUDE_ASM("nonmatchings/sysmem", func_00004498);
 
