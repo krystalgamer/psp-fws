@@ -1,6 +1,6 @@
 /* compiler[280,282,303,311,340]: 1.9.2 */
 /* cflags[280,282,303,311,340]: -Os */
-/* SDK rinit_0061C0.o (cc1 1.6.1), after psp-compiler-ground decomp_src/src/rinit/rinit_0061C0.c */
+/* newlib-1.12.0 object (the same source as src/rinit/rinit_0061C0.c; still asm here) */
 /* compiler[271]: 1.9.2 */
 /* cflags[271]: -Os */
 /* cflags: -Os */

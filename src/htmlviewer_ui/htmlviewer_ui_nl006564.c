@@ -1,6 +1,6 @@
 /* compiler[201]: 1.6.1 */
 /* cflags[201]: -O2 */
-/* SDK rinit_006564.o (cc1 1.6.1), after psp-compiler-ground decomp_src/src/rinit/rinit_006564.c */
+/* newlib-1.12.0 object (the same source as src/rinit/rinit_006564.c; still asm here) */
 #include "common.h"
 
 #if FW_VERSION == 201
