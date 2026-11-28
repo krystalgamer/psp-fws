@@ -5,7 +5,7 @@
 #include "common.h"
 #include "usbstorboot_decls.h"
 
-#if FW_VERSION < 250
+#if FW_VERSION < 250 || (FW_VERSION >= 302 && FW_VERSION < 352)
 s32 func_00000000(void) {
     s32 ret;
 
@@ -21,7 +21,7 @@ s32 func_00000000(void) {
 INCLUDE_ASM("nonmatchings/usbstorboot", func_00000000);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION < 250 || (FW_VERSION >= 302 && FW_VERSION < 352)
 s32 func_0000005C(void) {
     s32 ret = 0;
 
