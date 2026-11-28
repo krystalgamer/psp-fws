@@ -17,9 +17,36 @@ s32 func_0001DE20(struct Unk_func_0001DE20_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_01DE20", func_0001DE54);
 
+#if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/music_main_plugin_01DE20", func_0001DEC0);
+#else
+s32 func_0001DEC0(s32 arg0) {
+    s32 var_v1;
 
+    var_v1 = 0x80100A01;
+    if (M2C_FIELD(arg0, s32 *, 0xC) != 0) {
+        var_v1 = func_000298F4(0, 0);
+    }
+    return var_v1;
+}
+#endif
+
+#if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/music_main_plugin_01DE20", func_0001DEFC);
+#else
+s32 func_0001DEFC(s32 arg0) {
+    s32 var_a2;
+
+    var_a2 = 0x80100A01;
+    if (M2C_FIELD(arg0, s32 *, 0xC) != 0) {
+        var_a2 = 0;
+        if (D_000A4408 != 3) {
+            var_a2 = func_000298F4(0, 0);
+        }
+    }
+    return var_a2;
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_01DE20", func_0001DF4C);
 

@@ -693,7 +693,13 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_06EFBC", func_00072C00);
 #if FW_VERSION >= 301 && FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_06EFBC", func_00073A80);
 
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin_06EFBC", func_00073ADC);
+void func_00073ADC(struct Unk_func_00073ADC_0 *arg0) {
+    arg0->unk8 = (s32) ((u8 *)arg0 + 0x96C);
+    arg0->unk196C = 0x1000;
+    arg0->unk4 = 0;
+    arg0->unk1970 = 0;
+    arg0->unk0 = 0;
+}
 #endif
 
 #if FW_VERSION < 350

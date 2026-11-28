@@ -35,13 +35,7 @@ void _ZN14Class_00055228D1Ev(M2C_UNK **arg0) {
 
 #if FW_VERSION == 352
 INCLUDE_ASM("nonmatchings/lftv_middleware_0204B4", func_0002053C);
-#endif
-
-#if FW_VERSION >= 260 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/lftv_middleware_0204B4", _ZN14Class_00055228D0Ev);
-#endif
-
-#if FW_VERSION == 250
+#else
 void _ZN14Class_00055228D0Ev(s32 **arg0) {
     *arg0 = &D_00055228;
     func_00020738((s32) arg0);
