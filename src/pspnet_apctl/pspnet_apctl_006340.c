@@ -502,7 +502,53 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00007CD0);
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00007FF8);
 #endif
 
+#if FW_VERSION < 201
+void func_00008300(SceNetDhcpCtx *dc, SceNetDhcpFrame *f, u32 src, u32 dst) {
+    u16 hw[8];
+    s32 now;
+    SceNetDhcpIpHdr *ip;
+    u32 x;
+    u32 a;
+    u32 b;
+    s32 i;
+
+    f->udp->sport = __builtin_allegrex_wsbh(68);
+    f->udp->dport = __builtin_allegrex_wsbh(67);
+    f->udp->len = __builtin_allegrex_wsbh(0x22C);
+    f->ph.zero = 0;
+    f->ph.proto = 17;
+    f->ph.src = src;
+    f->ph.len = f->udp->len;
+    f->ph.dst = dst;
+    f->udp->sum = 0;
+    f->udp->sum = func_00005E00(&f->ph, f->udp, (u16)__builtin_allegrex_wsbh(f->ph.len));
+    ((SceNetDhcpIpHdr *)f->ip)->v = 4;
+    ((SceNetDhcpIpHdr *)f->ip)->hl = 5;
+    ((SceNetDhcpIpHdr *)f->ip)->tos = 0;
+    ((SceNetDhcpIpHdr *)f->ip)->len = __builtin_allegrex_wsbh(0x240);
+    __builtin_memcpy(hw, dc->hwaddr, 6);
+    now = sceNetGetSystemClockSec();
+    a = func_00005E90(hw, 6);
+    b = func_00005E90((u16 *)&now, 2);
+    x = (a << 16) + b;
+    ((SceNetDhcpIpHdr *)f->ip)->id = ~(x + (x >> 16));
+    ((SceNetDhcpIpHdr *)f->ip)->off = __builtin_allegrex_wsbh(0x4000);
+    ((SceNetDhcpIpHdr *)f->ip)->ttl = 32;
+    ((SceNetDhcpIpHdr *)f->ip)->p = 17;
+    ((SceNetDhcpIpHdr *)f->ip)->src = src;
+    ((SceNetDhcpIpHdr *)f->ip)->dst = dst;
+    ((SceNetDhcpIpHdr *)f->ip)->sum = 0;
+    ip = (SceNetDhcpIpHdr *)f->ip;
+    ip->sum = func_00005E90((u16 *)ip, ip->hl * 2);
+    for (i = 0; i < 6; i++) {
+        f->ether[i] = 0xFF;
+        f->ether[6 + i] = dc->hwaddr[i];
+    }
+    ((SceNetEtherHdr *)f->ether)->type = __builtin_allegrex_wsbh(0x800);
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00008300);
+#endif
 
 #if FW_VERSION == 150
 INCLUDE_RODATA("nonmatchings/pspnet_apctl_006340", D_000080F0);
