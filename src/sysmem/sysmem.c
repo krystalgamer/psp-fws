@@ -836,9 +836,26 @@ void _memset32(void *dst, u32 size, u32 c) {
         *p++ = c;
     }
 }
-#endif
 
+s32 sceKernelFillFreeBlock(s32 mpid, u32 c) {
+    SceSysmemMemoryPartition *part = MpidToCB(mpid);
+    SceSysmemSeg *seg;
+    s32 oldIntr;
+    if (part == NULL) {
+        return 0x80020001;
+    }
+    oldIntr = suspendIntr();
+    for (seg = part->firstCtlBlk->segs; seg->size != 0; seg = seg->next) {
+        if (!seg->used) {
+            _memset32((void *)(part->addr + (seg->offset << 8)), seg->size << 8, c);
+        }
+    }
+    resumeIntr(oldIntr);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelFillFreeBlock);
+#endif
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/sysmem", func_0000168C);
@@ -3546,7 +3563,15 @@ s32 sceKernelSm1ReferOperations(void) {
     return D_0000C844;
 }
 
-INCLUDE_ASM("nonmatchings/sysmem", func_00007AE4);
+s32 func_00007AE4(u32 mode, u32 maskA, u32 maskB, u32 *val) {
+    if ((mode & 1) && (*val & maskA)) {
+        return -2;
+    }
+    if ((mode & 2) && (*val & maskB)) {
+        return -2;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/sysmem", func_00007B28);
 #endif
@@ -3966,9 +3991,35 @@ INCLUDE_ASM("nonmatchings/sysmem", func_0000E08C);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysmem", func_00009498);
+s32 func_00009498(void) {
+    D_0000C8F8[0] = *(volatile u32 *)0xBC100040;
+    D_0000C8F8[1] = *(volatile u32 *)0xBC000000;
+    D_0000C8F8[2] = *(volatile u32 *)0xBC000004;
+    D_0000C8F8[3] = *(volatile u32 *)0xBC000008;
+    D_0000C8F8[4] = *(volatile u32 *)0xBC00000C;
+    D_0000C8F8[5] = *(volatile u32 *)0xBC000030;
+    D_0000C8F8[6] = *(volatile u32 *)0xBC000034;
+    D_0000C8F8[7] = *(volatile u32 *)0xBC000038;
+    D_0000C8F8[8] = *(volatile u32 *)0xBC00003C;
+    D_0000C8F8[9] = *(volatile u32 *)0xBC000040;
+    D_0000C8F8[10] = *(volatile u32 *)0xBC000044;
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/sysmem", func_00009554);
+s32 func_00009554(void) {
+    *(volatile u32 *)0xBC100040 = D_0000C8F8[0];
+    *(volatile u32 *)0xBC000000 = D_0000C8F8[1];
+    *(volatile u32 *)0xBC000004 = D_0000C8F8[2];
+    *(volatile u32 *)0xBC000008 = D_0000C8F8[3];
+    *(volatile u32 *)0xBC00000C = D_0000C8F8[4];
+    *(volatile u32 *)0xBC000030 = D_0000C8F8[5];
+    *(volatile u32 *)0xBC000034 = D_0000C8F8[6];
+    *(volatile u32 *)0xBC000038 = D_0000C8F8[7];
+    *(volatile u32 *)0xBC00003C = D_0000C8F8[8];
+    *(volatile u32 *)0xBC000040 = D_0000C8F8[9];
+    *(volatile u32 *)0xBC000044 = D_0000C8F8[10];
+    return 0;
+}
 
 s32 func_00009610(void *arg0) {
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0000A6E4;
