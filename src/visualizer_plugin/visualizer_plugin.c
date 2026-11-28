@@ -23,23 +23,23 @@ s32 module_stop(void) {
 
 #if FW_VERSION < 350
 void func_0000015C(s32 arg0) {
-    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_0000DB30);
+    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_0000DB30));
 }
 #else
 void func_0000015C(s32 arg0) {
-    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_0000DBF0);
+    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_0000DBF0));
 }
 #endif
 
 #if FW_VERSION < 350
 void func_00000180(s32 arg0) {
-    _ZN3paf4View15SetEventHandlerEPKNS_18EventFunctionEntryE(arg0, (s32) &D_0000DB40);
-    _ZN3paf4View12SetInterfaceEiPv(arg0, 1, &D_0000DAFC);
+    ((paf::View *) (arg0))->paf::View::SetEventHandler((paf::EventFunctionEntry const*) ((s32) &D_0000DB40));
+    ((paf::View *) (arg0))->paf::View::SetInterface(1, (void*) (&D_0000DAFC));
 }
 #else
 void func_00000180(s32 arg0) {
-    _ZN3paf4View15SetEventHandlerEPKNS_18EventFunctionEntryE(arg0, (s32) &D_0000DC00);
-    _ZN3paf4View12SetInterfaceEiPv(arg0, 1, &D_0000DBBC);
+    ((paf::View *) (arg0))->paf::View::SetEventHandler((paf::EventFunctionEntry const*) ((s32) &D_0000DC00));
+    ((paf::View *) (arg0))->paf::View::SetInterface(1, (void*) (&D_0000DBBC));
 }
 
 INCLUDE_RODATA("nonmatchings/visualizer_plugin", D_0000CC04);
@@ -131,10 +131,10 @@ void func_00000564(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0000CEB0;
     M2C_FIELD(arg0, s32 *, 8) = arg2;
     M2C_FIELD(arg0, s32 *, 4) = 0;
-    temp_v0 = _Znwj(0x340);
+    temp_v0 = ((s32) operator new((unsigned int) (0x340)));
     func_00000948(temp_v0, M2C_FIELD(arg0, s32 *, 8), 0);
     M2C_FIELD(arg0, s32 *, 4) = temp_v0;
-    func_00000CC0(M2C_FIELD(arg0, s32 *, 4), _ZN3paf4View4FindEPKc(&D_0000CE90));
+    func_00000CC0(M2C_FIELD(arg0, s32 *, 4), ((s32) paf::View::Find((char const*) (&D_0000CE90))));
 }
 #else
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00000564);
@@ -147,10 +147,10 @@ void func_000005D8(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0000CEB0;
     M2C_FIELD(arg0, s32 *, 8) = arg2;
     M2C_FIELD(arg0, s32 *, 4) = 0;
-    temp_v0 = _Znwj(0x340);
+    temp_v0 = ((s32) operator new((unsigned int) (0x340)));
     func_00000948(temp_v0, M2C_FIELD(arg0, s32 *, 8), 0);
     M2C_FIELD(arg0, s32 *, 4) = temp_v0;
-    func_00000CC0(M2C_FIELD(arg0, s32 *, 4), _ZN3paf4View4FindEPKc(&D_0000CE90));
+    func_00000CC0(M2C_FIELD(arg0, s32 *, 4), ((s32) paf::View::Find((char const*) (&D_0000CE90))));
 }
 #else
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_000005D8);
@@ -172,7 +172,7 @@ INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00000674);
 void func_00000674(struct Unk_func_00000674_0 *arg0) {
     arg0->unk0 = &D_0000CEB0;
     arg0->unk4 = 0;
-    _ZdlPv((void**) arg0);
+    operator delete((void *) ((void**) arg0));
 }
 #endif
 
@@ -188,7 +188,7 @@ void func_000006EC(struct Unk_func_000006EC_0 *arg0) {
 
     temp_s0 = arg0->unk4;
     M2C_FIELD(*temp_s0, M2C_UNK (**)(void **, M2C_UNK), 0x58)(temp_s0, 1);
-    _ZN3paf9PhHandler11KillTimerCBEi(temp_s0, 0x01000003);
+    ((paf::PhHandler *) (temp_s0))->paf::PhHandler::KillTimerCB(0x01000003);
 }
 #else
 void func_000006EC(struct Unk_func_000006EC_0 *arg0) {
@@ -196,7 +196,7 @@ void func_000006EC(struct Unk_func_000006EC_0 *arg0) {
 
     temp_s0 = arg0->unk4;
     (*temp_s0)->unk58(temp_s0, 1);
-    _ZN3paf9PhHandler11KillTimerCBEi(temp_s0, 0x01000003);
+    ((paf::PhHandler *) (temp_s0))->paf::PhHandler::KillTimerCB(0x01000003);
 }
 #endif
 
@@ -257,14 +257,14 @@ INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00000948);
 void func_00000A0C(void **arg0) {
     M2C_FIELD(arg0, void **, 0) = &D_0000CEF8;
     M2C_FIELD(arg0, s32 *, 0x330) = 0;
-    _ZN3paf9PhHandler11KillTimerCBEi(arg0, 0);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(0);
     _ZN3paf8PhWidgetD2Ev(arg0);
 }
 #else
 void func_00000A0C(void **arg0) {
     M2C_FIELD(arg0, void **, 0) = &D_0000CE40;
     M2C_FIELD(arg0, s32 *, 0x330) = 0;
-    _ZN3paf9PhHandler11KillTimerCBEi(arg0, 0);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(0);
     _ZN3paf8PhWidgetD2Ev(arg0);
 }
 #endif
@@ -273,17 +273,17 @@ void func_00000A0C(void **arg0) {
 void func_00000A4C(void **arg0) {
     M2C_FIELD(arg0, void **, 0) = &D_0000CEF8;
     M2C_FIELD(arg0, s32 *, 0x330) = 0;
-    _ZN3paf9PhHandler11KillTimerCBEi(arg0, 0);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(0);
     _ZN3paf8PhWidgetD2Ev(arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #else
 void func_00000A4C(void **arg0) {
     M2C_FIELD(arg0, void **, 0) = &D_0000CE40;
     M2C_FIELD(arg0, s32 *, 0x330) = 0;
-    _ZN3paf9PhHandler11KillTimerCBEi(arg0, 0);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(0);
     _ZN3paf8PhWidgetD2Ev(arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -382,7 +382,7 @@ INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00000DA8);
 #if FW_VERSION == 352
 void func_00000DA8(M2C_UNK **arg0) {
     *arg0 = &D_0000CFD8;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -502,12 +502,12 @@ void func_000019B8(M2C_UNK **arg0) {
 #if FW_VERSION < 352
 void func_000019C8(s32 **arg0) {
     *arg0 = &D_0000D1D0;
-    _ZdlPv((void **) arg0);
+    operator delete((void *) ((void **) arg0));
 }
 #else
 void func_000019C8(M2C_UNK **arg0) {
     *arg0 = &D_0000D1D0;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -744,12 +744,12 @@ void func_00005928(M2C_UNK **arg0) {
 #if FW_VERSION < 352
 void func_00005938(s32 **arg0) {
     *arg0 = &D_0000D518;
-    _ZdlPv((void **) arg0);
+    operator delete((void *) ((void **) arg0));
 }
 #else
 void func_00005938(M2C_UNK **arg0) {
     *arg0 = &D_0000D518;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -760,12 +760,12 @@ void func_00005960(M2C_UNK **arg0) {
 #if FW_VERSION < 352
 void func_00005970(s32 **arg0) {
     *arg0 = &D_0000D508;
-    _ZdlPv((void **) arg0);
+    operator delete((void *) ((void **) arg0));
 }
 #else
 void func_00005970(M2C_UNK **arg0) {
     *arg0 = &D_0000D508;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -863,7 +863,7 @@ INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00007D04);
 #if FW_VERSION == 352
 void func_00007D04(M2C_UNK **arg0) {
     *arg0 = &D_0000D908;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -947,7 +947,7 @@ INCLUDE_ASM("nonmatchings/visualizer_plugin", func_000080A4);
 #if FW_VERSION == 352
 void func_000080A4(M2C_UNK **arg0) {
     *arg0 = &D_0000D948;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -1029,7 +1029,7 @@ INCLUDE_ASM("nonmatchings/visualizer_plugin", func_000091E8);
 void func_000091E8(struct Unk_func_000091E8_0 *arg0) {
     arg0->unk0 = &D_0000D970;
     sceKernelDeleteSema(arg0->unk4);
-    _ZdlPv((void**) arg0);
+    operator delete((void *) ((void**) arg0));
 }
 #endif
 
@@ -1148,7 +1148,7 @@ INCLUDE_ASM("nonmatchings/visualizer_plugin", func_0000A17C);
 #if FW_VERSION == 352
 void func_0000A17C(M2C_UNK **arg0) {
     *arg0 = &D_0000DA28;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 

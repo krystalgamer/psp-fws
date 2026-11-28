@@ -7,6 +7,7 @@
 #include "common.h"
 
 #ifdef __cplusplus
+namespace paf { class EventFunctionEntry; }
 inline void *operator new(unsigned int, void *p) { return p; }  /* no throw(): no NULL check */
 
 /* forward declarations (tools/cxx_methods.py) */
@@ -88,6 +89,8 @@ public:
     int GetString(char const*) const;
     int GetWidget(void*) const;
     int PageInactivate(void*);
+    int SetEventHandler(paf::EventFunctionEntry const*);
+    int SetInterface(int, void*);
 };
 
 class SurfacePool {

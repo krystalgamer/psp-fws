@@ -12,6 +12,15 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
+namespace paf {
+class PhHandler {
+public:
+    int KillTimerCB(int);
+};
+}
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_0000CFD8 is data (vptr = label - 8 + 8) */
 class Class_0000CFD8 {
 public:
@@ -279,6 +288,7 @@ typedef struct Class_0000CFD8 Class_0000CFD8;
 typedef struct Class_0000D908 Class_0000D908;
 typedef struct Class_0000D948 Class_0000D948;
 typedef struct Class_0000DA28 Class_0000DA28;
+typedef struct PhHandler PhHandler;
 struct Class_0000CFD8 {
     void *vptr;
 };
@@ -289,6 +299,9 @@ struct Class_0000D948 {
     void *vptr;
 };
 struct Class_0000DA28 {
+    void *vptr;
+};
+struct PhHandler {
     void *vptr;
 };
 #endif
@@ -332,12 +345,7 @@ void _ZN14Class_0000DA28C2Ev(M2C_UNK **arg0);
 void _ZN14Class_0000DA28D0Ev(M2C_UNK **arg0);
 void _ZN14Class_0000DA28D1Ev(M2C_UNK **arg0);
 void _ZN14Class_0000DA28D2Ev(M2C_UNK **arg0);
-M2C_UNK _ZN3paf4View12SetInterfaceEiPv(s32, M2C_UNK, M2C_UNK *);
-s32 _ZN3paf4View15SetEventHandlerEPKNS_18EventFunctionEntryE(s32, s32);
-s32 _ZN3paf4View4FindEPKc(M2C_UNK *);
-s32 _ZN3paf6Module12SetInterfaceEiPv(s32, s32, s32);
 M2C_UNK _ZN3paf8PhWidgetD2Ev(void **);
-M2C_UNK _ZN3paf9PhHandler11KillTimerCBEi(void **, M2C_UNK);
 M2C_UNK _ZN3paf9PhSRender8SetStyleEiRK4vec4(s32);
 M2C_UNK _ZN3paf9PhSRender8SetStyleEif(s32);
 M2C_UNK _ZN3paf9PhSRender8SetStyleEii(s32);
@@ -345,8 +353,6 @@ M2C_UNK _ZNK3paf9PhSRender8GetStyleEiR4vec4(s32);
 M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRb(s32);
 M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRf(s32);
 M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRi(s32);
-M2C_UNK _ZdlPv(void **);
-s32 _Znwj(M2C_UNK);
 M2C_UNK func_00000000(...);
 void func_0000015C(s32 arg0);
 void func_00000180(s32 arg0);
