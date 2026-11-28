@@ -798,7 +798,6 @@ u16 func_00005E90(u16 *p, s32 nwords);
 s32 func_00006050(s32 sock);
 s32 func_00006088(s32 sock, u32 *dst, void *buf);
 s32 func_000060AC(SceNetDhcpCtx *dc);
-s32 func_00006304(s32 arg0);
 s32 func_00006340(SceNetDhcpCtx *dc, void *addr);
 s32 func_00006414(SceNetDhcpCtx *dc, void *tpa);
 s32 func_0000643C(SceNetDhcpCtx *dc);

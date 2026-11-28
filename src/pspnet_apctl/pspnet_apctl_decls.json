@@ -113,7 +113,6 @@
   "func_00006050": "s32 func_00006050(s32 sock);",
   "func_00006088": "s32 func_00006088(s32 sock, u32 *dst, void *buf);",
   "func_000060AC": "s32 func_000060AC(SceNetDhcpCtx *dc);",
-  "func_00006304": "s32 func_00006304(s32 arg0);",
   "func_00006340": "s32 func_00006340(SceNetDhcpCtx *dc, void *addr);",
   "func_00006414": "s32 func_00006414(SceNetDhcpCtx *dc, void *tpa);",
   "func_0000643C": "s32 func_0000643C(SceNetDhcpCtx *dc);",

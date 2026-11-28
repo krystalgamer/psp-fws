@@ -2487,7 +2487,7 @@ void func_00005D14(SceNetDhcpCtx *dc, s32 state, s32 err) {
         break;
     }
     sceNetConfigDelArp(dc->arpAddr, dc->arpHw);
-    func_00006304(dc->ifname);
+    func_00004424(dc->ifname);
     if (dc->callback != NULL) {
         if (err == 0) {
             dc->callback(1, 0);
@@ -2574,12 +2574,12 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_0000614C);
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_0000618C);
 
-s32 func_00006304(s32 arg0) {
+s32 func_00004424(const char *ifname) {
     s32 var_v0;
 
     var_v0 = sceNetConfigFlushRoute();
     if (var_v0 >= 0) {
-        var_v0 = __builtin_allegrex_min(sceNetConfigDelIfaddr(arg0), 0);
+        var_v0 = __builtin_allegrex_min(sceNetConfigDelIfaddr(ifname), 0);
     }
     return var_v0;
 }
