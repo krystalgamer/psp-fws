@@ -262,9 +262,21 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_00102FCC);
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103008);
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_0010308C);
+#else
+s32 func_0010308C(s32 arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x1C);
+}
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103094);
+#else
+s32 func_00103094(s32 arg0) {
+    return func_00153090(M2C_FIELD(arg0, Unk_func_00153090_0 **, 0x1C));
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001030B0);
 

@@ -86,9 +86,26 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F2A5C);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F2B94);
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F2D08);
+#else
+void func_000F2D08(M2C_UNK **arg0) {
+    *arg0 = &D_0019B548;
+    func_000F4D30((s32) ((u8 *) arg0 + 0x360));
+    _ZN3paf8PhWidgetD2Ev((s32) arg0);
+}
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F2D44);
+#else
+void func_000F2D44(M2C_UNK **arg0) {
+    *arg0 = &D_0019B548;
+    func_000F4D30((s32) ((u8 *) arg0 + 0x360));
+    _ZN3paf8PhWidgetD2Ev((s32) arg0);
+    _ZdlPv(arg0);
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F2D88);
 
@@ -206,11 +223,29 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F4BD4);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F4C38);
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F4C9C);
+#else
+void func_000F4C9C(s32 arg0, s32 arg1, s32 arg2) {
+    _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x80006, arg1);
+}
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F4CC8);
+#else
+void func_000F4CC8(s32 arg0, s32 arg1, s32 arg2) {
+    _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x80007, arg1);
+}
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F4CF4);
+#else
+void func_000F4CF4(s32 arg0, s32 arg1, s32 arg2) {
+    _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x80008, arg1);
+}
+#endif
 
 void func_000F4D20(struct Unk_func_000F4D20_0 *arg0) {
     arg0->unk0 = 0;

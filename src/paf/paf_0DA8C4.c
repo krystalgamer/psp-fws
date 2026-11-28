@@ -1029,21 +1029,87 @@ void func_000E2ED8(s32 arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E2F04);
+#else
+void func_000E2F04(s32 arg0, s32 arg1, s32 arg2) {
+    _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x20004, arg1);
+}
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E2F30);
+#else
+void func_000E2F30(s32 arg0, s32 arg1, s32 arg2) {
+    _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x20005, arg1);
+}
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E2F5C);
+#else
+void func_000E2F5C(s32 arg0, s32 arg1, s32 arg2) {
+    _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x20006, arg1);
+}
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E2F88);
+#else
+void func_000E2F88(s32 arg0, void *arg1, s32 arg2) {
+    if (func_0008887C(arg2, 0) == 0) {
 
+    } else {
+        M2C_FIELD(arg1, s32 *, 0xC) = (s32) M2C_FIELD(arg2, s32 *, 0x334);
+        _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x80004, (s32) arg1);
+    }
+}
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E2FFC);
+#else
+void func_000E2FFC(s32 arg0, void *arg1, s32 arg2) {
+    if (func_0008887C(arg2, 1) == 0) {
 
+    } else {
+        M2C_FIELD(arg1, s32 *, 0xC) = (s32) M2C_FIELD(arg2, s32 *, 0x334);
+        _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x80004, (s32) arg1);
+    }
+}
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E3070);
+#else
+void func_000E3070(s32 arg0, void *arg1, s32 arg2) {
+    if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
 
+    } else if (func_000E2B1C(arg2, 2) != -1) {
+        _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x80006, (s32) arg1);
+        _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x80001, (s32) arg1);
+    }
+}
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E30F8);
+#else
+void func_000E30F8(s32 arg0, s32 arg1, s32 arg2) {
+    if (func_000E2B1C(arg2, 1) != -1) {
+        _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x80005, arg1);
+        _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x80002, arg1);
+    }
+}
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E3164);
+#else
+void func_000E3164(s32 arg0, s32 arg1, s32 arg2) {
+    _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x80008, arg1);
+}
+#endif
 
 #if FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000890E8);
