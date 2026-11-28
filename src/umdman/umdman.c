@@ -863,26 +863,22 @@ void sceUmdMan_driver_528503B3(void) {
 INCLUDE_ASM("nonmatchings/umdman", func_00001EE8);
 #endif
 
-#if FW_VERSION < 250
 u32 func_00001FD0(s32 cmd) {
     u32 i;
 
     if (cmd >= 0xF0) {
-        for (i = 0; i < 0xE; i++) {
+        for (i = 0; i < UMD_VCMD_TABLE_NUM; i++) {
             if (D_00010D68[i].cmd == cmd)
                 return D_00010D68[i].protocol;
         }
     } else {
-        for (i = 0; i < 0x12; i++) {
+        for (i = 0; i < UMD_CMD_TABLE_NUM; i++) {
             if (D_00010C90[i].cmd == cmd)
                 return D_00010C90[i].protocol;
         }
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/umdman", func_00001FD0);
-#endif
 
 #if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/umdman", func_00002050);

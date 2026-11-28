@@ -50,6 +50,14 @@ typedef struct {
     u32 protocol;
     const char *name;
 } SceUmdCmdInfo;
+#if FW_VERSION < 250
+#define UMD_CMD_TABLE_NUM 0x12   /* entries in D_00010C90 */
+#elif FW_VERSION == 250
+#define UMD_CMD_TABLE_NUM 0x13
+#else
+#define UMD_CMD_TABLE_NUM 0x15
+#endif
+#define UMD_VCMD_TABLE_NUM 0xE   /* entries in D_00010D68 */
 
 /* g_umdDrive[2], 0x40 bytes each (1.00-1.03 layout; 1.50+ have no semaphore) */
 typedef struct {
