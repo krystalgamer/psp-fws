@@ -45,7 +45,21 @@ INCLUDE_ASM("nonmatchings/lcdc", func_0000064C);
 INCLUDE_ASM("nonmatchings/lcdc", sceLcdcGetMode);
 #endif
 
+#if FW_VERSION < 201
+s32 sceLcdcInsertDisplay_default(u32 *a, u32 *b, u32 *c, u32 *d) {
+    if (a != NULL)
+        *a = D_00000C70.unk24;
+    if (b != NULL)
+        *b = D_00000C70.unk28;
+    if (c != NULL)
+        *c = D_00000C70.unk24 + D_00000C70.unk26 + D_00000C70.unk28;
+    if (d != NULL)
+        *d = D_00000C70.unk24 + D_00000C70.unk26 + D_00000C70.unk28 + D_00000C70.unk2A;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/lcdc", sceLcdcInsertDisplay_default);
+#endif
 
 s32 sceLcdcReadHPC(void) {
     s32 intr = sceKernelCpuSuspendIntr();
@@ -81,9 +95,35 @@ s32 sceLcdcReadVPC(void) {
     return v;
 }
 
-#if FW_VERSION < 271
+#if FW_VERSION == 100
+s32 module_start(void) {
+    s32 *handler;
+
+    D_00000C70.unk4 = 0;
+    D_00000C70.unk8 = 0;
+    handler = &D_00000C30;
+    D_00000C70.unkC = 0;
+    D_00000C70.unk10 = 0;
+    D_00000C70.unk14 = 0;
+    D_00000C70.w18 = 0;
+    D_00000C70.unk1C = 0;
+    D_00000C70.unk20 = 0;
+    D_00000C70.w24 = 0;
+    D_00000C70.w28 = 0;
+    D_00000C70.enabled = 1;
+    sceSysregLcdcClkEnable();
+    sceSysregLcdcIoEnable();
+    *(volatile u32 *)0xBE140000 |= 3;
+    sceKernelRegisterSysEventHandler(handler);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/lcdc", module_start);
-#else
+#endif
+
+#if FW_VERSION >= 271
 s32 module_start(void) {
     sceLcdcInit();
     return 0;
@@ -97,7 +137,31 @@ s32 module_reboot_before(void) {
 }
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION == 100
+s32 sceLcdcInit(void) {
+    s32 *handler;
+
+    D_00000C70.unk4 = 0;
+    D_00000C70.unk8 = 0;
+    handler = &D_00000C30;
+    D_00000C70.unkC = 0;
+    D_00000C70.unk10 = 0;
+    D_00000C70.unk14 = 0;
+    D_00000C70.w18 = 0;
+    D_00000C70.unk1C = 0;
+    D_00000C70.unk20 = 0;
+    D_00000C70.w24 = 0;
+    D_00000C70.w28 = 0;
+    D_00000C70.enabled = 1;
+    sceSysregLcdcClkEnable();
+    sceSysregLcdcIoEnable();
+    *(volatile u32 *)0xBE140000 |= 3;
+    sceKernelRegisterSysEventHandler(handler);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/lcdc", sceLcdcInit);
 #endif
 
