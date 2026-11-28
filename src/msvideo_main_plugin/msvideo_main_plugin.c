@@ -727,23 +727,9 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_0000283C);
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_00002918);
 
-#if FW_VERSION >= 301 && FW_VERSION < 352
+#if FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_00002B14);
-#endif
-
-#if FW_VERSION == 300
-void func_00002B14(void) {
-    s32 temp_v0;
-
-    D_000B6824 = 0;
-    temp_v0 = _Znwj(0x110);
-    sceVshCommonUtil_B9B916C5(temp_v0);
-    D_000B6824 = temp_v0;
-    sceVshCommonUtil_622815DD(temp_v0, &func_00002C30);
-}
-#endif
-
-#if FW_VERSION == 352
+#else
 void func_00002B14(void) {
     s32 temp_v0;
 
