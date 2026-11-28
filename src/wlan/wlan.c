@@ -1313,7 +1313,13 @@ s32 sceWlanGetSwitchState(void) {
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 300
+#if FW_VERSION >= 201 && FW_VERSION < 282
+s32 sceWlanGetSwitchState(void) {
+    return D_000191B0->switchState == 1;
+}
+#endif
+
+#if FW_VERSION == 282
 s32 sceWlanGetSwitchState(void) {
     return D_000191B0->unk1D0 == 1;
 }
@@ -1323,15 +1329,9 @@ s32 sceWlanGetSwitchState(void) {
 INCLUDE_ASM("nonmatchings/wlan", func_0000390C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION < 201
 s32 sceWlanGetSwitchState(void) {
-    return M2C_FIELD(D_000191B0, s32 *, 0x2C8) == 1;
-}
-#endif
-
-#if FW_VERSION < 150
-s32 sceWlanGetSwitchState(void) {
-    return M2C_FIELD(D_000191B0, s32 *, 0x2C4) == 1;
+    return D_000191B0->switchState == 1;
 }
 #endif
 
