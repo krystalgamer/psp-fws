@@ -177,3 +177,4 @@ D_00010A8C_v250 = 0x00010A8C; // rom:0x10B0C
 // shared names (tools/add_version.py) end
 func_000047D8 = 0x00006168; // type:func
 func_000045B8 = 0x00005F58; // type:func
+func_00005B2C = 0x000073F8; // type:func

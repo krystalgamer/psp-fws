@@ -1314,13 +1314,14 @@ timeout:
 INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_000021A4);
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 260
 s32 func_000024C0(SceNetDhcpCtx *dc, s32 prev) {
     u8 msg[0x100];
     u32 now;
     u32 wait;
     s32 n;
     s32 ret;
+    s32 err;
     u8 *p;
     u8 *q;
     s8 *opt;
@@ -1362,7 +1363,11 @@ s32 func_000024C0(SceNetDhcpCtx *dc, s32 prev) {
                 opt = func_00006FC8(dc->rx.bootp, (u16)__builtin_allegrex_wsbh(dc->rx.udp->len) - 8, 53);
                 if (opt != NULL) {
                     if (opt[2] == 6) {
+#if FW_VERSION >= 200
+                        sceNetMemset(msg, 0, sizeof(msg));
+#else
                         func_00007504(msg, 0, sizeof(msg));
+#endif
                         opt = func_00006FC8(dc->rx.bootp, (u16)__builtin_allegrex_wsbh(dc->rx.udp->len) - 8, 56);
                         if (opt != NULL) {
                             func_0000708C((u8 *)opt + 2, msg, opt[1]);
@@ -1377,13 +1382,13 @@ s32 func_000024C0(SceNetDhcpCtx *dc, s32 prev) {
                             if (ret < 0) {
                                 return ret;
                             }
-                            ret = func_00006414(dc, &dc->lease->yiaddr);
-                            if (ret == 0) {
+                            err = func_00006414(dc, &dc->lease->yiaddr);
+                            if (err == 0) {
                                 dc->unkF98 = sceNetGetSystemClockSec();
                                 func_000045B8(dc, &dc->lease->yiaddr);
                                 return 4;
                             }
-                            ret = func_00005B2C(dc, ret);
+                            ret = func_00005B2C(dc, err);
                             if (ret < 0) {
                                 return ret;
                             }
@@ -1415,9 +1420,11 @@ timeout:
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 260 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_000024C0);
+#endif
 
+#if FW_VERSION >= 151 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00002898);
 #endif
 

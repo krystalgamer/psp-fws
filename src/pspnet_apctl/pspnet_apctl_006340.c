@@ -567,13 +567,13 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00005434);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_000073F8);
+INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00005B2C);
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_000077D8);
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_0000588C);
+INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00005B2C);
 #endif
 
 #if FW_VERSION < 151
