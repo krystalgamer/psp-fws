@@ -336,36 +336,11 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_07E53C", func_00080A78);
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_07E53C", func_00080C20);
 
-#if FW_VERSION == 300
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin_07E53C", func_00080C40);
-#else
 void func_00080C40(void) {
     sce_paf_private_malloc();
 }
-#endif
 
-#if FW_VERSION == 300
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin_07E53C", func_00080C5C);
-#endif
-
-#if FW_VERSION >= 350
-s32 func_00080C5C(s32 **arg0, u32 arg1, s32 arg2) {
-    s32 *temp_v0;
-    s32 var_v0;
-
-    temp_v0 = func_00080C20(arg2);
-    var_v0 = 1;
-    if (temp_v0 != NULL) {
-        func_00078688(temp_v0, *arg0, (arg1 >= (u32) arg2) ? arg2 : (s32) arg1);
-        scePaf_4729E549(*arg0);
-        *arg0 = temp_v0;
-        var_v0 = 0;
-    }
-    return var_v0;
-}
-#endif
-
-#if FW_VERSION >= 301 && FW_VERSION < 350
+#if FW_VERSION < 350
 s32 func_00080C5C(s32 **arg0, u32 arg1, s32 arg2) {
     s32 *temp_v0;
     s32 var_v0;
@@ -375,6 +350,21 @@ s32 func_00080C5C(s32 **arg0, u32 arg1, s32 arg2) {
     if (temp_v0 != NULL) {
         func_00078688(temp_v0, *arg0, (arg1 >= (u32) arg2) ? arg2 : (s32) arg1);
         sce_paf_private_free((s32) *arg0);
+        *arg0 = temp_v0;
+        var_v0 = 0;
+    }
+    return var_v0;
+}
+#else
+s32 func_00080C5C(s32 **arg0, u32 arg1, s32 arg2) {
+    s32 *temp_v0;
+    s32 var_v0;
+
+    temp_v0 = func_00080C20(arg2);
+    var_v0 = 1;
+    if (temp_v0 != NULL) {
+        func_00078688(temp_v0, *arg0, (arg1 >= (u32) arg2) ? arg2 : (s32) arg1);
+        scePaf_4729E549(*arg0);
         *arg0 = temp_v0;
         var_v0 = 0;
     }

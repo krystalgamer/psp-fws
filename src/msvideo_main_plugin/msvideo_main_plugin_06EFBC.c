@@ -884,13 +884,7 @@ s32 func_00074180(void) {
 s32 func_00074188(void) {
     return -9;
 }
-#endif
 
-#if FW_VERSION == 300
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin_06EFBC", func_00074190);
-#endif
-
-#if FW_VERSION >= 301 && FW_VERSION < 350
 void func_00074190(void) {
 
 }

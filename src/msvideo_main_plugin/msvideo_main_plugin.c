@@ -833,7 +833,17 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_00002EFC);
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_00002F7C);
 
+#if FW_VERSION >= 301
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_00002FB0);
+#else
+void func_00002FB0(void) {
+    if (D_000B5FE8 == 0) {
+
+    } else {
+        func_0002CC5C((void *) D_000B5FE8);
+    }
+}
+#endif
 
 void func_00002FE4(void) {
     if (D_000B5FE8 == 0) {
