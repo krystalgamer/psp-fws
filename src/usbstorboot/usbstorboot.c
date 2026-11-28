@@ -5,11 +5,47 @@
 #include "common.h"
 #include "usbstorboot_decls.h"
 
+#if FW_VERSION < 250
+s32 func_00000000(void) {
+    s32 ret;
+
+    func_0000005C();
+    ret = 0;
+    if (!(D_00001F20.flags & 1)) {
+        ret = sceSemawm_77C42467();
+        D_00001F20.flags |= 1;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstorboot", func_00000000);
+#endif
 
+#if FW_VERSION < 250
+s32 func_0000005C(void) {
+    s32 ret = 0;
+
+    if (D_00001F20.flags & 1) {
+        ret = sceSemawm_51E51869();
+        D_00001F20.flags &= ~1;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstorboot", func_0000005C);
+#endif
 
+#if FW_VERSION == 100
+void func_000000B4(s32 a, s32 b) {
+    D_00001F20.unk24 = 1;
+    D_00001F20.unk28 = b;
+    D_00001F20.unk2C = a;
+    sceKernelClearEventFlag(D_00001F20.evf, ~2);
+    sceKernelSetEventFlag(D_00001F20.evf, 1);
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstorboot", func_000000B4);
+#endif
 
 INCLUDE_ASM("nonmatchings/usbstorboot", func_00000108);
 

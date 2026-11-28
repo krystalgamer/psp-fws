@@ -1,19 +1,25 @@
 {
  "funcs": {
   "Kprintf": "M2C_UNK Kprintf(M2C_UNK *, M2C_UNK *);",
+  "func_0000005C": "s32 func_0000005C(void);",
   "func_00002474": "void func_00002474(void);",
   "func_00002490": "s32 func_00002490(void);",
   "memset": "M2C_UNK memset(M2C_UNK *, M2C_UNK, M2C_UNK);",
   "module_start": "s32 module_start(void);",
   "module_stop": "s32 module_stop(void);",
-  "sceSemawm_51E51869": "M2C_UNK sceSemawm_51E51869();",
-  "sceSemawm_77C42467": "M2C_UNK sceSemawm_77C42467();",
+  "sceKernelClearEventFlag": "s32 sceKernelClearEventFlag(SceUID evf, u32 bits);",
+  "sceKernelSetEventFlag": "s32 sceKernelSetEventFlag(SceUID evf, u32 bits);",
+  "sceSemawm_51E51869": "s32 sceSemawm_51E51869(void);",
+  "sceSemawm_77C42467": "s32 sceSemawm_77C42467(void);",
   "sceUsbstor_internal_2CAFEFF1": "s32 sceUsbstor_internal_2CAFEFF1(M2C_UNK *);",
   "sceUsbstor_internal_489E6BF1": "s32 sceUsbstor_internal_489E6BF1(M2C_UNK *);"
+ },
+ "types": {
+  "SceUsbstorBoot": "typedef struct {\n    u32 unk0[5];\n    u32 flags;\n    u32 unk18[3];\n    s32 unk24;\n    s32 unk28;\n    s32 unk2C;\n    u32 unk30;\n    SceUID evf;\n    u8 unk38[0xC8];\n} SceUsbstorBoot;"
  },
  "vars": {
   "D_00001B60": "extern s32 D_00001B60;",
   "D_00001F00": "extern s32 D_00001F00;",
-  "D_00001F20": "extern s32 D_00001F20;"
+  "D_00001F20": "extern SceUsbstorBoot D_00001F20;"
  }
 }
