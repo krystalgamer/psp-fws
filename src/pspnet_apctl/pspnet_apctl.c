@@ -141,11 +141,7 @@ s32 sceNetApctlDisconnect(void) {
 INCLUDE_ASM("nonmatchings/pspnet_apctl", func_0000028C);
 #endif
 
-#if FW_VERSION >= 300
-INCLUDE_ASM("nonmatchings/pspnet_apctl", sceNetApctlScan);
-#endif
-
-#if FW_VERSION == 282
+#if FW_VERSION >= 282
 s32 sceNetApctlScan(void) {
     s32 var_a2;
     s32 var_v1;
@@ -214,11 +210,7 @@ s32 sceNetApctlGetBSSDescIDList(u32 *buflen, void *buf) {
 }
 #endif
 
-#if FW_VERSION >= 300
-INCLUDE_ASM("nonmatchings/pspnet_apctl", func_0000044C);
-#endif
-
-#if FW_VERSION == 282
+#if FW_VERSION >= 282
 s32 func_0000044C(s32 arg0, s32 arg1, void *arg2) {
     s32 var_v0;
 
@@ -248,11 +240,11 @@ s32 func_0000044C(s32 arg0, s32 arg1, void *arg2) {
 }
 #endif
 
-#if FW_VERSION == 250 || FW_VERSION >= 300
+#if FW_VERSION == 250
 INCLUDE_ASM("nonmatchings/pspnet_apctl", sceNetApctlGetBSSDescEntry);
 #endif
 
-#if FW_VERSION == 282
+#if FW_VERSION >= 282
 s32 sceNetApctlGetBSSDescEntry(s32 index, s32 code, void *info) {
     s32 var_a3;
     s32 var_v1;
@@ -383,11 +375,11 @@ void func_00000234(u32 *arg0, void *arg1) {
 }
 #endif
 
-#if FW_VERSION == 201 || FW_VERSION >= 300
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/pspnet_apctl", sceNetApctlGetState);
 #endif
 
-#if FW_VERSION == 282
+#if FW_VERSION >= 282
 s32 sceNetApctlGetState(s32 *state) {
     s32 var_a1;
 
@@ -466,11 +458,7 @@ s32 sceNetApctlDelInternalHandler(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 300
-INCLUDE_ASM("nonmatchings/pspnet_apctl", sceNetApctlScanUser);
-#endif
-
-#if FW_VERSION == 282
+#if FW_VERSION >= 282
 s32 sceNetApctlScanUser(void) {
     s32 var_a2;
     s32 var_v1;
@@ -537,11 +525,7 @@ s32 sceNetApctlGetBSSDescIDListUser(u32 *buflen, void *buf) {
 }
 #endif
 
-#if FW_VERSION >= 300
-INCLUDE_ASM("nonmatchings/pspnet_apctl", sceNetApctlGetBSSDescEntryUser);
-#endif
-
-#if FW_VERSION == 282
+#if FW_VERSION >= 282
 s32 sceNetApctlGetBSSDescEntryUser(s32 index, s32 code, void *info) {
     s32 var_a3;
     s32 var_v1;
@@ -619,10 +603,6 @@ s32 sceNetApctl_lib_C519EDCD(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 300
-INCLUDE_ASM("nonmatchings/pspnet_apctl", sceNetApctl_lib_C519EDCD);
-#endif
-
 #if FW_VERSION >= 260 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_apctl", func_00000964);
 #endif
@@ -639,7 +619,7 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl", func_000009BC);
 INCLUDE_ASM("nonmatchings/pspnet_apctl", func_00000A68);
 #endif
 
-#if FW_VERSION == 282
+#if FW_VERSION >= 282
 s32 sceNetApctl_lib_C519EDCD(s32 arg0) {
     if (sceKernelCheckThreadStack() < 0x13F0) {
         return 0x80410005;
