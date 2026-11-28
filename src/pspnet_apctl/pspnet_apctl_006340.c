@@ -114,7 +114,7 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_0000487C);
 #else
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_0000646C);
 
-INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_0000659C);
+INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00006088);
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_0000667C);
 
@@ -564,7 +564,7 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00005434);
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_000078F8);
 
-INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00007CD0);
+INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_000077D8);
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00007FF8);
 #endif

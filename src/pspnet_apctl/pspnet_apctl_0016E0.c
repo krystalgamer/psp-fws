@@ -2470,7 +2470,7 @@ void func_00005D14(SceNetDhcpCtx *dc, s32 state, s32 err) {
     case 4:
     case 5:
     case 6:
-        if (func_00007CD0(dc) < 0) {
+        if (func_000077D8(dc) < 0) {
             break;
         }
         sock = func_00006050(dc->sock);
@@ -2478,7 +2478,7 @@ void func_00005D14(SceNetDhcpCtx *dc, s32 state, s32 err) {
         if (sock < 0) {
             break;
         }
-        func_0000659C(sock, &dc->lease->unk3E8, dc->tx.bootp);
+        func_00006088(sock, &dc->lease->unk3E8, dc->tx.bootp);
         sceKernelDelayThread(100000);
         if (dc->sock >= 0) {
             sceNetInetClose(dc->sock);

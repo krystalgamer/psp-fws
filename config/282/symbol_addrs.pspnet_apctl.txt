@@ -110,3 +110,5 @@ func_0000487C = 0x00006708; // type:func
 func_00006948 = 0x00006E58; // type:func
 func_000068D4 = 0x00006DE4; // type:func
 func_00004CDC = 0x00006CE0; // type:func
+func_000077D8 = 0x00007CD0; // type:func
+func_00006088 = 0x0000659C; // type:func
