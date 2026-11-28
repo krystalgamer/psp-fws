@@ -717,7 +717,18 @@ s32 sceUmdManTerm(void) {
 #endif
 
 #if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/umdman", sceUmdManTerm);
+s32 sceUmdManTerm(void) {
+    sceAta_driver_B5982381();
+    sceUmdUnRegisterReplaceCallBack();
+    sceUmdUnRegisterMediaPresentCallBack();
+    sceUmdUnRegisterActivateCallBack();
+    sceUmdUnRegisterGetUMDInfoCallBack();
+    func_0000AF50();
+    func_0000B0E0();
+    func_00007B94();
+    func_000090B8(0, 0);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -6583,7 +6594,21 @@ s32 func_000081EC(void *buf) {
 #endif
 
 #if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/umdman", func_000081EC);
+s32 func_000081EC(void *buf) {
+    u8 reply[0x10];
+    s32 ret;
+
+    if (buf == NULL)
+        return 0x80010016;
+    func_0000745C(0xF0003);
+    ret = func_00005F2C(1, 0, buf);
+    if (ret != 0)
+        return ret;
+    ret = func_0000599C(1);
+    if (ret != 0)
+        return ret;
+    return func_00005B6C(1, reply, 0);
+}
 #endif
 
 #if FW_VERSION == 150

@@ -327,6 +327,7 @@ s32 func_0000599C(s32 n);
 s32 func_00005B6C(s32 n, void *reply, s32 a2);
 s32 func_00005CE4(s32 n);
 s32 func_00005EAC(s32 n, void *reply, s32 a2);
+s32 func_00005F2C(s32 n, s32 size, void *buf);
 s32 func_0000625C(s32 n, s32 size, void *buf);
 s32 func_00006CE0(void);
 M2C_UNK *func_00006D30(void);
