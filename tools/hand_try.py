@@ -624,6 +624,7 @@ def main():
     if a.variants:  # the raw body holds every alternative; only the combinations are scored
         opts = []
         best = None
+    tried = []
     for opt in opts:
         words, err = AD.compile_words(text, comp, opt)
         if words is None:
@@ -635,11 +636,18 @@ def main():
         print(f"{comp} {opt}: {score}{' MATCH' if words == target else ''}{mark}")
         if f"{comp} {opt}" == own:
             best = words
+        tried.append((score, opt, words))
         if a.diff_opt and opt == a.diff_opt:
             diff_words = words
+    # the verdict: the file's own setting, or with --opts the best of the given sets (the first on ties)
+    ropt = own.split(" ", 1)[1]
+    given = [t for t in tried if t[1] != ropt or (a.opts and ropt in [o.strip() for o in a.opts.split(";")])]
+    if a.opts and given:
+        sc, ropt, best = min(given, key=lambda t: t[0])
+    rnote = "own setting" if ropt == own.split(" ", 1)[1] else ropt
     if best == target:
         # words are compared with relocated fields masked; check the symbols too
-        mine = compiled_reloc_syms(text, comp, own.split(" ", 1)[1])
+        mine = compiled_reloc_syms(text, comp, ropt)
         want = target_reloc_syms(mod, name)
         # splat names an address inside a global's extent D_XXXXXXXX; the C reaches it as sym+off
         # (also auto-named: splat labels each referenced word of a big struct, the C uses the base + field offset)
@@ -683,7 +691,7 @@ def main():
                 print(f"  reloc {i}: target {tname(i, w)}, mine {m}")
             for i, w, m in off_bad:
                 print(f"  reloc {i}: target {tname(i, w)}, mine {m}+0x{adds[i]:X} (another field)")
-            print("RESULT: words match, RELOCATION SYMBOLS DIFFER (not a match)")
+            print("RESULT: words match, RELOCATION SYMBOLS DIFFER (not a match)" + ("" if rnote == "own setting" else f" (with {rnote})"))
         else:
             print("relocation symbols match")
             adds = getattr(compiled_reloc_syms, "addends", [])
@@ -769,14 +777,14 @@ def main():
                 print(f"  WARNING: your C emits the literal for {w}, which the source still has as INCLUDE_RODATA "
                       f"(it would be in .rodata twice): use `extern char {w}[];` or drop that entry for this version")
             if bad_str:
-                print("RESULT: words match, LITERALS DIFFER (not a match)")
+                print("RESULT: words match, LITERALS DIFFER (not a match)" + ("" if rnote == "own setting" else f" (with {rnote})"))
             elif bad_call:
-                print("RESULT: words match, CALL TARGETS DIFFER (not a match)")
+                print("RESULT: words match, CALL TARGETS DIFFER (not a match)" + ("" if rnote == "own setting" else f" (with {rnote})"))
             else:
-                print("RESULT: MATCH")
+                print("RESULT: MATCH" + ("" if rnote == "own setting" else f" (with {rnote})"))
     elif best is not None:
         sm = difflib.SequenceMatcher(None, target, best, autojunk=False)
-        print(f"RESULT: {max(len(target), len(best)) - sum(b.size for b in sm.get_matching_blocks())} off (own setting)")
+        print(f"RESULT: {max(len(target), len(best)) - sum(b.size for b in sm.get_matching_blocks())} off ({rnote})")
     # --variants / --permute score one option set: the first --opts set if given, else the file's own
     sopt = own.split(" ", 1)[1]
     if a.opts:
