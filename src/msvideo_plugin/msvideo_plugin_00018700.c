@@ -2394,7 +2394,18 @@ s32 *func_000263B0(s32 arg0) {
 #endif
 
 #if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_000263B0);
+s32 *func_000263B0(s32 arg0) {
+    void *sp0;
+    s32 *var_s0;
+    s32 temp_v0;
+
+    var_s0 = &D_00065D4C;
+    temp_v0 = func_00025D5C(arg0, &sp0);
+    if (temp_v0 != 0) {
+        var_s0 = temp_v0 + 4;
+    }
+    return var_s0;
+}
 #endif
 
 #if FW_VERSION == 150

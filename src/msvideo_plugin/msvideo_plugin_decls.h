@@ -2183,6 +2183,7 @@ extern s32 D_00065CA0;
 extern s32 D_00065CA8;
 extern M2C_UNK D_00065CD8;
 extern s32 D_00065D48;
+extern s32 D_00065D4C;
 extern s32 D_00065DE0;
 extern s32 D_00065DE4;
 extern struct Unk_D_00065E04 *D_00065E04;
