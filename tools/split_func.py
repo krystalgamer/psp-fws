@@ -48,6 +48,50 @@ def containing(mod, vaddr):
     return None
 
 
+def add_unmigrated_rodata(a, groups, parsed, fv, have, write):
+    """Add INCLUDE_RODATA entries (before each parent entry, for its versions) for rodata files that splat now
+    writes into the parent's folder but the source doesn't include. Returns True if any was added."""
+    import fwmodel as FM
+    added = False
+    for f in parsed:
+        ents = FM.parse(f.read_text(), fv)
+        out = []
+        for e in ents:
+            g = next((g for g in groups if g[0] == f and g[1].name == e.name and e.kind == "asm"), None)
+            if g is not None:
+                folder = re.match(r'INCLUDE_ASM\("([^"]+)"', e.text)[1]
+                known = {x.name for x in ents if x.kind in ("rodata", "asm")}
+                new = {}
+                for n in g[2]:
+                    d = ROOT / "tmp/asm" / have[n] / a.module / folder
+                    for rf in d.glob("*.s") if d.exists() else []:
+                        t = rf.read_text()
+                        if rf.stem not in known and ".section .rodata" in t:
+                            va = re.search(r"/\* [0-9A-F]+ ([0-9A-F]{8}) ", t)
+                            new.setdefault(rf.stem, [int(va[1], 16) if va else 0, set()])[1].add(n)
+                if new:
+                    # merged by address with the rodata entries right before the parent
+                    run = []
+                    while out and out[-1].kind == "rodata":
+                        run.insert(0, out.pop())
+
+                    def addr(x):
+                        rf = next((ROOT / "tmp/asm" / have[n] / a.module / folder / f"{x.name}.s" for n in sorted(x.vers)
+                                   if n in have and (ROOT / "tmp/asm" / have[n] / a.module / folder / f"{x.name}.s").exists()),
+                                  None)
+                        va = re.search(r"/\* [0-9A-F]+ ([0-9A-F]{8}) ", rf.read_text()) if rf else None
+                        return int(va[1], 16) if va else -1
+                    for nm, (_, vs) in new.items():
+                        print(f"{nm}: no longer migrated (shared by both halves): INCLUDE_RODATA for {sorted(vs)}")
+                        run.append(FM.Entry(frozenset(vs), "rodata", nm, f'INCLUDE_RODATA("{folder}", {nm});\n'))
+                    out.extend(sorted(run, key=addr))
+                    added = True
+            out.append(e)
+        if added:
+            write(f, FM.emit(out, fv))
+    return added
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("module")
@@ -156,6 +200,12 @@ def main():
         restore()
         sys.exit(f"{name}: interrupted, restored (re-run the shared regress)")
     bad = [l for l in r.stdout.splitlines() if ": OK" not in l]
+    if bad and add_unmigrated_rodata(a, groups, parsed, fv, have, write):
+        # a string both halves use is no longer migrated into one function's asm: it got its own rodata
+        # file, which the source must now include (before the parent, where it was emitted so far)
+        r = subprocess.run(["tools/regress.sh", "--shared", f"{a.ver}:{a.module}"], cwd=ROOT,
+                           capture_output=True, text=True)
+        bad = [l for l in r.stdout.splitlines() if ": OK" not in l]
     if bad:
         restore()
         subprocess.run(["tools/regress.sh", "--shared", f"{a.ver}:{a.module}"], cwd=ROOT, capture_output=True)
