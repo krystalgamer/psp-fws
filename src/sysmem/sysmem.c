@@ -514,7 +514,7 @@ SceSysmemMemoryPartition *MpidToCB(s32 mpid) {
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysmem", func_0000109C);
+INCLUDE_ASM("nonmatchings/sysmem", AddrToCB);
 
 INCLUDE_RODATA("nonmatchings/sysmem", D_0000AED8);
 
@@ -941,7 +941,7 @@ SceUID func_00001D60(u32 addr) {
 }
 
 SceUID func_00001DC8(u32 addr) {
-    SceSysmemMemoryPartition *part = func_0000109C(addr);
+    SceSysmemMemoryPartition *part = AddrToCB(addr);
     SceSysmemUidCB *cur;
     for (cur = g_PartType->PARENT0; cur != g_PartType; cur = cur->PARENT0) {
         if (UID_CB_TO_DATA(cur, g_PartType, SceSysmemMemoryPartition) == part) {
@@ -1171,7 +1171,7 @@ INCLUDE_ASM("nonmatchings/sysmem", sceKernelSizeLockMemoryBlock);
 #if FW_VERSION < 150
 s32 _FreePartitionMemory(void *addr) {
     SceSysmemMemoryPartition *kpart = MpidToCB(1);
-    SceSysmemMemoryPartition *part = func_0000109C((u32)addr);
+    SceSysmemMemoryPartition *part = AddrToCB((u32)addr);
     SceSysmemCtlBlk *ctl;
     s32 ret;
     if (part == kpart) {
@@ -1182,7 +1182,7 @@ s32 _FreePartitionMemory(void *addr) {
             }
         }
     }
-    ret = func_000037AC(part, addr);
+    ret = _freeSysMemory(part, addr);
     if (ret == 0) {
         func_00003BC4(part);
     }
@@ -1299,7 +1299,7 @@ INCLUDE_ASM("nonmatchings/sysmem", SysMemForKernel_2F3B7611);
 
 INCLUDE_ASM("nonmatchings/sysmem", func_000031E4);
 
-INCLUDE_ASM("nonmatchings/sysmem", func_000037AC);
+INCLUDE_ASM("nonmatchings/sysmem", _freeSysMemory);
 
 INCLUDE_ASM("nonmatchings/sysmem", func_00003BC4);
 #endif

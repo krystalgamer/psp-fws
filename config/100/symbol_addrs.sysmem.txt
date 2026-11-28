@@ -188,3 +188,5 @@ g_debugWrite = 0x0000C830;
 g_debugRead = 0x0000C834;
 g_assertHandler = 0x0000C838;
 sceKernelAllocPartitionMemoryForUser = 0x00002190; // type:func
+AddrToCB = 0x0000109C; // type:func
+_freeSysMemory = 0x000037AC; // type:func

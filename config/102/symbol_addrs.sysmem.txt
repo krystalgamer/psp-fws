@@ -244,3 +244,5 @@ _QueryMemoryInfo = 0x00002B40; // type:func
 g_MemInfo_memSize = 0x0000CD78;
 g_MemInfo_partList = 0x0000CD7C;
 sceKernelAllocPartitionMemoryForUser = 0x00002190; // type:func
+AddrToCB = 0x0000109C; // type:func
+_freeSysMemory = 0x000037AC; // type:func

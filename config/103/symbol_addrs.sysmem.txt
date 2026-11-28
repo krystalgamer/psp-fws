@@ -298,3 +298,5 @@ AddrToSeg = 0x00001E2C; // type:func
 _DeleteMemoryPartition = 0x00001580; // type:func
 _QueryMemoryInfo = 0x00002B40; // type:func
 sceKernelAllocPartitionMemoryForUser = 0x00002190; // type:func
+AddrToCB = 0x0000109C; // type:func
+_freeSysMemory = 0x000037AC; // type:func

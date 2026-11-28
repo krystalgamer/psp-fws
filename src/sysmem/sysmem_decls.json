@@ -1,5 +1,6 @@
 {
  "funcs": {
+  "AddrToCB": "SceSysmemMemoryPartition *AddrToCB(u32 addr);",
   "AddrToSeg": "SceSysmemSeg *AddrToSeg(SceSysmemMemoryPartition *part, u32 addr);",
   "AllocSceUIDHoldElement": "SceSysmemHoldElement *AllocSceUIDHoldElement(void);",
   "AllocSceUIDHoldHead": "SceSysmemHoldHead *AllocSceUIDHoldHead(void);",
@@ -33,6 +34,7 @@
   "_FreePartitionMemory": "s32 _FreePartitionMemory(void *addr);",
   "_HeapTotalFreeSize": "s32 _HeapTotalFreeSize(SceSysmemHeap *heap);",
   "_QueryMemoryInfo": "void _QueryMemoryInfo(u32 addr, SceUID *partId, SceUID *blockId);",
+  "_freeSysMemory": "s32 _freeSysMemory(SceSysmemMemoryPartition *part, void *addr);",
   "_memset32": "void _memset32(void *dst, u32 size, u32 c);",
   "_sceKernelCreateUID_sub": "s32 _sceKernelCreateUID_sub(SceSysmemUidCB *type, SceSysmemUidCB *uid, char *name, s32 attr);",
   "_sceKernelCreateUIDtypeInherit_sub": "s32 _sceKernelCreateUIDtypeInherit_sub(SceSysmemUidCB *parent, SceSysmemUidCB *uidType, SceSysmemUidCB *metaUidType, char *namePtr, char *metaName, s32 size, SceSysmemUidLookupFunc *funcTable, SceSysmemUidLookupFunc *metaFuncTable, SceSysmemUidCB **uidTypeOut);",
@@ -46,7 +48,6 @@
   "func_00000E18": "s32 func_00000E18(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);",
   "func_00000F60": "void func_00000F60(void);",
   "func_00000F64": "s32 func_00000F64(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);",
-  "func_0000109C": "SceSysmemMemoryPartition *func_0000109C(u32 addr);",
   "func_000011F4": "s32 func_000011F4(void);",
   "func_00001200": "s32 func_00001200(void);",
   "func_00001650": "s32 func_00001650(void);",
@@ -65,7 +66,6 @@
   "func_00001DC8": "SceUID func_00001DC8(u32 addr);",
   "func_00002EC4": "void func_00002EC4(s32 arg0, s32 arg1);",
   "func_0000373C": "void func_0000373C(void);",
-  "func_000037AC": "s32 func_000037AC(SceSysmemMemoryPartition *part, void *addr);",
   "func_00003BC4": "void func_00003BC4(SceSysmemMemoryPartition *part);",
   "func_00003D50": "s32 func_00003D50(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);",
   "func_00003ED4": "s32 func_00003ED4(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);",
