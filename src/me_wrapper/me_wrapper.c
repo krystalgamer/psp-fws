@@ -184,11 +184,17 @@ INCLUDE_ASM("nonmatchings/me_wrapper", sceMeWrapper_driver_39F06790);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/me_wrapper", sceMeWrapper_driver_A177798D);
+s32 sceMeWrapper_driver_A177798D(s32 a0) {
+    return sceMeWrapper_driver_3D5F109C(0x180, a0);
+}
 
-INCLUDE_ASM("nonmatchings/me_wrapper", sceMeWrapper_driver_C86500E3);
+s32 sceMeWrapper_driver_C86500E3(s32 a0, s32 a1) {
+    return sceMeWrapper_driver_3D5F109C(0x182, a0, a1);
+}
 
-INCLUDE_ASM("nonmatchings/me_wrapper", sceMeWrapper_driver_5AD660FA);
+s32 sceMeWrapper_driver_5AD660FA(s32 a0) {
+    return sceMeWrapper_driver_3D5F109C(0x181, a0);
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -318,7 +324,14 @@ INCLUDE_ASM("nonmatchings/me_wrapper", func_00001498);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/me_wrapper", func_00001200);
+s32 func_00001200(void) {
+    while (*(volatile s32 *)0xBFC00700 != -2)
+        ;
+    sceDdrFlush(8);
+    sceSysregMeResetEnable();
+    sceSysregMeBusClockDisable();
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 201
@@ -363,7 +376,14 @@ INCLUDE_ASM("nonmatchings/me_wrapper", func_000014E4);
 INCLUDE_ASM("nonmatchings/me_wrapper", func_00001588);
 #endif
 
+#if FW_VERSION < 250
+s32 func_00001624(s32 unused, SceUID *evf) {
+    sceKernelSetEventFlag(*evf, 1);
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/me_wrapper", func_00001624);
+#endif
 
 #if FW_VERSION >= 280
 INCLUDE_RODATA("nonmatchings/me_wrapper", D_00002A64);
@@ -418,7 +438,19 @@ INCLUDE_ASM("nonmatchings/me_wrapper", func_000012D8);
 
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/me_wrapper", func_00001368);
+#endif
 
+#if FW_VERSION < 150
+s32 func_0000145C(void) {
+    while (*(volatile s32 *)0xBFC00700 == -3)
+        ;
+    sceMeWrapper_driver_B97B15D7();
+    *(volatile s32 *)0xBFC00700 = 0;
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/me_wrapper", func_0000145C);
 #endif
 

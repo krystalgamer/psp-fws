@@ -1,7 +1,9 @@
 {
  "funcs": {
   "func_00001070": "s32 func_00001070(void);",
+  "sceDdrFlush": "s32 sceDdrFlush(s32 mask);",
   "sceKernelRegisterSysEventHandler": "M2C_UNK sceKernelRegisterSysEventHandler(M2C_UNK *);",
+  "sceKernelSetEventFlag": "s32 sceKernelSetEventFlag(SceUID evf, u32 bits);",
   "sceKernelSignalSema": "s32 sceKernelSignalSema(s32, s32);",
   "sceKernelUnregisterSysEventHandler": "M2C_UNK sceKernelUnregisterSysEventHandler(M2C_UNK *);",
   "sceKernelWaitSema": "s32 sceKernelWaitSema(s32, s32, void *);",
@@ -15,6 +17,7 @@
   "sceMeWrapperEnd": "s32 sceMeWrapperEnd(void);",
   "sceMeWrapperInit": "s32 sceMeWrapperInit(void);",
   "sceMeWrapper_driver_04AFF68E": "void sceMeWrapper_driver_04AFF68E(void);",
+  "sceMeWrapper_driver_3D5F109C": "s32 sceMeWrapper_driver_3D5F109C(s32 cmd, ...);",
   "sceMeWrapper_driver_B97B15D7": "void sceMeWrapper_driver_B97B15D7(void);",
   "sceSysregAvcResetEnable": "M2C_UNK sceSysregAvcResetEnable();",
   "sceSysregMeBusClockDisable": "M2C_UNK sceSysregMeBusClockDisable();",
