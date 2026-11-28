@@ -489,27 +489,19 @@ INCLUDE_ASM("nonmatchings/lowio", sceGpioGetIntrMode);
 
 INCLUDE_ASM("nonmatchings/lowio", func_0000233C);
 
-#if FW_VERSION == 352
-INCLUDE_ASM("nonmatchings/lowio", func_000023E8);
-#else
 s32 func_000023E8(void) {
     sceKernelUnregisterSysEventHandler(&D_0000BB08);
     sceKernelReleaseIntrHandler(4);
     return 0;
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/lowio", sceGpioInit);
 
-#if FW_VERSION == 352
-INCLUDE_ASM("nonmatchings/lowio", sceGpioEnd);
-#else
 s32 sceGpioEnd(void) {
     sceKernelUnregisterSysEventHandler(&D_0000BB08);
     sceKernelReleaseIntrHandler(4);
     return 0;
 }
-#endif
 
 s32 sceGpioSuspend(void) {
     return 0;
@@ -533,9 +525,6 @@ INCLUDE_ASM("nonmatchings/lowio", sceGpioQueryIntr);
 
 INCLUDE_ASM("nonmatchings/lowio", sceGpioAcquireIntr);
 
-#if FW_VERSION == 352
-INCLUDE_ASM("nonmatchings/lowio", sceGpioGetCapturePort);
-#else
 s32 sceGpioGetCapturePort(u32 arg0) {
     s32 var_v0;
 
@@ -545,7 +534,6 @@ s32 sceGpioGetCapturePort(u32 arg0) {
     }
     return var_v0;
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/lowio", sceGpioSetCapturePort);
 
@@ -584,23 +572,15 @@ s32 func_00002DE0(void) {
     return 0;
 }
 
-#if FW_VERSION == 352
-INCLUDE_ASM("nonmatchings/lowio", func_00002E00);
-#else
 s32 func_00002E00(void) {
     sceKernelUnregisterSysEventHandler(&D_0000BB48);
     return 0;
 }
-#endif
 
-#if FW_VERSION == 352
-INCLUDE_ASM("nonmatchings/lowio", scePwmEnd);
-#else
 s32 scePwmEnd(void) {
     sceKernelUnregisterSysEventHandler(&D_0000BB48);
     return 0;
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/lowio", scePwmSuspend);
 
@@ -628,9 +608,6 @@ INCLUDE_ASM("nonmatchings/lowio", sceI2cMasterTransmitReceive);
 
 INCLUDE_ASM("nonmatchings/lowio", func_00003EA4);
 
-#if FW_VERSION == 352
-INCLUDE_ASM("nonmatchings/lowio", func_00003F70);
-#else
 s32 func_00003F70(void) {
     sceKernelUnregisterSysEventHandler(&D_0000BB88);
     sceKernelReleaseIntrHandler(0xC);
@@ -638,13 +615,9 @@ s32 func_00003F70(void) {
     sceKernelDeleteEventFlag(M2C_VFIELD(&D_0000BD34, s32, 0));
     return 0;
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/lowio", sceI2cInit);
 
-#if FW_VERSION == 352
-INCLUDE_ASM("nonmatchings/lowio", sceI2cEnd);
-#else
 s32 sceI2cEnd(void) {
     sceKernelUnregisterSysEventHandler(&D_0000BB88);
     sceKernelReleaseIntrHandler(0xC);
@@ -652,7 +625,6 @@ s32 sceI2cEnd(void) {
     sceKernelDeleteEventFlag(M2C_VFIELD(&D_0000BD34, s32, 0));
     return 0;
 }
-#endif
 
 s32 sceI2cSuspend(void) {
     sceSysregIicIoDisable();
@@ -662,23 +634,15 @@ s32 sceI2cSuspend(void) {
 
 INCLUDE_ASM("nonmatchings/lowio", sceI2cResume);
 
-#if FW_VERSION == 352
-INCLUDE_ASM("nonmatchings/lowio", sceI2cSetDebugHandlers);
-#else
 s32 sceI2cSetDebugHandlers(s32 arg0) {
     D_0000BD40 = arg0;
     return 0;
 }
-#endif
 
-#if FW_VERSION == 352
-INCLUDE_ASM("nonmatchings/lowio", sceI2cSetPollingMode);
-#else
 s32 sceI2cSetPollingMode(s32 arg0) {
     D_0000BD3C = arg0;
     return 0;
 }
-#endif
 
 s32 sceI2cReset(void) {
     *(s32 *)0xBE200020 = 1;
@@ -703,9 +667,6 @@ INCLUDE_ASM("nonmatchings/lowio", sceDmacplusAcquireIntr);
 
 INCLUDE_ASM("nonmatchings/lowio", func_00004604);
 
-#if FW_VERSION == 352
-INCLUDE_ASM("nonmatchings/lowio", func_0000470C);
-#else
 s32 func_0000470C(void) {
     sceSysregDmacplusBusClockEnable();
     D_0000D508 = 0;
@@ -719,7 +680,6 @@ s32 func_0000470C(void) {
     sceKernelRegisterSysEventHandler(&D_0000BBC8);
     return 0;
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/lowio", func_00004790);
 
@@ -761,9 +721,6 @@ INCLUDE_ASM("nonmatchings/lowio", sceDmacplusLcdcSetBaseAddr);
 
 INCLUDE_ASM("nonmatchings/lowio", sceDmacplusLcdcSetFormat);
 
-#if FW_VERSION == 352
-INCLUDE_ASM("nonmatchings/lowio", sceDmacplusLcdcGetFormat);
-#else
 s32 sceDmacplusLcdcGetFormat(s32 *arg0, s32 *arg1, s32 *arg2) {
     if (arg0 != NULL) {
         *arg0 = D_0000BD8C;
@@ -776,7 +733,6 @@ s32 sceDmacplusLcdcGetFormat(s32 *arg0, s32 *arg1, s32 *arg2) {
     }
     return 0;
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/lowio", sceDmacplusLcdcEnable);
 
@@ -788,13 +744,9 @@ s32 sceDmacplusLcdcQuerySuspend(void) {
 
 INCLUDE_ASM("nonmatchings/lowio", sceDmacplusLcdcSuspend);
 
-#if FW_VERSION == 352
-INCLUDE_ASM("nonmatchings/lowio", sceDmacplusLcdcGetBaseAddr);
-#else
 s32 sceDmacplusLcdcGetBaseAddr(void) {
     return D_0000BD88;
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/lowio", sceDmacplusLcdcDisable);
 
@@ -820,13 +772,9 @@ INCLUDE_ASM("nonmatchings/lowio", sceDmacplusAvcInit);
 
 INCLUDE_ASM("nonmatchings/lowio", sceDmacplusAvcEnd);
 
-#if FW_VERSION == 352
-INCLUDE_ASM("nonmatchings/lowio", sceDmacplusAvcQuerySuspend);
-#else
 s32 sceDmacplusAvcQuerySuspend(void) {
     return !(D_0000D50A & 2) ? 0 : -1;
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/lowio", sceDmacplusAvcSuspend);
 
@@ -836,15 +784,11 @@ INCLUDE_ASM("nonmatchings/lowio", sceDmacplusAvcSetDestConf);
 
 INCLUDE_ASM("nonmatchings/lowio", func_00005A24);
 
-#if FW_VERSION == 352
-INCLUDE_ASM("nonmatchings/lowio", func_00005B24);
-#else
 s32 func_00005B24(void) {
     sceKernelSetEventFlag(D_0000CDC0, 1U);
     M2C_VFIELD(&D_0000D508, u16, 2) = (u16) (M2C_VFIELD(&D_0000D508, u16, 2) & 0x7FFD);
     return -1;
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/lowio", sceDmacplusSc2MeNormal16);
 
@@ -856,13 +800,9 @@ INCLUDE_ASM("nonmatchings/lowio", sceDmacplusSc2MeInit);
 
 INCLUDE_ASM("nonmatchings/lowio", sceDmacplusSc2MeEnd);
 
-#if FW_VERSION == 352
-INCLUDE_ASM("nonmatchings/lowio", sceDmacplusSc2MeQuerySuspend);
-#else
 s32 sceDmacplusSc2MeQuerySuspend(void) {
     return !(D_0000D50A & 4) ? 0 : -1;
 }
-#endif
 
 s32 sceDmacplusSc2MeSuspend(void) {
     return 0;
@@ -884,13 +824,9 @@ INCLUDE_ASM("nonmatchings/lowio", sceDmacplusMe2ScInit);
 
 INCLUDE_ASM("nonmatchings/lowio", sceDmacplusMe2ScEnd);
 
-#if FW_VERSION == 352
-INCLUDE_ASM("nonmatchings/lowio", sceDmacplusMe2ScQuerySuspend);
-#else
 s32 sceDmacplusMe2ScQuerySuspend(void) {
     return !(D_0000D50A & 8) ? 0 : -1;
 }
-#endif
 
 s32 sceDmacplusMe2ScSuspend(void) {
     return 0;
@@ -955,23 +891,15 @@ s32 func_000076D4(void) {
     return 0;
 }
 
-#if FW_VERSION == 352
-INCLUDE_ASM("nonmatchings/lowio", func_000076F4);
-#else
 s32 func_000076F4(void) {
     sceKernelUnregisterSysEventHandler(&D_0000BC08);
     return 0;
 }
-#endif
 
-#if FW_VERSION == 352
-INCLUDE_ASM("nonmatchings/lowio", sceLcdcEnd);
-#else
 s32 sceLcdcEnd(void) {
     sceKernelUnregisterSysEventHandler(&D_0000BC08);
     return 0;
 }
-#endif
 
 s32 sceLcdcSuspend(void) {
     sceSysregLcdcIoDisable();
@@ -979,25 +907,17 @@ s32 sceLcdcSuspend(void) {
     return 0;
 }
 
-#if FW_VERSION == 352
-INCLUDE_ASM("nonmatchings/lowio", sceLcdcEnable);
-#else
 s32 sceLcdcEnable(void) {
     sceSysregLcdcIoEnable();
     D_0000CE4C = 1;
     return 0;
 }
-#endif
 
-#if FW_VERSION == 352
-INCLUDE_ASM("nonmatchings/lowio", sceLcdcDisable);
-#else
 s32 sceLcdcDisable(void) {
     sceSysregLcdcIoDisable();
     D_0000CE4C = 0;
     return 0;
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/lowio", sceLcdcSetHOffset);
 
@@ -1005,13 +925,9 @@ INCLUDE_ASM("nonmatchings/lowio", sceLcdcReset);
 
 INCLUDE_ASM("nonmatchings/lowio", sceLcdcGetLcdcClockFreq);
 
-#if FW_VERSION == 352
-INCLUDE_ASM("nonmatchings/lowio", sceLcdcGetCyclesPerPixel);
-#else
 s32 sceLcdcGetCyclesPerPixel(void) {
     return D_0000CE58;
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/lowio", sceLcdcGetPixelClockFreq);
 
@@ -1065,9 +981,6 @@ s32 func_0000869C(void) {
     return 0;
 }
 
-#if FW_VERSION == 352
-INCLUDE_ASM("nonmatchings/lowio", func_000086BC);
-#else
 s32 func_000086BC(void) {
     sceNandLock(0);
     sceKernelUnregisterSysEventHandler(&D_0000BC48);
@@ -1076,11 +989,7 @@ s32 func_000086BC(void) {
     sceKernelReleaseIntrHandler(0x14);
     return 0;
 }
-#endif
 
-#if FW_VERSION == 352
-INCLUDE_ASM("nonmatchings/lowio", sceNandEnd);
-#else
 s32 sceNandEnd(void) {
     sceNandLock(0);
     sceKernelUnregisterSysEventHandler(&D_0000BC48);
@@ -1089,7 +998,6 @@ s32 sceNandEnd(void) {
     sceKernelReleaseIntrHandler(0x14);
     return 0;
 }
-#endif
 
 s32 sceNandSuspend(void) {
     return 0;
@@ -1099,44 +1007,28 @@ INCLUDE_ASM("nonmatchings/lowio", sceNandResume);
 
 INCLUDE_ASM("nonmatchings/lowio", sceNandReadStatus);
 
-#if FW_VERSION == 352
-INCLUDE_ASM("nonmatchings/lowio", sceNandSetScramble);
-#else
 s32 sceNandSetScramble(s32 arg0) {
     D_0000CECC = arg0;
     return 0;
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/lowio", sceNandReadPages);
 
 INCLUDE_ASM("nonmatchings/lowio", sceNandWritePages);
 
-#if FW_VERSION == 352
-INCLUDE_ASM("nonmatchings/lowio", sceNandReadPagesRawExtra);
-#else
 void sceNandReadPagesRawExtra(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     sceNandReadAccess(arg0, arg1, arg2, arg3, 0x20);
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/lowio", sceNandWritePagesRawExtra);
 
-#if FW_VERSION == 352
-INCLUDE_ASM("nonmatchings/lowio", sceNandReadPagesRawAll);
-#else
 void sceNandReadPagesRawAll(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     sceNandReadAccess(arg0, arg1, arg2, arg3, 0x31);
 }
-#endif
 
-#if FW_VERSION == 352
-INCLUDE_ASM("nonmatchings/lowio", sceNandWritePagesRawAll);
-#else
 void sceNandWritePagesRawAll(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     sceNandWriteAccess(arg0, arg1, arg2, arg3, 0x31);
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/lowio", func_0000891C);
 
@@ -1170,29 +1062,17 @@ INCLUDE_ASM("nonmatchings/lowio", sceNandEraseAllBlock);
 
 INCLUDE_ASM("nonmatchings/lowio", sceNandTestBlock);
 
-#if FW_VERSION == 352
-INCLUDE_ASM("nonmatchings/lowio", sceNandGetPageSize);
-#else
 s32 sceNandGetPageSize(void) {
     return D_0000D4F8;
 }
-#endif
 
-#if FW_VERSION == 352
-INCLUDE_ASM("nonmatchings/lowio", sceNandGetPagesPerBlock);
-#else
 s32 sceNandGetPagesPerBlock(void) {
     return D_0000D4FC;
 }
-#endif
 
-#if FW_VERSION == 352
-INCLUDE_ASM("nonmatchings/lowio", sceNandGetTotalBlocks);
-#else
 s32 sceNandGetTotalBlocks(void) {
     return D_0000D500;
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/lowio", sceNandWriteBlock);
 
@@ -1204,15 +1084,11 @@ INCLUDE_ASM("nonmatchings/lowio", sceNandCollectEcc);
 
 INCLUDE_ASM("nonmatchings/lowio", func_00009CD8);
 
-#if FW_VERSION == 352
-INCLUDE_ASM("nonmatchings/lowio", func_00009F7C);
-#else
 s32 func_00009F7C(void) {
     sceDdrInit();
     sceKernelDmaRegisterDdrFlush((s32) &sceDdrFlush);
     return 0;
 }
-#endif
 
 s32 func_00009FA8(void) {
     sceKernelDmaRegisterDdrFlush(0);

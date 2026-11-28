@@ -5,6 +5,7 @@
   "func_00000868": "s32 func_00000868(s32 level);",
   "func_0000092C": "s32 func_0000092C(s32 mode, s32 width, s32 height, s32 bufferWidth, s32 pixelFormat);",
   "func_000009F8": "s32 func_000009F8(void);",
+  "func_00001164": "s32 func_00001164(s32 level);",
   "func_00001254": "s32 func_00001254(void *arg);",
   "func_000013B4": "s32 func_000013B4(s32 *arg0);",
   "func_000016F4": "s32 func_000016F4(void);",

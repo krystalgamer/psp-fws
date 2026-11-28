@@ -87,26 +87,26 @@ INCLUDE_ASM("nonmatchings/netfront", func_000001EC);
 
 INCLUDE_ASM("nonmatchings/netfront", func_00000210);
 
-#if FW_VERSION != 303
-INCLUDE_ASM("nonmatchings/netfront", func_00000250);
-#else
+#if FW_VERSION >= 303
 s32 func_00000250(struct Unk_func_00000250_0 *arg0, s32 arg1) {
     arg0->unk690 = arg1;
     return arg1;
 }
+#else
+INCLUDE_ASM("nonmatchings/netfront", func_00000250);
 #endif
 
-#if FW_VERSION != 303
-INCLUDE_ASM("nonmatchings/netfront", func_0000025C);
-#else
+#if FW_VERSION >= 303
 s32 func_0000025C(struct Unk_func_0000025C_0 *arg0) {
     return arg0->unk690;
 }
+#else
+INCLUDE_ASM("nonmatchings/netfront", func_0000025C);
+
+INCLUDE_ASM("nonmatchings/netfront", func_00000788);
 #endif
 
-#if FW_VERSION == 250
-INCLUDE_ASM("nonmatchings/netfront", func_00000788);
-#else
+#if FW_VERSION >= 303
 INCLUDE_ASM("nonmatchings/netfront", func_00000264);
 #endif
 

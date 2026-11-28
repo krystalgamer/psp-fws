@@ -385,7 +385,6 @@ extern char D_0000CF84[];
 extern char D_0000CF9C[];
 extern char D_0000D03C[];
 extern char D_0000D084[];
-extern char D_0000D09C_v152[];
 extern char D_0000D13C[];
 extern char D_0000D22C[];
 extern SceUID D_0000D354;
@@ -423,6 +422,7 @@ extern void **D_0000EDB0;
 extern void *D_0000EDB4;
 extern s32 D_0000EDF0;
 extern LFlashDev D_0000EED0;
+extern char g_lfatfsEaccessFmt[];
 
 s32 Kprintf(const char *fmt, ...);
 void *Malloc(SceSize size);

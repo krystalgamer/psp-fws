@@ -119,9 +119,6 @@ void sceNp_66E9BD6F(void) {
 
 INCLUDE_ASM("nonmatchings/np", sceNp_D2ED28C1);
 
-#if FW_VERSION == 352
-INCLUDE_ASM("nonmatchings/np", func_000006E4);
-#else
 s32 func_000006E4(void *arg0) {
     s32 var_v0;
 
@@ -133,7 +130,6 @@ s32 func_000006E4(void *arg0) {
     }
     return var_v0;
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/np", func_0000073C);
 

@@ -27,6 +27,7 @@
   "func_00001830": "s32 func_00001830(s32, s32, s32, s32);",
   "func_00001B6C": "s32 func_00001B6C(s32, s32, s32);",
   "func_00001ECC": "s32 func_00001ECC(void);",
+  "func_000020A0": "SceUID func_000020A0(void);",
   "func_00002220": "void func_00002220(s32 arg0);",
   "func_000027F8": "s32 func_000027F8(void);",
   "func_00002A5C": "s32 func_00002A5C(void);",

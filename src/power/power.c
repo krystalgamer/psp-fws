@@ -685,7 +685,22 @@ end:
 #endif
 
 #if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/power", scePower_CA3D34C1);
+s32 scePower_CA3D34C1(s32 lockType) {
+    s32 ret;
+    u32 oldK1;
+    s32 unlocked;
+
+    ret = 0x80000107;
+    if (lockType != 0) {
+        goto end;
+    }
+    oldK1 = shiftK1Noreorder();
+    unlocked = func_00002880(lockType, 1);
+    setK1(oldK1);
+    ret = unlocked;
+end:
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -1210,22 +1225,12 @@ s32 _scePowerFreqEnd(void) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 _scePowerFreqSuspend(void) {
     sceClkcGetCpuGear(&g_PowerFreq.clkcCpuGearNumerator, &g_PowerFreq.clkcCpuGearDenominator);
     sceClkcGetBusGear(&g_PowerFreq.clkcBusGearNumerator, &g_PowerFreq.clkcBusGearDenominator);
     g_PowerFreq.oldGeEdramRefreshMode = g_PowerFreq.geEdramRefreshMode;
     scePowerSetGeEdramRefreshMode(0);
-    return 0;
-}
-
-s32 _scePowerFreqResume(s32 step) {
-    if (step == 0) {
-        sceClkcSetCpuGear(g_PowerFreq.clkcCpuGearNumerator, g_PowerFreq.clkcCpuGearDenominator);
-        sceClkcSetBusGear(g_PowerFreq.clkcBusGearNumerator, g_PowerFreq.clkcBusGearDenominator);
-    } else if (step == 1) {
-        scePowerSetGeEdramRefreshMode(g_PowerFreq.oldGeEdramRefreshMode);
-    }
     return 0;
 }
 #endif
@@ -1244,9 +1249,21 @@ s32 func_00003A98(void) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/power", _scePowerFreqSuspend);
+#else
+s32 _scePowerFreqResume(s32 step) {
+    if (step == 0) {
+        sceClkcSetCpuGear(g_PowerFreq.clkcCpuGearNumerator, g_PowerFreq.clkcCpuGearDenominator);
+        sceClkcSetBusGear(g_PowerFreq.clkcBusGearNumerator, g_PowerFreq.clkcBusGearDenominator);
+    } else if (step == 1) {
+        scePowerSetGeEdramRefreshMode(g_PowerFreq.oldGeEdramRefreshMode);
+    }
+    return 0;
+}
+#endif
 
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/power", _scePowerFreqResume);
 #endif
 
@@ -2020,7 +2037,7 @@ s32 scePowerIsBatteryCharging(void) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 282
 s32 scePowerIsLowBattery(void) {
     s32 ret;
     u32 oldK1 = shiftK1();

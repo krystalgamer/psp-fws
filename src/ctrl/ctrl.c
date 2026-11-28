@@ -255,9 +255,7 @@ s32 sceCtrlSetSuspendingExtraSamples(u32 arg0) {
     D_00001BFC = arg0;
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
 s32 sceCtrlGetSuspendingExtraSamples(void) {
     return (s32) D_00001BFC;
 }
@@ -325,7 +323,18 @@ s32 sceCtrlSetPollingMode(s8 arg0) {
 #endif
 
 #if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/ctrl", sceCtrlSetSuspendingExtraSamples);
+s32 sceCtrlSetSuspendingExtraSamples(u32 arg0) {
+    if (arg0 >= 0x12DU) {
+        return 0x800001FE;
+    }
+#if FW_VERSION >= 201
+    if (arg0 == 1) {
+        arg0 = 0;
+    }
+#endif
+    D_00001D88 = arg0;
+    return 0;
+}
 
 s32 sceCtrlGetSuspendingExtraSamples(void) {
     return D_00001D88;

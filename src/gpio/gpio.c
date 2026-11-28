@@ -53,7 +53,11 @@ s32 module_reboot_before(void) {
 
 INCLUDE_ASM("nonmatchings/gpio", sceGpioInit);
 
-INCLUDE_ASM("nonmatchings/gpio", sceGpioEnd);
+s32 sceGpioEnd(void) {
+    sceKernelUnregisterSysEventHandler(&D_00000E40);
+    sceKernelReleaseIntrHandler(4);
+    return 0;
+}
 #endif
 
 s32 sceGpioSuspend(void) {

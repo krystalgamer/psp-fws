@@ -148,7 +148,7 @@ void func_000003BC(u32 *arg0) {
     arg0[3] = *(volatile u32 *)0xBE10007C;
 }
 
-#if FW_VERSION < 340
+#if FW_VERSION < 352
 void func_00000400(u32 arg0) {
     volatile u32 *reg = (volatile u32 *)0xBE100008;
 
@@ -799,7 +799,7 @@ s32 func_00001AC8(MgrIb2Ctrl *ctrl) {
 
 INCLUDE_ASM("nonmatchings/mgr", func_00001B24);
 
-#if FW_VERSION < 340
+#if FW_VERSION < 352
 void func_00001B90(void) {
     *(volatile u32 *)0xBE100010 &= ~0x1000;
     __asm__ volatile("sync");

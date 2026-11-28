@@ -256,3 +256,4 @@ D_0000D8C0_v201 = 0x0000D8C0; // rom:0xD940
 func_00006600_v201 = 0x00006600; // type:func rom:0x6680
 func_00008E38_v201 = 0x00008E38; // type:func rom:0x8EB8
 // shared names (tools/add_version.py) end
+g_lfatfsEaccessFmt = 0x0000CB64;

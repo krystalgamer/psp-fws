@@ -574,7 +574,23 @@ s32 sceDisplaySetBrightness(s32 level, s32 unk1)
 #endif
 
 #if FW_VERSION == 271
-INCLUDE_ASM("nonmatchings/display", sceDisplaySetBrightness);
+s32 sceDisplaySetBrightness(s32 level, s32 unk1)
+{
+    if ((u32)level > 100) {
+        return 0x800001FF;
+    }
+    if (unk1 == 0) {
+        g_display.brightness = level;
+        g_display.brightnessFade = 0;
+        func_00001164(level);
+    } else if (unk1 == 1) {
+        g_display.brightness = level;
+        g_display.brightnessFade = unk1;
+    } else {
+        return 0x80000107;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 271

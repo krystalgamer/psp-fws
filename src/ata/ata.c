@@ -178,7 +178,9 @@ SceAtaDrive *sceAtaGetAtaDrive(u32 id) {
     }
     return drive;
 }
-#elif FW_VERSION >= 201
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 SceAtaDrive *sceAtaGetAtaDrive(u32 id) {
     if (id != 0) {
         Kprintf("%sERROR: %s: invalid device number: %d\n", D_00003F1C, "sceAtaGetAtaDrive", id);
@@ -709,20 +711,6 @@ s32 sceAtaGetIntrFlag(void) {
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-void sceAtaClearDriveStat(s32 arg0, M2C_UNK arg1) {
-    s32 temp_s1;
-    SceAtaDrive *temp_v0;
-
-    temp_s1 = sceKernelCpuSuspendIntr();
-    temp_v0 = sceAtaGetAtaDrive(arg0);
-    if (temp_v0 != NULL) {
-        temp_v0->driveStat &= ~arg1;
-    }
-    sceKernelCpuResumeIntr(temp_s1);
-}
-#endif
-
 #if FW_VERSION < 201
 void sceAtaClearDriveStat(s32 arg0, s32 arg1) {
     s32 temp_s1;
@@ -745,7 +733,9 @@ void sceAtaSetIntrFlag(s32 arg0) {
 s32 sceAtaGetIntrFlag(void) {
     return D_000046E8;
 }
+#endif
 
+#if FW_VERSION >= 201
 void sceAtaClearDriveStat(s32 arg0, M2C_UNK arg1) {
     s32 temp_s1;
     SceAtaDrive *temp_v0;
@@ -765,8 +755,25 @@ s32 module_start(void) {
 }
 #endif
 
-#if (FW_VERSION >= 250 && FW_VERSION < 271) || FW_VERSION == 282
-INCLUDE_ASM("nonmatchings/ata", module_start);
+#if FW_VERSION >= 201 && FW_VERSION < 271
+s32 module_start(void) {
+    s32 var_v1;
+
+    func_00003C58();
+    var_v1 = 0;
+    if (func_00000000(1) != 0) {
+        Kprintf("%sERROR: %s: ATA initialization failed\n", D_00003F1C, "sceAtaEntry");
+        var_v1 = 1;
+    }
+    return var_v1;
+}
+#endif
+
+#if FW_VERSION == 282
+s32 module_start(void) {
+    func_00003FB0();
+    return func_00000000(1) != 0;
+}
 #endif
 
 #if (FW_VERSION >= 150 && FW_VERSION < 201) || FW_VERSION == 271
@@ -780,20 +787,6 @@ s32 module_start(void) {
 s32 module_start(void) {
     func_00003FB0();
     return func_00000000(1) != 0;
-}
-#endif
-
-#if FW_VERSION == 201
-s32 module_start(void) {
-    s32 var_v1;
-
-    func_00003C58();
-    var_v1 = 0;
-    if (func_00000000(1) != 0) {
-        Kprintf("%sERROR: %s: ATA initialization failed\n", D_00003F1C, "sceAtaEntry");
-        var_v1 = 1;
-    }
-    return var_v1;
 }
 #endif
 
@@ -827,9 +820,7 @@ s32 func_0000171C(SceAtaDrive *drive) {
     sceAtaSetDriveStat(drive->driveId, 1);
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#else
 INCLUDE_ASM("nonmatchings/ata", func_0000171C);
 #endif
 
@@ -855,9 +846,11 @@ void func_00001810(void) {
 INCLUDE_ASM("nonmatchings/ata", func_00001810);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/ata", sceAtaAhbSetupBus);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/ata", func_00001E28);
 
 INCLUDE_ASM("nonmatchings/ata", func_00001EC0);
@@ -927,10 +920,6 @@ INCLUDE_ASM("nonmatchings/ata", sceAtaAhbSetAHBCtl);
 #endif
 
 #if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/ata", func_0000171C);
-
-INCLUDE_ASM("nonmatchings/ata", sceAtaAhbSetupBus);
-
 INCLUDE_ASM("nonmatchings/ata", func_00002000);
 
 INCLUDE_ASM("nonmatchings/ata", func_00002094);

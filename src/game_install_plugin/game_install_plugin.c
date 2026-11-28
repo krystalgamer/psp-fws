@@ -212,14 +212,10 @@ INCLUDE_ASM("nonmatchings/game_install_plugin", func_00001330);
 
 INCLUDE_ASM("nonmatchings/game_install_plugin", func_000013CC);
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/game_install_plugin", func_00001490);
-#else
 void func_00001490(M2C_UNK **arg0) {
     *arg0 = &D_00003CC0;
     _ZdlPv(arg0);
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/game_install_plugin", func_000014B8);
 

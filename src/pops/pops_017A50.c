@@ -2760,7 +2760,9 @@ INCLUDE_RODATA("nonmatchings/pops_017A50", D_0010C758);
 
 INCLUDE_ASM("nonmatchings/pops_017A50", func_00031930);
 
-INCLUDE_ASM("nonmatchings/pops_017A50", func_00031998);
+s32 func_00031998(void) {
+    return D_0076FDA8;
+}
 #endif
 
 #if FW_VERSION >= 310 && FW_VERSION < 330

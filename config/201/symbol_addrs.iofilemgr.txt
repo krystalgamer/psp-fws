@@ -97,7 +97,7 @@ sceKernelPowerUnlockForUser = 0x000041A8; // type:func
 // shared names (tools/add_version.py) begin
 D_000044DC = 0x000046BC; // rom:0x473C
 D_000044E0 = 0x000046C0; // rom:0x4740
-D_00004554 = 0x00004734; // rom:0x47B4
+g_ioOverrangeFmt = 0x00004734; // rom:0x47B4
 D_00004670 = 0x0000485C; // rom:0x48DC
 D_000046AC = 0x00004898; // rom:0x4918
 D_000046D8 = 0x000048C4; // rom:0x4944

@@ -1089,9 +1089,35 @@ s32 func_00005B88(void) {
 }
 
 INCLUDE_ASM("nonmatchings/mgr_seed", func_00005BC8);
+#endif
 
+#if FW_VERSION == 340
+s32 sceMgrMSGetMediaType(s32 arg0) {
+    s32 ret = func_00006030();
+    u32 st;
+
+    if (ret < 0) {
+        return ret;
+    }
+    ret = func_00006884(arg0, 1);
+    if (ret >= 0) {
+        st = D_0000B004;
+        ret = (st >> 6) & 1;
+        ret |= ((st >> 5) & 1) << 1;
+        ret |= ((st >> 4) & 1) << 2;
+        ret |= ((st >> 7) & 1) << 3;
+        ret |= ((st >> 8) & 1) << 4;
+    }
+    func_0000608C();
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 352
 INCLUDE_ASM("nonmatchings/mgr_seed", sceMgrMSGetMediaType);
+#endif
 
+#if FW_VERSION >= 340
 s32 func_00005E30(void) {
     void *sp0;
     return sceIoDevctl(&D_0000AFA0, 0x02125802, NULL, 0U, &sp0, 4U) == 0x80020321;

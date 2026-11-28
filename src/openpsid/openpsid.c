@@ -132,11 +132,7 @@ s32 func_0000024C(void) {
 }
 #endif
 
-#if FW_VERSION >= 340
-INCLUDE_ASM("nonmatchings/openpsid", sceDdrdbSigvry);
-#endif
-
-#if FW_VERSION == 282
+#if FW_VERSION >= 282 && FW_VERSION < 352
 int sceDdrdbSigvry(u8 *pubKey, u8 *digest, u8 *sig) {
     u8 *buf = g_ddrdbBufPtr;
     int ret;
@@ -155,11 +151,11 @@ int sceDdrdbSigvry(u8 *pubKey, u8 *digest, u8 *sig) {
 }
 #endif
 
-#if FW_VERSION >= 340
-INCLUDE_ASM("nonmatchings/openpsid", sceDdrdbCertvry);
+#if FW_VERSION == 352
+INCLUDE_ASM("nonmatchings/openpsid", sceDdrdbSigvry);
 #endif
 
-#if FW_VERSION == 282
+#if FW_VERSION >= 282 && FW_VERSION < 352
 int sceDdrdbCertvry(u8 *cert) {
     int ret;
     u32 i;
@@ -176,11 +172,11 @@ int sceDdrdbCertvry(u8 *cert) {
 }
 #endif
 
-#if FW_VERSION >= 340
-INCLUDE_ASM("nonmatchings/openpsid", sceDdrdbMul1);
+#if FW_VERSION == 352
+INCLUDE_ASM("nonmatchings/openpsid", sceDdrdbCertvry);
 #endif
 
-#if FW_VERSION == 282
+#if FW_VERSION >= 282 && FW_VERSION < 352
 int sceDdrdbMul1(u8 *out) {
     int ret = 0x80530300;
     u32 i;
@@ -199,11 +195,11 @@ int sceDdrdbMul1(u8 *out) {
 }
 #endif
 
-#if FW_VERSION >= 340
-INCLUDE_ASM("nonmatchings/openpsid", sceDdrdbMul2);
+#if FW_VERSION == 352
+INCLUDE_ASM("nonmatchings/openpsid", sceDdrdbMul1);
 #endif
 
-#if FW_VERSION == 282
+#if FW_VERSION >= 282 && FW_VERSION < 352
 int sceDdrdbMul2(u8 *a, u8 *b, u8 *out) {
     int ret;
     u32 i;
@@ -232,11 +228,11 @@ int sceDdrdbMul2(u8 *a, u8 *b, u8 *out) {
 }
 #endif
 
-#if FW_VERSION >= 340
-INCLUDE_ASM("nonmatchings/openpsid", sceDdrdbSiggen);
+#if FW_VERSION == 352
+INCLUDE_ASM("nonmatchings/openpsid", sceDdrdbMul2);
 #endif
 
-#if FW_VERSION == 282
+#if FW_VERSION >= 282 && FW_VERSION < 352
 int sceDdrdbSiggen(u8 *privKey, u8 *digest, u8 *sig) {
     int ret;
     u32 i;
@@ -265,11 +261,11 @@ int sceDdrdbSiggen(u8 *privKey, u8 *digest, u8 *sig) {
 }
 #endif
 
-#if FW_VERSION >= 340
-INCLUDE_ASM("nonmatchings/openpsid", sceDdrdbPrngen);
+#if FW_VERSION == 352
+INCLUDE_ASM("nonmatchings/openpsid", sceDdrdbSiggen);
 #endif
 
-#if FW_VERSION == 282
+#if FW_VERSION >= 282 && FW_VERSION < 352
 int sceDdrdbPrngen(u8 *out) {
     int ret = 0x80530300;
     u32 i;
@@ -288,11 +284,11 @@ int sceDdrdbPrngen(u8 *out) {
 }
 #endif
 
-#if FW_VERSION >= 340
-INCLUDE_ASM("nonmatchings/openpsid", sceDdrdbHash);
+#if FW_VERSION == 352
+INCLUDE_ASM("nonmatchings/openpsid", sceDdrdbPrngen);
 #endif
 
-#if FW_VERSION == 282
+#if FW_VERSION >= 282 && FW_VERSION < 352
 int sceDdrdbHash(u8 *data, u32 size, u8 *digest) {
     int ret;
     u32 i;
@@ -326,6 +322,10 @@ int sceDdrdbHash(u8 *data, u32 size, u8 *digest) {
     }
     return ret;
 }
+#endif
+
+#if FW_VERSION == 352
+INCLUDE_ASM("nonmatchings/openpsid", sceDdrdbHash);
 #endif
 
 #if FW_VERSION >= 282
@@ -372,11 +372,7 @@ INCLUDE_ASM("nonmatchings/openpsid", sceDdrdbEncrypt);
 #endif
 #endif
 
-#if FW_VERSION >= 340
-INCLUDE_ASM("nonmatchings/openpsid", sceDdrdbDecrypt);
-#endif
-
-#if FW_VERSION == 282
+#if FW_VERSION >= 282 && FW_VERSION < 352
 int sceDdrdbDecrypt(u8 *buf, u32 size) {
     int ret;
     u32 i;
@@ -408,4 +404,8 @@ int sceDdrdbDecrypt(u8 *buf, u32 size) {
     }
     return ret;
 }
+#endif
+
+#if FW_VERSION == 352
+INCLUDE_ASM("nonmatchings/openpsid", sceDdrdbDecrypt);
 #endif

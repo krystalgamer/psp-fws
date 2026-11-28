@@ -520,9 +520,17 @@ void func_000F16C8(void) {
     func_000F3018();
 }
 
-#if FW_VERSION != 303
+#if FW_VERSION >= 311
+void func_000F16E4(struct Unk_func_000F16E4_0 *arg0) {
+    arg0->unk4C4 = func_000DEBD8(0, 0, 0);
+}
+#endif
+
+#if FW_VERSION == 250
 INCLUDE_ASM("nonmatchings/netfront_0EC398", func_000F16E4);
-#else
+#endif
+
+#if FW_VERSION == 303
 void func_000F16E4(struct Unk_func_000F16E4_0 *arg0) {
     arg0->unk4C4 = crc32(0, 0, 0);
 }
@@ -564,9 +572,17 @@ INCLUDE_ASM("nonmatchings/netfront_0EC398", func_000F1E18);
 
 INCLUDE_ASM("nonmatchings/netfront_0EC398", func_000F1E24);
 
-#if FW_VERSION != 303
+#if FW_VERSION >= 311
+void func_000F1EAC(s32 arg0) {
+    func_000DC690(arg0 + 0x428);
+}
+#endif
+
+#if FW_VERSION == 250
 INCLUDE_ASM("nonmatchings/netfront_0EC398", func_000F1EAC);
-#else
+#endif
+
+#if FW_VERSION == 303
 void func_000F1EAC(s32 arg0) {
     inflateReset(arg0 + 0x428);
 }

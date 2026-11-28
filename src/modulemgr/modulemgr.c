@@ -694,7 +694,19 @@ INCLUDE_ASM("nonmatchings/modulemgr", sceKernelLoadModuleWithApitype);
 INCLUDE_RODATA("nonmatchings/modulemgr", D_00006DA0);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 102
+s32 func_00000420(void *libEntry) {
+    s32 ret;
+
+    ret = func_0000460C(libEntry);
+    if (ret < 0) {
+        func_000045D4(&D_00006DA0, "CanReleaseLibrary", ret);
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/modulemgr", func_00000420);
 #endif
 
@@ -710,7 +722,19 @@ s32 func_00000420(void *libEntry) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 102
+s32 func_00000474(void *libEntry) {
+    s32 ret;
+
+    ret = func_00004604(libEntry);
+    if (ret < 0) {
+        func_000045D4(&D_00006DA0, "ReleaseLibrary", ret);
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/modulemgr", func_00000474);
 #endif
 
@@ -1454,7 +1478,42 @@ s32 start_exe_thread(SceModuleMgrParam *modParams) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/modulemgr", func_000026F8);
+#endif
 
+#if FW_VERSION == 102
+SceUID sceKernelLoadModuleBufferWithApitype(void *buf, s32 flags, s32 apiType, SceKernelLMOption *option) {
+    SceModuleMgrParam modParams;
+    s32 oldK1;
+    s32 ret;
+
+    memset(&modParams, 0, sizeof(modParams));
+    oldK1 = shiftK1Noreorder();
+    if (k1IsUserMode()) {
+        func_000045D4("modulemgr.c:%s:SCE_KERNEL_ERROR_ILLEGAL_PERM_CALL\n", "sceKernelLoadModuleBufferWithApitype");
+        setK1(oldK1);
+        return 0x80020149;
+    }
+    if (option != NULL && k1IsUserMode() && (s32)((u32)option | ((u32)option + sizeof(*option))) < 0) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    memset(&modParams, 0, sizeof(modParams));
+    modParams.modeStart = CMD_RELOCATE_MODULE;
+    modParams.apiType = apiType;
+    modParams.modeFinish = CMD_RELOCATE_MODULE;
+    modParams.fileBase = buf;
+    modParams.fd = (SceUID)buf;
+    ret = func_000026F8(&modParams, option);
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/modulemgr", sceKernelLoadModuleBufferWithApitype);
 #endif
 
@@ -1531,7 +1590,64 @@ SceUID sceKernelLoadModuleBuffer(void *buf, s32 flags, SceKernelLMOption *option
 INCLUDE_ASM("nonmatchings/modulemgr", func_0000293C);
 
 INCLUDE_ASM("nonmatchings/modulemgr", func_00002BFC);
+#endif
 
+#if FW_VERSION == 102
+SceUID sceKernelLoadModuleWithApitype(const char *path, s32 flags, s32 apiType, SceKernelLMOption *option) {
+    SceModuleMgrParam modParams;
+    s32 oldK1;
+    SceUID fd;
+    s32 ret;
+
+    memset(&modParams, 0, sizeof(modParams));
+    oldK1 = shiftK1Noreorder();
+    if (path == NULL || (k1IsUserMode() && (s32)path < 0)) {
+        goto bad;
+    }
+    if (option != NULL && k1IsUserMode() && (s32)((u32)option | ((u32)option + sizeof(*option))) < 0) {
+        goto bad;
+    }
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    fd = func_000045AC(path, 1, 0x1FF);
+    if (fd < 0) {
+        func_000045D4("modulemgr.c:%s:open failed [%s] apitype 0x%08x\n", "sceKernelLoadModuleWithApitype", path, apiType);
+        return fd;
+    }
+    modParams.apiType = apiType;
+    if (apiType == 0x10 || apiType == 0) {
+        if (k1IsUserMode()) {
+            modParams.apiType = 0x10;
+        } else {
+            modParams.apiType = 0;
+        }
+    }
+    ret = func_0000293C(fd, modParams.apiType);
+    if (ret < 0) {
+        func_000045A4(fd);
+        setK1(oldK1);
+        return ret;
+    }
+    modParams.modeStart = CMD_LOAD_MODULE;
+    modParams.modeFinish = CMD_RELOCATE_MODULE;
+    modParams.fileBase = NULL;
+    modParams.fd = fd;
+    ret = func_000026F8(&modParams, option);
+    func_000045A4(fd);
+    if (ret < 0) {
+        func_000045D4("modulemgr.c:%s:sceKernelLoadModule failed 0x%08x\n", "sceKernelLoadModuleWithApitype", ret);
+        return ret;
+    }
+    return ret;
+bad:
+    setK1(oldK1);
+    return 0x800200D3;
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/modulemgr", sceKernelLoadModuleWithApitype);
 #endif
 

@@ -3256,11 +3256,11 @@ void _sce_pspnet_if_attach(struct ifnet *ifp) {
 }
 #endif
 
-#if FW_VERSION >= 201
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/pspnet", _sce_pspnet_if_attach);
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION == 152 || FW_VERSION == 201
 void _sce_pspnet_if_attach(struct ifnet *ifp) {
     u32 socksize, ifasize;
     s32 namelen, masklen;
@@ -3293,7 +3293,11 @@ void _sce_pspnet_if_attach(struct ifnet *ifp) {
     socksize = ROUNDUP(socksize);
     ifasize = sizeof(*ifa) + 2 * socksize;
     ifa = sceNetMallocInternal(ifasize);
+#if FW_VERSION >= 201
+    sceNetBzero(ifa, ifasize);
+#else
     sceNetMemset(ifa, 0, ifasize);
+#endif
     sdl = (struct sockaddr_dl *)(ifa + 1);
     sdl->sdl_len = socksize;
     sdl->sdl_family = AF_LINK;
@@ -3662,10 +3666,10 @@ s32 _sce_pspnet_get_if_core_variables(s32 *arg0, s32 *arg1, s32 *arg2, struct if
 #if FW_VERSION >= 201 && FW_VERSION < 282
 s32 _sce_pspnet_get_if_core_variables(s32 *arg0, s32 *arg1, s32 *arg2, struct ifnethead *arg3) {
     if (arg0 != NULL) {
-        *arg0 = D_0000B314;
+        *arg0 = D_0000B0B0;
     }
     if (arg1 != NULL) {
-        *arg1 = D_0000B31C;
+        *arg1 = D_0000B0B8;
     }
     if (arg2 != NULL) {
         *arg2 = (s32)D_0000B3B8;

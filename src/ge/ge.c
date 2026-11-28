@@ -152,8 +152,11 @@ s32 sceGeGetReg(s32 regId) {
     setK1(oldK1);
     return val;
 }
-#elif FW_VERSION < 282
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 /* 2.01+: argument check before the $k1 shift, register read with interrupts disabled */
+
 s32 sceGeGetReg(s32 regId) {
     u32 oldK1;
     s32 oldIntr;
@@ -174,15 +177,15 @@ s32 sceGeGetReg(s32 regId) {
     setK1(oldK1);
     return val;
 }
-#else
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/ge", sceGeGetReg);
 #endif
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/ge", sceGeSetReg);
-#endif
-
-#if FW_VERSION < 201
+#else
 s32 sceGeGetCmd(u32 cmdOff) {
     u32 oldK1 = geShiftK1();
     s32 oldBus;
@@ -199,7 +202,9 @@ s32 sceGeGetCmd(u32 cmdOff) {
     setK1(oldK1);
     return cmd;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 s32 sceGeGetCmd(u32 cmdOff) {
     u32 oldK1;
     s32 oldIntr;
@@ -1168,7 +1173,9 @@ INCLUDE_ASM("nonmatchings/ge", _sceGeQueueStatus);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/ge", _sceGeErrorInterrupt);
+void _sceGeErrorInterrupt(u32 attr, u32 unk1, s32 arg2) {
+
+}
 #endif
 
 #if FW_VERSION == 103

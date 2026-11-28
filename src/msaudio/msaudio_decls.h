@@ -50,9 +50,11 @@ struct Unk_func_000026B0_0 {
 };
 
 extern s32 D_00003088;
+extern M2C_UNK D_000069C8;
 extern M2C_UNK D_00006A60;
 extern struct D_00006B80_s D_00006B80;
 extern M2C_UNK D_00006CA0;
+extern s32 D_00006CC0;
 extern s32 D_00006DE0;
 
 M2C_UNK Kprintf(M2C_UNK *, M2C_UNK *, s32);
@@ -67,6 +69,8 @@ s32 func_00000570(struct Unk_func_00000570_0 *arg0, struct Unk_func_00000570_1 *
 s32 func_00000B38(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_00001908(struct Unk_func_00001908_0 *arg0);
 s32 func_0000198C(s32 *arg0);
+s32 func_000019D4(s32 *arg0);
+s32 func_00001A2C(s32 *arg0);
 s32 func_00001B78(s32);
 s32 func_000026B0(struct Unk_func_000026B0_0 *arg0);
 s32 func_00002700(void *arg0);

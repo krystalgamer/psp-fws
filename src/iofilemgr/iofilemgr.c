@@ -257,7 +257,7 @@ INCLUDE_ASM("nonmatchings/iofilemgr", sceIoReopen);
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 271
-INCLUDE_RODATA("nonmatchings/iofilemgr", D_00004894);
+INCLUDE_RODATA("nonmatchings/iofilemgr", g_ioOverrangeFmt);
 #endif
 
 #if FW_VERSION >= 270 && FW_VERSION < 282
@@ -276,9 +276,11 @@ INCLUDE_RODATA("nonmatchings/iofilemgr", D_000044E0);
 INCLUDE_ASM("nonmatchings/iofilemgr", func_000000F8);
 
 INCLUDE_ASM("nonmatchings/iofilemgr", sceIoReopen);
+
+INCLUDE_RODATA("nonmatchings/iofilemgr", g_ioOverrangeFmt);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 250 && FW_VERSION < 271
 INCLUDE_RODATA("nonmatchings/iofilemgr", D_00004554);
 #endif
 
@@ -286,7 +288,7 @@ INCLUDE_RODATA("nonmatchings/iofilemgr", D_00004554);
 INCLUDE_ASM("nonmatchings/iofilemgr", sceIoDopen);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 270
 s32 sceIoDread(SceUID fd, SceIoDirent *dir) {
     SceIoIob *iob;
     u32 oldK1;
@@ -294,7 +296,7 @@ s32 sceIoDread(SceUID fd, SceIoDirent *dir) {
 
     oldK1 = shiftK1();
     if (k1IsUserMode() && (s32)dir < 0) {
-        Kprintf(D_00004554, "sceIoDread", dir);
+        Kprintf(g_ioOverrangeFmt, "sceIoDread", dir);
         setK1(oldK1);
         return 0x800200D3;
     }
@@ -310,7 +312,7 @@ s32 sceIoDread(SceUID fd, SceIoDirent *dir) {
 }
 #endif
 
-#if FW_VERSION >= 250 && FW_VERSION < 282
+#if FW_VERSION >= 270 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/iofilemgr", sceIoDread);
 #endif
 
@@ -423,7 +425,7 @@ s32 sceIoCancel(SceUID fd) {
 INCLUDE_ASM("nonmatchings/iofilemgr", sceIoGetFdList);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 260
 s32 sceIoAddDrv(SceIoDeviceTable *drv) {
     SceIoDeviceList *list;
     u32 oldK1;
@@ -431,7 +433,7 @@ s32 sceIoAddDrv(SceIoDeviceTable *drv) {
 
     oldK1 = shiftK1();
     if (k1IsUserMode() && (s32)drv < 0) {
-        Kprintf(D_00004554, "sceIoAddDrv", drv);
+        Kprintf(g_ioOverrangeFmt, "sceIoAddDrv", drv);
         setK1(oldK1);
         return 0x800200D3;
     }
@@ -462,7 +464,7 @@ s32 sceIoAddDrv(SceIoDeviceTable *drv) {
 }
 #endif
 
-#if FW_VERSION >= 250 && FW_VERSION < 282
+#if FW_VERSION >= 260 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/iofilemgr", sceIoAddDrv);
 #endif
 
@@ -1055,17 +1057,33 @@ s32 sceIoChstat(const char *file, SceIoStat *stat, u32 bits) {
 }
 #endif
 
-#if FW_VERSION >= 250 && FW_VERSION < 282
+#if FW_VERSION >= 250 && FW_VERSION < 270
+s32 sceIoSync(const char *device, u32 unk) {
+    u32 oldK1 = shiftK1();
+    s32 ret;
+    if (k1IsUserMode() && (s32)device < 0) {
+        Kprintf(g_ioOverrangeFmt, "sceIoSync", device);
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    ret = func_0000098C(device, 0x100, &unk, 4, NULL, 0);
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 270 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/iofilemgr", sceIoSync);
 #endif
 
 /* 2.01+: moved after sceIoChstat, checks the user pointer itself and calls the devctl body */
+
 #if FW_VERSION == 201
 s32 sceIoSync(const char *device, u32 unk) {
     u32 oldK1 = shiftK1();
     s32 ret;
     if (k1IsUserMode() && (s32)device < 0) {
-        Kprintf(D_00004554, "sceIoSync", device);
+        Kprintf(g_ioOverrangeFmt, "sceIoSync", device);
         setK1(oldK1);
         return 0x800200D3;
     }
@@ -1167,7 +1185,7 @@ s32 sceIoGetThreadCwd(SceUID thid, char *dir, SceSize len) {
 }
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 152
 s32 sceIoGetThreadCwd(SceUID thid, char *dir, SceSize len) {
     char **cwd;
     SceSize n;
@@ -1191,11 +1209,9 @@ s32 sceIoGetThreadCwd(SceUID thid, char *dir, SceSize len) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/iofilemgr", sceIoGetThreadCwd);
-#endif
-
 #if FW_VERSION >= 152 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/iofilemgr", sceIoGetThreadCwd);
+
 s32 sceIoGetIobUserLevel(struct Unk_IoFileMgrForKernel_BD17474F_0 *arg0) {
     return arg0->unk80;
 }
@@ -1695,7 +1711,7 @@ SceUID do_open(const char *path, s32 flags, SceMode mode, s32 async) {
 
     oldK1 = shiftK1();
     if (k1IsUserMode() && (s32)path < 0) {
-        Kprintf(D_00004554, "do_open", path);
+        Kprintf(g_ioOverrangeFmt, "do_open", path);
         setK1(oldK1);
         return 0x800200D3;
     }
@@ -2155,13 +2171,7 @@ s32 sceIoChstat(const char *file, SceIoStat *stat, u32 bits) {
 }
 
 INCLUDE_ASM("nonmatchings/iofilemgr", sceIoSync);
-#endif
 
-#if FW_VERSION >= 303
-INCLUDE_ASM("nonmatchings/iofilemgr", sceIoGetDevType);
-#endif
-
-#if FW_VERSION >= 282 && FW_VERSION < 303
 s32 sceIoGetDevType(s32 arg0) {
     struct Unk_sceIoGetDevType_sp0 *sp0;
     s32 var_v0;
@@ -2177,9 +2187,7 @@ s32 sceIoGetDevType(s32 arg0) {
     }
     return var_v0;
 }
-#endif
 
-#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/iofilemgr", sceIoGetThreadCwd);
 
 INCLUDE_ASM("nonmatchings/iofilemgr", sceIoTerminateFd);

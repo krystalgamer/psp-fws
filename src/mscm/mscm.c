@@ -391,6 +391,7 @@ static const char cldAssertFmt[] = "Assertion failed at %s:%s:%04d\n";
 #endif
 
 /* 2.01+ are built without asserts */
+
 #if FW_VERSION < 250
 s32 sceMScmRegisterCLD(s32 slot, SceMScmCLD *cld) {
     s32 ret;
@@ -432,7 +433,52 @@ s32 sceMScmRegisterCLD(s32 slot, SceMScmCLD *cld) {
 end:
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 250 && FW_VERSION < 282
+s32 sceMScmRegisterCLD(s32 slot, SceMScmCLD *cld) {
+    s32 ret;
+    s32 ok;
+    void *buf;
+    char *name;
+    u32 len;
+
+    if (cld == NULL) {
+        ret = 0x80220081;
+        goto end;
+    }
+    if (slot != 0) {
+        ret = 0x80220081;
+        goto end;
+    }
+#if FW_VERSION < 201
+    ok = (D_000077B8[slot].attached == 0);
+    {
+        const char *fn = cldRegisterName, *file = cldFile;
+        if (!ok) {
+            Kprintf(cldAssertFmt, file, fn, 0x2B);
+            sceKernelAssert(ok, 0);
+        }
+    }
+#endif
+    len = strlen(cld->name);
+    if (sceKernelTryAllocateVpl(D_00007308, (len < 0x100) ? len + 1 : 0x100, &buf) < 0) {
+        ret = 0x80220082;
+        goto end;
+    }
+    name = buf;
+    memset(name, 0, len + 1);
+    strncpy(name, cld->name, len);
+    memcpy(&D_000077B8[slot].drv, cld, sizeof(SceMScmCLD));
+    D_000077B8[slot].drv.name = name;
+    D_000077B8[slot].attached = 1;
+    ret = 0;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/mscm", sceMScmRegisterCLD);
 #endif
 
@@ -458,7 +504,33 @@ s32 sceMScmUnRegisterCLD(s32 slot, SceMScmCLD *cld) {
     memset(cb, 0, 0x20);
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 250 && FW_VERSION < 282
+s32 sceMScmUnRegisterCLD(s32 slot, SceMScmCLD *cld) {
+    SceMScmSlotCB *cb;
+
+    if (cld == NULL) {
+        return 0x80220081;
+    }
+    if (slot != 0) {
+        return 0x80220081;
+    }
+    cb = &D_000077B8[slot];
+    if (strncmp(D_000077B8[slot].drv.name, cld->name, 0xFF) != 0) {
+        return 0x80220081;
+    }
+    {
+        SceUID vpl = D_00007308;
+        cb->attached = 0;
+        sceKernelFreeVpl(vpl, D_000077B8[slot].drv.name);
+    }
+    memset(cb, 0, 0x20);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/mscm", sceMScmUnRegisterCLD);
 #endif
 
@@ -544,9 +616,29 @@ s32 sceMScmGetRegisteredCLDMCount(s32 slot) {
 }
 #endif
 
-#if FW_VERSION >= 250
-INCLUDE_ASM("nonmatchings/mscm", sceMScmGetRegisteredCLDMCount);
+#if FW_VERSION >= 250 && FW_VERSION < 282
+s32 sceMScmGetRegisteredCLDMCount(s32 slot) {
+    s32 count;
+    s32 i;
 
+    count = 0;
+    if (slot != 0) {
+        return 0x80220081;
+    }
+    sceKernelWaitSema(D_00007704[slot], 1, 0);
+    for (i = 0; i < 3; i++) {
+        count += D_000077E0[slot * 3 + i];
+    }
+    sceKernelSignalSema(D_00007704[slot], 1);
+    return count;
+}
+#endif
+
+#if FW_VERSION >= 282
+INCLUDE_ASM("nonmatchings/mscm", sceMScmGetRegisteredCLDMCount);
+#endif
+
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/mscm", func_00001804);
 #endif
 
@@ -634,7 +726,18 @@ s32 sceMScmGetCLDM(s32 slot, s32 n, SceMScmCLDMInfo *out) {
 #endif
 
 #if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/mscm", sceMScmGetCLDM);
+s32 sceMScmGetCLDM(s32 slot, s32 n, SceMScmCLDMInfo *out) {
+    SceMScmCLDMInfo *info;
+    s32 ret;
+
+    ret = func_00001804(slot, n, &info);
+    if (ret >= 0) {
+        if (out != NULL) {
+            *out = *info;
+        }
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -686,7 +789,18 @@ INCLUDE_ASM("nonmatchings/mscm", func_00001B0C);
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/mscm", sceMScmGetCLDM);
+s32 sceMScmGetCLDM(s32 slot, s32 n, SceMScmCLDMInfo *out) {
+    SceMScmCLDMInfo *info;
+    s32 ret;
+
+    ret = func_00001804(slot, n, &info);
+    if (ret >= 0) {
+        if (out != NULL) {
+            *out = *info;
+        }
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 310
@@ -699,9 +813,7 @@ INCLUDE_ASM("nonmatchings/mscm", func_00001BF8);
 INCLUDE_ASM("nonmatchings/mscm", func_00001F10);
 
 INCLUDE_ASM("nonmatchings/mscm", func_00002114);
-#endif
-
-#if FW_VERSION < 250
+#else
 s32 func_0000179C(SceSize args, void *argp) {
     s32 index = ((SceMScmHC *)argp)->index;
     SceUID evf = D_00006F14[index].evf;
@@ -1102,7 +1214,44 @@ s32 sceMScmWriteMSRegHelper(SceMScmHC *hc, u8 *buf, s32 size, s32 timeout) {
     } while (retry-- != 0);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 250 && FW_VERSION < 282
+s32 sceMScmWriteMSRegHelper(SceMScmHC *hc, u8 *buf, s32 size, s32 timeout) {
+    s32 retry;
+    s32 ret;
+
+    retry = 5;
+    do {
+        ret = sceMScmSendTPC(hc, 0xB, size, timeout);
+        if (ret < 0) {
+            break;
+        }
+        ret = sceMScmWriteDataPIO(hc, buf, size, timeout);
+        if (ret < 0) {
+            if (ret == 0x80220087) {
+                continue;
+            }
+            break;
+        }
+        ret = func_00004DAC(hc, timeout);
+        if (ret < 0) {
+            break;
+        }
+        if (sceMScmHCLastStatus(hc) & 0x100) {
+            ret = 0x80220089;
+            continue;
+        }
+        if (sceMScmHCLastStatus(hc) & 0x200) {
+            ret = 0x80220088;
+        }
+        break;
+    } while (retry-- != 0);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/mscm", sceMScmWriteMSRegHelper);
 #endif
 
@@ -1280,7 +1429,50 @@ s32 sceMScmTPCSetRWRegAdrs(SceMScmHC *hc, u8 *adr, s32 timeout) {
     } while (retry-- != 0);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 250 && FW_VERSION < 282
+s32 sceMScmTPCSetRWRegAdrs(SceMScmHC *hc, u8 *adr, s32 timeout) {
+    SceMScmHC *h;
+    s32 retry;
+    s32 ret;
+
+    h = hc->hc;
+    h->readAddr = adr[0];
+    h->readSize = adr[1];
+    h->writeAddr = adr[2];
+    h->writeSize = adr[3];
+    retry = 5;
+    do {
+        ret = sceMScmSendTPC(hc, 8, 4, timeout);
+        if (ret < 0) {
+            break;
+        }
+        ret = sceMScmWriteDataPIO(hc, adr, 4, timeout);
+        if (ret < 0) {
+            if (ret == 0x80220087) {
+                continue;
+            }
+            break;
+        }
+        ret = func_00004DAC(hc, timeout);
+        if (ret < 0) {
+            break;
+        }
+        if (sceMScmHCLastStatus(hc) & 0x100) {
+            ret = 0x80220089;
+            continue;
+        }
+        if (sceMScmHCLastStatus(hc) & 0x200) {
+            ret = 0x80220088;
+        }
+        break;
+    } while (retry-- != 0);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/mscm", sceMScmTPCSetRWRegAdrs);
 #endif
 
@@ -1316,7 +1508,43 @@ s32 sceMScmTPCReadShortData(SceMScmHC *hc, u8 *buf, s32 size, s32 timeout) {
     } while (retry-- != 0);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 250 && FW_VERSION < 282
+s32 sceMScmTPCReadShortData(SceMScmHC *hc, u8 *buf, s32 size, s32 timeout) {
+    s32 retry;
+    s32 ret;
+
+    retry = 5;
+    switch (size) {
+    case 0x20:
+    case 0x40:
+    case 0x80:
+    case 0x100:
+        break;
+    default:
+        return 0x80220081;
+    }
+    do {
+        ret = sceMScmSendTPC(hc, 3, size, timeout);
+        if (ret < 0) {
+            break;
+        }
+        ret = sceMScmReadDataPIO(hc, buf, size, timeout);
+        if (ret < 0) {
+            if (ret == 0x80220089) {
+                continue;
+            }
+            break;
+        }
+        ret = func_00004DAC(hc, timeout);
+        break;
+    } while (retry-- != 0);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/mscm", sceMScmTPCReadShortData);
 #endif
 
@@ -1359,7 +1587,50 @@ s32 sceMScmTPCWriteShortData(SceMScmHC *hc, u8 *buf, s32 size, s32 timeout) {
     } while (retry-- != 0);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 250 && FW_VERSION < 282
+s32 sceMScmTPCWriteShortData(SceMScmHC *hc, u8 *buf, s32 size, s32 timeout) {
+    s32 retry;
+    s32 ret;
+
+    retry = 5;
+    switch (size) {
+    case 0x20:
+    case 0x40:
+    case 0x80:
+    case 0x100:
+        break;
+    default:
+        return 0x80220081;
+    }
+    do {
+        ret = sceMScmSendTPC(hc, 0xC, size, timeout);
+        if (ret < 0) {
+            break;
+        }
+        ret = sceMScmWriteDataPIO(hc, buf, size, timeout);
+        if (ret < 0) {
+            if (ret == 0x80220087) {
+                continue;
+            }
+            break;
+        }
+        ret = func_00004DAC(hc, timeout);
+        if (ret < 0) {
+            break;
+        }
+        if (sceMScmHCLastStatus(hc) & 0x100) {
+            ret = 0x80220089;
+            continue;
+        }
+        break;
+    } while (retry-- != 0);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/mscm", sceMScmTPCWriteShortData);
 #endif
 
@@ -1502,7 +1773,39 @@ s32 sceMScmSetHCTransferMode(SceMScmHC *hc, s32 a, s32 b, s32 c) {
     }
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 250 && FW_VERSION < 282
+s32 sceMScmSetHCTransferMode(SceMScmHC *hc, s32 a, s32 b, s32 c) {
+    s32 ret;
+
+    ret = 0;
+    if (hc == NULL) {
+        return 0x80220081;
+    }
+    if (a != 0) {
+        ret = func_00004430(hc, a);
+        if (ret < 0) {
+            return ret;
+        }
+    }
+    if (b != 0) {
+        ret = func_000044E8(hc, b);
+        if (ret < 0) {
+            return ret;
+        }
+    }
+    if (c != 0) {
+        ret = func_00005AA8(hc, c);
+        if (ret < 0) {
+            return ret;
+        }
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/mscm", sceMScmSetHCTransferMode);
 #endif
 
@@ -1688,7 +1991,46 @@ s32 sceMScmTPCSetCmdHelper(SceMScmHC *hc, u8 cmd, s32 timeout) {
     } while (retry-- != 0);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 250 && FW_VERSION < 282
+s32 sceMScmTPCSetCmdHelper(SceMScmHC *hc, u8 cmd, s32 timeout) {
+    u8 buf[4];
+    s32 retry;
+    s32 ret;
+
+    buf[0] = cmd;
+    retry = 5;
+    do {
+        ret = sceMScmSendTPC(hc, 0xE, 1, timeout);
+        if (ret < 0) {
+            break;
+        }
+        ret = sceMScmWriteDataPIO(hc, buf, 1, timeout);
+        if (ret < 0) {
+            if (ret == 0x80220087) {
+                continue;
+            }
+            break;
+        }
+        ret = func_00004DAC(hc, timeout);
+        if (ret < 0) {
+            continue;
+        }
+        if (sceMScmHCLastStatus(hc) & 0x100) {
+            ret = 0x80220089;
+            continue;
+        }
+        if (sceMScmHCLastStatus(hc) & 0x200) {
+            ret = 0x80220088;
+        }
+        break;
+    } while (retry-- != 0);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/mscm", sceMScmTPCSetCmdHelper);
 #endif
 
@@ -1751,7 +2093,47 @@ s32 sceMScmTPCExSetCmdHelper(SceMScmHC *hc, u8 cmd, s8 *arg, s32 timeout) {
     } while (retry-- != 0);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 250 && FW_VERSION < 282
+s32 sceMScmTPCExSetCmdHelper(SceMScmHC *hc, u8 cmd, s8 *arg, s32 timeout) {
+    s8 buf[8];
+    s32 retry;
+    s32 ret;
+
+    buf[0] = cmd;
+    memcpy(&buf[1], arg, 6);
+    retry = 5;
+    do {
+        ret = sceMScmSendTPC(hc, 9, 7, timeout);
+        if (ret < 0) {
+            break;
+        }
+        ret = sceMScmWriteDataPIO(hc, buf, 7, timeout);
+        if (ret < 0) {
+            if (ret == 0x80220087) {
+                continue;
+            }
+            break;
+        }
+        ret = func_00004DAC(hc, timeout);
+        if (ret < 0) {
+            break;
+        }
+        if (sceMScmHCLastStatus(hc) & 0x100) {
+            ret = 0x80220089;
+            continue;
+        }
+        if (sceMScmHCLastStatus(hc) & 0x200) {
+            ret = 0x80220088;
+        }
+        break;
+    } while (retry-- != 0);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/mscm", sceMScmTPCExSetCmdHelper);
 #endif
 
@@ -1790,7 +2172,44 @@ s32 sceMScmTPCGetIntHelper(SceMScmHC *hc, u8 *intr, s32 timeout) {
     } while (retry-- != 0);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 250 && FW_VERSION < 282
+s32 sceMScmTPCGetIntHelper(SceMScmHC *hc, u8 *intr, s32 timeout) {
+    s32 retry;
+    s32 ret;
+
+    retry = 5;
+    do {
+        ret = sceMScmSendTPC(hc, 7, 1, timeout);
+        if (ret < 0) {
+            break;
+        }
+        ret = sceMScmReadDataPIO(hc, intr, 1, timeout);
+        if (ret < 0) {
+            if (ret == 0x80220087) {
+                continue;
+            }
+            break;
+        }
+        ret = func_00004DAC(hc, timeout);
+        if (ret < 0) {
+            break;
+        }
+        if (sceMScmHCLastStatus(hc) & 0x200) {
+            ret = 0x80220088;
+            continue;
+        }
+        if (sceMScmHCLastStatus(hc) & 0x100) {
+            ret = 0x80220089;
+        }
+        break;
+    } while (retry-- != 0);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/mscm", sceMScmTPCGetIntHelper);
 #endif
 
@@ -1838,7 +2257,12 @@ s32 func_0000488C(u32 start, s32 timeout) {
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/mscm", func_0000488C);
+s32 func_0000488C(u32 start, s32 timeout) {
+    u32 limit;
+
+    limit = timeout * D_00007A74.low;
+    return limit < sceKernelGetSystemTimeLow() - start;
+}
 #endif
 
 #if FW_VERSION >= 282
@@ -1872,7 +2296,11 @@ u16 sceMScmHCSetBusyCount(SceMScmHC *hc, u16 count) {
 }
 
 #if FW_VERSION >= 250
-INCLUDE_ASM("nonmatchings/mscm", sceMScmSendTPCDMA);
+s32 sceMScmSendTPCDMA(SceMScmHC *hc, u8 dmaCh, s32 a2, s32 a3) {
+    hc->reg->unk40 = (1 << dmaCh) | 0x10000;
+    asm volatile("sync");
+    return sceMScmSendTPC(hc, dmaCh, a2, a3);
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -2019,6 +2447,7 @@ static const char intrAssertFmt[] = "Assertion failed at %s:%s:%04d\n";
 #endif
 
 /* 2.01+ are built without asserts */
+
 #if FW_VERSION >= 152 && FW_VERSION < 250
 s32 sceMScmHCIrqPrimaryHandler(s32 intno, SceMScmHC *hc) {
     s32 index = hc->index;
@@ -2766,7 +3195,24 @@ s32 func_00005C8C(s32 slot, s32 *out) {
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/mscm", func_00005C8C);
+s32 func_00005C8C(s32 slot, s32 *out) {
+    s32 ret;
+
+    ret = 0x80220081;
+    if (slot == 0) {
+#if FW_VERSION >= 201
+        if (D_000077EC == 1) {
+#else
+        if (D_000077EC != 0) {
+#endif
+            *out = 0;
+        } else {
+            *out = sceSysregMsifGetConnectStatus(slot);
+        }
+        ret = 0;
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 250

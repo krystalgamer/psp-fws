@@ -3928,9 +3928,17 @@ INCLUDE_ASM("nonmatchings/netfront_0097D4", func_0003A680);
 
 INCLUDE_ASM("nonmatchings/netfront_0097D4", func_0003A69C);
 
-#if FW_VERSION != 303
+#if FW_VERSION >= 311
+void func_0003A6B8(s32 arg0) {
+    func_00106578(arg0, 0, 0);
+}
+#endif
+
+#if FW_VERSION == 250
 INCLUDE_ASM("nonmatchings/netfront_0097D4", func_0003A6B8);
-#else
+#endif
+
+#if FW_VERSION == 303
 void func_0003A6B8(s32 arg0) {
     png_set_filler(arg0, 0, 0);
 }

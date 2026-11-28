@@ -275,6 +275,7 @@ s32 func_0000175C(s32, s32, s32, s32);
 s32 func_00001830(s32, s32, s32, s32);
 s32 func_00001B6C(s32, s32, s32);
 s32 func_00001ECC(void);
+SceUID func_000020A0(void);
 void func_00002220(s32 arg0);
 s32 func_000027F8(void);
 s32 func_00002A5C(void);

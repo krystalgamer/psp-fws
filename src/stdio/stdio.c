@@ -1,3 +1,4 @@
+/* cflags[201,250,260]: -Os */
 /* compiler[270,271]: 1.9.2 */
 /* cflags[270,271]: -Os -frename-registers -mext */
 /* compiler[282,300,301,302,303,310,311,330,340]: 1.9.2 */
@@ -405,34 +406,34 @@ INCLUDE_ASM("nonmatchings/stdio", func_00000E24);
 INCLUDE_ASM("nonmatchings/stdio", func_00000E5C);
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 330
-INCLUDE_ASM("nonmatchings/stdio", sceKernelStdin);
-#endif
-
-#if FW_VERSION < 201
+#if FW_VERSION < 270
 s32 sceKernelStdin(void) {
     return D_00001560;
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 330
-INCLUDE_ASM("nonmatchings/stdio", sceKernelStdout);
+#if FW_VERSION >= 270 && FW_VERSION < 330
+INCLUDE_ASM("nonmatchings/stdio", sceKernelStdin);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 270
 s32 sceKernelStdout(void) {
     return D_00001564;
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 330
-INCLUDE_ASM("nonmatchings/stdio", sceKernelStderr);
+#if FW_VERSION >= 270 && FW_VERSION < 330
+INCLUDE_ASM("nonmatchings/stdio", sceKernelStdout);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 270
 s32 sceKernelStderr(void) {
     return D_00001568;
 }
+#endif
+
+#if FW_VERSION >= 270 && FW_VERSION < 330
+INCLUDE_ASM("nonmatchings/stdio", sceKernelStderr);
 #endif
 
 #if FW_VERSION < 150

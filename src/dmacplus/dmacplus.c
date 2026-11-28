@@ -18,11 +18,7 @@ INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusAcquireIntr);
 
 INCLUDE_ASM("nonmatchings/dmacplus", func_00000288);
 
-#if (FW_VERSION >= 201 && FW_VERSION < 282) || FW_VERSION >= 300
-INCLUDE_ASM("nonmatchings/dmacplus", module_start);
-#endif
-
-#if FW_VERSION < 201
+#if FW_VERSION < 260
 s32 module_start(void) {
     sceSysregDmacplusBusClockEnable();
     D_00002F00 = 0;
@@ -38,6 +34,10 @@ s32 module_start(void) {
 }
 #endif
 
+#if (FW_VERSION >= 260 && FW_VERSION < 282) || FW_VERSION >= 300
+INCLUDE_ASM("nonmatchings/dmacplus", module_start);
+#endif
+
 #if FW_VERSION < 282
 s32 module_reboot_before(void) {
     sceKernelUnregisterSysEventHandler(&D_00002E80);
@@ -51,11 +51,7 @@ s32 module_reboot_before(void) {
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusInit);
-#endif
-
-#if FW_VERSION < 201
+#if FW_VERSION < 260
 s32 sceDmacplusInit(void) {
     sceSysregDmacplusBusClockEnable();
     D_00002F00 = 0;
@@ -69,6 +65,10 @@ s32 sceDmacplusInit(void) {
     sceKernelRegisterSysEventHandler(&D_00002E80);
     return 0;
 }
+#endif
+
+#if FW_VERSION >= 260 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusInit);
 #endif
 
 #if FW_VERSION < 282
@@ -114,7 +114,16 @@ s32 module_reboot_before(void) {
 
 INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusInit);
 
-INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusEnd);
+s32 sceDmacplusEnd(void) {
+    sceKernelUnregisterSysEventHandler(&D_00002F40);
+    sceDmacplusSc128End();
+    sceDmacplusMe2ScEnd();
+    sceDmacplusSc2MeEnd();
+    sceDmacplusAvcEnd();
+    sceDmacplusLcdcEnd();
+    sceKernelReleaseIntrHandler(0x15);
+    return 0;
+}
 #endif
 
 s32 sceDmacplusSuspend(void) {
@@ -181,9 +190,6 @@ s32 sceDmacplusLcdcGetFormat(s32 *arg0, s32 *arg1, s32 *arg2) {
 
 INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusLcdcEnable);
 
-#if FW_VERSION >= 102
-INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusLcdcEnd);
-#else
 s32 sceDmacplusLcdcEnd(void) {
     s32 temp_s0;
 
@@ -193,7 +199,6 @@ s32 sceDmacplusLcdcEnd(void) {
     sceKernelCpuResumeIntr(temp_s0);
     return 0;
 }
-#endif
 
 s32 sceDmacplusLcdcQuerySuspend(void) {
     return 0;
@@ -567,11 +572,7 @@ INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusSc128TryMemcpy);
 
 INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusSc128LLI);
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusSc128Init);
-#endif
-
-#if FW_VERSION < 201
+#if FW_VERSION < 282
 s32 sceDmacplusSc128Init(void) {
     M2C_UNK *temp_v0;
     s32 temp_s2;
@@ -587,9 +588,7 @@ s32 sceDmacplusSc128Init(void) {
     sceKernelCpuResumeIntr(temp_s2);
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 282
+#else
 s32 sceDmacplusSc128Init(void) {
     M2C_UNK *temp_v0;
     s32 temp_s2;

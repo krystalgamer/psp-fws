@@ -134,7 +134,6 @@ struct SceIoDeviceTable {
 
 extern char D_0000447C[];
 extern char D_0000449C[];
-extern char D_00004554[];
 extern char D_00004594[];
 extern char D_0000466C[];
 extern char D_000046F0[];
@@ -156,6 +155,7 @@ extern s32 g_defaultThreadPriority;
 extern SceIoDeviceList *g_devList;
 extern SceIoDeviceTable g_dummyconDriver;
 extern SceUID g_heap;
+extern char g_ioOverrangeFmt[];
 extern SceIoIob g_iob[64];
 extern SceUID g_ktls;
 extern SceIoDeviceFunction g_nullconFunction;

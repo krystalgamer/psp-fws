@@ -403,9 +403,6 @@ INCLUDE_ASM("nonmatchings/hpremote", func_00001658);
 
 INCLUDE_ASM("nonmatchings/hpremote", func_0000181C);
 
-#if FW_VERSION >= 271
-INCLUDE_ASM("nonmatchings/hpremote", func_00001924);
-#else
 s32 func_00001924(void) {
     s32 temp_a4;
     s32 temp_s1;
@@ -427,6 +424,5 @@ s32 func_00001924(void) {
     }
     return var_v0;
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/hpremote", func_000019D0);

@@ -345,11 +345,7 @@ s32 func_000022C4(s32 *arg0) {
 }
 #endif
 
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/libatrac3plus", func_000022E4);
-#endif
-
-#if FW_VERSION == 152
+#if FW_VERSION >= 152 && FW_VERSION < 250
 u32 func_000022E4(u32 arg0, u32 arg1) {
     return (arg1 >= arg0) ? arg0 : arg1;
 }
@@ -476,11 +472,7 @@ INCLUDE_ASM("nonmatchings/libatrac3plus", func_000028CC);
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002918);
 #endif
 
-#if FW_VERSION < 150 || FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/libatrac3plus", func_000029CC);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 250
 void func_000029CC(void *arg0) {
     s32 temp_v0;
     s32 temp_v0_2;
@@ -512,6 +504,10 @@ void func_000029CC(void *arg0) {
         }
     }
 }
+#endif
+
+#if FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/libatrac3plus", func_000029CC);
 #endif
 
 #if FW_VERSION >= 282
@@ -594,15 +590,7 @@ INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002B44);
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002C24);
 #endif
 
-#if FW_VERSION < 152 || (FW_VERSION >= 201 && FW_VERSION < 282)
-INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002CE0);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002CC8);
-#endif
-
-#if FW_VERSION == 152
+#if FW_VERSION >= 152 && FW_VERSION < 250
 s32 func_00002CE0(s32 arg0) {
     s32 temp_a2;
     s32 temp_s0;
@@ -618,6 +606,14 @@ s32 func_00002CE0(s32 arg0) {
     temp_v0 = func_0000302C(arg0);
     return (temp_v0 >= (u32) temp_s0) ? temp_s0 : (s32) temp_v0;
 }
+#endif
+
+#if FW_VERSION < 152 || (FW_VERSION >= 250 && FW_VERSION < 282)
+INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002CE0);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002CC8);
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -642,11 +638,7 @@ u32 func_00002D4C(void *arg0) {
 }
 #endif
 
-#if FW_VERSION < 152 || (FW_VERSION >= 201 && FW_VERSION < 282)
-INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002D84);
-#endif
-
-#if FW_VERSION == 152
+#if FW_VERSION < 250
 s32 func_00002D84(s32 arg0) {
     s32 temp_v0;
     s32 var_s2;
@@ -665,6 +657,8 @@ s32 func_00002D84(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002D84);
+
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002A60);
 
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002B8C);
@@ -682,17 +676,17 @@ INCLUDE_ASM("nonmatchings/libatrac3plus", func_00003018);
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002F7C);
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002FBC);
-#endif
-
-#if FW_VERSION == 152
+#if FW_VERSION >= 152 && FW_VERSION < 250
 u32 func_00002FBC(u32 arg0, s32 arg1, u32 arg2, u32 arg3) {
     u32 temp_v0;
 
     temp_v0 = arg1 + arg2;
     return !((temp_v0 < arg0) & (arg2 < arg3)) ? 0U : temp_v0;
 }
+#endif
+
+#if FW_VERSION >= 250 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002FBC);
 #endif
 
 #if FW_VERSION < 152
@@ -725,11 +719,7 @@ INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002FE0);
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_0000302C);
 #endif
 
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/libatrac3plus", func_000030A8);
-#endif
-
-#if FW_VERSION == 152
+#if FW_VERSION >= 152 && FW_VERSION < 250
 s32 func_000030A8(void *arg0) {
     u32 temp_a2;
     u32 temp_a3;
@@ -760,11 +750,7 @@ s32 func_000030A8(void *arg0) {
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_000030D0);
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/libatrac3plus", func_00003150);
-#endif
-
-#if FW_VERSION == 152
+#if FW_VERSION >= 152 && FW_VERSION < 250
 s32 func_00003150(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     s32 var_v1;
     u32 temp_v1;
@@ -784,6 +770,8 @@ s32 func_00003150(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/libatrac3plus", func_00003150);
+
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002DB8);
 
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002E3C);
