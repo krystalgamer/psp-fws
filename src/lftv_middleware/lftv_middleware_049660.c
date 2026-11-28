@@ -474,7 +474,14 @@ void func_0004B458(M2C_UNK **arg0) {
     *arg0 = &D_00056F28;
 }
 
+#if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/lftv_middleware_049660", func_0004B468);
+#else
+void func_0004B468(s32 **arg0) {
+    *arg0 = &D_00056F28;
+    _ZdlPv(arg0);
+}
+#endif
 
 void func_0004B490(void) {
     sceKernelGetSystemTimeWide();
