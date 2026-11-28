@@ -371,12 +371,14 @@ struct Unk_vt_func_0002129C_temp_v0 {
 typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
-typedef struct FixedAlloc {
+typedef struct FixedAlloc FixedAlloc;
+typedef struct PageManager PageManager;
+struct FixedAlloc {
     void *vptr;
-} FixedAlloc;
-typedef struct PageManager {
+};
+struct PageManager {
     void *vptr;
-} PageManager;
+};
 #endif
 
 extern s32 D_00018CA0;
@@ -431,6 +433,16 @@ extern s32 D_0001AAC0;
 extern u8 D_0001AAC4;
 extern void *D_0001AAC8;
 extern M2C_UNK D_0001C944;
+extern s32 D_0001D990;
+extern s32 D_0001D994;
+extern s32 D_0001D998;
+extern s32 D_0001D99C;
+extern s32 D_0001DAAC;
+extern s32 D_0001DFC4;
+extern s32 D_0001DFEC;
+extern s32 D_0001DFF0;
+extern s32 D_0001DFF4;
+extern s32 D_0001DFF8;
 extern s32 D_000208B4;
 extern s32 D_00020920;
 extern s32 D_00020924;

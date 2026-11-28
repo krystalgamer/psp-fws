@@ -2262,7 +2262,26 @@ s32 func_00002950(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 102
+s32 func_00002950(void) {
+    s32 temp_v0;
+
+    func_00002750((s32) "flash0:/kd/me_for_vsh.prx", 0);
+    D_0001D990 = func_00002750((s32) "flash0:/kd/videocodec.prx", 0);
+    D_0001D994 = func_00002750((s32) "flash0:/kd/audiocodec.prx", 0);
+    D_0001D998 = func_00002750((s32) "flash0:/kd/mpegbase.prx", 0);
+    temp_v0 = func_00002750((s32) "flash0:/kd/mpeg_vsh.prx", 0);
+    D_0001D99C = temp_v0;
+    if (temp_v0 == 0) {
+
+    } else {
+        sceMpegInit();
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/vshmain", func_00002950);
 #endif
 
@@ -2322,11 +2341,7 @@ s32 func_0000966C(void) {
 INCLUDE_RODATA("nonmatchings/vshmain", D_00028B90);
 #endif
 
-#if FW_VERSION >= 330 && FW_VERSION < 351
-INCLUDE_ASM("nonmatchings/vshmain", func_00009704);
-#endif
-
-#if (FW_VERSION >= 270 && FW_VERSION < 330) || FW_VERSION >= 351
+#if FW_VERSION >= 270
 s32 func_00009704(void) {
     s32 temp_v0;
 
@@ -2568,7 +2583,14 @@ void func_00002B14(void) {
 #endif
 
 #if FW_VERSION >= 330 && FW_VERSION < 350
-INCLUDE_ASM("nonmatchings/vshmain", vsh_78A67F41);
+void vsh_78A67F41(void) {
+    void *sp0;
+    _ZN3vsh9PowerLockC1Ei(&sp0, 0);
+    func_000096A8();
+    sceVshBridge_4EC06FA4(1);
+    func_00009704();
+    _ZN3vsh9PowerLockD1Ev(&sp0);
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 330
@@ -2626,11 +2648,7 @@ void func_00009908(void) {
 }
 #endif
 
-#if FW_VERSION == 350
-INCLUDE_ASM("nonmatchings/vshmain", func_0000994C);
-#endif
-
-#if FW_VERSION >= 351
+#if FW_VERSION >= 350
 void func_0000994C(void) {
     void *sp0;
     _ZN3vsh9PowerLockC1Ei(&sp0, 0);
@@ -2726,11 +2744,7 @@ void vsh_8432F0B2(void) {
 }
 #endif
 
-#if FW_VERSION == 350
-INCLUDE_ASM("nonmatchings/vshmain", func_00009B04);
-#endif
-
-#if FW_VERSION >= 351
+#if FW_VERSION >= 350
 void func_00009B04(void) {
     void *sp0;
     _ZN3vsh9PowerLockC1Ei(&sp0, 0);
@@ -3552,7 +3566,28 @@ s32 func_00003A3C(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 102
+s32 func_00003A3C(void) {
+    s32 temp_v0;
+    s32 temp_v0_2;
+
+    temp_v0 = scePowerUnregitserCallback(0);
+    if (temp_v0 >= 0) {
+
+    } else {
+        sce_paf_private_printf("failed to unregister. 0x%x\n", temp_v0);
+    }
+    temp_v0_2 = sceKernelDeleteCallback(D_0001DAAC);
+    if (temp_v0_2 >= 0) {
+
+    } else {
+        sce_paf_private_printf("failed to detete callback. 0x%x\n", temp_v0_2);
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/vshmain", func_00003A3C);
 #endif
 
@@ -3634,7 +3669,28 @@ s32 func_00003AA8(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 330 && FW_VERSION < 350
+#if FW_VERSION == 330
+s32 func_0000B89C(void) {
+    s32 temp_v0;
+    s32 temp_v0_2;
+
+    temp_v0 = scePowerUnregisterCallback(0);
+    if (temp_v0 >= 0) {
+
+    } else {
+        sce_paf_private_printf("failed to unregister. 0x%x\n", temp_v0);
+    }
+    temp_v0_2 = sceKernelDeleteCallback(D_0003A230);
+    if (temp_v0_2 >= 0) {
+
+    } else {
+        sce_paf_private_printf("failed to detete callback. 0x%x\n", temp_v0_2);
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 340
 INCLUDE_ASM("nonmatchings/vshmain", func_0000B89C);
 #endif
 
@@ -3903,19 +3959,7 @@ INCLUDE_RODATA("nonmatchings/vshmain", D_000292E4);
 INCLUDE_RODATA("nonmatchings/vshmain", D_000292F0);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 350
-INCLUDE_ASM("nonmatchings/vshmain", func_0000BB08);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshmain", func_00003B88);
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain", func_00003D54);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 func_0000BB08(void *arg0) {
     s32 temp_v0;
     s32 var_v0;
@@ -3930,6 +3974,18 @@ s32 func_0000BB08(void *arg0) {
     }
     return var_v0;
 }
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 350
+INCLUDE_ASM("nonmatchings/vshmain", func_0000BB08);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/vshmain", func_00003B88);
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/vshmain", func_00003D54);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -4220,11 +4276,7 @@ INCLUDE_RODATA("nonmatchings/vshmain", D_0002967C);
 INCLUDE_ASM("nonmatchings/vshmain", func_0000CBFC);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain", func_00004378);
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_00004378(void) {
     s32 var_s0;
 
@@ -4234,9 +4286,7 @@ s32 func_00004378(void) {
     }
     return var_s0;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/vshmain", func_000043B0);
 #endif
 
@@ -4735,11 +4785,7 @@ void func_0000F05C(void) {
 }
 #endif
 
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/vshmain", func_0000EB4C);
-#endif
-
-#if FW_VERSION >= 250
+#if FW_VERSION >= 201
 s32 func_0000EB4C(void) {
     vshCtrlReadBufferPositive(&D_00030884, 1);
     D_00030894 = M2C_FIELD(&D_00030884, s32 *, 4);
@@ -4882,16 +4928,16 @@ void func_0000EC64(void) {
 void func_0000EC84(void) {
     func_0000EBE4(0, 0xFFFF);
 }
-
-INCLUDE_ASM("nonmatchings/vshmain", func_0000ECA4);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 void func_0000ECA4(s32 arg0) {
     _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x80004, (s32) &func_0000FBA8, 0);
     _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10001, (s32) &func_0000FE28, 0);
     _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x80003, (s32) &func_0000FC30, 0);
 }
+#else
+INCLUDE_ASM("nonmatchings/vshmain", func_0000ECA4);
 #endif
 
 #if FW_VERSION >= 350
@@ -7049,13 +7095,7 @@ void func_00009100(M2C_UNK **arg0) {
     *arg0 = &D_0002A540;
     _ZdlPv((s32) arg0);
 }
-#endif
-
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/vshmain", func_00014610);
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 350
+#else
 void func_00014610(M2C_UNK **arg0) {
     *arg0 = &D_0002A540;
     _ZdlPv((s32) arg0);
@@ -9614,13 +9654,7 @@ void func_0000F6B0(M2C_UNK **arg0) {
     *arg0 = &D_0002ABF0;
     _ZdlPv((s32) arg0);
 }
-#endif
-
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/vshmain", func_0001DB5C);
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 350
+#else
 void func_0001DB5C(M2C_UNK **arg0) {
     *arg0 = &D_0002ABF0;
     _ZdlPv((s32) arg0);
@@ -11327,7 +11361,63 @@ s32 func_000139D0(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 102
+s32 func_000139D0(void) {
+    s32 temp_s0;
+    s32 temp_s0_2;
+    s32 temp_s0_3;
+    s32 temp_s0_4;
+    s32 temp_v0;
+    s32 var_s2;
+
+    var_s2 = 0;
+    if (D_0001DFC4 == 1) {
+        temp_v0 = sceNetAdhocctlTerm();
+        var_s2 = temp_v0;
+        if (temp_v0 == 0) {
+
+        } else {
+            sce_paf_private_printf("sceNetAdhocctlTerm() failed. ret = %d\n", temp_v0);
+        }
+        temp_s0 = D_0001DFEC;
+        if (temp_s0 == 0) {
+
+        } else {
+            _ZN3paf6ModuleD1Ev(temp_s0);
+            _ZdlPv(temp_s0);
+        }
+        temp_s0_2 = D_0001DFF8;
+        D_0001DFEC = 0;
+        if (temp_s0_2 == 0) {
+
+        } else {
+            _ZN3paf6ModuleD1Ev(temp_s0_2);
+            _ZdlPv(temp_s0_2);
+        }
+        temp_s0_3 = D_0001DFF4;
+        D_0001DFF8 = 0;
+        if (temp_s0_3 == 0) {
+
+        } else {
+            _ZN3paf6ModuleD1Ev(temp_s0_3);
+            _ZdlPv(temp_s0_3);
+        }
+        temp_s0_4 = D_0001DFF0;
+        D_0001DFF4 = 0;
+        if (temp_s0_4 == 0) {
+            D_0001DFF0 = 0;
+        } else {
+            _ZN3paf6ModuleD1Ev(temp_s0_4);
+            _ZdlPv(temp_s0_4);
+            D_0001DFF0 = 0;
+        }
+    }
+    D_0001DFC4 -= 1;
+    return var_s2;
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/vshmain", func_000139D0);
 #endif
 
@@ -11387,7 +11477,63 @@ s32 func_000139D0(void) {
 }
 #endif
 
-#if FW_VERSION >= 330 && FW_VERSION < 351
+#if FW_VERSION == 330
+s32 func_00022FC4(void) {
+    s32 temp_s0;
+    s32 temp_s0_2;
+    s32 temp_s0_3;
+    s32 temp_s0_4;
+    s32 temp_v0;
+    s32 var_s2;
+
+    var_s2 = 0;
+    if (D_00031B40 == 1) {
+        temp_v0 = sceNetAdhocctlTerm();
+        var_s2 = temp_v0;
+        if (temp_v0 == 0) {
+
+        } else {
+            sce_paf_private_printf("sceNetAdhocctlTerm() failed. ret = %d\n", temp_v0);
+        }
+        temp_s0 = D_0003A7D0;
+        if (temp_s0 == 0) {
+
+        } else {
+            _ZN3paf6ModuleD1Ev(temp_s0);
+            _ZdlPv(temp_s0);
+        }
+        temp_s0_2 = D_0003A7DC;
+        D_0003A7D0 = 0;
+        if (temp_s0_2 == 0) {
+
+        } else {
+            _ZN3paf6ModuleD1Ev(temp_s0_2);
+            _ZdlPv(temp_s0_2);
+        }
+        temp_s0_3 = D_0003A7D8;
+        D_0003A7DC = 0;
+        if (temp_s0_3 == 0) {
+
+        } else {
+            _ZN3paf6ModuleD1Ev(temp_s0_3);
+            _ZdlPv(temp_s0_3);
+        }
+        temp_s0_4 = D_0003A7D4;
+        D_0003A7D8 = 0;
+        if (temp_s0_4 == 0) {
+            D_0003A7D4 = 0;
+        } else {
+            _ZN3paf6ModuleD1Ev(temp_s0_4);
+            _ZdlPv(temp_s0_4);
+            D_0003A7D4 = 0;
+        }
+    }
+    D_00031B40 -= 1;
+    return var_s2;
+}
+#endif
+
+#if FW_VERSION >= 340 && FW_VERSION < 351
 INCLUDE_ASM("nonmatchings/vshmain", func_00022FC4);
 #endif
 
@@ -12104,15 +12250,11 @@ void func_00023DDC(M2C_UNK **arg0) {
     func_0000E07C((u8 *) arg0 + 0x20);
 }
 
-#if FW_VERSION >= 102
-INCLUDE_ASM("nonmatchings/vshmain", func_00023E04);
-#else
 void func_00023E04(M2C_UNK **arg0) {
     *arg0 = &D_0002B928;
     func_0000E07C((u8 *) arg0 + 0x20);
     _ZdlPv((s32) arg0);
 }
-#endif
 
 #if FW_VERSION < 201
 s32 func_00014A3C(void *arg0) {
@@ -12172,17 +12314,11 @@ s32 func_00023E70(struct Unk_func_00023E70_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 350
-INCLUDE_ASM("nonmatchings/vshmain", func_00023E78);
-#endif
-
-#if FW_VERSION < 201
+#if FW_VERSION < 350
 void func_00023E78(void *arg0, s32 *arg1) {
     _ZN3paf4View8PageOpenEPKcii(M2C_FIELD(arg0, s32 *, 4), (s32) arg1, 0, 0);
 }
-#endif
-
-#if FW_VERSION >= 350
+#else
 void func_00023E78(void *arg0, s32 *arg1) {
     _ZN3paf4View8PageOpenEPKcii(M2C_FIELD(arg0, s32 *, 4), arg1, 0, 0);
 }
@@ -12200,29 +12336,15 @@ void func_00014AB4(void *arg0) {
 void func_00014AD0(void *arg0, s32 arg1) {
     _ZNK3paf4View8PageRootEPKc(M2C_FIELD(arg0, s32 *, 4), arg1);
 }
-#endif
-
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/vshmain", func_00023E9C);
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 350
+#else
 void func_00023E9C(struct Unk_func_00023E9C_0 *arg0) {
     _ZN3paf4View12PageActivateEPKc(arg0->unk4);
 }
-#endif
 
-#if FW_VERSION >= 201
 void func_00023EB8(struct Unk_func_00023EB8_0 *arg0) {
     _ZN3paf4View9PageCloseEPKc(arg0->unk4);
 }
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/vshmain", func_00023ED4);
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 350
 void func_00023ED4(struct Unk_func_00023ED4_0 *arg0, s32 arg1) {
     _ZNK3paf4View8PageRootEPKc(arg0->unk4, arg1);
 }
@@ -12566,7 +12688,9 @@ void func_00015254(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain", func_00015260);
+void func_00015260(s32 arg0) {
+    sce_paf_private_free(arg0);
+}
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
@@ -12915,11 +13039,7 @@ void * vsh::FixedAlloc::Instance() {
 }
 #endif
 
-#if FW_VERSION >= 330 && FW_VERSION < 351
-INCLUDE_ASM("nonmatchings/vshmain", func_000252DC);
-#endif
-
-#if FW_VERSION >= 351
+#if FW_VERSION >= 330
 void func_000252DC(void) {
     M2C_UNK *temp_s0;
     s32 temp_v0;
