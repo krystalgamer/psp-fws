@@ -257,7 +257,7 @@ INCLUDE_ASM("nonmatchings/iofilemgr", sceIoReopen);
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 271
-INCLUDE_RODATA("nonmatchings/iofilemgr", D_00004894);
+INCLUDE_RODATA("nonmatchings/iofilemgr", g_ioOverrangeFmt);
 #endif
 
 #if FW_VERSION >= 270 && FW_VERSION < 282
@@ -276,9 +276,11 @@ INCLUDE_RODATA("nonmatchings/iofilemgr", D_000044E0);
 INCLUDE_ASM("nonmatchings/iofilemgr", func_000000F8);
 
 INCLUDE_ASM("nonmatchings/iofilemgr", sceIoReopen);
+
+INCLUDE_RODATA("nonmatchings/iofilemgr", g_ioOverrangeFmt);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 250 && FW_VERSION < 271
 INCLUDE_RODATA("nonmatchings/iofilemgr", D_00004554);
 #endif
 
@@ -294,7 +296,7 @@ s32 sceIoDread(SceUID fd, SceIoDirent *dir) {
 
     oldK1 = shiftK1();
     if (k1IsUserMode() && (s32)dir < 0) {
-        Kprintf(D_00004554, "sceIoDread", dir);
+        Kprintf(g_ioOverrangeFmt, "sceIoDread", dir);
         setK1(oldK1);
         return 0x800200D3;
     }
@@ -431,7 +433,7 @@ s32 sceIoAddDrv(SceIoDeviceTable *drv) {
 
     oldK1 = shiftK1();
     if (k1IsUserMode() && (s32)drv < 0) {
-        Kprintf(D_00004554, "sceIoAddDrv", drv);
+        Kprintf(g_ioOverrangeFmt, "sceIoAddDrv", drv);
         setK1(oldK1);
         return 0x800200D3;
     }
@@ -1055,17 +1057,33 @@ s32 sceIoChstat(const char *file, SceIoStat *stat, u32 bits) {
 }
 #endif
 
-#if FW_VERSION >= 250 && FW_VERSION < 282
+#if FW_VERSION >= 250 && FW_VERSION < 270
+s32 sceIoSync(const char *device, u32 unk) {
+    u32 oldK1 = shiftK1();
+    s32 ret;
+    if (k1IsUserMode() && (s32)device < 0) {
+        Kprintf(g_ioOverrangeFmt, "sceIoSync", device);
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    ret = func_0000098C(device, 0x100, &unk, 4, NULL, 0);
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 270 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/iofilemgr", sceIoSync);
 #endif
 
 /* 2.01+: moved after sceIoChstat, checks the user pointer itself and calls the devctl body */
+
 #if FW_VERSION == 201
 s32 sceIoSync(const char *device, u32 unk) {
     u32 oldK1 = shiftK1();
     s32 ret;
     if (k1IsUserMode() && (s32)device < 0) {
-        Kprintf(D_00004554, "sceIoSync", device);
+        Kprintf(g_ioOverrangeFmt, "sceIoSync", device);
         setK1(oldK1);
         return 0x800200D3;
     }
@@ -1695,7 +1713,7 @@ SceUID do_open(const char *path, s32 flags, SceMode mode, s32 async) {
 
     oldK1 = shiftK1();
     if (k1IsUserMode() && (s32)path < 0) {
-        Kprintf(D_00004554, "do_open", path);
+        Kprintf(g_ioOverrangeFmt, "do_open", path);
         setK1(oldK1);
         return 0x800200D3;
     }
