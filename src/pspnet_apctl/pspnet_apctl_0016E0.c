@@ -68,7 +68,7 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if (FW_VERSION >= 150 && FW_VERSION < 201) || FW_VERSION >= 282
 s32 func_00002204(s32 connIndex) {
     SceNetApctlCtx *ctx = &D_00011DD4;
     s32 ret;
@@ -87,10 +87,6 @@ s32 func_00002204(s32 connIndex) {
 end:
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00002204);
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 282)
