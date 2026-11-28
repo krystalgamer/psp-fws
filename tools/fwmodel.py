@@ -247,3 +247,84 @@ def dedupe(entries):
             seen.setdefault(key, []).append(j)
         ents = merge(ents)
     return ents
+
+
+def simplify_fw(text, versions):
+    """TEXT (e.g. a function body) for a block compiled only by VERSIONS: every `#if FW_VERSION` chain inside
+    whose branch is the same for all of them is replaced by that branch; branches none of them takes are
+    dropped. Other preprocessor blocks are kept (their contents simplified too)."""
+    vs = sorted(versions)
+    lines = text.splitlines(keepends=True)
+    pos = [0]
+    kw_re = re.compile(r"^\s*#\s*(if|ifdef|ifndef|elif|else|endif)\b(.*)$")
+
+    def parse(stop):
+        out = []
+        while pos[0] < len(lines):
+            l = lines[pos[0]]
+            m = kw_re.match(l.rstrip("\n"))
+            if m and m[1] in stop:
+                return out
+            pos[0] += 1
+            if m and m[1] in ("if", "ifdef", "ifndef"):
+                fwc = m[1] == "if" and "FW_VERSION" in m[2]
+                branches = [(m[2].strip() if m[1] == "if" else None, l, parse(("elif", "else", "endif")))]
+                while True:
+                    if pos[0] >= len(lines):
+                        raise ValueError("unterminated #if")
+                    l2 = lines[pos[0]]
+                    m2 = kw_re.match(l2.rstrip("\n"))
+                    pos[0] += 1
+                    if m2[1] == "endif":
+                        out.append(("chain", fwc, branches, l2))
+                        break
+                    if m2[1] == "elif" and "FW_VERSION" not in m2[2]:
+                        fwc = False
+                    branches.append((m2[2].strip() if m2[1] == "elif" else "1", l2, parse(("elif", "else", "endif"))))
+                continue
+            out.append(l)
+        return out
+
+    def taken(branches, v):
+        for i, (cond, _, _) in enumerate(branches):
+            if cond == "1" or evaluate(cond, v):
+                return i
+        return None
+
+    def emit(nodes):
+        s = ""
+        for n in nodes:
+            if isinstance(n, str):
+                s += n
+                continue
+            _, fwc, branches, endl = n
+            if not fwc:
+                s += "".join(hdr + emit(body) for _, hdr, body in branches) + endl
+                continue
+            try:
+                picks = {v: taken(branches, v) for v in vs}
+            except ValueError:
+                s += "".join(hdr + emit(body) for _, hdr, body in branches) + endl
+                continue
+            used = sorted({p for p in picks.values() if p is not None})
+            if len(set(picks.values())) == 1:
+                p = next(iter(picks.values()))
+                if p is not None:
+                    s += emit(branches[p][2])
+                continue
+            kept = [b for i, b in enumerate(branches) if i in used]
+            for j, (cond, hdr, body) in enumerate(kept):
+                if j == 0:
+                    hdr = re.sub(r"#\s*(?:elif|else)\b.*", f"#if {cond}" if cond != "1" else "#if 1", hdr, count=1) \
+                        if not re.match(r"\s*#\s*if\b", hdr) else hdr
+                s += hdr + emit(body)
+            s += endl
+        return s
+
+    try:
+        tree = parse(())
+        if pos[0] < len(lines):
+            return text  # a stray #elif/#else/#endif: leave the text alone
+        return emit(tree)
+    except (ValueError, TypeError):
+        return text
