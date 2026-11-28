@@ -12,6 +12,28 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
+namespace vsh {
+class MessageDialog {
+public:
+    int HideDelete();
+};
+}
+extern "C++" {
+namespace vsh {
+    int ShowButtonNavigation_Back(bool);
+    int ShowButtonNavigation_Enter(bool);
+}
+}
+namespace paf {
+class PhApplication {
+public:
+    static int FinishDispList();
+    static int StartDispList();
+};
+}
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_0002AAF0 is data (vptr = label - 8 + 8) */
 class Class_0002AAF0 {
 public:
@@ -1510,6 +1532,27 @@ struct Unk_vt_func_00026300_temp_a0 {
     M2C_UNK (*unk58)(void **);
 };
 
+#ifndef __cplusplus
+typedef struct Class_0002AAF0 Class_0002AAF0;
+typedef struct Class_0002C150 Class_0002C150;
+typedef struct MessageDialog MessageDialog;
+typedef struct PhApplication PhApplication;
+struct Class_0002AAF0 {
+    void *vptr;
+};
+struct Class_0002C150 {
+    void *vptr;
+    u8 pad4[0x8];
+    s8 unkC;
+};
+struct MessageDialog {
+    void *vptr;
+};
+struct PhApplication {
+    void *vptr;
+};
+#endif
+
 extern s8 D_00024834;
 extern s8 D_00024835;
 extern s32 D_00024838;
@@ -1593,29 +1636,13 @@ void _ZN14Class_0002C150C2Ev(M2C_UNK **arg0);
 void _ZN14Class_0002C150D0Ev(M2C_UNK **arg0);
 void _ZN14Class_0002C150D1Ev(M2C_UNK **arg0);
 s32 _ZN14Class_0002C150D2Ev(void *self);
-M2C_UNK _ZN3paf13PhApplication13StartDispListEv(void);
-M2C_UNK _ZN3paf13PhApplication14FinishDispListEv(void);
-M2C_UNK _ZN3paf4View12PageActivateEPKc(s32, M2C_UNK *);
-s32 _ZN3paf4View4FindEPKc(M2C_UNK *);
-M2C_UNK _ZN3paf4View8PageOpenEPKcii(s32, M2C_UNK *, M2C_UNK, M2C_UNK);
-M2C_UNK _ZN3paf6ModuleD1Ev(s32);
 M2C_UNK _ZN3paf9PhSRender8SetStyleEiRK4vec4(s32);
 M2C_UNK _ZN3paf9PhSRender8SetStyleEif(s32);
 M2C_UNK _ZN3paf9PhSRender8SetStyleEii(s32);
-M2C_UNK _ZN3vsh13MessageDialog10HideDeleteEv(s32);
-s8 _ZN3vsh25ShowButtonNavigation_BackEb(M2C_UNK);
-s8 _ZN3vsh26ShowButtonNavigation_EnterEb(M2C_UNK);
-M2C_UNK _ZN3vsh9PowerLockC1Ei(s32, M2C_UNK);
-void *_ZNK3paf4View12GetInterfaceEi(s32, M2C_UNK);
-s32 _ZNK3paf4View8PageRootEPKc(s32, M2C_UNK *);
 M2C_UNK _ZNK3paf9PhSRender8GetStyleEiR4vec4(s32);
 M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRb(s32);
 M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRf(s32);
 M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRi(s32);
-M2C_UNK _ZdaPv(s32);
-M2C_UNK _ZdlPv(s32);
-s32 _Znaj(s32);
-s32 _Znwj(M2C_UNK);
 void func_0000018C(void);
 void func_0000018C_v310(void);
 void func_0000018C_v311(void);

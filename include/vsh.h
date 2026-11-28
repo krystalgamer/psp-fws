@@ -19,6 +19,11 @@ public:
     s32 IsOpen();
 };
 
+class PowerLock {
+public:
+    PowerLock(int);
+};
+
 } // namespace vsh
 
 #endif /* __cplusplus */

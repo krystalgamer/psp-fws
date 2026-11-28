@@ -209,8 +209,8 @@ INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_000132B8);
 INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_00013328);
 
 void func_00013398(void) {
-    _ZN3paf13PhApplication14FinishDispListEv();
-    _ZN3paf13PhApplication13StartDispListEv();
+    paf::PhApplication::FinishDispList();
+    paf::PhApplication::StartDispList();
 }
 
 INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_000133BC);
@@ -252,7 +252,7 @@ INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_000139C4);
 #else
 void func_000139C4(M2C_UNK **arg0) {
     *arg0 = &D_0002A9D0;
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
@@ -273,7 +273,7 @@ INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_00013A34);
 #if FW_VERSION == 352
 void func_000139FC(M2C_UNK **arg0) {
     *arg0 = &D_0002A9C0;
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 
 void func_00013A24(M2C_UNK **arg0) {
@@ -282,7 +282,7 @@ void func_00013A24(M2C_UNK **arg0) {
 
 void func_00013A34(M2C_UNK **arg0) {
     *arg0 = &D_0002A9A8;
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #else
 INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_00013A5C);
@@ -301,7 +301,7 @@ INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_00013A78);
 void func_00013A78(struct Unk_func_00013A78_0 *arg0) {
     arg0->unk0 = &D_0002A910;
     arg0->unk8 = &D_0002A9C0;
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 

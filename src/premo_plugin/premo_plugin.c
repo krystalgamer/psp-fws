@@ -422,9 +422,9 @@ void func_000004C8(s32 arg0) {
 
     } else {
         sceVshCommonUtil_622815DD(&D_00026FEC, &func_00000320);
-        if (_ZNK3paf4View8PageRootEPKc(M2C_FIELD(func_00002478(), s32 *, 0x20), &D_000291A8) == 0) {
-            _ZN3paf4View8PageOpenEPKcii(arg0, &D_000291A8, 0, 0);
-            _ZN3paf4View12PageActivateEPKc(arg0, &D_000291A8);
+        if (((s32) ((paf::View *) (M2C_FIELD(func_00002478(), s32 *, 0x20)))->paf::View::PageRoot((char const*) (&D_000291A8))) == 0) {
+            ((paf::View *) (arg0))->paf::View::PageOpen((char const*) (&D_000291A8), 0, 0);
+            ((paf::View *) (arg0))->paf::View::PageActivate((char const*) (&D_000291A8));
         }
     }
 }
@@ -941,7 +941,7 @@ INCLUDE_ASM("nonmatchings/premo_plugin", func_00002000);
 void func_00002000(M2C_UNK **arg0) {
     *arg0 = &D_00029720;
     func_000141F0((s32) arg0);
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
@@ -1243,14 +1243,14 @@ void func_00001F34(void *arg0) {
 
     temp_s0 = M2C_FIELD(arg0, s32 *, 0x68);
     if (temp_s0 != 0) {
-        _ZN3paf6ModuleD1Ev(temp_s0);
-        _ZdlPv(temp_s0);
+        ((paf::Module *) (temp_s0))->paf::Module::~Module();
+        operator delete((void *) (temp_s0));
         M2C_FIELD(arg0, s32 *, 0x68) = 0;
     }
     temp_s0_2 = M2C_FIELD(arg0, s32 *, 0x6C);
     if (temp_s0_2 != 0) {
-        _ZN3paf6ModuleD1Ev(temp_s0_2);
-        _ZdlPv(temp_s0_2);
+        ((paf::Module *) (temp_s0_2))->paf::Module::~Module();
+        operator delete((void *) (temp_s0_2));
         M2C_FIELD(arg0, s32 *, 0x6C) = 0;
     }
 }
@@ -2186,14 +2186,14 @@ void func_00003988(struct Unk_func_00003988_0 *arg0) {
 
     temp_s0 = arg0->unk258;
     if (temp_s0 != 0) {
-        _ZN3paf6ModuleD1Ev(temp_s0);
-        _ZdlPv(temp_s0);
+        ((paf::Module *) (temp_s0))->paf::Module::~Module();
+        operator delete((void *) (temp_s0));
         arg0->unk258 = 0;
     }
     temp_s0_2 = arg0->unk25C;
     if (temp_s0_2 != 0) {
-        _ZN3paf6ModuleD1Ev(temp_s0_2);
-        _ZdlPv(temp_s0_2);
+        ((paf::Module *) (temp_s0_2))->paf::Module::~Module();
+        operator delete((void *) (temp_s0_2));
         arg0->unk25C = 0;
     }
 }
@@ -2304,24 +2304,24 @@ void func_000048EC(struct Unk_func_000048EC_0 *arg0) {
 
     temp_v0 = arg0->unk24;
     if (temp_v0 != 0) {
-        _ZdaPv(temp_v0);
+        operator delete[]((void *) (temp_v0));
         arg0->unk24 = 0;
     }
     temp_v0_2 = arg0->unk2C;
     if (temp_v0_2 != 0) {
-        _ZdaPv(temp_v0_2);
+        operator delete[]((void *) (temp_v0_2));
         arg0->unk2C = 0;
     }
     temp_s0 = arg0->unk108;
     if (temp_s0 != 0) {
-        _ZN3paf6ModuleD1Ev(temp_s0);
-        _ZdlPv(temp_s0);
+        ((paf::Module *) (temp_s0))->paf::Module::~Module();
+        operator delete((void *) (temp_s0));
         arg0->unk108 = 0;
     }
     temp_s0_2 = arg0->unk104;
     if (temp_s0_2 != 0) {
-        _ZN3paf6ModuleD1Ev(temp_s0_2);
-        _ZdlPv(temp_s0_2);
+        ((paf::Module *) (temp_s0_2))->paf::Module::~Module();
+        operator delete((void *) (temp_s0_2));
         arg0->unk104 = 0;
     }
     func_00004CF8(arg0);
@@ -2335,24 +2335,24 @@ void func_0000499C(struct Unk_func_0000499C_0 *arg0) {
 
     temp_v0 = arg0->unk24;
     if (temp_v0 != 0) {
-        _ZdaPv(temp_v0);
+        operator delete[]((void *) (temp_v0));
         arg0->unk24 = 0;
     }
     temp_v0_2 = arg0->unk2C;
     if (temp_v0_2 != 0) {
-        _ZdaPv(temp_v0_2);
+        operator delete[]((void *) (temp_v0_2));
         arg0->unk2C = 0;
     }
     temp_s0 = arg0->unk108;
     if (temp_s0 != 0) {
-        _ZN3paf6ModuleD1Ev(temp_s0);
-        _ZdlPv(temp_s0);
+        ((paf::Module *) (temp_s0))->paf::Module::~Module();
+        operator delete((void *) (temp_s0));
         arg0->unk108 = 0;
     }
     temp_s0_2 = arg0->unk104;
     if (temp_s0_2 != 0) {
-        _ZN3paf6ModuleD1Ev(temp_s0_2);
-        _ZdlPv(temp_s0_2);
+        ((paf::Module *) (temp_s0_2))->paf::Module::~Module();
+        operator delete((void *) (temp_s0_2));
         arg0->unk104 = 0;
     }
     func_00004CF8(arg0);

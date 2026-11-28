@@ -81,8 +81,8 @@ void func_00009840(struct Unk_func_00009840_0 *arg0) {
     s32 temp_v0;
 
     if (arg0->unk10 == 0) {
-        temp_v0 = _Znwj(4);
-        _ZN3vsh9PowerLockC1Ei(temp_v0, 0);
+        temp_v0 = ((s32) operator new((unsigned int) (4)));
+        new ((void *) (temp_v0)) vsh::PowerLock(0);
         arg0->unk10 = temp_v0;
     }
 }
@@ -211,7 +211,7 @@ void func_00009CA4(s32 arg0) {
     } else {
         ((M2C_UNK (*)()) D_0002CB40)();
     }
-    temp_v0 = _ZNK3paf4View12GetInterfaceEi(arg0, 1);
+    temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
     if (temp_v0 != NULL) {
         temp_v0->unk10(func_00009C5C);
     }
@@ -328,7 +328,7 @@ void func_0000A91C(struct Unk_func_0000A91C_0 *arg0) {
 
     temp_v0 = arg0->unk8;
     if (temp_v0 != 0) {
-        _ZN3vsh13MessageDialog10HideDeleteEv(temp_v0);
+        ((vsh::MessageDialog *) (temp_v0))->vsh::MessageDialog::HideDelete();
         arg0->unk8 = 0;
     }
 }
@@ -340,7 +340,7 @@ void func_0000A91C(struct Unk_func_0000A91C_0 *arg0) {
 
     temp_v0 = M2C_FIELD(arg0, s32 *, 0x10);
     if (temp_v0 != 0) {
-        _ZN3vsh13MessageDialog10HideDeleteEv(temp_v0);
+        ((vsh::MessageDialog *) (temp_v0))->vsh::MessageDialog::HideDelete();
         M2C_FIELD(arg0, s32 *, 0x10) = 0;
     }
 }
@@ -440,7 +440,7 @@ INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_0000B6A0);
 void func_0000B6A0(struct Unk_func_0000B6A0_0 *arg0) {
     arg0->unk0 = &D_0002A310;
     sceKernelDeleteSema(arg0->unk4);
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
@@ -584,7 +584,7 @@ INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_0000C928);
 
 #if FW_VERSION == 352
 void func_0000C928(void) {
-    _ZN3vsh26ShowButtonNavigation_EnterEb(0);
+    vsh::ShowButtonNavigation_Enter((bool) 0);
     sceVshCommonGui_891DD627(0);
     if (func_000019A0() != 0) {
 
@@ -683,8 +683,8 @@ INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_0000D3F8);
 #if FW_VERSION < 330
 void func_00008B3C(void) {
     D_00027164 = func_00004A1C(func_00002478(), 1, 4);
-    D_00027160 = _ZN3vsh26ShowButtonNavigation_EnterEb(1);
-    D_00027161 = _ZN3vsh25ShowButtonNavigation_BackEb(1);
+    D_00027160 = ((s8) vsh::ShowButtonNavigation_Enter((bool) 1));
+    D_00027161 = ((s8) vsh::ShowButtonNavigation_Back((bool) 1));
 }
 #endif
 
@@ -830,7 +830,7 @@ void func_0000D8D4(void) {
     if (M2C_FIELD(temp_v0, u8 *, 0x274) == 0) {
         if (func_000019A0() == 0) {
             temp_s0 = func_00009A08();
-            if (_ZN3paf4View4FindEPKc(&D_0002A44C) != 0) {
+            if (((s32) paf::View::Find((char const*) (&D_0002A44C))) != 0) {
                 func_00009380();
                 func_0000A008((s32) temp_s0, 0, (s32) &func_0000D9E8);
                 func_000093BC();
@@ -1153,8 +1153,8 @@ void func_0000F9B8(void) {
 
 #if FW_VERSION < 330
 void func_0000F9B8(void) {
-    _ZN3vsh26ShowButtonNavigation_EnterEb(1);
-    _ZN3vsh25ShowButtonNavigation_BackEb(1);
+    vsh::ShowButtonNavigation_Enter((bool) 1);
+    vsh::ShowButtonNavigation_Back((bool) 1);
 }
 #endif
 
@@ -1206,7 +1206,7 @@ INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_0000A074);
 
 #if FW_VERSION < 330
 void func_000092EC(void) {
-    _ZN3vsh25ShowButtonNavigation_BackEb(1);
+    vsh::ShowButtonNavigation_Back((bool) 1);
 }
 #endif
 
@@ -1349,8 +1349,8 @@ void func_00010CC4(void) {
 
 #if FW_VERSION < 330
 void func_00010CCC(void) {
-    _ZN3vsh26ShowButtonNavigation_EnterEb(1);
-    _ZN3vsh25ShowButtonNavigation_BackEb(1);
+    vsh::ShowButtonNavigation_Enter((bool) 1);
+    vsh::ShowButtonNavigation_Back((bool) 1);
 }
 #endif
 
@@ -1414,8 +1414,8 @@ INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_00010F44);
 void func_00010F44(void) {
     func_00004D0C(func_00002478());
     func_00004E04(1);
-    _ZN3vsh26ShowButtonNavigation_EnterEb(0);
-    _ZN3vsh25ShowButtonNavigation_BackEb(0);
+    vsh::ShowButtonNavigation_Enter((bool) 0);
+    vsh::ShowButtonNavigation_Back((bool) 0);
 }
 #endif
 
@@ -1427,7 +1427,7 @@ void func_00010F44(void) {
     func_00008538(temp_v0 + 4);
     func_00006E3C(temp_v0, 6);
     func_00008854(1);
-    _ZN3vsh26ShowButtonNavigation_EnterEb(0);
+    vsh::ShowButtonNavigation_Enter((bool) 0);
     sceVshCommonGui_891DD627(0);
 }
 #endif
