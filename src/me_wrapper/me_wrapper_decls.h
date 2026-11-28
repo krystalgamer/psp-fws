@@ -7,6 +7,7 @@
 extern s32 D_000019F0;
 extern s32 D_00001A30;
 extern s32 D_00001F60;
+extern s32 D_000020A0;
 
 s32 func_00001070(void);
 M2C_UNK sceKernelRegisterSysEventHandler(M2C_UNK *);
