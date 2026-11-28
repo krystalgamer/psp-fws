@@ -3011,32 +3011,86 @@ struct Unk_vt_scePaf_C2E4423A_temp_v1 {
 typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
-typedef struct Class_000D0798 {
+typedef struct Class_000D0798 Class_000D0798;
+typedef struct Class_000D1E30 Class_000D1E30;
+typedef struct Class_000D1E74 Class_000D1E74;
+typedef struct Class_000D1EB0 Class_000D1EB0;
+typedef struct Class_000D1ED8 Class_000D1ED8;
+typedef struct Class_000D75B0 Class_000D75B0;
+typedef struct Class_000D8188 Class_000D8188;
+typedef struct Class_000D8898 Class_000D8898;
+typedef struct Class_000D8BF8 Class_000D8BF8;
+typedef struct Class_000DAFE8 Class_000DAFE8;
+typedef struct Class_000DB140 Class_000DB140;
+typedef struct Class_000FF5D8 Class_000FF5D8;
+typedef struct Cond Cond;
+typedef struct CriticalSection CriticalSection;
+typedef struct Framework Framework;
+typedef struct Image Image;
+typedef struct MiconPointee MiconPointee;
+typedef struct PSJSContext PSJSContext;
+typedef struct PSJSError PSJSError;
+typedef struct PSJSExec PSJSExec;
+typedef struct PSJSHeap PSJSHeap;
+typedef struct PSJSObject PSJSObject;
+typedef struct PSJSPage PSJSPage;
+typedef struct PSJSPageTable PSJSPageTable;
+typedef struct PSJSValue PSJSValue;
+typedef struct PSJSValueImpl PSJSValueImpl;
+typedef struct PhAppear PhAppear;
+typedef struct PhApplication PhApplication;
+typedef struct PhButton PhButton;
+typedef struct PhClock PhClock;
+typedef struct PhHandler PhHandler;
+typedef struct PhIPAddr PhIPAddr;
+typedef struct PhInfoList PhInfoList;
+typedef struct PhItemSpin PhItemSpin;
+typedef struct PhLabelText PhLabelText;
+typedef struct PhList PhList;
+typedef struct PhMenuList PhMenuList;
+typedef struct PhMicon PhMicon;
+typedef struct PhModel PhModel;
+typedef struct PhNumSpin PhNumSpin;
+typedef struct PhPlane PhPlane;
+typedef struct PhProgress PhProgress;
+typedef struct PhSRender PhSRender;
+typedef struct PhScene PhScene;
+typedef struct PhScroll PhScroll;
+typedef struct PhSpin PhSpin;
+typedef struct PhText PhText;
+typedef struct PhXmBar PhXmBar;
+typedef struct PhXmItem PhXmItem;
+typedef struct PhXmList PhXmList;
+typedef struct SurfaceBase SurfaceBase;
+typedef struct Thread Thread;
+typedef struct psjsname_impl psjsname_impl;
+typedef struct psjsstring_impl psjsstring_impl;
+struct Class_000D0798 {
     void *vptr;
     s32 unk4;
-} Class_000D0798;
-typedef struct Class_000D1E30 {
+};
+struct Class_000D1E30 {
     void *vptr;
     s32 unk4;
-} Class_000D1E30;
-typedef struct Class_000D1E74 {
+};
+struct Class_000D1E74 {
     void *vptr;
     s32 unk4;
-} Class_000D1E74;
-typedef struct Class_000D1EB0 {
+};
+struct Class_000D1EB0 {
     void *vptr;
     s32 unk4;
-} Class_000D1EB0;
-typedef struct Class_000D1ED8 {
+};
+struct Class_000D1ED8 {
     void *vptr;
-} Class_000D1ED8;
-typedef struct Class_000D75B0 {
+};
+struct Class_000D75B0 {
     void *vptr;
-} Class_000D75B0;
-typedef struct Class_000D8188 {
+};
+struct Class_000D8188 {
     void *vptr;
-} Class_000D8188;
-typedef struct Class_000D8898 {
+};
+struct Class_000D8898 {
     void *vptr;
     u8 pad4[0x1D0];
     s32 unk1D4;
@@ -3045,8 +3099,8 @@ typedef struct Class_000D8898 {
     s32 unk1EC;
     u8 pad1F0[0x141];
     u8 unk331;
-} Class_000D8898;
-typedef struct Class_000D8BF8 {
+};
+struct Class_000D8BF8 {
     void *vptr;
     u8 pad4[0x1D0];
     s32 unk1D4;
@@ -3059,144 +3113,144 @@ typedef struct Class_000D8BF8 {
     s8 unk6C8;
     u8 pad6C9[0x37];
     void **unk700;
-} Class_000D8BF8;
-typedef struct Class_000DAFE8 {
+};
+struct Class_000DAFE8 {
     void *vptr;
     u32 unk4;
-} Class_000DAFE8;
-typedef struct Class_000DB140 {
+};
+struct Class_000DB140 {
     void *vptr;
-} Class_000DB140;
-typedef struct Class_000FF5D8 {
+};
+struct Class_000FF5D8 {
     void *vptr;
     s32 unk4;
-} Class_000FF5D8;
-typedef struct Cond {
+};
+struct Cond {
     void *vptr;
-} Cond;
-typedef struct CriticalSection {
+};
+struct CriticalSection {
     void *vptr;
-} CriticalSection;
-typedef struct Framework {
+};
+struct Framework {
     void *vptr;
-} Framework;
-typedef struct Image {
+};
+struct Image {
     void *vptr;
-} Image;
-typedef struct MiconPointee {
+};
+struct MiconPointee {
     void *vptr;
-} MiconPointee;
-typedef struct PSJSContext {
+};
+struct PSJSContext {
     void *vptr;
-} PSJSContext;
-typedef struct PSJSError {
+};
+struct PSJSError {
     void *vptr;
-} PSJSError;
-typedef struct PSJSExec {
+};
+struct PSJSExec {
     void *vptr;
-} PSJSExec;
-typedef struct PSJSHeap {
+};
+struct PSJSHeap {
     void *vptr;
-} PSJSHeap;
-typedef struct PSJSObject {
+};
+struct PSJSObject {
     void *vptr;
-} PSJSObject;
-typedef struct PSJSPage {
+};
+struct PSJSPage {
     void *vptr;
-} PSJSPage;
-typedef struct PSJSPageTable {
+};
+struct PSJSPageTable {
     void *vptr;
-} PSJSPageTable;
-typedef struct PSJSValue {
+};
+struct PSJSValue {
     void *vptr;
-} PSJSValue;
-typedef struct PSJSValueImpl {
+};
+struct PSJSValueImpl {
     void *vptr;
-} PSJSValueImpl;
-typedef struct PhAppear {
+};
+struct PhAppear {
     void *vptr;
-} PhAppear;
-typedef struct PhApplication {
+};
+struct PhApplication {
     void *vptr;
-} PhApplication;
-typedef struct PhButton {
+};
+struct PhButton {
     void *vptr;
-} PhButton;
-typedef struct PhClock {
+};
+struct PhClock {
     void *vptr;
-} PhClock;
-typedef struct PhHandler {
+};
+struct PhHandler {
     void *vptr;
-} PhHandler;
-typedef struct PhIPAddr {
+};
+struct PhIPAddr {
     void *vptr;
-} PhIPAddr;
-typedef struct PhInfoList {
+};
+struct PhInfoList {
     void *vptr;
-} PhInfoList;
-typedef struct PhItemSpin {
+};
+struct PhItemSpin {
     void *vptr;
-} PhItemSpin;
-typedef struct PhLabelText {
+};
+struct PhLabelText {
     void *vptr;
-} PhLabelText;
-typedef struct PhList {
+};
+struct PhList {
     void *vptr;
-} PhList;
-typedef struct PhMenuList {
+};
+struct PhMenuList {
     void *vptr;
-} PhMenuList;
-typedef struct PhMicon {
+};
+struct PhMicon {
     void *vptr;
-} PhMicon;
-typedef struct PhModel {
+};
+struct PhModel {
     void *vptr;
-} PhModel;
-typedef struct PhNumSpin {
+};
+struct PhNumSpin {
     void *vptr;
-} PhNumSpin;
-typedef struct PhPlane {
+};
+struct PhPlane {
     void *vptr;
-} PhPlane;
-typedef struct PhProgress {
+};
+struct PhProgress {
     void *vptr;
-} PhProgress;
-typedef struct PhSRender {
+};
+struct PhSRender {
     void *vptr;
-} PhSRender;
-typedef struct PhScene {
+};
+struct PhScene {
     void *vptr;
-} PhScene;
-typedef struct PhScroll {
+};
+struct PhScroll {
     void *vptr;
-} PhScroll;
-typedef struct PhSpin {
+};
+struct PhSpin {
     void *vptr;
-} PhSpin;
-typedef struct PhText {
+};
+struct PhText {
     void *vptr;
-} PhText;
-typedef struct PhXmBar {
+};
+struct PhXmBar {
     void *vptr;
-} PhXmBar;
-typedef struct PhXmItem {
+};
+struct PhXmItem {
     void *vptr;
-} PhXmItem;
-typedef struct PhXmList {
+};
+struct PhXmList {
     void *vptr;
-} PhXmList;
-typedef struct SurfaceBase {
+};
+struct SurfaceBase {
     void *vptr;
-} SurfaceBase;
-typedef struct Thread {
+};
+struct Thread {
     void *vptr;
-} Thread;
-typedef struct psjsname_impl {
+};
+struct psjsname_impl {
     void *vptr;
-} psjsname_impl;
-typedef struct psjsstring_impl {
+};
+struct psjsstring_impl {
     void *vptr;
-} psjsstring_impl;
+};
 #endif
 
 extern M2C_UNK D_000CE964;
@@ -3710,14 +3764,34 @@ M2C_UNK _ZN3paf7PhSText15SetColumnOffsetEf(s32);
 s32 _ZN3paf7PhScene10WidgetTypeEv(void);
 void _ZN3paf7PhXmBar10DeleteItemEiif(void);
 void _ZN3paf7PhXmBar10InsertItemEii(void);
+void _ZN3paf7PhXmBar10ScrollDownEfPNS_7PhEventE(void);
+void _ZN3paf7PhXmBar10ScrollLeftEfPNS_7PhEventE(void);
 void _ZN3paf7PhXmBar10SetListNumEi(void);
+void _ZN3paf7PhXmBar10WidgetTypeEv(void);
+void _ZN3paf7PhXmBar11ScrollRightEfPNS_7PhEventE(void);
+void _ZN3paf7PhXmBar11SetTopAlphaEfff(void);
 void _ZN3paf7PhXmBar11UpdateItemsEi(void);
 void _ZN3paf7PhXmBar12AnimIconPlayEiif(void);
 void _ZN3paf7PhXmBar12AnimIconStopEii(void);
 void _ZN3paf7PhXmBar13SetFocusIndexEii(void);
+void _ZN3paf7PhXmBar16SetOtherTopAlphaEfff(void);
+void _ZN3paf7PhXmBar16SetTopLabelAlphaEfff(void);
+void _ZN3paf7PhXmBar17SetOtherItemAlphaEfff(void);
+void _ZN3paf7PhXmBar19GetFocusedItemIndexEi(void);
 void _ZN3paf7PhXmBar6RedrawEii(void);
 void _ZN3paf7PhXmBar7CloseUpEiibbff(void);
+void _ZN3paf7PhXmBar7SetFadeEfff(void);
+void _ZN3paf7PhXmBar8CloseOffEiiff(void);
+void _ZN3paf7PhXmBar8HideFadeEff(void);
 void _ZN3paf7PhXmBar8IconMoveERK4vec4ffb(void);
+void _ZN3paf7PhXmBar8IconSizeEiiRK4vec4ff(void);
+void _ZN3paf7PhXmBar8ScrollUpEfPNS_7PhEventE(void);
+void _ZN3paf7PhXmBar8SelectInEfff(void);
+void _ZN3paf7PhXmBar8SetAlphaEfff(void);
+void _ZN3paf7PhXmBar8ShowFadeEff(void);
+void _ZN3paf7PhXmBar9HideLabelEiff(void);
+void _ZN3paf7PhXmBar9SelectOutEf(void);
+void _ZN3paf7PhXmBar9ShowLabelEiff(void);
 s32 _ZN3paf7Surface11GetPageSizeEii9ImageMode10ImageOrder(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void _ZN3paf7SurfacenwEj(void);
 void _ZN3paf8DateTime13SetDateFormatEPKw(s32 arg0);
@@ -3871,7 +3945,7 @@ void fixedtables(struct Unk_fixedtables_0 *arg0);
 void floorf(void);
 void free(void);
 M2C_UNK func_00000000(...);
-M2C_UNK func_00000648(M2C_UNK, M2C_UNK);
+s32 func_00000648(s32 arg0, s32 arg1);
 void func_00000950(struct Unk_func_00000950_0 *arg0);
 void func_00000960(struct Unk_func_00000960_0 *arg0);
 s32 func_00001118(struct Unk_func_00001118_0 *arg0);
@@ -3900,6 +3974,9 @@ s32 func_0000355C(s32, s32);
 M2C_UNK func_00003AEC(s32, s32);
 s32 func_00004EC0(s32, s32);
 s32 func_000053E4(s32);
+void func_00005570(s32 arg0, s32 arg1, s32 arg2);
+void func_000055A4(s32 arg0, s32 arg1, s32 arg2);
+s32 func_00005D80(s32, s32, s32);
 void func_00008D54(void);
 void func_00008E14(void);
 s32 func_00008EB8(void);
@@ -5673,6 +5750,7 @@ s32 scePaf_6141934B(struct Unk_scePaf_6141934B_0 *arg0, s32 arg1);
 void scePaf_6DD28F44(void);
 void scePaf_6DFFCAAE(void);
 void scePaf_7796B70B(void);
+void scePaf_78192717(void);
 s32 scePaf_78219D10(s32 arg0);
 void scePaf_86C87E62(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void scePaf_8D3EAEA3(s32 arg0);
