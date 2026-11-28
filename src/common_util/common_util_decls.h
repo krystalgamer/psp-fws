@@ -32,6 +32,13 @@ struct Unk_sceVshCommonUtil_98E57F6D_0 {
 
 typedef void (*func_ptr)(void);
 
+#ifndef __cplusplus
+typedef struct RebootLock RebootLock;
+struct RebootLock {
+    void *vptr;
+};
+#endif
+
 extern s32 D_000080C0;
 extern s32 D_000080C4;
 extern func_ptr D_000088E8[];
