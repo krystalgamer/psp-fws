@@ -100,7 +100,10 @@ def main():
             lines = "".join(e.text if e.text.endswith("\n") else e.text + "\n"
                             for e in FM.parse(owner.read_text(), fv) if vn in e.vers).splitlines(keepends=True)
             lines = [l for l in lines if not re.match(r"^#\s*(if|else|elif|endif)", l)]
-        first = next(i for i, l in enumerate(lines) if l.startswith(("INCLUDE_ASM", "INCLUDE_RODATA")) or re.match(r"^\w[\w \*]*\b\w+\(.*\)\s*\{$", l))
+        # the header (every compiler/cflags line, includes, file-scope declarations) ends before the first entry
+        # or version block: each new TU gets all of it
+        first = next(i for i, l in enumerate(lines) if l.startswith(("INCLUDE_ASM", "INCLUDE_RODATA"))
+                     or re.match(r"^#\s*if.*FW_VERSION", l) or re.match(r"^\w[\w \*]*\b\w+\(.*\)\s*\{$", l))
         header = lines[:first]
         starts = []
         for name, cflags in cut_list:
