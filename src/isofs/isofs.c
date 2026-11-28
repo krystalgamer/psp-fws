@@ -167,7 +167,28 @@ s32 func_00000494(IsofsUnit *unit, s32 count) {
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/isofs", func_00000440);
+s32 func_00000440(struct Unk_func_00000440_0 *arg0) {
+    s32 temp_v0;
+    s32 var_s1;
+    s32 var_s2;
+
+    var_s2 = 0;
+    if (arg0->unk50 != 0) {
+        var_s1 = 0;
+        do {
+            var_s2 += 1;
+            func_00000790(arg0->unk98 + var_s1 + 8);
+            var_s1 += 0x2C;
+        } while (var_s2 < (s32) arg0->unk50);
+    }
+    temp_v0 = SysMemForKernel_7B749390(arg0->unk40, arg0->unk98);
+    if (temp_v0 >= 0) {
+
+    } else {
+        Kprintf("%sERROR: %s: sceKernelFreeHeapMemory(%x)\n", &D_00005F30, "sceIsofsLbTerm", temp_v0);
+    }
+    return temp_v0;
+}
 #endif
 
 #if FW_VERSION >= 300
@@ -2230,11 +2251,7 @@ s32 func_000054D4(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 250 && FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/isofs", func_00005970);
-#endif
-
-#if FW_VERSION == 201
+#if FW_VERSION >= 201 && FW_VERSION < 271
 s32 func_00005970(s32 arg0) {
     s32 temp_s0;
     s32 var_v0;
