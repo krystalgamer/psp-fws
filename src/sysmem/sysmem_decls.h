@@ -107,6 +107,14 @@ typedef struct {
     struct SceSysmemMemoryPartition *part; /* 0x8 */
 } SceSysmemMemoryBlock; /* 1.00 memory block UID data */
 
+typedef struct {
+    u32 size; /* 0x00 */
+    u32 used; /* 0x04 */
+    u32 sizeLocked; /* 0x08 */
+    u32 addr; /* 0x0C */
+    u32 memSize; /* 0x10 */
+} SceSysmemMemoryBlockInfo; /* 1.00 */
+
 typedef struct SceSysmemSeg {
     struct SceSysmemSeg *next; /* 0x0 */
     union {
@@ -513,7 +521,7 @@ s32 sceKernelPowerLock(s32 arg0);
 s32 sceKernelPowerTick(s32 arg0);
 s32 sceKernelPowerUnlock(s32 arg0);
 u32 sceKernelQueryBlockSize(void *addr);
-s32 sceKernelQueryMemoryBlockInfo(SceUID id, void *info);
+s32 sceKernelQueryMemoryBlockInfo(SceUID id, SceSysmemMemoryBlockInfo *info);
 s32 sceKernelQueryMemoryPartitionInfo(s32 mpid, SceSysmemPartitionInfo *info);
 SceSysEventHandler *sceKernelReferSysEventHandlers(void);
 s32 sceKernelRegisterApiEvaluation(void);

@@ -1307,7 +1307,44 @@ INCLUDE_RODATA("nonmatchings/sysmem", D_0000E620);
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelQueryBlockSize);
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysmem", sceKernelQueryMemoryBlockInfo);
+s32 sceKernelQueryMemoryBlockInfo(SceUID id, SceSysmemMemoryBlockInfo *info) {
+    SceSysmemMemoryBlockInfo tmp;
+    SceSysmemUidCB *uid;
+    SceSysmemMemoryBlock *blk;
+    SceSysmemSeg *seg;
+    s32 oldIntr;
+    s32 ret;
+    u32 size;
+    if (info == NULL) {
+        Kprintf(D_0000B174, D_0000B194, "sceKernelQueryMemoryBlockInfo", 661);
+        sceKernelAssert(0, 0);
+        return 0x800200D2;
+    }
+    size = info->size;
+    if (size != sizeof(SceSysmemMemoryBlockInfo)) {
+        return 0x800200D2;
+    }
+    oldIntr = suspendIntr();
+    ret = sceKernelGetUIDcontrolBlockWithType(id, g_MemBlockType, &uid);
+    if (ret != 0) {
+        resumeIntr(oldIntr);
+        return ret;
+    }
+    blk = UID_CB_TO_DATA(uid, g_MemBlockType, SceSysmemMemoryBlock);
+    seg = AddrToSeg(blk->part, blk->addr);
+    {
+        u32 used = seg->used;
+        u32 locked = seg->sizeLocked;
+        tmp.used = used;
+        tmp.sizeLocked = locked;
+    }
+    tmp.size = size;
+    tmp.addr = func_00001CC0(id);
+    tmp.memSize = func_00001D10(id);
+    __builtin_memcpy(info, &tmp, sizeof(tmp));
+    resumeIntr(oldIntr);
+    return 0;
+}
 
 u32 sceKernelGetBlockHeadAddr(SceUID id) {
     u32 oldK1 = shiftK1Noreorder();
