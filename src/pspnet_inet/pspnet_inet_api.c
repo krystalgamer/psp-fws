@@ -87,13 +87,14 @@ s32 sceNetInetSetsockopt(s32 s, s32 level, s32 name, const void *val, u32 valsiz
     struct mbuf *m = NULL;
     s32 error;
 
-    w = _sce_pspnet_thread_enter();
+    INET_THREAD_ENTER(w, error, 0xFD0);
     if (w == NULL) {
         return -1;
     }
     so = getsock(s);
-    error = 9; /* EBADF */
-    if (so != NULL) {
+    if (so == NULL) {
+        error = 9; /* EBADF */
+    } else {
         SO_WAITER_ATTACH(w, so);
         if (valsize > MLEN) {
             error = 22; /* EINVAL */
@@ -112,7 +113,8 @@ s32 sceNetInetSetsockopt(s32 s, s32 level, s32 name, const void *val, u32 valsiz
     out:
         SO_WAITER_DETACH(w, so);
     }
-    return _sce_pspnet_thread_leave(w, error);
+    error = _sce_pspnet_thread_leave(w, error);
+    return error;
 }
 #else
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetSetsockopt);
@@ -130,13 +132,14 @@ s32 sceNetInetGetpeername(s32 s, struct sockaddr *asa, u32 *alen) {
     u32 len;
     s32 error;
 
-    w = _sce_pspnet_thread_enter();
+    INET_THREAD_ENTER(w, error, 0xFD0);
     if (w == NULL) {
         return -1;
     }
     so = getsock(s);
-    error = 9; /* EBADF */
-    if (so != NULL) {
+    if (so == NULL) {
+        error = 9; /* EBADF */
+    } else {
         SO_WAITER_ATTACH(w, so);
         if ((so->so_state & (SS_ISCONNECTED | SS_ISCONFIRMING)) == 0) {
             error = 128; /* ENOTCONN */
@@ -162,7 +165,8 @@ s32 sceNetInetGetpeername(s32 s, struct sockaddr *asa, u32 *alen) {
     out:
         SO_WAITER_DETACH(w, so);
     }
-    return _sce_pspnet_thread_leave(w, error);
+    error = _sce_pspnet_thread_leave(w, error);
+    return error;
 }
 #else
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetGetpeername);
@@ -325,18 +329,20 @@ s32 sceNetInetListen(s32 s, s32 backlog) {
     struct socket *so;
     s32 error;
 
-    w = _sce_pspnet_thread_enter();
+    INET_THREAD_ENTER(w, error, 0xFE0);
     if (w == NULL) {
         return -1;
     }
     so = getsock(s);
-    error = 9; /* EBADF */
-    if (so != NULL) {
+    if (so == NULL) {
+        error = 9; /* EBADF */
+    } else {
         SO_WAITER_ATTACH(w, so);
         error = solisten(so, backlog);
         SO_WAITER_DETACH(w, so);
     }
-    return _sce_pspnet_thread_leave(w, error);
+    error = _sce_pspnet_thread_leave(w, error);
+    return error;
 }
 #endif
 
@@ -446,18 +452,20 @@ s32 sceNetInetShutdown(s32 s, s32 how) {
     struct socket *so;
     s32 error;
 
-    w = _sce_pspnet_thread_enter();
+    INET_THREAD_ENTER(w, error, 0xFE0);
     if (w == NULL) {
         return -1;
     }
     so = getsock(s);
-    error = 9; /* EBADF */
-    if (so != NULL) {
+    if (so == NULL) {
+        error = 9; /* EBADF */
+    } else {
         SO_WAITER_ATTACH(w, so);
         error = soshutdown(so, how);
         SO_WAITER_DETACH(w, so);
     }
-    return _sce_pspnet_thread_leave(w, error);
+    error = _sce_pspnet_thread_leave(w, error);
+    return error;
 }
 #endif
 
@@ -479,16 +487,18 @@ s32 sceNetInetClose(s32 s) {
     struct socket *so;
     s32 error;
 
-    t = _sce_pspnet_thread_enter();
+    INET_THREAD_ENTER(t, error, 0xFE0);
     if (t == NULL) {
         return -1;
     }
     so = getsock(s);
-    error = 9;
-    if (so != NULL) {
+    if (so == NULL) {
+        error = 9; /* EBADF */
+    } else {
         error = soclose(so);
     }
-    return _sce_pspnet_thread_leave(t, error);
+    error = _sce_pspnet_thread_leave(t, error);
+    return error;
 }
 #else
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetClose);
@@ -500,17 +510,19 @@ s32 sceNetInetCloseWithRST(s32 s) {
     struct socket *so;
     s32 error;
 
-    t = _sce_pspnet_thread_enter();
+    INET_THREAD_ENTER(t, error, 0xFE0);
     if (t == NULL) {
         return -1;
     }
     so = getsock(s);
-    error = 9;
-    if (so != NULL) {
+    if (so == NULL) {
+        error = 9; /* EBADF */
+    } else {
         soabort(so);
         error = soclose(so);
     }
-    return _sce_pspnet_thread_leave(t, error);
+    error = _sce_pspnet_thread_leave(t, error);
+    return error;
 }
 #else
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetCloseWithRST);
@@ -523,7 +535,7 @@ s32 sceNetInetSocketAbort(s32 s) {
     s32 x;
     struct socket *so;
 
-    t = _sce_pspnet_thread_enter();
+    INET_THREAD_ENTER(t, error, 0xFE0);
     if (t == NULL) {
         return -1;
     }
@@ -535,7 +547,8 @@ s32 sceNetInetSocketAbort(s32 s) {
         error = 9;
     }
     _sce_pspnet_splunlock(x);
-    return _sce_pspnet_thread_leave(t, error);
+    error = _sce_pspnet_thread_leave(t, error);
+    return error;
 }
 #else
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetSocketAbort);
