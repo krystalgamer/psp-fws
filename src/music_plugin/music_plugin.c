@@ -27,7 +27,9 @@ void func_0000015C(s32 arg0) {
     _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_00002238);
 }
 #else
-INCLUDE_ASM("nonmatchings/music_plugin", func_0000015C);
+void func_0000015C(s32 arg0) {
+    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_000029B0);
+}
 
 INCLUDE_RODATA("nonmatchings/music_plugin", D_0000253C);
 

@@ -3838,7 +3838,11 @@ void func_00032730(s32 **arg0) {
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00032730);
+void func_00032730(s32 **arg0) {
+    *arg0 = &D_0005E618;
+    func_0003495C((s32) arg0);
+    _ZdlPv(arg0);
+}
 #endif
 
 #if FW_VERSION < 150
