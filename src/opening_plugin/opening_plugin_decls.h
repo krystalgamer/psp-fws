@@ -18,20 +18,30 @@ struct Unk_func_00000790_temp_v0_2 {
 typedef void (*func_ptr)(void);
 
 extern func_ptr D_000013D4[];
+extern void *D_000013E0[]; /* __JCR_LIST__ */
+extern char D_000013E4[]; /* __EH_FRAME_BEGIN__ */
 extern M2C_UNK D_00001648;
+extern func_ptr *D_000016C4; /* crtstuff p = __DTOR_LIST__ + 1 */
 extern s32 D_0000177C;
 extern s32 D_00001780;
 extern M2C_UNK D_000017A8;
+extern u8 D_000017C0; /* crtstuff completed */
+extern char D_000017C4[]; /* crtstuff frame_dummy object */
 extern s32 D_000017FC;
 extern s32 D_00001804;
 extern M2C_UNK D_00003F04;
 extern s32 D_0001045C;
 extern s8 D_00010480;
+extern void _Jv_RegisterClasses(void *) __attribute__((weak));
+extern void __deregister_frame_info(const void *begin) __attribute__((weak));
+extern void __register_frame_info(const void *begin, void *object) __attribute__((weak));
 
 s32 _ZN3paf4View4FindEPKc(const char *);
 s32 _ZN3paf6Module12SetInterfaceEiPv(s32, s32, s32);
 void *_ZNK3paf4View12GetInterfaceEi(s32, M2C_UNK);
 M2C_UNK _ZdlPv(void *);
+void func_00000024(void);
+void func_000000AC(void);
 s32 func_00000570(void);
 void func_0000076C(void);
 void func_00000790(void);

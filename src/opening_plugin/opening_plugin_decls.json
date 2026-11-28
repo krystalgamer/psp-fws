@@ -4,6 +4,8 @@
   "_ZN3paf6Module12SetInterfaceEiPv": "s32 _ZN3paf6Module12SetInterfaceEiPv(s32, s32, s32);",
   "_ZNK3paf4View12GetInterfaceEi": "void *_ZNK3paf4View12GetInterfaceEi(s32, M2C_UNK);",
   "_ZdlPv": "M2C_UNK _ZdlPv();",
+  "func_00000024": "void func_00000024(void);",
+  "func_000000AC": "void func_000000AC(void);",
   "func_00000570": "s32 func_00000570(void);",
   "func_0000076C": "void func_0000076C(void);",
   "func_00000790": "void func_00000790(void);",
@@ -44,14 +46,22 @@
  },
  "vars": {
   "D_000013D4": "extern func_ptr D_000013D4[];",
+  "D_000013E0": "extern void *D_000013E0[]; /* __JCR_LIST__ */",
+  "D_000013E4": "extern char D_000013E4[]; /* __EH_FRAME_BEGIN__ */",
   "D_00001648": "extern M2C_UNK D_00001648;",
+  "D_000016C4": "extern func_ptr *D_000016C4; /* crtstuff p = __DTOR_LIST__ + 1 */",
   "D_0000177C": "extern s32 D_0000177C;",
   "D_00001780": "extern s32 D_00001780;",
   "D_000017A8": "extern M2C_UNK D_000017A8;",
+  "D_000017C0": "extern u8 D_000017C0; /* crtstuff completed */",
+  "D_000017C4": "extern char D_000017C4[]; /* crtstuff frame_dummy object */",
   "D_000017FC": "extern s32 D_000017FC;",
   "D_00001804": "extern s32 D_00001804;",
   "D_00003F04": "extern M2C_UNK D_00003F04;",
   "D_0001045C": "extern s32 D_0001045C;",
-  "D_00010480": "extern s8 D_00010480;"
+  "D_00010480": "extern s8 D_00010480;",
+  "_Jv_RegisterClasses": "extern void _Jv_RegisterClasses(void *) __attribute__((weak));",
+  "__deregister_frame_info": "extern void __deregister_frame_info(const void *begin) __attribute__((weak));",
+  "__register_frame_info": "extern void __register_frame_info(const void *begin, void *object) __attribute__((weak));"
  }
 }
