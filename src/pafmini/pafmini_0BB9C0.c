@@ -943,9 +943,7 @@ void func_000F3A68(void) {
 void func_000F3A88(void) {
     func_000F39EC(0, 0xFFFF);
 }
-#endif
-
-#if FW_VERSION >= 201
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", get_exp);
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000C3580);
@@ -953,7 +951,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000C3580);
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", reset_static_value);
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
+#if FW_VERSION == 250
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000E0CA8);
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000E0CD4);
@@ -965,7 +963,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000C3884);
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000C38B0);
 #endif
 
-#if FW_VERSION >= 201
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sceGuGetMemory);
 
 INCLUDE_RODATA("nonmatchings/pafmini_0BB9C0", fonttex);
@@ -973,7 +971,7 @@ INCLUDE_RODATA("nonmatchings/pafmini_0BB9C0", fonttex);
 INCLUDE_RODATA("nonmatchings/pafmini_0BB9C0", initList);
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
+#if FW_VERSION == 250
 INCLUDE_RODATA("nonmatchings/pafmini_0BB9C0", D_000FABD0);
 
 INCLUDE_RODATA("nonmatchings/pafmini_0BB9C0", D_000FABF0);
@@ -989,26 +987,16 @@ INCLUDE_RODATA("nonmatchings/pafmini_0BB9C0", D_000E0290);
 INCLUDE_RODATA("nonmatchings/pafmini_0BB9C0", D_000E02B0);
 #endif
 
-#if FW_VERSION >= 201
+#if FW_VERSION >= 250
 INCLUDE_RODATA("nonmatchings/pafmini_0BB9C0", D_000E02D0);
 
 INCLUDE_RODATA("nonmatchings/pafmini_0BB9C0", D_000E0314);
-#endif
 
-#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sceGuInit);
 #endif
 
 #if FW_VERSION == 250
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sceGuTerm);
-#endif
-
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sceGuInit);
-
-void func_000F4130(void) {
-    sceKernelDeleteEventFlag(D_00118DD4);
-}
 #endif
 
 #if FW_VERSION == 282
@@ -1018,11 +1006,11 @@ s32 sceGuTerm(void) {
 }
 #endif
 
-#if FW_VERSION >= 201
+#if FW_VERSION >= 250
 INCLUDE_RODATA("nonmatchings/pafmini_0BB9C0", D_000E0340);
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
+#if FW_VERSION == 250
 INCLUDE_RODATA("nonmatchings/pafmini_0BB9C0", D_000DCC08);
 
 INCLUDE_RODATA("nonmatchings/pafmini_0BB9C0", D_000DCC1C);
@@ -1068,7 +1056,7 @@ void sceGuCallMode(s32 arg0) {
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000C3FD0);
 #endif
 
-#if FW_VERSION >= 201
+#if FW_VERSION >= 250
 void sceGuContinue(void) {
     sceGeContinue();
 }
@@ -1076,7 +1064,7 @@ void sceGuContinue(void) {
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sceGuCallList);
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
+#if FW_VERSION == 250
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000C2934);
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000C29D8);
@@ -1113,7 +1101,7 @@ s32 func_000C42E0(void) {
 }
 #endif
 
-#if FW_VERSION >= 201
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sceGuSync);
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sceGuEnable);
@@ -1137,7 +1125,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sceGuDrawBezier);
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sceGuDrawSpline);
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
+#if FW_VERSION == 250
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000E26C0);
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sceGuDrawSprite);
@@ -1253,7 +1241,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000C6364);
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000C63C0);
 #endif
 
-#if FW_VERSION >= 201
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sceGuFrontFace);
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sceGuShadeModel);
@@ -1261,7 +1249,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sceGuShadeModel);
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sceGuLight);
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
+#if FW_VERSION == 250
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000E3970);
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000E3998);
@@ -1277,17 +1265,9 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sceGuTexMode);
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sceGuTexFilter);
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sceGuTexFunc);
-#endif
 
-#if FW_VERSION == 250
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sceGuTexEnvColor);
-#endif
 
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000E3D4C);
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sceGuTexWrap);
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000E2050);
@@ -1339,82 +1319,40 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sceGuBlendFunc);
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000E4530);
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000E4694);
-#endif
 
-#if FW_VERSION == 250
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sceGuDebugPrint);
-#endif
 
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000F715C);
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sceGuSetCallback);
-#endif
 
-#if FW_VERSION == 250
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sceGumSetMatrixStack);
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sceGumLoadIdentity);
-#endif
 
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000F7738);
-
-INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000F7A30);
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000E2D58);
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000E3184);
-#endif
 
-#if FW_VERSION == 250
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sceGumPerspective);
-#endif
 
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000E35A0);
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000E38FC);
-#endif
 
-#if FW_VERSION == 250
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000C82DC);
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000C834C);
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000C836C);
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000E3C9C);
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000E434C);
-#endif
 
-#if FW_VERSION == 250
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sceGumUpdateMatrix);
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000E4BA0);
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000E4C20);
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000E4CA0);
-#endif
-
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000E4FD0);
-
-INCLUDE_RODATA("nonmatchings/pafmini_0BB9C0", D_000DCD3C);
-
-INCLUDE_RODATA("nonmatchings/pafmini_0BB9C0", D_000F907C);
 #endif
 
 #if FW_VERSION == 282
@@ -1537,9 +1475,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000C98DC);
 
 #if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sceGumRotateY);
-#endif
 
-#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sceGumRotateZ);
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sceGumTranslate);
@@ -1547,20 +1483,14 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sceGumTranslate);
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sceGumScale);
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000E57F4);
-#endif
-
 #if FW_VERSION == 250
+INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000E57F4);
+
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000CA2C8);
 
 INCLUDE_RODATA("nonmatchings/pafmini_0BB9C0", D_000DE97C);
 
 INCLUDE_RODATA("nonmatchings/pafmini_0BB9C0", D_000F907C);
-#endif
-
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000F865C);
 #endif
 
 #if FW_VERSION == 282
@@ -1571,15 +1501,13 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000CA784);
 
 #if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sceGumMatrixMode);
-#endif
 
-#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sceGumPushMatrix);
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sceGumPopMatrix);
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
+#if FW_VERSION == 250
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sceGumLoadMatrix);
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000E5CD4);
@@ -1591,7 +1519,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000CAC34);
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000CAC94);
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
+#if FW_VERSION == 250
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sceGumDrawArray);
 #endif
 
@@ -1602,11 +1530,11 @@ void sceGumDrawArray(s32 arg0, s32 arg1, s32 arg2, void *arg3, void *arg4) {
 }
 #endif
 
-#if FW_VERSION >= 201
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sceGumDrawArrayN);
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
+#if FW_VERSION == 250
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sceGumDrawBezier);
 #endif
 
@@ -1617,7 +1545,7 @@ void sceGumDrawBezier(s32 arg0, s32 arg1, s32 arg2, void *arg3, void *arg4) {
 }
 #endif
 
-#if FW_VERSION >= 201
+#if FW_VERSION >= 250
 void sceGumDrawSpline(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     __checkUpdate();
     sceGuDrawSpline(arg0, arg1, arg2, arg3, arg4, arg5, arg6);
@@ -1626,7 +1554,7 @@ void sceGumDrawSpline(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", __checkUpdate);
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
+#if FW_VERSION == 250
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000E5F94);
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000F8F1C);
@@ -1676,7 +1604,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000CB2A4);
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000CB3F0);
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
+#if FW_VERSION == 250
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000E6A3C);
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000E6A74);
@@ -1738,7 +1666,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000CC204);
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000CC774);
 #endif
 
-#if FW_VERSION >= 201
+#if FW_VERSION >= 250
 void sceRegExit(void) {
 }
 
