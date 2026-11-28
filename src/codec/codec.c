@@ -182,7 +182,24 @@ void sceCodecOutputEnable(s32 arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/codec", sceCodecOutputEnable);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION < 150
+s32 sceCodecSetOutputVolume(u32 vol) {
+    s32 ret;
+
+    if (vol >= 31)
+        return 0x80000102;
+    ret = sceCodecSetHeadphoneVolume(-D_000011F0[vol]);
+    if (ret < 0)
+        return ret;
+    ret = sceCodecSetSpeakerVolume(-D_000011F0[vol + 31]);
+    if (ret < 0)
+        return ret;
+    D_00001280.unk5C = vol;
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/codec", sceCodecSetOutputVolume);
 #endif
 
@@ -200,7 +217,22 @@ INCLUDE_ASM("nonmatchings/codec", sceCodecSetHeadphoneVolume);
 INCLUDE_ASM("nonmatchings/codec", sceCodecSetSpeakerVolume);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 282)
+#if FW_VERSION == 100
+s32 sceCodecSetVolumeOffset(s8 off) {
+    s32 vol = D_00001280.unk5C;
+
+    D_00001280.unk5B = off;
+    if ((u32)vol < 31) {
+        if (sceCodecSetHeadphoneVolume(-D_000011F0[vol]) >= 0) {
+            if (sceCodecSetSpeakerVolume(-D_000011F0[vol + 31]) >= 0)
+                D_00001280.unk5C = vol;
+        }
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/codec", sceCodecSetVolumeOffset);
 #endif
 

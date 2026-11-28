@@ -6,7 +6,8 @@
 
 typedef struct {
     SceUID sema;
-    u8 unk4[0x58];
+    u8 unk4[0x57];
+    s8 unk5B;
     s8 unk5C;
     s8 unk5D;
     u8 unk5E[2];
@@ -21,6 +22,7 @@ typedef struct {
 
 extern s8 D_000011F0[];
 extern u8 D_00001230[];
+extern s32 D_00001234;
 extern SceCodec D_00001280;
 
 M2C_UNK func_0000004C(M2C_UNK, M2C_UNK);
@@ -45,8 +47,10 @@ M2C_UNK sceGpioPortClear(M2C_UNK);
 M2C_UNK sceGpioPortSet(M2C_UNK);
 M2C_UNK sceGpioSetPortMode(M2C_UNK, M2C_UNK);
 s32 sceKernelDelayThread(u32);
+s32 sceKernelDeleteSema(SceUID id);
 s32 sceKernelSignalSema(SceUID id, s32 signal);
 KDebugUnkIf *sceKernelSm1ReferOperations(void);
+s32 sceKernelUnregisterSysEventHandler(void *handler);
 s32 sceKernelWaitSema(SceUID id, s32 signal, u32 *timeout);
 s32 sceSysregAudioClkoutClkDisable();
 s32 sceSysregGetTachyonVersion();
