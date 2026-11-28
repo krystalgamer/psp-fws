@@ -76,7 +76,7 @@ class Module:
         # Functions already defined in the source fix their own prototypes.
         for f in self.files:
             if f.exists():
-                for m in re.finditer(r"^((?!static)[\w \*]+?\b(\w+)\([^;{]*\))\s*\{", f.read_text(), re.M):
+                for m in re.finditer(r"^((?!static\b)(?!(?:if|while|for|switch|return|else|do)\b)(?=[A-Za-z_])[\w \*]+?\b(\w+)\([^;{]*\))\s*\{", f.read_text(), re.M):
                     if m[2] not in self.store["funcs"] and not m[2].startswith("__"):
                         self.store["funcs"][m[2]] = m[1].strip() + ";"
 
@@ -97,7 +97,7 @@ class Module:
             t = f.read_text()
             # a definition starts at column 0 (statements like `if (f(x) == 0) {` are indented)
             if f", {name});" in t or (f"{name}(" in t and re.search(
-                    rf"^(?!(?:if|while|for|switch|return|else)\b)[A-Za-z_][^\n;=]*\b{name}\([^;{{]*\)\s*(?:const\s*)?(?::[^;{{]*)?{{$",
+                    rf"^(?!(?:if|while|for|switch|return|else)\b)(?:[A-Za-z_][^\n;=]*\b)?{name}\([^;{{]*\)\s*(?:const\s*)?(?::[^;{{]*)?{{$",
                     t, re.M)):
                 return f
         return self.src
@@ -188,11 +188,27 @@ OPTS = ("-O2", "-O1", "-Os", "-O0", "-O3", "-O2 -frename-registers", "-Os -frena
         "-O1 -frename-registers")
 
 
+def func_range(elf, name):
+    """(start, end) of function NAME in a compiled object's .text, or (0, None) (whole .text)."""
+    if not name:
+        return 0, None
+    symtab = elf.get_section_by_name(".symtab")
+    for sym in symtab.iter_symbols() if symtab else []:
+        if sym.name == name and sym["st_info"]["type"] == "STT_FUNC" and sym["st_size"]:
+            return sym["st_value"], sym["st_value"] + sym["st_size"]
+    return 0, None
+
+
+def cpp_inc():
+    """Extra -I options (module source dir, src/) for test compiles: $AD_CPP_INC, ':'-separated."""
+    return [f"-I{d}" for d in os.environ.get("AD_CPP_INC", "").split(":") if d]
+
+
 def compile_words(c_text, compiler="1.7.1", opt="-O2"):
     with tempfile.TemporaryDirectory() as td:
         c, s, o = Path(td) / "f.c", Path(td) / "f.s", Path(td) / "f.o"
         cxx = "/* lang: c++ */" in c_text
-        pre = subprocess.run(["cpp", "-P", "-undef", "-nostdinc", f"-I{ROOT/'include'}"] + (["-D__cplusplus=1"] if cxx else []) + ["-"],
+        pre = subprocess.run(["cpp", "-P", "-undef", "-nostdinc", f"-I{ROOT/'include'}"] + cpp_inc() + (["-D__cplusplus=1"] if cxx else []) + ["-"],
                              input=c_text, capture_output=True, text=True)
         if pre.returncode:
             return None, pre.stderr
@@ -213,6 +229,10 @@ def compile_words(c_text, compiler="1.7.1", opt="-O2"):
                 for rel in sec.iter_relocations():
                     t = rel["r_info_type"]
                     kinds[rel["r_offset"]] = "26" if t == 4 else "16" if t in (5, 6) else "32"
+        lo, hi = func_range(elf, os.environ.get("AD_FUNC"))
+        if hi is not None:  # only this function's words (the text also holds earlier definitions of its file)
+            text = text[lo:hi]
+            kinds = {off - lo: k for off, k in kinds.items() if lo <= off < hi}
         words = struct.unpack(f"<{len(text)//4}I", text)
         out = []
         for i, w in enumerate(words):

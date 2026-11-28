@@ -43,7 +43,7 @@ def compiled_reloc_syms(c_text, comp, opt):
     with tempfile.TemporaryDirectory() as td:
         c, sf, o = Path(td) / "f.c", Path(td) / "f.s", Path(td) / "f.o"
         cxx = "/* lang: c++ */" in c_text
-        c.write_text(subprocess.run(["cpp", "-P", "-undef", "-nostdinc", f"-I{ROOT / 'include'}"] + (["-D__cplusplus=1"] if cxx else []) + ["-"],
+        c.write_text(subprocess.run(["cpp", "-P", "-undef", "-nostdinc", f"-I{ROOT / 'include'}"] + AD.cpp_inc() + (["-D__cplusplus=1"] if cxx else []) + ["-"],
                                     input=c_text, capture_output=True, text=True).stdout)
         cc, extra = (f"cc1plus-{comp}", ["-fno-exceptions", "-fno-rtti", "-fpermissive"]) if cxx else (f"cc1-{comp}", [])
         subprocess.run([str(AD.TOOLS / cc), *opt.split(), *extra, "-G0", "-quiet", str(c), "-o", str(sf)],
@@ -53,6 +53,8 @@ def compiled_reloc_syms(c_text, comp, opt):
         elf = ELFFile(open(o, "rb"))
         symtab = elf.get_section_by_name(".symtab")
         text = elf.get_section_by_name(".text").data()
+        flo, fhi = AD.func_range(elf, os.environ.get("AD_FUNC"))
+        fhi = len(text) if fhi is None else fhi
         out, strs, hi, calls, addend, consts = [], {}, {}, [], {}, {}
         # words of .rodata* that are relocated against .text: jump tables (case labels), not literals
         rodata_text = {}  # rodata section name -> {offset: .text offset the word points at}
@@ -71,6 +73,8 @@ def compiled_reloc_syms(c_text, comp, opt):
         for sec in elf.iter_sections():
             if isinstance(sec, RelocationSection) and sec.name == ".rel.text":
                 for rel in sorted(sec.iter_relocations(), key=lambda r: r["r_offset"]):
+                    if not flo <= rel["r_offset"] < fhi:
+                        continue
                     if rel["r_info_type"] == 4:  # R_MIPS_26: call targets, compared with the asm's jal names
                         sym = symtab.get_symbol(rel["r_info_sym"])
                         calls.append(sym.name if sym["st_info"]["type"] != "STT_SECTION" else None)
@@ -188,21 +192,27 @@ def target_reloc_syms(mod, name):
     return [n for _, n in sorted(out)]
 
 
+def auto_protos(mod):
+    """Prototypes auto_decomp.Module derived from the source's definitions (not in the decls json)."""
+    import json
+    have = set(json.loads(mod.store_path.read_text()).get("funcs", {})) if mod.store_path.exists() else set()
+    return set(mod.store["funcs"]) - have
+
+
 def undeclared_before(mod, name, ver):
     """Functions with a prototype only because the source defines them (auto_decomp adds those to the store)
     that the real file has not declared or defined before NAME (for VER)."""
     import json
     import fwmodel as FM
     v = int(re.match(r"\d+", ver)[0])
-    have = set(json.loads(mod.store_path.read_text()).get("funcs", {})) if mod.store_path.exists() else set()
-    auto = set(mod.store["funcs"]) - have
+    auto = auto_protos(mod)
     f = Path(mod.file_of(name))
     if not auto or not f.exists():
-        return set()
+        return None
     ents = FM.parse(f.read_text(), mod.fwvers)
     k = next((i for i, e in enumerate(ents) if e.name == name and v in e.vers), None)
     if k is None:
-        return set()
+        return None
     seen = set()
     for e in ents[:k]:
         if v not in e.vers:
@@ -476,6 +486,8 @@ def main():
     ap.add_argument("--perm", action="store_true", help="write tmp/perm/MODULE/FUNC for decomp-permuter (own setting)")
     a = ap.parse_args()
     mod = AD.Module(a.ver, a.module)
+    # module-local headers (#include "x.h" next to the sources), as make's -Isrc and the file's own dir
+    os.environ["AD_CPP_INC"] = f"{mod.srcdir}:{ROOT / 'src'}"
     body = Path(a.cfile).read_text()
     defm = re.search(r"^(?!static\b)(?!(?:if|while|for|switch|return|else|do)\b)(?=[A-Za-z_])[^\n;#]*?\b(\w+)\([^;{}]*\)\s*\{", body, re.M)
     if not defm:
@@ -491,8 +503,13 @@ def main():
     # the real file sees the decls' prototypes plus what it defines/declares before the function: a function
     # defined later (or in another file) without a decls prototype is an implicit `int f()` there
     implicit = undeclared_before(mod, name, a.ver)
-    for n in implicit:
-        mod.store["funcs"].pop(n, None)
+    # source-derived prototypes leave the header: the prelude declares what the file has before the function
+    # (its own prototypes in place, earlier definitions as prototypes), after the macros/types they need
+    auto = auto_protos(mod)
+    if implicit is not None:
+        for n in auto:
+            mod.store["funcs"].pop(n, None)
+    implicit = implicit or set()
     called = sorted(n for n in implicit if re.search(rf"\b{re.escape(n)}\b", body))
     if called:
         print(f"note: {', '.join(called)}: no prototype before {name} in the real file (implicit int f(), as in "
@@ -519,7 +536,58 @@ def main():
     src = Path(mod.file_of(name)).read_text()
     # (stops at the first non-static function definition too: earlier C functions would be compiled into the score)
     m = re.search(r"^(INCLUDE_ASM|INCLUDE_RODATA|#if|(?!static\b)(?!(?:if|while|for|switch|return|else|do)\b)(?=[A-Za-z_])[^\n;#]*?\b\w+\([^;{}]*\)\s*\{)", src, re.M)
-    prelude = re.sub(r'^#include "\w+_decls\.h"\n', "", src[:m.start()] if m else "", flags=re.M)
+    prelude = src[:m.start()] if m else ""
+    # everything at file scope before the function (macros, prototypes, #ifdef'd helpers, static inlines),
+    # without the other functions' code: a function defined earlier is declared only
+    import fwmodel as FM
+    v = int(re.match(r"\d+", a.ver)[0])
+    ents = FM.parse(src, mod.fwvers)
+    k = next((i for i, e in enumerate(ents) if e.name == name and v in e.vers and e.kind in ("asm", "cfunc")), None)
+    # earlier C definitions of the file are compiled too (gcc 3.3 uses what it knows about them, e.g. pure
+    # callees); the score takes only this function's words (AD_FUNC). Not for C++ ctor/dtor groups.
+    full_defs = not (cxx_def and cxx_def[1] == cxx_def[3])
+    if k is not None:
+        parts = []
+        # newlib style puts the return type on its own line: it ends the previous 'other' entry
+        dangling = re.compile(r"(?:^|(?<=\n))(?:[A-Za-z_][\w \t\*]*\n)+\Z")
+        mine = [i for i in range(k) if v in ents[i].vers]
+        dang = ""
+        own_proto_done = False
+        # the function's own dangling return type line (newlib style), if its body starts at the name
+        dang_own = None
+        if k > 0 and ents[k - 1].kind == "other" and re.match(rf"\s*{re.escape(name)}\s*\(", body[defm.start():]):
+            m3 = dangling.search(ents[k - 1].text)
+            dang_own = m3[0] if m3 else None
+        for j, i in enumerate(mine):
+            e = ents[i]
+            nxt = mine[j + 1] if j + 1 < len(mine) else k
+            if e.kind == "other":
+                t, dang = e.text, ""
+                if ents[nxt].kind in ("cfunc", "asm"):
+                    m2 = dangling.search(t)
+                    if m2:
+                        t, dang = t[:m2.start()], m2[0]
+                parts.append(t)
+                continue
+            if e.kind == "cfunc":
+                if full_defs:
+                    if not own_proto_done and re.search(rf"\b{re.escape(name)}\b", e.text):
+                        # its header prototype was dropped (the new definition decides): declare it from the body
+                        bsig = re.match(r"([^{]*\))\s*\{", body[defm.start():])
+                        if bsig:
+                            parts.append((dang_own or "") + " ".join(bsig[1].split()) + ";\n")
+                        own_proto_done = True
+                    parts.append(dang + e.text)
+                else:
+                    sig = re.match(r"([^{]*\))\s*\{", dang + e.text)
+                    if sig:
+                        parts.append(" ".join(sig[1].split()) + ";\n")
+            dang = ""
+        prelude = "".join(parts)
+        # the function's own return type line (body copied from an entry starting at the name)
+        if dang and re.match(rf"\s*{re.escape(name)}\s*\(", body[defm.start():]):
+            body = body[:defm.start()] + dang + body[defm.start():]
+    prelude = re.sub(r'^#include "\w+_decls\.h"\n', "", prelude, flags=re.M)
     fwv = re.match(r"\d+", a.ver)[0]
     fwvar = (re.search(r"v(\d+)", a.ver) or [None, "0"])[1]
     if not a.variants and re.search(r"//V\{", body):
@@ -527,8 +595,19 @@ def main():
         print("note: //V blocks: using their first alternatives (--variants scores every combination)")
         body = first_variant(body)
     text = f"#define FW_VERSION {fwv}\n#define FW_VARIANT {fwvar}\n" + hdr + "\n" + prelude + "\n" + extra + "\n" + body
+    srcfile = mod.file_of(name)
+    if name not in mod.funcs and mod.c_range(name) is None:
+        # a macro-renamed definition (newlib: `#define Balloc _Balloc`): the symbol is the expansion
+        r = subprocess.run(["cpp", "-P", "-undef", "-nostdinc", f"-I{ROOT / 'include'}", *AD.cpp_inc(), "-"],
+                           input=text[:len(text) - len(body)] + f"\n__HT_NAME__ {name}\n", capture_output=True, text=True)
+        mm = re.search(r"__HT_NAME__\s+(\w+)\s*$", r.stdout)
+        if mm and mm[1] != name:
+            print(f"{name}: the symbol is {mm[1]} (macro)")
+            name = mm[1]
     target = mod.target_words(name)
-    comp, own = AD.Module.file_setting(mod.file_of(name))
+    if full_defs:
+        os.environ["AD_FUNC"] = name
+    comp, own = AD.Module.file_setting(srcfile)
     if os.environ.get("HT_COMP"):  # try another compiler release with the file's flags
         comp = os.environ["HT_COMP"]
         own = comp + " " + own.split(" ", 1)[1]
@@ -683,7 +762,7 @@ def main():
             for w, g in dict.fromkeys(bad_call):
                 print(f"  call target differs: target {w}, mine {g}")
             # a literal whose original label is still INCLUDE_RODATA in this version would be emitted twice
-            src_all = "".join(f.read_text() for f in Path(mod.file_of(name)).parent.glob("*.c"))
+            src_all = "".join(f.read_text() for f in Path(srcfile).parent.glob("*.c"))
             dup = [w for i, (w, ms) in enumerate(zip(want, compiled_reloc_syms.strings))
                    if ms is not None and re.search(rf"INCLUDE_RODATA\([^)]*\b{w}\)", src_all)]
             for w in dict.fromkeys(dup):
