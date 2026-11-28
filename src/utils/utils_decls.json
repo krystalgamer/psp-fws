@@ -1,7 +1,9 @@
 {
  "funcs": {
+  "Kprintf": "s32 Kprintf(const char *fmt, ...);",
   "func_000010E0": "s32 func_000010E0(void);",
   "func_000026B4": "s32 func_000026B4(void);",
+  "sceKernelAssert": "void sceKernelAssert(s32 test, s32 lvl);",
   "sceKernelGzipGetComment": "s32 sceKernelGzipGetComment(s32 arg0);",
   "sceKernelGzipGetCompressedData": "s32 sceKernelGzipGetCompressedData(s32 arg0);",
   "sceKernelGzipGetInfo": "s32 sceKernelGzipGetInfo(s32, s32, s32, s32, s32, s32);",
@@ -12,6 +14,8 @@
   "sceKernelSetGPOMask": "void sceKernelSetGPOMask(s32 arg0, s32 arg1);"
  },
  "vars": {
+  "D_00003DE0": "extern char D_00003DE0[];",
+  "D_00003DF0": "extern char D_00003DF0[];",
   "D_000046C0": "extern s32 D_000046C0;",
   "D_000046C4": "extern s32 D_000046C4;",
   "D_00004700": "extern s32 D_00004700;",

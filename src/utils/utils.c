@@ -3,6 +3,15 @@
 #include "common.h"
 #include "utils_decls.h"
 
+/* SCE assert helper (utils_kernel.c): the inlined __FILE__/__FUNCTION__ arguments end up in
+   callee-saved registers loaded in the prologue. */
+static inline void utilsAssert(s32 ok, const char *file, const char *func, s32 line) {
+    if (!ok) {
+        Kprintf(D_00003DF0, file, func, line);
+        sceKernelAssert(ok, 0);
+    }
+}
+
 INCLUDE_ASM("nonmatchings/utils", sceKernelDcacheInvalidateRange);
 
 #if FW_VERSION >= 150
@@ -32,7 +41,14 @@ INCLUDE_ASM("nonmatchings/utils", func_0000011C);
 
 INCLUDE_ASM("nonmatchings/utils", func_00000174);
 
-INCLUDE_ASM("nonmatchings/utils", func_000001CC);
+void func_000001CC(void *addr, u32 size) {
+    u32 p;
+    utilsAssert(((u32)addr & 0x3F) == 0, D_00003DE0, "sceUtilsKernelDcacheInv8Block", 0x67);
+    utilsAssert((size & 0x1FF) == 0, D_00003DE0, "sceUtilsKernelDcacheInv8Block", 0x68);
+    for (p = (u32)addr; p < (u32)addr + size; p += 0x200) {
+        __asm__ volatile("cache 0x19, 0x0(%0)\ncache 0x19, 0x40(%0)\ncache 0x19, 0x80(%0)\ncache 0x19, 0xC0(%0)\ncache 0x19, 0x100(%0)\ncache 0x19, 0x140(%0)\ncache 0x19, 0x180(%0)\ncache 0x19, 0x1C0(%0)" : : "r"(p));
+    }
+}
 #endif
 
 #if FW_VERSION < 201
@@ -40,31 +56,108 @@ INCLUDE_RODATA("nonmatchings/utils", D_00003DE0);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/utils", func_000001E8);
+void func_000001E8(void *addr, u32 size) {
+    u32 p;
+    utilsAssert(((u32)addr & 0x3F) == 0, D_00003DE0, "sceUtilsKernelDcacheInv8Block", 0x67);
+    utilsAssert((size & 0x1FF) == 0, D_00003DE0, "sceUtilsKernelDcacheInv8Block", 0x68);
+    for (p = (u32)addr; p < (u32)addr + size; p += 0x200) {
+        __asm__ volatile("cache 0x19, 0x0(%0)\ncache 0x19, 0x40(%0)\ncache 0x19, 0x80(%0)\ncache 0x19, 0xC0(%0)\ncache 0x19, 0x100(%0)\ncache 0x19, 0x140(%0)\ncache 0x19, 0x180(%0)\ncache 0x19, 0x1C0(%0)" : : "r"(p));
+    }
+}
 #endif
 
 #if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/utils", D_00003DF0);
 
-INCLUDE_ASM("nonmatchings/utils", func_000002D0);
+void func_000002D0(void *addr, u32 size) {
+    u32 p;
+    utilsAssert(((u32)addr & 0x3F) == 0, D_00003DE0, "sceUtilsKernelDcacheInv16Block", 0x81);
+    utilsAssert((size & 0x3FF) == 0, D_00003DE0, "sceUtilsKernelDcacheInv16Block", 0x82);
+    for (p = (u32)addr; p < (u32)addr + size; p += 0x400) {
+        __asm__ volatile("cache 0x19, 0x0(%0)\ncache 0x19, 0x40(%0)\ncache 0x19, 0x80(%0)\ncache 0x19, 0xC0(%0)\ncache 0x19, 0x100(%0)\ncache 0x19, 0x140(%0)\ncache 0x19, 0x180(%0)\ncache 0x19, 0x1C0(%0)\ncache 0x19, 0x200(%0)\ncache 0x19, 0x240(%0)\ncache 0x19, 0x280(%0)\ncache 0x19, 0x2C0(%0)\ncache 0x19, 0x300(%0)\ncache 0x19, 0x340(%0)\ncache 0x19, 0x280(%0)\ncache 0x19, 0x3C0(%0)" : : "r"(p));
+    }
+}
 
-INCLUDE_ASM("nonmatchings/utils", func_000003F4);
+void func_000003F4(void *addr, u32 size) {
+    u32 p;
+    utilsAssert(((u32)addr & 0x3F) == 0, D_00003DE0, "sceUtilsKernelDcacheInvRange", 0xA2);
+    utilsAssert((size & 0x3F) == 0, D_00003DE0, "sceUtilsKernelDcacheInvRange", 0xA3);
+    for (p = (u32)addr; p < (u32)addr + size; p += 0x40) {
+        __asm__ volatile("cache 0x19, 0x0(%0)" : : "r"(p));
+    }
+}
 
-INCLUDE_ASM("nonmatchings/utils", func_000004DC);
+void func_000004DC(void *addr, u32 size) {
+    u32 p;
+    utilsAssert(((u32)addr & 0x3F) == 0, D_00003DE0, "sceUtilsKernelDcacheWB8Block", 0xAF);
+    utilsAssert((size & 0x1FF) == 0, D_00003DE0, "sceUtilsKernelDcacheWB8Block", 0xB0);
+    for (p = (u32)addr; p < (u32)addr + size; p += 0x200) {
+        __asm__ volatile("cache 0x1A, 0x0(%0)\ncache 0x1A, 0x40(%0)\ncache 0x1A, 0x80(%0)\ncache 0x1A, 0xC0(%0)\ncache 0x1A, 0x100(%0)\ncache 0x1A, 0x140(%0)\ncache 0x1A, 0x180(%0)\ncache 0x1A, 0x1C0(%0)" : : "r"(p));
+    }
+}
 
-INCLUDE_ASM("nonmatchings/utils", func_000005E0);
+void func_000005E0(void *addr, u32 size) {
+    u32 p;
+    utilsAssert(((u32)addr & 0x3F) == 0, D_00003DE0, "sceUtilsKernelDcacheWB16Block", 0xC9);
+    utilsAssert((size & 0x3FF) == 0, D_00003DE0, "sceUtilsKernelDcacheWB16Block", 0xCA);
+    for (p = (u32)addr; p < (u32)addr + size; p += 0x400) {
+        __asm__ volatile("cache 0x1A, 0x0(%0)\ncache 0x1A, 0x40(%0)\ncache 0x1A, 0x80(%0)\ncache 0x1A, 0xC0(%0)\ncache 0x1A, 0x100(%0)\ncache 0x1A, 0x140(%0)\ncache 0x1A, 0x180(%0)\ncache 0x1A, 0x1C0(%0)\ncache 0x1A, 0x200(%0)\ncache 0x1A, 0x240(%0)\ncache 0x1A, 0x280(%0)\ncache 0x1A, 0x2C0(%0)\ncache 0x1A, 0x300(%0)\ncache 0x1A, 0x340(%0)\ncache 0x1A, 0x280(%0)\ncache 0x1A, 0x3C0(%0)" : : "r"(p));
+    }
+}
 
-INCLUDE_ASM("nonmatchings/utils", func_00000704);
+void func_00000704(void *addr, u32 size) {
+    u32 p;
+    utilsAssert(((u32)addr & 0x3F) == 0, D_00003DE0, "sceUtilsKernelDcacheWBRange", 0xEA);
+    utilsAssert((size & 0x3F) == 0, D_00003DE0, "sceUtilsKernelDcacheWBRange", 0xEB);
+    for (p = (u32)addr; p < (u32)addr + size; p += 0x40) {
+        __asm__ volatile("cache 0x1A, 0x0(%0)" : : "r"(p));
+    }
+}
 
-INCLUDE_ASM("nonmatchings/utils", func_000007EC);
+void func_000007EC(void *addr, u32 size) {
+    u32 p;
+    utilsAssert(((u32)addr & 0x3F) == 0, D_00003DE0, "sceUtilsKernelDcacheWBinv8Block", 0xF7);
+    utilsAssert((size & 0x1FF) == 0, D_00003DE0, "sceUtilsKernelDcacheWBinv8Block", 0xF8);
+    for (p = (u32)addr; p < (u32)addr + size; p += 0x200) {
+        __asm__ volatile("cache 0x1B, 0x0(%0)\ncache 0x1B, 0x40(%0)\ncache 0x1B, 0x80(%0)\ncache 0x1B, 0xC0(%0)\ncache 0x1B, 0x100(%0)\ncache 0x1B, 0x140(%0)\ncache 0x1B, 0x180(%0)\ncache 0x1B, 0x1C0(%0)" : : "r"(p));
+    }
+}
 
-INCLUDE_ASM("nonmatchings/utils", func_000008F0);
+void func_000008F0(void *addr, u32 size) {
+    u32 p;
+    utilsAssert(((u32)addr & 0x3F) == 0, D_00003DE0, "sceUtilsKernelDcacheWBinv16Block", 0x111);
+    utilsAssert((size & 0x3FF) == 0, D_00003DE0, "sceUtilsKernelDcacheWBinv16Block", 0x112);
+    for (p = (u32)addr; p < (u32)addr + size; p += 0x400) {
+        __asm__ volatile("cache 0x1B, 0x0(%0)\ncache 0x1B, 0x40(%0)\ncache 0x1B, 0x80(%0)\ncache 0x1B, 0xC0(%0)\ncache 0x1B, 0x100(%0)\ncache 0x1B, 0x140(%0)\ncache 0x1B, 0x180(%0)\ncache 0x1B, 0x1C0(%0)\ncache 0x1B, 0x200(%0)\ncache 0x1B, 0x240(%0)\ncache 0x1B, 0x280(%0)\ncache 0x1B, 0x2C0(%0)\ncache 0x1B, 0x300(%0)\ncache 0x1B, 0x340(%0)\ncache 0x1B, 0x280(%0)\ncache 0x1B, 0x3C0(%0)" : : "r"(p));
+    }
+}
 
-INCLUDE_ASM("nonmatchings/utils", sceUtilsKernelDcacheWBinvRange);
+void sceUtilsKernelDcacheWBinvRange(void *addr, u32 size) {
+    u32 p;
+    utilsAssert(((u32)addr & 0x3F) == 0, D_00003DE0, "sceUtilsKernelDcacheWBinvRange", 0x133);
+    utilsAssert((size & 0x3F) == 0, D_00003DE0, "sceUtilsKernelDcacheWBinvRange", 0x134);
+    for (p = (u32)addr; p < (u32)addr + size; p += 0x40) {
+        __asm__ volatile("cache 0x1B, 0x0(%0)" : : "r"(p));
+    }
+}
 
-INCLUDE_ASM("nonmatchings/utils", func_00000AFC);
+void func_00000AFC(void *addr, u32 size) {
+    u32 p;
+    utilsAssert(((u32)addr & 0x3F) == 0, D_00003DE0, "sceUtilsKernelDcacheDirtyExclusiveRange", 0x13E);
+    utilsAssert((size & 0x3F) == 0, D_00003DE0, "sceUtilsKernelDcacheDirtyExclusiveRange", 0x13F);
+    for (p = (u32)addr; p < (u32)addr + size; p += 0x40) {
+        __asm__ volatile("cache 0x18, 0x0(%0)" : : "r"(p));
+    }
+}
 
-INCLUDE_ASM("nonmatchings/utils", func_00000BE4);
+void func_00000BE4(void *addr, u32 size) {
+    u32 p;
+    utilsAssert(((u32)addr & 0x3F) == 0, D_00003DE0, "sceUtilsKernelIcacheClearRange", 0x14A);
+    utilsAssert((size & 0x3F) == 0, D_00003DE0, "sceUtilsKernelIcacheClearRange", 0x14B);
+    for (p = (u32)addr; p < (u32)addr + size; p += 0x40) {
+        __asm__ volatile("cache 0x08, 0x0(%0)" : : "r"(p));
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
