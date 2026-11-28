@@ -180,7 +180,20 @@ INCLUDE_ASM("nonmatchings/exceptionman", func_00000B14);
 
 INCLUDE_ASM("nonmatchings/exceptionman", func_00000B20);
 
+#if FW_VERSION < 150
+s32 sceKernelRegisterNmiHandler(u32 no, void *func) {
+    s32 intr;
+
+    if (no >= 10)
+        return 0x89999999;
+    intr = func_00000A80();
+    D_00002148[no] = func;
+    func_00000AAC(intr);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/exceptionman", sceKernelRegisterNmiHandler);
+#endif
 
 INCLUDE_ASM("nonmatchings/exceptionman", sceKernelReleaseNmiHandler);
 
