@@ -619,7 +619,7 @@ void tcp_mss_from_peer(struct tcpcb *tp, s32 offer) {
     }
     mss = max(mss, 32);
     tp->t_peermss = mss;
-    mss -= func_00023828(tp);
+    mss -= tcp_optlen(tp);
     if (tp->t_inpcb) {
         mss -= ip_optlen(tp->t_inpcb);
     }
@@ -668,7 +668,6 @@ void tcp_rmx_rtt(struct tcpcb *tp) {
     }
 }
 
-#if FW_VERSION < 282
 s32 tcp_optlen(struct tcpcb *tp)
 {
 	if ((tp->t_flags & (TF_REQ_TSTMP|TF_RCVD_TSTMP|TF_NOOPT)) ==
@@ -677,13 +676,6 @@ s32 tcp_optlen(struct tcpcb *tp)
 	else
 		return 0;
 }
-#endif
-
-#if FW_VERSION >= 282
-s32 func_00023828(struct Unk_func_00023828_0 *arg0) {
-    return (((arg0->unk2A & 0x188) ^ 0x180) != 0) ? 0 : 0xC;
-}
-#endif
 
 struct tcpcb *tcp_drop(struct tcpcb *tp, s32 errno) {
     struct socket *so;
