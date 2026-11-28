@@ -1,5 +1,6 @@
 {
  "funcs": {
+  "Job_isCanceled": "s32 Job_isCanceled(M2C_UNK);",
   "PhiPostSystemEvent": "M2C_UNK PhiPostSystemEvent(M2C_UNK, s32, s32);",
   "_ZN11PageManager5ClearEv": "void _ZN11PageManager5ClearEv(struct Unk_vsh_7ADF6A69_0 *arg0);",
   "_ZN3paf11SurfacePoolC1EPviPKc": "M2C_UNK _ZN3paf11SurfacePoolC1EPviPKc(s32, s32, M2C_UNK, M2C_UNK);",
@@ -127,6 +128,7 @@
   "func_00006378": "s32 func_00006378(s32, s32);",
   "func_000074EC": "void func_000074EC(void);",
   "func_00007AE4": "void func_00007AE4(void);",
+  "func_00007BE0": "s32 func_00007BE0(s32 arg0, s32 arg1);",
   "func_00007CDC": "s32 func_00007CDC(s32);",
   "func_00007E44": "void func_00007E44(s32 arg0);",
   "func_00007EC4": "s32 func_00007EC4(s32, s32);",
@@ -196,6 +198,7 @@
   "func_0000DD70": "void func_0000DD70(void);",
   "func_0000DD94": "void func_0000DD94(void *arg0);",
   "func_0000E06C": "void func_0000E06C(struct Unk_func_0000E06C_0 *arg0);",
+  "func_0000E07C": "M2C_UNK func_0000E07C(void *);",
   "func_0000E204": "s32 func_0000E204(s32, s32);",
   "func_0000E340": "void func_0000E340(void);",
   "func_0000E688": "s32 func_0000E688(void);",
@@ -328,6 +331,7 @@
   "func_0001AE68": "s32 func_0001AE68(void);",
   "func_0001BCE4": "s32 func_0001BCE4(s32, s32);",
   "func_0001BD80": "s32 func_0001BD80(void);",
+  "func_0001BF38": "M2C_UNK func_0001BF38(Unk_D_0003089C *);",
   "func_0001C118": "void func_0001C118(struct Unk_func_0001C118_0 *arg0);",
   "func_0001C164": "void func_0001C164(struct Unk_func_0001C164_0 *arg0);",
   "func_0001C198": "void func_0001C198(void *arg0);",
@@ -742,6 +746,7 @@
   "D_0002B20C": "extern s32 D_0002B20C;",
   "D_0002B218": "extern s32 D_0002B218;",
   "D_0002B25C": "extern const char D_0002B25C[];",
+  "D_0002B928": "extern M2C_UNK D_0002B928;",
   "D_00030304": "extern s32 D_00030304;",
   "D_0003031C": "extern M2C_UNK D_0003031C;",
   "D_0003034C": "extern s32 D_0003034C;",

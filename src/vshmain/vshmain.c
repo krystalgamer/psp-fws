@@ -6079,9 +6079,18 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00009348);
 
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/vshmain", func_00007B00);
+
+s32 func_00007BE0(s32 arg0, s32 arg1) {
+    if (Job_isCanceled(arg1) != 0) {
+
+    } else {
+        func_0001BF38(D_0003089C);
+    }
+    return 0;
+}
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/vshmain", func_00007BE0);
 #endif
 
