@@ -173,7 +173,7 @@ s32 sceIsofsLbInit(IsofsUnit *unit, s32 count, s32 filesCount) {
     s32 ret = 0;
     s32 i;
 
-    ISOFS_ASSERT(unit != NULL, D_00005F30, D_00005F38, "sceIsofsLbInit", ISOFS_V(0x2A, 0x2F, 0x2F));
+    layerAssert(unit != NULL, D_00005F38, "sceIsofsLbInit", ISOFS_V(0x2A, 0x2F, 0x2F));
     unit->fdw = sceKernelAllocHeapMemory(unit->heapId, count * sizeof(IsofsFdw));
     if (unit->fdw == NULL) {
         return 0x8001000C;
@@ -208,9 +208,9 @@ void sceIsofsLbTerm(IsofsUnit *unit) {
     s32 i;
 
 #if FW_VERSION < 150
-    ISOFS_ASSERT(unit != NULL, D_00005F30, D_00005F38, "sceIsofsLbTerm", 0x5C);
+    layerAssert(unit != NULL, D_00005F38, "sceIsofsLbTerm", 0x5C);
 #else
-    ISOFS_ASSERT(unit != NULL, D_00005F30, D_00005F38, "sceIsofsLbTerm", 0x61);
+    layerAssert(unit != NULL, D_00005F38, "sceIsofsLbTerm", 0x61);
 #endif
     for (i = 0; i < unit->fdwCount; i++) {
         sceIsofsSbTerm(&unit->fdw[i].fd);
@@ -426,8 +426,8 @@ INCLUDE_RODATA("nonmatchings/isofs", D_00005FE0);
 
 #if FW_VERSION < 201
 s32 func_00000EBC(IsofsFdw *fdw, u32 idx, s32 filesCount) {
-    ISOFS_ASSERT(filesCount > 0, D_00005FCC, D_00005FE0, "sceIsofsSbInit", ISOFS_V(0x20, 0x2B, 0x2B));
-    ISOFS_ASSERT(fdw != NULL, D_00005FCC, D_00005FE0, "sceIsofsSbInit", ISOFS_V(0x21, 0x2C, 0x2C));
+    superAssert(filesCount > 0, D_00005FE0, "sceIsofsSbInit", ISOFS_V(0x20, 0x2B, 0x2B));
+    superAssert(fdw != NULL, D_00005FE0, "sceIsofsSbInit", ISOFS_V(0x21, 0x2C, 0x2C));
     fdw->fd.idx = idx;
     fdw->fd.filesCount = filesCount;
     fdw->fd.fdw = fdw;
@@ -435,7 +435,7 @@ s32 func_00000EBC(IsofsFdw *fdw, u32 idx, s32 filesCount) {
 }
 
 void sceIsofsSbTerm(IsofsFd *fd) {
-    ISOFS_ASSERT(fd != NULL, D_00005FCC, D_00005FE0, "sceIsofsSbTerm", ISOFS_V(0x3A, 0x45, 0x45));
+    superAssert(fd != NULL, D_00005FE0, "sceIsofsSbTerm", ISOFS_V(0x3A, 0x45, 0x45));
     sceIsofsFileTerm(fd->files);
     fd->files = NULL;
 }
@@ -527,8 +527,8 @@ s32 sceIsofsFileInit(IsofsFd *fd, s32 filesCount) {
     IsofsMgr *mgr = isofsGetMgr();
     s32 i;
 
-    ISOFS_ASSERT(fd != NULL, D_000084D8, D_00006070, "sceIsofsFileInit", 0x37);
-    ISOFS_ASSERT(filesCount > 0, D_000084D8, D_00006070, "sceIsofsFileInit", 0x38);
+    fileAssert(fd != NULL, D_00006070, "sceIsofsFileInit", 0x37);
+    fileAssert(filesCount > 0, D_00006070, "sceIsofsFileInit", 0x38);
     fd->heapId = mgr->heapId;
     fd->files = sceKernelAllocHeapMemory(fd->heapId, filesCount * sizeof(IsofsFile));
     if (fd->files == NULL) {
@@ -781,8 +781,8 @@ INCLUDE_ASM("nonmatchings/isofs", func_00000CAC);
 s32 sceIsofsFileTerm(IsofsFile *files) {
     IsofsFd *fd = files->fd;
 
-    ISOFS_ASSERT(files != NULL, D_000084D8, D_00006070, "sceIsofsFileTerm", ISOFS_V(0x1D4, 0x1D4, 0x1D5));
-    ISOFS_ASSERT(fd != NULL, D_000084D8, D_00006070, "sceIsofsFileTerm", ISOFS_V(0x1D5, 0x1D5, 0x1D6));
+    fileAssert(files != NULL, D_00006070, "sceIsofsFileTerm", ISOFS_V(0x1D4, 0x1D4, 0x1D5));
+    fileAssert(fd != NULL, D_00006070, "sceIsofsFileTerm", ISOFS_V(0x1D5, 0x1D5, 0x1D6));
     if (files == NULL || fd == NULL) {
         return 0x80010016;
     }
@@ -1545,9 +1545,9 @@ s32 isofs_chdir(SceIoIob *iob, char *path) {
     IsofsUnit *unit = sceIsofsGetFileSystem(iob->i_unit);
     s32 ret;
 
-    ISOFS_ASSERT(iob != NULL, D_00006224, D_00006200, "isofs_chdir", ISOFS_V(0xF7, 0xA3, 0xA3));
-    ISOFS_ASSERT(unit != NULL, D_00006224, D_00006200, "isofs_chdir", ISOFS_V(0xF8, 0xA4, 0xA4));
-    ISOFS_ASSERT(path != NULL, D_00006224, D_00006200, "isofs_chdir", ISOFS_V(0xF9, 0xA5, 0xA5));
+    isofsAssert(iob != NULL, D_00006200, "isofs_chdir", ISOFS_V(0xF7, 0xA3, 0xA3));
+    isofsAssert(unit != NULL, D_00006200, "isofs_chdir", ISOFS_V(0xF8, 0xA4, 0xA4));
+    isofsAssert(path != NULL, D_00006200, "isofs_chdir", ISOFS_V(0xF9, 0xA5, 0xA5));
     if (iob == NULL || path == NULL) {
         return 0x80010016;
     }
@@ -1665,7 +1665,7 @@ s32 isofs_close(SceIoIob *iob) {
     IsofsFile *file;
     s32 ret;
 
-    ISOFS_ASSERT(iob != NULL, D_00006224, D_00006200, "isofs_close", ISOFS_V(0x421, 0x480, 0x47E));
+    isofsAssert(iob != NULL, D_00006200, "isofs_close", ISOFS_V(0x421, 0x480, 0x47E));
     ret = sceKernelWaitSema(unit->semaId, 1, NULL);
     if (ret < 0) {
         return ret;
@@ -1691,7 +1691,7 @@ s32 isofs_dclose(SceIoIob *iob) {
     IsofsDir *dir;
     s32 ret;
 
-    ISOFS_ASSERT(iob != NULL, D_00006224, D_00006200, "isofs_dclose", ISOFS_V(0x44F, 0x4AD, 0x4AB));
+    isofsAssert(iob != NULL, D_00006200, "isofs_dclose", ISOFS_V(0x44F, 0x4AD, 0x4AB));
     unit = sceIsofsGetFileSystem(iob->i_unit);
     ret = sceKernelWaitSema(unit->semaId, 1, NULL);
     if (ret < 0) {
@@ -1717,8 +1717,8 @@ s32 isofs_umount(SceIoIob *iob) {
     IsofsMgr *mgr;
     s32 ret;
 
-    ISOFS_ASSERT(iob != NULL, D_00006224, D_00006200, "isofs_umount", 0x482);
-    ISOFS_ASSERT(unit != NULL, D_00006224, D_00006200, "isofs_umount", 0x483);
+    isofsAssert(iob != NULL, D_00006200, "isofs_umount", 0x482);
+    isofsAssert(unit != NULL, D_00006200, "isofs_umount", 0x483);
     if (iob == NULL) {
         return 0x80010016;
     }
@@ -1751,7 +1751,7 @@ s32 isofs_exit(void *entry) {
     IsofsMgr *mgr;
     s32 ret;
 
-    ISOFS_ASSERT(entry != NULL, D_00006224, D_00006200, "isofs_exit", 0x4B3);
+    isofsAssert(entry != NULL, D_00006200, "isofs_exit", 0x4B3);
     if (entry == NULL) {
         return 0x80010016;
     }
@@ -1779,7 +1779,7 @@ s32 isofs_exit(void *entry) {
     IsofsMgr *mgr;
     s32 ret;
 
-    ISOFS_ASSERT(entry != NULL, D_00006224, D_00006200, "isofs_exit", 0x511);
+    isofsAssert(entry != NULL, D_00006200, "isofs_exit", 0x511);
     if (entry == NULL) {
         return 0x80010016;
     }
@@ -1807,7 +1807,7 @@ s32 isofs_exit(void *entry) {
     IsofsMgr *mgr;
     s32 ret;
 
-    ISOFS_ASSERT(entry != NULL, D_00006224, D_00006200, "isofs_exit", 0x50F);
+    isofsAssert(entry != NULL, D_00006200, "isofs_exit", 0x50F);
     if (entry == NULL) {
         return 0x80010016;
     }
@@ -1837,9 +1837,9 @@ s32 isofs_getstat(SceIoIob *iob, char *path, SceIoStat *stat) {
     IsoDirectory *dir;
     char *name;
 
-    ISOFS_ASSERT(iob != NULL, D_00006224, D_00006200, "isofs_getstat", 0x4DF);
-    ISOFS_ASSERT(stat != NULL, D_00006224, D_00006200, "isofs_getstat", 0x4E0);
-    ISOFS_ASSERT(path != NULL, D_00006224, D_00006200, "isofs_getstat", 0x4E1);
+    isofsAssert(iob != NULL, D_00006200, "isofs_getstat", 0x4DF);
+    isofsAssert(stat != NULL, D_00006200, "isofs_getstat", 0x4E0);
+    isofsAssert(path != NULL, D_00006200, "isofs_getstat", 0x4E1);
     ret = sceKernelWaitSema(unit->semaId, 1, NULL);
     if (ret < 0) {
         return ret;
@@ -2012,8 +2012,8 @@ s32 isofs_open(SceIoIob *iob, char *path, s32 flags, SceMode mode) {
     IsofsUnit *unit = sceIsofsGetFileSystem(iob->i_unit);
     IsofsFile *file;
 
-    ISOFS_ASSERT(iob != NULL, D_00006224, D_00006200, "isofs_open", ISOFS_V4(0x5BC, 0x5BD, 0x619, 0x614));
-    ISOFS_ASSERT(path != NULL, D_00006224, D_00006200, "isofs_open", ISOFS_V4(0x5BD, 0x5BE, 0x61A, 0x615));
+    isofsAssert(iob != NULL, D_00006200, "isofs_open", ISOFS_V4(0x5BC, 0x5BD, 0x619, 0x614));
+    isofsAssert(path != NULL, D_00006200, "isofs_open", ISOFS_V4(0x5BD, 0x5BE, 0x61A, 0x615));
     ret = sceKernelWaitSema(unit->semaId, 1, NULL);
     if (ret < 0) {
         return ret;
@@ -2097,8 +2097,8 @@ SceOff isofs_lseek(SceIoIob *iob, SceOff ofs, s32 whence) {
     IsofsFile *file;
     s32 ret;
 
-    ISOFS_ASSERT(iob != NULL, D_00006224, D_00006200, "isofs_lseek", 0x6CB);
-    ISOFS_ASSERT(unit != NULL, D_00006224, D_00006200, "isofs_lseek", 0x6CC);
+    isofsAssert(iob != NULL, D_00006200, "isofs_lseek", 0x6CB);
+    isofsAssert(unit != NULL, D_00006200, "isofs_lseek", 0x6CC);
     ret = sceKernelWaitSema(unit->semaId, 1, NULL);
     if (ret < 0) {
         return ret;
@@ -2125,8 +2125,8 @@ SceOff isofs_lseek(SceIoIob *iob, SceOff ofs, s32 whence) {
     IsofsFile *file;
     s32 ret;
 
-    ISOFS_ASSERT(iob != NULL, D_00006224, D_00006200, "isofs_lseek", 0x6D1);
-    ISOFS_ASSERT(unit != NULL, D_00006224, D_00006200, "isofs_lseek", 0x6D2);
+    isofsAssert(iob != NULL, D_00006200, "isofs_lseek", 0x6D1);
+    isofsAssert(unit != NULL, D_00006200, "isofs_lseek", 0x6D2);
     ret = sceKernelWaitSema(unit->semaId, 1, NULL);
     if (ret < 0) {
         return ret;
@@ -2153,8 +2153,8 @@ SceOff isofs_lseek(SceIoIob *iob, SceOff ofs, s32 whence) {
     IsofsFile *file;
     s32 ret;
 
-    ISOFS_ASSERT(iob != NULL, D_00006224, D_00006200, "isofs_lseek", 0x732);
-    ISOFS_ASSERT(unit != NULL, D_00006224, D_00006200, "isofs_lseek", 0x733);
+    isofsAssert(iob != NULL, D_00006200, "isofs_lseek", 0x732);
+    isofsAssert(unit != NULL, D_00006200, "isofs_lseek", 0x733);
     ret = sceKernelWaitSema(unit->semaId, 1, NULL);
     if (ret < 0) {
         return ret;
@@ -2181,8 +2181,8 @@ SceOff isofs_lseek(SceIoIob *iob, SceOff ofs, s32 whence) {
     IsofsFile *file;
     s32 ret;
 
-    ISOFS_ASSERT(iob != NULL, D_00006224, D_00006200, "isofs_lseek", 0x74F);
-    ISOFS_ASSERT(unit != NULL, D_00006224, D_00006200, "isofs_lseek", 0x750);
+    isofsAssert(iob != NULL, D_00006200, "isofs_lseek", 0x74F);
+    isofsAssert(unit != NULL, D_00006200, "isofs_lseek", 0x750);
     ret = sceKernelWaitSema(unit->semaId, 1, NULL);
     if (ret < 0) {
         return ret;
@@ -2209,8 +2209,8 @@ s32 isofs_ioctl(SceIoIob *iob, s32 cmd, void *indata, SceSize inlen, void *outda
     IsofsFile *file;
     s32 ret;
 
-    ISOFS_ASSERT(cmd > 0, D_00006224, D_00006200, "isofs_ioctl", 0x779);
-    ISOFS_ASSERT(iob != NULL, D_00006224, D_00006200, "isofs_ioctl", 0x77A);
+    isofsAssert(cmd > 0, D_00006200, "isofs_ioctl", 0x779);
+    isofsAssert(iob != NULL, D_00006200, "isofs_ioctl", 0x77A);
     ret = sceKernelWaitSema(unit->semaId, 1, NULL);
     if (ret < 0) {
         return ret;
@@ -2237,8 +2237,8 @@ s32 isofs_ioctl(SceIoIob *iob, s32 cmd, void *indata, SceSize inlen, void *outda
     IsofsFile *file;
     s32 ret;
 
-    ISOFS_ASSERT(cmd > 0, D_00006224, D_00006200, "isofs_ioctl", 0x77F);
-    ISOFS_ASSERT(iob != NULL, D_00006224, D_00006200, "isofs_ioctl", 0x780);
+    isofsAssert(cmd > 0, D_00006200, "isofs_ioctl", 0x77F);
+    isofsAssert(iob != NULL, D_00006200, "isofs_ioctl", 0x780);
     ret = sceKernelWaitSema(unit->semaId, 1, NULL);
     if (ret < 0) {
         return ret;
@@ -2265,8 +2265,8 @@ s32 isofs_ioctl(SceIoIob *iob, s32 cmd, void *indata, SceSize inlen, void *outda
     IsofsFile *file;
     s32 ret;
 
-    ISOFS_ASSERT(cmd > 0, D_00006224, D_00006200, "isofs_ioctl", 0x7DD);
-    ISOFS_ASSERT(iob != NULL, D_00006224, D_00006200, "isofs_ioctl", 0x7DE);
+    isofsAssert(cmd > 0, D_00006200, "isofs_ioctl", 0x7DD);
+    isofsAssert(iob != NULL, D_00006200, "isofs_ioctl", 0x7DE);
     ret = sceKernelWaitSema(unit->semaId, 1, NULL);
     if (ret < 0) {
         return ret;
@@ -2293,8 +2293,8 @@ s32 isofs_ioctl(SceIoIob *iob, s32 cmd, void *indata, SceSize inlen, void *outda
     IsofsFile *file;
     s32 ret;
 
-    ISOFS_ASSERT(cmd > 0, D_00006224, D_00006200, "isofs_ioctl", 0x7FA);
-    ISOFS_ASSERT(iob != NULL, D_00006224, D_00006200, "isofs_ioctl", 0x7FB);
+    isofsAssert(cmd > 0, D_00006200, "isofs_ioctl", 0x7FA);
+    isofsAssert(iob != NULL, D_00006200, "isofs_ioctl", 0x7FB);
     ret = sceKernelWaitSema(unit->semaId, 1, NULL);
     if (ret < 0) {
         return ret;
@@ -2320,9 +2320,9 @@ s32 isofs_devctl(SceIoIob *iob, char *dev, s32 cmd, void *indata, SceSize inlen,
     IsofsUnit *unit = sceIsofsGetFileSystem(iob->i_unit);
     s32 ret;
 
-    ISOFS_ASSERT(cmd > 0, D_00006224, D_00006200, "isofs_devctl", 0x7B1);
-    ISOFS_ASSERT(iob != NULL, D_00006224, D_00006200, "isofs_devctl", 0x7B2);
-    ISOFS_ASSERT(dev != NULL, D_00006224, D_00006200, "isofs_devctl", 0x7B3);
+    isofsAssert(cmd > 0, D_00006200, "isofs_devctl", 0x7B1);
+    isofsAssert(iob != NULL, D_00006200, "isofs_devctl", 0x7B2);
+    isofsAssert(dev != NULL, D_00006200, "isofs_devctl", 0x7B3);
     ret = sceKernelWaitSema(unit->semaId, 1, NULL);
     if (ret < 0) {
         return ret;
@@ -2351,9 +2351,9 @@ s32 isofs_devctl(SceIoIob *iob, char *dev, s32 cmd, void *indata, SceSize inlen,
     IsofsUnit *unit = sceIsofsGetFileSystem(iob->i_unit);
     s32 ret;
 
-    ISOFS_ASSERT(cmd > 0, D_00006224, D_00006200, "isofs_devctl", 0x7B7);
-    ISOFS_ASSERT(iob != NULL, D_00006224, D_00006200, "isofs_devctl", 0x7B8);
-    ISOFS_ASSERT(dev != NULL, D_00006224, D_00006200, "isofs_devctl", 0x7B9);
+    isofsAssert(cmd > 0, D_00006200, "isofs_devctl", 0x7B7);
+    isofsAssert(iob != NULL, D_00006200, "isofs_devctl", 0x7B8);
+    isofsAssert(dev != NULL, D_00006200, "isofs_devctl", 0x7B9);
     ret = sceKernelWaitSema(unit->semaId, 1, NULL);
     if (ret < 0) {
         return ret;
@@ -2382,9 +2382,9 @@ s32 isofs_devctl(SceIoIob *iob, char *dev, s32 cmd, void *indata, SceSize inlen,
     IsofsUnit *unit = sceIsofsGetFileSystem(iob->i_unit);
     s32 ret;
 
-    ISOFS_ASSERT(cmd > 0, D_00006224, D_00006200, "isofs_devctl", 0x813);
-    ISOFS_ASSERT(iob != NULL, D_00006224, D_00006200, "isofs_devctl", 0x814);
-    ISOFS_ASSERT(dev != NULL, D_00006224, D_00006200, "isofs_devctl", 0x815);
+    isofsAssert(cmd > 0, D_00006200, "isofs_devctl", 0x813);
+    isofsAssert(iob != NULL, D_00006200, "isofs_devctl", 0x814);
+    isofsAssert(dev != NULL, D_00006200, "isofs_devctl", 0x815);
     ret = sceKernelWaitSema(unit->semaId, 1, NULL);
     if (ret < 0) {
         return ret;
@@ -2413,9 +2413,9 @@ s32 isofs_devctl(SceIoIob *iob, char *dev, s32 cmd, void *indata, SceSize inlen,
     IsofsUnit *unit = sceIsofsGetFileSystem(iob->i_unit);
     s32 ret;
 
-    ISOFS_ASSERT(cmd > 0, D_00006224, D_00006200, "isofs_devctl", 0x830);
-    ISOFS_ASSERT(iob != NULL, D_00006224, D_00006200, "isofs_devctl", 0x831);
-    ISOFS_ASSERT(dev != NULL, D_00006224, D_00006200, "isofs_devctl", 0x832);
+    isofsAssert(cmd > 0, D_00006200, "isofs_devctl", 0x830);
+    isofsAssert(iob != NULL, D_00006200, "isofs_devctl", 0x831);
+    isofsAssert(dev != NULL, D_00006200, "isofs_devctl", 0x832);
     ret = sceKernelWaitSema(unit->semaId, 1, NULL);
     if (ret < 0) {
         return ret;
@@ -2549,9 +2549,9 @@ INCLUDE_ASM("nonmatchings/isofs", isofs_parse_argument);
 s32 isofs_setup_manager(s32 arg0, s32 maxUnits, s32 maxFiles, s32 fdwCount) {
     SceUID heapId;
 
-    ISOFS_ASSERT(maxFiles > 0, D_00006224, D_00006200, "isofs_setup_manager", (FW_VERSION == 100) ? 0x883 : ISOFS_V(0x889, 0x8DF, 0x910));
-    ISOFS_ASSERT(maxUnits > 0, D_00006224, D_00006200, "isofs_setup_manager", (FW_VERSION == 100) ? 0x884 : ISOFS_V(0x88A, 0x8E0, 0x911));
-    ISOFS_ASSERT(arg0 > 0, D_00006224, D_00006200, "isofs_setup_manager", (FW_VERSION == 100) ? 0x885 : ISOFS_V(0x88B, 0x8E1, 0x912));
+    isofsAssert(maxFiles > 0, D_00006200, "isofs_setup_manager", (FW_VERSION == 100) ? 0x883 : ISOFS_V(0x889, 0x8DF, 0x910));
+    isofsAssert(maxUnits > 0, D_00006200, "isofs_setup_manager", (FW_VERSION == 100) ? 0x884 : ISOFS_V(0x88A, 0x8E0, 0x911));
+    isofsAssert(arg0 > 0, D_00006200, "isofs_setup_manager", (FW_VERSION == 100) ? 0x885 : ISOFS_V(0x88B, 0x8E1, 0x912));
     if (arg0 <= 0 || maxUnits < 0 || maxFiles < 0) {
         return 0x80010016;
     }
@@ -2581,7 +2581,7 @@ SceOff isofs_set_lseek(IsofsFile *file, SceOff ofs, s32 whence) {
     SceOff base;
     SceOff pos;
 
-    ISOFS_ASSERT(file != NULL, D_00006224, D_00006200, "isofs_set_lseek", 0x695);
+    isofsAssert(file != NULL, D_00006200, "isofs_set_lseek", 0x695);
     if (file == NULL) {
         return 0x80010016;
     }
@@ -2614,7 +2614,7 @@ SceOff isofs_set_lseek(IsofsFile *file, SceOff ofs, s32 whence) {
     SceOff base;
     SceOff pos;
 
-    ISOFS_ASSERT(file != NULL, D_00006224, D_00006200, "isofs_set_lseek", 0x69B);
+    isofsAssert(file != NULL, D_00006200, "isofs_set_lseek", 0x69B);
     if (file == NULL) {
         return 0x80010016;
     }
@@ -2647,7 +2647,7 @@ SceOff isofs_set_lseek(IsofsFile *file, SceOff ofs, s32 whence) {
     SceOff base;
     SceOff pos;
 
-    ISOFS_ASSERT(file != NULL, D_00006224, D_00006200, "isofs_set_lseek", 0x6FC);
+    isofsAssert(file != NULL, D_00006200, "isofs_set_lseek", 0x6FC);
     if (file == NULL) {
         return 0x80010016;
     }
@@ -2680,7 +2680,7 @@ SceOff isofs_set_lseek(IsofsFile *file, SceOff ofs, s32 whence) {
     SceOff base;
     SceOff pos;
 
-    ISOFS_ASSERT(file != NULL, D_00006224, D_00006200, "isofs_set_lseek", 0x719);
+    isofsAssert(file != NULL, D_00006200, "isofs_set_lseek", 0x719);
     if (file == NULL) {
         return 0x80010016;
     }

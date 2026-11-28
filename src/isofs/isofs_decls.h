@@ -10,18 +10,6 @@ struct D_00007608_s {
     volatile s32 unk20;
 };
 
-/* SCE assert: Kprintf(fmt, __FILE__, __FUNCTION__, __LINE__) */
-#define ISOFS_ASSERT(cond, fmt, file, func, line) \
-    do { \
-        const char *_file = (file); \
-        const char *_func = (func); \
-        s32 _ok = (cond); \
-        if (!_ok) { \
-            Kprintf((fmt), _file, _func, (line)); \
-            sceKernelAssert(_ok, 0); \
-        } \
-    } while (0)
-
 /* per-version constant (assert line numbers) for the 1.x family: 1.00-1.03, 1.50/1.51, 1.52 */
 #if FW_VERSION < 150
 #define ISOFS_V(v100, v150, v152) (v100)
