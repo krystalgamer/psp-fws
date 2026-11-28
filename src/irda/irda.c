@@ -135,9 +135,21 @@ void func_00000CA4(void) {
     func_00000E94();
 }
 
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/irda", func_00000CC0);
+#else
+void func_00000CC0(s32 arg0, s32 arg1, s32 arg2) {
+    func_00000F14(arg1, arg2);
+}
+#endif
 
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/irda", func_00000CE0);
+#else
+void func_00000CE0(s32 arg0, s32 arg1, s32 arg2) {
+    func_00001024(arg1, arg2);
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/irda", func_00000D00);
 
