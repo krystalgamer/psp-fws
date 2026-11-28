@@ -274,6 +274,25 @@ struct Unk_vt_func_00001CB8_arg0 {
     M2C_UNK (*unk28)();
 };
 
+#ifndef __cplusplus
+typedef struct Class_0000CFD8 Class_0000CFD8;
+typedef struct Class_0000D908 Class_0000D908;
+typedef struct Class_0000D948 Class_0000D948;
+typedef struct Class_0000DA28 Class_0000DA28;
+struct Class_0000CFD8 {
+    void *vptr;
+};
+struct Class_0000D908 {
+    void *vptr;
+};
+struct Class_0000D948 {
+    void *vptr;
+};
+struct Class_0000DA28 {
+    void *vptr;
+};
+#endif
+
 extern M2C_UNK D_0000CE40;
 extern M2C_UNK D_0000CEB0;
 extern u8 D_0000CEF8;
@@ -286,6 +305,9 @@ extern M2C_UNK D_0000D908;
 extern M2C_UNK D_0000D948;
 extern M2C_UNK D_0000D970;
 extern M2C_UNK D_0000DA28;
+extern M2C_UNK D_0000DAFC;
+extern M2C_UNK D_0000DB30;
+extern M2C_UNK D_0000DB40;
 extern s32 D_0000DC18;
 extern s32 D_0000DC20;
 extern void *D_0000E25C;
@@ -304,6 +326,9 @@ void _ZN14Class_0000DA28C2Ev(M2C_UNK **arg0);
 void _ZN14Class_0000DA28D0Ev(M2C_UNK **arg0);
 void _ZN14Class_0000DA28D1Ev(M2C_UNK **arg0);
 void _ZN14Class_0000DA28D2Ev(M2C_UNK **arg0);
+M2C_UNK _ZN3paf4View12SetInterfaceEiPv(s32, M2C_UNK, M2C_UNK *);
+s32 _ZN3paf4View15SetEventHandlerEPKNS_18EventFunctionEntryE(s32, s32);
+s32 _ZN3paf6Module12SetInterfaceEiPv(s32, s32, s32);
 M2C_UNK _ZN3paf8PhWidgetD2Ev(void **);
 M2C_UNK _ZN3paf9PhHandler11KillTimerCBEi(void **, M2C_UNK);
 M2C_UNK _ZN3paf9PhSRender8SetStyleEiRK4vec4(s32);
@@ -314,6 +339,8 @@ M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRb(s32);
 M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRf(s32);
 M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRi(s32);
 M2C_UNK _ZdlPv(void **);
+void func_0000015C(s32 arg0);
+void func_00000180(s32 arg0);
 s32 func_0000026C(void);
 s32 func_00000274(M2C_UNK (*arg0)(M2C_UNK));
 void func_000003A0(void);

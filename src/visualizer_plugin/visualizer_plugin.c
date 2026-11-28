@@ -17,9 +17,22 @@ s32 module_stop(void) {
     return 0;
 }
 
+#if FW_VERSION >= 340
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_0000015C);
+#else
+void func_0000015C(s32 arg0) {
+    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_0000DB30);
+}
+#endif
 
+#if FW_VERSION >= 340
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00000180);
+#else
+void func_00000180(s32 arg0) {
+    _ZN3paf4View15SetEventHandlerEPKNS_18EventFunctionEntryE(arg0, (s32) &D_0000DB40);
+    _ZN3paf4View12SetInterfaceEiPv(arg0, 1, &D_0000DAFC);
+}
+#endif
 
 #if FW_VERSION >= 350
 INCLUDE_RODATA("nonmatchings/visualizer_plugin", D_0000CC04);
