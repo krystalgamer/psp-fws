@@ -81,7 +81,7 @@ void func_000378F8(s32 **arg0) {
     *arg0 = &D_00056460;
     func_00037ABC((s32) arg0);
     func_00039E1C(arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 

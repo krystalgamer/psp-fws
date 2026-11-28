@@ -79,7 +79,7 @@ s32 func_00049A9C(void) {
 s32 func_00049A9C(void) {
     s32 temp_v0;
 
-    temp_v0 = _Znwj(8);
+    temp_v0 = ((s32) operator new((unsigned int) (8)));
     func_0004A91C(temp_v0);
     return temp_v0;
 }
@@ -97,7 +97,7 @@ s32 func_00049AD0(void) {
 s32 func_00049AD0(void) {
     s32 temp_v0;
 
-    temp_v0 = _Znwj(0xC);
+    temp_v0 = ((s32) operator new((unsigned int) (0xC)));
     func_0004AC1C(temp_v0);
     return temp_v0;
 }
@@ -141,7 +141,7 @@ void func_00049EBC(M2C_UNK **arg0) {
 void func_00049EE4(s32 **arg0) {
     *arg0 = &D_00056E00;
     func_0004A08C((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #else
 void func_00049EE4(s32 **arg0) {
@@ -326,7 +326,7 @@ void func_0004A824(M2C_UNK **arg0) {
 #if FW_VERSION < 352
 void func_0004A834(s32 **arg0) {
     *arg0 = &D_00056E80;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #else
 void func_0004A834(s32 **arg0) {
@@ -342,7 +342,7 @@ void func_0004A85C(M2C_UNK **arg0) {
 #if FW_VERSION < 352
 void func_0004A86C(s32 **arg0) {
     *arg0 = &D_00056E80;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #else
 void func_0004A86C(s32 **arg0) {
@@ -358,7 +358,7 @@ void func_0004A894(M2C_UNK **arg0) {
 #if FW_VERSION < 352
 void func_0004A8A4(s32 **arg0) {
     *arg0 = &D_00056E80;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #else
 void func_0004A8A4(s32 **arg0) {
@@ -374,7 +374,7 @@ void func_0004A8CC(M2C_UNK **arg0) {
 #if FW_VERSION < 352
 void func_0004A8DC(s32 **arg0) {
     *arg0 = &D_00056E80;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #else
 void func_0004A8DC(s32 **arg0) {
@@ -419,7 +419,7 @@ void func_0004A9CC(s32 **arg0) {
         sceKernelDeleteSema((u32) temp_a1);
     }
     M2C_FIELD(arg0, s32 **, 0) = &D_00056EC8;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #else
 void func_0004A9CC(s32 **arg0) {
@@ -446,7 +446,7 @@ void func_0004AB2C(M2C_UNK **arg0) {
 #if FW_VERSION < 352
 void func_0004AB3C(s32 **arg0) {
     *arg0 = &D_00056EC8;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #else
 void func_0004AB3C(s32 **arg0) {
@@ -518,7 +518,7 @@ void func_0004B458(M2C_UNK **arg0) {
 #if FW_VERSION < 352
 void func_0004B468(s32 **arg0) {
     *arg0 = &D_00056F28;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #else
 void func_0004B468(s32 **arg0) {

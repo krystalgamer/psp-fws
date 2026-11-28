@@ -39,7 +39,7 @@ INCLUDE_ASM("nonmatchings/lftv_middleware_0204B4", func_0002053C);
 void _ZN14Class_00055228D0Ev(s32 **arg0) {
     *arg0 = &D_00055228;
     func_00020738((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 

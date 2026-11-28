@@ -55,7 +55,7 @@ void func_00020F44(M2C_UNK **arg0) {
 void func_00020F6C(s32 **arg0) {
     *arg0 = &D_00055518;
     func_00020FCC((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #else
 void func_00020F6C(s32 **arg0) {
@@ -157,7 +157,7 @@ void func_000221F8(s32 **arg0) {
 void func_000221F8(s32 **arg0) {
     *arg0 = &D_00055580;
     func_00043840((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -191,7 +191,7 @@ void func_00022314(M2C_UNK **arg0) {
 void func_0002233C(s32 **arg0) {
     *arg0 = &D_00055590;
     func_0003E64C((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #else
 void func_0002233C(s32 **arg0) {
@@ -257,7 +257,7 @@ void func_00022630(M2C_UNK **arg0) {
 void func_00022658(s32 **arg0) {
     *arg0 = &D_000555C0;
     _ZN14Class_00056BA8D2Ev((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 

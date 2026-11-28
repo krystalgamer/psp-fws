@@ -319,7 +319,7 @@ s32 func_000343D0(void) {
 
     var_v0 = D_0005C5B8;
     if (var_v0 == 0) {
-        temp_v0 = _Znwj(0x10);
+        temp_v0 = ((s32) operator new((unsigned int) (0x10)));
         var_v0 = func_000342B4(temp_v0);
         D_0005C5B8 = temp_v0;
     }
@@ -356,7 +356,7 @@ void func_000346B4(M2C_UNK **arg0) {
 #if FW_VERSION < 352
 void func_000346C4(s32 **arg0) {
     *arg0 = &D_000562F0;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #else
 void func_000346C4(s32 **arg0) {

@@ -608,7 +608,7 @@ void func_00027C98(M2C_UNK **arg0) {
 #if FW_VERSION < 352
 void func_00027CA8(s32 **arg0) {
     *arg0 = &D_00055948;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #else
 void func_00027CA8(s32 **arg0) {
@@ -620,7 +620,7 @@ void func_00027CA8(s32 **arg0) {
 #if FW_VERSION < 352
 void func_00027CD0(s32 **arg0) {
     *arg0 = &D_00055948;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #else
 void func_00027CD0(s32 **arg0) {

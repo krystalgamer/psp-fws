@@ -6,7 +6,7 @@
 #if FW_VERSION < 352
 void func_00039E3C(s32 **arg0) {
     *arg0 = &D_00056628;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #else
 void func_00039E3C(s32 **arg0) {

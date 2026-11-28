@@ -31,7 +31,7 @@ s32 func_0003D910(s32 arg0, s32 *arg1) {
     var_v0 = 0x16;
     if (arg0 != 0) {
         temp_s0 = sce_paf_private_strlen() + 1;
-        temp_v0 = _Znaj(temp_s0);
+        temp_v0 = ((s32) operator new[]((unsigned int) (temp_s0)));
         var_v0 = 0xC;
         if (temp_v0 != 0) {
             sce_paf_private_memcpy(temp_v0, arg0, temp_s0);
@@ -56,7 +56,7 @@ void func_0003D9AC(s32 arg0) {
 #else
 void func_0003D9AC(s32 arg0) {
     if (arg0 != 0) {
-        _ZdaPv(arg0);
+        operator delete[]((void *) (arg0));
     }
 }
 #endif
@@ -140,7 +140,7 @@ void func_0003DF88(struct Unk_func_0003DF88_0 *arg0) {
 void func_0003DF9C(s32 **arg0) {
     M2C_FIELD(arg0, s32 **, 0) = &D_00056878;
     M2C_FIELD(arg0, s8 *, 4) = 0;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #else
 void func_0003DF9C(s32 **arg0) {
@@ -207,7 +207,7 @@ void func_0003E674(M2C_UNK **arg0) {
 void func_0003E69C(s32 **arg0) {
     *arg0 = &D_000568F0;
     func_0003E13C((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #else
 void func_0003E69C(s32 **arg0) {
@@ -256,7 +256,7 @@ void func_0003EA64(s32 **arg0) {
     func_0003E13C((s32) arg0);
     *arg0 = &D_000568F0;
     func_0003E13C((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #else
 void func_0003EA64(s32 **arg0) {
@@ -294,7 +294,7 @@ void func_0003EDE8(s32 **arg0) {
     func_0003E13C((s32) arg0);
     *arg0 = &D_000568F0;
     func_0003E13C((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #else
 void func_0003EDE8(s32 **arg0) {
@@ -346,7 +346,7 @@ void func_0003F1C0(s32 **arg0) {
     *arg0 = &D_00056890;
     func_0003E13C((s32) arg0);
     func_0003ED60(arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -604,7 +604,7 @@ void func_00041394(M2C_UNK **arg0) {
 void func_000413BC(s32 **arg0) {
     *arg0 = &D_00056AA0;
     func_00042270((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #else
 void func_000413BC(s32 **arg0) {
@@ -733,7 +733,7 @@ void _ZN14Class_00056AD0D2Ev(struct Unk_func_00041BC4_0 *arg0) {
     func_0003DC80((s32) ((u8 *)arg0 + 0x34));
     arg0->unk1C = &D_00056AA0;
     func_00042270((s32) (&arg0->unk1C));
-    _ZN14Class_00056BF0D1Ev((s32) ((u8 *)arg0 + 8));
+    ((Class_00056BF0 *) ((s32) ((u8 *)arg0 + 8)))->Class_00056BF0::~Class_00056BF0();
     arg0->unk0 = &D_00056878;
     arg0->unk4 = 0;
 }
@@ -755,7 +755,7 @@ void _ZN14Class_00056AD0D1Ev(struct Unk_func_00041C24_0 *arg0) {
     func_0003DC80((s32) ((u8 *)arg0 + 0x34));
     arg0->unk1C = &D_00056AA0;
     func_00042270((s32) (&arg0->unk1C));
-    _ZN14Class_00056BF0D1Ev((s32) ((u8 *)arg0 + 8));
+    ((Class_00056BF0 *) ((s32) ((u8 *)arg0 + 8)))->Class_00056BF0::~Class_00056BF0();
     arg0->unk0 = &D_00056878;
     arg0->unk4 = 0;
 }
@@ -769,10 +769,10 @@ void _ZN14Class_00056AD0D0Ev(s32 **arg0) {
     func_0003DC80((s32) ((u8 *) arg0 + 0x34));
     M2C_FIELD(arg0, s32 **, 0x1C) = &D_00056AA0;
     func_00042270((s32) ((u8 *) arg0 + 0x1C));
-    _ZN14Class_00056BF0D1Ev((s32) ((u8 *) arg0 + 8));
+    ((Class_00056BF0 *) ((s32) ((u8 *) arg0 + 8)))->Class_00056BF0::~Class_00056BF0();
     M2C_FIELD(arg0, s32 **, 0) = &D_00056878;
     M2C_FIELD(arg0, s8 *, 4) = 0;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -843,7 +843,7 @@ void func_00042338(s32 **arg0) {
     M2C_FIELD(arg0, s32 *, 0x10) = 0;
     M2C_FIELD(arg0, s32 *, 0x14) = 0;
     M2C_FIELD(arg0, s8 *, 4) = 0;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #else
 void func_00042338(s32 **arg0) {
@@ -912,7 +912,7 @@ void func_00042E84(M2C_UNK **arg0) {
 void func_00042EAC(s32 **arg0) {
     *arg0 = &D_00056B10;
     func_00042270((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #else
 void func_00042EAC(s32 **arg0) {
@@ -1481,7 +1481,7 @@ s32 func_00045B4C(s32 arg0) {
     s32 temp_v0;
 
     temp_s0 = sce_paf_private_strlen() + 1;
-    temp_v0 = _Znaj(temp_s0);
+    temp_v0 = ((s32) operator new[]((unsigned int) (temp_s0)));
     if (temp_v0 != 0) {
         sce_paf_private_memcpy(temp_v0, arg0, temp_s0);
     }
@@ -1524,11 +1524,11 @@ s32 func_00046174(s32 arg0, s32 arg1, s32 arg2) {
 s32 func_00046174(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_v0;
 
-    temp_v0 = _Znaj(arg2);
+    temp_v0 = ((s32) operator new[]((unsigned int) (arg2)));
     if (temp_v0 != 0) {
         sce_paf_private_memcpy(temp_v0, arg0, arg1);
         if (arg0 != 0) {
-            _ZdaPv(arg0);
+            operator delete[]((void *) (arg0));
         }
     }
     return temp_v0;
@@ -1649,7 +1649,7 @@ void func_000467A8(s32 **arg0) {
 void func_000467A8(s32 **arg0) {
     *arg0 = &D_00056D30;
     _ZN14Class_00056D48D2Ev(arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 

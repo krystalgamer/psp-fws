@@ -31,7 +31,7 @@ void func_00039EC4(M2C_UNK **arg0) {
 void func_00039EEC(s32 **arg0) {
     *arg0 = &D_00056648;
     func_0003A0A0((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #else
 void func_00039EEC(s32 **arg0) {

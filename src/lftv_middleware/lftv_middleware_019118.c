@@ -566,7 +566,7 @@ s32 func_0001A534(void) {
         }
         D_0008453C = NULL;
     }
-    _ZdlPv((s32 **) D_0005BC40);
+    operator delete((void *) ((s32 **) D_0005BC40));
     return 0;
 }
 #endif
