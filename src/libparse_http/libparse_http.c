@@ -2,7 +2,7 @@
 /* cflags[271]: -O2 -frename-registers -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
-/* cflags[152]: -Os -frename-registers */
+/* cflags[152]: -O2 -frename-registers */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "libparse_http_decls.h"
@@ -59,9 +59,7 @@ s32 module_start(void) {
 s32 module_stop(void) {
     return 0;
 }
-#endif
 
-#if FW_VERSION < 152
 char func_000005F0(char c) {
     s32 t = D_00000D60[c + 1];
 
@@ -71,9 +69,6 @@ char func_000005F0(char c) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/libparse_http", func_000005F0);
-#else
 char func_000006C4(char c) {
     s32 t = D_00000D60[c + 1];
 
@@ -81,11 +76,6 @@ char func_000006C4(char c) {
         c += 0x20;
     return c;
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/libparse_http", func_000006C4);
-#endif
 
 s32 func_000006F0(s32 c) {
     return D_00000D60[c + 1];
