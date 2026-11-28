@@ -1036,12 +1036,49 @@ INCLUDE_ASM("nonmatchings/sysmem", func_00001C60);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysmem", func_00002190);
-
-INCLUDE_ASM("nonmatchings/sysmem", sceKernelSizeLockMemoryBlock);
+SceUID func_00002190(s32 mpid, const char *name, s32 type, u32 size, u32 addr) {
+    SceSysmemPartitionInfo info;
+    s32 ret;
+    u32 oldK1;
+    SceUID uid;
+    info.size = sizeof(SceSysmemPartitionInfo);
+    ret = sceKernelQueryMemoryPartitionInfo(mpid, &info);
+    if (ret < 0) {
+        Kprintf("block.c:%s:sceKernelQueryMemoryPartitionInfo failed 0x%08x\n", "sceKernelAllocPartitionMemoryForUser", ret);
+        return ret;
+    }
+    if ((info.attr & 2) == 0) {
+        return 0x80020001;
+    }
+    oldK1 = shiftK1();
+    uid = sceKernelAllocPartitionMemory(mpid, "BlockForUser", type, size, addr);
+    setK1(oldK1);
+    return uid;
+}
 #endif
 
-#if FW_VERSION < 150 || FW_VERSION >= 201
+#if FW_VERSION < 150
+s32 sceKernelSizeLockMemoryBlock(SceUID id) {
+    SceSysmemUidCB *uid;
+    SceSysmemMemoryBlock *blk;
+    SceSysmemSeg *seg;
+    s32 oldIntr = suspendIntr();
+    s32 ret = sceKernelGetUIDcontrolBlockWithType(id, g_MemBlockType, &uid);
+    if (ret != 0) {
+        resumeIntr(oldIntr);
+        return ret;
+    }
+    blk = UID_CB_TO_DATA(uid, g_MemBlockType, SceSysmemMemoryBlock);
+    seg = AddrToSeg(blk->part, blk->addr);
+    seg->word8 |= 2;
+    resumeIntr(oldIntr);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/sysmem", sceKernelSizeLockMemoryBlock);
+#else
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelResizeMemoryBlock);
 #endif
 
@@ -1131,7 +1168,29 @@ INCLUDE_ASM("nonmatchings/sysmem", func_000037F4);
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelSizeLockMemoryBlock);
 #endif
 
+#if FW_VERSION < 150
+s32 func_00003A1C(void *addr) {
+    SceSysmemMemoryPartition *kpart = MpidToCB(1);
+    SceSysmemMemoryPartition *part = func_0000109C((u32)addr);
+    SceSysmemCtlBlk *ctl;
+    s32 ret;
+    if (part == kpart) {
+        for (ctl = part->firstCtlBlk; ctl != NULL; ctl = ctl->next) {
+            if (addr == ctl) {
+                Kprintf("block.c:%s:%04d:illegal addr %x ! It is system control block\n", "_FreePartitionMemory", 541, addr);
+                return 0x80020001;
+            }
+        }
+    }
+    ret = func_000037AC(part, addr);
+    if (ret == 0) {
+        func_00003BC4(part);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/sysmem", func_00003A1C);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 s32 sceKernelFreePartitionMemory(SceUID id) {
