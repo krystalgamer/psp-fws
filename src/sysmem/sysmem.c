@@ -289,7 +289,19 @@ INCLUDE_ASM("nonmatchings/sysmem", sceKernelGetHeapIDfromVAddr);
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelIsValidHeap);
 #endif
 
+#if FW_VERSION < 330
+s32 func_00000BC0(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+    SceSysmemHeap *heap;
+    sceKernelCallUIDObjCommonFunction(uid, uidWithFunc, funcId, ap);
+    heap = UID_CB_TO_DATA(uid, g_HeapType, SceSysmemHeap);
+    heap->size = 0;
+    heap->partId = 0;
+    heap->firstBlock = NULL;
+    return uid->uid;
+}
+#else
 INCLUDE_ASM("nonmatchings/sysmem", func_00000BC0);
+#endif
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/sysmem", func_00000C08);
@@ -321,55 +333,21 @@ INCLUDE_ASM("nonmatchings/sysmem", func_00000E18_v150);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysmem", func_00000EA0);
-
-SceSysmemMemoryPartition *MpidToCB(s32 mpid) {
-    SceSysmemUidCB *uid;
-    SceSysmemMemoryPartition *part;
-    switch (mpid) {
-    case 0:
-        part = NULL;
-        break;
-    case 1:
-        part = g_MemPartKernel;
-        break;
-    case 5:
-        part = g_MemPartVshell;
-        break;
-    case 2:
-        part = g_MemPartUser;
-        break;
-    case 3:
-        part = g_MemPartOther1;
-        break;
-    case 4:
-        part = g_MemPartOther2;
-        break;
-    case 6:
-        part = g_MemPartScUser;
-        break;
-    case 7:
-        part = g_MemPartMeUser;
-        break;
-    default:
-        if (sceKernelGetUIDcontrolBlockWithType(mpid, g_PartType, &uid) != 0) {
-            return NULL;
-        }
-        part = UID_CB_TO_DATA(uid, g_PartType, SceSysmemMemoryPartition);
-        break;
-    }
-    return part;
-}
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysmem", func_00000F64);
+s32 func_00000F64(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+    u32 *out = __builtin_va_arg(ap, u32 *);
+    *out = _HeapTotalFreeSize(UID_CB_TO_DATA(uid, g_HeapType, SceSysmemHeap));
+    return uid->uid;
+}
 
 void sceKernelAllocHeapMemory(s32 arg0, s32 arg1) {
     sceKernelAllocHeapMemoryWithOption(arg0, arg1, 0);
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 201
 SceSysmemMemoryPartition *MpidToCB(s32 mpid) {
     SceSysmemUidCB *uid;
     SceSysmemMemoryPartition *part;
@@ -1252,13 +1230,47 @@ INCLUDE_ASM("nonmatchings/sysmem", func_0000421C);
 INCLUDE_ASM("nonmatchings/sysmem", func_00003D50);
 #endif
 
-INCLUDE_ASM("nonmatchings/sysmem", func_000044C0);
+s32 func_000044C0(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+    s32 left = __builtin_va_arg(ap, s32);
+    s32 right = __builtin_va_arg(ap, s32);
+    s32 ret = sceKernelResizeMemoryBlock(uid->uid, left, right);
+    if (ret != 0) {
+        return ret;
+    }
+    return uid->uid;
+}
 
+#if FW_VERSION < 270
+s32 func_00004500(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+    s32 ret = sceKernelSizeLockMemoryBlock(uid->uid);
+    if (ret != 0) {
+        return ret;
+    }
+    return uid->uid;
+}
+#else
 INCLUDE_ASM("nonmatchings/sysmem", func_00004500);
+#endif
 
+#if FW_VERSION < 150
+s32 func_00004538(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+    u32 addr = __builtin_va_arg(ap, u32);
+    SceUID *partId = __builtin_va_arg(ap, SceUID *);
+    SceUID *blockId = __builtin_va_arg(ap, SceUID *);
+    func_00002B40(addr, partId, blockId);
+    return uid->uid;
+}
+#else
 INCLUDE_ASM("nonmatchings/sysmem", func_00004538);
+#endif
 
-INCLUDE_ASM("nonmatchings/sysmem", func_00004574);
+s32 func_00004574(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+    s32 ret = sceKernelQueryMemoryBlockInfo(uid->uid, __builtin_va_arg(ap, void *));
+    if (ret != 0) {
+        return ret;
+    }
+    return uid->uid;
+}
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysmem", func_00004434);
@@ -1283,7 +1295,12 @@ INCLUDE_ASM("nonmatchings/sysmem", func_00003ED4);
 
 INCLUDE_ASM("nonmatchings/sysmem", func_00003F14);
 
-INCLUDE_ASM("nonmatchings/sysmem", func_00003FBC);
+u32 func_00003FBC(SceUID id) {
+    s32 oldIntr = suspendIntr();
+    u32 addr = func_00001CC0(id);
+    resumeIntr(oldIntr);
+    return addr;
+}
 #endif
 
 #if FW_VERSION >= 201
@@ -2719,7 +2736,17 @@ INCLUDE_ASM("nonmatchings/sysmem", sceKernelSysEventDispatch);
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelReferSysEventHandlers);
 #endif
 
-INCLUDE_ASM("nonmatchings/sysmem", func_00008284);
+s32 func_00008284(void) {
+    s32 i;
+    s32 j;
+    for (i = 0; i < 32; i++) {
+        g_suspendHandlers[i].handler = NULL;
+    }
+    for (j = 0; j < 32; j++) {
+        g_resumeHandlers[j].handler = NULL;
+    }
+    return 0;
+}
 
 #if FW_VERSION < 150
 s32 sceKernelRegisterPowerHandlers(s32 arg0) {
@@ -2834,9 +2861,35 @@ INCLUDE_ASM("nonmatchings/sysmem", sceKernelVolatileMemUnlock);
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelPowerRebootStart);
 #endif
 
-INCLUDE_ASM("nonmatchings/sysmem", sceKernelRegisterSuspendHandler);
+s32 sceKernelRegisterSuspendHandler(s32 reg, void *handler, void *param) {
+    s32 oldIntr;
+    s32 gp;
+    if ((u32)reg >= 32) {
+        return -1;
+    }
+    oldIntr = suspendIntr();
+    g_suspendHandlers[reg].handler = handler;
+    g_suspendHandlers[reg].param = param;
+    __asm__ __volatile__("move %0, $gp" : "=r"(gp));
+    g_suspendHandlers[reg].gp = gp;
+    resumeIntr(oldIntr);
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/sysmem", sceKernelRegisterResumeHandler);
+s32 sceKernelRegisterResumeHandler(s32 reg, void *handler, void *param) {
+    s32 oldIntr;
+    s32 gp;
+    if ((u32)reg >= 32) {
+        return -1;
+    }
+    oldIntr = suspendIntr();
+    g_resumeHandlers[reg].handler = handler;
+    g_resumeHandlers[reg].param = param;
+    __asm__ __volatile__("move %0, $gp" : "=r"(gp));
+    g_resumeHandlers[reg].gp = gp;
+    resumeIntr(oldIntr);
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelDispatchSuspendHandlers);
 

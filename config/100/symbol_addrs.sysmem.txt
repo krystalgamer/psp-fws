@@ -176,3 +176,5 @@ g_sysEventHandlers = 0x0000C524;
 MemoryBlockServiceInit = 0x00001C4C; // type:func
 g_HeapFuncs = 0x0000C1F0; // rom:0xC270
 g_PartFuncs = 0x0000C220; // rom:0xC2A0
+g_suspendHandlers = 0x0000C52C;
+g_resumeHandlers = 0x0000C6AC;

@@ -205,3 +205,5 @@ g_MemPartScUser = 0x0000FDD4;
 g_MemPartMeUser = 0x0000FDD8;
 g_sysEventHandlers = 0x0000F874;
 g_MemBlockType = 0x0000F870;
+g_suspendHandlers = 0x0000F880;
+g_resumeHandlers = 0x0000FA00;
