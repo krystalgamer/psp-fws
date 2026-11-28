@@ -113,8 +113,8 @@ INCLUDE_ASM("nonmatchings/codec", sceCodecSetSpeakerVolume);
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/codec", sceCodecSetVolumeOffset);
 
-void sceCodecOutputDisable(void) {
-    func_000002A8(-1, -1, 0, 0);
+s32 sceCodecOutputDisable(void) {
+    return func_000002A8(-1, -1, 0, 0);
 }
 #endif
 
@@ -143,8 +143,8 @@ INCLUDE_ASM("nonmatchings/codec", func_000007A0);
 #endif
 
 #if FW_VERSION >= 282
-void sceCodecInputDisable(void) {
-    func_000002A8(0, 0, -1, 0);
+s32 sceCodecInputDisable(void) {
+    return func_000002A8(0, 0, -1, 0);
 }
 #endif
 
@@ -205,12 +205,20 @@ INCLUDE_ASM("nonmatchings/codec", sceCodecSetVolumeOffset);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/codec", sceCodecOutputDisable);
+s32 sceCodecOutputDisable(void) {
+    s32 ret = sceKernelWaitSema(D_00001280.sema, 1, NULL);
+
+    if (ret >= 0) {
+        ret = func_00000924(-1, -1, 0, 0);
+        sceKernelSignalSema(D_00001280.sema, 1);
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void sceCodecOutputDisable(void) {
-    func_00000924(-1, -1, 0, 0);
+s32 sceCodecOutputDisable(void) {
+    return func_00000924(-1, -1, 0, 0);
 }
 #endif
 
@@ -223,12 +231,20 @@ INCLUDE_ASM("nonmatchings/codec", sceCodec_driver_3064C53D);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/codec", sceCodecInputDisable);
+s32 sceCodecInputDisable(void) {
+    s32 ret = sceKernelWaitSema(D_00001280.sema, 1, NULL);
+
+    if (ret >= 0) {
+        ret = func_00000924(0, 0, -1, 0);
+        sceKernelSignalSema(D_00001280.sema, 1);
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void sceCodecInputDisable(void) {
-    func_00000924(0, 0, -1, 0);
+s32 sceCodecInputDisable(void) {
+    return func_00000924(0, 0, -1, 0);
 }
 #endif
 
@@ -349,12 +365,12 @@ INCLUDE_RODATA("nonmatchings/codec", D_00001230);
 
 #if FW_VERSION == 100
 s32 func_00000E60(void) {
-    if (D_00001280[0x5D] == 0) {
-        D_00001280[0x5D] = 1;
-        if (D_00001280[0x5C] != 0) {
+    if (D_00001280.unk5D == 0) {
+        D_00001280.unk5D = 1;
+        if (D_00001280.unk5C != 0) {
             if (sceCodecSetHeadphoneVolume(-D_000011F0[0]) >= 0
                 && sceCodecSetSpeakerVolume(-D_000011F0[0x1F]) >= 0) {
-                D_00001280[0x5C] = 0;
+                D_00001280.unk5C = 0;
             }
         }
         sceKernelDelayThread(1000);

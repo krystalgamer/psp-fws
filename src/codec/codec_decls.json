@@ -1,6 +1,5 @@
 {
  "funcs": {
-  "sceKernelSm1ReferOperations": "KDebugUnkIf *sceKernelSm1ReferOperations(void);",
   "func_0000004C": "M2C_UNK func_0000004C(M2C_UNK, M2C_UNK);",
   "func_00000094": "void func_00000094(s32 arg0);",
   "func_000000E0": "void func_000000E0(void);",
@@ -12,8 +11,8 @@
   "func_00000CF8": "s32 func_00000CF8(void);",
   "func_00000E60": "s32 func_00000E60(void);",
   "sceCodecAudioClkoutClkDisable": "s32 sceCodecAudioClkoutClkDisable(void);",
-  "sceCodecInputDisable": "void sceCodecInputDisable(void);",
-  "sceCodecOutputDisable": "void sceCodecOutputDisable(void);",
+  "sceCodecInputDisable": "s32 sceCodecInputDisable(void);",
+  "sceCodecOutputDisable": "s32 sceCodecOutputDisable(void);",
   "sceCodecOutputEnable": "void sceCodecOutputEnable(s32 arg0, s32 arg1);",
   "sceCodecSetHeadphoneVolume": "s32 sceCodecSetHeadphoneVolume(s32);",
   "sceCodecSetSpeakerVolume": "s32 sceCodecSetSpeakerVolume(s32);",
@@ -23,15 +22,19 @@
   "sceGpioPortSet": "M2C_UNK sceGpioPortSet(M2C_UNK);",
   "sceGpioSetPortMode": "M2C_UNK sceGpioSetPortMode(M2C_UNK, M2C_UNK);",
   "sceKernelDelayThread": "s32 sceKernelDelayThread(u32);",
+  "sceKernelSignalSema": "s32 sceKernelSignalSema(SceUID id, s32 signal);",
+  "sceKernelSm1ReferOperations": "KDebugUnkIf *sceKernelSm1ReferOperations(void);",
+  "sceKernelWaitSema": "s32 sceKernelWaitSema(SceUID id, s32 signal, u32 *timeout);",
   "sceSysregAudioClkoutClkDisable": "s32 sceSysregAudioClkoutClkDisable();",
   "sceSysregGetTachyonVersion": "s32 sceSysregGetTachyonVersion();"
  },
  "types": {
+  "SceCodec": "typedef struct {\n    SceUID sema;\n    u8 unk4[0x58];\n    s8 unk5C;\n    s8 unk5D;\n    u8 unk5E[2];\n} SceCodec;",
   "hand_func_00000CF8": "typedef struct {\n    s32 unk0[4];\n    s32 (*unk10)(void);\n    s32 unk14;\n    s32 (*unk18)(void);\n} KDebugUnkIf;"
  },
  "vars": {
   "D_000011F0": "extern s8 D_000011F0[];",
   "D_00001230": "extern u8 D_00001230[];",
-  "D_00001280": "extern s8 D_00001280[];"
+  "D_00001280": "extern SceCodec D_00001280;"
  }
 }

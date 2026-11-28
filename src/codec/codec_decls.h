@@ -5,6 +5,14 @@
 #include "m2c_macros.h"
 
 typedef struct {
+    SceUID sema;
+    u8 unk4[0x58];
+    s8 unk5C;
+    s8 unk5D;
+    u8 unk5E[2];
+} SceCodec;
+
+typedef struct {
     s32 unk0[4];
     s32 (*unk10)(void);
     s32 unk14;
@@ -13,9 +21,8 @@ typedef struct {
 
 extern s8 D_000011F0[];
 extern u8 D_00001230[];
-extern s8 D_00001280[];
+extern SceCodec D_00001280;
 
-KDebugUnkIf *sceKernelSm1ReferOperations(void);
 M2C_UNK func_0000004C(M2C_UNK, M2C_UNK);
 void func_00000094(s32 arg0);
 void func_000000E0(void);
@@ -27,8 +34,8 @@ s32 func_00000924(s32, s32, s32, s32);
 s32 func_00000CF8(void);
 s32 func_00000E60(void);
 s32 sceCodecAudioClkoutClkDisable(void);
-void sceCodecInputDisable(void);
-void sceCodecOutputDisable(void);
+s32 sceCodecInputDisable(void);
+s32 sceCodecOutputDisable(void);
 void sceCodecOutputEnable(s32 arg0, s32 arg1);
 s32 sceCodecSetHeadphoneVolume(s32);
 s32 sceCodecSetSpeakerVolume(s32);
@@ -38,6 +45,9 @@ M2C_UNK sceGpioPortClear(M2C_UNK);
 M2C_UNK sceGpioPortSet(M2C_UNK);
 M2C_UNK sceGpioSetPortMode(M2C_UNK, M2C_UNK);
 s32 sceKernelDelayThread(u32);
+s32 sceKernelSignalSema(SceUID id, s32 signal);
+KDebugUnkIf *sceKernelSm1ReferOperations(void);
+s32 sceKernelWaitSema(SceUID id, s32 signal, u32 *timeout);
 s32 sceSysregAudioClkoutClkDisable();
 s32 sceSysregGetTachyonVersion();
 
