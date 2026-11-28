@@ -13,6 +13,8 @@ first (e.g. a helper that was renamed). With --apply, every function that
 reaches MATCH is inserted for DST_VER with one tools/hand.py call.
 A body with `#if FW_VERSION` lines is tried with them first (evaluated for DST, so
 the carried C keeps them), then resolved for SRC_VER.
+--transform FILE.py tries systematic source changes (see expand()): e.g. a
+family of functions where DST dropped a sync loop or changed an argument.
 Work files go to tmp/port/MODULE/DST_VER/.
 """
 import argparse
@@ -142,6 +144,24 @@ def resolve_fw(text, v):
     return "".join(out)
 
 
+def expand(body, dst_ver, xform):
+    """Candidate bodies from a --transform module: transform(text, dst_ver) -> [texts], or every combination of
+    VARIANTS (axes of alternatives, each a list of (pattern, repl) applied in order). The untouched body is
+    tried first unless transform() leaves it out."""
+    import itertools
+    if hasattr(xform, "transform"):
+        out = xform.transform(body, dst_ver)
+        return [out] if isinstance(out, str) else list(out)
+    outs = []
+    for combo in itertools.product(*xform.VARIANTS):
+        t = body
+        for alt in combo:
+            for pat, repl in alt or []:
+                t = re.sub(pat, repl, t, flags=re.M)
+        outs.append(t)
+    return [body] + [t for t in outs if t != body]
+
+
 def hand_try(mod, ver, cfile, decls):
     cmd = [str(ROOT / ".venv/bin/python"), str(ROOT / "tools/hand_try.py"), ver, mod, str(cfile)]
     if decls.read_text().strip():
@@ -157,8 +177,20 @@ def main():
     ap.add_argument("funcs", nargs="+")
     ap.add_argument("--sub", action="append", default=[], help="OLD=NEW text substitution applied first")
     ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--transform", type=Path,
+                    help="FILE.py with transform(text, dst_ver) -> [candidate bodies], or VARIANTS = [axis, ...] where "
+                         "each axis is a list of alternatives, each a list of (pattern, repl) regexes (or []): every "
+                         "combination is tried; the first MATCH (else the best) is kept")
     a = ap.parse_args()
     store = json.loads((src_dir(a.dst_ver, a.module) / f"{a.module}_decls.json").read_text())
+    xform = None
+    if a.transform:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("port_transform", a.transform)
+        xform = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(xform)
+        if not hasattr(xform, "transform") and not hasattr(xform, "VARIANTS"):
+            sys.exit(f"{a.transform}: needs transform(text, dst_ver) or VARIANTS")
     work = ROOT / "tmp/port" / a.module / a.dst_ver
     work.mkdir(parents=True, exist_ok=True)
     matched = []
@@ -174,11 +206,18 @@ def main():
         # a body with `#if FW_VERSION` lines is tried as it is first (hand_try evaluates them for DST, and the
         # shared entry keeps them), then resolved for SRC
         rawb = c_body(a.module, a.src_ver, name, raw=True, dst=a.dst_ver)
+        cands = []
         for body in ([rawb] if rawb != body and re.search(r"^\s*#\s*if.*FW_VERSION", rawb, re.M) else []) + [body]:
             body = re.sub(rf"\b{name}\b(?=\s*\()", dname, body, count=1)
             for s in a.sub:
                 o, n = s.split("=", 1)
                 body = re.sub(rf"\b{re.escape(o)}\b", n, body)
+            cands += expand(body, a.dst_ver, xform) if xform else [body]
+        cands = list(dict.fromkeys(cands))
+        if xform and len(cands) > 1:
+            print(f"{name}: {len(cands)} transformed candidates")
+        best = None
+        for ci, body in enumerate(cands):
             cf, df = work / f"{dname}.c", work / f"{dname}.h"
             protos = []
             result = "?"
@@ -221,8 +260,19 @@ def main():
                     proto = store["funcs"].get(mine) or store["vars"].get(mine)
                     if proto and tgt not in store["funcs"] and tgt not in store["vars"]:
                         protos.append(re.sub(rf"\b{mine}\b", tgt, proto))
+            sc = 0 if "RESULT: MATCH" in result else 0.5 if "words match" in result \
+                else int(m3[1]) if (m3 := re.search(r"(\d+) off", result)) else 10 ** 6
+            if best is None or sc < best[0]:
+                best = (sc, body, list(protos), result, inside)
             if "RESULT: MATCH" in result:
+                if xform and len(cands) > 1:
+                    print(f"{name}: candidate {ci + 1} of {len(cands)} matches")
                 break
+        if best is not None and "RESULT: MATCH" not in result:
+            # the best candidate's files stay in tmp/port for a look
+            _, body, protos, result, inside = best
+            cf.write_text(body)
+            df.write_text("\n".join(protos) + "\n")
         need = sorted(set(inside)) if "RESULT: MATCH" in result else []
         base, exact = {}, {}
         for t, m, off in need:
