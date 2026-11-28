@@ -3420,22 +3420,161 @@ struct Unk_vt_func_00069620_temp_a0 {
     M2C_UNK (*unk1C)(void **);
 };
 
-extern M2C_UNK D_000AE208;
+#ifndef __cplusplus
+typedef struct Class_000AE948 {
+    void *vptr;
+    s32 unk4;
+    u8 pad8[0x4];
+    s32 unkC;
+} Class_000AE948;
+typedef struct Class_000AF080 {
+    void *vptr;
+} Class_000AF080;
+typedef struct Class_000AF408 {
+    void *vptr;
+} Class_000AF408;
+typedef struct Class_000AF5E8 {
+    void *vptr;
+} Class_000AF5E8;
+typedef struct Class_000AF830 {
+    void *vptr;
+    s32 unk4;
+    u8 pad8[0x4];
+    s32 unkC;
+} Class_000AF830;
+typedef struct Class_000AF8F0 {
+    void *vptr;
+    s32 unk4;
+    u8 pad8[0x4];
+    s32 unkC;
+} Class_000AF8F0;
+typedef struct Class_000AFD48 {
+    void *vptr;
+    s32 unk4;
+    u8 pad8[0x4];
+    s32 unkC;
+} Class_000AFD48;
+typedef struct Class_000AFF00 {
+    void *vptr;
+    s32 unk4;
+    u8 pad8[0x4];
+    s32 unkC;
+} Class_000AFF00;
+typedef struct Class_000B10E0 {
+    void *vptr;
+} Class_000B10E0;
+typedef struct Class_000B15A8 {
+    void *vptr;
+    s32 unk4;
+    u8 pad8[0x4];
+    s32 unkC;
+} Class_000B15A8;
+typedef struct Class_000B2040 {
+    void *vptr;
+    u8 pad4[0x1D0];
+    s32 unk1D4;
+    u8 pad1D8[0x14];
+    s32 unk1EC;
+} Class_000B2040;
+typedef struct Class_000B2078 {
+    void *vptr;
+    u8 pad4[0x1D0];
+    s32 unk1D4;
+    u8 pad1D8[0x14];
+    s32 unk1EC;
+} Class_000B2078;
+typedef struct Class_000B2390 {
+    void *vptr;
+    u8 pad4[0x558];
+    s32 unk55C;
+    s32 unk560;
+} Class_000B2390;
+typedef struct Class_000B24E0 {
+    void *vptr;
+    u8 pad4[0x558];
+    s32 unk55C;
+    s32 unk560;
+} Class_000B24E0;
+typedef struct Class_000B27F8 {
+    void *vptr;
+    s32 unk4;
+    s32 unk8;
+} Class_000B27F8;
+typedef struct Class_000B2870 {
+    void *vptr;
+    u8 pad4[0x558];
+    s32 unk55C;
+    s32 unk560;
+} Class_000B2870;
+typedef struct Class_000B2960 {
+    void *vptr;
+    u8 pad4[0x558];
+    s32 unk55C;
+    s32 unk560;
+} Class_000B2960;
+typedef struct Class_000B2C30 {
+    void *vptr;
+    u8 pad4[0x1D0];
+    s32 unk1D4;
+    u8 pad1D8[0x14];
+    s32 unk1EC;
+} Class_000B2C30;
+typedef struct Class_000B2D20 {
+    void *vptr;
+    u8 pad4[0x558];
+    s32 unk55C;
+    s32 unk560;
+} Class_000B2D20;
+typedef struct Class_000B3008 {
+    void *vptr;
+} Class_000B3008;
+typedef struct Class_000B31B8 {
+    void *vptr;
+} Class_000B31B8;
+typedef struct Class_000B31D0 {
+    void *vptr;
+    s32 unk4;
+    u8 pad8[0x4];
+    s32 unkC;
+} Class_000B31D0;
+typedef struct Class_000B4080 {
+    void *vptr;
+} Class_000B4080;
+typedef struct Class_000B40A0 {
+    void *vptr;
+} Class_000B40A0;
+typedef struct Class_000B40E0 {
+    void *vptr;
+    s32 unk4;
+} Class_000B40E0;
+typedef struct Class_000B40F0 {
+    void *vptr;
+    s32 unk4;
+} Class_000B40F0;
+typedef struct Class_000B4708 {
+    void *vptr;
+} Class_000B4708;
+typedef struct Class_000B4A08 {
+    void *vptr;
+} Class_000B4A08;
+#endif
+
+extern s32 D_000AE208;
 extern s32 D_000AE224;
 extern s32 D_000AE274;
 extern M2C_UNK D_000AF100;
 extern M2C_UNK D_000AF330;
-extern M2C_UNK D_000AF3E8;
+extern s32 D_000AF3E8;
 extern M2C_UNK D_000AF5E8;
-extern M2C_UNK D_000AF7B0;
+extern s32 D_000AF7B0;
 extern M2C_UNK D_000AF830;
 extern M2C_UNK D_000AF8F0;
-extern M2C_UNK D_000AFD48;
+extern s32 D_000AFD48;
 extern M2C_UNK D_000AFEE4;
 extern M2C_UNK D_000AFF00;
 extern s32 D_000B00D8;
 extern M2C_UNK D_000B04F8;
-extern M2C_UNK D_000B0700;
+extern s32 D_000B0700;
 extern M2C_UNK D_000B0F78;
 extern M2C_UNK D_000B0F88;
 extern M2C_UNK D_000B10E0;
@@ -3532,6 +3671,7 @@ extern u8 D_000B621E;
 extern u8 D_000B621F;
 extern s32 D_000B6284;
 extern s32 D_000B628C;
+extern M2C_UNK D_000B62DC;
 extern s32 D_000B6824;
 extern u8 D_000B6A52;
 extern u8 D_000B6A53;
@@ -3551,7 +3691,7 @@ extern s32 D_002320C4;
 extern s32 D_002320C8;
 extern s32 D_002320E4;
 extern M2C_UNK func_00000870;
-extern M2C_UNK func_00002C30;
+extern s32 func_00002C30;
 extern M2C_UNK func_0000A214;
 extern M2C_UNK func_0000E054;
 extern M2C_UNK func_0001FBEC;
@@ -3663,6 +3803,7 @@ M2C_UNK _ZN3paf4View12PageActivateEPv(s32, s32);
 M2C_UNK _ZN3paf4View4FindEPKc(M2C_UNK *);
 M2C_UNK _ZN3paf4View8PageOpenEPvii(s32, s32, M2C_UNK, M2C_UNK);
 M2C_UNK _ZN3paf4View9PageCloseEPv(s32, s32);
+s32 _ZN3paf6Module12SetInterfaceEiPv(s32, s32, s32);
 M2C_UNK _ZN3paf6PhSpin11SetSelectedEi(s32, s32);
 s32 _ZN3paf7Surface4LockEi(void *, M2C_UNK);
 M2C_UNK _ZN3paf7Surface6UnlockEv(void *);
@@ -3750,6 +3891,7 @@ void func_00002E80(void);
 void func_00002E9C(s32 arg0);
 s32 func_00002F7C(void);
 void func_00002FE4(void);
+void func_00003CDC(s32 arg0);
 M2C_UNK func_00003D00(M2C_UNK, M2C_UNK);
 void func_00003DC8(void);
 void func_00003DE8(void);
@@ -3797,6 +3939,8 @@ M2C_UNK func_00009A78(s32);
 void func_00009AE0(s32 arg0);
 void func_0000A4C0(void);
 void func_0000ACF8(s32 arg0);
+void func_0000B0D4(void *arg0, s32 arg1);
+void func_0000B120(void *arg0, s32 arg1);
 void func_0000B16C(s32 arg0, s32 arg1, s32 arg2);
 void func_0000B248(s32 arg0, s32 arg1);
 void func_0000B26C(struct Unk_func_0000B26C_0 *arg0, s32 arg1, s32 arg2);
@@ -3844,7 +3988,7 @@ void func_0000FA60(struct Unk_func_0000FA60_0 *arg0);
 void func_0000FB2C(struct Unk_func_0000FB2C_0 *arg0);
 s32 func_0000FB70(s32, s32);
 void func_0000FC38(M2C_UNK **arg0);
-void func_0000FC48(M2C_UNK **arg0);
+void func_0000FC48(s32 **arg0);
 s32 func_0000FC70(s32, s32);
 s32 func_0000FCD8(s32);
 s32 func_0000FF38(struct Unk_func_0000FF38_0 *arg0);
@@ -3871,6 +4015,8 @@ s32 func_00012C10(s32, s32, s32);
 void func_00012D2C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 func_00012FF8(s32);
 void *func_00013A10(void *arg0);
+void func_00013A20(s32 arg0);
+void func_00013A3C(void);
 s32 func_00013C10(s32);
 s32 func_00013C3C(s32);
 s32 func_00013C68(void);
@@ -3899,7 +4045,7 @@ void func_00016398(struct Unk_func_00016398_0 *arg0);
 u8 func_000163A4(struct Unk_func_000163A4_0 *arg0);
 void func_00016474(M2C_UNK **arg0);
 void func_0001649C(M2C_UNK **arg0);
-void func_000164C4(M2C_UNK **arg0);
+void func_000164C4(s32 **arg0);
 void *func_000165F0(...);
 s32 func_000169D0(void);
 s32 func_00016A18(void *arg0, s32 arg1);
@@ -3923,8 +4069,8 @@ void func_000172AC(M2C_UNK **arg0);
 void func_000172D8(M2C_UNK **arg0);
 void *func_00017384(...);
 M2C_UNK func_00017390(void *, s32, void *, M2C_UNK);
-void func_000174DC(M2C_UNK **arg0);
-void func_00017520(M2C_UNK **arg0);
+void func_000174DC(s32 **arg0);
+void func_00017520(s32 **arg0);
 void *func_0001761C(...);
 M2C_UNK func_0001989C(void *, s32, void *, M2C_UNK);
 void func_00019F40(M2C_UNK **arg0);
@@ -3996,7 +4142,7 @@ s32 func_00020C08(void);
 s32 func_00020C14(s32);
 void func_00020DE8(M2C_UNK **arg0);
 void func_00020E14(M2C_UNK **arg0);
-void func_00020E40(M2C_UNK **arg0);
+void func_00020E40(s32 **arg0);
 s32 func_0002145C(void *arg0, s32 arg1, s32 arg2);
 u8 func_0002148C(struct Unk_func_0002148C_0 *arg0);
 s32 func_0002148C_v310(void *arg0, s32 arg1, s32 arg2);

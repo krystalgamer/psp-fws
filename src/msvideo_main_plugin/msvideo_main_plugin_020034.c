@@ -140,9 +140,20 @@ void func_00020E14(M2C_UNK **arg0) {
     _ZN14Class_000AE948D2Ev((s32) arg0);
 }
 
-#if FW_VERSION < 352
+#if FW_VERSION >= 301 && FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_020034", func_00020E40);
-#else
+#endif
+
+#if FW_VERSION == 300
+void func_00020E40(s32 **arg0) {
+    *arg0 = &D_000B0700;
+    D_000B6140 = NULL;
+    _ZN14Class_000AE948D2Ev((s32) arg0);
+    _ZdlPv((s32) arg0);
+}
+#endif
+
+#if FW_VERSION == 352
 void func_00020E40(M2C_UNK **arg0) {
     *arg0 = &D_000B0700;
     D_000B6140 = 0;
