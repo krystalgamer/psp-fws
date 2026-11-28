@@ -1165,7 +1165,25 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_udp", func_0001F674);
 #endif
 
 #if FW_VERSION < 151
-INCLUDE_ASM("nonmatchings/pspnet_inet_udp", func_00020A20);
+s32 func_00020A20(struct tcpcb *tp, struct tcphdr *th)
+{
+	tcp_seq onxt = tp->snd_nxt;
+	unsigned long ocwnd = tp->snd_cwnd;
+
+	if (SEQ_LT(th->th_ack, tp->snd_recover)) {
+		TCP_TIMER_DISARM(tp, TCPT_REXMT);
+		tp->t_rtt = 0;
+		tp->snd_nxt = th->th_ack;
+		tp->snd_cwnd = tp->t_segsz + (th->th_ack - tp->snd_una);
+		(void) tcp_output(tp);
+		tp->snd_cwnd = ocwnd;
+		if (SEQ_GT(onxt, tp->snd_nxt))
+			tp->snd_nxt = onxt;
+		tp->snd_cwnd -= (th->th_ack - tp->snd_una - tp->t_segsz);
+		return 1;
+	}
+	return 0;
+}
 #endif
 
 #if FW_VERSION < 201
