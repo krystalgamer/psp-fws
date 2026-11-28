@@ -783,7 +783,28 @@ s32 UFatOpen(SceIoIob *iob, char *file, s32 flags, SceMode mode) {
 }
 #endif
 
-#if FW_VERSION >= 250 && FW_VERSION < 300
+#if FW_VERSION >= 250 && FW_VERSION < 271
+s32 UFatOpen(SceIoIob *iob, char *file, s32 flags, SceMode mode) {
+    s32 args[4];
+    s32 ret;
+
+    ret = wait_sema(D_0000EC14);
+    if (ret != 0) {
+        Kprintf(D_0000CF9C, "UFatOpen", ret);
+        return 0x80010005;
+    }
+    args[0] = (s32)iob;
+    args[1] = (s32)file;
+    args[2] = flags;
+    args[3] = mode;
+    func_00009150();
+    ret = sceKernelExtendKernelStack(0x1000, func_00002D98, args);
+    signal_sema(D_0000EC14);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 271 && FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/lfatfs", UFatOpen);
 #endif
 
@@ -838,7 +859,24 @@ s32 UFatClose(SceIoIob *iob) {
 }
 #endif
 
-#if FW_VERSION >= 250 && FW_VERSION < 310
+#if FW_VERSION >= 250 && FW_VERSION < 271
+s32 UFatClose(SceIoIob *iob) {
+    s32 ret;
+
+    ret = wait_sema(D_0000EC14);
+    if (ret != 0) {
+        Kprintf(D_0000CF9C, "UFatClose", ret);
+        return 0x80010005;
+    }
+    func_00009150();
+    ret = sceKernelExtendKernelStack(0x1000, func_00002DC4, iob);
+    func_00009150();
+    signal_sema(D_0000EC14);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 271 && FW_VERSION < 310
 INCLUDE_ASM("nonmatchings/lfatfs", UFatClose);
 #endif
 
@@ -902,7 +940,27 @@ s32 UFatRead(SceIoIob *iob, void *data, SceSize size) {
 }
 #endif
 
-#if FW_VERSION >= 250 && FW_VERSION < 310
+#if FW_VERSION >= 250 && FW_VERSION < 271
+s32 UFatRead(SceIoIob *iob, void *data, SceSize size) {
+    s32 args[3];
+    s32 ret;
+
+    ret = wait_sema(D_0000EC14);
+    if (ret != 0) {
+        Kprintf(D_0000CF9C, "UFatRead", ret);
+        return 0x80010005;
+    }
+    args[0] = (s32)iob;
+    args[1] = (s32)data;
+    args[2] = (s32)size;
+    func_00009150();
+    ret = sceKernelExtendKernelStack(0x1000, func_00002DE0, args);
+    signal_sema(D_0000EC14);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 271 && FW_VERSION < 310
 INCLUDE_ASM("nonmatchings/lfatfs", UFatRead);
 #endif
 
@@ -1004,7 +1062,33 @@ s32 UFatWrite(SceIoIob *iob, const void *data, SceSize size) {
 }
 #endif
 
-#if FW_VERSION >= 250 && FW_VERSION < 282
+#if FW_VERSION >= 250 && FW_VERSION < 271
+s32 UFatWrite(SceIoIob *iob, const void *data, SceSize size) {
+    s32 args[3];
+    s32 ret;
+
+    if (iob->i_unit == 0 && func_00009514(iob) != 0) {
+        ret = 0x8001000D;
+        Kprintf(D_0000D13C, "UFatWrite", ret);
+        return ret;
+    }
+    ret = wait_sema(D_0000EC14);
+    if (ret != 0) {
+        Kprintf(D_0000CF9C, "UFatWrite", ret);
+        return 0x80010005;
+    }
+    args[0] = (s32)iob;
+    args[1] = (s32)data;
+    args[2] = (s32)size;
+    func_00009150();
+    ret = sceKernelExtendKernelStack(0x1000, func_00002E0C, args);
+    func_00009150();
+    signal_sema(D_0000EC14);
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/lfatfs", UFatWrite);
 #endif
 
@@ -1074,7 +1158,25 @@ SceOff UFatLseek(SceIoIob *iob, SceOff offset, s32 whence) {
 }
 #endif
 
-#if FW_VERSION >= 250 && FW_VERSION < 310
+#if FW_VERSION >= 250 && FW_VERSION < 271
+SceOff UFatLseek(SceIoIob *iob, SceOff offset, s32 whence) {
+    s32 ret;
+
+    if ((offset >> 31) > 0) {
+        return 0x80010016;
+    }
+    ret = wait_sema(D_0000EC14);
+    if (ret != 0) {
+        Kprintf(D_0000CF9C, "UFatLseek", ret);
+        return 0x80010005;
+    }
+    ret = ufat_lseek(iob, (s32)offset, whence);
+    signal_sema(D_0000EC14);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 271 && FW_VERSION < 310
 INCLUDE_ASM("nonmatchings/lfatfs", UFatLseek);
 #endif
 
@@ -1276,7 +1378,30 @@ s32 UFatRemove(SceIoIob *iob, char *name) {
 }
 #endif
 
-#if FW_VERSION >= 250
+#if FW_VERSION >= 250 && FW_VERSION < 271
+s32 UFatRemove(SceIoIob *iob, char *name) {
+    s32 args[2];
+    s32 ret;
+
+    if (iob->i_unit == 0 && func_00009514(iob) != 0) {
+        return 0x8001000D;
+    }
+    ret = wait_sema(D_0000EC14);
+    if (ret != 0) {
+        Kprintf(D_0000CF9C, "UFatRemove", ret);
+        return 0x80010005;
+    }
+    args[0] = (s32)iob;
+    args[1] = (s32)name;
+    func_00009150();
+    ret = sceKernelExtendKernelStack(0x1000, func_00003B70, args);
+    func_00009150();
+    signal_sema(D_0000EC14);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/lfatfs", UFatRemove);
 #endif
 
@@ -1370,7 +1495,31 @@ s32 UFatMkdir(SceIoIob *iob, char *name, SceMode mode) {
 }
 #endif
 
-#if FW_VERSION >= 250 && FW_VERSION < 282
+#if FW_VERSION >= 250 && FW_VERSION < 271
+s32 UFatMkdir(SceIoIob *iob, char *name, SceMode mode) {
+    s32 args[3];
+    s32 ret;
+
+    if (iob->i_unit == 0 && func_00009514(iob) != 0) {
+        return 0x8001000D;
+    }
+    ret = wait_sema(D_0000EC14);
+    if (ret != 0) {
+        Kprintf(D_0000CF9C, "UFatMkdir", ret);
+        return 0x80010005;
+    }
+    args[0] = (s32)iob;
+    args[1] = (s32)name;
+    args[2] = (s32)mode;
+    func_00009150();
+    ret = sceKernelExtendKernelStack(0x1000, func_00002E88, args);
+    func_00009150();
+    signal_sema(D_0000EC14);
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/lfatfs", UFatMkdir);
 #endif
 
@@ -1464,7 +1613,30 @@ s32 UFatRmdir(SceIoIob *iob, char *name) {
 }
 #endif
 
-#if FW_VERSION >= 250
+#if FW_VERSION >= 250 && FW_VERSION < 271
+s32 UFatRmdir(SceIoIob *iob, char *name) {
+    s32 args[2];
+    s32 ret;
+
+    if (iob->i_unit == 0 && func_00009514(iob) != 0) {
+        return 0x8001000D;
+    }
+    ret = wait_sema(D_0000EC14);
+    if (ret != 0) {
+        Kprintf(D_0000CF9C, "UFatRmdir", ret);
+        return 0x80010005;
+    }
+    args[0] = (s32)iob;
+    args[1] = (s32)name;
+    func_00009150();
+    ret = sceKernelExtendKernelStack(0x1000, func_00002EB0, args);
+    func_00009150();
+    signal_sema(D_0000EC14);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/lfatfs", UFatRmdir);
 #endif
 
@@ -1538,7 +1710,27 @@ s32 UFatDopen(SceIoIob *iob, char *dirname) {
 }
 #endif
 
-#if FW_VERSION >= 250 && FW_VERSION < 310
+#if FW_VERSION >= 250 && FW_VERSION < 271
+s32 UFatDopen(SceIoIob *iob, char *dirname) {
+    s32 args[2];
+    s32 ret;
+
+    ret = wait_sema(D_0000EC14);
+    if (ret != 0) {
+        Kprintf(D_0000CF9C, "UFatDopen", ret);
+        return 0x80010005;
+    }
+    args[0] = (s32)iob;
+    args[1] = (s32)dirname;
+    func_00009150();
+    ret = sceKernelExtendKernelStack(0x1000, func_00002ED0, args);
+    func_00009150();
+    signal_sema(D_0000EC14);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 271 && FW_VERSION < 310
 INCLUDE_ASM("nonmatchings/lfatfs", UFatDopen);
 #endif
 
@@ -1783,7 +1975,26 @@ s32 UFatDread(SceIoIob *iob, SceIoDirent *dir) {
 }
 #endif
 
-#if FW_VERSION >= 250 && FW_VERSION < 310
+#if FW_VERSION >= 250 && FW_VERSION < 271
+s32 UFatDread(SceIoIob *iob, SceIoDirent *dir) {
+    s32 args[2];
+    s32 ret;
+
+    ret = wait_sema(D_0000EC14);
+    if (ret != 0) {
+        Kprintf(D_0000CF9C, "UFatDread", ret);
+        return 0x80010005;
+    }
+    args[0] = (s32)iob;
+    args[1] = (s32)dir;
+    func_00009150();
+    ret = sceKernelExtendKernelStack(0x1000, func_00002EF0, args);
+    signal_sema(D_0000EC14);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 271 && FW_VERSION < 310
 INCLUDE_ASM("nonmatchings/lfatfs", UFatDread);
 #endif
 
@@ -1847,7 +2058,27 @@ s32 UFatGetstat(SceIoIob *iob, char *file, SceIoStat *stat) {
 }
 #endif
 
-#if FW_VERSION >= 250 && FW_VERSION < 310
+#if FW_VERSION >= 250 && FW_VERSION < 271
+s32 UFatGetstat(SceIoIob *iob, char *file, SceIoStat *stat) {
+    s32 args[3];
+    s32 ret;
+
+    ret = wait_sema(D_0000EC14);
+    if (ret != 0) {
+        Kprintf(D_0000CF9C, "UFatGetstat", ret);
+        return 0x80010005;
+    }
+    args[0] = (s32)iob;
+    args[1] = (s32)file;
+    args[2] = (s32)stat;
+    func_00009150();
+    ret = sceKernelExtendKernelStack(0x1000, func_00002F10, args);
+    signal_sema(D_0000EC14);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 271 && FW_VERSION < 310
 INCLUDE_ASM("nonmatchings/lfatfs", UFatGetstat);
 #endif
 
@@ -2072,7 +2303,32 @@ s32 UFatChstat(SceIoIob *iob, char *file, SceIoStat *stat, s32 bits) {
 }
 #endif
 
-#if FW_VERSION >= 250 && FW_VERSION < 282
+#if FW_VERSION >= 250 && FW_VERSION < 271
+s32 UFatChstat(SceIoIob *iob, char *file, SceIoStat *stat, s32 bits) {
+    s32 args[4];
+    s32 ret;
+
+    if (iob->i_unit == 0 && func_00009514(iob) != 0) {
+        return 0x8001000D;
+    }
+    ret = wait_sema(D_0000EC14);
+    if (ret != 0) {
+        Kprintf(D_0000CF9C, "UFatChstat", ret);
+        return 0x80010005;
+    }
+    args[0] = (s32)iob;
+    args[1] = (s32)file;
+    args[2] = (s32)stat;
+    args[3] = (s32)bits;
+    func_00009150();
+    ret = sceKernelExtendKernelStack(0x1000, func_00002F38, args);
+    func_00009150();
+    signal_sema(D_0000EC14);
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/lfatfs", UFatChstat);
 #endif
 
@@ -2294,7 +2550,29 @@ s32 UFatUmount(SceIoIob *iob, char *blockDev) {
 }
 #endif
 
-#if FW_VERSION >= 250 && FW_VERSION < 300
+#if FW_VERSION >= 250 && FW_VERSION < 271
+s32 UFatUmount(SceIoIob *iob, char *blockDev) {
+    s32 args[6];
+    s32 ret;
+
+    if (func_00009514(iob) != 0) {
+        return 0x8001000D;
+    }
+    ret = wait_sema(D_0000EC14);
+    if (ret != 0) {
+        Kprintf(D_0000CF9C, "UFatUmount", ret);
+        return 0x80010005;
+    }
+    args[0] = (s32)iob;
+    args[1] = (s32)blockDev;
+    ret = sceKernelExtendKernelStack(0x1000, func_00003CA0, args);
+    func_00009150();
+    signal_sema(D_0000EC14);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 271 && FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/lfatfs", UFatUmount);
 #endif
 
@@ -2472,9 +2750,31 @@ void func_00003CA0(s32 *args) {
     ufat_umount(args[0], args[1]);
 }
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/lfatfs", disk_read);
+#if FW_VERSION == 102
+s32 disk_read(UFatUnit *unit, void *buf, s32 sector, s32 count) {
+    s32 ret;
 
+    if (sector < 0 || count < 1 || unit->devSectors < sector + count) {
+        return 0x80010005;
+    }
+    ret = sceIoLseek(unit->fd, (SceOff)sector << unit->devShift, 0);
+    if (ret < 0) {
+        return ret;
+    }
+    ret = sceIoRead(unit->fd, buf, count << unit->devShift);
+    if (ret < 0) {
+        Kprintf("lfatfs.c:%s:r:0x%x\n", "disk_read", ret);
+        return ret;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/lfatfs", disk_read);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/lfatfs", buf_read);
 
 INCLUDE_ASM("nonmatchings/lfatfs", func_000031E8);
@@ -2684,9 +2984,33 @@ INCLUDE_ASM("nonmatchings/lfatfs", ufat_mount);
 INCLUDE_ASM("nonmatchings/lfatfs", ufat_umount);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/lfatfs", func_00003DB8);
+#if FW_VERSION == 102
+s32 func_00003DB8(UFatUnit *unit, const void *buf, s32 sector, s32 count) {
+    s32 ret;
 
+    if (sector < 0 || count < 1 || unit->devSectors < sector + count) {
+        return 0x80010005;
+    }
+    if (unit->flags & 2) {
+        return 0x8001001E;
+    }
+    ret = sceIoLseek(unit->fd, (SceOff)sector << unit->devShift, 0);
+    if (ret < 0) {
+        return ret;
+    }
+    ret = sceIoWrite(unit->fd, buf, count << unit->devShift);
+    if (ret >= 0) {
+        return 0;
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/lfatfs", func_00003DB8);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/lfatfs", func_00005E68);
 #endif
 
@@ -4447,11 +4771,7 @@ s32 func_0000A7AC(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/lfatfs", func_0000A7B4);
-#endif
-
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION < 151
 s32 func_0000A7B4(const char *s, s32 *unit, s32 *part, s32 *single) {
     const char *p;
     s32 ret;
