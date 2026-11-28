@@ -636,9 +636,19 @@ void func_00000850(void) {
 }
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_0000086C);
+#endif
 
+#if FW_VERSION >= 330 && FW_VERSION < 350
+void func_000005EC(s32 arg0) {
+    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_0002D31C);
+}
+#endif
+
+#if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/dd_helper", func_000005EC);
+#endif
 
+#if FW_VERSION >= 330
 INCLUDE_ASM("nonmatchings/dd_helper", func_0000089C);
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_000008E8);
