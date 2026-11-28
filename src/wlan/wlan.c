@@ -397,11 +397,15 @@ INCLUDE_RODATA("nonmatchings/wlan", D_00018B3C);
 INCLUDE_ASM("nonmatchings/wlan", func_00000BC0);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 152
 s32 func_000011AC(SceWlanSoftc *sc) {
     s32 ret = -1;
 
+#if FW_VERSION < 150
     sc->thread = sceKernelCreateThread("SceWlanMac", func_00001118, 0x27, 0x800, 0x200001, NULL);
+#else
+    sc->thread = sceKernelCreateThread(D_0001387C, func_000010E0, 0x27, 0x800, 0x200001, NULL);
+#endif
     if (sc->thread >= 0) {
         ret = sceKernelStartThread(sc->thread, 4, &sc);
         ret = (ret == 0) ? 0 : -1;
