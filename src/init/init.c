@@ -21,11 +21,7 @@ INCLUDE_RODATA("nonmatchings/init", D_00001EB8);
 INCLUDE_RODATA("nonmatchings/init", D_00001DC8);
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/init", sceKernelGetChunk);
-
-INCLUDE_ASM("nonmatchings/init", sceKernelRegisterChunk);
-#else
+#if FW_VERSION < 201
 s32 sceKernelGetChunk(s32 arg0) {
     s32 var_v0;
 
@@ -37,7 +33,11 @@ s32 sceKernelGetChunk(s32 arg0) {
     }
     return var_v0;
 }
+#else
+INCLUDE_ASM("nonmatchings/init", sceKernelGetChunk);
+#endif
 
+#if FW_VERSION < 201
 s32 sceKernelRegisterChunk(u32 chunkId, s32 blockId) {
     if (chunkId < 16) {
         D_00002248[chunkId] = blockId;
@@ -46,9 +46,11 @@ s32 sceKernelRegisterChunk(u32 chunkId, s32 blockId) {
     Kprintf(D_00001DC8, "sceKernelRegisterChunk");
     return 0x800200DE;
 }
+#else
+INCLUDE_ASM("nonmatchings/init", sceKernelRegisterChunk);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 152)
+#if FW_VERSION < 152
 s32 sceKernelReleaseChunk(u32 chunkId) {
     if (chunkId < 16) {
         D_00002248[chunkId] = -1;
