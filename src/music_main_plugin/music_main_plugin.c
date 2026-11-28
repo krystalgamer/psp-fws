@@ -10,30 +10,24 @@ INCLUDE_ASM("nonmatchings/music_main_plugin", func_00000030);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin", func_000000B8);
 
-#if FW_VERSION >= 271
-INCLUDE_ASM("nonmatchings/music_main_plugin", module_start);
-#else
 s32 module_start(s32 arg0, s32 *arg1) {
     func_00000000();
     func_00000168(*arg1);
     return 0;
 }
-#endif
 
 s32 module_stop(void) {
     func_00096BB0();
     return 0;
 }
 
-#if FW_VERSION >= 271
-INCLUDE_ASM("nonmatchings/music_main_plugin", func_00000168);
-#else
+#if FW_VERSION < 350
 void func_00000168(s32 arg0) {
     _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_000A2F10);
 }
-#endif
+#else
+INCLUDE_ASM("nonmatchings/music_main_plugin", func_00000168);
 
-#if FW_VERSION >= 350
 INCLUDE_RODATA("nonmatchings/music_main_plugin", D_000AE3E0);
 
 INCLUDE_RODATA("nonmatchings/music_main_plugin", D_000AE3E4);
@@ -488,7 +482,9 @@ INCLUDE_ASM("nonmatchings/music_main_plugin", func_00000578);
 #endif
 
 #if FW_VERSION >= 311
-INCLUDE_ASM("nonmatchings/music_main_plugin", func_000005A8);
+void func_000005A8(void) {
+    func_00011734(D_000A4274);
+}
 #endif
 
 #if FW_VERSION >= 310 && FW_VERSION < 330
@@ -496,7 +492,9 @@ INCLUDE_RODATA("nonmatchings/music_main_plugin", D_000B0CC4);
 #endif
 
 #if FW_VERSION == 310
-INCLUDE_ASM("nonmatchings/music_main_plugin", func_000005A8);
+void func_000005A8(void) {
+    func_00011734(D_000A4274);
+}
 #endif
 
 #if FW_VERSION == 271
@@ -509,17 +507,11 @@ INCLUDE_RODATA("nonmatchings/music_main_plugin", D_00096CD0);
 INCLUDE_ASM("nonmatchings/music_main_plugin", func_000003D0);
 #endif
 
-#if FW_VERSION == 271
-INCLUDE_ASM("nonmatchings/music_main_plugin", func_0000050C);
-#endif
-
-#if FW_VERSION == 260
+#if FW_VERSION < 282
 void func_0000050C(void) {
     func_00011734((Unk_func_00011734_0 *) D_000A4274);
 }
-#endif
 
-#if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/music_main_plugin", func_0000052C);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin", func_00000654);
@@ -1147,13 +1139,9 @@ void func_000029B8(s32 arg0, void *arg1) {
 }
 #endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/music_main_plugin", func_000029DC);
-#else
 void func_000029DC(s32 arg0) {
     _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10002, (s32) &func_00002B30, 0);
 }
-#endif
 
 #if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/music_main_plugin", func_000029E4);
@@ -1865,11 +1853,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin", func_00003494);
 INCLUDE_ASM("nonmatchings/music_main_plugin", func_00003798);
 #endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/music_main_plugin", func_00003A34);
-#endif
-
-#if FW_VERSION >= 300 && FW_VERSION < 350
+#if FW_VERSION >= 300
 void func_00003A34(struct Unk_func_00003A34_0 *arg0) {
     arg0->unk0 = &D_00098D90;
     _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0->unk8, 0x100002, 0, 0);
@@ -1885,11 +1869,7 @@ void func_00003A34(struct Unk_func_00003A34_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/music_main_plugin", func_00003A80);
-#endif
-
-#if FW_VERSION >= 300 && FW_VERSION < 350
+#if FW_VERSION >= 300
 void func_00003A80(struct Unk_func_00003A80_0 *arg0) {
     arg0->unk0 = &D_00098D90;
     _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0->unk8, 0x100002, 0, 0);
@@ -1913,21 +1893,13 @@ INCLUDE_ASM("nonmatchings/music_main_plugin", func_00003AD4);
 INCLUDE_ASM("nonmatchings/music_main_plugin", func_00003B20);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin", func_00003B68);
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/music_main_plugin", func_00003BD4);
-#endif
-
-#if FW_VERSION >= 282 && FW_VERSION < 350
 void func_00003BD4(void) {
     D_000A423C->unk10(0xD);
     _ZN3vsh25ShowButtonNavigation_BackEb(0);
     D_000A4234 = 0;
 }
-#endif
 
-#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/music_main_plugin", func_00003C0C);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin", func_00003FB0);
@@ -2284,7 +2256,10 @@ INCLUDE_ASM("nonmatchings/music_main_plugin", func_00004368);
 #endif
 
 #if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/music_main_plugin", func_00005B6C);
+void func_00005B6C(void) {
+    _ZN3paf4View8PageOpenEPKcii(D_000BD58C, "music_page_content_select", 0, 0);
+    _ZN3paf4View8PageOpenEPKcii(D_000BD58C, "music_page_background", 0, 0);
+}
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
@@ -2356,11 +2331,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin", func_0000814C);
 INCLUDE_ASM("nonmatchings/music_main_plugin", func_00006844);
 #endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/music_main_plugin", func_000068C8);
-#endif
-
-#if FW_VERSION >= 282 && FW_VERSION < 350
+#if FW_VERSION >= 282
 void func_000068C8(void) {
     if (D_000A4234 != 0) {
         _ZN3vsh26ShowButtonNavigation_EnterEb(0);
@@ -2369,9 +2340,7 @@ void func_000068C8(void) {
         D_000A4234 = 0;
     }
 }
-#endif
 
-#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/music_main_plugin", func_00006914);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin", func_00006AB0);
@@ -2402,7 +2371,10 @@ INCLUDE_ASM("nonmatchings/music_main_plugin", func_00006DC8);
 #endif
 
 #if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/music_main_plugin", _ZN19Class_00097DC8_v271D1Ev);
+void _ZN19Class_00097DC8_v271D1Ev(struct Unk_func_00006DFC_0 *arg0) {
+    arg0->unk0 = &D_00099DB0;
+    _ZN3paf4View9PageCloseEPv(D_000BD58C, arg0->unk4);
+}
 #endif
 
 #if FW_VERSION >= 300 && FW_VERSION < 350
@@ -2428,7 +2400,10 @@ INCLUDE_ASM("nonmatchings/music_main_plugin", func_00006E30);
 #endif
 
 #if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/music_main_plugin", func_00006E74);
+void func_00006E74(struct Unk_func_00006E74_0 *arg0) {
+    _ZN3paf4View12PageActivateEPv(D_000BD58C, arg0->unk4);
+    D_000A2FA4 = arg0->unk0->unk8(arg0);
+}
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
@@ -2535,7 +2510,12 @@ INCLUDE_ASM("nonmatchings/music_main_plugin", func_000078D4);
 #endif
 
 #if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/music_main_plugin", func_000079AC);
+void func_000079AC(void) {
+    if (D_000BD788 != 0) {
+        Job_Cancel2(0, D_000BD788);
+        D_000BD788 = 0;
+    }
+}
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350

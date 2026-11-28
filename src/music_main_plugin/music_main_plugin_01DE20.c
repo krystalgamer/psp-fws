@@ -17,9 +17,6 @@ s32 func_0001DE20(struct Unk_func_0001DE20_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_01DE20", func_0001DE54);
 
-#if FW_VERSION >= 271
-INCLUDE_ASM("nonmatchings/music_main_plugin_01DE20", func_0001DEC0);
-#else
 s32 func_0001DEC0(s32 arg0) {
     s32 var_v1;
 
@@ -29,11 +26,7 @@ s32 func_0001DEC0(s32 arg0) {
     }
     return var_v1;
 }
-#endif
 
-#if FW_VERSION >= 271
-INCLUDE_ASM("nonmatchings/music_main_plugin_01DE20", func_0001DEFC);
-#else
 s32 func_0001DEFC(s32 arg0) {
     s32 var_a2;
 
@@ -46,7 +39,6 @@ s32 func_0001DEFC(s32 arg0) {
     }
     return var_a2;
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_01DE20", func_0001DF4C);
 

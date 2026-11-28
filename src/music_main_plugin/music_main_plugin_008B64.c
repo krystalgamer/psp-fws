@@ -65,7 +65,9 @@ void func_000092D0(void) {
     D_000A4234 = 0;
 }
 
-INCLUDE_ASM("nonmatchings/music_main_plugin_008B64", func_000092DC);
+void func_000092DC(s8 arg0) {
+    D_000A4223 = arg0;
+}
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_008B64", func_000092E8);
 

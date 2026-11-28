@@ -126,21 +126,13 @@ void func_0008A2EC(s32 **arg0) {
     *arg0 = &D_000A2360;
     _ZN14Class_000A2078D2Ev(arg0);
 }
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/music_main_plugin_089BF0", func_0008A314);
-#endif
-
-#if FW_VERSION >= 282 && FW_VERSION < 350
 void func_0008A314(s32 **arg0) {
     *arg0 = &D_000A2360;
     _ZN14Class_000A2078D2Ev(arg0);
     _ZdlPv(arg0);
 }
-#endif
 
-#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/music_main_plugin_089BF0", func_0008A34C);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_089BF0", func_0008A434);
@@ -1187,19 +1179,11 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_089BF0", func_0008F75C);
 INCLUDE_ASM("nonmatchings/music_main_plugin_089BF0", func_0008F7D8);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_089BF0", func_0008F854);
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/music_main_plugin_089BF0", func_0008F8D8);
-#endif
-
-#if FW_VERSION == 260 || (FW_VERSION >= 282 && FW_VERSION < 350)
 void func_0008F8D8(s32 arg0, s32 arg1, s32 arg2) {
     sce_paf_private_memcpy(arg0 + 0x10100, arg1, arg2);
 }
-#endif
 
-#if FW_VERSION != 271
 INCLUDE_ASM("nonmatchings/music_main_plugin_089BF0", func_0008F8FC);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_089BF0", func_0008FA88);

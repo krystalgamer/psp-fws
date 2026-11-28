@@ -3,7 +3,10 @@
 #include "music_main_plugin_decls.h"
 
 #if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/music_main_plugin_0873D4", _ZN14Class_000A20E0D0Ev);
+void _ZN14Class_000A20E0D0Ev(M2C_UNK **arg0) {
+    *arg0 = &D_000A20E0;
+    _ZdlPv(arg0);
+}
 #endif
 
 #if FW_VERSION == 260

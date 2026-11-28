@@ -63,29 +63,17 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_026DBC", func_000277AC);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_026DBC", func_000277F4);
 
-#if FW_VERSION >= 271
-INCLUDE_ASM("nonmatchings/music_main_plugin_026DBC", func_00027840);
-#else
 s32 func_00027840(s32 arg0) {
     return music_common_55F1B860(arg0 + 0x10078);
 }
-#endif
 
-#if FW_VERSION >= 271
-INCLUDE_ASM("nonmatchings/music_main_plugin_026DBC", func_00027864);
-#else
 s32 func_00027864(s32 arg0) {
     return music_common_89CDD289(arg0 + 0x10078);
 }
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/music_main_plugin_026DBC", func_00027888);
-#else
 void func_00027888(s32 arg0) {
     music_common_E0EB40AC(arg0 + 0x10078);
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_026DBC", func_000278AC);
 
@@ -131,16 +119,12 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_026DBC", func_00028B78);
 INCLUDE_ASM("nonmatchings/music_main_plugin_026DBC", func_000290D4);
 #endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/music_main_plugin_026DBC", func_000291A0);
-#else
 void func_000291A0(struct Unk_func_000291A0_0 *arg0, s32 arg1) {
     arg0->unk8 = arg1;
     arg0->unk0 = &D_0009C3E0;
     arg0->unkC = _Znaj(arg1 * 0x10);
     arg0->unk10 = _Znaj(arg1 * 4);
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_026DBC", func_000291F8);
 
