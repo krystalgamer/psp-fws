@@ -276,13 +276,7 @@ s32 sceRtcInit(void) {
     sceKernelRegisterSysEventHandler(&rtc_handler);
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/rtc", sceRtcEnd);
-#endif
-
-#if FW_VERSION >= 270 && FW_VERSION < 282
+#else
 s32 sceRtcEnd(void) {
     sceSysconSetAlarmCallback(NULL, NULL);
     sceKernelUnregisterSysEventHandler(&rtc_handler);
