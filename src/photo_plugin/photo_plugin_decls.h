@@ -19,6 +19,50 @@ namespace vsh {
     int ShowButtonNavigation_Enter(bool);
 }
 }
+namespace paf {
+class PhSRender {
+public:
+    int SetStyle(int, int);
+};
+}
+namespace paf {
+class PhAppear {
+public:
+    static int ShadowRender();
+};
+}
+extern "C++" {
+namespace vsh {
+    int BusyIcon_Dec();
+    int Infobar_Close();
+}
+}
+namespace paf {
+class PhXmList {
+public:
+    static int UpdateItems();
+};
+}
+namespace paf {
+class PhHandler {
+public:
+    int IsTimerCB(int);
+    int KillTimerCB(int);
+};
+}
+namespace paf {
+class Image {
+public:
+    int UnLoad();
+    ~Image();
+};
+}
+namespace vsh {
+class FixedAlloc {
+public:
+    int Lock(char const*);
+};
+}
 #endif
 
 #ifdef __cplusplus
@@ -589,10 +633,34 @@ typedef void (*func_ptr)(void);
 #ifndef __cplusplus
 typedef struct Class_00025020 Class_00025020;
 typedef struct Class_000250D0 Class_000250D0;
+typedef struct FixedAlloc FixedAlloc;
+typedef struct Image Image;
+typedef struct PhAppear PhAppear;
+typedef struct PhHandler PhHandler;
+typedef struct PhSRender PhSRender;
+typedef struct PhXmList PhXmList;
 struct Class_00025020 {
     void *vptr;
 };
 struct Class_000250D0 {
+    void *vptr;
+};
+struct FixedAlloc {
+    void *vptr;
+};
+struct Image {
+    void *vptr;
+};
+struct PhAppear {
+    void *vptr;
+};
+struct PhHandler {
+    void *vptr;
+};
+struct PhSRender {
+    void *vptr;
+};
+struct PhXmList {
     void *vptr;
 };
 #endif
@@ -707,34 +775,10 @@ void _ZN14Class_00025020D2Ev(M2C_UNK **arg0);
 void _ZN14Class_000250D0D0Ev(void *arg0);
 void _ZN14Class_000250D0D1Ev(void *arg0);
 s32 _ZN14Class_000250D0D2Ev(s32);
-M2C_UNK _ZN3paf11SurfacePoolC1EPviPKc(void *, s32, M2C_UNK, M2C_UNK);
-M2C_UNK _ZN3paf4View12PageActivateEPKc(s32, M2C_UNK *);
-M2C_UNK _ZN3paf4View12PageActivateEPv(s32, s32);
-s32 _ZN3paf4View4FindEPKc(M2C_UNK *);
-M2C_UNK _ZN3paf4View8PageOpenEPKcii(s32, M2C_UNK *, M2C_UNK, M2C_UNK);
-M2C_UNK _ZN3paf4View9PageCloseEPKc(s32, s32 *);
-M2C_UNK _ZN3paf4View9PlaySoundEPKc(s32, M2C_UNK *);
 s32 _ZN3paf5Image4OpenEPKcPvNS_11ImageFormatEjj(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-M2C_UNK _ZN3paf5Image6UnLoadEv(s32);
-M2C_UNK _ZN3paf5ImageD1Ev(s32);
-s32 _ZN3paf6Module12SetInterfaceEiPv(s32, s32, s32);
-s32 _ZN3paf8PhAppear12ShadowRenderEv(void);
 M2C_UNK _ZN3paf8PhWidget13UpdateCamerasEv(void);
-M2C_UNK _ZN3paf8PhXmList11UpdateItemsEv(void);
-M2C_UNK _ZN3paf9PhHandler11KillTimerCBEi(void **, M2C_UNK);
 s32 _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(s32, s32, s32, s32);
-s32 _ZN3paf9PhHandler9IsTimerCBEi(void **, M2C_UNK);
-M2C_UNK _ZN3paf9PhSRender8SetStyleEii(s32, M2C_UNK, M2C_UNK);
-s32 _ZN3vsh10FixedAlloc4LockEPKc(void *, M2C_UNK *);
-M2C_UNK _ZN3vsh12BusyIcon_DecEv(void);
-M2C_UNK _ZN3vsh13Infobar_CloseEv(void);
 M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
-void **_ZNK3paf4View10FindWidgetEPKc(s32, M2C_UNK *);
-s32 _ZNK3paf4View10GetTopPageEv(s32);
-s32 _ZNK3paf4View12GetInterfaceEi(s32, s32);
-M2C_UNK _ZdaPv(s32);
-M2C_UNK _ZdlPv(s32);
-void *_Znwj(M2C_UNK);
 M2C_UNK func_00000000(...);
 void func_0000015C(s32 arg0);
 void func_000004EC(s32 arg0);

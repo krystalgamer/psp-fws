@@ -255,7 +255,7 @@ void func_0002B53C(struct Unk_func_0002B53C_0 *arg0) {
     temp_v1 = arg0->unk4;
     arg0->unk0 = &D_00031648;
     if (temp_v1 != 0) {
-        _ZdaPv(temp_v1);
+        operator delete[]((void *) (temp_v1));
         arg0->unk4 = 0;
     }
 }
@@ -266,7 +266,7 @@ void func_0002B584(struct Unk_func_0002B584_0 *arg0) {
     temp_v1 = arg0->unk4;
     arg0->unk0 = &D_00031648;
     if (temp_v1 != 0) {
-        _ZdaPv(temp_v1);
+        operator delete[]((void *) (temp_v1));
         arg0->unk4 = 0;
     }
 }
@@ -277,10 +277,10 @@ void func_0002B5CC(struct Unk_func_0002B5CC_0 *arg0) {
     temp_v1 = arg0->unk4;
     arg0->unk0 = &D_00031648;
     if (temp_v1 != 0) {
-        _ZdaPv(temp_v1);
+        operator delete[]((void *) (temp_v1));
         arg0->unk4 = 0;
     }
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 
 INCLUDE_ASM("nonmatchings/photo_plugin_0292B0", func_0002B61C);

@@ -42,10 +42,10 @@ s32 func_00012D7C(s32 *arg0, s32 arg1) {
     s32 temp_v0;
     s32 var_v1;
 
-    temp_v0 = _ZN3paf4View4FindEPKc(arg0);
+    temp_v0 = ((s32) paf::View::Find((char const*) (arg0)));
     var_v1 = 0;
     if (temp_v0 != 0) {
-        var_v1 = _ZNK3paf4View12GetInterfaceEi(temp_v0, arg1);
+        var_v1 = ((s32) ((paf::View *) (temp_v0))->paf::View::GetInterface((int) (arg1)));
     }
     return var_v1;
 }
@@ -152,12 +152,12 @@ void func_00013504(M2C_UNK **arg0) {
 
 void func_00013514(M2C_UNK **arg0) {
     *arg0 = &D_0002FE68;
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 
 void func_0001353C(M2C_UNK **arg0) {
     *arg0 = &D_0002FE68;
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 
 void func_00013564(M2C_UNK **arg0) {
@@ -166,7 +166,7 @@ void func_00013564(M2C_UNK **arg0) {
 
 void func_00013574(M2C_UNK **arg0) {
     *arg0 = &D_0002FE68;
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 
 void func_0001359C(M2C_UNK **arg0) {

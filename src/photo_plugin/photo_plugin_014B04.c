@@ -30,7 +30,7 @@ void func_00015390(void) {
         }
     } else {
         func_0000B8A4();
-        _ZN3paf4View12PageActivateEPv(D_00032F68, _ZNK3paf4View10GetTopPageEv(D_00032F68));
+        ((paf::View *) (D_00032F68))->paf::View::PageActivate((void*) (((s32) ((paf::View *) (D_00032F68))->paf::View::GetTopPage())));
     }
 }
 #endif
@@ -45,7 +45,7 @@ void func_00015390(void) {
         }
     } else {
         func_0000B8A4();
-        _ZN3paf4View12PageActivateEPv(D_00031B30, _ZNK3paf4View10GetTopPageEv(D_00031B30));
+        ((paf::View *) (D_00031B30))->paf::View::PageActivate((void*) (((s32) ((paf::View *) (D_00031B30))->paf::View::GetTopPage())));
     }
 }
 #endif
@@ -77,7 +77,7 @@ void func_00015440(void) {
 #if FW_VERSION == 201
 void func_00015440(void) {
     func_00015390();
-    _ZN3paf4View12PageActivateEPv(D_00031B30, _ZNK3paf4View10GetTopPageEv(D_00031B30));
+    ((paf::View *) (D_00031B30))->paf::View::PageActivate((void*) (((s32) ((paf::View *) (D_00031B30))->paf::View::GetTopPage())));
 }
 #endif
 
@@ -95,7 +95,7 @@ s32 func_000155C0(void) {
     struct Unk_vt_func_000155C0_temp_v0 **temp_v0;
 
     D_00031BE4 = 1;
-    temp_v0 = _ZNK3paf4View10FindWidgetEPKc(D_00031B30, &D_0002FEDC);
+    temp_v0 = ((void **) ((paf::View *) (D_00031B30))->paf::View::FindWidget((char const*) (&D_0002FEDC)));
     var_v1 = 0;
     if (temp_v0 != NULL) {
         (*temp_v0)->unkBC(temp_v0, 0, 0);

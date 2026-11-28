@@ -95,6 +95,7 @@ public:
     int PageInactivate(void*);
     int SetEventHandler(paf::EventFunctionEntry const*);
     int SetInterface(int, void*);
+    int GetTopPage() const;
 };
 
 class SurfacePool {

@@ -9,11 +9,11 @@ void func_00026D98(void) {
     s32 temp_v0;
     void *temp_v0_2;
 
-    temp_v0 = _ZN3vsh10FixedAlloc4LockEPKc(vsh_34DA1B67(), &D_000315F4);
+    temp_v0 = ((s32) ((vsh::FixedAlloc *) (vsh_34DA1B67()))->vsh::FixedAlloc::Lock((char const*) (&D_000315F4)));
     if (temp_v0 != 0) {
         temp_s0 = vsh_34DA1B67()->unk4;
-        temp_v0_2 = _Znwj(0x1C);
-        _ZN3paf11SurfacePoolC1EPviPKc(temp_v0_2, temp_v0, 0x280000, 0);
+        temp_v0_2 = ((void *) operator new((unsigned int) (0x1C)));
+        new ((void *) (temp_v0_2)) paf::SurfacePool((void*) (temp_v0), 0x280000, (char const*) (0));
         D_00031E60 = temp_v0_2;
         D_00031E5C = Heap_Create(0, temp_s0 + 0xFFD7FC00, temp_v0 + 0x280100);
     }

@@ -23,11 +23,11 @@ s32 module_stop(void) {
 
 #if FW_VERSION < 350
 void func_0000015C(s32 arg0) {
-    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_00031750);
+    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_00031750));
 }
 #else
 void func_0000015C(s32 arg0) {
-    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_00032B78);
+    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_00032B78));
 }
 #endif
 
@@ -1031,7 +1031,7 @@ void func_00003DCC(struct Unk_func_00003DCC_0 *arg0) {
     temp_v1 = arg0->unk4;
     arg0->unk0 = &D_0002F158;
     if (temp_v1 != 0) {
-        _ZdaPv(temp_v1);
+        operator delete[]((void *) (temp_v1));
         arg0->unk4 = 0;
     }
 }
@@ -1042,7 +1042,7 @@ void func_00003E14(struct Unk_func_00003E14_0 *arg0) {
     temp_v1 = arg0->unk4;
     arg0->unk0 = &D_0002F158;
     if (temp_v1 != 0) {
-        _ZdaPv(temp_v1);
+        operator delete[]((void *) (temp_v1));
         arg0->unk4 = 0;
     }
 }
@@ -1053,10 +1053,10 @@ void func_00003E5C(struct Unk_func_00003E5C_0 *arg0) {
     temp_v1 = arg0->unk4;
     arg0->unk0 = &D_0002F158;
     if (temp_v1 != 0) {
-        _ZdaPv(temp_v1);
+        operator delete[]((void *) (temp_v1));
         arg0->unk4 = 0;
     }
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00003EAC);
@@ -1101,7 +1101,7 @@ void func_00004028(M2C_UNK **arg0) {
     *arg0 = &D_0002F120;
     func_00004460(( Unk_func_00004460_0*) arg0);
     func_00003DCC(( Unk_func_00003DCC_0*) arg0);
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
@@ -1133,7 +1133,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00004354);
 void func_00004354(s32 arg0, s32 arg1, s32 arg2) {
     void *temp_v0;
 
-    temp_v0 = _Znwj(0xC);
+    temp_v0 = ((void *) operator new((unsigned int) (0xC)));
     M2C_FIELD(temp_v0, s32 *, 4) = arg1;
     M2C_FIELD(temp_v0, s32 *, 8) = arg2;
     M2C_FIELD(temp_v0, s32 *, 0) = arg0;
@@ -1145,7 +1145,7 @@ void func_00004354(s32 arg0, s32 arg1, s32 arg2) {
 void func_00004354(s32 arg0, s32 arg1, s32 arg2) {
     struct Unk_func_00004354_temp_v0 *temp_v0;
 
-    temp_v0 = _Znwj(0xC);
+    temp_v0 = ((void *) operator new((unsigned int) (0xC)));
     temp_v0->unk0 = arg0;
     temp_v0->unk4 = arg1;
     temp_v0->unk8 = arg2;
@@ -1336,7 +1336,7 @@ void func_00004E1C(struct Unk_func_00003DCC_0 *arg0) {
     func_00005100(arg0);
     temp_v0 = arg0->unk10;
     if (temp_v0 != 0) {
-        _ZdaPv(temp_v0);
+        operator delete[]((void *) (temp_v0));
         arg0->unk10 = 0;
     }
     func_00003DCC(arg0);
@@ -1349,7 +1349,7 @@ void func_00004E70(struct Unk_func_00003DCC_0 *arg0) {
     func_00005100(arg0);
     temp_v0 = arg0->unk10;
     if (temp_v0 != 0) {
-        _ZdaPv(temp_v0);
+        operator delete[]((void *) (temp_v0));
         arg0->unk10 = 0;
     }
     func_00003DCC(arg0);
@@ -1362,11 +1362,11 @@ void func_00004EC4(struct Unk_func_00003DCC_0 *arg0) {
     func_00005100(arg0);
     temp_v0 = arg0->unk10;
     if (temp_v0 != 0) {
-        _ZdaPv(temp_v0);
+        operator delete[]((void *) (temp_v0));
         arg0->unk10 = 0;
     }
     func_00003DCC(arg0);
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00004F20);
@@ -1558,7 +1558,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00007124);
 void func_000071D8(s32 arg0, s32 arg1, s32 arg2) {
     void *temp_v0;
 
-    temp_v0 = _Znwj(0x10);
+    temp_v0 = ((void *) operator new((unsigned int) (0x10)));
     M2C_FIELD(temp_v0, s32 *, 4) = arg1;
     M2C_FIELD(temp_v0, s32 *, 8) = arg2;
     M2C_FIELD(temp_v0, s32 *, 0) = arg0;
@@ -1571,7 +1571,7 @@ void func_000071D8(s32 arg0, s32 arg1, s32 arg2) {
 void func_000071D8(s32 arg0, s32 arg1, s32 arg2) {
     struct Unk_func_000071D8_temp_v0 *temp_v0;
 
-    temp_v0 = _Znwj(0x10);
+    temp_v0 = ((void *) operator new((unsigned int) (0x10)));
     temp_v0->unk0 = arg0;
     temp_v0->unk4 = arg1;
     temp_v0->unk8 = arg2;
@@ -1633,14 +1633,14 @@ void func_00007820(struct Unk_func_00007820_0 *arg0) {
     if (var_v1 != NULL) {
         temp_v0 = *var_v1;
         if (temp_v0 != 0) {
-            _ZdaPv(temp_v0);
+            operator delete[]((void *) (temp_v0));
             var_v1 = arg0->unk38;
         }
         temp_v0_2 = M2C_FIELD(var_v1, s32 *, 4);
         if (temp_v0_2 != 0) {
-            _ZdaPv(temp_v0_2);
+            operator delete[]((void *) (temp_v0_2));
         }
-        _ZdlPv((s32) arg0->unk38);
+        operator delete((void *) ((s32) arg0->unk38));
     }
     func_00006E78((s32) arg0);
 }
@@ -1655,17 +1655,17 @@ void func_0000789C(struct Unk_func_0000789C_0 *arg0) {
     if (var_v1 != NULL) {
         temp_v0 = *var_v1;
         if (temp_v0 != 0) {
-            _ZdaPv(temp_v0);
+            operator delete[]((void *) (temp_v0));
             var_v1 = arg0->unk38;
         }
         temp_v0_2 = M2C_FIELD(var_v1, s32 *, 4);
         if (temp_v0_2 != 0) {
-            _ZdaPv(temp_v0_2);
+            operator delete[]((void *) (temp_v0_2));
         }
-        _ZdlPv((s32) arg0->unk38);
+        operator delete((void *) ((s32) arg0->unk38));
     }
     func_00006E78((s32) arg0);
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
@@ -1711,20 +1711,20 @@ void func_00008CD0(s32 **arg0) {
     temp_v1 = M2C_FIELD(arg0, s32 *, 0x30);
     M2C_FIELD(arg0, s32 **, 0) = &D_0002EFC8;
     if (temp_v1 != 0) {
-        _ZdaPv(temp_v1);
+        operator delete[]((void *) (temp_v1));
         M2C_FIELD(arg0, s32 *, 0x30) = 0;
     }
     temp_v1_2 = M2C_FIELD(arg0, s32 **, 0x34);
     if (temp_v1_2 != NULL) {
         temp_v0 = *temp_v1_2;
         if (temp_v0 != 0) {
-            _ZdaPv(temp_v0);
+            operator delete[]((void *) (temp_v0));
         }
         temp_v0_2 = M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x34), s32 *, 4);
         if (temp_v0_2 != 0) {
-            _ZdaPv(temp_v0_2);
+            operator delete[]((void *) (temp_v0_2));
         }
-        _ZdlPv((s32) M2C_FIELD(arg0, s32 **, 0x34));
+        operator delete((void *) ((s32) M2C_FIELD(arg0, s32 **, 0x34)));
     }
     func_00003FB8(arg0);
 }
@@ -1740,20 +1740,20 @@ void func_00008CD0(s32 **arg0) {
     temp_v1 = M2C_FIELD(arg0, s32 *, 0x38);
     M2C_FIELD(arg0, s32 **, 0) = &D_0002EFC8;
     if (temp_v1 != 0) {
-        _ZdaPv(temp_v1);
+        operator delete[]((void *) (temp_v1));
         M2C_FIELD(arg0, s32 *, 0x38) = 0;
     }
     temp_v1_2 = M2C_FIELD(arg0, s32 **, 0x3C);
     if (temp_v1_2 != NULL) {
         temp_v0 = *temp_v1_2;
         if (temp_v0 != 0) {
-            _ZdaPv(temp_v0);
+            operator delete[]((void *) (temp_v0));
         }
         temp_v0_2 = M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x3C), s32 *, 4);
         if (temp_v0_2 != 0) {
-            _ZdaPv(temp_v0_2);
+            operator delete[]((void *) (temp_v0_2));
         }
-        _ZdlPv((s32) M2C_FIELD(arg0, s32 **, 0x3C));
+        operator delete((void *) ((s32) M2C_FIELD(arg0, s32 **, 0x3C)));
     }
     func_00003FB8(arg0);
 }
@@ -1769,23 +1769,23 @@ void func_00008D6C(s32 **arg0) {
     temp_v1 = M2C_FIELD(arg0, s32 *, 0x30);
     M2C_FIELD(arg0, s32 **, 0) = &D_0002EFC8;
     if (temp_v1 != 0) {
-        _ZdaPv(temp_v1);
+        operator delete[]((void *) (temp_v1));
         M2C_FIELD(arg0, s32 *, 0x30) = 0;
     }
     temp_v1_2 = M2C_FIELD(arg0, s32 **, 0x34);
     if (temp_v1_2 != NULL) {
         temp_v0 = *temp_v1_2;
         if (temp_v0 != 0) {
-            _ZdaPv(temp_v0);
+            operator delete[]((void *) (temp_v0));
         }
         temp_v0_2 = M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x34), s32 *, 4);
         if (temp_v0_2 != 0) {
-            _ZdaPv(temp_v0_2);
+            operator delete[]((void *) (temp_v0_2));
         }
-        _ZdlPv((s32) M2C_FIELD(arg0, s32 **, 0x34));
+        operator delete((void *) ((s32) M2C_FIELD(arg0, s32 **, 0x34)));
     }
     func_00003FB8(arg0);
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
@@ -1799,23 +1799,23 @@ void func_00008D6C(s32 **arg0) {
     temp_v1 = M2C_FIELD(arg0, s32 *, 0x38);
     M2C_FIELD(arg0, s32 **, 0) = &D_0002EFC8;
     if (temp_v1 != 0) {
-        _ZdaPv(temp_v1);
+        operator delete[]((void *) (temp_v1));
         M2C_FIELD(arg0, s32 *, 0x38) = 0;
     }
     temp_v1_2 = M2C_FIELD(arg0, s32 **, 0x3C);
     if (temp_v1_2 != NULL) {
         temp_v0 = *temp_v1_2;
         if (temp_v0 != 0) {
-            _ZdaPv(temp_v0);
+            operator delete[]((void *) (temp_v0));
         }
         temp_v0_2 = M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x3C), s32 *, 4);
         if (temp_v0_2 != 0) {
-            _ZdaPv(temp_v0_2);
+            operator delete[]((void *) (temp_v0_2));
         }
-        _ZdlPv((s32) M2C_FIELD(arg0, s32 **, 0x3C));
+        operator delete((void *) ((s32) M2C_FIELD(arg0, s32 **, 0x3C)));
     }
     func_00003FB8(arg0);
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
@@ -1948,7 +1948,7 @@ void func_00009DB4(struct Unk_func_00009DB4_0 *arg0) {
 
     } else {
         func_00009DB4((struct Unk_func_00009DB4_0 *) temp_s0);
-        _ZdlPv(temp_s0);
+        operator delete((void *) (temp_s0));
     }
 }
 #endif
@@ -1962,7 +1962,7 @@ void func_00009DB4(struct Unk_func_00009DB4_0 *arg0) {
 
     } else {
         func_00009DB4(temp_s0);
-        _ZdlPv(temp_s0);
+        operator delete((void *) (temp_s0));
     }
 }
 #endif
@@ -1976,7 +1976,7 @@ void func_00009DF4(struct Unk_func_00009DF4_0 *arg0) {
 
     } else {
         func_00009DF4((struct Unk_func_00009DF4_0 *) temp_s0);
-        _ZdlPv(temp_s0);
+        operator delete((void *) (temp_s0));
     }
 }
 #endif
@@ -1990,7 +1990,7 @@ void func_00009DF4(struct Unk_func_00009DF4_0 *arg0) {
 
     } else {
         func_00009DF4(temp_s0);
-        _ZdlPv(temp_s0);
+        operator delete((void *) (temp_s0));
     }
 }
 #endif
@@ -2164,7 +2164,7 @@ void func_00009F88(struct Unk_func_00009F88_0 *arg0) {
 
     } else {
         func_00009F88((struct Unk_func_00009F88_0 *) temp_s0);
-        _ZdlPv(temp_s0);
+        operator delete((void *) (temp_s0));
     }
 }
 #endif
@@ -2178,7 +2178,7 @@ void func_00009F88(struct Unk_func_00009F88_0 *arg0) {
 
     } else {
         func_00009F88(temp_s0);
-        _ZdlPv(temp_s0);
+        operator delete((void *) (temp_s0));
     }
 }
 #endif
@@ -2206,9 +2206,9 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00003898);
 
 #if FW_VERSION == 100
 void func_00003BA4(s32 arg0, s32 arg1) {
-    _ZN3paf4View8PageOpenEPKcii(D_00031B30, &D_000301C4, 0, 0);
-    _ZN3paf4View12PageActivateEPKc(D_00031B30, &D_000301C4);
-    _ZN3paf9PhSRender8SetStyleEii(_ZN3paf8PhAppear12ShadowRenderEv(), 6, 3);
+    ((paf::View *) (D_00031B30))->paf::View::PageOpen((char const*) (&D_000301C4), 0, 0);
+    ((paf::View *) (D_00031B30))->paf::View::PageActivate((char const*) (&D_000301C4));
+    ((paf::PhSRender *) (((s32) paf::PhAppear::ShadowRender())))->paf::PhSRender::SetStyle(6, 3);
     func_0001DABC(arg0, 1);
     func_00003F04(arg0, arg1, 1);
 }
@@ -2226,7 +2226,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00017AD4);
 void func_0000A000(s32 **arg0) {
     *arg0 = &D_0002F178;
     func_00003FB8(arg0);
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 
 s32 func_0000A038(void) {
@@ -2441,7 +2441,7 @@ void func_0000B3E8(M2C_UNK **arg0) {
 void func_0000B410(M2C_UNK **arg0) {
     *arg0 = &D_0002F1E8;
     func_00006E78((s32) arg0);
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 
 s32 func_0000B448(void) {
@@ -2535,9 +2535,9 @@ void func_0000C3E0(struct Unk_func_0000C3E0_0 *arg0) {
 
     temp_a0 = arg0->unk8;
     if (M2C_FIELD(*temp_a0, s32 (**)(void **), 0x18)(temp_a0) != 0) {
-        temp_v0 = _ZN3paf4View4FindEPKc(&D_0002F364);
+        temp_v0 = ((s32) paf::View::Find((char const*) (&D_0002F364)));
         if (temp_v0 != 0) {
-            _ZN3paf4View9PlaySoundEPKc(temp_v0, &D_0002F374);
+            ((paf::View *) (temp_v0))->paf::View::PlaySound((char const*) (&D_0002F374));
         }
     }
     func_0000D3F4(arg0);
@@ -2551,9 +2551,9 @@ void func_0000C3E0(struct Unk_func_0000C3E0_0 *arg0) {
 
     temp_a0 = arg0->unk8;
     if ((*temp_a0)->unk14(temp_a0) != 0) {
-        temp_v0 = _ZN3paf4View4FindEPKc(&D_0002F364);
+        temp_v0 = ((s32) paf::View::Find((char const*) (&D_0002F364)));
         if (temp_v0 != 0) {
-            _ZN3paf4View9PlaySoundEPKc(temp_v0, &D_0002F374);
+            ((paf::View *) (temp_v0))->paf::View::PlaySound((char const*) (&D_0002F374));
         }
     }
     func_0000D3F4(arg0);
@@ -2562,7 +2562,7 @@ void func_0000C3E0(struct Unk_func_0000C3E0_0 *arg0) {
 
 #if FW_VERSION >= 201
 void func_0000C450(struct Unk_func_0000C450_0 *arg0) {
-    _ZN3vsh12BusyIcon_DecEv();
+    vsh::BusyIcon_Dec();
     InputDevice_PspPad_Unlock();
     arg0->unk14 = 0;
     func_0000C488(arg0);
@@ -2583,7 +2583,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_0000CF88);
 INCLUDE_ASM("nonmatchings/photo_plugin", func_0000D004);
 
 void func_0000D128(struct Unk_func_0000D128_0 *arg0) {
-    _ZN3vsh12BusyIcon_DecEv();
+    vsh::BusyIcon_Dec();
     InputDevice_PspPad_Unlock();
     arg0->unk14 = 0;
     func_0000D160(arg0);
@@ -2772,7 +2772,7 @@ INCLUDE_RODATA("nonmatchings/photo_plugin", D_0002FEDC_v280);
 INCLUDE_ASM("nonmatchings/photo_plugin", func_0000D160);
 
 void func_0000D3BC(struct Unk_func_0000D3BC_0 *arg0) {
-    _ZN3vsh12BusyIcon_DecEv();
+    vsh::BusyIcon_Dec();
     InputDevice_PspPad_Unlock();
     arg0->unk14 = 0;
     func_0000D3F4(arg0);
@@ -2875,7 +2875,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_0000E644);
 INCLUDE_ASM("nonmatchings/photo_plugin", func_0000EC38);
 
 void func_0000ECD8(void) {
-    _ZN3paf8PhXmList11UpdateItemsEv();
+    paf::PhXmList::UpdateItems();
 }
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_0000ECF4);
@@ -2901,13 +2901,13 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_0000E6D0);
 
 #if FW_VERSION >= 260 && FW_VERSION < 350
 void func_0000E8D4(void) {
-    _ZN3paf8PhXmList11UpdateItemsEv();
+    paf::PhXmList::UpdateItems();
 }
 #endif
 
 #if FW_VERSION == 250
 void func_0000EC50_v250(void) {
-    _ZN3paf8PhXmList11UpdateItemsEv();
+    paf::PhXmList::UpdateItems();
 }
 #endif
 
@@ -2947,7 +2947,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_0000EC50);
 INCLUDE_ASM("nonmatchings/photo_plugin", func_0000ED50);
 
 void func_0000EE0C(struct Unk_func_0000EE0C_0 *arg0) {
-    _ZN3vsh12BusyIcon_DecEv();
+    vsh::BusyIcon_Dec();
     InputDevice_PspPad_Unlock();
     arg0->unk14 = 0;
     arg0->unk0->unk8(arg0, 0, 0, 0);
@@ -3367,7 +3367,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_000122F0);
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00012518);
 
 void func_0001262C(s32 arg0, M2C_UNK arg1) {
-    _ZN3vsh12BusyIcon_DecEv();
+    vsh::BusyIcon_Dec();
     if (arg0 != 0) {
 
     } else {
