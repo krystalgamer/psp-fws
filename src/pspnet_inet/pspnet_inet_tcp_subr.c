@@ -2201,7 +2201,7 @@ s32 tcp_ctloutput(s32 op, struct socket *so, s32 level, s32 optname, struct mbuf
         m = *mp;
         switch (optname) {
         case 1:
-            if (m == NULL || m->m_len < sizeof(s32))
+            if (m == NULL || m->m_len < SSIZEOF(s32))
                 error = 0x16;
             else if (*mtod(m, s32 *))
                 tp->t_flags |= 0x4;
@@ -2341,7 +2341,7 @@ s32 tcp_sysctl(s32 *name, u32 namelen, void *oldp, u32 *oldlenp, void *newp, u32
     if (namelen != 1)
         return (0x14);
 
-    if (name[0] < 0x1AU && tcp_ctlvars[name[0]].valid) {
+    if (name[0] < SCMP(0x1A) && tcp_ctlvars[name[0]].valid) {
         if (tcp_ctlvars[name[0]].rdonly)
             return (sysctl_rdint(oldp, oldlenp, newp, tcp_ctlvars[name[0]].num));
         else

@@ -2133,7 +2133,7 @@ void ip_mloopback(struct ifnet *ifp, struct mbuf *m, struct sockaddr_in *dst) {
     struct mbuf *copym;
 
     copym = sceNetMCopym(m, 0, 1000000000, 1);
-    if (copym != NULL && (copym->m_flags & M_EXT || copym->m_len < sizeof(struct ip)))
+    if (copym != NULL && (copym->m_flags & M_EXT || copym->m_len < SSIZEOF(struct ip)))
         copym = sceNetMPullup(copym, sizeof(struct ip));
     if (copym != NULL) {
         ip = mtod(copym, struct ip *);
@@ -2738,7 +2738,7 @@ s32 rip_ctloutput(s32 op, struct socket *so, s32 level, s32 optname, struct mbuf
     case 1:
         switch (optname) {
         case 2:
-            if (*m == 0 || (*m)->m_len < sizeof(s32))
+            if (*m == 0 || (*m)->m_len < SSIZEOF(s32))
                 error = 0x16;
             else {
                 if (*mtod(*m, s32 *))

@@ -1717,6 +1717,14 @@ struct SceNetInetWaiter *_sce_pspnet_thread_enter(void);
 #define INET_STACK_CHECK(stk) do { } while (0)
 #endif
 
+/* SCE 2.50+: some m_len/size checks compare against a signed sizeof */
+#if FW_VERSION >= 250
+#define SCMP(x) ((s32)(x))
+#else
+#define SCMP(x) ((u32)(x))
+#endif
+#define SSIZEOF(x) SCMP(sizeof(x))
+
 struct SceTailqHead {
     void *tqh_first;
     void **tqh_last;

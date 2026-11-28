@@ -142,9 +142,9 @@ void arp_ifinit(struct ifnet *ifp, struct ifaddr *ifa) {
 void arpintr(struct mbuf *m) {
     struct arphdr *ar;
 
-    if (m->m_len >= sizeof(struct arphdr)) {
+    if (m->m_len >= SSIZEOF(struct arphdr)) {
         ar = mtod(m, struct arphdr *);
-        if (m->m_len >= sizeof(struct arphdr) + 2 * (ar->ar_hln + ar->ar_pln)) {
+        if (m->m_len >= SCMP(sizeof(struct arphdr) + 2 * (ar->ar_hln + ar->ar_pln))) {
             switch ((u16)__builtin_allegrex_wsbh(ar->ar_pro)) {
             case ETHERTYPE_IP:
             case ETHERTYPE_IPTRAILERS:
