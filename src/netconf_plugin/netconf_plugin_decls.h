@@ -10,6 +10,29 @@
 extern "C" {
 #endif
 
+#ifdef __cplusplus
+extern "C++" {
+namespace vsh {
+    int BusyIcon_Inc();
+    int GetString_Back();
+    int GetString_Enter();
+    int GetString_Option();
+    int Infobar_Close();
+    int Infobar_Close(bool);
+    int Infobar_IsOpened();
+    int ShowButtonNavigation_Back(bool);
+    int ShowButtonNavigation_Enter(bool);
+    int ShowButtonNavigation_Option(bool);
+}
+}
+namespace paf {
+class Framework {
+public:
+    static void * Instance();
+};
+}
+#endif
+
 struct D_000207F0_s {
     u8 pad0[0x1C];
     volatile s32 unk1C;
@@ -163,6 +186,13 @@ struct Unk_func_00019D48_0 {
 };
 
 typedef void (*func_ptr)(void);
+
+#ifndef __cplusplus
+typedef struct Framework Framework;
+struct Framework {
+    void *vptr;
+};
+#endif
 
 extern M2C_UNK D_00011588;
 extern s32 D_00011730;
@@ -457,35 +487,14 @@ void _Z23netconf_set_apcnf_entryiP23SceUtilityNetParamEntry(void);
 void _Z29netconf_clear_temporary_apcnfv(void);
 void _Z33netconf_set_temporary_apcnf_entryiP23SceUtilityNetParamEntry(void);
 M2C_UNK _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(M2C_UNK *, s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
-M2C_UNK _ZN3paf4View12PageCloseAllEv(s32);
 M2C_UNK _ZN3paf4View4FindEPKc(M2C_UNK *);
-M2C_UNK _ZN3paf4View8PageOpenEPKcii(s32, M2C_UNK *, M2C_UNK, M2C_UNK);
-M2C_UNK _ZN3paf4View9PageCloseEPKc(s32, M2C_UNK *);
-M2C_UNK _ZN3paf4View9PlaySoundEPKc(s32, s32);
-s32 _ZN3paf6Module12SetInterfaceEiPv(s32, s32, s32);
-M2C_UNK _ZN3paf6ModuleD1Ev(s32);
-M2C_UNK _ZN3paf8PhWidget13UpdateCamerasEv(void **);
-void **_ZN3paf8PhWidget9FindChildEPKci(s32, M2C_UNK *, M2C_UNK);
-void *_ZN3paf9Framework8InstanceEv(void);
 s32 _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(s32, s32, s32, s32);
-M2C_UNK _ZN3vsh12BusyIcon_IncEv(void);
-M2C_UNK _ZN3vsh13Infobar_CloseEb(M2C_UNK);
-M2C_UNK _ZN3vsh13Infobar_CloseEv(void);
 s32 _ZN3vsh14GetString_BackE6Locale(s32);
-s32 _ZN3vsh14GetString_BackEv(void);
 s32 _ZN3vsh15GetString_EnterE6Locale(s32);
-s32 _ZN3vsh15GetString_EnterEv(void);
 s32 _ZN3vsh16GetString_OptionE6Locale(s32);
-s32 _ZN3vsh16GetString_OptionEv(void);
-s32 _ZN3vsh16Infobar_IsOpenedEv(void);
-s32 _ZN3vsh25ShowButtonNavigation_BackEb(M2C_UNK);
-s32 _ZN3vsh26ShowButtonNavigation_EnterEb(M2C_UNK);
-s32 _ZN3vsh27ShowButtonNavigation_OptionEb(M2C_UNK);
 M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
 M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);
 M2C_UNK _ZN3vsh32SetButtonNavigationString_OptionEPKw(void *, s32);
-void *_ZNK3paf4View12GetInterfaceEi(s32, M2C_UNK);
-M2C_UNK _ZdlPv(s32);
 M2C_UNK func_00000000(...);
 s32 func_0000015C(void);
 void func_0000015C_v201(s32 arg0);

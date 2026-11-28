@@ -84,6 +84,7 @@ public:
     int PageRoot(char const*) const;
     static int Find(char const*);
     void * GetInterface(int) const;
+    int PageCloseAll();
 };
 
 class SurfacePool {

@@ -344,7 +344,7 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00001B90);
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
 void func_00001C10(s32 arg0) {
-    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_0001F69C);
+    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_0001F69C));
 }
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00001C34);
@@ -798,21 +798,21 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00001AB0);
 void func_00001D64(void) {
     void *sp0;
     if ((D_00025DB8 & 0x80) == 0) {
-        _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, _ZN3vsh15GetString_EnterEv());
+        _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, ((s32) vsh::GetString_Enter()));
         func_000032EC(&sp0);
-        _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, _ZN3vsh14GetString_BackEv());
+        _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, ((s32) vsh::GetString_Back()));
         func_000032EC(&sp0);
-        _ZN3vsh32SetButtonNavigationString_OptionEPKw(&sp0, _ZN3vsh16GetString_OptionEv());
+        _ZN3vsh32SetButtonNavigationString_OptionEPKw(&sp0, ((s32) vsh::GetString_Option()));
         func_000032EC(&sp0);
         D_00024844 = 0;
         D_00025DB8 = 0;
-        if (_ZN3vsh26ShowButtonNavigation_EnterEb(0) != 0) {
+        if (((s32) vsh::ShowButtonNavigation_Enter((bool) 0)) != 0) {
             D_00025DB8 |= 1;
         }
-        if (_ZN3vsh25ShowButtonNavigation_BackEb(0) != 0) {
+        if (((s32) vsh::ShowButtonNavigation_Back((bool) 0)) != 0) {
             D_00025DB8 |= 2;
         }
-        if (_ZN3vsh27ShowButtonNavigation_OptionEb(0) != 0) {
+        if (((s32) vsh::ShowButtonNavigation_Option((bool) 0)) != 0) {
             D_00025DB8 |= 8;
         }
         D_00025DB8 |= 0x80;
@@ -824,21 +824,21 @@ void func_00001D64(void) {
 void func_00001D64(void) {
     void *sp0;
     if ((D_00024848 & 0x80) == 0) {
-        _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, _ZN3vsh15GetString_EnterEv());
+        _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, ((s32) vsh::GetString_Enter()));
         func_000032EC(&sp0);
-        _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, _ZN3vsh14GetString_BackEv());
+        _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, ((s32) vsh::GetString_Back()));
         func_000032EC(&sp0);
-        _ZN3vsh32SetButtonNavigationString_OptionEPKw(&sp0, _ZN3vsh16GetString_OptionEv());
+        _ZN3vsh32SetButtonNavigationString_OptionEPKw(&sp0, ((s32) vsh::GetString_Option()));
         func_000032EC(&sp0);
         D_00024844 = 0;
         D_00024848 = 0;
-        if (_ZN3vsh26ShowButtonNavigation_EnterEb(0) != 0) {
+        if (((s32) vsh::ShowButtonNavigation_Enter((bool) 0)) != 0) {
             D_00024848 |= 1;
         }
-        if (_ZN3vsh25ShowButtonNavigation_BackEb(0) != 0) {
+        if (((s32) vsh::ShowButtonNavigation_Back((bool) 0)) != 0) {
             D_00024848 |= 2;
         }
-        if (_ZN3vsh27ShowButtonNavigation_OptionEb(0) != 0) {
+        if (((s32) vsh::ShowButtonNavigation_Option((bool) 0)) != 0) {
             D_00024848 |= 8;
         }
         D_00024848 |= 0x80;
@@ -864,7 +864,7 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00001FB0);
 void func_0000222C(void) {
     if (D_00025DC0 != 0) {
         if (D_00025DBC != 0) {
-            _ZN3vsh13Infobar_CloseEb(0);
+            vsh::Infobar_Close((bool) 0);
         } else {
             func_000022B4();
         }
@@ -879,7 +879,7 @@ void func_0000222C(void) {
 void func_0000222C(void) {
     if (D_00024850 != 0) {
         if (D_0002484C != 0) {
-            _ZN3vsh13Infobar_CloseEb(0);
+            vsh::Infobar_Close((bool) 0);
         } else {
             func_000022B4();
         }
@@ -894,10 +894,10 @@ void func_0000222C(void) {
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000022B4);
 
 void func_00002340(void) {
-    if (_ZN3vsh16Infobar_IsOpenedEv() == 0) {
+    if (((s32) vsh::Infobar_IsOpened()) == 0) {
 
     } else {
-        _ZN3vsh13Infobar_CloseEb(0);
+        vsh::Infobar_Close((bool) 0);
     }
 }
 
@@ -912,7 +912,7 @@ void func_00005B54(void) {
     M2C_FIELD(temp_s0, s32 *, 0xC0) = 0;
     M2C_FIELD(temp_s0, s32 *, 0xBC) = 0;
     M2C_FIELD(temp_s0, s32 *, 0xD0) = 0;
-    _ZN3paf4View8PageOpenEPKcii(temp_s0, &D_0001EF90, 0, 0);
+    ((paf::View *) (temp_s0))->paf::View::PageOpen((char const*) (&D_0001EF90), 0, 0);
     func_000056A8(0);
     func_00005C24(0);
 }
@@ -1542,13 +1542,13 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_000065F4);
 
 #if FW_VERSION < 260 || (FW_VERSION >= 282 && FW_VERSION < 350)
 void func_00001C10(s32 arg0) {
-    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_0001FFCC);
+    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_0001FFCC));
 }
 #endif
 
 #if FW_VERSION >= 350
 void func_00001C10(s32 arg0) {
-    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_00025848);
+    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_00025848));
 }
 #endif
 
@@ -4152,16 +4152,16 @@ void func_00002BD0(void) {
     void *sp0;
     s32 temp_s0;
 
-    temp_s0 = M2C_FIELD(_ZN3paf9Framework8InstanceEv(), s32 *, 0x90);
+    temp_s0 = M2C_FIELD(((void *) paf::Framework::Instance()), s32 *, 0x90);
     _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, _ZN3vsh15GetString_EnterE6Locale(temp_s0));
     func_000032EC(&sp0);
     _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, _ZN3vsh14GetString_BackE6Locale(temp_s0));
     func_000032EC(&sp0);
     _ZN3vsh32SetButtonNavigationString_OptionEPKw(&sp0, _ZN3vsh16GetString_OptionE6Locale(temp_s0));
     func_000032EC(&sp0);
-    _ZN3vsh26ShowButtonNavigation_EnterEb(0);
-    _ZN3vsh25ShowButtonNavigation_BackEb(0);
-    _ZN3vsh27ShowButtonNavigation_OptionEb(0);
+    vsh::ShowButtonNavigation_Enter((bool) 0);
+    vsh::ShowButtonNavigation_Back((bool) 0);
+    vsh::ShowButtonNavigation_Option((bool) 0);
     func_00002C90(0);
 }
 #endif
@@ -4176,7 +4176,7 @@ void func_00002BD0(void) {
     s32 temp_s0;
 
     if ((D_000142F0 & 0x80) == 0) {
-        temp_s0 = M2C_FIELD(_ZN3paf9Framework8InstanceEv(), s32 *, 0x90);
+        temp_s0 = M2C_FIELD(((void *) paf::Framework::Instance()), s32 *, 0x90);
         _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, _ZN3vsh15GetString_EnterE6Locale(temp_s0));
         func_000032EC(&sp0);
         _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, _ZN3vsh14GetString_BackE6Locale(temp_s0));
@@ -4185,13 +4185,13 @@ void func_00002BD0(void) {
         func_000032EC(&sp0);
         D_000142EC = 0;
         D_000142F0 = 0;
-        if (_ZN3vsh26ShowButtonNavigation_EnterEb(0) != 0) {
+        if (((s32) vsh::ShowButtonNavigation_Enter((bool) 0)) != 0) {
             D_000142F0 |= 1;
         }
-        if (_ZN3vsh25ShowButtonNavigation_BackEb(0) != 0) {
+        if (((s32) vsh::ShowButtonNavigation_Back((bool) 0)) != 0) {
             D_000142F0 |= 2;
         }
-        if (_ZN3vsh27ShowButtonNavigation_OptionEb(0) != 0) {
+        if (((s32) vsh::ShowButtonNavigation_Option((bool) 0)) != 0) {
             D_000142F0 |= 8;
         }
         D_000142F0 |= 0x80;
@@ -4229,21 +4229,21 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_000054F8);
 void func_0000554C(void) {
     void *sp0;
     if ((D_00020654 & 0x80) == 0) {
-        _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, _ZN3vsh15GetString_EnterEv());
+        _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, ((s32) vsh::GetString_Enter()));
         func_000032EC(&sp0);
-        _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, _ZN3vsh14GetString_BackEv());
+        _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, ((s32) vsh::GetString_Back()));
         func_000032EC(&sp0);
-        _ZN3vsh32SetButtonNavigationString_OptionEPKw(&sp0, _ZN3vsh16GetString_OptionEv());
+        _ZN3vsh32SetButtonNavigationString_OptionEPKw(&sp0, ((s32) vsh::GetString_Option()));
         func_000032EC(&sp0);
         D_00020650 = 0;
         D_00020654 = 0;
-        if (_ZN3vsh26ShowButtonNavigation_EnterEb(0) != 0) {
+        if (((s32) vsh::ShowButtonNavigation_Enter((bool) 0)) != 0) {
             D_00020654 |= 1;
         }
-        if (_ZN3vsh25ShowButtonNavigation_BackEb(0) != 0) {
+        if (((s32) vsh::ShowButtonNavigation_Back((bool) 0)) != 0) {
             D_00020654 |= 2;
         }
-        if (_ZN3vsh27ShowButtonNavigation_OptionEb(0) != 0) {
+        if (((s32) vsh::ShowButtonNavigation_Option((bool) 0)) != 0) {
             D_00020654 |= 8;
         }
         D_00020654 |= 0x80;
@@ -4267,7 +4267,7 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00002F20);
 void func_00002F20(void) {
     if (D_0002065C != 0) {
         if (D_00013080 != 0) {
-            _ZN3vsh13Infobar_CloseEv();
+            vsh::Infobar_Close();
         } else {
             func_00005A9C();
         }
@@ -4282,7 +4282,7 @@ void func_00002F20(void) {
 void func_00002F20(void) {
     if (D_0002065C != 0) {
         if (D_000142F4 != 0) {
-            _ZN3vsh13Infobar_CloseEb(0);
+            vsh::Infobar_Close((bool) 0);
         } else {
             func_00005A9C();
         }
@@ -4297,7 +4297,7 @@ void func_00002F20(void) {
 void func_00005A14(void) {
     if (D_0002065C != 0) {
         if (D_00020658 != 0) {
-            _ZN3vsh13Infobar_CloseEb(0);
+            vsh::Infobar_Close((bool) 0);
         } else {
             func_00005A9C();
         }
@@ -4314,10 +4314,10 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00005A9C);
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 void func_00004F54(void) {
-    if (_ZN3vsh16Infobar_IsOpenedEv() == 0) {
+    if (((s32) vsh::Infobar_IsOpened()) == 0) {
 
     } else {
-        _ZN3vsh13Infobar_CloseEb(0);
+        vsh::Infobar_Close((bool) 0);
     }
 }
 #endif
@@ -4338,7 +4338,7 @@ s32 func_00003060(void) {
     M2C_FIELD(temp_s0, s32 *, 0xBC) = 0;
     M2C_FIELD(temp_s0, s32 *, 0xB8) = 0;
     M2C_FIELD(temp_s0, s32 *, 0xCC) = 0;
-    _ZN3paf4View8PageOpenEPKcii(temp_s0, &D_0001D098, 0, 0);
+    ((paf::View *) (temp_s0))->paf::View::PageOpen((char const*) (&D_0001D098), 0, 0);
     func_00002C90(0);
     return func_00005C24(0);
 }
@@ -4352,7 +4352,7 @@ s32 func_00003060(void) {
     func_00005798();
     func_00002BD0();
     M2C_FIELD(temp_s0, s32 *, 0x9C) = 0;
-    _ZN3paf4View8PageOpenEPKcii(temp_s0, &D_0001D098, 0, 0);
+    ((paf::View *) (temp_s0))->paf::View::PageOpen((char const*) (&D_0001D098), 0, 0);
     func_00002C90(0);
     return func_00005C24(0);
 }
@@ -4360,10 +4360,10 @@ s32 func_00003060(void) {
 
 #if FW_VERSION == 282
 void func_00005B20(void) {
-    if (_ZN3vsh16Infobar_IsOpenedEv() == 0) {
+    if (((s32) vsh::Infobar_IsOpened()) == 0) {
 
     } else {
-        _ZN3vsh13Infobar_CloseEb(0);
+        vsh::Infobar_Close((bool) 0);
     }
 }
 
@@ -4378,7 +4378,7 @@ void func_00005B54(void) {
     M2C_FIELD(temp_s0, s32 *, 0xC0) = 0;
     M2C_FIELD(temp_s0, s32 *, 0xBC) = 0;
     M2C_FIELD(temp_s0, s32 *, 0xD0) = 0;
-    _ZN3paf4View8PageOpenEPKcii(temp_s0, &D_0001D098, 0, 0);
+    ((paf::View *) (temp_s0))->paf::View::PageOpen((char const*) (&D_0001D098), 0, 0);
     func_000056A8(0);
     func_00005C24(0);
 }
@@ -4442,7 +4442,7 @@ s32 func_000060D4(void) {
 
     temp_s0 = func_0000D204();
     func_00002C90(0);
-    _ZN3paf4View9PageCloseEPKc(temp_s0, &D_0001D0A8);
+    ((paf::View *) (temp_s0))->paf::View::PageClose((char const*) (&D_0001D0A8));
     return func_00002C68();
 }
 #endif
@@ -4741,18 +4741,18 @@ void func_000071D8(s32 arg0) {
     void **temp_s0;
     void **temp_s1;
 
-    temp_s1 = _ZN3paf8PhWidget9FindChildEPKci(arg0, &D_0001D20C, 0);
-    temp_s0 = _ZN3paf8PhWidget9FindChildEPKci(arg0, &D_0001D228, 0);
+    temp_s1 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) (&D_0001D20C), 0));
+    temp_s0 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) (&D_0001D228), 0));
     func_00005B54();
     if (temp_s1 != NULL) {
         M2C_FIELD(temp_s1, s8 *, 0x1FD) = 0;
         M2C_FIELD(temp_s1, s8 *, 0x1FE) = 0;
-        _ZN3paf8PhWidget13UpdateCamerasEv(temp_s1);
+        ((paf::PhWidget *) (temp_s1))->paf::PhWidget::UpdateCameras();
     }
     if (temp_s0 != NULL) {
         M2C_FIELD(temp_s0, s8 *, 0x1FD) = 0;
         M2C_FIELD(temp_s0, s8 *, 0x1FE) = 0;
-        _ZN3paf8PhWidget13UpdateCamerasEv(temp_s0);
+        ((paf::PhWidget *) (temp_s0))->paf::PhWidget::UpdateCameras();
     }
 }
 #endif
@@ -4806,18 +4806,18 @@ void func_00004A10(s32 arg0) {
     void **temp_s0;
     void **temp_s1;
 
-    temp_s1 = _ZN3paf8PhWidget9FindChildEPKci(arg0, &D_0001D20C, 0);
-    temp_s0 = _ZN3paf8PhWidget9FindChildEPKci(arg0, &D_0001D228, 0);
+    temp_s1 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) (&D_0001D20C), 0));
+    temp_s0 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) (&D_0001D228), 0));
     func_00003060();
     if (temp_s1 != NULL) {
         M2C_FIELD(temp_s1, s8 *, 0x1FE) = 0;
         M2C_FIELD(temp_s1, s8 *, 0x1FF) = 0;
-        _ZN3paf8PhWidget13UpdateCamerasEv(temp_s1);
+        ((paf::PhWidget *) (temp_s1))->paf::PhWidget::UpdateCameras();
     }
     if (temp_s0 != NULL) {
         M2C_FIELD(temp_s0, s8 *, 0x1FE) = 0;
         M2C_FIELD(temp_s0, s8 *, 0x1FF) = 0;
-        _ZN3paf8PhWidget13UpdateCamerasEv(temp_s0);
+        ((paf::PhWidget *) (temp_s0))->paf::PhWidget::UpdateCameras();
     }
 }
 #endif
@@ -4827,18 +4827,18 @@ void func_00004A10(s32 arg0) {
     void **temp_s0;
     void **temp_s1;
 
-    temp_s1 = _ZN3paf8PhWidget9FindChildEPKci(arg0, &D_0001D20C, 0);
-    temp_s0 = _ZN3paf8PhWidget9FindChildEPKci(arg0, &D_0001D228, 0);
+    temp_s1 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) (&D_0001D20C), 0));
+    temp_s0 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) (&D_0001D228), 0));
     func_00003060();
     if (temp_s1 != NULL) {
         M2C_FIELD(temp_s1, s8 *, 0x1FD) = 0;
         M2C_FIELD(temp_s1, s8 *, 0x1FE) = 0;
-        _ZN3paf8PhWidget13UpdateCamerasEv(temp_s1);
+        ((paf::PhWidget *) (temp_s1))->paf::PhWidget::UpdateCameras();
     }
     if (temp_s0 != NULL) {
         M2C_FIELD(temp_s0, s8 *, 0x1FD) = 0;
         M2C_FIELD(temp_s0, s8 *, 0x1FE) = 0;
-        _ZN3paf8PhWidget13UpdateCamerasEv(temp_s0);
+        ((paf::PhWidget *) (temp_s0))->paf::PhWidget::UpdateCameras();
     }
 }
 #endif
@@ -4898,15 +4898,15 @@ void func_00004540(s32 arg0) {
     void **temp_s0;
     void **temp_s1;
 
-    temp_s1 = _ZN3paf8PhWidget9FindChildEPKci(arg0, &D_0001D20C, 0);
-    temp_s0 = _ZN3paf8PhWidget9FindChildEPKci(arg0, &D_0001D228, 0);
+    temp_s1 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) (&D_0001D20C), 0));
+    temp_s0 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) (&D_0001D228), 0));
     func_00003060();
     M2C_FIELD(temp_s1, s8 *, 0x1FE) = 0;
     M2C_FIELD(temp_s1, s8 *, 0x1FF) = 0;
-    _ZN3paf8PhWidget13UpdateCamerasEv(temp_s1);
+    ((paf::PhWidget *) (temp_s1))->paf::PhWidget::UpdateCameras();
     M2C_FIELD(temp_s0, s8 *, 0x1FE) = 0;
     M2C_FIELD(temp_s0, s8 *, 0x1FF) = 0;
-    _ZN3paf8PhWidget13UpdateCamerasEv(temp_s0);
+    ((paf::PhWidget *) (temp_s0))->paf::PhWidget::UpdateCameras();
 }
 #endif
 
@@ -5555,7 +5555,7 @@ void func_000091FC(void) {
     func_00003060();
     if (func_00003980() == 0) {
         func_00000490();
-        _ZN3vsh12BusyIcon_IncEv();
+        vsh::BusyIcon_Inc();
         func_00018ED0((s32) &D_000130EC, (s32) &func_00009270);
     } else {
         func_00008860((s32) "msgnetconf_error_set_connecting", 0x80110405, 0, 0);
@@ -5629,7 +5629,7 @@ void func_000096C4(s32 arg0, void *arg1) {
         func_00005C24(0);
         func_00002C90(0);
         func_00000490();
-        _ZN3vsh12BusyIcon_IncEv();
+        vsh::BusyIcon_Inc();
         func_0000E5F0(&D_000130EC, (s32) &func_00009730);
     }
 }
@@ -5728,7 +5728,7 @@ void func_00005E9C(void *arg0) {
     func_00005C24(0);
     func_00002C90(0);
     func_00000490();
-    _ZN3vsh12BusyIcon_IncEv();
+    vsh::BusyIcon_Inc();
     D_000130F8 = M2C_FIELD(arg0, s32 *, 0x1D0);
     func_000011F0(D_000206E4, &D_000130F8, (s32) &func_00005F00);
 }
@@ -6384,7 +6384,7 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_000068D0);
 void func_00006964(void *arg0) {
     void **temp_v0;
 
-    temp_v0 = _ZN3paf8PhWidget9FindChildEPKci(M2C_FIELD(arg0, s32 *, 0x1D0), &D_0001DAF0, 0);
+    temp_v0 = ((void **) ((paf::PhWidget *) (M2C_FIELD(arg0, s32 *, 0x1D0)))->paf::PhWidget::FindChild((char const*) (&D_0001DAF0), 0));
     if (temp_v0 != NULL) {
         M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0xB8)(temp_v0, 0, 0);
     }
@@ -6393,7 +6393,7 @@ void func_00006964(void *arg0) {
 void func_000069AC(void *arg0) {
     void **temp_v0;
 
-    temp_v0 = _ZN3paf8PhWidget9FindChildEPKci(M2C_FIELD(arg0, s32 *, 0x1D0), &D_00011730, 0);
+    temp_v0 = ((void **) ((paf::PhWidget *) (M2C_FIELD(arg0, s32 *, 0x1D0)))->paf::PhWidget::FindChild((char const*) (&D_00011730), 0));
     if (temp_v0 != NULL) {
         M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0xB8)(temp_v0, 0, 0);
     }
@@ -6963,7 +6963,7 @@ void func_00007BA4(void *arg0) {
 
 #if FW_VERSION == 100
 void func_00007BA4(void *arg0) {
-    func_0000CC20(_ZN3paf8PhWidget9FindChildEPKci(M2C_FIELD(arg0, s32 *, 0x1D0), &D_0001DD94, 0));
+    func_0000CC20(((void **) ((paf::PhWidget *) (M2C_FIELD(arg0, s32 *, 0x1D0)))->paf::PhWidget::FindChild((char const*) (&D_0001DD94), 0)));
     func_00005C24(3);
     func_00002C90(5);
 }
@@ -6999,7 +6999,7 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000D1E4);
 void func_0000D240(void *arg0) {
     D_00013DC0 = 1;
     _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_((s32) arg0, 0x10001, (s32) func_000065E0, 0);
-    func_0000D1E4(_ZN3paf8PhWidget9FindChildEPKci(M2C_FIELD(arg0, s32 *, 0x1D0), &D_0001DDF8, 0));
+    func_0000D1E4(((void **) ((paf::PhWidget *) (M2C_FIELD(arg0, s32 *, 0x1D0)))->paf::PhWidget::FindChild((char const*) (&D_0001DDF8), 0)));
     func_00005C24(3);
     func_00002C90(5);
 }
@@ -7011,7 +7011,7 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000D240);
 
 #if FW_VERSION == 100
 void func_0000D240(void *arg0) {
-    func_0000D1E4(_ZN3paf8PhWidget9FindChildEPKci(M2C_FIELD(arg0, s32 *, 0x1D0), &D_0001DDF8, 0));
+    func_0000D1E4(((void **) ((paf::PhWidget *) (M2C_FIELD(arg0, s32 *, 0x1D0)))->paf::PhWidget::FindChild((char const*) (&D_0001DDF8), 0)));
     func_00005C24(3);
     func_00002C90(5);
 }
@@ -7060,7 +7060,7 @@ void func_0000D78C(s32 arg0) {
     void **temp_v0;
 
     _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(&sp10, func_0000D230((s32) &D_0001DE84, -1), 0, 0, 0, 0, 0, 0, 0, 0, 0);
-    temp_v0 = _ZN3paf8PhWidget9FindChildEPKci(arg0, &D_0001DE94, 0);
+    temp_v0 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) (&D_0001DE94), 0));
     if (temp_v0 != NULL) {
         M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, s32 *, M2C_UNK), 0xB0)(temp_v0, &sp10, 0);
     }
@@ -7074,7 +7074,7 @@ void func_0000D78C(s32 arg0) {
     void **temp_v0;
 
     _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(&sp10, func_0000D230((s32) &D_0001DE84, -1), 0, 0, 0, 0, 0, 0, 0, 0, 0);
-    temp_v0 = _ZN3paf8PhWidget9FindChildEPKci(arg0, &D_0001DE94, 0);
+    temp_v0 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) (&D_0001DE94), 0));
     M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0x70)(temp_v0, 0xF, 0x20);
     M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, s32 *, M2C_UNK), 0xB4)(temp_v0, &sp10, 0);
     func_000032EC((s32) &sp10);
@@ -7087,7 +7087,7 @@ void func_0000D78C(s32 arg0) {
     void **temp_v0;
 
     _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(&sp10, func_0000D230((s32) &D_0001DE84, -1), 0, 0, 0, 0, 0, 0, 0, 0, 0);
-    temp_v0 = _ZN3paf8PhWidget9FindChildEPKci(arg0, &D_0001DE94, 0);
+    temp_v0 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) (&D_0001DE94), 0));
     M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0x6C)(temp_v0, 0xF, 0x20);
     M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, s32 *, M2C_UNK), 0xB0)(temp_v0, &sp10, 0);
     func_000032EC((s32) &sp10);
@@ -7227,8 +7227,8 @@ void func_0000CCAC(void) {
 
     temp_s0 = D_0001E278;
     if (temp_s0 != 0) {
-        _ZN3paf6ModuleD1Ev(temp_s0);
-        _ZdlPv(temp_s0);
+        ((paf::Module *) (temp_s0))->paf::Module::~Module();
+        operator delete((void *) (temp_s0));
         D_0001E278 = 0;
     }
 }
@@ -7407,8 +7407,8 @@ void func_0000D760(void) {
 
     temp_s0 = D_0001E2C4;
     if (temp_s0 != 0) {
-        _ZN3paf6ModuleD1Ev(temp_s0);
-        _ZdlPv(temp_s0);
+        ((paf::Module *) (temp_s0))->paf::Module::~Module();
+        operator delete((void *) (temp_s0));
         D_0001E2C4 = 0;
     }
 }
@@ -7692,8 +7692,8 @@ void func_0000E6E4(void) {
         if (temp_s0 == 0) {
 
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0);
-            _ZdlPv(temp_s0);
+            ((paf::Module *) (temp_s0))->paf::Module::~Module();
+            operator delete((void *) (temp_s0));
         }
         D_000264D8 = 0;
         func_000033B4(0x02000000, 0);
@@ -7713,8 +7713,8 @@ void func_0000E6E4(void) {
         if (temp_s0 == 0) {
 
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0);
-            _ZdlPv(temp_s0);
+            ((paf::Module *) (temp_s0))->paf::Module::~Module();
+            operator delete((void *) (temp_s0));
         }
         D_00024F48 = 0;
         func_000033B4(0x02000000, 0);
@@ -7728,8 +7728,8 @@ void func_0000E6E4(void) {
 
     temp_s0 = D_00020708;
     if (temp_s0 != 0) {
-        _ZN3paf6ModuleD1Ev(temp_s0);
-        _ZdlPv(temp_s0);
+        ((paf::Module *) (temp_s0))->paf::Module::~Module();
+        operator delete((void *) (temp_s0));
         D_00020708 = 0;
     }
 }
@@ -8032,7 +8032,7 @@ void func_000092D8(void *arg0) {
     s32 temp_a0;
 
     func_00000490();
-    _ZN3vsh12BusyIcon_IncEv();
+    vsh::BusyIcon_Inc();
     func_00002C90(0);
     temp_a0 = func_00008A58();
     D_00013160 = M2C_FIELD(arg0, s32 *, 0x1D0);
@@ -8179,7 +8179,7 @@ void func_00009428(void *arg0) {
     func_00005C24(0);
     func_00002C90(0);
     func_00000490();
-    _ZN3vsh12BusyIcon_IncEv();
+    vsh::BusyIcon_Inc();
     D_00013174 = M2C_FIELD(arg0, s32 *, 0x1D0);
     func_000014D4(func_000093F4(), &D_00013174, (s32) &func_00009490);
 }
@@ -8324,8 +8324,8 @@ void func_0000F190(void) {
         if (temp_s0 == 0) {
 
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0);
-            _ZdlPv(temp_s0);
+            ((paf::Module *) (temp_s0))->paf::Module::~Module();
+            operator delete((void *) (temp_s0));
         }
         D_00026524 = 0;
         func_000033B4(0x02000000, 0);
@@ -8345,8 +8345,8 @@ void func_0000F190(void) {
         if (temp_s0 == 0) {
 
         } else {
-            _ZN3paf6ModuleD1Ev(temp_s0);
-            _ZdlPv(temp_s0);
+            ((paf::Module *) (temp_s0))->paf::Module::~Module();
+            operator delete((void *) (temp_s0));
         }
         D_00024F94 = 0;
         func_000033B4(0x02000000, 0);
@@ -8362,8 +8362,8 @@ void func_0000F190(void) {
 
     temp_s0 = D_00020754;
     if (temp_s0 != 0) {
-        _ZN3paf6ModuleD1Ev(temp_s0);
-        _ZdlPv(temp_s0);
+        ((paf::Module *) (temp_s0))->paf::Module::~Module();
+        operator delete((void *) (temp_s0));
         D_00020754 = 0;
     }
 }
@@ -8465,7 +8465,7 @@ void func_00010494(s32 arg0) {
     } else {
         temp_v0 = func_00010430();
         if (temp_v0 != 0) {
-            _ZN3paf4View9PlaySoundEPKc(temp_v0, arg0);
+            ((paf::View *) (temp_v0))->paf::View::PlaySound((char const*) (arg0));
         }
     }
 }
@@ -8755,7 +8755,7 @@ void func_0000A0B4(void *arg0) {
     func_00005C24(0);
     func_00002C90(0);
     func_00000490();
-    _ZN3vsh12BusyIcon_IncEv();
+    vsh::BusyIcon_Inc();
     D_00013188 = M2C_FIELD(arg0, s32 *, 0x1D0);
     func_000011F0(D_00013184, &D_00013188, (s32) &func_0000A118);
 }
@@ -8839,8 +8839,8 @@ void func_00015BF8(void) {
 
     temp_s0 = D_00026570;
     if (temp_s0 != 0) {
-        _ZN3paf6ModuleD1Ev(temp_s0);
-        _ZdlPv(temp_s0);
+        ((paf::Module *) (temp_s0))->paf::Module::~Module();
+        operator delete((void *) (temp_s0));
         D_00026570 = 0;
     }
 }
@@ -8852,8 +8852,8 @@ void func_00015BF8(void) {
 
     temp_s0 = D_00024FE0;
     if (temp_s0 != 0) {
-        _ZN3paf6ModuleD1Ev(temp_s0);
-        _ZdlPv(temp_s0);
+        ((paf::Module *) (temp_s0))->paf::Module::~Module();
+        operator delete((void *) (temp_s0));
         D_00024FE0 = 0;
     }
 }
@@ -10270,7 +10270,7 @@ void func_00015004(s32 arg0) {
     void *temp_v0;
 
     func_00000374(1);
-    temp_v0 = _ZNK3paf4View12GetInterfaceEi(arg0, 1);
+    temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
     if (temp_v0 != NULL) {
         M2C_FIELD(temp_v0, M2C_UNK (**)(M2C_UNK *, M2C_UNK), 4)(&func_00014FB8, 0);
     }
@@ -10296,8 +10296,8 @@ void func_0001509C(void) {
     if (temp_s0 == 0) {
 
     } else {
-        _ZN3paf6ModuleD1Ev(temp_s0);
-        _ZdlPv(temp_s0);
+        ((paf::Module *) (temp_s0))->paf::Module::~Module();
+        operator delete((void *) (temp_s0));
     }
     D_0001FEE8 = 0;
     func_0000CF24((s32) &D_0001CECC);
@@ -10313,8 +10313,8 @@ void func_0001509C(void) {
     if (temp_s0 == 0) {
 
     } else {
-        _ZN3paf6ModuleD1Ev(temp_s0);
-        _ZdlPv(temp_s0);
+        ((paf::Module *) (temp_s0))->paf::Module::~Module();
+        operator delete((void *) (temp_s0));
     }
     D_0001E3FC = 0;
     func_0000CF24((s32) &D_0001CECC);
@@ -10391,7 +10391,7 @@ void func_00018974(s32 arg0) {
     void *temp_v0;
 
     func_00002698(1);
-    temp_v0 = _ZNK3paf4View12GetInterfaceEi(arg0, 1);
+    temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
     if (temp_v0 != NULL) {
         func_00003388(0x10000, 0);
         M2C_FIELD(temp_v0, M2C_UNK (**)(M2C_UNK *, M2C_UNK), 4)(&func_00018928, 0);
@@ -10411,7 +10411,7 @@ void func_00018974(s32 arg0) {
     struct Unk_func_00018974_temp_v0 *temp_v0;
 
     func_00002698(1);
-    temp_v0 = _ZNK3paf4View12GetInterfaceEi(arg0, 1);
+    temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
     if (temp_v0 != NULL) {
         temp_v0->unk4(&func_00018928, 0);
     }
@@ -10434,8 +10434,8 @@ void func_000189F4(void) {
     if (temp_s0 == 0) {
 
     } else {
-        _ZN3paf6ModuleD1Ev(temp_s0);
-        _ZdlPv(temp_s0);
+        ((paf::Module *) (temp_s0))->paf::Module::~Module();
+        operator delete((void *) (temp_s0));
     }
     D_000266D4 = 0;
     func_00003E5C((s32) &D_0001F384);
@@ -10452,8 +10452,8 @@ void func_000189F4(void) {
     if (temp_s0 == 0) {
 
     } else {
-        _ZN3paf6ModuleD1Ev(temp_s0);
-        _ZdlPv(temp_s0);
+        ((paf::Module *) (temp_s0))->paf::Module::~Module();
+        operator delete((void *) (temp_s0));
     }
     D_00025144 = 0;
     func_00003E5C((s32) &D_0001F384);
@@ -10469,8 +10469,8 @@ void func_000189F4(void) {
     if (temp_s0 == 0) {
 
     } else {
-        _ZN3paf6ModuleD1Ev(temp_s0);
-        _ZdlPv(temp_s0);
+        ((paf::Module *) (temp_s0))->paf::Module::~Module();
+        operator delete((void *) (temp_s0));
     }
     D_0002097C = 0;
     func_000100AC((s32) &D_0001F384);
@@ -10541,7 +10541,7 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000CAFC);
 
 #if FW_VERSION == 100
 s32 func_0000CAFC(void) {
-    _ZN3paf4View12PageCloseAllEv(D_000131C0);
+    ((paf::View *) (D_000131C0))->paf::View::PageCloseAll();
     D_000131C0 = 0;
     return 0;
 }
