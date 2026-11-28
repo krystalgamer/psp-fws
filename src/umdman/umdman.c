@@ -8230,18 +8230,35 @@ void sceUmdManGetIntrStateFlag(void) {
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/umdman", func_0000BF5C);
+s32 func_0000BF5C(void) {
+    void *arg = func_00007C24();
+    s32 ret;
+
+    ret = func_0000C01C();
+    if (ret != 0)
+        return ret;
+    ret = sceKernelRegisterIntrHandler(6, 1, func_0000A190, arg, D_0000E900);
+    if (ret < 0)
+        return ret;
+    ret = func_00007184();
+    if (ret != 0)
+        return ret;
+    ret = func_0000BFF0();
+    if (ret != 0)
+        return ret;
+    return sceKernelEnableIntr(6);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_0000BFF0(void) {
-    sceAtaSetIntrStateFlag();
+s32 func_0000BFF0(void) {
+    return sceAtaSetIntrStateFlag();
 }
 #endif
 
 #if FW_VERSION < 150
-void func_0000BFF0(void) {
-    sceKernelRegisterSubIntrHandler(4, 0x18, sceUmdManLeptonAliveOnOff, 0);
+s32 func_0000BFF0(void) {
+    return sceKernelRegisterSubIntrHandler(4, 0x18, sceUmdManLeptonAliveOnOff, 0);
 }
 #endif
 
