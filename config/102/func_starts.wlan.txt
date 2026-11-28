@@ -1,3 +1,4 @@
-// hidden second functions inside func_00008524 / func_0000F984
+// hidden second functions inside func_00008524 / func_0000F984 (/ func_000080E0 before 1.50)
 func_000085CC = 0x000085FC; // type:func
 func_0000CD60 = 0x0000CDA8; // type:func
+func_000081AC = 0x000081DC; // type:func

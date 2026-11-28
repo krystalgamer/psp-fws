@@ -2964,10 +2964,27 @@ void func_0000806C(void *arg0) {
         func_000067B8(temp_s1, arg0);
     }
 }
+
+s32 func_000080E0(SceWlanMac *mac, s32 prio, s32 stack) {
+    sceKernelCancelEventFlag(mac->evfB8, 0, NULL);
+    if (mac->thread == 0)
+        mac->thread = sceKernelCreateThread(D_00018DE4, func_000071F8, prio, stack, 0x200001, NULL);
+    if (mac->thread < 0) {
+        mac->thread = 0;
+        return -1;
+    }
+    if (sceKernelStartThread(mac->thread, 4, &mac) < 0)
+        return -1;
+    return mac->thread;
+}
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/wlan", func_000080E0);
+#endif
+
+#if FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/wlan", func_000081AC);
 #endif
 
 #if FW_VERSION < 152
