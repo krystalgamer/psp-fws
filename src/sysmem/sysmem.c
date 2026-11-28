@@ -10,6 +10,29 @@
 #include "k1.h"
 #include "sysmem_decls.h"
 
+/* The SCE assert macro passes __FILE__ / __FUNCTION__ to an inline helper: the inlined arguments are
+   shared pseudos, so the strings end up in callee-saved registers loaded in the prologue. */
+static inline void protectionAssert(s32 ok, const char *file, const char *func, s32 line) {
+    if (!ok) {
+        Kprintf("Assertion failed at %s:%s:%04d\n", file, func, line);
+        sceKernelAssert(ok, 0);
+    }
+}
+
+static inline void heapAssert(s32 ok, const char *file, const char *func, s32 line) {
+    if (!ok) {
+        Kprintf(D_0000AB40, file, func, line);
+        sceKernelAssert(ok, 0);
+    }
+}
+
+static inline void partitionAssert(s32 ok, const char *file, const char *func, s32 line) {
+    if (!ok) {
+        Kprintf(D_0000AEE4, file, func, line);
+        sceKernelAssert(ok, 0);
+    }
+}
+
 #if FW_VERSION < 150
 void HeapInit(void) {
     if (sceKernelCreateUIDtype("SceSysmemHeap", sizeof(SceSysmemHeap), g_HeapFuncs, NULL, &g_HeapType) != 0) {
@@ -146,7 +169,21 @@ INCLUDE_ASM("nonmatchings/sysmem", _FreeHeapMemory);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysmem", func_0000038C);
+void _DeleteHeap(SceSysmemHeap *heap) {
+    SceSysmemHeapBlock *first = heap->firstBlock;
+    SceSysmemHeapBlock *cur;
+    SceSysmemHeapBlock *next;
+    heapAssert(first != NULL, D_0000AB60, "_DeleteHeap", 172);
+    cur = first->next;
+    while (cur != first) {
+        ((SceSysmemLowheap *)(cur + 1))->addr = 0;
+        next = cur->next;
+        heapAssert(_FreePartitionMemory(cur) == 0, D_0000AB60, "_DeleteHeap", 178);
+        cur = next;
+    }
+    ((SceSysmemLowheap *)(first + 1))->addr = 0;
+    heapAssert(_FreePartitionMemory(first) == 0, D_0000AB60, "_DeleteHeap", 182);
+}
 #endif
 
 #if FW_VERSION >= 280 && FW_VERSION < 350
@@ -398,7 +435,7 @@ INCLUDE_ASM("nonmatchings/sysmem", func_00000C08);
 s32 func_00000E18(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
     SceSysmemHeap *heap = UID_CB_TO_DATA(uid, g_HeapType, SceSysmemHeap);
     if (heap->firstBlock != NULL) {
-        func_0000038C(heap);
+        _DeleteHeap(heap);
     }
     sceKernelCallUIDObjCommonFunction(uid, uidWithFunc, funcId, ap);
     return uid->uid;
@@ -975,7 +1012,7 @@ u32 func_00001CC0(SceUID id) {
         return 0;
     }
     blk = UID_CB_TO_DATA(uid, g_MemBlockType, SceSysmemMemoryBlock);
-    return blk->addr;
+    return (u32)blk->addr;
 }
 
 u32 func_00001D10(SceUID id) {
@@ -992,7 +1029,7 @@ SceUID func_00001D60(u32 addr) {
     SceSysmemUidCB *cur;
     for (cur = g_MemBlockType->PARENT0; cur != g_MemBlockType; cur = cur->PARENT0) {
         SceSysmemMemoryBlock *blk = UID_CB_TO_DATA(cur, g_MemBlockType, SceSysmemMemoryBlock);
-        if (addr >= blk->addr && addr < blk->addr + blk->size) {
+        if (addr >= (u32)blk->addr && addr < (u32)blk->addr + blk->size) {
             return cur->uid;
         }
     }
@@ -1128,7 +1165,7 @@ s32 sceKernelSizeLockMemoryBlock(SceUID id) {
         return ret;
     }
     blk = UID_CB_TO_DATA(uid, g_MemBlockType, SceSysmemMemoryBlock);
-    seg = AddrToSeg(blk->part, blk->addr);
+    seg = AddrToSeg(blk->part, (u32)blk->addr);
     seg->word8 |= 2;
     resumeIntr(oldIntr);
     return 0;
@@ -1331,7 +1368,7 @@ s32 sceKernelQueryMemoryBlockInfo(SceUID id, SceSysmemMemoryBlockInfo *info) {
         return ret;
     }
     blk = UID_CB_TO_DATA(uid, g_MemBlockType, SceSysmemMemoryBlock);
-    seg = AddrToSeg(blk->part, blk->addr);
+    seg = AddrToSeg(blk->part, (u32)blk->addr);
     {
         u32 used = seg->used;
         u32 locked = seg->sizeLocked;
@@ -1364,7 +1401,7 @@ u32 sceKernelGetBlockHeadAddr(SceUID id) {
     addr = 0;
     if (sceKernelGetUIDcontrolBlockWithType(id, g_MemBlockType, &uid) == 0) {
         SceSysmemMemoryBlock *blk = UID_CB_TO_DATA(uid, g_MemBlockType, SceSysmemMemoryBlock);
-        addr = blk->addr;
+        addr = (u32)blk->addr;
     }
     resumeIntr(oldIntr);
     return addr;
@@ -1447,9 +1484,19 @@ INCLUDE_ASM("nonmatchings/sysmem", func_00003EE0);
 INCLUDE_ASM("nonmatchings/sysmem", func_00003F68);
 #endif
 
+#if FW_VERSION < 201
+s32 func_00004350(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+    SceSysmemMemoryBlock *blk;
+    sceKernelCallUIDObjCommonFunction(uid, uidWithFunc, funcId, ap);
+    blk = UID_CB_TO_DATA(uid, g_MemBlockType, SceSysmemMemoryBlock);
+    blk->size = 0;
+    blk->addr = NULL;
+    blk->part = NULL;
+    return uid->uid;
+}
+#else
 INCLUDE_ASM("nonmatchings/sysmem", func_00004350);
 
-#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/sysmem", func_00004398);
 #endif
 
@@ -1464,8 +1511,8 @@ INCLUDE_ASM("nonmatchings/sysmem", func_0000421C);
 #if FW_VERSION < 150
 s32 func_00003D50(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
     SceSysmemMemoryBlock *blk = UID_CB_TO_DATA(uid, g_MemBlockType, SceSysmemMemoryBlock);
-    if (blk->addr != 0) {
-        s32 ret = _FreePartitionMemory((void *)blk->addr);
+    if (blk->addr != NULL) {
+        s32 ret = _FreePartitionMemory(blk->addr);
         if (ret != 0) {
             return ret;
         }
@@ -1757,7 +1804,25 @@ void func_000043DC(void) {
 
 INCLUDE_ASM("nonmatchings/sysmem", func_00004498);
 
-INCLUDE_ASM("nonmatchings/sysmem", func_00004550);
+s32 PartitionProtectInit(SceSysmemMemoryPartition *part) {
+    s32 i;
+    u32 start;
+    s32 count;
+    protectionAssert(part != NULL, "protection.c", "PartitionProtectInit", 163);
+    protectionAssert((part->addr & 0x3FFFF) == 0, "protection.c", "PartitionProtectInit", 164);
+    start = part->addr >> 18;
+    count = part->size >> 18;
+    for (i = 0; i < count; i++) {
+        s32 idx = start + i;
+        if (idx / 8 < 4) {
+            ((volatile u32 *)0xBC000000)[idx / 8] |= (part->attr & 0xF) << (idx * 4);
+        } else if ((part->attr & 0xF) != 0xF) {
+            protectionAssert(0, "protection.c", "PartitionProtectInit", 176);
+            return 0x80020001;
+        }
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201

@@ -246,3 +246,4 @@ g_MemInfo_partList = 0x0000CD7C;
 sceKernelAllocPartitionMemoryForUser = 0x00002190; // type:func
 AddrToCB = 0x0000109C; // type:func
 _freeSysMemory = 0x000037AC; // type:func
+_DeleteHeap = 0x0000038C; // type:func
