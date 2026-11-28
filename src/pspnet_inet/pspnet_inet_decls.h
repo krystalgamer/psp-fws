@@ -899,7 +899,12 @@ struct ipqent {
     struct mbuf *ipqe_m;            /* 0x0C */
     u8 ipqe_mff;                    /* 0x10 */
     struct { struct ipqent *le_next; struct ipqent **le_prev; } ipqe_timeq; /* 0x14 */
+    u32 ipqe_seq;                   /* 0x1C TCP reassembly */
+    u32 ipqe_len;                   /* 0x20 */
+    u32 ipqe_flags;                 /* 0x24 */
 };
+typedef char chk_ipqent[(sizeof(struct ipqent) == 0x28) ? 1 : -1];
+struct ipqehead { struct ipqent *lh_first; };
 
 /* struct tcpcb (NetBSD 1.5 tcp_var.h; SCE timers hold absolute pfslowtimo ticks) */
 #define TCPT_NTIMERS 4
@@ -960,7 +965,7 @@ struct tcpcb {
     u32 ts_recent;              /* 0x9C */
     u32 ts_recent_age;          /* 0xA0 */
     u32 last_ack_sent;          /* 0xA4 */
-    void *timeq;                /* 0xA8 LIST_HEAD */
+    struct ipqent *timeq;       /* 0xA8 LIST_HEAD */
     s32 t_mtudisc;              /* 0xAC */
     struct { struct syn_cache *lh_first; } t_sc; /* 0xB0 */
 };
@@ -1142,6 +1147,12 @@ struct inpcbtable {
     *(elm)->field.le_prev = (elm)->field.le_next; \
 } while (0)
 #define LIST_INIT(head) do { (head)->lh_first = NULL; } while (0)
+#define LIST_INSERT_AFTER(listelm, elm, field) do { \
+    if (((elm)->field.le_next = (listelm)->field.le_next) != NULL) \
+        (listelm)->field.le_next->field.le_prev = &(elm)->field.le_next; \
+    (listelm)->field.le_next = (elm); \
+    (elm)->field.le_prev = &(listelm)->field.le_next; \
+} while (0)
 #define LIST_FIRST(head) ((head)->lh_first)
 #define LIST_NEXT(elm, field) ((elm)->field.le_next)
 #define TAILQ_INIT(head) do { \
@@ -2402,6 +2413,7 @@ void func_0001A8AC(void);
 void func_0001AA20(struct Unk_func_0001AA20_0 *arg0);
 void func_0001C208(void);
 void func_0001C57C(struct Unk_func_0001C57C_0 *arg0, s16 arg1);
+s32 func_0001D258(struct tcpcb *tp, struct tcphdr *th, struct mbuf *m, s32 *tlen);
 void func_0001F088(struct tcpcb *tp, u8 *cp, s32 cnt, struct tcphdr *th, struct tcp_opt_info *oi);
 void func_0001F3B0(struct tcpcb *tp, s16 rtt);
 s32 func_00020A20(struct tcpcb *tp, struct tcphdr *th);
@@ -2606,6 +2618,7 @@ s32 sceNetInetTerm(void);
 char *sceNetInet_lib_2595064C(struct in_addr in);
 struct ifqueue *sceNetInet_lib_D7928A6D(void);
 void sceNetMAdj(struct mbuf *mp, s32 req_len);
+void sceNetMCat(struct mbuf *m, struct mbuf *n);
 void sceNetMCopyback(struct mbuf *m0, s32 off, s32 len, char *cp);
 s32 sceNetMCopydata(struct mbuf *m, s32 off, s32 len, void *cp);
 struct mbuf *sceNetMCopym(struct mbuf *m, s32 off, s32 len, s32 wait);

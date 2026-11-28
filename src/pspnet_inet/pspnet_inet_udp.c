@@ -960,7 +960,168 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_udp", func_0001C764);
 #endif
 
 #if FW_VERSION < 151
-INCLUDE_ASM("nonmatchings/pspnet_inet_udp", func_0001D258);
+s32 func_0001D258(struct tcpcb *tp, struct tcphdr *th, struct mbuf *m, s32 *tlen)
+{
+	struct ipqent *p, *q, *nq, *tiqe = NULL;
+	struct socket *so = NULL;
+	int pkt_flags;
+	tcp_seq pkt_seq;
+	unsigned pkt_len;
+	unsigned long rcvpartdupbyte = 0;
+	unsigned long rcvoobyte;
+
+	if (tp->t_inpcb)
+		so = tp->t_inpcb->inp_socket;
+
+
+	if (th == 0)
+		goto present;
+
+	rcvoobyte = *tlen;
+
+	pkt_seq = th->th_seq;
+	pkt_len = *tlen;
+	pkt_flags = th->th_flags;
+
+	for (p = NULL, q = tp->segq; q != NULL; q = nq) {
+		nq = q->ipqe_q.le_next;
+
+		if (q->ipqe_seq + q->ipqe_len == pkt_seq) {
+			pkt_len += q->ipqe_len;
+			pkt_flags |= q->ipqe_flags;
+			pkt_seq = q->ipqe_seq;
+			sceNetMCat(q->ipqe_m, m);
+			m = q->ipqe_m;
+			goto free_ipqe;
+		}
+
+		if (SEQ_LT(q->ipqe_seq + q->ipqe_len, pkt_seq)) {
+			p = q;
+			continue;
+		}
+
+		if (SEQ_GT(q->ipqe_seq, pkt_seq + pkt_len))
+			break;
+
+		if (SEQ_LEQ(q->ipqe_seq, pkt_seq) &&
+		    SEQ_GEQ(q->ipqe_seq + q->ipqe_len, pkt_seq + pkt_len)) {
+			tcp_stat.tcps_rcvduppack++;
+			tcp_stat.tcps_rcvdupbyte += pkt_len;
+			sceNetMFreem(m);
+			if (tiqe != NULL)
+				sceNetFreeInternal(tiqe);
+			return (0);
+		}
+
+		if (SEQ_GEQ(q->ipqe_seq, pkt_seq) &&
+		    SEQ_LEQ(q->ipqe_seq + q->ipqe_len, pkt_seq + pkt_len)) {
+			rcvpartdupbyte += q->ipqe_len;
+			sceNetMFreem(q->ipqe_m);
+			goto free_ipqe;
+		}
+
+		if (SEQ_LT(q->ipqe_seq, pkt_seq)
+		    && SEQ_GT(q->ipqe_seq + q->ipqe_len, pkt_seq))  {
+			int overlap = q->ipqe_seq + q->ipqe_len - pkt_seq;
+			sceNetMAdj(m, overlap);
+			rcvpartdupbyte += overlap;
+			sceNetMCat(q->ipqe_m, m);
+			m = q->ipqe_m;
+			pkt_seq = q->ipqe_seq;
+			pkt_len += q->ipqe_len - overlap;
+			rcvoobyte -= overlap;
+			goto free_ipqe;
+		}
+
+		if (SEQ_GT(q->ipqe_seq, pkt_seq)
+		    && SEQ_LT(q->ipqe_seq, pkt_seq + pkt_len))  {
+			int overlap = pkt_seq + pkt_len - q->ipqe_seq;
+			sceNetMAdj(m, -overlap);
+			pkt_len -= overlap;
+			rcvpartdupbyte += overlap;
+			rcvoobyte -= overlap;
+		}
+
+		if (q->ipqe_seq == pkt_seq + pkt_len) {
+			pkt_len += q->ipqe_len;
+			pkt_flags |= q->ipqe_flags;
+			sceNetMCat(m, q->ipqe_m);
+			LIST_REMOVE(q, ipqe_q);
+			LIST_REMOVE(q, ipqe_timeq);
+			if (tiqe == NULL) {
+			    tiqe = q;
+			} else {
+			    sceNetFreeInternal(q);
+			}
+			break;
+		}
+
+		if (SEQ_LEQ(q->ipqe_seq, pkt_seq))
+			p = q;
+
+		continue;
+
+	  free_ipqe:
+		LIST_REMOVE(q, ipqe_q);
+		LIST_REMOVE(q, ipqe_timeq);
+		if (tiqe == NULL) {
+		    tiqe = q;
+		} else {
+		    sceNetFreeInternal(q);
+		}
+	}
+
+	if (tiqe == NULL) {
+		tiqe = sceNetMallocInternal(sizeof(struct ipqent));
+		if (tiqe == NULL) {
+			tcp_stat.tcps_rcvmemdrop++;
+			sceNetMFreem(m);
+			return (0);
+		}
+	}
+
+	tcp_stat.tcps_rcvoopack++;
+	tcp_stat.tcps_rcvoobyte += rcvoobyte;
+	if (rcvpartdupbyte) {
+	    tcp_stat.tcps_rcvpartduppack++;
+	    tcp_stat.tcps_rcvpartdupbyte += rcvpartdupbyte;
+	}
+
+	tiqe->ipqe_m = m;
+	tiqe->ipqe_seq = pkt_seq;
+	tiqe->ipqe_len = pkt_len;
+	tiqe->ipqe_flags = pkt_flags;
+	if (p == NULL) {
+		LIST_INSERT_HEAD((struct ipqehead *)&tp->segq, tiqe, ipqe_q);
+	} else {
+		LIST_INSERT_AFTER(p, tiqe, ipqe_q);
+	}
+
+	LIST_INSERT_HEAD((struct ipqehead *)&tp->timeq, tiqe, ipqe_timeq);
+
+present:
+
+	if (TCPS_HAVEESTABLISHED(tp->t_state) == 0)
+		return (0);
+	q = tp->segq;
+	if (q == NULL || q->ipqe_seq != tp->rcv_nxt)
+		return (0);
+	if (tp->t_state == TCPS_SYN_RECEIVED && q->ipqe_len)
+		return (0);
+
+	tp->rcv_nxt += q->ipqe_len;
+	pkt_flags = q->ipqe_flags & TH_FIN;
+
+	LIST_REMOVE(q, ipqe_q);
+	LIST_REMOVE(q, ipqe_timeq);
+	if (so->so_state & SS_CANTRCVMORE)
+		sceNetMFreem(q->ipqe_m);
+	else
+		sbappend(&so->so_rcv, q->ipqe_m);
+	sceNetFreeInternal(q);
+	sorwakeup(so);
+	return (pkt_flags);
+}
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_udp", func_0001D85C);
 #endif
