@@ -774,17 +774,13 @@ s32 add_drive_name(char *buf, const char *name, s32 unit) {
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/fatmsmod", add_drive_name);
-#endif
-
-#if FW_VERSION == 102
 s32 add_drive_name(char *buf, const char *name, s32 unit) {
     if (unit != 0) {
         return 0x80020001;
     }
-    if (g_mountInfo.unit != 0) {
-        Kprintf("prfile_mod.c:%s:unit No Fail\n", "add_drive_name");
-        return 0x80020001;
+    if (strlen(name) > 0x400) {
+        Kprintf("prfile_mod.c:%s:over name len\n", "add_drive_name");
+        return 0x80010016;
     }
     buf[0] = 'A';
     buf[1] = ':';
@@ -801,6 +797,7 @@ INCLUDE_ASM("nonmatchings/fatmsmod", prErr);
 #if FW_VERSION >= 201 && FW_VERSION < 282
 /* the C string rodata before this ends unaligned */
 __asm__(".section .rodata\n.align 2\n.section .text");
+
 INCLUDE_RODATA("nonmatchings/fatmsmod", D_00023A20);
 #endif
 
@@ -850,7 +847,9 @@ s32 check_heap_alive(FatmsPrivate *priv) {
     }
     return -1;
 }
+#endif
 
+#if FW_VERSION < 103
 s32 add_drive_name(char *buf, const char *name, s32 unit) {
     if (unit != 0) {
         return 0x80020001;
@@ -869,9 +868,25 @@ s32 add_drive_name(char *buf, const char *name, s32 unit) {
 
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/fatmsmod", func_0000058C);
-
-INCLUDE_ASM("nonmatchings/fatmsmod", add_drive_name);
 #endif
+
+#if FW_VERSION >= 282
+s32 add_drive_name(char *buf, const char *name, s32 unit) {
+    if (unit != 0) {
+        return 0x80020001;
+    }
+    if (strlen(name) > 0x400) {
+        Kprintf("prfile_mod.c:%s:over name len\n", "add_drive_name");
+        return 0x80010016;
+    }
+    buf[0] = 'A';
+    buf[1] = ':';
+    buf[2] = '\0';
+    strcat(buf, name);
+    return 0;
+}
+#endif
+
 
 #if FW_VERSION < 150 || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/fatmsmod", prErr);
@@ -882,6 +897,8 @@ INCLUDE_ASM("nonmatchings/fatmsmod", func_000009A0);
 #endif
 
 #if FW_VERSION >= 282
+/* the C string rodata before this ends unaligned */
+__asm__(".section .rodata\n.align 2\n.section .text");
 INCLUDE_RODATA("nonmatchings/fatmsmod", D_00023B74);
 
 INCLUDE_ASM("nonmatchings/fatmsmod", func_000007E4);
