@@ -7,7 +7,7 @@ s32 func_00065F80(s32 arg0, s32 arg1) {
 
     var_v0 = 1;
     if (D_000E1270 != arg1) {
-        var_v0 = _ZNK3paf8PhWidget9IsInheritEPKc(arg0, arg1);
+        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }
@@ -32,7 +32,7 @@ void func_0006617C(M2C_UNK **arg0) {
 void func_000661A4(M2C_UNK **arg0) {
     *arg0 = &D_000D8E30;
     _ZN3paf8PhWidgetD2Ev((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 s32 func_000661DC(s32 arg0, s32 arg1) {
@@ -40,7 +40,7 @@ s32 func_000661DC(s32 arg0, s32 arg1) {
 
     var_v0 = 1;
     if (D_000E1274 != arg1) {
-        var_v0 = _ZNK3paf8PhWidget9IsInheritEPKc(arg0, arg1);
+        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }
@@ -96,7 +96,7 @@ void func_00066450(struct Unk_func_00066450_0 *arg0) {
     arg0->unk0 = &D_000D8F40;
     sceKernelDeleteSema(arg0->unk370);
     _ZN3paf8PhWidgetD2Ev((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00066494);
@@ -151,7 +151,7 @@ s32 func_000669F4(s32 arg0, s32 arg1) {
 
     var_v0 = 1;
     if (D_000E1278 != arg1) {
-        var_v0 = _ZNK3paf8PhWidget9IsInheritEPKc(arg0, arg1);
+        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }
@@ -226,8 +226,8 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067230);
 
 #if FW_VERSION < 250
 s32 func_000672AC(s32 arg0, s32 arg1) {
-    _ZN3paf9PhHandler17HandleSystemEventEPNS_7PhEventE(arg0, arg1);
-    _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg0, 0x80004, arg1);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::HandleSystemEvent((paf::PhEvent*) (arg1));
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::DoCallBack(0x80004, (paf::PhEvent*) (arg1));
     return 1;
 }
 #endif
@@ -238,8 +238,8 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_000672AC);
 
 #if FW_VERSION == 282
 s32 func_000672AC(s32 arg0, M2C_UNK arg1) {
-    _ZN3paf9PhHandler17HandleSystemEventEPNS_7PhEventE(arg0, arg1);
-    _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg0, 0x80005, arg1);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::HandleSystemEvent((paf::PhEvent*) (arg1));
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::DoCallBack(0x80005, (paf::PhEvent*) (arg1));
     return 1;
 }
 #endif
@@ -263,7 +263,7 @@ s32 func_00067564(s32 arg0, s32 arg1) {
 
     var_v0 = 1;
     if (D_000E127C != arg1) {
-        var_v0 = _ZNK3paf8PhWidget9IsInheritEPKc(arg0, arg1);
+        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }
@@ -298,7 +298,7 @@ void func_00067728(M2C_UNK **arg0) {
 void func_00067750(M2C_UNK **arg0) {
     *arg0 = &D_000D9150;
     _ZN3paf8PhWidgetD2Ev((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 #if FW_VERSION < 282
@@ -338,7 +338,7 @@ s32 func_00067C4C(s32 arg0, s32 arg1) {
 
     var_v0 = 1;
     if (D_000E1280 != arg1) {
-        var_v0 = _ZNK3paf8PhWidget9IsInheritEPKc(arg0, arg1);
+        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }
@@ -425,7 +425,7 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00068728);
 
 s32 func_000689C4(struct Unk_func_0005D398_0 *arg0, struct Unk_func_0005D398_1 *arg1) {
     if (((u32) (arg1->unk8 - 1) >= 4U) || (arg0->unk331 == 0) || (arg0->unk1EC != 5)) {
-        _ZN3paf8PhWidget22HandleFocusSwitchEventEPNS_7PhEventE(arg0, arg1);
+        ((paf::PhWidget *) (arg0))->paf::PhWidget::HandleFocusSwitchEvent((paf::PhEvent*) (arg1));
     }
     arg0->unk334 = 0;
     return 0;
@@ -580,7 +580,7 @@ s32 func_00069D18(s32 arg0, s32 arg1) {
 
     var_v0 = 1;
     if (D_000E1284 != arg1) {
-        var_v0 = _ZNK3paf8PhWidget9IsInheritEPKc(arg0, arg1);
+        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }
@@ -622,7 +622,7 @@ void func_0006A0D0(struct Unk_func_0006A0D0_0 *arg0, s32 arg1, s32 arg2) {
 
 void func_0006A0F4(struct Unk_func_0006A0F4_0 *arg0, s32 arg1, s32 arg2) {
     arg0->unk334 = 1;
-    _ZN3paf8PhWidget8SetStyleEii(arg0, arg1, arg2);
+    ((paf::PhWidget *) (arg0))->paf::PhWidget::SetStyle((int) (arg1), (int) (arg2));
 }
 
 void func_0006A118(struct Unk_func_0006A118_0 *arg0) {

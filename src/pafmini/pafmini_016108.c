@@ -134,6 +134,6 @@ void func_00018138(M2C_UNK **arg0) {
 void func_00018160(M2C_UNK **arg0) {
     *arg0 = &D_000D1DD0;
     _ZN14Class_000FF5D8D2Ev((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif

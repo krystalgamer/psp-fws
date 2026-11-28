@@ -13,6 +13,10 @@ extern "C" {
 
 #ifdef __cplusplus
 class vec4;
+#endif
+
+#ifdef __cplusplus
+class vec4;
 class psjsvector;
 class psjsstring_impl;
 class psjsstring;
@@ -105,6 +109,7 @@ class Cond {
 public:
     s32 Wait();
     void Notify();
+    ~Cond();
 };
 }
 namespace paf {
@@ -173,6 +178,10 @@ public:
     s32 HandleCommandEvent(paf::PhEvent*);
     s32 PauseTimerAll();
     s32 StartTimerAll();
+    int DoCallBack(int, paf::PhEvent*);
+    int HandleKeycodeEvent(paf::PhEvent*);
+    int HandleSystemEvent(paf::PhEvent*);
+    int KillTimerCB(int);
 };
 }
 namespace paf {
@@ -204,6 +213,7 @@ namespace paf {
 class PhList {
 public:
     void Redraw();
+    int SetItemNum(int);
 };
 }
 namespace paf {
@@ -287,6 +297,7 @@ namespace paf {
 class PhSpin {
 public:
     s32 WidgetType();
+    int SetSelected(int);
 };
 }
 namespace paf {
@@ -346,6 +357,8 @@ public:
     s32 WidgetType();
     s32 SetItemNum(int);
     s32 SetKeyMask(int);
+    int FocusIn(float);
+    int Redraw(int);
 };
 }
 namespace paf {
@@ -3809,9 +3822,7 @@ void _ZN3paf8PhScroll15SetShadowRenderEPNS_9PhSRenderE(struct Unk_scePaf_C07B716
 s32 _ZN3paf8PhWidget10WidgetTypeEv(void);
 M2C_UNK _ZN3paf8PhWidget11UpdateStateEv(void *self);
 s32 _ZN3paf8PhWidget13DestroyWidgetEv(s32);
-void _ZN3paf8PhWidget13UpdateCamerasEv(struct Unk_scePaf_86B41BA3_0 *arg0);
 void _ZN3paf8PhWidget16SetScale_ontimerERK4vec4(struct Unk_scePaf_58BFC2AC_0 *arg0, struct Unk_scePaf_58BFC2AC_1 *arg1);
-s32 _ZN3paf8PhWidget22HandleFocusSwitchEventEPNS_7PhEventE(struct Unk_func_0005D398_0 *arg0, struct Unk_func_0005D398_1 *arg1);
 s32 _ZN3paf8PhWidget7SetAnimEiffiRK4vec4(void *self, s32, float, float, s32, void *);
 M2C_UNK _ZN3paf8PhWidget8GetStyleEiR4vec4(void *self, s32, void *);
 M2C_UNK _ZN3paf8PhWidget8GetStyleEiRb(void *self, s32, bool *);

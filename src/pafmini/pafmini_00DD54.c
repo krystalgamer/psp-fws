@@ -1444,7 +1444,7 @@ void func_0001AC14(s32 **arg0) {
 
         } else {
             func_0001A17C((s32) temp_s0);
-            _ZdlPv(temp_s0);
+            operator delete((void *) (temp_s0));
         }
     }
 }
@@ -3890,7 +3890,7 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN3paf5Image4OpenEPKcPvNS_11ImageFor
 void _ZN3paf5Image4OpenEPvjS1_NS_11ImageFormatE(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *temp_v0;
 
-    temp_v0 = _Znwj(0x10);
+    temp_v0 = ((s32) operator new((unsigned int) (0x10)));
     func_00017A78(temp_v0, arg0, arg1);
     func_00012214((s32) temp_v0, arg2, arg3);
 }
@@ -3903,7 +3903,7 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", scePaf_1BD0E905);
 void scePaf_1BD0E905(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     void *temp_v0;
 
-    temp_v0 = _Znwj(0x24);
+    temp_v0 = ((s32) operator new((unsigned int) (0x24)));
     func_00016DA0(temp_v0, arg0, arg3, arg4);
     func_00012214((s32) temp_v0, arg1, arg2);
 }
@@ -3917,7 +3917,7 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN3paf5Image7OpenGIMEPvj);
 void _ZN3paf5Image7OpenGIMEPvj(s32 arg0, s32 arg1) {
     void *temp_v0;
 
-    temp_v0 = _Znwj(0x10);
+    temp_v0 = ((s32) operator new((unsigned int) (0x10)));
     func_0003D2E8(temp_v0, arg0, arg1);
     func_00012214((s32) temp_v0, 0, 4);
 }
@@ -3927,7 +3927,7 @@ void _ZN3paf5Image7OpenGIMEPvj(s32 arg0, s32 arg1) {
 void _ZN3paf5Image7OpenGIMEPvj(s32 arg0, s32 arg1) {
     void *temp_v0;
 
-    temp_v0 = _Znwj(0x10);
+    temp_v0 = ((s32) operator new((unsigned int) (0x10)));
     func_00017E18(temp_v0, arg0, arg1);
     func_00012214((s32) temp_v0, 0, 6);
 }
@@ -3950,7 +3950,7 @@ s32 paf::Image::Convert32() {
     s32 **temp_v0;
     s32 var_v0;
 
-    temp_v0 = _Znwj(8);
+    temp_v0 = ((s32) operator new((unsigned int) (8)));
     func_000196A0(temp_v0);
     var_v0 = 0;
     if (temp_v0 != NULL) {
@@ -4025,7 +4025,7 @@ s32 paf::Image::Copy() {
     s32 **temp_v0;
     s32 var_v0;
 
-    temp_v0 = _Znwj(8);
+    temp_v0 = ((s32) operator new((unsigned int) (8)));
     func_0001A34C(temp_v0);
     var_v0 = 0;
     if (temp_v0 != NULL) {
@@ -4085,7 +4085,7 @@ s32 paf::Image::CopyWithEdge() {
     s32 **temp_v0;
     s32 var_v0;
 
-    temp_v0 = _Znwj(8);
+    temp_v0 = ((s32) operator new((unsigned int) (8)));
     func_0001A9F8(temp_v0);
     var_v0 = 0;
     if (temp_v0 != NULL) {
@@ -4099,7 +4099,7 @@ s32 paf::Image::Mirror() {
     s32 **temp_v0;
     s32 var_v0;
 
-    temp_v0 = _Znwj(8);
+    temp_v0 = ((s32) operator new((unsigned int) (8)));
     func_00013410(temp_v0);
     var_v0 = 0;
     if (temp_v0 != NULL) {
@@ -4205,7 +4205,7 @@ void func_00014094(M2C_UNK **arg0) {
 
 void func_000140A4(M2C_UNK **arg0) {
     *arg0 = &D_000D1B70;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000140CC);

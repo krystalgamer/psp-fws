@@ -1088,7 +1088,7 @@ INCLUDE_ASM("nonmatchings/pafmini", func_00001118);
 s32 func_00001118(struct Unk_func_00001118_0 *arg0) {
     s32 temp_v0;
 
-    temp_v0 = _Znwj(0x1E4);
+    temp_v0 = ((s32) operator new((unsigned int) (0x1E4)));
     func_00002F4C(temp_v0, arg0->unk8);
     arg0->unk4 = temp_v0;
     return 0;
@@ -1099,7 +1099,7 @@ s32 func_00001118(struct Unk_func_00001118_0 *arg0) {
 s32 func_00001118(struct Unk_func_00001118_0 *arg0) {
     s32 temp_v0;
 
-    temp_v0 = _Znwj(0x1E8);
+    temp_v0 = ((s32) operator new((unsigned int) (0x1E8)));
     func_00002F4C(temp_v0, arg0->unk8);
     arg0->unk4 = temp_v0;
     return 0;
@@ -1110,7 +1110,7 @@ s32 func_00001118(struct Unk_func_00001118_0 *arg0) {
 s32 func_00001118(struct Unk_func_00001118_0 *arg0) {
     s32 temp_v0;
 
-    temp_v0 = _Znwj(0x1D4);
+    temp_v0 = ((s32) operator new((unsigned int) (0x1D4)));
     func_00003AEC(temp_v0, arg0->unk8);
     arg0->unk4 = temp_v0;
     return 0;
@@ -1451,7 +1451,7 @@ void paf::View::PageOpen(char const* cxxp1, int cxxp2, int cxxp3) {
     if (temp_v0 == 0) {
 
     } else if (PAF_Resource_GetPageNodeByID(temp_v0, arg1, &sp0) == 0) {
-        _ZN3paf4View8PageOpenEPvii((s32) arg0, sp0, arg2, arg3);
+        ((paf::View *) ((s32) arg0))->paf::View::PageOpen((void*) (sp0), (int) (arg2), (int) (arg3));
     }
 }
 #endif
@@ -1469,7 +1469,7 @@ void paf::View::PageOpen(char const* cxxp1, int cxxp2, int cxxp3) {
     if (temp_v0 == 0) {
 
     } else if (PAF_Resource_GetPageNodeByID(temp_v0, arg1, &sp0) == 0) {
-        _ZN3paf4View8PageOpenEPvii((s32) arg0, sp0, arg2, arg3);
+        ((paf::View *) ((s32) arg0))->paf::View::PageOpen((void*) (sp0), (int) (arg2), (int) (arg3));
     }
 }
 #endif
@@ -1487,7 +1487,7 @@ void paf::View::PageOpen(char const* cxxp1, int cxxp2, int cxxp3) {
     if (temp_v0 == 0) {
 
     } else if (PAF_Resource_GetPageNodeByID(temp_v0, arg1, &sp0) == 0) {
-        _ZN3paf4View8PageOpenEPvii((s32) arg0, sp0, arg2, arg3);
+        ((paf::View *) ((s32) arg0))->paf::View::PageOpen((void*) (sp0), (int) (arg2), (int) (arg3));
     }
 }
 #endif
@@ -1517,7 +1517,7 @@ void paf::View::PageClose(char const* cxxp1) {
     if (temp_v0 == 0) {
 
     } else if (PAF_Resource_GetPageNodeByID(temp_v0, arg1, &sp0) == 0) {
-        _ZN3paf4View9PageCloseEPv((s32) arg0, sp0);
+        ((paf::View *) ((s32) arg0))->paf::View::PageClose((void*) (sp0));
     }
 }
 #endif
@@ -1533,7 +1533,7 @@ void paf::View::PageClose(char const* cxxp1) {
     if (temp_v0 == 0) {
 
     } else if (PAF_Resource_GetPageNodeByID(temp_v0, arg1, &sp0) == 0) {
-        _ZN3paf4View9PageCloseEPv((s32) arg0, sp0);
+        ((paf::View *) ((s32) arg0))->paf::View::PageClose((void*) (sp0));
     }
 }
 #endif
@@ -1549,7 +1549,7 @@ void paf::View::PageClose(char const* cxxp1) {
     if (temp_v0 == 0) {
 
     } else if (PAF_Resource_GetPageNodeByID(temp_v0, arg1, &sp0) == 0) {
-        _ZN3paf4View9PageCloseEPv((s32) arg0, sp0);
+        ((paf::View *) ((s32) arg0))->paf::View::PageClose((void*) (sp0));
     }
 }
 #endif
@@ -1573,7 +1573,7 @@ void paf::View::PageActivate(char const* cxxp1) {
     if (temp_v0 == 0) {
 
     } else if (PAF_Resource_GetPageNodeByID(temp_v0, arg1, &sp0) == 0) {
-        _ZN3paf4View12PageActivateEPv((s32) arg0, sp0);
+        ((paf::View *) ((s32) arg0))->paf::View::PageActivate((void*) (sp0));
     }
 }
 #endif
@@ -1589,7 +1589,7 @@ void paf::View::PageActivate(char const* cxxp1) {
     if (temp_v0 == 0) {
 
     } else if (PAF_Resource_GetPageNodeByID(temp_v0, arg1, &sp0) == 0) {
-        _ZN3paf4View12PageActivateEPv((s32) arg0, sp0);
+        ((paf::View *) ((s32) arg0))->paf::View::PageActivate((void*) (sp0));
     }
 }
 #endif
@@ -1605,7 +1605,7 @@ void paf::View::PageActivate(char const* cxxp1) {
     if (temp_v0 == 0) {
 
     } else if (PAF_Resource_GetPageNodeByID(temp_v0, arg1, &sp0) == 0) {
-        _ZN3paf4View12PageActivateEPv((s32) arg0, sp0);
+        ((paf::View *) ((s32) arg0))->paf::View::PageActivate((void*) (sp0));
     }
 }
 #endif
@@ -1647,7 +1647,7 @@ void paf::View::PageInactivate(char const* cxxp1) {
     if (temp_v0 == 0) {
 
     } else if (PAF_Resource_GetPageNodeByID(temp_v0, arg1, &sp0) == 0) {
-        _ZN3paf4View14PageInactivateEPv((s32) arg0, sp0);
+        ((paf::View *) ((s32) arg0))->paf::View::PageInactivate((void*) (sp0));
     }
 }
 #endif
@@ -1992,7 +1992,7 @@ void paf::View::PlaySound(char const* cxxp1) {
     if (M2C_FIELD(arg0, u8 *, 0x1D0) == 0) {
 
     } else {
-        temp_v0 = _ZN3paf4View8GetSoundEPKc(arg0, arg1);
+        temp_v0 = ((s32) ((paf::View *) (arg0))->paf::View::GetSound((char const*) (arg1)));
         if (temp_v0 != 0) {
             func_00009D9C(arg0, temp_v0);
         }
@@ -2009,7 +2009,7 @@ void paf::View::PlaySound(char const* cxxp1) {
     if (M2C_FIELD(arg0, u8 *, 0x1D4) == 0) {
 
     } else {
-        temp_v0 = _ZN3paf4View8GetSoundEPKc(arg0, arg1);
+        temp_v0 = ((s32) ((paf::View *) (arg0))->paf::View::GetSound((char const*) (arg1)));
         if (temp_v0 != 0) {
             func_00009D9C(arg0, temp_v0);
         }
@@ -2026,7 +2026,7 @@ void paf::View::PlaySound(char const* cxxp1) {
     if (arg0->unk1C0 == 0) {
 
     } else {
-        temp_v0 = _ZN3paf4View8GetSoundEPKc(arg0, arg1);
+        temp_v0 = ((s32) ((paf::View *) (arg0))->paf::View::GetSound((char const*) (arg1)));
         if (temp_v0 != 0) {
             func_00009D9C(arg0, temp_v0);
         }
@@ -2775,7 +2775,7 @@ void func_0000CA68(M2C_UNK **arg0) {
 
 void func_0000CA78(M2C_UNK **arg0) {
     *arg0 = &D_000D1940;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 void func_0000CAA0(M2C_UNK **arg0) {
@@ -2784,7 +2784,7 @@ void func_0000CAA0(M2C_UNK **arg0) {
 
 void func_0000CAB0(M2C_UNK **arg0) {
     *arg0 = &D_000D1930;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/pafmini", func_0000CAD8);
@@ -2823,12 +2823,12 @@ void func_0000CBA8(struct Unk_func_0000CBA8_0 *arg0) {
 }
 
 void func_0000CBDC(struct Unk_func_0000CBDC_0 *arg0) {
-    _ZN3paf9PhHandler11KillTimerCBEi(arg0->unk4, 0x3039);
+    ((paf::PhHandler *) (arg0->unk4))->paf::PhHandler::KillTimerCB(0x3039);
     if (arg0->unk11 != 0) {
         arg0->unk10 = 1;
     } else if (arg0 != NULL) {
         func_0000CB68(arg0);
-        _ZdlPv(arg0);
+        operator delete((void *) (arg0));
     }
 }
 

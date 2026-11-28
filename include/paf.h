@@ -72,6 +72,9 @@ public:
     int UpdateState();
     int GetChild(int) const;
     int DestroyWidget();
+    int GetStyle(int, int&);
+    int SetAnim(int, float, float, int, vec4 const&);
+    int SetStyle(int, int);
 };
 
 class View {
@@ -115,6 +118,15 @@ public:
 class MessageBox {
 public:
     int HideDelete();
+};
+
+class PhSPrim {
+public:
+    int GetStyle(int, bool&) const;
+    int GetStyle(int, float&) const;
+    int GetStyle(int, vec4&) const;
+    int SetStyle(int, float);
+    int SetStyle(int, vec4 const&);
 };
 
 } // namespace paf
