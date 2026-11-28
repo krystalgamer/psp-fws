@@ -62,7 +62,7 @@ void _ZN14Class_0001FC80C2Eii(void *self, s32 owner, s32 arg2) {
     _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_(self + 0x24, NULL);
     M2C_FIELD(self, s32 *, 0x28) = arg2;
     M2C_FIELD(self, s32 *, 0x1C) = 0;
-    _ZN14Class_0001FC8011LoadTextureEv(self);
+    ((Class_0001FC80 *) (self))->Class_0001FC80::LoadTexture();
 }
 
 void _ZN14Class_0001FC80C1Eii(void *arg0, s32 arg1, s32 arg2) {
@@ -71,7 +71,7 @@ void _ZN14Class_0001FC80C1Eii(void *arg0, s32 arg1, s32 arg2) {
     _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_((u8 *)arg0 + 0x24, 0);
     M2C_FIELD(arg0, s32 *, 0x28) = arg2;
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    _ZN14Class_0001FC8011LoadTextureEv(arg0);
+    ((Class_0001FC80 *) (arg0))->Class_0001FC80::LoadTexture();
 }
 #endif
 

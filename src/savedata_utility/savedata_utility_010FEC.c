@@ -6,7 +6,7 @@
 #if FW_VERSION >= 282
 void func_00010FEC(M2C_UNK **arg0) {
     *arg0 = &D_000250F0;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00011014);
@@ -47,7 +47,7 @@ void _ZN14Class_000250E0D1Ev(M2C_UNK **arg0) {
 void _ZN14Class_000250E0D0Ev(M2C_UNK **arg0) {
     *arg0 = &D_000250E0;
     func_000113C4((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_000113AC);
@@ -82,7 +82,7 @@ void func_00011968(M2C_UNK **arg0) {
 
 void func_00011978(M2C_UNK **arg0) {
     *arg0 = &D_00025100;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", _ZN14Class_000119A0C2Eii);
@@ -943,11 +943,11 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0001474C);
 #if FW_VERSION >= 260 && FW_VERSION < 282
 void func_0000C69C(void) {
     void *sp0;
-    _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, _ZN3vsh15GetString_EnterEv());
+    _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, ((s32) vsh::GetString_Enter()));
     func_000015CC(&sp0);
-    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, _ZN3vsh14GetString_BackEv());
+    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, ((s32) vsh::GetString_Back()));
     func_000015CC(&sp0);
-    _ZN3vsh32SetButtonNavigationString_OptionEPKw(&sp0, _ZN3vsh16GetString_OptionEv());
+    _ZN3vsh32SetButtonNavigationString_OptionEPKw(&sp0, ((s32) vsh::GetString_Option()));
     func_000015CC(&sp0);
 }
 #endif
@@ -969,11 +969,11 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_000141B8);
 
 void func_0001425C(void) {
     void *sp0;
-    _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, _ZN3vsh15GetString_EnterEv());
+    _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, ((s32) vsh::GetString_Enter()));
     func_00006934(&sp0);
-    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, _ZN3vsh14GetString_BackEv());
+    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, ((s32) vsh::GetString_Back()));
     func_00006934(&sp0);
-    _ZN3vsh32SetButtonNavigationString_OptionEPKw(&sp0, _ZN3vsh16GetString_OptionEv());
+    _ZN3vsh32SetButtonNavigationString_OptionEPKw(&sp0, ((s32) vsh::GetString_Option()));
     func_00006934(&sp0);
 }
 #endif
@@ -1012,7 +1012,7 @@ s32 func_0000C824(s32 arg0) {
 
     var_v0 = M2C_FIELD(arg0, s32 *, 0xC);
     if (var_v0 != 0) {
-        var_v0 = _ZN3vsh13MessageDialog10HideDeleteEv(var_v0);
+        var_v0 = ((M2C_UNK) ((vsh::MessageDialog *) (var_v0))->vsh::MessageDialog::HideDelete());
         M2C_FIELD(arg0, s32 *, 0xC) = 0;
     }
     return var_v0;
@@ -1193,7 +1193,7 @@ void func_000143E4(struct Unk_func_00014344_0 *arg0) {
 
     temp_v0 = arg0->unk10;
     if (temp_v0 != 0) {
-        _ZN3vsh13MessageDialog10HideDeleteEv(temp_v0);
+        ((vsh::MessageDialog *) (temp_v0))->vsh::MessageDialog::HideDelete();
         arg0->unk10 = 0;
     }
 }
@@ -1414,7 +1414,7 @@ void _ZN14Class_000252B8D0Ev(M2C_UNK **arg0) {
     *arg0 = &D_000252B8;
     func_0000E454(arg0);
     func_00000464((s32) ((u8 *) arg0 + 4));
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", _ZN14Class_000252B8D0Ev);
@@ -1493,7 +1493,7 @@ void func_0000E618(void *arg0) {
 
     temp_v0 = M2C_FIELD(arg0, s32 *, 0xA20);
     if (temp_v0 != 0) {
-        _ZdaPv(temp_v0);
+        operator delete[]((void *) (temp_v0));
         M2C_FIELD(arg0, s32 *, 0xA20) = 0;
         M2C_FIELD(arg0, s32 *, 0xA24) = 0;
         M2C_FIELD(arg0, s32 *, 0xA28) = 0;
@@ -1507,7 +1507,7 @@ void func_00015A68(struct Unk_func_00015A68_0 *arg0) {
 
     temp_v0 = arg0->unkA20;
     if (temp_v0 != 0) {
-        _ZdaPv(temp_v0);
+        operator delete[]((void *) (temp_v0));
         arg0->unkA20 = 0;
         arg0->unkA24 = 0;
         arg0->unkA28 = 0;

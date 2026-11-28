@@ -18,12 +18,12 @@ void func_00006AB4(M2C_UNK **arg0) {
 
 void func_00006AC4(M2C_UNK **arg0) {
     *arg0 = &D_00024D50;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 void func_00006AEC(M2C_UNK **arg0) {
     *arg0 = &D_00024D50;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 void func_00006B14(M2C_UNK **arg0) {
@@ -36,7 +36,7 @@ void func_00006B24(M2C_UNK **arg0) {
 
 void func_00006B34(M2C_UNK **arg0) {
     *arg0 = &D_00024D50;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 void func_00006B5C(struct Unk_func_00006B5C_0 *arg0) {
@@ -49,7 +49,7 @@ void func_00006B78(M2C_UNK **arg0) {
 
 void func_00006B88(M2C_UNK **arg0) {
     *arg0 = &D_00024D50;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 void func_00006BB0(struct Unk_func_00006BB0_0 *arg0) {
@@ -58,7 +58,7 @@ void func_00006BB0(struct Unk_func_00006BB0_0 *arg0) {
 
 void func_00006BCC(M2C_UNK **arg0) {
     *arg0 = &D_00024D50;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 void func_00006BF4(M2C_UNK **arg0) {
@@ -71,7 +71,7 @@ void func_00006C04(M2C_UNK **arg0) {
 
 void func_00006C14(M2C_UNK **arg0) {
     *arg0 = &D_00024D50;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 void func_00006C3C(struct Unk_func_00006C3C_0 *arg0) {
@@ -84,7 +84,7 @@ void func_00006C58(M2C_UNK **arg0) {
 
 void func_00006C68(M2C_UNK **arg0) {
     *arg0 = &D_00024D50;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 void func_00006C90(struct Unk_func_00006C90_0 *arg0) {
@@ -93,7 +93,7 @@ void func_00006C90(struct Unk_func_00006C90_0 *arg0) {
 
 void func_00006CAC(M2C_UNK **arg0) {
     *arg0 = &D_00024D50;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 void func_00006CD4(M2C_UNK **arg0) {
@@ -112,7 +112,7 @@ void func_00006D08(M2C_UNK **arg0) {
 
 void func_00006D18(M2C_UNK **arg0) {
     *arg0 = &D_00024D50;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 void func_00006D40(struct Unk_func_00006D40_0 *arg0) {
@@ -127,7 +127,7 @@ void func_00006D64(M2C_UNK **arg0) {
 
 void func_00006D74(M2C_UNK **arg0) {
     *arg0 = &D_00024D50;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 void func_00006D9C(M2C_UNK **arg0) {
@@ -136,6 +136,6 @@ void func_00006D9C(M2C_UNK **arg0) {
 
 void func_00006DAC(M2C_UNK **arg0) {
     *arg0 = &D_00024D50;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif

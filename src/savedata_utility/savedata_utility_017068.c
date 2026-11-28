@@ -82,7 +82,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00017234);
 void func_000172AC(M2C_UNK **arg0) {
     *arg0 = &D_000202C8;
     func_00010078((s32) ((u8 *) arg0 + 0x20));
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -94,7 +94,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_000172AC);
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0000FDD4);
 
 s32 func_0000FE18(void *arg0) {
-    _ZN3paf4View12PageCloseAllEv(M2C_FIELD(arg0, s32 *, 4));
+    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageCloseAll();
     return 0;
 }
 
@@ -124,7 +124,7 @@ void func_0000FF24(void *arg0) {
     if (M2C_FIELD(temp_s1, s32 *, 4) == 0) {
         M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     } else {
-        _ZN3paf4View12PageCloseAllEv(M2C_FIELD(arg0, s32 *, 4));
+        ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageCloseAll();
         M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     }
     func_000100F4((s32) temp_s1);
@@ -216,7 +216,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_000101B4);
 
 #if FW_VERSION < 250
 void func_000101B4(void *arg0, s32 arg1) {
-    _ZN3paf4View8PageOpenEPKcii(M2C_FIELD(arg0, s32 *, 4), arg1, 0, 0);
+    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageOpen((char const*) (arg1), 0, 0);
 }
 #endif
 
@@ -230,7 +230,7 @@ void func_000101F4(void *arg0) {
 }
 
 void func_00010210(void *arg0, s32 *arg1) {
-    _ZNK3paf4View8PageRootEPKc(M2C_FIELD(arg0, s32 *, 4), arg1);
+    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageRoot((char const*) (arg1));
 }
 #endif
 
@@ -1915,7 +1915,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00015A90);
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00015B24);
 
 void func_00015B44(void *arg0) {
-    _ZN3paf4View12PageCloseAllEv(M2C_FIELD(arg0, s32 *, 4));
+    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageCloseAll();
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     func_000100F4((s32) (arg0 + 0x20));
 }
@@ -1975,7 +1975,7 @@ void func_000161F0(M2C_UNK **arg0) {
 void func_00016218(M2C_UNK **arg0) {
     *arg0 = &D_000202C8;
     func_00010078((s32) ((u8 *) arg0 + 0x20));
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 

@@ -18,6 +18,31 @@ namespace vsh {
     int Infobar_Close(bool);
 }
 }
+namespace paf {
+class PhXmList {
+public:
+    int SetItemNum(int);
+};
+}
+namespace paf {
+class PhHandler {
+public:
+    int KillTimerCB(int);
+};
+}
+extern "C++" {
+namespace vsh {
+    int GetString_Back();
+    int GetString_Enter();
+    int GetString_Option();
+}
+}
+namespace vsh {
+class MessageDialog {
+public:
+    int HideDelete();
+};
+}
 #endif
 
 #ifdef __cplusplus
@@ -779,6 +804,9 @@ typedef struct Class_00025160 Class_00025160;
 typedef struct Class_00025288 Class_00025288;
 typedef struct Class_000252B8 Class_000252B8;
 typedef struct Class_00027400 Class_00027400;
+typedef struct MessageDialog MessageDialog;
+typedef struct PhHandler PhHandler;
+typedef struct PhXmList PhXmList;
 typedef struct UnkPolyObj UnkPolyObj;
 struct Class_000119A0 {
     void *vptr;
@@ -861,6 +889,15 @@ struct Class_000252B8 {
     void *vptr;
 };
 struct Class_00027400 {
+    void *vptr;
+};
+struct MessageDialog {
+    void *vptr;
+};
+struct PhHandler {
+    void *vptr;
+};
+struct PhXmList {
     void *vptr;
 };
 struct UnkPolyObj {
@@ -993,29 +1030,15 @@ void _ZN14Class_00027400D2Ev(s32 arg0);
 void _ZN3paf12SurfaceRCPtrINS_7SurfaceEE6AddRefEv(void *self);
 void _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_(void *self, void *p);
 M2C_UNK _ZN3paf4View12PageActivateEPKc(s32);
-M2C_UNK _ZN3paf4View12PageCloseAllEv(s32);
-void *_ZN3paf4View4FindEPKc(const char *name);
-s32 _ZN3paf4View8PageOpenEPKcii(s32, s32, s32, s32);
 M2C_UNK _ZN3paf4View9PageCloseEPKc(s32);
-void _ZN3paf4View9PlaySoundEPKc(void *self, const char *name);
-s32 _ZN3paf6Module12SetInterfaceEiPv(s32, s32, s32);
-M2C_UNK _ZN3paf8PhXmList10SetItemNumEi(s32, M2C_UNK);
-M2C_UNK _ZN3paf9PhHandler11KillTimerCBEi(s32, M2C_UNK);
-M2C_UNK _ZN3vsh13MessageDialog10HideDeleteEv(s32);
 s32 _ZN3vsh14GetString_BackE6Locale(M2C_UNK);
-s32 _ZN3vsh14GetString_BackEv(void);
 s32 _ZN3vsh15GetString_EnterE6Locale(M2C_UNK);
-s32 _ZN3vsh15GetString_EnterEv(void);
 s32 _ZN3vsh16GetString_OptionE6Locale(M2C_UNK);
-s32 _ZN3vsh16GetString_OptionEv(void);
 M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
 M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);
 M2C_UNK _ZN3vsh32SetButtonNavigationString_OptionEPKw(void *, s32);
 void _ZNK3paf4View10GetTextureEPKc(void *ret, void *self, const char *name);
-s32 _ZNK3paf4View8PageRootEPKc(s32, M2C_UNK *);
-s32 _ZNK3paf4View9GetStringEPKc(s32, M2C_UNK *);
 M2C_UNK _ZdaPv(s32);
-M2C_UNK _ZdlPv(void *);
 M2C_UNK func_00000000(...);
 void func_00000190(void);
 void func_000001B4(void);
