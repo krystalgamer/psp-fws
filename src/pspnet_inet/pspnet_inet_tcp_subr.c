@@ -3317,7 +3317,16 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_0002C4CC);
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", sceNetInetInit);
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", sceNetInetTerm);
+s32 sceNetInetTerm(void) {
+    INET_STACK_CHECK(0xFF0);
+    _sce_pspnet_stop_of_inet_module_in_netintr();
+    func_000099D4();
+    func_000096D0();
+    _sce_pspnet_stop_of_inet_module_in_ifhandle_ether();
+    func_00001D78();
+    func_00001FA4();
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -3649,7 +3658,10 @@ void func_0002AF14(void) {
 #endif
 
 #if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", sceNetInetGetErrno);
+s32 sceNetInetGetErrno(void) {
+    INET_STACK_CHECK(0xFF0);
+    return _sce_pspnet_get_thread_errno();
+}
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", sceNetInetGetPspError);
 #endif
