@@ -1,3 +1,4 @@
+/* cflags[201,250,260]: -O2 -frename-registers */
 /* compiler[271]: 1.9.2 */
 /* cflags[271]: -Os -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
@@ -171,14 +172,14 @@ s32 sceCodecAudioClkoutClkDisable(void) {
 INCLUDE_ASM("nonmatchings/codec", sceCodecInitEntry);
 #endif
 
-#if FW_VERSION == 103 || (FW_VERSION >= 201 && FW_VERSION < 282)
-INCLUDE_ASM("nonmatchings/codec", sceCodecOutputEnable);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 260
 void sceCodecOutputEnable(s32 arg0, s32 arg1) {
     func_00000924((arg0 * 2) - 1, (arg1 * 2) - 1, 0, 1);
 }
+#endif
+
+#if FW_VERSION >= 260 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/codec", sceCodecOutputEnable);
 #endif
 
 #if FW_VERSION < 282
@@ -239,7 +240,7 @@ INCLUDE_ASM("nonmatchings/codec", func_00000BDC);
 INCLUDE_ASM("nonmatchings/codec", sceCodecInitEntry);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 260
 s32 sceCodec_driver_4515AE04(u32 arg0) {
     if (arg0 >= 5) {
         return 0x80000102;
@@ -248,7 +249,7 @@ s32 sceCodec_driver_4515AE04(u32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 271
+#if FW_VERSION == 260
 INCLUDE_ASM("nonmatchings/codec", sceCodec_driver_4515AE04);
 #endif
 
@@ -312,7 +313,7 @@ INCLUDE_ASM("nonmatchings/codec", func_00000EC4);
 INCLUDE_ASM("nonmatchings/codec", func_00000C50);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 260
 s32 func_00000CF8(void) {
     KDebugUnkIf *p = sceKernelSm1ReferOperations();
     s32 type;
@@ -328,11 +329,9 @@ s32 func_00000CF8(void) {
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/codec", func_00000CF8);
-#endif
-
 #if FW_VERSION == 260
+INCLUDE_ASM("nonmatchings/codec", func_00000CF8);
+
 INCLUDE_ASM("nonmatchings/codec", func_00000FA0);
 #endif
 
