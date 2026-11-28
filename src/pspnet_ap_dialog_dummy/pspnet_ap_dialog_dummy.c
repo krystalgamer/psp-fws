@@ -6,7 +6,7 @@
 #include "common.h"
 #include "pspnet_ap_dialog_dummy_decls.h"
 
-#if FW_VERSION < 250
+#if FW_VERSION < 250 || FW_VERSION == 270
 s32 sceNetApDialogDummyConnect(struct SceNetApDialogDummyParam *param) {
     s32 state;
     s32 ret;
@@ -58,11 +58,47 @@ fail:
     D_00000980 = -1;
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION == 270
+s32 sceNetApDialogDummyInit(void) {
+    s32 ret;
+
+    if (D_00000800 > 0)
+        return 0x80000020;
+    ret = sceNetApctlAddInternalHandler(func_00000228, NULL);
+    if (ret < 0)
+        goto fail;
+    D_000007F0 = ret;
+    D_00000800 = 1;
+    D_0000080C = 0;
+    return 0;
+fail:
+    if (D_000007F0 >= 0)
+        sceNetApctlDelInternalHandler(D_000007F0);
+    D_000007F0 = -1;
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/pspnet_ap_dialog_dummy", sceNetApDialogDummyInit);
 #endif
 
-#if FW_VERSION >= 250
+#if FW_VERSION == 270
+int sceNetApDialogDummyTerm(void) {
+    if (D_00000800 != 0) {
+        if (D_000007F0 >= 0) {
+            sceNetApctlDelInternalHandler(D_000007F0);
+        }
+        D_00000800 = 0;
+        D_000007F0 = -1;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 250 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/pspnet_ap_dialog_dummy", sceNetApDialogDummyTerm);
 #endif
 
@@ -92,7 +128,7 @@ int sceNetApDialogDummyTerm(void) {
 }
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION < 250 || FW_VERSION == 270
 s32 sceNetApDialogDummyGetState(struct SceNetApDialogDummyStateInfo *info) {
     if (info == NULL)
         return 0x80000103;
@@ -111,7 +147,7 @@ s32 sceNetApDialogDummyGetState(struct SceNetApDialogDummyStateInfo *info) {
 INCLUDE_ASM("nonmatchings/pspnet_ap_dialog_dummy", sceNetApDialogDummyGetState);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION < 250 || FW_VERSION == 270
 void func_00000228(s32 oldState, s32 newState, s32 event, s32 error) {
     if (event == 6)
         D_00000808 = error;
@@ -124,7 +160,9 @@ void func_00000228(s32 oldState, s32 newState, s32 event, s32 error) {
 }
 #else
 INCLUDE_ASM("nonmatchings/pspnet_ap_dialog_dummy", func_00000228);
+#endif
 
+#if FW_VERSION >= 250
 INCLUDE_RODATA("nonmatchings/pspnet_ap_dialog_dummy", D_000007BC);
 #endif
 

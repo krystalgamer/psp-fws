@@ -102,6 +102,8 @@ struct SceNetApDialogDummyParam {
     SceUShort16 http_proxy_port;
 } /* size 0x1E8 */;
 
+extern s32 D_000007F0;
+extern s32 D_00000800;
 extern s32 D_00000804;
 extern s32 D_00000808;
 extern s32 D_0000080C;
@@ -124,6 +126,7 @@ s32 module_start(void);
 s32 module_stop(void);
 int sceNetApDialogDummyTerm(void);
 s32 sceNetApctlAddHandler(void *handler, void *arg);
+s32 sceNetApctlAddInternalHandler(void *handler, void *arg);
 s32 sceNetApctlConnect(s32 index);
 s32 sceNetApctlDelHandler(s32 id);
 M2C_UNK sceNetApctlDelInternalHandler(s32);
