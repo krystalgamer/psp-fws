@@ -102,7 +102,7 @@ typedef struct {
 } SceSysmemLowheap;
 
 typedef struct {
-    u32 addr; /* 0x0 */
+    void *addr; /* 0x0 */
     u32 size; /* 0x4 */
     struct SceSysmemMemoryPartition *part; /* 0x8 */
 } SceSysmemMemoryBlock; /* 1.00 memory block UID data */
