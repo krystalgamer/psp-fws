@@ -35,7 +35,17 @@ void func_000BF4C8(void *arg0) {
 }
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_0011896C);
+#else
+s32 func_0011896C(s32 arg0, void ***arg1) {
+    void **temp_a0;
+
+    temp_a0 = *arg1;
+    M2C_FIELD(*temp_a0, M2C_UNK (**)(void **), 8)(temp_a0);
+    return 0;
+}
+#endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_0011065C);
