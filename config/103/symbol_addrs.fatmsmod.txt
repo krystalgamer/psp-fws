@@ -334,3 +334,22 @@ sceKernelPowerLockForUser = 0x000145A0; // type:func rom:0x14620
 sceKernelPowerUnlockForUser = 0x000145A8; // type:func rom:0x14628
 D_00014704_v103 = 0x00014704; // rom:0x14784
 // shared names (tools/add_version.py) end
+
+// NID-derived names
+sceIoOpen = 0x00014458; // type:func
+sceIoAssign = 0x00014488; // type:func
+sceIoUnassign = 0x00014490; // type:func
+Kprintf = 0x000144A8; // type:func
+sceKernelCreateHeap = 0x000144B0; // type:func
+sceKernelAllocHeapMemory = 0x000144C0; // type:func
+sceKernelGetUIDcontrolBlock = 0x000144C8; // type:func
+strcat = 0x000144D0; // type:func
+strcpy = 0x000144D8; // type:func
+memset = 0x000144F0; // type:func
+sceKernelDelayThread = 0x00014500; // type:func
+sceKernelCreateEventFlag = 0x00014508; // type:func
+sceKernelWaitEventFlag = 0x00014520; // type:func
+sceKernelCreateMbx = 0x00014528; // type:func
+sceKernelSendMbx = 0x00014538; // type:func
+sceKernelCreateThread = 0x00014548; // type:func
+sceKernelStartThread = 0x00014558; // type:func

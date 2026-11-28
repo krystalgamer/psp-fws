@@ -107,7 +107,7 @@ s32 check_reload_status(s32 checkMedia, FatmsPrivate *priv) {
     intr = sceKernelCpuSuspendIntr();
     if (D_00019688 == -0xF) {
         sceKernelCpuResumeIntr(intr);
-        func_000144A8("prfile_mod.c:%s:Formatting!!\n", "check_reload_status");
+        Kprintf("prfile_mod.c:%s:Formatting!!\n", "check_reload_status");
         return -2;
     }
     if (checkMedia != 0 && D_0002BA90[0] == 0x1022) {
@@ -445,41 +445,7 @@ void *get_heap(SceUID *heap, SceSize size) {
 }
 #endif
 
-#if FW_VERSION == 103
-void *get_heap(SceUID *heap, SceSize size) {
-    s32 intr;
-    FatmsHeapEnt *p;
-    void *mem;
-
-    intr = sceKernelCpuSuspendIntr();
-    p = D_00019658;
-    while (p->mem != NULL) {
-        p++;
-        if (p > &D_00019658[128]) {
-            sceKernelCpuResumeIntr(intr);
-            return NULL;
-        }
-    }
-    p->mem = (void *)-1;
-    sceKernelCpuResumeIntr(intr);
-    *heap = func_000144B0(1, size, 1, D_00014704);
-    if (*heap < 0) {
-        func_000144A8("prfile_mod.c:%s:Cannot create heap:0x%x\n", "get_heap", *heap);
-        p->mem = NULL;
-        return NULL;
-    }
-    mem = func_000144C0(*heap, size);
-    p->mem = mem;
-    p->heap = *heap;
-    return mem;
-}
-#endif
-
-#if FW_VERSION >= 260
-INCLUDE_ASM("nonmatchings/fatmsmod", get_heap);
-#endif
-
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 void *get_heap(SceUID *heap, SceSize size) {
     s32 intr;
     FatmsHeapEnt *p;
@@ -502,11 +468,15 @@ void *get_heap(SceUID *heap, SceSize size) {
         p->mem = NULL;
         return NULL;
     }
-    mem = func_0001443C(*heap, size);
+    mem = sceKernelAllocHeapMemory(*heap, size);
     p->mem = mem;
     p->heap = *heap;
     return mem;
 }
+#endif
+
+#if FW_VERSION >= 260
+INCLUDE_ASM("nonmatchings/fatmsmod", get_heap);
 #endif
 
 #if FW_VERSION == 100
@@ -707,26 +677,7 @@ s32 free_heap(SceUID heap, void *mem) {
 }
 #endif
 
-#if FW_VERSION == 103
-s32 free_heap_all(void) {
-    FatmsHeapEnt *p;
-
-    for (p = D_00019658; p < &D_00019658[128]; p++) {
-        if (p->mem != NULL) {
-            if (free_heap(p->heap, p->mem) < 0) {
-                func_000144A8("prfile_mod.c:%s:free heap error\n", "free_heap_all");
-            }
-        }
-    }
-    return 0;
-}
-#endif
-
-#if FW_VERSION >= 260
-INCLUDE_ASM("nonmatchings/fatmsmod", free_heap_all);
-#endif
-
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 free_heap_all(void) {
     FatmsHeapEnt *p;
 
@@ -739,6 +690,10 @@ s32 free_heap_all(void) {
     }
     return 0;
 }
+#endif
+
+#if FW_VERSION >= 260
+INCLUDE_ASM("nonmatchings/fatmsmod", free_heap_all);
 #endif
 
 #if FW_VERSION == 100
@@ -771,33 +726,7 @@ s32 free_heap_all(void) {
 }
 #endif
 
-#if FW_VERSION == 103
-s32 check_heap_alive(FatmsPrivate *priv) {
-    SceUID heap;
-    FatmsHeapEnt *p;
-
-    if (priv->mode == 0x10) {
-        heap = priv->fileHeap;
-    } else if (priv->mode == 2) {
-        heap = priv->dirHeap;
-    } else {
-        func_000144A8("prfile_mod.c:%s:Unknown private mode\n", "check_heap_alive");
-        return -1;
-    }
-    for (p = D_00019658; p < &D_00019658[128]; p++) {
-        if (p->heap == heap) {
-            return 0;
-        }
-    }
-    return -1;
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/fatmsmod", check_heap_alive);
-#endif
-
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 check_heap_alive(FatmsPrivate *priv) {
     SceUID heap;
     FatmsHeapEnt *p;
@@ -819,23 +748,27 @@ s32 check_heap_alive(FatmsPrivate *priv) {
 }
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/fatmsmod", check_heap_alive);
+#endif
+
 #if FW_VERSION == 103
 s32 add_drive_name(char *buf, const char *name, s32 unit) {
     if (unit != 0) {
         return 0x80020001;
     }
     if (D_0001968C.unit != 0) {
-        func_000144A8("prfile_mod.c:%s:unit No Fail\n", "add_drive_name");
+        Kprintf("prfile_mod.c:%s:unit No Fail\n", "add_drive_name");
         return 0x80020001;
     }
     if (strlen(name) > 0x400) {
-        func_000144A8("prfile_mod.c:%s:over name len\n", "add_drive_name");
+        Kprintf("prfile_mod.c:%s:over name len\n", "add_drive_name");
         return 0x80010016;
     }
     buf[0] = 'A';
     buf[1] = ':';
     buf[2] = '\0';
-    func_000144D0(buf, name);
+    strcat(buf, name);
     return 0;
 }
 #endif
@@ -898,7 +831,7 @@ s32 add_drive_name(char *buf, const char *name, s32 unit) {
     buf[0] = 'A';
     buf[1] = ':';
     buf[2] = '\0';
-    func_0001444C(buf, name);
+    strcat(buf, name);
     return 0;
 }
 #endif
@@ -1014,48 +947,6 @@ INCLUDE_ASM("nonmatchings/fatmsmod", func_0000098C);
 INCLUDE_RODATA("nonmatchings/fatmsmod", D_00023BD8);
 #endif
 
-#if FW_VERSION == 103
-s32 df_close(SceIoIob *iob) {
-    FatmsPrivate *priv;
-    s32 ret;
-
-    if (iob == NULL) {
-        return 0x80010016;
-    }
-    priv = iob->i_private;
-    ret = check_reload_status(0, priv);
-    if (ret < 0) {
-        if (ret == -0x3EA) {
-            return 0;
-        }
-        ret = free_heap(priv->fileHeap, priv);
-        if (ret < 0) {
-            func_000144A8("prfile_mod.c:%s:cannot free heap\n", "df_close");
-        }
-        func_000144A8("prfile_mod.c:%s:driver deleted, er:0x%x\n", "df_close", ret);
-        return 0;
-    }
-    if (priv->mode != 0x10) {
-        return 0x80010016;
-    }
-#if FW_VERSION >= 201
-    if (stub_pf_fclose(priv->unk4) < 0) {
-        stub_pf_errnum();
-    }
-    free_heap(priv->fileHeap, priv);
-    return 0;
-#else
-    if (stub_pf_fclose(priv->unk4) < 0) {
-        return prErr(stub_pf_errnum());
-    }
-    ret = free_heap(priv->fileHeap, priv);
-    if (ret > 0) {
-        ret = 0;
-    }
-    return ret;
-#endif
-}
-#else
 s32 df_close(SceIoIob *iob) {
     FatmsPrivate *priv;
     s32 ret;
@@ -1096,52 +987,8 @@ s32 df_close(SceIoIob *iob) {
     return ret;
 #endif
 }
-#endif
 
-#if FW_VERSION == 103
-s32 df_read(SceIoIob *iob, void *buf, SceSize size) {
-    FatmsPrivate *priv;
-    s32 fp;
-    s32 n;
-    s32 err;
-    s32 eof;
-
-    if (iob == NULL) {
-        return 0x80010016;
-    }
-    priv = iob->i_private;
-    if (check_reload_status(0, priv) < 0) {
-        func_000144A8(STR_DRIVER_DELETED, "df_read");
-        return 0x80010013;
-    }
-    if (size == 0) {
-        return 0;
-    }
-    if (priv->mode != 0x10) {
-        return 0x80010016;
-    }
-    fp = priv->unk4;
-    n = stub_pf_fread(buf, 1, size, fp);
-    if (n == size) {
-        return n;
-    }
-    eof = stub_pf_feof(fp) == 1;
-    if (n >= 0 && eof) {
-        return n;
-    }
-    err = stub_pf_ferror(fp);
-    if (err == -1) {
-        err = 9;
-    }
-    return prErr(err);
-}
-#endif
-
-#if FW_VERSION == 271
-INCLUDE_ASM("nonmatchings/fatmsmod", df_read);
-#endif
-
-#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 271)
+#if FW_VERSION < 271
 s32 df_read(SceIoIob *iob, void *buf, SceSize size) {
     FatmsPrivate *priv;
     s32 fp;
@@ -1180,48 +1027,11 @@ s32 df_read(SceIoIob *iob, void *buf, SceSize size) {
 }
 #endif
 
-#if FW_VERSION == 103
-s32 df_write(SceIoIob *iob, const void *buf, SceSize size) {
-    FatmsPrivate *priv;
-    s32 fp;
-    s32 n;
-    s32 err;
-
-    if (iob == NULL) {
-        return 0x80010016;
-    }
-    priv = iob->i_private;
-    if (check_reload_status(0, priv) < 0) {
-        func_000144A8(STR_DRIVER_DELETED, "df_write");
-        return 0x80010013;
-    }
-    if (size == 0) {
-        return 0;
-    }
-    if (priv->mode != 0x10) {
-        return 0x80010016;
-    }
-    fp = priv->unk4;
-    n = stub_pf_fwrite(buf, 1, size, fp);
-    if (n == size) {
-        return n;
-    }
-    err = stub_pf_ferror(fp);
-    if (err == 0) {
-        return n;
-    }
-    if (err == -1) {
-        err = 9;
-    }
-    return prErr(err);
-}
-#endif
-
 #if FW_VERSION == 271
-INCLUDE_ASM("nonmatchings/fatmsmod", df_write);
+INCLUDE_ASM("nonmatchings/fatmsmod", df_read);
 #endif
 
-#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 271)
+#if FW_VERSION < 271
 s32 df_write(SceIoIob *iob, const void *buf, SceSize size) {
     FatmsPrivate *priv;
     s32 fp;
@@ -1258,6 +1068,10 @@ s32 df_write(SceIoIob *iob, const void *buf, SceSize size) {
 }
 #endif
 
+#if FW_VERSION == 271
+INCLUDE_ASM("nonmatchings/fatmsmod", df_write);
+#endif
+
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/fatmsmod", func_00000CE4);
 
@@ -1278,41 +1092,7 @@ INCLUDE_RODATA("nonmatchings/fatmsmod", D_00023C68);
 INCLUDE_ASM("nonmatchings/fatmsmod", func_00001438);
 #endif
 
-#if FW_VERSION == 103
-s32 df_ioctl(SceIoIob *iob, s32 cmd, void *indata, SceSize inlen, void *outdata, SceSize outlen) {
-    FatmsPrivate *priv;
-
-    if (iob == NULL) {
-        return 0x80010016;
-    }
-    if (cmd == 0x8002) {
-        return 0;
-    }
-    if (cmd == 0x8013) {
-        return 0;
-    }
-    if (check_reload_status(0, iob->i_private) < 0) {
-        func_000144A8(STR_DRIVER_DELETED, "df_ioctl");
-        return 0x80010013;
-    }
-    if (k1IsUserMode()) {
-        return 0x800200D1;
-    }
-    if (cmd == 0x0241D003) {
-        return 0x80020325;
-    }
-    if (cmd != 0x0242D016) {
-        return 0x80020325;
-    }
-    priv = iob->i_private;
-    if (priv->mode != 0x10) {
-        return 0x80010016;
-    }
-    return stub_pf_feof(priv->unk4);
-}
-#endif
-
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 s32 df_ioctl(SceIoIob *iob, s32 cmd, void *indata, SceSize inlen, void *outdata, SceSize outlen) {
     FatmsPrivate *priv;
 
@@ -1354,36 +1134,6 @@ INCLUDE_RODATA("nonmatchings/fatmsmod", D_00023C78);
 INCLUDE_ASM("nonmatchings/fatmsmod", func_00001064);
 #endif
 
-#if FW_VERSION == 103
-s32 df_remove(SceIoIob *iob, char *name, s32 arg) {
-
-    SceUID heap;
-    char *path;
-    s32 err;
-
-    if (check_reload_status(1, NULL) < 0) {
-        func_000144A8(STR_DRIVER_DELETED, "df_remove");
-        return 0x80010013;
-    }
-    path = get_heap(&heap, 0x540);
-    if (path == NULL) {
-        return 0x8001000C;
-    }
-    if (add_drive_name(path, name, iob->i_unit) < 0) {
-        free_heap(heap, path);
-        return 0x80010016;
-    }
-
-    if (stub_pf_remove(path PF_ARG(arg)) < 0) {
-
-        err = stub_pf_errnum();
-        free_heap(heap, path);
-        return prErr(err);
-    }
-    free_heap(heap, path);
-    return 0;
-}
-#else
 s32 df_remove(SceIoIob *iob, char *name, s32 arg) {
 
     SceUID heap;
@@ -1412,38 +1162,7 @@ s32 df_remove(SceIoIob *iob, char *name, s32 arg) {
     free_heap(heap, path);
     return 0;
 }
-#endif
 
-#if FW_VERSION == 103
-s32 df_mkdir(SceIoIob *iob, char *name, SceMode mode, s32 arg) {
-
-    SceUID heap;
-    char *path;
-    s32 err;
-
-    if (check_reload_status(1, NULL) < 0) {
-        func_000144A8(STR_DRIVER_DELETED, "df_mkdir");
-        return 0x80010013;
-    }
-    path = get_heap(&heap, 0x540);
-    if (path == NULL) {
-        return 0x8001000C;
-    }
-    if (add_drive_name(path, name, iob->i_unit) < 0) {
-        free_heap(heap, path);
-        return 0x80010016;
-    }
-
-    if (stub_pf_mkdir(path PF_ARG(arg)) < 0) {
-
-        err = stub_pf_errnum();
-        free_heap(heap, path);
-        return prErr(err);
-    }
-    free_heap(heap, path);
-    return 0;
-}
-#else
 s32 df_mkdir(SceIoIob *iob, char *name, SceMode mode, s32 arg) {
 
     SceUID heap;
@@ -1472,38 +1191,7 @@ s32 df_mkdir(SceIoIob *iob, char *name, SceMode mode, s32 arg) {
     free_heap(heap, path);
     return 0;
 }
-#endif
 
-#if FW_VERSION == 103
-s32 df_rmdir(SceIoIob *iob, char *name, s32 arg) {
-
-    SceUID heap;
-    char *path;
-    s32 err;
-
-    if (check_reload_status(1, NULL) < 0) {
-        func_000144A8(STR_DRIVER_DELETED, "df_rmdir");
-        return 0x80010013;
-    }
-    path = get_heap(&heap, 0x540);
-    if (path == NULL) {
-        return 0x8001000C;
-    }
-    if (add_drive_name(path, name, iob->i_unit) < 0) {
-        free_heap(heap, path);
-        return 0x80010016;
-    }
-
-    if (stub_pf_rmdir(path PF_ARG(arg)) < 0) {
-
-        err = stub_pf_errnum();
-        free_heap(heap, path);
-        return prErr(err);
-    }
-    free_heap(heap, path);
-    return 0;
-}
-#else
 s32 df_rmdir(SceIoIob *iob, char *name, s32 arg) {
 
     SceUID heap;
@@ -1532,7 +1220,6 @@ s32 df_rmdir(SceIoIob *iob, char *name, s32 arg) {
     free_heap(heap, path);
     return 0;
 }
-#endif
 
 char *func_00001A18(char *s) {
     if (s == NULL) {
@@ -1561,47 +1248,7 @@ INCLUDE_RODATA("nonmatchings/fatmsmod", D_00023CD0);
 INCLUDE_RODATA("nonmatchings/fatmsmod", D_00023CEC);
 #endif
 
-#if FW_VERSION == 103
-s32 df_dclose(SceIoIob *iob) {
-    FatmsPrivate *priv;
-    s32 ret;
-    const char *fn;
-
-    if (iob == NULL) {
-        return 0x80010016;
-    }
-    priv = iob->i_private;
-    ret = check_reload_status(0, priv);
-    if (ret < 0) {
-        if (ret == -0x3EA) {
-            return 0;
-        }
-        fn = "df_dclose";
-        func_000144A8(STR_DRIVER_DELETED, fn);
-        ret = free_heap(priv->dirHeap, priv);
-        if (ret < 0) {
-            func_000144A8("prfile_mod.c:%s:free heap retval:%d(0x%x)\n", fn, ret, ret);
-        }
-        return 0;
-    }
-    if (priv->mode != 2) {
-        return 0x80010016;
-    }
-    if (priv->unk4 == 0x30) {
-        if (func_00002EFC((u8 *)priv + 0x568, 4, 0x80) < 0) {
-            return prErr(stub_pf_errnum());
-        }
-    }
-    free_heap(priv->dirHeap, priv);
-    return 0;
-}
-#endif
-
-#if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/fatmsmod", df_dclose);
-#endif
-
-#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 s32 df_dclose(SceIoIob *iob) {
     FatmsPrivate *priv;
     s32 ret;
@@ -1635,6 +1282,8 @@ s32 df_dclose(SceIoIob *iob) {
     free_heap(priv->dirHeap, priv);
     return 0;
 }
+#else
+INCLUDE_ASM("nonmatchings/fatmsmod", df_dclose);
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 282
@@ -1681,48 +1330,7 @@ INCLUDE_ASM("nonmatchings/fatmsmod", func_000020A0);
 INCLUDE_ASM("nonmatchings/fatmsmod", func_00001F8C);
 #endif
 
-#if FW_VERSION == 103
-s32 df_dread(SceIoIob *iob, SceIoDirent *dirent) {
-    FatmsPrivate *priv;
-    s32 ret;
-    s32 err;
-    void *info;
-
-    if (iob == NULL || dirent == NULL) {
-        return 0x80010016;
-    }
-    priv = iob->i_private;
-    if (check_reload_status(0, priv) < 0) {
-        func_000144A8(STR_DRIVER_DELETED, "df_dread");
-        return 0x80010013;
-    }
-    if (priv->mode != 2) {
-        return 0x80010016;
-    }
-    info = (u8 *)priv + 0x568;
-    if (priv->unk4 == 0) {
-        ret = stub_pf_find((u8 *)priv + 0xC, 0x80, info);
-        priv->unk4 = 0x30;
-    } else if (priv->unk4 == 0x30) {
-        ret = stub_pf_find(NULL, 0, info);
-    } else {
-        return 0x80010016;
-    }
-    if (ret < 0) {
-        err = stub_pf_errnum();
-        if (err == 2) {
-            return 0;
-        }
-        return prErr(err);
-    }
-    if (func_00001DCC(priv, dirent) < 0) {
-        return 0x80010016;
-    }
-    return 1;
-}
-#endif
-
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 s32 df_dread(SceIoIob *iob, SceIoDirent *dirent) {
     FatmsPrivate *priv;
     s32 ret;
@@ -1769,63 +1377,7 @@ INCLUDE_ASM("nonmatchings/fatmsmod", func_00001F04);
 INCLUDE_ASM("nonmatchings/fatmsmod", func_0000203C);
 #endif
 
-#if FW_VERSION == 103
-s32 df_getstat(SceIoIob *iob, char *name, SceIoStat *stat, s32 arg) {
-    PfStat st;
-    SceUID heap;
-    char *path;
-    s32 ret;
-    s32 err;
-    u32 dt;
-
-    if (check_reload_status(1, NULL) < 0) {
-        func_000144A8(STR_DRIVER_DELETED, "df_getstat");
-        return 0x80010013;
-    }
-    path = get_heap(&heap, 0x540);
-    if (path == NULL) {
-        return 0x8001000C;
-    }
-    if (add_drive_name(path, name, iob->i_unit) < 0) {
-        free_heap(heap, path);
-        return 0x80010016;
-    }
-    if (stub_pf_fstat(path, &st PF_ARG(arg)) < 0) {
-        err = stub_pf_errnum();
-        free_heap(heap, path);
-        return prErr(err);
-    }
-    dt = (st.mdate << 16) | st.mtime;
-    ret = sceRtcSetDosTime(&stat->st_mtime, dt);
-    if (ret < 0) {
-        goto fail;
-    }
-    dt = (st.cdate << 16) | st.ctime;
-    ret = sceRtcSetDosTime(&stat->st_ctime, dt);
-    if (ret < 0) {
-        goto fail;
-    }
-    dt = st.adate << 16;
-    ret = sceRtcSetDosTime(&stat->st_atime, dt);
-    if (ret < 0) {
-        goto fail;
-    }
-    stat->st_attr = st.attr;
-    stat->st_size = st.size;
-    stat->st_mode = func_00001834(st.attr);
-    free_heap(heap, path);
-    return 0;
-fail:
-    free_heap(heap, path);
-    return ret;
-}
-#endif
-
-#if FW_VERSION >= 151
-INCLUDE_ASM("nonmatchings/fatmsmod", df_getstat);
-#endif
-
-#if FW_VERSION < 103 || FW_VERSION == 150
+#if FW_VERSION < 151
 s32 df_getstat(SceIoIob *iob, char *name, SceIoStat *stat, s32 arg) {
     PfStat st;
     SceUID heap;
@@ -1875,100 +1427,11 @@ fail:
     free_heap(heap, path);
     return ret;
 }
+#else
+INCLUDE_ASM("nonmatchings/fatmsmod", df_getstat);
 #endif
 
-#if FW_VERSION == 103
-s32 df_chstat(SceIoIob *iob, char *name, SceIoStat *stat, u32 bits) {
-    PfStat st;
-    PfTime ctime;
-    PfTime mtime;
-    PfDate cdate;
-    PfDate mdate;
-    SceUID heap;
-    char *path;
-    PfDate *pcdate;
-    PfTime *pctime;
-    PfDate *pmdate;
-    PfTime *pmtime;
-    s32 attr = 0;
-    s32 err;
-
-    if (check_reload_status(1, NULL) < 0) {
-        func_000144A8(STR_DRIVER_DELETED, "df_chstat");
-        return 0x80010013;
-    }
-    path = get_heap(&heap, 0x540);
-    if (path == NULL) {
-        return 0x8001000C;
-    }
-    if (add_drive_name(path, name, iob->i_unit) < 0) {
-        free_heap(heap, path);
-        return 0x80010016;
-    }
-    pcdate = NULL;
-    pctime = NULL;
-    pmdate = NULL;
-    pmtime = NULL;
-    if (bits & 0x8) {
-        cdate.year = stat->st_ctime.year;
-        cdate.month = stat->st_ctime.month;
-        cdate.day = stat->st_ctime.day;
-        pcdate = &cdate;
-        pctime = &ctime;
-        ctime.hour = stat->st_ctime.hour;
-        ctime.minute = stat->st_ctime.minute;
-        ctime.second = stat->st_ctime.second;
-    }
-    if (bits & 0x20) {
-        mdate.year = stat->st_mtime.year;
-        mdate.month = stat->st_mtime.month;
-        mdate.day = stat->st_mtime.day;
-        pmdate = &mdate;
-        pmtime = &mtime;
-        mtime.hour = stat->st_mtime.hour;
-        mtime.minute = stat->st_mtime.minute;
-        mtime.second = stat->st_mtime.second;
-    }
-    if (bits & 0x28) {
-        if (stub_pf_settime(path, pcdate, pctime, pmdate, pmtime) < 0) {
-            goto err;
-        }
-    }
-    if (bits & 2) {
-        attr = stat->st_attr;
-    } else if (bits & 1) {
-        if ((stat->st_mode & 0x92) == 0) {
-            attr = 1;
-        }
-    }
-    if (stub_pf_fstat(path, &st) < 0) {
-        goto err;
-    }
-    if (bits & 3) {
-        if (st.attr & 0x10) {
-            if (stub_pf_chdmod(path, attr) < 0) {
-                goto err;
-            }
-        } else {
-            if (stub_pf_chmod(path, attr) < 0) {
-                goto err;
-            }
-        }
-    }
-    free_heap(heap, path);
-    return 0;
-err:
-    err = stub_pf_errnum();
-    free_heap(heap, path);
-    return prErr(err);
-}
-#endif
-
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/fatmsmod", df_chstat);
-#endif
-
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 s32 df_chstat(SceIoIob *iob, char *name, SceIoStat *stat, u32 bits) {
     PfStat st;
     PfTime ctime;
@@ -2053,38 +1516,10 @@ err:
     free_heap(heap, path);
     return prErr(err);
 }
+#else
+INCLUDE_ASM("nonmatchings/fatmsmod", df_chstat);
 #endif
 
-#if FW_VERSION == 103
-s32 df_rename(SceIoIob *iob, const char *name, const char *newName, s32 arg) {
-
-    SceUID heap;
-    char *path;
-    s32 err;
-
-    if (check_reload_status(1, NULL) < 0) {
-        func_000144A8(STR_DRIVER_DELETED, "df_rename");
-        return 0x80010013;
-    }
-    path = get_heap(&heap, 0x540);
-    if (path == NULL) {
-        return 0x8001000C;
-    }
-    if (add_drive_name(path, name, iob->i_unit) < 0) {
-        free_heap(heap, path);
-        return 0x80010016;
-    }
-
-    if (stub_pf_rename(path, newName PF_ARG(arg)) < 0) {
-
-        err = stub_pf_errnum();
-        free_heap(heap, path);
-        return prErr(err);
-    }
-    free_heap(heap, path);
-    return 0;
-}
-#else
 s32 df_rename(SceIoIob *iob, const char *name, const char *newName, s32 arg) {
 
     SceUID heap;
@@ -2113,7 +1548,6 @@ s32 df_rename(SceIoIob *iob, const char *name, const char *newName, s32 arg) {
     free_heap(heap, path);
     return 0;
 }
-#endif
 
 #if FW_VERSION < 282
 s32 func_00001F98(void) {
