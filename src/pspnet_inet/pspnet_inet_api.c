@@ -6,13 +6,11 @@
 #include "common.h"
 #include "pspnet_inet_decls.h"
 
-#if FW_VERSION < 201
+#if FW_VERSION < 201 || FW_VERSION >= 282
 s32 sce_alignbytes(void) {
     return 3;
 }
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_00005C9C);
 #endif
 
@@ -21,10 +19,6 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetSocket);
 #endif
 
 #if FW_VERSION >= 282
-s32 sce_alignbytes(void) {
-    return 3;
-}
-
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_00005B94);
 #endif
 
@@ -948,15 +942,7 @@ void func_0000999C(void) {
 s32 func_000099D4(void) {
     return _sce_pspnet_stop_of_inet_module_in_if_ethersubr_core();
 }
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
-struct ifqueue *sceNetInet_lib_D7928A6D(void) {
-    return &ipintrq;
-}
-#endif
-
-#if FW_VERSION >= 282
+#else
 s32 func_00009AF0(s32 arg0) {
     D_0002C51C = (SceNetInetHook)arg0;
     D_0002C520 = 1;
@@ -978,11 +964,9 @@ void func_00009B5C(void) {
 }
 #endif
 
-#if FW_VERSION < 201 || FW_VERSION >= 282
 struct ifqueue *sceNetInet_lib_D7928A6D(void) {
     return &ipintrq;
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_00009B84);
 
@@ -1134,6 +1118,32 @@ void rn_init(void) {
         *cp++ = -1;
     rn_inithead((void **)&mask_rnhead, 0);
 }
-#else
+#endif
+
+#if FW_VERSION == 201
+void rn_init(void) {
+    char *cp, *cplim;
+    struct domain *dom;
+
+    D_0002CCFC = 0;
+    for (dom = domains; dom; dom = dom->dom_next)
+        if (dom->dom_maxrtkey > D_0002CCFC)
+            D_0002CCFC = dom->dom_maxrtkey;
+    D_0002CCF8 = 0;
+    D_0002C574 = 0;
+    D_0002CCF4 = 0;
+    if (D_0002CCFC == 0)
+        return;
+    D_0002C57C_v201 = sceNetMallocInternal(3 * D_0002CCFC);
+    bzero(D_0002C57C_v201, 3 * D_0002CCFC);
+    rn_ones = cp = D_0002C57C_v201 + D_0002CCFC;
+    D_0002C578 = cplim = rn_ones + D_0002CCFC;
+    while (cp < cplim)
+        *cp++ = -1;
+    rn_inithead((void **)&D_0002CCF4, 0);
+}
+#endif
+
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", rn_init);
 #endif

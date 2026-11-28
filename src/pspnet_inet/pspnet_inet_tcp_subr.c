@@ -354,7 +354,70 @@ struct tcpcb *tcp_newtcpcb(s32 family, void *aux) {
     }
     return tp;
 }
-#else
+#endif
+
+#if FW_VERSION == 201
+struct tcpcb *tcp_newtcpcb(s32 family, void *aux) {
+    struct tcpcb *tp;
+
+    switch (family) {
+    case AF_INET:
+        break;
+    default:
+        return NULL;
+    }
+    tp = sceNetMallocInternal(sizeof(struct tcpcb));
+    if (tp == NULL) {
+        return NULL;
+    }
+    bzero(tp, sizeof(struct tcpcb));
+    tp->segq = NULL;
+    tp->timeq = NULL;
+    tp->t_family = family;
+    tp->t_peermss = tcp_mssdflt;
+    tp->t_ourmss = tcp_mssdflt;
+    tp->t_segsz = tcp_mssdflt;
+    LIST_INIT(&tp->t_sc);
+    tp->t_flags = 0;
+    if (D_0002C390 && D_0002C398) {
+        tp->t_flags |= 0x20; /* TF_REQ_SCALE */
+    }
+    if (D_0002C390 && D_0002C39C) {
+        tp->t_flags |= 0x80; /* TF_REQ_TSTMP */
+    }
+    if (D_0002C394 == 2) {
+        tp->t_flags |= 0x800; /* TF_WILL_SACK */
+    } else if (D_0002C394 == 1) {
+        tp->t_flags |= 0x800 | 0x2000; /* TF_WILL_SACK | TF_IGNR_RXSACK */
+    }
+    tp->t_flags |= 0x1000; /* TF_CANT_TXSACK */
+    switch (family) {
+    case AF_INET:
+        tp->t_inpcb = (struct inpcb *)aux;
+        tp->t_mtudisc = ip_mtudisc;
+        break;
+    }
+    tp->t_srtt = 0;
+    tp->t_rttvar = D_0002C38C * 2 << (2 + 2 - 1);
+    tp->t_rttmin = 2;
+    tp->t_rxtcur = ((tp->t_srtt >> 3) + tp->t_rttvar) >> 2;
+    if (tp->t_rxtcur < 2) {
+        tp->t_rxtcur = 2;
+    } else if (tp->t_rxtcur > 128) {
+        tp->t_rxtcur = 128;
+    }
+    tp->snd_cwnd = 65535 << 14;
+    tp->snd_ssthresh = 65535 << 14;
+    if (family == AF_INET) {
+        struct inpcb *inp = (struct inpcb *)aux;
+        inp->inp_ip.ip_ttl = D_0002C240;
+        inp->inp_ppcb = tp;
+    }
+    return tp;
+}
+#endif
+
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", tcp_newtcpcb);
 #endif
 

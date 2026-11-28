@@ -2000,7 +2000,10 @@ extern s32 D_0002C53C;
 extern s32 D_0002C540;
 extern s32 D_0002C544;
 extern char D_0002C560[16];
+extern s32 D_0002C574;
+extern char *D_0002C578;
 extern s32 D_0002C57C; /* ip_nfragpackets */
+extern char *D_0002C57C_v201;
 extern s32 D_0002C588;
 extern s32 D_0002C58C;
 extern s32 D_0002C590;
@@ -2022,6 +2025,9 @@ extern s32 D_0002C6A8;
 extern u8 D_0002CC50[]; /* pffasttimo_ch */
 extern u8 D_0002CC74[]; /* pfslowtimo_ch */
 extern struct { struct rttimer_queue *lh_first; } D_0002CCB4; /* rttimer_queue_head */
+extern struct radix_node_head *D_0002CCF4;
+extern s32 D_0002CCF8;
+extern s32 D_0002CCFC;
 extern u8 D_0002CD38[];
 extern char D_0002CDB0[16]; /* 1.5x inet_ntoa buf */
 extern s32 D_0002CEB0;

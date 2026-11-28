@@ -727,7 +727,6 @@ void in_pcbinit(struct inpcbtable *table, s32 bindhashsize, s32 connecthashsize)
 }
 #endif
 
-#if FW_VERSION < 201
 s32 in_pcballoc(struct socket *so, void *v) {
     struct inpcbtable *table = v;
     struct inpcb *inp;
@@ -748,9 +747,6 @@ s32 in_pcballoc(struct socket *so, void *v) {
     _sce_pspnet_splunlock(s);
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", in_pcballoc);
-#endif
 
 void in_pcbdisconnect(void *v) {
     struct inpcb *inp = v;
