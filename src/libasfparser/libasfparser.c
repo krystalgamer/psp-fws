@@ -6,7 +6,32 @@
 #include "common.h"
 #include "libasfparser_decls.h"
 
+#if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/libasfparser", sceAsfInitParser);
+#else
+s32 sceAsfInitParser(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 var_v0;
+
+    var_v0 = 0x86400001;
+    if (arg0 != NULL) {
+        func_00000548(arg0, arg1, arg2, arg3);
+        var_v0 = func_00002710((s32) arg0);
+        if (var_v0 >= 0) {
+            var_v0 = func_0000277C((s32) arg0);
+            if (var_v0 >= 0) {
+                var_v0 = func_000028E0((s32) arg0);
+                if (var_v0 >= 0) {
+                    var_v0 = func_00000750((s32) arg0);
+                    if (var_v0 >= 0) {
+                        var_v0 = func_000020A4((s32) arg0);
+                    }
+                }
+            }
+        }
+    }
+    return var_v0;
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/libasfparser", sceAsfSeekTime);
 
@@ -489,9 +514,15 @@ s32 func_0000182C_v260(void *arg0) {
 s32 func_0000176C_v250(void *arg0) {
     return (s32) (M2C_FIELD(arg0, u8 *, 0x12) & 0x18) >> 3;
 }
+#else
+INCLUDE_ASM("nonmatchings/libasfparser", func_00001868);
 #endif
 
-INCLUDE_ASM("nonmatchings/libasfparser", func_00001868);
+#if FW_VERSION == 250
+s32 func_00001868(s32 arg0) {
+    return M2C_FIELD(arg0, u8 *, 0x12) & 1;
+}
+#endif
 
 #if FW_VERSION == 271
 s32 func_00001788(void *arg0) {
@@ -1355,7 +1386,10 @@ INCLUDE_ASM("nonmatchings/libasfparser", func_00004DFC);
 
 INCLUDE_ASM("nonmatchings/libasfparser", func_00004F94);
 
-INCLUDE_ASM("nonmatchings/libasfparser", func_00005020);
+void func_00005020(void *arg0, s32 arg1) {
+    func_00005054(arg0);
+    M2C_FIELD(arg0, s32 *, 0x2CC) = arg1;
+}
 
 void func_00005054(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x2AC) = 0;
@@ -1373,7 +1407,9 @@ void func_00005158(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x2DC) = 0;
 }
 
-INCLUDE_ASM("nonmatchings/libasfparser", func_00005168);
+void func_00005168(void *arg0, s32 arg1, s32 *arg2) {
+    *arg2 = M2C_FIELD(arg0, s32 *, 0x2CC);
+}
 
 INCLUDE_ASM("nonmatchings/libasfparser", func_00005174);
 
