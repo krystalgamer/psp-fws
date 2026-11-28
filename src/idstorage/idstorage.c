@@ -1,8 +1,8 @@
 /* cflags[201,250,260]: -O2 -frename-registers */
 /* compiler[271]: 1.9.2 */
-/* cflags[271]: -O2 -mext */
+/* cflags[271]: -O2 -frename-registers -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
-/* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -mext */
+/* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
 /* cflags[152]: -O2 -frename-registers */
 /* cflags[150]: -O2 -frename-registers */
 /* cflags[100,102,103]: -O2 -frename-registers */
@@ -155,17 +155,131 @@ s32 sceIdStorageGetFreeLeaves(void) {
 INCLUDE_ASM("nonmatchings/idstorage", sceIdStorageGetFreeLeaves);
 #endif
 
+#if FW_VERSION < 300
+s32 sceIdStorageEnumId(s32 (*cb)(u16, s32, void *), void *arg) {
+    s32 ret;
+    s32 i;
+
+    ret = _sceIdStorageLockMutex();
+    if (ret < 0)
+        return ret;
+    ret = 0;
+    for (i = 0; i < 512; i++) {
+        if (D_00006630.index[i] <= 0xFFEF)
+            cb(D_00006630.index[i], i + 0x600, arg);
+    }
+    D_00006630.owner = -1;
+    sceKernelSignalSema(D_00006630.sema, 1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/idstorage", sceIdStorageEnumId);
+#endif
 
 INCLUDE_ASM("nonmatchings/idstorage", sceIdStorageCreateLeaf);
 
 INCLUDE_ASM("nonmatchings/idstorage", sceIdStorageCreateAtomicLeaves);
 
+#if FW_VERSION < 300
+s32 sceIdStorageDeleteLeaf(u16 key) {
+    s32 intr;
+    s32 ret;
+    s32 i;
+
+    if (!D_00006630.formatted)
+        return 0x80000108;
+    if (D_00006630.unk15)
+        return -1;
+    if (key > 0xFFEF)
+        return 0x80000100;
+    intr = sceKernelCpuSuspendIntr();
+    ret = 0x80000025;
+    for (i = 0; i < 512; i++) {
+        if (D_00006630.index[i] == key) {
+            D_00006630.index[i] = 0xFFFF;
+            D_00006630.dirty = 1;
+            ret = 0;
+            break;
+        }
+    }
+    sceKernelCpuResumeIntr(intr);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/idstorage", sceIdStorageDeleteLeaf);
+#endif
 
+#if FW_VERSION < 300
+s32 sceIdStorageLookup(u16 key, u32 offset, void *buf, u32 len) {
+    u8 page[512];
+    s32 ret;
+
+    if (key > 0xFFEF)
+        return 0x80000100;
+    if (offset + len > 512)
+        return 0x800001FE;
+    if (!D_00006630.formatted)
+        return 0x80000108;
+    ret = _sceIdStorageLockMutex();
+    if (ret < 0)
+        return ret;
+    if (len == 512) {
+        ret = sceIdStorageReadLeaf(key, buf);
+    } else {
+        ret = sceIdStorageReadLeaf(key, page);
+        if (ret == 0)
+            memcpy(buf, page + offset, len);
+    }
+    if (ret < 0) {
+        D_00006630.owner = -1;
+        sceKernelSignalSema(D_00006630.sema, 1);
+        return ret;
+    }
+    D_00006630.owner = -1;
+    sceKernelSignalSema(D_00006630.sema, 1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/idstorage", sceIdStorageLookup);
+#endif
 
+#if FW_VERSION < 300
+s32 sceIdStorageUpdate(u16 key, u32 offset, void *buf, u32 len) {
+    u8 page[512];
+    s32 ret;
+
+    if (key > 0xFFEF)
+        return 0x80000100;
+    if (offset + len > 512)
+        return 0x800001FE;
+    if (!D_00006630.formatted)
+        return 0x80000108;
+    if (D_00006630.unk15)
+        return -1;
+    ret = _sceIdStorageLockMutex();
+    if (ret < 0)
+        return ret;
+    if (len == 512) {
+        ret = sceIdStorageWriteLeaf(key, buf);
+    } else {
+        ret = sceIdStorageReadLeaf(key, page);
+        if (ret == 0) {
+            memcpy(page + offset, buf, len);
+            ret = sceIdStorageWriteLeaf(key, page);
+        }
+    }
+    if (ret < 0) {
+        D_00006630.owner = -1;
+        sceKernelSignalSema(D_00006630.sema, 1);
+        return ret;
+    }
+    D_00006630.owner = -1;
+    sceKernelSignalSema(D_00006630.sema, 1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/idstorage", sceIdStorageUpdate);
+#endif
 
 s32 module_start(void) {
     sceIdStorageInit();
@@ -250,7 +364,30 @@ s32 _sceIdStorageLockMutex(void) {
 INCLUDE_ASM("nonmatchings/idstorage", _sceIdStorageLockMutex);
 #endif
 
+#if FW_VERSION < 300
+s32 func_00001CA0(void) {
+    s32 n = D_00006630.pagesPerBlock;
+    s32 found = -1;
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < 512; i += n) {
+        for (j = 0; j < n; j++) {
+            if (D_00006630.index[i + j] != 0xFFFF)
+                break;
+        }
+        if (j == n) {
+            found = i;
+            break;
+        }
+    }
+    if (found < 0)
+        return 0x80000022;
+    return found;
+}
+#else
 INCLUDE_ASM("nonmatchings/idstorage", func_00001CA0);
+#endif
 
 #if FW_VERSION < 271
 s32 _sceIdStorageFindKeyPos(u16 id) {

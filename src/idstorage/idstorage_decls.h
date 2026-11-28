@@ -31,6 +31,7 @@ extern SceIdStorage D_00006630;
 extern u8 D_00006644;
 extern u8 D_00006645;
 
+void *memcpy(void *d, const void *s, u32 n);
 s32 module_reboot_before(void);
 s32 module_start(void);
 s32 sceIdStorageEnd(void);
@@ -40,8 +41,10 @@ M2C_UNK sceIdStorageInit();
 s32 sceIdStorageIsDirty(void);
 u8 sceIdStorageIsFormatted(void);
 u8 sceIdStorageIsReadOnly(void);
+s32 sceIdStorageReadLeaf(u16 key, void *buf);
 s32 sceIdStorageResume(void);
 s32 sceIdStorageSuspend(void);
+s32 sceIdStorageWriteLeaf(u16 key, void *buf);
 void sceKernelCpuResumeIntr(s32);
 s32 sceKernelCpuSuspendIntr(void);
 s32 sceKernelDeleteFpl(s32);
