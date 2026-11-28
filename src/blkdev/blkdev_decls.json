@@ -3,9 +3,12 @@
   "Kprintf": "s32 Kprintf(const char *fmt, ...);",
   "look_ctype_table": "s32 look_ctype_table(s32 c);",
   "module_start": "s32 module_start(void);",
-  "sceBLKInit": "M2C_UNK sceBLKInit();",
+  "sceBLKInit": "s32 sceBLKInit(void);",
+  "sceBLKRegister": "s32 sceBLKRegister(const char *name, s32 a1, s32 a2, s32 a3, void *dev);",
   "sceBLKUnRegister": "s32 sceBLKUnRegister(s32 *, s32);",
   "sceKernelAssert": "void sceKernelAssert(s32 test, s32 lvl);",
+  "sceKernelCreateHeap": "s32 sceKernelCreateHeap(s32 part, u32 size, s32 flag, const char *name);",
+  "sceKernelCreateSema": "s32 sceKernelCreateSema(const char *name, u32 attr, s32 init, s32 max, void *opt);",
   "sceKernelDeleteHeap": "s32 sceKernelDeleteHeap(s32);",
   "sceKernelDeleteSema": "s32 sceKernelDeleteSema(s32);",
   "sceKernelSignalSema": "s32 sceKernelSignalSema(SceUID semaid, s32 signal);",
@@ -14,11 +17,17 @@
   "strncmp": "s32 strncmp(const char *a, const char *b, u32 n);",
   "strtol": "s32 strtol(const char *s, char **end, s32 base);"
  },
+ "types": {
+  "pspGp": "static inline u32 pspGetGp(void) {\n    u32 gp;\n    asm volatile(\"move %0, $gp\" : \"=r\"(gp));\n    return gp;\n}\nstatic inline u32 pspSetGp(u32 gp) {\n    u32 old;\n    asm volatile(\"move %0, $gp\\n\\tmove $gp, %1\" : \"=&r\"(old) : \"r\"(gp) : \"memory\");\n    return old;\n}"
+ },
  "vars": {
+  "D_00000F00": "extern s32 D_00000F00;",
   "D_00000F10": "extern s32 D_00000F10;",
+  "D_00000F20": "extern s32 D_00000F20;",
   "D_00000F30": "extern s32 D_00000F30;",
   "D_00001000": "extern s32 *D_00001000[];",
   "D_00001014": "extern char D_00001014[];",
-  "D_00001034": "extern char D_00001034[];"
+  "D_00001034": "extern char D_00001034[];",
+  "D_000010C0": "extern s32 D_000010C0[];"
  }
 }
