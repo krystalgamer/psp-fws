@@ -4,3 +4,5 @@ sceKernelCpuSuspendIntr = 0x00000374; // type:func
 sceKernelCpuResumeIntr = 0x0000037C; // type:func
 sceKernelCpuResumeIntrWithSync = 0x00000384; // type:func
 sceKernelSm1RegisterOperations = 0x0000038C; // type:func
+g_sm1 = 0x000004B0; // size:0x14
+g_sm1Ops = 0x00000478;
