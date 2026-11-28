@@ -177,7 +177,7 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003F78);
 #if FW_VERSION >= 250 && FW_VERSION < 282
 void func_000040DC(M2C_UNK **arg0) {
     *arg0 = &D_00011AC8;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004104);
@@ -186,21 +186,21 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004104);
 #if FW_VERSION < 282
 void func_00003F18(M2C_UNK **arg0) {
     *arg0 = &D_00011AE8;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
 #if FW_VERSION >= 350
 void func_0000403C(M2C_UNK **arg0) {
     *arg0 = &D_00019308;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
 void func_0000403C(M2C_UNK **arg0) {
     *arg0 = &D_00011AD8;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -209,7 +209,7 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004064);
 
 void func_0000412C(M2C_UNK **arg0) {
     *arg0 = &D_00011AE8;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -315,7 +315,7 @@ void func_000043D4(void) {
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_000043D4(void) {
     func_00006768();
-    _ZN3paf4View9PlaySoundEPKc(D_00012984, &D_00010C3C);
+    ((paf::View *) (D_00012984))->paf::View::PlaySound((char const*) (&D_00010C3C));
     vsh::ShowButtonNavigation_Back((bool) 0);
     func_000042D8();
 }
@@ -595,9 +595,9 @@ void func_00005C88(void) {
     s32 temp_v0;
     struct Unk_func_00005C88_temp_v0_2 *temp_v0_2;
 
-    temp_v0 = _ZN3paf4View4FindEPKc(&D_00011CFC);
+    temp_v0 = ((s32) paf::View::Find((char const*) (&D_00011CFC)));
     if (temp_v0 != 0) {
-        temp_v0_2 = _ZNK3paf4View12GetInterfaceEi(temp_v0, 1);
+        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
         if (temp_v0_2 != NULL) {
             temp_v0_2->unkC(0, &func_00005CE8, 0, 0);
         }
@@ -759,9 +759,9 @@ void func_00006584(void) {
     s32 temp_v0;
     struct Unk_func_00006584_temp_v0_2 *temp_v0_2;
 
-    temp_v0 = _ZN3paf4View4FindEPKc(&D_00011D88);
+    temp_v0 = ((s32) paf::View::Find((char const*) (&D_00011D88)));
     if (temp_v0 != 0) {
-        temp_v0_2 = _ZNK3paf4View12GetInterfaceEi(temp_v0, 1);
+        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
         if (temp_v0_2 != NULL) {
             temp_v0_2->unkC(0, &func_000064F4, 0, 0);
         }
@@ -853,9 +853,9 @@ void func_0000670C(void) {
     s32 temp_v0;
     void *temp_v0_2;
 
-    temp_v0 = _ZN3paf4View4FindEPKc(&D_00011DEC);
+    temp_v0 = ((s32) paf::View::Find((char const*) (&D_00011DEC)));
     if (temp_v0 != 0) {
-        temp_v0_2 = _ZNK3paf4View12GetInterfaceEi(temp_v0, 1);
+        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
         if (temp_v0_2 != NULL) {
             M2C_FIELD(temp_v0_2, M2C_UNK (**)(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK), 0xC)(0, &func_0000669C, 0, 0);
         }
@@ -869,9 +869,9 @@ void func_0000670C(void) {
     s32 temp_v0;
     void *temp_v0_2;
 
-    temp_v0 = _ZN3paf4View4FindEPKc(&D_00011DEC);
+    temp_v0 = ((s32) paf::View::Find((char const*) (&D_00011DEC)));
     if (temp_v0 != 0) {
-        temp_v0_2 = _ZNK3paf4View12GetInterfaceEi(temp_v0, 1);
+        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
         if (temp_v0_2 != NULL) {
             M2C_FIELD(temp_v0_2, M2C_UNK (**)(M2C_UNK, M2C_UNK *, M2C_UNK), 0xC)(0, &func_0000669C, 0);
         }
@@ -901,9 +901,9 @@ void func_00006974(void) {
     s32 temp_v0;
     struct Unk_func_00006974_temp_v0_2 *temp_v0_2;
 
-    temp_v0 = _ZN3paf4View4FindEPKc(&D_00011DEC);
+    temp_v0 = ((s32) paf::View::Find((char const*) (&D_00011DEC)));
     if (temp_v0 != 0) {
-        temp_v0_2 = _ZNK3paf4View12GetInterfaceEi(temp_v0, 1);
+        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
         if (temp_v0_2 != NULL) {
             temp_v0_2->unkC(0, &func_000068E4, 0, 0);
         }
@@ -949,9 +949,9 @@ void func_00006BF4(void) {
     s32 temp_v0;
     void *temp_v0_2;
 
-    temp_v0 = _ZN3paf4View4FindEPKc(&D_00010E80);
+    temp_v0 = ((s32) paf::View::Find((char const*) (&D_00010E80)));
     if (temp_v0 != 0) {
-        temp_v0_2 = _ZNK3paf4View12GetInterfaceEi(temp_v0, 1);
+        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
         if (temp_v0_2 != NULL) {
             M2C_FIELD(temp_v0_2, M2C_UNK (**)(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK), 0xC)(0, &func_00006B7C, 0, 0);
         }
@@ -965,9 +965,9 @@ void func_00006BF4(void) {
     s32 temp_v0;
     void *temp_v0_2;
 
-    temp_v0 = _ZN3paf4View4FindEPKc(&D_00010E80);
+    temp_v0 = ((s32) paf::View::Find((char const*) (&D_00010E80)));
     if (temp_v0 != 0) {
-        temp_v0_2 = _ZNK3paf4View12GetInterfaceEi(temp_v0, 1);
+        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
         if (temp_v0_2 != NULL) {
             M2C_FIELD(temp_v0_2, M2C_UNK (**)(M2C_UNK, M2C_UNK *, M2C_UNK), 0xC)(0, &func_00006B7C, 0);
         }
@@ -1150,7 +1150,7 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005F40);
 void func_00006030(s32 arg0) {
     void *temp_v0;
 
-    temp_v0 = _ZNK3paf4View12GetInterfaceEi(arg0, 1);
+    temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
     if (temp_v0 != NULL) {
         M2C_FIELD(temp_v0, M2C_UNK (**)(M2C_UNK *), 4)(&func_00006F0C);
     }
@@ -1162,7 +1162,7 @@ void func_00006030(s32 arg0) {
     void *temp_v0;
 
     D_00012AC8 = arg0;
-    temp_v0 = _ZNK3paf4View12GetInterfaceEi(arg0, 1);
+    temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
     if (temp_v0 != NULL) {
         M2C_FIELD(temp_v0, M2C_UNK (**)(M2C_UNK *), 4)(&func_00005F40);
     }
@@ -1178,7 +1178,7 @@ void func_00006030(s32 arg0) {
     void *temp_v0;
 
     D_000116AC_v100 = arg0;
-    temp_v0 = _ZNK3paf4View12GetInterfaceEi(arg0, 1);
+    temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
     if (temp_v0 != NULL) {
         M2C_FIELD(temp_v0, M2C_UNK (**)(M2C_UNK *), 4)(&func_00005F40);
     }
@@ -1209,7 +1209,7 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_0000613C);
 void func_00007024(s32 arg0) {
     struct Unk_func_00007024_temp_v0 *temp_v0;
 
-    temp_v0 = _ZNK3paf4View12GetInterfaceEi(arg0, 1);
+    temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
     if (temp_v0 != NULL) {
         temp_v0->unk4(&func_00007058);
     }

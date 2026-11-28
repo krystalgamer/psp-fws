@@ -274,12 +274,12 @@ INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_000080B0);
 #if FW_VERSION < 282
 s32 func_00007490(s32 arg0) {
     M2C_FIELD(arg0, s32 *, 0x30) = -1;
-    return _ZN11PageManager4ExitEv();
+    return ((M2C_UNK) PageManager::Exit());
 }
 #else
 void func_000080FC(struct Unk_func_000080FC_0 *arg0) {
     arg0->unk30 = -1;
-    _ZN11PageManager4ExitEv();
+    PageManager::Exit();
 }
 #endif
 
@@ -293,7 +293,7 @@ void func_000074E0(void *arg0, s32 arg1) {
 
 void func_00007500(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x30) = -1;
-    _ZN11PageManager5ClearEv();
+    PageManager::Clear();
 }
 #else
 void func_00008160(struct Unk_func_00008160_0 *arg0, s32 arg1) {
@@ -303,6 +303,6 @@ void func_00008160(struct Unk_func_00008160_0 *arg0, s32 arg1) {
 
 void func_00008180(struct Unk_func_00008180_0 *arg0) {
     arg0->unk30 = -1;
-    _ZN11PageManager5ClearEv();
+    PageManager::Clear();
 }
 #endif

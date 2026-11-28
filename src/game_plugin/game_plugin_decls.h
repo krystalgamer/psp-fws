@@ -17,6 +17,18 @@ namespace vsh {
     int ShowButtonNavigation_Enter(bool);
 }
 }
+namespace paf {
+class PhHandler {
+public:
+    int KillTimerCB(int);
+};
+}
+class PageManager {
+public:
+    int ReturnTopmenu(int);
+    static int Clear();
+    static int Exit();
+};
 #endif
 
 struct Unk_func_00005C88_temp_v0_2 {
@@ -158,6 +170,17 @@ struct Unk_func_000084EC_0 {
 
 typedef void (*func_ptr)(void);
 
+#ifndef __cplusplus
+typedef struct PageManager PageManager;
+typedef struct PhHandler PhHandler;
+struct PageManager {
+    void *vptr;
+};
+struct PhHandler {
+    void *vptr;
+};
+#endif
+
 extern M2C_UNK D_00010C3C;
 extern s32 D_00010E80;
 extern M2C_UNK D_00011530;
@@ -237,21 +260,10 @@ extern M2C_UNK func_00006F0C;
 extern M2C_UNK func_00007058;
 
 M2C_UNK InputDevice_PspPad_Unlock(...);
-M2C_UNK _ZN11PageManager13ReturnTopmenuEi(M2C_UNK *, M2C_UNK);
-M2C_UNK _ZN11PageManager4ExitEv(void);
-M2C_UNK _ZN11PageManager5ClearEv(void);
 M2C_UNK _ZN11PageManagerC2Ei(void *self, s32);
-M2C_UNK _ZN3paf4View12PageActivateEPKc(s32, s32);
-s32 _ZN3paf4View4FindEPKc(M2C_UNK *);
-M2C_UNK _ZN3paf4View8PageOpenEPKcii(s32, s32, M2C_UNK, M2C_UNK);
 M2C_UNK _ZN3paf4View9PageCloseEPKc(s32);
-M2C_UNK _ZN3paf4View9PlaySoundEPKc(s32, M2C_UNK *);
-s32 _ZN3paf6Module12SetInterfaceEiPv(s32, s32, s32);
-M2C_UNK _ZN3paf9PhHandler11KillTimerCBEi(s32, M2C_UNK);
 M2C_UNK _ZN3vsh26ShowButtonNavigation_EnterEb(M2C_UNK);
-void *_ZNK3paf4View12GetInterfaceEi(s32, M2C_UNK);
 M2C_UNK _ZNK3paf4View8PageRootEPKc(s32);
-M2C_UNK _ZdlPv(void *);
 M2C_UNK func_00000000(...);
 s32 func_000004E8(s32 arg0);
 void func_00000510(void);

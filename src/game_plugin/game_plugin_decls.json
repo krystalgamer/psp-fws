@@ -1,21 +1,10 @@
 {
  "funcs": {
   "InputDevice_PspPad_Unlock": "M2C_UNK InputDevice_PspPad_Unlock();",
-  "_ZN11PageManager13ReturnTopmenuEi": "M2C_UNK _ZN11PageManager13ReturnTopmenuEi(M2C_UNK *, M2C_UNK);",
-  "_ZN11PageManager4ExitEv": "M2C_UNK _ZN11PageManager4ExitEv();",
-  "_ZN11PageManager5ClearEv": "M2C_UNK _ZN11PageManager5ClearEv();",
   "_ZN11PageManagerC2Ei": "M2C_UNK _ZN11PageManagerC2Ei();",
-  "_ZN3paf4View12PageActivateEPKc": "M2C_UNK _ZN3paf4View12PageActivateEPKc(s32, s32);",
-  "_ZN3paf4View4FindEPKc": "s32 _ZN3paf4View4FindEPKc(M2C_UNK *);",
-  "_ZN3paf4View8PageOpenEPKcii": "M2C_UNK _ZN3paf4View8PageOpenEPKcii(s32, s32, M2C_UNK, M2C_UNK);",
   "_ZN3paf4View9PageCloseEPKc": "M2C_UNK _ZN3paf4View9PageCloseEPKc(s32);",
-  "_ZN3paf4View9PlaySoundEPKc": "M2C_UNK _ZN3paf4View9PlaySoundEPKc(s32, M2C_UNK *);",
-  "_ZN3paf6Module12SetInterfaceEiPv": "s32 _ZN3paf6Module12SetInterfaceEiPv(s32, s32, s32);",
-  "_ZN3paf9PhHandler11KillTimerCBEi": "M2C_UNK _ZN3paf9PhHandler11KillTimerCBEi(s32, M2C_UNK);",
   "_ZN3vsh26ShowButtonNavigation_EnterEb": "M2C_UNK _ZN3vsh26ShowButtonNavigation_EnterEb(M2C_UNK);",
-  "_ZNK3paf4View12GetInterfaceEi": "void *_ZNK3paf4View12GetInterfaceEi(s32, M2C_UNK);",
   "_ZNK3paf4View8PageRootEPKc": "M2C_UNK _ZNK3paf4View8PageRootEPKc(s32);",
-  "_ZdlPv": "M2C_UNK _ZdlPv();",
   "func_00000000": "M2C_UNK func_00000000();",
   "func_000004E8": "s32 func_000004E8(s32 arg0);",
   "func_00000510": "void func_00000510(void);",
@@ -216,7 +205,7 @@
   "vsh_B55C095C": "M2C_UNK vsh_B55C095C(M2C_UNK *);"
  },
  "types": {
-  "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int ShowButtonNavigation_Back(bool);\n    int ShowButtonNavigation_Enter(bool);\n}\n}\n#endif",
+  "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int ShowButtonNavigation_Back(bool);\n    int ShowButtonNavigation_Enter(bool);\n}\n}\nnamespace paf {\nclass PhHandler {\npublic:\n    int KillTimerCB(int);\n};\n}\nclass PageManager {\npublic:\n    int ReturnTopmenu(int);\n    static int Clear();\n    static int Exit();\n};\n#endif",
   "Unk_func_00005C88_temp_v0_2": "struct Unk_func_00005C88_temp_v0_2 {\n    u8 pad0[0xC];\n    M2C_UNK (*unkC)(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK);\n};",
   "Unk_func_00006584_temp_v0_2": "struct Unk_func_00006584_temp_v0_2 {\n    u8 pad0[0xC];\n    M2C_UNK (*unkC)(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK);\n};",
   "Unk_func_00006974_temp_v0_2": "struct Unk_func_00006974_temp_v0_2 {\n    u8 pad0[0xC];\n    M2C_UNK (*unkC)(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK);\n};",

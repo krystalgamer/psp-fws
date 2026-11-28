@@ -15,8 +15,8 @@ s32 func_000075F4(void *arg0) {
     temp_v0 = func_000081FC();
     var_v0 = -1;
     if (temp_v0 != 0) {
-        _ZN3paf4View8PageOpenEPKcii(M2C_FIELD(arg0, s32 *, 4), temp_v0, 0, 0);
-        _ZN3paf4View12PageActivateEPKc(M2C_FIELD(arg0, s32 *, 4), temp_v0);
+        ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageOpen((char const*) (temp_v0), 0, 0);
+        ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageActivate((char const*) (temp_v0));
         var_v0 = 0;
     }
     return var_v0;
@@ -32,7 +32,7 @@ s32 func_00008274(struct Unk_func_00008274_0 *arg0) {
     var_v0 = -1;
     if (temp_v0 != 0) {
         scePaf_39E62C88(arg0->unk4, temp_v0, 0, 0);
-        _ZN3paf4View12PageActivateEPKc(arg0->unk4, temp_v0);
+        ((paf::View *) (arg0->unk4))->paf::View::PageActivate((char const*) (temp_v0));
         var_v0 = 0;
     }
     return var_v0;
@@ -47,8 +47,8 @@ s32 func_00008274(struct Unk_func_00008274_0 *arg0) {
     temp_v0 = func_000081FC();
     var_v0 = -1;
     if (temp_v0 != 0) {
-        _ZN3paf4View8PageOpenEPKcii(arg0->unk4, temp_v0, 0, 0);
-        _ZN3paf4View12PageActivateEPKc(arg0->unk4, temp_v0);
+        ((paf::View *) (arg0->unk4))->paf::View::PageOpen((char const*) (temp_v0), 0, 0);
+        ((paf::View *) (arg0->unk4))->paf::View::PageActivate((char const*) (temp_v0));
         var_v0 = 0;
     }
     return var_v0;
@@ -89,11 +89,11 @@ s32 func_00007808(void *arg0) {
 }
 
 void func_00007810(void *arg0, s32 arg1) {
-    _ZN3paf4View8PageOpenEPKcii(M2C_FIELD(arg0, s32 *, 4), arg1, 0, 0);
+    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageOpen((char const*) (arg1), 0, 0);
 }
 
 void func_00007834(void *arg0, s32 arg1) {
-    _ZN3paf4View12PageActivateEPKc(M2C_FIELD(arg0, s32 *, 4), arg1);
+    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageActivate((char const*) (arg1));
 }
 
 void func_00007850(void *arg0) {
@@ -141,13 +141,13 @@ void func_00008490(struct Unk_func_00008490_0 *arg0, s32 arg1) {
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
 void func_00008490(struct Unk_func_00008490_0 *arg0, s32 arg1) {
-    _ZN3paf4View8PageOpenEPKcii(arg0->unk4, arg1, 0, 0);
+    ((paf::View *) (arg0->unk4))->paf::View::PageOpen((char const*) (arg1), 0, 0);
 }
 #endif
 
 #if FW_VERSION >= 282
 void func_000084B4(struct Unk_func_000084B4_0 *arg0, s32 arg1) {
-    _ZN3paf4View12PageActivateEPKc(arg0->unk4, arg1);
+    ((paf::View *) (arg0->unk4))->paf::View::PageActivate((char const*) (arg1));
 }
 
 void func_000084D0(struct Unk_func_000084D0_0 *arg0) {

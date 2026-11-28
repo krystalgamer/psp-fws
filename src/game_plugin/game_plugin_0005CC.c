@@ -159,14 +159,14 @@ void func_00000E68(M2C_UNK **arg0) {
 #if FW_VERSION >= 350
 void func_00000E78(s32 **arg0) {
     *arg0 = &D_00011890;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
 void func_00000E78(M2C_UNK **arg0) {
     *arg0 = &D_00011890;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -198,7 +198,7 @@ void func_00001208(void) {
     if (D_00015B0D != 0) {
 
     } else {
-        _ZN3paf4View4FindEPKc(&D_00014340);
+        paf::View::Find((char const*) (&D_00014340));
         func_000081A4((s32) &D_0001247C);
     }
 }
@@ -210,7 +210,7 @@ INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00001260);
 void func_00001298(s32 arg0) {
     void *temp_v0;
 
-    temp_v0 = _ZNK3paf4View12GetInterfaceEi(arg0, 1);
+    temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
     if (temp_v0 != NULL) {
         M2C_FIELD(temp_v0, M2C_UNK (**)(M2C_UNK *, M2C_UNK), 4)(&func_00001260, 0);
     }
@@ -464,7 +464,7 @@ INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000880);
 
 #if FW_VERSION < 271
 void func_00000868(s32 arg0) {
-    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_00011530);
+    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_00011530));
 }
 
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000C20);
@@ -561,7 +561,7 @@ void func_000013BC(M2C_UNK **arg0) {
     func_00000EA0((s32) ((u8 *) arg0 + 0x3C));
     func_000011C4((s32) ((u8 *) arg0 + 0x1C));
     func_000010E4((s32) ((u8 *) arg0 + 0xC));
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -578,7 +578,7 @@ void func_00000E68(s32 **arg0) {
 
 void func_00000E78(s32 **arg0) {
     *arg0 = &D_00011890;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -986,10 +986,10 @@ void func_00002640(s32 arg0) {
     if (func_00002CEC() == 0) {
 
     } else {
-        _ZN3paf9PhHandler11KillTimerCBEi(arg0, 2);
+        ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(2);
         temp_s1 = D_00011620;
-        _ZN3paf4View8PageOpenEPKcii(temp_s1, (s32) &D_00011980, 0, 0);
-        _ZN3paf4View12PageActivateEPKc(temp_s1, (s32) &D_00011980);
+        ((paf::View *) (temp_s1))->paf::View::PageOpen((char const*) ((s32) &D_00011980), 0, 0);
+        ((paf::View *) (temp_s1))->paf::View::PageActivate((char const*) ((s32) &D_00011980));
         InputDevice_PspPad_Unlock();
     }
 }
@@ -1003,10 +1003,10 @@ void func_00002640(s32 arg0) {
         if (D_00012A98 == 0) {
 
         } else {
-            _ZN3paf9PhHandler11KillTimerCBEi(arg0, 2);
+            ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(2);
             temp_s1 = D_00011580;
-            _ZN3paf4View8PageOpenEPKcii(temp_s1, (s32) &D_00011980, 0, 0);
-            _ZN3paf4View12PageActivateEPKc(temp_s1, (s32) &D_00011980);
+            ((paf::View *) (temp_s1))->paf::View::PageOpen((char const*) ((s32) &D_00011980), 0, 0);
+            ((paf::View *) (temp_s1))->paf::View::PageActivate((char const*) ((s32) &D_00011980));
             InputDevice_PspPad_Unlock();
         }
     }
@@ -1021,10 +1021,10 @@ void func_00002640(s32 arg0) {
         if (D_00011680 == 0) {
 
         } else {
-            _ZN3paf9PhHandler11KillTimerCBEi(arg0, 2);
+            ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(2);
             temp_s1 = D_00011580;
-            _ZN3paf4View8PageOpenEPKcii(temp_s1, (s32) &D_00011980, 0, 0);
-            _ZN3paf4View12PageActivateEPKc(temp_s1, (s32) &D_00011980);
+            ((paf::View *) (temp_s1))->paf::View::PageOpen((char const*) ((s32) &D_00011980), 0, 0);
+            ((paf::View *) (temp_s1))->paf::View::PageActivate((char const*) ((s32) &D_00011980));
         }
     }
 }
@@ -1057,18 +1057,18 @@ void func_00002880(s32 arg0) {
     if (D_0001167C != 0) {
 
     } else {
-        _ZN3paf9PhHandler11KillTimerCBEi(arg0, 1);
+        ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(1);
         temp_s0 = D_00011678;
         if (temp_s0 == 0) {
 
         } else {
             sceVshCommonGui_57F57F40(temp_s0);
-            _ZdlPv(temp_s0);
+            operator delete((void *) (temp_s0));
         }
         D_00011678 = 0;
         vsh::ShowButtonNavigation_Enter((bool) 0);
         vsh::ShowButtonNavigation_Back((bool) 0);
-        _ZN11PageManager13ReturnTopmenuEi(&D_0001157C, 2);
+        ((PageManager *) (&D_0001157C))->PageManager::ReturnTopmenu(2);
         InputDevice_PspPad_Unlock();
     }
 }
