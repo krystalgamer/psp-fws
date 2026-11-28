@@ -1,3 +1,4 @@
+/* cflags[201,250,260]: -O2 -frename-registers */
 /* compiler[271]: 1.9.2 */
 /* cflags[271]: -O2 -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
@@ -27,9 +28,7 @@ s32 module_start(void) {
 }
 #endif
 
-#if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/clockgen", module_reboot_before);
-#else
+#if FW_VERSION < 271
 s32 module_reboot_before(void) {
     if (D_00000930 >= 0) {
         sceKernelDeleteSema(D_00000930);
@@ -38,13 +37,15 @@ s32 module_reboot_before(void) {
     sceKernelUnregisterSysEventHandler(&D_0000093C);
     return 0;
 }
+#else
+INCLUDE_ASM("nonmatchings/clockgen", module_reboot_before);
 #endif
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/clockgen", sceClockgenInit);
+#endif
 
-INCLUDE_ASM("nonmatchings/clockgen", sceClockgenEnd);
-#else
+#if FW_VERSION < 271
 s32 sceClockgenEnd(void) {
     if (D_00000930 >= 0) {
         sceKernelDeleteSema(D_00000930);
@@ -53,6 +54,8 @@ s32 sceClockgenEnd(void) {
     sceKernelUnregisterSysEventHandler(&D_0000093C);
     return 0;
 }
+#else
+INCLUDE_ASM("nonmatchings/clockgen", sceClockgenEnd);
 #endif
 
 #if FW_VERSION >= 201
