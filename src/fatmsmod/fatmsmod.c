@@ -1186,13 +1186,9 @@ err:
 }
 #else
 INCLUDE_ASM("nonmatchings/fatmsmod", df_chstat);
+#endif
 
 s32 df_rename(SceIoIob *iob, const char *name, const char *newName, s32 arg) {
-#endif
-
-#if FW_VERSION == 100
-s32 df_rename(SceIoIob *iob, const char *name, const char *newName) {
-#endif
 
     SceUID heap;
     char *path;
