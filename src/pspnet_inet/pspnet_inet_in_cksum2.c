@@ -2386,8 +2386,7 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00018640);
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_000192B8);
 #endif
 
-#if FW_VERSION < 201
-
+#if FW_VERSION < 271
 void icmp_reflect(struct mbuf *m)
 {
 	struct ip *ip = mtod(m, struct ip *);
@@ -2501,17 +2500,17 @@ void icmp_reflect(struct mbuf *m)
 			    if (opt == IPOPT_NOP)
 				    len = 1;
 			    else {
-				    if (cnt < IPOPT_OLEN + sizeof(*cp))
+				    if (cnt < SCMP(IPOPT_OLEN + sizeof(*cp)))
 					    break;
 				    len = cp[IPOPT_OLEN];
-				    if (len < IPOPT_OLEN + sizeof(*cp) ||
-				        len > cnt)
+				    if (len < SCMP(IPOPT_OLEN + sizeof(*cp)) ||
+				        SCMP(len) > cnt)
 					    break;
 			    }
 
 			    if (opt == IPOPT_RR || opt == IPOPT_TS ||
 				opt == IPOPT_SECURITY) {
-				    func_0002C9B8((char *)cp,
+				    bcopy((char *)cp,
 					mtod(opts, char *) + opts->m_len, len);
 				    opts->m_len += len;
 			    }
@@ -2532,7 +2531,7 @@ void icmp_reflect(struct mbuf *m)
 		if (m->m_flags & M_PKTHDR)
 			m->m_pkthdr.len -= optlen;
 		optlen += sizeof(struct ip);
-		func_0002C9B8((char *)ip + optlen, (char *)(ip + 1),
+		bcopy((char *)ip + optlen, (char *)(ip + 1),
 			 (unsigned)(m->m_len - sizeof(struct ip)));
 	}
 	m->m_flags &= ~(M_BCAST|M_MCAST);
@@ -2547,9 +2546,10 @@ done:
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00018A90);
 #endif
 
-#if FW_VERSION >= 201
+#if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", icmp_reflect);
 #endif
+
 
 void icmp_send(struct mbuf *m, struct mbuf *opts) {
     struct ip *ip = mtod(m, struct ip *);

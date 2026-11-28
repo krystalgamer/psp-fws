@@ -1736,6 +1736,12 @@ typedef u32 tcp_seq;
 #define EISCONN 0x7F
 #define ENOTCONN 0x80
 
+/* bcopy: a local copy in 1.x, sceNetBcopy from 2.01 */
+#if FW_VERSION >= 201
+#define bcopy(s, d, n) sceNetBcopy((s), (d), (n))
+#else
+#define bcopy(s, d, n) func_0002C9B8((s), (d), (n))
+#endif
 /* bzero: a local memset in 1.x, sceNetBzero from 2.01 */
 #if FW_VERSION >= 201
 #define bzero(p, n) sceNetBzero((p), (n))
