@@ -2492,7 +2492,59 @@ s32 func_00005420(void) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/dialogmain", func_00005420);
+s32 func_00005420(void) {
+    s32 temp_s0;
+    s32 temp_s0_2;
+    s32 temp_s0_3;
+    s32 temp_s0_4;
+    s32 temp_v0;
+    s32 var_s2;
+
+    var_s2 = 0;
+    if (D_00009AB8 == 1) {
+        temp_v0 = sceNetAdhocctlTerm();
+        var_s2 = temp_v0;
+        if (temp_v0 == 0) {
+
+        } else {
+            sce_paf_private_printf("sceNetAdhocctlTerm() failed. ret = %d\n", temp_v0);
+        }
+        temp_s0 = D_00009AE0;
+        if (temp_s0 == 0) {
+
+        } else {
+            _ZN3paf6ModuleD1Ev(temp_s0);
+            _ZdlPv(temp_s0);
+        }
+        temp_s0_2 = D_00009AEC;
+        D_00009AE0 = 0;
+        if (temp_s0_2 == 0) {
+
+        } else {
+            _ZN3paf6ModuleD1Ev(temp_s0_2);
+            _ZdlPv(temp_s0_2);
+        }
+        temp_s0_3 = D_00009AE8;
+        D_00009AEC = 0;
+        if (temp_s0_3 == 0) {
+
+        } else {
+            _ZN3paf6ModuleD1Ev(temp_s0_3);
+            _ZdlPv(temp_s0_3);
+        }
+        temp_s0_4 = D_00009AE4;
+        D_00009AE8 = 0;
+        if (temp_s0_4 == 0) {
+            D_00009AE4 = 0;
+        } else {
+            _ZN3paf6ModuleD1Ev(temp_s0_4);
+            _ZdlPv(temp_s0_4);
+            D_00009AE4 = 0;
+        }
+    }
+    D_00009AB8 -= 1;
+    return var_s2;
+}
 #endif
 
 #if FW_VERSION == 100
