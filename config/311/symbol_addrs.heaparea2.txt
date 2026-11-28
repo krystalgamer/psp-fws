@@ -28,3 +28,5 @@ D_0000048C_v311 = 0x0000048C; // rom:0x52C
 D_000004C4_v311 = 0x000004C4; // rom:0x564
 D_000004D8_v311 = 0x000004D8; // rom:0x578
 // shared names (tools/add_version.py) end
+g_heapUid = 0x00000598;
+g_heapInited = 0x0000058C;
