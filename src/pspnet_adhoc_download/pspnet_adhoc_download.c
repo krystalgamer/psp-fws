@@ -281,12 +281,12 @@ void func_00002118(void) {
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00002150);
 
-#if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_000021C4);
-#else
+#if FW_VERSION < 201 || FW_VERSION >= 271
 void func_000021C4(void *arg0) {
     sceKernelFreeVpl(D_00003D90, arg0);
 }
+#else
+INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_000021C4);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
