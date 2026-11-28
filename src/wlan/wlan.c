@@ -2809,9 +2809,7 @@ s32 func_000071F8(SceSize args, void *argp) {
     sceKernelExitDeleteThread(0);
     return 0;
 }
-#endif
 
-#if FW_VERSION < 282
 s32 func_000090E8(struct Unk_func_000090E8_0 *arg0, s32 arg1, s8 *arg2) {
     s32 temp_s1;
 
@@ -4910,8 +4908,62 @@ INCLUDE_ASM("nonmatchings/wlan", func_0000FC6C);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/wlan", func_0000F5E4);
+s32 func_0000F5E4(SceWlanMac *mac) {
+    SceWlanMlmeSync *sync;
+    SceWlanSoftc *sc;
+    SceWlanMsg *msg;
+    u8 v;
+    s32 st;
 
+    mac->unkB0 = 1;
+    sync = mac->sync;
+    sc = mac->sc;
+    do {
+        st = func_00011E2C(mac);
+        if (st & 0x10)
+            func_0000AAB0(mac);
+        if (st & 2) {
+            if (sync->flags & 4) {
+                func_00010A58(mac);
+                sceKernelSetEventFlag(sync->evf34, 2);
+                func_00010C1C(mac);
+            } else if (sync->unk78 & 1) {
+                func_000152B4(mac, -2);
+                sceKernelSetEventFlag(sync->evf34, 2);
+                msg = func_0000840C(sc, sizeof(SceWlanMsg));
+                if (msg != NULL) {
+                    msg->cmd = 0x80000001;
+#if FW_VERSION >= 102
+                    msg->state = 0;
+#endif
+                    if (sceKernelSendMbx(sc->mbx, msg) == 0)
+                        goto sent;
+                    func_000067B8(sc, msg);
+                }
+                func_000152B4(mac, 1);
+            }
+        }
+    sent:
+        if (st & 8) {
+            func_00011F5C(mac);
+            v = ~8;
+            func_00009160(mac, 0x54, &v);
+        }
+        if (st & 1) {
+            sceKernelSetEventFlag(sync->evf34, 1);
+#if FW_VERSION < 102
+            if (sync->flags & 4)
+                func_00010A58(mac);
+#endif
+        }
+        if (st & 4)
+            sceKernelSetEventFlag(sync->evf34, 4);
+    } while (mac->unkB0 != 0);
+    return 0;
+}
+#endif
+
+#if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/wlan", func_0000F7A0);
 
 s32 func_00010364(SceWlanMac *mac, s32 type, void *data) {

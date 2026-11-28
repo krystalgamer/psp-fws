@@ -326,7 +326,9 @@ typedef struct {
     s32 reqType;                /* 0x58 request handed to the MLME thread */
     void *reqData;              /* 0x5C */
     s32 reqResult;              /* 0x60 */
-    u8 unk64[0x78 - 0x64];
+    u32 unk64[2];
+    s32 unk6C;                  /* 0x6C */
+    u8 unk70[0x78 - 0x70];
     u32 unk78;                  /* 0x78 */
 #if FW_VERSION >= 150
     u32 unk7C;                  /* 0x7C */
@@ -766,6 +768,7 @@ extern SceWlanMsg D_0002A098;
 extern s32 D_0002A0B4;
 extern s32 D_0002A0B8;
 extern u16 D_0002A0C0;
+extern u8 D_0002A0C2;
 extern SceWlanMsg D_0002A820;
 extern SceWlanMsg D_0002A83C;
 extern SceWlanMsg D_0002D75C;
