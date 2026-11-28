@@ -82,6 +82,7 @@ extern s32 D_00004750;
 extern M2C_UNK D_00004824;
 extern s32 D_00004890;
 extern s8 D_00004894;
+extern M2C_UNK D_0000495C;
 extern s32 D_000049C0;
 
 M2C_UNK _ZN3paf4View12PageActivateEPKc(void *self, char *);
