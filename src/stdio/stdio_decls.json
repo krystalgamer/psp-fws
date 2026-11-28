@@ -34,10 +34,10 @@
   "sceKernelStdioLseek": "s32 sceKernelStdioLseek(void);",
   "sceKernelStdioOpen": "s32 sceKernelStdioOpen(void);",
   "sceKernelStdioRead": "s32 sceKernelStdioRead(void);",
-  "sceKernelStdioSendChar": "void sceKernelStdioSendChar(void);",
+  "sceKernelStdioSendChar": "void sceKernelStdioSendChar(s32 c);",
   "sceKernelStdioWrite": "s32 sceKernelStdioWrite(void);",
   "sceKernelStdout": "s32 sceKernelStdout(void);",
-  "sceKernelUart4SendCharFix": "void sceKernelUart4SendCharFix(s8 c);"
+  "sceKernelUart4SendCharFix": "s32 sceKernelUart4SendCharFix(s8 c);"
  },
  "types": {
   "Unk_func_00000A28_0": "struct Unk_func_00000A28_0 {\n    u8 pad0[0x4];\n    s32 unk4;\n};",

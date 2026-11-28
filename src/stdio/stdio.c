@@ -105,7 +105,13 @@ void puts(s32 arg0) {
 INCLUDE_ASM("nonmatchings/stdio", fdgetc);
 #endif
 
-#if FW_VERSION < 330
+#if FW_VERSION < 150 || (FW_VERSION >= 282 && FW_VERSION < 330)
+s32 getchar(void) {
+    return fdgetc(0);
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/stdio", getchar);
 #endif
 
@@ -214,7 +220,9 @@ INCLUDE_ASM("nonmatchings/stdio", sceKernelStdioRead);
 
 INCLUDE_ASM("nonmatchings/stdio", sceKernelStdioLseek);
 
-INCLUDE_ASM("nonmatchings/stdio", sceKernelStdioSendChar);
+void sceKernelStdioSendChar(s32 c) {
+    sceKernelUart4SendCharFix(c);
+}
 
 INCLUDE_ASM("nonmatchings/stdio", sceKernelStdioWrite);
 
@@ -234,7 +242,7 @@ void module_bootstart(void) {
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 330
-void sceKernelStdioSendChar(void) {
+void sceKernelStdioSendChar(s32 c) {
 }
 
 s32 sceKernelStdioWrite(void) {

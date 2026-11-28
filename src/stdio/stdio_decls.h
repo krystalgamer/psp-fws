@@ -52,9 +52,9 @@ s32 sceKernelStdioClose(void);
 s32 sceKernelStdioLseek(void);
 s32 sceKernelStdioOpen(void);
 s32 sceKernelStdioRead(void);
-void sceKernelStdioSendChar(void);
+void sceKernelStdioSendChar(s32 c);
 s32 sceKernelStdioWrite(void);
 s32 sceKernelStdout(void);
-void sceKernelUart4SendCharFix(s8 c);
+s32 sceKernelUart4SendCharFix(s8 c);
 
 #endif
