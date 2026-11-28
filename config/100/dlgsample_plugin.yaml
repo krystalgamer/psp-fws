@@ -55,6 +55,8 @@ segments:
     subsegments:
       - { start: 0x80, type: asm, name: init, linker_section: .init }
       - [0xA4, c, dlgsample_plugin]
+      - [0x18C, c, dlgsample_plugin_00010C]
+      - [0x2B0, c, dlgsample_plugin_000230]
       - [0x374, c, dlgsample_plugin_0002F4]
       - { start: 0x3CC, type: asm, name: fini, linker_section: .fini }
       - { start: 0x3E8, type: asm, name: sceStub, linker_section: .sceStub.text }

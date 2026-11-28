@@ -1,0 +1,25 @@
+/* lang: c++ */
+/* cflags[100,102]: -O2 */
+#include "common.h"
+#include "dlgsample_plugin_decls.h"
+
+u8 func_00000230(void) {
+    return D_00000540;
+}
+
+INCLUDE_ASM("nonmatchings/dlgsample_plugin_000230", func_0000023C);
+
+void func_00000290(void) {
+}
+
+void func_00000298(void) {
+}
+
+void func_000002A0(s32 arg0) {
+    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, &D_0000050C);
+}
+
+void func_000002C4(void **p) {
+    if (*p != _ZNSbIwSt11char_traitsIwESaIwEE4_Rep20_S_empty_rep_storageE)
+        sce_paf_private_free2(*p);
+}
