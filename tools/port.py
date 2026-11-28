@@ -65,7 +65,7 @@ def file_units(text):
     return out
 
 
-def c_body(mod, ver, name, raw=False):
+def c_body(mod, ver, name, raw=False, dst=None):
     sd = src_dir(ver, mod)
     fv = sorted({fw(v) for v in sharing_versions(ver, mod)})
     for f in sd.glob("*.c"):
@@ -98,6 +98,11 @@ def c_body(mod, ver, name, raw=False):
                             need.add(n)
                             text_used += t
                             changed = True
+                # a macro the shared file also defines for DST (per-version #defines) comes from DST's context
+                if dst is not None:
+                    dtext = resolve_fw(f.read_text(), fw(dst))
+                    need = {n for n in need if not any(n == u and t.lstrip().startswith("#") for u, t in units)
+                            or not re.search(rf"^\s*#\s*define\s+{re.escape(n)}\b", dtext, re.M)}
                 pre = "".join(t if t.endswith("\n") else t + "\n" for n, t in units if n in need)
                 return pre + body
     return None
@@ -162,13 +167,13 @@ def main():
     for spec in a.funcs:
         name, _, dname = spec.partition("=")
         dname = dname or name
-        body = c_body(a.module, a.src_ver, name)
+        body = c_body(a.module, a.src_ver, name, dst=a.dst_ver)
         if body is None:
             print(f"{name}: no C for {a.src_ver}")
             continue
         # a body with `#if FW_VERSION` lines is tried as it is first (hand_try evaluates them for DST, and the
         # shared entry keeps them), then resolved for SRC
-        rawb = c_body(a.module, a.src_ver, name, raw=True)
+        rawb = c_body(a.module, a.src_ver, name, raw=True, dst=a.dst_ver)
         for body in ([rawb] if rawb != body and re.search(r"^\s*#\s*if.*FW_VERSION", rawb, re.M) else []) + [body]:
             body = re.sub(rf"\b{name}\b(?=\s*\()", dname, body, count=1)
             for s in a.sub:
