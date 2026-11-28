@@ -539,7 +539,7 @@ void sceUmdMan_driver_528503B3(void);
 void sceUmdMan_driver_5FB669CE(s32 arg0);
 s32 sceUmdMan_driver_65D0DEC6(void);
 void sceUmdMan_driver_7E2A680C(s32 arg0);
-s32 sceUmdMan_driver_815AA6D3(SceUmdDrive *drive);
+s32 sceUmdMan_driver_815AA6D3(); /* 1.00/1.02: (drive), 1.03: (drive, ret) */
 s32 sceUmdMan_driver_85AEA6C5(void);
 void sceUmdMan_driver_A869CAB3(void);
 s32 sceUmdMan_driver_C634697D(void);
