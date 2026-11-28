@@ -529,9 +529,9 @@ INCLUDE_ASM("nonmatchings/vshbridge", vshUmdManTerm);
 #endif
 
 #if FW_VERSION < 201
-s32 sceVshBridge_7C1658F2(s32 a0, s32 a1, s32 a2, s32 a3) {
+s32 sceVshBridge_7C1658F2(s32 a0) {
     u32 oldK1 = shiftK1Noreorder();
-    s32 ret = sceUmdMan_driver_F6BE91FC(a0, a1, a2, a3);
+    s32 ret = sceUmdMan_driver_F6BE91FC(a0);
 
     setK1(oldK1);
     return ret;
@@ -591,9 +591,9 @@ INCLUDE_ASM("nonmatchings/vshbridge", vshImposeSetParam);
 #endif
 
 #if FW_VERSION < 152
-s32 vshImposeChanges(s32 a0) {
+s32 vshImposeChanges(void) {
     u32 oldK1 = shiftK1Noreorder();
-    s32 ret = sceImposeChanges(a0);
+    s32 ret = sceImposeChanges();
 
     setK1(oldK1);
     return ret;
@@ -645,9 +645,9 @@ s32 vshRtcSetCurrentTick(u64 *tick) {
     return ret;
 }
 
-s32 vshMSAudioFormatICV(s32 a0, s32 a1, s32 a2, s32 a3) {
+s32 vshMSAudioFormatICV(void) {
     u32 oldK1 = shiftK1Noreorder();
-    s32 ret = sceMSAudioFormatICV(a0, a1, a2, a3);
+    s32 ret = sceMSAudioFormatICV();
 
     setK1(oldK1);
     return ret;
@@ -689,9 +689,9 @@ INCLUDE_ASM("nonmatchings/vshbridge", vshAudioSetFrequency);
 #endif
 
 #if FW_VERSION < 152
-s32 vshMSAudioInit(s32 a0, s32 a1, s32 a2, s32 a3) {
+s32 vshMSAudioInit(void) {
     u32 oldK1 = shiftK1Noreorder();
-    s32 ret = sceMSAudioInit(a0, a1, a2, a3);
+    s32 ret = sceMSAudioInit();
 
     setK1(oldK1);
     return ret;
@@ -701,9 +701,9 @@ INCLUDE_ASM("nonmatchings/vshbridge", vshMSAudioInit);
 #endif
 
 #if FW_VERSION < 152
-s32 vshMSAudioEnd(s32 a0, s32 a1, s32 a2, s32 a3) {
+s32 vshMSAudioEnd(void) {
     u32 oldK1 = shiftK1Noreorder();
-    s32 ret = sceMSAudioEnd(a0, a1, a2, a3);
+    s32 ret = sceMSAudioEnd();
 
     setK1(oldK1);
     return ret;
@@ -721,9 +721,9 @@ INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_0867931A);
 #endif
 
 #if FW_VERSION < 152
-s32 vshMSAudioAuth(s32 a0, s32 a1, s32 a2, s32 a3) {
+s32 vshMSAudioAuth(s32 a0) {
     u32 oldK1 = shiftK1Noreorder();
-    s32 ret = sceMSAudioAuth(a0, a1, a2, a3);
+    s32 ret = sceMSAudioAuth(a0);
 
     setK1(oldK1);
     return ret;
@@ -733,9 +733,9 @@ INCLUDE_ASM("nonmatchings/vshbridge", vshMSAudioAuth);
 #endif
 
 #if FW_VERSION < 152
-s32 vshMSAudioCheckICV(s32 a0, s32 a1, s32 a2, s32 a3) {
+s32 vshMSAudioCheckICV(s32 a0) {
     u32 oldK1 = shiftK1Noreorder();
-    s32 ret = sceMSAudioCheckICV(a0, a1, a2, a3);
+    s32 ret = sceMSAudioCheckICV(a0);
 
     setK1(oldK1);
     return ret;
@@ -745,9 +745,9 @@ INCLUDE_ASM("nonmatchings/vshbridge", vshMSAudioCheckICV);
 #endif
 
 #if FW_VERSION < 152
-s32 vshMSAudioCheckICVn(s32 a0, s32 a1, s32 a2, s32 a3) {
+s32 vshMSAudioCheckICVn(s32 a0, s32 a1, s32 a2) {
     u32 oldK1 = shiftK1Noreorder();
-    s32 ret = sceMSAudioCheckICVn(a0, a1, a2, a3);
+    s32 ret = sceMSAudioCheckICVn(a0, a1, a2);
 
     setK1(oldK1);
     return ret;
@@ -757,9 +757,9 @@ INCLUDE_ASM("nonmatchings/vshbridge", vshMSAudioCheckICVn);
 #endif
 
 #if FW_VERSION < 152
-s32 vshMSAudioDeauth(s32 a0, s32 a1, s32 a2, s32 a3) {
+s32 vshMSAudioDeauth(void) {
     u32 oldK1 = shiftK1Noreorder();
-    s32 ret = sceMSAudioDeauth(a0, a1, a2, a3);
+    s32 ret = sceMSAudioDeauth();
 
     setK1(oldK1);
     return ret;
@@ -951,9 +951,9 @@ INCLUDE_ASM("nonmatchings/vshbridge", vshMSAudioInitTrack);
 #endif
 
 #if FW_VERSION < 152
-s32 vshMSAudioEndTrack(s32 a0, s32 a1, s32 a2, s32 a3) {
+s32 vshMSAudioEndTrack(s32 a0) {
     u32 oldK1 = shiftK1Noreorder();
-    s32 ret = sceMSAudioEndTrack(a0, a1, a2, a3);
+    s32 ret = sceMSAudioEndTrack(a0);
 
     setK1(oldK1);
     return ret;
@@ -979,9 +979,9 @@ INCLUDE_ASM("nonmatchings/vshbridge", vshMSAudioInitFringe);
 #endif
 
 #if FW_VERSION < 152
-s32 vshMSAudioDecryptFringe(s32 a0, s32 a1, s32 a2, s32 a3) {
+s32 vshMSAudioDecryptFringe(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     u32 oldK1 = shiftK1Noreorder();
-    s32 ret = sceMSAudioDecryptFringe(a0, a1, a2, a3);
+    s32 ret = sceMSAudioDecryptFringe(a0, a1, a2, a3, a4, a5);
 
     setK1(oldK1);
     return ret;
@@ -993,9 +993,9 @@ INCLUDE_ASM("nonmatchings/vshbridge", vshMSAudioDecryptFringe);
 #endif
 
 #if FW_VERSION < 152
-s32 vshMSAudioEndFringe(s32 a0, s32 a1, s32 a2, s32 a3) {
+s32 vshMSAudioEndFringe(void) {
     u32 oldK1 = shiftK1Noreorder();
-    s32 ret = sceMSAudioEndFringe(a0, a1, a2, a3);
+    s32 ret = sceMSAudioEndFringe();
 
     setK1(oldK1);
     return ret;
@@ -1007,9 +1007,9 @@ INCLUDE_ASM("nonmatchings/vshbridge", vshMSAudioEndFringe);
 #endif
 
 #if FW_VERSION < 152
-s32 vshMSAudioDecryptTrack(s32 a0, s32 a1, s32 a2, s32 a3) {
+s32 vshMSAudioDecryptTrack(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     u32 oldK1 = shiftK1Noreorder();
-    s32 ret = sceMSAudioDecryptTrack(a0, a1, a2, a3);
+    s32 ret = sceMSAudioDecryptTrack(a0, a1, a2, a3, a4, a5, a6);
 
     setK1(oldK1);
     return ret;
@@ -1027,9 +1027,9 @@ INCLUDE_ASM("nonmatchings/vshbridge", vshMSAudioGetMediaType);
 #endif
 
 #if FW_VERSION < 152
-s32 vshMSAudioInvalidateICV(s32 a0, s32 a1, s32 a2, s32 a3) {
+s32 vshMSAudioInvalidateICV(void) {
     u32 oldK1 = shiftK1Noreorder();
-    s32 ret = sceMSAudioInvalidateICV(a0, a1, a2, a3);
+    s32 ret = sceMSAudioInvalidateICV();
 
     setK1(oldK1);
     return ret;
@@ -1041,9 +1041,9 @@ INCLUDE_ASM("nonmatchings/vshbridge", vshMSAudioInvalidateICV);
 #endif
 
 #if FW_VERSION < 152
-s32 vshMSAudioClearMACEntry(s32 a0, s32 a1, s32 a2, s32 a3) {
+s32 vshMSAudioClearMACEntry(s32 a0, s32 a1, s32 a2) {
     u32 oldK1 = shiftK1Noreorder();
-    s32 ret = sceMSAudioClearMACEntry(a0, a1, a2, a3);
+    s32 ret = sceMSAudioClearMACEntry(a0, a1, a2);
 
     setK1(oldK1);
     return ret;
@@ -1059,9 +1059,9 @@ INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_61DBA9D5);
 #endif
 
 #if FW_VERSION < 152
-s32 vshMSAudioCalculateICVn(s32 a0, s32 a1, s32 a2, s32 a3) {
+s32 vshMSAudioCalculateICVn(s32 a0, s32 a1, s32 a2) {
     u32 oldK1 = shiftK1Noreorder();
-    s32 ret = sceMSAudioCalculateICVn(a0, a1, a2, a3);
+    s32 ret = sceMSAudioCalculateICVn(a0, a1, a2);
 
     setK1(oldK1);
     return ret;
@@ -1073,9 +1073,9 @@ INCLUDE_ASM("nonmatchings/vshbridge", vshMSAudioCalculateICVn);
 #endif
 
 #if FW_VERSION < 152
-s32 vshMSAudioUpdateIBD(s32 a0, s32 a1, s32 a2, s32 a3) {
+s32 vshMSAudioUpdateIBD(void) {
     u32 oldK1 = shiftK1Noreorder();
-    s32 ret = sceMSAudioUpdateIBD(a0, a1, a2, a3);
+    s32 ret = sceMSAudioUpdateIBD();
 
     setK1(oldK1);
     return ret;
@@ -1087,9 +1087,9 @@ INCLUDE_ASM("nonmatchings/vshbridge", vshMSAudioUpdateIBD);
 #endif
 
 #if FW_VERSION < 152
-s32 vshMSAudioReadMACList(s32 a0, s32 a1, s32 a2, s32 a3) {
+s32 vshMSAudioReadMACList(s32 a0) {
     u32 oldK1 = shiftK1Noreorder();
-    s32 ret = sceMSAudioReadMACList(a0, a1, a2, a3);
+    s32 ret = sceMSAudioReadMACList(a0);
 
     setK1(oldK1);
     return ret;
@@ -1101,9 +1101,9 @@ INCLUDE_ASM("nonmatchings/vshbridge", vshMSAudioReadMACList);
 #endif
 
 #if FW_VERSION < 152
-s32 vshMSAudioGetInitialEKB(s32 a0, s32 a1, s32 a2, s32 a3) {
+s32 vshMSAudioGetInitialEKB(s32 a0, s32 a1) {
     u32 oldK1 = shiftK1Noreorder();
-    s32 ret = sceMSAudioGetInitialEKB(a0, a1, a2, a3);
+    s32 ret = sceMSAudioGetInitialEKB(a0, a1);
 
     setK1(oldK1);
     return ret;
@@ -1115,9 +1115,9 @@ INCLUDE_ASM("nonmatchings/vshbridge", vshMSAudioGetInitialEKB);
 #endif
 
 #if FW_VERSION < 152
-s32 vshMSAudioGetICVInfo(s32 a0, s32 a1, s32 a2, s32 a3) {
+s32 vshMSAudioGetICVInfo(s32 a0) {
     u32 oldK1 = shiftK1Noreorder();
-    s32 ret = sceMSAudioGetICVInfo(a0, a1, a2, a3);
+    s32 ret = sceMSAudioGetICVInfo(a0);
 
     setK1(oldK1);
     return ret;
@@ -1553,8 +1553,8 @@ INCLUDE_ASM("nonmatchings/vshbridge", vshKernelDipswSet);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-void vshKernelDipswSet(void) {
-    sceKernelDipswSet();
+s32 vshKernelDipswSet(s32 a0) {
+    return sceKernelDipswSet(a0);
 }
 #endif
 
@@ -1563,8 +1563,8 @@ INCLUDE_ASM("nonmatchings/vshbridge", vshKernelDipswClear);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-void vshKernelDipswClear(void) {
-    sceKernelDipswClear();
+s32 vshKernelDipswClear(s32 a0) {
+    return sceKernelDipswClear(a0);
 }
 #endif
 
@@ -1573,8 +1573,8 @@ INCLUDE_ASM("nonmatchings/vshbridge", vshKernelLoadExecVSHDiscDebug);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-void vshKernelLoadExecVSHDiscDebug(void) {
-    sceKernelLoadExecVSHDiscDebug();
+s32 vshKernelLoadExecVSHDiscDebug(s32 a0, s32 a1) {
+    return sceKernelLoadExecVSHDiscDebug(a0, a1);
 }
 #endif
 
@@ -1602,8 +1602,8 @@ INCLUDE_ASM("nonmatchings/vshbridge", func_00002184);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-void vshKernelLoadExecBufferVSHUsbWlanDebug(void) {
-    sceKernelLoadExecBufferVSHUsbWlanDebug();
+s32 vshKernelLoadExecBufferVSHUsbWlanDebug(s32 a0, s32 a1, s32 a2) {
+    return sceKernelLoadExecBufferVSHUsbWlanDebug(a0, a1, a2);
 }
 #endif
 
