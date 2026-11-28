@@ -553,6 +553,9 @@ def main():
         mine = [i for i in range(k) if v in ents[i].vers]
         dang = ""
         own_proto_done = False
+        # static helpers / macros the body file defines itself (port.py carries them along)
+        body_statics = set(re.findall(r"^static\b[^;{(]*?\b(\w+)\s*\([^;{]*\)\s*\{", body, re.M)) | \
+            set(re.findall(r"^\s*#\s*define\s+(\w+)", body, re.M))
         # the function's own dangling return type line (newlib style), if its body starts at the name
         dang_own = None
         if k > 0 and ents[k - 1].kind == "other" and re.match(rf"\s*{re.escape(name)}\s*\(", body[defm.start():]):
@@ -563,13 +566,18 @@ def main():
             nxt = mine[j + 1] if j + 1 < len(mine) else k
             if e.kind == "other":
                 t, dang = e.text, ""
+                if body_statics:  # the body file brings its own copies of these helpers
+                    import port
+                    t = "".join(u for n, u in port.file_units(t) if n not in body_statics)
                 if ents[nxt].kind in ("cfunc", "asm"):
                     m2 = dangling.search(t)
                     if m2:
                         t, dang = t[:m2.start()], m2[0]
                 parts.append(t)
                 continue
-            if e.kind == "cfunc":
+            if e.kind == "cfunc" and e.name in body_statics:
+                pass
+            elif e.kind == "cfunc":
                 if full_defs:
                     if not own_proto_done and re.search(rf"\b{re.escape(name)}\b", e.text):
                         # its header prototype was dropped (the new definition decides): declare it from the body

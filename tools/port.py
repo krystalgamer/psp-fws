@@ -32,6 +32,34 @@ def fw(v):
     return int(re.match(r"\d+", v)[0])
 
 
+def file_units(text):
+    """(name, text) of the top-level units of file-scope text: #define macros, static functions, initialized
+    data; other units get name None."""
+    out, cur, depth, i = [], "", 0, 0
+    lines = text.splitlines(keepends=True)
+    while i < len(lines):
+        l = lines[i]
+        if depth == 0 and not cur.strip() and l.lstrip().startswith("#"):
+            t = l
+            while t.rstrip("\n").endswith("\\") and i + 1 < len(lines):
+                i += 1
+                t += lines[i]
+            m = re.match(r"\s*#\s*define\s+(\w+)", t)
+            out.append((m[1] if m else None, t))
+            i += 1
+            continue
+        cur += l
+        depth += l.count("{") - l.count("}")
+        if depth == 0 and (cur.rstrip().endswith(";") or cur.rstrip().endswith("}")):
+            code = re.sub(r"/\*.*?\*/", "", cur, flags=re.S)
+            m = re.search(r"\b(\w+)\s*\([^;{]*\)\s*\{", code) if "{" in code and re.search(r"\)\s*\{", code) \
+                else re.search(r"\b(\w+)\s*(?:\[[^\]]*\])*\s*=", code)
+            out.append((m[1] if m else None, cur))
+            cur = ""
+        i += 1
+    return out
+
+
 def c_body(mod, ver, name, raw=False):
     sd = src_dir(ver, mod)
     fv = sorted({fw(v) for v in sharing_versions(ver, mod)})
@@ -40,18 +68,32 @@ def c_body(mod, ver, name, raw=False):
         for k, e in enumerate(ents):
             if e.kind == "cfunc" and e.name == name and fw(ver) in e.vers:
                 body = e.text if raw else resolve_fw(e.text, fw(ver))
-                # file-scope data right before the function that it uses (e.g. per-file assert strings)
-                pre = ""
+                # file-scope helpers right before the function that it uses: static (inline) functions,
+                # macros, initialized data (e.g. per-file assert strings), also used by each other
+                units = []
                 j = k - 1
-                while j >= 0 and ents[j].name == name:  # other versions' entries of the same function
+                while j >= 0:
+                    x = ents[j]
+                    if x.name == name or fw(ver) not in x.vers:  # other versions' entries
+                        j -= 1
+                        continue
+                    if x.kind == "cfunc" and re.match(r"static\b", x.text):
+                        units.insert(0, (x.name, x.text if raw else resolve_fw(x.text, fw(ver))))
+                    elif x.kind == "other":
+                        units[0:0] = file_units(x.text if raw else resolve_fw(x.text, fw(ver)))
+                    else:
+                        break
                     j -= 1
-                if j >= 0 and ents[j].kind == "other" and fw(ver) in ents[j].vers:
-                    prev = ents[j].text
-                    keep = [d for d in re.findall(r"^[^\n#]*\b(\w+)\s*(?:\[[^\]]*\])*\s*=[^;]*;\s*$", prev, re.M)
-                            if re.search(rf"\b{d}\b", body)]
-                    if keep:
-                        pre = "".join(l + "\n" for l in prev.splitlines()
-                                      if any(re.search(rf"\b{d}\b\s*(?:\[[^\]]*\])*\s*=", l) for d in keep))
+                need, text_used = set(), body
+                changed = True
+                while changed:
+                    changed = False
+                    for n, t in units:
+                        if n and n not in need and re.search(rf"\b{re.escape(n)}\b", text_used):
+                            need.add(n)
+                            text_used += t
+                            changed = True
+                pre = "".join(t if t.endswith("\n") else t + "\n" for n, t in units if n in need)
                 return pre + body
     return None
 
