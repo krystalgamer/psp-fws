@@ -26,7 +26,9 @@ void func_0000015C(s32 arg0) {
     _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_0000DB30);
 }
 #else
-INCLUDE_ASM("nonmatchings/visualizer_plugin", func_0000015C);
+void func_0000015C(s32 arg0) {
+    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_0000DBF0);
+}
 #endif
 
 #if FW_VERSION < 350
@@ -35,7 +37,10 @@ void func_00000180(s32 arg0) {
     _ZN3paf4View12SetInterfaceEiPv(arg0, 1, &D_0000DAFC);
 }
 #else
-INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00000180);
+void func_00000180(s32 arg0) {
+    _ZN3paf4View15SetEventHandlerEPKNS_18EventFunctionEntryE(arg0, (s32) &D_0000DC00);
+    _ZN3paf4View12SetInterfaceEiPv(arg0, 1, &D_0000DBBC);
+}
 
 INCLUDE_RODATA("nonmatchings/visualizer_plugin", D_0000CC04);
 
