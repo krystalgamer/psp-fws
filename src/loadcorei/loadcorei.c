@@ -305,7 +305,27 @@ void func_000053F4(void) {
 
 INCLUDE_ASM("nonmatchings/loadcorei", func_00005478);
 
-INCLUDE_ASM("nonmatchings/loadcorei", sceKernelModuleFromUID);
+void *sceKernelModuleFromUID(s32 arg0) {
+    void *sp0;
+    s32 temp_s3;
+    s32 temp_v0;
+    void *temp_v0_2;
+    void *var_s1;
+
+    temp_s3 = func_000061CC();
+    temp_v0 = sceKernelGetUIDcontrolBlockWithType(arg0, D_00007FF4, &sp0);
+    if (temp_v0 >= 0) {
+        var_s1 = sp0 + (M2C_FIELD(D_00007FF4, u8 *, 0x15) * 4);
+    } else {
+        temp_v0_2 = sceKernelFindModuleByUID(arg0);
+        var_s1 = temp_v0_2;
+        if (temp_v0_2 == NULL) {
+            Kprintf("module.c:%s:failed: uid[0x%08x] ret=0x%08x\n", "sceKernelModuleFromUID", arg0, temp_v0);
+        }
+    }
+    func_000061F8(temp_s3);
+    return var_s1;
+}
 
 INCLUDE_ASM("nonmatchings/loadcorei", sceKernelCreateModule);
 
@@ -317,7 +337,18 @@ INCLUDE_ASM("nonmatchings/loadcorei", func_00005660);
 
 INCLUDE_ASM("nonmatchings/loadcorei", sceKernelModuleAssign);
 
-INCLUDE_ASM("nonmatchings/loadcorei", sceKernelAllocModule);
+void *sceKernelAllocModule(s32 arg0) {
+    void *temp_v0;
+    void *var_v0;
+
+    temp_v0 = sceKernelCreateModule();
+    var_v0 = NULL;
+    if (temp_v0 != NULL) {
+        sceKernelModuleAssign((s32) temp_v0, arg0);
+        var_v0 = temp_v0;
+    }
+    return var_v0;
+}
 
 void sceKernelFreeModule(struct Unk_LoadCoreForKernel_6B2371C2_0 *arg0) {
     sceKernelDeleteModule(arg0);
