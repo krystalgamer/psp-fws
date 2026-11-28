@@ -1,3 +1,4 @@
+/* cflags[201,250,260]: -O2 -frename-registers */
 /* compiler[271]: 1.9.2 */
 /* cflags[271]: -O2 -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
@@ -249,9 +250,7 @@ s32 sceUpdateDownloadSetVersion(void) {
     return 0;
 }
 
-#if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/libupdown", sceUpdateDownloadAbort);
-#else
+#if FW_VERSION < 271
 s32 sceUpdateDownloadAbort(void) {
     s32 var_a0;
 
@@ -261,6 +260,8 @@ s32 sceUpdateDownloadAbort(void) {
     }
     return var_a0;
 }
+#else
+INCLUDE_ASM("nonmatchings/libupdown", sceUpdateDownloadAbort);
 #endif
 
 INCLUDE_ASM("nonmatchings/libupdown", func_00002660);
