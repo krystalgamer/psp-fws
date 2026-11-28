@@ -8,18 +8,9 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_000000AC);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin", module_start);
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin", module_stop);
-#endif
-
-#if FW_VERSION == 100
-s32 module_stop(void) {
-    func_00044B78();
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 201
+#else
 s32 module_stop(void) {
     func_0005FF5C();
     return 0;
@@ -216,7 +207,19 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_000011CC);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00001200);
 
+#if FW_VERSION >= 103
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_000012DC);
+#else
+void func_000012DC(s32 arg0, void *arg1) {
+    if (!(((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80)) {
+        if (D_000496A4 == 0) {
+
+        } else {
+            func_0000C9E8(D_000496A4, 1);
+        }
+    }
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00001328);
 
