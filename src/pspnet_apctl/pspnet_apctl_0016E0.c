@@ -9,7 +9,7 @@
 #include "pspnet_apctl_decls.h"
 
 #if FW_VERSION >= 282
-s32 func_000016E0(struct Unk_func_000016E0_0 *arg0, s32 arg1) {
+s32 func_00000A30(struct Unk_func_000016E0_0 *arg0, s32 arg1) {
     if (arg1 == 6) {
         if ((arg0->unk7DC & 0xA) == 2) {
             func_00002480((s32) arg0);
@@ -2159,7 +2159,7 @@ s32 func_0000585C(SceNetDhcpCtx *dc) {
 s32 func_0000585C(SceNetDhcpCtx *dc) {
     s32 ret;
 
-    ret = func_000074A8(dc, 3);
+    ret = func_00005434(dc, 3);
     if (ret < 0) {
         return ret;
     }
