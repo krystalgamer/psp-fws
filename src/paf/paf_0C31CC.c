@@ -215,9 +215,24 @@ void func_000C45F4(struct Unk_func_000C45F4_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4604);
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4644);
+#else
+void func_000C4644(M2C_UNK **arg0) {
+    *arg0 = &D_00199160;
+    func_000C4588((s32) ((u8 *) arg0 + 4));
+}
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C466C);
+#else
+void func_000C466C(M2C_UNK **arg0) {
+    *arg0 = &D_00199160;
+    func_000C4588((s32) ((u8 *) arg0 + 4));
+    _ZdlPv(arg0);
+}
+#endif
 
 s32 func_000C46A8(s32 arg0, s32 arg1) {
     s32 var_v0;

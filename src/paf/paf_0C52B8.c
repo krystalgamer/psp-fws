@@ -41,7 +41,18 @@ void _ZN3paf7PhEventC1Ejjjiiii(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C5350);
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C53CC);
+#else
+void func_000C53CC(s32 arg0, s32 arg1) {
+    if (Heap_Alloc(D_001A5B80, 0, arg1) != 0) {
+
+    } else {
+        func_001167FC(D_001A5B78, 1);
+        Heap_Alloc(D_001A5B80, 0, arg1);
+    }
+}
+#endif
 
 void func_000C5434(s32 arg0) {
     Heap_Alloc(D_001A5B80, 0, arg0);
@@ -548,7 +559,13 @@ void *func_0006E798(void **arg0) {
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C71C4);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C7280);
+#else
+s32 func_000C7280(s32 arg0, s32 arg1) {
+    return D_001A4624 == arg1;
+}
+#endif
 
 s32 func_000C7294(void) {
     return D_001A4624;
@@ -1006,7 +1023,13 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CA494);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CA50C);
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CA53C);
+#else
+void func_000CA53C(s32 arg0, s32 arg1, void *arg2) {
+    M2C_FIELD(arg2, s32 *, 0x90) = 0;
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CA544);
 
@@ -1034,7 +1057,20 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CAAE4);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CAB8C);
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CAC40);
+#else
+void func_000CAC40(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
+    s32 temp_v0;
+
+    temp_v0 = M2C_FIELD(arg3, s32 *, 0x80);
+    if (temp_v0 == 0) {
+
+    } else {
+        _ZN3paf8PhWidget13DestroyWidgetEv(temp_v0);
+    }
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CAC78);
 

@@ -309,9 +309,17 @@ void func_000C2F5C(void* arg0, s32 arg1, float* arg2) {
 }
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 200 && FW_VERSION < 282)
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C2F78);
-#else
+#endif
+
+#if FW_VERSION == 100
+void func_000C2F78(void *arg0, s32 arg1, void *arg2) {
+    func_000694FC((s32) arg0, arg1);
+}
+#endif
+
+#if (FW_VERSION >= 150 && FW_VERSION < 200) || FW_VERSION == 282
 void func_000C2F78(void* arg0, s32 arg1, void* arg2) {
     _ZNK3paf7PhSPrim8GetStyleEiR4vec4(arg0, arg1, arg2);
 }
