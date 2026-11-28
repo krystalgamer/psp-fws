@@ -328,9 +328,9 @@ void func_000003E4(void) {
     if (D_00019840 != 0) {
 
     } else {
-        temp_v0 = _ZN3paf4View4FindEPKc(M2C_FIELD(D_0000F140, s32 *, 0x10));
+        temp_v0 = ((void *) paf::View::Find((char const*) (M2C_FIELD(D_0000F140, s32 *, 0x10))));
         if (temp_v0 != NULL) {
-            _ZN3paf4View12PageActivateEPv(temp_v0, M2C_FIELD(temp_v0, s32 *, 0x1D8));
+            ((paf::View *) (temp_v0))->paf::View::PageActivate((void*) (M2C_FIELD(temp_v0, s32 *, 0x1D8)));
         }
         _ZN3paf4View6UnloadEPS0_PFvPKcE((void *) D_0000F140, 0);
     }
@@ -344,9 +344,9 @@ void func_000003E4(void) {
     if (D_00019840 != 0) {
 
     } else {
-        temp_v0 = _ZN3paf4View4FindEPKc(M2C_FIELD(D_0000F140, s32 *, 0x10));
+        temp_v0 = ((void *) paf::View::Find((char const*) (M2C_FIELD(D_0000F140, s32 *, 0x10))));
         if (temp_v0 != NULL) {
-            _ZN3paf4View12PageActivateEPv(temp_v0, M2C_FIELD(temp_v0, s32 *, 0x1D0));
+            ((paf::View *) (temp_v0))->paf::View::PageActivate((void*) (M2C_FIELD(temp_v0, s32 *, 0x1D0)));
         }
         _ZN3paf4View6UnloadEPS0_PFvPKcE((void *) D_0000F140, 0);
     }
@@ -360,9 +360,9 @@ void func_000003E4(void) {
     if (D_00015F9C != 0) {
 
     } else {
-        temp_v0 = _ZN3paf4View4FindEPKc(M2C_FIELD(D_0000F140, s32 *, 0x10));
+        temp_v0 = ((void *) paf::View::Find((char const*) (M2C_FIELD(D_0000F140, s32 *, 0x10))));
         if (temp_v0 != NULL) {
-            _ZN3paf4View12PageActivateEPv(temp_v0, M2C_FIELD(temp_v0, s32 *, 0x1CC));
+            ((paf::View *) (temp_v0))->paf::View::PageActivate((void*) (M2C_FIELD(temp_v0, s32 *, 0x1CC)));
         }
         _ZN3paf4View6UnloadEPS0_PFvPKcE((void *) D_0000F140, 0);
     }
@@ -376,9 +376,9 @@ void func_000003E4(void) {
     if (D_0000F164 != 0) {
 
     } else {
-        temp_v0 = _ZN3paf4View4FindEPKc(M2C_FIELD(D_0000F140, s32 *, 0x10));
+        temp_v0 = ((void *) paf::View::Find((char const*) (M2C_FIELD(D_0000F140, s32 *, 0x10))));
         if (temp_v0 != NULL) {
-            _ZN3paf4View12PageActivateEPv(temp_v0, M2C_FIELD(temp_v0, s32 *, 0x1C8));
+            ((paf::View *) (temp_v0))->paf::View::PageActivate((void*) (M2C_FIELD(temp_v0, s32 *, 0x1C8)));
         }
         _ZN3paf4View6UnloadEPS0_PFvPKcE((void *) D_0000F140, 0);
     }
@@ -1681,16 +1681,16 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00005BC4);
 s32 func_000048D8(void) {
     s32 temp_v0;
 
-    _ZN3paf4View8PageOpenEPKcii(D_0000F140, &D_000118CC, 1, 0);
-    _ZN3paf4View8PageOpenEPKcii(D_0000F140, &D_00011ABC, 0, 0);
-    _ZN3paf4View8PageOpenEPKcii(D_0000F140, &D_00011AC4, 0, 0);
-    _ZN3paf4View8PageOpenEPKcii(D_0000F140, &D_00011AD0, 0, 0);
-    _ZN3paf4View12PageActivateEPKc(D_0000F140, &D_000118CC);
+    ((paf::View *) (D_0000F140))->paf::View::PageOpen((char const*) (&D_000118CC), 1, 0);
+    ((paf::View *) (D_0000F140))->paf::View::PageOpen((char const*) (&D_00011ABC), 0, 0);
+    ((paf::View *) (D_0000F140))->paf::View::PageOpen((char const*) (&D_00011AC4), 0, 0);
+    ((paf::View *) (D_0000F140))->paf::View::PageOpen((char const*) (&D_00011AD0), 0, 0);
+    ((paf::View *) (D_0000F140))->paf::View::PageActivate((char const*) (&D_000118CC));
     func_000047B8();
     func_000064F0();
-    D_0001CBE0 = _ZN3vsh26ShowButtonNavigation_EnterEb(0);
-    D_0001CBE4 = _ZN3vsh25ShowButtonNavigation_BackEb(0);
-    temp_v0 = _ZN3vsh27ShowButtonNavigation_OptionEb(0);
+    D_0001CBE0 = ((s32) vsh::ShowButtonNavigation_Enter((bool) 0));
+    D_0001CBE4 = ((s32) vsh::ShowButtonNavigation_Back((bool) 0));
+    temp_v0 = ((s32) vsh::ShowButtonNavigation_Option((bool) 0));
     D_0001CBE8 = temp_v0;
     return temp_v0;
 }
@@ -1705,9 +1705,9 @@ void func_00005E8C(void) {
     if (D_0001CAB0 != 0) {
 
     } else {
-        temp_v0 = _ZN3paf4View4FindEPKc(M2C_FIELD(D_0000F140, s32 *, 0x10));
+        temp_v0 = ((void *) paf::View::Find((char const*) (M2C_FIELD(D_0000F140, s32 *, 0x10))));
         if (temp_v0 != NULL) {
-            _ZN3paf4View12PageActivateEPv(temp_v0, M2C_FIELD(temp_v0, s32 *, 0x1B8));
+            ((paf::View *) (temp_v0))->paf::View::PageActivate((void*) (M2C_FIELD(temp_v0, s32 *, 0x1B8)));
         }
         _ZN3paf4View6UnloadEPS0_PFvPKcE((void *) D_0000F140, 0);
     }
@@ -1740,7 +1740,7 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_000064F0);
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00006614);
 
 void func_00006B90(s32 arg0) {
-    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_000163E0);
+    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_000163E0));
 }
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000066FC);
@@ -1791,7 +1791,7 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00006C44);
 
 void func_00006D10(M2C_UNK **arg0) {
     *arg0 = &D_00010920;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00006B78);
@@ -1952,9 +1952,9 @@ void func_00006344(void) {
     if (D_0001E390 != 0) {
 
     } else {
-        temp_v0 = _ZN3paf4View4FindEPKc(D_0001D580->unk10);
+        temp_v0 = ((void *) paf::View::Find((char const*) (D_0001D580->unk10)));
         if (temp_v0 != NULL) {
-            _ZN3paf4View12PageActivateEPv(temp_v0, M2C_FIELD(temp_v0, s32 *, 0x1B8));
+            ((paf::View *) (temp_v0))->paf::View::PageActivate((void*) (M2C_FIELD(temp_v0, s32 *, 0x1B8)));
         }
         _ZN3paf4View6UnloadEPS0_PFvPKcE(D_0001D580, 0);
     }
@@ -1968,9 +1968,9 @@ void func_00006344(void) {
     if (D_0001D590 != 0) {
 
     } else {
-        temp_v0 = _ZN3paf4View4FindEPKc(D_0001D580->unk10);
+        temp_v0 = ((void *) paf::View::Find((char const*) (D_0001D580->unk10)));
         if (temp_v0 != NULL) {
-            _ZN3paf4View12PageActivateEPv(temp_v0, temp_v0->unk1B8);
+            ((paf::View *) (temp_v0))->paf::View::PageActivate((void*) (temp_v0->unk1B8));
         }
         _ZN3paf4View6UnloadEPS0_PFvPKcE(D_0001D580, 0);
     }
@@ -2047,7 +2047,7 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_000070FC);
 
 void func_000071C8(M2C_UNK **arg0) {
     *arg0 = &D_00012220;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000071F0);
@@ -2410,8 +2410,8 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00005248);
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00004998(void) {
     D_00015FA8 = 0;
-    _ZN3paf4View9PageCloseEPKc(D_0000F140, &D_000120FC);
-    _ZN3paf9PhSRender8SetStyleEii(_ZN3paf8PhAppear12ShadowRenderEv(), 6, D_000160EC);
+    ((paf::View *) (D_0000F140))->paf::View::PageClose((char const*) (&D_000120FC));
+    ((paf::PhSRender *) (((s32) paf::PhAppear::ShadowRender())))->paf::PhSRender::SetStyle(6, (int) (D_000160EC));
     if (D_00015F9C != 0) {
 
     } else {
@@ -2436,18 +2436,18 @@ void func_00004A18(void) {
     temp_s0 = D_0000F144;
     if (temp_s0 != 0) {
         func_0000643C((void *) temp_s0);
-        _ZdlPv((void *) temp_s0);
+        operator delete((void *) ((void *) temp_s0));
         D_0000F144 = 0;
     }
     temp_s0_2 = D_0000F148;
     if (temp_s0_2 != NULL) {
         if (M2C_FIELD(temp_s0_2, u8 *, 0x11) != 0) {
-            _ZN3paf9PhHandler11KillTimerCBEi(M2C_FIELD(temp_s0_2, s32 *, 0x14), M2C_FIELD(temp_s0_2, s32 *, 0));
+            ((paf::PhHandler *) (M2C_FIELD(temp_s0_2, s32 *, 0x14)))->paf::PhHandler::KillTimerCB((int) (M2C_FIELD(temp_s0_2, s32 *, 0)));
         }
         if (M2C_FIELD(temp_s0_2, u8 *, 0x12) != 0) {
-            _ZN3paf9PhHandler11KillTimerCBEi(M2C_FIELD(temp_s0_2, s32 *, 0x14), M2C_FIELD(temp_s0_2, s32 *, 4));
+            ((paf::PhHandler *) (M2C_FIELD(temp_s0_2, s32 *, 0x14)))->paf::PhHandler::KillTimerCB((int) (M2C_FIELD(temp_s0_2, s32 *, 4)));
         }
-        _ZdlPv(temp_s0_2);
+        operator delete((void *) (temp_s0_2));
         D_0000F148 = NULL;
     }
     func_00004998();
@@ -2511,7 +2511,7 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_0000503C);
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000515C);
 
 void func_00006B90(s32 arg0) {
-    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_0000E3FC);
+    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_0000E3FC));
 }
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00005244);
@@ -2593,7 +2593,7 @@ void func_0000772C(M2C_UNK **arg0) {
 
 void func_0000773C(M2C_UNK **arg0) {
     *arg0 = &D_00010920;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -2893,7 +2893,7 @@ void func_0000643C(void *arg0) {
 
     temp_v0 = M2C_FIELD(arg0, s32 *, 8);
     if (temp_v0 != 0) {
-        _ZdlPv(temp_v0);
+        operator delete((void *) (temp_v0));
     }
     func_0000967C();
     scePaf_F93D4E1F(M2C_FIELD(arg0, s32 *, 0x420));
@@ -3076,7 +3076,7 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_0000A064);
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 void func_000079F0(void *arg0, s32 arg1) {
-    scePaf_D1EE972C(M2C_FIELD(arg0, s32 *, 0x41C), arg1, 0, _ZNK3paf6PhText13GetTextLengthEv(M2C_FIELD(arg0, s32 *, 0x41C)));
+    scePaf_D1EE972C(M2C_FIELD(arg0, s32 *, 0x41C), arg1, 0, ((s32) ((paf::PhText *) (M2C_FIELD(arg0, s32 *, 0x41C)))->paf::PhText::GetTextLength()));
 }
 #endif
 
@@ -3086,13 +3086,13 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_000079F0);
 
 #if FW_VERSION == 100
 void func_000079F0(void *arg0, s32 arg1) {
-    scePaf_D1EE972C(M2C_FIELD(arg0, s32 *, 0x418), arg1, 0, _ZNK3paf6PhText13GetTextLengthEv(M2C_FIELD(arg0, s32 *, 0x418)));
+    scePaf_D1EE972C(M2C_FIELD(arg0, s32 *, 0x418), arg1, 0, ((s32) ((paf::PhText *) (M2C_FIELD(arg0, s32 *, 0x418)))->paf::PhText::GetTextLength()));
 }
 #endif
 
 #if FW_VERSION >= 282
 void func_0000A164(struct Unk_func_0000A164_0 *arg0, M2C_UNK arg1) {
-    scePaf_D1EE972C(arg0->unk41C, arg1, 0, _ZNK3paf6PhText13GetTextLengthEv(arg0->unk41C));
+    scePaf_D1EE972C(arg0->unk41C, arg1, 0, ((s32) ((paf::PhText *) (arg0->unk41C))->paf::PhText::GetTextLength()));
 }
 #endif
 
@@ -3232,7 +3232,7 @@ s32 func_0000AA0C(void *arg0) {
     if (temp_v0 == 0) {
 
     } else if (func_00009FF0((s32) arg0, temp_v0 - 1) == 0) {
-        _ZN3paf6PhText9EraseTextEjj(M2C_FIELD(arg0, s32 *, 0x41C), M2C_FIELD(arg0, s32 *, 0x480) - 1, 1);
+        ((paf::PhText *) (M2C_FIELD(arg0, s32 *, 0x41C)))->paf::PhText::EraseText((unsigned int) (M2C_FIELD(arg0, s32 *, 0x480) - 1), 1);
         temp_v1 = M2C_FIELD(arg0, s32 *, 0x480);
         temp_v0_2 = M2C_FIELD(arg0, s32 *, 0x47C);
         if (temp_v0_2 >= temp_v1) {
@@ -3243,9 +3243,9 @@ s32 func_0000AA0C(void *arg0) {
             M2C_FIELD(arg0, s32 *, 0x488) = (s32) (temp_v0_3 - 1);
         }
         M2C_FIELD(arg0, s32 *, 0x480) = (s32) (temp_v1 - 1);
-        _ZN3paf6PhText13SetCurrentPosEj(M2C_FIELD(arg0, s32 *, 0x41C), M2C_FIELD(arg0, s32 *, 0x47C));
-        _ZN3paf6PhText13EnsureVisibleEv(M2C_FIELD(arg0, s32 *, 0x41C));
-        M2C_FIELD(arg0, s32 *, 0x47C) = _ZNK3paf6PhText13GetCurrentPosEv(M2C_FIELD(arg0, s32 *, 0x41C));
+        ((paf::PhText *) (M2C_FIELD(arg0, s32 *, 0x41C)))->paf::PhText::SetCurrentPos((unsigned int) (M2C_FIELD(arg0, s32 *, 0x47C)));
+        ((paf::PhText *) (M2C_FIELD(arg0, s32 *, 0x41C)))->paf::PhText::EnsureVisible();
+        M2C_FIELD(arg0, s32 *, 0x47C) = ((s32) ((paf::PhText *) (M2C_FIELD(arg0, s32 *, 0x41C)))->paf::PhText::GetCurrentPos());
         func_0000AD68((s32) arg0, M2C_FIELD(arg0, s32 *, 0x470));
     }
     return 1;
@@ -3269,10 +3269,10 @@ void func_0000AAE4(struct Unk_func_0000AAE4_0 *arg0) {
 
     } else {
         if (arg0->unk41C == 0) {
-            arg0->unk41C = _ZNK3paf4View10FindWidgetEPKc(temp_a0, &D_00012230);
+            arg0->unk41C = ((s32) ((paf::View *) (temp_a0))->paf::View::FindWidget((char const*) (&D_00012230)));
         }
         if (arg0->unk410 == 0) {
-            arg0->unk410 = _ZNK3paf4View10FindWidgetEPKc(arg0->unk418, &D_00012228);
+            arg0->unk410 = ((s32) ((paf::View *) (arg0->unk418))->paf::View::FindWidget((char const*) (&D_00012228)));
         }
         if ((arg0->unk41C != 0) && (arg0->unk410 != 0)) {
             if (arg0->unk470 == 1) {
@@ -3299,10 +3299,10 @@ void func_0000AAE4(struct Unk_func_0000AAE4_0 *arg0) {
 
     } else {
         if (arg0->unk41C == 0) {
-            arg0->unk41C = _ZNK3paf4View10FindWidgetEPKc(temp_a0, &D_00012230);
+            arg0->unk41C = ((s32) ((paf::View *) (temp_a0))->paf::View::FindWidget((char const*) (&D_00012230)));
         }
         if (arg0->unk410 == 0) {
-            arg0->unk410 = _ZNK3paf4View10FindWidgetEPKc(arg0->unk418, &D_00012228);
+            arg0->unk410 = ((s32) ((paf::View *) (arg0->unk418))->paf::View::FindWidget((char const*) (&D_00012228)));
         }
         if ((arg0->unk41C != 0) && (arg0->unk410 != 0)) {
             if (arg0->unk470 == 1) {
@@ -3365,8 +3365,8 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00008408);
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 void func_00008588(void *arg0) {
-    _ZN3paf6PhText10RemoveAttrENS_14PhTextAttrTypeEjj(M2C_FIELD(arg0, s32 *, 0x41C), 0, 0, _ZNK3paf6PhText13GetTextLengthEv(M2C_FIELD(arg0, s32 *, 0x41C)));
-    _ZN3paf6PhText10RemoveAttrENS_14PhTextAttrTypeEjj(M2C_FIELD(arg0, s32 *, 0x41C), 1, 0, _ZNK3paf6PhText13GetTextLengthEv(M2C_FIELD(arg0, s32 *, 0x41C)));
+    _ZN3paf6PhText10RemoveAttrENS_14PhTextAttrTypeEjj(M2C_FIELD(arg0, s32 *, 0x41C), 0, 0, ((s32) ((paf::PhText *) (M2C_FIELD(arg0, s32 *, 0x41C)))->paf::PhText::GetTextLength()));
+    _ZN3paf6PhText10RemoveAttrENS_14PhTextAttrTypeEjj(M2C_FIELD(arg0, s32 *, 0x41C), 1, 0, ((s32) ((paf::PhText *) (M2C_FIELD(arg0, s32 *, 0x41C)))->paf::PhText::GetTextLength()));
 }
 #endif
 
@@ -3376,14 +3376,14 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00008588);
 
 #if FW_VERSION == 100
 void func_00008588(void *arg0) {
-    _ZN3paf6PhText10RemoveAttrENS_14PhTextAttrTypeEjj(M2C_FIELD(arg0, s32 *, 0x418), 0, 0, _ZNK3paf6PhText13GetTextLengthEv(M2C_FIELD(arg0, s32 *, 0x418)));
-    _ZN3paf6PhText10RemoveAttrENS_14PhTextAttrTypeEjj(M2C_FIELD(arg0, s32 *, 0x418), 1, 0, _ZNK3paf6PhText13GetTextLengthEv(M2C_FIELD(arg0, s32 *, 0x418)));
+    _ZN3paf6PhText10RemoveAttrENS_14PhTextAttrTypeEjj(M2C_FIELD(arg0, s32 *, 0x418), 0, 0, ((s32) ((paf::PhText *) (M2C_FIELD(arg0, s32 *, 0x418)))->paf::PhText::GetTextLength()));
+    _ZN3paf6PhText10RemoveAttrENS_14PhTextAttrTypeEjj(M2C_FIELD(arg0, s32 *, 0x418), 1, 0, ((s32) ((paf::PhText *) (M2C_FIELD(arg0, s32 *, 0x418)))->paf::PhText::GetTextLength()));
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 void func_000085E0(void *arg0) {
-    _ZN3paf6PhText9EraseTextEjj(M2C_FIELD(arg0, s32 *, 0x41C), 0, _ZNK3paf6PhText13GetTextLengthEv(M2C_FIELD(arg0, s32 *, 0x41C)));
+    ((paf::PhText *) (M2C_FIELD(arg0, s32 *, 0x41C)))->paf::PhText::EraseText(0, (unsigned int) (((s32) ((paf::PhText *) (M2C_FIELD(arg0, s32 *, 0x41C)))->paf::PhText::GetTextLength())));
 }
 #endif
 
@@ -3393,7 +3393,7 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_000085E0);
 
 #if FW_VERSION == 100
 void func_000085E0(void *arg0) {
-    _ZN3paf6PhText9EraseTextEjj(M2C_FIELD(arg0, s32 *, 0x418), 0, _ZNK3paf6PhText13GetTextLengthEv(M2C_FIELD(arg0, s32 *, 0x418)));
+    ((paf::PhText *) (M2C_FIELD(arg0, s32 *, 0x418)))->paf::PhText::EraseText(0, (unsigned int) (((s32) ((paf::PhText *) (M2C_FIELD(arg0, s32 *, 0x418)))->paf::PhText::GetTextLength())));
 }
 #endif
 
@@ -3401,8 +3401,8 @@ void func_000085E0(void *arg0) {
 s32 func_00008618(void *arg0, s32 arg1) {
     s32 temp_s1;
 
-    temp_s1 = _ZN3paf6PhText13SetCurrentPosEj(M2C_FIELD(arg0, s32 *, 0x41C), arg1);
-    _ZN3paf6PhText13EnsureVisibleEv(M2C_FIELD(arg0, s32 *, 0x41C));
+    temp_s1 = ((s32) ((paf::PhText *) (M2C_FIELD(arg0, s32 *, 0x41C)))->paf::PhText::SetCurrentPos((unsigned int) (arg1)));
+    ((paf::PhText *) (M2C_FIELD(arg0, s32 *, 0x41C)))->paf::PhText::EnsureVisible();
     return temp_s1;
 }
 #endif
@@ -3419,8 +3419,8 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00008618);
 s32 func_00008618(void *arg0, s32 arg1) {
     s32 temp_s1;
 
-    temp_s1 = _ZN3paf6PhText13SetCurrentPosEj(M2C_FIELD(arg0, s32 *, 0x418), arg1);
-    _ZN3paf6PhText13EnsureVisibleEv(M2C_FIELD(arg0, s32 *, 0x418));
+    temp_s1 = ((s32) ((paf::PhText *) (M2C_FIELD(arg0, s32 *, 0x418)))->paf::PhText::SetCurrentPos((unsigned int) (arg1)));
+    ((paf::PhText *) (M2C_FIELD(arg0, s32 *, 0x418)))->paf::PhText::EnsureVisible();
     return temp_s1;
 }
 #endif
@@ -3433,19 +3433,19 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00008658);
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000AD68);
 
 void func_0000AEF8(struct Unk_func_0000AEF8_0 *arg0) {
-    _ZN3paf6PhText10RemoveAttrENS_14PhTextAttrTypeEjj(arg0->unk41C, 0, 0, _ZNK3paf6PhText13GetTextLengthEv(arg0->unk41C));
-    _ZN3paf6PhText10RemoveAttrENS_14PhTextAttrTypeEjj(arg0->unk41C, 1, 0, _ZNK3paf6PhText13GetTextLengthEv(arg0->unk41C));
+    _ZN3paf6PhText10RemoveAttrENS_14PhTextAttrTypeEjj(arg0->unk41C, 0, 0, ((s32) ((paf::PhText *) (arg0->unk41C))->paf::PhText::GetTextLength()));
+    _ZN3paf6PhText10RemoveAttrENS_14PhTextAttrTypeEjj(arg0->unk41C, 1, 0, ((s32) ((paf::PhText *) (arg0->unk41C))->paf::PhText::GetTextLength()));
 }
 
 void func_0000AF50(struct Unk_func_0000AF50_0 *arg0) {
-    _ZN3paf6PhText9EraseTextEjj(arg0->unk41C, 0, _ZNK3paf6PhText13GetTextLengthEv(arg0->unk41C));
+    ((paf::PhText *) (arg0->unk41C))->paf::PhText::EraseText(0, (unsigned int) (((s32) ((paf::PhText *) (arg0->unk41C))->paf::PhText::GetTextLength())));
 }
 
 s32 func_0000AF88(struct Unk_func_0000AF88_0 *arg0, s32 arg1) {
     s32 temp_s1;
 
-    temp_s1 = _ZN3paf6PhText13SetCurrentPosEj(arg0->unk41C, arg1);
-    _ZN3paf6PhText13EnsureVisibleEv(arg0->unk41C);
+    temp_s1 = ((s32) ((paf::PhText *) (arg0->unk41C))->paf::PhText::SetCurrentPos((unsigned int) (arg1)));
+    ((paf::PhText *) (arg0->unk41C))->paf::PhText::EnsureVisible();
     return temp_s1;
 }
 

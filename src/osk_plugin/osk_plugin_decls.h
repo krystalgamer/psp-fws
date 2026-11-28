@@ -10,6 +10,44 @@
 extern "C" {
 #endif
 
+#ifdef __cplusplus
+extern "C++" {
+namespace vsh {
+    int ShowButtonNavigation_Back(bool);
+    int ShowButtonNavigation_Enter(bool);
+    int ShowButtonNavigation_Option(bool);
+}
+}
+namespace paf {
+class PhSRender {
+public:
+    int SetStyle(int, int);
+};
+}
+namespace paf {
+class PhAppear {
+public:
+    static int ShadowRender();
+};
+}
+namespace paf {
+class PhHandler {
+public:
+    int KillTimerCB(int);
+};
+}
+namespace paf {
+class PhText {
+public:
+    int EnsureVisible();
+    int EraseText(unsigned int, unsigned int);
+    int GetCurrentPos() const;
+    int GetTextLength() const;
+    int SetCurrentPos(unsigned int);
+};
+}
+#endif
+
 struct Unk_D_0001D580 {
     u8 pad0[0x10];
     s32 unk10;
@@ -119,6 +157,25 @@ struct Unk_func_0000D85C_0 {
 
 typedef void (*func_ptr)(void);
 
+#ifndef __cplusplus
+typedef struct PhAppear PhAppear;
+typedef struct PhHandler PhHandler;
+typedef struct PhSRender PhSRender;
+typedef struct PhText PhText;
+struct PhAppear {
+    void *vptr;
+};
+struct PhHandler {
+    void *vptr;
+};
+struct PhSRender {
+    void *vptr;
+};
+struct PhText {
+    void *vptr;
+};
+#endif
+
 extern M2C_UNK D_0000CAA8;
 extern M2C_UNK D_0000CAAC;
 extern s32 D_0000D384;
@@ -198,28 +255,9 @@ extern M2C_UNK func_0000085C;
 
 M2C_UNK RebootLock_Lock(...);
 M2C_UNK RebootLock_Unlock(...);
-M2C_UNK _ZN3paf4View12PageActivateEPKc(s32, M2C_UNK *);
-M2C_UNK _ZN3paf4View12PageActivateEPv(void *, s32);
-void *_ZN3paf4View4FindEPKc(s32);
 M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(void *, M2C_UNK);
-M2C_UNK _ZN3paf4View8PageOpenEPKcii(s32, M2C_UNK *, M2C_UNK, M2C_UNK);
-M2C_UNK _ZN3paf4View9PageCloseEPKc(s32, M2C_UNK *);
-s32 _ZN3paf6Module12SetInterfaceEiPv(s32, s32, s32);
 M2C_UNK _ZN3paf6PhText10RemoveAttrENS_14PhTextAttrTypeEjj(s32, M2C_UNK, M2C_UNK, s32);
-M2C_UNK _ZN3paf6PhText13EnsureVisibleEv(s32);
-s32 _ZN3paf6PhText13SetCurrentPosEj(void *self, u32);
-M2C_UNK _ZN3paf6PhText9EraseTextEjj(s32, M2C_UNK, s32);
-s32 _ZN3paf8PhAppear12ShadowRenderEv(void);
-M2C_UNK _ZN3paf9PhHandler11KillTimerCBEi(s32, s32);
 M2C_UNK _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(s32, M2C_UNK, M2C_UNK *, M2C_UNK);
-M2C_UNK _ZN3paf9PhSRender8SetStyleEii(s32, M2C_UNK, s32);
-s32 _ZN3vsh25ShowButtonNavigation_BackEb(M2C_UNK);
-s32 _ZN3vsh26ShowButtonNavigation_EnterEb(M2C_UNK);
-s32 _ZN3vsh27ShowButtonNavigation_OptionEb(M2C_UNK);
-s32 _ZNK3paf4View10FindWidgetEPKc(s32, M2C_UNK *);
-s32 _ZNK3paf6PhText13GetCurrentPosEv(s32);
-s32 _ZNK3paf6PhText13GetTextLengthEv(s32);
-M2C_UNK _ZdlPv(void *);
 M2C_UNK func_00000000(...);
 void func_00000330(void);
 s32 func_00000338(void *arg0, s32 arg1);
