@@ -140,7 +140,31 @@ INCLUDE_ASM("nonmatchings/msaudio", func_0000080C);
 
 INCLUDE_ASM("nonmatchings/msaudio", func_00000918);
 
-INCLUDE_ASM("nonmatchings/msaudio", func_00000B38);
+s32 func_00000B38(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 temp_v0;
+    s32 temp_v0_2;
+    s32 temp_v0_3;
+    s32 var_s0;
+
+    temp_v0 = func_000019D4(&D_00006CC0);
+    var_s0 = temp_v0;
+    if (temp_v0 >= 0) {
+        temp_v0_2 = sceMgrAllocKeyReg(2);
+        if (temp_v0_2 >= 0) {
+            temp_v0_3 = sceMgrGenerateKb(temp_v0_2, &D_000069C8, &D_000069C8, arg3);
+            var_s0 = temp_v0_3;
+            if (temp_v0_3 >= 0) {
+                var_s0 = sceMgrGenerateMACWithKbCBC(arg0, arg1, 0, arg2, temp_v0_2);
+            }
+            sceMgrFreeKeyReg(temp_v0_2);
+        }
+        if (var_s0 < 0) {
+            var_s0 = func_00000000(var_s0);
+        }
+        func_00001A2C(&D_00006CC0);
+    }
+    return var_s0;
+}
 
 INCLUDE_ASM("nonmatchings/msaudio", func_00000C2C);
 
@@ -240,7 +264,7 @@ s32 func_0000035C(s32 *arg0) {
 }
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 151) || (FW_VERSION >= 250 && FW_VERSION < 340)
+#if FW_VERSION >= 250 && FW_VERSION < 340
 INCLUDE_ASM("nonmatchings/msaudio", func_000003A4);
 
 INCLUDE_ASM("nonmatchings/msaudio", func_00000424);
@@ -250,7 +274,7 @@ INCLUDE_ASM("nonmatchings/msaudio", func_00000424);
 INCLUDE_RODATA("nonmatchings/msaudio", D_00006A88);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 151 && FW_VERSION < 250)
+#if FW_VERSION < 250
 s32 func_000003A4(s32 *arg0) {
     s32 temp_v0;
     s32 var_s0;
