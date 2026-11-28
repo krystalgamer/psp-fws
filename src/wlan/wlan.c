@@ -2600,9 +2600,9 @@ s32 func_000067D4(SceWlanMac *mac) {
             mac->sync = NULL;
             mac->modeStop = NULL;
             mac->reset = NULL;
-            mac->unk88[0] = 0;
-            mac->unk88[1] = 0;
-            mac->unk88[2] = 0;
+            mac->op88 = NULL;
+            mac->unk8C[0] = 0;
+            mac->unk8C[1] = 0;
             mac->regWrite = NULL;
             mac->gpSend = NULL;
             mac->gpRecv = NULL;
@@ -2728,8 +2728,86 @@ INCLUDE_ASM("nonmatchings/wlan", func_00007060);
 #endif
 
 #if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/wlan", func_000071F8);
+s32 func_000071F8(SceSize args, void *argp) {
+    SceWlanMac *mac = *(SceWlanMac **)argp;
+    u8 v0;
+    u8 v1;
+    u8 v2;
+    u8 v3;
+    s8 v4;
 
+    func_000090E8(mac, 0x22, (s8 *)&v0);
+    v1 = 0x7F;
+    func_00009160(mac, 0x10, &v1);
+    func_00006A24(mac, 1);
+    if (func_0000B30C(mac, 0) != 0) {
+        sceKernelSetEventFlag(mac->evfB8, 2);
+#if FW_VERSION >= 201
+        sceKernelExitDeleteThread(1);
+#endif
+        return 1;
+    }
+    v2 = 1;
+    func_00009160(mac, 0x26, &v2);
+    if (func_000090E8(mac, 0x27, (s8 *)&v3) >= 0) {
+        if (v3 & 1) {
+            v3 &= ~1;
+            if (func_00009160(mac, 0x27, &v3) >= 0)
+                mac->flags &= ~2;
+        } else {
+            mac->flags &= ~2;
+        }
+    }
+    if (func_000090E8(mac, 0x23, &v4) >= 0 && v4 < 0) {
+        v4 = 1;
+        func_00009160(mac, 0x28, (u8 *)&v4);
+    }
+    func_00006DFC(mac);
+    if (func_00009818(mac) != 0) {
+        sceKernelSetEventFlag(mac->evfB8, 2);
+#if FW_VERSION >= 201
+        sceKernelExitDeleteThread(1);
+#endif
+        return 1;
+    }
+    sceKernelSetEventFlag(mac->evfB8, 1);
+#if FW_VERSION < 150
+    mac->op88(mac);
+    mac->modeStop(mac);
+#else
+    if (mac->op88 != NULL)
+        mac->op88(mac);
+#if FW_VERSION < 201
+    if (mac->modeStop != NULL)
+        mac->modeStop(mac);
+#else
+    if (mac->modeStop != NULL) {
+        mac->modeStop(mac);
+        mac->modeStop = NULL;
+    }
+#endif
+#endif
+    memset(&mac->chip, 0, sizeof(mac->chip));
+    mac->sync = NULL;
+    mac->modeStop = NULL;
+    mac->reset = NULL;
+    mac->op88 = NULL;
+    mac->unk8C[0] = 0;
+    mac->unk8C[1] = 0;
+    mac->regWrite = NULL;
+    mac->gpSend = NULL;
+    mac->gpRecv = NULL;
+    mac->gameStop = NULL;
+    mac->prevEstablish = NULL;
+#if FW_VERSION >= 201
+    mac->opV201 = NULL;
+#endif
+    sceKernelExitDeleteThread(0);
+    return 0;
+}
+#endif
+
+#if FW_VERSION < 282
 s32 func_000090E8(struct Unk_func_000090E8_0 *arg0, s32 arg1, s8 *arg2) {
     s32 temp_s1;
 
@@ -5326,11 +5404,53 @@ INCLUDE_ASM("nonmatchings/wlan", func_00013D64);
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/wlan", func_00011E64);
+#endif
 
-INCLUDE_ASM("nonmatchings/wlan", func_000122C8);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_000122C8(SceWlanMac *mac, u32 *out) {
+    SceWlanMlmeSync *sync = mac->sync;
+    u8 v[2];
+    s32 ret;
+    s32 intr;
+
+    for (;;) {
+        if (mac->flags & 1) {
+            ret = func_0000ADB0(mac, 0x32);
+        } else {
+            ret = func_0000AE60(mac, 0x32);
+            if (ret != 0 && func_0000ACEC(mac) == 0)
+                continue;
+        }
+        if (ret == -3)
+            return 0;
+        ret = func_000090E8(mac, 0x54, (s8 *)&v[1]);
+        if (ret < 0) {
+            ret = -1;
+            break;
+        }
+        if (v[1] == 0)
+            continue;
+        if (!(sync->flags & 1) && (s8)v[1] < 0) {
+            intr = sceKernelCpuSuspendIntr();
+            sync->flags |= 1;
+            sceKernelCpuResumeIntr(intr);
+            sceKernelSetEventFlag(sync->evf34, 0x80);
+        }
+        if (v[1] & 0x1F)
+            break;
+        if (v[1] == 0)
+            continue;
+        v[0] = ~v[1];
+        func_00009160(mac, 0x54, &v[0]);
+    }
+    *out = v[1];
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/wlan", func_000122C8);
+
 INCLUDE_ASM("nonmatchings/wlan", func_000143E4);
 #endif
 

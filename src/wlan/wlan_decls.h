@@ -95,17 +95,6 @@ typedef struct {
     u32 r[6];
 } SceWlanRateTbl;
 
-/* unaligned 32-bit field in a frame */
-typedef struct {
-    char b[4];
-} SceWlanU8x4;
-
-typedef union {
-    SceWlanU8x4 c;
-    u32 w;
-    u16 h[2];
-} SceWlanUnalignedU32;
-
 /* 0xC4-byte MLME request (cmd 0x105/0x106) */
 typedef struct {
     u8 unk0[8];
@@ -354,15 +343,16 @@ struct SceWlanMac {
     u32 unk4;
     u32 flags;                  /* 0x008 bit 0: clock on, bit 0x20: ... */
     SceWlanBus bus;             /* 0x00C */
-    SceWlanChipInfo chip;       /* 0x03C */
-    u8 unk07A[2];
 #if FW_VERSION >= 150
     u8 unk_v150[0x3C];
 #endif
+    SceWlanChipInfo chip;       /* 0x03C (1.50+: 0x078) */
+    u8 unk07A[2];
     SceWlanMlmeSync *sync;      /* 0x07C mode data */
     void (*modeStop)(SceWlanMac *);  /* 0x080 */
     s32 (*reset)(SceWlanMac *); /* 0x084 */
-    u32 unk88[3];               /* 0x088 */
+    s32 (*op88)(SceWlanMac *);  /* 0x088 */
+    u32 unk8C[2];               /* 0x08C */
     s32 (*regWrite)(SceWlanMac *, s32, void *);  /* 0x094 */
     s32 (*gpSend)(SceWlanMac *, s32, void *, u32);              /* 0x098 */
     s32 (*gpRecv)(SceWlanMac *, s32, void *, u32, s32 *);       /* 0x09C */
