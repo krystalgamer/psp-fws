@@ -53,6 +53,7 @@
   "func_000031A0": "s32 func_000031A0(void);",
   "func_00003308": "void func_00003308(void *arg0, void *arg1);",
   "func_00003478": "void func_00003478(void *arg0);",
+  "func_000039B0": "s32 func_000039B0(void);",
   "func_00003A1C": "void func_00003A1C(s32 arg0);",
   "module_start": "s32 module_start(void);",
   "module_stop": "s32 module_stop(void);",

@@ -182,6 +182,7 @@ void func_00003178(void *arg0);
 s32 func_000031A0(void);
 void func_00003308(void *arg0, void *arg1);
 void func_00003478(void *arg0);
+s32 func_000039B0(void);
 void func_00003A1C(s32 arg0);
 s32 module_start(void);
 s32 module_stop(void);

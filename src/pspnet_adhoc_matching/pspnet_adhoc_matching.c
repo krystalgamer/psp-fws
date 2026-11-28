@@ -162,7 +162,14 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00001030);
 #endif
 
 #if FW_VERSION >= 300
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_0000113C);
+void func_0000113C(struct Unk_func_0000113C_0 *arg0, s32 *arg1) {
+    sceKernelDeleteMbx(arg0->unk40);
+    func_00003A1C(*arg1);
+    sceKernelWaitThreadEnd(arg0->unk3C, NULL);
+    *arg1 = func_000039B0();
+    sceNetFreeThreadinfo(arg0->unk3C);
+    sceKernelDeleteThread(arg0->unk3C);
+}
 #endif
 
 #if FW_VERSION == 282
@@ -392,7 +399,14 @@ void func_00001E50(void *arg0, s32 *arg1) {
 #endif
 
 #if FW_VERSION >= 300
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002794);
+void func_00002794(struct Unk_func_00002794_0 *arg0, s32 *arg1) {
+    sceNetAdhocSetSocketAlert(arg0->unk38, 0x20);
+    func_00003A1C(*arg1);
+    sceKernelWaitThreadEnd(arg0->unk44, NULL);
+    *arg1 = func_000039B0();
+    sceNetFreeThreadinfo(arg0->unk44);
+    sceKernelDeleteThread(arg0->unk44);
+}
 #endif
 
 #if FW_VERSION == 282
