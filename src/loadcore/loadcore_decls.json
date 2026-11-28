@@ -79,6 +79,7 @@
   "sceKernelAllocModule": "SceModule *sceKernelAllocModule(SceLoadCoreExecFileInfo *execInfo);",
   "sceKernelAssert": "void sceKernelAssert(s32 ok, s32 unk);",
   "sceKernelCallUIDObjCommonFunction": "s32 sceKernelCallUIDObjCommonFunction();",
+  "sceKernelCreateHeap": "SceUID sceKernelCreateHeap(SceUID partitionid, SceSize size, s32 unk, const char *name);",
   "sceKernelCreateModule": "SceModule *sceKernelCreateModule(void);",
   "sceKernelCreateUID": "s32 sceKernelCreateUID(SceSysmemUidCB *type, const char *name, s32 k1, SceSysmemUidCB **cb);",
   "sceKernelCreateUIDtype": "s32 sceKernelCreateUIDtype(const char *name, s32 size, void *funcTable, void *parent, void *type);",
@@ -102,7 +103,7 @@
   "sceKernelModuleAssign": "s32 sceKernelModuleAssign(SceModule *mod, SceLoadCoreExecFileInfo *execInfo);",
   "sceKernelModuleCount": "s32 sceKernelModuleCount(void);",
   "sceKernelQueryLoadCoreCB": "void *sceKernelQueryLoadCoreCB(void);",
-  "sceKernelRegisterLibrary": "void sceKernelRegisterLibrary(s32 arg0);",
+  "sceKernelRegisterLibrary": "s32 sceKernelRegisterLibrary(s32 arg0);",
   "sceKernelRegisterLibraryForUser": "void sceKernelRegisterLibraryForUser(s32 arg0);",
   "sceKernelRegisterSystemCallTable": "s32 sceKernelRegisterSystemCallTable(SceSyscallTable *table);",
   "sceKernelRenameUID": "s32 sceKernelRenameUID(SceUID uid, const char *name);",
@@ -121,6 +122,9 @@
   "Unk_func_0000630C_0": "struct Unk_func_0000630C_0 {\n    u8 pad0[0xC];\n    s32 unkC;\n};"
  },
  "vars": {
+  "D_000065E4": "extern char D_000065E4[];",
+  "D_00006604": "extern char D_00006604[];",
+  "D_00006610": "extern char D_00006610[];",
   "D_00007268": "extern SceSysCallEntryTable *D_00007268; /* g_pFreeSysEnt */",
   "D_00007270": "extern void *D_00007270;",
   "D_000073A0": "extern M2C_UNK D_000073A0;",

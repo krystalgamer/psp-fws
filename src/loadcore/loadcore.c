@@ -10,6 +10,15 @@
 #include "common.h"
 #include "loadcore_decls.h"
 
+/* SCE assert helper (loadcore.c): the inlined __FILE__/__FUNCTION__ arguments end up in
+   callee-saved registers loaded in the prologue. */
+static inline void loadcoreAssert(s32 ok, const char *file, const char *func, s32 line) {
+    if (!ok) {
+        Kprintf(D_000065E4, file, func, line);
+        sceKernelAssert(ok, 0);
+    }
+}
+
 #if FW_VERSION < 150
 s32 func_00000000(void) {
     s32 i;
@@ -214,8 +223,8 @@ INCLUDE_ASM("nonmatchings/loadcore", module_bootstart);
 #if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/loadcore", func_000014F8);
 
-void sceKernelRegisterLibrary(s32 arg0) {
-    func_000014F8(arg0, 0);
+s32 sceKernelRegisterLibrary(s32 arg0) {
+    return func_000014F8(arg0, 0);
 }
 #endif
 
@@ -395,9 +404,33 @@ s32 func_00000B28(SceStubLibrary *list, SceStubLibrary *stub) {
 INCLUDE_ASM("nonmatchings/loadcore", func_00000B58);
 
 INCLUDE_ASM("nonmatchings/loadcore", func_00000B98);
+#endif
 
-INCLUDE_ASM("nonmatchings/loadcore", func_00000C08);
+#if FW_VERSION < 103
+SceUID func_00000C08(void) {
+    if (g_loadCore.linkedLoadCoreStubs != 1) {
+        Kprintf("loadcore.c:%s:Cannot allocate heap\n", "LoadCoreHeap");
+        loadcoreAssert(0, D_00006604, "LoadCoreHeap", 0xE7);
+    } else if (g_loadCore.loadCoreHeapId <= 0) {
+        g_loadCore.loadCoreHeapId = sceKernelCreateHeap(1, 0x1000, 1, D_00006610);
+    }
+    return g_loadCore.loadCoreHeapId;
+}
+#endif
 
+#if FW_VERSION == 103
+SceUID func_00000C08(void) {
+    if (g_loadCore.linkedLoadCoreStubs != 1) {
+        Kprintf("loadcore.c:%s:Cannot allocate heap\n", "LoadCoreHeap");
+        loadcoreAssert(0, D_00006604, "LoadCoreHeap", 0xEC);
+    } else if (g_loadCore.loadCoreHeapId <= 0) {
+        g_loadCore.loadCoreHeapId = sceKernelCreateHeap(1, 0x1000, 1, D_00006610);
+    }
+    return g_loadCore.loadCoreHeapId;
+}
+#endif
+
+#if FW_VERSION < 150
 void func_00000CC0(SceStubLibrary *stub) {
     u32 i;
     u32 *p;
@@ -481,8 +514,8 @@ INCLUDE_ASM("nonmatchings/loadcore", func_000014B0);
 #if FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/loadcore", func_000014F8);
 
-void sceKernelRegisterLibrary(s32 arg0) {
-    func_000014F8(arg0, 0);
+s32 sceKernelRegisterLibrary(s32 arg0) {
+    return func_000014F8(arg0, 0);
 }
 #endif
 
@@ -628,8 +661,8 @@ INCLUDE_ASM("nonmatchings/loadcore", func_00000EF4);
 #endif
 
 #if FW_VERSION >= 282
-void sceKernelRegisterLibrary(s32 arg0) {
-    func_00000EF4(arg0, 0);
+s32 sceKernelRegisterLibrary(s32 arg0) {
+    return func_00000EF4(arg0, 0);
 }
 #endif
 
@@ -835,9 +868,41 @@ INCLUDE_ASM("nonmatchings/loadcore", func_00002528);
 INCLUDE_ASM("nonmatchings/loadcore", func_00001ED4);
 
 INCLUDE_ASM("nonmatchings/loadcore", func_00001F94);
+#endif
 
-INCLUDE_ASM("nonmatchings/loadcore", func_00002144);
+#if FW_VERSION < 103
+void func_00002144(void *start, u32 size) {
+    SceResidentLibraryEntryTable *lib = start;
+    void *end = (u32 *)start + (size >> 2);
 
+    while ((void *)lib < end) {
+        if (lib->attribute & 1) {
+            if (sceKernelRegisterLibrary((s32)lib) != 0) {
+                loadcoreAssert(0, D_00006604, "AutoExportLibrary", 0x520);
+            }
+        }
+        lib = (SceResidentLibraryEntryTable *)((u32 *)lib + lib->len);
+    }
+}
+#endif
+
+#if FW_VERSION == 103
+void func_00002144(void *start, u32 size) {
+    SceResidentLibraryEntryTable *lib = start;
+    void *end = (u32 *)start + (size >> 2);
+
+    while ((void *)lib < end) {
+        if (lib->attribute & 1) {
+            if (sceKernelRegisterLibrary((s32)lib) != 0) {
+                loadcoreAssert(0, D_00006604, "AutoExportLibrary", 0x525);
+            }
+        }
+        lib = (SceResidentLibraryEntryTable *)((u32 *)lib + lib->len);
+    }
+}
+#endif
+
+#if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/loadcore", func_00002204);
 
 INCLUDE_ASM("nonmatchings/loadcore", func_00002284);
