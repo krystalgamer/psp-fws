@@ -214,11 +214,11 @@ INCLUDE_ASM("nonmatchings/loadcore", func_00000368);
 INCLUDE_ASM("nonmatchings/loadcore", func_00000480);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/loadcore", func_00000340);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 282)
 s32 func_00000340(void) {
     Kprintf("systable.c:%s: is called.\n", "UndefSyscall");
     return 0x80020001;
@@ -955,9 +955,31 @@ void func_00002144(void *start, u32 size) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/loadcore", func_00002204);
+#endif
 
+#if FW_VERSION == 100
+void func_00002204(u32 arg0, u32 arg1, s32 arg2) {
+    u32 temp_s1;
+    u32 var_s0;
+
+    temp_s1 = arg0 + ((arg1 >> 2) * 4);
+    var_s0 = arg0;
+    if (arg0 < temp_s1) {
+        do {
+            if (M2C_FIELD(var_s0, s16 *, 6) >= 0) {
+
+            } else {
+                func_00001F94(arg2, (s32) var_s0);
+            }
+            var_s0 += M2C_FIELD(var_s0, u8 *, 8) * 4;
+        } while (var_s0 < temp_s1);
+    }
+}
+#endif
+
+#if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/loadcore", func_00002284);
 #endif
 
@@ -1250,9 +1272,23 @@ INCLUDE_ASM("nonmatchings/loadcore", func_000031BC);
 INCLUDE_ASM("nonmatchings/loadcore", func_0000305C);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/loadcore", func_0000326C);
+#endif
 
+#if FW_VERSION == 100
+s32 func_0000326C(void *arg0) {
+    s32 var_a1;
+
+    var_a1 = 0;
+    if (M2C_FIELD(arg0, s32 *, 0) == 0x4543537E) {
+        var_a1 = M2C_FIELD(arg0, s32 *, 4);
+    }
+    return var_a1;
+}
+#endif
+
+#if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/loadcore", func_00003290);
 #endif
 
