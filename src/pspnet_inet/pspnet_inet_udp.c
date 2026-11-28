@@ -948,7 +948,7 @@ void udp_notify(void *arg0, s16 arg1) {
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pspnet_inet_udp", func_0001C188);
+INCLUDE_ASM("nonmatchings/pspnet_inet_udp", tcp_reass);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
@@ -960,7 +960,7 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_udp", func_0001C764);
 #endif
 
 #if FW_VERSION < 151
-s32 func_0001D258(struct tcpcb *tp, struct tcphdr *th, struct mbuf *m, s32 *tlen)
+s32 tcp_reass(struct tcpcb *tp, struct tcphdr *th, struct mbuf *m, s32 *tlen)
 {
 	struct ipqent *p, *q, *nq, *tiqe = NULL;
 	struct socket *so = NULL;
@@ -1151,7 +1151,7 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_udp", func_0001CBCC);
 #endif
 
 #if FW_VERSION < 201
-void func_0001F088(struct tcpcb *tp, u8 *cp, s32 cnt, struct tcphdr *th, struct tcp_opt_info *oi)
+void tcp_dooptions(struct tcpcb *tp, u8 *cp, s32 cnt, struct tcphdr *th, struct tcp_opt_info *oi)
 {
 	u16 mss;
 	int opt, optlen;
@@ -1238,7 +1238,7 @@ void func_0001F088(struct tcpcb *tp, u8 *cp, s32 cnt, struct tcphdr *th, struct 
 	}
 }
 #else
-void func_0001F088(struct tcpcb *tp, u8 *cp, s32 cnt, struct tcphdr *th, struct tcp_opt_info *oi)
+void tcp_dooptions(struct tcpcb *tp, u8 *cp, s32 cnt, struct tcphdr *th, struct tcp_opt_info *oi)
 {
 	u16 mss;
 	int opt, optlen;
@@ -1370,7 +1370,7 @@ void tcp_pulloutofband(struct socket *so, struct tcphdr *th, struct mbuf *m, s32
 }
 #endif
 
-void func_0001F3B0(struct tcpcb *tp, s16 rtt)
+void tcp_xmit_timer(struct tcpcb *tp, s16 rtt)
 {
 	s16 delta;
 	s16 rttmin;
@@ -1403,7 +1403,7 @@ void func_0001F3B0(struct tcpcb *tp, s16 rtt)
 }
 
 #if FW_VERSION >= 151 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pspnet_inet_udp", func_0001F0A4);
+INCLUDE_ASM("nonmatchings/pspnet_inet_udp", tcp_newreno);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -1411,7 +1411,7 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_udp", func_0001F674);
 #endif
 
 #if FW_VERSION < 151
-s32 func_00020A20(struct tcpcb *tp, struct tcphdr *th)
+s32 tcp_newreno(struct tcpcb *tp, struct tcphdr *th)
 {
 	tcp_seq onxt = tp->snd_nxt;
 	unsigned long ocwnd = tp->snd_cwnd;
@@ -1811,7 +1811,7 @@ s32 syn_cache_add(struct sockaddr *src, struct sockaddr *dst, struct tcphdr *th,
 
 	if (optp) {
 		tb.t_flags = D_0002E900 ? (TF_REQ_SCALE|TF_REQ_TSTMP) : 0;
-		func_0001F088(&tb, optp, optlen, th, oi);
+		tcp_dooptions(&tb, optp, optlen, th, oi);
 	} else
 		tb.t_flags = 0;
 

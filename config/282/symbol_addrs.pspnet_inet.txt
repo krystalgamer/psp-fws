@@ -399,3 +399,5 @@ ip_setmoptions = 0x00017DA0; // type:func
 dns_primary = 0x0002C4F8;
 dns_secondary = 0x0002C4FC;
 rt_maskedcopy = 0x0000C8F8; // type:func
+tcp_dooptions = 0x0001F088; // type:func
+tcp_xmit_timer = 0x0001F3B0; // type:func
