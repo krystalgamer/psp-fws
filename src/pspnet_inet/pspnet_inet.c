@@ -10,6 +10,7 @@
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetInetInit);
 
 s32 sceNetInetTerm(void) {
+    INET_STACK_CHECK(0xFF0);
     _sce_pspnet_stop_of_inet_module_in_netintr();
     func_000099D4();
     func_000096D0();
@@ -20,6 +21,7 @@ s32 sceNetInetTerm(void) {
 }
 
 s32 sceNetInetGetErrno(void) {
+    INET_STACK_CHECK(0xFF0);
     return _sce_pspnet_get_thread_errno();
 }
 #endif

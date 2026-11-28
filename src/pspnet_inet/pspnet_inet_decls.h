@@ -1701,6 +1701,14 @@ struct SceNetInetWaiter *_sce_pspnet_thread_enter(s32 *errp);
 struct SceNetInetWaiter *_sce_pspnet_thread_enter(void);
 #define INET_THREAD_ENTER(w, err, stk) ((w) = _sce_pspnet_thread_enter())
 #endif
+#if FW_VERSION >= 201
+#define INET_STACK_CHECK(stk) do { \
+    if (sceKernelCheckThreadStack() < (stk)) \
+        return 0x80410005; \
+} while (0)
+#else
+#define INET_STACK_CHECK(stk) do { } while (0)
+#endif
 
 struct SceTailqHead {
     void *tqh_first;
