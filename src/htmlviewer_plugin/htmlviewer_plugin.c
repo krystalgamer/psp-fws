@@ -345,13 +345,7 @@ void func_0000010C(void) {
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00000140);
 
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_000001F4);
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00000274);
-#endif
-
-#if FW_VERSION >= 282 && FW_VERSION < 350
 void func_00000274(struct Unk_func_00000274_0 *arg0) {
     s32 temp_s1;
 
@@ -366,13 +360,7 @@ void func_00000274(struct Unk_func_00000274_0 *arg0) {
     sceKernelDeleteSema(arg0->unk10);
     _ZN3paf6ThreadD2Ev(arg0);
 }
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_000002F8);
-#endif
-
-#if FW_VERSION >= 282 && FW_VERSION < 350
 void func_000002F8(struct Unk_func_000002F8_0 *arg0) {
     s32 temp_s1;
 
@@ -387,13 +375,7 @@ void func_000002F8(struct Unk_func_000002F8_0 *arg0) {
     sceKernelDeleteSema(arg0->unk10);
     _ZN3paf6ThreadD2Ev(arg0);
 }
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_0000037C);
-#endif
-
-#if FW_VERSION >= 282 && FW_VERSION < 350
 void func_0000037C(struct Unk_func_0000037C_0 *arg0) {
     s32 temp_s1;
 
@@ -409,9 +391,7 @@ void func_0000037C(struct Unk_func_0000037C_0 *arg0) {
     _ZN3paf6ThreadD2Ev(arg0);
     _ZdlPv(arg0);
 }
-#endif
 
-#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00000408);
 #endif
 
@@ -1599,15 +1579,9 @@ s32 func_00001208(void) {
 }
 #endif
 
-#if FW_VERSION >= 350
 void func_00001238(s32 arg0) {
     _ZN3vsh15RaiseFatalErrorEj(arg0);
 }
-#else
-void func_00001238(s32 arg0) {
-    _ZN3vsh15RaiseFatalErrorEj(arg0);
-}
-#endif
 
 #if FW_VERSION >= 270 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_000012FC);
