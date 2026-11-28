@@ -649,7 +649,12 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl_009850", func_0000E3FC);
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl_009850", func_0000E454);
 
-INCLUDE_ASM("nonmatchings/pspnet_apctl_009850", func_0000E4BC);
+extern u8 D_00017C5C[0x10];
+
+s32 func_0000E4BC(s32 a0, void **out) {
+    *out = D_00017C5C;
+    return 0;
+}
 
 s32 func_0000E4D0(void) {
     return 0;
