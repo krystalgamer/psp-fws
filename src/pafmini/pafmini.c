@@ -21,51 +21,23 @@ void paf_fini(void) {
     func_000CED84();
 }
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf7PhModel10WidgetTypeEv);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 282
 void _ZN3paf7PhModel10WidgetTypeEv(void) {
 
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf7PhModel14SetPatchDivideEi);
-#endif
-
-#if FW_VERSION == 100
 void _ZN3paf7PhModel14SetPatchDivideEi(void) {
 
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf7PhModel8SetModelEPvi);
-#endif
-
-#if FW_VERSION == 100
 void _ZN3paf7PhModel8SetModelEPvi(void) {
 
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf7PhModel16SetCurrentMotionEif);
-#endif
-
-#if FW_VERSION == 100
 void _ZN3paf7PhModel16SetCurrentMotionEif(void) {
 
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf7PhModelC1EPNS_8PhWidgetEPNS_8PhAppearE);
-#endif
-
-#if FW_VERSION == 100
 void _ZN3paf7PhModelC1EPNS_8PhWidgetEPNS_8PhAppearE(void) {
 
 }
@@ -91,41 +63,19 @@ void _ZNK3paf7PhModel8GetFrameEv(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf7PhModel12SetFrameLoopEff);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 282
 void _ZN3paf7PhModel12SetFrameLoopEff(void) {
 
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf7PhModel14SetFrameRepeatEi);
-#endif
-
-#if FW_VERSION == 100
 void _ZN3paf7PhModel14SetFrameRepeatEi(void) {
 
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf7PhModel8SetFrameEf);
-#endif
-
-#if FW_VERSION == 100
 void _ZN3paf7PhModel8SetFrameEf(void) {
 
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf7PhModel12SetFrameRateEf);
-#endif
-
-#if FW_VERSION == 100
 void _ZN3paf7PhModel12SetFrameRateEf(void) {
 
 }
@@ -141,21 +91,11 @@ void _ZNK3paf7PhModel16GetCurrentMotionEv(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf7PhModel15SetTextureImageERKNS_12SurfaceRCPtrINS_7SurfaceEEEi);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 282
 void _ZN3paf7PhModel15SetTextureImageERKNS_12SurfaceRCPtrINS_7SurfaceEEEi(void) {
 
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf7PhModel17SetTexturePaletteERKNS_12SurfaceRCPtrINS_7SurfaceEEEif);
-#endif
-
-#if FW_VERSION == 100
 void _ZN3paf7PhModel17SetTexturePaletteERKNS_12SurfaceRCPtrINS_7SurfaceEEEif(void) {
 
 }
@@ -181,51 +121,23 @@ void _ZNK3paf7PhModel17GetTexturePaletteERNS_12SurfaceRCPtrINS_7SurfaceEEEi(void
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf7PhXmBar10SetListNumEi);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 282
 void _ZN3paf7PhXmBar10SetListNumEi(void) {
 
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf7PhXmBar13SetFocusIndexEii);
-#endif
-
-#if FW_VERSION == 100
 void _ZN3paf7PhXmBar13SetFocusIndexEii(void) {
 
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf7PhXmBar6RedrawEii);
-#endif
-
-#if FW_VERSION == 100
 void _ZN3paf7PhXmBar6RedrawEii(void) {
 
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf7PhXmBar10DeleteItemEiif);
-#endif
-
-#if FW_VERSION == 100
 void _ZN3paf7PhXmBar10DeleteItemEiif(void) {
 
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf7PhXmBar10InsertItemEii);
-#endif
-
-#if FW_VERSION == 100
 void _ZN3paf7PhXmBar10InsertItemEii(void) {
 
 }
@@ -241,41 +153,19 @@ void scePaf_04EF78CD(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf7PhXmBar11UpdateItemsEi);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 282
 void _ZN3paf7PhXmBar11UpdateItemsEi(void) {
 
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf7PhXmBar12AnimIconPlayEiif);
-#endif
-
-#if FW_VERSION == 100
 void _ZN3paf7PhXmBar12AnimIconPlayEiif(void) {
 
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf7PhXmBar12AnimIconStopEii);
-#endif
-
-#if FW_VERSION == 100
 void _ZN3paf7PhXmBar12AnimIconStopEii(void) {
 
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf7PhXmBar19GetFocusedItemIndexEi);
-#endif
-
-#if FW_VERSION == 100
 void _ZN3paf7PhXmBar19GetFocusedItemIndexEi(void) {
 
 }
@@ -284,45 +174,81 @@ void _ZN3paf7PhXmBar19GetFocusedItemIndexEi(void) {
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf7PhXmBar7CloseUpEiibbff);
 
-INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf7PhXmBar8CloseOffEiiff);
+void _ZN3paf7PhXmBar8CloseOffEiiff(void) {
+
+}
 
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf7PhXmBar9SelectOutEf);
 
-INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf7PhXmBar10ScrollDownEfPNS_7PhEventE);
+void _ZN3paf7PhXmBar10ScrollDownEfPNS_7PhEventE(void) {
 
-INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf7PhXmBar10ScrollLeftEfPNS_7PhEventE);
+}
 
-INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf7PhXmBar11ScrollRightEfPNS_7PhEventE);
+void _ZN3paf7PhXmBar10ScrollLeftEfPNS_7PhEventE(void) {
 
-INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf7PhXmBar8ScrollUpEfPNS_7PhEventE);
+}
 
-INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf7PhXmBar10WidgetTypeEv);
+void _ZN3paf7PhXmBar11ScrollRightEfPNS_7PhEventE(void) {
 
-INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf7PhXmBar8SelectInEfff);
+}
 
-INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf7PhXmBar17SetOtherItemAlphaEfff);
+void _ZN3paf7PhXmBar8ScrollUpEfPNS_7PhEventE(void) {
 
-INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf7PhXmBar11SetTopAlphaEfff);
+}
 
-INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf7PhXmBar16SetTopLabelAlphaEfff);
+void _ZN3paf7PhXmBar10WidgetTypeEv(void) {
 
-INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf7PhXmBar16SetOtherTopAlphaEfff);
+}
 
-INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf7PhXmBar8HideFadeEff);
+void _ZN3paf7PhXmBar8SelectInEfff(void) {
 
-INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf7PhXmBar7SetFadeEfff);
+}
 
-INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf7PhXmBar8SetAlphaEfff);
+void _ZN3paf7PhXmBar17SetOtherItemAlphaEfff(void) {
 
-INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf7PhXmBar8ShowFadeEff);
+}
 
-INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf7PhXmBar9HideLabelEiff);
+void _ZN3paf7PhXmBar11SetTopAlphaEfff(void) {
+
+}
+
+void _ZN3paf7PhXmBar16SetTopLabelAlphaEfff(void) {
+
+}
+
+void _ZN3paf7PhXmBar16SetOtherTopAlphaEfff(void) {
+
+}
+
+void _ZN3paf7PhXmBar8HideFadeEff(void) {
+
+}
+
+void _ZN3paf7PhXmBar7SetFadeEfff(void) {
+
+}
+
+void _ZN3paf7PhXmBar8SetAlphaEfff(void) {
+
+}
+
+void _ZN3paf7PhXmBar8ShowFadeEff(void) {
+
+}
+
+void _ZN3paf7PhXmBar9HideLabelEiff(void) {
+
+}
 
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf7PhXmBar9ShowLabelEiff);
 
-INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf7PhXmBar8IconMoveERK4vec4ffb);
+void _ZN3paf7PhXmBar8IconMoveERK4vec4ffb(void) {
 
-INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf7PhXmBar8IconSizeEiiRK4vec4ff);
+}
+
+void _ZN3paf7PhXmBar8IconSizeEiiRK4vec4ff(void) {
+
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
