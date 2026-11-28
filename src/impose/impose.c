@@ -1676,9 +1676,6 @@ INCLUDE_ASM("nonmatchings/impose", func_000048AC);
 INCLUDE_ASM("nonmatchings/impose", func_00004954);
 #endif
 
-#if FW_VERSION >= 102
-INCLUDE_ASM("nonmatchings/impose", func_00004A08);
-#else
 void func_00004A08(s32 arg0, s32 arg1) {
     if (arg1 == 0) {
 
@@ -1686,7 +1683,6 @@ void func_00004A08(s32 arg0, s32 arg1) {
         scePowerRequestSuspend();
     }
 }
-#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/impose", func_00003B48);
