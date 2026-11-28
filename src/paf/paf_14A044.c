@@ -110,25 +110,17 @@ INCLUDE_ASM("nonmatchings/paf_14A044", func_0014ACD8);
 void __cxa_pure_virtual(void) {
 }
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf_14A044", _Znwj);
-#else
 s32 _Znwj(s32 arg0) {
     return sce_paf_private_malloc();
 }
-#endif
 
 void _Znaj(void) {
     sce_paf_private_malloc();
 }
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf_14A044", _ZdlPv);
-#else
 s32 _ZdlPv(void *arg0) {
     return sce_paf_private_free();
 }
-#endif
 
 void _ZdaPv(void) {
     sce_paf_private_free();

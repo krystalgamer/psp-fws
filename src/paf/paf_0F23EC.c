@@ -100,11 +100,7 @@ void paf::PhText::ReleaseSurface() {
     }
 }
 
-#if FW_VERSION >= 200 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_0F23EC", _ZN3paf6PhText21SetPrivateSurfacePoolEPNS_11SurfacePoolE);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 200
+#if FW_VERSION >= 150 && FW_VERSION < 282
 void _ZN3paf6PhText21SetPrivateSurfacePoolEPNS_11SurfacePoolE(struct Unk_scePaf_F639E5E1_0 *arg0) {
     s32 temp_v0;
 

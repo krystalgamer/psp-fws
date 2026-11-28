@@ -834,9 +834,6 @@ INCLUDE_ASM("nonmatchings/paf_155D20", func_0015AED8);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015B154);
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf_155D20", func_0015B334);
-#else
 s32 func_0015B334(s32 arg0) {
     s32 var_v0;
 
@@ -846,7 +843,6 @@ s32 func_0015B334(s32 arg0) {
     }
     return var_v0;
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015B350);
 

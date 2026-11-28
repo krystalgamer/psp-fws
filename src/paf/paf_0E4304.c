@@ -87,24 +87,12 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008A628);
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0E4304", _ZN3paf11PhLabelTextC1EPNS_8PhWidgetEPNS_8PhAppearE);
-#endif
 
-#if FW_VERSION >= 200 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008A838);
-#endif
-
-#if FW_VERSION < 200
 void func_0008A838(s32 **arg0) {
     *arg0 = &D_0012EA98;
     _ZN3paf8PhWidgetD2Ev((s32) arg0);
 }
-#endif
 
-#if FW_VERSION >= 200 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008A860);
-#endif
-
-#if FW_VERSION < 200
 void func_0008A860(s32 **arg0) {
     *arg0 = &D_0012EA98;
     _ZN3paf8PhWidgetD2Ev((s32) arg0);
@@ -112,11 +100,7 @@ void func_0008A860(s32 **arg0) {
 }
 #endif
 
-#if FW_VERSION >= 200 && FW_VERSION < 280
-INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008A898);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 200
+#if FW_VERSION >= 150 && FW_VERSION < 280
 s32 func_0008A898(void *arg0) {
     return M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1E8), void **, 0x1C), s32 *, 0x148);
 }
@@ -128,11 +112,7 @@ s32 func_0008A898(void *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 200 && FW_VERSION < 280
-INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008A8A8);
-#endif
-
-#if FW_VERSION < 200
+#if FW_VERSION < 280
 void func_0008A8A8(void *arg0) {
     func_000CEE18(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1E8), s32 *, 0x1C));
 }
@@ -155,27 +135,15 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_000DE0F8);
 
 #if FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008A8E8);
-#endif
 
-#if FW_VERSION >= 200 && FW_VERSION < 280
-INCLUDE_ASM("nonmatchings/paf_0E4304", _ZN3paf11PhLabelText15SetColumnOffsetEf);
-#endif
-
-#if FW_VERSION < 200
 void _ZN3paf11PhLabelText15SetColumnOffsetEf(struct Unk_scePaf_BFFAEE83_0 *arg0) {
     _ZN3paf7PhSText15SetColumnOffsetEf(M2C_FIELD(arg0->unk1E8, s32 *, 0x1C));
 }
-#endif
 
-#if FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/paf_0E4304", _ZNK3paf11PhLabelText12GetTextWidthEv);
 #endif
 
-#if FW_VERSION >= 200 && FW_VERSION < 280
-INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008CBA4);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 200
+#if FW_VERSION >= 150 && FW_VERSION < 280
 void func_0008CBA4(void *arg0, s32 arg1) {
     func_0007949C(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1E8), s32 *, 0x1C), arg1);
 }
@@ -223,11 +191,7 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", _ZN3paf11PhLabelText21SetPrivateSurfacePo
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E416C);
 #endif
 
-#if FW_VERSION >= 200 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008A944);
-#endif
-
-#if FW_VERSION < 200
+#if FW_VERSION < 282
 s32 func_0008A944(s32 arg0, s32 arg1) {
     s32 var_v0;
 
@@ -237,23 +201,11 @@ s32 func_0008A944(s32 arg0, s32 arg1) {
     }
     return var_v0;
 }
-#endif
 
-#if FW_VERSION >= 200 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008A970);
-#endif
-
-#if FW_VERSION < 200
 s32 func_0008A970(void) {
     return D_00138A54;
 }
-#endif
 
-#if FW_VERSION >= 200 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008A97C);
-#endif
-
-#if FW_VERSION < 200
 s32 func_0008A97C(void) {
     return D_00138A54;
 }
@@ -761,7 +713,19 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_000909C8);
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_0E4304", func_00090A3C);
+void func_00090A3C(void *arg0) {
+    s32 temp_v0;
+    s32 temp_v1;
+
+    temp_v1 = M2C_FIELD(arg0, s32 *, 8);
+    temp_v0 = M2C_FIELD(arg0, s32 *, 4) - 1;
+    M2C_FIELD(arg0, s32 *, 4) = temp_v0;
+    if (temp_v0 >= (temp_v1 - 0x14)) {
+
+    } else {
+        func_000C517C((s32) arg0, temp_v1 - 0xA);
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200

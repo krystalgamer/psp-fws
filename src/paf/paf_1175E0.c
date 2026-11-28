@@ -398,45 +398,23 @@ void func_0011802C(struct Unk_func_0011802C_0 *arg0) {
     sceKernelCancelEventFlag(arg0->unk4, 0U, &sp0);
 }
 
-#if FW_VERSION >= 200 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_1175E0", func_000C33D4);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 200
+#if FW_VERSION >= 150 && FW_VERSION < 282
 void func_000C33D4(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
     M2C_FIELD(arg0, u32 *, 0) = sceKernelCreateEventFlag(&D_0011F128, 0x200U, 3U, NULL);
 }
-#endif
 
-#if FW_VERSION >= 200 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_1175E0", _ZN3paf15CriticalSectionC1Ev);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 200
 void _ZN3paf15CriticalSectionC1Ev(struct Unk_scePaf_B884B031_0 *arg0) {
     arg0->unk4 = 0;
     arg0->unk8 = 0;
     arg0->unk0 = sceKernelCreateEventFlag(&D_0011F128, 0x200U, 3U, NULL);
 }
-#endif
 
-#if FW_VERSION >= 200 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_1175E0", func_000C345C);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 200
 void func_000C345C(s32 *arg0) {
     sceKernelDeleteEventFlag(*arg0);
 }
-#endif
 
-#if FW_VERSION >= 200 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_1175E0", _ZN3paf15CriticalSectionD1Ev);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 200
 void _ZN3paf15CriticalSectionD1Ev(s32 *arg0) {
     sceKernelDeleteEventFlag(*arg0);
 }
@@ -485,23 +463,11 @@ void paf::CriticalSection::Leave() {
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_1175E0", func_000C3590);
-#endif
 
-#if FW_VERSION >= 200 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_1175E0", func_000C360C);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 200
 void func_000C360C(void) {
     func_000C3590(1, 0xFFFF);
 }
-#endif
 
-#if FW_VERSION >= 200 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_1175E0", func_000C362C);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 200
 void func_000C362C(void) {
     func_000C3590(0, 0xFFFF);
 }

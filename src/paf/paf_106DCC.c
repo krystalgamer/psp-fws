@@ -33,9 +33,6 @@ s32 func_00106E84(struct Unk_func_00106E84_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00106EBC);
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf_106DCC", func_00106ED4);
-#else
 s32 func_00106ED4(s32 arg0) {
     s32 var_v0;
 
@@ -47,7 +44,6 @@ s32 func_00106ED4(s32 arg0) {
     }
     return var_v0;
 }
-#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_000AD534);

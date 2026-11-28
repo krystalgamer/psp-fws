@@ -262,97 +262,53 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_00102FCC);
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103008);
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf_101AC0", func_0010308C);
-#else
 s32 func_0010308C(s32 arg0) {
     return M2C_FIELD(arg0, s32 *, 0x1C);
 }
-#endif
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103094);
-#else
 s32 func_00103094(s32 arg0) {
     return func_00153090(M2C_FIELD(arg0, Unk_func_00153090_0 **, 0x1C));
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001030B0);
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103104);
-#else
 s32 func_00103104(s32 arg0) {
     return func_00152EC0(M2C_FIELD(arg0, Unk_func_00152EC0_0 **, 0x1C));
 }
-#endif
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103120);
-#else
 s32 func_00103120(s32 arg0) {
     return func_00158B24(M2C_FIELD(arg0, s32 *, 0x20));
 }
-#endif
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf_101AC0", func_0010313C);
-#else
 s32 func_0010313C(s32 arg0) {
     return func_00158B34(M2C_FIELD(arg0, s32 *, 0x20));
 }
-#endif
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103158);
-#else
 s32 func_00103158(s32 arg0) {
     return func_00158AB8(M2C_FIELD(arg0, s32 *, 0x20));
 }
-#endif
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103174);
-#else
 s32 func_00103174(s32 arg0) {
     return func_00158AC8(M2C_FIELD(arg0, s32 *, 0x20));
 }
-#endif
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103190);
-#else
 s32 func_00103190(s32 arg0) {
     return func_00158A94(M2C_FIELD(arg0, s32 *, 0x20));
 }
-#endif
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf_101AC0", func_001031AC);
-#else
 s32 func_001031AC(s32 arg0) {
     return func_00158AAC(M2C_FIELD(arg0, s32 *, 0x20));
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001031C8);
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf_101AC0", func_001031E4);
-#else
 s32 func_001031E4(s32 arg0) {
     return func_00158B08(M2C_FIELD(arg0, Unk_func_00158B08_0 **, 0x20));
 }
-#endif
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103200);
-#else
 s32 func_00103200(s32 arg0) {
     return M2C_FIELD(arg0, s32 *, 0x24);
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103208);
 

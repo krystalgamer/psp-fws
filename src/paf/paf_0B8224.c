@@ -81,9 +81,7 @@ s32 func_000B8C4C(void) {
 INCLUDE_ASM("nonmatchings/paf_0B8224", InputDevice_PspPad_IsAnalogMode);
 #endif
 
-#if FW_VERSION >= 200
-INCLUDE_ASM("nonmatchings/paf_0B8224", InputDevice_PspPad_EnableAnalog);
-#else
+#if FW_VERSION < 260
 s32 InputDevice_PspPad_EnableAnalog(void) {
     s32 temp_v0;
 
@@ -98,6 +96,8 @@ s32 InputDevice_PspPad_EnableAnalog(void) {
     }
     return temp_v0;
 }
+#else
+INCLUDE_ASM("nonmatchings/paf_0B8224", InputDevice_PspPad_EnableAnalog);
 #endif
 
 void InputDevice_PspPad_EnableAnalogThreshold(s32 arg0) {
@@ -113,11 +113,7 @@ s32 InputDevice_PspPad_GetKeyAssign(void) {
     return D_001A52C0;
 }
 
-#if FW_VERSION >= 200 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_0B8224", InputDevice_PspPad_Lock);
-#endif
-
-#if (FW_VERSION >= 150 && FW_VERSION < 200) || FW_VERSION == 282
+#if FW_VERSION >= 150
 void InputDevice_PspPad_Lock(void) {
     s32 temp_a0;
 
@@ -125,19 +121,13 @@ void InputDevice_PspPad_Lock(void) {
     D_001A52BC += 1;
     sceKernelResumeDispatchThread(temp_a0);
 }
-#endif
-
-#if FW_VERSION == 100
+#else
 void InputDevice_PspPad_Lock(void) {
     D_001A52BC += 1;
 }
 #endif
 
-#if FW_VERSION >= 200 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_0B8224", InputDevice_PspPad_Unlock);
-#endif
-
-#if (FW_VERSION >= 150 && FW_VERSION < 200) || FW_VERSION == 282
+#if FW_VERSION >= 150
 void InputDevice_PspPad_Unlock(void) {
     s32 temp_a0;
 
@@ -145,9 +135,7 @@ void InputDevice_PspPad_Unlock(void) {
     D_001A52BC -= 1;
     sceKernelResumeDispatchThread(temp_a0);
 }
-#endif
-
-#if FW_VERSION == 100
+#else
 void InputDevice_PspPad_Unlock(void) {
     D_001A52BC -= 1;
 }
@@ -155,33 +143,21 @@ void InputDevice_PspPad_Unlock(void) {
 
 INCLUDE_ASM("nonmatchings/paf_0B8224", InputDevice_PspPad_SetModifierKey);
 
-#if FW_VERSION >= 200 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_0B8224", InputDevice_PspPad_SetDigitalHandler);
-#endif
-
-#if FW_VERSION < 200
+#if FW_VERSION < 282
 void InputDevice_PspPad_SetDigitalHandler(s32 arg0) {
     D_00138F9C = arg0;
 }
-#endif
-
-#if FW_VERSION == 282
+#else
 void InputDevice_PspPad_SetDigitalHandler(s32 arg0) {
     D_001A5270 = arg0;
 }
 #endif
 
-#if FW_VERSION >= 200 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_0B8224", InputDevice_PspPad_SetAnalogHandler);
-#endif
-
-#if FW_VERSION < 200
+#if FW_VERSION < 282
 void InputDevice_PspPad_SetAnalogHandler(s32 arg0) {
     D_00138FA0 = arg0;
 }
-#endif
-
-#if FW_VERSION == 282
+#else
 void InputDevice_PspPad_SetAnalogHandler(s32 arg0) {
     D_001A5274 = arg0;
 }
@@ -221,11 +197,7 @@ s32 func_000B9280(void) {
     return 1;
 }
 
-#if FW_VERSION >= 200 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_0B8224", InputDevice_PspHprm_Lock);
-#endif
-
-#if (FW_VERSION >= 150 && FW_VERSION < 200) || FW_VERSION == 282
+#if FW_VERSION >= 150
 void InputDevice_PspHprm_Lock(void) {
     s32 temp_a0;
 
@@ -233,19 +205,13 @@ void InputDevice_PspHprm_Lock(void) {
     D_001A52FC += 1;
     sceKernelResumeDispatchThread(temp_a0);
 }
-#endif
-
-#if FW_VERSION == 100
+#else
 void InputDevice_PspHprm_Lock(void) {
     D_001A52FC += 1;
 }
 #endif
 
-#if FW_VERSION >= 200 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_0B8224", InputDevice_PspHprm_Unlock);
-#endif
-
-#if (FW_VERSION >= 150 && FW_VERSION < 200) || FW_VERSION == 282
+#if FW_VERSION >= 150
 void InputDevice_PspHprm_Unlock(void) {
     s32 temp_a0;
 
@@ -253,9 +219,7 @@ void InputDevice_PspHprm_Unlock(void) {
     D_001A52FC -= 1;
     sceKernelResumeDispatchThread(temp_a0);
 }
-#endif
-
-#if FW_VERSION == 100
+#else
 void InputDevice_PspHprm_Unlock(void) {
     D_001A52FC -= 1;
 }

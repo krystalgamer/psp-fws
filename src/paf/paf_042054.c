@@ -16,16 +16,12 @@ INCLUDE_ASM("nonmatchings/paf_042054", func_00036A40);
 INCLUDE_ASM("nonmatchings/paf_042054", func_00042078);
 #endif
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf_042054", func_00042208);
-#else
 s32 func_00042208(s32 arg0) {
     if (arg0 != 0) {
         sce_paf_private_free();
     }
     return 0;
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/paf_042054", func_0004222C);
 
@@ -123,9 +119,6 @@ INCLUDE_ASM("nonmatchings/paf_042054", func_00042EE4);
 
 INCLUDE_ASM("nonmatchings/paf_042054", _ZN3paf5Image6UnLoadEv);
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf_042054", func_00042F74);
-#else
 s32 func_00042F74(s32 arg0, s32 arg1) {
     s32 var_a0;
     s32 var_a1;
@@ -146,7 +139,6 @@ s32 func_00042F74(s32 arg0, s32 arg1) {
     }
     return var_v0;
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/paf_042054", _ZN3paf5Image9SetExtentERKNS_11ImageExtentENS_12OpResizeTypeE);
 

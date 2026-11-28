@@ -84,9 +84,6 @@ INCLUDE_ASM("nonmatchings/paf_12038C", sceCccSJIStoUTF16);
 INCLUDE_ASM("nonmatchings/paf_12038C", sceCccUTF16toSJIS);
 #endif
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf_12038C", func_00120EB0);
-#else
 s32 func_00120EB0(s32 arg0) {
     u16 temp_v0;
 
@@ -94,13 +91,8 @@ s32 func_00120EB0(s32 arg0) {
     D_001A7DE4 = (u16) arg0;
     return (s32) temp_v0;
 }
-#endif
 
-#if FW_VERSION >= 200 && FW_VERSION < 270
-INCLUDE_ASM("nonmatchings/paf_12038C", func_000C6C0C);
-#endif
-
-#if FW_VERSION < 200
+#if FW_VERSION < 270
 s32 func_000C6C0C(s32 arg0) {
     s32 temp_v0;
 
@@ -108,13 +100,7 @@ s32 func_000C6C0C(s32 arg0) {
     D_0013BAB8 = arg0;
     return temp_v0;
 }
-#endif
 
-#if FW_VERSION >= 200 && FW_VERSION < 270
-INCLUDE_ASM("nonmatchings/paf_12038C", func_000C6C1C);
-#endif
-
-#if FW_VERSION < 200
 s32 func_000C6C1C(s32 arg0) {
     s32 temp_v0;
 
@@ -136,18 +122,12 @@ u32 func_000C6C2C(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 200 && FW_VERSION < 270
-INCLUDE_ASM("nonmatchings/paf_12038C", func_000C6C38);
-#endif
-
-#if FW_VERSION < 200
+#if FW_VERSION < 270
 s32 func_000C6C38(u32 arg0) {
     s32 cmp_tmp = arg0 > 0xFFFFU;
     return cmp_tmp == 0;
 }
-#endif
 
-#if FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_12038C", func_000C6C48);
 #endif
 

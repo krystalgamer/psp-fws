@@ -265,52 +265,48 @@ INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C2E0C);
 
 INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C2E78);
 
-#if FW_VERSION >= 200 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C2EEC);
-#endif
-
-#if (FW_VERSION >= 150 && FW_VERSION < 200) || FW_VERSION == 282
+#if FW_VERSION >= 150
 void func_000C2EEC(s32 arg0, s32 arg1, s32 arg2) {
     _ZN3paf7PhSPrim8SetStyleEib(arg0, arg1, arg2 & 0xFF);
 }
-#endif
-
-#if FW_VERSION == 100
+#else
 void func_000C2EEC(s32 arg0, s32 arg1, s32 arg2) {
     func_00069234(arg0, arg1, arg2 & 0xFF);
 }
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 200 && FW_VERSION < 282)
-INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C2F08);
-#else
+#if FW_VERSION >= 150
 void func_000C2F08(void* arg0, s32 arg1, float arg2) {
     _ZN3paf7PhSPrim8SetStyleEif(arg0, arg1, arg2);
 }
+#else
+INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C2F08);
 #endif
 
 void func_000C2F24(void* arg0, s32 arg1, void* arg2) {
     _ZN3paf7PhSPrim8SetStyleEiRK4vec4(arg0, arg1, arg2);
 }
 
-#if FW_VERSION == 100 || (FW_VERSION >= 200 && FW_VERSION < 282)
-INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C2F40);
-#else
+#if FW_VERSION >= 150
 void func_000C2F40(void* arg0, s32 arg1, bool* arg2) {
     _ZNK3paf7PhSPrim8GetStyleEiRb(arg0, arg1, arg2);
 }
+#else
+INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C2F40);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 200 && FW_VERSION < 282)
-INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C2F5C);
-#else
+#if FW_VERSION >= 150
 void func_000C2F5C(void* arg0, s32 arg1, float* arg2) {
     _ZNK3paf7PhSPrim8GetStyleEiRf(arg0, arg1, arg2);
 }
+#else
+INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C2F5C);
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C2F78);
+void func_000C2F78(void* arg0, s32 arg1, void* arg2) {
+    _ZNK3paf7PhSPrim8GetStyleEiR4vec4(arg0, arg1, arg2);
+}
 #endif
 
 #if FW_VERSION == 100

@@ -247,11 +247,7 @@ INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011D414);
 INCLUDE_ASM("nonmatchings/paf_11BFC0", _ZN3paf7Surface10AttachCLUTERKNS_12SurfaceRCPtrINS_11SurfaceCLUTEEE);
 #endif
 
-#if FW_VERSION >= 200 && FW_VERSION < 270
-INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011D4E8);
-#endif
-
-#if FW_VERSION < 200
+#if FW_VERSION < 270
 void func_0011D4E8(s32 arg0) {
     func_0000C934(arg0 + 0x70, 0);
 }
@@ -285,11 +281,7 @@ INCLUDE_ASM("nonmatchings/paf_11BFC0", _ZN3paf7Surface4CopyEiPKv10ImageOrderi);
 INCLUDE_ASM("nonmatchings/paf_11BFC0", _ZN3paf7Surface4CopyEiRKNS_12SurfaceRCPtrIS0_EEi);
 #endif
 
-#if FW_VERSION >= 200 && FW_VERSION < 270
-INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C45FC);
-#endif
-
-#if FW_VERSION < 200
+#if FW_VERSION < 270
 void func_000C45FC(void *arg0) {
     s32 temp_a1;
     s32 temp_v0;
@@ -317,11 +309,7 @@ INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011DE30);
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011DE74);
 #endif
 
-#if FW_VERSION >= 200 && FW_VERSION < 270
-INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011DEA8);
-#endif
-
-#if FW_VERSION < 200
+#if FW_VERSION < 270
 s32 func_0011DEA8(struct Unk_func_0011DEA8_0 *arg0) {
     s32 var_v0;
 
@@ -332,9 +320,7 @@ s32 func_0011DEA8(struct Unk_func_0011DEA8_0 *arg0) {
     }
     return var_v0 != 0;
 }
-#endif
 
-#if FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C46C8);
 #endif
 

@@ -6431,7 +6431,7 @@ void func_000C2F08(void* arg0, s32 arg1, float arg2);
 void func_000C2F24(void* arg0, s32 arg1, void* arg2);
 void func_000C2F40(void* arg0, s32 arg1, bool* arg2);
 void func_000C2F5C(void* arg0, s32 arg1, float* arg2);
-void func_000C2F78(void *arg0, s32 arg1, void *arg2);
+void func_000C2F78(void* arg0, s32 arg1, void* arg2);
 void func_000C2F94(M2C_UNK **arg0);
 void func_000C2FA4(M2C_UNK **arg0);
 void func_000C31AC(M2C_UNK **arg0);
