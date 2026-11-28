@@ -26,15 +26,11 @@ void func_000001AC(void) {
     D_00001F50 = -1;
 }
 
-#if FW_VERSION >= 250
-INCLUDE_ASM("nonmatchings/dnas_plugin", func_000001BC);
-#else
 s32 func_000001BC(void) {
     _ZN3paf4View8PageOpenEPKcii(D_00001F4C, &D_00001AB4, 0, 0);
     _ZN3paf4View12PageActivateEPKc(D_00001F4C, &D_00001AB4);
     return 0;
 }
-#endif
 
 s32 func_00000210(void) {
     return D_00001F50 != 0;
@@ -130,12 +126,12 @@ INCLUDE_ASM("nonmatchings/dnas_plugin", func_0000036C);
 INCLUDE_ASM("nonmatchings/dnas_plugin", func_000003E8);
 #endif
 
-#if FW_VERSION >= 250
-INCLUDE_ASM("nonmatchings/dnas_plugin", func_00000448);
-#else
+#if FW_VERSION < 350
 void func_00000448(s32 arg0) {
     _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_00001E4C);
 }
+#else
+INCLUDE_ASM("nonmatchings/dnas_plugin", func_00000448);
 #endif
 
 INCLUDE_ASM("nonmatchings/dnas_plugin", func_0000046C);
@@ -225,13 +221,9 @@ INCLUDE_ASM("nonmatchings/dnas_plugin", func_000009FC);
 
 INCLUDE_ASM("nonmatchings/dnas_plugin", func_00000B14);
 
-#if FW_VERSION >= 250
-INCLUDE_ASM("nonmatchings/dnas_plugin", func_00000C50);
-#else
 void func_00000C50(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_00000C6C(arg3);
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/dnas_plugin", func_00000C6C);
 
