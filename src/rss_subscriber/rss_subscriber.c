@@ -397,14 +397,10 @@ INCLUDE_ASM("nonmatchings/rss_subscriber", func_00002C30);
 
 INCLUDE_ASM("nonmatchings/rss_subscriber", func_00002C5C);
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/rss_subscriber", func_00002D28);
-#else
 void func_00002D28(M2C_UNK **arg0) {
     *arg0 = &D_00003D40;
     _ZdlPv(arg0);
 }
-#endif
 
 s32 func_00002D50(void) {
     return Job_isCanceled() != 0;
@@ -414,13 +410,13 @@ void func_00002D70(M2C_UNK **arg0) {
     *arg0 = &D_00003D30;
 }
 
-#if FW_VERSION != 271
-INCLUDE_ASM("nonmatchings/rss_subscriber", func_00002D80);
-#else
+#if FW_VERSION == 271 || FW_VERSION >= 330
 void func_00002D80(M2C_UNK **arg0) {
     *arg0 = &D_00003D30;
     _ZdlPv(arg0);
 }
+#else
+INCLUDE_ASM("nonmatchings/rss_subscriber", func_00002D80);
 #endif
 
 INCLUDE_ASM("nonmatchings/rss_subscriber", func_00002DB0);
