@@ -28,6 +28,7 @@
   "func_00000000": "s32 func_00000000(void);",
   "func_00000094": "void func_00000094(void);",
   "func_000000F8": "s32 func_000000F8(SceIoIob *iob);",
+  "func_0000098C": "s32 func_0000098C(const char *dev, u32 cmd, void *indata, SceSize inlen, void *outdata, SceSize outlen); /* 2.01+: sceIoDevctl body without the user pointer checks */",
   "func_00000B78": "s32 func_00000B78(void);",
   "func_00000B9C": "s32 func_00000B9C(void);",
   "func_00000C28": "s32 func_00000C28(void);",
@@ -132,6 +133,7 @@
   "xx_stat": "s32 xx_stat(const char *file, SceIoStat *stat, u32 bits, s32 get);"
  },
  "types": {
+  "IO_OFF_ERR": "/* an error code returned as SceOff: 1.x zero-extends it, 2.01+ treat it as a (negative) int */\n#if FW_VERSION >= 201\n#define IO_OFF_ERR(e) ((s32)(e))\n#else\n#define IO_OFF_ERR(e) (e)\n#endif",
   "SceIo": "typedef int SceMode;\ntypedef s64 SceOff;\ntypedef s32 SceSSize;\ntypedef struct SceIoStat SceIoStat;\ntypedef struct SceIoDirent SceIoDirent;\ntypedef struct SceIoIob SceIoIob;\ntypedef struct SceIoDeviceEntry SceIoDeviceEntry;\ntypedef struct SceIoDeviceTable SceIoDeviceTable;\ntypedef struct SceIoDeviceFunction SceIoDeviceFunction;",
   "SceIoAlias": "/* sceIoAssign alias table node (0x70 bytes). */\ntypedef struct SceIoAlias {\n    struct SceIoAlias *next; /* 0x0 */\n    SceIoDeviceEntry *dev; /* 0x4 */\n    s32 attr; /* 0x8 */\n    s32 i_unit; /* 0xC */\n    char alias[32]; /* 0x10 */\n    char blockDev[32]; /* 0x30 */\n    char fs[32]; /* 0x50 */\n} SceIoAlias;",
   "SceIoDeviceEntry": "/* 1.00: 8 bytes (no d_userfd_count yet). */\nstruct SceIoDeviceEntry {\n    SceIoDeviceTable *d_dp; /* 0x0 */\n    void *d_private; /* 0x4 */\n};",

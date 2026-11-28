@@ -4,6 +4,13 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+/* an error code returned as SceOff: 1.x zero-extends it, 2.01+ treat it as a (negative) int */
+#if FW_VERSION >= 201
+#define IO_OFF_ERR(e) ((s32)(e))
+#else
+#define IO_OFF_ERR(e) (e)
+#endif
+
 typedef int SceMode;
 typedef s64 SceOff;
 typedef s32 SceSSize;
@@ -13,6 +20,30 @@ typedef struct SceIoIob SceIoIob;
 typedef struct SceIoDeviceEntry SceIoDeviceEntry;
 typedef struct SceIoDeviceTable SceIoDeviceTable;
 typedef struct SceIoDeviceFunction SceIoDeviceFunction;
+
+struct Unk_IoFileMgrForKernel_BD17474F_0 {
+    u8 pad0[0x80];
+    s32 unk80;
+};
+
+struct Unk_sceIoGetDevType_sp0 {
+    u8 pad0[0xC];
+    u8 unkC;
+};
+
+typedef struct SceSysmemUidCB {
+    struct SceSysmemUidCB *PARENT0;
+    struct SceSysmemUidCB *nextChild;
+    struct SceSysmemUidCB *meta;
+    SceUID uid;
+    char *name;
+    u8 childSize;
+    u8 size;
+    u16 attr;
+    struct SceSysmemUidCB *next;
+    struct SceSysmemUidCB *PARENT1;
+    void *funcTable;
+} SceSysmemUidCB;
 
 /* sceIoAssign alias table node (0x70 bytes). */
 typedef struct SceIoAlias {
@@ -31,46 +62,11 @@ struct SceIoDeviceEntry {
     void *d_private; /* 0x4 */
 };
 
-/* Driver function table (22 entries in 1.00, e.g. _nullcon_function). */
-struct SceIoDeviceFunction {
-    s32 (*df_init)(SceIoDeviceEntry *); /* 0x0 */
-    s32 (*df_exit)(SceIoDeviceEntry *); /* 0x4 */
-    s32 (*df_open)(SceIoIob *, char *, s32, SceMode); /* 0x8 */
-    s32 (*df_close)(SceIoIob *); /* 0xC */
-    SceSSize (*df_read)(SceIoIob *, void *, SceSize); /* 0x10 */
-    SceSSize (*df_write)(SceIoIob *, const void *, SceSize); /* 0x14 */
-    SceOff (*df_lseek)(SceIoIob *, SceOff, s32); /* 0x18 */
-    s32 (*df_ioctl)(SceIoIob *, s32, void *, SceSize, void *, SceSize); /* 0x1C */
-    s32 (*df_remove)(SceIoIob *, char *); /* 0x20 */
-    s32 (*df_mkdir)(SceIoIob *, char *, SceMode); /* 0x24 */
-    s32 (*df_rmdir)(SceIoIob *, char *); /* 0x28 */
-    s32 (*df_dopen)(SceIoIob *, char *); /* 0x2C */
-    s32 (*df_dclose)(SceIoIob *); /* 0x30 */
-    s32 (*df_dread)(SceIoIob *, SceIoDirent *); /* 0x34 */
-    s32 (*df_getstat)(SceIoIob *, char *, SceIoStat *); /* 0x38 */
-    s32 (*df_chstat)(SceIoIob *, char *, SceIoStat *, u32); /* 0x3C */
-    s32 (*df_rename)(SceIoIob *, const char *, const char *); /* 0x40 */
-    s32 (*df_chdir)(SceIoIob *, char *); /* 0x44 */
-    s32 (*df_mount)(SceIoIob *, const char *, const char *, s32, void *, s32); /* 0x48 */
-    s32 (*df_umount)(SceIoIob *, char *); /* 0x4C */
-    s32 (*df_devctl)(SceIoIob *, char *, s32, void *, SceSize, void *, SceSize); /* 0x50 */
-    s32 (*df_cancel)(SceIoIob *); /* 0x54 */
-};
-
 /* Registered driver list node (alloc 0xC in 1.00). */
 typedef struct SceIoDeviceList {
     struct SceIoDeviceList *next; /* 0x0 */
     SceIoDeviceEntry arg; /* 0x4 */
 } SceIoDeviceList;
-
-/* Driver descriptor passed to sceIoAddDrv (0x14 bytes). */
-struct SceIoDeviceTable {
-    char *dt_string; /* 0x0, device name */
-    s32 dt_type; /* 0x4 */
-    s32 dt_size; /* 0x8 */
-    char *dt_desc; /* 0xC */
-    SceIoDeviceFunction *dt_func; /* 0x10 */
-};
 
 /* File descriptor block. 1.00/1.50: static table g_iob[64] of 0x80 bytes, fd = index. */
 struct SceIoIob {
@@ -101,29 +97,40 @@ struct SceIoIob {
     s32 asyncArgs[6]; /* 0x68 */
 };
 
-struct Unk_IoFileMgrForKernel_BD17474F_0 {
-    u8 pad0[0x80];
-    s32 unk80;
+/* Driver function table (22 entries in 1.00, e.g. _nullcon_function). */
+struct SceIoDeviceFunction {
+    s32 (*df_init)(SceIoDeviceEntry *); /* 0x0 */
+    s32 (*df_exit)(SceIoDeviceEntry *); /* 0x4 */
+    s32 (*df_open)(SceIoIob *, char *, s32, SceMode); /* 0x8 */
+    s32 (*df_close)(SceIoIob *); /* 0xC */
+    SceSSize (*df_read)(SceIoIob *, void *, SceSize); /* 0x10 */
+    SceSSize (*df_write)(SceIoIob *, const void *, SceSize); /* 0x14 */
+    SceOff (*df_lseek)(SceIoIob *, SceOff, s32); /* 0x18 */
+    s32 (*df_ioctl)(SceIoIob *, s32, void *, SceSize, void *, SceSize); /* 0x1C */
+    s32 (*df_remove)(SceIoIob *, char *); /* 0x20 */
+    s32 (*df_mkdir)(SceIoIob *, char *, SceMode); /* 0x24 */
+    s32 (*df_rmdir)(SceIoIob *, char *); /* 0x28 */
+    s32 (*df_dopen)(SceIoIob *, char *); /* 0x2C */
+    s32 (*df_dclose)(SceIoIob *); /* 0x30 */
+    s32 (*df_dread)(SceIoIob *, SceIoDirent *); /* 0x34 */
+    s32 (*df_getstat)(SceIoIob *, char *, SceIoStat *); /* 0x38 */
+    s32 (*df_chstat)(SceIoIob *, char *, SceIoStat *, u32); /* 0x3C */
+    s32 (*df_rename)(SceIoIob *, const char *, const char *); /* 0x40 */
+    s32 (*df_chdir)(SceIoIob *, char *); /* 0x44 */
+    s32 (*df_mount)(SceIoIob *, const char *, const char *, s32, void *, s32); /* 0x48 */
+    s32 (*df_umount)(SceIoIob *, char *); /* 0x4C */
+    s32 (*df_devctl)(SceIoIob *, char *, s32, void *, SceSize, void *, SceSize); /* 0x50 */
+    s32 (*df_cancel)(SceIoIob *); /* 0x54 */
 };
 
-struct Unk_sceIoGetDevType_sp0 {
-    u8 pad0[0xC];
-    u8 unkC;
+/* Driver descriptor passed to sceIoAddDrv (0x14 bytes). */
+struct SceIoDeviceTable {
+    char *dt_string; /* 0x0, device name */
+    s32 dt_type; /* 0x4 */
+    s32 dt_size; /* 0x8 */
+    char *dt_desc; /* 0xC */
+    SceIoDeviceFunction *dt_func; /* 0x10 */
 };
-
-typedef struct SceSysmemUidCB {
-    struct SceSysmemUidCB *PARENT0;
-    struct SceSysmemUidCB *nextChild;
-    struct SceSysmemUidCB *meta;
-    SceUID uid;
-    char *name;
-    u8 childSize;
-    u8 size;
-    u16 attr;
-    struct SceSysmemUidCB *next;
-    struct SceSysmemUidCB *PARENT1;
-    void *funcTable;
-} SceSysmemUidCB;
 
 extern char D_0000447C[];
 extern char D_0000449C[];
@@ -183,6 +190,7 @@ void free_pathbuf(char *ptr);
 s32 func_00000000(void);
 void func_00000094(void);
 s32 func_000000F8(SceIoIob *iob);
+s32 func_0000098C(const char *dev, u32 cmd, void *indata, SceSize inlen, void *outdata, SceSize outlen); /* 2.01+: sceIoDevctl body without the user pointer checks */
 s32 func_00000B78(void);
 s32 func_00000B9C(void);
 s32 func_00000C28(void);
