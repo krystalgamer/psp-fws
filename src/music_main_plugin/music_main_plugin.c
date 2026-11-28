@@ -560,11 +560,11 @@ INCLUDE_ASM("nonmatchings/music_main_plugin", func_000005C8);
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/music_main_plugin", func_000009F8);
 
-INCLUDE_ASM("nonmatchings/music_main_plugin", func_00000A30);
+INCLUDE_ASM("nonmatchings/music_main_plugin", func_00000A18);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin", func_00000A54);
 
-INCLUDE_ASM("nonmatchings/music_main_plugin", func_00000AD8);
+INCLUDE_ASM("nonmatchings/music_main_plugin", func_00000AC0);
 #endif
 
 #if FW_VERSION >= 330
