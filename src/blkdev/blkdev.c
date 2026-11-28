@@ -293,7 +293,44 @@ void *sceBLKGetDeviceData(const char *name, s32 unit, s32 *outRet) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/blkdev", sceBLKUnRegister);
+s32 sceBLKUnRegister(s32 *nameptr, s32 unit) {
+    const char *name = (const char *)nameptr;
+    s32 i;
+
+    if (name == NULL || unit < 0)
+        return 0x80213001;
+    sceKernelWaitSema(D_00000F10, 1, NULL);
+    for (i = D_00000F30; i >= 0; i--) {
+        if (strncmp((char *)D_00001000[i], name, strlen((char *)D_00001000[i])) == 0) {
+            if (sceKernelFreeHeapMemory(D_00000F00, D_00001000[i]) < 0) {
+                sceKernelSignalSema(D_00000F10, 1);
+                return 0;
+            }
+        }
+    }
+    D_00000F30--;
+    if (D_00000F30 < 16)
+        D_00000F20 = 0;
+    sceKernelSignalSema(D_00000F10, 1);
+    return 0x80213003;
+}
+
+s32 func_00000A6C(const char *name, s32 unit, s32 *out) {
+    s32 i;
+
+    if (name == NULL || unit < 0 || out == NULL)
+        return 0x80213001;
+    sceKernelWaitSema(D_00000F10, 1, NULL);
+    for (i = D_00000F30 - 1; i >= 0; i--) {
+        if (strncmp((char *)D_00001000[i], name, strlen((char *)D_00001000[i])) == 0 && D_00001000[i][9] == unit) {
+            *out = *(s32 *)D_00001000[i][10];
+            sceKernelSignalSema(D_00000F10, 1);
+            return 0;
+        }
+    }
+    sceKernelSignalSema(D_00000F10, 1);
+    return 0x80213003;
+}
 
 #if FW_VERSION < 201
 s32 sceBLKStartFeatures(const char *name, s32 unit, s32 feature, s32 a3, s32 a4, s32 a5, s32 a6) {
