@@ -121,6 +121,7 @@ extern u8 D_00007EC9;
 extern s32 D_00007ECC;
 extern s8 D_00007ED0;
 extern s32 D_00007EDC;
+extern s32 D_0000836C;
 extern s32 D_0000843C;
 extern u8 D_00008448;
 extern u8 D_00008449;
