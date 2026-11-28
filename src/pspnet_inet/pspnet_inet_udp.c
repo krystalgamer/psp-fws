@@ -225,7 +225,6 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_udp", func_0001B770);
 INCLUDE_ASM("nonmatchings/pspnet_inet_udp", func_0001BA74);
 #endif
 
-#if FW_VERSION < 201
 s32 udp_output(struct mbuf *m, ...) {
     struct inpcb *inp;
     struct udpiphdr *ui;
@@ -272,9 +271,6 @@ release:
     sceNetMFreem(m);
     return (error);
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_inet_udp", udp_output);
-#endif
 
 #if FW_VERSION < 151
 s32 udp_usrreq(struct socket *so, s32 req, struct mbuf *m, struct mbuf *nam, struct mbuf *control) {

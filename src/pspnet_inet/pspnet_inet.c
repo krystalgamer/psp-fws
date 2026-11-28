@@ -64,7 +64,6 @@ INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigDelMRoute);
 
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigSetDefaultRoute);
 
-#if FW_VERSION < 201
 s32 sceNetConfigDelDefaultRoute(void) {
     struct sockaddr_in dst;
     struct sockaddr_in mask;
@@ -77,9 +76,6 @@ s32 sceNetConfigDelDefaultRoute(void) {
     dst.sin_len = sizeof(dst);
     return func_00001334(2, &dst, NULL, &mask, 0x802);
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigDelDefaultRoute);
-#endif
 
 s32 sceNetConfigGetDefaultRoute(struct in_addr *gw) {
     SceNetConfigRouteInfo info;
@@ -450,7 +446,7 @@ INCLUDE_ASM("nonmatchings/pspnet_inet", func_00002684);
 INCLUDE_ASM("nonmatchings/pspnet_inet", func_00002CAC);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 282
 void sorflush(struct socket *so) {
     struct sockbuf *sb = &so->so_rcv;
     struct protosw *pr = so->so_proto;

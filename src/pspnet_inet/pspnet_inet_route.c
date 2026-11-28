@@ -36,7 +36,9 @@ __inline void rtfree(struct rtentry *rt) {
 __inline s32 rtioctl(u32 cmd, void *data) {
     return 0x5F;
 }
+#endif
 
+#if FW_VERSION < 282
 struct rtentry *rtalloc1(struct sockaddr *dst, s32 report) {
     struct radix_node_head *rnh = rt_tables[dst->sa_family];
     struct rtentry *rt;
@@ -288,7 +290,7 @@ void rt_timer_remove_all(struct rtentry *rt) {
     }
 }
 
-#if FW_VERSION < 201
+#if FW_VERSION < 282
 s32 rt_timer_add(struct rtentry *rt, void (*func)(), struct rttimer_queue *queue) {
     struct rttimer *r;
     s32 current_time;
@@ -330,13 +332,7 @@ s32 rt_timer_add(struct rtentry *rt, void (*func)(), struct rttimer_queue *queue
 
     return (0);
 }
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pspnet_inet_route", rt_timer_add);
-#endif
-
-#if FW_VERSION >= 282
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_route", func_0000CD64);
 #endif
 
