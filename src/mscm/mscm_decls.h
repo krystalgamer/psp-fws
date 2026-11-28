@@ -197,13 +197,19 @@ extern char D_00007120[]; /* "SceMScm" */
 extern SceKernelSysClock D_00007190; /* sysclock ticks per usec */
 extern s32 D_00007218;
 extern char D_00007300[]; /* "Assertion failed at %s:%s:%04d\n" (mscm_ioman.c) */
+extern SceUID D_00007308;
 extern SceUID D_00007330;
 extern s32 D_00007334[1];
 extern void *D_0000735C;
 extern SceUID D_00007370;
 extern SceUID D_000073A4;
+extern SceUID D_00007704[1];
+extern SceMScmSlotCB D_000077B8[1];
+extern s32 D_000077E0[3];
+extern s32 D_000077EC;
 extern s32 D_00007800;
 extern s32 D_00007880;
+extern SceKernelSysClock D_00007A74;
 extern s32 D_00007AF4;
 extern u64 g_ejectTime[1]; /* 1.50+: time of the last ejection */
 extern u64 g_insertTime[1]; /* 1.50+: time of the last insertion */
@@ -222,6 +228,7 @@ void func_00000930(s32 arg0);
 s32 func_00000C1C(SceMScmHC *hc);
 s32 func_0000123C(s32 slot, SceMScmMediaId *pkey, s32 *pidx, SceMScmCLDMInfo **out);
 s32 func_0000179C(SceSize args, void *argp);
+s32 func_00001804(s32 slot, s32 n, SceMScmCLDMInfo **out);
 s32 func_000018B8(s32 slot);
 s32 func_00001BA0(s32 slot);
 s32 func_00001D18(s32 slot);
@@ -235,10 +242,12 @@ s32 func_00003E58(SceMScmHC *hc, s32 *out);
 s32 func_00003EB0(SceMScmHC *hc, s32 mode);
 s32 func_00003F48(SceMScmHC *hc, s32 *out);
 s32 func_00004430(SceMScmHC *hc, s32 mode);
+s32 func_000044E8(SceMScmHC *hc, s32 mode);
 s32 func_000047C0(SceMScmHC *hc, s32 timeout);
 s32 func_00004870(void);
 s32 func_0000488C(u32 start, s32 timeout);
 s32 func_00004D30(s32 intno, SceMScmHC *hc);
+s32 func_00004DAC(SceMScmHC *hc, s32 timeout);
 void func_00004E4C(void);
 u32 func_00004E50(u32 bits);
 s32 func_00004E68(s32 arg0, s32 arg1);
