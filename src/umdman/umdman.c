@@ -2078,7 +2078,30 @@ release:
 #endif
 
 #if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/umdman", sceUmdExecStartStopUnitCmd);
+s32 sceUmdExecStartStopUnitCmd(SceUmdDrive *drive, void *param) {
+    volatile SceAtaCmdState state;
+    s32 ret;
+
+    if (drive == NULL || drive->ataDrive == NULL || param == NULL)
+        return 0x80010016;
+    ret = func_00005024(drive);
+    if (ret != 0)
+        return ret;
+    ret = func_00005358(27, drive);
+    if (ret != 0)
+        goto end;
+    {
+        ret = 0x80010016;
+        if (drive->ataDrive != NULL) {
+            drive->ataDrive->cmdState = (SceAtaCmdState *)&state;
+            state.unkC = 0;
+            ret = sceAtaExecPacketCmd(drive->ataDrive, 1, 0x2000, 0, 0, 27, param);
+        }
+    }
+end:
+    func_00005050(drive, ret);
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -4769,7 +4792,37 @@ end:
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/umdman", sceUmdExecStartStopUnitCmd);
+s32 sceUmdExecStartStopUnitCmd(SceUmdDrive *drive, void *param) {
+    volatile SceAtaCmdState state;
+    s32 stat;
+    s32 ret;
+
+    if (drive == NULL || drive->ataDrive == NULL || param == NULL)
+        return 0x80010016;
+    ret = func_0000530C(drive);
+    if (ret != 0)
+        return ret;
+    func_00004EC8(drive->ataDrive->driveId, &stat);
+    ret = func_00004EFC(drive->ataDrive->driveId, stat);
+    if (ret != 0)
+        goto end;
+    ret = func_0000567C(27, drive);
+    if (ret != 0)
+        goto end;
+    {
+        s32 st = stat;
+        ret = 0x80010016;
+        if (drive->ataDrive != NULL) {
+            drive->ataDrive->cmdState = (SceAtaCmdState *)&state;
+            state.unkC = 0;
+            drive->ataDrive->cmdState->driveStat = st;
+            ret = sceAtaExecPacketCmd(drive->ataDrive, 1, 0x2000, 0, 0, 27, param);
+        }
+    }
+end:
+    func_00005338(drive, ret);
+    return ret;
+}
 
 s32 sceUmdExecInquiryCmd(SceUmdDrive *drive, u8 *param, void *buf) {
     volatile SceAtaCmdState state;
