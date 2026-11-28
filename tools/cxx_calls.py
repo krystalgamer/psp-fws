@@ -129,9 +129,16 @@ class Form:
             self.kind, self.qual, self.params = "op", None, None
             return
         dm = structify._demangle(name)
+        g = re.match(r"^(\w+)\((.*)\)$", dm or "")
         m = re.match(r"^((?:\w+::)*\w+)::(~?\w+)\((.*)\)( const)?$", dm or "")
-        if not m or "<" in dm or "operator" in dm or "(" in m[3]:
-            self.why = "form"
+        if g and "<" not in dm and "operator" not in dm:  # a global C++ function: PSJS_Malloc(unsigned int)
+            self.qual, self.meth, self.const, self.kind = "", g[1], False, "global"
+            self.params = [] if g[2] in ("", "void") else CM.split_top(g[2])
+            if not all(self.param_ok(t) for t in self.params):
+                self.kind, self.why = None, "parameter type"
+            return
+        if not m or "<" in dm or "operator" in dm:
+            self.why = "template/operator" if dm and ("<" in dm or "operator" in dm) else "form"
             return
         self.qual, self.meth, self.const = m[1], m[2], bool(m[4])
         self.params = [] if m[3] in ("", "void") else CM.split_top(m[3])
@@ -147,7 +154,7 @@ class Form:
                 self.why = f"clone {k}"
             return
         for t in self.params:
-            if CM.param_ok(t, namespaces) is None and not SMALL.match(t.replace(" const", "").strip()):
+            if not self.param_ok(t):
                 self.why = "parameter type"
                 return
         self.kind = "ns" if self.qual in namespaces else "method"
@@ -155,9 +162,24 @@ class Form:
             self.why = "nested"
             self.kind = None
 
+    FNPTR = re.compile(r"^([^()]*)\(\*\)\((.*)\)$")
+
+    def param_ok(self, t):
+        fp = self.FNPTR.match(t.strip())
+        if fp:  # function pointer: its own parameters must be declarable
+            inner = [] if fp[2].strip() in ("", "void") else CM.split_top(fp[2])
+            return all(self.param_ok(x) for x in inner) and self.param_ok(fp[1].strip() or "void")
+        return CM.param_ok(t, set(SHARED) | {"paf", "vsh"}) is not None or bool(SMALL.match(t.replace(" const", "").strip()))
+
     def fwd(self):
         out = set()
-        for t in self.params or []:
+        todo = list(self.params or [])
+        while todo:
+            t = todo.pop()
+            fp = self.FNPTR.match(t.strip())
+            if fp:
+                todo += [fp[1].strip()] + ([] if fp[2].strip() in ("", "void") else CM.split_top(fp[2]))
+                continue
             out |= set(CM.param_ok(t, set(SHARED)) or [])
         return out
 
@@ -169,6 +191,7 @@ class Form:
                 out.append(f"*({tt[:-1].strip()} *) ({a})")
             elif SMALL.match(tt.replace(" const", "").strip()):
                 if not re.fullmatch(r"-?(?:0x[0-9A-Fa-f]+|\d+)", a):
+                    self.last_why = f"computed {tt} argument"
                     return None
                 out.append(f"({tt}) {a}")
             elif re.fullmatch(r"-?(?:0x[0-9A-Fa-f]+|\d+)", a) and tt in ("int", "unsigned int", "long", "unsigned long"):
@@ -193,12 +216,25 @@ class Form:
         if self.kind == "dtor":
             if len(args) != 1:
                 return None
+            self.last_why = "destructor result used"
             return f"(({self.qual} *) ({args[0]}))->{self.qual}::{self.meth}()" if statement else None
         if self.kind == "ctor":
             if len(args) != n + 1 or not statement:
+                self.last_why = "constructor: args/result used"
                 return None
             ca = self.cast_args(args[1:])
             return None if ca is None else f"new ((void *) ({args[0]})) {self.qual}({', '.join(ca)})"
+        if self.kind == "global":
+            if len(args) != n:
+                self.last_why = "arity"
+                return None
+            ca = self.cast_args(args)
+            if ca is None:
+                return None
+            e = f"::{self.meth}({', '.join(ca)})"
+            if statement or self.cret == "void":
+                return e if statement else None
+            return f"(({self.cret}) {e})"
         if self.kind == "method" and len(args) == n + 1:
             ca = self.cast_args(args[1:])
             e = None if ca is None else f"(({self.qual} *) ({args[0]}))->{self.qual}::{self.meth}({', '.join(ca)})"
@@ -210,10 +246,13 @@ class Form:
             e = None if ca is None else f"{self.qual}::{self.meth}({', '.join(ca)})"
             self.member = False
         else:
+            self.last_why = f"{len(args)} args for {n} params" + (" (static?)" if len(args) == n else "")
             return None
         if e is None:
             return None
         if statement or self.cret == "void" or self.dret == "void":
+            if not statement:
+                self.last_why = "void result used"
             return e if statement else None
         return f"(({self.cret}) {e})"
 
@@ -314,7 +353,7 @@ def main():
             return ("types", None) if local else ("shared-new", ns)
         return ("types", None)
     for fm in forms.values():
-        if fm.kind in ("method", "ns", "dtor", "ctor"):
+        if fm.kind in ("method", "ns", "dtor", "ctor", "global"):
             fm.dret = decl_ret(fm.cret)
             if fm.kind in ("method", "dtor", "ctor"):
                 where = home(fm.qual)
@@ -358,8 +397,11 @@ def main():
             new = fm.rewrite(sub, statement) if fm and m[1] not in skip else None
             if new is None:
                 raw += 1
-                RAW_WHY[(fm.why or (fm.kind or "?") + (" small-arg/arity/value" if fm.kind else "")) if fm else "no form"
-                        if m[1] not in skip else "doesn't compile"] += 1
+                why = "doesn't compile/mismatch" if m[1] in skip else (
+                    "no form" if not fm else fm.why or getattr(fm, "last_why", None) or fm.kind or "?")
+                RAW_WHY[re.sub(r"\d+ args for \d+ params", "arity", why)] += 1
+                if fm is not None:
+                    fm.last_why = None
                 out += text[i:m.start()] + f"{m[1]}({', '.join(sub)})"
             else:
                 changed += 1
@@ -395,12 +437,17 @@ def main():
             fwds |= fm.fwd()
             if fm.kind == "ctor":
                 need_place = True
-            if fm.kind == "ns":
+            if fm.kind == "global":
+                members.setdefault(("global", ""), []).append(f"{fm.dret} {fm.meth}({', '.join(fm.params)});")
+            elif fm.kind == "ns":
                 members.setdefault(("ns", fm.qual), []).append(fm.member_decl())
             else:
                 members.setdefault(fm.home + (fm.qual,), []).append(fm.member_decl())
         for key, ms in members.items():
             ms = sorted(set(ms))
+            if key[0] == "global":
+                gen.append('extern "C++" {\n' + "".join(m + "\n" for m in ms) + "}\n")
+                continue
             if key[0] == "ns":
                 gen.append(f'extern "C++" {{\nnamespace {key[1]} {{\n' + "".join(m + "\n" for m in ms) + "}\n}\n")
                 continue
