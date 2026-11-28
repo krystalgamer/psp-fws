@@ -77,7 +77,7 @@ typedef struct {
     SceAtaIntrHandler unk20;   /* 0x20: sceAta_driver_689FCB7D */
     SceAtaIntrHandler busError; /* 0x2C: sceAtaSetBusErrorIntr */
     SceAtaIntrFunc execPacketCmd; /* 0x38: sceAta_driver_C144826E */
-    u32 execPacketCmdGp;       /* 0x3C */
+    void *execPacketCmdGp;     /* 0x3C: void * (the 1.00 read is ordered after the void * drive->cmd store) */
 } SceAtaCallBack;
 typedef char chk_SceAtaCallBack[(sizeof(SceAtaCallBack) == 0x40) ? 1 : -1];
 

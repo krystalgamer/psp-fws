@@ -6,6 +6,15 @@
 #include "common.h"
 #include "ata_decls.h"
 
+/* SCE assert helper (atacmd.c): the inlined __FILE__/__FUNCTION__ arguments end up in
+   callee-saved registers loaded in the prologue. */
+static inline void atacmdAssert(s32 ok, const char *file, const char *func, s32 line) {
+    if (!ok) {
+        Kprintf("Assertion failed at %s:%s:%04d\n", file, func, line);
+        sceKernelAssert(ok, 0);
+    }
+}
+
 INCLUDE_ASM("nonmatchings/atacmd", sceAtaGetByteLimitCount);
 
 #if FW_VERSION < 150
@@ -314,7 +323,45 @@ INCLUDE_ASM("nonmatchings/atacmd", func_00002B90);
 INCLUDE_ASM("nonmatchings/atacmd", func_00002C34);
 #endif
 
+#if FW_VERSION == 100
+s32 sceAtaExecPacketCmd(SceAtaDrive *drive, u8 a1, u16 count, u8 a3, u8 a4, u32 a5, u32 a6) {
+    SceAtaCmd c;
+    u32 args[3];
+    SceAtaCallBack *cb;
+    s32 ret;
+    u32 gp;
+
+    cb = sceAtaGetAtaCallBack();
+    atacmdAssert(drive != NULL, "atacmd.c", "sceAtaExecPacketCmd", 0x549);
+    atacmdAssert(cb->execPacketCmd != NULL, "atacmd.c", "sceAtaExecPacketCmd", 0x54A);
+    if (drive == NULL || (u8)drive->driveId >= 2 || cb->execPacketCmd == NULL) {
+        return 0x80010016;
+    }
+    sceKernelWaitSema(drive->semaId, 1, NULL);
+    args[0] = 0;
+    args[1] = 0;
+    args[2] = 0;
+    drive->byteLimit = sceAtaGetByteLimitCount(count);
+    func_000029DC(a1, drive->byteLimit, a3, drive->driveId, a4, drive->protocol, &c);
+    c.buf = args;
+    drive->cmd = &c;
+    gp = pspSetGp((u32)cb->execPacketCmdGp);
+    ret = cb->execPacketCmd(drive, a5, a6);
+    if (ret != 0) {
+        pspSetGp(gp);
+    } else {
+        pspSetGp(gp);
+        ret = sceAtaExecCmd(drive, 0xA0, 0x80, &a5);
+    }
+    sceKernelSignalSema(drive->semaId, 1);
+    return ret;
+}
+
+/* zero padding after the assert format string */
+const char D_0000412C[4] = "";
+#else
 INCLUDE_ASM("nonmatchings/atacmd", sceAtaExecPacketCmd);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/atacmd", func_00002CE8);

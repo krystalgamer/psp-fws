@@ -621,7 +621,7 @@ SceAtaCallBack *sceAtaGetAtaCallBack(void) {
 s32 sceAta_driver_C144826E(SceAtaIntrFunc func) {
     s32 intr = sceKernelCpuSuspendIntr();
     D_000046A8.execPacketCmd = func;
-    D_000046A8.execPacketCmdGp = pspGetGp();
+    D_000046A8.execPacketCmdGp = (void *)pspGetGp();
     sceKernelCpuResumeIntr(intr);
     return 0;
 }
