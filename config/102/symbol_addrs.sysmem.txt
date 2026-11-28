@@ -237,3 +237,7 @@ g_MemPartOther2 = 0x0000CD94;
 g_MemPartVshell = 0x0000CD98;
 g_MemPartScUser = 0x0000CD9C;
 g_MemPartMeUser = 0x0000CDA0;
+g_MemBlockFuncs = 0x0000C570; // rom:0xC5F0
+AddrToSeg = 0x00001E2C; // type:func
+_DeleteMemoryPartition = 0x00001580; // type:func
+_QueryMemoryInfo = 0x00002B40; // type:func
