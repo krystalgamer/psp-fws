@@ -302,6 +302,70 @@ def c_count(cfile, ver):
 
 
 FBEGIN, FEND = "// not migrated (tools/add_version.py) begin", "// not migrated (tools/add_version.py) end"
+SBEGIN, SEND = "// seeded names (tools/add_version.py, masked-word match) begin", "// seeded names (tools/add_version.py, masked-word match) end"
+
+
+def seed_names(ref, new, mod, symf):
+    """Function starts for NEW from REF's functions found by masked words anywhere in NEW's code (NEW's first split
+    may have merged functions): `NAME = 0xADDR; // type:func` with REF's name for named functions, NEW's own
+    func_<addr> for REF's auto-named ones. Only unique exact matches; never a name or address NEW already has."""
+    import match_lib
+    import struct as st
+    rf = match_lib.module_funcs(ROOT, ref, mod) or []
+    m = AD.Module(new, mod)
+    t = symf.read_text() if symf.exists() else ""
+    have_n = set(re.findall(r"^\s*(\w+)\s*=", t, re.M))
+    have_a = {int(x, 16) for x in re.findall(r"=\s*0x([0-9A-Fa-f]+)\s*;", t)}
+    starts = {r - m.text_off for r, _, _ in m.funcs.values()}
+    lo = min([m.text_off] + [r for r, _, _ in m.funcs.values()])  # from the start of the code
+    hi = max(e for _, e, _ in m.funcs.values())
+    words = []
+    for r in range(lo, hi, 4):
+        w = st.unpack_from("<I", m.base, r)[0]
+        k = m.relocs.get(r)
+        words.append(AD.mask(w, k if k is not None else ("26" if w >> 26 in (2, 3) else None)))
+    index = {}
+    for i in range(len(words) - 3):
+        index.setdefault(tuple(words[i:i + 4]), []).append(i)
+    count = {}
+    for _, n, w in rf:
+        count[w] = count.get(w, 0) + 1
+    out, used = [], set()
+    for _, n, w in rf:
+        if len(w) < 4 or count[w] > 1 or n in have_n:
+            continue
+        hits = [i for i in index.get(tuple(w[:4]), []) if tuple(words[i:i + len(w)]) == w]
+        if len(hits) != 1:
+            continue
+        addr = lo - m.text_off + 4 * hits[0]
+        if addr in have_a or addr in used:
+            continue
+        if AUTO.fullmatch(n):
+            if addr in starts:
+                continue  # already a function of NEW; the alignment pairs the auto names
+            n = f"func_{addr:08X}"
+        used.add(addr)
+        out.append((addr, f"{n} = 0x{addr:08X}; // type:func"))
+    # changed functions between two exact anchors, by position: same number of functions on both sides of the gap
+    anchors = sorted((ra, a2) for (ra, n, w) in rf for a2, l in out if l.startswith(
+        (n if not AUTO.fullmatch(n) else f"func_{a2:08X}") + " ="))
+    nf = sorted(starts | {a2 for a2, _ in out})
+    nsize = {x: (nf[k + 1] if k + 1 < len(nf) else hi - m.text_off) - x for k, x in enumerate(nf)}
+    rlist = sorted((ra, n, len(w)) for ra, n, w in rf)
+    anchors = [(-1, -1)] + anchors + [(1 << 32, 1 << 32)]  # the gaps before the first / after the last too
+    for (r0, n0), (r1, n1) in zip(anchors, anchors[1:]):
+        rg = [x for x in rlist if r0 < x[0] < r1]
+        ng = [x for x in nf if n0 < x < n1]
+        if not rg or len(rg) != len(ng):
+            continue
+        for (ra, n, nw), na in zip(rg, ng):
+            if AUTO.fullmatch(n) or n in have_n or na in have_a or na in used:
+                continue
+            if not 0.5 <= nsize[na] / max(4 * nw, 1) <= 2:
+                continue  # sizes too different to be the same function
+            used.add(na)
+            out.append((na, f"{n} = 0x{na:08X}; // type:func (by position)"))
+    return [l for _, l in sorted(out)]
 
 
 class Retry(Exception):
@@ -397,6 +461,17 @@ def once(retrying=False):
         run("make", "extract", f"VERSION={new}", f"MODULE={mod}")
         run("rm", "-rf", f"tmp/asm/{new}/{mod}")
         run("make", "split", f"VERSION={new}", f"MODULE={mod}", check=True)
+        # REF's named functions found in NEW by their masked words get their names in NEW first: the alignment
+        # compares callee names, so a named REF callee vs. NEW's auto name would hide equal functions
+        seeds = seed_names(ref, new, mod, symf)
+        if seeds:
+            print(f"{new}: {len(seeds)} REF function names seeded by masked-word match")
+            body = symf.read_text() if symf.exists() else ""
+            if SBEGIN in body:
+                body = body[:body.index(SBEGIN)] + body[body.index(SEND) + len(SEND) + 1:]
+            symf.write_text(body.rstrip("\n") + ("\n" if body.strip() else "") + "\n".join([SBEGIN] + seeds + [SEND]) + "\n")
+            run("rm", "-rf", f"tmp/asm/{new}/{mod}")
+            run("make", "split", f"VERSION={new}", f"MODULE={mod}", check=True)
         S = sorted({fwnum(v) for v in sharing_versions(ref, mod)})
         R, r_tu = [], {}
         for st in stems:
@@ -496,12 +571,21 @@ def once(retrying=False):
                 if m:
                     attrs = ((" type:func" if m[1] == "func" else "") + where(nn, int(m[2], 16))).strip()
                     lines.append(f"{nn}_v{nv} = 0x{m[2]};" + (f" // {attrs}" if attrs else ""))
-        body = sym0
+        body = symf.read_text() if symf.exists() else sym0  # with the seeded names
         for b, e in ((BEGIN, END), (FBEGIN, FEND)):
             if b in body:
                 body = body[:body.index(b)] + body[body.index(e) + len(e) + 1:]
         fblock = "\n".join([FBEGIN] + list(force.values()) + [FEND]) + "\n" if force else ""
         symf.write_text(body.rstrip("\n") + ("\n" if body.strip() else "") + fblock + "\n".join([BEGIN] + lines + [END]) + "\n")
+        # NEW's own func_starts pins (e.g. split_func's hidden functions) of renamed auto names take REF's name,
+        # else the pin's name would win over the shared one at that address
+        if pinf.exists():
+            pt = pinf.read_text()
+            for y, x in mapping.items():
+                if x != y and AUTO.fullmatch(y):
+                    pt = re.sub(rf"^(\s*){y}(\s*=)", rf"\g<1>{x}\g<2>", pt, flags=re.M)
+            if pt != pinf.read_text():
+                pinf.write_text(pt)
         renamed = lambda n: (mapping.get(n) if mapping.get(n) else (f"{n}_v{nv}" if n in canon_taken and n not in rev.values() else n))  # noqa: E731
         dbg = os.environ.get("AVDEBUG")
         if dbg:
