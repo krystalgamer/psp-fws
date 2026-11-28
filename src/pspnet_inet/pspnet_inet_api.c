@@ -688,19 +688,20 @@ s32 sceNetInetClose(s32 s) {
     struct SceNetInetWaiter *t;
     struct socket *so;
     s32 error;
+    s32 ret;
 
     INET_THREAD_ENTER(t, error, 0xFE0);
-    if (t == NULL) {
-        return -1;
+    ret = -1;
+    if (t != NULL) {
+        so = getsock(s);
+        if (so == NULL) {
+            error = 9;
+        } else {
+            error = soclose(so);
+        }
+        ret = error = _sce_pspnet_thread_leave(t, error);
     }
-    so = getsock(s);
-    if (so == NULL) {
-        error = 9; /* EBADF */
-    } else {
-        error = soclose(so);
-    }
-    error = _sce_pspnet_thread_leave(t, error);
-    return error;
+    return ret;
 }
 #else
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetClose);
