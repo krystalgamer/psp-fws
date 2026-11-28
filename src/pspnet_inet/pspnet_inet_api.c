@@ -683,7 +683,6 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_000085D0);
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_000084B4);
 #endif
 
-#if FW_VERSION < 201
 s32 sceNetInetClose(s32 s) {
     struct SceNetInetWaiter *t;
     struct socket *so;
@@ -703,9 +702,6 @@ s32 sceNetInetClose(s32 s) {
     }
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetClose);
-#endif
 
 s32 sceNetInetCloseWithRST(s32 s) {
     struct SceNetInetWaiter *t;
