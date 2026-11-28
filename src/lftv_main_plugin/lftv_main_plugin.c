@@ -10,7 +10,15 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin", func_00000030);
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin", func_000000B8);
 
+#if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/lftv_main_plugin", module_start);
+#else
+s32 module_start(s32 arg0, s32 *arg1) {
+    func_00000000();
+    func_00000168(*arg1);
+    return 0;
+}
+#endif
 
 s32 module_stop(void) {
     func_00053BA8();

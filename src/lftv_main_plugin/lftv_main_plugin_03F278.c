@@ -2005,8 +2005,14 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_00039C5C);
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_00039D0C);
 #endif
 
-#if FW_VERSION < 270
+#if FW_VERSION == 260
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_0003B664);
+#endif
+
+#if FW_VERSION == 250
+void func_0003B664(s32 arg0) {
+    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_000481D4);
+}
 #endif
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D3B0);

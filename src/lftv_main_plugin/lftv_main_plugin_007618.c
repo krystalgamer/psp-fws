@@ -6045,7 +6045,23 @@ void func_00020C9C(s32 arg0, void *arg1) {
 }
 #endif
 
+#if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_00020D64);
+#else
+void func_00020D64(s32 arg0, s32 arg1, s32 arg2) {
+    if (D_0005F840 != 0) {
+        func_0002D1AC(D_0005F840, arg0);
+        M2C_FIELD(D_0005F840, s8 *, 0x24) = 0;
+    }
+    if (M2C_FIELD(func_0003896C(1), s32 (**)(), 0x7C)() != 2) {
+        Job_Start(0, (s32 *) func_00020C14, 0, -1, -1, &func_00020C1C);
+    } else {
+        _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10001, (s32) &func_000213A0, arg2);
+        _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x80005, (s32) func_00020C9C, 0);
+        M2C_FIELD(D_0005F840, s8 *, 0x24) = 1;
+    }
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_00020E4C);
 
