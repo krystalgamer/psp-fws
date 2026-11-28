@@ -5809,7 +5809,20 @@ INCLUDE_ASM("nonmatchings/umdman", func_00006A68);
 INCLUDE_ASM("nonmatchings/umdman", func_00006C50);
 #endif
 
+#if FW_VERSION < 150
+s32 func_00006CE0(void) {
+    u8 reply[0x10];
+    s32 ret;
+
+    sceUmdManSPKEnableIntr(0xF0003);
+    ret = sceUmdManSPKStartCmd(0xB);
+    if (ret != 0)
+        return ret;
+    return sceUmdManSPKEndCmd(0xB, reply, 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/umdman", func_00006CE0);
+#endif
 
 #if FW_VERSION >= 201
 M2C_UNK *func_00006D30(void) {
@@ -7390,7 +7403,17 @@ INCLUDE_ASM("nonmatchings/umdman", func_0000A77C);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/umdman", func_0000C01C);
+s32 func_0000C01C(void) {
+    s32 id = sceSTimerAlloc();
+
+    if (id < 0)
+        return id;
+    if (id > 0)
+        D_0000FE00 = id;
+    sceSTimerSetPrscl(D_0000FE00, 1, 0x200);
+    func_0000C06C(0);
+    return 0;
+}
 
 void func_0000C06C(s32 arg0) {
     s32 temp_a0;
