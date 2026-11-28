@@ -121,7 +121,29 @@ s32 resumeSTimer(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/systimer", sceSTimerAlloc);
+s32 sceSTimerAlloc(void) {
+    s32 ret = 0x80020096;
+    s32 oldIntr;
+    s32 i;
+    s32 id;
+
+    if (sceKernelIsIntrContext())
+        return 0x80020064;
+    oldIntr = sceKernelCpuSuspendIntr();
+    for (i = 0; i < 4; i++) {
+        SceSTimerInfo *timer = &g_timerCB.SYSTMR[i];
+        if (g_timerCB.SYSTMR[i].timid == -1) {
+            func_00000128(timer);
+            id = ((g_timerCB.nextid << 2) | i) & 0x7FFFFFFF;
+            g_timerCB.nextid += 7;
+            timer->timid = id;
+            ret = id;
+            break;
+        }
+    }
+    sceKernelCpuResumeIntr(oldIntr);
+    return ret;
+}
 
 s32 sceSTimerFree(s32 timerId) {
     SceSTimerInfo *timer;
