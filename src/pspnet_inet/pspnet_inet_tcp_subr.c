@@ -3170,7 +3170,7 @@ s32 _sce_pspnet_pppoe_term(void) {
 
 #if FW_VERSION < 201
 char *sceNetInet_lib_2595064C(struct in_addr in) {
-    __builtin_strcpy(D_0002F288, "[inet_ntoa error]");
+    strcpy_i(D_0002F288, "[inet_ntoa error]");
     sceNetInetInetNtop(AF_INET, &in, D_0002F288, sizeof(D_0002F288));
     return D_0002F288;
 }

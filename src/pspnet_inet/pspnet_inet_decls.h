@@ -1736,6 +1736,11 @@ s32 sceNet_lib_E9D457B6(struct ifnet *ifp, u32 cmd, void *data);
 #define IF_MULTI_IOCTL(ifp, cmd, d) (*(ifp)->if_ioctl)((ifp), (cmd), (d))
 #define IF_MULTI_IOCTL_FAILED(ifp, cmd, d) (((ifp)->if_ioctl == NULL) || (*(ifp)->if_ioctl)((ifp), (cmd), (d)) != 0)
 #endif
+#if FW_VERSION >= 201
+#define strcpy_i(d, s) sceNetStrcpy((d), (s))
+#else
+#define strcpy_i(d, s) __builtin_strcpy((d), (s))
+#endif
 
 struct SceTailqHead {
     void *tqh_first;
@@ -2601,7 +2606,7 @@ u8 *sceNetMemcpy(u8 *dst, const u8 *src, s32 n);
 void *sceNetMemmove(void *dst, const void *src, s32 n);
 void *sceNetMemset(void *p, s32 c, s32 n);
 u32 sceNetRand(void);
-u8 *sceNetStrcpy(u8 *arg0, u8 *arg1);
+char *sceNetStrcpy(char *dst, const char *src);
 s32 sce_alignbytes(void);
 s32 soabort(struct socket *so);
 s32 soaccept(struct socket *so, struct mbuf *nam);
