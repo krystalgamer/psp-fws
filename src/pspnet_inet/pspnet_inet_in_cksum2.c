@@ -808,7 +808,7 @@ void in_setsockaddr(struct inpcb *inp, struct mbuf *nam) {
 
     nam->m_len = sizeof(*sin);
     sin = mtod(nam, struct sockaddr_in *);
-    __builtin_memset(sin, 0, sizeof(*sin));
+    bzero_i(sin, sizeof(*sin));
     sin->sin_family = AF_INET;
     sin->sin_len = sizeof(*sin);
     sin->sin_port = inp->inp_lport;
@@ -820,7 +820,7 @@ void in_setpeeraddr(struct inpcb *inp, struct mbuf *nam) {
 
     nam->m_len = sizeof(*sin);
     sin = mtod(nam, struct sockaddr_in *);
-    __builtin_memset(sin, 0, sizeof(*sin));
+    bzero_i(sin, sizeof(*sin));
     sin->sin_family = AF_INET;
     sin->sin_len = sizeof(*sin);
     sin->sin_port = inp->inp_fport;
@@ -874,7 +874,7 @@ void in_losing(struct inpcb *inp) {
 
     if ((rt = inp->inp_route.ro_rt)) {
         inp->inp_route.ro_rt = NULL;
-        __builtin_memset(&info, 0, sizeof(info));
+        bzero_i(&info, sizeof(info));
         info.rti_info[0] = &inp->inp_route.ro_dst;
         info.rti_info[1] = rt->rt_gateway;
         info.rti_info[2] = (struct sockaddr *)rt->rt_nodes[0].rn_mask;
@@ -1819,7 +1819,7 @@ s32 ip_pcbopts(struct mbuf **pcbopt, struct mbuf *m) {
     m->m_len += sizeof(struct in_addr);
     cp = mtod(m, u8 *) + sizeof(struct in_addr);
     func_0002C864(cp, mtod(m, u8 *), (u32)cnt);
-    __builtin_memset(mtod(m, u8 *), 0, sizeof(struct in_addr));
+    bzero_i(mtod(m, u8 *), sizeof(struct in_addr));
 
     for (; cnt > 0; cnt -= optlen, cp += optlen) {
         opt = cp[0];
@@ -1931,7 +1931,7 @@ s32 ip_setmoptions(s32 optname, struct ip_moptions **imop, struct mbuf *m) {
             break;
         }
         if (mreq->imr_interface.s_addr == __builtin_allegrex_wsbw(0)) {
-            __builtin_memset((char *)&ro, 0, sizeof(ro));
+            bzero_i((char *)&ro, sizeof(ro));
             ro.ro_rt = NULL;
             dst = (struct sockaddr_in *)&ro.ro_dst;
             dst->sin_len = sizeof(*dst);
@@ -2090,7 +2090,7 @@ s32 ip_setmoptions(s32 optname, struct ip_moptions **imop, struct mbuf *m) {
             break;
         }
         if (mreq->imr_interface.s_addr == __builtin_allegrex_wsbw(0)) {
-            __builtin_memset((char *)&ro, 0, sizeof(ro));
+            bzero_i((char *)&ro, sizeof(ro));
             ro.ro_rt = NULL;
             dst = (struct sockaddr_in *)&ro.ro_dst;
             dst->sin_len = sizeof(*dst);

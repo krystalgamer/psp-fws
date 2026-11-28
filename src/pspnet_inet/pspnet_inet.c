@@ -69,8 +69,8 @@ s32 sceNetConfigDelDefaultRoute(void) {
     struct sockaddr_in dst;
     struct sockaddr_in mask;
 
-    __builtin_memset(&dst, 0, sizeof(dst));
-    __builtin_memset(&mask, 0, sizeof(mask));
+    memset_i(&dst, 0, sizeof(dst));
+    memset_i(&mask, 0, sizeof(mask));
     mask.sin_family = AF_INET;
     dst.sin_family = AF_INET;
     mask.sin_len = sizeof(mask);
@@ -463,7 +463,7 @@ void sorflush(struct socket *so) {
     func_00005AB8(so);
     sbunlock(sb);
     asb = *sb;
-    __builtin_memset(sb, 0, sizeof(*sb));
+    memset_i(sb, 0, sizeof(*sb));
     _sce_pspnet_splunlock(s);
     if (pr->pr_flags & PR_RIGHTS && pr->pr_domain->dom_dispose) {
         pr->pr_domain->dom_dispose(asb.sb_mb);

@@ -1667,9 +1667,16 @@ struct ipoption {
 typedef u32 tcp_seq;
 #define m_copydata sceNetMCopydata
 
-/* 2.x link bcmp from sceNet instead of a local copy */
+/* 2.x link bcmp/memset from sceNet instead of local copies */
 #if FW_VERSION >= 201
 #define func_0002C978 sceNetBcmp
+#define func_0002C94C sceNetMemset
+#endif
+/* SCE 1.x memset expands small constant sizes inline; 2.x always calls sceNetMemset */
+#if FW_VERSION >= 201
+#define memset_i(p, c, n) sceNetMemset((p), (c), (n))
+#else
+#define memset_i(p, c, n) __builtin_memset((p), (c), (n))
 #endif
 #define EOPNOTSUPP 0x5F
 #define EISCONN 0x7F
@@ -2571,7 +2578,7 @@ struct mbuf *sceNetMPullup(struct mbuf *n, s32 len);
 void *sceNetMallocInternal(u32 size);
 u8 *sceNetMemcpy(u8 *dst, const u8 *src, s32 n);
 void *sceNetMemmove(void *dst, const void *src, s32 n);
-M2C_UNK sceNetMemset(M2C_UNK *, M2C_UNK, M2C_UNK);
+void *sceNetMemset(void *p, s32 c, s32 n);
 u32 sceNetRand(void);
 u8 *sceNetStrcpy(u8 *arg0, u8 *arg1);
 s32 sce_alignbytes(void);

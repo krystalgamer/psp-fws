@@ -65,7 +65,7 @@ struct rtentry *rtalloc1(struct sockaddr *dst, s32 report) {
         rt_stat.rts_unreach++;
     miss:
         if (report) {
-            __builtin_memset((char *)&info, 0, sizeof(info));
+            bzero_i((char *)&info, sizeof(info));
             info.rti_info[0] = dst;
             rt_missmsg(msgtype, &info, 0, err);
         }
@@ -127,7 +127,7 @@ out:
         rt_stat.rts_badredirect++;
     else if (stat != NULL)
         (*stat)++;
-    __builtin_memset((char *)&info, 0, sizeof(info));
+    bzero_i((char *)&info, sizeof(info));
     info.rti_info[0] = dst;
     info.rti_info[1] = gateway;
     info.rti_info[2] = netmask;
@@ -313,7 +313,7 @@ s32 rt_timer_add(struct rtentry *rt, void (*func)(), struct rttimer_queue *queue
     r = sceNetMallocInternal(sizeof(*r));
     if (r == NULL)
         return (0x69);
-    __builtin_memset(r, 0, sizeof(*r));
+    bzero_i(r, sizeof(*r));
 
     r->rtt_rt = rt;
     r->rtt_time = current_time;
