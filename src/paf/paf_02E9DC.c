@@ -397,9 +397,21 @@ void func_00031D84(void* arg0) {
     _Z9PSJS_FreePv(arg0);
 }
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00031DA0);
+#else
+s32 func_00031DA0(s32 arg0, s32 arg1) {
+    return arg1;
+}
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00031DA8);
+#else
+s32 func_00031DA8(s32 arg0, s32 arg1) {
+    return arg1;
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00031DB0);
 
@@ -1005,11 +1017,25 @@ void _ZN9PSJSValuedaEPv(void* arg0) {
 
 #if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_02E9DC", _ZN9PSJSValuenwEjPv);
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_000334DC);
 #endif
 
+#if FW_VERSION == 100
+s32 func_000334DC(s32 arg0, s32 arg1) {
+    return arg1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_000360AC);
+#endif
+
+#if FW_VERSION == 100
+s32 func_000360AC(s32 arg0, s32 arg1) {
+    return arg1;
+}
+#endif
 
 #if FW_VERSION >= 270 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00036088);
