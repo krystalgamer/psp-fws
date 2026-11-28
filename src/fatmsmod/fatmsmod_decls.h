@@ -445,13 +445,10 @@ extern u8 D_000193F8;
 extern u8 D_000193FC;
 extern s32 D_00019500; /* mount count */
 extern s32 D_00019508;
-extern FatmsMountInfo D_0001950C;
 extern FatmsHeapEnt D_00019558[128];
 extern s32 D_00019608;
-extern FatmsMountInfo D_0001960C;
 extern FatmsHeapEnt D_00019658[128];
 extern s32 D_00019688;
-extern FatmsMountInfo D_0001968C; /* 1.03 */
 extern SceUID D_00019958;
 extern SceUID D_00019960;
 extern M2C_UNK D_00019AD4;
@@ -467,9 +464,7 @@ extern PfSavedEnt D_00019E2C;
 extern s32 D_0001A040;
 extern u32 *D_0001A07C; /* card status word */
 extern s32 D_0001B0C8;
-extern FatmsMountInfo D_0001B0CC;
 extern s32 D_0001B248;
-extern FatmsMountInfo D_0001B24C;
 extern FatmsHeapEnt D_0001B298[128];
 extern s32 D_0001B6A4;
 extern s32 D_0001B790;
@@ -483,6 +478,7 @@ extern M2C_UNK D_0002411C;
 extern const char D_000241C8[]; /* "msstor0:" */
 extern char D_000243D8[]; /* 2.50-2.71 "prfile_mod.c:%s:driver deleted\n" */
 extern const char D_00024BF0[]; /* characters not allowed in names */
+extern const u16 D_00024DC0[]; /* 1.03: 94 x 94 code table */
 extern PfVolume *D_000276E4; /* current volume */
 extern s32 (*D_000276E8)(s32, s32, s32);
 extern s32 (*D_000276EC)(s32, s32, s32);
@@ -526,6 +522,7 @@ extern s32 (*D_0003F610)(s32, s32, s32);
 extern void *D_0003F728;
 extern s32 D_0004139C;
 extern M2C_UNK D_00042A80;
+extern FatmsMountInfo g_mountInfo;
 extern SceUID g_msStubMbx;
 
 s32 FcpSendMsg(SceMsStubMsg *msg);

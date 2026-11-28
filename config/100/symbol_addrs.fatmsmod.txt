@@ -148,3 +148,4 @@ stub_pf_fstat = 0x00002F8C; // type:func
 stub_pf_chmod = 0x00002CA0; // type:func
 stub_pf_chdmod = 0x00002B98; // type:func
 D_00019E2C = 0x00019E2C; // size:0x112
+g_mountInfo = 0x0001950C;

@@ -906,75 +906,6 @@ s32 func_00006960(void) {
 }
 #endif
 
-#if FW_VERSION == 103
-s32 FcpSendMsg(SceMsStubMsg *msg) {
-    SceMsStubPacket pkt;
-    SceUID evf;
-
-#if FW_VERSION >= 330
-    evf = func_00014508("SceFatmsSendMsg", 1, 0, NULL);
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 330
-    evf = func_00014508("FcpSendMsg", 1, 0, NULL);
-#endif
-
-#if FW_VERSION < 201
-    evf = func_00014508("FcpSendMsg", 0, 0, NULL);
-#endif
-
-    if (evf < 0) {
-        return evf;
-    }
-    msg->evf = evf;
-    pkt.hdr.msgPriority = 0;
-    msg->prio = sceKernelGetThreadCurrentPriority();
-    func_00007718(pkt.body, msg, sizeof(pkt.body));
-    if (func_00014538(g_msStubMbx, &pkt) != 0) {
-        return -1;
-    }
-    func_00014520(evf, 0x105A, 0, NULL, NULL);
-    sceKernelDeleteEventFlag(evf);
-    func_00007718(msg, pkt.body, sizeof(pkt.body));
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 102
-s32 FcpSendMsg(SceMsStubMsg *msg) {
-    SceMsStubPacket pkt;
-    SceUID evf;
-
-#if FW_VERSION >= 330
-    evf = func_00014484("SceFatmsSendMsg", 1, 0, NULL);
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 330
-    evf = func_00014484("FcpSendMsg", 1, 0, NULL);
-#endif
-
-#if FW_VERSION < 201
-    evf = func_00014484("FcpSendMsg", 0, 0, NULL);
-#endif
-
-    if (evf < 0) {
-        return evf;
-    }
-    msg->evf = evf;
-    pkt.hdr.msgPriority = 0;
-    msg->prio = sceKernelGetThreadCurrentPriority();
-    func_00007718(pkt.body, msg, sizeof(pkt.body));
-    if (func_000144B4(g_msStubMbx, &pkt) != 0) {
-        return -1;
-    }
-    func_0001449C(evf, 0x105A, 0, NULL, NULL);
-    sceKernelDeleteEventFlag(evf);
-    func_00007718(msg, pkt.body, sizeof(pkt.body));
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 100 || FW_VERSION >= 150
 s32 FcpSendMsg(SceMsStubMsg *msg) {
     SceMsStubPacket pkt;
     SceUID evf;
@@ -1006,7 +937,6 @@ s32 FcpSendMsg(SceMsStubMsg *msg) {
     func_00007718(msg, pkt.body, sizeof(pkt.body));
     return 0;
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00006A54);
 

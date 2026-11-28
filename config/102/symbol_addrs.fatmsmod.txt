@@ -94,7 +94,7 @@ D_00019E18 = 0x00019F18;
 D_00019E1C = 0x00019F1C;
 D_00019E20 = 0x00019F20;
 D_00019E28 = 0x00019F28;
-D_00019E39 = 0x00019F39;
+D_00019E2C = 0x00019F2C; // size:0x112
 D_0001A040 = 0x0001A140;
 D_0001BCC4 = 0x0001BDC4;
 D_0001BCC8 = 0x0001BDC8;
@@ -334,3 +334,18 @@ sceRtcSetDosTime = 0x00014514; // type:func rom:0x14594
 sceKernelPowerLockForUser = 0x0001451C; // type:func rom:0x1459C
 sceKernelPowerUnlockForUser = 0x00014524; // type:func rom:0x145A4
 // shared names (tools/add_version.py) end
+
+// NID-derived names
+sceKernelAllocHeapMemory = 0x0001443C; // type:func
+sceKernelGetUIDcontrolBlock = 0x00014444; // type:func
+strcat = 0x0001444C; // type:func
+strcpy = 0x00014454; // type:func
+memset = 0x0001446C; // type:func
+sceKernelDelayThread = 0x0001447C; // type:func
+sceKernelCreateEventFlag = 0x00014484; // type:func
+sceKernelWaitEventFlag = 0x0001449C; // type:func
+sceKernelCreateMbx = 0x000144A4; // type:func
+sceKernelSendMbx = 0x000144B4; // type:func
+sceKernelCreateThread = 0x000144C4; // type:func
+sceKernelStartThread = 0x000144D4; // type:func
+g_mountInfo = 0x0001960C;

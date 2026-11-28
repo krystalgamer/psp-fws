@@ -339,3 +339,4 @@ func_00007718_v201 = 0x00007718; // type:func rom:0x7798
 func_000079CC_v201 = 0x000079CC; // type:func rom:0x7A4C
 func_0000B440_v201 = 0x0000B440; // type:func rom:0xB4C0
 // shared names (tools/add_version.py) end
+g_mountInfo = 0x0002B8CC;
