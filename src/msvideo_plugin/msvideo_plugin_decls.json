@@ -770,6 +770,7 @@
   "func_0001D820": "s32 func_0001D820(void);",
   "func_0001D8E4": "M2C_UNK func_0001D8E4(s32);",
   "func_0001DB9C": "void func_0001DB9C(void);",
+  "func_0001DBA4": "s32 func_0001DBA4(s32 *arg0);",
   "func_0001DBD4": "void func_0001DBD4(struct Unk_func_0001DBD4_0 *arg0);",
   "func_0001DBF4": "s32 func_0001DBF4(s32 *arg0, s32 arg1);",
   "func_0001DC04": "void func_0001DC04(struct Unk_func_0001DC04_0 *arg0, s32 arg1);",

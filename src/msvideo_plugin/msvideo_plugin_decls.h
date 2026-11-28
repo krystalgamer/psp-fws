@@ -2076,6 +2076,33 @@ struct Unk_vt_func_0002C770_temp_a0 {
 
 typedef void (*func_ptr)(void);
 
+#ifndef __cplusplus
+typedef struct Class_00061BA0 {
+    void *vptr;
+} Class_00061BA0;
+typedef struct Class_00061CC8 {
+    void *vptr;
+} Class_00061CC8;
+typedef struct Class_00062640 {
+    void *vptr;
+} Class_00062640;
+typedef struct Class_00063F60 {
+    void *vptr;
+} Class_00063F60;
+typedef struct Class_00064420 {
+    void *vptr;
+} Class_00064420;
+typedef struct Class_000657F8 {
+    void *vptr;
+} Class_000657F8;
+typedef struct Class_000658B0 {
+    void *vptr;
+} Class_000658B0;
+typedef struct Class_00065968 {
+    void *vptr;
+} Class_00065968;
+#endif
+
 extern s32 D_00047050;
 extern s32 D_00047120;
 extern s32 D_000481D0;
@@ -2939,6 +2966,7 @@ s32 func_0001D800(void *arg0);
 s32 func_0001D820(void);
 M2C_UNK func_0001D8E4(s32);
 void func_0001DB9C(void);
+s32 func_0001DBA4(s32 *arg0);
 void func_0001DBD4(struct Unk_func_0001DBD4_0 *arg0);
 s32 func_0001DBF4(s32 *arg0, s32 arg1);
 void func_0001DC04(struct Unk_func_0001DC04_0 *arg0, s32 arg1);

@@ -2078,8 +2078,23 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00018700", D_000644D8);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00018700", D_000644E8);
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001DBA4);
+#endif
+
+#if FW_VERSION == 100
+s32 func_0001DBA4(s32 *arg0) {
+    s32 temp_v0;
+    s32 var_v1;
+
+    temp_v0 = sceKernelCreateEventFlag((s32) "OsWrapFlg", 0x200, 0, 0);
+    var_v1 = 0;
+    *arg0 = temp_v0;
+    if (temp_v0 < 0) {
+        var_v1 = -5;
+    }
+    return var_v1;
+}
 #endif
 
 #if FW_VERSION < 152
