@@ -140,6 +140,7 @@ s32 func_00000658(void);
 s32 func_00000868(s32 level);
 s32 func_0000092C(s32 mode, s32 width, s32 height, s32 bufferWidth, s32 pixelFormat);
 s32 func_000009F8(void);
+s32 func_00001164(s32 level);
 s32 func_00001254(void *arg);
 s32 func_000013B4(s32 *arg0);
 s32 func_000016F4(void);
