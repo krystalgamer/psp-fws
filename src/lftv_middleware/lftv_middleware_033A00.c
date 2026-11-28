@@ -396,13 +396,13 @@ void func_000346B4(M2C_UNK **arg0) {
     *arg0 = &D_000562F0;
 }
 
-#if FW_VERSION >= 260
-INCLUDE_ASM("nonmatchings/lftv_middleware_033A00", func_000346C4);
-#else
+#if FW_VERSION < 352
 void func_000346C4(s32 **arg0) {
     *arg0 = &D_000562F0;
     _ZdlPv(arg0);
 }
+#else
+INCLUDE_ASM("nonmatchings/lftv_middleware_033A00", func_000346C4);
 #endif
 
 #if FW_VERSION >= 311

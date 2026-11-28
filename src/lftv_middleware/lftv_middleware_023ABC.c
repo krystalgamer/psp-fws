@@ -138,13 +138,9 @@ INCLUDE_ASM("nonmatchings/lftv_middleware_023ABC", func_0002458C);
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_023ABC", func_00024648);
 
-#if FW_VERSION >= 260
-INCLUDE_ASM("nonmatchings/lftv_middleware_023ABC", func_0002465C);
-#else
 s32 func_0002465C(s32 arg0, s32 arg1) {
     return arg1 + 8;
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_023ABC", func_00024664);
 
@@ -230,9 +226,6 @@ INCLUDE_ASM("nonmatchings/lftv_middleware_023ABC", _ZN14Class_00055728D0Ev);
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_023ABC", func_00025988);
 
-#if FW_VERSION >= 260
-INCLUDE_ASM("nonmatchings/lftv_middleware_023ABC", func_00025A2C);
-#else
 void func_00025A2C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (M2C_FIELD(arg0, u8 *, 0x20) == 0) {
         M2C_FIELD(arg0, s32 *, 0x18) = arg2;
@@ -240,7 +233,6 @@ void func_00025A2C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         M2C_FIELD(arg0, u8 *, 0x20) = 1U;
     }
 }
-#endif
 
 u8 func_00025A4C(struct Unk_func_00025A4C_0 *arg0) {
     return arg0->unkC;
@@ -283,13 +275,9 @@ void func_00025E54(struct Unk_func_00025E54_0 *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_023ABC", func_00025EAC);
 
-#if FW_VERSION >= 260
-INCLUDE_ASM("nonmatchings/lftv_middleware_023ABC", func_00025EC0);
-#else
 s32 func_00025EC0(s32 arg0, s32 arg1) {
     return arg1 + 8;
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_023ABC", func_00025EC8);
 
@@ -617,22 +605,22 @@ void func_00027C98(M2C_UNK **arg0) {
     *arg0 = &D_00055948;
 }
 
-#if FW_VERSION >= 260
-INCLUDE_ASM("nonmatchings/lftv_middleware_023ABC", func_00027CA8);
-#else
+#if FW_VERSION < 352
 void func_00027CA8(s32 **arg0) {
     *arg0 = &D_00055948;
     _ZdlPv(arg0);
 }
+#else
+INCLUDE_ASM("nonmatchings/lftv_middleware_023ABC", func_00027CA8);
 #endif
 
-#if FW_VERSION >= 260
-INCLUDE_ASM("nonmatchings/lftv_middleware_023ABC", func_00027CD0);
-#else
+#if FW_VERSION < 352
 void func_00027CD0(s32 **arg0) {
     *arg0 = &D_00055948;
     _ZdlPv(arg0);
 }
+#else
+INCLUDE_ASM("nonmatchings/lftv_middleware_023ABC", func_00027CD0);
 #endif
 
 void func_00027CF8(M2C_UNK **arg0) {
