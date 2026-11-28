@@ -602,7 +602,7 @@ void func_00001790(s32 arg0) {
     D_00004160 = 4;
     _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, _ZN3vsh16GetString_CancelEv());
     func_000017D0(&sp0);
-    _ZN3vsh26ShowButtonNavigation_EnterEb(0);
+    vsh::ShowButtonNavigation_Enter((bool) 0);
     Job_Start(0, &func_00000E6C, arg0, -1, -1, &func_00000FD8);
 }
 #endif
@@ -613,7 +613,7 @@ void func_00001790(s32 arg0) {
     D_00004160 = 4;
     _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, scePaf_BB3CBD19(_ZN3paf4View4FindEPKc(&D_000037C0), &D_000037E4, -1));
     func_000017D0(&sp0);
-    _ZN3vsh26ShowButtonNavigation_EnterEb(0);
+    vsh::ShowButtonNavigation_Enter((bool) 0);
     Job_Start(0, &func_00000E6C, arg0, -1, -1, &func_00000FD8);
 }
 #endif
@@ -750,7 +750,7 @@ void func_0000172C(s32 arg0) {
     D_000045E4 = 4;
     _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, _ZN3vsh16GetString_CancelEv());
     func_000017D0(&sp0);
-    _ZN3vsh26ShowButtonNavigation_EnterEb(0);
+    vsh::ShowButtonNavigation_Enter((bool) 0);
     Job_Start(0, &func_00000E38, arg0, -1, -1, &func_00000F58);
 }
 
