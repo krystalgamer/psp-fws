@@ -125,6 +125,23 @@ def main():
         sys.exit(f"0x{addr:X} is not inside an asm function of {a.ver}:{a.module}")
     parent, prom, pend = c
     addr = prologue_start(ref, addr, prom)
+    # a function cannot start in a delay slot, and code the head branches into is not a separate function
+    import check_starts as CS
+    rom0 = ref.text_off + addr
+    if CS.is_branch(struct.unpack_from("<I", ref.base, rom0 - 4)[0]):
+        sys.exit(f"0x{addr:X} is in the delay slot of the instruction before it: not a function start")
+    into = [x - ref.text_off for x in range(prom, rom0 - 4, 4)
+            if struct.unpack_from("<I", ref.base, x)[0] >> 26 != 2  # a j may be a tail call
+            and (t := CS.branch_target(struct.unpack_from("<I", ref.base, x)[0], x - ref.text_off)) is not None
+            and t >= addr]
+    back = [x - ref.text_off for x in range(rom0, pend, 4)
+            if struct.unpack_from("<I", ref.base, x)[0] >> 26 not in (2, 3)
+            and (t := CS.branch_target(struct.unpack_from("<I", ref.base, x)[0], x - ref.text_off)) is not None
+            and prom - ref.text_off <= t < addr]
+    if into or back:
+        x = (into or back)[0]
+        sys.exit(f"0x{addr:X}: a branch at 0x{x:X} crosses it inside {parent}: the code is part of {parent}, "
+                 f"not a hidden function")
     if prom == ref.text_off + addr:
         sys.exit(f"0x{addr:X} already starts {parent}")
     hid = masked_words(ref, ref.text_off + addr, pend)
