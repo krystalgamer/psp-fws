@@ -2791,11 +2791,11 @@ void func_00003960(void) {
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00003980);
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000CE4);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 282)
 s32 func_00000CE4(s32 arg0) {
     s32 temp_a0;
 
@@ -2807,11 +2807,11 @@ s32 func_00000CE4(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000D08);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 282)
 s32 func_00000D08(void) {
     s32 temp_v0;
 
@@ -2831,8 +2831,14 @@ s32 func_000019A0(void) {
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000D18);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000D34);
+#endif
+
+#if FW_VERSION == 100
+void func_00000D34(void) {
+    func_00000E2C(0);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
@@ -2851,10 +2857,30 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000D74);
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000D50);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000DE0);
+#endif
 
+#if FW_VERSION == 100
+s32 func_00000DE0(s32 arg0) {
+    s32 var_v1;
+
+    var_v1 = sceUtilityCheckNetParam(arg0);
+    if (var_v1 == 0x80110601) {
+        var_v1 = sceUtilityCreateNetParam(arg0);
+    }
+    return var_v1;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000E2C);
+#endif
+
+#if FW_VERSION == 100
+s32 func_00000E2C(s32 arg0) {
+    return sceUtilityDeleteNetParam();
+}
 #endif
 
 #if FW_VERSION < 150
