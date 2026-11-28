@@ -38,6 +38,8 @@
   "func_00002BC4": "s32 func_00002BC4(void);",
   "func_00004EC8": "void func_00004EC8(s32 id, s32 *stat);",
   "func_00004EFC": "s32 func_00004EFC(s32 id, s32 stat);",
+  "func_00005024": "s32 func_00005024(SceUmdDrive *drive);",
+  "func_00005050": "s32 func_00005050(SceUmdDrive *drive, s32 ret);",
   "func_0000530C": "s32 func_0000530C(SceUmdDrive *drive);",
   "func_00005338": "s32 func_00005338(SceUmdDrive *drive, s32 ret);",
   "func_00005358": "s32 func_00005358(s32 cmd, SceUmdDrive *drive);",
