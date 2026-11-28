@@ -786,11 +786,7 @@ INCLUDE_RODATA("nonmatchings/fatmsmod", D_00023C78);
 INCLUDE_ASM("nonmatchings/fatmsmod", func_00001064);
 #endif
 
-#if FW_VERSION >= 150
 s32 df_remove(SceIoIob *iob, char *name, s32 arg) {
-#else
-s32 df_remove(SceIoIob *iob, char *name) {
-#endif
 
     SceUID heap;
     char *path;
@@ -823,11 +819,7 @@ s32 df_remove(SceIoIob *iob, char *name) {
     return 0;
 }
 
-#if FW_VERSION >= 150
 s32 df_mkdir(SceIoIob *iob, char *name, SceMode mode, s32 arg) {
-#else
-s32 df_mkdir(SceIoIob *iob, char *name, SceMode mode) {
-#endif
 
     SceUID heap;
     char *path;
@@ -860,11 +852,7 @@ s32 df_mkdir(SceIoIob *iob, char *name, SceMode mode) {
     return 0;
 }
 
-#if FW_VERSION >= 150
 s32 df_rmdir(SceIoIob *iob, char *name, s32 arg) {
-#else
-s32 df_rmdir(SceIoIob *iob, char *name) {
-#endif
 
     SceUID heap;
     char *path;
