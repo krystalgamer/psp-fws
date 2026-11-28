@@ -1,6 +1,6 @@
 {
  "funcs": {
-  "Kprintf": "M2C_UNK Kprintf(M2C_UNK *, M2C_UNK *, M2C_UNK *);",
+  "Kprintf": "s32 Kprintf(const char *fmt, ...);",
   "func_00000000": "s32 func_00000000(s32);",
   "func_00000280": "s32 func_00000280(void);",
   "func_00000E8C": "s32 func_00000E8C(SceAtaDrive *drive, s32 mode, s32 size);",
@@ -165,6 +165,7 @@
   "sceSysregAtaResetEnable": "s32 sceSysregAtaResetEnable(void);"
  },
  "types": {
+  "ATA_ETIMEDOUT": "/* SCE errno codes moved to the newlib numbering in 2.01 (ETIMEDOUT 110 -> 116) */\n#if FW_VERSION >= 201\n#define ATA_ETIMEDOUT 0x80010074\n#else\n#define ATA_ETIMEDOUT 0x8001006E\n#endif",
   "D_000046A8_s": "struct D_000046A8_s {\n    s32 unk0;\n    s32 unk4;\n};",
   "SceAtaAhbBlock": "/* AHB bridge setup, sceAtaAhbSetAtaBlock / sceAtaAhbGetAtaBlock */\ntypedef struct {\n    s32 pioMode;    /* 0x00 */\n    s32 pioArg;     /* 0x04 */\n    u32 flags;      /* 0x08: 0x20 MDMA, 0x40 UDMA, & 7 = DMA mode */\n    s32 pioCtl;     /* 0x0C */\n    s32 ahb0;       /* 0x10: sceAtaAhbSetAHBCtl args */\n    s32 ahb1;\n    s32 ahb2;\n} SceAtaAhbBlock;",
   "SceAtaCallBack": "/* g_ataCallBack (0x40), returned by sceAtaGetAtaCallBack() */\ntypedef struct {\n    SceAtaIntrFunc func;       /* 0x00: sceAta_driver_638EEA14 */\n    u32 gp;                    /* 0x04 */\n    SceAtaIntrHandler device;  /* 0x08: sceAtaSetDeviceIntr */\n    SceAtaIntrHandler descTable; /* 0x14: sceAtaSetDescriptorTableIntr */\n    SceAtaIntrHandler unk20;   /* 0x20: sceAta_driver_689FCB7D */\n    SceAtaIntrHandler busError; /* 0x2C: sceAtaSetBusErrorIntr */\n    SceAtaIntrFunc execPacketCmd; /* 0x38: sceAta_driver_C144826E */\n    u32 execPacketCmdGp;       /* 0x3C */\n} SceAtaCallBack;\ntypedef char chk_SceAtaCallBack[(sizeof(SceAtaCallBack) == 0x40) ? 1 : -1];",
@@ -180,7 +181,7 @@
   "pspGp": "static inline u32 pspGetGp(void) {\n    u32 gp;\n    asm volatile(\"move %0, $gp\" : \"=r\"(gp));\n    return gp;\n}\nstatic inline u32 pspSetGp(u32 gp) {\n    u32 old;\n    asm volatile(\"move %0, $gp\\n\\tmove $gp, %1\" : \"=&r\"(old) : \"r\"(gp) : \"memory\");\n    return old;\n}"
  },
  "vars": {
-  "D_00003F1C": "extern M2C_UNK D_00003F1C;",
+  "D_00003F1C": "extern char D_00003F1C[];",
   "D_00004140": "extern u32 D_00004140[3];",
   "D_00004180": "extern s32 D_00004180;",
   "D_00004200": "extern SceAtaDrive D_00004200[2];",
@@ -188,7 +189,6 @@
   "D_00004260": "extern s32 D_00004260;",
   "D_00004280": "extern SceAtaAhbBlock D_00004280;",
   "D_000042A0": "extern s32 D_000042A0;",
-  "D_000042C0": "extern SceAtaDrive D_000042C0;",
   "D_000042E0": "extern SceUID D_000042E0;",
   "D_000042F0": "extern SceAtaSubIntrTable D_000042F0;",
   "D_00004324": "extern s32 D_00004324;",
@@ -201,6 +201,7 @@
   "D_000046EC": "extern s32 D_000046EC;",
   "D_00004700": "extern SceAtaAhbBlock D_00004700;",
   "D_00004728": "extern s32 D_00004728;",
-  "func_00003D3C": "extern M2C_UNK func_00003D3C;"
+  "func_00003D3C": "extern M2C_UNK func_00003D3C;",
+  "g_ataDrive": "extern SceAtaDrive g_ataDrive;"
  }
 }

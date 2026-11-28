@@ -108,11 +108,16 @@ s32 module_start(void) {
 INCLUDE_ASM("nonmatchings/power", module_start);
 #endif
 
-#if FW_VERSION >= 201
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/power", module_reboot_before);
 #else
 s32 module_reboot_before(void) {
+#if FW_VERSION >= 201
+    scePowerSetClockFrequency(g_Power.pllClockInitialFrequency, g_Power.cpuClockInitialFrequency,
+                              g_Power.busClockInitialFrequency);
+#else
     scePowerSetClockFrequency(0xDE, 0xDE, 0x6F);
+#endif
     sceKernelUnregisterSysEventHandler(&g_PowerSysEv);
     sceSysconSetAcSupplyCallback(0, 0);
     sceSysconSetLowBatteryCallback(0, 0);

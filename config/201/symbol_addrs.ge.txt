@@ -86,3 +86,4 @@ _sceGeQueueStatus = 0x00003FC8; // type:func rom:0x4048
 _sceGeErrorInterrupt = 0x00003FDC; // type:func rom:0x405C
 // shared names (tools/add_version.py) end
 _sceGeReset = 0x00000000; // type:func
+g_pAwRegAdr = 0x00004CE4;

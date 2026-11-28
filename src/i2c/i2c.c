@@ -34,7 +34,7 @@ INCLUDE_ASM("nonmatchings/i2c", sceI2cMasterReceive);
 
 INCLUDE_ASM("nonmatchings/i2c", sceI2cMasterTransmitReceive);
 
-#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 282)
 s32 module_start(void) {
     D_000015B0.eventFlag = 0;
     D_000015B0.sema = 0;
@@ -47,8 +47,12 @@ s32 module_start(void) {
     D_000015B0.unk14 = 0;
     sceSysregIicClkEnable();
     sceSysregIicIoEnable();
+#if FW_VERSION >= 201
+    sceI2cSetClock(9, 9);
+#else
     D_000015B0.unkC = 9;
     D_000015B0.unk10 = 9;
+#endif
     D_000015B0.sema = sceKernelCreateSema(D_000016E0, 1, 1, 1, NULL);
     D_000015B0.eventFlag = sceKernelCreateEventFlag(D_000016E0, 1, 0, NULL);
     sceKernelRegisterIntrHandler(12, 1, func_00001264, NULL, NULL);
@@ -69,11 +73,11 @@ s32 module_reboot_before(void) {
 }
 #endif
 
-#if FW_VERSION == 103 || (FW_VERSION >= 201 && FW_VERSION < 282)
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/i2c", sceI2cInit);
 #endif
 
-#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 282)
 s32 sceI2cInit(void) {
     D_000015B0.eventFlag = 0;
     D_000015B0.sema = 0;
@@ -86,8 +90,12 @@ s32 sceI2cInit(void) {
     D_000015B0.unk14 = 0;
     sceSysregIicClkEnable();
     sceSysregIicIoEnable();
+#if FW_VERSION >= 201
+    sceI2cSetClock(9, 9);
+#else
     D_000015B0.unkC = 9;
     D_000015B0.unk10 = 9;
+#endif
     D_000015B0.sema = sceKernelCreateSema(D_000016E0, 1, 1, 1, NULL);
     D_000015B0.eventFlag = sceKernelCreateEventFlag(D_000016E0, 1, 0, NULL);
     sceKernelRegisterIntrHandler(12, 1, func_00001264, NULL, NULL);
@@ -290,12 +298,15 @@ s32 sceI2cSuspend(void) {
     return 0;
 }
 
-#if FW_VERSION >= 201
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/i2c", sceI2cResume);
 #else
 s32 sceI2cResume(void) {
     sceSysregIicClkEnable();
     sceSysregIicIoEnable();
+#if FW_VERSION >= 201
+    sceI2cSetClock(D_000015B0.unkC, D_000015B0.unk10);
+#endif
     return 0;
 }
 #endif

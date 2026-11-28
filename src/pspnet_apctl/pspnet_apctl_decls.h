@@ -161,7 +161,7 @@ typedef struct {
 } SceNetApctlNetConf;
 typedef char chk_SceNetApctlNetConf[(sizeof(SceNetApctlNetConf) == 0x22C) ? 1 : -1];
 
-/* sceNetApctl main state (1.00 layout, g_apctl) */
+/* sceNetApctl main state (g_apctl); 2.01+ layout differs from 0x28 */
 typedef struct {
     char ifname[0x10];          /* 0x000 "wlan" */
     s32 state;                  /* 0x010 */
@@ -170,6 +170,33 @@ typedef struct {
     SceUID evf;                 /* 0x01C */
     SceUID sema;                /* 0x020 */
     s32 priority;               /* 0x024 */
+#if FW_VERSION >= 200
+    u8 unk28[0x20];             /* 0x028 */
+    u8 scanBuf[0x780];          /* 0x048 sceNetConfig80211ScanRequest output */
+    s32 unk7C8;                 /* 0x7C8 */
+    u32 scanBufLen;             /* 0x7CC */
+    s32 connIndex;              /* 0x7D0 */
+    s32 error;                  /* 0x7D4 */
+    s32 unk7D8;                 /* 0x7D8 */
+    union {
+        struct {
+            u32 idle : 1;       /* 0x7DC bit 0 */
+            u32 linkUp : 1;     /* 0x7DC bit 1 */
+            u32 exitReq : 1;    /* 0x7DC bit 2 */
+            u32 : 29;
+        };
+        u32 flags;              /* 0x7DC */
+    };
+    s32 unk7E0;                 /* 0x7E0 */
+    SceNetApctlNetConf conf;    /* 0x7E4 */
+#if FW_VERSION >= 300
+    u8 unkA10[0x1CC];
+#elif FW_VERSION >= 260
+    u8 unkA10[0x1C8];
+#else
+    u8 unkA10[0x14C];
+#endif
+#else
     u8 scanBuf[0x690];          /* 0x028 sceNetConfig80211ScanRequest output */
     u32 scanBufLen;             /* 0x6B8 */
     s32 idle;                   /* 0x6BC accepts Connect/Scan requests */
@@ -180,8 +207,15 @@ typedef struct {
     s32 exitReq;                /* 0x6CC set by Term */
 #endif
     SceNetApctlNetConf conf;    /* 0x6CC (1.50+: 0x6D0) */
+#endif
 } SceNetApctlCtx;
-#if FW_VERSION >= 150
+#if FW_VERSION >= 300
+typedef char chk_SceNetApctlCtx[(sizeof(SceNetApctlCtx) == 0xBDC) ? 1 : -1];
+#elif FW_VERSION >= 260
+typedef char chk_SceNetApctlCtx[(sizeof(SceNetApctlCtx) == 0xBD8) ? 1 : -1];
+#elif FW_VERSION >= 200
+typedef char chk_SceNetApctlCtx[(sizeof(SceNetApctlCtx) == 0xB5C) ? 1 : -1];
+#elif FW_VERSION >= 150
 typedef char chk_SceNetApctlCtx[(sizeof(SceNetApctlCtx) == 0x8FC) ? 1 : -1];
 #else
 typedef char chk_SceNetApctlCtx[(sizeof(SceNetApctlCtx) == 0x8F8) ? 1 : -1];
@@ -256,7 +290,8 @@ typedef struct {
 } SceNetBootp;
 
 typedef struct {
-    u8 vhl;
+    u8 hl : 4;
+    u8 v : 4;
     u8 tos;
     u16 len;
     u16 id;
@@ -267,6 +302,15 @@ typedef struct {
     u32 src;
     u32 dst;
 } __attribute__((packed)) SceNetDhcpIpHdr;
+
+/* option settings for outgoing DHCP messages (1.00: dc+0xE6C) */
+typedef struct {
+    u8 unk0[0xC];
+    u8 paramReq[6];             /* 0x00C option 55: count + codes */
+    u8 unk12[0xFA];
+    u8 *clientId;               /* 0x10C option 61: {htype, len, pad[2], u8 *data} */
+    u8 unk110[8];
+} SceNetDhcpOptCfg;
 
 typedef struct {
     u16 sport;
@@ -281,6 +325,13 @@ typedef struct {
     u8 *ip;
     SceNetDhcpUdpHdr *udp;
     u8 *bootp;
+    struct {
+        u32 src;
+        u32 dst;
+        u8 zero;
+        u8 proto;
+        u16 len;
+    } ph;                       /* 0x10 UDP pseudo header */
 } SceNetDhcpFrame;
 
 typedef struct {
@@ -337,23 +388,11 @@ typedef struct {
     u8 pkt[0x24E];              /* 0xBDA outgoing frame */
     s32 pktLen;                 /* 0xE28 */
     SceNetDhcpFrame rx;         /* 0xE2C received frame */
-    u8 unkE3C[0xC];
     SceNetDhcpFrame tx;         /* 0xE48 frame being sent (in pkt) */
-    struct {
-        u32 src;
-        u32 dst;
-        u8 zero;
-        u8 proto;
-        u16 len;
-    } pseudo;                   /* 0xE58 UDP pseudo header */
     u8 htype;                   /* 0xE64 */
     u8 hlen;                    /* 0xE65 */
     u8 hwaddr[6];               /* 0xE66 own MAC */
-    u8 unkE6C[0xC];
-    u8 paramReq[6];             /* 0xE78 option 55: count + codes */
-    u8 unkE7E[0xFA];
-    u8 *clientId;               /* 0xF78 -> cid */
-    u8 unkF7C[8];
+    SceNetDhcpOptCfg opt;       /* 0xE6C */
     SceNetDhcpLease *lease;     /* 0xF84 */
     SceNetDhcpTime timeout;                /* 0xF88 */
     SceNetDhcpTime initInterval;           /* 0xF8C */
@@ -379,9 +418,16 @@ typedef struct {
     u8 *cidHw;                  /* 0x13D8 -> hwaddr */
     void (*callback)(s32 event, s32 arg); /* 0x13DC */
     SceNetApctlIpParam *param;  /* 0x13E0 */
-    s32 sock;                   /* 0x13E4 */
+#if FW_VERSION >= 260
+    u8 unk13E4[0x120];
+#endif
+    s32 sock;                   /* 0x13E4 (2.60+: 0x1504) */
 } SceNetDhcpCtx;
+#if FW_VERSION >= 260
+typedef char chk_SceNetDhcpCtx[(sizeof(SceNetDhcpCtx) == 0x1508) ? 1 : -1];
+#else
 typedef char chk_SceNetDhcpCtx[(sizeof(SceNetDhcpCtx) == 0x13E8) ? 1 : -1];
+#endif
 
 typedef struct {
     void *iov_base;
@@ -564,6 +610,16 @@ struct Unk_func_0000E8E8_0 {
     u32 unk10;
 };
 
+extern s32 (*D_00010A70[])(SceNetApctlCtx *ctx, s32 prev, s32 *state, s32 *event);
+
+extern s32 (*D_00010578[7])(SceNetDhcpCtx *dc, s32 prev);
+
+extern s32 (*D_00010A70[])(SceNetApctlCtx *ctx, s32 prev, s32 *state, s32 *event);
+
+extern s32 (*D_00010A70[])(SceNetApctlCtx *ctx, s32 prev, s32 *state, s32 *event);
+
+extern s32 (*D_00010578[7])(SceNetDhcpCtx *dc, s32 prev);
+
 /* clears the resolver configuration (inlined at every use) */
 static __inline s32 apctlResetDns(void) {
     u32 dns1[4];
@@ -605,11 +661,14 @@ extern SceNetApctlCtx *D_00008B34;
 extern SceNetDhcpCtx D_00008B38;
 extern SceNetApctlHandlerEntry D_00008B80[2];
 extern SceNetApctlHandlerEntry D_00008B98[1]; /* 1.50+ internal handler */
+extern s32 (*D_00010510[])(SceNetApctlCtx *ctx, s32 prev, s32 *state, s32 *event);
 extern char D_00010A8C[]; /* "wlan" */
 extern u8 D_00010ADC[4]; /* DHCP magic cookie 63 82 53 63 */
 extern s32 D_00011710;
 extern s32 D_00011870;
+extern s32 D_00011C70;
 extern s32 D_00011D64;
+extern s32 D_00011DD0;
 extern SceNetApctlCtx D_00011DD4;
 extern s32 D_00011DE4;
 extern u32 D_00011DF0;
@@ -630,6 +689,7 @@ extern s32 D_00012A08;
 extern s32 D_00012A0C;
 extern s32 D_00012A10;
 extern s32 D_00012A14;
+extern SceNetDhcpCtx D_00012A18;
 extern struct Unk_D_00013F20 *D_00013F20;
 extern s32 D_00015E2C;
 extern s32 D_00016528;
@@ -673,19 +733,22 @@ s32 func_00001098(s32 code, void *info);
 s32 func_000010EC(s32 *state);
 s32 func_00001250(SceNetApctlCtx *ctx, u32 *bits);
 s32 func_000014B8(SceNetApctlCtx *ctx, s32 prev, s32 *state, s32 *event);
-s32 func_000016E0(struct Unk_func_000016E0_0 *arg0, s32 arg1);
 s32 func_00001710(SceSize args, void *argp);
+s32 func_0000172C(SceNetApctlCtx *ctx);
 s32 func_00001780(SceNetApctlCtx *ctx, s32 prev, s32 *state, s32 *event);
 s32 func_00001858(SceNetApctlCtx *ctx, s32 prev, s32 *state, s32 *event);
 s32 func_00001940(SceNetApctlCtx *ctx);
 s32 func_00001A68(SceNetApctlCtx *ctx);
 s32 func_00001BB0(SceNetApctlCtx *ctx);
 s32 func_00001BC0(void);
+s32 func_00001C3C(SceNetApctlCtx *ctx, s32 prev);
 s32 func_00001C54(SceNetApctlCtx *ctx);
+s32 func_00001D64(SceNetApctlCtx *ctx, s32 prev);
 void func_00001D84(SceNetApctlCtx *ctx);
 void func_00001DB8(SceNetApctlCtx *ctx);
 void func_00001DE8(SceNetApctlCtx *ctx);
 s32 func_00001E20(SceNetApctlCtx *ctx, SceNetInAddrPacked *ip, SceNetInAddrPacked *bcast, SceNetInAddrPacked *mask, SceNetInAddrPacked *route, SceNetInAddrPacked *dns1, SceNetInAddrPacked *dns2);
+s32 func_00002024(s32 connIndex);
 s32 func_000020CC(s32 *arg0);
 s32 func_000020D4(SceNetDhcpCtx *dc, s32 prev);
 s32 func_000020D8(s32, s32);
@@ -693,6 +756,7 @@ s32 func_000021A4(SceNetDhcpCtx *dc, s32 prev);
 s32 func_000021B8(SceNetDhcpCtx *dc, s32 prev);
 s32 func_00002204(s32 connIndex);
 s32 func_0000228C(void);
+s32 func_000022B4(s32, s32);
 void func_0000235C(s32 arg0, s32 arg1);
 s32 func_00002388(s32 index, s32 code, void *info);
 s32 func_000023BC(SceNetApctlCtx *ctx, u32 mask, u32 *bits, s32 wait);
@@ -727,7 +791,7 @@ s32 func_000045B8(SceNetDhcpCtx *dc, void *addr);
 s32 func_00004704(s32 sock, SceNetInAddrPacked *dst, void *buf);
 s32 func_000047D8(SceNetDhcpCtx *dc);
 s32 func_0000487C(SceNetDhcpCtx *dc, void *spa, void *tpa);
-s32 func_00004AEC(void *bp, s32 len, SceNetDhcpLease *l);
+s32 func_00004AEC(void *pkt, s32 len, SceNetDhcpLease *l);
 s32 func_00004CDC(s8 *opt, SceNetDhcpLease *l);
 s32 func_00004DE0(s8 *opt, SceNetDhcpLease *l);
 s32 func_00004E50(s8 *opt, SceNetDhcpLease *l);
@@ -736,10 +800,12 @@ s32 func_00004FC4(s8 *opt, SceNetDhcpLease *l);
 s32 func_00005064(s8 *opt, SceNetDhcpLease *l);
 s32 func_000051A0(const char *ifname, void *func, s32 a2, s32 prio, s32 a4, SceNetApctlIpParam *param);
 void func_00005290(void *l);
+s32 func_00005394(SceSize args, void *argp);
 s32 func_00005434(SceNetDhcpCtx *dc, s32 type);
 void func_00005634(void);
 s32 func_00005678(SceNetDhcpCtx *dc, s32 type);
 s32 func_0000585C(SceNetDhcpCtx *dc);
+s32 func_000058B8(SceSize args, void *argp);
 s32 func_00005B2C(SceNetDhcpCtx *dc, s32 arg);
 void func_00005D14(SceNetDhcpCtx *dc, s32 state, s32 err);
 u16 func_00005E00(void *pseudo, void *data, s32 len);
@@ -747,10 +813,10 @@ u16 func_00005E90(u16 *p, s32 nwords);
 s32 func_00006050(s32 sock);
 s32 func_00006088(s32 sock, u32 *dst, void *buf);
 s32 func_000060AC(SceNetDhcpCtx *dc);
-s32 func_00006304(s32 arg0);
 s32 func_00006340(SceNetDhcpCtx *dc, void *addr);
 s32 func_00006414(SceNetDhcpCtx *dc, void *tpa);
 s32 func_0000643C(SceNetDhcpCtx *dc);
+s32 func_0000646C(SceNetDhcpCtx *dc, void *addr);
 s32 func_00006870(void *pkt, s32 len);
 s32 func_000068D4(s8 *opt, SceNetDhcpLease *l);
 s32 func_00006948(s8 *opt, SceNetDhcpLease *l);
@@ -777,6 +843,8 @@ char *func_000077C8(const char *s, s32 c);
 s32 func_000077D8(SceNetDhcpCtx *dc);
 char *func_000077F8(char *dst, const char *src);
 u32 func_00007830(const char *s);
+s32 func_000078F8(SceNetDhcpCtx *dc, s32 arg);
+void func_00008300(SceNetDhcpCtx *dc, SceNetDhcpFrame *f, u32 src, u32 dst);
 s32 func_00008BB0(s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_00008E00(void);
 s32 func_00008E34(void);
@@ -881,6 +949,7 @@ s32 func_0000BD34(void);
 s32 func_0000BD70(s32, s32);
 void func_0000BE2C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 s32 func_0000BE5C(s32);
+void func_0000BF6C(void);
 s32 func_0000BF90(s32, s32, s32, s32);
 s32 func_0000C174(void);
 void func_0000C20C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
@@ -890,6 +959,7 @@ s32 func_0000CC58(s32);
 s32 func_0000D184(s32);
 void func_0000DDDC(void);
 void func_0000DDFC(void);
+s32 func_0000DF78(s32 a0, void **out);
 s32 func_0000DF8C(void);
 s32 func_0000DF94(void);
 s32 func_0000DF9C(void *arg0);
@@ -898,12 +968,14 @@ s32 func_0000E018(s32 *arg0);
 void func_0000E320(void);
 void func_0000E340(void);
 s32 func_0000E3A4(void *arg0);
+s32 func_0000E4BC(s32 a0, void **out);
 s32 func_0000E4D0(void);
 s32 func_0000E4D8(void);
 s32 func_0000E4E0(struct Unk_func_0000E4E0_0 *arg0);
 s32 func_0000E524(s32 *arg0);
 s32 func_0000E55C(s32 *arg0);
 s32 func_0000E8E8(struct Unk_func_0000E8E8_0 *arg0);
+s32 *func_0000ECFC(void);
 s32 module_start(void);
 s32 module_stop(void);
 s32 sceKernelCheckThreadStack(void);

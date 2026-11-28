@@ -540,6 +540,7 @@ extern s32 D_0000A0EC;
 extern u8 D_0000A0F0[6];
 extern s32 D_0000A0FC;
 extern s32 D_0000A10D;
+extern u8 D_0000A7E4[6];
 extern s32 D_0000A860;
 extern s32 D_0000A864;
 extern s32 D_0000A868;

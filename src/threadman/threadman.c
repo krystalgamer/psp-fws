@@ -16,9 +16,9 @@ static inline void *getRa(void) {
     return ra;
 }
 
-/* 2.70+ combines the halves with | (1.00-2.60: +) */
+/* 2.01+ combines the halves with | (1.00-1.52: +) */
 static inline u64 sysClockToU64(SceKernelSysClock *clock) {
-    if (FW_VERSION >= 270) {
+    if (FW_VERSION >= 201) {
         return ((u64)clock->hi << 32) | clock->low;
     }
     return ((u64)clock->hi << 32) + clock->low;
@@ -5145,7 +5145,7 @@ s32 sceKernelGetVTimerBase(SceUID vtid, SceKernelSysClock *base) {
 INCLUDE_ASM("nonmatchings/threadman", sceKernelGetVTimerBase);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 270
 s64 sceKernelGetVTimerBaseWide(SceUID vtid) {
     SceSysmemUidCB *cb;
     SceSysmemUidCB *uid;
@@ -5222,11 +5222,11 @@ s64 sceKernelGetVTimerBaseWide(SceUID vtid) {
 }
 #endif
 
-#if (FW_VERSION >= 201 && FW_VERSION < 270) || FW_VERSION >= 282
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/threadman", sceKernelGetVTimerBaseWide);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 270
 s32 sceKernelGetVTimerTime(SceUID vtid, SceKernelSysClock *time) {
     SceSysmemUidCB *cb;
     SceSysmemUidCB *uid;
@@ -5268,7 +5268,7 @@ s32 sceKernelGetVTimerTime(SceUID vtid, SceKernelSysClock *time) {
 INCLUDE_ASM("nonmatchings/threadman", sceKernelGetVTimerTime);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 270
 s64 sceKernelGetVTimerTimeWide(SceUID vtid) {
     SceSysmemUidCB *cb;
     SceSysmemUidCB *uid;
@@ -5345,7 +5345,7 @@ s64 sceKernelGetVTimerTimeWide(SceUID vtid) {
 }
 #endif
 
-#if (FW_VERSION >= 201 && FW_VERSION < 270) || FW_VERSION >= 282
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/threadman", sceKernelGetVTimerTimeWide);
 #endif
 
@@ -5586,16 +5586,10 @@ u32 sceKernelGetSystemTimeLow(void) {
 void func_0000B7F4(SceKernelSysClock *clock, u32 usec) {
     u64ToSysClock(clock, func_0000B634() + usec);
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 void func_0000B84C(SceKernelSysClock *out, SceKernelSysClock *in) {
     u64ToSysClock(out, func_0000B634() + sysClockToU64(in));
 }
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/threadman", func_0000B84C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 270
@@ -5621,7 +5615,7 @@ SceUID sceKernelSetAlarm(u32 clock, void *handler, void *common) {
 INCLUDE_ASM("nonmatchings/threadman", sceKernelSetAlarm);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 270
 SceUID sceKernelSetSysClockAlarm(SceKernelSysClock *clock, void *handler, void *common) {
     SceUID ret;
     void *ra = getRa();
@@ -5641,7 +5635,7 @@ SceUID sceKernelSetSysClockAlarm(SceKernelSysClock *clock, void *handler, void *
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
+#if FW_VERSION >= 270 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/threadman", sceKernelSetSysClockAlarm);
 #endif
 
