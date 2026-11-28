@@ -500,9 +500,11 @@ extern PfDrive *D_00027CC8[1]; /* per drive (index drive - A; one drive in 1.00)
 extern s32 D_00027DCC; /* short-name tail position */
 extern s8 D_00027DD0[1]; /* per drive: 1 = flush after each operation */
 extern s32 D_00027DD4;
+extern FatmsHeapEnt D_0002B088[128];
 extern s32 D_0002B310;
 extern SceIoDeviceTable D_0002B568; /* the fatms driver */
 extern s32 D_0002B5CC;
+extern FatmsHeapEnt D_0002B608[128];
 extern s32 D_0002B8C8;
 extern s32 D_0002BA10[1][32];
 extern s32 D_0002BA90[1]; /* per-unit media status, 0x1022 = ? */
