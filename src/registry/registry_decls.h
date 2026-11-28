@@ -156,6 +156,7 @@ s32 func_00005608(SceRegCatData *d, const char *name);
 s32 func_00005718(SceRegCatData *d, s32 type, const char *name, s32 size);
 s32 func_000058D8(SceRegIndexEntry *cat, SceRegCatData *d);
 s32 func_000061B4(s32 arg0);
+s32 func_00006358(s32 arg0, s32 size);
 s32 func_00006674(s32 arg0);
 s32 func_00006998(s32 arg0);
 s32 func_00006EF0(s32 arg0);

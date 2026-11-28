@@ -126,3 +126,4 @@ sceKernelDeleteVpl = 0x00006530; // type:func
 sceKernelTryAllocateVpl = 0x00006538; // type:func
 sceKernelFreeVpl = 0x00006540; // type:func
 sceKernelReferVplStatus = 0x00006548; // type:func
+g_initialized = 0x000068B0;
