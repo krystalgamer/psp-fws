@@ -4,38 +4,76 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-/* per-command completion state, lives on the caller's stack; ata->cmd points to it */
+/* ata.prx command block (caller's stack), drive->cmd */
+typedef struct {
+    u8 tf[8];           /* 0x00: SceAtaTaskFile */
+    u32 unk8;
+#if FW_VERSION < 150
+    u32 unkC;
+#endif
+    u8 *buf;            /* 0x10 (1.50: 0x0C): packet (CDB) buffer */
+} SceAtaCmd;
+
+/* per-command completion state on the caller's stack (ata.prx: drive->unk20) */
 typedef struct {
     u32 unk0;
-    u32 driveStat;
+    u32 driveStat;  /* 0x4 */
     u32 unk8;
-    u32 unkC;
+    u32 unkC;       /* 0xC: PIO data pointer */
 } SceAtaCmdState;
 
-/* ata.prx drive descriptor (only the fields umdman touches) */
+/* ata.prx drive descriptor (see src/ata decls) */
 typedef struct {
-    s8 driveId;
-    u8 pad1[0x7];
-    u32 unk8;
-    u32 timeout;              /* 0x0C: per-command timeout, func_00005358 table */
+    s8 driveId;               /* 0x00 */
+    s8 state;                 /* 0x01 */
+    u8 pad2[2];
+    u32 driveStat;            /* 0x04 */
+    u32 unk8;                 /* 0x08: 0xB0 / 0xC0 */
+    u32 protocol;             /* 0x0C: data phase: 2 PIO in, 4 PIO out, ... (func_00005358 table) */
 #if FW_VERSION < 150
-    u8 pad10[0x8];
+    SceUID semaId;            /* 0x10 */
+    SceUID evfId;             /* 0x14 */
 #else
-    u8 pad10[0x4];
+    SceUID semaId;            /* 0x10 */
 #endif
-    u32 byteLimit;            /* 0x18 (1.50: 0x14): sceAtaGetByteLimitCount() */
-    u8 pad1C[0x4];
-    SceAtaCmdState * volatile cmd; /* 0x20 (1.50: 0x1C): caller's stack state */
+    u32 byteLimit;            /* 0x18 (1.50+: 0x14): sceAtaGetByteLimitCount() */
+    void *cmd;                /* 0x1C (1.50+: 0x18) */
+#if FW_VERSION >= 280
+    u32 unk1C;                /* 2.80+: 0x1C */
+#endif
+    SceAtaCmdState * volatile cmdState; /* 0x20 (1.50-2.71: 0x1C, 2.80+: 0x20): caller's stack state */
 } SceAtaDrive;
 
-/* 1.00: g_umdDrive[2], 0x40 bytes each */
+/* opcode -> ATA data-phase protocol tables (D_00010C90: < 0xF0, D_00010D68: vendor 0xF0+) */
+typedef struct {
+    s32 cmd;
+    u32 protocol;
+    const char *name;
+} SceUmdCmdInfo;
+#if FW_VERSION < 250
+#define UMD_CMD_TABLE_NUM 0x12   /* entries in D_00010C90 */
+#elif FW_VERSION == 250
+#define UMD_CMD_TABLE_NUM 0x13
+#else
+#define UMD_CMD_TABLE_NUM 0x15
+#endif
+#define UMD_VCMD_TABLE_NUM 0xE   /* entries in D_00010D68 */
+
+/* g_umdDrive[2], 0x40 bytes each (1.00-1.03 layout; 1.50+ have no semaphore) */
 typedef struct {
     SceAtaDrive *ataDrive;
     u8 pad4[0x14];
-    SceUID semaId;
-    u8 pad1C[0xC];
-    u8 sense[0x12];
+#if FW_VERSION < 150
+    SceUID semaId;            /* 0x18 */
+#endif
+    SceAtaCmd *cmd;           /* 0x1C (1.50+: 0x18) */
+    u8 pad20[0x8];
+    u8 sense[0x12];           /* 0x28 (1.50+: 0x24) */
+#if FW_VERSION < 150
     u8 pad3A[0x6];
+#else
+    u8 pad36[0xA];
+#endif
 } SceUmdDrive;
 
 /* MODE SENSE/SELECT(10) parameters */
@@ -46,6 +84,18 @@ typedef struct {
     u16 size;
     u8 pad6[0xA];
 } SceUmdModeParam;
+
+/* SPK command parameter block (sceUmdManSPKSetupCmd) */
+typedef struct {
+    u8 *p0;
+    u8 *p4;
+    u8 *p8;
+    u8 *pC;
+    u32 size;
+    u32 unk14;
+    u32 unk18;
+    u32 unk1C;
+} SceUmdSpkParam;
 
 struct Unk_func_0000888C_0 {
     u8 pad0[0x18];
@@ -109,6 +159,10 @@ struct Unk_func_00008D8C_temp_v0 {
 };
 
 extern s32 D_0000E940;
+extern s32 D_0000E950;
+extern SceUID D_0000E960;
+extern SceUID D_0000E970;
+extern SceUID D_0000E980;
 extern SceUmdDrive D_0000E9C0[2];
 extern s32 D_0000EA80;
 extern s32 D_0000EB00;
@@ -126,7 +180,7 @@ extern s32 D_0000EC10;
 extern M2C_UNK D_0000EC20;
 extern M2C_UNK D_0000EC30;
 extern s32 D_0000EC40;
-extern M2C_UNK D_0000EC80;
+extern u8 D_0000EC80[];
 extern M2C_UNK D_0000FC80;
 extern M2C_UNK D_0000FCC0;
 extern s32 D_0000FDB0;
@@ -141,6 +195,8 @@ extern s32 D_000109C0;
 extern s32 D_00010AC0;
 extern s32 D_00010B80;
 extern s32 D_00010C00;
+extern const SceUmdCmdInfo D_00010C90[];
+extern const SceUmdCmdInfo D_00010D68[];
 extern s32 D_00011014;
 extern s32 D_000110A0;
 extern M2C_UNK D_000110B4;
@@ -162,6 +218,7 @@ extern u32 D_00012CC0[];
 extern s32 D_00012CD0;
 extern s32 D_00012CD4;
 extern s32 D_00012D00;
+extern s32 D_000179A0;
 extern M2C_UNK D_0001874C;
 extern s32 D_0001878C;
 extern s32 D_000187C0;
@@ -211,12 +268,13 @@ extern s32 D_0001C048;
 extern s32 D_0001C050;
 extern s32 D_0001C058;
 
-M2C_UNK Kprintf(M2C_UNK *, M2C_UNK *, M2C_UNK *, s32);
+s32 Kprintf(const char *fmt, ...);
 M2C_UNK LoadExecForKernel_11412288(s32 (*)());
 void func_000008D0(s32 arg0, s32 arg1);
 void func_00000968(s32 arg0, s32 arg1);
 s32 func_00001968(void);
 void func_000019DC(s32 arg0);
+s32 func_00001A44(void);
 s32 func_00001B54(void);
 void func_00001B6C(s32 arg0);
 void func_00001BD8(s32 arg0);
@@ -232,7 +290,9 @@ s32 func_00001E18(void);
 void func_00001E24(s32 arg0);
 s32 func_00001E94(void);
 void func_00001EC0(void);
+u32 func_00001FD0(s32 cmd);
 s32 func_0000222C(void);
+s32 func_00002358(SceUmdDrive *drive, SceUmdModeParam *param);
 s32 func_00002550(void);
 void func_0000255C(s32 arg0);
 void func_00002568(s32 arg0);
@@ -246,7 +306,11 @@ s32 func_00002750(void);
 s32 func_00002774(void);
 void func_0000279C(void);
 s32 func_000027F4(void);
+s32 func_000028D8(SceUmdDrive *drive, u16 *param);
 s32 func_00002BC4(void);
+s32 func_00002D00(s32 op, SceUmdDrive *drive);
+void func_00002DF4(SceUmdDrive *drive);
+void func_00003188(void) __attribute__((noreturn));
 void func_00004EC8(s32 id, s32 *stat);
 s32 func_00004EFC(s32 id, s32 stat);
 s32 func_00005024(SceUmdDrive *drive);
@@ -255,6 +319,16 @@ s32 func_0000530C(SceUmdDrive *drive);
 s32 func_00005338(SceUmdDrive *drive, s32 ret);
 s32 func_00005358(s32 cmd, SceUmdDrive *drive);
 s32 func_0000567C(s32 cmd, SceUmdDrive *drive);
+s32 func_000057C0(void);
+s32 func_00005828(u32 size);
+s32 func_000058D8(void);
+s32 func_0000590C(u32 *out);
+s32 func_0000599C(s32 n);
+s32 func_00005B6C(s32 n, void *reply, s32 a2);
+s32 func_00005CE4(s32 n);
+s32 func_00005EAC(s32 n, void *reply, s32 a2);
+s32 func_00005F2C(s32 n, s32 size, void *buf);
+s32 func_0000625C(s32 n, s32 size, void *buf);
 s32 func_00006CE0(void);
 M2C_UNK *func_00006D30(void);
 M2C_UNK *func_00006D3C(void);
@@ -288,16 +362,21 @@ s32 func_00007C78(void);
 void func_00007CA8(void);
 s32 func_00007CA8_v100(s32 id, s32 stat);
 void func_00007CD0(void);
+s32 func_00007E38(s32 a, s32 b);
 s32 func_00007F24(s32, s32);
 s32 func_000080B8(s32 arg0);
+s32 func_000081EC(void *buf);
 s32 func_00008274(s32 arg0);
-s32 func_00008284(void);
+s32 func_00008284(); /* 1.00: (s32, s32 *) callback */
 s32 func_000082AC(void);
 s32 func_000082D4(void);
 s32 func_000082FC(void);
 s32 func_00008324(void);
 s32 func_0000834C(void);
+s32 func_00008374(void *p, s32 n, s32 a, s32 b);
+s32 func_00008410(s32 n, void *buf);
 s32 func_000084A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 func_000087C4(u32 *out);
 s32 func_0000888C(struct Unk_func_0000888C_0 *arg0, u8 *arg1);
 s32 func_00008958(struct Unk_func_00008958_0 *arg0, struct Unk_func_00008958_1 *arg1);
 s32 func_00008CA0(struct Unk_func_00008CA0_0 *arg0, struct Unk_func_00008CA0_1 *arg1);
@@ -307,12 +386,14 @@ M2C_UNK *func_00008E58(void);
 s32 func_00008EC4(void);
 M2C_UNK *func_00008FE8(void);
 M2C_UNK *func_000090AC(void);
+s32 func_000090CC(SceUmdDrive *drive);
 M2C_UNK *func_0000995C(void);
 s32 func_00009968(void);
 s32 func_00009970(void);
 s32 func_00009978(void);
 M2C_UNK *func_00009980(void);
 M2C_UNK *func_0000998C(void);
+void func_00009B70(u32 mask);
 s32 func_00009C3C(void);
 void func_00009C78(s32 arg0);
 void func_00009CA8(void);
@@ -336,6 +417,7 @@ s32 func_0000A484(void);
 s32 func_0000A574(void);
 s32 func_0000A5BC(void);
 s32 func_0000A604(void);
+s32 func_0000A630(s32 n, s32 a);
 void func_0000A64C(void);
 s32 func_0000A654(void);
 s32 func_0000A6CC(void);
@@ -423,30 +505,38 @@ s32 func_0000FD1C(void);
 void func_0000FD4C(s32 arg0);
 s32 func_0000FD80(void);
 s32 sceAtaAccessDataPort(SceAtaDrive *drive, u32 timeout, s32 mode, u32 size);
+s32 sceAtaAhbEnableIntr(u32 mask);
 s32 sceAtaCheckPacketCmdComplete(SceAtaDrive *drive, s32 a1);
 M2C_UNK sceAtaClearIntrStateFlag();
 M2C_UNK sceAtaDoSoftResetBit();
 s32 sceAtaExecPacketCmd(SceAtaDrive *drive, s32 a1, u32 byteLimit, s32 a3, s32 a4, s32 cmd, void *param);
 SceAtaDrive *sceAtaGetAtaDrive(s32 id);
 u32 sceAtaGetByteLimitCount(u32 size);
+s32 sceAtaGetIntrFlag(void);
 M2C_UNK sceAtaGetIntrStateFlag();
 s32 sceAtaIsDvdDrive();
 s32 sceAtaIsNormalDriveStat(s32 id);
 M2C_UNK sceAtaIsUmdDrive();
 M2C_UNK sceAtaSetIntrStateFlag();
 M2C_UNK sceAtaWaitBusBusyIE();
+s32 sceAta_driver_76C0923D(u32 *stat);
+void sceAta_driver_B5982381(void);
 M2C_UNK sceAta_driver_BE07B3A7();
+s32 sceAta_driver_E3E1EED7(s32 a);
 M2C_UNK sceClockgenLeptonClkDisable();
 s32 sceClockgenLeptonClkEnable();
 u32 sceGpioPortRead();
 M2C_UNK sceGpioSetIntrMode(M2C_UNK, M2C_UNK);
 s32 sceGpioSetPortMode(M2C_UNK, M2C_UNK);
+s32 sceIdStorageLookup(u16 key, u32 offset, void *buf, u32 len);
 s32 sceKernelAllocateFpl(s32, void *, void *);
 s32 sceKernelCancelAlarm(s32);
 s32 sceKernelCancelMutex(s32, s32, void *);
+s32 sceKernelChangeThreadPriority(SceUID thid, s32 prio);
 s32 sceKernelClearEventFlag(s32, u32);
 void sceKernelCpuResumeIntr(s32);
 s32 sceKernelCpuSuspendIntr(void);
+void sceKernelDcacheWritebackRange(const void *p, u32 size);
 s32 sceKernelDelayThread(u32);
 s32 sceKernelDeleteEventFlag(s32);
 s32 sceKernelDeleteSema(s32);
@@ -471,9 +561,11 @@ s32 sceKernelUnlockMutex(s32, s32);
 M2C_UNK sceKernelUnregisterSysEventHandler(M2C_UNK *);
 s32 sceKernelWaitEventFlag(s32, u32, s32, void *, void *);
 s32 sceKernelWaitSema(s32, s32, void *);
+s32 sceSTimerAlloc(void);
 M2C_UNK sceSTimerFree(s32);
 M2C_UNK sceSTimerResetCount(s32);
 M2C_UNK sceSTimerSetHandler(s32, s32, M2C_UNK *, M2C_UNK);
+s32 sceSTimerSetPrscl(s32 id, s32 num, s32 den);
 M2C_UNK sceSTimerStartCount(s32);
 M2C_UNK sceSTimerStopCount(s32);
 s32 sceSysconCtrlLeptonPower(M2C_UNK);
@@ -493,7 +585,7 @@ s32 sceUmdManGetErrorStatus(void);
 s32 sceUmdManGetFmtVersion(void);
 void sceUmdManGetIntrStateFlag(void);
 void sceUmdManGetMediaFormat(void);
-s32 sceUmdManGetPower(void);
+s32 sceUmdManGetPower(); /* 1.03 module_reboot_before passes 0 */
 s32 sceUmdManGetPowerOnOffStat(void);
 s32 sceUmdManGetProcessingTaskId(void);
 s32 sceUmdManGetQueueingTask(void);
@@ -505,17 +597,23 @@ void sceUmdManGpioIntrStop(void);
 void sceUmdManIsDvdDrive(void);
 void sceUmdManIsUmdDrive(void);
 void sceUmdManLPNAssertWakeup(void);
+s32 sceUmdManLPNCreateCmd(s32 cmd, SceUmdDrive *drive, void *param);
 M2C_UNK *sceUmdManLPNGetVersion(void);
 void sceUmdManLPNNegateWakeup(void);
 s32 sceUmdManLPNReadAlive(void);
 s32 sceUmdManLeptonAliveOnOff(void);
 s32 sceUmdManLeptonReset(void);
 void sceUmdManPollSema(void);
+s32 sceUmdManPowerOnOff(s32 a, s32 b);
 s32 sceUmdManProbeRemainIcache(SceUmdDrive *drive);
 s32 sceUmdManReset(void);
 s32 sceUmdManSPKCheckAuth(void);
+s32 sceUmdManSPKEndCmd(s32 n, void *reply, s32 a2);
 s32 *sceUmdManSPKGetMKI(void);
 s32 sceUmdManSPKRestart(s32);
+s32 sceUmdManSPKSetupCmd(s32 n, s32 size, void *buf);
+s32 sceUmdManSPKStartCmd(s32 n);
+s32 sceUmdManSPKStopCmd(void);
 void sceUmdManSetAlarm(u32 arg0);
 void sceUmdManSetCommandTimer(s32 arg0);
 void sceUmdManSetPowerOnOffStat(s32 arg0);
@@ -537,12 +635,13 @@ void sceUmdMan_driver_528503B3(void);
 void sceUmdMan_driver_5FB669CE(s32 arg0);
 s32 sceUmdMan_driver_65D0DEC6(void);
 void sceUmdMan_driver_7E2A680C(s32 arg0);
-s32 sceUmdMan_driver_815AA6D3(SceUmdDrive *drive);
+s32 sceUmdMan_driver_815AA6D3(); /* 1.00/1.02: (drive), 1.03: (drive, ret) */
 s32 sceUmdMan_driver_85AEA6C5(void);
 void sceUmdMan_driver_A869CAB3(void);
 s32 sceUmdMan_driver_C634697D(void);
 M2C_UNK sceUmdNegateLeptonWakeup();
 M2C_UNK sceUmdRegisterReplaceCallBack(void (*)(s32));
 s32 sceUmd_0F7E578A();
+s32 sceUmd_3CE40626(void);
 
 #endif
