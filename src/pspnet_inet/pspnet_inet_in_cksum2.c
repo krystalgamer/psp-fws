@@ -780,7 +780,7 @@ void in_pcbnotifyall(struct inpcbtable *table, struct in_addr faddr, s32 errno, 
     }
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00014480);
+INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", in_losing);
 #endif
 
 struct rtentry *in_pcbrtentry(struct inpcb *inp) {
@@ -2088,7 +2088,7 @@ s32 ip_setmoptions(s32 optname, struct ip_moptions **imop, struct mbuf *m) {
 #endif
 
 #if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00017DA0);
+INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", ip_setmoptions);
 #endif
 
 s32 ip_getmoptions(s32 optname, struct ip_moptions *imo, struct mbuf **mp) {

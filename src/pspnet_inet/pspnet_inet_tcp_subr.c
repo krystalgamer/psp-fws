@@ -1071,7 +1071,7 @@ struct tcpcb *tcp_timers(struct tcpcb *tp, s32 timer) {
         }
         if (tp->t_rxtshift > 12 / 4) {
             if (tp->t_inpcb)
-                func_00014480(tp->t_inpcb);
+                in_losing(tp->t_inpcb);
             tp->t_rttvar += (tp->t_srtt >> 3);
             tp->t_srtt = 0;
         }

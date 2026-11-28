@@ -333,7 +333,7 @@ s32 rt_timer_add(struct rtentry *rt, void (*func)(), struct rttimer_queue *queue
     return (0);
 }
 #else
-INCLUDE_ASM("nonmatchings/pspnet_inet_route", func_0000CD64);
+INCLUDE_ASM("nonmatchings/pspnet_inet_route", rt_timer_add);
 #endif
 
 void rt_timer_timer(void *arg) {
