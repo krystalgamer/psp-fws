@@ -156,7 +156,13 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002F434);
 
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002F508);
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002F584);
+#else
+s32 func_0002F584(s32 arg0, s32 arg1) {
+    return arg1 == (s32) &D_001704F0;
+}
+#endif
 
 s32 func_0002F598(s32 arg0, s32 arg1) {
     s32 var_a2;
@@ -212,7 +218,13 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002FB08);
 
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002FBD0);
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002FC40);
+#else
+s32 func_0002FC40(s32 arg0, s32 arg1) {
+    return arg1 == (s32) &D_001705A0;
+}
+#endif
 
 s32 func_0002FC54(s32 arg0, s32 arg1) {
     s32 var_a2;
@@ -353,7 +365,13 @@ void func_00031CC0(u32 arg0) {
     _Z11PSJS_Mallocj(arg0);
 }
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00031CDC);
+#else
+s32 func_00031CDC(s32 *arg0) {
+    return _Z9PSJS_FreePv(arg0);
+}
+#endif
 
 void func_00031CF8(u32 arg0) {
     _Z11PSJS_Mallocj(arg0);
