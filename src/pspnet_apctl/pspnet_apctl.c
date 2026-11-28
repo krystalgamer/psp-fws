@@ -66,9 +66,77 @@ void func_000000D8(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/pspnet_apctl", sceNetApctlTerm);
+#if FW_VERSION >= 282
+s32 func_00001A3C(void);
 
-INCLUDE_ASM("nonmatchings/pspnet_apctl", sceNetApctlAddHandler);
+s32 sceNetApctlTerm(void) {
+    s32 ret;
+
+    if (sceKernelCheckThreadStack() < 0x13F0) {
+        return 0x80410005;
+    }
+    if (D_00011DD0 == 0) {
+        return 0;
+    }
+    ret = func_00001A3C();
+    if (ret >= 0) {
+        D_00011DD0 = 0;
+    }
+    return ret;
+}
+#else
+s32 func_00001914(void);
+
+s32 sceNetApctlTerm(void) {
+    s32 ret;
+
+    if (sceKernelCheckThreadStack() < 0x13F0) {
+        return 0x80410005;
+    }
+    if (D_00011870 == 0) {
+        return 0;
+    }
+    ret = func_00001914();
+    if (ret >= 0) {
+        D_00011870 = 0;
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 282
+s32 func_00001B04(void *handler, void *arg, s32 *id, s32 type);
+
+s32 sceNetApctlAddHandler(void *handler, void *arg) {
+    s32 id;
+    s32 ret;
+
+    if (sceKernelCheckThreadStack() < 0x13E0) {
+        return 0x80410005;
+    }
+    if (D_00011DD0 == 0) {
+        return 0x80410A0D;
+    }
+    ret = func_00001B04(handler, arg, &id, 0);
+    return (ret < 0) ? ret : id;
+}
+#else
+s32 func_000019DC(void *handler, void *arg, s32 *id, s32 type);
+
+s32 sceNetApctlAddHandler(void *handler, void *arg) {
+    s32 id;
+    s32 ret;
+
+    if (sceKernelCheckThreadStack() < 0x13E0) {
+        return 0x80410005;
+    }
+    if (D_00011870 == 0) {
+        return 0x80410A0D;
+    }
+    ret = func_000019DC(handler, arg, &id, 0);
+    return (ret < 0) ? ret : id;
+}
+#endif
 #endif
 
 #if FW_VERSION == 150
@@ -108,7 +176,31 @@ s32 sceNetApctlAddHandler(void *arg0, void *arg1) {
 #endif
 
 #if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/pspnet_apctl", sceNetApctlDelHandler);
+#if FW_VERSION >= 282
+s32 func_00001C6C(s32 id, s32 type);
+
+s32 sceNetApctlDelHandler(s32 id) {
+    if (sceKernelCheckThreadStack() < 0X13F0) {
+        return 0x80410005;
+    }
+    if (D_00011DD0 == 0) {
+        return 0x80410A0D;
+    }
+    return func_00001C6C(id, 0);
+}
+#else
+s32 func_00001B44(s32 id, s32 type);
+
+s32 sceNetApctlDelHandler(s32 id) {
+    if (sceKernelCheckThreadStack() < 0X13F0) {
+        return 0x80410005;
+    }
+    if (D_00011870 == 0) {
+        return 0x80410A0D;
+    }
+    return func_00001B44(id, 0);
+}
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -118,9 +210,57 @@ s32 sceNetApctlDelHandler(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/pspnet_apctl", sceNetApctlConnect);
+#if FW_VERSION >= 282
+s32 func_00002204(s32 connIndex);
 
-INCLUDE_ASM("nonmatchings/pspnet_apctl", sceNetApctlDisconnect);
+s32 sceNetApctlConnect(s32 connIndex) {
+    if (sceKernelCheckThreadStack() < 0X13F0) {
+        return 0x80410005;
+    }
+    if (D_00011DD0 == 0) {
+        return 0x80410A0D;
+    }
+    return func_00002204(connIndex);
+}
+#else
+s32 func_00002024(s32 connIndex);
+
+s32 sceNetApctlConnect(s32 connIndex) {
+    if (sceKernelCheckThreadStack() < 0X13F0) {
+        return 0x80410005;
+    }
+    if (D_00011870 == 0) {
+        return 0x80410A0D;
+    }
+    return func_00002024(connIndex);
+}
+#endif
+
+#if FW_VERSION >= 282
+s32 func_0000228C(void);
+
+s32 sceNetApctlDisconnect(void) {
+    if (sceKernelCheckThreadStack() < 0X13F0) {
+        return 0x80410005;
+    }
+    if (D_00011DD0 == 0) {
+        return 0x80410A0D;
+    }
+    return func_0000228C();
+}
+#else
+s32 func_00000FD0(void);
+
+s32 sceNetApctlDisconnect(void) {
+    if (sceKernelCheckThreadStack() < 0X13F0) {
+        return 0x80410005;
+    }
+    if (D_00011870 == 0) {
+        return 0x80410A0D;
+    }
+    return func_00000FD0();
+}
+#endif
 #endif
 
 #if FW_VERSION < 150
@@ -422,7 +562,39 @@ s32 sceNetApctlGetState(s32 *state) {
 #endif
 
 #if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/pspnet_apctl", sceNetApctlAddInternalHandler);
+#if FW_VERSION >= 282
+s32 func_00001B04(void *handler, void *arg, s32 *id, s32 type);
+
+s32 sceNetApctlAddInternalHandler(void *handler, void *arg) {
+    s32 id;
+    s32 ret;
+
+    if (sceKernelCheckThreadStack() < 0x13E0) {
+        return 0x80410005;
+    }
+    if (D_00011DD0 == 0) {
+        return 0x80410A0D;
+    }
+    ret = func_00001B04(handler, arg, &id, 1);
+    return (ret < 0) ? ret : id;
+}
+#else
+s32 func_000019DC(void *handler, void *arg, s32 *id, s32 type);
+
+s32 sceNetApctlAddInternalHandler(void *handler, void *arg) {
+    s32 id;
+    s32 ret;
+
+    if (sceKernelCheckThreadStack() < 0x13E0) {
+        return 0x80410005;
+    }
+    if (D_00011870 == 0) {
+        return 0x80410A0D;
+    }
+    ret = func_000019DC(handler, arg, &id, 1);
+    return (ret < 0) ? ret : id;
+}
+#endif
 #endif
 
 #if FW_VERSION == 150
@@ -449,7 +621,31 @@ s32 sceNetApctlAddInternalHandler(void *arg0, void *arg1) {
 #endif
 
 #if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/pspnet_apctl", sceNetApctlDelInternalHandler);
+#if FW_VERSION >= 282
+s32 func_00001C6C(s32 id, s32 type);
+
+s32 sceNetApctlDelInternalHandler(s32 id) {
+    if (sceKernelCheckThreadStack() < 0X13F0) {
+        return 0x80410005;
+    }
+    if (D_00011DD0 == 0) {
+        return 0x80410A0D;
+    }
+    return func_00001C6C(id, 1);
+}
+#else
+s32 func_00001B44(s32 id, s32 type);
+
+s32 sceNetApctlDelInternalHandler(s32 id) {
+    if (sceKernelCheckThreadStack() < 0X13F0) {
+        return 0x80410005;
+    }
+    if (D_00011870 == 0) {
+        return 0x80410A0D;
+    }
+    return func_00001B44(id, 1);
+}
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -589,9 +785,65 @@ s32 sceNetApctlGetBSSDescEntryUser(s32 index, s32 code, void *info) {
 #endif
 
 #if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/pspnet_apctl", sceNetApctlAddInternal03Handler);
+#if FW_VERSION >= 282
+s32 func_00001B04(void *handler, void *arg, s32 *id, s32 type);
 
-INCLUDE_ASM("nonmatchings/pspnet_apctl", sceNetApctlDelInternal03Handler);
+s32 sceNetApctlAddInternal03Handler(void *handler, void *arg) {
+    s32 id;
+    s32 ret;
+
+    if (sceKernelCheckThreadStack() < 0x13E0) {
+        return 0x80410005;
+    }
+    if (D_00011DD0 == 0) {
+        return 0x80410A0D;
+    }
+    ret = func_00001B04(handler, arg, &id, 2);
+    return (ret < 0) ? ret : id;
+}
+#else
+s32 func_000019DC(void *handler, void *arg, s32 *id, s32 type);
+
+s32 sceNetApctlAddInternal03Handler(void *handler, void *arg) {
+    s32 id;
+    s32 ret;
+
+    if (sceKernelCheckThreadStack() < 0x13E0) {
+        return 0x80410005;
+    }
+    if (D_00011870 == 0) {
+        return 0x80410A0D;
+    }
+    ret = func_000019DC(handler, arg, &id, 2);
+    return (ret < 0) ? ret : id;
+}
+#endif
+
+#if FW_VERSION >= 282
+s32 func_00001C6C(s32 id, s32 type);
+
+s32 sceNetApctlDelInternal03Handler(s32 id) {
+    if (sceKernelCheckThreadStack() < 0X13F0) {
+        return 0x80410005;
+    }
+    if (D_00011DD0 == 0) {
+        return 0x80410A0D;
+    }
+    return func_00001C6C(id, 2);
+}
+#else
+s32 func_00001B44(s32 id, s32 type);
+
+s32 sceNetApctlDelInternal03Handler(s32 id) {
+    if (sceKernelCheckThreadStack() < 0X13F0) {
+        return 0x80410005;
+    }
+    if (D_00011870 == 0) {
+        return 0x80410A0D;
+    }
+    return func_00001B44(id, 2);
+}
+#endif
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
