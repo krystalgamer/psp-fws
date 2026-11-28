@@ -10,7 +10,15 @@ INCLUDE_ASM("nonmatchings/camera_plugin", func_00000024);
 
 INCLUDE_ASM("nonmatchings/camera_plugin", func_000000AC);
 
+#if FW_VERSION >= 301
 INCLUDE_ASM("nonmatchings/camera_plugin", module_start);
+#else
+s32 module_start(s32 arg0, s32 *arg1) {
+    func_00000000();
+    func_0000015C(*arg1);
+    return 0;
+}
+#endif
 
 s32 module_stop(void) {
     func_0002014C();

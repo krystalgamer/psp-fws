@@ -1759,15 +1759,49 @@ void func_00018878(void) {
 s32 func_00018894(void) {
     return 0x46;
 }
+#endif
 
+#if FW_VERSION >= 301 && FW_VERSION < 330
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_0001889C);
+#endif
 
+#if FW_VERSION == 300
+void func_0001889C(M2C_UNK **arg0) {
+    *arg0 = &D_00022C80;
+}
+#endif
+
+#if FW_VERSION >= 301 && FW_VERSION < 330
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_000188AC);
+#endif
 
+#if FW_VERSION == 300
+void func_000188AC(M2C_UNK **arg0) {
+    *arg0 = &D_00022C80;
+}
+#endif
+
+#if FW_VERSION >= 301 && FW_VERSION < 330
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_000188BC);
+#endif
 
+#if FW_VERSION == 300
+void func_000188BC(s32 **arg0) {
+    *arg0 = &D_00022C20;
+}
+#endif
+
+#if FW_VERSION >= 301 && FW_VERSION < 330
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_000188CC);
+#endif
 
+#if FW_VERSION == 300
+void func_000188CC(s32 **arg0) {
+    *arg0 = &D_00022C20;
+}
+#endif
+
+#if FW_VERSION < 330
 void func_000188DC(M2C_UNK **arg0) {
     *arg0 = &D_00022C20;
     _ZdlPv(arg0);
@@ -1791,15 +1825,49 @@ s32 func_00018968(void) {
 s32 func_00018970(void) {
     return 0;
 }
+#endif
 
+#if FW_VERSION >= 301 && FW_VERSION < 330
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_00018978);
+#endif
 
+#if FW_VERSION == 300
+void func_00018978(M2C_UNK **arg0) {
+    *arg0 = &D_00022CE0;
+}
+#endif
+
+#if FW_VERSION >= 301 && FW_VERSION < 330
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_00018988);
+#endif
 
+#if FW_VERSION == 300
+void func_00018988(M2C_UNK **arg0) {
+    *arg0 = &D_00022CE0;
+}
+#endif
+
+#if FW_VERSION >= 301 && FW_VERSION < 330
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_00018998);
+#endif
 
+#if FW_VERSION == 300
+void func_00018998(s32 **arg0) {
+    *arg0 = &D_00022C20;
+}
+#endif
+
+#if FW_VERSION >= 301 && FW_VERSION < 330
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_000189A8);
+#endif
 
+#if FW_VERSION == 300
+void func_000189A8(s32 **arg0) {
+    *arg0 = &D_00022C20;
+}
+#endif
+
+#if FW_VERSION < 330
 void func_000189B8(M2C_UNK **arg0) {
     *arg0 = &D_00022C20;
     _ZdlPv(arg0);
