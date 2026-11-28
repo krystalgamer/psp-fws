@@ -197,18 +197,6 @@ typedef struct {
     u8 unk6; /* 0x6 */
 } SceUmdReportCacheCmd;
 
-/* SCE assert: Kprintf(fmt, __FILE__, __FUNCTION__, __LINE__) */
-#define UMD9660_ASSERT(cond, fmt, file, func, line) \
-    do { \
-        const char *_file = (file); \
-        const char *_func = (func); \
-        s32 _ok = (cond); \
-        if (!_ok) { \
-            Kprintf((fmt), _file, _func, (line)); \
-            sceKernelAssert(_ok, 0); \
-        } \
-    } while (0)
-
 /* per-version constant (assert line numbers) for 1.00, 1.02, 1.03, 1.50/1.51, 1.52 */
 #if FW_VERSION == 100
 #define UMD9660_V(v100, v102, v103, v150, v152) (v100)

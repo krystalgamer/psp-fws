@@ -6,6 +6,29 @@
 #include "common.h"
 #include "umd9660_decls.h"
 
+/* SCE assert helpers, one per original source file: the inlined __FILE__/__FUNCTION__ arguments
+   end up in callee-saved registers loaded in the prologue. */
+static inline void umd9660Assert(s32 ok, const char *file, const char *func, s32 line) {
+    if (!ok) {
+        Kprintf(D_00005A70, file, func, line);
+        sceKernelAssert(ok, 0);
+    }
+}
+
+static inline void umdifAssert(s32 ok, const char *file, const char *func, s32 line) {
+    if (!ok) {
+        Kprintf("Assertion failed at %s:%s:%04d\n", file, func, line);
+        sceKernelAssert(ok, 0);
+    }
+}
+
+static inline void fordvdAssert(s32 ok, const char *file, const char *func, s32 line) {
+    if (!ok) {
+        Kprintf(D_00005C14, file, func, line);
+        sceKernelAssert(ok, 0);
+    }
+}
+
 /* 2.01 moved the errno codes to the newlib numbering */
 
 #if FW_VERSION >= 201
@@ -117,8 +140,8 @@ INCLUDE_RODATA("nonmatchings/umd9660", D_00005AFC);
 #if FW_VERSION < 201
 SceOff umd9660_lseek(SceIoIob *iob, SceOff ofs, s32 whence) {
     SceOff ret;
-    UMD9660_ASSERT(iob != NULL, D_00005A70, D_00005AFC, "umd9660_lseek", UMD9660_V(0x1B3, 0x1B3, 0x1B3, 0x124, 0x125));
-    UMD9660_ASSERT(iob->i_private != NULL, D_00005A70, D_00005AFC, "umd9660_lseek", UMD9660_V(0x1B4, 0x1B4, 0x1B4, 0x125, 0x126));
+    umd9660Assert(iob != NULL, D_00005AFC, "umd9660_lseek", UMD9660_V(0x1B3, 0x1B3, 0x1B3, 0x124, 0x125));
+    umd9660Assert(iob->i_private != NULL, D_00005AFC, "umd9660_lseek", UMD9660_V(0x1B4, 0x1B4, 0x1B4, 0x125, 0x126));
     if (iob == NULL) {
         return 0x80010016;
     }
@@ -134,7 +157,7 @@ INCLUDE_RODATA("nonmatchings/umd9660", D_00005A70);
 
 s32 umd9660_close(SceIoIob *iob) {
     s32 ret;
-    UMD9660_ASSERT(iob != NULL, D_00005A70, D_00005AFC, "umd9660_close", UMD9660_V(0x1D5, 0x1D5, 0x1D5, 0x145, 0x146));
+    umd9660Assert(iob != NULL, D_00005AFC, "umd9660_close", UMD9660_V(0x1D5, 0x1D5, 0x1D5, 0x145, 0x146));
     ret = 0x80010016;
     if (iob != NULL) {
         ret = func_00003D28(iob);
@@ -151,10 +174,10 @@ s32 umd9660_read(SceIoIob *iob, void *buf, SceSize cnt) {
     SceUmd9660File *file = iob->i_private;
     SceUmdLbnParam param;
     s32 ret;
-    UMD9660_ASSERT(cnt != 0, D_00005A70, D_00005AFC, "umd9660_read", 0x1FF);
-    UMD9660_ASSERT(iob != NULL, D_00005A70, D_00005AFC, "umd9660_read", 0x200);
-    UMD9660_ASSERT(buf != NULL, D_00005A70, D_00005AFC, "umd9660_read", 0x201);
-    UMD9660_ASSERT(file != NULL, D_00005A70, D_00005AFC, "umd9660_read", 0x202);
+    umd9660Assert(cnt != 0, D_00005AFC, "umd9660_read", 0x1FF);
+    umd9660Assert(iob != NULL, D_00005AFC, "umd9660_read", 0x200);
+    umd9660Assert(buf != NULL, D_00005AFC, "umd9660_read", 0x201);
+    umd9660Assert(file != NULL, D_00005AFC, "umd9660_read", 0x202);
     if (iob == NULL || file == NULL || file->drive == NULL) {
         return 0x80010002;
     }
@@ -196,7 +219,7 @@ INCLUDE_ASM("nonmatchings/umd9660", umd9660_read);
 #if FW_VERSION < 201
 s32 umd9660_exit(void *dev) {
     s32 ret = 0;
-    UMD9660_ASSERT(dev != NULL, D_00005A70, D_00005AFC, "umd9660_exit", UMD9660_V(0x275, 0x280, 0x27F, 0x1FD, 0x1FE));
+    umd9660Assert(dev != NULL, D_00005AFC, "umd9660_exit", UMD9660_V(0x275, 0x280, 0x27F, 0x1FD, 0x1FE));
     if (dev == NULL) {
         return 0x80010016;
     }
@@ -232,7 +255,7 @@ s32 umd9660_devctl(SceIoIob *iob, const char *name, s32 cmd, void *indata, SceSi
     char devname[0x20];
     s32 ret;
     s32 res;
-    UMD9660_ASSERT(iob != NULL, D_00005A70, D_00005AFC, "umd9660_devctl", UMD9660_V(0x49E, 0x4AB, 0x4B8, 0x44C, 0x44D));
+    umd9660Assert(iob != NULL, D_00005AFC, "umd9660_devctl", UMD9660_V(0x49E, 0x4AB, 0x4B8, 0x44C, 0x44D));
     drive = sceUmd9660GetDrive(iob->i_unit);
     res = 0x80010016;
     ret = 0x80010013;
@@ -351,7 +374,7 @@ s32 module_start(void) {
 #if FW_VERSION < 201
 s32 umd9660_init(void *dev) {
     s32 ret;
-    UMD9660_ASSERT(dev != NULL, D_00005A70, D_00005AFC, "umd9660_init", UMD9660_V(0x252, 0x25D, 0x25C, 0x1DA, 0x1DB));
+    umd9660Assert(dev != NULL, D_00005AFC, "umd9660_init", UMD9660_V(0x252, 0x25D, 0x25C, 0x1DA, 0x1DB));
     if (dev == NULL) {
         return 0x80010016;
     }
@@ -398,27 +421,27 @@ s32 umd9660_exec_devctl(SceIoIob *iob, const char *name, s32 cmd, void *indata, 
     SceUmd9660DevctlArgs args;
     s32 val;
     s32 ret = 0;
-    UMD9660_ASSERT(cmd >= 0, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x345, 0x350, 0x34F, 0x2E3, 0x2E4));
-    UMD9660_ASSERT(iob != NULL, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x346, 0x351, 0x350, 0x2E4, 0x2E5));
+    umd9660Assert(cmd >= 0, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x345, 0x350, 0x34F, 0x2E3, 0x2E4));
+    umd9660Assert(iob != NULL, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x346, 0x351, 0x350, 0x2E4, 0x2E5));
     if (iob == NULL || cmd < 0) {
         return 0x80010016;
     }
     drive = sceUmd9660GetDrive(iob->i_unit);
     switch (cmd) {
     case 0x1F21011:
-        UMD9660_ASSERT(outdata != NULL, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x352, 0x35D, 0x35C, 0x2F0, 0x2F1));
-        UMD9660_ASSERT(outlen >= 0x10, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x353, 0x35E, 0x35D, 0x2F1, 0x2F2));
+        umd9660Assert(outdata != NULL, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x352, 0x35D, 0x35C, 0x2F0, 0x2F1));
+        umd9660Assert(outlen >= 0x10, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x353, 0x35E, 0x35D, 0x2F1, 0x2F2));
         ret = func_00003C8C(drive, outdata);
         break;
     case 0x1F20002:
-        UMD9660_ASSERT(outdata != NULL, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x35C, 0x367, 0x366, 0x2FA, 0x2FB));
-        UMD9660_ASSERT(outlen >= 4, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x35D, 0x368, 0x367, 0x2FB, 0x2FC));
+        umd9660Assert(outdata != NULL, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x35C, 0x367, 0x366, 0x2FA, 0x2FB));
+        umd9660Assert(outlen >= 4, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x35D, 0x368, 0x367, 0x2FB, 0x2FC));
         *(s32 *)outdata = func_0000420C();
         break;
     case 0x1E380C0:
-        UMD9660_ASSERT(outlen != 0, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x369, 0x374, 0x373, 0x307, 0x308));
-        UMD9660_ASSERT(indata != NULL, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x36A, 0x375, 0x374, 0x308, 0x309));
-        UMD9660_ASSERT(outdata != NULL, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x36B, 0x376, 0x375, 0x309, 0x30A));
+        umd9660Assert(outlen != 0, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x369, 0x374, 0x373, 0x307, 0x308));
+        umd9660Assert(indata != NULL, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x36A, 0x375, 0x374, 0x308, 0x309));
+        umd9660Assert(outdata != NULL, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x36B, 0x376, 0x375, 0x309, 0x30A));
         args.iob = iob;
         args.name = name;
         args.cmd = cmd;
@@ -430,25 +453,25 @@ s32 umd9660_exec_devctl(SceIoIob *iob, const char *name, s32 cmd, void *indata, 
         ret = sceKernelExtendKernelStack(0x1000, func_000013F4, &args);
         break;
     case 0x1F200A1:
-        UMD9660_ASSERT(outlen != 0, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x37A, 0x385, 0x384, 0x318, 0x319));
-        UMD9660_ASSERT(indata != NULL, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x37B, 0x386, 0x385, 0x319, 0x31A));
-        UMD9660_ASSERT(outdata != NULL, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x37C, 0x387, 0x386, 0x31A, 0x31B));
+        umd9660Assert(outlen != 0, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x37A, 0x385, 0x384, 0x318, 0x319));
+        umd9660Assert(indata != NULL, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x37B, 0x386, 0x385, 0x319, 0x31A));
+        umd9660Assert(outdata != NULL, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x37C, 0x387, 0x386, 0x31A, 0x31B));
         ret = func_00003FC0(drive, outdata, indata);
         break;
     case 0x1F200A2:
-        UMD9660_ASSERT(outlen != 0, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x382, 0x38D, 0x38C, 0x320, 0x321));
-        UMD9660_ASSERT(indata != NULL, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x383, 0x38E, 0x38D, 0x321, 0x322));
-        UMD9660_ASSERT(outdata != NULL, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x384, 0x38F, 0x38E, 0x322, 0x323));
+        umd9660Assert(outlen != 0, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x382, 0x38D, 0x38C, 0x320, 0x321));
+        umd9660Assert(indata != NULL, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x383, 0x38E, 0x38D, 0x321, 0x322));
+        umd9660Assert(outdata != NULL, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x384, 0x38F, 0x38E, 0x322, 0x323));
         ret = func_00004004(drive, outdata, outlen, indata);
         break;
     case 0x1E180C1:
-        UMD9660_ASSERT(indata != NULL, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x389, 0x394, 0x393, 0x327, 0x328));
-        UMD9660_ASSERT(inlen >= 0x1C, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x38A, 0x395, 0x394, 0x328, 0x329));
+        umd9660Assert(indata != NULL, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x389, 0x394, 0x393, 0x327, 0x328));
+        umd9660Assert(inlen >= 0x1C, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x38A, 0x395, 0x394, 0x328, 0x329));
         ret = func_00003818(drive, indata);
         break;
     case 0x1E38012:
-        UMD9660_ASSERT(outdata != NULL, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x390, 0x39B, 0x39A, 0x32E, 0x32F));
-        UMD9660_ASSERT(outlen >= sizeof(SceUmd9660DiscInfo), D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x391, 0x39C, 0x39B, 0x32F, 0x330));
+        umd9660Assert(outdata != NULL, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x390, 0x39B, 0x39A, 0x32E, 0x32F));
+        umd9660Assert(outlen >= sizeof(SceUmd9660DiscInfo), D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x391, 0x39C, 0x39B, 0x32F, 0x330));
         if (outdata == NULL || outlen < sizeof(SceUmd9660DiscInfo)) {
             return 0x80010016;
         }
@@ -456,90 +479,90 @@ s32 umd9660_exec_devctl(SceIoIob *iob, const char *name, s32 cmd, void *indata, 
         *(SceUmd9660DiscInfo *)outdata = drive->disc;
         break;
     case 0x1E18021:
-        UMD9660_ASSERT(indata != NULL, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x3A1, 0x3AC, 0x3AB, 0x33F, 0x340));
-        UMD9660_ASSERT(inlen >= 4, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x3A2, 0x3AD, 0x3AC, 0x340, 0x341));
+        umd9660Assert(indata != NULL, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x3A1, 0x3AC, 0x3AB, 0x33F, 0x340));
+        umd9660Assert(inlen >= 4, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x3A2, 0x3AD, 0x3AC, 0x340, 0x341));
         ret = func_000040C8(drive, indata, inlen);
         break;
     case 0x1E18024:
-        UMD9660_ASSERT(indata != NULL, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x3AF, 0x3BA, 0x3B9, 0x34D, 0x34E));
-        UMD9660_ASSERT(inlen >= 0x14, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x3B0, 0x3BB, 0x3BA, 0x34E, 0x34F));
+        umd9660Assert(indata != NULL, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x3AF, 0x3BA, 0x3B9, 0x34D, 0x34E));
+        umd9660Assert(inlen >= 0x14, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x3B0, 0x3BB, 0x3BA, 0x34E, 0x34F));
         ret = func_00002CE4(drive, indata, inlen);
         break;
     case 0x1F200A4:
-        UMD9660_ASSERT(outdata != NULL, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x3B6, 0x3C1, 0x3C0, 0x354, 0x355));
-        UMD9660_ASSERT(outlen == 4, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x3B7, 0x3C2, 0x3C1, 0x355, 0x356));
+        umd9660Assert(outdata != NULL, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x3B6, 0x3C1, 0x3C0, 0x354, 0x355));
+        umd9660Assert(outlen == 4, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x3B7, 0x3C2, 0x3C1, 0x355, 0x356));
         if (drive == NULL || drive->umdDrive == NULL) {
             return 0x80010016;
         }
         *(s32 *)outdata = func_0000434C(drive);
         break;
     case 0x1F200A0:
-        UMD9660_ASSERT(outdata != NULL, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x3C4, 0x3CF, 0x3CE, 0x362, 0x363));
-        UMD9660_ASSERT(outlen >= 4, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x3C5, 0x3D0, 0x3CF, 0x363, 0x364));
+        umd9660Assert(outdata != NULL, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x3C4, 0x3CF, 0x3CE, 0x362, 0x363));
+        umd9660Assert(outlen >= 4, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x3C5, 0x3D0, 0x3CF, 0x363, 0x364));
         ret = func_00003DEC(drive, outdata, outlen);
         break;
     case 0x1F20001:
-        UMD9660_ASSERT(outdata != NULL, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x3CB, 0x3D6, 0x3D5, 0x369, 0x36A));
-        UMD9660_ASSERT(outlen >= 8, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x3CC, 0x3D7, 0x3D6, 0x36A, 0x36B));
+        umd9660Assert(outdata != NULL, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x3CB, 0x3D6, 0x3D5, 0x369, 0x36A));
+        umd9660Assert(outlen >= 8, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x3CC, 0x3D7, 0x3D6, 0x36A, 0x36B));
         if (outdata == NULL || outlen < 8) {
             return 0x80010016;
         }
         ret = func_00004250(outdata);
         break;
     case 0x1E280DA:
-        UMD9660_ASSERT(outdata != NULL, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x3DB, 0x3E6, 0x3E5, 0x379, 0x37A));
-        UMD9660_ASSERT(outlen >= 0x10, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x3DC, 0x3E7, 0x3E6, 0x37A, 0x37B));
+        umd9660Assert(outdata != NULL, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x3DB, 0x3E6, 0x3E5, 0x379, 0x37A));
+        umd9660Assert(outlen >= 0x10, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x3DC, 0x3E7, 0x3E6, 0x37A, 0x37B));
         if (outdata == NULL || outlen < 0x10) {
             return 0x80010016;
         }
         ret = func_000042A8(outdata);
         break;
     case 0x1F200A5:
-        UMD9660_ASSERT(outdata != NULL, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x3E9, 0x3F4, 0x3F3, 0x387, 0x388));
-        UMD9660_ASSERT(outlen == 4, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x3EA, 0x3F5, 0x3F4, 0x388, 0x389));
+        umd9660Assert(outdata != NULL, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x3E9, 0x3F4, 0x3F3, 0x387, 0x388));
+        umd9660Assert(outlen == 4, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x3EA, 0x3F5, 0x3F4, 0x388, 0x389));
         if (outdata == NULL || outlen < 4) {
             return 0x80010016;
         }
         *(s32 *)outdata = func_000037AC(drive);
         break;
     case 0x1F20014:
-        UMD9660_ASSERT(outlen != 0, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x3F7, 0x402, 0x401, 0x395, 0x396));
-        UMD9660_ASSERT(outdata != NULL, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x3F8, 0x403, 0x402, 0x396, 0x397));
+        umd9660Assert(outlen != 0, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x3F7, 0x402, 0x401, 0x395, 0x396));
+        umd9660Assert(outdata != NULL, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x3F8, 0x403, 0x402, 0x396, 0x397));
         if (outdata == NULL || outlen == 0) {
             return 0x80010016;
         }
         ret = func_00003F3C(drive, outlen, outdata);
         break;
     case 0x1E180D0:
-        UMD9660_ASSERT(outdata != NULL, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x405, 0x410, 0x40F, 0x3A3, 0x3A4));
-        UMD9660_ASSERT(outlen >= 4, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x406, 0x411, 0x410, 0x3A4, 0x3A5));
+        umd9660Assert(outdata != NULL, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x405, 0x410, 0x40F, 0x3A3, 0x3A4));
+        umd9660Assert(outlen >= 4, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x406, 0x411, 0x410, 0x3A4, 0x3A5));
         ret = func_000038F0(drive, *(s32 *)outdata);
         break;
     case 0x1E280D1:
-        UMD9660_ASSERT(outdata != NULL, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x411, 0x41C, 0x41B, 0x3AF, 0x3B0));
-        UMD9660_ASSERT(outlen >= 0x18, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x412, 0x41D, 0x41C, 0x3B0, 0x3B1));
+        umd9660Assert(outdata != NULL, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x411, 0x41C, 0x41B, 0x3AF, 0x3B0));
+        umd9660Assert(outlen >= 0x18, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x412, 0x41D, 0x41C, 0x3B0, 0x3B1));
         ret = func_0000397C(drive, outdata);
         break;
     case 0x1E180D3:
-        UMD9660_ASSERT(indata != NULL, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x41B, 0x426, 0x425, 0x3B9, 0x3BA));
-        UMD9660_ASSERT(inlen >= 0x18, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x41C, 0x427, 0x426, 0x3BA, 0x3BB));
+        umd9660Assert(indata != NULL, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x41B, 0x426, 0x425, 0x3B9, 0x3BA));
+        umd9660Assert(inlen >= 0x18, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x41C, 0x427, 0x426, 0x3BA, 0x3BB));
         ret = func_00003AF8(drive, indata);
         break;
     case 0x1E280D2:
-        UMD9660_ASSERT(indata != NULL, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x424, 0x42F, 0x42E, 0x3C2, 0x3C3));
-        UMD9660_ASSERT(outdata != NULL, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x425, 0x430, 0x42F, 0x3C3, 0x3C4));
-        UMD9660_ASSERT(inlen >= 8, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x426, 0x431, 0x430, 0x3C4, 0x3C5));
-        UMD9660_ASSERT(outlen >= 0x1C, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x427, 0x432, 0x431, 0x3C5, 0x3C6));
+        umd9660Assert(indata != NULL, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x424, 0x42F, 0x42E, 0x3C2, 0x3C3));
+        umd9660Assert(outdata != NULL, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x425, 0x430, 0x42F, 0x3C3, 0x3C4));
+        umd9660Assert(inlen >= 8, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x426, 0x431, 0x430, 0x3C4, 0x3C5));
+        umd9660Assert(outlen >= 0x1C, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x427, 0x432, 0x431, 0x3C5, 0x3C6));
         ret = func_000036C4(drive, indata, outdata);
         break;
     case 0x1F000A3:
 #if FW_VERSION == 100
-        UMD9660_ASSERT(outdata != NULL, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x42D, 0x438, 0x437, 0x3CB, 0x3CC));
-        UMD9660_ASSERT(outlen >= 4, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x42E, 0x439, 0x438, 0x3CC, 0x3CD));
+        umd9660Assert(outdata != NULL, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x42D, 0x438, 0x437, 0x3CB, 0x3CC));
+        umd9660Assert(outlen >= 4, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x42E, 0x439, 0x438, 0x3CC, 0x3CD));
         ret = func_00003A74(drive, *(s32 *)outdata);
 #else
-        UMD9660_ASSERT(indata != NULL, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x42D, 0x438, 0x437, 0x3CB, 0x3CC));
-        UMD9660_ASSERT(inlen >= 4, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x42E, 0x439, 0x438, 0x3CC, 0x3CD));
+        umd9660Assert(indata != NULL, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x42D, 0x438, 0x437, 0x3CB, 0x3CC));
+        umd9660Assert(inlen >= 4, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x42E, 0x439, 0x438, 0x3CC, 0x3CD));
         ret = func_00003A74(drive, *(s32 *)indata);
 #endif
         break;
@@ -563,23 +586,23 @@ s32 umd9660_exec_devctl(SceIoIob *iob, const char *name, s32 cmd, void *indata, 
         ret = func_000040A4(drive);
         break;
     case 0x1E180D6:
-        UMD9660_ASSERT(indata != NULL, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x44D, 0x45A, 0x459, 0x3ED, 0x3EE));
-        UMD9660_ASSERT(inlen >= 0x1C, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x44E, 0x45B, 0x45A, 0x3EE, 0x3EF));
+        umd9660Assert(indata != NULL, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x44D, 0x45A, 0x459, 0x3ED, 0x3EE));
+        umd9660Assert(inlen >= 0x1C, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x44E, 0x45B, 0x45A, 0x3EE, 0x3EF));
         ret = func_00004358(drive, ((u32 *)indata)[3], ((u32 *)indata)[4], ((u32 *)indata)[5]);
         break;
     case 0x1E280D9:
-        UMD9660_ASSERT(outdata != NULL, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x464, 0x471, 0x470, 0x404, 0x405));
-        UMD9660_ASSERT(outlen >= 0x10, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x465, 0x472, 0x471, 0x405, 0x406));
+        umd9660Assert(outdata != NULL, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x464, 0x471, 0x470, 0x404, 0x405));
+        umd9660Assert(outlen >= 0x10, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x465, 0x472, 0x471, 0x405, 0x406));
         ret = func_00003E54(drive, outdata);
         break;
     case 0x1E18030:
-        UMD9660_ASSERT(indata != NULL, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x46D, 0x47A, 0x479, 0x40D, 0x40E));
-        UMD9660_ASSERT(inlen >= 0x10, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x46E, 0x47B, 0x47A, 0x40E, 0x40F));
+        umd9660Assert(indata != NULL, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x46D, 0x47A, 0x479, 0x40D, 0x40E));
+        umd9660Assert(inlen >= 0x10, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x46E, 0x47B, 0x47A, 0x40E, 0x40F));
         ret = func_00004124(drive, indata);
         break;
     case 0x1E38031:
-        UMD9660_ASSERT(indata != NULL, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x476, 0x483, 0x482, 0x416, 0x417));
-        UMD9660_ASSERT(inlen >= 4, D_00005A70, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x477, 0x484, 0x483, 0x417, 0x418));
+        umd9660Assert(indata != NULL, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x476, 0x483, 0x482, 0x416, 0x417));
+        umd9660Assert(inlen >= 4, D_00005AFC, "umd9660_exec_devctl", UMD9660_V(0x477, 0x484, 0x483, 0x417, 0x418));
         ret = func_000044C0(drive, *(s32 *)indata);
         break;
     case 0x1E28013:
@@ -2029,7 +2052,7 @@ INCLUDE_ASM("nonmatchings/umd9660", func_00003D24);
 s32 umd9660_release_devfd(SceIoIob *iob) {
     s32 ret = 0;
     s32 i;
-    UMD9660_ASSERT(iob != NULL, "Assertion failed at %s:%s:%04d\n", "umdif.c", "umd9660_release_devfd", UMD9660_V(0x2E3, 0x2E3, 0x2F0, 0x30F, 0x30E));
+    umdifAssert(iob != NULL, "umdif.c", "umd9660_release_devfd", UMD9660_V(0x2E3, 0x2E3, 0x2F0, 0x30F, 0x30E));
     sceKernelWaitSema(D_00005D90.semaId, 1, NULL);
     if (iob == NULL) {
         sceKernelSignalSema(D_00005D90.semaId, 1);
@@ -2116,8 +2139,8 @@ INCLUDE_RODATA("nonmatchings/umd9660", D_00005BF0);
 #if FW_VERSION < 201
 s32 sceUmd9660ReadPvd4DVD(const char *name, SceUmdLbnParam *param) {
     s32 ret;
-    UMD9660_ASSERT(param != NULL, D_00005C14, D_00005BF0, "sceUmd9660ReadPvd4DVD", UMD9660_V(0x78, 0x8C, 0x8C, 0x98, 0x9D));
-    UMD9660_ASSERT(name != NULL, D_00005C14, D_00005BF0, "sceUmd9660ReadPvd4DVD", UMD9660_V(0x79, 0x8D, 0x8D, 0x99, 0x9E));
+    fordvdAssert(param != NULL, D_00005BF0, "sceUmd9660ReadPvd4DVD", UMD9660_V(0x78, 0x8C, 0x8C, 0x98, 0x9D));
+    fordvdAssert(name != NULL, D_00005BF0, "sceUmd9660ReadPvd4DVD", UMD9660_V(0x79, 0x8D, 0x8D, 0x99, 0x9E));
     if (name == NULL || param == NULL) {
         return 0x80010016;
     }
@@ -2186,8 +2209,8 @@ INCLUDE_ASM("nonmatchings/umd9660", func_00004240);
 #if FW_VERSION < 152
 s32 sceUmd9660ReadRootDir4DVD(const char *name, SceUmdLbnParam *param) {
     s32 ret;
-    UMD9660_ASSERT(param != NULL, D_00005C14, D_00005BF0, "sceUmd9660ReadRootDir4DVD", UMD9660_V(0xDC, 0xF0, 0xF0, 0xFC, 0x101));
-    UMD9660_ASSERT(name != NULL, D_00005C14, D_00005BF0, "sceUmd9660ReadRootDir4DVD", UMD9660_V(0xDD, 0xF1, 0xF1, 0xFD, 0x102));
+    fordvdAssert(param != NULL, D_00005BF0, "sceUmd9660ReadRootDir4DVD", UMD9660_V(0xDC, 0xF0, 0xF0, 0xFC, 0x101));
+    fordvdAssert(name != NULL, D_00005BF0, "sceUmd9660ReadRootDir4DVD", UMD9660_V(0xDD, 0xF1, 0xF1, 0xFD, 0x102));
     if (name == NULL || param == NULL) {
         return 0x80010016;
     }
