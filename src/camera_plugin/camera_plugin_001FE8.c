@@ -43,7 +43,7 @@ INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_00002090);
 s32 func_00002090(void) {
     s32 var_v1;
 
-    _ZN3vsh12BusyIcon_IncEv();
+    vsh::BusyIcon_Inc();
     var_v1 = 1;
     if (func_0000C09C() < 0) {
         func_00002574();
@@ -73,7 +73,7 @@ s32 func_00002090(void) {
 
 #if FW_VERSION < 330
 void func_000020E8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    _ZN3vsh12BusyIcon_DecEv();
+    vsh::BusyIcon_Dec();
     if (arg3 >= 0) {
         D_00165480 = 1;
         func_00000758(arg1);
@@ -123,14 +123,14 @@ INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_00002428);
 INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_00002574);
 
 void func_000025BC(void) {
-    _ZN3vsh25ShowButtonNavigation_BackEb(0);
+    vsh::ShowButtonNavigation_Back((bool) 0);
     func_00002428();
 }
 
 INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_000025E0);
 
 void func_00002718(void) {
-    _ZN3vsh25ShowButtonNavigation_BackEb(0);
+    vsh::ShowButtonNavigation_Back((bool) 0);
 }
 
 INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_00002734);
@@ -634,11 +634,11 @@ void func_00003DCC(s32 arg0) {
 void func_00003E18(void) {
     func_0000E16C();
     func_0000BFF0(func_0000C134());
-    _ZN3vsh25ShowButtonNavigation_BackEb(0);
+    vsh::ShowButtonNavigation_Back((bool) 0);
 }
 
 void func_00003E4C(void) {
-    _ZN3vsh25ShowButtonNavigation_BackEb(0);
+    vsh::ShowButtonNavigation_Back((bool) 0);
     func_0000FDBC((s32) func_00003E18);
 }
 
@@ -650,7 +650,7 @@ s32 func_00003E74(void) {
 
     func_0000B990();
     var_s0 = -1;
-    _ZN3vsh12BusyIcon_IncEv();
+    vsh::BusyIcon_Inc();
     func_000021E4();
     if (func_0000241C() == 0) {
         var_s0 = func_000102E8();
@@ -698,9 +698,9 @@ void func_000052E4(s32 arg0, void *arg1) {
     if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
 
     } else {
-        _ZN3vsh26ShowButtonNavigation_EnterEb(0);
-        _ZN3vsh25ShowButtonNavigation_BackEb(0);
-        _ZN3vsh27ShowButtonNavigation_OptionEb(0);
+        vsh::ShowButtonNavigation_Enter((bool) 0);
+        vsh::ShowButtonNavigation_Back((bool) 0);
+        vsh::ShowButtonNavigation_Option((bool) 0);
         func_0000E16C();
     }
 }
@@ -708,7 +708,7 @@ void func_000052E4(s32 arg0, void *arg1) {
 INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_00005334);
 
 void func_000055B0(void) {
-    _ZN3vsh26ShowButtonNavigation_EnterEb(1);
+    vsh::ShowButtonNavigation_Enter((bool) 1);
     func_0000E16C();
 }
 
@@ -800,34 +800,34 @@ INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_00005A64);
 INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_00005B20);
 
 void func_00005CB4(s32 arg0) {
-    _ZN3paf6PhSpin11SetSelectedEi(arg0, func_0000EBC4(func_0000BD64()));
+    ((paf::PhSpin *) (arg0))->paf::PhSpin::SetSelected((int) (func_0000EBC4(func_0000BD64())));
 }
 
 INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_00005CEC);
 
 #if FW_VERSION >= 350 && FW_VERSION < 352
 void func_00005D48(s32 arg0) {
-    _ZN3paf6PhSpin11SetSelectedEi(arg0, func_0000EBC4(func_0000BD64()));
+    ((paf::PhSpin *) (arg0))->paf::PhSpin::SetSelected((int) (func_0000EBC4(func_0000BD64())));
     (*D_00166AD0)->unkBC((void **) D_00166AD0, 0, 0);
-    _ZN3vsh27ShowButtonNavigation_OptionEb(0);
+    vsh::ShowButtonNavigation_Option((bool) 0);
     D_00166AD4 = 0;
 }
 #endif
 
 #if FW_VERSION < 350
 void func_00005D48(s32 arg0) {
-    _ZN3paf6PhSpin11SetSelectedEi(arg0, func_0000EBC4(func_0000BD64()));
+    ((paf::PhSpin *) (arg0))->paf::PhSpin::SetSelected((int) (func_0000EBC4(func_0000BD64())));
     M2C_FIELD(*D_00165590, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0xBC)(D_00165590, 0, 0);
-    _ZN3vsh27ShowButtonNavigation_OptionEb(0);
+    vsh::ShowButtonNavigation_Option((bool) 0);
     D_00165594 = 0;
 }
 #endif
 
 #if FW_VERSION == 352
 void func_00005D48(s32 arg0) {
-    _ZN3paf6PhSpin11SetSelectedEi(arg0, func_0000EBC4(func_0000BD64()));
+    ((paf::PhSpin *) (arg0))->paf::PhSpin::SetSelected((int) (func_0000EBC4(func_0000BD64())));
     (*D_00166AD0)->unkBC(D_00166AD0, 0, 0);
-    _ZN3vsh27ShowButtonNavigation_OptionEb(0);
+    vsh::ShowButtonNavigation_Option((bool) 0);
     D_00166AD4 = 0;
 }
 #endif
@@ -855,7 +855,7 @@ void func_00005FB0(M2C_UNK **arg0) {
 
 void func_00005FC0(M2C_UNK **arg0) {
     *arg0 = &D_00022AE8;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 #if FW_VERSION >= 330 && FW_VERSION < 352
@@ -864,10 +864,10 @@ void func_00006050(void *arg0) {
     s32 temp_v0_2;
 
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00022B28;
-    temp_v0 = _Znwj(4);
+    temp_v0 = ((s32) operator new((unsigned int) (4)));
     scePaf_0E106561(temp_v0, &D_00022AA8, 0, 0, 0, 0);
     M2C_FIELD(arg0, s32 *, 4) = temp_v0;
-    temp_v0_2 = _Znwj(4);
+    temp_v0_2 = ((s32) operator new((unsigned int) (4)));
     scePaf_0E106561(temp_v0_2, &D_00022AC0, 0, 0, 0, 0);
     M2C_FIELD(arg0, s32 *, 8) = temp_v0_2;
 }
@@ -1047,10 +1047,10 @@ void func_00005FE8(struct Unk_func_00005FE8_0 *arg0) {
     s32 temp_v0_2;
 
     arg0->unk0 = &D_00022B70;
-    temp_v0 = _Znwj(4);
+    temp_v0 = ((s32) operator new((unsigned int) (4)));
     scePaf_0E106561(temp_v0, &D_00022AF0, 0, 0, 0, 0);
     arg0->unk4 = temp_v0;
-    temp_v0_2 = _Znwj(4);
+    temp_v0_2 = ((s32) operator new((unsigned int) (4)));
     scePaf_0E106561(temp_v0_2, &D_00022B08, 0, 0, 0, 0);
     arg0->unk8 = temp_v0_2;
 }
@@ -1166,8 +1166,8 @@ INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_00006550);
 
 void func_000066C0(void) {
     func_0000E454(6);
-    _ZN3vsh26ShowButtonNavigation_EnterEb(1);
-    _ZN3vsh25ShowButtonNavigation_BackEb(1);
+    vsh::ShowButtonNavigation_Enter((bool) 1);
+    vsh::ShowButtonNavigation_Back((bool) 1);
 }
 
 INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_000066EC);
@@ -1686,9 +1686,9 @@ void func_0000B388(void) {
     func_0000BB10();
     if ((func_0000C438() == 0) && (D_00166C3C == 3)) {
         func_0000BFF0(D_00166C40);
-        _ZN3vsh26ShowButtonNavigation_EnterEb(0);
-        _ZN3vsh25ShowButtonNavigation_BackEb(0);
-        _ZN3vsh27ShowButtonNavigation_OptionEb(0);
+        vsh::ShowButtonNavigation_Enter((bool) 0);
+        vsh::ShowButtonNavigation_Back((bool) 0);
+        vsh::ShowButtonNavigation_Option((bool) 0);
     }
     if (func_0000E0BC() != 4) {
         if (func_0000E0BC() != 6) {
@@ -1706,9 +1706,9 @@ void func_0000B388(void) {
 void func_0000B388(void) {
     if ((D_001656E4 == 0) && (D_00166C3C == 3)) {
         func_0000BFF0(D_00166C40);
-        _ZN3vsh26ShowButtonNavigation_EnterEb(0);
-        _ZN3vsh25ShowButtonNavigation_BackEb(0);
-        _ZN3vsh27ShowButtonNavigation_OptionEb(0);
+        vsh::ShowButtonNavigation_Enter((bool) 0);
+        vsh::ShowButtonNavigation_Back((bool) 0);
+        vsh::ShowButtonNavigation_Option((bool) 0);
     }
     if (func_0000E0BC() != 4) {
         if (func_0000E0BC() != 6) {
@@ -1727,9 +1727,9 @@ void func_0000B388(void) {
     func_0000BB10();
     if ((func_0000C160() == 0) && (D_00166C3C == 3)) {
         func_0000BFF0(D_00166C40);
-        _ZN3vsh26ShowButtonNavigation_EnterEb(0);
-        _ZN3vsh25ShowButtonNavigation_BackEb(0);
-        _ZN3vsh27ShowButtonNavigation_OptionEb(0);
+        vsh::ShowButtonNavigation_Enter((bool) 0);
+        vsh::ShowButtonNavigation_Back((bool) 0);
+        vsh::ShowButtonNavigation_Option((bool) 0);
     }
     if (func_0000E0BC() != 4) {
         if (func_0000E0BC() != 6) {
@@ -1918,7 +1918,7 @@ s32 func_0000C340(void) {
 }
 
 void func_0000C370(void) {
-    _ZNK3paf4View12GetInterfaceEi(_ZN3paf4View4FindEPKc("system_plugin"), 1);
+    ((paf::View *) (((s32) paf::View::Find((char const*) ("system_plugin")))))->paf::View::GetInterface(1);
 }
 
 void func_0000C39C(s32 arg0) {
@@ -2006,11 +2006,11 @@ INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_0000CBF0);
 #endif
 
 void func_0000CA3C(void) {
-    _ZN3vsh10FixedAlloc4LockEPKc(_ZN3vsh10FixedAlloc8InstanceEv(), &D_00023724);
+    ((vsh::FixedAlloc *) (((s32) vsh::FixedAlloc::Instance())))->vsh::FixedAlloc::Lock((char const*) (&D_00023724));
 }
 
 void func_0000CA68(void) {
-    _ZN3vsh10FixedAlloc6UnlockEPKc(_ZN3vsh10FixedAlloc8InstanceEv(), &D_00023724);
+    ((vsh::FixedAlloc *) (((s32) vsh::FixedAlloc::Instance())))->vsh::FixedAlloc::Unlock((char const*) (&D_00023724));
 }
 
 #if FW_VERSION >= 330 && FW_VERSION < 352

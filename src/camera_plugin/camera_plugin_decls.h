@@ -12,6 +12,38 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
+extern "C++" {
+namespace vsh {
+    int BusyIcon_Dec();
+    int BusyIcon_Inc();
+    int ShowButtonNavigation_Back(bool);
+    int ShowButtonNavigation_Enter(bool);
+    int ShowButtonNavigation_Option(bool);
+}
+}
+namespace paf {
+class PhSpin {
+public:
+    int SetSelected(int);
+};
+}
+namespace vsh {
+class FixedAlloc {
+public:
+    int Lock(char const*);
+    int Unlock(char const*);
+    static int Instance();
+};
+}
+namespace vsh {
+class MessageDialog {
+public:
+    int HideDelete();
+};
+}
+#endif
+
+#ifdef __cplusplus
 /* dtor still asm/m2c (not trivial) */
 class Class_00022C20 {
 public:
@@ -424,6 +456,9 @@ struct Unk_vt_func_0001ACB4_arg0 {
 typedef struct Class_00022C20 Class_00022C20;
 typedef struct Class_00023B30 Class_00023B30;
 typedef struct Class_00023FC0 Class_00023FC0;
+typedef struct FixedAlloc FixedAlloc;
+typedef struct MessageDialog MessageDialog;
+typedef struct PhSpin PhSpin;
 struct Class_00022C20 {
     void *vptr;
 };
@@ -431,6 +466,15 @@ struct Class_00023B30 {
     void *vptr;
 };
 struct Class_00023FC0 {
+    void *vptr;
+};
+struct FixedAlloc {
+    void *vptr;
+};
+struct MessageDialog {
+    void *vptr;
+};
+struct PhSpin {
     void *vptr;
 };
 #endif
@@ -562,30 +606,14 @@ void _ZN14Class_00022C20D1Ev(M2C_UNK **arg0);
 s32 _ZN14Class_00022C20D2Ev(void);
 void _ZN14Class_00023FC0D1Ev(s32 **arg0);
 void _ZN14Class_00023FC0D2Ev(s32 **arg0);
-s32 _ZN3paf4View4FindEPKc(const char *);
-s32 _ZN3paf6Module12SetInterfaceEiPv(s32, s32, s32);
-M2C_UNK _ZN3paf6PhSpin11SetSelectedEi(s32, s32);
 M2C_UNK _ZN3paf8PhWidgetD2Ev(void);
 M2C_UNK _ZN3paf9PhSRender8SetStyleEiRK4vec4(s32);
 M2C_UNK _ZN3paf9PhSRender8SetStyleEif(s32);
 M2C_UNK _ZN3paf9PhSRender8SetStyleEii(s32);
-M2C_UNK _ZN3vsh10FixedAlloc4LockEPKc(s32, M2C_UNK *);
-M2C_UNK _ZN3vsh10FixedAlloc6UnlockEPKc(s32, M2C_UNK *);
-s32 _ZN3vsh10FixedAlloc8InstanceEv(void);
-M2C_UNK _ZN3vsh12BusyIcon_DecEv(void);
-M2C_UNK _ZN3vsh12BusyIcon_IncEv(void);
-M2C_UNK _ZN3vsh13MessageDialog10HideDeleteEv(s32);
-M2C_UNK _ZN3vsh25ShowButtonNavigation_BackEb(M2C_UNK);
-M2C_UNK _ZN3vsh26ShowButtonNavigation_EnterEb(M2C_UNK);
-M2C_UNK _ZN3vsh27ShowButtonNavigation_OptionEb(M2C_UNK);
-void *_ZNK3paf4View12GetInterfaceEi(s32, M2C_UNK);
 M2C_UNK _ZNK3paf9PhSRender8GetStyleEiR4vec4(s32);
 M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRb(s32);
 M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRf(s32);
 M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRi(s32);
-M2C_UNK _ZdaPv(s32);
-M2C_UNK _ZdlPv(void *);
-s32 _Znwj(M2C_UNK);
 M2C_UNK func_00000000(...);
 void func_0000015C(s32 arg0);
 void func_00000180_v300(void);

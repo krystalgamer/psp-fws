@@ -23,11 +23,11 @@ s32 module_stop(void) {
 
 #if FW_VERSION < 350
 void func_0000015C(s32 arg0) {
-    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_000233CC);
+    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_000233CC));
 }
 #else
 void func_0000015C(s32 arg0) {
-    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_0002498C);
+    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_0002498C));
 }
 
 INCLUDE_RODATA("nonmatchings/camera_plugin", D_00020B5C);

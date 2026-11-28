@@ -250,7 +250,7 @@ void func_0000F5DC(void) {
 #endif
 
 void func_0000F44C(void) {
-    _ZN3vsh25ShowButtonNavigation_BackEb(0);
+    vsh::ShowButtonNavigation_Back((bool) 0);
 }
 
 #if FW_VERSION < 350
@@ -360,7 +360,7 @@ INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_000128BC);
 
 void func_000128CC(M2C_UNK **arg0) {
     *arg0 = &D_00023C38;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_000127B8);
@@ -386,7 +386,7 @@ INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_000128BC);
 
 void func_000128CC(M2C_UNK **arg0) {
     *arg0 = &D_00023C38;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -459,8 +459,8 @@ void func_00012EC4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     sceAudioRoutingSetMode(0);
     sceAudioRoutingSetVolumeMode(0);
     if (D_00173140 != 0) {
-        _ZN3vsh13MessageDialog10HideDeleteEv(D_00173140);
-        _ZN3vsh12BusyIcon_DecEv();
+        ((vsh::MessageDialog *) (D_00173140))->vsh::MessageDialog::HideDelete();
+        vsh::BusyIcon_Dec();
     }
     if (arg3 >= 0) {
         func_0001002C((s32) D_00173134, D_0017466C, D_00174670);
@@ -584,7 +584,7 @@ void func_000158EC(struct Unk_func_000158EC_0 *arg0) {
     temp_v1 = arg0->unk4;
     arg0->unk0 = &D_00023D78;
     if (temp_v1 != 0) {
-        _ZdaPv(temp_v1);
+        operator delete[]((void *) (temp_v1));
         arg0->unk4 = 0;
     }
 }
@@ -599,7 +599,7 @@ void func_00015934(struct Unk_func_00015934_0 *arg0) {
     temp_v1 = arg0->unk4;
     arg0->unk0 = &D_00023D78;
     if (temp_v1 != 0) {
-        _ZdaPv(temp_v1);
+        operator delete[]((void *) (temp_v1));
         arg0->unk4 = 0;
     }
 }
@@ -612,10 +612,10 @@ void func_0001597C(void *arg0) {
     temp_v1 = M2C_FIELD(arg0, s32 *, 4);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00023D78;
     if (temp_v1 != 0) {
-        _ZdaPv(temp_v1);
+        operator delete[]((void *) (temp_v1));
         M2C_FIELD(arg0, s32 *, 4) = 0;
     }
-    _ZdlPv((s32 **) arg0);
+    operator delete((void *) ((s32 **) arg0));
 }
 #else
 void func_0001597C(void *arg0) {
@@ -624,10 +624,10 @@ void func_0001597C(void *arg0) {
     temp_v1 = M2C_FIELD(arg0, s32 *, 4);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00023D78;
     if (temp_v1 != 0) {
-        _ZdaPv(temp_v1);
+        operator delete[]((void *) (temp_v1));
         M2C_FIELD(arg0, s32 *, 4) = 0;
     }
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -711,13 +711,13 @@ INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_000163A8);
 void func_000163E0(s32 **arg0) {
     *arg0 = &D_00023DD8;
     func_000158EC((Unk_func_000158EC_0 *) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #else
 void func_000163E0(s32 **arg0) {
     *arg0 = &D_00023DD8;
     func_000158EC((Unk_func_000158EC_0*) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -837,7 +837,7 @@ INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_00017AB0);
 
 void func_00017AC0(M2C_UNK **arg0) {
     *arg0 = &D_00023EB0;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_00017AE8);
@@ -849,12 +849,10 @@ INCLUDE_RODATA("nonmatchings/camera_plugin_00D554", D_00023E88);
 INCLUDE_RODATA("nonmatchings/camera_plugin_00D554", D_00023EB0);
 
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_00017F7C);
-#endif
 
-#if FW_VERSION >= 350 && FW_VERSION < 352
 void func_00017F8C(M2C_UNK **arg0) {
     *arg0 = &D_00023EB0;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -862,13 +860,6 @@ void func_00017F8C(M2C_UNK **arg0) {
 void func_00017E7C_v351(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 4) = arg1;
     M2C_FIELD(arg0, s32 *, 8) = arg2;
-}
-#endif
-
-#if FW_VERSION >= 330 && FW_VERSION < 350
-void func_00017F8C(M2C_UNK **arg0) {
-    *arg0 = &D_00023EB0;
-    _ZdlPv(arg0);
 }
 #endif
 
@@ -918,7 +909,7 @@ INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_0001801C);
 
 void func_0001802C(M2C_UNK **arg0) {
     *arg0 = &D_00023EB0;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 s32 func_00018054(void) {
@@ -961,7 +952,7 @@ INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_00018600);
 
 void func_00018610(M2C_UNK **arg0) {
     *arg0 = &D_00023EB0;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_00018638);
@@ -993,7 +984,7 @@ INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_000186DC);
 
 void func_000186EC(M2C_UNK **arg0) {
     *arg0 = &D_00023EB0;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -1437,7 +1428,7 @@ INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_0001A974);
 void func_0001AA08(s32 **arg0) {
     M2C_FIELD(arg0, s32 **, 0) = &D_00024148;
     M2C_FIELD(arg0, M2C_UNK **, 8) = &D_00022AE8;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 void func_0001AA3C(struct Unk_func_0001AA3C_0 *arg0, s32 arg1) {
@@ -1587,7 +1578,7 @@ INCLUDE_ASM("nonmatchings/camera_plugin_00D554", _ZN14Class_00022C20D0Ev);
 #else
 void func_0001AED0(M2C_UNK **arg0) {
     *arg0 = &D_00022C20;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_00017DB4);
@@ -1604,7 +1595,7 @@ void func_00018248(s32 **arg0) {
 
 void func_00018258(M2C_UNK **arg0) {
     *arg0 = &D_00022C20;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 void func_00018280(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -1651,7 +1642,7 @@ void func_000182E8(s32 **arg0) {
 
 void func_000182F8(M2C_UNK **arg0) {
     *arg0 = &D_00022C20;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 s32 func_00018320(void) {
@@ -1702,7 +1693,7 @@ void func_000188CC(s32 **arg0) {
 
 void func_000188DC(M2C_UNK **arg0) {
     *arg0 = &D_00022C20;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_00018904);
@@ -1742,7 +1733,7 @@ void func_000189A8(s32 **arg0) {
 
 void func_000189B8(M2C_UNK **arg0) {
     *arg0 = &D_00022C20;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
