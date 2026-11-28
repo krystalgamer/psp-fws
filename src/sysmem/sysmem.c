@@ -3632,9 +3632,30 @@ INCLUDE_RODATA("nonmatchings/sysmem", D_00012C9C);
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelShowBlockList);
 #endif
 
-#if FW_VERSION < 350
-INCLUDE_ASM("nonmatchings/sysmem", sceKernelSysMemDump);
+#if FW_VERSION < 150
+void sceKernelSysMemDump(void) {
+    SceSysmemMemoryPartition *part;
+    SceSysmemCtlBlk *ctl;
+    for (part = g_MemInfo_partList; part != NULL; part = part->next) {
+        Kprintf("partition base 0x%08x, size 0x%08x\n", part->addr, part->size);
+        for (ctl = part->firstCtlBlk; ctl != NULL; ctl = ctl->next) {
+            SceSysmemSeg *seg;
+            u32 i;
+            Kprintf("0x%p == \n", ctl);
+            for (i = 0; i < 20; i++) {
+                seg = &ctl->segs[i];
+                Kprintf(D_0000ECFC, seg, seg->next, seg->used, seg->offset << 8, seg->isProtected, seg->sizeLocked, seg->size << 8);
+            }
+        }
+    }
+}
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 350
+INCLUDE_ASM("nonmatchings/sysmem", sceKernelSysMemDump);
+#endif
+
+#if FW_VERSION < 350
 INCLUDE_RODATA("nonmatchings/sysmem", D_0000ECFC);
 #endif
 

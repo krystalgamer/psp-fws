@@ -119,7 +119,8 @@ typedef struct SceSysmemSeg {
     union {
         u32 word8;
         struct {
-            u32 flags : 2;
+            u32 isProtected : 1;
+            u32 sizeLocked : 1;
             u32 size : 30; /* in 0x100 units */
         };
     }; /* 0x8 */
@@ -144,6 +145,13 @@ typedef struct {
     u32 memSize; /* 0x8 */
     u32 attr; /* 0xC */
 } SceSysmemPartitionInfo;
+
+typedef struct {
+    u32 info; /* 0x0: segment count (init) or segment address */
+    u32 size; /* 0x4: bit 0 = free, bit 1 = control block */
+    u32 gen; /* 0x8: partition unk18 at init */
+    SceSysmemSeg *curSeg; /* 0xC */
+} SceSysMemoryInfo;
 
 typedef struct {
     s32 (*handler)(s32 unk, void *param); /* 0x0 */
@@ -230,6 +238,7 @@ extern u32 D_0000C8F8[11];
 extern char D_0000EABC[];
 extern char D_0000EAF8[];
 extern char D_0000EB1C[];
+extern char D_0000ECFC[];
 extern SceSysmemUidLookupFunc D_0000F390[];
 extern SceSysmemUidLookupFunc D_0000F3C0[];
 extern M2C_UNK D_0000F3F0;
@@ -473,6 +482,7 @@ SceUID sceKernelGetHeapIDfromVAddr(u32 addr);
 SceSysmemUidCB *sceKernelGetHeapTypeCB(void);
 s32 sceKernelGetInitialRandomValue(void);
 s32 sceKernelGetMEeDramSaveAddr(void);
+void sceKernelGetSysMemoryInfo(s32 mpid, u32 needsInit, SceSysMemoryInfo *info);
 s32 sceKernelGetSystemStatus(void);
 s32 sceKernelGetUidManHeapID(void);
 SceSysmemUidList *sceKernelGetUidmanCB(void);
@@ -526,6 +536,7 @@ s32 sceKernelSizeLockMemoryBlock(SceUID id);
 s32 sceKernelSm1ReferOperations(void);
 s32 sceKernelSm1RegisterOperations(s32 arg0);
 s32 sceKernelSysEventDispatch(s32 typeMask, s32 id, char *name, void *param, s32 *result, s32 breakNonzero, SceSysEventHandler **breakHandler);
+void sceKernelSysMemDump(void);
 void sceKernelSysMemDumpBlock(void);
 u32 sceKernelSysMemMaxFreeMemSize(void);
 u32 sceKernelSysMemMemSize(void);
