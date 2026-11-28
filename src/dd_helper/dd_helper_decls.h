@@ -12,6 +12,24 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
+extern "C++" {
+namespace vsh {
+    int BusyIcon_Dec();
+    int BusyIcon_Inc();
+    int GetString_Back();
+    int GetString_Enter();
+}
+}
+namespace paf {
+class PhMenuList {
+public:
+    int SetSelected(int);
+    static int WidgetType();
+};
+}
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_0000AAB8 is data (vptr = label - 8 + 8) */
 class Class_0000AAB8 {
 public:
@@ -187,10 +205,14 @@ struct Unk_func_00008478_0 {
 #ifndef __cplusplus
 typedef struct Class_0000AAB8 Class_0000AAB8;
 typedef struct Class_0002C078 Class_0002C078;
+typedef struct PhMenuList PhMenuList;
 struct Class_0000AAB8 {
     void *vptr;
 };
 struct Class_0002C078 {
+    void *vptr;
+};
+struct PhMenuList {
     void *vptr;
 };
 #endif
@@ -269,31 +291,11 @@ void _ZN14Class_0000AAB8D2Ev(M2C_UNK **arg0);
 void _ZN14Class_0002C078D0Ev(M2C_UNK **arg0);
 void _ZN14Class_0002C078D1Ev(M2C_UNK **arg0);
 void _ZN14Class_0002C078D2Ev(M2C_UNK **arg0);
-s32 _ZN3paf10PhMenuList10WidgetTypeEv(void);
-M2C_UNK _ZN3paf10PhMenuList11SetSelectedEi(void **, u32);
-M2C_UNK _ZN3paf4View12PageActivateEPKc(s32, M2C_UNK *);
-M2C_UNK _ZN3paf4View12PageActivateEPv(void *, s32);
 M2C_UNK _ZN3paf4View12SetInterfaceEiPv(s32, M2C_UNK, M2C_UNK *);
-M2C_UNK _ZN3paf4View14PageInactivateEPv(s32, s32);
 M2C_UNK _ZN3paf4View15SetEventHandlerEPKNS_18EventFunctionEntryE(s32, M2C_UNK *);
-void *_ZN3paf4View4FindEPKc(M2C_UNK *);
-M2C_UNK _ZN3paf4View8PageOpenEPKcii(s32, s32 *, M2C_UNK, M2C_UNK);
-M2C_UNK _ZN3paf4View8PageOpenEPvii(s32, s32, M2C_UNK, M2C_UNK);
-M2C_UNK _ZN3paf4View9PageCloseEPv(s32, s32);
-s32 _ZN3paf6Module12SetInterfaceEiPv(s32, s32, s32);
-void **_ZN3paf8PhWidget9FindChildEPKci(s32, M2C_UNK *, M2C_UNK);
 M2C_UNK _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(s32, M2C_UNK, M2C_UNK *, M2C_UNK);
-M2C_UNK _ZN3vsh12BusyIcon_DecEv(void);
-M2C_UNK _ZN3vsh12BusyIcon_IncEv(void);
-s32 _ZN3vsh14GetString_BackEv(void);
-s32 _ZN3vsh15GetString_EnterEv(void);
 M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
 M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);
-s32 _ZNK3paf4View9GetStringEPKc(s32, M2C_UNK *);
-s32 _ZNK3paf4View9GetWidgetEPv(s32, s32);
-M2C_UNK _ZdaPv(void *);
-M2C_UNK _ZdlPv(void *);
-void *_Znaj(s32);
 M2C_UNK func_00000000(...);
 void func_00000164(void);
 void func_000001C4(void);

@@ -85,6 +85,9 @@ public:
     static int Find(char const*);
     void * GetInterface(int) const;
     int PageCloseAll();
+    int GetString(char const*) const;
+    int GetWidget(void*) const;
+    int PageInactivate(void*);
 };
 
 class SurfacePool {
