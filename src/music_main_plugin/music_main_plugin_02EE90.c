@@ -11558,9 +11558,16 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_000535D0);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", _ZN14Class_00094D20D2Ev);
 
-INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", _ZN14Class_00094D20D1Ev);
+void _ZN14Class_00094D20D1Ev(s32 **arg0) {
+    *arg0 = &D_00094D20;
+    func_0001B28C((s32) arg0);
+}
 
-INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", _ZN14Class_00094D20D0Ev);
+void _ZN14Class_00094D20D0Ev(s32 **arg0) {
+    *arg0 = &D_00094D20;
+    func_0001B28C((s32) arg0);
+    _ZdlPv(arg0);
+}
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00053694);
 
