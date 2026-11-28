@@ -192,6 +192,7 @@ extern s32 D_000463B8;
 extern s32 D_00047FE0;
 extern M2C_UNK D_00048F38;
 extern M2C_UNK D_00049618;
+extern s32 D_0004A708;
 extern s8 D_0004A9E2;
 extern u8 D_0004A9FB;
 extern void *D_0004AA04;
