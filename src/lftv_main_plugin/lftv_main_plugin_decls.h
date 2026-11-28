@@ -2072,6 +2072,7 @@ extern s32 D_0005F9E8;
 extern s32 D_0005F9EC;
 extern void *D_0005F9F8;
 extern M2C_UNK D_0005FA40;
+extern M2C_UNK D_00061F14;
 extern u8 D_00061F28;
 extern s32 D_0006235C;
 extern struct Unk_func_0001879C_temp_s0 *D_0006239C;

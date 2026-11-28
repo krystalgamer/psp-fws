@@ -26,7 +26,9 @@ void func_00000168(s32 arg0) {
     _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_0005EAF8);
 }
 #else
-INCLUDE_ASM("nonmatchings/lftv_main_plugin", func_00000168);
+void func_00000168(s32 arg0) {
+    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_00061F14);
+}
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin", D_00057C1C);
 

@@ -4450,7 +4450,18 @@ void func_0001B43C(M2C_UNK **arg0) {
     func_000003C0((s32) ((u8 *) arg0 + 0x24));
     _ZN14Class_0005B860D2Ev((s32) arg0);
 }
-#else
+#endif
+
+#if FW_VERSION >= 270 && FW_VERSION < 350
+void func_0001B43C(M2C_UNK **arg0) {
+    *arg0 = &D_00059BC8;
+    func_000003C0((s32) ((u8 *) arg0 + 0x30));
+    func_000003C0((s32) ((u8 *) arg0 + 0x24));
+    func_0002CD70((s32) arg0);
+}
+#endif
+
+#if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_0001B43C);
 #endif
 
@@ -4462,7 +4473,19 @@ void func_0001B480(M2C_UNK **arg0) {
     _ZN14Class_0005B860D2Ev((s32) arg0);
     _ZdlPv(arg0);
 }
-#else
+#endif
+
+#if FW_VERSION >= 270 && FW_VERSION < 350
+void func_0001B480(M2C_UNK **arg0) {
+    *arg0 = &D_00059BC8;
+    func_000003C0((s32) ((u8 *) arg0 + 0x30));
+    func_000003C0((s32) ((u8 *) arg0 + 0x24));
+    func_0002CD70((s32) arg0);
+    _ZdlPv(arg0);
+}
+#endif
+
+#if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_0001B480);
 #endif
 
@@ -6152,7 +6175,12 @@ void func_00023710(M2C_UNK **arg0) {
 #endif
 
 #if FW_VERSION >= 270 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_00023710);
+void func_00023710(M2C_UNK **arg0) {
+    *arg0 = &D_0005A718;
+    func_000003C0((s32) ((u8 *) arg0 + 0x30));
+    func_000003C0((s32) ((u8 *) arg0 + 0x24));
+    func_0002CD70((s32) arg0);
+}
 #endif
 
 #if FW_VERSION < 270
@@ -6166,7 +6194,13 @@ void func_00023754(M2C_UNK **arg0) {
 #endif
 
 #if FW_VERSION >= 270 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_00023754);
+void func_00023754(M2C_UNK **arg0) {
+    *arg0 = &D_0005A718;
+    func_000003C0((s32) ((u8 *) arg0 + 0x30));
+    func_000003C0((s32) ((u8 *) arg0 + 0x24));
+    func_0002CD70((s32) arg0);
+    _ZdlPv(arg0);
+}
 #endif
 
 #if FW_VERSION >= 282
