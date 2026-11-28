@@ -2643,11 +2643,7 @@ s32 func_00005394(SceSize args, void *argp) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00003AA8);
-#endif
-
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 s32 func_00003AA8(SceNetDhcpCtx *dc) {
     struct {
         u32 src;
@@ -2705,6 +2701,9 @@ s32 func_00003AA8(SceNetDhcpCtx *dc) {
 fail:
     return 0x80410501;
 }
+#endif
+
+#if FW_VERSION < 151
 
 s32 func_00003CD0(SceNetDhcpCtx *dc) {
     struct {
