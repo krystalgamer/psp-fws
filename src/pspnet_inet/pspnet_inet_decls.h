@@ -24,6 +24,7 @@ static __inline s32 imax(s32 a, s32 b) {
 static __inline u16 htons(u16 x) {
     return (u16)__builtin_allegrex_wsbh(x);
 }
+#define ntohs(x) htons(x)
 
 #define TAILQ_HEAD(name, type) struct name { struct type *tqh_first; struct type **tqh_last; }
 #define TAILQ_ENTRY(type) struct { struct type *tqe_next; struct type **tqe_prev; }
@@ -1202,6 +1203,13 @@ struct tcp_opt_info {
     u16 maxseg;
 };
 #define TCP_MAX_WINSHIFT 14
+#define TCPOPT_EOL 0
+#define TCPOLEN_MAXSEG 4
+#define TCPOPT_SACK_PERMITTED 4
+#define TCPOLEN_SACK_PERMITTED 2
+#define TCPOPT_SACK 5
+#define TF_CANT_TXSACK 0x1000
+#define TF_IGNR_RXSACK 0x2000
 #define tcp_rcvseqinit(tp) (tp)->rcv_adv = (tp)->rcv_nxt = (tp)->irs + 1
 #define tcp_sendseqinit(tp) (tp)->snd_una = (tp)->snd_nxt = (tp)->snd_max = (tp)->snd_up = (tp)->snd_recover = (tp)->iss
 #define SCF_UNREACH 0x0001
