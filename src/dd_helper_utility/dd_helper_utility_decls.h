@@ -12,6 +12,15 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
+extern "C++" {
+namespace vsh {
+    int GetString_Back();
+    int GetString_Enter();
+}
+}
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_000047C8 is data (vptr = label - 8 + 8) */
 class Class_000047C8 {
 public:
@@ -76,16 +85,8 @@ extern s32 D_00006F3C;
 void _ZN14Class_000047C8D0Ev(M2C_UNK **arg0);
 void _ZN14Class_000047C8D1Ev(M2C_UNK **arg0);
 void _ZN14Class_000047C8D2Ev(M2C_UNK **arg0);
-M2C_UNK _ZN3paf4View12PageActivateEPKc(s32, M2C_UNK *);
-M2C_UNK _ZN3paf4View12PageActivateEPv(void *, s32);
-void *_ZN3paf4View4FindEPKc(const char *);
-M2C_UNK _ZN3paf4View8PageOpenEPKcii(s32, M2C_UNK *, M2C_UNK, M2C_UNK);
-s32 _ZN3paf6Module12SetInterfaceEiPv(s32, s32, s32);
-s32 _ZN3vsh14GetString_BackEv(void);
-s32 _ZN3vsh15GetString_EnterEv(void);
 M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
 M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);
-M2C_UNK _ZdlPv(void *);
 M2C_UNK func_00000000(...);
 void func_00000198(void);
 void func_00000204(void);
