@@ -600,8 +600,6 @@ extern s32 D_0000B0CC;
 extern s32 D_0000B0D4;
 extern s32 D_0000B0EC;
 extern s32 D_0000B0F0;
-extern s32 D_0000B314;
-extern s32 D_0000B31C;
 extern s32 D_0000B370;
 extern void (*D_0000B374)();
 extern void (*D_0000B378)();

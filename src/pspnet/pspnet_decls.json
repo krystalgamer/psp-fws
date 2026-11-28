@@ -289,8 +289,6 @@
   "D_0000B0D4": "extern s32 D_0000B0D4;",
   "D_0000B0EC": "extern s32 D_0000B0EC;",
   "D_0000B0F0": "extern s32 D_0000B0F0;",
-  "D_0000B314": "extern s32 D_0000B314;",
-  "D_0000B31C": "extern s32 D_0000B31C;",
   "D_0000B370": "extern s32 D_0000B370;",
   "D_0000B374": "extern void (*D_0000B374)();",
   "D_0000B378": "extern void (*D_0000B378)();",

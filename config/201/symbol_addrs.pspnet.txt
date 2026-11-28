@@ -308,3 +308,6 @@ __umoddi3 = 0x00009394; // type:func rom:0x9414
 D_0000A870_v201 = 0x0000A870;
 // shared names (tools/add_version.py) end
 ifconf = 0x00005944; // type:func
+D_0000B0B8 = 0x0000B31C;
+D_0000B0B0 = 0x0000B314;
+D_0000A0FC = 0x0000A7E0; // rom:0xA860
