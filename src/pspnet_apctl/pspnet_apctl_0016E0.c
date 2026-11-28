@@ -1314,7 +1314,7 @@ timeout:
 INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_000021A4);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
+#if FW_VERSION >= 150 && FW_VERSION < 282
 s32 func_000024C0(SceNetDhcpCtx *dc, s32 prev) {
     u8 msg[0x100];
     u32 now;
@@ -1397,7 +1397,11 @@ s32 func_000024C0(SceNetDhcpCtx *dc, s32 prev) {
                             }
                             func_00005290(dc->lease);
                             dc->lease = NULL;
+#if FW_VERSION >= 260
+                            return 0;
+#else
                             return 0x80410503;
+#endif
                         }
                     }
                 }
@@ -1418,10 +1422,6 @@ timeout:
     func_00005D14(dc, 3, 0x80410502);
     return 0x80410502;
 }
-#endif
-
-#if FW_VERSION >= 260 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_000024C0);
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 282
