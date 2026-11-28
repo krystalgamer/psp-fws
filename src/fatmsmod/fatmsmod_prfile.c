@@ -779,7 +779,17 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000A82C);
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000A90C);
+void func_0000A90C(u8 *buf, s32 len) {
+    if (D_00027DCC == 7) {
+        if (func_0000A7C0(buf + (D_00027DCC - len))) {
+            buf[7] = ' ';
+            D_00027DCC--;
+        }
+    } else {
+        D_00027DCC++;
+    }
+    *(u8 *)((u32)(D_00027DCC - len) + (u32)buf + 1) = 0x7E;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
@@ -1067,7 +1077,30 @@ void func_0000B650(void) {
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000B650);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION < 271
+s32 func_0000B71C(const char *cwd, char *path) {
+    char buf[0x210];
+
+    if (func_000079F8(path, '.') != NULL) {
+        if (func_0000B7E4(path) == 0) {
+            func_000079CC(buf, cwd);
+            func_00007A20(buf, path);
+        } else {
+            func_000079CC(buf, path);
+        }
+        if (func_0000B818(buf) == -1) {
+            return -1;
+        }
+        if (func_00004E68((s8 *)buf) >= 0x104) {
+            return -1;
+        }
+        func_000079CC(path, buf);
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000B71C);
 #endif
 
@@ -2744,7 +2777,26 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00021BD4);
 
 #if FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0001337C);
+#endif
 
+#if FW_VERSION == 100
+void func_00013E3C(void) {
+    PfDirCursor *cur;
+
+    func_00007AB4(D_00027934.path, D_00019E2C.path, sizeof(D_00027934.path));
+    cur = &D_00027934;
+    cur->de.name[0] = 0xE5;
+    cur->index = D_00019E2C.drive;
+    cur->unk38 = D_00019E2C.unk0;
+    cur->unk44 = D_00019E2C.unk4;
+    func_00007814(cur);
+    if (D_00019E2C.pending != 0) {
+        func_0000A460(D_00019E2C.drive, D_00019E2C.unk0, D_00019E2C.unk8, 0, 0);
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00013E3C);
 #endif
 
