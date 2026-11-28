@@ -83,6 +83,9 @@ segments:
       - [0xC78E8, c, pafmini_0ABE50]
       - [0xCD938, c, pafmini_0AD564]
       - [0xD7DA0, c, pafmini_0BB9C0]
+      - [0xDEC94, c, pafmini_152_libgu]
+      - [0xE5E04, c, pafmini_152_libgum]
+      - [0xE5F78, c, pafmini_0E5EF8]
       - [0xE8020, c, pafmini_crtend]
       - { start: 0xE8DBC, type: asm, name: fini, linker_section: .fini }
       - { start: 0xE8DD8, type: asm, name: sceStub, linker_section: .sceStub.text }
@@ -115,6 +118,8 @@ segments:
       - [0xF5B50, .rodata, pafmini_000AC228]
       - [0xF9514, .rodata, pafmini_0AD564]
       - [0xF9ABC, .rodata, pafmini_0BB9C0]
+      - [0xFA61C, .rodata, pafmini_152_libgu]
+      - [0xFAECC, .rodata, pafmini_0E5EF8]
       - [0xFAEDC, .rodata, pafmini_crtend]
   - name: pafmini_seg1
     type: code
