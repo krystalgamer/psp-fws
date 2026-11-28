@@ -516,7 +516,9 @@ def passthrough_proto(callee, asm):
 
 def same_decl(a, b):
     """Declarations equal up to M2C_UNK (a typedef of s32) and whitespace."""
-    norm = lambda d: re.sub(r"\s+", " ", re.sub(r"\bM2C_UNK\b", "s32", d)).strip()
+    # parameter names don't matter either (`f(s32)` == `f(s32 arg0)`)
+    norm = lambda d: re.sub(r"\s*\*\s*", "*", re.sub(r"\s+", " ", re.sub(r"\s*\b(?:arg\d+|self)\s*(?=[,)])", "",
+                                                                 re.sub(r"\bM2C_UNK\b", "s32", d)))).strip()
     return norm(a) == norm(b)
 
 
