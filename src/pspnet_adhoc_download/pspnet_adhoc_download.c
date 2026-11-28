@@ -1,3 +1,4 @@
+/* cflags[201,250,260]: -O2 -frename-registers */
 /* compiler[271]: 1.9.2 */
 /* cflags[271]: -O2 -frename-registers -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
@@ -281,13 +282,9 @@ void func_00002118(void) {
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00002150);
 
-#if FW_VERSION < 201 || FW_VERSION >= 271
 void func_000021C4(void *arg0) {
     sceKernelFreeVpl(D_00003D90, arg0);
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_000021C4);
-#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_000021F0);
