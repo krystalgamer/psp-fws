@@ -5549,7 +5549,20 @@ void func_0000918C(s32 arg0, struct Unk_func_0000918C_1 *arg1, M2C_UNK arg2) {
 }
 #endif
 
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000091FC);
+#else
+void func_000091FC(void) {
+    func_00003060();
+    if (func_00003980() == 0) {
+        func_00000490();
+        _ZN3vsh12BusyIcon_IncEv();
+        func_00018ED0((s32) &D_000130EC, (s32) &func_00009270);
+    } else {
+        func_00008860((s32) "msgnetconf_error_set_connecting", 0x80110405, 0, 0);
+    }
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00009270);
 
@@ -5609,7 +5622,21 @@ void func_00009688(void) {
 }
 #endif
 
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000096C4);
+#else
+void func_000096C4(s32 arg0, void *arg1) {
+    if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
+
+    } else {
+        func_00005C24(0);
+        func_00002C90(0);
+        func_00000490();
+        _ZN3vsh12BusyIcon_IncEv();
+        func_0000E5F0(&D_000130EC, (s32) &func_00009730);
+    }
+}
+#endif
 
 #if FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/netconf_plugin", D_00011588);
@@ -5633,8 +5660,18 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin", D_0001D9D4);
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00009730);
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00005D08);
+#endif
+
+#if FW_VERSION == 100
+void func_00005D08(s32 arg0, void *arg1) {
+    if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
+
+    } else {
+        func_0000D024((s32) &D_00011588, 0);
+    }
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000097B8);
@@ -6597,7 +6634,15 @@ void func_0000C610(void) {
 }
 #endif
 
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000C644);
+#else
+void func_0000C644(s32 arg0, s32 arg1, s32 arg2) {
+    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x80003, (s32) func_0000C5E4, arg2);
+    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x80002, (s32) func_0000C610, arg2);
+    func_0000C4A0(arg0, 9);
+}
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00007704);
@@ -6630,7 +6675,15 @@ void func_0000C6B0(s32 arg0) {
 }
 #endif
 
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000C6E0);
+#else
+void func_0000C6E0(s32 arg0, s32 arg1, s32 arg2) {
+    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x80003, (s32) func_0000C5E4, arg2);
+    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x80002, (s32) func_0000C610, arg2);
+    func_0000C4A0(arg0, 0xA);
+}
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00007794);
