@@ -216,10 +216,17 @@ def declared_already(text, cb, m):
 def existing_ret(text, cls_block, meth, params):
     """Return type of an existing declaration of meth(params) in a class block, or None."""
     body = text[cls_block[0]:cls_block[1]]
-    norm = lambda s: re.sub(r"\s+", "", s).replace("constchar", "charconst")  # noqa: E731
+    def norm(s):  # `const char *` == `char const*`, paf::View == View inside namespace paf
+        s = re.sub(r"\s+", " ", s).strip()
+        s = re.sub(r"^const (\w+)", r"\1 const", s)
+        return re.sub(r"\s+", "", s).replace("paf::", "").replace("vsh::", "")
+    TW = {"int", "char", "short", "long", "float", "double", "bool", "void", "unsigned", "signed", "const"}
+
+    def strip_name(p):
+        mm = re.match(r"^(.*?[\s*&])(\w+)$", p.strip())
+        return mm[1].strip() if mm and mm[2] not in TW and mm[1].strip() else p.strip()
     for m in re.finditer(rf"^\s*(?:virtual\s+|static\s+)?(.*?)\b{re.escape(meth)}\s*\(([^)]*)\)", body, re.M):
-        ps = [re.sub(r"\s*\b\w+$", "", p.strip()) if re.search(r"[\w*&]\s+\w+$", p.strip()) else p.strip()
-              for p in m[2].split(",") if p.strip()]
+        ps = [strip_name(p) for p in CM.split_top(m[2]) if p.strip()]
         if [norm(p) for p in ps] == [norm(p) for p in params]:
             return m[1].strip() or "void"
     return None
@@ -394,8 +401,9 @@ def main():
                 gen.insert(0, f"class {cn};\n")
         if need_place and "operator new(unsigned int, void *p)" not in tshared["paf"]:
             tshared["paf"] = tshared["paf"].replace("#ifdef __cplusplus\n", "#ifdef __cplusplus\n" + PLACEMENT + "\n", 1)
-        if gen:
-            types["0_cxx_calls"] = "#ifdef __cplusplus\n" + "".join(gen) + "#endif"
+        if gen:  # added to an earlier run's block (its declarations are still used)
+            prev = types.get("0_cxx_calls", "#ifdef __cplusplus\n#endif")
+            types["0_cxx_calls"] = prev[:prev.rindex("#endif")] + "".join(g for g in gen if g not in prev) + "#endif"
         for k, p in SHARED.items():
             p.write_text(tshared[k])
         # prototypes nobody calls or defines any more
