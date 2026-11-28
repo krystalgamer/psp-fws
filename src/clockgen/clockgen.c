@@ -30,9 +30,9 @@ s32 module_start(void) {
 
 #if FW_VERSION < 271
 s32 module_reboot_before(void) {
-    if (D_00000930 >= 0) {
-        sceKernelDeleteSema(D_00000930);
-        D_00000930 = -1;
+    if (D_00000930.mutex >= 0) {
+        sceKernelDeleteSema(D_00000930.mutex);
+        D_00000930.mutex = -1;
     }
     sceKernelUnregisterSysEventHandler(&D_0000093C);
     return 0;
@@ -47,9 +47,9 @@ INCLUDE_ASM("nonmatchings/clockgen", sceClockgenInit);
 
 #if FW_VERSION < 271
 s32 sceClockgenEnd(void) {
-    if (D_00000930 >= 0) {
-        sceKernelDeleteSema(D_00000930);
-        D_00000930 = -1;
+    if (D_00000930.mutex >= 0) {
+        sceKernelDeleteSema(D_00000930.mutex);
+        D_00000930.mutex = -1;
     }
     sceKernelUnregisterSysEventHandler(&D_0000093C);
     return 0;
@@ -78,17 +78,17 @@ INCLUDE_ASM("nonmatchings/clockgen", func_0000041C);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_0000041C(void) {
-    func_000006C0(1, M2C_VFIELD(&D_00000930, u8, 5) & 0xFF);
-    func_000006C0(2, M2C_VFIELD(&D_00000930, u8, 6) & 0xFF);
-    sceKernelSignalSema(M2C_VFIELD(&D_00000930, s32, 0), 1);
+    func_000006C0(1, M2C_VFIELD(&D_00000930.mutex, u8, 5) & 0xFF);
+    func_000006C0(2, M2C_VFIELD(&D_00000930.mutex, u8, 6) & 0xFF);
+    sceKernelSignalSema(M2C_VFIELD(&D_00000930.mutex, s32, 0), 1);
     return 0;
 }
 #endif
 
 #if FW_VERSION == 100
 s32 func_0000041C(void) {
-    func_000006C0(1, M2C_VFIELD(&D_00000930, u8, 5) & 0xFF);
-    func_000006C0(2, M2C_VFIELD(&D_00000930, u8, 6) & 0xFF);
+    func_000006C0(1, M2C_VFIELD(&D_00000930.mutex, u8, 5) & 0xFF);
+    func_000006C0(2, M2C_VFIELD(&D_00000930.mutex, u8, 6) & 0xFF);
     return 0;
 }
 #endif
@@ -97,7 +97,7 @@ s32 func_0000041C(void) {
 INCLUDE_ASM("nonmatchings/clockgen", sceClockgenGetRevision);
 #else
 s32 sceClockgenGetRevision(void) {
-    return M2C_VFIELD(&D_00000930, u8, 4) & 0xFF;
+    return M2C_VFIELD(&D_00000930.mutex, u8, 4) & 0xFF;
 }
 #endif
 
@@ -131,8 +131,8 @@ s32 func_00000468(s32 arg0) {
     case 0x400:
         break;
     case 0x100000:
-        func_000006C0(1, M2C_VFIELD(&D_00000930, u8, 5) & 0xFF);
-        func_000006C0(2, M2C_VFIELD(&D_00000930, u8, 6) & 0xFF);
+        func_000006C0(1, M2C_VFIELD(&D_00000930.mutex, u8, 5) & 0xFF);
+        func_000006C0(2, M2C_VFIELD(&D_00000930.mutex, u8, 6) & 0xFF);
         break;
     }
     return 0;
