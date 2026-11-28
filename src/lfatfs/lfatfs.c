@@ -8,6 +8,15 @@
 #include "k1.h"
 #include "lfatfs_decls.h"
 
+/* SCE assert helper (lflash.c): the inlined __FILE__/__FUNCTION__ arguments end up in
+   callee-saved registers loaded in the prologue. */
+static inline void lflashAssert(s32 ok, const char *file, const char *func, s32 line) {
+    if (!ok) {
+        Kprintf(D_0000D874, file, func, line);
+        sceKernelAssert(ok, 0);
+    }
+}
+
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/lfatfs", D_0000BF7C);
 #endif
@@ -3961,8 +3970,94 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_000092B4);
 INCLUDE_ASM("nonmatchings/lfatfs", func_00009354);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
-INCLUDE_ASM("nonmatchings/lfatfs", SegmentAddFreeBlock);
+#if FW_VERSION == 100
+s32 SegmentAddFreeBlock(LFlashSegment *seg, s32 pbn) {
+    LFlashFreeBlock *blk;
+    void *p;
+
+    p = sceKernelAllocHeapMemory(D_0000D984, sizeof(LFlashFreeBlock));
+    if (p == NULL) {
+        lflashAssert(0, D_0000C56C, D_0000D8C0, 0x1CA);
+    }
+    blk = p;
+    if (blk == NULL) {
+        lflashAssert(0, D_0000C56C, "SegmentAddFreeBlock", 0x426);
+        return 0x80270001;
+    }
+    blk->next = NULL;
+    blk->prev = NULL;
+    blk->pbn = pbn;
+    if (seg->freeHead == NULL && seg->freeTail == NULL) {
+        seg->freeHead = blk;
+        seg->freeTail = blk;
+    } else {
+        blk->prev = seg->freeTail;
+        seg->freeTail->next = blk;
+        seg->freeTail = blk;
+    }
+    seg->nFree++;
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 152
+s32 SegmentAddFreeBlock(LFlashSegment *seg, s32 pbn) {
+    LFlashFreeBlock *blk;
+    void *p;
+
+    p = sceKernelAllocHeapMemory(D_0000D984, sizeof(LFlashFreeBlock));
+    if (p == NULL) {
+        lflashAssert(0, D_0000C56C, D_0000D8C0, 0x2D1);
+    }
+    blk = p;
+    if (blk == NULL) {
+        lflashAssert(0, D_0000C56C, "SegmentAddFreeBlock", 0x53E);
+        return 0x80270001;
+    }
+    blk->next = NULL;
+    blk->prev = NULL;
+    blk->pbn = pbn;
+    if (seg->freeHead == NULL && seg->freeTail == NULL) {
+        seg->freeHead = blk;
+        seg->freeTail = blk;
+    } else {
+        blk->prev = seg->freeTail;
+        seg->freeTail->next = blk;
+        seg->freeTail = blk;
+    }
+    seg->nFree++;
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 152
+s32 SegmentAddFreeBlock(LFlashSegment *seg, s32 pbn) {
+    LFlashFreeBlock *blk;
+    void *p;
+
+    p = sceKernelAllocHeapMemory(D_0000D984, sizeof(LFlashFreeBlock));
+    if (p == NULL) {
+        lflashAssert(0, D_0000C56C, D_0000D8C0, 0x2D4);
+    }
+    blk = p;
+    if (blk == NULL) {
+        lflashAssert(0, D_0000C56C, "SegmentAddFreeBlock", 0x541);
+        return 0x80270001;
+    }
+    blk->next = NULL;
+    blk->prev = NULL;
+    blk->pbn = pbn;
+    if (seg->freeHead == NULL && seg->freeTail == NULL) {
+        seg->freeHead = blk;
+        seg->freeTail = blk;
+    } else {
+        blk->prev = seg->freeTail;
+        seg->freeTail->next = blk;
+        seg->freeTail = blk;
+    }
+    seg->nFree++;
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 250
@@ -4380,9 +4475,48 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_0000A5C4);
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 INCLUDE_ASM("nonmatchings/lfatfs", BootSequence);
+#endif
 
+#if FW_VERSION == 100
+s32 SegmentInit(LFlashSegment *seg, s32 segno) {
+    u16 i;
+    void *p;
+    u16 *t;
+
+    seg->segno = segno;
+    seg->firstLbn = segno * 480;
+    seg->firstPbn = segno * 496;
+    seg->maxLbn = seg->firstLbn + 480;
+    seg->maxPbn = seg->firstPbn + 496;
+    if (seg->lpTable == NULL) {
+        p = sceKernelAllocHeapMemory(D_0000D984, 480 * sizeof(u16));
+        if (p == NULL) {
+            lflashAssert(0, D_0000C56C, D_0000D8C0, 0x1CA);
+        }
+        seg->lpTable = p;
+        if (seg->lpTable == NULL) {
+            Kprintf("lflash.c:%s:SCE_LFLASH_ERROR_ERROR\n", "SegmentInit");
+            lflashAssert(0, D_0000C56C, "SegmentInit", 0x6CA);
+            return 0x80270001;
+        }
+    }
+    t = seg->lpTable;
+    for (i = 0; i < 480; i++) {
+        *t = 0xFFFF;
+        t++;
+    }
+    seg->nFree = 0;
+    seg->freeHead = NULL;
+    seg->freeTail = NULL;
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/lfatfs", SegmentInit);
+#endif
 
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 INCLUDE_ASM("nonmatchings/lfatfs", Initialize);
 #endif
 

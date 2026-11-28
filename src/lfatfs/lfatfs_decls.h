@@ -87,15 +87,23 @@ struct UFatUnit {
 };
 
 typedef struct LFlashSegment LFlashSegment;
+/* free physical block list node, 0xC bytes */
+typedef struct LFlashFreeBlock {
+    struct LFlashFreeBlock *prev; /* 0x0 */
+    struct LFlashFreeBlock *next; /* 0x4 */
+    u16 pbn; /* 0x8 */
+} LFlashFreeBlock;
 /* lflash segment, 0x1C bytes */
 struct LFlashSegment {
-    u8 pad0[0x4];
+    s32 segno; /* 0x0 */
     u16 firstLbn; /* 0x4 */
     u16 firstPbn; /* 0x6 */
     u16 maxLbn; /* 0x8 */
     u16 maxPbn; /* 0xA */
     u16 *lpTable; /* 0xC */
-    u8 pad10[0xC];
+    s32 nFree; /* 0x10 */
+    LFlashFreeBlock *freeHead; /* 0x14 */
+    LFlashFreeBlock *freeTail; /* 0x18 */
 };
 
 typedef struct LFlashDev LFlashDev;
