@@ -25,3 +25,5 @@ func_000002FC = 0x00000320; // type:func rom:0x3C0
 func_00000354 = 0x00000378; // type:func rom:0x418
 D_000004C4_v352 = 0x000004C4; // rom:0x564
 // shared names (tools/add_version.py) end
+g_heapUid = 0x00000588;
+g_heapInited = 0x0000057C;
