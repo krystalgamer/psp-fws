@@ -342,27 +342,15 @@ INCLUDE_ASM("nonmatchings/me_wrapper", func_00001114);
 INCLUDE_ASM("nonmatchings/me_wrapper", func_00001174);
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 271
+#if FW_VERSION >= 201
 void sceMeCore_driver_04AFF68E(void) {
     sceKernelWaitSema(D_000020A0, 1, NULL);
 }
-#endif
 
-#if FW_VERSION >= 271
-INCLUDE_ASM("nonmatchings/me_wrapper", sceMeCore_driver_04AFF68E);
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 271
 void sceMeCore_driver_B97B15D7(void) {
     sceKernelSignalSema(D_000020A0, 1);
 }
-#endif
 
-#if FW_VERSION >= 271
-INCLUDE_ASM("nonmatchings/me_wrapper", sceMeCore_driver_B97B15D7);
-#endif
-
-#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/me_wrapper", func_000012A4);
 
 INCLUDE_ASM("nonmatchings/me_wrapper", func_000012D4);
