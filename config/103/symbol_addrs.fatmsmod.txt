@@ -353,3 +353,4 @@ sceKernelCreateMbx = 0x00014528; // type:func
 sceKernelSendMbx = 0x00014538; // type:func
 sceKernelCreateThread = 0x00014548; // type:func
 sceKernelStartThread = 0x00014558; // type:func
+g_mountInfo = 0x0001968C;

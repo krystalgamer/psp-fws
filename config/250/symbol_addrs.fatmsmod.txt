@@ -638,3 +638,4 @@ D_0002411C_v250 = 0x0002411C; // rom:0x2419C
 D_0002455C_v250 = 0x0002455C; // rom:0x245DC
 func_00000020_v250 = 0x00000020; // type:func rom:0xA0
 // shared names (tools/add_version.py) end
+g_mountInfo = 0x0002C28C;
