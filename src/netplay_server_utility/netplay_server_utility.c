@@ -222,7 +222,9 @@ void func_000004DC(s32 arg0) {
     _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_00004570);
 }
 #else
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000004DC);
+void func_000004DC(s32 arg0) {
+    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_00004588);
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00000500);

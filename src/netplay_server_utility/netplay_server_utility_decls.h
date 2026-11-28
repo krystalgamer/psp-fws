@@ -92,6 +92,7 @@ extern M2C_UNK D_0000416C;
 extern s8 D_00004174;
 extern s32 D_00004490;
 extern M2C_UNK D_00004570;
+extern M2C_UNK D_00004588;
 extern s32 D_000045D0;
 extern s8 D_000045D4;
 extern s32 D_000045E4;
