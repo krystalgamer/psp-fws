@@ -1794,6 +1794,32 @@ s32 sceNet_lib_E9D457B6(struct ifnet *ifp, u32 cmd, void *data);
 #define strcpy_i(d, s) __builtin_strcpy((d), (s))
 #endif
 
+/* ip_output/icmp constants */
+#define IFF_BROADCAST 0x2
+#define ENETUNREACH 0x72
+#define EADDRNOTAVAIL 0x7D
+#define EACCES 0xD
+#define EMSGSIZE 0x7A
+#define IP_FORWARDING 0x1
+#define IP_RAWOUTPUT 0x2
+#define IP_RETURNMTU 0x4
+#define IP_ROUTETOIF 0x10
+#define IP_ALLOWBROADCAST 0x20
+#define IPVERSION 4
+#define IP_DF 0x4000
+#define IP_MF 0x2000
+#define M_BCAST 0x0100
+#define M_MCAST 0x0200
+#define IP_DEFAULT_MULTICAST_TTL 1
+#define INADDR_BROADCAST __builtin_allegrex_wsbw(0xffffffff)
+#define in_nullhost(x) ((x).s_addr == __builtin_allegrex_wsbw(0))
+#define in_hosteq(s, t) ((s).s_addr == (t).s_addr)
+#define ifatoia(ifa) ((struct in_ifaddr *)(ifa))
+#define sintosa(sin) ((struct sockaddr *)(sin))
+#define satosin(sa) ((struct sockaddr_in *)(sa))
+#define HTONS(x) (x) = htons((u16)(x))
+#define NTOHS(x) (x) = htons((u16)(x))
+
 struct SceTailqHead {
     void *tqh_first;
     void **tqh_last;
