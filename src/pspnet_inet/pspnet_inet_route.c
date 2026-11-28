@@ -180,7 +180,7 @@ s32 rt_setgate(struct rtentry *rt0, struct sockaddr *dst, struct sockaddr *gate)
         new = sceNetMallocInternal(dlen + glen);
         if (new == 0)
             return 1;
-        func_0002C94C(new, 0, dlen + glen);
+        bzero(new, dlen + glen);
         rt->rt_nodes->rn_key = new;
     } else {
         new = rt->rt_nodes->rn_key;
@@ -228,7 +228,7 @@ void rt_maskedcopy(struct sockaddr *src, struct sockaddr *dst, struct sockaddr *
         *cp2++ = *cp1++ & *cp3++;
     }
     if (cp2 < cplim2) {
-        func_0002C94C(cp2, 0, (u32)(cplim2 - cp2));
+        bzero(cp2, (u32)(cplim2 - cp2));
     }
 }
 #endif
