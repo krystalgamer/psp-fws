@@ -12,6 +12,52 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
+namespace paf {
+class Framework {
+public:
+    static void * Instance();
+};
+}
+extern "C++" {
+namespace vsh {
+    int GetString_Back();
+    int GetString_Enter();
+    int Infobar_Close(bool);
+    int ShowButtonNavigation_Back(bool);
+    int ShowButtonNavigation_Enter(bool);
+}
+}
+namespace vsh {
+class FixedAlloc {
+public:
+    int Unlock(char const*);
+    static int Instance();
+};
+}
+namespace paf {
+class PhHandler {
+public:
+    int KillTimerCB(int);
+};
+}
+class PSJSExec {
+public:
+    int FinalizeExecSync();
+};
+class PSJSHeap {
+public:
+    static int private_free(void*);
+};
+namespace paf {
+class PhApplication {
+public:
+    static int FinishDispList();
+    static int StartDispList();
+};
+}
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_00051158 is data (vptr = label - 8 + 8) */
 class Class_00051158 {
 public:
@@ -1733,6 +1779,12 @@ typedef struct Class_000535A0 Class_000535A0;
 typedef struct Class_00054620 Class_00054620;
 typedef struct Class_00056640 Class_00056640;
 typedef struct Class_00056760 Class_00056760;
+typedef struct FixedAlloc FixedAlloc;
+typedef struct Framework Framework;
+typedef struct PSJSExec PSJSExec;
+typedef struct PSJSHeap PSJSHeap;
+typedef struct PhApplication PhApplication;
+typedef struct PhHandler PhHandler;
 struct Class_00051158 {
     void *vptr;
 };
@@ -1755,6 +1807,24 @@ struct Class_00056640 {
     void *vptr;
 };
 struct Class_00056760 {
+    void *vptr;
+};
+struct FixedAlloc {
+    void *vptr;
+};
+struct Framework {
+    void *vptr;
+};
+struct PSJSExec {
+    void *vptr;
+};
+struct PSJSHeap {
+    void *vptr;
+};
+struct PhApplication {
+    void *vptr;
+};
+struct PhHandler {
     void *vptr;
 };
 #endif
@@ -1919,39 +1989,19 @@ void _ZN14Class_00056760D2Ev(M2C_UNK **arg0);
 void _ZN19Class_00051D30_v271D0Ev(M2C_UNK **arg0);
 void _ZN19Class_00051D30_v271D1Ev(M2C_UNK **arg0);
 void _ZN19Class_00051D30_v271D2Ev(M2C_UNK **arg0);
-M2C_UNK _ZN3paf13PhApplication13StartDispListEv(void);
-M2C_UNK _ZN3paf13PhApplication14FinishDispListEv(void);
 M2C_UNK _ZN3paf4View11ForEachPageEPFbPS0_PvS2_ES2_(s32, M2C_UNK *, void *);
-void *_ZN3paf4View4FindEPKc(M2C_UNK *);
-s32 _ZN3paf6Module12SetInterfaceEiPv(s32, s32, s32);
 M2C_UNK _ZN3paf8PhButtonD2Ev(M2C_UNK **);
-M2C_UNK _ZN3paf8PhWidget13UpdateCamerasEv(void *);
-void *_ZN3paf8PhWidget9FindChildEPKci(s32, const char *, M2C_UNK);
 M2C_UNK _ZN3paf8PhWidgetD2Ev(M2C_UNK **);
-void *_ZN3paf9Framework8InstanceEv(void);
-s32 _ZN3paf9PhHandler11KillTimerCBEi(s32, s32);
 M2C_UNK _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(s32, s32, M2C_UNK *, M2C_UNK);
 M2C_UNK _ZN3paf9PhSRender8SetStyleEiRK4vec4(s32);
 M2C_UNK _ZN3paf9PhSRender8SetStyleEif(s32);
 M2C_UNK _ZN3paf9PhSRender8SetStyleEii(s32);
-M2C_UNK _ZN3vsh10FixedAlloc6UnlockEPKc(s32, M2C_UNK *);
-s32 _ZN3vsh10FixedAlloc8InstanceEv(void);
-M2C_UNK _ZN3vsh13Infobar_CloseEb(M2C_UNK);
-s32 _ZN3vsh14GetString_BackEv(void);
-s32 _ZN3vsh15GetString_EnterEv(void);
-M2C_UNK _ZN3vsh25ShowButtonNavigation_BackEb(M2C_UNK);
-M2C_UNK _ZN3vsh26ShowButtonNavigation_EnterEb(M2C_UNK);
 M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
 M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);
-M2C_UNK _ZN8PSJSExec16FinalizeExecSyncEv(s32);
-M2C_UNK _ZN8PSJSHeap12private_freeEPv(void *);
-void *_ZNK3paf4View12GetInterfaceEi(void *, M2C_UNK);
 M2C_UNK _ZNK3paf9PhSRender8GetStyleEiR4vec4(s32);
 M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRb(s32);
 M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRf(s32);
 M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRi(s32);
-M2C_UNK _ZdlPv(s32);
-void *_Znwj(M2C_UNK);
 M2C_UNK func_00000000(...);
 s32 func_00000178_v330(void);
 s32 func_00000178_v340(void);

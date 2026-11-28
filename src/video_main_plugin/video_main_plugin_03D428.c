@@ -17,12 +17,12 @@ void func_0003D464(void **arg0) {
     if (var_v0 != var_a0) {
         do {
             temp_s0 = M2C_FIELD(var_v0, void **, 4);
-            _ZN8PSJSHeap12private_freeEPv(var_v0);
+            PSJSHeap::private_free((void*) (var_v0));
             var_a0 = *arg0;
             var_v0 = temp_s0;
         } while (temp_s0 != var_a0);
     }
-    _ZN8PSJSHeap12private_freeEPv(var_a0);
+    PSJSHeap::private_free((void*) (var_a0));
 }
 #endif
 
@@ -37,12 +37,12 @@ void func_0003D464(void **arg0) {
     if (var_v0 != var_a0) {
         do {
             temp_s0 = var_v0->unk4;
-            _ZN8PSJSHeap12private_freeEPv(var_v0);
+            PSJSHeap::private_free((void*) (var_v0));
             var_a0 = *arg0;
             var_v0 = temp_s0;
         } while (temp_s0 != var_a0);
     }
-    _ZN8PSJSHeap12private_freeEPv(var_a0);
+    PSJSHeap::private_free((void*) (var_a0));
 }
 #endif
 
@@ -1668,7 +1668,7 @@ void func_0004663C(s32 arg0) {
 
 #if FW_VERSION >= 310 && FW_VERSION < 350
 s32 func_00044DC4(void) {
-    return M2C_FIELD(_ZN3paf9Framework8InstanceEv(), s32 *, 0x9C);
+    return M2C_FIELD(((void *) paf::Framework::Instance()), s32 *, 0x9C);
 }
 #endif
 
@@ -1959,8 +1959,8 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_00049B28);
 #endif
 
 void func_00049C4C(void) {
-    _ZN3paf13PhApplication14FinishDispListEv();
-    _ZN3paf13PhApplication13StartDispListEv();
+    paf::PhApplication::FinishDispList();
+    paf::PhApplication::StartDispList();
 }
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_00049C70);
@@ -1979,7 +1979,7 @@ void func_0004A234(M2C_UNK **arg0) {
 #else
 void func_0004A234(M2C_UNK **arg0) {
     *arg0 = &D_00056020;
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
@@ -1998,7 +1998,7 @@ void func_0004A278(struct Unk_func_0004A278_0 *arg0) {
 void func_0004A278(struct Unk_func_0004A278_0 *arg0) {
     arg0->unk0 = &D_00055F88;
     arg0->unk8 = &D_00055220;
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
@@ -2161,15 +2161,15 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_0004AD0C);
 #if FW_VERSION < 350
 void func_0004B128(s32 **arg0) {
     *arg0 = &D_00056208;
-    _ZN3paf9PhHandler11KillTimerCBEi((s32) arg0, 0x01000009);
-    _ZN3paf9PhHandler11KillTimerCBEi((s32) arg0, 0x0100000A);
+    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x01000009);
+    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x0100000A);
     _ZN3paf8PhWidgetD2Ev(arg0);
 }
 #else
 void func_0004B128(s32 **arg0) {
     *arg0 = &D_00056410;
-    _ZN3paf9PhHandler11KillTimerCBEi((s32) arg0, 0x01000009);
-    _ZN3paf9PhHandler11KillTimerCBEi((s32) arg0, 0x0100000A);
+    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x01000009);
+    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x0100000A);
     _ZN3paf8PhWidgetD2Ev(arg0);
 }
 #endif
@@ -2177,16 +2177,16 @@ void func_0004B128(s32 **arg0) {
 #if FW_VERSION < 350
 void func_0004B178(s32 **arg0) {
     *arg0 = &D_00056208;
-    _ZN3paf9PhHandler11KillTimerCBEi((s32) arg0, 0x01000009);
-    _ZN3paf9PhHandler11KillTimerCBEi((s32) arg0, 0x0100000A);
+    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x01000009);
+    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x0100000A);
     _ZN3paf8PhWidgetD2Ev(arg0);
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #else
 void func_0004B178(s32 **arg0) {
     *arg0 = &D_00056410;
-    _ZN3paf9PhHandler11KillTimerCBEi((s32) arg0, 0x01000009);
-    _ZN3paf9PhHandler11KillTimerCBEi((s32) arg0, 0x0100000A);
+    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x01000009);
+    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x0100000A);
     _ZN3paf8PhWidgetD2Ev(arg0);
     scePaf_6261C0A5((s32) arg0);
 }
@@ -2325,7 +2325,7 @@ void func_0004C748(s32 **arg0) {
     *arg0 = &D_000562E0;
     func_00005878((s32) ((u8 *) arg0 + 0x334));
     _ZN3paf8PhButtonD2Ev(arg0);
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #else
 void func_0004C748(s32 **arg0) {
@@ -2442,7 +2442,7 @@ void func_0004CDE4(M2C_UNK **arg0) {
     *arg0 = &D_000565C0;
     D_00081F40 = 0;
     _ZN14Class_00051D68D2Ev((s32) arg0);
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
@@ -2474,7 +2474,7 @@ INCLUDE_RODATA("nonmatchings/video_main_plugin_03D428", D_000565C0);
 
 INCLUDE_RODATA("nonmatchings/video_main_plugin_03D428", D_000565E0);
 
-#if FW_VERSION == 271 || (FW_VERSION >= 300 && FW_VERSION < 350)
+#if FW_VERSION < 350
 void func_0004CFA8(struct Unk_func_0004CFA8_0 *arg0) {
     s32 temp_v0;
     struct Unk_func_0004CFA8_temp_v0_2 *temp_v0_2;
@@ -2483,18 +2483,16 @@ void func_0004CFA8(struct Unk_func_0004CFA8_0 *arg0) {
     if (temp_v0 == 0) {
 
     } else {
-        temp_v0_2 = _ZN3paf8PhWidget9FindChildEPKci(temp_v0, "video_home_menu_plane", 0);
+        temp_v0_2 = ((void *) ((paf::PhWidget *) (temp_v0))->paf::PhWidget::FindChild((char const*) ("video_home_menu_plane"), 0));
         arg0->unk20 = temp_v0_2;
         if (temp_v0_2 != NULL) {
             temp_v0_2->unk1FD = 0;
             temp_v0_2->unk1FE = 0;
-            _ZN3paf8PhWidget13UpdateCamerasEv(temp_v0_2);
+            ((paf::PhWidget *) (temp_v0_2))->paf::PhWidget::UpdateCameras();
         }
     }
 }
-#endif
-
-#if FW_VERSION >= 350
+#else
 void func_0004CFA8(struct Unk_func_0004CFA8_0 *arg0) {
     s32 temp_v0;
     void *temp_v0_2;
@@ -2503,32 +2501,12 @@ void func_0004CFA8(struct Unk_func_0004CFA8_0 *arg0) {
     if (temp_v0 == 0) {
 
     } else {
-        temp_v0_2 = _ZN3paf8PhWidget9FindChildEPKci(temp_v0, "video_home_menu_plane", 0);
+        temp_v0_2 = ((void *) ((paf::PhWidget *) (temp_v0))->paf::PhWidget::FindChild((char const*) ("video_home_menu_plane"), 0));
         arg0->unk20 = temp_v0_2;
         if (temp_v0_2 != NULL) {
             M2C_FIELD(temp_v0_2, s8 *, 0x1FD) = 0;
             M2C_FIELD(temp_v0_2, s8 *, 0x1FE) = 0;
-            _ZN3paf8PhWidget13UpdateCamerasEv(temp_v0_2);
-        }
-    }
-}
-#endif
-
-#if FW_VERSION == 282
-void func_0004CFA8(struct Unk_func_0004CFA8_0 *arg0) {
-    s32 temp_v0;
-    struct Unk_func_0004CFA8_temp_v0_2 *temp_v0_2;
-
-    temp_v0 = arg0->unk14;
-    if (temp_v0 == 0) {
-
-    } else {
-        temp_v0_2 = _ZN3paf8PhWidget9FindChildEPKci(temp_v0, "video_home_menu_plane", 0);
-        arg0->unk20 = temp_v0_2;
-        if (temp_v0_2 != NULL) {
-            temp_v0_2->unk1FD = 0;
-            temp_v0_2->unk1FE = 0;
-            _ZN3paf8PhWidget13UpdateCamerasEv(temp_v0_2);
+            ((paf::PhWidget *) (temp_v0_2))->paf::PhWidget::UpdateCameras();
         }
     }
 }
@@ -2667,7 +2645,7 @@ void func_0004D840(struct Unk_func_0004D840_0 *arg0, s32 arg1) {
 #if FW_VERSION >= 350
 void func_0004D890(void) {
     void *sp0;
-    _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, _ZN3vsh15GetString_EnterEv());
+    _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, ((s32) vsh::GetString_Enter()));
     func_00005878(&sp0);
     _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, sceVshCommonGui_EC899EBE());
     func_00005878(&sp0);
@@ -2675,9 +2653,9 @@ void func_0004D890(void) {
 #else
 void func_0004D890(void) {
     void *sp0;
-    _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, _ZN3vsh15GetString_EnterEv());
+    _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, ((s32) vsh::GetString_Enter()));
     func_00005878(&sp0);
-    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, _ZN3vsh14GetString_BackEv());
+    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, ((s32) vsh::GetString_Back()));
     func_00005878(&sp0);
 }
 #endif
@@ -2692,14 +2670,14 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_0004DABC);
 
 #if FW_VERSION >= 350
 s32 func_0004DB00(void) {
-    _ZN3vsh26ShowButtonNavigation_EnterEb(0);
+    vsh::ShowButtonNavigation_Enter((bool) 0);
     sceVshCommonGui_891DD627(0);
     return 1;
 }
 #else
 s32 func_0004DB00(void) {
-    _ZN3vsh26ShowButtonNavigation_EnterEb(0);
-    _ZN3vsh25ShowButtonNavigation_BackEb(0);
+    vsh::ShowButtonNavigation_Enter((bool) 0);
+    vsh::ShowButtonNavigation_Back((bool) 0);
     return 1;
 }
 #endif
@@ -2730,7 +2708,7 @@ void func_0004DB54(M2C_UNK **arg0) {
     *arg0 = &D_000567A0;
     D_00081F4C = 0;
     _ZN14Class_00051D68D2Ev((s32) arg0);
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 

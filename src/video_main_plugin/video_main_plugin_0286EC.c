@@ -100,7 +100,7 @@ void func_00029380(M2C_UNK **arg0) {
 #if FW_VERSION >= 282 && FW_VERSION < 350
 void func_00029380(M2C_UNK **arg0) {
     *arg0 = &D_00053D78;
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
@@ -283,7 +283,7 @@ void func_0002AEE0(struct Unk_func_0002AEE0_0 *arg0, struct Unk_func_0002AEE0_1 
             arg0->unk1FD = 1U;
             arg0->unk1FE = 1;
         }
-        _ZN3paf8PhWidget13UpdateCamerasEv(arg0);
+        ((paf::PhWidget *) (arg0))->paf::PhWidget::UpdateCameras();
     }
 }
 
@@ -871,7 +871,7 @@ void *func_0003064C(s32 arg0, s32 arg1) {
 
     var_v0 = D_00081D84;
     if (var_v0 == 0) {
-        temp_v0 = _Znwj(0x10);
+        temp_v0 = ((void *) operator new((unsigned int) (0x10)));
         func_000305D4(temp_v0, arg0, arg1);
         D_00081D84 = (s32) temp_v0;
         var_v0 = (s32) temp_v0;
@@ -1309,7 +1309,7 @@ void func_000328DC(M2C_UNK **arg0) {
     *arg0 = &D_00054E28;
     D_00081DF0 = 0;
     _ZN14Class_00051D68D2Ev((s32) arg0);
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
@@ -1345,7 +1345,7 @@ void func_00032AA4(struct Unk_func_00032AA4_0 *arg0) {
     arg0->unk0 = &D_00054E60;
     sceKernelDeleteSema(arg0->unk44);
     arg0->unk0 = &D_00054E90;
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
@@ -1390,7 +1390,7 @@ void func_00033008(M2C_UNK **arg0) {
 #if FW_VERSION >= 282 && FW_VERSION < 350
 void func_00033008(M2C_UNK **arg0) {
     *arg0 = &D_00054E90;
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
@@ -1749,7 +1749,7 @@ void func_00036B20(M2C_UNK **arg0) {
 #if FW_VERSION >= 282 && FW_VERSION < 350
 void func_00036B20(M2C_UNK **arg0) {
     *arg0 = &D_00055220;
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
@@ -1975,14 +1975,14 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_0286EC", func_00038458);
 
 #if FW_VERSION >= 350
 s32 func_00038524(void) {
-    _ZN8PSJSExec16FinalizeExecSyncEv(scePaf_88784487(&D_00055298) + 0xF8);
+    ((PSJSExec *) (scePaf_88784487(&D_00055298) + 0xF8))->PSJSExec::FinalizeExecSync();
     return 0;
 }
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
 s32 func_00038524(void) {
-    _ZN8PSJSExec16FinalizeExecSyncEv(_ZN3paf4View4FindEPKc(&D_00055298) + 0xF8);
+    ((PSJSExec *) (((void *) paf::View::Find((char const*) (&D_00055298))) + 0xF8))->PSJSExec::FinalizeExecSync();
     return 0;
 }
 #endif

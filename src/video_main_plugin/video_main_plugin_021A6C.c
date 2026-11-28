@@ -81,7 +81,7 @@ void func_00022078(s32 arg0) {
     if (var_s0 >= 0) {
         var_a1 = var_s0;
         do {
-            _ZdlPv(func_00022F14(temp_s1, var_a1));
+            operator delete((void *) (func_00022F14(temp_s1, var_a1)));
             temp_a1 = var_s0;
             var_s0 -= 1;
             func_00022F64(temp_s1, temp_a1);
@@ -243,8 +243,8 @@ void func_00022A04(s32 arg0) {
             temp_v0 = func_00020BF8(temp_s2, var_a1);
             if (temp_v0 != NULL) {
                 func_00027E70((*temp_v0)->unk4);
-                _ZdlPv((s32) *temp_v0);
-                _ZdlPv((s32) temp_v0);
+                operator delete((void *) ((s32) *temp_v0));
+                operator delete((void *) ((s32) temp_v0));
             }
             temp_a1 = var_s1;
             var_s1 -= 1;
@@ -398,7 +398,7 @@ void func_000237C8(M2C_UNK **arg0) {
 #else
 void func_000237C8(M2C_UNK **arg0) {
     *arg0 = &D_00053518;
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
@@ -410,7 +410,7 @@ void func_000237F0(M2C_UNK **arg0) {
 #else
 void func_000237F0(M2C_UNK **arg0) {
     *arg0 = &D_00053508;
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
@@ -422,7 +422,7 @@ void func_00023818(M2C_UNK **arg0) {
 #else
 void func_00023818(M2C_UNK **arg0) {
     *arg0 = &D_000534F8;
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
@@ -434,7 +434,7 @@ void func_00023840(M2C_UNK **arg0) {
 #else
 void func_00023840(M2C_UNK **arg0) {
     *arg0 = &D_000534E8;
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
@@ -446,7 +446,7 @@ void func_00023868(M2C_UNK **arg0) {
 #else
 void func_00023868(M2C_UNK **arg0) {
     *arg0 = &D_000534D8;
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
@@ -458,7 +458,7 @@ void func_00023890(M2C_UNK **arg0) {
 #else
 void func_00023890(M2C_UNK **arg0) {
     *arg0 = &D_000534C8;
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 
 INCLUDE_RODATA("nonmatchings/video_main_plugin_021A6C", D_000534C8);
@@ -611,7 +611,7 @@ void func_000242D8(struct Unk_func_000242D8_0 *arg0) {
             do {
                 temp_s0 = var_v0->unk8;
                 if (var_v0 != NULL) {
-                    _ZdlPv((s32) var_v0);
+                    operator delete((void *) ((s32) var_v0));
                 }
                 var_v0 = temp_s0;
             } while (temp_s0 != NULL);
@@ -651,7 +651,7 @@ void func_00024330(struct Unk_func_00024330_0 *arg0) {
             do {
                 temp_s0 = var_v0->unk8;
                 if (var_v0 != NULL) {
-                    _ZdlPv((s32) var_v0);
+                    operator delete((void *) ((s32) var_v0));
                 }
                 var_v0 = temp_s0;
             } while (temp_s0 != NULL);
@@ -692,13 +692,13 @@ void func_00024388(struct Unk_func_00024388_0 *arg0) {
             do {
                 temp_s0 = var_v0->unk8;
                 if (var_v0 != NULL) {
-                    _ZdlPv((s32) var_v0);
+                    operator delete((void *) ((s32) var_v0));
                 }
                 var_v0 = temp_s0;
             } while (temp_s0 != NULL);
         }
     }
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
@@ -893,7 +893,7 @@ s32 func_000251D0(s32 arg0) {
 void func_000251F8(void *arg0) {
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00053718;
     func_00025910(M2C_FIELD(arg0, s32 *, 4));
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #else
 void func_000251F8(void *arg0) {
@@ -1150,7 +1150,7 @@ void func_00025F2C(M2C_UNK **arg0) {
 
 void func_00025F3C(M2C_UNK **arg0) {
     *arg0 = &D_000538B8;
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_00025F64);
@@ -1239,7 +1239,7 @@ void func_000269C4(M2C_UNK **arg0) {
 #else
 void func_000269C4(M2C_UNK **arg0) {
     *arg0 = &D_00053B58;
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
