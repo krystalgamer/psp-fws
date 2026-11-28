@@ -11,15 +11,11 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00000024);
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000000AC);
 
-#if FW_VERSION >= 102
-INCLUDE_ASM("nonmatchings/sysconf_plugin", module_start);
-#else
 s32 module_start(s32 arg0, s32 *arg1) {
     func_00000000();
     func_000005EC(*arg1);
     return 0;
 }
-#endif
 
 #if FW_VERSION < 282
 s32 module_stop(void) {
@@ -988,17 +984,11 @@ void func_00000580(void) {
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000005EC);
-#endif
-
-#if FW_VERSION < 201
+#if FW_VERSION < 271
 void func_000005EC(s32 arg0) {
     _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_00012708);
 }
-#endif
 
-#if FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000005D8);
 
 void func_00000684(void) {
@@ -1402,20 +1392,12 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00001B58);
 void func_00001C0C(M2C_UNK **arg0) {
     *arg0 = &D_0001A668;
 }
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00001C1C);
-#endif
-
-#if FW_VERSION >= 282 && FW_VERSION < 350
 void func_00001C1C(M2C_UNK **arg0) {
     *arg0 = &D_0001A668;
     _ZdlPv(arg0);
 }
-#endif
 
-#if FW_VERSION >= 282
 INCLUDE_RODATA("nonmatchings/sysconf_plugin", D_0001A668);
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin", D_0001A670);
@@ -2270,19 +2252,11 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000033D0);
 void func_000034E4(void) {
 
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000034EC);
-#endif
-
-#if FW_VERSION < 201
 void func_000034EC(s32 arg0) {
     _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10001, (s32) func_000034E4, 0);
 }
-#endif
 
-#if FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00003518);
 #endif
 
@@ -2310,11 +2284,7 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000036A4);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000370C);
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000377C);
-#endif
-
-#if FW_VERSION < 201
+#if FW_VERSION < 260
 void func_0000377C(s32 arg0) {
     _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10001, (s32) func_000034E4, 0);
 }
@@ -2738,13 +2708,7 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000054FC);
 void func_0000407C(void) {
 
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00004084);
-#endif
-
-#if FW_VERSION < 201
 void func_00004084(s32 arg0) {
     _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10001, (s32) func_0000407C, 0);
 }
@@ -2793,11 +2757,7 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00004C1C);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00004C48);
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00004128);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 260
 void func_00004128(s32 arg0) {
     _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10001, (s32) func_0000407C, 0);
 }
@@ -3263,18 +3223,12 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00005014);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00006EDC);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 350
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00006F58);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 350
 void func_00006F58(void *arg0) {
     _ZN3paf4View9PageCloseEPKc(D_0001F320, M2C_FIELD(M2C_FIELD(arg0, void **, 0x1D0), s8 **, 4));
     InputDevice_PspPad_Unlock();
 }
-#endif
-
-#if FW_VERSION >= 350
+#else
 void func_00006F58(void *arg0) {
     _ZN3paf4View9PageCloseEPKc(D_00021C70, (char*) M2C_FIELD(M2C_FIELD(arg0, void **, 0x1D0), s32 **, 4));
     InputDevice_PspPad_Unlock();
@@ -3531,19 +3485,15 @@ void func_000069F8(void) {
 void func_000069F8(void) {
 
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00006A00);
-#endif
-
-#if FW_VERSION < 201
 void func_00006A00(s32 arg0) {
     _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10001, (s32) func_000069F8, 0);
 }
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00006A00);
+
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00009168);
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00009184);
@@ -3873,11 +3823,7 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000A770);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000A79C);
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00006C90);
-#endif
-
-#if FW_VERSION < 201
+#if FW_VERSION < 260
 void func_00006C90(s32 arg0) {
     _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10001, (s32) func_000069F8, 0);
 }
@@ -4114,13 +4060,7 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000078BC);
 void func_000079C4(void) {
 
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000079CC);
-#endif
-
-#if FW_VERSION < 201
 void func_000079CC(s32 arg0) {
     _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10001, (s32) func_000079C4, 0);
 }
@@ -4170,14 +4110,14 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00007BEC);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000B764);
 #endif
 
-#if (FW_VERSION >= 201 && FW_VERSION < 260) || FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000B79C);
-#endif
-
-#if FW_VERSION < 201
+#if FW_VERSION < 260
 void func_0000B79C(s32 arg0) {
     _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10001, (s32) func_000079C4, 0);
 }
+#endif
+
+#if FW_VERSION >= 282
+INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000B79C);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -5646,11 +5586,7 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000F064_v260);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000A92C);
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000A9F0);
-#endif
-
-#if FW_VERSION < 201
+#if FW_VERSION < 260
 void func_0000A9F0(s32 arg0) {
     _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10001, (s32) func_0000A748, 0);
 }
@@ -6188,13 +6124,7 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000C4EC);
 void func_0000C5B8(void) {
 
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000C5C0);
-#endif
-
-#if FW_VERSION < 201
 void func_0000C5C0(s32 arg0) {
     _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10001, (s32) func_0000C5B8, 0);
 }
@@ -6248,14 +6178,14 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000C7E0);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00014DEC);
 #endif
 
-#if (FW_VERSION >= 201 && FW_VERSION < 260) || FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00014E24);
-#endif
-
-#if FW_VERSION < 201
+#if FW_VERSION < 260
 void func_00014E24(s32 arg0) {
     _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10001, (s32) func_0000C5B8, 0);
 }
+#endif
+
+#if FW_VERSION >= 282
+INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00014E24);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -6354,11 +6284,7 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin", D_00015040);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00013FD0);
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000CE78);
-#endif
-
-#if FW_VERSION < 201
+#if FW_VERSION < 260
 void func_0000CE78(s32 arg0) {
     _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10001, (s32) func_0000CE70, 0);
 }
@@ -6392,11 +6318,7 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000D030);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000D098);
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000D108);
-#endif
-
-#if FW_VERSION < 201
+#if FW_VERSION < 260
 void func_0000D108(s32 arg0) {
     _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10001, (s32) func_0000CE70, 0);
 }
@@ -7000,52 +6922,30 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000175BC);
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000175F8);
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000E680);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 282
 s32 func_0000E680(s32 arg0) {
     M2C_FIELD(arg0, s32 *, 0x30) = -1;
     return _ZN11PageManager4ExitEv();
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000E6A4);
-#endif
-
-#if FW_VERSION < 201
 void func_0000E6A4(void *arg0) {
     _ZN3paf4View8PageOpenEPKcii(M2C_FIELD(arg0, s32 *, 4), &D_0001EE04, 0, 0);
 }
-#endif
-
-#if FW_VERSION >= 282
+#else
 void func_00017644(struct Unk_func_00017644_0 *arg0) {
     arg0->unk30 = -1;
     _ZN11PageManager4ExitEv();
 }
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00017668);
-#endif
-
-#if FW_VERSION >= 282 && FW_VERSION < 350
 void func_00017668(struct Unk_func_00017668_0 *arg0) {
     _ZN3paf4View8PageOpenEPKcii(arg0->unk4, &D_0001EE04, 0, 0);
 }
 #endif
 
-#if FW_VERSION >= 102
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00017694);
-#else
 s32 func_00017694(s32 arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x30) = arg1;
     return _ZN3paf4View8PageOpenEPKcii(M2C_FIELD(arg0, s32 *, 4), &D_0001EE04, 0, 0);
 }
-#endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
 void func_0000E700(void *arg0) {
@@ -7218,41 +7118,29 @@ s32 func_00017A98(struct Unk_func_00017A98_0 *arg0) {
 void func_00017AA0(struct Unk_func_00017AA0_0 *arg0, s32 *arg1) {
     _ZN3paf4View8PageOpenEPKcii(arg0->unk4, arg1, 0, 0);
 }
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00017AC4);
-#endif
-
-#if FW_VERSION >= 282 && FW_VERSION < 350
 void func_00017AC4(struct Unk_func_00017AC4_0 *arg0, s32 arg1) {
     _ZN3paf4View12PageActivateEPKc(arg0->unk4, arg1);
 }
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00017AE0);
-#endif
-
-#if FW_VERSION >= 282 && FW_VERSION < 350
 void func_00017AE0(struct Unk_func_00017AE0_0 *arg0, s32 arg1) {
     _ZN3paf4View9PageCloseEPKc(arg0->unk4, arg1);
 }
-#endif
 
-#if FW_VERSION >= 282
 void func_00017AFC(struct Unk_func_00017AFC_0 *arg0) {
     _ZNK3paf4View8PageRootEPKc(arg0->unk4);
 }
-#else
+#endif
+
+#if FW_VERSION < 282
 void func_00017B18(void *arg0, s32 arg1) {
     _ZN3paf4View12PageActivateEPKc(M2C_FIELD(arg0, s32 *, 4), arg1);
 }
+#else
+INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00017B18);
 #endif
 
-#if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00017B18);
-#else
+#if FW_VERSION < 282
 void func_0000EE2C(void *arg0, s32 arg1) {
     _ZN3paf4View9PageCloseEPKc(M2C_FIELD(arg0, s32 *, 4), arg1);
 }
