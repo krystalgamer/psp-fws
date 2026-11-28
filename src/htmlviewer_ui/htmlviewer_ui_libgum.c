@@ -53,22 +53,13 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui_libgum", func_00045AA8);
 
 INCLUDE_ASM("nonmatchings/htmlviewer_ui_libgum", func_00045B08);
 
-void func_00045B4C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    func_00045D2C();
-    func_0004DACC(arg0, arg1, arg2, arg3, arg4);
-}
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_libgum", func_00045B4C);
 
 INCLUDE_ASM("nonmatchings/htmlviewer_ui_libgum", func_00045BB8);
 
-void func_00045C34(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    func_00045D2C();
-    func_0004DD50(arg0, arg1, arg2, arg3, arg4);
-}
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_libgum", func_00045C34);
 
-void func_00045CA0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
-    func_00045D2C();
-    func_0004DE60(arg0, arg1, arg2, arg3, arg4, arg5, arg6);
-}
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_libgum", func_00045CA0);
 
 INCLUDE_ASM("nonmatchings/htmlviewer_ui_libgum", func_00045D2C);
 #endif
