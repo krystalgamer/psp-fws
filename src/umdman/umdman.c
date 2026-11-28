@@ -556,7 +556,19 @@ s32 sceUmdManReset(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/umdman", sceUmdManAbort);
+s32 sceUmdManAbort(void) {
+    u32 stat;
+    u32 bits;
+
+    sceAta_driver_76C0923D(&stat);
+    if ((stat & 1) != 0) {
+        sceAta_driver_E3E1EED7(0);
+        func_000058D8();
+    }
+    sceUmdMan_driver_7E2A680C(0x4000);
+    sceKernelWaitEventFlag(D_0000EB60, 2, 1, &bits, NULL);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 103
@@ -5469,7 +5481,27 @@ INCLUDE_ASM("nonmatchings/umdman", func_000087C4);
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManSPKStartCmd);
 
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManSPKStopCmd);
+#endif
 
+#if FW_VERSION < 103
+s32 sceUmdManSPKEndCmd(s32 n, void *reply, s32 a2) {
+    s32 ret;
+
+    *(u32 *)reply = 0;
+    if (sceAtaGetIntrFlag() == 1 && n == 0xA)
+        return 0x80211006;
+    ret = func_0000A630(n, a2);
+    if (ret != 0) {
+        sceAtaAhbEnableIntr(0x1330000);
+        return ret;
+    }
+    func_000087C4(reply);
+    sceAtaAhbEnableIntr(0x1330000);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManSPKEndCmd);
 #endif
 
@@ -5590,13 +5622,81 @@ INCLUDE_ASM("nonmatchings/umdman", func_00009370);
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManSPKStartStep1);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+s32 sceUmdManSPKStartStep2(void) {
+    u8 buf[0x20];
+    u8 reply[0x10];
+    s32 ret;
+
+    sceSysregAtaBusClockEnable();
+    sceUmdManSPKEnableIntr(0xF0003);
+    sceUmdManSPKStopCmd();
+    ret = func_00008410(4, buf);
+    if (ret != 0)
+        return ret;
+    ret = sceUmdManSPKSetupCmd(4, 8, buf);
+    if (ret != 0)
+        return ret;
+    ret = sceUmdManSPKStartCmd(4);
+    if (ret != 0)
+        return ret;
+    return sceUmdManSPKEndCmd(4, reply, 0);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManSPKStartStep2);
+#endif
 
+#if FW_VERSION == 100
+s32 sceUmdManSPKStartStep3(void) {
+    u8 buf[0x20];
+    u8 reply[0x10];
+    s32 ret;
+
+    sceSysregAtaBusClockEnable();
+    sceUmdManSPKEnableIntr(0xF0003);
+    sceUmdManSPKStopCmd();
+    ret = func_00008410(5, buf);
+    if (ret != 0)
+        return ret;
+    ret = sceUmdManSPKSetupCmd(5, 0x10, buf);
+    if (ret != 0)
+        return ret;
+    ret = sceUmdManSPKStartCmd(5);
+    if (ret != 0)
+        return ret;
+    return sceUmdManSPKEndCmd(5, reply, 0);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManSPKStartStep3);
+#endif
 
+#if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManSPKStartStep4);
+#endif
 
+#if FW_VERSION < 103
+s32 sceUmdManSPKStartStep5(void) {
+    u8 buf[0x30];
+    u8 reply[0x10];
+    s32 ret;
+
+    sceSysregAtaBusClockEnable();
+    sceUmdManSPKEnableIntr(0xF0003);
+    ret = sceUmdManSPKSetupCmd(9, 0, buf);
+    if (ret != 0)
+        return ret;
+    ret = sceUmdManSPKStartCmd(9);
+    if (ret != 0)
+        return ret;
+    return sceUmdManSPKEndCmd(9, reply, 0);
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManSPKStartStep5);
 #endif
 
@@ -5773,7 +5873,12 @@ s32 func_00009D24(void) {
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/umdman", func_00008284);
+s32 func_00008284(s32 unused, s32 *arg) {
+    sceKernelSetEventFlag(D_00012C00, 0x10);
+    if (*arg == 0xA && sceAtaIsNormalDriveStat(0) == 0)
+        sceUmdManSPKStopCmd();
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 201
@@ -5847,7 +5952,20 @@ void sceUmdManSPKEnableIntr(u32 mask) {
     __asm__ volatile("sync");
 }
 
-INCLUDE_ASM("nonmatchings/umdman", sceUmdManSPKAuthentication);
+s32 sceUmdManSPKAuthentication(void) {
+    u8 buf[0x10];
+    s32 ret = 0;
+
+    if (*(volatile u32 *)0xBDF0001C < 0x11) {
+        sceUmdManSPKEnableIntr(0xF0003);
+        ret = sceUmdManSPKStartCmd(2);
+        if (ret != 0)
+            ret = func_000087C4(buf);
+        else
+            ret = sceUmdManSPKEndCmd(2, buf, 0);
+    }
+    return ret;
+}
 
 void sceUmdManSPKInitConfiguration(void) {
     u32 v = *(volatile u32 *)0xBDF00038;
@@ -6022,7 +6140,22 @@ s32 sceUmdManSPKStartStep0(void) {
 }
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION == 100
+s32 sceUmdManSPKStartStep1(void) {
+    u8 buf[0x10];
+    s32 ret;
+
+    sceSysregAtaBusClockEnable();
+    sceUmdManSPKEnableIntr(0xF0003);
+    sceUmdManSPKStopCmd();
+    ret = sceUmdManSPKStartCmd(3);
+    if (ret != 0)
+        return ret;
+    return sceUmdManSPKEndCmd(3, buf, 0);
+}
+#endif
+
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManSPKStartStep1);
 #endif
 
