@@ -34,7 +34,21 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_011C7C", func_0001293C);
 INCLUDE_ASM("nonmatchings/music_main_plugin_011C7C", func_00012D40);
 #endif
 
+#if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/music_main_plugin_011C7C", func_00012DDC);
+#else
+s32 func_00012DDC(s32 arg0, void *arg1) {
+    s32 temp_v0;
+    void *var_a1;
+
+    var_a1 = arg1;
+    temp_v0 = M2C_FIELD(var_a1, s32 *, 0xC);
+    if (temp_v0 != 0) {
+        var_a1 = func_000092A8(temp_v0);
+    }
+    return M2C_FIELD(var_a1, s32 *, 0x54) == 2;
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_011C7C", func_00012E18);
 
@@ -80,13 +94,71 @@ s32 func_000130F4(s32 arg0) {
     return var_v1;
 }
 
+#if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/music_main_plugin_011C7C", func_0001315C);
+#else
+s32 func_0001315C(s32 arg0, s32 arg1, s32 arg2) {
+    s32 var_v0;
+    void **temp_v0;
 
+    temp_v0 = func_00012E40();
+    func_00013854(arg0, temp_v0, 2);
+    var_v0 = 0;
+    if (temp_v0 != NULL) {
+        var_v0 = M2C_FIELD(*temp_v0, s32 (**)(void **, s32), 0x1C)(temp_v0, arg2);
+    }
+    return var_v0;
+}
+#endif
+
+#if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/music_main_plugin_011C7C", func_000131C8);
+#else
+s32 func_000131C8(s32 arg0, s32 arg1, s32 arg2) {
+    s32 var_v0;
+    void **temp_v0;
 
+    temp_v0 = func_00012E40();
+    func_00013854(arg0, temp_v0, 2);
+    var_v0 = 0;
+    if (temp_v0 != NULL) {
+        var_v0 = M2C_FIELD(*temp_v0, s32 (**)(void **, s32), 0x24)(temp_v0, arg2);
+    }
+    return var_v0;
+}
+#endif
+
+#if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/music_main_plugin_011C7C", func_00013234);
+#else
+s32 func_00013234(s32 arg0, s32 arg1, s32 arg2) {
+    s32 var_v1;
+    void **temp_v0;
 
+    temp_v0 = func_00012E40();
+    var_v1 = 0;
+    if (temp_v0 != NULL) {
+        var_v1 = M2C_FIELD(*temp_v0, s32 (**)(void **, s32), 0x30)(temp_v0, arg2);
+    }
+    return var_v1;
+}
+#endif
+
+#if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/music_main_plugin_011C7C", func_00013280);
+#else
+s32 func_00013280(s32 arg0, s32 arg1, s32 arg2) {
+    s32 var_v1;
+    void **temp_v0;
+
+    temp_v0 = func_00012E40();
+    var_v1 = 0;
+    if (temp_v0 != NULL) {
+        var_v1 = M2C_FIELD(*temp_v0, s32 (**)(void **, s32), 0x40)(temp_v0, arg2);
+    }
+    return var_v1;
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_011C7C", func_000132CC);
 
