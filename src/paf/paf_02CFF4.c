@@ -40,7 +40,13 @@ INCLUDE_RODATA("nonmatchings/paf_02CFF4", D_001702B8);
 
 INCLUDE_ASM("nonmatchings/paf_02CFF4", func_0002D478);
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_02CFF4", func_0002D524);
+#else
+s32 func_0002D524(s32 arg0, s32 arg1) {
+    return arg1 == (s32) &D_001702B8;
+}
+#endif
 
 s32 func_0002D538(s32 arg0, s32 arg1) {
     s32 var_a2;
