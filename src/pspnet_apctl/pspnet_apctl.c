@@ -548,7 +548,15 @@ void func_00000234(u32 *arg0, void *arg1) {
 #endif
 
 #if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/pspnet_apctl", sceNetApctlGetState);
+s32 sceNetApctlGetState(s32 *state) {
+    if (sceKernelCheckThreadStack() < 0x13F0) {
+        return 0x80410005;
+    }
+    if (D_00011870 == 0) {
+        return 0x80410A0D;
+    }
+    return func_000010EC(state);
+}
 #endif
 
 #if FW_VERSION >= 282
