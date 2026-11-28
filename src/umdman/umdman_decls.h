@@ -44,15 +44,21 @@ typedef struct {
     SceAtaCmdState * volatile cmdState; /* 0x20 (1.50-2.71: 0x1C, 2.80+: 0x20): caller's stack state */
 } SceAtaDrive;
 
-/* 1.00: g_umdDrive[2], 0x40 bytes each */
+/* g_umdDrive[2], 0x40 bytes each (1.00-1.03 layout; 1.50+ have no semaphore) */
 typedef struct {
     SceAtaDrive *ataDrive;
     u8 pad4[0x14];
-    SceUID semaId;
-    SceAtaCmd *cmd;           /* 0x1C */
+#if FW_VERSION < 150
+    SceUID semaId;            /* 0x18 */
+#endif
+    SceAtaCmd *cmd;           /* 0x1C (1.50+: 0x18) */
     u8 pad20[0x8];
-    u8 sense[0x12];
+    u8 sense[0x12];           /* 0x28 (1.50+: 0x24) */
+#if FW_VERSION < 150
     u8 pad3A[0x6];
+#else
+    u8 pad36[0xA];
+#endif
 } SceUmdDrive;
 
 /* MODE SENSE/SELECT(10) parameters */
@@ -286,6 +292,8 @@ s32 func_0000567C(s32 cmd, SceUmdDrive *drive);
 s32 func_000057C0(void);
 s32 func_00005828(u32 size);
 s32 func_000058D8(void);
+s32 func_00005CE4(s32 n);
+s32 func_00005EAC(s32 n, void *reply, s32 a2);
 s32 func_00006CE0(void);
 M2C_UNK *func_00006D30(void);
 M2C_UNK *func_00006D3C(void);

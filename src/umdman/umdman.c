@@ -4611,11 +4611,71 @@ INCLUDE_ASM("nonmatchings/umdman", func_00001F3C);
 
 INCLUDE_ASM("nonmatchings/umdman", func_0000211C);
 
-INCLUDE_ASM("nonmatchings/umdman", func_000021F0);
+s32 func_000021F0(SceUmdDrive *drive, u32 size) {
+    s32 ret = 0x80010016;
 
-INCLUDE_ASM("nonmatchings/umdman", func_000022A8);
+    if (drive == NULL || drive->cmd == NULL)
+        goto end;
+        drive->cmd->buf[0] = 0xBD;
+        ret = 0;
+        drive->cmd->buf[1] = 0;
+        drive->cmd->buf[2] = 0;
+        drive->cmd->buf[3] = 0;
+        drive->cmd->buf[4] = 0;
+        drive->cmd->buf[5] = 0;
+        drive->cmd->buf[6] = 0;
+        drive->cmd->buf[7] = 0;
+        drive->cmd->buf[8] = size >> 8;
+        drive->cmd->buf[9] = size;
+        drive->cmd->buf[10] = 0;
+        drive->cmd->buf[11] = 0;
+end:
+    return ret;
+}
 
-INCLUDE_ASM("nonmatchings/umdman", func_00002364);
+s32 func_000022A8(SceUmdDrive *drive, u32 size) {
+    s32 ret = 0x80010016;
+
+    if (drive == NULL || drive->cmd == NULL || drive->cmd->buf == NULL)
+        goto end;
+        drive->cmd->buf[0] = 0x23;
+        ret = 0;
+        drive->cmd->buf[1] = 0;
+        drive->cmd->buf[2] = 0;
+        drive->cmd->buf[3] = 0;
+        drive->cmd->buf[4] = 0;
+        drive->cmd->buf[5] = 0;
+        drive->cmd->buf[6] = 0;
+        drive->cmd->buf[7] = size >> 8;
+        drive->cmd->buf[8] = size;
+        drive->cmd->buf[9] = 0;
+        drive->cmd->buf[10] = 0;
+        drive->cmd->buf[11] = 0;
+end:
+    return ret;
+}
+
+s32 func_00002364(SceUmdDrive *drive, u32 size) {
+    s32 ret = 0x80010016;
+
+    if (drive == NULL || drive->cmd == NULL)
+        goto end;
+        drive->cmd->buf[0] = 3;
+        ret = 0;
+        drive->cmd->buf[1] = 0;
+        drive->cmd->buf[2] = 0;
+        drive->cmd->buf[3] = 0;
+        drive->cmd->buf[4] = size;
+        drive->cmd->buf[5] = 0;
+        drive->cmd->buf[6] = 0;
+        drive->cmd->buf[7] = 0;
+        drive->cmd->buf[8] = 0;
+        drive->cmd->buf[9] = 0;
+        drive->cmd->buf[10] = 0;
+        drive->cmd->buf[11] = 0;
+end:
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/umdman", func_00002418);
 
@@ -4629,7 +4689,16 @@ INCLUDE_ASM("nonmatchings/umdman", func_00002770);
 
 INCLUDE_ASM("nonmatchings/umdman", func_00002848);
 
-INCLUDE_ASM("nonmatchings/umdman", func_00002AC4);
+s32 func_00002AC4(s32 op, SceUmdDrive *drive) {
+    s32 i;
+
+    if (drive == NULL || drive->cmd == NULL || drive->cmd->buf == NULL)
+        return 0x80010016;
+    drive->cmd->buf[0] = op;
+    for (i = 1; i < 12; i++)
+        drive->cmd->buf[i] = 0;
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/umdman", func_00002B18);
 
@@ -5820,11 +5889,24 @@ s32 func_00006CE0(void) {
         return ret;
     return sceUmdManSPKEndCmd(0xB, reply, 0);
 }
-#else
-INCLUDE_ASM("nonmatchings/umdman", func_00006CE0);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_00006CE0(void) {
+    u8 reply[0x10];
+    s32 ret;
+
+    func_0000763C(0xF0003);
+    ret = func_00005CE4(0xB);
+    if (ret != 0)
+        return ret;
+    return func_00005EAC(0xB, reply, 0);
+}
 #endif
 
 #if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/umdman", func_00006CE0);
+
 M2C_UNK *func_00006D30(void) {
     return &D_00011A80;
 }
@@ -6014,7 +6096,20 @@ INCLUDE_ASM("nonmatchings/umdman", func_000073D4);
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/umdman", func_0000763C);
 
-INCLUDE_ASM("nonmatchings/umdman", func_00007660);
+s32 func_00007660(void) {
+    u8 buf[0x10];
+    s32 ret = 0;
+
+    if (*(volatile u32 *)0xBDF0001C < 0x11) {
+        func_0000763C(0xF0003);
+        ret = func_00005CE4(2);
+        if (ret != 0)
+            ret = func_000087C4(buf);
+        else
+            ret = func_00005EAC(2, buf, 0);
+    }
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/umdman", func_000076D4);
 #endif
