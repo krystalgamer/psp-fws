@@ -244,7 +244,7 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000048C);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000054C);
 
 void func_000005EC(s32 arg0) {
-    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_0001EC60);
+    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_0001EC60));
 }
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00000610);
@@ -988,7 +988,7 @@ void func_00000580(void) {
 
 #if FW_VERSION < 271
 void func_000005EC(s32 arg0) {
-    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_00012708);
+    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_00012708));
 }
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000005D8);
@@ -1035,14 +1035,14 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000075C);
 #if FW_VERSION >= 201 && FW_VERSION < 260
 void func_0000075C(void) {
     func_00000A94();
-    _ZN3vsh12RemoveConfigEi(0xF);
+    vsh::RemoveConfig(0xF);
 }
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
 void func_0000075C(void) {
     func_00000A94();
-    _ZN3vsh12RemoveConfigEi(3);
+    vsh::RemoveConfig(3);
 }
 #endif
 
@@ -1143,7 +1143,7 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00001110);
 #if FW_VERSION >= 201 && FW_VERSION < 260
 void func_00001110(void) {
     func_0000EAF0((s32) &D_0001F31C, D_00015974, 0x100, 0);
-    _ZN3vsh12BusyIcon_DecEv();
+    vsh::BusyIcon_Dec();
     InputDevice_PspPad_Unlock();
 }
 #endif
@@ -1305,7 +1305,7 @@ void func_00001C54(M2C_UNK **arg0) {
 
 void func_00001C64(M2C_UNK **arg0) {
     *arg0 = &D_000187C8;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin", D_000187C8);
@@ -1397,7 +1397,7 @@ void func_00001C0C(M2C_UNK **arg0) {
 
 void func_00001C1C(M2C_UNK **arg0) {
     *arg0 = &D_0001A668;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin", D_0001A668);
@@ -2439,9 +2439,9 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000050D8);
 
 void func_00005464(void) {
     void *sp0;
-    _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, _ZN3vsh15GetString_EnterEv());
+    _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, ((s32) vsh::GetString_Enter()));
     func_00000B48(&sp0);
-    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, _ZN3vsh14GetString_BackEv());
+    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, ((s32) vsh::GetString_Back()));
     func_00000B48(&sp0);
     vsh::ShowButtonNavigation_Enter((bool) 1);
     vsh::ShowButtonNavigation_Back((bool) 1);
@@ -2617,9 +2617,9 @@ void func_0000530C(void) {
 }
 
 void func_00005328(void) {
-    D_00019F98 = _ZN3paf4View4FindEPKc(&D_00015A8C);
+    D_00019F98 = ((s32) paf::View::Find((char const*) (&D_00015A8C)));
     InputDevice_PspPad_Unlock();
-    _ZN3vsh12BusyIcon_DecEv();
+    vsh::BusyIcon_Dec();
 }
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000535C);
@@ -2633,14 +2633,14 @@ s32 func_00005494(s32 arg0) {
 
     var_s0 = arg0;
     var_s1 = 0;
-    _ZN3vsh9PowerLockC1Ei(&sp0, 0);
+    new ((void *) (&sp0)) vsh::PowerLock(0);
     if (var_s0 > 0) {
         do {
             var_s0 -= 1;
             var_s1 = sceKernelDelayThread(0xF4240U);
         } while (var_s0 != 0);
     }
-    _ZN3vsh9PowerLockD1Ev(&sp0);
+    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
     return var_s1;
 }
 
@@ -2651,7 +2651,7 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000056E4);
 void func_00005734(void) {
     s32 temp_v0;
 
-    temp_v0 = _ZN3paf4View4FindEPKc(&D_00015A9C);
+    temp_v0 = ((s32) paf::View::Find((char const*) (&D_00015A9C)));
     if (temp_v0 != 0) {
         _ZN3paf4View6UnloadEPS0_PFvPKcE(temp_v0, &func_0000576C);
     }
@@ -2846,9 +2846,9 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000052C4);
 
 void func_00005650(void) {
     void *sp0;
-    _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, _ZN3vsh15GetString_EnterEv());
+    _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, ((s32) vsh::GetString_Enter()));
     func_00000B48(&sp0);
-    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, _ZN3vsh14GetString_BackEv());
+    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, ((s32) vsh::GetString_Back()));
     func_00000B48(&sp0);
     vsh::ShowButtonNavigation_Enter((bool) 1);
     vsh::ShowButtonNavigation_Back((bool) 1);
@@ -3057,7 +3057,7 @@ void func_00004E4C(s32 arg0) {
 
 #if FW_VERSION < 260
 void func_00004E4C(s32 arg0) {
-    _ZNK3paf8PhWidget8GetChildEi(arg0, 1);
+    ((paf::PhWidget *) (arg0))->paf::PhWidget::GetChild(1);
 }
 #endif
 
@@ -3164,7 +3164,7 @@ s32 func_00006A10(void *arg0) {
     if (arg0 != NULL) {
         temp_v0 = M2C_FIELD(arg0, s32 *, 0x1D0);
         if (temp_v0 != 0) {
-            var_v1 = _ZNK3paf8PhWidget8GetChildEi(temp_v0, 1);
+            var_v1 = ((s32) ((paf::PhWidget *) (temp_v0))->paf::PhWidget::GetChild(1));
         }
     }
     return var_v1;
@@ -3210,7 +3210,7 @@ s32 func_00006CFC(struct Unk_func_00006CFC_0 *arg0) {
     if (arg0 != NULL) {
         temp_v0 = arg0->unk1D0;
         if (temp_v0 != 0) {
-            var_v1 = _ZNK3paf8PhWidget8GetChildEi(temp_v0, 1);
+            var_v1 = ((s32) ((paf::PhWidget *) (temp_v0))->paf::PhWidget::GetChild(1));
         }
     }
     return var_v1;
@@ -3227,12 +3227,12 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00006EDC);
 
 #if FW_VERSION < 350
 void func_00006F58(void *arg0) {
-    _ZN3paf4View9PageCloseEPKc(D_0001F320, M2C_FIELD(M2C_FIELD(arg0, void **, 0x1D0), s8 **, 4));
+    ((paf::View *) (D_0001F320))->paf::View::PageClose((char const*) (M2C_FIELD(M2C_FIELD(arg0, void **, 0x1D0), s8 **, 4)));
     InputDevice_PspPad_Unlock();
 }
 #else
 void func_00006F58(void *arg0) {
-    _ZN3paf4View9PageCloseEPKc(D_00021C70, (char*) M2C_FIELD(M2C_FIELD(arg0, void **, 0x1D0), s32 **, 4));
+    ((paf::View *) (D_00021C70))->paf::View::PageClose((char const*) ((char*) M2C_FIELD(M2C_FIELD(arg0, void **, 0x1D0), s32 **, 4)));
     InputDevice_PspPad_Unlock();
 }
 #endif
@@ -3254,7 +3254,7 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00005198);
 #if FW_VERSION >= 250 && FW_VERSION < 282
 void func_000052A4(void) {
     InputDevice_PspPad_Unlock();
-    _ZN3vsh12BusyIcon_DecEv();
+    vsh::BusyIcon_Dec();
 }
 #endif
 
@@ -3281,7 +3281,7 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00006F88);
 
 void func_00007088(void) {
     InputDevice_PspPad_Unlock();
-    _ZN3vsh12BusyIcon_DecEv();
+    vsh::BusyIcon_Dec();
 }
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000070AC);
@@ -3503,9 +3503,9 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00009184);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000091F8);
 
 void func_0000930C(void) {
-    D_0001E0EC = _ZN3paf4View4FindEPKc(&D_00019820);
+    D_0001E0EC = ((s32) paf::View::Find((char const*) (&D_00019820)));
     InputDevice_PspPad_Unlock();
-    _ZN3vsh12BusyIcon_DecEv();
+    vsh::BusyIcon_Dec();
 }
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00009340);
@@ -3519,14 +3519,14 @@ s32 func_00009478(s32 arg0) {
 
     var_s0 = arg0;
     var_s1 = 0;
-    _ZN3vsh9PowerLockC1Ei(&sp0, 0);
+    new ((void *) (&sp0)) vsh::PowerLock(0);
     if (var_s0 > 0) {
         do {
             var_s0 -= 1;
             var_s1 = sceKernelDelayThread(0xF4240U);
         } while (var_s0 != 0);
     }
-    _ZN3vsh9PowerLockD1Ev(&sp0);
+    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
     return var_s1;
 }
 
@@ -3543,7 +3543,7 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000096C8);
 void func_00009718(void) {
     s32 temp_v0;
 
-    temp_v0 = _ZN3paf4View4FindEPKc(&D_00019830);
+    temp_v0 = ((s32) paf::View::Find((char const*) (&D_00019830)));
     if (temp_v0 != 0) {
         _ZN3paf4View6UnloadEPS0_PFvPKcE(temp_v0, &func_00009750);
     }
@@ -3654,9 +3654,9 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00009D3C);
 
 #if FW_VERSION == 282
 void func_000096BC(void) {
-    D_0001F55C = _ZN3paf4View4FindEPKc(&D_0001B720);
+    D_0001F55C = ((s32) paf::View::Find((char const*) (&D_0001B720)));
     InputDevice_PspPad_Unlock();
-    _ZN3vsh12BusyIcon_DecEv();
+    vsh::BusyIcon_Dec();
 }
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000096F0);
@@ -3672,14 +3672,14 @@ s32 func_00009828(s32 arg0) {
 
     var_s0 = arg0;
     var_s1 = 0;
-    _ZN3vsh9PowerLockC1Ei(&sp0, 0);
+    new ((void *) (&sp0)) vsh::PowerLock(0);
     if (var_s0 > 0) {
         do {
             var_s0 -= 1;
             var_s1 = sceKernelDelayThread(0xF4240U);
         } while (var_s0 != 0);
     }
-    _ZN3vsh9PowerLockD1Ev(&sp0);
+    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
     return var_s1;
 }
 
@@ -3704,7 +3704,7 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00009A78);
 void func_00009AC8(void) {
     s32 temp_v0;
 
-    temp_v0 = _ZN3paf4View4FindEPKc(&D_0001B730);
+    temp_v0 = ((s32) paf::View::Find((char const*) (&D_0001B730)));
     if (temp_v0 != 0) {
         _ZN3paf4View6UnloadEPS0_PFvPKcE(temp_v0, &func_00009B00);
     }
@@ -5267,7 +5267,7 @@ s32 func_0000D194(void *arg0) {
     if (arg0 != NULL) {
         temp_v0 = M2C_FIELD(arg0, s32 *, 0x1D0);
         if (temp_v0 != 0) {
-            var_v1 = _ZNK3paf8PhWidget8GetChildEi(temp_v0, 1);
+            var_v1 = ((s32) ((paf::PhWidget *) (temp_v0))->paf::PhWidget::GetChild(1));
         }
     }
     return var_v1;
@@ -5332,7 +5332,7 @@ s32 func_0000D604(struct Unk_func_0000D604_0 *arg0) {
     if (arg0 != NULL) {
         temp_v0 = arg0->unk1D0;
         if (temp_v0 != 0) {
-            var_v1 = _ZNK3paf8PhWidget8GetChildEi(temp_v0, 1);
+            var_v1 = ((s32) ((paf::PhWidget *) (temp_v0))->paf::PhWidget::GetChild(1));
         }
     }
     return var_v1;
@@ -5384,7 +5384,7 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000C798);
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
 void func_00009974(void) {
-    _ZN3paf5SleepEi(0x1F4);
+    paf::Sleep(0x1F4);
     func_0000075C();
 }
 #endif
@@ -5398,10 +5398,10 @@ s32 func_00009458(void) {
     void *sp0;
     s32 temp_s0;
 
-    _ZN3paf5SleepEi(0x1F4);
+    paf::Sleep(0x1F4);
     _ZN3vsh9PowerLockC1Ev(&sp0);
     temp_s0 = func_00000770();
-    _ZN3vsh9PowerLockD1Ev(&sp0);
+    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
     return temp_s0;
 }
 #endif
@@ -5411,10 +5411,10 @@ s32 func_0000DAEC(void) {
     void *sp0;
     s32 temp_s0;
 
-    _ZN3vsh9PowerLockC1Ei(&sp0, 1);
-    _ZN3paf5SleepEi(0x1F4);
+    new ((void *) (&sp0)) vsh::PowerLock(1);
+    paf::Sleep(0x1F4);
     temp_s0 = func_000008E0();
-    _ZN3vsh9PowerLockD1Ev(&sp0);
+    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
     return temp_s0;
 }
 #endif
@@ -5438,7 +5438,7 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000098E0);
 #if FW_VERSION >= 250 && FW_VERSION < 282
 void func_00009A78(void) {
     InputDevice_PspPad_Unlock();
-    _ZN3vsh12BusyIcon_DecEv();
+    vsh::BusyIcon_Dec();
 }
 #endif
 
@@ -5501,7 +5501,7 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000E0D4);
 #if FW_VERSION == 282
 void func_0000E0D4(void) {
     InputDevice_PspPad_Unlock();
-    _ZN3vsh12BusyIcon_DecEv();
+    vsh::BusyIcon_Dec();
 }
 #endif
 
@@ -5562,9 +5562,9 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000F2C0);
 
 void func_0000F64C(void) {
     void *sp0;
-    _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, _ZN3vsh15GetString_EnterEv());
+    _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, ((s32) vsh::GetString_Enter()));
     func_00000B48(&sp0);
-    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, _ZN3vsh14GetString_BackEv());
+    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, ((s32) vsh::GetString_Back()));
     func_00000B48(&sp0);
     vsh::ShowButtonNavigation_Enter((bool) 1);
     vsh::ShowButtonNavigation_Back((bool) 1);
@@ -5601,9 +5601,9 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000F56C);
 
 void func_0000F8F8(void) {
     void *sp0;
-    _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, _ZN3vsh15GetString_EnterEv());
+    _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, ((s32) vsh::GetString_Enter()));
     func_00000B48(&sp0);
-    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, _ZN3vsh14GetString_BackEv());
+    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, ((s32) vsh::GetString_Back()));
     func_00000B48(&sp0);
     vsh::ShowButtonNavigation_Enter((bool) 1);
     vsh::ShowButtonNavigation_Back((bool) 1);
@@ -5713,8 +5713,8 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000117FC);
 
 #if FW_VERSION >= 350
 void func_000117FC(void) {
-    _ZN3paf4View8PageOpenEPKcii(M2C_VFIELD(&D_0001F31C, s32, 4), &D_0001BEA0, 0, 0);
-    _ZN3paf4View12PageActivateEPKc(M2C_VFIELD(&D_0001F31C, s32, 4), (char*) &D_0001BEA0);
+    ((paf::View *) (M2C_VFIELD(&D_0001F31C, s32, 4)))->paf::View::PageOpen((char const*) (&D_0001BEA0), 0, 0);
+    ((paf::View *) (M2C_VFIELD(&D_0001F31C, s32, 4)))->paf::View::PageActivate((char const*) ((char*) &D_0001BEA0));
 }
 #endif
 
@@ -6021,7 +6021,7 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000FF94);
 void func_0000BB8C(void) {
     vsh::ShowButtonNavigation_Enter((bool) 0);
     vsh::ShowButtonNavigation_Back((bool) 0);
-    _ZN3paf4View9PlaySoundEPKc(D_0001F31C.unk8, &D_0001CC14);
+    ((paf::View *) (D_0001F31C.unk8))->paf::View::PlaySound((char const*) (&D_0001CC14));
     func_00017A18((struct Unk_func_00017A18_0 *) &D_0001F31C);
 }
 #endif
@@ -6270,7 +6270,7 @@ void func_0000CE70(void) {
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 void func_0000F7C0(void) {
-    _ZN3paf4View9PlaySoundEPKc(D_0001F31C.unk8, &D_00015040);
+    ((paf::View *) (D_0001F31C.unk8))->paf::View::PlaySound((char const*) (&D_00015040));
     func_00017A18((struct Unk_func_00017A18_0 *) &D_0001F31C);
     InputDevice_PspPad_Unlock();
 }
@@ -6356,7 +6356,7 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00015484);
 
 #if FW_VERSION >= 350
 void func_000155D8(void) {
-    _ZN3paf4View9PlaySoundEPKc(D_0001F31C.unk8, &D_0001CE90);
+    ((paf::View *) (D_0001F31C.unk8))->paf::View::PlaySound((char const*) (&D_0001CE90));
     func_00017A18((struct Unk_func_00017A18_0 *) &D_0001F31C);
     InputDevice_PspPad_Unlock();
 }
@@ -6364,7 +6364,7 @@ void func_000155D8(void) {
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
 void func_000155D8(void) {
-    _ZN3paf4View9PlaySoundEPKc(D_0001F31C.unk8, &D_0001CE90);
+    ((paf::View *) (D_0001F31C.unk8))->paf::View::PlaySound((char const*) (&D_0001CE90));
     func_00017A18((Unk_func_00017A18_0*) &D_0001F31C);
     InputDevice_PspPad_Unlock();
 }
@@ -6734,7 +6734,7 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000D89C);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000D960);
 
 void func_0000DA94(s32 arg0) {
-    _ZNK3paf8PhWidget8GetChildEi(arg0, 1);
+    ((paf::PhWidget *) (arg0))->paf::PhWidget::GetChild(1);
 }
 #endif
 
@@ -6774,7 +6774,7 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000DEF4);
 #if FW_VERSION >= 150 && FW_VERSION < 282
 void func_00016BEC(s32 arg0) {
     InputDevice_PspPad_Lock();
-    _ZN3vsh12BusyIcon_IncEv();
+    vsh::BusyIcon_Inc();
     Job_Start(0, (s32 (*)()) func_0000DED0, arg0, -1, -1, func_0000EBEC);
 }
 #endif
@@ -6785,7 +6785,7 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00016BEC);
 
 #if FW_VERSION == 100
 void func_00016BEC(s32 arg0) {
-    _ZN3vsh12BusyIcon_IncEv();
+    vsh::BusyIcon_Inc();
     Job_Start(0, (s32 (*)()) func_0000DED0, arg0, -1, -1, func_0000DEF4);
 }
 #endif
@@ -6821,7 +6821,7 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00016BEC);
 #if FW_VERSION == 282
 void func_00016BEC(s32 arg0) {
     InputDevice_PspPad_Lock();
-    _ZN3vsh12BusyIcon_IncEv();
+    vsh::BusyIcon_Inc();
     Job_Start(0, (s32 (*)()) func_00016B5C, arg0, -1, -1, func_00016B78);
 }
 #endif
@@ -6927,20 +6927,20 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000175F8);
 #if FW_VERSION < 282
 s32 func_0000E680(s32 arg0) {
     M2C_FIELD(arg0, s32 *, 0x30) = -1;
-    return _ZN11PageManager4ExitEv();
+    return ((M2C_UNK) PageManager::Exit());
 }
 
 void func_0000E6A4(void *arg0) {
-    _ZN3paf4View8PageOpenEPKcii(M2C_FIELD(arg0, s32 *, 4), &D_0001EE04, 0, 0);
+    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageOpen((char const*) (&D_0001EE04), 0, 0);
 }
 #else
 void func_00017644(struct Unk_func_00017644_0 *arg0) {
     arg0->unk30 = -1;
-    _ZN11PageManager4ExitEv();
+    PageManager::Exit();
 }
 
 void func_00017668(struct Unk_func_00017668_0 *arg0) {
-    _ZN3paf4View8PageOpenEPKcii(arg0->unk4, &D_0001EE04, 0, 0);
+    ((paf::View *) (arg0->unk4))->paf::View::PageOpen((char const*) (&D_0001EE04), 0, 0);
 }
 #endif
 
@@ -6953,7 +6953,7 @@ s32 func_00017694(s32 arg0, s32 arg1) {
 void func_0000E700(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x30) = -1;
     M2C_FIELD(arg0, s32 *, 0x34) = 0;
-    _ZN11PageManager5ClearEv(arg0);
+    ((PageManager *) (arg0))->PageManager::Clear();
 }
 #endif
 
@@ -6961,7 +6961,7 @@ void func_0000E700(void *arg0) {
 void func_0000E700(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x30) = -1;
     func_00003BCC((s32) (arg0 + 0x34), 0, 0);
-    _ZN11PageManager5ClearEv(arg0);
+    ((PageManager *) (arg0))->PageManager::Clear();
 }
 #endif
 
@@ -6969,7 +6969,7 @@ void func_0000E700(void *arg0) {
 void func_000176C4(struct Unk_func_000176C4_0 *arg0) {
     arg0->unk30 = -1;
     arg0->unk34 = 0;
-    _ZN11PageManager5ClearEv(arg0);
+    ((PageManager *) (arg0))->PageManager::Clear();
 }
 #endif
 
@@ -7011,7 +7011,7 @@ s32 func_00017A18(struct Unk_func_00017A18_0 *arg0) {
     var_v0 = -1;
     temp_s1 = arg0->unk34;
     if (temp_s1 != 0) {
-        _ZN3vsh10OptionMenu5CloseEPN3paf4ViewEPKcS5_(arg0->unk4, temp_s1, func_00017728());
+        vsh::OptionMenu::Close((paf::View*) (arg0->unk4), (char const*) (temp_s1), (char const*) (func_00017728()));
         var_v0 = 0;
     }
     return var_v0;
@@ -7024,7 +7024,7 @@ s32 func_00017A18(struct Unk_func_00017A18_0 *arg0) {
 
     var_v1 = -1;
     if (M2C_FIELD(arg0, s32 *, 0x38) != 0) {
-        _ZN3vsh10OptionMenu5CloseEPN3paf4ViewEPKcS5_(arg0->unk4, arg0->unk34, func_00017728());
+        vsh::OptionMenu::Close((paf::View*) (arg0->unk4), (char const*) (arg0->unk34), (char const*) (func_00017728()));
         var_v1 = 0;
     }
     return var_v1;
@@ -7067,7 +7067,7 @@ s32 func_0000EDE4(void *arg0) {
 }
 
 void func_0000EDEC(void *arg0, s32 *arg1) {
-    _ZN3paf4View8PageOpenEPKcii(M2C_FIELD(arg0, s32 *, 4), arg1, 0, 0);
+    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageOpen((char const*) (arg1), 0, 0);
 }
 #else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00017840);
@@ -7083,7 +7083,7 @@ s32 func_00017A18(struct Unk_func_00017A18_0 *arg0) {
     var_v0 = -1;
     temp_s1 = arg0->unk34;
     if (temp_s1 != 0) {
-        _ZN3vsh10OptionMenu5CloseEPN3paf4ViewEPKcS5_(arg0->unk4, temp_s1, func_00017728());
+        vsh::OptionMenu::Close((paf::View*) (arg0->unk4), (char const*) (temp_s1), (char const*) (func_00017728()));
         var_v0 = 0;
     }
     return var_v0;
@@ -7118,15 +7118,15 @@ s32 func_00017A98(struct Unk_func_00017A98_0 *arg0) {
 }
 
 void func_00017AA0(struct Unk_func_00017AA0_0 *arg0, s32 *arg1) {
-    _ZN3paf4View8PageOpenEPKcii(arg0->unk4, arg1, 0, 0);
+    ((paf::View *) (arg0->unk4))->paf::View::PageOpen((char const*) (arg1), 0, 0);
 }
 
 void func_00017AC4(struct Unk_func_00017AC4_0 *arg0, s32 arg1) {
-    _ZN3paf4View12PageActivateEPKc(arg0->unk4, arg1);
+    ((paf::View *) (arg0->unk4))->paf::View::PageActivate((char const*) (arg1));
 }
 
 void func_00017AE0(struct Unk_func_00017AE0_0 *arg0, s32 arg1) {
-    _ZN3paf4View9PageCloseEPKc(arg0->unk4, arg1);
+    ((paf::View *) (arg0->unk4))->paf::View::PageClose((char const*) (arg1));
 }
 
 void func_00017AFC(struct Unk_func_00017AFC_0 *arg0) {
@@ -7136,7 +7136,7 @@ void func_00017AFC(struct Unk_func_00017AFC_0 *arg0) {
 
 #if FW_VERSION < 282
 void func_00017B18(void *arg0, s32 arg1) {
-    _ZN3paf4View12PageActivateEPKc(M2C_FIELD(arg0, s32 *, 4), arg1);
+    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageActivate((char const*) (arg1));
 }
 #else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00017B18);
@@ -7144,7 +7144,7 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00017B18);
 
 #if FW_VERSION < 282
 void func_0000EE2C(void *arg0, s32 arg1) {
-    _ZN3paf4View9PageCloseEPKc(M2C_FIELD(arg0, s32 *, 4), arg1);
+    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageClose((char const*) (arg1));
 }
 
 void func_0000EE48(void *arg0) {

@@ -17,6 +17,25 @@ namespace vsh {
     int ShowButtonNavigation_Enter(bool);
 }
 }
+extern "C++" {
+namespace vsh {
+    int BusyIcon_Dec();
+    int BusyIcon_Inc();
+    int GetString_Back();
+    int GetString_Enter();
+    int RemoveConfig(int);
+}
+}
+extern "C++" {
+namespace paf {
+    int Sleep(int);
+}
+}
+class PageManager {
+public:
+    int Clear();
+    static int Exit();
+};
 #endif
 
 struct D_0001F31C_s {
@@ -129,6 +148,13 @@ struct Unk_func_00017AFC_0 {
 
 typedef void (*func_ptr)(void);
 
+#ifndef __cplusplus
+typedef struct PageManager PageManager;
+struct PageManager {
+    void *vptr;
+};
+#endif
+
 extern M2C_UNK D_000108D4;
 extern M2C_UNK D_00012708;
 extern M2C_UNK D_0001386C;
@@ -188,31 +214,15 @@ extern M2C_UNK func_00009B00;
 M2C_UNK InputDevice_PspPad_Lock(...);
 M2C_UNK InputDevice_PspPad_Unlock(...);
 M2C_UNK Job_Start(M2C_UNK, s32 (*)(), M2C_UNK, M2C_UNK, M2C_UNK, void (*)());
-M2C_UNK _ZN11PageManager4ExitEv(void);
-M2C_UNK _ZN11PageManager5ClearEv(void *self);
 M2C_UNK _ZN3paf4View12PageActivateEPKc(void *self, char *);
-s32 _ZN3paf4View4FindEPKc(M2C_UNK *);
 M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(s32, M2C_UNK *);
 M2C_UNK _ZN3paf4View8PageOpenEPKcii(s32, M2C_UNK *, M2C_UNK, M2C_UNK);
 M2C_UNK _ZN3paf4View9PageCloseEPKc(void *self, char *);
-M2C_UNK _ZN3paf4View9PlaySoundEPKc(s32, M2C_UNK *);
-M2C_UNK _ZN3paf5SleepEi(M2C_UNK);
-s32 _ZN3paf6Module12SetInterfaceEiPv(s32, s32, s32);
 s32 _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(s32, s32, s32, s32);
-M2C_UNK _ZN3vsh10OptionMenu5CloseEPN3paf4ViewEPKcS5_(s32, s32, s32);
-M2C_UNK _ZN3vsh12BusyIcon_DecEv(void);
-M2C_UNK _ZN3vsh12BusyIcon_IncEv(void);
-M2C_UNK _ZN3vsh12RemoveConfigEi(M2C_UNK);
-s32 _ZN3vsh14GetString_BackEv(void);
-s32 _ZN3vsh15GetString_EnterEv(void);
 M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
 M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);
-M2C_UNK _ZN3vsh9PowerLockC1Ei(void *, M2C_UNK);
 M2C_UNK _ZN3vsh9PowerLockC1Ev(void *);
-M2C_UNK _ZN3vsh9PowerLockD1Ev(void *);
 M2C_UNK _ZNK3paf4View8PageRootEPKc(s32);
-s32 _ZNK3paf8PhWidget8GetChildEi(s32, M2C_UNK);
-M2C_UNK _ZdlPv(void *);
 M2C_UNK func_00000000(...);
 void func_0000015C(void);
 s32 func_0000030C(s32 arg0);
