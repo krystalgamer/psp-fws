@@ -612,9 +612,13 @@ struct Unk_func_0000E8E8_0 {
 
 extern s32 (*D_00010A70[])(SceNetApctlCtx *ctx, s32 prev, s32 *state, s32 *event);
 
+extern s32 (*D_00010578[7])(SceNetDhcpCtx *dc, s32 prev);
+
 extern s32 (*D_00010A70[])(SceNetApctlCtx *ctx, s32 prev, s32 *state, s32 *event);
 
 extern s32 (*D_00010A70[])(SceNetApctlCtx *ctx, s32 prev, s32 *state, s32 *event);
+
+extern s32 (*D_00010578[7])(SceNetDhcpCtx *dc, s32 prev);
 
 /* clears the resolver configuration (inlined at every use) */
 static __inline s32 apctlResetDns(void) {

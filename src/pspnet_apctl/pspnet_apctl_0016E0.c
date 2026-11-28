@@ -2244,7 +2244,31 @@ s32 func_0000585C(SceNetDhcpCtx *dc) {
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00005394);
+s32 func_00005394(SceSize args, void *argp) {
+    SceNetDhcpCtx *dc = &D_0001243C;
+    s32 prev = 0;
+    s32 ret;
+
+    dc->state = 0;
+    dc->startTime = sceNetGetSystemClockSec();
+    for (;;) {
+        ret = D_00010578[dc->state](dc, prev);
+        if (ret < 0) {
+            break;
+        }
+        prev = dc->state;
+        dc->state = ret;
+        if (sceKernelPollSema(dc->sema, 1) == 0) {
+            func_00005D14(dc, dc->state, 0);
+        }
+    }
+    if (dc->callback != NULL) {
+        dc->callback(4, ret);
+    }
+    func_00004424(dc->ifname);
+    sceKernelExitThread(0);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201

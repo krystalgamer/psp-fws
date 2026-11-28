@@ -931,7 +931,24 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl", func_000020DC);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pspnet_apctl", func_00002024);
+s32 func_00002024(s32 connIndex) {
+    SceNetApctlCtx *ctx = &D_00011DD4;
+    s32 ret;
+
+    if (ctx->idle == 0) {
+        return 0x80410A80;
+    }
+    ctx->idle = 0;
+    ret = sceUtilityCheckNetParam(connIndex);
+    if (ret < 0) {
+        ctx->idle = 1;
+        goto end;
+    }
+    ctx->connIndex = connIndex;
+    sceKernelSetEventFlag(ctx->evf, 1);
+end:
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 100
