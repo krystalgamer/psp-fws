@@ -1,5 +1,6 @@
 {
  "funcs": {
+  "fdgetc": "s32 fdgetc(s32 fd);",
   "fdgets": "s32 fdgets(s32, s32);",
   "fdputc": "s32 fdputc(s32, s32);",
   "fdputs": "s32 fdputs(s32, s32);",
@@ -35,7 +36,8 @@
   "sceKernelStdioRead": "s32 sceKernelStdioRead(void);",
   "sceKernelStdioSendChar": "void sceKernelStdioSendChar(void);",
   "sceKernelStdioWrite": "s32 sceKernelStdioWrite(void);",
-  "sceKernelStdout": "s32 sceKernelStdout(void);"
+  "sceKernelStdout": "s32 sceKernelStdout(void);",
+  "sceKernelUart4SendCharFix": "void sceKernelUart4SendCharFix(s8 c);"
  },
  "types": {
   "Unk_func_00000A28_0": "struct Unk_func_00000A28_0 {\n    u8 pad0[0x4];\n    s32 unk4;\n};",

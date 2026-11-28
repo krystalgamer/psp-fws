@@ -18,6 +18,7 @@ extern s32 D_00001560;
 extern s32 D_00001564;
 extern s32 D_00001568;
 
+s32 fdgetc(s32 fd);
 s32 fdgets(s32, s32);
 s32 fdputc(s32, s32);
 s32 fdputs(s32, s32);
@@ -54,5 +55,6 @@ s32 sceKernelStdioRead(void);
 void sceKernelStdioSendChar(void);
 s32 sceKernelStdioWrite(void);
 s32 sceKernelStdout(void);
+void sceKernelUart4SendCharFix(s8 c);
 
 #endif
