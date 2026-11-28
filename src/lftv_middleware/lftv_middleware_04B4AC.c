@@ -42,7 +42,22 @@ INCLUDE_ASM("nonmatchings/lftv_middleware_04B4AC", func_0004B4E4);
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_04B4AC", func_0004B5AC);
 
-#if (FW_VERSION >= 260 && FW_VERSION < 303) || FW_VERSION == 352
+#if FW_VERSION >= 260 && FW_VERSION < 303
+void sceVshLftvMw_323FA41B(void) {
+    sce_paf_private_memset(&D_00085650, 0, 0x2020);
+    D_00085650 = 0x8002;
+    D_00085654 = 0;
+    D_00087670 = 0x4002;
+    D_00087674 = 1;
+    D_00089690 = 0x4002;
+    D_00089694 = 2;
+    D_0008B6B8 = &D_00085650;
+    D_000626E0 = &D_00087670;
+    D_0008B6B4 = &D_00089690;
+}
+#endif
+
+#if FW_VERSION == 352
 INCLUDE_ASM("nonmatchings/lftv_middleware_04B4AC", sceVshLftvMw_323FA41B);
 #endif
 
