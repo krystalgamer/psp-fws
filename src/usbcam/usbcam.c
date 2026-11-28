@@ -484,9 +484,25 @@ void func_000039E8(void) {
 
 INCLUDE_RODATA("nonmatchings/usbcam", D_0000AE58);
 
-#if FW_VERSION != 282
+#if FW_VERSION >= 300
+void func_000039F0(struct Unk_func_000039F0_0 *arg0) {
+    s32 temp_v1;
+
+    temp_v1 = arg0->unk18;
+    if (temp_v1 >= 0) {
+
+    } else {
+        Kprintf("%sInterrupt IN Cmd. ret->status = %d\n", &D_0000A658, temp_v1);
+    }
+    sceKernelSignalSema(D_0000C248, 1);
+}
+#endif
+
+#if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/usbcam", func_000039F0);
-#else
+#endif
+
+#if FW_VERSION == 282
 void func_000039F0(struct Unk_func_000039F0_0 *arg0) {
     s32 temp_v1;
 
