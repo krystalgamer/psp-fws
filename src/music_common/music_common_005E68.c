@@ -477,7 +477,11 @@ void func_00006210(M2C_UNK **arg0) {
     music_common_74CC985E((s32) ((u8 *) arg0 + 0x14));
 }
 #else
-INCLUDE_ASM("nonmatchings/music_common_005E68", func_00006210);
+void func_00006210(M2C_UNK **arg0) {
+    *arg0 = &D_0001F298;
+    music_common_9054BC13((s32) ((u8 *) arg0 + 4));
+    music_common_9054BC13((s32) ((u8 *) arg0 + 0x14));
+}
 
 INCLUDE_ASM("nonmatchings/music_common_005E68", music_common_894E982E);
 #endif
