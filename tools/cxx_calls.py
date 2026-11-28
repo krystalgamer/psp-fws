@@ -81,6 +81,27 @@ def args_of(text, i):
     return None, i
 
 
+def first_bad_func(v, mod):
+    """The function (build ELF symtab) containing the first word that differs from the baserom."""
+    from elftools.elf.elffile import ELFFile
+    a = (ROOT / f"tmp/build/{v}/{mod}.prx").read_bytes()
+    b = (ROOT / f"tmp/baserom/{v}/{mod}.prx").read_bytes()
+    with open(ROOT / f"tmp/baserom/{v}/{mod}.prx", "rb") as fh:
+        seg = next(x for x in ELFFile(fh).iter_segments() if x["p_type"] == "PT_LOAD")
+        off, size = seg["p_offset"], seg["p_filesz"]
+    with open(ROOT / f"tmp/build/{v}/{mod}.elf", "rb") as fh:
+        fn = sorted((x["st_value"], x["st_value"] + x["st_size"], x.name) for x in ELFFile(fh).get_section_by_name(".symtab").iter_symbols()
+                    if x["st_info"]["type"] == "STT_FUNC" and x["st_size"])
+    for i in range(off, off + size, 4):
+        if a[i:i + 4] != b[i:i + 4]:
+            va = i - off
+            for lo, hi, n in fn:
+                if lo <= va < hi:
+                    return n
+            return None
+    return None
+
+
 def ctype_ret(proto):
     m = re.match(r"^\s*(.*?)\s*\b_Z\w+\s*\(", proto or "")
     return m[1].strip() if m else "M2C_UNK"
@@ -507,8 +528,12 @@ def main():
         for l in bad:
             m = re.match(r"^(\w+):\S+: FAIL (.*)", l)
             if m and "MISMATCH" in m[2]:
-                n = CC.first_mismatch(m[1], mod) or ""
-                culprits.add(re.sub(r"\(.*", "", n))
+                n = first_bad_func(m[1], mod) or ""
+                culprits.add(n)
+                dm = structify._demangle(n) if n.startswith("_Z") else ""
+                mm = re.search(r"(~?\w+)\(", dm or "")
+                if mm:
+                    culprits.add(mm[1])
         print(f"round {rnd}: {len(bad)} versions fail; first mismatches in {sorted(culprits)[:6]}")
         restore()
         store = json.loads(keep[sp])
