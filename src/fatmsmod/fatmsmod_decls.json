@@ -368,6 +368,7 @@
   "Unk_func_00013044_0": "struct Unk_func_00013044_0 {\n    s8 unk0;\n    s8 unk1;\n};",
   "Unk_func_000135A8_0": "struct Unk_func_000135A8_0 {\n    s8 unk0;\n    s8 unk1;\n};",
   "Unk_func_00013798_0": "struct Unk_func_00013798_0 {\n    u8 pad0[0x20];\n    s32 unk20;\n    u8 pad24[0xFA54];\n    struct Unk_Unk_func_00013798_0_FA78 *unkFA78;\n    u8 padFA7C[0x48];\n    s32 unkFAC4;\n    u8 padFAC8[0x18];\n    s32 unkFAE0;\n};",
+  "zz_pfArg": "/* extra trailing argument of the PrFILE path calls (1.50+) */\n#if FW_VERSION >= 150\n#define PF_ARG(x) , x\n#else\n#define PF_ARG(x)\n#endif",
   "zz_strDriverDeleted": "/* \"prfile_mod.c:%s:driver deleted\\n\" (shared rodata entry, label differs per version) */\n#if FW_VERSION >= 250 && FW_VERSION < 282\n#define STR_DRIVER_DELETED D_000243D8\n#else\n#define STR_DRIVER_DELETED D_00023B8C\n#endif"
  },
  "vars": {

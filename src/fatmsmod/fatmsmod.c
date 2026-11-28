@@ -5,12 +5,6 @@
 #include "fatmsmod_decls.h"
 #include "k1.h"
 
-#if FW_VERSION >= 150
-#define PF_ARG(x) , x
-#else
-#define PF_ARG(x)
-#endif
-
 #if FW_VERSION >= 300
 s32 module_start(void) {
     func_00000020();
@@ -907,9 +901,6 @@ INCLUDE_RODATA("nonmatchings/fatmsmod", D_00023C78);
 INCLUDE_ASM("nonmatchings/fatmsmod", func_00001064);
 #endif
 
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/fatmsmod", df_remove);
-#else
 s32 df_remove(SceIoIob *iob, char *name, s32 arg) {
 
     SceUID heap;
@@ -938,11 +929,7 @@ s32 df_remove(SceIoIob *iob, char *name, s32 arg) {
     free_heap(heap, path);
     return 0;
 }
-#endif
 
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/fatmsmod", df_mkdir);
-#else
 s32 df_mkdir(SceIoIob *iob, char *name, SceMode mode, s32 arg) {
 
     SceUID heap;
@@ -971,11 +958,7 @@ s32 df_mkdir(SceIoIob *iob, char *name, SceMode mode, s32 arg) {
     free_heap(heap, path);
     return 0;
 }
-#endif
 
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/fatmsmod", df_rmdir);
-#else
 s32 df_rmdir(SceIoIob *iob, char *name, s32 arg) {
 
     SceUID heap;
@@ -1004,7 +987,6 @@ s32 df_rmdir(SceIoIob *iob, char *name, s32 arg) {
     free_heap(heap, path);
     return 0;
 }
-#endif
 
 char *func_00001A18(char *s) {
     if (s == NULL) {
@@ -1162,9 +1144,7 @@ INCLUDE_ASM("nonmatchings/fatmsmod", func_00001F04);
 INCLUDE_ASM("nonmatchings/fatmsmod", func_0000203C);
 #endif
 
-#if FW_VERSION == 102 || FW_VERSION >= 151
-INCLUDE_ASM("nonmatchings/fatmsmod", df_getstat);
-#else
+#if FW_VERSION < 151
 s32 df_getstat(SceIoIob *iob, char *name, SceIoStat *stat, s32 arg) {
     PfStat st;
     SceUID heap;
@@ -1214,6 +1194,8 @@ fail:
     free_heap(heap, path);
     return ret;
 }
+#else
+INCLUDE_ASM("nonmatchings/fatmsmod", df_getstat);
 #endif
 
 #if FW_VERSION < 150
@@ -1305,9 +1287,6 @@ err:
 INCLUDE_ASM("nonmatchings/fatmsmod", df_chstat);
 #endif
 
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/fatmsmod", df_rename);
-#else
 s32 df_rename(SceIoIob *iob, const char *name, const char *newName, s32 arg) {
 
     SceUID heap;
@@ -1336,7 +1315,6 @@ s32 df_rename(SceIoIob *iob, const char *name, const char *newName, s32 arg) {
     free_heap(heap, path);
     return 0;
 }
-#endif
 
 #if FW_VERSION < 282
 s32 func_00001F98(void) {

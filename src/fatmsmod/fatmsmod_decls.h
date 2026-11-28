@@ -354,6 +354,13 @@ struct Unk_func_00013798_0 {
     s32 unkFAE0;
 };
 
+/* extra trailing argument of the PrFILE path calls (1.50+) */
+#if FW_VERSION >= 150
+#define PF_ARG(x) , x
+#else
+#define PF_ARG(x)
+#endif
+
 /* "prfile_mod.c:%s:driver deleted\n" (shared rodata entry, label differs per version) */
 #if FW_VERSION >= 250 && FW_VERSION < 282
 #define STR_DRIVER_DELETED D_000243D8
