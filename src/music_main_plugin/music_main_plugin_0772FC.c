@@ -693,7 +693,7 @@ void func_0007F168(M2C_UNK **arg0) {
 void func_0007F190(M2C_UNK **arg0) {
     *arg0 = &D_000A1C40;
     func_00090DB4((s32) ((u8 *) arg0 + 4));
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 s32 func_0007F1CC(s32 arg0) {
@@ -965,27 +965,27 @@ void func_00069C64(void *arg0) {
     temp_a0 = M2C_FIELD(arg0, s32 *, 0x2C);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00096D80;
     if (temp_a0 != 0) {
-        _ZdaPv(temp_a0);
+        operator delete[]((void *) (temp_a0));
         M2C_FIELD(arg0, s32 *, 0x2C) = 0;
     }
     temp_a0_2 = M2C_FIELD(arg0, s32 *, 0x38);
     if (temp_a0_2 != 0) {
-        _ZdaPv(temp_a0_2);
+        operator delete[]((void *) (temp_a0_2));
         M2C_FIELD(arg0, s32 *, 0x38) = 0;
     }
     temp_a0_3 = M2C_FIELD(arg0, s32 *, 0x44);
     if (temp_a0_3 != 0) {
-        _ZdaPv(temp_a0_3);
+        operator delete[]((void *) (temp_a0_3));
         M2C_FIELD(arg0, s32 *, 0x44) = 0;
     }
     temp_a0_4 = M2C_FIELD(arg0, s32 *, 0x50);
     if (temp_a0_4 != 0) {
-        _ZdaPv(temp_a0_4);
+        operator delete[]((void *) (temp_a0_4));
         M2C_FIELD(arg0, s32 *, 0x50) = 0;
     }
     temp_a0_5 = M2C_FIELD(arg0, s32 *, 0x5C);
     if (temp_a0_5 != 0) {
-        _ZdaPv(temp_a0_5);
+        operator delete[]((void *) (temp_a0_5));
         M2C_FIELD(arg0, s32 *, 0x5C) = 0;
     }
     _ZN14Class_00094D20D2Ev((s32) arg0);
@@ -1001,27 +1001,27 @@ void func_00069D20(void *arg0) {
     temp_a0 = M2C_FIELD(arg0, s32 *, 0x2C);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00096D80;
     if (temp_a0 != 0) {
-        _ZdaPv(temp_a0);
+        operator delete[]((void *) (temp_a0));
         M2C_FIELD(arg0, s32 *, 0x2C) = 0;
     }
     temp_a0_2 = M2C_FIELD(arg0, s32 *, 0x38);
     if (temp_a0_2 != 0) {
-        _ZdaPv(temp_a0_2);
+        operator delete[]((void *) (temp_a0_2));
         M2C_FIELD(arg0, s32 *, 0x38) = 0;
     }
     temp_a0_3 = M2C_FIELD(arg0, s32 *, 0x44);
     if (temp_a0_3 != 0) {
-        _ZdaPv(temp_a0_3);
+        operator delete[]((void *) (temp_a0_3));
         M2C_FIELD(arg0, s32 *, 0x44) = 0;
     }
     temp_a0_4 = M2C_FIELD(arg0, s32 *, 0x50);
     if (temp_a0_4 != 0) {
-        _ZdaPv(temp_a0_4);
+        operator delete[]((void *) (temp_a0_4));
         M2C_FIELD(arg0, s32 *, 0x50) = 0;
     }
     temp_a0_5 = M2C_FIELD(arg0, s32 *, 0x5C);
     if (temp_a0_5 != 0) {
-        _ZdaPv(temp_a0_5);
+        operator delete[]((void *) (temp_a0_5));
         M2C_FIELD(arg0, s32 *, 0x5C) = 0;
     }
     _ZN14Class_00094D20D2Ev((s32) arg0);
@@ -1037,31 +1037,31 @@ void func_00069DDC(void *arg0) {
     temp_a0 = M2C_FIELD(arg0, s32 *, 0x2C);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00096D80;
     if (temp_a0 != 0) {
-        _ZdaPv(temp_a0);
+        operator delete[]((void *) (temp_a0));
         M2C_FIELD(arg0, s32 *, 0x2C) = 0;
     }
     temp_a0_2 = M2C_FIELD(arg0, s32 *, 0x38);
     if (temp_a0_2 != 0) {
-        _ZdaPv(temp_a0_2);
+        operator delete[]((void *) (temp_a0_2));
         M2C_FIELD(arg0, s32 *, 0x38) = 0;
     }
     temp_a0_3 = M2C_FIELD(arg0, s32 *, 0x44);
     if (temp_a0_3 != 0) {
-        _ZdaPv(temp_a0_3);
+        operator delete[]((void *) (temp_a0_3));
         M2C_FIELD(arg0, s32 *, 0x44) = 0;
     }
     temp_a0_4 = M2C_FIELD(arg0, s32 *, 0x50);
     if (temp_a0_4 != 0) {
-        _ZdaPv(temp_a0_4);
+        operator delete[]((void *) (temp_a0_4));
         M2C_FIELD(arg0, s32 *, 0x50) = 0;
     }
     temp_a0_5 = M2C_FIELD(arg0, s32 *, 0x5C);
     if (temp_a0_5 != 0) {
-        _ZdaPv(temp_a0_5);
+        operator delete[]((void *) (temp_a0_5));
         M2C_FIELD(arg0, s32 *, 0x5C) = 0;
     }
     _ZN14Class_00094D20D2Ev((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 void func_00069EA0(s32 arg0) {
@@ -1114,27 +1114,27 @@ void func_0006AF48(void *arg0) {
     temp_a0 = M2C_FIELD(arg0, s32 *, 0x2C);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00096DF8;
     if (temp_a0 != 0) {
-        _ZdaPv(temp_a0);
+        operator delete[]((void *) (temp_a0));
         M2C_FIELD(arg0, s32 *, 0x2C) = 0;
     }
     temp_a0_2 = M2C_FIELD(arg0, s32 *, 0x38);
     if (temp_a0_2 != 0) {
-        _ZdaPv(temp_a0_2);
+        operator delete[]((void *) (temp_a0_2));
         M2C_FIELD(arg0, s32 *, 0x38) = 0;
     }
     temp_a0_3 = M2C_FIELD(arg0, s32 *, 0x44);
     if (temp_a0_3 != 0) {
-        _ZdaPv(temp_a0_3);
+        operator delete[]((void *) (temp_a0_3));
         M2C_FIELD(arg0, s32 *, 0x44) = 0;
     }
     temp_a0_4 = M2C_FIELD(arg0, s32 *, 0x50);
     if (temp_a0_4 != 0) {
-        _ZdaPv(temp_a0_4);
+        operator delete[]((void *) (temp_a0_4));
         M2C_FIELD(arg0, s32 *, 0x50) = 0;
     }
     temp_a0_5 = M2C_FIELD(arg0, s32 *, 0x5C);
     if (temp_a0_5 != 0) {
-        _ZdaPv(temp_a0_5);
+        operator delete[]((void *) (temp_a0_5));
         M2C_FIELD(arg0, s32 *, 0x5C) = 0;
     }
     _ZN14Class_00094D20D2Ev((s32) arg0);
@@ -1150,27 +1150,27 @@ void func_0006B004(void *arg0) {
     temp_a0 = M2C_FIELD(arg0, s32 *, 0x2C);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00096DF8;
     if (temp_a0 != 0) {
-        _ZdaPv(temp_a0);
+        operator delete[]((void *) (temp_a0));
         M2C_FIELD(arg0, s32 *, 0x2C) = 0;
     }
     temp_a0_2 = M2C_FIELD(arg0, s32 *, 0x38);
     if (temp_a0_2 != 0) {
-        _ZdaPv(temp_a0_2);
+        operator delete[]((void *) (temp_a0_2));
         M2C_FIELD(arg0, s32 *, 0x38) = 0;
     }
     temp_a0_3 = M2C_FIELD(arg0, s32 *, 0x44);
     if (temp_a0_3 != 0) {
-        _ZdaPv(temp_a0_3);
+        operator delete[]((void *) (temp_a0_3));
         M2C_FIELD(arg0, s32 *, 0x44) = 0;
     }
     temp_a0_4 = M2C_FIELD(arg0, s32 *, 0x50);
     if (temp_a0_4 != 0) {
-        _ZdaPv(temp_a0_4);
+        operator delete[]((void *) (temp_a0_4));
         M2C_FIELD(arg0, s32 *, 0x50) = 0;
     }
     temp_a0_5 = M2C_FIELD(arg0, s32 *, 0x5C);
     if (temp_a0_5 != 0) {
-        _ZdaPv(temp_a0_5);
+        operator delete[]((void *) (temp_a0_5));
         M2C_FIELD(arg0, s32 *, 0x5C) = 0;
     }
     _ZN14Class_00094D20D2Ev((s32) arg0);
@@ -1186,31 +1186,31 @@ void func_0006B0C0(void *arg0) {
     temp_a0 = M2C_FIELD(arg0, s32 *, 0x2C);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00096DF8;
     if (temp_a0 != 0) {
-        _ZdaPv(temp_a0);
+        operator delete[]((void *) (temp_a0));
         M2C_FIELD(arg0, s32 *, 0x2C) = 0;
     }
     temp_a0_2 = M2C_FIELD(arg0, s32 *, 0x38);
     if (temp_a0_2 != 0) {
-        _ZdaPv(temp_a0_2);
+        operator delete[]((void *) (temp_a0_2));
         M2C_FIELD(arg0, s32 *, 0x38) = 0;
     }
     temp_a0_3 = M2C_FIELD(arg0, s32 *, 0x44);
     if (temp_a0_3 != 0) {
-        _ZdaPv(temp_a0_3);
+        operator delete[]((void *) (temp_a0_3));
         M2C_FIELD(arg0, s32 *, 0x44) = 0;
     }
     temp_a0_4 = M2C_FIELD(arg0, s32 *, 0x50);
     if (temp_a0_4 != 0) {
-        _ZdaPv(temp_a0_4);
+        operator delete[]((void *) (temp_a0_4));
         M2C_FIELD(arg0, s32 *, 0x50) = 0;
     }
     temp_a0_5 = M2C_FIELD(arg0, s32 *, 0x5C);
     if (temp_a0_5 != 0) {
-        _ZdaPv(temp_a0_5);
+        operator delete[]((void *) (temp_a0_5));
         M2C_FIELD(arg0, s32 *, 0x5C) = 0;
     }
     _ZN14Class_00094D20D2Ev((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 void func_0006B184(s32 arg0) {
@@ -1267,7 +1267,7 @@ void func_0006BF4C(M2C_UNK **arg0) {
     *arg0 = &D_00096E98;
     func_0006CA5C((s32) arg0);
     _ZN14Class_00094D20D2Ev((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -1479,7 +1479,7 @@ void func_00081B24(s32 **arg0) {
 void func_00081B4C(s32 **arg0) {
     *arg0 = &D_00096F10;
     func_00080478((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -1534,7 +1534,7 @@ void func_0006E03C(M2C_UNK **arg0) {
     *arg0 = &D_00096FA8;
     func_0006E6E4((s32) arg0);
     _ZN14Class_00094D20D2Ev((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_0772FC", func_0006E07C);
@@ -1593,7 +1593,7 @@ void func_0006EEA0(M2C_UNK **arg0) {
     *arg0 = &D_00097010;
     func_0006F818((s32) arg0);
     _ZN14Class_00094D20D2Ev((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_0772FC", func_0006EEE0);
@@ -1862,7 +1862,7 @@ void func_00083124(s32 **arg0) {
 void func_00083134(s32 **arg0) {
     *arg0 = &D_000A1F60;
     func_00074474((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_0772FC", func_000743B4);
@@ -1901,7 +1901,7 @@ void func_00074550(M2C_UNK **arg0) {
 void func_00074578(M2C_UNK **arg0) {
     *arg0 = &D_000A1F70;
     func_00074700((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_0772FC", func_000745B0);
@@ -1921,7 +1921,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_0772FC", func_00074728);
 void func_00074750(M2C_UNK **arg0) {
     *arg0 = &D_000A1F80;
     _ZN14Class_00094DD0D2Ev((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 s32 func_00074788(s32 arg0) {
@@ -2111,7 +2111,7 @@ void func_00083124(M2C_UNK **arg0) {
 
 void func_00083134(M2C_UNK **arg0) {
     *arg0 = &D_000A1F60;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_RODATA("nonmatchings/music_main_plugin_0772FC", D_000A1E50);

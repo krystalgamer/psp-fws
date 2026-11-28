@@ -941,7 +941,7 @@ void func_0001A758(M2C_UNK **arg0) {
     *arg0 = &D_0009BBB8;
     func_0001A924();
     func_0001AB0C((s32) ((u8 *) arg0 + 0x808));
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_019E80", func_0001A798);

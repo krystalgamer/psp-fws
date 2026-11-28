@@ -82,7 +82,7 @@ void func_00093998(M2C_UNK **arg0) {
 void func_000939C0(M2C_UNK **arg0) {
     *arg0 = &D_000A2A40;
     _ZN14Class_00097E58D2Ev((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -122,7 +122,7 @@ void func_00093A90(M2C_UNK **arg0) {
 void func_00093AB8(M2C_UNK **arg0) {
     *arg0 = &D_000A2A30;
     _ZN14Class_00097E48D2Ev((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -166,21 +166,21 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_09339C", func_0008ABB4);
 
 void func_0008AC10(M2C_UNK **arg0) {
     *arg0 = &D_00098068;
-    _ZN14Class_00097D20D1Ev((u8 *) arg0 + 0xC);
+    ((Class_00097D20 *) ((u8 *) arg0 + 0xC))->Class_00097D20::~Class_00097D20();
     _ZN14Class_00097E48D2Ev((s32) arg0);
 }
 
 void func_0008AC4C(M2C_UNK **arg0) {
     *arg0 = &D_00098068;
-    _ZN14Class_00097D20D1Ev((u8 *) arg0 + 0xC);
+    ((Class_00097D20 *) ((u8 *) arg0 + 0xC))->Class_00097D20::~Class_00097D20();
     _ZN14Class_00097E48D2Ev((s32) arg0);
 }
 
 void func_0008AC88(M2C_UNK **arg0) {
     *arg0 = &D_00098068;
-    _ZN14Class_00097D20D1Ev((u8 *) arg0 + 0xC);
+    ((Class_00097D20 *) ((u8 *) arg0 + 0xC))->Class_00097D20::~Class_00097D20();
     _ZN14Class_00097E48D2Ev((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_09339C", func_0008ACCC);
@@ -242,7 +242,7 @@ void func_0009410C(M2C_UNK **arg0) {
 void func_00094134(M2C_UNK **arg0) {
     *arg0 = &D_000A2A68;
     _ZN14Class_00097E48D2Ev((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -269,7 +269,7 @@ void func_000944A0(M2C_UNK **arg0) {
 void func_000944C8(M2C_UNK **arg0) {
     *arg0 = &D_000A2AB0;
     _ZN14Class_00097E58D2Ev((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -302,7 +302,7 @@ void func_00094598(M2C_UNK **arg0) {
 void func_000945C0(M2C_UNK **arg0) {
     *arg0 = &D_000A2AA0;
     _ZN14Class_00097E48D2Ev((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 

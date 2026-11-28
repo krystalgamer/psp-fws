@@ -85,7 +85,7 @@ s32 func_0002BEFC(s32 *arg0, s32 arg1) {
     s32 temp_v0;
     s32 var_v0;
 
-    temp_v0 = _Znaj(((s32) (arg1 + 7) >> 3) * 8);
+    temp_v0 = ((s32) operator new[]((unsigned int) (((s32) (arg1 + 7) >> 3) * 8)));
     var_v0 = 0x80020190;
     if (temp_v0 != 0) {
         *arg0 = temp_v0;

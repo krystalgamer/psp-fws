@@ -5,7 +5,7 @@
 #if FW_VERSION >= 282
 void _ZN14Class_000A20E0D0Ev(M2C_UNK **arg0) {
     *arg0 = &D_000A20E0;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 

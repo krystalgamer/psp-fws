@@ -780,7 +780,7 @@ void func_0003592C(M2C_UNK **arg0) {
 void func_00035964(s32 **arg0) {
     *arg0 = &D_000B4C60;
     _ZN3paf8PhWidgetD2Ev();
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -793,7 +793,7 @@ void func_00035964(M2C_UNK **arg0) {
     *arg0 = &D_0009D0E0;
     func_00035F10();
     func_00006DC8((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -3777,7 +3777,7 @@ void func_00041D98(M2C_UNK **arg0) {
 void func_00041E64(M2C_UNK **arg0) {
     *arg0 = &D_0009D960;
     _ZN14Class_00092948D2Ev();
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -4063,7 +4063,7 @@ void func_0004321C(M2C_UNK **arg0) {
     *arg0 = &D_0009D9E8;
     vsh::ShowButtonNavigation_Back((bool) 0);
     _ZN19Class_00097DC8_v271D2Ev((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -4072,7 +4072,7 @@ void func_0004321C(M2C_UNK **arg0) {
     *arg0 = &D_0009D9E8;
     vsh::ShowButtonNavigation_Back((bool) 0);
     func_00006DC8((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -4122,7 +4122,7 @@ void func_00043644(struct Unk_func_00043644_0 *arg0) {
     arg0->unk0 = &D_0009DB80;
     func_000079AC();
     vsh::ShowButtonNavigation_Back((bool) 0);
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(_ZNK3paf8PhWidget8GetChildEi(arg0->unk8, 1), 0x2000C, 0, 0);
+    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(((s32) ((paf::PhWidget *) (arg0->unk8))->paf::PhWidget::GetChild(1)), 0x2000C, 0, 0);
     _ZN19Class_00097DC8_v271D2Ev((s32) arg0);
 }
 #endif
@@ -4132,7 +4132,7 @@ void func_00043644(struct Unk_func_00043644_0 *arg0) {
     arg0->unk0 = &D_0009DB80;
     func_000079AC();
     vsh::ShowButtonNavigation_Back((bool) 0);
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(_ZNK3paf8PhWidget8GetChildEi(arg0->unk8, 1), 0x2000C, 0, 0);
+    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(((s32) ((paf::PhWidget *) (arg0->unk8))->paf::PhWidget::GetChild(1)), 0x2000C, 0, 0);
     func_00006DC8((s32) arg0);
 }
 #endif
@@ -4142,9 +4142,9 @@ void func_000436A8(struct Unk_func_000436A8_0 *arg0) {
     arg0->unk0 = &D_0009DB80;
     func_000079AC();
     vsh::ShowButtonNavigation_Back((bool) 0);
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(_ZNK3paf8PhWidget8GetChildEi(arg0->unk8, 1), 0x2000C, 0, 0);
+    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(((s32) ((paf::PhWidget *) (arg0->unk8))->paf::PhWidget::GetChild(1)), 0x2000C, 0, 0);
     _ZN19Class_00097DC8_v271D2Ev((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -4153,9 +4153,9 @@ void func_000436A8(struct Unk_func_000436A8_0 *arg0) {
     arg0->unk0 = &D_0009DB80;
     func_000079AC();
     vsh::ShowButtonNavigation_Back((bool) 0);
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(_ZNK3paf8PhWidget8GetChildEi(arg0->unk8, 1), 0x2000C, 0, 0);
+    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(((s32) ((paf::PhWidget *) (arg0->unk8))->paf::PhWidget::GetChild(1)), 0x2000C, 0, 0);
     func_00006DC8((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -4379,7 +4379,7 @@ void func_00030064(M2C_UNK **arg0) {
 void func_000451E8(s32 **arg0) {
     *arg0 = &D_00091A50;
     _ZN14Class_000A04F0D2Ev();
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -4387,7 +4387,7 @@ void func_000451E8(s32 **arg0) {
 void func_000451E8(s32 **arg0) {
     *arg0 = &D_00091A50;
     _ZN14Class_00092948D2Ev();
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -4490,9 +4490,9 @@ s32 func_00030AD0(s32 arg0, s32 arg1) {
     void **temp_v0;
     void **temp_v0_2;
 
-    temp_v0_2 = _ZN3paf8PhWidget9FindChildEPKci(M2C_FIELD(arg0, s32 *, 8), &D_000919F4, 0);
+    temp_v0_2 = ((void **) ((paf::PhWidget *) (M2C_FIELD(arg0, s32 *, 8)))->paf::PhWidget::FindChild((char const*) (&D_000919F4), 0));
     M2C_FIELD(*temp_v0_2, M2C_UNK (**)(void **, M2C_UNK, s32), 0x70)(temp_v0_2, 0x18, arg1);
-    temp_v0 = _ZN3paf8PhWidget9FindChildEPKci(M2C_FIELD(arg0, s32 *, 8), &D_00091A14, 0);
+    temp_v0 = ((void **) ((paf::PhWidget *) (M2C_FIELD(arg0, s32 *, 8)))->paf::PhWidget::FindChild((char const*) (&D_00091A14), 0));
     return M2C_FIELD(*temp_v0, s32 (**)(void **, M2C_UNK, s32), 0x70)(temp_v0, 0x18, arg1);
 }
 
@@ -4511,8 +4511,8 @@ INCLUDE_RODATA("nonmatchings/music_main_plugin_02EE90", D_00091F8C);
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00031578);
 
 void func_00032360(void) {
-    _ZN3paf4View8PageOpenEPKcii(D_000A422C, "music_page_content_select", 0, 0);
-    _ZN3paf4View8PageOpenEPKcii(D_000A422C, "music_page_background", 0, 0);
+    ((paf::View *) (D_000A422C))->paf::View::PageOpen((char const*) ("music_page_content_select"), 0, 0);
+    ((paf::View *) (D_000A422C))->paf::View::PageOpen((char const*) ("music_page_background"), 0, 0);
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_000323B0);
@@ -4535,7 +4535,7 @@ void func_0003309C_v260(void) {
     if (D_0009A114 != 0) {
         vsh::ShowButtonNavigation_Enter((bool) 0);
         vsh::ShowButtonNavigation_Back((bool) 0);
-        _ZN3vsh13MessageDialog10HideDeleteEv(D_0009A114);
+        ((vsh::MessageDialog *) (D_0009A114))->vsh::MessageDialog::HideDelete();
         D_0009A114 = 0;
     }
 }
@@ -4571,7 +4571,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00033454);
 s32 func_0003349C(s32 arg0) {
     s32 temp_v0;
 
-    _ZN3paf4View12PageActivateEPv(D_000A422C, M2C_FIELD(arg0, s32 *, 4));
+    ((paf::View *) (D_000A422C))->paf::View::PageActivate((void*) (M2C_FIELD(arg0, s32 *, 4)));
     temp_v0 = M2C_FIELD(M2C_FIELD(arg0, void **, 0), s32 (**)(s32), 8)(arg0);
     D_00098B90 = temp_v0;
     return temp_v0;
@@ -4751,7 +4751,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00045220);
 void func_00045220(s32 **arg0) {
     *arg0 = &D_00092EE8;
     _ZN14Class_00092948D2Ev();
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -4872,14 +4872,14 @@ void func_00036490(void *arg0) {
     void **temp_v0;
     void **temp_v0_2;
 
-    temp_v0 = _ZN3paf8PhWidget9FindChildEPKci(M2C_FIELD(arg0, s32 *, 8), &D_00092A38, 0);
+    temp_v0 = ((void **) ((paf::PhWidget *) (M2C_FIELD(arg0, s32 *, 8)))->paf::PhWidget::FindChild((char const*) (&D_00092A38), 0));
     M2C_FIELD(temp_v0, s8 *, 0x1FD) = 1;
     M2C_FIELD(temp_v0, s8 *, 0x1FE) = 1;
-    _ZN3paf8PhWidget13UpdateCamerasEv(temp_v0);
-    temp_v0_2 = _ZN3paf8PhWidget9FindChildEPKci(M2C_FIELD(arg0, s32 *, 8), &D_00092A50, 0);
+    ((paf::PhWidget *) (temp_v0))->paf::PhWidget::UpdateCameras();
+    temp_v0_2 = ((void **) ((paf::PhWidget *) (M2C_FIELD(arg0, s32 *, 8)))->paf::PhWidget::FindChild((char const*) (&D_00092A50), 0));
     M2C_FIELD(temp_v0_2, s8 *, 0x1FD) = 0;
     M2C_FIELD(temp_v0_2, s8 *, 0x1FE) = 0;
-    _ZN3paf8PhWidget13UpdateCamerasEv(temp_v0_2);
+    ((paf::PhWidget *) (temp_v0_2))->paf::PhWidget::UpdateCameras();
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_000364FC);
@@ -4897,7 +4897,7 @@ void func_00036C80(void *arg0) {
 
     temp_v0 = M2C_FIELD(arg0, s32 *, 0x18);
     if (temp_v0 != 0) {
-        _ZN3vsh13MessageDialog10HideDeleteEv(temp_v0);
+        ((vsh::MessageDialog *) (temp_v0))->vsh::MessageDialog::HideDelete();
         M2C_FIELD(arg0, s32 *, 0x18) = 0;
     }
 }
@@ -4909,7 +4909,7 @@ void func_00036D70(void *arg0) {
 
     temp_v0 = M2C_FIELD(arg0, s32 *, 0x1C);
     if (temp_v0 != 0) {
-        _ZN3vsh13MessageDialog10HideDeleteEv(temp_v0);
+        ((vsh::MessageDialog *) (temp_v0))->vsh::MessageDialog::HideDelete();
         M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     }
 }
@@ -5269,7 +5269,7 @@ void func_00045258(s32 **arg0) {
     func_0003BB54((s32) arg0);
     sceKernelDeleteSema(M2C_FIELD(arg0, u32 *, 0x8C));
     _ZN14Class_0009BCC8D2Ev((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -5292,7 +5292,7 @@ void func_00045258(M2C_UNK **arg0) {
     *arg0 = &D_0009DE10;
     func_000456F4((s32) arg0);
     _ZN14Class_00094D20D2Ev((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -5426,7 +5426,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_0003CC54);
 
 void func_0003CD20(M2C_UNK **arg0) {
     *arg0 = &D_00093748;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -5698,7 +5698,7 @@ void func_00045C60(M2C_UNK **arg0) {
 void func_00045C88(M2C_UNK **arg0) {
     *arg0 = &D_0009DE48;
     func_00045EB8((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 s32 func_00045CC0(struct Unk_func_00045CC0_0 *arg0) {
@@ -5726,7 +5726,7 @@ void func_00045DA8(M2C_UNK **arg0) {
 void func_00045DD0(M2C_UNK **arg0) {
     *arg0 = &D_0009DE60;
     _ZN14Class_000A04F0D2Ev();
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 void func_00045E08(struct Unk_func_00045E08_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
@@ -5755,7 +5755,7 @@ void func_00045EE0(M2C_UNK **arg0) {
 void func_00045F08(M2C_UNK **arg0) {
     *arg0 = &D_0009DE70;
     func_000461F8((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00045F40);
@@ -5783,7 +5783,7 @@ void func_00046418(M2C_UNK **arg0) {
 void func_00046440(M2C_UNK **arg0) {
     *arg0 = &D_0009DFA8;
     func_0001A50C((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -5869,7 +5869,7 @@ void func_00047E50(M2C_UNK **arg0) {
 void func_00047E78(M2C_UNK **arg0) {
     *arg0 = &D_0009E098;
     func_0001A50C((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_RODATA("nonmatchings/music_main_plugin_02EE90", D_0009DFA8);
@@ -6022,7 +6022,7 @@ void _ZN14Class_0009E218D1Ev(M2C_UNK **arg0) {
 void _ZN14Class_0009E218D0Ev(M2C_UNK **arg0) {
     *arg0 = &D_0009E218;
     func_00049F98();
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 void func_00049F98(void) {
@@ -6073,7 +6073,7 @@ void func_0004A0DC(M2C_UNK **arg0) {
 void func_0004A104(M2C_UNK **arg0) {
     *arg0 = &D_0009E470;
     _ZN14Class_0009E218D2Ev((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -6141,7 +6141,7 @@ void _ZN14Class_00094D20D1Ev(s32 **arg0) {
 void _ZN14Class_00094D20D0Ev(s32 **arg0) {
     *arg0 = &D_0009B208;
     func_0001B28C((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00049B0C);
@@ -6338,7 +6338,7 @@ void _ZN14Class_00094D20D1Ev(M2C_UNK **arg0) {
 void _ZN14Class_00094D20D0Ev(M2C_UNK **arg0) {
     *arg0 = &D_0009E488;
     func_0001B28C((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 s32 func_0004A398(void) {
@@ -6609,7 +6609,7 @@ void func_0004D67C(M2C_UNK **arg0) {
     *arg0 = &D_0009E538;
     func_0004D730((s32) arg0);
     func_0004D8AC(arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 s32 func_0004D6BC(struct Unk_func_0004D6BC_0 *arg0, s32 arg1) {
@@ -6697,7 +6697,7 @@ void func_0004DA70(M2C_UNK **arg0) {
 void func_0004DA98(M2C_UNK **arg0) {
     *arg0 = &D_0009E558;
     func_0004DF4C((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_0004DAD0);
@@ -6737,7 +6737,7 @@ void func_0004DD3C(M2C_UNK **arg0) {
 void func_0004DD64(M2C_UNK **arg0) {
     *arg0 = &D_0009E588;
     func_0004DF4C((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_0004DD9C);
@@ -6782,7 +6782,7 @@ void func_0004DF74(s32 **arg0) {
 void func_0004DF9C(s32 **arg0) {
     *arg0 = &D_0009E5B8;
     func_0004D60C(arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 s32 func_0004DFD4(struct Unk_func_0004D77C_0 *arg0) {
@@ -6823,7 +6823,7 @@ void func_0004E338(M2C_UNK **arg0) {
 void func_0004E360(M2C_UNK **arg0) {
     *arg0 = &D_0009E5E8;
     func_0004DF4C((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_0004E398);
@@ -6866,7 +6866,7 @@ void func_0004E798(M2C_UNK **arg0) {
 void func_0004E7C0(M2C_UNK **arg0) {
     *arg0 = &D_0009E628;
     func_0004E500((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 s32 func_0004E7F8(struct Unk_func_0004E7F8_0 *arg0) {
@@ -6901,7 +6901,7 @@ void func_0004E8A0(M2C_UNK **arg0) {
 void func_0004E8C8(M2C_UNK **arg0) {
     *arg0 = &D_0009E638;
     func_0004E500((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 s32 func_0004E900(struct Unk_func_0004E900_0 *arg0) {
@@ -6938,7 +6938,7 @@ void func_0004EA18(M2C_UNK **arg0) {
 void func_0004EA40(M2C_UNK **arg0) {
     *arg0 = &D_0009E648;
     func_0004E500((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 s32 func_0004EA78(struct Unk_func_0004EA78_0 *arg0) {
@@ -6974,7 +6974,7 @@ void func_0004F300(M2C_UNK **arg0) {
 
 void func_0004F310(M2C_UNK **arg0) {
     *arg0 = &D_0009E678;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 #if FW_VERSION >= 282
@@ -9031,7 +9031,7 @@ void func_0006B338(M2C_UNK **arg0) {
 
 void func_0006B348(M2C_UNK **arg0) {
     *arg0 = &D_000B9060;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 void func_0006B370(void *arg0) {
@@ -9042,7 +9042,7 @@ void func_0006B370(void *arg0) {
 void func_0006B38C(void *arg0) {
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000B8FC8;
     M2C_FIELD(arg0, M2C_UNK **, 8) = &D_000B9060;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 void func_0006B3C0(void *arg0, s32 arg1) {
@@ -9305,7 +9305,7 @@ void func_0006F13C(M2C_UNK **arg0) {
 
 void func_0006F14C(M2C_UNK **arg0) {
     *arg0 = &D_000B9378;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -9643,7 +9643,7 @@ void func_00072690(void *arg0) {
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000B9780;
     sceKernelWaitThreadEnd(M2C_FIELD(arg0, s32 *, 4), NULL);
     sceKernelDeleteThread(M2C_FIELD(arg0, s32 *, 4));
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_000726D8);
@@ -9988,27 +9988,27 @@ void func_0005FE24(struct Unk_func_0005FE24_0 *arg0) {
     temp_a0 = arg0->unk2C;
     arg0->unk0 = &D_000A0298;
     if (temp_a0 != 0) {
-        _ZdaPv(temp_a0);
+        operator delete[]((void *) (temp_a0));
         arg0->unk2C = 0;
     }
     temp_a0_2 = arg0->unk38;
     if (temp_a0_2 != 0) {
-        _ZdaPv(temp_a0_2);
+        operator delete[]((void *) (temp_a0_2));
         arg0->unk38 = 0;
     }
     temp_a0_3 = arg0->unk44;
     if (temp_a0_3 != 0) {
-        _ZdaPv(temp_a0_3);
+        operator delete[]((void *) (temp_a0_3));
         arg0->unk44 = 0;
     }
     temp_a0_4 = arg0->unk50;
     if (temp_a0_4 != 0) {
-        _ZdaPv(temp_a0_4);
+        operator delete[]((void *) (temp_a0_4));
         arg0->unk50 = 0;
     }
     temp_a0_5 = arg0->unk5C;
     if (temp_a0_5 != 0) {
-        _ZdaPv(temp_a0_5);
+        operator delete[]((void *) (temp_a0_5));
         arg0->unk5C = 0;
     }
     _ZN14Class_00094D20D2Ev((s32) arg0);
@@ -10030,27 +10030,27 @@ void func_0005FEE0(struct Unk_func_0005FEE0_0 *arg0) {
     temp_a0 = arg0->unk2C;
     arg0->unk0 = &D_000A0298;
     if (temp_a0 != 0) {
-        _ZdaPv(temp_a0);
+        operator delete[]((void *) (temp_a0));
         arg0->unk2C = 0;
     }
     temp_a0_2 = arg0->unk38;
     if (temp_a0_2 != 0) {
-        _ZdaPv(temp_a0_2);
+        operator delete[]((void *) (temp_a0_2));
         arg0->unk38 = 0;
     }
     temp_a0_3 = arg0->unk44;
     if (temp_a0_3 != 0) {
-        _ZdaPv(temp_a0_3);
+        operator delete[]((void *) (temp_a0_3));
         arg0->unk44 = 0;
     }
     temp_a0_4 = arg0->unk50;
     if (temp_a0_4 != 0) {
-        _ZdaPv(temp_a0_4);
+        operator delete[]((void *) (temp_a0_4));
         arg0->unk50 = 0;
     }
     temp_a0_5 = arg0->unk5C;
     if (temp_a0_5 != 0) {
-        _ZdaPv(temp_a0_5);
+        operator delete[]((void *) (temp_a0_5));
         arg0->unk5C = 0;
     }
     _ZN14Class_00094D20D2Ev((s32) arg0);
@@ -10072,31 +10072,31 @@ void func_0005FF9C(struct Unk_func_0005FF9C_0 *arg0) {
     temp_a0 = arg0->unk2C;
     arg0->unk0 = &D_000A0298;
     if (temp_a0 != 0) {
-        _ZdaPv(temp_a0);
+        operator delete[]((void *) (temp_a0));
         arg0->unk2C = 0;
     }
     temp_a0_2 = arg0->unk38;
     if (temp_a0_2 != 0) {
-        _ZdaPv(temp_a0_2);
+        operator delete[]((void *) (temp_a0_2));
         arg0->unk38 = 0;
     }
     temp_a0_3 = arg0->unk44;
     if (temp_a0_3 != 0) {
-        _ZdaPv(temp_a0_3);
+        operator delete[]((void *) (temp_a0_3));
         arg0->unk44 = 0;
     }
     temp_a0_4 = arg0->unk50;
     if (temp_a0_4 != 0) {
-        _ZdaPv(temp_a0_4);
+        operator delete[]((void *) (temp_a0_4));
         arg0->unk50 = 0;
     }
     temp_a0_5 = arg0->unk5C;
     if (temp_a0_5 != 0) {
-        _ZdaPv(temp_a0_5);
+        operator delete[]((void *) (temp_a0_5));
         arg0->unk5C = 0;
     }
     _ZN14Class_00094D20D2Ev((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -10183,27 +10183,27 @@ void func_000610D0(struct Unk_func_000610D0_0 *arg0) {
     temp_a0 = arg0->unk2C;
     arg0->unk0 = &D_000A0310;
     if (temp_a0 != 0) {
-        _ZdaPv(temp_a0);
+        operator delete[]((void *) (temp_a0));
         arg0->unk2C = 0;
     }
     temp_a0_2 = arg0->unk38;
     if (temp_a0_2 != 0) {
-        _ZdaPv(temp_a0_2);
+        operator delete[]((void *) (temp_a0_2));
         arg0->unk38 = 0;
     }
     temp_a0_3 = arg0->unk44;
     if (temp_a0_3 != 0) {
-        _ZdaPv(temp_a0_3);
+        operator delete[]((void *) (temp_a0_3));
         arg0->unk44 = 0;
     }
     temp_a0_4 = arg0->unk50;
     if (temp_a0_4 != 0) {
-        _ZdaPv(temp_a0_4);
+        operator delete[]((void *) (temp_a0_4));
         arg0->unk50 = 0;
     }
     temp_a0_5 = arg0->unk5C;
     if (temp_a0_5 != 0) {
-        _ZdaPv(temp_a0_5);
+        operator delete[]((void *) (temp_a0_5));
         arg0->unk5C = 0;
     }
     _ZN14Class_00094D20D2Ev((s32) arg0);
@@ -10225,27 +10225,27 @@ void func_0006118C(struct Unk_func_0006118C_0 *arg0) {
     temp_a0 = arg0->unk2C;
     arg0->unk0 = &D_000A0310;
     if (temp_a0 != 0) {
-        _ZdaPv(temp_a0);
+        operator delete[]((void *) (temp_a0));
         arg0->unk2C = 0;
     }
     temp_a0_2 = arg0->unk38;
     if (temp_a0_2 != 0) {
-        _ZdaPv(temp_a0_2);
+        operator delete[]((void *) (temp_a0_2));
         arg0->unk38 = 0;
     }
     temp_a0_3 = arg0->unk44;
     if (temp_a0_3 != 0) {
-        _ZdaPv(temp_a0_3);
+        operator delete[]((void *) (temp_a0_3));
         arg0->unk44 = 0;
     }
     temp_a0_4 = arg0->unk50;
     if (temp_a0_4 != 0) {
-        _ZdaPv(temp_a0_4);
+        operator delete[]((void *) (temp_a0_4));
         arg0->unk50 = 0;
     }
     temp_a0_5 = arg0->unk5C;
     if (temp_a0_5 != 0) {
-        _ZdaPv(temp_a0_5);
+        operator delete[]((void *) (temp_a0_5));
         arg0->unk5C = 0;
     }
     _ZN14Class_00094D20D2Ev((s32) arg0);
@@ -10267,31 +10267,31 @@ void func_00061248(struct Unk_func_00061248_0 *arg0) {
     temp_a0 = arg0->unk2C;
     arg0->unk0 = &D_000A0310;
     if (temp_a0 != 0) {
-        _ZdaPv(temp_a0);
+        operator delete[]((void *) (temp_a0));
         arg0->unk2C = 0;
     }
     temp_a0_2 = arg0->unk38;
     if (temp_a0_2 != 0) {
-        _ZdaPv(temp_a0_2);
+        operator delete[]((void *) (temp_a0_2));
         arg0->unk38 = 0;
     }
     temp_a0_3 = arg0->unk44;
     if (temp_a0_3 != 0) {
-        _ZdaPv(temp_a0_3);
+        operator delete[]((void *) (temp_a0_3));
         arg0->unk44 = 0;
     }
     temp_a0_4 = arg0->unk50;
     if (temp_a0_4 != 0) {
-        _ZdaPv(temp_a0_4);
+        operator delete[]((void *) (temp_a0_4));
         arg0->unk50 = 0;
     }
     temp_a0_5 = arg0->unk5C;
     if (temp_a0_5 != 0) {
-        _ZdaPv(temp_a0_5);
+        operator delete[]((void *) (temp_a0_5));
         arg0->unk5C = 0;
     }
     _ZN14Class_00094D20D2Ev((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -10399,7 +10399,7 @@ void func_000623AC(M2C_UNK **arg0) {
 void func_000623D4(M2C_UNK **arg0) {
     *arg0 = &D_000A0388;
     func_00080478((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -10407,7 +10407,7 @@ void func_000623D4(M2C_UNK **arg0) {
 void func_000623D4(M2C_UNK **arg0) {
     *arg0 = &D_000A0388;
     _ZN14Class_000A1E50D2Ev((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -10487,13 +10487,13 @@ void func_000636F0(M2C_UNK **arg0) {
 void func_00063718(M2C_UNK **arg0) {
     *arg0 = &D_000A03C8;
     func_00080478((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #else
 void func_00063718(M2C_UNK **arg0) {
     *arg0 = &D_000A03C8;
     _ZN14Class_000A1E50D2Ev((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -11374,7 +11374,7 @@ void func_0006A464(M2C_UNK **arg0) {
 void func_0006A48C(M2C_UNK **arg0) {
     *arg0 = &D_000A0870;
     func_0006A584((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_0006A4C4);
@@ -11424,7 +11424,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_000698E4);
 void func_0006A688(M2C_UNK **arg0) {
     *arg0 = &D_000A0880;
     func_0006A810((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -11457,7 +11457,7 @@ void func_0006A838(s32 **arg0) {
 void func_0006A860(s32 **arg0) {
     *arg0 = &D_000A08B8;
     func_0004D60C(arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -11538,7 +11538,7 @@ void _ZN14Class_00094D20D1Ev(s32 **arg0) {
 void _ZN14Class_00094D20D0Ev(s32 **arg0) {
     *arg0 = &D_00094D20;
     func_0001B28C((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00053694);
@@ -13004,7 +13004,7 @@ void func_0006E938(M2C_UNK **arg0) {
 void func_0006E960(M2C_UNK **arg0) {
     *arg0 = &D_000BA070;
     music_common_7DBFD08B();
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -13012,7 +13012,7 @@ void func_0006E960(M2C_UNK **arg0) {
 void func_0006E960(M2C_UNK **arg0) {
     *arg0 = &D_000A1210;
     music_common_7DBFD08B();
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -13095,7 +13095,7 @@ void func_0006F30C(M2C_UNK **arg0) {
 void func_0006F334(M2C_UNK **arg0) {
     *arg0 = &D_000BA0D0;
     music_common_7DBFD08B();
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -13103,7 +13103,7 @@ void func_0006F334(M2C_UNK **arg0) {
 void func_0006F334(M2C_UNK **arg0) {
     *arg0 = &D_000A1270;
     music_common_7DBFD08B();
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 

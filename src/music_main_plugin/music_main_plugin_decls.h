@@ -19,6 +19,32 @@ namespace vsh {
     int ShowButtonNavigation_Enter(bool);
 }
 }
+namespace paf {
+class PhHandler {
+public:
+    int KillTimerCB(int);
+};
+}
+extern "C++" {
+namespace vsh {
+    int BusyIcon_Dec();
+    int Infobar_IsOpened();
+}
+}
+namespace vsh {
+class MessageDialog {
+public:
+    int HideDelete();
+};
+}
+namespace vsh {
+class FixedAlloc {
+public:
+    int Lock(char const*);
+    int Unlock(char const*);
+    static int Instance();
+};
+}
 #endif
 
 #ifdef __cplusplus
@@ -3868,6 +3894,9 @@ typedef struct Class_000B8B20 Class_000B8B20;
 typedef struct Class_000B9700 Class_000B9700;
 typedef struct Class_000B9740 Class_000B9740;
 typedef struct Class_000BB2F8 Class_000BB2F8;
+typedef struct FixedAlloc FixedAlloc;
+typedef struct MessageDialog MessageDialog;
+typedef struct PhHandler PhHandler;
 struct Class_00092948 {
     void *vptr;
 };
@@ -4653,6 +4682,15 @@ struct Class_000B9740 {
 struct Class_000BB2F8 {
     void *vptr;
 };
+struct FixedAlloc {
+    void *vptr;
+};
+struct MessageDialog {
+    void *vptr;
+};
+struct PhHandler {
+    void *vptr;
+};
 #endif
 
 extern s32 D_000919F4;
@@ -5197,7 +5235,6 @@ void _ZN14Class_00097B88D1Ev(M2C_UNK **arg0);
 void _ZN14Class_00097B88D2Ev(M2C_UNK **arg0);
 M2C_UNK _ZN14Class_00097CF0D2Ev(void);
 M2C_UNK _ZN14Class_00097D00D2Ev(void);
-M2C_UNK _ZN14Class_00097D20D1Ev(void *);
 M2C_UNK _ZN14Class_00097DA8D2Ev(void);
 void _ZN14Class_00097DF8D0Ev(M2C_UNK **arg0);
 void _ZN14Class_00097DF8D1Ev(M2C_UNK **arg0);
@@ -5511,36 +5548,16 @@ void _ZN14Class_000A2A78D2Ev(M2C_UNK **arg0);
 void _ZN14Class_000B4C30D0Ev(M2C_UNK **arg0);
 void _ZN19Class_00097DC8_v271D1Ev(struct Unk_func_00006DFC_0 *arg0);
 s32 _ZN19Class_00097DC8_v271D2Ev(s32);
-M2C_UNK _ZN3paf4View12PageActivateEPv(s32, s32);
-M2C_UNK _ZN3paf4View8PageOpenEPKcii(s32, const char *, M2C_UNK, M2C_UNK);
-M2C_UNK _ZN3paf4View9PageCloseEPv(s32, s32);
-M2C_UNK _ZN3paf4View9PlaySoundEPKc(s32, M2C_UNK *);
-s32 _ZN3paf6Module12SetInterfaceEiPv(s32, s32, s32);
-M2C_UNK _ZN3paf8PhWidget13UpdateCamerasEv(void **);
-void **_ZN3paf8PhWidget9FindChildEPKci(s32, M2C_UNK *, M2C_UNK);
 M2C_UNK _ZN3paf8PhWidgetD2Ev(void);
-s32 _ZN3paf9PhHandler11KillTimerCBEi(s32, s32);
 M2C_UNK _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(s32, M2C_UNK, M2C_UNK, M2C_UNK);
 M2C_UNK _ZN3paf9PhSRender8SetStyleEiRK4vec4(s32);
 M2C_UNK _ZN3paf9PhSRender8SetStyleEif(s32);
 M2C_UNK _ZN3paf9PhSRender8SetStyleEii(s32);
-s32 _ZN3vsh10FixedAlloc4LockEPKc(s32, s32);
-M2C_UNK _ZN3vsh10FixedAlloc6UnlockEPKc(s32, s32);
-s32 _ZN3vsh10FixedAlloc8InstanceEv(void);
-M2C_UNK _ZN3vsh10OptionMenu4ShowEv(void);
-M2C_UNK _ZN3vsh12BusyIcon_DecEv(void);
-M2C_UNK _ZN3vsh13MessageDialog10HideDeleteEv(s32);
-s32 _ZN3vsh16Infobar_IsOpenedEv(void);
 M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);
-s32 _ZNK3paf8PhWidget8GetChildEi(s32, M2C_UNK);
 M2C_UNK _ZNK3paf9PhSRender8GetStyleEiR4vec4(s32);
 M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRb(s32);
 M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRf(s32);
 M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRi(s32);
-M2C_UNK _ZdaPv(s32);
-M2C_UNK _ZdlPv(void *);
-s32 _Znaj(M2C_UNK);
-s32 _Znwj(M2C_UNK);
 M2C_UNK func_00000000(...);
 void func_00000168(s32 arg0);
 void func_0000050C(void);

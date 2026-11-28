@@ -100,7 +100,7 @@ void func_0008A1FC(s32 **arg0) {
 void func_0008A224(s32 **arg0) {
     *arg0 = &D_000A2370;
     _ZN14Class_000A2088D2Ev(arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 s32 func_0008A25C(struct Unk_func_0008A25C_0 *arg0) {
@@ -130,7 +130,7 @@ void func_0008A2EC(s32 **arg0) {
 void func_0008A314(s32 **arg0) {
     *arg0 = &D_000A2360;
     _ZN14Class_000A2078D2Ev(arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_089BF0", func_0008A34C);
@@ -850,7 +850,7 @@ void func_0007B648(M2C_UNK **arg0) {
 void func_0007B670(M2C_UNK **arg0) {
     *arg0 = &D_000975D8;
     music_common_7DBFD08B();
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_089BF0", func_0007B6A8);
@@ -912,7 +912,7 @@ void func_0007C118(M2C_UNK **arg0) {
 void func_0007C140(M2C_UNK **arg0) {
     *arg0 = &D_00097638;
     music_common_7DBFD08B();
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_089BF0", func_0007C178);

@@ -94,7 +94,7 @@ void func_00087DCC(s32 **arg0) {
 void func_00087DF4(s32 **arg0) {
     *arg0 = &D_000A2150;
     _ZN14Class_000A2078D2Ev(arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_087A18", func_00087E2C);
@@ -181,7 +181,7 @@ void _ZN14Class_00097E58D1Ev(s32 **arg0) {
 void _ZN14Class_00097E58D0Ev(s32 **arg0) {
     *arg0 = &D_000A21E0;
     _ZN14Class_000A2088D2Ev(arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -221,7 +221,7 @@ void _ZN14Class_00097E48D1Ev(s32 **arg0) {
 void _ZN14Class_00097E48D0Ev(s32 **arg0) {
     *arg0 = &D_000A21D0;
     _ZN14Class_000A2078D2Ev(arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_087A18", func_00088738);

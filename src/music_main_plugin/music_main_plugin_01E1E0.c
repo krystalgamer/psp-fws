@@ -225,7 +225,7 @@ void func_00021814(M2C_UNK **arg0) {
 void func_0002183C(M2C_UNK **arg0) {
     *arg0 = &D_0009C068;
     func_0004E500((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 s32 func_00021874(struct Unk_func_00021874_0 *arg0) {
@@ -269,7 +269,7 @@ void _ZN14Class_0009C078D0Ev(M2C_UNK **arg0) {
     *arg0 = &D_0009C078;
     func_00022120((s32) arg0);
     func_0002232C(arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 #if FW_VERSION < 282
@@ -433,7 +433,7 @@ void func_000228F8(M2C_UNK **arg0) {
 
 void func_00022908(M2C_UNK **arg0) {
     *arg0 = &D_0009C0B8;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 s32 func_00022930(s32 arg0) {
@@ -556,7 +556,7 @@ void func_00023008(void) {
     s32 temp_v0;
 
     if (D_000A44CC == 0) {
-        temp_v0 = _Znwj(0x10);
+        temp_v0 = ((s32) operator new((unsigned int) (0x10)));
         func_00022F9C(temp_v0);
         D_000A44CC = temp_v0;
     }

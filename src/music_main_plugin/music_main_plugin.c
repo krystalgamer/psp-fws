@@ -23,7 +23,7 @@ s32 module_stop(void) {
 
 #if FW_VERSION < 350
 void func_00000168(s32 arg0) {
-    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_000A2F10);
+    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_000A2F10));
 }
 #else
 INCLUDE_ASM("nonmatchings/music_main_plugin", func_00000168);
@@ -722,7 +722,7 @@ void func_00000F88(s32 arg0, void *arg1) {
     if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
 
     } else {
-        _ZN3paf4View9PlaySoundEPKc(D_0009A110, &D_00098C44);
+        ((paf::View *) (D_0009A110))->paf::View::PlaySound((char const*) (&D_00098C44));
         if (func_000331B0() == 0) {
             if (M2C_VFIELD(&D_00098FA0, s32, 0xC) == 0) {
                 func_00035BF8((s32) &D_00099100, 1);
@@ -1021,7 +1021,7 @@ void func_0000190C(s32 arg0) {
     } else {
         func_0002D7F0((s32) &D_000990A8, 1);
         func_000260C4((s32) &D_00098FA0);
-        _ZN3vsh10OptionMenu4ShowEv();
+        vsh::OptionMenu::Show();
         func_0003349C((s32) &D_00099090);
     }
 }
@@ -1031,7 +1031,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin", func_0000199C);
 void func_00001A20(void) {
     func_0002D7F0((s32) &D_000990A8, 1);
     func_0003B00C((s32) &D_00098FA0);
-    _ZN3vsh10OptionMenu4ShowEv();
+    vsh::OptionMenu::Show();
     func_0003349C((s32) &D_00099090);
 }
 
@@ -1063,7 +1063,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin", func_00002378);
 INCLUDE_ASM("nonmatchings/music_main_plugin", func_00002448);
 
 void func_0000248C(s32 arg0) {
-    _ZN3paf9PhHandler11KillTimerCBEi(arg0, 0x03000000);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(0x03000000);
 }
 
 #if FW_VERSION == 271
@@ -1874,7 +1874,7 @@ void func_00003A80(struct Unk_func_00003A80_0 *arg0) {
     arg0->unk0 = &D_00098D90;
     _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0->unk8, 0x100002, 0, 0);
     _ZN19Class_00097DC8_v271D2Ev((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -1883,7 +1883,7 @@ void func_00003A80(struct Unk_func_00003A80_0 *arg0) {
     arg0->unk0 = &D_00098D90;
     _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0->unk8, 0x100002, 0, 0);
     func_00006DC8((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -1922,9 +1922,9 @@ void func_000042DC(void *arg0, s32 arg1) {
     void **temp_v0;
     void **temp_v0_2;
 
-    temp_v0 = _ZN3paf8PhWidget9FindChildEPKci(M2C_FIELD(arg0, s32 *, 8), &D_00098D20, 0);
+    temp_v0 = ((void **) ((paf::PhWidget *) (M2C_FIELD(arg0, s32 *, 8)))->paf::PhWidget::FindChild((char const*) (&D_00098D20), 0));
     M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, s32), 0x70)(temp_v0, 0x18, arg1);
-    temp_v0_2 = _ZN3paf8PhWidget9FindChildEPKci(M2C_FIELD(arg0, s32 *, 8), &D_00098D40, 0);
+    temp_v0_2 = ((void **) ((paf::PhWidget *) (M2C_FIELD(arg0, s32 *, 8)))->paf::PhWidget::FindChild((char const*) (&D_00098D40), 0));
     M2C_FIELD(*temp_v0_2, M2C_UNK (**)(void **, M2C_UNK, s32), 0x70)(temp_v0_2, 0x18, arg1);
 }
 #endif
@@ -2257,15 +2257,15 @@ INCLUDE_ASM("nonmatchings/music_main_plugin", func_00004368);
 
 #if FW_VERSION >= 350
 void func_00005B6C(void) {
-    _ZN3paf4View8PageOpenEPKcii(D_000BD58C, "music_page_content_select", 0, 0);
-    _ZN3paf4View8PageOpenEPKcii(D_000BD58C, "music_page_background", 0, 0);
+    ((paf::View *) (D_000BD58C))->paf::View::PageOpen((char const*) ("music_page_content_select"), 0, 0);
+    ((paf::View *) (D_000BD58C))->paf::View::PageOpen((char const*) ("music_page_background"), 0, 0);
 }
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
 void func_00005B6C(void) {
-    _ZN3paf4View8PageOpenEPKcii(D_000A422C, "music_page_content_select", 0, 0);
-    _ZN3paf4View8PageOpenEPKcii(D_000A422C, "music_page_background", 0, 0);
+    ((paf::View *) (D_000A422C))->paf::View::PageOpen((char const*) ("music_page_content_select"), 0, 0);
+    ((paf::View *) (D_000A422C))->paf::View::PageOpen((char const*) ("music_page_background"), 0, 0);
 }
 #endif
 
@@ -2290,14 +2290,14 @@ INCLUDE_ASM("nonmatchings/music_main_plugin", func_00007D48);
 #if FW_VERSION >= 300 && FW_VERSION < 350
 void func_00006810(void) {
     sceVshCommonUtil_0587F20C(&D_000BE58C, 0x10000000, 0);
-    _ZN3vsh12BusyIcon_DecEv();
+    vsh::BusyIcon_Dec();
 }
 #endif
 
 #if FW_VERSION >= 350
 void func_00006810(void) {
     sceVshCommonUtil_0587F20C(&D_000BD7A4, 0x10000000, 0);
-    _ZN3vsh12BusyIcon_DecEv();
+    vsh::BusyIcon_Dec();
 }
 #endif
 
@@ -2336,7 +2336,7 @@ void func_000068C8(void) {
     if (D_000A4234 != 0) {
         vsh::ShowButtonNavigation_Enter((bool) 0);
         vsh::ShowButtonNavigation_Back((bool) 0);
-        _ZN3vsh13MessageDialog10HideDeleteEv(D_000A4234);
+        ((vsh::MessageDialog *) (D_000A4234))->vsh::MessageDialog::HideDelete();
         D_000A4234 = 0;
     }
 }
@@ -2373,21 +2373,21 @@ INCLUDE_ASM("nonmatchings/music_main_plugin", func_00006DC8);
 #if FW_VERSION >= 350
 void _ZN19Class_00097DC8_v271D1Ev(struct Unk_func_00006DFC_0 *arg0) {
     arg0->unk0 = &D_00099DB0;
-    _ZN3paf4View9PageCloseEPv(D_000BD58C, arg0->unk4);
+    ((paf::View *) (D_000BD58C))->paf::View::PageClose((void*) (arg0->unk4));
 }
 #endif
 
 #if FW_VERSION >= 300 && FW_VERSION < 350
 void _ZN19Class_00097DC8_v271D1Ev(struct Unk_func_00006DFC_0 *arg0) {
     arg0->unk0 = &D_00099DB0;
-    _ZN3paf4View9PageCloseEPv(D_000A422C, arg0->unk4);
+    ((paf::View *) (D_000A422C))->paf::View::PageClose((void*) (arg0->unk4));
 }
 #endif
 
 #if FW_VERSION == 282
 void func_00006DFC(struct Unk_func_00006DFC_0 *arg0) {
     arg0->unk0 = &D_00099DB0;
-    _ZN3paf4View9PageCloseEPv(D_000A422C, arg0->unk4);
+    ((paf::View *) (D_000A422C))->paf::View::PageClose((void*) (arg0->unk4));
 }
 #endif
 
@@ -2401,14 +2401,14 @@ INCLUDE_ASM("nonmatchings/music_main_plugin", func_00006E30);
 
 #if FW_VERSION >= 350
 void func_00006E74(struct Unk_func_00006E74_0 *arg0) {
-    _ZN3paf4View12PageActivateEPv(D_000BD58C, arg0->unk4);
+    ((paf::View *) (D_000BD58C))->paf::View::PageActivate((void*) (arg0->unk4));
     D_000A2FA4 = arg0->unk0->unk8(arg0);
 }
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
 void func_00006E74(struct Unk_func_00006E74_0 *arg0) {
-    _ZN3paf4View12PageActivateEPv(D_000A422C, arg0->unk4);
+    ((paf::View *) (D_000A422C))->paf::View::PageActivate((void*) (arg0->unk4));
     D_000A2FA4 = arg0->unk0->unk8(arg0);
 }
 #endif

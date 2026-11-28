@@ -5,7 +5,7 @@
 #if FW_VERSION >= 282
 void func_00083810(M2C_UNK **arg0) {
     *arg0 = &D_000A1F70;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_083810", func_00083838);
@@ -94,7 +94,7 @@ void func_000843D0(struct Unk_func_000843D0_0 *arg0) {
     if (temp_v1 == 0) {
         arg0->unk2C = 0;
     } else {
-        _ZdaPv(temp_v1);
+        operator delete[]((void *) (temp_v1));
         arg0->unk2C = 0;
     }
 }
@@ -129,7 +129,7 @@ void func_000849F4(struct Unk_func_000849F4_0 *arg0) {
     if (temp_v1 == 0) {
         arg0->unk24 = 0;
     } else {
-        _ZdaPv(temp_v1);
+        operator delete[]((void *) (temp_v1));
         arg0->unk24 = 0;
     }
 }
@@ -315,7 +315,7 @@ void func_00086794(M2C_UNK **arg0) {
 void func_000867BC(M2C_UNK **arg0) {
     *arg0 = &D_000A2040;
     _ZN14Class_000A2130D2Ev((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 

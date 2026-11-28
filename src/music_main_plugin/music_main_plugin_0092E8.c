@@ -105,7 +105,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_0092E8", func_000094D0);
 #if FW_VERSION == 282
 void func_000094D0(M2C_UNK **arg0) {
     *arg0 = &D_0009A4B0;
-    if (_ZN3vsh16Infobar_IsOpenedEv() != 0) {
+    if (((s32) vsh::Infobar_IsOpened()) != 0) {
         vsh::Infobar_Close((bool) 0);
     }
     func_00006DC8((s32) arg0);
@@ -119,7 +119,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_0092E8", func_00009520);
 #if FW_VERSION == 282
 void func_00009520(M2C_UNK **arg0) {
     *arg0 = &D_0009A4B0;
-    if (_ZN3vsh16Infobar_IsOpenedEv() != 0) {
+    if (((s32) vsh::Infobar_IsOpened()) != 0) {
         vsh::Infobar_Close((bool) 0);
     }
     func_00006DC8((s32) arg0);
@@ -133,11 +133,11 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_0092E8", func_00009570);
 #if FW_VERSION == 282
 void func_00009570(M2C_UNK **arg0) {
     *arg0 = &D_0009A4B0;
-    if (_ZN3vsh16Infobar_IsOpenedEv() != 0) {
+    if (((s32) vsh::Infobar_IsOpened()) != 0) {
         vsh::Infobar_Close((bool) 0);
     }
     func_00006DC8((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_RODATA("nonmatchings/music_main_plugin_0092E8", D_00099DB0);
@@ -773,14 +773,14 @@ void func_0000B98C(struct Unk_func_0000B98C_0 *arg0) {
     void **temp_v0;
     void **temp_v0_2;
 
-    temp_v0 = _ZN3paf8PhWidget9FindChildEPKci(arg0->unk8, &D_0009A778, 0);
+    temp_v0 = ((void **) ((paf::PhWidget *) (arg0->unk8))->paf::PhWidget::FindChild((char const*) (&D_0009A778), 0));
     M2C_FIELD(temp_v0, s8 *, 0x1FD) = 1;
     M2C_FIELD(temp_v0, s8 *, 0x1FE) = 1;
-    _ZN3paf8PhWidget13UpdateCamerasEv(temp_v0);
-    temp_v0_2 = _ZN3paf8PhWidget9FindChildEPKci(arg0->unk8, &D_0009A790, 0);
+    ((paf::PhWidget *) (temp_v0))->paf::PhWidget::UpdateCameras();
+    temp_v0_2 = ((void **) ((paf::PhWidget *) (arg0->unk8))->paf::PhWidget::FindChild((char const*) (&D_0009A790), 0));
     M2C_FIELD(temp_v0_2, s8 *, 0x1FD) = 0;
     M2C_FIELD(temp_v0_2, s8 *, 0x1FE) = 0;
-    _ZN3paf8PhWidget13UpdateCamerasEv(temp_v0_2);
+    ((paf::PhWidget *) (temp_v0_2))->paf::PhWidget::UpdateCameras();
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_0092E8", func_0000B9F8);
@@ -798,7 +798,7 @@ void func_0000C184(struct Unk_func_0000C184_0 *arg0) {
 
     temp_v0 = arg0->unk18;
     if (temp_v0 != 0) {
-        _ZN3vsh13MessageDialog10HideDeleteEv(temp_v0);
+        ((vsh::MessageDialog *) (temp_v0))->vsh::MessageDialog::HideDelete();
         arg0->unk18 = 0;
     }
 }
@@ -810,7 +810,7 @@ void func_0000C274(struct Unk_func_0000C274_0 *arg0) {
 
     temp_v0 = arg0->unk1C;
     if (temp_v0 != 0) {
-        _ZN3vsh13MessageDialog10HideDeleteEv(temp_v0);
+        ((vsh::MessageDialog *) (temp_v0))->vsh::MessageDialog::HideDelete();
         arg0->unk1C = 0;
     }
 }

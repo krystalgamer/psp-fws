@@ -412,7 +412,7 @@ void func_00008514(M2C_UNK **arg0) {
 #if FW_VERSION < 330
 void func_00016520(M2C_UNK **arg0) {
     *arg0 = &D_0009B510;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_011C7C", func_00016548);
@@ -424,7 +424,7 @@ void func_00016580(struct Unk_func_00016580_0 *arg0) {
 
     temp_v0 = arg0->unk10;
     if (temp_v0 != 0) {
-        _ZdaPv(temp_v0);
+        operator delete[]((void *) (temp_v0));
     }
     func_00016ADC(arg0);
     func_00016B20(arg0);
@@ -435,7 +435,7 @@ void func_000165CC(struct Unk_func_000165CC_0 *arg0) {
 
     temp_v0 = arg0->unk10;
     if (temp_v0 != 0) {
-        _ZdaPv(temp_v0);
+        operator delete[]((void *) (temp_v0));
     }
     func_00016ADC(arg0);
     func_00016B20(arg0);
@@ -965,14 +965,14 @@ void func_00019750(M2C_UNK **arg0) {
 #if FW_VERSION >= 330
 void func_00019760(M2C_UNK **arg0) {
     *arg0 = &D_0009B510;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 330
 void func_00019760(M2C_UNK **arg0) {
     *arg0 = &D_0009B888;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -1003,7 +1003,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_011C7C", func_000197A0);
 #if FW_VERSION >= 282 && FW_VERSION < 330
 void func_000197A0(M2C_UNK **arg0) {
     *arg0 = &D_0009B878;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 s32 func_000197C8(void) {

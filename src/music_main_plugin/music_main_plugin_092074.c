@@ -9,7 +9,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_00092074);
 #if FW_VERSION == 260 || (FW_VERSION >= 282 && FW_VERSION < 350)
 void func_00092074(M2C_UNK **arg0) {
     *arg0 = &D_000A2988;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -98,7 +98,7 @@ void func_00084A0C(void *arg0) {
     if (temp_v1 == 0) {
         M2C_FIELD(arg0, s32 *, 0x2C) = 0;
     } else {
-        _ZdaPv(temp_v1);
+        operator delete[]((void *) (temp_v1));
         M2C_FIELD(arg0, s32 *, 0x2C) = 0;
     }
 }
@@ -139,7 +139,7 @@ void func_000850C4_v260(void *arg0) {
     if (temp_v1 == 0) {
         M2C_FIELD(arg0, s32 *, 0x24) = 0;
     } else {
-        _ZdaPv(temp_v1);
+        operator delete[]((void *) (temp_v1));
         M2C_FIELD(arg0, s32 *, 0x24) = 0;
     }
 }
@@ -472,7 +472,7 @@ void func_00086794(s32 **arg0) {
 void func_000857D0(s32 **arg0) {
     *arg0 = &D_00097CB8;
     _ZN14Class_00097DA8D2Ev();
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 s32 func_00085808(void) {
@@ -879,7 +879,7 @@ void _ZN14Class_00097E58D1Ev(s32 **arg0) {
 void _ZN14Class_00097E58D0Ev(s32 **arg0) {
     *arg0 = &D_00097E58;
     _ZN14Class_00097D00D2Ev();
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 u8 func_00087780(void *arg0) {
@@ -1123,7 +1123,7 @@ void func_0008A2EC(s32 **arg0) {
 void func_0008905C(s32 **arg0) {
     *arg0 = &D_00097FB0;
     _ZN14Class_00097CF0D2Ev();
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_00089094);

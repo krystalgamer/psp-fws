@@ -67,6 +67,7 @@ public:
     void UpdateCameras();
     void * FindChild(char const*, int);
     int UpdateState();
+    int GetChild(int) const;
 };
 
 class View {
