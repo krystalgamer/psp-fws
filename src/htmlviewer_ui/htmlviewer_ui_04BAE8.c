@@ -62,16 +62,4 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui_04BAE8", func_0004CE60);
 INCLUDE_ASM("nonmatchings/htmlviewer_ui_04BAE8", func_0004CE8C);
 
 INCLUDE_ASM("nonmatchings/htmlviewer_ui_04BAE8", func_00056F48);
-
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_04BAE8", func_00056F94);
-
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_04BAE8", func_0005739C);
-
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_04BAE8", func_000574C0);
-
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_04BAE8", func_000577C0);
-
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_04BAE8", func_0004D778);
-
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_04BAE8", func_00058150);
 #endif
