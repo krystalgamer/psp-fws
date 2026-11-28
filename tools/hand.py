@@ -209,7 +209,7 @@ def one(a, cfile, decls):
         structify.write_decls(a.module, store)
     # C for all candidate versions first
     for i in reversed(ks):
-        ents.insert(i, FM.Entry(ents[i].vers, "cfunc", name, body))
+        ents.insert(i, FM.Entry(ents[i].vers, "cfunc", name, FM.simplify_fw(body, ents[i].vers)))
         ents[i + 1].vers = frozenset()
     f.write_text(FM.emit(ents, fv))
     keep, drop, fails = [], [], {}
@@ -240,7 +240,9 @@ def one(a, cfile, decls):
         for i in reversed(ks):
             kv = ents[i].vers & frozenset(keep)
             ents[i].vers = ents[i].vers - kv
-            ents.insert(i, FM.Entry(kv, "cfunc", name, body))
+            # sections of the body that are dead for every version of this block (`#if FW_VERSION < 201` in a
+            # 2.01+ copy) are dropped
+            ents.insert(i, FM.Entry(kv, "cfunc", name, FM.simplify_fw(body, kv) if kv else body))
         f.write_text(FM.emit(FM.dedupe(ents), fv))
     elif len(ks) > 1:
         f.write_text(FM.emit(FM.dedupe(FM.parse(f.read_text(), fv)), fv))

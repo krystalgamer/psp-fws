@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Move the tail of a shared module source, from one function to the end, into its own TU.
 
-    tools/split_shared_tail.py VER MODULE FUNC STEM [CFLAGS] [--no-check]
+    tools/split_shared_tail.py VER MODULE FUNC STEM [CFLAGS] [--no-check] [--versions=all|V1,V2,...]
 
 --no-check: no builds before or after (current builds of every version must
 match; verify after a batch of cuts, which don't move anything).
@@ -12,8 +12,9 @@ shared source of VER. Every version whose source has FUNC gets a `c` (and
 `.rodata`) subsegment for src/<mod>/<STEM>.c in its config (tools/split_tu.py
 --config-only); the tail entries (with their version conditions) move to that
 file, whose header is the original's (with `/* cflags: CFLAGS */` only, if
-given). FUNC starts the new TU in VER; versions without it start it at their
-first function after FUNC in the file. Every
+given). Only the versions whose source has FUNC are cut (--versions=all: also
+the others, at their first function after FUNC; or an explicit list); the
+versions not cut keep their tail entries in the original file. Every
 version sharing the source is rebuilt; on any mismatch everything is restored.
 """
 import re
@@ -39,7 +40,8 @@ def run(*cmd):
 
 def main():
     nocheck = "--no-check" in sys.argv
-    argv = [a for a in sys.argv if a != "--no-check"]
+    only = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--versions=")), None)
+    argv = [a for a in sys.argv if a != "--no-check" and not a.startswith("--versions=")]
     ver, mod, func, stem = argv[1:5]
     cflags = argv[5] if len(argv) > 5 else ""
     sd = src_dir(ver, mod)
@@ -60,7 +62,21 @@ def main():
         first[v] = next((e.name for e in tail if fw(v) in e.vers and e.kind in ("asm", "cfunc")), None)
         if first[v] is None and any(fw(v) in e.vers and e.kind not in ("other",) for e in tail):
             sys.exit(f"{v}: the tail has data but no function for it")
-    targets = [v for v in vers if first[v]]
+    # by default only the versions whose source has FUNC itself are cut (the others would be cut at whatever
+    # function follows): --versions=all for every version with a tail function, or an explicit list
+    if only == "all":
+        targets = [v for v in vers if first[v]]
+    elif only:
+        targets = [v for v in only.split(",") if v in vers and first.get(v)]
+    else:
+        targets = [v for v in vers if first[v] and any(e.name == func and fw(v) in e.vers and e.kind in ("asm", "cfunc")
+                                                       for e in tail)]
+    skipped = [v for v in vers if first[v] and v not in targets]
+    if skipped:
+        print(f"not cut (FUNC absent or not listed): {skipped}")
+    tv = frozenset(fw(v) for v in targets)
+    if any(fw(v) in tv for v in skipped):
+        sys.exit(f"versions {skipped} share a FW number with a cut version")
     saved = {p: p.read_text() for p in list(sd.glob("*.c"))}
     cfgs = {}
     for v in targets:
@@ -95,9 +111,17 @@ def main():
     if cflags:
         header = re.sub(r"^/\* cflags(\[[^\]]*\])?: [^*]*\*/\n", "", header, flags=re.M)
         header = f"/* cflags: {cflags} */\n" + header
-    body = FM.emit(tail, fv).replace(f'nonmatchings/{owner.stem}"', f'nonmatchings/{stem}"')
+    # the tail moves for the cut versions only; the others keep their entries (also in #else arms) in the owner
+    import copy
+    moved, kept = [], []
+    for e in tail:
+        m2, k2 = copy.copy(e), copy.copy(e)
+        m2.vers, k2.vers = e.vers & tv, e.vers - tv
+        moved.append(m2)
+        kept.append(k2)
+    body = FM.emit(moved, fv).replace(f'nonmatchings/{owner.stem}"', f'nonmatchings/{stem}"')
     (sd / f"{stem}.c").write_text(header + body.lstrip("\n"))
-    owner.write_text(FM.emit(ents[:k], fv).rstrip("\n") + "\n")
+    owner.write_text(FM.emit(ents[:k] + kept, fv).rstrip("\n") + "\n")
     if nocheck:
         print(f"{mod}: {func} -> {stem}.c (unverified) for {targets}")
         return

@@ -4,7 +4,8 @@
     tools/progress.py --version VER --module MOD [--asm | --c]
 
 Functions and sizes come from the build's symbol table (tmp/build/VER/MOD.elf,
-so build first); a function is asm when splat wrote it to
+so build first: every sized function symbol in code, whatever TU or name it
+comes from); a function is asm when splat wrote it to
 tmp/asm/VER/MOD/nonmatchings (an INCLUDE_ASM entry for VER), C otherwise.
 Prints `ADDR SIZE NAME c|asm` per function and a summary line.
 """
@@ -15,6 +16,19 @@ from pathlib import Path
 from elftools.elf.elffile import ELFFile
 
 ROOT = Path(__file__).resolve().parent.parent
+
+
+def compiled_functions(build, mod):
+    """Names of the functions cc1 emitted (`.ent` in the kept .c.s compiler output; INCLUDE_ASM code is only an
+    .include there) for the C objects the module links."""
+    import re
+    out = set()
+    objs = sorted(set(re.findall(r"[^\s()]+\.c\.o", (build / f"{mod}.ld").read_text())))
+    for o in objs:
+        sf = ROOT / (o[:-2] + ".s")
+        if sf.exists():
+            out.update(re.findall(r"^\s*\.ent\s+(\S+)", sf.read_text(), re.M))
+    return out
 
 
 def main():
@@ -28,34 +42,24 @@ def main():
     elfp = ROOT / "tmp/build" / a.version / f"{a.module}.elf"
     if not elfp.exists():
         sys.exit(f"{elfp} missing: build first (make VERSION={a.version} MODULE={a.module})")
-    sys.path.insert(0, str(ROOT / "tools"))
-    import re
-    import fwmodel as FM
-    from srcdir import sharing_versions, src_dir
-    fv = sorted({int(re.match(r"\d+", x)[0]) for x in sharing_versions(a.version, a.module)})
-    me = int(re.match(r"\d+", a.version)[0])
-    kind = {}
-    for f in src_dir(a.version, a.module).glob("*.c"):
-        for e in FM.parse(f.read_text(), fv):
-            if me in e.vers and e.kind in ("cfunc", "asm"):
-                kind[e.name] = "c" if e.kind == "cfunc" else "asm"
+    # every sized function symbol of the executable sections (C functions of every TU, asm labels, C++
+    # variants, macro-renamed newlib names); C = emitted by cc1 (see compiled_functions)
+    asm_names = {p.stem for p in (ROOT / "tmp/asm" / a.version / a.module / "nonmatchings").glob("*/*.s")}
     elf = ELFFile(open(elfp, "rb"))
-    addr = {}
+    exe = {i for i, sec in enumerate(elf.iter_sections()) if sec["sh_flags"] & 0x4}
+    byaddr = {}
     for s in elf.get_section_by_name(".symtab").iter_symbols():
-        if s["st_shndx"] == "SHN_UNDEF":
+        if s["st_info"]["type"] != "STT_FUNC" or not s["st_size"] or s["st_shndx"] not in exe:
             continue
-        if s.name in kind:
-            addr.setdefault(s.name, s["st_value"])
-        elif s.name.startswith("_Z") and s["st_info"]["type"] == "STT_FUNC":
-            # C++ definitions are named by their mangled symbols (ctor/dtor variants are separate copies)
-            kind[s.name] = "c"
-            addr.setdefault(s.name, s["st_value"])
-    # sizes: distance to the next entry (asm labels have no st_size)
-    order = sorted((v, n) for n, v in addr.items())
-    funcs = {}
-    for i, (v, n) in enumerate(order):
-        nxt = order[i + 1][0] if i + 1 < len(order) else v
-        funcs[n] = (v, nxt - v)
+        prev = byaddr.get(s["st_value"])
+        # aliases at one address: one function (prefer the asm name, then a real name over func_XXXXXXXX)
+        if prev is None or (s.name in asm_names, not s.name.startswith("func_")) > \
+                (prev[0] in asm_names, not prev[0].startswith("func_")):
+            byaddr[s["st_value"]] = (s.name, s["st_size"])
+    cnames = compiled_functions(ROOT / "tmp/build" / a.version, a.module)
+    # neither C nor a split asm function: import stubs (sceStub) and other non-function code
+    funcs = {n: (v, size) for v, (n, size) in byaddr.items() if n in cnames or n in asm_names}
+    kind = {n: "c" if n in cnames else "asm" for n in funcs}
     asm = {n for n, k in kind.items() if k == "asm"}
     tot = cn = cb = 0
     for n, (addr, size) in sorted(funcs.items(), key=lambda kv: kv[1][0]):
