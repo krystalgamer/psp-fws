@@ -208,15 +208,15 @@ INCLUDE_ASM("nonmatchings/camera_plugin_000634", func_00001D24);
 
 INCLUDE_ASM("nonmatchings/camera_plugin_000634", func_00001DA8);
 
-#if FW_VERSION >= 301 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/camera_plugin_000634", func_00001E54);
-#endif
-
-#if FW_VERSION == 300
+#if FW_VERSION < 350
 void func_00001E54(s32 **arg0) {
     *arg0 = &D_00020478;
     _ZN3paf8PhWidgetD2Ev();
 }
+#endif
+
+#if FW_VERSION >= 350 && FW_VERSION < 352
+INCLUDE_ASM("nonmatchings/camera_plugin_000634", func_00001E54);
 #endif
 
 #if FW_VERSION == 352
@@ -226,16 +226,16 @@ void func_00001E54(M2C_UNK **arg0) {
 }
 #endif
 
-#if FW_VERSION >= 301 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/camera_plugin_000634", func_00001E7C);
-#endif
-
-#if FW_VERSION == 300
+#if FW_VERSION < 350
 void func_00001E7C(s32 **arg0) {
     *arg0 = &D_00020478;
     _ZN3paf8PhWidgetD2Ev();
     _ZdlPv(arg0);
 }
+#endif
+
+#if FW_VERSION >= 350 && FW_VERSION < 352
+INCLUDE_ASM("nonmatchings/camera_plugin_000634", func_00001E7C);
 #endif
 
 #if FW_VERSION < 352
