@@ -819,7 +819,70 @@ s32 check_heap_alive(FatmsPrivate *priv) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 282
+#if FW_VERSION == 103
+s32 add_drive_name(char *buf, const char *name, s32 unit) {
+    if (unit != 0) {
+        return 0x80020001;
+    }
+    if (D_0001968C.unit != 0) {
+        func_000144A8("prfile_mod.c:%s:unit No Fail\n", "add_drive_name");
+        return 0x80020001;
+    }
+    if (strlen(name) > 0x400) {
+        func_000144A8("prfile_mod.c:%s:over name len\n", "add_drive_name");
+        return 0x80010016;
+    }
+    buf[0] = 'A';
+    buf[1] = ':';
+    buf[2] = '\0';
+    func_000144D0(buf, name);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 150
+s32 add_drive_name(char *buf, const char *name, s32 unit) {
+    if (unit != 0) {
+        return 0x80020001;
+    }
+    if (D_0001B24C.unit != 0) {
+        Kprintf("prfile_mod.c:%s:unit No Fail\n", "add_drive_name");
+        return 0x80020001;
+    }
+    if (strlen(name) > 0x400) {
+        Kprintf("prfile_mod.c:%s:over name len\n", "add_drive_name");
+        return 0x80010016;
+    }
+    buf[0] = 'A';
+    buf[1] = ':';
+    buf[2] = '\0';
+    strcat(buf, name);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 152
+s32 add_drive_name(char *buf, const char *name, s32 unit) {
+    if (unit != 0) {
+        return 0x80020001;
+    }
+    if (D_0001B0CC.unit != 0) {
+        Kprintf("prfile_mod.c:%s:unit No Fail\n", "add_drive_name");
+        return 0x80020001;
+    }
+    if (strlen(name) > 0x400) {
+        Kprintf("prfile_mod.c:%s:over name len\n", "add_drive_name");
+        return 0x80010016;
+    }
+    buf[0] = 'A';
+    buf[1] = ':';
+    buf[2] = '\0';
+    strcat(buf, name);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 151 || (FW_VERSION >= 201 && FW_VERSION < 282)
 INCLUDE_ASM("nonmatchings/fatmsmod", add_drive_name);
 #endif
 
