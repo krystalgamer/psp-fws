@@ -428,8 +428,9 @@ s32 sceNetInetSend(s32 s, const void *buf, u32 len, s32 flags) {
     struct msghdr msg;
     struct iovec aiov;
     s32 retsize;
+    s32 error;
 
-    w = _sce_pspnet_thread_enter();
+    INET_THREAD_ENTER(w, error, 0xFA0);
     if (w == NULL) {
         return -1;
     }
@@ -440,7 +441,8 @@ s32 sceNetInetSend(s32 s, const void *buf, u32 len, s32 flags) {
     aiov.iov_base = (void *)buf;
     aiov.iov_len = len;
     msg.msg_control = NULL;
-    if (_sce_pspnet_thread_leave(w, func_00006568(w, s, &msg, flags, &retsize)) < 0) {
+    error = func_00006568(w, s, &msg, flags, &retsize);
+    if (_sce_pspnet_thread_leave(w, error) < 0) {
         return -1;
     }
     return retsize;
@@ -451,8 +453,9 @@ s32 sceNetInetSendto(s32 s, const void *buf, u32 len, s32 flags, const struct so
     struct msghdr msg;
     struct iovec aiov;
     s32 retsize;
+    s32 error;
 
-    w = _sce_pspnet_thread_enter();
+    INET_THREAD_ENTER(w, error, 0xFA0);
     if (w == NULL) {
         return -1;
     }
@@ -463,7 +466,8 @@ s32 sceNetInetSendto(s32 s, const void *buf, u32 len, s32 flags, const struct so
     aiov.iov_base = (void *)buf;
     aiov.iov_len = len;
     msg.msg_control = NULL;
-    if (_sce_pspnet_thread_leave(w, func_00006568(w, s, &msg, flags, &retsize)) < 0) {
+    error = func_00006568(w, s, &msg, flags, &retsize);
+    if (_sce_pspnet_thread_leave(w, error) < 0) {
         return -1;
     }
     return retsize;
@@ -474,8 +478,9 @@ s32 sceNetInetRecv(s32 s, void *buf, u32 len, s32 flags) {
     struct msghdr msg;
     struct iovec aiov;
     s32 retsize;
+    s32 error;
 
-    w = _sce_pspnet_thread_enter();
+    INET_THREAD_ENTER(w, error, 0xFA0);
     if (w == NULL) {
         return -1;
     }
@@ -487,7 +492,8 @@ s32 sceNetInetRecv(s32 s, void *buf, u32 len, s32 flags) {
     aiov.iov_len = len;
     msg.msg_control = NULL;
     msg.msg_flags = flags;
-    if (_sce_pspnet_thread_leave(w, func_00006AB0(w, s, &msg, NULL, &retsize)) < 0) {
+    error = func_00006AB0(w, s, &msg, NULL, &retsize);
+    if (_sce_pspnet_thread_leave(w, error) < 0) {
         return -1;
     }
     return retsize;
@@ -498,8 +504,9 @@ s32 sceNetInetRecvfrom(s32 s, void *buf, u32 len, s32 flags, struct sockaddr *fr
     struct msghdr msg;
     struct iovec aiov;
     s32 retsize;
+    s32 error;
 
-    w = _sce_pspnet_thread_enter();
+    INET_THREAD_ENTER(w, error, 0xFA0);
     if (w == NULL) {
         return -1;
     }
@@ -515,7 +522,8 @@ s32 sceNetInetRecvfrom(s32 s, void *buf, u32 len, s32 flags, struct sockaddr *fr
     aiov.iov_len = len;
     msg.msg_control = NULL;
     msg.msg_flags = flags;
-    if (_sce_pspnet_thread_leave(w, func_00006AB0(w, s, &msg, fromlenaddr, &retsize)) < 0) {
+    error = func_00006AB0(w, s, &msg, fromlenaddr, &retsize);
+    if (_sce_pspnet_thread_leave(w, error) < 0) {
         return -1;
     }
     return retsize;
