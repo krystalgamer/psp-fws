@@ -1,3 +1,4 @@
+/* cflags[282]: -O2 -frename-registers */
 /* compiler[271]: 1.9.2 */
 /* cflags[271]: -O2 -frename-registers -mext */
 /* cflags[250,260,201]: -O2 -frename-registers */
@@ -141,8 +142,25 @@ s32 sceNetApctlDisconnect(void) {
 INCLUDE_ASM("nonmatchings/pspnet_apctl", func_0000028C);
 #endif
 
-#if FW_VERSION >= 282
+#if FW_VERSION >= 300
 INCLUDE_ASM("nonmatchings/pspnet_apctl", sceNetApctlScan);
+#endif
+
+#if FW_VERSION == 282
+s32 sceNetApctlScan(void) {
+    s32 var_a2;
+    s32 var_v1;
+
+    var_v1 = 0x80410005;
+    if (sceKernelCheckThreadStack() >= 0x13F0) {
+        var_a2 = 0x80410A0D;
+        if (D_00011DD0 != 0) {
+            var_a2 = func_000022B4(0, 0);
+        }
+        var_v1 = var_a2;
+    }
+    return var_v1;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -197,8 +215,23 @@ s32 sceNetApctlGetBSSDescIDList(u32 *buflen, void *buf) {
 }
 #endif
 
-#if FW_VERSION >= 282
+#if FW_VERSION >= 300
 INCLUDE_ASM("nonmatchings/pspnet_apctl", func_0000044C);
+#endif
+
+#if FW_VERSION == 282
+s32 func_0000044C(s32 arg0, s32 arg1, void *arg2) {
+    s32 var_v0;
+
+    var_v0 = 0x80410A0D;
+    if (D_00011DD0 != 0) {
+        var_v0 = 0x80410A03;
+        if (arg2 != NULL) {
+            var_v0 = func_00002388(arg0, arg1, arg2);
+        }
+    }
+    return var_v0;
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -216,8 +249,28 @@ s32 func_0000044C(s32 arg0, s32 arg1, void *arg2) {
 }
 #endif
 
-#if FW_VERSION == 250 || FW_VERSION >= 282
+#if FW_VERSION == 250 || FW_VERSION >= 300
 INCLUDE_ASM("nonmatchings/pspnet_apctl", sceNetApctlGetBSSDescEntry);
+#endif
+
+#if FW_VERSION == 282
+s32 sceNetApctlGetBSSDescEntry(s32 index, s32 code, void *info) {
+    s32 var_a3;
+    s32 var_v1;
+
+    var_v1 = 0x80410005;
+    if (sceKernelCheckThreadStack() >= 0x13F0) {
+        var_a3 = 0x80410A0D;
+        if (D_00011DD0 != 0) {
+            var_a3 = 0x80410A03;
+            if (info != NULL) {
+                var_a3 = func_00002388(index, code, info);
+            }
+        }
+        var_v1 = var_a3;
+    }
+    return var_v1;
+}
 #endif
 
 #if FW_VERSION == 201
@@ -304,8 +357,26 @@ void func_00000234(u32 *arg0, void *arg1) {
 }
 #endif
 
-#if FW_VERSION == 201 || FW_VERSION >= 282
+#if FW_VERSION == 201 || FW_VERSION >= 300
 INCLUDE_ASM("nonmatchings/pspnet_apctl", sceNetApctlGetState);
+#endif
+
+#if FW_VERSION == 282
+s32 sceNetApctlGetState(s32 *state) {
+    s32 var_a1;
+
+    var_a1 = 0x80410005;
+    if (sceKernelCheckThreadStack() >= 0x13F0) {
+        var_a1 = 0x80410A0D;
+        if (D_00011DD0 != 0) {
+            var_a1 = 0x80410A03;
+            if (state != NULL) {
+                var_a1 = func_000020CC(state);
+            }
+        }
+    }
+    return var_a1;
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -369,8 +440,25 @@ s32 sceNetApctlDelInternalHandler(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 282
+#if FW_VERSION >= 300
 INCLUDE_ASM("nonmatchings/pspnet_apctl", sceNetApctlScanUser);
+#endif
+
+#if FW_VERSION == 282
+s32 sceNetApctlScanUser(void) {
+    s32 var_a2;
+    s32 var_v1;
+
+    var_v1 = 0x80410005;
+    if (sceKernelCheckThreadStack() >= 0x13F0) {
+        var_a2 = 0x80410A0D;
+        if (D_00011DD0 != 0) {
+            var_a2 = func_000022B4(0, 0);
+        }
+        var_v1 = var_a2;
+    }
+    return var_v1;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -423,8 +511,28 @@ s32 sceNetApctlGetBSSDescIDListUser(u32 *buflen, void *buf) {
 }
 #endif
 
-#if FW_VERSION >= 282
+#if FW_VERSION >= 300
 INCLUDE_ASM("nonmatchings/pspnet_apctl", sceNetApctlGetBSSDescEntryUser);
+#endif
+
+#if FW_VERSION == 282
+s32 sceNetApctlGetBSSDescEntryUser(s32 index, s32 code, void *info) {
+    s32 var_a3;
+    s32 var_v1;
+
+    var_v1 = 0x80410005;
+    if (sceKernelCheckThreadStack() >= 0x13F0) {
+        var_a3 = 0x80410A0D;
+        if (D_00011DD0 != 0) {
+            var_a3 = 0x80410A03;
+            if (info != NULL) {
+                var_a3 = func_00002388(index, code, info);
+            }
+        }
+        var_v1 = var_a3;
+    }
+    return var_v1;
+}
 #endif
 
 #if FW_VERSION == 201
