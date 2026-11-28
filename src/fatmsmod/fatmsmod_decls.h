@@ -440,6 +440,9 @@ extern s32 D_00019500; /* mount count */
 extern s32 D_00019508;
 extern FatmsMountInfo D_0001950C;
 extern FatmsHeapEnt D_00019558[128];
+extern s32 D_00019608;
+extern FatmsMountInfo D_0001960C;
+extern FatmsHeapEnt D_00019658[128];
 extern SceUID D_00019958;
 extern SceUID D_00019960;
 extern M2C_UNK D_00019AD4;
@@ -460,6 +463,7 @@ extern FatmsHeapEnt D_0001B298[128];
 extern s32 D_0001B6A4;
 extern s32 D_0001B790;
 extern PfFatInfo D_0001BCC4;
+extern PfFatInfo D_0001BCC8;
 extern s32 D_0001BCE4;
 extern PfCwd D_0001BCE8;
 extern PfFile D_0001BEFC[10];
@@ -472,10 +476,12 @@ extern PfVolume *D_000276E4; /* current volume */
 extern s32 (*D_000276E8)(s32, s32, s32);
 extern s32 (*D_000276EC)(s32, s32, s32);
 extern char D_000276FC[0x104];
+extern s32 (*D_000277EC)(s32, s32, s32);
 extern PfDirCursor *D_00027800;
 extern char D_00027804[0x104]; /* current path */
 extern s32 D_00027908;
 extern PfGeometry D_0002790C;
+extern PfGeometry D_0002790E;
 extern PfDirCursor D_00027934;
 extern char D_00027B98[]; /* name being created */
 extern s8 D_00027C98;
@@ -644,7 +650,7 @@ s32 func_0000A3AC(PfDirCursor *cur);
 s32 func_0000A460(s8 drive, s32 a1, s32 a2, s32 a3, s32 a4);
 s32 func_0000A698(s32 a0, s32 a1, s32 a2);
 s32 func_0000A714(s32 a0, s32 a1, s32 n);
-s32 func_0000A744(s32 a0, s32 a1, s32 a2); /* driver write (buf, sector, count) */
+s32 func_0000A744(s32 a0, s32 a1, s32 a2);
 s32 func_0000A7C0(const u8 *s);
 s32 func_0000A8F8(s32);
 void func_0000A90C(u8 *buf, s32 len); /* add the ~ tail of a short name */
@@ -734,6 +740,11 @@ void func_00013798(struct Unk_func_00013798_0 *arg0, u32 arg1);
 void func_000137DC(void *arg0);
 s32 func_00013A44(s32, s32);
 void func_00013B38(s32 arg0, s32 arg1);
+void *func_0001443C(SceUID heapid, SceSize size);
+char *func_0001444C(char *d, const char *s);
+SceUID func_00014484(const char *name, s32 attr, s32 bits, void *opt);
+s32 func_0001449C(SceUID evf, u32 bits, u32 wait, u32 *outBits, u32 *timeout);
+s32 func_000144B4(SceUID mbx, void *msg);
 void func_000149D4(void);
 void func_000149E0(void);
 s32 func_00014AF8(s32);
