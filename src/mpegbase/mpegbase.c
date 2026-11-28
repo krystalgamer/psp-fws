@@ -71,9 +71,19 @@ INCLUDE_ASM("nonmatchings/mpegbase", sceMpegBaseCscAvcRange);
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/mpegbase", func_00000C04);
+s32 func_00000C04(void) {
+    SceMpegBaseCsc *csc = &D_00002080;
 
-INCLUDE_ASM("nonmatchings/mpegbase", func_00000C54);
+    csc->sema = sceKernelCreateSema("SceMpegBaseCsc", 0, 1, 1, NULL);
+    csc->unk18 = 0;
+    csc->unk1C = 0;
+    return 0;
+}
+
+s32 func_00000C54(void) {
+    sceKernelDeleteSema(D_000020A0);
+    return 0;
+}
 
 void func_00000C7C(void) {
     sceKernelWaitSema(D_000020A0, 1, NULL);
@@ -152,10 +162,22 @@ INCLUDE_ASM("nonmatchings/mpegbase", func_00000EA4);
 
 INCLUDE_ASM("nonmatchings/mpegbase", sceMpegBasePESpacketCopy);
 
-#if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/mpegbase", func_000014C0);
+#if FW_VERSION == 100
+s32 func_000014C0(void) {
+    D_00002710 = sceKernelCreateSema("SceMpegBasePESpacketCopy", 0, 1, 1, NULL);
+    return 0;
+}
+#endif
 
-INCLUDE_ASM("nonmatchings/mpegbase", func_00001500);
+#if FW_VERSION >= 102 && FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/mpegbase", func_000014C0);
+#endif
+
+#if FW_VERSION < 250
+s32 func_00001500(void) {
+    sceKernelDeleteSema(D_00002710);
+    return 0;
+}
 
 void func_00001528(void) {
     sceKernelWaitSema(D_00002710, 1, NULL);
@@ -203,9 +225,15 @@ INCLUDE_RODATA("nonmatchings/mpegbase", D_00001B80);
 #if FW_VERSION >= 250
 INCLUDE_RODATA("nonmatchings/mpegbase", D_00001B9C);
 #else
-INCLUDE_ASM("nonmatchings/mpegbase", func_00001B98);
+s32 func_00001B98(void) {
+    D_00002740 = sceKernelCreateSema("SceMpegBaseYCrCb", 0, 1, 1, NULL);
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/mpegbase", func_00001BD4);
+s32 func_00001BD4(void) {
+    sceKernelDeleteSema(D_00002740);
+    return 0;
+}
 
 void func_00001BFC(void) {
     sceKernelWaitSema(D_00002740, 1, NULL);

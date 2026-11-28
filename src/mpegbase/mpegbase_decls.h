@@ -34,6 +34,8 @@ void func_00001C24(void);
 void func_00001C48(void);
 s32 module_stop(void);
 s32 sceDmacplusAvcSetDestConf(s32, s32, void *);
+SceUID sceKernelCreateSema(const char *name, u32 attr, s32 init, s32 max, void *opt);
+s32 sceKernelDeleteSema(SceUID id);
 s32 sceKernelPollSema(s32, s32);
 s32 sceKernelSignalSema(s32, s32);
 s32 sceKernelWaitSema(s32, s32, u32 *);
