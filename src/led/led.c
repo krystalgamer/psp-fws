@@ -230,11 +230,58 @@ out:
 INCLUDE_ASM("nonmatchings/led", func_00000144);
 #endif
 
+#if FW_VERSION < 271
+s32 sceLedSetMode(s32 led, s32 mode, SceLedConfiguration *cfg) {
+    SceLed *l;
+    s32 prev;
+
+    if (led >= 2)
+        return 0x80000102;
+    if ((u32)mode >= 4)
+        return 0x80000107;
+    l = &D_000008E0[led];
+    l->blinkTime = -1;
+    l->config = NULL;
+    prev = l->mode;
+    l->mode = mode;
+    switch (mode) {
+    case 0:
+        l->offTime = 1;
+        l->onTime = 0;
+        l->counter = 0;
+        break;
+    case 2:
+        if (prev != mode)
+            l->counter = 0;
+        l->onTime = cfg->onTime;
+        l->offTime = cfg->offTime;
+        l->blinkTime = cfg->blinkTime;
+        l->endBlinkState = cfg->endBlinkState;
+        break;
+    case 3:
+        if (prev != mode)
+            l->curLedMode = prev;
+        l->waitCount = 1;
+        l->config = (u8 *)cfg;
+        l->counter = 0;
+        l->savedConfig = NULL;
+        l->index = 0;
+        break;
+    case 1:
+        l->onTime = mode;
+        l->counter = 0;
+        l->offTime = 0;
+        break;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/led", sceLedSetMode);
 
-#if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/led", module_start);
-#else
+#endif
+
+#if FW_VERSION < 271
 s32 module_start(void) {
     sceSysconCtrlLED(0, 1);
     sceSysconCtrlLED(1, 1);
