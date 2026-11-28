@@ -413,7 +413,9 @@ void func_00023F8C(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 260
-INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00023F8C);
+void func_00023F8C(s32 arg0, s32 arg1) {
+    func_000226D0(arg0 - 0x3C, arg1);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 260
@@ -423,7 +425,9 @@ void func_00023FA8(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 260
-INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00023FA8);
+void func_00023FA8(s32 arg0, s32 arg1) {
+    func_0001FD1C(arg0 - 0x3C, arg1);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 260
@@ -433,7 +437,9 @@ void func_00023FC4(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 260
-INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00023FC4);
+void func_00023FC4(s32 arg0, s32 arg1) {
+    func_0001FD4C(arg0 - 0x3C, arg1);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 271
@@ -447,7 +453,9 @@ void func_00023FFC(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 260
-INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00023FFC);
+void func_00023FFC(s32 arg0, s32 arg1) {
+    func_0001FEB0(arg0 - 0x3C, arg1);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 271

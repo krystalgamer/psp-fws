@@ -87,12 +87,14 @@ struct Class_00043FF0 {
 #endif
 
 extern M2C_UNK D_000022F8;
+extern M2C_UNK D_00002300;
 extern M2C_UNK D_00002340;
 extern func_ptr D_00002558[];
 extern s32 D_00002570;
 extern M2C_UNK D_00002614;
 extern s32 D_00002624;
 extern M2C_UNK D_000027F0;
+extern M2C_UNK D_00002E68;
 extern M2C_UNK D_00003CB0;
 extern M2C_UNK D_00003CD0;
 extern M2C_UNK D_00003CF0;
