@@ -24,11 +24,11 @@ s32 module_stop(void) {
 
 #if FW_VERSION < 350
 void func_00000178(s32 arg0) {
-    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_00004048);
+    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_00004048));
 }
 #else
 void func_00000178(s32 arg0) {
-    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_0000404C);
+    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_0000404C));
 }
 
 INCLUDE_RODATA("nonmatchings/game_install_plugin", D_000036D8);
@@ -210,7 +210,7 @@ INCLUDE_ASM("nonmatchings/game_install_plugin", func_000013CC);
 
 void func_00001490(M2C_UNK **arg0) {
     *arg0 = &D_00003CC0;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/game_install_plugin", func_000014B8);

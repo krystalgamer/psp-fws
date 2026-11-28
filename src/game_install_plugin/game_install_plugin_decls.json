@@ -1,8 +1,6 @@
 {
  "funcs": {
   "Job_Start": "M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, s32, M2C_UNK, M2C_UNK, M2C_UNK *);",
-  "_ZN3paf6Module12SetInterfaceEiPv": "s32 _ZN3paf6Module12SetInterfaceEiPv(s32, s32, s32);",
-  "_ZdlPv": "M2C_UNK _ZdlPv();",
   "func_0000010C": "void func_0000010C(void);",
   "func_00000178": "void func_00000178(s32 arg0);",
   "func_00000588": "void func_00000588(void);",
@@ -39,6 +37,7 @@
   "sce_paf_private_strncmp": "M2C_UNK sce_paf_private_strncmp();",
   "sce_paf_private_wcslen": "s32 sce_paf_private_wcslen(s32);"
  },
+ "types": {},
  "vars": {
   "D_00003CC0": "extern M2C_UNK D_00003CC0;",
   "D_00004048": "extern M2C_UNK D_00004048;",
