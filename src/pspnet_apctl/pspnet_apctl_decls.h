@@ -161,7 +161,7 @@ typedef struct {
 } SceNetApctlNetConf;
 typedef char chk_SceNetApctlNetConf[(sizeof(SceNetApctlNetConf) == 0x22C) ? 1 : -1];
 
-/* sceNetApctl main state (1.00 layout, g_apctl) */
+/* sceNetApctl main state (g_apctl); 2.01+ layout differs from 0x28 */
 typedef struct {
     char ifname[0x10];          /* 0x000 "wlan" */
     s32 state;                  /* 0x010 */
@@ -170,6 +170,28 @@ typedef struct {
     SceUID evf;                 /* 0x01C */
     SceUID sema;                /* 0x020 */
     s32 priority;               /* 0x024 */
+#if FW_VERSION >= 200
+    u8 unk28[0x20];             /* 0x028 */
+    u8 scanBuf[0x780];          /* 0x048 sceNetConfig80211ScanRequest output */
+    s32 unk7C8;                 /* 0x7C8 */
+    u32 scanBufLen;             /* 0x7CC */
+    s32 connIndex;              /* 0x7D0 */
+    s32 error;                  /* 0x7D4 */
+    s32 unk7D8;                 /* 0x7D8 */
+    u32 idle : 1;               /* 0x7DC bit 0 */
+    u32 linkUp : 1;             /* 0x7DC bit 1 */
+    u32 exitReq : 1;            /* 0x7DC bit 2 */
+    u32 flags7DC : 29;
+    s32 unk7E0;                 /* 0x7E0 */
+    SceNetApctlNetConf conf;    /* 0x7E4 */
+#if FW_VERSION >= 300
+    u8 unkA10[0x1CC];
+#elif FW_VERSION >= 260
+    u8 unkA10[0x1C8];
+#else
+    u8 unkA10[0x14C];
+#endif
+#else
     u8 scanBuf[0x690];          /* 0x028 sceNetConfig80211ScanRequest output */
     u32 scanBufLen;             /* 0x6B8 */
     s32 idle;                   /* 0x6BC accepts Connect/Scan requests */
@@ -180,8 +202,15 @@ typedef struct {
     s32 exitReq;                /* 0x6CC set by Term */
 #endif
     SceNetApctlNetConf conf;    /* 0x6CC (1.50+: 0x6D0) */
+#endif
 } SceNetApctlCtx;
-#if FW_VERSION >= 150
+#if FW_VERSION >= 300
+typedef char chk_SceNetApctlCtx[(sizeof(SceNetApctlCtx) == 0xBDC) ? 1 : -1];
+#elif FW_VERSION >= 260
+typedef char chk_SceNetApctlCtx[(sizeof(SceNetApctlCtx) == 0xBD8) ? 1 : -1];
+#elif FW_VERSION >= 200
+typedef char chk_SceNetApctlCtx[(sizeof(SceNetApctlCtx) == 0xB5C) ? 1 : -1];
+#elif FW_VERSION >= 150
 typedef char chk_SceNetApctlCtx[(sizeof(SceNetApctlCtx) == 0x8FC) ? 1 : -1];
 #else
 typedef char chk_SceNetApctlCtx[(sizeof(SceNetApctlCtx) == 0x8F8) ? 1 : -1];
