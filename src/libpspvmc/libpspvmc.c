@@ -11,7 +11,14 @@ INCLUDE_ASM("nonmatchings/libpspvmc", pspvmc_133FC171);
 
 INCLUDE_ASM("nonmatchings/libpspvmc", func_00000604);
 
+#if FW_VERSION == 352
 INCLUDE_ASM("nonmatchings/libpspvmc", func_00000624);
+#else
+s32 func_00000624(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    func_00000B60(arg0, arg2, arg4);
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/libpspvmc", func_00000648);
 
@@ -56,7 +63,28 @@ INCLUDE_ASM("nonmatchings/libpspvmc", func_00000C90);
 
 INCLUDE_ASM("nonmatchings/libpspvmc", func_00000D30);
 
+#if FW_VERSION == 352
 INCLUDE_ASM("nonmatchings/libpspvmc", func_00000D98);
+#else
+s32 func_00000D98(u8 *arg0, s32 arg1, s32 arg2) {
+    s32 temp_a2;
+    u8 *var_a0;
+    u8 var_v0;
+
+    var_a0 = arg0;
+    if (arg2 > 0) {
+        var_v0 = D_00010B00;
+        temp_a2 = var_a0 + arg2;
+        do {
+            *var_a0 = var_v0;
+            var_a0 += 1;
+            var_v0 = (var_v0 + 1) & 0xFF;
+        } while (var_a0 != temp_a2);
+        D_00010B00 = var_v0;
+    }
+    return 0;
+}
+#endif
 
 s32 func_00000DC8(void) {
     return 0;
