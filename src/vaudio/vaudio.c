@@ -128,7 +128,53 @@ void sceVaudioChReserveBuffering(s32 arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 271)
+#if FW_VERSION == 100
+s32 sceVaudioInit(void) {
+    s32 ret;
+    s32 err;
+
+    ret = sceKernelCreateSema("SceVaudio", 0x100, 1, 1, NULL);
+    D_00000990.sema = ret;
+    if (ret < 0)
+        return ret;
+    ret = sceKernelCreateFpl("SceVaudioWork", 2, 0x100, 0x428F, 1, NULL);
+    D_00000990.fpl = ret;
+    if (ret < 0)
+        return ret;
+    err = sceKernelAllocateFpl(ret, &D_00000990.work, NULL);
+    if (err < 0) {
+        sceKernelDeleteFpl(D_00000990.fpl);
+        return err;
+    }
+    D_00000990.work = (void *)((u32)D_00000990.work | ((((s32)D_00000990.work >> 31) + 2) << 29));
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceVaudioInit(void) {
+    s32 ret;
+    s32 err;
+
+    ret = sceKernelCreateSema("SceVaudio", 0x101, 1, 1, NULL);
+    D_00000990.sema = ret;
+    if (ret < 0)
+        return ret;
+    ret = sceKernelCreateFpl("SceVaudioWork", 2, 0x100, 0x428F, 1, NULL);
+    D_00000990.fpl = ret;
+    if (ret < 0)
+        return ret;
+    err = sceKernelAllocateFpl(ret, &D_00000990.work, NULL);
+    if (err < 0) {
+        sceKernelDeleteFpl(D_00000990.fpl);
+        return err;
+    }
+    D_00000990.work = (void *)((u32)D_00000990.work | ((((s32)D_00000990.work >> 31) + 2) << 29));
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/vaudio", sceVaudioInit);
 #endif
 
