@@ -105,6 +105,11 @@ public:
     Module(char const*, char const*, int);
 };
 
+class MessageBox {
+public:
+    int HideDelete();
+};
+
 } // namespace paf
 
 #endif /* __cplusplus */

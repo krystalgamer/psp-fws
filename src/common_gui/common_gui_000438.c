@@ -20,9 +20,9 @@ void sceVshCommonGui_6F4C9FDB(void) {
     s32 temp_v0;
     void *temp_v0_2;
 
-    temp_v0 = _ZN3paf4View4FindEPKc(&D_00003264);
+    temp_v0 = ((s32) paf::View::Find((char const*) (&D_00003264)));
     if (temp_v0 != 0) {
-        temp_v0_2 = _ZNK3paf4View12GetInterfaceEi(temp_v0, 1);
+        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
         if (temp_v0_2 != NULL) {
             M2C_FIELD(temp_v0_2, M2C_UNK (**)(), 0x6C)();
         }
@@ -65,9 +65,9 @@ void vsh::BusyIcon_Inc() {
     s32 temp_v0;
     void *temp_v0_2;
 
-    temp_v0 = _ZN3paf4View4FindEPKc(&D_00003264);
+    temp_v0 = ((s32) paf::View::Find((char const*) (&D_00003264)));
     if (temp_v0 != 0) {
-        temp_v0_2 = _ZNK3paf4View12GetInterfaceEi(temp_v0, 1);
+        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
         if (temp_v0_2 != NULL) {
             M2C_FIELD(temp_v0_2, M2C_UNK (**)(), 0x50)();
         }
@@ -80,9 +80,9 @@ void vsh::BusyIcon_Inc() {
     s32 temp_v0;
     struct Unk_sceVshCommonGui_80271F41_temp_v0_2 *temp_v0_2;
 
-    temp_v0 = _ZN3paf4View4FindEPKc(&D_00003264);
+    temp_v0 = ((s32) paf::View::Find((char const*) (&D_00003264)));
     if (temp_v0 != 0) {
-        temp_v0_2 = _ZNK3paf4View12GetInterfaceEi(temp_v0, 1);
+        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
         if (temp_v0_2 != NULL) {
             temp_v0_2->unk6C();
         }
@@ -99,9 +99,9 @@ void vsh::BusyIcon_Dec() {
     s32 temp_v0;
     void *temp_v0_2;
 
-    temp_v0 = _ZN3paf4View4FindEPKc(&D_00003264);
+    temp_v0 = ((s32) paf::View::Find((char const*) (&D_00003264)));
     if (temp_v0 != 0) {
-        temp_v0_2 = _ZNK3paf4View12GetInterfaceEi(temp_v0, 1);
+        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
         if (temp_v0_2 != NULL) {
             M2C_FIELD(temp_v0_2, M2C_UNK (**)(), 0x54)();
         }
@@ -501,9 +501,9 @@ void vsh::Infobar_Close() {
     s32 temp_v0;
     void *temp_v0_2;
 
-    temp_v0 = _ZN3paf4View4FindEPKc(&D_00003314);
+    temp_v0 = ((s32) paf::View::Find((char const*) (&D_00003314)));
     if (temp_v0 != 0) {
-        temp_v0_2 = _ZNK3paf4View12GetInterfaceEi(temp_v0, 1);
+        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
         if (temp_v0_2 != NULL) {
             M2C_FIELD(temp_v0_2, M2C_UNK (**)(), 0x3C)();
         }

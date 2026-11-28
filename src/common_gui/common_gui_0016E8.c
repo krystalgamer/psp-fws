@@ -217,12 +217,12 @@ void vsh::OptionMenu::UpdateItems() {
     if (D_00003B00 == 0) {
 
     } else {
-        _ZN3paf6PhList6RedrawEv(D_00003B00);
+        ((paf::PhList *) (D_00003B00))->paf::PhList::Redraw();
     }
     if (D_00003B04 == 0) {
 
     } else {
-        _ZN3paf6PhList6RedrawEv(D_00003B04);
+        ((paf::PhList *) (D_00003B04))->paf::PhList::Redraw();
     }
 }
 #endif
@@ -298,7 +298,7 @@ void func_00007210(M2C_UNK **arg0) {
 
 void func_00007220(M2C_UNK **arg0) {
     *arg0 = &D_00008148;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -313,7 +313,7 @@ void func_0000720C(M2C_UNK **arg0) {
 
 void func_0000721C(M2C_UNK **arg0) {
     *arg0 = &D_00008148;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -344,6 +344,6 @@ INCLUDE_ASM("nonmatchings/common_gui_0016E8", func_00002F50);
 #if FW_VERSION >= 282
 void func_00002D38(M2C_UNK **arg0) {
     *arg0 = &D_000037F0;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif

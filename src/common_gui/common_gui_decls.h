@@ -11,6 +11,15 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
+namespace paf {
+class PhList {
+public:
+    int Redraw();
+};
+}
+#endif
+
+#ifdef __cplusplus
 extern "C++" {
 namespace vsh {
     void BusyIcon_Inc();
@@ -92,6 +101,17 @@ struct Unk_sceVshCommonGui_ACFE7BE7_temp_a0 {
 
 typedef void (*func_ptr)(void);
 
+#ifndef __cplusplus
+typedef struct MessageDialog MessageDialog;
+typedef struct PhList PhList;
+struct MessageDialog {
+    void *vptr;
+};
+struct PhList {
+    void *vptr;
+};
+#endif
+
 extern func_ptr D_00003234[];
 extern s32 D_00003264;
 extern s32 D_00003314;
@@ -106,9 +126,6 @@ extern s32 D_00004394;
 extern M2C_UNK D_00008148;
 extern s32 D_0000826C;
 
-M2C_UNK _ZN3paf10MessageBox10HideDeleteEv(s32);
-s32 _ZN3paf4View4FindEPKc(M2C_UNK *);
-M2C_UNK _ZN3paf6PhList6RedrawEv(s32);
 void _ZN3vsh10OptionMenu11UpdateItemsEv(void);
 s32 *_ZN3vsh10OptionMenu12ShadowRenderEv(void);
 s32 _ZN3vsh10OptionMenu6IsOpenEv(void);
@@ -124,8 +141,6 @@ void _ZN3vsh14GetString_BackEv(void);
 void _ZN3vsh15GetString_EnterEv(void);
 void _ZN3vsh16GetString_CancelEv(void);
 void _ZN3vsh16GetString_OptionEv(void);
-void *_ZNK3paf4View12GetInterfaceEi(s32, M2C_UNK);
-M2C_UNK _ZdlPv(void *);
 M2C_UNK func_00000000(...);
 void func_00000438(s32 arg0, s32 arg1);
 s32 func_00000488(s32, s32, s32);

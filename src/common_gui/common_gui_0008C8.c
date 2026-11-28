@@ -105,7 +105,7 @@ INCLUDE_ASM("nonmatchings/common_gui_0008C8", func_00005DAC);
 INCLUDE_ASM("nonmatchings/common_gui_0008C8", sceVshCommonGui_605DF0DB);
 
 void sceVshCommonGui_8F414E35(s32 *arg0) {
-    _ZN3paf10MessageBox10HideDeleteEv(*arg0);
+    ((paf::MessageBox *) (*arg0))->paf::MessageBox::HideDelete();
 }
 
 void sceVshCommonGui_82535BC4(s32 *arg0) {
@@ -147,7 +147,7 @@ INCLUDE_ASM("nonmatchings/common_gui_0008C8", sceVshCommonGui_FE305D6D);
 #if FW_VERSION < 350
 void vsh::MessageDialog::HideDelete() {
     s32 *arg0 = (s32 *) this;
-    _ZN3paf10MessageBox10HideDeleteEv(*arg0);
+    ((paf::MessageBox *) (*arg0))->paf::MessageBox::HideDelete();
 }
 #endif
 
