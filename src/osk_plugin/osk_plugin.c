@@ -1739,7 +1739,9 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_000064F0);
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00006614);
 
-INCLUDE_ASM("nonmatchings/osk_plugin", func_00006B90);
+void func_00006B90(s32 arg0) {
+    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_000163E0);
+}
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000066FC);
 

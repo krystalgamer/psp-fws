@@ -160,6 +160,7 @@ extern s32 D_000160EC;
 extern s32 D_000160F0;
 extern s32 D_00016168;
 extern s32 D_0001617C;
+extern M2C_UNK D_000163E0;
 extern s32 D_00016F8C;
 extern s32 D_00019840;
 extern u8 D_0001984C;
