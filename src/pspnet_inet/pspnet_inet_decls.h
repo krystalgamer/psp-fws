@@ -1688,6 +1688,20 @@ typedef u32 tcp_seq;
 #define bzero_i(p, n) __builtin_memset((p), 0, (n))
 #endif
 
+/* SCE 2.01+: socket API entry checks the thread stack and passes an error slot to thread_enter */
+s32 sceKernelCheckThreadStack(void);
+#if FW_VERSION >= 201
+struct SceNetInetWaiter *_sce_pspnet_thread_enter(s32 *errp);
+#define INET_THREAD_ENTER(w, err, stk) do { \
+    if (sceKernelCheckThreadStack() < (stk)) \
+        return -1; \
+    (w) = _sce_pspnet_thread_enter(&(err)); \
+} while (0)
+#else
+struct SceNetInetWaiter *_sce_pspnet_thread_enter(void);
+#define INET_THREAD_ENTER(w, err, stk) ((w) = _sce_pspnet_thread_enter())
+#endif
+
 struct SceTailqHead {
     void *tqh_first;
     void **tqh_last;
@@ -2202,7 +2216,6 @@ M2C_UNK _sce_pspnet_stop_of_inet_module_in_ifhandle_ether();
 M2C_UNK _sce_pspnet_stop_of_inet_module_in_netintr();
 M2C_UNK _sce_pspnet_stop_of_inet_module_in_sched();
 M2C_UNK _sce_pspnet_stop_of_pppoe_module_in_netintr();
-struct SceNetInetWaiter *_sce_pspnet_thread_enter(void);
 s32 _sce_pspnet_thread_leave(struct SceNetInetWaiter *w, s32 error);
 s32 _sce_pspnet_tsleep(void *chan, s32 timo);
 void _sce_pspnet_wakeup(void *chan);
