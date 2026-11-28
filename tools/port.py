@@ -39,7 +39,10 @@ def file_units(text):
     lines = text.splitlines(keepends=True)
     while i < len(lines):
         l = lines[i]
-        if depth == 0 and not cur.strip() and l.lstrip().startswith("#"):
+        if depth == 0 and l.lstrip().startswith("#") and not re.sub(r"/\*.*?\*/", "", cur, flags=re.S).strip():
+            if cur:
+                out.append((None, cur))
+                cur = ""
             t = l
             while t.rstrip("\n").endswith("\\") and i + 1 < len(lines):
                 i += 1
@@ -57,6 +60,8 @@ def file_units(text):
             out.append((m[1] if m else None, cur))
             cur = ""
         i += 1
+    if cur:
+        out.append((None, cur))
     return out
 
 

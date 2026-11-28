@@ -483,6 +483,9 @@ def main():
     ap.add_argument("-j", type=int, default=4, help="processes for --permute")
     ap.add_argument("--opts", help="';'-separated option sets to try instead of the standard list (own setting kept); --variants/--permute use the first")
     ap.add_argument("--extra", default="", help="flags appended to every tried setting, e.g. --extra=-mext")
+    ap.add_argument("--infile", action="store_true",
+                    help="compile in the real file's text before the function (verbatim, the file's own includes) "
+                         "instead of the decls header + reconstructed context")
     ap.add_argument("--perm", action="store_true", help="write tmp/perm/MODULE/FUNC for decomp-permuter (own setting)")
     a = ap.parse_args()
     mod = AD.Module(a.ver, a.module)
@@ -603,6 +606,16 @@ def main():
         print("note: //V blocks: using their first alternatives (--variants scores every combination)")
         body = first_variant(body)
     text = f"#define FW_VERSION {fwv}\n#define FW_VARIANT {fwvar}\n" + hdr + "\n" + prelude + "\n" + extra + "\n" + body
+    if a.infile and k is not None:
+        # the real file up to the function, verbatim for this version (its own #include of the decls, every
+        # earlier entry; asm entries compile to nothing), then --decls and the body
+        before = "".join(e.text if e.text.endswith("\n") else e.text + "\n" for e in ents[:k] if v in e.vers)
+        if dang_own and before.endswith(dang_own):
+            before = before[:-len(dang_own)]
+        text = (f"#define FW_VERSION {fwv}\n#define FW_VARIANT {fwvar}\n#define INCLUDE_ASM(F, N)\n"
+                f"#define INCLUDE_RODATA(F, N)\n" + ("/* lang: c++ */\n" if "/* lang: c++ */" in src else "")
+                + before + "\n" + extra + "\n" + body)
+        print(f"--infile: {Path(mod.file_of(name)).name} up to {name} as the context")
     srcfile = mod.file_of(name)
     if name not in mod.funcs and mod.c_range(name) is None:
         # a macro-renamed definition (newlib: `#define Balloc _Balloc`): the symbol is the expansion
@@ -693,7 +706,19 @@ def main():
         field_bad = [i for i, w, m in bad if i < len(tadds) and tadds[i] is not None and i < len(adds)
                      and adds[i] is not None and alias.get(m, (None, 0))[0] != w
                      or (m in alias and alias[m][0] == w and adds[i] is not None and alias[m][1] + adds[i] != tadds[i])]
-        if len(mine) != len(want) or any(not interior(m, w) for _, w, m in bad) or off_bad or field_bad:
+        # two auto labels: their names are module addresses, so a %lo must land exactly on the target's label
+        # (interior leniency would accept two independent globals loaded in swapped order)
+        # (a D_ name pinned in symbol_addrs may carry another version's address: use the pinned one)
+        auto = re.compile(r"D_([0-9A-F]{8})")
+        sa_p = ROOT / "config" / mod.ver / f"symbol_addrs.{mod.mod}.txt"
+        pinned = {m2[1]: int(m2[2], 16) for m2 in re.finditer(r"^\s*(\w+)\s*=\s*0x([0-9A-Fa-f]+)\s*;",
+                                                              sa_p.read_text() if sa_p.exists() else "", re.M)}
+
+        def lab_addr(n):
+            return pinned.get(n, int(n[2:], 16))
+        name_bad = [i for i, w, m in bad if auto.fullmatch(w) and auto.fullmatch(m) and i < len(adds)
+                    and adds[i] is not None and (lab_addr(m) + adds[i]) & 0xFFFFFFFF != lab_addr(w)]
+        if len(mine) != len(want) or any(not interior(m, w) for _, w, m in bad) or off_bad or field_bad or name_bad:
             print("relocation symbols differ:")
             for i, w, m in bad:
                 print(f"  reloc {i}: target {tname(i, w)}, mine {m}")
