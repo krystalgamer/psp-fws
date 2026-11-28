@@ -386,9 +386,10 @@ struct SceWlanMac {
     u8 *rxBuf;                  /* 0x0C8 */
     u8 unk0CC[0xCE - 0xCC];
     s16 nAddrs;                 /* 0x0CE */
-    u8 unk0D0[2];
+    s16 txLen;                  /* 0x0D0 */
     s16 unkD2;                  /* 0x0D2 */
-    u8 unk0D4[0xE0 - 0xD4];
+    SceWlanEtherAddr txDst;     /* 0x0D4 */
+    u8 unk0DA[0xE0 - 0xDA];
     SceWlanBssEnt **bss;        /* 0x0E0 */
     u8 unk0E4[4];
 #if FW_VERSION >= 201

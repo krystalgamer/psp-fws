@@ -5155,11 +5155,60 @@ INCLUDE_ASM("nonmatchings/wlan", func_000108EC);
 INCLUDE_ASM("nonmatchings/wlan", func_000104E4);
 #endif
 
-#if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/wlan", func_00010720);
+#if FW_VERSION < 201
+s32 func_00010720(SceWlanMac *mac, s32 unused, void *data, u32 len) {
+    SceWlanMlmeSync *sync = mac->sync;
+    SceWlanRateTbl rates;
+    u8 *f;
+    u32 total;
+    SceWlanSoftc *sc;
+    u32 w;
+    u16 type;
+    u16 l;
+    u8 *e;
+
+    sceKernelWaitSema(sync->sema3C, 1, NULL);
+    f = sync->unk54;
+    total = (mac->txLen + 0x13) & ~3;
+    rates = D_000190F8;
+    sc = mac->sc;
+    memset(f, 0, total);
+    f[0] = 1;
+    f[1] = 0;
+    f[2] = 0;
+    f[3] = 0;
+    type = __builtin_allegrex_wsbh(0x88C8);
+    w = ((sc->unk98 == 1) << 16) | ((sc->unk184 & 0xF) << 12) | (u8)rates.r[sc->unk9C];
+    f[4] = w;
+    f[5] = w >> 8;
+    f[6] = w >> 16;
+    f[7] = w >> 24;
+    f[8] = 0x18;
+    f[9] = 0;
+    f[10] = 0;
+    f[11] = 0;
+    l = mac->txLen - 8;
+    f[0xC] = l;
+    f[0xD] = l >> 8;
+    *(SceWlanEtherAddr *)&f[0xE] = mac->txDst;
+    *(SceWlanEtherAddr *)&f[0x18] = mac->txDst;
+    *(SceWlanEtherAddr *)&f[0x1E] = sc->etherAddr;
+    e = f + 0x18;
+    e[0xC] = type;
+    e[0xD] = type >> 8;
+    e[0xE] = 0;
+    e[0xF] = 0;
+    memcpy(f + 0x28, data, len);
+    func_0000B194(f, total);
+    sync->unk4C = total;
+    sceKernelSignalSema(sync->sema3C, 1);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/wlan", func_00010720);
+
 INCLUDE_ASM("nonmatchings/wlan", func_00012E18);
 #endif
 
