@@ -4,13 +4,20 @@
   "sceGpioEnd": "s32 sceGpioEnd(void);",
   "sceGpioGetCapturePort": "s32 sceGpioGetCapturePort(u32 arg0);",
   "sceGpioSuspend": "s32 sceGpioSuspend(void);",
+  "sceKernelCpuResumeIntr": "void sceKernelCpuResumeIntr(s32 intr);",
+  "sceKernelCpuResumeIntrWithSync": "void sceKernelCpuResumeIntrWithSync(s32 intr);",
+  "sceKernelCpuSuspendIntr": "s32 sceKernelCpuSuspendIntr(void);",
   "sceKernelReleaseIntrHandler": "M2C_UNK sceKernelReleaseIntrHandler(M2C_UNK);",
   "sceKernelUnregisterSysEventHandler": "M2C_UNK sceKernelUnregisterSysEventHandler(M2C_UNK *);"
+ },
+ "types": {
+  "SceGpio": "typedef struct {\n    u32 portMode;\n    u32 intrMode0;\n    u32 intrMode1;\n    u32 intrMode2;\n    u32 intrEnable;\n    u32 unk14;\n    u32 portMode2;\n} SceGpio;"
  },
  "vars": {
   "D_00000CB0": "extern s32 D_00000CB0;",
   "D_00000D44": "extern u32 D_00000D44;",
   "D_00000E40": "extern M2C_UNK D_00000E40;",
+  "D_00000E80": "extern SceGpio D_00000E80;",
   "D_00000E94": "extern u32 D_00000E94;"
  }
 }

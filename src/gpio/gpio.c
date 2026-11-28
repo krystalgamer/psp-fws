@@ -66,19 +66,55 @@ s32 sceGpioSuspend(void) {
 
 INCLUDE_ASM("nonmatchings/gpio", sceGpioResume);
 
-INCLUDE_ASM("nonmatchings/gpio", sceGpioPortRead);
+u32 sceGpioPortRead(void) {
+    return *(volatile u32 *)0xBE240004;
+}
 
-INCLUDE_ASM("nonmatchings/gpio", sceGpioPortSet);
+void sceGpioPortSet(u32 mask) {
+    *(volatile u32 *)0xBE240008 = mask;
+    asm volatile("sync");
+}
 
-INCLUDE_ASM("nonmatchings/gpio", sceGpioPortClear);
+void sceGpioPortClear(u32 mask) {
+    *(volatile u32 *)0xBE24000C = mask;
+    asm volatile("sync");
+}
 
-INCLUDE_ASM("nonmatchings/gpio", sceGpioPortInvert);
+u32 sceGpioPortInvert(u32 mask) {
+    s32 intr = sceKernelCpuSuspendIntr();
+    u32 val = *(volatile u32 *)0xBE240004;
 
-INCLUDE_ASM("nonmatchings/gpio", sceGpioEnableIntr);
+    *(volatile u32 *)0xBE24000C = val & mask;
+    *(volatile u32 *)0xBE240008 = ~val & mask;
+    sceKernelCpuResumeIntr(intr);
+    return val;
+}
+
+s32 sceGpioEnableIntr(u32 port) {
+    s32 intr;
+    u32 old;
+    u32 v;
+    s32 ret;
+
+    if (port >= 32)
+        return 0x80000102;
+    intr = sceKernelCpuSuspendIntr();
+    old = D_00000E80.intrEnable;
+    v = old | (1 << port);
+    D_00000E80.intrEnable = v;
+    ret = (old >> port) & 1;
+    *(volatile u32 *)0xBE24001C = v;
+    sceKernelCpuResumeIntr(intr);
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/gpio", sceGpioDisableIntr);
 
-INCLUDE_ASM("nonmatchings/gpio", sceGpioQueryIntr);
+s32 sceGpioQueryIntr(u32 port) {
+    if (port >= 32)
+        return 0x80000102;
+    return (*(volatile u32 *)0xBE240020 >> port) & 1;
+}
 
 INCLUDE_ASM("nonmatchings/gpio", sceGpioAcquireIntr);
 
@@ -116,12 +152,41 @@ INCLUDE_ASM("nonmatchings/gpio", func_00000978);
 
 INCLUDE_ASM("nonmatchings/gpio", func_000009F8);
 
-INCLUDE_ASM("nonmatchings/gpio", func_00000A7C);
+s32 func_00000A7C(s32 unused, u32 port) {
+    u32 v = D_00000E80.intrEnable | (1 << port);
 
-INCLUDE_ASM("nonmatchings/gpio", func_00000AAC);
+    D_00000E80.intrEnable = v;
+    *(volatile u32 *)0xBE24001C = v;
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/gpio", func_00000AE0);
+s32 func_00000AAC(s32 unused, u32 port) {
+    u32 v = D_00000E80.intrEnable & ~(1 << port);
 
-INCLUDE_ASM("nonmatchings/gpio", func_00000B28);
+    D_00000E80.intrEnable = v;
+    *(volatile u32 *)0xBE24001C = v;
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/gpio", func_00000B54);
+s32 func_00000AE0(s32 unused, u32 port, u32 *old) {
+    u32 v;
+
+    if (old != NULL)
+        *old = (D_00000E80.intrEnable >> port) & 1;
+    v = D_00000E80.intrEnable & ~(1 << port);
+    D_00000E80.intrEnable = v;
+    *(volatile u32 *)0xBE24001C = v;
+    return 0;
+}
+
+s32 func_00000B28(s32 unused, u32 port, u32 en) {
+    u32 v = D_00000E80.intrEnable | (en << port);
+
+    D_00000E80.intrEnable = v;
+    *(volatile u32 *)0xBE24001C = v;
+    return 0;
+}
+
+u32 func_00000B54(s32 unused, u32 port) {
+    return (*(volatile u32 *)0xBE240020 >> port) & 1;
+}
