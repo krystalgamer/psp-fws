@@ -1,7 +1,7 @@
 /* compiler[352]: 1.9.2 */
-/* cflags[352]: -O2 -frename-registers -mext */
+/* cflags[352]: -O2 -mext */
 /* cflags[100,102,103,152]: -O2 */
-/* cflags: -O2 -frename-registers */
+/* cflags: -O2 */
 #include "common.h"
 #include "memlmd_decls.h"
 
@@ -162,7 +162,6 @@ INCLUDE_ASM("nonmatchings/memlmd", func_000015E8);
 
 INCLUDE_ASM("nonmatchings/memlmd", func_00001760);
 
-#if FW_VERSION < 201
 s32 sceUtilsBufferCopy(void *inbuf, void *outbuf, s32 cmd) {
     s32 ret = -1;
 
@@ -176,9 +175,6 @@ s32 sceUtilsBufferCopy(void *inbuf, void *outbuf, s32 cmd) {
 end:
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/memlmd", sceUtilsBufferCopy);
-#endif
 
 #if FW_VERSION < 152
 s32 sceUtilsBufferCopyByPolling(void *inbuf, void *outbuf, s32 cmd) {
@@ -194,9 +190,7 @@ s32 sceUtilsBufferCopyByPolling(void *inbuf, void *outbuf, s32 cmd) {
 end:
     return ret;
 }
-#endif
-
-#if FW_VERSION == 152
+#else
 s32 sceUtilsBufferCopyByPolling(void *inbuf, void *outbuf, s32 cmd) {
     s32 ret = -1;
 
@@ -212,9 +206,6 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/memlmd", sceUtilsBufferCopyByPolling);
-#else
 s32 sceUtilsBufferCopyWithRange(void *inbuf, SceSize insize, void *outbuf, s32 outsize, s32 cmd) {
     s32 ret = -1;
 
@@ -228,11 +219,6 @@ s32 sceUtilsBufferCopyWithRange(void *inbuf, SceSize insize, void *outbuf, s32 o
 end:
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/memlmd", sceUtilsBufferCopyWithRange);
-#endif
 
 #if FW_VERSION < 152
 s32 sceUtilsBufferCopyByPollingWithRange(void *inbuf, SceSize insize, void *outbuf, s32 outsize, s32 cmd) {
@@ -248,9 +234,7 @@ s32 sceUtilsBufferCopyByPollingWithRange(void *inbuf, SceSize insize, void *outb
 end:
     return ret;
 }
-#endif
-
-#if FW_VERSION == 152
+#else
 s32 sceUtilsBufferCopyByPollingWithRange(void *inbuf, SceSize insize, void *outbuf, s32 outsize, s32 cmd) {
     s32 ret = -1;
 
@@ -264,10 +248,6 @@ s32 sceUtilsBufferCopyByPollingWithRange(void *inbuf, SceSize insize, void *outb
 end:
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/memlmd", sceUtilsBufferCopyByPollingWithRange);
 #endif
 
 #if FW_VERSION >= 250
