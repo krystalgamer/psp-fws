@@ -367,7 +367,13 @@ s32 vshKernelLoadModuleVSH(const char *path, s32 flags, void *opt) {
 #endif
 
 #if FW_VERSION >= 152
-INCLUDE_ASM("nonmatchings/vshbridge", vshKernelLoadModuleVSH);
+s32 vshKernelLoadModuleVSH(const char *path, s32 flags, void *opt) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceKernelLoadModuleVSH(path, flags, opt);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
@@ -387,7 +393,13 @@ s32 vshKernelLoadModuleVSHByID(SceUID fid, s32 flags, void *opt) {
 #endif
 
 #if FW_VERSION >= 152
-INCLUDE_ASM("nonmatchings/vshbridge", vshKernelLoadModuleVSHByID);
+s32 vshKernelLoadModuleVSHByID(SceUID fid, s32 flags, void *opt) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceKernelLoadModuleVSHByID(fid, flags, opt);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
@@ -407,11 +419,23 @@ s32 vshKernelLoadModuleBufferVSH(s32 size, void *buf, s32 flags, void *opt) {
 #endif
 
 #if FW_VERSION >= 152
-INCLUDE_ASM("nonmatchings/vshbridge", vshKernelLoadModuleBufferVSH);
+s32 vshKernelLoadModuleBufferVSH(s32 size, void *buf, s32 flags, void *opt) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceKernelLoadModuleBufferVSH(size, buf, flags, opt);
+}
 #endif
 
 #if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_A77FD0D9);
+s32 sceVshBridge_A77FD0D9(s32 a0) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return SysMemForKernel_2269BFA2(a0);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
@@ -1055,7 +1079,13 @@ s32 sceVshBridge_815782DB(s32 a0, s32 a1, s32 a2, s32 a3) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_65742115);
+s32 sceVshBridge_65742115(void) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMSAudioFormatICV();
+}
 
 s32 sceVshBridge_ABDF01CC(s32 freq) {
     u32 oldK1;
@@ -1147,7 +1177,13 @@ s32 vshMSAudioFormatICV(void) {
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 330
-INCLUDE_ASM("nonmatchings/vshbridge", vshMSAudioFormatICV);
+s32 vshMSAudioFormatICV(void) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMSAudioFormatICV();
+}
 #endif
 
 #if FW_VERSION < 152
@@ -1201,7 +1237,13 @@ s32 vshMSAudioInit(void) {
     return ret;
 }
 #else
-INCLUDE_ASM("nonmatchings/vshbridge", vshMSAudioInit);
+s32 vshMSAudioInit(void) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMSAudioInit();
+}
 #endif
 
 #if FW_VERSION < 152
@@ -1213,15 +1255,33 @@ s32 vshMSAudioEnd(void) {
     return ret;
 }
 #else
-INCLUDE_ASM("nonmatchings/vshbridge", vshMSAudioEnd);
+s32 vshMSAudioEnd(void) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMSAudioEnd();
+}
 #endif
 
 #if FW_VERSION >= 330
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_4853573E);
+s32 sceVshBridge_4853573E(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMSAudio_driver_45E1994B(a0, a1, a2, a3, a4, a5);
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 330
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_0867931A);
+s32 sceVshBridge_0867931A(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMSAudio_driver_45E1994B(a0, a1, a2, a3, a4, a5);
+}
 #endif
 
 #if FW_VERSION < 152
@@ -1233,7 +1293,13 @@ s32 vshMSAudioAuth(s32 a0) {
     return ret;
 }
 #else
-INCLUDE_ASM("nonmatchings/vshbridge", vshMSAudioAuth);
+s32 vshMSAudioAuth(s32 a0) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMSAudioAuth(a0);
+}
 #endif
 
 #if FW_VERSION < 152
@@ -1245,7 +1311,13 @@ s32 vshMSAudioCheckICV(s32 a0) {
     return ret;
 }
 #else
-INCLUDE_ASM("nonmatchings/vshbridge", vshMSAudioCheckICV);
+s32 vshMSAudioCheckICV(s32 a0) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMSAudioCheckICV(a0);
+}
 #endif
 
 #if FW_VERSION < 152
@@ -1257,7 +1329,13 @@ s32 vshMSAudioCheckICVn(s32 a0, s32 a1, s32 a2) {
     return ret;
 }
 #else
-INCLUDE_ASM("nonmatchings/vshbridge", vshMSAudioCheckICVn);
+s32 vshMSAudioCheckICVn(s32 a0, s32 a1, s32 a2) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMSAudioCheckICVn(a0, a1, a2);
+}
 #endif
 
 #if FW_VERSION < 152
@@ -1269,43 +1347,151 @@ s32 vshMSAudioDeauth(void) {
     return ret;
 }
 #else
-INCLUDE_ASM("nonmatchings/vshbridge", vshMSAudioDeauth);
+s32 vshMSAudioDeauth(void) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMSAudioDeauth();
+}
 #endif
 
 #if FW_VERSION >= 330
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_CE4BA2EB);
+s32 sceVshBridge_CE4BA2EB(s32 a0, s32 a1, s32 a2, s32 a3) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMSAudioInitTrack(a0, a1, a2, a3);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_B472AC68);
+s32 sceVshBridge_B472AC68(s32 a0) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMSAudioEndTrack(a0);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_75591C45);
+s32 sceVshBridge_75591C45(s32 a0, s32 a1, s32 a2, s32 a3) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMSAudioInitFringe(a0, a1, a2, a3);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_3FCFF39E);
+s32 sceVshBridge_3FCFF39E(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMSAudioDecryptFringe(a0, a1, a2, a3, a4, a5);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_925EE68C);
+s32 sceVshBridge_925EE68C(void) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMSAudioEndFringe();
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_B14D3E2D);
+s32 sceVshBridge_B14D3E2D(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMSAudioDecryptTrack(a0, a1, a2, a3, a4, a5, a6);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_D8CE03B8);
+s32 sceVshBridge_D8CE03B8(s32 a0, s32 a1) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMSAudio_driver_68EF9696(a0, a1);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_51CC70F5);
+s32 sceVshBridge_51CC70F5(void) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMSAudioGetMediaType();
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_F1267A95);
+s32 sceVshBridge_F1267A95(void) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMSAudioInvalidateICV();
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_E192FCAA);
+s32 sceVshBridge_E192FCAA(s32 a0, s32 a1, s32 a2) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMSAudioClearMACEntry(a0, a1, a2);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_38D115DD);
+s32 sceVshBridge_38D115DD(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMSAudio_driver_2685C036(a0, a1, a2, a3, a4);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_3EE685DE);
+s32 sceVshBridge_3EE685DE(s32 a0, s32 a1, s32 a2) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMSAudioCalculateICVn(a0, a1, a2);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_C775F34A);
+s32 sceVshBridge_C775F34A(void) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMSAudioUpdateIBD();
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_2F602CB1);
+s32 sceVshBridge_2F602CB1(s32 a0) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMSAudioReadMACList(a0);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_CB003780);
+s32 sceVshBridge_CB003780(s32 a0, s32 a1) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMSAudioGetInitialEKB(a0, a1);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_B6E618B8);
+s32 sceVshBridge_B6E618B8(s32 a0) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMSAudioGetICVInfo(a0);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_2E273B01);
+s32 sceVshBridge_2E273B01(s32 a0, s32 a1) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMSAudioGetICVEKBVersion(a0, a1);
+}
 
 s32 sceVshBridge_0E87EC0C(s32 samples, s32 freq, s32 channels) {
     u32 oldK1;
@@ -1441,45 +1627,147 @@ INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_834FF53D);
 #endif
 
 #if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_D01DF045);
+s32 sceVshBridge_D01DF045(s32 a0, s32 a1, s32 a2, s32 a3) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMgVideo_driver_1CEB8922(a0, a1, a2, a3);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_57F60A8E);
+s32 sceVshBridge_57F60A8E(s32 a0) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMgVideo_driver_281D7964(a0);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_6BED8184);
+s32 sceVshBridge_6BED8184(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMgVideo_driver_9A9CB86C(a0, a1, a2, a3, a4, a5);
+}
 #endif
 
 #if FW_VERSION >= 330
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_458D27BF);
+s32 sceVshBridge_458D27BF(const char *file, void *param) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceKernelLoadExecVSHDiscUpdater(file, param);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_74DB2D30);
+s32 sceVshBridge_74DB2D30(const char *file, void *param) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceKernelLoadExecVSHDisc(file, param);
+}
 #endif
 
 #if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_1A5FD1E6);
+s32 sceVshBridge_1A5FD1E6(s32 a0, s32 a1) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return LoadExecForKernel_6D8D3A3A(a0, a1);
+}
 #endif
 
 #if FW_VERSION >= 330
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_08858CBF);
+s32 sceVshBridge_08858CBF(s32 size, void *buf, void *param) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceKernelLoadExecBufferVSHUsbWlan(size, buf, param);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_CCF369F3);
+s32 sceVshBridge_CCF369F3(const char *file, void *param) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceKernelLoadExecVSHMs1(file, param);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_44B266CC);
+s32 sceVshBridge_44B266CC(const char *file, void *param) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceKernelLoadExecVSHMs2(file, param);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_B1A1A24C);
+s32 sceVshBridge_B1A1A24C(const char *file, void *param) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceKernelLoadExecVSHMs3(file, param);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_00CD4949);
+s32 sceVshBridge_00CD4949(s32 a0, s32 a1) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceKernelLoadExecVSHMs4(a0, a1);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_B62A78F4);
+s32 sceVshBridge_B62A78F4(s32 a0, s32 a1) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceKernelLoadExecVSHMs5(a0, a1);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_758403DC);
+s32 sceVshBridge_758403DC(void *param) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceKernelExitVSHVSH(param);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_4DFE1669);
+s32 sceVshBridge_4DFE1669(s32 a0) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceKernelDipswSet(a0);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_BC8A6ACB);
+s32 sceVshBridge_BC8A6ACB(s32 a0) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceKernelDipswClear(a0);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_2403928E);
+s32 sceVshBridge_2403928E(s32 a0, s32 a1) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceKernelLoadExecVSHDiscDebug(a0, a1);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_75A512CC);
+s32 sceVshBridge_75A512CC(s32 a0, s32 a1, s32 a2) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceKernelLoadExecBufferVSHUsbWlanDebug(a0, a1, a2);
+}
 
 s32 sceVshBridge_A7724D4A(void) {
     u32 oldK1;
@@ -1513,19 +1801,61 @@ INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_CE32A06A);
 
 INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_78A4D7E4);
 
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_427D6063);
+s32 sceVshBridge_427D6063(s32 a0) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceUsbstorMsRegisterEventFlag(a0);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_C62E0B0D);
+s32 sceVshBridge_C62E0B0D(s32 a0) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceUsbstorMsUnregisterEventFlag(a0);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_689DC2B0);
+s32 sceVshBridge_689DC2B0(s32 a0) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceUsbstorMsGetApInfo(a0);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_3E176AD8);
+s32 sceVshBridge_3E176AD8(s32 a0, s32 a1) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceUsbstorMsNotifyEventDone(a0, a1);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_D3C933A0);
+s32 sceVshBridge_D3C933A0(s32 a0, s32 a1) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceUSB_Stor_Ms_driver_9C029B16(a0, a1);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_FD304180);
+s32 sceVshBridge_FD304180(s32 a0) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceUSB_Stor_Ms_driver_56AA41EA(a0);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_BE38F663);
+s32 sceVshBridge_BE38F663(s32 a0, s32 a1) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceUSB_Stor_Ms_driver_18EB011A(a0, a1);
+}
 
 s32 sceVshBridge_D717671A(s32 a0) {
     u32 oldK1;
@@ -1595,7 +1925,13 @@ s32 vshMSAudioInitTrack(s32 a0, s32 a1, s32 a2, s32 a3) {
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 330
-INCLUDE_ASM("nonmatchings/vshbridge", vshMSAudioInitTrack);
+s32 vshMSAudioInitTrack(s32 a0, s32 a1, s32 a2, s32 a3) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMSAudioInitTrack(a0, a1, a2, a3);
+}
 #endif
 
 #if FW_VERSION < 152
@@ -1609,7 +1945,13 @@ s32 vshMSAudioEndTrack(s32 a0) {
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 330
-INCLUDE_ASM("nonmatchings/vshbridge", vshMSAudioEndTrack);
+s32 vshMSAudioEndTrack(s32 a0) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMSAudioEndTrack(a0);
+}
 #endif
 
 #if FW_VERSION < 152
@@ -1623,7 +1965,13 @@ s32 vshMSAudioInitFringe(s32 a0, s32 a1, s32 a2, s32 a3) {
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 330
-INCLUDE_ASM("nonmatchings/vshbridge", vshMSAudioInitFringe);
+s32 vshMSAudioInitFringe(s32 a0, s32 a1, s32 a2, s32 a3) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMSAudioInitFringe(a0, a1, a2, a3);
+}
 #endif
 
 #if FW_VERSION < 152
@@ -1637,7 +1985,13 @@ s32 vshMSAudioDecryptFringe(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 330
-INCLUDE_ASM("nonmatchings/vshbridge", vshMSAudioDecryptFringe);
+s32 vshMSAudioDecryptFringe(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMSAudioDecryptFringe(a0, a1, a2, a3, a4, a5);
+}
 #endif
 
 #if FW_VERSION < 152
@@ -1651,7 +2005,13 @@ s32 vshMSAudioEndFringe(void) {
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 330
-INCLUDE_ASM("nonmatchings/vshbridge", vshMSAudioEndFringe);
+s32 vshMSAudioEndFringe(void) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMSAudioEndFringe();
+}
 #endif
 
 #if FW_VERSION < 152
@@ -1665,13 +2025,31 @@ s32 vshMSAudioDecryptTrack(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 330
-INCLUDE_ASM("nonmatchings/vshbridge", vshMSAudioDecryptTrack);
+s32 vshMSAudioDecryptTrack(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMSAudioDecryptTrack(a0, a1, a2, a3, a4, a5, a6);
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 330
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_B21D7515);
+s32 sceVshBridge_B21D7515(s32 a0, s32 a1) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMSAudio_driver_68EF9696(a0, a1);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", vshMSAudioGetMediaType);
+s32 vshMSAudioGetMediaType(void) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMSAudioGetMediaType();
+}
 #endif
 
 #if FW_VERSION < 152
@@ -1685,7 +2063,13 @@ s32 vshMSAudioInvalidateICV(void) {
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 330
-INCLUDE_ASM("nonmatchings/vshbridge", vshMSAudioInvalidateICV);
+s32 vshMSAudioInvalidateICV(void) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMSAudioInvalidateICV();
+}
 #endif
 
 #if FW_VERSION < 152
@@ -1699,11 +2083,23 @@ s32 vshMSAudioClearMACEntry(s32 a0, s32 a1, s32 a2) {
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 330
-INCLUDE_ASM("nonmatchings/vshbridge", vshMSAudioClearMACEntry);
+s32 vshMSAudioClearMACEntry(s32 a0, s32 a1, s32 a2) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMSAudioClearMACEntry(a0, a1, a2);
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 330
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_61DBA9D5);
+s32 sceVshBridge_61DBA9D5(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMSAudio_driver_2685C036(a0, a1, a2, a3, a4);
+}
 #endif
 
 #if FW_VERSION < 152
@@ -1717,7 +2113,13 @@ s32 vshMSAudioCalculateICVn(s32 a0, s32 a1, s32 a2) {
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 330
-INCLUDE_ASM("nonmatchings/vshbridge", vshMSAudioCalculateICVn);
+s32 vshMSAudioCalculateICVn(s32 a0, s32 a1, s32 a2) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMSAudioCalculateICVn(a0, a1, a2);
+}
 #endif
 
 #if FW_VERSION < 152
@@ -1731,7 +2133,13 @@ s32 vshMSAudioUpdateIBD(void) {
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 330
-INCLUDE_ASM("nonmatchings/vshbridge", vshMSAudioUpdateIBD);
+s32 vshMSAudioUpdateIBD(void) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMSAudioUpdateIBD();
+}
 #endif
 
 #if FW_VERSION < 152
@@ -1745,7 +2153,13 @@ s32 vshMSAudioReadMACList(s32 a0) {
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 330
-INCLUDE_ASM("nonmatchings/vshbridge", vshMSAudioReadMACList);
+s32 vshMSAudioReadMACList(s32 a0) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMSAudioReadMACList(a0);
+}
 #endif
 
 #if FW_VERSION < 152
@@ -1759,7 +2173,13 @@ s32 vshMSAudioGetInitialEKB(s32 a0, s32 a1) {
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 330
-INCLUDE_ASM("nonmatchings/vshbridge", vshMSAudioGetInitialEKB);
+s32 vshMSAudioGetInitialEKB(s32 a0, s32 a1) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMSAudioGetInitialEKB(a0, a1);
+}
 #endif
 
 #if FW_VERSION < 152
@@ -1773,11 +2193,23 @@ s32 vshMSAudioGetICVInfo(s32 a0) {
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 330
-INCLUDE_ASM("nonmatchings/vshbridge", vshMSAudioGetICVInfo);
+s32 vshMSAudioGetICVInfo(s32 a0) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMSAudioGetICVInfo(a0);
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 330
-INCLUDE_ASM("nonmatchings/vshbridge", vshMSAudioGetICVEKBVersion);
+s32 vshMSAudioGetICVEKBVersion(s32 a0, s32 a1) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMSAudioGetICVEKBVersion(a0, a1);
+}
 #endif
 
 #if FW_VERSION < 152
@@ -1915,51 +2347,183 @@ s32 vshMeBootStart(s32 a0) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/vshbridge", vshMgVideoInit);
+s32 vshMgVideoInit(void) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMgVideoInit();
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", vshMgVideoEnd);
+s32 vshMgVideoEnd(void) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMgVideoEnd();
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", vshMgVideoAuth);
+s32 vshMgVideoAuth(s32 a0) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMgVideoAuth(a0);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", vshMgVideoCheckICV);
+s32 vshMgVideoCheckICV(s32 a0, s32 a1, s32 a2, s32 a3) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMgVideoCheckICV(a0, a1, a2, a3);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", vshMgVideoInitMovie);
+s32 vshMgVideoInitMovie(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMgVideoInitMovie(a0, a1, a2, a3, a4, a5);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", vshMgVideoEndMovie);
+s32 vshMgVideoEndMovie(s32 a0) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMgVideoEndMovie(a0);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", vshMgVideoInitTrack);
+s32 vshMgVideoInitTrack(s32 a0, s32 a1) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMgVideoInitTrack(a0, a1);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", vshMgVideoEndTrack);
+s32 vshMgVideoEndTrack(s32 a0) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMgVideoEndTrack(a0);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", vshMgVideoDecryptSample);
+s32 vshMgVideoDecryptSample(s32 a0, s32 a1, s32 a2, s32 a3) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMgVideoDecryptSample(a0, a1, a2, a3);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", vshMgVideoClearMACList);
+s32 vshMgVideoClearMACList(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMgVideoClearMACList(a0, a1, a2, a3, a4, a5);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", vshMgVideoUpdateICV);
+s32 vshMgVideoUpdateICV(s32 a0) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMgVideoUpdateICV(a0);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", vshMgVideoFormatICV);
+s32 vshMgVideoFormatICV(s32 a0) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMgVideoFormatICV(a0);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", vshMgVideoGetLicenseInfo);
+s32 vshMgVideoGetLicenseInfo(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMgVideoGetLicenseInfo(a0, a1, a2, a3, a4);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", vshMgVideoGetDefaultEKB);
+s32 vshMgVideoGetDefaultEKB(s32 a0, s32 a1) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMgVideoGetDefaultEKB(a0, a1);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_990BE92A);
+s32 sceVshBridge_990BE92A(s32 a0, s32 a1, s32 a2) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMgVideo_driver_F7F9279A(a0, a1, a2);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", vshMgVideoNetBindLicense);
+s32 vshMgVideoNetBindLicense(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMgVideoNetBindLicense(a0, a1, a2, a3, a4, a5, a6);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_CE86EF4A);
+s32 sceVshBridge_CE86EF4A(s32 a0) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMgVideo_driver_F80FED94(a0);
+}
 #endif
 
 #if FW_VERSION >= 300 && FW_VERSION < 330
-INCLUDE_ASM("nonmatchings/vshbridge", vshMgVideoCheckGroupID);
+s32 vshMgVideoCheckGroupID(s32 a0, s32 a1) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMgVideoCheckGroupID(a0, a1);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", vshMgVideoFormatGroupID);
+s32 vshMgVideoFormatGroupID(s32 a0) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMgVideoFormatGroupID(a0);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_6D24E79B);
+s32 sceVshBridge_6D24E79B(s32 a0, s32 a1, s32 a2) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMgVideo_driver_2C3149A3(a0, a1, a2);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_F7AE7859);
+s32 sceVshBridge_F7AE7859(s32 a0, s32 a1, s32 a2) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMgVideo_driver_46AF872B(a0, a1, a2);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_03FD7346);
+s32 sceVshBridge_03FD7346(s32 a0, s32 a1, s32 a2) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMgVideo_driver_F56A60EC(a0, a1, a2);
+}
 #endif
 
 #if FW_VERSION < 150
@@ -2132,7 +2696,17 @@ s32 vshKernelLoadExecVSHDiscUpdater(const char *file, void *param) {
 }
 #endif
 
-#if FW_VERSION == 103 || (FW_VERSION >= 152 && FW_VERSION < 330)
+#if FW_VERSION >= 152 && FW_VERSION < 330
+s32 vshKernelLoadExecVSHDiscUpdater(const char *file, void *param) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceKernelLoadExecVSHDiscUpdater(file, param);
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/vshbridge", vshKernelLoadExecVSHDiscUpdater);
 #endif
 
@@ -2146,7 +2720,17 @@ s32 vshKernelLoadExecVSHDisk(const char *file, void *param) {
 }
 #endif
 
-#if FW_VERSION == 103 || (FW_VERSION >= 152 && FW_VERSION < 330)
+#if FW_VERSION >= 152 && FW_VERSION < 330
+s32 vshKernelLoadExecVSHDisk(const char *file, void *param) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceKernelLoadExecVSHDisc(file, param);
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/vshbridge", vshKernelLoadExecVSHDisk);
 #endif
 
@@ -2160,7 +2744,17 @@ s32 vshKernelLoadExecBufferVSHUsbWlan(s32 size, void *buf, void *param) {
 }
 #endif
 
-#if FW_VERSION == 103 || (FW_VERSION >= 152 && FW_VERSION < 330)
+#if FW_VERSION >= 152 && FW_VERSION < 330
+s32 vshKernelLoadExecBufferVSHUsbWlan(s32 size, void *buf, void *param) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceKernelLoadExecBufferVSHUsbWlan(size, buf, param);
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/vshbridge", vshKernelLoadExecBufferVSHUsbWlan);
 #endif
 
@@ -2174,7 +2768,17 @@ s32 vshKernelLoadExecVSHMs1(const char *file, void *param) {
 }
 #endif
 
-#if FW_VERSION == 103 || (FW_VERSION >= 152 && FW_VERSION < 330)
+#if FW_VERSION >= 152 && FW_VERSION < 330
+s32 vshKernelLoadExecVSHMs1(const char *file, void *param) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceKernelLoadExecVSHMs1(file, param);
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/vshbridge", vshKernelLoadExecVSHMs1);
 #endif
 
@@ -2188,7 +2792,17 @@ s32 vshKernelLoadExecVSHMs2(const char *file, void *param) {
 }
 #endif
 
-#if FW_VERSION == 103 || (FW_VERSION >= 152 && FW_VERSION < 330)
+#if FW_VERSION >= 152 && FW_VERSION < 330
+s32 vshKernelLoadExecVSHMs2(const char *file, void *param) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceKernelLoadExecVSHMs2(file, param);
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/vshbridge", vshKernelLoadExecVSHMs2);
 #endif
 
@@ -2202,7 +2816,17 @@ s32 vshKernelLoadExecVSHMs3(const char *file, void *param) {
 }
 #endif
 
-#if FW_VERSION == 103 || (FW_VERSION >= 152 && FW_VERSION < 330)
+#if FW_VERSION >= 152 && FW_VERSION < 330
+s32 vshKernelLoadExecVSHMs3(const char *file, void *param) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceKernelLoadExecVSHMs3(file, param);
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/vshbridge", vshKernelLoadExecVSHMs3);
 #endif
 
@@ -2237,9 +2861,21 @@ s32 vshKernelLoadExecVSHMs2(const char *file, void *param) {
 #endif
 
 #if FW_VERSION >= 300 && FW_VERSION < 330
-INCLUDE_ASM("nonmatchings/vshbridge", vshKernelLoadExecVSHMs4);
+s32 vshKernelLoadExecVSHMs4(s32 a0, s32 a1) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceKernelLoadExecVSHMs4(a0, a1);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", vshKernelLoadExecVSHMs5);
+s32 vshKernelLoadExecVSHMs5(s32 a0, s32 a1) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceKernelLoadExecVSHMs5(a0, a1);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
@@ -2258,7 +2894,17 @@ s32 vshKernelExitVSHVSH(void *param) {
 }
 #endif
 
-#if FW_VERSION == 103 || (FW_VERSION >= 152 && FW_VERSION < 330)
+#if FW_VERSION >= 152 && FW_VERSION < 330
+s32 vshKernelExitVSHVSH(void *param) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceKernelExitVSHVSH(param);
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/vshbridge", vshKernelExitVSHVSH);
 #endif
 
@@ -2289,7 +2935,13 @@ s32 vshKernelLoadExecBufferVSHPlain(s32 size, void *buf, void *param) {
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 330
-INCLUDE_ASM("nonmatchings/vshbridge", vshKernelDipswSet);
+s32 vshKernelDipswSet(s32 a0) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceKernelDipswSet(a0);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
@@ -2299,7 +2951,13 @@ s32 vshKernelDipswSet(s32 a0) {
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 330
-INCLUDE_ASM("nonmatchings/vshbridge", vshKernelDipswClear);
+s32 vshKernelDipswClear(s32 a0) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceKernelDipswClear(a0);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
@@ -2308,7 +2966,17 @@ s32 vshKernelDipswClear(s32 a0) {
 }
 #endif
 
-#if FW_VERSION == 103 || (FW_VERSION >= 152 && FW_VERSION < 330)
+#if FW_VERSION >= 152 && FW_VERSION < 330
+s32 vshKernelLoadExecVSHDiscDebug(s32 a0, s32 a1) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceKernelLoadExecVSHDiscDebug(a0, a1);
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/vshbridge", vshKernelLoadExecVSHDiscDebug);
 #endif
 
@@ -2318,7 +2986,17 @@ s32 vshKernelLoadExecVSHDiscDebug(s32 a0, s32 a1) {
 }
 #endif
 
-#if FW_VERSION == 103 || (FW_VERSION >= 152 && FW_VERSION < 330)
+#if FW_VERSION == 152 || (FW_VERSION >= 250 && FW_VERSION < 330)
+s32 vshKernelLoadExecBufferVSHUsbWlanDebug(s32 a0, s32 a1, s32 a2) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceKernelLoadExecBufferVSHUsbWlanDebug(a0, a1, a2);
+}
+#endif
+
+#if FW_VERSION == 103 || FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/vshbridge", vshKernelLoadExecBufferVSHUsbWlanDebug);
 #endif
 
@@ -2439,13 +3117,37 @@ INCLUDE_ASM("nonmatchings/vshbridge", vshReceivePowerCallback);
 #endif
 
 #if FW_VERSION >= 310 && FW_VERSION < 330
-INCLUDE_ASM("nonmatchings/vshbridge", vshUsbstorMsRegisterEventFlag);
+s32 vshUsbstorMsRegisterEventFlag(s32 a0) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceUsbstorMsRegisterEventFlag(a0);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", vshUsbstorMsUnregisterEventFlag);
+s32 vshUsbstorMsUnregisterEventFlag(s32 a0) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceUsbstorMsUnregisterEventFlag(a0);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", vshUsbstorMsGetApInfo);
+s32 vshUsbstorMsGetApInfo(s32 a0) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceUsbstorMsGetApInfo(a0);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", vshUsbstorMsNotifyEventDone);
+s32 vshUsbstorMsNotifyEventDone(s32 a0, s32 a1) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceUsbstorMsNotifyEventDone(a0, a1);
+}
 
 s32 sceVshBridge_D5F482CB(s32 a0) {
     u32 oldK1;
