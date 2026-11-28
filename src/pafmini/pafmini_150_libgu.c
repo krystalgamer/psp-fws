@@ -1,5 +1,6 @@
 /* compiler[150]: 1.5.1 */
 /* cflags[150]: -O2 */
+/* SDK libgu.o (psp-gcc 1.5.1.internal), after psp-compiler-ground decomp_src/psp184/spaceinvaders/libgu.c */
 #include "common.h"
 
 #if FW_VERSION == 150
