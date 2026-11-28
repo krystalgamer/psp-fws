@@ -24,11 +24,11 @@ s32 module_stop(void) {
 
 #if FW_VERSION < 350
 void func_0000015C(s32 arg0) {
-    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_00002238);
+    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_00002238));
 }
 #else
 void func_0000015C(s32 arg0) {
-    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_000029B0);
+    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_000029B0));
 }
 
 INCLUDE_RODATA("nonmatchings/music_plugin", D_0000253C);
@@ -92,7 +92,7 @@ INCLUDE_ASM("nonmatchings/music_plugin", func_00000180);
 void func_00000318(void) {
     s32 temp_v0;
 
-    temp_v0 = _ZN3paf4View4FindEPKc(&D_0005AF74);
+    temp_v0 = ((s32) paf::View::Find((char const*) (&D_0005AF74)));
     if (temp_v0 != 0) {
         _ZN3paf4View6UnloadEPS0_PFvPKcE(temp_v0, 0);
     }
@@ -203,7 +203,7 @@ INCLUDE_RODATA("nonmatchings/music_plugin", D_0008BCC0);
 INCLUDE_ASM("nonmatchings/music_plugin", func_00000C6C);
 
 void func_00000EEC(void) {
-    _ZN3vsh12BusyIcon_DecEv();
+    vsh::BusyIcon_Dec();
 }
 
 void func_00000F08(void) {
@@ -213,8 +213,8 @@ void func_00000F08(void) {
 void func_00000F24(s32 arg0) {
     void *temp_v0;
 
-    _ZN3vsh12BusyIcon_DecEv();
-    temp_v0 = _ZNK3paf4View12GetInterfaceEi(arg0, 1);
+    vsh::BusyIcon_Dec();
+    temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
     if (temp_v0 != NULL) {
         M2C_FIELD(temp_v0, M2C_UNK (**)(M2C_UNK *, M2C_UNK), 4)(&func_00000FC8, 0);
     }
@@ -228,9 +228,9 @@ void func_00001000(void) {
     s32 temp_v0;
     void *temp_v0_2;
 
-    temp_v0 = _ZN3paf4View4FindEPKc(&D_0005AF74);
+    temp_v0 = ((s32) paf::View::Find((char const*) (&D_0005AF74)));
     if (temp_v0 != 0) {
-        temp_v0_2 = _ZNK3paf4View12GetInterfaceEi(temp_v0, 1);
+        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
         if (temp_v0_2 != NULL) {
             M2C_FIELD(temp_v0_2, M2C_UNK (**)(), 0xC)();
         }
@@ -337,7 +337,7 @@ INCLUDE_ASM("nonmatchings/music_plugin", func_00000318);
 void func_00000318(void) {
     s32 temp_v0;
 
-    temp_v0 = _ZN3paf4View4FindEPKc(&D_0000206C);
+    temp_v0 = ((s32) paf::View::Find((char const*) (&D_0000206C)));
     if (temp_v0 != 0) {
         _ZN3paf4View6UnloadEPS0_PFvPKcE(temp_v0, func_00000F04);
     }
@@ -348,7 +348,7 @@ void func_00000318(void) {
 void func_00000318(void) {
     s32 temp_v0;
 
-    temp_v0 = _ZN3paf4View4FindEPKc(&D_0000206C);
+    temp_v0 = ((s32) paf::View::Find((char const*) (&D_0000206C)));
     if (temp_v0 != 0) {
         _ZN3paf4View6UnloadEPS0_PFvPKcE(temp_v0, 0);
     }
@@ -463,7 +463,7 @@ INCLUDE_ASM("nonmatchings/music_plugin", func_00000F04);
 void func_00000F04(void) {
     s32 temp_v0;
 
-    temp_v0 = _ZN3paf4View4FindEPKc(&D_000027FC);
+    temp_v0 = ((s32) paf::View::Find((char const*) (&D_000027FC)));
     if (temp_v0 != 0) {
         _ZN3paf4View6UnloadEPS0_PFvPKcE(temp_v0, NULL);
     }
@@ -474,7 +474,7 @@ void func_00000F04(void) {
 void func_00000F04(void) {
     s32 temp_v0;
 
-    temp_v0 = _ZN3paf4View4FindEPKc(&D_000027FC);
+    temp_v0 = ((s32) paf::View::Find((char const*) (&D_000027FC)));
     if (temp_v0 != 0) {
         _ZN3paf4View6UnloadEPS0_PFvPKcE(temp_v0, 0);
     }
@@ -487,7 +487,7 @@ INCLUDE_ASM("nonmatchings/music_plugin", func_00001000);
 void func_00001000(void) {
     s32 temp_v0;
 
-    temp_v0 = _ZN3paf4View4FindEPKc(&D_000027FC);
+    temp_v0 = ((s32) paf::View::Find((char const*) (&D_000027FC)));
     if (temp_v0 != 0) {
         _ZN3paf4View6UnloadEPS0_PFvPKcE(temp_v0, func_00000F20);
     }
@@ -496,7 +496,7 @@ void func_00001000(void) {
 
 #if FW_VERSION == 282
 void func_00000F04(void) {
-    _ZN3vsh12BusyIcon_DecEv();
+    vsh::BusyIcon_Dec();
 }
 #endif
 
@@ -512,7 +512,7 @@ INCLUDE_ASM("nonmatchings/music_plugin", func_00001074);
 void func_00001074(void) {
     s32 temp_v0;
 
-    temp_v0 = _ZN3paf4View4FindEPKc(&D_000027FC);
+    temp_v0 = ((s32) paf::View::Find((char const*) (&D_000027FC)));
     if (temp_v0 != 0) {
         _ZN3paf4View6UnloadEPS0_PFvPKcE(temp_v0, func_00001140);
     }
@@ -535,8 +535,8 @@ INCLUDE_ASM("nonmatchings/music_plugin", func_00001174);
 void func_00000F3C(s32 arg0) {
     struct Unk_func_00000F3C_temp_v0 *temp_v0;
 
-    _ZN3vsh12BusyIcon_DecEv();
-    temp_v0 = _ZNK3paf4View12GetInterfaceEi(arg0, 1);
+    vsh::BusyIcon_Dec();
+    temp_v0 = ((void *) ((paf::View *) (arg0))->paf::View::GetInterface(1));
     if (temp_v0 != NULL) {
         temp_v0->unk4(&func_00000FF8, 0);
     }
@@ -1570,14 +1570,14 @@ void func_00009B40(s32 arg0) {
     void **temp_v0;
     void **temp_v0_2;
 
-    temp_v0 = _ZN3paf8PhWidget9FindChildEPKci(arg0, &D_0005C2D8, 0);
+    temp_v0 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) (&D_0005C2D8), 0));
     M2C_FIELD(temp_v0, s8 *, 0x1FE) = 1;
     M2C_FIELD(temp_v0, s8 *, 0x1FF) = 1;
-    _ZN3paf8PhWidget13UpdateCamerasEv(temp_v0);
-    temp_v0_2 = _ZN3paf8PhWidget9FindChildEPKci(arg0, &D_0005C2F0, 0);
+    ((paf::PhWidget *) (temp_v0))->paf::PhWidget::UpdateCameras();
+    temp_v0_2 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) (&D_0005C2F0), 0));
     M2C_FIELD(temp_v0_2, s8 *, 0x1FE) = 0;
     M2C_FIELD(temp_v0_2, s8 *, 0x1FF) = 0;
-    _ZN3paf8PhWidget13UpdateCamerasEv(temp_v0_2);
+    ((paf::PhWidget *) (temp_v0_2))->paf::PhWidget::UpdateCameras();
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin", func_00009BA8);
@@ -2374,11 +2374,11 @@ INCLUDE_ASM("nonmatchings/music_plugin", func_0001421C);
 INCLUDE_ASM("nonmatchings/music_plugin", func_00014300);
 
 void func_0001450C(void) {
-    D_00061FBC = _ZN3vsh10FixedAlloc4LockEPKc(_ZN3vsh10FixedAlloc8InstanceEv(), D_00061588);
+    D_00061FBC = ((s32) ((vsh::FixedAlloc *) (((s32) vsh::FixedAlloc::Instance())))->vsh::FixedAlloc::Lock((char const*) (D_00061588)));
 }
 
 void func_00014540(void) {
-    _ZN3vsh10FixedAlloc6UnlockEPKc(_ZN3vsh10FixedAlloc8InstanceEv(), D_00061588);
+    ((vsh::FixedAlloc *) (((s32) vsh::FixedAlloc::Instance())))->vsh::FixedAlloc::Unlock((char const*) (D_00061588));
 }
 #endif
 
@@ -3278,7 +3278,7 @@ void func_000191B4(s32 **arg0) {
 
 void func_000191C4(s32 **arg0) {
     *arg0 = &D_0005CE78;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -3403,7 +3403,7 @@ void func_00019788(s32 **arg0) {
     *arg0 = &D_0005CE98;
     func_0001992C();
     func_00019AEC((s32) ((u8 *) arg0 + 0x808));
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin", func_000197C8);
@@ -3637,7 +3637,7 @@ void _ZN14Class_0005CF48D0Ev(s32 **arg0) {
     func_0001AE14((s32) ((u8 *) arg0 + 0x6C));
     func_0001ADC4((s32) ((u8 *) arg0 + 0x5C));
     _ZN14Class_0005CF20D2Ev((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -3936,7 +3936,7 @@ INCLUDE_ASM("nonmatchings/music_plugin", func_0000B1C8);
 void func_0001BC1C(s32 **arg0) {
     *arg0 = &D_0005D078;
     func_0001BCE8();
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
@@ -3987,7 +3987,7 @@ void func_0001BC8C(s32 **arg0) {
     *arg0 = &D_0005D078;
     func_0001BCE8();
     func_0001D1B0((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -4894,7 +4894,7 @@ void func_0001E2C4(s32 **arg0) {
     func_0002D928((u8 *) arg0 + 0x1C);
     func_0002DBE4((u8 *) arg0 + 0x14);
     func_0002D928((u8 *) arg0 + 0xC);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 

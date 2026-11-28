@@ -3065,7 +3065,7 @@ s32 func_000562F8(void *arg0) {
 }
 #endif
 
-#if (FW_VERSION >= 103 && FW_VERSION < 152) || (FW_VERSION >= 201 && FW_VERSION < 260)
+#if FW_VERSION >= 103 && FW_VERSION < 260
 s32 func_00056308(s32 arg0) {
     return arg0 + 0x2000C;
 }
@@ -3081,12 +3081,6 @@ s32 func_00056308(s32 arg0) {
 INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_00058FF4);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_000590E4);
-#endif
-
-#if FW_VERSION == 152
-s32 func_00056308(s32 arg0) {
-    return arg0 + 0x2000C;
-}
 #endif
 
 #if FW_VERSION == 150

@@ -574,7 +574,7 @@ void func_0004753C(M2C_UNK **arg0) {
 void func_00047564(s32 **arg0) {
     *arg0 = &D_0005FD60;
     func_00055FF4((s32) ((u8 *) arg0 + 4));
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 void func_000475A0(s32 arg0) {

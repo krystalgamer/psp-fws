@@ -245,7 +245,7 @@ s32 func_00021094(s32 *arg0, s32 arg1) {
 
 s32 func_000210E0(s32 arg0) {
     if (arg0 != 0) {
-        _ZdaPv(arg0);
+        operator delete[]((void *) (arg0));
     }
     return 0;
 }

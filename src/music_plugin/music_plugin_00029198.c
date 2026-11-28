@@ -1719,7 +1719,7 @@ void func_0002A9C4(s32 **arg0) {
 void func_0002A9EC(s32 **arg0) {
     *arg0 = &D_0005DE90;
     _ZN14Class_00062E20D2Ev((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -1727,7 +1727,7 @@ void func_0002A9EC(s32 **arg0) {
 void func_0002A9EC(s32 **arg0) {
     *arg0 = &D_0005DE90;
     func_000324DC((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -1940,7 +1940,7 @@ void _ZN14Class_0005DFF8D1Ev(s32 **arg0) {
 void _ZN14Class_0005DFF8D0Ev(s32 **arg0) {
     *arg0 = &D_0005DFF8;
     func_0002C878();
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002C878);
@@ -2093,7 +2093,7 @@ void func_0002CC78(s32 **arg0) {
 void func_0002CC78(s32 **arg0) {
     *arg0 = &D_00088100;
     func_0003B8D8((s32) arg0);
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0003BCDC);
@@ -2114,7 +2114,7 @@ void func_0002CCB0(s32 **arg0) {
     *arg0 = &D_0005E038;
     func_0002CD64((s32) arg0);
     func_0002CF3C((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -2213,7 +2213,7 @@ void func_0002D840(s32 **arg0) {
 
 void func_0002D850(s32 **arg0) {
     *arg0 = &D_0005E078;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -3080,7 +3080,7 @@ void func_0002D928(void *arg0) {
 void func_0002D950(s32 **arg0) {
     M2C_FIELD(arg0, s32 **, 0) = &D_0005E088;
     sceKernelDeleteEventFlag(M2C_FIELD(arg0, s32 *, 4));
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002D98C);
@@ -3132,7 +3132,7 @@ void func_0002DBE4(void *arg0) {
 void func_0002DC0C(s32 **arg0) {
     M2C_FIELD(arg0, s32 **, 0) = &D_0005E098;
     sceKernelDeleteSema(M2C_FIELD(arg0, s32 *, 4));
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 s32 func_0002DC48(s32 arg0) {
@@ -3660,7 +3660,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00031F24);
 void func_00031F24(s32 **arg0) {
     *arg0 = &D_0005E528;
     _ZN14Class_0005F628D2Ev();
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -3706,7 +3706,7 @@ void func_00032034(s32 **arg0) {
 void func_0003205C(s32 **arg0) {
     *arg0 = &D_0005E538;
     func_0003234C((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -3760,7 +3760,7 @@ void func_0003266C(void *arg0) {
     func_0003245C();
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0005E618;
     M2C_FIELD(arg0, s32 *, 0x80) = 1;
-    temp_s1 = _Znwj(4);
+    temp_s1 = ((s32 *) operator new((unsigned int) (4)));
     temp_v0 = sceKernelCreateSema(&D_0005E5A8, 0x100U, 1, 1, NULL);
     if (temp_v0 > 0) {
         *temp_s1 = temp_v0;
@@ -3778,7 +3778,7 @@ void func_0003266C(void *arg0) {
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0005E618;
     M2C_FIELD(arg0, s32 *, 0x84) = 1;
     M2C_FIELD(arg0, s32 *, 0x8C) = 0;
-    temp_s1 = _Znwj(4);
+    temp_s1 = ((s32 *) operator new((unsigned int) (4)));
     temp_v0 = sceKernelCreateSema(&D_0005E5A8, 0x100U, 1, 1, NULL);
     if (temp_v0 > 0) {
         *temp_s1 = temp_v0;
@@ -3833,7 +3833,7 @@ void func_00032708(s32 **arg0) {
 void func_00032730(s32 **arg0) {
     *arg0 = &D_0005E618;
     func_00034C9C((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -3841,7 +3841,7 @@ void func_00032730(s32 **arg0) {
 void func_00032730(s32 **arg0) {
     *arg0 = &D_0005E618;
     func_0003495C((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -3849,7 +3849,7 @@ void func_00032730(s32 **arg0) {
 void func_00032730(s32 **arg0) {
     *arg0 = &D_0005E618;
     func_000324DC((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -4157,7 +4157,7 @@ void _ZN14Class_0005E718D0Ev(s32 **arg0) {
     *arg0 = &D_0005E718;
     func_00035B00((s32) arg0);
     func_00035C84((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00035A8C);

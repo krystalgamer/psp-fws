@@ -12,6 +12,22 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
+extern "C++" {
+namespace vsh {
+    int BusyIcon_Dec();
+}
+}
+namespace vsh {
+class FixedAlloc {
+public:
+    int Lock(char const*);
+    int Unlock(char const*);
+    static int Instance();
+};
+}
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_0005CDA0 (vptr D_0005CDA0) */
 class Class_0005CDA0 : public paf::PhWidget {
 public:
@@ -1155,6 +1171,7 @@ typedef struct Class_0008D218 Class_0008D218;
 typedef struct Class_00090590 Class_00090590;
 typedef struct Class_00091740 Class_00091740;
 typedef struct Class_00093028 Class_00093028;
+typedef struct FixedAlloc FixedAlloc;
 struct Class_0005CDA0 {
     void *vptr;
 };
@@ -1525,6 +1542,9 @@ struct Class_00091740 {
     void *vptr;
 };
 struct Class_00093028 {
+    void *vptr;
+};
+struct FixedAlloc {
     void *vptr;
 };
 #endif
@@ -1957,23 +1977,11 @@ s32 _ZN14Class_0008C158D2Ev(s32);
 s32 _ZN14Class_0008C168D2Ev(s32);
 s32 _ZN14Class_0008D218D2Ev(s32);
 s32 _ZN14Class_00090590C2Ev(void);
-s32 _ZN3paf4View4FindEPKc(M2C_UNK *);
 M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(s32, M2C_UNK);
 M2C_UNK _ZN3paf4View8PageOpenEPKcii(s32, M2C_UNK *, M2C_UNK, M2C_UNK);
-s32 _ZN3paf6Module12SetInterfaceEiPv(s32, s32, s32);
-M2C_UNK _ZN3paf8PhWidget13UpdateCamerasEv(void **);
-void **_ZN3paf8PhWidget9FindChildEPKci(s32, M2C_UNK *, M2C_UNK);
 M2C_UNK _ZN3paf8PhWidgetD2Ev(void *self);
 s32 _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(s32, s32, s32, s32);
-s32 _ZN3vsh10FixedAlloc4LockEPKc(s32, s32);
-M2C_UNK _ZN3vsh10FixedAlloc6UnlockEPKc(s32, s32);
-s32 _ZN3vsh10FixedAlloc8InstanceEv(void);
-M2C_UNK _ZN3vsh12BusyIcon_DecEv(void);
-void *_ZNK3paf4View12GetInterfaceEi(s32, M2C_UNK);
-M2C_UNK _ZdaPv(void *);
-M2C_UNK _ZdlPv(M2C_UNK **);
 s32 _Znaj(s32, s32);
-s32 *_Znwj(M2C_UNK);
 M2C_UNK func_00000000(...);
 void func_0000015C(s32 arg0);
 void func_00000318(void);

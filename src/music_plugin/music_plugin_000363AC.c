@@ -1094,7 +1094,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_0003E9D4);
 void func_0003E9FC(s32 **arg0) {
     *arg0 = &D_0005F7B8;
     func_0003EAF4((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_0003EA34);
@@ -1162,7 +1162,7 @@ void func_0003F3E4(void *arg0, s32 arg1) {
     s32 temp_v0;
 
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0005F860;
-    temp_v0 = _Znwj(0x4184);
+    temp_v0 = ((s32 *) operator new((unsigned int) (0x4184)));
     func_000402E0(temp_v0, arg1);
     M2C_FIELD(arg0, s32 *, 4) = temp_v0;
 }

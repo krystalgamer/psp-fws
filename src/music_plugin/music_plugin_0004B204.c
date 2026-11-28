@@ -260,7 +260,7 @@ void func_0004CEFC(M2C_UNK **arg0) {
 void func_0004CF24(s32 **arg0) {
     *arg0 = &D_00060948;
     func_00001290((s32) ((u8 *) arg0 + 0x4050));
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004CF60);
