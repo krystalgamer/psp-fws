@@ -917,7 +917,7 @@ void sceGuTexFilter(int min, int mag)
 
 INCLUDE_ASM("nonmatchings/pafmini_201_libgu", sceGuTexFunc);
 
-void func_000E3D4C(unsigned int color)
+void sceGuTexEnvColor(unsigned int color)
 {
 	send_commandi(202, color & 0xffffff);
 }

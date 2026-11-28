@@ -6966,7 +6966,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0001F660);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0001F6B0);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0001F6BC);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sceGuCallMode);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0001F6C8);
 
@@ -6986,7 +6986,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0001FE54);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0001FEA4);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0001FED4);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sceGuGetAllStatus);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0001FEE0);
 
@@ -9001,7 +9001,7 @@ void func_00041178(void) {
 #endif
 
 #if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00041198);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sceGmoModelSetMemoryManager);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000411DC);
 

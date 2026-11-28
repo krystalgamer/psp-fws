@@ -108,7 +108,7 @@ int sceGeUnsetCallback(int cbid);
 int sceKernelDeleteEventFlag(int evid);
 int sceGeContinue(void);
 void sceGuDepthRange(int near, int far);
-void func_000446CC(int mode, unsigned int color);
+void sceGuMaterial(int mode, unsigned int color);
 
 extern unsigned int *p_bbox[32];
 
@@ -135,7 +135,7 @@ int sceDisplaySetFrameBuf(void *topaddr, int bufferwidth, int pixelformat, int s
 extern const unsigned int D_0004CCB8[8];
 extern const unsigned int D_0004CCD8[8];
 extern const unsigned int D_0004CCF8[8];
-void func_000450F0(void);
+void sceGuTexFlush(void);
 int func_000418A0(int val);
 
 extern int gu_init;
@@ -147,9 +147,9 @@ extern const GuDitherInit D_00195144;
 int sceGeSetCallback(void *cb);
 void *sceGeEdramGetAddr(void);
 int sceKernelCreateEventFlag(const char *name, int attr, int bits, void *opt);
-void func_00041F38(const int *matrix);
-void func_00044584(int a0, int a1);
-void func_0004469C(int a0);
+void sceGuSetDither(const int *matrix);
+void sceGuPatchDivide(int a0, int a1);
+void sceGuColorMaterial(int a0);
 
 static __inline__ void send_commandi_stall(int cmd, int argument)
 {
@@ -157,8 +157,8 @@ static __inline__ void send_commandi_stall(int cmd, int argument)
 	if (!D_0007AB3C && !D_0007AA88)
 		sceGeListUpdateStallAddr(D_0007AA34[0], D_0007AA84->current);
 }
-void func_00044824(float power);
-void func_00045068(float u, float v);
+void sceGuSpecular(float power);
+void sceGuTexScale(float u, float v);
 extern const float D_00195264;
 
 
@@ -237,7 +237,7 @@ typedef struct {
 
 
 
-void func_00044150(void *zbp, int frame_width);
+void sceGuDepthBuffer(void *zbp, int frame_width);
 
 
 
@@ -247,7 +247,7 @@ void func_00044150(void *zbp, int frame_width);
 
 
 
-void func_000445BC(int prim);
+void sceGuPatchPrim(int prim);
 
 
 
@@ -388,17 +388,17 @@ void func_000418C8(void)
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_libgu", func_00041AA0);
 
-void func_00041BCC(int cmd, float argument)
+void sceGuSendCommandf(int cmd, float argument)
 {
 	send_commandf(cmd, argument);
 }
 
-void func_00041BF8(int cmd, int argument)
+void sceGuSendCommandi(int cmd, int argument)
 {
 	send_commandi(cmd, argument);
 }
 
-void *func_00041C28(int size)
+void *sceGuGetMemory(int size)
 {
 	unsigned int *orig_ptr = D_0007AA84->current;
 	unsigned int *new_ptr = orig_ptr + (size + 3) / 4 + 2;
@@ -445,7 +445,7 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_libgu", D_0004CE8C);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_libgu", func_00041D88);
 
-void func_00041F38(const int *matrix)
+void sceGuSetDither(const int *matrix)
 {
 	unsigned int dither[4];
 
@@ -485,7 +485,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_libgu", func_00042D1C);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_libgu", func_00042D28);
 
-void func_00042DB8(int type, const ScePspFMatrix4 *matrix)
+void sceGuSetMatrix(int type, const ScePspFMatrix4 *matrix)
 {
 	const float *fmatrix = (const float *)matrix;
 
@@ -521,7 +521,7 @@ void func_00042DB8(int type, const ScePspFMatrix4 *matrix)
 	}
 }
 
-void func_00043130(int prim, int vtype, int count, const void *indices, const void *vertices)
+void sceGuDrawArray(int prim, int vtype, int count, const void *indices, const void *vertices)
 {
 	if (vtype)
 		send_commandi(18, vtype);
@@ -538,7 +538,7 @@ void func_00043130(int prim, int vtype, int count, const void *indices, const vo
 		sceGeListUpdateStallAddr(D_0007AA34[0], D_0007AA84->current);
 }
 
-void func_00043240(int prim, int vtype, int count, int n, const void *indices, const void *vertices)
+void sceGuDrawArrayN(int prim, int vtype, int count, int n, const void *indices, const void *vertices)
 {
 	if (vtype)
 		send_commandi(18, vtype);
@@ -560,7 +560,7 @@ void func_00043240(int prim, int vtype, int count, int n, const void *indices, c
 	send_commandi_stall(4, prim);
 }
 
-void func_000433B4(int vtype, int ucount, int vcount, const void *indices, const void *vertices)
+void sceGuDrawBezier(int vtype, int ucount, int vcount, const void *indices, const void *vertices)
 {
 	if (vtype)
 		send_commandi(18, vtype);
@@ -577,7 +577,7 @@ void func_000433B4(int vtype, int ucount, int vcount, const void *indices, const
 		sceGeListUpdateStallAddr(D_0007AA34[0], D_0007AA84->current);
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_libgu", func_000434C4);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_libgu", sceGuDrawSpline);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_libgu", func_000436F4);
 
@@ -585,7 +585,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_libgu", func_00043788);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_libgu", func_00043BA4);
 
-void func_00043BD8(int psm, int sx, int sy, int width, int height, int srcw, void *src, int dx, int dy, int destw, void *dest)
+void sceGuCopyImage(int psm, int sx, int sy, int width, int height, int srcw, void *src, int dx, int dy, int destw, void *dest)
 {
 	int is32 = (psm ^ 0x03) ? 0 : 1;
 
@@ -607,7 +607,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_libgu", func_00043D34);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_libgu", func_00043D5C);
 
-void func_00044000(int psm, void *fbp, int frame_width)
+void sceGuDrawBuffer(int psm, void *fbp, int frame_width)
 {
 	GuDrawBuffer *fb = &D_0007AA9C;
 
@@ -623,14 +623,14 @@ void func_00044000(int psm, void *fbp, int frame_width)
 	send_commandi(159, ((*(unsigned int *)&fb->depth_buffer & 0xff000000) >> 8) | fb->depth_width);
 }
 
-void func_000440EC(int psm, void *fbp, int frame_width)
+void sceGuDrawBufferList(int psm, void *fbp, int frame_width)
 {
 	send_commandi(210, psm);
 	send_commandi(156, ((unsigned int)fbp) & 0xffffff);
 	send_commandi(157, ((((unsigned int)fbp) & 0xff000000) >> 8) | frame_width);
 }
 
-void func_00044150(void *zbp, int frame_width)
+void sceGuDepthBuffer(void *zbp, int frame_width)
 {
 	D_0007AA9C.depth_buffer = zbp;
 	if (!D_0007AA9C.depth_width)
@@ -641,7 +641,7 @@ void func_00044150(void *zbp, int frame_width)
 	send_commandi(159, (((*(unsigned int *)&D_0007AA9C.depth_buffer) & 0xff000000) >> 8) | D_0007AA9C.depth_width);
 }
 
-void func_000441D4(int width, int height, void *dbp, int frame_width)
+void sceGuDispBuffer(int width, int height, void *dbp, int frame_width)
 {
 	D_0007AA9C.width = width;
 	D_0007AA9C.height = height;
@@ -655,7 +655,7 @@ void func_000441D4(int width, int height, void *dbp, int frame_width)
 		sceDisplaySetFrameBuf((char *)D_0007AA3C + (unsigned int)D_0007AA9C.disp_buffer, frame_width, D_0007AA9C.pixel_size, 1);
 }
 
-int func_0004427C(int state)
+int sceGuDisplay(int state)
 {
 	int old;
 	GuDrawBuffer *fb = &D_0007AA9C;
@@ -669,7 +669,7 @@ int func_0004427C(int state)
 	return old;
 }
 
-void *func_000442E4(void)
+void *sceGuSwapBuffers(void)
 {
 	void *temp;
 
@@ -683,7 +683,7 @@ void *func_000442E4(void)
 	return D_0007AA9C.frame_buffer;
 }
 
-void func_00044368(int cx, int cy, int width, int height)
+void sceGuViewport(int cx, int cy, int width, int height)
 {
 	send_commandf(66, (float)(width / 2));
 	send_commandf(67, (float)((-height) / 2));
@@ -695,18 +695,18 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_libgu", func_00044410);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_libgu", func_000444F0);
 
-void func_00044538(unsigned int x, unsigned int y)
+void sceGuOffset(unsigned int x, unsigned int y)
 {
 	send_commandi(76, x << 4);
 	send_commandi(77, y << 4);
 }
 
-void func_00044584(int ulevel, int vlevel)
+void sceGuPatchDivide(int ulevel, int vlevel)
 {
 	send_commandi(54, ((vlevel << 8) | ulevel));
 }
 
-void func_000445BC(int prim)
+void sceGuPatchPrim(int prim)
 {
 	if (prim == 4)
 		send_commandi(55, 0);
@@ -716,23 +716,23 @@ void func_000445BC(int prim)
 		send_commandi(55, 2);
 }
 
-void func_00044634(unsigned int color)
+void sceGuAmbient(unsigned int color)
 {
 	send_commandi(92, color & 0xffffff);
 	send_commandi(93, color >> 24);
 }
 
-void func_0004467C(unsigned int color)
+void sceGuColor(unsigned int color)
 {
-	func_000446CC(7, color);
+	sceGuMaterial(7, color);
 }
 
-void func_0004469C(int components)
+void sceGuColorMaterial(int components)
 {
 	send_commandi(83, components);
 }
 
-void func_000446CC(int mode, unsigned int color)
+void sceGuMaterial(int mode, unsigned int color)
 {
 	if (mode & 0x01) {
 		send_commandi(85, color & 0xffffff);
@@ -744,13 +744,13 @@ void func_000446CC(int mode, unsigned int color)
 		send_commandi(87, color & 0xffffff);
 }
 
-void func_00044778(unsigned int color)
+void sceGuAmbientColor(unsigned int color)
 {
 	send_commandi(85, color & 0xffffff);
 	send_commandi(88, color >> 24);
 }
 
-void func_000447C0(unsigned int emissive, unsigned int ambient, unsigned int diffuse, unsigned int specular)
+void sceGuModelColor(unsigned int emissive, unsigned int ambient, unsigned int diffuse, unsigned int specular)
 {
 	send_commandi(84, emissive & 0xffffff);
 	send_commandi(86, diffuse & 0xffffff);
@@ -758,14 +758,14 @@ void func_000447C0(unsigned int emissive, unsigned int ambient, unsigned int dif
 	send_commandi(87, specular & 0xffffff);
 }
 
-void func_00044824(float power)
+void sceGuSpecular(float power)
 {
 	send_commandf(91, power);
 }
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_libgu", func_00044850);
 
-void func_000448C0(int mode)
+void sceGuShadeModel(int mode)
 {
 	switch (mode) {
 	case 1:
@@ -777,16 +777,16 @@ void func_000448C0(int mode)
 	}
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_libgu", func_0004490C);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_libgu", sceGuLight);
 
-void func_000449BC(int mode)
+void sceGuLightMode(int mode)
 {
 	send_commandi(94, mode & 1);
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_libgu", func_000449E4);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_libgu", sceGuLightAtt);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_libgu", func_00044A58);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_libgu", sceGuLightSpot);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_libgu", func_00044AFC);
 
@@ -794,95 +794,95 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_libgu", func_00044C18);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_libgu", func_00044C70);
 
-void func_00044CFC(int min, int mag)
+void sceGuTexFilter(int min, int mag)
 {
 	send_commandi(198, ((mag << 8) | min));
 }
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_libgu", func_00044D34);
 
-void func_00044D98(int color)
+void sceGuTexEnvColor(int color)
 {
 	send_commandi(202, color);
 }
 
-void func_00044DC8(int u, int v)
+void sceGuTexWrap(int u, int v)
 {
 	send_commandi(199, ((v << 8) | u));
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_libgu", func_00044E00);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_libgu", sceGuTexLevelMode);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_libgu", func_00044E60);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_libgu", func_00044EE4);
 
-void func_00044F48(void)
+void sceGuTexSync(void)
 {
 	send_commandi(204, 0x000000);
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_libgu", func_00044F68);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_libgu", sceGuTexImage);
 
-void func_00045068(float u, float v)
+void sceGuTexScale(float u, float v)
 {
 	send_commandf(72, u);
 	send_commandf(73, v);
 }
 
-void func_000450AC(float u, float v)
+void sceGuTexOffset(float u, float v)
 {
 	send_commandf(74, u);
 	send_commandf(75, v);
 }
 
-void func_000450F0(void)
+void sceGuTexFlush(void)
 {
 	send_commandi(203, 0x000000);
 }
 
-void func_00045110(float slope)
+void sceGuTexSlope(float slope)
 {
 	send_commandf(208, slope);
 }
 
-void func_0004513C(int cpsm, int shift, int mask, int a3)
+void sceGuClutMode(int cpsm, int shift, int mask, int a3)
 {
 	send_commandi(197, ((a3 << 0x10) | (mask << 8) | (shift * 4) | cpsm));
 }
 
-void func_00045184(int num_blocks, const void *cbp)
+void sceGuClutLoad(int num_blocks, const void *cbp)
 {
 	send_commandi(176, ((unsigned int)cbp) & 0xffffff);
 	send_commandi(177, (((unsigned int)cbp) >> 8) & 0xf0000);
 	send_commandi(196, num_blocks);
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_libgu", func_000451E4);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_libgu", sceGuFog);
 
-void func_00045264(int func, unsigned int color, unsigned int mask)
+void sceGuColorFunc(int func, unsigned int color, unsigned int mask)
 {
 	send_commandi(216, func & 0x03);
 	send_commandi(217, color);
 	send_commandi(218, mask);
 }
 
-void func_000452B8(int a0, int a1, int a2)
+void sceGuAlphaFunc(int a0, int a1, int a2)
 {
 	send_commandi(219, (((a2 & 0xFF) << 0x10) | ((a1 & 0xFF) << 8) | a0));
 }
 
-void func_00045300(int function)
+void sceGuDepthFunc(int function)
 {
 	send_commandi(222, function);
 }
 
-void func_00045330(int mask)
+void sceGuDepthMask(int mask)
 {
 	send_commandi(231, mask);
 }
 
-void func_00045360(unsigned int mask)
+void sceGuPixelMask(unsigned int mask)
 {
 	send_commandi(232, mask);
 	*(D_0007AA84->current++) = (233 << 24) | (mask >> 24);
@@ -890,29 +890,29 @@ void func_00045360(unsigned int mask)
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_libgu", func_000453A4);
 
-void func_00045458(int func, int ref, int mask)
+void sceGuStencilFunc(int func, int ref, int mask)
 {
 	send_commandi(220, (((mask & 0xFF) << 0x10) | ((ref & 0xFF) << 8) | func));
 }
 
-void func_000454A0(int op)
+void sceGuLogicalOp(int op)
 {
 	send_commandi(230, op & 0x0f);
 }
 
-void func_000454C8(int fail, int zfail, int zpass)
+void sceGuStencilOp(int fail, int zfail, int zpass)
 {
 	send_commandi(221, ((zpass << 0x10) | (zfail << 8) | fail));
 }
 
-void func_00045508(int op, int src, int dest, unsigned int srcfix, unsigned int destfix)
+void sceGuBlendFunc(int op, int src, int dest, unsigned int srcfix, unsigned int destfix)
 {
 	send_commandi(223, (op << 8) | (dest << 4) | src);
 	send_commandi(224, srcfix & 0xffffff);
 	send_commandi(225, destfix & 0xffffff);
 }
 
-void func_0004556C(unsigned int index, const ScePspFMatrix4 *matrix)
+void sceGuBoneMatrix(unsigned int index, const ScePspFMatrix4 *matrix)
 {
 	send_commandi(255, 0);
 	send_commandi(42, index * 12);
@@ -930,7 +930,7 @@ void func_0004556C(unsigned int index, const ScePspFMatrix4 *matrix)
 	send_commandi(43, float_bits(matrix->w.z) >> 8);
 }
 
-void func_000456D0(int index, float weight)
+void sceGuMorphWeight(int index, float weight)
 {
 	int cmd = 44 + index;
 
@@ -940,7 +940,7 @@ void func_000456D0(int index, float weight)
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_libgu", func_0004570C);
 
-void *func_0004587C(int signal, void (*callback)(int))
+void *sceGuSetCallback(int signal, void (*callback)(int))
 {
 	void (*old)(int) = 0;
 

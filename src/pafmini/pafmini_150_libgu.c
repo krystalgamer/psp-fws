@@ -135,7 +135,7 @@ int sceDisplaySetFrameBuf(void *topaddr, int bufferwidth, int pixelformat, int s
 extern const unsigned int D_000FABD0[8];
 extern const unsigned int D_000FABF0[8];
 extern const unsigned int D_000FAC10[8];
-void func_000E40B4(void);
+void sceGuTexFlush(void);
 int get_exp(int val);
 
 extern int gu_init;
@@ -147,8 +147,8 @@ extern const GuDitherInit D_00012114;
 int sceGeSetCallback(void *cb);
 void *sceGeEdramGetAddr(void);
 int sceKernelCreateEventFlag(const char *name, int attr, int bits, void *opt);
-void func_000E100C(const int *matrix);
-void func_000E3538(int a0, int a1);
+void sceGuSetDither(const int *matrix);
+void sceGuPatchDivide(int a0, int a1);
 void func_000E3650(int a0);
 
 
@@ -177,7 +177,7 @@ void sceGuDrawSpline(int vtype, int ucount, int vcount, int uedge, int vedge, co
 void sceGuBeginObject(int vtype, int count, const void *indices, const void *vertices);
 void sceGuFrontFace(int order);
 void sceGuPatchFrontFace(int arg0);
-void func_000E38C0(int light, int type, int components, const ScePspFVector3 *position);
+void sceGuLight(int light, int type, int components, const ScePspFVector3 *position);
 void func_000E3998(int light, float atten0, float atten1, float atten2);
 void func_000E3A0C(int light, float exponent, float cutoff, const ScePspFVector3 *direction);
 void sceGuLightColor(int light, int component, unsigned int color);
@@ -291,7 +291,7 @@ typedef struct {
 
 
 
-void func_000E30A0(int psm, void *fbp, int frame_width);
+void sceGuDrawBufferList(int psm, void *fbp, int frame_width);
 
 
 void sceGuDispBuffer(int width, int height, void *dbp, int frame_width);
@@ -299,17 +299,17 @@ void sceGuDispBuffer(int width, int height, void *dbp, int frame_width);
 
 void *sceGuSwapBuffers(void);
 
-void func_000E331C(int cx, int cy, int width, int height);
+void sceGuViewport(int cx, int cy, int width, int height);
 
 
 void sceGuDepthOffset(unsigned int offset);
 
-void func_000E34EC(unsigned int x, unsigned int y);
+void sceGuOffset(unsigned int x, unsigned int y);
 
 
 void func_000E3570(int prim);
 
-void func_000E35E8(unsigned int color);
+void sceGuAmbient(unsigned int color);
 
 void sceGuColor(unsigned int color);
 void func_000E3680(int mode, unsigned int color);
@@ -339,18 +339,18 @@ extern const float D_000FADC0;
 
 void sceGuTexMode(int tpsm, int maxmips, int a2, int swizzle);
 
-void func_000E3CB0(int min, int mag);
+void sceGuTexFilter(int min, int mag);
 
-void func_000E3CE8(int tfx, int tcc);
+void sceGuTexFunc(int tfx, int tcc);
 
 
-void func_000E3D7C(int u, int v);
+void sceGuTexWrap(int u, int v);
 
 void func_000E3DB4(unsigned int mode, float bias);
 
-void func_000E3E24(int mode, unsigned int a1, unsigned int a2);
+void sceGuTexMapMode(int mode, unsigned int a1, unsigned int a2);
 
-void func_000E3EA8(int mode);
+void sceGuTexProjMapMode(int mode);
 
 void func_000E3F0C(void);
 
@@ -366,15 +366,15 @@ void sceGuClutLoad(int num_blocks, const void *cbp);
 void func_000E41A8(float near, float far, unsigned int color);
 
 
-void func_000E427C(int a0, int a1, int a2);
+void sceGuAlphaFunc(int a0, int a1, int a2);
 
 void sceGuDepthFunc(int function);
 
-void func_000E42F4(int mask);
+void sceGuDepthMask(int mask);
 
-void func_000E4324(unsigned int mask);
+void sceGuPixelMask(unsigned int mask);
 
-void func_000E4368(int x, int y, int w, int h);
+void sceGuScissor(int x, int y, int w, int h);
 
 void func_000E441C(int func, int ref, int mask);
 
@@ -382,7 +382,7 @@ void func_000E4464(int op);
 
 void func_000E448C(int fail, int zfail, int zpass);
 
-void func_000E44CC(int op, int src, int dest, unsigned int srcfix, unsigned int destfix);
+void sceGuBlendFunc(int op, int src, int dest, unsigned int srcfix, unsigned int destfix);
 
 void func_000E4530(unsigned int index, const ScePspFMatrix4 *matrix);
 
@@ -535,7 +535,7 @@ INCLUDE_RODATA("nonmatchings/pafmini_150_libgu", D_000FADA4);
 
 INCLUDE_ASM("nonmatchings/pafmini_150_libgu", sceGuStart);
 
-void func_000E100C(const int *matrix)
+void sceGuSetDither(const int *matrix)
 {
 	unsigned int dither[4];
 
@@ -752,7 +752,7 @@ void sceGuSpriteMode(int a0, int a1, int a2, int a3)
 	context->sprite_mode[3] = a3;
 }
 
-void func_000E2B90(int psm, int sx, int sy, int width, int height, int srcw, void *src, int dx, int dy, int destw, void *dest)
+void sceGuCopyImage(int psm, int sx, int sy, int width, int height, int srcw, void *src, int dx, int dy, int destw, void *dest)
 {
 	int is32 = (psm ^ 0x03) ? 0 : 1;
 
@@ -846,7 +846,7 @@ void sceGuDrawBuffer(int psm, void *fbp, int frame_width)
 	send_commandi(159, ((*(unsigned int *)&fb->depth_buffer & 0xff000000) >> 8) | fb->depth_width);
 }
 
-void func_000E30A0(int psm, void *fbp, int frame_width)
+void sceGuDrawBufferList(int psm, void *fbp, int frame_width)
 {
 	send_commandi(210, psm);
 	send_commandi(156, ((unsigned int)fbp) & 0xffffff);
@@ -906,7 +906,7 @@ void *sceGuSwapBuffers(void)
 	return FBuf.frame_buffer;
 }
 
-void func_000E331C(int cx, int cy, int width, int height)
+void sceGuViewport(int cx, int cy, int width, int height)
 {
 	send_commandf(66, (float)(width / 2));
 	send_commandf(67, (float)((-height) / 2));
@@ -945,13 +945,13 @@ void sceGuDepthOffset(unsigned int offset)
 	sceGuDepthRange(context->near_plane, context->far_plane);
 }
 
-void func_000E34EC(unsigned int x, unsigned int y)
+void sceGuOffset(unsigned int x, unsigned int y)
 {
 	send_commandi(76, x << 4);
 	send_commandi(77, y << 4);
 }
 
-void func_000E3538(int ulevel, int vlevel)
+void sceGuPatchDivide(int ulevel, int vlevel)
 {
 	send_commandi(54, ((vlevel << 8) | ulevel));
 }
@@ -966,7 +966,7 @@ void func_000E3570(int prim)
 		send_commandi(55, 2);
 }
 
-void func_000E35E8(unsigned int color)
+void sceGuAmbient(unsigned int color)
 {
 	send_commandi(92, color & 0xffffff);
 	send_commandi(93, color >> 24);
@@ -1027,7 +1027,7 @@ void sceGuShadeModel(int mode)
 	}
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E38C0);
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", sceGuLight);
 
 void func_000E3970(int mode)
 {
@@ -1047,15 +1047,15 @@ void sceGuTexMode(int tpsm, int maxmips, int a2, int swizzle)
 	_ctx[__aw_list_mode].texture_mode = tpsm;
 	send_commandi(194, (maxmips << 16) | (a2 << 8) | swizzle);
 	send_commandi(195, tpsm);
-	func_000E40B4();
+	sceGuTexFlush();
 }
 
-void func_000E3CB0(int min, int mag)
+void sceGuTexFilter(int min, int mag)
 {
 	send_commandi(198, ((mag << 8) | min));
 }
 
-void func_000E3CE8(int tfx, int tcc)
+void sceGuTexFunc(int tfx, int tcc)
 {
 	GuContext *context = &_ctx[__aw_list_mode];
 
@@ -1063,19 +1063,19 @@ void func_000E3CE8(int tfx, int tcc)
 	send_commandi(201, context->fragment_2x | ((tcc << 8) | tfx));
 }
 
-void func_000E3D4C(unsigned int color)
+void sceGuTexEnvColor(unsigned int color)
 {
 	send_commandi(202, color & 0xffffff);
 }
 
-void func_000E3D7C(int u, int v)
+void sceGuTexWrap(int u, int v)
 {
 	send_commandi(199, ((v << 8) | u));
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E3DB4);
 
-void func_000E3E24(int mode, unsigned int a1, unsigned int a2)
+void sceGuTexMapMode(int mode, unsigned int a1, unsigned int a2)
 {
 	GuContext *context = &_ctx[__aw_list_mode];
 
@@ -1084,7 +1084,7 @@ void func_000E3E24(int mode, unsigned int a1, unsigned int a2)
 	send_commandi(193, ((a2 & 0x03) << 8) | (a1 & 0x03));
 }
 
-void func_000E3EA8(int mode)
+void sceGuTexProjMapMode(int mode)
 {
 	GuContext *context = &_ctx[__aw_list_mode];
 
@@ -1111,7 +1111,7 @@ void sceGuTexOffset(float u, float v)
 	send_commandf(75, v);
 }
 
-void func_000E40B4(void)
+void sceGuTexFlush(void)
 {
 	send_commandi(203, 0x000000);
 }
@@ -1142,7 +1142,7 @@ void func_000E4228(int func, unsigned int color, unsigned int mask)
 	send_commandi(218, mask);
 }
 
-void func_000E427C(int a0, int a1, int a2)
+void sceGuAlphaFunc(int a0, int a1, int a2)
 {
 	send_commandi(219, (((a2 & 0xFF) << 0x10) | ((a1 & 0xFF) << 8) | a0));
 }
@@ -1152,18 +1152,18 @@ void sceGuDepthFunc(int function)
 	send_commandi(222, function);
 }
 
-void func_000E42F4(int mask)
+void sceGuDepthMask(int mask)
 {
 	send_commandi(231, mask);
 }
 
-void func_000E4324(unsigned int mask)
+void sceGuPixelMask(unsigned int mask)
 {
 	send_commandi(232, mask);
 	*(pList->current++) = (233 << 24) | (mask >> 24);
 }
 
-void func_000E4368(int x, int y, int w, int h)
+void sceGuScissor(int x, int y, int w, int h)
 {
 	GuContext *context = &_ctx[__aw_list_mode];
 
@@ -1197,7 +1197,7 @@ void func_000E448C(int fail, int zfail, int zpass)
 	send_commandi(221, ((zpass << 0x10) | (zfail << 8) | fail));
 }
 
-void func_000E44CC(int op, int src, int dest, unsigned int srcfix, unsigned int destfix)
+void sceGuBlendFunc(int op, int src, int dest, unsigned int srcfix, unsigned int destfix)
 {
 	send_commandi(223, (op << 8) | (dest << 4) | src);
 	send_commandi(224, srcfix & 0xffffff);

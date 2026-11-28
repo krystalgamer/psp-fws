@@ -3,31 +3,31 @@
 #include "savedata_auto_dialog_decls.h"
 
 #if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_gim_callback", func_00041354);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_gim_callback", sceGimPictureSetMemoryManager);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_gim_callback", func_00041398);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_gim_callback", func_00041424);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_gim_callback", sceGimPictureOpenMemoryCluster2);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_gim_callback", func_00041448);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_gim_callback", sceGimPictureOpenMemoryCluster3);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_gim_callback", func_0004146C);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_gim_callback", sceGimPictureCloseMemoryCluster);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_gim_callback", func_00041488);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_gim_callback", sceGimPictureCloseMemoryCluster2);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_gim_callback", func_000414A4);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_gim_callback", sceGimPictureCloseMemoryCluster3);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_gim_callback", func_000414C0);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_gim_callback", sceGimPictureAllocMemory);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_gim_callback", func_000414F8);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_gim_callback", sceGimPictureAllocMemory2);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_gim_callback", func_00041530);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_gim_callback", sceGimPictureAllocMemory3);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_gim_callback", func_00041568);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_gim_callback", sceGimPictureFreeMemory);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_gim_callback", func_00041594);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_gim_callback", sceGimPictureFreeMemory2);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_gim_callback", func_000415C0);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_gim_callback", sceGimPictureFreeMemory3);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_gim_callback", func_000415EC);
 

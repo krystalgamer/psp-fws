@@ -44,8 +44,8 @@ void func_000F7A30(void);
 void sceGumRotateX(float angle);
 void sceGumRotateY(float angle);
 void sceGumRotateZ(float angle);
-void func_000E5228(const ScePspFVector3 *v);
-void func_000E53A4(const ScePspFVector3 *v);
+void sceGumRotateXYZ(const ScePspFVector3 *v);
+void sceGumRotateZYX(const ScePspFVector3 *v);
 void sceGumPerspective(float fovy, float aspect, float r_near, float r_far);
 void sceGumOrtho(float left, float right, float bottom, float top, float near, float far);
 void sceGumLookAt(const ScePspFVector3 *eye, const ScePspFVector3 *center,
@@ -178,9 +178,9 @@ INCLUDE_ASM("nonmatchings/pafmini_151_libgum", sceGumRotateY);
 
 INCLUDE_ASM("nonmatchings/pafmini_151_libgum", sceGumRotateZ);
 
-INCLUDE_ASM("nonmatchings/pafmini_151_libgum", func_000E5228);
+INCLUDE_ASM("nonmatchings/pafmini_151_libgum", sceGumRotateXYZ);
 
-INCLUDE_ASM("nonmatchings/pafmini_151_libgum", func_000E53A4);
+INCLUDE_ASM("nonmatchings/pafmini_151_libgum", sceGumRotateZYX);
 
 void sceGumTranslate(const ScePspFVector3 *v)
 {
