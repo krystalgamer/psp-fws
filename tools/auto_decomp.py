@@ -852,7 +852,7 @@ def full_build_ok(args):
 def verify_and_revert(mod, args, accepted_now=()):
     if os.environ.get("AUTO_KEEP_BROKEN"):  # debugging: leave the unverified state
         return
-    _verify_functions(mod, args)
+    _verify_functions(mod, args, only=set(accepted_now))
     if full_build_ok(args):
         return
     src = mod.all_text()
@@ -926,7 +926,7 @@ def first_displaced(mod, args):
     return low
 
 
-def _verify_functions(mod, args, max_rounds=200):
+def _verify_functions(mod, args, max_rounds=200, only=None):
     """Build the whole module and revert accepted C functions that don't match.
 
     If a C function compiles to a different size in the full build (e.g. a call
@@ -936,6 +936,10 @@ def _verify_functions(mod, args, max_rounds=200):
     moved symbols, revert the functions whose own bytes differ.
     """
     accepted = sorted(set(mod.store["funcs"]) & set(mod.funcs))
+    if only is not None:
+        # only this run's drafts may be reverted: C that was already there (hand-written, earlier passes)
+        # is known to match
+        accepted = [n for n in accepted if n in only]
     built_path = ROOT / "tmp/build" / args.version / f"{args.module}.prx"
     for rnd in range(max_rounds):
         built_path.unlink(missing_ok=True)
