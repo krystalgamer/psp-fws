@@ -748,10 +748,6 @@ s16 func_0002DA0C(void *arg0) {
 void *func_00035EF0(struct Unk_func_00035EF0_0 *arg0) {
     return (arg0->unk1AC == 0) ? NULL : ((u8 *)arg0 + 0xAC);
 }
-#endif
-
-#if FW_VERSION >= 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00035F00);
 #else
 s32 func_00035F00(s32 arg0) {
     return M2C_FIELD(arg0, s32 *, 0x5C);
@@ -759,6 +755,8 @@ s32 func_00035F00(s32 arg0) {
 #endif
 
 #if FW_VERSION == 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00035F00);
+
 s32 func_00035F08(struct Unk_func_00035F08_0 *arg0) {
     return arg0->unk8;
 }
