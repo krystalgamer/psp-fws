@@ -974,7 +974,9 @@ void func_0003E860(void* arg0, s32 arg1, float* arg2) {
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003E87C);
+void func_0003E87C(void *arg0, s32 arg1, void *arg2) {
+    func_00055480((s32) arg0, arg1);
+}
 #else
 void func_0003E87C(void* arg0, s32 arg1, void* arg2) {
     _ZNK3paf7PhSPrim8GetStyleEiR4vec4(arg0, arg1, arg2);
