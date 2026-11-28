@@ -1325,6 +1325,36 @@ struct icmp {
     struct ip icmp_ip;                  /* 0x8 icmp_dun.id_ip.idi_ip */
 };
 
+struct icmpstat {
+    u64 icps_error;
+    u64 icps_oldshort;
+    u64 icps_oldicmp;
+    u64 icps_outhist[19];
+    u64 icps_badcode;
+    u64 icps_tooshort;
+    u64 icps_checksum;
+    u64 icps_badlen;
+    u64 icps_reflect;
+    u64 icps_inhist[19];
+};
+#define ICMP_REDIRECT 5
+#define ICMP_UNREACH 3
+#define ICMP_PARAMPROB 12
+#define ICMP_UNREACH_NEEDFRAG 4
+#define ICMP_MINLEN 8
+#define ICMP_MAXTYPE 18
+#define IPPROTO_ICMP 1
+#define M_DECRYPTED 0x0020
+#define ICMP_INFOTYPE(type) \
+	((type) == 0 || (type) == 8 || \
+	 (type) == 9 || (type) == 10 || \
+	 (type) == 13 || (type) == 14 || \
+	 (type) == 15 || (type) == 16 || \
+	 (type) == 17 || (type) == 18)
+#define MH_ALIGN(m, len) \
+	{ (m)->m_data += (MHLEN - (len)) &~ (sizeof(long) - 1); }
+struct ip_hlv { u8 ip_hl : 4, ip_v : 4; } __attribute__((packed)); /* SCE writes ip_hl as a bitfield in icmp_error */
+
 /* struct ipq (NetBSD 1.5 ip_var.h, partial) */
 struct ipq {
     struct { struct ipq *le_next; struct ipq **le_prev; } ipq_q; /* 0x00 */
@@ -2117,7 +2147,7 @@ extern s32 D_0002CF10;
 extern s32 D_0002D944; /* ipq_locked */
 extern struct ipstat D_0002D960; /* ipstat */
 extern struct { struct ipq *lh_first; } D_0002DA48; /* ipq */
-extern u8 D_0002DA50[0x170]; /* icmpstat */
+extern struct icmpstat D_0002DA50;
 extern M2C_UNK D_0002DBC8;
 extern struct inpcbtable D_0002DC78;
 extern s32 D_0002DC94;
@@ -2405,6 +2435,7 @@ void func_00014260(struct inpcb *inp, struct mbuf *nam);
 void func_000142CC(struct inpcb *inp, struct mbuf *nam);
 void func_00014480(struct inpcb *inp);
 s32 func_0001788C(s32 op, struct socket *so, s32 level, s32 optname, struct mbuf **mp);
+void func_000198F4(struct mbuf *m);
 s32 func_00019A98(const struct in_addr *dst, s32 type, s32 code);
 void func_00019C00(struct rtentry *rt);
 void func_0001A49C(void);

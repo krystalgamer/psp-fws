@@ -2414,7 +2414,7 @@ s32 icmp_sysctl(s32 *name, u32 namelen, void *oldp, u32 *oldlenp, void *newp, u3
         error = sysctl_int(oldp, oldlenp, newp, newlen, &D_0002C1E8);
         break;
     case 5: /* SCE: icmpstat */
-        error = sysctl_rdstruct(oldp, oldlenp, newp, D_0002DA50, 0x170);
+        error = sysctl_rdstruct(oldp, oldlenp, newp, &D_0002DA50, 0x170);
         break;
     default:
         error = 109; /* ENOPROTOOPT */
@@ -2552,7 +2552,7 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00019BCC);
 void func_0001A49C(void) {
     D_0002C270 = 8;
     D_0002C5B4 = 0;
-    func_0002C94C(D_0002DA50, 0, 0x170);
+    func_0002C94C(&D_0002DA50, 0, 0x170);
     __builtin_memset(&D_0002E834, 0, sizeof(D_0002E834));
     D_0002E834.sin_len = sizeof(struct sockaddr_in);
     D_0002E834.sin_family = AF_INET;
