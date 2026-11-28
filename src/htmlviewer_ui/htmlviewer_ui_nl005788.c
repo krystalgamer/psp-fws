@@ -1,5 +1,6 @@
 /* compiler[280,282,303,311,340]: 1.9.2 */
 /* cflags[280,282,303,311,340]: -Os */
+/* SDK rinit_005788.o (cc1 1.6.1), after psp-compiler-ground decomp_src/src/rinit/rinit_005788.c */
 /* compiler[271]: 1.9.2 */
 /* cflags[271]: -Os */
 /* cflags: -Os */
@@ -13,13 +14,9 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui_nl005788", func_000583DC);
 
 INCLUDE_ASM("nonmatchings/htmlviewer_ui_nl005788", func_00058450);
 
-void func_00058534(s32 arg0) {
-    func_000589B4(arg0, (s32) &func_00058288);
-}
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_nl005788", func_00058534);
 
-void func_00058554(void) {
-    func_00058534(D_00061498);
-}
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_nl005788", func_00058554);
 
 INCLUDE_ASM("nonmatchings/htmlviewer_ui_nl005788", func_00058578);
 #endif
