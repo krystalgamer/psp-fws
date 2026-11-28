@@ -560,11 +560,21 @@ INCLUDE_ASM("nonmatchings/music_main_plugin", func_000005C8);
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/music_main_plugin", func_000009F8);
 
-INCLUDE_ASM("nonmatchings/music_main_plugin", func_00000A18);
+void func_00000A18(s32 arg0) {
+    sceVshCommonUtil_21EF453A(&D_000BD7A4, arg0);
+}
 
 INCLUDE_ASM("nonmatchings/music_main_plugin", func_00000A54);
 
-INCLUDE_ASM("nonmatchings/music_main_plugin", func_00000AC0);
+s32 func_00000AC0(void) {
+    s32 var_a0;
+
+    var_a0 = 0;
+    if ((D_000A4250 != NULL) && (M2C_FIELD(D_000A4250, u8 *, 0x14) != 0) && (D_000BD79C == 0)) {
+        var_a0 = D_000BE580 == 0;
+    }
+    return var_a0;
+}
 #endif
 
 #if FW_VERSION >= 330
