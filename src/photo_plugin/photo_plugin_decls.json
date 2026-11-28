@@ -35,10 +35,7 @@
   "_ZN3paf9PhSRender8SetStyleEii": "M2C_UNK _ZN3paf9PhSRender8SetStyleEii(s32, M2C_UNK, M2C_UNK);",
   "_ZN3vsh10FixedAlloc4LockEPKc": "s32 _ZN3vsh10FixedAlloc4LockEPKc(void *, M2C_UNK *);",
   "_ZN3vsh12BusyIcon_DecEv": "M2C_UNK _ZN3vsh12BusyIcon_DecEv();",
-  "_ZN3vsh13Infobar_CloseEb": "M2C_UNK _ZN3vsh13Infobar_CloseEb(M2C_UNK);",
   "_ZN3vsh13Infobar_CloseEv": "M2C_UNK _ZN3vsh13Infobar_CloseEv();",
-  "_ZN3vsh25ShowButtonNavigation_BackEb": "M2C_UNK _ZN3vsh25ShowButtonNavigation_BackEb(M2C_UNK);",
-  "_ZN3vsh26ShowButtonNavigation_EnterEb": "M2C_UNK _ZN3vsh26ShowButtonNavigation_EnterEb(M2C_UNK);",
   "_ZN3vsh30SetButtonNavigationString_BackEPKw": "M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);",
   "_ZNK3paf4View10FindWidgetEPKc": "void **_ZNK3paf4View10FindWidgetEPKc(s32, M2C_UNK *);",
   "_ZNK3paf4View10GetTopPageEv": "s32 _ZNK3paf4View10GetTopPageEv(s32);",
@@ -584,6 +581,7 @@
   "vsh_34DA1B67": "struct Unk_ret_vsh_34DA1B67 *vsh_34DA1B67();"
  },
  "types": {
+  "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int Infobar_Close(bool);\n    int ShowButtonNavigation_Back(bool);\n    int ShowButtonNavigation_Enter(bool);\n}\n}\n#endif",
   "Class_00025020": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00025020 is data (vptr = label - 8 + 8) */\nclass Class_00025020 : public Class_000250D0 {\npublic:\n    virtual ~Class_00025020();\n};\n#endif",
   "Class_000250D0": "#ifdef __cplusplus\n/* dtor still asm/m2c (not trivial) */\nclass Class_000250D0 {\npublic:\n    virtual ~Class_000250D0();\n};\n#endif",
   "Unk_D_00031B40": "struct Unk_D_00031B40 {\n    u8 pad0[0x4];\n    s32 unk4;\n};",

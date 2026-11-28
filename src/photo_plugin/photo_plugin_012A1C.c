@@ -342,6 +342,6 @@ INCLUDE_ASM("nonmatchings/photo_plugin_012A1C", func_000149E4);
 
 #if FW_VERSION >= 201
 void func_00014AE8(void) {
-    _ZN3vsh26ShowButtonNavigation_EnterEb(1);
+    vsh::ShowButtonNavigation_Enter((bool) 1);
 }
 #endif

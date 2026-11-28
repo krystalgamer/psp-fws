@@ -1217,28 +1217,28 @@ void func_0001B74C(struct Unk_func_0001B74C_0 *arg0) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_0001B74C(struct Unk_func_0001B74C_0 *arg0) {
-    _ZN3vsh13Infobar_CloseEb(0);
+    vsh::Infobar_Close((bool) 0);
     arg0->pad0[0x1E] = 0;
 }
 #endif
 
 #if FW_VERSION >= 271
 void func_0001B74C(struct Unk_func_0001B74C_0 *arg0) {
-    _ZN3vsh13Infobar_CloseEb(0);
+    vsh::Infobar_Close((bool) 0);
     M2C_FIELD(arg0, s8 *, 0x52) = 0;
 }
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 271
 void func_0001B74C(struct Unk_func_0001B74C_0 *arg0) {
-    _ZN3vsh13Infobar_CloseEb(0);
+    vsh::Infobar_Close((bool) 0);
     M2C_FIELD(arg0, s8 *, 0x2F) = 0;
 }
 #endif
 
 #if FW_VERSION == 201
 void func_0001B74C(struct Unk_func_0001B74C_0 *arg0) {
-    _ZN3vsh13Infobar_CloseEb(0);
+    vsh::Infobar_Close((bool) 0);
     arg0->unk1F = 0;
 }
 #endif
@@ -1524,7 +1524,7 @@ void func_00008AF8(s32 arg0) {
 
     } else {
         _ZN3paf4View9PageCloseEPKc(D_00031B30, &D_000305F4);
-        _ZN3vsh25ShowButtonNavigation_BackEb(0);
+        vsh::ShowButtonNavigation_Back((bool) 0);
         if (D_00031B40 != NULL) {
             func_0001B7B4((s32) D_00031B40);
         }
@@ -1580,7 +1580,7 @@ void func_0001EEBC(s32 arg0) {
 
     } else {
         _ZN3paf4View9PageCloseEPKc(D_00032F68, &D_000301E8);
-        _ZN3vsh25ShowButtonNavigation_BackEb(0);
+        vsh::ShowButtonNavigation_Back((bool) 0);
         D_0003304C = 0;
         if (D_00031B40 != NULL) {
             func_0001B7B4((s32) D_00031B40);
@@ -1595,7 +1595,7 @@ void func_0001EEBC(s32 arg0) {
 
     } else {
         _ZN3paf4View9PageCloseEPKc(D_00031B30, &D_000301E8);
-        _ZN3vsh25ShowButtonNavigation_BackEb(0);
+        vsh::ShowButtonNavigation_Back((bool) 0);
         D_00031C5F = 0;
         if (D_00031B40 != 0) {
             func_0001B7B4(D_00031B40);
@@ -2289,7 +2289,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00010FE0);
 
 #if FW_VERSION == 100
 void func_00010FE0(void) {
-    _ZN3vsh25ShowButtonNavigation_BackEb(0);
+    vsh::ShowButtonNavigation_Back((bool) 0);
     func_0000C650();
 }
 #endif
@@ -2300,7 +2300,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00010A0C);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00010FE0(void) {
-    _ZN3vsh25ShowButtonNavigation_BackEb(0);
+    vsh::ShowButtonNavigation_Back((bool) 0);
     InputDevice_PspPad_Lock();
     D_0002553F = 1;
 }

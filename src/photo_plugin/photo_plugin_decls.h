@@ -12,6 +12,16 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
+extern "C++" {
+namespace vsh {
+    int Infobar_Close(bool);
+    int ShowButtonNavigation_Back(bool);
+    int ShowButtonNavigation_Enter(bool);
+}
+}
+#endif
+
+#ifdef __cplusplus
 /* dtor still asm/m2c (not trivial) */
 class Class_000250D0 {
 public:
@@ -717,10 +727,7 @@ s32 _ZN3paf9PhHandler9IsTimerCBEi(void **, M2C_UNK);
 M2C_UNK _ZN3paf9PhSRender8SetStyleEii(s32, M2C_UNK, M2C_UNK);
 s32 _ZN3vsh10FixedAlloc4LockEPKc(void *, M2C_UNK *);
 M2C_UNK _ZN3vsh12BusyIcon_DecEv(void);
-M2C_UNK _ZN3vsh13Infobar_CloseEb(M2C_UNK);
 M2C_UNK _ZN3vsh13Infobar_CloseEv(void);
-M2C_UNK _ZN3vsh25ShowButtonNavigation_BackEb(M2C_UNK);
-M2C_UNK _ZN3vsh26ShowButtonNavigation_EnterEb(M2C_UNK);
 M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
 void **_ZNK3paf4View10FindWidgetEPKc(s32, M2C_UNK *);
 s32 _ZNK3paf4View10GetTopPageEv(s32);
