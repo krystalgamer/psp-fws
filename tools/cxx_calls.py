@@ -162,7 +162,9 @@ class Form:
             if len(args) != 1:
                 return None
             e = f"{op}(({'unsigned int' if 'new' in op else 'void *'}) ({args[0]}))"
-            return e if statement or "delete" in op else f"(({self.cret}) {e})"
+            if "delete" in op:
+                return e if statement else None
+            return e if statement else f"(({self.cret}) {e})"
         if self.kind is None:
             return None
         n = len(self.params)
