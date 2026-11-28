@@ -28,7 +28,22 @@ INCLUDE_ASM("nonmatchings/gpio", sceGpioSetIntrMode);
 
 INCLUDE_ASM("nonmatchings/gpio", sceGpioGetIntrMode);
 
+#if FW_VERSION < 150
+s32 module_start(void) {
+    sceSysregGpioClkEnable();
+    D_00000E80.unk1C = 0;
+    D_00000E80.portMode = *(volatile u32 *)0xBE240000;
+    D_00000E80.portMode2 = *(volatile u32 *)0xBE240040;
+    D_00000E80.intrEnable = 0;
+    *(volatile u32 *)0xBE24001C = 0;
+    sceKernelRegisterIntrHandler(4, 1, func_000009F8, NULL, &D_00000D1C);
+    sceKernelEnableIntr(4);
+    sceKernelRegisterSysEventHandler(&D_00000CB0);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/gpio", module_start);
+#endif
 
 #if FW_VERSION < 282
 s32 module_reboot_before(void) {
@@ -64,7 +79,20 @@ s32 sceGpioSuspend(void) {
     return 0;
 }
 
+#if FW_VERSION == 100
+s32 sceGpioResume(void) {
+    sceSysregGpioClkEnable();
+    D_00000E80.portMode = *(volatile u32 *)0xBE240000;
+    D_00000E80.portMode2 = *(volatile u32 *)0xBE240040;
+    D_00000E80.intrEnable = *(volatile u32 *)0xBE24001C;
+    D_00000E80.intrMode0 = *(volatile u32 *)0xBE240010;
+    D_00000E80.intrMode1 = *(volatile u32 *)0xBE240014;
+    D_00000E80.intrMode2 = *(volatile u32 *)0xBE240018;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/gpio", sceGpioResume);
+#endif
 
 u32 sceGpioPortRead(void) {
     return *(volatile u32 *)0xBE240004;
@@ -148,7 +176,26 @@ INCLUDE_ASM("nonmatchings/gpio", sceGpioEnableTimerCapture);
 INCLUDE_ASM("nonmatchings/gpio", sceGpioDisableTimerCapture);
 #endif
 
+#if FW_VERSION == 100
+s32 func_00000978(s32 ev) {
+    switch (ev) {
+    case 0x4002:
+        break;
+    case 0x10002:
+        sceSysregGpioClkEnable();
+        D_00000E80.portMode = *(volatile u32 *)0xBE240000;
+        D_00000E80.portMode2 = *(volatile u32 *)0xBE240040;
+        D_00000E80.intrEnable = *(volatile u32 *)0xBE24001C;
+        D_00000E80.intrMode0 = *(volatile u32 *)0xBE240010;
+        D_00000E80.intrMode1 = *(volatile u32 *)0xBE240014;
+        D_00000E80.intrMode2 = *(volatile u32 *)0xBE240018;
+        break;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/gpio", func_00000978);
+#endif
 
 INCLUDE_ASM("nonmatchings/gpio", func_000009F8);
 
