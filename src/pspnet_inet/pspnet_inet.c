@@ -117,10 +117,10 @@ INCLUDE_ASM("nonmatchings/pspnet_inet", func_00001624);
 #if FW_VERSION < 201
 s32 sceNetConfigGetDNS(SceNetBytes4 *primary, SceNetBytes4 *secondary) {
     if (primary != NULL) {
-        *primary = dns_primary;
+        memcpy_i(primary, &dns_primary, sizeof(*primary));
     }
     if (secondary != NULL) {
-        *secondary = dns_secondary;
+        memcpy_i(secondary, &dns_secondary, sizeof(*secondary));
     }
     return 0;
 }
@@ -131,10 +131,10 @@ INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigGetDNS);
 #if FW_VERSION < 201
 s32 sceNetConfigSetDNS(SceNetBytes4 *primary, SceNetBytes4 *secondary) {
     if (primary != NULL) {
-        dns_primary = *primary;
+        memcpy_i(&dns_primary, primary, sizeof(*primary));
     }
     if (secondary != NULL) {
-        dns_secondary = *secondary;
+        memcpy_i(&dns_secondary, secondary, sizeof(*secondary));
     }
     return 0;
 }

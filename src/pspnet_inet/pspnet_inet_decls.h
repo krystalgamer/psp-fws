@@ -1675,8 +1675,10 @@ typedef u32 tcp_seq;
 /* SCE 1.x memset expands small constant sizes inline; 2.x always calls sceNetMemset */
 #if FW_VERSION >= 201
 #define memset_i(p, c, n) sceNetMemset((p), (c), (n))
+#define memcpy_i(d, s, n) sceNetMemcpy((u8 *)(d), (const u8 *)(s), (n))
 #else
 #define memset_i(p, c, n) __builtin_memset((p), (c), (n))
+#define memcpy_i(d, s, n) __builtin_memcpy((d), (s), (n))
 #endif
 #define EOPNOTSUPP 0x5F
 #define EISCONN 0x7F
