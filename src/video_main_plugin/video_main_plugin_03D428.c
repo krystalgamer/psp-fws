@@ -2143,7 +2143,16 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_0004A88C);
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_0004AD0C);
 
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_0004B128);
+#else
+void func_0004B128(s32 **arg0) {
+    *arg0 = &D_00056208;
+    _ZN3paf9PhHandler11KillTimerCBEi((s32) arg0, 0x01000009);
+    _ZN3paf9PhHandler11KillTimerCBEi((s32) arg0, 0x0100000A);
+    _ZN3paf8PhWidgetD2Ev(arg0);
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_0004B178);
 

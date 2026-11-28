@@ -2,7 +2,15 @@
 #include "common.h"
 #include "video_main_plugin_decls.h"
 
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_00021A6C);
+#else
+s32 func_00021A6C(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_00021A7C);
 
@@ -30,7 +38,14 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_00021B90);
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_00021BF8);
 
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_00021C60);
+#else
+void func_00021C60(s32 arg0, s32 arg1) {
+    void *sp0;
+    sce_paf_private_memcpy(&sp0, arg1, 4);
+}
+#endif
 
 void func_00021C80(void) {
 }
@@ -44,7 +59,13 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_00021CD4);
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_00021CF8);
 
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_00021D9C);
+#else
+s32 func_00021D9C(s32 arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x304);
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_00021DA4);
 
@@ -167,7 +188,14 @@ s32 func_00022794(s32 arg0, s32 *arg1) {
     return 0;
 }
 
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_000227C4);
+#else
+void func_000227C4(s32 arg0, s32 arg1) {
+    void *sp0;
+    sce_paf_private_memcpy(&sp0, arg1, 4);
+}
+#endif
 
 void func_000227E4(void) {
 }
@@ -292,15 +320,42 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_00022F64);
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_00023034);
 
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_000230B8);
+#else
+s32 func_000230B8(s32 arg0) {
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00053508;
+    return (s32) &D_00053508;
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_000230D0);
 
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_000230E0);
+#else
+s32 func_000230E0(s32 arg0) {
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000534F8;
+    return (s32) &D_000534F8;
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_000230F8);
 
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_00023108);
+#else
+s32 func_00023108(s32 arg0) {
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000534E8;
+    return (s32) &D_000534E8;
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_00023120);
 
@@ -336,7 +391,16 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_000235A4);
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_00023674);
 
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_00023684);
+#else
+s32 func_00023684(s32 arg0) {
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000534C8;
+    return (s32) &D_000534C8;
+}
+#endif
 
 void func_0002369C(struct Unk_func_0002369C_0 *arg0) {
     arg0->unk0 = &D_000534D8;
@@ -648,7 +712,14 @@ s32 func_00024C3C(void) {
     return 0;
 }
 
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_00024C44);
+#else
+s32 func_00024C44(s32 arg0, s32 arg1) {
+    func_0002658C(arg1);
+    return 0;
+}
+#endif
 
 void func_00024C64(struct Unk_func_00024C64_0 *arg0) {
     arg0->unk0 = &D_000536F0;
@@ -726,7 +797,13 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_00024FE0);
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_00025020);
 
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_00025068);
+#else
+s32 func_00025068(void *arg0, s32 arg1) {
+    return func_000254D4(M2C_FIELD(arg0, s32 *, 4), arg1) == 0;
+}
+#endif
 
 s32 func_00025088(struct Unk_func_00025088_0 *arg0, M2C_UNK arg1) {
     return func_000254FC(arg0->unk4, ~arg1) == 0;
@@ -734,23 +811,71 @@ s32 func_00025088(struct Unk_func_00025088_0 *arg0, M2C_UNK arg1) {
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_000250AC);
 
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_000250D0);
+#else
+s32 func_000250D0(s32 arg0) {
+    return func_000259A8(M2C_FIELD(arg0, s32 *, 4));
+}
+#endif
 
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_000250EC);
+#else
+s32 func_000250EC(s32 arg0) {
+    return func_00025B48(M2C_FIELD(arg0, s32 *, 4));
+}
+#endif
 
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_00025108);
+#else
+void func_00025108(M2C_UNK **arg0) {
+    *arg0 = &D_00053718;
+    func_00025794((s32) ((u8 *) arg0 + 4));
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_00025130);
 
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_00025158);
+#else
+void func_00025158(M2C_UNK **arg0) {
+    *arg0 = &D_00053718;
+    func_00025854((s32) ((u8 *) arg0 + 4));
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_00025180);
 
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_000251A8);
+#else
+void func_000251A8(void *arg0) {
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00053718;
+    func_00025910(M2C_FIELD(arg0, s32 *, 4));
+}
+#endif
 
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_000251D0);
+#else
+s32 func_000251D0(s32 arg0) {
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00053718;
+    return func_00025910(M2C_FIELD(arg0, s32 *, 4));
+}
+#endif
 
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_000251F8);
+#else
+void func_000251F8(void *arg0) {
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00053718;
+    func_00025910(M2C_FIELD(arg0, s32 *, 4));
+    _ZdlPv((s32) arg0);
+}
+#endif
 
 void func_00025234(void) {
 }
@@ -791,9 +916,21 @@ s32 func_000254AC(void) {
     return (sceKernelDeleteEventFlag() == 0) ? 0 : -5;
 }
 
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_000254D4);
+#else
+s32 func_000254D4(s32 arg0, s32 arg1) {
+    return (sceKernelSetEventFlag(arg0, (u32) arg1) == 0) ? 0 : -5;
+}
+#endif
 
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_000254FC);
+#else
+s32 func_000254FC(s32 arg0, s32 arg1) {
+    return (sceKernelClearEventFlag(arg0, (u32) arg1) == 0) ? 0 : -5;
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_00025524);
 
@@ -1018,9 +1155,20 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_00026348);
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_000263AC);
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_000264F4);
+#endif
 
+#if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_0002658C);
+#endif
 
+#if FW_VERSION == 271
+s32 func_0002658C(s32 arg0) {
+    sceKernelDelayThread(arg0 * 0xA);
+    return 0;
+}
+#endif
+
+#if FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_000265B8);
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_000265F0);
@@ -1088,7 +1236,13 @@ s32 func_00026A64(s32 *arg0) {
     return var_s1;
 }
 
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_00026AB0);
+#else
+void func_00026AB0(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
+    sce_paf_private_fread(arg0, arg1, arg2, *arg3);
+}
+#endif
 
 void func_00026ACC(s32 *arg0) {
     sce_paf_private_fseek(*arg0);
@@ -1113,7 +1267,16 @@ void func_00026B8C(s32 *arg0, struct Unk_func_00026B8C_1 *arg1) {
     *arg0 = temp_v0 | arg1->unk1;
 }
 
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_00026BA8);
+#else
+s32 func_00026BA8(s32 arg0) {
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    sce_paf_private_memset(arg0 + 8, 0, 0x100);
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_00026BDC);
 
