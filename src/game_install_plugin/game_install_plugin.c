@@ -22,15 +22,13 @@ s32 module_stop(void) {
     return 0;
 }
 
-#if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/game_install_plugin", func_00000178);
-#else
+#if FW_VERSION < 350
 void func_00000178(s32 arg0) {
     _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_00004048);
 }
-#endif
+#else
+INCLUDE_ASM("nonmatchings/game_install_plugin", func_00000178);
 
-#if FW_VERSION >= 350
 INCLUDE_RODATA("nonmatchings/game_install_plugin", D_000036D8);
 
 INCLUDE_RODATA("nonmatchings/game_install_plugin", D_000036DC);
@@ -172,13 +170,9 @@ void func_00000A00(void) {
 
 INCLUDE_ASM("nonmatchings/game_install_plugin", func_00000A1C);
 
-#if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/game_install_plugin", func_00000B60);
-#else
 void func_00000B60(s32 arg0, s32 *arg1) {
     func_00001710(*arg1);
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/game_install_plugin", func_00000B80);
 
