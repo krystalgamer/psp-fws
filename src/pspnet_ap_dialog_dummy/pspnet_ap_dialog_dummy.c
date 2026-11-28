@@ -1,3 +1,4 @@
+/* cflags[250,260]: -O2 -frename-registers */
 /* compiler[270]: 1.9.2 */
 /* cflags[270]: -O2 -frename-registers -mext */
 /* cflags[151]: -O2 -frename-registers */
@@ -6,7 +7,6 @@
 #include "common.h"
 #include "pspnet_ap_dialog_dummy_decls.h"
 
-#if FW_VERSION < 250 || FW_VERSION == 270
 s32 sceNetApDialogDummyConnect(struct SceNetApDialogDummyParam *param) {
     s32 state;
     s32 ret;
@@ -35,9 +35,6 @@ s32 sceNetApDialogDummyConnect(struct SceNetApDialogDummyParam *param) {
 out:
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_ap_dialog_dummy", sceNetApDialogDummyConnect);
-#endif
 
 #if FW_VERSION < 150
 s32 sceNetApDialogDummyInit(void) {
@@ -82,7 +79,24 @@ fail:
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 270
-INCLUDE_ASM("nonmatchings/pspnet_ap_dialog_dummy", sceNetApDialogDummyInit);
+s32 sceNetApDialogDummyInit(void) {
+    s32 ret;
+
+    if (D_000009B0 > 0)
+        return 0x80000020;
+    ret = sceNetApctlAddInternalHandler(func_00000228, NULL);
+    if (ret < 0)
+        goto fail;
+    D_000009A0 = ret;
+    D_000009B0 = 1;
+    D_0000080C = 0;
+    return 0;
+fail:
+    if (D_000009A0 >= 0)
+        sceNetApctlDelInternalHandler(D_000009A0);
+    D_000009A0 = -1;
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 270
@@ -98,11 +112,7 @@ int sceNetApDialogDummyTerm(void) {
 }
 #endif
 
-#if FW_VERSION >= 250 && FW_VERSION < 270
-INCLUDE_ASM("nonmatchings/pspnet_ap_dialog_dummy", sceNetApDialogDummyTerm);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 270
 int sceNetApDialogDummyTerm(void) {
     if (D_000009B0 != 0) {
         if (D_000009A0 >= 0) {
@@ -128,7 +138,6 @@ int sceNetApDialogDummyTerm(void) {
 }
 #endif
 
-#if FW_VERSION < 250 || FW_VERSION == 270
 s32 sceNetApDialogDummyGetState(struct SceNetApDialogDummyStateInfo *info) {
     if (info == NULL)
         return 0x80000103;
@@ -143,11 +152,7 @@ s32 sceNetApDialogDummyGetState(struct SceNetApDialogDummyStateInfo *info) {
     info->error_code = D_00000808;
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_ap_dialog_dummy", sceNetApDialogDummyGetState);
-#endif
 
-#if FW_VERSION < 250 || FW_VERSION == 270
 void func_00000228(s32 oldState, s32 newState, s32 event, s32 error) {
     if (event == 6)
         D_00000808 = error;
@@ -158,9 +163,6 @@ void func_00000228(s32 oldState, s32 newState, s32 event, s32 error) {
     else if (newState == 0)
         D_00000804 |= 4;
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_ap_dialog_dummy", func_00000228);
-#endif
 
 #if FW_VERSION >= 250
 INCLUDE_RODATA("nonmatchings/pspnet_ap_dialog_dummy", D_000007BC);
