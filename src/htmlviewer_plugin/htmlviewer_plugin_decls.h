@@ -10,6 +10,49 @@
 extern "C" {
 #endif
 
+#ifdef __cplusplus
+namespace paf {
+class Cond {
+public:
+    int Notify();
+    ~Cond();
+};
+}
+namespace paf {
+class Thread {
+public:
+    int Join();
+};
+}
+namespace paf {
+class Framework {
+public:
+    static void * Instance();
+};
+}
+extern "C++" {
+namespace vsh {
+    int BusyIcon_Inc();
+    int GetString_Back();
+    int GetString_Enter();
+    int RaiseFatalError(unsigned int);
+}
+}
+namespace paf {
+class PhApplication {
+public:
+    static int FinishDispList();
+    static int StartDispList();
+};
+}
+namespace paf {
+class PhAppear {
+public:
+    static int SetShadowBlendMode(int);
+};
+}
+#endif
+
 struct D_000081DC_s {
     s32 unk0;
     s32 unk4;
@@ -67,6 +110,29 @@ struct Unk_func_0000278C_temp_v0_2 {
     u8 pad0[0x2C];
     s32 (*unk2C)();
 };
+
+#ifndef __cplusplus
+typedef struct Cond Cond;
+typedef struct Framework Framework;
+typedef struct PhAppear PhAppear;
+typedef struct PhApplication PhApplication;
+typedef struct Thread Thread;
+struct Cond {
+    void *vptr;
+};
+struct Framework {
+    void *vptr;
+};
+struct PhAppear {
+    void *vptr;
+};
+struct PhApplication {
+    void *vptr;
+};
+struct Thread {
+    void *vptr;
+};
+#endif
 
 extern s32 D_00004FF0;
 extern M2C_UNK D_0000512C;
@@ -160,29 +226,12 @@ M2C_UNK InputDevice_PspPad_EnableAnalogThreshold(M2C_UNK);
 M2C_UNK InputDevice_PspPad_Lock(...);
 M2C_UNK InputDevice_PspPad_Unlock(...);
 M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *);
-M2C_UNK _ZN3paf13PhApplication13StartDispListEv(void);
-M2C_UNK _ZN3paf13PhApplication14FinishDispListEv(void);
-M2C_UNK _ZN3paf4Cond6NotifyEv(s32);
-M2C_UNK _ZN3paf4CondD1Ev(s32);
-M2C_UNK _ZN3paf4View12PageActivateEPKc(s32, s32);
-s32 _ZN3paf4View4FindEPKc(M2C_UNK *);
 M2C_UNK _ZN3paf4View6UnloadEPKcPFvS2_E(s32, void (*)());
 M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(s32, void (*)());
-M2C_UNK _ZN3paf6ModuleC1EPKcS2_i(s32, M2C_UNK *, M2C_UNK, M2C_UNK);
-M2C_UNK _ZN3paf6Thread4JoinEv(void *);
 M2C_UNK _ZN3paf6ThreadD2Ev(void *);
-M2C_UNK _ZN3paf8PhAppear18SetShadowBlendModeEi(M2C_UNK);
-void *_ZN3paf9Framework8InstanceEv(void);
 M2C_UNK _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(void *, M2C_UNK, void (*)(), M2C_UNK);
-M2C_UNK _ZN3vsh12BusyIcon_IncEv(void);
-s32 _ZN3vsh14GetString_BackEv(void);
-s32 _ZN3vsh15GetString_EnterEv(void);
-M2C_UNK _ZN3vsh15RaiseFatalErrorEj(u32);
 M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
 M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);
-void *_ZNK3paf4View12GetInterfaceEi(s32, M2C_UNK);
-M2C_UNK _ZdlPv(void *);
-s32 _Znwj(M2C_UNK);
 void func_0000010C(void);
 void func_0000010C_v270(void);
 void func_0000010C_v271(void);

@@ -96,6 +96,7 @@ class Module {
 public:
     ~Module();
     int SetInterface(int, void*);
+    Module(char const*, char const*, int);
 };
 
 } // namespace paf

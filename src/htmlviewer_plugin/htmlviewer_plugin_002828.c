@@ -9,7 +9,7 @@ INCLUDE_ASM("nonmatchings/htmlviewer_plugin_002828", func_00002828);
 #if FW_VERSION >= 260 && FW_VERSION < 282
 s32 func_000022E8(s32 arg0, s32 arg1, s32 arg2) {
     if (func_0000398C() == 2) {
-        _ZN3paf4View12PageActivateEPKc(D_000080A4, D_00007E48);
+        ((paf::View *) (D_000080A4))->paf::View::PageActivate((char const*) (D_00007E48));
     }
     if (arg2 == 0) {
         if (arg0 != 0) {
@@ -31,7 +31,7 @@ INCLUDE_ASM("nonmatchings/htmlviewer_plugin_002828", func_00001DB8);
 #if FW_VERSION >= 282 && FW_VERSION < 350
 s32 func_00002930(s32 arg0, s32 arg1, s32 arg2) {
     if (func_0000398C() == 2) {
-        _ZN3paf4View12PageActivateEPKc(D_000080A4, D_00007E48);
+        ((paf::View *) (D_000080A4))->paf::View::PageActivate((char const*) (D_00007E48));
     }
     if (arg2 == 0) {
         if (arg0 != 0) {
