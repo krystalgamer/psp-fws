@@ -2710,6 +2710,7 @@
   "D_000B2078": "extern M2C_UNK D_000B2078;",
   "D_000B2188": "extern M2C_UNK D_000B2188;",
   "D_000B2188_v350": "extern s32 D_000B2188_v350;",
+  "D_000B2188_v351": "extern s32 D_000B2188_v351;",
   "D_000B2260": "extern M2C_UNK D_000B2260;",
   "D_000B2390": "extern M2C_UNK D_000B2390;",
   "D_000B24C0": "extern s32 D_000B24C0;",

@@ -153,7 +153,12 @@ void _ZN14Class_000B2040D1Ev(s32 **arg0) {
 #endif
 
 #if FW_VERSION == 351
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", _ZN14Class_000B2040D1Ev);
+void _ZN14Class_000B2040D1Ev(s32 **arg0) {
+    *arg0 = &D_000B2188_v351;
+    _ZN3paf9PhHandler11KillTimerCBEi((s32) arg0, 0x01000009);
+    _ZN3paf9PhHandler11KillTimerCBEi((s32) arg0, 0x0100000A);
+    _ZN3paf8PhWidgetD2Ev(arg0);
+}
 #endif
 
 #if FW_VERSION == 352
@@ -186,7 +191,13 @@ void _ZN14Class_000B2040D0Ev(s32 **arg0) {
 #endif
 
 #if FW_VERSION == 351
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", _ZN14Class_000B2040D0Ev);
+void _ZN14Class_000B2040D0Ev(s32 **arg0) {
+    *arg0 = &D_000B2188_v351;
+    _ZN3paf9PhHandler11KillTimerCBEi((s32) arg0, 0x01000009);
+    _ZN3paf9PhHandler11KillTimerCBEi((s32) arg0, 0x0100000A);
+    _ZN3paf8PhWidgetD2Ev(arg0);
+    _ZdlPv((s32) arg0);
+}
 #endif
 
 #if FW_VERSION == 352
