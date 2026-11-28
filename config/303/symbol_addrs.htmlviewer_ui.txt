@@ -448,3 +448,4 @@ _close_r = 0x0005A750; // type:func
 _fstat_r = 0x0005A7AC; // type:func
 _lseek_r = 0x0005A810; // type:func
 _read_r = 0x0005A878; // type:func
+_impure_ptr = 0x00061498; // rom:0x61518

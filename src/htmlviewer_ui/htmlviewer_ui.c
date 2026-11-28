@@ -17359,7 +17359,7 @@ void _cleanup_r(s32 arg0) {
 }
 
 void _cleanup(void) {
-    _cleanup_r(D_00061498);
+    _cleanup_r(_impure_ptr);
 }
 
 INCLUDE_ASM("nonmatchings/htmlviewer_ui", __sinit);
