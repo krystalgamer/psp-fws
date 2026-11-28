@@ -54,6 +54,8 @@ segments:
     vram: 0x0
     subsegments:
       - [0x80, c, wlan]
+      - [0x115FC, c, wlan_00011160]
+      - [0x11C64, c, wlan_00011788]
       - { start: 0x12F84, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x13264, type: prxpad, order: .text }
       - { start: 0x13270, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }

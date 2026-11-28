@@ -15,6 +15,7 @@ options:
   cache_path: tmp/build/340/.splat_cache.wlan
   symbol_addrs_path:
     - config/340/symbol_addrs.wlan.txt
+    - config/340/func_starts.wlan.txt
     - tmp/build/340/prx_syms.wlan.txt
   reloc_addrs_path: [tmp/build/340/reloc_addrs.wlan.txt]
   asset_path: tmp/assets/340/wlan
@@ -53,6 +54,8 @@ segments:
     vram: 0x0
     subsegments:
       - [0xA0, c, wlan]
+      - [0x160F4, c, wlan_00011160]
+      - [0x165BC, c, wlan_00011788]
       - { start: 0x185F8, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x18950, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
       - { start: 0x18954, type: rodata, name: lib_ent, linker_section: .lib.ent }
@@ -64,6 +67,7 @@ segments:
       - { start: 0x18AE4, type: rodata, name: resident, linker_section: .rodata.sceResident }
       - { start: 0x18E6C, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - [0x19018, .rodata, wlan]
+      - [0x19718, .rodata, wlan_00011160]
   - name: wlan_seg1
     type: code
     start: 0x19770
