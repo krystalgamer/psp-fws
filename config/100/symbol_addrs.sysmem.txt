@@ -173,3 +173,6 @@ g_MemPartVshell = 0x0000CA78;
 g_MemPartScUser = 0x0000CA7C;
 g_MemPartMeUser = 0x0000CA80;
 g_sysEventHandlers = 0x0000C524;
+MemoryBlockServiceInit = 0x00001C4C; // type:func
+g_HeapFuncs = 0x0000C1F0; // rom:0xC270
+g_PartFuncs = 0x0000C220; // rom:0xC2A0

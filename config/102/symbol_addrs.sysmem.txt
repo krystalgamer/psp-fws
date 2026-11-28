@@ -202,7 +202,7 @@ resumeIntr = 0x0000A95C; // type:func rom:0xA9DC
 resumeIntrWithSync = 0x0000A984; // type:func rom:0xAA04
 func_0000A6B4 = 0x0000A9BC; // type:func rom:0xAA3C
 func_0000C99C = 0x0000A9C4; // type:func rom:0xAA44
-D_0000C510_v102 = 0x0000C510; // rom:0xC590
+g_HeapFuncs = 0x0000C510; // rom:0xC590
 // shared names (tools/add_version.py) end
 
 // NID-derived names
@@ -216,3 +216,24 @@ sceKernelHoldUID = 0x000062B0; // type:func
 sceKernelReleaseUID = 0x00006520; // type:func
 sceKernelReferSysEventHandlers = 0x00006B9C; // type:func
 sceKernelPowerRebootStart = 0x00006D10; // type:func
+HeapInit = 0x00000000; // type:func
+PartitionServiceInit = 0x000011E8; // type:func
+PartitionInit = 0x00001750; // type:func
+sceKernelAssert = 0x00007CB0; // type:func
+sceKernelSysMemCheckCtlBlk = 0x00008F38; // type:func
+sceKernelSysMemDump = 0x0000916C; // type:func
+sceKernelSysMemDumpBlock = 0x00009260; // type:func
+sceKernelSysMemDumpTail = 0x000092D0; // type:func
+module_bootstart = 0x000093E8; // type:func
+sceKernelSysMemInit = 0x0000992C; // type:func
+sceKernelSysMemMemSize = 0x0000A58C; // type:func
+sceKernelSysMemMaxFreeMemSize = 0x0000A610; // type:func
+sceKernelSysMemTotalFreeMemSize = 0x0000A6C0; // type:func
+MemoryBlockServiceInit = 0x00001C4C; // type:func
+g_PartFuncs = 0x0000C540; // rom:0xC5C0
+g_MemPartUser = 0x0000CDA8;
+g_MemPartOther1 = 0x0000CD90;
+g_MemPartOther2 = 0x0000CD94;
+g_MemPartVshell = 0x0000CD98;
+g_MemPartScUser = 0x0000CD9C;
+g_MemPartMeUser = 0x0000CDA0;

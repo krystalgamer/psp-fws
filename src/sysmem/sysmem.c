@@ -10,8 +10,13 @@
 #include "k1.h"
 #include "sysmem_decls.h"
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysmem", func_00000000);
+#if FW_VERSION < 150
+void HeapInit(void) {
+    if (sceKernelCreateUIDtype("SceSysmemHeap", sizeof(SceSysmemHeap), g_HeapFuncs, NULL, &g_HeapType) != 0) {
+        Kprintf(D_0000AB40, D_0000AB60, D_0000AB68, 77);
+        sceKernelAssert(0, 0);
+    }
+}
 #endif
 
 #if (FW_VERSION >= 150 && FW_VERSION < 201) || FW_VERSION >= 350
@@ -72,15 +77,6 @@ INCLUDE_RODATA("nonmatchings/sysmem", D_0000F390);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/sysmem", D_0000DA30);
-#endif
-
-#if FW_VERSION == 100
-void HeapInit(void) {
-    if (sceKernelCreateUIDtype("SceSysmemHeap", sizeof(SceSysmemHeap), D_0000C1F0, NULL, &g_HeapType) != 0) {
-        Kprintf(D_0000AB40, D_0000AB60, D_0000AB68, 77);
-        sceKernelAssert(0, 0);
-    }
-}
 #endif
 
 #if FW_VERSION < 150
@@ -374,7 +370,43 @@ void sceKernelAllocHeapMemory(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysmem", MpidToCB);
+SceSysmemMemoryPartition *MpidToCB(s32 mpid) {
+    SceSysmemUidCB *uid;
+    SceSysmemMemoryPartition *part;
+    switch (mpid) {
+    case 0:
+        part = NULL;
+        break;
+    case 1:
+        part = g_MemPartKernel;
+        break;
+    case 5:
+        part = g_MemPartVshell;
+        break;
+    case 2:
+        part = g_MemPartUser;
+        break;
+    case 3:
+        part = g_MemPartOther1;
+        break;
+    case 4:
+        part = g_MemPartOther2;
+        break;
+    case 6:
+        part = g_MemPartScUser;
+        break;
+    case 7:
+        part = g_MemPartMeUser;
+        break;
+    default:
+        if (sceKernelGetUIDcontrolBlockWithType(mpid, g_PartType, &uid) != 0) {
+            return NULL;
+        }
+        part = UID_CB_TO_DATA(uid, g_PartType, SceSysmemMemoryPartition);
+        break;
+    }
+    return part;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -427,13 +459,9 @@ INCLUDE_RODATA("nonmatchings/sysmem", D_0000AEE4);
 INCLUDE_RODATA("nonmatchings/sysmem", D_0000AF04);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysmem", func_000011E8);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void PartitionServiceInit(void) {
-    if (sceKernelCreateUIDtype("SceSysmemMemoryPartition", sizeof(SceSysmemMemoryPartition), D_0000C220, NULL, &g_PartType) != 0) {
+    if (sceKernelCreateUIDtype("SceSysmemMemoryPartition", sizeof(SceSysmemMemoryPartition), g_PartFuncs, NULL, &g_PartType) != 0) {
         Kprintf(D_0000AEE4, D_0000AED8, "PartitionServiceInit", 149);
         sceKernelAssert(0, 0);
     }
@@ -468,12 +496,6 @@ s32 func_00001650(void) {
 s32 func_0000165C(void) {
     return 0x80020002;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysmem", sceKernelQueryMemoryPartitionInfo);
-
-INCLUDE_ASM("nonmatchings/sysmem", func_00001750);
 #endif
 
 #if FW_VERSION >= 250
@@ -528,9 +550,7 @@ s32 func_00001200(void) {
 }
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelQueryMemoryPartitionInfo);
-#endif
 
 #if FW_VERSION >= 270
 INCLUDE_ASM("nonmatchings/sysmem", func_000012CC);
@@ -542,7 +562,7 @@ INCLUDE_ASM("nonmatchings/sysmem", func_0000135C);
 INCLUDE_ASM("nonmatchings/sysmem", func_00001630);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void PartitionInit(SceSysmemMemoryPartition *part) {
     SceSysmemCtlBlk *ctl;
     s32 i;
@@ -875,7 +895,7 @@ s32 func_00001B7C(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, 
 
 INCLUDE_ASM("nonmatchings/sysmem", func_00001BC8);
 
-INCLUDE_ASM("nonmatchings/sysmem", func_00001C4C);
+INCLUDE_ASM("nonmatchings/sysmem", MemoryBlockServiceInit);
 
 u32 func_00001CC0(SceUID id) {
     SceSysmemUidCB *uid;
@@ -2140,9 +2160,7 @@ INCLUDE_ASM("nonmatchings/sysmem", _sceKernelCreateUIDtypeInherit_sub);
 
 INCLUDE_RODATA("nonmatchings/sysmem", D_0000EABC);
 
-#if FW_VERSION >= 102
-INCLUDE_ASM("nonmatchings/sysmem", sceKernelCreateUIDtypeInherit);
-#else
+#if FW_VERSION < 150
 s32 sceKernelCreateUIDtypeInherit(const char *parentName, const char *name, s32 size, SceSysmemUidLookupFunc *funcTable, SceSysmemUidLookupFunc *metaFuncTable, SceSysmemUidCB **uidTypeOut) {
     s32 oldIntr = suspendIntr();
     SceSysmemUidCB *parent;
@@ -2188,9 +2206,9 @@ s32 sceKernelCreateUIDtypeInherit(const char *parentName, const char *name, s32 
     resumeIntr(oldIntr);
     return ret;
 }
-#endif
+#else
+INCLUDE_ASM("nonmatchings/sysmem", sceKernelCreateUIDtypeInherit);
 
-#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelCreateUID);
 
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelSearchUIDbyName);
@@ -2916,8 +2934,6 @@ INCLUDE_RODATA("nonmatchings/sysmem", D_0000BAD0);
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/sysmem", D_0000BDF8);
-
-INCLUDE_ASM("nonmatchings/sysmem", func_00007CB0);
 #endif
 
 #if FW_VERSION == 100
@@ -2930,9 +2946,7 @@ void sceKernelRegisterAssertHandler(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelAssert);
-#endif
 
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/sysmem", SysMemUserForUser_FE707FDF);
@@ -3252,12 +3266,6 @@ s32 sceKernelIsValidUserAccess(s32 arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysmem", func_00008F38);
-
-INCLUDE_ASM("nonmatchings/sysmem", func_0000916C);
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysmem", func_000092F0);
 #endif
@@ -3266,7 +3274,7 @@ INCLUDE_ASM("nonmatchings/sysmem", func_000092F0);
 INCLUDE_ASM("nonmatchings/sysmem", func_000095C0);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 350)
+#if FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelSysMemCheckCtlBlk);
 #endif
 
@@ -3306,20 +3314,10 @@ INCLUDE_RODATA("nonmatchings/sysmem", D_00012C9C);
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelShowBlockList);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 350)
-INCLUDE_ASM("nonmatchings/sysmem", sceKernelSysMemDump);
-#endif
-
 #if FW_VERSION < 350
+INCLUDE_ASM("nonmatchings/sysmem", sceKernelSysMemDump);
+
 INCLUDE_RODATA("nonmatchings/sysmem", D_0000ECFC);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysmem", func_00009260);
-
-INCLUDE_ASM("nonmatchings/sysmem", func_000092D0);
-
-INCLUDE_ASM("nonmatchings/sysmem", func_000093E8);
 #endif
 
 #if FW_VERSION >= 270 && FW_VERSION < 350
@@ -3332,7 +3330,7 @@ INCLUDE_RODATA("nonmatchings/sysmem", D_00012EE0);
 INCLUDE_RODATA("nonmatchings/sysmem", D_00012EE4);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 350)
+#if FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelSysMemDumpBlock);
 
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelSysMemDumpTail);
@@ -3617,9 +3615,7 @@ s32 sceKernelDebugEchoSet(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/sysmem", module_bootstart);
-#endif
 
 #if FW_VERSION >= 300
 INCLUDE_ASM("nonmatchings/sysmem", func_0000DDAC);
@@ -3643,11 +3639,7 @@ s32 func_00009610(void *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysmem", func_0000992C);
-#endif
-
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 280)
+#if FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelSysMemInit);
 #endif
 
@@ -3679,14 +3671,6 @@ INCLUDE_ASM("nonmatchings/sysmem", func_0000BFA8);
 
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/sysmem", func_00009E40);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysmem", func_0000A58C);
-
-INCLUDE_ASM("nonmatchings/sysmem", func_0000A610);
-
-INCLUDE_ASM("nonmatchings/sysmem", func_0000A6C0);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 270
@@ -3721,13 +3705,11 @@ INCLUDE_RODATA("nonmatchings/sysmem", D_00010138);
 INCLUDE_RODATA("nonmatchings/sysmem", D_0001014C);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelSysMemMemSize);
 
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelSysMemMaxFreeMemSize);
 
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelSysMemTotalFreeMemSize);
-#endif
 
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelGetSysMemoryInfo);
