@@ -73,7 +73,7 @@ sceSysregAwEdramBusClockEnable = 0x0000540C; // type:func
 sceSysregAwEdramBusClockDisable = 0x00005414; // type:func
 // shared names (tools/add_version.py) begin
 D_00004CC4 = 0x000058F0; // rom:0x5970
-D_00004CE4 = 0x00005910; // rom:0x5990
+g_pAwRegAdr = 0x00005910; // rom:0x5990
 D_00004D64 = 0x00005990; // rom:0x5A10
 D_00003174 = 0x00005A0C; // rom:0x5A8C
 D_000052C0 = 0x00005E00;

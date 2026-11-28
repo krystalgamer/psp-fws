@@ -152,9 +152,33 @@ s32 sceGeGetReg(s32 regId) {
     setK1(oldK1);
     return val;
 }
+#elif FW_VERSION < 282
+/* 2.01+: argument check before the $k1 shift, register read with interrupts disabled */
+s32 sceGeGetReg(s32 regId) {
+    u32 oldK1;
+    s32 oldIntr;
+    s32 oldBus;
+    u32 val;
+
+    if ((u32)regId >= 32) {
+        return 0x80000102;
+    }
+    oldK1 = geShiftK1();
+    oldIntr = sceKernelCpuSuspendIntr();
+    oldBus = sceSysregAwRegABusClockEnable();
+    val = *g_pAwRegAdr[regId];
+    if (oldBus == 0) {
+        sceSysregAwRegABusClockDisable();
+    }
+    sceKernelCpuResumeIntr(oldIntr);
+    setK1(oldK1);
+    return val;
+}
 #else
 INCLUDE_ASM("nonmatchings/ge", sceGeGetReg);
+#endif
 
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/ge", sceGeSetReg);
 #endif
 
@@ -176,8 +200,26 @@ s32 sceGeGetCmd(u32 cmdOff) {
     return cmd;
 }
 #else
-INCLUDE_ASM("nonmatchings/ge", sceGeGetCmd);
+s32 sceGeGetCmd(u32 cmdOff) {
+    u32 oldK1;
+    s32 oldIntr;
+    s32 oldBus;
+    u32 cmd;
 
+    if (cmdOff >= 0x100) {
+        return 0x80000102;
+    }
+    oldK1 = geShiftK1();
+    oldIntr = sceKernelCpuSuspendIntr();
+    oldBus = sceSysregAwRegABusClockEnable();
+    cmd = HW_GE_CMD(cmdOff);
+    if (oldBus == 0) {
+        sceSysregAwRegABusClockDisable();
+    }
+    sceKernelCpuResumeIntr(oldIntr);
+    setK1(oldK1);
+    return cmd;
+}
 INCLUDE_ASM("nonmatchings/ge", sceGeSetCmd);
 #endif
 
@@ -302,7 +344,7 @@ INCLUDE_RODATA("nonmatchings/ge", D_000058B8);
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/ge", D_00004CC4);
 
-INCLUDE_RODATA("nonmatchings/ge", D_00004CE4);
+INCLUDE_RODATA("nonmatchings/ge", g_pAwRegAdr);
 
 INCLUDE_RODATA("nonmatchings/ge", D_00004D64);
 
