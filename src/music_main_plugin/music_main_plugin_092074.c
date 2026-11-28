@@ -51,11 +51,17 @@ Class_000A29C8::~Class_000A29C8() {
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_00092724);
+#else
+INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_0008461C);
+#endif
+
+#if FW_VERSION == 260
+void func_0008461C(s32 *arg0) {
+    *arg0 = 0;
+}
 #endif
 
 #if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_0008461C);
-
 INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_00084624);
 #endif
 
