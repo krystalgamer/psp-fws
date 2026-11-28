@@ -53,6 +53,7 @@ SMALL = re.compile(r"^(?:bool|char|signed char|unsigned char|short|unsigned shor
 OPS = {"_Znwj": "operator new", "_Znaj": "operator new[]", "_ZdlPv": "operator delete", "_ZdaPv": "operator delete[]"}
 from collections import Counter  # noqa: E402
 RAW_WHY = Counter()
+STATICS = set()
 PLACEMENT = "inline void *operator new(unsigned int, void *p) { return p; }  /* no throw(): no NULL check */"
 
 
@@ -202,7 +203,9 @@ class Form:
             ca = self.cast_args(args[1:])
             e = None if ca is None else f"(({self.qual} *) ({args[0]}))->{self.qual}::{self.meth}({', '.join(ca)})"
             self.member = True
-        elif len(args) == n and not (self.kind == "method" and getattr(self, "decl_static", None) is False):
+        elif len(args) == n and (self.kind == "ns" or getattr(self, "decl_static", None) or self.name in STATICS):
+            # a static member only when declared/marked static: m2c drops pass-through arguments, so a
+            # member call with a dropped one also passes n arguments
             ca = self.cast_args(args)
             e = None if ca is None else f"{self.qual}::{self.meth}({', '.join(ca)})"
             self.member = False
@@ -292,6 +295,7 @@ def main():
     for t in list(shared.values()) + list(types.values()):
         for m in re.finditer(r"^\s*class (\w+)\b[^;]*\{", t, re.M):
             classes.add(m[1])
+    STATICS.update(structify.static_members(mod, store))
     forms = {n: Form(n, store["funcs"].get(n), namespaces, classes) for n in sites}
 
     # where each class's members go
