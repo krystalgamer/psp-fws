@@ -302,6 +302,15 @@ typedef struct {
     u32 dst;
 } __attribute__((packed)) SceNetDhcpIpHdr;
 
+/* option settings for outgoing DHCP messages (1.00: dc+0xE6C) */
+typedef struct {
+    u8 unk0[0xC];
+    u8 paramReq[6];             /* 0x00C option 55: count + codes */
+    u8 unk12[0xFA];
+    u8 *clientId;               /* 0x10C option 61: {htype, len, pad[2], u8 *data} */
+    u8 unk110[8];
+} SceNetDhcpOptCfg;
+
 typedef struct {
     u16 sport;
     u16 dport;
@@ -383,11 +392,7 @@ typedef struct {
     u8 htype;                   /* 0xE64 */
     u8 hlen;                    /* 0xE65 */
     u8 hwaddr[6];               /* 0xE66 own MAC */
-    u8 unkE6C[0xC];
-    u8 paramReq[6];             /* 0xE78 option 55: count + codes */
-    u8 unkE7E[0xFA];
-    u8 *clientId;               /* 0xF78 -> cid */
-    u8 unkF7C[8];
+    SceNetDhcpOptCfg opt;       /* 0xE6C */
     SceNetDhcpLease *lease;     /* 0xF84 */
     SceNetDhcpTime timeout;                /* 0xF88 */
     SceNetDhcpTime initInterval;           /* 0xF8C */
@@ -763,7 +768,7 @@ s32 func_000045B8(SceNetDhcpCtx *dc, void *addr);
 s32 func_00004704(s32 sock, SceNetInAddrPacked *dst, void *buf);
 s32 func_000047D8(SceNetDhcpCtx *dc);
 s32 func_0000487C(SceNetDhcpCtx *dc, void *spa, void *tpa);
-s32 func_00004AEC(void *pkt, s32 len, SceNetDhcpLease *l);
+s32 func_00004AEC(void *bp, s32 len, SceNetDhcpLease *l);
 s32 func_00004CDC(s8 *opt, SceNetDhcpLease *l);
 s32 func_00004DE0(s8 *opt, SceNetDhcpLease *l);
 s32 func_00004E50(s8 *opt, SceNetDhcpLease *l);
@@ -813,6 +818,7 @@ char *func_000077C8(const char *s, s32 c);
 s32 func_000077D8(SceNetDhcpCtx *dc);
 char *func_000077F8(char *dst, const char *src);
 u32 func_00007830(const char *s);
+void func_00008300(SceNetDhcpCtx *dc, SceNetDhcpFrame *f, u32 src, u32 dst);
 s32 func_00008BB0(s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_00008E00(void);
 s32 func_00008E34(void);
