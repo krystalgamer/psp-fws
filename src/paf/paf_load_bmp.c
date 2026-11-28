@@ -1,6 +1,6 @@
 /* compiler[100]: 1.5.1 */
 /* cflags[100]: -O2 */
-/* SDK libgim_picture load_bmp.o (psp-gcc 1.5.1.internal), after psp-compiler-ground decomp_src/umdt/graphics_model/load_bmp.c */
+/* SDK load_bmp.o (cc1 1.6.1), after psp-compiler-ground decomp_src/umdt/graphics_model/load_bmp.c */
 #include "common.h"
 
 #if FW_VERSION == 100
@@ -37,9 +37,11 @@ static void func_0015C9A0( void *dst, void *src, int width, int height ) ;
 static void func_0015CA44( void *dst, void *src, int width, int height ) ;
 static void func_0015CAE0( void *dst, void *src, int width, int height ) ;
 static void func_0015CB78( void *dst, void *src, int width, int height, int alpha ) ;
-static void func_0015CC00( void *dst, void *src, int width, int height ) ;
+void copy_rle4( void *dst, void *src, int width, int height ) ;
 static void func_0015CD78( void *dst, void *src, int width, int height ) ;
 
+_Bool sceGimPictureLoadBmp( SceGimPicture *picture, const void *buf, int size );
+void copy_rle4( void *dst, void *src, int width, int height );
 
 
 
@@ -223,71 +225,7 @@ void func_0015CB78( void *dst, void *src, int width, int height, int alpha )
  } }
 }
 
-void func_0015CC00( void *dst, void *src, int width, int height )
-{
- int pitch2 = ( ( width + 1 ) / 2 + 15 ) & ~15 ;
- char *sp = (char *)src ;
- char *dp = (char *)dst + pitch2 * ( height - 1 ) ;
-
- int x_pos = 0 ;
- int y_pos = 0 ;
- char *dp2 = dp ;
- while ( y_pos < height ) {
-  int count = 255 & *( sp ++ ) ;
-  _Bool run = 1 ;
-  if ( count == 0 ) {
-   count = 255 & *( sp ++ ) ;
-   if ( count < 3 ) {
-    if ( count == 1 ) break ;
-    if ( count == 0 ) {
-     dp2 = ( dp -= pitch2 ) ;
-     y_pos ++ ;
-     x_pos = 0 ;
-    } else {
-
-     sp += 2 ;
-    }
-    continue ;
-   }
-   run = 0 ;
-  }
-  if ( count >= width - x_pos ) count = width - x_pos ;
-  if ( run ) {
-   { int i ; for ( i = 0 ; i < count ; i ++ ) {
-    int col = *sp ;
-    if ( ( 1 & i ) == 0 ) col >>= 4 ;
-    col &= 0x0f ;
-    if ( ( 1 & x_pos ) == 0 ) {
-     *dp2 = col ;
-    } else {
-     *dp2 |= ( col << 4 ) ;
-     dp2 ++ ;
-    }
-    x_pos ++ ;
-   } }
-   sp ++ ;
-  } else {
-   { int i ; for ( i = 0 ; i < count ; i ++ ) {
-    int col = *sp ;
-    if ( ( 1 & i ) == 0 ) {
-     col >>= 4 ;
-    } else {
-     sp ++ ;
-    }
-    col &= 0x0f ;
-    if ( ( 1 & x_pos ) == 0 ) {
-     *dp2 = col ;
-    } else {
-     *dp2 |= ( col << 4 ) ;
-     dp2 ++ ;
-    }
-    x_pos ++ ;
-   } }
-   sp += 1 & count ;
-   sp += 1 & ( ( count + 1 ) / 2 ) ;
-  }
- }
-}
+INCLUDE_ASM("nonmatchings/paf_load_bmp", func_0015CC00);
 
 void func_0015CD78( void *dst, void *src, int width, int height )
 {

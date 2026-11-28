@@ -1,6 +1,6 @@
 /* compiler[100]: 1.5.1 */
 /* cflags[100]: -O2 */
-/* SDK libgim_picture gim_callback.o (psp-gcc 1.5.1.internal), after psp-compiler-ground decomp_src/umdt/graphics_model/gim_callback.c */
+/* SDK gim_callback.o (cc1 1.6.1), after psp-compiler-ground decomp_src/umdt/graphics_model/gim_callback.c */
 #include "common.h"
 
 #if FW_VERSION == 100
@@ -16,6 +16,7 @@ extern void (*g_free_memory)( void *addr );
 extern void *(*g_alloc_memory2)( size_t size );
 extern void (*g_free_memory2)( void *addr );
 
+void sceGimPictureSetMemoryManager( void *(*alloc_func)( size_t size ), void (*free_func)( void *addr ) );
 
 
 

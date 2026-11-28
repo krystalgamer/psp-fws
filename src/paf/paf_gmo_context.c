@@ -1,13 +1,13 @@
-/* compiler[100]: 1.5.1 */
+/* compiler[100]: 1.6.1 */
 /* cflags[100]: -O2 */
-/* SDK libgmo_model gmo_context.o (psp-gcc 1.5.1.internal), after psp-compiler-ground decomp_src/umdt/graphics_model/gmo_context.c */
+/* SDK gmo_context.o (cc1 1.6.1), after psp-compiler-ground decomp_src/umdt/graphics_model/gmo_context.c */
 #include "common.h"
 
 #if FW_VERSION == 100
 /* SDK gmo_model library: devkit 0.6.0's src/gmo_model/gmo_context.c, preprocessed (macros expanded) */
 #include "paf_gmo_private.h"
 
-void activate_enable_bits( int mask, int bits ) ;
+static void func_00159D14( int mask, int bits ) ;
 void func_00159EA8() ;
 
 extern rect D_001A4D14;
@@ -42,6 +42,12 @@ enum {
  TEX_TRIM_ACTIVE = 0x00000004,
 } ;
 
+void func_0015977C();
+int sceGmoContextSetMaterial( SceGmoMaterial *material, SceGmoModel *model, int index );
+void sceGmoContextDefaultTexOffs( const rect *offs );
+void sceGmoContextDefaultTexCrop( const rect *crop );
+void sceGmoContextDefaultTexTrim( const rect *trim );
+void func_00159EA8();
 
 
 
@@ -99,7 +105,24 @@ void func_00159818( SceGmoBone *bone, SceGmoModel *model, const int *indices, in
 
 INCLUDE_ASM("nonmatchings/paf_gmo_context", func_0015986C);
 
-INCLUDE_ASM("nonmatchings/paf_gmo_context", func_00159918);
+void func_00159918( SceGmoTexture *texture, SceGmoModel *model )
+{
+ SceGmoContext *c = &D_001D77B0 ;
+ if ( c->m_texture != texture || c->m_model != model ) {
+  c->m_model = model ;
+  c->m_texture = texture ;
+  int enable = ( texture == 0 ) ? 0 : SCEGMO_ENABLE_TEXTURE ;
+  if ( c->m_default_mask & SCEGMO_ENABLE_TEXTURE ) {
+   c->m_default_bits &= ~SCEGMO_ENABLE_TEXTURE ;
+   c->m_default_bits |= enable ;
+  }
+  int change = c->m_current_bits ^ enable ;
+  if ( change & ( SCEGMO_ENABLE_TEXTURE | SCEGMO_ENABLE_FLUSH ) ) {
+   func_00159A00( SCEGMO_ENABLE_TEXTURE, enable ) ;
+  }
+  func_001582FC( texture, model ) ;
+ }
+}
 
 void func_001599D4( int mask, int bits )
 {
@@ -112,7 +135,20 @@ void func_001599D4( int mask, int bits )
  c->m_default_bits = bits ;
 }
 
-INCLUDE_ASM("nonmatchings/paf_gmo_context", func_00159A00);
+void func_00159A00( int mask, int bits )
+{
+ SceGmoContext *c = &D_001D77B0 ;
+ mask &= c->m_default_mask ;
+ int enable = c->m_default_bits ;
+ int current = c->m_current_bits ;
+ enable = ( ~mask & enable ) | ( mask & bits ) ;
+ int change = enable ^ current ;
+ if ( change != 0 ) {
+  if ( current & SCEGMO_ENABLE_FLUSH ) change = -1 ;
+  func_00159D14( change, enable ) ;
+  c->m_current_bits = enable ;
+ }
+}
 
 INCLUDE_ASM("nonmatchings/paf_gmo_context", func_00159A6C);
 
@@ -157,7 +193,73 @@ void func_00159C00( const rect *trim )
 
 INCLUDE_ASM("nonmatchings/paf_gmo_context", func_00159C70);
 
-INCLUDE_ASM("nonmatchings/paf_gmo_context", func_00159D14);
+void func_00159D14( int mask, int bits )
+{
+ if ( mask & SCEGMO_ENABLE_LIGHTING ) {
+  if ( bits & SCEGMO_ENABLE_LIGHTING ) {
+   func_0011A680( 10 ) ;
+  } else {
+   sceGuDisable( 10 ) ;
+  }
+ }
+ if ( mask & SCEGMO_ENABLE_FOG ) {
+  if ( bits & SCEGMO_ENABLE_FOG ) {
+   func_0011A680( 7 ) ;
+  } else {
+   sceGuDisable( 7 ) ;
+  }
+ }
+ if ( mask & SCEGMO_ENABLE_TEXTURE ) {
+  if ( bits & SCEGMO_ENABLE_TEXTURE ) {
+   func_0011A680( 9 ) ;
+  } else {
+   sceGuDisable( 9 ) ;
+  }
+ }
+ if ( mask & SCEGMO_ENABLE_CULL_FACE ) {
+  if ( bits & SCEGMO_ENABLE_CULL_FACE ) {
+   func_0011A680( 5 ) ;
+  } else {
+   sceGuDisable( 5 ) ;
+  }
+ }
+ if ( mask & SCEGMO_ENABLE_DEPTH_TEST ) {
+  if ( bits & SCEGMO_ENABLE_DEPTH_TEST ) {
+   func_0011A680( 1 ) ;
+  } else {
+   sceGuDisable( 1 ) ;
+  }
+ }
+ if ( mask & SCEGMO_ENABLE_DEPTH_MASK ) {
+  int mask = ( bits & SCEGMO_ENABLE_DEPTH_MASK ) ? 0 : 1 ;
+  func_0011CC4C( mask ) ;
+ }
+ if ( mask & SCEGMO_ENABLE_ALPHA_TEST ) {
+  if ( bits & SCEGMO_ENABLE_ALPHA_TEST ) {
+   func_0011A680( 0 ) ;
+  } else {
+   sceGuDisable( 0 ) ;
+  }
+ }
+ if ( mask & SCEGMO_ENABLE_ALPHA_MASK ) {
+  int mask = ( bits & SCEGMO_ENABLE_ALPHA_MASK ) ? 0 : 0xff000000 ;
+  func_0011CC6C( mask ) ;
+ }
+ if ( mask & SCEGMO_ENABLE_SEPARATE_SPECULAR ) {
+  if ( bits & SCEGMO_ENABLE_SEPARATE_SPECULAR ) {
+   func_0011C484( 1 ) ;
+  } else {
+   func_0011C484( 0 ) ;
+  }
+ }
+ if ( mask & SCEGMO_ENABLE_SHADE_MAP ) {
+  if ( bits & SCEGMO_ENABLE_SHADE_MAP ) {
+   func_0011C804( 2, 2, 3 ) ;
+  } else {
+   func_0011C804( 0, 0, 0 ) ;
+  }
+ }
+}
 
 INCLUDE_ASM("nonmatchings/paf_gmo_context", func_00159EA8);
 

@@ -1,15 +1,15 @@
-/* compiler[100]: 1.5.1 */
+/* compiler[100]: 1.6.1 */
 /* cflags[100]: -O2 */
-/* SDK libgmo_model gmo_material.o (psp-gcc 1.5.1.internal), after psp-compiler-ground decomp_src/umdt/graphics_model/gmo_material.c */
+/* SDK gmo_material.o (cc1 1.6.1), after psp-compiler-ground decomp_src/umdt/graphics_model/gmo_material.c */
 #include "common.h"
 
 #if FW_VERSION == 100
 #include "paf_gmo_private.h"
-extern char D_00017C70[];
-#define Factors D_00017C70
+extern char D_00138E50[];
+#define Factors D_00138E50
 
 void func_00156DA8( SceGmoMaterial *material ) ;
-_Bool reconfigure_material( SceGmoMaterial *material ) ;
+static _Bool func_001570C0( SceGmoMaterial *material ) ;
 
 _Bool func_00157950( SceGmoLayer *layer ) ;
 
@@ -51,6 +51,23 @@ enum {
  LAYER_HAS_TEX_CROP = 0x0001,
 } ;
 
+SceGmoMaterial *func_001563B8( SceGmoChunk *chunk );
+_Bool func_001566A4( SceGmoMaterial *material, SceGmoChunk *chunk );
+void func_00156A00( SceGmoMaterial *material );
+int sceGmoMaterialActivate( SceGmoMaterial *material, SceGmoModel *model, int index );
+void func_00156AE4( SceGmoMaterial *material, int type, int idx, const float *val, int cnt, float weight );
+void func_00158338( SceGmoMaterial *material, SceGmoModel *parent );
+SceGmoModel *func_00158358( SceGmoMaterial *material );
+int sceGmoMaterialGetLayerCount( SceGmoMaterial *material );
+void func_00156DA8( SceGmoMaterial *material );
+SceGmoLayer *func_001572EC( SceGmoChunk *chunk );
+_Bool func_00157550( SceGmoLayer *layer, SceGmoChunk *chunk );
+int sceGmoLayerActivate( SceGmoLayer *layer, SceGmoModel *model, SceGmoMaterial *material );
+_Bool func_00157950( SceGmoLayer *layer );
+vec4 *func_00157A38( vec4 *dst, unsigned int src );
+unsigned int func_00157B30( const vec4 *src );
+unsigned int func_00157C44( unsigned int src1, unsigned int src2, float rate );
+float *func_00157D40( float *dst, const float *src1, const float *src2, int dim, float rate );
 
 
 
@@ -161,7 +178,63 @@ SceGmoLayer *func_00156D7C( SceGmoMaterial *material, int index )
 
 INCLUDE_ASM("nonmatchings/paf_gmo_material", func_00156DA8);
 
-INCLUDE_ASM("nonmatchings/paf_gmo_material", func_001570C0);
+_Bool func_001570C0( SceGmoMaterial *material )
+{
+
+ if ( !( material->m_flags & HAS_DIFFUSE ) ) {
+  material->m_flags |= HAS_DIFFUSE | IMPLICIT_BASELAYER ;
+  SceGmoLayer *layer = func_001572EC( 0 ) ;
+  if ( layer == 0 ) return 0 ;
+  { int i ; for ( i = 0 ; i < material->m_n_layers ; i ++ ) {
+   material->m_layers[ i + 1 ] = material->m_layers[ i ] ;
+  } }
+  material->m_layers[ 0 ] = layer ;
+  material->m_n_layers ++ ;
+ }
+ if ( ( 0x00ffffff & material->m_colors[ COLOR_EMISSION ] ) != 0 ) {
+  if ( !( material->m_flags & HAS_EMISSION ) ) {
+   material->m_flags |= HAS_EMISSION ;
+   SceGmoLayer *layer = func_001572EC( 0 ) ;
+   if ( layer == 0 ) return 0 ;
+   material->m_layers[ material->m_n_layers ++ ] = layer ;
+   func_001578AC( layer, SCEGMO_EMISSION ) ;
+  }
+ }
+ if ( ( 0xff000000 & material->m_colors[ COLOR_REFLECTION ] ) != 0 ) {
+  if ( !( material->m_flags & HAS_REFLECTION ) ) {
+   material->m_flags |= HAS_REFLECTION ;
+   SceGmoLayer *layer = func_001572EC( 0 ) ;
+   if ( layer == 0 ) return 0 ;
+   material->m_layers[ material->m_n_layers ++ ] = layer ;
+   func_001578AC( layer, SCEGMO_REFLECTION ) ;
+  }
+ }
+
+ SceGmoLayer *topmost = 0 ;
+ { int i ; for ( i = 0 ; i < material->m_n_layers ; i ++ ) {
+  SceGmoLayer *layer = material->m_layers[ i ] ;
+  if ( func_001578CC( layer ) == SCEGMO_DIFFUSE ) topmost = layer ;
+ } }
+
+ if ( topmost != 0 ) {
+  int flags = material->m_flags ;
+  if ( !( flags & HAS_SPECULAR ) ) {
+   topmost->m_specular = COLOR_SPECULAR ;
+   topmost->m_enable_mask |= SCEGMO_ENABLE_SEPARATE_SPECULAR ;
+   topmost->m_enable_bits |= SCEGMO_ENABLE_SEPARATE_SPECULAR ;
+  } else {
+   topmost->m_specular = COLOR_BLACK ;
+   topmost->m_enable_mask |= SCEGMO_ENABLE_SEPARATE_SPECULAR ;
+   topmost->m_enable_bits &= ~SCEGMO_ENABLE_SEPARATE_SPECULAR ;
+  }
+  if ( !( flags & HAS_AMBIENT ) ) {
+   topmost->m_ambient = COLOR_AMBIENT ;
+  } else {
+   topmost->m_ambient = COLOR_BLACK ;
+  }
+ }
+ return 1 ;
+}
 
 INCLUDE_ASM("nonmatchings/paf_gmo_material", func_001572EC);
 
@@ -239,7 +312,12 @@ void func_001578E0( SceGmoLayer *layer, const rect *crop )
  }
 }
 
-INCLUDE_ASM("nonmatchings/paf_gmo_material", func_0015792C);
+const rect *func_0015792C( SceGmoLayer *layer )
+{
+ if ( layer == 0 ) return 0 ;
+ if ( !( layer->m_flags & LAYER_HAS_TEX_CROP ) ) return 0 ;
+ return &( layer->m_tex_crop ) ;
+}
 
 INCLUDE_RODATA("nonmatchings/paf_gmo_material", D_001A1FC8);
 

@@ -1,6 +1,6 @@
-/* compiler[100]: 1.5.1 */
+/* compiler[100]: 1.6.1 */
 /* cflags[100]: -O2 */
-/* SDK libgmo_model gmo_bone.o (psp-gcc 1.5.1.internal), after psp-compiler-ground decomp_src/umdt/graphics_model/gmo_bone.c */
+/* SDK gmo_bone.o (cc1 1.6.1), after psp-compiler-ground decomp_src/umdt/graphics_model/gmo_bone.c */
 #include "common.h"
 
 #if FW_VERSION == 100
@@ -18,7 +18,7 @@ void func_00154AD0( SceGmoBone *bone, SceGmoModel *model ) ;
 
 static _Bool func_00154D0C( SceGmoBone *bone, const int *bones, int n_bones ) ;
 static _Bool func_00154D90( SceGmoBone *bone, const mat4 *offsets, int n_offsets ) ;
-_Bool set_morph_weights( SceGmoBone *bone, const float *weights, int n_weights ) ;
+static _Bool func_00154E14( SceGmoBone *bone, const float *weights, int n_weights ) ;
 void func_00154EA4( float *weights, int n_weights, float index ) ;
 
 static mat4 *func_00154F30( mat4 *dst, const mat4 *src1, const mat4 *src2 ) ;
@@ -55,6 +55,24 @@ enum {
 
 extern mat4 g_identity;
 
+SceGmoBone *func_001535F8( SceGmoChunk *chunk );
+_Bool sceGmoBoneLoad( SceGmoBone *bone, SceGmoChunk *chunk );
+void func_00153FA4( SceGmoBone *bone );
+void sceGmoBoneDraw( SceGmoBone *bone, SceGmoModel *model );
+void func_001541D4( SceGmoBone *bone, SceGmoModel *model, const int *indices, int n_indices );
+void sceGmoBoneAnimate( SceGmoBone *bone, int type, int idx, const float *val, int cnt, float weight );
+void func_00155A78( SceGmoBone *bone, SceGmoModel *parent );
+SceGmoModel *func_00155A98( SceGmoBone *bone );
+const mat4 *func_00154598( SceGmoBone *bone );
+void func_00154718( SceGmoBone *bone );
+void func_00154AD0( SceGmoBone *bone, SceGmoModel *model );
+void func_00154EA4( float *weights, int n_weights, float index );
+vec3 *vec3_div( vec3 *dst, const vec3 *src1, const vec3 *src2 );
+float *func_00155138( float *dst, const float *src1, const float *src2, int dim, float rate );
+mat4 *func_001551DC( mat4 *dst, const quat *src );
+quat *func_0015529C( quat *dst, const vec3 *src );
+quat *func_001553B0( quat *dst, const vec3 *src );
+quat *func_001554C0( quat *dst, const quat *src1, const quat *src2, float rate );
 
 
 
@@ -231,7 +249,22 @@ _Bool func_00154D90( SceGmoBone *bone, const mat4 *offsets, int n_offsets )
  return 1 ;
 }
 
-INCLUDE_ASM("nonmatchings/paf_gmo_bone", func_00154E14);
+_Bool func_00154E14( SceGmoBone *bone, const float *weights, int n_weights )
+{
+ if ( n_weights > (8) ) n_weights = (8) ;
+ if ( bone->m_n_morph_weights < n_weights ) {
+  int size = sizeof( float ) * n_weights ;
+  if ( !func_0015952C( &( bone->m_morph_weights ), size ) ) {
+   bone->m_n_morph_weights = 0 ;
+   return 0 ;
+  }
+  bone->m_n_morph_weights = n_weights ;
+ }
+ if ( weights != 0 ) {
+  memcpy( bone->m_morph_weights, weights, sizeof( float ) * n_weights ) ;
+ }
+ return 1 ;
+}
 
 INCLUDE_ASM("nonmatchings/paf_gmo_bone", func_00154EA4);
 

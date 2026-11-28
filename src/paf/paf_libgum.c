@@ -1,6 +1,6 @@
 /* compiler[100]: 1.5.1 */
 /* cflags[100]: -O2 -fno-merge-constants */
-/* SDK libgum libgum.o (psp-gcc 1.5.1.internal), after psp-compiler-ground decomp_src/umdt/graphics_model/libgum.c */
+/* SDK libgum.o (cc1 1.5.1), after psp-compiler-ground decomp_src/umdt/graphics_model/libgum.c */
 #include "common.h"
 
 #if FW_VERSION == 100
@@ -76,6 +76,17 @@ void func_00165280(int prim, int vtype, int count, int n, const void *indices, c
 void func_001652FC(int vtype, int ucount, int vcount, const void *indices, const void *vertices);
 void func_00165368(int vtype, int ucount, int vcount, int uedge, int vedge, const void *indices, const void *vertices);
 
+void sceGumSetMatrixStack(ScePspFMatrix4 *m, int proj, int view, int world, int tex);
+void func_0011D80C(void);
+void func_0011D868(float angle);
+void func_0011D920(float angle);
+void sceGumRotateZ(float angle);
+void func_0011DA90(const ScePspFVector3 *v);
+void func_0011DBE4(const ScePspFVector3 *vec);
+void func_0011DF2C(float fovy, float aspect, float r_near, float r_far);
+void func_0011E040(float left, float right, float bottom, float top, float near, float far);
+void func_0011E120(const ScePspFVector3 *eye, const ScePspFVector3 *center,
+					const ScePspFVector3 *up);
 
 
 

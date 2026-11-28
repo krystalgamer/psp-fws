@@ -1,6 +1,6 @@
 /* compiler[100]: 1.5.1 */
 /* cflags[100]: -O2 */
-/* SDK libgu libgu.o (psp-gcc 1.5.1.internal), after psp-compiler-ground decomp_src/sampler/sampler/libgu.c */
+/* SDK libgu.o (cc1 1.5.1), after psp-compiler-ground decomp_src/sampler/sampler/libgu.c */
 #include "common.h"
 
 #if FW_VERSION == 100
@@ -142,6 +142,35 @@ void func_0011A0B8(const int *matrix);
 void func_0011C0B0(int a0, int a1);
 void func_0011C18C(int a0);
 
+void func_00119E44(void);
+void func_00119F38(int type, void *list, int size);
+int sceGuFinish(void);
+int sceGuFinishId(unsigned int id);
+void sceGuCallMode(int mode);
+void sceGuSignal(int signal, int behavior);
+void sceGuBreak(int mode);
+void sceGuCallList(const void *list);
+void sceGuSendList(int mode, const void *list, void *context);
+int sceGuCheckList(void);
+int sceGuSync(int mode, int what);
+void sceGuSignalSync(int signal);
+void func_0011A680(int state);
+void sceGuDisable(int state);
+int sceGuGetStatus(int state);
+void sceGuSetStatus(int state, int status);
+void sceGuSetAllStatus(unsigned int status);
+void sceGuDrawSpline(int vtype, int ucount, int vcount, int uedge, int vedge, const void *indices, const void *vertices);
+void sceGuBeginObject(int vtype, int count, const void *indices, const void *vertices);
+void sceGuEndObject(void);
+void func_0011C1AC(int mode, unsigned int color);
+void sceGuAmbientColor(unsigned int color);
+void func_0011C588(int light, int component, unsigned int color);
+void func_0011C7A8(unsigned int mode, float bias);
+void func_0011CB10(float near, float far, unsigned int color);
+void sceGuScissor(int x, int y, int w, int h);
+void sceGuStencilFunc(int func, int ref, int mask);
+void sceGuDebugPrint(int x, int y, unsigned int color, const char *str);
+void func_00169128(void);
 
 
 static void func_00119930(int cmd, int argument);
@@ -167,7 +196,6 @@ extern const unsigned int D_001A2284[];
 
 
 extern const GuLightSettings D_001A2958[4];
-
 
 
 

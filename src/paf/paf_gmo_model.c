@@ -1,6 +1,6 @@
-/* compiler[100]: 1.5.1 */
+/* compiler[100]: 1.6.1 */
 /* cflags[100]: -O2 */
-/* SDK libgmo_model gmo_model.o (psp-gcc 1.5.1.internal), after psp-compiler-ground decomp_src/umdt/graphics_model/gmo_model.c */
+/* SDK gmo_model.o (cc1 1.6.1), after psp-compiler-ground decomp_src/umdt/graphics_model/gmo_model.c */
 #include "common.h"
 
 #if FW_VERSION == 100
@@ -14,6 +14,21 @@ void func_0015348C( SceGmoModel *model, float step ) ;
 
 extern mat4 g_identity;
 
+SceGmoModel *sceGmoModelCreate( SceGmoChunk *chunk );
+SceGmoModel *sceGmoModelDuplicate( SceGmoModel *model, int flags );
+_Bool func_00152608( SceGmoModel *model, const void *buf, int size, int index );
+_Bool func_001526A8( SceGmoModel *model, SceGmoChunk *chunk );
+void func_00152A7C( SceGmoModel *model );
+void func_00152C00( SceGmoModel *model, float step );
+void func_00152CB8( SceGmoModel *model );
+void sceGmoModelDraw( SceGmoModel *model );
+void func_00152E8C( SceGmoModel *model, int index, float delay );
+SceGmoBone *func_00153194( SceGmoModel *model, int index, SceGmoBone *bone, int flags );
+SceGmoPart *func_0015322C( SceGmoModel *model, int index, SceGmoPart *part, int flags );
+SceGmoMaterial *func_001532C4( SceGmoModel *model, int index, SceGmoMaterial *material, int flags );
+SceGmoTexture *func_0015335C( SceGmoModel *model, int index, SceGmoTexture *texture, int flags );
+SceGmoMotion *func_001533F4( SceGmoModel *model, int index, SceGmoMotion *motion, int flags );
+void func_0015348C( SceGmoModel *model, float step );
 
 
 
@@ -84,7 +99,11 @@ void func_00152E28( SceGmoModel *model, const mat4 *m )
  model->m_world_matrix = *m ;
 }
 
-INCLUDE_ASM("nonmatchings/paf_gmo_model", func_00152E80);
+const mat4 *func_00152E80( SceGmoModel *model )
+{
+ if ( model == 0 ) return 0 ;
+ return &( model->m_world_matrix ) ;
+}
 
 INCLUDE_ASM("nonmatchings/paf_gmo_model", func_00152E8C);
 
@@ -124,11 +143,26 @@ int func_00152FC0( SceGmoModel *model )
  return model->m_enable_mask ;
 }
 
-INCLUDE_ASM("nonmatchings/paf_gmo_model", func_00152FD4);
+const vec3 *func_00152FD4( SceGmoModel *model )
+{
+ if ( model == 0 ) return 0 ;
+ if ( !( model->m_flags & SCEGMO_MODEL_HAS_BOUNDING_BOX ) ) return 0 ;
+ return model->m_bounding_box ;
+}
 
-INCLUDE_ASM("nonmatchings/paf_gmo_model", func_00152FF8);
+const mat4 *func_00152FF8( SceGmoModel *model )
+{
+ if ( model == 0 ) return 0 ;
+ if ( !( model->m_flags & SCEGMO_MODEL_HAS_VERTEX_OFFSET ) ) return 0 ;
+ return &( model->m_vertex_offset ) ;
+}
 
-INCLUDE_ASM("nonmatchings/paf_gmo_model", func_0015301C);
+const rect *func_0015301C( SceGmoModel *model )
+{
+ if ( model == 0 ) return 0 ;
+ if ( !( model->m_flags & SCEGMO_MODEL_HAS_TEXCOORD_OFFSET ) ) return 0 ;
+ return &( model->m_texcoord_offset ) ;
+}
 
 int func_00153040( SceGmoModel *model )
 {

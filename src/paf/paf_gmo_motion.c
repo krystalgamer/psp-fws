@@ -1,6 +1,6 @@
-/* compiler[100]: 1.5.1 */
+/* compiler[100]: 1.6.1 */
 /* cflags[100]: -O2 */
-/* SDK libgmo_model gmo_motion.o (psp-gcc 1.5.1.internal), after psp-compiler-ground decomp_src/umdt/graphics_model/gmo_motion.c */
+/* SDK gmo_motion.o (cc1 1.6.1), after psp-compiler-ground decomp_src/umdt/graphics_model/gmo_motion.c */
 #include "common.h"
 
 #if FW_VERSION == 100
@@ -16,6 +16,11 @@ enum {
  NOREPEAT = 0x0001,
 } ;
 
+SceGmoMotion *func_00158404( SceGmoChunk *chunk );
+void func_00158854( SceGmoMotion *motion, SceGmoModel *model, float step );
+int func_00158C0C( SceGmoChunk *chunk, float frame, float *output );
+float func_00158F78( float f0, float f1, float f2, float f3, float f );
+quat *func_001591AC( quat *dst, const quat *src1, const quat *src2, float rate );
 
 
 
@@ -179,7 +184,11 @@ void func_00158A94( SceGmoMotion *motion, float start, float end )
  motion->m_frame_loop[ 1 ] = end ;
 }
 
-INCLUDE_ASM("nonmatchings/paf_gmo_motion", func_00158AAC);
+const float *func_00158AAC( SceGmoMotion *motion )
+{
+ if ( motion == 0 ) return 0 ;
+ return motion->m_frame_loop ;
+}
 
 void func_00158AB8( SceGmoMotion *motion, float fps )
 {
