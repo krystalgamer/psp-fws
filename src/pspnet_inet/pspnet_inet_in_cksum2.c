@@ -737,7 +737,7 @@ s32 in_pcballoc(struct socket *so, void *v) {
     if (inp == NULL) {
         return 105; /* ENOBUFS */
     }
-    func_0002C94C(inp, 0, sizeof(*inp));
+    bzero(inp, sizeof(*inp));
     inp->inp_table = table;
     inp->inp_socket = so;
     inp->inp_errormtu = -1;

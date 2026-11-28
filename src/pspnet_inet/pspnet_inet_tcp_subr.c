@@ -309,7 +309,7 @@ struct tcpcb *tcp_newtcpcb(s32 family, void *aux) {
     if (tp == NULL) {
         return NULL;
     }
-    func_0002C94C(tp, 0, sizeof(struct tcpcb));
+    bzero(tp, sizeof(struct tcpcb));
     tp->segq = NULL;
     tp->timeq = NULL;
     tp->t_family = family;

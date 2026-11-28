@@ -1127,7 +1127,7 @@ void rn_init(void) {
     if (max_keylen == 0)
         return;
     rn_zeros = sceNetMallocInternal(3 * max_keylen);
-    func_0002C94C(rn_zeros, 0, 3 * max_keylen);
+    bzero(rn_zeros, 3 * max_keylen);
     rn_ones = cp = rn_zeros + max_keylen;
     addmask_key = cplim = rn_ones + max_keylen;
     while (cp < cplim)
