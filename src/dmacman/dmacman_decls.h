@@ -53,6 +53,9 @@ typedef struct SceDmaOp {
 
 typedef struct {
     SceDmaOp *op[16];   /* 0x00 op running on channel */
+#if FW_VERSION == 201
+    SceDmaOp ops[128];  /* 0x40: 2.01 keeps the op pool (g_dmaOps) inside the channel state */
+#endif
 #if FW_VERSION < 150
     u32 excluded[2];    /* 0x40 per DMAC, bit = channel */
     u32 reserved[2];    /* 0x48 */
@@ -61,7 +64,15 @@ typedef struct {
     u32 reserved;       /* 0x44 */
     u32 unk48;
 #endif
+#if FW_VERSION == 201
+    SceDmaOp *freeOp;    /* 0x2A4C g_dmaFreeOp */
+    SceDmaOp *queueHead; /* 0x2A50 g_dmaQueueHead */
+    SceDmaOp *queueTail; /* 0x2A54 g_dmaQueueTail */
+#endif
 } SceDmaChState;
+#if FW_VERSION == 201
+typedef char chk_SceDmaChState[(sizeof(SceDmaChState) == 0x2A58) ? 1 : -1];
+#endif
 typedef struct {
     u32 clk;            /* 0x00 0xBC100050 & 0x60 */
     struct {
@@ -104,10 +115,26 @@ typedef struct {
 #define DMAC_CH_BASE(n) ((n) ? 0xBCA00100 : 0xBC900100)
 
 extern SceDmaChState g_dmaCh;
+#if FW_VERSION == 201
+#define g_dmaFreeOp (g_dmaCh.freeOp)
+#else
 extern SceDmaOp *g_dmaFreeOp;
+#endif
+#if FW_VERSION == 201
+#define g_dmaOps (g_dmaCh.ops)
+#else
 extern SceDmaOp g_dmaOps[128];
+#endif
+#if FW_VERSION == 201
+#define g_dmaQueueHead (g_dmaCh.queueHead)
+#else
 extern SceDmaOp *g_dmaQueueHead;
+#endif
+#if FW_VERSION == 201
+#define g_dmaQueueTail (g_dmaCh.queueTail)
+#else
 extern SceDmaOp *g_dmaQueueTail;
+#endif
 extern SceDmacSave g_dmacSave;
 
 s32 Kprintf(const char *fmt, ...);
@@ -119,6 +146,7 @@ void _sceKernelDmaOpQueue(SceDmaOp *op);
 void _sceKernelDmaOpStop(SceDmaOp *op);
 void _sceKernelDmaSchedule(void);
 void _sceKernelDmacClkEnable(u32 dmac);
+void func_00000B2C(SceDmaOp *op);
 void *memset(void *s, s32 c, u32 n);
 void sceKernelCpuResumeIntr(s32);
 void sceKernelCpuResumeIntrWithSync(s32);
