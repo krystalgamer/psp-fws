@@ -58,12 +58,12 @@ void udp_input(struct mbuf *m, ...) {
         }
     }
 
-    __builtin_memset(&src, 0, sizeof(src));
+    bzero_i(&src, sizeof(src));
     src.sin_family = AF_INET;
     src.sin_len = sizeof(struct sockaddr_in);
     func_0002C9B8(&ip->ip_src, &src.sin_addr, sizeof(src.sin_addr));
     src.sin_port = uh->uh_sport;
-    __builtin_memset(&dst, 0, sizeof(dst));
+    bzero_i(&dst, sizeof(dst));
     dst.sin_family = AF_INET;
     dst.sin_len = sizeof(struct sockaddr_in);
     func_0002C9B8(&ip->ip_dst, &dst.sin_addr, sizeof(dst.sin_addr));
@@ -225,7 +225,6 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_udp", func_0001B770);
 INCLUDE_ASM("nonmatchings/pspnet_inet_udp", func_0001BA74);
 #endif
 
-#if FW_VERSION < 201
 s32 udp_output(struct mbuf *m, ...) {
     struct inpcb *inp;
     struct udpiphdr *ui;
@@ -247,7 +246,7 @@ s32 udp_output(struct mbuf *m, ...) {
         goto release;
     }
     ui = mtod(m, struct udpiphdr *);
-    __builtin_memset(ui->ui_x1, 0, sizeof ui->ui_x1);
+    bzero_i(ui->ui_x1, sizeof ui->ui_x1);
     ui->ui_pr = 17;
     ui->ui_len = (u16)__builtin_allegrex_wsbh((u16)(len + sizeof(struct udphdr)));
     ui->ui_src = inp->inp_laddr;
@@ -272,9 +271,6 @@ release:
     sceNetMFreem(m);
     return (error);
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_inet_udp", udp_output);
-#endif
 
 #if FW_VERSION < 151
 s32 udp_usrreq(struct socket *so, s32 req, struct mbuf *m, struct mbuf *nam, struct mbuf *control) {

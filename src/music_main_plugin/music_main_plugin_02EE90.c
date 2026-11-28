@@ -2254,7 +2254,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00042740);
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00053CB8);
 
-INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00053E4C);
+INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00040618);
 #endif
 
 #if FW_VERSION >= 330
@@ -2270,7 +2270,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00053660_v340);
 #endif
 
 #if FW_VERSION == 330
-INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00053660_v330);
+INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00040618);
 #endif
 
 #if FW_VERSION >= 330

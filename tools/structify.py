@@ -231,7 +231,7 @@ def c_mirrors(types):
             declared[m[1]] = (t, m[2])
     if not declared:
         return []
-    out = ["#ifndef __cplusplus"]
+    out = ["#ifndef __cplusplus"] + [f"typedef struct {c} {c};" for c in sorted(declared)]  # fields may point to others
     for c in sorted(declared):
         fields, b, depth = {}, c, 0
         while b in declared and depth < 30:
@@ -255,9 +255,7 @@ def c_mirrors(types):
             lines.append(f"    {fields[o][1]}")
             pos = o + fields[o][0]
         else:
-            out += [f"typedef struct {c} {{", *lines, f"}} {c};"]
-            continue
-        out.append(f"typedef struct {c} {c};")
+            out += [f"struct {c} {{", *lines, "};"]
     return out + ["#endif", ""]
 
 

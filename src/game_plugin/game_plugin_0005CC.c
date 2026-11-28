@@ -564,8 +564,20 @@ void *func_000010AC(void **arg0) {
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_000010E4);
 
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_000011C4);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_000013BC);
+#endif
+
+#if FW_VERSION == 100
+void func_000013BC(M2C_UNK **arg0) {
+    *arg0 = &D_00011860;
+    func_00000EA0((s32) ((u8 *) arg0 + 0x3C));
+    func_000011C4((s32) ((u8 *) arg0 + 0x1C));
+    func_000010E4((s32) ((u8 *) arg0 + 0xC));
+    _ZdlPv(arg0);
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 271

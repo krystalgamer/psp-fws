@@ -110,21 +110,11 @@ void arp_drain(void) {
 s32 func_000106E0(void) {
     return 0x5F;
 }
-
-void arp_ifinit(struct ifnet *ifp, struct ifaddr *ifa) {
-    struct in_addr *ip;
-
-    ip = &((struct in_ifaddr *)ifa)->ia_addr.sin_addr;
-    if (ip->s_addr != __builtin_allegrex_wsbw(0)) {
-        func_0000FA70(ifp, ip, ip, LLADDR(ifp->if_sadl));
-    }
-    ifa->ifa_rtrequest = func_0000F730;
-    ifa->ifa_flags |= RTF_CLONING;
-}
 #else
 s32 func_00010700(void) {
     return 0x5F;
 }
+#endif
 
 void arp_ifinit(struct ifnet *ifp, struct ifaddr *ifa) {
     struct in_addr *ip;
@@ -136,15 +126,13 @@ void arp_ifinit(struct ifnet *ifp, struct ifaddr *ifa) {
     ifa->ifa_rtrequest = func_0000F730;
     ifa->ifa_flags |= RTF_CLONING;
 }
-#endif
 
-#if FW_VERSION < 250
 void arpintr(struct mbuf *m) {
     struct arphdr *ar;
 
-    if (m->m_len >= sizeof(struct arphdr)) {
+    if (m->m_len >= SSIZEOF(struct arphdr)) {
         ar = mtod(m, struct arphdr *);
-        if (m->m_len >= sizeof(struct arphdr) + 2 * (ar->ar_hln + ar->ar_pln)) {
+        if (m->m_len >= SCMP(sizeof(struct arphdr) + 2 * (ar->ar_hln + ar->ar_pln))) {
             switch ((u16)__builtin_allegrex_wsbh(ar->ar_pro)) {
             case ETHERTYPE_IP:
             case ETHERTYPE_IPTRAILERS:
@@ -155,9 +143,6 @@ void arpintr(struct mbuf *m) {
     }
     sceNetMFreem(m);
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", arpintr);
-#endif
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_000107F8);
 
@@ -245,7 +230,7 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_00012230);
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_00012354);
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 282
 struct in_multi *func_00012108(struct in_addr *ap, struct ifnet *ifp) {
     struct in_multi *inm;
     struct ifreq ifr;
@@ -282,8 +267,7 @@ struct in_multi *func_00012108(struct in_addr *ap, struct ifnet *ifp) {
         ((struct sockaddr_in *)&ifr.ifr_addr)->sin_len = sizeof(struct sockaddr_in);
         ((struct sockaddr_in *)&ifr.ifr_addr)->sin_family = AF_INET;
         ((struct sockaddr_in *)&ifr.ifr_addr)->sin_addr = *ap;
-        if ((ifp->if_ioctl == NULL) ||
-            (*ifp->if_ioctl)(ifp, 0x80206931, (void *)&ifr) != 0) {
+        if (IF_MULTI_IOCTL_FAILED(ifp, 0x80206931, (void *)&ifr)) {
             LIST_REMOVE(inm, inm_list);
             sceNetFreeInternal(inm);
             _sce_pspnet_splunlock(s);
@@ -294,10 +278,6 @@ struct in_multi *func_00012108(struct in_addr *ap, struct ifnet *ifp) {
     _sce_pspnet_splunlock(s);
     return (inm);
 }
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_00012108);
 #endif
 
 #if FW_VERSION < 151
@@ -337,8 +317,7 @@ struct in_multi *in_addmulti(struct in_addr *ap, struct ifnet *ifp) {
         ((struct sockaddr_in *)&ifr.ifr_addr)->sin_len = sizeof(struct sockaddr_in);
         ((struct sockaddr_in *)&ifr.ifr_addr)->sin_family = AF_INET;
         ((struct sockaddr_in *)&ifr.ifr_addr)->sin_addr = *ap;
-        if ((ifp->if_ioctl == NULL) ||
-            (*ifp->if_ioctl)(ifp, 0x80206931, (void *)&ifr) != 0) {
+        if (IF_MULTI_IOCTL_FAILED(ifp, 0x80206931, (void *)&ifr)) {
             LIST_REMOVE(inm, inm_list);
             sceNetFreeInternal(inm);
             _sce_pspnet_splunlock(s);
@@ -352,10 +331,54 @@ struct in_multi *in_addmulti(struct in_addr *ap, struct ifnet *ifp) {
 #endif
 
 #if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_00012478);
-#endif
+struct in_multi *func_00012478(struct in_addr *ap, struct ifnet *ifp) {
+    struct in_multi *inm;
+    struct ifreq ifr;
+    struct in_ifaddr *ia;
+    s32 s = _sce_pspnet_spllock();
 
-#if FW_VERSION < 201
+    IFP_TO_IA(ifp, ia);
+    if (ia == NULL)
+        inm = NULL;
+    else {
+        for (inm = ia->ia_multiaddrs.lh_first; inm != NULL && inm->inm_addr.s_addr != ap->s_addr; inm = inm->inm_list.le_next)
+            continue;
+    }
+    if (inm != NULL) {
+        ++inm->inm_refcount;
+    } else {
+        inm = (struct in_multi *)sceNetMallocInternal(sizeof(*inm));
+        if (inm == NULL) {
+            _sce_pspnet_splunlock(s);
+            return (NULL);
+        }
+        inm->inm_addr = *ap;
+        inm->inm_ifp = ifp;
+        inm->inm_refcount = 1;
+        IFP_TO_IA(ifp, ia);
+        if (ia == NULL) {
+            sceNetFreeInternal(inm);
+            _sce_pspnet_splunlock(s);
+            return (NULL);
+        }
+        inm->inm_ia = ia;
+        inm->inm_ia->ia_ifa.ifa_refcnt++;
+        LIST_INSERT_HEAD(&ia->ia_multiaddrs, inm, inm_list);
+        ((struct sockaddr_in *)&ifr.ifr_addr)->sin_len = sizeof(struct sockaddr_in);
+        ((struct sockaddr_in *)&ifr.ifr_addr)->sin_family = AF_INET;
+        ((struct sockaddr_in *)&ifr.ifr_addr)->sin_addr = *ap;
+        if (IF_MULTI_IOCTL_FAILED(ifp, 0x80206931, (void *)&ifr)) {
+            LIST_REMOVE(inm, inm_list);
+            sceNetFreeInternal(inm);
+            _sce_pspnet_splunlock(s);
+            return (NULL);
+        }
+        igmp_joingroup(inm);
+    }
+    _sce_pspnet_splunlock(s);
+    return (inm);
+}
+#else
 void in_delmulti(struct in_multi *inm) {
     struct ifreq ifr;
     s32 s = _sce_pspnet_spllock();
@@ -367,13 +390,30 @@ void in_delmulti(struct in_multi *inm) {
             _sce_pspnet_ifafree(&inm->inm_ia->ia_ifa);
         ((struct sockaddr_in *)&ifr.ifr_addr)->sin_family = AF_INET;
         ((struct sockaddr_in *)&ifr.ifr_addr)->sin_addr = inm->inm_addr;
-        (*inm->inm_ifp->if_ioctl)(inm->inm_ifp, 0x80206932, (void *)&ifr);
+        IF_MULTI_IOCTL(inm->inm_ifp, 0x80206932, (void *)&ifr);
         sceNetFreeInternal(inm);
     }
     _sce_pspnet_splunlock(s);
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", in_delmulti);
+#endif
+
+#if FW_VERSION >= 282
+void in_delmulti(struct in_multi *inm) {
+    struct ifreq ifr;
+    s32 s = _sce_pspnet_spllock();
+
+    if (--inm->inm_refcount == 0) {
+        func_0001AA20(inm);
+        LIST_REMOVE(inm, inm_list);
+        if (--inm->inm_ia->ia_ifa.ifa_refcnt == 0)
+            _sce_pspnet_ifafree(&inm->inm_ia->ia_ifa);
+        ((struct sockaddr_in *)&ifr.ifr_addr)->sin_family = AF_INET;
+        ((struct sockaddr_in *)&ifr.ifr_addr)->sin_addr = inm->inm_addr;
+        IF_MULTI_IOCTL(inm->inm_ifp, 0x80206932, (void *)&ifr);
+        sceNetFreeInternal(inm);
+    }
+    _sce_pspnet_splunlock(s);
+}
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 282

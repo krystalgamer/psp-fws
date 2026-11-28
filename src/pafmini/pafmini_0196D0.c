@@ -216,8 +216,16 @@ void func_00039CE4(void *arg0) {
 }
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", _ZN14Class_000FF5D8D2Ev);
+#endif
+
+#if FW_VERSION == 100
+s32 _ZN14Class_000FF5D8D2Ev(s32 arg0) {
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 **, 0) = &D_000FF5D8;
+    return (s32) &D_000FF5D8;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282

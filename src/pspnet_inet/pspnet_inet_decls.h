@@ -1667,9 +1667,18 @@ struct ipoption {
 typedef u32 tcp_seq;
 #define m_copydata sceNetMCopydata
 
-/* 2.x link bcmp from sceNet instead of a local copy */
+/* 2.x link bcmp/memset from sceNet instead of local copies */
 #if FW_VERSION >= 201
 #define func_0002C978 sceNetBcmp
+#define func_0002C94C sceNetMemset
+#endif
+/* SCE 1.x memset expands small constant sizes inline; 2.x always calls sceNetMemset */
+#if FW_VERSION >= 201
+#define memset_i(p, c, n) sceNetMemset((p), (c), (n))
+#define memcpy_i(d, s, n) sceNetMemcpy((u8 *)(d), (const u8 *)(s), (n))
+#else
+#define memset_i(p, c, n) __builtin_memset((p), (c), (n))
+#define memcpy_i(d, s, n) __builtin_memcpy((d), (s), (n))
 #endif
 #define EOPNOTSUPP 0x5F
 #define EISCONN 0x7F
@@ -1686,6 +1695,51 @@ typedef u32 tcp_seq;
 #define bzero_i(p, n) sceNetBzero((p), (n))
 #else
 #define bzero_i(p, n) __builtin_memset((p), 0, (n))
+#endif
+
+/* SCE 2.01+: socket API entry checks the thread stack and passes an error slot to thread_enter */
+s32 sceKernelCheckThreadStack(void);
+#if FW_VERSION >= 201
+struct SceNetInetWaiter *_sce_pspnet_thread_enter(s32 *errp);
+#define INET_THREAD_ENTER(w, err, stk) do { \
+    if (sceKernelCheckThreadStack() < (stk)) \
+        return -1; \
+    (w) = _sce_pspnet_thread_enter(&(err)); \
+} while (0)
+#else
+struct SceNetInetWaiter *_sce_pspnet_thread_enter(void);
+#define INET_THREAD_ENTER(w, err, stk) ((w) = _sce_pspnet_thread_enter())
+#endif
+#if FW_VERSION >= 201
+#define INET_STACK_CHECK(stk) do { \
+    if (sceKernelCheckThreadStack() < (stk)) \
+        return 0x80410005; \
+} while (0)
+#else
+#define INET_STACK_CHECK(stk) do { } while (0)
+#endif
+
+/* SCE 2.50+: some m_len/size checks compare against a signed sizeof */
+#if FW_VERSION >= 250
+#define SCMP(x) ((s32)(x))
+#else
+#define SCMP(x) ((u32)(x))
+#endif
+#define SSIZEOF(x) SCMP(sizeof(x))
+
+/* SCE 2.01+: multicast ioctls go through pspnet (sceNet_lib_E9D457B6) instead of ifp->if_ioctl */
+s32 sceNet_lib_E9D457B6(struct ifnet *ifp, u32 cmd, void *data);
+#if FW_VERSION >= 201
+#define IF_MULTI_IOCTL(ifp, cmd, d) sceNet_lib_E9D457B6((ifp), (cmd), (d))
+#define IF_MULTI_IOCTL_FAILED(ifp, cmd, d) (sceNet_lib_E9D457B6((ifp), (cmd), (d)) < 0)
+#else
+#define IF_MULTI_IOCTL(ifp, cmd, d) (*(ifp)->if_ioctl)((ifp), (cmd), (d))
+#define IF_MULTI_IOCTL_FAILED(ifp, cmd, d) (((ifp)->if_ioctl == NULL) || (*(ifp)->if_ioctl)((ifp), (cmd), (d)) != 0)
+#endif
+#if FW_VERSION >= 201
+#define strcpy_i(d, s) sceNetStrcpy((d), (s))
+#else
+#define strcpy_i(d, s) __builtin_strcpy((d), (s))
 #endif
 
 struct SceTailqHead {
@@ -1929,6 +1983,8 @@ struct inpcb *in_pcblookup_port(struct inpcbtable *table, struct in_addr laddr, 
 
 struct in_multi *func_00012108(struct in_addr *ap, struct ifnet *ifp);
 
+extern char D_0002CC88[18] __attribute__((aligned(4)));
+
 struct mbuf *func_00022714(struct tcpcb *tp);
 
 struct mbuf *func_00022714(struct tcpcb *tp);
@@ -2000,7 +2056,10 @@ extern s32 D_0002C53C;
 extern s32 D_0002C540;
 extern s32 D_0002C544;
 extern char D_0002C560[16];
+extern s32 D_0002C574;
+extern char *D_0002C578;
 extern s32 D_0002C57C; /* ip_nfragpackets */
+extern char *D_0002C57C_v201;
 extern s32 D_0002C588;
 extern s32 D_0002C58C;
 extern s32 D_0002C590;
@@ -2022,6 +2081,9 @@ extern s32 D_0002C6A8;
 extern u8 D_0002CC50[]; /* pffasttimo_ch */
 extern u8 D_0002CC74[]; /* pfslowtimo_ch */
 extern struct { struct rttimer_queue *lh_first; } D_0002CCB4; /* rttimer_queue_head */
+extern struct radix_node_head *D_0002CCF4;
+extern s32 D_0002CCF8;
+extern s32 D_0002CCFC;
 extern u8 D_0002CD38[];
 extern char D_0002CDB0[16]; /* 1.5x inet_ntoa buf */
 extern s32 D_0002CEB0;
@@ -2196,7 +2258,6 @@ M2C_UNK _sce_pspnet_stop_of_inet_module_in_ifhandle_ether();
 M2C_UNK _sce_pspnet_stop_of_inet_module_in_netintr();
 M2C_UNK _sce_pspnet_stop_of_inet_module_in_sched();
 M2C_UNK _sce_pspnet_stop_of_pppoe_module_in_netintr();
-struct SceNetInetWaiter *_sce_pspnet_thread_enter(void);
 s32 _sce_pspnet_thread_leave(struct SceNetInetWaiter *w, s32 error);
 s32 _sce_pspnet_tsleep(void *chan, s32 timo);
 void _sce_pspnet_wakeup(void *chan);
@@ -2321,6 +2382,7 @@ void func_00014258(struct inpcb *inp, struct mbuf *nam);
 void func_00014260(struct inpcb *inp, struct mbuf *nam);
 void func_000142CC(struct inpcb *inp, struct mbuf *nam);
 void func_00014480(struct inpcb *inp);
+s32 func_0001788C(s32 op, struct socket *so, s32 level, s32 optname, struct mbuf **mp);
 s32 func_00019A98(void);
 void func_00019C00(struct rtentry *rt);
 s32 func_0001A410(void);
@@ -2544,9 +2606,9 @@ struct mbuf *sceNetMPullup(struct mbuf *n, s32 len);
 void *sceNetMallocInternal(u32 size);
 u8 *sceNetMemcpy(u8 *dst, const u8 *src, s32 n);
 void *sceNetMemmove(void *dst, const void *src, s32 n);
-M2C_UNK sceNetMemset(M2C_UNK *, M2C_UNK, M2C_UNK);
+void *sceNetMemset(void *p, s32 c, s32 n);
 u32 sceNetRand(void);
-u8 *sceNetStrcpy(u8 *arg0, u8 *arg1);
+char *sceNetStrcpy(char *dst, const char *src);
 s32 sce_alignbytes(void);
 s32 soabort(struct socket *so);
 s32 soaccept(struct socket *so, struct mbuf *nam);

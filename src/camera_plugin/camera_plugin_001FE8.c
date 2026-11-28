@@ -71,9 +71,30 @@ s32 func_00002090(void) {
 }
 #endif
 
+#if FW_VERSION >= 301
 INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_000020E8);
+#else
+void func_000020E8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    _ZN3vsh12BusyIcon_DecEv();
+    if (arg3 >= 0) {
+        D_00165480 = 1;
+        func_00000758(arg1);
+        func_0000E310(1);
+        func_00001960();
+    }
+    sceVshCommonUtil_0587F20C(&D_000236A4, 2, 0);
+}
+#endif
 
+#if FW_VERSION >= 301
 INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_00002158);
+#else
+void func_00002158(s32 arg0) {
+    sceVshCommonUtil_9E42444E(&D_000236A4, 2, 1);
+    D_00165480 = 0;
+    Job_Start(0, (s32 *) func_00002090, arg0, -1, -1, func_000020E8);
+}
+#endif
 
 void func_000021B8(void) {
 }
@@ -458,7 +479,17 @@ INCLUDE_RODATA("nonmatchings/camera_plugin_001FE8", D_00022A30);
 
 INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_00002DEC);
 
+#if FW_VERSION >= 301
 INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_00003264);
+#else
+void func_00003264(s32 arg0, void *arg1) {
+    if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
+
+    } else {
+        func_0000E16C();
+    }
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_00003298);
 
@@ -654,7 +685,16 @@ INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_00004560);
 
 INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_00004728);
 
+#if FW_VERSION >= 301
 INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_00004A18);
+#else
+void func_00004A18(s32 arg0, void *arg1) {
+    if (M2C_FIELD(arg1, u8 *, 8) != 0x1A) {
+        return;
+    }
+    D_00166ADE = 0;
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_00004A38);
 
@@ -662,7 +702,20 @@ INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_000051D4);
 
 INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_00005290);
 
+#if FW_VERSION >= 301
 INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_000052E4);
+#else
+void func_000052E4(s32 arg0, void *arg1) {
+    if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
+
+    } else {
+        _ZN3vsh26ShowButtonNavigation_EnterEb(0);
+        _ZN3vsh25ShowButtonNavigation_BackEb(0);
+        _ZN3vsh27ShowButtonNavigation_OptionEb(0);
+        func_0000E16C();
+    }
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_00005334);
 
@@ -1067,7 +1120,17 @@ s32 func_00006418(void) {
 INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_00006470);
 #endif
 
+#if FW_VERSION >= 301
 INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_0000651C);
+#else
+void func_0000651C(s32 arg0, void *arg1) {
+    if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
+
+    } else {
+        func_0000E16C();
+    }
+}
+#endif
 
 INCLUDE_RODATA("nonmatchings/camera_plugin_001FE8", D_00022AE8);
 
@@ -1586,9 +1649,17 @@ s32 func_0000ACFC(void) {
 }
 #endif
 
-#if FW_VERSION < 330
+#if FW_VERSION >= 301 && FW_VERSION < 330
 INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_0000AB8C);
+#endif
 
+#if FW_VERSION == 300
+s32 func_0000AB8C(void) {
+    return (s32) D_0016570C;
+}
+#endif
+
+#if FW_VERSION < 330
 INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_0000AB98);
 
 INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_0000AC20);
@@ -1760,8 +1831,14 @@ INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_0000BCC4);
 
 INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_0000BD64);
 
-#if FW_VERSION < 350
+#if FW_VERSION >= 301 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_0000C090);
+#endif
+
+#if FW_VERSION == 300
+u8 func_0000C090(void) {
+    return D_001656FC;
+}
 #endif
 
 #if FW_VERSION >= 310 && FW_VERSION < 330

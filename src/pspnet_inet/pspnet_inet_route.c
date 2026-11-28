@@ -36,6 +36,7 @@ __inline void rtfree(struct rtentry *rt) {
 __inline s32 rtioctl(u32 cmd, void *data) {
     return 0x5F;
 }
+#endif
 
 struct rtentry *rtalloc1(struct sockaddr *dst, s32 report) {
     struct radix_node_head *rnh = rt_tables[dst->sa_family];
@@ -65,7 +66,7 @@ struct rtentry *rtalloc1(struct sockaddr *dst, s32 report) {
         rt_stat.rts_unreach++;
     miss:
         if (report) {
-            __builtin_memset((char *)&info, 0, sizeof(info));
+            bzero_i((char *)&info, sizeof(info));
             info.rti_info[0] = dst;
             rt_missmsg(msgtype, &info, 0, err);
         }
@@ -73,9 +74,6 @@ struct rtentry *rtalloc1(struct sockaddr *dst, s32 report) {
     _sce_pspnet_splunlock(s);
     return (newrt);
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_inet_route", rtalloc1);
-#endif
 
 #if FW_VERSION < 201
 void rtredirect(struct sockaddr *dst, struct sockaddr *gateway, struct sockaddr *netmask, s32 flags,
@@ -127,7 +125,7 @@ out:
         rt_stat.rts_badredirect++;
     else if (stat != NULL)
         (*stat)++;
-    __builtin_memset((char *)&info, 0, sizeof(info));
+    bzero_i((char *)&info, sizeof(info));
     info.rti_info[0] = dst;
     info.rti_info[1] = gateway;
     info.rti_info[2] = netmask;
@@ -182,7 +180,7 @@ s32 rt_setgate(struct rtentry *rt0, struct sockaddr *dst, struct sockaddr *gate)
         new = sceNetMallocInternal(dlen + glen);
         if (new == 0)
             return 1;
-        func_0002C94C(new, 0, dlen + glen);
+        bzero(new, dlen + glen);
         rt->rt_nodes->rn_key = new;
     } else {
         new = rt->rt_nodes->rn_key;
@@ -212,7 +210,6 @@ s32 rt_setgate(struct rtentry *rt0, struct sockaddr *dst, struct sockaddr *gate)
 INCLUDE_ASM("nonmatchings/pspnet_inet_route", rt_setgate);
 #endif
 
-#if FW_VERSION < 201
 void rt_maskedcopy(struct sockaddr *src, struct sockaddr *dst, struct sockaddr *netmask) {
     u8 *cp1 = (u8 *)src;
     u8 *cp2 = (u8 *)dst;
@@ -230,18 +227,9 @@ void rt_maskedcopy(struct sockaddr *src, struct sockaddr *dst, struct sockaddr *
         *cp2++ = *cp1++ & *cp3++;
     }
     if (cp2 < cplim2) {
-        func_0002C94C(cp2, 0, (u32)(cplim2 - cp2));
+        bzero(cp2, (u32)(cplim2 - cp2));
     }
 }
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pspnet_inet_route", rt_maskedcopy);
-#endif
-
-#if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/pspnet_inet_route", func_0000C8F8);
-#endif
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_route", rtinit);
 
@@ -288,7 +276,6 @@ void rt_timer_remove_all(struct rtentry *rt) {
     }
 }
 
-#if FW_VERSION < 201
 s32 rt_timer_add(struct rtentry *rt, void (*func)(), struct rttimer_queue *queue) {
     struct rttimer *r;
     s32 current_time;
@@ -313,7 +300,7 @@ s32 rt_timer_add(struct rtentry *rt, void (*func)(), struct rttimer_queue *queue
     r = sceNetMallocInternal(sizeof(*r));
     if (r == NULL)
         return (0x69);
-    __builtin_memset(r, 0, sizeof(*r));
+    bzero_i(r, sizeof(*r));
 
     r->rtt_rt = rt;
     r->rtt_time = current_time;
@@ -330,15 +317,6 @@ s32 rt_timer_add(struct rtentry *rt, void (*func)(), struct rttimer_queue *queue
 
     return (0);
 }
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pspnet_inet_route", rt_timer_add);
-#endif
-
-#if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/pspnet_inet_route", func_0000CD64);
-#endif
 
 void rt_timer_timer(void *arg) {
     struct rttimer_queue *rtq;

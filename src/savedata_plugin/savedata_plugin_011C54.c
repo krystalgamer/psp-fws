@@ -209,9 +209,25 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00012580);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00012610);
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_000102C4);
-#else
+#endif
+
+#if FW_VERSION == 100
+s32 func_000102C4(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_FIELD(arg0, s32 *, 0x38) = arg1;
+    M2C_FIELD(arg0, s32 *, 0x3C) = arg2;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    func_00010C38(arg0 + 0xC);
+    M2C_FIELD(arg0, s32 *, 0x54) = -1;
+    M2C_FIELD(arg0, s32 *, 0x44) = 0;
+    M2C_FIELD(arg0, s8 *, 0x4C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x40) = 0;
+    return -1;
+}
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_000126B0);
 #endif
 

@@ -135,7 +135,7 @@ def keep_proto(body, proto, cls):
 
 
 def fields_of(header, cls):
-    m = re.search(rf"typedef struct {cls} \{{\n(.*?)\n\}} {cls};", header, re.S)
+    m = re.search(rf"^struct {cls} \{{\n(.*?)\n\}};", header, re.S | re.M)
     out = {}
     if m:
         for fm in re.finditer(r"^\s*(.+?)\s*\bunk([0-9A-F]+);", m[1], re.M):

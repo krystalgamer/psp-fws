@@ -303,6 +303,10 @@ def run_m2c(mod, name, ctx, target="mips-gcc-c"):
         tags = set(re.findall(r"\bstruct (\w+) \{", ctx))
         tds = set(re.findall(r"\btypedef\b[^;{]*?\b(\w+);", ctx)) | set(re.findall(r"\}\s*(\w+);", ctx))
         ctx = "".join(f"typedef struct {t} {t};\n" for t in sorted(tags - tds)) + ctx
+    if cxx_ctx:
+        # hand-written C++ prototypes: `paf::View *v`, `const SurfaceRCPtr<Surface> &t` -> void *
+        ctx = re.sub(r"(?:\bconst\s+)?\b(?:\w+::)+\w+(?:<[^<>;]*>)?\s*[*&]", "void *", ctx)
+        ctx = re.sub(r"(?:\bconst\s+)?\b\w+<[^<>;]*>\s*[*&]", "void *", ctx)
     if re.search(r"\bbool\b", ctx) and not re.search(r"typedef[^;]*\bbool;", ctx):
         ctx = "typedef unsigned char bool;\n" + ctx  # demangled prototypes (cxx_proto) use C++'s bool
     # the context lives at a path keyed by its content, so m2c's typemap cache
@@ -516,8 +520,40 @@ def passthrough_proto(callee, asm):
 
 def same_decl(a, b):
     """Declarations equal up to M2C_UNK (a typedef of s32) and whitespace."""
-    norm = lambda d: re.sub(r"\s+", " ", re.sub(r"\bM2C_UNK\b", "s32", d)).strip()
+    # parameter names don't matter either (`f(s32)` == `f(s32 arg0)`)
+    norm = lambda d: re.sub(r"\s*\*\s*", "*", re.sub(r"\s+", " ", re.sub(r"\s*\b(?:arg\d+|self)\s*(?=[,)])", "",
+                                                                 re.sub(r"\bM2C_UNK\b", "s32", d)))).strip()
     return norm(a) == norm(b)
+
+
+def fill_params(body, name):
+    """m2c lists only the parameters it sees used (`f(M2C_UNK arg2)`): the earlier registers are
+    parameters too, else arg2 would be passed in $a0."""
+    m = re.match(rf"^(.*?\b{name}\()([^)]*)(\).*)$", body, re.S)
+    if not m or m[2].strip() in ("", "void"):
+        return body
+    ps = [x.strip() for x in m[2].split(",")]
+    idx = {}
+    for x in ps:
+        pm = re.search(r"\barg(\d+)$", x)
+        if not pm:
+            return body
+        idx[int(pm[1])] = x
+    if sorted(idx) == list(range(len(idx))):
+        return body
+    full = [idx.get(i, f"s32 arg{i}") for i in range(max(idx) + 1)]
+    return m[1] + ", ".join(full) + m[3]
+
+
+def byte_offsets(body, name):
+    """`(arg0 + 4)` on a `T **` parameter: m2c means bytes (the asm adds 4), C scales by the element."""
+    m = re.match(rf"^.*?\b{name}\(([^)]*)\)", body, re.S)
+    if not m:
+        return body
+    dbl = [pm[1] for pm in re.finditer(r"\*\*\s*(arg\d+)", m[1])]
+    for a in dbl:
+        body = re.sub(rf"\(({a}) \+ (0x[0-9A-Fa-f]+|\d+)\)", r"((u8 *) \1 + \2)", body)
+    return body
 
 
 def try_func(mod, name, header_ctx):
@@ -546,6 +582,9 @@ def _try_func(mod, name, header_ctx, target, seen):
     # cc1 emits its own divide-by-zero check (bnez + break 7)
     out = re.sub(r"^\s*if \([^()]+ == 0\) \{\n\s*M2C_BREAK\((?:0, )?7\);\n\s*\}\n", "", out, flags=re.M)
     decls, body = split_m2c(out, name)
+    if body is not None:
+        body = fill_params(body, name)
+        body = byte_offsets(body, name)
     if body is not None and name in mod.store.get("dwarf", []) and "{" in body:
         # the original prototype (devkit DWARF) instead of m2c's types
         body = mod.store["funcs"][name][:-1] + " {" + body.split("{", 1)[1]

@@ -392,16 +392,58 @@ INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004CD9C);
 INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004CDDC);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004CE58);
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004CED4);
+#endif
 
+#if FW_VERSION == 100
+void func_0004CED4(M2C_UNK **arg0) {
+    *arg0 = &D_00060948;
+    func_00001290((s32) ((u8 *) arg0 + 0x4050));
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004CEFC);
+#endif
 
+#if FW_VERSION == 100
+void func_0004CEFC(M2C_UNK **arg0) {
+    *arg0 = &D_00060948;
+    func_00001290((s32) ((u8 *) arg0 + 0x4050));
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004CF24);
+#endif
 
+#if FW_VERSION == 100
+void func_0004CF24(s32 **arg0) {
+    *arg0 = &D_00060948;
+    func_00001290((s32) ((u8 *) arg0 + 0x4050));
+    _ZdlPv(arg0);
+}
+#endif
+
+#if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004CF60);
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004CFC8);
+#endif
+
+#if FW_VERSION == 100
+s32 func_0004CFC8(s32 arg0) {
+    s32 temp_v0;
+
+    temp_v0 = sceIoClose(M2C_FIELD(arg0, s32 *, 0x405C));
+    M2C_FIELD(arg0, s32 *, 0x405C) = -1;
+    return temp_v0;
+}
 #endif
 
 #if FW_VERSION == 150

@@ -982,7 +982,17 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00022348_v350);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000025D8);
 
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00002600);
+#else
+void func_00002600(s32 arg0, void *arg1) {
+    if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
+
+    } else {
+        func_0000273C((s32) D_00022EE0);
+    }
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00002638);
 
@@ -1028,7 +1038,17 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00002AC4);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00002BD8);
 
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00002C00);
+#else
+void func_00002C00(s32 arg0, void *arg1) {
+    if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
+
+    } else {
+        func_00002D74((s32) D_00022EE0);
+    }
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00002C38);
 
@@ -2737,9 +2757,26 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00008AC8);
 
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000076E0);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00007798);
+#endif
 
+#if FW_VERSION == 100
+void func_00007798(s32 arg0, void *arg1) {
+    if (arg1 != NULL) {
+        if (D_00021CB0 == 0) {
+
+        } else {
+            Job_Cancel(0, D_00021CB0);
+        }
+        func_0000BDF0(M2C_FIELD(arg1, s32 *, 0x18), (s32) &func_000077F8, (s32) arg1, 0);
+    }
+}
+#endif
+
+#if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000077F8);
 #endif
 
@@ -3337,8 +3374,21 @@ void func_0000ABBC(struct Unk_func_0000ABBC_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION < 260 || FW_VERSION >= 282
+#if (FW_VERSION >= 102 && FW_VERSION < 260) || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000ABCC);
+#endif
+
+#if FW_VERSION == 100
+s32 func_0000ABCC(s32 arg0) {
+    s32 var_v0;
+
+    var_v0 = M2C_FIELD(arg0, s32 *, 0xA38);
+    if (var_v0 != 0) {
+        var_v0 = func_00013E50(var_v0);
+        M2C_FIELD(arg0, s32 *, 0xA38) = 0;
+    }
+    return var_v0;
+}
 #endif
 
 #if FW_VERSION < 271

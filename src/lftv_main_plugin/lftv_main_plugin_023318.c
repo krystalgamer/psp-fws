@@ -86,8 +86,19 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_023318", func_00020F98);
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_023318", func_000210DC);
 #endif
 
-#if FW_VERSION < 270
+#if FW_VERSION == 260
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_023318", func_0001D590);
+#endif
+
+#if FW_VERSION == 250
+void func_0001D590(s32 arg0, s32 arg1, s32 *arg2) {
+    s32 temp_v0;
+
+    temp_v0 = _ZN3paf4View4FindEPKc(&D_00043A80);
+    if (temp_v0 != 0) {
+        _ZN3paf4View9PlaySoundEPKc(temp_v0, arg2);
+    }
+}
 #endif
 
 #if FW_VERSION >= 282

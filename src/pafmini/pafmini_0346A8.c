@@ -974,7 +974,9 @@ void func_0003E860(void* arg0, s32 arg1, float* arg2) {
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003E87C);
+void func_0003E87C(void *arg0, s32 arg1, void *arg2) {
+    func_00055480((s32) arg0, arg1);
+}
 #else
 void func_0003E87C(void* arg0, s32 arg1, void* arg2) {
     _ZNK3paf7PhSPrim8GetStyleEiR4vec4(arg0, arg1, arg2);
@@ -4938,19 +4940,79 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005C33C);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005C368);
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005C394);
+#else
+void func_0005C394(s32 arg0, s32 arg1, s32 arg2) {
+    _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x20005, arg1);
+}
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005C3C0);
+#else
+void func_0005C3C0(s32 arg0, s32 arg1, s32 arg2) {
+    _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x20006, arg1);
+}
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005C3EC);
+#else
+void func_0005C3EC(s32 arg0, void *arg1, s32 arg2) {
+    if (func_000747C0(arg2, 0) == 0) {
 
+    } else {
+        M2C_FIELD(arg1, s32 *, 0xC) = (s32) M2C_FIELD(arg2, s32 *, 0x334);
+        _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x80004, (s32) arg1);
+    }
+}
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005C460);
+#else
+void func_0005C460(s32 arg0, void *arg1, s32 arg2) {
+    if (func_000747C0(arg2, 1) == 0) {
 
+    } else {
+        M2C_FIELD(arg1, s32 *, 0xC) = (s32) M2C_FIELD(arg2, s32 *, 0x334);
+        _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x80004, (s32) arg1);
+    }
+}
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005C4D4);
+#else
+void func_0005C4D4(s32 arg0, void *arg1, s32 arg2) {
+    if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
 
+    } else if (func_0005BF80(arg2, 2) != -1) {
+        _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x80006, (s32) arg1);
+        _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x80001, (s32) arg1);
+    }
+}
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005C55C);
+#else
+void func_0005C55C(s32 arg0, s32 arg1, s32 arg2) {
+    if (func_0005BF80(arg2, 1) != -1) {
+        _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x80005, arg1);
+        _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x80002, arg1);
+    }
+}
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005C5C8);
+#else
+void func_0005C5C8(s32 arg0, s32 arg1, s32 arg2) {
+    _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x80008, arg1);
+}
+#endif
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0007502C);
@@ -5028,10 +5090,30 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf10PhItemSpin10WidgetTypeEv);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00075140);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00075180);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000751C0);
+#endif
 
+#if FW_VERSION == 100
+void func_000751C0(M2C_UNK **arg0) {
+    *arg0 = &D_00105610;
+    func_0005AB94((s32) ((u8 *) arg0 + 0x678));
+    func_000682D0((s32) arg0);
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000751FC);
+#endif
+
+#if FW_VERSION == 100
+void func_000751FC(M2C_UNK **arg0) {
+    *arg0 = &D_00105610;
+    func_0005AB94((s32) ((u8 *) arg0 + 0x678));
+    func_000682D0((s32) arg0);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -5039,7 +5121,12 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000772EC);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00075238_v100);
+void func_00075238_v100(M2C_UNK **arg0) {
+    *arg0 = &D_00105610;
+    func_0005AB94((s32) ((u8 *) arg0 + 0x678));
+    func_000682D0((s32) arg0);
+    _ZdlPv(arg0);
+}
 #endif
 
 #if FW_VERSION < 282
