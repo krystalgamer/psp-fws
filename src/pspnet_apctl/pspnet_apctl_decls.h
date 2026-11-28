@@ -724,6 +724,7 @@ s32 func_000010EC(s32 *state);
 s32 func_00001250(SceNetApctlCtx *ctx, u32 *bits);
 s32 func_000014B8(SceNetApctlCtx *ctx, s32 prev, s32 *state, s32 *event);
 s32 func_00001710(SceSize args, void *argp);
+s32 func_0000172C(SceNetApctlCtx *ctx);
 s32 func_00001780(SceNetApctlCtx *ctx, s32 prev, s32 *state, s32 *event);
 s32 func_00001858(SceNetApctlCtx *ctx, s32 prev, s32 *state, s32 *event);
 s32 func_00001940(SceNetApctlCtx *ctx);

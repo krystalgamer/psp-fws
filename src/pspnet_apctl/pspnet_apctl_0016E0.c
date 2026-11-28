@@ -9,10 +9,10 @@
 #include "pspnet_apctl_decls.h"
 
 #if FW_VERSION >= 282
-s32 func_00000A30(struct Unk_func_000016E0_0 *arg0, s32 arg1) {
-    if (arg1 == 6) {
-        if ((arg0->unk7DC & 0xA) == 2) {
-            func_00002480((s32) arg0);
+s32 func_00000A30(SceNetApctlCtx *ctx, s32 event, s32 error) {
+    if (event == 6) {
+        if ((ctx->flags & 0xA) == 2) {
+            func_00002480(ctx);
         }
     }
     sceWlanDevDetach();
@@ -381,7 +381,52 @@ done:
 #endif
 
 #if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_000028B0);
+s32 func_000028B0(SceNetApctlCtx *ctx, s32 prev, s32 *state, s32 *event) {
+    u32 bits;
+    s32 ret;
+
+    ret = func_00000964(ctx, &bits);
+    if (ret < 0) {
+        goto error;
+    }
+    if (bits & 2) {
+        *event = 5;
+        goto done;
+    }
+    sceNetConfigSetIfEventFlag(ctx, 0, 0);
+    ret = sceNetConfigSetIfEventFlag(ctx, ctx->evf, 0x20);
+    if (ret < 0) {
+        goto error;
+    }
+    ret = 0x80410A06;
+    if (sceWlanGetSwitchState() == 0) {
+        goto error;
+    }
+    ret = func_0000172C(ctx);
+    bits = 0;
+    func_000023BC(ctx, 0x22, &bits, 0);
+    if (bits != 0) {
+        if (bits & 2) {
+            *event = 5;
+        } else {
+            *event = 6;
+        }
+        goto done;
+    }
+    if (ret < 0) {
+        goto error;
+    }
+    *event = 2;
+    goto done;
+error:
+    *event = 6;
+    ctx->error = ret;
+done:
+    *state = 0;
+    ctx->idle = 1;
+    func_00000A30(ctx, *event, ctx->error);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -2411,52 +2456,7 @@ void func_00005D14(SceNetDhcpCtx *dc, s32 state, s32 err) {
     }
     sceKernelExitThread(0);
 }
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
-void func_00005D14(SceNetDhcpCtx *dc, s32 state, s32 err) {
-    s32 sock;
-
-    switch (state) {
-    case 0:
-    case 1:
-    case 2:
-    case 3:
-    case 7:
-        break;
-    case 4:
-    case 5:
-    case 6:
-        if (func_000077D8(dc) < 0) {
-            break;
-        }
-        sock = func_00006050(dc->sock);
-        dc->sock = sock;
-        if (sock < 0) {
-            break;
-        }
-        func_00006088(sock, &dc->lease->unk3E8, dc->tx.bootp);
-        sceKernelDelayThread(100000);
-        if (dc->sock >= 0) {
-            sceNetInetClose(dc->sock);
-            dc->sock = -1;
-        }
-        break;
-    }
-    sceNetConfigDelArp(dc->arpAddr, dc->arpHw);
-    func_00004424(dc->ifname);
-    if (dc->callback != NULL) {
-        if (err == 0) {
-            dc->callback(1, 0);
-        } else {
-            dc->callback(4, err);
-        }
-    }
-    sceKernelExitThread(0);
-}
-#endif
-
-#if FW_VERSION >= 282
+#else
 void func_00005D14(SceNetDhcpCtx *dc, s32 state, s32 err) {
     s32 sock;
 
