@@ -999,35 +999,35 @@ void func_0002CC90(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 void func_0002CCAC(u32 arg0) {
-    _Z11PSJS_Mallocj(arg0);
+    ::PSJS_Malloc((unsigned int) (arg0));
 }
 
 void func_0002CCC8(void* arg0) {
-    _Z9PSJS_FreePv(arg0);
+    ::PSJS_Free((void*) (arg0));
 }
 
 void func_0002CCE4(u32 arg0) {
-    _Z11PSJS_Mallocj(arg0);
+    ::PSJS_Malloc((unsigned int) (arg0));
 }
 
 void func_0002CD00(void* arg0) {
-    _Z9PSJS_FreePv(arg0);
+    ::PSJS_Free((void*) (arg0));
 }
 
 void func_0002CD1C(u32 arg0) {
-    _Z11PSJS_Mallocj(arg0);
+    ::PSJS_Malloc((unsigned int) (arg0));
 }
 
 void func_0002CD38(void* arg0) {
-    _Z9PSJS_FreePv(arg0);
+    ::PSJS_Free((void*) (arg0));
 }
 
 void func_0002CD54(u32 arg0) {
-    _Z11PSJS_Mallocj(arg0);
+    ::PSJS_Malloc((unsigned int) (arg0));
 }
 
 void func_0002CD70(void* arg0) {
-    _Z9PSJS_FreePv(arg0);
+    ::PSJS_Free((void*) (arg0));
 }
 
 s32 func_0002CD8C(s32 arg0, s32 arg1) {

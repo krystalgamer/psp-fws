@@ -31,19 +31,19 @@ INCLUDE_ASM("nonmatchings/paf_02E200", func_0002E484);
 INCLUDE_ASM("nonmatchings/paf_02E200", func_0002E884);
 
 void _ZN10PSJSObjectnwEj(u32 arg0) {
-    _Z11PSJS_Mallocj(arg0);
+    ::PSJS_Malloc((unsigned int) (arg0));
 }
 
 void _ZN10PSJSObjectdlEPv(void* arg0) {
-    _Z9PSJS_FreePv(arg0);
+    ::PSJS_Free((void*) (arg0));
 }
 
 void func_0002E988(u32 arg0) {
-    _Z11PSJS_Mallocj(arg0);
+    ::PSJS_Malloc((unsigned int) (arg0));
 }
 
 void func_0002E9A4(void* arg0) {
-    _Z9PSJS_FreePv(arg0);
+    ::PSJS_Free((void*) (arg0));
 }
 
 void func_0002E9C0(void) {

@@ -992,7 +992,7 @@ s32 func_0000A6DC(struct Unk_func_0000A6DC_0 *arg0) {
     s32 temp_s2;
     s32 temp_v0;
 
-    temp_s2 = _Z9PSJS_ExecRK11PSJSContext((u8 *)arg0 + 0xF0);
+    temp_s2 = ((s32) ::PSJS_Exec(*(PSJSContext const *) ((u8 *)arg0 + 0xF0)));
     if (arg0->unkF8 == 0) {
         temp_v0 = ((s32) operator new((unsigned int) (0x40)));
         func_00010B58(temp_v0, 0x44, 0xC800);

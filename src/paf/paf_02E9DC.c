@@ -295,7 +295,7 @@ void func_0003191C(struct Unk_func_0003191C_0 *arg0) {
     if (temp_v0 == 0) {
 
     } else {
-        _Z9PSJS_FreePv(temp_v0);
+        ::PSJS_Free((void*) (temp_v0));
     }
 }
 
@@ -338,35 +338,35 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002F5B8);
 #endif
 
 void func_00031CC0(u32 arg0) {
-    _Z11PSJS_Mallocj(arg0);
+    ::PSJS_Malloc((unsigned int) (arg0));
 }
 
 s32 func_00031CDC(s32 *arg0) {
-    return _Z9PSJS_FreePv(arg0);
+    return ((M2C_UNK) ::PSJS_Free((void*) (arg0)));
 }
 
 void func_00031CF8(u32 arg0) {
-    _Z11PSJS_Mallocj(arg0);
+    ::PSJS_Malloc((unsigned int) (arg0));
 }
 
 void func_00031D14(void* arg0) {
-    _Z9PSJS_FreePv(arg0);
+    ::PSJS_Free((void*) (arg0));
 }
 
 void func_00031D30(u32 arg0) {
-    _Z11PSJS_Mallocj(arg0);
+    ::PSJS_Malloc((unsigned int) (arg0));
 }
 
 void func_00031D4C(void* arg0) {
-    _Z9PSJS_FreePv(arg0);
+    ::PSJS_Free((void*) (arg0));
 }
 
 void func_00031D68(u32 arg0) {
-    _Z11PSJS_Mallocj(arg0);
+    ::PSJS_Malloc((unsigned int) (arg0));
 }
 
 void func_00031D84(void* arg0) {
-    _Z9PSJS_FreePv(arg0);
+    ::PSJS_Free((void*) (arg0));
 }
 
 s32 func_00031DA0(s32 arg0, s32 arg1) {
@@ -956,27 +956,27 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00035AB8);
 INCLUDE_ASM("nonmatchings/paf_02E9DC", _ZN9PSJSValue6AssignERK11PSJSContextP13PSJSValueImpl);
 
 void func_00035FFC(u32 arg0) {
-    _Z11PSJS_Mallocj(arg0);
+    ::PSJS_Malloc((unsigned int) (arg0));
 }
 
 void func_00036018(void* arg0) {
-    _Z9PSJS_FreePv(arg0);
+    ::PSJS_Free((void*) (arg0));
 }
 
 void func_00036034(u32 arg0) {
-    _Z11PSJS_Mallocj(arg0);
+    ::PSJS_Malloc((unsigned int) (arg0));
 }
 
 void func_00036050(void* arg0) {
-    _Z9PSJS_FreePv(arg0);
+    ::PSJS_Free((void*) (arg0));
 }
 
 void _ZN9PSJSValuenaEj(u32 arg0) {
-    _Z11PSJS_Mallocj(arg0);
+    ::PSJS_Malloc((unsigned int) (arg0));
 }
 
 void _ZN9PSJSValuedaEPv(void* arg0) {
-    _Z9PSJS_FreePv(arg0);
+    ::PSJS_Free((void*) (arg0));
 }
 
 #if FW_VERSION >= 200
@@ -1698,11 +1698,11 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0003AF78);
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0003AFCC);
 
 void func_0003B020(u32 arg0) {
-    _Z11PSJS_Mallocj(arg0);
+    ::PSJS_Malloc((unsigned int) (arg0));
 }
 
 void func_0003B03C(void* arg0) {
-    _Z9PSJS_FreePv(arg0);
+    ::PSJS_Free((void*) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0003B058);

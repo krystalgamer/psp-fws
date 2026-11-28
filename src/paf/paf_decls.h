@@ -285,6 +285,11 @@ class PSJSValue {
 public:
     int Assign(PSJSContext const&, PSJSValueImpl*);
 };
+extern "C++" {
+int PSJS_Exec(PSJSContext const&);
+int PSJS_Free(void*);
+int PSJS_Malloc(unsigned int);
+}
 #endif
 
 #ifdef __cplusplus
