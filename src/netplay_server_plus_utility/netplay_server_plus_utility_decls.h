@@ -10,6 +10,14 @@
 extern "C" {
 #endif
 
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
+    int Sleep(int);
+}
+}
+#endif
+
 struct Unk_func_00001884_1 {
     u8 pad0[0xC];
     s32 unkC;
@@ -85,14 +93,7 @@ extern s8 D_00004894;
 extern M2C_UNK D_0000495C;
 extern s32 D_000049C0;
 
-M2C_UNK _ZN3paf4View12PageActivateEPKc(void *self, char *);
-M2C_UNK _ZN3paf4View12PageCloseAllEv(s32);
-M2C_UNK _ZN3paf4View8PageOpenEPKcii(s32, s32, M2C_UNK, M2C_UNK);
-M2C_UNK _ZN3paf4View9PageCloseEPKc(void *self, char *);
-M2C_UNK _ZN3paf5SleepEi(M2C_UNK);
-s32 _ZN3paf6Module12SetInterfaceEiPv(s32, s32, s32);
 M2C_UNK _ZNK3paf4View8PageRootEPKc(s32);
-M2C_UNK _ZdlPv(M2C_UNK **);
 M2C_UNK func_00000000(...);
 M2C_UNK func_0000015C(...);
 s32 func_000001FC(void);
