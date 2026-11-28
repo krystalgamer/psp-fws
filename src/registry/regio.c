@@ -31,6 +31,7 @@ fail:
 INCLUDE_ASM("nonmatchings/regio", regCreateFile);
 #endif
 
+#if FW_VERSION < 330
 s32 regOpenFile(const char *name) {
     char *path;
     s32 fd;
@@ -46,6 +47,9 @@ s32 regOpenFile(const char *name) {
     regFree(path);
     return fd;
 }
+#else
+INCLUDE_ASM("nonmatchings/regio", regOpenFile);
+#endif
 
 #if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/regio", func_00006EF0);
