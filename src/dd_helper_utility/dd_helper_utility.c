@@ -175,7 +175,9 @@ void func_00000580(s32 arg0) {
     _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_00004B08);
 }
 #else
-INCLUDE_ASM("nonmatchings/dd_helper_utility", func_00000580);
+void func_00000580(s32 arg0) {
+    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_00006ECC);
+}
 #endif
 
 #if FW_VERSION < 330

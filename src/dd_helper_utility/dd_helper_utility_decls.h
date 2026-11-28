@@ -70,6 +70,7 @@ extern M2C_UNK D_00004AF0;
 extern M2C_UNK D_00004B08;
 extern M2C_UNK D_00004B7C;
 extern M2C_UNK D_00004B88;
+extern M2C_UNK D_00006ECC;
 extern s32 D_00006F3C;
 
 void _ZN14Class_000047C8D0Ev(M2C_UNK **arg0);
