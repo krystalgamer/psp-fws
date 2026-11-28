@@ -370,6 +370,15 @@ struct Unk_vt_func_0002129C_temp_v0 {
 
 typedef void (*func_ptr)(void);
 
+#ifndef __cplusplus
+typedef struct FixedAlloc {
+    void *vptr;
+} FixedAlloc;
+typedef struct PageManager {
+    void *vptr;
+} PageManager;
+#endif
+
 extern s32 D_00018CA0;
 extern M2C_UNK D_000193BC;
 extern s32 D_0001A85C;
@@ -485,6 +494,7 @@ extern s32 D_0002B200;
 extern s32 D_0002B20C;
 extern s32 D_0002B218;
 extern const char D_0002B25C[];
+extern M2C_UNK D_0002B928;
 extern s32 D_00030304;
 extern M2C_UNK D_0003031C;
 extern s32 D_0003034C;
@@ -662,6 +672,7 @@ extern M2C_UNK func_00014A8C;
 extern M2C_UNK func_0001FC94;
 extern M2C_UNK func_00025388;
 
+s32 Job_isCanceled(M2C_UNK);
 M2C_UNK PhiPostSystemEvent(M2C_UNK, s32, s32);
 void _ZN11PageManager5ClearEv(struct Unk_vsh_7ADF6A69_0 *arg0);
 M2C_UNK _ZN3paf11SurfacePoolC1EPviPKc(s32, s32, M2C_UNK, M2C_UNK);
@@ -744,6 +755,7 @@ void func_0000377C(void);
 void func_00003994(void);
 void func_000039B8(void);
 s32 func_00003A3C(void);
+s32 func_00003AA8(s32 arg0, s32 arg1);
 s32 func_00003BB4(void);
 void func_00003C94(s32 arg0);
 void func_00003CB0(void);
@@ -786,9 +798,12 @@ void func_00005C08(void);
 void func_00005CD8(void);
 void func_00005CF8(void);
 void func_00005ED8(s32 arg0);
+void func_00006300(s32 arg0, void *arg1);
 s32 func_00006378(s32, s32);
 void func_000074EC(void);
+void func_00007554(s32 arg0, void *arg1);
 void func_00007AE4(void);
+s32 func_00007BE0(s32 arg0, s32 arg1);
 s32 func_00007CDC(s32);
 void func_00007E44(s32 arg0);
 s32 func_00007EC4(s32, s32);
@@ -858,6 +873,7 @@ s32 func_0000D738(s32);
 void func_0000DD70(void);
 void func_0000DD94(void *arg0);
 void func_0000E06C(struct Unk_func_0000E06C_0 *arg0);
+M2C_UNK func_0000E07C(void *);
 s32 func_0000E204(s32, s32);
 void func_0000E340(void);
 s32 func_0000E688(void);
@@ -962,9 +978,12 @@ void func_0001546C(void);
 void func_00015598(void *arg0, s32 arg1);
 void func_00015640(void **arg0);
 M2C_UNK func_00015838(...);
+s32 func_00015A70(s32);
 s32 func_00015B4C(s32);
 void func_000162C8(struct Unk_func_000162C8_0 *arg0);
 M2C_UNK func_00016310(void *, s32, s32);
+s32 func_000163A0(s32);
+s32 func_00016458(s32);
 s32 func_000165C8(s32);
 s32 func_00016904(void);
 void func_0001691C(void);
@@ -990,6 +1009,7 @@ s32 func_0001AE60(void);
 s32 func_0001AE68(void);
 s32 func_0001BCE4(s32, s32);
 s32 func_0001BD80(void);
+M2C_UNK func_0001BF38(Unk_D_0003089C *);
 void func_0001C118(struct Unk_func_0001C118_0 *arg0);
 void func_0001C164(struct Unk_func_0001C164_0 *arg0);
 void func_0001C198(void *arg0);
@@ -1042,6 +1062,8 @@ void func_00023AF4(struct Unk_func_00023AF4_0 *arg0, s32 arg1);
 M2C_UNK func_00023B28(void *);
 void func_00023C44(struct Unk_func_00023C44_0 *arg0);
 s32 func_00023CB8(s32, s32);
+void func_00023DDC(M2C_UNK **arg0);
+void func_00023E04(M2C_UNK **arg0);
 s32 func_00023E40(struct Unk_func_00023E40_0 *arg0);
 s32 func_00023E48(struct Unk_func_00023E48_0 *arg0);
 s32 func_00023E50(struct Unk_func_00023E50_0 *arg0);

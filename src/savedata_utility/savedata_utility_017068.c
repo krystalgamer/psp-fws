@@ -24,10 +24,28 @@ void ***func_0000FC68(void ***arg0, void *arg1, void **arg2) {
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0000FCD0);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0000FD0C);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0000FD48);
+#endif
 
+#if FW_VERSION == 100
+void func_0000FD48(M2C_UNK **arg0) {
+    *arg0 = &D_000202C8;
+    func_00010078((s32) ((u8 *) arg0 + 0x20));
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0000FD70);
+#endif
+
+#if FW_VERSION == 100
+void func_0000FD70(M2C_UNK **arg0) {
+    *arg0 = &D_000202C8;
+    func_00010078((s32) ((u8 *) arg0 + 0x20));
+}
 #endif
 
 #if FW_VERSION >= 350
@@ -72,8 +90,16 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_000171BC);
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00017234);
 #endif
 
-#if FW_VERSION != 271
+#if (FW_VERSION >= 102 && FW_VERSION < 271) || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_000172AC);
+#endif
+
+#if FW_VERSION == 100
+void func_000172AC(M2C_UNK **arg0) {
+    *arg0 = &D_000202C8;
+    func_00010078((s32) ((u8 *) arg0 + 0x20));
+    _ZdlPv(arg0);
+}
 #endif
 
 #if FW_VERSION < 271
@@ -317,7 +343,13 @@ s32 func_00017598(struct Unk_func_00000B08_0 *arg0, struct Unk_func_00000C70_1 *
 }
 #endif
 
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_000175D0);
+#else
+s32 func_000175D0(void *arg0) {
+    return 1;
+}
+#endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 void func_00012504(void *arg0, s8 arg1) {
@@ -1946,10 +1978,29 @@ void func_00016058(void *arg0) {
 }
 
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_000160CC);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_000161F0);
+#endif
 
+#if FW_VERSION == 100
+void func_000161F0(M2C_UNK **arg0) {
+    *arg0 = &D_000202C8;
+    func_00010078((s32) ((u8 *) arg0 + 0x20));
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00016218);
+#endif
+
+#if FW_VERSION == 100
+void func_00016218(M2C_UNK **arg0) {
+    *arg0 = &D_000202C8;
+    func_00010078((s32) ((u8 *) arg0 + 0x20));
+    _ZdlPv(arg0);
+}
 #endif
 
 #if FW_VERSION < 282

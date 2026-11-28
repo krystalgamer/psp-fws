@@ -333,7 +333,19 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067AA4);
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067BEC);
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067C4C);
+#else
+s32 func_00067C4C(s32 arg0, s32 arg1) {
+    s32 var_v0;
+
+    var_v0 = 1;
+    if (D_000E1280 != arg1) {
+        var_v0 = _ZNK3paf8PhWidget9IsInheritEPKc(arg0, arg1);
+    }
+    return var_v0;
+}
+#endif
 
 s32 func_00067C78(void) {
     return D_000E1280;

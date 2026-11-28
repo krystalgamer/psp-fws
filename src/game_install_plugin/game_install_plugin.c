@@ -11,15 +11,9 @@ INCLUDE_ASM("nonmatchings/game_install_plugin", func_00000024);
 
 INCLUDE_ASM("nonmatchings/game_install_plugin", func_000000AC);
 
-#if FW_VERSION >= 350
 void func_0000010C(void) {
     sce_paf_private_memcpy();
 }
-#else
-void func_0000010C(void) {
-    sce_paf_private_memcpy();
-}
-#endif
 
 INCLUDE_ASM("nonmatchings/game_install_plugin", module_start);
 
@@ -28,7 +22,13 @@ s32 module_stop(void) {
     return 0;
 }
 
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/game_install_plugin", func_00000178);
+#else
+void func_00000178(s32 arg0) {
+    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_00004048);
+}
+#endif
 
 #if FW_VERSION >= 350
 INCLUDE_RODATA("nonmatchings/game_install_plugin", D_000036D8);
@@ -172,7 +172,13 @@ void func_00000A00(void) {
 
 INCLUDE_ASM("nonmatchings/game_install_plugin", func_00000A1C);
 
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/game_install_plugin", func_00000B60);
+#else
+void func_00000B60(s32 arg0, s32 *arg1) {
+    func_00001710(*arg1);
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/game_install_plugin", func_00000B80);
 
@@ -192,7 +198,6 @@ INCLUDE_ASM("nonmatchings/game_install_plugin", func_00000FC8);
 
 INCLUDE_ASM("nonmatchings/game_install_plugin", func_000012B0);
 
-#if FW_VERSION >= 350
 void func_000012E0(s32 arg0, s32 arg1) {
     s32 var_v0;
 
@@ -202,17 +207,6 @@ void func_000012E0(s32 arg0, s32 arg1) {
     }
     func_000013CC(arg0, arg1, var_v0);
 }
-#else
-void func_000012E0(s32 arg0, s32 arg1) {
-    s32 var_v0;
-
-    var_v0 = 0;
-    if (arg1 != 0) {
-        var_v0 = sce_paf_private_wcslen(arg1);
-    }
-    func_000013CC(arg0, arg1, var_v0);
-}
-#endif
 
 INCLUDE_ASM("nonmatchings/game_install_plugin", func_00001330);
 
@@ -231,25 +225,13 @@ INCLUDE_ASM("nonmatchings/game_install_plugin", func_000014B8);
 
 INCLUDE_ASM("nonmatchings/game_install_plugin", func_000014D4);
 
-#if FW_VERSION >= 350
 void func_000014E0(void) {
     sce_paf_private_memalign();
 }
-#else
-void func_000014E0(void) {
-    sce_paf_private_memalign();
-}
-#endif
 
-#if FW_VERSION >= 350
 void func_000014FC(void) {
     sce_paf_private_free();
 }
-#else
-void func_000014FC(void) {
-    sce_paf_private_free();
-}
-#endif
 
 INCLUDE_ASM("nonmatchings/game_install_plugin", func_00001518);
 
@@ -259,35 +241,17 @@ void func_000015B8(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/game_install_plugin", func_000015C4);
 
-#if FW_VERSION >= 350
 void func_000015D0(void) {
     sce_paf_private_strncmp();
 }
-#else
-void func_000015D0(void) {
-    sce_paf_private_strncmp();
-}
-#endif
 
-#if FW_VERSION >= 350
 void func_000015EC(void) {
     sce_paf_private_strlen();
 }
-#else
-void func_000015EC(void) {
-    sce_paf_private_strlen();
-}
-#endif
 
-#if FW_VERSION >= 350
 void func_00001608(void) {
     sce_paf_private_memset();
 }
-#else
-void func_00001608(void) {
-    sce_paf_private_memset();
-}
-#endif
 
 INCLUDE_ASM("nonmatchings/game_install_plugin", func_00001624);
 
@@ -301,31 +265,18 @@ INCLUDE_RODATA("nonmatchings/game_install_plugin", D_00003CC8);
 
 INCLUDE_ASM("nonmatchings/game_install_plugin", func_00001744);
 
-#if FW_VERSION >= 350
 void func_0000183C(void) {
     sceUtility_private_5BA71568();
 }
-#else
-void func_0000183C(void) {
-    sceUtility_private_5BA71568();
-}
-#endif
 
 INCLUDE_ASM("nonmatchings/game_install_plugin", func_00001858);
 
 INCLUDE_ASM("nonmatchings/game_install_plugin", func_0000193C);
 
-#if FW_VERSION >= 350
 void func_000019F0(void) {
     func_000015B8(1);
     Job_Start(0, &func_00001A34, D_000040C8, -1, -1, &func_00001B1C);
 }
-#else
-void func_000019F0(void) {
-    func_000015B8(1);
-    Job_Start(0, &func_00001A34, D_000040C8, -1, -1, &func_00001B1C);
-}
-#endif
 
 INCLUDE_ASM("nonmatchings/game_install_plugin", func_00001A34);
 

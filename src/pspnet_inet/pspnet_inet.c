@@ -10,6 +10,7 @@
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetInetInit);
 
 s32 sceNetInetTerm(void) {
+    INET_STACK_CHECK(0xFF0);
     _sce_pspnet_stop_of_inet_module_in_netintr();
     func_000099D4();
     func_000096D0();
@@ -20,6 +21,7 @@ s32 sceNetInetTerm(void) {
 }
 
 s32 sceNetInetGetErrno(void) {
+    INET_STACK_CHECK(0xFF0);
     return _sce_pspnet_get_thread_errno();
 }
 #endif
@@ -62,22 +64,18 @@ INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigDelMRoute);
 
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigSetDefaultRoute);
 
-#if FW_VERSION < 201
 s32 sceNetConfigDelDefaultRoute(void) {
     struct sockaddr_in dst;
     struct sockaddr_in mask;
 
-    __builtin_memset(&dst, 0, sizeof(dst));
-    __builtin_memset(&mask, 0, sizeof(mask));
+    memset_i(&dst, 0, sizeof(dst));
+    memset_i(&mask, 0, sizeof(mask));
     mask.sin_family = AF_INET;
     dst.sin_family = AF_INET;
     mask.sin_len = sizeof(mask);
     dst.sin_len = sizeof(dst);
     return func_00001334(2, &dst, NULL, &mask, 0x802);
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigDelDefaultRoute);
-#endif
 
 s32 sceNetConfigGetDefaultRoute(struct in_addr *gw) {
     SceNetConfigRouteInfo info;
@@ -116,33 +114,25 @@ INCLUDE_ASM("nonmatchings/pspnet_inet", func_000014DC);
 
 INCLUDE_ASM("nonmatchings/pspnet_inet", func_00001624);
 
-#if FW_VERSION < 201
 s32 sceNetConfigGetDNS(SceNetBytes4 *primary, SceNetBytes4 *secondary) {
     if (primary != NULL) {
-        *primary = dns_primary;
+        memcpy_i(primary, &dns_primary, sizeof(*primary));
     }
     if (secondary != NULL) {
-        *secondary = dns_secondary;
+        memcpy_i(secondary, &dns_secondary, sizeof(*secondary));
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigGetDNS);
-#endif
 
-#if FW_VERSION < 201
 s32 sceNetConfigSetDNS(SceNetBytes4 *primary, SceNetBytes4 *secondary) {
     if (primary != NULL) {
-        dns_primary = *primary;
+        memcpy_i(&dns_primary, primary, sizeof(*primary));
     }
     if (secondary != NULL) {
-        dns_secondary = *secondary;
+        memcpy_i(&dns_secondary, secondary, sizeof(*secondary));
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigSetDNS);
-#endif
 
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetInetGetTcpcbstat);
 
@@ -448,7 +438,7 @@ INCLUDE_ASM("nonmatchings/pspnet_inet", func_00002684);
 INCLUDE_ASM("nonmatchings/pspnet_inet", func_00002CAC);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 282
 void sorflush(struct socket *so) {
     struct sockbuf *sb = &so->so_rcv;
     struct protosw *pr = so->so_proto;
@@ -461,7 +451,7 @@ void sorflush(struct socket *so) {
     func_00005AB8(so);
     sbunlock(sb);
     asb = *sb;
-    __builtin_memset(sb, 0, sizeof(*sb));
+    memset_i(sb, 0, sizeof(*sb));
     _sce_pspnet_splunlock(s);
     if (pr->pr_flags & PR_RIGHTS && pr->pr_domain->dom_dispose) {
         pr->pr_domain->dom_dispose(asb.sb_mb);
@@ -469,7 +459,25 @@ void sorflush(struct socket *so) {
     func_00004A3C(&asb);
 }
 #else
-INCLUDE_ASM("nonmatchings/pspnet_inet", sorflush);
+void sorflush(struct socket *so) {
+    struct sockbuf *sb = &so->so_rcv;
+    struct protosw *pr = so->so_proto;
+    s32 s;
+    struct sockbuf asb;
+
+    sb->sb_flags |= SB_NOINTR;
+    (void)sblock(sb, M_WAITOK);
+    s = _sce_pspnet_spllock();
+    func_000058CC(so);
+    sbunlock(sb);
+    asb = *sb;
+    memset_i(sb, 0, sizeof(*sb));
+    _sce_pspnet_splunlock(s);
+    if (pr->pr_flags & PR_RIGHTS && pr->pr_domain->dom_dispose) {
+        pr->pr_domain->dom_dispose(asb.sb_mb);
+    }
+    func_00004A3C(&asb);
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/pspnet_inet", func_00003A00);

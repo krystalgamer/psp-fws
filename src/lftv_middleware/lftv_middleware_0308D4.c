@@ -304,7 +304,13 @@ void func_000311D4(void) {
     sceKernelGetThreadId();
 }
 
+#if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/lftv_middleware_0308D4", func_000311F0);
+#else
+s32 func_000311F0(s32 arg0) {
+    return (sceKernelDelayThread(arg0 * 0x411B) == 0) ? 0 : -1;
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_0308D4", func_00031220);
 
@@ -422,9 +428,30 @@ void func_00031410(s32 arg0) {
     func_00031440(sceKernelGetThreadId(), arg0);
 }
 
+#if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/lftv_middleware_0308D4", func_00031440);
+#else
+s32 func_00031440(s32 arg0, s32 arg1) {
+    s32 temp_v0;
+    s32 var_v1;
 
+    temp_v0 = func_00030BB8(func_00030A38(), arg0);
+    var_v1 = -1;
+    if (temp_v0 != 0) {
+        M2C_FIELD(temp_v0, s32 *, 0x18) = arg1;
+        var_v1 = 0;
+    }
+    return var_v1;
+}
+#endif
+
+#if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/lftv_middleware_0308D4", func_00031490);
+#else
+void func_00031490(void) {
+    func_00030CF8(func_00030A38());
+}
+#endif
 
 #if FW_VERSION == 352
 void func_000314B4(struct Unk_func_000314B4_0 *arg0) {

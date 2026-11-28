@@ -741,8 +741,21 @@ void func_00002B14(void) {
 }
 #endif
 
-#if FW_VERSION == 300 || (FW_VERSION >= 350 && FW_VERSION < 352)
+#if FW_VERSION >= 350 && FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_00002B68);
+#endif
+
+#if FW_VERSION < 350
+void func_00002B68(void) {
+    s32 temp_s0;
+
+    temp_s0 = D_000B6824;
+    if (temp_s0 != 0) {
+        sceVshCommonUtil_1EBD43EA(temp_s0);
+        _ZdlPv(temp_s0);
+        D_000B6824 = 0;
+    }
+}
 #endif
 
 #if FW_VERSION == 352
@@ -758,32 +771,19 @@ void func_00002B68(void) {
 }
 #endif
 
-#if FW_VERSION >= 301 && FW_VERSION < 350
-void func_00002B68(void) {
-    s32 temp_s0;
-
-    temp_s0 = D_000B6824;
-    if (temp_s0 != 0) {
-        sceVshCommonUtil_1EBD43EA(temp_s0);
-        _ZdlPv(temp_s0);
-        D_000B6824 = 0;
-    }
-}
+#if FW_VERSION >= 350 && FW_VERSION < 352
+INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_00002BB4);
 #endif
 
-#if FW_VERSION == 300 || (FW_VERSION >= 350 && FW_VERSION < 352)
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_00002BB4);
+#if FW_VERSION < 350
+void func_00002BB4(s32 arg0) {
+    sceVshCommonUtil_8584376D(D_000B6824, arg0);
+}
 #endif
 
 #if FW_VERSION == 352
 void func_00002BB4(s32 arg0) {
     sceVshCommonUtil_8584376D(D_000B5FE4, arg0);
-}
-#endif
-
-#if FW_VERSION >= 301 && FW_VERSION < 350
-void func_00002BB4(s32 arg0) {
-    sceVshCommonUtil_8584376D(D_000B6824, arg0);
 }
 #endif
 
@@ -812,7 +812,7 @@ void func_00002E80(void) {
     func_00002D1C();
 }
 
-#if FW_VERSION == 300 || (FW_VERSION >= 350 && FW_VERSION < 352)
+#if FW_VERSION >= 350 && FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_00002E9C);
 #else
 void func_00002E9C(s32 arg0) {
@@ -833,7 +833,17 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_00002EFC);
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_00002F7C);
 
+#if FW_VERSION >= 301
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_00002FB0);
+#else
+void func_00002FB0(void) {
+    if (D_000B5FE8 == 0) {
+
+    } else {
+        func_0002CC5C((void *) D_000B5FE8);
+    }
+}
+#endif
 
 void func_00002FE4(void) {
     if (D_000B5FE8 == 0) {
@@ -861,7 +871,13 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_00003390);
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_00003C3C);
 
+#if FW_VERSION >= 301
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_00003CDC);
+#else
+void func_00003CDC(s32 arg0) {
+    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_000B62DC);
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_00003D00);
 
@@ -920,7 +936,7 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_00004970);
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_00004A5C);
 
-#if FW_VERSION == 300 || (FW_VERSION >= 350 && FW_VERSION < 352)
+#if FW_VERSION >= 350 && FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_00004B1C);
 #else
 s32 func_00004B1C(Class_000AE948 *arg0) {
@@ -947,7 +963,7 @@ s32 func_00004B70(void) {
     return 1;
 }
 
-#if FW_VERSION == 300 || (FW_VERSION >= 350 && FW_VERSION < 352)
+#if FW_VERSION >= 350 && FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_00004B78);
 #else
 void func_00004B78(Class_000AE948 *arg0) {
@@ -969,7 +985,7 @@ void func_00004B78(Class_000AE948 *arg0) {
 void func_00004BB8(void) {
 }
 
-#if FW_VERSION == 300 || (FW_VERSION >= 350 && FW_VERSION < 352)
+#if FW_VERSION >= 350 && FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_00004BC0);
 #else
 void func_00004BC0(Class_000AE948 *arg0) {
@@ -1991,9 +2007,21 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_0000AF64);
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_0000B074);
 
+#if FW_VERSION >= 301
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_0000B0D4);
+#else
+void func_0000B0D4(void *arg0, s32 arg1) {
+    func_0000B16C((s32) arg0, arg1, _ZNK3paf4View9GetStringEPKc(M2C_FIELD(arg0, s32 *, 4), &D_000AE208));
+}
+#endif
 
+#if FW_VERSION >= 301
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_0000B120);
+#else
+void func_0000B120(void *arg0, s32 arg1) {
+    func_0000B16C((s32) arg0, arg1, _ZNK3paf4View9GetStringEPKc(M2C_FIELD(arg0, s32 *, 4), &D_000AE224));
+}
+#endif
 
 void func_0000B16C(s32 arg0, s32 arg1, s32 arg2) {
     func_0000B2C8(arg0, arg1, arg2, arg0);

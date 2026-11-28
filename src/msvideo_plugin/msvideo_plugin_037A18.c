@@ -160,7 +160,13 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_000386E8);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_0003877C);
 
+#if FW_VERSION >= 103
 INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_00038820);
+#else
+s32 func_00038820(s32 arg0, s32 arg1) {
+    return (-(sceVideocodecStop(arg0, M2C_FIELD(arg1, s32 *, 0x10)) == 0) & 0x0FFFFFFF) - 0x0FFFFFFF;
+}
+#endif
 
 #if FW_VERSION < 150 || FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_0002BA14);

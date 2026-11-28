@@ -41,4 +41,11 @@ void func_00001F9C(struct Unk_func_00001F9C_0 *arg0) {
     func_0001A948(arg0->unk330);
 }
 
+#if FW_VERSION >= 301
 INCLUDE_ASM("nonmatchings/camera_plugin_001F80", func_00001FB8);
+#else
+s32 func_00001FB8(s32 arg0, s32 arg1) {
+    func_00001FE8((void **) arg0, M2C_FIELD(arg1, s32 *, 0x330) + 0x98);
+    return arg0;
+}
+#endif

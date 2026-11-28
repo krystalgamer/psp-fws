@@ -125,7 +125,15 @@ void func_00049EBC(M2C_UNK **arg0) {
     func_0004A08C((s32) arg0);
 }
 
+#if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/lftv_middleware_049660", func_00049EE4);
+#else
+void func_00049EE4(s32 **arg0) {
+    *arg0 = &D_00056E00;
+    func_0004A08C((s32) arg0);
+    _ZdlPv(arg0);
+}
+#endif
 
 void func_00049F1C(s32 arg0) {
     func_0004A190(arg0);
@@ -227,9 +235,23 @@ INCLUDE_ASM("nonmatchings/lftv_middleware_049660", func_0004A544);
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_049660", func_0004A578);
 
+#if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/lftv_middleware_049660", func_0004A5C8);
+#else
+void func_0004A5C8(s32 arg0, s32 arg1, s32 arg2) {
+    sce_paf_private_memalign(arg2);
+}
+#endif
 
+#if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/lftv_middleware_049660", func_0004A5E4);
+#else
+void func_0004A5E4(s32 arg0, s32 arg1) {
+    if (arg1 != 0) {
+        sce_paf_private_free(arg1);
+    }
+}
+#endif
 
 s32 func_0004A608(void) {
     return 0;
@@ -239,9 +261,23 @@ INCLUDE_ASM("nonmatchings/lftv_middleware_049660", func_0004A610);
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_049660", func_0004A65C);
 
+#if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/lftv_middleware_049660", func_0004A6AC);
+#else
+void func_0004A6AC(s32 arg0, s32 arg1, s32 arg2) {
+    sce_paf_private_memalign(arg2);
+}
+#endif
 
+#if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/lftv_middleware_049660", func_0004A6C8);
+#else
+void func_0004A6C8(s32 arg0, s32 arg1) {
+    if (arg1 != 0) {
+        sce_paf_private_free(arg1);
+    }
+}
+#endif
 
 s32 func_0004A6EC(void) {
     return 0;
@@ -251,7 +287,15 @@ INCLUDE_ASM("nonmatchings/lftv_middleware_049660", func_0004A6F4);
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_049660", func_0004A740);
 
+#if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/lftv_middleware_049660", func_0004A7AC);
+#else
+void func_0004A7AC(s32 arg0, s32 arg1) {
+    if (arg1 != 0) {
+        sce_paf_private_free(arg1);
+    }
+}
+#endif
 
 s32 func_0004A7D0(void) {
     return 0;
@@ -263,25 +307,53 @@ void func_0004A824(M2C_UNK **arg0) {
     *arg0 = &D_00056E80;
 }
 
+#if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/lftv_middleware_049660", func_0004A834);
+#else
+void func_0004A834(s32 **arg0) {
+    *arg0 = &D_00056E80;
+    _ZdlPv(arg0);
+}
+#endif
 
 void func_0004A85C(M2C_UNK **arg0) {
     *arg0 = &D_00056E80;
 }
 
+#if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/lftv_middleware_049660", func_0004A86C);
+#else
+void func_0004A86C(s32 **arg0) {
+    *arg0 = &D_00056E80;
+    _ZdlPv(arg0);
+}
+#endif
 
 void func_0004A894(M2C_UNK **arg0) {
     *arg0 = &D_00056E80;
 }
 
+#if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/lftv_middleware_049660", func_0004A8A4);
+#else
+void func_0004A8A4(s32 **arg0) {
+    *arg0 = &D_00056E80;
+    _ZdlPv(arg0);
+}
+#endif
 
 void func_0004A8CC(M2C_UNK **arg0) {
     *arg0 = &D_00056E80;
 }
 
+#if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/lftv_middleware_049660", func_0004A8DC);
+#else
+void func_0004A8DC(s32 **arg0) {
+    *arg0 = &D_00056E80;
+    _ZdlPv(arg0);
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_049660", func_0004A904);
 
@@ -309,7 +381,21 @@ void func_0004A980(struct Unk_func_0004A980_0 *arg0) {
     arg0->unk0 = &D_00056EC8;
 }
 
+#if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/lftv_middleware_049660", func_0004A9CC);
+#else
+void func_0004A9CC(s32 **arg0) {
+    s32 temp_a1;
+
+    temp_a1 = M2C_FIELD(arg0, s32 *, 4);
+    M2C_FIELD(arg0, s32 **, 0) = &D_00056EA0;
+    if (temp_a1 > 0) {
+        sceKernelDeleteSema((u32) temp_a1);
+    }
+    M2C_FIELD(arg0, s32 **, 0) = &D_00056EC8;
+    _ZdlPv(arg0);
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_049660", func_0004AA20);
 
@@ -319,7 +405,14 @@ void func_0004AB2C(M2C_UNK **arg0) {
     *arg0 = &D_00056EC8;
 }
 
+#if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/lftv_middleware_049660", func_0004AB3C);
+#else
+void func_0004AB3C(s32 **arg0) {
+    *arg0 = &D_00056EC8;
+    _ZdlPv(arg0);
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_049660", func_0004AB64);
 
@@ -381,7 +474,14 @@ void func_0004B458(M2C_UNK **arg0) {
     *arg0 = &D_00056F28;
 }
 
+#if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/lftv_middleware_049660", func_0004B468);
+#else
+void func_0004B468(s32 **arg0) {
+    *arg0 = &D_00056F28;
+    _ZdlPv(arg0);
+}
+#endif
 
 void func_0004B490(void) {
     sceKernelGetSystemTimeWide();
