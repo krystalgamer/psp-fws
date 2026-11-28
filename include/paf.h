@@ -7,6 +7,7 @@
 #include "common.h"
 
 #ifdef __cplusplus
+inline void *operator new(unsigned int, void *p) { return p; }  /* no throw(): no NULL check */
 
 /* forward declarations (tools/cxx_methods.py) */
 namespace paf { class PhEvent; }
@@ -74,6 +75,18 @@ public:
     void PageInactivate(char const*);
     void PlaySound(char const*);
     s32 GetModel(char const*) const;
+    int GetSound(char const*);
+    void * FindWidget(char const*) const;
+};
+
+class SurfacePool {
+public:
+    SurfacePool(void*, int, char const*);
+};
+
+class Module {
+public:
+    ~Module();
 };
 
 } // namespace paf

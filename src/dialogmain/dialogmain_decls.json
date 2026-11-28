@@ -2,16 +2,6 @@
  "funcs": {
   "File_AllocLoad": "s32 File_AllocLoad(const char *, M2C_UNK, M2C_UNK, M2C_UNK *, M2C_UNK);",
   "PhiPostSystemEvent": "M2C_UNK PhiPostSystemEvent(M2C_UNK, s32, s32);",
-  "_ZN3paf11SurfacePoolC1EPviPKc": "M2C_UNK _ZN3paf11SurfacePoolC1EPviPKc(s32, s32, M2C_UNK, M2C_UNK);",
-  "_ZN3paf4View8GetSoundEPKc": "s32 _ZN3paf4View8GetSoundEPKc(s32, M2C_UNK *);",
-  "_ZN3paf6ModuleD1Ev": "M2C_UNK _ZN3paf6ModuleD1Ev(s32);",
-  "_ZN3paf8PhWidget13UpdateCamerasEv": "M2C_UNK _ZN3paf8PhWidget13UpdateCamerasEv(void **);",
-  "_ZN3vsh10RebootLock4ExitEv": "M2C_UNK _ZN3vsh10RebootLock4ExitEv();",
-  "_ZN3vsh10RebootLock6RebootEv": "M2C_UNK _ZN3vsh10RebootLock6RebootEv();",
-  "_ZN3vsh19DeallocateCccBufferEv": "M2C_UNK _ZN3vsh19DeallocateCccBufferEv();",
-  "_ZNK3paf4View10FindWidgetEPKc": "void **_ZNK3paf4View10FindWidgetEPKc(s32, M2C_UNK *);",
-  "_ZdlPv": "M2C_UNK _ZdlPv(s32);",
-  "_Znwj": "s32 _Znwj(M2C_UNK);",
   "func_00000130": "void func_00000130(void);",
   "func_000001DC": "void func_000001DC(void);",
   "func_000001F0": "s32 func_000001F0(void);",
@@ -181,6 +171,7 @@
   "sce_paf_private_strlen": "M2C_UNK sce_paf_private_strlen();"
  },
  "types": {
+  "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int DeallocateCccBuffer();\n}\n}\nnamespace vsh {\nclass RebootLock {\npublic:\n    static int Exit();\n    static int Reboot();\n};\n}\n#endif",
   "Unk_func_00003660_0": "struct Unk_func_00003660_0 {\n    u8 pad0[0x98];\n    s32 unk98;\n    s32 unk9C;\n    s32 unkA0;\n    s32 unkA4;\n    s32 unkA8;\n    s32 unkAC;\n    s32 unkB0;\n    s32 unkB4;\n    s32 unkB8;\n    s32 unkBC;\n    s32 unkC0;\n    s32 unkC4;\n    s32 unkC8;\n    s32 unkCC;\n    s32 unkD0;\n    s32 unkD4;\n    s32 unkD8;\n    s32 unkDC;\n    s32 unkE0;\n    s32 unkE4;\n    s32 unkE8;\n    s32 unkEC;\n};",
   "Unk_vt_func_00001950_temp_v0": "struct Unk_vt_func_00001950_temp_v0 {\n    u8 pad0[0x70];\n    M2C_UNK (*unk70)(void **, M2C_UNK, M2C_UNK);\n};",
   "Unk_vt_func_00003FD4_temp_v0": "struct Unk_vt_func_00003FD4_temp_v0 {\n    u8 pad0[0xB0];\n    M2C_UNK (*unkB0)(void **, s32 *, M2C_UNK);\n};",

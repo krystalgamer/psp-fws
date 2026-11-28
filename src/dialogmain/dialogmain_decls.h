@@ -10,6 +10,21 @@
 extern "C" {
 #endif
 
+#ifdef __cplusplus
+extern "C++" {
+namespace vsh {
+    int DeallocateCccBuffer();
+}
+}
+namespace vsh {
+class RebootLock {
+public:
+    static int Exit();
+    static int Reboot();
+};
+}
+#endif
+
 struct Unk_func_00003660_0 {
     u8 pad0[0x98];
     s32 unk98;
@@ -47,6 +62,13 @@ struct Unk_vt_func_00003FD4_temp_v0 {
 };
 
 typedef void (*func_ptr)(void);
+
+#ifndef __cplusplus
+typedef struct RebootLock RebootLock;
+struct RebootLock {
+    void *vptr;
+};
+#endif
 
 extern s32 D_000076E8;
 extern M2C_UNK D_00007D28;
@@ -169,16 +191,6 @@ extern M2C_UNK func_0000292C;
 
 s32 File_AllocLoad(const char *, M2C_UNK, M2C_UNK, M2C_UNK *, M2C_UNK);
 M2C_UNK PhiPostSystemEvent(M2C_UNK, s32, s32);
-M2C_UNK _ZN3paf11SurfacePoolC1EPviPKc(s32, s32, M2C_UNK, M2C_UNK);
-s32 _ZN3paf4View8GetSoundEPKc(s32, M2C_UNK *);
-M2C_UNK _ZN3paf6ModuleD1Ev(s32);
-M2C_UNK _ZN3paf8PhWidget13UpdateCamerasEv(void **);
-M2C_UNK _ZN3vsh10RebootLock4ExitEv(void);
-M2C_UNK _ZN3vsh10RebootLock6RebootEv(void);
-M2C_UNK _ZN3vsh19DeallocateCccBufferEv(void);
-void **_ZNK3paf4View10FindWidgetEPKc(s32, M2C_UNK *);
-M2C_UNK _ZdlPv(s32);
-s32 _Znwj(M2C_UNK);
 void func_00000130(void);
 void func_000001DC(void);
 s32 func_000001F0(void);
