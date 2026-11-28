@@ -2363,6 +2363,7 @@ void func_00014258(struct inpcb *inp, struct mbuf *nam);
 void func_00014260(struct inpcb *inp, struct mbuf *nam);
 void func_000142CC(struct inpcb *inp, struct mbuf *nam);
 void func_00014480(struct inpcb *inp);
+s32 func_0001788C(s32 op, struct socket *so, s32 level, s32 optname, struct mbuf **mp);
 s32 func_00019A98(void);
 void func_00019C00(struct rtentry *rt);
 s32 func_0001A410(void);

@@ -151,6 +151,7 @@
   "func_00014260": "void func_00014260(struct inpcb *inp, struct mbuf *nam);",
   "func_000142CC": "void func_000142CC(struct inpcb *inp, struct mbuf *nam);",
   "func_00014480": "void func_00014480(struct inpcb *inp);",
+  "func_0001788C": "s32 func_0001788C(s32 op, struct socket *so, s32 level, s32 optname, struct mbuf **mp);",
   "func_00019A98": "s32 func_00019A98(void);",
   "func_00019C00": "void func_00019C00(struct rtentry *rt);",
   "func_0001A410": "s32 func_0001A410(void);",
