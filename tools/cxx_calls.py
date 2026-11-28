@@ -51,6 +51,8 @@ SHARED = {"paf": ROOT / "include/paf.h", "vsh": ROOT / "include/vsh.h"}
 CALL = re.compile(r"(?<![\w.>])(_Z\w+)\s*\(")
 SMALL = re.compile(r"^(?:bool|char|signed char|unsigned char|short|unsigned short|short int|wchar_t)$")
 OPS = {"_Znwj": "operator new", "_Znaj": "operator new[]", "_ZdlPv": "operator delete", "_ZdaPv": "operator delete[]"}
+from collections import Counter  # noqa: E402
+RAW_WHY = Counter()
 PLACEMENT = "inline void *operator new(unsigned int, void *p) { return p; }  /* no throw(): no NULL check */"
 
 
@@ -199,6 +201,18 @@ class Form:
         return f"    {st}{self.dret} {self.meth}({', '.join(self.params)}){cq};"
 
 
+def declared_already(text, cb, m):
+    """m (a member declaration line) is declared in the class block already (any virtual/static/return)."""
+    body = text[cb[0]:cb[1]]
+    mm = re.match(r"^\s*(?:static\s+)?(?:.*?\s)?(~?\w+)\((.*)\)", m)
+    if not mm:
+        return False
+    if mm[1].startswith("~"):
+        return bool(re.search(rf"{re.escape(mm[1])}\s*\(", body))
+    params = [p.strip() for p in CM.split_top(mm[2])] if mm[2].strip() else []
+    return existing_ret(text, cb, mm[1], params) is not None
+
+
 def existing_ret(text, cls_block, meth, params):
     """Return type of an existing declaration of meth(params) in a class block, or None."""
     body = text[cls_block[0]:cls_block[1]]
@@ -304,6 +318,8 @@ def main():
             new = fm.rewrite(sub, statement) if fm and m[1] not in skip else None
             if new is None:
                 raw += 1
+                RAW_WHY[(fm.why or (fm.kind or "?") + (" small-arg/arity/value" if fm.kind else "")) if fm else "no form"
+                        if m[1] not in skip else "doesn't compile"] += 1
                 out += text[i:m.start()] + f"{m[1]}({', '.join(sub)})"
             else:
                 changed += 1
@@ -352,8 +368,7 @@ def main():
             if where == "shared":
                 t = tshared[k]
                 cb = CM.class_block(t, qual)
-                have = {l.strip() for l in t[cb[0]:cb[1]].split("\n")}
-                add = [m for m in ms if m.strip() not in have]
+                add = [m for m in ms if not declared_already(t, cb, m)]
                 tshared[k] = t[:cb[1]] + "".join(m + "\n" for m in add) + t[cb[1]:]
             elif where == "shared-new":
                 ns, cn = qual.rsplit("::", 1)
@@ -363,8 +378,8 @@ def main():
                 tshared[k] = t[:pos] + blk + t[pos:]
             elif k is not None:
                 cb = CM.class_block(types[k], qual)
-                have = {l.strip() for l in types[k][cb[0]:cb[1]].split("\n")}
-                types[k] = types[k][:cb[1]] + "".join(m + "\n" for m in ms if m.strip() not in have) + types[k][cb[1]:]
+                types[k] = types[k][:cb[1]] + "".join(m + "\n" for m in ms if not declared_already(types[k], cb, m)) \
+                    + types[k][cb[1]:]
             else:
                 ns, _, cn = qual.rpartition("::")
                 cls = f"class {cn} {{\npublic:\n" + "".join(m + "\n" for m in ms) + "};\n"
@@ -418,7 +433,7 @@ def main():
             if w is None:
                 failed.add(n)
                 if a.v:
-                    print(f"  {n}: {err.strip().splitlines()[-1][:120] if err.strip() else '?'}")
+                    print(f"  {n}: " + " | ".join(err.splitlines())[:600])
         # restore declarations for the next round
         for q, txt in keep.items():
             if q in SHARED.values():
@@ -437,6 +452,12 @@ def main():
     c, r = apply_all(set(), bad_names)
     print(f"{mod}: {before} raw calls of mangled names, {c} rewritable, {r} stay raw "
           f"({len(bad_names)} names don't compile)")
+    if a.v:
+        RAW_WHY.clear()
+        for fm in forms.values():
+            fm.used = False
+        apply_all(set(), bad_names)
+        print("  raw: " + ", ".join(f"{k} {n}" for k, n in RAW_WHY.most_common(8)))
     if not a.apply:
         return
 
