@@ -4281,10 +4281,41 @@ s32 sceUmdMan_driver_815AA6D3(SceUmdDrive *drive) {
 #endif
 
 #if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/umdman", func_00005024);
+s32 func_00005024(SceUmdDrive *drive) {
+    if (drive == NULL)
+        return 0x80010016;
+    sceSysregAtaBusClockEnable();
+    return 0;
+}
+#endif
 
+#if (FW_VERSION >= 201 && FW_VERSION < 300) || (FW_VERSION >= 301 && FW_VERSION < 310)
+s32 func_00005050(SceUmdDrive *drive, s32 ret) {
+    if (drive == NULL)
+        return 0x80010016;
+    if (sceAtaIsDvdDrive()) {
+        if (ret == 0x80010074 || ret == 0x80210001)
+            goto reset;
+    } else {
+        if (ret == 0x802110D0 || ret == 0x80010074 || ret == 0x80210001)
+            goto reset;
+    }
+    goto done;
+reset:
+    sceAtaWaitBusBusyIE();
+    (void)*(volatile u8 *)0xBD70000E;
+    sceAtaDoSoftResetBit();
+done:
+    sceSysregAtaBusClockDisable();
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 300 || FW_VERSION >= 310
 INCLUDE_ASM("nonmatchings/umdman", func_00005050);
+#endif
 
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/umdman", func_0000510C);
 #endif
 
@@ -5254,7 +5285,25 @@ s32 func_0000530C(SceUmdDrive *drive) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/umdman", func_00005338);
+s32 func_00005338(SceUmdDrive *drive, s32 ret) {
+    if (drive == NULL)
+        return 0x80010016;
+    if (sceAtaIsDvdDrive()) {
+        if (ret == 0x8001006E || ret == 0x80210001)
+            goto reset;
+    } else {
+        if (ret == 0x802110D0 || ret == 0x8001006E || ret == 0x80210001)
+            goto reset;
+    }
+    goto done;
+reset:
+    sceAtaWaitBusBusyIE();
+    (void)*(volatile u8 *)0xBD70000E;
+    sceAtaDoSoftResetBit();
+done:
+    sceSysregAtaBusClockDisable();
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/umdman", func_000053F4);
 
