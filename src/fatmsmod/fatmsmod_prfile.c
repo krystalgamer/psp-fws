@@ -2800,7 +2800,7 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00021BD4);
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0001337C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00013E3C(void) {
     PfDirCursor *cur;
 
@@ -2817,7 +2817,7 @@ void func_00013E3C(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00013E3C);
 #endif
 
