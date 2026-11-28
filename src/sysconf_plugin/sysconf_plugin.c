@@ -11,7 +11,15 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00000024);
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000000AC);
 
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/sysconf_plugin", module_start);
+#else
+s32 module_start(s32 arg0, s32 *arg1) {
+    func_00000000();
+    func_000005EC(*arg1);
+    return 0;
+}
+#endif
 
 #if FW_VERSION < 282
 s32 module_stop(void) {
@@ -3255,9 +3263,18 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00005014);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00006EDC);
 #endif
 
-#if FW_VERSION < 350
+#if FW_VERSION >= 102 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00006F58);
-#else
+#endif
+
+#if FW_VERSION == 100
+void func_00006F58(void *arg0) {
+    _ZN3paf4View9PageCloseEPKc(D_0001F320, M2C_FIELD(M2C_FIELD(arg0, void **, 0x1D0), s8 **, 4));
+    InputDevice_PspPad_Unlock();
+}
+#endif
+
+#if FW_VERSION >= 350
 void func_00006F58(void *arg0) {
     _ZN3paf4View9PageCloseEPKc(D_00021C70, (char*) M2C_FIELD(M2C_FIELD(arg0, void **, 0x1D0), s32 **, 4));
     InputDevice_PspPad_Unlock();
@@ -6983,8 +7000,15 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000175BC);
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000175F8);
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000E680);
+#endif
+
+#if FW_VERSION == 100
+s32 func_0000E680(s32 arg0) {
+    M2C_FIELD(arg0, s32 *, 0x30) = -1;
+    return _ZN11PageManager4ExitEv();
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -7014,7 +7038,14 @@ void func_00017668(struct Unk_func_00017668_0 *arg0) {
 }
 #endif
 
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00017694);
+#else
+s32 func_00017694(s32 arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0x30) = arg1;
+    return _ZN3paf4View8PageOpenEPKcii(M2C_FIELD(arg0, s32 *, 4), &D_0001EE04, 0, 0);
+}
+#endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
 void func_0000E700(void *arg0) {
