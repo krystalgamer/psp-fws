@@ -157,7 +157,10 @@ void func_00000E68(M2C_UNK **arg0) {
 #endif
 
 #if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000E78);
+void func_00000E78(s32 **arg0) {
+    *arg0 = &D_00011890;
+    _ZdlPv(arg0);
+}
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
@@ -203,13 +206,7 @@ void func_00001208(void) {
 
 #if FW_VERSION >= 310
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00001260);
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00001298);
-#endif
-
-#if FW_VERSION >= 310 && FW_VERSION < 350
 void func_00001298(s32 arg0) {
     void *temp_v0;
 
@@ -465,17 +462,11 @@ INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_000008D0);
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000880);
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000868);
-#endif
-
-#if FW_VERSION < 201
+#if FW_VERSION < 271
 void func_00000868(s32 arg0) {
     _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_00011530);
 }
-#endif
 
-#if FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000C20);
 
 void func_00000CCC(void) {
@@ -564,13 +555,7 @@ void *func_000010AC(void **arg0) {
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_000010E4);
 
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_000011C4);
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_000013BC);
-#endif
-
-#if FW_VERSION == 100
 void func_000013BC(M2C_UNK **arg0) {
     *arg0 = &D_00011860;
     func_00000EA0((s32) ((u8 *) arg0 + 0x3C));
@@ -586,23 +571,11 @@ INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000EA0);
 
 #if FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000DEC);
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000E68);
-#endif
-
-#if FW_VERSION < 201
 void func_00000E68(s32 **arg0) {
     *arg0 = &D_00011890;
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000E78);
-#endif
-
-#if FW_VERSION < 201
 void func_00000E78(s32 **arg0) {
     *arg0 = &D_00011890;
     _ZdlPv(arg0);

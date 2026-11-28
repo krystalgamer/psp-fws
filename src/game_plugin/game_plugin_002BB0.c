@@ -191,7 +191,10 @@ void func_00003F18(M2C_UNK **arg0) {
 #endif
 
 #if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_0000403C);
+void func_0000403C(M2C_UNK **arg0) {
+    *arg0 = &D_00019308;
+    _ZdlPv(arg0);
+}
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
@@ -203,13 +206,7 @@ void func_0000403C(M2C_UNK **arg0) {
 
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004064);
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_0000412C);
-#endif
-
-#if FW_VERSION >= 282 && FW_VERSION < 350
 void func_0000412C(M2C_UNK **arg0) {
     *arg0 = &D_00011AE8;
     _ZdlPv(arg0);

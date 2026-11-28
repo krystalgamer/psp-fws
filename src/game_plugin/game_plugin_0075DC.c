@@ -3,11 +3,7 @@
 #include "common.h"
 #include "game_plugin_decls.h"
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_000075DC);
-#endif
-
-#if FW_VERSION >= 282 && FW_VERSION < 350
+#if FW_VERSION >= 282
 void func_000075DC(struct Unk_func_000075DC_0 *arg0) {
     M2C_UNK *temp_v0;
     M2C_UNK *var_v1;
@@ -259,25 +255,13 @@ void func_0000740C(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00012158;
     M2C_FIELD(arg0, s32 *, 0x30) = -1;
 }
-#endif
-
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_00008040);
-#endif
-
-#if FW_VERSION >= 282 && FW_VERSION < 350
+#else
 void func_00008040(struct Unk_func_00008040_0 *arg0, s32 arg1) {
     _ZN11PageManagerC2Ei(arg0, arg1);
     arg0->unk0 = &D_00012158;
     arg0->unk30 = -1;
 }
-#endif
 
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_00008078);
-#endif
-
-#if FW_VERSION >= 282 && FW_VERSION < 350
 void func_00008078(struct Unk_func_00008078_0 *arg0, s32 arg1) {
     _ZN11PageManagerC2Ei(arg0, arg1);
     arg0->unk0 = &D_00012158;
@@ -287,18 +271,12 @@ void func_00008078(struct Unk_func_00008078_0 *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_000080B0);
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_00007490);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 282
 s32 func_00007490(s32 arg0) {
     M2C_FIELD(arg0, s32 *, 0x30) = -1;
     return _ZN11PageManager4ExitEv();
 }
-#endif
-
-#if FW_VERSION >= 282
+#else
 void func_000080FC(struct Unk_func_000080FC_0 *arg0) {
     arg0->unk30 = -1;
     _ZN11PageManager4ExitEv();
