@@ -10,7 +10,15 @@ INCLUDE_ASM("nonmatchings/video_main_plugin", func_00000024);
 
 INCLUDE_ASM("nonmatchings/video_main_plugin", func_000000AC);
 
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/video_main_plugin", module_start);
+#else
+s32 module_start(s32 arg0, s32 *arg1) {
+    func_00000000();
+    func_00005824(*arg1);
+    return 0;
+}
+#endif
 
 s32 module_stop(void) {
     func_0004FF58();
@@ -511,9 +519,18 @@ void func_00001A04(s32 arg0, void *arg1) {
 }
 #endif
 
-#if FW_VERSION < 350
+#if FW_VERSION >= 282 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/video_main_plugin", func_00001A4C);
+#endif
 
+#if FW_VERSION == 271
+void func_00001A4C(void) {
+    M2C_FIELD(D_0005721C, s32 *, 0x34) = 0;
+    func_00029334(M2C_FIELD(D_0005721C, s32 *, 0x24));
+}
+#endif
+
+#if FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/video_main_plugin", func_00001A74);
 
 void func_00001ADC(struct Unk_func_00001ADC_0 *arg0) {
