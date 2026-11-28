@@ -73,9 +73,33 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00043658);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00043850);
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00035B14);
+#endif
 
+#if FW_VERSION == 100
+s32 func_00035B14(s32 arg0) {
+    s32 var_v0;
+
+    if ((u32) (M2C_FIELD(arg0, s32 *, 0xCC) - 1) < 0xFU) {
+        M2C_FIELD(arg0, s32 *, 0xCC) = 0x10;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x98) == 0) {
+        var_v0 = M2C_FIELD(arg0, s32 *, 0);
+    } else {
+        func_0005EBB0(arg0 + 0x98);
+        var_v0 = M2C_FIELD(arg0, s32 *, 0);
+    }
+    if (var_v0 == 0) {
+
+    } else {
+        var_v0 = func_0005E278(arg0);
+    }
+    return var_v0;
+}
+#endif
+
+#if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00035B88);
 #else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004392C);
@@ -353,7 +377,14 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00048E98);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00048FD0);
 #endif
 
+#if FW_VERSION >= 103
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004912C);
+#else
+s32 func_0004912C(s32 arg0, s32 arg1, void *arg2) {
+    M2C_FIELD(arg2, s32 *, 4) = (s32) (M2C_FIELD(arg2, s32 *, 4) | arg1);
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00049140);
 
