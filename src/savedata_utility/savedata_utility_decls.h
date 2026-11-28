@@ -13,6 +13,14 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
+extern "C++" {
+namespace vsh {
+    int Infobar_Close(bool);
+}
+}
+#endif
+
+#ifdef __cplusplus
 /* base class of Class_00024F10: ctor/dtor are single out-of-line copies (C2/D2 only:
    header inlines too big to inline, or another TU's linkonce); fields not typed yet */
 class Class_000119A0 {
@@ -993,7 +1001,6 @@ void _ZN3paf4View9PlaySoundEPKc(void *self, const char *name);
 s32 _ZN3paf6Module12SetInterfaceEiPv(s32, s32, s32);
 M2C_UNK _ZN3paf8PhXmList10SetItemNumEi(s32, M2C_UNK);
 M2C_UNK _ZN3paf9PhHandler11KillTimerCBEi(s32, M2C_UNK);
-M2C_UNK _ZN3vsh13Infobar_CloseEb(M2C_UNK);
 M2C_UNK _ZN3vsh13MessageDialog10HideDeleteEv(s32);
 s32 _ZN3vsh14GetString_BackE6Locale(M2C_UNK);
 s32 _ZN3vsh14GetString_BackEv(void);

@@ -1715,7 +1715,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_0000146C);
 void func_000014E8(struct Unk_vt_func_000014E8_arg0 **arg0, M2C_UNK arg1) {
     func_0000A290(arg1);
     func_000142C4(2, 0);
-    _ZN3vsh13Infobar_CloseEb(0);
+    vsh::Infobar_Close((bool) 0);
     (*arg0)->unk50(arg0, 0);
 }
 
