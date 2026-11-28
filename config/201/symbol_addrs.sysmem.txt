@@ -177,3 +177,4 @@ PartitionQueryMaxFreeMemSize = 0x00001318; // type:func
 PartitionQueryTotalFreeMemSize = 0x00001478; // type:func
 g_MemInfo_partList = 0x0000FEC0;
 _FreePartitionMemory = 0x00003A1C; // type:func
+sceKernelFillBlock64 = 0x0000557C; // type:func

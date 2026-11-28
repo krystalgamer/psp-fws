@@ -874,7 +874,28 @@ s32 sceKernelFillFreeBlock(s32 mpid, u32 c) {
     resumeIntr(oldIntr);
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 270
+s32 sceKernelFillFreeBlock(s32 mpid, u32 c) {
+    SceSysmemMemoryPartition *part = MpidToCB(mpid);
+    SceSysmemSeg *seg;
+    s32 oldIntr;
+    if (part == NULL) {
+        return 0x80020001;
+    }
+    oldIntr = suspendIntr();
+    for (seg = part->firstCtlBlk->segs; seg->size != 0; seg = seg->next) {
+        if (!seg->used) {
+            sceKernelFillBlock64((void *)(part->addr + (seg->offset << 8)), c, seg->size << 8);
+        }
+    }
+    resumeIntr(oldIntr);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 270
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelFillFreeBlock);
 #endif
 
@@ -1642,7 +1663,7 @@ s32 uidStrnlen(const char *s, s32 max) {
 
 INCLUDE_ASM("nonmatchings/sysmem", func_000055F0);
 
-INCLUDE_ASM("nonmatchings/sysmem", func_00005628);
+INCLUDE_ASM("nonmatchings/sysmem", sceKernelFillBlock64);
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
@@ -1775,7 +1796,7 @@ INCLUDE_ASM("nonmatchings/sysmem", func_00005544);
 #endif
 
 #if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/sysmem", func_0000557C);
+INCLUDE_ASM("nonmatchings/sysmem", sceKernelFillBlock64);
 
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelCopyGameInfo);
 #endif
