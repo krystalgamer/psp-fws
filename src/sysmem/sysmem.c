@@ -90,7 +90,29 @@ INCLUDE_RODATA("nonmatchings/sysmem", D_0000AB40);
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysmem", _AllocHeapMemory);
 
-INCLUDE_ASM("nonmatchings/sysmem", sceKernelGetHeapIDfromVAddr);
+SceUID sceKernelGetHeapIDfromVAddr(u32 addr) {
+    s32 oldIntr = suspendIntr();
+    SceSysmemUidCB *cur;
+    for (cur = g_HeapType->PARENT0; cur != g_HeapType; cur = cur->PARENT0) {
+        SceSysmemHeap *heap = UID_CB_TO_DATA(cur, g_HeapType, SceSysmemHeap);
+        SceSysmemHeapBlock *blk = heap->firstBlock;
+        SceSysmemHeapBlock *first = blk;
+        SceSysmemHeapBlock *next;
+        while (1) {
+            if (addr >= (u32)blk && addr < (u32)blk + ((SceSysmemLowheap *)(blk + 1))->size + 8) {
+                resumeIntr(oldIntr);
+                return cur->uid;
+            }
+            next = blk->next;
+            if (next == first) {
+                break;
+            }
+            blk = next;
+        }
+    }
+    resumeIntr(oldIntr);
+    return -1;
+}
 
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelIsValidHeap);
 
@@ -134,7 +156,29 @@ INCLUDE_ASM("nonmatchings/sysmem", sceKernelQueryLowheapInfo);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 280
-INCLUDE_ASM("nonmatchings/sysmem", sceKernelGetHeapIDfromVAddr);
+SceUID sceKernelGetHeapIDfromVAddr(u32 addr) {
+    s32 oldIntr = suspendIntr();
+    SceSysmemUidCB *cur;
+    for (cur = g_HeapType->PARENT0; cur != g_HeapType; cur = cur->PARENT0) {
+        SceSysmemHeap *heap = UID_CB_TO_DATA(cur, g_HeapType, SceSysmemHeap);
+        SceSysmemHeapBlock *blk = heap->firstBlock;
+        SceSysmemHeapBlock *first = blk;
+        SceSysmemHeapBlock *next;
+        while (1) {
+            if (addr >= (u32)blk && addr < (u32)blk + ((SceSysmemLowheap *)(blk + 1))->size + 8) {
+                resumeIntr(oldIntr);
+                return cur->uid;
+            }
+            next = blk->next;
+            if (next == first) {
+                break;
+            }
+            blk = next;
+        }
+    }
+    resumeIntr(oldIntr);
+    return -1;
+}
 
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelIsValidHeap);
 #endif
@@ -284,7 +328,29 @@ s32 sceKernelGetUidManHeapID(void) {
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysmem", sceKernelGetHeapIDfromVAddr);
+SceUID sceKernelGetHeapIDfromVAddr(u32 addr) {
+    s32 oldIntr = suspendIntr();
+    SceSysmemUidCB *cur;
+    for (cur = g_HeapType->PARENT0; cur != g_HeapType; cur = cur->PARENT0) {
+        SceSysmemHeap *heap = UID_CB_TO_DATA(cur, g_HeapType, SceSysmemHeap);
+        SceSysmemHeapBlock *blk = heap->firstBlock;
+        SceSysmemHeapBlock *first = blk;
+        SceSysmemHeapBlock *next;
+        while (1) {
+            if (addr >= (u32)blk && addr < (u32)blk + ((SceSysmemLowheap *)(blk + 1))->size + 8) {
+                resumeIntr(oldIntr);
+                return cur->uid;
+            }
+            next = blk->next;
+            if (next == first) {
+                break;
+            }
+            blk = next;
+        }
+    }
+    resumeIntr(oldIntr);
+    return -1;
+}
 
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelIsValidHeap);
 #endif
@@ -1317,7 +1383,24 @@ INCLUDE_ASM("nonmatchings/sysmem", func_000046D4);
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/sysmem", func_00003ED4);
 
-INCLUDE_ASM("nonmatchings/sysmem", func_00003F14);
+s32 func_00003F14(SceUID id) {
+    SceSysmemUidCB *uid;
+    SceSysmemUidCB *cb;
+    s32 oldIntr = suspendIntr();
+    s32 ret = sceKernelGetUIDcontrolBlockWithType(id, g_MemBlockType, &uid);
+    if (ret != 0) {
+        resumeIntr(oldIntr);
+        return ret;
+    }
+    cb = uid;
+    if (k1IsUserMode() && !(cb->attr & 0x10)) {
+        resumeIntr(oldIntr);
+        return 0x800200D1;
+    }
+    ret = sceKernelDeleteUID(id);
+    resumeIntr(oldIntr);
+    return ret;
+}
 
 u32 func_00003FBC(SceUID id) {
     s32 oldIntr = suspendIntr();
@@ -2933,7 +3016,21 @@ s32 sceKernelRegisterResumeHandler(s32 reg, void *handler, void *param) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/sysmem", sceKernelDispatchSuspendHandlers);
+s32 sceKernelDispatchSuspendHandlers(s32 unk) {
+    s32 gp;
+    s32 old;
+    s32 i;
+    __asm__ __volatile__("move %0, $gp" : "=r"(gp));
+    for (i = 0; i < 32; i++) {
+        SceSysmemSuspendHandler *h = &g_suspendHandlers[i];
+        if (h->handler != NULL) {
+            __asm__ __volatile__("move %0, $gp\n\tmove $gp, %1" : "=&r"(old) : "r"(h->gp) : "memory");
+            h->handler(unk, h->param);
+        }
+    }
+    __asm__ __volatile__("move %0, $gp\n\tmove $gp, %1" : "=&r"(old) : "r"(gp));
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelDispatchResumeHandlers);
 
