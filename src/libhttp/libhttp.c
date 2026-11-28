@@ -1,3 +1,4 @@
+/* cflags[201,250,260]: -O2 -frename-registers */
 /* compiler[271]: 1.9.2 */
 /* cflags[271]: -O2 -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
@@ -3125,9 +3126,7 @@ INCLUDE_RODATA("nonmatchings/libhttp", D_0001746C);
 
 #if FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/libhttp", func_00008DA4);
-#endif
 
-#if FW_VERSION < 201
 void func_00008EBC(const u8 *digest, char *out) {
     u16 i;
     u8 c;
@@ -3150,9 +3149,11 @@ void func_00008EBC(const u8 *digest, char *out) {
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
+#if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/libhttp", func_00008EBC);
+#endif
 
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/libhttp", func_00004198);
 
 INCLUDE_ASM("nonmatchings/libhttp", func_00004280);
@@ -3260,11 +3261,7 @@ void func_000050F4(void *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/libhttp", func_000050F4);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 271
 void func_000050F4(void *arg0) {
     s32 temp_v1;
     s32 temp_v1_2;
@@ -3293,6 +3290,10 @@ void func_000050F4(void *arg0) {
         } while (temp_s0 != NULL);
     }
 }
+#endif
+
+#if FW_VERSION >= 271
+INCLUDE_ASM("nonmatchings/libhttp", func_000050F4);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -4443,14 +4444,14 @@ s32 sceHttpEnd(void) {
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/libhttp", func_00008510);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 271
 s32 func_00008510(void) {
     return D_0000F1FC;
 }
+#endif
+
+#if FW_VERSION == 271
+INCLUDE_ASM("nonmatchings/libhttp", func_00008510);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -5015,24 +5016,22 @@ INCLUDE_ASM("nonmatchings/libhttp", func_00013044);
 INCLUDE_ASM("nonmatchings/libhttp", func_000130E4);
 
 INCLUDE_ASM("nonmatchings/libhttp", func_000130F0);
-
-INCLUDE_ASM("nonmatchings/libhttp", func_0000BA58);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 282
 s32 func_0000BA58(void) {
     return D_0000F590;
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/libhttp", func_0000BA64);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 271
 s32 func_0000BA64(void) {
     return M2C_VFIELD(&D_0000F590, s32, 8);
 }
+#endif
+
+#if FW_VERSION == 271
+INCLUDE_ASM("nonmatchings/libhttp", func_0000BA64);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
