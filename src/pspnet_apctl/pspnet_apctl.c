@@ -320,7 +320,34 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl", func_000004E4);
 #endif
 
 #if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/pspnet_apctl", sceNetApctlGetInfo);
+#if FW_VERSION >= 282
+s32 func_0000201C(s32 code, void *info);
+#else
+s32 func_000021E0(s32 code, void *info);
+#endif
+
+s32 sceNetApctlGetInfo(s32 code, void *info) {
+    if (sceKernelCheckThreadStack() < 0x13F0) {
+        return 0x80410005;
+    }
+#if FW_VERSION >= 282
+    if (D_00011DD0 == 0) {
+#else
+    if (D_00011870 == 0) {
+#endif
+        return 0x80410A0D;
+    }
+#if FW_VERSION >= 250
+    if (info == NULL) {
+        return 0x80410A03;
+    }
+#endif
+#if FW_VERSION >= 282
+    return func_0000201C(code, info);
+#else
+    return func_000021E0(code, info);
+#endif
+}
 #else
 s32 sceNetApctlGetInfo(s32 code, void *info) {
     return func_00001098(code, info);
