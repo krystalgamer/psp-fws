@@ -3098,21 +3098,13 @@ void ERR_clear_error(void) {
     temp_v0->unk144 = 0;
 }
 
-#if FW_VERSION == 282
-INCLUDE_ASM("nonmatchings/libssl", ERR_get_error);
-#else
 void ERR_get_error(void) {
     func_0001EA04(1, 0, 0, 0, 0);
 }
-#endif
 
-#if FW_VERSION == 282
-INCLUDE_ASM("nonmatchings/libssl", ERR_peek_error);
-#else
 void ERR_peek_error(void) {
     func_0001EA04(0, 0, 0, 0, 0);
 }
-#endif
 
 INCLUDE_RODATA("nonmatchings/libssl", D_0002D63C);
 
