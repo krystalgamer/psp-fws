@@ -5,7 +5,7 @@
 #if FW_VERSION >= 282
 void func_0000CE3C(M2C_UNK **arg0) {
     *arg0 = &D_00022508;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -376,7 +376,7 @@ void func_0000D19C(s32 **arg0) {
 void func_0000D1C4(s32 **arg0) {
     *arg0 = &D_000224F8;
     func_0000D214((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00009EC0);
@@ -415,7 +415,7 @@ void func_0000D19C(s32 **arg0) {
 void func_0000D1C4(s32 **arg0) {
     *arg0 = &D_000224F8;
     func_0000D214((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000D1FC);
@@ -430,7 +430,7 @@ s32 func_0000D214(s32 arg0) {
 
     temp_v0 = M2C_FIELD(arg0, s32 *, 0xC);
     if (temp_v0 != 0) {
-        _ZdaPv(temp_v0);
+        operator delete[]((void *) (temp_v0));
         M2C_FIELD(arg0, s32 *, 0xC) = 0;
     }
     var_v0 = M2C_FIELD(arg0, s32 *, 0x14);
@@ -611,7 +611,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_000114C0);
 #if FW_VERSION < 282
 void func_0000AD30(M2C_UNK **arg0) {
     *arg0 = &D_00022518;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
@@ -636,7 +636,7 @@ void func_0000D7B8(M2C_UNK **arg0) {
 
 void func_0000D7C8(M2C_UNK **arg0) {
     *arg0 = &D_00022518;
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000D7F0);
@@ -1490,11 +1490,11 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E3A4);
 #if FW_VERSION >= 260 && FW_VERSION < 282
 void func_0000D6C8(void) {
     void *sp0;
-    _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, _ZN3vsh15GetString_EnterEv());
+    _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, ((s32) vsh::GetString_Enter()));
     func_000020C4(&sp0);
-    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, _ZN3vsh14GetString_BackEv());
+    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, ((s32) vsh::GetString_Back()));
     func_000020C4(&sp0);
-    _ZN3vsh32SetButtonNavigationString_OptionEPKw(&sp0, _ZN3vsh16GetString_OptionEv());
+    _ZN3vsh32SetButtonNavigationString_OptionEPKw(&sp0, ((s32) vsh::GetString_Option()));
     func_000020C4(&sp0);
 }
 #endif
@@ -1516,11 +1516,11 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000FFF8);
 
 void func_0001009C(void) {
     void *sp0;
-    _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, _ZN3vsh15GetString_EnterEv());
+    _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, ((s32) vsh::GetString_Enter()));
     func_000020C4(&sp0);
-    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, _ZN3vsh14GetString_BackEv());
+    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, ((s32) vsh::GetString_Back()));
     func_000020C4(&sp0);
-    _ZN3vsh32SetButtonNavigationString_OptionEPKw(&sp0, _ZN3vsh16GetString_OptionEv());
+    _ZN3vsh32SetButtonNavigationString_OptionEPKw(&sp0, ((s32) vsh::GetString_Option()));
     func_000020C4(&sp0);
 }
 #endif
@@ -1559,7 +1559,7 @@ s32 func_0000D850(s32 arg0) {
 
     var_v0 = M2C_FIELD(arg0, s32 *, 0xC);
     if (var_v0 != 0) {
-        var_v0 = _ZN3vsh13MessageDialog10HideDeleteEv(var_v0);
+        var_v0 = ((M2C_UNK) ((vsh::MessageDialog *) (var_v0))->vsh::MessageDialog::HideDelete());
         M2C_FIELD(arg0, s32 *, 0xC) = 0;
     }
     return var_v0;
@@ -1582,7 +1582,7 @@ void func_00010224(struct Unk_func_00010184_0 *arg0) {
 
     temp_v0 = arg0->unk10;
     if (temp_v0 != 0) {
-        _ZN3vsh13MessageDialog10HideDeleteEv(temp_v0);
+        ((vsh::MessageDialog *) (temp_v0))->vsh::MessageDialog::HideDelete();
         arg0->unk10 = 0;
     }
 }
@@ -2210,7 +2210,7 @@ void func_000117F8(M2C_UNK **arg0) {
     *arg0 = &D_000226D0;
     func_0000F480(arg0);
     func_00011150((s32) ((u8 *) arg0 + 4));
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_000117F8);
@@ -2301,7 +2301,7 @@ void func_0000F644(void *arg0) {
 
     temp_v0 = M2C_FIELD(arg0, s32 *, 0xA20);
     if (temp_v0 != 0) {
-        _ZdaPv(temp_v0);
+        operator delete[]((void *) (temp_v0));
         M2C_FIELD(arg0, s32 *, 0xA20) = 0;
         M2C_FIELD(arg0, s32 *, 0xA24) = 0;
         M2C_FIELD(arg0, s32 *, 0xA28) = 0;
@@ -2315,7 +2315,7 @@ void func_00011AA0(struct Unk_func_00011AA0_0 *arg0) {
 
     temp_v0 = arg0->unkA20;
     if (temp_v0 != 0) {
-        _ZdaPv(temp_v0);
+        operator delete[]((void *) (temp_v0));
         arg0->unkA20 = 0;
         arg0->unkA24 = 0;
         arg0->unkA28 = 0;

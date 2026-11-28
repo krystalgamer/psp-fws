@@ -12,6 +12,40 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
+namespace paf {
+class PhSRender {
+public:
+    int SetStyle(int, int);
+};
+}
+namespace paf {
+class PhAppear {
+public:
+    static int ShadowRender();
+};
+}
+namespace paf {
+class PhHandler {
+public:
+    int KillTimerCB(int);
+};
+}
+extern "C++" {
+namespace vsh {
+    int GetString_Back();
+    int GetString_Enter();
+    int GetString_Option();
+}
+}
+namespace vsh {
+class MessageDialog {
+public:
+    int HideDelete();
+};
+}
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_000224C8 is data (vptr = label - 8 + 8) */
 class Class_000224C8 {
 public:
@@ -651,6 +685,10 @@ typedef struct Class_00022560 Class_00022560;
 typedef struct Class_00022578 Class_00022578;
 typedef struct Class_000226A0 Class_000226A0;
 typedef struct Class_00023078 Class_00023078;
+typedef struct MessageDialog MessageDialog;
+typedef struct PhAppear PhAppear;
+typedef struct PhHandler PhHandler;
+typedef struct PhSRender PhSRender;
 struct Class_00021E38 {
     void *vptr;
     s32 unk4;
@@ -678,6 +716,18 @@ struct Class_000226A0 {
     s32 unk4;
 };
 struct Class_00023078 {
+    void *vptr;
+};
+struct MessageDialog {
+    void *vptr;
+};
+struct PhAppear {
+    void *vptr;
+};
+struct PhHandler {
+    void *vptr;
+};
+struct PhSRender {
     void *vptr;
 };
 #endif
@@ -753,33 +803,15 @@ void _ZN14Class_000226A0C1Ei(struct Unk_func_0000FB84_0 *arg0, s32 arg1);
 s32 _ZN14Class_000226A0C2Ei(s32, s32);
 M2C_UNK _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(M2C_UNK *, s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
 M2C_UNK _ZN3paf4View12PageActivateEPKc(s32);
-M2C_UNK _ZN3paf4View12PageCloseAllEv(s32);
-s32 _ZN3paf4View8PageOpenEPKcii(s32, s32, s32, s32);
 M2C_UNK _ZN3paf4View9PageCloseEPKc(s32);
-s32 _ZN3paf6Module12SetInterfaceEiPv(s32, s32, s32);
-s32 _ZN3paf8PhAppear12ShadowRenderEv(void);
-s32 _ZN3paf8PhWidget9FindChildEPKci(s32, const char *, M2C_UNK);
-s32 _ZN3paf9PhHandler11KillTimerCBEi(s32, s32);
-M2C_UNK _ZN3paf9PhSRender8SetStyleEii(s32, M2C_UNK, M2C_UNK);
-M2C_UNK _ZN3vsh10OptionMenu4HideEv(void);
-M2C_UNK _ZN3vsh10OptionMenu4ShowEv(void);
-M2C_UNK _ZN3vsh10OptionMenu5CloseEPN3paf4ViewEPKcS5_(M2C_UNK, M2C_UNK, M2C_UNK);
-M2C_UNK _ZN3vsh13MessageDialog10HideDeleteEv(s32);
 s32 _ZN3vsh14GetString_BackE6Locale(M2C_UNK);
-s32 _ZN3vsh14GetString_BackEv(void);
 s32 _ZN3vsh15GetString_EnterE6Locale(M2C_UNK);
-s32 _ZN3vsh15GetString_EnterEv(void);
 s32 _ZN3vsh16GetString_OptionE6Locale(M2C_UNK);
-s32 _ZN3vsh16GetString_OptionEv(void);
 M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
 M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);
 M2C_UNK _ZN3vsh32SetButtonNavigationString_OptionEPKw(void *, s32);
 M2C_UNK _ZNK3paf4View10GetTextureEPKc(s32 *, s32, const char *);
-M2C_UNK _ZNK3paf4View8PageRootEPKc(void *self, char *);
-s32 _ZNK3paf4View9GetStringEPKc(s32, M2C_UNK *);
 M2C_UNK _ZdaPv(s32);
-M2C_UNK _ZdlPv(void *);
-s32 _Znwj(M2C_UNK);
 M2C_UNK func_00000000(...);
 void func_0000015C_v100(void);
 void func_0000015C_v150(void);

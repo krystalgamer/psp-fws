@@ -101,7 +101,7 @@ void func_000133C4(M2C_UNK **arg0) {
 void func_000133EC(M2C_UNK **arg0) {
     *arg0 = &D_00022B58;
     func_00013604((s32) ((u8 *) arg0 + 0x20));
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -114,7 +114,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00013428);
 
 #if FW_VERSION < 282
 s32 func_00011004(void *arg0) {
-    _ZN3paf4View12PageCloseAllEv(M2C_FIELD(arg0, s32 *, 4));
+    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageCloseAll();
     return 0;
 }
 
@@ -144,7 +144,7 @@ void func_00011110(void *arg0) {
     if (M2C_FIELD(temp_s1, s32 *, 4) == 0) {
         M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     } else {
-        _ZN3paf4View12PageCloseAllEv(M2C_FIELD(arg0, s32 *, 4));
+        ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageCloseAll();
         M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     }
     func_00013680(temp_s1);
@@ -164,7 +164,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00011D98);
 
 #if FW_VERSION >= 282
 s32 func_0001346C(struct Unk_func_0001346C_0 *arg0) {
-    _ZN3paf4View12PageCloseAllEv(arg0->unk4);
+    ((paf::View *) (arg0->unk4))->paf::View::PageCloseAll();
     return 0;
 }
 
@@ -180,7 +180,7 @@ void func_000134AC(struct Unk_func_000134AC_0 *arg0) {
     if (temp_s1->unk4 == 0) {
         arg0->unk1C = 0;
     } else {
-        _ZN3paf4View12PageCloseAllEv(arg0->unk4);
+        ((paf::View *) (arg0->unk4))->paf::View::PageCloseAll();
         arg0->unk1C = 0;
     }
     func_00013680(temp_s1);
@@ -209,15 +209,15 @@ void func_000111A4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5,
 
 #if FW_VERSION < 282
 void func_000111EC(void) {
-    _ZN3vsh10OptionMenu4ShowEv();
+    vsh::OptionMenu::Show();
 }
 
 void func_00011208(void) {
-    _ZN3vsh10OptionMenu4HideEv();
+    vsh::OptionMenu::Hide();
 }
 
 void func_00011224(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    _ZN3vsh10OptionMenu5CloseEPN3paf4ViewEPKcS5_(arg1, arg2, arg3);
+    vsh::OptionMenu::Close((paf::View*) (arg1), (char const*) (arg2), (char const*) (arg3));
     M2C_FIELD(arg0, s8 *, 0x34) = 0;
 }
 
@@ -231,15 +231,15 @@ void func_00013540(struct Unk_func_00013540_0 *arg0, s32 arg1, s32 arg2, s32 arg
 }
 
 void func_0001358C(void) {
-    _ZN3vsh10OptionMenu4ShowEv();
+    vsh::OptionMenu::Show();
 }
 
 void func_000135A8(void) {
-    _ZN3vsh10OptionMenu4HideEv();
+    vsh::OptionMenu::Hide();
 }
 
 void func_000135C4(struct Unk_func_000135C4_0 *arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    _ZN3vsh10OptionMenu5CloseEPN3paf4ViewEPKcS5_(arg1, arg2, arg3);
+    vsh::OptionMenu::Close((paf::View*) (arg1), (char const*) (arg2), (char const*) (arg3));
     arg0->unk34 = 0;
 }
 
@@ -311,7 +311,7 @@ s32 func_00013738(struct Unk_func_00013738_0 *arg0) {
 #endif
 
 void func_00013740(void *arg0, s32 arg1) {
-    _ZN3paf4View8PageOpenEPKcii(M2C_FIELD(arg0, s32 *, 4), arg1, 0, 0);
+    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageOpen((char const*) (arg1), 0, 0);
 }
 
 #if FW_VERSION < 282
@@ -324,7 +324,7 @@ void func_000113E0(void *arg0) {
 }
 
 void func_000113FC(void *arg0, s32 arg1) {
-    _ZNK3paf4View8PageRootEPKc(M2C_FIELD(arg0, s32 *, 4), arg1);
+    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageRoot((char const*) (arg1));
 }
 #endif
 
@@ -364,7 +364,7 @@ void func_00013780(struct Unk_func_00013780_0 *arg0) {
 }
 
 void func_0001379C(struct Unk_func_0001379C_0 *arg0, s32 arg1) {
-    _ZNK3paf4View8PageRootEPKc(arg0->unk4, arg1);
+    ((paf::View *) (arg0->unk4))->paf::View::PageRoot((char const*) (arg1));
 }
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_000137B8);
@@ -1895,13 +1895,13 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00018D20);
 
 #if FW_VERSION < 282
 void func_00016D30(void *arg0) {
-    _ZN3paf4View12PageCloseAllEv(M2C_FIELD(arg0, s32 *, 4));
+    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageCloseAll();
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     func_00013680(arg0 + 0x20);
 }
 #else
 void func_00018D40(struct Unk_func_00018D40_0 *arg0) {
-    _ZN3paf4View12PageCloseAllEv(arg0->unk4);
+    ((paf::View *) (arg0->unk4))->paf::View::PageCloseAll();
     arg0->unk1C = 0;
     func_00013680((u8 *)arg0 + 0x20);
 }
@@ -1976,7 +1976,7 @@ void func_00019204(M2C_UNK **arg0) {
 void func_0001922C(M2C_UNK **arg0) {
     *arg0 = &D_00022B58;
     func_00013604((s32) ((u8 *) arg0 + 0x20));
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00019268);
