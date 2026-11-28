@@ -1,5 +1,6 @@
 // shared names (tools/add_version.py) begin
 func_0000014C = 0x00000104; // type:func rom:0x184
+meBootPatch = 0x00000120; // type:func
 // shared names (tools/add_version.py) end
 
 // NID-derived names
@@ -12,3 +13,5 @@ sceSysregMeResetEnable = 0x000001E4; // type:func
 sceSysregMeResetDisable = 0x000001EC; // type:func
 sceSysregVmeResetDisable = 0x000001F4; // type:func
 sceSysregMeBusClockEnable = 0x000001FC; // type:func
+meImageGz = 0x00000370;
+meImage2Gz = 0x0000AD10;

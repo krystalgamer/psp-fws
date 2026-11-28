@@ -10,3 +10,5 @@ sceSysregMeResetEnable = 0x00000230; // type:func
 sceSysregMeResetDisable = 0x00000238; // type:func
 sceSysregVmeResetDisable = 0x00000240; // type:func
 sceSysregMeBusClockEnable = 0x00000248; // type:func
+func_0000014C = 0x0000014C; // type:func
+meBootPatch = 0x00000160; // type:func

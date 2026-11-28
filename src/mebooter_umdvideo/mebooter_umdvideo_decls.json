@@ -1,4 +1,19 @@
 {
- "funcs": {},
- "vars": {}
+ "funcs": {
+  "memcpy": "void *memcpy(void *dst, const void *src, u32 n);",
+  "sceDdrFlush": "s32 sceDdrFlush(s32 mask);",
+  "sceKernelDcacheWritebackInvalidateAll": "void sceKernelDcacheWritebackInvalidateAll(void);",
+  "sceKernelGzipDecompress": "s32 sceKernelGzipDecompress(void *dst, u32 size, const void *src, u32 *crc);",
+  "sceSysregAvcResetDisable": "s32 sceSysregAvcResetDisable(void);",
+  "sceSysregMeBusClockEnable": "s32 sceSysregMeBusClockEnable(void);",
+  "sceSysregMeResetDisable": "s32 sceSysregMeResetDisable(void);",
+  "sceSysregMeResetEnable": "s32 sceSysregMeResetEnable(void);",
+  "sceSysregVmeResetDisable": "s32 sceSysregVmeResetDisable(void);"
+ },
+ "vars": {
+  "func_0000014C": "extern void func_0000014C(void);",
+  "meBootPatch": "extern char meBootPatch[];",
+  "meImage2Gz": "extern u8 meImage2Gz[];",
+  "meImageGz": "extern u8 meImageGz[];"
+ }
 }
