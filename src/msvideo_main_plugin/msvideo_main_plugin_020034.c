@@ -128,33 +128,9 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_020034", func_00020C54);
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_020034", func_00020D58);
 
-void func_00020DE8(M2C_UNK **arg0) {
-    *arg0 = &D_000B0700;
+Class_000B0700::~Class_000B0700() {
     D_000B6140 = 0;
-    _ZN14Class_000AE948D2Ev((s32) arg0);
 }
-
-void func_00020E14(M2C_UNK **arg0) {
-    *arg0 = &D_000B0700;
-    D_000B6140 = 0;
-    _ZN14Class_000AE948D2Ev((s32) arg0);
-}
-
-#if FW_VERSION < 352
-void func_00020E40(s32 **arg0) {
-    *arg0 = &D_000B0700;
-    D_000B6140 = NULL;
-    _ZN14Class_000AE948D2Ev((s32) arg0);
-    operator delete((void *) ((s32) arg0));
-}
-#else
-void func_00020E40(s32 **arg0) {
-    *arg0 = &D_000B0700;
-    D_000B6140 = 0;
-    _ZN14Class_000AE948D2Ev((s32) arg0);
-    operator delete((void *) ((s32) arg0));
-}
-#endif
 
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_020034", D_000B05CC);
 
@@ -291,6 +267,10 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_020034", func_00021F1C);
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_020034", D_000B06C0);
 
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_020034", D_000B0700);
+
+__asm__(".globl _ZTV16Class_000B0700_2\n_ZTV16Class_000B0700_2 = D_000B0700 - 8\n");
+
+__asm__(".globl _ZTV14Class_000B0700\n_ZTV14Class_000B0700 = D_000B0700 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_020034", D_000B0738);
 
@@ -459,23 +439,8 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_020034", func_00023DC4);
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_020034", func_00023EB0);
 
-void func_00023F9C(M2C_UNK **arg0) {
-    *arg0 = &D_000B0700;
+Class_000B0700_2::~Class_000B0700_2() {
     D_000B61E4 = 0;
-    _ZN14Class_000AE948D2Ev((s32) arg0);
-}
-
-void func_00023FC8(M2C_UNK **arg0) {
-    *arg0 = &D_000B0700;
-    D_000B61E4 = 0;
-    _ZN14Class_000AE948D2Ev((s32) arg0);
-}
-
-void func_00023FF4(s32 **arg0) {
-    *arg0 = &D_000B0700;
-    D_000B61E4 = 0;
-    _ZN14Class_000AE948D2Ev((s32) arg0);
-    operator delete((void *) ((s32) arg0));
 }
 
 #if FW_VERSION < 350

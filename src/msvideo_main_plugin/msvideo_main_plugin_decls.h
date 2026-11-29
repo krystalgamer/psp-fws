@@ -130,6 +130,22 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV14Class_000B0700 is data (vptr = label - 8 + 8) */
+class Class_000B0700 : public Class_000AE948 {
+public:
+    virtual ~Class_000B0700();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_000B0700_2 is data (vptr = label - 8 + 8) */
+class Class_000B0700_2 : public Class_000AE948 {
+public:
+    virtual ~Class_000B0700_2();
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_000B10E0 is data (vptr = label - 8 + 8) */
 class Class_000B10E0 {
 public:
@@ -3497,6 +3513,8 @@ typedef struct Class_000AF8F0 Class_000AF8F0;
 typedef struct Class_000AFD48 Class_000AFD48;
 typedef struct Class_000AFF00 Class_000AFF00;
 typedef struct Class_000B00D8 Class_000B00D8;
+typedef struct Class_000B0700 Class_000B0700;
+typedef struct Class_000B0700_2 Class_000B0700_2;
 typedef struct Class_000B10E0 Class_000B10E0;
 typedef struct Class_000B15A8 Class_000B15A8;
 typedef struct Class_000B2040 Class_000B2040;
@@ -3564,6 +3582,18 @@ struct Class_000AFF00 {
     s32 unkC;
 };
 struct Class_000B00D8 {
+    void *vptr;
+    s32 unk4;
+    u8 pad8[0x4];
+    s32 unkC;
+};
+struct Class_000B0700 {
+    void *vptr;
+    s32 unk4;
+    u8 pad8[0x4];
+    s32 unkC;
+};
+struct Class_000B0700_2 {
     void *vptr;
     s32 unk4;
     u8 pad8[0x4];
@@ -3865,6 +3895,9 @@ void _ZN14Class_000AFF00D2Ev(M2C_UNK **arg0);
 void _ZN14Class_000B00D8D0Ev(s32 **arg0);
 void _ZN14Class_000B00D8D1Ev(s32 **arg0);
 void _ZN14Class_000B00D8D2Ev(s32 **arg0);
+void _ZN14Class_000B0700D0Ev(s32 **arg0);
+void _ZN14Class_000B0700D1Ev(M2C_UNK **arg0);
+void _ZN14Class_000B0700D2Ev(M2C_UNK **arg0);
 void _ZN14Class_000B10E0D0Ev(M2C_UNK **arg0);
 void _ZN14Class_000B10E0D1Ev(M2C_UNK **arg0);
 void _ZN14Class_000B10E0D2Ev(M2C_UNK **arg0);
@@ -3936,6 +3969,9 @@ void _ZN14Class_000B4708D2Ev(M2C_UNK **arg0);
 void _ZN14Class_000B4A08D0Ev(M2C_UNK **arg0);
 void _ZN14Class_000B4A08D1Ev(M2C_UNK **arg0);
 void _ZN14Class_000B4A08D2Ev(M2C_UNK **arg0);
+void _ZN16Class_000B0700_2D0Ev(s32 **arg0);
+void _ZN16Class_000B0700_2D1Ev(M2C_UNK **arg0);
+void _ZN16Class_000B0700_2D2Ev(M2C_UNK **arg0);
 M2C_UNK _ZN3paf8PhWidget10SetTimeoutEifPFvPS0_PNS_7PhTimerEiPvES4_(s32);
 M2C_UNK _ZN3paf8PhWidget11SetIntervalEifPFvPS0_PNS_7PhTimerEiPvES4_(s32);
 s32 _ZN3paf8PhWidget9FindChildEPKci(s32, M2C_UNK *, M2C_UNK);
