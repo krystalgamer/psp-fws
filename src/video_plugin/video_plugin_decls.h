@@ -80,6 +80,7 @@ public:
     int SetStyle(int, int);
     int SetStyle(int, vec4 const&);
     int GetStyle(int, float&) const;
+    int SetStyle(int, float);
 };
 }
 enum Locale {};
@@ -614,7 +615,6 @@ M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(s32, M2C_UNK *);
 M2C_UNK _ZN3paf7PhSPrimC2ERNS_9PhSRenderE(void *self, void *);
 M2C_UNK _ZN3paf8PhButtonD2Ev(M2C_UNK **);
 M2C_UNK _ZN3paf8PhWidgetD2Ev(M2C_UNK **);
-M2C_UNK _ZN3paf9PhSRender8SetStyleEif(s32);
 M2C_UNK _ZdlPv(void *);
 M2C_UNK func_00000000(...);
 s32 func_0000019C(s32, s32);
@@ -1603,7 +1603,7 @@ void func_00031EEC(void *arg0);
 void func_00031F08(void *arg0);
 void func_00031F3C(void *arg0, s32 arg1);
 void func_00031F64(s32 arg0, s32 arg1, s32 arg2);
-void func_00031F80(s32 arg0);
+void func_00031F80(s32 arg0, s32 arg1, float farg0);
 void func_00031F9C(s32 arg0, s32 arg1, s32 arg2);
 void func_000320DC(void **arg0);
 void func_00032100(void **arg0);
