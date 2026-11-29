@@ -24,6 +24,8 @@ INCLUDE_RODATA("nonmatchings/camera_plugin_001FE8", D_000217DC);
 
 #if FW_VERSION >= 350
 INCLUDE_RODATA("nonmatchings/camera_plugin_001FE8", D_000217F8);
+
+__asm__(".globl _ZTV14Class_00020478\n_ZTV14Class_00020478 = D_000217F8 - 8\n");
 #else
 INCLUDE_RODATA("nonmatchings/camera_plugin_001FE8", D_00020478);
 
