@@ -502,21 +502,12 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_00085838);
 #endif
 
 #if FW_VERSION == 260
-void func_00085838(s32 **arg0, s32 arg1, s32 arg2) {
-    _ZN14Class_00097D98C2Eii(arg0, arg1, arg2);
-    *arg0 = &D_00097CA8;
+Class_00097CA8::Class_00097CA8(s32 arg1, s32 arg2) : Class_00097D98((int) (arg1), (int) (arg2)) {
 }
 #endif
 
 #if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_00085868);
-#endif
-
-#if FW_VERSION == 260
-void func_00085868(s32 **arg0, s32 arg1, s32 arg2) {
-    _ZN14Class_00097D98C2Eii(arg0, arg1, arg2);
-    *arg0 = &D_00097CA8;
-}
 #endif
 
 #if FW_VERSION < 282

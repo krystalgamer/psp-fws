@@ -359,14 +359,7 @@ s32 func_00086814(s32 arg0, s32 *arg1) {
     return arg0 + 0x1C;
 }
 
-void func_00086824(s32 **arg0, s32 arg1, s32 arg2) {
-    _ZN14Class_000A2120C2Eii(arg0, arg1, arg2);
-    *arg0 = &D_000A2030;
-}
-
-void func_00086854(s32 **arg0, s32 arg1, s32 arg2) {
-    _ZN14Class_000A2120C2Eii(arg0, arg1, arg2);
-    *arg0 = &D_000A2030;
+Class_000A2030::Class_000A2030(s32 arg1, s32 arg2) : Class_000A2120((int) (arg1), (int) (arg2)) {
 }
 
 Class_000A2030::~Class_000A2030() {
@@ -442,26 +435,15 @@ void func_00086F9C(struct Unk_func_00086A54_0 *arg0) {
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
-void func_00086F9C(struct Unk_func_00086A54_0 *arg0) {
-    _ZN14Class_000A2338C2Ei(arg0, (s32) &D_000A2098);
-    arg0->unk0 = &D_000A20B8;
-    arg0->unk20 = 0;
-    arg0->unk24 = 0;
+Class_000A20B8::Class_000A20B8() : Class_000A2338((int) ((s32) &D_000A2098)) {
+    this->unk20 = 0;
+    this->unk24 = 0;
 }
 #endif
 
 #if FW_VERSION >= 350
 void func_00086FDC(struct Unk_func_00086A54_0 *arg0) {
     func_00089E34(arg0, (s32) &D_000A2098);
-    arg0->unk0 = &D_000A20B8;
-    arg0->unk20 = 0;
-    arg0->unk24 = 0;
-}
-#endif
-
-#if FW_VERSION >= 282 && FW_VERSION < 350
-void func_00086FDC(struct Unk_func_00086A54_0 *arg0) {
-    _ZN14Class_000A2338C2Ei(arg0, (s32) &D_000A2098);
     arg0->unk0 = &D_000A20B8;
     arg0->unk20 = 0;
     arg0->unk24 = 0;
@@ -486,14 +468,7 @@ u16 func_000870B0(struct Unk_func_000870B0_0 *arg0) {
     return arg0->unk20;
 }
 
-void func_000870B8(s32 **arg0, s32 arg1, s32 arg2) {
-    _ZN14Class_000A2328C2Eii(arg0, arg1, arg2);
-    *arg0 = &D_000A20A8;
-}
-
-void func_000870E8(s32 **arg0, s32 arg1, s32 arg2) {
-    _ZN14Class_000A2328C2Eii(arg0, arg1, arg2);
-    *arg0 = &D_000A20A8;
+Class_000A20A8::Class_000A20A8(s32 arg1, s32 arg2) : Class_000A2328((int) (arg1), (int) (arg2)) {
 }
 #endif
 
