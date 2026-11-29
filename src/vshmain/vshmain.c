@@ -12510,7 +12510,7 @@ s32 func_00014D78(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 201)
 s32 func_00014D84(s32 arg0) {
     if (arg0 != D_0001AAA0) {
         PhiPostSystemEvent(0x401, arg0, D_0001AAA0);
@@ -12521,7 +12521,7 @@ s32 func_00014D84(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/vshmain", func_00014D84);
 #endif
 
