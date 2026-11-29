@@ -83,6 +83,7 @@ public:
     int SetAnim(int, float, float, int, vec4 const&);
     int SetStyle(int, int);
     int SetStyle(int, vec4 const&);
+    int SetStyle(int, float);
 };
 
 class View {
@@ -138,6 +139,11 @@ public:
     int SetStyle(int, vec4 const&);
     int GetStyle(int, int&) const;
     int SetStyle(int, int);
+};
+
+class PhSText {
+public:
+    int SetColumnOffset(float);
 };
 
 } // namespace paf
