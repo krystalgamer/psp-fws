@@ -365,7 +365,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000070BC);
 
 void func_000075F4(void) {
     void *sp0;
-    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, _ZN3vsh14GetString_BackE6Locale(-1));
+    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, ((s32) vsh::GetString_Back((Locale) (-1))));
     func_00006A14(&sp0);
     vsh::ShowButtonNavigation_Back((bool) 1);
 }

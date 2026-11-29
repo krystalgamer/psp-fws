@@ -48,6 +48,12 @@ public:
     int SetStyle(int, vec4 const&);
 };
 }
+enum Locale {};
+extern "C++" {
+namespace vsh {
+    int GetString_Back(Locale);
+}
+}
 #endif
 
 #ifdef __cplusplus
@@ -2408,7 +2414,6 @@ M2C_UNK _ZN3paf8PhButtonD2Ev(M2C_UNK **);
 s32 _ZN3paf8PhWidget9FindChildEPKci(s32, M2C_UNK *, M2C_UNK);
 M2C_UNK _ZN3paf8PhWidgetD2Ev(M2C_UNK **);
 M2C_UNK _ZN3paf9PhSRender8SetStyleEif(s32);
-s32 _ZN3vsh14GetString_BackE6Locale(M2C_UNK);
 s32 _ZN3vsh15GetString_EnterE6Locale(M2C_UNK);
 M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
 M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);
