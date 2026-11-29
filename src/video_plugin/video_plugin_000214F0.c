@@ -1748,14 +1748,14 @@ s32 func_00021BCC(void *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00021BE8);
-#endif
-
-#if FW_VERSION < 201
+#if FW_VERSION < 260
 s32 func_00021BE8(void *arg0) {
     return M2C_FIELD(M2C_FIELD(arg0, void **, 8), s32 *, 0x11C);
 }
+#endif
+
+#if FW_VERSION == 260
+INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00021BE8);
 #endif
 
 #if FW_VERSION < 271
