@@ -41,9 +41,6 @@ INCLUDE_ASM("nonmatchings/ifhandle_152", sceNetIfhandlePollSema);
 
 INCLUDE_ASM("nonmatchings/ifhandle_152", sceNetDestroyIfhandleEther);
 
-#if FW_VERSION == 352
-INCLUDE_ASM("nonmatchings/ifhandle_152", sceNetSendIfEvent);
-#else
 void sceNetSendIfEvent(void **arg0, s32 arg1, s32 arg2) {
     void *temp_v1;
 
@@ -53,7 +50,6 @@ void sceNetSendIfEvent(void **arg0, s32 arg1, s32 arg2) {
         sceKernelSignalSema(M2C_FIELD(temp_v1, s32 *, 0x100), 1);
     }
 }
-#endif
 
 void sceNetIfPrepend(struct Unk_sceNetIfhandle_driver_16246B99_0 *arg0, struct Unk_sceNetIfhandle_driver_16246B99_1 *arg1) {
     s32 temp_v0;
