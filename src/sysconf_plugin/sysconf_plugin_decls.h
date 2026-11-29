@@ -246,7 +246,6 @@ M2C_UNK _ZN3paf4View12PageActivateEPKc(void *self, char *);
 M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(s32, M2C_UNK *);
 M2C_UNK _ZN3paf4View8PageOpenEPKcii(s32, M2C_UNK *, M2C_UNK, M2C_UNK);
 M2C_UNK _ZN3paf4View9PageCloseEPKc(void *self, char *);
-M2C_UNK _ZN3vsh9PowerLockC1Ev(void *);
 M2C_UNK func_00000000(...);
 void func_0000015C(void);
 s32 func_0000030C(s32 arg0);
