@@ -113,6 +113,6 @@ INCLUDE_ASM("nonmatchings/paf_0E960C", _ZN3paf10PhMenuListC1EPNS_8PhWidgetEPNS_8
 INCLUDE_ASM("nonmatchings/paf_0E960C", func_000E979C);
 #endif
 
-#if FW_VERSION >= 250 && FW_VERSION < 280
+#if FW_VERSION >= 260 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/paf_0E960C", _ZN3paf10PhMenuListD2Ev);
 #endif

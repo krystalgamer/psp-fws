@@ -2,6 +2,90 @@
 #include "common.h"
 #include "paf_decls.h"
 
+#if FW_VERSION < 300
+void func_0011E908(M2C_UNK **arg0) {
+    *arg0 = &D_0019D390;
+}
+#endif
+
+#if FW_VERSION == 100
+/* lang: c++ */
+#include "common.h"
+#include "paf_decls.h"
+#endif
+
+#if FW_VERSION == 150
+/* lang: c++ */
+#include "common.h"
+#include "paf_decls.h"
+#endif
+
+#if FW_VERSION == 151
+/* lang: c++ */
+#include "common.h"
+#include "paf_decls.h"
+#endif
+
+#if FW_VERSION == 152
+/* lang: c++ */
+#include "common.h"
+#include "paf_decls.h"
+#endif
+
+#if FW_VERSION == 200
+/* lang: c++ */
+#include "common.h"
+#include "paf_decls.h"
+#endif
+
+#if FW_VERSION == 201
+/* lang: c++ */
+#include "common.h"
+#include "paf_decls.h"
+#endif
+
+#if FW_VERSION == 250
+/* lang: c++ */
+#include "common.h"
+#include "paf_decls.h"
+#endif
+
+#if FW_VERSION == 260
+/* lang: c++ */
+#include "common.h"
+#include "paf_decls.h"
+#endif
+
+#if FW_VERSION == 270
+/* lang: c++ */
+#include "common.h"
+#include "paf_decls.h"
+#endif
+
+#if FW_VERSION == 271
+/* lang: c++ */
+#include "common.h"
+#include "paf_decls.h"
+#endif
+
+#if FW_VERSION == 280
+/* lang: c++ */
+#include "common.h"
+#include "paf_decls.h"
+#endif
+
+#if FW_VERSION == 282
+/* lang: c++ */
+#include "common.h"
+#include "paf_decls.h"
+#endif
+
+#if FW_VERSION < 300
+void func_0011E918(M2C_UNK **arg0) {
+    *arg0 = &D_0019D390;
+}
+#endif
+
 void func_0011E928(M2C_UNK **arg0) {
     *arg0 = &D_0019D390;
     operator delete((void *) (arg0));

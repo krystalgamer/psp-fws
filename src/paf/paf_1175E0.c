@@ -5,6 +5,11 @@
 #include "paf_decls.h"
 
 #if FW_VERSION == 282
+void func_001175B8(M2C_UNK **arg0) {
+    *arg0 = &D_0019CFE8;
+    _ZN3paf8PhWidgetD2Ev((s32) arg0);
+}
+
 void func_001175E0(M2C_UNK **arg0) {
     *arg0 = &D_0019CFE8;
     _ZN3paf8PhWidgetD2Ev((s32) arg0);
@@ -517,15 +522,6 @@ INCLUDE_ASM("nonmatchings/paf_1175E0", _ZN3paf6ThreadC2EjjPKcj);
 INCLUDE_ASM("nonmatchings/paf_1175E0", scePaf_E05F3CEF);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_1175E0", _ZN3paf6ThreadD2Ev);
-#endif
-
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/paf_1175E0", func_000BF2C4);
-
-void func_000BF3F4(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0019D238;
-    sceKernelDeleteThread(M2C_FIELD(arg0, u32 *, 4));
-}
 #endif

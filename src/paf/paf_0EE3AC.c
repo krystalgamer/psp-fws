@@ -3,6 +3,8 @@
 #include "paf_decls.h"
 
 #if FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EE370);
+
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EE3AC);
 #endif
 
@@ -11,6 +13,12 @@ INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EB3B0);
 #endif
 
 #if FW_VERSION == 282
+void func_000EE370(struct Unk_func_000EE370_0 *arg0) {
+    arg0->unk0 = &D_0019AE48;
+    sceKernelDeleteSema(arg0->unk370);
+    _ZN3paf8PhWidgetD2Ev((s32) arg0);
+}
+
 void func_000EE3AC(struct Unk_func_000EE3AC_0 *arg0) {
     arg0->unk0 = &D_0019AE48;
     sceKernelDeleteSema(arg0->unk370);

@@ -2,6 +2,94 @@
 #include "common.h"
 #include "paf_decls.h"
 
+#if FW_VERSION == 100
+void func_000BF3F4(void *arg0) {
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0019D238;
+    sceKernelDeleteThread(M2C_FIELD(arg0, u32 *, 4));
+}
+
+/* lang: c++ */
+#include "common.h"
+#include "paf_decls.h"
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 300
+INCLUDE_ASM("nonmatchings/paf_1188C8", _ZN3paf6ThreadD2Ev);
+#endif
+
+#if FW_VERSION == 150
+/* lang: c++ */
+#include "common.h"
+#include "paf_decls.h"
+#endif
+
+#if FW_VERSION == 151
+/* lang: c++ */
+#include "common.h"
+#include "paf_decls.h"
+#endif
+
+#if FW_VERSION == 152
+/* lang: c++ */
+#include "common.h"
+#include "paf_decls.h"
+#endif
+
+#if FW_VERSION == 200
+/* lang: c++ */
+#include "common.h"
+#include "paf_decls.h"
+#endif
+
+#if FW_VERSION == 201
+/* lang: c++ */
+#include "common.h"
+#include "paf_decls.h"
+#endif
+
+#if FW_VERSION == 250
+/* lang: c++ */
+#include "common.h"
+#include "paf_decls.h"
+#endif
+
+#if FW_VERSION == 260
+/* lang: c++ */
+#include "common.h"
+#include "paf_decls.h"
+#endif
+
+#if FW_VERSION == 270
+/* lang: c++ */
+#include "common.h"
+#include "paf_decls.h"
+#endif
+
+#if FW_VERSION == 271
+/* lang: c++ */
+#include "common.h"
+#include "paf_decls.h"
+#endif
+
+#if FW_VERSION == 280
+/* lang: c++ */
+#include "common.h"
+#include "paf_decls.h"
+#endif
+
+#if FW_VERSION == 282
+/* lang: c++ */
+#include "common.h"
+#include "paf_decls.h"
+#endif
+
+#if FW_VERSION < 300
+void func_001188A0(struct Unk_func_001188A0_0 *arg0) {
+    arg0->unk0 = &D_0019D238;
+    sceKernelDeleteThread(arg0->unk4);
+}
+#endif
+
 void func_001188C8(struct Unk_func_001188C8_0 *arg0) {
     arg0->unk0 = &D_0019D238;
     sceKernelDeleteThread(arg0->unk4);

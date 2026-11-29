@@ -5,6 +5,11 @@
 #include "paf_decls.h"
 
 #if FW_VERSION < 270 || FW_VERSION == 282
+void func_000E42DC(M2C_UNK **arg0) {
+    *arg0 = &D_0019A4A0;
+    _ZN3paf8PhWidgetD2Ev((s32) arg0);
+}
+
 void func_000E4304(M2C_UNK **arg0) {
     *arg0 = &D_0019A4A0;
     _ZN3paf8PhWidgetD2Ev((s32) arg0);

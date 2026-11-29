@@ -3,6 +3,13 @@
 #include "paf_decls.h"
 
 #if FW_VERSION == 282
+void func_001184B8(struct Unk_func_001184B8_0 *arg0) {
+    arg0->unk4 = 0;
+    arg0->unk8 = 0;
+    arg0->unkC = 0;
+    arg0->unk0 = sceKernelCreateEventFlag(&D_0019D210, 0x200U, 4U, NULL);
+}
+
 void func_00118500(struct Unk_func_00118500_0 *arg0) {
     arg0->unk4 = 0;
     arg0->unk8 = 0;
@@ -72,6 +79,4 @@ INCLUDE_RODATA("nonmatchings/paf_118500", D_0019D204);
 INCLUDE_RODATA("nonmatchings/paf_118500", D_0019D210);
 
 INCLUDE_ASM("nonmatchings/paf_118500", _ZN3paf6ThreadC2EjjPKcj);
-
-INCLUDE_ASM("nonmatchings/paf_118500", _ZN3paf6ThreadD2Ev);
 #endif
