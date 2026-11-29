@@ -227,7 +227,6 @@
   "_ZN3paf4View6UnloadEPS0_PFvPKcE": "M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(s32, M2C_UNK);",
   "_ZN3paf4View8PageOpenEPKcii": "M2C_UNK _ZN3paf4View8PageOpenEPKcii(s32, M2C_UNK *, M2C_UNK, M2C_UNK);",
   "_ZN3paf8PhWidgetD2Ev": "M2C_UNK _ZN3paf8PhWidgetD2Ev();",
-  "_ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_": "s32 _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(s32, s32, s32, s32);",
   "_Znaj": "s32 _Znaj(s32, s32);",
   "func_00000000": "M2C_UNK func_00000000();",
   "func_0000015C": "void func_0000015C(s32 arg0);",
@@ -1319,7 +1318,7 @@
   "vshMSAudioGetICVInfo": "s32 vshMSAudioGetICVInfo();"
  },
  "types": {
-  "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int BusyIcon_Dec();\n}\n}\nnamespace vsh {\nclass FixedAlloc {\npublic:\n    int Lock(char const*);\n    int Unlock(char const*);\n    static int Instance();\n};\n}\n#endif",
+  "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int BusyIcon_Dec();\n}\n}\nnamespace vsh {\nclass FixedAlloc {\npublic:\n    int Lock(char const*);\n    int Unlock(char const*);\n    static int Instance();\n};\n}\nnamespace paf {\nclass PhHandler {\npublic:\n    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);\n};\n}\n#endif",
   "Class_0005CDA0": "#ifdef __cplusplus\n/* vtable _ZTV14Class_0005CDA0 (vptr D_0005CDA0) */\nclass Class_0005CDA0 : public paf::PhWidget {\npublic:\n    virtual ~Class_0005CDA0();\n};\n#endif",
   "Class_0005CE98": "#ifdef __cplusplus\n/* vtable _ZTV14Class_0005CE98 is data (vptr = label - 8 + 8) */\nclass Class_0005CE98 {\npublic:\n    virtual ~Class_0005CE98();\n};\n#endif",
   "Class_0005CF08": "#ifdef __cplusplus\n/* vtable _ZTV14Class_0005CF08 is data (vptr = label - 8 + 8) */\nclass Class_0005CF08 : public Class_0005DFF8 {\npublic:\n    virtual ~Class_0005CF08();\n};\n#endif",
