@@ -505,7 +505,7 @@ def main():
             d2_of[(v, t["names"][0])] = p
     ok, state = [], {}
 
-    _lone, _ld = {}, {}
+    _lone, _ld, ext_bases = {}, {}, {}
 
     def lone_d2(v, b):
         if (v, b) in _lone:
@@ -561,6 +561,11 @@ def main():
                 bases.add(cname[ci])
                 asm_bases.setdefault(cname[ci], {})[v] = g
                 vgrp[v] = (ci, g)
+            elif b and re.match(r"^(?!func_|D_|PHANTOM_)[A-Za-z]\w*_[0-9A-F]{8}$", b):
+                # an imported function (another module's export, NID-named stub) is the base D2: the base
+                # class lives in that module; declared here as Ext_<stub>, its D2 a unit-local alias
+                bases.add("Ext_" + b)
+                ext_bases["Ext_" + b] = b
             elif b and b.startswith("func_") and lone_d2(v, b) and lone_d2(v, b)[2]:
                 # a base destructor whose D1/D0 clones are gone from the binary (only derived classes
                 # used it): the class comes from its own vptr store, the function becomes its D2
@@ -672,8 +677,13 @@ def main():
             sa.write_text(st)
             if fs.exists():
                 fs.write_text(ft)
+    ext_done = set()
     for p in ok:
         cls, base = p["cls"], p["base_cls"]
+        if base in ext_bases:
+            types.setdefault(base, f"#ifdef __cplusplus\n/* a class of another module: its D2 is the import "
+                                   f"{ext_bases[base]} (aliased in the units that call it) */\nclass {base} {{\npublic:\n"
+                                   f"    virtual ~{base}();\n}};\n#endif")
         if base and "::" in base and not re.search(rf"\bclass {base.split('::')[-1]}\b(?!;)",
                                                    paf_text + "\n".join(types.values())):
             ns, cn = base.rsplit("::", 1)
@@ -712,6 +722,10 @@ def main():
                 es[k].vers = es[k].vers - {n}
             body = (t["body"] + "\n") if t["body"] else ""
             es.insert(idxs[0], FM.Entry(frozenset([n]), "cfunc", cls, f"{cls}::~{cls}() {{\n{body}}}\n"))
+            if base in ext_bases and (f, n, base) not in ext_done:
+                ext_done.add((f, n, base))
+                d2 = dtor_names(base)[0]
+                es.insert(idxs[0], FM.Entry(frozenset([n]), "alias", d2, f'__asm__("{d2} = {ext_bases[base]}\\n");\n'))
             lf = t["label_unit"]
             les = ents[lf]
             pos = next((k + 1 for k, e in enumerate(les) if e.kind == "rodata" and e.name == t["label"] and n in e.vers), len(les))
