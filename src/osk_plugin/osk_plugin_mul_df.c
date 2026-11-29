@@ -437,6 +437,5 @@ multiply (FLO_type arg_a, FLO_type arg_b)
 
 extern SFtype __make_fp (fp_class_type, unsigned int, int, USItype);
 #else
-
 INCLUDE_ASM("nonmatchings/osk_plugin_mul_df", func_000100A0);
 #endif

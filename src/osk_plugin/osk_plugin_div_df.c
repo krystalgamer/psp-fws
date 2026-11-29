@@ -409,6 +409,5 @@ divide (FLO_type arg_a, FLO_type arg_b)
 
 extern SFtype __make_fp (fp_class_type, unsigned int, int, USItype);
 #else
-
 INCLUDE_ASM("nonmatchings/osk_plugin_div_df", func_00010418);
 #endif
