@@ -152,6 +152,22 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* dtor still asm/m2c (not trivial) */
+class Class_0002F050 {
+public:
+    virtual ~Class_0002F050();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV6Class_ is data (vptr = label - 8 + 8) */
+class Class_ : public Class_0002F050 {
+public:
+    virtual ~Class_();
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_0002F158 is data (vptr = label - 8 + 8) */
 class Class_0002F158 {
 public:
@@ -771,6 +787,7 @@ struct Unk_vt_func_0002550C_arg1 {
 typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
+typedef struct Class_ Class_;
 typedef struct Class_00024EC8 Class_00024EC8;
 typedef struct Class_00024EF0 Class_00024EF0;
 typedef struct Class_00024F30 Class_00024F30;
@@ -781,6 +798,7 @@ typedef struct Class_00025020_2 Class_00025020_2;
 typedef struct Class_00025020_3 Class_00025020_3;
 typedef struct Class_00025068 Class_00025068;
 typedef struct Class_000250D0 Class_000250D0;
+typedef struct Class_0002F050 Class_0002F050;
 typedef struct Class_0002F0E0 Class_0002F0E0;
 typedef struct Class_0002F120 Class_0002F120;
 typedef struct Class_0002F158 Class_0002F158;
@@ -795,6 +813,9 @@ typedef struct PhAppear PhAppear;
 typedef struct PhHandler PhHandler;
 typedef struct PhSRender PhSRender;
 typedef struct PhXmList PhXmList;
+struct Class_ {
+    void *vptr;
+};
 struct Class_00024EC8 {
     void *vptr;
 };
@@ -823,6 +844,9 @@ struct Class_00025068 {
     void *vptr;
 };
 struct Class_000250D0 {
+    void *vptr;
+};
+struct Class_0002F050 {
     void *vptr;
 };
 struct Class_0002F0E0 {
@@ -1005,6 +1029,7 @@ void _ZN14Class_00025068D1Ev(M2C_UNK **arg0);
 void _ZN14Class_000250D0D0Ev(void *arg0);
 void _ZN14Class_000250D0D1Ev(void *arg0);
 s32 _ZN14Class_000250D0D2Ev(s32);
+s32 _ZN14Class_0002F050D2Ev(s32);
 void _ZN14Class_0002F0E0D0Ev(struct Unk_func_00003DCC_0 *arg0);
 void _ZN14Class_0002F0E0D1Ev(struct Unk_func_00003DCC_0 *arg0);
 void _ZN14Class_0002F0E0D2Ev(struct Unk_func_00003DCC_0 *arg0);
@@ -1036,6 +1061,8 @@ void _ZN16Class_000316C0_3D0Ev(M2C_UNK **arg0);
 void _ZN16Class_000316C0_3D1Ev(M2C_UNK **arg0);
 s32 _ZN3paf5Image4OpenEPKcPvNS_11ImageFormatEjj(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 M2C_UNK _ZN3paf8PhWidget13UpdateCamerasEv(void);
+void _ZN6Class_D0Ev(M2C_UNK **arg0);
+void _ZN6Class_D1Ev(M2C_UNK **arg0);
 M2C_UNK func_00000000(...);
 void func_0000015C(s32 arg0);
 void func_000004EC(s32 arg0);

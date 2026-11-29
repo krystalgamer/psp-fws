@@ -299,8 +299,8 @@ void func_00046C18(s32 arg0, s32 arg1, s32 arg2) {
     ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::SetStyle((int) (arg1), (int) (arg2));
 }
 
-void func_00046C34(s32 arg0) {
-    _ZN3paf9PhSRender8SetStyleEif(arg0 + 8);
+void func_00046C34(s32 arg0, s32 arg1, float farg0) {
+    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::SetStyle((int) (arg1), (float) (farg0));
 }
 
 void func_00046C50(s32 arg0, s32 arg1, s32 arg2) {
@@ -5371,25 +5371,15 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_044E48", _ZN14Class_000B40C8D0Ev);
 #endif
 
 #if FW_VERSION < 350
-void func_0006025C(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000B40E0;
-    func_00061220((s32) (arg0 + 4));
-    func_000612DC(M2C_FIELD(arg0, s32 *, 4), 0);
+Class_000B40E0::Class_000B40E0() {
+    func_00061220((s32) ((u8 *) this + 4));
+    func_000612DC(M2C_FIELD(this, s32 *, 4), 0);
 }
 
-void func_0006029C(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000B40E0;
-    func_00061220((s32) (arg0 + 4));
-    func_000612DC(M2C_FIELD(arg0, s32 *, 4), 0);
+Class_000B40E0::Class_000B40E0(s32 arg1) {
+    func_0006126C((s32*) ((u8 *) this + 4), arg1);
+    func_000612DC(M2C_FIELD(this, s32 *, 4), 0);
 }
-
-void func_000602DC(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000B40E0;
-    func_0006126C(arg0 + 4, arg1);
-    func_000612DC(M2C_FIELD(arg0, s32 *, 4), 0);
-}
-
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin_044E48", func_00060ED8);
 
 Class_000B40E0::~Class_000B40E0() {
     func_000612B4(M2C_FIELD(this, s32 *, 4));

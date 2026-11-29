@@ -207,12 +207,20 @@ def dtor_body(text, label, structs, allow_empty=False):
     del lines[vp[0]]
     while lines and not lines[-1].strip():
         lines.pop()
-    base = None
+    base, base_line = None, None
     # the base call; m2c drops `this` when it is passed through unchanged: `B();`
     bm = re.match(r"^    (\w+)\((?:(?:\([^()]*\) )?arg0)?\);$", lines[-1]) if lines else None
     if bm:
         base = bm[1]
+        base_line = re.sub(r"\barg0\b", "this", lines.pop())
+    # a base whose destructor is inline and only resets the vptr: `*arg0 = &L_base;` last (before its base's call)
+    vs = re.match(r"^    (?:arg0->unk0|\*arg0|M2C_FIELD\(arg0, [\w ]+\*+, 0\)) = (?:\([^)]*\) )?&(D_\w+);$",
+                  lines[-1]) if lines else None
+    if vs and vs[1] != label:
+        base = f"inline:{vs[1]}:{base or ''}"
         lines.pop()
+        while lines and not lines[-1].strip():
+            lines.pop()
     body = "\n".join(lines)
     if re.search(r"\barg0->unk0\b|\*arg0\b|_ZdlPv|\breturn\b", body) or not (body.strip() or allow_empty):
         return None
@@ -228,7 +236,7 @@ def dtor_body(text, label, structs, allow_empty=False):
         return None
     body = re.sub(r"\barg0\b", "this", body)
     body = re.sub(r"(?<![\w)\].>])this ([+-]) ", r"(u8 *) this \1 ", body)  # m2c's arg0 + N is in bytes
-    return body, base, fields
+    return body, base, fields, base_line
 
 
 def mark_function_sections(f):
@@ -471,7 +479,8 @@ def main():
                 continue
             todo[v] = {"names": names, "where": where, "label": g["vptr_label"], "label_unit": lu,
                        "base": body[1] if nt else g["base"], "funcs": g["funcs"],
-                       "body": body[0] if nt else "", "fields": body[2] if nt else {}}
+                       "body": body[0] if nt else "", "fields": body[2] if nt else {},
+                       "base_line": body[3] if nt else None}
         if not todo:
             if why:
                 reasons[max(why, key=why.get)] += 1
@@ -499,6 +508,9 @@ def main():
         if any(o in have and have[o] != f for o, f in fields.items()):
             reasons["field differs from the class's"] += 1
             continue
+        if not re.fullmatch(r"\w*[A-Za-z0-9]_?\w*", cls) or cls == "Class_":
+            reasons["no class name (vtable label)"] += 1
+            continue
         plans.append({"cls": cls, "sizes": sizes, "todo": todo, "done": [v for v in c["by"] if v not in todo],
                       "nt": nt, "fields": fields})
     # unique class names; bases
@@ -515,7 +527,7 @@ def main():
             d2_of[(v, t["names"][0])] = p
     ok, state = [], {}
 
-    _lone, _ld, ext_bases = {}, {}, {}
+    _lone, _ld, ext_bases, inline_bases = {}, {}, {}, {}
 
     def lone_d2(v, b):
         if (v, b) in _lone:
@@ -572,6 +584,20 @@ def main():
                 asm_bases.setdefault(cname[ci], {})[v] = g
                 added.append((cname[ci], v))
                 vgrp[v] = (ci, g)
+            elif b and b.startswith("inline:"):
+                _, lab, bb = b.split(":", 2)
+                bc = "Class_" + lab.replace("D_", "")
+                bbc = None
+                if bb:
+                    if bb.startswith("_Z") and demangled_class(bb):
+                        bbc = demangled_class(bb)
+                    elif (v, bb) in d2_of and resolve(d2_of[(v, bb)], depth + 1):
+                        bbc = d2_of[(v, bb)]["cls"]
+                if (bb and not bbc) or bc in taken or (bc in inline_bases and inline_bases[bc][1] != bbc):
+                    bases.add(None)
+                else:
+                    inline_bases.setdefault(bc, [lab, bbc, set()])[2].add(v)
+                    bases.add(bc)
             elif b and re.match(r"^(?!func_|D_|PHANTOM_)[A-Za-z]\w*_[0-9A-F]{8}$", b):
                 # an imported function (another module's export, NID-named stub) is the base D2: the base
                 # class lives in that module; declared here as Ext_<stub>, its D2 a unit-local alias
@@ -587,6 +613,12 @@ def main():
             elif b and b.startswith("func_") and lone_d2(v, b) \
                     and dtor_names(lone_d2(v, b)[0])[0] not in _ld[v][1].values():  # its D2 isn't elsewhere
                 lone[v] = lone_d2(v, b)[:2]  # the same, its class named after another version's vptr label
+            elif b and b.startswith("func_") and p["nt"] and t.get("base_line") and lone_d2(v, b) is None \
+                    and not (v, b) in group_of and not (v, b) in d2_of:
+                # no vptr store: not a base destructor but the body's last call (e.g. a cleanup returning 0)
+                t["body"] = (t["body"] + "\n" if t["body"].strip() else "") + t["base_line"]
+                t["base"], t["base_line"] = None, None
+                bases.add("")
             else:
                 bases.add(None)
         if len(bases) == 2 and None not in bases and "" not in bases:
@@ -742,6 +774,24 @@ def main():
             if fs.exists():
                 fs.write_text(ft)
     ext_done = set()
+    used_inline = {p["base_cls"] for p in ok} & set(inline_bases)
+    for bc in sorted(used_inline):
+        lab, bbc, ivers = inline_bases[bc]
+        inh = f" : public {bbc}" if bbc else ""
+        types[bc] = (f"#ifdef __cplusplus\n/* destructor inline (only resets the vptr in derived dtors); vtable "
+                     f"{vtable_name(bc)} is data */\nclass {bc}{inh} {{\npublic:\n    virtual ~{bc}() {{}}\n}};\n#endif")
+        vt = vtable_name(bc)
+        for v in ivers:
+            n = fwnum(v)
+            lu = label_unit(v, lab)
+            if lu is None:
+                continue
+            les = ents[lu]
+            if any(e.kind == "alias" and e.name == vt and n in e.vers for e in les):
+                continue
+            pos = next((k + 1 for k, e in enumerate(les) if e.kind == "rodata" and e.name == lab and n in e.vers), None)
+            if pos is not None:
+                les.insert(pos, FM.Entry(frozenset([n]), "alias", vt, f'__asm__(".globl {vt}\\n{vt} = {lab} - 8\\n");\n'))
     for p in ok:
         cls, base = p["cls"], p["base_cls"]
         if base in ext_bases:

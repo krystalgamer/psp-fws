@@ -764,6 +764,7 @@ def once(retrying=False):
         # C++ definitions are entries named by their unqualified name (GetModel); the alignment knows the
         # mangled symbols: pair each C entry of REF with REF's symbol at its position in the object
         alias = cxx_aliases(ref, mod, stems, S, rv)
+        nk_of = {u[0]: u[3] for u in N}
         lead = after.pop(None, [])
         stats = {"shared": 0, "modified": 0, "ref_only": 0, "new_only": sum(len(v) for v in after.values()) + len(lead)}
         done = set()
@@ -812,11 +813,30 @@ def once(retrying=False):
                     stats["ref_only"] += 1
                     e.vers = e.vers - NV
                     out.append(e)
-                if key in after:
-                    out += [asm_entry(nn, nk, folder) for nn, nk in after.pop(key)]
+                # the other symbols of a C++ definition (C1 of a C2, D1/D0 of a D2) are units of their own
+                extra = [s for s in CXX_ALL.get((e.name, e.text), [])[1:]] if e.kind == "cfunc" else []
+                if stt != "shared":
+                    for s in extra:
+                        if status.get(s) in ("shared", "modified") and s not in done:
+                            out.append(FM.Entry(NV, "asm", s, f'INCLUDE_ASM("{folder}", {s});\n'))
+                            done.add(s)
+                for s in [key] + extra:
+                    if s in after:
+                        out += [asm_entry(nn, nk, folder) for nn, nk in after.pop(s)]
             if st == stems[-1] and after:
                 out += [asm_entry(nn, nk, folder) for v in after.values() for nn, nk in v]
             cfile.write_text(FM.emit(FM.dedupe(out), S2))
+        # paired NEW functions whose REF counterpart has no entry of its own (static helpers inside REF's C text):
+        # NEW gets them as asm at the end of their TU
+        late = {}
+        for nn, rn in nmap.items():
+            if rn not in done and status.get(rn) in ("shared", "modified") and nk_of.get(nn) == "func":
+                late.setdefault((n_tu or {}).get(nn, stems[0]), []).append(nn)
+        for st, nns in late.items():
+            cfile = src / f"{st}.c"
+            ents = FM.parse(cfile.read_text(), S2)
+            ents += [asm_entry(nn, "func", f"nonmatchings/{st}") for nn in nns]
+            cfile.write_text(FM.emit(FM.dedupe(ents), S2))
         cfiles = [src / f"{st}.c" for st in stems]
         ncfg.write_text(ntext)
         nf = sum(1 for n, _, _, k in N if k == "func")

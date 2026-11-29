@@ -1646,9 +1646,17 @@ void func_000244E0(void) {
 }
 #endif
 
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", _ZN14Class_00064400C2Eii);
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_000244E8);
+#endif
 
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", _ZN14Class_00064400C1Eii);
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00024548);
+#endif
 
 #if FW_VERSION != 103
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", _ZN14Class_00064400D2Ev);
