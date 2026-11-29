@@ -517,15 +517,17 @@ def main():
         out = None
         if addr is not None:
             nxt = min((a for a in starts if a > addr), default=addr + 0x40)
-            hi, vp = {}, None
+            hi, vp, this = {}, None, {4}
             for x in range(addr, min(nxt, addr + 0x40), 4):
                 w = CG.word(raw, segs, x)
                 op, rs, rt, imm = w >> 26, (w >> 21) & 31, (w >> 16) & 31, w & 0xFFFF
-                if op == 15:
+                if op == 0 and (w & 0x3F) == 0x21 and rs in this and rt == 0:
+                    this.add((w >> 11) & 31)  # move rd, a0
+                elif op == 15:
                     hi[rt] = imm << 16
                 elif op == 9 and rs in hi:
                     hi[rt] = (hi[rs] + (imm - 0x10000 if imm & 0x8000 else imm)) & 0xFFFFFFFF
-                elif op == 43 and imm == 0 and rt in hi and rs == 4:
+                elif op == 43 and imm == 0 and rt in hi and rs in this:
                     vp = hi[rt]
                     break
             lbl = names.get(vp) if vp else None
