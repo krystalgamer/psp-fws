@@ -729,7 +729,7 @@ s32 func_00033FFC(s32 arg0, void *arg1) {
 }
 #endif
 
-#if FW_VERSION == 260
+#if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_00041C34);
 #endif
 

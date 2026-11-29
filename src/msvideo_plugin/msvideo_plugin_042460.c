@@ -595,7 +595,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004BE54);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004BF54);
 
-#if FW_VERSION == 260
+#if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_000355D8);
 #else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004BFF4);
@@ -670,7 +670,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004D38C);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_000368B8);
 #endif
 
-#if FW_VERSION == 260
+#if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00036A7C);
 #else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004D44C);
@@ -696,7 +696,7 @@ s32 func_0004D60C(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 260
+#if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00036C6C);
 #endif
 
@@ -1109,7 +1109,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0003A864);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0003A8DC);
 #endif
 
-#if FW_VERSION == 260
+#if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0003ADCC);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0003B3B0);
@@ -1125,7 +1125,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0003B13C_v250);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0003B308);
 #endif
 
-#if FW_VERSION == 260
+#if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0003B650);
 #endif
 
@@ -1251,7 +1251,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0003F748);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00050F28);
 #endif
 
-#if FW_VERSION == 260
+#if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00050FD4);
 #endif
 
@@ -1400,7 +1400,7 @@ s32 func_00054E30(struct Unk_func_00054E30_0 *arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00054E3C);
 #endif
 
-#if FW_VERSION == 260
+#if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00043C60);
 #endif
 
