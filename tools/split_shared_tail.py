@@ -105,6 +105,9 @@ def main():
         if rc:
             restore()
             sys.exit(f"{v}: split_tu failed: {out[-500:]}")
+        if f", c, {stem}]" not in (ROOT / "config" / v / f"{mod}.yaml").read_text():
+            restore()
+            sys.exit(f"{v}: split_tu made no subsegment for {first[v]} ({out.strip()[-300:]})")
         # split_tu re-pins every function start of the current build. A version that already has pins keeps its
         # list (new pins taken from C TUs shared with other versions split C functions); a version without
         # pins (one TU so far) needs them: boundaries found through calls across the new TUs.
