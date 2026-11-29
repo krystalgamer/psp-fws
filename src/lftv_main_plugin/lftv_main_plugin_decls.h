@@ -56,6 +56,7 @@ public:
     int SetStyle(int, int);
     int SetStyle(int, vec4 const&);
     int GetStyle(int, float&) const;
+    int SetStyle(int, float);
 };
 }
 #endif
@@ -3345,7 +3346,6 @@ M2C_UNK _ZN3paf4View6UnloadEPKcPFvS2_E(M2C_UNK *, M2C_UNK);
 M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(s32, M2C_UNK);
 s32 _ZN3paf8PhWidget13UpdateCamerasEv(void *);
 M2C_UNK _ZN3paf8PhWidgetD2Ev(void *self);
-M2C_UNK _ZN3paf9PhSRender8SetStyleEif(s32);
 M2C_UNK func_00000000(...);
 void func_00000168(s32 arg0);
 void func_0000035C(void);
@@ -4172,7 +4172,7 @@ void func_000486B4(struct Unk_func_000486B4_0 *arg0);
 void func_000486D0(struct Unk_func_000486D0_0 *arg0);
 void func_00048704(struct Unk_func_00048704_0 *arg0, s32 arg1);
 void func_0004872C(s32 arg0, s32 arg1, s32 arg2);
-void func_00048748(s32 arg0);
+void func_00048748(s32 arg0, s32 arg1, float farg0);
 s32 func_00048760(s32, s32, s32, s32, s32);
 void func_00048764(s32 arg0, s32 arg1, s32 arg2);
 void func_000488A4(struct Unk_vt_func_000488A4_arg0 **arg0);
