@@ -23,17 +23,13 @@ void func_0001915C(void) {
 
 #if FW_VERSION >= 303
 INCLUDE_ASM("nonmatchings/lftv_middleware_019118", func_000191A0);
-#else
-void func_000191EC(void) {
-    M2C_FIELD(*D_0005BC40, M2C_UNK (**)(void **), 0x10)(D_0005BC40);
-}
 #endif
 
-#if FW_VERSION >= 303
 void func_000191EC(void) {
-    M2C_FIELD(*D_0005BC40, M2C_UNK (**)(void **), 0x14)(D_0005BC40);
+    M2C_FIELD(*D_0005BC40, M2C_UNK (**)(void **), (0x10 + LAYOUT_303_P4))(D_0005BC40);
 }
 
+#if FW_VERSION >= 303
 void func_00019230(void) {
     M2C_FIELD(*D_0005BC40, M2C_UNK (**)(void **), 0x18)(D_0005BC40);
 }
@@ -45,27 +41,27 @@ INCLUDE_ASM("nonmatchings/lftv_middleware_019118", func_000192C0);
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_019118", func_0001930C);
 
-#if FW_VERSION < 303
 void func_00019368(void) {
-    M2C_FIELD(*D_0005BC40, M2C_UNK (**)(void **), 0x20)(D_0005BC40);
+    M2C_FIELD(*D_0005BC40, M2C_UNK (**)(void **), (0x20 + LAYOUT_303_P8))(D_0005BC40);
 }
 
 void func_000193AC(void) {
-    M2C_FIELD(*D_0005BC40, M2C_UNK (**)(void **), 0x24)(D_0005BC40);
+    M2C_FIELD(*D_0005BC40, M2C_UNK (**)(void **), (0x24 + LAYOUT_303_P8))(D_0005BC40);
 }
 
 void func_000193F0(void) {
-    M2C_FIELD(*D_0005BC40, M2C_UNK (**)(void **), 0x28)(D_0005BC40);
+    M2C_FIELD(*D_0005BC40, M2C_UNK (**)(void **), (0x28 + LAYOUT_303_P8))(D_0005BC40);
 }
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_019118", func_00019434);
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_019118", func_00019490);
 
+#if FW_VERSION < 303
 INCLUDE_ASM("nonmatchings/lftv_middleware_019118", func_00034950);
 
 s32 func_00019528(void) {
-    return M2C_FIELD(*D_0005BC40, s32 (**)(void **), 0x38)(D_0005BC40);
+    return M2C_FIELD(*D_0005BC40, s32 (**)(void **), (0x38 + LAYOUT_303_P8))(D_0005BC40);
 }
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_019118", func_0001956C);
@@ -74,26 +70,10 @@ void func_00034A2C(void) {
     M2C_FIELD(*D_0005BC40, M2C_UNK (**)(void **), 0x40)(D_0005BC40);
 }
 #else
-void func_00019368(void) {
-    M2C_FIELD(*D_0005BC40, M2C_UNK (**)(void **), 0x28)(D_0005BC40);
-}
-
-void func_000193AC(void) {
-    M2C_FIELD(*D_0005BC40, M2C_UNK (**)(void **), 0x2C)(D_0005BC40);
-}
-
-void func_000193F0(void) {
-    M2C_FIELD(*D_0005BC40, M2C_UNK (**)(void **), 0x30)(D_0005BC40);
-}
-
-INCLUDE_ASM("nonmatchings/lftv_middleware_019118", func_00019434);
-
-INCLUDE_ASM("nonmatchings/lftv_middleware_019118", func_00019490);
-
 INCLUDE_ASM("nonmatchings/lftv_middleware_019118", func_000194DC);
 
 s32 func_00019528(void) {
-    return M2C_FIELD(*D_0005BC40, s32 (**)(void **), 0x40)(D_0005BC40);
+    return M2C_FIELD(*D_0005BC40, s32 (**)(void **), (0x38 + LAYOUT_303_P8))(D_0005BC40);
 }
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_019118", func_0001956C);
@@ -107,15 +87,9 @@ INCLUDE_ASM("nonmatchings/lftv_middleware_019118", func_000195FC);
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_019118", func_0001967C);
 
-#if FW_VERSION < 303
 void func_000196D0(void) {
-    M2C_FIELD(*D_0005BC40, M2C_UNK (**)(void **), 0x4C)(D_0005BC40);
+    M2C_FIELD(*D_0005BC40, M2C_UNK (**)(void **), (0x4C + LAYOUT_303_P8))(D_0005BC40);
 }
-#else
-void func_000196D0(void) {
-    M2C_FIELD(*D_0005BC40, M2C_UNK (**)(void **), 0x54)(D_0005BC40);
-}
-#endif
 
 #if FW_VERSION < 303
 void func_00034B88(void) {
@@ -215,7 +189,7 @@ INCLUDE_ASM("nonmatchings/lftv_middleware_019118", func_000199EC);
 
 #if FW_VERSION == 250
 void func_000199EC(void) {
-    M2C_FIELD(*D_0005BC40, M2C_UNK (**)(void **), 0x70)(D_0005BC40);
+    M2C_FIELD(*D_0005BC40, M2C_UNK (**)(void **), (0x70 + LAYOUT_303_P16))(D_0005BC40);
 }
 #endif
 
@@ -233,7 +207,7 @@ INCLUDE_ASM("nonmatchings/lftv_middleware_019118", func_00019A74);
 
 #if FW_VERSION == 250
 void func_00019A74(void) {
-    M2C_FIELD(*D_0005BC40, M2C_UNK (**)(void **), 0x78)(D_0005BC40);
+    M2C_FIELD(*D_0005BC40, M2C_UNK (**)(void **), (0x78 + LAYOUT_303_P16))(D_0005BC40);
 }
 #endif
 
@@ -271,7 +245,7 @@ INCLUDE_ASM("nonmatchings/lftv_middleware_019118", func_00019AB8);
 
 #if FW_VERSION == 303
 void func_000199EC(void) {
-    M2C_FIELD(*D_0005BC40, M2C_UNK (**)(void **), 0x80)(D_0005BC40);
+    M2C_FIELD(*D_0005BC40, M2C_UNK (**)(void **), (0x70 + LAYOUT_303_P16))(D_0005BC40);
 }
 #endif
 
@@ -289,7 +263,7 @@ void func_00034F60(void) {
 
 #if FW_VERSION == 303
 void func_00019A74(void) {
-    M2C_FIELD(*D_0005BC40, M2C_UNK (**)(void **), 0x88)(D_0005BC40);
+    M2C_FIELD(*D_0005BC40, M2C_UNK (**)(void **), (0x78 + LAYOUT_303_P16))(D_0005BC40);
 }
 #endif
 
@@ -541,17 +515,9 @@ INCLUDE_ASM("nonmatchings/lftv_middleware_019118", func_0001A438);
 
 #if (FW_VERSION >= 260 && FW_VERSION < 303) || FW_VERSION >= 311
 INCLUDE_ASM("nonmatchings/lftv_middleware_019118", func_0001A4A0);
-#endif
-
-#if FW_VERSION == 250
+#else
 void func_0001A4A0(void) {
-    M2C_FIELD(*D_0005BC40, M2C_UNK (**)(void **), 0x100)(D_0005BC40);
-}
-#endif
-
-#if FW_VERSION == 303
-void func_0001A4A0(void) {
-    M2C_FIELD(*D_0005BC40, M2C_UNK (**)(void **), 0x110)(D_0005BC40);
+    M2C_FIELD(*D_0005BC40, M2C_UNK (**)(void **), (0x100 + LAYOUT_303_P16))(D_0005BC40);
 }
 #endif
 
