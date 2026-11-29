@@ -637,6 +637,7 @@ extern char D_00014EE4[];
 extern char D_00014F2C[];
 extern char D_00014F74[];
 extern char D_000150BC[];
+extern char D_0001524C[];
 extern SceSysmemUidLookupFunc D_00015390[];
 extern SceSysmemUidLookupFunc D_000153C0[];
 extern SceSysmemUidLookupFunc D_000153D8[];
