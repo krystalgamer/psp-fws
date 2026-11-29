@@ -4110,7 +4110,7 @@ void func_00043644(struct Unk_func_00043644_0 *arg0) {
     arg0->unk0 = &D_0009DB80;
     func_000079AC();
     vsh::ShowButtonNavigation_Back((bool) 0);
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(((s32) ((paf::PhWidget *) (arg0->unk8))->paf::PhWidget::GetChild(1)), 0x2000C, 0, 0);
+    ((paf::PhHandler *) (((s32) ((paf::PhWidget *) (arg0->unk8))->paf::PhWidget::GetChild(1))))->paf::PhHandler::SetCallBack(0x2000C, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (0), (void*) (0));
     _ZN19Class_00097DC8_v271D2Ev((s32) arg0);
 }
 #endif
@@ -4120,7 +4120,7 @@ void func_00043644(struct Unk_func_00043644_0 *arg0) {
     arg0->unk0 = &D_0009DB80;
     func_000079AC();
     vsh::ShowButtonNavigation_Back((bool) 0);
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(((s32) ((paf::PhWidget *) (arg0->unk8))->paf::PhWidget::GetChild(1)), 0x2000C, 0, 0);
+    ((paf::PhHandler *) (((s32) ((paf::PhWidget *) (arg0->unk8))->paf::PhWidget::GetChild(1))))->paf::PhHandler::SetCallBack(0x2000C, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (0), (void*) (0));
     func_00006DC8((s32) arg0);
 }
 #endif
@@ -4130,7 +4130,7 @@ void func_000436A8(struct Unk_func_000436A8_0 *arg0) {
     arg0->unk0 = &D_0009DB80;
     func_000079AC();
     vsh::ShowButtonNavigation_Back((bool) 0);
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(((s32) ((paf::PhWidget *) (arg0->unk8))->paf::PhWidget::GetChild(1)), 0x2000C, 0, 0);
+    ((paf::PhHandler *) (((s32) ((paf::PhWidget *) (arg0->unk8))->paf::PhWidget::GetChild(1))))->paf::PhHandler::SetCallBack(0x2000C, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (0), (void*) (0));
     _ZN19Class_00097DC8_v271D2Ev((s32) arg0);
     operator delete((void *) (arg0));
 }
@@ -4141,7 +4141,7 @@ void func_000436A8(struct Unk_func_000436A8_0 *arg0) {
     arg0->unk0 = &D_0009DB80;
     func_000079AC();
     vsh::ShowButtonNavigation_Back((bool) 0);
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(((s32) ((paf::PhWidget *) (arg0->unk8))->paf::PhWidget::GetChild(1)), 0x2000C, 0, 0);
+    ((paf::PhHandler *) (((s32) ((paf::PhWidget *) (arg0->unk8))->paf::PhWidget::GetChild(1))))->paf::PhHandler::SetCallBack(0x2000C, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (0), (void*) (0));
     func_00006DC8((s32) arg0);
     operator delete((void *) (arg0));
 }

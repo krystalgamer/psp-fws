@@ -1140,7 +1140,7 @@ void func_000029B8(s32 arg0, void *arg1) {
 #endif
 
 void func_000029DC(s32 arg0) {
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10002, (s32) &func_00002B30, 0);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_00002B30), (void*) (0));
 }
 
 #if FW_VERSION == 271
@@ -1856,7 +1856,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin", func_00003798);
 #if FW_VERSION >= 300
 void func_00003A34(struct Unk_func_00003A34_0 *arg0) {
     arg0->unk0 = &D_00098D90;
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0->unk8, 0x100002, 0, 0);
+    ((paf::PhHandler *) (arg0->unk8))->paf::PhHandler::SetCallBack(0x100002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (0), (void*) (0));
     _ZN19Class_00097DC8_v271D2Ev((s32) arg0);
 }
 #endif
@@ -1864,7 +1864,7 @@ void func_00003A34(struct Unk_func_00003A34_0 *arg0) {
 #if FW_VERSION == 282
 void func_00003A34(struct Unk_func_00003A34_0 *arg0) {
     arg0->unk0 = &D_00098D90;
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0->unk8, 0x100002, 0, 0);
+    ((paf::PhHandler *) (arg0->unk8))->paf::PhHandler::SetCallBack(0x100002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (0), (void*) (0));
     func_00006DC8((s32) arg0);
 }
 #endif
@@ -1872,7 +1872,7 @@ void func_00003A34(struct Unk_func_00003A34_0 *arg0) {
 #if FW_VERSION >= 300
 void func_00003A80(struct Unk_func_00003A80_0 *arg0) {
     arg0->unk0 = &D_00098D90;
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0->unk8, 0x100002, 0, 0);
+    ((paf::PhHandler *) (arg0->unk8))->paf::PhHandler::SetCallBack(0x100002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (0), (void*) (0));
     _ZN19Class_00097DC8_v271D2Ev((s32) arg0);
     operator delete((void *) (arg0));
 }
@@ -1881,7 +1881,7 @@ void func_00003A80(struct Unk_func_00003A80_0 *arg0) {
 #if FW_VERSION == 282
 void func_00003A80(struct Unk_func_00003A80_0 *arg0) {
     arg0->unk0 = &D_00098D90;
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0->unk8, 0x100002, 0, 0);
+    ((paf::PhHandler *) (arg0->unk8))->paf::PhHandler::SetCallBack(0x100002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (0), (void*) (0));
     func_00006DC8((s32) arg0);
     operator delete((void *) (arg0));
 }
