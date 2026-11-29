@@ -1088,7 +1088,9 @@ INCLUDE_ASM("nonmatchings/paf_200v2_libgu", func_0010AC24);
 
 INCLUDE_ASM("nonmatchings/paf_200v2_libgu", sceGumSetCurMatrix);
 
-INCLUDE_ASM("nonmatchings/paf_200v2_libgu", func_0010ADE0);
+void func_0010ADE0(void) {
+    func_001653F4();
+}
 
 INCLUDE_ASM("nonmatchings/paf_200v2_libgu", func_0010B478);
 
