@@ -4970,7 +4970,15 @@ void func_00005C08(void) {
     sce_paf_private_bsearch();
 }
 
-INCLUDE_ASM("nonmatchings/vshmain", func_00005C24);
+s32 func_00005C24(char *buf, const char *fmt, ...) {
+    s32 ret;
+    __builtin_va_list ap;
+
+    __builtin_va_start(ap, fmt);
+    ret = sce_paf_private_vsprintf(buf, fmt, ap);
+    __builtin_va_end(ap);
+    return ret;
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/vshmain", func_0000EBE4);
