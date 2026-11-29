@@ -897,23 +897,15 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00013C30);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00013CDC);
 
-s32 func_00013D18(s32 arg0, s32 arg1) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00025288;
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
-    return func_00013DB8(arg0);
-}
-
 #if FW_VERSION < 282
-void func_0000C258(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00025288;
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
-    func_00013DB8((s32) arg0);
+Class_00025288::Class_00025288(s32 arg1) {
+    M2C_FIELD(this, s32 *, 4) = arg1;
+    func_00013DB8((s32) this);
 }
 #else
-void func_00013D44(struct Unk_func_00013D44_0 *arg0, s32 arg1) {
-    arg0->unk0 = &D_00025288;
-    arg0->unk4 = arg1;
-    func_00013DB8((s32) arg0);
+Class_00025288::Class_00025288(s32 arg1) {
+    this->unk4 = arg1;
+    func_00013DB8((s32) this);
 }
 #endif
 

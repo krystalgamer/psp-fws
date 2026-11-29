@@ -146,7 +146,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_000090CC);
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_000093B8);
 
 void func_00009448(struct Unk_func_00009448_0 *arg0, s32 arg1) {
-    func_00013D18(arg0, arg1);
+    _ZN14Class_00025288C2Ei(arg0, arg1);
     arg0->unk0 = &D_00024EF8;
     arg0->unk18 = 1;
 }
