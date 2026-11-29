@@ -2324,15 +2324,9 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008ED90);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", _ZN3paf7Surface10AttachCLUTERKNS_12SurfaceRCPtrINS_11SurfaceCLUTEEE);
 
-#if FW_VERSION < 282
 void func_0008EE64(s32 arg0) {
-    func_0000ACD8(arg0 + 0x70, 0);
+    func_0000ACD8(arg0 + (0x70 + LAYOUT_282_M16), 0);
 }
-#else
-void func_0008EE64(s32 arg0) {
-    func_0000ACD8(arg0 + 0x60, 0);
-}
-#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008EE84);
 
@@ -2602,15 +2596,9 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000AB2F4);
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000AB348);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 250
 void func_000AB348(void *arg0) {
-    sceKernelDeleteSema(M2C_FIELD(arg0, s32 *, 0x18));
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 250
-void func_000AB348(void *arg0) {
-    sceKernelDeleteSema(M2C_FIELD(arg0, s32 *, 0x20));
+    sceKernelDeleteSema(M2C_FIELD(arg0, s32 *, (0x18 + LAYOUT_150_P8)));
 }
 #endif
 
@@ -2618,15 +2606,9 @@ void func_000AB348(void *arg0) {
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000AB364);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 250
 void func_000AB364(void *arg0) {
-    sceKernelDeleteSema(M2C_FIELD(arg0, s32 *, 0x18));
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 250
-void func_000AB364(void *arg0) {
-    sceKernelDeleteSema(M2C_FIELD(arg0, s32 *, 0x20));
+    sceKernelDeleteSema(M2C_FIELD(arg0, s32 *, (0x18 + LAYOUT_150_P8)));
 }
 #endif
 

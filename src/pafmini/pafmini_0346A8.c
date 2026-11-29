@@ -4459,24 +4459,11 @@ s32 func_0007003C(void *arg0, s32 *arg1, s32 *arg2) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00070054);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00070054(void *arg0) {
     void **temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, void ***, 0x3C8);
-    if (temp_v0 != NULL) {
-        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0xB8)(temp_v0, 0, 0);
-    } else {
-        func_000706E4((s32) arg0, 1);
-    }
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00070054(void *arg0) {
-    void **temp_v0;
-
-    temp_v0 = M2C_FIELD(arg0, void ***, 0x3CC);
+    temp_v0 = M2C_FIELD(arg0, void ***, (0x3C8 + LAYOUT_150_P4));
     if (temp_v0 != NULL) {
         M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0xB8)(temp_v0, 0, 0);
     } else {
@@ -5490,21 +5477,11 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf11PhLabelTextC1EPNS_8PhWidgetE
 
 Class_001057D8::~Class_001057D8() {
 }
-#endif
 
-#if FW_VERSION == 100
 s32 func_000767DC(void *arg0) {
-    return M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1E8), void **, 0x1C), s32 *, 0x144);
+    return M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1E8), void **, 0x1C), s32 *, (0x144 + LAYOUT_150_P4));
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-s32 func_000767DC(void *arg0) {
-    return M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1E8), void **, 0x1C), s32 *, 0x148);
-}
-#endif
-
-#if FW_VERSION < 282
 void func_000767EC(void *arg0) {
     func_0004A6D8(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1E8), s32 *, 0x1C));
 }
