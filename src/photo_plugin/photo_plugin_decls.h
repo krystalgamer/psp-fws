@@ -925,6 +925,7 @@ extern M2C_UNK D_000250D0;
 extern M2C_UNK D_00025100;
 extern u8 D_0002553E;
 extern s8 D_0002553F;
+extern s8 D_0002672F;
 extern func_ptr D_0002E4E4[];
 extern s32 D_0002EFC8;
 extern M2C_UNK D_0002F000;
