@@ -208,6 +208,7 @@ extern SceMScmSlotCB D_000077B8[1];
 extern s32 D_000077E0[3];
 extern s32 D_000077EC;
 extern s32 D_00007800;
+extern s32 D_0000786C;
 extern s32 D_00007880;
 extern SceKernelSysClock D_00007A74;
 extern s32 D_00007AF4;

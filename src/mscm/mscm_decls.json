@@ -179,6 +179,7 @@
   "D_000077E0": "extern s32 D_000077E0[3];",
   "D_000077EC": "extern s32 D_000077EC;",
   "D_00007800": "extern s32 D_00007800;",
+  "D_0000786C": "extern s32 D_0000786C;",
   "D_00007880": "extern s32 D_00007880;",
   "D_00007A74": "extern SceKernelSysClock D_00007A74;",
   "D_00007AF4": "extern s32 D_00007AF4;",

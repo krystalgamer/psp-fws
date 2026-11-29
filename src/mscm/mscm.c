@@ -148,7 +148,15 @@ s32 func_000000AC(s32 slot) {
 #if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/mscm", func_0000015C);
 
-INCLUDE_ASM("nonmatchings/mscm", func_000001E0);
+s32 func_000001E0(SceMScmHC *hc) {
+    sceSysregMsifIoDisable(hc->index);
+    sceMScmSetSlotPower(hc, 1);
+    sceKernelDelayThread(0x186A0U);
+    sceMScmSetSlotPower(hc, 2);
+    sceKernelDelayThread(0x4E20U);
+    sceSysregMsifIoEnable(hc->index);
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/mscm", func_00000240);
 #endif
@@ -1387,7 +1395,12 @@ s32 func_000029F8(SceMScmHC *hc, s32 timeout) {
     return ret;
 }
 #else
-INCLUDE_ASM("nonmatchings/mscm", func_00002FE0);
+s32 func_00002FE0(SceMScmHC *hc, s32 timeout) {
+    s32 ret;
+
+    ret = (timeout != -1) ? timeout : 1000000;
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 250
@@ -2864,9 +2877,28 @@ s32 sceMScmSetPullDownReg(s32 slot, s32 on) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/mscm", func_000067CC);
+s32 func_000067CC(s32 slot) {
+    if (slot != 0) {
+        return 0x80220081;
+    }
+    sceSysregMsifAcquireConnectIntr(slot, 3);
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/mscm", func_00006800);
+s32 func_00006800(s32 slot, s32 *out) {
+    s32 ret;
+
+    ret = 0x80220081;
+    if (slot == 0) {
+        if (D_0000786C == 1) {
+            *out = 0;
+        } else {
+            *out = sceSysregMsifGetConnectStatus(slot);
+        }
+        ret = 0;
+    }
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/mscm", func_00006854);
 
@@ -2994,7 +3026,15 @@ s32 func_00006440(SceMScmHC *hc) {
 #endif
 
 #if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/mscm", func_000057C4);
+s32 func_000057C4(SceMScmHC *hc) {
+    s32 var_a0;
+
+    var_a0 = 0x80220081;
+    if (hc->index == 0) {
+        var_a0 = (D_00006F20 != 0) ? 0 : 0x80220083;
+    }
+    return var_a0;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
