@@ -801,7 +801,7 @@ void func_00024D44(struct Unk_func_00024D44_0 *arg0) {
     if (arg0->unk8 != 0) {
         func_00024B64((s32) arg0);
     }
-    _ZN14Class_00053718D1Ev((s32) ((u8 *)arg0 + 0xC));
+    ((Class_00053718 *) ((s32) ((u8 *)arg0 + 0xC)))->Class_00053718::~Class_00053718();
 }
 #endif
 
@@ -819,7 +819,7 @@ void func_00024D90(struct Unk_func_00024D90_0 *arg0) {
     if (arg0->unk8 != 0) {
         func_00024B64((s32) arg0);
     }
-    _ZN14Class_00053718D1Ev((s32) ((u8 *)arg0 + 0xC));
+    ((Class_00053718 *) ((s32) ((u8 *)arg0 + 0xC)))->Class_00053718::~Class_00053718();
 }
 #endif
 
