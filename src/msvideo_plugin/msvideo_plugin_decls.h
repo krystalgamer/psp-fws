@@ -4342,6 +4342,9 @@ M2C_UNK func_0005EBB0(void *);
 s32 func_0005ECC4(struct Unk_func_0005ECC4_0 *arg0);
 void func_0005ECE0(void);
 M2C_UNK func_0005FF5C(...);
+#if FW_VERSION == 100
+s32 module_start(s32 arg0, s32 *arg1);
+#endif
 s32 module_stop(void);
 s32 sceIoDevctl(void *, s32, void *, u32, void *, u32);
 s32 sceKernelClearEventFlag(s32, u32);
