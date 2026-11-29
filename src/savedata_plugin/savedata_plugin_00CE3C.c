@@ -2186,26 +2186,16 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00011738);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00011770);
 
+#if FW_VERSION < 271
+Class_000226D0::~Class_000226D0() {
+    func_0000F480(this);
+    func_00011150((s32) ((u8 *) this + 4));
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_000117A8);
 
-#if FW_VERSION < 271
-void func_000117D0(M2C_UNK **arg0) {
-    *arg0 = &D_000226D0;
-    func_0000F480(arg0);
-    func_00011150((s32) ((u8 *) arg0 + 4));
-}
-#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_000117D0);
-#endif
 
-#if FW_VERSION < 271
-void func_000117F8(M2C_UNK **arg0) {
-    *arg0 = &D_000226D0;
-    func_0000F480(arg0);
-    func_00011150((s32) ((u8 *) arg0 + 4));
-    operator delete((void *) (arg0));
-}
-#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_000117F8);
 
 void func_00011834(s32 arg0) {

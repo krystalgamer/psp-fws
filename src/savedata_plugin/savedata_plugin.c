@@ -3256,7 +3256,15 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000AA0C);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000AAD4);
 
-#if FW_VERSION >= 260 && FW_VERSION < 282
+#if FW_VERSION == 260
+void func_00009478(M2C_UNK **arg0) {
+    *arg0 = &D_00022488;
+    func_0000CE64((s32) arg0);
+    _ZN14Class_000226D0D2Ev((s32) arg0);
+}
+#endif
+
+#if FW_VERSION == 271
 void func_00009478(M2C_UNK **arg0) {
     *arg0 = &D_00022488;
     func_0000CE64((s32) arg0);
@@ -3268,11 +3276,19 @@ void func_00009478(M2C_UNK **arg0) {
 void func_00009478(M2C_UNK **arg0) {
     *arg0 = &D_00022488;
     func_0000ABCC((s32) arg0);
-    func_000117A8((s32) arg0);
+    _ZN14Class_000226D0D2Ev((s32) arg0);
 }
 #endif
 
-#if FW_VERSION >= 260 && FW_VERSION < 282
+#if FW_VERSION == 260
+void func_000094B0(M2C_UNK **arg0) {
+    *arg0 = &D_00022488;
+    func_0000CE64((s32) arg0);
+    _ZN14Class_000226D0D2Ev((s32) arg0);
+}
+#endif
+
+#if FW_VERSION == 271
 void func_000094B0(M2C_UNK **arg0) {
     *arg0 = &D_00022488;
     func_0000CE64((s32) arg0);
@@ -3284,11 +3300,20 @@ void func_000094B0(M2C_UNK **arg0) {
 void func_000094B0(M2C_UNK **arg0) {
     *arg0 = &D_00022488;
     func_0000ABCC((s32) arg0);
-    func_000117A8((s32) arg0);
+    _ZN14Class_000226D0D2Ev((s32) arg0);
 }
 #endif
 
-#if FW_VERSION >= 260 && FW_VERSION < 282
+#if FW_VERSION == 260
+void func_000094E8(M2C_UNK **arg0) {
+    *arg0 = &D_00022488;
+    func_0000CE64((s32) arg0);
+    _ZN14Class_000226D0D2Ev((s32) arg0);
+    operator delete((void *) (arg0));
+}
+#endif
+
+#if FW_VERSION == 271
 void func_000094E8(M2C_UNK **arg0) {
     *arg0 = &D_00022488;
     func_0000CE64((s32) arg0);
@@ -3301,7 +3326,7 @@ void func_000094E8(M2C_UNK **arg0) {
 void func_000094E8(M2C_UNK **arg0) {
     *arg0 = &D_00022488;
     func_0000ABCC((s32) arg0);
-    func_000117A8((s32) arg0);
+    _ZN14Class_000226D0D2Ev((s32) arg0);
     operator delete((void *) (arg0));
 }
 #endif
