@@ -31,33 +31,21 @@ INCLUDE_ASM("nonmatchings/premo_plugin_023E68", func_0001C138_v311);
 INCLUDE_ASM("nonmatchings/premo_plugin_023E68", func_0001C138_v310);
 #endif
 
-#if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_023E68", func_00024200);
-#endif
-
-#if FW_VERSION == 352
+#if FW_VERSION >= 350
 void func_00024200(s32 arg0) {
     func_0002259C(arg0 - 0x84);
 }
-#endif
-
-#if FW_VERSION < 350
+#else
 void func_00024200(s32 arg0) {
     func_0002259C(arg0 - 0x7C);
 }
 #endif
 
-#if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_023E68", func_0002421C);
-#endif
-
-#if FW_VERSION == 352
+#if FW_VERSION >= 350
 void func_0002421C(s32 arg0) {
     func_0002259C(arg0 - 0x68);
 }
-#endif
-
-#if FW_VERSION < 350
+#else
 void func_0002421C(s32 arg0) {
     func_0002259C(arg0 - 0x64);
 }
@@ -67,33 +55,21 @@ void func_00024238(s32 arg0) {
     func_0002259C(arg0 - 0x38);
 }
 
-#if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_023E68", func_00024254);
-#endif
-
-#if FW_VERSION == 352
+#if FW_VERSION >= 350
 void func_00024254(s32 arg0) {
     func_0002263C(arg0 - 0x84);
 }
-#endif
-
-#if FW_VERSION < 350
+#else
 void func_00024254(s32 arg0) {
     func_0002263C(arg0 - 0x7C);
 }
 #endif
 
-#if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_023E68", func_00024270);
-#endif
-
-#if FW_VERSION == 352
+#if FW_VERSION >= 350
 void func_00024270(s32 arg0) {
     func_0002263C(arg0 - 0x68);
 }
-#endif
-
-#if FW_VERSION < 350
+#else
 void func_00024270(s32 arg0) {
     func_0002263C(arg0 - 0x64);
 }
@@ -115,17 +91,11 @@ void func_000242E0(s32 arg0) {
     func_000230C0(arg0 - 0x38);
 }
 
-#if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_023E68", func_000242FC);
-#endif
-
-#if FW_VERSION == 352
+#if FW_VERSION >= 350
 void func_000242FC(s32 arg0) {
     func_00023E74(arg0 - 0x68);
 }
-#endif
-
-#if FW_VERSION < 350
+#else
 void func_000242FC(s32 arg0) {
     func_00023E74(arg0 - 0x64);
 }
