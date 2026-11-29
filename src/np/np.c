@@ -850,7 +850,7 @@ INCLUDE_RODATA("nonmatchings/np", D_000129F8);
 
 INCLUDE_ASM("nonmatchings/np", func_0000E300);
 
-#if FW_VERSION >= 351
+#if FW_VERSION == 351
 INCLUDE_ASM("nonmatchings/np", func_0000EA4C);
 #else
 s32 func_0000EA4C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
