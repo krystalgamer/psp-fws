@@ -148,9 +148,23 @@ s32 sceDmacplusResume(void) {
 
 INCLUDE_ASM("nonmatchings/dmacplus", func_000005D0);
 
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/dmacplus", func_00000694);
+#else
+s32 func_00000694(s32 arg0, s32 arg1) {
+    D_00002F00 |= 1 << arg1;
+    return 0;
+}
+#endif
 
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/dmacplus", func_000006B4);
+#else
+s32 func_000006B4(s32 arg0, s32 arg1) {
+    D_00002F00 &= ~(1 << arg1);
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusLcdcInit);
 
