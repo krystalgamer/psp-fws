@@ -3944,11 +3944,7 @@ u32 ether_crc32_be(const u8 *buf, u32 len) {
 }
 #endif
 
-#if FW_VERSION >= 282 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/pspnet", func_00006AA8);
-#endif
-
-#if FW_VERSION == 352
+#if FW_VERSION >= 282
 void func_00006AA8(void *arg0) {
     void *temp_s0;
 
