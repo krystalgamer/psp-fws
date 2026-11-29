@@ -80,7 +80,6 @@
   "scePowerCancelRequest": "s32 scePowerCancelRequest(void);",
   "scePowerCheckWlanCondition": "s32 scePowerCheckWlanCondition(s32 arg0);",
   "scePowerEnd": "s32 scePowerEnd(void);",
-  "scePowerGetBatteryChargingStatus": "s32 scePowerGetBatteryChargingStatus(void);",
   "scePowerGetBatteryElec": "s32 scePowerGetBatteryElec(s32 *elec);",
   "scePowerGetBatteryFullCapacity": "s32 scePowerGetBatteryFullCapacity(void);",
   "scePowerGetBatteryLifePercent": "s32 scePowerGetBatteryLifePercent(void);",

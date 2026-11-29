@@ -386,7 +386,6 @@ s32 scePowerBatteryUpdateInfo(void);
 s32 scePowerCancelRequest(void);
 s32 scePowerCheckWlanCondition(s32 arg0);
 s32 scePowerEnd(void);
-s32 scePowerGetBatteryChargingStatus(void);
 s32 scePowerGetBatteryElec(s32 *elec);
 s32 scePowerGetBatteryFullCapacity(void);
 s32 scePowerGetBatteryLifePercent(void);

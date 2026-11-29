@@ -1307,8 +1307,20 @@ s32 scePowerSetTachyonVoltage(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/power", scePowerSetTachyonVoltage);
+#endif
+
+#if FW_VERSION == 201
+s32 scePowerSetTachyonVoltage(s32 arg0, s32 arg1) {
+    if (arg0 != -1) {
+        D_0000A1F8 = (u16) arg0;
+    }
+    if (arg1 != -1) {
+        D_0000A1FA = (u16) arg1;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -1690,8 +1702,32 @@ INCLUDE_ASM("nonmatchings/power", func_00004548);
 INCLUDE_ASM("nonmatchings/power", scePowerBatteryForbidCharging);
 #endif
 
-#if FW_VERSION >= 103
+#if (FW_VERSION >= 103 && FW_VERSION < 201) || FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/power", scePowerBatteryPermitCharging);
+#endif
+
+#if FW_VERSION == 201
+s32 scePowerBatteryPermitCharging(void) {
+    s32 temp_s0;
+    s32 temp_s2;
+    u32 temp_v1;
+
+    temp_s2 = sceKernelCpuSuspendIntr();
+    temp_v1 = g_Battery.batteryForbidChargingNetCounter - 1;
+    if ((s32) g_Battery.batteryForbidChargingNetCounter > 0) {
+        g_Battery.batteryForbidChargingNetCounter = temp_v1;
+        if (temp_v1 == 0) {
+            sceKernelSetEventFlag(g_Battery.batteryEventFlagId, 0x200U);
+            sceKernelClearEventFlag(g_Battery.batteryEventFlagId, -0x101U);
+        }
+    }
+    temp_s0 = sceKernelCpuSuspendIntr();
+    sceKernelSetEventFlag(g_Battery.batteryEventFlagId, 0x10000000U);
+    sceKernelClearEventFlag(g_Battery.batteryEventFlagId, 0xEFFFFFFFU);
+    sceKernelCpuResumeIntr(temp_s0);
+    sceKernelCpuResumeIntr(temp_s2);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 282
