@@ -645,16 +645,20 @@ def main():
         state[id(p)] = True
         return True
     # a class declared already (by an earlier run, for other versions) must keep its base
-    declared = {}
+    declared, placeholders = {}, set()
     for t in json.loads((sd / f"{mod}_decls.json").read_text()).get("types", {}).values():
         for m in re.finditer(r"^class (\w+)(?: : public ([\w:]+))? \{", t, re.M):
             declared[m[1]] = m[2]
+            if "dtor still asm/m2c" in t:
+                placeholders.add(m[1])
     for p in plans:
         if not resolve(p):
             reasons["base not a class"] += 1
             for t in p["todo"].values():
                 for n in t["names"]:
                     NAME_WHY[n] = "base not a class: " + str(t["base"])
+        elif p["cls"] in declared and declared[p["cls"]] is None and p["cls"] in placeholders:
+            ok.append(p)  # declared base-less as a placeholder (its dtor was asm): the base comes now
         elif p["cls"] in declared and declared[p["cls"]] != p["base_cls"] \
                 and any(MANGLED.match(n) for t in p["todo"].values() for n in t["names"]):
             reasons["declared with another base"] += 1  # its names are the class's already (bases of others)
