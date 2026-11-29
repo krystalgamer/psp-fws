@@ -4,6 +4,7 @@
   "func_000007C8": "s32 func_000007C8(void);",
   "func_000007D4": "void func_000007D4(s32 arg0);",
   "func_000007E0": "void func_000007E0(s32 arg0);",
+  "func_00000D68": "s32 func_00000D68(void);",
   "func_00000F88": "s32 func_00000F88(void);",
   "func_000013B4": "s32 func_000013B4(void);",
   "func_00001874": "void func_00001874(s32 arg0);",
@@ -23,6 +24,11 @@
   "func_00002674": "s32 func_00002674(void);",
   "func_000042F8": "s32 func_000042F8(void);",
   "memset": "M2C_UNK memset(M2C_UNK *, M2C_UNK, M2C_UNK);",
+  "module_reboot_before": "s32 module_reboot_before(void);",
+  "sceIoClose": "s32 sceIoClose(s32);",
+  "sceIoDelDrv": "s32 sceIoDelDrv(void *);",
+  "sceIoUnassign": "s32 sceIoUnassign(void *);",
+  "sceKernelApplicationType": "s32 sceKernelApplicationType(void);",
   "sceKernelCancelEventFlag": "s32 sceKernelCancelEventFlag(s32, u32, void *);",
   "sceKernelCpuResumeIntr": "void sceKernelCpuResumeIntr(s32);",
   "sceKernelCpuSuspendIntr": "s32 sceKernelCpuSuspendIntr(void);",
@@ -36,21 +42,23 @@
   "sceUmd9660_driver_44EF600C": "s32 sceUmd9660_driver_44EF600C(void);",
   "sceUmd9660_driver_C7CD9CE8": "s32 sceUmd9660_driver_C7CD9CE8(void);",
   "sceUmdCancelWaitDriveStat": "s32 sceUmdCancelWaitDriveStat(void);",
+  "sceUmdGetDriveStatus": "s32 sceUmdGetDriveStatus(void);",
+  "sceUmdGetErrorStatus": "s32 sceUmdGetErrorStatus(void);",
+  "sceUmdManIsDvdDrive": "s32 sceUmdManIsDvdDrive(void);",
   "sceUmdManUnRegisterImposeCallBack": "s32 sceUmdManUnRegisterImposeCallBack(void);",
   "sceUmdManUnRegisterInsertEjectUMDCallBack": "s32 sceUmdManUnRegisterInsertEjectUMDCallBack(s32 arg0);",
-  "sceUmdManIsDvdDrive": "s32 sceUmdManIsDvdDrive(void);",
   "sceUmdReplacePermit": "s32 sceUmdReplacePermit(void);",
   "sceUmdReplaceProhibit": "s32 sceUmdReplaceProhibit(void);",
-  "sceUmdWaitDriveStat": "s32 sceUmdWaitDriveStat(u32 arg0);",
-  "sceUmdGetErrorStatus": "s32 sceUmdGetErrorStatus(void);",
   "sceUmdSetErrorStatus": "void sceUmdSetErrorStatus(s32 arg0);",
-  "sceUmdGetDriveStatus": "s32 sceUmdGetDriveStatus(void);"
+  "sceUmdWaitDriveStat": "s32 sceUmdWaitDriveStat(u32 arg0);"
  },
  "types": {
   "D_00004CF8_s": "struct D_00004CF8_s {\n    volatile s32 unk0;\n    volatile s32 unk4;\n    volatile s32 unk8;\n    volatile s32 unkC;\n};",
   "Unk_func_00002580_0": "struct Unk_func_00002580_0 {\n    u8 pad0[0x4];\n    s32 unk4;\n};"
  },
  "vars": {
+  "D_00004A60": "extern M2C_UNK D_00004A60;",
+  "D_00004A80": "extern M2C_UNK D_00004A80;",
   "D_00004CA0": "extern s32 D_00004CA0;",
   "D_00004CA4": "extern s32 D_00004CA4;",
   "D_00004CA8": "extern s32 D_00004CA8;",
@@ -65,7 +73,7 @@
   "D_00004D0C": "extern s32 D_00004D0C;",
   "D_00004D10": "extern s32 D_00004D10;",
   "D_00004D14": "extern s32 D_00004D14;",
-  "D_00004D1C": "extern M2C_UNK D_00004D1C;",
+  "D_00004D1C": "extern s32 D_00004D1C;",
   "D_00004DD8": "extern s32 D_00004DD8;",
   "D_00004DE0": "extern s32 D_00004DE0;"
  }
