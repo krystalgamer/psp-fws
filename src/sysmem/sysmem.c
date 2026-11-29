@@ -4739,8 +4739,14 @@ INCLUDE_ASM("nonmatchings/sysmem", sceKernelGetMEeDramSaveSize);
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelGetAWeDramSaveSize);
 #endif
 
-#if (FW_VERSION >= 280 && FW_VERSION < 282) || (FW_VERSION >= 300 && FW_VERSION < 352)
+#if (FW_VERSION >= 280 && FW_VERSION < 282) || (FW_VERSION >= 300 && FW_VERSION < 351)
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelDevkitVersion);
+#endif
+
+#if FW_VERSION == 351
+s32 sceKernelDevkitVersion(void) {
+    return 0x03050110;
+}
 #endif
 
 #if FW_VERSION == 282
