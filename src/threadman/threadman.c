@@ -5035,13 +5035,7 @@ s32 func_0000BCAC(struct Unk_func_0000BCAC_0 *arg0) {
     sceKernelCallUIDObjCommonFunction();
     return arg0->unkC;
 }
-#endif
 
-#if FW_VERSION >= 282 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/threadman", func_0000BCD4);
-#endif
-
-#if FW_VERSION == 352
 s32 func_0000BCD4(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
     void *temp_s0;
 
