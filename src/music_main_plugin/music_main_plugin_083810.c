@@ -301,7 +301,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_083810", func_000768D4);
 
 #if FW_VERSION >= 282
 void func_000866EC(Unk_func_00087A18_0 *arg0) {
-    func_00087A18(arg0);
+    _ZN14Class_000A2130C2Ev(arg0);
     arg0->unk0 = &D_000A2040;
     M2C_FIELD(arg0, s32 *, 0x20) = 0;
     M2C_FIELD(arg0, s16 *, 0x24) = 0;
@@ -310,7 +310,7 @@ void func_000866EC(Unk_func_00087A18_0 *arg0) {
 }
 
 void func_0008672C(Unk_func_00087A18_0 *arg0) {
-    func_00087A18(arg0);
+    _ZN14Class_000A2130C2Ev(arg0);
     arg0->unk0 = &D_000A2040;
     M2C_FIELD(arg0, s32 *, 0x20) = 0;
     M2C_FIELD(arg0, s16 *, 0x24) = 0;
@@ -375,7 +375,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_083810", func_0008690C);
 #endif
 
 #if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/music_main_plugin_083810", func_00086A54);
+INCLUDE_ASM("nonmatchings/music_main_plugin_083810", _ZN14Class_000A2088C2Ei);
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
@@ -389,7 +389,7 @@ Class_000A2088::Class_000A2088(s32 arg1) {
 #endif
 
 #if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/music_main_plugin_083810", func_00086A98);
+INCLUDE_ASM("nonmatchings/music_main_plugin_083810", _ZN14Class_000A2088C1Ei);
 #endif
 
 #if FW_VERSION >= 282
@@ -426,11 +426,9 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_083810", func_00086D80);
 #endif
 
 #if FW_VERSION >= 350
-void func_00086F9C(struct Unk_func_00086A54_0 *arg0) {
-    func_00089E34(arg0, (s32) &D_000A2098);
-    arg0->unk0 = &D_000A20B8;
-    arg0->unk20 = 0;
-    arg0->unk24 = 0;
+Class_000A20B8::Class_000A20B8() : Class_000A2338((s32) &D_000A2098) {
+    this->unk20 = 0;
+    this->unk24 = 0;
 }
 #endif
 
@@ -438,15 +436,6 @@ void func_00086F9C(struct Unk_func_00086A54_0 *arg0) {
 Class_000A20B8::Class_000A20B8() : Class_000A2338((int) ((s32) &D_000A2098)) {
     this->unk20 = 0;
     this->unk24 = 0;
-}
-#endif
-
-#if FW_VERSION >= 350
-void func_00086FDC(struct Unk_func_00086A54_0 *arg0) {
-    func_00089E34(arg0, (s32) &D_000A2098);
-    arg0->unk0 = &D_000A20B8;
-    arg0->unk20 = 0;
-    arg0->unk24 = 0;
 }
 #endif
 

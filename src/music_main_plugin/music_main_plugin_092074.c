@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "music_main_plugin_decls.h"
 
@@ -522,7 +524,7 @@ Class_00097CA8::~Class_00097CA8() {
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_00085920);
 
-void func_00085A84(void *arg0, s32 arg1) {
+void _ZN14Class_00097D00C2Ei(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00097D00;
     M2C_FIELD(arg0, s32 *, 4) = -1;
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
@@ -531,7 +533,7 @@ void func_00085A84(void *arg0, s32 arg1) {
     sce_paf_private_memcpy(arg0 + 8, arg1, 4);
 }
 
-void func_00085AC8(void *arg0, s32 arg1) {
+void _ZN14Class_00097D00C1Ei(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00097D00;
     M2C_FIELD(arg0, s32 *, 4) = -1;
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
@@ -585,17 +587,17 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_00086024);
 #endif
 
 #if FW_VERSION == 260
-void func_00086024(void *arg0) {
-    func_00088B44(arg0, (s32) &D_00097D10);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00097D30;
-    M2C_FIELD(arg0, s16 *, 0x20) = 0;
-    M2C_FIELD(arg0, s32 *, 0x24) = 0;
+Class_00097D30::Class_00097D30() : Class_00097F88((s32) &D_00097D10) {
+    M2C_FIELD(this, s16 *, 0x20) = 0;
+    M2C_FIELD(this, s32 *, 0x24) = 0;
 }
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_00086064);
+#endif
 
+#if FW_VERSION < 282
 Class_00097D30::~Class_00097D30() {
 }
 
@@ -744,14 +746,7 @@ Class_00097D98::~Class_00097D98() {
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_00086CDC);
 
-void func_00086D34(M2C_UNK **arg0) {
-    func_00085A84(arg0, (s32) &D_00097DB8);
-    *arg0 = &D_00097DD8;
-}
-
-void func_00086D6C(M2C_UNK **arg0) {
-    func_00085A84(arg0, (s32) &D_00097DB8);
-    *arg0 = &D_00097DD8;
+Class_00097DD8::Class_00097DD8() : Class_00097D00((s32) &D_00097DB8) {
 }
 
 Class_00097DD8::~Class_00097DD8() {
@@ -915,9 +910,7 @@ Class_00097E80::~Class_00097E80() {
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_00087BA4);
 
-void func_00087D44(s32 **arg0, s32 arg1, s32 arg2) {
-    func_00085A84(arg0, (s32) &D_00097EA0);
-    *arg0 = &D_00097EC0;
+Class_00097EC0::Class_00097EC0(s32 arg1, s32 arg2) : Class_00097D00((s32) &D_00097EA0) {
 }
 
 Class_00097EC0::~Class_00097EC0() {
@@ -933,9 +926,7 @@ Class_00097EB0::~Class_00097EB0() {
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_00087EF4);
 
-void func_00087FE0(M2C_UNK **arg0) {
-    func_00085A84(arg0, (s32) &D_00097ED0);
-    *arg0 = &D_00097EF0;
+Class_00097EF0::Class_00097EF0() : Class_00097D00((s32) &D_00097ED0) {
 }
 
 Class_00097EF0::~Class_00097EF0() {
@@ -951,9 +942,7 @@ Class_00097EE0::~Class_00097EE0() {
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_00088190);
 
-void func_0008827C(M2C_UNK **arg0) {
-    func_00085A84(arg0, (s32) &D_00097F00);
-    *arg0 = &D_00097F20;
+Class_00097F20::Class_00097F20() : Class_00097D00((s32) &D_00097F00) {
 }
 
 Class_00097F20::~Class_00097F20() {
@@ -1015,18 +1004,9 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_0008876C);
 #endif
 
 #if FW_VERSION < 282
-void func_00088B44(void *arg0, s32 arg1) {
-    func_00085A84(arg0, arg1);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00097F88;
-    M2C_FIELD(arg0, s16 *, 0x18) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-}
-
-void func_00088B7C(void *arg0, s32 arg1) {
-    func_00085A84(arg0, arg1);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00097F88;
-    M2C_FIELD(arg0, s16 *, 0x18) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+Class_00097F88::Class_00097F88(s32 arg1) : Class_00097D00(arg1) {
+    M2C_FIELD(this, s16 *, 0x18) = 0;
+    M2C_FIELD(this, s32 *, 0x1C) = 0;
 }
 
 Class_00097F88::~Class_00097F88() {
@@ -1042,9 +1022,7 @@ Class_00097F78::~Class_00097F78() {
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_00088D2C);
 
-void func_0008A19C(M2C_UNK **arg0) {
-    func_00085A84(arg0, (s32) &D_00097FA0);
-    *arg0 = &D_00097FC0;
+Class_00097FC0::Class_00097FC0() : Class_00097D00((s32) &D_00097FA0) {
 }
 
 Class_00097FC0::~Class_00097FC0() {

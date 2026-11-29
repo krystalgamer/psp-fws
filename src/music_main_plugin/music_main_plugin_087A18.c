@@ -5,16 +5,8 @@
 #include "music_main_plugin_decls.h"
 
 #if FW_VERSION >= 282
-void func_00087A18(struct Unk_func_00087A18_0 *arg0) {
-    func_00087374(arg0, 5);
-    arg0->unk0 = &D_000A2130;
-    arg0->unk18 = 0;
-}
-
-void func_00087A50(struct Unk_func_00087A50_0 *arg0) {
-    func_00087374(arg0, 5);
-    arg0->unk0 = &D_000A2130;
-    arg0->unk18 = 0;
+Class_000A2130::Class_000A2130() : Class_000A20E0(5) {
+    this->unk18 = 0;
 }
 
 Class_000A2130::~Class_000A2130() {
@@ -30,21 +22,12 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_087A18", func_00087BF8);
 #endif
 
 #if FW_VERSION >= 350
-void func_00087C44(M2C_UNK **arg0) {
-    func_00086A54((Unk_func_00086A54_0*) arg0, (s32) &D_000A2140);
-    *arg0 = &D_000A2160;
+Class_000A2160::Class_000A2160() : Class_000A2088((s32) &D_000A2140) {
 }
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
 Class_000A2160::Class_000A2160() : Class_000A2088((int) ((s32) &D_000A2140)) {
-}
-#endif
-
-#if FW_VERSION >= 350
-void func_00087C7C(M2C_UNK **arg0) {
-    func_00086A54((Unk_func_00086A54_0*) arg0, (s32) &D_000A2140);
-    *arg0 = &D_000A2160;
 }
 #endif
 
@@ -243,9 +226,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_087A18", func_00088F08);
 #endif
 
 #if FW_VERSION >= 350
-void func_00089088(M2C_UNK **arg0) {
-    func_00086A54((Unk_func_00086A54_0*) arg0, (s32) &D_000A2250);
-    *arg0 = &D_000A2270;
+Class_000A2270::Class_000A2270() : Class_000A2088((s32) &D_000A2250) {
 }
 #endif
 
@@ -272,9 +253,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_087A18", func_00089238);
 #endif
 
 #if FW_VERSION >= 350
-void func_00089310(M2C_UNK **arg0) {
-    func_00086A54((Unk_func_00086A54_0*) arg0, (s32) &D_000A2280);
-    *arg0 = &D_000A22A0;
+Class_000A22A0::Class_000A22A0() : Class_000A2088((s32) &D_000A2280) {
 }
 #endif
 
@@ -301,9 +280,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_087A18", func_000894C0);
 #endif
 
 #if FW_VERSION >= 350
-void func_00089598(M2C_UNK **arg0) {
-    func_00086A54((Unk_func_00086A54_0*) arg0, (s32) &D_000A22B0);
-    *arg0 = &D_000A22D0;
+Class_000A22D0::Class_000A22D0() : Class_000A2088((s32) &D_000A22B0) {
 }
 #endif
 

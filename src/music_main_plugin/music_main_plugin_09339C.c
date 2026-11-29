@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "music_main_plugin_decls.h"
 
@@ -280,10 +282,8 @@ Class_00098158::~Class_00098158() {
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_09339C", func_0008BBEC);
 
-void func_0008BF28(void *arg0) {
-    func_00085A84(arg0, (s32) &D_00098178);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00098198;
-    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+Class_00098198::Class_00098198() : Class_00097D00((s32) &D_00098178) {
+    M2C_FIELD(this, s32 *, 0x18) = 0;
 }
 
 Class_00098198::~Class_00098198() {
