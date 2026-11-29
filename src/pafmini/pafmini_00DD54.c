@@ -2499,36 +2499,36 @@ void func_00029FB4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_0002A0C0(arg0, arg1, arg2, arg3);
 }
 
-void func_00029FD0(void) {
-    _Z11PSJS_Mallocj();
+void func_00029FD0(s32 arg0) {
+    ::PSJS_Malloc((unsigned int) (arg0));
 }
 
-void func_00029FEC(void) {
-    _Z9PSJS_FreePv();
+void func_00029FEC(s32 arg0) {
+    ::PSJS_Free((void*) (arg0));
 }
 
-void func_0002A008(void) {
-    _Z11PSJS_Mallocj();
+void func_0002A008(s32 arg0) {
+    ::PSJS_Malloc((unsigned int) (arg0));
 }
 
-void func_0002A024(void) {
-    _Z9PSJS_FreePv();
+void func_0002A024(s32 arg0) {
+    ::PSJS_Free((void*) (arg0));
 }
 
-void func_0002A040(void) {
-    _Z11PSJS_Mallocj();
+void func_0002A040(s32 arg0) {
+    ::PSJS_Malloc((unsigned int) (arg0));
 }
 
-void func_0002A05C(void) {
-    _Z9PSJS_FreePv();
+void func_0002A05C(s32 arg0) {
+    ::PSJS_Free((void*) (arg0));
 }
 
-void func_0002A078(void) {
-    _Z11PSJS_Mallocj();
+void func_0002A078(s32 arg0) {
+    ::PSJS_Malloc((unsigned int) (arg0));
 }
 
-void func_0002A094(void) {
-    _Z9PSJS_FreePv();
+void func_0002A094(s32 arg0) {
+    ::PSJS_Free((void*) (arg0));
 }
 
 s32 func_0002A0B0(s32 arg0, s32 arg1) {
@@ -2725,20 +2725,20 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002B814);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002BB3C);
 
-void _ZN10PSJSObjectnwEj(void) {
-    _Z11PSJS_Mallocj();
+void _ZN10PSJSObjectnwEj(s32 arg0) {
+    ::PSJS_Malloc((unsigned int) (arg0));
 }
 
-void _ZN10PSJSObjectdlEPv(void) {
-    _Z9PSJS_FreePv();
+void _ZN10PSJSObjectdlEPv(s32 arg0) {
+    ::PSJS_Free((void*) (arg0));
 }
 
-void func_0002BC40(void) {
-    _Z11PSJS_Mallocj();
+void func_0002BC40(s32 arg0) {
+    ::PSJS_Malloc((unsigned int) (arg0));
 }
 
-void func_0002BC5C(void) {
-    _Z9PSJS_FreePv();
+void func_0002BC5C(s32 arg0) {
+    ::PSJS_Free((void*) (arg0));
 }
 #endif
 
@@ -3169,36 +3169,36 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002EE30);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002EED4);
 
-void func_0002EF48(void) {
-    _Z11PSJS_Mallocj();
+void func_0002EF48(s32 arg0) {
+    ::PSJS_Malloc((unsigned int) (arg0));
 }
 
-void func_0002EF64(void) {
-    _Z9PSJS_FreePv();
+void func_0002EF64(s32 arg0) {
+    ::PSJS_Free((void*) (arg0));
 }
 
-void func_0002EF80(void) {
-    _Z11PSJS_Mallocj();
+void func_0002EF80(s32 arg0) {
+    ::PSJS_Malloc((unsigned int) (arg0));
 }
 
-void func_0002EF9C(void) {
-    _Z9PSJS_FreePv();
+void func_0002EF9C(s32 arg0) {
+    ::PSJS_Free((void*) (arg0));
 }
 
-void func_0002EFB8(void) {
-    _Z11PSJS_Mallocj();
+void func_0002EFB8(s32 arg0) {
+    ::PSJS_Malloc((unsigned int) (arg0));
 }
 
-void func_0002EFD4(void) {
-    _Z9PSJS_FreePv();
+void func_0002EFD4(s32 arg0) {
+    ::PSJS_Free((void*) (arg0));
 }
 
-void func_0002EFF0(void) {
-    _Z11PSJS_Mallocj();
+void func_0002EFF0(s32 arg0) {
+    ::PSJS_Malloc((unsigned int) (arg0));
 }
 
-void func_0002F00C(void) {
-    _Z9PSJS_FreePv();
+void func_0002F00C(s32 arg0) {
+    ::PSJS_Free((void*) (arg0));
 }
 
 s32 func_0002F028(s32 arg0, s32 arg1) {
@@ -3480,28 +3480,28 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0003281C);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN9PSJSValue6AssignERK11PSJSContextP13PSJSValueImpl);
 
-void func_00032D50(void) {
-    _Z11PSJS_Mallocj();
+void func_00032D50(s32 arg0) {
+    ::PSJS_Malloc((unsigned int) (arg0));
 }
 
-void func_00032D6C(void) {
-    _Z9PSJS_FreePv();
+void func_00032D6C(s32 arg0) {
+    ::PSJS_Free((void*) (arg0));
 }
 
-void func_00032D88(void) {
-    _Z11PSJS_Mallocj();
+void func_00032D88(s32 arg0) {
+    ::PSJS_Malloc((unsigned int) (arg0));
 }
 
-void func_00032DA4(void) {
-    _Z9PSJS_FreePv();
+void func_00032DA4(s32 arg0) {
+    ::PSJS_Free((void*) (arg0));
 }
 
-void _ZN9PSJSValuenaEj(void) {
-    _Z11PSJS_Mallocj();
+void _ZN9PSJSValuenaEj(s32 arg0) {
+    ::PSJS_Malloc((unsigned int) (arg0));
 }
 
-void _ZN9PSJSValuedaEPv(void) {
-    _Z9PSJS_FreePv();
+void _ZN9PSJSValuedaEPv(s32 arg0) {
+    ::PSJS_Free((void*) (arg0));
 }
 
 s32 func_00032DF8(s32 arg0, s32 arg1) {

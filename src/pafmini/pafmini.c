@@ -671,10 +671,10 @@ void scePaf_4EC4EEC6(void) {
 void scePaf_02A6AA18(void) {
 }
 
-void _ZN10PSJSObjectnwEj(void) {
+void _ZN10PSJSObjectnwEj(s32 arg0) {
 }
 
-void _ZN9PSJSValuenaEj(void) {
+void _ZN9PSJSValuenaEj(s32 arg0) {
 }
 
 void _Z11PSJS_Mallocj(void) {
@@ -821,7 +821,7 @@ void psjsstring_impl::DecRef() {
 void psjsstring_impl::compare(psjsstring_impl const* cxxp1) const {
 }
 
-void _ZN10PSJSObjectdlEPv(void) {
+void _ZN10PSJSObjectdlEPv(s32 arg0) {
 }
 
 void _ZN11PSJSContext22SetHeapIsEmptyCallbackEPFvPvES0_(void) {
@@ -845,7 +845,7 @@ void _ZN8PSJSExec7SuspendEPFvPvS0_S0_bES0_S0_S0_(void) {
 void PSJSValue::Assign(PSJSContext const& cxxp1, PSJSValueImpl* cxxp2) {
 }
 
-void _ZN9PSJSValuedaEPv(void) {
+void _ZN9PSJSValuedaEPv(s32 arg0) {
 }
 
 void PSJSPage::IsOpen() const {
