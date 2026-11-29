@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "video_main_plugin_decls.h"
 
@@ -640,13 +642,12 @@ void func_00024330(struct Unk_func_00024330_0 *arg0) {
     }
 }
 #else
-void func_00024330(struct Unk_func_00024330_0 *arg0) {
+Class_00053668_2::~Class_00053668_2() {
     void *temp_s0;
     struct Unk_func_00024330_var_v0 *var_v0;
 
-    arg0->unk0 = &D_00053668;
-    if (arg0->unk4 != 0) {
-        var_v0 = arg0->unk8;
+    if (this->unk4 != 0) {
+        var_v0 = this->unk8;
         if (var_v0 != NULL) {
             do {
                 temp_s0 = var_v0->unk8;
@@ -679,26 +680,6 @@ void func_00024388(struct Unk_func_00024388_0 *arg0) {
         }
     }
     scePaf_6261C0A5((s32) arg0);
-}
-#else
-void func_00024388(struct Unk_func_00024388_0 *arg0) {
-    void *temp_s0;
-    struct Unk_func_00024388_var_v0 *var_v0;
-
-    arg0->unk0 = &D_00053668;
-    if (arg0->unk4 != 0) {
-        var_v0 = arg0->unk8;
-        if (var_v0 != NULL) {
-            do {
-                temp_s0 = var_v0->unk8;
-                if (var_v0 != NULL) {
-                    operator delete((void *) ((s32) var_v0));
-                }
-                var_v0 = temp_s0;
-            } while (temp_s0 != NULL);
-        }
-    }
-    operator delete((void *) ((s32) arg0));
 }
 #endif
 
@@ -743,6 +724,8 @@ void func_00024A80(void) {
 
 #if FW_VERSION < 350
 INCLUDE_RODATA("nonmatchings/video_main_plugin_021A6C", D_00053668);
+
+__asm__(".globl _ZTV16Class_00053668_2\n_ZTV16Class_00053668_2 = D_00053668 - 8\n");
 #endif
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_00024A88);

@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "video_main_plugin_decls.h"
 
@@ -1288,10 +1290,8 @@ void func_000328B0(M2C_UNK **arg0) {
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
-void func_000328B0(M2C_UNK **arg0) {
-    *arg0 = &D_00054E28;
+Class_00051960::~Class_00051960() {
     D_00081DF0 = 0;
-    _ZN14Class_00051D68D2Ev((s32) arg0);
 }
 #endif
 
@@ -1301,15 +1301,6 @@ void func_000328DC(M2C_UNK **arg0) {
     D_00081DF0 = 0;
     func_00036CC0((s32) arg0);
     scePaf_6261C0A5((s32) arg0);
-}
-#endif
-
-#if FW_VERSION >= 282 && FW_VERSION < 350
-void func_000328DC(M2C_UNK **arg0) {
-    *arg0 = &D_00054E28;
-    D_00081DF0 = 0;
-    _ZN14Class_00051D68D2Ev((s32) arg0);
-    operator delete((void *) ((s32) arg0));
 }
 #endif
 
@@ -1456,7 +1447,13 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_0286EC", func_000332D0);
 INCLUDE_ASM("nonmatchings/video_main_plugin_0286EC", func_00033310);
 
 INCLUDE_RODATA("nonmatchings/video_main_plugin_0286EC", D_00054E28);
+#endif
 
+#if FW_VERSION >= 282 && FW_VERSION < 350
+__asm__(".globl _ZTV14Class_00051960\n_ZTV14Class_00051960 = D_00054E28 - 8\n");
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_RODATA("nonmatchings/video_main_plugin_0286EC", D_00054E48);
 
 INCLUDE_RODATA("nonmatchings/video_main_plugin_0286EC", D_00054E60);
