@@ -235,11 +235,18 @@ s32 _vshVshBridgeStop(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshbridge", func_00000028);
+#if FW_VERSION == 102
+void func_00000028(void) {
+    u32 oldK1 = shiftK1Noreorder();
+
+    func_00000C54();
+    setK1(oldK1);
+}
 #endif
 
 #if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/vshbridge", func_00000028);
+
 INCLUDE_ASM("nonmatchings/vshbridge", func_0000004C);
 
 INCLUDE_ASM("nonmatchings/vshbridge", func_00000068);
@@ -1582,47 +1589,203 @@ s32 sceVshBridge_4EC06FA4(s32 a0) {
 }
 
 INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_39B499E0);
+#endif
 
+#if FW_VERSION >= 330 && FW_VERSION < 350
+s32 sceVshBridge_5317A582(void) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMgVideoEnd();
+}
+#endif
+
+#if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_5317A582);
+#endif
 
+#if FW_VERSION >= 330
 INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_7BB63511);
+#endif
 
+#if FW_VERSION >= 330 && FW_VERSION < 350
+s32 sceVshBridge_C11F2846(s32 a0, s32 a1, s32 a2, s32 a3) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMgVideoCheckICV(a0, a1, a2, a3);
+}
+#endif
+
+#if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_C11F2846);
+#endif
 
+#if FW_VERSION >= 330 && FW_VERSION < 350
+s32 sceVshBridge_5D76A0D7(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMgVideoInitMovie(a0, a1, a2, a3, a4, a5);
+}
+#endif
+
+#if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_5D76A0D7);
+#endif
 
+#if FW_VERSION >= 330 && FW_VERSION < 350
+s32 sceVshBridge_C86E65DC(s32 a0) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMgVideoEndMovie(a0);
+}
+#endif
+
+#if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_C86E65DC);
+#endif
 
+#if FW_VERSION >= 330 && FW_VERSION < 350
+s32 sceVshBridge_FC0975E8(s32 a0, s32 a1) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMgVideoInitTrack(a0, a1);
+}
+#endif
+
+#if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_FC0975E8);
+#endif
 
+#if FW_VERSION >= 330
 INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_59343B13);
+#endif
 
+#if FW_VERSION >= 330 && FW_VERSION < 350
+s32 sceVshBridge_B98D260C(s32 a0, s32 a1, s32 a2, s32 a3) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMgVideoDecryptSample(a0, a1, a2, a3);
+}
+#endif
+
+#if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_B98D260C);
+#endif
 
+#if FW_VERSION >= 330 && FW_VERSION < 350
+s32 sceVshBridge_9BA6BE17(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMgVideoClearMACList(a0, a1, a2, a3, a4, a5);
+}
+#endif
+
+#if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_9BA6BE17);
+#endif
 
+#if FW_VERSION >= 330
 INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_69A60766);
 
 INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_A0A10648);
+#endif
 
+#if FW_VERSION >= 330 && FW_VERSION < 350
+s32 sceVshBridge_761A11F1(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMgVideoGetLicenseInfo(a0, a1, a2, a3, a4);
+}
+#endif
+
+#if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_761A11F1);
+#endif
 
+#if FW_VERSION >= 330
 INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_5203C2A2);
 
 INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_9BBA642D);
+#endif
 
+#if FW_VERSION >= 330 && FW_VERSION < 350
+s32 sceVshBridge_336ACD3B(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMgVideoNetBindLicense(a0, a1, a2, a3, a4, a5, a6);
+}
+#endif
+
+#if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_336ACD3B);
+#endif
 
+#if FW_VERSION >= 330 && FW_VERSION < 350
+s32 sceVshBridge_B840EDB2(s32 a0) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMgVideo_driver_F80FED94(a0);
+}
+#endif
+
+#if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_B840EDB2);
+#endif
 
+#if FW_VERSION >= 330 && FW_VERSION < 350
+s32 sceVshBridge_BF107306(s32 a0, s32 a1) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMgVideoCheckGroupID(a0, a1);
+}
+#endif
+
+#if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_BF107306);
+#endif
 
+#if FW_VERSION >= 330
 INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_95C9D89F);
 
 INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_24C921AC);
+#endif
 
+#if FW_VERSION >= 330 && FW_VERSION < 350
+s32 sceVshBridge_FDDE5CA3(s32 a0, s32 a1, s32 a2) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMgVideo_driver_46AF872B(a0, a1, a2);
+}
+#endif
+
+#if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_FDDE5CA3);
+#endif
 
+#if FW_VERSION >= 330
 INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_834FF53D);
 #endif
 

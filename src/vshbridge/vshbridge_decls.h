@@ -12,6 +12,7 @@ s32 SysMemForKernel_2269BFA2(s32 a0);
 s32 _vshVshBridgeStart(void);
 s32 _vshVshBridgeStop(void);
 s32 func_0000095C(void);
+void func_00000C54(void);
 s32 func_000020F8(void);
 s32 sceAudioSRCChRelease(void);
 s32 sceAudioSRCChReserve(s32 samples, s32 freq, s32 channels);
