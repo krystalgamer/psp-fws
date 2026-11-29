@@ -64,7 +64,6 @@ void func_000E4C20(SceGumContext *ctx);
 void func_000E4CA0(float angle);
 static void __checkUpdate(void);
 
-
 static __inline__ ScePspFMatrix4 *_sceGumMulMatrix(ScePspFMatrix4 *m0, const ScePspFMatrix4 *m1, const ScePspFMatrix4 *m2)
 {
  ScePspFMatrix4 tm;
@@ -98,7 +97,6 @@ static __inline__ ScePspFVector4 *_sceGumHomogeneousTransform(ScePspFVector4 *v0
  memcpy(v0, &tv, sizeof(ScePspFVector4));
  return (v0);
 }
-
 
 static __inline__ void _sceGumTranslate(const ScePspFVector3 *v)
 {
@@ -146,24 +144,6 @@ void sceGumRotateZ(float angle);
 
 
 typedef struct { int D_00120EF0; ScePspFMatrix4 *D_00120EF4; MATRIX_STACK D_001025D4[4]; int D_00120F28[4]; } _SceGumContext;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 void sceGumSetMatrixStack(ScePspFMatrix4 *m, int proj, int view, int world, int tex)
 {
@@ -413,5 +393,4 @@ static void __checkUpdate(void)
 INCLUDE_ASM("nonmatchings/pafmini_250_libgum", func_000E5F94);
 
 INCLUDE_ASM("nonmatchings/pafmini_250_libgum", func_000F8F1C);
-
 #endif
