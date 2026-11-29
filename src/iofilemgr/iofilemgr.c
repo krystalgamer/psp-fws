@@ -2293,8 +2293,19 @@ u32 func_00004690(s32 arg0, void *arg1, u32 arg2) {
 }
 #endif
 
-#if FW_VERSION >= 282 && FW_VERSION < 310
+#if FW_VERSION >= 300 && FW_VERSION < 310
 INCLUDE_ASM("nonmatchings/iofilemgr", func_00004690);
+#endif
+
+#if FW_VERSION == 282
+u32 func_00004690(s32 arg0, void *arg1, u32 arg2) {
+    if (sceKernelDipsw(0xFU) != 1) {
+
+    } else {
+        sceKernelDebugWrite(0, arg1, arg2);
+    }
+    return arg2;
+}
 #endif
 
 #if FW_VERSION >= 350
