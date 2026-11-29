@@ -1,5 +1,6 @@
 /* lang: c++ */
-/* cflags: -Os -frename-registers */
+/* cflags: -Os -frename-registers -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "lftv_middleware_decls.h"
 
@@ -182,18 +183,15 @@ void func_000222F8(struct Unk_func_000222F8_0 *arg0, s32 arg1, s32 arg2) {
     func_00022DF0(arg0->unk18, arg1, arg2);
 }
 
+#if FW_VERSION < 352
+Class_00055590::~Class_00055590() {
+}
+#else
 void func_00022314(M2C_UNK **arg0) {
     *arg0 = &D_00055590;
     func_0003E64C((s32) arg0);
 }
 
-#if FW_VERSION < 352
-void func_0002233C(s32 **arg0) {
-    *arg0 = &D_00055590;
-    func_0003E64C((s32) arg0);
-    operator delete((void *) (arg0));
-}
-#else
 void func_0002233C(s32 **arg0) {
     *arg0 = &D_00055590;
     func_0003E64C((s32) arg0);
@@ -249,15 +247,7 @@ void func_00022630(M2C_UNK **arg0) {
     func_00044124((s32) arg0);
 }
 #else
-void func_00022630(M2C_UNK **arg0) {
-    *arg0 = &D_000555C0;
-    _ZN14Class_00056BA8D2Ev((s32) arg0);
-}
-
-void func_00022658(s32 **arg0) {
-    *arg0 = &D_000555C0;
-    _ZN14Class_00056BA8D2Ev((s32) arg0);
-    operator delete((void *) (arg0));
+Class_000555C0::~Class_000555C0() {
 }
 #endif
 
