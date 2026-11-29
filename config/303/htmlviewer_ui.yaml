@@ -57,6 +57,23 @@ segments:
       - [0x4C2B0, c, htmlviewer_ui_lib2_libgu]
       - [0x53F08, c, htmlviewer_ui_lib2_libwave]
       - [0x55968, c, htmlviewer_ui_303_tail]
+      - [0x5741C, c, htmlviewer_ui_nl3_memchr]
+      - [0x57540, c, htmlviewer_ui_x0574C0]
+      - [0x57840, c, htmlviewer_ui_nl3_memset]
+      - [0x578F8, c, htmlviewer_ui_x057878]
+      - [0x5815C, c, htmlviewer_ui_nl3_strcmp]
+      - [0x581D0, c, htmlviewer_ui_x058150]
+      - [0x58404, c, htmlviewer_ui_nl3_findfp]
+      - [0x5867C, c, htmlviewer_ui_x0585FC]
+      - [0x58A34, c, htmlviewer_ui_nl3_fwalk]
+      - [0x58B3C, c, htmlviewer_ui_x058ABC]
+      - [0x59520, c, htmlviewer_ui_nl3_007340]
+      - [0x59598, c, htmlviewer_ui_x059518]
+      - [0x5A82C, c, htmlviewer_ui_nl3_fstatr]
+      - [0x5A890, c, htmlviewer_ui_x05A810]
+      - [0x5AF80, c, htmlviewer_ui_nl3_mul_df]
+      - [0x5B2F8, c, htmlviewer_ui_nl3_div_df]
+      - [0x5B51C, c, htmlviewer_ui_x05B49C]
       - { start: 0x5BB68, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x5C510, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
       - { start: 0x5C514, type: rodata, name: lib_ent, linker_section: .lib.ent }
@@ -74,6 +91,7 @@ segments:
       - [0x5FBD8, .rodata, htmlviewer_ui_lib2_libgu]
       - [0x6049C, .rodata, htmlviewer_ui_lib2_libwave]
       - [0x604D8, .rodata, htmlviewer_ui_303_tail]
+      - [0x609DC, .rodata, htmlviewer_ui_x05B49C]
   - name: htmlviewer_ui_seg1
     type: code
     start: 0x60C30
