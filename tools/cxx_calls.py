@@ -58,6 +58,7 @@ BYREF = re.compile(r"^(?:\([^()]*\) )?&sp\w*$")
 RETBYVALUE = ("/* a class returned by value (hidden pointer) whose real type is not known yet: non-POD, so\n"
               "   it is returned in memory; `new (&local) RetByValue(f())` constructs it in place */\n"
               "struct RetByValue {\n    int w;\n    RetByValue(const RetByValue &);\n};")
+BOOL_PARAMS, ENCL_OWN = set(), set()  # enclosing parameters retyped bool; its own declared parameters
 FLOATS_USED = [0]  # f32 parameters appended to the enclosing definition (dropped float pass-through)
 ENCL = {}  # parameter names of the function being rewritten: register index -> name
 STATICS = set()
@@ -233,6 +234,12 @@ class Form:
             tt = t.strip()
             if tt.endswith("&"):
                 out.append(f"*({tt[:-1].strip()} *) ({a})")
+            elif tt == "bool" and re.fullmatch(r"(?:\(\w+\) )?\(?(arg\d+)\)?(?: & 0xFF)?", a) \
+                    and re.fullmatch(r"(?:\(\w+\) )?\(?(arg\d+)\)?(?: & 0xFF)?", a)[1] in ENCL_OWN:
+                # the enclosing function passes its own (bool) parameter through: typed bool there
+                p = re.fullmatch(r"(?:\(\w+\) )?\(?(arg\d+)\)?(?: & 0xFF)?", a)[1]
+                BOOL_PARAMS.add(p)
+                out.append(p)
             elif SMALL.match(tt.replace(" const", "").strip()):
                 if not re.fullmatch(r"-?(?:0x[0-9A-Fa-f]+|\d+)", a):
                     self.last_why = f"computed {tt} argument"
@@ -533,6 +540,10 @@ def main():
                 hm = re.search(r"\(([^()]*)\)\s*$", head)
                 ENCL.clear()
                 FLOATS_USED[0] = 0
+                BOOL_PARAMS.clear()
+                ENCL_OWN.clear()
+                if hm and not re.search(r"[CD][0-2]E", e.name) and not e.name.startswith("_Z"):
+                    ENCL_OWN.update(re.findall(r"\b(?:s32|s16|s8|u8|u16|u32|int) (arg\d+)\b", hm[1]))
                 if hm and "f32" not in hm[1] and "float" not in hm[1]:
                     for x in hm[1].split(","):
                         am = re.search(r"\barg(\d+)$", x.strip())
@@ -562,6 +573,13 @@ def main():
                     ENCL["nofloat"] = True
                 nb, c, r = rewrite_text(body, skip_names)
                 ENCL.pop("nofloat", None)
+                if BOOL_PARAMS:
+                    newp = re.sub(r"\b(?:s32|s16|s8|u8|u16|u32|int) (" + "|".join(sorted(BOOL_PARAMS)) + r")\b",
+                                  r"bool \1", hm[1])
+                    head = head[:hm.start(1)] + newp + head[hm.end(1):]
+                    hm = re.search(r"\(([^()]*)\)\s*$", head)
+                    EXT_PROTO[e.name] = [x.strip() for x in newp.split(",")]
+                    nb = re.sub(r"\b(" + "|".join(sorted(BOOL_PARAMS)) + r") & 0xFF\b", r"\1", nb)
                 if FLOATS_USED[0] and not ENCL_USED:
                     ENCL_USED.add(-1)  # only floats added
                 if ENCL_USED:  # parameters added to the enclosing definition
