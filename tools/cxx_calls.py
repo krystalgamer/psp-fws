@@ -53,6 +53,8 @@ SMALL = re.compile(r"^(?:bool|char|signed char|unsigned char|short|unsigned shor
 OPS = {"_Znwj": "operator new", "_Znaj": "operator new[]", "_ZdlPv": "operator delete", "_ZdaPv": "operator delete[]"}
 from collections import Counter  # noqa: E402
 RAW_WHY = Counter()
+ENCL_EXT, ENCL_USED, EXT_PROTO = {}, set(), {}
+ENCL = {}  # parameter names of the function being rewritten: register index -> name
 STATICS = set()
 PLACEMENT = "inline void *operator new(unsigned int, void *p) { return p; }  /* no throw(): no NULL check */"
 
@@ -235,6 +237,13 @@ class Form:
             if statement or self.cret == "void":
                 return e if statement else None
             return f"(({self.cret}) {e})"
+        if self.kind == "method" and len(args) < n + 1 and args and not any(
+                "float" in t for t in self.params) and all(j in ENCL for j in range(len(args), n + 1)):
+            # m2c drops arguments passed through unchanged: they are the enclosing function's own
+            # parameters in the same registers
+            L = len(args)
+            args = list(args) + [ENCL[j] for j in range(L, n + 1)]
+            ENCL_USED.update(j for j in range(L, n + 1) if j in ENCL_EXT)
         if self.kind == "method" and len(args) == n + 1:
             ca = self.cast_args(args[1:])
             e = None if ca is None else f"(({self.qual} *) ({args[0]}))->{self.qual}::{self.meth}({', '.join(ca)})"
@@ -400,6 +409,8 @@ def main():
                 why = "doesn't compile/mismatch" if m[1] in skip else (
                     "no form" if not fm else fm.why or getattr(fm, "last_why", None) or fm.kind or "?")
                 RAW_WHY[re.sub(r"\d+ args for \d+ params", "arity", why)] += 1
+                if os.environ.get("CC_EX") and why.startswith(os.environ["CC_EX"]):
+                    print("   ex:", why, structify._demangle(m[1]), "|", ", ".join(sub)[:80], "| encl", dict(ENCL))
                 if fm is not None:
                     fm.last_why = None
                 out += text[i:m.start()] + f"{m[1]}({', '.join(sub)})"
@@ -420,7 +431,44 @@ def main():
                 if e.name in skip_funcs:
                     tot_r += len(CALL.findall(body))
                     continue
+                hm = re.search(r"\(([^()]*)\)\s*$", head)
+                ENCL.clear()
+                if hm and "f32" not in hm[1] and "float" not in hm[1]:
+                    for x in hm[1].split(","):
+                        am = re.search(r"\barg(\d+)$", x.strip())
+                        if am:
+                            ENCL[int(am[1])] = f"arg{am[1]}"
+                # a mangled enclosing function: its demangled parameters (this + params) name the
+                # registers m2c dropped
+                ENCL_EXT.clear()
+                dm = structify._demangle(e.name) if e.name.startswith("_Z") else None
+                mm = re.match(r"^(?:\w+::)+~?\w+\((.*)\)( const)?$", dm or "")
+                if hm and not mm and ENCL is not None and "f32" not in hm[1] and "float" not in hm[1] \
+                        and not re.search(r"[CD][0-2]E", e.name) and "..." not in hm[1]:
+                    # a C function: m2c lists only the parameters it uses; a1..a3 may be passed through
+                    for j in range(0, 4):
+                        if j not in ENCL:
+                            ENCL[j] = f"arg{j}"
+                            ENCL_EXT[j] = f"s32 arg{j}"
+                if mm and hm and not re.search(r"[CD][0-2]E", e.name):
+                    eps = [] if mm[1] in ("", "void") else CM.split_top(mm[1])
+                    if all("float" not in t and "double" not in t for t in eps):
+                        for j, t in enumerate(eps, 1):
+                            if j not in ENCL:
+                                ENCL[j] = f"arg{j}"
+                                ENCL_EXT[j] = ("s32" if not t.strip().endswith(("*", "&")) else "void *") + f" arg{j}"
                 nb, c, r = rewrite_text(body, skip_names)
+                if ENCL_USED:  # parameters added to the enclosing definition
+                    have = [x.strip() for x in hm[1].split(",") if x.strip() and x.strip() != "void"]
+                    k = max(ENCL_USED)
+                    byreg = {}
+                    for x in have:
+                        am = re.search(r"\barg(\d+)$", x)
+                        byreg[int(am[1]) if am else len(byreg)] = x
+                    full = [byreg.get(j) or ENCL_EXT.get(j) or f"s32 arg{j}" for j in range(max(k, max(byreg, default=-1)) + 1)]
+                    head = head[:hm.start(1)] + ", ".join(full) + head[hm.end(1):]
+                    EXT_PROTO[e.name] = full
+                    ENCL_USED.clear()
                 tot_c += c
                 tot_r += r
                 e.new = head + "{" + nb
@@ -551,6 +599,10 @@ def main():
 
     def write():
         declare()
+        for nm, full in EXT_PROTO.items():  # enclosing definitions that got the dropped parameters
+            pr = store["funcs"].get(nm)
+            if pr:
+                store["funcs"][nm] = re.sub(r"\((.*)\);$", "(" + ", ".join(full) + ");", pr)
         for f in files:
             for e in ents[f]:
                 if hasattr(e, "new"):
@@ -562,10 +614,15 @@ def main():
     def restore():
         for q, txt in keep.items():
             q.write_text(txt)
+    def fix_callers():
+        if EXT_PROTO:
+            subprocess.run([sys.executable, str(ROOT / "tools/to_cxx.py"), mod, "--ver", ver, "--keep", "--no-build"],
+                           cwd=ROOT, capture_output=True, text=True)
     orig_text = {id(e): e.text for es in ents.values() for e in es}
     skip_funcs = set()
     for rnd in range(6):
         write()
+        fix_callers()
         if a.no_build:
             return
         env = dict(os.environ, REGRESS_JOBS=os.environ.get("REGRESS_JOBS", "4"), MAKE_JOBS="2")
