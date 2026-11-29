@@ -249,38 +249,14 @@ INCLUDE_ASM("nonmatchings/photo_plugin_0292B0", func_0002B1B4);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_0292B0", func_0002B44C);
 
-void _ZN14Class_00031648D2Ev(struct Unk_func_0002B53C_0 *arg0) {
+Class_00031648::~Class_00031648() {
     s32 temp_v1;
 
-    temp_v1 = arg0->unk4;
-    arg0->unk0 = &D_00031648;
+    temp_v1 = this->unk4;
     if (temp_v1 != 0) {
         operator delete[]((void *) (temp_v1));
-        arg0->unk4 = 0;
+        this->unk4 = 0;
     }
-}
-
-void _ZN14Class_00031648D1Ev(struct Unk_func_0002B584_0 *arg0) {
-    s32 temp_v1;
-
-    temp_v1 = arg0->unk4;
-    arg0->unk0 = &D_00031648;
-    if (temp_v1 != 0) {
-        operator delete[]((void *) (temp_v1));
-        arg0->unk4 = 0;
-    }
-}
-
-void _ZN14Class_00031648D0Ev(struct Unk_func_0002B5CC_0 *arg0) {
-    s32 temp_v1;
-
-    temp_v1 = arg0->unk4;
-    arg0->unk0 = &D_00031648;
-    if (temp_v1 != 0) {
-        operator delete[]((void *) (temp_v1));
-        arg0->unk4 = 0;
-    }
-    operator delete((void *) ((s32) arg0));
 }
 
 INCLUDE_ASM("nonmatchings/photo_plugin_0292B0", func_0002B61C);

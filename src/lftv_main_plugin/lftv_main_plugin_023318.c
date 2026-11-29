@@ -1,5 +1,6 @@
 /* lang: c++ */
-/* cflags: -Os */
+/* cflags: -Os -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "lftv_main_plugin_decls.h"
 
@@ -161,6 +162,8 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_023318", func_000241C8);
 
 #if FW_VERSION >= 270 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_023318", D_00043D80);
+
+__asm__(".globl _ZTV16Class_00043D80_2\n_ZTV16Class_00043D80_2 = D_00043D80 - 8\n");
 #endif
 
 #if FW_VERSION == 260
@@ -214,15 +217,7 @@ Class_00043D80::~Class_00043D80() {
 #endif
 
 #if FW_VERSION >= 270 && FW_VERSION < 282
-void func_0001E898(M2C_UNK **arg0) {
-    *arg0 = &D_00043D80;
-    _ZN14Class_0005B860D2Ev((s32) arg0);
-}
-
-void func_0001E8C0(M2C_UNK **arg0) {
-    *arg0 = &D_00043D80;
-    _ZN14Class_0005B860D2Ev((s32) arg0);
-    operator delete((void *) (arg0));
+Class_00043D80_2::~Class_00043D80_2() {
 }
 #endif
 
@@ -292,6 +287,8 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_023318", func_000222EC);
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_023318", func_0002242C);
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_023318", D_0005A850);
+
+__asm__(".globl _ZTV16Class_0005A850_2\n_ZTV16Class_0005A850_2 = D_0005A850 - 8\n");
 #endif
 
 #if FW_VERSION == 260
@@ -362,38 +359,13 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_023318", func_00020274);
 #if FW_VERSION < 270
 Class_0005A850::~Class_0005A850() {
 }
-#endif
-
-#if FW_VERSION >= 350
-void func_000242DC(M2C_UNK **arg0) {
-    *arg0 = &D_0005A850;
-    func_0002CD70((s32) arg0);
-}
-#endif
-
-#if FW_VERSION >= 270 && FW_VERSION < 350
-void func_000242DC(M2C_UNK **arg0) {
-    *arg0 = &D_0005A850;
-    _ZN14Class_0005B860D2Ev((s32) arg0);
-}
-#endif
-
-#if FW_VERSION >= 350
-void func_00024304(M2C_UNK **arg0) {
-    *arg0 = &D_0005A850;
-    func_0002CD70((s32) arg0);
-    operator delete((void *) (arg0));
-}
-#endif
-
-#if FW_VERSION >= 270 && FW_VERSION < 350
-void func_00024304(M2C_UNK **arg0) {
-    *arg0 = &D_0005A850;
-    _ZN14Class_0005B860D2Ev((s32) arg0);
-    operator delete((void *) (arg0));
+#else
+Class_0005A850_2::~Class_0005A850_2() {
 }
 #endif
 
 #if FW_VERSION >= 282
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_023318", D_0005A850);
+
+__asm__(".globl _ZTV16Class_0005A850_2\n_ZTV16Class_0005A850_2 = D_0005A850 - 8\n");
 #endif

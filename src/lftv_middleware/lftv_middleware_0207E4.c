@@ -167,6 +167,11 @@ void func_00022230(s32 **arg0) {
     func_00043840((s32) arg0);
 }
 
+#if FW_VERSION < 352
+Class_00055590::Class_00055590(s32 arg1) : Class_000568F0((s32) &D_000555AC, (s32) &D_000555A8) {
+    this->unk18 = arg1;
+}
+#else
 void func_00022258(struct Unk_func_00022258_0 *arg0, s32 arg1) {
     func_0003E42C(arg0, (s32) &D_000555AC, (s32) &D_000555A8);
     arg0->unk18 = arg1;
@@ -178,6 +183,7 @@ void func_000222A8(struct Unk_func_000222A8_0 *arg0, s32 arg1) {
     arg0->unk18 = arg1;
     arg0->unk0 = &D_00055590;
 }
+#endif
 
 void func_000222F8(struct Unk_func_000222F8_0 *arg0, s32 arg1, s32 arg2) {
     func_00022DF0(arg0->unk18, arg1, arg2);
@@ -217,9 +223,7 @@ void func_0002238C(M2C_UNK **arg0) {
     *arg0 = &D_000555C0;
 }
 #else
-void func_0002238C(M2C_UNK **arg0) {
-    _ZN14Class_00056BA8C2Ev();
-    *arg0 = &D_000555C0;
+Class_000555C0::Class_000555C0() {
 }
 #endif
 
@@ -228,22 +232,29 @@ void func_000223BC(M2C_UNK **arg0) {
     func_00043FA4();
     *arg0 = &D_000555C0;
 }
-#else
-void func_000223BC(M2C_UNK **arg0) {
-    _ZN14Class_00056BA8C2Ev();
-    *arg0 = &D_000555C0;
-}
-#endif
 
 void func_000223EC(M2C_UNK **arg0) {
     func_00044064();
     *arg0 = &D_000555C0;
 }
+#else
+void func_000223EC(M2C_UNK **arg0) {
+    _ZN14Class_00056BA8C2Eiii();
+    *arg0 = &D_000555C0;
+}
+#endif
 
+#if FW_VERSION == 352
 void func_0002241C(M2C_UNK **arg0) {
     func_00044064();
     *arg0 = &D_000555C0;
 }
+#else
+void func_0002241C(M2C_UNK **arg0) {
+    _ZN14Class_00056BA8C2Eiii();
+    *arg0 = &D_000555C0;
+}
+#endif
 
 void func_0002244C(s32 arg0) {
     func_00044938(func_000441AC(arg0));

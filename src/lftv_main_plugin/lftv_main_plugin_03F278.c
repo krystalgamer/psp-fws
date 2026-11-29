@@ -2372,83 +2372,40 @@ void func_0004A938(void) {
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_0004A940);
 
 #if FW_VERSION >= 282
-void func_0004A97C(struct Unk_func_0004A97C_0 *arg0) {
-    arg0->unk0 = &D_0005D5C8;
-    arg0->unk8 = 0;
-    arg0->unk4 = 0;
+Class_0005D5C8::Class_0005D5C8() {
+    this->unk8 = 0;
+    this->unk4 = 0;
 }
 
-void func_0004A994(struct Unk_func_0004A994_0 *arg0) {
-    arg0->unk0 = &D_0005D5C8;
-    arg0->unk8 = 0;
-    arg0->unk4 = 0;
-}
-
-void func_0004A9AC(struct Unk_func_0004A9AC_0 *arg0, s32 arg1) {
+Class_0005D5C8::Class_0005D5C8(s32 arg1) {
     s32 temp_v0;
 
-    arg0->unk8 = arg1;
-    arg0->unk0 = &D_0005D5C8;
+    this->unk8 = arg1;
     temp_v0 = ((s32) operator new[]((unsigned int) (arg1)));
-    arg0->unk4 = temp_v0;
+    this->unk4 = temp_v0;
     sce_paf_private_memset(temp_v0, 0, arg1);
 }
 
-void func_0004AA04(struct Unk_func_0004AA04_0 *arg0, s32 arg1) {
+Class_0005D5C8::Class_0005D5C8(s32 arg1, s32 arg2) {
     s32 temp_v0;
 
-    arg0->unk8 = arg1;
-    arg0->unk0 = &D_0005D5C8;
-    temp_v0 = ((s32) operator new[]((unsigned int) (arg1)));
-    arg0->unk4 = temp_v0;
-    sce_paf_private_memset(temp_v0, 0, arg1);
-}
-
-void func_0004AA5C(struct Unk_func_0004AA5C_0 *arg0, s32 arg1, s32 arg2) {
-    s32 temp_v0;
-
-    arg0->unk8 = arg2;
-    arg0->unk0 = &D_0005D5C8;
+    this->unk8 = arg2;
     temp_v0 = ((s32) operator new[]((unsigned int) (arg2)));
-    arg0->unk4 = temp_v0;
-    sce_paf_private_memcpy(temp_v0, arg1, arg2);
-}
-
-void func_0004AAC0(struct Unk_func_0004AAC0_0 *arg0, s32 arg1, s32 arg2) {
-    s32 temp_v0;
-
-    arg0->unk8 = arg2;
-    arg0->unk0 = &D_0005D5C8;
-    temp_v0 = ((s32) operator new[]((unsigned int) (arg2)));
-    arg0->unk4 = temp_v0;
+    this->unk4 = temp_v0;
     sce_paf_private_memcpy(temp_v0, arg1, arg2);
 }
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_0004AB24);
 
-INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_0004AC3C);
-
-void func_0004AC7C(struct Unk_func_0004AC7C_0 *arg0) {
+Class_0005D5C8::~Class_0005D5C8() {
     s32 temp_a1;
 
-    temp_a1 = arg0->unk4;
-    arg0->unk0 = &D_0005D5C8;
+    temp_a1 = this->unk4;
     if (temp_a1 == 0) {
 
     } else {
         operator delete[]((void *) (temp_a1));
     }
-}
-
-void func_0004ACBC(struct Unk_func_0004ACBC_0 *arg0) {
-    s32 temp_v1;
-
-    temp_v1 = arg0->unk4;
-    arg0->unk0 = &D_0005D5C8;
-    if (temp_v1 != 0) {
-        operator delete[]((void *) (temp_v1));
-    }
-    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_0004AD0C);
@@ -2518,6 +2475,8 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_0004B3AC);
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D5C8);
 
+__asm__(".globl _ZTV14Class_0005D5C8\n_ZTV14Class_0005D5C8 = D_0005D5C8 - 8\n");
+
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D5E8);
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D5EC);
@@ -2564,29 +2523,10 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_0004BFF0);
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_0004C0A4);
 
-void func_0004C0FC(struct Unk_func_0004C0FC_0 *arg0) {
-    arg0->unk0 = &D_0005D700;
-    if (arg0->unk18 != 0) {
-        func_0004C1E8((s32) arg0);
+Class_0005D700::~Class_0005D700() {
+    if (this->unk18 != 0) {
+        func_0004C1E8((s32) this);
     }
-    func_000504B0((s32) arg0);
-}
-
-void func_0004C148(struct Unk_func_0004C148_0 *arg0) {
-    arg0->unk0 = &D_0005D700;
-    if (arg0->unk18 != 0) {
-        func_0004C1E8((s32) arg0);
-    }
-    func_000504B0((s32) arg0);
-}
-
-void func_0004C194(struct Unk_func_0004C194_0 *arg0) {
-    arg0->unk0 = &D_0005D700;
-    if (arg0->unk18 != 0) {
-        func_0004C1E8((s32) arg0);
-    }
-    func_000504B0((s32) arg0);
-    operator delete((void *) (arg0));
 }
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D698);
@@ -2651,23 +2591,23 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_0004D4E8);
 #endif
 
 #if FW_VERSION >= 282
-void func_0004D77C(struct Unk_func_0004D77C_0 *arg0, s32 arg1, s32 arg2) {
+void _ZN14Class_0005D758C2Eii(struct Unk_func_0004D77C_0 *arg0, s32 arg1, s32 arg2) {
     void **temp_v0;
 
     arg0->unk0 = &D_0005D758;
     temp_v0 = ((void **) operator new((unsigned int) (0xC)));
-    func_0004AA5C((Unk_func_0004AA5C_0*) temp_v0, arg1, arg2);
+    _ZN14Class_0005D5C8C2Eii((Unk_func_0004AA5C_0*) temp_v0, arg1, arg2);
     arg0->unk4 = temp_v0;
     *temp_v0 = &D_0005D778;
     arg0->unk8 = 0;
 }
 
-void func_0004D7F8(struct Unk_func_0004D7F8_0 *arg0, s32 arg1, s32 arg2) {
+void _ZN14Class_0005D758C1Eii(struct Unk_func_0004D7F8_0 *arg0, s32 arg1, s32 arg2) {
     void **temp_v0;
 
     arg0->unk0 = &D_0005D758;
     temp_v0 = ((void **) operator new((unsigned int) (0xC)));
-    func_0004AA5C((Unk_func_0004AA5C_0*) temp_v0, arg1, arg2);
+    _ZN14Class_0005D5C8C2Eii((Unk_func_0004AA5C_0*) temp_v0, arg1, arg2);
     arg0->unk4 = temp_v0;
     *temp_v0 = &D_0005D778;
     arg0->unk8 = 0;
@@ -2679,10 +2619,8 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", _ZN14Class_0005D758D1Ev);
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", _ZN14Class_0005D758D0Ev);
 
-void func_0004DA10(M2C_UNK **arg0, s32 arg1, s32 arg2) {
-    func_0004D77C((Unk_func_0004D77C_0*) arg0, arg1, arg2);
-    *arg0 = &D_0005D738;
-    func_0004DA48((s32) arg0);
+Class_0005D738::Class_0005D738(s32 arg1, s32 arg2) : Class_0005D758(arg1, arg2) {
+    func_0004DA48((s32) this);
 }
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_0004DA48);
@@ -2691,13 +2629,13 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_0004DB48);
 
 void func_0004DC4C(M2C_UNK **arg0) {
     *arg0 = &D_0005D778;
-    func_0004AC3C((s32) arg0);
+    _ZN14Class_0005D5C8D2Ev((s32) arg0);
     operator delete((void *) (arg0));
 }
 
 void func_0004DC84(M2C_UNK **arg0) {
     *arg0 = &D_0005D778;
-    func_0004AC3C((s32) arg0);
+    _ZN14Class_0005D5C8D2Ev((s32) arg0);
 }
 
 s32 func_0004DCAC(struct Unk_func_0004DCAC_0 *arg0) {
@@ -2732,6 +2670,8 @@ INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D6F0);
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D6F4);
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D700);
+
+__asm__(".globl _ZTV14Class_0005D700\n_ZTV14Class_0005D700 = D_0005D700 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D738);
 
@@ -2822,23 +2762,23 @@ void func_0004EBF4(M2C_UNK **arg0) {
     operator delete((void *) (arg0));
 }
 
-void func_0004EC2C(struct Unk_func_0004EC2C_0 *arg0, s32 arg1, s32 arg2) {
+void _ZN14Class_0005D820C2Eii(struct Unk_func_0004EC2C_0 *arg0, s32 arg1, s32 arg2) {
     void **temp_v0;
 
     arg0->unk0 = &D_0005D820;
     temp_v0 = ((void **) operator new((unsigned int) (0xC)));
-    func_0004AA5C((Unk_func_0004AA5C_0*) temp_v0, arg1, arg2);
+    _ZN14Class_0005D5C8C2Eii((Unk_func_0004AA5C_0*) temp_v0, arg1, arg2);
     arg0->unk4 = temp_v0;
     *temp_v0 = &D_0005D840;
     arg0->unk8 = 0;
 }
 
-void func_0004ECA8(struct Unk_func_0004ECA8_0 *arg0, s32 arg1, s32 arg2) {
+void _ZN14Class_0005D820C1Eii(struct Unk_func_0004ECA8_0 *arg0, s32 arg1, s32 arg2) {
     void **temp_v0;
 
     arg0->unk0 = &D_0005D820;
     temp_v0 = ((void **) operator new((unsigned int) (0xC)));
-    func_0004AA5C((Unk_func_0004AA5C_0*) temp_v0, arg1, arg2);
+    _ZN14Class_0005D5C8C2Eii((Unk_func_0004AA5C_0*) temp_v0, arg1, arg2);
     arg0->unk4 = temp_v0;
     *temp_v0 = &D_0005D840;
     arg0->unk8 = 0;
@@ -2850,31 +2790,27 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", _ZN14Class_0005D820D1Ev);
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", _ZN14Class_0005D820D0Ev);
 
-void func_0004EEC0(M2C_UNK **arg0, s32 arg1, s32 arg2) {
-    func_0004EC2C((Unk_func_0004EC2C_0*) arg0, arg1, arg2);
-    *arg0 = &D_0005D800;
-    func_0004EEF8((s32) arg0);
+Class_0005D800::Class_0005D800(s32 arg1, s32 arg2) : Class_0005D820(arg1, arg2) {
+    func_0004EEF8((s32) this);
 }
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_0004EEF8);
 
-void func_0004F054(M2C_UNK **arg0, s32 arg1, s32 arg2) {
-    func_0004EC2C((Unk_func_0004EC2C_0*) arg0, arg1, arg2);
-    *arg0 = &D_0005D7E0;
-    func_0004F08C((s32) arg0);
+Class_0005D7E0::Class_0005D7E0(s32 arg1, s32 arg2) : Class_0005D820(arg1, arg2) {
+    func_0004F08C((s32) this);
 }
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_0004F08C);
 
 void func_0004F1A4(M2C_UNK **arg0) {
     *arg0 = &D_0005D840;
-    func_0004AC3C((s32) arg0);
+    _ZN14Class_0005D5C8D2Ev((s32) arg0);
     operator delete((void *) (arg0));
 }
 
 void func_0004F1DC(M2C_UNK **arg0) {
     *arg0 = &D_0005D840;
-    func_0004AC3C((s32) arg0);
+    _ZN14Class_0005D5C8D2Ev((s32) arg0);
 }
 
 s32 func_0004F204(struct Unk_func_0004F204_0 *arg0) {
@@ -3050,29 +2986,13 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_00050210);
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_000503A0);
 
-INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_000504B0);
-
-void func_00050500(s32 **arg0) {
+Class_0005D918::~Class_0005D918() {
     s32 temp_v1;
 
-    temp_v1 = M2C_FIELD(arg0, s32 *, 8);
-    M2C_FIELD(arg0, s32 **, 0) = &D_0005D918;
+    temp_v1 = M2C_FIELD(this, s32 *, 8);
     if (temp_v1 != 0) {
         operator delete[]((void *) (temp_v1));
     }
-    _ZN14Class_0005D948D2Ev(arg0);
-}
-
-void func_00050550(s32 **arg0) {
-    s32 temp_v1;
-
-    temp_v1 = M2C_FIELD(arg0, s32 *, 8);
-    M2C_FIELD(arg0, s32 **, 0) = &D_0005D918;
-    if (temp_v1 != 0) {
-        operator delete[]((void *) (temp_v1));
-    }
-    _ZN14Class_0005D948D2Ev(arg0);
-    operator delete((void *) (arg0));
 }
 
 void func_000505A8(struct Unk_func_000505A8_0 *arg0) {
@@ -3126,6 +3046,8 @@ INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D908);
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D918);
 
+__asm__(".globl _ZTV14Class_0005D918\n_ZTV14Class_0005D918 = D_0005D918 - 8\n");
+
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D948);
 
 __asm__(".globl _ZTV14Class_0005D948\n_ZTV14Class_0005D948 = D_0005D948 - 8\n");
@@ -3177,91 +3099,39 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_00050B34);
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_00050B70);
 
-void func_00050BD4(struct Unk_func_00050BD4_0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+Class_0005D9E8::Class_0005D9E8(s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_v0;
 
-    arg0->unk0 = &D_0005D9E8;
-    arg0->unk8 = arg1;
-    func_00050ECC((s32) arg0, arg2);
-    arg0->unk14 = arg3;
-    temp_v0 = ((s32) operator new[]((unsigned int) (arg0->unk8 + arg0->unk10 + arg3)));
-    arg0->unk4 = temp_v0;
-    sce_paf_private_memset(temp_v0, 0, arg0->unk8 + arg0->unk10);
-    func_00050F0C((s32) arg0);
+    this->unk8 = arg1;
+    func_00050ECC((s32) this, arg2);
+    this->unk14 = arg3;
+    temp_v0 = ((s32) operator new[]((unsigned int) (this->unk8 + this->unk10 + arg3)));
+    this->unk4 = temp_v0;
+    sce_paf_private_memset(temp_v0, 0, this->unk8 + this->unk10);
+    func_00050F0C((s32) this);
 }
 
-void func_00050C58(struct Unk_func_00050C58_0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+Class_0005D9E8::Class_0005D9E8(s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 temp_v0;
 
-    arg0->unk0 = &D_0005D9E8;
-    arg0->unk8 = arg1;
-    func_00050ECC((s32) arg0, arg2);
-    arg0->unk14 = arg3;
-    temp_v0 = ((s32) operator new[]((unsigned int) (arg0->unk8 + arg0->unk10 + arg3)));
-    arg0->unk4 = temp_v0;
-    sce_paf_private_memset(temp_v0, 0, arg0->unk8 + arg0->unk10);
-    func_00050F0C((s32) arg0);
-}
-
-void func_00050CDC(struct Unk_func_00050CDC_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    s32 temp_v0;
-
-    arg0->unk8 = arg2;
-    arg0->unk0 = &D_0005D9E8;
-    func_00050ECC((s32) arg0, arg3);
-    arg0->unk14 = arg4;
-    temp_v0 = ((s32) operator new[]((unsigned int) (arg0->unk8 + arg0->unk10 + arg4)));
-    arg0->unk4 = temp_v0;
+    this->unk8 = arg2;
+    func_00050ECC((s32) this, arg3);
+    this->unk14 = arg4;
+    temp_v0 = ((s32) operator new[]((unsigned int) (this->unk8 + this->unk10 + arg4)));
+    this->unk4 = temp_v0;
     sce_paf_private_memcpy(temp_v0, arg1, arg2);
-    func_00050F0C((s32) arg0);
+    func_00050F0C((s32) this);
 }
 
-void func_00050D6C(struct Unk_func_00050D6C_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    s32 temp_v0;
-
-    arg0->unk8 = arg2;
-    arg0->unk0 = &D_0005D9E8;
-    func_00050ECC((s32) arg0, arg3);
-    arg0->unk14 = arg4;
-    temp_v0 = ((s32) operator new[]((unsigned int) (arg0->unk8 + arg0->unk10 + arg4)));
-    arg0->unk4 = temp_v0;
-    sce_paf_private_memcpy(temp_v0, arg1, arg2);
-    func_00050F0C((s32) arg0);
-}
-
-void func_00050DFC(struct Unk_func_00050DFC_0 *arg0) {
+Class_0005D9E8::~Class_0005D9E8() {
     s32 temp_a1;
 
-    temp_a1 = arg0->unk4;
-    arg0->unk0 = &D_0005D9E8;
+    temp_a1 = this->unk4;
     if (temp_a1 == 0) {
 
     } else {
         operator delete[]((void *) (temp_a1));
     }
-}
-
-void func_00050E3C(struct Unk_func_00050E3C_0 *arg0) {
-    s32 temp_a1;
-
-    temp_a1 = arg0->unk4;
-    arg0->unk0 = &D_0005D9E8;
-    if (temp_a1 == 0) {
-
-    } else {
-        operator delete[]((void *) (temp_a1));
-    }
-}
-
-void func_00050E7C(struct Unk_func_00050E7C_0 *arg0) {
-    s32 temp_v1;
-
-    temp_v1 = arg0->unk4;
-    arg0->unk0 = &D_0005D9E8;
-    if (temp_v1 != 0) {
-        operator delete[]((void *) (temp_v1));
-    }
-    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_00050ECC);
@@ -3308,7 +3178,7 @@ void func_0005134C(struct Unk_func_0005134C_0 *arg0, s32 arg1, s32 arg2) {
 
     arg0->unk0 = &D_0005DA58;
     temp_v0 = ((void **) operator new((unsigned int) (0xC)));
-    func_0004AA5C((Unk_func_0004AA5C_0*) temp_v0, arg1, arg2);
+    _ZN14Class_0005D5C8C2Eii((Unk_func_0004AA5C_0*) temp_v0, arg1, arg2);
     arg0->unk4 = temp_v0;
     *temp_v0 = &D_0005DA78;
     arg0->unk8 = 0;
@@ -3319,7 +3189,7 @@ void func_000513C8(struct Unk_func_000513C8_0 *arg0, s32 arg1, s32 arg2) {
 
     arg0->unk0 = &D_0005DA58;
     temp_v0 = ((void **) operator new((unsigned int) (0xC)));
-    func_0004AA5C((Unk_func_0004AA5C_0*) temp_v0, arg1, arg2);
+    _ZN14Class_0005D5C8C2Eii((Unk_func_0004AA5C_0*) temp_v0, arg1, arg2);
     arg0->unk4 = temp_v0;
     *temp_v0 = &D_0005DA78;
     arg0->unk8 = 0;
@@ -3337,13 +3207,13 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_00051618);
 
 void func_000516DC(M2C_UNK **arg0) {
     *arg0 = &D_0005DA78;
-    func_0004AC3C((s32) arg0);
+    _ZN14Class_0005D5C8D2Ev((s32) arg0);
     operator delete((void *) (arg0));
 }
 
 void func_00051714(M2C_UNK **arg0) {
     *arg0 = &D_0005DA78;
-    func_0004AC3C((s32) arg0);
+    _ZN14Class_0005D5C8D2Ev((s32) arg0);
 }
 
 s32 func_0005173C(struct Unk_func_0005173C_0 *arg0) {
@@ -3389,18 +3259,18 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_000519A4);
 void func_00051ADC(struct Unk_func_00051ADC_0 *arg0, s32 arg1, s32 arg2) {
     arg0->unk0 = &D_0005DAA0;
     func_00051824((Unk_func_00051824_0*) (((u8 *)arg0 + 4)), arg2);
-    func_00050CDC((Unk_func_00050CDC_0*) &arg0->unk14, arg1, arg2, 0x10, 0);
+    _ZN14Class_0005D9E8C2Eiiii((Unk_func_00050CDC_0*) &arg0->unk14, arg1, arg2, 0x10, 0);
     arg0->unk14 = &D_0005DAD0;
-    func_00050BD4((Unk_func_00050BD4_0*) &arg0->unk2C, arg2, 0x10, 0);
+    _ZN14Class_0005D9E8C2Eiii((Unk_func_00050BD4_0*) &arg0->unk2C, arg2, 0x10, 0);
     arg0->unk2C = &D_0005DAD0;
 }
 
 void func_00051B68(struct Unk_func_00051B68_0 *arg0, s32 arg1, s32 arg2) {
     arg0->unk0 = &D_0005DAA0;
     func_00051824((Unk_func_00051824_0*) (((u8 *)arg0 + 4)), arg2);
-    func_00050CDC((Unk_func_00050CDC_0*) &arg0->unk14, arg1, arg2, 0x10, 0);
+    _ZN14Class_0005D9E8C2Eiiii((Unk_func_00050CDC_0*) &arg0->unk14, arg1, arg2, 0x10, 0);
     arg0->unk14 = &D_0005DAD0;
-    func_00050BD4((Unk_func_00050BD4_0*) &arg0->unk2C, arg2, 0x10, 0);
+    _ZN14Class_0005D9E8C2Eiii((Unk_func_00050BD4_0*) &arg0->unk2C, arg2, 0x10, 0);
     arg0->unk2C = &D_0005DAD0;
 }
 

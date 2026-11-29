@@ -1600,10 +1600,8 @@ void func_00002790(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 102
-void func_00002790(s32 arg0, s32 arg1) {
-    _ZN14Class_0001FFC8C2Ei(arg0, arg1);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0001F790;
-    M2C_FIELD(arg0, s8 *, 0x10) = 1;
+Class_0001F790::Class_0001F790(s32 arg1) : Class_0001FFC8((int) (arg1)) {
+    M2C_FIELD(this, s8 *, 0x10) = 1;
 }
 #endif
 
@@ -1614,14 +1612,6 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000027C8);
 #if FW_VERSION == 100
 void func_000027C8(s32 arg0, s32 arg1) {
     func_0000C60C(arg0, arg1);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0001F790;
-    M2C_FIELD(arg0, s8 *, 0x10) = 1;
-}
-#endif
-
-#if FW_VERSION == 102
-void func_000027C8(s32 arg0, s32 arg1) {
-    _ZN14Class_0001FFC8C2Ei(arg0, arg1);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0001F790;
     M2C_FIELD(arg0, s8 *, 0x10) = 1;
 }

@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "music_main_plugin_decls.h"
 
@@ -280,10 +282,8 @@ Class_00098158::~Class_00098158() {
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_09339C", func_0008BBEC);
 
-void func_0008BF28(void *arg0) {
-    func_00085A84(arg0, (s32) &D_00098178);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00098198;
-    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+Class_00098198::Class_00098198() : Class_00097D00((s32) &D_00098178) {
+    M2C_FIELD(this, s32 *, 0x18) = 0;
 }
 
 Class_00098198::~Class_00098198() {
@@ -293,14 +293,7 @@ s32 func_0008BFEC(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x10);
 }
 
-void func_0008BFF4(M2C_UNK **arg0, s32 arg1, s32 arg2) {
-    _ZN14Class_00097CF0C2Eii(arg0, arg1, arg2);
-    *arg0 = &D_00098188;
-}
-
-void func_0008C024(M2C_UNK **arg0, s32 arg1, s32 arg2) {
-    _ZN14Class_00097CF0C2Eii(arg0, arg1, arg2);
-    *arg0 = &D_00098188;
+Class_00098188::Class_00098188(s32 arg1, s32 arg2) : Class_00097CF0((int) (arg1), (int) (arg2)) {
 }
 
 Class_00098188::~Class_00098188() {
@@ -558,6 +551,8 @@ __asm__(".globl _ZTV14Class_00097EB0\n_ZTV14Class_00097EB0 = D_00097EB0 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/music_main_plugin_09339C", D_00097EC0);
 
+__asm__(".globl _ZTV14Class_00097EC0\n_ZTV14Class_00097EC0 = D_00097EC0 - 8\n");
+
 INCLUDE_RODATA("nonmatchings/music_main_plugin_09339C", D_00097ED0);
 
 INCLUDE_RODATA("nonmatchings/music_main_plugin_09339C", D_00097EE0);
@@ -604,7 +599,11 @@ INCLUDE_RODATA("nonmatchings/music_main_plugin_09339C", D_00097FA0);
 
 INCLUDE_RODATA("nonmatchings/music_main_plugin_09339C", D_00097FB0);
 
+__asm__(".globl _ZTV14Class_00097FB0\n_ZTV14Class_00097FB0 = D_00097FB0 - 8\n");
+
 INCLUDE_RODATA("nonmatchings/music_main_plugin_09339C", D_00097FC0);
+
+__asm__(".globl _ZTV14Class_00097FC0\n_ZTV14Class_00097FC0 = D_00097FC0 - 8\n");
 #endif
 
 INCLUDE_RODATA("nonmatchings/music_main_plugin_09339C", D_000A29D8);

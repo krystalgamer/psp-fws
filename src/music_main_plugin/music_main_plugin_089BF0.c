@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "music_main_plugin_decls.h"
 
@@ -13,38 +15,16 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_089BF0", func_00089D1C);
 #endif
 
 #if FW_VERSION >= 350
-void func_00089E34(struct Unk_func_00086A54_0 *arg0, s32 arg1) {
-    func_00086A54(arg0, arg1);
-    M2C_FIELD(arg0, s32 **, 0) = &D_000A2338;
-    arg0->unk18 = 0;
-    arg0->unk1C = 0;
+Class_000A2338::Class_000A2338(s32 arg1) : Class_000A2088(arg1) {
+    this->unk18 = 0;
+    this->unk1C = 0;
 }
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
-void func_00089E34(struct Unk_func_00086A54_0 *arg0, s32 arg1) {
-    _ZN14Class_000A2088C2Ei(arg0, arg1);
-    M2C_FIELD(arg0, s32 **, 0) = &D_000A2338;
-    arg0->unk18 = 0;
-    arg0->unk1C = 0;
-}
-#endif
-
-#if FW_VERSION >= 350
-void func_00089E6C(struct Unk_func_00089E6C_0 *arg0, s32 arg1) {
-    func_00086A54((Unk_func_00086A54_0*) arg0, arg1);
-    arg0->unk0 = &D_000A2338;
-    arg0->unk18 = 0;
-    arg0->unk1C = 0;
-}
-#endif
-
-#if FW_VERSION >= 282 && FW_VERSION < 350
-void func_00089E6C(struct Unk_func_00089E6C_0 *arg0, s32 arg1) {
-    _ZN14Class_000A2088C2Ei((Unk_func_00086A54_0*) arg0, arg1);
-    arg0->unk0 = &D_000A2338;
-    arg0->unk18 = 0;
-    arg0->unk1C = 0;
+Class_000A2338::Class_000A2338(s32 arg1) : Class_000A2088((int) (arg1)) {
+    this->unk18 = 0;
+    this->unk1C = 0;
 }
 #endif
 
@@ -56,14 +36,7 @@ u16 func_00089F2C(struct Unk_func_00089F2C_0 *arg0) {
     return arg0->unk18;
 }
 
-void func_00089F34(s32 **arg0, s32 arg1, s32 arg2) {
-    _ZN14Class_000A2078C2Eii((Unk_func_00086B4C_0*) arg0, arg1, arg2);
-    *arg0 = &D_000A2328;
-}
-
-void func_00089F64(s32 **arg0, s32 arg1, s32 arg2) {
-    _ZN14Class_000A2078C2Eii((Unk_func_00086B4C_0*) arg0, arg1, arg2);
-    *arg0 = &D_000A2328;
+Class_000A2328::Class_000A2328(s32 arg1, s32 arg2) : Class_000A2078((int) (arg1), (int) (arg2)) {
 }
 
 Class_000A2328::~Class_000A2328() {
@@ -73,64 +46,27 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_089BF0", func_0008A01C);
 #endif
 
 #if FW_VERSION >= 350
-void func_0008A19C(M2C_UNK **arg0) {
-    func_00086A54((Unk_func_00086A54_0*) arg0, (s32) &D_000A2350);
-    *arg0 = &D_000A2370;
+Class_000A2370::Class_000A2370() : Class_000A2088((s32) &D_000A2350) {
 }
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
-void func_0008A19C(M2C_UNK **arg0) {
-    _ZN14Class_000A2088C2Ei((Unk_func_00086A54_0*) arg0, (s32) &D_000A2350);
-    *arg0 = &D_000A2370;
+Class_000A2370::Class_000A2370() : Class_000A2088((int) ((s32) &D_000A2350)) {
 }
 #endif
 
 #if FW_VERSION >= 282
-void func_0008A1D4(s32 **arg0) {
-    *arg0 = &D_000A2370;
-    _ZN14Class_000A2088D2Ev(arg0);
-}
-
-void func_0008A1FC(s32 **arg0) {
-    *arg0 = &D_000A2370;
-    _ZN14Class_000A2088D2Ev(arg0);
-}
-
-void func_0008A224(s32 **arg0) {
-    *arg0 = &D_000A2370;
-    _ZN14Class_000A2088D2Ev(arg0);
-    operator delete((void *) (arg0));
+Class_000A2370::~Class_000A2370() {
 }
 
 s32 func_0008A25C(struct Unk_func_0008A25C_0 *arg0) {
     return arg0->unk10;
 }
 
-void func_0008A264(s32 **arg0, s32 arg1, s32 arg2) {
-    _ZN14Class_000A2078C2Eii((Unk_func_00086B4C_0*) arg0, arg1, arg2);
-    *arg0 = &D_000A2360;
+Class_000A2360::Class_000A2360(s32 arg1, s32 arg2) : Class_000A2078((int) (arg1), (int) (arg2)) {
 }
 
-void func_0008A294(s32 **arg0, s32 arg1, s32 arg2) {
-    _ZN14Class_000A2078C2Eii((Unk_func_00086B4C_0*) arg0, arg1, arg2);
-    *arg0 = &D_000A2360;
-}
-
-void func_0008A2C4(s32 **arg0) {
-    *arg0 = &D_000A2360;
-    _ZN14Class_000A2078D2Ev(arg0);
-}
-
-void func_0008A2EC(s32 **arg0) {
-    *arg0 = &D_000A2360;
-    _ZN14Class_000A2078D2Ev(arg0);
-}
-
-void func_0008A314(s32 **arg0) {
-    *arg0 = &D_000A2360;
-    _ZN14Class_000A2078D2Ev(arg0);
-    operator delete((void *) (arg0));
+Class_000A2360::~Class_000A2360() {
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_089BF0", func_0008A34C);
@@ -242,18 +178,14 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_089BF0", func_0008B084);
 #endif
 
 #if FW_VERSION >= 350
-void func_0008B390(struct Unk_func_0008B390_0 *arg0) {
-    func_00086A54((Unk_func_00086A54_0*) arg0, (s32) &D_000A2470);
-    arg0->unk0 = &D_000A2490;
-    arg0->unk18 = 0;
+Class_000A2490::Class_000A2490() : Class_000A2088((s32) &D_000A2470) {
+    this->unk18 = 0;
 }
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
-void func_0008B390(struct Unk_func_0008B390_0 *arg0) {
-    _ZN14Class_000A2088C2Ei((Unk_func_00086A54_0*) arg0, (s32) &D_000A2470);
-    arg0->unk0 = &D_000A2490;
-    arg0->unk18 = 0;
+Class_000A2490::Class_000A2490() : Class_000A2088((int) ((s32) &D_000A2470)) {
+    this->unk18 = 0;
 }
 #endif
 
@@ -277,14 +209,7 @@ s32 func_0008B454(Class_000A2490 *arg0) {
     return arg0->unk10;
 }
 
-void func_0008B45C(s32 **arg0, s32 arg1, s32 arg2) {
-    _ZN14Class_000A2078C2Eii((Unk_func_00086B4C_0*) arg0, arg1, arg2);
-    *arg0 = &D_000A2480;
-}
-
-void func_0008B48C(s32 **arg0, s32 arg1, s32 arg2) {
-    _ZN14Class_000A2078C2Eii((Unk_func_00086B4C_0*) arg0, arg1, arg2);
-    *arg0 = &D_000A2480;
+Class_000A2480::Class_000A2480(s32 arg1, s32 arg2) : Class_000A2078((int) (arg1), (int) (arg2)) {
 }
 #endif
 
@@ -314,16 +239,12 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_089BF0", func_0008B5D4);
 #endif
 
 #if FW_VERSION >= 350
-void func_0008B6B8(M2C_UNK **arg0) {
-    func_00086A54((Unk_func_00086A54_0*) arg0, (s32) &D_000A24A0);
-    *arg0 = &D_000A24C0;
+Class_000A24C0::Class_000A24C0() : Class_000A2088((s32) &D_000A24A0) {
 }
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
-void func_0008B6B8(M2C_UNK **arg0) {
-    _ZN14Class_000A2088C2Ei((Unk_func_00086A54_0*) arg0, (s32) &D_000A24A0);
-    *arg0 = &D_000A24C0;
+Class_000A24C0::Class_000A24C0() : Class_000A2088((int) ((s32) &D_000A24A0)) {
 }
 #endif
 
@@ -343,14 +264,7 @@ void func_0008B718(void *arg0) {
 #endif
 
 #if FW_VERSION >= 282
-void func_0008B778(s32 **arg0, s32 arg1, s32 arg2) {
-    _ZN14Class_000A2078C2Eii((Unk_func_00086B4C_0*) arg0, arg1, arg2);
-    *arg0 = &D_000A24B0;
-}
-
-void func_0008B7A8(s32 **arg0, s32 arg1, s32 arg2) {
-    _ZN14Class_000A2078C2Eii((Unk_func_00086B4C_0*) arg0, arg1, arg2);
-    *arg0 = &D_000A24B0;
+Class_000A24B0::Class_000A24B0(s32 arg1, s32 arg2) : Class_000A2078((int) (arg1), (int) (arg2)) {
 }
 #endif
 
@@ -380,34 +294,14 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_089BF0", func_0008B868);
 #endif
 
 #if FW_VERSION >= 350
-void func_0008B908(struct Unk_func_0008B908_0 *arg0) {
-    func_00086A54((Unk_func_00086A54_0*) arg0, (s32) &D_000A24D0);
-    arg0->unk0 = &D_000A24F0;
-    arg0->unk18 = 0;
+Class_000A24F0::Class_000A24F0() : Class_000A2088((s32) &D_000A24D0) {
+    this->unk18 = 0;
 }
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
-void func_0008B908(struct Unk_func_0008B908_0 *arg0) {
-    _ZN14Class_000A2088C2Ei((Unk_func_00086A54_0*) arg0, (s32) &D_000A24D0);
-    arg0->unk0 = &D_000A24F0;
-    arg0->unk18 = 0;
-}
-#endif
-
-#if FW_VERSION >= 350
-void func_0008B944(struct Unk_func_0008B944_0 *arg0) {
-    func_00086A54((Unk_func_00086A54_0*) arg0, (s32) &D_000A24D0);
-    arg0->unk0 = &D_000A24F0;
-    arg0->unk18 = 0;
-}
-#endif
-
-#if FW_VERSION >= 282 && FW_VERSION < 350
-void func_0008B944(struct Unk_func_0008B944_0 *arg0) {
-    _ZN14Class_000A2088C2Ei((Unk_func_00086A54_0*) arg0, (s32) &D_000A24D0);
-    arg0->unk0 = &D_000A24F0;
-    arg0->unk18 = 0;
+Class_000A24F0::Class_000A24F0() : Class_000A2088((int) ((s32) &D_000A24D0)) {
+    this->unk18 = 0;
 }
 #endif
 
@@ -547,6 +441,8 @@ INCLUDE_RODATA("nonmatchings/music_main_plugin_089BF0", D_000A2140);
 
 INCLUDE_RODATA("nonmatchings/music_main_plugin_089BF0", D_000A2150);
 
+__asm__(".globl _ZTV14Class_000A2150\n_ZTV14Class_000A2150 = D_000A2150 - 8\n");
+
 INCLUDE_RODATA("nonmatchings/music_main_plugin_089BF0", D_000A2160);
 
 __asm__(".globl _ZTV14Class_000A2160\n_ZTV14Class_000A2160 = D_000A2160 - 8\n");
@@ -649,7 +545,11 @@ INCLUDE_RODATA("nonmatchings/music_main_plugin_089BF0", D_000A2350);
 
 INCLUDE_RODATA("nonmatchings/music_main_plugin_089BF0", D_000A2360);
 
+__asm__(".globl _ZTV14Class_000A2360\n_ZTV14Class_000A2360 = D_000A2360 - 8\n");
+
 INCLUDE_RODATA("nonmatchings/music_main_plugin_089BF0", D_000A2370);
+
+__asm__(".globl _ZTV14Class_000A2370\n_ZTV14Class_000A2370 = D_000A2370 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/music_main_plugin_089BF0", D_000A2388);
 

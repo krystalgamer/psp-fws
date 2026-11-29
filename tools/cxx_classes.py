@@ -59,7 +59,7 @@ def template_shapes(flags, size):
         from elftools.elf.elffile import ELFFile
         d = ROOT / "tmp/scratch/cxx_tpl"
         d.mkdir(parents=True, exist_ok=True)
-        cc, *fl = flags.split()
+        cc, *fl = [x for x in flags.split() if x != "-ffunction-sections"]  # the template reads .text
         src, asm, obj = d / f"t{size:x}.ii", d / f"t{size:x}.s", d / f"t{size:x}.o"
         src.write_text(TEMPLATES[size])
         subprocess.run([str(ROOT / "tmp/toolchains/bin" / cc), *fl, "-G0", "-quiet", "-o", str(asm), str(src)],
@@ -348,6 +348,10 @@ def main():
             cname[ci] = f"{n}_{k}"
         seen.add(cname[ci])
     taken = Counter(n for n in cname.values() if n)
+    cls_vers = {}
+    for ci, c in enumerate(clusters):
+        if cname[ci]:
+            cls_vers.setdefault(cname[ci], set()).update(c["by"])
     ambiguous = {n for n, k in taken.items() if k > 1}
 
     def compiled(v):
@@ -432,7 +436,8 @@ def main():
                 # somewhere (a list-freeing dtor next to it) is no D0
                 cl = g.get("calls") or []
                 nbr = [sum(1 for w in sh if (w >> 26) in (1, 4, 5, 6, 7, 20, 21, 22, 23)) for sh in g["shapes"]]
-                if len(cl) != len(names) or not cl[-1] or cl[-1][:-1] != cl[0] or cl[-1][-1] not in g["delete"] \
+                d0x = [c for c in cl[-1] if c in g["delete"]] if cl else []
+                if len(cl) != len(names) or len(d0x) != 1 or sorted(cl[-1]) != sorted(cl[0] + d0x) \
                         or nbr[-1] != nbr[0] or g["sizes"][-1] - g["sizes"][0] > 0x30:
                     why["not a D2/D1/D0 triple"] += 1
                     continue
@@ -538,7 +543,7 @@ def main():
             p["base_cls"] = None
             state[id(p)] = True
             return True
-        bases, lone = set(), {}
+        bases, lone, vgrp = set(), {}, {}
         for v, t in p["todo"].items():
             b = t["base"]
             if p["nt"] and b is None:
@@ -553,20 +558,35 @@ def main():
                 ci, g = group_of[(v, b)]
                 bases.add(cname[ci])
                 asm_bases.setdefault(cname[ci], {})[v] = g
+                vgrp[v] = (ci, g)
             elif b and b.startswith("func_") and lone_d2(v, b) and lone_d2(v, b)[2]:
                 # a base destructor whose D1/D0 clones are gone from the binary (only derived classes
                 # used it): the class comes from its own vptr store, the function becomes its D2
                 bc, g, _ = lone_d2(v, b)
                 bases.add(bc)
                 asm_bases.setdefault(bc, {})[v] = g
-            elif b and b.startswith("func_") and lone_d2(v, b):
-                lone[v] = lone_d2(v, b)[1]  # the same, its class named after another version's vptr label
+            elif b and b.startswith("func_") and lone_d2(v, b) \
+                    and dtor_names(lone_d2(v, b)[0])[0] not in _ld[v][1].values():  # its D2 isn't elsewhere
+                lone[v] = lone_d2(v, b)[:2]  # the same, its class named after another version's vptr label
             else:
                 bases.add(None)
+        if len(bases) == 2 and None not in bases and "" not in bases:
+            # X and X_2: one base class whose dtor's shape changed between versions (a cluster each, the
+            # label name reused); the suffixed one, still unnamed there, becomes X's in its versions
+            x, y = sorted(bases, key=len)
+            ys = [v for v, (ci, _) in vgrp.items() if cname[ci] == y]
+            if re.fullmatch(re.escape(x) + r"_\d+", y) and ys and all(vgrp[v][0] not in mangled for v in ys) \
+                    and not set(ys) & cls_vers.get(x, set()):
+                for v in ys:
+                    asm_bases.get(y, {}).pop(v, None)
+                    asm_bases.setdefault(x, {})[v] = vgrp[v][1]
+                bases = {x}
         if lone:
             # a lone base D2 in some versions: the class the other versions' bases agree on (local)
+            if not bases and len({bc for bc, _ in lone.values()}) == 1:
+                bases = {bc for bc, _ in lone.values()}  # its label's class, declared by other versions
             if len(bases) == 1 and next(iter(bases)) and "::" not in next(iter(bases)) and None not in bases:
-                for v, g in lone.items():
+                for v, (_, g) in lone.items():
                     asm_bases.setdefault(next(iter(bases)), {})[v] = g
             else:
                 bases.add(None)
@@ -632,6 +652,10 @@ def main():
         for v, g in byv.items():
             if all(MANGLED.match(n) for _, n in g["funcs"]):
                 continue
+            held = re.findall(rf"^{new[0]} = 0x([0-9A-Fa-f]+);",
+                              (ROOT / f"config/{v}/symbol_addrs.{mod}.txt").read_text(), re.M)
+            if any(int(x, 16) != g["funcs"][0][0] for x in held):
+                continue  # the name is another function's in this version
             n = fwnum(v)
             renames.setdefault(n, {}).update(dict(zip([x for _, x in g["funcs"]], new)))
             for q in (ROOT / f"config/{v}/symbol_addrs.{mod}.txt", ROOT / f"config/{v}/func_starts.{mod}.txt"):

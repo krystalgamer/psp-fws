@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "savedata_utility_decls.h"
 
@@ -149,10 +151,8 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_000090CC);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_000093B8);
 
-void func_00009448(struct Unk_func_00009448_0 *arg0, s32 arg1) {
-    _ZN14Class_00025288C2Ei(arg0, arg1);
-    arg0->unk0 = &D_00024EF8;
-    arg0->unk18 = 1;
+Class_0001F6D0::Class_0001F6D0(s32 arg1) : Class_00025288((int) (arg1)) {
+    this->unk18 = 1;
 }
 
 Class_0001F6D0::~Class_0001F6D0() {
@@ -518,21 +518,30 @@ void func_0000AED4(struct Unk_func_0000AED4_0 *arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000AEE8);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 250)
+Class_00024FC8::Class_00024FC8(s32 arg1, s32 arg2) : Class_0001FC80((int) (arg1), (int) (arg2)) {
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 void func_0000AF30(M2C_UNK **arg0, s32 arg1, s32 arg2) {
     _ZN14Class_0001FC80C2Eii(arg0, arg1, arg2);
     *arg0 = &D_00024F40;
 }
-#else
+#endif
+
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000AF30);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION >= 102 && FW_VERSION < 150
 void func_0000AF60(M2C_UNK **arg0, s32 arg1, s32 arg2) {
     _ZN14Class_0001FC80C2Eii(arg0, arg1, arg2);
     *arg0 = &D_00024F40;
 }
-#else
+#endif
+
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000AF60);
 #endif
 

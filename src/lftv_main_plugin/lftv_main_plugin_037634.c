@@ -7,13 +7,13 @@
 #if FW_VERSION >= 282
 void func_00037634(M2C_UNK **arg0) {
     *arg0 = &D_0005BF60;
-    func_0004AC3C((s32) arg0);
+    _ZN14Class_0005D5C8D2Ev((s32) arg0);
     operator delete((void *) (arg0));
 }
 
 void func_0003766C(M2C_UNK **arg0) {
     *arg0 = &D_0005BF60;
-    func_0004AC3C((s32) arg0);
+    _ZN14Class_0005D5C8D2Ev((s32) arg0);
 }
 #endif
 

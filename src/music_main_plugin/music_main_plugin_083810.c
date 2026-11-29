@@ -301,7 +301,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_083810", func_000768D4);
 
 #if FW_VERSION >= 282
 void func_000866EC(Unk_func_00087A18_0 *arg0) {
-    func_00087A18(arg0);
+    _ZN14Class_000A2130C2Ev(arg0);
     arg0->unk0 = &D_000A2040;
     M2C_FIELD(arg0, s32 *, 0x20) = 0;
     M2C_FIELD(arg0, s16 *, 0x24) = 0;
@@ -310,7 +310,7 @@ void func_000866EC(Unk_func_00087A18_0 *arg0) {
 }
 
 void func_0008672C(Unk_func_00087A18_0 *arg0) {
-    func_00087A18(arg0);
+    _ZN14Class_000A2130C2Ev(arg0);
     arg0->unk0 = &D_000A2040;
     M2C_FIELD(arg0, s32 *, 0x20) = 0;
     M2C_FIELD(arg0, s16 *, 0x24) = 0;
@@ -359,14 +359,7 @@ s32 func_00086814(s32 arg0, s32 *arg1) {
     return arg0 + 0x1C;
 }
 
-void func_00086824(s32 **arg0, s32 arg1, s32 arg2) {
-    func_00087B10(arg0, arg1, arg2);
-    *arg0 = &D_000A2030;
-}
-
-void func_00086854(s32 **arg0, s32 arg1, s32 arg2) {
-    func_00087B10(arg0, arg1, arg2);
-    *arg0 = &D_000A2030;
+Class_000A2030::Class_000A2030(s32 arg1, s32 arg2) : Class_000A2120((int) (arg1), (int) (arg2)) {
 }
 
 Class_000A2030::~Class_000A2030() {
@@ -382,7 +375,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_083810", func_0008690C);
 #endif
 
 #if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/music_main_plugin_083810", func_00086A54);
+INCLUDE_ASM("nonmatchings/music_main_plugin_083810", _ZN14Class_000A2088C2Ei);
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
@@ -396,7 +389,7 @@ Class_000A2088::Class_000A2088(s32 arg1) {
 #endif
 
 #if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/music_main_plugin_083810", func_00086A98);
+INCLUDE_ASM("nonmatchings/music_main_plugin_083810", _ZN14Class_000A2088C1Ei);
 #endif
 
 #if FW_VERSION >= 282
@@ -430,21 +423,23 @@ Class_000A2078::~Class_000A2078() {
 INCLUDE_ASM("nonmatchings/music_main_plugin_083810", func_00086BC4);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_083810", func_00086D80);
+#endif
 
-void func_00086F9C(struct Unk_func_00086A54_0 *arg0) {
-    func_00089E34(arg0, (s32) &D_000A2098);
-    arg0->unk0 = &D_000A20B8;
-    arg0->unk20 = 0;
-    arg0->unk24 = 0;
+#if FW_VERSION >= 350
+Class_000A20B8::Class_000A20B8() : Class_000A2338((s32) &D_000A2098) {
+    this->unk20 = 0;
+    this->unk24 = 0;
 }
+#endif
 
-void func_00086FDC(struct Unk_func_00086A54_0 *arg0) {
-    func_00089E34(arg0, (s32) &D_000A2098);
-    arg0->unk0 = &D_000A20B8;
-    arg0->unk20 = 0;
-    arg0->unk24 = 0;
+#if FW_VERSION >= 282 && FW_VERSION < 350
+Class_000A20B8::Class_000A20B8() : Class_000A2338((int) ((s32) &D_000A2098)) {
+    this->unk20 = 0;
+    this->unk24 = 0;
 }
+#endif
 
+#if FW_VERSION >= 282
 Class_000A20B8::~Class_000A20B8() {
 }
 #endif
@@ -462,14 +457,7 @@ u16 func_000870B0(struct Unk_func_000870B0_0 *arg0) {
     return arg0->unk20;
 }
 
-void func_000870B8(s32 **arg0, s32 arg1, s32 arg2) {
-    func_00089F34(arg0, arg1, arg2);
-    *arg0 = &D_000A20A8;
-}
-
-void func_000870E8(s32 **arg0, s32 arg1, s32 arg2) {
-    func_00089F34(arg0, arg1, arg2);
-    *arg0 = &D_000A20A8;
+Class_000A20A8::Class_000A20A8(s32 arg1, s32 arg2) : Class_000A2328((int) (arg1), (int) (arg2)) {
 }
 #endif
 

@@ -1995,7 +1995,6 @@ func_0005AD3C = 0x0005AD3C; // type:func
 func_0005AE44 = 0x0005AE44; // type:func
 func_0005AE90 = 0x0005AE90; // type:func
 func_0005AECC = 0x0005AECC; // type:func
-func_0005B424 = 0x0005B424; // type:func
 func_0005B4DC = 0x0005B4DC; // type:func
 func_0005B528 = 0x0005B528; // type:func
 func_0005B564 = 0x0005B564; // type:func

@@ -1,5 +1,6 @@
 /* lang: c++ */
-/* cflags: -Os */
+/* cflags: -Os -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "music_plugin_decls.h"
 
@@ -10,10 +11,8 @@ INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_00036448);
 
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_00036598);
 
-void func_000366B0(void *arg0) {
-    _ZN14Class_0005E798C2Ev();
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0005E7C8;
-    M2C_FIELD(arg0, s32 *, 0x28) = 0;
+Class_0005E7C8::Class_0005E7C8() {
+    M2C_FIELD(this, s32 *, 0x28) = 0;
 }
 
 Class_0005E7C8::~Class_0005E7C8() {
@@ -1094,11 +1093,9 @@ INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_0003EA34);
 
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_0003EAF4);
 
-void func_0003EB70(void *arg0) {
-    func_0003ECF0();
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0005F7C8;
-    M2C_FIELD(arg0, s32 *, 0x2C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x30) = 0;
+Class_0005F7C8::Class_0005F7C8() {
+    M2C_FIELD(this, s32 *, 0x2C) = 0;
+    M2C_FIELD(this, s32 *, 0x30) = 0;
 }
 
 Class_0005F7C8::~Class_0005F7C8() {
@@ -1119,9 +1116,9 @@ INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_0003EC98);
 
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_0003ECC4);
 
-INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_0003ECF0);
+INCLUDE_ASM("nonmatchings/music_plugin_000363AC", _ZN14Class_0005F800C2Ev);
 
-INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_0003ED38);
+INCLUDE_ASM("nonmatchings/music_plugin_000363AC", _ZN14Class_0005F800C1Ev);
 
 Class_0005F800::~Class_0005F800() {
 }

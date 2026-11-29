@@ -4,7 +4,7 @@
 #include "music_main_plugin_decls.h"
 
 #if FW_VERSION >= 282
-s32 func_00087374(s32 cxxthis, s32 arg1) {
+s32 _ZN14Class_000A20E0C2Ei(s32 cxxthis, s32 arg1) {
     Class_000A20E0 *arg0 = (Class_000A20E0 *) cxxthis;
     M2C_FIELD(arg0, void **, 0) = &D_000A20E0;
     arg0->unk4 = (s8) arg1;
@@ -14,7 +14,7 @@ s32 func_00087374(s32 cxxthis, s32 arg1) {
     return (s32) &D_000A20E0;
 }
 
-void func_00087394(struct Unk_func_00087394_0 *arg0, s8 arg1) {
+void _ZN14Class_000A20E0C1Ei(struct Unk_func_00087394_0 *arg0, s8 arg1) {
     arg0->unk0 = &D_000A20E0;
     arg0->unk4 = arg1;
     arg0->unk14 = 0;

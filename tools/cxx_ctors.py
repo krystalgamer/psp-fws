@@ -81,10 +81,12 @@ def ctor_body(text, label, structs):
     k = 0
     while k < len(lines) and (re.match(r"^    [\w ]+\**\s*\w+(?:\[\w+\])?;$", lines[k]) or not lines[k].strip()):
         k += 1
-    base = None
-    bm = re.match(r"^    (\w+)\((?:(?:\([^()]*\) )?arg0)?\);$", lines[k]) if k < len(lines) else None
+    base, bargs = None, ""
+    bm = re.match(r"^    (\w+)\((?:(?:\([^()]*\) )?arg0((?:, [^;]*)?))?\);$", lines[k]) if k < len(lines) else None
     if bm:
-        base = bm[1]
+        base, bargs = bm[1], (bm[2] or "")[2:]
+        if re.search(r"\barg0\b", bargs):
+            return None
         del lines[k]
     body = "\n".join(lines).rstrip()
     if re.search(r"\barg0->unk0\b|\*arg0\b|\breturn\b", body):
@@ -98,7 +100,71 @@ def ctor_body(text, label, structs):
                 fields[o] = f
     if re.search(r"\barg0->unk", body) and not fields:
         return None
-    return params, sig, re.sub(r"\barg0\b", "this", body), base, fields
+    return params, sig, re.sub(r"\barg0\b", "this", body), base, fields, bargs
+
+
+def split_args(args):
+    parts, depth, cur = [], 0, ""
+    for ch in args:
+        if ch == "," and depth == 0:
+            parts.append(cur.strip())
+            cur = ""
+            continue
+        depth += (ch == "(") - (ch == ")")
+        cur += ch
+    return parts + [cur.strip()] if cur.strip() or parts else []
+
+
+def base_call_args(mangled, args):
+    """Arguments of a base ctor call cast to its demangled parameter types (the overload)."""
+    d = subprocess.run(["c++filt", mangled], capture_output=True, text=True).stdout.strip()
+    m = re.search(r"\((.*)\)$", d)
+    types = [t.strip() for t in m[1].split(",")] if m and m[1] else []
+    parts, depth, cur = [], 0, ""
+    for ch in args:
+        if ch == "," and depth == 0:
+            parts.append(cur.strip())
+            cur = ""
+            continue
+        depth += (ch == "(") - (ch == ")")
+        cur += ch
+    parts.append(cur.strip())
+    if len(types) != len(parts):
+        return args
+    return ", ".join(f"({t}) ({p})" for t, p in zip(types, parts))
+
+
+def c1_only(v, mod, gs, comp, cls_of, declared, structs, pair_by_c2):
+    """C functions that are a class's complete ctor alone (C2 dropped by gc: no derived class): they
+    call the base C2 first and then store the class's vptr. -> single-function `pair` groups."""
+    import bisect
+    grouped = {x for g in gs for _, x in g["funcs"]}
+    names, starts, _, _ = CG.load(v, mod)
+    addr_of = {nm: a for a, nm in starts.items()}
+    lab_addr = {nm: a for a, nm in names.items()}
+    sa = sorted(starts)
+    out = []
+    for lst in comp.values():
+        for _, e in lst:
+            if e.kind != "cfunc" or not e.name.startswith("func_") or e.name in grouped:
+                continue
+            lm = re.search(r"^    (?:\*arg0|arg0->unk0|M2C_FIELD\(arg0, [\w ]+\*+, 0\)) = (?:\([^)]*\) )?&(D_\w+);$",
+                           e.text, re.M)
+            if not lm or lab_addr.get(lm[1]) not in cls_of:
+                continue
+            cls = cls_of[lab_addr[lm[1]]]
+            bc = declared.get(cls, (None, None))[1]
+            nt = ctor_body(e.text, lm[1], structs) if bc else None
+            if not nt or not nt[3] or not (nt[3].startswith(f"_ZN{CC.mangle_cls(bc)}C2E") or nt[3] in pair_by_c2):
+                continue
+            a0 = addr_of.get(e.name)
+            if a0 is None:
+                continue
+            i = bisect.bisect_right(sa, a0)
+            size = (sa[i] if i < len(sa) else a0 + 4) - a0
+            out.append({"kind": "pair", "single": True, "funcs": [(a0, e.name)], "sizes": [size], "shapes": [[]],
+                        "vptr": lab_addr[lm[1]], "vptr_label": lm[1], "base": nt[3]})
+    return out
 
 
 def ctor_shapes(flags, size):
@@ -109,8 +175,14 @@ def ctor_shapes(flags, size):
 
 def declare_ctor(text, cls, params=""):
     decl = f"    {cls}({params});"
-    if decl in text.split("\n"):
-        return text
+
+    def types_of(p):
+        return [re.sub(r"\s*\b\w+$", "", x.strip()) if re.search(r"[\w*&]\s+\w+$", x.strip()) else x.strip()
+                for x in p.split(",")] if p.strip() and p.strip() != "void" else []
+    for l in text.split("\n"):
+        m = re.match(rf"^    {re.escape(cls)}\((.*)\);$", l)
+        if m and types_of(m[1]) == types_of(params):
+            return text
     return re.sub(rf"(class {cls}\b[^{{]*\{{\npublic:\n)", lambda m: m[1] + decl + "\n", text, count=1)
 
 
@@ -143,7 +215,7 @@ def main():
     for t in types.values():
         for m in re.finditer(r"struct (\w+) \{\n(.*?)\n\};", t, re.S):
             structs[m[1]] = CC.struct_fields(m[2])
-    reasons, plans, base_renames = Counter(), [], []
+    reasons, plans, base_renames, pending, fallback = Counter(), [], [], set(), {}
     for v in vers:
         n = CC.fwnum(v)
         comp = {f: [(k, e) for k, e in enumerate(es) if n in e.vers and e.kind in ("asm", "cfunc")] for f, es in ents.items()}
@@ -155,6 +227,7 @@ def main():
                 cls_of[g["vptr"]] = m[2]
         vptr_of = {c: p for p, c in cls_of.items()}
         pair_by_c2 = {g["funcs"][0][1]: g for g in gs if g["kind"] == "pair"}
+        gs = gs + c1_only(v, mod, gs, comp, cls_of, declared, structs, pair_by_c2)
         for g in gs:
             if g["kind"] != "pair" or g["vptr"] not in cls_of:
                 continue
@@ -177,7 +250,7 @@ def main():
             where = None
             for f, lst in comp.items():
                 idx = [i for i, (_, e) in enumerate(lst) if e.name in names]
-                if len(idx) == 2 and [lst[i][1].name for i in idx] == names and idx[1] == idx[0] + 1:
+                if len(idx) == len(names) and [lst[i][1].name for i in idx] == names and idx[-1] == idx[0] + len(names) - 1:
                     where = (f, [lst[i][0] for i in idx])
                 elif idx:
                     where = where or "split"
@@ -213,7 +286,25 @@ def main():
                     reasons["base mismatch"] += 1
                     continue
                 bnew = ctor_names(base) if "::" not in base else [f"_ZN{CC.mangle_cls(base)}C{k}Ev" for k in (2, 1)]
-                if b != bnew[0]:
+                if nt is not None and nt[5]:
+                    # base ctor with arguments: `: Base(args)`, the base's ctor must have that name already
+                    if b.startswith("func_"):
+                        pending.add(id(g))  # fine if the base's own pair is converted in this run
+                        bg = pair_by_c2.get(b)
+                        if bg and "::" not in base and base in vptr_of and bg["vptr"] == vptr_of[base] \
+                                and not any(x.startswith("_Z") for _, x in bg["funcs"]):
+                            # or else named from the base's declared ctor with that many parameters
+                            nargs = len(split_args(nt[5]))
+                            decl = [m_[1] for m_ in re.finditer(rf"^    {base}\((.+)\);$", types[declared[base][0]], re.M)
+                                    if len(m_[1].split(",")) == nargs]
+                            bp = decl[0] if len(decl) == 1 else ", ".join(f"s32 arg{i + 1}" for i in range(nargs)) \
+                                if not decl else None
+                            if bp and mangle_params(bp) is not None:
+                                fallback[id(g)] = (v, base, bg, bp)
+                    elif not b.startswith(f"_ZN{CC.mangle_cls(base)}C2E") or b.endswith("C2Ev"):
+                        reasons["base ctor with arguments not named"] += 1
+                        continue
+                elif b != bnew[0]:
                     bg = pair_by_c2.get(b)
                     if not bg or base not in vptr_of or bg["vptr"] != vptr_of[base] \
                             or any(x.startswith("_Z") for _, x in bg["funcs"]):
@@ -227,7 +318,34 @@ def main():
     dup = {cls for (v, cls, _), k in sigs.items() if k > 1}
     reasons["one class, two ctors with one signature"] += sum(1 for p in plans if p[1] in dup)
     plans = [p for p in plans if p[1] not in ex and p[1] not in dup]
+    # a base renamed as `B()` that is itself a plan with parameters (m2c dropped pass-through args in
+    # the derived call): neither the rename nor the derived ctors relying on it
+    own = {(p[0], x[0]): (p[4][1] if p[4] else "v") for p in plans for x in p[2]["funcs"]}
+    clash = {(v, bg["funcs"][0][1]) for v, base, bg in base_renames if own.get((v, bg["funcs"][0][0]), "v") != "v"}
+    if clash:
+        reasons["base ctor has parameters"] += sum(1 for p in plans if (p[0], p[4][3] if p[4] else p[2]["base"]) in clash)
+        plans = [p for p in plans if (p[0], p[4][3] if p[4] else p[2]["base"]) not in clash]
+        base_renames = [b for b in base_renames if (b[0], b[2]["funcs"][0][1]) not in clash]
+    while True:
+        own_c2 = {(p[0], p[2]["funcs"][0][1]): p[1] for p in plans}
+        keep_p = [p for p in plans if id(p[2]) not in pending or own_c2.get((p[0], p[4][3])) == declared[p[1]][1]
+                  or id(p[2]) in fallback]
+        if len(keep_p) == len(plans):
+            break
+        reasons["base ctor with arguments not named"] += len(plans) - len(keep_p)
+        plans = keep_p
     base_renames = [b for b in base_renames if any(p[0] == b[0] for p in plans)]
+    own_c2 = {(p[0], p[2]["funcs"][0][1]) for p in plans}
+    sig_renames = {}
+    for p in plans:
+        fb = fallback.get(id(p[2]))
+        if fb and (p[0], p[4][3]) not in own_c2:
+            sig_renames[(fb[0], fb[2]["funcs"][0][0])] = fb
+    ev = {(b[0], b[2]["funcs"][0][0]) for b in base_renames}
+    if set(sig_renames) & ev:  # one base pair, called with and without arguments: leave it
+        bad = {sig_renames[k][2]["funcs"][0][1] for k in set(sig_renames) & ev}
+        plans = [p for p in plans if not (id(p[2]) in fallback and p[4][3] in bad)]
+        sig_renames = {k: x for k, x in sig_renames.items() if k not in ev}
     print(f"{mod}: {len(plans)} ctor pairs to convert; " + ", ".join(f"{k} {c}" for k, c in sorted(reasons.items())))
     if a.v:
         for v, cls, g, _, nt in plans:
@@ -255,7 +373,7 @@ def main():
         if fs.exists():
             fs.write_text(ft)
 
-    done_base = set()
+    done_base, single_units = set(), set()
     for v, base, bg in base_renames:
         if (v, base) in done_base:
             continue
@@ -263,6 +381,10 @@ def main():
         rename_cfg(v, bg["funcs"], ctor_names(base))
         k, _ = declared[base]
         types[k] = declare_ctor(types[k], base)
+    for v, base, bg, bp in sig_renames.values():
+        rename_cfg(v, bg["funcs"], ctor_names(base, mangle_params(bp)))
+        k, _ = declared[base]
+        types[k] = declare_ctor(types[k], base, bp)
     for v, cls, g, (f, _), nt in plans:
         n = CC.fwnum(v)
         es = ents[f]
@@ -271,16 +393,22 @@ def main():
         assert [es[k].name for k in idxs] == names, (cls, v)
         for k in idxs:
             es[k].vers = es[k].vers - {n}
-        params, sig, body, _, fields = nt if nt else ("", "v", "", None, {})
+        params, sig, body, bname, fields, bargs = nt if nt else ("", "v", "", None, {}, "")
         body = body + "\n" if body.strip() else ""
-        es.insert(idxs[0], FM.Entry(frozenset([n]), "cfunc", f"{cls}_ctor", f"{cls}::{cls}({params}) {{\n{body}}}\n"))
+        init = ""
+        if bargs:
+            k0, base0 = declared[cls]
+            init = f" : {base0}({base_call_args(bname, bargs)})"
+        es.insert(idxs[0], FM.Entry(frozenset([n]), "cfunc", f"{cls}_ctor", f"{cls}::{cls}({params}){init} {{\n{body}}}\n"))
         if fields:
             k, _ = declared[cls]
             fs = CC.struct_fields(types[k])
             add = [f[1] for o, f in sorted(fields.items()) if o not in fs]
             if add:
                 types[k] = types[k].replace("public:\n", "public:\n" + "".join(f"    {d}\n" for d in add), 1)
-        rename_cfg(v, g["funcs"], ctor_names(cls, sig))
+        rename_cfg(v, g["funcs"], ctor_names(cls, sig)[2 - len(g["funcs"]):])  # C1-only: its C1 name
+        if len(g["funcs"]) == 1:
+            single_units.add(f)
         k, base = declared[cls]
         types[k] = declare_ctor(types[k], cls, params)
         if base and base in declared:
@@ -302,6 +430,8 @@ def main():
                     txt = re.sub(rf"\b{o}\b", nn, txt)
                 out.append(FM.Entry(frozenset(vs), e.kind, e.name, txt))
         f.write_text(FM.emit(FM.dedupe(out), fv))
+    for f in single_units:
+        CC.mark_function_sections(f)
     for m in renames.values():
         for o, nn in m.items():
             if o in store["funcs"] and nn not in store["funcs"]:
@@ -318,12 +448,14 @@ def main():
                        cwd=ROOT, capture_output=True, text=True)
 
     def restore():
+        if os.environ.get("CXX_KEEP"):  # debugging: leave the failed state
+            sys.exit(1)
         for q, txt in list(keep.items()) + list(keepcfg.items()):
             q.write_text(txt)
         print("restored")
         sys.exit(1)
     if r.returncode:
-        print("\n".join(r.stdout.splitlines()[-6:]))
+        print("\n".join(r.stdout.splitlines()[-30:]))
         restore()
     if a.no_build:
         return

@@ -167,6 +167,7 @@ public:
    D_00025300 after) [D1, D0, vfunc08, vfunc0C]; 2.71+ dropped the field at 0x20 */
 class Class_0001FC80 : public Class_00025160 {
 public:
+    Class_0001FC80();
     Class_0001FC80(s32 owner, s32 arg2);
     virtual ~Class_0001FC80();
     void LoadTexture();
@@ -237,6 +238,7 @@ public:
 class Class_00025288 {
 public:
     s32 unk4;
+    Class_00025288();
     Class_00025288(s32 arg1);
     virtual ~Class_00025288();
 };
@@ -246,6 +248,9 @@ public:
 /* vtable _ZTV14Class_0001F6D0 is data (vptr = label - 8 + 8) */
 class Class_0001F6D0 : public Class_00025288 {
 public:
+    u8 pad8[0x10];
+    s8 unk18;
+    Class_0001F6D0(s32 arg1);
     virtual ~Class_0001F6D0();
 };
 #endif
@@ -880,6 +885,8 @@ struct Class_000119A0 {
 struct Class_0001F6D0 {
     void *vptr;
     s32 unk4;
+    u8 pad8[0x10];
+    s8 unk18;
 };
 struct Class_0001F908 {
     void *vptr;
@@ -1082,6 +1089,7 @@ extern s32 func_00012AC8;
 M2C_UNK Job_Cancel(M2C_UNK, s32);
 s32 Job_Start(M2C_UNK, M2C_UNK *, void *, M2C_UNK, M2C_UNK, M2C_UNK *);
 s32 Job_isCanceled(s32);
+void _ZN14Class_0001F6D0C1Ei(s32 arg0, s32 arg1);
 void _ZN14Class_0001F6D0D0Ev(M2C_UNK **arg0);
 void _ZN14Class_0001F6D0D1Ev(M2C_UNK **arg0);
 void _ZN14Class_0001F6D0D2Ev(M2C_UNK **arg0);
@@ -1100,6 +1108,8 @@ void _ZN14Class_00024D50D2Ev(M2C_UNK **arg0);
 void _ZN14Class_00024E28D0Ev(M2C_UNK **arg0);
 void _ZN14Class_00024E28D1Ev(M2C_UNK **arg0);
 void _ZN14Class_00024E28D2Ev(M2C_UNK **arg0);
+void _ZN14Class_00024FC8C1Eii(M2C_UNK **arg0, s32 arg1, s32 arg2);
+void _ZN14Class_00024FC8C2Eii(M2C_UNK **arg0, s32 arg1, s32 arg2);
 void _ZN14Class_000250E0D0Ev(M2C_UNK **arg0);
 void _ZN14Class_000250E0D1Ev(M2C_UNK **arg0);
 void _ZN14Class_000250E0D2Ev(M2C_UNK **arg0);
