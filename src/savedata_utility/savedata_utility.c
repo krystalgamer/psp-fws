@@ -177,7 +177,9 @@ void func_00000440(s32 arg0) {
     ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_00025774));
 }
 #else
-INCLUDE_ASM("nonmatchings/savedata_utility", func_00000440);
+void func_00000440(s32 arg0) {
+    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_00025CE8));
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00000464);

@@ -798,6 +798,7 @@
   "D_00025B2C": "extern s32 D_00025B2C;",
   "D_00025B3C": "extern M2C_UNK D_00025B3C;",
   "D_00025C48": "extern struct D_00025C48_s D_00025C48;",
+  "D_00025CE8": "extern M2C_UNK D_00025CE8;",
   "D_00026AAC": "extern s32 D_00026AAC;",
   "D_00026BC4": "extern M2C_UNK D_00026BC4;",
   "D_00026BDC": "extern s32 D_00026BDC;",

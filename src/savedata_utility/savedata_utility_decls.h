@@ -1067,6 +1067,7 @@ extern s32 D_00025B24;
 extern s32 D_00025B2C;
 extern M2C_UNK D_00025B3C;
 extern struct D_00025C48_s D_00025C48;
+extern M2C_UNK D_00025CE8;
 extern s32 D_00026AAC;
 extern M2C_UNK D_00026BC4;
 extern s32 D_00026BDC;
