@@ -417,7 +417,9 @@ s32 func_00001934(void) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/mediaman", func_00001B2C);
+void func_00001B2C(s32 arg0) {
+    sceKernelChangeThreadPriority(D_00002B70, arg0);
+}
 #endif
 
 #if FW_VERSION == 103
@@ -443,7 +445,11 @@ INCLUDE_ASM("nonmatchings/mediaman", func_00001BC0);
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/mediaman", func_00001C24);
+s32 func_00001C24(void) {
+    sceGpioPortSet(0x02000000);
+    s32 cmp_tmp = sceGpioPortRead() & 0x02000000;
+    return cmp_tmp == 0;
+}
 #endif
 
 #if FW_VERSION == 103
@@ -905,7 +911,24 @@ s32 sceUmdDisableUMDDetectIntr(void) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/mediaman", func_00002480);
+s32 func_00002480(void) {
+    s32 temp_s1;
+    s32 temp_v0;
+    s32 temp_v0_2;
+    s32 var_s0;
+
+    temp_s1 = sceKernelCpuSuspendIntr();
+    temp_v0 = sceGpioSetPortMode(0x1A, 1);
+    var_s0 = temp_v0;
+    if (temp_v0 >= 0) {
+        temp_v0_2 = sceGpioSetIntrMode(0x1A, 4);
+        var_s0 = temp_v0_2;
+        if (temp_v0_2 >= 0) {
+            sceKernelCpuResumeIntr(temp_s1);
+        }
+    }
+    return var_s0;
+}
 #endif
 
 #if FW_VERSION == 103

@@ -917,7 +917,35 @@ s32 func_0000939C(s32 arg0) {
     return 0xF4240;
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_000093C0);
+s32 func_000093C0(s32 arg0) {
+    s32 temp_v0;
+    s32 temp_v0_2;
+    s32 temp_v0_3;
+    s32 temp_v0_4;
+    s32 temp_v0_5;
+
+    temp_v0 = M2C_FIELD(arg0, s32 *, 0x24A0);
+    if (temp_v0 != 0) {
+        M2C_FIELD(arg0, s32 *, 0x24A0) = (s32) (temp_v0 - 1);
+    }
+    temp_v0_2 = M2C_FIELD(arg0, s32 *, 0x24A4);
+    if (temp_v0_2 != 0) {
+        M2C_FIELD(arg0, s32 *, 0x24A4) = (s32) (temp_v0_2 - 1);
+    }
+    temp_v0_3 = M2C_FIELD(arg0, s32 *, 0x24A8);
+    if (temp_v0_3 != 0) {
+        M2C_FIELD(arg0, s32 *, 0x24A8) = (s32) (temp_v0_3 - 1);
+    }
+    temp_v0_4 = M2C_FIELD(arg0, s32 *, 0x24AC);
+    if (temp_v0_4 != 0) {
+        M2C_FIELD(arg0, s32 *, 0x24AC) = (s32) (temp_v0_4 - 1);
+    }
+    temp_v0_5 = M2C_FIELD(arg0, s32 *, 0x30F8);
+    if (temp_v0_5 != 0) {
+        M2C_FIELD(arg0, s32 *, 0x30F8) = (s32) (temp_v0_5 - 1);
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00009428);
 

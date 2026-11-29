@@ -181,7 +181,7 @@ sceKernelUnregisterSysEventHandler = 0x00001D98; // type:func
 // shared names (tools/add_version.py) begin
 D_00002520 = 0x00002480; // rom:0x2520
 D_00002B44 = 0x00002490; // rom:0x2530
-D_00002B04 = 0x00002498; // rom:0x2538
+g_pllRatio = 0x00002498; // rom:0x2538
 D_00002BFC = 0x000024D8; // rom:0x2578
 D_00002C28 = 0x00002504; // rom:0x25A4
 D_000025C0 = 0x00002520; // rom:0x25C0

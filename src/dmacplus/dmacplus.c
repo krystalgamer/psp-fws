@@ -34,7 +34,23 @@ s32 module_start(void) {
 }
 #endif
 
-#if (FW_VERSION >= 260 && FW_VERSION < 282) || FW_VERSION >= 300
+#if FW_VERSION >= 260 && FW_VERSION < 282
+s32 module_start(void) {
+    sceSysregDmacplusBusClockEnable();
+    D_0000400C_v260.unk0 = 0;
+    sceKernelRegisterIntrHandler(0x15, 1, &func_00000288, 0, &D_00002EEC);
+    sceKernelEnableIntr(0x15);
+    sceDmacplusLcdcInit();
+    sceDmacplusAvcInit();
+    sceDmacplusSc2MeInit();
+    sceDmacplusMe2ScInit();
+    sceDmacplusSc128Init();
+    sceKernelRegisterSysEventHandler(&D_00002E80);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 300
 INCLUDE_ASM("nonmatchings/dmacplus", module_start);
 #endif
 
@@ -68,7 +84,19 @@ s32 sceDmacplusInit(void) {
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusInit);
+s32 sceDmacplusInit(void) {
+    sceSysregDmacplusBusClockEnable();
+    D_0000400C_v260.unk0 = 0;
+    sceKernelRegisterIntrHandler(0x15, 1, &func_00000288, 0, &D_00002EEC);
+    sceKernelEnableIntr(0x15);
+    sceDmacplusLcdcInit();
+    sceDmacplusAvcInit();
+    sceDmacplusSc2MeInit();
+    sceDmacplusMe2ScInit();
+    sceDmacplusSc128Init();
+    sceKernelRegisterSysEventHandler(&D_00002E80);
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 282
@@ -111,9 +139,29 @@ s32 module_reboot_before(void) {
     sceKernelReleaseIntrHandler(0x15);
     return 0;
 }
+#endif
 
+#if FW_VERSION == 282
+s32 sceDmacplusInit(void) {
+    sceSysregDmacplusBusClockEnable();
+    D_0000404C.unk0 = 0;
+    sceKernelRegisterIntrHandler(0x15, 1, &func_00000288, 0, &D_00002EC8);
+    sceKernelEnableIntr(0x15);
+    sceDmacplusLcdcInit();
+    sceDmacplusAvcInit();
+    sceDmacplusSc2MeInit();
+    sceDmacplusMe2ScInit();
+    sceDmacplusSc128Init();
+    sceKernelRegisterSysEventHandler(&D_00002F40);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 300
 INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusInit);
+#endif
 
+#if FW_VERSION >= 282
 s32 sceDmacplusEnd(void) {
     sceKernelUnregisterSysEventHandler(&D_00002F40);
     sceDmacplusSc128End();
@@ -381,14 +429,14 @@ s32 sceDmacplusSc2MeInit(void) {
 
 INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusSc2MeEnd);
 
-#if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusSc2MeQuerySuspend);
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION >= 102 && FW_VERSION < 152
 s32 sceDmacplusSc2MeQuerySuspend(void) {
     return (D_00003FD4 == 0) - 1;
 }
+#endif
+
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusSc2MeQuerySuspend);
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
@@ -481,7 +529,9 @@ s32 sceDmacplusMe2ScInit(void) {
 INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusMe2ScEnd);
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusMe2ScQuerySuspend);
+s32 sceDmacplusMe2ScQuerySuspend(void) {
+    return (D_00003FAC == 0) - 1;
+}
 #endif
 
 #if FW_VERSION == 150

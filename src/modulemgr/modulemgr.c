@@ -799,7 +799,27 @@ INCLUDE_ASM("nonmatchings/modulemgr", func_00004998);
 INCLUDE_RODATA("nonmatchings/modulemgr", D_00006DF4);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 102
+s32 func_00000614(SceUID mpid) {
+    SceSysmemPartitionInfo info;
+    s32 ret;
+
+    info.size = sizeof(info);
+    ret = func_00004694(mpid, &info);
+    if (ret < 0) {
+        func_000045D4(D_00006DF4, "IsKernelOnlyModulePartition", D_00006E28, ret, mpid);
+        return ret;
+    }
+    ret = 0x800200D1;
+    if (info.attr == 0xC) {
+        return 0;
+    }
+    func_000045D4(D_00004C90, "IsKernelOnlyModulePartition", mpid);
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/modulemgr", func_00000614);
 #endif
 
@@ -807,11 +827,7 @@ INCLUDE_ASM("nonmatchings/modulemgr", func_00000614);
 INCLUDE_ASM("nonmatchings/modulemgr", func_000051E4);
 #endif
 
-#if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/modulemgr", func_0000631C);
-#endif
-
-#if FW_VERSION == 352
+#if FW_VERSION >= 350
 s32 func_0000631C(void *arg0) {
     s32 temp_v0;
     u32 temp_s1;
@@ -832,9 +848,7 @@ s32 func_0000631C(void *arg0) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/modulemgr", func_00006390);
 #endif
 
@@ -866,7 +880,26 @@ INCLUDE_RODATA("nonmatchings/modulemgr", D_00006E28);
 INCLUDE_RODATA("nonmatchings/modulemgr", D_00004C90);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 102
+s32 func_000006BC(SceUID mpid) {
+    SceSysmemPartitionInfo info;
+    s32 ret;
+
+    info.size = sizeof(info);
+    ret = func_00004694(mpid, &info);
+    if (ret < 0) {
+        func_000045D4(D_00006DF4, "IsUserModulePartition", D_00006E28, ret, mpid);
+        return ret;
+    }
+    if ((info.attr & 3) == 0) {
+        func_000045D4("modulemgr.c:%s:SCE_KERNEL_ERROR_ILLEGAL_PERM: 0x%08x [for user]\n", "IsUserModulePartition", mpid);
+        return 0x800200D1;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/modulemgr", func_000006BC);
 #endif
 
@@ -915,7 +948,32 @@ INCLUDE_ASM("nonmatchings/modulemgr", func_00000984);
 INCLUDE_ASM("nonmatchings/modulemgr", func_00000C4C);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 102
+s32 func_00000E1C(SceModule *mod) {
+    u32 *cur;
+    u32 *end;
+    SceResidentLibraryEntryTable *ent;
+    s32 ret;
+
+    if (mod->entSize != 0) {
+        cur = mod->entTop;
+        end = cur + mod->entSize / 4;
+        while (cur < end) {
+            ent = (SceResidentLibraryEntryTable *)cur;
+            if (ent->attribute >= 0) {
+                ret = func_00000474(ent);
+                if (ret != 0) {
+                    func_000045D4("modulemgr.c:%s:sceKernelReleaseLibrary failed 0x%x\n", "ModuleReleaseLibraries", ret);
+                }
+            }
+            cur += ent->len;
+        }
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/modulemgr", func_00000E1C);
 #endif
 
@@ -1208,7 +1266,41 @@ INCLUDE_RODATA("nonmatchings/modulemgr", D_00005124);
 INCLUDE_RODATA("nonmatchings/modulemgr", D_0000515C);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 102
+s32 func_00001158(SceModule *mod) {
+    SceResidentLibraryEntryTable *ent;
+    SceSize size;
+    s32 ret;
+
+    ret = 0;
+    if (mod->entSize != 0) {
+        ent = mod->entTop;
+        size = mod->entSize;
+        do {
+            if (ent->attribute >= 0) {
+                ret = func_00000420(ent);
+                if (ret != 0) {
+                    func_000045D4("modulemgr.c:%s:CanReleaseLibrary failed 0x%x\n", "EpilogueModule", ret);
+                    goto end;
+                }
+            }
+            size -= sizeof(*ent);
+            ent++;
+        } while (size != 0);
+    }
+    if ((s32)mod->stubTop != -1) {
+        func_00000404(mod->stubTop, mod->stubSize);
+    }
+    func_00000E1C(mod);
+end:
+    if (ret < 0) {
+        func_000045D4(D_0000515C, "EpilogueModule", ret);
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/modulemgr", func_00001158);
 #endif
 
@@ -1310,9 +1402,68 @@ s32 func_000011E8(SceUID fd) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/modulemgr", func_00001294);
+#if FW_VERSION == 102
+u32 func_00001294(PBPHeader *header, SceSize *pSize) {
+    s8 *magic = header->magic;
 
+    if (magic[0] == 0 && magic[1] == 'P' && magic[2] == 'B' && magic[3] == 'P') {
+        if (pSize != NULL) {
+            *pSize = header->dataPSAROff - header->dataPSPOff;
+        }
+        func_000045D4("modulemgr.c:%s:MsHeader detected: 0x%08x - size 0x%08x [%d]\n", "CheckMsHeader", header->dataPSPOff,
+                header->dataPSAROff - header->dataPSPOff, header->dataPSAROff - header->dataPSPOff);
+        return header->dataPSPOff;
+    }
+    if (pSize != NULL) {
+        *pSize = 0;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/modulemgr", func_00001294);
+#endif
+
+#if FW_VERSION == 102
+s32 func_00001334(SceUID fd, void *buf, SceSize size) {
+    SceSize pbpSize;
+    u32 off;
+    SceSize chunk;
+    s32 total;
+    s32 n;
+    u8 *p;
+
+    chunk = 0xF000;
+    func_000045B4(fd, buf, 0x200);
+    off = func_00001294(buf, &pbpSize);
+    sceIoLseek(fd, off, 0);
+    if (off != 0 && size < pbpSize) {
+        func_000045D4("modulemgr.c:%s:filesize mismatch size 0x%08x <- max 0x%08x\n", "ReadFile", size, pbpSize);
+        size = pbpSize;
+    }
+    total = 0;
+    while (size != 0) {
+        p = (u8 *)buf + total;
+        if (size < chunk) {
+            chunk = size;
+        }
+        n = func_000045B4(fd, p, chunk);
+        if (n < 0) {
+            func_000045D4("modulemgr.c:%s:sceIoread failed: 0x%08x\n", "ReadFile", n);
+            return total;
+        }
+        size -= n;
+        total += n;
+        if ((u32)n < chunk) {
+            break;
+        }
+    }
+    return total;
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/modulemgr", func_00001334);
 #endif
 
@@ -1377,7 +1528,49 @@ INCLUDE_ASM("nonmatchings/modulemgr", func_000013F4);
 INCLUDE_ASM("nonmatchings/modulemgr", func_00001994);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 102
+s32 func_00001C28(SceModuleMgrParam *modParams, SceModule *mod, SceSize argSize, void *argp, s32 *pStatus) {
+    s32 status;
+
+    if ((mod->status & 0xF) != 3) {
+        func_000045D4("modulemgr.c:%s:Illegal parameter: %d\n", "StartModule", mod->status & 0xF);
+        return 0x80020001;
+    }
+    mod->status = (mod->status & ~0xF) | 4;
+    status = func_00000E7C(modParams, mod);
+    if (status < 0) {
+        func_000045D4("modulemgr.c:%s:prologue_module failed: 0x%08x\n", "StartModule", status);
+        return status;
+    }
+    func_0000475C();
+    if (mod->userModThid == -1) {
+        func_000045D4("modulemgr.c:%s:Warning:There is no start thread\n", "StartModule");
+        status = 0;
+    } else {
+        modMgrCB.userThreadId = mod->userModThid;
+        if (func_0000472C(mod->userModThid, argSize, argp) == 0) {
+            status = func_000046E4(mod->userModThid, NULL);
+            if (status < 0) {
+                func_000045D4("modulemgr.c:%s:Start failed: 0x%08x\n", "StartModule", status);
+            }
+        }
+        modMgrCB.userThreadId = -1;
+        func_00004724(mod->userModThid);
+        mod->userModThid = -1;
+    }
+    if (status == 0) {
+        mod->status = (mod->status & 0xFFF0) | 5;
+    } else {
+        func_00001158(mod);
+        mod->status = (mod->status & ~0xF) | 7;
+        func_000020E0(mod);
+        mod->status = (mod->status & ~0xF) | 8;
+    }
+    return status;
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/modulemgr", func_00001C28);
 #endif
 
@@ -1427,9 +1620,33 @@ s32 StartModule(SceModuleMgrParam *modParams, SceModule *mod, SceSize argSize, v
 INCLUDE_ASM("nonmatchings/modulemgr", func_00001D78);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/modulemgr", func_000020E0);
+#if FW_VERSION == 102
+s32 func_000020E0(SceModule *mod) {
+    u32 status;
 
+    status = mod->status & 0xF;
+    switch (status) {
+    case 2:
+    case 3:
+    case 7:
+        break;
+    default:
+        func_000045D4("modulemgr.c:%s:SCE_KERNEL_ERROR_NOT_REMOVABLE: 0x%x\n", "UnloadModule", status);
+        return 0x80020138;
+    }
+    func_000046D4((void *)mod->textAddr, 0x4D, mod->textSize);
+    memset((void *)(mod->textAddr + mod->textSize), -1, mod->dataSize + mod->bssSize);
+    func_00000594(mod);
+    func_000001D8(mod);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/modulemgr", func_000020E0);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/modulemgr", func_00002190);
 
 INCLUDE_ASM("nonmatchings/modulemgr", start_exe_thread);
@@ -1539,7 +1756,36 @@ SceUID sceKernelLoadModuleBufferWithApitype(void *buf, s32 flags, s32 apiType, S
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/modulemgr", sceKernelLoadModuleBufferWithApitype);
+SceUID sceKernelLoadModuleBufferWithApitype(void *buf, s32 flags, s32 apiType, SceKernelLMOption *option) {
+    SceModuleMgrParam modParams;
+    s32 oldK1;
+    s32 ret;
+
+    memset(&modParams, 0, sizeof(modParams));
+    oldK1 = shiftK1Noreorder();
+    if (k1IsUserMode()) {
+        func_00004694("modulemgr.c:%s:SCE_KERNEL_ERROR_ILLEGAL_PERM_CALL\n", "sceKernelLoadModuleBufferWithApitype");
+        setK1(oldK1);
+        return 0x80020149;
+    }
+    if (option != NULL && k1IsUserMode() && (s32)((u32)option | ((u32)option + sizeof(*option))) < 0) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    memset(&modParams, 0, sizeof(modParams));
+    modParams.modeStart = CMD_RELOCATE_MODULE;
+    modParams.apiType = apiType;
+    modParams.modeFinish = CMD_RELOCATE_MODULE;
+    modParams.fileBase = buf;
+    modParams.fd = (SceUID)buf;
+    ret = func_000026F8(&modParams, option);
+    setK1(oldK1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -1613,7 +1859,49 @@ SceUID sceKernelLoadModuleBuffer(void *buf, s32 flags, SceKernelLMOption *option
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/modulemgr", func_0000293C);
+#endif
 
+#if FW_VERSION == 102
+SceUID func_00002BFC(SceUID fd, s32 flags, SceKernelLMOption *option) {
+    SceModuleMgrParam modParams;
+    s32 oldK1;
+    s32 ret;
+
+    memset(&modParams, 0, sizeof(modParams));
+    oldK1 = shiftK1Noreorder();
+    if (option != NULL && k1IsUserMode() && (s32)((u32)option | ((u32)option + sizeof(*option))) < 0) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    memset(&modParams, 0, sizeof(modParams));
+    if (k1IsUserMode()) {
+        modParams.apiType = 0x10;
+    } else {
+        modParams.apiType = 0;
+    }
+    if (k1IsUserMode()) {
+        ret = func_000045C4(fd, 0x8001, NULL, 0, NULL, 0);
+        if (ret < 0) {
+            func_000045D4("modulemgr.c:%s:SCE_IOCTL_PERMIT_LOADMODULE - 0x%08x\n", "sceKernelLoadModuleByID", ret);
+            setK1(oldK1);
+            return 0x80020146;
+        }
+    }
+    modParams.modeStart = CMD_LOAD_MODULE;
+    modParams.modeFinish = CMD_RELOCATE_MODULE;
+    modParams.fd = fd;
+    modParams.fileBase = NULL;
+    ret = func_000026F8(&modParams, option);
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/modulemgr", func_00002BFC);
 #endif
 
@@ -1885,7 +2173,47 @@ INCLUDE_RODATA("nonmatchings/modulemgr", D_00005B90);
 INCLUDE_RODATA("nonmatchings/modulemgr", D_00005BBC);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 102
+SceUID func_00002F1C(SceUID fd, s32 flags, SceKernelLMOption *option) {
+    SceModuleMgrParam modParams;
+    s32 oldK1;
+    s32 ret;
+
+    memset(&modParams, 0, sizeof(modParams));
+    oldK1 = shiftK1Noreorder();
+    if (option != NULL && k1IsUserMode() && (s32)((u32)option | ((u32)option + sizeof(*option))) < 0) {
+        func_000045D4(D_00005B90, "sceKernelLoadModuleVSHByID");
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    if (k1IsUserMode() && func_0000474C() != 4) {
+        func_000045D4(D_00005C14, "sceKernelLoadModuleVSHByID");
+        setK1(oldK1);
+        return 0x80020149;
+    }
+    ret = func_000045C4(fd, 0x8003, NULL, 0, NULL, 0);
+    if (ret < 0) {
+        func_000045D4(D_00005BBC, "sceKernelLoadModuleVSHByID", ret);
+        setK1(oldK1);
+        return 0x80020146;
+    }
+    memset(&modParams, 0, sizeof(modParams));
+    modParams.apiType = 0x20;
+    modParams.modeStart = CMD_LOAD_MODULE;
+    modParams.modeFinish = CMD_RELOCATE_MODULE;
+    modParams.fd = fd;
+    modParams.fileBase = NULL;
+    ret = func_000026F8(&modParams, option);
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/modulemgr", func_00002F1C);
 #endif
 
@@ -2010,15 +2338,128 @@ INCLUDE_RODATA("nonmatchings/modulemgr", D_00005CB0);
 
 #if FW_VERSION == 102
 INCLUDE_RODATA("nonmatchings/modulemgr", D_00005D7C);
+
+SceUID func_000032AC(const char *path, s32 flags, SceKernelLMOption *option) {
+    SceModuleMgrParam modParams;
+    s32 oldK1;
+    SceUID fd;
+    s32 ret;
+
+    memset(&modParams, 0, sizeof(modParams));
+    oldK1 = shiftK1Noreorder();
+    if (path == NULL) {
+        return 0x800200D3;
+    }
+    if (k1IsUserMode() && (s32)path < 0) {
+        goto bad;
+    }
+    if (option != NULL && k1IsUserMode() && (s32)((u32)option | ((u32)option + sizeof(*option))) < 0) {
+        func_000045D4(D_00005B90, "sceKernelLoadModuleVSHPlain");
+        goto bad;
+    }
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    if (k1IsUserMode() && func_0000474C() != 4) {
+        func_000045D4(D_00005C14, "sceKernelLoadModuleVSHPlain");
+        setK1(oldK1);
+        return 0x80020149;
+    }
+    fd = func_000045AC(path, 1, 0x1FF);
+    if (fd < 0) {
+        func_000045D4(D_00005CB0, "sceKernelLoadModuleVSHPlain", path, fd);
+        return fd;
+    }
+    if (k1IsUserMode()) {
+        ret = func_000045C4(fd, 0x8003, NULL, 0, NULL, 0);
+        if (ret < 0) {
+            func_000045D4("modulemgr.c:%s:SCE_IOCTL_PERMIT_LOADMODULE_VSH failed 0x%08x\n", "sceKernelLoadModuleVSHPlain", ret);
+            setK1(oldK1);
+            return 0x80020146;
+        }
+    }
+    memset(&modParams, 0, sizeof(modParams));
+    modParams.apiType = 0;
+    modParams.modeStart = CMD_LOAD_MODULE;
+    modParams.modeFinish = CMD_RELOCATE_MODULE;
+    modParams.fileBase = NULL;
+    modParams.fd = fd;
+    ret = func_000026F8(&modParams, option);
+    func_000045A4(fd);
+    if (ret < 0) {
+        func_000045D4(D_00005C64, "sceKernelLoadModuleVSHPlain", ret);
+        return ret;
+    }
+    return ret;
+bad:
+    setK1(oldK1);
+    return 0x800200D3;
+}
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/modulemgr", func_000032AC);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/modulemgr", func_000032AC);
-
 INCLUDE_ASM("nonmatchings/modulemgr", func_000034B8);
 
 INCLUDE_ASM("nonmatchings/modulemgr", func_000035F8);
+#endif
 
+#if FW_VERSION == 102
+s32 func_00003738(SceUID modId, SceSize argSize, void *argp, s32 *pStatus, SceKernelSMOption *option) {
+    SceModuleMgrParam modParams;
+    s32 oldK1;
+    s32 ret;
+
+    memset(&modParams, 0, sizeof(modParams));
+    oldK1 = shiftK1Noreorder();
+    if (argp != NULL && k1IsUserMode() && (s32)((u32)argp | argSize | ((u32)argp + argSize)) < 0) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (pStatus != NULL && k1IsUserMode() && (s32)pStatus < 0) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (option != NULL && k1IsUserMode() && (s32)((u32)option | ((u32)option + sizeof(*option))) < 0) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    memset(&modParams, 0, sizeof(modParams));
+    modParams.modeStart = CMD_START_MODULE;
+    modParams.modeFinish = CMD_START_MODULE;
+    modParams.modId = modId;
+    modParams.argSize = argSize;
+    modParams.argp = argp;
+    modParams.pStatus = pStatus;
+    if (option != NULL) {
+        modParams.threadMpIdStack = option->mpIdStack;
+        modParams.stackSize = option->stackSize;
+        modParams.threadPriority = option->priority;
+        modParams.threadAttr = option->attribute;
+    } else {
+        modParams.threadMpIdStack = 0;
+        modParams.stackSize = 0;
+        modParams.threadPriority = 0;
+        modParams.threadAttr = 0;
+    }
+    ret = start_exe_thread(&modParams);
+    if (ret < 0) {
+        func_000045D4("modulemgr.c:%s:result = 0x%08x\n", "sceKernelStartModule", ret);
+    }
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/modulemgr", func_00003738);
 #endif
 
@@ -2207,9 +2648,148 @@ s32 sceKernelStartModule(SceUID modId, SceSize argSize, void *argp, s32 *pStatus
 INCLUDE_RODATA("nonmatchings/modulemgr", D_00005DE0);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/modulemgr", func_000038D0);
+#if FW_VERSION == 102
+s32 func_000038D0(SceUID modId, SceUID callerModId, SceSize argSize, void *argp, s32 *pStatus, SceKernelSMOption *option) {
+    SceModuleMgrParam modParams;
+    s32 status;
+    SceModule *mod;
 
+    memset(&modParams, 0, sizeof(modParams));
+    mod = sceKernelModuleFromUID(modId);
+    modParams.pMod = mod;
+    if (mod != NULL && (mod->attribute & 1)) {
+        func_000045D4(D_00005DE0, "StopModuleApiBody");
+        return 0x80020136;
+    }
+    modParams.modeStart = CMD_STOP_MODULE;
+    modParams.modeFinish = CMD_STOP_MODULE;
+    modParams.modId = modId;
+    modParams.callerModId = callerModId;
+    modParams.argSize = argSize;
+    modParams.argp = argp;
+    if (pStatus != NULL) {
+        modParams.pStatus = pStatus;
+    } else {
+        modParams.pStatus = &status;
+    }
+    if (option != NULL) {
+        modParams.threadMpIdStack = option->mpIdStack;
+        modParams.stackSize = option->stackSize;
+        modParams.threadPriority = option->priority;
+        modParams.threadAttr = option->attribute;
+    } else {
+        modParams.threadMpIdStack = 0;
+        modParams.stackSize = 0;
+        modParams.threadPriority = 0;
+        modParams.threadAttr = 0;
+    }
+    return start_exe_thread(&modParams);
+}
+#endif
+
+#if FW_VERSION == 103
+s32 func_000038D0(SceUID modId, SceUID callerModId, SceSize argSize, void *argp, s32 *pStatus, SceKernelSMOption *option) {
+    SceModuleMgrParam modParams;
+    s32 status;
+    SceModule *mod;
+
+    memset(&modParams, 0, sizeof(modParams));
+    mod = sceKernelModuleFromUID(modId);
+    modParams.pMod = mod;
+    if (mod != NULL && (mod->attribute & 1)) {
+        func_00004694(D_00005DE0, "StopModuleApiBody");
+        return 0x80020136;
+    }
+    modParams.modeStart = CMD_STOP_MODULE;
+    modParams.modeFinish = CMD_STOP_MODULE;
+    modParams.modId = modId;
+    modParams.callerModId = callerModId;
+    modParams.argSize = argSize;
+    modParams.argp = argp;
+    if (pStatus != NULL) {
+        modParams.pStatus = pStatus;
+    } else {
+        modParams.pStatus = &status;
+    }
+    if (option != NULL) {
+        modParams.threadMpIdStack = option->mpIdStack;
+        modParams.stackSize = option->stackSize;
+        modParams.threadPriority = option->priority;
+        modParams.threadAttr = option->attribute;
+    } else {
+        modParams.threadMpIdStack = 0;
+        modParams.stackSize = 0;
+        modParams.threadPriority = 0;
+        modParams.threadAttr = 0;
+    }
+    return start_exe_thread(&modParams);
+}
+#endif
+
+#if FW_VERSION == 102
+s32 func_000039E8(SceUID modId, SceSize argSize, void *argp, s32 *pStatus, SceKernelSMOption *option) {
+    SceModuleMgrParam modParams;
+    u32 ra = (u32)getRa();
+    s32 oldK1 = shiftK1Noreorder();
+    SceModule *caller;
+    SceModule *mod;
+    s32 ret;
+
+    if (argp != NULL && k1IsUserMode() && (s32)((u32)argp | argSize | ((u32)argp + argSize)) < 0) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (pStatus != NULL && k1IsUserMode() && (s32)((u32)pStatus | ((u32)pStatus + sizeof(*pStatus))) < 0) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (option != NULL && k1IsUserMode() && (s32)((u32)option | ((u32)option + sizeof(option))) < 0) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    caller = sceKernelFindModuleByAddress(ra);
+    if (caller == NULL) {
+        func_000045D4("StopModule(): panic !!! call from unknown Module !!!\n");
+        setK1(oldK1);
+        return 0x80020136;
+    }
+    memset(&modParams, 0, sizeof(modParams));
+    mod = sceKernelModuleFromUID(modId);
+    modParams.pMod = mod;
+    if (mod != NULL && (mod->attribute & 1)) {
+        func_000045D4(D_00005DE0, "sceKernelStopModule");
+        setK1(oldK1);
+        return 0x80020136;
+    }
+    modParams.modeStart = CMD_STOP_MODULE;
+    modParams.modeFinish = CMD_STOP_MODULE;
+    modParams.modId = modId;
+    modParams.callerModId = caller->modId;
+    modParams.argSize = argSize;
+    modParams.argp = argp;
+    modParams.pStatus = pStatus;
+    if (option != NULL) {
+        modParams.threadMpIdStack = option->mpIdStack;
+        modParams.stackSize = option->stackSize;
+        modParams.threadPriority = option->priority;
+        modParams.threadAttr = option->attribute;
+    } else {
+        modParams.threadMpIdStack = 0;
+        modParams.stackSize = 0;
+        modParams.threadPriority = 0;
+        modParams.threadAttr = 0;
+    }
+    ret = start_exe_thread(&modParams);
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/modulemgr", func_000039E8);
 #endif
 
@@ -2338,11 +2918,75 @@ s32 sceKernelUnloadModule(SceUID modId) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 102
+s32 func_00003C5C(u32 ra, SceSize argSize, void *argp, s32 *pStatus, SceKernelSMOption *option) {
+    SceModuleMgrParam modParams;
+    s32 status;
+    SceModule *mod;
+    s32 ret;
+
+    mod = sceKernelFindModuleByAddress(ra);
+    if (mod == NULL) {
+        func_000045D4("modulemgr.c:%s:call from unknown Module !!!\n", "SelfStopUnloadModule");
+        return 0x80020136;
+    }
+    memset(&modParams, 0, sizeof(modParams));
+    modParams.modeStart = CMD_STOP_MODULE;
+    modParams.modeFinish = CMD_UNLOAD_MODULE;
+    modParams.modId = mod->modId;
+    modParams.callerModId = mod->modId;
+    modParams.argSize = argSize;
+    modParams.argp = argp;
+    if (pStatus != NULL) {
+        modParams.pStatus = pStatus;
+    } else {
+        modParams.pStatus = &status;
+    }
+    ret = start_exe_thread(&modParams);
+    if (ret < 0) {
+        func_000045D4("modulemgr.c:%s:Cannot stop/unload module 0x%08x\n", "SelfStopUnloadModule", ret);
+        return ret;
+    }
+    func_00004734(ret);
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/modulemgr", func_00003C5C);
+#endif
 
+#if FW_VERSION == 102
+s32 func_00003D58(s32 unk, SceSize argSize, void *argp) {
+    u32 ra = (u32)getRa();
+    s32 oldK1 = shiftK1Noreorder();
+    s32 ret;
+
+    if (argp != NULL && k1IsUserMode() && (s32)((u32)argp | argSize | ((u32)argp + argSize)) < 0) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    if (k1IsUserMode()) {
+        ra = func_00004754();
+    }
+    ret = func_00003C5C(ra, argSize, argp, NULL, NULL);
+    if (ret < 0) {
+        func_000045D4("modulemgr.c:%s:SelfSTopUnloadModule failed: 0x%08x\n", "sceKernelSelfStopUnloadModule", ret);
+    }
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/modulemgr", func_00003D58);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/modulemgr", func_00003E58);
 #endif
 
@@ -2659,7 +3303,47 @@ INCLUDE_RODATA("nonmatchings/modulemgr", D_000060C8);
 INCLUDE_RODATA("nonmatchings/modulemgr", D_00006100);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 102
+s32 func_000043F8(void *arg) {
+    s32 count;
+    SceUID blk;
+    SceUID *list;
+    SceModule *mod;
+    s32 ret;
+    s32 i;
+
+    count = func_00004684();
+    if (count < 0) {
+        func_000045D4(D_00006100, "sceKernelRebootBeforeForKernel", count);
+        return count;
+    }
+    blk = func_0000469C(1, D_0000602C, 1, count * sizeof(SceUID), 0);
+    if (blk < 0) {
+        func_000045D4(D_00006E3C, "sceKernelRebootBeforeForKernel", blk);
+        return blk;
+    }
+    list = func_000046B4(blk);
+    ret = func_0000468C(count, list);
+    if (ret < 0) {
+        func_000045D4(D_000060C8, "sceKernelRebootBeforeForKernel", ret);
+        return ret;
+    }
+    for (i = count; i > 0; i--) {
+        mod = func_000002F8(list[i - 1]);
+        if (mod != NULL && (s32)mod->moduleRebootBefore != -1 && !(mod->status & 0x100)) {
+            mod->moduleRebootBefore(arg);
+        }
+    }
+    ret = sceKernelFreePartitionMemory(blk);
+    if (ret < 0) {
+        func_000045D4(D_00006060, "sceKernelRebootBeforeForKernel", list, ret);
+        return ret;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/modulemgr", func_000043F8);
 #endif
 

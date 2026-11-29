@@ -10,7 +10,7 @@
 
 #define IS_USER_ADDR(p) (((u32)(p) >> 31) ^ 1)
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 sceRegInit(void) {
     s32 id;
     u32 oldK1;
@@ -37,14 +37,17 @@ s32 sceRegInit(void) {
 }
 #endif
 
-#if FW_VERSION == 103 || (FW_VERSION >= 282 && FW_VERSION < 310)
+#if FW_VERSION >= 282 && FW_VERSION < 310
 INCLUDE_ASM("nonmatchings/registry", sceRegInit);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/registry", sceRegExit);
 
-INCLUDE_ASM("nonmatchings/registry", module_reboot_before);
+s32 module_reboot_before(void) {
+    sceRegExit();
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 350
@@ -633,7 +636,25 @@ s32 regFindHive(SceRegParam *param, SceRegHive **hive, s32 *index) {
     return 0;
 }
 #else
-INCLUDE_ASM("nonmatchings/registry", func_00000D10);
+s32 func_00000D10(SceRegParam *param, SceRegHive **hive, s32 *index) {
+    SceRegHive *h;
+    s32 i;
+
+    if (g_hiveHead == NULL) {
+        *hive = NULL;
+        return 0x80082713;
+    }
+    h = g_hiveHead;
+    for (i = 0; i < g_hiveCount; i++) {
+        if (h->regType == param->regType) {
+            *hive = h;
+            *index = i;
+            break;
+        }
+        h = h->next;
+    }
+    return 0;
+}
 #endif
 
 void regHiveAddRef(SceRegHive *h) {
@@ -1317,7 +1338,20 @@ s32 regClearCatDirty(SceRegIndexEntry *cat) {
 }
 
 #if FW_VERSION >= 152 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/registry", func_000038A0);
+s32 func_000038A0(s32 index) {
+    s32 ret;
+    SceRegHive *h;
+
+    h = regGetHive(index);
+    ret = 0x80082715;
+    if (h != NULL) {
+        if (h->unk4 == 1)
+            ret = 0;
+        else
+            ret = 0x8008272F;
+    }
+    return ret;
+}
 #else
 s32 regCheckHiveDirty(s32 index) {
     s32 ret;

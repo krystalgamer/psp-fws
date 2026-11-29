@@ -485,7 +485,7 @@ s32 func_00001C28(SceNetAdhocDesc *d, SceNetEtherAddr *addr, u16 *port, void *bu
 s32 func_0000215C(s32 id, SceNetEtherAddr *addr, u16 *port, void *buf, s32 *len, u32 timeout, s32 nonblock, void *rfinfo);
 void func_000022FC(struct mbuf *m);
 s32 func_00002D20(SceNetAdhocPdpPcb *pcb, s32 size);
-s32 func_00002D2C(s32);
+void func_00002D2C(struct ifnet *ifp);
 s32 func_00003A68(const SceNetEtherAddr *saddr, u16 sport, const SceNetEtherAddr *daddr, u16 dport, s32 sndbuf, s32 rcvbuf, u32 rexmt_int, s32 rexmt_cnt, SceNetAdhocDesc **out);
 void func_00003BB0(SceNetAdhocDesc *d);
 s32 func_00003BE8(SceNetAdhocDesc *d, u32 timeout, s32 nonblock);

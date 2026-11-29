@@ -866,7 +866,27 @@ s32 func_00001CB4(u32 *dst, u32 *src, u32 size) {
 #endif
 
 #if FW_VERSION >= 340
-INCLUDE_ASM("nonmatchings/mgr", func_00001C64);
+s32 func_00001C64(u32 *dst, u32 *src, u32 size) {
+    s32 n;
+    s32 i;
+    s32 ret;
+
+    while (size != 0) {
+        n = (size < 0x801) ? size : 0x800;
+        for (i = 0; i < n; i += 4) {
+            *(volatile u32 *)0xBE1000A0 = *src++;
+        }
+        ret = func_00001B24();
+        if (ret != 0) {
+            return ret;
+        }
+        for (i = 0; i < n; i += 4) {
+            *dst++ = *(volatile u32 *)0xBE1000A0;
+        }
+        size -= n;
+    }
+    return 0;
+}
 
 s32 func_00001D2C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_s0;

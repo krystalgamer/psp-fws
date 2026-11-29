@@ -276,7 +276,21 @@ u32 func_00003298(SceMSstorDev *dev) {
 #endif
 
 #if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/msstor_0015A0", func_0000351C);
+u32 func_0000351C(SceMSstorDev *dev) {
+    u32 n;
+    s32 bs;
+    s32 nseg;
+
+    nseg = ((dev->boot[0x1A4] << 8) | dev->boot[0x1A5]) >> 9;
+    bs = (dev->boot[0x1A2] << 8) | dev->boot[0x1A3];
+    n = ((nseg * 496 - 2) * bs) << 1;
+    if (n > 0x3DF00) {
+        n = 0x3DF00;
+    } else if (n > 0x1EF80) {
+        n = 0x1EF80;
+    }
+    return n;
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00003588);
@@ -885,7 +899,21 @@ s32 func_00004EC8(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00004ED0);
+s32 func_00004ED0(SceIoIob *iob, char *name, s32 flags, SceMode mode) {
+    s32 ret;
+    s32 intr;
+
+    ret = 0x80020328;
+    intr = sceKernelCpuSuspendIntr();
+    if (iob != NULL) {
+        ret = 0x80220183;
+        if (iob->i_unit == 0) {
+            ret = func_00005040(iob, name, flags, mode);
+        }
+    }
+    sceKernelCpuResumeIntr(intr);
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00004F70);
 

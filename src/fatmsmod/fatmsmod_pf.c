@@ -299,7 +299,18 @@ s32 stub_pf_fopen(s32 a0, s32 a1, s32 a2) {
 #endif
 
 #if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00004E70);
+s32 func_00004E70(s32 a0, s32 a1, s32 a2) {
+    SceMsStubMsg msg;
+
+    msg.cmd = 0x1;
+    msg.p2 = a0;
+    msg.p3 = a1;
+    msg.p7 = a2;
+    if (FcpSendMsg(&msg) == -1) {
+        return 0;
+    }
+    return msg.ret;
+}
 #endif
 
 s32 stub_pf_fread(s32 a0, s32 a1, s32 a2, s32 a3) {
@@ -729,7 +740,200 @@ void func_000065E4(void) {
         sceIoClose(fd);
     }
 }
-#else
+#endif
+
+#if FW_VERSION == 102
+static inline s32 ms_is_inserted(void) {
+    s32 val;
+    s32 ret;
+
+    ret = sceIoDevctl("mscmhc0:", 0x2025801, NULL, 0, &val, 4);
+    if (ret < 0) {
+        return ret;
+    }
+    return val == 4;
+}
+
+static inline SceUID ms_open(void) {
+    if (ms_is_inserted()) {
+        return sceIoOpen(D_000241C8, 1, 0);
+    }
+    return -1;
+}
+
+void func_000065E4(void) {
+    SceUID fd;
+
+    fd = ms_open();
+    if (fd < 0) {
+        *D_0001A17C = 0x4000;
+    } else {
+        *D_0001A17C |= 0x2000;
+        sceIoClose(fd);
+    }
+}
+#endif
+
+#if FW_VERSION == 103
+static inline s32 ms_is_inserted(void) {
+    s32 val;
+    s32 ret;
+
+    ret = sceIoDevctl("mscmhc0:", 0x2025801, NULL, 0, &val, 4);
+    if (ret < 0) {
+        return ret;
+    }
+    return val == 4;
+}
+
+static inline SceUID ms_open(void) {
+    if (ms_is_inserted()) {
+        return func_00014458(D_000241C8, 1, 0);
+    }
+    return -1;
+}
+
+void func_000065E4(void) {
+    SceUID fd;
+
+    fd = ms_open();
+    if (fd < 0) {
+        *D_0001A1FC = 0x4000;
+    } else {
+        *D_0001A1FC |= 0x2000;
+        sceIoClose(fd);
+    }
+}
+#endif
+
+#if FW_VERSION == 150
+static inline s32 ms_is_inserted(void) {
+    s32 val;
+    s32 ret;
+
+    ret = sceIoDevctl("mscmhc0:", 0x2025801, NULL, 0, &val, 4);
+    if (ret < 0) {
+        return ret;
+    }
+    return val == 4;
+}
+
+static inline SceUID ms_open(void) {
+    if (ms_is_inserted()) {
+        return sceIoOpen(D_000241C8, 1, 0);
+    }
+    return -1;
+}
+
+void func_000065E4(void) {
+    SceUID fd;
+
+    fd = ms_open();
+    if (fd < 0) {
+        *D_0001BEC0 = 0x4000;
+    } else {
+        *D_0001BEC0 |= 0x2000;
+        sceIoClose(fd);
+    }
+}
+#endif
+
+#if FW_VERSION == 151
+static inline s32 ms_is_inserted(void) {
+    s32 val;
+    s32 ret;
+
+    ret = sceIoDevctl("mscmhc0:", 0x2025801, NULL, 0, &val, 4);
+    if (ret < 0) {
+        return ret;
+    }
+    return val == 4;
+}
+
+static inline SceUID ms_open(void) {
+    if (ms_is_inserted()) {
+        return sceIoOpen(D_000241C8, 1, 0);
+    }
+    return -1;
+}
+
+void func_000065E4(void) {
+    SceUID fd;
+
+    fd = ms_open();
+    if (fd < 0) {
+        *D_0001BD00 = 0x4000;
+    } else {
+        *D_0001BD00 |= 0x2000;
+        sceIoClose(fd);
+    }
+}
+#endif
+
+#if FW_VERSION == 152
+static inline s32 ms_is_inserted(void) {
+    s32 val;
+    s32 ret;
+
+    ret = sceIoDevctl("mscmhc0:", 0x2025801, NULL, 0, &val, 4);
+    if (ret < 0) {
+        return ret;
+    }
+    return val == 4;
+}
+
+static inline SceUID ms_open(void) {
+    if (ms_is_inserted()) {
+        return sceIoOpen(D_000241C8, 1, 0);
+    }
+    return -1;
+}
+
+void func_000065E4(void) {
+    SceUID fd;
+
+    fd = ms_open();
+    if (fd < 0) {
+        *D_0001BD40 = 0x4000;
+    } else {
+        *D_0001BD40 |= 0x2000;
+        sceIoClose(fd);
+    }
+}
+#endif
+
+#if FW_VERSION == 201
+static inline s32 ms_is_inserted(void) {
+    s32 val;
+    s32 ret;
+
+    ret = sceIoDevctl("mscmhc0:", 0x2025801, NULL, 0, &val, 4);
+    if (ret < 0) {
+        return ret;
+    }
+    return val == 4;
+}
+
+static inline SceUID ms_open(void) {
+    if (ms_is_inserted()) {
+        return sceIoOpen(D_000241C8, 1, 0);
+    }
+    return -1;
+}
+void func_000065E4(void) {
+    SceUID fd;
+
+    fd = ms_open();
+    if (fd < 0) {
+        *D_0002D2B8 = 0x4000;
+    } else {
+        *D_0002D2B8 |= 0x2000;
+        sceIoClose(fd);
+    }
+}
+#endif
+
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_000065E4);
 #endif
 
@@ -856,7 +1060,43 @@ INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_000068C8);
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00006868);
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 151
+#if FW_VERSION == 102
+s32 func_00006918(void) {
+    s32 temp_v0;
+    s32 var_v0;
+
+    temp_v0 = func_000144A4("SceMsStub", 0x100U, NULL);
+    g_msStubMbx = temp_v0;
+    var_v0 = 0;
+    if (temp_v0 <= 0) {
+        var_v0 = 0x80020001;
+        if (temp_v0 != 0) {
+            var_v0 = temp_v0;
+        }
+    }
+    return var_v0;
+}
+#endif
+
+#if FW_VERSION == 103
+s32 func_00006918(void) {
+    s32 temp_v0;
+    s32 var_v0;
+
+    temp_v0 = func_00014528("SceMsStub", 0x100U, NULL);
+    g_msStubMbx = temp_v0;
+    var_v0 = 0;
+    if (temp_v0 <= 0) {
+        var_v0 = 0x80020001;
+        if (temp_v0 != 0) {
+            var_v0 = temp_v0;
+        }
+    }
+    return var_v0;
+}
+#endif
+
+#if FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00006918);
 #endif
 

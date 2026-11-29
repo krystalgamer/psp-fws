@@ -224,7 +224,7 @@ s32 func_00001B24(void);
 void func_00001B90(void);
 void func_00001BD8(u32 arg0, u32 arg1);
 s32 func_00001BE8(u32 *dst, u32 *src, u32 size);
-s32 func_00001C64(s32, s32, s32);
+s32 func_00001C64(u32 *dst, u32 *src, u32 size);
 s32 func_00001CB4(u32 *dst, u32 *src, u32 size);
 s32 func_00001D2C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_00001D40(s32 arg0, s32 arg1, s32 arg2, s32 arg3);

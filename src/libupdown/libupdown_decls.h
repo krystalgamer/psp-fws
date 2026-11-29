@@ -13,6 +13,7 @@ M2C_UNK func_00000550(s32);
 M2C_UNK func_00000564();
 M2C_UNK func_00000D70();
 s32 func_000017D0(void);
+M2C_UNK func_00001888(s32);
 M2C_UNK func_0000191C(s32);
 void func_000020A0(s32 arg0);
 s32 *func_0000257C(void);

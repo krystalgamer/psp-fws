@@ -26,6 +26,12 @@ typedef struct {
 #endif
 } SceMediaMan;
 
+#if FW_VERSION == 103
+#endif
+
+#if FW_VERSION == 103
+#endif
+
 extern s32 D_00000FD0;
 extern s32 D_00000FD4;
 extern s32 D_00000FD8;
@@ -111,6 +117,7 @@ s32 sceGpioPortRead();
 M2C_UNK sceGpioPortSet(M2C_UNK);
 M2C_UNK sceGpioSetIntrMode(M2C_UNK, M2C_UNK);
 s32 sceGpioSetPortMode(M2C_UNK, M2C_UNK);
+M2C_UNK sceKernelChangeThreadPriority(s32, s32);
 #if FW_VERSION == 103
 s32 sceKernelClearEventFlag(s32, u32);
 #endif

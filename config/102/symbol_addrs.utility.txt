@@ -268,3 +268,5 @@ sceKernelPowerLock = 0x0000468C; // type:func
 sceKernelPowerUnlock = 0x00004694; // type:func
 sceKernelRegisterSysEventHandler = 0x0000469C; // type:func
 sceKernelUnregisterSysEventHandler = 0x000046A4; // type:func
+D_00004FC0_v150 = 0x00005160; // rom:0x51E0
+D_00005138_v150 = 0x000052D8;

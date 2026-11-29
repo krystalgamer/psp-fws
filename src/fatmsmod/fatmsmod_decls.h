@@ -466,6 +466,9 @@ extern PfDrives D_00019E28;
 extern PfSavedEnt D_00019E2C;
 extern s32 D_0001A040;
 extern u32 *D_0001A07C; /* card status word */
+extern u32 *D_0001A17C;
+extern u32 *D_0001A1FC;
+extern s32 D_0001B088;
 extern s32 D_0001B0C8;
 extern s32 D_0001B248;
 extern FatmsHeapEnt D_0001B298[128];
@@ -475,6 +478,9 @@ extern PfFatInfo D_0001BCC4;
 extern PfFatInfo D_0001BCC8;
 extern s32 D_0001BCE4;
 extern PfCwd D_0001BCE8;
+extern u32 *D_0001BD00;
+extern u32 *D_0001BD40;
+extern u32 *D_0001BEC0;
 extern PfFile D_0001BEFC[10];
 extern char D_00023B8C[]; /* "prfile_mod.c:%s:driver deleted\n" */
 extern M2C_UNK D_0002411C;
@@ -502,6 +508,7 @@ extern PfDrive *D_00027CC8[1]; /* per drive (index drive - A; one drive in 1.00)
 extern s32 D_00027DCC; /* short-name tail position */
 extern s8 D_00027DD0[1]; /* per drive: 1 = flush after each operation */
 extern s32 D_00027DD4;
+extern s32 (*D_00029730)(s32, s32, s32);
 extern FatmsHeapEnt D_0002B088[128];
 extern s32 D_0002B310;
 extern SceIoDeviceTable D_0002B568; /* the fatms driver */
@@ -517,6 +524,7 @@ extern SceUID D_0002BD18;
 extern s32 D_0002BD1C;
 extern s32 D_0002C7CC;
 extern s32 D_0002D054;
+extern u32 *D_0002D2B8;
 extern s8 D_0002D730;
 extern s32 D_0002DC10;
 extern s32 D_0002EF50;
@@ -525,6 +533,7 @@ extern s32 (*D_0003F610)(s32, s32, s32);
 extern void *D_0003F728;
 extern s32 D_0004139C;
 extern M2C_UNK D_00042A80;
+extern s8 PRX_ZERO;
 extern FatmsMountInfo g_mountInfo;
 extern SceUID g_msStubMbx;
 
@@ -569,6 +578,8 @@ M2C_UNK func_00000E00();
 M2C_UNK func_00000EF8();
 s32 func_00001834(u32 attr);
 char *func_00001A18(char *s);
+s32 func_00001CD0_v151(u32 attr);
+s32 func_00001CD8(u32 attr);
 s32 func_00001DCC(FatmsPrivate *priv, SceIoDirent *dirent);
 s32 func_00001F98(void);
 s32 func_000026FC(void);
@@ -718,7 +729,7 @@ s32 func_0000B5CC(void);
 void func_0000B650(void);
 s32 func_0000B71C(const char *cwd, char *path);
 s32 func_0000B738(s32, s32, s32, s32);
-s32 func_0000B7E4(void *arg0); /* path starts with a separator or drive */
+s32 func_0000B7E4(void *arg0);
 s32 func_0000B818(char *path); /* normalise a path in place */
 s32 func_0000B978(s32, s32);
 void func_0000BA20(void *arg0);
@@ -759,6 +770,7 @@ s32 func_0000F8F8(PfFile *fp);
 void func_0000FD04(PfFile *fp);
 s32 func_00010238(s32, s32, s32);
 s32 func_00010A64(s32);
+void func_00010BB0(u16 *date, u16 *time);
 s32 func_00011318(s32);
 void func_000113C4(s32 arg0);
 s32 func_00011430(s32, s32, s32);
@@ -775,6 +787,7 @@ s32 func_00013044(struct Unk_func_00013044_0 *arg0);
 s32 func_00013110(s32, s32);
 void func_000131D8(s32 arg0, s32 arg1);
 s32 func_00013214(void *arg0);
+s32 func_00013240(s32, s32, s32);
 s32 func_00013248(s32);
 s32 func_000132E8();
 s32 func_00013448();
@@ -790,8 +803,10 @@ void func_00013B38(s32 arg0, s32 arg1);
 void func_00013E3C(void);
 void *func_0001443C(SceUID heapid, SceSize size);
 char *func_0001444C(char *d, const char *s);
+SceUID func_00014458(const char *file, s32 flags, SceMode mode);
 SceUID func_00014484(const char *name, s32 attr, s32 bits, void *opt);
 s32 func_0001449C(SceUID evf, u32 bits, u32 wait, u32 *outBits, u32 *timeout);
+SceUID func_000144A4(const char *name, u32 attr, void *opt);
 s32 func_000144A8(const char *fmt, ...);
 SceUID func_000144B0(SceUID partitionid, SceSize size, s32 unk, const char *name);
 s32 func_000144B4(SceUID mbx, void *msg);
@@ -802,6 +817,7 @@ s32 func_000144CC(s32, s32, s32, s32, s32);
 s32 func_000144D8(s32, s32, s32, s32, s32);
 SceUID func_00014508(const char *name, s32 attr, s32 bits, void *opt);
 s32 func_00014520(SceUID evf, u32 bits, u32 wait, u32 *outBits, u32 *timeout);
+SceUID func_00014528(const char *name, u32 attr, void *opt);
 s32 func_00014538(SceUID mbx, void *msg);
 #if FW_VERSION == 271
 s32 func_000146E0(s32, s32, s32, s32, s32);
@@ -851,6 +867,7 @@ void func_00021D78(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_00021D94(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_00022054(s32 arg0, s32 arg1);
 s32 func_0002214C(s32 arg0);
+s32 func_000221CC(s32, s32, s32);
 s8 func_00022338(s8 arg0);
 s32 func_0002233C(s32 arg0);
 s8 func_00022344(s8 arg0);

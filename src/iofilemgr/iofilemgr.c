@@ -503,7 +503,14 @@ void func_0000184C(s32 arg0) {
     sceKernelFreeHeapMemory(D_00004E4C, arg0);
 }
 
-INCLUDE_ASM("nonmatchings/iofilemgr", func_00001874);
+void func_00001874(SceIoAlias *alias) {
+    s32 temp_a0;
+
+    temp_a0 = sceKernelCpuSuspendIntr();
+    alias->next = D_00004E44;
+    D_00004E44 = alias;
+    sceKernelCpuResumeIntr(temp_a0);
+}
 
 INCLUDE_ASM("nonmatchings/iofilemgr", func_000018B0);
 
@@ -534,7 +541,35 @@ INCLUDE_ASM("nonmatchings/iofilemgr", func_00001990);
 INCLUDE_ASM("nonmatchings/iofilemgr", func_00001D70);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
+#if FW_VERSION == 151
+s32 func_00001B1C(SceIoIob **outIob) {
+    s32 intr;
+    SceIoIob *iob;
+    s32 i;
+
+    intr = sceKernelCpuSuspendIntr();
+    iob = D_00004E48_v151;
+    for (i = 0; i < 64; i++) {
+        if (iob->fd < 0) {
+            memset(iob, 0, sizeof(SceIoIob));
+            *outIob = iob;
+            iob->fd = i;
+            iob->asyncPrio = D_00004D50;
+            iob->curThread = sceKernelGetThreadId();
+            iob->userMode = k1IsUserMode() != 0;
+            iob->powerLocked = 0;
+            sceKernelCpuResumeIntr(intr);
+            return i;
+        }
+        iob++;
+    }
+    sceKernelCpuResumeIntr(intr);
+    Kprintf("iofilemgr.c:%s:SCE_KERNEL_ERROR_MFILE\n", "alloc_iob");
+    return 0x80020320;
+}
+#endif
+
+#if FW_VERSION == 150 || (FW_VERSION >= 152 && FW_VERSION < 260)
 INCLUDE_ASM("nonmatchings/iofilemgr", func_00001B1C);
 #endif
 
@@ -1233,7 +1268,7 @@ s32 sceIoGetThreadCwd(SceUID thid, char *dir, SceSize len) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 152
+#if FW_VERSION >= 150 && FW_VERSION < 250
 s32 sceIoGetThreadCwd(SceUID thid, char *dir, SceSize len) {
     char **cwd;
     SceSize n;
@@ -1257,9 +1292,11 @@ s32 sceIoGetThreadCwd(SceUID thid, char *dir, SceSize len) {
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 282
+#if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/iofilemgr", sceIoGetThreadCwd);
+#endif
 
+#if FW_VERSION >= 152 && FW_VERSION < 282
 s32 sceIoGetIobUserLevel(struct Unk_IoFileMgrForKernel_BD17474F_0 *arg0) {
     return arg0->unk80;
 }

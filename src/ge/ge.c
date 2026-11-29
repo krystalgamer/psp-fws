@@ -1141,7 +1141,22 @@ INCLUDE_ASM("nonmatchings/ge", sceGeSetCallback);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/ge", func_000023F0);
+s32 func_000023F0(void) {
+    s32 i;
+
+    for (i = 0; i < 64; i++) {
+        g_AwQueue.lists[i].next = &g_AwQueue.lists[i + 1];
+        g_AwQueue.lists[i].prev = &g_AwQueue.lists[i - 1];
+    }
+    g_AwQueue.active_first = NULL;
+    g_AwQueue.free_first = &g_AwQueue.lists[0];
+    g_AwQueue.free_last = &g_AwQueue.lists[63];
+    g_AwQueue.lists[0].prev = NULL;
+    g_AwQueue.lists[63].next = NULL;
+    g_AwQueue.stackOff = 0;
+    g_AwQueue.drawingEvFlagId = sceKernelCreateEventFlag("SceGeQueue", 0x201, 2, NULL);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100

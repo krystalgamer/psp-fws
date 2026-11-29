@@ -39,13 +39,7 @@ void func_000000B4(s32 a, s32 b) {
     sceKernelClearEventFlag(D_00001F20.evf, ~2);
     sceKernelSetEventFlag(D_00001F20.evf, 1);
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/usbstorboot", func_000000B4);
-#endif
-
-#if FW_VERSION == 352
+#else
 void func_000000B4(s32 a, s32 b) {
     D_00001F20.unk18[2] = 1;
     D_00001F20.unk24 = b;

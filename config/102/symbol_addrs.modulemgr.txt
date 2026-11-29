@@ -95,3 +95,4 @@ D_000050D0_v102 = 0x000050D0; // rom:0x5150
 D_00005BBC_v102 = 0x00005BBC; // rom:0x5C3C
 D_00006100_v102 = 0x00006100; // rom:0x6180
 // shared names (tools/add_version.py) end
+modMgrCB = 0x00006250;

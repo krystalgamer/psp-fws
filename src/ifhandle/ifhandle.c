@@ -203,13 +203,7 @@ INCLUDE_ASM("nonmatchings/ifhandle", sceNetSetDropRate);
 INCLUDE_ASM("nonmatchings/ifhandle", func_000012BC);
 
 INCLUDE_ASM("nonmatchings/ifhandle", func_00001478);
-#endif
 
-#if FW_VERSION < 152 || (FW_VERSION >= 201 && FW_VERSION < 282) || FW_VERSION >= 300
-INCLUDE_ASM("nonmatchings/ifhandle", sceNetIfhandle_driver_0C391E9F);
-#endif
-
-#if FW_VERSION == 152
 s32 sceNetIfhandle_driver_0C391E9F(s32 arg0, u32 arg1) {
     s32 temp_v0;
     u32 temp_s0;
@@ -223,6 +217,10 @@ s32 sceNetIfhandle_driver_0C391E9F(s32 arg0, u32 arg1) {
     setK1(temp_s0);
     return temp_v0;
 }
+#endif
+
+#if (FW_VERSION >= 201 && FW_VERSION < 282) || FW_VERSION >= 300
+INCLUDE_ASM("nonmatchings/ifhandle", sceNetIfhandle_driver_0C391E9F);
 #endif
 
 #if FW_VERSION < 282

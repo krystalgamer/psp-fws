@@ -1698,7 +1698,16 @@ s32 func_00002D20(SceNetAdhocPdpPcb *pcb, s32 size) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_adhoc", func_00002D2C);
+void func_00002D2C(struct ifnet *ifp) {
+    if (ifp->if_adhocflags & 1) {
+        ifp->if_adhocflags &= ~1;
+        _sce_pspnet_wakeup(&ifp->if_snd);
+    }
+    if (ifp->if_adhocflags & 2) {
+        ifp->if_adhocflags &= ~2;
+        _sce_pspnet_wakeup(&g_adhocSelChan);
+    }
+}
 #endif
 
 #if FW_VERSION >= 150

@@ -50,13 +50,7 @@ void func_00000688(void) {
     sceKernelClearEventFlag(g_usbbd.eventFlag, 0);
     sceKernelSetEventFlag(g_usbbd.eventFlag, g_usbbd.actState | g_usbbd.cableState | g_usbbd.connState);
 }
-#endif
-
-#if FW_VERSION >= 282 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/usb", func_00000688);
-#endif
-
-#if FW_VERSION == 352
+#else
 void func_00000688(void) {
     sceKernelClearEventFlag((s32) g_usbbd.unk174, 0U);
     sceKernelSetEventFlag((s32) g_usbbd.unk174, g_usbbd.actState | g_usbbd.cableState | g_usbbd.connState);
@@ -1225,7 +1219,15 @@ INCLUDE_ASM("nonmatchings/usb", func_00004050);
 
 INCLUDE_ASM("nonmatchings/usb", func_00004100);
 
-INCLUDE_ASM("nonmatchings/usb", func_000041FC);
+void func_000041FC(s32 n) {
+    UsbbdHwEp *ep = &g_usbbdHw.eps[n];
+
+    if (ep->flags & 1) {
+        ep->flags &= ~8;
+        ((volatile u32 *)0xBD800200)[n * 8] |= 0x80;
+        ep->flags &= ~1;
+    }
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/usb", func_00004258);
@@ -1317,11 +1319,7 @@ void func_00005870(void) {
 }
 #endif
 
-#if FW_VERSION >= 282 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/usb", func_00005AB0);
-#endif
-
-#if FW_VERSION == 352
+#if FW_VERSION >= 300
 void func_00005AB0(void) {
     g_usbbdHw.unk22C = 0x3D090;
     func_00008B28();
@@ -1329,6 +1327,10 @@ void func_00005AB0(void) {
     sceSysregUsbClkDisable(9);
     sceKernelDeleteFpl(g_usbbdHw.fpl);
 }
+#endif
+
+#if FW_VERSION == 282
+INCLUDE_ASM("nonmatchings/usb", func_00005AB0);
 #endif
 
 #if FW_VERSION >= 300
@@ -1710,11 +1712,7 @@ s32 func_00007504(void) {
 }
 #endif
 
-#if FW_VERSION >= 310 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/usb", func_000071F0);
-#endif
-
-#if FW_VERSION == 352
+#if FW_VERSION >= 310
 s32 func_000071F0(s32 arg0) {
     s32 var_a1;
 
@@ -2294,17 +2292,11 @@ s32 func_00008A30(void) {
 }
 #endif
 
-#if FW_VERSION >= 310 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/usb", func_00008348);
-#endif
-
-#if FW_VERSION == 352
+#if FW_VERSION >= 310
 s32 func_00008348(void) {
     return (D_0000B440 == 0) ? 0 : -1;
 }
-#endif
 
-#if FW_VERSION >= 310
 INCLUDE_RODATA("nonmatchings/usb", D_0000975C);
 
 INCLUDE_RODATA("nonmatchings/usb", D_000092AC);
@@ -2428,11 +2420,7 @@ s32 sceUsbBus_driver_48CCE3C1(void) {
 }
 #endif
 
-#if FW_VERSION >= 310 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/usb", func_000086CC);
-#endif
-
-#if FW_VERSION == 352
+#if FW_VERSION >= 310
 s32 func_000086CC(void) {
     return D_0000B444;
 }
@@ -2444,64 +2432,32 @@ INCLUDE_ASM("nonmatchings/usb", func_00008ADC);
 INCLUDE_ASM("nonmatchings/usb", func_00008B28);
 #endif
 
-#if FW_VERSION >= 310 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/usb", func_0000877C);
-#endif
-
-#if FW_VERSION == 352
+#if FW_VERSION >= 310
 s32 func_0000877C(void) {
     return M2C_FIELD(D_00009FC8, s32 (**)(void *), 0x10)(D_00009FC8);
 }
-#endif
 
-#if FW_VERSION >= 310
 INCLUDE_ASM("nonmatchings/usb", func_00008BD8);
 
 INCLUDE_ASM("nonmatchings/usb", func_00008800);
-#endif
 
-#if FW_VERSION >= 310 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/usb", func_0000883C);
-#endif
-
-#if FW_VERSION == 352
 s32 func_0000883C(void) {
     sceGpioSetPortMode(0x17, 2);
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 310 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/usb", func_00008860);
-#endif
-
-#if FW_VERSION == 352
 void func_00008860(void) {
     sceGpioPortSet(0x800000);
 }
-#endif
 
-#if FW_VERSION >= 310 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/usb", func_0000887C);
-#endif
-
-#if FW_VERSION == 352
 void func_0000887C(void) {
     sceGpioPortClear(0x800000);
 }
-#endif
 
-#if FW_VERSION >= 310 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/usb", func_00008898);
-#endif
-
-#if FW_VERSION == 352
 s32 func_00008898(void) {
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 310
 INCLUDE_ASM("nonmatchings/usb", func_000088A0);
 
 INCLUDE_ASM("nonmatchings/usb", func_000088BC);

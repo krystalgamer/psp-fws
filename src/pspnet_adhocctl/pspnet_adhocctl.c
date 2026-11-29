@@ -230,7 +230,37 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlAddInternalHandler);
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", LinkDiscoverSkip);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 201 && FW_VERSION < 282
+s32 sceNetAdhocctl_lib_CDEA7ACB(void *arg0) {
+    s32 var_v0;
+
+    var_v0 = 0x80410B08;
+    if (D_00005960 != 0) {
+        var_v0 = 0x80410B04;
+        if (arg0 != NULL) {
+            var_v0 = func_00002AE0(arg0);
+        }
+    }
+    return var_v0;
+}
+#endif
+
+#if FW_VERSION >= 282
+s32 sceNetAdhocctl_lib_CDEA7ACB(void *arg0) {
+    s32 var_v0;
+
+    var_v0 = 0x80410B08;
+    if (D_000062B0 != 0) {
+        var_v0 = 0x80410B04;
+        if (arg0 != NULL) {
+            var_v0 = func_00003270(arg0);
+        }
+    }
+    return var_v0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctl_lib_CDEA7ACB);
 #endif
 
@@ -319,7 +349,12 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00001558);
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00002038);
+void func_00002038(struct Unk_func_00002014_0 *arg0) {
+    sceNetConfigSetIfEventFlag(&D_0000610C, 0, 0);
+    sceNetConfigDownInterface(&D_0000610C);
+    sceWlanDevDetach();
+    arg0->unk8 = 0;
+}
 
 INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_0000610C);
 

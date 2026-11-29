@@ -238,9 +238,28 @@ INCLUDE_ASM("nonmatchings/usbstorms", func_00000700);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/usbstorms", func_000008E4);
+s32 func_000008E4(void) {
+    s32 var_v1;
 
-INCLUDE_ASM("nonmatchings/usbstorms", func_00000944);
+    memset(&D_00002D20, 0, 0x60);
+    var_v1 = 0;
+    if (func_00002770(&D_00002E00) < 0) {
+        func_000026C0("%serror - cannot register handler\n", &D_00003460);
+        var_v1 = 1;
+    }
+    return var_v1;
+}
+
+s32 func_00000944(void) {
+    s32 var_v1;
+
+    var_v1 = 0;
+    if (func_00002778(&D_00002E00) < 0) {
+        func_000026C0("%serror - cannot unregister handler\n", &D_00003460);
+        var_v1 = 1;
+    }
+    return var_v1;
+}
 #endif
 
 #if FW_VERSION >= 201

@@ -567,7 +567,10 @@ INCLUDE_ASM("nonmatchings/loadexec", sceKernelInvokeExitCallback);
 #endif
 
 #if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/loadexec", LoadExecForKernel_11412288);
+s32 LoadExecForKernel_11412288(s32 arg0) {
+    D_000101E4 = arg0;
+    return 0;
+}
 #else
 s32 module_bootstart(void) {
     D_00003060 = 0;

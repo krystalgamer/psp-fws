@@ -68,9 +68,6 @@ INCLUDE_RODATA("nonmatchings/np", D_00010A28);
 
 INCLUDE_RODATA("nonmatchings/np", D_00010A2C);
 
-#if FW_VERSION >= 351
-INCLUDE_ASM("nonmatchings/np", func_00000030);
-#else
 s32 func_00000030(s32 arg0, s32 arg1) {
     s32 temp_v0;
 
@@ -81,7 +78,6 @@ s32 func_00000030(s32 arg0, s32 arg1) {
     }
     return temp_v0;
 }
-#endif
 
 void func_00000078(void) {
     if (D_00012E50 > 0) {

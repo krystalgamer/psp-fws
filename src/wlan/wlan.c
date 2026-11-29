@@ -2440,7 +2440,45 @@ INCLUDE_ASM("nonmatchings/wlan", func_00003D64);
 
 INCLUDE_ASM("nonmatchings/wlan", func_00003E7C);
 
-INCLUDE_ASM("nonmatchings/wlan", func_00004050);
+void func_00004050(void *ifh, u8 *data, u32 len, s32 rx0, s32 rx1) {
+    u32 *opt;
+    SceWlanMbuf *m;
+    s32 off;
+
+    if (*(s32 *)ifh == 0)
+        return;
+    opt = sceNetGetIfhandleOpt(ifh);
+    if (!(*opt & 0x200))
+        return;
+    if (!(*opt & 9))
+        return;
+    off = 2;
+    m = sceNetMallocInternal(MSIZE);
+    if (m == NULL)
+        return;
+    m->m_type = MT_DATA;
+    m->m_data = m->m_dat;
+    m->m_next = NULL;
+    m->m_nextpkt = NULL;
+    m->m_flags = M_PKTHDR;
+    m->m_pkthdr.aux = NULL;
+    m->m_pkthdr.len = len;
+    if (len >= 14 && data[12] == 0x88)
+        off = (data[13] != 0xC8) << 1;
+    if (MHLEN - off < len) {
+        MCLGET(m);
+        if (!(m->m_flags & M_EXT)) {
+            sceNetMFree(m);
+            return;
+        }
+    }
+    m->m_len = len;
+    m->m_data += off;
+    memcpy(m->m_data, data, len);
+    m->m_pkthdr.unk20 = rx0;
+    m->m_pkthdr.unk22 = rx1;
+    sceNetIfEnqueue(ifh, m);
+}
 
 INCLUDE_ASM("nonmatchings/wlan", func_000041F8);
 
@@ -2498,11 +2536,34 @@ s32 func_0000829C(struct Unk_func_0000829C_0 *arg0) {
 void func_000082AC(void) {
 }
 
-INCLUDE_ASM("nonmatchings/wlan", func_000082B4);
+s32 func_000082B4(SceWlanQueue *q, SceWlanQEnt *e) {
+    s32 intr = sceKernelCpuSuspendIntr();
+
+    e->next = NULL;
+    if (q->tail == NULL)
+        q->head = e;
+    else
+        q->tail->next = e;
+    q->tail = e;
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/wlan", func_00008308);
 
-INCLUDE_ASM("nonmatchings/wlan", func_0000835C);
+SceWlanQEnt *func_0000835C(SceWlanQueue *q) {
+    s32 intr = sceKernelCpuSuspendIntr();
+    SceWlanQEnt *e = q->head;
+
+    if (e != NULL) {
+        q->head = e->next;
+        if (q->head == NULL)
+            q->tail = NULL;
+        e->next = NULL;
+    }
+    sceKernelCpuResumeIntr(intr);
+    return e;
+}
 
 s32 func_000083B4(s32 *arg0) {
     return *arg0 != 0;
@@ -4859,7 +4920,22 @@ s32 func_00012614(SceWlanMac *m) {
 #endif
 
 #if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/wlan", func_00012614);
+s32 func_00012614(void *arg0) {
+    void *temp_s0;
+    void *temp_v0;
+
+    temp_s0 = M2C_FIELD(M2C_FIELD(arg0, void **, 0xB8), s32 *, 0x40) + 4;
+    temp_v0 = func_0000840C(M2C_FIELD(arg0, SceWlanSoftc **, 0x100), 0xC4U);
+    memset(temp_v0, 0, 0xC4);
+    M2C_FIELD(temp_v0, s32 *, 8) = 0x204;
+    if (((M2C_FIELD(temp_s0, u8 *, 7) << 8) | M2C_FIELD(temp_s0, u8 *, 6)) == 0) {
+        M2C_FIELD(temp_v0, s32 *, 0xC) = 0;
+    } else {
+        M2C_FIELD(temp_v0, s32 *, 0xC) = -1;
+    }
+    sceKernelSendMbx(M2C_FIELD(arg0, u32 *, 0xFC), temp_v0);
+    return 0;
+}
 #else
 s32 func_000126AC(SceWlanMac *m, u8 *f) {
     SceWlanMlmeMsg *msg = func_0000840C(m->sc, sizeof(SceWlanMlmeMsg));
@@ -4960,13 +5036,7 @@ INCLUDE_ASM("nonmatchings/wlan", func_000128A4);
 INCLUDE_ASM("nonmatchings/wlan", func_00012934);
 
 INCLUDE_ASM("nonmatchings/wlan", func_000129EC);
-#endif
 
-#if FW_VERSION >= 282 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/wlan", func_00012ABC);
-#endif
-
-#if FW_VERSION == 352
 s32 func_00012ABC(void *arg0, void *arg1) {
     void *temp_v0;
 
@@ -4981,9 +5051,7 @@ s32 func_00012ABC(void *arg0, void *arg1) {
     sceKernelSendMbx(M2C_FIELD(arg0, u32 *, 0xFC), temp_v0);
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/wlan", func_00012B4C);
 
 INCLUDE_ASM("nonmatchings/wlan", func_00012BDC);
