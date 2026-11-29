@@ -859,7 +859,10 @@ def main():
         owner = {n: f for f, s in srcs.items() for n in FB.asm_names(s, args.version, mod.fwvers)}
     else:
         owner = {m[2]: f for f, s in srcs.items() for m in INC.finditer(s)}
-    names = list(owner)
+    # library TUs with their own headers (no decls include): adding the decls header there clashes
+    own_hdr = {f for f in mod.files if f'#include "{args.module}_decls.h"' not in f.read_text()
+               and re.search(r'^#include "(?!common\.h|k1\.h|m2c_macros\.h)[^"]+"', f.read_text(), re.M)}
+    names = [n for n in owner if owner[n] not in own_hdr]
     names = [n for n in names if n in mod.funcs and args.min_size < mod.funcs[n][1] - mod.funcs[n][0] <= args.max_size]
     if args.only:
         names = [n for n in names if n == args.only]
@@ -914,6 +917,11 @@ def main():
             if res:
                 new_funcs, new_vars, sig, body = res
                 old_src = srcs[owner[name]]
+                # an equivalent existing prototype keeps its text (other versions' views stay unchanged)
+                if name in mod.store["funcs"] and same_decl(mod.store["funcs"][name], sig):
+                    sig = mod.store["funcs"][name]
+                new_funcs = {k: (mod.store["funcs"][k] if k in mod.store["funcs"] and same_decl(mod.store["funcs"][k], v)
+                                 else v) for k, v in new_funcs.items()}
                 record_intro(mod, name, dict(new_funcs, **{name: sig}), new_vars)
                 mod.store["funcs"].update(new_funcs)
                 mod.store["funcs"][name] = sig
