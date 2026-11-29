@@ -213,16 +213,7 @@ void func_00001E54(s32 **arg0) {
     *arg0 = &D_00020478;
     _ZN3paf8PhWidgetD2Ev();
 }
-#endif
-
-#if FW_VERSION >= 350 && FW_VERSION < 352
-void func_00001E54(s32 **arg0) {
-    *arg0 = &D_000217F8;
-    _ZN3paf8PhWidgetD2Ev();
-}
-#endif
-
-#if FW_VERSION == 352
+#else
 void func_00001E54(s32 **arg0) {
     *arg0 = &D_000217F8;
     _ZN3paf8PhWidgetD2Ev();
@@ -235,9 +226,7 @@ void func_00001E7C(s32 **arg0) {
     _ZN3paf8PhWidgetD2Ev();
     operator delete((void *) (arg0));
 }
-#endif
-
-#if FW_VERSION >= 350 && FW_VERSION < 352
+#else
 void func_00001E7C(s32 **arg0) {
     *arg0 = &D_000217F8;
     _ZN3paf8PhWidgetD2Ev();
@@ -256,12 +245,6 @@ INCLUDE_ASM("nonmatchings/camera_plugin_000634", func_00001EEC);
 #endif
 
 #if FW_VERSION == 352
-void func_00001E7C(s32 **arg0) {
-    *arg0 = &D_000217F8;
-    _ZN3paf8PhWidgetD2Ev();
-    operator delete((void *) (arg0));
-}
-
 void func_00001EB4(struct Unk_func_00001EB4_0 *arg0) {
     func_0001A4BC(arg0->unk330);
 }
