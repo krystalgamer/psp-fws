@@ -1165,7 +1165,9 @@ void func_000048A4(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x2DC) = 0;
 }
 
-INCLUDE_ASM("nonmatchings/libasfparser", func_000048B4);
+void func_000048B4(void *arg0, s32 arg1, s32 *arg2) {
+    *arg2 = M2C_FIELD(arg0, s32 *, 0x2CC);
+}
 
 INCLUDE_ASM("nonmatchings/libasfparser", func_000048C0);
 
