@@ -55,6 +55,10 @@ public:
     static int StartDispList();
 };
 }
+extern "C++" {
+int PSJS_Free(void*);
+int PSJS_Malloc(unsigned int);
+}
 #endif
 
 #ifdef __cplusplus
@@ -1968,8 +1972,6 @@ extern M2C_UNK func_0002F8F8;
 extern s32 func_0002F980;
 extern M2C_UNK func_000324B8;
 
-M2C_UNK _Z11PSJS_Mallocj(u32);
-M2C_UNK _Z9PSJS_FreePv(void *);
 void _ZN14Class_00051158D0Ev(M2C_UNK **arg0);
 void _ZN14Class_00051158D1Ev(M2C_UNK **arg0);
 void _ZN14Class_00051158D2Ev(M2C_UNK **arg0);
@@ -1989,7 +1991,6 @@ void _ZN14Class_00056760D2Ev(M2C_UNK **arg0);
 void _ZN19Class_00051D30_v271D0Ev(M2C_UNK **arg0);
 void _ZN19Class_00051D30_v271D1Ev(M2C_UNK **arg0);
 void _ZN19Class_00051D30_v271D2Ev(M2C_UNK **arg0);
-M2C_UNK _ZN3paf4View11ForEachPageEPFbPS0_PvS2_ES2_(s32, M2C_UNK *, void *);
 M2C_UNK _ZN3paf8PhButtonD2Ev(M2C_UNK **);
 M2C_UNK _ZN3paf8PhWidgetD2Ev(M2C_UNK **);
 M2C_UNK _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(s32, s32, M2C_UNK *, M2C_UNK);

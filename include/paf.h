@@ -101,6 +101,7 @@ public:
     int SetEventHandler(paf::EventFunctionEntry const*);
     int SetInterface(int, void*);
     int GetTopPage() const;
+    int ForEachPage(bool (*)(paf::View*, void*, void*), void*);
 };
 
 class SurfacePool {

@@ -3,8 +3,6 @@
   "#pragma interface"
  ],
  "funcs": {
-  "_Z11PSJS_Mallocj": "M2C_UNK _Z11PSJS_Mallocj();",
-  "_Z9PSJS_FreePv": "M2C_UNK _Z9PSJS_FreePv();",
   "_ZN14Class_00051158D0Ev": "void _ZN14Class_00051158D0Ev(M2C_UNK **arg0);",
   "_ZN14Class_00051158D1Ev": "void _ZN14Class_00051158D1Ev(M2C_UNK **arg0);",
   "_ZN14Class_00051158D2Ev": "void _ZN14Class_00051158D2Ev(M2C_UNK **arg0);",
@@ -24,7 +22,6 @@
   "_ZN19Class_00051D30_v271D0Ev": "void _ZN19Class_00051D30_v271D0Ev(M2C_UNK **arg0);",
   "_ZN19Class_00051D30_v271D1Ev": "void _ZN19Class_00051D30_v271D1Ev(M2C_UNK **arg0);",
   "_ZN19Class_00051D30_v271D2Ev": "void _ZN19Class_00051D30_v271D2Ev(M2C_UNK **arg0);",
-  "_ZN3paf4View11ForEachPageEPFbPS0_PvS2_ES2_": "M2C_UNK _ZN3paf4View11ForEachPageEPFbPS0_PvS2_ES2_(s32, M2C_UNK *, void *);",
   "_ZN3paf8PhButtonD2Ev": "M2C_UNK _ZN3paf8PhButtonD2Ev(M2C_UNK **);",
   "_ZN3paf8PhWidgetD2Ev": "M2C_UNK _ZN3paf8PhWidgetD2Ev(M2C_UNK **);",
   "_ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_": "M2C_UNK _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(s32, s32, M2C_UNK *, M2C_UNK);",
@@ -1347,7 +1344,7 @@
   "sce_paf_private_wcslen": "s32 sce_paf_private_wcslen(s32);"
  },
  "types": {
-  "0_cxx_calls": "#ifdef __cplusplus\nnamespace paf {\nclass Framework {\npublic:\n    static void * Instance();\n};\n}\nextern \"C++\" {\nnamespace vsh {\n    int GetString_Back();\n    int GetString_Enter();\n    int Infobar_Close(bool);\n    int ShowButtonNavigation_Back(bool);\n    int ShowButtonNavigation_Enter(bool);\n}\n}\nnamespace vsh {\nclass FixedAlloc {\npublic:\n    int Unlock(char const*);\n    static int Instance();\n};\n}\nnamespace paf {\nclass PhHandler {\npublic:\n    int KillTimerCB(int);\n};\n}\nclass PSJSExec {\npublic:\n    int FinalizeExecSync();\n};\nclass PSJSHeap {\npublic:\n    static int private_free(void*);\n};\nnamespace paf {\nclass PhApplication {\npublic:\n    static int FinishDispList();\n    static int StartDispList();\n};\n}\n#endif",
+  "0_cxx_calls": "#ifdef __cplusplus\nnamespace paf {\nclass Framework {\npublic:\n    static void * Instance();\n};\n}\nextern \"C++\" {\nnamespace vsh {\n    int GetString_Back();\n    int GetString_Enter();\n    int Infobar_Close(bool);\n    int ShowButtonNavigation_Back(bool);\n    int ShowButtonNavigation_Enter(bool);\n}\n}\nnamespace vsh {\nclass FixedAlloc {\npublic:\n    int Unlock(char const*);\n    static int Instance();\n};\n}\nnamespace paf {\nclass PhHandler {\npublic:\n    int KillTimerCB(int);\n};\n}\nclass PSJSExec {\npublic:\n    int FinalizeExecSync();\n};\nclass PSJSHeap {\npublic:\n    static int private_free(void*);\n};\nnamespace paf {\nclass PhApplication {\npublic:\n    static int FinishDispList();\n    static int StartDispList();\n};\n}\nextern \"C++\" {\nint PSJS_Free(void*);\nint PSJS_Malloc(unsigned int);\n}\n#endif",
   "Class_00051158": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00051158 is data (vptr = label - 8 + 8) */\nclass Class_00051158 {\npublic:\n    virtual ~Class_00051158();\n};\n#endif",
   "Class_00051D30_v271": "#ifdef __cplusplus\n/* vtable _ZTV19Class_00051D30_v271 is data (vptr = label - 8 + 8) */\nclass Class_00051D30_v271 : public Class_00051D68 {\npublic:\n    virtual ~Class_00051D30_v271();\n};\n#endif",
   "Class_00051D68": "#ifdef __cplusplus\n/* dtor still asm/m2c (not trivial) */\nclass Class_00051D68 {\npublic:\n    virtual ~Class_00051D68();\n};\n#endif",

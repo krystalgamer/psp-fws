@@ -1117,13 +1117,13 @@ s32 func_000130DC(void) {
 }
 
 void func_000130EC(void *arg0) {
-    _ZN3paf4View11ForEachPageEPFbPS0_PvS2_ES2_(M2C_FIELD(arg0, s32 *, 4), &func_00013118, arg0 + 0x2C);
+    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::ForEachPage((bool (*)(paf::View*, void*, void*)) (&func_00013118), (void*) (arg0 + 0x2C));
 }
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_00664C", func_00013118);
 
 void func_00013174(void *arg0) {
-    _ZN3paf4View11ForEachPageEPFbPS0_PvS2_ES2_(M2C_FIELD(arg0, s32 *, 4), &func_000131A0, arg0 + 0x2C);
+    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::ForEachPage((bool (*)(paf::View*, void*, void*)) (&func_000131A0), (void*) (arg0 + 0x2C));
 }
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_00664C", func_000131A0);
@@ -2426,43 +2426,43 @@ INCLUDE_RODATA("nonmatchings/video_main_plugin_00664C", D_000523C8_v271);
 INCLUDE_RODATA("nonmatchings/video_main_plugin_00664C", D_000523E0);
 
 void func_00020B24(u32 arg0) {
-    _Z11PSJS_Mallocj(arg0);
+    ::PSJS_Malloc((unsigned int) (arg0));
 }
 
 void func_00020B40(void* arg0) {
-    _Z9PSJS_FreePv(arg0);
+    ::PSJS_Free((void*) (arg0));
 }
 
 void func_00020B5C(u32 arg0) {
-    _Z11PSJS_Mallocj(arg0);
+    ::PSJS_Malloc((unsigned int) (arg0));
 }
 
 void func_00020B78(void* arg0) {
-    _Z9PSJS_FreePv(arg0);
+    ::PSJS_Free((void*) (arg0));
 }
 
 void func_00020B94(u32 arg0) {
-    _Z11PSJS_Mallocj(arg0);
+    ::PSJS_Malloc((unsigned int) (arg0));
 }
 
 void func_00020BB0(void* arg0) {
-    _Z9PSJS_FreePv(arg0);
+    ::PSJS_Free((void*) (arg0));
 }
 
 void func_00020BCC(u32 arg0) {
-    _Z11PSJS_Mallocj(arg0);
+    ::PSJS_Malloc((unsigned int) (arg0));
 }
 
 void func_00020BE8(void* arg0) {
-    _Z9PSJS_FreePv(arg0);
+    ::PSJS_Free((void*) (arg0));
 }
 
 void func_00020C04(u32 arg0) {
-    _Z11PSJS_Mallocj(arg0);
+    ::PSJS_Malloc((unsigned int) (arg0));
 }
 
 void func_00020C20(void* arg0) {
-    _Z9PSJS_FreePv(arg0);
+    ::PSJS_Free((void*) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_00664C", func_00020C3C);

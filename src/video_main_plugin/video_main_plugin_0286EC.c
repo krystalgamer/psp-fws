@@ -721,7 +721,7 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_0286EC", func_0002F8CC);
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
 void func_0002F8CC(struct Unk_func_0002F8CC_0 *arg0) {
-    _ZN3paf4View11ForEachPageEPFbPS0_PvS2_ES2_(arg0->unk4, &func_0002F8F8, (u8 *)arg0 + 0x2C);
+    ((paf::View *) (arg0->unk4))->paf::View::ForEachPage((bool (*)(paf::View*, void*, void*)) (&func_0002F8F8), (void*) ((u8 *)arg0 + 0x2C));
 }
 #endif
 
@@ -735,7 +735,7 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_0286EC", func_0002F954);
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
 void func_0002F954(struct Unk_func_0002F954_0 *arg0) {
-    _ZN3paf4View11ForEachPageEPFbPS0_PvS2_ES2_(arg0->unk4, &func_0002F980, (u8 *)arg0 + 0x2C);
+    ((paf::View *) (arg0->unk4))->paf::View::ForEachPage((bool (*)(paf::View*, void*, void*)) (&func_0002F980), (void*) ((u8 *)arg0 + 0x2C));
 }
 #endif
 
