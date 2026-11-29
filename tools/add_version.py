@@ -162,7 +162,7 @@ def entries(text):
     kind: asm | rodata | cfunc | other."""
     out, pos = [], 0
     pat = re.compile(r'^INCLUDE_ASM\("[^"]+", (\w+)\);\n|^INCLUDE_RODATA\("[^"]+", (\w+)\);\n|'
-                     r'^(?!static)[^\n;#]*?\b(\w+)\([^;{}]*\)\s*\{\n.*?^\}\n', re.M | re.S)
+                     r'^(?!static)[^\n;#]*?\b(\w+)\([^;{}]*\)\s*(?:const\s*)?\{\n.*?^\}\n', re.M | re.S)
     for m in pat.finditer(text):
         if m.start() > pos:
             out.append(("other", None, text[pos:m.start()]))
@@ -170,6 +170,47 @@ def entries(text):
         out.append((kind, m[1] or m[2] or m[3], m[0]))
         pos = m.end()
     out.append(("other", None, text[pos:]))
+    return out
+
+
+def cxx_aliases(ref, mod, stems, S, rv):
+    """{(entry name, entry text): symbol} for C entries whose name is not their symbol (C++ definitions
+    `T paf::X::m(..) {` are entries named m): REF's function symbols of each object (ELF, address order within
+    the object's .text from the linker map) walked together with the object's REF entries."""
+    from elftools.elf.elffile import ELFFile
+    mp, ep = ROOT / "tmp/build" / ref / f"{mod}.map", ROOT / "tmp/build" / ref / f"{mod}.elf"
+    if not mp.exists() or not ep.exists():
+        return {}
+    rng = {}
+    for line in mp.read_text(errors="replace").splitlines():
+        m = re.match(r"^ \.text\s+0x([0-9a-f]+)\s+0x([0-9a-f]+) \S*/src/" + mod + r"/(\w+)\.c\.o$", line)
+        if m:
+            a = int(m[1], 16)
+            rng[m[3]] = (a, a + int(m[2], 16))
+    fsyms = {}
+    for s in ELFFile(open(ep, "rb")).get_section_by_name(".symtab").iter_symbols():
+        if s["st_info"]["type"] == "STT_FUNC" and s.name and not s.name.endswith("NON_MATCHING"):
+            fsyms.setdefault(s["st_value"], s.name)
+    src = ROOT / "src" / mod
+    out = {}
+    for st in stems:
+        if st not in rng or not (src / f"{st}.c").exists():
+            continue
+        lo, hi = rng[st]
+        names = [fsyms[a] for a in sorted(fsyms) if lo <= a < hi]
+        ents = [e for e in FM.parse((src / f"{st}.c").read_text(), S) if rv in e.vers and e.kind in ("asm", "cfunc")]
+        j, got = 0, {}
+        for e in ents:
+            k = next((k for k in range(j, min(j + 3, len(names)))
+                      if names[k] == e.name or (e.kind == "cfunc" and re.search(rf"\d{e.name}E", names[k]))), None)
+            if k is None:
+                got = None
+                break
+            if names[k] != e.name:
+                got[(e.name, e.text)] = names[k]
+            j = k + 1
+        if got:
+            out.update(got)
     return out
 
 
@@ -656,6 +697,9 @@ def once(retrying=False):
         new_labels = set()
         for p in (ROOT / "tmp/asm" / new / mod).rglob("*.s"):
             new_labels.update(re.findall(r"^\s*(?:dlabel|glabel)\s+(\w+)", p.read_text(), re.M))
+        # C++ definitions are entries named by their unqualified name (GetModel); the alignment knows the
+        # mangled symbols: pair each C entry of REF with REF's symbol at its position in the object
+        alias = cxx_aliases(ref, mod, stems, S, rv)
         lead = after.pop(None, [])
         stats = {"shared": 0, "modified": 0, "ref_only": 0, "new_only": sum(len(v) for v in after.values()) + len(lead)}
         done = set()
@@ -681,7 +725,8 @@ def once(retrying=False):
                     out.append(e)
                     continue
                 done.add(e.name)
-                stt = status.get(e.name)
+                key = alias.get((e.name, e.text), e.name)
+                stt = status.get(key)
                 if stt == "shared":
                     e.vers = e.vers | NV
                     stats["shared"] += 1
@@ -689,15 +734,17 @@ def once(retrying=False):
                 elif stt == "modified":
                     stats["modified"] += 1
                     if e.kind == "cfunc":
-                        out.append(FM.Entry(NV, "asm", e.name, f'INCLUDE_ASM("{folder}", {e.name});\n'))
+                        out.append(FM.Entry(NV, "asm", key, f'INCLUDE_ASM("{folder}", {key});\n'))
+                        e.vers = e.vers - NV  # --extend may already have widened the condition to NEW
                     else:
                         e.vers = e.vers | NV
                     out.append(e)
                 else:
                     stats["ref_only"] += 1
+                    e.vers = e.vers - NV
                     out.append(e)
-                if e.name in after:
-                    out += [asm_entry(nn, nk, folder) for nn, nk in after.pop(e.name)]
+                if key in after:
+                    out += [asm_entry(nn, nk, folder) for nn, nk in after.pop(key)]
             if st == stems[-1] and after:
                 out += [asm_entry(nn, nk, folder) for v in after.values() for nn, nk in v]
             cfile.write_text(FM.emit(FM.dedupe(out), S2))
