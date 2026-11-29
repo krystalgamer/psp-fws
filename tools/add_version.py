@@ -57,6 +57,13 @@ def cfg_path(v, mod):
     return ROOT / "config" / v / f"{mod}.yaml"
 
 
+def no_empty_c(cfg_text):
+    """Scratch splits emit every function as asm: also the empty ones splat would write as C (they are units)."""
+    if "auto_decompile_empty_functions" in cfg_text:
+        return re.sub(r"auto_decompile_empty_functions:\s*\S+", "auto_decompile_empty_functions: False", cfg_text)
+    return re.sub(r"^(\s*)(src_path:[^\n]*\n)", r"\1\2\1auto_decompile_empty_functions: False\n", cfg_text, count=1, flags=re.M)
+
+
 def c_subsegs(text, mod):
     return re.findall(rf"^\s+- \[(0x[0-9A-Fa-f]+), (c|asm), ({mod}\w*)\]", text, re.M)
 
@@ -396,6 +403,8 @@ def seed_names(ref, new, mod, symf):
         addr = lo - m.text_off + 4 * hits[0]
         if addr in have_a or addr in used:
             continue
+        if any(addr < s < addr + 4 * len(w) for s in starts):
+            continue  # would swallow a function start NEW already has
         if AUTO.fullmatch(n):
             if addr in starts:
                 continue  # already a function of NEW; the alignment pairs the auto names
@@ -499,7 +508,7 @@ def once(retrying=False):
         shutil.rmtree(rscratch, ignore_errors=True)
         rscratch.mkdir(parents=True)
         try:
-            rcfg.write_text(re.sub(r"^(\s*src_path:\s*)\S+", rf"\1{rscratch.relative_to(ROOT)}", rtext, flags=re.M))
+            rcfg.write_text(no_empty_c(re.sub(r"^(\s*src_path:\s*)\S+", rf"\1{rscratch.relative_to(ROOT)}", rtext, flags=re.M)))
             run("rm", "-rf", f"tmp/asm/{ref}/{mod}")
             run("make", "split", f"VERSION={ref}", f"MODULE={mod}", check=True)
         finally:
@@ -511,7 +520,7 @@ def once(retrying=False):
         shutil.rmtree(scratch, ignore_errors=True)
         scratch.mkdir(parents=True)
         # first split against an empty source dir so splat emits every function
-        ncfg.write_text(re.sub(r"^(\s*src_path:\s*)\S+", rf"\1{scratch.relative_to(ROOT)}", ntext, flags=re.M))
+        ncfg.write_text(no_empty_c(re.sub(r"^(\s*src_path:\s*)\S+", rf"\1{scratch.relative_to(ROOT)}", ntext, flags=re.M)))
         ntext = re.sub(r"^(\s*src_path:\s*)\S+", rf"\1src/{mod}", ntext, flags=re.M)
         rstem_new = c_subsegs(ntext, mod)[0][2]
         run("make", "extract", f"VERSION={new}", f"MODULE={mod}")
@@ -568,13 +577,15 @@ def once(retrying=False):
                 for i, j in pair_block(R[i1:i2], N[j1:j2]):
                     status[R[i1 + i][0]] = "modified"
                     nmap[N[j1 + j][0]] = R[i1 + i][0]
-        for nn, rn in nmap.items():
+        for nn, rn in list(nmap.items()):
             if status[rn] == "modified" and not AUTO.fullmatch(nn) and nn != rn:
                 del status[rn]
+                del nmap[nn]  # NEW's function is placed as its own asm entry
             elif status[rn] == "modified" and mapping.get(nn, rn) == rn and rev.get(rn, nn) == nn:
                 mapping[nn], rev[rn] = rn, nn
             elif status[rn] == "modified":
                 del status[rn]
+                del nmap[nn]
         nmap = {nn: rn for nn, rn in nmap.items() if rn in status and mapping.get(nn) == rn}
         # 3. canonical names for NEW (only renamed symbols)
         addr_of = {}
