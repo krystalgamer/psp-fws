@@ -276,8 +276,14 @@ class Form:
             if statement or self.cret == "void":
                 return e if statement else None
             return f"(({self.cret}) {e})"
-        if self.kind == "method" and len(args) < n + 1 and args and not any(
-                "float" in t for t in self.params) and all(j in ENCL for j in range(len(args), n + 1)):
+        byval_float = any(t.strip() in ("float", "double") for t in self.params)
+        static_ok = self.kind == "ns" or getattr(self, "decl_static", None) or self.name in STATICS
+        if static_ok and len(args) < n and not byval_float and all(j in ENCL for j in range(len(args), n)):
+            L = len(args)  # a static/namespace function: the dropped ones are the caller's a<L>..
+            args = list(args) + [ENCL[j] for j in range(L, n)]
+            ENCL_USED.update(j for j in range(L, n) if j in ENCL_EXT)
+        if self.kind == "method" and len(args) < n + 1 and args and not byval_float \
+                and all(j in ENCL for j in range(len(args), n + 1)):
             # m2c drops arguments passed through unchanged: they are the enclosing function's own
             # parameters in the same registers
             L = len(args)
@@ -486,7 +492,7 @@ def main():
                 if hm and not mm and ENCL is not None and "f32" not in hm[1] and "float" not in hm[1] \
                         and not re.search(r"[CD][0-2]E", e.name) and "..." not in hm[1]:
                     # a C function: m2c lists only the parameters it uses; a1..a3 may be passed through
-                    for j in range(0, 4):
+                    for j in range(0, 8):  # EABI: a0-a3, t0-t3
                         if j not in ENCL:
                             ENCL[j] = f"arg{j}"
                             ENCL_EXT[j] = f"s32 arg{j}"
