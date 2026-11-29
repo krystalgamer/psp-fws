@@ -15,7 +15,15 @@ INCLUDE_ASM("nonmatchings/savedata_utility_0068E4", func_00006A00);
 void func_00006AB4(M2C_UNK **arg0) {
     *arg0 = &D_00024D50;
 }
+#endif
 
+#if FW_VERSION >= 282
+Class_00024D50_2::Class_00024D50_2() {
+    operator delete((void *) (this));
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 void func_00006AC4(M2C_UNK **arg0) {
     *arg0 = &D_00024D50;
     operator delete((void *) (arg0));

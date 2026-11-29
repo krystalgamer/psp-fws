@@ -1543,14 +1543,8 @@ void func_00006F18(M2C_UNK **arg0) {
     *arg0 = &D_00027328;
 }
 
-void func_00006F28(M2C_UNK **arg0) {
-    *arg0 = &D_00027328;
-    operator delete((void *) (arg0));
-}
-
-void func_00006F50(M2C_UNK **arg0) {
-    *arg0 = &D_00027328;
-    operator delete((void *) (arg0));
+Class_00027328_2::Class_00027328_2() {
+    operator delete((void *) (this));
 }
 
 Class_00027328::~Class_00027328() {
