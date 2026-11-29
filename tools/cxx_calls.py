@@ -191,12 +191,24 @@ class Form:
 
     FNPTR = re.compile(r"^([^()]*)\(\*\)\((.*)\)$")
 
-    def param_ok(self, t):
-        fp = self.FNPTR.match(t.strip())
+    ENUMS = set()
+
+    def param_ok(self, t, inner=False):
+        t = t.strip()
+        fp = self.FNPTR.match(t)
         if fp:  # function pointer: its own parameters must be declarable
-            inner = [] if fp[2].strip() in ("", "void") else CM.split_top(fp[2])
-            return all(self.param_ok(x) for x in inner) and self.param_ok(fp[1].strip() or "void")
-        return CM.param_ok(t, set(SHARED) | {"paf", "vsh"}) is not None or bool(SMALL.match(t.replace(" const", "").strip()))
+            ps = [] if fp[2].strip() in ("", "void") else CM.split_top(fp[2])
+            return all(self.param_ok(x, True) for x in ps) and self.param_ok(fp[1].strip() or "void", True)
+        if t == "void" or (inner and re.fullmatch(r"(?:unsigned |signed )?(?:bool|char|short|int|long|float)(?: const)?", t)):
+            return True
+        if CM.param_ok(t, set(SHARED) | {"paf", "vsh"}) is not None or bool(SMALL.match(t.replace(" const", "").strip())):
+            return True
+        # an enum by value (Locale, paf::ImageFormat): passed as an int; declared `enum X {};`
+        em = re.fullmatch(r"((?:paf::|vsh::)?)([A-Z]\w*)", t)
+        if em:
+            self.ENUMS.add(t)
+            return True
+        return False
 
     def fwd(self):
         out = set()
@@ -221,6 +233,8 @@ class Form:
                     self.last_why = f"computed {tt} argument"
                     return None
                 out.append(f"({tt}) {a}")
+            elif tt in Form.ENUMS:
+                out.append(f"({tt}) ({a})")
             elif re.fullmatch(r"-?(?:0x[0-9A-Fa-f]+|\d+)", a) and tt in ("int", "unsigned int", "long", "unsigned long"):
                 out.append(a)
             else:
@@ -555,6 +569,13 @@ def main():
                 gen.insert(0, f"class {cn};\n")
         if need_place and "operator new(unsigned int, void *p)" not in tshared["paf"]:
             tshared["paf"] = tshared["paf"].replace("#ifdef __cplusplus\n", "#ifdef __cplusplus\n" + PLACEMENT + "\n", 1)
+        used_enums = {t for fm in forms.values() if getattr(fm, "used", False) for t in (fm.params or []) if t.strip() in Form.ENUMS}
+        alltypes = "".join(types.values()) + "".join(tshared.values())
+        for en in sorted(used_enums):
+            ns, _, cn = en.rpartition("::")
+            if re.search(rf"\b(?:enum|class|struct|typedef)\b[^;{{]*\b{cn}\b", alltypes):
+                continue
+            gen.insert(0, f"namespace {ns} {{ enum {cn} {{}}; }}\n" if ns else f"enum {cn} {{}};\n")
         if gen:  # added to an earlier run's block (its declarations are still used)
             prev = types.get("0_cxx_calls", "#ifdef __cplusplus\n#endif")
             types["0_cxx_calls"] = prev[:prev.rindex("#endif")] + "".join(g for g in gen if g not in prev) + "#endif"
