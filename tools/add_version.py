@@ -862,7 +862,7 @@ def once(retrying=False):
                     print(f"  {sorted(vt)}: C++ C functions asm in {new} (vtables)")
                     continue
             # shared C calling a function NEW lacks under that name (e.g. a REF-static helper): asm in NEW
-            callers = set(re.findall(r"in function `(\w+)':\n[^\n]*undefined reference", outp)) - demoted
+            callers = set(re.findall(r"in function `(\w+)':\n[^\n]*undefined reference", outp))
             if callers:
                 hitn = 0
                 for cf in cfiles:
@@ -917,14 +917,16 @@ def once(retrying=False):
             for n in bad:
                 for cf in cfiles:
                     ents = FM.parse(cf.read_text(), S2)
-                    hit = next((k for k, e in enumerate(ents) if e.kind == "cfunc" and nv in e.vers
-                                and (e.name == n or alias.get((e.name, e.text)) == n)), None)
-                    if hit is not None:
+                    hits = [k for k, e in enumerate(ents) if e.kind == "cfunc" and nv in e.vers
+                            and (e.name == n or alias.get((e.name, e.text)) == n)]
+                    have = new_asm_names()
+                    for hit in reversed(hits):
                         ents[hit].vers = ents[hit].vers - NV
-                        if n not in new_asm_names():
+                        if n not in have:
                             ents.insert(hit, FM.Entry(NV, "asm", n, f'INCLUDE_ASM("nonmatchings/{cf.stem}", {n});\n'))
+                            have.add(n)
+                    if hits:
                         cf.write_text(FM.emit(FM.dedupe(ents), S2))
-                        break
                 print(f"  {n}: C differs in {new}, asm there")
         else:
             raise RuntimeError("verification gave up")
