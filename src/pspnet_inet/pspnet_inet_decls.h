@@ -2190,6 +2190,9 @@ extern s32 D_0002C5C8;
 extern s32 D_0002C5CC;
 extern s32 D_0002C5D0;
 extern u8 D_0002C5DC[];
+#if FW_VERSION == 271
+extern void *D_0002C60C;
+#endif
 extern s32 D_0002C610;
 extern s32 D_0002C614_v201;
 extern s32 D_0002C618;
