@@ -68,6 +68,14 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV16Class_0005D138_2 is data (vptr = label - 8 + 8) */
+class Class_0005D138_2 {
+public:
+    virtual ~Class_0005D138_2();
+};
+#endif
+
+#ifdef __cplusplus
 /* dtor still asm/m2c (not trivial) */
 class Class_0005DFF8 {
 public:
@@ -1111,6 +1119,7 @@ typedef struct Class_0005CF08 Class_0005CF08;
 typedef struct Class_0005CF20 Class_0005CF20;
 typedef struct Class_0005CF48 Class_0005CF48;
 typedef struct Class_0005D138 Class_0005D138;
+typedef struct Class_0005D138_2 Class_0005D138_2;
 typedef struct Class_0005DFF8 Class_0005DFF8;
 typedef struct Class_0005E020 Class_0005E020;
 typedef struct Class_0005E038 Class_0005E038;
@@ -1251,6 +1260,9 @@ struct Class_0005CF48 {
     void *vptr;
 };
 struct Class_0005D138 {
+    void *vptr;
+};
+struct Class_0005D138_2 {
     void *vptr;
 };
 struct Class_0005DFF8 {
@@ -2103,6 +2115,9 @@ s32 _ZN14Class_0008C158D2Ev(s32);
 s32 _ZN14Class_0008C168D2Ev(s32);
 s32 _ZN14Class_0008D218D2Ev(s32);
 s32 _ZN14Class_00090590C2Ev(void);
+void _ZN16Class_0005D138_2D0Ev(s32 **arg0);
+void _ZN16Class_0005D138_2D1Ev(s32 **arg0);
+void _ZN16Class_0005D138_2D2Ev(M2C_UNK **arg0);
 M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(s32, M2C_UNK);
 M2C_UNK _ZN3paf4View8PageOpenEPKcii(s32, M2C_UNK *, M2C_UNK, M2C_UNK);
 M2C_UNK _ZN3paf8PhWidgetD2Ev(void *self);
