@@ -7,7 +7,6 @@
   "_ZN3paf4View6UnloadEPKcPFvS2_E": "M2C_UNK _ZN3paf4View6UnloadEPKcPFvS2_E(s32, void (*)());",
   "_ZN3paf4View6UnloadEPS0_PFvPKcE": "M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(s32, void (*)());",
   "_ZN3paf6ThreadD2Ev": "M2C_UNK _ZN3paf6ThreadD2Ev(void *);",
-  "_ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_": "M2C_UNK _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(void *, M2C_UNK, void (*)(), M2C_UNK);",
   "_ZN3vsh30SetButtonNavigationString_BackEPKw": "M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);",
   "_ZN3vsh31SetButtonNavigationString_EnterEPKw": "M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);",
   "func_0000010C": "void func_0000010C(void);",
@@ -222,7 +221,7 @@
   "vsh_388428D3": "M2C_UNK vsh_388428D3(s32);"
  },
  "types": {
-  "0_cxx_calls": "#ifdef __cplusplus\nnamespace paf {\nclass Cond {\npublic:\n    int Notify();\n    ~Cond();\n};\n}\nnamespace paf {\nclass Thread {\npublic:\n    int Join();\n};\n}\nnamespace paf {\nclass Framework {\npublic:\n    static void * Instance();\n};\n}\nextern \"C++\" {\nnamespace vsh {\n    int BusyIcon_Inc();\n    int GetString_Back();\n    int GetString_Enter();\n    int RaiseFatalError(unsigned int);\n}\n}\nnamespace paf {\nclass PhApplication {\npublic:\n    static int FinishDispList();\n    static int StartDispList();\n};\n}\nnamespace paf {\nclass PhAppear {\npublic:\n    static int SetShadowBlendMode(int);\n};\n}\n#endif",
+  "0_cxx_calls": "#ifdef __cplusplus\nnamespace paf {\nclass Cond {\npublic:\n    int Notify();\n    ~Cond();\n};\n}\nnamespace paf {\nclass Thread {\npublic:\n    int Join();\n};\n}\nnamespace paf {\nclass Framework {\npublic:\n    static void * Instance();\n};\n}\nextern \"C++\" {\nnamespace vsh {\n    int BusyIcon_Inc();\n    int GetString_Back();\n    int GetString_Enter();\n    int RaiseFatalError(unsigned int);\n}\n}\nnamespace paf {\nclass PhApplication {\npublic:\n    static int FinishDispList();\n    static int StartDispList();\n};\n}\nnamespace paf {\nclass PhAppear {\npublic:\n    static int SetShadowBlendMode(int);\n};\n}\nnamespace paf {\nclass PhHandler {\npublic:\n    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);\n};\n}\n#endif",
   "D_000081DC_s": "struct D_000081DC_s {\n    s32 unk0;\n    s32 unk4;\n};",
   "Unk_func_00000274_0": "struct Unk_func_00000274_0 {\n    M2C_UNK *unk0;\n    u8 pad4[0x8];\n    s8 unkC;\n    u8 padD[0x3];\n    s32 unk10;\n};",
   "Unk_func_000002F8_0": "struct Unk_func_000002F8_0 {\n    M2C_UNK *unk0;\n    u8 pad4[0x8];\n    s8 unkC;\n    u8 padD[0x3];\n    s32 unk10;\n};",
