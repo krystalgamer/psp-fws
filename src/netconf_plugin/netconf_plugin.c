@@ -5586,9 +5586,24 @@ void func_0000918C(s32 arg0, struct Unk_func_0000918C_1 *arg1, M2C_UNK arg2) {
 }
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_000091FC(void) {
+    func_00003060();
+    if (func_00003980() == 0) {
+        func_00000490();
+        vsh::BusyIcon_Inc();
+        func_00018ED0((s32) &D_000130EC, (s32) &func_00009270);
+    } else {
+        func_00009458((s32) "msgnetconf_error_set_connecting", 0x80110405, 0, 0);
+    }
+}
+#endif
+
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000091FC);
-#else
+#endif
+
+#if FW_VERSION == 100
 void func_000091FC(void) {
     func_00003060();
     if (func_00003980() == 0) {
