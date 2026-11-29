@@ -1,5 +1,6 @@
 /* compiler[152]: 1.6.1 */
 /* cflags[152]: -O2 */
+/* SDK libwave.o (cc1 1.6.1), after psp-compiler-ground decomp_src/psp184/spaceinvaders/libwave.c */
 #include "common.h"
 
 #if FW_VERSION == 152
