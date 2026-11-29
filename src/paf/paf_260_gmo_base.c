@@ -1,5 +1,6 @@
 /* compiler[260]: 1.6.1 */
 /* cflags[260]: -O2 */
+/* SDK gmo_base.o (cc1 1.6.1), after psp-compiler-ground decomp_src/umdt/graphics_model/gmo_base.c */
 #include "common.h"
 
 #if FW_VERSION == 260

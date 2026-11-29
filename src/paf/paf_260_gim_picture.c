@@ -1,5 +1,6 @@
 /* compiler[260]: 1.6.1 */
 /* cflags[260]: -O2 */
+/* SDK gim_picture.o (cc1 1.6.1), after psp-compiler-ground decomp_src/psp184/UCJS90007/gim_picture.c */
 #include "common.h"
 
 #if FW_VERSION == 260
