@@ -1,7 +1,0 @@
-/* lang: c++ */
-#include "common.h"
-#include "paf_decls.h"
-
-void func_0011E918(M2C_UNK **arg0) {
-    *arg0 = &D_0019D390;
-}

@@ -10,6 +10,10 @@ void func_00041D54(void *arg0) {
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
+INCLUDE_ASM("nonmatchings/music_plugin_00041D54", func_000415B0);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00041D54", func_00041A78);
+
 INCLUDE_ASM("nonmatchings/music_plugin_00041D54", func_00041D54);
 #endif
 

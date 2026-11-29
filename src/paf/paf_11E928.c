@@ -2,10 +2,80 @@
 #include "common.h"
 #include "paf_decls.h"
 
-void func_0011E928(M2C_UNK **arg0) {
-    *arg0 = &D_0019D390;
-    operator delete((void *) (arg0));
+Class_0019D390::~Class_0019D390() {
 }
+
+#if FW_VERSION == 100
+/* lang: c++ */
+#include "common.h"
+#include "paf_decls.h"
+#endif
+
+#if FW_VERSION == 150
+/* lang: c++ */
+#include "common.h"
+#include "paf_decls.h"
+#endif
+
+#if FW_VERSION == 151
+/* lang: c++ */
+#include "common.h"
+#include "paf_decls.h"
+#endif
+
+#if FW_VERSION == 152
+/* lang: c++ */
+#include "common.h"
+#include "paf_decls.h"
+#endif
+
+#if FW_VERSION == 200
+/* lang: c++ */
+#include "common.h"
+#include "paf_decls.h"
+#endif
+
+#if FW_VERSION == 201
+/* lang: c++ */
+#include "common.h"
+#include "paf_decls.h"
+#endif
+
+#if FW_VERSION == 250
+/* lang: c++ */
+#include "common.h"
+#include "paf_decls.h"
+#endif
+
+#if FW_VERSION == 260
+/* lang: c++ */
+#include "common.h"
+#include "paf_decls.h"
+#endif
+
+#if FW_VERSION == 270
+/* lang: c++ */
+#include "common.h"
+#include "paf_decls.h"
+#endif
+
+#if FW_VERSION == 271
+/* lang: c++ */
+#include "common.h"
+#include "paf_decls.h"
+#endif
+
+#if FW_VERSION == 280
+/* lang: c++ */
+#include "common.h"
+#include "paf_decls.h"
+#endif
+
+#if FW_VERSION == 282
+/* lang: c++ */
+#include "common.h"
+#include "paf_decls.h"
+#endif
 
 #if FW_VERSION >= 271 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_11E928", func_0011DA28);

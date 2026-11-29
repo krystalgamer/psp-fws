@@ -1366,7 +1366,7 @@
   "Class_0005CE98": "#ifdef __cplusplus\n/* vtable _ZTV14Class_0005CE98 is data (vptr = label - 8 + 8) */\nclass Class_0005CE98 {\npublic:\n    virtual ~Class_0005CE98();\n};\n#endif",
   "Class_0005CF08": "#ifdef __cplusplus\n/* vtable _ZTV14Class_0005CF08 is data (vptr = label - 8 + 8) */\nclass Class_0005CF08 : public Class_0005DFF8 {\npublic:\n    virtual ~Class_0005CF08();\n};\n#endif",
   "Class_0005CF20": "#ifdef __cplusplus\n/* dtor still asm/m2c (not trivial) */\nclass Class_0005CF20 {\npublic:\n    virtual ~Class_0005CF20();\n};\n#endif",
-  "Class_0005CF48": "#ifdef __cplusplus\n/* dtor still asm/m2c (not trivial) */\nclass Class_0005CF48 {\npublic:\n    virtual ~Class_0005CF48();\n};\n#endif",
+  "Class_0005CF48": "#ifdef __cplusplus\n/* vtable _ZTV14Class_0005CF48 is data (vptr = label - 8 + 8) */\nclass Class_0005CF48 : public Class_0005CF20 {\npublic:\n    virtual ~Class_0005CF48();\n};\n#endif",
   "Class_0005D138": "#ifdef __cplusplus\n/* vtable _ZTV14Class_0005D138 is data (vptr = label - 8 + 8) */\nclass Class_0005D138 {\npublic:\n    virtual ~Class_0005D138();\n};\n#endif",
   "Class_0005D138_2": "#ifdef __cplusplus\n/* vtable _ZTV16Class_0005D138_2 is data (vptr = label - 8 + 8) */\nclass Class_0005D138_2 {\npublic:\n    virtual ~Class_0005D138_2();\n};\n#endif",
   "Class_0005DE90": "#ifdef __cplusplus\n/* vtable _ZTV14Class_0005DE90 is data (vptr = label - 8 + 8) */\nclass Class_0005DE90 : public Class_00062E20 {\npublic:\n    virtual ~Class_0005DE90();\n};\n#endif",

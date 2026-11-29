@@ -1,11 +1,10 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "paf_decls.h"
 
-void func_000EF6AC(M2C_UNK **arg0) {
-    *arg0 = &D_0019B058;
-    _ZN3paf8PhWidgetD2Ev((s32) arg0);
-    operator delete((void *) (arg0));
+Class_0019B058::~Class_0019B058() {
 }
 
 #if FW_VERSION >= 270
@@ -61,6 +60,8 @@ s32 paf::PhSpin::WidgetType() {
 INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0019B044);
 
 INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0019B058);
+
+__asm__(".globl _ZTV14Class_0019B058\n_ZTV14Class_0019B058 = D_0019B058 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0019B128);
 
@@ -148,11 +149,11 @@ INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000EFBEC);
 
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000EFF0C);
 
-INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F022C);
+INCLUDE_ASM("nonmatchings/paf_0EF6AC", _ZN14Class_0019B2A8D2Ev);
 
-INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F039C);
+INCLUDE_ASM("nonmatchings/paf_0EF6AC", _ZN14Class_0019B2A8D1Ev);
 
-INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F050C);
+INCLUDE_ASM("nonmatchings/paf_0EF6AC", _ZN14Class_0019B2A8D0Ev);
 
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F0684);
 
@@ -376,9 +377,9 @@ INCLUDE_ASM("nonmatchings/paf_0EF6AC", _ZN3paf6PhText12SetFontStyleERKNS_11PhFon
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", _ZN3paf6PhText15SetShadowRenderEPNS_9PhSRenderE);
 #endif
 
-void func_000F202C(struct Unk_func_000F202C_0 *arg0, s32 arg1, s32 arg2) {
+void func_000F202C(struct Unk_func_000F202C_0 *arg0, s32 arg1, bool arg2) {
     arg0->unk334 = 1;
-    _ZN3paf8PhWidget8SetStyleEib((s32) arg0, arg1, arg2 & 0xFF);
+    ((paf::PhWidget *) ((s32) arg0))->paf::PhWidget::SetStyle((int) (arg1), arg2);
 }
 
 void func_000F2050(struct Unk_func_000F2050_0 *arg0, s32 arg1, s32 arg2) {
@@ -386,10 +387,10 @@ void func_000F2050(struct Unk_func_000F2050_0 *arg0, s32 arg1, s32 arg2) {
     ((paf::PhWidget *) (arg0))->paf::PhWidget::SetStyle((int) (arg1), (int) (arg2));
 }
 
-void func_000F2074(struct Unk_func_000F2074_0 *arg0) {
+void func_000F2074(struct Unk_func_000F2074_0 *arg0, s32 arg1, float farg0) {
     arg0->unk334 = 1;
     arg0->unk335 = 1;
-    _ZN3paf8PhWidget8SetStyleEif((s32) arg0);
+    ((paf::PhWidget *) ((s32) arg0))->paf::PhWidget::SetStyle((int) (arg1), (float) (farg0));
 }
 
 void func_000F209C(struct Unk_func_000F209C_0 *arg0, s32 arg1, s32 arg2) {

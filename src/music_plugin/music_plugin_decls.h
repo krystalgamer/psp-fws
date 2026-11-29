@@ -58,8 +58,8 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* dtor still asm/m2c (not trivial) */
-class Class_0005CF48 {
+/* vtable _ZTV14Class_0005CF48 is data (vptr = label - 8 + 8) */
+class Class_0005CF48 : public Class_0005CF20 {
 public:
     virtual ~Class_0005CF48();
 };

@@ -6075,8 +6075,8 @@ void func_00031F64(s32 arg0, s32 arg1, s32 arg2) {
     ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::SetStyle((int) (arg1), (int) (arg2));
 }
 
-void func_00031F80(s32 arg0) {
-    _ZN3paf9PhSRender8SetStyleEif(arg0 + 8);
+void func_00031F80(s32 arg0, s32 arg1, float farg0) {
+    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::SetStyle((int) (arg1), (float) (farg0));
 }
 
 void func_00031F9C(s32 arg0, s32 arg1, s32 arg2) {

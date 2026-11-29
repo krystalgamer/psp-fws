@@ -1,12 +1,11 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "paf_decls.h"
 
 #if FW_VERSION == 282
-void func_00117408(M2C_UNK **arg0) {
-    *arg0 = &D_0019CEF8;
-    _ZN3paf8PhWidgetD2Ev((s32) arg0);
-    operator delete((void *) (arg0));
+Class_0012EA98::~Class_0012EA98() {
 }
 
 void func_00117440(struct Unk_func_00117440_0 *arg0, s32 arg1) {

@@ -1287,6 +1287,8 @@ void func_00080A1C_v260(void *arg0) {
 #endif
 
 #if FW_VERSION == 271
+INCLUDE_ASM("nonmatchings/music_main_plugin_089BF0", func_000801FC);
+
 INCLUDE_ASM("nonmatchings/music_main_plugin_089BF0", func_00080A58);
 #endif
 

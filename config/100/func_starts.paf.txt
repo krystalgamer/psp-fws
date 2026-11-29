@@ -732,7 +732,6 @@ func_000BF204 = 0x000BF204; // type:func
 func_000BF220 = 0x000BF220; // type:func
 func_000BF280 = 0x000BF280; // type:func
 func_000BF2C4 = 0x000BF2C4; // type:func
-func_000BF3F4 = 0x000BF3F4; // type:func
 func_000BF480 = 0x000BF480; // type:func
 func_000BF4C8 = 0x000BF4C8; // type:func
 func_000BF5DC = 0x000BF5DC; // type:func
