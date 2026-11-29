@@ -78,6 +78,7 @@ public:
 /* vtable _ZTV14Class_0001FFC8 is data (vptr = label - 8 + 8) */
 class Class_0001FFC8 {
 public:
+    Class_0001FFC8();
     Class_0001FFC8(s32 arg1);
     virtual ~Class_0001FFC8();
 };
@@ -87,6 +88,7 @@ public:
 /* vtable _ZTV14Class_0001F790 is data (vptr = label - 8 + 8) */
 class Class_0001F790 : public Class_0001FFC8 {
 public:
+    Class_0001F790(s32 arg1);
     virtual ~Class_0001F790();
 };
 #endif
@@ -432,6 +434,8 @@ s32 Job_isCanceled(s32);
 void _ZN14Class_0001F5F8D0Ev(M2C_UNK **arg0);
 void _ZN14Class_0001F5F8D1Ev(M2C_UNK **arg0);
 void _ZN14Class_0001F5F8D2Ev(M2C_UNK **arg0);
+void _ZN14Class_0001F790C1Ei(s32 arg0, s32 arg1);
+void _ZN14Class_0001F790C2Ei(s32 arg0, s32 arg1);
 void _ZN14Class_0001F790D0Ev(s32 **arg0);
 void _ZN14Class_0001F790D1Ev(M2C_UNK **arg0);
 void _ZN14Class_0001F790D2Ev(M2C_UNK **arg0);
