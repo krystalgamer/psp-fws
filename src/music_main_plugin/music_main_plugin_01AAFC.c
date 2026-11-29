@@ -78,28 +78,22 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_01AAFC", func_00022928);
 INCLUDE_ASM("nonmatchings/music_main_plugin_01AAFC", func_00022968);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_01AAFC", func_00022970);
+#endif
 
+#if FW_VERSION >= 271
 Class_0009E470::Class_0009E470() {
     this->unk4 = 1;
 }
-#endif
-
-#if FW_VERSION == 260
+#else
 Class_0009BC50::Class_0009BC50() {
     this->unk4 = 1;
 }
-#endif
 
-#if FW_VERSION >= 271 && FW_VERSION < 330
-Class_0009E470::Class_0009E470() {
-    this->unk4 = 1;
-}
-#endif
-
-#if FW_VERSION == 260
 Class_0009BC50::~Class_0009BC50() {
 }
-#else
+#endif
+
+#if FW_VERSION >= 271
 Class_0009E470::~Class_0009E470() {
 }
 #endif
