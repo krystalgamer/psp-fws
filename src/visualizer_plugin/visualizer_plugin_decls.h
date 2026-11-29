@@ -33,6 +33,14 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV14Class_0000CE40 is data (vptr = label - 8 + 8) */
+class Class_0000CE40 : public paf::PhWidget {
+public:
+    virtual ~Class_0000CE40();
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_0000CEB0 is data (vptr = label - 8 + 8) */
 class Class_0000CEB0 {
 public:
@@ -315,6 +323,7 @@ struct Unk_vt_func_00001CB8_arg0 {
 };
 
 #ifndef __cplusplus
+typedef struct Class_0000CE40 Class_0000CE40;
 typedef struct Class_0000CEB0 Class_0000CEB0;
 typedef struct Class_0000CFD8 Class_0000CFD8;
 typedef struct Class_0000D908 Class_0000D908;
@@ -323,6 +332,9 @@ typedef struct Class_0000D970 Class_0000D970;
 typedef struct Class_0000DA28 Class_0000DA28;
 typedef struct PhHandler PhHandler;
 typedef struct PhSRender PhSRender;
+struct Class_0000CE40 {
+    void *vptr;
+};
 struct Class_0000CEB0 {
     void *vptr;
     s32 unk4;
@@ -376,6 +388,8 @@ extern void *D_0000E25C;
 extern M2C_UNK D_0000E260;
 extern s32 D_0000F268;
 
+void _ZN14Class_0000CE40D0Ev(void **arg0);
+void _ZN14Class_0000CE40D1Ev(void **arg0);
 void _ZN14Class_0000CEB0C1Eii(void *arg0, s32 arg1, s32 arg2);
 void _ZN14Class_0000CEB0C2Eii(void *arg0, s32 arg1, s32 arg2);
 void _ZN14Class_0000CEB0D0Ev(struct Unk_func_00000674_0 *arg0);
