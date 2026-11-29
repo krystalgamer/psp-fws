@@ -33,6 +33,9 @@ public:
 /* vtable _ZTV14Class_0000AAB8 is data (vptr = label - 8 + 8) */
 class Class_0000AAB8 {
 public:
+    s32 unk4;
+    s32 unk8;
+    Class_0000AAB8(s32 arg1, s32 arg2);
     virtual ~Class_0000AAB8();
 };
 #endif
@@ -222,6 +225,8 @@ typedef struct Class_0002C078 Class_0002C078;
 typedef struct PhMenuList PhMenuList;
 struct Class_0000AAB8 {
     void *vptr;
+    s32 unk4;
+    s32 unk8;
 };
 struct Class_0000B538 {
     void *vptr;
@@ -307,6 +312,8 @@ extern M2C_UNK func_0001C3A4;
 M2C_UNK Job_Cancel2(M2C_UNK, s32);
 M2C_UNK Job_Start(M2C_UNK, void (*)(void *), void *, M2C_UNK, M2C_UNK, M2C_UNK *);
 s32 Job_isCanceled(s32);
+void _ZN14Class_0000AAB8C1Eii(struct Unk_func_00000628_0 *arg0, s32 arg1, s32 arg2);
+void _ZN14Class_0000AAB8C2Eii(struct Unk_func_00000610_0 *arg0, s32 arg1, s32 arg2);
 void _ZN14Class_0000AAB8D0Ev(M2C_UNK **arg0);
 void _ZN14Class_0000AAB8D1Ev(M2C_UNK **arg0);
 void _ZN14Class_0000AAB8D2Ev(M2C_UNK **arg0);
