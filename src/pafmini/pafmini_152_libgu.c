@@ -1288,5 +1288,9 @@ INCLUDE_ASM("nonmatchings/pafmini_152_libgu", sceGumLoadMatrix);
 
 INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000E5CD4);
 
-INCLUDE_ASM("nonmatchings/pafmini_152_libgu", sceGumDrawArray);
+void sceGumDrawArray(int prim, int vtype, int count, const void *indices, const void *vertices)
+{
+	__checkUpdate();
+	func_000F4FCC(prim, vtype, count, indices, vertices);
+}
 #endif

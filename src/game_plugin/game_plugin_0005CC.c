@@ -423,14 +423,10 @@ INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000758);
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000A14);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 102 && FW_VERSION < 271
 void func_00000BC8(void) {
     func_00008120(&D_0001157C);
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000BC8);
 #endif
 
 #if FW_VERSION == 103
@@ -966,7 +962,25 @@ INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00002104);
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00002034);
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 250
+#if FW_VERSION >= 102 && FW_VERSION < 150
+void func_00002640(s32 arg0) {
+    s32 temp_s1;
+
+    if (func_00002B38() == 0) {
+        if (D_00011DB0 == 0) {
+
+        } else {
+            ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(2);
+            temp_s1 = D_00011CA0;
+            ((paf::View *) (temp_s1))->paf::View::PageOpen((char const*) ((s32) &D_00011980), 0, 0);
+            ((paf::View *) (temp_s1))->paf::View::PageActivate((char const*) ((s32) &D_00011980));
+            InputDevice_PspPad_Unlock();
+        }
+    }
+}
+#endif
+
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00002640);
 #endif
 
@@ -1122,7 +1136,15 @@ void func_00002A98(s32 arg0, void *arg1) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00002A98);
+void func_00002A98(s32 arg0, void *arg1) {
+    if (D_00011DA0 == 0) {
+        if (M2C_FIELD(arg1, u16 *, 4) == 0x401) {
+            if (M2C_FIELD(arg1, s32 *, 0xC) == 0) {
+                func_00002A60(arg0, (s32) &func_00002918, 0);
+            }
+        }
+    }
+}
 #endif
 
 #if FW_VERSION == 100

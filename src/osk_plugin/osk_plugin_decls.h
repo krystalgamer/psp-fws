@@ -218,6 +218,7 @@ extern void *D_0000F148;
 extern s8 D_0000F156;
 extern s32 D_0000F164;
 extern s32 D_0000F168;
+extern s8 D_0000F170;
 extern s8 D_0000F2A0;
 extern s8 D_0000F2A8;
 extern s8 D_0000F2A9;
@@ -228,6 +229,7 @@ extern s32 D_0000F360;
 extern M2C_UNK D_0000F364;
 extern s32 D_0000F390;
 extern s32 D_0000F394;
+extern s32 D_0001044C;
 extern M2C_UNK D_00010920;
 extern func_ptr D_00011560[];
 #if FW_VERSION == 100

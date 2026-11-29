@@ -980,16 +980,12 @@ void func_0000C784(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 103 && FW_VERSION < 250
 void func_0000C784(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     func_0000C824(arg0);
     M2C_FIELD(arg0, s32 *, 0xC) = arg3;
     M2C_FIELD(arg0, s32 *, 0x10) = sceVshCommonGui_1A6F3382(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000C784);
 #endif
 
 #if FW_VERSION < 103
@@ -1013,16 +1009,10 @@ s32 func_0000C824(s32 arg0) {
 
 #if FW_VERSION >= 103 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000C824);
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
 void func_0000C860(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x10) = 0;
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000C860);
 #endif
 
 #if FW_VERSION < 103
@@ -1417,16 +1407,16 @@ void func_000157FC(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_000157FC);
-#endif
-
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 271)
+#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 271)
 void func_000157FC(s32 arg0) {
     M2C_FIELD(arg0, s32 *, 0xA34) = 0;
     sce_paf_private_memset(arg0 + 0xA20, 0, 0x10);
     func_00015834(arg0);
 }
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_000157FC);
 #endif
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00015834);
@@ -1439,11 +1429,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00015924);
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0001598C);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000E454);
-#endif
-
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 271)
+#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 271)
 void func_0000E454(void *arg0) {
     s32 temp_v0;
 
@@ -1456,6 +1442,8 @@ void func_0000E454(void *arg0) {
 #endif
 
 #if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000E454);
+
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000EE2C);
 #endif
 
@@ -1475,11 +1463,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0001599C);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_000159B8);
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000E618);
-#endif
-
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 282)
+#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 282)
 void func_0000E618(void *arg0) {
     s32 temp_v0;
 
@@ -1491,6 +1475,10 @@ void func_0000E618(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0xA28) = 0;
     }
 }
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000E618);
 #endif
 
 #if FW_VERSION >= 282

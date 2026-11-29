@@ -1362,15 +1362,13 @@ void _ZN3paf4View6UnloadEPS0_PFvPKcE(s32 arg0, s32 arg1) {
 }
 
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View6UnloadEPKcPFvS2_E);
-
-INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View4FindEPKc);
 #endif
 
-#if FW_VERSION < 282
 void _ZN3paf4View4FindEPKc(s32 arg0) {
     func_00001790((s32) D_000E15A8, arg0);
 }
 
+#if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini", func_00002990);
 #endif
 

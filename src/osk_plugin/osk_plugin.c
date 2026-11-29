@@ -317,7 +317,23 @@ u8 func_0000042C(void) {
 }
 #endif
 
-#if FW_VERSION == 103 || (FW_VERSION >= 260 && FW_VERSION < 282)
+#if FW_VERSION == 103
+void func_000003E4(void) {
+    void *temp_v0;
+
+    if (D_0000F164 != 0) {
+
+    } else {
+        temp_v0 = ((void *) paf::View::Find((char const*) (M2C_FIELD(D_0000F140, s32 *, 0x10))));
+        if (temp_v0 != NULL) {
+            ((paf::View *) (temp_v0))->paf::View::PageActivate((void*) (M2C_FIELD(temp_v0, s32 *, 0x1CC)));
+        }
+        _ZN3paf4View6UnloadEPS0_PFvPKcE((void *) D_0000F140, 0);
+    }
+}
+#endif
+
+#if FW_VERSION >= 260 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000003E4);
 #endif
 
@@ -2512,7 +2528,20 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00004118);
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000048D8);
 #endif
 
-#if FW_VERSION < 150 || (FW_VERSION >= 201 && FW_VERSION < 260)
+#if FW_VERSION == 102
+void func_00004998(void) {
+    D_0000F170 = 0;
+    ((paf::View *) (D_0000F140))->paf::View::PageClose((char const*) (&D_000120FC));
+    ((paf::PhSRender *) (((s32) paf::PhAppear::ShadowRender())))->paf::PhSRender::SetStyle(6, (int) (D_0001044C));
+    if (D_0000F164 != 0) {
+
+    } else {
+        func_000003E4();
+    }
+}
+#endif
+
+#if FW_VERSION == 100 || FW_VERSION == 103 || (FW_VERSION >= 201 && FW_VERSION < 260)
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00004998);
 #endif
 
@@ -3187,13 +3216,13 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00009FF0);
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000A064);
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 282)
 void func_000079F0(void *arg0, s32 arg1) {
     scePaf_D1EE972C(M2C_FIELD(arg0, s32 *, 0x41C), arg1, 0, ((s32) ((paf::PhText *) (M2C_FIELD(arg0, s32 *, 0x41C)))->paf::PhText::GetTextLength()));
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000079F0);
 #endif
 
@@ -3476,14 +3505,14 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_0000ADC4);
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00008408);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 282)
 void func_00008588(void *arg0) {
     ((paf::PhText *) (M2C_FIELD(arg0, s32 *, 0x41C)))->paf::PhText::RemoveAttr((paf::PhTextAttrType) (0), 0, (unsigned int) (((s32) ((paf::PhText *) (M2C_FIELD(arg0, s32 *, 0x41C)))->paf::PhText::GetTextLength())));
     ((paf::PhText *) (M2C_FIELD(arg0, s32 *, 0x41C)))->paf::PhText::RemoveAttr((paf::PhTextAttrType) (1), 0, (unsigned int) (((s32) ((paf::PhText *) (M2C_FIELD(arg0, s32 *, 0x41C)))->paf::PhText::GetTextLength())));
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00008588);
 #endif
 
@@ -3494,13 +3523,13 @@ void func_00008588(void *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 282)
 void func_000085E0(void *arg0) {
     ((paf::PhText *) (M2C_FIELD(arg0, s32 *, 0x41C)))->paf::PhText::EraseText(0, (unsigned int) (((s32) ((paf::PhText *) (M2C_FIELD(arg0, s32 *, 0x41C)))->paf::PhText::GetTextLength())));
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000085E0);
 #endif
 
@@ -3510,7 +3539,7 @@ void func_000085E0(void *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 282)
 s32 func_00008618(void *arg0, s32 arg1) {
     s32 temp_s1;
 
@@ -3524,7 +3553,7 @@ s32 func_00008618(void *arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000B024);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00008618);
 #endif
 

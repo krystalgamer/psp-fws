@@ -2520,7 +2520,19 @@ s32 func_00002AA0(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 103
+s32 func_00002AA0(void) {
+    void *sp0;
+    new ((void *) (&sp0)) vsh::PowerLock(0);
+    D_0001DC54 = func_00002750((s32) "flash0:/kd/usbstor.prx", 0);
+    D_0001DC58 = func_00002750((s32) "flash0:/kd/usbstormgr.prx", 0);
+    D_0001DC5C = func_00002750((s32) "flash0:/kd/usbstorms.prx", 0);
+    D_0001DC60 = func_00002750((s32) "flash0:/kd/usbstorboot.prx", 0);
+    return _ZN3vsh9PowerLockD1Ev(&sp0);
+}
+#endif
+
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/vshmain", func_00002AA0);
 #endif
 
@@ -12498,7 +12510,7 @@ s32 func_00014D78(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 201)
 s32 func_00014D84(s32 arg0) {
     if (arg0 != D_0001AAA0) {
         PhiPostSystemEvent(0x401, arg0, D_0001AAA0);
@@ -12509,7 +12521,7 @@ s32 func_00014D84(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/vshmain", func_00014D84);
 #endif
 

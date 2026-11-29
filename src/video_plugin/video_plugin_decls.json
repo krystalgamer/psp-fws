@@ -1325,6 +1325,7 @@
   "Class_00044E20": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00044E20 is data (vptr = label - 8 + 8) */\nclass Class_00044E20 : public Class_00042AE0 {\npublic:\n    virtual ~Class_00044E20();\n};\n#endif",
   "Class_00044E58": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00044E58 is data (vptr = label - 8 + 8) */\nclass Class_00044E58 : public Class_00042AE0 {\npublic:\n    virtual ~Class_00044E58();\n};\n#endif",
   "Class_00045238": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00045238 is data (vptr = label - 8 + 8) */\nclass Class_00045238 {\npublic:\n    Class_00045238(void *arg1);\n    Class_00045238();\n    virtual ~Class_00045238();\n};\n#endif",
+  "PAF_BASE_SIZE": "/* The module's classes start with a paf base object (a secondary base or the class's own fields follow it):\n   0x38 bytes in 1.00, 0x3C from 1.03 on. */\n#if FW_VERSION == 100\n#define PAF_BASE_SIZE 0x38\n#else\n#define PAF_BASE_SIZE 0x3C\n#endif",
   "Unk_func_00000550_temp_v0_2": "struct Unk_func_00000550_temp_v0_2 {\n    u8 pad0[0x8];\n    M2C_UNK (*unk8)(M2C_UNK);\n};",
   "Unk_func_00000B84_temp_v0": "struct Unk_func_00000B84_temp_v0 {\n    u8 pad0[0x4];\n    M2C_UNK (*unk4)(M2C_UNK *, M2C_UNK);\n};",
   "hand_func_000020A0": "typedef void (*func_ptr)(void);"
@@ -1428,6 +1429,7 @@
   "D_00045B90": "extern s32 D_00045B90;",
   "D_00045B94": "extern s32 D_00045B94;",
   "D_00045B98": "extern s32 D_00045B98;",
+  "D_00046018": "extern s32 D_00046018;",
   "D_00046370": "extern s32 D_00046370;",
   "D_00046374": "extern s32 D_00046374;",
   "D_00046378": "extern s32 D_00046378;",
@@ -1436,6 +1438,7 @@
   "D_0004638C": "extern s32 D_0004638C;",
   "D_000463B8": "extern s32 D_000463B8;",
   "D_00047FE0": "extern s32 D_00047FE0;",
+  "D_00048A00": "extern s32 D_00048A00;",
   "D_00048F38": "extern M2C_UNK D_00048F38;",
   "D_00049618": "extern M2C_UNK D_00049618;",
   "D_0004A708": "extern s32 D_0004A708;",

@@ -281,6 +281,14 @@ public:
 };
 #endif
 
+/* The module's classes start with a paf base object (a secondary base or the class's own fields follow it):
+   0x38 bytes in 1.00, 0x3C from 1.03 on. */
+#if FW_VERSION == 100
+#define PAF_BASE_SIZE 0x38
+#else
+#define PAF_BASE_SIZE 0x3C
+#endif
+
 struct Unk_func_00000550_temp_v0_2 {
     u8 pad0[0x8];
     M2C_UNK (*unk8)(M2C_UNK);
@@ -517,6 +525,7 @@ extern s32 D_00045B84;
 extern s32 D_00045B90;
 extern s32 D_00045B94;
 extern s32 D_00045B98;
+extern s32 D_00046018;
 extern s32 D_00046370;
 extern s32 D_00046374;
 extern s32 D_00046378;
@@ -525,6 +534,7 @@ extern s32 D_00046384;
 extern s32 D_0004638C;
 extern s32 D_000463B8;
 extern s32 D_00047FE0;
+extern s32 D_00048A00;
 extern M2C_UNK D_00048F38;
 extern M2C_UNK D_00049618;
 extern s32 D_0004A708;

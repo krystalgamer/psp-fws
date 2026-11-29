@@ -211,6 +211,8 @@
   "D_00006CD0": "extern s32 D_00006CD0;",
   "D_00006CEC": "extern M2C_UNK D_00006CEC;",
   "D_00006CFC": "extern M2C_UNK D_00006CFC;",
+  "D_00006D40": "extern s32 D_00006D40;",
+  "D_00006D48": "extern s32 D_00006D48;",
   "D_00006D9C": "extern s32 D_00006D9C;",
   "D_00006EAC": "extern M2C_UNK D_00006EAC;",
   "D_00006EC4": "extern s32 D_00006EC4;",

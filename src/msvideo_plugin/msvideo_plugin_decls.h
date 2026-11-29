@@ -328,6 +328,14 @@ struct D_00065E24_s {
     s32 unk80;
 };
 
+/* The module's classes start with a paf base object (a secondary base or the class's own fields follow it):
+   0x38 bytes in 1.00, 0x3C from 1.03 on. */
+#if FW_VERSION == 100
+#define PAF_BASE_SIZE 0x38
+#else
+#define PAF_BASE_SIZE 0x3C
+#endif
+
 struct Unk_D_00065E04 {
     u8 pad0[0x2C];
     s32 unk2C;

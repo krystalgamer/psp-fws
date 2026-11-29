@@ -6125,7 +6125,7 @@ void sceGuTexEnvColor(s32 arg0);
 void sceGuTexFilter(s32 arg0, s32 arg1);
 void sceGuTexSync(void);
 void sceGuTexWrap(s32 arg0, s32 arg1);
-void sceGumDrawArray(s32 arg0, s32 arg1, s32 arg2, void *arg3, void *arg4);
+void sceGumDrawArray(int prim, int vtype, int count, const void *indices, const void *vertices);
 void sceGumDrawArrayN(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void sceGumDrawBezier(s32 arg0, s32 arg1, s32 arg2, void *arg3, void *arg4);
 void sceGumDrawSpline(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);

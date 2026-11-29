@@ -731,6 +731,7 @@
   "D_00025100": "extern M2C_UNK D_00025100;",
   "D_0002553E": "extern u8 D_0002553E;",
   "D_0002553F": "extern s8 D_0002553F;",
+  "D_0002672F": "extern s8 D_0002672F;",
   "D_0002E4E4": "extern func_ptr D_0002E4E4[];",
   "D_0002EFC8": "extern s32 D_0002EFC8;",
   "D_0002F000": "extern M2C_UNK D_0002F000;",

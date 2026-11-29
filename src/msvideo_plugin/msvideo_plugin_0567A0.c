@@ -583,23 +583,37 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_00018BB0);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_00018CC4);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_00018D38);
+void func_00018D38(void) {
+    func_00018CC4();
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_00018D54);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_00018DB0);
+void func_00018DB0(void) {
+    func_00018D54();
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_00048EE4);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_00018ECC);
+s32 func_00018ECC(void) {
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_00018ED4);
+s32 func_00018ED4(void) {
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_00018EDC);
+s32 func_00018EDC(void) {
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_00018EE4);
+s32 func_00018EE4(void) {
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_00018EEC);
+s32 func_00018EEC(void) {
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_0004900C);
 

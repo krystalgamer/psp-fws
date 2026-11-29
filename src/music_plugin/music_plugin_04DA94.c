@@ -298,5 +298,7 @@ void func_0004F5F0(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_0004F60C);
+void func_0004F60C(s32 arg0) {
+    func_0004EF08(arg0 - 4);
+}
 #endif

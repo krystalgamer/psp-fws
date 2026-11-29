@@ -164,21 +164,11 @@ void sce_paf_private_mtrim(void) {
 }
 #endif
 
-#if FW_VERSION >= 200 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_14A044", func_000F4B48);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 200
+#if FW_VERSION >= 150 && FW_VERSION < 282
 s32 func_000F4B48(void) {
     return D_001ABCF8;
 }
-#endif
 
-#if FW_VERSION >= 200 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_14A044", func_000F4B54);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 200
 void func_000F4B54(s32 arg0, s32 arg1) {
     if (D_001ABCF8 != 0) {
 
@@ -241,11 +231,7 @@ INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_free2);
 
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_mtrim2);
 
-#if FW_VERSION >= 200 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_14A044", func_000F4EE8);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 200
+#if FW_VERSION >= 150 && FW_VERSION < 282
 void func_000F4EE8(s32 arg0, s32 arg1) {
     if (D_001ABCFC != 0) {
 
@@ -593,11 +579,7 @@ INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_memset);
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_bcopy);
 #endif
 
-#if FW_VERSION >= 200 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/paf_14A044", func_0010AB1C);
-#endif
-
-#if FW_VERSION < 200
+#if FW_VERSION < 250
 void func_0010AB1C(s32 arg0, s32 arg1) {
     sce_paf_private_memmove(arg1, arg0);
 }
@@ -653,17 +635,13 @@ INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_fopen);
 INCLUDE_ASM("nonmatchings/paf_14A044", func_00145D78);
 
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_fflush);
-
-INCLUDE_ASM("nonmatchings/paf_14A044", func_0010AF44);
 #endif
 
-#if FW_VERSION < 200
+#if FW_VERSION < 282
 s32 func_0010AF44(void) {
     return 0;
 }
-#endif
-
-#if FW_VERSION == 282
+#else
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014E6A0);
 
 s32 sce_paf_private_fflush(void) {
@@ -695,11 +673,7 @@ INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_fputc);
 
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_ftell);
 
-#if FW_VERSION >= 200 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_14A044", func_000F65AC);
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 200
+#if FW_VERSION >= 151 && FW_VERSION < 282
 void func_000F65AC(void *arg0) {
     if ((arg0 != NULL) && (M2C_FIELD(arg0, s32 *, 0) != 0) && (M2C_FIELD(arg0, s32 *, 4) >= 0)) {
         M2C_FIELD(arg0, s32 *, 8) = 0;
@@ -791,11 +765,7 @@ s32 sce_paf_private_abs(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 200 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/paf_14A044", func_000F66A0);
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 200
+#if FW_VERSION >= 151 && FW_VERSION < 250
 s32 func_000F66A0(s32 arg0) {
     return __builtin_allegrex_max(arg0, -arg0);
 }
