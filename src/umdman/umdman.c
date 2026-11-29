@@ -8906,8 +8906,25 @@ void func_0000B0E0(void) {
 }
 #endif
 
-#if (FW_VERSION >= 250 && FW_VERSION < 271) || (FW_VERSION >= 300 && FW_VERSION < 310)
+#if (FW_VERSION >= 250 && FW_VERSION < 271) || (FW_VERSION >= 301 && FW_VERSION < 310)
 INCLUDE_ASM("nonmatchings/umdman", func_0000B0E0);
+#endif
+
+#if FW_VERSION == 300
+void func_0000B0E0(void) {
+    s32 temp_s0;
+
+    func_0000AB38();
+    temp_s0 = sceKernelCpuSuspendIntr();
+    sceKernelReleaseSubIntrHandler(4, 0x18);
+    sceKernelReleaseSubIntrHandler(4, 0x1A);
+    sceKernelCpuResumeIntr(temp_s0);
+    func_00009CA8();
+    func_000072E0();
+    sceKernelReleaseIntrHandler(6);
+    sceKernelUnregisterSysEventHandler(&D_00010B80);
+    sceKernelDisableIntr(6);
+}
 #endif
 
 #if FW_VERSION == 201
