@@ -1859,24 +1859,24 @@ void func_00003AC0(void *arg0, s32 arg1) {
     ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageActivate((char const*) (arg1));
 }
 
-void func_00003ADC(void *arg0) {
-    _ZN3paf4View9PageCloseEPKc(M2C_FIELD(arg0, s32 *, 4));
+void func_00003ADC(void *arg0, s32 arg1) {
+    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageClose((char const*) (arg1));
 }
 
-void func_00003AF8(void *arg0) {
-    _ZNK3paf4View8PageRootEPKc(M2C_FIELD(arg0, s32 *, 4));
+void func_00003AF8(void *arg0, s32 arg1) {
+    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageRoot((char const*) (arg1));
 }
 #else
 void func_00005208(struct Unk_func_00005208_0 *arg0, s32 arg1) {
     ((paf::View *) (arg0->unk4))->paf::View::PageActivate((char const*) (arg1));
 }
 
-void func_00005224(struct Unk_func_00005224_0 *arg0) {
-    _ZN3paf4View9PageCloseEPKc(arg0->unk4);
+void func_00005224(struct Unk_func_00005224_0 *arg0, s32 arg1) {
+    ((paf::View *) (arg0->unk4))->paf::View::PageClose((char const*) (arg1));
 }
 
-void func_00005240(struct Unk_func_00005240_0 *arg0) {
-    _ZNK3paf4View8PageRootEPKc(arg0->unk4);
+void func_00005240(struct Unk_func_00005240_0 *arg0, s32 arg1) {
+    ((paf::View *) (arg0->unk4))->paf::View::PageRoot((char const*) (arg1));
 }
 #endif
 
