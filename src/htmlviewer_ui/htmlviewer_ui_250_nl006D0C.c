@@ -5,6 +5,4 @@
 
 #if FW_VERSION == 250
 INCLUDE_ASM("nonmatchings/htmlviewer_ui_250_nl006D0C", memchr);
-
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_250_nl006D0C", memmove);
 #endif

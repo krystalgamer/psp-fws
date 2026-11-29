@@ -5,10 +5,4 @@
 
 #if FW_VERSION == 250
 INCLUDE_ASM("nonmatchings/htmlviewer_ui_250_nl008B70", func_0004D8B4);
-
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_250_nl008B70", func_00058150);
-
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_250_nl008B70", func_0004D940);
-
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_250_nl008B70", fflush);
 #endif
