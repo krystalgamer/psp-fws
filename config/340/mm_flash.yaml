@@ -84,6 +84,16 @@ segments:
       - [0x9D32C, c, mm_flash_09D2AC]
       - [0x9D94C, c, mm_flash_09D8CC]
       - [0x9F148, c, mm_flash_09F0C8]
+      - [0xAA110, c, mm_flash_nl_memset]
+      - [0xAA1C8, c, mm_flash_x0A9E68]
+      - [0xADD38, c, mm_flash_nl_addsub_df]
+      - [0xAE15C, c, mm_flash_nl_mul_df]
+      - [0xAE4D4, c, mm_flash_nl_div_df]
+      - [0xAE6F8, c, mm_flash_x0AE378]
+      - [0xAEB04, c, mm_flash_nl_df_to_si]
+      - [0xAEBD8, c, mm_flash_nl_negate_df]
+      - [0xAEC1C, c, mm_flash_x0AE89C]
+      - [0xB2D98, c, mm_flash_nl_fpcmp_parts_df]
       - { start: 0xB2EFC, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0xB325C, type: prxpad, order: .text }
       - { start: 0xB3260, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
@@ -114,6 +124,8 @@ segments:
       - [0xC3DDC, .rodata, mm_flash_098888]
       - [0xC3E80, .rodata, mm_flash_09B7D4]
       - [0xC3F5C, .rodata, mm_flash_09F0C8]
+      - [0xC4490, .rodata, mm_flash_x0AE89C]
+      - [0xC5554, .rodata, mm_flash_nl_fpcmp_parts_df]
       - { start: 0xC5654, type: prxpad, order: .rodata }
   - name: mm_flash_seg1
     type: code
