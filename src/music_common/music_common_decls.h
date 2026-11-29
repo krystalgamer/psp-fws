@@ -12,6 +12,31 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV14Class_0001EF20 is data (vptr = label - 8 + 8) */
+class Class_0001EF20 {
+public:
+    s32 unk4;
+    virtual ~Class_0001EF20();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0001F298 is data (vptr = label - 8 + 8) */
+class Class_0001F298 {
+public:
+    virtual ~Class_0001F298();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0001F2A8 is data (vptr = label - 8 + 8) */
+class Class_0001F2A8 {
+public:
+    virtual ~Class_0001F2A8();
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_0001F2C8 is data (vptr = label - 8 + 8) */
 class Class_0001F2C8 {
 public:
@@ -37,6 +62,25 @@ class Class_0001FA68 {
 public:
     Class_0001FA68();
     virtual ~Class_0001FA68();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0001FE40 is data (vptr = label - 8 + 8) */
+class Class_0001FE40 {
+public:
+    u8 pad4[0xAF];
+    s8 unkB3;
+    virtual ~Class_0001FE40();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0001FE78 is data (vptr = label - 8 + 8) */
+class Class_0001FE78 {
+public:
+    s32 unk4;
+    virtual ~Class_0001FE78();
 };
 #endif
 
@@ -507,11 +551,26 @@ struct Unk_vt_music_common_3B03E04A_temp_v0 {
 };
 
 #ifndef __cplusplus
+typedef struct Class_0001EF20 Class_0001EF20;
+typedef struct Class_0001F298 Class_0001F298;
+typedef struct Class_0001F2A8 Class_0001F2A8;
 typedef struct Class_0001F2C8 Class_0001F2C8;
 typedef struct Class_0001F980 Class_0001F980;
 typedef struct Class_0001FA68 Class_0001FA68;
+typedef struct Class_0001FE40 Class_0001FE40;
+typedef struct Class_0001FE78 Class_0001FE78;
 typedef struct Class_000202D8 Class_000202D8;
 typedef struct Class_00025320 Class_00025320;
+struct Class_0001EF20 {
+    void *vptr;
+    s32 unk4;
+};
+struct Class_0001F298 {
+    void *vptr;
+};
+struct Class_0001F2A8 {
+    void *vptr;
+};
 struct Class_0001F2C8 {
     void *vptr;
 };
@@ -524,6 +583,15 @@ struct Class_0001F980 {
 };
 struct Class_0001FA68 {
     void *vptr;
+};
+struct Class_0001FE40 {
+    void *vptr;
+    u8 pad4[0xAF];
+    s8 unkB3;
+};
+struct Class_0001FE78 {
+    void *vptr;
+    s32 unk4;
 };
 struct Class_000202D8 {
     void *vptr;
@@ -565,6 +633,15 @@ extern s32 D_00022A00;
 extern s32 D_00025320;
 extern s32 D_00025B94;
 
+void _ZN14Class_0001EF20D0Ev(struct Unk_func_0000471C_0 *arg0);
+void _ZN14Class_0001EF20D1Ev(struct Unk_func_000046F4_0 *arg0);
+void _ZN14Class_0001EF20D2Ev(struct Unk_func_000046CC_0 *arg0);
+void _ZN14Class_0001F298D0Ev(M2C_UNK **arg0);
+void _ZN14Class_0001F298D1Ev(M2C_UNK **arg0);
+void _ZN14Class_0001F298D2Ev(M2C_UNK **arg0);
+void _ZN14Class_0001F2A8D0Ev(M2C_UNK **arg0);
+M2C_UNK _ZN14Class_0001F2A8D1Ev(s32);
+void _ZN14Class_0001F2A8D2Ev(M2C_UNK **arg0);
 void _ZN14Class_0001F2C8D0Ev(M2C_UNK **arg0);
 void _ZN14Class_0001F2C8D2Ev(M2C_UNK **arg0);
 void _ZN14Class_0001F980D0Ev(M2C_UNK **arg0);
@@ -575,6 +652,12 @@ void _ZN14Class_0001FA68C2Ev(M2C_UNK **arg0);
 void _ZN14Class_0001FA68D0Ev(M2C_UNK **arg0);
 void _ZN14Class_0001FA68D1Ev(M2C_UNK **arg0);
 void _ZN14Class_0001FA68D2Ev(M2C_UNK **arg0);
+void _ZN14Class_0001FE40D0Ev(struct Unk_func_00010E50_0 *arg0);
+void _ZN14Class_0001FE40D1Ev(struct Unk_func_00010E00_0 *arg0);
+void _ZN14Class_0001FE40D2Ev(struct Unk_func_00010DB0_0 *arg0);
+void _ZN14Class_0001FE78D0Ev(struct Unk_func_00018338_0 *arg0);
+void _ZN14Class_0001FE78D1Ev(struct Unk_func_00018310_0 *arg0);
+void _ZN14Class_0001FE78D2Ev(struct Unk_func_000182E8_0 *arg0);
 void _ZN14Class_000202D8D0Ev(M2C_UNK **arg0);
 void _ZN14Class_000202D8D1Ev(M2C_UNK **arg0);
 void _ZN14Class_000202D8D2Ev(M2C_UNK **arg0);

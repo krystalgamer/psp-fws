@@ -145,7 +145,7 @@ void func_000045FC(void *arg0) {
     func_00005D08((s32) arg0);
     func_0000640C((s32) arg0);
     M2C_FIELD(arg0, s8 *, 0xAF) = 0;
-    func_000046F4(arg0 + 0x90);
+    _ZN14Class_0001EF20D1Ev(arg0 + 0x90);
 }
 
 void func_00005524(void *arg0) {
@@ -154,7 +154,7 @@ void func_00005524(void *arg0) {
     func_00005D08((s32) arg0);
     func_0000640C((s32) arg0);
     M2C_FIELD(arg0, s8 *, 0xAF) = 0;
-    func_000046F4(arg0 + 0x90);
+    _ZN14Class_0001EF20D1Ev(arg0 + 0x90);
 }
 
 void func_00005574(void *arg0) {
@@ -163,7 +163,7 @@ void func_00005574(void *arg0) {
     func_00005D08((s32) arg0);
     func_0000640C((s32) arg0);
     M2C_FIELD(arg0, s8 *, 0xAF) = 0;
-    func_000046F4(arg0 + 0x90);
+    _ZN14Class_0001EF20D1Ev(arg0 + 0x90);
     operator delete((void *) (arg0));
 }
 
@@ -236,20 +236,8 @@ INCLUDE_ASM("nonmatchings/music_common_0043C0", func_00004694);
 
 INCLUDE_ASM("nonmatchings/music_common_0043C0", func_000046B0);
 
-void func_000046CC(struct Unk_func_000046CC_0 *arg0) {
-    arg0->unk0 = &D_0001EF20;
-    sceKernelDeleteSema(arg0->unk4);
-}
-
-void func_000046F4(struct Unk_func_000046F4_0 *arg0) {
-    arg0->unk0 = &D_0001EF20;
-    sceKernelDeleteSema(arg0->unk4);
-}
-
-void func_0000471C(struct Unk_func_0000471C_0 *arg0) {
-    arg0->unk0 = &D_0001EF20;
-    sceKernelDeleteSema(arg0->unk4);
-    operator delete((void *) (arg0));
+Class_0001EF20::~Class_0001EF20() {
+    sceKernelDeleteSema(this->unk4);
 }
 
 s32 func_00004758(s32 arg0) {
@@ -404,6 +392,8 @@ INCLUDE_RODATA("nonmatchings/music_common_0043C0", D_0001EF10);
 #endif
 
 INCLUDE_RODATA("nonmatchings/music_common_0043C0", D_0001EF20);
+
+__asm__(".globl _ZTV14Class_0001EF20\n_ZTV14Class_0001EF20 = D_0001EF20 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/music_common_0043C0", D_0001EF28);
 
