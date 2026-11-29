@@ -33,6 +33,12 @@ public:
     int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
 };
 }
+extern "C++" {
+namespace vsh {
+    RetByValue SetButtonNavigationString_Back(wchar_t const*);
+    RetByValue SetButtonNavigationString_Enter(wchar_t const*);
+}
+}
 #endif
 
 #ifdef __cplusplus
@@ -335,8 +341,6 @@ void _ZN14Class_0002C078D1Ev(M2C_UNK **arg0);
 void _ZN14Class_0002C078D2Ev(M2C_UNK **arg0);
 M2C_UNK _ZN3paf4View12SetInterfaceEiPv(s32, M2C_UNK, M2C_UNK *);
 M2C_UNK _ZN3paf4View15SetEventHandlerEPKNS_18EventFunctionEntryE(s32, M2C_UNK *);
-M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
-M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);
 M2C_UNK func_00000000(...);
 void func_00000164(void);
 void func_000001C4(void);

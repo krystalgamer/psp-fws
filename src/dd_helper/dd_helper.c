@@ -100,10 +100,10 @@ INCLUDE_RODATA("nonmatchings/dd_helper", D_00012CF8);
 #if FW_VERSION == 280
 void func_000001C4(void) {
     void *sp0;
-    _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, ((s32) vsh::GetString_Enter()));
+    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter()))));
     func_0000085C((s32) &D_0000B62C, &sp0);
     func_0000082C(&sp0);
-    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, ((s32) vsh::GetString_Back()));
+    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back()))));
     func_0000085C((s32) &D_0000B638, &sp0);
     func_0000082C(&sp0);
 }
@@ -116,10 +116,10 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_000001C4);
 #if FW_VERSION == 282
 void func_000001C4(void) {
     void *sp0;
-    _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, ((s32) vsh::GetString_Enter()));
+    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter()))));
     func_0000085C((s32) &D_0000B61C, &sp0);
     func_0000082C(&sp0);
-    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, ((s32) vsh::GetString_Back()));
+    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back()))));
     func_0000085C((s32) &D_0000B628, &sp0);
     func_0000082C(&sp0);
 }
@@ -4758,10 +4758,10 @@ void func_0001E774(M2C_UNK **arg0) {
 s32 func_0001E79C(void) {
     void *sp0;
     func_0001EBE8((s32) &D_0002D9A4);
-    _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, ((s32) vsh::GetString_Enter()));
+    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter()))));
     func_0000085C((s32) &D_0002DCB4, &sp0);
     func_0000082C(&sp0);
-    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, ((s32) vsh::GetString_Back()));
+    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back()))));
     func_0000085C((s32) &D_0002DCC0, &sp0);
     return func_0000082C(&sp0);
 }
