@@ -1779,11 +1779,7 @@ void func_0005A5B4(M2C_UNK **arg0, M2C_UNK *arg1) {
 }
 #endif
 
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005A5F4);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION < 282
 void func_0005A5F4(M2C_UNK **arg0, M2C_UNK *arg1) {
     M2C_UNK *temp_a2;
     M2C_UNK *temp_v0;
@@ -1807,9 +1803,7 @@ void func_0005A5F4(M2C_UNK **arg0, M2C_UNK *arg1) {
     }
     M2C_FIELD(temp_v1, M2C_UNK **, 0) = temp_a2;
 }
-#endif
-
-#if FW_VERSION == 282
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00042244);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000423B4);

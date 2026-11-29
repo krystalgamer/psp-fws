@@ -128,7 +128,9 @@ void _ZN3paf7PhXmBar19GetFocusedItemIndexEi(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf7PhXmBar7CloseUpEiibbff);
+void _ZN3paf7PhXmBar7CloseUpEiibbff(void) {
+
+}
 
 void _ZN3paf7PhXmBar8CloseOffEiiff(void) {
 
