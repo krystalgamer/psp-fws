@@ -93,7 +93,6 @@ extern s8 D_00004894;
 extern M2C_UNK D_0000495C;
 extern s32 D_000049C0;
 
-M2C_UNK _ZNK3paf4View8PageRootEPKc(s32);
 M2C_UNK func_00000000(...);
 M2C_UNK func_0000015C(...);
 s32 func_000001FC(void);
@@ -132,7 +131,7 @@ s32 func_000025B8(struct Unk_func_000025B8_0 *arg0);
 void func_000025C0(void *arg0, s32 arg1);
 void func_000025E4(struct Unk_func_000025E4_0 *arg0, s32 arg1);
 void func_00002600(struct Unk_func_00002600_0 *arg0, s32 arg1);
-void func_0000261C(struct Unk_func_0000261C_0 *arg0);
+void func_0000261C(struct Unk_func_0000261C_0 *arg0, s32 arg1);
 void func_00002638(M2C_UNK **arg0);
 void func_00002660(M2C_UNK **arg0);
 s32 func_00002C9C(void);
