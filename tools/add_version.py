@@ -1174,6 +1174,10 @@ def once(retrying=False):
                 # shared INCLUDE_RODATA whose label NEW's split migrated into an asm function: keep it unmigrated
                 gone = set(re.findall(r"can't open nonmatchings/\w+/(\w+)\.s for reading", outp))
                 if gone:
+                    for g in sorted(gone):
+                        hits = [str(p_.relative_to(ROOT)) for p_ in (ROOT / "tmp/asm" / new / mod).rglob("*.s")
+                                if re.search(rf"^dlabel {rev.get(g, g)}$", p_.read_text(), re.M)]
+                        print(f"    missing {g} (NEW {rev.get(g, g)}): dlabel in {hits[:3]}")
                     raise Unmigrate({rev.get(g, g) for g in gone})
                 raise RuntimeError(f"{new} mismatch outside shared C functions:\n{outp[-800:]}")
             for n in bad:
