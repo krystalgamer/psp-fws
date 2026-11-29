@@ -363,9 +363,9 @@ void func_00000320(s32 arg0) {
 
     func_00005364()->unk84 = 0;
     func_00000F5C();
-    _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, ((s32) vsh::GetString_Enter()));
+    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter()))));
     func_000036EC(&sp0);
-    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, ((s32) vsh::GetString_Cancel()));
+    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Cancel()))));
     func_000036EC(&sp0);
     vsh::ShowButtonNavigation_Back((bool) 1);
     vsh::BusyIcon_Inc();
@@ -420,9 +420,9 @@ void func_0000086C(s32 arg0) {
 
     func_00005364()->unk84 = 0;
     func_00001714();
-    _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, ((s32) vsh::GetString_Enter()));
+    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter()))));
     func_000036EC(&sp0);
-    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, ((s32) vsh::GetString_Cancel()));
+    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Cancel()))));
     func_000036EC(&sp0);
     vsh::ShowButtonNavigation_Back((bool) 1);
     vsh::BusyIcon_Inc();
@@ -439,9 +439,9 @@ void func_0000086C(s32 arg0) {
 
     func_00005364()->unk84 = 0;
     func_00001714();
-    _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, ((s32) vsh::GetString_Enter()));
+    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter()))));
     func_000036EC(&sp0);
-    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, ((s32) vsh::GetString_Cancel()));
+    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Cancel()))));
     func_000036EC(&sp0);
     vsh::ShowButtonNavigation_Back((bool) 1);
     vsh::BusyIcon_Inc();
