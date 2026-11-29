@@ -193,6 +193,7 @@ public:
 /* vtable _ZTV14Class_0005E7C8 is data (vptr = label - 8 + 8) */
 class Class_0005E7C8 : public Class_0005E798 {
 public:
+    Class_0005E7C8();
     virtual ~Class_0005E7C8();
 };
 #endif
@@ -218,6 +219,7 @@ public:
 /* vtable _ZTV14Class_0005F800 is data (vptr = label - 8 + 8) */
 class Class_0005F800 : public Class_0005E718 {
 public:
+    Class_0005F800();
     virtual ~Class_0005F800();
 };
 #endif
@@ -226,6 +228,7 @@ public:
 /* vtable _ZTV14Class_0005F7C8 is data (vptr = label - 8 + 8) */
 class Class_0005F7C8 : public Class_0005F800 {
 public:
+    Class_0005F7C8();
     virtual ~Class_0005F7C8();
 };
 #endif
@@ -1974,6 +1977,7 @@ s32 _ZN14Class_0005E798C2Ev(void);
 void _ZN14Class_0005E798D0Ev(s32 **arg0);
 void _ZN14Class_0005E798D1Ev(s32 **arg0);
 s32 _ZN14Class_0005E798D2Ev(s32);
+void _ZN14Class_0005E7C8C1Ev(void *arg0);
 void _ZN14Class_0005E7C8D0Ev(s32 **arg0);
 void _ZN14Class_0005E7C8D1Ev(s32 **arg0);
 void _ZN14Class_0005E7C8D2Ev(s32 **arg0);
@@ -1985,9 +1989,11 @@ void _ZN14Class_0005F628C2Ev(void *arg0);
 void _ZN14Class_0005F628D0Ev(s32 **arg0);
 void _ZN14Class_0005F628D1Ev(M2C_UNK **arg0);
 s32 _ZN14Class_0005F628D2Ev(void);
+void _ZN14Class_0005F7C8C1Ev(void *arg0);
 void _ZN14Class_0005F7C8D0Ev(s32 **arg0);
 void _ZN14Class_0005F7C8D1Ev(s32 **arg0);
 void _ZN14Class_0005F7C8D2Ev(s32 **arg0);
+s32 _ZN14Class_0005F800C2Ev(void);
 void _ZN14Class_0005F800D0Ev(s32 **arg0);
 void _ZN14Class_0005F800D1Ev(s32 **arg0);
 s32 _ZN14Class_0005F800D2Ev(s32);
