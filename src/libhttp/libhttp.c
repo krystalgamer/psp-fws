@@ -4110,7 +4110,9 @@ INCLUDE_ASM("nonmatchings/libhttp", sceHttpsGetCaList);
 #endif
 
 #if FW_VERSION == 271
-INCLUDE_ASM("nonmatchings/libhttp", func_00009A80);
+s32 func_00009A80(void) {
+    return D_0001A334;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
