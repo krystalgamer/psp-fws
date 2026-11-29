@@ -598,7 +598,7 @@ void func_000133D4(void);
 void func_000134BC(void);
 void func_000134DC(void);
 s32 func_000135C4(u32 mask, s32 on);
-void func_000135F0(void);
+s32 func_000135F0(void);
 void func_00013610(void);
 void func_00013630(void);
 void func_00013650(void);

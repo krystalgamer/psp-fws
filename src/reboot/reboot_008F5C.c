@@ -1031,7 +1031,17 @@ s32 func_000119F0(void) {
     return 0;
 }
 
+#if FW_VERSION == 100
+s32 sceNandResume(void) {
+    func_000134BC();
+    func_000135F0();
+    *(volatile u32 *)0xBD101038 = 0x303;
+    *(volatile u32 *)0xBD101004 |= 0x80;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/reboot_008F5C", sceNandResume);
+#endif
 
 #if FW_VERSION == 100
 s32 sceNandSetWriteProtect(s32 protect) {

@@ -169,8 +169,8 @@ s32 func_000135C4(u32 mask, s32 on) {
 INCLUDE_ASM("nonmatchings/reboot_012C04", func_000135C4);
 #endif
 
-void func_000135F0(void) {
-    func_00013AAC(2, 1);
+s32 func_000135F0(void) {
+    return func_00013AAC(2, 1);
 }
 
 void func_00013610(void) {
