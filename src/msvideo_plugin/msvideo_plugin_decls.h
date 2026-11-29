@@ -335,6 +335,13 @@ struct D_00065E24_s {
 #define LAYOUT_103_M200 0
 #endif
 
+/* class layouts: fields moved by -4 bytes from FW 103 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 103
+#define LAYOUT_103_M4 (-4)
+#else
+#define LAYOUT_103_M4 0
+#endif
+
 /* class layouts: fields moved by -48 bytes from FW 103 on (per-function offsets; classes not identified) */
 #if FW_VERSION >= 103
 #define LAYOUT_103_M48 (-48)
@@ -361,6 +368,20 @@ struct D_00065E24_s {
 #define LAYOUT_103_P56 (56)
 #else
 #define LAYOUT_103_P56 0
+#endif
+
+/* class layouts: fields moved by 8 bytes from FW 103 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 103
+#define LAYOUT_103_P8 (8)
+#else
+#define LAYOUT_103_P8 0
+#endif
+
+/* class layouts: fields moved by 88 bytes from FW 103 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 103
+#define LAYOUT_103_P88 (88)
+#else
+#define LAYOUT_103_P88 0
 #endif
 
 /* class layouts: fields moved by 4 bytes from FW 150 on (per-function offsets; classes not identified) */

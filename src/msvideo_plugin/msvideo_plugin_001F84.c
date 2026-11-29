@@ -171,18 +171,14 @@ void func_00003868(void) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00003880);
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_000030BC);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_000030BC(void *arg0, s32 *arg1) {
     s32 temp_a0;
     s32 var_v1;
 
     var_v1 = 0;
     if (arg1 != NULL) {
-        temp_a0 = M2C_FIELD(arg0, s32 *, 0x450);
+        temp_a0 = M2C_FIELD(arg0, s32 *, (0x450 + LAYOUT_103_P8));
         if (temp_a0 != -1) {
             *arg1 = temp_a0;
             var_v1 = 1;

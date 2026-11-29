@@ -54,7 +54,9 @@ s32 func_00005730(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00005730);
+s32 func_00005730(s32 arg0, s32 arg1) {
+    return sce_paf_private_strcmp(arg1, arg0 + 0x58) == 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -1441,9 +1443,37 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000AD88);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000B608);
 #endif
 
-#if FW_VERSION == 103 || (FW_VERSION >= 250 && FW_VERSION < 280)
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000B6AC);
+#if FW_VERSION == 103
+void func_0000B6AC(struct Unk_func_0000B6AC_0 *arg0) {
+    s32 temp_v0;
 
+    temp_v0 = M2C_FIELD(arg0, s32 *, 0x1A8);
+    if (temp_v0 == 0) {
+
+    } else {
+        func_00020360(temp_v0);
+    }
+}
+#endif
+
+#if FW_VERSION >= 250 && FW_VERSION < 280
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000B6AC);
+#endif
+
+#if FW_VERSION == 103
+void func_0000B6DC(struct Unk_func_0000B6DC_0 *arg0) {
+    s32 temp_v0;
+
+    temp_v0 = M2C_FIELD(arg0, s32 *, 0x1A8);
+    if (temp_v0 == 0) {
+
+    } else {
+        func_000203F4(temp_v0);
+    }
+}
+#endif
+
+#if FW_VERSION >= 250 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000B6DC);
 #endif
 
@@ -2620,9 +2650,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000F82C);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000F9D4);
 
-#if FW_VERSION >= 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000FB04);
-#else
+#if FW_VERSION < 201
 void func_0000FB04(s32 arg0, void *arg1) {
     s32 temp_a0;
     s32 temp_v0;
@@ -2635,20 +2663,22 @@ void func_0000FB04(s32 arg0, void *arg1) {
             temp_v0 = func_00004B24(temp_a0);
             if (temp_v0 != temp_s0) {
                 if (temp_v0 == 5) {
-                    M2C_FIELD(D_000663F8, s8 *, 0x38) = 1;
+                    M2C_FIELD(D_000663F8, s8 *, (0x38 + LAYOUT_103_M4)) = 1;
                 }
             } else {
-                M2C_FIELD(D_000663F8, s8 *, 0x36) = 1;
+                M2C_FIELD(D_000663F8, s8 *, (0x36 + LAYOUT_103_M4)) = 1;
             }
             break;
         case 3:
             if (func_00004B24(temp_a0) == temp_s0) {
-                M2C_FIELD(D_000663F8, s8 *, 0x37) = 1;
+                M2C_FIELD(D_000663F8, s8 *, (0x37 + LAYOUT_103_M4)) = 1;
             }
             break;
         }
     }
 }
+#else
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000FB04);
 #endif
 
 #if FW_VERSION == 103

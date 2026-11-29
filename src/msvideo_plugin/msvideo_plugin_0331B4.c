@@ -764,17 +764,15 @@ s32 func_00035F08(struct Unk_func_00035F08_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00035F10);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00035F10(s32 arg0) {
-    return M2C_FIELD(arg0, s32 *, 8);
+    return M2C_FIELD(arg0, s32 *, (8 + LAYOUT_103_P88));
 }
 #endif
 
 #if FW_VERSION == 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00035F10);
+
 s32 func_00035F18(struct Unk_func_00035F18_0 *arg0) {
     return arg0->unk7C;
 }
