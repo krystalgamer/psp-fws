@@ -41,7 +41,7 @@ void func_0001872C(s32 **arg0) {
     operator delete((void *) (arg0));
 }
 
-#if FW_VERSION == 250
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00020B1C);
 #endif
 

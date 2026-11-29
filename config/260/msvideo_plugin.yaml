@@ -15,6 +15,7 @@ options:
   cache_path: tmp/build/260/.splat_cache.msvideo_plugin
   symbol_addrs_path:
     - config/260/symbol_addrs.msvideo_plugin.txt
+    - config/260/func_starts.msvideo_plugin.txt
     - tmp/build/260/prx_syms.msvideo_plugin.txt
   reloc_addrs_path: [tmp/build/260/reloc_addrs.msvideo_plugin.txt]
   asset_path: tmp/assets/260/msvideo_plugin
@@ -53,7 +54,24 @@ segments:
     vram: 0x0
     subsegments:
       - { start: 0x80, type: asm, name: init, linker_section: .init }
-      - [0xA4, asm, msvideo_plugin]
+      - [0xA4, c, msvideo_plugin]
+      - [0x20F4, c, msvideo_plugin_001F84]
+      - [0x55D4, c, msvideo_plugin_00522C]
+      - [0x20214, c, msvideo_plugin_00013558]
+      - [0x20B38, c, msvideo_plugin_00018700]
+      - [0x20BB4, c, msvideo_plugin_030680]
+      - [0x20BC4, c, msvideo_plugin_037A18]
+      - [0x21320, c, msvideo_plugin_038F84]
+      - [0x22B84, c, msvideo_plugin_03A47C]
+      - [0x23980, c, msvideo_plugin_03AF58]
+      - [0x23F40, c, msvideo_plugin_03B4CC]
+      - [0x2AC9C, c, msvideo_plugin_041CE8]
+      - [0x2B414, c, msvideo_plugin_042460]
+      - [0x451BC, c, msvideo_plugin_056504]
+      - [0x45458, c, msvideo_plugin_0567A0]
+      - [0x4C7D8, c, msvideo_plugin_05AE90]
+      - [0x4D1BC, c, msvideo_plugin_05B564]
+      - [0x749A0, c, msvideo_plugin_crtend]
       - { start: 0x76544, type: asm, name: fini, linker_section: .fini }
       - { start: 0x76560, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x77030, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
@@ -71,7 +89,14 @@ segments:
       - { start: 0x77C2C, type: rodata, name: jcr, linker_section: .jcr }
       - { start: 0x77C30, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - { start: 0x77C94, type: prxpad, order: .rodata }
-      - [0x77C98, rodata, msvideo_plugin]
+      - [0x77C98, .rodata, msvideo_plugin]
+      - [0x780EC, .rodata, msvideo_plugin_001F84]
+      - [0x783C0, .rodata, msvideo_plugin_00522C]
+      - [0x7A6E4, .rodata, msvideo_plugin_042460]
+      - [0x7A738, .rodata, msvideo_plugin_0567A0]
+      - [0x7B170, .rodata, msvideo_plugin_05AE90]
+      - [0x7B1E8, .rodata, msvideo_plugin_05B564]
+      - [0x7CE70, .rodata, msvideo_plugin_crtend]
       - { start: 0x7CF90, type: prxpad, order: .rodata }
   - name: msvideo_plugin_seg1
     type: code

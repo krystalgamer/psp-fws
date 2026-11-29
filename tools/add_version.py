@@ -452,7 +452,7 @@ def main():
         print("gave up after un-migrating rodata 4 times")
         sys.exit(1)
     except SystemExit as e:
-        if e.code and orig is not None:
+        if e.code and orig is not None and "--keep" not in sys.argv:
             symf.write_text(orig)
         raise
 
@@ -667,6 +667,8 @@ def once(retrying=False):
         vlabels = set()
         for p in (ROOT / "tmp/asm" / new / mod).rglob("*.s"):
             vlabels.update(AUTO.findall(p.read_text()))
+        # only names that label something in NEW (a name in the text may be a REF name for another address)
+        vlabels = {n for n in vlabels if n in roms and roms[n][1] == int(n[-8:], 16)}
         # addresses NEW's symbol file already names (exports/NIDs): an auto label there is that symbol
         named_at = {int(a, 16) for n, a in re.findall(r"^\s*(\w+)\s*=\s*0x([0-9A-Fa-f]+)\s*;", sym0, re.M)
                     if not AUTO.fullmatch(n)}
@@ -883,12 +885,52 @@ def once(retrying=False):
             have_syms = {s_.name for s_ in _E(open(elfp, "rb")).get_section_by_name(".symtab").iter_symbols()}
             symt_ = (symf.read_text() if symf.exists() else "") + (pinf.read_text() if pinf.exists() else "")
             fn = set(re.findall(r"(?m)^(\w+)\s*=\s*0x[0-9A-Fa-f]+;[^\n]*type:func", symt_)) | {n for n, _, _, k in N if k == "func"}
-            cand = [(v, k) for k, v in expected_new().items() if v < mv and k in fn]
+            exp = expected_new()
+            built_addrs = {v for k, v in exp.items() if k in have_syms}
+            cand = [(v, k) for k, v in exp.items() if v < mv and k in fn]
             if not cand:
                 return None
             v, k = max(cand)
-            return k if k not in have_syms else None
+            # another name for the same address is built: an alias, not a missing function
+            return k if k not in have_syms and v not in built_addrs else None
+        def relocate_intruder():
+            """A NEW-only asm entry built at the first displaced address but expected later (placed out of order by
+            the alignment): move it after the function NEW has before it. True if moved."""
+            elfp = ROOT / "tmp/build" / new / f"{mod}.elf"
+            if not elfp.exists():
+                return False
+            mv = first_displaced_new()
+            if mv is None:
+                return False
+            from elftools.elf.elffile import ELFFile as _E
+            elf = _E(open(elfp, "rb"))
+            shndx = next(i for i, s_ in enumerate(elf.iter_sections()) if s_.name == f".{mod}")
+            built_at = {s_.name: s_["st_value"] for s_ in elf.get_section_by_name(".symtab").iter_symbols() if s_["st_shndx"] == shndx}
+            exp = expected_new()
+            intr = [n_ for n_, v_ in built_at.items() if v_ == mv and exp.get(n_, mv) > mv]
+            moved_any = False
+            for x in intr:
+                prevs = sorted((v_, n_) for n_, v_ in exp.items() if v_ < exp[x] and n_ in built_at and n_ != x)
+                for cf in cfiles:
+                    ents = FM.parse(cf.read_text(), S2)
+                    idx = [i for i, e in enumerate(ents) if e.kind == "asm" and e.name == x and e.vers == NV]
+                    if not idx:
+                        continue
+                    ent = ents.pop(idx[0])
+                    names = {e.name for e in ents if nv in e.vers and e.kind in ("asm", "cfunc")}
+                    anchor = next((n_ for _, n_ in reversed(prevs) if n_ in names), None)
+                    if anchor is None:
+                        break
+                    j = max(i for i, e in enumerate(ents) if nv in e.vers and e.kind in ("asm", "cfunc") and e.name == anchor)
+                    ents.insert(j + 1, ent)
+                    cf.write_text(FM.emit(FM.dedupe(ents), S2))
+                    print(f"  {x}: moved after {anchor} in {new}")
+                    moved_any = True
+                    break
+            return moved_any
+
         placed_f = []  # (vram, name) of functions placed for undefined references
+        no_place = set()
         for rnd in range(200):
             run("rm", "-rf", f"tmp/asm/{new}/{mod}", f"tmp/build/{new}/src/{mod}")
             run("make", "split", f"VERSION={new}", f"MODULE={mod}", check=True)
@@ -927,10 +969,48 @@ def once(retrying=False):
             undef = {x for x in undef if not re.fullmatch(r"(?:D|jtbl)_[0-9A-F]{8}", x)}
             # a jump into a function start NEW's split merged into its predecessor
             undef |= {f"func_{y}" for y in re.findall(r"undefined reference to `\.L([0-9A-F]{8})'", outp)}
+            # a function placed above that NEW also gets from C (C++ symbols the alignment did not see): drop the asm
+            dup_all = set(re.findall(r"multiple definition of `(\w+)'", outp))
+            dup = dup_all & {n_ for _, n_ in placed_f}
+            # NEW's asm entry and a shared C definition of the same symbol: NEW keeps the asm (its position)
+            asm_new = new_asm_names() if dup_all - dup else set()
+            dupc = (dup_all - dup) & asm_new
+            any_hit = False
+            if dupc:
+                for cf in cfiles:
+                    ents = FM.parse(cf.read_text(), S2)
+                    hit = False
+                    for e in ents:
+                        syms_ = CXX_ALL.get((e.name, e.text)) or [alias.get((e.name, e.text), e.name)]
+                        if e.kind == "cfunc" and nv in e.vers and (e.name in dupc or set(syms_) & dupc):
+                            e.vers = e.vers - NV
+                            hit = True
+                    if hit:
+                        cf.write_text(FM.emit(FM.dedupe(ents), S2))
+                        any_hit = True
+            if any_hit:
+                demoted.update(dupc)
+                print(f"  {len(dupc)} C definitions also asm in {new}: C dropped there {sorted(dupc)[:3]}")
+                continue
+            if dup:
+                for cf in cfiles:
+                    ents = FM.parse(cf.read_text(), S2)
+                    keep = [e for e in ents if not (e.kind == "asm" and e.name in dup and e.vers == NV)]
+                    if len(keep) != len(ents):
+                        cf.write_text(FM.emit(FM.dedupe(keep), S2))
+                if pinf.exists():
+                    pinf.write_text("".join(l_ for l_ in pinf.read_text().splitlines(True)
+                                            if not any(re.match(rf"{d_}\s*=", l_) for d_ in dup)))
+                placed_f[:] = [(v_, n_) for v_, n_ in placed_f if n_ not in dup]
+                no_place.update(dup)
+                print(f"  {len(dup)} placed functions are C in {new} too: asm dropped {sorted(dup)[:3]}")
+                continue
             if not undef and "undefined reference" not in outp:
                 miss = missing_before_displacement()
                 if miss:
                     undef = {miss}
+                elif relocate_intruder():
+                    continue
             placed = []
             have = new_asm_names() if undef else set()
             symt = symf.read_text() if symf.exists() else ""
@@ -944,7 +1024,7 @@ def once(retrying=False):
                     return int(x[5:], 16)
                 m = re.search(rf"^{re.escape(x)}\s*=\s*(0x[0-9A-Fa-f]+)", symt, re.M)
                 return int(m[1], 16) if m else -1
-            for x in sorted(undef, key=addr_of):
+            for x in sorted(undef - no_place, key=addr_of):
                 nn = rev.get(x) or x  # seeded REF names are NEW's names too
                 if nn in roms:
                     addr = roms[nn][1]
@@ -974,11 +1054,16 @@ def once(retrying=False):
                                 later = [j for j, f in enumerate(ents) if j > i and nv in f.vers and f.kind in ("asm", "cfunc")]
                                 csegs = re.findall(rf"^\s+- \[0x[0-9A-Fa-f]+, c, (\w+)\]$", ncfg.read_text(), re.M)
                                 nxt = csegs[csegs.index(cf.stem) + 1] if cf.stem in csegs[:-1] else None
-                                if rt and rt != cf.stem and not (not later and nxt == rt and prev in roms):
+                                # REF's TU of x lies after cf, up to NEW's next TU (TUs NEW lacks are skipped)
+                                fits = (rt and nxt and rt in stems and nxt in stems and cf.stem in stems
+                                        and stems.index(cf.stem) < stems.index(rt) <= stems.index(nxt))
+                                base = [n_ for v_, n_ in fvram if v_ <= addr and n_ in roms]
+                                if rt and rt != cf.stem and not (not later and fits and base):
                                     print(f"    {x}: REF TU {rt}, NEW after {prev} in {cf.stem} (next {nxt}, {len(later)} later)")
-                                if not later and rt and nxt == rt and prev in roms:
+                                if not later and fits and base:
+                                    rt = nxt
                                     # REF has it first in the next TU (its rodata is there too): move NEW's boundary
-                                    rom = addr + roms[prev][0] - roms[prev][1]
+                                    rom = addr + roms[base[-1]][0] - roms[base[-1]][1]
                                     ct = ncfg.read_text()
                                     m = re.search(rf"^(\s+- \[)(0x[0-9A-Fa-f]+)(, c, {rt}\])$", ct, re.M)
                                     if m and int(m[2], 16) > rom:

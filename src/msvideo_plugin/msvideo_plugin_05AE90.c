@@ -22,7 +22,7 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_05AE90", D_00065890);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_05AE90", D_000658B0);
 #endif
 
-#if FW_VERSION == 250
+#if FW_VERSION >= 250
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_05AE90", D_0007A028);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05AE90", func_0004BEA4);
