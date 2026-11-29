@@ -937,9 +937,6 @@ s32 func_00010E14(void) {
     return 0x8001B000;
 }
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00010E20);
-#else
 s32 func_00010E20(s32 arg0, s32 arg1, s32 arg2) {
     s32 var_v0;
 
@@ -964,7 +961,6 @@ s32 func_00010E20(s32 arg0, s32 arg1, s32 arg2) {
     }
     return var_v0;
 }
-#endif
 
 s32 func_00010EBC(void) {
     return 0x8001B000;
