@@ -11,7 +11,7 @@ void func_0005ECE0(void) {
     }
 }
 
-#if FW_VERSION == 280
+#if FW_VERSION >= 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_00099538);
 #endif
 
@@ -19,7 +19,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_00099538);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_000953AC);
 #endif
 
-#if FW_VERSION == 280
+#if FW_VERSION >= 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_00099690);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_0009970C);
@@ -33,7 +33,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_00073B04);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_00074078);
 #endif
 
-#if FW_VERSION == 280
+#if FW_VERSION >= 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_0009AE1C);
 #endif
 
@@ -55,7 +55,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_0005F1E0);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_000966EC);
 #endif
 
-#if FW_VERSION == 280
+#if FW_VERSION >= 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_0009B828);
 #endif
 
@@ -65,7 +65,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_0005F804);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_00096998);
 #endif
 
-#if FW_VERSION == 280
+#if FW_VERSION >= 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_0009B9C0);
 #endif
 
@@ -87,7 +87,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_0005F88C);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_00096AFC);
 #endif
 
-#if FW_VERSION == 280
+#if FW_VERSION >= 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_0009BBF8);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_0009BC3C);
@@ -97,7 +97,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_0009BC3C);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_00074F24);
 #endif
 
-#if FW_VERSION == 280
+#if FW_VERSION >= 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_0009BCE8);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_0009BE74);
@@ -119,7 +119,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_0005FCDC);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_0005FDF8);
 #endif
 
-#if FW_VERSION == 280
+#if FW_VERSION >= 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_0009C448);
 #endif
 
@@ -149,7 +149,7 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_crtend", D_00065A80);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_crtend", D_0007BD10);
 #endif
 
-#if FW_VERSION == 280
+#if FW_VERSION >= 280
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_crtend", D_000A6528);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_crtend", D_000A652C);
