@@ -6,25 +6,15 @@
 #if FW_VERSION >= 103
 INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_00030680);
 #else
-void func_00030680(s32 arg0) {
-    func_000244E8(arg0, (s32) &D_00048F28, (s32) &D_00048F34);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00065060;
-    if (func_00030A3C(arg0 + 0x38) != 0) {
-        M2C_FIELD(arg0, s32 *, 0x38) = 0;
+Class_00065060::Class_00065060() : Class_00064400((s32) &D_00048F28, (s32) &D_00048F34) {
+    if (func_00030A3C((u8 *) this + 0x38) != 0) {
+        M2C_FIELD(this, s32 *, 0x38) = 0;
     }
 }
 #endif
 
 #if FW_VERSION >= 103
 INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_000306D0);
-#else
-void func_000306D0(s32 arg0) {
-    func_000244E8(arg0, (s32) &D_00048F28, (s32) &D_00048F34);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00065060;
-    if (func_00030A3C(arg0 + 0x38) != 0) {
-        M2C_FIELD(arg0, s32 *, 0x38) = 0;
-    }
-}
 #endif
 
 #if FW_VERSION == 201

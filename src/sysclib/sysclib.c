@@ -253,7 +253,18 @@ INCLUDE_ASM("nonmatchings/sysclib", strncmp);
 
 INCLUDE_ASM("nonmatchings/sysclib", memchr);
 
-INCLUDE_ASM("nonmatchings/sysclib", memcmp);
+s32 memcmp(const void *a, const void *b, s32 n) {
+    const u8 *p = a;
+    const u8 *q = b;
+
+    for (; n > 0; n--) {
+        if (*p != *q)
+            return (*p < *q) ? -1 : 1;
+        p++;
+        q++;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/sysclib", memcpy);
 

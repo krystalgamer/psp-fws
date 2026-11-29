@@ -620,11 +620,17 @@ INCLUDE_ASM("nonmatchings/mpeg", func_0000787C);
 
 INCLUDE_ASM("nonmatchings/mpeg", func_00007AC8);
 
-INCLUDE_ASM("nonmatchings/mpeg", func_00007AF4);
+s32 func_00007AF4(s32 arg0) {
+    return (M2C_FIELD(arg0, u8 *, 1) + (M2C_FIELD(arg0, u8 *, 0) << 8)) & 0xFFFF;
+}
 
-INCLUDE_ASM("nonmatchings/mpeg", func_00007B0C);
+s32 func_00007B0C(s32 arg0) {
+    return (M2C_FIELD(arg0, u8 *, 0) << 0x10) + (M2C_FIELD(arg0, u8 *, 1) << 8) + M2C_FIELD(arg0, u8 *, 2);
+}
 
-INCLUDE_ASM("nonmatchings/mpeg", func_00007B2C);
+s32 func_00007B2C(s32 arg0) {
+    return (M2C_FIELD(arg0, u8 *, 0) << 0x18) + (M2C_FIELD(arg0, u8 *, 1) << 0x10) + (M2C_FIELD(arg0, u8 *, 2) << 8) + M2C_FIELD(arg0, u8 *, 3);
+}
 
 INCLUDE_ASM("nonmatchings/mpeg", func_00007B58);
 

@@ -67,6 +67,7 @@ public:
     int SetStyle(int, int);
     int SetStyle(int, vec4 const&);
     int GetStyle(int, float&) const;
+    int SetStyle(int, float);
 };
 }
 #endif
@@ -4272,7 +4273,6 @@ M2C_UNK _ZN3paf8PhWidget10SetTimeoutEifPFvPS0_PNS_7PhTimerEiPvES4_(s32);
 M2C_UNK _ZN3paf8PhWidget11SetIntervalEifPFvPS0_PNS_7PhTimerEiPvES4_(s32);
 s32 _ZN3paf8PhWidget9FindChildEPKci(s32, M2C_UNK *, M2C_UNK);
 M2C_UNK _ZN3paf8PhWidgetD2Ev(void *);
-M2C_UNK _ZN3paf9PhSRender8SetStyleEif(s32);
 s32 _ZN3vsh14GetString_BackEv(void);
 s32 _ZN3vsh15GetString_EnterEv(void);
 M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
@@ -5055,7 +5055,7 @@ void func_00046B2C(void);
 void func_00046B48(void);
 void func_00046BF0(struct Unk_func_00046BF0_0 *arg0, s32 arg1);
 void func_00046C18(s32 arg0, s32 arg1, s32 arg2);
-void func_00046C34(s32 arg0);
+void func_00046C34(s32 arg0, s32 arg1, float farg0);
 void func_00046C50(s32 arg0, s32 arg1, s32 arg2);
 void func_00046D90(struct Unk_vt_func_00046D90_arg0 **arg0);
 void func_00046DB4(struct Unk_vt_func_00046DB4_arg0 **arg0);

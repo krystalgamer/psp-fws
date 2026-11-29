@@ -46,6 +46,8 @@ extern s32 func_00002198;
 extern M2C_UNK func_000021EC;
 extern s32 func_00002250;
 
+s32 func_00000694(s32 arg0, s32 arg1);
+s32 func_000006B4(s32 arg0, s32 arg1);
 s32 func_00000D18(void);
 s32 func_00001328(void);
 s32 func_00001334(s32 arg0);

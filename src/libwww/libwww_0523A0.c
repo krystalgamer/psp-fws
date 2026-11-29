@@ -62,9 +62,13 @@ INCLUDE_ASM("nonmatchings/libwww_0523A0", func_00052B50);
 
 INCLUDE_ASM("nonmatchings/libwww_0523A0", func_00052B70);
 
-INCLUDE_ASM("nonmatchings/libwww_0523A0", func_00052B90);
+void func_00052B90(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    func_0004FF68(arg0, arg1, arg3);
+}
 
-INCLUDE_ASM("nonmatchings/libwww_0523A0", func_00052BAC);
+void func_00052BAC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    func_0004FF68(arg0, arg1, arg3);
+}
 
 void func_00052BC8(void) {
     sceHVNetfront_Module_EDDF1A9E();

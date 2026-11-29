@@ -785,6 +785,7 @@ extern u16 D_0002A0C0;
 extern u8 D_0002A0C2;
 extern SceWlanMsg D_0002A820;
 extern SceWlanMsg D_0002A83C;
+extern SceWlanMsg D_0002D740;
 extern SceWlanMsg D_0002D75C;
 extern s32 D_0002D7A8;
 extern s32 D_0002D7AC;

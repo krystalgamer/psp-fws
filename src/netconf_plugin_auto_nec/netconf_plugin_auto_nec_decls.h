@@ -58,6 +58,8 @@ M2C_UNK func_00000000();
 s32 func_00000180(void);
 s32 func_00000194(void);
 void func_00000B1C(void);
+s32 func_00000BD8(s32, s32, s32);
+void func_00000C64(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_000026FC(struct Unk_func_000026FC_0 *arg0, struct Unk_func_000026FC_1 *arg1, struct Unk_func_000026FC_2 *arg2);
 s32 func_00003C00(s32, s32, s32);
 void func_00003CFC(s32 arg0, struct Unk_func_00003CFC_1 *arg1);
@@ -68,11 +70,11 @@ s32 func_00004FE8(void);
 M2C_UNK func_000055BC();
 s32 module_start(void);
 s32 module_stop(void);
+s32 necApConfigGetState(void *arg0);
 s32 sceKernelDelayThread(u32);
 M2C_UNK sceNetApctlDisconnect();
-M2C_UNK sceUtility_netparam_internal_854ACDD6(M2C_UNK);
 M2C_UNK sceUtilityDeleteNetParam(M2C_UNK);
+M2C_UNK sceUtility_netparam_internal_854ACDD6(M2C_UNK);
 s32 sceVshNetconfRaku_8D3A5DA0(void *arg0);
-s32 necApConfigGetState(void *arg0);
 
 #endif

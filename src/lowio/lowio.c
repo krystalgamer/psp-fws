@@ -6,7 +6,13 @@ INCLUDE_ASM("nonmatchings/lowio", module_start);
 
 INCLUDE_ASM("nonmatchings/lowio", module_reboot_before);
 
-INCLUDE_ASM("nonmatchings/lowio", func_000000E8);
+s32 func_000000E8(void) {
+    sceKernelUnregisterSysEventHandler(&D_0000BAC4);
+    sceSysregIntrInit();
+    sceSysregPllUpdateFrequency();
+    sceKernelRegisterSysEventHandler(&D_0000BAC4);
+    return 0;
+}
 
 s32 func_00000130(void) {
     sceSysregIntrEnd();
@@ -447,13 +453,28 @@ INCLUDE_ASM("nonmatchings/lowio", sceSysregAcquireIntr);
 
 INCLUDE_ASM("nonmatchings/lowio", func_00001BD0);
 
-INCLUDE_ASM("nonmatchings/lowio", func_00001CA4);
+s32 func_00001CA4(s32 arg0, s32 arg1) {
+    D_0000BD04 |= 1 << arg1;
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/lowio", func_00001CC4);
+s32 func_00001CC4(s32 arg0, s32 arg1) {
+    D_0000BD04 &= ~(1 << arg1);
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/lowio", func_00001CE8);
+s32 func_00001CE8(s32 arg0, s32 arg1, s32 *arg2) {
+    if (arg2 != NULL) {
+        *arg2 = ((u32) D_0000BD04 >> arg1) & 1;
+    }
+    D_0000BD04 &= ~(1 << arg1);
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/lowio", func_00001D20);
+s32 func_00001D20(s32 arg0, s32 arg1, s32 arg2) {
+    D_0000BD04 |= arg2 << arg1;
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/lowio", func_00001D3C);
 
@@ -681,11 +702,41 @@ s32 func_0000470C(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/lowio", func_00004790);
+s32 func_00004790(void) {
+    sceKernelUnregisterSysEventHandler(&D_0000BBC8);
+    sceDmacplusSc128End();
+    sceDmacplusMe2ScEnd();
+    sceDmacplusSc2MeEnd();
+    sceDmacplusAvcEnd();
+    sceDmacplusLcdcEnd();
+    sceKernelReleaseIntrHandler(0x15);
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/lowio", sceDmacplusInit);
+s32 sceDmacplusInit(void) {
+    sceSysregDmacplusBusClockEnable();
+    D_0000D508 = 0;
+    sceKernelRegisterIntrHandler(0x15, 2, &func_00004604, 0, &D_0000B7B4);
+    sceKernelEnableIntr(0x15);
+    sceDmacplusLcdcInit();
+    sceDmacplusAvcInit();
+    sceDmacplusSc2MeInit();
+    sceDmacplusMe2ScInit();
+    sceDmacplusSc128Init();
+    sceKernelRegisterSysEventHandler(&D_0000BBC8);
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/lowio", sceDmacplusEnd);
+s32 sceDmacplusEnd(void) {
+    sceKernelUnregisterSysEventHandler(&D_0000BBC8);
+    sceDmacplusSc128End();
+    sceDmacplusMe2ScEnd();
+    sceDmacplusSc2MeEnd();
+    sceDmacplusAvcEnd();
+    sceDmacplusLcdcEnd();
+    sceKernelReleaseIntrHandler(0x15);
+    return 0;
+}
 
 s32 sceDmacplusSuspend(void) {
     sceDmacplusLcdcSuspend();
@@ -709,9 +760,15 @@ s32 sceDmacplusResume(void) {
 
 INCLUDE_ASM("nonmatchings/lowio", func_0000494C);
 
-INCLUDE_ASM("nonmatchings/lowio", func_00004A10);
+s32 func_00004A10(s32 arg0, s32 arg1) {
+    D_0000D508 = (u16) D_0000D508 | (1 << arg1);
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/lowio", func_00004A30);
+s32 func_00004A30(s32 arg0, s32 arg1) {
+    D_0000D508 = (u16) D_0000D508 & ~(1 << arg1);
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/lowio", sceDmacplusLcdcInit);
 
@@ -1074,7 +1131,15 @@ s32 sceNandGetTotalBlocks(void) {
     return D_0000D500;
 }
 
-INCLUDE_ASM("nonmatchings/lowio", sceNandWriteBlock);
+s32 sceNandWriteBlock(u32 arg0, void *arg1, void *arg2) {
+    s32 var_v0;
+
+    var_v0 = sceNandEraseBlockWithRetry(arg0);
+    if (var_v0 >= 0) {
+        var_v0 = __builtin_allegrex_min(sceNandWritePages(arg0, arg1, arg2, (u32) D_0000D4FC), 0);
+    }
+    return var_v0;
+}
 
 INCLUDE_ASM("nonmatchings/lowio", sceNandCalcEcc);
 

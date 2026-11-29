@@ -29,8 +29,8 @@ s32 func_00002EC0(s32 *arg0);
 s32 func_00004754(void);
 void sceKernelCpuResumeIntr(s32);
 s32 sceKernelCpuSuspendIntr(void);
+s32 sceUsbGpsSetInitDataLocation(u32 arg0);
 s32 sceUsbbdRegister(M2C_UNK *);
 s32 sceUsbbdUnregister(M2C_UNK *);
-s32 sceUsbGpsSetInitDataLocation(u32 arg0);
 
 #endif

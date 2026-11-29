@@ -1,11 +1,11 @@
 /* compiler[280,281]: 1.9.2 */
-/* cflags[280,281]: -O2 -frename-registers -mext */
+/* cflags[280,281]: -O2 -frename-registers -mno-split-addresses -mext */
 /* compiler[270,271]: 1.9.2 */
-/* cflags[270,271]: -O2 -frename-registers -mext */
+/* cflags[270,271]: -O2 -frename-registers -mno-split-addresses -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
-/* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
+/* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mno-split-addresses -mext */
 /* cflags[100,102,103]: -O2 -mno-split-addresses */
-/* cflags: -O2 -frename-registers */
+/* cflags: -O2 -frename-registers -mno-split-addresses */
 #include "common.h"
 #include "loadexec_decls.h"
 
@@ -419,15 +419,13 @@ INCLUDE_ASM("nonmatchings/loadexec", sceKernelLoadExecBufferPlain);
 
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/loadexec", sceKernelLoadExecFromHost);
+#endif
 
+#if FW_VERSION < 201
 s32 sceKernelRegisterExitCallback(s32 arg0) {
     D_00003060 = arg0;
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/loadexec", sceKernelRegisterExitCallback);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -570,15 +568,23 @@ INCLUDE_ASM("nonmatchings/loadexec", sceKernelInvokeExitCallback);
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/loadexec", LoadExecForKernel_11412288);
-#endif
-
-#if FW_VERSION < 150
+#else
 s32 module_bootstart(void) {
     D_00003060 = 0;
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/loadexec", module_bootstart);
+#endif
+
+#if FW_VERSION >= 201
+s32 module_bootstart(void) {
+    D_000101E0[0] = 0;
+    D_000101E0[1] = 0;
+#if FW_VERSION >= 250
+    D_000101E0[2] = 0;
+    sceKernelSetRebootKernel(func_00001C70);
+#endif
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 280 || FW_VERSION >= 350

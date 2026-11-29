@@ -501,19 +501,32 @@ s32 func_00004134(struct Unk_func_00004134_0 *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/libslim", func_0000418C);
 
-INCLUDE_ASM("nonmatchings/libslim", func_000041D4);
+void func_000041D4(s32 arg0, s32 arg1, s32 arg2) {
+    sceHVSlim_Library_1A02495A(arg2, func_000095F4(arg0, func_000040FC()), M2C_FIELD(arg0, s16 *, 0xC));
+}
 
-INCLUDE_ASM("nonmatchings/libslim", func_00004220);
+void func_00004220(s32 arg0, s32 arg1, s32 arg2) {
+    sceHVSlim_Library_1A02495A(func_000095F4(arg0, func_000040FC()), arg2, M2C_FIELD(arg0, s16 *, 0xC));
+}
 
 s32 func_0000426C(s32 arg0) {
     return *func_000095F4(arg0, func_000040FC());
 }
 
-INCLUDE_ASM("nonmatchings/libslim", func_000042A0);
+void func_000042A0(s32 arg0, s32 arg1, s32 arg2) {
+    *func_000095F4(arg0, func_000040FC()) = arg2;
+}
 
 INCLUDE_ASM("nonmatchings/libslim", func_000042E0);
 
-INCLUDE_ASM("nonmatchings/libslim", func_0000436C);
+void func_0000436C(s32 arg0, void *arg1) {
+    void **temp_v0;
+
+    temp_v0 = M2C_FIELD(arg1, void ***, 8);
+    if (temp_v0 != NULL) {
+        sceHVSlim_Library_B29BE9CE(temp_v0);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/libslim", func_00004394);
 
@@ -586,7 +599,14 @@ void func_000046D0(struct Unk_func_000046D0_0 *arg0, s32 arg1, s32 arg2) {
 
 INCLUDE_ASM("nonmatchings/libslim", func_00004700);
 
-INCLUDE_ASM("nonmatchings/libslim", func_00004788);
+void func_00004788(s32 arg0, void *arg1) {
+    void **temp_v0;
+
+    temp_v0 = M2C_FIELD(arg1, void ***, 8);
+    if (temp_v0 != NULL) {
+        sceHVSlim_Library_B29BE9CE(temp_v0);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/libslim", func_000047B0);
 
@@ -931,7 +951,14 @@ s32 func_00006A98(void *arg0, s32 arg1, void *arg2) {
 INCLUDE_ASM("nonmatchings/libslim", func_00006A98);
 #endif
 
-INCLUDE_ASM("nonmatchings/libslim", func_00006B10);
+void func_00006B10(s32 arg0, void *arg1) {
+    void **temp_v0;
+
+    temp_v0 = M2C_FIELD(arg1, void ***, 4);
+    if (temp_v0 != NULL) {
+        sceHVSlim_Library_B29BE9CE(temp_v0);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/libslim", func_00006B38);
 
@@ -1027,7 +1054,23 @@ void func_000071B4(s32 arg0) {
     func_0000701C(arg0 + 4);
 }
 
+#if FW_VERSION != 282
+s32 func_000071D0(s32 arg0, s32 arg1) {
+    s32 var_v1;
+
+    var_v1 = 0;
+    if (func_00009520((struct Unk_func_00009520_0 *) arg0) != 0) {
+        M2C_FIELD(arg0, s16 *, 0x10) = (s16) ((arg1 + 3) & 0xFFFC);
+        var_v1 = 1;
+        M2C_FIELD(arg0, s32 *, 0xC) = 0;
+        M2C_FIELD(arg0, s16 *, 0x12) = 0;
+        M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    }
+    return var_v1;
+}
+#else
 INCLUDE_ASM("nonmatchings/libslim", func_000071D0);
+#endif
 
 void func_00007228(s32 arg0) {
     func_000071D0(arg0, 0);
@@ -1183,7 +1226,12 @@ INCLUDE_ASM("nonmatchings/libslim", func_00008890);
 
 INCLUDE_ASM("nonmatchings/libslim", func_0000894C);
 
-INCLUDE_ASM("nonmatchings/libslim", func_00008A4C);
+s32 func_00008A4C(s32 arg0, s32 arg1) {
+    func_00007878(arg0, arg1);
+    func_0000852C();
+    D_00016598 = 0;
+    return sceHVSlim_Library_D611E938(&D_00016580, 0, 0x18);
+}
 
 INCLUDE_ASM("nonmatchings/libslim", func_00008A8C);
 
@@ -1497,7 +1545,9 @@ INCLUDE_ASM("nonmatchings/libslim", func_00009E44);
 
 INCLUDE_ASM("nonmatchings/libslim", sceHVSlim_Library_EEEBEFB7);
 
-INCLUDE_ASM("nonmatchings/libslim", sceHVSlim_Library_3EDA77E7);
+s32 sceHVSlim_Library_3EDA77E7(s32 *arg0) {
+    return sceHVSlim_Library_15875ED4(*arg0);
+}
 
 INCLUDE_ASM("nonmatchings/libslim", func_00009F48);
 

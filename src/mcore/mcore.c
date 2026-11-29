@@ -1643,7 +1643,7 @@ INCLUDE_ASM("nonmatchings/mcore", func_00018B70);
 
 INCLUDE_ASM("nonmatchings/mcore", func_00018BEC);
 
-#if FW_VERSION >= 260
+#if FW_VERSION == 260
 INCLUDE_ASM("nonmatchings/mcore", func_00018C58);
 #else
 void func_00018C58(s32 arg0, s32 *arg1) {

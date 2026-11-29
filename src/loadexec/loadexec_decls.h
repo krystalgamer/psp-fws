@@ -5,6 +5,7 @@
 #include "m2c_macros.h"
 
 extern s32 D_00003060;
+extern s32 D_000101E0[];
 
 void LoadExecForKernel_6D8D3A3A(s32 arg0, s32 arg1);
 s32 LoadExecForUser_2AC9954B(s32);
@@ -36,5 +37,6 @@ void sceKernelLoadExecVSHMs4(s32 arg0, s32 arg1);
 void sceKernelLoadExecVSHMs5(s32 arg0, s32 arg1);
 void sceKernelReboot(void);
 s32 sceKernelRegisterExitCallback(s32 arg0);
+s32 sceKernelSetRebootKernel(void *func);
 
 #endif

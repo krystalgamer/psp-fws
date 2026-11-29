@@ -252,6 +252,8 @@ public:
 /* dtor still asm/m2c (not trivial) */
 class Class_00064400 {
 public:
+    Class_00064400();
+    Class_00064400(s32 arg1, s32 arg2);
     virtual ~Class_00064400();
 };
 #endif
@@ -268,6 +270,7 @@ public:
 /* vtable _ZTV14Class_00065060 is data (vptr = label - 8 + 8) */
 class Class_00065060 : public Class_00064400 {
 public:
+    Class_00065060();
     virtual ~Class_00065060();
 };
 #endif
@@ -2617,7 +2620,10 @@ void _ZN14Class_00063F60D1Ev(M2C_UNK **arg0);
 void _ZN14Class_00063F60D2Ev(M2C_UNK **arg0);
 void _ZN14Class_00063FA0D0Ev(s32 **arg0);
 void _ZN14Class_00063FA0D1Ev(s32 **arg0);
+s32 _ZN14Class_00064400C2Eii(s32, s32, s32);
 s32 _ZN14Class_00064400D2Ev(s32);
+void _ZN14Class_00065060C1Ev(s32 arg0);
+void _ZN14Class_00065060C2Ev(s32 arg0);
 void _ZN14Class_00065060D0Ev(s32 **arg0);
 void _ZN14Class_00065060D1Ev(void *arg0);
 void _ZN14Class_00065060D2Ev(void *arg0);

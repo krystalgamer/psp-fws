@@ -850,9 +850,6 @@ INCLUDE_RODATA("nonmatchings/np", D_000129F8);
 
 INCLUDE_ASM("nonmatchings/np", func_0000E300);
 
-#if FW_VERSION >= 351
-INCLUDE_ASM("nonmatchings/np", func_0000EA4C);
-#else
 s32 func_0000EA4C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     sceNetMemset((void *) arg0, 0, 0x244);
     M2C_FIELD(arg0, s32 *, 0) = arg1;
@@ -860,7 +857,6 @@ s32 func_0000EA4C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_FIELD(arg0, s32 *, 0x240) = arg3;
     return 0;
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/np", func_0000EAAC);
 

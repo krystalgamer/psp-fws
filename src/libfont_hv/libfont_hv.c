@@ -416,9 +416,24 @@ INCLUDE_ASM("nonmatchings/libfont_hv", func_00003A04);
 
 INCLUDE_ASM("nonmatchings/libfont_hv", func_00003CBC);
 
-#if FW_VERSION < 340
+#if FW_VERSION >= 260 && FW_VERSION < 340
 INCLUDE_ASM("nonmatchings/libfont_hv", func_00004204);
-#else
+#endif
+
+#if FW_VERSION == 250
+s32 func_00004204(struct Unk_func_00004204_0 *arg0, s32 *arg1) {
+    s32 temp_a5;
+    u8 temp_a3;
+
+    temp_a5 = ((u32) ((M2C_FIELD(arg0, u16 *, 0x1E4) * M2C_FIELD(arg0, s32 *, 0x1E0)) + 7) >> 3) * 2;
+    *arg1 = temp_a5;
+    temp_a3 = M2C_FIELD(arg0, u8 *, 0x1E6);
+    *arg1 = ((s32) ((temp_a5 + temp_a3) - 1) / (s32) temp_a3) * temp_a3;
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 340
 s32 func_00004204(struct Unk_func_00004204_0 *arg0, s32 *arg1) {
     s32 temp_a5;
     u8 temp_a3;
@@ -431,9 +446,24 @@ s32 func_00004204(struct Unk_func_00004204_0 *arg0, s32 *arg1) {
 }
 #endif
 
-#if FW_VERSION < 340
+#if FW_VERSION >= 260 && FW_VERSION < 340
 INCLUDE_ASM("nonmatchings/libfont_hv", func_00004254);
-#else
+#endif
+
+#if FW_VERSION == 250
+s32 func_00004254(struct Unk_func_00004254_0 *arg0, s32 *arg1) {
+    s32 temp_a5;
+    u8 temp_a3;
+
+    temp_a5 = ((u32) ((M2C_FIELD(arg0, u16 *, 0x1EC) * M2C_FIELD(arg0, s32 *, 0x1E8)) + 7) >> 3) * 2;
+    *arg1 = temp_a5;
+    temp_a3 = M2C_FIELD(arg0, u8 *, 0x1EE);
+    *arg1 = ((s32) ((temp_a5 + temp_a3) - 1) / (s32) temp_a3) * temp_a3;
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 340
 s32 func_00004254(struct Unk_func_00004254_0 *arg0, s32 *arg1) {
     s32 temp_a5;
     u8 temp_a3;

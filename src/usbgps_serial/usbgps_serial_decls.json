@@ -16,9 +16,9 @@
   "func_00004754": "s32 func_00004754(void);",
   "sceKernelCpuResumeIntr": "void sceKernelCpuResumeIntr(s32);",
   "sceKernelCpuSuspendIntr": "s32 sceKernelCpuSuspendIntr(void);",
+  "sceUsbGpsSetInitDataLocation": "s32 sceUsbGpsSetInitDataLocation(u32 arg0);",
   "sceUsbbdRegister": "s32 sceUsbbdRegister(M2C_UNK *);",
-  "sceUsbbdUnregister": "s32 sceUsbbdUnregister(M2C_UNK *);",
-  "sceUsbGpsSetInitDataLocation": "s32 sceUsbGpsSetInitDataLocation(u32 arg0);"
+  "sceUsbbdUnregister": "s32 sceUsbbdUnregister(M2C_UNK *);"
  },
  "types": {
   "D_00005260_s": "struct D_00005260_s {\n    s32 unk0;\n    u8 pad4[0x1578];\n    u32 unk157C;\n};"

@@ -2,7 +2,7 @@
 /* cflags[271]: -O2 -fno-thread-jumps -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303]: -O2 -fno-thread-jumps -mext */
-/* cflags[310,311,330,340,350,351,352]: -O2 -mext */
+/* cflags[310,311,330,340,350,351,352]: -O2 -fno-thread-jumps -mext */
 /* cflags[100-303]: -O2 -fno-thread-jumps */
 #include "common.h"
 #include "k1.h"
@@ -169,7 +169,27 @@ s32 regStatFile(const char *name, u32 *size) {
     return ret;
 }
 #else
-INCLUDE_ASM("nonmatchings/regio", regStatFile);
+s32 regStatFile(const char *name, u32 *size) {
+    SceRegIoStat st;
+    char *path;
+    s32 ret;
+
+    path = regAlloc(0x108);
+    ret = -11;
+    if (path != NULL) {
+        ret = -10;
+        sprintf(path, D_000066DC, D_00006F8C, name);
+        if (sceIoGetstat(path, &st) >= 0) {
+            size[0] = st.st_size; size[1] = 0;
+            ret = 0;
+        }
+    }
+    if (path != NULL) {
+        memset(path, 0, 0x108);
+        regFree(path);
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 282
