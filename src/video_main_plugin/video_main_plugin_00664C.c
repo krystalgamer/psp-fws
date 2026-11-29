@@ -76,6 +76,10 @@ INCLUDE_RODATA("nonmatchings/video_main_plugin_00664C", D_00051E00);
 
 INCLUDE_RODATA("nonmatchings/video_main_plugin_00664C", D_00051ED8);
 
+#if FW_VERSION < 350
+__asm__(".globl _ZTV14Class_00051ED8\n_ZTV14Class_00051ED8 = D_00051ED8 - 8\n");
+#endif
+
 #if FW_VERSION >= 310
 INCLUDE_ASM("nonmatchings/video_main_plugin_00664C", func_00006718);
 #endif
@@ -1610,6 +1614,8 @@ INCLUDE_RODATA("nonmatchings/video_main_plugin_00664C", D_00051980);
 
 INCLUDE_RODATA("nonmatchings/video_main_plugin_00664C", D_00051998);
 
+__asm__(".globl _ZTV14Class_00051998\n_ZTV14Class_00051998 = D_00051998 - 8\n");
+
 INCLUDE_RODATA("nonmatchings/video_main_plugin_00664C", D_000519C8);
 
 INCLUDE_RODATA("nonmatchings/video_main_plugin_00664C", D_000519F0);
@@ -1635,23 +1641,9 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_00664C", func_0001613C);
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_00664C", func_000161C0);
 
-void func_00016244(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00051998;
-    sceKernelDeleteSema(M2C_FIELD(arg0, s32 *, 0x44));
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000519C8;
-}
-
-void func_00016284(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00051998;
-    sceKernelDeleteSema(M2C_FIELD(arg0, s32 *, 0x44));
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000519C8;
-}
-
-void func_000162C4(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00051998;
-    sceKernelDeleteSema(M2C_FIELD(arg0, s32 *, 0x44));
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000519C8;
-    operator delete((void *) ((s32) arg0));
+Class_00051998::~Class_00051998() {
+    sceKernelDeleteSema(M2C_FIELD(this, s32 *, 0x44));
+    M2C_FIELD(this, M2C_UNK **, 0) = &D_000519C8;
 }
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_00664C", func_0001630C);
