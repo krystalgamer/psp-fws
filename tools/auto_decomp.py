@@ -194,10 +194,12 @@ class Module:
         guarded `#if FW_VERSION == <this version>`: other versions' existing C may call the function
         unprototyped or declare it differently. Prototypes only taken from C definitions are written
         when an accepted draft uses them. Entries that were there keep their text."""
-        if not self.shared:
-            return self.store
         out = dict(self.store)
         refs = "\n".join(self.accepted_bodies.values())
+        if not self.shared:
+            out["funcs"] = {k: v for k, v in self.store["funcs"].items() if k in self.orig["funcs"]
+                            or k not in self.ctx_only or re.search(rf"\b{re.escape(k)}\b", refs)}
+            return out
         for kind in ("funcs", "vars", "types"):
             d = {}
             for k, v in self.store.get(kind, {}).items():
