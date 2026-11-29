@@ -2056,8 +2056,23 @@ s32 sceKernelGetAllowReplaceUmd(s32 *arg0) {
 }
 
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelSetAllowReplaceUmd);
+#endif
 
+#if (FW_VERSION >= 201 && FW_VERSION < 260) || FW_VERSION >= 270
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelSetParamSfo);
+#endif
+
+#if FW_VERSION == 260
+s32 sceKernelSetParamSfo(u8 *arg0, s32 arg1) {
+    u8 *temp_a0;
+
+    strncpy(&D_0001028C, arg0, 0xDU);
+    temp_a0 = &D_0001028C - 0x44;
+    M2C_FIELD(temp_a0, s32 *, 0x54) = arg1;
+    M2C_FIELD(temp_a0, s32 *, 4) = (s32) (M2C_FIELD(temp_a0, s32 *, 4) | 0x100);
+    M2C_FIELD(temp_a0, s8 *, 0x51) = 0;
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 350
