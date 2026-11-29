@@ -47,15 +47,69 @@ enum {
  TM2_INDEX_8 = 5,
 } ;
 
-extern int PixelFormats[];
+extern int D_00138E94[];
 
-void copy_pixels( void *dst, const void *src, int width, int height, int type ) ;
+void func_00119458( void *dst, const void *src, int width, int height, int type ) ;
 static void func_0015D88C( void *clut, int format, int width ) ;
 
-_Bool sceGimPictureLoadTm2( SceGimPicture *picture, const void *buf, int size, int index );
-void copy_pixels( void *dst, const void *src, int width, int height, int type );
+void func_00119458( void *dst, const void *src, int width, int height, int type );
 
-INCLUDE_ASM("nonmatchings/paf_load_tm2", func_0015D428);
+
+
+
+_Bool func_0015D428( SceGimPicture *picture, const void *buf, int size, int index )
+{
+ if ( picture == 0 ) return 0 ;
+ func_0015AB20( picture ) ;
+
+ Tm2Header *header = (Tm2Header *)buf ;
+ if ( index < 0 || index >= header->n_pictures ) return 0 ;
+ Tm2Pict *pict = (Tm2Pict *)( header + 1 ) ;
+ if ( header->format ) pict = (Tm2Pict *)( (char *)header + 128 ) ;
+ { int i ; for ( i = 0 ; i < index ; i ++ ) {
+  pict = (Tm2Pict *)( (char *)pict + pict->total_size ) ;
+ } }
+
+ if ( pict->n_mipmaps != 0 ) {
+  int format = D_00138E94[ (int)( pict->image_type ) ] ;
+  int width = pict->image_width ;
+  int height = pict->image_height ;
+  int level = pict->n_mipmaps ;
+  if ( !sceGimPictureReallocImage( picture, format, width, height, level, 1, 0 ) ) return 0 ;
+
+  Tm2MipMap *mipmap = 0 ;
+  if ( pict->n_mipmaps > 1 ) mipmap = (Tm2MipMap *)( pict + 1 ) ;
+  void *ptr = (char *)pict + pict->header_size ;
+
+  { int j ; for ( j = 0 ; j < pict->n_mipmaps ; j ++ ) {
+   void *ptr2 = func_0015ACF8( picture, j, 0 ) ;
+   func_00119458( ptr2, ptr, width, height, pict->image_type ) ;
+   if ( mipmap != 0 ) {
+    width = ( width + 1 ) / 2 ;
+    height = ( height + 1 ) / 2 ;
+    ptr = (char *)ptr + mipmap->sizes[ j ] ;
+   }
+  } }
+ }
+
+ int clut_type = 7 & pict->clut_type ;
+ if ( clut_type != 0 ) {
+  int clut_format = D_00138E94[ clut_type ] ;
+  int clut_width = pict->clut_colors ;
+
+  void *ptr = (char *)pict + pict->header_size + pict->image_size ;
+  func_0015B154( picture, clut_format, clut_width, 1, 1, 0 ) ;
+  void *ptr2 = func_0015AD70( picture, 0, 0 ) ;
+  if ( ptr2 == 0 ) return 0 ;
+  func_00119458( ptr2, ptr, clut_width, 1, clut_type ) ;
+
+  if ( ( 0x80 & pict->clut_type ) == 0 ) {
+   func_0015D88C( ptr2, clut_format, clut_width ) ;
+  }
+ }
+ sceKernelDcacheWritebackAll();
+ return 1 ;
+}
 
 INCLUDE_ASM("nonmatchings/paf_load_tm2", func_00119458);
 
@@ -89,4 +143,5 @@ void func_0015D88C( void *clut, int format, int width )
      }
  }
 }
+
 #endif

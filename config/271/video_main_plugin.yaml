@@ -61,6 +61,11 @@ segments:
       - [0x36A70, c, video_main_plugin_021A6C]
       - [0x3CA1C, c, video_main_plugin_0279FC]
       - [0x3D5D8, c, video_main_plugin_03D428]
+      - [0x4D134, c, video_main_plugin_addsub_df]
+      - [0x4D558, c, video_main_plugin_mul_df]
+      - [0x4D8D0, c, video_main_plugin_div_df]
+      - [0x4DAF4, c, video_main_plugin_x04DB48]
+      - [0x4DC58, c, video_main_plugin_df_to_si]
       - { start: 0x4E20C, type: asm, name: fini, linker_section: .fini }
       - { start: 0x4E228, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x4EE90, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
@@ -84,6 +89,7 @@ segments:
       - [0x53144, .rodata, video_main_plugin_021A6C]
       - [0x53B14, .rodata, video_main_plugin_0279FC]
       - [0x53B70, .rodata, video_main_plugin_03D428]
+      - [0x54A48, .rodata, video_main_plugin_df_to_si]
       - { start: 0x54B08, type: prxpad, order: .rodata }
   - name: video_main_plugin_seg1
     type: code

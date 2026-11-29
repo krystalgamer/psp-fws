@@ -91,6 +91,13 @@ segments:
       - [0x4B770, c, lftv_middleware_049660]
       - [0x4D5BC, c, lftv_middleware_04B4AC]
       - [0x4E340, c, lftv_middleware_04C1DC]
+      - [0x513D8, c, lftv_middleware_addsub_df]
+      - [0x517FC, c, lftv_middleware_mul_df]
+      - [0x51B74, c, lftv_middleware_div_df]
+      - [0x51D98, c, lftv_middleware_x04FC38]
+      - [0x51EFC, c, lftv_middleware_df_to_si]
+      - [0x51FD0, c, lftv_middleware_x04FE70]
+      - [0x524EC, c, lftv_middleware_fpcmp_parts_df]
       - { start: 0x5279C, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x52CCC, type: prxpad, order: .text }
       - { start: 0x52CD0, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
@@ -122,6 +129,7 @@ segments:
       - [0x594A8, .rodata, lftv_middleware_049660]
       - [0x594C0, .rodata, lftv_middleware_04B4AC]
       - [0x59700, .rodata, lftv_middleware_04C1DC]
+      - [0x59910, .rodata, lftv_middleware_fpcmp_parts_df]
       - { start: 0x59D98, type: prxpad, order: .rodata }
   - name: lftv_middleware_seg1
     type: code

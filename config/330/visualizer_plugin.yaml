@@ -15,6 +15,7 @@ options:
   cache_path: tmp/build/330/.splat_cache.visualizer_plugin
   symbol_addrs_path:
     - config/330/symbol_addrs.visualizer_plugin.txt
+    - config/330/func_starts.visualizer_plugin.txt
     - tmp/build/330/prx_syms.visualizer_plugin.txt
   reloc_addrs_path: [tmp/build/330/reloc_addrs.visualizer_plugin.txt]
   asset_path: tmp/assets/330/visualizer_plugin
@@ -54,6 +55,11 @@ segments:
     subsegments:
       - { start: 0xA0, type: asm, name: init, linker_section: .init }
       - [0xC4, c, visualizer_plugin]
+      - [0xB4E8, c, visualizer_plugin_addsub_df]
+      - [0xB90C, c, visualizer_plugin_mul_df]
+      - [0xBC84, c, visualizer_plugin_div_df]
+      - [0xBEA8, c, visualizer_plugin_x00BE08]
+      - [0xC528, c, visualizer_plugin_fpcmp_parts_df]
       - { start: 0xC7BC, type: asm, name: fini, linker_section: .fini }
       - { start: 0xC7D8, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0xCB60, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
@@ -72,6 +78,7 @@ segments:
       - { start: 0xCE40, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - { start: 0xCE44, type: prxpad, order: .rodata }
       - [0xCE48, .rodata, visualizer_plugin]
+      - [0xDB58, .rodata, visualizer_plugin_fpcmp_parts_df]
       - { start: 0xDB78, type: prxpad, order: .rodata }
   - name: visualizer_plugin_seg1
     type: code

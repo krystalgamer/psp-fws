@@ -1,4 +1,4 @@
-// function starts pinned by tools/add_version.py
+// function starts pinned by tools/split_tu.py
 func_00000000 = 0x00000000; // type:func
 func_00000380 = 0x00000380; // type:func
 func_00000564 = 0x00000564; // type:func

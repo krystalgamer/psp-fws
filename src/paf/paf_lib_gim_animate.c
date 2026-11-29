@@ -1,0 +1,204 @@
+/* compiler[152,201,250,260]: 1.6.1 */
+/* cflags[152,201,250,260]: -O2 */
+/* SDK gim_animate.o (cc1 1.6.1), after psp-compiler-ground decomp_src/psp184/spaceinvaders/gim_animate.c */
+#include "common.h"
+
+#if FW_VERSION == 152 || FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260
+#include "common.h"
+#define eval_fcurve func_0010362C
+
+/* declarations recovered from DWARF (UTST99332 graphics_model gim_picture) */
+struct _anon1;
+struct _anon1 { /* size 0x10 */
+    short unsigned int type;
+    short unsigned int unused;
+    unsigned int next_offs;
+    unsigned int child_offs;
+    unsigned int data_offs;
+};
+typedef struct _anon1 SceGimChunk;
+typedef struct SceGimPicture SceGimPicture;
+struct SceGimPicture;
+struct _anon2;
+struct _anon2 { /* size 0x30 */
+    short unsigned int header_size;
+    short unsigned int reference;
+    short unsigned int format;
+    short unsigned int order;
+    short unsigned int width;
+    short unsigned int height;
+    short unsigned int bpp;
+    short unsigned int pitch_align;
+    short unsigned int height_align;
+    short unsigned int dim_count;
+    short unsigned int reserved;
+    short unsigned int reserved2;
+    unsigned int offsets;
+    unsigned int images;
+    unsigned int total;
+    unsigned int plane_mask;
+    short unsigned int level_type;
+    short unsigned int level_count;
+    short unsigned int frame_type;
+    short unsigned int frame_count;
+};
+typedef struct _anon2 SceGimImageHeader;
+struct _anon3;
+struct _anon3 { /* size 0x20 */
+    short unsigned int header_size;
+    short unsigned int reference;
+    short unsigned int frame_start;
+    short unsigned int frame_end;
+    short unsigned int frame_rate;
+    short unsigned int reserved;
+    short unsigned int n_constants;
+    short unsigned int n_functions;
+    unsigned int constants;
+    unsigned int functions;
+    unsigned int keyframes;
+    unsigned int total;
+};
+typedef struct _anon3 SceGimSequenceHeader;
+struct SceGimPicture { /* size 0x8c (gim_picture 1.5.0) */
+    int m_reference;
+    int m_flags;
+    int m_enable_bits;
+    void *m_unk0C;
+    SceGimImageHeader *m_image;
+    SceGimImageHeader *m_palette;
+    int m_buf_width;
+    int m_clut_load;
+    float m_image_crop[4];
+    float m_frame_loop[2];
+    float m_frame_rate;
+    float m_frame;
+    float m_dissolve;
+    int m_image_frame;
+    int m_image_frame2;
+    int m_palette_frame;
+    int m_palette_frame2;
+    SceGimSequenceHeader **m_sequences;
+    int m_n_sequences;
+    int m_current_sequence;
+    int m_image_plane;
+    int m_palette_offset[3];
+    int m_blend[1];
+    int m_func[2];
+    int m_filter[2];
+    int m_wrap[2];
+};
+typedef SceGimImageHeader SceGimPaletteHeader;
+typedef unsigned int size_t;
+
+extern const unsigned char __psp_libinfo__[24];
+
+SceGimPicture *sceGimPictureCreate(SceGimChunk *chunk);
+void sceGimPictureDelete(SceGimPicture *picture);
+SceGimPicture *sceGimPictureDuplicate(SceGimPicture *picture, int flags);
+_Bool sceGimPictureLoadFile(SceGimPicture *picture, const void *buf, int size, int idx);
+_Bool sceGimPictureLoad(SceGimPicture *picture, const SceGimChunk *chunk);
+static SceGimChunk *SCEGIM_CHUNK_NEXT(SceGimChunk *chunk);
+static SceGimChunk *SCEGIM_CHUNK_CHILD(SceGimChunk *chunk);
+static void *SCEGIM_CHUNK_DATA(SceGimChunk *chunk);
+static int SCEGIM_CHUNK_DATA_SIZE(SceGimChunk *chunk);
+void sceGimPictureUnload(SceGimPicture *picture);
+void sceGimPictureAnimate(SceGimPicture *picture, float step);
+void sceGimPictureActivate(SceGimPicture *picture);
+static int pow2(int n);
+void sceGimPictureSetEnableBits(SceGimPicture *picture, int bits, int value);
+int sceGimPictureGetEnableBits(SceGimPicture *picture);
+SceGimImageHeader *sceGimPictureGetImage(SceGimPicture *picture);
+SceGimPaletteHeader *sceGimPictureGetPalette(SceGimPicture *picture);
+void *sceGimPictureGetImagePixels(SceGimPicture *picture, int level, int frame);
+void *sceGimPictureGetPalettePixels(SceGimPicture *picture, int level, int frame);
+void sceGimPictureSetImagePixels(SceGimPicture *picture, int level, int frame, void *pixels);
+void sceGimPictureSetPalettePixels(SceGimPicture *picture, int level, int frame, void *pixels);
+_Bool sceGimPictureReallocImage(SceGimPicture *picture, int format, int w, int h, int level, int frame, void *pixels);
+_Bool sceGimPictureReallocPalette(SceGimPicture *picture, int format, int w, int level, int frame, void *pixels);
+_Bool sceGimPictureHasAnimation(SceGimPicture *picture);
+void sceGimPictureSetFrameLoop(SceGimPicture *picture, float start, float end);
+const float *sceGimPictureGetFrameLoop(SceGimPicture *picture);
+void sceGimPictureSetFrameRate(SceGimPicture *picture, float fps);
+float sceGimPictureGetFrameRate(SceGimPicture *picture);
+void sceGimPictureSetFrame(SceGimPicture *picture, float frame);
+float sceGimPictureGetFrame(SceGimPicture *picture);
+void sceGimPictureSetImageFrame(SceGimPicture *picture, int frame);
+int sceGimPictureGetImageFrame(SceGimPicture *picture);
+void sceGimPictureSetImageFrame2(SceGimPicture *picture, int frame);
+int sceGimPictureGetImageFrame2(SceGimPicture *picture);
+void sceGimPictureSetPaletteFrame(SceGimPicture *picture, int frame);
+int sceGimPictureGetPaletteFrame(SceGimPicture *picture);
+void sceGimPictureSetPaletteFrame2(SceGimPicture *picture, int frame);
+int sceGimPictureGetPaletteFrame2(SceGimPicture *picture);
+void sceGimPictureSetDissolve(SceGimPicture *picture, float dissolve);
+float sceGimPictureGetDissolve(SceGimPicture *picture);
+void sceGimPictureSetImageCrop(SceGimPicture *picture, const float *crop);
+const float *sceGimPictureGetImageCrop(SceGimPicture *picture);
+static void reconfigure_picture(SceGimPicture *picture);
+
+void eval_fcurve( SceGimPicture *picture, SceGimSequenceHeader *sequence, int index, float frame ) ;
+void func_00103480( SceGimPicture *picture, int param, float value );
+void eval_fcurve( SceGimPicture *picture, SceGimSequenceHeader *sequence, int index, float frame );
+
+void func_00102FF4( SceGimPicture *picture, int plane ) ;
+static __inline__ int sceGimPicturePow2( int n )
+{
+	return 1 << ( 32 - __builtin_allegrex_clz( n - 1 ) ) ;
+}
+
+typedef struct {
+	unsigned short param ;
+	unsigned short interp ;
+	unsigned int keyframes ;
+} SceGimFunction ;
+
+
+void sceGimPictureAnimate( SceGimPicture *picture, float step )
+{
+	if ( picture == 0 ) return ;
+	if ( !( picture->m_flags & 0x0010 ) ) return ;
+
+	float frame0 = picture->m_frame ;
+	float frame = frame0 + picture->m_frame_rate * step ;
+	float start = picture->m_frame_loop[ 0 ] ;
+	float end = picture->m_frame_loop[ 1 ] ;
+	if ( frame >= end && frame0 < end ) {
+		frame = ( picture->m_flags & 0x0080 ) ? end : start ;
+	} else if ( frame < start && frame0 >= start ) {
+		frame = ( picture->m_flags & 0x0080 ) ? start : end ;
+	}
+	picture->m_frame = frame ;
+
+	int idx = picture->m_current_sequence ;
+	if ( idx >= 0 && idx < picture->m_n_sequences ) {
+		SceGimSequenceHeader *sequence = picture->m_sequences[ idx ] ;
+		{ int i ; for ( i = 0 ; i < sequence->n_functions ; i ++ ) {
+			eval_fcurve( picture, sequence, i, frame ) ;
+		} }
+		return ;
+	}
+
+	int f = (int)frame ;
+	if ( frame < 0.0f ) f -- ;
+	picture->m_image_frame = f ;
+	picture->m_image_frame2 = f + 1 ;
+	picture->m_palette_frame = f ;
+	picture->m_palette_frame2 = f + 1 ;
+	picture->m_dissolve = frame - (float)f ;
+}
+
+INCLUDE_ASM("nonmatchings/paf_lib_gim_animate", func_00103480);
+
+INCLUDE_ASM("nonmatchings/paf_lib_gim_animate", func_0010362C);
+
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/paf_lib_gim_animate", func_00103820_v152);
+#endif
+#if FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260
+INCLUDE_ASM("nonmatchings/paf_lib_gim_animate", func_001536C4);
+#endif
+
+INCLUDE_ASM("nonmatchings/paf_lib_gim_animate", func_00103828);
+
+INCLUDE_ASM("nonmatchings/paf_lib_gim_animate", sceGimPictureActivate);
+#endif
