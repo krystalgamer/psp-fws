@@ -4036,15 +4036,11 @@ Class_00041F08::~Class_00041F08() {
     D_00045A90 = 0;
 }
 
-void func_00010CB0(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0xC) = arg2;
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00041F30;
-    M2C_FIELD(arg0, s32 *, 8) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+Class_00041F30::Class_00041F30(s32 arg1, s32 arg2) : unk4(0), unk8(arg1), unkC(arg2) {
 }
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION >= 103 && FW_VERSION < 271
 void func_00010CCC(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0xC) = arg2;
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00041F30;
@@ -4071,7 +4067,7 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00010D18);
 INCLUDE_ASM("nonmatchings/video_plugin", func_00010D44);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 void *func_00010D44(s32 arg0, s32 arg1) {
     s32 var_v0;
     void *temp_v0;
@@ -4080,6 +4076,22 @@ void *func_00010D44(s32 arg0, s32 arg1) {
     if (var_v0 == 0) {
         temp_v0 = ((s32) operator new((unsigned int) (0x10)));
         func_00010CCC(temp_v0, arg0, arg1);
+        D_00045A98 = (s32) temp_v0;
+        var_v0 = (s32) temp_v0;
+    }
+    return (void *) var_v0;
+}
+#endif
+
+#if FW_VERSION == 100
+void *func_00010D44(s32 arg0, s32 arg1) {
+    s32 var_v0;
+    void *temp_v0;
+
+    var_v0 = D_00045A98;
+    if (var_v0 == 0) {
+        temp_v0 = ((s32) operator new((unsigned int) (0x10)));
+        _ZN14Class_00041F30C1Eii(temp_v0, arg0, arg1);
         D_00045A98 = (s32) temp_v0;
         var_v0 = (s32) temp_v0;
     }
