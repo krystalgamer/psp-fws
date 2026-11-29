@@ -18,6 +18,12 @@ namespace vsh {
     int GetString_Enter();
 }
 }
+extern "C++" {
+namespace vsh {
+    RetByValue SetButtonNavigationString_Back(wchar_t const*);
+    RetByValue SetButtonNavigationString_Enter(wchar_t const*);
+}
+}
 #endif
 
 #ifdef __cplusplus
@@ -122,8 +128,6 @@ void _ZN14Class_00004AC8D2Ev(void *arg0);
 void _ZN14Class_00004AF0D0Ev(M2C_UNK **arg0);
 void _ZN14Class_00004AF0D1Ev(M2C_UNK **arg0);
 void _ZN14Class_00004AF0D2Ev(M2C_UNK **arg0);
-M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
-M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);
 M2C_UNK func_00000000(...);
 void func_00000198(void);
 void func_00000204(void);

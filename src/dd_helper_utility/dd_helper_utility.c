@@ -91,10 +91,10 @@ INCLUDE_ASM("nonmatchings/dd_helper_utility", func_00000198);
 #else
 void func_00000198(void) {
     void *sp0;
-    _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, ((s32) vsh::GetString_Enter()));
+    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter()))));
     func_000007F0((s32) &D_00004B7C, &sp0);
     func_000007C0(&sp0);
-    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, ((s32) vsh::GetString_Back()));
+    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back()))));
     func_000007F0((s32) &D_00004B88, &sp0);
     func_000007C0(&sp0);
 }
