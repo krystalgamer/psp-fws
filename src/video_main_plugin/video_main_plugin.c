@@ -194,7 +194,7 @@ void func_00000F9C(s32 arg0) {
     } else {
         func_00037354(D_00057204, arg0);
     }
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x80005, &func_00005334, 0);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80005, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_00005334), (void*) (0));
 }
 
 void func_00000FFC(void) {
@@ -797,7 +797,7 @@ void func_00000F9C(s32 arg0) {
     } else {
         func_00037354(D_00057204, arg0);
     }
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x80005, &func_0000566C, 0);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80005, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_0000566C), (void*) (0));
 }
 
 void func_00000FFC(void) {
