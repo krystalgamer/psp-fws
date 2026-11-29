@@ -71,6 +71,8 @@ end:
 }
 #else
 INCLUDE_ASM("nonmatchings/msstor", func_0000009C);
+
+INCLUDE_ASM("nonmatchings/msstor", func_00000134);
 #endif
 
 #if FW_VERSION < 201
@@ -78,18 +80,14 @@ s32 func_00000134(s32 lba, s32 count, void *buf) {
     return D_00009888->read(D_00009B50, lba + D_00009B50->partStart, count, buf);
 }
 #else
-INCLUDE_ASM("nonmatchings/msstor", func_00000134);
+INCLUDE_ASM("nonmatchings/msstor", func_0000017C);
 #endif
 
 #if FW_VERSION < 201
 s32 func_0000017C(s32 lba, s32 count, void *buf) {
     return D_00009888->read(D_00009B50, lba, count, buf);
 }
-#else
-INCLUDE_ASM("nonmatchings/msstor", func_0000017C);
-#endif
 
-#if FW_VERSION < 201
 s32 func_000001BC(s32 lba, s32 count, void *buf) {
     s32 ret;
 
