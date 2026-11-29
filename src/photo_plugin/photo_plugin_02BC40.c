@@ -297,18 +297,16 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A534);
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_000180E8);
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_000181BC);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_000181BC(void **arg0, s32 arg1, s32 arg2) {
     void **temp_v0;
 
-    temp_v0 = M2C_FIELD(*arg0, void **(**)(), 0x24)();
+    temp_v0 = M2C_FIELD(*arg0, void **(**)(), (0x24 + LAYOUT_103_M4))();
     M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, s32, s32), 0xC)(temp_v0, arg1, arg2);
 }
+#endif
 
+#if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001820C);
 #endif
 
@@ -866,27 +864,19 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_02BC40", D_00024E98);
 
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001BD2C);
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C054);
-#endif
-
-#if FW_VERSION == 100
 s32 func_0001C054(void *arg0) {
     void *sp0;
     s32 temp_s0;
     void **temp_a1;
 
-    temp_a1 = M2C_FIELD(arg0, void ***, 0x54);
+    temp_a1 = M2C_FIELD(arg0, void ***, (0x54 + LAYOUT_103_M4));
     M2C_FIELD(*temp_a1, M2C_UNK (**)(void *, void **), 8)(&sp0, temp_a1);
     temp_s0 = func_0001A5EC((s32) arg0, &sp0);
     func_0000389C(&sp0);
     return temp_s0;
 }
-#endif
 
-#if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C0A4);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C154);
@@ -1194,24 +1184,20 @@ __asm__(".globl _ZTV14Class_00025008\n_ZTV14Class_00025008 = D_00025008 - 8\n");
 INCLUDE_RODATA("nonmatchings/photo_plugin_02BC40", D_00024168);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001D690);
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001D8DC);
-#endif
-
-#if FW_VERSION == 100
 void func_0001D8DC(void **arg0, s32 arg1, s32 arg2) {
     void **temp_v0;
 
-    temp_v0 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x54), void ***, 0x14);
+    temp_v0 = M2C_FIELD(M2C_FIELD(arg0, void **, (0x54 + LAYOUT_103_M4)), void ***, 0x14);
     if (temp_v0 != NULL) {
         M2C_FIELD(*temp_v0, M2C_UNK (**)(void **), 0xC)(temp_v0);
     } else {
         func_000181BC(arg0, arg1, arg2);
     }
 }
+#endif
 
+#if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001D924);
 #endif
 

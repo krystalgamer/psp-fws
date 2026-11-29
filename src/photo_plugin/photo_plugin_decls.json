@@ -617,6 +617,7 @@
   "Class_000316C0": "#ifdef __cplusplus\n/* vtable _ZTV14Class_000316C0 is data (vptr = label - 8 + 8) */\nclass Class_000316C0 : public Class_00031648 {\npublic:\n    virtual ~Class_000316C0();\n};\n#endif",
   "Class_000316C0_2": "#ifdef __cplusplus\n/* vtable _ZTV16Class_000316C0_2 is data (vptr = label - 8 + 8) */\nclass Class_000316C0_2 : public Class_00031648 {\npublic:\n    virtual ~Class_000316C0_2();\n};\n#endif",
   "Class_000316C0_3": "#ifdef __cplusplus\n/* vtable _ZTV16Class_000316C0_3 is data (vptr = label - 8 + 8) */\nclass Class_000316C0_3 : public Class_00031648 {\npublic:\n    virtual ~Class_000316C0_3();\n};\n#endif",
+  "LAYOUT_103_M4": "/* class layouts: fields moved by -4 bytes from FW 103 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 103\n#define LAYOUT_103_M4 (-4)\n#else\n#define LAYOUT_103_M4 0\n#endif",
   "LAYOUT_150_M12": "/* class layouts: fields moved by -12 bytes from FW 150 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 150\n#define LAYOUT_150_M12 (-12)\n#else\n#define LAYOUT_150_M12 0\n#endif",
   "LAYOUT_150_M20": "/* class layouts: fields moved by -20 bytes from FW 150 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 150\n#define LAYOUT_150_M20 (-20)\n#else\n#define LAYOUT_150_M20 0\n#endif",
   "LAYOUT_150_M4": "/* class layouts: fields moved by -4 bytes from FW 150 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 150\n#define LAYOUT_150_M4 (-4)\n#else\n#define LAYOUT_150_M4 0\n#endif",
