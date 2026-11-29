@@ -59,6 +59,12 @@ segments:
       - [0xE84, c, pops_017A50]
       - [0x2D21C, c, pops_032938]
       - [0x2E1A0, c, pops_0348E8]
+      - [0x2EB58, c, pops_007340]
+      - [0x2EC00, c, pops_x035340]
+      - [0x2F38C, c, pops_sbrkr]
+      - [0x2F3E8, c, pops_x035B9C]
+      - [0x30768, c, pops_mul_df]
+      - [0x30AE0, c, pops_div_df]
       - { start: 0x310D8, type: asm, name: fini, linker_section: .fini }
       - { start: 0x310F4, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x31504, type: prxpad, order: .text }
@@ -79,7 +85,9 @@ segments:
       - [0x31AC0, .rodata, pops]
       - [0x31B30, .rodata, pops_017A50]
       - [0xE81C4, .rodata, pops_032938]
-      - [0xE95D8, .rodata, pops_0348E8]
+      - [0xE95D8, .rodata, pops_007340]
+      - [0xE95DC, .rodata, pops_x035340]
+      - [0xE9638, .rodata, pops_div_df]
       - { start: 0xE9788, type: prxpad, order: .rodata }
   - name: pops_seg1
     type: code
