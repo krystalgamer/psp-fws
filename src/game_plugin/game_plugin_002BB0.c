@@ -301,7 +301,16 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000042D8);
 
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000043A4);
 
-#if FW_VERSION == 103 || FW_VERSION == 201
+#if FW_VERSION == 103
+void func_000043D4(void) {
+    func_00006768();
+    ((paf::View *) (D_00012094))->paf::View::PlaySound((char const*) (&D_00010C3C));
+    vsh::ShowButtonNavigation_Back((bool) 0);
+    func_000042D8();
+}
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000043D4);
 #endif
 
