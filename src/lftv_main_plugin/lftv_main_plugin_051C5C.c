@@ -7,9 +7,9 @@
 void func_00051C5C(struct Unk_func_00051C5C_0 *arg0) {
     arg0->unk0 = &D_0005DAA0;
     arg0->unk2C = &D_0005DAD0;
-    func_00050DFC((Unk_func_00050DFC_0*) &arg0->unk2C);
+    _ZN14Class_0005D9E8D2Ev((Unk_func_00050DFC_0*) &arg0->unk2C);
     arg0->unk14 = &D_0005DAD0;
-    func_00050DFC((Unk_func_00050DFC_0*) &arg0->unk14);
+    _ZN14Class_0005D9E8D2Ev((Unk_func_00050DFC_0*) &arg0->unk14);
     func_00051884((s32) ((u8 *)arg0 + 4));
     arg0->unk0 = &D_0005DB00;
 }
@@ -17,9 +17,9 @@ void func_00051C5C(struct Unk_func_00051C5C_0 *arg0) {
 void func_00051CC4(struct Unk_func_00051CC4_0 *arg0) {
     arg0->unk0 = &D_0005DAA0;
     arg0->unk2C = &D_0005DAD0;
-    func_00050DFC((Unk_func_00050DFC_0*) &arg0->unk2C);
+    _ZN14Class_0005D9E8D2Ev((Unk_func_00050DFC_0*) &arg0->unk2C);
     arg0->unk14 = &D_0005DAD0;
-    func_00050DFC((Unk_func_00050DFC_0*) &arg0->unk14);
+    _ZN14Class_0005D9E8D2Ev((Unk_func_00050DFC_0*) &arg0->unk14);
     func_00051884((s32) ((u8 *)arg0 + 4));
     arg0->unk0 = &D_0005DB00;
     operator delete((void *) (arg0));
@@ -38,13 +38,13 @@ void func_00051DE8(M2C_UNK **arg0) {
 
 void func_00051E10(M2C_UNK **arg0) {
     *arg0 = &D_0005DAD0;
-    func_00050DFC((Unk_func_00050DFC_0*) arg0);
+    _ZN14Class_0005D9E8D2Ev((Unk_func_00050DFC_0*) arg0);
     operator delete((void *) (arg0));
 }
 
 void func_00051E48(M2C_UNK **arg0) {
     *arg0 = &D_0005DAD0;
-    func_00050DFC((Unk_func_00050DFC_0*) arg0);
+    _ZN14Class_0005D9E8D2Ev((Unk_func_00050DFC_0*) arg0);
 }
 #endif
 

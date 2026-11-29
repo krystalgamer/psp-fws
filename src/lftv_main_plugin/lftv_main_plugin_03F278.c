@@ -2426,29 +2426,15 @@ void func_0004AAC0(struct Unk_func_0004AAC0_0 *arg0, s32 arg1, s32 arg2) {
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_0004AB24);
 
-INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_0004AC3C);
-
-void func_0004AC7C(struct Unk_func_0004AC7C_0 *arg0) {
+Class_0005D5C8::~Class_0005D5C8() {
     s32 temp_a1;
 
-    temp_a1 = arg0->unk4;
-    arg0->unk0 = &D_0005D5C8;
+    temp_a1 = this->unk4;
     if (temp_a1 == 0) {
 
     } else {
         operator delete[]((void *) (temp_a1));
     }
-}
-
-void func_0004ACBC(struct Unk_func_0004ACBC_0 *arg0) {
-    s32 temp_v1;
-
-    temp_v1 = arg0->unk4;
-    arg0->unk0 = &D_0005D5C8;
-    if (temp_v1 != 0) {
-        operator delete[]((void *) (temp_v1));
-    }
-    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_0004AD0C);
@@ -2518,6 +2504,8 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_0004B3AC);
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D5C8);
 
+__asm__(".globl _ZTV14Class_0005D5C8\n_ZTV14Class_0005D5C8 = D_0005D5C8 - 8\n");
+
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D5E8);
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D5EC);
@@ -2564,29 +2552,10 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_0004BFF0);
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_0004C0A4);
 
-void func_0004C0FC(struct Unk_func_0004C0FC_0 *arg0) {
-    arg0->unk0 = &D_0005D700;
-    if (arg0->unk18 != 0) {
-        func_0004C1E8((s32) arg0);
+Class_0005D700::~Class_0005D700() {
+    if (this->unk18 != 0) {
+        func_0004C1E8((s32) this);
     }
-    func_000504B0((s32) arg0);
-}
-
-void func_0004C148(struct Unk_func_0004C148_0 *arg0) {
-    arg0->unk0 = &D_0005D700;
-    if (arg0->unk18 != 0) {
-        func_0004C1E8((s32) arg0);
-    }
-    func_000504B0((s32) arg0);
-}
-
-void func_0004C194(struct Unk_func_0004C194_0 *arg0) {
-    arg0->unk0 = &D_0005D700;
-    if (arg0->unk18 != 0) {
-        func_0004C1E8((s32) arg0);
-    }
-    func_000504B0((s32) arg0);
-    operator delete((void *) (arg0));
 }
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D698);
@@ -2689,13 +2658,13 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_0004DB48);
 
 void func_0004DC4C(M2C_UNK **arg0) {
     *arg0 = &D_0005D778;
-    func_0004AC3C((s32) arg0);
+    _ZN14Class_0005D5C8D2Ev((s32) arg0);
     operator delete((void *) (arg0));
 }
 
 void func_0004DC84(M2C_UNK **arg0) {
     *arg0 = &D_0005D778;
-    func_0004AC3C((s32) arg0);
+    _ZN14Class_0005D5C8D2Ev((s32) arg0);
 }
 
 s32 func_0004DCAC(struct Unk_func_0004DCAC_0 *arg0) {
@@ -2730,6 +2699,8 @@ INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D6F0);
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D6F4);
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D700);
+
+__asm__(".globl _ZTV14Class_0005D700\n_ZTV14Class_0005D700 = D_0005D700 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D738);
 
@@ -2862,13 +2833,13 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_0004F08C);
 
 void func_0004F1A4(M2C_UNK **arg0) {
     *arg0 = &D_0005D840;
-    func_0004AC3C((s32) arg0);
+    _ZN14Class_0005D5C8D2Ev((s32) arg0);
     operator delete((void *) (arg0));
 }
 
 void func_0004F1DC(M2C_UNK **arg0) {
     *arg0 = &D_0005D840;
-    func_0004AC3C((s32) arg0);
+    _ZN14Class_0005D5C8D2Ev((s32) arg0);
 }
 
 s32 func_0004F204(struct Unk_func_0004F204_0 *arg0) {
@@ -3044,29 +3015,13 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_00050210);
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_000503A0);
 
-INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_000504B0);
-
-void func_00050500(s32 **arg0) {
+Class_0005D918::~Class_0005D918() {
     s32 temp_v1;
 
-    temp_v1 = M2C_FIELD(arg0, s32 *, 8);
-    M2C_FIELD(arg0, s32 **, 0) = &D_0005D918;
+    temp_v1 = M2C_FIELD(this, s32 *, 8);
     if (temp_v1 != 0) {
         operator delete[]((void *) (temp_v1));
     }
-    _ZN14Class_0005D948D2Ev(arg0);
-}
-
-void func_00050550(s32 **arg0) {
-    s32 temp_v1;
-
-    temp_v1 = M2C_FIELD(arg0, s32 *, 8);
-    M2C_FIELD(arg0, s32 **, 0) = &D_0005D918;
-    if (temp_v1 != 0) {
-        operator delete[]((void *) (temp_v1));
-    }
-    _ZN14Class_0005D948D2Ev(arg0);
-    operator delete((void *) (arg0));
 }
 
 void func_000505A8(struct Unk_func_000505A8_0 *arg0) {
@@ -3119,6 +3074,8 @@ INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D8E8);
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D908);
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D918);
+
+__asm__(".globl _ZTV14Class_0005D918\n_ZTV14Class_0005D918 = D_0005D918 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D948);
 
@@ -3223,39 +3180,15 @@ void func_00050D6C(struct Unk_func_00050D6C_0 *arg0, s32 arg1, s32 arg2, s32 arg
     func_00050F0C((s32) arg0);
 }
 
-void func_00050DFC(struct Unk_func_00050DFC_0 *arg0) {
+Class_0005D9E8::~Class_0005D9E8() {
     s32 temp_a1;
 
-    temp_a1 = arg0->unk4;
-    arg0->unk0 = &D_0005D9E8;
+    temp_a1 = this->unk4;
     if (temp_a1 == 0) {
 
     } else {
         operator delete[]((void *) (temp_a1));
     }
-}
-
-void func_00050E3C(struct Unk_func_00050E3C_0 *arg0) {
-    s32 temp_a1;
-
-    temp_a1 = arg0->unk4;
-    arg0->unk0 = &D_0005D9E8;
-    if (temp_a1 == 0) {
-
-    } else {
-        operator delete[]((void *) (temp_a1));
-    }
-}
-
-void func_00050E7C(struct Unk_func_00050E7C_0 *arg0) {
-    s32 temp_v1;
-
-    temp_v1 = arg0->unk4;
-    arg0->unk0 = &D_0005D9E8;
-    if (temp_v1 != 0) {
-        operator delete[]((void *) (temp_v1));
-    }
-    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_00050ECC);
@@ -3331,13 +3264,13 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_00051618);
 
 void func_000516DC(M2C_UNK **arg0) {
     *arg0 = &D_0005DA78;
-    func_0004AC3C((s32) arg0);
+    _ZN14Class_0005D5C8D2Ev((s32) arg0);
     operator delete((void *) (arg0));
 }
 
 void func_00051714(M2C_UNK **arg0) {
     *arg0 = &D_0005DA78;
-    func_0004AC3C((s32) arg0);
+    _ZN14Class_0005D5C8D2Ev((s32) arg0);
 }
 
 s32 func_0005173C(struct Unk_func_0005173C_0 *arg0) {
