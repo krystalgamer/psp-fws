@@ -201,19 +201,11 @@ void func_00016678(struct Unk_func_00016678_0 *arg0, s32 arg1, s32 arg2) {
 
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_000166A4);
 
-#if FW_VERSION == 271
+#if FW_VERSION < 282
 void func_0000F38C(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
+    M2C_FIELD(arg0, s32 *, (0x3C + LAYOUT_271_M32)) = arg1;
 }
-#endif
-
-#if FW_VERSION < 271
-void func_0000F38C(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x3C) = arg1;
-}
-#endif
-
-#if FW_VERSION >= 282
+#else
 void func_0001672C(struct Unk_func_0001672C_0 *arg0, s32 arg1) {
     arg0->unk1C = arg1;
 }

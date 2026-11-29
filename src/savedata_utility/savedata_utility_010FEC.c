@@ -1009,15 +1009,11 @@ s32 func_0000C824(s32 arg0) {
 
 #if FW_VERSION >= 103 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000C824);
-
-void func_0000C860(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-}
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 282
 void func_0000C860(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, s32 *, (0xC + LAYOUT_103_P4)) = 0;
 }
 #endif
 
