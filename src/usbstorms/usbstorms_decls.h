@@ -9,10 +9,14 @@ extern s32 D_00002D00;
 extern s32 D_00002D20;
 extern s32 D_00002DB0;
 extern s32 D_00002DD0;
+extern s32 D_00002E00;
 extern s32 D_00002E10;
 extern s32 D_00003460;
 
 M2C_UNK Kprintf(M2C_UNK *, M2C_UNK *);
+M2C_UNK func_000026C0(M2C_UNK *, M2C_UNK *);
+s32 func_00002770(M2C_UNK *);
+s32 func_00002778(M2C_UNK *);
 s32 func_00003944(s32 arg0, s32 arg1);
 s32 func_00004380(void);
 M2C_UNK memset(M2C_UNK *, M2C_UNK, M2C_UNK);
