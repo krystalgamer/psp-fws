@@ -53,6 +53,7 @@ class Module:
         # compiled for this one (tools/fwblocks.py)
         self.fwvers = sorted({FB.fwnum(x) for x in sharing_versions(ver, mod)})
         self.shared = len(self.fwvers) > 1
+        self.decl_swaps = {}  # old prototype -> new one (void_ok)
         self.src = self.srcdir / f"{mod}.c"
         self.decls_h = self.srcdir / f"{mod}_decls.h"
         self.store_path = self.srcdir / f"{mod}_decls.json"
@@ -238,7 +239,10 @@ class Module:
             return []
         now = self._cpp_views()
         # line multisets: the decls writer may reorder unchanged type definitions
-        out = [fv for fv, t in now.items() if sorted(self.base_views.get(fv, "").splitlines()) != sorted(t.splitlines())]
+        new_decls = set(self.decl_swaps.values())
+        sw = lambda t: sorted(self.decl_swaps.get(l.strip(), l.strip() if l.strip() in new_decls else l)
+                              for l in t.splitlines())
+        out = [fv for fv, t in now.items() if sw(self.base_views.get(fv, "")) != sw(t)]
         if out and os.environ.get("AD_DEBUG_VIEWS"):
             d = difflib.unified_diff(self.base_views[out[0]].splitlines(), now[out[0]].splitlines(), lineterm="", n=1)
             print("\n".join(list(d)[:30]))
@@ -641,6 +645,63 @@ def byte_offsets(body, name):
     return body
 
 
+_TYPEWORDS = {"int", "char", "short", "long", "signed", "unsigned", "float", "double", "void", "bool",
+              "const", "volatile", "struct", "union", "enum"}
+
+
+def split_params(ps):
+    """`s32, Foo *p` -> ["s32", "Foo *"] (types only); None if not plain."""
+    ps = ps.strip()
+    if ps in ("", "void"):
+        return []
+    if "(" in ps or "..." in ps or "<" in ps:
+        return None
+    out = []
+    for x in ps.split(","):
+        x = x.strip()
+        m = re.match(r"^(.*?[\s*&])(\w+)$", x)
+        if m and m[2] not in _TYPEWORDS and m[1].strip() not in ("", "struct", "union", "enum") \
+                and not re.fullmatch(r"(?:const\s+)?(?:struct|union|enum)\s+", m[1]):
+            x = m[1]
+        out.append(x.strip())
+    return out
+
+
+def adopt_decl(decl, body, name):
+    """The function already has a prototype (C callers were compiled with it): write the draft with
+    the prototype's parameter types (and its non-void return type), names argN kept. The draft is
+    still compared word by word, so a type that changes the code just fails."""
+    dm = re.match(rf"^\s*(?:extern\s+)?(.*?)\b{name}\s*\((.*)\)\s*;\s*$", decl, re.S)
+    bm = re.match(rf"^(.*?)\b{name}\(([^)]*)\)( \{{)", body, re.S)
+    if not dm or not bm or "\n" in bm[1].strip():
+        return body
+    dps, bps = split_params(dm[2]), split_params(bm[2])
+    if dps is None or bps is None or len(bps) > len(dps):
+        return body
+    bnames = [re.search(r"(\w+)$", x.strip())[1] for x in bm[2].split(",")] if bps else []
+    if any(not re.fullmatch(r"arg\d+", n) for n in bnames) or bnames != [f"arg{i}" for i in range(len(bnames))]:
+        return body
+    params = ", ".join(f"{t}{'' if t.endswith(('*', '&')) else ' '}arg{i}" for i, t in enumerate(dps)) or "void"
+    ret = dm[1].strip()
+    bret = bm[1].strip()
+    if ret == "void" and bret != "void" or not ret:
+        return body
+    if bret == "void" and ret != "void":
+        ret = "void"  # void_ok() decides whether the prototype may become void
+    return f"{ret} {name}({params}) {{" + body[bm.end():]
+
+
+def void_ok(mod, name, old, new):
+    """`T f(..)` -> `void f(..)` with the same parameters, when every C call ignores the value."""
+    if not re.match(r"^\s*void\b", new) or not same_decl(re.sub(rf"^.*?\b{name}\(", f"void {name}(", old.strip(), flags=re.S), new):
+        return False
+    for line in mod.all_text().splitlines():
+        if re.search(rf"\b{name}\b", line) and not line.startswith(("INCLUDE_ASM", "#")):
+            if not re.match(rf"^\s*(?:\w+(?:::|->|\.))*{name}\(.*\);\s*(?://.*)?$", line) or "=" in line.split(name)[0]:
+                return False
+    return True
+
+
 def try_func(mod, name, header_ctx):
     """Try each m2c target, with the SDK prototype of the function first."""
     own = protos.sdk_protos().get(name) if name not in mod.store["funcs"] else None
@@ -670,6 +731,8 @@ def _try_func(mod, name, header_ctx, target, seen):
     if body is not None:
         body = fill_params(body, name)
         body = byte_offsets(body, name)
+    if body is not None and name in mod.store["funcs"] and name not in mod.store.get("dwarf", []):
+        body = adopt_decl(mod.store["funcs"][name], body, name)
     if body is not None and name in mod.store.get("dwarf", []) and "{" in body:
         # the original prototype (devkit DWARF) instead of m2c's types
         body = mod.store["funcs"][name][:-1] + " {" + body.split("{", 1)[1]
@@ -700,11 +763,15 @@ def _try_func(mod, name, header_ctx, target, seen):
         if k in mod.store["funcs"] and not same_decl(mod.store["funcs"][k], v):
             # a function may replace its own (stale) prototype only if no C
             # code already calls it under the old one
-            if k != name or re.search(rf"^(?!INCLUDE_ASM).*\b{k}\(", mod.all_text(), re.M):
+            if k != name or (re.search(rf"^(?!INCLUDE_ASM).*\b{k}\(", mod.all_text(), re.M)
+                             and not void_ok(mod, k, mod.store["funcs"][k], v)):
                 return None
             # another firmware version defines it in C with the old prototype
             if mod.shared and mod.defined_elsewhere(name):
                 return None
+            # the prototype line itself may change in the other versions' views (callers ignore the value)
+            mod.decl_swaps[mod.store["funcs"][k].strip()] = v.strip()
+            header_ctx = header_ctx.replace(mod.store["funcs"][k].strip(), v.strip())
     for k, v in new_vars.items():
         if k in mod.store["vars"] and not same_decl(mod.store["vars"][k], v):
             return None
