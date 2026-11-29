@@ -1308,7 +1308,15 @@ void func_000328DC(M2C_UNK **arg0) {
 INCLUDE_ASM("nonmatchings/video_main_plugin_0286EC", func_0003291C);
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_0286EC", func_000329A0);
+#endif
 
+#if FW_VERSION >= 300 && FW_VERSION < 350
+Class_00051998_b2::~Class_00051998_b2() {
+    sceKernelDeleteSema(this->unk44);
+}
+#endif
+
+#if FW_VERSION == 282 || FW_VERSION >= 350
 void func_00032A24(struct Unk_func_00032A24_0 *arg0) {
     arg0->unk0 = &D_00054E60;
     sceKernelDeleteSema(arg0->unk44);
@@ -1331,7 +1339,7 @@ void func_00032AA4(struct Unk_func_00032AA4_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 282 && FW_VERSION < 350
+#if FW_VERSION == 282
 void func_00032AA4(struct Unk_func_00032AA4_0 *arg0) {
     arg0->unk0 = &D_00054E60;
     sceKernelDeleteSema(arg0->unk44);
@@ -1457,9 +1465,21 @@ __asm__(".globl _ZTV14Class_00051960\n_ZTV14Class_00051960 = D_00054E28 - 8\n");
 INCLUDE_RODATA("nonmatchings/video_main_plugin_0286EC", D_00054E48);
 
 INCLUDE_RODATA("nonmatchings/video_main_plugin_0286EC", D_00054E60);
+#endif
 
+#if FW_VERSION >= 300 && FW_VERSION < 350
+__asm__(".globl _ZTV17Class_00051998_b2\n_ZTV17Class_00051998_b2 = D_00054E60 - 8\n");
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_RODATA("nonmatchings/video_main_plugin_0286EC", D_00054E90);
+#endif
 
+#if FW_VERSION >= 300 && FW_VERSION < 350
+__asm__(".globl _ZTV14Class_00054E90\n_ZTV14Class_00054E90 = D_00054E90 - 8\n");
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_RODATA("nonmatchings/video_main_plugin_0286EC", D_00054EB8);
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_0286EC", func_00033374);
