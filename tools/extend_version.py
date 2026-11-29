@@ -126,6 +126,12 @@ def ranges(text, ref, new):
     return text
 
 
+def single_version(text, ref, versions):
+    """Every function/rodata entry of the file is compiled by REF only."""
+    ents = [e for e in FM.parse(text, versions) if e.kind != "other"]
+    return bool(ents) and all(e.vers == {ref} for e in ents)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("module")
@@ -138,6 +144,8 @@ def main():
     sd = src_dir(a.ref, a.module)
     changed, widened = [], []
     for p in sorted(sd.iterdir()):
+        if p.suffix == ".c" and single_version(p.read_text(), ref, versions):
+            continue  # a TU of REF alone (e.g. a library object as REF links it): NEW gets its own asm there
         if p.suffix in (".c", ".h"):
             t = p.read_text()
             n = ranges(rewrite(t, ref, new, versions), ref, new) if p.suffix == ".c" else rewrite(t, ref, new, versions)
