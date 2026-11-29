@@ -659,7 +659,7 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEve
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C8140);
 
 void _ZN3paf9PhHandler11SetDeleteCBEPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(s32 arg0, s32 arg1, s32 arg2) {
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x100000, arg1, arg2);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x100000, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (arg1), (void*) (arg2));
 }
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C83C0);

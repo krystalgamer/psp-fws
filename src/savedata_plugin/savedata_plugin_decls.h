@@ -43,6 +43,14 @@ public:
     int HideDelete();
 };
 }
+enum Locale {};
+extern "C++" {
+namespace vsh {
+    int GetString_Back(Locale);
+    int GetString_Enter(Locale);
+    int GetString_Option(Locale);
+}
+}
 #endif
 
 #ifdef __cplusplus
@@ -832,9 +840,6 @@ void _ZN14Class_00022B58D0Ev(M2C_UNK **arg0);
 void _ZN14Class_00022B58D1Ev(M2C_UNK **arg0);
 void _ZN14Class_00022B58D2Ev(M2C_UNK **arg0);
 M2C_UNK _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(M2C_UNK *, s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
-s32 _ZN3vsh14GetString_BackE6Locale(M2C_UNK);
-s32 _ZN3vsh15GetString_EnterE6Locale(M2C_UNK);
-s32 _ZN3vsh16GetString_OptionE6Locale(M2C_UNK);
 M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
 M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);
 M2C_UNK _ZN3vsh32SetButtonNavigationString_OptionEPKw(void *, s32);

@@ -18,6 +18,13 @@ namespace vsh {
     int ShowButtonNavigation_Back(bool);
 }
 }
+enum Locale {};
+extern "C++" {
+namespace vsh {
+    int GetString_Back(Locale);
+    int GetString_Enter(Locale);
+}
+}
 #endif
 
 typedef void (*func_ptr)(void);
@@ -37,8 +44,6 @@ extern void _Jv_RegisterClasses(void *) __attribute__((weak));
 extern void __deregister_frame_info(const void *begin) __attribute__((weak));
 extern void __register_frame_info(const void *begin, void *object) __attribute__((weak));
 
-s32 _ZN3vsh14GetString_BackE6Locale(M2C_UNK);
-s32 _ZN3vsh15GetString_EnterE6Locale(M2C_UNK);
 M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
 M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);
 M2C_UNK func_00000000(...);

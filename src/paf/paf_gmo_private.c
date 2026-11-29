@@ -7,14 +7,6 @@
 /* SDK gmo_model library: devkit 0.6.0's src/gmo_model/gmo_private.c, preprocessed (macros expanded) */
 #include "paf_gmo_private.h"
 
-
-
-
-
-
-
-
-
 int func_00159454( SceGmoChunk *chunk, int type )
 {
  int count = 0 ;
@@ -83,5 +75,4 @@ _Bool func_00159658( void *ptr_ptr, const void *src, int size )
  memcpy( *(void **)ptr_ptr, src, size ) ;
  return 1 ;
 }
-
 #endif

@@ -69,34 +69,6 @@ unsigned int func_00157B30( const vec4 *src );
 unsigned int func_00157C44( unsigned int src1, unsigned int src2, float rate );
 float *func_00157D40( float *dst, const float *src1, const float *src2, int dim, float rate );
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 INCLUDE_ASM("nonmatchings/paf_150_gmo_material", func_001563B8);
 
 void func_001564A0( SceGmoMaterial *material )
@@ -354,5 +326,4 @@ INCLUDE_ASM("nonmatchings/paf_150_gmo_material", func_00157C44);
 INCLUDE_ASM("nonmatchings/paf_150_gmo_material", func_00157D40);
 
 INCLUDE_ASM("nonmatchings/paf_150_gmo_material", func_00157DE4);
-
 #endif

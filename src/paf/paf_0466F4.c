@@ -121,20 +121,7 @@ INCLUDE_ASM("nonmatchings/paf_0466F4", func_00048590);
 
 INCLUDE_ASM("nonmatchings/paf_0466F4", func_000486AC);
 
-void func_000486FC(M2C_UNK **arg0) {
-    *arg0 = &D_001715E0;
-    _ZN14Class_00126EC8D2Ev((s32) arg0);
-}
-
-void func_00048724(M2C_UNK **arg0) {
-    *arg0 = &D_001715E0;
-    _ZN14Class_00126EC8D2Ev((s32) arg0);
-}
-
-void func_0004874C(M2C_UNK **arg0) {
-    *arg0 = &D_001715E0;
-    _ZN14Class_00126EC8D2Ev((s32) arg0);
-    operator delete((void *) (arg0));
+Class_001717B4::~Class_001717B4() {
 }
 
 INCLUDE_ASM("nonmatchings/paf_0466F4", func_00048784);

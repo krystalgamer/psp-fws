@@ -51,7 +51,6 @@
   "_ZN3paf8PhWidget9FindChildEPKci": "s32 _ZN3paf8PhWidget9FindChildEPKci(s32, M2C_UNK *, M2C_UNK);",
   "_ZN3paf8PhWidgetD2Ev": "M2C_UNK _ZN3paf8PhWidgetD2Ev(M2C_UNK **);",
   "_ZN3paf9PhSRender8SetStyleEif": "M2C_UNK _ZN3paf9PhSRender8SetStyleEif(s32);",
-  "_ZN3vsh14GetString_BackE6Locale": "s32 _ZN3vsh14GetString_BackE6Locale(M2C_UNK);",
   "_ZN3vsh15GetString_EnterE6Locale": "s32 _ZN3vsh15GetString_EnterE6Locale(M2C_UNK);",
   "_ZN3vsh30SetButtonNavigationString_BackEPKw": "M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);",
   "_ZN3vsh31SetButtonNavigationString_EnterEPKw": "M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);",
@@ -1764,7 +1763,7 @@
   "sce_paf_private_strlen": "s32 sce_paf_private_strlen(s32);"
  },
  "types": {
-  "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int ShowButtonNavigation_Back(bool);\n    int ShowButtonNavigation_Enter(bool);\n}\n}\nnamespace vsh {\nclass MessageDialog {\npublic:\n    int HideDelete();\n};\n}\nnamespace paf {\nclass PhApplication {\npublic:\n    static int FinishDispList();\n    static int StartDispList();\n};\n}\nnamespace paf {\nclass PhHandler {\npublic:\n    int KillTimerCB(int);\n};\n}\nclass vec4;\nnamespace paf {\nclass PhSRender {\npublic:\n    int GetStyle(int, bool&) const;\n    int GetStyle(int, int&) const;\n    int GetStyle(int, vec4&) const;\n    int SetStyle(int, int);\n    int SetStyle(int, vec4 const&);\n};\n}\n#endif",
+  "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int ShowButtonNavigation_Back(bool);\n    int ShowButtonNavigation_Enter(bool);\n}\n}\nnamespace vsh {\nclass MessageDialog {\npublic:\n    int HideDelete();\n};\n}\nnamespace paf {\nclass PhApplication {\npublic:\n    static int FinishDispList();\n    static int StartDispList();\n};\n}\nnamespace paf {\nclass PhHandler {\npublic:\n    int KillTimerCB(int);\n};\n}\nclass vec4;\nnamespace paf {\nclass PhSRender {\npublic:\n    int GetStyle(int, bool&) const;\n    int GetStyle(int, int&) const;\n    int GetStyle(int, vec4&) const;\n    int SetStyle(int, int);\n    int SetStyle(int, vec4 const&);\n};\n}\nenum Locale {};\nextern \"C++\" {\nnamespace vsh {\n    int GetString_Back(Locale);\n}\n}\n#endif",
   "Class_000481D0": "#ifdef __cplusplus\n/* vtable _ZTV14Class_000481D0 is data (vptr = label - 8 + 8) */\nclass Class_000481D0 {\npublic:\n    virtual ~Class_000481D0();\n};\n#endif",
   "Class_00061BA0": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00061BA0 is data (vptr = label - 8 + 8) */\nclass Class_00061BA0 : public Class_00062640 {\npublic:\n    virtual ~Class_00061BA0();\n};\n#endif",
   "Class_00061CC8": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00061CC8 is data (vptr = label - 8 + 8) */\nclass Class_00061CC8 : public Class_00062640 {\npublic:\n    virtual ~Class_00061CC8();\n};\n#endif",

@@ -23,6 +23,18 @@ namespace vsh {
     int GetString_Back();
 }
 }
+enum Locale {};
+extern "C++" {
+namespace vsh {
+    int GetString_Back(Locale);
+}
+}
+namespace paf {
+class PhHandler {
+public:
+    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
+};
+}
 #endif
 
 struct Unk_func_00004BA8_0 {
@@ -113,6 +125,13 @@ struct Unk_func_00006E54_0 {
 
 typedef void (*func_ptr)(void);
 
+#ifndef __cplusplus
+typedef struct PhHandler PhHandler;
+struct PhHandler {
+    void *vptr;
+};
+#endif
+
 extern s8 D_00006278;
 extern M2C_UNK D_000065BC;
 extern s32 D_00006718;
@@ -178,8 +197,6 @@ extern s32 func_00002528;
 s32 Job_Cancel(M2C_UNK, s32);
 M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, s32, M2C_UNK, M2C_UNK, M2C_UNK *);
 M2C_UNK _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(M2C_UNK *, s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
-M2C_UNK _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(s32, M2C_UNK, M2C_UNK *, M2C_UNK);
-s32 _ZN3vsh14GetString_BackE6Locale(M2C_UNK);
 M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
 M2C_UNK func_00000000(...);
 void func_0000015C(void);

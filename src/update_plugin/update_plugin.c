@@ -369,7 +369,7 @@ void func_00000320(s32 arg0) {
     func_000036EC(&sp0);
     vsh::ShowButtonNavigation_Back((bool) 1);
     vsh::BusyIcon_Inc();
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10001, func_00001DE0, 0);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00001DE0), (void*) (0));
     temp_v0 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) ("update_network_check_version_text"), 0));
     M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0x70)(temp_v0, 0xF, 0x20);
 }
@@ -426,7 +426,7 @@ void func_0000086C(s32 arg0) {
     func_000036EC(&sp0);
     vsh::ShowButtonNavigation_Back((bool) 1);
     vsh::BusyIcon_Inc();
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10001, func_00002FE4, 0);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00002FE4), (void*) (0));
     temp_v0 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) ("update_network_check_version_text"), 0));
     M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0x70)(temp_v0, 0xF, 0x20);
 }
@@ -445,7 +445,7 @@ void func_0000086C(s32 arg0) {
     func_000036EC(&sp0);
     vsh::ShowButtonNavigation_Back((bool) 1);
     vsh::BusyIcon_Inc();
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10001, func_00002FE4, 0);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00002FE4), (void*) (0));
     temp_v0 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) ("update_network_check_version_text"), 0));
     (*temp_v0)->unk70(temp_v0, 0xF, 0x20);
 }
