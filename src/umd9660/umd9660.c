@@ -1417,7 +1417,9 @@ INCLUDE_ASM("nonmatchings/umd9660", func_00003C8C);
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/umd9660", func_00004288);
 
-INCLUDE_ASM("nonmatchings/umd9660", func_00004450);
+SceUmd9660File *func_00004450(void) {
+    return D_00007000;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -1500,7 +1502,9 @@ INCLUDE_ASM("nonmatchings/umd9660", func_00003A18);
 #endif
 
 #if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/umd9660", func_00004544);
+s32 func_00004544(void) {
+    return (sceUmdManGetIntrStateFlag() & 0xF) != 0;
+}
 #endif
 
 #if FW_VERSION >= 330
