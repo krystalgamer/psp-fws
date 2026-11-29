@@ -3,7 +3,7 @@
 /* SDK gmo_motion.o (cc1 1.6.1), after psp-compiler-ground decomp_src/umdt/graphics_model/gmo_motion.c */
 #include "common.h"
 
-#if FW_VERSION == 270 || FW_VERSION == 271
+#if FW_VERSION >= 270 && FW_VERSION < 280
 #include "paf_gmo_private.h"
 #if FW_VERSION == 270
 extern char D_001A2AAC[];
@@ -27,22 +27,6 @@ void func_00158854( SceGmoMotion *motion, SceGmoModel *model, float step );
 int func_00158C0C( SceGmoChunk *chunk, float frame, float *output );
 float func_00158F78( float f0, float f1, float f2, float f3, float f );
 quat *func_001591AC( quat *dst, const quat *src1, const quat *src2, float rate );
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 INCLUDE_ASM("nonmatchings/paf_lib3_gmo_motion", func_00158404);
 
@@ -275,10 +259,14 @@ INCLUDE_ASM("nonmatchings/paf_lib3_gmo_motion", func_00158F78);
 INCLUDE_ASM("nonmatchings/paf_lib3_gmo_motion", func_001591AC);
 
 #if FW_VERSION == 270
+
 INCLUDE_RODATA("nonmatchings/paf_lib3_gmo_motion", D_0019FBAC);
+
 #endif
 #if FW_VERSION == 271
+
 INCLUDE_RODATA("nonmatchings/paf_lib3_gmo_motion", D_001A0B7C);
+
 #endif
 
 INCLUDE_ASM("nonmatchings/paf_lib3_gmo_motion", func_00159390);

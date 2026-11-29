@@ -24,31 +24,6 @@ int func_00158C0C( SceGmoChunk *chunk, float frame, float *output );
 float func_00158F78( float f0, float f1, float f2, float f3, float f );
 quat *func_001591AC( quat *dst, const quat *src1, const quat *src2, float rate );
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 INCLUDE_ASM("nonmatchings/paf_280_gmo_motion", func_00158404);
 
 void func_001584C8( SceGmoMotion *motion )
@@ -242,5 +217,4 @@ INCLUDE_ASM("nonmatchings/paf_280_gmo_motion", func_00159590);
 INCLUDE_ASM("nonmatchings/paf_280_gmo_motion", func_001595F4);
 
 INCLUDE_ASM("nonmatchings/paf_280_gmo_motion", func_00159658);
-
 #endif

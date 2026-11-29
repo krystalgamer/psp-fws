@@ -3,7 +3,7 @@
 /* SDK gmo_part.o (cc1 1.6.1), after psp-compiler-ground decomp_src/umdt/graphics_model/gmo_part.c */
 #include "common.h"
 
-#if FW_VERSION == 270 || FW_VERSION == 271
+#if FW_VERSION >= 270 && FW_VERSION < 280
 /* SDK gmo_model library: devkit 0.6.0's src/gmo_model/gmo_part.c, preprocessed (macros expanded) */
 #include "paf_gmo_private.h"
 
@@ -38,22 +38,6 @@ void func_00155FD0( SceGmoDrawArrays *cmd );
 void func_00156060( SceGmoDrawBSpline *cmd );
 void func_0015615C( SceGmoDrawRectMesh *cmd );
 void func_001562A4( SceGmoDrawRectPatch *cmd );
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 SceGmoPart *func_001556A4( SceGmoChunk *chunk )
 {

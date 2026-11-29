@@ -3,7 +3,7 @@
 /* SDK gim_callback.o (cc1 1.5.1), after psp-compiler-ground decomp_src/umdt/graphics_model/gim_callback.c */
 #include "common.h"
 
-#if FW_VERSION == 270 || FW_VERSION == 271 || FW_VERSION == 280
+#if FW_VERSION >= 270 && FW_VERSION < 282
 /* SDK gim_picture library: devkit 0.6.0's src/gim_picture/gim_callback.c, preprocessed (macros expanded) */
 #include "paf_gim_private.h"
 #define g_alloc_memory D_001A4D24
@@ -17,10 +17,6 @@ extern void *(*g_alloc_memory2)( size_t size );
 extern void (*g_free_memory2)( void *addr );
 
 void sceGimPictureSetMemoryManager( void *(*alloc_func)( size_t size ), void (*free_func)( void *addr ) );
-
-
-
-
 
 INCLUDE_ASM("nonmatchings/paf_lib3_gim_callback", func_0015A38C);
 

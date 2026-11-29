@@ -3,7 +3,7 @@
 /* SDK libgu.o (cc1 1.6.1), after psp-compiler-ground decomp_src/psp184/spaceinvaders/libgu.c */
 #include "common.h"
 
-#if FW_VERSION == 270 || FW_VERSION == 271 || FW_VERSION == 280
+#if FW_VERSION >= 270 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_lib3_libgu", sceGuDispBuffer);
 
 INCLUDE_ASM("nonmatchings/paf_lib3_libgu", sceGuDisplay);
@@ -131,9 +131,11 @@ INCLUDE_ASM("nonmatchings/paf_lib3_libgu", func_0015A0B8);
 INCLUDE_ASM("nonmatchings/paf_lib3_libgu", func_0010A574);
 
 #if FW_VERSION == 280
+
 INCLUDE_ASM("nonmatchings/paf_lib3_libgu", func_00162E04);
 
 #endif
+
 INCLUDE_ASM("nonmatchings/paf_lib3_libgu", func_0010AC24);
 
 INCLUDE_ASM("nonmatchings/paf_lib3_libgu", sceGumSetCurMatrix);
@@ -159,13 +161,19 @@ INCLUDE_ASM("nonmatchings/paf_lib3_libgu", func_0010C0CC);
 INCLUDE_ASM("nonmatchings/paf_lib3_libgu", func_0015FC60);
 
 #if FW_VERSION == 270
+
 INCLUDE_RODATA("nonmatchings/paf_lib3_libgu", D_001A05F4);
+
 #endif
 #if FW_VERSION == 271
+
 INCLUDE_RODATA("nonmatchings/paf_lib3_libgu", D_001A15C4);
+
 #endif
 #if FW_VERSION == 280
+
 INCLUDE_RODATA("nonmatchings/paf_lib3_libgu", D_001A2758);
+
 #endif
 
 INCLUDE_RODATA("nonmatchings/paf_lib3_libgu", D_001A0610);

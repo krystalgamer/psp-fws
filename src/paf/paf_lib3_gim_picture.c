@@ -3,7 +3,7 @@
 /* SDK gim_picture.o (cc1 1.6.1), after psp-compiler-ground decomp_src/psp184/spaceinvaders/gim_picture.c */
 #include "common.h"
 
-#if FW_VERSION == 270 || FW_VERSION == 271 || FW_VERSION == 280
+#if FW_VERSION >= 270 && FW_VERSION < 282
 #include "common.h"
 #include "paf_gim_picture_sdk.h"
 
@@ -31,32 +31,6 @@ int sceGimPictureGetImagePlane( SceGimPicture *picture );
 extern const signed char D_00198814[] ;
 
 extern const signed char D_0019881C[] ;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 INCLUDE_ASM("nonmatchings/paf_lib3_gim_picture", func_0015A4BC);
 
