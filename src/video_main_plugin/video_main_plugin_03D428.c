@@ -2625,17 +2625,17 @@ void func_0004D840(struct Unk_func_0004D840_0 *arg0, s32 arg1) {
 #if FW_VERSION >= 350
 void func_0004D890(void) {
     void *sp0;
-    _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, ((s32) vsh::GetString_Enter()));
+    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter()))));
     func_00005878(&sp0);
-    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, sceVshCommonGui_EC899EBE());
+    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (sceVshCommonGui_EC899EBE())));
     func_00005878(&sp0);
 }
 #else
 void func_0004D890(void) {
     void *sp0;
-    _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, ((s32) vsh::GetString_Enter()));
+    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter()))));
     func_00005878(&sp0);
-    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, ((s32) vsh::GetString_Back()));
+    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back()))));
     func_00005878(&sp0);
 }
 #endif
