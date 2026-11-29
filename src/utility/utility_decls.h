@@ -160,6 +160,24 @@ extern s32 D_00008100;
 extern M2C_UNK D_000095B8;
 extern M2C_UNK D_000095D8;
 extern s32 D_00009B50;
+#if FW_VERSION == 201
+extern s32 D_00009E38;
+#endif
+#if FW_VERSION == 201
+extern s32 D_00009E3C;
+#endif
+#if FW_VERSION == 201
+extern s32 D_00009E44;
+#endif
+#if FW_VERSION == 201
+extern s32 D_00009E48;
+#endif
+#if FW_VERSION == 201
+extern s32 D_00009E4C;
+#endif
+#if FW_VERSION == 201
+extern s32 D_00009F3C;
+#endif
 
 M2C_UNK Kprintf(M2C_UNK *, s32, s32, s32);
 s32 func_000000B4(s32, s32);
@@ -190,6 +208,12 @@ s32 func_00001CB8(s32 arg0, s32 arg1, void *arg2);
 s32 func_00001D3C(s32 arg0, s32 arg1, void *arg2);
 s32 func_00001DC8(void);
 s32 func_0000207C(void);
+#if FW_VERSION == 201
+s32 func_00002B60(void);
+#endif
+#if FW_VERSION == 201
+s32 func_00002B8C(s32);
+#endif
 s32 func_00002E88(void *arg0);
 s32 func_00002FA0(void *arg0);
 s32 func_000034B0(void);
@@ -231,6 +255,9 @@ s32 func_000061C0(void);
 void func_00006270(s32 arg0);
 void func_00006344(void);
 s32 func_00006350(void);
+#if FW_VERSION == 201
+void func_0000864C(void);
+#endif
 M2C_UNK memset(s32 *, M2C_UNK, M2C_UNK);
 s32 module_start(void);
 s32 sceKernelDeleteEventFlag(s32);

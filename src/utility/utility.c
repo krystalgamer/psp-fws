@@ -693,7 +693,14 @@ INCLUDE_ASM("nonmatchings/utility", func_00002514);
 
 INCLUDE_ASM("nonmatchings/utility", func_000025D8);
 
-INCLUDE_ASM("nonmatchings/utility", sceUtility_private_DC17A878);
+s32 sceUtility_private_DC17A878(void) {
+    s32 sp0;
+
+    sp0 = func_00002B60();
+    sceKernelWaitEventFlag(D_00009E38, 1U, 0x20, NULL, NULL);
+    func_00002B8C(sp0);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -708,7 +715,14 @@ s32 sceUtility_private_DC17A878(void) {
 #endif
 
 #if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/utility", sceUtility_private_2FBA0921);
+s32 sceUtility_private_2FBA0921(void) {
+    s32 sp0;
+
+    sp0 = func_00002B60();
+    sceKernelSetEventFlag(D_00009E38, 2U);
+    func_00002B8C(sp0);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -723,7 +737,14 @@ s32 sceUtility_private_2FBA0921(void) {
 #endif
 
 #if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/utility", sceUtility_private_CD3C8C18);
+s32 sceUtility_private_CD3C8C18(void) {
+    s32 sp0;
+
+    sp0 = func_00002B60();
+    sceKernelWaitEventFlag(D_00009E38, 4U, 0x20, NULL, NULL);
+    func_00002B8C(sp0);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -738,7 +759,14 @@ s32 sceUtility_private_CD3C8C18(void) {
 #endif
 
 #if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/utility", sceUtility_private_B20562D4);
+s32 sceUtility_private_B20562D4(void) {
+    s32 sp0;
+
+    sp0 = func_00002B60();
+    sceKernelSetEventFlag(D_00009E38, 8U);
+    func_00002B8C(sp0);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -753,7 +781,14 @@ s32 sceUtility_private_B20562D4(void) {
 #endif
 
 #if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/utility", sceUtility_private_88682129);
+s32 sceUtility_private_88682129(void) {
+    s32 sp0;
+
+    sp0 = func_00002B60();
+    sceKernelWaitEventFlag(D_00009E38, 0x10U, 0x20, NULL, NULL);
+    func_00002B8C(sp0);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -768,7 +803,14 @@ s32 sceUtility_private_88682129(void) {
 #endif
 
 #if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/utility", sceUtility_private_2FE219D7);
+s32 sceUtility_private_2FE219D7(void) {
+    s32 sp0;
+
+    sp0 = func_00002B60();
+    sceKernelSetEventFlag(D_00009E38, 0x20U);
+    func_00002B8C(sp0);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -794,7 +836,9 @@ s32 sceUtilityAppletSetStatus(s32 arg0) {
 #endif
 
 #if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/utility", sceUtilityAppletGetType);
+s32 sceUtilityAppletGetType(void) {
+    return D_00009E3C;
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -804,7 +848,9 @@ s32 sceUtilityAppletGetType(void) {
 #endif
 
 #if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/utility", sceUtilityAppletGetParam);
+s32 sceUtilityAppletGetParam(void) {
+    return D_00009E44;
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -814,7 +860,9 @@ s32 sceUtilityAppletGetParam(void) {
 #endif
 
 #if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/utility", sceUtilityAppletGetStructVersion);
+s32 sceUtilityAppletGetStructVersion(void) {
+    return D_00009E48;
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -824,7 +872,9 @@ s32 sceUtilityAppletGetStructVersion(void) {
 #endif
 
 #if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/utility", sceUtilityAppletGetSpeed);
+s32 sceUtilityAppletGetSpeed(void) {
+    return D_00009E4C;
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -3571,8 +3621,14 @@ INCLUDE_ASM("nonmatchings/utility", func_000084E0);
 INCLUDE_ASM("nonmatchings/utility", func_00008508);
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
+#if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/utility", func_0000864C);
+#endif
+
+#if FW_VERSION == 201
+void func_0000864C(void) {
+    D_00009F3C = 0;
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
