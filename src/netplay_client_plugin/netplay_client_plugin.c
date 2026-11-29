@@ -373,7 +373,9 @@ INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_0000082C);
 
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00000854);
 
-INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_000009DC);
+void func_000009DC(void) {
+    func_00005874();
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
