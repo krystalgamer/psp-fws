@@ -94,6 +94,7 @@ segments:
       - [0xABBD0, c, msvideo_main_plugin_negate_df]
       - [0xABC14, c, msvideo_main_plugin_x0AA5EC]
       - [0xAC454, c, msvideo_main_plugin_fpcmp_parts_df]
+      - [0xAC5B8, c, msvideo_main_plugin_x0AC518]
       - { start: 0xAC704, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0xAD3F4, type: prxpad, order: .text }
       - { start: 0xAD400, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
@@ -118,7 +119,7 @@ segments:
       - [0xB50F8, .rodata, msvideo_main_plugin_09F938]
       - [0xB5140, .rodata, msvideo_main_plugin_0A6734]
       - [0xB535C, .rodata, msvideo_main_plugin_0A7750]
-      - [0xB54EC, .rodata, msvideo_main_plugin_fpcmp_parts_df]
+      - [0xB54EC, .rodata, msvideo_main_plugin_x0AC518]
       - { start: 0xB5878, type: prxpad, order: .rodata }
   - name: msvideo_main_plugin_seg1
     type: code

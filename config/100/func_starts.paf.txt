@@ -1532,3 +1532,4 @@ func_00121918 = 0x00121918; // type:func
 func_00121A34 = 0x00121A34; // type:func
 func_00121AD8 = 0x00121AD8; // type:func
 func_00121B48 = 0x00121B48; // type:func
+sceGmoModelSetPictureManager = 0x0010E490; // type:func

@@ -61,6 +61,7 @@ segments:
       - [0xAE44, c, osk_plugin_div_df]
       - [0xB068, c, osk_plugin_x010BE4]
       - [0xB654, c, osk_plugin_fpcmp_parts_df]
+      - [0xB7A4, c, osk_plugin_x010D44]
       - { start: 0xB908, type: asm, name: fini, linker_section: .fini }
       - { start: 0xB924, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0xBBCC, type: prxpad, order: .text }
@@ -80,7 +81,7 @@ segments:
       - { start: 0xBEF8, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - { start: 0xBEFC, type: prxpad, order: .rodata }
       - [0xBF00, .rodata, osk_plugin]
-      - [0xD3D0, .rodata, osk_plugin_fpcmp_parts_df]
+      - [0xD3D0, .rodata, osk_plugin_x010D44]
       - { start: 0xD3E8, type: prxpad, order: .rodata }
   - name: osk_plugin_seg1
     type: code

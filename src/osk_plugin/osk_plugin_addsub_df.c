@@ -1,10 +1,9 @@
+/* compiler[100,102,103,150]: 1.5.1 */
+/* cflags[100,102,103,150]: -O2 */
 /* compiler[152,201,250,260,271,282,300,301,302,303,310,311,330,340,350,351,352]: 1.6.1 */
 /* cflags[152,201,250,260,271,282,300,301,302,303,310,311,330,340,350,351,352]: -O2 */
 /* library object, the same source as rinit/rinit_009B90.c */
 /* cflags: -O2 */
-#include "common.h"
-
-#if FW_VERSION >= 152
 /* gcc-3.3.3 gcc/config/fp-bit.c built as dp-bit.c with -DL_addsub_df (libgcc; GPL with the
    libgcc exception). The configuration (tconfig.h, mips t-file) is resolved below. */
 #include "common.h"
@@ -483,10 +482,3 @@ sub (FLO_type arg_a, FLO_type arg_b)
 /* These should be optimized for their specific tasks someday.  */
 
 extern SFtype __make_fp (fp_class_type, unsigned int, int, USItype);
-#else
-INCLUDE_ASM("nonmatchings/osk_plugin_addsub_df", func_0000FC7C);
-
-INCLUDE_ASM("nonmatchings/osk_plugin_addsub_df", func_0000FFC4);
-
-INCLUDE_ASM("nonmatchings/osk_plugin_addsub_df", func_0001002C);
-#endif
