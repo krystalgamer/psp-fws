@@ -310,6 +310,22 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV14Class_0012EA98 is data (vptr = label - 8 + 8) */
+class Class_0012EA98 : public paf::PhWidget {
+public:
+    virtual ~Class_0012EA98();
+};
+#endif
+
+#ifdef __cplusplus
+/* dtor still asm/m2c (not trivial) */
+class Class_001318A0 {
+public:
+    virtual ~Class_001318A0();
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_0016AAE0 is data (vptr = label - 8 + 8) */
 class Class_0016AAE0 : public Class_00126EC8 {
 public:
@@ -407,10 +423,50 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV14Class_001909D0 is data (vptr = label - 8 + 8) */
+class Class_001909D0 : public paf::PhWidget {
+public:
+    virtual ~Class_001909D0();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00199160 is data (vptr = label - 8 + 8) */
+class Class_00199160 {
+public:
+    virtual ~Class_00199160();
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_0019A170 is data (vptr = label - 8 + 8) */
 class Class_0019A170 : public paf::PhWidget {
 public:
     virtual ~Class_0019A170();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0019A4A0 is data (vptr = label - 8 + 8) */
+class Class_0019A4A0 : public paf::PhWidget {
+public:
+    virtual ~Class_0019A4A0();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0019B548 is data (vptr = label - 8 + 8) */
+class Class_0019B548 : public paf::PhWidget {
+public:
+    virtual ~Class_0019B548();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0019D328 is data (vptr = label - 8 + 8) */
+class Class_0019D328 : public Class_001318A0 {
+public:
+    virtual ~Class_0019D328();
 };
 #endif
 
@@ -4690,6 +4746,8 @@ typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
 typedef struct Class_00126EC8 Class_00126EC8;
+typedef struct Class_0012EA98 Class_0012EA98;
+typedef struct Class_001318A0 Class_001318A0;
 typedef struct Class_0016AAE0 Class_0016AAE0;
 typedef struct Class_00171640 Class_00171640;
 typedef struct Class_00171684 Class_00171684;
@@ -4702,7 +4760,12 @@ typedef struct Class_00171704_5 Class_00171704_5;
 typedef struct Class_001717B4 Class_001717B4;
 typedef struct Class_001717B4_2 Class_001717B4_2;
 typedef struct Class_001717B4_3 Class_001717B4_3;
+typedef struct Class_001909D0 Class_001909D0;
+typedef struct Class_00199160 Class_00199160;
 typedef struct Class_0019A170 Class_0019A170;
+typedef struct Class_0019A4A0 Class_0019A4A0;
+typedef struct Class_0019B548 Class_0019B548;
+typedef struct Class_0019D328 Class_0019D328;
 typedef struct Cond Cond;
 typedef struct CriticalSection CriticalSection;
 typedef struct Framework Framework;
@@ -4745,6 +4808,12 @@ typedef struct psjsstring_impl psjsstring_impl;
 struct Class_00126EC8 {
     void *vptr;
     s32 unk4;
+};
+struct Class_0012EA98 {
+    void *vptr;
+};
+struct Class_001318A0 {
+    void *vptr;
 };
 struct Class_0016AAE0 {
     void *vptr;
@@ -4789,7 +4858,22 @@ struct Class_001717B4_3 {
     void *vptr;
     s32 unk4;
 };
+struct Class_001909D0 {
+    void *vptr;
+};
+struct Class_00199160 {
+    void *vptr;
+};
 struct Class_0019A170 {
+    void *vptr;
+};
+struct Class_0019A4A0 {
+    void *vptr;
+};
+struct Class_0019B548 {
+    void *vptr;
+};
+struct Class_0019D328 {
     void *vptr;
 };
 struct Cond {
@@ -5338,6 +5422,9 @@ M2C_UNK _ZN13PSJSValueImpl6DecRefEv(s32);
 void _ZN14Class_00126EC8D0Ev(struct Unk_func_000441A4_0 *arg0);
 void _ZN14Class_00126EC8D1Ev(struct Unk_func_00044190_0 *arg0);
 s32 _ZN14Class_00126EC8D2Ev(s32 arg0);
+void _ZN14Class_0012EA98D0Ev(s32 **arg0);
+void _ZN14Class_0012EA98D1Ev(s32 **arg0);
+s32 _ZN14Class_001318A0D2Ev(s32);
 void _ZN14Class_0016AAE0D0Ev(M2C_UNK **arg0);
 void _ZN14Class_0016AAE0D1Ev(M2C_UNK **arg0);
 void _ZN14Class_0016AAE0D2Ev(M2C_UNK **arg0);
@@ -5356,9 +5443,15 @@ void _ZN14Class_00171704D2Ev(M2C_UNK **arg0);
 void _ZN14Class_001717B4D0Ev(s32 **arg0);
 void _ZN14Class_001717B4D1Ev(s32 **arg0);
 void _ZN14Class_001717B4D2Ev(s32 **arg0);
+void _ZN14Class_00199160D0Ev(M2C_UNK **arg0);
+void _ZN14Class_00199160D1Ev(M2C_UNK **arg0);
 void _ZN14Class_0019A170D0Ev(M2C_UNK **arg0);
 void _ZN14Class_0019A170D1Ev(M2C_UNK **arg0);
 void _ZN14Class_0019A170D2Ev(M2C_UNK **arg0);
+void _ZN14Class_0019B548D0Ev(M2C_UNK **arg0);
+void _ZN14Class_0019B548D1Ev(M2C_UNK **arg0);
+void _ZN14Class_0019D328D0Ev(M2C_UNK **arg0);
+void _ZN14Class_0019D328D1Ev(struct Unk_func_0011BFC0_0 *arg0);
 void _ZN15psjsstring_impl6DecRefEv(s32 *arg0);
 void _ZN16Class_00171704_2D0Ev(M2C_UNK **arg0);
 void _ZN16Class_00171704_2D1Ev(M2C_UNK **arg0);

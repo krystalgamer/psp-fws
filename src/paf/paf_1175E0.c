@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "paf_decls.h"
 
@@ -27,9 +29,8 @@ INCLUDE_ASM("nonmatchings/paf_1175E0", func_0010FAF8);
 
 INCLUDE_ASM("nonmatchings/paf_1175E0", func_0010FBBC);
 
-INCLUDE_ASM("nonmatchings/paf_1175E0", func_0010FCA8);
-
-INCLUDE_ASM("nonmatchings/paf_1175E0", func_0010FCD0);
+Class_001909D0::~Class_001909D0() {
+}
 
 INCLUDE_ASM("nonmatchings/paf_1175E0", func_0010FD08);
 #endif
@@ -45,9 +46,8 @@ INCLUDE_ASM("nonmatchings/paf_1175E0", func_00116030);
 
 INCLUDE_ASM("nonmatchings/paf_1175E0", func_0008A498);
 
-INCLUDE_ASM("nonmatchings/paf_1175E0", func_001161E0);
-
-INCLUDE_ASM("nonmatchings/paf_1175E0", func_00116208);
+Class_0019A4A0::~Class_0019A4A0() {
+}
 
 INCLUDE_ASM("nonmatchings/paf_1175E0", func_000DDDE8);
 #endif

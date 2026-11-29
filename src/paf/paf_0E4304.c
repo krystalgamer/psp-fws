@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "paf_decls.h"
 
@@ -88,15 +90,7 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008A628);
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0E4304", _ZN3paf11PhLabelTextC1EPNS_8PhWidgetEPNS_8PhAppearE);
 
-void func_0008A838(s32 **arg0) {
-    *arg0 = &D_0012EA98;
-    _ZN3paf8PhWidgetD2Ev((s32) arg0);
-}
-
-void func_0008A860(s32 **arg0) {
-    *arg0 = &D_0012EA98;
-    _ZN3paf8PhWidgetD2Ev((s32) arg0);
-    operator delete((void *) (arg0));
+Class_0012EA98::~Class_0012EA98() {
 }
 #endif
 
@@ -223,6 +217,8 @@ INCLUDE_RODATA("nonmatchings/paf_0E4304", D_0019A4A0);
 INCLUDE_RODATA("nonmatchings/paf_0E4304", D_0012EA84);
 
 INCLUDE_RODATA("nonmatchings/paf_0E4304", D_0012EA98);
+
+__asm__(".globl _ZTV14Class_0012EA98\n_ZTV14Class_0012EA98 = D_0012EA98 - 8\n");
 #endif
 
 INCLUDE_RODATA("nonmatchings/paf_0E4304", D_0019A574);
