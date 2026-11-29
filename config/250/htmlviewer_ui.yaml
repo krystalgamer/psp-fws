@@ -15,6 +15,7 @@ options:
   cache_path: tmp/build/250/.splat_cache.htmlviewer_ui
   symbol_addrs_path:
     - config/250/symbol_addrs.htmlviewer_ui.txt
+    - config/250/func_starts.htmlviewer_ui.txt
     - tmp/build/250/prx_syms.htmlviewer_ui.txt
   reloc_addrs_path: [tmp/build/250/reloc_addrs.htmlviewer_ui.txt]
   asset_path: tmp/assets/250/htmlviewer_ui
@@ -53,6 +54,29 @@ segments:
     vram: 0x0
     subsegments:
       - [0x80, c, htmlviewer_ui]
+      - [0x4619C, c, htmlviewer_ui_250_libgum]
+      - [0x49658, c, htmlviewer_ui_250_libwave]
+      - [0x4CC0C, c, htmlviewer_ui_250_nl006D0C]
+      - [0x4CD00, c, htmlviewer_ui_x04CC80]
+      - [0x4D000, c, htmlviewer_ui_250_nl001718]
+      - [0x4D0B8, c, htmlviewer_ui_250_nl0082BC]
+      - [0x4D628, c, htmlviewer_ui_250_nl008E9C]
+      - [0x4D934, c, htmlviewer_ui_250_nl008B70]
+      - [0x4D9A8, c, htmlviewer_ui_x04D928]
+      - [0x4DBDC, c, htmlviewer_ui_250_nl005788]
+      - [0x4DE54, c, htmlviewer_ui_250_nl005A00]
+      - [0x4E21C, c, htmlviewer_ui_250_nl0061C0]
+      - [0x4E324, c, htmlviewer_ui_x04E2A4]
+      - [0x4E48C, c, htmlviewer_ui_250_nl006564]
+      - [0x4ED38, c, htmlviewer_ui_250_nl007340]
+      - [0x4EDB0, c, htmlviewer_ui_250_nl0073B8]
+      - [0x4FF30, c, htmlviewer_ui_250_nl008C4C]
+      - [0x5004C, c, htmlviewer_ui_250_nl008D68]
+      - [0x500B0, c, htmlviewer_ui_x050030]
+      - [0x50180, c, htmlviewer_ui_lib1_libgu]
+      - [0x541F0, c, htmlviewer_ui_250_nl009FB4]
+      - [0x54568, c, htmlviewer_ui_250_nl00A32C]
+      - [0x5478C, c, htmlviewer_ui_250_tail]
       - { start: 0x54E54, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x55714, type: prxpad, order: .text }
       - { start: 0x55720, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
@@ -65,6 +89,10 @@ segments:
       - { start: 0x55904, type: rodata, name: resident, linker_section: .rodata.sceResident }
       - { start: 0x55B28, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - [0x55F88, .rodata, htmlviewer_ui]
+      - [0x58A7C, .rodata, htmlviewer_ui_250_libgum]
+      - [0x58AD4, .rodata, htmlviewer_ui_250_libwave]
+      - [0x59014, .rodata, htmlviewer_ui_lib1_libgu]
+      - [0x599C0, .rodata, htmlviewer_ui_250_tail]
       - { start: 0x599D8, type: prxpad, order: .rodata }
   - name: htmlviewer_ui_seg1
     type: code

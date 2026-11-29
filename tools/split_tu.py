@@ -66,10 +66,17 @@ def main():
 
     # The file that currently holds each boundary function.
     files = sorted(src_dir.glob("*.c"))
+    import fwmodel as FM
+    from srcdir import sharing_versions
+    fv = sorted({int(re.match(r"\d+", x)[0]) for x in sharing_versions(ver, mod)})
+    vn = int(re.match(r"\d+", ver)[0])
     cuts = {}
     for spec in specs:
         name, _, cflags = spec.partition(":")
-        owner = next(f for f in files if re.search(rf"(, {name}\);|^[^\n;]*\b{name}\([^;{{]*\)\s*\{{$)", f.read_text(), re.M))
+        owner = next((f for f in files if any(e.name == name and e.kind in ("asm", "cfunc") and vn in e.vers
+                                               for e in FM.parse(f.read_text(), fv))), None)
+        if owner is None:
+            sys.exit(f"{name}: no INCLUDE_ASM entry or definition for {ver} in {src_dir}")
         cuts.setdefault(owner, []).append((name, cflags))
 
     cfg_text = cfg.read_text()

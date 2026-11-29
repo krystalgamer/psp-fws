@@ -64,6 +64,9 @@ segments:
       - [0x2BAA4, c, photo_plugin_02B79C]
       - [0x2BE04, c, photo_plugin_02BC40]
       - [0x2D43C, c, photo_plugin_crtend]
+      - [0x2D4E0, c, photo_plugin_352_addsub_df]
+      - [0x2D904, c, photo_plugin_352_mul_df]
+      - [0x2DC7C, c, photo_plugin_x02DFC4]
       - { start: 0x2E2C8, type: asm, name: fini, linker_section: .fini }
       - { start: 0x2E2E4, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x2EAEC, type: prxpad, order: .text }

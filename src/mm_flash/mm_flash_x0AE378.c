@@ -16,5 +16,3 @@ INCLUDE_ASM("nonmatchings/mm_flash_x0AE378", func_000AE810);
 INCLUDE_ASM("nonmatchings/mm_flash_x0AE378", func_000AE898);
 
 INCLUDE_ASM("nonmatchings/mm_flash_x0AE378", func_000AE920);
-
-INCLUDE_ASM("nonmatchings/mm_flash_x0AE378", func_000AE9A8);

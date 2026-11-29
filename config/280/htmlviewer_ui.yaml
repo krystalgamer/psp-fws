@@ -15,6 +15,7 @@ options:
   cache_path: tmp/build/280/.splat_cache.htmlviewer_ui
   symbol_addrs_path:
     - config/280/symbol_addrs.htmlviewer_ui.txt
+    - config/280/func_starts.htmlviewer_ui.txt
     - tmp/build/280/prx_syms.htmlviewer_ui.txt
   reloc_addrs_path: [tmp/build/280/reloc_addrs.htmlviewer_ui.txt]
   asset_path: tmp/assets/280/htmlviewer_ui
@@ -53,6 +54,26 @@ segments:
     vram: 0x0
     subsegments:
       - [0x80, c, htmlviewer_ui]
+      - [0x4AC80, c, htmlviewer_ui_lib3_libgu]
+      - [0x524E4, c, htmlviewer_ui_lib3_libwave]
+      - [0x53F44, c, htmlviewer_ui_280_tail]
+      - [0x559F8, c, htmlviewer_ui_nl280_memchr]
+      - [0x55B00, c, htmlviewer_ui_x055A80]
+      - [0x55E00, c, htmlviewer_ui_nl280_memset]
+      - [0x55EB8, c, htmlviewer_ui_x055E38]
+      - [0x5671C, c, htmlviewer_ui_nl280_strcmp]
+      - [0x56790, c, htmlviewer_ui_x056710]
+      - [0x569C4, c, htmlviewer_ui_nl280_findfp]
+      - [0x56C3C, c, htmlviewer_ui_x056BBC]
+      - [0x56FF4, c, htmlviewer_ui_nl280_fwalk]
+      - [0x570FC, c, htmlviewer_ui_x05707C]
+      - [0x57AE0, c, htmlviewer_ui_nl280_007340]
+      - [0x57B58, c, htmlviewer_ui_x057AD8]
+      - [0x58DEC, c, htmlviewer_ui_nl280_fstatr]
+      - [0x58E50, c, htmlviewer_ui_x058DD0]
+      - [0x59540, c, htmlviewer_ui_nl280_mul_df]
+      - [0x598B8, c, htmlviewer_ui_nl280_div_df]
+      - [0x59ADC, c, htmlviewer_ui_x059A5C]
       - { start: 0x5A128, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x5AAB8, type: prxpad, order: .text }
       - { start: 0x5AAC0, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
@@ -67,6 +88,10 @@ segments:
       - { start: 0x5B400, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - { start: 0x5B43C, type: prxpad, order: .rodata }
       - [0x5B440, .rodata, htmlviewer_ui]
+      - [0x5E090, .rodata, htmlviewer_ui_lib3_libgu]
+      - [0x5E950, .rodata, htmlviewer_ui_lib3_libwave]
+      - [0x5E988, .rodata, htmlviewer_ui_280_tail]
+      - [0x5EE8C, .rodata, htmlviewer_ui_x059A5C]
   - name: htmlviewer_ui_seg1
     type: code
     start: 0x5F0E0

@@ -61,7 +61,7 @@ def main():
     for v in vers:
         first[v] = next((e.name for e in tail if fw(v) in e.vers and e.kind in ("asm", "cfunc")), None)
         if first[v] is None and any(fw(v) in e.vers and e.kind not in ("other",) for e in tail):
-            sys.exit(f"{v}: the tail has data but no function for it")
+            print(f"{v}: the tail has data but no function for it: it stays in {owner.name}")
     # by default only the versions whose source has FUNC itself are cut (the others would be cut at whatever
     # function follows): --versions=all for every version with a tail function, or an explicit list
     if only == "all":
@@ -105,6 +105,15 @@ def main():
         if rc:
             restore()
             sys.exit(f"{v}: split_tu failed: {out[-500:]}")
+        if f", c, {stem}]" not in (ROOT / "config" / v / f"{mod}.yaml").read_text():
+            restore()
+            sys.exit(f"{v}: split_tu made no subsegment for {first[v]} ({out.strip()[-300:]})")
+        # split_tu re-pins every function start of the current build. A version that already has pins keeps its
+        # list (new pins taken from C TUs shared with other versions split C functions); a version without
+        # pins (one TU so far) needs them: boundaries found through calls across the new TUs.
+        fs = ROOT / "config" / v / f"func_starts.{mod}.txt"
+        if cfgs.get(fs) is not None:
+            fs.write_text(cfgs[fs])
     text = saved[owner]
     first = re.search(r"^(INCLUDE_ASM|INCLUDE_RODATA|#if|\w[\w \*]*\b\w+\(.*\)\s*\{$)", text, re.M)
     header = text[:first.start()]
@@ -126,7 +135,7 @@ def main():
         print(f"{mod}: {func} -> {stem}.c (unverified) for {targets}")
         return
     rc, out = run("tools/regress.sh", "--shared", f"{ver}:{mod}")
-    bad = [l for l in out.splitlines() if ": OK" not in l and l.strip()]
+    bad = [l for l in out.splitlines() if ": OK" not in l and l.strip() and not l.startswith("WARNING:")]
     if bad:
         restore()
         sys.exit(f"{mod}: split breaks {bad[:3]}")
