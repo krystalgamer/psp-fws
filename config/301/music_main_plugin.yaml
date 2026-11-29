@@ -86,6 +86,14 @@ segments:
       - [0xA7B1C, c, music_main_plugin_092074]
       - [0xA84E4, c, music_main_plugin_092A3C]
       - [0xA8E44, c, music_main_plugin_09339C]
+      - [0xAC288, c, music_main_plugin_addsub_df]
+      - [0xAC6AC, c, music_main_plugin_mul_df]
+      - [0xACA24, c, music_main_plugin_div_df]
+      - [0xACC48, c, music_main_plugin_x0ACBA8]
+      - [0xACDAC, c, music_main_plugin_df_to_si]
+      - [0xACE80, c, music_main_plugin_x0ACDE0]
+      - [0xAD39C, c, music_main_plugin_fpcmp_parts_df]
+      - [0xAD500, c, music_main_plugin_x0AD460]
       - { start: 0xAD630, type: asm, name: fini, linker_section: .fini }
       - { start: 0xAD64C, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0xAE5E4, type: prxpad, order: .text }
@@ -125,6 +133,7 @@ segments:
       - [0xBBED0, .rodata, music_main_plugin_09172C]
       - [0xBC048, .rodata, music_main_plugin_092074]
       - [0xBC068, .rodata, music_main_plugin_09339C]
+      - [0xBC300, .rodata, music_main_plugin_x0AD460]
       - { start: 0xBC420, type: prxpad, order: .rodata }
   - name: music_main_plugin_seg1
     type: code
