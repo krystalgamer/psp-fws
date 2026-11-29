@@ -10120,7 +10120,13 @@ Class_0009D108::Class_0009D108() {
 }
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 271
+Class_000A03C8::Class_000A03C8() {
+    this->unk28 = 5;
+}
+#endif
+
+#if FW_VERSION == 260
 void func_00063658(struct Unk_func_00063658_0 *arg0) {
     func_00080388();
     arg0->unk0 = &D_000A03C8;
@@ -10132,13 +10138,15 @@ void func_00063658(struct Unk_func_00063658_0 *arg0) {
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00063690);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 260
 void func_00063690(struct Unk_func_00063690_0 *arg0) {
     func_00080388();
     arg0->unk0 = &D_000A03C8;
     arg0->unk28 = 5;
 }
-#else
+#endif
+
+#if FW_VERSION >= 282
 Class_0009D108::~Class_0009D108() {
 }
 #endif

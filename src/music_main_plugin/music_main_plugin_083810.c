@@ -300,22 +300,11 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_083810", func_000768D4);
 #endif
 
 #if FW_VERSION >= 282
-void func_000866EC(Unk_func_00087A18_0 *arg0) {
-    _ZN14Class_000A2130C2Ev(arg0);
-    arg0->unk0 = &D_000A2040;
-    M2C_FIELD(arg0, s32 *, 0x20) = 0;
-    M2C_FIELD(arg0, s16 *, 0x24) = 0;
-    M2C_FIELD(arg0, s8 *, 0x26) = 0;
-    M2C_FIELD(arg0, s32 *, 0x28) = 0;
-}
-
-void func_0008672C(Unk_func_00087A18_0 *arg0) {
-    _ZN14Class_000A2130C2Ev(arg0);
-    arg0->unk0 = &D_000A2040;
-    M2C_FIELD(arg0, s32 *, 0x20) = 0;
-    M2C_FIELD(arg0, s16 *, 0x24) = 0;
-    M2C_FIELD(arg0, s8 *, 0x26) = 0;
-    M2C_FIELD(arg0, s32 *, 0x28) = 0;
+Class_00097CB8::Class_00097CB8() {
+    M2C_FIELD(this, s32 *, 0x20) = 0;
+    M2C_FIELD(this, s16 *, 0x24) = 0;
+    M2C_FIELD(this, s8 *, 0x26) = 0;
+    M2C_FIELD(this, s32 *, 0x28) = 0;
 }
 
 Class_00097CB8::~Class_00097CB8() {
