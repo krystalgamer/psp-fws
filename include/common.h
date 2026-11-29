@@ -12,6 +12,7 @@
         "    .set reorder\n" \
         "    .set at\n" \
     )
+__asm__(".equ INCLUDE_ASM_FUNCTION_SECTIONS, 1\n");
 #endif
 #include "include_asm.h"
 
