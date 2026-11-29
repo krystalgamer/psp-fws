@@ -58,8 +58,15 @@ INCLUDE_RODATA("nonmatchings/fatmsmod", D_000146FC);
 INCLUDE_ASM("nonmatchings/fatmsmod", func_00000020_v150);
 #endif
 
-#if (FW_VERSION >= 151 && FW_VERSION < 201) || (FW_VERSION >= 250 && FW_VERSION < 282)
+#if (FW_VERSION >= 151 && FW_VERSION < 201) || (FW_VERSION >= 260 && FW_VERSION < 282)
 INCLUDE_ASM("nonmatchings/fatmsmod", func_00000020);
+#endif
+
+#if FW_VERSION == 250
+s32 func_00000020(void) {
+    func_00000020_v250();
+    return sceIoAddDrv((SceIoDeviceTable *) &D_0002BD1C);
+}
 #endif
 
 #if FW_VERSION == 150

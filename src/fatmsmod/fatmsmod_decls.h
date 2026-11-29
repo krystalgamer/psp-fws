@@ -551,6 +551,9 @@ s32 func_00000020_v150(void);
 #if FW_VERSION == 201
 s32 func_00000020_v201(void);
 #endif
+#if FW_VERSION == 250
+s32 func_00000020_v250(void);
+#endif
 void func_00000048(void);
 M2C_UNK func_00000134();
 void func_0000022C(void);

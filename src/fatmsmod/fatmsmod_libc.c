@@ -374,11 +374,7 @@ INCLUDE_ASM("nonmatchings/fatmsmod_libc", func_00008560);
 INCLUDE_ASM("nonmatchings/fatmsmod_libc", func_000085E4);
 #endif
 
-#if FW_VERSION == 250
-INCLUDE_ASM("nonmatchings/fatmsmod_libc", func_00008708);
-#endif
-
-#if FW_VERSION == 201 || FW_VERSION == 260
+#if FW_VERSION >= 201 && FW_VERSION < 271
 s32 func_00008708(s32 arg0) {
     s32 var_a0;
 
@@ -388,9 +384,7 @@ s32 func_00008708(s32 arg0) {
     }
     return var_a0;
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_libc", func_0000872C);
 
 INCLUDE_ASM("nonmatchings/fatmsmod_libc", func_00008750);
@@ -406,29 +400,15 @@ INCLUDE_ASM("nonmatchings/fatmsmod_libc", func_00008870);
 INCLUDE_ASM("nonmatchings/fatmsmod_libc", func_000088A0);
 
 INCLUDE_ASM("nonmatchings/fatmsmod_libc", func_000088D0);
-#endif
 
-#if FW_VERSION == 250
-INCLUDE_ASM("nonmatchings/fatmsmod_libc", func_000088F8);
-#endif
-
-#if FW_VERSION == 201 || FW_VERSION == 260
 s32 func_000088F8(s32 arg0) {
     return arg0 & 0xFF;
 }
-#endif
 
-#if FW_VERSION == 250
-INCLUDE_ASM("nonmatchings/fatmsmod_libc", func_00008900);
-#endif
-
-#if FW_VERSION == 201 || FW_VERSION == 260
 s8 func_00008900(s8 arg0) {
     return arg0;
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_libc", func_00008908);
 #endif
 
