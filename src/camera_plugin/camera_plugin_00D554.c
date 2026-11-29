@@ -577,37 +577,37 @@ INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_00015724);
 
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_000157FC);
 
-#if FW_VERSION < 352
+#if FW_VERSION < 350
+Class_00023D78::~Class_00023D78() {
+    s32 temp_v1;
+
+    temp_v1 = M2C_FIELD(this, s32 *, 4);
+    if (temp_v1 != 0) {
+        operator delete[]((void *) (temp_v1));
+        M2C_FIELD(this, s32 *, 4) = 0;
+    }
+}
+#endif
+
+#if FW_VERSION >= 350 && FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", _ZN14Class_00023D78D2Ev);
-#else
-void _ZN14Class_00023D78D2Ev(struct Unk_func_000158EC_0 *arg0) {
+#endif
+
+#if FW_VERSION == 352
+Class_00023D78::~Class_00023D78() {
     s32 temp_v1;
 
-    temp_v1 = arg0->unk4;
-    arg0->unk0 = &D_00023D78;
+    temp_v1 = this->unk4;
     if (temp_v1 != 0) {
         operator delete[]((void *) (temp_v1));
-        arg0->unk4 = 0;
+        this->unk4 = 0;
     }
 }
 #endif
 
-#if FW_VERSION < 352
+#if FW_VERSION >= 350 && FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", _ZN14Class_00023D78D1Ev);
-#else
-void _ZN14Class_00023D78D1Ev(struct Unk_func_00015934_0 *arg0) {
-    s32 temp_v1;
 
-    temp_v1 = arg0->unk4;
-    arg0->unk0 = &D_00023D78;
-    if (temp_v1 != 0) {
-        operator delete[]((void *) (temp_v1));
-        arg0->unk4 = 0;
-    }
-}
-#endif
-
-#if FW_VERSION >= 350
 void _ZN14Class_00023D78D0Ev(void *arg0) {
     s32 temp_v1;
 
@@ -618,18 +618,6 @@ void _ZN14Class_00023D78D0Ev(void *arg0) {
         M2C_FIELD(arg0, s32 *, 4) = 0;
     }
     operator delete((void *) ((s32 **) arg0));
-}
-#else
-void _ZN14Class_00023D78D0Ev(void *arg0) {
-    s32 temp_v1;
-
-    temp_v1 = M2C_FIELD(arg0, s32 *, 4);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00023D78;
-    if (temp_v1 != 0) {
-        operator delete[]((void *) (temp_v1));
-        M2C_FIELD(arg0, s32 *, 4) = 0;
-    }
-    operator delete((void *) (arg0));
 }
 #endif
 
@@ -724,6 +712,10 @@ Class_00023E20_3::~Class_00023E20_3() {
 }
 
 INCLUDE_RODATA("nonmatchings/camera_plugin_00D554", D_00023D78);
+
+#if FW_VERSION < 350 || FW_VERSION == 352
+__asm__(".globl _ZTV14Class_00023D78\n_ZTV14Class_00023D78 = D_00023D78 - 8\n");
+#endif
 
 INCLUDE_RODATA("nonmatchings/camera_plugin_00D554", D_00023D90);
 

@@ -113,9 +113,10 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* dtor still asm/m2c (not trivial) */
+/* vtable _ZTV14Class_00023D78 is data (vptr = label - 8 + 8) */
 class Class_00023D78 {
 public:
+    s32 unk4;
     virtual ~Class_00023D78();
 };
 #endif
@@ -650,15 +651,19 @@ struct Class_00023B30 {
 };
 struct Class_00023D78 {
     void *vptr;
+    s32 unk4;
 };
 struct Class_00023E20 {
     void *vptr;
+    s32 unk4;
 };
 struct Class_00023E20_2 {
     void *vptr;
+    s32 unk4;
 };
 struct Class_00023E20_3 {
     void *vptr;
+    s32 unk4;
 };
 struct Class_00023EB0 {
     void *vptr;
