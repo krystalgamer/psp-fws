@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* compiler[280-352]: 1.9.2 */
 /* cflags: -Os -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -18,11 +19,11 @@ Class_00065968::~Class_00065968() {
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_05AE90", D_00065890);
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 280
+#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_05AE90", D_000658B0);
 #endif
 
-#if FW_VERSION >= 250 && FW_VERSION < 280
+#if FW_VERSION >= 250
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_05AE90", D_0007A028);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05AE90", func_0004BEA4);

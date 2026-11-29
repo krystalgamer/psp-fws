@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* compiler[280-352]: 1.9.2 */
 /* cflags[150]: -Os */
 /* cflags[100,103]: -Os */
 #include "common.h"
@@ -192,11 +193,9 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_0002BA14);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_0003884C);
 #endif
 
-#if FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_00038890);
-#endif
 
-#if FW_VERSION >= 260 && FW_VERSION < 280
+#if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_00038934);
 #endif
 
@@ -238,17 +237,15 @@ s32 func_00038934(struct Unk_func_00038934_0 *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 280
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_00038960);
 #endif
 
-#if FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_000389A4);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_00038A08);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_00038A70);
-#endif
 
 #if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_0002C154);
