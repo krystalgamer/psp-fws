@@ -372,5 +372,3 @@ __fpcmp_parts (fp_number_type * a, fp_number_type * b)
 /* These should be optimized for their specific tasks someday.  */
 
 extern SFtype __make_fp (fp_class_type, unsigned int, int, USItype);
-
-
