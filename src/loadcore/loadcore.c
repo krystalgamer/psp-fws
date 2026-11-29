@@ -771,7 +771,26 @@ void sceKernelLinkLibraryEntries(s32 arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/loadcore", func_00001990);
 #endif
 
-#if FW_VERSION < 150 || FW_VERSION >= 282
+#if FW_VERSION < 150
+s32 sceKernelUnLinkLibraryEntries(u32 arg0, u32 arg1) {
+    u32 temp_s1;
+    u32 var_s0;
+
+    temp_s1 = arg0 + ((arg1 >> 2) * 4);
+    var_s0 = arg0;
+    if (arg0 >= temp_s1) {
+
+    } else {
+        do {
+            func_00001D1C((s32) var_s0);
+            var_s0 += M2C_FIELD(var_s0, u8 *, 8) * 4;
+        } while (var_s0 < temp_s1);
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/loadcore", sceKernelUnLinkLibraryEntries);
 #endif
 
