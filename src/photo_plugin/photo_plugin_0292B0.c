@@ -249,7 +249,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_0292B0", func_0002B1B4);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_0292B0", func_0002B44C);
 
-void func_0002B53C(struct Unk_func_0002B53C_0 *arg0) {
+void _ZN14Class_00031648D2Ev(struct Unk_func_0002B53C_0 *arg0) {
     s32 temp_v1;
 
     temp_v1 = arg0->unk4;
@@ -260,7 +260,7 @@ void func_0002B53C(struct Unk_func_0002B53C_0 *arg0) {
     }
 }
 
-void func_0002B584(struct Unk_func_0002B584_0 *arg0) {
+void _ZN14Class_00031648D1Ev(struct Unk_func_0002B584_0 *arg0) {
     s32 temp_v1;
 
     temp_v1 = arg0->unk4;
@@ -271,7 +271,7 @@ void func_0002B584(struct Unk_func_0002B584_0 *arg0) {
     }
 }
 
-void func_0002B5CC(struct Unk_func_0002B5CC_0 *arg0) {
+void _ZN14Class_00031648D0Ev(struct Unk_func_0002B5CC_0 *arg0) {
     s32 temp_v1;
 
     temp_v1 = arg0->unk4;
