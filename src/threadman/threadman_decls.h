@@ -694,6 +694,7 @@ extern char D_0001679C[];
 extern char D_00016928[];
 extern s32 D_000169E0;
 extern s32 D_00016C78;
+extern u32 D_00016D00;
 extern void *D_000172B4;
 extern s32 D_000172B8;
 extern M2C_UNK D_000172BC;

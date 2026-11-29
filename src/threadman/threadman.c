@@ -6121,7 +6121,19 @@ s32 func_0000AA80(void) {
 #endif
 
 #if FW_VERSION >= 270 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/threadman", func_0000AA80);
+s32 func_0000AA80(void) {
+    *(volatile u32 *)0xBC60000C = 1;
+    *(volatile u32 *)0xBC600008 = 0x30;
+    *(volatile u32 *)0xBC600010 = 0;
+    __asm__ __volatile__("sync");
+    *(volatile u32 *)0xBC600000 = D_00016D00;
+    __asm__ __volatile__("sync");
+    *(volatile u32 *)0xBC600004 = g_threadmanInfo.unk438;
+    __asm__ __volatile__("sync");
+    __asm__ __volatile__("sync");
+    sceKernelEnableIntr(g_threadmanInfo.unk6E8);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282

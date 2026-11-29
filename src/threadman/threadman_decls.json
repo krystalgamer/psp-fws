@@ -341,6 +341,7 @@
   "D_00016928": "extern char D_00016928[];",
   "D_000169E0": "extern s32 D_000169E0;",
   "D_00016C78": "extern s32 D_00016C78;",
+  "D_00016D00": "extern u32 D_00016D00;",
   "D_000172B4": "extern void *D_000172B4;",
   "D_000172B8": "extern s32 D_000172B8;",
   "D_000172BC": "extern M2C_UNK D_000172BC;",
