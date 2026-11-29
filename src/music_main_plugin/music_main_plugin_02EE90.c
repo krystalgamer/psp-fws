@@ -9912,126 +9912,45 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_0005FE24);
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 330
-void func_0005FE24(struct Unk_func_0005FE24_0 *arg0) {
+Class_00096D80::~Class_00096D80() {
     s32 temp_a0;
     s32 temp_a0_2;
     s32 temp_a0_3;
     s32 temp_a0_4;
     s32 temp_a0_5;
 
-    temp_a0 = arg0->unk2C;
-    arg0->unk0 = &D_000A0298;
+    temp_a0 = this->unk2C;
     if (temp_a0 != 0) {
         operator delete[]((void *) (temp_a0));
-        arg0->unk2C = 0;
+        this->unk2C = 0;
     }
-    temp_a0_2 = arg0->unk38;
+    temp_a0_2 = this->unk38;
     if (temp_a0_2 != 0) {
         operator delete[]((void *) (temp_a0_2));
-        arg0->unk38 = 0;
+        this->unk38 = 0;
     }
-    temp_a0_3 = arg0->unk44;
+    temp_a0_3 = this->unk44;
     if (temp_a0_3 != 0) {
         operator delete[]((void *) (temp_a0_3));
-        arg0->unk44 = 0;
+        this->unk44 = 0;
     }
-    temp_a0_4 = arg0->unk50;
+    temp_a0_4 = this->unk50;
     if (temp_a0_4 != 0) {
         operator delete[]((void *) (temp_a0_4));
-        arg0->unk50 = 0;
+        this->unk50 = 0;
     }
-    temp_a0_5 = arg0->unk5C;
+    temp_a0_5 = this->unk5C;
     if (temp_a0_5 != 0) {
         operator delete[]((void *) (temp_a0_5));
-        arg0->unk5C = 0;
+        this->unk5C = 0;
     }
-    _ZN14Class_00094D20D2Ev((s32) arg0);
 }
 #endif
 
 #if FW_VERSION >= 330
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_0005FEE0);
-#endif
 
-#if FW_VERSION >= 282 && FW_VERSION < 330
-void func_0005FEE0(struct Unk_func_0005FEE0_0 *arg0) {
-    s32 temp_a0;
-    s32 temp_a0_2;
-    s32 temp_a0_3;
-    s32 temp_a0_4;
-    s32 temp_a0_5;
-
-    temp_a0 = arg0->unk2C;
-    arg0->unk0 = &D_000A0298;
-    if (temp_a0 != 0) {
-        operator delete[]((void *) (temp_a0));
-        arg0->unk2C = 0;
-    }
-    temp_a0_2 = arg0->unk38;
-    if (temp_a0_2 != 0) {
-        operator delete[]((void *) (temp_a0_2));
-        arg0->unk38 = 0;
-    }
-    temp_a0_3 = arg0->unk44;
-    if (temp_a0_3 != 0) {
-        operator delete[]((void *) (temp_a0_3));
-        arg0->unk44 = 0;
-    }
-    temp_a0_4 = arg0->unk50;
-    if (temp_a0_4 != 0) {
-        operator delete[]((void *) (temp_a0_4));
-        arg0->unk50 = 0;
-    }
-    temp_a0_5 = arg0->unk5C;
-    if (temp_a0_5 != 0) {
-        operator delete[]((void *) (temp_a0_5));
-        arg0->unk5C = 0;
-    }
-    _ZN14Class_00094D20D2Ev((s32) arg0);
-}
-#endif
-
-#if FW_VERSION >= 330
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_0005FF9C);
-#endif
-
-#if FW_VERSION >= 282 && FW_VERSION < 330
-void func_0005FF9C(struct Unk_func_0005FF9C_0 *arg0) {
-    s32 temp_a0;
-    s32 temp_a0_2;
-    s32 temp_a0_3;
-    s32 temp_a0_4;
-    s32 temp_a0_5;
-
-    temp_a0 = arg0->unk2C;
-    arg0->unk0 = &D_000A0298;
-    if (temp_a0 != 0) {
-        operator delete[]((void *) (temp_a0));
-        arg0->unk2C = 0;
-    }
-    temp_a0_2 = arg0->unk38;
-    if (temp_a0_2 != 0) {
-        operator delete[]((void *) (temp_a0_2));
-        arg0->unk38 = 0;
-    }
-    temp_a0_3 = arg0->unk44;
-    if (temp_a0_3 != 0) {
-        operator delete[]((void *) (temp_a0_3));
-        arg0->unk44 = 0;
-    }
-    temp_a0_4 = arg0->unk50;
-    if (temp_a0_4 != 0) {
-        operator delete[]((void *) (temp_a0_4));
-        arg0->unk50 = 0;
-    }
-    temp_a0_5 = arg0->unk5C;
-    if (temp_a0_5 != 0) {
-        operator delete[]((void *) (temp_a0_5));
-        arg0->unk5C = 0;
-    }
-    _ZN14Class_00094D20D2Ev((s32) arg0);
-    operator delete((void *) (arg0));
-}
 #endif
 
 #if FW_VERSION >= 282
@@ -10107,126 +10026,45 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_000610D0);
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 330
-void func_000610D0(struct Unk_func_000610D0_0 *arg0) {
+Class_00096DF8::~Class_00096DF8() {
     s32 temp_a0;
     s32 temp_a0_2;
     s32 temp_a0_3;
     s32 temp_a0_4;
     s32 temp_a0_5;
 
-    temp_a0 = arg0->unk2C;
-    arg0->unk0 = &D_000A0310;
+    temp_a0 = this->unk2C;
     if (temp_a0 != 0) {
         operator delete[]((void *) (temp_a0));
-        arg0->unk2C = 0;
+        this->unk2C = 0;
     }
-    temp_a0_2 = arg0->unk38;
+    temp_a0_2 = this->unk38;
     if (temp_a0_2 != 0) {
         operator delete[]((void *) (temp_a0_2));
-        arg0->unk38 = 0;
+        this->unk38 = 0;
     }
-    temp_a0_3 = arg0->unk44;
+    temp_a0_3 = this->unk44;
     if (temp_a0_3 != 0) {
         operator delete[]((void *) (temp_a0_3));
-        arg0->unk44 = 0;
+        this->unk44 = 0;
     }
-    temp_a0_4 = arg0->unk50;
+    temp_a0_4 = this->unk50;
     if (temp_a0_4 != 0) {
         operator delete[]((void *) (temp_a0_4));
-        arg0->unk50 = 0;
+        this->unk50 = 0;
     }
-    temp_a0_5 = arg0->unk5C;
+    temp_a0_5 = this->unk5C;
     if (temp_a0_5 != 0) {
         operator delete[]((void *) (temp_a0_5));
-        arg0->unk5C = 0;
+        this->unk5C = 0;
     }
-    _ZN14Class_00094D20D2Ev((s32) arg0);
 }
 #endif
 
 #if FW_VERSION >= 330
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_0006118C);
-#endif
 
-#if FW_VERSION >= 282 && FW_VERSION < 330
-void func_0006118C(struct Unk_func_0006118C_0 *arg0) {
-    s32 temp_a0;
-    s32 temp_a0_2;
-    s32 temp_a0_3;
-    s32 temp_a0_4;
-    s32 temp_a0_5;
-
-    temp_a0 = arg0->unk2C;
-    arg0->unk0 = &D_000A0310;
-    if (temp_a0 != 0) {
-        operator delete[]((void *) (temp_a0));
-        arg0->unk2C = 0;
-    }
-    temp_a0_2 = arg0->unk38;
-    if (temp_a0_2 != 0) {
-        operator delete[]((void *) (temp_a0_2));
-        arg0->unk38 = 0;
-    }
-    temp_a0_3 = arg0->unk44;
-    if (temp_a0_3 != 0) {
-        operator delete[]((void *) (temp_a0_3));
-        arg0->unk44 = 0;
-    }
-    temp_a0_4 = arg0->unk50;
-    if (temp_a0_4 != 0) {
-        operator delete[]((void *) (temp_a0_4));
-        arg0->unk50 = 0;
-    }
-    temp_a0_5 = arg0->unk5C;
-    if (temp_a0_5 != 0) {
-        operator delete[]((void *) (temp_a0_5));
-        arg0->unk5C = 0;
-    }
-    _ZN14Class_00094D20D2Ev((s32) arg0);
-}
-#endif
-
-#if FW_VERSION >= 330
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00061248);
-#endif
-
-#if FW_VERSION >= 282 && FW_VERSION < 330
-void func_00061248(struct Unk_func_00061248_0 *arg0) {
-    s32 temp_a0;
-    s32 temp_a0_2;
-    s32 temp_a0_3;
-    s32 temp_a0_4;
-    s32 temp_a0_5;
-
-    temp_a0 = arg0->unk2C;
-    arg0->unk0 = &D_000A0310;
-    if (temp_a0 != 0) {
-        operator delete[]((void *) (temp_a0));
-        arg0->unk2C = 0;
-    }
-    temp_a0_2 = arg0->unk38;
-    if (temp_a0_2 != 0) {
-        operator delete[]((void *) (temp_a0_2));
-        arg0->unk38 = 0;
-    }
-    temp_a0_3 = arg0->unk44;
-    if (temp_a0_3 != 0) {
-        operator delete[]((void *) (temp_a0_3));
-        arg0->unk44 = 0;
-    }
-    temp_a0_4 = arg0->unk50;
-    if (temp_a0_4 != 0) {
-        operator delete[]((void *) (temp_a0_4));
-        arg0->unk50 = 0;
-    }
-    temp_a0_5 = arg0->unk5C;
-    if (temp_a0_5 != 0) {
-        operator delete[]((void *) (temp_a0_5));
-        arg0->unk5C = 0;
-    }
-    _ZN14Class_00094D20D2Ev((s32) arg0);
-    operator delete((void *) (arg0));
-}
 #endif
 
 #if FW_VERSION >= 282
@@ -10237,7 +10075,13 @@ void func_0006130C(void) {
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00061328);
 
 INCLUDE_RODATA("nonmatchings/music_main_plugin_02EE90", D_000A0298);
+#endif
 
+#if FW_VERSION >= 282 && FW_VERSION < 330
+__asm__(".globl _ZTV14Class_00096D80\n_ZTV14Class_00096D80 = D_000A0298 - 8\n");
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_0006141C);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00061B40);
@@ -10317,7 +10161,13 @@ void func_000623D4(M2C_UNK **arg0) {
 }
 
 INCLUDE_RODATA("nonmatchings/music_main_plugin_02EE90", D_000A0310);
+#endif
 
+#if FW_VERSION >= 282 && FW_VERSION < 330
+__asm__(".globl _ZTV14Class_00096DF8\n_ZTV14Class_00096DF8 = D_000A0310 - 8\n");
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_0006240C);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00062B50);
