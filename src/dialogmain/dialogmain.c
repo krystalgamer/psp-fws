@@ -2817,7 +2817,7 @@ s32 func_00005DFC(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 282)
 s32 func_00005E08(s32 arg0) {
     if (arg0 != D_00008A00) {
         PhiPostSystemEvent(0x401, arg0, D_00008A00);
@@ -2828,7 +2828,7 @@ s32 func_00005E08(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/dialogmain", func_00005E08);
 #endif
 
