@@ -474,9 +474,27 @@ INCLUDE_ASM("nonmatchings/iofilemgr", sceIoAddDrv);
 INCLUDE_ASM("nonmatchings/iofilemgr", sceIoDelDrv);
 
 INCLUDE_ASM("nonmatchings/iofilemgr", func_000016D4);
+#endif
 
+#if (FW_VERSION >= 150 && FW_VERSION < 270) || FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/iofilemgr", func_00001758);
+#endif
 
+#if FW_VERSION == 270
+void func_00001758(SceIoDeviceList *list) {
+    s32 temp_a0;
+
+    temp_a0 = sceKernelCpuSuspendIntr();
+    list->next = D_00004E40;
+    D_00004E40 = list;
+    sceKernelCpuResumeIntr(temp_a0);
+}
+
+/* Warning: struct SceIoDirent is not defined (only forward-declared) */
+/* Warning: struct SceIoStat is not defined (only forward-declared) */
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/iofilemgr", func_00001794);
 
 INCLUDE_ASM("nonmatchings/iofilemgr", func_00001800);
@@ -488,9 +506,25 @@ void func_0000184C(s32 arg0) {
 INCLUDE_ASM("nonmatchings/iofilemgr", func_00001874);
 
 INCLUDE_ASM("nonmatchings/iofilemgr", func_000018B0);
+#endif
 
+#if (FW_VERSION >= 150 && FW_VERSION < 270) || FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/iofilemgr", func_0000191C);
+#endif
 
+#if FW_VERSION == 270
+void *func_0000191C(void) {
+    void *temp_v0;
+
+    temp_v0 = sceKernelAllocHeapMemory(D_00004E4C, 0x70U);
+    if (temp_v0 != NULL) {
+        memset(temp_v0, 0, 0x70U);
+    }
+    return temp_v0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 void func_00001968(s32 arg0) {
     sceKernelFreeHeapMemory(D_00004E4C, arg0);
 }
@@ -524,10 +558,40 @@ INCLUDE_ASM("nonmatchings/iofilemgr", func_00001F7C);
 INCLUDE_ASM("nonmatchings/iofilemgr", func_00001D08);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if (FW_VERSION >= 150 && FW_VERSION < 270) || FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/iofilemgr", func_00001C80);
+#endif
 
+#if FW_VERSION == 270
+s32 func_00001C80(void *arg0) {
+    if (M2C_FIELD(arg0, s32 *, 0x34) == 0) {
+        M2C_FIELD(arg0, s32 *, 0x34) = 1;
+        if (M2C_FIELD(arg0, s32 *, 0x30) != 0) {
+            sceKernelPowerLockForUser(0);
+        } else {
+            sceKernelPowerLock(0);
+        }
+    }
+    return 0;
+}
+#endif
+
+#if (FW_VERSION >= 150 && FW_VERSION < 270) || FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/iofilemgr", func_00001CD0);
+#endif
+
+#if FW_VERSION == 270
+s32 func_00001CD0(void *arg0) {
+    if (M2C_FIELD(arg0, s32 *, 0x34) != 0) {
+        M2C_FIELD(arg0, s32 *, 0x34) = 0;
+        if (M2C_FIELD(arg0, s32 *, 0x30) != 0) {
+            sceKernelPowerUnlockForUser(0);
+        } else {
+            sceKernelPowerUnlock(0);
+        }
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -1219,8 +1283,19 @@ s32 sceIoGetIobUserLevel(struct Unk_IoFileMgrForKernel_BD17474F_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if (FW_VERSION >= 150 && FW_VERSION < 270) || FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/iofilemgr", func_00002BAC);
+#endif
+
+#if FW_VERSION == 270
+u32 func_00002BAC(s32 arg0, void *arg1, u32 arg2) {
+    if (sceKernelDipsw(0xFU) != 1) {
+
+    } else {
+        sceKernelDebugWrite(0, arg1, arg2);
+    }
+    return arg2;
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
