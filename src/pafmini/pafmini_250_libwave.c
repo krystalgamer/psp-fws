@@ -1,5 +1,6 @@
 /* compiler[250]: 1.6.1 */
 /* cflags[250]: -O2 */
+/* SDK libwave.o (cc1 1.6.1), after psp-compiler-ground decomp_src/psp184/UCJS90007/libwave.c */
 #include "common.h"
 
 #if FW_VERSION == 250
