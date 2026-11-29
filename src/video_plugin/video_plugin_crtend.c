@@ -87,6 +87,8 @@ INCLUDE_RODATA("nonmatchings/video_plugin_crtend", D_00045218);
 
 #if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/video_plugin_crtend", D_00045238);
+
+__asm__(".globl _ZTV14Class_00045238\n_ZTV14Class_00045238 = D_00045238 - 8\n");
 #endif
 
 #if FW_VERSION < 271

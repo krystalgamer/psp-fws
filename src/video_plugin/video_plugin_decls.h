@@ -91,6 +91,14 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV14Class_00042738 is data (vptr = label - 8 + 8) */
+class Class_00042738 {
+public:
+    virtual ~Class_00042738();
+};
+#endif
+
+#ifdef __cplusplus
 /* dtor still asm/m2c (not trivial) */
 class Class_00042AE0 {
 public:
@@ -103,6 +111,14 @@ public:
 class Class_00040E98 : public Class_00042AE0 {
 public:
     virtual ~Class_00040E98();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00040F88 is data (vptr = label - 8 + 8) */
+class Class_00040F88 : public Class_00042AE0 {
+public:
+    virtual ~Class_00040F88();
 };
 #endif
 
@@ -122,6 +138,30 @@ public:
 };
 #endif
 
+#ifdef __cplusplus
+/* dtor still asm/m2c (not trivial) */
+class Class_00044140 {
+public:
+    virtual ~Class_00044140();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00043FD0 is data (vptr = label - 8 + 8) */
+class Class_00043FD0 : public Class_00044140 {
+public:
+    virtual ~Class_00043FD0();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00045238 is data (vptr = label - 8 + 8) */
+class Class_00045238 {
+public:
+    virtual ~Class_00045238();
+};
+#endif
+
 struct Unk_func_00000550_temp_v0_2 {
     u8 pad0[0x8];
     M2C_UNK (*unk8)(M2C_UNK);
@@ -136,10 +176,15 @@ typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
 typedef struct Class_00040E98 Class_00040E98;
+typedef struct Class_00040F88 Class_00040F88;
 typedef struct Class_00041F30 Class_00041F30;
+typedef struct Class_00042738 Class_00042738;
 typedef struct Class_00042AC0 Class_00042AC0;
 typedef struct Class_00042AE0 Class_00042AE0;
+typedef struct Class_00043FD0 Class_00043FD0;
 typedef struct Class_00043FF0 Class_00043FF0;
+typedef struct Class_00044140 Class_00044140;
+typedef struct Class_00045238 Class_00045238;
 typedef struct FixedAlloc FixedAlloc;
 typedef struct MessageDialog MessageDialog;
 typedef struct PSJSExec PSJSExec;
@@ -151,7 +196,13 @@ typedef struct PhScene PhScene;
 struct Class_00040E98 {
     void *vptr;
 };
+struct Class_00040F88 {
+    void *vptr;
+};
 struct Class_00041F30 {
+    void *vptr;
+};
+struct Class_00042738 {
     void *vptr;
 };
 struct Class_00042AC0 {
@@ -160,7 +211,16 @@ struct Class_00042AC0 {
 struct Class_00042AE0 {
     void *vptr;
 };
+struct Class_00043FD0 {
+    void *vptr;
+};
 struct Class_00043FF0 {
+    void *vptr;
+};
+struct Class_00044140 {
+    void *vptr;
+};
+struct Class_00045238 {
     void *vptr;
 };
 struct FixedAlloc {
@@ -337,12 +397,26 @@ M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, void (*)());
 void _ZN14Class_00040E98D0Ev(s32 **arg0);
 void _ZN14Class_00040E98D1Ev(s32 **arg0);
 void _ZN14Class_00040E98D2Ev(s32 **arg0);
+void _ZN14Class_00040F88D0Ev(M2C_UNK **arg0);
+void _ZN14Class_00040F88D1Ev(M2C_UNK **arg0);
+void _ZN14Class_00040F88D2Ev(M2C_UNK **arg0);
 void _ZN14Class_00041F30D1Ev(s32 **arg0);
 void _ZN14Class_00041F30D2Ev(s32 **arg0);
+void _ZN14Class_00042738D0Ev(void *arg0);
+void _ZN14Class_00042738D1Ev(void *arg0);
+void _ZN14Class_00042738D2Ev(void *arg0);
 void _ZN14Class_00042AC0D0Ev(s32 **arg0);
 void _ZN14Class_00042AC0D1Ev(s32 **arg0);
 void _ZN14Class_00042AC0D2Ev(s32 **arg0);
 s32 _ZN14Class_00042AE0D2Ev(s32);
+void _ZN14Class_00043FD0D0Ev(M2C_UNK **arg0);
+void _ZN14Class_00043FD0D1Ev(M2C_UNK **arg0);
+void _ZN14Class_00043FD0D2Ev(M2C_UNK **arg0);
+void _ZN14Class_00044140D1Ev(void *arg0);
+void _ZN14Class_00044140D2Ev(void *arg0);
+void _ZN14Class_00045238D0Ev(void *arg0);
+void _ZN14Class_00045238D1Ev(void *arg0);
+void _ZN14Class_00045238D2Ev(void *arg0);
 M2C_UNK _ZN3paf4View11ForEachPageEPFbPS0_PvS2_ES2_(s32, M2C_UNK *, void *);
 M2C_UNK _ZN3paf4View12PageActivateEPv(void *, s32);
 M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(s32, M2C_UNK *);
