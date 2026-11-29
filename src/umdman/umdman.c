@@ -6834,8 +6834,26 @@ s32 func_000073D4(s32 unused, s32 *arg) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || (FW_VERSION >= 151 && FW_VERSION < 201)
 INCLUDE_ASM("nonmatchings/umdman", func_000073D4);
+#endif
+
+#if FW_VERSION == 150
+s32 func_000073D4(s32 unused, s32 *arg) {
+    void *sp0;
+    u32 sp4;
+    s32 temp_a1;
+
+    func_000087C4(&sp0);
+    temp_a1 = *arg;
+    if ((((temp_a1 == 8) | (temp_a1 == 0xA)) != 0) || ((u32) (temp_a1 - 6) >= 2U)) {
+
+    } else if (func_00005CE4(0xC) != 0) {
+        func_000087C4(&sp4);
+    }
+    sceKernelSetEventFlag(D_00012C00, 0x400U);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -9038,8 +9056,19 @@ u32 func_0000B2FC(void *common) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/umdman", func_0000B2FC);
+#endif
+
+#if FW_VERSION == 150
+u32 func_0000B2FC(void *common) {
+    s32 temp_a0;
+
+    temp_a0 = sceKernelCpuSuspendIntr();
+    D_0000FE10 = 1;
+    sceKernelCpuResumeIntr(temp_a0);
+    return 0U;
+}
 #endif
 
 u32 func_0000B330(void *common) {
