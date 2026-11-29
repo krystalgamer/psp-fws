@@ -8,11 +8,7 @@
 Class_000AF5E8::Class_000AF5E8(s32 arg1, s32 arg2, s32 arg3) : Class_000AF408(arg1), unk18(arg2), unk1C(arg3) {
 }
 #else
-void func_00010508(struct Unk_func_00010508_0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    func_0000FC70(arg0, arg1);
-    arg0->unk1C = arg3;
-    arg0->unk18 = arg2;
-    arg0->unk0 = &D_000AF5E8;
+Class_000AF5E8_b2::Class_000AF5E8_b2(s32 arg1, s32 arg2, s32 arg3) : Class_000AF408_2(arg1), unk18(arg2), unk1C(arg3) {
 }
 #endif
 
