@@ -409,17 +409,17 @@ void func_00005E74(void *arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00005E90);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00006064);
-#endif
-
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 282)
+#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 282)
 void func_00006064(void *arg0, void *arg1) {
     if (arg1 != NULL) {
         M2C_FIELD(arg0, u8 *, 0xA30) = (u8) M2C_FIELD(arg1, u8 *, 0x500);
     }
     func_00015AAC();
 }
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00006064);
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282

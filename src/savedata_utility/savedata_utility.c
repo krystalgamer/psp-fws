@@ -257,9 +257,13 @@ s32 func_000008C0(void *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_utility", func_000008C0);
+#if FW_VERSION >= 102 && FW_VERSION < 250
+s32 func_000008C0(void *arg0) {
+    return M2C_FIELD(M2C_FIELD(arg0, void **, 0x58), s32 *, 0x30);
+}
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00000B14);
 #endif
 
@@ -271,12 +275,6 @@ s32 func_000008C0(void *arg0) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00000914);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 250
-s32 func_000008C0(void *arg0) {
-    return M2C_FIELD(M2C_FIELD(arg0, void **, 0x58), s32 *, 0x30);
-}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -628,7 +626,21 @@ void func_00001478(void *arg0, void *arg1) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_utility", func_00001478);
+void func_00001478(void *arg0, void *arg1) {
+    s32 temp_s0;
+    void **temp_a0;
+
+    temp_s0 = D_000205B0;
+    if (temp_s0 != 0) {
+        if (M2C_FIELD(arg1, s32 *, 0xC) != -1) {
+            func_00013DD0(M2C_FIELD(temp_s0, s32 *, 0x2C), M2C_FIELD(arg0, s32 *, 0x1CC));
+            func_00013F4C(M2C_FIELD(temp_s0, s32 *, 0x2C), M2C_FIELD(arg0, s32 *, 0x1CC), M2C_FIELD(arg1, s32 *, 0xC));
+            temp_a0 = M2C_FIELD(temp_s0, void ***, 0x20);
+            M2C_FIELD(*temp_a0, M2C_UNK (**)(void **, void *), 0xC)(temp_a0, arg0);
+            func_0000819C((s32) M2C_FIELD(temp_s0, void ***, 0x20), (s32) arg0);
+        }
+    }
+}
 #endif
 
 #if FW_VERSION == 100
@@ -1925,7 +1937,13 @@ void func_00002AF4(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 func_00002B10(void *arg0, s32 arg1) {
+    return __builtin_allegrex_min(func_00008E9C(M2C_FIELD(arg0, s32 *, 0x28), (s32) &func_000023B8, arg1), 0);
+}
+#endif
+
+#if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00002B10);
 #endif
 

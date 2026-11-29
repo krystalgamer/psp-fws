@@ -1088,6 +1088,7 @@ extern s32 D_00028394;
 extern M2C_UNK func_00001438;
 extern M2C_UNK func_00001DE0;
 extern M2C_UNK func_00001F04;
+extern M2C_UNK func_000023B8;
 extern M2C_UNK func_0000E458;
 extern M2C_UNK func_000124B8;
 extern M2C_UNK func_0001250C;
