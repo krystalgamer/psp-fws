@@ -1610,25 +1610,12 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00003E90);
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
-void func_00003E90(s32 arg0, s32 arg1) {
-    _ZN14Class_000226A0C2Ei(arg0, arg1);
-    M2C_FIELD(arg0, s8 *, 0x1C) = 1;
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00021E38;
-    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+Class_00021E38::Class_00021E38(s32 arg1) : Class_000226A0((int) (arg1)), unk18(0), unk1C(1) {
 }
 #endif
 
 #if FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00003EC0);
-#endif
-
-#if FW_VERSION >= 260 && FW_VERSION < 282
-void func_00003EC0(s32 arg0, s32 arg1) {
-    _ZN14Class_000226A0C2Ei(arg0, arg1);
-    M2C_FIELD(arg0, s8 *, 0x1C) = 1;
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00021E38;
-    M2C_FIELD(arg0, s32 *, 0x18) = 0;
-}
 #endif
 
 #if FW_VERSION < 282
@@ -1668,18 +1655,7 @@ void func_00005CBC(M2C_UNK **arg0) {
     operator delete((void *) (arg0));
 }
 
-void func_00005CE4(struct Unk_func_00005CE4_0 *arg0, s32 arg1) {
-    _ZN14Class_000226A0C2Ei(arg0, arg1);
-    arg0->unk1C = 1;
-    arg0->unk0 = &D_00021E38;
-    arg0->unk18 = 0;
-}
-
-void func_00005D20(struct Unk_func_00005D20_0 *arg0, s32 arg1) {
-    _ZN14Class_000226A0C2Ei(arg0, arg1);
-    arg0->unk1C = 1;
-    arg0->unk0 = &D_00021E38;
-    arg0->unk18 = 0;
+Class_00021E38::Class_00021E38(s32 arg1) : Class_000226A0((int) (arg1)), unk18(0), unk1C(1) {
 }
 
 Class_00021E38::~Class_00021E38() {
