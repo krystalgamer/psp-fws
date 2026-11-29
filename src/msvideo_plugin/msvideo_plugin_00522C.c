@@ -3465,9 +3465,17 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_000A0FF4);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_000A100C);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_000A1020);
+#endif
 
+#if FW_VERSION == 282
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_000A10CC);
+#endif
+
+#if FW_VERSION >= 280 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_000A102C);
+#endif
 
+#if FW_VERSION >= 280
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_000A1060);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_000A1080);

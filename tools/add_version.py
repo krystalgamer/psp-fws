@@ -951,6 +951,13 @@ def once(retrying=False):
             # compiler-emitted data of a shared C++ TU (vtables) naming functions NEW lacks: NEW gets that TU's
             # C functions as asm (its asm data has its own vtables)
             vt = set(re.findall(r"src/" + mod + r"/(\w+)\.c\.o:\(\.rodata[^)]*\): undefined reference", outp))
+            # names the vtables miss that NEW has (named in its symbol file): place them as asm first, keep the C
+            vt_names = set(re.findall(r"\.c\.o:\(\.rodata[^)]*\): undefined reference to `(\w+)'", outp))
+            symt0 = symf.read_text() if symf.exists() else ""
+            pending = vt_names - new_asm_names() if vt_names else set()
+            if pending and all(re.search(rf"^{re.escape(n_)}\s*=", symt0, re.M) or (rev.get(n_) or n_) in roms
+                               for n_ in pending):
+                vt = set()
             if vt:
                 changed = False
                 for cf in cfiles:
