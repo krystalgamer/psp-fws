@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "lftv_main_plugin_decls.h"
 
@@ -256,6 +258,8 @@ INCLUDE_RODATA("nonmatchings/lftv_main_plugin_037634", D_00044C14);
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_037634", D_00044C28);
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_037634", D_00044C38);
+
+__asm__(".globl _ZTV14Class_00044C38\n_ZTV14Class_00044C38 = D_00044C38 - 8\n");
 #endif
 
 #if FW_VERSION < 270
@@ -269,9 +273,8 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_037634", func_0002BE78);
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/lftv_main_plugin_037634", func_0002BFB0);
-
-INCLUDE_ASM("nonmatchings/lftv_main_plugin_037634", func_0002BFD8);
+Class_0005C300_2::~Class_0005C300_2() {
+}
 #endif
 
 #if FW_VERSION == 260
@@ -324,19 +327,9 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_037634", func_000383A0);
 #endif
 
 #if FW_VERSION == 250
-void func_000383A0(s32 **arg0) {
-    *arg0 = &D_00044C38;
-    func_0002C71C((s32) ((u8 *) arg0 + 0x340));
-    func_0002C71C((s32) ((u8 *) arg0 + 0x330));
-    _ZN3paf8PhWidgetD2Ev(arg0);
-}
-
-void func_0002C698(s32 **arg0) {
-    *arg0 = &D_00044C38;
-    func_0002C71C((s32) ((u8 *) arg0 + 0x340));
-    func_0002C71C((s32) ((u8 *) arg0 + 0x330));
-    _ZN3paf8PhWidgetD2Ev(arg0);
-    operator delete((void *) (arg0));
+Class_00044C38::~Class_00044C38() {
+    func_0002C71C((s32) ((u8 *) this + 0x340));
+    func_0002C71C((s32) ((u8 *) this + 0x330));
 }
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_037634", func_000383C8);
@@ -351,19 +344,9 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_037634", func_0002C75C);
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_037634", func_0002C84C);
 
-void func_0002C98C(M2C_UNK **arg0) {
-    *arg0 = &D_0005C300;
-    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x01000009);
-    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x0100000A);
-    _ZN3paf8PhWidgetD2Ev(arg0);
-}
-
-void func_000383F0(s32 **arg0) {
-    *arg0 = &D_0005C300;
-    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x01000009);
-    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x0100000A);
-    _ZN3paf8PhWidgetD2Ev(arg0);
-    operator delete((void *) (arg0));
+Class_0005C300::~Class_0005C300() {
+    ((paf::PhHandler *) ((s32) this))->paf::PhHandler::KillTimerCB(0x01000009);
+    ((paf::PhHandler *) ((s32) this))->paf::PhHandler::KillTimerCB(0x0100000A);
 }
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_037634", func_0002CA34);
@@ -590,33 +573,10 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_037634", func_00039A60);
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_037634", func_0003C480);
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_037634", func_0003C4A8);
-
-void func_00039B00(M2C_UNK **arg0) {
-    *arg0 = &D_0005F5C0;
-    _ZN3paf8PhWidgetD2Ev(arg0);
-}
 #endif
 
-#if FW_VERSION >= 282 && FW_VERSION < 350
-void func_00039B00(M2C_UNK **arg0) {
-    *arg0 = &D_0005C300;
-    _ZN3paf8PhWidgetD2Ev(arg0);
-}
-#endif
-
-#if FW_VERSION >= 350
-void func_00039B28(M2C_UNK **arg0) {
-    *arg0 = &D_0005F5C0;
-    _ZN3paf8PhWidgetD2Ev(arg0);
-    operator delete((void *) (arg0));
-}
-#endif
-
-#if FW_VERSION >= 282 && FW_VERSION < 350
-void func_00039B28(M2C_UNK **arg0) {
-    *arg0 = &D_0005C300;
-    _ZN3paf8PhWidgetD2Ev(arg0);
-    operator delete((void *) (arg0));
+#if FW_VERSION >= 282
+Class_0005C300_2::~Class_0005C300_2() {
 }
 #endif
 
@@ -808,11 +768,19 @@ INCLUDE_RODATA("nonmatchings/lftv_main_plugin_037634", D_0005C2F0);
 
 #if FW_VERSION >= 350
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_037634", D_0005F5C0);
+
+__asm__(".globl _ZTV16Class_0005C300_2\n_ZTV16Class_0005C300_2 = D_0005F5C0 - 8\n");
 #else
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_037634", D_0005C300);
 #endif
 
+#if FW_VERSION >= 260 && FW_VERSION < 350
+__asm__(".globl _ZTV16Class_0005C300_2\n_ZTV16Class_0005C300_2 = D_0005C300 - 8\n");
+#endif
+
 #if FW_VERSION == 250
+__asm__(".globl _ZTV14Class_0005C300\n_ZTV14Class_0005C300 = D_0005C300 - 8\n");
+
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_037634", D_0005C0F0);
 #endif
 
