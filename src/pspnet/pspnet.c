@@ -4226,7 +4226,19 @@ INCLUDE_RODATA("nonmatchings/pspnet", D_00009D5C);
 #endif
 
 #if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/pspnet", func_0000795C);
+s32 func_0000795C(char c) {
+    s32 r;
+
+    if ((u8)(c - '0') < 10)
+        r = c - '0';
+    else if (c >= 'A' && c <= 'Z')
+        r = c - 'A' + 10;
+    else if (c >= 'a' && c <= 'z')
+        r = c - 'a' + 10;
+    else
+        r = 9999999;
+    return r;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -4281,7 +4293,25 @@ void *sceNetMemchr(const void *s, s32 c, s32 n) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/pspnet", func_00007C0C);
+void *func_00007C0C(void *dst, const void *src, s32 n) {
+    u8 *d;
+    const u8 *s;
+
+    d = dst;
+    s = src;
+    if (dst == NULL)
+        return NULL;
+    if (d >= s) {
+        for (n--; n >= 0; n--)
+            d[n] = s[n];
+    } else {
+        while (n > 0) {
+            *d++ = *s++;
+            n--;
+        }
+    }
+    return dst;
+}
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
@@ -4368,7 +4398,14 @@ void sceNetBcopy(const void *src, void *dst, s32 n) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/pspnet", func_00007D38);
+void func_00007D38(void *s, s32 n) {
+    u8 *p;
+
+    if (s != NULL) {
+        for (p = s; n > 0; n--)
+            *p++ = 0;
+    }
+}
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
@@ -4410,7 +4447,22 @@ char *sceNetIndex(const char *s, s32 c) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/pspnet", func_00007E10);
+char *func_00007E10(const char *s, s32 c) {
+    const char *p;
+    char ch = c;
+
+    p = s;
+    if (s == NULL)
+        return NULL;
+    while (*p++ != 0)
+        ;
+    p--;
+    do {
+        if (*p == ch)
+            return (char *)p;
+    } while (s < p--);
+    return NULL;
+}
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
@@ -4467,9 +4519,38 @@ char *sceNetStrncpy(char *dst, const char *src, s32 n) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/pspnet", func_00007F6C);
+char *func_00007F6C(const char *s, s32 c) {
+    char ch = c;
 
-INCLUDE_ASM("nonmatchings/pspnet", func_00007F9C);
+    if (s == NULL)
+        return NULL;
+    do {
+        if (*s == ch)
+            return (char *)s;
+    } while (*s++ != 0);
+    return NULL;
+}
+
+u8 *func_00007F9C(u8 *arg0, u8 *arg1) {
+    u8 *var_a1;
+    u8 *var_a2;
+    u8 *var_v0;
+    u8 temp_a3;
+
+    var_a1 = arg1;
+    var_v0 = NULL;
+    var_a2 = arg0;
+    if (((arg0 == NULL) | (var_a1 == NULL)) == 0) {
+        do {
+            temp_a3 = *var_a1;
+            var_a1 += 1;
+            *var_a2 = temp_a3;
+            var_a2 += 1;
+        } while (temp_a3 != 0);
+        var_v0 = arg0;
+    }
+    return var_v0;
+}
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
@@ -4551,7 +4632,13 @@ char func_00007B50(char c) {
 }
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/pspnet", func_000087D0);
+char func_000087D0(char c) {
+    s32 t = D_0000A88C[c + 1];
+
+    if (t & 1)
+        c += 0x20;
+    return c;
+}
 #else
 char sceNetTolower(char c) {
     s32 t = D_0000A88C[c + 1];
@@ -4680,7 +4767,13 @@ INCLUDE_ASM("nonmatchings/pspnet", func_00007E3C);
 
 INCLUDE_ASM("nonmatchings/pspnet", sceNetVsprintf);
 
-INCLUDE_ASM("nonmatchings/pspnet", func_00008598);
+void func_00008598(char **pp, s32 c) {
+    if (c < 256) {
+        *(*pp)++ = c;
+    } else {
+        **pp = 0;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/pspnet", sceNetStrtoul);
 
@@ -4797,7 +4890,13 @@ INCLUDE_ASM("nonmatchings/pspnet", func_00007E50);
 
 INCLUDE_ASM("nonmatchings/pspnet", sceNetVsprintf);
 
-INCLUDE_ASM("nonmatchings/pspnet", func_00008594);
+void func_00008594(char **pp, s32 c) {
+    if (c < 256) {
+        *(*pp)++ = c;
+    } else {
+        **pp = 0;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/pspnet", sceNetStrtoul);
 
