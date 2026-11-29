@@ -317,7 +317,23 @@ u8 func_0000042C(void) {
 }
 #endif
 
-#if FW_VERSION == 103 || (FW_VERSION >= 260 && FW_VERSION < 282)
+#if FW_VERSION == 103
+void func_000003E4(void) {
+    void *temp_v0;
+
+    if (D_0000F164 != 0) {
+
+    } else {
+        temp_v0 = ((void *) paf::View::Find((char const*) (M2C_FIELD(D_0000F140, s32 *, 0x10))));
+        if (temp_v0 != NULL) {
+            ((paf::View *) (temp_v0))->paf::View::PageActivate((void*) (M2C_FIELD(temp_v0, s32 *, 0x1CC)));
+        }
+        _ZN3paf4View6UnloadEPS0_PFvPKcE((void *) D_0000F140, 0);
+    }
+}
+#endif
+
+#if FW_VERSION >= 260 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000003E4);
 #endif
 
