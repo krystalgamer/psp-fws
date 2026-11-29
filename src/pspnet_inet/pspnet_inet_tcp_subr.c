@@ -3284,7 +3284,26 @@ M2C_UNK *func_0002C820(void) {
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_0002C82C);
+void *func_0002C82C(const void *s, int c, int n) {
+    const unsigned char *p = s;
+    const unsigned char *r;
+    unsigned char ch;
+
+    ch = c;
+    if (p != NULL) {
+        r = NULL;
+        while (n > 0) {
+            r = p;
+            n--;
+            if (*p++ == ch) {
+                goto found;
+            }
+        }
+    }
+    r = NULL;
+found:
+    return (void *)r;
+}
 
 void *func_0002C864(void *dst, const void *src, s32 n) {
     u8 *d = dst;
