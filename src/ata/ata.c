@@ -506,7 +506,12 @@ s32 sceAtaTerm(void) {
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/ata", func_000019F0);
+s32 func_000019F0(void) {
+    sceAtaStop(0x80);
+    func_000022F4();
+    sceSysregAtaResetEnable();
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 352
@@ -1151,7 +1156,11 @@ INCLUDE_ASM("nonmatchings/ata", func_000023B4);
 
 INCLUDE_ASM("nonmatchings/ata", func_000023C8);
 
-INCLUDE_ASM("nonmatchings/ata", func_000023DC);
+void func_000023DC(u32 mask) {
+    asm volatile("sync");
+    *(volatile u32 *)0xBD600044 |= ~mask & 0xFFFF;
+    asm volatile("sync");
+}
 
 INCLUDE_ASM("nonmatchings/ata", func_00002408);
 #endif
