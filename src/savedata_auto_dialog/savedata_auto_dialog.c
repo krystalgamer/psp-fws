@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "savedata_auto_dialog_decls.h"
 
@@ -4125,15 +4127,8 @@ void func_00011294(void *arg0) {
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00011308);
 
-void func_0001142C(s32 **arg0) {
-    *arg0 = &D_000201C8;
-    func_00010458((s32) ((u8 *) arg0 + 0x20));
-}
-
-void func_00011454(s32 **arg0) {
-    *arg0 = &D_000201C8;
-    func_00010458((s32) ((u8 *) arg0 + 0x20));
-    operator delete((void *) (arg0));
+Class_000201C8_2::~Class_000201C8_2() {
+    func_00010458((s32) ((u8 *) this + 0x20));
 }
 #endif
 
@@ -4214,6 +4209,8 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0001156C);
 
 #if FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_000201C8);
+
+__asm__(".globl _ZTV16Class_000201C8_2\n_ZTV16Class_000201C8_2 = D_000201C8 - 8\n");
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
