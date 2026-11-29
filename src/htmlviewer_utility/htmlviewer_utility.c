@@ -445,9 +445,7 @@ INCLUDE_RODATA("nonmatchings/htmlviewer_utility", D_0000658C);
 INCLUDE_ASM("nonmatchings/htmlviewer_utility", func_000003FC);
 #endif
 
-#if FW_VERSION >= 250
-INCLUDE_ASM("nonmatchings/htmlviewer_utility", func_00000A1C);
-#else
+#if FW_VERSION < 270
 s32 func_00000A1C(s32 arg0, s32 *arg1) {
     s32 temp_s0;
 
@@ -458,6 +456,8 @@ s32 func_00000A1C(s32 arg0, s32 *arg1) {
     sceKernelExitDeleteThread(temp_s0);
     return 0;
 }
+#else
+INCLUDE_ASM("nonmatchings/htmlviewer_utility", func_00000A1C);
 #endif
 
 #if FW_VERSION >= 300
