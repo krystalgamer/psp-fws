@@ -163,6 +163,62 @@ struct D_00023028_s {
     s32 unk4;
 };
 
+/* class layouts: fields moved by 4 bytes from FW 102 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 102
+#define LAYOUT_102_P4 (4)
+#else
+#define LAYOUT_102_P4 0
+#endif
+
+/* class layouts: fields moved by 4 bytes from FW 150 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 150
+#define LAYOUT_150_P4 (4)
+#else
+#define LAYOUT_150_P4 0
+#endif
+
+/* class layouts: fields moved by -12 bytes from FW 201 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 201
+#define LAYOUT_201_M12 (-12)
+#else
+#define LAYOUT_201_M12 0
+#endif
+
+/* class layouts: fields moved by -4 bytes from FW 201 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 201
+#define LAYOUT_201_M4 (-4)
+#else
+#define LAYOUT_201_M4 0
+#endif
+
+/* class layouts: fields moved by -32 bytes from FW 271 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 271
+#define LAYOUT_271_M32 (-32)
+#else
+#define LAYOUT_271_M32 0
+#endif
+
+/* class layouts: fields moved by -4 bytes from FW 271 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 271
+#define LAYOUT_271_M4 (-4)
+#else
+#define LAYOUT_271_M4 0
+#endif
+
+/* class layouts: fields moved by 4 bytes from FW 271 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 271
+#define LAYOUT_271_P4 (4)
+#else
+#define LAYOUT_271_P4 0
+#endif
+
+/* class layouts: fields moved by 72 bytes from FW 271 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 271
+#define LAYOUT_271_P72 (72)
+#else
+#define LAYOUT_271_P72 0
+#endif
+
 struct Unk_D_00022EE0 {
     u8 pad0[0x58];
     void *unk58;

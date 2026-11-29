@@ -237,19 +237,11 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_000126B0);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_000126DC);
 
-#if FW_VERSION == 271
+#if FW_VERSION < 282
 void func_000103B8(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
+    M2C_FIELD(arg0, s32 *, (0x3C + LAYOUT_271_M32)) = arg1;
 }
-#endif
-
-#if FW_VERSION < 271
-void func_000103B8(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x3C) = arg1;
-}
-#endif
-
-#if FW_VERSION >= 282
+#else
 void func_00012764(struct Unk_func_00012764_0 *arg0, s32 arg1) {
     arg0->unk1C = arg1;
 }

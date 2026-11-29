@@ -376,43 +376,14 @@ s32 func_00000778(void *arg0) {
 }
 #endif
 
-#if FW_VERSION == 271
+#if FW_VERSION < 282
 void func_000007B4(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x50) = 0;
-    if (M2C_FIELD(arg0, s32 *, 0x58) != 0) {
-        M2C_FIELD(arg0, s32 *, 0x50) = func_00000960();
+    M2C_FIELD(arg0, s32 *, (0x54 + LAYOUT_102_P4 + LAYOUT_201_M4 + LAYOUT_271_M4)) = 0;
+    if (M2C_FIELD(arg0, s32 *, (0x1C + LAYOUT_201_M12 + LAYOUT_271_P72)) != 0) {
+        M2C_FIELD(arg0, s32 *, (0x54 + LAYOUT_102_P4 + LAYOUT_201_M4 + LAYOUT_271_M4)) = func_00000960();
     }
 }
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 271
-void func_000007B4(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x54) = 0;
-    if (M2C_FIELD(arg0, s32 *, 0x10) != 0) {
-        M2C_FIELD(arg0, s32 *, 0x54) = func_00000960();
-    }
-}
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-void func_000007B4(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x58) = 0;
-    if (M2C_FIELD(arg0, s32 *, 0x1C) != 0) {
-        M2C_FIELD(arg0, s32 *, 0x58) = func_00000960();
-    }
-}
-#endif
-
-#if FW_VERSION == 100
-void func_000007B4(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x54) = 0;
-    if (M2C_FIELD(arg0, s32 *, 0x1C) != 0) {
-        M2C_FIELD(arg0, s32 *, 0x54) = func_00000960();
-    }
-}
-#endif
-
-#if FW_VERSION >= 282
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000003E4);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000508);
@@ -450,15 +421,9 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000860);
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000008D0);
 #endif
 
-#if FW_VERSION == 271
+#if FW_VERSION >= 201 && FW_VERSION < 282
 s32 func_0000094C(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x18);
-}
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 271
-s32 func_0000094C(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x1C);
+    return M2C_FIELD(arg0, s32 *, (0x1C + LAYOUT_271_M4));
 }
 #endif
 
@@ -661,32 +626,14 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_000011B0);
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001340);
 #endif
 
-#if FW_VERSION == 271
+#if FW_VERSION >= 260 && FW_VERSION < 282
 s32 func_00001340(void *arg0, s32 arg1) {
     s32 var_v1;
 
     var_v1 = -1;
     if (arg0 != NULL) {
         var_v1 = 0x8010300B;
-        if (M2C_FIELD(arg0, u8 *, 0x60) == 0) {
-            var_v1 = -1;
-            if (Job_isCanceled(arg1) == 0) {
-                var_v1 = func_0000B5E4(M2C_FIELD(M2C_FIELD(arg0, void **, 0), s32 (**)(void *), 0x10)(arg0), 0, 0x800, (s32) &func_000010A0, arg1);
-            }
-        }
-    }
-    return var_v1;
-}
-#endif
-
-#if FW_VERSION == 260
-s32 func_00001340(void *arg0, s32 arg1) {
-    s32 var_v1;
-
-    var_v1 = -1;
-    if (arg0 != NULL) {
-        var_v1 = 0x8010300B;
-        if (M2C_FIELD(arg0, u8 *, 0x5C) == 0) {
+        if (M2C_FIELD(arg0, u8 *, (0x5C + LAYOUT_271_P4)) == 0) {
             var_v1 = -1;
             if (Job_isCanceled(arg1) == 0) {
                 var_v1 = func_0000B5E4(M2C_FIELD(M2C_FIELD(arg0, void **, 0), s32 (**)(void *), 0x10)(arg0), 0, 0x800, (s32) &func_000010A0, arg1);
@@ -1194,27 +1141,11 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00003A80);
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00002C0C);
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 271
+#if FW_VERSION >= 150 && FW_VERSION < 271
 void func_00002F7C(s32 arg0, s32 arg1) {
     s32 temp_v1;
 
-    temp_v1 = M2C_FIELD(M2C_FIELD(D_00022EE0, void **, 0x10), s32 *, 0x30);
-    switch (temp_v1) {                              /* irregular */
-    case 1:
-        func_00009528(arg0, arg1, (s32) D_00022EE0);
-        break;
-    case 0:
-        func_00006CF8(arg0, arg1, (s32) D_00022EE0);
-        break;
-    }
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00002F7C(s32 arg0, s32 arg1) {
-    s32 temp_v1;
-
-    temp_v1 = M2C_FIELD(M2C_FIELD(D_00022EE0, void **, 0x1C), s32 *, 0x30);
+    temp_v1 = M2C_FIELD(M2C_FIELD(D_00022EE0, void **, (0x1C + LAYOUT_201_M12)), s32 *, 0x30);
     switch (temp_v1) {                              /* irregular */
     case 1:
         func_00009528(arg0, arg1, (s32) D_00022EE0);
@@ -1508,21 +1439,11 @@ void func_00004678(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000045E8);
-#endif
 
-#if FW_VERSION == 271
 void func_00004A10(void *arg0) {
-    vsh_FA1DE461(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x10), void **, 0x24), s32 *, 0x1C), &func_00004A40, arg0);
+    vsh_FA1DE461(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, (0x14 + LAYOUT_271_M4)), void **, (0x44 + LAYOUT_271_M32)), s32 *, 0x1C), &func_00004A40, arg0);
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 271
-void func_00004A10(void *arg0) {
-    vsh_FA1DE461(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void **, 0x44), s32 *, 0x1C), &func_00004A40, arg0);
-}
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00004A40);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00004AC0);
@@ -3374,55 +3295,25 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000B124);
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00009680);
 #endif
 
-#if FW_VERSION == 271
+#if FW_VERSION >= 260 && FW_VERSION < 282
 s32 func_00009680(void *arg0) {
     s32 temp_v0;
     s32 var_v1;
 
     var_v1 = 0x80103002;
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0xA3C);
+    temp_v0 = M2C_FIELD(arg0, s32 *, (0xA40 + LAYOUT_271_M4));
     if (temp_v0 != 0) {
         var_v1 = __builtin_allegrex_min(func_0000BB94(temp_v0), 0);
     }
     return var_v1;
 }
-#endif
 
-#if FW_VERSION == 260
-s32 func_00009680(void *arg0) {
-    s32 temp_v0;
-    s32 var_v1;
-
-    var_v1 = 0x80103002;
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0xA40);
-    if (temp_v0 != 0) {
-        var_v1 = __builtin_allegrex_min(func_0000BB94(temp_v0), 0);
-    }
-    return var_v1;
-}
-#endif
-
-#if FW_VERSION == 271
 s32 func_0000B58C(void *arg0, s32 arg1) {
     s32 temp_v0;
     s32 var_v1;
 
     var_v1 = 0x80103002;
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0xA3C);
-    if (temp_v0 != 0) {
-        var_v1 = __builtin_allegrex_min(func_0000BF70(temp_v0, arg1), 0);
-    }
-    return var_v1;
-}
-#endif
-
-#if FW_VERSION == 260
-s32 func_0000B58C(void *arg0, s32 arg1) {
-    s32 temp_v0;
-    s32 var_v1;
-
-    var_v1 = 0x80103002;
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0xA40);
+    temp_v0 = M2C_FIELD(arg0, s32 *, (0xA40 + LAYOUT_271_M4));
     if (temp_v0 != 0) {
         var_v1 = __builtin_allegrex_min(func_0000BF70(temp_v0, arg1), 0);
     }
