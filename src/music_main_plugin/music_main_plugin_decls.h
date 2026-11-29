@@ -2070,6 +2070,30 @@ struct D_000A54A0_s {
     volatile s32 unk110;
 };
 
+#ifdef __cplusplus
+/* a class of another module: its D2 is the import music_common_7DBFD08B (aliased in the units that call it) */
+class Ext_music_common_7DBFD08B {
+public:
+    virtual ~Ext_music_common_7DBFD08B();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000975D8 is data (vptr = label - 8 + 8) */
+class Class_000975D8 : public Ext_music_common_7DBFD08B {
+public:
+    virtual ~Class_000975D8();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00097638 is data (vptr = label - 8 + 8) */
+class Class_00097638 : public Ext_music_common_7DBFD08B {
+public:
+    virtual ~Class_00097638();
+};
+#endif
+
 struct Unk_D_000A4074 {
     u8 pad0[0x18];
     s32 unk18;
@@ -4314,6 +4338,8 @@ typedef struct Class_00096E98 Class_00096E98;
 typedef struct Class_00096F10 Class_00096F10;
 typedef struct Class_00096FA8 Class_00096FA8;
 typedef struct Class_00097010 Class_00097010;
+typedef struct Class_000975D8 Class_000975D8;
+typedef struct Class_00097638 Class_00097638;
 typedef struct Class_00097AA8 Class_00097AA8;
 typedef struct Class_00097B40 Class_00097B40;
 typedef struct Class_00097B88 Class_00097B88;
@@ -4495,6 +4521,7 @@ typedef struct Class_000B9700 Class_000B9700;
 typedef struct Class_000B9740 Class_000B9740;
 typedef struct Class_000B9780 Class_000B9780;
 typedef struct Class_000BB2F8 Class_000BB2F8;
+typedef struct Ext_music_common_7DBFD08B Ext_music_common_7DBFD08B;
 typedef struct FixedAlloc FixedAlloc;
 typedef struct MessageDialog MessageDialog;
 typedef struct PhHandler PhHandler;
@@ -4652,6 +4679,12 @@ struct Class_00097010 {
     u8 pad10[0x18];
     s32 unk28;
     s32 unk2C;
+};
+struct Class_000975D8 {
+    void *vptr;
+};
+struct Class_00097638 {
+    void *vptr;
 };
 struct Class_00097AA8 {
     void *vptr;
@@ -5562,6 +5595,9 @@ struct Class_000B9780 {
 struct Class_000BB2F8 {
     void *vptr;
 };
+struct Ext_music_common_7DBFD08B {
+    void *vptr;
+};
 struct FixedAlloc {
     void *vptr;
 };
@@ -6144,6 +6180,12 @@ void _ZN14Class_00096FA8D2Ev(M2C_UNK **arg0);
 void _ZN14Class_00097010D0Ev(M2C_UNK **arg0);
 void _ZN14Class_00097010D1Ev(M2C_UNK **arg0);
 void _ZN14Class_00097010D2Ev(M2C_UNK **arg0);
+void _ZN14Class_000975D8D0Ev(M2C_UNK **arg0);
+void _ZN14Class_000975D8D1Ev(M2C_UNK **arg0);
+void _ZN14Class_000975D8D2Ev(M2C_UNK **arg0);
+void _ZN14Class_00097638D0Ev(M2C_UNK **arg0);
+void _ZN14Class_00097638D1Ev(M2C_UNK **arg0);
+void _ZN14Class_00097638D2Ev(M2C_UNK **arg0);
 void _ZN14Class_00097AA8D0Ev(M2C_UNK **arg0);
 void _ZN14Class_00097AA8D1Ev(M2C_UNK **arg0);
 void _ZN14Class_00097AA8D2Ev(M2C_UNK **arg0);

@@ -737,20 +737,9 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_089BF0", func_0007B580);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_089BF0", func_0007B5D0);
 
-void func_0007B620(M2C_UNK **arg0) {
-    *arg0 = &D_000975D8;
-    music_common_7DBFD08B();
-}
+__asm__("_ZN25Ext_music_common_7DBFD08BD2Ev = music_common_7DBFD08B\n");
 
-void func_0007B648(M2C_UNK **arg0) {
-    *arg0 = &D_000975D8;
-    music_common_7DBFD08B();
-}
-
-void func_0007B670(M2C_UNK **arg0) {
-    *arg0 = &D_000975D8;
-    music_common_7DBFD08B();
-    operator delete((void *) (arg0));
+Class_000975D8::~Class_000975D8() {
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_089BF0", func_0007B6A8);
@@ -758,6 +747,8 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_089BF0", func_0007B6A8);
 INCLUDE_ASM("nonmatchings/music_main_plugin_089BF0", func_0007B6EC);
 
 INCLUDE_RODATA("nonmatchings/music_main_plugin_089BF0", D_000975D8);
+
+__asm__(".globl _ZTV14Class_000975D8\n_ZTV14Class_000975D8 = D_000975D8 - 8\n");
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_089BF0", func_0007BA64);
 
@@ -787,6 +778,8 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_089BF0", func_0007BFA4);
 
 INCLUDE_RODATA("nonmatchings/music_main_plugin_089BF0", D_00097638);
 
+__asm__(".globl _ZTV14Class_00097638\n_ZTV14Class_00097638 = D_00097638 - 8\n");
+
 INCLUDE_RODATA("nonmatchings/music_main_plugin_089BF0", D_00097670);
 
 INCLUDE_RODATA("nonmatchings/music_main_plugin_089BF0", D_00097684);
@@ -799,20 +792,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_089BF0", func_0007C070);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_089BF0", func_0007C0B0);
 
-void func_0007C0F0(M2C_UNK **arg0) {
-    *arg0 = &D_00097638;
-    music_common_7DBFD08B();
-}
-
-void func_0007C118(M2C_UNK **arg0) {
-    *arg0 = &D_00097638;
-    music_common_7DBFD08B();
-}
-
-void func_0007C140(M2C_UNK **arg0) {
-    *arg0 = &D_00097638;
-    music_common_7DBFD08B();
-    operator delete((void *) (arg0));
+Class_00097638::~Class_00097638() {
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_089BF0", func_0007C178);
