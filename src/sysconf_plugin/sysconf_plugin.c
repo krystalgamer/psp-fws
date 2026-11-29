@@ -7145,9 +7145,7 @@ void func_00017AFC(struct Unk_func_00017AFC_0 *arg0, s32 arg1) {
 void func_00017B18(void *arg0, s32 arg1) {
     ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageActivate((char const*) (arg1));
 }
-#endif
 
-#if FW_VERSION < 282
 void func_0000EE2C(void *arg0, s32 arg1) {
     ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageClose((char const*) (arg1));
 }
@@ -7155,18 +7153,21 @@ void func_0000EE2C(void *arg0, s32 arg1) {
 void func_0000EE48(void *arg0, s32 arg1) {
     ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageRoot((char const*) (arg1));
 }
-
 #endif
 
 #if FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000EE64);
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00017B40);
-#elif FW_VERSION < 282
+#endif
+
+#if FW_VERSION >= 260 && FW_VERSION < 282
 Class_0001EF18::~Class_0001EF18() {
     func_000006F4((u8 *) this + 0x20);
 }
-#else
+#endif
+
+#if FW_VERSION >= 282
 Class_0001EF18::~Class_0001EF18() {
     func_00000844((u8 *) this + 0x20);
 }
