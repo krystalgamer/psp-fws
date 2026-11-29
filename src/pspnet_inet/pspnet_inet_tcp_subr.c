@@ -3469,31 +3469,15 @@ s32 sceNetInetGetErrno(void) {
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", sceNetInetGetPspError);
 #endif
 
-#if FW_VERSION == 350
-INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", sceNetInetAddArp);
-#endif
-
-#if FW_VERSION >= 351
+#if FW_VERSION >= 350
 void sceNetInetAddArp(s32 arg0, s32 arg1) {
     sceNetConfigAddArp(arg0, arg1);
 }
-#endif
 
-#if FW_VERSION == 350
-INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", sceNetInetDelArp);
-#endif
-
-#if FW_VERSION >= 351
 void sceNetInetDelArp(s32 arg0, s32 arg1) {
     sceNetConfigDelArp(arg0, arg1);
 }
-#endif
 
-#if FW_VERSION == 350
-INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", sceNetInetGetArpInfo);
-#endif
-
-#if FW_VERSION >= 351
 void sceNetInetGetArpInfo(s32 arg0, s32 arg1) {
     sceNetConfigGetArpInfo(arg0, arg1);
 }
