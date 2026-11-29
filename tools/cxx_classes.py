@@ -154,17 +154,31 @@ def relayout(types):
 def first_mismatch(v, mod):
     """Name of the first symbol (from the link map) whose bytes differ from the baserom."""
     from elftools.elf.elffile import ELFFile
-    a = (ROOT / f"tmp/build/{v}/{mod}.prx").read_bytes()
-    b = (ROOT / f"tmp/baserom/{v}/{mod}.prx").read_bytes()
-    with open(ROOT / f"tmp/baserom/{v}/{mod}.prx", "rb") as fh:
-        seg = next(s for s in ELFFile(fh).iter_segments() if s["p_type"] == "PT_LOAD")
-        off, size = seg["p_offset"], seg["p_filesz"]
     syms = []
     for l in (ROOT / f"tmp/build/{v}/{mod}.map").read_text().splitlines():
         m = re.match(r"\s+0x([0-9a-f]+)\s+(\S.*?)\s*$", l)
         if m and not m[2].startswith("0x") and not m[2].endswith("NON_MATCHING"):
             syms.append((int(m[1], 16), m[2]))
     syms.sort()
+    # a function that changed size shifts everything after it: blame the one before the first shift
+    exp = {}
+    for q in (ROOT / f"config/{v}/symbol_addrs.{mod}.txt", ROOT / f"config/{v}/func_starts.{mod}.txt"):
+        if q.exists():
+            for mm in re.finditer(r"^(\w+) = 0x([0-9A-Fa-f]+);.*type:func", q.read_text(), re.M):
+                exp[mm[1]] = int(mm[2], 16)
+    prev = None
+    for x, n in syms:
+        if n in exp and exp[n] != x:
+            if prev:
+                return prev
+            break
+        if n in exp or "::" in n:
+            prev = n
+    a = (ROOT / f"tmp/build/{v}/{mod}.prx").read_bytes()
+    b = (ROOT / f"tmp/baserom/{v}/{mod}.prx").read_bytes()
+    with open(ROOT / f"tmp/baserom/{v}/{mod}.prx", "rb") as fh:
+        seg = next(s for s in ELFFile(fh).iter_segments() if s["p_type"] == "PT_LOAD")
+        off, size = seg["p_offset"], seg["p_filesz"]
     for i in range(off, off + size, 4):
         if a[i:i + 4] != b[i:i + 4]:
             va = i - off
@@ -737,7 +751,7 @@ def main():
         print("\n".join(sorted(bad)[:12]))
         culprits = set()
         for l in bad:
-            m = re.match(r"^(\w+):\S+: FAIL .*MISMATCH", l)
+            m = re.match(r"^(\w+):\S+: FAIL ", l)
             if m:
                 n = first_mismatch(m[1], mod)
                 cm = re.match(r"^(\w+)::~\1\(\)", n or "")
