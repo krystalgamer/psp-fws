@@ -10328,7 +10328,9 @@ void sceHVWWW_Library_FC93BCB3(s32 arg0, s32 arg1, s32 arg2) {
 #else
 INCLUDE_ASM("nonmatchings/libwww_052C24", func_000C2574);
 
-INCLUDE_ASM("nonmatchings/libwww_052C24", func_000C2624);
+void func_000C2624(s32 arg0, s32 arg1, s32 arg2) {
+    func_000C2574(arg0, arg1, arg2, 0);
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/libwww_052C24", func_000BF868);
