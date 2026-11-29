@@ -3748,11 +3748,7 @@ s32 func_0000613C(void) {
 }
 #endif
 
-#if FW_VERSION >= 300 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/utility", func_000058DC);
-#endif
-
-#if FW_VERSION == 352
+#if FW_VERSION >= 300
 s32 func_000058DC(u32 arg0) {
     sceRegFlushCategory(arg0);
     sceRegCloseCategory(arg0);
@@ -3769,31 +3765,17 @@ s32 func_000061C0(void) {
     sceRegFlushRegistry(D_00008050);
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 282 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/utility", func_000061E8);
-#endif
-
-#if FW_VERSION == 352
 void func_000061E8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     sceRegSetKeyValue(arg0, arg1, arg3, arg2);
 }
-#endif
 
-#if FW_VERSION >= 282 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/utility", func_0000620C);
-#endif
-
-#if FW_VERSION == 352
 void func_0000620C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     if (sceRegCreateKey() >= 0) {
         sceRegSetKeyValue(arg0, arg1, arg5, arg4);
     }
 }
-#endif
 
-#if FW_VERSION >= 282
 void func_00006270(s32 arg0) {
     sceRegRemoveCategory(D_00008050, arg0, 0);
 }
