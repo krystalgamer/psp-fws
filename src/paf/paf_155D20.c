@@ -22,7 +22,7 @@ INCLUDE_ASM("nonmatchings/paf_155D20", func_0015615C);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_001562A4);
 
-#if FW_VERSION == 151 || FW_VERSION >= 270
+#if FW_VERSION >= 270
 INCLUDE_ASM("nonmatchings/paf_155D20", func_001563B8);
 
 void func_001564A0(struct Unk_func_001564A0_0 *arg0) {
@@ -168,19 +168,13 @@ INCLUDE_RODATA("nonmatchings/paf_155D20", D_0019FAA0);
 INCLUDE_RODATA("nonmatchings/paf_155D20", D_0019FABC);
 #endif
 
-#if FW_VERSION == 151
-INCLUDE_RODATA("nonmatchings/paf_155D20", D_001220F0);
-
-INCLUDE_RODATA("nonmatchings/paf_155D20", D_0012210C);
-#endif
-
 #if FW_VERSION == 282
 INCLUDE_RODATA("nonmatchings/paf_155D20", D_001A1FF0);
 
 INCLUDE_RODATA("nonmatchings/paf_155D20", D_001A200C);
 #endif
 
-#if FW_VERSION == 151 || FW_VERSION >= 270
+#if FW_VERSION >= 270
 INCLUDE_RODATA("nonmatchings/paf_155D20", D_001A2030);
 #endif
 
@@ -196,15 +190,11 @@ INCLUDE_RODATA("nonmatchings/paf_155D20", D_001A0AC0);
 INCLUDE_RODATA("nonmatchings/paf_155D20", D_0019FAF0);
 #endif
 
-#if FW_VERSION == 151
-INCLUDE_RODATA("nonmatchings/paf_155D20", D_00122140);
-#endif
-
 #if FW_VERSION == 282
 INCLUDE_RODATA("nonmatchings/paf_155D20", D_001A2040);
 #endif
 
-#if FW_VERSION == 151 || FW_VERSION >= 270
+#if FW_VERSION >= 270
 INCLUDE_RODATA("nonmatchings/paf_155D20", D_001A209C);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_00157950);
@@ -344,7 +334,7 @@ INCLUDE_ASM("nonmatchings/paf_155D20", func_00158AB8);
 INCLUDE_ASM("nonmatchings/paf_155D20", func_00158AC8);
 #endif
 
-#if FW_VERSION == 151 || (FW_VERSION >= 270 && FW_VERSION < 282)
+#if FW_VERSION >= 270 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_155D20", sceGmoMotionSetFrameRepeat);
 #endif
 
@@ -363,7 +353,7 @@ void sceGmoMotionSetFrameRepeat(struct Unk_func_00158ADC_0 *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 151 || FW_VERSION >= 270
+#if FW_VERSION >= 270
 s32 func_00158B08(struct Unk_func_00158B08_0 *arg0) {
     s32 var_v0;
 
@@ -425,47 +415,13 @@ INCLUDE_RODATA("nonmatchings/paf_155D20", D_001A0B7C);
 INCLUDE_RODATA("nonmatchings/paf_155D20", D_0019FBAC);
 #endif
 
-#if FW_VERSION == 151
-INCLUDE_RODATA("nonmatchings/paf_155D20", D_001221FC);
-#endif
-
-#if FW_VERSION == 151 || FW_VERSION >= 270
+#if FW_VERSION >= 270
 INCLUDE_ASM("nonmatchings/paf_155D20", func_00159390);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015941C);
-#endif
 
-#if FW_VERSION >= 270
 INCLUDE_ASM("nonmatchings/paf_155D20", func_00159454);
-#endif
 
-#if FW_VERSION == 151
-s32 func_00159454(void *arg0, s32 arg1) {
-    s32 var_a3;
-    void *temp_a2;
-    void *var_a0;
-    void *var_v0;
-
-    var_a3 = 0;
-    temp_a2 = arg0 + M2C_FIELD(arg0, s32 *, 4);
-    var_v0 = temp_a2;
-    if (M2C_FIELD(arg0, s16 *, 0) >= 0) {
-        var_v0 = arg0 + M2C_FIELD(arg0, s32 *, 8);
-    }
-    var_a0 = var_v0;
-    if ((u32) var_v0 < (u32) temp_a2) {
-        do {
-            if ((arg1 == 0) || ((M2C_FIELD(var_a0, u16 *, 0) & 0xFFFF7FFF) == arg1)) {
-                var_a3 += 1;
-            }
-            var_a0 += M2C_FIELD(var_a0, s32 *, 4);
-        } while ((u32) var_a0 < (u32) temp_a2);
-    }
-    return var_a3;
-}
-#endif
-
-#if FW_VERSION == 151 || FW_VERSION >= 270
 INCLUDE_ASM("nonmatchings/paf_155D20", func_001594B8);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015952C);
@@ -483,7 +439,7 @@ INCLUDE_ASM("nonmatchings/paf_155D20", func_001596BC);
 INCLUDE_RODATA("nonmatchings/paf_155D20", D_001A20FC);
 #endif
 
-#if FW_VERSION == 151 || FW_VERSION >= 270
+#if FW_VERSION >= 270
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015977C);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_00159818);
@@ -616,23 +572,7 @@ INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureGetImage);
 INCLUDE_ASM("nonmatchings/paf_155D20", func_00102650);
 #endif
 
-#if FW_VERSION == 151
-INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureAnimate);
-
-INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureActivate);
-
-s32 sceGimPictureGetEnableBits(void *arg0) {
-    s32 var_v0;
-
-    var_v0 = 0;
-    if (arg0 != NULL) {
-        var_v0 = M2C_FIELD(arg0, s32 *, 0x2C);
-    }
-    return var_v0;
-}
-#endif
-
-#if FW_VERSION == 151 || FW_VERSION == 282
+#if FW_VERSION == 282
 s32 sceGimPictureGetImage(struct Unk_func_0015AC44_0 *arg0) {
     s32 var_v0;
 
@@ -642,27 +582,11 @@ s32 sceGimPictureGetImage(struct Unk_func_0015AC44_0 *arg0) {
     }
     return var_v0;
 }
-#endif
 
-#if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015AC58);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureGetImageCrop);
-#endif
 
-#if FW_VERSION == 151
-s32 sceGimPictureGetPalette(struct Unk_func_0015ACD0_0 *arg0) {
-    s32 var_v0;
-
-    var_v0 = 0;
-    if (arg0 != NULL) {
-        var_v0 = M2C_FIELD(arg0, s32 *, 0xC);
-    }
-    return var_v0;
-}
-#endif
-
-#if FW_VERSION == 282
 s32 sceGimPictureGetPalette(struct Unk_func_0015ACD0_0 *arg0) {
     s32 var_v0;
 
@@ -684,25 +608,17 @@ s32 func_0015ACE4(struct Unk_func_0015ACE4_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION == 151 || FW_VERSION >= 270
+#if FW_VERSION >= 270
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015ACF8);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015AD70);
 #endif
 
-#if FW_VERSION == 151 || (FW_VERSION >= 270 && FW_VERSION < 282)
-INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureSetImagePixels);
-#endif
-
 #if FW_VERSION >= 270 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureSetImagePixels);
+
 INCLUDE_ASM("nonmatchings/paf_155D20", func_001027CC);
-#endif
 
-#if FW_VERSION == 151
-INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureSetPalettePixels);
-#endif
-
-#if FW_VERSION == 151 || (FW_VERSION >= 270 && FW_VERSION < 282)
 INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureReallocImage);
 #endif
 
@@ -714,7 +630,7 @@ INCLUDE_ASM("nonmatchings/paf_155D20", func_0015AE60);
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015AED8);
 #endif
 
-#if FW_VERSION == 151 || FW_VERSION >= 270
+#if FW_VERSION >= 270
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015B154);
 
 s32 func_0015B334(s32 arg0) {
@@ -734,19 +650,13 @@ INCLUDE_ASM("nonmatchings/paf_155D20", func_0015B350);
 INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureGetFrameLoop);
 #endif
 
-#if FW_VERSION == 151
-s32 sceGimPictureGetFrameLoop(s32 arg0) {
-    return (arg0 == 0) ? 0 : (arg0 + 0x1C);
-}
-#endif
-
 #if FW_VERSION == 282
 s32 func_0015B368(s32 arg0) {
     return (arg0 == 0) ? 0 : (arg0 + 0x30);
 }
 #endif
 
-#if FW_VERSION == 151 || FW_VERSION >= 270
+#if FW_VERSION >= 270
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015B374);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015B384);
@@ -772,7 +682,7 @@ s32 func_0015B3C8(struct Unk_func_0015B3C8_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION == 151 || FW_VERSION >= 270
+#if FW_VERSION >= 270
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015B3E8);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015B3F8);
@@ -786,14 +696,6 @@ INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureSetImageFrame);
 void sceGimPictureSetImageFrame(struct Unk_func_0015B40C_0 *arg0, s32 arg1) {
     if (arg0 != NULL) {
         arg0->unk44 = arg1;
-    }
-}
-#endif
-
-#if FW_VERSION == 151
-void sceGimPictureSetImageFrame(struct Unk_func_0015B40C_0 *arg0, s32 arg1) {
-    if (arg0 != NULL) {
-        M2C_FIELD(arg0, s32 *, 0x30) = arg1;
     }
 }
 #endif
@@ -814,18 +716,6 @@ s32 sceGimPictureGetImageFrame(struct Unk_func_0015B41C_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION == 151
-s32 sceGimPictureGetImageFrame(struct Unk_func_0015B41C_0 *arg0) {
-    s32 var_v0;
-
-    var_v0 = 0;
-    if (arg0 != NULL) {
-        var_v0 = M2C_FIELD(arg0, s32 *, 0x30);
-    }
-    return var_v0;
-}
-#endif
-
 #if FW_VERSION >= 270 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureSetImageFrame2);
 #endif
@@ -834,14 +724,6 @@ INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureSetImageFrame2);
 void sceGimPictureSetImageFrame2(struct Unk_func_0015B430_0 *arg0, s32 arg1) {
     if (arg0 != NULL) {
         arg0->unk48 = arg1;
-    }
-}
-#endif
-
-#if FW_VERSION == 151
-void sceGimPictureSetImageFrame2(struct Unk_func_0015B430_0 *arg0, s32 arg1) {
-    if (arg0 != NULL) {
-        M2C_FIELD(arg0, s32 *, 0x34) = arg1;
     }
 }
 #endif
@@ -862,18 +744,6 @@ s32 sceGimPictureGetImageFrame2(struct Unk_func_0015B440_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION == 151
-s32 sceGimPictureGetImageFrame2(struct Unk_func_0015B440_0 *arg0) {
-    s32 var_v0;
-
-    var_v0 = 0;
-    if (arg0 != NULL) {
-        var_v0 = M2C_FIELD(arg0, s32 *, 0x34);
-    }
-    return var_v0;
-}
-#endif
-
 #if FW_VERSION >= 270 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureSetPaletteFrame);
 #endif
@@ -882,14 +752,6 @@ INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureSetPaletteFrame);
 void sceGimPictureSetPaletteFrame(struct Unk_func_0015B454_0 *arg0, s32 arg1) {
     if (arg0 != NULL) {
         arg0->unk4C = arg1;
-    }
-}
-#endif
-
-#if FW_VERSION == 151
-void sceGimPictureSetPaletteFrame(struct Unk_func_0015B454_0 *arg0, s32 arg1) {
-    if (arg0 != NULL) {
-        M2C_FIELD(arg0, s32 *, 0x38) = arg1;
     }
 }
 #endif
@@ -910,18 +772,6 @@ s32 sceGimPictureGetPaletteFrame(struct Unk_func_0015B464_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION == 151
-s32 sceGimPictureGetPaletteFrame(struct Unk_func_0015B464_0 *arg0) {
-    s32 var_v0;
-
-    var_v0 = 0;
-    if (arg0 != NULL) {
-        var_v0 = M2C_FIELD(arg0, s32 *, 0x38);
-    }
-    return var_v0;
-}
-#endif
-
 #if FW_VERSION >= 270 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureSetPaletteFrame2);
 #endif
@@ -930,14 +780,6 @@ INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureSetPaletteFrame2);
 void sceGimPictureSetPaletteFrame2(struct Unk_func_0015B478_0 *arg0, s32 arg1) {
     if (arg0 != NULL) {
         arg0->unk4C = arg1;
-    }
-}
-#endif
-
-#if FW_VERSION == 151
-void sceGimPictureSetPaletteFrame2(struct Unk_func_0015B478_0 *arg0, s32 arg1) {
-    if (arg0 != NULL) {
-        M2C_FIELD(arg0, s32 *, 0x38) = arg1;
     }
 }
 #endif
@@ -958,19 +800,7 @@ s32 sceGimPictureGetPaletteFrame2(struct Unk_func_0015B488_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION == 151
-s32 sceGimPictureGetPaletteFrame2(struct Unk_func_0015B488_0 *arg0) {
-    s32 var_v0;
-
-    var_v0 = 0;
-    if (arg0 != NULL) {
-        var_v0 = M2C_FIELD(arg0, s32 *, 0x38);
-    }
-    return var_v0;
-}
-#endif
-
-#if FW_VERSION == 151 || FW_VERSION >= 270
+#if FW_VERSION >= 270
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015B49C);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015B4AC);
@@ -1024,14 +854,6 @@ INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureActivate);
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0010385C);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_00103C3C);
-#endif
-
-#if FW_VERSION == 151
-INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureSetImageCrop);
-
-INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureGetImageCrop);
-
-INCLUDE_ASM("nonmatchings/paf_155D20", func_00118054);
 #endif
 
 #if FW_VERSION == 282
