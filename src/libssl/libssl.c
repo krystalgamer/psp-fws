@@ -261,9 +261,6 @@ void *func_0000349C(void) {
     return var_v0;
 }
 
-#if FW_VERSION >= 250 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/libssl", func_000034E4);
-#else
 s32 func_000034E4(void *arg0) {
     s32 temp_v0;
 
@@ -272,7 +269,6 @@ s32 func_000034E4(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x108) = 0;
     return temp_v0;
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/libssl", func_00003518);
 
@@ -420,9 +416,6 @@ void *func_0000546C(void) {
     return var_v0;
 }
 
-#if FW_VERSION >= 250 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/libssl", func_000054B4);
-#else
 s32 func_000054B4(void *arg0) {
     s32 temp_v0;
 
@@ -434,7 +427,6 @@ s32 func_000054B4(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x4C) = 0;
     return temp_v0;
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/libssl", func_000054F8);
 
@@ -1312,11 +1304,7 @@ void func_000129DC(void *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 250 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/libssl", BIO_clear_retry_flags);
-#endif
-
-#if FW_VERSION == 352
+#if FW_VERSION >= 340
 s32 BIO_clear_retry_flags(s32 arg0) {
     s32 temp_v0;
 
@@ -1324,6 +1312,10 @@ s32 BIO_clear_retry_flags(s32 arg0) {
     M2C_FIELD(arg0, s32 *, 0x14) = temp_v0;
     return temp_v0;
 }
+#endif
+
+#if FW_VERSION >= 250 && FW_VERSION < 340
+INCLUDE_ASM("nonmatchings/libssl", BIO_clear_retry_flags);
 #endif
 
 #if FW_VERSION == 201
@@ -2298,36 +2290,36 @@ s32 func_00017120(void *arg0) {
 }
 #endif
 
-#if FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/libssl", func_00017150);
-#else
+#if FW_VERSION >= 271
 void func_00017150(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     M2C_FIELD(M2C_FIELD(arg3, void **, 8), M2C_UNK (**)(), 4)();
 }
+#else
+INCLUDE_ASM("nonmatchings/libssl", func_00017150);
 #endif
 
-#if FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/libssl", func_00017174);
-#else
+#if FW_VERSION >= 271
 void func_00017174(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     M2C_FIELD(M2C_FIELD(arg3, void **, 8), M2C_UNK (**)(), 0xC)();
 }
+#else
+INCLUDE_ASM("nonmatchings/libssl", func_00017174);
 #endif
 
-#if FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/libssl", func_00017198);
-#else
+#if FW_VERSION >= 271
 void func_00017198(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     M2C_FIELD(M2C_FIELD(arg3, void **, 8), M2C_UNK (**)(), 0x10)();
 }
+#else
+INCLUDE_ASM("nonmatchings/libssl", func_00017198);
 #endif
 
-#if FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/libssl", func_000171BC);
-#else
+#if FW_VERSION >= 271
 void func_000171BC(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     M2C_FIELD(M2C_FIELD(arg3, void **, 8), M2C_UNK (**)(), 8)();
 }
+#else
+INCLUDE_ASM("nonmatchings/libssl", func_000171BC);
 #endif
 
 s32 func_000171E0(struct Unk_func_000171E0_0 *arg0) {
@@ -4428,13 +4420,9 @@ void func_00029D00(void) {
     sceNetMemcpy();
 }
 
-#if FW_VERSION >= 250 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/libssl", func_00029D1C);
-#else
 s32 func_00029D1C(s32 arg0, s32 arg1, s32 arg2) {
     return sceNetMemset();
 }
-#endif
 
 void func_00029D38(void) {
     sceNetVsprintf();
