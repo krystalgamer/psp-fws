@@ -1587,7 +1587,19 @@ s32 sceVshBridge_4EC06FA4(s32 a0) {
     setK1(oldK1);
     return ret;
 }
+#endif
 
+#if FW_VERSION >= 330 && FW_VERSION < 350
+s32 sceVshBridge_39B499E0(void) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMgVideoInit();
+}
+#endif
+
+#if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_39B499E0);
 #endif
 
@@ -1699,7 +1711,19 @@ INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_9BA6BE17);
 
 #if FW_VERSION >= 330
 INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_69A60766);
+#endif
 
+#if FW_VERSION >= 330 && FW_VERSION < 350
+s32 sceVshBridge_A0A10648(s32 a0) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMgVideoFormatICV(a0);
+}
+#endif
+
+#if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_A0A10648);
 #endif
 
@@ -1717,9 +1741,31 @@ s32 sceVshBridge_761A11F1(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
 INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_761A11F1);
 #endif
 
-#if FW_VERSION >= 330
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_5203C2A2);
+#if FW_VERSION >= 330 && FW_VERSION < 350
+s32 sceVshBridge_5203C2A2(s32 a0, s32 a1) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMgVideoGetDefaultEKB(a0, a1);
+}
+#endif
 
+#if FW_VERSION >= 350
+INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_5203C2A2);
+#endif
+
+#if FW_VERSION >= 330 && FW_VERSION < 350
+s32 sceVshBridge_9BBA642D(s32 a0, s32 a1, s32 a2) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMgVideo_driver_F7F9279A(a0, a1, a2);
+}
+#endif
+
+#if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_9BBA642D);
 #endif
 
@@ -1765,9 +1811,21 @@ s32 sceVshBridge_BF107306(s32 a0, s32 a1) {
 INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_BF107306);
 #endif
 
-#if FW_VERSION >= 330
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_95C9D89F);
+#if FW_VERSION >= 330 && FW_VERSION < 350
+s32 sceVshBridge_95C9D89F(s32 a0) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMgVideoFormatGroupID(a0);
+}
+#endif
 
+#if FW_VERSION >= 350
+INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_95C9D89F);
+#endif
+
+#if FW_VERSION >= 330
 INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_24C921AC);
 #endif
 
