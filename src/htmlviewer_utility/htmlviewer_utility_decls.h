@@ -56,6 +56,12 @@ extern s32 D_00006C78;
 extern void *D_00006CC0;
 extern s32 D_00006F24;
 extern struct D_00006F28_s D_00006F28;
+#if FW_VERSION == 352
+extern s32 D_00007268;
+#endif
+#if FW_VERSION == 352
+extern s32 D_0000726C;
+#endif
 extern M2C_UNK D_000072B4;
 extern s32 D_00007334;
 extern s32 D_00007658;
@@ -73,8 +79,14 @@ void func_0000014C_v352(void);
 s32 func_00000180(s32, s32, s32);
 s32 func_000002F0(void);
 s32 func_0000032C(void);
+#if FW_VERSION == 352
+s32 func_000003FC(s32);
+#endif
 s32 func_00000A1C(s32 arg0, s32 *arg1);
 s32 func_00000A84(s32 arg0, s32 arg1);
+#if FW_VERSION == 352
+s32 func_00000C04(s32 arg0, s32 arg1);
+#endif
 s32 func_00000CF0(void);
 s32 func_000013D8(void);
 s32 func_000013E0(void);
@@ -130,6 +142,9 @@ s8 *func_000022D8(s8 *arg0, s32 arg1, s32 arg2);
 s32 func_0000231C(s32, s32);
 void func_00002368(s8 arg0);
 void func_00002374(s32 arg0);
+#if FW_VERSION == 352
+s32 func_000023C8(s32);
+#endif
 s32 func_00002400(u32 arg0, s32 *arg1);
 void func_00002520(u32 arg0, s32 *arg1);
 M2C_UNK *func_0000268C(void);
@@ -152,6 +167,9 @@ void func_00003980(void);
 void func_00003AB4(void);
 s32 func_00003FC0(struct Unk_func_00003FC0_0 *arg0);
 s32 func_000041CC(M2C_UNK **arg0, s32 *arg1);
+#if FW_VERSION == 352
+s32 func_00004290(s32 arg0, s32 arg1, s32 *arg2, s32 arg3, s32 *arg4, s32 *arg5);
+#endif
 M2C_UNK func_00004350(s8 *);
 s8 *func_00004398(s8 *arg0);
 s32 func_00004520(s32, s32, s32);
@@ -166,10 +184,16 @@ s32 sceGeSaveContext(void *);
 M2C_UNK sceHVUI_Module_146CB797();
 M2C_UNK sceHVUI_Module_260E54A0();
 M2C_UNK sceHVUI_Module_3ADFED08(s32, M2C_UNK);
+#if FW_VERSION == 352
+s32 sceHVUI_Module_3D368B11(s32 *);
+#endif
 M2C_UNK sceHVUI_Module_789FBBA8();
 M2C_UNK sceHVUI_Module_A4C50591();
 s32 sceHVUI_Module_F7038231();
 void sceHtmlViewerHelper_05E0C3D4(s32 arg0);
+#if FW_VERSION == 352
+s32 sceHtmlViewerHelper_30534E9F(s32 arg0, s32 *arg1);
+#endif
 s32 sceHtmlViewerHelper_47F988E6(s32 arg0, s32 arg1, s32 arg2);
 s32 sceHtmlViewerHelper_55732F91(s32 arg0);
 s32 sceHtmlViewerHelper_787D9486(s32 arg0);

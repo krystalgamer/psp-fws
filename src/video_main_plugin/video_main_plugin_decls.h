@@ -197,6 +197,24 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* destructor inline (only resets the vptr in derived dtors); vtable _ZTV14Class_00054E90 is data */
+class Class_00054E90 {
+public:
+    virtual ~Class_00054E90() {}
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV17Class_00051998_b2 is data (vptr = label - 8 + 8) */
+class Class_00051998_b2 : public Class_00054E90 {
+public:
+    u8 pad4[0x40];
+    s32 unk44;
+    virtual ~Class_00051998_b2();
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_00056208 is data (vptr = label - 8 + 8) */
 class Class_00056208 : public paf::PhWidget {
 public:
@@ -1898,6 +1916,7 @@ typedef struct Class_000507D8 Class_000507D8;
 typedef struct Class_00051158 Class_00051158;
 typedef struct Class_00051960 Class_00051960;
 typedef struct Class_00051998 Class_00051998;
+typedef struct Class_00051998_b2 Class_00051998_b2;
 typedef struct Class_00051D30_v271 Class_00051D30_v271;
 typedef struct Class_00051D68 Class_00051D68;
 typedef struct Class_00051DD8 Class_00051DD8;
@@ -1907,6 +1926,7 @@ typedef struct Class_000535A0 Class_000535A0;
 typedef struct Class_00053668_2 Class_00053668_2;
 typedef struct Class_00053718 Class_00053718;
 typedef struct Class_00054620 Class_00054620;
+typedef struct Class_00054E90 Class_00054E90;
 typedef struct Class_00056208 Class_00056208;
 typedef struct Class_000562E0 Class_000562E0;
 typedef struct Class_000565C0 Class_000565C0;
@@ -1932,6 +1952,11 @@ struct Class_00051960 {
 };
 struct Class_00051998 {
     void *vptr;
+};
+struct Class_00051998_b2 {
+    void *vptr;
+    u8 pad4[0x40];
+    s32 unk44;
 };
 struct Class_00051D30_v271 {
     void *vptr;
@@ -1960,6 +1985,9 @@ struct Class_00053718 {
     void *vptr;
 };
 struct Class_00054620 {
+    void *vptr;
+};
+struct Class_00054E90 {
     void *vptr;
 };
 struct Class_00056208 {
@@ -2185,6 +2213,9 @@ void _ZN14Class_000567A0D0Ev(M2C_UNK **arg0);
 void _ZN14Class_000567A0D1Ev(M2C_UNK **arg0);
 void _ZN16Class_00053668_2D0Ev(struct Unk_func_00024388_0 *arg0);
 void _ZN16Class_00053668_2D1Ev(struct Unk_func_00024330_0 *arg0);
+void _ZN17Class_00051998_b2D0Ev(struct Unk_func_00032AA4_0 *arg0);
+void _ZN17Class_00051998_b2D1Ev(struct Unk_func_00032A64_0 *arg0);
+void _ZN17Class_00051998_b2D2Ev(struct Unk_func_00032A24_0 *arg0);
 void _ZN19Class_00051D30_v271D0Ev(M2C_UNK **arg0);
 void _ZN19Class_00051D30_v271D1Ev(M2C_UNK **arg0);
 void _ZN19Class_00051D30_v271D2Ev(M2C_UNK **arg0);

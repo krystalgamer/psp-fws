@@ -770,7 +770,23 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00001DB8_v102);
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00001E28);
+s32 func_00001E28(s32 arg0, SceNetInAddrPacked *arg1, s32 arg2, s32 arg3, SceNetInAddrPacked *arg4, SceNetInAddrPacked *arg5, SceNetInAddrPacked *arg6) {
+    s32 temp_v0;
+    s32 temp_v0_2;
+    s32 var_s1;
+
+    temp_v0 = sceNetConfigSetIfaddr();
+    var_s1 = temp_v0;
+    if (temp_v0 >= 0) {
+        sceNetConfigSetDefaultRoute(arg4);
+        temp_v0_2 = sceNetConfigSetDNS(arg5, arg6);
+        var_s1 = temp_v0_2;
+        if (temp_v0_2 >= 0) {
+            sceNetConfigAddMRoute(arg1);
+        }
+    }
+    return var_s1;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
@@ -782,7 +798,10 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00001E6C);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_000035C4);
+s32 func_000035C4(s32 arg0, s32 arg1) {
+    func_000090A4(arg1);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 271
@@ -792,7 +811,24 @@ void func_00003B50(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_000035E4);
+s32 func_000035E4(s32 arg0, s32 arg1) {
+    s32 var_a0;
+    s32 var_v0;
+
+    var_v0 = 0;
+    var_a0 = 0;
+    if (D_00012438 != 0) {
+        if (arg1 != 0xA) {
+            if (arg1 == 0xB) {
+                var_a0 = func_0000B79C();
+            }
+        } else {
+            var_a0 = func_0000B760();
+        }
+        var_v0 = var_a0;
+    }
+    return var_v0;
+}
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00003644);
 #endif

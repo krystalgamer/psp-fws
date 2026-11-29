@@ -140,6 +140,9 @@ extern char D_000046F0[];
 extern char D_0000472C[];
 extern char D_00004758[];
 extern char D_00004780[];
+#if FW_VERSION == 270
+extern SceIoDeviceList *D_00004E40;
+#endif
 extern s32 D_00004E4C;
 extern char D_00005118[];
 extern char D_00005130[];
@@ -206,12 +209,24 @@ SceIoDeviceList *func_000016D4(const char *drive);
 void func_00001758(SceIoDeviceList *list);
 SceIoDeviceList *func_00001800(void);
 void func_0000184C(s32 arg0);
+#if FW_VERSION == 270
+void *func_0000191C(void);
+#endif
 void func_00001968(s32 arg0);
 s32 func_00001990(s32, s32, s32, s32, s32);
 s32 func_00001B1C(SceIoIob **outIob);
 void func_00001B9C(s32 arg0);
 s32 func_00001BF0(SceIoIob *iob);
+#if FW_VERSION == 270
+s32 func_00001C80(void *arg0);
+#endif
 void func_00001CB8(s32 arg0);
+#if FW_VERSION == 270
+s32 func_00001CD0(void *arg0);
+#endif
+#if FW_VERSION == 270
+u32 func_00002BAC(s32 arg0, void *arg1, u32 arg2);
+#endif
 s32 func_00002C48(void);
 s32 func_00002E18(SceIoDeviceEntry *dev);
 void func_00002FA4(void);
@@ -287,6 +302,18 @@ s32 sceKernelFreeHeapMemory(SceUID heapId, void *block);
 void *sceKernelGetKTLS(SceUID id);
 void *sceKernelGetThreadKTLS(SceUID id, SceUID thid, s32 mode);
 s32 sceKernelGetUIDcontrolBlock(SceUID uid, SceSysmemUidCB **block);
+#if FW_VERSION == 270
+s32 sceKernelPowerLock(s32);
+#endif
+#if FW_VERSION == 270
+s32 sceKernelPowerLockForUser(s32);
+#endif
+#if FW_VERSION == 270
+s32 sceKernelPowerUnlock(s32);
+#endif
+#if FW_VERSION == 270
+s32 sceKernelPowerUnlockForUser(s32);
+#endif
 s32 sceKernelRegisterStderrPipe(s32 arg0);
 s32 sceKernelRegisterStdoutPipe(s32 arg0);
 s32 sceKernelStderr(void);

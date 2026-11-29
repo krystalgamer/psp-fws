@@ -850,6 +850,9 @@ s32 func_000083B4(s32 *arg0);
 void func_000083C0(u32 arg0);
 void func_000083DC(void);
 void func_000083F0(u32 arg0);
+#if FW_VERSION == 352
+void *func_0000840C(SceWlanSoftc *sc, u32 size);
+#endif
 void func_00008424(void *arg0);
 void func_00008470(struct Unk_func_00008470_0 *arg0, struct Unk_func_00008470_1 *arg1);
 s32 func_000086B0(s32);
@@ -898,6 +901,21 @@ s32 func_00010AFC(void);
 s32 func_00010B04(void);
 s32 func_00010B0C(void);
 void func_00010F6C(void *arg0);
+#if FW_VERSION == 352
+s32 func_00011BB0(SceWlanMac *m, u8 *f);
+#endif
+#if FW_VERSION == 352
+s32 func_00011DF8(SceWlanMac *m, u8 *f);
+#endif
+#if FW_VERSION == 352
+s32 func_00011E78(SceWlanMac *m, u8 *f);
+#endif
+#if FW_VERSION == 271
+s32 func_0001232C(void *arg0);
+#endif
+#if FW_VERSION == 352
+s32 func_00012ABC(void *arg0, void *arg1);
+#endif
 void func_000144F0(void *arg0);
 void func_00015218(void *arg0);
 s32 func_000152F4(s32);

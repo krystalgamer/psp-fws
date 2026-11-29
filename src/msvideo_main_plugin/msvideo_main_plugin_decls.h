@@ -92,6 +92,14 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* destructor inline (only resets the vptr in derived dtors); vtable _ZTV14Class_000AF3E8 is data */
+class Class_000AF3E8 {
+public:
+    virtual ~Class_000AF3E8() {}
+};
+#endif
+
+#ifdef __cplusplus
 /* dtor still asm/m2c (not trivial) */
 class Class_000AF408 {
 public:
@@ -242,6 +250,24 @@ public:
 class Class_000B15A8 : public Class_000AE948 {
 public:
     virtual ~Class_000B15A8();
+};
+#endif
+
+#ifdef __cplusplus
+/* destructor inline (only resets the vptr in derived dtors); vtable _ZTV14Class_000B16C0 is data */
+class Class_000B16C0 {
+public:
+    virtual ~Class_000B16C0() {}
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000B1690 is data (vptr = label - 8 + 8) */
+class Class_000B1690 : public Class_000B16C0 {
+public:
+    u8 pad4[0x38];
+    s32 unk3C;
+    virtual ~Class_000B1690();
 };
 #endif
 
@@ -472,6 +498,14 @@ public:
 class Class_000B4708 : public Class_000B4080 {
 public:
     virtual ~Class_000B4708();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000B48E0 is data (vptr = label - 8 + 8) */
+class Class_000B48E0 : public Class_000AF3E8 {
+public:
+    virtual ~Class_000B48E0();
 };
 #endif
 
@@ -3650,6 +3684,7 @@ struct Unk_vt_func_00069620_temp_a0 {
 #ifndef __cplusplus
 typedef struct Class_000AE948 Class_000AE948;
 typedef struct Class_000AF080 Class_000AF080;
+typedef struct Class_000AF3E8 Class_000AF3E8;
 typedef struct Class_000AF408 Class_000AF408;
 typedef struct Class_000AF408_2 Class_000AF408_2;
 typedef struct Class_000AF5E8 Class_000AF5E8;
@@ -3669,6 +3704,8 @@ typedef struct Class_000B1378 Class_000B1378;
 typedef struct Class_000B13E0 Class_000B13E0;
 typedef struct Class_000B1520 Class_000B1520;
 typedef struct Class_000B15A8 Class_000B15A8;
+typedef struct Class_000B1690 Class_000B1690;
+typedef struct Class_000B16C0 Class_000B16C0;
 typedef struct Class_000B2040 Class_000B2040;
 typedef struct Class_000B2078 Class_000B2078;
 typedef struct Class_000B2390 Class_000B2390;
@@ -3693,6 +3730,7 @@ typedef struct Class_000B40C8 Class_000B40C8;
 typedef struct Class_000B40E0 Class_000B40E0;
 typedef struct Class_000B40F0 Class_000B40F0;
 typedef struct Class_000B4708 Class_000B4708;
+typedef struct Class_000B48E0 Class_000B48E0;
 typedef struct Class_000B4A08 Class_000B4A08;
 typedef struct FixedAlloc FixedAlloc;
 typedef struct Framework Framework;
@@ -3712,6 +3750,9 @@ struct Class_000AF080 {
     s32 unk4;
     u8 pad8[0x4];
     s32 unkC;
+};
+struct Class_000AF3E8 {
+    void *vptr;
 };
 struct Class_000AF408 {
     void *vptr;
@@ -3819,6 +3860,14 @@ struct Class_000B15A8 {
     s32 unk4;
     u8 pad8[0x4];
     s32 unkC;
+};
+struct Class_000B1690 {
+    void *vptr;
+    u8 pad4[0x38];
+    s32 unk3C;
+};
+struct Class_000B16C0 {
+    void *vptr;
 };
 struct Class_000B2040 {
     void *vptr;
@@ -3941,6 +3990,9 @@ struct Class_000B40F0 {
     s32 unk4;
 };
 struct Class_000B4708 {
+    void *vptr;
+};
+struct Class_000B48E0 {
     void *vptr;
 };
 struct Class_000B4A08 {
@@ -4168,6 +4220,9 @@ void _ZN14Class_000B1520D1Ev(M2C_UNK **arg0);
 void _ZN14Class_000B15A8D0Ev(M2C_UNK **arg0);
 void _ZN14Class_000B15A8D1Ev(M2C_UNK **arg0);
 void _ZN14Class_000B15A8D2Ev(M2C_UNK **arg0);
+void _ZN14Class_000B1690D0Ev(struct Unk_func_0002BDA4_0 *arg0);
+void _ZN14Class_000B1690D1Ev(struct Unk_func_0002BD64_0 *arg0);
+void _ZN14Class_000B1690D2Ev(struct Unk_func_0002BD24_0 *arg0);
 void _ZN14Class_000B2040D0Ev(s32 **arg0);
 void _ZN14Class_000B2040D1Ev(s32 **arg0);
 s32 _ZN14Class_000B2040D2Ev(s32);
@@ -4240,6 +4295,8 @@ void _ZN14Class_000B40F0D2Ev(struct Unk_func_0006118C_0 *arg0);
 void _ZN14Class_000B4708D0Ev(M2C_UNK **arg0);
 void _ZN14Class_000B4708D1Ev(M2C_UNK **arg0);
 void _ZN14Class_000B4708D2Ev(M2C_UNK **arg0);
+void _ZN14Class_000B48E0D0Ev(s32 **arg0);
+void _ZN14Class_000B48E0D2Ev(M2C_UNK **arg0);
 void _ZN14Class_000B4A08D0Ev(M2C_UNK **arg0);
 void _ZN14Class_000B4A08D1Ev(M2C_UNK **arg0);
 void _ZN14Class_000B4A08D2Ev(M2C_UNK **arg0);

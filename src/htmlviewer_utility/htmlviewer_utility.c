@@ -456,13 +456,65 @@ s32 func_00000A1C(s32 arg0, s32 *arg1) {
     sceKernelExitDeleteThread(temp_s0);
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 270 && FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/htmlviewer_utility", func_00000A1C);
 #endif
 
-#if FW_VERSION >= 300
-INCLUDE_ASM("nonmatchings/htmlviewer_utility", func_00000C04);
+#if FW_VERSION == 352
+s32 func_00000A1C(s32 arg0, s32 *arg1) {
+    s32 temp_s0;
 
+    sceKernelDeleteVpl(*arg1);
+    sceKernelPowerLock(0);
+    temp_s0 = func_000003FC((s32) D_000060E4);
+    sceKernelPowerUnlock(0);
+    if (temp_s0 != 0) {
+        func_00001FAC(0);
+    }
+    sceKernelExitDeleteThread(temp_s0);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 300 && FW_VERSION < 352
+INCLUDE_ASM("nonmatchings/htmlviewer_utility", func_00000C04);
+#endif
+
+#if FW_VERSION == 352
+s32 func_00000C04(s32 arg0, s32 arg1) {
+    s32 temp_s1;
+    s32 temp_s2;
+
+    temp_s2 = func_00001FB8();
+    if (arg1 & 0x10000) {
+        temp_s1 = (u32) (temp_s2 - 2) < 4U;
+        if (temp_s1 != 0) {
+            func_00002374(0);
+        }
+        if ((func_00001FE8() == 4) || (D_0000726C = 1, (temp_s1 == 0))) {
+
+        } else {
+            func_00002368(0);
+        }
+    }
+    if (!(arg1 & 0x40000)) {
+
+    } else {
+        if (func_00001FE8() != 4) {
+            D_00007268 = 1;
+            D_0000726C = 0;
+        }
+        if ((u32) (temp_s2 - 2) < 4U) {
+            func_00002374(1);
+        }
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 300
 s32 func_00000CF0(void) {
     return 0;
 }
@@ -1924,9 +1976,27 @@ INCLUDE_ASM("nonmatchings/htmlviewer_utility", sceHtmlViewerHelper_2030683A);
 INCLUDE_ASM("nonmatchings/htmlviewer_utility", sceHtmlViewerHelper_B47198C1);
 
 INCLUDE_ASM("nonmatchings/htmlviewer_utility", sceHtmlViewerHelper_DB68F04B);
+#endif
 
+#if FW_VERSION >= 350 && FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/htmlviewer_utility", sceHtmlViewerHelper_30534E9F);
+#endif
 
+#if FW_VERSION == 352
+s32 sceHtmlViewerHelper_30534E9F(s32 arg0, s32 *arg1) {
+    s32 var_v1;
+
+    var_v1 = 0;
+    if (func_00001EAC() != 0) {
+        *arg1 = -1;
+    } else {
+        var_v1 = sceHVUI_Module_3D368B11(arg1);
+    }
+    return var_v1;
+}
+#endif
+
+#if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/htmlviewer_utility", sceHtmlViewerHelper_D2FC6A5A);
 
 s32 sceHtmlViewerHelper_AB79D86C(s32 arg0, s32 arg1, s32 arg2) {
@@ -2086,9 +2156,33 @@ s32 func_000041CC(M2C_UNK **arg0, s32 *arg1) {
 INCLUDE_ASM("nonmatchings/htmlviewer_utility", func_00004208);
 
 INCLUDE_ASM("nonmatchings/htmlviewer_utility", func_00004254);
+#endif
 
+#if FW_VERSION >= 282 && FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/htmlviewer_utility", func_00004290);
+#endif
 
+#if FW_VERSION == 352
+s32 func_00004290(s32 arg0, s32 arg1, s32 *arg2, s32 arg3, s32 *arg4, s32 *arg5) {
+    s32 temp_v0;
+    s32 var_a3;
+
+    var_a3 = -1;
+    if (((arg4 == NULL) | (arg5 == NULL)) == 0) {
+        if (arg1 > 0) {
+            temp_v0 = *arg2;
+            if (temp_v0 != 0) {
+                *arg4 = 1;
+                *arg5 = func_000023C8(temp_v0);
+                var_a3 = 0;
+            }
+        }
+    }
+    return var_a3;
+}
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/htmlviewer_utility", func_000042F4);
 #endif
 

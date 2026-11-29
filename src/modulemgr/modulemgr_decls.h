@@ -298,6 +298,9 @@ s32 func_0000460C(void *libEntry);
 void func_00004750(void);
 s32 func_00004BA4(s32);
 s32 func_0000552C(s32);
+#if FW_VERSION == 352
+s32 func_0000631C(void *arg0);
+#endif
 void *memcpy(void *dst, const void *src, SceSize n);
 void *memset(void *s, s32 c, SceSize n);
 void module_reboot_before(void);

@@ -848,7 +848,14 @@ INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00004B2C);
 #if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00004A78);
 
-INCLUDE_ASM("nonmatchings/msstor_0015A0", module_reboot_before);
+s32 module_reboot_before(void) {
+    sceKernelWaitSema(D_000099D4.unk0, 1, NULL);
+    func_00007498((s32) &D_000099D4);
+    sceIoDelDrv(D_00009264);
+    sceIoDelDrv(D_00009248);
+    sceKernelSignalSema(D_000099D4.unk0, 1);
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00004D14);
 

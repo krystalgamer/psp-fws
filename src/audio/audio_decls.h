@@ -72,8 +72,11 @@ typedef struct SceSysEventHandler {
     s32 reserved[9];
 } SceSysEventHandler;
 
-extern SceSysEventHandler g_audioEvent;
+#if FW_VERSION == 260
+extern s32 D_0000394C;
+#endif
 extern SceAudio g_audio;
+extern SceSysEventHandler g_audioEvent;
 
 void audioHwInit(void);
 s32 audioInput(s32 sampleCount, s32 freq, void *buf);

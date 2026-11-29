@@ -921,9 +921,27 @@ INCLUDE_ASM("nonmatchings/impose", func_00001CFC);
 INCLUDE_ASM("nonmatchings/impose", func_00001D7C);
 
 INCLUDE_ASM("nonmatchings/impose", func_00001E24);
+#endif
 
+#if FW_VERSION >= 282 && FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/impose", func_00001F2C);
+#endif
 
+#if FW_VERSION == 352
+void func_00001F2C(void) {
+    if (M2C_FIELD(D_0000F510, s32 *, 0x144) != 0) {
+        if (!(M2C_FIELD(D_0000F510, s32 *, 0x94) & 2)) {
+            sceCtrlSetButtonIntercept(0x10000U, 0U);
+            sceCtrlSetButtonIntercept(0xFFFFU, 0U);
+            sceCtrlSetButtonIntercept(M2C_FIELD(D_0000F510, u32 *, 0x148), 1U);
+            sceCtrlSetButtonIntercept(M2C_FIELD(D_0000F510, u32 *, 0x14C), 2U);
+            M2C_FIELD(D_0000F510, s32 *, 0x144) = 0;
+        }
+    }
+}
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/impose", func_00001FB0);
 #endif
 
@@ -1749,9 +1767,26 @@ INCLUDE_ASM("nonmatchings/impose", func_000055FC);
 INCLUDE_ASM("nonmatchings/impose", func_0000553C);
 #endif
 
-#if FW_VERSION >= 282
+#if FW_VERSION >= 282 && FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/impose", func_00004A40);
+#endif
 
+#if FW_VERSION == 352
+void func_00004A40(s32 arg0, s32 arg1) {
+    if (arg1 == 0) {
+        if (M2C_FIELD(D_0000F510, s32 *, 0xC4) != 0) {
+            if (M2C_FIELD(D_0000F510, s32 *, 0x34) != 0) {
+                func_000001FC(0);
+                M2C_FIELD(D_0000F510, s32 *, 0xAC) = (s32) (M2C_FIELD(D_0000F510, s32 *, 0xAC) | 0x40000000);
+            }
+        }
+    } else {
+        func_000001FC(1);
+    }
+}
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/impose", func_00004AB4);
 #endif
 

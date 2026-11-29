@@ -190,6 +190,9 @@ s32 func_0000171C(SceAtaDrive *drive);
 s32 func_0000176C(void);
 void func_00001810(void);
 s32 func_000018B8(s32 *flag);
+#if FW_VERSION == 352
+s32 func_000019F0(void);
+#endif
 void func_00001ED8(s32 mode);
 void func_00001F14(s32 mode);
 void func_00001F5C(s32 mode);

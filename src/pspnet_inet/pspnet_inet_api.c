@@ -1384,6 +1384,97 @@ void rn_init(void) {
 }
 #endif
 
-#if FW_VERSION >= 250
+#if (FW_VERSION >= 250 && FW_VERSION < 271) || (FW_VERSION >= 282 && FW_VERSION < 352)
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", rn_init);
+#endif
+
+#if FW_VERSION == 271
+void rn_init(void) {
+    s32 temp_a1;
+    s32 var_a0;
+    s8 *temp_a2;
+    s8 *var_a1;
+    struct domain *var_v1;
+    void *temp_v0;
+
+    var_v1 = domains;
+    D_0002CCFC = 0;
+    if (var_v1 != NULL) {
+        var_a0 = 0;
+        do {
+            temp_a1 = var_v1->dom_maxrtkey;
+            var_v1 = var_v1->dom_next;
+            var_a0 = __builtin_allegrex_max(var_a0, temp_a1);
+        } while (var_v1 != NULL);
+        D_0002CCFC = var_a0;
+    }
+    D_0002CCF8 = 0;
+    D_0002C574 = 0;
+    D_0002CCF4 = NULL;
+    if (D_0002CCFC == 0) {
+
+    } else {
+        temp_v0 = sceNetMallocInternal(D_0002CCFC * 3);
+        D_0002C60C = temp_v0;
+        sceNetBzero(temp_v0, D_0002CCFC * 3);
+        var_a1 = D_0002C60C + D_0002CCFC;
+        temp_a2 = var_a1 + D_0002CCFC;
+        rn_ones = var_a1;
+        D_0002C578 = temp_a2;
+        if ((u32) var_a1 < (u32) temp_a2) {
+            do {
+                *var_a1 = -1;
+                var_a1 += 1;
+            } while ((u32) var_a1 < (u32) temp_a2);
+        }
+        rn_inithead((void **) &D_0002CCF4, 0);
+    }
+}
+/* Warning: struct radix_mask is not defined (only forward-declared) */
+#endif
+
+#if FW_VERSION == 352
+void rn_init(void) {
+    s32 temp_a1;
+    s32 var_a0;
+    s8 *var_a1;
+    struct domain *var_v1;
+    void *temp_a2;
+    void *temp_v0;
+
+    var_v1 = domains;
+    D_0002CCAC = 0;
+    if (var_v1 != NULL) {
+        var_a0 = 0;
+        do {
+            temp_a1 = var_v1->dom_maxrtkey;
+            var_v1 = var_v1->dom_next;
+            var_a0 = __builtin_allegrex_max(var_a0, temp_a1);
+        } while (var_v1 != NULL);
+        D_0002CCAC = var_a0;
+    }
+    D_0002CCA8 = 0;
+    D_0002C524 = 0;
+    D_0002CCA4 = NULL;
+    if (D_0002CCAC == 0) {
+
+    } else {
+        temp_v0 = sceNetMallocInternal(D_0002CCAC * 3);
+        D_0002C52C = temp_v0;
+        sceNetBzero(temp_v0, D_0002CCAC * 3);
+        var_a1 = D_0002C52C + D_0002CCAC;
+        temp_a2 = var_a1 + D_0002CCAC;
+        D_0002C530 = var_a1;
+        D_0002C528 = temp_a2;
+        if ((u32) var_a1 < (u32) temp_a2) {
+            do {
+                *var_a1 = -1;
+                var_a1 += 1;
+            } while ((u32) var_a1 < (u32) temp_a2);
+        }
+        rn_inithead(&D_0002CCA4, 0);
+    }
+}
+
+/* Warning: struct radix_mask is not defined (only forward-declared) */
 #endif

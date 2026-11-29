@@ -1318,7 +1318,21 @@ void threadinfo_term(void) {
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pspnet", threadinfo_term);
+void threadinfo_term(void) {
+    struct SceNetThreadInfo *var_s0;
+
+    if (D_0000A868 >= 0) {
+        var_s0 = D_0000AF44.tqh_first;
+        if (var_s0 != NULL) {
+            do {
+                sceKernelDeleteSema(var_s0->ti_sema);
+                var_s0 = var_s0->ti_link.tqe_next;
+            } while (var_s0 != NULL);
+        }
+        sceKernelDeleteSema(D_0000A868);
+    }
+    D_0000A868 = -1;
+}
 #endif
 
 #if FW_VERSION >= 282
@@ -3531,11 +3545,11 @@ INCLUDE_ASM("nonmatchings/pspnet", func_00005AD4);
 INCLUDE_ASM("nonmatchings/pspnet", ifinit);
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || (FW_VERSION >= 201 && FW_VERSION < 282)
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || (FW_VERSION >= 201 && FW_VERSION < 271)
 INCLUDE_ASM("nonmatchings/pspnet", _sce_pspnet_if_nulloutput);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201) || FW_VERSION == 271
 s32 _sce_pspnet_if_nulloutput(void) {
     return 6;
 }
@@ -3900,7 +3914,14 @@ void ether_ifattach(struct ifnet *ifp, const u8 *lla) {
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pspnet", func_00006AA0);
+void func_00006AA0(void *arg0) {
+    void *temp_s0;
+
+    temp_s0 = M2C_FIELD(arg0, void **, 0xE0);
+    sceNetMemset(temp_s0 + M2C_FIELD(temp_s0, u8 *, 5) + 8, 0, 6);
+    M2C_FIELD(temp_s0, s8 *, 6) = 0;
+    M2C_FIELD(temp_s0, s8 *, 4) = 0;
+}
 #endif
 
 #if FW_VERSION < 201

@@ -13,6 +13,7 @@
   "func_0000176C": "s32 func_0000176C(void);",
   "func_00001810": "void func_00001810(void);",
   "func_000018B8": "s32 func_000018B8(s32 *flag);",
+  "func_000019F0": "#if FW_VERSION == 352\ns32 func_000019F0(void);\n#endif",
   "func_00001ED8": "void func_00001ED8(s32 mode);",
   "func_00001F14": "void func_00001F14(s32 mode);",
   "func_00001F5C": "void func_00001F5C(s32 mode);",

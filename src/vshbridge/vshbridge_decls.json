@@ -220,6 +220,7 @@
   "vshVaudioChReserve": "s32 vshVaudioChReserve(s32 samples, s32 freq, s32 channels);",
   "vshVaudioOutputBlocking": "s32 vshVaudioOutputBlocking(s32 vol, void *buf);"
  },
+ "types": {},
  "vars": {
   "D_00002D20": "extern s32 D_00002D20;",
   "D_00003C00": "extern M2C_UNK D_00003C00;"

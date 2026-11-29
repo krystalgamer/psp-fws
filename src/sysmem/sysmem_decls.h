@@ -278,6 +278,9 @@ extern s32 D_0000FF24;
 extern s32 D_00010244;
 extern u8 D_00010250;
 extern u8 D_00010260;
+#if FW_VERSION == 260
+extern u8 D_0001028C;
+#endif
 extern s32 D_000109D4;
 extern s32 D_00010AF0;
 extern s32 D_00010CBC;
@@ -570,6 +573,9 @@ SceUID sceKernelSearchUIDbyName(const char *name, SceUID typeId);
 s32 sceKernelSeparateMemoryBlock(void);
 s32 sceKernelSetGcovFunction(void);
 s32 sceKernelSetGprofFunction(void);
+#if FW_VERSION == 260
+s32 sceKernelSetParamSfo(u8 *arg0, s32 arg1);
+#endif
 s32 sceKernelSetRebootKernel(s32 arg0);
 s32 sceKernelSetSystemStatus(s32 arg0);
 s32 sceKernelSetUmdData(u8 *arg0);

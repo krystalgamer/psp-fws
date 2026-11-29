@@ -505,8 +505,17 @@ s32 sceAtaTerm(void) {
 }
 #endif
 
-#if FW_VERSION >= 282
+#if FW_VERSION >= 282 && FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/ata", func_000019F0);
+#endif
+
+#if FW_VERSION == 352
+s32 func_000019F0(void) {
+    sceAtaStop(0x80U);
+    func_000022F4();
+    sceSysregAtaResetEnable();
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -769,7 +778,7 @@ s32 module_start(void) {
 }
 #endif
 
-#if FW_VERSION == 282
+#if FW_VERSION >= 282
 s32 module_start(void) {
     func_00003FB0();
     return func_00000000(1) != 0;
@@ -779,13 +788,6 @@ s32 module_start(void) {
 #if (FW_VERSION >= 150 && FW_VERSION < 201) || FW_VERSION == 271
 s32 module_start(void) {
     func_00003C58();
-    return func_00000000(1) != 0;
-}
-#endif
-
-#if FW_VERSION >= 300
-s32 module_start(void) {
-    func_00003FB0();
     return func_00000000(1) != 0;
 }
 #endif

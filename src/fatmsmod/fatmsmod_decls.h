@@ -354,6 +354,9 @@ struct Unk_func_00013798_0 {
     s32 unkFAE0;
 };
 
+#if FW_VERSION == 150
+#endif
+
 /* extra trailing argument of the PrFILE path calls (1.50+) */
 #if FW_VERSION >= 150
 #define PF_ARG(x) , x
@@ -545,6 +548,17 @@ s32 df_write(); /* 1.00 df_write(SceIoIob *, const void *, SceSize) */
 s32 free_heap(SceUID heap, void *mem);
 s32 free_heap_all(void);
 s32 func_00000020(void);
+#if FW_VERSION == 150
+s32 func_00000020_v150(void);
+#endif
+s32 func_00000020_v151(void);
+s32 func_00000020_v152(void);
+#if FW_VERSION == 201
+s32 func_00000020_v201(void);
+#endif
+#if FW_VERSION == 250
+s32 func_00000020_v250(void);
+#endif
 void func_00000048(void);
 M2C_UNK func_00000134();
 void func_0000022C(void);
@@ -652,6 +666,9 @@ char *func_000079F8(const char *s, s32 c);
 char *func_00007A20(char *dst, const char *src);
 s32 func_00007A5C(const char *s1, const char *s2);
 char *func_00007AB4(char *dst, const char *src, u32 n);
+#if FW_VERSION == 271
+s32 func_00007AE0(void);
+#endif
 void func_00007AEC(void);
 s32 func_00007BB0(s32 arg0);
 u32 func_00007BD4(u32 sector);
@@ -779,10 +796,16 @@ s32 func_000144A8(const char *fmt, ...);
 SceUID func_000144B0(SceUID partitionid, SceSize size, s32 unk, const char *name);
 s32 func_000144B4(SceUID mbx, void *msg);
 void *func_000144C0(SceUID heapid, SceSize size);
+#if FW_VERSION == 271
+s32 func_000144CC(s32, s32, s32, s32, s32);
+#endif
 s32 func_000144D8(s32, s32, s32, s32, s32);
 SceUID func_00014508(const char *name, s32 attr, s32 bits, void *opt);
 s32 func_00014520(SceUID evf, u32 bits, u32 wait, u32 *outBits, u32 *timeout);
 s32 func_00014538(SceUID mbx, void *msg);
+#if FW_VERSION == 271
+s32 func_000146E0(s32, s32, s32, s32, s32);
+#endif
 s32 func_000146EC(s32, s32, s32, s32, s32);
 void func_000149D4(void);
 void func_000149E0(void);
@@ -792,6 +815,9 @@ s32 func_00015468(s32, s32, s32);
 s32 func_000155DC(const char *path, u32 attr); /* mkdir */
 s32 func_00015908(const char *path, u32 attr);
 s32 func_00015AE8(s32, s32, s32);
+#if FW_VERSION == 201
+void func_00016270(s32 arg0, s32 arg1, s32 arg2);
+#endif
 s32 func_000163EC(s32, s32);
 void func_00016484(s32 arg0, s32 arg1);
 s32 func_000166C4(s32, s32);
@@ -828,6 +854,12 @@ s32 func_0002214C(s32 arg0);
 s8 func_00022338(s8 arg0);
 s32 func_0002233C(s32 arg0);
 s8 func_00022344(s8 arg0);
+#if FW_VERSION == 271
+void func_00023368(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+#endif
+#if FW_VERSION == 271
+void func_00023384(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+#endif
 void *get_heap(SceUID *heap, SceSize size);
 void memset(void *s, s32 c, SceSize n);
 s32 module_start(void);
