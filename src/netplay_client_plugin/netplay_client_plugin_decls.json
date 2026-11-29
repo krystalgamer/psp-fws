@@ -181,7 +181,7 @@
   "sce_paf_private_printf": "M2C_UNK sce_paf_private_printf(M2C_UNK *);"
  },
  "types": {
-  "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int ShowButtonNavigation_Back(bool);\n    int ShowButtonNavigation_Enter(bool);\n}\n}\nextern \"C++\" {\nnamespace vsh {\n    int BusyIcon_Inc();\n    int GetString_Back();\n}\n}\nenum Locale {};\nextern \"C++\" {\nnamespace vsh {\n    int GetString_Back(Locale);\n}\n}\nnamespace paf {\nclass PhHandler {\npublic:\n    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);\n};\n}\n#endif",
+  "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int ShowButtonNavigation_Back(bool);\n    int ShowButtonNavigation_Enter(bool);\n}\n}\nextern \"C++\" {\nnamespace vsh {\n    int BusyIcon_Inc();\n    int GetString_Back();\n}\n}\nenum Locale {};\nextern \"C++\" {\nnamespace vsh {\n    int GetString_Back(Locale);\n}\n}\nnamespace paf {\nclass PhHandler {\npublic:\n    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);\n};\n}\nextern \"C++\" {\nnamespace vsh {\n    RetByValue SetButtonNavigationString_Back(wchar_t const*);\n}\n}\n#endif",
   "Class_0000E6C0": "#ifdef __cplusplus\n/* vtable _ZTV14Class_0000E6C0 is data (vptr = label - 8 + 8) */\nclass Class_0000E6C0 {\npublic:\n    virtual ~Class_0000E6C0();\n};\n#endif",
   "Class_0000E6C0_2": "#ifdef __cplusplus\n/* vtable _ZTV16Class_0000E6C0_2 is data (vptr = label - 8 + 8) */\nclass Class_0000E6C0_2 {\npublic:\n    virtual ~Class_0000E6C0_2();\n};\n#endif",
   "Unk_func_00004BA8_0": "struct Unk_func_00004BA8_0 {\n    s32 unk0;\n    s32 unk4;\n    s32 unk8;\n};",

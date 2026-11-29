@@ -7,6 +7,12 @@
 #include "common.h"
 
 #ifdef __cplusplus
+/* a class returned by value (hidden pointer) whose real type is not known yet: non-POD, so
+   it is returned in memory; `new (&local) RetByValue(f())` constructs it in place */
+struct RetByValue {
+    int w;
+    RetByValue(const RetByValue &);
+};
 namespace paf { class PhAppear; }
 namespace paf { class EventFunctionEntry; }
 inline void *operator new(unsigned int, void *p) { return p; }  /* no throw(): no NULL check */
