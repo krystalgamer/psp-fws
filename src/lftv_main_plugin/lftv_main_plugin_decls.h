@@ -727,6 +727,10 @@ public:
 class Class_0005D5C8 {
 public:
     s32 unk4;
+    s32 unk8;
+    Class_0005D5C8(s32 arg1, s32 arg2);
+    Class_0005D5C8(s32 arg1);
+    Class_0005D5C8();
     virtual ~Class_0005D5C8();
 };
 #endif
@@ -835,6 +839,12 @@ public:
 class Class_0005D9E8 {
 public:
     s32 unk4;
+    s32 unk8;
+    u8 padC[0x4];
+    s32 unk10;
+    s32 unk14;
+    Class_0005D9E8(s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+    Class_0005D9E8(s32 arg1, s32 arg2, s32 arg3);
     virtual ~Class_0005D9E8();
 };
 #endif
@@ -2697,6 +2707,7 @@ struct Class_0005D2F0 {
 struct Class_0005D5C8 {
     void *vptr;
     s32 unk4;
+    s32 unk8;
 };
 struct Class_0005D700 {
     void *vptr;
@@ -2739,6 +2750,10 @@ struct Class_0005D948 {
 struct Class_0005D9E8 {
     void *vptr;
     s32 unk4;
+    s32 unk8;
+    u8 padC[0x4];
+    s32 unk10;
+    s32 unk14;
 };
 struct PSJSValueImpl {
     void *vptr;
@@ -3160,6 +3175,12 @@ void _ZN14Class_0005D164D2Ev(M2C_UNK **arg0);
 void _ZN14Class_0005D2F0D0Ev(M2C_UNK **arg0);
 void _ZN14Class_0005D2F0D1Ev(M2C_UNK **arg0);
 void _ZN14Class_0005D2F0D2Ev(M2C_UNK **arg0);
+void _ZN14Class_0005D5C8C1Ei(struct Unk_func_0004AA04_0 *arg0, s32 arg1);
+void _ZN14Class_0005D5C8C1Eii(struct Unk_func_0004AAC0_0 *arg0, s32 arg1, s32 arg2);
+void _ZN14Class_0005D5C8C1Ev(struct Unk_func_0004A994_0 *arg0);
+void _ZN14Class_0005D5C8C2Ei(struct Unk_func_0004A9AC_0 *arg0, s32 arg1);
+void _ZN14Class_0005D5C8C2Eii(struct Unk_func_0004AA5C_0 *arg0, s32 arg1, s32 arg2);
+void _ZN14Class_0005D5C8C2Ev(struct Unk_func_0004A97C_0 *arg0);
 void _ZN14Class_0005D5C8D0Ev(struct Unk_func_0004ACBC_0 *arg0);
 void _ZN14Class_0005D5C8D1Ev(struct Unk_func_0004AC7C_0 *arg0);
 s32 _ZN14Class_0005D5C8D2Ev(s32);
@@ -3190,6 +3211,10 @@ void _ZN14Class_0005D918D0Ev(s32 **arg0);
 void _ZN14Class_0005D918D1Ev(s32 **arg0);
 s32 _ZN14Class_0005D918D2Ev(s32);
 void _ZN14Class_0005D948D2Ev(void *self);
+void _ZN14Class_0005D9E8C1Eiii(struct Unk_func_00050C58_0 *arg0, s32 arg1, s32 arg2, s32 arg3);
+void _ZN14Class_0005D9E8C1Eiiii(struct Unk_func_00050D6C_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+void _ZN14Class_0005D9E8C2Eiii(struct Unk_func_00050BD4_0 *arg0, s32 arg1, s32 arg2, s32 arg3);
+void _ZN14Class_0005D9E8C2Eiiii(struct Unk_func_00050CDC_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void _ZN14Class_0005D9E8D0Ev(struct Unk_func_00050E7C_0 *arg0);
 void _ZN14Class_0005D9E8D1Ev(struct Unk_func_00050E3C_0 *arg0);
 void _ZN14Class_0005D9E8D2Ev(struct Unk_func_00050DFC_0 *arg0);
