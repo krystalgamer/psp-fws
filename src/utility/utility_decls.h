@@ -248,10 +248,19 @@ void func_000054B0(void);
 s32 func_000054BC(void);
 s32 func_0000553C(s32);
 void func_000057AC(void);
+#if FW_VERSION == 352
+s32 func_000058DC(u32 arg0);
+#endif
 s32 func_000060B4(void);
 s32 func_0000613C(void);
 s32 func_00006190(void);
 s32 func_000061C0(void);
+#if FW_VERSION == 352
+void func_000061E8(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+#endif
+#if FW_VERSION == 352
+void func_0000620C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+#endif
 void func_00006270(s32 arg0);
 void func_00006344(void);
 s32 func_00006350(void);
@@ -276,9 +285,21 @@ void sceNetplayDialogGetStatus(void);
 void sceNetplayDialogInitStart(void);
 void sceNetplayDialogShutdownStart(void);
 void sceNetplayDialogUpdate(void);
+#if FW_VERSION == 352
+s32 sceRegCloseCategory(u32);
+#endif
 M2C_UNK sceRegCloseRegistry(s32);
+#if FW_VERSION == 352
+s32 sceRegCreateKey();
+#endif
+#if FW_VERSION == 352
+s32 sceRegFlushCategory(u32);
+#endif
 M2C_UNK sceRegFlushRegistry(s32);
 M2C_UNK sceRegRemoveCategory(s32, s32, M2C_UNK);
+#if FW_VERSION == 352
+s32 sceRegSetKeyValue(s32, s32, s32, s32);
+#endif
 s32 sceUtilityAppletGetParam(void);
 s32 sceUtilityAppletGetSpeed(void);
 s32 sceUtilityAppletGetStructVersion(void);
