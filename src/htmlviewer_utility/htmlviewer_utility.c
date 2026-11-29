@@ -2054,9 +2054,27 @@ INCLUDE_ASM("nonmatchings/htmlviewer_utility", sceHtmlViewerHelper_C92C71B7);
 INCLUDE_ASM("nonmatchings/htmlviewer_utility", sceHtmlViewerHelper_232F5D22);
 
 INCLUDE_ASM("nonmatchings/htmlviewer_utility", sceHtmlViewerHelper_E26BCED1);
+#endif
 
+#if FW_VERSION >= 330 && FW_VERSION < 350
+s32 sceHtmlViewerHelper_5F1A7733(s32 arg0, s32 *arg1) {
+    s32 var_v1;
+
+    var_v1 = 0;
+    if (func_00001EAC() != 0) {
+        *arg1 = -1;
+    } else {
+        var_v1 = sceHVUI_Module_3D368B11(arg1);
+    }
+    return var_v1;
+}
+#endif
+
+#if FW_VERSION >= 282 && FW_VERSION < 330
 INCLUDE_ASM("nonmatchings/htmlviewer_utility", sceHtmlViewerHelper_5F1A7733);
+#endif
 
+#if FW_VERSION >= 282 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/htmlviewer_utility", sceHtmlViewerHelper_F27998C2);
 
 s32 sceHtmlViewerHelper_47F988E6(s32 arg0, s32 arg1, s32 arg2) {
