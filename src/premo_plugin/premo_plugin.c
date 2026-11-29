@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* compiler[280-352]: 1.9.2 */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
