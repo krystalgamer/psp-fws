@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "premo_plugin_decls.h"
 
@@ -930,19 +932,16 @@ INCLUDE_ASM("nonmatchings/premo_plugin", func_00001E50);
 
 INCLUDE_ASM("nonmatchings/premo_plugin", func_00001F3C);
 
+#if FW_VERSION >= 310
+Class_00029720::~Class_00029720() {
+}
+#else
 void func_00001FD8(M2C_UNK **arg0) {
     *arg0 = &D_00029720;
     func_000141F0((s32) arg0);
 }
 
-#if FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/premo_plugin", func_00002000);
-#else
-void func_00002000(M2C_UNK **arg0) {
-    *arg0 = &D_00029720;
-    func_000141F0((s32) arg0);
-    operator delete((void *) ((s32) arg0));
-}
 #endif
 
 s32 func_00002038(struct Unk_func_00002038_0 *arg0) {
@@ -952,6 +951,10 @@ s32 func_00002038(struct Unk_func_00002038_0 *arg0) {
 INCLUDE_RODATA("nonmatchings/premo_plugin", D_0002970C);
 
 INCLUDE_RODATA("nonmatchings/premo_plugin", D_00029720);
+
+#if FW_VERSION >= 310
+__asm__(".globl _ZTV14Class_00029720\n_ZTV14Class_00029720 = D_00029720 - 8\n");
+#endif
 
 INCLUDE_ASM("nonmatchings/premo_plugin", func_00002040);
 

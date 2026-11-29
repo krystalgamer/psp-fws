@@ -235,3 +235,5 @@ func_00013CD4 = 0x0001E13C; // type:func rom:0x1E1BC
 func_00013DD8 = 0x0001E240; // type:func rom:0x1E2C0
 func_00013F48 = 0x0001E3B0; // type:func rom:0x1E430
 // shared names (tools/add_version.py) end
+_ZN16Class_000201C8_2D1Ev = 0x0001142C; // type:func
+_ZN16Class_000201C8_2D0Ev = 0x00011454; // type:func

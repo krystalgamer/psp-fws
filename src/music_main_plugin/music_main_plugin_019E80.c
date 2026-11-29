@@ -916,7 +916,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_019E80", func_0001A48C);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_019E80", func_0001A4CC);
 
-INCLUDE_ASM("nonmatchings/music_main_plugin_019E80", func_0001A50C);
+INCLUDE_ASM("nonmatchings/music_main_plugin_019E80", _ZN14Class_0009BB48D2Ev);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_019E80", func_0001A568);
 #endif

@@ -1,5 +1,6 @@
 /* lang: c++ */
-/* cflags: -Os */
+/* cflags: -Os -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "netplay_server_utility_decls.h"
 
@@ -959,15 +960,8 @@ void func_00001F5C(struct Unk_func_00001F5C_0 *arg0, s32 arg1) {
 }
 #endif
 
-void func_00001F78(M2C_UNK **arg0) {
-    *arg0 = &D_00004490;
-    func_000005FC((s32) ((u8 *) arg0 + 0x20));
-}
-
-void func_00001FA0(M2C_UNK **arg0) {
-    *arg0 = &D_00004490;
-    func_000005FC((s32) ((u8 *) arg0 + 0x20));
-    operator delete((void *) (arg0));
+Class_00004490::~Class_00004490() {
+    func_000005FC((s32) ((u8 *) this + 0x20));
 }
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -1212,13 +1206,6 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_0000385C);
 
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000038F0);
 
-void func_0000399C(M2C_UNK **arg0) {
-    *arg0 = &D_00004490;
-    func_000005FC((s32) ((u8 *) arg0 + 0x20));
-}
-
-void func_000039C4(s32 **arg0) {
-    *arg0 = &D_00004490;
-    func_000005FC((s32) ((u8 *) arg0 + 0x20));
-    operator delete((void *) (arg0));
+Class_00004490_2::~Class_00004490_2() {
+    func_000005FC((s32) ((u8 *) this + 0x20));
 }

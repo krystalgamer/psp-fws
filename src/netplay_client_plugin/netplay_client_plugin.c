@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "netplay_client_plugin_decls.h"
 
@@ -1880,15 +1882,8 @@ void func_00005240(struct Unk_func_00005240_0 *arg0, s32 arg1) {
 }
 #endif
 
-void func_0000525C(M2C_UNK **arg0) {
-    *arg0 = &D_0000E6C0;
-    func_000004B0((s32) ((u8 *) arg0 + 0x20));
-}
-
-void func_00005284(M2C_UNK **arg0) {
-    *arg0 = &D_0000E6C0;
-    func_000004B0((s32) ((u8 *) arg0 + 0x20));
-    operator delete((void *) (arg0));
+Class_0000E6C0::~Class_0000E6C0() {
+    func_000004B0((s32) ((u8 *) this + 0x20));
 }
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -2346,15 +2341,8 @@ void func_00006E54(struct Unk_func_00006E54_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00006EC8);
 
-void func_00006FEC(M2C_UNK **arg0) {
-    *arg0 = &D_0000E6C0;
-    func_000004B0((s32) ((u8 *) arg0 + 0x20));
-}
-
-void func_00007014(s32 **arg0) {
-    *arg0 = &D_0000E6C0;
-    func_000004B0((s32) ((u8 *) arg0 + 0x20));
-    operator delete((void *) (arg0));
+Class_0000E6C0_2::~Class_0000E6C0_2() {
+    func_000004B0((s32) ((u8 *) this + 0x20));
 }
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -2437,6 +2425,10 @@ INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_0000BE18);
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_0000BF1C);
 
 INCLUDE_RODATA("nonmatchings/netplay_client_plugin", D_0000E6C0);
+
+__asm__(".globl _ZTV16Class_0000E6C0_2\n_ZTV16Class_0000E6C0_2 = D_0000E6C0 - 8\n");
+
+__asm__(".globl _ZTV14Class_0000E6C0\n_ZTV14Class_0000E6C0 = D_0000E6C0 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/netplay_client_plugin", D_0000E628);
 
@@ -2561,6 +2553,10 @@ INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_0000BF00);
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_0000C004);
 
 INCLUDE_RODATA("nonmatchings/netplay_client_plugin", D_0000E6C0);
+
+__asm__(".globl _ZTV16Class_0000E6C0_2\n_ZTV16Class_0000E6C0_2 = D_0000E6C0 - 8\n");
+
+__asm__(".globl _ZTV14Class_0000E6C0\n_ZTV14Class_0000E6C0 = D_0000E6C0 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/netplay_client_plugin", D_0000E710);
 

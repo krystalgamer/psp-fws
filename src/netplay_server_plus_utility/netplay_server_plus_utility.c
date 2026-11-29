@@ -1,5 +1,6 @@
 /* lang: c++ */
-/* cflags: -Os */
+/* cflags: -Os -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "netplay_server_plus_utility_decls.h"
 
@@ -412,18 +413,26 @@ void func_0000261C(struct Unk_func_0000261C_0 *arg0, s32 arg1) {
     ((paf::View *) (arg0->unk4))->paf::View::PageRoot((char const*) (arg1));
 }
 
+#if FW_VERSION == 250
+Class_00004750::~Class_00004750() {
+    func_0000059C((s32) ((u8 *) this + 0x20));
+}
+#else
 void func_00002638(M2C_UNK **arg0) {
     *arg0 = &D_00004750;
     func_0000059C((s32) ((u8 *) arg0 + 0x20));
 }
+#endif
 
-#if FW_VERSION < 350
+#if FW_VERSION >= 260 && FW_VERSION < 350
 void func_00002660(M2C_UNK **arg0) {
     *arg0 = &D_00004750;
     func_0000059C((s32) ((u8 *) arg0 + 0x20));
     operator delete((void *) (arg0));
 }
-#else
+#endif
+
+#if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/netplay_server_plus_utility", func_00002660);
 #endif
 
@@ -512,18 +521,26 @@ INCLUDE_ASM("nonmatchings/netplay_server_plus_utility", func_00003A0C);
 
 INCLUDE_ASM("nonmatchings/netplay_server_plus_utility", func_00003AA0);
 
+#if FW_VERSION < 282
+Class_00004750_2::~Class_00004750_2() {
+    func_0000059C((s32) ((u8 *) this + 0x20));
+}
+#else
 void func_00003B4C(M2C_UNK **arg0) {
     *arg0 = &D_00004750;
     func_0000059C((s32) ((u8 *) arg0 + 0x20));
 }
+#endif
 
-#if FW_VERSION < 350
+#if FW_VERSION >= 282 && FW_VERSION < 350
 void func_00003B74(s32 **arg0) {
     *arg0 = &D_00004750;
     func_0000059C((s32) ((u8 *) arg0 + 0x20));
     operator delete((void *) (arg0));
 }
-#else
+#endif
+
+#if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/netplay_server_plus_utility", func_00003B74);
 #endif
 
@@ -534,3 +551,11 @@ INCLUDE_ASM("nonmatchings/netplay_server_plus_utility", func_00003C08);
 #endif
 
 INCLUDE_RODATA("nonmatchings/netplay_server_plus_utility", D_00004750);
+
+#if FW_VERSION < 282
+__asm__(".globl _ZTV16Class_00004750_2\n_ZTV16Class_00004750_2 = D_00004750 - 8\n");
+#endif
+
+#if FW_VERSION == 250
+__asm__(".globl _ZTV14Class_00004750\n_ZTV14Class_00004750 = D_00004750 - 8\n");
+#endif

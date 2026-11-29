@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "camera_plugin_decls.h"
 
@@ -576,9 +578,9 @@ INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_00015724);
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_000157FC);
 
 #if FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_000158EC);
+INCLUDE_ASM("nonmatchings/camera_plugin_00D554", _ZN14Class_00023D78D2Ev);
 #else
-void func_000158EC(struct Unk_func_000158EC_0 *arg0) {
+void _ZN14Class_00023D78D2Ev(struct Unk_func_000158EC_0 *arg0) {
     s32 temp_v1;
 
     temp_v1 = arg0->unk4;
@@ -591,9 +593,9 @@ void func_000158EC(struct Unk_func_000158EC_0 *arg0) {
 #endif
 
 #if FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_00015934);
+INCLUDE_ASM("nonmatchings/camera_plugin_00D554", _ZN14Class_00023D78D1Ev);
 #else
-void func_00015934(struct Unk_func_00015934_0 *arg0) {
+void _ZN14Class_00023D78D1Ev(struct Unk_func_00015934_0 *arg0) {
     s32 temp_v1;
 
     temp_v1 = arg0->unk4;
@@ -606,7 +608,7 @@ void func_00015934(struct Unk_func_00015934_0 *arg0) {
 #endif
 
 #if FW_VERSION >= 350
-void func_0001597C(void *arg0) {
+void _ZN14Class_00023D78D0Ev(void *arg0) {
     s32 temp_v1;
 
     temp_v1 = M2C_FIELD(arg0, s32 *, 4);
@@ -618,7 +620,7 @@ void func_0001597C(void *arg0) {
     operator delete((void *) ((s32 **) arg0));
 }
 #else
-void func_0001597C(void *arg0) {
+void _ZN14Class_00023D78D0Ev(void *arg0) {
     s32 temp_v1;
 
     temp_v1 = M2C_FIELD(arg0, s32 *, 4);
@@ -693,45 +695,33 @@ s32 func_00016318(struct Unk_func_00016318_0 *arg0) {
     return arg0->unk4;
 }
 
-void func_00016320(M2C_UNK **arg0) {
-    *arg0 = &D_00023E20;
-    func_000158EC((Unk_func_000158EC_0*) arg0);
+Class_00023E20::~Class_00023E20() {
 }
 
-INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_00016348);
-
-void func_00016380(M2C_UNK **arg0) {
-    *arg0 = &D_00023E20;
-    func_000158EC((Unk_func_000158EC_0*) arg0);
+Class_00023E20_2::~Class_00023E20_2() {
 }
-
-INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_000163A8);
 
 #if FW_VERSION < 352
 void func_000163E0(s32 **arg0) {
     *arg0 = &D_00023DD8;
-    func_000158EC((Unk_func_000158EC_0 *) arg0);
+    _ZN14Class_00023D78D2Ev((Unk_func_000158EC_0 *) arg0);
     operator delete((void *) (arg0));
 }
 #else
 void func_000163E0(s32 **arg0) {
     *arg0 = &D_00023DD8;
-    func_000158EC((Unk_func_000158EC_0*) arg0);
+    _ZN14Class_00023D78D2Ev((Unk_func_000158EC_0*) arg0);
     operator delete((void *) (arg0));
 }
 #endif
 
 void func_00016418(s32 **arg0) {
     *arg0 = &D_00023DD8;
-    func_000158EC((Unk_func_000158EC_0*) arg0);
+    _ZN14Class_00023D78D2Ev((Unk_func_000158EC_0*) arg0);
 }
 
-void func_00016440(M2C_UNK **arg0) {
-    *arg0 = &D_00023E20;
-    func_000158EC((Unk_func_000158EC_0*) arg0);
+Class_00023E20_3::~Class_00023E20_3() {
 }
-
-INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_00016468);
 
 INCLUDE_RODATA("nonmatchings/camera_plugin_00D554", D_00023D78);
 
@@ -750,6 +740,12 @@ INCLUDE_RODATA("nonmatchings/camera_plugin_00D554", D_00023DF0);
 INCLUDE_RODATA("nonmatchings/camera_plugin_00D554", D_00023E08);
 
 INCLUDE_RODATA("nonmatchings/camera_plugin_00D554", D_00023E20);
+
+__asm__(".globl _ZTV16Class_00023E20_3\n_ZTV16Class_00023E20_3 = D_00023E20 - 8\n");
+
+__asm__(".globl _ZTV16Class_00023E20_2\n_ZTV16Class_00023E20_2 = D_00023E20 - 8\n");
+
+__asm__(".globl _ZTV14Class_00023E20\n_ZTV14Class_00023E20 = D_00023E20 - 8\n");
 
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_000164A0);
 

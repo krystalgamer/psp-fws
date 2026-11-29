@@ -40,6 +40,7 @@ spec = importlib.util.spec_from_file_location("cxx_groups", ROOT / "tools/cxx_gr
 CG = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(CG)
 
+NAME_WHY = {}
 MANGLED = re.compile(r"^_ZN(\d+)(Class_\w+?)D[012]Ev$")
 TRIVIAL = ((0x10, 0x10, 0x28), (0x28, 0x28, 0x38))
 
@@ -215,6 +216,19 @@ def dtor_body(text, label, structs):
     return body, base, fields
 
 
+def mark_function_sections(f):
+    """Build a unit with -ffunction-sections (its INCLUDE_ASM functions too): the link script then
+    discards the ctor/dtor clones the original binary lacks."""
+    t = f.read_text()
+    if "INCLUDE_ASM_FUNCTION_SECTIONS" in t:
+        return
+    t = re.sub(r"/\* cflags(\[[^\]]*\])?: ([^*]*?) \*/", r"/* cflags\1: \2 -ffunction-sections */", t)
+    if not re.search(r"/\* cflags: ", t):
+        t = t.replace("/* lang: c++ */\n", "/* lang: c++ */\n/* cflags: -O2 -ffunction-sections */\n", 1)
+    t = t.replace('#include "common.h"', '#define INCLUDE_ASM_FUNCTION_SECTIONS 1\n#include "common.h"', 1)
+    f.write_text(t)
+
+
 def fwnum(v):
     return int(re.match(r"\d+", v)[0])
 
@@ -300,7 +314,8 @@ def main():
         g0 = next(iter(c["by"].values()))
         cname[ci] = nm or ("Class_" + g0["vptr_label"].replace("D_", "") if g0["vptr_label"] else None)
         for v, g in c["by"].items():
-            group_of[(v, g["funcs"][0][1])] = (ci, g)
+            if len(g["funcs"]) == 3:  # a D1/D0 pair has no D2 a derived class could call
+                group_of[(v, g["funcs"][0][1])] = (ci, g)
     asm_bases = {}  # class -> {version: group}
     # vtable label names are shared across versions by different vtables now and then: a class name
     # that two clusters would get is ambiguous, neither may be converted or used as a base
@@ -358,7 +373,8 @@ def main():
     for ci, c in enumerate(clusters):
         g0 = next(iter(c["by"].values()))
         sizes = tuple(g0["sizes"])
-        nt = sizes not in TRIVIAL
+        k3 = 3 - len(sizes)  # 1: D1/D0 only (D2 dropped by gc; the unit gets -ffunction-sections)
+        nt = (sizes[:1] * k3 + sizes) not in TRIVIAL
         if nt and not a.nontrivial:
             reasons["not trivial"] += 1
             continue
@@ -384,7 +400,8 @@ def main():
             where = None
             for f, lst in comp[v].items():
                 idx = [i for i, (_, e) in enumerate(lst) if e.name in names]
-                if len(idx) == 3 and [lst[i][1].name for i in idx] == names and idx == list(range(idx[0], idx[0] + 3)):
+                if len(idx) == len(names) and [lst[i][1].name for i in idx] == names \
+                        and idx == list(range(idx[0], idx[0] + len(names))):
                     where = (f, [lst[i][0] for i in idx])
                 elif idx:
                     where = where or "split"
@@ -401,25 +418,25 @@ def main():
                 # somewhere (a list-freeing dtor next to it) is no D0
                 cl = g.get("calls") or []
                 nbr = [sum(1 for w in sh if (w >> 26) in (1, 4, 5, 6, 7, 20, 21, 22, 23)) for sh in g["shapes"]]
-                if len(cl) != 3 or not cl[2] or cl[2][:-1] != cl[0] or cl[2][-1] not in g["delete"] \
-                        or nbr[2] != nbr[0] or g["sizes"][2] - g["sizes"][0] > 0x30:
+                if len(cl) != len(names) or not cl[-1] or cl[-1][:-1] != cl[0] or cl[-1][-1] not in g["delete"] \
+                        or nbr[-1] != nbr[0] or g["sizes"][-1] - g["sizes"][0] > 0x30:
                     why["not a D2/D1/D0 triple"] += 1
                     continue
                 es = ents[where[0]]
-                cs = [es[k] for k in where[1][:2] if es[k].kind == "cfunc"]
+                cs = [es[k] for k in where[1][:-1] if es[k].kind == "cfunc"]
                 body = next((b for b in (dtor_body(e.text, g["vptr_label"], structs) for e in cs) if b), None)
-                if body is None and es[where[1][2]].kind == "cfunc":
+                if body is None and es[where[1][-1]].kind == "cfunc":
                     # only D0 in C: it is D1's body + operator delete(this)
                     d0 = re.sub(r"\n    (?:operator delete\(\(void \*\) \(arg0\)\)|_ZdlPv\((?:\([^()]*\) )?arg0\));(?=\n\}\n*$)",
-                                "", es[where[1][2]].text)
-                    if d0 != es[where[1][2]].text:
+                                "", es[where[1][-1]].text)
+                    if d0 != es[where[1][-1]].text:
                         body = dtor_body(d0, g["vptr_label"], structs)
                 if not flags.startswith("cc1plus") or body is None:
                     if os.environ.get("CXX_DEBUG") and cs:
                         print("DBG", g["vptr_label"], cs[0].text[:240].replace("\n", " / "))
                     why["dtor body not in C (or not convertible)"] += 1
                     continue
-            elif not flags.startswith("cc1plus") or template_shapes(flags, sizes[0]) != [list(x) for x in g["shapes"]]:
+            elif not flags.startswith("cc1plus") or template_shapes(flags, sizes[0])[k3:] != [list(x) for x in g["shapes"]]:
                 why["code differs from the unit's compiler"] += 1
                 continue
             lu = label_unit(v, g["vptr_label"])
@@ -432,6 +449,9 @@ def main():
         if not todo:
             if why:
                 reasons[max(why, key=why.get)] += 1
+                for g in c["by"].values():
+                    for _, n in g["funcs"]:
+                        NAME_WHY[n] = max(why, key=why.get)
             continue
         if why:
             reasons["some versions skipped"] += 1
@@ -457,11 +477,45 @@ def main():
     for p in [p for p in plans if dup[p["cls"]] > 1 or p["cls"] in ambiguous]:
         plans.remove(p)
         reasons["vtable shared by groups"] += 1
+        for t in p["todo"].values():
+            for n in t["names"]:
+                NAME_WHY[n] = "vtable shared by groups"
     d2_of = {}  # (version, D2 name) -> plan
     for p in plans:
         for v, t in p["todo"].items():
             d2_of[(v, t["names"][0])] = p
     ok, state = [], {}
+
+    _lone, _ld = {}, {}
+
+    def lone_d2(v, b):
+        if (v, b) in _lone:
+            return _lone[(v, b)]
+        if v not in _ld:
+            _ld[v] = CG.load(v, mod)
+        names, starts, raw, segs = _ld[v]
+        addr = {n: a for a, n in starts.items()}.get(b)
+        out = None
+        if addr is not None:
+            nxt = min((a for a in starts if a > addr), default=addr + 0x40)
+            hi, vp = {}, None
+            for x in range(addr, min(nxt, addr + 0x40), 4):
+                w = CG.word(raw, segs, x)
+                op, rs, rt, imm = w >> 26, (w >> 21) & 31, (w >> 16) & 31, w & 0xFFFF
+                if op == 15:
+                    hi[rt] = imm << 16
+                elif op == 9 and rs in hi:
+                    hi[rt] = (hi[rs] + (imm - 0x10000 if imm & 0x8000 else imm)) & 0xFFFFFFFF
+                elif op == 43 and imm == 0 and rt in hi and rs == 4:
+                    vp = hi[rt]
+                    break
+            lbl = names.get(vp) if vp else None
+            if lbl and CG.word(raw, segs, vp - 8) == 0 and CG.word(raw, segs, vp - 4) == 0:
+                bc = "Class_" + lbl.replace("D_", "")
+                if bc not in taken:
+                    out = (bc, {"funcs": [(addr, b)], "vptr_label": lbl, "vtable_zero": True})
+        _lone[(v, b)] = out
+        return out
 
     def resolve(p, depth=0):
         if id(p) in state:
@@ -486,6 +540,12 @@ def main():
                 ci, g = group_of[(v, b)]
                 bases.add(cname[ci])
                 asm_bases.setdefault(cname[ci], {})[v] = g
+            elif b and b.startswith("func_") and lone_d2(v, b):
+                # a base destructor whose D1/D0 clones are gone from the binary (only derived classes
+                # used it): the class comes from its own vptr store, the function becomes its D2
+                bc, g = lone_d2(v, b)
+                bases.add(bc)
+                asm_bases.setdefault(bc, {})[v] = g
             else:
                 bases.add(None)
         if len(bases) != 1 or None in bases:
@@ -502,6 +562,9 @@ def main():
     for p in plans:
         if not resolve(p):
             reasons["base not a class"] += 1
+            for t in p["todo"].values():
+                for n in t["names"]:
+                    NAME_WHY[n] = "base not a class: " + str(t["base"])
         elif p["cls"] in declared and declared[p["cls"]] != p["base_cls"]:
             reasons["declared with another base"] += 1
         else:
@@ -518,6 +581,8 @@ def main():
     already = sum(1 for c in clusters if all(all(MANGLED.match(n) for _, n in g["funcs"]) for g in c["by"].values()))
     print(f"{mod}: {total} dtor groups, {trivial} trivial, {already} done, {len(ok)} to convert; skipped: "
           + ", ".join(f"{k} {n}" for k, n in sorted(reasons.items())))
+    if os.environ.get("CXX_WHY"):
+        Path(os.environ["CXX_WHY"]).write_text(json.dumps(NAME_WHY))
     if a.v:
         for p in ok:
             print(f"  {p['cls']} : {p['base_cls'] or '-'}  versions {' '.join(sorted(p['todo'], key=fwnum))}")
@@ -586,8 +651,8 @@ def main():
                 pos = o + sz
             t = re.sub(r"\n    (?:u8 pad\w+\[[^\]]*\];|[^\n]*\bunk[0-9A-F]+(?:\[[^\]]*\])?;)(?=\n)", "", types[cls])
             types[cls] = t.replace("public:\n", "public:\n" + "\n".join(body) + "\n", 1)
-        new = dtor_names(cls)
         for v, t in p["todo"].items():
+            new = dtor_names(cls)[3 - len(t["names"]):]
             n = fwnum(v)
             f = t["where"][0]
             es = ents[f]
@@ -635,6 +700,8 @@ def main():
                     txt = re.sub(rf"\b{o}\b", nn, txt)
                 out.append(FM.Entry(frozenset(vs), e.kind, e.name, txt))
         f.write_text(FM.emit(FM.dedupe(out), fv))
+    for f in {t["where"][0] for p in ok for t in p["todo"].values() if len(t["names"]) == 2}:
+        mark_function_sections(f)
     for m in renames.values():
         for o, nn in m.items():
             if o in store["funcs"] and nn not in store["funcs"]:
