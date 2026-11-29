@@ -735,3 +735,4 @@ tcp_mss_ifmtu = 0x0002C6AC;
 tcp_delacks = 0x0002E034;
 D_0002C614_v201 = 0x0002C6A4;
 tcp_ctlvars = 0x0002C488; // rom:0x2C508
+D_0002C57C_v201 = 0x0002C60C;
