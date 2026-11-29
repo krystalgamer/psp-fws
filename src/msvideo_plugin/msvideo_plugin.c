@@ -16,18 +16,12 @@ s32 module_start(s32 arg0, s32 *arg1) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin", module_stop);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 module_stop(void) {
     func_00044B78();
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 201
+#else
 s32 module_stop(void) {
     func_0005FF5C();
     return 0;
