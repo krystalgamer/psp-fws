@@ -130,8 +130,14 @@ def ctor_shapes(flags, size):
 
 def declare_ctor(text, cls, params=""):
     decl = f"    {cls}({params});"
-    if decl in text.split("\n"):
-        return text
+
+    def types_of(p):
+        return [re.sub(r"\s*\b\w+$", "", x.strip()) if re.search(r"[\w*&]\s+\w+$", x.strip()) else x.strip()
+                for x in p.split(",")] if p.strip() and p.strip() != "void" else []
+    for l in text.split("\n"):
+        m = re.match(rf"^    {re.escape(cls)}\((.*)\);$", l)
+        if m and types_of(m[1]) == types_of(params):
+            return text
     return re.sub(rf"(class {cls}\b[^{{]*\{{\npublic:\n)", lambda m: m[1] + decl + "\n", text, count=1)
 
 
@@ -253,6 +259,14 @@ def main():
     dup = {cls for (v, cls, _), k in sigs.items() if k > 1}
     reasons["one class, two ctors with one signature"] += sum(1 for p in plans if p[1] in dup)
     plans = [p for p in plans if p[1] not in ex and p[1] not in dup]
+    # a base renamed as `B()` that is itself a plan with parameters (m2c dropped pass-through args in
+    # the derived call): neither the rename nor the derived ctors relying on it
+    own = {(p[0], x[0]): (p[4][1] if p[4] else "v") for p in plans for x in p[2]["funcs"]}
+    clash = {(v, bg["funcs"][0][1]) for v, base, bg in base_renames if own.get((v, bg["funcs"][0][0]), "v") != "v"}
+    if clash:
+        reasons["base ctor has parameters"] += sum(1 for p in plans if (p[0], p[4][3] if p[4] else p[2]["base"]) in clash)
+        plans = [p for p in plans if (p[0], p[4][3] if p[4] else p[2]["base"]) not in clash]
+        base_renames = [b for b in base_renames if (b[0], b[2]["funcs"][0][1]) not in clash]
     base_renames = [b for b in base_renames if any(p[0] == b[0] for p in plans)]
     print(f"{mod}: {len(plans)} ctor pairs to convert; " + ", ".join(f"{k} {c}" for k, c in sorted(reasons.items())))
     if a.v:
@@ -348,12 +362,14 @@ def main():
                        cwd=ROOT, capture_output=True, text=True)
 
     def restore():
+        if os.environ.get("CXX_KEEP"):  # debugging: leave the failed state
+            sys.exit(1)
         for q, txt in list(keep.items()) + list(keepcfg.items()):
             q.write_text(txt)
         print("restored")
         sys.exit(1)
     if r.returncode:
-        print("\n".join(r.stdout.splitlines()[-6:]))
+        print("\n".join(r.stdout.splitlines()[-30:]))
         restore()
     if a.no_build:
         return
