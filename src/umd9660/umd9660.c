@@ -1557,11 +1557,33 @@ s32 func_00003F7C(const char *name) {
 }
 #endif
 
-#if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/umd9660", sceUmd9660ReadPvd);
+#if FW_VERSION >= 201 && FW_VERSION < 282
+s32 sceUmd9660ReadPvd(SceUmd9660Drive *drive, void *buf, SceUmdLbnParam *param) {
+    if (drive == NULL || buf == NULL || param == NULL) {
+        return 0x80010016;
+    }
+    return func_00002974(drive, buf, param->size, param);
+}
+#endif
 
+#if FW_VERSION >= 282
+INCLUDE_ASM("nonmatchings/umd9660", sceUmd9660ReadPvd);
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
+s32 sceUmd9660ReadPathTable(SceUmd9660Drive *drive, void *buf, SceSize size, SceUmdLbnParam *param) {
+    if (drive == NULL || buf == NULL || param == NULL) {
+        return 0x80010016;
+    }
+    return func_00002974(drive, buf, size, param);
+}
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/umd9660", sceUmd9660ReadPathTable);
-#else
+#endif
+
+#if FW_VERSION < 201
 s32 func_00003FC0(SceUmd9660Drive *drive, void *buf, SceUmdLbnParam *param) {
     if (drive == NULL || buf == NULL || param == NULL) {
         return 0x80010016;
@@ -2306,7 +2328,33 @@ INCLUDE_ASM("nonmatchings/umd9660", func_00004DDC);
 INCLUDE_ASM("nonmatchings/umd9660", func_00004EE8);
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/umd9660", func_000052B0);
+s32 func_000052B0(SceUmd9660Drive *drive) {
+    SceUmdDrive *umd = drive->umdDrive;
+    SceUmdCdSpeedCmd cmd;
+    SceUID alarm;
+    s32 ret;
+    if (drive == NULL) {
+        return 0x80010016;
+    }
+    cmd.unk1 = 1;
+    cmd.unk0 = 0;
+    cmd.readSpeed = 0x32C8;
+    cmd.writeSpeed = 0x32C8;
+    alarm = sceUmdManSetAlarm(60000000);
+    for (;;) {
+        ret = func_00005674(umd, &cmd);
+        if (ret == 0) {
+            break;
+        }
+        sceUmdExecReqSenseCmd(umd, umd->sense, 0x12);
+        if (sceUmdManGetCommandTimerFlag() == 1) {
+            ret = 0x8001006E;
+            break;
+        }
+    }
+    sceUmdManCancelAlarm(alarm);
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 271

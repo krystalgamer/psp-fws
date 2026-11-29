@@ -19,6 +19,7 @@ extern s32 D_00000F00;
 extern s32 D_00000F10;
 extern s32 D_00000F20;
 extern s32 D_00000F30;
+extern s32 D_00000F40[];
 extern s32 *D_00001000[];
 extern char D_00001014[];
 extern char D_00001034[];

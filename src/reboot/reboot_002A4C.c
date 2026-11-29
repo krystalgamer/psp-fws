@@ -27,7 +27,16 @@ void func_00002A4C(u8 *arg0, u8 *arg1, u32 arg2) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/reboot_002A4C", func_00002A90);
+s32 func_00002A90(const char *s) {
+    s32 len = 0;
+    if (s == NULL) {
+        return 0;
+    }
+    while (*s++ != '\0') {
+        len++;
+    }
+    return len;
+}
 
 INCLUDE_ASM("nonmatchings/reboot_002A4C", func_00002AC4);
 

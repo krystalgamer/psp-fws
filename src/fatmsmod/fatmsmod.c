@@ -388,7 +388,36 @@ s32 check_reload_status(s32 checkMedia, FatmsPrivate *priv) {
 }
 #endif
 
-#if FW_VERSION == 151 || (FW_VERSION >= 250 && FW_VERSION < 300)
+#if FW_VERSION == 151
+s32 check_reload_status(s32 checkMedia, FatmsPrivate *priv) {
+    s32 ret = 0;
+    s32 intr;
+
+    intr = sceKernelCpuSuspendIntr();
+    if (D_0001B088 == -0xF) {
+        sceKernelCpuResumeIntr(intr);
+        Kprintf("prfile_mod.c:%s:Formatting!!\n", "check_reload_status");
+        return -2;
+    }
+    if (checkMedia != 0 && D_0002BA90[0] == 0x1022) {
+        ret = -1;
+    }
+    sceKernelCpuResumeIntr(intr);
+    if (ret < 0) {
+        return ret;
+    }
+    ret = 0;
+    if (priv != NULL) {
+        ret = check_heap_alive(priv);
+        if (ret < 0) {
+            return -0x3EA;
+        }
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 250 && FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/fatmsmod", check_reload_status);
 #endif
 
@@ -739,8 +768,34 @@ s32 free_heap_all(void) {
 }
 #endif
 
-#if FW_VERSION >= 260
-INCLUDE_ASM("nonmatchings/fatmsmod", free_heap_all);
+#if FW_VERSION >= 260 && FW_VERSION < 282
+s32 free_heap_all(void) {
+    FatmsHeapEnt *p;
+
+    for (p = D_0002B088; p < &D_0002B088[128]; p++) {
+        if (p->mem != NULL) {
+            if (free_heap(p->heap, p->mem) < 0) {
+                Kprintf("prfile_mod.c:%s:free heap error\n", "free_heap_all");
+            }
+        }
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 282
+s32 free_heap_all(void) {
+    FatmsHeapEnt *p;
+
+    for (p = D_0002B608; p < &D_0002B608[128]; p++) {
+        if (p->mem != NULL) {
+            if (free_heap(p->heap, p->mem) < 0) {
+                Kprintf("prfile_mod.c:%s:free heap error\n", "free_heap_all");
+            }
+        }
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -1655,7 +1710,113 @@ fail:
     free_heap(heap, path);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION == 151
+s32 df_getstat(SceIoIob *iob, char *name, SceIoStat *stat, s32 arg) {
+    PfStat st;
+    SceUID heap;
+    char *path;
+    s32 ret;
+    s32 err;
+    u32 dt;
+
+    if (check_reload_status(1, NULL) < 0) {
+        Kprintf(STR_DRIVER_DELETED, "df_getstat");
+        return 0x80010013;
+    }
+    path = get_heap(&heap, 0x540);
+    if (path == NULL) {
+        return 0x8001000C;
+    }
+    if (add_drive_name(path, name, iob->i_unit) < 0) {
+        free_heap(heap, path);
+        return 0x80010016;
+    }
+    if (stub_pf_fstat(path, &st PF_ARG(arg)) < 0) {
+        err = stub_pf_errnum();
+        free_heap(heap, path);
+        return prErr(err);
+    }
+    dt = (st.mdate << 16) | st.mtime;
+    ret = sceRtcSetDosTime(&stat->st_mtime, dt);
+    if (ret < 0) {
+        goto fail;
+    }
+    dt = (st.cdate << 16) | st.ctime;
+    ret = sceRtcSetDosTime(&stat->st_ctime, dt);
+    if (ret < 0) {
+        goto fail;
+    }
+    dt = st.adate << 16;
+    ret = sceRtcSetDosTime(&stat->st_atime, dt);
+    if (ret < 0) {
+        goto fail;
+    }
+    stat->st_attr = st.attr;
+    stat->st_size = st.size;
+    stat->st_mode = func_00001CD0_v151(st.attr);
+    free_heap(heap, path);
+    return 0;
+fail:
+    free_heap(heap, path);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 271
+s32 df_getstat(SceIoIob *iob, char *name, SceIoStat *stat, s32 arg) {
+    PfStat st;
+    SceUID heap;
+    char *path;
+    s32 ret;
+    s32 err;
+    u32 dt;
+
+    if (check_reload_status(1, NULL) < 0) {
+        Kprintf(STR_DRIVER_DELETED, "df_getstat");
+        return 0x80010013;
+    }
+    path = get_heap(&heap, 0x540);
+    if (path == NULL) {
+        return 0x8001000C;
+    }
+    if (add_drive_name(path, name, iob->i_unit) < 0) {
+        free_heap(heap, path);
+        return 0x80010016;
+    }
+    if (stub_pf_fstat(path, &st PF_ARG(arg)) < 0) {
+        err = stub_pf_errnum();
+        free_heap(heap, path);
+        return prErr(err);
+    }
+    dt = (st.mdate << 16) | st.mtime;
+    ret = sceRtcSetDosTime(&stat->st_mtime, dt);
+    if (ret < 0) {
+        goto fail;
+    }
+    dt = (st.cdate << 16) | st.ctime;
+    ret = sceRtcSetDosTime(&stat->st_ctime, dt);
+    if (ret < 0) {
+        goto fail;
+    }
+    dt = st.adate << 16;
+    ret = sceRtcSetDosTime(&stat->st_atime, dt);
+    if (ret < 0) {
+        goto fail;
+    }
+    stat->st_attr = st.attr;
+    stat->st_size = st.size;
+    stat->st_mode = func_00001CD8(st.attr);
+    free_heap(heap, path);
+    return 0;
+fail:
+    free_heap(heap, path);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/fatmsmod", df_getstat);
 #endif
 

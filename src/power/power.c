@@ -405,7 +405,26 @@ INCLUDE_ASM("nonmatchings/power", _scePowerOffThread);
 INCLUDE_ASM("nonmatchings/power", func_00000C38);
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 282
+#if FW_VERSION >= 152 && FW_VERSION < 271
+s32 func_00000D20(u16 val) {
+    u8 param[8];
+    s32 ret;
+
+    ret = sceSysconReceiveSetParam(param);
+    if (ret < 0) {
+        return ret;
+    }
+    param[0] = val;
+    param[1] = val >> 8;
+    ret = sceSysconSendSetParam(param);
+    if (ret >= 0) {
+        return 0;
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/power", func_00000D20);
 #endif
 

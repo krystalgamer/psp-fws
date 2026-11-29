@@ -178,6 +178,30 @@ struct PhText {
 };
 #endif
 
+#if FW_VERSION == 100
+extern M2C_UNK D_0000C08C;
+#endif
+#if FW_VERSION == 100
+extern M2C_UNK D_0000C09C;
+#endif
+#if FW_VERSION == 100
+extern M2C_UNK D_0000C138;
+#endif
+#if FW_VERSION == 100
+extern M2C_UNK D_0000C148;
+#endif
+#if FW_VERSION == 100
+extern M2C_UNK D_0000C15C;
+#endif
+#if FW_VERSION == 100
+extern M2C_UNK D_0000C170;
+#endif
+#if FW_VERSION == 100
+extern M2C_UNK D_0000C188;
+#endif
+#if FW_VERSION == 100
+extern M2C_UNK D_0000C1A0;
+#endif
 extern M2C_UNK D_0000CAA8;
 extern M2C_UNK D_0000CAAC;
 extern s32 D_0000D384;
@@ -197,16 +221,37 @@ extern s32 D_0000F168;
 extern s8 D_0000F2A0;
 extern s8 D_0000F2A8;
 extern s8 D_0000F2A9;
+#if FW_VERSION == 100
+extern s32 D_0000F2AC;
+#endif
 extern s32 D_0000F360;
 extern M2C_UNK D_0000F364;
 extern s32 D_0000F390;
 extern s32 D_0000F394;
 extern M2C_UNK D_00010920;
 extern func_ptr D_00011560[];
+#if FW_VERSION == 100
+extern M2C_UNK D_000118C0;
+#endif
 extern M2C_UNK D_000118CC;
+#if FW_VERSION == 100
+extern s32 D_000118F4;
+#endif
+#if FW_VERSION == 100
+extern s32 D_00011908;
+#endif
+#if FW_VERSION == 100
+extern s32 D_00011914;
+#endif
+#if FW_VERSION == 100
+extern s32 D_00011920;
+#endif
 extern M2C_UNK D_00011ABC;
 extern M2C_UNK D_00011AC4;
 extern M2C_UNK D_00011AD0;
+#if FW_VERSION == 100
+extern M2C_UNK D_00011F64;
+#endif
 extern M2C_UNK D_000120FC;
 extern M2C_UNK D_00012220;
 extern M2C_UNK D_00012228;
@@ -257,7 +302,37 @@ extern M2C_UNK func_0000085C;
 
 M2C_UNK RebootLock_Lock(...);
 M2C_UNK RebootLock_Unlock(...);
+#if FW_VERSION == 100
+M2C_UNK _ZN3paf4View12PageActivateEPKc(s32, M2C_UNK *);
+#endif
 M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(void *, M2C_UNK);
+#if FW_VERSION == 100
+M2C_UNK _ZN3paf4View8PageOpenEPKcii(s32, M2C_UNK *, M2C_UNK, M2C_UNK);
+#endif
+#if FW_VERSION == 100
+M2C_UNK _ZN3paf4View9PlaySoundEPKc(s32, M2C_UNK *);
+#endif
+#if FW_VERSION == 100
+s32 _ZN3paf8PhAppear12ShadowRenderEv();
+#endif
+#if FW_VERSION == 100
+M2C_UNK _ZN3paf8PhWidget13UpdateCamerasEv(void *);
+#endif
+#if FW_VERSION == 100
+M2C_UNK _ZN3paf9PhSRender8SetStyleEii(s32, M2C_UNK, s32);
+#endif
+#if FW_VERSION == 100
+s32 _ZN3vsh14GetString_BackE6Locale(M2C_UNK);
+#endif
+#if FW_VERSION == 100
+M2C_UNK _ZN3vsh25ShowButtonNavigation_BackEb(M2C_UNK);
+#endif
+#if FW_VERSION == 100
+M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
+#endif
+#if FW_VERSION == 100
+void *_ZNK3paf4View10FindWidgetEPKc(s32, M2C_UNK *);
+#endif
 M2C_UNK func_00000000(...);
 void func_00000330(void);
 s32 func_00000338(void *arg0, s32 arg1);
@@ -270,8 +345,14 @@ void func_00000468(s32 arg0);
 s32 func_00000A98(s32);
 void func_000010D8(void);
 void func_00001188(void);
+#if FW_VERSION == 100
+s32 func_00001194(void);
+#endif
 s32 func_00001244(void);
 s32 func_000012F4(void);
+#if FW_VERSION == 100
+void func_000017EC(void);
+#endif
 s32 func_0000192C(s32, s32);
 void func_00001B18(s32 arg0);
 void func_00001B34(void);
@@ -279,6 +360,9 @@ void func_00001B64(void);
 void func_00001B74(s32 arg0);
 void func_00001BC0(void);
 void func_00002F9C(void);
+#if FW_VERSION == 100
+void func_0000338C(void);
+#endif
 void func_000035CC(void);
 void func_00004044(void);
 void func_000040E8(s32 arg0, s32 arg1);
@@ -299,6 +383,9 @@ s32 func_00005244(s32, s32);
 void func_00005364(void);
 void func_0000536C(void);
 void func_0000538C(void);
+#if FW_VERSION == 100
+s32 func_000053DC(s32);
+#endif
 void func_000053E8(void);
 void func_0000545C(s32 *arg0, s32 arg1);
 void func_0000547C(s32 *arg0, s32 *arg1);

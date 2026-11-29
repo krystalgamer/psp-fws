@@ -45,8 +45,29 @@ Class_0019D328::~Class_0019D328() {
 }
 #endif
 
-#if FW_VERSION < 270
+#if FW_VERSION >= 150 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C2D68);
+#endif
+
+#if FW_VERSION == 100
+void func_000C2D68(void *arg0) {
+    s32 temp_a4;
+    s32 temp_v0;
+
+    temp_a4 = M2C_FIELD(arg0, s32 *, 0x60);
+    if ((temp_a4 != 0) && ((u32) M2C_FIELD(arg0, u32 *, 8) < 4U)) {
+        if (D_0013BA10 == 0) {
+            sceGuDispBuffer(M2C_FIELD(arg0, s32 *, 0x18), M2C_FIELD(arg0, s32 *, 0x1C), temp_a4 + (M2C_FIELD(arg0, s32 *, 0x40) * M2C_FIELD(arg0, s32 *, 0x4C)) + 0xFC000000, (s32) (M2C_FIELD(arg0, s32 *, 0x44) * 8) >> M2C_FIELD(arg0, s32 *, 0xC));
+            temp_v0 = M2C_FIELD(arg0, s32 *, 0x78);
+            if (temp_v0 == 0) {
+
+            } else {
+                sceDisplaySetFrameBuf(temp_v0, 0x200, 3, 1);
+            }
+            D_0013BA10 = 1;
+        }
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 270

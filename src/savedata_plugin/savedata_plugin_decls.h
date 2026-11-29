@@ -888,6 +888,9 @@ void _ZN16Class_00022B58_2D1Ev(M2C_UNK **arg0);
 M2C_UNK _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(M2C_UNK *, s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
 void _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_(s32 *arg0, s32 arg1);
 M2C_UNK _ZNK3paf4View10GetTextureEPKc(s32 *, s32, const char *);
+#if FW_VERSION == 100
+void *_ZNK3paf4View8PageRootEPKc(s32, s8 *);
+#endif
 M2C_UNK _ZdaPv(s32);
 M2C_UNK func_00000000(...);
 void func_0000015C_v100(void);
@@ -1003,6 +1006,9 @@ void func_0000763C(struct Unk_func_0000763C_0 *arg0);
 void func_0000767C(s32 arg0);
 s32 func_00007688(void);
 void func_00007798(s32 arg0, void *arg1);
+#if FW_VERSION == 100
+void func_00007900(s32 arg0, void *arg1);
+#endif
 void func_00007984(void *arg0, void *arg1);
 void func_000081E4(void *arg0);
 void func_000086E8(void);
@@ -1368,6 +1374,9 @@ s32 func_0001FA38(s32, s32);
 s32 func_0001FDE8(s32, s32);
 void func_00020510(void);
 M2C_UNK func_00020B3C(...);
+#if FW_VERSION == 100
+s32 module_start(s32 arg0, s32 *arg1);
+#endif
 s32 module_stop(void);
 s32 sceIoClose(s32);
 s32 sceIoOpen(void *, s32, s32);

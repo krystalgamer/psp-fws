@@ -10,13 +10,21 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000024);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000000AC);
 
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/savedata_plugin", module_start);
+#else
+s32 module_start(s32 arg0, s32 *arg1) {
+    func_00000000();
+    func_00000348(*arg1);
+    return 0;
+}
+#endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_plugin", module_stop);
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
+#if FW_VERSION == 100 || (FW_VERSION >= 201 && FW_VERSION < 282)
 s32 module_stop(void) {
     func_0001F998();
     return 0;
@@ -2724,8 +2732,23 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_000077F8);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00008C2C);
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00007900);
+#endif
+
+#if FW_VERSION == 100
+void func_00007900(s32 arg0, void *arg1) {
+    void **temp_a0;
+    void *temp_v0;
+
+    if ((arg1 != NULL) && (func_00010260(M2C_FIELD(arg1, s32 *, 0x2C)), temp_a0 = M2C_FIELD(arg1, void ***, 0x1C), temp_v0 = _ZNK3paf4View8PageRootEPKc(M2C_FIELD(*temp_a0, s32 (**)(void **), 0x24)(temp_a0), &D_000221AC), (temp_v0 != NULL))) {
+        if (arg0 == 0) {
+            func_00007984(temp_v0, arg1);
+        } else {
+            func_00008DC4((s32) temp_v0, (s32) arg1);
+        }
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282

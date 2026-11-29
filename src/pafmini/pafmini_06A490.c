@@ -964,7 +964,9 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008B25C);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008B27C);
+void func_0008B27C(s32 arg0, s32 arg1, s32 arg2) {
+    func_000550F4(arg0 + 0x20, arg1);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -974,7 +976,9 @@ void func_0008B27C(s32 arg0, s32 arg1, s32 arg2) {
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008B298);
+void func_0008B298(s32 arg0, s32 arg1, float arg2) {
+    func_00055204(arg0 + 0x20, arg1);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -990,7 +994,9 @@ void func_0008B2B4(s32 arg0, s32 arg1, void* arg2) {
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008B2D0);
+void func_0008B2D0(s32 arg0, s32 arg1, bool*arg2) {
+    func_000553F0(arg0 + 0x20, arg1);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -1000,7 +1006,9 @@ void func_0008B2D0(s32 arg0, s32 arg1, bool* arg2) {
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008B2EC);
+void func_0008B2EC(s32 arg0, s32 arg1, s32 arg2) {
+    func_0005537C(arg0 + 0x20, arg1);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -1010,7 +1018,9 @@ void func_0008B2EC(s32 arg0, s32 arg1, s32 arg2) {
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008B308);
+void func_0008B308(s32 arg0, s32 arg1, float*arg2) {
+    func_00055438(arg0 + 0x20, arg1);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

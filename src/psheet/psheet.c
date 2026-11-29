@@ -179,13 +179,7 @@ s32 func_0000217C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     }
     return var_v1;
 }
-#endif
-
-#if FW_VERSION == 271
-INCLUDE_ASM("nonmatchings/psheet", func_0000217C);
-#endif
-
-#if FW_VERSION == 340
+#else
 s32 func_0000217C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 var_v0;
     s32 var_v1;

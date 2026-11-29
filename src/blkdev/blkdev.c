@@ -64,7 +64,29 @@ s32 sceBLKInit(void) {
 #endif
 
 #if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/blkdev", sceBLKInit);
+s32 sceBLKInit(void) {
+    s32 i;
+    s32 ret;
+
+    for (i = 0; i < 16; i++)
+        D_00001000[i] = 0;
+    ret = sceKernelCreateSema("SceBlkDev", 1, 1, 1, NULL);
+    if (ret < 0)
+        return ret;
+    D_00000F10 = ret;
+    ret = sceKernelCreateHeap(1, 0xB00, 1, "SceBlkDev");
+    if (ret < 0) {
+        sceKernelDeleteSema(D_00000F10);
+        return ret;
+    }
+    D_00000F00 = ret;
+    D_00000F20 = 0;
+    D_00000F30 = 0;
+    ret = sceBLKRegister("Null", 0, 0, 0, D_00000F40);
+    if (ret != 0)
+        sceKernelDeleteHeap(D_00000F00);
+    return ret;
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/blkdev", sceBLKRegister);
@@ -228,9 +250,7 @@ s32 sceBLKInvalidateDeviceName(const char *name) {
     sceKernelSignalSema(D_00000F10, 1);
     return 0x80213003;
 }
-#endif
-
-#if FW_VERSION >= 201
+#else
 s32 sceBLKInvalidateDeviceName(const char *name) {
     s32 i;
     if (name == NULL)

@@ -52,7 +52,8 @@ def compiled_reloc_syms(c_text, comp, opt):
                        capture_output=True)
         elf = ELFFile(open(o, "rb"))
         symtab = elf.get_section_by_name(".symtab")
-        text = elf.get_section_by_name(".text").data()
+        tsec = AD.text_sec(elf, os.environ.get("AD_FUNC"))
+        text = elf.get_section_by_name(tsec).data()
         flo, fhi = AD.func_range(elf, os.environ.get("AD_FUNC"))
         fhi = len(text) if fhi is None else fhi
         out, strs, hi, calls, addend, consts = [], {}, {}, [], {}, {}
@@ -66,12 +67,12 @@ def compiled_reloc_syms(c_text, comp, opt):
                 for rel in sec.iter_relocations():
                     sym = symtab.get_symbol(rel["r_info_sym"])
                     if rel["r_info_type"] == 2 and sym["st_shndx"] not in ("SHN_UNDEF", "SHN_ABS") \
-                            and elf.get_section(sym["st_shndx"]).name == ".text":
+                            and elf.get_section(sym["st_shndx"]).name == tsec:
                         rodata_text.setdefault(tsec.name, {})[rel["r_offset"]] = \
                             sym["st_value"] + struct.unpack_from("<I", d, rel["r_offset"])[0]
         jtabs = {}
         for sec in elf.iter_sections():
-            if isinstance(sec, RelocationSection) and sec.name == ".rel.text":
+            if isinstance(sec, RelocationSection) and sec.name == ".rel" + tsec:
                 for rel in sorted(sec.iter_relocations(), key=lambda r: r["r_offset"]):
                     if not flo <= rel["r_offset"] < fhi:
                         continue

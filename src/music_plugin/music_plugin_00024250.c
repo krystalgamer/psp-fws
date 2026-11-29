@@ -219,7 +219,9 @@ void func_000266B4(void) {
     func_00026698();
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00024250", func_000266D0);
+void func_000266D0(void) {
+    func_00026698();
+}
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00024250", D_0005D7E0);
 

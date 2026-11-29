@@ -869,7 +869,10 @@ void *QueryInterruptManCB(void) {
 #endif
 
 #if FW_VERSION == 282
-INCLUDE_ASM("nonmatchings/interruptman", func_00001978);
+void func_00001978(void *ptr) {
+    if (ptr != NULL)
+        sceKernelFreeHeapMemory(g_intrInfo.heapId, ptr);
+}
 #endif
 
 #if FW_VERSION >= 282

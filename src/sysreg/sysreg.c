@@ -1523,7 +1523,7 @@ INCLUDE_ASM("nonmatchings/sysreg", sceSysregRequestIntr);
 #endif
 
 #if FW_VERSION == 271
-INCLUDE_RODATA("nonmatchings/sysreg", D_00002B04);
+INCLUDE_RODATA("nonmatchings/sysreg", g_pllRatio);
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282

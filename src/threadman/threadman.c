@@ -1371,9 +1371,37 @@ INCLUDE_ASM("nonmatchings/threadman", func_00001D5C);
 INCLUDE_ASM("nonmatchings/threadman", sceKernelReferCallbackStatus);
 
 INCLUDE_ASM("nonmatchings/threadman", _sceKernelReturnFromCallback);
+#endif
 
+#if FW_VERSION == 282
+void func_00002188(SceThread *thread) {
+    SceSysmemUidCB *cb = thread->unk48;
+    SceThreadCbObj *obj;
+
+    if (cb == NULL) {
+        return;
+    }
+    obj = UID_CB_TO_DATA(cb, g_threadmanInfo.uidThreadEventHandlerType, SceThreadCbObj);
+    obj->unkC--;
+    if (obj->unk10 != 0 && obj->unkC == 0) {
+        SceThreadCbObj *next = obj->next;
+
+        next->prev = obj->prev;
+        obj->prev->next = next;
+        obj->prev = obj;
+        obj->next = obj;
+        func_00000448(cb, 0);
+    }
+    thread->unk44 = 0;
+    thread->unk48 = NULL;
+}
+#endif
+
+#if FW_VERSION >= 300
 INCLUDE_ASM("nonmatchings/threadman", func_00002188);
+#endif
 
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/threadman", func_00002214);
 #endif
 
@@ -4456,7 +4484,15 @@ s32 func_0000ABD8(struct Unk_func_0000ABD8_0 *arg0) {
     return arg0->unkC;
 }
 
-INCLUDE_ASM("nonmatchings/threadman", func_0000AC00);
+s32 func_0000AC00(SceSysmemUidCB *cb, SceSysmemUidCB *type, s32 funcId, void *ap) {
+    s32 *vpl = UID_CB_TO_DATA(cb, type, s32);
+
+    if (vpl[1] > 0) {
+        sceKernelDeleteHeap(vpl[1]);
+    }
+    sceKernelCallUIDObjCommonFunction(cb, type, funcId, ap);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 300
@@ -6085,7 +6121,19 @@ s32 func_0000AA80(void) {
 #endif
 
 #if FW_VERSION >= 270 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/threadman", func_0000AA80);
+s32 func_0000AA80(void) {
+    *(volatile u32 *)0xBC60000C = 1;
+    *(volatile u32 *)0xBC600008 = 0x30;
+    *(volatile u32 *)0xBC600010 = 0;
+    __asm__ __volatile__("sync");
+    *(volatile u32 *)0xBC600000 = D_00016D00;
+    __asm__ __volatile__("sync");
+    *(volatile u32 *)0xBC600004 = g_threadmanInfo.unk438;
+    __asm__ __volatile__("sync");
+    __asm__ __volatile__("sync");
+    sceKernelEnableIntr(g_threadmanInfo.unk6E8);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -6127,7 +6175,9 @@ s32 func_0000DE94(void) {
     return 0;
 }
 #else
-INCLUDE_ASM("nonmatchings/threadman", func_0000E61C);
+void func_0000E61C(SceKernelSysClock *clock, u32 usec) {
+    u64ToSysClock(clock, func_0000C46C() + usec);
+}
 
 INCLUDE_ASM("nonmatchings/threadman", func_0000E674);
 #endif
@@ -6461,7 +6511,17 @@ INCLUDE_ASM("nonmatchings/threadman", func_0000FD74);
 
 INCLUDE_ASM("nonmatchings/threadman", deleteUIDDeferred);
 
-INCLUDE_ASM("nonmatchings/threadman", func_0000FF9C);
+void func_0000FF9C(SceThread *thread) {
+    u32 prio = thread->currentPriority;
+    SceThread *queue;
+
+    g_threadmanInfo.readyPriorityMask[prio >> 5] |= 1 << (prio & 0x1F);
+    queue = (SceThread *)&g_threadmanInfo.readyQueue[prio];
+    thread->prev = queue->prev;
+    queue->prev = thread;
+    thread->next = queue;
+    thread->prev->next = thread;
+}
 
 INCLUDE_ASM("nonmatchings/threadman", func_0000FFF4);
 
@@ -7359,7 +7419,18 @@ s32 sceKernelSetThreadmanLogHandler(SceThreadmanLogHandler handler, SceThreadman
 
 INCLUDE_ASM("nonmatchings/threadman", func_00013C4C);
 
-INCLUDE_ASM("nonmatchings/threadman", func_00013D58);
+void func_00013D58(SceThread *thread, u32 prio) {
+    SceThread *next = thread->next;
+    SceThread *prev = thread->prev;
+
+    if (next == prev) {
+        if (next != thread) {
+            g_threadmanInfo.readyPriorityMask[prio >> 5] &= ~(1 << (prio & 0x1F));
+        }
+    }
+    next->prev = prev;
+    thread->prev->next = next;
+}
 
 INCLUDE_ASM("nonmatchings/threadman", func_00013DB0);
 #endif

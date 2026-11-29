@@ -140,9 +140,12 @@ extern char D_000046F0[];
 extern char D_0000472C[];
 extern char D_00004758[];
 extern char D_00004780[];
+extern s32 D_00004D50;
 #if FW_VERSION == 270
 extern SceIoDeviceList *D_00004E40;
 #endif
+extern SceIoAlias *D_00004E44;
+extern SceIoIob D_00004E48_v151[64];
 extern s32 D_00004E4C;
 extern char D_00005118[];
 extern char D_00005130[];
@@ -233,6 +236,7 @@ void func_00002FA4(void);
 void func_0000339C(s32 *arg0);
 s32 func_000033DC(void);
 s32 func_0000396C(SceIoIob *iob, s32 cmd);
+s32 func_00003A6C(SceIoIob *iob);
 void func_00003D68(void);
 s32 func_0000467C(void);
 u32 func_00004690(s32 arg0, void *arg1, u32 arg2);

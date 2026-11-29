@@ -945,9 +945,7 @@ void udp_notify(void *arg0, s16 arg1) {
         sowakeup((s32) var_a2, (s32) (var_a2 + 0x6C));
     }
 }
-#endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
 s32 tcp_reass(struct tcpcb *tp, struct tcphdr *th, struct mbuf *m, s32 *tlen)
 {
 	struct ipqent *p, *q, *nq, *tiqe = NULL;
@@ -1121,169 +1119,6 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_udp", func_0001C764);
 #endif
 
 #if FW_VERSION < 151
-s32 tcp_reass(struct tcpcb *tp, struct tcphdr *th, struct mbuf *m, s32 *tlen)
-{
-	struct ipqent *p, *q, *nq, *tiqe = NULL;
-	struct socket *so = NULL;
-	int pkt_flags;
-	tcp_seq pkt_seq;
-	unsigned pkt_len;
-	unsigned long rcvpartdupbyte = 0;
-	unsigned long rcvoobyte;
-
-	if (tp->t_inpcb)
-		so = tp->t_inpcb->inp_socket;
-
-
-	if (th == 0)
-		goto present;
-
-	rcvoobyte = *tlen;
-
-	pkt_seq = th->th_seq;
-	pkt_len = *tlen;
-	pkt_flags = th->th_flags;
-
-	for (p = NULL, q = tp->segq; q != NULL; q = nq) {
-		nq = q->ipqe_q.le_next;
-
-		if (q->ipqe_seq + q->ipqe_len == pkt_seq) {
-			pkt_len += q->ipqe_len;
-			pkt_flags |= q->ipqe_flags;
-			pkt_seq = q->ipqe_seq;
-			sceNetMCat(q->ipqe_m, m);
-			m = q->ipqe_m;
-			goto free_ipqe;
-		}
-
-		if (SEQ_LT(q->ipqe_seq + q->ipqe_len, pkt_seq)) {
-			p = q;
-			continue;
-		}
-
-		if (SEQ_GT(q->ipqe_seq, pkt_seq + pkt_len))
-			break;
-
-		if (SEQ_LEQ(q->ipqe_seq, pkt_seq) &&
-		    SEQ_GEQ(q->ipqe_seq + q->ipqe_len, pkt_seq + pkt_len)) {
-			tcp_stat.tcps_rcvduppack++;
-			tcp_stat.tcps_rcvdupbyte += pkt_len;
-			sceNetMFreem(m);
-			if (tiqe != NULL)
-				sceNetFreeInternal(tiqe);
-			return (0);
-		}
-
-		if (SEQ_GEQ(q->ipqe_seq, pkt_seq) &&
-		    SEQ_LEQ(q->ipqe_seq + q->ipqe_len, pkt_seq + pkt_len)) {
-			rcvpartdupbyte += q->ipqe_len;
-			sceNetMFreem(q->ipqe_m);
-			goto free_ipqe;
-		}
-
-		if (SEQ_LT(q->ipqe_seq, pkt_seq)
-		    && SEQ_GT(q->ipqe_seq + q->ipqe_len, pkt_seq))  {
-			int overlap = q->ipqe_seq + q->ipqe_len - pkt_seq;
-			sceNetMAdj(m, overlap);
-			rcvpartdupbyte += overlap;
-			sceNetMCat(q->ipqe_m, m);
-			m = q->ipqe_m;
-			pkt_seq = q->ipqe_seq;
-			pkt_len += q->ipqe_len - overlap;
-			rcvoobyte -= overlap;
-			goto free_ipqe;
-		}
-
-		if (SEQ_GT(q->ipqe_seq, pkt_seq)
-		    && SEQ_LT(q->ipqe_seq, pkt_seq + pkt_len))  {
-			int overlap = pkt_seq + pkt_len - q->ipqe_seq;
-			sceNetMAdj(m, -overlap);
-			pkt_len -= overlap;
-			rcvpartdupbyte += overlap;
-			rcvoobyte -= overlap;
-		}
-
-		if (q->ipqe_seq == pkt_seq + pkt_len) {
-			pkt_len += q->ipqe_len;
-			pkt_flags |= q->ipqe_flags;
-			sceNetMCat(m, q->ipqe_m);
-			LIST_REMOVE(q, ipqe_q);
-			LIST_REMOVE(q, ipqe_timeq);
-			if (tiqe == NULL) {
-			    tiqe = q;
-			} else {
-			    sceNetFreeInternal(q);
-			}
-			break;
-		}
-
-		if (SEQ_LEQ(q->ipqe_seq, pkt_seq))
-			p = q;
-
-		continue;
-
-	  free_ipqe:
-		LIST_REMOVE(q, ipqe_q);
-		LIST_REMOVE(q, ipqe_timeq);
-		if (tiqe == NULL) {
-		    tiqe = q;
-		} else {
-		    sceNetFreeInternal(q);
-		}
-	}
-
-	if (tiqe == NULL) {
-		tiqe = sceNetMallocInternal(sizeof(struct ipqent));
-		if (tiqe == NULL) {
-			tcp_stat.tcps_rcvmemdrop++;
-			sceNetMFreem(m);
-			return (0);
-		}
-	}
-
-	tcp_stat.tcps_rcvoopack++;
-	tcp_stat.tcps_rcvoobyte += rcvoobyte;
-	if (rcvpartdupbyte) {
-	    tcp_stat.tcps_rcvpartduppack++;
-	    tcp_stat.tcps_rcvpartdupbyte += rcvpartdupbyte;
-	}
-
-	tiqe->ipqe_m = m;
-	tiqe->ipqe_seq = pkt_seq;
-	tiqe->ipqe_len = pkt_len;
-	tiqe->ipqe_flags = pkt_flags;
-	if (p == NULL) {
-		LIST_INSERT_HEAD((struct ipqehead *)&tp->segq, tiqe, ipqe_q);
-	} else {
-		LIST_INSERT_AFTER(p, tiqe, ipqe_q);
-	}
-
-	LIST_INSERT_HEAD((struct ipqehead *)&tp->timeq, tiqe, ipqe_timeq);
-
-present:
-
-	if (TCPS_HAVEESTABLISHED(tp->t_state) == 0)
-		return (0);
-	q = tp->segq;
-	if (q == NULL || q->ipqe_seq != tp->rcv_nxt)
-		return (0);
-	if (tp->t_state == TCPS_SYN_RECEIVED && q->ipqe_len)
-		return (0);
-
-	tp->rcv_nxt += q->ipqe_len;
-	pkt_flags = q->ipqe_flags & TH_FIN;
-
-	LIST_REMOVE(q, ipqe_q);
-	LIST_REMOVE(q, ipqe_timeq);
-	if (so->so_state & SS_CANTRCVMORE)
-		sceNetMFreem(q->ipqe_m);
-	else
-		sbappend(&so->so_rcv, q->ipqe_m);
-	sceNetFreeInternal(q);
-	sorwakeup(so);
-	return (pkt_flags);
-}
-
 INCLUDE_ASM("nonmatchings/pspnet_inet_udp", func_0001D85C);
 #endif
 
@@ -1724,7 +1559,6 @@ void tcp_xmit_timer(struct tcpcb *tp, s16 rtt)
 	tp->t_softerror = 0;
 }
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
 s32 tcp_newreno(struct tcpcb *tp, struct tcphdr *th)
 {
 	tcp_seq onxt = tp->snd_nxt;
@@ -1744,32 +1578,9 @@ s32 tcp_newreno(struct tcpcb *tp, struct tcphdr *th)
 	}
 	return 0;
 }
-#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_inet_udp", func_0001F674);
-#endif
-
-#if FW_VERSION < 151
-s32 tcp_newreno(struct tcpcb *tp, struct tcphdr *th)
-{
-	tcp_seq onxt = tp->snd_nxt;
-	unsigned long ocwnd = tp->snd_cwnd;
-
-	if (SEQ_LT(th->th_ack, tp->snd_recover)) {
-		TCP_TIMER_DISARM(tp, TCPT_REXMT);
-		tp->t_rtt = 0;
-		tp->snd_nxt = th->th_ack;
-		tp->snd_cwnd = tp->t_segsz + (th->th_ack - tp->snd_una);
-		(void) tcp_output(tp);
-		tp->snd_cwnd = ocwnd;
-		if (SEQ_GT(onxt, tp->snd_nxt))
-			tp->snd_nxt = onxt;
-		tp->snd_cwnd -= (th->th_ack - tp->snd_una - tp->t_segsz);
-		return 1;
-	}
-	return 0;
-}
 #endif
 
 #if FW_VERSION < 201
@@ -1834,26 +1645,6 @@ void syn_cache_insert(struct syn_cache *sc, struct tcpcb *tp)
 #endif
 
 #if FW_VERSION >= 282
-s32 tcp_newreno(struct tcpcb *tp, struct tcphdr *th)
-{
-	tcp_seq onxt = tp->snd_nxt;
-	unsigned long ocwnd = tp->snd_cwnd;
-
-	if (SEQ_LT(th->th_ack, tp->snd_recover)) {
-		TCP_TIMER_DISARM(tp, TCPT_REXMT);
-		tp->t_rtt = 0;
-		tp->snd_nxt = th->th_ack;
-		tp->snd_cwnd = tp->t_segsz + (th->th_ack - tp->snd_una);
-		(void) tcp_output(tp);
-		tp->snd_cwnd = ocwnd;
-		if (SEQ_GT(onxt, tp->snd_nxt))
-			tp->snd_nxt = onxt;
-		tp->snd_cwnd -= (th->th_ack - tp->snd_una - tp->t_segsz);
-		return 1;
-	}
-	return 0;
-}
-
 INCLUDE_ASM("nonmatchings/pspnet_inet_udp", func_0001F5A0);
 #endif
 
@@ -2090,8 +1881,441 @@ abort:
 	tcp_stat.tcps_sc_aborted++;
 	return ((struct socket *)(-1));
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_inet_udp", syn_cache_get);
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
+struct socket *syn_cache_get(struct sockaddr *src, struct sockaddr *dst, struct tcphdr *th, u32 hlen, u32 tlen, struct socket *so, struct mbuf *m)
+{
+	struct syn_cache *sc;
+	struct syn_cache_head *scp;
+	struct inpcb *inp = NULL;
+	struct tcpcb *tp = 0;
+	struct mbuf *am;
+	int s;
+	struct socket *oso;
+
+	s = _sce_pspnet_spllock();
+	if ((sc = syn_cache_lookup(src, dst, &scp)) == NULL) {
+		_sce_pspnet_splunlock(s);
+		return (NULL);
+	}
+
+	if ((th->th_ack != sc->sc_iss + 1) ||
+	    SEQ_LEQ(th->th_seq, sc->sc_irs) ||
+	    SEQ_GT(th->th_seq, sc->sc_irs + 1 + sc->sc_win)) {
+		(void) syn_cache_respond(sc, m);
+		_sce_pspnet_splunlock(s);
+		return ((struct socket *)(-1));
+	}
+
+	SYN_CACHE_RM(sc);
+	_sce_pspnet_splunlock(s);
+
+    {
+	struct inpcb *parentinpcb;
+
+	parentinpcb = (struct inpcb *)so->so_pcb;
+
+	oso = so;
+	so = sonewconn1(so, SS_ISCONNECTED);
+	if (so == NULL)
+		goto resetandabort;
+
+	switch (so->so_proto->pr_domain->dom_family) {
+	case AF_INET:
+		inp = (struct inpcb *)so->so_pcb;
+		break;
+	}
+    }
+	switch (src->sa_family) {
+	case AF_INET:
+		if (inp) {
+			inp->inp_laddr = ((struct sockaddr_in *)dst)->sin_addr;
+			inp->inp_lport = ((struct sockaddr_in *)dst)->sin_port;
+			inp->inp_options = ip_srcroute();
+			in_pcbstate(inp, INP_BOUND);
+			if (inp->inp_options == NULL) {
+				inp->inp_options = sc->sc_ipopts;
+				sc->sc_ipopts = NULL;
+			}
+		}
+		break;
+	}
+
+	if (inp)
+		inp->inp_route = sc->sc_route4;
+	sc->sc_route4.ro_rt = NULL;
+
+	am = sceNetMGet(M_DONTWAIT, MT_SONAME);
+	if (am == NULL)
+		goto resetandabort;
+	am->m_len = src->sa_len;
+	sceNetBcopy(src, mtod(am, char *), src->sa_len);
+	if (inp) {
+		if (in_pcbconnect(inp, am)) {
+			(void) sceNetMFree(am);
+			goto resetandabort;
+		}
+	}
+	else {
+		(void) sceNetMFree(am);
+		goto resetandabort;
+	}
+	(void) sceNetMFree(am);
+
+	if (inp)
+		tp = (struct tcpcb *)inp->inp_ppcb;
+	else
+		tp = NULL;
+	if (sc->sc_request_r_scale != 15) {
+		tp->requested_s_scale = sc->sc_requested_s_scale;
+		tp->request_r_scale = sc->sc_request_r_scale;
+		tp->snd_scale = sc->sc_requested_s_scale;
+		tp->rcv_scale = sc->sc_request_r_scale;
+		tp->t_flags |= TF_RCVD_SCALE;
+	}
+	if (sc->sc_flags & SCF_TIMESTAMP)
+		tp->t_flags |= TF_RCVD_TSTMP;
+
+	tp->t_template = tcp_template(tp);
+	if (tp->t_template == 0) {
+		tp = tcp_drop(tp, ENOBUFS);
+		so = NULL;
+		sceNetMFreem(m);
+		goto abort;
+	}
+
+	tp->iss = sc->sc_iss;
+	tp->irs = sc->sc_irs;
+	tcp_sendseqinit(tp);
+	tcp_rcvseqinit(tp);
+	tp->t_state = TCPS_SYN_RECEIVED;
+	TCP_TIMER_ARM(tp, TCPT_KEEP, TCPTV_KEEP_INIT);
+	tcp_stat.tcps_accepts++;
+
+	tp->t_ourmss = sc->sc_ourmaxseg;
+	tcp_mss_from_peer(tp, sc->sc_peermaxseg);
+
+	if (sc->sc_rxtshift)
+		tp->snd_cwnd = tp->t_peermss;
+	else
+		tp->snd_cwnd = TCP_INITIAL_WINDOW(tcp_init_win, tp->t_peermss);
+
+	tcp_rmx_rtt(tp);
+	tp->snd_wl1 = sc->sc_irs;
+	tp->rcv_up = sc->sc_irs + 1;
+
+	tp->snd_up = tp->snd_una;
+	tp->snd_max = tp->snd_nxt = tp->iss+1;
+	TCP_TIMER_ARM(tp, TCPT_REXMT, tp->t_rxtcur);
+	if (sc->sc_win > 0 && SEQ_GT(tp->rcv_nxt + sc->sc_win, tp->rcv_adv))
+		tp->rcv_adv = tp->rcv_nxt + sc->sc_win;
+	tp->last_ack_sent = tp->rcv_nxt;
+
+	tcp_stat.tcps_sc_completed++;
+	SYN_CACHE_PUT(sc);
+	return (so);
+
+resetandabort:
+	(void) tcp_respond(NULL, m, m, th,
+			   th->th_seq + tlen, (tcp_seq)0, TH_RST|TH_ACK);
+abort:
+	if (so != NULL)
+		(void) soabort(so);
+	SYN_CACHE_PUT(sc);
+	tcp_stat.tcps_sc_aborted++;
+	return ((struct socket *)(-1));
+}
+#endif
+
+#if FW_VERSION == 271
+struct socket *syn_cache_get(struct sockaddr *src, struct sockaddr *dst, struct tcphdr *th, u32 hlen, u32 tlen, struct socket *so, struct mbuf *m)
+{
+	struct syn_cache *sc;
+	struct syn_cache_head *scp;
+	struct inpcb *inp = NULL;
+	struct tcpcb *tp = 0;
+	struct mbuf *am;
+	int s;
+	struct socket *oso;
+
+	s = _sce_pspnet_spllock();
+	if ((sc = syn_cache_lookup(src, dst, &scp)) == NULL) {
+		_sce_pspnet_splunlock(s);
+		return (NULL);
+	}
+
+	if ((th->th_ack != sc->sc_iss + 1) ||
+	    SEQ_LEQ(th->th_seq, sc->sc_irs) ||
+	    SEQ_GT(th->th_seq, sc->sc_irs + 1 + sc->sc_win)) {
+		(void) syn_cache_respond(sc, m);
+		_sce_pspnet_splunlock(s);
+		return ((struct socket *)(-1));
+	}
+
+	SYN_CACHE_RM(sc);
+	_sce_pspnet_splunlock(s);
+
+    {
+	struct inpcb *parentinpcb;
+
+	parentinpcb = (struct inpcb *)so->so_pcb;
+
+	oso = so;
+	so = sonewconn1(so, SS_ISCONNECTED);
+	if (so == NULL)
+		goto resetandabort;
+
+	switch (so->so_proto->pr_domain->dom_family) {
+	case AF_INET:
+		inp = (struct inpcb *)so->so_pcb;
+		break;
+	}
+    }
+	switch (src->sa_family) {
+	case AF_INET:
+		if (inp) {
+			inp->inp_laddr = ((struct sockaddr_in *)dst)->sin_addr;
+			inp->inp_lport = ((struct sockaddr_in *)dst)->sin_port;
+			inp->inp_options = func_00016830();
+			in_pcbstate(inp, INP_BOUND);
+			if (inp->inp_options == NULL) {
+				inp->inp_options = sc->sc_ipopts;
+				sc->sc_ipopts = NULL;
+			}
+		}
+		break;
+	}
+
+	if (inp)
+		inp->inp_route = sc->sc_route4;
+	sc->sc_route4.ro_rt = NULL;
+
+	am = sceNetMGet(M_DONTWAIT, MT_SONAME);
+	if (am == NULL)
+		goto resetandabort;
+	am->m_len = src->sa_len;
+	sceNetBcopy(src, mtod(am, char *), src->sa_len);
+	if (inp) {
+		if (in_pcbconnect(inp, am)) {
+			(void) sceNetMFree(am);
+			goto resetandabort;
+		}
+	}
+	else {
+		(void) sceNetMFree(am);
+		goto resetandabort;
+	}
+	(void) sceNetMFree(am);
+
+	if (inp)
+		tp = (struct tcpcb *)inp->inp_ppcb;
+	else
+		tp = NULL;
+	if (sc->sc_request_r_scale != 15) {
+		tp->requested_s_scale = sc->sc_requested_s_scale;
+		tp->request_r_scale = sc->sc_request_r_scale;
+		tp->snd_scale = sc->sc_requested_s_scale;
+		tp->rcv_scale = sc->sc_request_r_scale;
+		tp->t_flags |= TF_RCVD_SCALE;
+	}
+	if (sc->sc_flags & SCF_TIMESTAMP)
+		tp->t_flags |= TF_RCVD_TSTMP;
+
+	tp->t_template = tcp_template(tp);
+	if (tp->t_template == 0) {
+		tp = tcp_drop(tp, ENOBUFS);
+		so = NULL;
+		sceNetMFreem(m);
+		goto abort;
+	}
+
+	tp->iss = sc->sc_iss;
+	tp->irs = sc->sc_irs;
+	tcp_sendseqinit(tp);
+	tcp_rcvseqinit(tp);
+	tp->t_state = TCPS_SYN_RECEIVED;
+	TCP_TIMER_ARM(tp, TCPT_KEEP, TCPTV_KEEP_INIT);
+	tcp_stat.tcps_accepts++;
+
+	tp->t_ourmss = sc->sc_ourmaxseg;
+	tcp_mss_from_peer(tp, sc->sc_peermaxseg);
+
+	if (sc->sc_rxtshift)
+		tp->snd_cwnd = tp->t_peermss;
+	else
+		tp->snd_cwnd = TCP_INITIAL_WINDOW(tcp_init_win, tp->t_peermss);
+
+	tcp_rmx_rtt(tp);
+	tp->snd_wl1 = sc->sc_irs;
+	tp->rcv_up = sc->sc_irs + 1;
+
+	tp->snd_up = tp->snd_una;
+	tp->snd_max = tp->snd_nxt = tp->iss+1;
+	TCP_TIMER_ARM(tp, TCPT_REXMT, tp->t_rxtcur);
+	if (sc->sc_win > 0 && SEQ_GT(tp->rcv_nxt + sc->sc_win, tp->rcv_adv))
+		tp->rcv_adv = tp->rcv_nxt + sc->sc_win;
+	tp->last_ack_sent = tp->rcv_nxt;
+
+	tcp_stat.tcps_sc_completed++;
+	SYN_CACHE_PUT(sc);
+	return (so);
+
+resetandabort:
+	(void) tcp_respond(NULL, m, m, th,
+			   th->th_seq + tlen, (tcp_seq)0, TH_RST|TH_ACK);
+abort:
+	if (so != NULL)
+		(void) soabort(so);
+	SYN_CACHE_PUT(sc);
+	tcp_stat.tcps_sc_aborted++;
+	return ((struct socket *)(-1));
+}
+#endif
+
+#if FW_VERSION >= 282
+struct socket *syn_cache_get(struct sockaddr *src, struct sockaddr *dst, struct tcphdr *th, u32 hlen, u32 tlen, struct socket *so, struct mbuf *m)
+{
+	struct syn_cache *sc;
+	struct syn_cache_head *scp;
+	struct inpcb *inp = NULL;
+	struct tcpcb *tp = 0;
+	struct mbuf *am;
+	int s;
+	struct socket *oso;
+
+	s = _sce_pspnet_spllock();
+	if ((sc = syn_cache_lookup(src, dst, &scp)) == NULL) {
+		_sce_pspnet_splunlock(s);
+		return (NULL);
+	}
+
+	if ((th->th_ack != sc->sc_iss + 1) ||
+	    SEQ_LEQ(th->th_seq, sc->sc_irs) ||
+	    SEQ_GT(th->th_seq, sc->sc_irs + 1 + sc->sc_win)) {
+		(void) syn_cache_respond(sc, m);
+		_sce_pspnet_splunlock(s);
+		return ((struct socket *)(-1));
+	}
+
+	SYN_CACHE_RM(sc);
+	_sce_pspnet_splunlock(s);
+
+    {
+	struct inpcb *parentinpcb;
+
+	parentinpcb = (struct inpcb *)so->so_pcb;
+
+	oso = so;
+	so = sonewconn1(so, SS_ISCONNECTED);
+	if (so == NULL)
+		goto resetandabort;
+
+	switch (so->so_proto->pr_domain->dom_family) {
+	case AF_INET:
+		inp = (struct inpcb *)so->so_pcb;
+		break;
+	}
+    }
+	switch (src->sa_family) {
+	case AF_INET:
+		if (inp) {
+			inp->inp_laddr = ((struct sockaddr_in *)dst)->sin_addr;
+			inp->inp_lport = ((struct sockaddr_in *)dst)->sin_port;
+			inp->inp_options = func_00016830();
+			in_pcbstate(inp, INP_BOUND);
+			if (inp->inp_options == NULL) {
+				inp->inp_options = sc->sc_ipopts;
+				sc->sc_ipopts = NULL;
+			}
+		}
+		break;
+	}
+
+	if (inp)
+		inp->inp_route = sc->sc_route4;
+	sc->sc_route4.ro_rt = NULL;
+
+	am = sceNetMGet(M_DONTWAIT, MT_SONAME);
+	if (am == NULL)
+		goto resetandabort;
+	am->m_len = src->sa_len;
+	sceNetBcopy(src, mtod(am, char *), src->sa_len);
+	if (inp) {
+		if (func_0001358C(inp, am)) {
+			(void) sceNetMFree(am);
+			goto resetandabort;
+		}
+	}
+	else {
+		(void) sceNetMFree(am);
+		goto resetandabort;
+	}
+	(void) sceNetMFree(am);
+
+	if (inp)
+		tp = (struct tcpcb *)inp->inp_ppcb;
+	else
+		tp = NULL;
+	if (sc->sc_request_r_scale != 15) {
+		tp->requested_s_scale = sc->sc_requested_s_scale;
+		tp->request_r_scale = sc->sc_request_r_scale;
+		tp->snd_scale = sc->sc_requested_s_scale;
+		tp->rcv_scale = sc->sc_request_r_scale;
+		tp->t_flags |= TF_RCVD_SCALE;
+	}
+	if (sc->sc_flags & SCF_TIMESTAMP)
+		tp->t_flags |= TF_RCVD_TSTMP;
+
+	tp->t_template = func_00022714(tp);
+	if (tp->t_template == 0) {
+		tp = tcp_drop(tp, ENOBUFS);
+		so = NULL;
+		sceNetMFreem(m);
+		goto abort;
+	}
+
+	tp->iss = sc->sc_iss;
+	tp->irs = sc->sc_irs;
+	tcp_sendseqinit(tp);
+	tcp_rcvseqinit(tp);
+	tp->t_state = TCPS_SYN_RECEIVED;
+	TCP_TIMER_ARM(tp, TCPT_KEEP, TCPTV_KEEP_INIT);
+	tcp_stat.tcps_accepts++;
+
+	tp->t_ourmss = sc->sc_ourmaxseg;
+	tcp_mss_from_peer(tp, sc->sc_peermaxseg);
+
+	if (sc->sc_rxtshift)
+		tp->snd_cwnd = tp->t_peermss;
+	else
+		tp->snd_cwnd = TCP_INITIAL_WINDOW(tcp_init_win, tp->t_peermss);
+
+	tcp_rmx_rtt(tp);
+	tp->snd_wl1 = sc->sc_irs;
+	tp->rcv_up = sc->sc_irs + 1;
+
+	tp->snd_up = tp->snd_una;
+	tp->snd_max = tp->snd_nxt = tp->iss+1;
+	TCP_TIMER_ARM(tp, TCPT_REXMT, tp->t_rxtcur);
+	if (sc->sc_win > 0 && SEQ_GT(tp->rcv_nxt + sc->sc_win, tp->rcv_adv))
+		tp->rcv_adv = tp->rcv_nxt + sc->sc_win;
+	tp->last_ack_sent = tp->rcv_nxt;
+
+	tcp_stat.tcps_sc_completed++;
+	SYN_CACHE_PUT(sc);
+	return (so);
+
+resetandabort:
+	(void) tcp_respond(NULL, m, m, th,
+			   th->th_seq + tlen, (tcp_seq)0, TH_RST|TH_ACK);
+abort:
+	if (so != NULL)
+		(void) soabort(so);
+	SYN_CACHE_PUT(sc);
+	tcp_stat.tcps_sc_aborted++;
+	return ((struct socket *)(-1));
+}
 #endif
 
 void syn_cache_reset(struct sockaddr *src, struct sockaddr *dst, struct tcphdr *th)
@@ -2234,7 +2458,102 @@ s32 syn_cache_add(struct sockaddr *src, struct sockaddr *dst, struct tcphdr *th,
 	}
 	return (1);
 }
-#else
+#endif
+
+#if FW_VERSION == 201
+s32 syn_cache_add(struct sockaddr *src, struct sockaddr *dst, struct tcphdr *th, u32 hlen, struct socket *so, struct mbuf *m, u8 *optp, s32 optlen, struct tcp_opt_info *oi)
+{
+	struct tcpcb tb, *tp;
+	long win;
+	struct syn_cache *sc;
+	struct syn_cache_head *scp;
+	struct mbuf *ipopts;
+
+	tp = (struct tcpcb *)((struct inpcb *)so->so_pcb)->inp_ppcb;
+
+	win = sbspace(&so->so_rcv);
+	if (win > TCP_MAXWIN)
+		win = TCP_MAXWIN;
+
+	switch (src->sa_family) {
+	case AF_INET:
+
+		ipopts = ip_srcroute();
+		break;
+	default:
+		ipopts = NULL;
+	}
+
+	if (optp) {
+		tb.t_flags = D_0002C390 ? (TF_REQ_SCALE|TF_REQ_TSTMP) : 0;
+		tcp_dooptions(&tb, optp, optlen, th, oi);
+	} else
+		tb.t_flags = 0;
+
+	if ((sc = syn_cache_lookup(src, dst, &scp)) != NULL) {
+		tcp_stat.tcps_sc_dupesyn++;
+		if (ipopts) {
+
+			if (sc->sc_ipopts)
+				(void) sceNetMFree(sc->sc_ipopts);
+			sc->sc_ipopts = ipopts;
+		}
+		sc->sc_timestamp = tb.ts_recent;
+		if (syn_cache_respond(sc, m) == 0) {
+			tcp_stat.tcps_sndacks++;
+			tcp_stat.tcps_sndtotal++;
+		}
+		return (1);
+	}
+
+	sc = sceNetMallocInternal(sizeof(struct syn_cache));
+	if (sc == NULL) {
+		if (ipopts)
+			(void) sceNetMFree(ipopts);
+		return (0);
+	}
+
+	bzero(sc, sizeof(struct syn_cache));
+	sceNetBcopy(src, &sc->sc_src, src->sa_len);
+	sceNetBcopy(dst, &sc->sc_dst, dst->sa_len);
+	sc->sc_flags = 0;
+	sc->sc_ipopts = ipopts;
+	sc->sc_irs = th->th_seq;
+	sc->sc_iss = tcp_new_iss(sc, sizeof(struct syn_cache), 0);
+	sc->sc_peermaxseg = oi->maxseg;
+	sc->sc_ourmaxseg = tcp_mss_to_advertise(m->m_flags & M_PKTHDR ?
+						m->m_pkthdr.rcvif : NULL,
+						sc->sc_src.sin_family);
+	sc->sc_win = win;
+	sc->sc_timestamp = tb.ts_recent;
+	if (D_0002C390 && (tb.t_flags & TF_RCVD_TSTMP))
+		sc->sc_flags |= SCF_TIMESTAMP;
+	if ((tb.t_flags & (TF_RCVD_SCALE|TF_REQ_SCALE)) ==
+	    (TF_RCVD_SCALE|TF_REQ_SCALE)) {
+		sc->sc_requested_s_scale = tb.requested_s_scale;
+		sc->sc_request_r_scale = 0;
+		while (sc->sc_request_r_scale < TCP_MAX_WINSHIFT &&
+		    TCP_MAXWIN << sc->sc_request_r_scale <
+		    so->so_rcv.sb_hiwat)
+			sc->sc_request_r_scale++;
+	} else {
+		sc->sc_requested_s_scale = 15;
+		sc->sc_request_r_scale = 15;
+	}
+	sc->sc_tp = tp;
+	if (syn_cache_respond(sc, m) == 0) {
+		func_0001F674(sc, tp);
+		tcp_stat.tcps_sndacks++;
+		tcp_stat.tcps_sndtotal++;
+	} else {
+		SYN_CACHE_PUT(sc);
+		tcp_stat.tcps_sc_dropped++;
+	}
+	return (1);
+}
+#endif
+
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/pspnet_inet_udp", syn_cache_add);
 #endif
 

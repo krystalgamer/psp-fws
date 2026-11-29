@@ -2098,6 +2098,8 @@ struct mbuf *func_00022714(struct tcpcb *tp);
 
 struct mbuf *func_00022714(struct tcpcb *tp);
 
+struct mbuf *func_00022714(struct tcpcb *tp);
+
 extern void (*const D_0002BB24)(struct sppp *sp); /* lcp.Close (split rodata label) */
 extern void (*const D_0002BBCC)(struct sppp *sp); /* pap.scr (split rodata label) */
 extern s32 D_0002BEC0;
@@ -2155,16 +2157,16 @@ extern s32 D_0002C504;
 extern char D_0002C519[]; /* end of intoa static buf[sizeof(".xxx.xxx.xxx.xxx")] */
 extern SceNetInetHook D_0002C51C;
 extern s32 D_0002C520;
-#if FW_VERSION == 352
+#if FW_VERSION == 352 || FW_VERSION == 351
 extern s32 D_0002C524;
 #endif
-#if FW_VERSION == 352
+#if FW_VERSION == 352 || FW_VERSION == 351
 extern void *D_0002C528;
 #endif
-#if FW_VERSION == 352
+#if FW_VERSION == 352 || FW_VERSION == 351
 extern void *D_0002C52C;
 #endif
-#if FW_VERSION == 352
+#if FW_VERSION == 352 || FW_VERSION == 351
 extern s8 *D_0002C530;
 #endif
 extern s32 D_0002C534;
@@ -2200,13 +2202,13 @@ extern s32 D_0002C6A0;
 extern s32 D_0002C6A8;
 extern u8 D_0002CC50[]; /* pffasttimo_ch */
 extern u8 D_0002CC74[]; /* pfslowtimo_ch */
-#if FW_VERSION == 352
+#if FW_VERSION == 352 || FW_VERSION == 351
 extern void *D_0002CCA4;
 #endif
-#if FW_VERSION == 352
+#if FW_VERSION == 352 || FW_VERSION == 351
 extern s32 D_0002CCA8;
 #endif
-#if FW_VERSION == 352
+#if FW_VERSION == 352 || FW_VERSION == 351
 extern s32 D_0002CCAC;
 #endif
 extern struct { struct rttimer_queue *lh_first; } D_0002CCB4; /* rttimer_queue_head */
@@ -2537,6 +2539,7 @@ void func_0001C57C(struct Unk_func_0001C57C_0 *arg0, s16 arg1);
 s32 func_0001D258(struct tcpcb *tp, struct tcphdr *th, struct mbuf *m, s32 *tlen);
 void func_0001F088(struct tcpcb *tp, u8 *cp, s32 cnt, struct tcphdr *th, struct tcp_opt_info *oi);
 void func_0001F3B0(struct tcpcb *tp, s16 rtt);
+void func_0001F674(struct syn_cache *sc, struct tcpcb *tp);
 s32 func_00020A20(struct tcpcb *tp, struct tcphdr *th);
 s32 func_000232C0(struct Unk_func_000232C0_0 *arg0);
 void func_00023AB8(struct Unk_func_00023AB8_0 *arg0);
@@ -2752,16 +2755,16 @@ void sceNetFreeInternal(void *p);
 s32 sceNetGetSystemClockSec(void);
 s32 sceNetIfhandle_lib_5FB31C72(s32 *max_linkhdr, s32 *a1, s32 *a2, s32 *a3);
 s32 sceNetIfhandle_lib_62B20015(s32 max_linkhdr, s32 max_protohdr, s32 a2, s32 a3);
-#if FW_VERSION == 352
+#if FW_VERSION == 352 || FW_VERSION == 351
 void sceNetInetAddArp(s32 arg0, s32 arg1);
 #endif
 s32 sceNetInetBind(s32 s, const struct sockaddr *name, s32 namelen);
 s32 sceNetInetClose(s32 s);
 s32 sceNetInetCloseWithRST(s32 s);
-#if FW_VERSION == 352
+#if FW_VERSION == 352 || FW_VERSION == 351
 void sceNetInetDelArp(s32 arg0, s32 arg1);
 #endif
-#if FW_VERSION == 352
+#if FW_VERSION == 352 || FW_VERSION == 351
 void sceNetInetGetArpInfo(s32 arg0, s32 arg1);
 #endif
 s32 sceNetInetGetErrno(void);
