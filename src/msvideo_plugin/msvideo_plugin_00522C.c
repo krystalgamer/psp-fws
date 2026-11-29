@@ -4029,97 +4029,43 @@ void func_00017B78(s32 arg0, s32 arg1) {
 void func_00017B94(s32 arg0, s32 arg1) {
     func_0001414C(arg0 - 0x3C, arg1);
 }
-#endif
 
-#if FW_VERSION == 250
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00017BB0);
-#endif
-
-#if FW_VERSION == 201
 void func_00017BB0(s32 arg0, s32 arg1) {
     func_000141B0(arg0 - 0x3C, arg1);
 }
-#endif
 
-#if FW_VERSION == 250
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00017BCC);
-#endif
-
-#if FW_VERSION == 201
 void func_00017BCC(s32 arg0, s32 arg1) {
     func_00014270(arg0 - 0x3C, arg1);
 }
-#endif
 
-#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00017BE8);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00017C5C);
-#endif
 
-#if FW_VERSION == 250
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00017CD0);
-#endif
-
-#if FW_VERSION == 201
 void func_00017CD0(s32 arg0) {
     func_0001503C(arg0 - 0x3C);
 }
-#endif
 
-#if FW_VERSION == 250
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00017CEC);
-#endif
-
-#if FW_VERSION == 201
 void func_00017CEC(s32 arg0) {
     func_000151D4(arg0 - 0x3C);
 }
-#endif
 
-#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00017D08);
-#endif
 
-#if FW_VERSION == 250
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00017D28);
-#endif
-
-#if FW_VERSION == 201
 void func_00017D28(s32 arg0) {
     func_00015450(arg0 - 0x3C);
 }
-#endif
 
-#if FW_VERSION == 250
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00017D44);
-#endif
-
-#if FW_VERSION == 201
 void func_00017D44(s32 arg0) {
     func_000155D4(arg0 - 0x3C);
 }
-#endif
 
-#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00017D60);
-#endif
 
-#if FW_VERSION == 250
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00017D80);
-#endif
-
-#if FW_VERSION == 201
 void func_00017D80(s32 arg0) {
     func_00015830(arg0 - 0x3C);
 }
-#endif
 
-#if FW_VERSION == 250
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00017D9C);
-#endif
-
-#if FW_VERSION == 201
 void func_00017D9C(s32 arg0) {
     func_00015CE8(arg0 - 0x3C);
 }
