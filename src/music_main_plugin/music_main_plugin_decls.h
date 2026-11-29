@@ -6713,6 +6713,8 @@ void func_000419D4(void **arg0);
 void func_00041A2C(void **arg0);
 void func_00041D98(M2C_UNK **arg0);
 void func_00041E64(M2C_UNK **arg0);
+u32 func_0004255C(void *arg0);
+u32 func_0004256C(void *arg0);
 s32 func_00042D04(void);
 void func_000431E0(M2C_UNK **arg0);
 void func_0004321C(M2C_UNK **arg0);

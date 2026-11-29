@@ -1088,6 +1088,8 @@
   "func_00041A2C": "void func_00041A2C(void **arg0);",
   "func_00041D98": "void func_00041D98(M2C_UNK **arg0);",
   "func_00041E64": "void func_00041E64(M2C_UNK **arg0);",
+  "func_0004255C": "u32 func_0004255C(void *arg0);",
+  "func_0004256C": "u32 func_0004256C(void *arg0);",
   "func_00042D04": "s32 func_00042D04(void);",
   "func_000431E0": "void func_000431E0(M2C_UNK **arg0);",
   "func_0004321C": "void func_0004321C(M2C_UNK **arg0);",
