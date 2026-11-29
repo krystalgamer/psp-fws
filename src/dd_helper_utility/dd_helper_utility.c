@@ -180,7 +180,14 @@ void func_00000580(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION < 330
+#if FW_VERSION >= 300 && FW_VERSION < 330
+Class_000047C8::Class_000047C8(s32 arg1, s32 arg2) {
+    this->unk4 = arg1;
+    this->unk8 = arg2;
+}
+#endif
+
+#if FW_VERSION == 282
 void func_000005A4(struct Unk_func_000005A4_0 *arg0, s32 arg1, s32 arg2) {
     arg0->unk0 = &D_000047C8;
     arg0->unk4 = arg1;

@@ -24,6 +24,9 @@ namespace vsh {
 /* vtable _ZTV14Class_000047C8 is data (vptr = label - 8 + 8) */
 class Class_000047C8 {
 public:
+    s32 unk4;
+    s32 unk8;
+    Class_000047C8(s32 arg1, s32 arg2);
     virtual ~Class_000047C8();
 };
 #endif
@@ -87,6 +90,8 @@ typedef struct Class_00004AC8 Class_00004AC8;
 typedef struct Class_00004AF0 Class_00004AF0;
 struct Class_000047C8 {
     void *vptr;
+    s32 unk4;
+    s32 unk8;
 };
 struct Class_00004AC8 {
     void *vptr;
@@ -106,6 +111,8 @@ extern M2C_UNK D_00004B88;
 extern M2C_UNK D_00006ECC;
 extern s32 D_00006F3C;
 
+void _ZN14Class_000047C8C1Eii(struct Unk_func_000005BC_0 *arg0, s32 arg1, s32 arg2);
+void _ZN14Class_000047C8C2Eii(struct Unk_func_000005A4_0 *arg0, s32 arg1, s32 arg2);
 void _ZN14Class_000047C8D0Ev(M2C_UNK **arg0);
 void _ZN14Class_000047C8D1Ev(M2C_UNK **arg0);
 void _ZN14Class_000047C8D2Ev(M2C_UNK **arg0);
