@@ -1,9 +1,9 @@
-/* compiler[311]: 1.6.1 */
-/* cflags[311]: -O2 -frename-registers */
+/* compiler[303,311,340]: 1.6.1 */
+/* cflags[303,311,340]: -O2 -frename-registers */
 /* SDK libwave.o (cc1 1.6.1), after psp-compiler-ground decomp_src/psp184/UCJS90007/libwave.c */
 #include "common.h"
 
-#if FW_VERSION == 311
+#if FW_VERSION == 303 || FW_VERSION == 311 || FW_VERSION == 340
 #include "common.h"
 /* libwave_sdk.h (inlined) */
 /* cflags: -O2 -frename-registers */
@@ -77,8 +77,6 @@ int func_0002053C(unsigned int args, void *argp);
 
 
 
-
-
 static __inline__ void wclr_i(void *dst, unsigned int n)
 {
 	char *p = dst;
@@ -120,11 +118,6 @@ void func_000211A0(int ch, short *out, short *src);
 
 
 
-
-
-
-
-
 int sceKernelDeleteThread(int thid);
 
 
@@ -134,13 +127,7 @@ int sceKernelDeleteThread(int thid);
 
 
 
-
-
-
-
 extern const signed char D_000301A4[2][5];
-
-
 
 
 
@@ -178,9 +165,9 @@ int sceWaveInit(void)
 	return 0;
 }
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_311_libwave", func_00053FF8);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib2_libwave", func_00053FF8);
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_311_libwave", func_000541F0);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib2_libwave", func_000541F0);
 
 int sceWaveGetVolumeEx(unsigned int ch, int *left, int *right)
 {
@@ -217,7 +204,7 @@ int sceWaveGetStat(unsigned int ch)
 	return D_0006D4BC[ch].stat;
 }
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_311_libwave", func_0005443C);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib2_libwave", func_0005443C);
 
 int sceWaveStop(unsigned int ch)
 {
@@ -327,7 +314,7 @@ int sceWaveExit(void)
 	return 0;
 }
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_311_libwave", func_00054A44);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib2_libwave", func_00054A44);
 
 int sceWavePause(unsigned int ch)
 {
@@ -371,17 +358,17 @@ int sceWaveAudioGetRestSample(unsigned int ch)
 	return sceAudioGetChannelRestLength(D_0006D990[ch]);
 }
 
-INCLUDE_RODATA("nonmatchings/htmlviewer_ui_311_libwave", D_0006041C);
+INCLUDE_RODATA("nonmatchings/htmlviewer_ui_lib2_libwave", D_0006041C);
 
-INCLUDE_RODATA("nonmatchings/htmlviewer_ui_311_libwave", D_00060438);
+INCLUDE_RODATA("nonmatchings/htmlviewer_ui_lib2_libwave", D_00060438);
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_311_libwave", func_00054BF0);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib2_libwave", func_00054BF0);
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_311_libwave", func_00054C94);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib2_libwave", func_00054C94);
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_311_libwave", func_00054DAC);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib2_libwave", func_00054DAC);
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_311_libwave", func_00054F94);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib2_libwave", func_00054F94);
 
 static void func_000550CC(int ch, void *dst)
 {
@@ -552,5 +539,4 @@ static void func_00055378(int ch, void *dst)
 		}
 	}
 }
-
 #endif

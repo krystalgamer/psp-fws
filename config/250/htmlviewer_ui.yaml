@@ -69,7 +69,7 @@ segments:
       - [0x4EDB0, c, htmlviewer_ui_250_nl0073B8]
       - [0x4FF30, c, htmlviewer_ui_250_nl008C4C]
       - [0x5004C, c, htmlviewer_ui_250_nl008D68]
-      - [0x50180, c, htmlviewer_ui_250_libgu]
+      - [0x50180, c, htmlviewer_ui_lib1_libgu]
       - [0x541F0, c, htmlviewer_ui_250_nl009FB4]
       - [0x54568, c, htmlviewer_ui_250_nl00A32C]
       - [0x5478C, c, htmlviewer_ui_250_tail]
@@ -87,7 +87,7 @@ segments:
       - [0x55F88, .rodata, htmlviewer_ui]
       - [0x58A7C, .rodata, htmlviewer_ui_250_libgum]
       - [0x58AD4, .rodata, htmlviewer_ui_250_libwave]
-      - [0x59014, .rodata, htmlviewer_ui_250_libgu]
+      - [0x59014, .rodata, htmlviewer_ui_lib1_libgu]
       - [0x599C0, .rodata, htmlviewer_ui_250_tail]
       - { start: 0x599D8, type: prxpad, order: .rodata }
   - name: htmlviewer_ui_seg1

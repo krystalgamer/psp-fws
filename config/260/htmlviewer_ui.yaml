@@ -55,7 +55,7 @@ segments:
     subsegments:
       - [0x80, c, htmlviewer_ui]
       - [0x4BE04, c, htmlviewer_ui_260_libwave]
-      - [0x52940, c, htmlviewer_ui_260_libgu]
+      - [0x52940, c, htmlviewer_ui_lib1_libgu]
       - [0x56964, c, htmlviewer_ui_260_tail]
       - { start: 0x57614, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x57F1C, type: prxpad, order: .text }
@@ -70,7 +70,7 @@ segments:
       - { start: 0x58374, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - [0x587F8, .rodata, htmlviewer_ui]
       - [0x5B3B0, .rodata, htmlviewer_ui_260_libwave]
-      - [0x5B8EC, .rodata, htmlviewer_ui_260_libgu]
+      - [0x5B8EC, .rodata, htmlviewer_ui_lib1_libgu]
       - [0x5C298, .rodata, htmlviewer_ui_260_tail]
   - name: htmlviewer_ui_seg1
     type: code

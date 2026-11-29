@@ -1,9 +1,9 @@
-/* compiler[250]: 1.6.1 */
-/* cflags[250]: -O2 */
+/* compiler[250,260,271]: 1.6.1 */
+/* cflags[250,260,271]: -O2 */
 /* SDK libgu.o (cc1 1.6.1), after psp-compiler-ground decomp_src/UTST99332/menu/libgu.c */
 #include "common.h"
 
-#if FW_VERSION == 250
+#if FW_VERSION == 250 || FW_VERSION == 260 || FW_VERSION == 271
 #include "common.h"
 
 typedef struct {
@@ -213,7 +213,6 @@ void sceGuDebugPrint(int x, int y, unsigned int color, const char *str);
 void sceGuDebugFlush(void);
 
 
-
 typedef struct {
 	int x;
 	int y;
@@ -230,24 +229,10 @@ extern const unsigned int D_000590D0[];
 
 
 
-
-
-
 extern const unsigned int D_00059744[8];
 
 
-
 void sceGuInit(void);
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -276,8 +261,6 @@ typedef struct __attribute__((packed)) {
 
 
 
-
-
 typedef struct {
 	unsigned int color;
 	unsigned short x, y, z;
@@ -286,11 +269,7 @@ typedef struct {
 
 
 
-
 void func_000529BC(void *zbp, int frame_width);
-
-
-
 
 
 
@@ -313,24 +292,7 @@ void func_00052E28(int prim);
 
 
 
-
-
-
-
-
-
-
 extern const float D_00195264;
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -436,7 +398,7 @@ void func_00050128(void)
 	D_00066398[D_0005E168] = 0;
 }
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_250_libgu", func_00050300);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib1_libgu", func_00050300);
 
 void func_0005042C(int cmd, float argument)
 {
@@ -463,49 +425,49 @@ void *func_00050488(int size)
 	return orig_ptr;
 }
 
-INCLUDE_RODATA("nonmatchings/htmlviewer_ui_250_libgu", D_000548EC);
+INCLUDE_RODATA("nonmatchings/htmlviewer_ui_lib1_libgu", D_000548EC);
 
-INCLUDE_RODATA("nonmatchings/htmlviewer_ui_250_libgu", D_00058F98);
+INCLUDE_RODATA("nonmatchings/htmlviewer_ui_lib1_libgu", D_00058F98);
 
-INCLUDE_RODATA("nonmatchings/htmlviewer_ui_250_libgu", D_00058FA8);
+INCLUDE_RODATA("nonmatchings/htmlviewer_ui_lib1_libgu", D_00058FA8);
 
-INCLUDE_RODATA("nonmatchings/htmlviewer_ui_250_libgu", D_000590C0);
+INCLUDE_RODATA("nonmatchings/htmlviewer_ui_lib1_libgu", D_000590C0);
 
-INCLUDE_RODATA("nonmatchings/htmlviewer_ui_250_libgu", D_000590C4);
+INCLUDE_RODATA("nonmatchings/htmlviewer_ui_lib1_libgu", D_000590C4);
 
-INCLUDE_RODATA("nonmatchings/htmlviewer_ui_250_libgu", D_000590C8);
+INCLUDE_RODATA("nonmatchings/htmlviewer_ui_lib1_libgu", D_000590C8);
 
-INCLUDE_RODATA("nonmatchings/htmlviewer_ui_250_libgu", D_000590CC);
+INCLUDE_RODATA("nonmatchings/htmlviewer_ui_lib1_libgu", D_000590CC);
 
-INCLUDE_RODATA("nonmatchings/htmlviewer_ui_250_libgu", D_000590D0);
+INCLUDE_RODATA("nonmatchings/htmlviewer_ui_lib1_libgu", D_000590D0);
 
-INCLUDE_RODATA("nonmatchings/htmlviewer_ui_250_libgu", D_000593D0);
+INCLUDE_RODATA("nonmatchings/htmlviewer_ui_lib1_libgu", D_000593D0);
 
-INCLUDE_RODATA("nonmatchings/htmlviewer_ui_250_libgu", D_00059744);
+INCLUDE_RODATA("nonmatchings/htmlviewer_ui_lib1_libgu", D_00059744);
 
-INCLUDE_RODATA("nonmatchings/htmlviewer_ui_250_libgu", D_00059764);
+INCLUDE_RODATA("nonmatchings/htmlviewer_ui_lib1_libgu", D_00059764);
 
-INCLUDE_RODATA("nonmatchings/htmlviewer_ui_250_libgu", D_00059784);
+INCLUDE_RODATA("nonmatchings/htmlviewer_ui_lib1_libgu", D_00059784);
 
-INCLUDE_RODATA("nonmatchings/htmlviewer_ui_250_libgu", D_000597A4);
+INCLUDE_RODATA("nonmatchings/htmlviewer_ui_lib1_libgu", D_000597A4);
 
-INCLUDE_RODATA("nonmatchings/htmlviewer_ui_250_libgu", D_000597E8);
+INCLUDE_RODATA("nonmatchings/htmlviewer_ui_lib1_libgu", D_000597E8);
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_250_libgu", func_00050534);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib1_libgu", func_00050534);
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_250_libgu", func_000505CC);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib1_libgu", func_000505CC);
 
-INCLUDE_RODATA("nonmatchings/htmlviewer_ui_250_libgu", D_00059814);
+INCLUDE_RODATA("nonmatchings/htmlviewer_ui_lib1_libgu", D_00059814);
 
-INCLUDE_RODATA("nonmatchings/htmlviewer_ui_250_libgu", D_00059854);
+INCLUDE_RODATA("nonmatchings/htmlviewer_ui_lib1_libgu", D_00059854);
 
-INCLUDE_RODATA("nonmatchings/htmlviewer_ui_250_libgu", D_00059868);
+INCLUDE_RODATA("nonmatchings/htmlviewer_ui_lib1_libgu", D_00059868);
 
-INCLUDE_RODATA("nonmatchings/htmlviewer_ui_250_libgu", D_000598C0);
+INCLUDE_RODATA("nonmatchings/htmlviewer_ui_lib1_libgu", D_000598C0);
 
-INCLUDE_RODATA("nonmatchings/htmlviewer_ui_250_libgu", D_00059918);
+INCLUDE_RODATA("nonmatchings/htmlviewer_ui_lib1_libgu", D_00059918);
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_250_libgu", func_000505F0);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib1_libgu", func_000505F0);
 
 void func_000507A0(const int *matrix)
 {
@@ -521,37 +483,37 @@ void func_000507A0(const int *matrix)
 	send_commandi(229, dither[3]);
 }
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_250_libgu", func_00050920);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib1_libgu", func_00050920);
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_250_libgu", func_00050BA4);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib1_libgu", func_00050BA4);
 
 void func_0004FB50(void)
 {
 	sceGeContinue();
 }
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_250_libgu", func_00050C8C);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib1_libgu", func_00050C8C);
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_250_libgu", func_00050DD0);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib1_libgu", func_00050DD0);
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_250_libgu", func_00050E78);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib1_libgu", func_00050E78);
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_250_libgu", func_0004FBF0);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib1_libgu", func_0004FBF0);
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_250_libgu", func_00050EBC);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib1_libgu", func_00050EBC);
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_250_libgu", func_00050F00);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib1_libgu", func_00050F00);
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_250_libgu", func_00050FFC);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib1_libgu", func_00050FFC);
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_250_libgu", func_000512D8);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib1_libgu", func_000512D8);
 
 unsigned int func_0004FBF8(void)
 {
 	return D_0005E2F0;
 }
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_250_libgu", func_00051594);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib1_libgu", func_00051594);
 
 void sceGuSetMatrix(int type, const ScePspFMatrix4 *matrix)
 {
@@ -645,11 +607,11 @@ void sceGuDrawBezier(int vtype, int ucount, int vcount, const void *indices, con
 		sceGeListUpdateStallAddr(D_0005E28C[0], D_0005E2DC->current);
 }
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_250_libgu", sceGuDrawSpline);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib1_libgu", sceGuDrawSpline);
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_250_libgu", func_00051F60);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib1_libgu", func_00051F60);
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_250_libgu", func_00051FF4);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib1_libgu", func_00051FF4);
 
 void func_00052444(int psm, int sx, int sy, int width, int height, int srcw, void *src, int dx, int dy, int destw, void *dest)
 {
@@ -665,13 +627,13 @@ void func_00052444(int psm, int sx, int sy, int width, int height, int srcw, voi
 	send_commandi(234, is32);
 }
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_250_libgu", func_00052550);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib1_libgu", func_00052550);
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_250_libgu", func_00052578);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib1_libgu", func_00052578);
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_250_libgu", func_000525A0);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib1_libgu", func_000525A0);
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_250_libgu", func_000525C8);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib1_libgu", func_000525C8);
 
 void func_0005286C(int psm, void *fbp, int frame_width)
 {
@@ -707,7 +669,7 @@ void func_000529BC(void *zbp, int frame_width)
 	send_commandi(159, (((*(unsigned int *)&D_0005E2F4.depth_buffer) & 0xff000000) >> 8) | D_0005E2F4.depth_width);
 }
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_250_libgu", func_00052A40);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib1_libgu", func_00052A40);
 
 void *func_00052B50(void)
 {
@@ -731,9 +693,9 @@ void func_00052BD4(int cx, int cy, int width, int height)
 	send_commandf(70, (float)cy);
 }
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_250_libgu", func_00052C7C);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib1_libgu", func_00052C7C);
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_250_libgu", func_00052D5C);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib1_libgu", func_00052D5C);
 
 void func_00052DA4(unsigned int x, unsigned int y)
 {
@@ -803,7 +765,7 @@ void func_00053090(float power)
 	send_commandf(91, power);
 }
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_250_libgu", func_000530BC);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib1_libgu", func_000530BC);
 
 void func_0005312C(int mode)
 {
@@ -817,29 +779,29 @@ void func_0005312C(int mode)
 	}
 }
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_250_libgu", func_00053178);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib1_libgu", func_00053178);
 
 void func_00053228(int mode)
 {
 	send_commandi(94, mode & 1);
 }
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_250_libgu", func_00053250);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib1_libgu", func_00053250);
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_250_libgu", func_000532C4);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib1_libgu", func_000532C4);
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_250_libgu", func_00053368);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib1_libgu", func_00053368);
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_250_libgu", func_00053484);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib1_libgu", func_00053484);
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_250_libgu", sceGuTexMode);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib1_libgu", sceGuTexMode);
 
 void func_00053568(int min, int mag)
 {
 	send_commandi(198, ((mag << 8) | min));
 }
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_250_libgu", sceGuTexFunc);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib1_libgu", sceGuTexFunc);
 
 void func_00053604(int color)
 {
@@ -851,18 +813,18 @@ void func_00053634(int u, int v)
 	send_commandi(199, ((v << 8) | u));
 }
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_250_libgu", func_0005366C);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib1_libgu", func_0005366C);
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_250_libgu", func_000536CC);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib1_libgu", func_000536CC);
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_250_libgu", func_00053750);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib1_libgu", func_00053750);
 
 void func_000537B4(void)
 {
 	send_commandi(204, 0x000000);
 }
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_250_libgu", sceGuTexImage);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib1_libgu", sceGuTexImage);
 
 void func_000538D4(float u, float v)
 {
@@ -898,7 +860,7 @@ void sceGuClutLoad(int num_blocks, const void *cbp)
 	send_commandi(196, num_blocks);
 }
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_250_libgu", func_00053A50);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib1_libgu", func_00053A50);
 
 void func_00053AD0(int func, unsigned int color, unsigned int mask)
 {
@@ -928,7 +890,7 @@ void func_00053BCC(unsigned int mask)
 	*(D_0005E2DC->current++) = (233 << 24) | (mask >> 24);
 }
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_250_libgu", func_00053C10);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib1_libgu", func_00053C10);
 
 void func_00053CC4(int func, int ref, int mask)
 {
@@ -978,7 +940,7 @@ void func_00053F3C(int index, float weight)
 	send_commandf(cmd, weight);
 }
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_250_libgu", func_00053F78);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib1_libgu", func_00053F78);
 
 void *func_000540E8(int signal, void (*callback)(int))
 {
@@ -997,6 +959,11 @@ void *func_000540E8(int signal, void (*callback)(int))
 	return old;
 }
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_250_libgu", func_0005AEB4);
+#if FW_VERSION == 250
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib1_libgu", func_0005AEB4);
+#endif
 
+#if FW_VERSION == 250
+
+#endif
 #endif

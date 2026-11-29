@@ -1,9 +1,9 @@
-/* compiler[280]: 1.6.1 */
-/* cflags[280]: -O2 -frename-registers */
+/* compiler[280,282]: 1.6.1 */
+/* cflags[280,282]: -O2 -frename-registers */
 /* SDK libwave.o (cc1 1.6.1), after psp-compiler-ground decomp_src/psp184/UCJS90007/libwave.c */
 #include "common.h"
 
-#if FW_VERSION == 280
+#if FW_VERSION == 280 || FW_VERSION == 282
 #include "common.h"
 /* libwave_sdk.h (inlined) */
 /* cflags: -O2 -frename-registers */
@@ -54,7 +54,12 @@ int sceAudioSetChannelDataLen(int channel, int samplecount);
 int sceAudioChangeChannelVolume(int channel, int leftvol, int rightvol);
 
 int func_000529E4(unsigned int ch);
+#if FW_VERSION == 280
 int func_00052C7C_v280(unsigned int ch);
+#endif
+#if FW_VERSION == 282
+int func_00052AF4(unsigned int ch);
+#endif
 int sceAudioOutputPanned(int channel, int leftvol, int rightvol, void *buffer);
 int sceAudioOutputPannedBlocking(int channel, int leftvol, int rightvol, void *buffer);
 int sceAudioOutputBlocking(int channel, int vol, void *buffer);
@@ -74,8 +79,6 @@ static void func_000536A8(int ch, void *dst);
 static void func_00053954(int ch, void *dst);
 void func_000211A0(int ch, short *out, short *src);
 int func_0002053C(unsigned int args, void *argp);
-
-
 
 
 
@@ -120,11 +123,6 @@ void func_000211A0(int ch, short *out, short *src);
 
 
 
-
-
-
-
-
 int sceKernelDeleteThread(int thid);
 
 
@@ -134,13 +132,7 @@ int sceKernelDeleteThread(int thid);
 
 
 
-
-
-
-
 extern const signed char D_000301A4[2][5];
-
-
 
 
 
@@ -178,9 +170,9 @@ int func_00052464(void)
 	return 0;
 }
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_280_libwave", func_000525D4);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib3_libwave", func_000525D4);
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_280_libwave", func_000527CC);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib3_libwave", func_000527CC);
 
 int func_00052918(unsigned int ch, int *left, int *right)
 {
@@ -217,9 +209,14 @@ int func_000529E4(unsigned int ch)
 	return D_0006B640[ch].stat;
 }
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_280_libwave", func_00052A18);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib3_libwave", func_00052A18);
 
+#if FW_VERSION == 280
 int func_00052C7C_v280(unsigned int ch)
+#endif
+#if FW_VERSION == 282
+int func_00052AF4(unsigned int ch)
+#endif
 {
 	int ret = 0x80440005;
 
@@ -304,7 +301,12 @@ int func_00052F00(void)
 	if (D_0006A7B8 != 3)
 		return 0x80440004;
 	for (i = 0; i < 8; i++)
+#if FW_VERSION == 280
 		func_00052C7C_v280(i);
+#endif
+#if FW_VERSION == 282
+		func_00052AF4(i);
+#endif
 	D_0006A7BC = 1;
 	sceKernelWaitThreadEnd(D_0006BB00.thid, NULL);
 	sceKernelDeleteThread(D_0006BB00.thid);
@@ -327,7 +329,7 @@ int func_00052F9C(void)
 	return 0;
 }
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_280_libwave", func_00053020);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib3_libwave", func_00053020);
 
 int func_00053078(unsigned int ch)
 {
@@ -354,7 +356,12 @@ void func_0005311C(void)
 	int i;
 
 	for (i = 0; i < 8; i++)
+#if FW_VERSION == 280
 		func_00052C7C_v280(i);
+#endif
+#if FW_VERSION == 282
+		func_00052AF4(i);
+#endif
 }
 
 int func_00053154(unsigned int ch, int format)
@@ -371,17 +378,17 @@ int func_00053190(unsigned int ch)
 	return sceAudioGetChannelRestLength(D_0006BB14[ch]);
 }
 
-INCLUDE_RODATA("nonmatchings/htmlviewer_ui_280_libwave", D_0005E8D0);
+INCLUDE_RODATA("nonmatchings/htmlviewer_ui_lib3_libwave", D_0005E8D0);
 
-INCLUDE_RODATA("nonmatchings/htmlviewer_ui_280_libwave", D_0005E8EC);
+INCLUDE_RODATA("nonmatchings/htmlviewer_ui_lib3_libwave", D_0005E8EC);
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_280_libwave", func_000531CC);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib3_libwave", func_000531CC);
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_280_libwave", func_00053270);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib3_libwave", func_00053270);
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_280_libwave", func_00053388);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib3_libwave", func_00053388);
 
-INCLUDE_ASM("nonmatchings/htmlviewer_ui_280_libwave", func_00053570);
+INCLUDE_ASM("nonmatchings/htmlviewer_ui_lib3_libwave", func_00053570);
 
 static void func_000536A8(int ch, void *dst)
 {
@@ -552,5 +559,4 @@ static void func_00053954(int ch, void *dst)
 		}
 	}
 }
-
 #endif

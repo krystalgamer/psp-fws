@@ -54,8 +54,8 @@ segments:
     vram: 0x0
     subsegments:
       - [0xC0, c, htmlviewer_ui]
-      - [0x4CB50, c, htmlviewer_ui_311_libgu]
-      - [0x547A8, c, htmlviewer_ui_311_libwave]
+      - [0x4CB50, c, htmlviewer_ui_lib2_libgu]
+      - [0x547A8, c, htmlviewer_ui_lib2_libwave]
       - [0x56208, c, htmlviewer_ui_311_tail]
       - { start: 0x5C3E8, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x5CD98, type: prxpad, order: .text }
@@ -71,8 +71,8 @@ segments:
       - { start: 0x5D700, type: rodata, name: rodata_sceVstub, linker_section: .rodata.sceVstub }
       - { start: 0x5D714, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - [0x5D750, .rodata, htmlviewer_ui]
-      - [0x6045C, .rodata, htmlviewer_ui_311_libgu]
-      - [0x60D20, .rodata, htmlviewer_ui_311_libwave]
+      - [0x6045C, .rodata, htmlviewer_ui_lib2_libgu]
+      - [0x60D20, .rodata, htmlviewer_ui_lib2_libwave]
       - [0x60D58, .rodata, htmlviewer_ui_311_tail]
   - name: htmlviewer_ui_seg1
     type: code
