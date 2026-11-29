@@ -4,11 +4,13 @@
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
-#if FW_VERSION >= 201
+#if FW_VERSION >= 201 && FW_VERSION < 271
 void func_00018700(s32 arg0) {
     func_000186F8(arg0 - 0x3C);
 }
-#else
+#endif
+
+#if FW_VERSION < 201
 void func_00018700(s32 arg0) {
     func_00013884(arg0 - PAF_BASE_SIZE);
 }
@@ -18,18 +20,20 @@ void func_000138A8(s32 **arg0) {
 }
 #endif
 
-#if FW_VERSION >= 201
+#if FW_VERSION >= 201 && FW_VERSION < 271
 void func_0001871C(M2C_UNK **arg0) {
     *arg0 = &D_000636E0;
 }
 #endif
 
+#if FW_VERSION < 271
 void func_0001872C(s32 **arg0) {
     *arg0 = &D_000636E0;
     operator delete((void *) (arg0));
 }
+#endif
 
-#if FW_VERSION == 250
+#if FW_VERSION >= 250 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00020B1C);
 #endif
 
@@ -1235,9 +1239,17 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001B508);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00018700", D_00048218);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00018700", D_00063FA0);
+#endif
 
+#if FW_VERSION >= 260
+__asm__(".globl _ZTV14Class_00063F60\n_ZTV14Class_00063F60 = D_00063F60 - 8\n");
+#endif
+
+#if FW_VERSION < 201 || FW_VERSION >= 260
 __asm__(".globl _ZTV14Class_00063FA0\n_ZTV14Class_00063FA0 = D_00063FA0 - 8\n");
+#endif
 
+#if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001B7A4);
 
 void func_0001B834(void *arg0, void *arg1) {
@@ -1594,7 +1606,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00021B6C);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00018700", D_00063F60);
 #endif
 
-#if FW_VERSION >= 201
+#if FW_VERSION >= 201 && FW_VERSION < 260
 __asm__(".globl _ZTV14Class_00063F60\n_ZTV14Class_00063F60 = D_00063F60 - 8\n");
 #endif
 
@@ -1614,7 +1626,7 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00018700", D_000641B0);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00018700", D_00063FA0);
 #endif
 
-#if FW_VERSION >= 201
+#if FW_VERSION >= 201 && FW_VERSION < 260
 __asm__(".globl _ZTV14Class_00063FA0\n_ZTV14Class_00063FA0 = D_00063FA0 - 8\n");
 #endif
 
@@ -3982,7 +3994,7 @@ s32 func_0002D49C(void) {
 }
 #endif
 
-#if FW_VERSION >= 201
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0002D4A4);
 #endif
 

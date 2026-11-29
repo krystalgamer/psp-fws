@@ -199,7 +199,9 @@ s32 func_00030E24(struct Unk_func_00030E24_0 *arg0, s32 *arg1) {
 }
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_00030E34);
-#else
+#endif
+
+#if FW_VERSION >= 250 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_00030F2C);
 #endif
 
