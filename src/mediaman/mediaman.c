@@ -443,7 +443,11 @@ INCLUDE_ASM("nonmatchings/mediaman", func_00001BC0);
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/mediaman", func_00001C24);
+s32 func_00001C24(void) {
+    sceGpioPortSet(0x02000000);
+    s32 cmp_tmp = sceGpioPortRead() & 0x02000000;
+    return cmp_tmp == 0;
+}
 #endif
 
 #if FW_VERSION == 103
