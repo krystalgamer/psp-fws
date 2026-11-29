@@ -223,15 +223,9 @@ INCLUDE_ASM("nonmatchings/premo_plugin_014B14", func_0001528C);
 
 INCLUDE_ASM("nonmatchings/premo_plugin_014B14", func_00015354);
 
-#if FW_VERSION >= 310
 void func_000153E4(s32 arg0) {
-    _ZN14Class_0002B158D1Ev(arg0 + 8);
+    ((Class_0002B158 *) (arg0 + 8))->Class_0002B158::~Class_0002B158();
 }
-#else
-void func_000153E4(s32 arg0) {
-    func_0001AEDC(arg0 + 8);
-}
-#endif
 
 INCLUDE_ASM("nonmatchings/premo_plugin_014B14", func_00015400);
 

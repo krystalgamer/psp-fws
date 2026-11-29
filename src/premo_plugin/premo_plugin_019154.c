@@ -357,20 +357,9 @@ void func_0001AEB8(M2C_UNK **arg0) {
     *arg0 = &D_0002B158;
 }
 
-#if FW_VERSION >= 310
 Class_0002B158::~Class_0002B158() {
     this->unk4 = 0;
 }
-#else
-void func_0001AEC8(struct Unk_func_0001AEC8_0 *arg0) {
-    arg0->unk0 = &D_0002B158;
-    arg0->unk4 = 0;
-}
-
-INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_0001AEDC);
-
-INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_0001AEF0);
-#endif
 
 s32 func_0001AF1C(struct Unk_func_0001AF1C_0 *arg0, s32 arg1) {
     s32 temp_v0;
@@ -411,9 +400,7 @@ INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_0001B1BC);
 
 INCLUDE_RODATA("nonmatchings/premo_plugin_019154", D_0002B158);
 
-#if FW_VERSION >= 310
 __asm__(".globl _ZTV14Class_0002B158\n_ZTV14Class_0002B158 = D_0002B158 - 8\n");
-#endif
 
 INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_0001B1C4);
 

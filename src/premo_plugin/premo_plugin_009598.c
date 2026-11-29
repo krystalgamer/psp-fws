@@ -424,23 +424,9 @@ void func_0000B604(struct Unk_func_0000B604_0 *arg0) {
     arg0->unk4 = sceKernelCreateSema(&D_0002A274, 0x100U, 1, 1, NULL);
 }
 
-#if FW_VERSION >= 310
 Class_0002A310::~Class_0002A310() {
     sceKernelDeleteSema(this->unk4);
 }
-#else
-void func_0000B650(struct Unk_func_0000B650_0 *arg0) {
-    arg0->unk0 = &D_0002A310;
-    sceKernelDeleteSema(arg0->unk4);
-}
-
-void func_0000B678(struct Unk_func_0000B678_0 *arg0) {
-    arg0->unk0 = &D_0002A310;
-    sceKernelDeleteSema(arg0->unk4);
-}
-
-INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_0000B6A0);
-#endif
 
 INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_0000B6DC);
 
@@ -509,9 +495,7 @@ INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_0000C0F8);
 
 INCLUDE_RODATA("nonmatchings/premo_plugin_009598", D_0002A310);
 
-#if FW_VERSION >= 310
 __asm__(".globl _ZTV14Class_0002A310\n_ZTV14Class_0002A310 = D_0002A310 - 8\n");
-#endif
 
 INCLUDE_RODATA("nonmatchings/premo_plugin_009598", D_0002A318);
 
