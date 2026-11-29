@@ -12,6 +12,14 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV14Class_0001EF10 is data (vptr = label - 8 + 8) */
+class Class_0001EF10 {
+public:
+    virtual ~Class_0001EF10();
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_0001EF20 is data (vptr = label - 8 + 8) */
 class Class_0001EF20 {
 public:
@@ -553,6 +561,7 @@ struct Unk_vt_music_common_3B03E04A_temp_v0 {
 };
 
 #ifndef __cplusplus
+typedef struct Class_0001EF10 Class_0001EF10;
 typedef struct Class_0001EF20 Class_0001EF20;
 typedef struct Class_0001F298 Class_0001F298;
 typedef struct Class_0001F2A8 Class_0001F2A8;
@@ -563,6 +572,9 @@ typedef struct Class_0001FE40 Class_0001FE40;
 typedef struct Class_0001FE78 Class_0001FE78;
 typedef struct Class_000202D8 Class_000202D8;
 typedef struct Class_00025320 Class_00025320;
+struct Class_0001EF10 {
+    void *vptr;
+};
 struct Class_0001EF20 {
     void *vptr;
     s32 unk4;
@@ -635,6 +647,9 @@ extern s32 D_00022A00;
 extern s32 D_00025320;
 extern s32 D_00025B94;
 
+void _ZN14Class_0001EF10D0Ev(void *arg0);
+void _ZN14Class_0001EF10D1Ev(void *arg0);
+void _ZN14Class_0001EF10D2Ev(void *arg0);
 void _ZN14Class_0001EF20D0Ev(struct Unk_func_0000471C_0 *arg0);
 void _ZN14Class_0001EF20D2Ev(struct Unk_func_000046CC_0 *arg0);
 void _ZN14Class_0001F298C1Ev(M2C_UNK **arg0);
