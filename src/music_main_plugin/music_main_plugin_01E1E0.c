@@ -212,20 +212,7 @@ void func_000217B4(struct Unk_func_000217B4_0 *arg0) {
     arg0->unk4 = 5;
 }
 
-void func_000217EC(M2C_UNK **arg0) {
-    *arg0 = &D_0009C068;
-    func_0004E500((s32) arg0);
-}
-
-void func_00021814(M2C_UNK **arg0) {
-    *arg0 = &D_0009C068;
-    func_0004E500((s32) arg0);
-}
-
-void func_0002183C(M2C_UNK **arg0) {
-    *arg0 = &D_0009C068;
-    func_0004E500((s32) arg0);
-    operator delete((void *) (arg0));
+Class_0009C068::~Class_0009C068() {
 }
 
 s32 func_00021874(struct Unk_func_00021874_0 *arg0) {
@@ -727,6 +714,8 @@ INCLUDE_RODATA("nonmatchings/music_main_plugin_01E1E0", D_0009C058);
 #endif
 
 INCLUDE_RODATA("nonmatchings/music_main_plugin_01E1E0", D_0009C068);
+
+__asm__(".globl _ZTV14Class_0009C068\n_ZTV14Class_0009C068 = D_0009C068 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/music_main_plugin_01E1E0", D_0009C078);
 
