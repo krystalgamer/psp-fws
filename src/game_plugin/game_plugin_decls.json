@@ -39,6 +39,7 @@
   "func_00000D3C": "void func_00000D3C(s32 *arg0, s32 arg1);",
   "func_00000D5C": "void func_00000D5C(s32 *arg0, s32 arg1);",
   "func_00000D7C": "void func_00000D7C(s32 *arg0, s32 arg1);",
+  "func_00000DEC": "void func_00000DEC(void *);",
   "func_00000E68": "void func_00000E68(M2C_UNK **arg0);",
   "func_00000E6C": "void func_00000E6C(void);",
   "func_00000E78": "void func_00000E78(s32 **arg0);",
@@ -204,6 +205,7 @@
  },
  "types": {
   "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int ShowButtonNavigation_Back(bool);\n    int ShowButtonNavigation_Enter(bool);\n}\n}\nnamespace paf {\nclass PhHandler {\npublic:\n    int KillTimerCB(int);\n};\n}\nclass PageManager {\npublic:\n    int ReturnTopmenu(int);\n    static int Clear();\n    static int Exit();\n};\n#endif",
+  "Class_00012158": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00012158 is data (D_00012158 - 8); D2 not in the binary */\nclass Class_00012158 {\npublic:\n    virtual ~Class_00012158();\n};\n#endif",
   "Unk_func_00005C88_temp_v0_2": "struct Unk_func_00005C88_temp_v0_2 {\n    u8 pad0[0xC];\n    M2C_UNK (*unkC)(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK);\n};",
   "Unk_func_00006584_temp_v0_2": "struct Unk_func_00006584_temp_v0_2 {\n    u8 pad0[0xC];\n    M2C_UNK (*unkC)(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK);\n};",
   "Unk_func_00006974_temp_v0_2": "struct Unk_func_00006974_temp_v0_2 {\n    u8 pad0[0xC];\n    M2C_UNK (*unkC)(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK);\n};",

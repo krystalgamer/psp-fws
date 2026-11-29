@@ -150,6 +150,24 @@ def groups(ver, mod):
             i += 2
         else:
             i += 1
+    # a vptr stored as a small absolute constant (no relocation: the unit's own COMDAT vtable copy was
+    # discarded at link time, its references resolved to 0): the vtable is the one whose first two
+    # slots are this group's D1 and D0
+    for g in out:
+        if g["kind"] != "dtor" or g["vptr"] is None or g["vptr"] >= 0x100:
+            continue
+        d1, d0 = g["funcs"][-2][0], g["funcs"][-1][0]
+        for seg in segs:
+            base, data = seg["p_vaddr"], raw[seg["p_offset"]:seg["p_offset"] + seg["p_filesz"]]
+            for o in range(8, len(data) - 8, 4):
+                if int.from_bytes(data[o:o + 4], "little") == d1 and int.from_bytes(data[o + 4:o + 8], "little") == d0 \
+                        and not any(data[o - 8:o]):
+                    vp = base + o
+                    if names.get(vp):
+                        g.update(vptr=vp, vptr_label=names[vp], vtable_zero=True, vptr_abs=g["vptr"])
+                    break
+            if g.get("vptr_abs") is not None:
+                break
     return out
 
 

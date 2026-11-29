@@ -31,6 +31,14 @@ public:
 };
 #endif
 
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00012158 is data (D_00012158 - 8); D2 not in the binary */
+class Class_00012158 {
+public:
+    virtual ~Class_00012158();
+};
+#endif
+
 struct Unk_func_00005C88_temp_v0_2 {
     u8 pad0[0xC];
     M2C_UNK (*unkC)(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK);
@@ -171,8 +179,12 @@ struct Unk_func_000084EC_0 {
 typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
+typedef struct Class_00012158 Class_00012158;
 typedef struct PageManager PageManager;
 typedef struct PhHandler PhHandler;
+struct Class_00012158 {
+    void *vptr;
+};
 struct PageManager {
     void *vptr;
 };
@@ -298,6 +310,7 @@ void func_00000CEC(void);
 void func_00000D3C(s32 *arg0, s32 arg1);
 void func_00000D5C(s32 *arg0, s32 arg1);
 void func_00000D7C(s32 *arg0, s32 arg1);
+void func_00000DEC(void *);
 void func_00000E68(M2C_UNK **arg0);
 void func_00000E6C(void);
 void func_00000E78(s32 **arg0);

@@ -1,5 +1,7 @@
 /* lang: c++ */
-/* cflags: -Os */
+/* cflags: -Os -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
+#pragma interface
 #include "common.h"
 #include "game_plugin_decls.h"
 
@@ -159,9 +161,12 @@ void func_000084EC(struct Unk_func_000084EC_0 *arg0, s32 arg1) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/game_plugin_0081A4", func_00008508);
+/* this unit's copy of the vtable was a discarded COMDAT: its references resolved to 0 (vptr = 8) */
+__asm__("_ZTV14Class_00012158 = 0\n");
 
-INCLUDE_ASM("nonmatchings/game_plugin_0081A4", func_00008530);
+Class_00012158::~Class_00012158() {
+    func_00000DEC((u8 *) this + 0x20);
+}
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/game_plugin_0081A4", func_000078EC);
