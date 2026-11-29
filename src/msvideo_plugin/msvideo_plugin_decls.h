@@ -398,6 +398,13 @@ struct D_00065E24_s {
 #define LAYOUT_150_P4 0
 #endif
 
+/* class layouts: fields moved by 12 bytes from FW 250 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 250
+#define LAYOUT_250_P12 (12)
+#else
+#define LAYOUT_250_P12 0
+#endif
+
 /* The module's classes start with a paf base object (a secondary base or the class's own fields follow it):
    0x38 bytes in 1.00, 0x3C from 1.03 on. */
 #if FW_VERSION == 100
