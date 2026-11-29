@@ -9,6 +9,11 @@ struct Unk_func_00003BB4_0 {
     s32 unk48;
 };
 
+struct Unk_func_00003ED8_0 {
+    s32 unk0;
+    s32 unk4;
+};
+
 struct Unk_func_00007EF0_0 {
     u8 pad0[0x10];
     s32 unk10;
@@ -97,25 +102,6 @@ struct LFlashSegment {
     u8 pad10[0xC];
 };
 
-/* NAND chip geometry (D_00018BCC); filled by sceNandDetectChip */
-typedef struct {
-    u32 pageSize; /* 0x0 */
-    u32 pagesPerBlock; /* 0x4 */
-    u32 totalBlocks; /* 0x8 */
-    u8 makerId; /* 0xC */
-    u8 deviceId; /* 0xD */
-    u8 padE[2];
-} SceNandInfo;
-/* known chip table entry (D_00016C14, 17 entries) */
-typedef struct {
-    u8 makerId; /* 0x0 */
-    u8 deviceId; /* 0x1 */
-    u16 pageSize; /* 0x2 */
-    u16 pagesPerBlock; /* 0x4 */
-    u16 unk6;
-    u32 totalBlocks; /* 0x8 */
-} SceNandChipEntry;
-
 typedef struct LFlashDev LFlashDev;
 /* lflash device state (D_0000EED0), reboot 1.00: at least 0x1D4 bytes (lfatfs 1.00: 0x1C8) */
 struct LFlashDev {
@@ -136,6 +122,25 @@ struct LFlashDev {
     u16 unk1D0; /* 0x1D0 */
     u16 unk1D2; /* 0x1D2 */
 };
+
+/* NAND chip geometry (D_00018BCC); filled by sceNandDetectChip */
+typedef struct {
+    u32 pageSize; /* 0x0 */
+    u32 pagesPerBlock; /* 0x4 */
+    u32 totalBlocks; /* 0x8 */
+    u8 makerId; /* 0xC */
+    u8 deviceId; /* 0xD */
+    u8 padE[2];
+} SceNandInfo;
+/* known chip table entry (D_00016C14, 17 entries) */
+typedef struct {
+    u8 makerId; /* 0x0 */
+    u8 deviceId; /* 0x1 */
+    u16 pageSize; /* 0x2 */
+    u16 pagesPerBlock; /* 0x4 */
+    u16 unk6;
+    u32 totalBlocks; /* 0x8 */
+} SceNandChipEntry;
 
 /* .rodata.sceModuleInfo */
 typedef struct {
@@ -194,15 +199,79 @@ typedef struct {
     u32 size; /* 0x4 */
 } SceHeader;
 
-struct Unk_func_00003ED8_0 {
-    s32 unk0;
-    s32 unk4;
+/* 0x160 bytes */
+struct SceIoDirent {
+    SceIoStat d_stat; /* 0x0 */
+    char d_name[256]; /* 0x58 */
+    void *d_private; /* 0x158 */
+    s32 dummy; /* 0x15C */
+};
+
+struct Unk_func_00008F0C_0 {
+    u8 pad0[0x10];
+    s32 unk10;
+};
+
+struct Unk_func_000091C4_0 {
+    u8 pad0[0x10];
+    struct Unk_func_000091C4_temp_a0 *unk10;
+};
+
+struct Unk_func_000091C4_temp_a0 {
+    void *unk0;
+    void **unk4;
+    struct Unk_func_000091C4_temp_a3 *unk8;
+};
+
+struct Unk_func_000091C4_temp_a1 {
+    u8 pad0[0x4];
+    void **unk4;
+};
+
+struct Unk_func_000091C4_temp_a3 {
+    u8 pad0[0x8];
+    s32 unk8;
+};
+
+struct Unk_func_0000D694_0 {
+    u8 pad0[0x2];
+    u8 unk2;
+    u8 unk3;
 };
 
 /* 1.00: 8 bytes (no d_userfd_count yet). */
 struct SceIoDeviceEntry {
     SceIoDeviceTable *d_dp; /* 0x0 */
     void *d_private; /* 0x4 */
+};
+
+/* File descriptor block. 1.00/1.50: static table g_iob[64] of 0x80 bytes, fd = index. */
+struct SceIoIob {
+    s32 i_flgs; /* 0x0, 1 = read, 2 = write, 0x8 = dir, 0x1000000 = thread-owned, 0x2000000 = power lock */
+    s32 i_unit; /* 0x4 */
+    SceIoDeviceEntry *i_de; /* 0x8 */
+    s32 d_type; /* 0xC */
+    void *i_private; /* 0x10 */
+    void *i_cwd; /* 0x14 */
+    SceOff i_fpos; /* 0x18 */
+    SceUID i_thread; /* 0x20 */
+    s32 unk24; /* 0x24 */
+    s32 fd; /* 0x28, own index; -1 = free */
+    SceUID curThread; /* 0x2C */
+    s32 userMode; /* 0x30 */
+    s32 powerLocked; /* 0x34 */
+    s32 asyncPrio; /* 0x38 */
+    SceUID asyncThread; /* 0x3C */
+    SceUID asyncSema; /* 0x40 */
+    SceUID asyncEvFlag; /* 0x44 */
+    SceUID asyncCb; /* 0x48 */
+    void *asyncCbArgp; /* 0x4C */
+    s32 asyncClosed; /* 0x50, uOFW unk050: free the iob when the async result is collected */
+    char *asyncCwd; /* 0x54, copy of the caller's cwd for an async open */
+    u32 k1; /* 0x58 */
+    s32 asyncCmd; /* 0x5C, 0 = close (deleted dev), 1 = open, 2 = close, 3 = read, 4 = write, 5 = lseek, 6 = ioctl */
+    s64 asyncRet; /* 0x60 */
+    s32 asyncArgs[6]; /* 0x68 */
 };
 
 /* Driver function table (22 entries in 1.00, e.g. _nullcon_function). */
@@ -238,75 +307,6 @@ struct SceIoDeviceTable {
     s32 dt_size; /* 0x8 */
     char *dt_desc; /* 0xC */
     SceIoDeviceFunction *dt_func; /* 0x10 */
-};
-
-/* 0x160 bytes */
-struct SceIoDirent {
-    SceIoStat d_stat; /* 0x0 */
-    char d_name[256]; /* 0x58 */
-    void *d_private; /* 0x158 */
-    s32 dummy; /* 0x15C */
-};
-
-/* File descriptor block. 1.00/1.50: static table g_iob[64] of 0x80 bytes, fd = index. */
-struct SceIoIob {
-    s32 i_flgs; /* 0x0, 1 = read, 2 = write, 0x8 = dir, 0x1000000 = thread-owned, 0x2000000 = power lock */
-    s32 i_unit; /* 0x4 */
-    SceIoDeviceEntry *i_de; /* 0x8 */
-    s32 d_type; /* 0xC */
-    void *i_private; /* 0x10 */
-    void *i_cwd; /* 0x14 */
-    SceOff i_fpos; /* 0x18 */
-    SceUID i_thread; /* 0x20 */
-    s32 unk24; /* 0x24 */
-    s32 fd; /* 0x28, own index; -1 = free */
-    SceUID curThread; /* 0x2C */
-    s32 userMode; /* 0x30 */
-    s32 powerLocked; /* 0x34 */
-    s32 asyncPrio; /* 0x38 */
-    SceUID asyncThread; /* 0x3C */
-    SceUID asyncSema; /* 0x40 */
-    SceUID asyncEvFlag; /* 0x44 */
-    SceUID asyncCb; /* 0x48 */
-    void *asyncCbArgp; /* 0x4C */
-    s32 asyncClosed; /* 0x50, uOFW unk050: free the iob when the async result is collected */
-    char *asyncCwd; /* 0x54, copy of the caller's cwd for an async open */
-    u32 k1; /* 0x58 */
-    s32 asyncCmd; /* 0x5C, 0 = close (deleted dev), 1 = open, 2 = close, 3 = read, 4 = write, 5 = lseek, 6 = ioctl */
-    s64 asyncRet; /* 0x60 */
-    s32 asyncArgs[6]; /* 0x68 */
-};
-
-struct Unk_func_00008F0C_0 {
-    u8 pad0[0x10];
-    s32 unk10;
-};
-
-struct Unk_func_000091C4_0 {
-    u8 pad0[0x10];
-    struct Unk_func_000091C4_temp_a0 *unk10;
-};
-
-struct Unk_func_000091C4_temp_a0 {
-    void *unk0;
-    void **unk4;
-    struct Unk_func_000091C4_temp_a3 *unk8;
-};
-
-struct Unk_func_000091C4_temp_a1 {
-    u8 pad0[0x4];
-    void **unk4;
-};
-
-struct Unk_func_000091C4_temp_a3 {
-    u8 pad0[0x8];
-    s32 unk8;
-};
-
-struct Unk_func_0000D694_0 {
-    u8 pad0[0x2];
-    u8 unk2;
-    u8 unk3;
 };
 
 extern s8 D_00012FEC;
@@ -475,6 +475,7 @@ s32 func_0000F734(void);
 s32 func_0000F73C(const char *s, s32 *unit, s32 *part, s32 *single);
 s32 func_0000FBE0(void);
 s32 func_0000FBEC(void);
+s32 func_0000FBF8(s32 arg0, s32 arg1, s32 arg2);
 s32 func_0000FC94(void);
 s32 func_0000FCA0(void);
 const char *func_0000FEBC(const char *s, s32 *out);

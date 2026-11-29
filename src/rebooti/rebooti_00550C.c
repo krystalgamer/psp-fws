@@ -871,7 +871,30 @@ s32 func_0000FBEC(void) {
     return 0x8001B000;
 }
 
-INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000FBF8);
+s32 func_0000FBF8(s32 arg0, s32 arg1, s32 arg2) {
+    s32 var_v0;
+
+    switch (arg2) {                                 /* irregular */
+    default:
+        var_v0 = 0;
+        break;
+    case 0x3D802:
+        func_0000D0EC((s32) &D_0001B9B8);
+        var_v0 = 0;
+        break;
+    case 0x3D806:
+        func_0000E190((s32) &D_0001B9B8);
+        var_v0 = 0;
+        break;
+    case 0x3D805:
+        var_v0 = func_0000D5B4();
+        break;
+    case 0x3D804:
+        var_v0 = func_0000FCA0();
+        break;
+    }
+    return var_v0;
+}
 
 s32 func_0000FC94(void) {
     return 0x8001B000;
