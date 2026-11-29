@@ -10,7 +10,7 @@
 
 #define IS_USER_ADDR(p) (((u32)(p) >> 31) ^ 1)
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 sceRegInit(void) {
     s32 id;
     u32 oldK1;
@@ -37,7 +37,7 @@ s32 sceRegInit(void) {
 }
 #endif
 
-#if FW_VERSION == 103 || (FW_VERSION >= 282 && FW_VERSION < 310)
+#if FW_VERSION >= 282 && FW_VERSION < 310
 INCLUDE_ASM("nonmatchings/registry", sceRegInit);
 #endif
 
