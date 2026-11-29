@@ -8,7 +8,7 @@
 #include "paf_gmo_private.h"
 
 static void func_00159D14( int mask, int bits ) ;
-void func_00159EA8() ;
+static void func_00159EA8() ;
 
 extern rect D_001A4D14;
 
@@ -47,7 +47,6 @@ int sceGmoContextSetMaterial( SceGmoMaterial *material, SceGmoModel *model, int 
 void sceGmoContextDefaultTexOffs( const rect *offs );
 void sceGmoContextDefaultTexCrop( const rect *crop );
 void sceGmoContextDefaultTexTrim( const rect *trim );
-void func_00159EA8();
 
 
 
@@ -261,7 +260,22 @@ void func_00159D14( int mask, int bits )
  }
 }
 
-INCLUDE_ASM("nonmatchings/paf_gmo_context", func_00159EA8);
+void func_00159EA8()
+{
+ SceGmoContext *c = &D_001D77B0 ;
+ int state = c->m_flags ;
+ rect *offs = ( state & TEX_OFFS_ACTIVE ) ? &( c->m_current_offs ) : &( c->m_default_offs ) ;
+ rect *crop = ( state & TEX_CROP_ACTIVE ) ? &( c->m_current_crop ) : &( c->m_default_crop ) ;
+ rect *trim = ( state & TEX_TRIM_ACTIVE ) ? &( c->m_current_trim ) : &( c->m_default_trim ) ;
+
+ float wc = crop->w ;
+ float hc = crop->h ;
+ float wt = trim->w ;
+ float ht = trim->h ;
+ sceGuTexScale( offs->w * wc * wt, offs->h * hc * ht ) ;
+ sceGuTexOffset( ( offs->x * wc + crop->x ) * wt + trim->x,
+   ( offs->y * hc + crop->y ) * ht + trim->y ) ;
+}
 
 INCLUDE_ASM("nonmatchings/paf_gmo_context", func_00159F98);
 
