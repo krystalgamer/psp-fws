@@ -51,6 +51,13 @@ namespace vsh {
     int GetString_Option(Locale);
 }
 }
+extern "C++" {
+namespace vsh {
+    RetByValue SetButtonNavigationString_Back(wchar_t const*);
+    RetByValue SetButtonNavigationString_Enter(wchar_t const*);
+    RetByValue SetButtonNavigationString_Option(wchar_t const*);
+}
+}
 #endif
 
 #ifdef __cplusplus
@@ -1148,9 +1155,6 @@ void _ZN16Class_00027328_2D1Ev(M2C_UNK **arg0);
 void _ZN16Class_00027328_2D2Ev(M2C_UNK **arg0);
 void _ZN3paf12SurfaceRCPtrINS_7SurfaceEE6AddRefEv(void *self);
 void _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_(void *self, void *p);
-M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
-M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);
-M2C_UNK _ZN3vsh32SetButtonNavigationString_OptionEPKw(void *, s32);
 void _ZNK3paf4View10GetTextureEPKc(void *ret, void *self, const char *name);
 M2C_UNK _ZdaPv(s32);
 M2C_UNK func_00000000(...);
