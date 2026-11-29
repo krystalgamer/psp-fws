@@ -123,6 +123,14 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV16Class_00022B58_2 is data (vptr = label - 8 + 8) */
+class Class_00022B58_2 {
+public:
+    virtual ~Class_00022B58_2();
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_00023078 (vptr D_00023078) */
 class Class_00023078 {
 public:
@@ -710,6 +718,7 @@ typedef struct Class_00022578 Class_00022578;
 typedef struct Class_000226A0 Class_000226A0;
 typedef struct Class_000226D0 Class_000226D0;
 typedef struct Class_00022B58 Class_00022B58;
+typedef struct Class_00022B58_2 Class_00022B58_2;
 typedef struct Class_00023078 Class_00023078;
 typedef struct MessageDialog MessageDialog;
 typedef struct PhAppear PhAppear;
@@ -745,6 +754,9 @@ struct Class_000226D0 {
     void *vptr;
 };
 struct Class_00022B58 {
+    void *vptr;
+};
+struct Class_00022B58_2 {
     void *vptr;
 };
 struct Class_00023078 {
@@ -839,6 +851,8 @@ s32 _ZN14Class_000226D0D2Ev(s32);
 void _ZN14Class_00022B58D0Ev(M2C_UNK **arg0);
 void _ZN14Class_00022B58D1Ev(M2C_UNK **arg0);
 void _ZN14Class_00022B58D2Ev(M2C_UNK **arg0);
+void _ZN16Class_00022B58_2D0Ev(M2C_UNK **arg0);
+void _ZN16Class_00022B58_2D1Ev(M2C_UNK **arg0);
 M2C_UNK _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(M2C_UNK *, s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
 M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
 M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);

@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "savedata_plugin_decls.h"
 
@@ -1956,15 +1958,8 @@ void func_0001906C(struct Unk_func_0001906C_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_000190E0);
 
-void func_00019204(M2C_UNK **arg0) {
-    *arg0 = &D_00022B58;
-    func_00013604((s32) ((u8 *) arg0 + 0x20));
-}
-
-void func_0001922C(M2C_UNK **arg0) {
-    *arg0 = &D_00022B58;
-    func_00013604((s32) ((u8 *) arg0 + 0x20));
-    operator delete((void *) (arg0));
+Class_00022B58_2::~Class_00022B58_2() {
+    func_00013604((s32) ((u8 *) this + 0x20));
 }
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00019268);
@@ -2204,6 +2199,8 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001F100);
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001F204);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_0130A0", D_00022B58);
+
+__asm__(".globl _ZTV16Class_00022B58_2\n_ZTV16Class_00022B58_2 = D_00022B58 - 8\n");
 
 __asm__(".globl _ZTV14Class_00022B58\n_ZTV14Class_00022B58 = D_00022B58 - 8\n");
 
