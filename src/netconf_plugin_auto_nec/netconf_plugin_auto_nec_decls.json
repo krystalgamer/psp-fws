@@ -4,6 +4,8 @@
   "func_00000180": "s32 func_00000180(void);",
   "func_00000194": "s32 func_00000194(void);",
   "func_00000B1C": "void func_00000B1C(void);",
+  "func_00000BD8": "s32 func_00000BD8(s32, s32, s32);",
+  "func_00000C64": "void func_00000C64(s32 arg0, s32 arg1, s32 arg2, s32 arg3);",
   "func_000026FC": "void func_000026FC(struct Unk_func_000026FC_0 *arg0, struct Unk_func_000026FC_1 *arg1, struct Unk_func_000026FC_2 *arg2);",
   "func_00003C00": "s32 func_00003C00(s32, s32, s32);",
   "func_00003CFC": "void func_00003CFC(s32 arg0, struct Unk_func_00003CFC_1 *arg1);",
@@ -14,12 +16,12 @@
   "func_000055BC": "M2C_UNK func_000055BC();",
   "module_start": "s32 module_start(void);",
   "module_stop": "s32 module_stop(void);",
+  "necApConfigGetState": "s32 necApConfigGetState(void *arg0);",
   "sceKernelDelayThread": "s32 sceKernelDelayThread(u32);",
   "sceNetApctlDisconnect": "M2C_UNK sceNetApctlDisconnect();",
-  "sceUtility_netparam_internal_854ACDD6": "M2C_UNK sceUtility_netparam_internal_854ACDD6(M2C_UNK);",
   "sceUtilityDeleteNetParam": "M2C_UNK sceUtilityDeleteNetParam(M2C_UNK);",
-  "sceVshNetconfRaku_8D3A5DA0": "s32 sceVshNetconfRaku_8D3A5DA0(void *arg0);",
-  "necApConfigGetState": "s32 necApConfigGetState(void *arg0);"
+  "sceUtility_netparam_internal_854ACDD6": "M2C_UNK sceUtility_netparam_internal_854ACDD6(M2C_UNK);",
+  "sceVshNetconfRaku_8D3A5DA0": "s32 sceVshNetconfRaku_8D3A5DA0(void *arg0);"
  },
  "types": {
   "Unk_func_000026FC_0": "struct Unk_func_000026FC_0 {\n    u8 unk0;\n    u8 unk1;\n    u8 unk2;\n    u8 unk3;\n    u8 unk4;\n    u8 unk5;\n    u8 unk6;\n    u8 unk7;\n};",

@@ -600,13 +600,19 @@ void func_00004A58(void);
 void func_00004A74(void);
 s32 func_00004B88(); /* FcpSendMsg wrapper; 1.50+ take one more argument */
 s32 func_00004BBC(s32 arg0);
+s32 func_00004BCC(s32 a0, s32 a1);
+s32 func_00004C10(s32 a0, s32 a1, s32 a2);
 s32 func_00004C58(); /* FcpSendMsg wrapper; 1.50+ take one more argument */
+s32 func_00004D24(s32 a0, s32 a1, s32 a2);
+s32 func_00004DAC(s32 a0, s32 a1);
 s32 func_00004E68(s8 *arg0);
 s32 func_00004F40(); /* FcpSendMsg wrapper; 1.50+ take one more argument */
+s32 func_00004FD4(s32 a0, s32 a1, s32 a2);
 s32 func_00005068(); /* FcpSendMsg wrapper; 1.50+ take one more argument */
 s32 func_000050E4(); /* FcpSendMsg wrapper; 1.50+ take one more argument */
 s32 func_00005118(void);
 s32 func_00005124(); /* FcpSendMsg wrapper; 1.50+ take one more argument */
+s32 func_00005168(s32 a0, s32 a1, s32 a2);
 s32 func_000051F8(); /* FcpSendMsg wrapper; 1.50+ take one more argument */
 s32 func_00005238(); /* FcpSendMsg wrapper; 1.50+ take one more argument */
 s32 func_000052D0(); /* FcpSendMsg wrapper; 1.50+ take one more argument */
@@ -621,10 +627,14 @@ s32 func_00005D18(s32 *flag);
 s32 func_00006148(char *name, s32 *index, u8 *kind);
 s32 func_0000635C(void);
 s32 func_00006414(PfDirCursor *cur, char *name, s32 a2, s32 a3);
+void func_000065E4(void);
 s32 func_00006724(void);
+s32 func_0000676C(void);
 s8 *func_000067D4(void);
 s32 func_000067E0(void);
 s32 func_000067EC(void);
+s32 func_000067F8(s32 a0);
+s32 func_00006838(s32 a0);
 s32 func_00006918(void);
 s32 func_00006960(void);
 void func_00006B10(PfDate *d, PfTime *t);
@@ -725,6 +735,7 @@ s32 func_0000E3CC(void *arg0, u32 arg1);
 s32 func_0000E3D8(struct Unk_func_0000E3D8_0 *arg0, u32 arg1);
 s32 func_0000E5E8(void);
 s32 func_0000E5F8(s32);
+void func_0000F58C(u8 hi, u8 lo, u8 *out0, u8 *out1);
 s32 func_0000F7D8(PfFile *fp);
 s32 func_0000F8A4(PfFile *fp);
 s32 func_0000F8F8(PfFile *fp);
@@ -759,6 +770,7 @@ void func_00013798(struct Unk_func_00013798_0 *arg0, u32 arg1);
 void func_000137DC(void *arg0);
 s32 func_00013A44(s32, s32);
 void func_00013B38(s32 arg0, s32 arg1);
+void func_00013E3C(void);
 void *func_0001443C(SceUID heapid, SceSize size);
 char *func_0001444C(char *d, const char *s);
 SceUID func_00014484(const char *name, s32 attr, s32 bits, void *opt);
@@ -767,9 +779,11 @@ s32 func_000144A8(const char *fmt, ...);
 SceUID func_000144B0(SceUID partitionid, SceSize size, s32 unk, const char *name);
 s32 func_000144B4(SceUID mbx, void *msg);
 void *func_000144C0(SceUID heapid, SceSize size);
+s32 func_000144D8(s32, s32, s32, s32, s32);
 SceUID func_00014508(const char *name, s32 attr, s32 bits, void *opt);
 s32 func_00014520(SceUID evf, u32 bits, u32 wait, u32 *outBits, u32 *timeout);
 s32 func_00014538(SceUID mbx, void *msg);
+s32 func_000146EC(s32, s32, s32, s32, s32);
 void func_000149D4(void);
 void func_000149E0(void);
 s32 func_00014AF8(s32);
@@ -807,6 +821,8 @@ void func_00020984(s32 arg0);
 s32 func_00020C0C(void);
 void func_00020DC8(void);
 s32 func_000216E0(s32, s32);
+void func_00021D78(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+void func_00021D94(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_00022054(s32 arg0, s32 arg1);
 s32 func_0002214C(s32 arg0);
 s8 func_00022338(s8 arg0);

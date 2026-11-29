@@ -18,6 +18,17 @@ extern s32 D_00004768;
 extern s32 D_0000476C;
 
 s32 Kprintf(const char *fmt, ...);
+void func_000001CC(void *addr, u32 size);
+void func_000001E8(void *addr, u32 size);
+void func_000002D0(void *addr, u32 size);
+void func_000003F4(void *addr, u32 size);
+void func_000004DC(void *addr, u32 size);
+void func_000005E0(void *addr, u32 size);
+void func_00000704(void *addr, u32 size);
+void func_000007EC(void *addr, u32 size);
+void func_000008F0(void *addr, u32 size);
+void func_00000AFC(void *addr, u32 size);
+void func_00000BE4(void *addr, u32 size);
 s32 func_000010E0(void);
 s32 func_000026B4(void);
 void sceKernelAssert(s32 test, s32 lvl);
@@ -29,5 +40,6 @@ s32 sceKernelRegisterLibcRtcFunc(s32 arg0, s32 arg1, s32 arg2);
 s32 sceKernelReleaseLibcRtcFunc(void);
 void sceKernelSetGPIMask(s32 arg0, s32 arg1);
 void sceKernelSetGPOMask(s32 arg0, s32 arg1);
+void sceUtilsKernelDcacheWBinvRange(void *addr, u32 size);
 
 #endif

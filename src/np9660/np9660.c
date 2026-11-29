@@ -79,7 +79,16 @@ INCLUDE_RODATA("nonmatchings/np9660", D_00004A80);
 
 INCLUDE_ASM("nonmatchings/np9660", module_start);
 
-INCLUDE_ASM("nonmatchings/np9660", module_reboot_before);
+s32 module_reboot_before(void) {
+    func_00000D68();
+    sceIoDelDrv(&D_00004A60);
+    func_000018BC();
+    func_00000718();
+    if (sceKernelApplicationType() != 0x100) {
+        sceIoUnassign(&D_00004A80);
+    }
+    return 0;
+}
 
 s32 sceUmdManIsDvdDrive(void) {
     return 0;
@@ -377,7 +386,17 @@ s32 func_00002474(void) {
 
 INCLUDE_ASM("nonmatchings/np9660", func_00002480);
 
-INCLUDE_ASM("nonmatchings/np9660", func_00002528);
+s32 func_00002528(void) {
+    s32 var_v1;
+
+    func_00001874(0x80210003);
+    var_v1 = 0;
+    if (D_00004D1C > 0) {
+        var_v1 = sceIoClose(D_00004D1C);
+    }
+    D_00004D1C = 0;
+    return var_v1;
+}
 
 s32 func_00002578(void) {
     return 0;

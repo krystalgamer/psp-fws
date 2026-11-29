@@ -1,8 +1,8 @@
 /* compiler[271]: 1.9.2 */
-/* cflags[271]: -O2 -frename-registers -mext */
+/* cflags[271]: -O2 -frename-registers -fno-builtin -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
-/* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
-/* cflags: -O2 -frename-registers */
+/* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -fno-builtin -mext */
+/* cflags: -O2 -frename-registers -fno-builtin */
 /* cflags[100,102,103,150,152]: -O2 -frename-registers -fno-builtin */
 #include "common.h"
 #include "k1.h"
@@ -53,7 +53,9 @@ s32 func_000118BC(SceWlanMac *mac, s32 idx, void *dst, u32 len, u32 *out) {
     sceKernelSignalSema(s->sema3C, 1);
     return 0;
 }
+#endif
 
+#if FW_VERSION < 282
 s32 func_00016060(SceWlanMac *m, u8 *addr) {
     s32 i;
 
@@ -290,7 +292,48 @@ s32 func_00017048(SceWlanMac *mac, s32 mode, u32 *arg) {
 #endif
 
 #if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/wlan_00011788", func_00017048);
+s32 func_00017048(SceWlanMac *mac, s32 mode, u32 *arg) {
+    s32 ret = 0;
+
+    switch (mode) {
+    case 2:
+        arg[0xF] = 0;
+        ret = -2;
+        break;
+    case 3:
+        ret = -2;
+        break;
+    case 4:
+        ret = -2;
+        break;
+    case 6:
+        sceKernelDelayThread(500000);
+        ret = -2;
+        break;
+    case 7:
+        sceKernelDelayThread(1000000);
+        ret = -2;
+        break;
+    case 8:
+        sceKernelDelayThread(100000);
+        ret = -2;
+        break;
+    case 0xB:
+        ret = -2;
+        break;
+    case 0x101:
+    case 0x102:
+        ret = -2;
+        break;
+    case 0x202:
+        break;
+    default:
+        ret = -2;
+        break;
+    }
+    func_0000F370(mac);
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282

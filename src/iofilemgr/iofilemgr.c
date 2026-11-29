@@ -127,7 +127,9 @@ INCLUDE_ASM("nonmatchings/iofilemgr", fdgetc);
 
 INCLUDE_ASM("nonmatchings/iofilemgr", fdgets);
 
-INCLUDE_ASM("nonmatchings/iofilemgr", putchar);
+void putchar(s32 arg0) {
+    fdputc(arg0, 1);
+}
 
 INCLUDE_ASM("nonmatchings/iofilemgr", fdputs);
 
@@ -1407,7 +1409,19 @@ void add_device_list(SceIoDeviceList *list) {
 #endif
 
 #if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/iofilemgr", add_device_list);
+void add_device_list(SceIoDeviceList *list) {
+    s32 temp_a0;
+
+    temp_a0 = sceKernelCpuSuspendIntr();
+    list->next = D_00005860;
+    D_00005860 = list;
+    sceKernelCpuResumeIntr(temp_a0);
+}
+#endif
+
+#if FW_VERSION == 352
+/* Warning: struct SceIoDirent is not defined (only forward-declared) */
+/* Warning: struct SceIoStat is not defined (only forward-declared) */
 #endif
 
 #if FW_VERSION < 150
@@ -1481,7 +1495,19 @@ void add_alias_tbl(SceIoAlias *alias) {
 #endif
 
 #if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/iofilemgr", add_alias_tbl);
+void add_alias_tbl(SceIoAlias *alias) {
+    s32 temp_a0;
+
+    temp_a0 = sceKernelCpuSuspendIntr();
+    alias->next = D_00005864;
+    D_00005864 = alias;
+    sceKernelCpuResumeIntr(temp_a0);
+}
+#endif
+
+#if FW_VERSION == 352
+/* Warning: struct SceIoDirent is not defined (only forward-declared) */
+/* Warning: struct SceIoStat is not defined (only forward-declared) */
 #endif
 
 #if FW_VERSION < 150
@@ -1505,7 +1531,20 @@ s32 delete_alias_tbl(SceIoAlias *alias) {
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/iofilemgr", delete_alias_tbl);
 
-INCLUDE_ASM("nonmatchings/iofilemgr", alloc_alias_tbl);
+SceIoAlias *alloc_alias_tbl(void) {
+    SceIoAlias *temp_v0;
+
+    temp_v0 = sceKernelAllocHeapMemory(D_00005870, 0x70U);
+    if (temp_v0 != NULL) {
+        memset(temp_v0, 0, 0x70U);
+    }
+    return temp_v0;
+}
+#endif
+
+#if FW_VERSION == 352
+/* Warning: struct SceIoDirent is not defined (only forward-declared) */
+/* Warning: struct SceIoStat is not defined (only forward-declared) */
 #endif
 
 #if FW_VERSION < 150
@@ -2241,8 +2280,32 @@ s32 func_0000467C(void) {
 }
 
 INCLUDE_ASM("nonmatchings/iofilemgr", func_00004684);
+#endif
 
+#if FW_VERSION >= 310
+u32 func_00004690(s32 arg0, void *arg1, u32 arg2) {
+    if (sceKernelDipsw(0x3BU) != 1) {
+
+    } else {
+        sceKernelDebugWrite(0, arg1, arg2);
+    }
+    return arg2;
+}
+#endif
+
+#if FW_VERSION >= 300 && FW_VERSION < 310
 INCLUDE_ASM("nonmatchings/iofilemgr", func_00004690);
+#endif
+
+#if FW_VERSION == 282
+u32 func_00004690(s32 arg0, void *arg1, u32 arg2) {
+    if (sceKernelDipsw(0xFU) != 1) {
+
+    } else {
+        sceKernelDebugWrite(0, arg1, arg2);
+    }
+    return arg2;
+}
 #endif
 
 #if FW_VERSION >= 350

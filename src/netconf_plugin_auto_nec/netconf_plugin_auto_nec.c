@@ -209,7 +209,9 @@ INCLUDE_ASM("nonmatchings/netconf_plugin_auto_nec", func_00000B98);
 
 INCLUDE_ASM("nonmatchings/netconf_plugin_auto_nec", func_00000BD8);
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_auto_nec", func_00000C64);
+void func_00000C64(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    func_00000BD8(arg0, arg2, arg3);
+}
 
 INCLUDE_ASM("nonmatchings/netconf_plugin_auto_nec", func_00000C84);
 

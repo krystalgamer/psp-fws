@@ -41,7 +41,15 @@ INCLUDE_ASM("nonmatchings/ifhandle_152", sceNetIfhandlePollSema);
 
 INCLUDE_ASM("nonmatchings/ifhandle_152", sceNetDestroyIfhandleEther);
 
-INCLUDE_ASM("nonmatchings/ifhandle_152", sceNetSendIfEvent);
+void sceNetSendIfEvent(void **arg0, s32 arg1, s32 arg2) {
+    void *temp_v1;
+
+    if (arg0 != NULL) {
+        temp_v1 = *arg0;
+        M2C_FIELD(temp_v1, s32 *, 0x10C) = arg2;
+        sceKernelSignalSema(M2C_FIELD(temp_v1, s32 *, 0x100), 1);
+    }
+}
 
 void sceNetIfPrepend(struct Unk_sceNetIfhandle_driver_16246B99_0 *arg0, struct Unk_sceNetIfhandle_driver_16246B99_1 *arg1) {
     s32 temp_v0;

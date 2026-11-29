@@ -1,10 +1,11 @@
 /* compiler[271]: 1.9.2 */
-/* cflags[271]: -O2 -mext */
+/* cflags[271]: -O2 -frename-registers -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
-/* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -mext */
+/* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
 /* cflags[152]: -O2 -frename-registers */
 /* cflags[150]: -O2 -frename-registers */
 /* cflags[100,102,103]: -O2 -frename-registers */
+/* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "usbstor_decls.h"
 
@@ -222,8 +223,56 @@ s32 module_start(void) {
 }
 #endif
 
-#if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/usbstor", module_stop);
+#if FW_VERSION == 201
+s32 module_stop(void) {
+    s32 var_v1;
+
+    var_v1 = 0;
+    if (sceUsbbdUnregister(&D_00002AD8) < 0) {
+        Kprintf("%serror - cannot unregister protocol driver\n", &D_00002724);
+        var_v1 = 1;
+    }
+    return var_v1;
+}
+#endif
+
+#if FW_VERSION == 271
+s32 module_stop(void) {
+    s32 var_v1;
+
+    var_v1 = 0;
+    if (sceUsbbdUnregister(&D_00002AB0) < 0) {
+        Kprintf("%serror - cannot unregister protocol driver\n", &D_00002724);
+        var_v1 = 1;
+    }
+    return var_v1;
+}
+#endif
+
+#if FW_VERSION >= 250 && FW_VERSION < 271
+s32 module_stop(void) {
+    s32 var_v1;
+
+    var_v1 = 0;
+    if (sceUsbbdUnregister(&D_00002AE0) < 0) {
+        Kprintf("%serror - cannot unregister protocol driver\n", &D_00002724);
+        var_v1 = 1;
+    }
+    return var_v1;
+}
+#endif
+
+#if FW_VERSION >= 282
+s32 module_stop(void) {
+    s32 var_v1;
+
+    var_v1 = 0;
+    if (sceUsbbdUnregister(&D_00002BF0) < 0) {
+        Kprintf("%serror - cannot unregister protocol driver\n", &D_00002724);
+        var_v1 = 1;
+    }
+    return var_v1;
+}
 #endif
 
 #if FW_VERSION == 152

@@ -2,7 +2,7 @@
 /* cflags[271]: -O2 -fno-thread-jumps -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303]: -O2 -fno-thread-jumps -mext */
-/* cflags[310,311,330,340,350,351,352]: -O2 -mext */
+/* cflags[310,311,330,340,350,351,352]: -O2 -fno-thread-jumps -mext */
 /* cflags[100-303]: -O2 -fno-thread-jumps */
 #include "common.h"
 #include "k1.h"
@@ -1318,13 +1318,7 @@ s32 regClearCatDirty(SceRegIndexEntry *cat) {
 
 #if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/registry", func_000038A0);
-#endif
-
-#if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/registry", regCheckHiveDirty);
-#endif
-
-#if FW_VERSION < 152
+#else
 s32 regCheckHiveDirty(s32 index) {
     s32 ret;
     SceRegHive *h;

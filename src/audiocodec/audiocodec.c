@@ -1,6 +1,6 @@
 /* cflags[201]: -O2 -frename-registers */
 /* cflags[152]: -Os -frename-registers */
-/* cflags[100,102,103]: -O2 -frename-registers */
+/* cflags[100,102,103]: -O2 -frename-registers -fno-gcse */
 /* cflags[150]: -Os -frename-registers */
 #include "common.h"
 #include "k1.h"
@@ -72,7 +72,30 @@ s32 sceAudiocodecAlcExtendParameter(u32 *buf, s32 type, s32 *out) {
 INCLUDE_ASM("nonmatchings/audiocodec", sceAudiocodecAlcExtendParameter);
 #endif
 
+#if FW_VERSION == 100
+s32 sceAudiocodecGetEDRAM(u32 *buf, s32 type) {
+    s32 ret = 0;
+    u32 oldK1;
+    u32 p;
+
+    if (buf == NULL)
+        return 0x807F0001;
+    oldK1 = shiftK1();
+    if ((u32)(type - 0x1000) >= 5)
+        ret = 0x807F0001;
+    if (ret == 0) {
+        p = sceMeWrapper_driver_A177798D((buf[4] + 0x3F) | 0x3F);
+        buf[26] = p;
+        buf[3] = (p + 0x3F) & ~0x3F;
+        if (buf[3] == 0)
+            ret = 0x807F0003;
+    }
+    setK1(oldK1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/audiocodec", sceAudiocodecGetEDRAM);
+#endif
 
 INCLUDE_ASM("nonmatchings/audiocodec", sceAudiocodecReleaseEDRAM);
 

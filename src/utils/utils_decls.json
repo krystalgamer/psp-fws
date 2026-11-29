@@ -1,6 +1,17 @@
 {
  "funcs": {
   "Kprintf": "s32 Kprintf(const char *fmt, ...);",
+  "func_000001CC": "void func_000001CC(void *addr, u32 size);",
+  "func_000001E8": "void func_000001E8(void *addr, u32 size);",
+  "func_000002D0": "void func_000002D0(void *addr, u32 size);",
+  "func_000003F4": "void func_000003F4(void *addr, u32 size);",
+  "func_000004DC": "void func_000004DC(void *addr, u32 size);",
+  "func_000005E0": "void func_000005E0(void *addr, u32 size);",
+  "func_00000704": "void func_00000704(void *addr, u32 size);",
+  "func_000007EC": "void func_000007EC(void *addr, u32 size);",
+  "func_000008F0": "void func_000008F0(void *addr, u32 size);",
+  "func_00000AFC": "void func_00000AFC(void *addr, u32 size);",
+  "func_00000BE4": "void func_00000BE4(void *addr, u32 size);",
   "func_000010E0": "s32 func_000010E0(void);",
   "func_000026B4": "s32 func_000026B4(void);",
   "sceKernelAssert": "void sceKernelAssert(s32 test, s32 lvl);",
@@ -11,7 +22,8 @@
   "sceKernelRegisterLibcRtcFunc": "s32 sceKernelRegisterLibcRtcFunc(s32 arg0, s32 arg1, s32 arg2);",
   "sceKernelReleaseLibcRtcFunc": "s32 sceKernelReleaseLibcRtcFunc(void);",
   "sceKernelSetGPIMask": "void sceKernelSetGPIMask(s32 arg0, s32 arg1);",
-  "sceKernelSetGPOMask": "void sceKernelSetGPOMask(s32 arg0, s32 arg1);"
+  "sceKernelSetGPOMask": "void sceKernelSetGPOMask(s32 arg0, s32 arg1);",
+  "sceUtilsKernelDcacheWBinvRange": "void sceUtilsKernelDcacheWBinvRange(void *addr, u32 size);"
  },
  "vars": {
   "D_00003DE0": "extern char D_00003DE0[];",

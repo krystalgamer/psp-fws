@@ -1,6 +1,5 @@
 {
  "funcs": {
-  "sceKernelExtendKernelStack": "M2C_UNK sceKernelExtendKernelStack(M2C_UNK, M2C_UNK *, s32);",
   "func_00000000": "s32 func_00000000(s32);",
   "func_00000028": "s32 func_00000028(void *arg0);",
   "func_00000108": "s32 func_00000108(void);",
@@ -33,19 +32,20 @@
   "func_00008E14": "s32 func_00008E14(s32 arg0);",
   "memcmp": "s32 memcmp(void *, s32, M2C_UNK);",
   "memset": "M2C_UNK memset(void *, M2C_UNK, M2C_UNK);",
+  "sceKernelExtendKernelStack": "M2C_UNK sceKernelExtendKernelStack(M2C_UNK, M2C_UNK *, s32);",
   "sceMgVideoEnd": "M2C_UNK sceMgVideoEnd();",
-  "sceMgVideo_driver_3B0F6095": "s32 sceMgVideo_driver_3B0F6095(void);",
   "sceMgVideoModuleEnd": "s32 sceMgVideoModuleEnd(void);",
   "sceMgVideoModuleInit": "s32 sceMgVideoModuleInit(void);",
+  "sceMgVideo_driver_3B0F6095": "s32 sceMgVideo_driver_3B0F6095(void);",
   "sceMgVideo_driver_ADA3D270": "s32 sceMgVideo_driver_ADA3D270(void);",
   "sceMgVideo_driver_F5E39E17": "s32 sceMgVideo_driver_F5E39E17(void);",
-  "sceMgrFreeKeyReg": "M2C_UNK sceMgrFreeKeyReg(s32);",
-  "sceMgr_driver_4A14DD18": "s32 sceMgr_driver_4A14DD18(s32, s32, s32);",
-  "sceMgrNetDecryptKc": "s32 sceMgrNetDecryptKc(s32, s32, s32);",
-  "sceMgr_driver_DBB5C63E": "s32 sceMgr_driver_DBB5C63E(s32, s32, s32);",
   "sceMgrAllocKeyReg": "s32 sceMgrAllocKeyReg(M2C_UNK);",
-  "sceRtcSetCurrentSecureTick": "s32 sceRtcSetCurrentSecureTick(void *);",
-  "sceRtcGetCurrentSecureTick": "s32 sceRtcGetCurrentSecureTick(void *);"
+  "sceMgrFreeKeyReg": "M2C_UNK sceMgrFreeKeyReg(s32);",
+  "sceMgrNetDecryptKc": "s32 sceMgrNetDecryptKc(s32, s32, s32);",
+  "sceMgr_driver_4A14DD18": "s32 sceMgr_driver_4A14DD18(s32, s32, s32);",
+  "sceMgr_driver_DBB5C63E": "s32 sceMgr_driver_DBB5C63E(s32, s32, s32);",
+  "sceRtcGetCurrentSecureTick": "s32 sceRtcGetCurrentSecureTick(void *);",
+  "sceRtcSetCurrentSecureTick": "s32 sceRtcSetCurrentSecureTick(void *);"
  },
  "types": {
   "Unk_func_0000038C_0": "struct Unk_func_0000038C_0 {\n    s32 unk0;\n    u32 unk4;\n};",
