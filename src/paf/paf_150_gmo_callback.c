@@ -4,44 +4,58 @@
 #include "common.h"
 
 #if FW_VERSION == 150
-/* SDK gmo_model library: devkit 0.6.0's src/gmo_model/gmo_callback.c, preprocessed (macros expanded) */
 #include "paf_gmo_private.h"
-#define g_alloc_memory g_alloc_memory_17B78
-#define g_alloc_memory2 D_001A4D2C
-#define g_free_memory g_free_memory_17B7C
-#define g_free_memory2 D_001A4D30
 
-extern void *(*g_alloc_memory)( size_t size );
-extern void (*g_free_memory)( void *addr );
-extern void *(*g_alloc_memory2)( size_t size );
-extern void (*g_free_memory2)( void *addr );
+extern void *(*D_001A4C04)( size_t size );
+extern void (*D_001A4C08)( void *addr );
+extern void *(*D_001A4C0C)( size_t size );
+extern void (*D_001A4C10)( void *addr );
+extern SceGimPicture *(*D_001D7790)( const char *filename );
+extern void (*D_001D7794)( const char *filename, SceGimPicture *picture );
 
-extern SceGimPicture *(*D_001A7DDC)( const char *filename );
-extern void (*D_001A7DE0)( const char *filename, SceGimPicture *picture );
+void func_00151D28( void *(*alloc_func)( size_t size ), void (*free_func)( void *addr ) )
+{
+ if ( alloc_func == 0 ) alloc_func = malloc ;
+ if ( free_func == 0 ) free_func = free ;
+ D_001A4C04 = alloc_func ;
+ D_001A4C08 = free_func ;
+ D_001A4C0C = alloc_func ;
+ D_001A4C10 = free_func ;
+}
 
-void sceGmoModelSetMemoryManager( void *(*alloc_func)( size_t size ), void (*free_func)( void *addr ) );
-void func_0015A3D0( void *(*alloc_func)( size_t size ), void (*free_func)( void *addr ) );
-void sceCccSetTable( SceGimPicture *(*get_func)( const char *filename ), void (*set_func)( const char *filename, SceGimPicture *picture ) );
-void *sceGmoModelAllocMemory( size_t size );
-void *sceGmoModelAllocMemory2( size_t size );
-void sceGmoModelFreeMemory( void *addr );
-void sceGmoModelFreeMemory2( void *addr );
-SceGimPicture *func_00151E6C( const char *filename );
-void func_00151EA8( const char *filename, SceGimPicture *picture );
+void func_00151D6C( void *(*alloc_func)( size_t size ), void (*free_func)( void *addr ) )
+{
+ if ( alloc_func == 0 ) alloc_func = malloc ;
+ if ( free_func == 0 ) free_func = free ;
+ D_001A4C0C = alloc_func ;
+ D_001A4C10 = free_func ;
+}
 
-INCLUDE_ASM("nonmatchings/paf_150_gmo_callback", func_00151D28);
+void sceGmoModelSetPictureManager( SceGimPicture *(*get_func)( const char *filename ), void (*set_func)( const char *filename, SceGimPicture *picture ) )
+{
+ D_001D7790 = get_func ;
+ D_001D7794 = set_func ;
+}
 
-INCLUDE_ASM("nonmatchings/paf_150_gmo_callback", func_00151D6C);
+void *func_00151DB4( size_t size )
+{
+ return ( size == 0 ) ? 0 : D_001A4C04( size ) ;
+}
 
-INCLUDE_ASM("nonmatchings/paf_150_gmo_callback", sceGmoModelSetPictureManager);
+void *func_00151DE8( size_t size )
+{
+ return ( size == 0 ) ? 0 : D_001A4C0C( size ) ;
+}
 
-INCLUDE_ASM("nonmatchings/paf_150_gmo_callback", func_00151DB4);
+void func_00151E1C( void *addr )
+{
+ if ( addr != 0 ) D_001A4C08( addr ) ;
+}
 
-INCLUDE_ASM("nonmatchings/paf_150_gmo_callback", func_00151DE8);
-
-INCLUDE_ASM("nonmatchings/paf_150_gmo_callback", func_00151E1C);
-
-INCLUDE_ASM("nonmatchings/paf_150_gmo_callback", func_00151E44);
+void func_00151E44( void *addr )
+{
+ if ( addr != 0 ) D_001A4C10( addr ) ;
+}
 
 INCLUDE_ASM("nonmatchings/paf_150_gmo_callback", func_00151E6C);
 
