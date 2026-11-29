@@ -294,12 +294,12 @@ s32 func_0008BFEC(void *arg0) {
 }
 
 void func_0008BFF4(M2C_UNK **arg0, s32 arg1, s32 arg2) {
-    func_00085B7C(arg0, arg1, arg2);
+    _ZN14Class_00097CF0C2Eii(arg0, arg1, arg2);
     *arg0 = &D_00098188;
 }
 
 void func_0008C024(M2C_UNK **arg0, s32 arg1, s32 arg2) {
-    func_00085B7C(arg0, arg1, arg2);
+    _ZN14Class_00097CF0C2Eii(arg0, arg1, arg2);
     *arg0 = &D_00098188;
 }
 
