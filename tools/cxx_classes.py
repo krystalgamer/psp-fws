@@ -655,6 +655,12 @@ def main():
             for t in p["todo"].values():
                 for n in t["names"]:
                     NAME_WHY[n] = "base not a class: " + str(t["base"])
+        elif p["cls"] in declared and declared[p["cls"]] != p["base_cls"] \
+                and any(MANGLED.match(n) for t in p["todo"].values() for n in t["names"]):
+            reasons["declared with another base"] += 1  # its names are the class's already (bases of others)
+            for t in p["todo"].values():
+                for n in t["names"]:
+                    NAME_WHY[n] = f"declared with another base ({declared[p['cls']]} vs {p['base_cls']}), named"
         elif p["cls"] in declared and declared[p["cls"]] != p["base_cls"]:
             # declared by other versions with another base: these versions' class of its own
             k = 2
