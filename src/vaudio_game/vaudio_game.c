@@ -14,7 +14,7 @@ s32 sceVaudioChRelease(void) {
     return 0x80000003;
 }
 
-#if FW_VERSION == 150
+#if FW_VERSION < 152
 s32 sceVaudioSetEffectType(s32 arg0, s32 arg1) {
     s32 var_v0;
 
