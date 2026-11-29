@@ -2,17 +2,11 @@
 #include "common.h"
 #include "paf_decls.h"
 
-#if FW_VERSION < 280
+#if FW_VERSION < 282
 void func_000FEF54(struct Unk_func_000FEF54_0 *arg0) {
-    func_000D0574(M2C_FIELD(arg0, struct Unk_func_000D0574_0 **, 0x1C));
+    func_000D0574(M2C_FIELD(arg0, struct Unk_func_000D0574_0 **, (0x1C + LAYOUT_280_P4)));
 }
-#endif
-
-#if FW_VERSION == 280
-INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FEF54);
-#endif
-
-#if FW_VERSION == 282
+#else
 void func_000FEF54(struct Unk_func_000FEF54_0 *arg0) {
     func_000D0574(arg0->unk20);
 }

@@ -714,6 +714,13 @@ struct D_001E0ECC_s {
 #define LAYOUT_270_P80 0
 #endif
 
+/* class layouts: fields moved by 4 bytes from FW 280 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 280
+#define LAYOUT_280_P4 (4)
+#else
+#define LAYOUT_280_P4 0
+#endif
+
 /* class layouts: fields moved by -16 bytes from FW 282 on (per-function offsets; classes not identified) */
 #if FW_VERSION >= 282
 #define LAYOUT_282_M16 (-16)

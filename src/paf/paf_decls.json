@@ -2936,6 +2936,7 @@
   "LAYOUT_270_M4": "/* class layouts: fields moved by -4 bytes from FW 270 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 270\n#define LAYOUT_270_M4 (-4)\n#else\n#define LAYOUT_270_M4 0\n#endif",
   "LAYOUT_270_M8": "/* class layouts: fields moved by -8 bytes from FW 270 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 270\n#define LAYOUT_270_M8 (-8)\n#else\n#define LAYOUT_270_M8 0\n#endif",
   "LAYOUT_270_P80": "/* class layouts: fields moved by 80 bytes from FW 270 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 270\n#define LAYOUT_270_P80 (80)\n#else\n#define LAYOUT_270_P80 0\n#endif",
+  "LAYOUT_280_P4": "/* class layouts: fields moved by 4 bytes from FW 280 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 280\n#define LAYOUT_280_P4 (4)\n#else\n#define LAYOUT_280_P4 0\n#endif",
   "LAYOUT_282_M16": "/* class layouts: fields moved by -16 bytes from FW 282 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 282\n#define LAYOUT_282_M16 (-16)\n#else\n#define LAYOUT_282_M16 0\n#endif",
   "LAYOUT_282_P4": "/* class layouts: fields moved by 4 bytes from FW 282 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 282\n#define LAYOUT_282_P4 (4)\n#else\n#define LAYOUT_282_P4 0\n#endif",
   "LAYOUT_282_P8": "/* class layouts: fields moved by 8 bytes from FW 282 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 282\n#define LAYOUT_282_P8 (8)\n#else\n#define LAYOUT_282_P8 0\n#endif",
