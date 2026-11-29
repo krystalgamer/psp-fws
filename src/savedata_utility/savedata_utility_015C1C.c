@@ -159,19 +159,10 @@ INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_00016548);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_000165D8);
 
-#if FW_VERSION == 271
+#if FW_VERSION >= 250 && FW_VERSION < 282
 void func_0000F298(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0x18) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x1C) = arg2;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    func_00017068(arg0 + 0xC);
-}
-#endif
-
-#if FW_VERSION >= 250 && FW_VERSION < 271
-void func_0000F298(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0x38) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x3C) = arg2;
+    M2C_FIELD(arg0, s32 *, (0x38 + LAYOUT_271_M32)) = arg1;
+    M2C_FIELD(arg0, s32 *, (0x3C + LAYOUT_271_M32)) = arg2;
     M2C_FIELD(arg0, s32 *, 8) = 0;
     func_00017068(arg0 + 0xC);
 }

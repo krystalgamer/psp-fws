@@ -322,6 +322,13 @@ struct D_00025C48_s {
 #define LAYOUT_150_P4 0
 #endif
 
+/* class layouts: fields moved by -12 bytes from FW 250 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 250
+#define LAYOUT_250_M12 (-12)
+#else
+#define LAYOUT_250_M12 0
+#endif
+
 /* class layouts: fields moved by -4 bytes from FW 250 on (per-function offsets; classes not identified) */
 #if FW_VERSION >= 250
 #define LAYOUT_250_M4 (-4)
@@ -362,6 +369,13 @@ struct D_00025C48_s {
 #define LAYOUT_271_M4 (-4)
 #else
 #define LAYOUT_271_M4 0
+#endif
+
+/* class layouts: fields moved by 4 bytes from FW 271 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 271
+#define LAYOUT_271_P4 (4)
+#else
+#define LAYOUT_271_P4 0
 #endif
 
 struct Unk_Unk_func_00000B08_0_50 {
