@@ -415,11 +415,23 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067C90);
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067FB0);
 
+#if FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN14Class_000D93A0D2Ev);
+#else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_000682D0);
+#endif
 
+#if FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN14Class_000D93A0D1Ev);
+#else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00068440);
+#endif
 
+#if FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN14Class_000D93A0D0Ev);
+#else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_000685B0);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00068728);
 

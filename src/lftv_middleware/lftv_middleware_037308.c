@@ -56,9 +56,13 @@ void func_00037838(struct Unk_func_00037838_0 *arg0) {
     arg0->unkB4 = 0;
     arg0->unkB8 = 0;
 }
+
+Class_00056460::~Class_00056460() {
+    func_00037ABC((s32) this);
+}
 #endif
 
-#if FW_VERSION >= 303
+#if FW_VERSION == 352
 void func_00037888(s32 **arg0) {
     *arg0 = &D_00056460;
     func_00037ABC((s32) arg0);
@@ -70,19 +74,8 @@ void func_000378C0(s32 **arg0) {
     func_00037ABC((s32) arg0);
     func_00039E1C(arg0);
 }
-#endif
 
-#if FW_VERSION == 352
 INCLUDE_ASM("nonmatchings/lftv_middleware_037308", func_000378F8);
-#endif
-
-#if FW_VERSION >= 303 && FW_VERSION < 352
-void func_000378F8(s32 **arg0) {
-    *arg0 = &D_00056460;
-    func_00037ABC((s32) arg0);
-    func_00039E1C(arg0);
-    operator delete((void *) (arg0));
-}
 #endif
 
 #if FW_VERSION >= 303

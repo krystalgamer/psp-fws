@@ -50,6 +50,8 @@ INCLUDE_RODATA("nonmatchings/music_plugin_04DA94", D_00060938);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_04DA94", D_00060948);
 
+__asm__(".globl _ZTV14Class_00060948\n_ZTV14Class_00060948 = D_00060948 - 8\n");
+
 INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_0004DAB0);
 
 INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_0004DD94);

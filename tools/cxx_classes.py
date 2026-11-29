@@ -181,18 +181,20 @@ def dtor_body(text, label, structs):
     """m2c C of a non-trivial D2/D1 -> (body of `X::~X()`, base D2 name or None, {offset: field}) or
     None: the vptr store of `label` goes (the compiler emits it), a final `B(arg0);` is the base
     destructor, `arg0` becomes `this` (fields from m2c's struct of arg0)."""
-    m = re.match(r"^void \w+\((?:struct (\w+) \*|M2C_UNK \*\*)arg0\) \{\n(.*)\n\}\n*$", text, re.S)
+    m = re.match(r"^void \w+\((?:struct (\w+) \*|(?:const )?\w+ \*+ ?)arg0\) \{\n(.*)\n\}\n*$", text, re.S)
     if not m:
         return None
     lines = m[2].split("\n")
-    vp = [i for i, l in enumerate(lines) if re.match(rf"^    (?:arg0->unk0|\*arg0) = (?:\([^)]*\) )?&{label};$", l)]
+    vp = [i for i, l in enumerate(lines) if re.match(
+        rf"^    (?:arg0->unk0|\*arg0|M2C_FIELD\(arg0, [\w ]+\*+, 0\)) = (?:\([^)]*\) )?&{label};$", l)]
     if len(vp) != 1:
         return None
     del lines[vp[0]]
     while lines and not lines[-1].strip():
         lines.pop()
     base = None
-    bm = re.match(r"^    (\w+)\((?:\([^()]*\) )?arg0\);$", lines[-1]) if lines else None
+    # the base call; m2c drops `this` when it is passed through unchanged: `B();`
+    bm = re.match(r"^    (\w+)\((?:(?:\([^()]*\) )?arg0)?\);$", lines[-1]) if lines else None
     if bm:
         base = bm[1]
         lines.pop()
@@ -390,6 +392,8 @@ def main():
                 cs = [es[k] for k in where[1][:2] if es[k].kind == "cfunc"]
                 body = next((b for b in (dtor_body(e.text, g["vptr_label"], structs) for e in cs) if b), None)
                 if not flags.startswith("cc1plus") or body is None:
+                    if os.environ.get("CXX_DEBUG") and cs:
+                        print("DBG", g["vptr_label"], cs[0].text[:240].replace("\n", " / "))
                     why["dtor body not in C (or not convertible)"] += 1
                     continue
             elif not flags.startswith("cc1plus") or template_shapes(flags, sizes[0]) != [list(x) for x in g["shapes"]]:

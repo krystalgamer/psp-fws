@@ -183,7 +183,6 @@ func_0000CD7C = 0x0000CD7C; // type:func
 func_0000CDFC = 0x0000CDFC; // type:func
 func_0000CFC4 = 0x0000CFC4; // type:func
 func_0000D028 = 0x0000D028; // type:func
-func_0000D284 = 0x0000D284; // type:func
 func_0000D6C8 = 0x0000D6C8; // type:func
 func_0000D7B0 = 0x0000D7B0; // type:func
 func_0000D850 = 0x0000D850; // type:func

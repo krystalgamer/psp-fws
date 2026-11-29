@@ -102,6 +102,8 @@ __asm__(".globl _ZTV14Class_000D1E74\n_ZTV14Class_000D1E74 = D_000D1E74 - 8\n");
 INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000FF5B4);
 
 INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000FF5D8);
+
+__asm__(".globl _ZTV14Class_000FF5D8\n_ZTV14Class_000FF5D8 = D_000FF5D8 - 8\n");
 #endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001A5DC);
@@ -151,6 +153,8 @@ __asm__(".globl _ZTV14Class_000D1EB0\n_ZTV14Class_000D1EB0 = D_000CE964 - 8\n");
 INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000FF5B4);
 
 INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000FF5D8);
+
+__asm__(".globl _ZTV14Class_000FF5D8\n_ZTV14Class_000FF5D8 = D_000FF5D8 - 8\n");
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -190,6 +194,8 @@ INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000FF5B4);
 
 INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000FF5D8);
 
+__asm__(".globl _ZTV14Class_000FF5D8\n_ZTV14Class_000FF5D8 = D_000FF5D8 - 8\n");
+
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_00015E98);
 
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001601C);
@@ -205,21 +211,8 @@ void func_00039CE4(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
 }
 
-s32 _ZN14Class_000FF5D8D2Ev(s32 arg0) {
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 **, 0) = &D_000FF5D8;
-    return (s32) &D_000FF5D8;
-}
-
-void _ZN14Class_000FF5D8D1Ev(struct Unk_func_00013BA4_0 *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000FF5D8;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-}
-
-void _ZN14Class_000FF5D8D0Ev(struct Unk_func_00013BB8_0 *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000FF5D8;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    operator delete((void *) (arg0));
+Class_000FF5D8::~Class_000FF5D8() {
+    M2C_FIELD(this, s32 *, 4) = 0;
 }
 #endif
 

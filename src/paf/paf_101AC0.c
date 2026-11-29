@@ -387,11 +387,11 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103984);
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001039D4);
 #else
-void func_001039D4(s32 arg0, s32 arg1) {
+void func_001039D4(s32 arg0, s32 arg1, s32 arg2) {
     if ((u32) (arg1 - 0xD) < 0xDU) {
         func_00069170(arg0 + 0x20, arg1);
     } else {
-        _ZN3paf9PhSRender8SetStyleEii(arg0 + 8);
+        ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::SetStyle((int) (arg1), (int) (arg2));
     }
 }
 #endif

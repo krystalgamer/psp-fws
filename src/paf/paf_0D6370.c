@@ -445,8 +445,8 @@ void func_000DA284(struct Unk_func_000DA284_0 *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000DA28C);
 
-void func_000DA2AC(s32 arg0) {
-    _ZN3paf9PhSRender8SetStyleEii(arg0 + 8);
+void func_000DA2AC(s32 arg0, s32 arg1, s32 arg2) {
+    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::SetStyle((int) (arg1), (int) (arg2));
 }
 
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000DA2C8);
@@ -491,8 +491,8 @@ void func_000DA4FC(struct Unk_vt_func_000DA4FC_arg0 **arg0) {
 
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000DA520);
 
-void func_000DA53C(s32 arg0) {
-    _ZNK3paf9PhSRender8GetStyleEiRi(arg0 + 8);
+void func_000DA53C(s32 arg0, s32 arg1, s32 arg2) {
+    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::GetStyle((int) (arg1), *(int *) (arg2));
 }
 
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000DA558);

@@ -105,6 +105,31 @@ def first_bad_func(v, mod):
     return None
 
 
+def map_syms(path):
+    """{symbol: address} of the text symbols of a link map, in map order."""
+    out = {}
+    for l in Path(path).read_text().splitlines():
+        m = re.match(r"\s+0x([0-9a-f]+)\s+(\S.*?)\s*$", l)
+        if m and not m[2].startswith("0x") and not m[2].endswith("NON_MATCHING"):
+            out.setdefault(m[2], int(m[1], 16))
+    return out
+
+
+def shifted_funcs(base_map, new_map):
+    """Functions that changed size: the function symbol before each place the shift grows."""
+    a, b = map_syms(base_map), map_syms(new_map)
+    prev, last, out = None, 0, set()
+    for n, x in sorted(a.items(), key=lambda kv: kv[1]):
+        if n not in b or " " in n or n.startswith(("D_", "jtbl_")):
+            continue
+        if b[n] - x != last:
+            if b[n] - x > last and prev:
+                out.add(prev)
+            last = b[n] - x
+        prev = n
+    return out
+
+
 def ctype_ret(proto):
     m = re.match(r"^\s*(.*?)\s*\b_Z\w+\s*\(", proto or "")
     return m[1].strip() if m else "M2C_UNK"
@@ -423,6 +448,7 @@ def main():
 
     def apply_all(skip_funcs, skip_names):
         tot_c = tot_r = 0
+        EXT_PROTO.clear()  # a skipped function keeps its prototype
         for f, es in ents.items():
             for e in es:
                 if e.kind != "cfunc" or "{" not in e.text:
@@ -618,6 +644,11 @@ def main():
         if EXT_PROTO:
             subprocess.run([sys.executable, str(ROOT / "tools/to_cxx.py"), mod, "--ver", ver, "--keep", "--no-build"],
                            cwd=ROOT, capture_output=True, text=True)
+    # a baseline link map of the first version (size changes move later symbols: find the function)
+    base_map = ROOT / "tmp/scratch" / f"cxx_calls_{mod}_{ver}.map"
+    subprocess.run(["tools/regress.sh", f"{ver}:{mod}"], cwd=ROOT, capture_output=True, text=True)
+    if (ROOT / f"tmp/build/{ver}/{mod}.map").exists():
+        base_map.write_text((ROOT / f"tmp/build/{ver}/{mod}.map").read_text())
     orig_text = {id(e): e.text for es in ents.values() for e in es}
     skip_funcs = set()
     for rnd in range(6):
@@ -637,6 +668,8 @@ def main():
             m = re.match(r"^(\w+):\S+: FAIL (.*)", l)
             if m and "MISMATCH" in m[2]:
                 n = first_bad_func(m[1], mod) or ""
+                if m[1] == ver and base_map.exists():
+                    culprits |= shifted_funcs(base_map, ROOT / f"tmp/build/{ver}/{mod}.map")
                 culprits.add(n)
                 dm = structify._demangle(n) if n.startswith("_Z") else ""
                 mm = re.search(r"(~?\w+)\(", dm or "")

@@ -45,10 +45,28 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV14Class_0002A310 is data (vptr = label - 8 + 8) */
+class Class_0002A310 {
+public:
+    s32 unk4;
+    virtual ~Class_0002A310();
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_0002AAF0 is data (vptr = label - 8 + 8) */
 class Class_0002AAF0 {
 public:
     virtual ~Class_0002AAF0();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0002B158 is data (vptr = label - 8 + 8) */
+class Class_0002B158 {
+public:
+    s32 unk4;
+    virtual ~Class_0002B158();
 };
 #endif
 
@@ -60,6 +78,14 @@ public:
     s8 unkC;
     Class_0002C150();
     virtual ~Class_0002C150();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0002C1D0 is data (vptr = label - 8 + 8) */
+class Class_0002C1D0 : public Class_0002C150 {
+public:
+    virtual ~Class_0002C1D0();
 };
 #endif
 
@@ -1544,15 +1570,31 @@ struct Unk_vt_func_00026300_temp_a0 {
 };
 
 #ifndef __cplusplus
+typedef struct Class_0002A310 Class_0002A310;
 typedef struct Class_0002AAF0 Class_0002AAF0;
+typedef struct Class_0002B158 Class_0002B158;
 typedef struct Class_0002C150 Class_0002C150;
+typedef struct Class_0002C1D0 Class_0002C1D0;
 typedef struct MessageDialog MessageDialog;
 typedef struct PhApplication PhApplication;
 typedef struct PhSRender PhSRender;
+struct Class_0002A310 {
+    void *vptr;
+    s32 unk4;
+};
 struct Class_0002AAF0 {
     void *vptr;
 };
+struct Class_0002B158 {
+    void *vptr;
+    s32 unk4;
+};
 struct Class_0002C150 {
+    void *vptr;
+    u8 pad4[0x8];
+    s8 unkC;
+};
+struct Class_0002C1D0 {
     void *vptr;
     u8 pad4[0x8];
     s8 unkC;
@@ -1643,14 +1685,21 @@ extern M2C_UNK func_00008E50;
 extern M2C_UNK func_0000D9E8;
 
 M2C_UNK InputDevice_PspPad_Lock(...);
+void _ZN14Class_0002A310D0Ev(struct Unk_func_0000B6A0_0 *arg0);
+void _ZN14Class_0002A310D1Ev(struct Unk_func_0000B678_0 *arg0);
+void _ZN14Class_0002A310D2Ev(struct Unk_func_0000B650_0 *arg0);
 void _ZN14Class_0002AAF0D0Ev(M2C_UNK **arg0);
 void _ZN14Class_0002AAF0D1Ev(M2C_UNK **arg0);
 void _ZN14Class_0002AAF0D2Ev(M2C_UNK **arg0);
+void _ZN14Class_0002B158D0Ev(struct Unk_func_0001AEF0_0 *arg0);
+void _ZN14Class_0002B158D2Ev(struct Unk_func_0001AEC8_0 *arg0);
 void _ZN14Class_0002C150C1Ev(M2C_UNK **arg0);
 void _ZN14Class_0002C150C2Ev(M2C_UNK **arg0);
 void _ZN14Class_0002C150D0Ev(M2C_UNK **arg0);
 void _ZN14Class_0002C150D1Ev(M2C_UNK **arg0);
 s32 _ZN14Class_0002C150D2Ev(void *self);
+M2C_UNK _ZN14Class_0002C1D0D0Ev(s32);
+void _ZN14Class_0002C1D0D2Ev(s32 **arg0);
 M2C_UNK _ZN3paf9PhSRender8SetStyleEif(s32);
 M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRf(s32);
 void func_0000018C(void);

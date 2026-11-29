@@ -63,7 +63,7 @@ def mangle_params(params):
 def ctor_body(text, label, structs):
     """m2c C of a C2/C1 -> (params, mangled params, body, base C2 name or None, fields) or None.
     The base ctor call (first statement, `B(arg0);`) and the vptr store go: the compiler emits them."""
-    m = re.match(r"^void \w+\((?:struct (\w+) \*|M2C_UNK \*\*|void \*|s32 )arg0((?:, [^)]*)?)\) \{\n(.*)\n\}\n*$",
+    m = re.match(r"^void \w+\((?:struct (\w+) \*|(?:const )?\w+ \*+ ?|s32 )arg0((?:, [^)]*)?)\) \{\n(.*)\n\}\n*$",
                  text, re.S)
     if not m:
         return None
@@ -72,7 +72,8 @@ def ctor_body(text, label, structs):
     if sig is None:
         return None
     lines = m[3].split("\n")
-    vp = [i for i, l in enumerate(lines) if re.match(rf"^    (?:arg0->unk0|\*arg0) = (?:\([^)]*\) )?&{label};$", l)]
+    vp = [i for i, l in enumerate(lines) if re.match(
+        rf"^    (?:arg0->unk0|\*arg0|M2C_FIELD\(arg0, [\w ]+\*+, 0\)) = (?:\([^)]*\) )?&{label};$", l)]
     if len(vp) != 1:
         return None
     del lines[vp[0]]
@@ -81,7 +82,7 @@ def ctor_body(text, label, structs):
     while k < len(lines) and (re.match(r"^    [\w ]+\**\s*\w+(?:\[\w+\])?;$", lines[k]) or not lines[k].strip()):
         k += 1
     base = None
-    bm = re.match(r"^    (\w+)\((?:\([^()]*\) )?arg0\);$", lines[k]) if k < len(lines) else None
+    bm = re.match(r"^    (\w+)\((?:(?:\([^()]*\) )?arg0)?\);$", lines[k]) if k < len(lines) else None
     if bm:
         base = bm[1]
         del lines[k]

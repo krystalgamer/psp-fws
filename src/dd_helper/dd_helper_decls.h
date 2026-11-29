@@ -38,6 +38,19 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV14Class_0000B538 is data (vptr = label - 8 + 8) */
+class Class_0000B538 {
+public:
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    u8 pad10[0x8];
+    s32 unk18;
+    virtual ~Class_0000B538();
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_0002C078 is data (vptr = label - 8 + 8) */
 class Class_0002C078 {
 public:
@@ -204,10 +217,19 @@ struct Unk_func_00008478_0 {
 
 #ifndef __cplusplus
 typedef struct Class_0000AAB8 Class_0000AAB8;
+typedef struct Class_0000B538 Class_0000B538;
 typedef struct Class_0002C078 Class_0002C078;
 typedef struct PhMenuList PhMenuList;
 struct Class_0000AAB8 {
     void *vptr;
+};
+struct Class_0000B538 {
+    void *vptr;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    u8 pad10[0x8];
+    s32 unk18;
 };
 struct Class_0002C078 {
     void *vptr;
@@ -288,6 +310,9 @@ s32 Job_isCanceled(s32);
 void _ZN14Class_0000AAB8D0Ev(M2C_UNK **arg0);
 void _ZN14Class_0000AAB8D1Ev(M2C_UNK **arg0);
 void _ZN14Class_0000AAB8D2Ev(M2C_UNK **arg0);
+void _ZN14Class_0000B538D0Ev(struct Unk_func_00007EB0_0 *arg0);
+void _ZN14Class_0000B538D1Ev(struct Unk_func_00007E4C_0 *arg0);
+void _ZN14Class_0000B538D2Ev(struct Unk_func_00007DE8_0 *arg0);
 void _ZN14Class_0002C078D0Ev(M2C_UNK **arg0);
 void _ZN14Class_0002C078D1Ev(M2C_UNK **arg0);
 void _ZN14Class_0002C078D2Ev(M2C_UNK **arg0);

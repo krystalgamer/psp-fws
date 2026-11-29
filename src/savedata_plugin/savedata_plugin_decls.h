@@ -99,6 +99,14 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV14Class_00022B58 is data (vptr = label - 8 + 8) */
+class Class_00022B58 {
+public:
+    virtual ~Class_00022B58();
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_00023078 (vptr D_00023078) */
 class Class_00023078 {
 public:
@@ -684,6 +692,7 @@ typedef struct Class_00022508 Class_00022508;
 typedef struct Class_00022560 Class_00022560;
 typedef struct Class_00022578 Class_00022578;
 typedef struct Class_000226A0 Class_000226A0;
+typedef struct Class_00022B58 Class_00022B58;
 typedef struct Class_00023078 Class_00023078;
 typedef struct MessageDialog MessageDialog;
 typedef struct PhAppear PhAppear;
@@ -714,6 +723,9 @@ struct Class_00022578 {
 struct Class_000226A0 {
     void *vptr;
     s32 unk4;
+};
+struct Class_00022B58 {
+    void *vptr;
 };
 struct Class_00023078 {
     void *vptr;
@@ -801,6 +813,9 @@ s32 Job_isCanceled(s32);
 void _ZN14Class_00022508D1Ev(M2C_UNK **arg0);
 void _ZN14Class_000226A0C1Ei(struct Unk_func_0000FB84_0 *arg0, s32 arg1);
 s32 _ZN14Class_000226A0C2Ei(s32, s32);
+void _ZN14Class_00022B58D0Ev(M2C_UNK **arg0);
+void _ZN14Class_00022B58D1Ev(M2C_UNK **arg0);
+void _ZN14Class_00022B58D2Ev(M2C_UNK **arg0);
 M2C_UNK _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(M2C_UNK *, s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
 s32 _ZN3vsh14GetString_BackE6Locale(M2C_UNK);
 s32 _ZN3vsh15GetString_EnterE6Locale(M2C_UNK);
