@@ -50,6 +50,13 @@ public:
 }
 #endif
 
+/* class layouts: fields moved by 4 bytes from FW 102 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 102
+#define LAYOUT_102_P4 (4)
+#else
+#define LAYOUT_102_P4 0
+#endif
+
 struct Unk_D_0001D580 {
     u8 pad0[0x10];
     s32 unk10;
