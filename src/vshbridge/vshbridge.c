@@ -3124,7 +3124,9 @@ s32 vshKernelLoadExecVSHDisk(const char *file, void *param) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshbridge", vshKernelLoadExecVSHDisk);
+s32 vshKernelLoadExecVSHDisk(const char *file, void *param) {
+    return sceKernelLoadExecVSHDisc(file, param);
+}
 #endif
 
 #if FW_VERSION < 103
