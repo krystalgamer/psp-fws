@@ -668,14 +668,16 @@ def once(retrying=False):
         for p in (ROOT / "tmp/asm" / new / mod).rglob("*.s"):
             vlabels.update(AUTO.findall(p.read_text()))
         # only names that label something in NEW (a name in the text may be a REF name for another address)
-        vlabels = {n for n in vlabels if n in roms and roms[n][1] == int(n[-8:], 16)}
+        vlabels = {n for n in vlabels if n not in roms or roms[n][1] == int(n[-8:], 16)}
         # addresses NEW's symbol file already names (exports/NIDs): an auto label there is that symbol
         named_at = {int(a, 16) for n, a in re.findall(r"^\s*(\w+)\s*=\s*0x([0-9A-Fa-f]+)\s*;", sym0, re.M)
                     if not AUTO.fullmatch(n)}
+        # addresses this run already names (shared names, e.g. an earlier version's _vNNN name)
+        lines_at = {int(a, 16) for a in re.findall(r"= 0x([0-9A-Fa-f]+);", "\n".join(lines))}
         for nn in sorted(vlabels | {n for n, _, _, _ in N}):
             if nn in canon_taken and mapping.get(nn) != nn and nn not in rev.values():
                 m = re.fullmatch(r"(func|D|jtbl)_([0-9A-F]{8})", nn)
-                if m and int(m[2], 16) not in named_at:
+                if m and int(m[2], 16) not in named_at and int(m[2], 16) not in lines_at:
                     attrs = ((" type:func" if m[1] == "func" else "") + where(nn, int(m[2], 16))).strip()
                     lines.append(f"{nn}_v{nv} = 0x{m[2]};" + (f" // {attrs}" if attrs else ""))
         body = symf.read_text() if symf.exists() else sym0  # with the seeded names
