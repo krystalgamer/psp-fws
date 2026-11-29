@@ -1518,6 +1518,7 @@
   "Class_00093028": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00093028 is data (vptr = label - 8 + 8) */\nclass Class_00093028 : public Class_0008D218 {\npublic:\n    virtual ~Class_00093028();\n};\n#endif",
   "LAYOUT_152_P12": "/* class layouts: fields moved by 12 bytes from FW 152 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 152\n#define LAYOUT_152_P12 (12)\n#else\n#define LAYOUT_152_P12 0\n#endif",
   "LAYOUT_152_P4": "/* class layouts: fields moved by 4 bytes from FW 152 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 152\n#define LAYOUT_152_P4 (4)\n#else\n#define LAYOUT_152_P4 0\n#endif",
+  "LAYOUT_201_P4": "/* class layouts: fields moved by 4 bytes from FW 201 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 201\n#define LAYOUT_201_P4 (4)\n#else\n#define LAYOUT_201_P4 0\n#endif",
   "Unk_func_00000F3C_temp_v0": "struct Unk_func_00000F3C_temp_v0 {\n    u8 pad0[0x4];\n    M2C_UNK (*unk4)(M2C_UNK *, M2C_UNK);\n};",
   "hand_func_00001B64": "typedef void (*func_ptr)(void);"
  },

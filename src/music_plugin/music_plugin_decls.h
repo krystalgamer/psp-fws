@@ -1288,6 +1288,13 @@ public:
 #define LAYOUT_152_P4 0
 #endif
 
+/* class layouts: fields moved by 4 bytes from FW 201 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 201
+#define LAYOUT_201_P4 (4)
+#else
+#define LAYOUT_201_P4 0
+#endif
+
 struct Unk_func_00000F3C_temp_v0 {
     u8 pad0[0x4];
     M2C_UNK (*unk4)(M2C_UNK *, M2C_UNK);

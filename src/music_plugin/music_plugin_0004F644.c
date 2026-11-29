@@ -2077,7 +2077,9 @@ s32 func_00052F94(void *arg0) {
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_00052F94);
+s32 func_00052F94(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x4);
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_000706AC);
 
