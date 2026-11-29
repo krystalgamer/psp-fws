@@ -3944,8 +3944,19 @@ u32 ether_crc32_be(const u8 *buf, u32 len) {
 }
 #endif
 
-#if FW_VERSION >= 282
+#if FW_VERSION >= 282 && FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/pspnet", func_00006AA8);
+#endif
+
+#if FW_VERSION == 352
+void func_00006AA8(void *arg0) {
+    void *temp_s0;
+
+    temp_s0 = M2C_FIELD(arg0, void **, 0xE0);
+    sceNetMemset(temp_s0 + M2C_FIELD(temp_s0, u8 *, 5) + 8, 0, 6);
+    M2C_FIELD(temp_s0, s8 *, 6) = 0;
+    M2C_FIELD(temp_s0, s8 *, 4) = 0;
+}
 #endif
 
 s32 ether_multiaddr(struct sockaddr *sa, u8 *addrlo, u8 *addrhi) {
