@@ -155,6 +155,14 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV16Class_00044DF0_2 is data (vptr = label - 8 + 8) */
+class Class_00044DF0_2 : public Class_00042AE0 {
+public:
+    virtual ~Class_00044DF0_2();
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_00045238 is data (vptr = label - 8 + 8) */
 class Class_00045238 {
 public:
@@ -184,6 +192,7 @@ typedef struct Class_00042AE0 Class_00042AE0;
 typedef struct Class_00043FD0 Class_00043FD0;
 typedef struct Class_00043FF0 Class_00043FF0;
 typedef struct Class_00044140 Class_00044140;
+typedef struct Class_00044DF0_2 Class_00044DF0_2;
 typedef struct Class_00045238 Class_00045238;
 typedef struct FixedAlloc FixedAlloc;
 typedef struct MessageDialog MessageDialog;
@@ -218,6 +227,9 @@ struct Class_00043FF0 {
     void *vptr;
 };
 struct Class_00044140 {
+    void *vptr;
+};
+struct Class_00044DF0_2 {
     void *vptr;
 };
 struct Class_00045238 {
@@ -417,6 +429,9 @@ void _ZN14Class_00044140D2Ev(void *arg0);
 void _ZN14Class_00045238D0Ev(void *arg0);
 void _ZN14Class_00045238D1Ev(void *arg0);
 void _ZN14Class_00045238D2Ev(void *arg0);
+void _ZN16Class_00044DF0_2D0Ev(s32 **arg0);
+void _ZN16Class_00044DF0_2D1Ev(s32 **arg0);
+void _ZN16Class_00044DF0_2D2Ev(s32 **arg0);
 M2C_UNK _ZN3paf4View11ForEachPageEPFbPS0_PvS2_ES2_(s32, M2C_UNK *, void *);
 M2C_UNK _ZN3paf4View12PageActivateEPv(void *, s32);
 M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(s32, M2C_UNK *);
