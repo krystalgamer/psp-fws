@@ -5108,7 +5108,7 @@ void func_00069CB8(void);
 void func_00069CF8(void);
 s32 func_00069D18(s32 arg0, s32 arg1);
 s32 func_00069D44(void);
-void func_0006A0D0(struct Unk_func_0006A0D0_0 *arg0, s32 arg1, s32 arg2);
+void func_0006A0D0(struct Unk_func_0006A0D0_0 *arg0, s32 arg1, bool arg2);
 void func_0006A0F4(struct Unk_func_0006A0F4_0 *arg0, s32 arg1, s32 arg2);
 void func_0006A118(struct Unk_func_0006A118_0 *arg0, s32 arg1, float farg0);
 void func_0006A140(struct Unk_func_0006A140_0 *arg0, s32 arg1, s32 arg2);
