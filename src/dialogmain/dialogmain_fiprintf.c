@@ -4,5 +4,13 @@
 #include "dialogmain_decls.h"
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/dialogmain_fiprintf", func_00001328);
+s32 func_00001328(char *buf, const char *fmt, ...) {
+    s32 ret;
+    __builtin_va_list ap;
+
+    __builtin_va_start(ap, fmt);
+    ret = sce_paf_private_vsprintf(buf, fmt, ap);
+    __builtin_va_end(ap);
+    return ret;
+}
 #endif
