@@ -2103,7 +2103,22 @@ INCLUDE_ASM("nonmatchings/loadcore", sceKernelDcacheWBinvAll);
 
 INCLUDE_ASM("nonmatchings/loadcore", sceKernelIcacheClearAll);
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 152 && FW_VERSION < 250
+s32 func_00005338(const char *s1, const char *s2) {
+    if (s1 == NULL || s2 == NULL) {
+        if (s1 == s2)
+            return 0;
+        return (s1 == NULL) ? -1 : 1;
+    }
+    while (*s1 == *s2++) {
+        if (*s1++ == 0)
+            return 0;
+    }
+    return *s1 - *(s2 - 1);
+}
+#endif
+
+#if FW_VERSION < 152 || (FW_VERSION >= 250 && FW_VERSION < 282)
 INCLUDE_ASM("nonmatchings/loadcore", func_00005338);
 #endif
 
@@ -2155,7 +2170,25 @@ u8 *func_00006434(u8 *arg0, u8 *arg1) {
 }
 #endif
 
+#if FW_VERSION < 250
+char *func_0000646C(char *dst, const char *src, s32 n) {
+    char *d = dst;
+    s32 i;
+
+    if (dst == NULL || src == NULL)
+        return NULL;
+    for (i = 0; i < n; i++) {
+        if ((*d++ = *src++) == '\0') {
+            for (i++; i < n; i++)
+                *d++ = '\0';
+            return dst;
+        }
+    }
+    return dst;
+}
+#else
 INCLUDE_ASM("nonmatchings/loadcore", func_0000646C);
+#endif
 
 INCLUDE_ASM("nonmatchings/loadcore", func_000064E8);
 
