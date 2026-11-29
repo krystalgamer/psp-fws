@@ -1,9 +1,9 @@
 /* compiler[271]: 1.9.2 */
-/* cflags[271]: -O2 -frename-registers -mext */
+/* cflags[271]: -O2 -frename-registers -fno-builtin -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
-/* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
+/* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -fno-builtin -mext */
 /* cflags[100,102,103]: -O2 -frename-registers -fno-builtin */
-/* cflags: -O2 -frename-registers */
+/* cflags: -O2 -frename-registers -fno-builtin */
 #include "common.h"
 #include "k1.h"
 #include "lfatfs_decls.h"
@@ -460,7 +460,17 @@ s32 module_reboot_before(void) {
 }
 #endif
 
-#if FW_VERSION >= 282
+#if FW_VERSION >= 300
+s32 module_reboot_before(void) {
+    func_000004C4();
+    sceIoUnassign(&D_0000CD94);
+    sceIoUnassign(&D_0000CDB4);
+    func_00009F04();
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/lfatfs", module_reboot_before);
 #endif
 
@@ -1297,7 +1307,35 @@ s32 UFatIoctl2(SceIoIob *iob, s32 cmd, void *indata, SceSize inlen, void *outdat
 }
 #endif
 
-#if FW_VERSION >= 250 && FW_VERSION < 282
+#if FW_VERSION >= 250 && FW_VERSION < 271
+s32 UFatIoctl2(SceIoIob *iob, s32 cmd, void *indata, SceSize inlen, void *outdata, SceSize outlen) {
+    s32 args[6];
+    s32 ret;
+
+    if (func_00009514(iob) != 0) {
+        Kprintf(g_lfatfsEaccessFmt, "UFatIoctl2");
+        return 0x8001000D;
+    }
+    ret = wait_sema(D_0000EC14);
+    if (ret != 0) {
+        Kprintf(D_0000CF9C, "UFatIoctl2", ret);
+        return 0x80010005;
+    }
+    args[0] = (s32)iob;
+    args[1] = (s32)cmd;
+    args[2] = (s32)indata;
+    args[3] = (s32)inlen;
+    args[4] = (s32)outdata;
+    args[5] = (s32)outlen;
+    func_00009150();
+    ret = sceKernelExtendKernelStack(0x1000, func_00003B3C, args);
+    func_00009150();
+    signal_sema(D_0000EC14);
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/lfatfs", UFatIoctl2);
 #endif
 
@@ -4971,7 +5009,7 @@ INCLUDE_ASM("nonmatchings/lfatfs", df_write);
 INCLUDE_ASM("nonmatchings/lfatfs", df_lseek);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 152
 s32 func_0000AC4C(SceIoIob *iob, s32 cmd, void *indata, SceSize inlen, void *outdata, SceSize outlen) {
     LFlashPart *part = iob->i_private;
     LFlashDev *dev = &D_0000EED0;
@@ -4996,7 +5034,7 @@ s32 func_0000AC4C(SceIoIob *iob, s32 cmd, void *indata, SceSize inlen, void *out
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 152 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/lfatfs", func_0000AC4C);
 #endif
 
