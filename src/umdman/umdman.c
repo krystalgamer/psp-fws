@@ -6834,11 +6834,7 @@ s32 func_000073D4(s32 unused, s32 *arg) {
 }
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || (FW_VERSION >= 151 && FW_VERSION < 201)
-INCLUDE_ASM("nonmatchings/umdman", func_000073D4);
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_000073D4(s32 unused, s32 *arg) {
     void *sp0;
     u32 sp4;
@@ -6854,6 +6850,10 @@ s32 func_000073D4(s32 unused, s32 *arg) {
     sceKernelSetEventFlag(D_00012C00, 0x400U);
     return 0;
 }
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/umdman", func_000073D4);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -9056,11 +9056,7 @@ u32 func_0000B2FC(void *common) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/umdman", func_0000B2FC);
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 u32 func_0000B2FC(void *common) {
     s32 temp_a0;
 
