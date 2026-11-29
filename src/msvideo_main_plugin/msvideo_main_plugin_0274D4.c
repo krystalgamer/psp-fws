@@ -23,33 +23,19 @@ void func_00027688(M2C_UNK **arg0) {
     *arg0 = &D_000B0F78;
 }
 
-#if FW_VERSION < 352
 void func_00027698(s32 **arg0) {
     *arg0 = &D_000B0F78;
     operator delete((void *) ((s32) arg0));
 }
-#else
-void func_00027698(s32 **arg0) {
-    *arg0 = &D_000B0F78;
-    operator delete((void *) ((s32) arg0));
-}
-#endif
 
 void func_000276C0(M2C_UNK **arg0) {
     *arg0 = &D_000B0F88;
 }
 
-#if FW_VERSION < 352
 void func_000276D0(s32 **arg0) {
     *arg0 = &D_000B0F88;
     operator delete((void *) ((s32) arg0));
 }
-#else
-void func_000276D0(s32 **arg0) {
-    *arg0 = &D_000B0F88;
-    operator delete((void *) ((s32) arg0));
-}
-#endif
 
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_0274D4", func_000276F8);

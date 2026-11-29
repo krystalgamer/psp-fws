@@ -414,17 +414,10 @@ void func_00047190(M2C_UNK **arg0) {
     *arg0 = &D_000B3350;
 }
 
-#if FW_VERSION < 352
 void func_000471A0(s32 **arg0) {
     *arg0 = &D_000B3350;
     operator delete((void *) ((s32) arg0));
 }
-#else
-void func_000471A0(s32 **arg0) {
-    *arg0 = &D_000B3350;
-    operator delete((void *) ((s32) arg0));
-}
-#endif
 
 void func_000471C8(struct Unk_func_000471C8_0 *arg0) {
     arg0->unk0 = &D_000B32B8;
@@ -4424,17 +4417,10 @@ void func_0005EADC(M2C_UNK **arg0) {
     *arg0 = &D_000B3A40;
 }
 
-#if FW_VERSION < 352
 void func_0005EAEC(s32 **arg0) {
     *arg0 = &D_000B3A40;
     operator delete((void *) ((s32) arg0));
 }
-#else
-void func_0005EAEC(s32 **arg0) {
-    *arg0 = &D_000B3A40;
-    operator delete((void *) ((s32) arg0));
-}
-#endif
 
 void func_0005EB14(s32 arg0) {
     D_002320A4 = arg0;
@@ -5410,14 +5396,9 @@ void func_000602DC(void *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_044E48", func_00060ED8);
 
-void func_0006035C(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000B40E0;
-    func_000612B4(M2C_FIELD(arg0, s32 *, 4));
+Class_000B40E0::~Class_000B40E0() {
+    func_000612B4(M2C_FIELD(this, s32 *, 4));
 }
-
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin_044E48", func_00060F40);
-
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin_044E48", func_00060F68);
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_044E48", func_00060FA4);
 
@@ -5455,6 +5436,10 @@ void func_0006065C(void) {
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_044E48", D_000B40C8);
 
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_044E48", D_000B40E0);
+
+#if FW_VERSION < 350
+__asm__(".globl _ZTV14Class_000B40E0\n_ZTV14Class_000B40E0 = D_000B40E0 - 8\n");
+#endif
 
 #if FW_VERSION == 352
 __asm__(".globl _ZTV14Class_000B40E0\n_ZTV14Class_000B40E0 = D_000B40E0 - 8\n");
@@ -5655,17 +5640,10 @@ void func_00061F54(M2C_UNK **arg0) {
     *arg0 = &D_000B4118;
 }
 
-#if FW_VERSION < 352
 void func_00061F64(s32 **arg0) {
     *arg0 = &D_000B4118;
     operator delete((void *) ((s32) arg0));
 }
-#else
-void func_00061F64(s32 **arg0) {
-    *arg0 = &D_000B4118;
-    operator delete((void *) ((s32) arg0));
-}
-#endif
 
 #if FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_044E48", func_00061594);

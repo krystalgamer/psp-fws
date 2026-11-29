@@ -138,26 +138,9 @@ INCLUDE_ASM("nonmatchings/video_main_plugin", func_00000344);
 
 INCLUDE_ASM("nonmatchings/video_main_plugin", func_00000404);
 
-void func_00000460(M2C_UNK **arg0) {
-    *arg0 = &D_00051ED8;
+Class_00051ED8::~Class_00051ED8() {
     D_00057218 = 0;
-    func_00005878((s32) ((u8 *) arg0 + 0x28));
-    _ZN14Class_00051D68D2Ev((s32) arg0);
-}
-
-void func_000004A4(M2C_UNK **arg0) {
-    *arg0 = &D_00051ED8;
-    D_00057218 = 0;
-    func_00005878((s32) ((u8 *) arg0 + 0x28));
-    _ZN14Class_00051D68D2Ev((s32) arg0);
-}
-
-void func_000004E8(M2C_UNK **arg0) {
-    *arg0 = &D_00051ED8;
-    D_00057218 = 0;
-    func_00005878((s32) ((u8 *) arg0 + 0x28));
-    _ZN14Class_00051D68D2Ev((s32) arg0);
-    operator delete((void *) ((s32) arg0));
+    func_00005878((s32) ((u8 *) this + 0x28));
 }
 
 INCLUDE_ASM("nonmatchings/video_main_plugin", func_00000534);

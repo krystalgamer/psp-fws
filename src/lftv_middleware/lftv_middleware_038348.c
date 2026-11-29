@@ -19,7 +19,13 @@ s32 func_000383E8(struct Unk_func_000383E8_0 *arg0) {
 
 #if FW_VERSION >= 303
 INCLUDE_RODATA("nonmatchings/lftv_middleware_038348", D_00056460);
+#endif
 
+#if FW_VERSION >= 303 && FW_VERSION < 352
+__asm__(".globl _ZTV14Class_00056460\n_ZTV14Class_00056460 = D_00056460 - 8\n");
+#endif
+
+#if FW_VERSION >= 303
 INCLUDE_RODATA("nonmatchings/lftv_middleware_038348", D_00056480);
 #endif
 

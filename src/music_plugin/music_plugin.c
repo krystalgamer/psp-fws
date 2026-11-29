@@ -3387,23 +3387,9 @@ INCLUDE_ASM("nonmatchings/music_plugin", func_00019658);
 
 INCLUDE_ASM("nonmatchings/music_plugin", func_000196B4);
 
-void func_00019710(M2C_UNK **arg0) {
-    *arg0 = &D_0005CE98;
+Class_0005CE98::~Class_0005CE98() {
     func_0001992C();
-    func_00019AEC((s32) ((u8 *) arg0 + 0x808));
-}
-
-void func_0001974C(M2C_UNK **arg0) {
-    *arg0 = &D_0005CE98;
-    func_0001992C();
-    func_00019AEC((s32) ((u8 *) arg0 + 0x808));
-}
-
-void func_00019788(s32 **arg0) {
-    *arg0 = &D_0005CE98;
-    func_0001992C();
-    func_00019AEC((s32) ((u8 *) arg0 + 0x808));
-    operator delete((void *) (arg0));
+    func_00019AEC((s32) ((u8 *) this + 0x808));
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin", func_000197C8);
@@ -3458,6 +3444,8 @@ INCLUDE_RODATA("nonmatchings/music_plugin", D_0005CE80);
 INCLUDE_RODATA("nonmatchings/music_plugin", D_0005CE88);
 
 INCLUDE_RODATA("nonmatchings/music_plugin", D_0005CE98);
+
+__asm__(".globl _ZTV14Class_0005CE98\n_ZTV14Class_0005CE98 = D_0005CE98 - 8\n");
 
 INCLUDE_ASM("nonmatchings/music_plugin", func_00019E44);
 
@@ -4874,26 +4862,26 @@ INCLUDE_ASM("nonmatchings/music_plugin", func_0001E1A8);
 
 void func_0001E224(M2C_UNK **arg0) {
     *arg0 = &D_0005D138;
-    func_0002DBE4((u8 *) arg0 + 0x24);
-    func_0002D928((u8 *) arg0 + 0x1C);
-    func_0002DBE4((u8 *) arg0 + 0x14);
-    func_0002D928((u8 *) arg0 + 0xC);
+    ((Class_0005E098 *) ((u8 *) arg0 + 0x24))->Class_0005E098::~Class_0005E098();
+    ((Class_0005E088 *) ((u8 *) arg0 + 0x1C))->Class_0005E088::~Class_0005E088();
+    ((Class_0005E098 *) ((u8 *) arg0 + 0x14))->Class_0005E098::~Class_0005E098();
+    ((Class_0005E088 *) ((u8 *) arg0 + 0xC))->Class_0005E088::~Class_0005E088();
 }
 
 void func_0001E274(s32 **arg0) {
     *arg0 = &D_0005D138;
-    func_0002DBE4((u8 *) arg0 + 0x24);
-    func_0002D928((u8 *) arg0 + 0x1C);
-    func_0002DBE4((u8 *) arg0 + 0x14);
-    func_0002D928((u8 *) arg0 + 0xC);
+    ((Class_0005E098 *) ((u8 *) arg0 + 0x24))->Class_0005E098::~Class_0005E098();
+    ((Class_0005E088 *) ((u8 *) arg0 + 0x1C))->Class_0005E088::~Class_0005E088();
+    ((Class_0005E098 *) ((u8 *) arg0 + 0x14))->Class_0005E098::~Class_0005E098();
+    ((Class_0005E088 *) ((u8 *) arg0 + 0xC))->Class_0005E088::~Class_0005E088();
 }
 
 void func_0001E2C4(s32 **arg0) {
     *arg0 = &D_0005D138;
-    func_0002DBE4((u8 *) arg0 + 0x24);
-    func_0002D928((u8 *) arg0 + 0x1C);
-    func_0002DBE4((u8 *) arg0 + 0x14);
-    func_0002D928((u8 *) arg0 + 0xC);
+    ((Class_0005E098 *) ((u8 *) arg0 + 0x24))->Class_0005E098::~Class_0005E098();
+    ((Class_0005E088 *) ((u8 *) arg0 + 0x1C))->Class_0005E088::~Class_0005E088();
+    ((Class_0005E098 *) ((u8 *) arg0 + 0x14))->Class_0005E098::~Class_0005E098();
+    ((Class_0005E088 *) ((u8 *) arg0 + 0xC))->Class_0005E088::~Class_0005E088();
     operator delete((void *) (arg0));
 }
 #endif

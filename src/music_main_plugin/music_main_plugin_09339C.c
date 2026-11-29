@@ -164,23 +164,8 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_09339C", func_0008AB58);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_09339C", func_0008ABB4);
 
-void func_0008AC10(M2C_UNK **arg0) {
-    *arg0 = &D_00098068;
-    ((Class_00097D20 *) ((u8 *) arg0 + 0xC))->Class_00097D20::~Class_00097D20();
-    _ZN14Class_00097E48D2Ev((s32) arg0);
-}
-
-void func_0008AC4C(M2C_UNK **arg0) {
-    *arg0 = &D_00098068;
-    ((Class_00097D20 *) ((u8 *) arg0 + 0xC))->Class_00097D20::~Class_00097D20();
-    _ZN14Class_00097E48D2Ev((s32) arg0);
-}
-
-void func_0008AC88(M2C_UNK **arg0) {
-    *arg0 = &D_00098068;
-    ((Class_00097D20 *) ((u8 *) arg0 + 0xC))->Class_00097D20::~Class_00097D20();
-    _ZN14Class_00097E48D2Ev((s32) arg0);
-    operator delete((void *) (arg0));
+Class_00098068::~Class_00098068() {
+    ((Class_00097D20 *) ((u8 *) this + 0xC))->Class_00097D20::~Class_00097D20();
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_09339C", func_0008ACCC);
@@ -750,6 +735,8 @@ INCLUDE_RODATA("nonmatchings/music_main_plugin_09339C", D_0009805C);
 
 #if FW_VERSION == 260
 INCLUDE_RODATA("nonmatchings/music_main_plugin_09339C", D_00098068);
+
+__asm__(".globl _ZTV14Class_00098068\n_ZTV14Class_00098068 = D_00098068 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/music_main_plugin_09339C", D_00098078);
 

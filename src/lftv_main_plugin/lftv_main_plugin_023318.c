@@ -72,6 +72,10 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_023318", func_00023754);
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_023318", D_0005A718);
 #endif
 
+#if FW_VERSION < 270
+__asm__(".globl _ZTV14Class_0005A718\n_ZTV14Class_0005A718 = D_0005A718 - 8\n");
+#endif
+
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_023318", func_000237A0);
 
 #if FW_VERSION < 270

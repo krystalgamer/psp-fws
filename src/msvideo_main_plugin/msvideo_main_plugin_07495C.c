@@ -15,21 +15,12 @@ void func_00074998(M2C_UNK **arg0) {
     *arg0 = &D_000AF3E8;
 }
 
-#if FW_VERSION < 352
 void func_000749D4(s32 **arg0) {
     *arg0 = &D_000B48E0;
     func_00075144();
     *arg0 = &D_000AF3E8;
     operator delete((void *) ((s32) arg0));
 }
-#else
-void func_000749D4(s32 **arg0) {
-    *arg0 = &D_000B48E0;
-    func_00075144();
-    *arg0 = &D_000AF3E8;
-    operator delete((void *) ((s32) arg0));
-}
-#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_07495C", func_00074A18);
 

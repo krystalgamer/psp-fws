@@ -98,6 +98,14 @@ public:
 };
 #endif
 
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000201C8 is data (vptr = label - 8 + 8) */
+class Class_000201C8 {
+public:
+    virtual ~Class_000201C8();
+};
+#endif
+
 struct D_0001C24C_s {
     s32 unk0;
     s32 unk4;
@@ -229,6 +237,7 @@ typedef struct Class_0001FE90 Class_0001FE90;
 typedef struct Class_0001FEA0 Class_0001FEA0;
 typedef struct Class_0001FFC8 Class_0001FFC8;
 typedef struct Class_00020010 Class_00020010;
+typedef struct Class_000201C8 Class_000201C8;
 typedef struct MessageDialog MessageDialog;
 typedef struct PhHandler PhHandler;
 struct Class_0001F5F8 {
@@ -256,6 +265,9 @@ struct Class_0001FFC8 {
     void *vptr;
 };
 struct Class_00020010 {
+    void *vptr;
+};
+struct Class_000201C8 {
     void *vptr;
 };
 struct MessageDialog {
@@ -420,6 +432,9 @@ void _ZN14Class_0001FFC8D0Ev(s32 **arg0);
 void _ZN14Class_0001FFC8D1Ev(M2C_UNK **arg0);
 s32 _ZN14Class_0001FFC8D2Ev(void);
 s32 _ZN14Class_00020010D2Ev(s32);
+void _ZN14Class_000201C8D0Ev(s32 **arg0);
+void _ZN14Class_000201C8D1Ev(M2C_UNK **arg0);
+void _ZN14Class_000201C8D2Ev(M2C_UNK **arg0);
 s32 _ZN3vsh14GetString_BackE6Locale(M2C_UNK);
 s32 _ZN3vsh15GetString_EnterE6Locale(M2C_UNK);
 s32 _ZN3vsh16GetString_OptionE6Locale(M2C_UNK);

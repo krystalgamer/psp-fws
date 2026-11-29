@@ -818,12 +818,10 @@ void func_000358B8(M2C_UNK **arg0) {
     *arg0 = &D_000B24C0;
 }
 
-#if FW_VERSION < 352
 void func_000358C8(s32 **arg0) {
     *arg0 = &D_000B24C0;
     operator delete((void *) ((s32) arg0));
 }
-#endif
 
 #if FW_VERSION >= 330 && FW_VERSION < 352
 s32 func_00037628(void) {
@@ -832,11 +830,6 @@ s32 func_00037628(void) {
 #endif
 
 #if FW_VERSION == 352
-void func_000358C8(s32 **arg0) {
-    *arg0 = &D_000B24C0;
-    operator delete((void *) ((s32) arg0));
-}
-
 s32 func_000358F0(void) {
     return 1;
 }
@@ -3085,19 +3078,11 @@ void func_00041838(M2C_UNK **arg0) {
     func_00041904((s32) arg0);
 }
 
-#if FW_VERSION < 352
 void func_00041860(s32 **arg0) {
     *arg0 = &D_000B2F00;
     func_00041904((s32) arg0);
     operator delete((void *) ((s32) arg0));
 }
-#else
-void func_00041860(s32 **arg0) {
-    *arg0 = &D_000B2F00;
-    func_00041904((s32) arg0);
-    operator delete((void *) ((s32) arg0));
-}
-#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", func_00041898);
 

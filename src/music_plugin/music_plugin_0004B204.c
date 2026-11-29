@@ -247,20 +247,8 @@ INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004CDDC);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004CE58);
 
-void func_0004CED4(M2C_UNK **arg0) {
-    *arg0 = &D_00060948;
-    func_00001290((s32) ((u8 *) arg0 + 0x4050));
-}
-
-void func_0004CEFC(M2C_UNK **arg0) {
-    *arg0 = &D_00060948;
-    func_00001290((s32) ((u8 *) arg0 + 0x4050));
-}
-
-void func_0004CF24(s32 **arg0) {
-    *arg0 = &D_00060948;
-    func_00001290((s32) ((u8 *) arg0 + 0x4050));
-    operator delete((void *) (arg0));
+Class_00060948::~Class_00060948() {
+    func_00001290((s32) ((u8 *) this + 0x4050));
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004CF60);

@@ -3,12 +3,21 @@
 #include "common.h"
 #include "lftv_middleware_decls.h"
 
-#if FW_VERSION < 352
+#if FW_VERSION < 303
 void func_00039E3C(s32 **arg0) {
     *arg0 = &D_00056628;
     operator delete((void *) (arg0));
 }
-#else
+#endif
+
+#if FW_VERSION >= 303 && FW_VERSION < 352
+void _ZN14Class_00056628D0Ev(s32 **arg0) {
+    *arg0 = &D_00056628;
+    operator delete((void *) (arg0));
+}
+#endif
+
+#if FW_VERSION == 352
 void func_00039E3C(s32 **arg0) {
     *arg0 = &D_00056628;
     scePaf_6261C0A5(arg0);

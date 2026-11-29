@@ -1003,18 +1003,9 @@ INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_00018940);
 #if FW_VERSION >= 330 && FW_VERSION < 352
 INCLUDE_RODATA("nonmatchings/camera_plugin_00D554", D_00023F70);
 
-void func_000199EC(s32 **arg0) {
-    func_0001AE90(arg0);
-    M2C_FIELD(arg0, s32 **, 0) = &D_00023FC0;
-    M2C_FIELD(arg0, s8 *, 0x10) = 0;
-    M2C_FIELD(arg0, s8 *, 0x11) = 0;
-}
-
-void func_00019A24(s32 **arg0) {
-    func_0001AE90(arg0);
-    M2C_FIELD(arg0, s32 **, 0) = &D_00023FC0;
-    M2C_FIELD(arg0, s8 *, 0x10) = 0;
-    M2C_FIELD(arg0, s8 *, 0x11) = 0;
+Class_00023FC0::Class_00023FC0() {
+    M2C_FIELD(this, s8 *, 0x10) = 0;
+    M2C_FIELD(this, s8 *, 0x11) = 0;
 }
 
 Class_00023FC0::~Class_00023FC0() {
@@ -1543,13 +1534,25 @@ s32 func_0001AE80(void) {
 void func_0001AE88(void) {
 }
 
+#if FW_VERSION < 330 || FW_VERSION == 352
 void func_0001AE90(M2C_UNK **arg0) {
     *arg0 = &D_000241E0;
 }
+#else
+void _ZN14Class_00022C20C2Ev(M2C_UNK **arg0) {
+    *arg0 = &D_000241E0;
+}
+#endif
 
+#if FW_VERSION < 330 || FW_VERSION == 352
 void func_0001AEA0(M2C_UNK **arg0) {
     *arg0 = &D_000241E0;
 }
+#else
+void _ZN14Class_00022C20C1Ev(M2C_UNK **arg0) {
+    *arg0 = &D_000241E0;
+}
+#endif
 
 #if FW_VERSION >= 330
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", _ZN14Class_00022C20D2Ev);

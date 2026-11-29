@@ -61,6 +61,14 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV14Class_000202C8 is data (vptr = label - 8 + 8) */
+class Class_000202C8 {
+public:
+    virtual ~Class_000202C8();
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_00024F10 (vptr D_00024F10, -fno-rtti: typeinfo slot 0):
    1.00 [vfunc00, vfunc04, D1, D0, vfunc10], 1.50+ [vfunc00, vfunc04, vfunc08, D1, D0, vfunc14] */
 class Class_00024F10 : public Class_000119A0 {
@@ -195,6 +203,8 @@ public:
 /* vtable _ZTV14Class_00025288 is data (vptr = label - 8 + 8) */
 class Class_00025288 {
 public:
+    s32 unk4;
+    Class_00025288(s32 arg1);
     virtual ~Class_00025288();
 };
 #endif
@@ -792,6 +802,7 @@ typedef struct Class_000119A0 Class_000119A0;
 typedef struct Class_0001F6D0 Class_0001F6D0;
 typedef struct Class_0001F908 Class_0001F908;
 typedef struct Class_0001FC80 Class_0001FC80;
+typedef struct Class_000202C8 Class_000202C8;
 typedef struct Class_00020470 Class_00020470;
 typedef struct Class_00024E28 Class_00024E28;
 typedef struct Class_00024F10 Class_00024F10;
@@ -813,6 +824,7 @@ struct Class_000119A0 {
 };
 struct Class_0001F6D0 {
     void *vptr;
+    s32 unk4;
 };
 struct Class_0001F908 {
     void *vptr;
@@ -827,6 +839,9 @@ struct Class_0001FC80 {
     s32 unk20;
     u8 pad24[0x4];
     s32 unk28;
+};
+struct Class_000202C8 {
+    void *vptr;
 };
 struct Class_00020470 {
     void *vptr;
@@ -884,6 +899,7 @@ struct Class_00025160 {
 };
 struct Class_00025288 {
     void *vptr;
+    s32 unk4;
 };
 struct Class_000252B8 {
     void *vptr;
@@ -1005,6 +1021,9 @@ void _ZN14Class_0001F908D2Ev(M2C_UNK **arg0);
 void _ZN14Class_0001FC8011LoadTextureEv(void *self);
 void _ZN14Class_0001FC80C1Eii(void *self, s32 owner, s32 arg2);
 void _ZN14Class_0001FC80C2Eii(void *self, s32 owner, s32 arg2);
+void _ZN14Class_000202C8D0Ev(M2C_UNK **arg0);
+void _ZN14Class_000202C8D1Ev(M2C_UNK **arg0);
+void _ZN14Class_000202C8D2Ev(M2C_UNK **arg0);
 void _ZN14Class_00024E28D0Ev(M2C_UNK **arg0);
 void _ZN14Class_00024E28D1Ev(M2C_UNK **arg0);
 void _ZN14Class_00024E28D2Ev(M2C_UNK **arg0);
@@ -1018,6 +1037,8 @@ void _ZN14Class_00025148D2Ev(void *self);
 void _ZN14Class_000251605ResetEv(void *self);
 void _ZN14Class_00025160C2Ei(void *self, s32 owner);
 void _ZN14Class_00025160D2Ev(void *self);
+void _ZN14Class_00025288C1Ei(void *arg0, s32 arg1);
+s32 _ZN14Class_00025288C2Ei(s32 arg0, s32 arg1);
 void _ZN14Class_00025288D0Ev(M2C_UNK **arg0);
 void _ZN14Class_00025288D1Ev(M2C_UNK **arg0);
 s32 _ZN14Class_00025288D2Ev(void);

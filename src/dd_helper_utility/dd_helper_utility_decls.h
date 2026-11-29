@@ -28,6 +28,22 @@ public:
 };
 #endif
 
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00004AC8 is data (vptr = label - 8 + 8) */
+class Class_00004AC8 {
+public:
+    virtual ~Class_00004AC8();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00004AF0 is data (vptr = label - 8 + 8) */
+class Class_00004AF0 {
+public:
+    virtual ~Class_00004AF0();
+};
+#endif
+
 struct Unk_func_000005A4_0 {
     M2C_UNK * unk0;
     s32 unk4;
@@ -67,7 +83,15 @@ struct Unk_func_00001120_0 {
 
 #ifndef __cplusplus
 typedef struct Class_000047C8 Class_000047C8;
+typedef struct Class_00004AC8 Class_00004AC8;
+typedef struct Class_00004AF0 Class_00004AF0;
 struct Class_000047C8 {
+    void *vptr;
+};
+struct Class_00004AC8 {
+    void *vptr;
+};
+struct Class_00004AF0 {
     void *vptr;
 };
 #endif
@@ -85,6 +109,12 @@ extern s32 D_00006F3C;
 void _ZN14Class_000047C8D0Ev(M2C_UNK **arg0);
 void _ZN14Class_000047C8D1Ev(M2C_UNK **arg0);
 void _ZN14Class_000047C8D2Ev(M2C_UNK **arg0);
+void _ZN14Class_00004AC8D0Ev(void *arg0);
+void _ZN14Class_00004AC8D1Ev(void *arg0);
+void _ZN14Class_00004AC8D2Ev(void *arg0);
+void _ZN14Class_00004AF0D0Ev(M2C_UNK **arg0);
+void _ZN14Class_00004AF0D1Ev(M2C_UNK **arg0);
+void _ZN14Class_00004AF0D2Ev(M2C_UNK **arg0);
 M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
 M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);
 M2C_UNK func_00000000(...);

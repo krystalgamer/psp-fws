@@ -5028,6 +5028,23 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_00007CE0);
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_00007D64);
 
+#if FW_VERSION != 282
+Class_0000B538::~Class_0000B538() {
+    s32 temp_v0;
+    s32 temp_v1;
+
+    temp_v1 = this->unkC;
+    if (temp_v1 > 0) {
+        sceHttpDeleteRequest(temp_v1);
+    }
+    temp_v0 = this->unk8;
+    if (temp_v0 > 0) {
+        sceHttpDeleteConnection(temp_v0);
+    }
+    sceHttpDeleteTemplate(this->unk4);
+    sceKernelDeleteSema(this->unk18);
+}
+#else
 void func_00007DE8(struct Unk_func_00007DE8_0 *arg0) {
     s32 temp_v0;
     s32 temp_v1;
@@ -5079,6 +5096,7 @@ void func_00007EB0(struct Unk_func_00007EB0_0 *arg0) {
     sceKernelDeleteSema(arg0->unk18);
     operator delete((void *) (arg0));
 }
+#endif
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_00007F1C);
 
@@ -5322,6 +5340,10 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_00009F14);
 #endif
 
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0000B538);
+
+#if FW_VERSION != 282
+__asm__(".globl _ZTV14Class_0000B538\n_ZTV14Class_0000B538 = D_0000B538 - 8\n");
+#endif
 
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0000B540);
 

@@ -487,6 +487,8 @@ INCLUDE_RODATA("nonmatchings/music_main_plugin_011C7C", D_0009BBA0);
 INCLUDE_RODATA("nonmatchings/music_main_plugin_011C7C", D_0009BBA8);
 
 INCLUDE_RODATA("nonmatchings/music_main_plugin_011C7C", D_0009BBB8);
+
+__asm__(".globl _ZTV14Class_0009BBB8\n_ZTV14Class_0009BBB8 = D_0009BBB8 - 8\n");
 #endif
 
 #if FW_VERSION < 330
@@ -599,6 +601,8 @@ INCLUDE_RODATA("nonmatchings/music_main_plugin_011C7C", D_0009BBA0);
 INCLUDE_RODATA("nonmatchings/music_main_plugin_011C7C", D_0009BBA8);
 
 INCLUDE_RODATA("nonmatchings/music_main_plugin_011C7C", D_0009BBB8);
+
+__asm__(".globl _ZTV14Class_0009BBB8\n_ZTV14Class_0009BBB8 = D_0009BBB8 - 8\n");
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_011C7C", func_00017B74);
 
