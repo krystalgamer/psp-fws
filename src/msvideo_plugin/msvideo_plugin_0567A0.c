@@ -1360,7 +1360,16 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_0567A0", D_000A1684);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_000202E8);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_000206C8);
+void func_000206C8(struct Unk_func_00008C7C_0 *arg0) {
+    s32 temp_a1;
+    s32 temp_v0;
+
+    temp_v0 = arg0->unk24;
+    if (temp_v0 != 0) {
+        temp_a1 = arg0->unk2C;
+        func_00025FC4(temp_v0, (temp_a1 < 0) ? 3 : temp_a1);
+    }
+}
 
 s32 func_00020700(struct Unk_func_00008CB4_0 *arg0) {
     struct Unk_func_00008CB4_temp_v1 *temp_v1;
