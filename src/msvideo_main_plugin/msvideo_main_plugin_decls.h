@@ -290,6 +290,22 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV14Class_000B2CE8 is data (vptr = label - 8 + 8) */
+class Class_000B2CE8 : public Class_000B27F8 {
+public:
+    virtual ~Class_000B2CE8();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_000B2CE8_2 is data (vptr = label - 8 + 8) */
+class Class_000B2CE8_2 : public Class_000B27F8 {
+public:
+    virtual ~Class_000B2CE8_2();
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_000B2D20 is data (vptr = label - 8 + 8) */
 class Class_000B2D20 : public Class_000B2390 {
 public:
@@ -3592,6 +3608,8 @@ typedef struct Class_000B27F8 Class_000B27F8;
 typedef struct Class_000B2870 Class_000B2870;
 typedef struct Class_000B2960 Class_000B2960;
 typedef struct Class_000B2C30 Class_000B2C30;
+typedef struct Class_000B2CE8 Class_000B2CE8;
+typedef struct Class_000B2CE8_2 Class_000B2CE8_2;
 typedef struct Class_000B2D20 Class_000B2D20;
 typedef struct Class_000B3008 Class_000B3008;
 typedef struct Class_000B31B8 Class_000B31B8;
@@ -3760,6 +3778,16 @@ struct Class_000B2C30 {
     s32 unk1D4;
     u8 pad1D8[0x14];
     s32 unk1EC;
+};
+struct Class_000B2CE8 {
+    void *vptr;
+    s32 unk4;
+    s32 unk8;
+};
+struct Class_000B2CE8_2 {
+    void *vptr;
+    s32 unk4;
+    s32 unk8;
 };
 struct Class_000B2D20 {
     void *vptr;
@@ -4055,6 +4083,9 @@ void _ZN14Class_000B2960D2Ev(M2C_UNK **arg0);
 void _ZN14Class_000B2C30D0Ev(M2C_UNK **arg0);
 void _ZN14Class_000B2C30D1Ev(M2C_UNK **arg0);
 void _ZN14Class_000B2C30D2Ev(M2C_UNK **arg0);
+void _ZN14Class_000B2CE8D0Ev(s32 **arg0);
+void _ZN14Class_000B2CE8D1Ev(s32 **arg0);
+void _ZN14Class_000B2CE8D2Ev(s32 **arg0);
 void _ZN14Class_000B2D20C1Ev(M2C_UNK **arg0);
 void _ZN14Class_000B2D20C2Ev(M2C_UNK **arg0);
 void _ZN14Class_000B2D20D0Ev(M2C_UNK **arg0);
@@ -4097,6 +4128,9 @@ void _ZN16Class_000B0700_3D0Ev(s32 **arg0);
 void _ZN16Class_000B0700_3D1Ev(M2C_UNK **arg0);
 void _ZN16Class_000B0700_4D0Ev(s32 **arg0);
 void _ZN16Class_000B0700_4D1Ev(M2C_UNK **arg0);
+void _ZN16Class_000B2CE8_2D0Ev(s32 **arg0);
+void _ZN16Class_000B2CE8_2D1Ev(s32 **arg0);
+void _ZN16Class_000B2CE8_2D2Ev(s32 **arg0);
 void _ZN16Class_000B40B8_2D0Ev(struct Unk_func_00060408_0 *arg0);
 void _ZN16Class_000B40B8_2D1Ev(struct Unk_func_000603B0_0 *arg0);
 void _ZN19Class_000AFCF0_v300D0Ev(struct Unk_func_00020B88_0 *arg0);
