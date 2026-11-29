@@ -64,6 +64,11 @@ public:
     int Lock(char const*);
 };
 }
+extern "C++" {
+namespace vsh {
+    RetByValue SetButtonNavigationString_Back(wchar_t const*);
+}
+}
 #endif
 
 #ifdef __cplusplus
@@ -1031,7 +1036,6 @@ void _ZN16Class_000316C0_3D0Ev(M2C_UNK **arg0);
 void _ZN16Class_000316C0_3D1Ev(M2C_UNK **arg0);
 s32 _ZN3paf5Image4OpenEPKcPvNS_11ImageFormatEjj(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 M2C_UNK _ZN3paf8PhWidget13UpdateCamerasEv(void);
-M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
 M2C_UNK func_00000000(...);
 void func_0000015C(s32 arg0);
 void func_000004EC(s32 arg0);

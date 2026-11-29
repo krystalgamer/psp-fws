@@ -88,7 +88,7 @@ void func_00016FF0(s32 arg0) {
     if (arg0 != 0) {
         temp_v0 = ((s32) paf::View::Find((char const*) (&D_0002FF34)));
         if (temp_v0 != 0) {
-            _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, scePaf_BB3CBD19(temp_v0, arg0, -1));
+            new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (scePaf_BB3CBD19(temp_v0, arg0, -1))));
             func_000038CC(&sp0);
         }
     }
