@@ -3,14 +3,14 @@
 #include "common.h"
 #include "paf_decls.h"
 
-#if FW_VERSION >= 200 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_16990C", func_0016990C);
+#if FW_VERSION < 270
+u32 func_0016990C(struct Unk_func_0016990C_0 *arg0) {
+    return (u8) M2C_FIELD(M2C_FIELD(arg0, void **, (0x20 + LAYOUT_200_P8)), u8 *, 2) >> 5;
+}
 #endif
 
-#if FW_VERSION < 200
-u32 func_0016990C(struct Unk_func_0016990C_0 *arg0) {
-    return (u8) M2C_FIELD(M2C_FIELD(arg0, void **, 0x20), u8 *, 2) >> 5;
-}
+#if FW_VERSION >= 270 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/paf_16990C", func_0016990C);
 #endif
 
 #if FW_VERSION == 282

@@ -928,20 +928,14 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002CA24);
 
 INCLUDE_ASM("nonmatchings/paf_0274C4", _ZN13psjsname_impl6DecRefEv);
 
-#if FW_VERSION >= 200 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002CB34);
-#endif
-
-#if FW_VERSION < 200
+#if FW_VERSION < 282
 void func_0002CB34(s32 arg0, s32 *arg1, s32 arg2) {
     s32 temp_s0;
 
     temp_s0 = *arg1;
-    func_0002CD9C(arg0, temp_s0 + 0x64, arg2, func_00031DB0(arg2));
+    func_0002CD9C(arg0, temp_s0 + (0x64 + LAYOUT_200_P8), arg2, func_00031DB0(arg2));
 }
-#endif
-
-#if FW_VERSION == 282
+#else
 void func_0002CB34(s32 arg0, s32 *arg1, M2C_UNK arg2) {
     s32 temp_s0;
 

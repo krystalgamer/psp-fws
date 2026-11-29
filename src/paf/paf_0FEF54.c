@@ -228,20 +228,20 @@ void func_00100CA0(struct Unk_func_00100CA0_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_00100CC0);
 
-#if FW_VERSION >= 200 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_0FEF54", func_00100D2C);
-#endif
-
-#if FW_VERSION < 200
+#if FW_VERSION < 270
 s32 func_00100D2C(struct Unk_func_00100D2C_0 *arg0) {
     s32 var_v0;
 
     var_v0 = 0;
     if (arg0 != NULL) {
-        var_v0 = M2C_FIELD(arg0, s32 *, 0xD8);
+        var_v0 = M2C_FIELD(arg0, s32 *, (0xD8 + LAYOUT_200_P8));
     }
     return var_v0;
 }
+#endif
+
+#if FW_VERSION >= 270 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/paf_0FEF54", func_00100D2C);
 #endif
 
 #if FW_VERSION == 282
@@ -256,20 +256,20 @@ s32 func_00100D2C(struct Unk_func_00100D2C_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 200 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_0FEF54", func_00100D40);
-#endif
-
-#if FW_VERSION < 200
+#if FW_VERSION < 270
 s32 func_00100D40(struct Unk_func_00100D40_0 *arg0) {
     s32 var_v0;
 
     var_v0 = 0;
     if (arg0 != NULL) {
-        var_v0 = M2C_FIELD(arg0, s32 *, 0xDC);
+        var_v0 = M2C_FIELD(arg0, s32 *, (0xDC + LAYOUT_200_P8));
     }
     return var_v0;
 }
+#endif
+
+#if FW_VERSION >= 270 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/paf_0FEF54", func_00100D40);
 #endif
 
 #if FW_VERSION == 282

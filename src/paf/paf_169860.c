@@ -3,13 +3,9 @@
 #include "common.h"
 #include "paf_decls.h"
 
-#if FW_VERSION >= 200 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_169860", func_00169860);
-#endif
-
-#if FW_VERSION < 200
+#if FW_VERSION < 282
 s32 func_00169860(struct Unk_func_00169860_0 *arg0, s32 *arg1) {
-    *arg1 = func_0016B084(M2C_FIELD(arg0, s32 *, 0x18) + 0xC);
+    *arg1 = func_0016B084(M2C_FIELD(arg0, s32 *, (0x18 + LAYOUT_200_P8)) + 0xC);
     return 0;
 }
 #endif
