@@ -487,11 +487,7 @@ s32 func_000006EC(void) {
 INCLUDE_ASM("nonmatchings/isofs", func_00000760);
 #endif
 
-#if FW_VERSION >= 271 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/isofs", func_0000065C);
-#endif
-
-#if FW_VERSION == 352
+#if FW_VERSION >= 271
 s32 func_0000065C(s32 arg0) {
     s32 temp_v0;
 
