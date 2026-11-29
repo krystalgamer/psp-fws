@@ -545,7 +545,7 @@ def main():
             p["base_cls"] = None
             state[id(p)] = True
             return True
-        bases, lone, vgrp = set(), {}, {}
+        bases, lone, vgrp, added = set(), {}, {}, []
         for v, t in p["todo"].items():
             b = t["base"]
             if p["nt"] and b is None:
@@ -560,6 +560,7 @@ def main():
                 ci, g = group_of[(v, b)]
                 bases.add(cname[ci])
                 asm_bases.setdefault(cname[ci], {})[v] = g
+                added.append((cname[ci], v))
                 vgrp[v] = (ci, g)
             elif b and re.match(r"^(?!func_|D_|PHANTOM_)[A-Za-z]\w*_[0-9A-F]{8}$", b):
                 # an imported function (another module's export, NID-named stub) is the base D2: the base
@@ -572,6 +573,7 @@ def main():
                 bc, g, _ = lone_d2(v, b)
                 bases.add(bc)
                 asm_bases.setdefault(bc, {})[v] = g
+                added.append((bc, v))
             elif b and b.startswith("func_") and lone_d2(v, b) \
                     and dtor_names(lone_d2(v, b)[0])[0] not in _ld[v][1].values():  # its D2 isn't elsewhere
                 lone[v] = lone_d2(v, b)[:2]  # the same, its class named after another version's vptr label
@@ -595,8 +597,30 @@ def main():
             if len(bases) == 1 and next(iter(bases)) and "::" not in next(iter(bases)) and None not in bases:
                 for v, (_, g) in lone.items():
                     asm_bases.setdefault(next(iter(bases)), {})[v] = g
+                    added.append((next(iter(bases)), v))
             else:
                 bases.add(None)
+        if (len(bases) != 1 or None in bases) and not p.get("partial"):
+            # the base differs between versions (named differently, or unresolved in some): convert the
+            # versions whose base is the most common class, the others stay C
+            vb = {}
+            for v, t in p["todo"].items():
+                b = t["base"]
+                if b and (v, b) in d2_of and state.get(id(d2_of[(v, b)])):
+                    vb[v] = d2_of[(v, b)]["cls"]
+                elif b and b.startswith("_Z") and demangled_class(b):
+                    vb[v] = demangled_class(b)
+            cnt = Counter(vb.values())
+            if cnt:
+                top = cnt.most_common(1)[0][0]
+                keep_v = {v for v, c in vb.items() if c == top}
+                if len(keep_v) < len(p["todo"]):
+                    for c, v in added:
+                        asm_bases.get(c, {}).pop(v, None)
+                    p["todo"] = {v: t for v, t in p["todo"].items() if v in keep_v}
+                    p["partial"] = True
+                    del state[id(p)]
+                    return resolve(p, depth)
         if len(bases) != 1 or None in bases:
             state[id(p)] = False
             return False

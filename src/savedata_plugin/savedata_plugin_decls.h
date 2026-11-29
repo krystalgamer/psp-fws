@@ -100,6 +100,7 @@ public:
 class Class_000226A0 {
 public:
     s32 unk4;
+    Class_000226A0();
     Class_000226A0(s32 arg1);
     virtual ~Class_000226A0();
 };
@@ -109,6 +110,10 @@ public:
 /* vtable _ZTV14Class_00021E38 is data (vptr = label - 8 + 8) */
 class Class_00021E38 : public Class_000226A0 {
 public:
+    u8 pad8[0x10];
+    s32 unk18;
+    s8 unk1C;
+    Class_00021E38(s32 arg1);
     virtual ~Class_00021E38();
 };
 #endif
@@ -743,6 +748,9 @@ typedef struct PhSRender PhSRender;
 struct Class_00021E38 {
     void *vptr;
     s32 unk4;
+    u8 pad8[0x10];
+    s32 unk18;
+    s8 unk1C;
 };
 struct Class_00022488 {
     void *vptr;
@@ -861,6 +869,8 @@ extern M2C_UNK func_0000E950;
 M2C_UNK Job_Cancel(M2C_UNK, s32);
 s32 Job_Start(M2C_UNK, M2C_UNK *, void *, M2C_UNK, M2C_UNK, M2C_UNK *);
 s32 Job_isCanceled(s32);
+void _ZN14Class_00021E38C1Ei(s32 arg0, s32 arg1);
+void _ZN14Class_00021E38C2Ei(s32 arg0, s32 arg1);
 void _ZN14Class_00022488D0Ev(M2C_UNK **arg0);
 void _ZN14Class_00022488D1Ev(M2C_UNK **arg0);
 void _ZN14Class_00022488D2Ev(M2C_UNK **arg0);

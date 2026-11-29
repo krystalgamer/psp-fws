@@ -318,20 +318,7 @@ void func_0008672C(Unk_func_00087A18_0 *arg0) {
     M2C_FIELD(arg0, s32 *, 0x28) = 0;
 }
 
-void func_0008676C(M2C_UNK **arg0) {
-    *arg0 = &D_000A2040;
-    _ZN14Class_000A2130D2Ev((s32) arg0);
-}
-
-void func_00086794(M2C_UNK **arg0) {
-    *arg0 = &D_000A2040;
-    _ZN14Class_000A2130D2Ev((s32) arg0);
-}
-
-void func_000867BC(M2C_UNK **arg0) {
-    *arg0 = &D_000A2040;
-    _ZN14Class_000A2130D2Ev((s32) arg0);
-    operator delete((void *) (arg0));
+Class_00097CB8::~Class_00097CB8() {
 }
 #endif
 

@@ -224,6 +224,14 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV14Class_0005F638 is data (vptr = label - 8 + 8) */
+class Class_0005F638 : public Class_0005F628 {
+public:
+    virtual ~Class_0005F638();
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_0005F800 is data (vptr = label - 8 + 8) */
 class Class_0005F800 : public Class_0005E718 {
 public:
@@ -520,6 +528,14 @@ public:
 class Class_0005DE90 : public Class_00062E20 {
 public:
     virtual ~Class_0005DE90();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0005E528 is data (vptr = label - 8 + 8) */
+class Class_0005E528 : public Class_00062E20 {
+public:
+    virtual ~Class_0005E528();
 };
 #endif
 
@@ -1161,6 +1177,14 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV16Class_00060EB8_2 is data (vptr = label - 8 + 8) */
+class Class_00060EB8_2 : public Class_0008D218 {
+public:
+    virtual ~Class_00060EB8_2();
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_00090590 (vptr D_00090590) */
 class Class_00090590 {
 public:
@@ -1208,6 +1232,7 @@ typedef struct Class_0005E038 Class_0005E038;
 typedef struct Class_0005E088 Class_0005E088;
 typedef struct Class_0005E098 Class_0005E098;
 typedef struct Class_0005E500 Class_0005E500;
+typedef struct Class_0005E528 Class_0005E528;
 typedef struct Class_0005E538 Class_0005E538;
 typedef struct Class_0005E558 Class_0005E558;
 typedef struct Class_0005E670 Class_0005E670;
@@ -1219,6 +1244,7 @@ typedef struct Class_0005E798 Class_0005E798;
 typedef struct Class_0005E7C8 Class_0005E7C8;
 typedef struct Class_0005E7F8 Class_0005E7F8;
 typedef struct Class_0005F628 Class_0005F628;
+typedef struct Class_0005F638 Class_0005F638;
 typedef struct Class_0005F7C8 Class_0005F7C8;
 typedef struct Class_0005F800 Class_0005F800;
 typedef struct Class_0005F848 Class_0005F848;
@@ -1240,6 +1266,7 @@ typedef struct Class_00060D20 Class_00060D20;
 typedef struct Class_00060D58 Class_00060D58;
 typedef struct Class_00060D70 Class_00060D70;
 typedef struct Class_00060D88 Class_00060D88;
+typedef struct Class_00060EB8_2 Class_00060EB8_2;
 typedef struct Class_00061108 Class_00061108;
 typedef struct Class_00061128 Class_00061128;
 typedef struct Class_00061148 Class_00061148;
@@ -1377,6 +1404,9 @@ struct Class_0005E098 {
 struct Class_0005E500 {
     void *vptr;
 };
+struct Class_0005E528 {
+    void *vptr;
+};
 struct Class_0005E538 {
     void *vptr;
 };
@@ -1408,6 +1438,9 @@ struct Class_0005E7F8 {
     void *vptr;
 };
 struct Class_0005F628 {
+    void *vptr;
+};
+struct Class_0005F638 {
     void *vptr;
 };
 struct Class_0005F7C8 {
@@ -1471,6 +1504,9 @@ struct Class_00060D70 {
     void *vptr;
 };
 struct Class_00060D88 {
+    void *vptr;
+};
+struct Class_00060EB8_2 {
     void *vptr;
 };
 struct Class_00061108 {
@@ -2047,6 +2083,9 @@ void _ZN14Class_0005E088D0Ev(s32 **arg0);
 void _ZN14Class_0005E088D2Ev(void *arg0);
 void _ZN14Class_0005E098D0Ev(s32 **arg0);
 void _ZN14Class_0005E098D2Ev(void *arg0);
+void _ZN14Class_0005E528D0Ev(s32 **arg0);
+void _ZN14Class_0005E528D1Ev(s32 **arg0);
+void _ZN14Class_0005E528D2Ev(s32 **arg0);
 void _ZN14Class_0005E538D0Ev(s32 **arg0);
 void _ZN14Class_0005E538D1Ev(s32 **arg0);
 s32 _ZN14Class_0005E538D2Ev(s32);
@@ -2086,6 +2125,9 @@ void _ZN14Class_0005F628C2Ev(void *arg0);
 void _ZN14Class_0005F628D0Ev(s32 **arg0);
 void _ZN14Class_0005F628D1Ev(M2C_UNK **arg0);
 s32 _ZN14Class_0005F628D2Ev(void);
+s32 _ZN14Class_0005F638D0Ev(s32);
+s32 _ZN14Class_0005F638D1Ev(s32);
+void _ZN14Class_0005F638D2Ev(s32 **arg0);
 void _ZN14Class_0005F7C8C1Ev(void *arg0);
 void _ZN14Class_0005F7C8D0Ev(s32 **arg0);
 void _ZN14Class_0005F7C8D1Ev(s32 **arg0);
@@ -2256,6 +2298,9 @@ s32 _ZN14Class_00090590C2Ev(void);
 void _ZN16Class_0005D138_2D0Ev(s32 **arg0);
 void _ZN16Class_0005D138_2D1Ev(s32 **arg0);
 void _ZN16Class_0005D138_2D2Ev(M2C_UNK **arg0);
+void _ZN16Class_00060EB8_2D0Ev(void *arg0, void *arg1);
+void _ZN16Class_00060EB8_2D1Ev(s32 arg0, s32 arg1);
+void _ZN16Class_00060EB8_2D2Ev(s32 arg0);
 M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(s32, M2C_UNK);
 M2C_UNK _ZN3paf4View8PageOpenEPKcii(s32, M2C_UNK *, M2C_UNK, M2C_UNK);
 M2C_UNK _ZN3paf8PhWidgetD2Ev(void *self);

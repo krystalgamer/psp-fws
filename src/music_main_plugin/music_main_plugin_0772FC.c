@@ -1662,10 +1662,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_0772FC", func_00081D90);
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 330
-void func_00081D90(struct Unk_func_00081D90_0 *arg0) {
-    arg0->unk8 = 0xFF;
-    arg0->unk0 = &D_000A1EF8;
-    arg0->unk4 = 0;
+Class_000A1EF8::Class_000A1EF8() : unk4(0), unk8(0xFF) {
 }
 #endif
 
@@ -1688,7 +1685,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_0772FC", func_00074474);
 INCLUDE_ASM("nonmatchings/music_main_plugin_0772FC", func_000744F0);
 #endif
 
-#if FW_VERSION >= 282
+#if FW_VERSION >= 330
 void func_00081DAC(struct Unk_func_00081DAC_0 *arg0) {
     arg0->unk8 = 0xFF;
     arg0->unk0 = &D_000A1EF8;
@@ -1702,10 +1699,10 @@ Class_000A1F70::~Class_000A1F70() {
 #endif
 
 #if FW_VERSION >= 282
-void func_00081DC8(struct Unk_func_00081DC8_0 *arg0, s32 arg1) {
-    arg0->unk0 = &D_000A1EF8;
-    arg0->unk4 = arg1;
-    arg0->unk8 = 0xFF;
+Class_000A1EF8::Class_000A1EF8(s32 arg1) {
+    this->unk4 = arg1;
+    this->unk8 = 0xFF;
+
 }
 #endif
 
@@ -1754,14 +1751,6 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_0772FC", func_00074A14);
 void func_00074B04(void *arg0) {
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000A1EF8;
     M2C_FIELD(arg0, s32 *, 4) = 0xFF;
-}
-#endif
-
-#if FW_VERSION >= 282
-void func_00081DE4(struct Unk_func_00081DE4_0 *arg0, s32 arg1) {
-    arg0->unk0 = &D_000A1EF8;
-    arg0->unk4 = arg1;
-    arg0->unk8 = 0xFF;
 }
 #endif
 

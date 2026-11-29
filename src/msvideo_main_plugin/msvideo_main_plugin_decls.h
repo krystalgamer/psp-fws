@@ -94,6 +94,8 @@ public:
 /* dtor still asm/m2c (not trivial) */
 class Class_000AF408 {
 public:
+    Class_000AF408();
+    Class_000AF408(s32 arg1);
     virtual ~Class_000AF408();
 };
 #endif
@@ -102,6 +104,10 @@ public:
 /* vtable _ZTV14Class_000AF5E8 is data (vptr = label - 8 + 8) */
 class Class_000AF5E8 : public Class_000AF408 {
 public:
+    u8 pad4[0x14];
+    s32 unk18;
+    s32 unk1C;
+    Class_000AF5E8(s32 arg1, s32 arg2, s32 arg3);
     virtual ~Class_000AF5E8();
 };
 #endif
@@ -176,6 +182,10 @@ public:
 /* vtable _ZTV14Class_000B10E0 is data (vptr = label - 8 + 8) */
 class Class_000B10E0 {
 public:
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    Class_000B10E0(s32 arg1, s32 arg2);
     virtual ~Class_000B10E0();
 };
 #endif
@@ -3653,6 +3663,9 @@ struct Class_000AF408 {
 };
 struct Class_000AF5E8 {
     void *vptr;
+    u8 pad4[0x14];
+    s32 unk18;
+    s32 unk1C;
 };
 struct Class_000AF830 {
     void *vptr;
@@ -3715,6 +3728,9 @@ struct Class_000B0700_4 {
 };
 struct Class_000B10E0 {
     void *vptr;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
 };
 struct Class_000B1378 {
     void *vptr;
@@ -4037,7 +4053,9 @@ s32 _ZN14Class_000AE948D2Ev(s32);
 void _ZN14Class_000AF080D0Ev(M2C_UNK **arg0);
 void _ZN14Class_000AF080D1Ev(M2C_UNK **arg0);
 s32 _ZN14Class_000AF080D2Ev(s32);
+s32 _ZN14Class_000AF408C2Ei(s32, s32);
 s32 _ZN14Class_000AF408D2Ev(s32);
+void _ZN14Class_000AF5E8C1Eiii(struct Unk_func_00010508_0 *arg0, s32 arg1, s32 arg2, s32 arg3);
 void _ZN14Class_000AF5E8D0Ev(M2C_UNK **arg0);
 void _ZN14Class_000AF5E8D1Ev(M2C_UNK **arg0);
 void _ZN14Class_000AF5E8D2Ev(M2C_UNK **arg0);
@@ -4058,6 +4076,8 @@ void _ZN14Class_000B00D8D2Ev(s32 **arg0);
 void _ZN14Class_000B0700D0Ev(s32 **arg0);
 void _ZN14Class_000B0700D1Ev(M2C_UNK **arg0);
 void _ZN14Class_000B0700D2Ev(M2C_UNK **arg0);
+void _ZN14Class_000B10E0C1Eii(struct Unk_func_000284C8_0 *arg0, s32 arg1, s32 arg2);
+void _ZN14Class_000B10E0C2Eii(struct Unk_func_000284AC_0 *arg0, s32 arg1, s32 arg2);
 void _ZN14Class_000B10E0D0Ev(M2C_UNK **arg0);
 void _ZN14Class_000B10E0D1Ev(M2C_UNK **arg0);
 void _ZN14Class_000B10E0D2Ev(M2C_UNK **arg0);

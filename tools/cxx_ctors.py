@@ -103,6 +103,21 @@ def ctor_body(text, label, structs):
     return params, sig, re.sub(r"\barg0\b", "this", body), base, fields, bargs
 
 
+def meminit_split(body):
+    """Leading `this->unkN = const;` / `M2C_FIELD(this, T *, N) = const;` -> [(offset, field, value)]."""
+    lines, inits = body.split("\n"), []
+    while lines:
+        m = re.match(r"^    (?:this->unk([0-9A-F]+)|M2C_FIELD\(this, [\w ]+\*, (0x[0-9A-Fa-f]+|\d+)\)) = "
+                     r"(-?(?:0x[0-9A-Fa-f]+|\d+)|NULL|arg\d+);$", lines[0])
+        if not m:
+            break
+        o = int(m[1], 16) if m[1] else int(m[2], 0)
+        inits.append((o, f"unk{o:X}", "0" if m[3] == "NULL" else m[3]))
+        lines.pop(0)
+    rest = "\n".join(lines)
+    return (rest + "\n" if rest.strip() else ""), inits
+
+
 def split_args(args):
     parts, depth, cur = [], 0, ""
     for ch in args:
@@ -193,6 +208,9 @@ def main():
     ap.add_argument("--no-build", action="store_true")
     ap.add_argument("-v", action="store_true")
     ap.add_argument("--nontrivial", action="store_true", help="also ctors with a body (from the C of C2/C1)")
+    ap.add_argument("--meminit", action="store_true",
+                    help="leading constant field stores as member initializers (SCE's scheduling of some ctors)")
+    ap.add_argument("--only", default="", help="classes to convert (comma-separated)")
     ap.add_argument("--exclude", default="", help="classes to leave alone (comma-separated)")
     a = ap.parse_args()
     mod = a.module
@@ -318,6 +336,8 @@ def main():
     dup = {cls for (v, cls, _), k in sigs.items() if k > 1}
     reasons["one class, two ctors with one signature"] += sum(1 for p in plans if p[1] in dup)
     plans = [p for p in plans if p[1] not in ex and p[1] not in dup]
+    if a.only:
+        plans = [p for p in plans if p[1] in set(a.only.split(","))]
     # a base renamed as `B()` that is itself a plan with parameters (m2c dropped pass-through args in
     # the derived call): neither the rename nor the derived ctors relying on it
     own = {(p[0], x[0]): (p[4][1] if p[4] else "v") for p in plans for x in p[2]["funcs"]}
@@ -373,7 +393,7 @@ def main():
         if fs.exists():
             fs.write_text(ft)
 
-    done_base, single_units = set(), set()
+    done_base, single_units, meminit_used = set(), set(), []
     for v, base, bg in base_renames:
         if (v, base) in done_base:
             continue
@@ -399,13 +419,28 @@ def main():
         if bargs:
             k0, base0 = declared[cls]
             init = f" : {base0}({base_call_args(bname, bargs)})"
+        if a.meminit:
+            body, inits = meminit_split(body)
+            if inits:
+                init = (init + ", " if init else " : ") + ", ".join(f"{fn}({fv})" for _, fn, fv in sorted(inits))
+                meminit_used.append((declared[cls][0], [fn for _, fn, _ in inits]))
         es.insert(idxs[0], FM.Entry(frozenset([n]), "cfunc", f"{cls}_ctor", f"{cls}::{cls}({params}){init} {{\n{body}}}\n"))
         if fields:
             k, _ = declared[cls]
             fs = CC.struct_fields(types[k])
-            add = [f[1] for o, f in sorted(fields.items()) if o not in fs]
-            if add:
-                types[k] = types[k].replace("public:\n", "public:\n" + "".join(f"    {d}\n" for d in add), 1)
+            if any(o not in fs for o in fields):
+                allf = dict(fs)
+                for o, fd in fields.items():
+                    allf.setdefault(o, fd)
+                body_, pos = [], 4
+                for o in sorted(allf):
+                    sz, d = allf[o]
+                    if o > pos:
+                        body_.append(f"    u8 pad{pos:X}[0x{o - pos:X}];")
+                    body_.append(f"    {d}")
+                    pos = o + sz
+                t = re.sub(r"\n    (?:u8 pad\w+\[[^\]]*\];|[^\n(]*\bunk[0-9A-F]+(?:\[[^\]]*\])?;)(?=\n)", "", types[k])
+                types[k] = t.replace("public:\n", "public:\n" + "\n".join(body_) + "\n", 1)
         rename_cfg(v, g["funcs"], ctor_names(cls, sig)[2 - len(g["funcs"]):])  # C1-only: its C1 name
         if len(g["funcs"]) == 1:
             single_units.add(f)
@@ -436,6 +471,11 @@ def main():
         for o, nn in m.items():
             if o in store["funcs"] and nn not in store["funcs"]:
                 store["funcs"][nn] = re.sub(rf"\b{o}\b", nn, store["funcs"][o])
+    for k, fns in meminit_used:  # every member initializer names a declared field
+        if any(not re.search(rf"\b{fn};", types[k]) for fn in fns):
+            for q, txt in list(keep.items()) + list(keepcfg.items()):
+                q.write_text(txt)
+            raise SystemExit(f"member initializer of an undeclared field in {k}; restored")
     bad = CC.relayout(types)
     if bad:
         for q, txt in list(keep.items()) + list(keepcfg.items()):

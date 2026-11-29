@@ -25,6 +25,10 @@ public:
 }
 class PageManager {
 public:
+    PageManager();
+    /* polymorphic (derived classes share its vptr), destructor trivial (none called) */
+    PAF_VSLOT(00);
+    PageManager(int);
     int ReturnTopmenu(int);
     static int Clear();
     static int Exit();
@@ -33,8 +37,11 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00012158 is data (D_00012158 - 8); D2 not in the binary */
-class Class_00012158 {
+class Class_00012158 : public PageManager {
 public:
+    u8 pad4[0x2C];
+    s32 unk30;
+    Class_00012158(s32 arg1);
     virtual ~Class_00012158();
 };
 #endif
@@ -184,6 +191,8 @@ typedef struct PageManager PageManager;
 typedef struct PhHandler PhHandler;
 struct Class_00012158 {
     void *vptr;
+    u8 pad4[0x2C];
+    s32 unk30;
 };
 struct PageManager {
     void *vptr;
@@ -273,6 +282,8 @@ extern M2C_UNK func_00007058;
 
 M2C_UNK InputDevice_PspPad_Unlock(...);
 M2C_UNK _ZN11PageManagerC2Ei(void *self, s32);
+void _ZN14Class_00012158C1Ei(void *arg0, s32 arg1);
+void _ZN14Class_00012158C2Ei(void *arg0, s32 arg1);
 M2C_UNK _ZN3vsh26ShowButtonNavigation_EnterEb(M2C_UNK);
 M2C_UNK func_00000000(...);
 s32 func_000004E8(s32 arg0);
