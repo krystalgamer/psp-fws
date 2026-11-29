@@ -81,6 +81,22 @@ public:
 };
 #endif
 
+#ifdef __cplusplus
+/* dtor still asm/m2c (not trivial) */
+class Class_0002F158 {
+public:
+    virtual ~Class_0002F158();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0002F120 is data (vptr = label - 8 + 8) */
+class Class_0002F120 : public Class_0002F158 {
+public:
+    virtual ~Class_0002F120();
+};
+#endif
+
 struct Unk_D_00031B40 {
     u8 pad0[0x4];
     s32 unk4;
@@ -633,6 +649,8 @@ typedef void (*func_ptr)(void);
 #ifndef __cplusplus
 typedef struct Class_00025020 Class_00025020;
 typedef struct Class_000250D0 Class_000250D0;
+typedef struct Class_0002F120 Class_0002F120;
+typedef struct Class_0002F158 Class_0002F158;
 typedef struct FixedAlloc FixedAlloc;
 typedef struct Image Image;
 typedef struct PhAppear PhAppear;
@@ -643,6 +661,12 @@ struct Class_00025020 {
     void *vptr;
 };
 struct Class_000250D0 {
+    void *vptr;
+};
+struct Class_0002F120 {
+    void *vptr;
+};
+struct Class_0002F158 {
     void *vptr;
 };
 struct FixedAlloc {
@@ -775,6 +799,12 @@ void _ZN14Class_00025020D2Ev(M2C_UNK **arg0);
 void _ZN14Class_000250D0D0Ev(void *arg0);
 void _ZN14Class_000250D0D1Ev(void *arg0);
 s32 _ZN14Class_000250D0D2Ev(s32);
+void _ZN14Class_0002F120D0Ev(M2C_UNK **arg0);
+void _ZN14Class_0002F120D1Ev(M2C_UNK **arg0);
+void _ZN14Class_0002F120D2Ev(M2C_UNK **arg0);
+void _ZN14Class_0002F158D0Ev(struct Unk_func_00003E5C_0 *arg0);
+void _ZN14Class_0002F158D1Ev(struct Unk_func_00003E14_0 *arg0);
+void _ZN14Class_0002F158D2Ev(struct Unk_func_00003DCC_0 *arg0);
 s32 _ZN3paf5Image4OpenEPKcPvNS_11ImageFormatEjj(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 M2C_UNK _ZN3paf8PhWidget13UpdateCamerasEv(void);
 s32 _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(s32, s32, s32, s32);

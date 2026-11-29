@@ -69,6 +69,23 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV14Class_00024D50 is data (vptr = label - 8 + 8) */
+class Class_00024D50 {
+public:
+    virtual ~Class_00024D50();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_00024D50_2 is data (vptr = label - 8 + 8) */
+class Class_00024D50_2 {
+public:
+    Class_00024D50_2();
+    virtual ~Class_00024D50_2();
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_00024F10 (vptr D_00024F10, -fno-rtti: typeinfo slot 0):
    1.00 [vfunc00, vfunc04, D1, D0, vfunc10], 1.50+ [vfunc00, vfunc04, vfunc08, D1, D0, vfunc14] */
 class Class_00024F10 : public Class_000119A0 {
@@ -230,6 +247,23 @@ public:
 class Class_0001F908 : public Class_000252B8 {
 public:
     virtual ~Class_0001F908();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00027328 is data (vptr = label - 8 + 8) */
+class Class_00027328 {
+public:
+    virtual ~Class_00027328();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_00027328_2 is data (vptr = label - 8 + 8) */
+class Class_00027328_2 {
+public:
+    Class_00027328_2();
+    virtual ~Class_00027328_2();
 };
 #endif
 
@@ -804,6 +838,8 @@ typedef struct Class_0001F908 Class_0001F908;
 typedef struct Class_0001FC80 Class_0001FC80;
 typedef struct Class_000202C8 Class_000202C8;
 typedef struct Class_00020470 Class_00020470;
+typedef struct Class_00024D50 Class_00024D50;
+typedef struct Class_00024D50_2 Class_00024D50_2;
 typedef struct Class_00024E28 Class_00024E28;
 typedef struct Class_00024F10 Class_00024F10;
 typedef struct Class_00024FC8 Class_00024FC8;
@@ -814,6 +850,8 @@ typedef struct Class_00025148 Class_00025148;
 typedef struct Class_00025160 Class_00025160;
 typedef struct Class_00025288 Class_00025288;
 typedef struct Class_000252B8 Class_000252B8;
+typedef struct Class_00027328 Class_00027328;
+typedef struct Class_00027328_2 Class_00027328_2;
 typedef struct Class_00027400 Class_00027400;
 typedef struct MessageDialog MessageDialog;
 typedef struct PhHandler PhHandler;
@@ -850,6 +888,12 @@ struct Class_00020470 {
     s32 unk14;
     s32 unk18;
     s32 unk1C;
+};
+struct Class_00024D50 {
+    void *vptr;
+};
+struct Class_00024D50_2 {
+    void *vptr;
 };
 struct Class_00024E28 {
     void *vptr;
@@ -902,6 +946,12 @@ struct Class_00025288 {
     s32 unk4;
 };
 struct Class_000252B8 {
+    void *vptr;
+};
+struct Class_00027328 {
+    void *vptr;
+};
+struct Class_00027328_2 {
     void *vptr;
 };
 struct Class_00027400 {
@@ -1024,6 +1074,9 @@ void _ZN14Class_0001FC80C2Eii(void *self, s32 owner, s32 arg2);
 void _ZN14Class_000202C8D0Ev(M2C_UNK **arg0);
 void _ZN14Class_000202C8D1Ev(M2C_UNK **arg0);
 void _ZN14Class_000202C8D2Ev(M2C_UNK **arg0);
+void _ZN14Class_00024D50D0Ev(M2C_UNK **arg0);
+void _ZN14Class_00024D50D1Ev(M2C_UNK **arg0);
+void _ZN14Class_00024D50D2Ev(M2C_UNK **arg0);
 void _ZN14Class_00024E28D0Ev(M2C_UNK **arg0);
 void _ZN14Class_00024E28D1Ev(M2C_UNK **arg0);
 void _ZN14Class_00024E28D2Ev(M2C_UNK **arg0);
@@ -1045,9 +1098,22 @@ s32 _ZN14Class_00025288D2Ev(void);
 void _ZN14Class_000252B8D0Ev(M2C_UNK **arg0);
 void _ZN14Class_000252B8D1Ev(M2C_UNK **arg0);
 s32 _ZN14Class_000252B8D2Ev(s32);
+void _ZN14Class_00027328D0Ev(M2C_UNK **arg0);
+void _ZN14Class_00027328D1Ev(M2C_UNK **arg0);
+void _ZN14Class_00027328D2Ev(M2C_UNK **arg0);
 void _ZN14Class_00027400D0Ev(s32 **arg0);
 void _ZN14Class_00027400D1Ev(s32 arg0);
 void _ZN14Class_00027400D2Ev(s32 arg0);
+void _ZN16Class_00024D50_2C1Ev(M2C_UNK **arg0);
+void _ZN16Class_00024D50_2C2Ev(M2C_UNK **arg0);
+void _ZN16Class_00024D50_2D0Ev(M2C_UNK **arg0);
+void _ZN16Class_00024D50_2D1Ev(M2C_UNK **arg0);
+void _ZN16Class_00024D50_2D2Ev(M2C_UNK **arg0);
+void _ZN16Class_00027328_2C1Ev(M2C_UNK **arg0);
+void _ZN16Class_00027328_2C2Ev(M2C_UNK **arg0);
+void _ZN16Class_00027328_2D0Ev(M2C_UNK **arg0);
+void _ZN16Class_00027328_2D1Ev(M2C_UNK **arg0);
+void _ZN16Class_00027328_2D2Ev(M2C_UNK **arg0);
 void _ZN3paf12SurfaceRCPtrINS_7SurfaceEE6AddRefEv(void *self);
 void _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_(void *self, void *p);
 s32 _ZN3vsh14GetString_BackE6Locale(M2C_UNK);

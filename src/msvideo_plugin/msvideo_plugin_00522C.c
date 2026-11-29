@@ -759,23 +759,9 @@ Class_00062180::~Class_00062180() {
     M2C_FIELD(this, M2C_UNK **, 0) = &D_000621A8;
 }
 #else
-void func_00009514(struct Unk_func_00009514_0 *arg0) {
-    arg0->unk0 = &D_00062180;
-    sceKernelDeleteSema(arg0->unk3C);
-    arg0->unk0 = &D_000621A8;
-}
-
-void func_00009554(struct Unk_func_00009554_0 *arg0) {
-    arg0->unk0 = &D_00062180;
-    sceKernelDeleteSema(arg0->unk3C);
-    arg0->unk0 = &D_000621A8;
-}
-
-void func_00009594(s32 **arg0) {
-    M2C_FIELD(arg0, s32 **, 0) = &D_00062180;
-    sceKernelDeleteSema(M2C_FIELD(arg0, s32 *, 0x3C));
-    M2C_FIELD(arg0, s32 **, 0) = &D_000621A8;
-    operator delete((void *) (arg0));
+Class_00062180::~Class_00062180() {
+    sceKernelDeleteSema(M2C_FIELD(this, s32 *, 0x3C));
+    M2C_FIELD(this, s32 **, 0) = &D_000621A8;
 }
 #endif
 
@@ -922,11 +908,17 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00062100);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00062138);
 
+__asm__(".globl _ZTV16Class_00062138_2\n_ZTV16Class_00062138_2 = D_00062138 - 8\n");
+
+__asm__(".globl _ZTV14Class_00062138\n_ZTV14Class_00062138 = D_00062138 - 8\n");
+
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00062168);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00062180);
 
-#if FW_VERSION < 201
+#if FW_VERSION == 201
+__asm__(".globl _ZTV14Class_00062180\n_ZTV14Class_00062180 = D_00062180 - 8\n");
+#else
 __asm__(".globl _ZTV14Class_00062180\n_ZTV14Class_00062180 = D_00062180 - 8\n");
 #endif
 
@@ -1524,37 +1516,14 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000F42C);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000F51C);
 
 #if FW_VERSION < 201
-void func_0000C9D8(s32 **arg0) {
-    *arg0 = &D_00062138;
+Class_00062138::~Class_00062138() {
     D_000663F8 = NULL;
-    _ZN14Class_00062640D2Ev((s32) arg0);
-}
-
-void func_0000F5C4(s32 **arg0) {
-    *arg0 = &D_00062138;
-    D_000663F8 = NULL;
-    _ZN14Class_00062640D2Ev((s32) arg0);
 }
 #else
-void func_0000F598(M2C_UNK **arg0) {
-    *arg0 = &D_00062138;
+Class_00062138::~Class_00062138() {
     D_000663F8 = 0;
-    _ZN14Class_00062640D2Ev((s32) arg0);
-}
-
-void func_0000F5C4(s32 **arg0) {
-    *arg0 = &D_00062138;
-    D_000663F8 = 0;
-    _ZN14Class_00062640D2Ev((s32) arg0);
 }
 #endif
-
-void func_0000F5F0(s32 **arg0) {
-    *arg0 = &D_00062138;
-    D_000663F8 = NULL;
-    _ZN14Class_00062640D2Ev((s32) arg0);
-    operator delete((void *) (arg0));
-}
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00062608);
 

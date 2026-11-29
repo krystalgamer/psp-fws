@@ -24,6 +24,8 @@ INCLUDE_RODATA("nonmatchings/lftv_middleware_049660", D_00056E80);
 
 INCLUDE_RODATA("nonmatchings/lftv_middleware_049660", D_00056EA0);
 
+__asm__(".globl _ZTV14Class_00056EA0\n_ZTV14Class_00056EA0 = D_00056EA0 - 8\n");
+
 INCLUDE_RODATA("nonmatchings/lftv_middleware_049660", D_00056EB8);
 
 INCLUDE_RODATA("nonmatchings/lftv_middleware_049660", D_00056EC8);
@@ -232,6 +234,8 @@ INCLUDE_RODATA("nonmatchings/lftv_middleware_049660", D_00056E80);
 
 INCLUDE_RODATA("nonmatchings/lftv_middleware_049660", D_00056EA0);
 
+__asm__(".globl _ZTV14Class_00056EA0\n_ZTV14Class_00056EA0 = D_00056EA0 - 8\n");
+
 INCLUDE_RODATA("nonmatchings/lftv_middleware_049660", D_00056EB8);
 
 INCLUDE_RODATA("nonmatchings/lftv_middleware_049660", D_00056EC8);
@@ -387,6 +391,17 @@ INCLUDE_ASM("nonmatchings/lftv_middleware_049660", func_0004A904);
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_049660", func_0004A91C);
 
+#if FW_VERSION < 352
+Class_00056EA0::~Class_00056EA0() {
+    s32 temp_a1;
+
+    temp_a1 = M2C_FIELD(this, s32 *, 4);
+    if (temp_a1 > 0) {
+        sceKernelDeleteSema((u32) temp_a1);
+    }
+    M2C_FIELD(this, s32 **, 0) = &D_00056EC8;
+}
+#else
 void func_0004A934(struct Unk_func_0004A934_0 *arg0) {
     s32 temp_a1;
 
@@ -409,19 +424,6 @@ void func_0004A980(struct Unk_func_0004A980_0 *arg0) {
     arg0->unk0 = &D_00056EC8;
 }
 
-#if FW_VERSION < 352
-void func_0004A9CC(s32 **arg0) {
-    s32 temp_a1;
-
-    temp_a1 = M2C_FIELD(arg0, s32 *, 4);
-    M2C_FIELD(arg0, s32 **, 0) = &D_00056EA0;
-    if (temp_a1 > 0) {
-        sceKernelDeleteSema((u32) temp_a1);
-    }
-    M2C_FIELD(arg0, s32 **, 0) = &D_00056EC8;
-    operator delete((void *) (arg0));
-}
-#else
 void func_0004A9CC(s32 **arg0) {
     s32 temp_a1;
 

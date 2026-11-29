@@ -4860,29 +4860,11 @@ INCLUDE_ASM("nonmatchings/music_plugin", func_0001E12C);
 
 INCLUDE_ASM("nonmatchings/music_plugin", func_0001E1A8);
 
-void func_0001E224(M2C_UNK **arg0) {
-    *arg0 = &D_0005D138;
-    ((Class_0005E098 *) ((u8 *) arg0 + 0x24))->Class_0005E098::~Class_0005E098();
-    ((Class_0005E088 *) ((u8 *) arg0 + 0x1C))->Class_0005E088::~Class_0005E088();
-    ((Class_0005E098 *) ((u8 *) arg0 + 0x14))->Class_0005E098::~Class_0005E098();
-    ((Class_0005E088 *) ((u8 *) arg0 + 0xC))->Class_0005E088::~Class_0005E088();
-}
-
-void func_0001E274(s32 **arg0) {
-    *arg0 = &D_0005D138;
-    ((Class_0005E098 *) ((u8 *) arg0 + 0x24))->Class_0005E098::~Class_0005E098();
-    ((Class_0005E088 *) ((u8 *) arg0 + 0x1C))->Class_0005E088::~Class_0005E088();
-    ((Class_0005E098 *) ((u8 *) arg0 + 0x14))->Class_0005E098::~Class_0005E098();
-    ((Class_0005E088 *) ((u8 *) arg0 + 0xC))->Class_0005E088::~Class_0005E088();
-}
-
-void func_0001E2C4(s32 **arg0) {
-    *arg0 = &D_0005D138;
-    ((Class_0005E098 *) ((u8 *) arg0 + 0x24))->Class_0005E098::~Class_0005E098();
-    ((Class_0005E088 *) ((u8 *) arg0 + 0x1C))->Class_0005E088::~Class_0005E088();
-    ((Class_0005E098 *) ((u8 *) arg0 + 0x14))->Class_0005E098::~Class_0005E098();
-    ((Class_0005E088 *) ((u8 *) arg0 + 0xC))->Class_0005E088::~Class_0005E088();
-    operator delete((void *) (arg0));
+Class_0005D138_2::~Class_0005D138_2() {
+    ((Class_0005E098 *) ((u8 *) this + 0x24))->Class_0005E098::~Class_0005E098();
+    ((Class_0005E088 *) ((u8 *) this + 0x1C))->Class_0005E088::~Class_0005E088();
+    ((Class_0005E098 *) ((u8 *) this + 0x14))->Class_0005E098::~Class_0005E098();
+    ((Class_0005E088 *) ((u8 *) this + 0xC))->Class_0005E088::~Class_0005E088();
 }
 #endif
 
@@ -5274,6 +5256,10 @@ INCLUDE_RODATA("nonmatchings/music_plugin", D_00061254);
 
 #if FW_VERSION < 260
 INCLUDE_RODATA("nonmatchings/music_plugin", D_0005D138);
+#endif
+
+#if FW_VERSION == 100
+__asm__(".globl _ZTV16Class_0005D138_2\n_ZTV16Class_0005D138_2 = D_0005D138 - 8\n");
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 260

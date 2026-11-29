@@ -125,34 +125,19 @@ INCLUDE_ASM("nonmatchings/visualizer_plugin", func_0000050C);
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00000534);
 
 #if FW_VERSION < 350
-void func_00000564(void *arg0, s32 arg1, s32 arg2) {
+Class_0000CEB0::Class_0000CEB0(s32 arg1, s32 arg2) {
     s32 temp_v0;
 
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0000CEB0;
-    M2C_FIELD(arg0, s32 *, 8) = arg2;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(this, s32 *, 8) = arg2;
+    M2C_FIELD(this, s32 *, 4) = 0;
     temp_v0 = ((s32) operator new((unsigned int) (0x340)));
-    func_00000948(temp_v0, M2C_FIELD(arg0, s32 *, 8), 0);
-    M2C_FIELD(arg0, s32 *, 4) = temp_v0;
-    func_00000CC0(M2C_FIELD(arg0, s32 *, 4), ((s32) paf::View::Find((char const*) (&D_0000CE90))));
+    func_00000948(temp_v0, M2C_FIELD(this, s32 *, 8), 0);
+    M2C_FIELD(this, s32 *, 4) = temp_v0;
+    func_00000CC0(M2C_FIELD(this, s32 *, 4), ((s32) paf::View::Find((char const*) (&D_0000CE90))));
 }
 #else
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00000564);
-#endif
 
-#if FW_VERSION < 350
-void func_000005D8(void *arg0, s32 arg1, s32 arg2) {
-    s32 temp_v0;
-
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0000CEB0;
-    M2C_FIELD(arg0, s32 *, 8) = arg2;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    temp_v0 = ((s32) operator new((unsigned int) (0x340)));
-    func_00000948(temp_v0, M2C_FIELD(arg0, s32 *, 8), 0);
-    M2C_FIELD(arg0, s32 *, 4) = temp_v0;
-    func_00000CC0(M2C_FIELD(arg0, s32 *, 4), ((s32) paf::View::Find((char const*) (&D_0000CE90))));
-}
-#else
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_000005D8);
 #endif
 

@@ -505,6 +505,30 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV14Class_000FF78C is data (vptr = label - 8 + 8) */
+class Class_000FF78C : public Class_000FF5D8 {
+public:
+    virtual ~Class_000FF78C();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_000FF78C_2 is data (vptr = label - 8 + 8) */
+class Class_000FF78C_2 : public Class_000FF5D8 {
+public:
+    virtual ~Class_000FF78C_2();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_000FF78C_3 is data (vptr = label - 8 + 8) */
+class Class_000FF78C_3 : public Class_000FF5D8 {
+public:
+    virtual ~Class_000FF78C_3();
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_00105610 is data (vptr = label - 8 + 8) */
 class Class_00105610 : public Class_000D93A0 {
 public:
@@ -3055,6 +3079,9 @@ typedef struct Class_000D93A0 Class_000D93A0;
 typedef struct Class_000DAFE8 Class_000DAFE8;
 typedef struct Class_000DB140 Class_000DB140;
 typedef struct Class_000FF5D8 Class_000FF5D8;
+typedef struct Class_000FF78C Class_000FF78C;
+typedef struct Class_000FF78C_2 Class_000FF78C_2;
+typedef struct Class_000FF78C_3 Class_000FF78C_3;
 typedef struct Class_00105610 Class_00105610;
 typedef struct Cond Cond;
 typedef struct CriticalSection CriticalSection;
@@ -3158,6 +3185,18 @@ struct Class_000DB140 {
     void *vptr;
 };
 struct Class_000FF5D8 {
+    void *vptr;
+    s32 unk4;
+};
+struct Class_000FF78C {
+    void *vptr;
+    s32 unk4;
+};
+struct Class_000FF78C_2 {
+    void *vptr;
+    s32 unk4;
+};
+struct Class_000FF78C_3 {
     void *vptr;
     s32 unk4;
 };
@@ -3699,10 +3738,19 @@ void _ZN14Class_000DAFE8D2Ev(void *arg0);
 void _ZN14Class_000FF5D8D0Ev(struct Unk_func_00013BB8_0 *arg0);
 void _ZN14Class_000FF5D8D1Ev(struct Unk_func_00013BA4_0 *arg0);
 s32 _ZN14Class_000FF5D8D2Ev(s32 arg0);
+void _ZN14Class_000FF78CD0Ev(s32 **arg0);
+void _ZN14Class_000FF78CD1Ev(s32 **arg0);
+void _ZN14Class_000FF78CD2Ev(s32 **arg0);
 void _ZN14Class_00105610D0Ev(M2C_UNK **arg0);
 void _ZN14Class_00105610D1Ev(M2C_UNK **arg0);
 void _ZN14Class_00105610D2Ev(M2C_UNK **arg0);
 void _ZN15psjsstring_impl6DecRefEv(void);
+void _ZN16Class_000FF78C_2D0Ev(s32 **arg0);
+void _ZN16Class_000FF78C_2D1Ev(s32 **arg0);
+void _ZN16Class_000FF78C_2D2Ev(s32 **arg0);
+void _ZN16Class_000FF78C_3D0Ev(s32 **arg0);
+void _ZN16Class_000FF78C_3D1Ev(s32 **arg0);
+void _ZN16Class_000FF78C_3D2Ev(s32 **arg0);
 void _ZN3paf10MessageBox25SetMessageBoxSoundHandlerEPFvNS0_9SoundTypeEE(s32 arg0);
 void _ZN3paf10MessageBox25SetQueryButtonInfoHandlerEPFbNS0_10ButtonTypeEPNS0_10ButtonInfoEE(s32 arg0);
 void _ZN3paf10MessageBox30SetQueryProgressBarInfoHandlerEPFvPNS0_15ProgressBarInfoEE(s32 arg0);

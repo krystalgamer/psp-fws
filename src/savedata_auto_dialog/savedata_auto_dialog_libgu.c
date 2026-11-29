@@ -157,6 +157,7 @@ static __inline__ void send_commandi_stall(int cmd, int argument)
 	if (!D_0007AB3C && !D_0007AA88)
 		sceGeListUpdateStallAddr(D_0007AA34[0], D_0007AA84->current);
 }
+
 void sceGuSpecular(float power);
 void sceGuTexScale(float u, float v);
 extern const float D_00195264;
@@ -188,34 +189,6 @@ extern const unsigned int D_0004CCB8[8];
 
 
 void sceGuInit(void);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 typedef struct __attribute__((packed)) {
 	unsigned short u, v;
@@ -956,5 +929,4 @@ void *sceGuSetCallback(int signal, void (*callback)(int))
 	}
 	return old;
 }
-
 #endif

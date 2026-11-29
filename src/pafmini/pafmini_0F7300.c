@@ -99,16 +99,6 @@ void sceGumPerspective(float fovy, float aspect, float near, float far);
 
 void sceGumLookAt(const ScePspFVector3 *eye, const ScePspFVector3 *center, const ScePspFVector3 *up);
 
-
-
-
-
-
-
-
-
-
-
 static void __mulMatrix(ScePspFMatrix4 *d, const ScePspFMatrix4 *a, const ScePspFMatrix4 *b)
 {
 	ScePspFMatrix4 t;
@@ -315,5 +305,4 @@ void sceGumDrawSpline(int vtype, int ucount, int vcount, int uedge, int vedge, c
 	__checkUpdate();
 	sceGuDrawSpline(vtype, ucount, vcount, uedge, vedge, indices, vertices);
 }
-
 #endif

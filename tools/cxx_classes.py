@@ -304,6 +304,20 @@ def main():
     asm_bases = {}  # class -> {version: group}
     # vtable label names are shared across versions by different vtables now and then: a class name
     # that two clusters would get is ambiguous, neither may be converted or used as a base
+    # a label name reused by another vtable in other versions: the clusters that have no mangled names
+    # yet get a unique suffix (Class_X_<n>) instead of being skipped
+    mangled = {ci for ci, c in enumerate(clusters) if any(MANGLED.match(g["funcs"][0][1]) for g in c["by"].values())}
+    seen = {cname[ci] for ci in mangled if cname[ci]}
+    for ci in sorted(cname, key=lambda ci: (ci not in mangled, ci)):
+        n = cname[ci]
+        if not n or ci in mangled:
+            continue
+        if n in seen:
+            k = 2
+            while f"{n}_{k}" in seen:
+                k += 1
+            cname[ci] = f"{n}_{k}"
+        seen.add(cname[ci])
     taken = Counter(n for n in cname.values() if n)
     ambiguous = {n for n, k in taken.items() if k > 1}
 
@@ -341,7 +355,7 @@ def main():
     for t in store0.get("types", {}).values():
         for m in re.finditer(r"struct (\w+) \{\n(.*?)\n\};", t, re.S):
             structs[m[1]] = struct_fields(m[2])
-    for c in clusters:
+    for ci, c in enumerate(clusters):
         g0 = next(iter(c["by"].values()))
         sizes = tuple(g0["sizes"])
         nt = sizes not in TRIVIAL
@@ -353,7 +367,7 @@ def main():
             m = MANGLED.match(g["funcs"][0][1])
             if m:
                 cls = m[2]
-        cls = cls or "Class_" + (g0["vptr_label"] or "").replace("D_", "")
+        cls = cls or cname.get(ci) or "Class_" + (g0["vptr_label"] or "").replace("D_", "")
         todo, why = {}, Counter()
         for v, g in c["by"].items():
             names = [n for _, n in g["funcs"]]
@@ -377,6 +391,9 @@ def main():
             if not isinstance(where, tuple):
                 why["entries not consecutive" if where == "split" else "entries not found"] += 1
                 continue
+            if "/* lang: c++ */" not in where[0].read_text():
+                why["not a C++ unit"] += 1  # e.g. a separate C library TU
+                continue
             flags = unit_flags(where[0], v)
             body = None
             if nt:
@@ -391,6 +408,12 @@ def main():
                 es = ents[where[0]]
                 cs = [es[k] for k in where[1][:2] if es[k].kind == "cfunc"]
                 body = next((b for b in (dtor_body(e.text, g["vptr_label"], structs) for e in cs) if b), None)
+                if body is None and es[where[1][2]].kind == "cfunc":
+                    # only D0 in C: it is D1's body + operator delete(this)
+                    d0 = re.sub(r"\n    (?:operator delete\(\(void \*\) \(arg0\)\)|_ZdlPv\((?:\([^()]*\) )?arg0\));(?=\n\}\n*$)",
+                                "", es[where[1][2]].text)
+                    if d0 != es[where[1][2]].text:
+                        body = dtor_body(d0, g["vptr_label"], structs)
                 if not flags.startswith("cc1plus") or body is None:
                     if os.environ.get("CXX_DEBUG") and cs:
                         print("DBG", g["vptr_label"], cs[0].text[:240].replace("\n", " / "))

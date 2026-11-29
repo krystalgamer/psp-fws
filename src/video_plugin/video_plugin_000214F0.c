@@ -6680,10 +6680,8 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000381FC);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_000381FC(s32 **arg0) {
-    *arg0 = &D_00044DF0;
+Class_00044DF0_2::~Class_00044DF0_2() {
     D_00046374 = 0;
-    _ZN14Class_00042AE0D2Ev((s32) arg0);
 }
 #endif
 
@@ -6693,27 +6691,8 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00034714);
 
 #if FW_VERSION < 150 || (FW_VERSION >= 201 && FW_VERSION < 271)
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000347C8);
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void func_000347C8(s32 **arg0) {
-    *arg0 = &D_00044DF0;
-    D_00046374 = 0;
-    _ZN14Class_00042AE0D2Ev((s32) arg0);
-}
-#endif
-
-#if FW_VERSION < 150 || (FW_VERSION >= 201 && FW_VERSION < 271)
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0003487C);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void func_0003487C(s32 **arg0) {
-    *arg0 = &D_00044DF0;
-    D_00046374 = 0;
-    _ZN14Class_00042AE0D2Ev((s32) arg0);
-    operator delete((void *) (arg0));
-}
 #endif
 
 #if FW_VERSION < 271
@@ -7235,7 +7214,13 @@ void func_00036164(void) {
 
 #if FW_VERSION < 260
 INCLUDE_RODATA("nonmatchings/video_plugin_000214F0", D_00044DF0);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+__asm__(".globl _ZTV16Class_00044DF0_2\n_ZTV16Class_00044DF0_2 = D_00044DF0 - 8\n");
+#endif
+
+#if FW_VERSION < 260
 INCLUDE_RODATA("nonmatchings/video_plugin_000214F0", D_00044E08);
 #endif
 

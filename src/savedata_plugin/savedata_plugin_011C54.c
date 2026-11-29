@@ -131,6 +131,10 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_0000FA34);
 INCLUDE_RODATA("nonmatchings/savedata_plugin_011C54", D_000226D0);
 #endif
 
+#if FW_VERSION < 271
+__asm__(".globl _ZTV14Class_000226D0\n_ZTV14Class_000226D0 = D_000226D0 - 8\n");
+#endif
+
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00011ED4);
 
 #if FW_VERSION < 282

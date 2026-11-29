@@ -3,6 +3,8 @@
   "#pragma interface"
  ],
  "funcs": {
+  "_ZN14Class_000047C8C1Eii": "void _ZN14Class_000047C8C1Eii(struct Unk_func_000005BC_0 *arg0, s32 arg1, s32 arg2);",
+  "_ZN14Class_000047C8C2Eii": "void _ZN14Class_000047C8C2Eii(struct Unk_func_000005A4_0 *arg0, s32 arg1, s32 arg2);",
   "_ZN14Class_000047C8D0Ev": "void _ZN14Class_000047C8D0Ev(M2C_UNK **arg0);",
   "_ZN14Class_000047C8D1Ev": "void _ZN14Class_000047C8D1Ev(M2C_UNK **arg0);",
   "_ZN14Class_000047C8D2Ev": "void _ZN14Class_000047C8D2Ev(M2C_UNK **arg0);",
@@ -120,7 +122,7 @@
  },
  "types": {
   "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int GetString_Back();\n    int GetString_Enter();\n}\n}\n#endif",
-  "Class_000047C8": "#ifdef __cplusplus\n/* vtable _ZTV14Class_000047C8 is data (vptr = label - 8 + 8) */\nclass Class_000047C8 {\npublic:\n    virtual ~Class_000047C8();\n};\n#endif",
+  "Class_000047C8": "#ifdef __cplusplus\n/* vtable _ZTV14Class_000047C8 is data (vptr = label - 8 + 8) */\nclass Class_000047C8 {\npublic:\n    s32 unk4;\n    s32 unk8;\n    Class_000047C8(s32 arg1, s32 arg2);\n    virtual ~Class_000047C8();\n};\n#endif",
   "Class_00004AC8": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00004AC8 is data (vptr = label - 8 + 8) */\nclass Class_00004AC8 {\npublic:\n    virtual ~Class_00004AC8();\n};\n#endif",
   "Class_00004AF0": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00004AF0 is data (vptr = label - 8 + 8) */\nclass Class_00004AF0 {\npublic:\n    virtual ~Class_00004AF0();\n};\n#endif",
   "Unk_func_000005A4_0": "struct Unk_func_000005A4_0 {\n    M2C_UNK * unk0;\n    s32 unk4;\n    s32 unk8;\n};",

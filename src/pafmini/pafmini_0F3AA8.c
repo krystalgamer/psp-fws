@@ -214,8 +214,6 @@ void func_000F5188(int vtype, int ucount, int vcount, const void *indices, const
 
 void sceGuDrawSpline(int vtype, int ucount, int vcount, int uedge, int vedge, const void *indices, const void *vertices);
 
-
-
 typedef struct __attribute__((packed)) {
 	unsigned short u, v;
 	short x, y, z;
@@ -1247,5 +1245,4 @@ void *sceGuSetCallback(int signal, void (*callback)(int))
 	}
 	return old;
 }
-
 #endif

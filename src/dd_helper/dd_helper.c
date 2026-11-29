@@ -238,7 +238,16 @@ u8 func_000005E0(void) {
 void func_000005EC(s32 arg0) {
     ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_0000B578));
 }
+#endif
 
+#if FW_VERSION < 280 || (FW_VERSION >= 300 && FW_VERSION < 330)
+Class_0000AAB8::Class_0000AAB8(s32 arg1, s32 arg2) {
+    this->unk4 = arg1;
+    this->unk8 = arg2;
+}
+#endif
+
+#if FW_VERSION >= 280 && FW_VERSION < 300
 void func_00000610(struct Unk_func_00000610_0 *arg0, s32 arg1, s32 arg2) {
     arg0->unk0 = &D_0000AAB8;
     arg0->unk4 = arg1;

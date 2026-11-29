@@ -36,6 +36,7 @@ public:
 class Class_0000CEB0 {
 public:
     s32 unk4;
+    Class_0000CEB0(s32 arg1, s32 arg2);
     virtual ~Class_0000CEB0();
 };
 #endif
@@ -374,6 +375,8 @@ extern void *D_0000E25C;
 extern M2C_UNK D_0000E260;
 extern s32 D_0000F268;
 
+void _ZN14Class_0000CEB0C1Eii(void *arg0, s32 arg1, s32 arg2);
+void _ZN14Class_0000CEB0C2Eii(void *arg0, s32 arg1, s32 arg2);
 void _ZN14Class_0000CEB0D0Ev(struct Unk_func_00000674_0 *arg0);
 void _ZN14Class_0000CEB0D1Ev(struct Unk_func_00000660_0 *arg0);
 void _ZN14Class_0000CEB0D2Ev(struct Unk_func_0000064C_0 *arg0);

@@ -211,10 +211,26 @@ s32 func_00085764(struct Unk_func_00085764_0 *arg0) {
 INCLUDE_ASM("nonmatchings/music_main_plugin_083810", func_0008576C);
 
 INCLUDE_RODATA("nonmatchings/music_main_plugin_083810", D_000A1F60);
+#endif
 
+#if FW_VERSION >= 282
+__asm__(".globl _ZTV16Class_000A1F60_2\n_ZTV16Class_000A1F60_2 = D_000A1F60 - 8\n");
+#endif
+
+#if FW_VERSION != 271
 INCLUDE_RODATA("nonmatchings/music_main_plugin_083810", D_000A1F70);
+#endif
 
+#if FW_VERSION == 260
+__asm__(".globl _ZTV14Class_000A1F70\n_ZTV14Class_000A1F70 = D_000A1F70 - 8\n");
+#endif
+
+#if FW_VERSION != 271
 INCLUDE_RODATA("nonmatchings/music_main_plugin_083810", D_000A1F80);
+#endif
+
+#if FW_VERSION == 260
+__asm__(".globl _ZTV14Class_000A1F80\n_ZTV14Class_000A1F80 = D_000A1F80 - 8\n");
 #endif
 
 #if FW_VERSION >= 282
