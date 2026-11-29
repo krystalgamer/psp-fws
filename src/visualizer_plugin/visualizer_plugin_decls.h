@@ -18,6 +18,17 @@ public:
     int KillTimerCB(int);
 };
 }
+class vec4;
+namespace paf {
+class PhSRender {
+public:
+    int GetStyle(int, bool&) const;
+    int GetStyle(int, int&) const;
+    int GetStyle(int, vec4&) const;
+    int SetStyle(int, int);
+    int SetStyle(int, vec4 const&);
+};
+}
 #endif
 
 #ifdef __cplusplus
@@ -289,6 +300,7 @@ typedef struct Class_0000D908 Class_0000D908;
 typedef struct Class_0000D948 Class_0000D948;
 typedef struct Class_0000DA28 Class_0000DA28;
 typedef struct PhHandler PhHandler;
+typedef struct PhSRender PhSRender;
 struct Class_0000CFD8 {
     void *vptr;
 };
@@ -302,6 +314,9 @@ struct Class_0000DA28 {
     void *vptr;
 };
 struct PhHandler {
+    void *vptr;
+};
+struct PhSRender {
     void *vptr;
 };
 #endif
@@ -346,13 +361,8 @@ void _ZN14Class_0000DA28D0Ev(M2C_UNK **arg0);
 void _ZN14Class_0000DA28D1Ev(M2C_UNK **arg0);
 void _ZN14Class_0000DA28D2Ev(M2C_UNK **arg0);
 M2C_UNK _ZN3paf8PhWidgetD2Ev(void **);
-M2C_UNK _ZN3paf9PhSRender8SetStyleEiRK4vec4(s32);
 M2C_UNK _ZN3paf9PhSRender8SetStyleEif(s32);
-M2C_UNK _ZN3paf9PhSRender8SetStyleEii(s32);
-M2C_UNK _ZNK3paf9PhSRender8GetStyleEiR4vec4(s32);
-M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRb(s32);
 M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRf(s32);
-M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRi(s32);
 M2C_UNK func_00000000(...);
 void func_0000015C(s32 arg0);
 void func_00000180(s32 arg0);
@@ -407,19 +417,19 @@ void func_000019B8(M2C_UNK **arg0);
 void func_000019C8(s32 **arg0);
 void func_000019F0(struct Unk_func_000019F0_0 *arg0);
 void func_00001A40(struct Unk_func_00001A40_0 *arg0, s32 arg1);
-void func_00001A68(s32 arg0);
+void func_00001A68(s32 arg0, s32 arg1, s32 arg2);
 void func_00001A84(s32 arg0);
-void func_00001AA0(s32 arg0);
+void func_00001AA0(s32 arg0, s32 arg1, s32 arg2);
 void func_00001BE0(struct Unk_vt_func_00001BE0_arg0 **arg0);
 void func_00001C04(struct Unk_vt_func_00001C04_arg0 **arg0);
 void func_00001C28(struct Unk_vt_func_00001C28_arg0 **arg0);
 void func_00001C70(struct Unk_vt_func_00001C70_arg0 **arg0);
 void func_00001C94(struct Unk_vt_func_00001C94_arg0 **arg0);
 void func_00001CB8(struct Unk_vt_func_00001CB8_arg0 **arg0);
-void func_00001CDC(s32 arg0);
-void func_00001CF8(s32 arg0);
+void func_00001CDC(s32 arg0, s32 arg1, s32 arg2);
+void func_00001CF8(s32 arg0, s32 arg1, s32 arg2);
 void func_00001D14(s32 arg0);
-void func_00001D30(s32 arg0);
+void func_00001D30(s32 arg0, s32 arg1, s32 arg2);
 void func_00001E4C(void);
 s32 func_00001E54(void);
 s32 func_00001E5C(void);

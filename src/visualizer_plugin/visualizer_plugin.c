@@ -505,7 +505,7 @@ void func_000019C8(s32 **arg0) {
     operator delete((void *) ((void **) arg0));
 }
 #else
-void func_000019C8(M2C_UNK **arg0) {
+void func_000019C8(s32 **arg0) {
     *arg0 = &D_0000D1D0;
     operator delete((void *) (arg0));
 }
@@ -524,16 +524,16 @@ void func_00001A40(struct Unk_func_00001A40_0 *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00001A48);
 
-void func_00001A68(s32 arg0) {
-    _ZN3paf9PhSRender8SetStyleEii(arg0 + 8);
+void func_00001A68(s32 arg0, s32 arg1, s32 arg2) {
+    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::SetStyle((int) (arg1), (int) (arg2));
 }
 
 void func_00001A84(s32 arg0) {
     _ZN3paf9PhSRender8SetStyleEif(arg0 + 8);
 }
 
-void func_00001AA0(s32 arg0) {
-    _ZN3paf9PhSRender8SetStyleEiRK4vec4(arg0 + 8);
+void func_00001AA0(s32 arg0, s32 arg1, s32 arg2) {
+    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::SetStyle((int) (arg1), *(vec4 const *) (arg2));
 }
 
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00001ABC);
@@ -572,20 +572,20 @@ void func_00001CB8(struct Unk_vt_func_00001CB8_arg0 **arg0) {
     (*arg0)->unk28();
 }
 
-void func_00001CDC(s32 arg0) {
-    _ZNK3paf9PhSRender8GetStyleEiRb(arg0 + 8);
+void func_00001CDC(s32 arg0, s32 arg1, s32 arg2) {
+    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::GetStyle((int) (arg1), *(bool *) (arg2));
 }
 
-void func_00001CF8(s32 arg0) {
-    _ZNK3paf9PhSRender8GetStyleEiRi(arg0 + 8);
+void func_00001CF8(s32 arg0, s32 arg1, s32 arg2) {
+    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::GetStyle((int) (arg1), *(int *) (arg2));
 }
 
 void func_00001D14(s32 arg0) {
     _ZNK3paf9PhSRender8GetStyleEiRf(arg0 + 8);
 }
 
-void func_00001D30(s32 arg0) {
-    _ZNK3paf9PhSRender8GetStyleEiR4vec4(arg0 + 8);
+void func_00001D30(s32 arg0, s32 arg1, s32 arg2) {
+    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::GetStyle((int) (arg1), *(vec4 *) (arg2));
 }
 
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00001D4C);
@@ -747,7 +747,7 @@ void func_00005938(s32 **arg0) {
     operator delete((void *) ((void **) arg0));
 }
 #else
-void func_00005938(M2C_UNK **arg0) {
+void func_00005938(s32 **arg0) {
     *arg0 = &D_0000D518;
     operator delete((void *) (arg0));
 }
@@ -763,7 +763,7 @@ void func_00005970(s32 **arg0) {
     operator delete((void *) ((void **) arg0));
 }
 #else
-void func_00005970(M2C_UNK **arg0) {
+void func_00005970(s32 **arg0) {
     *arg0 = &D_0000D508;
     operator delete((void *) (arg0));
 }
