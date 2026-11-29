@@ -5119,7 +5119,9 @@ INCLUDE_ASM("nonmatchings/libhttp", func_00012FB4);
 
 INCLUDE_ASM("nonmatchings/libhttp", func_00013044);
 
-INCLUDE_ASM("nonmatchings/libhttp", func_000130E4);
+s32 func_000130E4(void) {
+    return D_0001AC9C;
+}
 
 INCLUDE_ASM("nonmatchings/libhttp", func_000130F0);
 #endif
