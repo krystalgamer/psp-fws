@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "savedata_utility_decls.h"
 
@@ -149,10 +151,8 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_000090CC);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_000093B8);
 
-void func_00009448(struct Unk_func_00009448_0 *arg0, s32 arg1) {
-    _ZN14Class_00025288C2Ei(arg0, arg1);
-    arg0->unk0 = &D_00024EF8;
-    arg0->unk18 = 1;
+Class_0001F6D0::Class_0001F6D0(s32 arg1) : Class_00025288((int) (arg1)) {
+    this->unk18 = 1;
 }
 
 Class_0001F6D0::~Class_0001F6D0() {
