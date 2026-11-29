@@ -194,19 +194,11 @@ s32 func_000101A4(void *arg0) {
 s32 func_000101AC(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x1C);
 }
-#endif
 
-#if FW_VERSION >= 250 && FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_000101B4);
-#endif
-
-#if FW_VERSION < 250
 void func_000101B4(void *arg0, s32 arg1) {
     ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageOpen((char const*) (arg1), 0, 0);
 }
-#endif
 
-#if FW_VERSION < 271
 void func_000101D8(void *arg0, s32 arg1) {
     ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageActivate((char const*) (arg1));
 }
@@ -394,16 +386,16 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00017678);
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0001769C);
 #endif
 
-#if FW_VERSION >= 250 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00010898);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 271
 void func_00010898(void *arg0) {
     sce_paf_private_memset((s32) &D_00025B2C, 0, 0x10);
     sce_paf_private_memcpy(&D_00025B2C, arg0, 0x10);
     func_0001F664(M2C_FIELD(arg0, s32 *, 0), M2C_FIELD(arg0, s32 *, 8));
 }
+#endif
+
+#if FW_VERSION == 271
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00010898);
 #endif
 
 #if FW_VERSION < 150

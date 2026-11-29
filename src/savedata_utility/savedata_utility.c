@@ -172,12 +172,12 @@ void func_000003D8(void) {
 
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00000404);
 
-#if FW_VERSION >= 250
-INCLUDE_ASM("nonmatchings/savedata_utility", func_00000440);
-#else
+#if FW_VERSION < 350
 void func_00000440(s32 arg0) {
     ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_00025774));
 }
+#else
+INCLUDE_ASM("nonmatchings/savedata_utility", func_00000440);
 #endif
 
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00000464);
@@ -2743,24 +2743,12 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00004C88);
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00005080);
 
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00005168);
-#endif
 
-#if FW_VERSION == 250
-INCLUDE_ASM("nonmatchings/savedata_utility", func_00005738);
-#endif
-
-#if (FW_VERSION >= 150 && FW_VERSION < 250) || (FW_VERSION >= 260 && FW_VERSION < 282)
 void func_00005738(s32 arg0) {
     ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(0xDC);
     ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(0xCC);
 }
-#endif
 
-#if FW_VERSION == 250
-INCLUDE_ASM("nonmatchings/savedata_utility", func_0000576C);
-#endif
-
-#if (FW_VERSION >= 150 && FW_VERSION < 250) || (FW_VERSION >= 260 && FW_VERSION < 282)
 void func_0000576C(s32 arg0) {
     ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(0xC9);
     ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(0xCA);
