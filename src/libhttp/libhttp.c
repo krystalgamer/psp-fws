@@ -2915,7 +2915,32 @@ end:
 }
 #endif
 
-#if FW_VERSION == 103 || (FW_VERSION >= 201 && FW_VERSION < 282)
+#if FW_VERSION == 103
+int func_0000786C(SceHttpAuth100 *auth, unsigned char *header, SceSize size) {
+    unsigned char *value = NULL;
+    SceSize len;
+    int proxy = 0;
+    int ret;
+
+    ret = func_0000D97C(header, size, (const unsigned char *)"WWW-Authenticate", &value, &len);
+    if (ret < 0) {
+        proxy = 1;
+        ret = func_0000D97C(header, size, (const unsigned char *)"Proxy-WWW-Authenticate", &value, &len);
+        if (ret < 0) {
+            ret = 0x80431025;
+            goto end;
+        }
+    }
+    ret = func_00007918(auth, value, len);
+    if (ret >= 0) {
+        auth->proxy = proxy;
+    }
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/libhttp", func_0000786C);
 #endif
 
@@ -3785,7 +3810,33 @@ INCLUDE_ASM("nonmatchings/libhttp", func_00009040);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/libhttp", func_000092A4);
+int func_000092A4(void) {
+    int i;
+    int ret = 0x80431001;
+
+    if (D_0001A194 == 1) {
+        if (D_0001A19C != NULL) {
+            for (i = 0; i < D_0001A198; i++) {
+                if (D_0001A19C[i] != NULL) {
+                    SSLCERT_free(D_0001A19C[i]);
+                }
+            }
+            func_00006388(D_0001A19C);
+            D_0001A19C = NULL;
+        }
+        if (D_0001A1A0 != NULL) {
+            SSLCERT_free(D_0001A1A0);
+            D_0001A1A0 = NULL;
+        }
+        if (D_0001A1A4 != NULL) {
+            EVP_PKEY_free(D_0001A1A4);
+            D_0001A1A4 = NULL;
+        }
+        D_0001A194 = 0;
+        ret = 0;
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 150
