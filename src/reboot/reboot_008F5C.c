@@ -937,7 +937,34 @@ s32 func_00010E14(void) {
     return 0x8001B000;
 }
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00010E20);
+#else
+s32 func_00010E20(s32 arg0, s32 arg1, s32 arg2) {
+    s32 var_v0;
+
+    switch (arg2) {                                 /* irregular */
+    default:
+        var_v0 = 0;
+        break;
+    case 0x3D802:
+        func_0000E2F0((s32) &D_0001D890);
+        var_v0 = 0;
+        break;
+    case 0x3D806:
+        func_0000F3D8((s32) &D_0001D890);
+        var_v0 = 0;
+        break;
+    case 0x3D805:
+        var_v0 = func_0000E7B0();
+        break;
+    case 0x3D804:
+        var_v0 = func_00010EC8();
+        break;
+    }
+    return var_v0;
+}
+#endif
 
 s32 func_00010EBC(void) {
     return 0x8001B000;
