@@ -177,13 +177,9 @@ INCLUDE_RODATA("nonmatchings/pspnet_wispr", D_00002BEC);
 
 INCLUDE_ASM("nonmatchings/pspnet_wispr", func_00001EE4);
 
-#if FW_VERSION >= 340
-INCLUDE_ASM("nonmatchings/pspnet_wispr", func_00002060);
-#else
 void func_00002060(s32 arg0, s32 arg1) {
     sceHttpDisableRedirect(arg1);
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/pspnet_wispr", func_0000207C);
 
@@ -201,13 +197,9 @@ INCLUDE_RODATA("nonmatchings/pspnet_wispr", D_00002CB0);
 
 INCLUDE_ASM("nonmatchings/pspnet_wispr", func_00002284);
 
-#if FW_VERSION >= 340
-INCLUDE_ASM("nonmatchings/pspnet_wispr", func_0000231C);
-#else
 void func_0000231C(s32 arg0, s32 arg1) {
     sceHttpEnableRedirect(arg1);
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/pspnet_wispr", func_00002338);
 
@@ -217,13 +209,9 @@ INCLUDE_ASM("nonmatchings/pspnet_wispr", func_00002360);
 
 INCLUDE_ASM("nonmatchings/pspnet_wispr", func_00002430);
 
-#if FW_VERSION >= 340
-INCLUDE_ASM("nonmatchings/pspnet_wispr", func_00002444);
-#else
 void func_00002444(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s32 *arg5, s32 arg6, s32 *arg7) {
     *arg4 = 0;
     *arg5 = 0;
     *arg7 = 0;
     func_00001B28(arg2, arg3, (s32) arg4, (s32) arg7);
 }
-#endif
