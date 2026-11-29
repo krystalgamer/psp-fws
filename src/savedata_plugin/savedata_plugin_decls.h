@@ -115,6 +115,14 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV14Class_00022488 is data (vptr = label - 8 + 8) */
+class Class_00022488 : public Class_000226D0 {
+public:
+    virtual ~Class_00022488();
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_00022B58 is data (vptr = label - 8 + 8) */
 class Class_00022B58 {
 public:
@@ -711,6 +719,7 @@ typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
 typedef struct Class_00021E38 Class_00021E38;
+typedef struct Class_00022488 Class_00022488;
 typedef struct Class_000224C8 Class_000224C8;
 typedef struct Class_00022508 Class_00022508;
 typedef struct Class_00022560 Class_00022560;
@@ -727,6 +736,9 @@ typedef struct PhSRender PhSRender;
 struct Class_00021E38 {
     void *vptr;
     s32 unk4;
+};
+struct Class_00022488 {
+    void *vptr;
 };
 struct Class_000224C8 {
     void *vptr;
@@ -842,6 +854,9 @@ extern M2C_UNK func_0000E950;
 M2C_UNK Job_Cancel(M2C_UNK, s32);
 s32 Job_Start(M2C_UNK, M2C_UNK *, void *, M2C_UNK, M2C_UNK, M2C_UNK *);
 s32 Job_isCanceled(s32);
+void _ZN14Class_00022488D0Ev(M2C_UNK **arg0);
+void _ZN14Class_00022488D1Ev(M2C_UNK **arg0);
+void _ZN14Class_00022488D2Ev(M2C_UNK **arg0);
 void _ZN14Class_00022508D1Ev(M2C_UNK **arg0);
 void _ZN14Class_000226A0C1Ei(struct Unk_func_0000FB84_0 *arg0, s32 arg1);
 s32 _ZN14Class_000226A0C2Ei(s32, s32);

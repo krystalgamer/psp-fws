@@ -261,6 +261,8 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_000098B8);
 #if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_00022488);
 
+__asm__(".globl _ZTV14Class_00022488\n_ZTV14Class_00022488 = D_00022488 - 8\n");
+
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_000098E8);
 #endif
 
@@ -2192,11 +2194,11 @@ Class_000226D0::~Class_000226D0() {
     func_00011150((s32) ((u8 *) this + 4));
 }
 #else
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_000117A8);
+INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", _ZN14Class_000226D0D2Ev);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_000117D0);
+INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", _ZN14Class_000226D0D1Ev);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_000117F8);
+INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", _ZN14Class_000226D0D0Ev);
 
 void func_00011834(s32 arg0) {
     sce_paf_private_memset(arg0 + 0xA20, 0, 0x10);
