@@ -1629,6 +1629,14 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV14Class_000B4C60 is data (vptr = label - 8 + 8) */
+class Class_000B4C60 : public paf::PhWidget {
+public:
+    virtual ~Class_000B4C60();
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_000B6100 (vptr D_000B6100) */
 class Class_000B6100 {
 public:
@@ -4168,6 +4176,7 @@ typedef struct Class_000B2AF8_v330 Class_000B2AF8_v330;
 typedef struct Class_000B2B20 Class_000B2B20;
 typedef struct Class_000B2FE0 Class_000B2FE0;
 typedef struct Class_000B4C30 Class_000B4C30;
+typedef struct Class_000B4C60 Class_000B4C60;
 typedef struct Class_000B6100 Class_000B6100;
 typedef struct Class_000B63D8 Class_000B63D8;
 typedef struct Class_000B6988 Class_000B6988;
@@ -5099,6 +5108,9 @@ struct Class_000B4C30 {
     s32 unk4;
     s32 unk8;
     s32 unkC;
+};
+struct Class_000B4C60 {
+    void *vptr;
 };
 struct Class_000B6100 {
     void *vptr;
@@ -6054,6 +6066,8 @@ void _ZN14Class_000A2AB0D0Ev(M2C_UNK **arg0);
 void _ZN14Class_000A2AB0D1Ev(M2C_UNK **arg0);
 void _ZN14Class_000A2AB0D2Ev(M2C_UNK **arg0);
 void _ZN14Class_000B4C30D0Ev(M2C_UNK **arg0);
+void _ZN14Class_000B4C60D0Ev(s32 **arg0);
+void _ZN14Class_000B4C60D1Ev(s32 **arg0);
 void _ZN14Class_000B6988D0Ev(s32 **arg0);
 void _ZN14Class_000B6988D1Ev(s32 **arg0);
 void _ZN14Class_000B6988D2Ev(s32 **arg0);
@@ -6080,7 +6094,7 @@ void _ZN16Class_000A2AB0_2D1Ev(M2C_UNK **arg0);
 void _ZN16Class_000A2AB0_2D2Ev(M2C_UNK **arg0);
 void _ZN19Class_00097DC8_v271D1Ev(struct Unk_func_00006DFC_0 *arg0);
 s32 _ZN19Class_00097DC8_v271D2Ev(s32);
-M2C_UNK _ZN3paf8PhWidgetD2Ev(void);
+M2C_UNK _ZN3paf8PhWidgetD2Ev(void *self);
 M2C_UNK _ZN3paf9PhSRender8SetStyleEif(s32);
 M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);
 M2C_UNK func_00000000(...);

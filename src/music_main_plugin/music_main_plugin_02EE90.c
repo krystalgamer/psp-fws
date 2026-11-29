@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "music_main_plugin_decls.h"
 
@@ -762,9 +764,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00039C64);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00039CE8);
 
-void func_0003592C(s32 **arg0) {
-    *arg0 = &D_000B4C60;
-    _ZN3paf8PhWidgetD2Ev();
+Class_000B4C60::~Class_000B4C60() {
 }
 #endif
 
@@ -773,14 +773,6 @@ void func_0003592C(s32 **arg0) {
     *arg0 = &D_0009D0E0;
     func_00035F10();
     func_00006DC8((s32) arg0);
-}
-#endif
-
-#if FW_VERSION >= 300 && FW_VERSION < 330
-void func_00035964(s32 **arg0) {
-    *arg0 = &D_000B4C60;
-    _ZN3paf8PhWidgetD2Ev();
-    operator delete((void *) (arg0));
 }
 #endif
 
@@ -852,6 +844,8 @@ __asm__(".globl _ZTV14Class_000B4C30\n_ZTV14Class_000B4C30 = D_000B4C30 - 8\n");
 INCLUDE_RODATA("nonmatchings/music_main_plugin_02EE90", D_000B4C48);
 
 INCLUDE_RODATA("nonmatchings/music_main_plugin_02EE90", D_000B4C60);
+
+__asm__(".globl _ZTV14Class_000B4C60\n_ZTV14Class_000B4C60 = D_000B4C60 - 8\n");
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00039F08);
 #endif
