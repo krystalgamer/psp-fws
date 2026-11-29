@@ -58,6 +58,7 @@ BYREF = re.compile(r"^(?:\([^()]*\) )?&sp\w*$")
 RETBYVALUE = ("/* a class returned by value (hidden pointer) whose real type is not known yet: non-POD, so\n"
               "   it is returned in memory; `new (&local) RetByValue(f())` constructs it in place */\n"
               "struct RetByValue {\n    int w;\n    RetByValue(const RetByValue &);\n};")
+FLOATS_USED = [0]  # f32 parameters appended to the enclosing definition (dropped float pass-through)
 ENCL = {}  # parameter names of the function being rewritten: register index -> name
 STATICS = set()
 PLACEMENT = "inline void *operator new(unsigned int, void *p) { return p; }  /* no throw(): no NULL check */"
@@ -312,6 +313,18 @@ class Form:
             L = len(args)  # a static/namespace function: the dropped ones are the caller's a<L>..
             args = list(args) + [ENCL[j] for j in range(L, n)]
             ENCL_USED.update(j for j in range(L, n) if j in ENCL_EXT)
+        if self.kind == "method" and len(args) < n + 1 and args and byval_float and ENCL.get("nofloat"):
+            # dropped float arguments ($f12..): the enclosing function's own, appended to its prototype
+            miss = self.params[len(args) - 1:]
+            nf = len(miss) - next((i for i, t in enumerate(miss) if t.strip() in ("float", "double")), len(miss))
+            ints = miss[:len(miss) - nf]
+            if 0 < nf <= 2 and all(t.strip() == "float" for t in miss[len(ints):]) \
+                    and not any(t.strip() in ("float", "double") for t in ints) \
+                    and all(j in ENCL for j in range(len(args), len(args) + len(ints))):
+                L = len(args)
+                args = list(args) + [ENCL[j] for j in range(L, L + len(ints))] + [f"farg{i}" for i in range(nf)]
+                ENCL_USED.update(j for j in range(L, L + len(ints)) if j in ENCL_EXT)
+                FLOATS_USED[0] = max(FLOATS_USED[0], nf)
         if self.kind == "method" and len(args) < n + 1 and args and not byval_float \
                 and all(j in ENCL for j in range(len(args), n + 1)):
             # m2c drops arguments passed through unchanged: they are the enclosing function's own
@@ -519,6 +532,7 @@ def main():
                     continue
                 hm = re.search(r"\(([^()]*)\)\s*$", head)
                 ENCL.clear()
+                FLOATS_USED[0] = 0
                 if hm and "f32" not in hm[1] and "float" not in hm[1]:
                     for x in hm[1].split(","):
                         am = re.search(r"\barg(\d+)$", x.strip())
@@ -543,7 +557,13 @@ def main():
                             if j not in ENCL:
                                 ENCL[j] = f"arg{j}"
                                 ENCL_EXT[j] = ("s32" if not t.strip().endswith(("*", "&")) else "void *") + f" arg{j}"
+                if hm and not re.search(r"\b(?:f32|float|double)\b|\.\.\.", hm[1]) and not re.search(r"[CD][0-2]E", e.name) \
+                        and not mm:
+                    ENCL["nofloat"] = True
                 nb, c, r = rewrite_text(body, skip_names)
+                ENCL.pop("nofloat", None)
+                if FLOATS_USED[0] and not ENCL_USED:
+                    ENCL_USED.add(-1)  # only floats added
                 if ENCL_USED:  # parameters added to the enclosing definition
                     have = [x.strip() for x in hm[1].split(",") if x.strip() and x.strip() != "void"]
                     k = max(ENCL_USED)
@@ -552,6 +572,8 @@ def main():
                         am = re.search(r"\barg(\d+)$", x)
                         byreg[int(am[1]) if am else len(byreg)] = x
                     full = [byreg.get(j) or ENCL_EXT.get(j) or f"s32 arg{j}" for j in range(max(k, max(byreg, default=-1)) + 1)]
+                    full += [f"f32 farg{i}" for i in range(FLOATS_USED[0])]  # $f12.. do not shift a0-a3
+                    FLOATS_USED[0] = 0
                     head = head[:hm.start(1)] + ", ".join(full) + head[hm.end(1):]
                     EXT_PROTO[e.name] = full
                     ENCL_USED.clear()
