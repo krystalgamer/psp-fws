@@ -39,8 +39,20 @@ void func_000000B4(s32 a, s32 b) {
     sceKernelClearEventFlag(D_00001F20.evf, ~2);
     sceKernelSetEventFlag(D_00001F20.evf, 1);
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/usbstorboot", func_000000B4);
+#endif
+
+#if FW_VERSION == 352
+void func_000000B4(s32 a, s32 b) {
+    D_00001F20.unk18[2] = 1;
+    D_00001F20.unk24 = b;
+    D_00001F20.unk28 = a;
+    sceKernelClearEventFlag((s32) D_00001F20.unk30, -3U);
+    sceKernelSetEventFlag((s32) D_00001F20.unk30, 1U);
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/usbstorboot", func_00000108);
@@ -301,18 +313,44 @@ s32 func_00002490(void) {
     sceSemawm_51E51869();
     return 0;
 }
+#endif
 
+#if FW_VERSION >= 302 && FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/usbstorboot", func_000024B0);
+#endif
 
+#if FW_VERSION == 352
+void func_000024B0(s32 arg0, s32 arg1) {
+    sceSemawm_4C268535(&D_00002FD0, arg0, arg1);
+}
+#endif
+
+#if FW_VERSION >= 302 && FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/usbstorboot", func_000024DC);
+#endif
 
+#if FW_VERSION == 352
+void func_000024DC(s32 arg0, s32 arg1) {
+    sceSemawm_5B6C204D(&D_00002FD0, arg0, arg1);
+}
+#endif
+
+#if FW_VERSION >= 302 && FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/usbstorboot", func_00002508);
 #endif
 
 #if FW_VERSION == 352
+void func_00002508(s32 arg0, s32 arg1) {
+    sceSemawm_6FEA0A45(&D_00002FD0, arg0, arg1);
+}
+
 INCLUDE_ASM("nonmatchings/usbstorboot", func_00003008);
 
-INCLUDE_ASM("nonmatchings/usbstorboot", func_000030B4);
+void func_000030B4(s32 arg0) {
+    scePcactAuth2BB(arg0, (s32) &D_00003D50, (s32) &D_00003D90);
+}
 
-INCLUDE_ASM("nonmatchings/usbstorboot", func_000030DC);
+void func_000030DC(s32 arg0) {
+    sceNpDrmDecActivation(arg0, (s32) &D_00003D90);
+}
 #endif
