@@ -220,15 +220,12 @@ extern const float D_000FAE00;
 void func_000E37D8(float power);
 void sceGuTexScale(float u, float v);
 
-
 static __inline__ void send_commandi_stall(int cmd, int argument)
 {
 	send_commandi(cmd, argument);
 	if (!n_bbox && !__aw_list_mode)
 		sceGeListUpdateStallAddr(queid[0], pList->current);
 }
-
-
 
 void sceGuCallMode(int mode);
 
@@ -265,8 +262,6 @@ void func_000F4FCC(int prim, int vtype, int count, const void *indices, const vo
 void func_000F5188(int vtype, int ucount, int vcount, const void *indices, const void *vertices);
 
 void sceGuDrawSpline(int vtype, int ucount, int vcount, int uedge, int vedge, const void *indices, const void *vertices);
-
-
 
 typedef struct __attribute__((packed)) {
 	unsigned short u, v;
@@ -1294,5 +1289,4 @@ INCLUDE_ASM("nonmatchings/pafmini_152_libgu", sceGumLoadMatrix);
 INCLUDE_ASM("nonmatchings/pafmini_152_libgu", func_000E5CD4);
 
 INCLUDE_ASM("nonmatchings/pafmini_152_libgu", sceGumDrawArray);
-
 #endif
