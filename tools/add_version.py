@@ -850,10 +850,49 @@ def once(retrying=False):
         demoted = set()
         def new_asm_names():
             return {e.name for f in cfiles for e in FM.parse(f.read_text(), S2) if e.kind == "asm" and nv in e.vers}
-        for rnd in range(60):
+        def first_displaced_new():
+            """Lowest NEW address whose label (NEW's split names, REF names included) moved in the built ELF."""
+            from elftools.elf.elffile import ELFFile as _E
+            elf = _E(open(ROOT / "tmp/build" / new / f"{mod}.elf", "rb"))
+            shndx = next(i for i, s_ in enumerate(elf.iter_sections()) if s_.name == f".{mod}")
+            exp = expected_new()
+            low = None
+            for s_ in elf.get_section_by_name(".symtab").iter_symbols():
+                want = exp.get(s_.name)
+                if want is not None and s_["st_shndx"] == shndx and s_["st_value"] != want and (low is None or want < low):
+                    low = want
+            return low
+
+        def expected_new():
+            exp = {k: v[1] for k, v in roms.items()}
+            for f_ in (symf, pinf):
+                if f_.exists():
+                    exp.update((m[1], int(m[2], 16)) for m in re.finditer(r"(?m)^(\w+)\s*=\s*(0x[0-9A-Fa-f]+);", f_.read_text()))
+            return exp
+
+        def missing_before_displacement():
+            """NEW's named function just before the first displaced label, if the build has no such symbol (e.g. an
+            unreferenced D2/C2 clone with no entry): it is what the build lacks."""
+            elfp = ROOT / "tmp/build" / new / f"{mod}.elf"
+            if not elfp.exists():
+                return None
+            mv = first_displaced_new()
+            if mv is None:
+                return None
+            from elftools.elf.elffile import ELFFile as _E
+            have_syms = {s_.name for s_ in _E(open(elfp, "rb")).get_section_by_name(".symtab").iter_symbols()}
+            symt_ = (symf.read_text() if symf.exists() else "") + (pinf.read_text() if pinf.exists() else "")
+            fn = set(re.findall(r"(?m)^(\w+)\s*=\s*0x[0-9A-Fa-f]+;[^\n]*type:func", symt_)) | {n for n, _, _, k in N if k == "func"}
+            cand = [(v, k) for k, v in expected_new().items() if v < mv and k in fn]
+            if not cand:
+                return None
+            v, k = max(cand)
+            return k if k not in have_syms else None
+        placed_f = []  # (vram, name) of functions placed for undefined references
+        for rnd in range(200):
             run("rm", "-rf", f"tmp/asm/{new}/{mod}", f"tmp/build/{new}/src/{mod}")
             run("make", "split", f"VERSION={new}", f"MODULE={mod}", check=True)
-            rc, outp = run("make", f"VERSION={new}", f"MODULE={mod}")
+            rc, outp = run("make", f"VERSION={new}", f"MODULE={mod}", "LD=tmp/toolchains/bin/mips-ld --no-demangle")
             if ": OK" in outp:
                 break
             # compiler-emitted data of a shared C++ TU (vtables) naming functions NEW lacks: NEW gets that TU's
@@ -881,24 +920,88 @@ def once(retrying=False):
                 if changed:
                     print(f"  {sorted(vt)}: C++ C functions asm in {new} (vtables)")
                     continue
-            # a REF-named function NEW calls but never defines (no entry placed): its asm entry, at the end of the TU
-            # NEW's counterpart belongs to, and a pinned start
+            # a REF-named function NEW references but never defines (no entry placed, or no function start in
+            # NEW's split, e.g. only named from vtable data): its asm entry after NEW's function before it, and a
+            # pinned start
             undef = set(re.findall(r"undefined reference to `([A-Za-z_]\w*)'", outp))
+            undef = {x for x in undef if not re.fullmatch(r"(?:D|jtbl)_[0-9A-F]{8}", x)}
+            # a jump into a function start NEW's split merged into its predecessor
+            undef |= {f"func_{y}" for y in re.findall(r"undefined reference to `\.L([0-9A-F]{8})'", outp)}
+            if not undef and "undefined reference" not in outp:
+                miss = missing_before_displacement()
+                if miss:
+                    undef = {miss}
             placed = []
             have = new_asm_names() if undef else set()
-            for x in sorted(undef - have):
-                nn = rev.get(x)
-                if not nn or nn not in roms:
-                    continue
-                stx = (n_tu or {}).get(nn, stems[0])
-                cf = src / f"{stx}.c"
-                ents = FM.parse(cf.read_text(), S2)
-                ents.append(FM.Entry(NV, "asm", x, f'INCLUDE_ASM("nonmatchings/{stx}", {x});\n'))
-                cf.write_text(FM.emit(FM.dedupe(ents), S2))
+            symt = symf.read_text() if symf.exists() else ""
+            fvram = sorted([(roms[n][1], n) for n, _, _, k in N if k == "func" and n in roms] + placed_f)
+
+            def addr_of(x):
+                nn = rev.get(x) or x
+                if nn in roms:
+                    return roms[nn][1]
+                if re.fullmatch(r"func_[0-9A-F]{8}", x):
+                    return int(x[5:], 16)
+                m = re.search(rf"^{re.escape(x)}\s*=\s*(0x[0-9A-Fa-f]+)", symt, re.M)
+                return int(m[1], 16) if m else -1
+            for x in sorted(undef, key=addr_of):
+                nn = rev.get(x) or x  # seeded REF names are NEW's names too
+                if nn in roms:
+                    addr = roms[nn][1]
+                elif re.fullmatch(r"func_[0-9A-F]{8}", x):
+                    addr = int(x[5:], 16)
+                else:
+                    m = re.search(rf"^{re.escape(x)}\s*=\s*(0x[0-9A-Fa-f]+)", symt, re.M)
+                    if not m:
+                        continue
+                    addr = int(m[1], 16)
                 pt = pinf.read_text() if pinf.exists() else ""
-                if not re.search(rf"^{x}\s*=", pt, re.M):
-                    pinf.write_text(pt + f"{x} = 0x{roms[nn][1]:08X}; // type:func\n")
+                pinned = re.search(rf"^{x}\s*=", pt, re.M)
+                if x in have and pinned:
+                    continue
+                if not pinned:
+                    pinf.write_text(pt + f"{x} = 0x{addr:08X}; // type:func\n")
+                if x not in have:
+                    before = [n for v, n in fvram if v < addr and n != nn]
+                    prev = before[-1] if before else None
+                    anchors = {prev, nmap.get(prev), mapping.get(prev)} - {None}
+                    done_x = False
+                    for k, cf in enumerate(cfiles):
+                        ents = FM.parse(cf.read_text(), S2)
+                        for i, e in enumerate(ents):
+                            if nv in e.vers and e.kind in ("asm", "cfunc") and e.name in anchors:
+                                rt = r_tu.get(x)
+                                later = [j for j, f in enumerate(ents) if j > i and nv in f.vers and f.kind in ("asm", "cfunc")]
+                                csegs = re.findall(rf"^\s+- \[0x[0-9A-Fa-f]+, c, (\w+)\]$", ncfg.read_text(), re.M)
+                                nxt = csegs[csegs.index(cf.stem) + 1] if cf.stem in csegs[:-1] else None
+                                if rt and rt != cf.stem and not (not later and nxt == rt and prev in roms):
+                                    print(f"    {x}: REF TU {rt}, NEW after {prev} in {cf.stem} (next {nxt}, {len(later)} later)")
+                                if not later and rt and nxt == rt and prev in roms:
+                                    # REF has it first in the next TU (its rodata is there too): move NEW's boundary
+                                    rom = addr + roms[prev][0] - roms[prev][1]
+                                    ct = ncfg.read_text()
+                                    m = re.search(rf"^(\s+- \[)(0x[0-9A-Fa-f]+)(, c, {rt}\])$", ct, re.M)
+                                    if m and int(m[2], 16) > rom:
+                                        ncfg.write_text(ct[:m.start(2)] + f"0x{rom:X}" + ct[m.end(2):])
+                                        cf = src / f"{rt}.c"
+                                        ents = FM.parse(cf.read_text(), S2)
+                                        first = [j for j, f in enumerate(ents) if nv in f.vers and f.kind in ("asm", "cfunc", "rodata")]
+                                        i = (first[0] if first else len(ents)) - 1
+                                ents.insert(i + 1, FM.Entry(NV, "asm", x, f'INCLUDE_ASM("nonmatchings/{cf.stem}", {x});\n'))
+                                cf.write_text(FM.emit(FM.dedupe(ents), S2))
+                                done_x = True
+                                break
+                        if done_x:
+                            break
+                    if not done_x:
+                        stx = (n_tu or {}).get(nn, stems[0])
+                        cf = src / f"{stx}.c"
+                        ents = FM.parse(cf.read_text(), S2)
+                        ents.append(FM.Entry(NV, "asm", x, f'INCLUDE_ASM("nonmatchings/{stx}", {x});\n'))
+                        cf.write_text(FM.emit(FM.dedupe(ents), S2))
                 placed.append(x)
+                placed_f.append((addr, x))
+                fvram = sorted(fvram + [(addr, x)])
             if placed:
                 print(f"  {len(placed)} called functions placed as asm in {new}: {placed[:4]}")
                 continue
@@ -940,11 +1043,13 @@ def once(retrying=False):
                     and (n in csyms or re.search(rf"^(?!static)[^\n;#]*\b{n}\([^;{{}}]*\)\s*\{{", text, re.M))]
             cls = argparse.Namespace(version=new, module=mod)
             linked = built and (ROOT / "tmp/build" / new / f"{mod}.elf").exists()
-            moved = AD.first_displaced(mods, cls) if linked else None
+            moved = first_displaced_new() if linked else None
             differ = [n for n in live if n not in demoted and built[fr[n][0]:fr[n][1]] != mods.base[fr[n][0]:fr[n][1]]]
             if moved is not None:
                 before = [(fr[n][0] - mods.text_off, n) for n in live if fr[n][0] - mods.text_off < moved and n not in demoted]
-                bad = [max(before)[1]] if before else differ[:1]
+                # bytes before the first displacement compare in place: every differing function there is bad too
+                bad = ([max(before)[1]] if before else differ[:1]) + [
+                    n for n in differ if fr[n][0] - mods.text_off < moved]
             else:
                 bad = differ
             bad = [n for n in bad if n not in demoted]
