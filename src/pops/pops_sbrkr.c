@@ -1,19 +1,34 @@
-/* compiler[302,303,310,311,330,340]: 1.9.2 */
-/* cflags[302,303,310,311,330,340]: -O2 -mext */
+/* compiler[302,303,310,311]: 1.5.1 */
+/* cflags[302,303,310,311]: -O2 -fno-builtin */
+/* library object, the same source as rinit/rinit_008894.c */
 #include "common.h"
-#include "pops_decls.h"
 
 #if FW_VERSION < 330
-s32 func_00035ACC(s32 *arg0, s32 arg1) {
-    s32 temp_v0;
+/* newlib-1.12.0 libc/reent/sbrkr.c (BSD-style licence, see the newlib COPYING.NEWLIB) */
+#include "common.h"
+#include "pops_rinit_decls.h"
+#include "pops_rinit_newlib.h"
 
-    D_00858D30 = 0;
-    temp_v0 = func_00034518(arg1);
-    if (temp_v0 != -1) {
+/* Reentrant version of sbrk system call. */
 
-    } else if (D_00858D30 != 0) {
-        *arg0 = D_00858D30;
-    }
-    return temp_v0;
+/* Some targets provides their own versions of these functions.  Those
+   targets should define REENTRANT_SYSCALLS_PROVIDED in TARGET_CFLAGS.  */
+
+/* If MALLOC_PROVIDED is defined, we don't need this function.  */
+
+/* We use the D_00858D30 variable used by the system dependent layer.  */
+#undef D_00858D30
+extern int D_00858D30;
+
+void *
+func_00035ACC(struct _reent *ptr, ptrdiff_t incr)
+{
+  char *ret;
+  void *func_00034518(ptrdiff_t);
+
+  D_00858D30 = 0;
+  if ((ret = (char *)(func_00034518 (incr))) == (void *) -1 && D_00858D30 != 0)
+    ptr->_errno = D_00858D30;
+  return ret;
 }
 #endif
