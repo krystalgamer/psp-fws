@@ -62,13 +62,13 @@ def compiled_reloc_syms(c_text, comp, opt):
         func_off = {s.name: s["st_value"] for s in symtab.iter_symbols() if s["st_info"]["type"] == "STT_FUNC"}
         for sec in elf.iter_sections():
             if isinstance(sec, RelocationSection) and sec.name.startswith(".rel.rodata"):
-                tsec = elf.get_section(sec["sh_info"])
-                d = tsec.data()
+                rsec = elf.get_section(sec["sh_info"])
+                d = rsec.data()
                 for rel in sec.iter_relocations():
                     sym = symtab.get_symbol(rel["r_info_sym"])
                     if rel["r_info_type"] == 2 and sym["st_shndx"] not in ("SHN_UNDEF", "SHN_ABS") \
                             and elf.get_section(sym["st_shndx"]).name == tsec:
-                        rodata_text.setdefault(tsec.name, {})[rel["r_offset"]] = \
+                        rodata_text.setdefault(rsec.name, {})[rel["r_offset"]] = \
                             sym["st_value"] + struct.unpack_from("<I", d, rel["r_offset"])[0]
         jtabs = {}
         for sec in elf.iter_sections():
