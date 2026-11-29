@@ -44,7 +44,10 @@ INCLUDE_ASM("nonmatchings/registry", sceRegInit);
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/registry", sceRegExit);
 
-INCLUDE_ASM("nonmatchings/registry", module_reboot_before);
+s32 module_reboot_before(void) {
+    sceRegExit();
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 350
