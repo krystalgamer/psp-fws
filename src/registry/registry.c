@@ -37,15 +37,29 @@ s32 sceRegInit(void) {
 }
 #endif
 
-#if FW_VERSION >= 282 && FW_VERSION < 310
-INCLUDE_ASM("nonmatchings/registry", sceRegInit);
-#endif
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 310)
+s32 sceRegInit(void) {
+    s32 id;
+    u32 oldK1;
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/registry", sceRegExit);
-
-s32 module_reboot_before(void) {
-    sceRegExit();
+    oldK1 = shiftK1();
+    g_semaId = -1;
+    g_openMode = 0;
+    g_hiveCount = 0;
+    g_hiveHead = NULL;
+    g_hiveTail = NULL;
+    g_catCount = 0;
+    g_catHead = NULL;
+    g_catTail = NULL;
+    g_initialized = 0;
+    id = sceKernelCreateSema("SceRegBlockAPI", 0, 1, 1, NULL);
+    if (id < 0)
+        return 0x80082732;
+    g_semaId = id;
+    if (regHeapInit(0, 0x8000) < 0)
+        return 0x8008272B;
+    g_initialized = 1;
+    setK1(oldK1);
     return 0;
 }
 #endif
@@ -82,33 +96,6 @@ INCLUDE_RODATA("nonmatchings/registry", D_00006FB8);
 INCLUDE_RODATA("nonmatchings/registry", D_00006FDC);
 
 INCLUDE_RODATA("nonmatchings/registry", D_00006FE0);
-#endif
-
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 282)
-s32 sceRegInit(void) {
-    s32 id;
-    u32 oldK1;
-
-    oldK1 = shiftK1();
-    g_semaId = -1;
-    g_openMode = 0;
-    g_hiveCount = 0;
-    g_hiveHead = NULL;
-    g_hiveTail = NULL;
-    g_catCount = 0;
-    g_catHead = NULL;
-    g_catTail = NULL;
-    g_initialized = 0;
-    id = sceKernelCreateSema("SceRegBlockAPI", 0, 1, 1, NULL);
-    if (id < 0)
-        return 0x80082732;
-    g_semaId = id;
-    if (regHeapInit(0, 0x8000) < 0)
-        return 0x8008272B;
-    g_initialized = 1;
-    setK1(oldK1);
-    return 0;
-}
 #endif
 
 #if FW_VERSION >= 310
@@ -168,9 +155,7 @@ s32 sceRegExit(void) {
 end:
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 150
+#else
 INCLUDE_ASM("nonmatchings/registry", sceRegExit);
 
 s32 module_reboot_before(void) {
