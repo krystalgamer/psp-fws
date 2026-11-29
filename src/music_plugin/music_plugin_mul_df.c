@@ -1,10 +1,9 @@
+/* compiler[100,103,150]: 1.5.1 */
+/* cflags[100,103,150]: -O2 */
 /* compiler[152,201,250]: 1.6.1 */
 /* cflags[152,201,250]: -O2 */
 /* library object, the same source as rinit/rinit_009FB4.c */
 /* cflags: -O2 */
-#include "common.h"
-
-#if FW_VERSION >= 152 && FW_VERSION < 260
 /* gcc-3.3.3 gcc/config/fp-bit.c built as dp-bit.c with -DL_mul_df (libgcc; GPL with the
    libgcc exception). The configuration (tconfig.h, mips t-file) is resolved below. */
 #include "common.h"
@@ -436,8 +435,3 @@ multiply (FLO_type arg_a, FLO_type arg_b)
 /* These should be optimized for their specific tasks someday.  */
 
 extern SFtype __make_fp (fp_class_type, unsigned int, int, USItype);
-#else
-#if FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/music_plugin_mul_df", func_00058AB0);
-#endif
-#endif
