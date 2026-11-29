@@ -545,6 +545,9 @@ s32 df_write(); /* 1.00 df_write(SceIoIob *, const void *, SceSize) */
 s32 free_heap(SceUID heap, void *mem);
 s32 free_heap_all(void);
 s32 func_00000020(void);
+#if FW_VERSION == 201
+s32 func_00000020_v201(void);
+#endif
 void func_00000048(void);
 M2C_UNK func_00000134();
 void func_0000022C(void);
@@ -801,6 +804,9 @@ s32 func_00015468(s32, s32, s32);
 s32 func_000155DC(const char *path, u32 attr); /* mkdir */
 s32 func_00015908(const char *path, u32 attr);
 s32 func_00015AE8(s32, s32, s32);
+#if FW_VERSION == 201
+void func_00016270(s32 arg0, s32 arg1, s32 arg2);
+#endif
 s32 func_000163EC(s32, s32);
 void func_00016484(s32 arg0, s32 arg1);
 s32 func_000166C4(s32, s32);
