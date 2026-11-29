@@ -478,6 +478,9 @@ extern PfFatInfo D_0001BCC4;
 extern PfFatInfo D_0001BCC8;
 extern s32 D_0001BCE4;
 extern PfCwd D_0001BCE8;
+extern u32 *D_0001BD00;
+extern u32 *D_0001BD40;
+extern u32 *D_0001BEC0;
 extern PfFile D_0001BEFC[10];
 extern char D_00023B8C[]; /* "prfile_mod.c:%s:driver deleted\n" */
 extern M2C_UNK D_0002411C;
@@ -505,6 +508,7 @@ extern PfDrive *D_00027CC8[1]; /* per drive (index drive - A; one drive in 1.00)
 extern s32 D_00027DCC; /* short-name tail position */
 extern s8 D_00027DD0[1]; /* per drive: 1 = flush after each operation */
 extern s32 D_00027DD4;
+extern s32 (*D_00029730)(s32, s32, s32);
 extern FatmsHeapEnt D_0002B088[128];
 extern s32 D_0002B310;
 extern SceIoDeviceTable D_0002B568; /* the fatms driver */
@@ -520,6 +524,7 @@ extern SceUID D_0002BD18;
 extern s32 D_0002BD1C;
 extern s32 D_0002C7CC;
 extern s32 D_0002D054;
+extern u32 *D_0002D2B8;
 extern s8 D_0002D730;
 extern s32 D_0002DC10;
 extern s32 D_0002EF50;
@@ -528,6 +533,7 @@ extern s32 (*D_0003F610)(s32, s32, s32);
 extern void *D_0003F728;
 extern s32 D_0004139C;
 extern M2C_UNK D_00042A80;
+extern s8 PRX_ZERO;
 extern FatmsMountInfo g_mountInfo;
 extern SceUID g_msStubMbx;
 
@@ -800,6 +806,7 @@ char *func_0001444C(char *d, const char *s);
 SceUID func_00014458(const char *file, s32 flags, SceMode mode);
 SceUID func_00014484(const char *name, s32 attr, s32 bits, void *opt);
 s32 func_0001449C(SceUID evf, u32 bits, u32 wait, u32 *outBits, u32 *timeout);
+SceUID func_000144A4(const char *name, u32 attr, void *opt);
 s32 func_000144A8(const char *fmt, ...);
 SceUID func_000144B0(SceUID partitionid, SceSize size, s32 unk, const char *name);
 s32 func_000144B4(SceUID mbx, void *msg);
@@ -810,6 +817,7 @@ s32 func_000144CC(s32, s32, s32, s32, s32);
 s32 func_000144D8(s32, s32, s32, s32, s32);
 SceUID func_00014508(const char *name, s32 attr, s32 bits, void *opt);
 s32 func_00014520(SceUID evf, u32 bits, u32 wait, u32 *outBits, u32 *timeout);
+SceUID func_00014528(const char *name, u32 attr, void *opt);
 s32 func_00014538(SceUID mbx, void *msg);
 #if FW_VERSION == 271
 s32 func_000146E0(s32, s32, s32, s32, s32);
