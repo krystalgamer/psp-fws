@@ -568,7 +568,9 @@ s32 sceDmacplusMe2ScSuspend(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusMe2ScResume);
+s32 sceDmacplusMe2ScResume(void) {
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100
