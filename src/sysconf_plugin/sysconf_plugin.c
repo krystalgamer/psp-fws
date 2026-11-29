@@ -972,18 +972,18 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00000400);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000004C0);
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || (FW_VERSION >= 250 && FW_VERSION < 271)
+#if FW_VERSION >= 102 && FW_VERSION < 201
+void func_00000580(void) {
+    func_0000E680((s32) &D_0001F31C);
+}
+#endif
+
+#if FW_VERSION >= 250 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00000580);
 #endif
 
 #if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000005C0);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00000580(void) {
-    func_0000E680((s32) &D_0001F31C);
-}
 #endif
 
 #if FW_VERSION == 100
@@ -6755,16 +6755,14 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00016728);
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00016A7C);
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 102 && FW_VERSION < 282
 void func_0000DED0(void) {
     func_00000A94();
 }
-
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000EBEC);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000DED0);
+#if FW_VERSION >= 150 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000EBEC);
 #endif
 
 #if FW_VERSION == 100
@@ -6787,7 +6785,11 @@ void func_00016BEC(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00016BEC);
+void func_00016BEC(s32 arg0) {
+    InputDevice_PspPad_Lock();
+    vsh::BusyIcon_Inc();
+    Job_Start(0, (s32 (*)()) func_0000DED0, arg0, -1, -1, func_0000DEF4);
+}
 #endif
 
 #if FW_VERSION == 100
