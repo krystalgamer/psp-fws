@@ -1349,7 +1349,21 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", func_00038648);
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", func_0003866C);
 
 #if FW_VERSION == 300
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", func_000386B0);
+s32 func_000386B0(struct Unk_func_000386B0_0 *arg0) {
+    s32 temp_v0;
+    s32 var_s2;
+
+    var_s2 = 1;
+    temp_v0 = arg0->unk4;
+    if (temp_v0 != -1) {
+        if (vshMgVideoEndMovie(temp_v0) < 0) {
+            var_s2 = 0;
+        } else {
+            arg0->unk4 = -1;
+        }
+    }
+    return var_s2;
+}
 #endif
 
 #if FW_VERSION >= 330
@@ -2098,7 +2112,9 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", func_0003DB00);
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", func_0003DC20);
 
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", func_0003DC5C);
+s32 func_0003DC5C(void) {
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", func_0003DC64);
 
@@ -2112,7 +2128,9 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", func_0003DE8C);
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", func_0003DF08);
 
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", func_0003DF40);
+s32 func_0003DF40(void) {
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 352
@@ -2293,15 +2311,11 @@ void func_0003E37C(struct Unk_func_0003E37C_0 *arg0, s32 arg1) {
     arg0->unk4 = arg1;
 }
 
-#if FW_VERSION >= 301
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", func_0003E384);
-#else
 void func_0003E384(M2C_UNK **arg0) {
     *arg0 = &D_000B2EB8;
     func_0007484C((u8 *) arg0 + 0x124);
     func_0003EA30((s32) arg0);
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", func_0003E3C0);
 
@@ -2309,27 +2323,19 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", func_0003E3FC);
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", func_0003E460);
 
-#if FW_VERSION >= 301
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", func_0003E4C4);
-#else
 void func_0003E4C4(M2C_UNK **arg0, s32 arg1, s32 arg2) {
     *arg0 = &D_000B2EB8;
     func_0007484C((u8 *) arg0 + 0x124);
     func_0003EA30((s32) arg0);
     func_0003F7B0((s32) arg0, arg1, arg2);
 }
-#endif
 
-#if FW_VERSION >= 301
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", func_0003E528);
-#else
 void func_0003E528(M2C_UNK **arg0, s32 arg1, s32 arg2) {
     *arg0 = &D_000B2EB8;
     func_0007484C((u8 *) arg0 + 0x124);
     func_0003EA30((s32) arg0);
     func_0003F7B0((s32) arg0, arg1, arg2);
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", func_0003E58C);
 

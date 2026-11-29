@@ -727,9 +727,23 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_0000283C);
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_00002918);
 
-#if FW_VERSION < 352
+#if FW_VERSION < 350
+void func_00002B14(void) {
+    s32 temp_v0;
+
+    D_000B6824 = 0;
+    temp_v0 = ((s32) operator new((unsigned int) (0x110)));
+    sceVshCommonUtil_B9B916C5(temp_v0);
+    D_000B6824 = temp_v0;
+    sceVshCommonUtil_622815DD(temp_v0, &func_00002C30);
+}
+#endif
+
+#if FW_VERSION >= 350 && FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_00002B14);
-#else
+#endif
+
+#if FW_VERSION == 352
 void func_00002B14(void) {
     s32 temp_v0;
 
@@ -1776,9 +1790,6 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_0000A484);
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_00009490);
 #endif
 
-#if FW_VERSION == 300
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_00009528);
-#else
 void func_00009528(struct Unk_func_00009528_0 *arg0) {
     s32 temp_v0;
 
@@ -1793,7 +1804,6 @@ void func_00009528(struct Unk_func_00009528_0 *arg0) {
         arg0->unk54 = NULL;
     }
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_00009588);
 
@@ -1803,13 +1813,9 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_0000A6BC);
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_00009608);
 #endif
 
-#if FW_VERSION == 300
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_0000966C);
-#endif
-
-#if FW_VERSION >= 301 && FW_VERSION < 352
+#if FW_VERSION == 300 || FW_VERSION == 352
 void func_0000966C(struct Unk_func_0000966C_0 *arg0) {
-    s32 (*temp_v0_2)(s32);
+    M2C_UNK (*temp_v0_2)(s32);
     s32 temp_v0;
 
     temp_v0 = arg0->unk14;
@@ -1824,11 +1830,9 @@ void func_0000966C(struct Unk_func_0000966C_0 *arg0) {
         }
     }
 }
-#endif
-
-#if FW_VERSION == 352
+#else
 void func_0000966C(struct Unk_func_0000966C_0 *arg0) {
-    M2C_UNK (*temp_v0_2)(s32);
+    s32 (*temp_v0_2)(s32);
     s32 temp_v0;
 
     temp_v0 = arg0->unk14;
@@ -2017,12 +2021,12 @@ void func_0000B248(s32 arg0, s32 arg1) {
     func_00007BC4(arg0, arg1, 1, 0, 2);
 }
 
-#if FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_0000B26C);
-#else
+#if FW_VERSION >= 350
 void func_0000B26C(struct Unk_func_0000B26C_0 *arg0, s32 arg1, s32 arg2) {
     func_0000B2C8((s32) arg0, arg1, ((s32) ((paf::View *) (arg0->unk4))->paf::View::GetString((char const*) ((M2C_UNK*) ("msg_error_data_updated")))), arg2);
 }
+#else
+INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_0000B26C);
 #endif
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_0000B2C8);

@@ -290,9 +290,6 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_00029414);
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_00029514);
 
-#if FW_VERSION == 300
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_000296F0);
-#else
 s32 func_000296F0(struct Unk_func_000296F0_0 *arg0) {
     s32 temp_v0;
 
@@ -304,7 +301,6 @@ s32 func_000296F0(struct Unk_func_000296F0_0 *arg0) {
     arg0->unk20 = 0;
     return 1;
 }
-#endif
 
 void func_00029734(void) {
     if (D_000B61FC != NULL) {
@@ -635,9 +631,13 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_0002B334);
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_0002B394);
 
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_0002B3C0);
+void func_0002B3C0(struct Unk_func_0002B3C0_0 *arg0, M2C_UNK arg1) {
+    arg0->unk8->unk30(arg1);
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_0002B3E4);
+void func_0002B3E4(struct Unk_func_0002B3E4_0 *arg0, M2C_UNK arg1) {
+    arg0->unk8->unk34(arg1);
+}
 #endif
 
 #if FW_VERSION == 352
@@ -696,7 +696,12 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_0002CC00);
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_0002CC58);
 
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_0002B144);
+s32 func_0002B144(struct Unk_func_0002B144_0 *arg0, s32 arg1, s32 arg2) {
+    arg0->unk10 = arg1;
+    arg0->unk14 = arg2;
+    arg0->unkC = Job_Start(0, &func_0002CD94, arg0, -1, -1, &func_0002CD00);
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_0002CD00);
 
@@ -1027,13 +1032,7 @@ void func_0002BD64(struct Unk_func_0002BD64_0 *arg0) {
     sceKernelDeleteSema(arg0->unk3C);
     arg0->unk0 = &D_000B16C0;
 }
-#endif
 
-#if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_0002BDA4);
-#endif
-
-#if FW_VERSION == 352
 void func_0002BDA4(struct Unk_func_0002BDA4_0 *arg0) {
     arg0->unk0 = &D_000B1690;
     sceKernelDeleteSema(arg0->unk3C);
