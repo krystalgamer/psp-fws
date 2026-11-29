@@ -89,15 +89,15 @@ INCLUDE_ASM("nonmatchings/lftv_middleware_023ABC", func_00024094);
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_023ABC", func_000240BC);
 
-#if FW_VERSION < 303
-INCLUDE_ASM("nonmatchings/lftv_middleware_023ABC", func_000240E8);
-#else
+#if FW_VERSION >= 282
 void func_000240E8(struct Unk_func_000240E8_0 *arg0, s32 arg1) {
     if (arg0->unk30 == 1) {
         arg0->unk2C = arg1;
         arg0->unk30 = 0U;
     }
 }
+#else
+INCLUDE_ASM("nonmatchings/lftv_middleware_023ABC", func_000240E8);
 #endif
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_023ABC", func_00024108);

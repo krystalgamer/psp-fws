@@ -681,9 +681,20 @@ INCLUDE_ASM("nonmatchings/lftv_middleware_019118", func_00036230);
 INCLUDE_ASM("nonmatchings/lftv_middleware_019118", func_0001AF64);
 #endif
 
-#if FW_VERSION != 303
+#if FW_VERSION == 282
+s32 func_0001AFAC(s32 arg0) {
+    if (D_0008453C != NULL) {
+        M2C_FIELD(*D_0008453C, M2C_UNK (**)(void **), 0x1C)(D_0008453C);
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION < 282 || FW_VERSION >= 311
 INCLUDE_ASM("nonmatchings/lftv_middleware_019118", func_0001AFAC);
-#else
+#endif
+
+#if FW_VERSION == 303
 s32 func_0001AFAC(s32 arg0) {
     if (D_0005BC48 != NULL) {
         M2C_FIELD(*D_0005BC48, M2C_UNK (**)(void **), 0x1C)(D_0005BC48);

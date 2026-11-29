@@ -84,9 +84,26 @@ INCLUDE_RODATA("nonmatchings/lftv_middleware_0001A8", D_0005138C);
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_0001A8", sceVshLftvMw_C758B54C);
 
-#if FW_VERSION != 303
+#if FW_VERSION >= 271 && FW_VERSION < 303
+s32 sceVshLftvMw_77C766AF(void) {
+    NetAVMgr_Cleanup();
+    func_0000CC60();
+    func_0001B970();
+    func_00011844();
+    func_00017FF0();
+    func_0002A3E4();
+    func_00017648();
+    func_0001A534();
+    func_0002C444();
+    return 0;
+}
+#endif
+
+#if FW_VERSION < 271 || FW_VERSION >= 311
 INCLUDE_ASM("nonmatchings/lftv_middleware_0001A8", sceVshLftvMw_77C766AF);
-#else
+#endif
+
+#if FW_VERSION == 303
 s32 sceVshLftvMw_77C766AF(void) {
     NetAVMgr_Cleanup();
     func_0000FEE4();
