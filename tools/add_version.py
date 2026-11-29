@@ -855,6 +855,26 @@ def once(retrying=False):
                 if changed:
                     print(f"  {sorted(vt)}: C++ C functions asm in {new} (vtables)")
                     continue
+            # shared C calling a function NEW lacks under that name (e.g. a REF-static helper): asm in NEW
+            callers = set(re.findall(r"in function `(\w+)':\n[^\n]*undefined reference", outp)) - demoted
+            if callers:
+                hitn = 0
+                for cf in cfiles:
+                    ents = FM.parse(cf.read_text(), S2)
+                    ch = False
+                    for k, e in enumerate(list(ents)):
+                        if e.kind == "cfunc" and nv in e.vers and alias.get((e.name, e.text), e.name) in callers:
+                            sym = alias.get((e.name, e.text), e.name)
+                            e.vers = e.vers - NV
+                            ents.insert(ents.index(e), FM.Entry(NV, "asm", sym, f'INCLUDE_ASM("nonmatchings/{cf.stem}", {sym});\n'))
+                            demoted.add(sym)
+                            ch = True
+                            hitn += 1
+                    if ch:
+                        cf.write_text(FM.emit(FM.dedupe(ents), S2))
+                if hitn:
+                    print(f"  {hitn} C functions calling undefined names: asm in {new}")
+                    continue
             mods = AD.Module(new, mod)
             built = (ROOT / "tmp/build" / new / f"{mod}.prx").read_bytes() if (ROOT / "tmp/build" / new / f"{mod}.prx").exists() else b""
             text = "".join(f.read_text() for f in cfiles)
