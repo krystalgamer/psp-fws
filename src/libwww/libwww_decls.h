@@ -4568,6 +4568,7 @@ void func_000C2288(s32 arg0);
 void func_000C2360(struct Unk_func_000C2360_0 *arg0, s32 arg1);
 s32 func_000C24F8(struct Unk_func_000C24F8_0 *arg0, s32 arg1);
 s32 func_000C2574(s32, s32, s32, s32);
+void func_000C2624(s32 arg0, s32 arg1, s32 arg2);
 void func_000C296C(s32 *arg0, s32 *arg1, u32 *arg2, s32 *arg3);
 s32 func_000C29E8(s32 arg0, s32 arg1, M2C_UNK **arg2);
 s32 func_000C2A68(void *arg0);
