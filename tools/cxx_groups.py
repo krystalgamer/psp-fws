@@ -126,6 +126,26 @@ def groups(ver, mod):
                 "base": names.get(base[0], f"func_{base[0]:08X}") if base else None,
             })
             i += len(g)
+        elif z - a > 8 and 0 < (z2 - a2) - (z - a) <= 0x30 and calls(w1) and calls(w2)[:-1] == calls(w1) \
+                and calls(w2)[-1] in dele and vptr(w1) is not None and vptr(w1) == vptr(w2):
+            # D1/D0 of a virtual dtor whose D2 was dropped (-ffunction-sections + gc: no derived class)
+            g = [(a, z), (a2, z2)]
+            vp = vptr(w1)
+            base = [c for c in calls(w1) if c not in dele]
+            out.append({
+                "kind": "dtor",
+                "funcs": [(x, starts[x]) for x, _ in g],
+                "sizes": [y - x for x, y in g],
+                "shape": shape(w1),
+                "shapes": [shape(words(x, y)) for x, y in g],
+                "calls": [calls(words(x, y)) for x, y in g],
+                "delete": sorted(dele),
+                "vptr": vp,
+                "vptr_label": names.get(vp),
+                "vtable_zero": word(raw, segs, vp - 8) == 0 and word(raw, segs, vp - 4) == 0,
+                "base": names.get(base[0], f"func_{base[0]:08X}") if base else None,
+            })
+            i += 2
         else:
             i += 1
     return out

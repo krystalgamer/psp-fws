@@ -216,6 +216,19 @@ def dtor_body(text, label, structs):
     return body, base, fields
 
 
+def mark_function_sections(f):
+    """Build a unit with -ffunction-sections (its INCLUDE_ASM functions too): the link script then
+    discards the ctor/dtor clones the original binary lacks."""
+    t = f.read_text()
+    if "INCLUDE_ASM_FUNCTION_SECTIONS" in t:
+        return
+    t = re.sub(r"/\* cflags(\[[^\]]*\])?: ([^*]*?) \*/", r"/* cflags\1: \2 -ffunction-sections */", t)
+    if not re.search(r"/\* cflags: ", t):
+        t = t.replace("/* lang: c++ */\n", "/* lang: c++ */\n/* cflags: -O2 -ffunction-sections */\n", 1)
+    t = t.replace('#include "common.h"', '#define INCLUDE_ASM_FUNCTION_SECTIONS 1\n#include "common.h"', 1)
+    f.write_text(t)
+
+
 def fwnum(v):
     return int(re.match(r"\d+", v)[0])
 
@@ -301,7 +314,8 @@ def main():
         g0 = next(iter(c["by"].values()))
         cname[ci] = nm or ("Class_" + g0["vptr_label"].replace("D_", "") if g0["vptr_label"] else None)
         for v, g in c["by"].items():
-            group_of[(v, g["funcs"][0][1])] = (ci, g)
+            if len(g["funcs"]) == 3:  # a D1/D0 pair has no D2 a derived class could call
+                group_of[(v, g["funcs"][0][1])] = (ci, g)
     asm_bases = {}  # class -> {version: group}
     # vtable label names are shared across versions by different vtables now and then: a class name
     # that two clusters would get is ambiguous, neither may be converted or used as a base
@@ -359,7 +373,8 @@ def main():
     for ci, c in enumerate(clusters):
         g0 = next(iter(c["by"].values()))
         sizes = tuple(g0["sizes"])
-        nt = sizes not in TRIVIAL
+        k3 = 3 - len(sizes)  # 1: D1/D0 only (D2 dropped by gc; the unit gets -ffunction-sections)
+        nt = (sizes[:1] * k3 + sizes) not in TRIVIAL
         if nt and not a.nontrivial:
             reasons["not trivial"] += 1
             continue
@@ -385,7 +400,8 @@ def main():
             where = None
             for f, lst in comp[v].items():
                 idx = [i for i, (_, e) in enumerate(lst) if e.name in names]
-                if len(idx) == 3 and [lst[i][1].name for i in idx] == names and idx == list(range(idx[0], idx[0] + 3)):
+                if len(idx) == len(names) and [lst[i][1].name for i in idx] == names \
+                        and idx == list(range(idx[0], idx[0] + len(names))):
                     where = (f, [lst[i][0] for i in idx])
                 elif idx:
                     where = where or "split"
@@ -402,25 +418,25 @@ def main():
                 # somewhere (a list-freeing dtor next to it) is no D0
                 cl = g.get("calls") or []
                 nbr = [sum(1 for w in sh if (w >> 26) in (1, 4, 5, 6, 7, 20, 21, 22, 23)) for sh in g["shapes"]]
-                if len(cl) != 3 or not cl[2] or cl[2][:-1] != cl[0] or cl[2][-1] not in g["delete"] \
-                        or nbr[2] != nbr[0] or g["sizes"][2] - g["sizes"][0] > 0x30:
+                if len(cl) != len(names) or not cl[-1] or cl[-1][:-1] != cl[0] or cl[-1][-1] not in g["delete"] \
+                        or nbr[-1] != nbr[0] or g["sizes"][-1] - g["sizes"][0] > 0x30:
                     why["not a D2/D1/D0 triple"] += 1
                     continue
                 es = ents[where[0]]
-                cs = [es[k] for k in where[1][:2] if es[k].kind == "cfunc"]
+                cs = [es[k] for k in where[1][:-1] if es[k].kind == "cfunc"]
                 body = next((b for b in (dtor_body(e.text, g["vptr_label"], structs) for e in cs) if b), None)
-                if body is None and es[where[1][2]].kind == "cfunc":
+                if body is None and es[where[1][-1]].kind == "cfunc":
                     # only D0 in C: it is D1's body + operator delete(this)
                     d0 = re.sub(r"\n    (?:operator delete\(\(void \*\) \(arg0\)\)|_ZdlPv\((?:\([^()]*\) )?arg0\));(?=\n\}\n*$)",
-                                "", es[where[1][2]].text)
-                    if d0 != es[where[1][2]].text:
+                                "", es[where[1][-1]].text)
+                    if d0 != es[where[1][-1]].text:
                         body = dtor_body(d0, g["vptr_label"], structs)
                 if not flags.startswith("cc1plus") or body is None:
                     if os.environ.get("CXX_DEBUG") and cs:
                         print("DBG", g["vptr_label"], cs[0].text[:240].replace("\n", " / "))
                     why["dtor body not in C (or not convertible)"] += 1
                     continue
-            elif not flags.startswith("cc1plus") or template_shapes(flags, sizes[0]) != [list(x) for x in g["shapes"]]:
+            elif not flags.startswith("cc1plus") or template_shapes(flags, sizes[0])[k3:] != [list(x) for x in g["shapes"]]:
                 why["code differs from the unit's compiler"] += 1
                 continue
             lu = label_unit(v, g["vptr_label"])
@@ -635,8 +651,8 @@ def main():
                 pos = o + sz
             t = re.sub(r"\n    (?:u8 pad\w+\[[^\]]*\];|[^\n]*\bunk[0-9A-F]+(?:\[[^\]]*\])?;)(?=\n)", "", types[cls])
             types[cls] = t.replace("public:\n", "public:\n" + "\n".join(body) + "\n", 1)
-        new = dtor_names(cls)
         for v, t in p["todo"].items():
+            new = dtor_names(cls)[3 - len(t["names"]):]
             n = fwnum(v)
             f = t["where"][0]
             es = ents[f]
@@ -684,6 +700,8 @@ def main():
                     txt = re.sub(rf"\b{o}\b", nn, txt)
                 out.append(FM.Entry(frozenset(vs), e.kind, e.name, txt))
         f.write_text(FM.emit(FM.dedupe(out), fv))
+    for f in {t["where"][0] for p in ok for t in p["todo"].values() if len(t["names"]) == 2}:
+        mark_function_sections(f)
     for m in renames.values():
         for o, nn in m.items():
             if o in store["funcs"] and nn not in store["funcs"]:
