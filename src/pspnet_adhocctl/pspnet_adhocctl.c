@@ -319,7 +319,12 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00001558);
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00002038);
+void func_00002038(struct Unk_func_00002014_0 *arg0) {
+    sceNetConfigSetIfEventFlag(&D_0000610C, 0, 0);
+    sceNetConfigDownInterface(&D_0000610C);
+    sceWlanDevDetach();
+    arg0->unk8 = 0;
+}
 
 INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_0000610C);
 
