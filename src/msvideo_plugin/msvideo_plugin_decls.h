@@ -272,9 +272,19 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* dtor still asm/m2c (not trivial) */
+/* vtable _ZTV16Class_00065060_2 is data (vptr = label - 8 + 8) */
+class Class_00065060_2 : public Class_00064400 {
+public:
+    virtual ~Class_00065060_2();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000657F8 is data (vptr = label - 8 + 8) */
 class Class_000657F8 {
 public:
+    u8 pad4[0x77C];
+    s32 unk780;
     Class_000657F8();
     virtual ~Class_000657F8();
 };
@@ -2333,6 +2343,7 @@ typedef struct Class_00063FA0 Class_00063FA0;
 typedef struct Class_00064400 Class_00064400;
 typedef struct Class_00064420 Class_00064420;
 typedef struct Class_00065060 Class_00065060;
+typedef struct Class_00065060_2 Class_00065060_2;
 typedef struct Class_000657F8 Class_000657F8;
 typedef struct Class_000658B0 Class_000658B0;
 typedef struct Class_00065968 Class_00065968;
@@ -2417,14 +2428,23 @@ struct Class_00064420 {
 struct Class_00065060 {
     void *vptr;
 };
+struct Class_00065060_2 {
+    void *vptr;
+};
 struct Class_000657F8 {
     void *vptr;
+    u8 pad4[0x77C];
+    s32 unk780;
 };
 struct Class_000658B0 {
     void *vptr;
+    u8 pad4[0x77C];
+    s32 unk780;
 };
 struct Class_00065968 {
     void *vptr;
+    u8 pad4[0x77C];
+    s32 unk780;
 };
 struct Class_00065A58 {
     void *vptr;
@@ -2622,6 +2642,9 @@ void _ZN16Class_00062138_3D0Ev(s32 **arg0);
 void _ZN16Class_00062138_3D1Ev(s32 **arg0);
 void _ZN16Class_00062138_4D0Ev(s32 **arg0);
 void _ZN16Class_00062138_4D1Ev(s32 **arg0);
+void _ZN16Class_00065060_2D0Ev(s32 **arg0);
+void _ZN16Class_00065060_2D1Ev(void *arg0);
+void _ZN16Class_00065060_2D2Ev(void *arg0);
 s32 _ZN3paf7Surface4LockEv(void *);
 M2C_UNK _ZN3paf7Surface6UnlockEv(void *);
 M2C_UNK _ZN3paf8PhButtonD2Ev(M2C_UNK **);
