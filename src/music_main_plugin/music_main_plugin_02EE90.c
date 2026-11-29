@@ -11403,18 +11403,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00056F90);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00056FBC);
 
-void func_00056FE8(void *arg0) {
-    _ZN14Class_00094E50C2Ev();
-    M2C_FIELD(arg0, s32 *, 0x2C) = 0x190;
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00094E20;
-    M2C_FIELD(arg0, s32 *, 0x28) = 0;
-}
-
-void func_00057024(void *arg0) {
-    _ZN14Class_00094E50C2Ev();
-    M2C_FIELD(arg0, s32 *, 0x2C) = 0x190;
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00094E20;
-    M2C_FIELD(arg0, s32 *, 0x28) = 0;
+Class_00094E20::Class_00094E20() : unk28(0), unk2C(0x190) {
 }
 
 Class_00094E20::~Class_00094E20() {
