@@ -15,7 +15,9 @@ s32 func_00032F68(struct Unk_func_00032F68_0 *arg0, s32 arg1) {
 }
 #endif
 
+#if FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_032F68", func_00032F9C);
+#endif
 
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_032F68", func_000285A0);
@@ -23,6 +25,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_032F68", func_000285A0);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_032F68", func_000285D4);
 #endif
 
+#if FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_032F68", func_00032FEC);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_032F68", func_00033030);
@@ -32,6 +35,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_032F68", func_00033090);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_032F68", func_000330CC);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_032F68", func_00033114);
+#endif
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/msvideo_plugin_032F68", func_0002AC6C);
@@ -185,7 +189,9 @@ s32 func_00028C3C(void *arg0) {
 
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_032F68", func_00028C5C);
-#else
+#endif
+
+#if FW_VERSION == 201
 s32 func_00033158(struct Unk_func_00033158_0 *arg0) {
     func_00034C48(arg0->unkAC);
     return 0;

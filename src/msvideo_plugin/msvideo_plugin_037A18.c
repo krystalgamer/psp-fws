@@ -60,11 +60,13 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_00037F18);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_00037FF8);
 #endif
 
+#if FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_000381E8);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_00038274);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_000383A8);
+#endif
 
 #if FW_VERSION < 152
 s32 func_0002B638(void **arg0) {
@@ -108,7 +110,9 @@ s32 func_0003848C(void **arg0) {
 }
 #endif
 
+#if FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_000384CC);
+#endif
 
 #if FW_VERSION < 152
 s32 func_0002B6C8(void **arg0) {
@@ -152,6 +156,7 @@ s32 func_00038514(void **arg0) {
 }
 #endif
 
+#if FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_00038554);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_00038660);
@@ -163,6 +168,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_0003877C);
 s32 func_00038820(s32 arg0, s32 arg1) {
     return (-(sceVideocodecStop(arg0, M2C_FIELD(arg1, s32 *, 0x10)) == 0) & 0x0FFFFFFF) - 0x0FFFFFFF;
 }
+#endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 s32 func_0002BA14(s32 arg0, void *arg1) {

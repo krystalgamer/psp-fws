@@ -10,6 +10,14 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0003A540);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0003A5D8);
 
+#if FW_VERSION == 250
+INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_00022C84);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_00022CF0);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0003A674);
+#endif
+
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0002D800);
 
@@ -51,7 +59,9 @@ s32 func_0002D9B4(s32 arg0) {
 
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0002DA04);
-#else
+#endif
+
+#if FW_VERSION == 201
 s32 func_0003A674(s32 arg0, s32 *arg1, s32 *arg2) {
     s32 temp_v0;
 
@@ -75,9 +85,17 @@ s32 func_0003A6D4(s32 arg0) {
     }
     return var_a1;
 }
+#endif
 
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0003A720);
+#endif
 
+#if FW_VERSION == 250
+INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_00022E2C);
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0003A7B0);
 #endif
 
@@ -87,7 +105,13 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0003AD1C);
 
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0002DF2C);
-#else
+#endif
+
+#if FW_VERSION == 250
+INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0003AE38);
+#endif
+
+#if FW_VERSION == 201
 s32 func_0003AE38(void **arg0, s32 *arg1, s32 *arg2) {
     s32 var_a3;
     struct Unk_func_0003AE38_temp_a0 *temp_a0;
@@ -156,7 +180,7 @@ s32 func_0003AF58(void **arg0, s32 arg1, s32 *arg2) {
 }
 #endif
 
-#if FW_VERSION == 201
+#if FW_VERSION >= 201
 s32 func_0003AEC0(void **arg0, s32 *arg1) {
     s32 var_v1;
     struct Unk_func_0003AEC0_temp_a0 *temp_a0;
@@ -194,4 +218,10 @@ s32 func_0003AF34(void **arg0, u16 *arg1) {
     }
     return var_v1;
 }
+#endif
+
+#if FW_VERSION == 250
+INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_000237AC);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_00023838);
 #endif
