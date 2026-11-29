@@ -626,7 +626,8 @@ def main():
                 fs.write_text(ft)
     for p in ok:
         cls, base = p["cls"], p["base_cls"]
-        if base and "::" in base and not re.search(rf"\bclass {base.split('::')[-1]}\b", paf_text):
+        if base and "::" in base and not re.search(rf"\bclass {base.split('::')[-1]}\b(?!;)",
+                                                   paf_text + "\n".join(types.values())):
             ns, cn = base.rsplit("::", 1)
             types.setdefault(f"0_{base}", f"#ifdef __cplusplus\nnamespace {ns} {{\nclass {cn} {{\npublic:\n    virtual ~{cn}();\n}};\n}}\n#endif")
         inh = f" : public {base}" if base else ""
