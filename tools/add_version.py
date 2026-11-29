@@ -881,6 +881,27 @@ def once(retrying=False):
                 if changed:
                     print(f"  {sorted(vt)}: C++ C functions asm in {new} (vtables)")
                     continue
+            # a REF-named function NEW calls but never defines (no entry placed): its asm entry, at the end of the TU
+            # NEW's counterpart belongs to, and a pinned start
+            undef = set(re.findall(r"undefined reference to `([A-Za-z_]\w*)'", outp))
+            placed = []
+            have = new_asm_names() if undef else set()
+            for x in sorted(undef - have):
+                nn = rev.get(x)
+                if not nn or nn not in roms:
+                    continue
+                stx = (n_tu or {}).get(nn, stems[0])
+                cf = src / f"{stx}.c"
+                ents = FM.parse(cf.read_text(), S2)
+                ents.append(FM.Entry(NV, "asm", x, f'INCLUDE_ASM("nonmatchings/{stx}", {x});\n'))
+                cf.write_text(FM.emit(FM.dedupe(ents), S2))
+                pt = pinf.read_text() if pinf.exists() else ""
+                if not re.search(rf"^{x}\s*=", pt, re.M):
+                    pinf.write_text(pt + f"{x} = 0x{roms[nn][1]:08X}; // type:func\n")
+                placed.append(x)
+            if placed:
+                print(f"  {len(placed)} called functions placed as asm in {new}: {placed[:4]}")
+                continue
             # shared C calling a function NEW lacks under that name (e.g. a REF-static helper): asm in NEW
             callers = set(re.findall(r"in function `(\w+)':\n[^\n]*undefined reference", outp))
             if callers:
