@@ -27,7 +27,6 @@
   "_ZN14Class_0000DA28D2Ev": "void _ZN14Class_0000DA28D2Ev(M2C_UNK **arg0);",
   "_ZN3paf8PhWidgetD2Ev": "M2C_UNK _ZN3paf8PhWidgetD2Ev(void **);",
   "_ZN3paf9PhSRender8SetStyleEif": "M2C_UNK _ZN3paf9PhSRender8SetStyleEif(s32);",
-  "_ZNK3paf9PhSRender8GetStyleEiRf": "M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRf(s32);",
   "func_00000000": "M2C_UNK func_00000000();",
   "func_0000015C": "void func_0000015C(s32 arg0);",
   "func_00000180": "void func_00000180(s32 arg0);",
@@ -93,7 +92,7 @@
   "func_00001CB8": "void func_00001CB8(struct Unk_vt_func_00001CB8_arg0 **arg0);",
   "func_00001CDC": "void func_00001CDC(s32 arg0, s32 arg1, s32 arg2);",
   "func_00001CF8": "void func_00001CF8(s32 arg0, s32 arg1, s32 arg2);",
-  "func_00001D14": "void func_00001D14(s32 arg0);",
+  "func_00001D14": "void func_00001D14(s32 arg0, s32 arg1, s32 arg2);",
   "func_00001D30": "void func_00001D30(s32 arg0, s32 arg1, s32 arg2);",
   "func_00001E4C": "void func_00001E4C(void);",
   "func_00001E54": "s32 func_00001E54(void);",
@@ -153,7 +152,7 @@
   "sce_paf_private_memset": "M2C_UNK sce_paf_private_memset(s32, M2C_UNK, s32);"
  },
  "types": {
-  "0_cxx_calls": "#ifdef __cplusplus\nnamespace paf {\nclass PhHandler {\npublic:\n    int KillTimerCB(int);\n};\n}\nclass vec4;\nnamespace paf {\nclass PhSRender {\npublic:\n    int GetStyle(int, bool&) const;\n    int GetStyle(int, int&) const;\n    int GetStyle(int, vec4&) const;\n    int SetStyle(int, int);\n    int SetStyle(int, vec4 const&);\n};\n}\n#endif",
+  "0_cxx_calls": "#ifdef __cplusplus\nnamespace paf {\nclass PhHandler {\npublic:\n    int KillTimerCB(int);\n};\n}\nclass vec4;\nnamespace paf {\nclass PhSRender {\npublic:\n    int GetStyle(int, bool&) const;\n    int GetStyle(int, int&) const;\n    int GetStyle(int, vec4&) const;\n    int SetStyle(int, int);\n    int SetStyle(int, vec4 const&);\n    int GetStyle(int, float&) const;\n};\n}\n#endif",
   "Class_0000CEB0": "#ifdef __cplusplus\n/* vtable _ZTV14Class_0000CEB0 is data (vptr = label - 8 + 8) */\nclass Class_0000CEB0 {\npublic:\n    s32 unk4;\n    Class_0000CEB0(s32 arg1, s32 arg2);\n    virtual ~Class_0000CEB0();\n};\n#endif",
   "Class_0000CFD8": "#ifdef __cplusplus\n/* vtable _ZTV14Class_0000CFD8 is data (vptr = label - 8 + 8) */\nclass Class_0000CFD8 {\npublic:\n    virtual ~Class_0000CFD8();\n};\n#endif",
   "Class_0000D908": "#ifdef __cplusplus\n/* vtable _ZTV14Class_0000D908 is data (vptr = label - 8 + 8) */\nclass Class_0000D908 {\npublic:\n    virtual ~Class_0000D908();\n};\n#endif",
