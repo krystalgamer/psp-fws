@@ -1314,11 +1314,7 @@ s32 BIO_clear_retry_flags(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 250 && FW_VERSION < 340
-INCLUDE_ASM("nonmatchings/libssl", BIO_clear_retry_flags);
-#endif
-
-#if FW_VERSION == 201
+#if FW_VERSION < 271
 s32 BIO_clear_retry_flags(s32 arg0) {
     s32 temp_v0;
 
@@ -1326,6 +1322,10 @@ s32 BIO_clear_retry_flags(s32 arg0) {
     M2C_FIELD(arg0, s32 *, 0x14) = temp_v0;
     return temp_v0;
 }
+#endif
+
+#if FW_VERSION >= 271 && FW_VERSION < 340
+INCLUDE_ASM("nonmatchings/libssl", BIO_clear_retry_flags);
 #endif
 
 s32 BIO_get_retry_flags(struct Unk_sceSsl_lib_CA6A3C74_0 *arg0) {

@@ -475,7 +475,19 @@ s32 func_00000A1C(s32 arg0, s32 *arg1) {
 #endif
 
 #if FW_VERSION >= 270 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/htmlviewer_utility", func_00000A1C);
+s32 func_00000A1C(s32 arg0, s32 *arg1) {
+    s32 temp_s0;
+
+    sceKernelDeleteVpl(*arg1);
+    sceKernelPowerLock(0);
+    temp_s0 = func_0000039C((s32) D_000060E4);
+    sceKernelPowerUnlock(0);
+    if (temp_s0 != 0) {
+        func_00001FAC(0);
+    }
+    sceKernelExitDeleteThread(temp_s0);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 300 && FW_VERSION < 352

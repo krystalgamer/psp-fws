@@ -3797,7 +3797,17 @@ INCLUDE_ASM("nonmatchings/threadman", func_0000897C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/threadman", func_00008CB0);
+s32 func_00008CB0(SceSysmemUidCB *cb) {
+    SceWaitQ *wq = UID_CB_TO_DATA(cb, g_threadmanInfo.uidWaitQType, SceWaitQ);
+
+    wq->unk4 = 0;
+    if (--wq->numWaitThreads == 0) {
+        SceMsgPipe *mpp = UID_CB_TO_DATA(cb, g_threadmanInfo.uidMsgPipeType, SceMsgPipe);
+
+        mpp->unk4 = 0;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 150

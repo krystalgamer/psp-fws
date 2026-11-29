@@ -427,7 +427,9 @@ s32 func_00000E00(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/lfatfs", func_00000E3C);
+s32 func_00000E3C(void) {
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 282
@@ -657,7 +659,10 @@ s32 func_00001954(void) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/lfatfs", func_00001954);
+s32 func_00001954(void) {
+    sceKernelRegisterSysEventHandler(&D_0000D8C0_v102);
+    return 0;
+}
 
 s32 func_00001978(void) {
     sceKernelUnregisterSysEventHandler(&D_0000D8C0_v102);
@@ -5469,7 +5474,19 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_0000B978);
 
 INCLUDE_ASM("nonmatchings/lfatfs", func_0000BA34);
 
-INCLUDE_ASM("nonmatchings/lfatfs", func_0000BB88);
+s32 func_0000BB88(LFlashDev *dev, s32 block) {
+    s32 ret = sceKernelCheckThreadKernelStack();
+
+    if (ret < 0) {
+        Kprintf(D_0000CD6C, "IsBadBlock", ret, ret);
+        for (;;) {
+        }
+    }
+    sceNandLock(0);
+    ret = sceNandIsBadBlock(block * dev->pagesPerBlock + (dev->pagesPerBlock << 6));
+    sceNandUnlock();
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/lfatfs", func_0000BC18);
 
@@ -5479,7 +5496,32 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_0000BE50);
 
 INCLUDE_ASM("nonmatchings/lfatfs", func_0000BF40);
 
-INCLUDE_ASM("nonmatchings/lfatfs", func_0000C350);
+s32 func_0000C350(const char *s, s32 *unit, s32 *part, s32 *single) {
+    const char *p;
+    s32 ret;
+
+    *single = 0;
+    *part = 0;
+    *unit = 0;
+    p = func_0000BD64(s, unit);
+    if (*p == '\0') {
+        return 0;
+    }
+    if (*p != ',') {
+        return -1;
+    }
+    p++;
+    if (strcmp("single", p) == 0) {
+        *single = 1;
+        return 0;
+    }
+    p = func_0000BD64(p, part);
+    ret = -1;
+    if (*p == '\0') {
+        ret = 0;
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 282

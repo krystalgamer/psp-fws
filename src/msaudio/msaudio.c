@@ -12,7 +12,39 @@ INCLUDE_ASM("nonmatchings/msaudio", func_00000194);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 340
-INCLUDE_ASM("nonmatchings/msaudio", func_00000234);
+s32 func_00000234(s32 arg0, M2C_UNK arg1) {
+    s32 temp_v0;
+    s32 temp_v0_2;
+    s32 var_s0;
+    s32 var_s2;
+    s32 var_v0;
+
+    var_s2 = -1;
+    var_v0 = func_00000194(arg1);
+    if (var_v0 >= 0) {
+        temp_v0 = sceMgrAllocKeyReg(1);
+        var_s0 = temp_v0;
+        if (temp_v0 >= 0) {
+            var_s2 = temp_v0;
+            temp_v0_2 = sceMgrDecryptKc(temp_v0, arg0, var_v0);
+            var_s0 = temp_v0_2;
+            if (temp_v0_2 >= 0) {
+                sceMgrFreeKeyReg(var_v0);
+                return temp_v0;
+            }
+        }
+        if (var_v0 >= 0) {
+            sceMgrFreeKeyReg(var_v0);
+        }
+        if (var_s2 >= 0) {
+            sceMgrFreeKeyReg(var_s2);
+        }
+        var_v0 = func_00000000(var_s0);
+        /* Duplicate return node #9. Try simplifying control flow for better match */
+        return var_v0;
+    }
+    return var_v0;
+}
 
 INCLUDE_ASM("nonmatchings/msaudio", func_000002F8);
 

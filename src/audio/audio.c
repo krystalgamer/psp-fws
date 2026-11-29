@@ -469,11 +469,19 @@ s32 sceAudioLoopbackTest(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/audio", sceAudioSetVolumeOffset);
-#endif
-
 #if FW_VERSION == 103
+s32 sceAudioSetVolumeOffset(s32 arg0) {
+    s32 var_a0;
+
+    var_a0 = -0x80;
+    if (arg0 >= 0) {
+        var_a0 = arg0 * 6;
+    }
+    func_00002A38(var_a0);
+    g_audio.volumeOffset = arg0 + 8;
+    return 0;
+}
+
 INCLUDE_ASM("nonmatchings/audio", func_00001704);
 #endif
 
@@ -489,7 +497,7 @@ INCLUDE_ASM("nonmatchings/audio", sceAudioEnd);
 INCLUDE_ASM("nonmatchings/audio", sceAudioSetVolumeOffset);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
+#if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 260)
 s32 sceAudioSetVolumeOffset(s32 arg0) {
     s32 var_a0;
 

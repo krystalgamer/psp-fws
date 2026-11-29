@@ -226,6 +226,7 @@ extern u32 D_00012CC0[];
 extern s32 D_00012CD0;
 extern s32 D_00012CD4;
 extern s32 D_00012D00;
+extern s32 D_00013280;
 extern s32 D_000179A0;
 extern M2C_UNK D_0001874C;
 extern s32 D_0001878C;

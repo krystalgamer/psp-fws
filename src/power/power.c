@@ -1326,11 +1326,7 @@ s32 scePowerSetTachyonVoltage(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/power", scePowerSetTachyonVoltage);
-#endif
-
-#if FW_VERSION == 201
+#if FW_VERSION >= 150 && FW_VERSION < 250
 s32 scePowerSetTachyonVoltage(s32 arg0, s32 arg1) {
     if (arg0 != -1) {
         D_0000A1F8 = (u16) arg0;
