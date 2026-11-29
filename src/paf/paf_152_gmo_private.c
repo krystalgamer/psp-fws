@@ -1,39 +1,87 @@
-/* lang: c++ */
+/* compiler[152]: 1.6.1 */
+/* cflags[152]: -O2 */
+/* SDK gmo_private.o (cc1 1.6.1), after psp-compiler-ground decomp_src/umdt/graphics_model/gmo_private.c */
 #include "common.h"
-#include "paf_decls.h"
 
 #if FW_VERSION == 152
-s32 func_00159454(void *arg0, s32 arg1) {
-    s32 var_a3;
-    void *temp_a2;
-    void *var_a0;
-    void *var_v0;
+/* SDK gmo_model library: devkit 0.6.0's src/gmo_model/gmo_private.c, preprocessed (macros expanded) */
+#include "paf_gmo_private.h"
 
-    var_a3 = 0;
-    temp_a2 = arg0 + M2C_FIELD(arg0, s32 *, 4);
-    var_v0 = temp_a2;
-    if (M2C_FIELD(arg0, s16 *, 0) >= 0) {
-        var_v0 = arg0 + M2C_FIELD(arg0, s32 *, 8);
-    }
-    var_a0 = var_v0;
-    if ((u32) var_v0 < (u32) temp_a2) {
-        do {
-            if ((arg1 == 0) || ((M2C_FIELD(var_a0, u16 *, 0) & 0xFFFF7FFF) == arg1)) {
-                var_a3 += 1;
-            }
-            var_a0 += M2C_FIELD(var_a0, s32 *, 4);
-        } while ((u32) var_a0 < (u32) temp_a2);
-    }
-    return var_a3;
+
+
+
+
+
+
+
+
+int func_00159454( SceGmoChunk *chunk, int type )
+{
+ int count = 0 ;
+ SceGmoChunk *end = SCEGMO_CHUNK_NEXT( chunk ) ;
+ for ( chunk = SCEGMO_CHUNK_CHILD( chunk ) ; chunk < end ; chunk = SCEGMO_CHUNK_NEXT( chunk ) ) {
+  if ( type == 0 || SCEGMO_CHUNK_TYPE( chunk ) == type ) {
+   count ++ ;
+  }
+ }
+ return count ;
 }
 
-INCLUDE_ASM("nonmatchings/paf_152_gmo_private", func_001594B8);
+SceGmoChunk *func_001594B8( SceGmoChunk *chunk, int type, int index )
+{
+ SceGmoChunk *end = SCEGMO_CHUNK_NEXT( chunk ) ;
+ for ( chunk = SCEGMO_CHUNK_CHILD( chunk ) ; chunk < end ; chunk = SCEGMO_CHUNK_NEXT( chunk ) ) {
+  if ( type == 0 || SCEGMO_CHUNK_TYPE( chunk ) == type ) {
+   if ( -- index == -1 ) return chunk ;
+  }
+ }
+ return 0 ;
+}
 
-INCLUDE_ASM("nonmatchings/paf_152_gmo_private", func_0015952C);
+_Bool func_0015952C( void *ptr_ptr, int size )
+{
+ void *ptr = *(void **)ptr_ptr ;
+ if ( ptr != 0 ) {
+  func_00151E1C( ptr ) ;
+ }
+ if ( size <= 0 ) {
+  *(void **)ptr_ptr = 0 ;
+  return 1 ;
+ } else {
+  ptr = func_00151DB4( size ) ;
+  *(void **)ptr_ptr = ptr ;
+  return ( ptr != 0 ) ;
+ }
+}
 
-INCLUDE_ASM("nonmatchings/paf_152_gmo_private", func_00159590);
+_Bool func_00159590( void *ptr_ptr, int size )
+{
+ void *ptr = *(void **)ptr_ptr ;
+ if ( ptr != 0 ) {
+  func_00151E44( ptr ) ;
+ }
+ if ( size <= 0 ) {
+  *(void **)ptr_ptr = 0 ;
+  return 1 ;
+ } else {
+  ptr = func_00151DE8( size ) ;
+  *(void **)ptr_ptr = ptr ;
+  return ( ptr != 0 ) ;
+ }
+}
 
-INCLUDE_ASM("nonmatchings/paf_152_gmo_private", func_001595F4);
+_Bool func_001595F4( void *ptr_ptr, const void *src, int size )
+{
+ if ( !func_0015952C( ptr_ptr, size ) ) return 0 ;
+ memcpy( *(void **)ptr_ptr, src, size ) ;
+ return 1 ;
+}
 
-INCLUDE_ASM("nonmatchings/paf_152_gmo_private", func_00159658);
+_Bool func_00159658( void *ptr_ptr, const void *src, int size )
+{
+ if ( !func_00159590( ptr_ptr, size ) ) return 0 ;
+ memcpy( *(void **)ptr_ptr, src, size ) ;
+ return 1 ;
+}
+
 #endif

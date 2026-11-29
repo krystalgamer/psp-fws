@@ -1,26 +1,37 @@
-/* lang: c++ */
+/* compiler[152]: 1.5.1 */
+/* cflags[152]: -O2 */
+/* SDK gim_private.o (cc1 1.5.1), after psp-compiler-ground decomp_src/umdt/graphics_model/gim_private.c */
 #include "common.h"
-#include "paf_decls.h"
 
 #if FW_VERSION == 152
-s32 func_0015D9E8(struct Unk_func_0015D9E8_0 *arg0, s32 arg1) {
-    s32 var_a2;
-    void *temp_a3;
-    void *var_a0;
+/* SDK gim_picture library: devkit 0.6.0's src/gim_picture/gim_private.c, preprocessed (macros expanded) */
+#include "paf_gim_private.h"
 
-    temp_a3 = (u8 *)arg0 + arg0->unk4;
-    var_a0 = (u8 *)arg0 + arg0->unk8;
-    var_a2 = 0;
-    if ((u32) var_a0 < (u32) temp_a3) {
-        do {
-            if ((arg1 == 0) || (M2C_FIELD(var_a0, u16 *, 0) == arg1)) {
-                var_a2 += 1;
-            }
-            var_a0 += M2C_FIELD(var_a0, s32 *, 4);
-        } while ((u32) var_a0 < (u32) temp_a3);
-    }
-    return var_a2;
+
+
+
+
+int func_0015D9E8( SceGimChunk *chunk, int type )
+{
+ int count = 0 ;
+ SceGimChunk *end = SCEGIM_CHUNK_NEXT( chunk ) ;
+ for ( chunk = SCEGIM_CHUNK_CHILD( chunk ) ; chunk < end ; chunk = SCEGIM_CHUNK_NEXT( chunk ) ) {
+  if ( type == 0 || SCEGIM_CHUNK_TYPE( chunk ) == type ) {
+   count ++ ;
+  }
+ }
+ return count ;
 }
 
-INCLUDE_ASM("nonmatchings/paf_152_gim_private", func_0015DA34);
+SceGimChunk *func_0015DA34( SceGimChunk *chunk, int type, int index )
+{
+ SceGimChunk *end = SCEGIM_CHUNK_NEXT( chunk ) ;
+ for ( chunk = SCEGIM_CHUNK_CHILD( chunk ) ; chunk < end ; chunk = SCEGIM_CHUNK_NEXT( chunk ) ) {
+  if ( type == 0 || SCEGIM_CHUNK_TYPE( chunk ) == type ) {
+   if ( -- index == -1 ) return chunk ;
+  }
+ }
+ return 0 ;
+}
+
 #endif
