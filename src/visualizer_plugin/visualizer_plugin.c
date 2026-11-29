@@ -293,21 +293,14 @@ s32 func_00000D4C(struct Unk_func_00000D4C_0 *arg0, s32 arg1) {
 #if FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00000D58);
 #else
-void func_00000D58(struct Unk_func_00000D58_0 *arg0) {
-    arg0->unk0 = &D_0000CFD8;
-    arg0->unk20 = 0;
-    arg0->unk24 = 0;
+Class_0000CFD8::Class_0000CFD8() {
+    this->unk20 = 0;
+    this->unk24 = 0;
 }
 #endif
 
 #if FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00000D70);
-#else
-void func_00000D70(struct Unk_func_00000D70_0 *arg0) {
-    arg0->unk0 = &D_0000CFD8;
-    arg0->unk20 = 0;
-    arg0->unk24 = 0;
-}
 #endif
 
 Class_0000CFD8::~Class_0000CFD8() {
@@ -822,23 +815,15 @@ s32 func_00007FC0(s32 arg0) {
 #if FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00007FD4);
 #else
-void func_00007FD4(struct Unk_func_00007FD4_0 *arg0, s32 arg1, s32 arg2) {
-    arg0->unk0 = &D_0000D948;
-    arg0->unk8 = 0;
+Class_0000D948::Class_0000D948(s32 arg1, s32 arg2) {
+    this->unk8 = 0;
     sce_paf_private_memset(arg2, 0, func_00007FC0(arg1));
-    arg0->unk4 = arg2;
+    this->unk4 = arg2;
 }
 #endif
 
 #if FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_0000802C);
-#else
-void func_0000802C(struct Unk_func_0000802C_0 *arg0, s32 arg1, s32 arg2) {
-    arg0->unk0 = &D_0000D948;
-    arg0->unk8 = 0;
-    sce_paf_private_memset(arg2, 0, func_00007FC0(arg1));
-    arg0->unk4 = arg2;
-}
 #endif
 
 Class_0000D948::~Class_0000D948() {
@@ -1000,18 +985,8 @@ INCLUDE_ASM("nonmatchings/visualizer_plugin", func_0000A038);
 
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_0000A054);
 
-#if FW_VERSION < 350
 Class_0000DA28::Class_0000DA28() {
 }
-#else
-void func_0000A13C(M2C_UNK **arg0) {
-    *arg0 = &D_0000DA28;
-}
-
-void func_0000A14C(M2C_UNK **arg0) {
-    *arg0 = &D_0000DA28;
-}
-#endif
 
 Class_0000DA28::~Class_0000DA28() {
 }
