@@ -153,7 +153,37 @@ void func_00000968(s32 arg0, s32 arg1) {
 }
 #endif
 
+#if FW_VERSION == 100
+s32 sceUmdManCheckDeviceReady(SceUmdDrive *drive) {
+    SceAtaCmdState state;
+    s32 stat;
+    s32 ret;
+
+    if (drive == NULL || drive->ataDrive == NULL)
+        return 0x80010016;
+    ret = sceUmdManProbeRemainIcache(drive);
+    if (ret != 0)
+        return ret;
+    func_00007C30_v100(drive->ataDrive->driveId, &stat);
+    ret = func_00007CA8_v100(drive->ataDrive->driveId, stat);
+    if (ret != 0) {
+        sceUmdMan_driver_815AA6D3(drive);
+        return ret;
+    }
+    drive->ataDrive->protocol = 1;
+    drive->ataDrive->cmdState = (SceAtaCmdState *)&state;
+    state.driveStat = stat;
+    ret = sceAtaExecPacketCmd(drive->ataDrive, 0, 0x2000, 0, 0, 0, NULL);
+    if (ret != 0) {
+        sceUmdMan_driver_815AA6D3(drive);
+        return ret;
+    }
+    sceUmdMan_driver_815AA6D3(drive);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManCheckDeviceReady);
+#endif
 
 #if FW_VERSION == 100
 s32 sceUmdManGetInquiry(SceUmdDrive *drive, u8 len, void *buf) {
