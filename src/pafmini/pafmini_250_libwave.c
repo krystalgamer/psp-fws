@@ -706,35 +706,50 @@ static void func_000FA11C(int ch, short *out, short *src)
 	}
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_250_libwave", sceRegExit);
+void sceRegExit(void) {
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_250_libwave", sceRegOpenRegistry);
+void sceRegOpenRegistry(void) {
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_250_libwave", sceRegCloseRegistry);
+void sceRegCloseRegistry(void) {
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_250_libwave", sceRegRemoveRegistry);
+void sceRegRemoveRegistry(void) {
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_250_libwave", sceRegOpenCategory);
+void sceRegOpenCategory(void) {
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_250_libwave", sceRegCloseCategory);
+void sceRegCloseCategory(void) {
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_250_libwave", sceRegFlushRegistry);
+void sceRegFlushRegistry(void) {
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_250_libwave", sceRegFlushCategory);
+void sceRegFlushCategory(void) {
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_250_libwave", sceRegCreateKey);
+void sceRegCreateKey(void) {
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_250_libwave", sceRegSetKeyValue);
+void sceRegSetKeyValue(void) {
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_250_libwave", sceRegGetKeyInfo);
+void sceRegGetKeyInfo(void) {
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_250_libwave", sceRegGetKeyValue);
+void sceRegGetKeyValue(void) {
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_250_libwave", sceRegGetKeysNum);
+void sceRegGetKeysNum(void) {
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_250_libwave", sceRegGetKeys);
+void sceRegGetKeys(void) {
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_250_libwave", sceRegRemoveCategory);
+void sceRegRemoveCategory(void) {
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_250_libwave", sceRegRemoveKey);
 #endif
