@@ -59,7 +59,6 @@ SceGmoBone *func_001535F8( SceGmoChunk *chunk );
 _Bool sceGmoBoneLoad( SceGmoBone *bone, SceGmoChunk *chunk );
 void func_00153FA4( SceGmoBone *bone );
 void sceGmoBoneDraw( SceGmoBone *bone, SceGmoModel *model );
-void func_001541D4( SceGmoBone *bone, SceGmoModel *model, const int *indices, int n_indices );
 void sceGmoBoneAnimate( SceGmoBone *bone, int type, int idx, const float *val, int cnt, float weight );
 void func_00155A78( SceGmoBone *bone, SceGmoModel *parent );
 SceGmoModel *func_00155A98( SceGmoBone *bone );
@@ -181,7 +180,38 @@ void func_00154020( SceGmoBone *bone, SceGmoModel *model )
 
 INCLUDE_ASM("nonmatchings/paf_150_gmo_bone", func_0015406C);
 
-INCLUDE_ASM("nonmatchings/paf_150_gmo_bone", func_001541D4);
+void func_001541D4( SceGmoBone *bone, SceGmoModel *model, const int *indices, int n_indices )
+{
+ if ( bone == 0 ) return ;
+
+ const mat4 *voffs = func_00152FF8( model ) ;
+ mat4 tmp ;
+
+ int n_bones = bone->m_n_blend_bones ;
+ if ( n_bones == 0 ) {
+  const mat4 *m = func_00154598( bone ) ;
+  if ( voffs != 0 ) m = func_00154F30( &tmp, m, voffs ) ;
+  sceGuSetMatrix( 2, m ) ;
+  return ;
+ }
+
+ sceGuSetMatrix( 2, &g_identity ) ;
+ if ( n_indices == 0 ) {
+  if ( n_bones > (8) ) n_bones = (8) ;
+  { int i ; for ( i = 0 ; i < n_bones ; i ++ ) {
+   mat4 *m = bone->m_blend_offsets + i ;
+   if ( voffs != 0 ) m = func_00154F30( &tmp, m, voffs ) ;
+   sceGuBoneMatrix( i, (ScePspFMatrix4 *)m ) ;
+  } }
+ } else {
+  if ( n_indices > (8) ) n_indices = (8) ;
+  { int i ; for ( i = 0 ; i < n_indices ; i ++ ) {
+   mat4 *m = bone->m_blend_offsets + indices[ i ] ;
+   if ( voffs != 0 ) m = func_00154F30( &tmp, m, voffs ) ;
+   sceGuBoneMatrix( i, (ScePspFMatrix4 *)m ) ;
+  } }
+ }
+}
 
 INCLUDE_ASM("nonmatchings/paf_150_gmo_bone", func_0015432C);
 
