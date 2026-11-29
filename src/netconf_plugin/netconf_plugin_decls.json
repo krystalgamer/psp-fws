@@ -9,9 +9,6 @@
   "_Z33netconf_set_temporary_apcnf_entryiP23SceUtilityNetParamEntry": "void _Z33netconf_set_temporary_apcnf_entryiP23SceUtilityNetParamEntry(void);",
   "_ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_": "M2C_UNK _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(M2C_UNK *, s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);",
   "_ZN3paf4View4FindEPKc": "M2C_UNK _ZN3paf4View4FindEPKc(M2C_UNK *);",
-  "_ZN3vsh30SetButtonNavigationString_BackEPKw": "M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);",
-  "_ZN3vsh31SetButtonNavigationString_EnterEPKw": "M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);",
-  "_ZN3vsh32SetButtonNavigationString_OptionEPKw": "M2C_UNK _ZN3vsh32SetButtonNavigationString_OptionEPKw(void *, s32);",
   "func_00000000": "M2C_UNK func_00000000();",
   "func_0000015C": "s32 func_0000015C(void);",
   "func_0000015C_v201": "void func_0000015C_v201(s32 arg0);",
@@ -669,7 +666,7 @@
   "sce_paf_private_sprintf": "M2C_UNK sce_paf_private_sprintf(void *, M2C_UNK *, s32);"
  },
  "types": {
-  "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int BusyIcon_Inc();\n    int GetString_Back();\n    int GetString_Enter();\n    int GetString_Option();\n    int Infobar_Close();\n    int Infobar_Close(bool);\n    int Infobar_IsOpened();\n    int ShowButtonNavigation_Back(bool);\n    int ShowButtonNavigation_Enter(bool);\n    int ShowButtonNavigation_Option(bool);\n}\n}\nnamespace paf {\nclass Framework {\npublic:\n    static void * Instance();\n};\n}\nenum Locale {};\nextern \"C++\" {\nnamespace vsh {\n    int GetString_Back(Locale);\n    int GetString_Enter(Locale);\n    int GetString_Option(Locale);\n}\n}\nnamespace paf {\nclass PhHandler {\npublic:\n    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);\n};\n}\n#endif",
+  "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int BusyIcon_Inc();\n    int GetString_Back();\n    int GetString_Enter();\n    int GetString_Option();\n    int Infobar_Close();\n    int Infobar_Close(bool);\n    int Infobar_IsOpened();\n    int ShowButtonNavigation_Back(bool);\n    int ShowButtonNavigation_Enter(bool);\n    int ShowButtonNavigation_Option(bool);\n}\n}\nnamespace paf {\nclass Framework {\npublic:\n    static void * Instance();\n};\n}\nenum Locale {};\nextern \"C++\" {\nnamespace vsh {\n    int GetString_Back(Locale);\n    int GetString_Enter(Locale);\n    int GetString_Option(Locale);\n}\n}\nnamespace paf {\nclass PhHandler {\npublic:\n    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);\n};\n}\nextern \"C++\" {\nnamespace vsh {\n    RetByValue SetButtonNavigationString_Back(wchar_t const*);\n    RetByValue SetButtonNavigationString_Enter(wchar_t const*);\n    RetByValue SetButtonNavigationString_Option(wchar_t const*);\n}\n}\n#endif",
   "D_000207F0_s": "struct D_000207F0_s {\n    u8 pad0[0x1C];\n    volatile s32 unk1C;\n};",
   "Unk_D_000203F4": "struct Unk_D_000203F4 {\n    u8 pad0[0x34];\n    void *unk34;\n};",
   "Unk_func_00000314_1": "struct Unk_func_00000314_1 {\n    u8 pad0[0x4];\n    s32 unk4;\n    s32 unk8;\n};",

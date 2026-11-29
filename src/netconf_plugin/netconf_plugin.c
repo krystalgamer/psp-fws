@@ -798,11 +798,11 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00001AB0);
 void func_00001D64(void) {
     void *sp0;
     if ((D_00025DB8 & 0x80) == 0) {
-        _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, ((s32) vsh::GetString_Enter()));
+        new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter()))));
         func_000032EC(&sp0);
-        _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, ((s32) vsh::GetString_Back()));
+        new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back()))));
         func_000032EC(&sp0);
-        _ZN3vsh32SetButtonNavigationString_OptionEPKw(&sp0, ((s32) vsh::GetString_Option()));
+        new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Option((wchar_t const*) (((s32) vsh::GetString_Option()))));
         func_000032EC(&sp0);
         D_00024844 = 0;
         D_00025DB8 = 0;
@@ -824,11 +824,11 @@ void func_00001D64(void) {
 void func_00001D64(void) {
     void *sp0;
     if ((D_00024848 & 0x80) == 0) {
-        _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, ((s32) vsh::GetString_Enter()));
+        new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter()))));
         func_000032EC(&sp0);
-        _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, ((s32) vsh::GetString_Back()));
+        new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back()))));
         func_000032EC(&sp0);
-        _ZN3vsh32SetButtonNavigationString_OptionEPKw(&sp0, ((s32) vsh::GetString_Option()));
+        new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Option((wchar_t const*) (((s32) vsh::GetString_Option()))));
         func_000032EC(&sp0);
         D_00024844 = 0;
         D_00024848 = 0;
@@ -4153,11 +4153,11 @@ void func_00002BD0(void) {
     s32 temp_s0;
 
     temp_s0 = M2C_FIELD(((void *) paf::Framework::Instance()), s32 *, 0x90);
-    _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, ((s32) vsh::GetString_Enter((Locale) (temp_s0))));
+    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter((Locale) (temp_s0))))));
     func_000032EC(&sp0);
-    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, ((s32) vsh::GetString_Back((Locale) (temp_s0))));
+    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back((Locale) (temp_s0))))));
     func_000032EC(&sp0);
-    _ZN3vsh32SetButtonNavigationString_OptionEPKw(&sp0, ((s32) vsh::GetString_Option((Locale) (temp_s0))));
+    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Option((wchar_t const*) (((s32) vsh::GetString_Option((Locale) (temp_s0))))));
     func_000032EC(&sp0);
     vsh::ShowButtonNavigation_Enter((bool) 0);
     vsh::ShowButtonNavigation_Back((bool) 0);
@@ -4177,11 +4177,11 @@ void func_00002BD0(void) {
 
     if ((D_000142F0 & 0x80) == 0) {
         temp_s0 = M2C_FIELD(((void *) paf::Framework::Instance()), s32 *, 0x90);
-        _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, ((s32) vsh::GetString_Enter((Locale) (temp_s0))));
+        new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter((Locale) (temp_s0))))));
         func_000032EC(&sp0);
-        _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, ((s32) vsh::GetString_Back((Locale) (temp_s0))));
+        new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back((Locale) (temp_s0))))));
         func_000032EC(&sp0);
-        _ZN3vsh32SetButtonNavigationString_OptionEPKw(&sp0, ((s32) vsh::GetString_Option((Locale) (temp_s0))));
+        new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Option((wchar_t const*) (((s32) vsh::GetString_Option((Locale) (temp_s0))))));
         func_000032EC(&sp0);
         D_000142EC = 0;
         D_000142F0 = 0;
@@ -4229,11 +4229,11 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_000054F8);
 void func_0000554C(void) {
     void *sp0;
     if ((D_00020654 & 0x80) == 0) {
-        _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, ((s32) vsh::GetString_Enter()));
+        new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter()))));
         func_000032EC(&sp0);
-        _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, ((s32) vsh::GetString_Back()));
+        new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back()))));
         func_000032EC(&sp0);
-        _ZN3vsh32SetButtonNavigationString_OptionEPKw(&sp0, ((s32) vsh::GetString_Option()));
+        new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Option((wchar_t const*) (((s32) vsh::GetString_Option()))));
         func_000032EC(&sp0);
         D_00020650 = 0;
         D_00020654 = 0;
