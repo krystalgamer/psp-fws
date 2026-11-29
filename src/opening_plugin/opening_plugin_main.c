@@ -546,7 +546,9 @@ void func_00001B58(s32 *arg0) {
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00001B78);
 
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00001EE0);
+#endif
 
+#if FW_VERSION >= 351
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_0000202C);
 
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_0000208C);
