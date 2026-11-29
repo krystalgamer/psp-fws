@@ -978,7 +978,7 @@ void func_0003E87C(void *arg0, s32 arg1, void *arg2) {
     func_00055480((s32) arg0, arg1);
 }
 #else
-void func_0003E87C(void* arg0, s32 arg1, void* arg2) {
+void func_0003E87C(void *arg0, s32 arg1, void *arg2) {
     ((paf::PhSPrim *) (arg0))->paf::PhSPrim::GetStyle((int) (arg1), *(vec4 *) (arg2));
 }
 #endif
@@ -4029,8 +4029,8 @@ void func_00055B44(struct Unk_func_00055B44_0 *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00055B4C);
 
-void func_00055B6C(s32 arg0) {
-    _ZN3paf9PhSRender8SetStyleEii(arg0 + 8);
+void func_00055B6C(s32 arg0, s32 arg1, s32 arg2) {
+    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::SetStyle((int) (arg1), (int) (arg2));
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00055B88);
@@ -4075,8 +4075,8 @@ void func_00055DBC(struct Unk_vt_func_00055DBC_arg0 **arg0) {
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00055DE0);
 
-void func_00055DFC(s32 arg0) {
-    _ZNK3paf9PhSRender8GetStyleEiRi(arg0 + 8);
+void func_00055DFC(s32 arg0, s32 arg1, s32 arg2) {
+    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::GetStyle((int) (arg1), *(int *) (arg2));
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00055E18);

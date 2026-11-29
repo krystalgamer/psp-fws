@@ -1304,8 +1304,8 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008923C);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000892A8);
 
-void func_000892C8(s32 arg0) {
-    _ZN3paf7PhSPrim8SetStyleEii(arg0 + 0x20);
+void func_000892C8(s32 arg0, s32 arg1, s32 arg2) {
+    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::SetStyle((int) (arg1), (int) (arg2));
 }
 
 void func_000892E4(s32 arg0, s32 arg1, float arg2) {
@@ -1320,8 +1320,8 @@ void func_0008931C(s32 arg0, s32 arg1, bool* arg2) {
     ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::GetStyle((int) (arg1), *(bool *) (arg2));
 }
 
-void func_00089338(s32 arg0) {
-    _ZNK3paf7PhSPrim8GetStyleEiRi(arg0 + 0x20);
+void func_00089338(s32 arg0, s32 arg1, s32 arg2) {
+    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::GetStyle((int) (arg1), *(int *) (arg2));
 }
 
 void func_00089354(s32 arg0, s32 arg1, float* arg2) {

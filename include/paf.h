@@ -75,6 +75,7 @@ public:
     int GetStyle(int, int&);
     int SetAnim(int, float, float, int, vec4 const&);
     int SetStyle(int, int);
+    int SetStyle(int, vec4 const&);
 };
 
 class View {
@@ -128,6 +129,8 @@ public:
     int GetStyle(int, vec4&) const;
     int SetStyle(int, float);
     int SetStyle(int, vec4 const&);
+    int GetStyle(int, int&) const;
+    int SetStyle(int, int);
 };
 
 } // namespace paf

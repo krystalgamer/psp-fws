@@ -972,8 +972,8 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008B27C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_0008B27C(s32 arg0) {
-    _ZN3paf7PhSPrim8SetStyleEii(arg0 + 0x20);
+void func_0008B27C(s32 arg0, s32 arg1, s32 arg2) {
+    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::SetStyle((int) (arg1), (int) (arg2));
 }
 #endif
 
@@ -1008,8 +1008,8 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008B2EC);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_0008B2EC(s32 arg0) {
-    _ZNK3paf7PhSPrim8GetStyleEiRi(arg0 + 0x20);
+void func_0008B2EC(s32 arg0, s32 arg1, s32 arg2) {
+    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::GetStyle((int) (arg1), *(int *) (arg2));
 }
 #endif
 
@@ -1030,7 +1030,7 @@ void func_0008B324(s32 arg0, s32 arg1, void *arg2) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_0008B324(s32 arg0, s32 arg1, void* arg2) {
+void func_0008B324(s32 arg0, s32 arg1, void *arg2) {
     ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::GetStyle((int) (arg1), *(vec4 *) (arg2));
 }
 #endif
@@ -1105,7 +1105,7 @@ void func_0008B5E4(s32 arg0, s32 arg1, void *arg2) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_0008B5E4(s32 arg0, s32 arg1, void* arg2) {
+void func_0008B5E4(s32 arg0, s32 arg1, void *arg2) {
     ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::GetStyle((int) (arg1), *(vec4 *) (arg2));
 }
 #endif
@@ -1443,11 +1443,11 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00075300);
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00075350);
 #else
-void func_00075350(s32 arg0, s32 arg1) {
+void func_00075350(s32 arg0, s32 arg1, s32 arg2) {
     if ((u32) (arg1 - 0xD) < 0xDU) {
         func_000550F4(arg0 + 0x20, arg1);
     } else {
-        _ZN3paf9PhSRender8SetStyleEii(arg0 + 8);
+        ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::SetStyle((int) (arg1), (int) (arg2));
     }
 }
 #endif
