@@ -36,6 +36,12 @@ public:
     int Clear();
     static int Exit();
 };
+namespace paf {
+class PhHandler {
+public:
+    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
+};
+}
 #endif
 
 struct D_0001F31C_s {
@@ -150,7 +156,11 @@ typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
 typedef struct PageManager PageManager;
+typedef struct PhHandler PhHandler;
 struct PageManager {
+    void *vptr;
+};
+struct PhHandler {
     void *vptr;
 };
 #endif
@@ -218,7 +228,6 @@ M2C_UNK _ZN3paf4View12PageActivateEPKc(void *self, char *);
 M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(s32, M2C_UNK *);
 M2C_UNK _ZN3paf4View8PageOpenEPKcii(s32, M2C_UNK *, M2C_UNK, M2C_UNK);
 M2C_UNK _ZN3paf4View9PageCloseEPKc(void *self, char *);
-s32 _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(s32, s32, s32, s32);
 M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
 M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);
 M2C_UNK _ZN3vsh9PowerLockC1Ev(void *);
