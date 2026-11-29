@@ -572,7 +572,7 @@ def main():
                         am = re.search(r"\barg(\d+)$", x)
                         byreg[int(am[1]) if am else len(byreg)] = x
                     full = [byreg.get(j) or ENCL_EXT.get(j) or f"s32 arg{j}" for j in range(max(k, max(byreg, default=-1)) + 1)]
-                    full += [f"f32 farg{i}" for i in range(FLOATS_USED[0])]  # $f12.. do not shift a0-a3
+                    full += [f"float farg{i}" for i in range(FLOATS_USED[0])]  # $f12.. do not shift a0-a3
                     FLOATS_USED[0] = 0
                     head = head[:hm.start(1)] + ", ".join(full) + head[hm.end(1):]
                     EXT_PROTO[e.name] = full
