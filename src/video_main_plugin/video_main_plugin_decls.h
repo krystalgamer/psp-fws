@@ -70,6 +70,7 @@ public:
     int SetStyle(int, int);
     int SetStyle(int, vec4 const&);
     int GetStyle(int, float&) const;
+    int SetStyle(int, float);
 };
 }
 extern "C++" {
@@ -2189,7 +2190,6 @@ void _ZN19Class_00051D30_v271D1Ev(M2C_UNK **arg0);
 void _ZN19Class_00051D30_v271D2Ev(M2C_UNK **arg0);
 M2C_UNK _ZN3paf8PhButtonD2Ev(M2C_UNK **);
 M2C_UNK _ZN3paf8PhWidgetD2Ev(M2C_UNK **);
-M2C_UNK _ZN3paf9PhSRender8SetStyleEif(s32);
 M2C_UNK func_00000000(...);
 s32 func_00000178_v330(void);
 s32 func_00000178_v340(void);
@@ -3360,7 +3360,7 @@ void func_0004A278(struct Unk_func_0004A278_0 *arg0);
 void func_0004A2AC(struct Unk_func_0004A2AC_0 *arg0, s32 arg1);
 s32 func_0004A2C4(void *arg0, s32 *arg1);
 void func_0004A2D4(s32 arg0, s32 arg1, s32 arg2);
-void func_0004A2F0(s32 arg0);
+void func_0004A2F0(s32 arg0, s32 arg1, float farg0);
 void func_0004A30C(s32 arg0, s32 arg1, s32 arg2);
 void func_0004A44C(struct Unk_vt_func_0004A44C_arg0 **arg0);
 void func_0004A470(struct Unk_vt_func_0004A470_arg0 **arg0);
