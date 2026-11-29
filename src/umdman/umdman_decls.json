@@ -195,6 +195,7 @@
   "func_0000A7AC": "s32 func_0000A7AC(void);",
   "func_0000A7EC": "s32 func_0000A7EC(void);",
   "func_0000A800": "void func_0000A800(s32 arg0);",
+  "func_0000A838": "s32 func_0000A838(void);",
   "func_0000A890": "s32 func_0000A890(void);",
   "func_0000A8D8": "s32 func_0000A8D8(void);",
   "func_0000A8DC": "s32 func_0000A8DC(void);",
@@ -327,6 +328,7 @@
   "sceKernelReleaseIntrHandler": "M2C_UNK sceKernelReleaseIntrHandler(M2C_UNK);",
   "sceKernelReleaseSubIntrHandler": "s32 sceKernelReleaseSubIntrHandler(M2C_UNK, M2C_UNK);",
   "sceKernelSetAlarm": "s32 sceKernelSetAlarm(u32, s32, void *);",
+  "sceKernelSetAllowReplaceUmd": "s32 sceKernelSetAllowReplaceUmd(u32);",
   "sceKernelSetEventFlag": "s32 sceKernelSetEventFlag(s32, u32);",
   "sceKernelSignalSema": "s32 sceKernelSignalSema(s32, s32);",
   "sceKernelTerminateDeleteThread": "s32 sceKernelTerminateDeleteThread(s32);",
@@ -369,6 +371,7 @@
   "sceUmdExecSetLockLengthCmd": "s32 sceUmdExecSetLockLengthCmd(SceUmdDrive *drive, u32 length);",
   "sceUmdExecStartStopUnitCmd": "s32 sceUmdExecStartStopUnitCmd(SceUmdDrive *drive, void *param);",
   "sceUmdExecTestCmd": "s32 sceUmdExecTestCmd(s32 cmd, SceUmdDrive *drive, u32 *param, void *buf);",
+  "sceUmdGetDriveStatus": "s32 sceUmdGetDriveStatus(void);",
   "sceUmdManAbort": "s32 sceUmdManAbort(void);",
   "sceUmdManCancelAlarm": "void sceUmdManCancelAlarm(s32 arg0);",
   "sceUmdManDVDDriveStart": "s32 sceUmdManDVDDriveStart(void);",
@@ -586,6 +589,7 @@
   "D_0001C034": "extern s32 D_0001C034;",
   "D_0001C048": "extern s32 D_0001C048;",
   "D_0001C050": "extern s32 D_0001C050;",
-  "D_0001C058": "extern s32 D_0001C058;"
+  "D_0001C058": "extern s32 D_0001C058;",
+  "D_0001C05C": "extern s32 D_0001C05C;"
  }
 }
