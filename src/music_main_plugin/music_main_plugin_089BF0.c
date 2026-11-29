@@ -64,9 +64,7 @@ void func_0008A19C(M2C_UNK **arg0) {
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
-void func_0008A19C(M2C_UNK **arg0) {
-    _ZN14Class_000A2088C2Ei((Unk_func_00086A54_0*) arg0, (s32) &D_000A2350);
-    *arg0 = &D_000A2370;
+Class_000A2370::Class_000A2370() : Class_000A2088((int) ((s32) &D_000A2350)) {
 }
 #endif
 
@@ -78,14 +76,7 @@ s32 func_0008A25C(struct Unk_func_0008A25C_0 *arg0) {
     return arg0->unk10;
 }
 
-void func_0008A264(s32 **arg0, s32 arg1, s32 arg2) {
-    _ZN14Class_000A2078C2Eii((Unk_func_00086B4C_0*) arg0, arg1, arg2);
-    *arg0 = &D_000A2360;
-}
-
-void func_0008A294(s32 **arg0, s32 arg1, s32 arg2) {
-    _ZN14Class_000A2078C2Eii((Unk_func_00086B4C_0*) arg0, arg1, arg2);
-    *arg0 = &D_000A2360;
+Class_000A2360::Class_000A2360(s32 arg1, s32 arg2) : Class_000A2078((int) (arg1), (int) (arg2)) {
 }
 
 Class_000A2360::~Class_000A2360() {

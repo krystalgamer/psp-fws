@@ -56,14 +56,7 @@ s32 func_00087D3C(Class_000A2160 *arg0) {
     return arg0->unk10;
 }
 
-void func_00087D44(s32 **arg0, s32 arg1, s32 arg2) {
-    _ZN14Class_000A2078C2Eii((Unk_func_00086B4C_0*) arg0, arg1, arg2);
-    *arg0 = &D_000A2150;
-}
-
-void func_00087D74(s32 **arg0, s32 arg1, s32 arg2) {
-    _ZN14Class_000A2078C2Eii((Unk_func_00086B4C_0*) arg0, arg1, arg2);
-    *arg0 = &D_000A2150;
+Class_000A2150::Class_000A2150(s32 arg1, s32 arg2) : Class_000A2078((int) (arg1), (int) (arg2)) {
 }
 
 Class_000A2150::~Class_000A2150() {
