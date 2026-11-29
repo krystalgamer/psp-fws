@@ -5035,8 +5035,22 @@ s32 func_0000BCAC(struct Unk_func_0000BCAC_0 *arg0) {
     sceKernelCallUIDObjCommonFunction();
     return arg0->unkC;
 }
+#endif
 
+#if FW_VERSION >= 282 && FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/threadman", func_0000BCD4);
+#endif
+
+#if FW_VERSION == 352
+s32 func_0000BCD4(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
+    void *temp_s0;
+
+    temp_s0 = arg0 + (M2C_FIELD(arg1, u8 *, 0x15) * 4);
+    sceKernelFreeHeapMemory(D_000172F0, M2C_FIELD(temp_s0, void **, 0xC));
+    sceKernelFreePartitionMemory(M2C_FIELD(temp_s0, s32 *, 0x20));
+    sceKernelCallUIDObjCommonFunction(arg0, arg1, arg2, arg3);
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201 || FW_VERSION >= 282
