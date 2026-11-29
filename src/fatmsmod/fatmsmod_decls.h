@@ -509,10 +509,12 @@ extern s32 D_00027DCC; /* short-name tail position */
 extern s8 D_00027DD0[1]; /* per drive: 1 = flush after each operation */
 extern s32 D_00027DD4;
 extern s32 (*D_00029730)(s32, s32, s32);
+extern s32 D_0002B084;
 extern FatmsHeapEnt D_0002B088[128];
 extern s32 D_0002B310;
 extern SceIoDeviceTable D_0002B568; /* the fatms driver */
 extern s32 D_0002B5CC;
+extern s32 D_0002B604;
 extern FatmsHeapEnt D_0002B608[128];
 extern s32 D_0002B8C8;
 extern s32 D_0002BA10[1][32];
@@ -522,6 +524,7 @@ extern s32 D_0002BAC0;
 extern SceUID D_0002BD10;
 extern SceUID D_0002BD18;
 extern s32 D_0002BD1C;
+extern s32 D_0002C288;
 extern s32 D_0002C7CC;
 extern s32 D_0002D054;
 extern u32 *D_0002D2B8;
@@ -573,6 +576,7 @@ M2C_UNK func_00000134();
 void func_0000022C(void);
 s32 func_00000264(void);
 void func_000004B8(void);
+s32 func_0000058C(FatmsPrivate *priv);
 M2C_UNK func_00000CE4();
 M2C_UNK func_00000E00();
 M2C_UNK func_00000EF8();

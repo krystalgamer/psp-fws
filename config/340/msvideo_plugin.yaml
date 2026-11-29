@@ -15,6 +15,7 @@ options:
   cache_path: tmp/build/340/.splat_cache.msvideo_plugin
   symbol_addrs_path:
     - config/340/symbol_addrs.msvideo_plugin.txt
+    - config/340/func_starts.msvideo_plugin.txt
     - tmp/build/340/prx_syms.msvideo_plugin.txt
   reloc_addrs_path: [tmp/build/340/reloc_addrs.msvideo_plugin.txt]
   asset_path: tmp/assets/340/msvideo_plugin
@@ -53,7 +54,9 @@ segments:
     vram: 0x0
     subsegments:
       - { start: 0xA0, type: asm, name: init, linker_section: .init }
-      - [0xC4, asm, msvideo_plugin]
+      - [0xC4, c, msvideo_plugin]
+      - [0x2F90, c, msvideo_plugin_05B564]
+      - [0x3A34, c, msvideo_plugin_crtend]
       - { start: 0x3A8C, type: asm, name: fini, linker_section: .fini }
       - { start: 0x3AA8, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x3C90, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
@@ -71,7 +74,7 @@ segments:
       - { start: 0x3FCC, type: rodata, name: jcr, linker_section: .jcr }
       - { start: 0x3FD0, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - { start: 0x3FD4, type: prxpad, order: .rodata }
-      - [0x3FD8, rodata, msvideo_plugin]
+      - [0x3FD8, .rodata, msvideo_plugin]
   - name: msvideo_plugin_seg1
     type: code
     start: 0x44D0

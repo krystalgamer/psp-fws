@@ -6,7 +6,7 @@
   "func_00001290": "s32 func_00001290(void);",
   "func_00001578": "s32 func_00001578(void);",
   "func_0000158C": "s32 func_0000158C(void);",
-  "func_000015AC": "s32 func_000015AC(void);",
+  "func_000015AC": "void func_000015AC(void);",
   "func_000015B0": "void func_000015B0(void);",
   "func_00001650": "void func_00001650(void);",
   "func_000018BC": "s32 func_000018BC(void);",

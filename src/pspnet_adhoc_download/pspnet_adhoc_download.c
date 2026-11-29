@@ -22,7 +22,21 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_000006F0);
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00000A58);
 
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00000A74);
+M2C_UNK *func_00000A74(void *arg0) {
+    M2C_UNK *temp_a1;
+    M2C_UNK *temp_v1;
+
+    temp_v1 = M2C_FIELD(arg0, M2C_UNK **, 0xA8);
+    if (temp_v1 != NULL) {
+        temp_a1 = *temp_v1;
+        M2C_FIELD(arg0, M2C_UNK **, 0xA8) = temp_a1;
+        if (temp_a1 == NULL) {
+            M2C_FIELD(arg0, s32 *, 0xAC) = 0;
+        }
+        *temp_v1 = NULL;
+    }
+    return temp_v1;
+}
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00000A9C);
 

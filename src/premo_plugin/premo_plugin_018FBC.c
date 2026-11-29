@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* compiler[280-352]: 1.9.2 */
 /* cflags: -O1 */
 #include "common.h"
 #include "premo_plugin_decls.h"

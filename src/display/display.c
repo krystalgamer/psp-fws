@@ -723,9 +723,13 @@ s32 sceDisplayGetFrameBuf(void **topaddr, s32 *bufferWidth, s32 *pixelFormat, s3
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/display", func_0000140C);
+s32 func_0000140C(void) {
+    return g_display.foregroundLevel == 2;
+}
 
-INCLUDE_ASM("nonmatchings/display", func_00001420);
+s8 func_00001420(void) {
+    return g_display.foregroundLevel;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -1173,7 +1177,7 @@ s32 func_000016F4(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 282)
 s32 func_00001728(void) {
     sceSysregApbTimerClkDisable(1);
     sceKernelDisableIntr(0x1E);
@@ -1181,8 +1185,12 @@ s32 func_00001728(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/display", func_00001728);
+#if FW_VERSION == 103
+s32 func_00001728(void) {
+    sceSysregApbTimerClkDisable(1);
+    func_00001CD0(0x1E);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100

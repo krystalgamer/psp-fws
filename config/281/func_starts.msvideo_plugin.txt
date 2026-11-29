@@ -1875,6 +1875,7 @@ func_0009BC3C = 0x0009BC3C; // type:func
 func_0009BCE8 = 0x0009BCE8; // type:func
 func_0009BE74 = 0x0009BE74; // type:func
 func_0009C448 = 0x0009C448; // type:func
+func_00000234_v281 = 0x00000234; // type:func
 func_0000148C_v280 = 0x0000148C; // type:func
 func_00000234_v250 = 0x00001650; // type:func
 _ZN14Class_00062640D0Ev = 0x00004180; // type:func

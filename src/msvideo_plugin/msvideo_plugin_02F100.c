@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* compiler[280-352]: 1.9.2 */
 /* cflags[150]: -O2 */
 /* cflags[100,103]: -O2 */
 /* cflags: -O1 */

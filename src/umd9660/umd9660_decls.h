@@ -383,7 +383,7 @@ s32 func_000043DC(void);
 s32 func_000043FC(void);
 M2C_UNK *func_00004404(void);
 s32 func_000044C0(); /* 1.x: (SceUmd9660Drive *), 2.x: other layout */
-s32 func_00004544(SceIoIob *iob);
+s32 func_00004544(void);
 s32 func_00004568(void);
 void func_000046C4(void);
 s32 func_00004ADC(void *arg0);

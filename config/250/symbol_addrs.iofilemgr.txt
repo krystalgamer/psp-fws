@@ -154,3 +154,4 @@ func_00003A6C = 0x00003DFC; // type:func rom:0x3E7C
 func_00003BE8 = 0x00003F74; // type:func rom:0x3FF4
 // shared names (tools/add_version.py) end
 g_ioOverrangeFmt = 0x00004894;
+g_ktls = 0x000051B0;

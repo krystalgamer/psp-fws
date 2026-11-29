@@ -135,7 +135,9 @@ void sceUmdSetErrorStatus(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/mediaman", sceUmdGetErrorStatus);
+s32 sceUmdGetErrorStatus(void) {
+    return D_00000FD8;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -312,7 +314,9 @@ INCLUDE_ASM("nonmatchings/mediaman", func_000014C4);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/mediaman", sceUmdGetDriveStatus);
+s32 sceUmdGetDriveStatus(void) {
+    return D_00002AF0;
+}
 
 INCLUDE_ASM("nonmatchings/mediaman", func_00001378);
 #endif
@@ -612,7 +616,9 @@ s32 sceUmdUnRegisterGetUMDPowerOnOffCallBack(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/mediaman", sceUmdGetDriveStatus);
+s32 sceUmdGetDriveStatus(void) {
+    return D_00002AF0;
+}
 #endif
 
 #if FW_VERSION == 103
@@ -717,7 +723,9 @@ void sceUmdSetErrorStatus(s32 arg0) {
     sceKernelCpuResumeIntr(temp_a0);
 }
 
-INCLUDE_ASM("nonmatchings/mediaman", sceUmdGetErrorStatus);
+s32 sceUmdGetErrorStatus(void) {
+    return D_00001300;
+}
 
 INCLUDE_ASM("nonmatchings/mediaman", func_00000514);
 

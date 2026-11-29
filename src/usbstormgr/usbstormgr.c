@@ -60,7 +60,13 @@ INCLUDE_ASM("nonmatchings/usbstormgr", func_000003C4);
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00000480);
 #endif
 
-#if FW_VERSION >= 201
+#if FW_VERSION == 152 || FW_VERSION >= 250
+s32 func_000004E0(s32 arg0, s32 arg1) {
+    return (sceUsbstorSendData(arg0, arg1, 0xF4240) >= 0) ? 0 : -1;
+}
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/usbstormgr", func_000004E0);
 #endif
 
@@ -76,13 +82,13 @@ s32 func_000004E0(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 152
-s32 func_000004E0(s32 arg0, s32 arg1) {
-    return (sceUsbstorSendData(arg0, arg1, 0xF4240) >= 0) ? 0 : -1;
+#if FW_VERSION == 152 || FW_VERSION >= 250
+s32 func_0000050C(s32 arg0, s32 arg1) {
+    return (sceUsbstorRecvData(arg0, arg1, 0xF4240) >= 0) ? 0 : -1;
 }
 #endif
 
-#if FW_VERSION >= 201
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/usbstormgr", func_0000050C);
 #endif
 
@@ -95,12 +101,6 @@ s32 func_0000050C(s32 arg0, s32 arg1) {
         var_v1 = -1;
     }
     return var_v1;
-}
-#endif
-
-#if FW_VERSION == 152
-s32 func_0000050C(s32 arg0, s32 arg1) {
-    return (sceUsbstorRecvData(arg0, arg1, 0xF4240) >= 0) ? 0 : -1;
 }
 #endif
 
@@ -206,11 +206,7 @@ INCLUDE_ASM("nonmatchings/usbstormgr", func_00001440);
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00001444);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 151
-INCLUDE_ASM("nonmatchings/usbstormgr", func_00001840);
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 340
+#if FW_VERSION >= 102 && FW_VERSION < 340
 s32 func_00001840(void) {
     return -1;
 }

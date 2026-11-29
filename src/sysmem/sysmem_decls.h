@@ -254,7 +254,6 @@ extern s32 D_0000F868;
 extern s32 D_0000F878;
 extern s32 D_0000F87C;
 extern s32 D_0000F8B8;
-extern M2C_UNK D_0000F8C0;
 extern struct D_0000F8C4_s D_0000F8C4;
 extern u8 D_0000F8DC;
 extern M2C_UNK D_0000F8DD;

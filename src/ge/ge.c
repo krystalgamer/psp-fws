@@ -1194,9 +1194,13 @@ void _sceGeErrorInterrupt(u32 attr, u32 unk1, s32 arg2) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/ge", sceGeListEnQueue);
+s32 sceGeListEnQueue(void *arg0, void *arg1, s32 arg2, void *arg3) {
+    return _sceGeListEnQueue((s32) arg0, (s32) arg1, arg2, (s32) arg3, 0) ^ D_00004318;
+}
 
-INCLUDE_ASM("nonmatchings/ge", sceGeListEnQueueHead);
+s32 sceGeListEnQueueHead(void *arg0, void *arg1, s32 arg2, void *arg3) {
+    return _sceGeListEnQueue((s32) arg0, (s32) arg1, arg2, (s32) arg3, 1) ^ D_00004318;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
