@@ -56,6 +56,7 @@
   "func_000031DC": "s32 func_000031DC(SceHttpReq *arg0);",
   "func_0000325C": "int func_0000325C(SceHttpReq *req);",
   "func_000032B0": "s32 func_000032B0(SceHttpReq *req);",
+  "func_000032D4": "s32 func_000032D4(SceHttpReq *req);",
   "func_00003614": "int func_00003614(SceHttpReq *req);",
   "func_00003668": "void func_00003668(SceHttpReq *req);",
   "func_00003830": "int func_00003830(SceHttpCacheEntry *entry);",

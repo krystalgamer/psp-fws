@@ -665,6 +665,7 @@ int _try_resolve_hostname(SceHttpConn *connection);
 s32 func_000031DC(SceHttpReq *arg0);
 int func_0000325C(SceHttpReq *req);
 s32 func_000032B0(SceHttpReq *req);
+s32 func_000032D4(SceHttpReq *req);
 int func_00003614(SceHttpReq *req);
 void func_00003668(SceHttpReq *req);
 int func_00003830(SceHttpCacheEntry *entry);
