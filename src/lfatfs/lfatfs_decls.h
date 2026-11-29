@@ -541,6 +541,7 @@ s32 func_00006008(UFatUnit *unit, u32 cluster);
 s32 func_00007F58(void *arg0);
 void func_000081AC(void *arg0);
 void func_000081E8(void *arg0);
+void func_000085D8(void *arg0, s32 arg1, void *arg2);
 s32 func_00008718(struct Unk_func_00008718_0 *arg0);
 void func_00008800(void);
 s32 func_0000881C(s32 arg0);

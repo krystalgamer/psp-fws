@@ -3608,8 +3608,17 @@ s32 func_00008A68(LFlashDev *dev) {
 INCLUDE_ASM("nonmatchings/lfatfs", func_00008A68);
 #endif
 
-#if FW_VERSION >= 310
+#if FW_VERSION >= 310 && FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/lfatfs", func_000085D8);
+#endif
+
+#if FW_VERSION == 352
+void func_000085D8(void *arg0, s32 arg1, void *arg2) {
+    u32 temp_a5;
+
+    temp_a5 = M2C_FIELD(arg0, u32 *, 0x20C);
+    memcpy(M2C_FIELD(arg0, s32 *, 0x230) + (arg1 * temp_a5), arg2, temp_a5);
+}
 #endif
 
 #if FW_VERSION >= 350
