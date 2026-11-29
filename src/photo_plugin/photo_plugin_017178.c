@@ -747,7 +747,16 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00003F04);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00003DB0);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00003E38);
+void func_00003E38(void) {
+    if (D_00026710 != 0) {
+        func_00027044(D_00026710);
+        D_00026710 = 0;
+    }
+    if (D_00026714 != 0) {
+        func_00027044(D_00026714);
+        D_00026714 = 0;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00003E9C);
 
@@ -1028,7 +1037,19 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000183B8);
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00004AB0);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00005580);
+void func_00005580(void) {
+    void **temp_v0;
+
+    temp_v0 = ((void **) ((paf::View *) (D_00031B30))->paf::View::FindWidget((char const*) (&D_000247D8)));
+    if (temp_v0 != NULL) {
+        if ((((s32) ((paf::PhHandler *) (temp_v0))->paf::PhHandler::IsTimerCB(1)) & 0xFF) == 0) {
+
+        } else {
+            ((paf::PhHandler *) (temp_v0))->paf::PhHandler::KillTimerCB(1);
+        }
+        ((paf::View *) (D_00031B30))->paf::View::PageClose((char const*) (&D_000247D8));
+    }
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00005608);
 
@@ -1144,7 +1165,18 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001B35C);
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001B4E8);
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000182F8);
+void func_000182F8(void *arg0) {
+    struct Unk_func_00004460_0 *temp_a0;
+    struct Unk_func_00004460_0 *temp_s0;
+
+    func_0001D298();
+    temp_a0 = M2C_FIELD(arg0, struct Unk_func_00004460_0 **, 4);
+    if (M2C_FIELD(M2C_FIELD(temp_a0, void **, 0), s32 (**)(struct Unk_func_00004460_0 *), 0x10)(temp_a0) == 0) {
+        temp_s0 = M2C_FIELD(arg0, struct Unk_func_00004460_0 **, 4);
+        func_00004460(temp_s0);
+        func_00020EB8(M2C_FIELD(temp_s0, s32 *, 0x10), temp_s0);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000073E8);
 #endif
