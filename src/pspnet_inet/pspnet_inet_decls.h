@@ -2155,16 +2155,16 @@ extern s32 D_0002C504;
 extern char D_0002C519[]; /* end of intoa static buf[sizeof(".xxx.xxx.xxx.xxx")] */
 extern SceNetInetHook D_0002C51C;
 extern s32 D_0002C520;
-#if FW_VERSION == 352
+#if FW_VERSION == 352 || FW_VERSION == 351
 extern s32 D_0002C524;
 #endif
-#if FW_VERSION == 352
+#if FW_VERSION == 352 || FW_VERSION == 351
 extern void *D_0002C528;
 #endif
-#if FW_VERSION == 352
+#if FW_VERSION == 352 || FW_VERSION == 351
 extern void *D_0002C52C;
 #endif
-#if FW_VERSION == 352
+#if FW_VERSION == 352 || FW_VERSION == 351
 extern s8 *D_0002C530;
 #endif
 extern s32 D_0002C534;
@@ -2200,13 +2200,13 @@ extern s32 D_0002C6A0;
 extern s32 D_0002C6A8;
 extern u8 D_0002CC50[]; /* pffasttimo_ch */
 extern u8 D_0002CC74[]; /* pfslowtimo_ch */
-#if FW_VERSION == 352
+#if FW_VERSION == 352 || FW_VERSION == 351
 extern void *D_0002CCA4;
 #endif
-#if FW_VERSION == 352
+#if FW_VERSION == 352 || FW_VERSION == 351
 extern s32 D_0002CCA8;
 #endif
-#if FW_VERSION == 352
+#if FW_VERSION == 352 || FW_VERSION == 351
 extern s32 D_0002CCAC;
 #endif
 extern struct { struct rttimer_queue *lh_first; } D_0002CCB4; /* rttimer_queue_head */
@@ -2752,16 +2752,16 @@ void sceNetFreeInternal(void *p);
 s32 sceNetGetSystemClockSec(void);
 s32 sceNetIfhandle_lib_5FB31C72(s32 *max_linkhdr, s32 *a1, s32 *a2, s32 *a3);
 s32 sceNetIfhandle_lib_62B20015(s32 max_linkhdr, s32 max_protohdr, s32 a2, s32 a3);
-#if FW_VERSION == 352
+#if FW_VERSION == 352 || FW_VERSION == 351
 void sceNetInetAddArp(s32 arg0, s32 arg1);
 #endif
 s32 sceNetInetBind(s32 s, const struct sockaddr *name, s32 namelen);
 s32 sceNetInetClose(s32 s);
 s32 sceNetInetCloseWithRST(s32 s);
-#if FW_VERSION == 352
+#if FW_VERSION == 352 || FW_VERSION == 351
 void sceNetInetDelArp(s32 arg0, s32 arg1);
 #endif
-#if FW_VERSION == 352
+#if FW_VERSION == 352 || FW_VERSION == 351
 void sceNetInetGetArpInfo(s32 arg0, s32 arg1);
 #endif
 s32 sceNetInetGetErrno(void);
