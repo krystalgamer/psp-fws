@@ -328,6 +328,8 @@ float_to_si (FLO_type arg_a)
 extern SFtype __make_fp (fp_class_type, unsigned int, int, USItype);
 #else
 #if FW_VERSION < 260
+
 INCLUDE_ASM("nonmatchings/music_plugin_df_to_si", func_00059128);
+
 #endif
 #endif
