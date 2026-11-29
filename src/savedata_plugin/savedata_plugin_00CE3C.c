@@ -1752,50 +1752,22 @@ void func_0000E6A0(s32 arg0, void **arg1, s32 arg2) {
     s32 temp_v0_3;
     s32 temp_v0_4;
 
-    func_000020A4((s32*) &sp0, 0);
-    temp_s0 = arg2 << 0x10;
-    M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32 *, s32), 0xAC)(arg1, (s32*) &sp0, temp_s0 | 1);
-    if (sp0 != NULL) {
-        temp_v0 = M2C_FIELD(sp0, s32 *, 4) - 1;
-        M2C_FIELD(sp0, s32 *, 4) = temp_v0;
-        if (temp_v0 > 0) {
-
-        } else {
-            M2C_FIELD(M2C_FIELD(sp0, void **, 0), M2C_UNK (**)(void *), 4)(sp0);
-        }
+    {
+        paf::SurfaceRCPtr<paf::Surface> tex((paf::Surface *) (0));
+        temp_s0 = arg2 << 0x10;
+        M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32 *, s32), 0xAC)(arg1, (s32*) &tex, temp_s0 | 1);
     }
-    _ZNK3paf4View10GetTextureEPKc((s32*) &sp0, arg0, "tex_broken_data");
-    M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32 *, s32), 0xAC)(arg1, (s32*) &sp0, temp_s0);
-    if (sp0 != NULL) {
-        temp_v0_2 = M2C_FIELD(sp0, s32 *, 4) - 1;
-        M2C_FIELD(sp0, s32 *, 4) = temp_v0_2;
-        if (temp_v0_2 > 0) {
-
-        } else {
-            M2C_FIELD(M2C_FIELD(sp0, void **, 0), M2C_UNK (**)(void *), 4)(sp0);
-        }
+    {
+        paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) (arg0))->paf::View::GetTexture((const char *) ("tex_broken_data"));
+        M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32 *, s32), 0xAC)(arg1, (s32*) &tex, temp_s0);
     }
-    _ZNK3paf4View10GetTextureEPKc((s32*) &sp0, arg0, "tex_broken_data_f");
-    M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32 *, s32), 0xAC)(arg1, (s32*) &sp0, temp_s0 | 7);
-    if (sp0 != NULL) {
-        temp_v0_3 = M2C_FIELD(sp0, s32 *, 4) - 1;
-        M2C_FIELD(sp0, s32 *, 4) = temp_v0_3;
-        if (temp_v0_3 > 0) {
-
-        } else {
-            M2C_FIELD(M2C_FIELD(sp0, void **, 0), M2C_UNK (**)(void *), 4)(sp0);
-        }
+    {
+        paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) (arg0))->paf::View::GetTexture((const char *) ("tex_broken_data_f"));
+        M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32 *, s32), 0xAC)(arg1, (s32*) &tex, temp_s0 | 7);
     }
-    _ZNK3paf4View10GetTextureEPKc((s32*) &sp0, arg0, "tex_broken_data_s");
-    M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32 *, s32), 0xAC)(arg1, (s32*) &sp0, temp_s0 | 0xE);
-    if (sp0 != NULL) {
-        temp_v0_4 = M2C_FIELD(sp0, s32 *, 4) - 1;
-        M2C_FIELD(sp0, s32 *, 4) = temp_v0_4;
-        if (temp_v0_4 > 0) {
-
-        } else {
-            M2C_FIELD(M2C_FIELD(sp0, void **, 0), M2C_UNK (**)(void *), 4)(sp0);
-        }
+    {
+        paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) (arg0))->paf::View::GetTexture((const char *) ("tex_broken_data_s"));
+        M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32 *, s32), 0xAC)(arg1, (s32*) &tex, temp_s0 | 0xE);
     }
 }
 #endif
@@ -1811,43 +1783,27 @@ void func_0000E6A0(s32 arg0, void **arg1, s32 arg2) {
     s32 temp_v0_3;
     s32 temp_v0_4;
 
-    func_000020A4((s32*) &sp0, 0);
-    temp_s2 = arg2 << 0x10;
-    M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32 *, s32), 0xA8)(arg1, (s32*) &sp0, temp_s2 | 1);
-    if ((sp0 == NULL) || (temp_v0 = M2C_FIELD(sp0, s32 *, 4) - 1, M2C_FIELD(sp0, s32 *, 4) = temp_v0, (temp_v0 > 0))) {
-
-    } else {
-        M2C_FIELD(M2C_FIELD(sp0, void **, 0), M2C_UNK (**)(void *), 4)(sp0);
+    {
+        paf::SurfaceRCPtr<paf::Surface> tex((paf::Surface *) (0));
+        temp_s2 = arg2 << 0x10;
+        M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32 *, s32), 0xA8)(arg1, (s32*) &tex, temp_s2 | 1);
     }
     M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32, M2C_UNK, M2C_UNK), 0x7C)(arg1, temp_s2, 0x19, 3);
-    _ZNK3paf4View10GetTextureEPKc((s32*) &sp0, arg0, D_000210EC);
-    M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32 *, s32), 0xA8)(arg1, (s32*) &sp0, temp_s2);
-    if ((sp0 == NULL) || (temp_v0_2 = M2C_FIELD(sp0, s32 *, 4) - 1, M2C_FIELD(sp0, s32 *, 4) = temp_v0_2, (temp_v0_2 > 0))) {
-
-    } else {
-        M2C_FIELD(M2C_FIELD(sp0, void **, 0), M2C_UNK (**)(void *), 4)(sp0);
+    {
+        paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) (arg0))->paf::View::GetTexture((const char *) (D_000210EC));
+        M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32 *, s32), 0xA8)(arg1, (s32*) &tex, temp_s2);
     }
     temp_s0 = temp_s2 | 7;
     M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32, M2C_UNK, M2C_UNK), 0x7C)(arg1, temp_s0, 0x19, 3);
-    _ZNK3paf4View10GetTextureEPKc((s32*) &sp0, arg0, D_000210FC);
-    M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32 *, s32), 0xA8)(arg1, (s32*) &sp0, temp_s0);
-    if ((sp0 == NULL) || (temp_v0_3 = M2C_FIELD(sp0, s32 *, 4) - 1, M2C_FIELD(sp0, s32 *, 4) = temp_v0_3, (temp_v0_3 > 0))) {
-
-    } else {
-        M2C_FIELD(M2C_FIELD(sp0, void **, 0), M2C_UNK (**)(void *), 4)(sp0);
+    {
+        paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) (arg0))->paf::View::GetTexture((const char *) (D_000210FC));
+        M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32 *, s32), 0xA8)(arg1, (s32*) &tex, temp_s0);
     }
     temp_s0_2 = temp_s2 | 0xE;
     M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32, M2C_UNK, M2C_UNK), 0x7C)(arg1, temp_s0_2, 0x19, 3);
-    _ZNK3paf4View10GetTextureEPKc((s32*) &sp0, arg0, D_00021110);
-    M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32 *, s32), 0xA8)(arg1, (s32*) &sp0, temp_s0_2);
-    if (sp0 != NULL) {
-        temp_v0_4 = M2C_FIELD(sp0, s32 *, 4) - 1;
-        M2C_FIELD(sp0, s32 *, 4) = temp_v0_4;
-        if (temp_v0_4 > 0) {
-
-        } else {
-            M2C_FIELD(M2C_FIELD(sp0, void **, 0), M2C_UNK (**)(void *), 4)(sp0);
-        }
+    {
+        paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) (arg0))->paf::View::GetTexture((const char *) (D_00021110));
+        M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32 *, s32), 0xA8)(arg1, (s32*) &tex, temp_s0_2);
     }
 }
 #endif
@@ -1883,43 +1839,27 @@ void func_0000E8B8(s32 arg0, void **arg1, s32 arg2) {
     s32 temp_v0_3;
     s32 temp_v0_4;
 
-    func_000020A4((s32*) &sp0, 0);
-    temp_s2 = arg2 << 0x10;
-    M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32 *, s32), 0xA8)(arg1, (s32*) &sp0, temp_s2 | 1);
-    if ((sp0 == NULL) || (temp_v0 = M2C_FIELD(sp0, s32 *, 4) - 1, M2C_FIELD(sp0, s32 *, 4) = temp_v0, (temp_v0 > 0))) {
-
-    } else {
-        M2C_FIELD(M2C_FIELD(sp0, void **, 0), M2C_UNK (**)(void *), 4)(sp0);
+    {
+        paf::SurfaceRCPtr<paf::Surface> tex((paf::Surface *) (0));
+        temp_s2 = arg2 << 0x10;
+        M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32 *, s32), 0xA8)(arg1, (s32*) &tex, temp_s2 | 1);
     }
     M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32, M2C_UNK, M2C_UNK), 0x7C)(arg1, temp_s2, 0x19, 3);
-    _ZNK3paf4View10GetTextureEPKc((s32*) &sp0, arg0, D_00021124);
-    M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32 *, s32), 0xA8)(arg1, (s32*) &sp0, temp_s2);
-    if ((sp0 == NULL) || (temp_v0_2 = M2C_FIELD(sp0, s32 *, 4) - 1, M2C_FIELD(sp0, s32 *, 4) = temp_v0_2, (temp_v0_2 > 0))) {
-
-    } else {
-        M2C_FIELD(M2C_FIELD(sp0, void **, 0), M2C_UNK (**)(void *), 4)(sp0);
+    {
+        paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) (arg0))->paf::View::GetTexture((const char *) (D_00021124));
+        M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32 *, s32), 0xA8)(arg1, (s32*) &tex, temp_s2);
     }
     temp_s0 = temp_s2 | 7;
     M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32, M2C_UNK, M2C_UNK), 0x7C)(arg1, temp_s0, 0x19, 3);
-    _ZNK3paf4View10GetTextureEPKc((s32*) &sp0, arg0, D_00021138);
-    M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32 *, s32), 0xA8)(arg1, (s32*) &sp0, temp_s0);
-    if ((sp0 == NULL) || (temp_v0_3 = M2C_FIELD(sp0, s32 *, 4) - 1, M2C_FIELD(sp0, s32 *, 4) = temp_v0_3, (temp_v0_3 > 0))) {
-
-    } else {
-        M2C_FIELD(M2C_FIELD(sp0, void **, 0), M2C_UNK (**)(void *), 4)(sp0);
+    {
+        paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) (arg0))->paf::View::GetTexture((const char *) (D_00021138));
+        M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32 *, s32), 0xA8)(arg1, (s32*) &tex, temp_s0);
     }
     temp_s0_2 = temp_s2 | 0xE;
     M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32, M2C_UNK, M2C_UNK), 0x7C)(arg1, temp_s0_2, 0x19, 3);
-    _ZNK3paf4View10GetTextureEPKc((s32*) &sp0, arg0, D_0002114C);
-    M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32 *, s32), 0xA8)(arg1, (s32*) &sp0, temp_s0_2);
-    if (sp0 != NULL) {
-        temp_v0_4 = M2C_FIELD(sp0, s32 *, 4) - 1;
-        M2C_FIELD(sp0, s32 *, 4) = temp_v0_4;
-        if (temp_v0_4 > 0) {
-
-        } else {
-            M2C_FIELD(M2C_FIELD(sp0, void **, 0), M2C_UNK (**)(void *), 4)(sp0);
-        }
+    {
+        paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) (arg0))->paf::View::GetTexture((const char *) (D_0002114C));
+        M2C_FIELD(*arg1, M2C_UNK (**)(void **, s32 *, s32), 0xA8)(arg1, (s32*) &tex, temp_s0_2);
     }
 }
 #endif
@@ -1967,50 +1907,22 @@ void func_00010664(s32 arg0, struct Unk_vt_func_00010664_arg1 **arg1, s32 arg2) 
     s32 temp_v0_3;
     s32 temp_v0_4;
 
-    func_000020A4((s32*) &sp0, 0);
-    temp_s0 = arg2 << 0x10;
-    (*arg1)->unkAC((void **) arg1, (s32*) &sp0, temp_s0 | 1);
-    if (sp0 != NULL) {
-        temp_v0 = M2C_FIELD(sp0, s32 *, 4) - 1;
-        M2C_FIELD(sp0, s32 *, 4) = temp_v0;
-        if (temp_v0 > 0) {
-
-        } else {
-            M2C_FIELD(M2C_FIELD(sp0, void **, 0), M2C_UNK (**)(void *), 4)(sp0);
-        }
+    {
+        paf::SurfaceRCPtr<paf::Surface> tex((paf::Surface *) (0));
+        temp_s0 = arg2 << 0x10;
+        (*arg1)->unkAC((void **) arg1, (s32*) &tex, temp_s0 | 1);
     }
-    _ZNK3paf4View10GetTextureEPKc((s32*) &sp0, arg0, "tex_broken_data");
-    (*arg1)->unkAC((void **) arg1, (s32*) &sp0, temp_s0);
-    if (sp0 != NULL) {
-        temp_v0_2 = M2C_FIELD(sp0, s32 *, 4) - 1;
-        M2C_FIELD(sp0, s32 *, 4) = temp_v0_2;
-        if (temp_v0_2 > 0) {
-
-        } else {
-            M2C_FIELD(M2C_FIELD(sp0, void **, 0), M2C_UNK (**)(void *), 4)(sp0);
-        }
+    {
+        paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) (arg0))->paf::View::GetTexture((const char *) ("tex_broken_data"));
+        (*arg1)->unkAC((void **) arg1, (s32*) &tex, temp_s0);
     }
-    _ZNK3paf4View10GetTextureEPKc((s32*) &sp0, arg0, "tex_broken_data_f");
-    (*arg1)->unkAC((void **) arg1, (s32*) &sp0, temp_s0 | 7);
-    if (sp0 != NULL) {
-        temp_v0_3 = M2C_FIELD(sp0, s32 *, 4) - 1;
-        M2C_FIELD(sp0, s32 *, 4) = temp_v0_3;
-        if (temp_v0_3 > 0) {
-
-        } else {
-            M2C_FIELD(M2C_FIELD(sp0, void **, 0), M2C_UNK (**)(void *), 4)(sp0);
-        }
+    {
+        paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) (arg0))->paf::View::GetTexture((const char *) ("tex_broken_data_f"));
+        (*arg1)->unkAC((void **) arg1, (s32*) &tex, temp_s0 | 7);
     }
-    _ZNK3paf4View10GetTextureEPKc((s32*) &sp0, arg0, "tex_broken_data_s");
-    (*arg1)->unkAC((void **) arg1, (s32*) &sp0, temp_s0 | 0xE);
-    if (sp0 != NULL) {
-        temp_v0_4 = M2C_FIELD(sp0, s32 *, 4) - 1;
-        M2C_FIELD(sp0, s32 *, 4) = temp_v0_4;
-        if (temp_v0_4 > 0) {
-
-        } else {
-            M2C_FIELD(M2C_FIELD(sp0, void **, 0), M2C_UNK (**)(void *), 4)(sp0);
-        }
+    {
+        paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) (arg0))->paf::View::GetTexture((const char *) ("tex_broken_data_s"));
+        (*arg1)->unkAC((void **) arg1, (s32*) &tex, temp_s0 | 0xE);
     }
 }
 #endif
@@ -2024,50 +1936,22 @@ void func_00010664(s32 arg0, struct Unk_vt_func_00010664_arg1 **arg1, s32 arg2) 
     s32 temp_v0_3;
     s32 temp_v0_4;
 
-    func_000020A4((s32*) &sp0, 0);
-    temp_s0 = arg2 << 0x10;
-    (*arg1)->unkAC(arg1, (s32*) &sp0, temp_s0 | 1);
-    if (sp0 != NULL) {
-        temp_v0 = sp0->unk4 - 1;
-        sp0->unk4 = temp_v0;
-        if (temp_v0 > 0) {
-
-        } else {
-            sp0->unk0->unk4(sp0);
-        }
+    {
+        paf::SurfaceRCPtr<paf::Surface> tex((paf::Surface *) (0));
+        temp_s0 = arg2 << 0x10;
+        (*arg1)->unkAC(arg1, (s32*) &tex, temp_s0 | 1);
     }
-    _ZNK3paf4View10GetTextureEPKc((s32*) &sp0, arg0, "tex_broken_data");
-    (*arg1)->unkAC(arg1, (s32*) &sp0, temp_s0);
-    if (sp0 != NULL) {
-        temp_v0_2 = sp0->unk4 - 1;
-        sp0->unk4 = temp_v0_2;
-        if (temp_v0_2 > 0) {
-
-        } else {
-            sp0->unk0->unk4(sp0);
-        }
+    {
+        paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) (arg0))->paf::View::GetTexture((const char *) ("tex_broken_data"));
+        (*arg1)->unkAC(arg1, (s32*) &tex, temp_s0);
     }
-    _ZNK3paf4View10GetTextureEPKc((s32*) &sp0, arg0, "tex_broken_data_f");
-    (*arg1)->unkAC(arg1, (s32*) &sp0, temp_s0 | 7);
-    if (sp0 != NULL) {
-        temp_v0_3 = sp0->unk4 - 1;
-        sp0->unk4 = temp_v0_3;
-        if (temp_v0_3 > 0) {
-
-        } else {
-            sp0->unk0->unk4(sp0);
-        }
+    {
+        paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) (arg0))->paf::View::GetTexture((const char *) ("tex_broken_data_f"));
+        (*arg1)->unkAC(arg1, (s32*) &tex, temp_s0 | 7);
     }
-    _ZNK3paf4View10GetTextureEPKc((s32*) &sp0, arg0, "tex_broken_data_s");
-    (*arg1)->unkAC(arg1, (s32*) &sp0, temp_s0 | 0xE);
-    if (sp0 != NULL) {
-        temp_v0_4 = sp0->unk4 - 1;
-        sp0->unk4 = temp_v0_4;
-        if (temp_v0_4 > 0) {
-
-        } else {
-            sp0->unk0->unk4(sp0);
-        }
+    {
+        paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) (arg0))->paf::View::GetTexture((const char *) ("tex_broken_data_s"));
+        (*arg1)->unkAC(arg1, (s32*) &tex, temp_s0 | 0xE);
     }
 }
 #endif

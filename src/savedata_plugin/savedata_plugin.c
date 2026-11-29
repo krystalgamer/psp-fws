@@ -838,7 +838,7 @@ void func_0000206C(s32 arg0, struct Unk_func_0000206C_1 *arg1) {
 }
 #endif
 
-void func_000020A4(s32 *arg0, s32 arg1) {
+void _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
     func_00002144();
 }

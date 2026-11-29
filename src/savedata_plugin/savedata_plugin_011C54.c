@@ -7,7 +7,7 @@
 void func_00011C54(struct Unk_func_00011C54_0 *arg0, s32 arg1, s32 arg2) {
     func_0000F1A0(arg0, arg1);
     arg0->unk0 = &D_00022718;
-    func_000020A4((s32*) ((u8 *)arg0 + 0x20), 0);
+    _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_((s32*) ((u8 *)arg0 + 0x20), 0);
     arg0->unk24 = arg2;
     arg0->unk1C = 0;
     func_00011ED4(arg0);
@@ -16,7 +16,7 @@ void func_00011C54(struct Unk_func_00011C54_0 *arg0, s32 arg1, s32 arg2) {
 void func_00011CAC(struct Unk_func_00011CAC_0 *arg0, s32 arg1, s32 arg2) {
     func_0000F1A0(arg0, arg1);
     arg0->unk0 = &D_00022718;
-    func_000020A4((s32*) ((u8 *)arg0 + 0x20), 0);
+    _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_((s32*) ((u8 *)arg0 + 0x20), 0);
     arg0->unk24 = arg2;
     arg0->unk1C = 0;
     func_00011ED4(arg0);
@@ -67,7 +67,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_0000F84C);
 void func_0000F86C(s32 arg0, s32 arg1, s32 arg2) {
     func_0000F1A0(arg0, arg1);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000226D8;
-    func_000020A4(arg0 + 0x20, 0);
+    _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_(arg0 + 0x20, 0);
     M2C_FIELD(arg0, s32 *, 0x24) = arg2;
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     func_00011ED4(arg0);
@@ -78,7 +78,7 @@ void func_0000F86C(s32 arg0, s32 arg1, s32 arg2) {
 void func_0000F86C(s32 arg0, s32 arg1, s32 arg2) {
     func_0000F1A0(arg0, arg1);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000212C0;
-    func_000020A4(arg0 + 0x24, 0);
+    _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_(arg0 + 0x24, 0);
     M2C_FIELD(arg0, s32 *, 0x28) = arg2;
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     func_00011ED4(arg0);
@@ -89,7 +89,7 @@ void func_0000F86C(s32 arg0, s32 arg1, s32 arg2) {
 void func_0000F8C4(s32 arg0, s32 arg1, s32 arg2) {
     func_0000F1A0(arg0, arg1);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000226D8;
-    func_000020A4(arg0 + 0x20, 0);
+    _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_(arg0 + 0x20, 0);
     M2C_FIELD(arg0, s32 *, 0x24) = arg2;
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     func_00011ED4(arg0);
@@ -100,7 +100,7 @@ void func_0000F8C4(s32 arg0, s32 arg1, s32 arg2) {
 void func_0000F8C4(s32 arg0, s32 arg1, s32 arg2) {
     func_0000F1A0(arg0, arg1);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000212C0;
-    func_000020A4(arg0 + 0x24, 0);
+    _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_(arg0 + 0x24, 0);
     M2C_FIELD(arg0, s32 *, 0x28) = arg2;
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     func_00011ED4(arg0);
