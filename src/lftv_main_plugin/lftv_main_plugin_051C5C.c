@@ -4,6 +4,8 @@
 #include "lftv_main_plugin_decls.h"
 
 #if FW_VERSION >= 282
+INCLUDE_ASM("nonmatchings/lftv_main_plugin_051C5C", func_00051BF4);
+
 void func_00051C5C(struct Unk_func_00051C5C_0 *arg0) {
     arg0->unk0 = &D_0005DAA0;
     arg0->unk2C = &D_0005DAD0;
