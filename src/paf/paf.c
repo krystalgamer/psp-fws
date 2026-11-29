@@ -3231,68 +3231,24 @@ INCLUDE_ASM("nonmatchings/paf", func_00015AAC);
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf", func_00015B98);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 200
+#else
 void func_00015B98(struct Unk_func_00015B98_0 *arg0, struct Unk_func_00015B98_1 *arg1, s32 arg2) {
     if (((u32) arg1->unk8 >> 8) & 0x80) {
 
     } else {
-        ((PSJSExec *) (arg2 + 0xF4))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_00015C30), (void*) (arg2), (void*) (arg0->unk1C), (void*) (0), (bool) 0);
-    }
-}
-#endif
-
-#if FW_VERSION == 100
-void func_00015B98(struct Unk_func_00015B98_0 *arg0, struct Unk_func_00015B98_1 *arg1, s32 arg2) {
-    if (((u32) arg1->unk8 >> 8) & 0x80) {
-
-    } else {
-        ((PSJSExec *) (arg2 + 0xF0))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_00015C30), (void*) (arg2), (void*) (arg0->unk1C), (void*) (0), (bool) 0);
-    }
-}
-#endif
-
-#if FW_VERSION == 282
-void func_00015B98(struct Unk_func_00015B98_0 *arg0, struct Unk_func_00015B98_1 *arg1, s32 arg2) {
-    if (((u32) arg1->unk8 >> 8) & 0x80) {
-
-    } else {
-        ((PSJSExec *) (arg2 + 0xF8))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_00015C30), (void*) (arg2), (void*) (arg0->unk1C), (void*) (0), (bool) 0);
+        ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4 + LAYOUT_282_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_00015C30), (void*) (arg2), (void*) (arg0->unk1C), (void*) (0), (bool) 0);
     }
 }
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf", func_00015BE4);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 200
+#else
 void func_00015BE4(struct Unk_func_00015BE4_0 *arg0, struct Unk_func_00015BE4_1 *arg1, s32 arg2) {
     if (((u32) arg1->unk8 >> 8) & 0x80) {
 
     } else {
-        ((PSJSExec *) (arg2 + 0xF4))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_00015D28), (void*) (arg2), (void*) (arg0->unk1C), (void*) (0), (bool) 0);
-    }
-}
-#endif
-
-#if FW_VERSION == 100
-void func_00015BE4(struct Unk_func_00015BE4_0 *arg0, struct Unk_func_00015BE4_1 *arg1, s32 arg2) {
-    if (((u32) arg1->unk8 >> 8) & 0x80) {
-
-    } else {
-        ((PSJSExec *) (arg2 + 0xF0))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_00015D28), (void*) (arg2), (void*) (arg0->unk1C), (void*) (0), (bool) 0);
-    }
-}
-#endif
-
-#if FW_VERSION == 282
-void func_00015BE4(struct Unk_func_00015BE4_0 *arg0, struct Unk_func_00015BE4_1 *arg1, s32 arg2) {
-    if (((u32) arg1->unk8 >> 8) & 0x80) {
-
-    } else {
-        ((PSJSExec *) (arg2 + 0xF8))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_00015D28), (void*) (arg2), (void*) (arg0->unk1C), (void*) (0), (bool) 0);
+        ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4 + LAYOUT_282_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_00015D28), (void*) (arg2), (void*) (arg0->unk1C), (void*) (0), (bool) 0);
     }
 }
 #endif

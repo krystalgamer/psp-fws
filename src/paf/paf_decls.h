@@ -679,6 +679,41 @@ struct D_001E0ECC_s {
     volatile s32 unkA820;
 };
 
+/* class layouts: fields moved by 4 bytes from FW 150 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 150
+#define LAYOUT_150_P4 (4)
+#else
+#define LAYOUT_150_P4 0
+#endif
+
+/* class layouts: fields moved by 8 bytes from FW 150 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 150
+#define LAYOUT_150_P8 (8)
+#else
+#define LAYOUT_150_P8 0
+#endif
+
+/* class layouts: fields moved by -16 bytes from FW 282 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 282
+#define LAYOUT_282_M16 (-16)
+#else
+#define LAYOUT_282_M16 0
+#endif
+
+/* class layouts: fields moved by 4 bytes from FW 282 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 282
+#define LAYOUT_282_P4 (4)
+#else
+#define LAYOUT_282_P4 0
+#endif
+
+/* class layouts: fields moved by 8 bytes from FW 282 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 282
+#define LAYOUT_282_P8 (8)
+#else
+#define LAYOUT_282_P8 0
+#endif
+
 struct Unk_D_001A4E1C {
     u8 pad0[0x98];
     s32 unk98;

@@ -91,19 +91,11 @@ Class_0012EA98::~Class_0012EA98() {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 280
-s32 func_0008A898(void *arg0) {
-    return M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1E8), void **, 0x1C), s32 *, 0x148);
-}
-#endif
-
-#if FW_VERSION == 100
-s32 func_0008A898(void *arg0) {
-    return M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1E8), void **, 0x1C), s32 *, 0x144);
-}
-#endif
-
 #if FW_VERSION < 280
+s32 func_0008A898(void *arg0) {
+    return M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1E8), void **, 0x1C), s32 *, (0x144 + LAYOUT_150_P4));
+}
+
 void func_0008A8A8(void *arg0) {
     func_000CEE18(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1E8), s32 *, 0x1C));
 }
