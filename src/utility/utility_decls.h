@@ -231,6 +231,7 @@ s32 func_000041EC(void);
 s32 func_000043D8(s32, s32, s32);
 s32 func_000044D4(s32, s32, s32);
 s32 func_000046B8(s32);
+s32 func_0000470C(s32);
 s32 func_000048D4(s32, s32, s32);
 void func_00004928(void);
 s32 func_00004A80(s32, s32, s32, s32);
@@ -247,6 +248,7 @@ void func_000053DC(s32 arg0);
 void func_000054B0(void);
 s32 func_000054BC(void);
 s32 func_0000553C(s32);
+s32 func_00005590(s32);
 void func_000057AC(void);
 #if FW_VERSION == 352
 s32 func_000058DC(u32 arg0);

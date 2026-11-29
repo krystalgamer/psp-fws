@@ -3141,7 +3141,20 @@ void sceUtilityGetNetParamLatestID(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/utility", func_00004110);
 
-INCLUDE_ASM("nonmatchings/utility", func_00004174);
+s32 func_00004174(struct Unk_func_00005054_0 *arg0) {
+    s32 temp_v0;
+    s32 var_s0;
+
+    temp_v0 = func_00005230();
+    var_s0 = temp_v0;
+    if (temp_v0 >= 0) {
+        var_s0 = func_0000470C(arg0->unk0);
+    }
+    func_0000532C();
+    func_000052B0();
+    arg0->unk4 = var_s0;
+    return var_s0;
+}
 
 s32 func_000041CC(void *arg0) {
     s32 temp_v0;
@@ -3260,7 +3273,20 @@ s32 func_00004F98(void *arg0) {
 #endif
 
 #if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/utility", func_00004FFC);
+s32 func_00004FFC(struct Unk_func_00005054_0 *arg0) {
+    s32 temp_v0;
+    s32 var_s0;
+
+    temp_v0 = func_000060B4();
+    var_s0 = temp_v0;
+    if (temp_v0 >= 0) {
+        var_s0 = func_00005590(arg0->unk0);
+    }
+    func_000061C0();
+    func_0000613C();
+    arg0->unk4 = var_s0;
+    return var_s0;
+}
 
 s32 func_00005054(struct Unk_func_00005054_0 *arg0) {
     s32 temp_v0;
