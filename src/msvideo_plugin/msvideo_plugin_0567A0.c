@@ -1362,7 +1362,18 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_000202E8);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_000206C8);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_00020700);
+s32 func_00020700(struct Unk_func_00008CB4_0 *arg0) {
+    struct Unk_func_00008CB4_temp_v1 *temp_v1;
+
+    temp_v1 = arg0->unk24;
+    if (temp_v1 != NULL) {
+        arg0->unk2C = (s32) temp_v1->unk474;
+    }
+    arg0->unk24 = NULL;
+    arg0->unk28 = 0;
+    arg0->unk34 = 0;
+    return 1;
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_00020724);
 

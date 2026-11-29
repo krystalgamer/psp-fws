@@ -907,7 +907,24 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_000013B8);
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00001400);
 #endif
 
-#if FW_VERSION < 300
+#if FW_VERSION >= 280 && FW_VERSION < 300
+void func_00001444(struct Unk_func_00006D98_0 *arg0) {
+    s32 temp_v0;
+    s32 temp_v1;
+
+    temp_v1 = arg0->unk4;
+    if (temp_v1 != 0) {
+        temp_v0 = arg0->unkC;
+        if (temp_v0 == 0) {
+
+        } else {
+            ((paf::View *) (temp_v1))->paf::View::PageOpen((void*) (temp_v0), 0, 0);
+        }
+    }
+}
+#endif
+
+#if FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00001444);
 #endif
 
@@ -1934,7 +1951,9 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_000139BC);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin", D_0009FFC8);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin", func_000139F8);
+void func_000139F8(struct Unk_func_000078C8_0 *arg0) {
+    vsh::OptionMenu::Close((paf::View*) (arg0->unk4), (char const*) (arg0->unk8), (char const*) (0));
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00013A1C);
 
@@ -2224,7 +2243,16 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00017250);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_000172D8);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin", func_0001735C);
+s32 func_0001735C(void) {
+    s32 sp0;
+    s32 var_v1;
+
+    var_v1 = 0;
+    if (sceIoDevctl(&D_000A06BC, 0x02125802, NULL, 0U, &sp0, 4U) == 0) {
+        var_v1 = (sp0 == 0x11) | (sp0 == 0x41);
+    }
+    return var_v1;
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_000173B8);
 
