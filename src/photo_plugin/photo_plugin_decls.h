@@ -237,6 +237,48 @@ public:
 };
 #endif
 
+/* class layouts: fields moved by -12 bytes from FW 150 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 150
+#define LAYOUT_150_M12 (-12)
+#else
+#define LAYOUT_150_M12 0
+#endif
+
+/* class layouts: fields moved by -20 bytes from FW 150 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 150
+#define LAYOUT_150_M20 (-20)
+#else
+#define LAYOUT_150_M20 0
+#endif
+
+/* class layouts: fields moved by -4 bytes from FW 150 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 150
+#define LAYOUT_150_M4 (-4)
+#else
+#define LAYOUT_150_M4 0
+#endif
+
+/* class layouts: fields moved by -8 bytes from FW 150 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 150
+#define LAYOUT_150_M8 (-8)
+#else
+#define LAYOUT_150_M8 0
+#endif
+
+/* class layouts: fields moved by 4 bytes from FW 150 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 150
+#define LAYOUT_150_P4 (4)
+#else
+#define LAYOUT_150_P4 0
+#endif
+
+/* class layouts: fields moved by -8 bytes from FW 250 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 250
+#define LAYOUT_250_M8 (-8)
+#else
+#define LAYOUT_250_M8 0
+#endif
+
 struct Unk_D_00031B40 {
     u8 pad0[0x4];
     s32 unk4;

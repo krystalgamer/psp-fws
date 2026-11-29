@@ -1692,120 +1692,57 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00008EF8);
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00008A5C);
-#endif
 
-#if FW_VERSION == 250
 void func_00008CD0(s32 **arg0) {
     s32 *temp_v1_2;
     s32 temp_v0;
     s32 temp_v0_2;
     s32 temp_v1;
 
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0x30);
+    temp_v1 = M2C_FIELD(arg0, s32 *, (0x38 + LAYOUT_250_M8));
     M2C_FIELD(arg0, s32 **, 0) = &D_0002EFC8;
     if (temp_v1 != 0) {
         operator delete[]((void *) (temp_v1));
-        M2C_FIELD(arg0, s32 *, 0x30) = 0;
+        M2C_FIELD(arg0, s32 *, (0x38 + LAYOUT_250_M8)) = 0;
     }
-    temp_v1_2 = M2C_FIELD(arg0, s32 **, 0x34);
+    temp_v1_2 = M2C_FIELD(arg0, s32 **, (0x3C + LAYOUT_250_M8));
     if (temp_v1_2 != NULL) {
         temp_v0 = *temp_v1_2;
         if (temp_v0 != 0) {
             operator delete[]((void *) (temp_v0));
         }
-        temp_v0_2 = M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x34), s32 *, 4);
+        temp_v0_2 = M2C_FIELD(M2C_FIELD(arg0, s32 **, (0x3C + LAYOUT_250_M8)), s32 *, 4);
         if (temp_v0_2 != 0) {
             operator delete[]((void *) (temp_v0_2));
         }
-        operator delete((void *) ((s32) M2C_FIELD(arg0, s32 **, 0x34)));
+        operator delete((void *) ((s32) M2C_FIELD(arg0, s32 **, (0x3C + LAYOUT_250_M8))));
     }
     _ZN14Class_0002F120D2Ev(arg0);
 }
-#endif
 
-#if FW_VERSION == 201
-void func_00008CD0(s32 **arg0) {
-    s32 *temp_v1_2;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 temp_v1;
-
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0x38);
-    M2C_FIELD(arg0, s32 **, 0) = &D_0002EFC8;
-    if (temp_v1 != 0) {
-        operator delete[]((void *) (temp_v1));
-        M2C_FIELD(arg0, s32 *, 0x38) = 0;
-    }
-    temp_v1_2 = M2C_FIELD(arg0, s32 **, 0x3C);
-    if (temp_v1_2 != NULL) {
-        temp_v0 = *temp_v1_2;
-        if (temp_v0 != 0) {
-            operator delete[]((void *) (temp_v0));
-        }
-        temp_v0_2 = M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x3C), s32 *, 4);
-        if (temp_v0_2 != 0) {
-            operator delete[]((void *) (temp_v0_2));
-        }
-        operator delete((void *) ((s32) M2C_FIELD(arg0, s32 **, 0x3C)));
-    }
-    _ZN14Class_0002F120D2Ev(arg0);
-}
-#endif
-
-#if FW_VERSION == 250
 void func_00008D6C(s32 **arg0) {
     s32 *temp_v1_2;
     s32 temp_v0;
     s32 temp_v0_2;
     s32 temp_v1;
 
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0x30);
+    temp_v1 = M2C_FIELD(arg0, s32 *, (0x38 + LAYOUT_250_M8));
     M2C_FIELD(arg0, s32 **, 0) = &D_0002EFC8;
     if (temp_v1 != 0) {
         operator delete[]((void *) (temp_v1));
-        M2C_FIELD(arg0, s32 *, 0x30) = 0;
+        M2C_FIELD(arg0, s32 *, (0x38 + LAYOUT_250_M8)) = 0;
     }
-    temp_v1_2 = M2C_FIELD(arg0, s32 **, 0x34);
+    temp_v1_2 = M2C_FIELD(arg0, s32 **, (0x3C + LAYOUT_250_M8));
     if (temp_v1_2 != NULL) {
         temp_v0 = *temp_v1_2;
         if (temp_v0 != 0) {
             operator delete[]((void *) (temp_v0));
         }
-        temp_v0_2 = M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x34), s32 *, 4);
+        temp_v0_2 = M2C_FIELD(M2C_FIELD(arg0, s32 **, (0x3C + LAYOUT_250_M8)), s32 *, 4);
         if (temp_v0_2 != 0) {
             operator delete[]((void *) (temp_v0_2));
         }
-        operator delete((void *) ((s32) M2C_FIELD(arg0, s32 **, 0x34)));
-    }
-    _ZN14Class_0002F120D2Ev(arg0);
-    operator delete((void *) ((s32) arg0));
-}
-#endif
-
-#if FW_VERSION == 201
-void func_00008D6C(s32 **arg0) {
-    s32 *temp_v1_2;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 temp_v1;
-
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0x38);
-    M2C_FIELD(arg0, s32 **, 0) = &D_0002EFC8;
-    if (temp_v1 != 0) {
-        operator delete[]((void *) (temp_v1));
-        M2C_FIELD(arg0, s32 *, 0x38) = 0;
-    }
-    temp_v1_2 = M2C_FIELD(arg0, s32 **, 0x3C);
-    if (temp_v1_2 != NULL) {
-        temp_v0 = *temp_v1_2;
-        if (temp_v0 != 0) {
-            operator delete[]((void *) (temp_v0));
-        }
-        temp_v0_2 = M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x3C), s32 *, 4);
-        if (temp_v0_2 != 0) {
-            operator delete[]((void *) (temp_v0_2));
-        }
-        operator delete((void *) ((s32) M2C_FIELD(arg0, s32 **, 0x3C)));
+        operator delete((void *) ((s32) M2C_FIELD(arg0, s32 **, (0x3C + LAYOUT_250_M8))));
     }
     _ZN14Class_0002F120D2Ev(arg0);
     operator delete((void *) ((s32) arg0));
