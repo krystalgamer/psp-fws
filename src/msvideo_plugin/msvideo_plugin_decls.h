@@ -37,6 +37,17 @@ public:
     int KillTimerCB(int);
 };
 }
+class vec4;
+namespace paf {
+class PhSRender {
+public:
+    int GetStyle(int, bool&) const;
+    int GetStyle(int, int&) const;
+    int GetStyle(int, vec4&) const;
+    int SetStyle(int, int);
+    int SetStyle(int, vec4 const&);
+};
+}
 #endif
 
 #ifdef __cplusplus
@@ -2116,6 +2127,7 @@ typedef struct Class_00065968 Class_00065968;
 typedef struct MessageDialog MessageDialog;
 typedef struct PhApplication PhApplication;
 typedef struct PhHandler PhHandler;
+typedef struct PhSRender PhSRender;
 struct Class_00061BA0 {
     void *vptr;
 };
@@ -2147,6 +2159,9 @@ struct PhApplication {
     void *vptr;
 };
 struct PhHandler {
+    void *vptr;
+};
+struct PhSRender {
     void *vptr;
 };
 #endif
@@ -2285,17 +2300,12 @@ M2C_UNK _ZN3paf7Surface6UnlockEv(void *);
 M2C_UNK _ZN3paf8PhButtonD2Ev(M2C_UNK **);
 s32 _ZN3paf8PhWidget9FindChildEPKci(s32, M2C_UNK *, M2C_UNK);
 M2C_UNK _ZN3paf8PhWidgetD2Ev(M2C_UNK **);
-M2C_UNK _ZN3paf9PhSRender8SetStyleEiRK4vec4(s32);
 M2C_UNK _ZN3paf9PhSRender8SetStyleEif(s32);
-M2C_UNK _ZN3paf9PhSRender8SetStyleEii(s32);
 s32 _ZN3vsh14GetString_BackE6Locale(M2C_UNK);
 s32 _ZN3vsh15GetString_EnterE6Locale(M2C_UNK);
 M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
 M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);
-M2C_UNK _ZNK3paf9PhSRender8GetStyleEiR4vec4(s32);
-M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRb(s32);
 M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRf(s32);
-M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRi(s32);
 M2C_UNK func_00000000(...);
 s32 func_000004F8(void);
 s32 func_00000AD0(void);
@@ -2987,19 +2997,19 @@ void func_0001C428(s32 **arg0);
 void func_0001C450(void *arg0);
 void func_0001C46C(s32 **arg0);
 void func_0001C4A0(void *arg0, s32 arg1);
-void func_0001C4C8(s32 arg0);
+void func_0001C4C8(s32 arg0, s32 arg1, s32 arg2);
 void func_0001C4E4(s32 arg0);
-void func_0001C500(s32 arg0);
+void func_0001C500(s32 arg0, s32 arg1, s32 arg2);
 void func_0001C640(void **arg0);
 void func_0001C664(void **arg0);
 void func_0001C688(void **arg0);
 void func_0001C6D0(void **arg0);
 void func_0001C6F4(void **arg0);
 void func_0001C718(void **arg0);
-void func_0001C73C(s32 arg0);
-void func_0001C758(s32 arg0);
+void func_0001C73C(s32 arg0, s32 arg1, s32 arg2);
+void func_0001C758(s32 arg0, s32 arg1, s32 arg2);
 void func_0001C774(s32 arg0);
-void func_0001C790(s32 arg0);
+void func_0001C790(s32 arg0, s32 arg1, s32 arg2);
 void func_0001C8AC(void);
 s32 func_0001C8B4(void);
 s32 func_0001C8BC(void);
@@ -3067,9 +3077,9 @@ void func_00020844(s32 **arg0);
 s32 func_000208B4(void);
 s32 func_000208C0(s32);
 void func_0002098C(struct Unk_func_0002098C_0 *arg0, s32 arg1);
-void func_000209B4(s32 arg0);
+void func_000209B4(s32 arg0, s32 arg1, s32 arg2);
 void func_000209D0(s32 arg0);
-void func_000209EC(s32 arg0);
+void func_000209EC(s32 arg0, s32 arg1, s32 arg2);
 s32 func_00020A6C(s32);
 s32 func_00020AF4(void *arg0, s32 arg1);
 void func_00020B2C(struct Unk_vt_func_00020B2C_arg0 **arg0);
@@ -3081,10 +3091,10 @@ void func_00020B74(struct Unk_vt_func_00020B74_arg0 **arg0);
 void func_00020BBC(struct Unk_vt_func_00020BBC_arg0 **arg0);
 void func_00020BE0(struct Unk_vt_func_00020BE0_arg0 **arg0);
 void func_00020C04(struct Unk_vt_func_00020C04_arg0 **arg0);
-void func_00020C28(s32 arg0);
-void func_00020C44(s32 arg0);
+void func_00020C28(s32 arg0, s32 arg1, s32 arg2);
+void func_00020C44(s32 arg0, s32 arg1, s32 arg2);
 void func_00020C60(s32 arg0);
-void func_00020C7C(s32 arg0);
+void func_00020C7C(s32 arg0, s32 arg1, s32 arg2);
 s32 func_00020D98(void);
 s32 func_00020DA0(void);
 s32 func_00020DA8(void);
