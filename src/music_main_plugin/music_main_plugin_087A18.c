@@ -66,20 +66,7 @@ void func_00087D74(s32 **arg0, s32 arg1, s32 arg2) {
     *arg0 = &D_000A2150;
 }
 
-void func_00087DA4(s32 **arg0) {
-    *arg0 = &D_000A2150;
-    _ZN14Class_000A2078D2Ev(arg0);
-}
-
-void func_00087DCC(s32 **arg0) {
-    *arg0 = &D_000A2150;
-    _ZN14Class_000A2078D2Ev(arg0);
-}
-
-void func_00087DF4(s32 **arg0) {
-    *arg0 = &D_000A2150;
-    _ZN14Class_000A2078D2Ev(arg0);
-    operator delete((void *) (arg0));
+Class_000A2150::~Class_000A2150() {
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_087A18", func_00087E2C);
