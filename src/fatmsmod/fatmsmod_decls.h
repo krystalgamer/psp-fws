@@ -652,6 +652,9 @@ char *func_000079F8(const char *s, s32 c);
 char *func_00007A20(char *dst, const char *src);
 s32 func_00007A5C(const char *s1, const char *s2);
 char *func_00007AB4(char *dst, const char *src, u32 n);
+#if FW_VERSION == 271
+s32 func_00007AE0(void);
+#endif
 void func_00007AEC(void);
 s32 func_00007BB0(s32 arg0);
 u32 func_00007BD4(u32 sector);
@@ -779,10 +782,16 @@ s32 func_000144A8(const char *fmt, ...);
 SceUID func_000144B0(SceUID partitionid, SceSize size, s32 unk, const char *name);
 s32 func_000144B4(SceUID mbx, void *msg);
 void *func_000144C0(SceUID heapid, SceSize size);
+#if FW_VERSION == 271
+s32 func_000144CC(s32, s32, s32, s32, s32);
+#endif
 s32 func_000144D8(s32, s32, s32, s32, s32);
 SceUID func_00014508(const char *name, s32 attr, s32 bits, void *opt);
 s32 func_00014520(SceUID evf, u32 bits, u32 wait, u32 *outBits, u32 *timeout);
 s32 func_00014538(SceUID mbx, void *msg);
+#if FW_VERSION == 271
+s32 func_000146E0(s32, s32, s32, s32, s32);
+#endif
 s32 func_000146EC(s32, s32, s32, s32, s32);
 void func_000149D4(void);
 void func_000149E0(void);
@@ -828,6 +837,12 @@ s32 func_0002214C(s32 arg0);
 s8 func_00022338(s8 arg0);
 s32 func_0002233C(s32 arg0);
 s8 func_00022344(s8 arg0);
+#if FW_VERSION == 271
+void func_00023368(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+#endif
+#if FW_VERSION == 271
+void func_00023384(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+#endif
 void *get_heap(SceUID *heap, SceSize size);
 void memset(void *s, s32 c, SceSize n);
 s32 module_start(void);

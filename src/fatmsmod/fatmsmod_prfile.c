@@ -2946,13 +2946,25 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00015884);
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_000158BC);
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00023368);
+#endif
 
+#if FW_VERSION == 271
+void func_00023368(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    func_000144CC(arg0, arg1, arg2, arg3, arg5);
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00023384);
 #endif
 
 #if FW_VERSION == 271
+void func_00023384(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    func_000146E0(arg0, arg1, arg2, arg3, arg5);
+}
+
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00007684);
 
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_000076CC);
