@@ -51,6 +51,22 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV14Class_000481D0 is data (vptr = label - 8 + 8) */
+class Class_000481D0 {
+public:
+    virtual ~Class_000481D0();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00062180 is data (vptr = label - 8 + 8) */
+class Class_00062180 {
+public:
+    virtual ~Class_00062180();
+};
+#endif
+
+#ifdef __cplusplus
 /* dtor still asm/m2c (not trivial) */
 class Class_00062640 {
 public:
@@ -2116,8 +2132,10 @@ struct Unk_vt_func_0002C770_temp_a0 {
 typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
+typedef struct Class_000481D0 Class_000481D0;
 typedef struct Class_00061BA0 Class_00061BA0;
 typedef struct Class_00061CC8 Class_00061CC8;
+typedef struct Class_00062180 Class_00062180;
 typedef struct Class_00062640 Class_00062640;
 typedef struct Class_00063F60 Class_00063F60;
 typedef struct Class_00064420 Class_00064420;
@@ -2128,10 +2146,16 @@ typedef struct MessageDialog MessageDialog;
 typedef struct PhApplication PhApplication;
 typedef struct PhHandler PhHandler;
 typedef struct PhSRender PhSRender;
+struct Class_000481D0 {
+    void *vptr;
+};
 struct Class_00061BA0 {
     void *vptr;
 };
 struct Class_00061CC8 {
+    void *vptr;
+};
+struct Class_00062180 {
     void *vptr;
 };
 struct Class_00062640 {
@@ -2275,12 +2299,18 @@ extern s32 func_000064B0;
 M2C_UNK InputDevice_PspHprm_Unlock(...);
 M2C_UNK InputDevice_PspPad_Unlock(...);
 M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK *);
+void _ZN14Class_000481D0D0Ev(s32 **arg0);
+void _ZN14Class_000481D0D1Ev(s32 **arg0);
+void _ZN14Class_000481D0D2Ev(s32 **arg0);
 void _ZN14Class_00061BA0D0Ev(s32 **arg0);
 void _ZN14Class_00061BA0D1Ev(s32 **arg0);
 void _ZN14Class_00061BA0D2Ev(M2C_UNK **arg0);
 void _ZN14Class_00061CC8D0Ev(s32 **arg0);
 void _ZN14Class_00061CC8D1Ev(s32 **arg0);
 void _ZN14Class_00061CC8D2Ev(M2C_UNK **arg0);
+void _ZN14Class_00062180D0Ev(s32 **arg0);
+void _ZN14Class_00062180D1Ev(struct Unk_func_00009554_0 *arg0);
+void _ZN14Class_00062180D2Ev(void *arg0);
 s32 _ZN14Class_00062640D2Ev(s32);
 void _ZN14Class_00063F60D1Ev(M2C_UNK **arg0);
 void _ZN14Class_00063F60D2Ev(M2C_UNK **arg0);
