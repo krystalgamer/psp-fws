@@ -6,6 +6,7 @@
 
 extern s32 D_00003060;
 extern s32 D_000101E0[];
+extern s32 D_000101E4;
 
 void LoadExecForKernel_6D8D3A3A(s32 arg0, s32 arg1);
 s32 LoadExecForUser_2AC9954B(s32);
