@@ -1173,6 +1173,7 @@ public:
 /* dtor still asm/m2c (not trivial) */
 class Class_000A08B8 {
 public:
+    Class_000A08B8();
     virtual ~Class_000A08B8();
 };
 #endif
@@ -1352,6 +1353,8 @@ public:
     s32 unk10;
     u8 pad14[0x30];
     s32 unk44;
+    Class_000A1EF8(s32 arg1);
+    Class_000A1EF8();
     virtual ~Class_000A1EF8();
 };
 #endif
@@ -6541,6 +6544,7 @@ void _ZN14Class_000A04F0D1Ev(M2C_UNK **arg0);
 s32 _ZN14Class_000A04F0D2Ev(void);
 void _ZN14Class_000A0870D0Ev(M2C_UNK **arg0);
 void _ZN14Class_000A0870D1Ev(M2C_UNK **arg0);
+s32 _ZN14Class_000A08B8C2Ev(void);
 void _ZN14Class_000A08B8D0Ev(s32 **arg0);
 void _ZN14Class_000A08B8D1Ev(s32 **arg0);
 s32 _ZN14Class_000A08B8D2Ev(s32);
@@ -6589,6 +6593,10 @@ s32 _ZN14Class_000A1E50C2Ev(void);
 void _ZN14Class_000A1E50D0Ev(M2C_UNK **arg0);
 void _ZN14Class_000A1E50D1Ev(M2C_UNK **arg0);
 s32 _ZN14Class_000A1E50D2Ev(s32);
+void _ZN14Class_000A1EF8C1Ei(struct Unk_func_00081DE4_0 *arg0, s32 arg1);
+void _ZN14Class_000A1EF8C1Ev(struct Unk_func_00081DAC_0 *arg0);
+void _ZN14Class_000A1EF8C2Ei(struct Unk_func_00081DC8_0 *arg0, s32 arg1);
+void _ZN14Class_000A1EF8C2Ev(struct Unk_func_00081D90_0 *arg0);
 void _ZN14Class_000A1EF8D0Ev(M2C_UNK **arg0);
 void _ZN14Class_000A1EF8D1Ev(M2C_UNK **arg0);
 void _ZN14Class_000A1EF8D2Ev(M2C_UNK **arg0);
