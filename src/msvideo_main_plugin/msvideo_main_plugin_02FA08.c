@@ -320,8 +320,8 @@ void _ZN14Class_000B2390D1Ev(void *arg0) {
     func_00035350((s32) arg0);
     func_00033E94((s32) arg0);
     func_0003E5C8((s32) (arg0 + 0x6A0));
-    func_00074998(arg0 + 0x1C);
-    func_00074998(arg0 + 8);
+    _ZN14Class_000B48E0D1Ev(arg0 + 0x1C);
+    _ZN14Class_000B48E0D1Ev(arg0 + 8);
 }
 #endif
 
@@ -347,8 +347,8 @@ void _ZN14Class_000B2390D0Ev(void *arg0) {
     func_00035350((s32) arg0);
     func_00033E94((s32) arg0);
     func_0003E5C8((s32) (arg0 + 0x6A0));
-    func_00074998(arg0 + 0x1C);
-    func_00074998(arg0 + 8);
+    _ZN14Class_000B48E0D1Ev(arg0 + 0x1C);
+    _ZN14Class_000B48E0D1Ev(arg0 + 8);
     operator delete((void *) ((s32) arg0));
 }
 #endif
@@ -366,8 +366,8 @@ void _ZN14Class_000B2390D0Ev(void *arg0) {
     sce_paf_private_free(M2C_FIELD(arg0, s32 *, 0x588));
     func_00033E94((s32) arg0);
     func_0003E5C8((s32) (arg0 + 0x598));
-    func_00074998(arg0 + 0x1C);
-    func_00074998(arg0 + 8);
+    _ZN14Class_000B48E0D1Ev(arg0 + 0x1C);
+    _ZN14Class_000B48E0D1Ev(arg0 + 8);
     operator delete((void *) ((s32) arg0));
 }
 #endif
