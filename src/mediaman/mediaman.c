@@ -170,8 +170,41 @@ INCLUDE_ASM("nonmatchings/mediaman", func_000007C4);
 INCLUDE_ASM("nonmatchings/mediaman", func_000008B4);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/mediaman", func_00000A00);
+#endif
+
+#if FW_VERSION == 103
+s32 func_00000A00(void) {
+    s32 var_v1;
+
+    if (func_00001980() != 3) {
+        if (sceUmdIsUMD() != 0) {
+            func_0000198C(1);
+            sceKernelClearEventFlag(D_00002B90, -0x11U);
+            sceKernelPollSema(D_00002D70, 1);
+            sceKernelSetEventFlag(D_00002B90, 0x10U);
+            sceKernelSignalSema(D_00002D70, 1);
+            var_v1 = 0x10;
+        } else {
+            func_0000198C(0);
+            sceKernelClearEventFlag(D_00002B90, -0x21U);
+            sceKernelPollSema(D_00002D70, 1);
+            sceKernelSetEventFlag(D_00002B90, 0x20U);
+            do {
+
+            } while (sceUmdNegateLeptonWakeup() != 0);
+            sceKernelSignalSema(D_00002D70, 1);
+            var_v1 = 0x20;
+        }
+        D_00002AE0 = var_v1;
+    } else if (sceUmdIsUMD() == 0) {
+        do {
+
+        } while (sceUmdNegateLeptonWakeup() != 0);
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -312,11 +345,29 @@ s32 sceUmdGetAssignedFlag(void) {
 INCLUDE_ASM("nonmatchings/mediaman", func_000016E0);
 
 INCLUDE_ASM("nonmatchings/mediaman", func_00001758);
+#endif
 
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/mediaman", func_00001980);
+#endif
 
+#if FW_VERSION == 103
+s32 func_00001980(void) {
+    return D_00002E20;
+}
+#endif
+
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/mediaman", func_0000198C);
+#endif
 
+#if FW_VERSION == 103
+void func_0000198C(s32 arg0) {
+    D_00002E20 = arg0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/mediaman", func_00001998);
 #endif
 
@@ -365,8 +416,14 @@ s32 func_00001934(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/mediaman", func_00001B2C);
+#endif
+
+#if FW_VERSION == 103
+void func_00001B2C(s32 arg0) {
+    func_00002690(D_00002B70, arg0);
+}
 #endif
 
 #if FW_VERSION < 150
@@ -383,8 +440,18 @@ INCLUDE_ASM("nonmatchings/mediaman", sceUmdRegisterPowerOnOffUMDCallBack);
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/mediaman", func_00001BC0);
+#endif
 
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/mediaman", func_00001C24);
+#endif
+
+#if FW_VERSION == 103
+s32 func_00001C24(void) {
+    func_000026A8(0x02000000);
+    s32 cmp_tmp = sceGpioPortRead() & 0x02000000;
+    return cmp_tmp == 0;
+}
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 282)
@@ -543,7 +610,15 @@ INCLUDE_ASM("nonmatchings/mediaman", sceUmdGetDriveStatus);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/mediaman", func_00001F2C);
+s32 func_00001F2C(void) {
+    s32 temp_s1;
+
+    func_00001448(0x80000021);
+    sceKernelPollSema(D_00002D70, 1);
+    temp_s1 = sceKernelSetEventFlag(D_00002B90, 0x100U);
+    sceKernelSignalSema(D_00002D70, 1);
+    return temp_s1;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -794,9 +869,13 @@ INCLUDE_ASM("nonmatchings/mediaman", sceUmdGetErrorStat);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/mediaman", sceUmdGetSuspendResumeMode);
+s32 sceUmdGetSuspendResumeMode(void) {
+    return D_00003000;
+}
 
-INCLUDE_ASM("nonmatchings/mediaman", sceUmdSetSuspendResumeMode);
+void sceUmdSetSuspendResumeMode(s32 arg0) {
+    D_00003000 = arg0;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -825,8 +904,29 @@ s32 sceUmdDisableUMDDetectIntr(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/mediaman", func_00002480);
+#endif
+
+#if FW_VERSION == 103
+s32 func_00002480(void) {
+    s32 temp_s1;
+    s32 temp_v0;
+    s32 temp_v0_2;
+    s32 var_s0;
+
+    temp_s1 = sceKernelCpuSuspendIntr();
+    temp_v0 = sceGpioSetPortMode(0x1A, 1);
+    var_s0 = temp_v0;
+    if (temp_v0 >= 0) {
+        temp_v0_2 = func_000026C0(0x1A, 4);
+        var_s0 = temp_v0_2;
+        if (temp_v0_2 >= 0) {
+            sceKernelCpuResumeIntr(temp_s1);
+        }
+    }
+    return var_s0;
+}
 #endif
 
 #if FW_VERSION == 100
