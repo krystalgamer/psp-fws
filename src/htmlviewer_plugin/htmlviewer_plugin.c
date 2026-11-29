@@ -1164,10 +1164,10 @@ void func_00000940(struct Unk_func_00000940_0 *arg0) {
     ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10006, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_000008E0), (void*) (0));
     ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10007, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00000920), (void*) (0));
     arg0->unk14 |= 0x20;
-    _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, ((s32) vsh::GetString_Enter()));
+    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter()))));
     func_00003FAC((s32) &D_0000A570, &sp0);
     func_00003F7C(&sp0);
-    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, ((s32) vsh::GetString_Back()));
+    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back()))));
     func_00003FAC((s32) &D_0000A57C, &sp0);
     func_00003F7C(&sp0);
 }
@@ -1176,10 +1176,10 @@ void func_00000940(struct Unk_func_00000940_0 *arg0) {
 #if FW_VERSION >= 350
 void func_00000FC4(void) {
     void *sp0;
-    _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, ((s32) vsh::GetString_Enter()));
+    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter()))));
     func_00005FCC((s32) &D_0000CC04, &sp0);
     func_00005F9C(&sp0);
-    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, ((s32) vsh::GetString_Back()));
+    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back()))));
     func_00005FCC((s32) &D_0000CC10, &sp0);
     func_00005F9C(&sp0);
 }
@@ -1188,10 +1188,10 @@ void func_00000FC4(void) {
 #if FW_VERSION >= 310 && FW_VERSION < 350
 void func_00000FC4(void) {
     void *sp0;
-    _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, ((s32) vsh::GetString_Enter()));
+    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter()))));
     func_00003FAC((s32) &D_0000A570, &sp0);
     func_00003F7C(&sp0);
-    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, ((s32) vsh::GetString_Back()));
+    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back()))));
     func_00003FAC((s32) &D_0000A57C, &sp0);
     func_00003F7C(&sp0);
 }
