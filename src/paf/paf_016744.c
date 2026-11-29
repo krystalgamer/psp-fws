@@ -17,7 +17,7 @@ void func_00017270(struct Unk_func_00017270_0 *arg0, struct Unk_func_00017270_1 
     if (((u32) arg1->unk8 >> 8) & 0x80) {
 
     } else {
-        _ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b(arg2 + 0xF4, (s32) &func_000173DC, arg2, arg0->unk1C, 0, 0);
+        ((PSJSExec *) (arg2 + 0xF4))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_000173DC), (void*) (arg2), (void*) (arg0->unk1C), (void*) (0), (bool) 0);
     }
 }
 #endif
@@ -27,7 +27,7 @@ void func_00017270(struct Unk_func_00017270_0 *arg0, struct Unk_func_00017270_1 
     if (((u32) arg1->unk8 >> 8) & 0x80) {
 
     } else {
-        _ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b(arg2 + 0xF0, (s32) &func_000173DC, arg2, arg0->unk1C, 0, 0);
+        ((PSJSExec *) (arg2 + 0xF0))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_000173DC), (void*) (arg2), (void*) (arg0->unk1C), (void*) (0), (bool) 0);
     }
 }
 #endif
@@ -37,7 +37,7 @@ void func_00017270(struct Unk_func_00017270_0 *arg0, struct Unk_func_00017270_1 
     if (((u32) arg1->unk8 >> 8) & 0x80) {
 
     } else {
-        _ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b(arg2 + 0xF8, (s32) &func_000173DC, arg2, arg0->unk1C, 0, 0);
+        ((PSJSExec *) (arg2 + 0xF8))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_000173DC), (void*) (arg2), (void*) (arg0->unk1C), (void*) (0), (bool) 0);
     }
 }
 #endif
@@ -46,7 +46,7 @@ void func_00017270(struct Unk_func_00017270_0 *arg0, struct Unk_func_00017270_1 
 INCLUDE_ASM("nonmatchings/paf_016744", func_000172BC);
 #else
 void func_000172BC(void *arg0, s32 arg1, s32 arg2) {
-    _ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b(arg2 + 0xF0, (s32) &func_000174D4, arg2, M2C_FIELD(arg0, s32 *, 0x1C), 0, 0);
+    ((PSJSExec *) (arg2 + 0xF0))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_000174D4), (void*) (arg2), (void*) (M2C_FIELD(arg0, s32 *, 0x1C)), (void*) (0), (bool) 0);
 }
 #endif
 
@@ -54,7 +54,7 @@ void func_000172BC(void *arg0, s32 arg1, s32 arg2) {
 INCLUDE_ASM("nonmatchings/paf_016744", func_000172EC);
 #else
 void func_000172EC(void *arg0, s32 arg1, s32 arg2) {
-    _ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b(arg2 + 0xF0, (s32) &func_000175CC, arg2, M2C_FIELD(arg0, s32 *, 0x1C), 0, 0);
+    ((PSJSExec *) (arg2 + 0xF0))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_000175CC), (void*) (arg2), (void*) (M2C_FIELD(arg0, s32 *, 0x1C)), (void*) (0), (bool) 0);
 }
 #endif
 
@@ -62,7 +62,7 @@ void func_000172EC(void *arg0, s32 arg1, s32 arg2) {
 INCLUDE_ASM("nonmatchings/paf_016744", func_0001731C);
 #else
 void func_0001731C(void *arg0, s32 arg1, s32 arg2) {
-    _ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b(arg2 + 0xF0, (s32) &func_000176C4, arg2, M2C_FIELD(arg0, s32 *, 0x1C), 0, 0);
+    ((PSJSExec *) (arg2 + 0xF0))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_000176C4), (void*) (arg2), (void*) (M2C_FIELD(arg0, s32 *, 0x1C)), (void*) (0), (bool) 0);
 }
 #endif
 
@@ -70,7 +70,7 @@ void func_0001731C(void *arg0, s32 arg1, s32 arg2) {
 INCLUDE_ASM("nonmatchings/paf_016744", func_0001734C);
 #else
 void func_0001734C(void *arg0, s32 arg1, s32 arg2) {
-    _ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b(arg2 + 0xF0, (s32) &func_000177BC, arg2, M2C_FIELD(arg0, s32 *, 0x1C), 0, 0);
+    ((PSJSExec *) (arg2 + 0xF0))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_000177BC), (void*) (arg2), (void*) (M2C_FIELD(arg0, s32 *, 0x1C)), (void*) (0), (bool) 0);
 }
 #endif
 
@@ -78,7 +78,7 @@ void func_0001734C(void *arg0, s32 arg1, s32 arg2) {
 INCLUDE_ASM("nonmatchings/paf_016744", func_0001737C);
 #else
 void func_0001737C(void *arg0, s32 arg1, s32 arg2) {
-    _ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b(arg2 + 0xF0, (s32) &func_000178B4, arg2, M2C_FIELD(arg0, s32 *, 0x1C), 0, 0);
+    ((PSJSExec *) (arg2 + 0xF0))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_000178B4), (void*) (arg2), (void*) (M2C_FIELD(arg0, s32 *, 0x1C)), (void*) (0), (bool) 0);
 }
 #endif
 
@@ -86,7 +86,7 @@ void func_0001737C(void *arg0, s32 arg1, s32 arg2) {
 INCLUDE_ASM("nonmatchings/paf_016744", func_000173AC);
 #else
 void func_000173AC(void *arg0, s32 arg1, s32 arg2) {
-    _ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b(arg2 + 0xF0, (s32) &func_000179AC, arg2, M2C_FIELD(arg0, s32 *, 0x1C), 0, 0);
+    ((PSJSExec *) (arg2 + 0xF0))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_000179AC), (void*) (arg2), (void*) (M2C_FIELD(arg0, s32 *, 0x1C)), (void*) (0), (bool) 0);
 }
 #endif
 

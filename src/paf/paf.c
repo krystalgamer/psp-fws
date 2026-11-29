@@ -2692,7 +2692,7 @@ INCLUDE_ASM("nonmatchings/paf", _ZN13PSJSPageTable12PageCloseAllEPN3paf4ViewE);
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 void _ZN13PSJSPageTable12PageCloseAllEPN3paf4ViewE(s32 arg0) {
-    _ZN8PSJSExec21RegistExecTopPriorityEPFvPvS0_S0_bES0_S0_S0_b(arg0 + 0xF4, (s32) &func_00012530, arg0, 0, 0, 0);
+    ((PSJSExec *) (arg0 + 0xF4))->PSJSExec::RegistExecTopPriority((void (*)(void*, void*, void*, bool)) ((s32) &func_00012530), (void*) (arg0), (void*) (0), (void*) (0), (bool) 0);
 }
 #endif
 
@@ -2704,7 +2704,7 @@ void _ZN13PSJSPageTable12PageCloseAllEPN3paf4ViewE(s32 arg0) {
 
 #if FW_VERSION == 282
 void _ZN13PSJSPageTable12PageCloseAllEPN3paf4ViewE(s32 arg0) {
-    _ZN8PSJSExec21RegistExecTopPriorityEPFvPvS0_S0_bES0_S0_S0_b(arg0 + 0xF8, (s32) &func_00012530, arg0, 0, 0, 0);
+    ((PSJSExec *) (arg0 + 0xF8))->PSJSExec::RegistExecTopPriority((void (*)(void*, void*, void*, bool)) ((s32) &func_00012530), (void*) (arg0), (void*) (0), (void*) (0), (bool) 0);
 }
 #endif
 
@@ -3197,7 +3197,7 @@ INCLUDE_ASM("nonmatchings/paf", func_00015538);
 INCLUDE_ASM("nonmatchings/paf", func_00015614);
 #else
 void func_00015614(void *arg0, s32 arg1, s32 arg2) {
-    _ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b(arg2 + 0xF0, (s32) &func_00015644, arg2, M2C_FIELD(arg0, s32 *, 0x1C), 0, 0);
+    ((PSJSExec *) (arg2 + 0xF0))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_00015644), (void*) (arg2), (void*) (M2C_FIELD(arg0, s32 *, 0x1C)), (void*) (0), (bool) 0);
 }
 #endif
 
@@ -3238,7 +3238,7 @@ void func_00015B98(struct Unk_func_00015B98_0 *arg0, struct Unk_func_00015B98_1 
     if (((u32) arg1->unk8 >> 8) & 0x80) {
 
     } else {
-        _ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b(arg2 + 0xF4, (s32) &func_00015C30, arg2, arg0->unk1C, 0, 0);
+        ((PSJSExec *) (arg2 + 0xF4))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_00015C30), (void*) (arg2), (void*) (arg0->unk1C), (void*) (0), (bool) 0);
     }
 }
 #endif
@@ -3248,7 +3248,7 @@ void func_00015B98(struct Unk_func_00015B98_0 *arg0, struct Unk_func_00015B98_1 
     if (((u32) arg1->unk8 >> 8) & 0x80) {
 
     } else {
-        _ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b(arg2 + 0xF0, (s32) &func_00015C30, arg2, arg0->unk1C, 0, 0);
+        ((PSJSExec *) (arg2 + 0xF0))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_00015C30), (void*) (arg2), (void*) (arg0->unk1C), (void*) (0), (bool) 0);
     }
 }
 #endif
@@ -3258,7 +3258,7 @@ void func_00015B98(struct Unk_func_00015B98_0 *arg0, struct Unk_func_00015B98_1 
     if (((u32) arg1->unk8 >> 8) & 0x80) {
 
     } else {
-        _ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b(arg2 + 0xF8, (s32) &func_00015C30, arg2, arg0->unk1C, 0, 0);
+        ((PSJSExec *) (arg2 + 0xF8))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_00015C30), (void*) (arg2), (void*) (arg0->unk1C), (void*) (0), (bool) 0);
     }
 }
 #endif
@@ -3272,7 +3272,7 @@ void func_00015BE4(struct Unk_func_00015BE4_0 *arg0, struct Unk_func_00015BE4_1 
     if (((u32) arg1->unk8 >> 8) & 0x80) {
 
     } else {
-        _ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b(arg2 + 0xF4, (s32) &func_00015D28, arg2, arg0->unk1C, 0, 0);
+        ((PSJSExec *) (arg2 + 0xF4))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_00015D28), (void*) (arg2), (void*) (arg0->unk1C), (void*) (0), (bool) 0);
     }
 }
 #endif
@@ -3282,7 +3282,7 @@ void func_00015BE4(struct Unk_func_00015BE4_0 *arg0, struct Unk_func_00015BE4_1 
     if (((u32) arg1->unk8 >> 8) & 0x80) {
 
     } else {
-        _ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b(arg2 + 0xF0, (s32) &func_00015D28, arg2, arg0->unk1C, 0, 0);
+        ((PSJSExec *) (arg2 + 0xF0))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_00015D28), (void*) (arg2), (void*) (arg0->unk1C), (void*) (0), (bool) 0);
     }
 }
 #endif
@@ -3292,7 +3292,7 @@ void func_00015BE4(struct Unk_func_00015BE4_0 *arg0, struct Unk_func_00015BE4_1 
     if (((u32) arg1->unk8 >> 8) & 0x80) {
 
     } else {
-        _ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b(arg2 + 0xF8, (s32) &func_00015D28, arg2, arg0->unk1C, 0, 0);
+        ((PSJSExec *) (arg2 + 0xF8))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_00015D28), (void*) (arg2), (void*) (arg0->unk1C), (void*) (0), (bool) 0);
     }
 }
 #endif

@@ -104,6 +104,7 @@ public:
     int HandleKeycodeEvent(paf::PhEvent*);
     int HandleSystemEvent(paf::PhEvent*);
     int KillTimerCB(int);
+    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
 };
 }
 namespace paf {
@@ -292,6 +293,11 @@ int PSJS_Exec(PSJSContext const&);
 int PSJS_Free(void*);
 int PSJS_Malloc(unsigned int);
 }
+class PSJSExec {
+public:
+    int RegistExec(void (*)(void*, void*, void*, bool), void*, void*, void*, bool);
+    int RegistExecTopPriority(void (*)(void*, void*, void*, bool), void*, void*, void*, bool);
+};
 #endif
 
 #ifdef __cplusplus
@@ -4704,6 +4710,7 @@ typedef struct Image Image;
 typedef struct MiconPointee MiconPointee;
 typedef struct PSJSContext PSJSContext;
 typedef struct PSJSError PSJSError;
+typedef struct PSJSExec PSJSExec;
 typedef struct PSJSObject PSJSObject;
 typedef struct PSJSPage PSJSPage;
 typedef struct PSJSValue PSJSValue;
@@ -4804,6 +4811,9 @@ struct PSJSContext {
     void *vptr;
 };
 struct PSJSError {
+    void *vptr;
+};
+struct PSJSExec {
     void *vptr;
 };
 struct PSJSObject {
