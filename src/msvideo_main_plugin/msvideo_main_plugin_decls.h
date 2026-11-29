@@ -83,8 +83,8 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* dtor still asm/m2c (not trivial) */
-class Class_000AF080 {
+/* vtable _ZTV14Class_000AF080 is data (vptr = label - 8 + 8) */
+class Class_000AF080 : public Class_000AE948 {
 public:
     virtual ~Class_000AF080();
 };
@@ -245,8 +245,8 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* dtor still asm/m2c (not trivial) */
-class Class_000B2040 {
+/* vtable _ZTV14Class_000B2040 is data (vptr = label - 8 + 8) */
+class Class_000B2040 : public paf::PhWidget {
 public:
     u8 pad4[0x1D0];
     s32 unk1D4;
@@ -413,14 +413,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* dtor still asm/m2c (not trivial) */
-class Class_000B4080 {
-public:
-    virtual ~Class_000B4080();
-};
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV14Class_000B40A0 is data (vptr = label - 8 + 8) */
 class Class_000B40A0 {
 public:
@@ -435,6 +427,22 @@ public:
     s32 unk4;
     struct Unk_func_000603B0_var_v0 *unk8;
     virtual ~Class_000B40B8_2();
+};
+#endif
+
+#ifdef __cplusplus
+/* dtor still asm/m2c (not trivial) */
+class Class_000B40C8 {
+public:
+    virtual ~Class_000B40C8();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000B4080 is data (vptr = label - 8 + 8) */
+class Class_000B4080 : public Class_000B40C8 {
+public:
+    virtual ~Class_000B4080();
 };
 #endif
 
@@ -3680,6 +3688,7 @@ typedef struct Class_000B31D0 Class_000B31D0;
 typedef struct Class_000B4080 Class_000B4080;
 typedef struct Class_000B40A0 Class_000B40A0;
 typedef struct Class_000B40B8_2 Class_000B40B8_2;
+typedef struct Class_000B40C8 Class_000B40C8;
 typedef struct Class_000B40E0 Class_000B40E0;
 typedef struct Class_000B40F0 Class_000B40F0;
 typedef struct Class_000B4708 Class_000B4708;
@@ -3699,6 +3708,9 @@ struct Class_000AE948 {
 };
 struct Class_000AF080 {
     void *vptr;
+    s32 unk4;
+    u8 pad8[0x4];
+    s32 unkC;
 };
 struct Class_000AF408 {
     void *vptr;
@@ -3889,6 +3901,9 @@ struct Class_000B2D20 {
 };
 struct Class_000B3008 {
     void *vptr;
+    s32 unk4;
+    u8 pad8[0x4];
+    s32 unkC;
 };
 struct Class_000B31B8 {
     void *vptr;
@@ -3912,6 +3927,9 @@ struct Class_000B40B8_2 {
     void *vptr;
     s32 unk4;
     struct Unk_func_000603B0_var_v0 *unk8;
+};
+struct Class_000B40C8 {
+    void *vptr;
 };
 struct Class_000B40E0 {
     void *vptr;
@@ -4207,6 +4225,8 @@ s32 _ZN14Class_000B4080D2Ev(s32);
 void _ZN14Class_000B40A0D0Ev(M2C_UNK **arg0);
 void _ZN14Class_000B40A0D1Ev(M2C_UNK **arg0);
 void _ZN14Class_000B40A0D2Ev(M2C_UNK **arg0);
+void _ZN14Class_000B40C8D1Ev(struct Unk_func_00060D70_0 *arg0);
+void _ZN14Class_000B40C8D2Ev(void *arg0);
 void _ZN14Class_000B40E0C1Ei(struct Unk_func_00060ED8_0 *arg0, s32 arg1);
 void _ZN14Class_000B40E0C1Ev(struct Unk_func_00060E58_0 *arg0);
 void _ZN14Class_000B40E0C2Ei(struct Unk_func_00060E98_0 *arg0, s32 arg1);
