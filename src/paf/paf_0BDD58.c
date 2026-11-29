@@ -308,7 +308,7 @@ void func_000C2F78(void* arg0, s32 arg1, void* arg2) {
     ((paf::PhSPrim *) (arg0))->paf::PhSPrim::GetStyle((int) (arg1), *(vec4 *) (arg2));
 }
 #else
-void func_000C2F78(void *arg0, s32 arg1, void *arg2) {
+void func_000C2F78(void* arg0, s32 arg1, void* arg2) {
     func_000694FC((s32) arg0, arg1);
 }
 #endif

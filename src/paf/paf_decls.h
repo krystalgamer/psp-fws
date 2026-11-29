@@ -334,6 +334,14 @@ public:
 };
 #endif
 
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0019A170 is data (vptr = label - 8 + 8) */
+class Class_0019A170 : public paf::PhWidget {
+public:
+    virtual ~Class_0019A170();
+};
+#endif
+
 struct D_001A52C4_s {
     u8 pad0[0x4];
     s32 unk4;
@@ -4614,6 +4622,7 @@ typedef struct Class_0016AAE0 Class_0016AAE0;
 typedef struct Class_00171640 Class_00171640;
 typedef struct Class_00171684 Class_00171684;
 typedef struct Class_001716C0 Class_001716C0;
+typedef struct Class_0019A170 Class_0019A170;
 typedef struct Cond Cond;
 typedef struct CriticalSection CriticalSection;
 typedef struct Framework Framework;
@@ -4671,6 +4680,9 @@ struct Class_00171684 {
 struct Class_001716C0 {
     void *vptr;
     s32 unk4;
+};
+struct Class_0019A170 {
+    void *vptr;
 };
 struct Cond {
     void *vptr;
@@ -5227,6 +5239,9 @@ void _ZN14Class_00171684D2Ev(M2C_UNK **arg0);
 void _ZN14Class_001716C0D0Ev(M2C_UNK **arg0);
 void _ZN14Class_001716C0D1Ev(M2C_UNK **arg0);
 void _ZN14Class_001716C0D2Ev(M2C_UNK **arg0);
+void _ZN14Class_0019A170D0Ev(M2C_UNK **arg0);
+void _ZN14Class_0019A170D1Ev(M2C_UNK **arg0);
+void _ZN14Class_0019A170D2Ev(M2C_UNK **arg0);
 void _ZN15psjsstring_impl6DecRefEv(s32 *arg0);
 void _ZN3paf10MessageBox25SetMessageBoxSoundHandlerEPFvNS0_9SoundTypeEE(s32 arg0);
 void _ZN3paf10MessageBox25SetQueryButtonInfoHandlerEPFbNS0_10ButtonTypeEPNS0_10ButtonInfoEE(s32 arg0);

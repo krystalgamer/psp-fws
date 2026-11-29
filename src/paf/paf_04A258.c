@@ -116,6 +116,8 @@ __asm__(".globl _ZTV14Class_00171684\n_ZTV14Class_00171684 = D_00171684 - 8\n");
 INCLUDE_RODATA("nonmatchings/paf_04A258", D_00126EA4);
 
 INCLUDE_RODATA("nonmatchings/paf_04A258", D_00126EC8);
+
+__asm__(".globl _ZTV14Class_00126EC8\n_ZTV14Class_00126EC8 = D_00126EC8 - 8\n");
 #endif
 
 #if FW_VERSION < 270 || FW_VERSION == 282
@@ -173,6 +175,8 @@ __asm__(".globl _ZTV14Class_001716C0\n_ZTV14Class_001716C0 = D_001668C4 - 8\n");
 INCLUDE_RODATA("nonmatchings/paf_04A258", D_00126EA4);
 
 INCLUDE_RODATA("nonmatchings/paf_04A258", D_00126EC8);
+
+__asm__(".globl _ZTV14Class_00126EC8\n_ZTV14Class_00126EC8 = D_00126EC8 - 8\n");
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 270
@@ -220,6 +224,8 @@ INCLUDE_RODATA("nonmatchings/paf_04A258", D_00126EA4);
 
 INCLUDE_RODATA("nonmatchings/paf_04A258", D_00126EC8);
 
+__asm__(".globl _ZTV14Class_00126EC8\n_ZTV14Class_00126EC8 = D_00126EC8 - 8\n");
+
 INCLUDE_ASM("nonmatchings/paf_04A258", func_00045BDC);
 
 INCLUDE_ASM("nonmatchings/paf_04A258", func_00045D60);
@@ -239,40 +245,8 @@ void func_0003A3C8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
 }
 
-s32 _ZN14Class_00126EC8D2Ev(s32 arg0) {
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 **, 0) = &D_00126EC8;
-    return (s32) &D_00126EC8;
-}
-#endif
-
-#if FW_VERSION >= 152 && FW_VERSION < 282
-void _ZN14Class_00126EC8D1Ev(struct Unk_func_00044190_0 *arg0) {
-    M2C_FIELD(arg0, s32 **, 0) = &D_00126EC8;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-}
-#endif
-
-#if FW_VERSION < 152
-void _ZN14Class_00126EC8D1Ev(struct Unk_func_00044190_0 *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00126EC8;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-}
-#endif
-
-#if FW_VERSION >= 152 && FW_VERSION < 282
-void _ZN14Class_00126EC8D0Ev(struct Unk_func_000441A4_0 *arg0) {
-    M2C_FIELD(arg0, s32 **, 0) = &D_00126EC8;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    operator delete((void *) (arg0));
-}
-#endif
-
-#if FW_VERSION < 152
-void _ZN14Class_00126EC8D0Ev(struct Unk_func_000441A4_0 *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00126EC8;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    operator delete((void *) (arg0));
+Class_00126EC8::~Class_00126EC8() {
+    M2C_FIELD(this, s32 *, 4) = 0;
 }
 #endif
 
