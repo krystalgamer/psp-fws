@@ -1582,7 +1582,18 @@ INCLUDE_ASM("nonmatchings/loadcore", sceKernelGetModuleFromUID);
 
 INCLUDE_ASM("nonmatchings/loadcore", sceKernelDeleteModule);
 
-INCLUDE_ASM("nonmatchings/loadcore", sceKernelCreateAssignModule);
+void *sceKernelCreateAssignModule(void *arg0) {
+    SceModule *temp_v0;
+    s32 temp_s2;
+
+    temp_s2 = func_0000665C();
+    temp_v0 = sceKernelCreateModule();
+    if (temp_v0 != NULL) {
+        sceKernelAssignModule(temp_v0, arg0);
+    }
+    func_00006688(temp_s2);
+    return temp_v0;
+}
 
 INCLUDE_ASM("nonmatchings/loadcore", sceKernelRegisterModule);
 #endif
@@ -1939,11 +1950,7 @@ void sceKernelFreeModule(SceModule *mod) {
 }
 #endif
 
-#if FW_VERSION >= 282 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/loadcore", sceKernelCreateAssignModule);
-#endif
-
-#if FW_VERSION == 352
+#if FW_VERSION >= 282
 void *sceKernelCreateAssignModule(void *arg0) {
     SceModule *temp_v0;
     s32 temp_s2;
