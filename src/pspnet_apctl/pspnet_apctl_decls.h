@@ -752,6 +752,9 @@ void func_00001D84(SceNetApctlCtx *ctx);
 void func_00001DB8(SceNetApctlCtx *ctx);
 void func_00001DE8(SceNetApctlCtx *ctx);
 s32 func_00001E20(SceNetApctlCtx *ctx, SceNetInAddrPacked *ip, SceNetInAddrPacked *bcast, SceNetInAddrPacked *mask, SceNetInAddrPacked *route, SceNetInAddrPacked *dns1, SceNetInAddrPacked *dns2);
+#if FW_VERSION == 271
+s32 func_00001E28(s32 arg0, SceNetInAddrPacked *arg1, s32 arg2, s32 arg3, SceNetInAddrPacked *arg4, SceNetInAddrPacked *arg5, SceNetInAddrPacked *arg6);
+#endif
 s32 func_00002024(s32 connIndex);
 s32 func_000020CC(s32 *arg0);
 s32 func_000020D4(SceNetDhcpCtx *dc, s32 prev);
@@ -774,6 +777,12 @@ s32 func_000028B0(SceNetApctlCtx *ctx, s32 prev, s32 *state, s32 *event);
 s32 func_00002F50(SceNetDhcpCtx *dc, s32 prev);
 s32 func_00002FAC(SceNetDhcpCtx *dc, s32 prev);
 s32 func_00002FC0(SceNetDhcpCtx *dc, s32 prev);
+#if FW_VERSION == 271
+s32 func_000035C4(s32 arg0, s32 arg1);
+#endif
+#if FW_VERSION == 271
+s32 func_000035E4(s32 arg0, s32 arg1);
+#endif
 s32 func_00003754(SceSize args, void *argp);
 s32 func_000037CC(void);
 s32 func_000038E4(void);
