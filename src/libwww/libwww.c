@@ -256,93 +256,102 @@ void func_000008BC(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0xB4C), void **, 0xC), M2C_UNK (**)(s32), 0xA8)(M2C_FIELD(arg0, s32 *, 0xB54));
     sceHVNetfront_Module_21E620AF(arg2, (s32) (arg0 + 0xA88), (s32) (arg0 + 0xA98));
 }
-#else
-INCLUDE_ASM("nonmatchings/libwww", func_000008BC);
+#endif
 
+#if FW_VERSION >= 311
+INCLUDE_ASM("nonmatchings/libwww", func_000008BC);
+#endif
+
+#if FW_VERSION == 303
+void func_000008BC(void *arg0, s32 arg1, s32 arg2) {
+    M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0xB54), void **, 0xC), M2C_UNK (**)(s32), 0xA8)(M2C_FIELD(arg0, s32 *, 0xB5C));
+    sceHVNetfront_Module_21E620AF(arg2, (s32) (arg0 + 0xA90), (s32) (arg0 + 0xAA0));
+}
+#endif
+
+#if FW_VERSION >= 303
 void func_00000910(struct Unk_func_00000910_0 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     sceHVNetfront_Module_21E620AF(arg2, (u8 *)arg0 + 0xA90, (u8 *)arg0 + 0xAA0);
     arg0->unkB54->unkC->unkAC(arg0->unkB5C, arg1, arg2);
 }
-#endif
-
-#if FW_VERSION < 303
+#else
 void func_00000910(struct Unk_func_00000910_0 *arg0, s32 arg1, s32 arg2) {
     sceHVNetfront_Module_21E620AF(arg2, (s32) &arg0->pad0[0xA88], (s32) &arg0->pad0[0xA98]);
     M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0xB4C), void **, 0xC), M2C_UNK (**)(struct Unk_Unk_func_00000910_0_B54 *, s32, s32), 0xAC)(arg0->unkB54, arg1, arg2);
 }
-#else
+#endif
+
+#if FW_VERSION >= 303
 void func_00000978(struct Unk_func_00000978_0 *arg0) {
     arg0->unkB54->unkC->unk54(arg0->unkB5C);
 }
-#endif
-
-#if FW_VERSION < 303
+#else
 void func_00000978(struct Unk_func_00000978_0 *arg0) {
     M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0xB4C), void **, 0xC), M2C_UNK (**)(struct Unk_Unk_func_00000978_0_B54 *), 0x54)(arg0->unkB54);
 }
-#else
+#endif
+
+#if FW_VERSION >= 303
 void func_000009A0(struct Unk_func_000009A0_0 *arg0) {
     arg0->unkB54->unkC->unk58(arg0->unkB5C);
 }
-#endif
-
-#if FW_VERSION < 303
+#else
 void func_000009A0(struct Unk_func_000009A0_0 *arg0) {
     M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0xB4C), void **, 0xC), M2C_UNK (**)(struct Unk_Unk_func_000009A0_0_B54 *), 0x58)(arg0->unkB54);
 }
-#else
+#endif
+
+#if FW_VERSION >= 303
 void func_000009C8(struct Unk_func_000009C8_0 *arg0) {
     arg0->unkB54->unkC->unk5C(arg0->unkB5C);
 }
-#endif
-
-#if FW_VERSION < 303
+#else
 void func_000009C8(struct Unk_func_000009C8_0 *arg0) {
     M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0xB4C), void **, 0xC), M2C_UNK (**)(struct Unk_Unk_func_000009C8_0_B54 *), 0x5C)(arg0->unkB54);
 }
-#else
+#endif
+
+#if FW_VERSION >= 303
 void func_000009F0(struct Unk_func_000009F0_0 *arg0) {
     arg0->unkB54->unkC->unk34(arg0->unkB5C);
 }
-#endif
-
-#if FW_VERSION < 303
+#else
 void func_000009F0(struct Unk_func_000009F0_0 *arg0) {
     M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0xB4C), void **, 0xC), M2C_UNK (**)(struct Unk_Unk_func_000009F0_0_B54 *), 0x34)(arg0->unkB54);
 }
-#else
+#endif
+
+#if FW_VERSION >= 303
 void func_00000A18(struct Unk_func_00000A18_0 *arg0) {
     arg0->unkB54->unkC->unkB0(arg0->unkB5C);
 }
-#endif
-
-#if FW_VERSION < 303
+#else
 void func_00000A18(struct Unk_func_00000A18_0 *arg0) {
     M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0xB4C), void **, 0xC), M2C_UNK (**)(struct Unk_Unk_func_00000A18_0_B54 *), 0xB0)(arg0->unkB54);
 }
-#else
+#endif
+
+#if FW_VERSION >= 303
 void func_00000A40(struct Unk_func_00000A40_0 *arg0, s32 arg1, s32 arg2) {
     struct Unk_func_00000A40_temp_v0 *temp_v0;
 
     temp_v0 = arg0->unkB54;
     temp_v0->unkC->unk60(temp_v0->unk14, arg0->unkB58, arg0->unkB5C, arg1, arg2);
 }
-#endif
-
-#if FW_VERSION < 303
+#else
 void func_00000A40(struct Unk_func_00000A40_0 *arg0, s32 arg1, s32 arg2) {
     void *temp_v0;
 
     temp_v0 = M2C_FIELD(arg0, void **, 0xB4C);
     M2C_FIELD(M2C_FIELD(temp_v0, void **, 0xC), M2C_UNK (**)(s32, s32, struct Unk_func_00000A40_temp_v0 *, s32, s32), 0x60)(M2C_FIELD(temp_v0, s32 *, 0x14), M2C_FIELD(arg0, s32 *, 0xB50), arg0->unkB54, arg1, arg2);
 }
-#else
+#endif
+
+#if FW_VERSION >= 303
 void func_00000A7C(struct Unk_func_00000A7C_0 *arg0) {
     arg0->unkB54->unkC->unk64(arg0->unkB5C);
 }
-#endif
-
-#if FW_VERSION < 303
+#else
 void func_00000A7C(struct Unk_func_00000A7C_0 *arg0) {
     M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0xB4C), void **, 0xC), M2C_UNK (**)(struct Unk_Unk_func_00000A7C_0_B54 *), 0x64)(arg0->unkB54);
 }
@@ -1020,8 +1029,30 @@ s32 sceHVWWW_Library_47BBC4B5(s32 arg0, void *arg1) {
     }
     return var_v1;
 }
-#else
+#endif
+
+#if FW_VERSION >= 311
 INCLUDE_ASM("nonmatchings/libwww", sceHVWWW_Library_47BBC4B5);
+#endif
+
+#if FW_VERSION == 303
+s32 sceHVWWW_Library_47BBC4B5(s32 arg0, void *arg1) {
+    s32 temp_v0;
+    s32 var_v1;
+    void *temp_a1;
+
+    var_v1 = 0;
+    if (arg1 != NULL) {
+        temp_a1 = M2C_FIELD(arg1, void **, 0x24);
+        if (temp_a1 != NULL) {
+            temp_v0 = M2C_FIELD(temp_a1, s32 *, 0xB70);
+            if (temp_v0 != 0) {
+                var_v1 = sceHVNetfront_Module_8C9ECF26(temp_v0, temp_a1);
+            }
+        }
+    }
+    return var_v1;
+}
 #endif
 
 void sceHVWWW_Library_2782C3AB(s32 arg0, s32 arg1) {
@@ -1201,8 +1232,23 @@ s32 sceHVWWW_Library_E8C26016(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) 
     }
     return var_v1;
 }
-#else
+#endif
+
+#if FW_VERSION >= 311
 INCLUDE_ASM("nonmatchings/libwww", sceHVWWW_Library_E8C26016);
+#endif
+
+#if FW_VERSION == 303
+s32 sceHVWWW_Library_E8C26016(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    s32 var_v1;
+
+    var_v1 = 0;
+    if (arg1 != 0) {
+        func_000768C8(arg1 + 0x950, 0, arg2, arg3, arg4);
+        var_v1 = 1;
+    }
+    return var_v1;
+}
 #endif
 
 #if FW_VERSION < 303
@@ -1216,8 +1262,23 @@ s32 sceHVWWW_Library_53E892BF(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     return var_v1;
 }
-#else
+#endif
+
+#if FW_VERSION >= 311
 INCLUDE_ASM("nonmatchings/libwww", sceHVWWW_Library_53E892BF);
+#endif
+
+#if FW_VERSION == 303
+s32 sceHVWWW_Library_53E892BF(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 var_v1;
+
+    var_v1 = 0;
+    if (arg1 != 0) {
+        func_000768C8(arg1 + 0x950, arg2, 0, 0, arg3);
+        var_v1 = 1;
+    }
+    return var_v1;
+}
 #endif
 
 s32 func_00004D44(s32 arg0, void *arg1) {
@@ -1532,9 +1593,24 @@ void func_00005ED8(s32 arg0, void *arg1) {
 }
 #endif
 
-#if FW_VERSION >= 303
+#if FW_VERSION >= 311
 INCLUDE_ASM("nonmatchings/libwww", func_00005ED8);
-#else
+#endif
+
+#if FW_VERSION == 303
+void func_00005ED8(s32 arg0, void *arg1) {
+    s32 temp_v0;
+
+    if (arg1 != NULL) {
+        temp_v0 = M2C_FIELD(arg1, s32 *, 0x78);
+        if (temp_v0 != 0) {
+            func_0007E4CC(temp_v0 + 0x950, 1);
+        }
+    }
+}
+#endif
+
+#if FW_VERSION < 303
 void func_00005F08(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
     s32 temp_v0;
 
@@ -1547,9 +1623,24 @@ void func_00005F08(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
 }
 #endif
 
-#if FW_VERSION >= 303
+#if FW_VERSION >= 311
 INCLUDE_ASM("nonmatchings/libwww", func_00005F08);
-#else
+#endif
+
+#if FW_VERSION == 303
+void func_00005F08(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
+    s32 temp_v0;
+
+    if (arg1 != NULL) {
+        temp_v0 = M2C_FIELD(arg1, s32 *, 0x78);
+        if (temp_v0 != 0) {
+            func_0007E508(temp_v0 + 0x950, arg2, arg3);
+        }
+    }
+}
+#endif
+
+#if FW_VERSION < 303
 s32 func_00005F3C(s32 arg0, void *arg1) {
     s32 temp_v0;
     s32 temp_v1;
@@ -1574,9 +1665,36 @@ s32 func_00005F3C(s32 arg0, void *arg1) {
 }
 #endif
 
-#if FW_VERSION >= 303
+#if FW_VERSION >= 311
 INCLUDE_ASM("nonmatchings/libwww", func_00005F3C);
-#else
+#endif
+
+#if FW_VERSION == 303
+s32 func_00005F3C(s32 arg0, void *arg1) {
+    s32 temp_v0;
+    s32 temp_v1;
+    s32 var_a1;
+    s32 var_v1;
+    void *temp_a0;
+
+    var_v1 = 0;
+    if (arg1 != NULL) {
+        temp_v0 = M2C_FIELD(arg1, s32 *, 0x78);
+        var_a1 = 0;
+        temp_a0 = temp_v0 + 0x950;
+        if (temp_v0 != 0) {
+            temp_v1 = M2C_FIELD(temp_a0, s32 *, 0x50);
+            if (temp_v1 >= 0) {
+                var_a1 = temp_v1 != M2C_FIELD(temp_a0, s32 *, 0x54);
+            }
+            var_v1 = var_a1;
+        }
+    }
+    return var_v1;
+}
+#endif
+
+#if FW_VERSION < 303
 void func_00005F78(s32 arg0, void *arg1) {
     s32 temp_v0;
 
@@ -1589,9 +1707,24 @@ void func_00005F78(s32 arg0, void *arg1) {
 }
 #endif
 
-#if FW_VERSION >= 303
+#if FW_VERSION >= 311
 INCLUDE_ASM("nonmatchings/libwww", func_00005F78);
-#else
+#endif
+
+#if FW_VERSION == 303
+void func_00005F78(s32 arg0, void *arg1) {
+    s32 temp_v0;
+
+    if (arg1 != NULL) {
+        temp_v0 = M2C_FIELD(arg1, s32 *, 0x78);
+        if (temp_v0 != 0) {
+            func_0007E4A4(temp_v0 + 0x950, 1);
+        }
+    }
+}
+#endif
+
+#if FW_VERSION < 303
 s32 func_00005FA8(s32 arg0, void *arg1, s32 arg2) {
     s32 temp_v0;
     s32 var_v1;
@@ -1607,9 +1740,27 @@ s32 func_00005FA8(s32 arg0, void *arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION >= 303
+#if FW_VERSION >= 311
 INCLUDE_ASM("nonmatchings/libwww", func_00005FA8);
-#else
+#endif
+
+#if FW_VERSION == 303
+s32 func_00005FA8(s32 arg0, void *arg1, s32 arg2) {
+    s32 temp_v0;
+    s32 var_v1;
+
+    var_v1 = 0;
+    if (arg1 != NULL) {
+        temp_v0 = M2C_FIELD(arg1, s32 *, 0x78);
+        if (temp_v0 != 0) {
+            var_v1 = func_00080474(temp_v0 + 0x950, arg2, -1);
+        }
+    }
+    return var_v1;
+}
+#endif
+
+#if FW_VERSION < 303
 s32 func_00005FE8(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
     s32 temp_v0;
     s32 var_v1;
@@ -1625,9 +1776,27 @@ s32 func_00005FE8(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
 }
 #endif
 
-#if FW_VERSION >= 303
+#if FW_VERSION >= 311
 INCLUDE_ASM("nonmatchings/libwww", func_00005FE8);
-#else
+#endif
+
+#if FW_VERSION == 303
+s32 func_00005FE8(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
+    s32 temp_v0;
+    s32 var_v1;
+
+    var_v1 = 0;
+    if (arg1 != NULL) {
+        temp_v0 = M2C_FIELD(arg1, s32 *, 0x78);
+        if (temp_v0 != 0) {
+            var_v1 = func_00080474(temp_v0 + 0x950, arg2, arg3);
+        }
+    }
+    return var_v1;
+}
+#endif
+
+#if FW_VERSION < 303
 s32 func_00006028(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     s32 temp_v0;
     s32 var_v1;
@@ -1643,8 +1812,24 @@ s32 func_00006028(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) 
 }
 #endif
 
-#if FW_VERSION >= 303
+#if FW_VERSION >= 311
 INCLUDE_ASM("nonmatchings/libwww", func_00006028);
+#endif
+
+#if FW_VERSION == 303
+s32 func_00006028(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    s32 temp_v0;
+    s32 var_v1;
+
+    var_v1 = 0;
+    if (arg1 != NULL) {
+        temp_v0 = M2C_FIELD(arg1, s32 *, 0x78);
+        if (temp_v0 != 0) {
+            var_v1 = func_0007FD14(temp_v0 + 0x950, arg2, arg3, arg4, arg5);
+        }
+    }
+    return var_v1;
+}
 #endif
 
 void func_00006070(s32 arg0, s32 arg1, struct Unk_func_0001B130_0 *arg2) {
@@ -1881,11 +2066,7 @@ INCLUDE_ASM("nonmatchings/libwww", func_000074B8);
 
 INCLUDE_ASM("nonmatchings/libwww", sceHVWWW_Library_A63CACD5);
 
-#if FW_VERSION == 271
-INCLUDE_ASM("nonmatchings/libwww", func_000075DC);
-#endif
-
-#if FW_VERSION == 282
+#if FW_VERSION >= 271 && FW_VERSION < 303
 s32 func_000075DC(s32 *arg0, s32 arg1) {
     return *arg0 == arg1;
 }
@@ -2262,18 +2443,35 @@ s32 func_00007FEC(s32 arg0, void *arg1, s32 *arg2) {
     func_0001B3D8(M2C_FIELD(temp_s0, s32 *, 0xB4C), -1, temp_s0, 0, 0);
     return var_s1;
 }
-#else
-INCLUDE_ASM("nonmatchings/libwww", func_00007FEC);
+#endif
 
+#if FW_VERSION >= 311
+INCLUDE_ASM("nonmatchings/libwww", func_00007FEC);
+#endif
+
+#if FW_VERSION == 303
+s32 func_00007FEC(s32 arg0, void *arg1, s32 *arg2) {
+    s32 temp_s0;
+    s32 var_s1;
+
+    var_s1 = 1;
+    temp_s0 = M2C_FIELD(arg1, s32 *, 0x10);
+    if (*arg2 != 0) {
+        var_s1 = func_000146D4(temp_s0, (s32) (arg1 + 0x18));
+    }
+    func_0001B3D8(M2C_FIELD(temp_s0, s32 *, 0xB54), -1, temp_s0, 0, 0);
+    return var_s1;
+}
+#endif
+
+#if FW_VERSION >= 303
 void func_00008050(struct Unk_func_00008050_0 *arg0) {
     struct Unk_func_00008050_temp_a2 *temp_a2;
 
     temp_a2 = arg0->unk10;
     func_0001B3D8(temp_a2->unkB54, -1, (s32) temp_a2, 0, 1);
 }
-#endif
-
-#if FW_VERSION < 303
+#else
 void func_00008050(struct Unk_func_00008050_0 *arg0) {
     struct Unk_func_00008050_temp_a2 *temp_a2;
 
@@ -2286,11 +2484,7 @@ INCLUDE_ASM("nonmatchings/libwww", func_0000807C);
 
 INCLUDE_ASM("nonmatchings/libwww", func_00008150);
 
-#if FW_VERSION == 271
-INCLUDE_ASM("nonmatchings/libwww", func_00008224);
-#endif
-
-#if FW_VERSION == 282
+#if FW_VERSION >= 271 && FW_VERSION < 303
 void func_00008224(void *arg0) {
     void *temp_v1;
 
@@ -2510,8 +2704,32 @@ s32 func_0000A11C(s32 arg0, void *arg1, s32 *arg2) {
 }
 #endif
 
-#if FW_VERSION >= 303
+#if FW_VERSION >= 311
 INCLUDE_ASM("nonmatchings/libwww", func_0000A11C);
+#endif
+
+#if FW_VERSION == 303
+s32 func_0000A11C(s32 arg0, void *arg1, s32 *arg2) {
+    s32 temp_v1;
+    struct Unk_func_000B1F40_0 *temp_s0;
+    void *temp_s1;
+    void *temp_v0;
+
+    temp_v0 = M2C_FIELD(arg1, void **, 0x10);
+    temp_v1 = M2C_FIELD(arg1, s32 *, 4);
+    temp_s1 = temp_v0 + 0x280;
+    temp_s0 = M2C_FIELD(temp_v0, struct Unk_func_000B1F40_0 **, 0x278);
+    if (temp_v1 != 0) {
+        if (temp_v1 == 1) {
+            func_000361AC((s32) temp_s1, M2C_FIELD(arg1, s32 *, 0x18), *arg2);
+            M2C_FIELD(temp_s1, s32 *, 0x640) = __builtin_allegrex_ins(M2C_FIELD(temp_s1, s32 *, 0x640), 0, 2, 1);
+        }
+    } else {
+        func_000B22A8(temp_s0, *arg2);
+        temp_s0->unk23C = __builtin_allegrex_ins(temp_s0->unk23C, 0, 2, 1);
+    }
+    return 1;
+}
 #endif
 
 #if FW_VERSION == 282
@@ -3481,11 +3699,7 @@ void sceHVWWW_Library_37A06F08(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 271
-INCLUDE_ASM("nonmatchings/libwww", sceHVWWW_Library_37A06F08);
-#endif
-
-#if FW_VERSION == 282
+#if FW_VERSION >= 271 && FW_VERSION < 303
 void sceHVWWW_Library_37A06F08(s32 arg0) {
     func_00096DE0(arg0 + 0x940);
 }
@@ -3550,9 +3764,20 @@ s32 func_00014C7C(s32 arg0) {
     func_00097838(arg0 + 0x940);
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/libwww", func_00014C7C);
+#endif
 
+#if FW_VERSION >= 311
+INCLUDE_ASM("nonmatchings/libwww", func_00014C7C);
+#endif
+
+#if FW_VERSION == 303
+s32 func_00014C7C(s32 arg0) {
+    func_00097838(arg0 + 0x948);
+    return 1;
+}
+#endif
+
+#if FW_VERSION >= 303
 void func_00014C9C(struct Unk_func_00014C9C_0 *arg0, s32 *arg1, s32 *arg2) {
     if (arg1 != NULL) {
         *arg1 = arg0->unkB30;
@@ -3561,9 +3786,7 @@ void func_00014C9C(struct Unk_func_00014C9C_0 *arg0, s32 *arg1, s32 *arg2) {
         *arg2 = arg0->unkB34;
     }
 }
-#endif
-
-#if FW_VERSION < 303
+#else
 void func_00014C9C(struct Unk_func_00014C9C_0 *arg0, s32 *arg1, s32 *arg2) {
     if (arg1 != NULL) {
         *arg1 = M2C_FIELD(arg0, s32 *, 0xB28);
@@ -3576,8 +3799,16 @@ void func_00014C9C(struct Unk_func_00014C9C_0 *arg0, s32 *arg1, s32 *arg2) {
 s32 func_00014CC4(s32 arg0, s32 arg1, s32 arg2) {
     return func_00097464(arg0 + 0x940, arg1, arg2, 1);
 }
-#else
+#endif
+
+#if FW_VERSION >= 311
 INCLUDE_ASM("nonmatchings/libwww", func_00014CC4);
+#endif
+
+#if FW_VERSION == 303
+s32 func_00014CC4(s32 arg0, s32 arg1, s32 arg2) {
+    return func_00097464(arg0 + 0x948, arg1, arg2, 1);
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/libwww", func_00014CE4);
@@ -3864,11 +4095,11 @@ void func_0001612C(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 250 && FW_VERSION < 282
+#if FW_VERSION >= 250 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/libwww", func_0001612C);
 #endif
 
-#if FW_VERSION == 282
+#if FW_VERSION >= 271 && FW_VERSION < 303
 void func_0001612C(s32 arg0) {
     func_00017858(arg0 + 0x129A4);
 }
@@ -3886,11 +4117,11 @@ void func_00016150(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 250 && FW_VERSION < 282
+#if FW_VERSION >= 250 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/libwww", func_00016150);
 #endif
 
-#if FW_VERSION == 282
+#if FW_VERSION >= 271 && FW_VERSION < 303
 void func_00016150(s32 arg0) {
     func_00017878(arg0 + 0x129A4);
 }
@@ -6577,7 +6808,7 @@ INCLUDE_ASM("nonmatchings/libwww", func_00030EA0);
 
 INCLUDE_ASM("nonmatchings/libwww", func_00030F84);
 
-#if FW_VERSION != 282
+#if FW_VERSION < 282 || FW_VERSION >= 311
 INCLUDE_ASM("nonmatchings/libwww", func_00031220);
 #else
 void func_00031220(void *arg0, s32 arg1) {
@@ -6878,8 +7109,35 @@ s32 func_00035CD4(s32 arg0) {
     }
     return var_v0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 311
 INCLUDE_ASM("nonmatchings/libwww", func_00035CD4);
+#endif
+
+#if FW_VERSION == 303
+s32 func_00035CD4(s32 arg0) {
+    M2C_UNK (*temp_v0)(s32);
+    s32 temp_a0;
+    s32 var_s0;
+    s32 var_s2;
+    s32 var_v0;
+
+    var_s2 = 0;
+    var_v0 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), s32 *, 0x20C);
+    if (var_v0 > 0) {
+        var_s0 = arg0;
+        do {
+            temp_a0 = var_s0 + 0x54C;
+            var_s2 += 1;
+            temp_v0 = M2C_FIELD(M2C_FIELD(var_s0, void **, 0x54C), M2C_UNK (**)(s32), 0x134);
+            var_s0 += 0xF4;
+            temp_v0(temp_a0);
+            var_v0 = var_s2 < M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), s32 *, 0x20C);
+        } while (var_v0 != 0);
+    }
+    return var_v0;
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/libwww", func_00035D44);
@@ -8784,11 +9042,7 @@ s32 func_0004BB8C(struct Unk_func_0004BB8C_0 *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 271
-INCLUDE_ASM("nonmatchings/libwww", func_0004BB8C);
-#endif
-
-#if FW_VERSION == 282
+#if FW_VERSION >= 271 && FW_VERSION < 303
 s32 func_0004BB8C(struct Unk_func_0004BB8C_0 *arg0, s32 arg1) {
     void *temp_v0;
 
@@ -9269,11 +9523,11 @@ s32 func_0005100C(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5
 INCLUDE_ASM("nonmatchings/libwww", func_0005100C);
 #endif
 
-#if FW_VERSION >= 250 && FW_VERSION < 282
+#if FW_VERSION >= 250 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/libwww", func_00052040);
 #endif
 
-#if FW_VERSION == 282
+#if FW_VERSION >= 271 && FW_VERSION < 303
 s32 func_00052040(void) {
     return 0;
 }
@@ -9314,8 +9568,29 @@ s32 func_000517B0(s32 arg0, void *arg1, s32 arg2, s32 arg3, void *arg4, s32 arg5
     }
     return var_v1;
 }
-#else
+#endif
+
+#if FW_VERSION >= 311
 INCLUDE_ASM("nonmatchings/libwww", func_000517B0);
+#endif
+
+#if FW_VERSION == 303
+s32 func_000517B0(s32 arg0, void *arg1, s32 arg2, s32 arg3, void *arg4, s32 arg5, s32 arg6) {
+    s32 temp_s3;
+    s32 var_v1;
+
+    temp_s3 = M2C_FIELD(arg4, s32 *, 0x10);
+    func_0004E0AC(*M2C_FIELD(arg1, s32 **, 0x18) + 0xBB90, arg2);
+    var_v1 = 0;
+    if (arg4 == &D_000D68FC) {
+        if (arg6 != 0) {
+            var_v1 = func_0004EBD4((s32) arg1, arg0, arg2, (s32) arg4, 0, temp_s3, arg5) != 0;
+        } else {
+            var_v1 = func_00061F04(arg0, (s32) arg1, arg2, arg5);
+        }
+    }
+    return var_v1;
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/libwww", func_00051890);
