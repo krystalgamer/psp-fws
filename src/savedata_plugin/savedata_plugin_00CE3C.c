@@ -1451,16 +1451,9 @@ Class_000226A0::Class_000226A0(s32 arg1) {
     func_0000FBF8((s32) this);
 }
 #else
-s32 func_0000FB58(s32 arg0, s32 arg1) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000226A0;
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
-    return func_0000FBF8(arg0);
-}
-
-void func_0000D284(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000226A0;
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
-    func_0000FBF8((s32) arg0);
+Class_000226A0::Class_000226A0(s32 arg1) {
+    M2C_FIELD(this, s32 *, 4) = arg1;
+    func_0000FBF8((s32) this);
 }
 #endif
 
