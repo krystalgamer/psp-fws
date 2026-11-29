@@ -8171,15 +8171,25 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00048864);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00048884);
 
-INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_000488A4);
+void func_000488A4(void *arg0, void *arg1) {
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00094528;
+    M2C_FIELD(arg0, u32 *, 4) = sceKernelCreateEventFlag(arg1, 0x200U, 0U, NULL);
+}
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_000529BC);
 
-INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_0004892C);
+void func_0004892C(void *arg0) {
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00094528;
+    sceKernelDeleteEventFlag(M2C_FIELD(arg0, u32 *, 4));
+}
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00052A28);
 
-INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_0004897C);
+void func_0004897C(s32 **arg0) {
+    M2C_FIELD(arg0, s32 **, 0) = &D_00094528;
+    sceKernelDeleteEventFlag(M2C_FIELD(arg0, u32 *, 4));
+    _ZdlPv(arg0);
+}
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_000489B8);
 
