@@ -164,7 +164,7 @@ void func_00000E78(s32 **arg0) {
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
-void func_00000E78(M2C_UNK **arg0) {
+void func_00000E78(s32 **arg0) {
     *arg0 = &D_00011890;
     operator delete((void *) (arg0));
 }
@@ -572,7 +572,7 @@ INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000EA0);
 #if FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000DEC);
 
-void func_00000E68(s32 **arg0) {
+void func_00000E68(M2C_UNK **arg0) {
     *arg0 = &D_00011890;
 }
 
