@@ -396,7 +396,7 @@ void func_00000468(s32 arg0) {
     } else {
         func_00004C20();
         if (arg0 != 0) {
-            _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10001, &func_0000085C, 0);
+            ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_0000085C), (void*) (0));
         }
     }
 }
@@ -3365,8 +3365,8 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00008408);
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 void func_00008588(void *arg0) {
-    _ZN3paf6PhText10RemoveAttrENS_14PhTextAttrTypeEjj(M2C_FIELD(arg0, s32 *, 0x41C), 0, 0, ((s32) ((paf::PhText *) (M2C_FIELD(arg0, s32 *, 0x41C)))->paf::PhText::GetTextLength()));
-    _ZN3paf6PhText10RemoveAttrENS_14PhTextAttrTypeEjj(M2C_FIELD(arg0, s32 *, 0x41C), 1, 0, ((s32) ((paf::PhText *) (M2C_FIELD(arg0, s32 *, 0x41C)))->paf::PhText::GetTextLength()));
+    ((paf::PhText *) (M2C_FIELD(arg0, s32 *, 0x41C)))->paf::PhText::RemoveAttr((paf::PhTextAttrType) (0), 0, (unsigned int) (((s32) ((paf::PhText *) (M2C_FIELD(arg0, s32 *, 0x41C)))->paf::PhText::GetTextLength())));
+    ((paf::PhText *) (M2C_FIELD(arg0, s32 *, 0x41C)))->paf::PhText::RemoveAttr((paf::PhTextAttrType) (1), 0, (unsigned int) (((s32) ((paf::PhText *) (M2C_FIELD(arg0, s32 *, 0x41C)))->paf::PhText::GetTextLength())));
 }
 #endif
 
@@ -3376,8 +3376,8 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00008588);
 
 #if FW_VERSION == 100
 void func_00008588(void *arg0) {
-    _ZN3paf6PhText10RemoveAttrENS_14PhTextAttrTypeEjj(M2C_FIELD(arg0, s32 *, 0x418), 0, 0, ((s32) ((paf::PhText *) (M2C_FIELD(arg0, s32 *, 0x418)))->paf::PhText::GetTextLength()));
-    _ZN3paf6PhText10RemoveAttrENS_14PhTextAttrTypeEjj(M2C_FIELD(arg0, s32 *, 0x418), 1, 0, ((s32) ((paf::PhText *) (M2C_FIELD(arg0, s32 *, 0x418)))->paf::PhText::GetTextLength()));
+    ((paf::PhText *) (M2C_FIELD(arg0, s32 *, 0x418)))->paf::PhText::RemoveAttr((paf::PhTextAttrType) (0), 0, (unsigned int) (((s32) ((paf::PhText *) (M2C_FIELD(arg0, s32 *, 0x418)))->paf::PhText::GetTextLength())));
+    ((paf::PhText *) (M2C_FIELD(arg0, s32 *, 0x418)))->paf::PhText::RemoveAttr((paf::PhTextAttrType) (1), 0, (unsigned int) (((s32) ((paf::PhText *) (M2C_FIELD(arg0, s32 *, 0x418)))->paf::PhText::GetTextLength())));
 }
 #endif
 
@@ -3433,8 +3433,8 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00008658);
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000AD68);
 
 void func_0000AEF8(struct Unk_func_0000AEF8_0 *arg0) {
-    _ZN3paf6PhText10RemoveAttrENS_14PhTextAttrTypeEjj(arg0->unk41C, 0, 0, ((s32) ((paf::PhText *) (arg0->unk41C))->paf::PhText::GetTextLength()));
-    _ZN3paf6PhText10RemoveAttrENS_14PhTextAttrTypeEjj(arg0->unk41C, 1, 0, ((s32) ((paf::PhText *) (arg0->unk41C))->paf::PhText::GetTextLength()));
+    ((paf::PhText *) (arg0->unk41C))->paf::PhText::RemoveAttr((paf::PhTextAttrType) (0), 0, (unsigned int) (((s32) ((paf::PhText *) (arg0->unk41C))->paf::PhText::GetTextLength())));
+    ((paf::PhText *) (arg0->unk41C))->paf::PhText::RemoveAttr((paf::PhTextAttrType) (1), 0, (unsigned int) (((s32) ((paf::PhText *) (arg0->unk41C))->paf::PhText::GetTextLength())));
 }
 
 void func_0000AF50(struct Unk_func_0000AF50_0 *arg0) {

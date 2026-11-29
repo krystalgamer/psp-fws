@@ -34,6 +34,7 @@ namespace paf {
 class PhHandler {
 public:
     int KillTimerCB(int);
+    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
 };
 }
 namespace paf {
@@ -44,6 +45,7 @@ public:
     int GetCurrentPos() const;
     int GetTextLength() const;
     int SetCurrentPos(unsigned int);
+    int RemoveAttr(paf::PhTextAttrType, unsigned int, unsigned int);
 };
 }
 #endif
@@ -256,8 +258,6 @@ extern M2C_UNK func_0000085C;
 M2C_UNK RebootLock_Lock(...);
 M2C_UNK RebootLock_Unlock(...);
 M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(void *, M2C_UNK);
-M2C_UNK _ZN3paf6PhText10RemoveAttrENS_14PhTextAttrTypeEjj(s32, M2C_UNK, M2C_UNK, s32);
-M2C_UNK _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(s32, M2C_UNK, M2C_UNK *, M2C_UNK);
 M2C_UNK func_00000000(...);
 void func_00000330(void);
 s32 func_00000338(void *arg0, s32 arg1);

@@ -3,8 +3,6 @@
   "RebootLock_Lock": "M2C_UNK RebootLock_Lock();",
   "RebootLock_Unlock": "M2C_UNK RebootLock_Unlock();",
   "_ZN3paf4View6UnloadEPS0_PFvPKcE": "M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(void *, M2C_UNK);",
-  "_ZN3paf6PhText10RemoveAttrENS_14PhTextAttrTypeEjj": "M2C_UNK _ZN3paf6PhText10RemoveAttrENS_14PhTextAttrTypeEjj(s32, M2C_UNK, M2C_UNK, s32);",
-  "_ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_": "M2C_UNK _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(s32, M2C_UNK, M2C_UNK *, M2C_UNK);",
   "func_00000000": "M2C_UNK func_00000000();",
   "func_00000330": "void func_00000330(void);",
   "func_00000338": "s32 func_00000338(void *arg0, s32 arg1);",
@@ -228,7 +226,7 @@
   "sce_paf_private_strcmp": "M2C_UNK sce_paf_private_strcmp();"
  },
  "types": {
-  "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int ShowButtonNavigation_Back(bool);\n    int ShowButtonNavigation_Enter(bool);\n    int ShowButtonNavigation_Option(bool);\n}\n}\nnamespace paf {\nclass PhSRender {\npublic:\n    int SetStyle(int, int);\n};\n}\nnamespace paf {\nclass PhAppear {\npublic:\n    static int ShadowRender();\n};\n}\nnamespace paf {\nclass PhHandler {\npublic:\n    int KillTimerCB(int);\n};\n}\nnamespace paf {\nclass PhText {\npublic:\n    int EnsureVisible();\n    int EraseText(unsigned int, unsigned int);\n    int GetCurrentPos() const;\n    int GetTextLength() const;\n    int SetCurrentPos(unsigned int);\n};\n}\n#endif",
+  "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int ShowButtonNavigation_Back(bool);\n    int ShowButtonNavigation_Enter(bool);\n    int ShowButtonNavigation_Option(bool);\n}\n}\nnamespace paf {\nclass PhSRender {\npublic:\n    int SetStyle(int, int);\n};\n}\nnamespace paf {\nclass PhAppear {\npublic:\n    static int ShadowRender();\n};\n}\nnamespace paf {\nclass PhHandler {\npublic:\n    int KillTimerCB(int);\n    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);\n};\n}\nnamespace paf {\nclass PhText {\npublic:\n    int EnsureVisible();\n    int EraseText(unsigned int, unsigned int);\n    int GetCurrentPos() const;\n    int GetTextLength() const;\n    int SetCurrentPos(unsigned int);\n    int RemoveAttr(paf::PhTextAttrType, unsigned int, unsigned int);\n};\n}\n#endif",
   "Unk_D_0001D580": "struct Unk_D_0001D580 {\n    u8 pad0[0x10];\n    s32 unk10;\n};",
   "Unk_func_0000601C_0": "struct Unk_func_0000601C_0 {\n    s32 unk0;\n    u8 pad4[0x30];\n    s32 unk34;\n};",
   "Unk_func_00006344_temp_v0": "struct Unk_func_00006344_temp_v0 {\n    u8 pad0[0x1B8];\n    s32 unk1B8;\n};",

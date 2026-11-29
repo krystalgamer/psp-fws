@@ -7,6 +7,7 @@
 #include "common.h"
 
 #ifdef __cplusplus
+namespace paf { enum PhTextAttrType {}; }
 /* a class returned by value (hidden pointer) whose real type is not known yet: non-POD, so
    it is returned in memory; `new (&local) RetByValue(f())` constructs it in place */
 struct RetByValue {
