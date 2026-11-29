@@ -91,3 +91,4 @@ regOpenFileFd = 0x00001874; // type:func
 regGetFileNames = 0x00001A44; // type:func
 g_semaId = 0x00006FDC;
 D_000066DC = 0x00006F94;
+g_openMode = 0x00006FE0;

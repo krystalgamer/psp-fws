@@ -332,14 +332,14 @@ INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusAvcInit);
 
 INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusAvcEnd);
 
-#if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusAvcQuerySuspend);
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION >= 102 && FW_VERSION < 152
 s32 sceDmacplusAvcQuerySuspend(void) {
     return (D_00003F84 == 0) - 1;
 }
+#endif
+
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusAvcQuerySuspend);
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
@@ -457,11 +457,7 @@ s32 sceDmacplusSc2MeSuspend(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusSc2MeResume);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 102 && FW_VERSION < 282
 s32 sceDmacplusSc2MeResume(void) {
     return 0;
 }
@@ -572,7 +568,9 @@ s32 sceDmacplusMe2ScSuspend(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusMe2ScResume);
+s32 sceDmacplusMe2ScResume(void) {
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100

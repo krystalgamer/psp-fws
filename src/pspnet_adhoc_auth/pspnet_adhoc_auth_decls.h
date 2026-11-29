@@ -82,7 +82,7 @@ s32 func_000011F8(void);
 s32 func_00001290(void);
 s32 func_00001578(void);
 s32 func_0000158C(void);
-s32 func_000015AC(void);
+void func_000015AC(void);
 void func_000015B0(void);
 void func_00001650(void);
 s32 func_000018BC(void);

@@ -397,7 +397,11 @@ s32 sceRtcGetCurrentClockLocalTime(pspTime *time) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/rtc", sceRtcGetAccumlativeTime);
+u64 sceRtcGetAccumlativeTime(void) {
+    u64 base = (u64)g_rtc.clockAdjust * 500000 + g_rtc.clockUs;
+
+    return base + (sceKernelGetSystemTimeWide() - g_rtc.sysTimeAtSync);
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 270

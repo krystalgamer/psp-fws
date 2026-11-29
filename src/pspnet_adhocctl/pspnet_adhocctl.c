@@ -214,11 +214,41 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlGetAddrByName);
 
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlGetNameByAddr);
 
+#if FW_VERSION < 201
+s32 sceNetAdhocctlGetParameter(void *arg0) {
+    s32 var_v0;
+
+    var_v0 = 0x80410B08;
+    if (D_000062B0 != 0) {
+        var_v0 = 0x80410B04;
+        if (arg0 != NULL) {
+            var_v0 = func_000022D4(arg0);
+        }
+    }
+    return var_v0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlGetParameter);
+#endif
 
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlGetScanInfo);
 
+#if FW_VERSION < 201
+s32 sceNetAdhocctlGetGameModeInfo(void *arg0) {
+    s32 var_v0;
+
+    var_v0 = 0x80410B08;
+    if (D_000062B0 != 0) {
+        var_v0 = 0x80410B04;
+        if (arg0 != NULL) {
+            var_v0 = func_00003190(arg0);
+        }
+    }
+    return var_v0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlGetGameModeInfo);
+#endif
 
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctl_lib_EFA6AEAF);
 
@@ -261,7 +291,18 @@ s32 sceNetAdhocctl_lib_CDEA7ACB(void *arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctl_lib_CDEA7ACB);
+s32 sceNetAdhocctl_lib_CDEA7ACB(void *arg0) {
+    s32 var_v0;
+
+    var_v0 = 0x80410B08;
+    if (D_000062B0 != 0) {
+        var_v0 = 0x80410B04;
+        if (arg0 != NULL) {
+            var_v0 = func_00002650(arg0);
+        }
+    }
+    return var_v0;
+}
 #endif
 
 #if FW_VERSION >= 260

@@ -2613,7 +2613,10 @@ s32 sceMScmSendTPCDMA(SceMScmHC *hc, u8 dmaCh, s32 a2, s32 a3) {
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/mscm", func_00004F68);
+s32 func_00004F68(s32 a0, s32 a1, s32 a2, u32 *arg) {
+    sceKernelSetEventFlag(arg[0], arg[1] ? 2 : 1);
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/mscm", sceMScm_driver_D6DB3199);
 
@@ -2623,7 +2626,10 @@ INCLUDE_ASM("nonmatchings/mscm", func_000050A4);
 #endif
 
 #if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/mscm", func_00004F4C);
+s32 func_00004F4C(s32 a0, s32 a1, s32 a2, u32 *arg) {
+    sceKernelSetEventFlag(arg[0], arg[1] ? 2 : 1);
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/mscm", sceMScm_driver_D6DB3199);
 

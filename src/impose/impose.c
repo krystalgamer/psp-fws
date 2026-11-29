@@ -13,21 +13,7 @@ void func_00000000(u32 arg0) {
 }
 #endif
 
-#if FW_VERSION < 150 || (FW_VERSION >= 151 && FW_VERSION < 282)
-INCLUDE_ASM("nonmatchings/impose", func_00000028);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/impose", func_00000070);
-
-INCLUDE_ASM("nonmatchings/impose", func_000000C8);
-
-INCLUDE_ASM("nonmatchings/impose", func_00000120);
-
-INCLUDE_ASM("nonmatchings/impose", func_00000298_v102);
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION >= 102 && FW_VERSION < 151
 s32 func_00000028(s32 arg0) {
     s32 var_a1;
 
@@ -45,18 +31,26 @@ s32 func_00000028(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION == 100 || (FW_VERSION >= 151 && FW_VERSION < 282)
+INCLUDE_ASM("nonmatchings/impose", func_00000028);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/impose", func_00000070);
 
 INCLUDE_ASM("nonmatchings/impose", func_000000C8);
 #endif
 
-#if FW_VERSION >= 270 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/impose", func_00000124);
+#if FW_VERSION >= 102 && FW_VERSION < 270
+INCLUDE_ASM("nonmatchings/impose", func_00000120);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 270
-INCLUDE_ASM("nonmatchings/impose", func_00000120);
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/impose", func_00000298_v102);
+#endif
+
+#if FW_VERSION >= 270 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/impose", func_00000124);
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 270

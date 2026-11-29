@@ -26,6 +26,9 @@ struct Unk_func_00003FC0_0 {
     s32 unk8;
 };
 
+#if FW_VERSION == 352
+#endif
+
 extern M2C_UNK D_000031F8;
 extern s32 D_000031FC;
 extern s32 D_00003238;
@@ -79,6 +82,7 @@ void func_0000014C_v352(void);
 s32 func_00000180(s32, s32, s32);
 s32 func_000002F0(void);
 s32 func_0000032C(void);
+s32 func_0000039C(s32);
 #if FW_VERSION == 352
 s32 func_000003FC(s32);
 #endif

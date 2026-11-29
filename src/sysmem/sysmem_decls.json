@@ -333,7 +333,6 @@
   "D_0000F878": "extern s32 D_0000F878;",
   "D_0000F87C": "extern s32 D_0000F87C;",
   "D_0000F8B8": "extern s32 D_0000F8B8;",
-  "D_0000F8C0": "extern M2C_UNK D_0000F8C0;",
   "D_0000F8C4": "extern struct D_0000F8C4_s D_0000F8C4;",
   "D_0000F8DC": "extern u8 D_0000F8DC;",
   "D_0000F8DD": "extern M2C_UNK D_0000F8DD;",

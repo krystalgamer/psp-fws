@@ -147,6 +147,7 @@ typedef struct {
 } SceIntrHandler;
 
 extern s32 D_00003ABC;
+extern s32 D_00004318;
 extern s32 D_00004500;
 extern M2C_UNK D_00005AC0;
 extern s32 D_00006240;

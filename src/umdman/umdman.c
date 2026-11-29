@@ -931,11 +931,17 @@ void func_0000279C(void) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/umdman", sceUmdMan_driver_43AA300A);
+void sceUmdMan_driver_43AA300A(void) {
+    sceKernelWaitSema(D_000179A0, 1, NULL);
+}
 
-INCLUDE_ASM("nonmatchings/umdman", func_0000310C);
+void func_0000310C(void) {
+    sceKernelPollSema(D_000179A0, 1);
+}
 
-INCLUDE_ASM("nonmatchings/umdman", sceUmdMan_driver_10089E13);
+void sceUmdMan_driver_10089E13(void) {
+    sceKernelSignalSema(D_000179A0, 1);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -963,9 +969,13 @@ s32 func_000027F4(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/umdman", func_00002F04);
+void func_00002F04(s32 arg0) {
+    D_00013280 = arg0;
+}
 
-INCLUDE_ASM("nonmatchings/umdman", func_00002F10);
+s32 func_00002F10(void) {
+    return D_00013280;
+}
 #endif
 
 #if FW_VERSION == 103
@@ -6682,7 +6692,13 @@ INCLUDE_ASM("nonmatchings/umdman", func_00009998);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/umdman", func_0000AD58);
+void func_0000AD58(s32 arg0) {
+    s32 temp_a0;
+
+    temp_a0 = sceKernelCpuSuspendIntr();
+    D_0000EC40 |= arg0;
+    sceKernelCpuResumeIntr(temp_a0);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -6853,7 +6869,21 @@ s32 func_000073D4(s32 unused, s32 *arg) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/umdman", func_000073D4);
+s32 func_000073D4(s32 unused, s32 *arg) {
+    void *sp0;
+    u32 sp4;
+    s32 temp_a1;
+
+    func_000087C4(&sp0);
+    temp_a1 = *arg;
+    if ((((temp_a1 == 8) | (temp_a1 == 0xA)) != 0) || ((u32) (temp_a1 - 6) >= 2U)) {
+
+    } else if (sceUmdManSPKStartCmd(0xC) != 0) {
+        func_000087C4(&sp4);
+    }
+    sceKernelSetEventFlag(D_00012C00, 0x400U);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -6874,7 +6904,13 @@ s32 func_00007660(void) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/umdman", func_000076D4);
+void func_000076D4(void) {
+    u32 v = *(volatile u32 *)0xBDF00038;
+
+    __asm__ volatile("sync");
+    *(volatile u32 *)0xBDF00038 = v | 4;
+    __asm__ volatile("sync");
+}
 #endif
 
 #if FW_VERSION == 152
@@ -6956,7 +6992,13 @@ s32 func_00007480(void) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/umdman", func_000074F4);
+void func_000074F4(void) {
+    u32 v = *(volatile u32 *)0xBDF00038;
+
+    __asm__ volatile("sync");
+    *(volatile u32 *)0xBDF00038 = v | 4;
+    __asm__ volatile("sync");
+}
 
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManSPKRestart);
 #else
@@ -7097,7 +7139,13 @@ s32 func_00007B48(void) {
 }
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/umdman", func_00007A74);
+s32 func_00007A74(void) {
+    s32 ret = func_000057C0();
+
+    if (ret < 0)
+        return ret;
+    return func_00005828(ret);
+}
 #endif
 
 #if FW_VERSION < 150
@@ -7140,7 +7188,13 @@ s32 sceUmdManSPKStartStep1(void) {
 #endif
 
 #if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/umdman", func_00007B5C);
+s32 func_00007B5C(void) {
+    s32 ret = func_000057C0();
+
+    if (ret < 0)
+        return ret;
+    return func_00005828(ret);
+}
 #endif
 
 s32 func_00007B94(void) {
@@ -7187,7 +7241,9 @@ void func_00007C3C(u32 v) {
 }
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/umdman", func_00007ED4);
+s32 func_00007ED4(void) {
+    return func_0000998C();
+}
 #endif
 
 #if FW_VERSION < 201
@@ -7197,7 +7253,11 @@ s32 func_0000A30C(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/umdman", func_00007B80);
+void func_00007B80(u32 mask) {
+    __asm__ volatile("sync");
+    *(volatile u32 *)0xBDF0002C |= mask;
+    __asm__ volatile("sync");
+}
 #endif
 
 #if FW_VERSION < 150
@@ -7225,7 +7285,11 @@ s32 func_00007C78(void) {
     return D_00012CD0;
 }
 
-INCLUDE_ASM("nonmatchings/umdman", func_00007C84);
+void func_00007C84(u32 mask) {
+    __asm__ volatile("sync");
+    *(volatile u32 *)0xBDF0002C |= mask;
+    __asm__ volatile("sync");
+}
 
 void func_00007CA8(void) {
     sceKernelWaitSema(D_00012C10, 1, NULL);
@@ -7422,17 +7486,19 @@ INCLUDE_ASM("nonmatchings/umdman", func_00008374);
 
 INCLUDE_ASM("nonmatchings/umdman", func_00008410);
 
-#if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/umdman", func_000084A0);
-
-INCLUDE_ASM("nonmatchings/umdman", sceUmdManLPNCreateCmd);
-#else
+#if FW_VERSION >= 102
 s32 func_000084A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg1 >= 0) {
         return 0;
     }
     return (arg2 | arg3) == arg0;
 }
+#else
+INCLUDE_ASM("nonmatchings/umdman", func_000084A0);
+#endif
+
+#if FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/umdman", sceUmdManLPNCreateCmd);
 #endif
 
 #if FW_VERSION >= 280

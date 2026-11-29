@@ -209,7 +209,7 @@ D_0000ECFC = 0x0000FC90; // rom:0xFD10
 g_kprintfHandler = 0x00010230; // rom:0x102B0
 g_kprintfArg = 0x00010234; // rom:0x102B4
 D_0000F8B8 = 0x00010238; // rom:0x102B8
-D_0000F8C0 = 0x00010240;
+g_MemBlockType = 0x00010240;
 D_0000F8C4 = 0x00010248;
 g_sysEventHandlers = 0x000102B0;
 D_0000F930 = 0x000102B4;
@@ -333,3 +333,4 @@ D_0000E718_v250 = 0x0000E718; // rom:0xE798
 // shared names (tools/add_version.py) end
 _FreeHeapMemory = 0x00000980; // type:func
 _AllocHeapMemory = 0x000001A4; // type:func
+g_MemPartMeUser = 0x0000FEE4;

@@ -138,7 +138,10 @@ INCLUDE_ASM("nonmatchings/syscon", module_reboot_before);
 INCLUDE_ASM("nonmatchings/syscon", sceSysconEnd);
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/syscon", func_00001120);
+s32 func_00001120(void) {
+    sceKernelDisableSubIntr(4, 4);
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/syscon", func_00001144);
 #endif
@@ -191,11 +194,7 @@ s32 sceSysconSetPollingMode(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/syscon", sceSysconSetPollingMode);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 103 && FW_VERSION < 282
 s32 sceSysconSetPollingMode(s32 arg0) {
     M2C_VFIELD(&D_00004600, s32, 0x128) = arg0;
     return 0;

@@ -1638,7 +1638,13 @@ s32 sceVshBridge_7BB63511(s32 a0) {
 #endif
 
 #if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_7BB63511);
+s32 sceVshBridge_7BB63511(s32 a0) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMgVideo_driver_31E2889D(a0);
+}
 #endif
 
 #if FW_VERSION >= 330 && FW_VERSION < 350
@@ -1786,7 +1792,13 @@ s32 sceVshBridge_69A60766(s32 a0) {
 #endif
 
 #if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_69A60766);
+s32 sceVshBridge_69A60766(s32 a0) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMgVideo_driver_2BF31464(a0);
+}
 #endif
 
 #if FW_VERSION >= 330 && FW_VERSION < 350
@@ -1940,7 +1952,13 @@ s32 sceVshBridge_95C9D89F(s32 a0) {
 #endif
 
 #if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_95C9D89F);
+s32 sceVshBridge_95C9D89F(s32 a0) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMgVideo_driver_EF33F67A(a0);
+}
 #endif
 
 #if FW_VERSION >= 330 && FW_VERSION < 350
@@ -1954,7 +1972,13 @@ s32 sceVshBridge_24C921AC(s32 a0, s32 a1, s32 a2) {
 #endif
 
 #if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_24C921AC);
+s32 sceVshBridge_24C921AC(s32 a0, s32 a1, s32 a2) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMgVideo_driver_C672B777(a0, a1, a2);
+}
 #endif
 
 #if FW_VERSION >= 330 && FW_VERSION < 350
@@ -3148,7 +3172,9 @@ s32 vshKernelLoadExecVSHMs1(const char *file, void *param) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshbridge", vshKernelLoadExecVSHMs1);
+s32 vshKernelLoadExecVSHMs1(const char *file, void *param) {
+    return sceKernelLoadExecVSHMs1(file, param);
+}
 #endif
 
 #if FW_VERSION < 103
@@ -3172,7 +3198,9 @@ s32 vshKernelLoadExecVSHMs2(const char *file, void *param) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshbridge", vshKernelLoadExecVSHMs2);
+s32 vshKernelLoadExecVSHMs2(const char *file, void *param) {
+    return sceKernelLoadExecVSHMs2(file, param);
+}
 #endif
 
 #if FW_VERSION < 103
