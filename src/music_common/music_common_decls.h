@@ -24,6 +24,7 @@ public:
 /* vtable _ZTV14Class_0001F298 is data (vptr = label - 8 + 8) */
 class Class_0001F298 {
 public:
+    Class_0001F298();
     virtual ~Class_0001F298();
 };
 #endif
@@ -80,6 +81,7 @@ public:
 class Class_0001FE78 {
 public:
     s32 unk4;
+    Class_0001FE78(void *arg1);
     virtual ~Class_0001FE78();
 };
 #endif
@@ -635,6 +637,8 @@ extern s32 D_00025B94;
 
 void _ZN14Class_0001EF20D0Ev(struct Unk_func_0000471C_0 *arg0);
 void _ZN14Class_0001EF20D2Ev(struct Unk_func_000046CC_0 *arg0);
+void _ZN14Class_0001F298C1Ev(M2C_UNK **arg0);
+void _ZN14Class_0001F298C2Ev(M2C_UNK **arg0);
 void _ZN14Class_0001F298D0Ev(M2C_UNK **arg0);
 void _ZN14Class_0001F298D1Ev(M2C_UNK **arg0);
 void _ZN14Class_0001F298D2Ev(M2C_UNK **arg0);
@@ -653,6 +657,8 @@ void _ZN14Class_0001FA68D2Ev(M2C_UNK **arg0);
 void _ZN14Class_0001FE40D0Ev(struct Unk_func_00010E50_0 *arg0);
 void _ZN14Class_0001FE40D1Ev(struct Unk_func_00010E00_0 *arg0);
 void _ZN14Class_0001FE40D2Ev(struct Unk_func_00010DB0_0 *arg0);
+void _ZN14Class_0001FE78C1EPv(struct Unk_func_000182A4_0 *arg0, void *arg1);
+void _ZN14Class_0001FE78C2EPv(struct Unk_func_00018260_0 *arg0, void *arg1);
 void _ZN14Class_0001FE78D0Ev(struct Unk_func_00018338_0 *arg0);
 void _ZN14Class_0001FE78D1Ev(struct Unk_func_00018310_0 *arg0);
 void _ZN14Class_0001FE78D2Ev(struct Unk_func_000182E8_0 *arg0);

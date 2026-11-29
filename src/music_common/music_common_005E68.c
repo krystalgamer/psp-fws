@@ -461,26 +461,14 @@ void music_common_DD1980DD(struct Unk_music_common_DD1980DD_0 *arg0) {
 #endif
 
 #if FW_VERSION < 350
-void func_00006210(M2C_UNK **arg0) {
-    *arg0 = &D_0001F298;
-    music_common_74CC985E((s32) ((u8 *) arg0 + 4));
-    music_common_74CC985E((s32) ((u8 *) arg0 + 0x14));
+Class_0001F298::Class_0001F298() {
+    music_common_74CC985E((s32) ((u8 *) this + 4));
+    music_common_74CC985E((s32) ((u8 *) this + 0x14));
 }
 #else
-void func_00006210(M2C_UNK **arg0) {
-    *arg0 = &D_0001F298;
-    music_common_9054BC13((s32) ((u8 *) arg0 + 4));
-    music_common_9054BC13((s32) ((u8 *) arg0 + 0x14));
-}
-
-INCLUDE_ASM("nonmatchings/music_common_005E68", music_common_894E982E);
-#endif
-
-#if FW_VERSION < 350
-void music_common_F1FD2E7C(M2C_UNK **arg0) {
-    *arg0 = &D_0001F298;
-    music_common_74CC985E((s32) ((u8 *) arg0 + 4));
-    music_common_74CC985E((s32) ((u8 *) arg0 + 0x14));
+Class_0001F298::Class_0001F298() {
+    music_common_9054BC13((s32) ((u8 *) this + 4));
+    music_common_9054BC13((s32) ((u8 *) this + 0x14));
 }
 #endif
 
@@ -2946,16 +2934,15 @@ INCLUDE_ASM("nonmatchings/music_common_005E68", func_000181A4);
 #endif
 
 #if FW_VERSION < 330
-void func_00018260(struct Unk_func_00018260_0 *arg0, void *arg1) {
-    arg0->unk0 = &D_0001FE78;
-    arg0->unk4 = sceKernelCreateEventFlag(arg1, 0x200U, 0U, NULL);
+Class_0001FE78::Class_0001FE78(void *arg1) {
+    this->unk4 = sceKernelCreateEventFlag(arg1, 0x200U, 0U, NULL);
 }
-#endif
-
+#else
 void func_000182A4(struct Unk_func_000182A4_0 *arg0, void *arg1) {
     arg0->unk0 = &D_0001FE78;
     arg0->unk4 = sceKernelCreateEventFlag(arg1, 0x200U, 0U, NULL);
 }
+#endif
 
 Class_0001FE78::~Class_0001FE78() {
     sceKernelDeleteEventFlag(this->unk4);
