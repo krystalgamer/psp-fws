@@ -10,11 +10,8 @@ void func_00041D54(void *arg0) {
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/music_plugin_00041D54", func_000415B0);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00041D54", func_00041A78);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00041D54", func_00041D54);
+Class_00060540::~Class_00060540() {
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1166,7 +1163,13 @@ __asm__(".globl _ZTV14Class_00060530\n_ZTV14Class_00060530 = D_00060530 - 8\n");
 
 #if FW_VERSION < 260
 INCLUDE_RODATA("nonmatchings/music_plugin_00041D54", D_00060540);
+#endif
 
+#if FW_VERSION >= 201 && FW_VERSION < 260
+__asm__(".globl _ZTV14Class_00060540\n_ZTV14Class_00060540 = D_00060540 - 8\n");
+#endif
+
+#if FW_VERSION < 260
 INCLUDE_RODATA("nonmatchings/music_plugin_00041D54", D_00060548);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00041D54", D_0006054C);
