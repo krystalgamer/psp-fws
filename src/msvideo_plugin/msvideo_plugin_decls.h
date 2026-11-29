@@ -55,6 +55,11 @@ namespace vsh {
     int GetString_Back(Locale);
 }
 }
+extern "C++" {
+namespace vsh {
+    RetByValue SetButtonNavigationString_Back(wchar_t const*);
+}
+}
 #endif
 
 #ifdef __cplusplus
@@ -2624,7 +2629,6 @@ s32 _ZN3paf8PhWidget9FindChildEPKci(s32, M2C_UNK *, M2C_UNK);
 M2C_UNK _ZN3paf8PhWidgetD2Ev(M2C_UNK **);
 M2C_UNK _ZN3paf9PhSRender8SetStyleEif(s32);
 s32 _ZN3vsh15GetString_EnterE6Locale(M2C_UNK);
-M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
 M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);
 M2C_UNK func_00000000(...);
 s32 func_000004F8(void);

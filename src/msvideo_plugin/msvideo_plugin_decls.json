@@ -78,7 +78,6 @@
   "_ZN3paf8PhWidgetD2Ev": "M2C_UNK _ZN3paf8PhWidgetD2Ev(M2C_UNK **);",
   "_ZN3paf9PhSRender8SetStyleEif": "M2C_UNK _ZN3paf9PhSRender8SetStyleEif(s32);",
   "_ZN3vsh15GetString_EnterE6Locale": "s32 _ZN3vsh15GetString_EnterE6Locale(M2C_UNK);",
-  "_ZN3vsh30SetButtonNavigationString_BackEPKw": "M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);",
   "_ZN3vsh31SetButtonNavigationString_EnterEPKw": "M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);",
   "func_00000000": "M2C_UNK func_00000000();",
   "func_000004F8": "s32 func_000004F8(void);",
@@ -1788,7 +1787,7 @@
   "sce_paf_private_strlen": "s32 sce_paf_private_strlen(s32);"
  },
  "types": {
-  "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int ShowButtonNavigation_Back(bool);\n    int ShowButtonNavigation_Enter(bool);\n}\n}\nnamespace vsh {\nclass MessageDialog {\npublic:\n    int HideDelete();\n};\n}\nnamespace paf {\nclass PhApplication {\npublic:\n    static int FinishDispList();\n    static int StartDispList();\n};\n}\nnamespace paf {\nclass PhHandler {\npublic:\n    int KillTimerCB(int);\n};\n}\nclass vec4;\nnamespace paf {\nclass PhSRender {\npublic:\n    int GetStyle(int, bool&) const;\n    int GetStyle(int, int&) const;\n    int GetStyle(int, vec4&) const;\n    int SetStyle(int, int);\n    int SetStyle(int, vec4 const&);\n    int GetStyle(int, float&) const;\n};\n}\nenum Locale {};\nextern \"C++\" {\nnamespace vsh {\n    int GetString_Back(Locale);\n}\n}\n#endif",
+  "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int ShowButtonNavigation_Back(bool);\n    int ShowButtonNavigation_Enter(bool);\n}\n}\nnamespace vsh {\nclass MessageDialog {\npublic:\n    int HideDelete();\n};\n}\nnamespace paf {\nclass PhApplication {\npublic:\n    static int FinishDispList();\n    static int StartDispList();\n};\n}\nnamespace paf {\nclass PhHandler {\npublic:\n    int KillTimerCB(int);\n};\n}\nclass vec4;\nnamespace paf {\nclass PhSRender {\npublic:\n    int GetStyle(int, bool&) const;\n    int GetStyle(int, int&) const;\n    int GetStyle(int, vec4&) const;\n    int SetStyle(int, int);\n    int SetStyle(int, vec4 const&);\n    int GetStyle(int, float&) const;\n};\n}\nenum Locale {};\nextern \"C++\" {\nnamespace vsh {\n    int GetString_Back(Locale);\n}\n}\nextern \"C++\" {\nnamespace vsh {\n    RetByValue SetButtonNavigationString_Back(wchar_t const*);\n}\n}\n#endif",
   "0_paf::PhButton": "#ifdef __cplusplus\nnamespace paf {\nclass PhButton {\npublic:\n    virtual ~PhButton();\n};\n}\n#endif",
   "Class_00047050": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00047050 is data (vptr = label - 8 + 8) */\nclass Class_00047050 : public paf::PhWidget {\npublic:\n    virtual ~Class_00047050();\n};\n#endif",
   "Class_000481D0": "#ifdef __cplusplus\n/* vtable _ZTV14Class_000481D0 is data (vptr = label - 8 + 8) */\nclass Class_000481D0 {\npublic:\n    virtual ~Class_000481D0();\n};\n#endif",
