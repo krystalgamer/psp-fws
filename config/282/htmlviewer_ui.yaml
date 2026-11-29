@@ -15,6 +15,7 @@ options:
   cache_path: tmp/build/282/.splat_cache.htmlviewer_ui
   symbol_addrs_path:
     - config/282/symbol_addrs.htmlviewer_ui.txt
+    - config/282/func_starts.htmlviewer_ui.txt
     - tmp/build/282/prx_syms.htmlviewer_ui.txt
   reloc_addrs_path: [tmp/build/282/reloc_addrs.htmlviewer_ui.txt]
   asset_path: tmp/assets/282/htmlviewer_ui
@@ -53,6 +54,9 @@ segments:
     vram: 0x0
     subsegments:
       - [0x80, c, htmlviewer_ui]
+      - [0x4AAF8, c, htmlviewer_ui_282_libgu]
+      - [0x5235C, c, htmlviewer_ui_282_libwave]
+      - [0x53DBC, c, htmlviewer_ui_282_tail]
       - { start: 0x59FA8, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x5A938, type: prxpad, order: .text }
       - { start: 0x5A940, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
@@ -67,6 +71,9 @@ segments:
       - { start: 0x5B280, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - { start: 0x5B2BC, type: prxpad, order: .rodata }
       - [0x5B2C0, .rodata, htmlviewer_ui]
+      - [0x5DF10, .rodata, htmlviewer_ui_282_libgu]
+      - [0x5E7D0, .rodata, htmlviewer_ui_282_libwave]
+      - [0x5E808, .rodata, htmlviewer_ui_282_tail]
   - name: htmlviewer_ui_seg1
     type: code
     start: 0x5EF60
