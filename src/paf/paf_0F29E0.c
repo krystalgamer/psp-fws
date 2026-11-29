@@ -1086,13 +1086,13 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000A1BEC);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-void func_000A1C0C(s32 arg0, s32 arg1) {
-    _ZN3paf7PhSPrim8SetStyleEii(arg0 + 0x20);
+void func_000A1C0C(s32 arg0, s32 arg1, s32 arg2) {
+    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::SetStyle((int) (arg1), (int) (arg2));
 }
 #endif
 
 #if FW_VERSION == 100
-void func_000A1C0C(s32 arg0, s32 arg1) {
+void func_000A1C0C(s32 arg0, s32 arg1, s32 arg2) {
     func_00069170(arg0 + 0x20, arg1);
 }
 #endif
@@ -1128,13 +1128,13 @@ void func_000A1C60(s32 arg0, s32 arg1, bool* arg2) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-void func_000A1C7C(s32 arg0, s32 arg1) {
-    _ZNK3paf7PhSPrim8GetStyleEiRi(arg0 + 0x20);
+void func_000A1C7C(s32 arg0, s32 arg1, s32 arg2) {
+    ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::GetStyle((int) (arg1), *(int *) (arg2));
 }
 #endif
 
 #if FW_VERSION == 100
-void func_000A1C7C(s32 arg0, s32 arg1) {
+void func_000A1C7C(s32 arg0, s32 arg1, s32 arg2) {
     func_000693F8(arg0 + 0x20, arg1);
 }
 #endif

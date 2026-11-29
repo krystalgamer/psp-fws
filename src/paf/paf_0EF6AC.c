@@ -392,10 +392,10 @@ void func_000F2074(struct Unk_func_000F2074_0 *arg0) {
     _ZN3paf8PhWidget8SetStyleEif((s32) arg0);
 }
 
-void func_000F209C(struct Unk_func_000F209C_0 *arg0) {
+void func_000F209C(struct Unk_func_000F209C_0 *arg0, s32 arg1, s32 arg2) {
     arg0->unk334 = 1;
     arg0->unk335 = 1;
-    _ZN3paf8PhWidget8SetStyleEiRK4vec4((s32) arg0);
+    ((paf::PhWidget *) ((s32) arg0))->paf::PhWidget::SetStyle((int) (arg1), *(vec4 const *) (arg2));
 }
 
 void func_000F20C4(struct Unk_func_000F20C4_0 *arg0) {
