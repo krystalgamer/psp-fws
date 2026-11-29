@@ -5448,9 +5448,20 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_044E48", func_0006112C);
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_044E48", func_0006115C);
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_044E48", func_0006118C);
+#endif
 
+#if FW_VERSION >= 301 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_044E48", func_000611B4);
+#endif
 
+#if FW_VERSION == 300
+s32 func_000611B4(s32 arg0) {
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000B40F0;
+    return func_00061580(M2C_FIELD(arg0, s32 *, 4));
+}
+#endif
+
+#if FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_044E48", func_000611DC);
 
 void func_0006065C(void) {

@@ -5233,7 +5233,7 @@ M2C_UNK func_000610B0(s32);
 s32 func_000610FC(s32);
 s32 func_0006115C(s32);
 void func_0006118C(struct Unk_func_0006118C_0 *arg0);
-s32 func_000611B4(s32);
+s32 func_000611B4(s32 arg0);
 void func_000611DC(struct Unk_func_000611DC_0 *arg0);
 void func_00061218(void);
 void func_00061218_v350(void);
