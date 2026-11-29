@@ -5769,7 +5769,7 @@ void func_000BF800(s32 arg0);
 s32 func_000BF81C(s32, s32);
 void func_000BFC78(struct Unk_func_000BFC78_0 *arg0, s32 arg1);
 void func_000BFDB4(void);
-M2C_UNK func_000C001C(s32);
+M2C_UNK func_000C001C(s32 arg0);
 s32 func_000C002C(void);
 void func_000C043C(struct Unk_func_000C043C_0 *arg0);
 s32 func_000C056C(s32, s32, s32, s32, s32);

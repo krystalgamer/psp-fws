@@ -599,13 +599,9 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BE438);
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_fflush);
 #endif
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000C001C);
-#else
 M2C_UNK func_000C001C(s32 arg0) {
     return 0;
 }
-#endif
 
 #if FW_VERSION == 282
 s32 sce_paf_private_fflush(void) {
