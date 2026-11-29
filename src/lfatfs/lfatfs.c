@@ -2840,7 +2840,23 @@ s32 disk_read(UFatUnit *unit, void *buf, s32 sector, s32 count) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/lfatfs", disk_read);
+s32 disk_read(UFatUnit *unit, void *buf, s32 sector, s32 count) {
+    s32 ret;
+
+    if (sector < 0 || count < 1 || unit->devSectors < sector + count) {
+        return 0x80010005;
+    }
+    ret = func_0000BA84(unit->fd, (SceOff)sector << unit->devShift, 0);
+    if (ret < 0) {
+        return ret;
+    }
+    ret = func_0000BB24_v103(unit->fd, buf, count << unit->devShift);
+    if (ret < 0) {
+        Kprintf("lfatfs.c:%s:r:0x%x\n", "disk_read", ret);
+        return ret;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -3102,7 +3118,25 @@ s32 func_00003DB8(UFatUnit *unit, const void *buf, s32 sector, s32 count) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/lfatfs", func_00003DB8);
+s32 func_00003DB8(UFatUnit *unit, const void *buf, s32 sector, s32 count) {
+    s32 ret;
+
+    if (sector < 0 || count < 1 || unit->devSectors < sector + count) {
+        return 0x80010005;
+    }
+    if (unit->flags & 2) {
+        return 0x8001001E;
+    }
+    ret = func_0000BA84(unit->fd, (SceOff)sector << unit->devShift, 0);
+    if (ret < 0) {
+        return ret;
+    }
+    ret = func_0000BA7C(unit->fd, buf, count << unit->devShift);
+    if (ret >= 0) {
+        return 0;
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -4035,7 +4069,14 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_00009514);
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/lfatfs", func_0000955C);
+s32 func_0000955C(SceIoIob *iob) {
+    if (k1IsUserMode()) {
+        if (sceKernelGetUserLevel(iob) < 4) {
+            return 0x8001000D;
+        }
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 150
