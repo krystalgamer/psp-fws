@@ -122,6 +122,39 @@ def base_call_args(mangled, args):
     return ", ".join(f"({t}) ({p})" for t, p in zip(types, parts))
 
 
+def c1_only(v, mod, gs, comp, cls_of, declared, structs, pair_by_c2):
+    """C functions that are a class's complete ctor alone (C2 dropped by gc: no derived class): they
+    call the base C2 first and then store the class's vptr. -> single-function `pair` groups."""
+    import bisect
+    grouped = {x for g in gs for _, x in g["funcs"]}
+    names, starts, _, _ = CG.load(v, mod)
+    addr_of = {nm: a for a, nm in starts.items()}
+    lab_addr = {nm: a for a, nm in names.items()}
+    sa = sorted(starts)
+    out = []
+    for lst in comp.values():
+        for _, e in lst:
+            if e.kind != "cfunc" or not e.name.startswith("func_") or e.name in grouped:
+                continue
+            lm = re.search(r"^    (?:\*arg0|arg0->unk0|M2C_FIELD\(arg0, [\w ]+\*+, 0\)) = (?:\([^)]*\) )?&(D_\w+);$",
+                           e.text, re.M)
+            if not lm or lab_addr.get(lm[1]) not in cls_of:
+                continue
+            cls = cls_of[lab_addr[lm[1]]]
+            bc = declared.get(cls, (None, None))[1]
+            nt = ctor_body(e.text, lm[1], structs) if bc else None
+            if not nt or not nt[3] or not (nt[3].startswith(f"_ZN{CC.mangle_cls(bc)}C2E") or nt[3] in pair_by_c2):
+                continue
+            a0 = addr_of.get(e.name)
+            if a0 is None:
+                continue
+            i = bisect.bisect_right(sa, a0)
+            size = (sa[i] if i < len(sa) else a0 + 4) - a0
+            out.append({"kind": "pair", "single": True, "funcs": [(a0, e.name)], "sizes": [size], "shapes": [[]],
+                        "vptr": lab_addr[lm[1]], "vptr_label": lm[1], "base": nt[3]})
+    return out
+
+
 def ctor_shapes(flags, size):
     key = 0x100 + size  # template_shapes caches by (flags, key)
     CC.TEMPLATES[key] = CTOR_TEMPLATES[size]
@@ -182,6 +215,7 @@ def main():
                 cls_of[g["vptr"]] = m[2]
         vptr_of = {c: p for p, c in cls_of.items()}
         pair_by_c2 = {g["funcs"][0][1]: g for g in gs if g["kind"] == "pair"}
+        gs = gs + c1_only(v, mod, gs, comp, cls_of, declared, structs, pair_by_c2)
         for g in gs:
             if g["kind"] != "pair" or g["vptr"] not in cls_of:
                 continue
@@ -204,7 +238,7 @@ def main():
             where = None
             for f, lst in comp.items():
                 idx = [i for i, (_, e) in enumerate(lst) if e.name in names]
-                if len(idx) == 2 and [lst[i][1].name for i in idx] == names and idx[1] == idx[0] + 1:
+                if len(idx) == len(names) and [lst[i][1].name for i in idx] == names and idx[-1] == idx[0] + len(names) - 1:
                     where = (f, [lst[i][0] for i in idx])
                 elif idx:
                     where = where or "split"
@@ -304,7 +338,7 @@ def main():
         if fs.exists():
             fs.write_text(ft)
 
-    done_base = set()
+    done_base, single_units = set(), set()
     for v, base, bg in base_renames:
         if (v, base) in done_base:
             continue
@@ -333,7 +367,9 @@ def main():
             add = [f[1] for o, f in sorted(fields.items()) if o not in fs]
             if add:
                 types[k] = types[k].replace("public:\n", "public:\n" + "".join(f"    {d}\n" for d in add), 1)
-        rename_cfg(v, g["funcs"], ctor_names(cls, sig))
+        rename_cfg(v, g["funcs"], ctor_names(cls, sig)[2 - len(g["funcs"]):])  # C1-only: its C1 name
+        if len(g["funcs"]) == 1:
+            single_units.add(f)
         k, base = declared[cls]
         types[k] = declare_ctor(types[k], cls, params)
         if base and base in declared:
@@ -355,6 +391,8 @@ def main():
                     txt = re.sub(rf"\b{o}\b", nn, txt)
                 out.append(FM.Entry(frozenset(vs), e.kind, e.name, txt))
         f.write_text(FM.emit(FM.dedupe(out), fv))
+    for f in single_units:
+        CC.mark_function_sections(f)
     for m in renames.values():
         for o, nn in m.items():
             if o in store["funcs"] and nn not in store["funcs"]:
