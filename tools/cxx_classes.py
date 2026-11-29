@@ -391,6 +391,9 @@ def main():
             if not isinstance(where, tuple):
                 why["entries not consecutive" if where == "split" else "entries not found"] += 1
                 continue
+            if "/* lang: c++ */" not in where[0].read_text():
+                why["not a C++ unit"] += 1  # e.g. a separate C library TU
+                continue
             flags = unit_flags(where[0], v)
             body = None
             if nt:
