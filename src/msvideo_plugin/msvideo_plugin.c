@@ -27,7 +27,7 @@ s32 module_stop(void) {
 }
 #endif
 
-#if FW_VERSION == 201
+#if FW_VERSION >= 201
 s32 module_stop(void) {
     func_0005FF5C();
     return 0;
