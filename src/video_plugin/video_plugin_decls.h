@@ -573,7 +573,6 @@ void _ZN14Class_00041598D0Ev(s32 **arg0);
 void _ZN14Class_00041598D1Ev(s32 **arg0);
 void _ZN14Class_00041F08D0Ev(M2C_UNK **arg0);
 void _ZN14Class_00041F08D1Ev(M2C_UNK **arg0);
-void _ZN14Class_00041F30C1Eii(void *arg0, s32 arg1, s32 arg2);
 void _ZN14Class_00041F30C2Eii(void *arg0, s32 arg1, s32 arg2);
 void _ZN14Class_00041F30D1Ev(s32 **arg0);
 void _ZN14Class_00041F30D2Ev(s32 **arg0);
