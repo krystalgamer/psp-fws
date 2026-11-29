@@ -787,14 +787,25 @@ def once(retrying=False):
             built = (ROOT / "tmp/build" / new / f"{mod}.prx").read_bytes() if (ROOT / "tmp/build" / new / f"{mod}.prx").exists() else b""
             text = "".join(f.read_text() for f in cfiles)
             csyms = set(alias.values())
-            live = [n for n in mods.funcs if status.get(n) == "shared" and (n in csyms or re.search(rf"^(?!static)[^\n;#]*\b{n}\([^;{{}}]*\)\s*\{{", text, re.M))]
+            # shared C is named by REF; NEW's split may still call the function by its own (unrenamed) name
+            rn2nn = {rn: nn for nn, rn in nmap.items()}
+            esym = {}
+            if built:
+                from elftools.elf.elffile import ELFFile as _E
+                for s_ in _E(open(ROOT / "tmp/build" / new / f"{mod}.elf", "rb")).get_section_by_name(".symtab").iter_symbols():
+                    if s_["st_info"]["type"] == "STT_FUNC" and s_["st_size"]:
+                        esym[s_.name] = (mods.text_off + s_["st_value"], mods.text_off + s_["st_value"] + s_["st_size"], None)
+            fr = {n: mods.funcs.get(n) or mods.funcs.get(rn2nn.get(n, "")) or esym.get(n) for n in status}
+            live = [n for n in status if status[n] == "shared" and fr.get(n)
+                    and (n in csyms or re.search(rf"^(?!static)[^\n;#]*\b{n}\([^;{{}}]*\)\s*\{{", text, re.M))]
             cls = argparse.Namespace(version=new, module=mod)
             moved = AD.first_displaced(mods, cls) if built else None
+            differ = [n for n in live if n not in demoted and built[fr[n][0]:fr[n][1]] != mods.base[fr[n][0]:fr[n][1]]]
             if moved is not None:
-                before = [(mods.funcs[n][0] - mods.text_off, n) for n in live if mods.funcs[n][0] - mods.text_off < moved]
-                bad = [max(before)[1]] if before else []
+                before = [(fr[n][0] - mods.text_off, n) for n in live if fr[n][0] - mods.text_off < moved and n not in demoted]
+                bad = [max(before)[1]] if before else differ[:1]
             else:
-                bad = [n for n in live if built[mods.funcs[n][0]:mods.funcs[n][1]] != mods.base[mods.funcs[n][0]:mods.funcs[n][1]]]
+                bad = differ
             bad = [n for n in bad if n not in demoted]
             demoted.update(bad)
             if not bad:
