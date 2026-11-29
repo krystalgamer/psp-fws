@@ -2684,20 +2684,12 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001362C);
 void func_0001366C(s32 arg0) {
     func_00013688(arg0);
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00013688);
-#endif
-
-#if FW_VERSION == 100
 void func_00013688(s32 arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
 }
-#endif
 
-#if FW_VERSION < 201
 void func_00013694(void) {
     func_000136B0();
 }
