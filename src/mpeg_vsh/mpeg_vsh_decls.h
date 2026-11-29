@@ -130,6 +130,7 @@ s32 func_00001EFC(s32, s32, s32);
 s32 func_00001F8C(s32 arg0, s32 *arg1);
 s32 func_00001FC8(s32 *arg0);
 s32 func_00001FFC(s32 arg0, s32 *arg1);
+s32 func_0000302C(s32, s32, s32);
 s32 func_00003220(s32);
 s32 func_00003290(s32);
 s32 func_00003360(s32, s32, s32, s32);

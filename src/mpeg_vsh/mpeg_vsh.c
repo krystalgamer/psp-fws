@@ -1304,7 +1304,15 @@ s32 sceMpegRingbufferConstruct(void *arg0, s32 arg1, void *arg2, s32 arg3, s32 a
 
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegRingbufferDestruct);
 
-INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegRingbufferPut);
+s32 sceMpegRingbufferPut(s32 arg0, s32 arg1, s32 arg2) {
+    s32 var_v1;
+
+    var_v1 = 0x80618008;
+    if (func_00007A14() >= 0x3F0) {
+        var_v1 = func_0000302C(arg0, arg1, arg2);
+    }
+    return var_v1;
+}
 
 s32 sceMpegRingbufferAvailableSize(void *arg0) {
     s32 var_v1;
