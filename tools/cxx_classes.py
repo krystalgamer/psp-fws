@@ -40,6 +40,7 @@ spec = importlib.util.spec_from_file_location("cxx_groups", ROOT / "tools/cxx_gr
 CG = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(CG)
 
+NAME_WHY = {}
 MANGLED = re.compile(r"^_ZN(\d+)(Class_\w+?)D[012]Ev$")
 TRIVIAL = ((0x10, 0x10, 0x28), (0x28, 0x28, 0x38))
 
@@ -432,6 +433,9 @@ def main():
         if not todo:
             if why:
                 reasons[max(why, key=why.get)] += 1
+                for g in c["by"].values():
+                    for _, n in g["funcs"]:
+                        NAME_WHY[n] = max(why, key=why.get)
             continue
         if why:
             reasons["some versions skipped"] += 1
@@ -457,11 +461,45 @@ def main():
     for p in [p for p in plans if dup[p["cls"]] > 1 or p["cls"] in ambiguous]:
         plans.remove(p)
         reasons["vtable shared by groups"] += 1
+        for t in p["todo"].values():
+            for n in t["names"]:
+                NAME_WHY[n] = "vtable shared by groups"
     d2_of = {}  # (version, D2 name) -> plan
     for p in plans:
         for v, t in p["todo"].items():
             d2_of[(v, t["names"][0])] = p
     ok, state = [], {}
+
+    _lone, _ld = {}, {}
+
+    def lone_d2(v, b):
+        if (v, b) in _lone:
+            return _lone[(v, b)]
+        if v not in _ld:
+            _ld[v] = CG.load(v, mod)
+        names, starts, raw, segs = _ld[v]
+        addr = {n: a for a, n in starts.items()}.get(b)
+        out = None
+        if addr is not None:
+            nxt = min((a for a in starts if a > addr), default=addr + 0x40)
+            hi, vp = {}, None
+            for x in range(addr, min(nxt, addr + 0x40), 4):
+                w = CG.word(raw, segs, x)
+                op, rs, rt, imm = w >> 26, (w >> 21) & 31, (w >> 16) & 31, w & 0xFFFF
+                if op == 15:
+                    hi[rt] = imm << 16
+                elif op == 9 and rs in hi:
+                    hi[rt] = (hi[rs] + (imm - 0x10000 if imm & 0x8000 else imm)) & 0xFFFFFFFF
+                elif op == 43 and imm == 0 and rt in hi and rs == 4:
+                    vp = hi[rt]
+                    break
+            lbl = names.get(vp) if vp else None
+            if lbl and CG.word(raw, segs, vp - 8) == 0 and CG.word(raw, segs, vp - 4) == 0:
+                bc = "Class_" + lbl.replace("D_", "")
+                if bc not in taken:
+                    out = (bc, {"funcs": [(addr, b)], "vptr_label": lbl, "vtable_zero": True})
+        _lone[(v, b)] = out
+        return out
 
     def resolve(p, depth=0):
         if id(p) in state:
@@ -486,6 +524,12 @@ def main():
                 ci, g = group_of[(v, b)]
                 bases.add(cname[ci])
                 asm_bases.setdefault(cname[ci], {})[v] = g
+            elif b and b.startswith("func_") and lone_d2(v, b):
+                # a base destructor whose D1/D0 clones are gone from the binary (only derived classes
+                # used it): the class comes from its own vptr store, the function becomes its D2
+                bc, g = lone_d2(v, b)
+                bases.add(bc)
+                asm_bases.setdefault(bc, {})[v] = g
             else:
                 bases.add(None)
         if len(bases) != 1 or None in bases:
@@ -502,6 +546,9 @@ def main():
     for p in plans:
         if not resolve(p):
             reasons["base not a class"] += 1
+            for t in p["todo"].values():
+                for n in t["names"]:
+                    NAME_WHY[n] = "base not a class: " + str(t["base"])
         elif p["cls"] in declared and declared[p["cls"]] != p["base_cls"]:
             reasons["declared with another base"] += 1
         else:
@@ -518,6 +565,8 @@ def main():
     already = sum(1 for c in clusters if all(all(MANGLED.match(n) for _, n in g["funcs"]) for g in c["by"].values()))
     print(f"{mod}: {total} dtor groups, {trivial} trivial, {already} done, {len(ok)} to convert; skipped: "
           + ", ".join(f"{k} {n}" for k, n in sorted(reasons.items())))
+    if os.environ.get("CXX_WHY"):
+        Path(os.environ["CXX_WHY"]).write_text(json.dumps(NAME_WHY))
     if a.v:
         for p in ok:
             print(f"  {p['cls']} : {p['base_cls'] or '-'}  versions {' '.join(sorted(p['todo'], key=fwnum))}")
