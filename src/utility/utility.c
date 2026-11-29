@@ -428,7 +428,14 @@ s32 sceUtility_private_17CB4D96(void) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/utility", sceUtility_private_17CB4D96);
+s32 sceUtility_private_17CB4D96(void) {
+    s32 sp0;
+
+    sp0 = func_000011D4();
+    sceKernelWaitEventFlag(D_00005138_v150, 1U, 0x20, NULL, NULL);
+    func_00001200(sp0);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 250
@@ -540,7 +547,14 @@ s32 sceUtility_private_1DFA62EF(void) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/utility", sceUtility_private_1DFA62EF);
+s32 sceUtility_private_1DFA62EF(void) {
+    s32 sp0;
+
+    sp0 = func_000011D4();
+    sceKernelSetEventFlag(D_00005138_v150, 0x20U);
+    func_00001200(sp0);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 150
