@@ -1792,7 +1792,13 @@ s32 sceVshBridge_69A60766(s32 a0) {
 #endif
 
 #if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/vshbridge", sceVshBridge_69A60766);
+s32 sceVshBridge_69A60766(s32 a0) {
+    if (sceKernelGetUserLevel() < 4) {
+        asm volatile("break");
+        return 0x80000023;
+    }
+    return sceMgVideo_driver_2BF31464(a0);
+}
 #endif
 
 #if FW_VERSION >= 330 && FW_VERSION < 350
@@ -3166,7 +3172,9 @@ s32 vshKernelLoadExecVSHMs1(const char *file, void *param) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshbridge", vshKernelLoadExecVSHMs1);
+s32 vshKernelLoadExecVSHMs1(const char *file, void *param) {
+    return sceKernelLoadExecVSHMs1(file, param);
+}
 #endif
 
 #if FW_VERSION < 103

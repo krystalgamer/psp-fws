@@ -137,6 +137,7 @@ s32 sceMgVideo_driver_0B34992C(s32 a0, s32 a1, s32 a2);
 s32 sceMgVideo_driver_14186E4D(void);
 s32 sceMgVideo_driver_1CEB8922(s32 a0, s32 a1, s32 a2, s32 a3);
 s32 sceMgVideo_driver_281D7964(s32 a0);
+s32 sceMgVideo_driver_2BF31464(s32 a0);
 s32 sceMgVideo_driver_2C3149A3(s32 a0, s32 a1, s32 a2);
 s32 sceMgVideo_driver_31E2889D(s32 a0);
 s32 sceMgVideo_driver_38A97269(s32 a0, s32 a1);
