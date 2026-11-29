@@ -2431,9 +2431,18 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000087CC);
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00008814);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000898C);
+#endif
 
+#if FW_VERSION == 100
 void func_00008A24(s32 **arg0, s32 arg1) {
     func_0000BE84(arg0, arg1);
+    *arg0 = &D_0001FDE0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+void func_00008A24(s32 **arg0, s32 arg1) {
+    _ZN14Class_0001FE90C2Ei(arg0, arg1);
     *arg0 = &D_0001FDE0;
 }
 #endif
@@ -2989,7 +2998,9 @@ void func_0000BC30(void) {
 void func_0000BC4C(void) {
     sce_paf_private_qsort();
 }
+#endif
 
+#if FW_VERSION == 100
 void func_0000BC68(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0001FEA0;
     func_0000BD48(arg0);
@@ -2997,7 +3008,19 @@ void func_0000BC68(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x10) = -1;
     M2C_FIELD(arg0, s32 *, 0x14) = -1;
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+void _ZN14Class_0001FEA0C2Ei(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0001FEA0;
+    func_0000BD48(arg0);
+    M2C_FIELD(arg0, s32 *, 4) = arg1;
+    M2C_FIELD(arg0, s32 *, 0x10) = -1;
+    M2C_FIELD(arg0, s32 *, 0x14) = -1;
+}
+#endif
+
+#if FW_VERSION == 100
 void func_0000BCB4(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0001FEA0;
     func_0000BD48(arg0);
@@ -3008,6 +3031,14 @@ void func_0000BCB4(void *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
+void _ZN14Class_0001FEA0C1Ei(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0001FEA0;
+    func_0000BD48(arg0);
+    M2C_FIELD(arg0, s32 *, 4) = arg1;
+    M2C_FIELD(arg0, s32 *, 0x10) = -1;
+    M2C_FIELD(arg0, s32 *, 0x14) = -1;
+}
+
 Class_0001FEA0::~Class_0001FEA0() {
 }
 #endif
@@ -3071,7 +3102,15 @@ void func_0000BE3C(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0xC) = 0;
     }
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+Class_0001FE90::Class_0001FE90(s32 arg1) : Class_0001FEA0(arg1) {
+    func_0000BF7C(this);
+}
+#endif
+
+#if FW_VERSION == 100
 void func_0000BE84(s32 **arg0, s32 arg1) {
     func_0000BC68(arg0, arg1);
     *arg0 = &D_0001FE90;
@@ -3692,7 +3731,9 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00007824);
 
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000EC00);
+#endif
 
+#if FW_VERSION == 100
 void func_0000EC20(void *arg0, s32 arg1, s32 arg2) {
     func_0000BC68(arg0, arg1);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000200B8;
@@ -3701,7 +3742,20 @@ void func_0000EC20(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     func_0000EE7C((s32) arg0);
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+void func_0000EC20(void *arg0, s32 arg1, s32 arg2) {
+    _ZN14Class_0001FEA0C2Ei(arg0, arg1);
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000200B8;
+    _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_(arg0 + 0x24, 0);
+    M2C_FIELD(arg0, s32 *, 0x28) = arg2;
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    func_0000EE7C((s32) arg0);
+}
+#endif
+
+#if FW_VERSION == 100
 void func_0000EC78(void *arg0, s32 arg1, s32 arg2) {
     func_0000BC68(arg0, arg1);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000200B8;
@@ -3710,7 +3764,20 @@ void func_0000EC78(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     func_0000EE7C((s32) arg0);
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+void func_0000EC78(void *arg0, s32 arg1, s32 arg2) {
+    _ZN14Class_0001FEA0C2Ei(arg0, arg1);
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000200B8;
+    _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_(arg0 + 0x24, 0);
+    M2C_FIELD(arg0, s32 *, 0x28) = arg2;
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    func_0000EE7C((s32) arg0);
+}
+#endif
+
+#if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000ECD0);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000ED5C);
