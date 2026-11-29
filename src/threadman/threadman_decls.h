@@ -814,6 +814,7 @@ s32 func_0000BDC8(u32 *clock, void *handler, void *arg);
 s32 func_0000BEBC(s32, s32);
 SceSysmemUidCB *func_0000BFC0(void);
 void func_0000C048(SceSysmemUidCB *cb);
+u64 func_0000C46C(void);
 s32 func_0000DAF4(s32, s32);
 s32 func_0000DDDC(void *arg0);
 s32 func_0000DE04(void);

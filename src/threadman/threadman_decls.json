@@ -97,6 +97,7 @@
   "func_0000BEBC": "s32 func_0000BEBC(s32, s32);",
   "func_0000BFC0": "SceSysmemUidCB *func_0000BFC0(void);",
   "func_0000C048": "void func_0000C048(SceSysmemUidCB *cb);",
+  "func_0000C46C": "u64 func_0000C46C(void);",
   "func_0000DAF4": "s32 func_0000DAF4(s32, s32);",
   "func_0000DDDC": "s32 func_0000DDDC(void *arg0);",
   "func_0000DE04": "s32 func_0000DE04(void);",
