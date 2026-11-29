@@ -31,6 +31,17 @@ public:
     static int StartDispList();
 };
 }
+class vec4;
+namespace paf {
+class PhSRender {
+public:
+    int GetStyle(int, bool&) const;
+    int GetStyle(int, int&) const;
+    int GetStyle(int, vec4&) const;
+    int SetStyle(int, int);
+    int SetStyle(int, vec4 const&);
+};
+}
 #endif
 
 #ifdef __cplusplus
@@ -1537,6 +1548,7 @@ typedef struct Class_0002AAF0 Class_0002AAF0;
 typedef struct Class_0002C150 Class_0002C150;
 typedef struct MessageDialog MessageDialog;
 typedef struct PhApplication PhApplication;
+typedef struct PhSRender PhSRender;
 struct Class_0002AAF0 {
     void *vptr;
 };
@@ -1549,6 +1561,9 @@ struct MessageDialog {
     void *vptr;
 };
 struct PhApplication {
+    void *vptr;
+};
+struct PhSRender {
     void *vptr;
 };
 #endif
@@ -1636,13 +1651,8 @@ void _ZN14Class_0002C150C2Ev(M2C_UNK **arg0);
 void _ZN14Class_0002C150D0Ev(M2C_UNK **arg0);
 void _ZN14Class_0002C150D1Ev(M2C_UNK **arg0);
 s32 _ZN14Class_0002C150D2Ev(void *self);
-M2C_UNK _ZN3paf9PhSRender8SetStyleEiRK4vec4(s32);
 M2C_UNK _ZN3paf9PhSRender8SetStyleEif(s32);
-M2C_UNK _ZN3paf9PhSRender8SetStyleEii(s32);
-M2C_UNK _ZNK3paf9PhSRender8GetStyleEiR4vec4(s32);
-M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRb(s32);
 M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRf(s32);
-M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRi(s32);
 void func_0000018C(void);
 void func_0000018C_v310(void);
 void func_0000018C_v311(void);
@@ -1950,19 +1960,19 @@ void func_00013A34(M2C_UNK **arg0);
 void func_00013A5C(struct Unk_func_00013A5C_0 *arg0);
 void func_00013A78(struct Unk_func_00013A78_0 *arg0);
 void func_00013AAC(struct Unk_func_00013AAC_0 *arg0, s32 arg1);
-void func_00013AD4(s32 arg0);
+void func_00013AD4(s32 arg0, s32 arg1, s32 arg2);
 void func_00013AF0(s32 arg0);
-void func_00013B0C(s32 arg0);
+void func_00013B0C(s32 arg0, s32 arg1, s32 arg2);
 void func_00013C4C(struct Unk_vt_func_00013C4C_arg0 **arg0);
 void func_00013C70(struct Unk_vt_func_00013C70_arg0 **arg0);
 void func_00013C94(struct Unk_vt_func_00013C94_arg0 **arg0);
 void func_00013CDC(struct Unk_vt_func_00013CDC_arg0 **arg0);
 void func_00013D00(struct Unk_vt_func_00013D00_arg0 **arg0);
 void func_00013D24(struct Unk_vt_func_00013D24_arg0 **arg0);
-void func_00013D48(s32 arg0);
-void func_00013D64(s32 arg0);
+void func_00013D48(s32 arg0, s32 arg1, s32 arg2);
+void func_00013D64(s32 arg0, s32 arg1, s32 arg2);
 void func_00013D80(s32 arg0);
-void func_00013D9C(s32 arg0);
+void func_00013D9C(s32 arg0, s32 arg1, s32 arg2);
 void func_00013EB8(void);
 s32 func_00013EC0(void);
 s32 func_00013EC8(void);
