@@ -177,15 +177,9 @@ s32 func_0004EEC0(void *arg0) {
 INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_0004EF00);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 150 || FW_VERSION == 152
 void func_0004EF00(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x2C) = arg1;
-}
-#endif
-
-#if FW_VERSION == 152
-void func_0004EF00(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x38) = arg1;
+    M2C_FIELD(arg0, s32 *, (0x2C + LAYOUT_152_P12)) = arg1;
 }
 #endif
 

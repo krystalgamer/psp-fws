@@ -1274,6 +1274,20 @@ public:
 };
 #endif
 
+/* class layouts: fields moved by 12 bytes from FW 152 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 152
+#define LAYOUT_152_P12 (12)
+#else
+#define LAYOUT_152_P12 0
+#endif
+
+/* class layouts: fields moved by 4 bytes from FW 152 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 152
+#define LAYOUT_152_P4 (4)
+#else
+#define LAYOUT_152_P4 0
+#endif
+
 struct Unk_func_00000F3C_temp_v0 {
     u8 pad0[0x4];
     M2C_UNK (*unk4)(M2C_UNK *, M2C_UNK);
