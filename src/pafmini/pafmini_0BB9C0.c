@@ -110,13 +110,17 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BC654);
 void __cxa_pure_virtual(void) {
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", _Znwj);
+s32 _Znwj(M2C_UNK arg0) {
+    return sce_paf_private_malloc();
+}
 
 void _Znaj(void) {
     sce_paf_private_malloc();
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", _ZdlPv);
+M2C_UNK _ZdlPv(void *arg0) {
+    return sce_paf_private_free();
+}
 
 void _ZdaPv(void) {
     sce_paf_private_free();
@@ -595,7 +599,9 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BE438);
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_fflush);
 #endif
 
-INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000C001C);
+M2C_UNK func_000C001C(s32 arg0) {
+    return 0;
+}
 
 #if FW_VERSION == 282
 s32 sce_paf_private_fflush(void) {

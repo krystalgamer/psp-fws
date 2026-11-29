@@ -2245,9 +2245,75 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_000012F4);
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000013F4);
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000015B0);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000017EC);
+#endif
 
+#if FW_VERSION == 100
+void func_000017EC(void) {
+    void *temp_v0;
+    void *temp_v0_2;
+    void *temp_v0_3;
+    void *temp_v0_4;
+    void *temp_v0_5;
+    void *temp_v0_6;
+    void *temp_v0_7;
+    void *temp_v0_8;
+
+    temp_v0 = _ZNK3paf4View10FindWidgetEPKc(D_0000F140, &D_0000C08C);
+    if (temp_v0 != NULL) {
+        M2C_FIELD(temp_v0, s8 *, 0x1FE) = 0;
+        M2C_FIELD(temp_v0, s8 *, 0x1FF) = 0;
+        _ZN3paf8PhWidget13UpdateCamerasEv(temp_v0);
+    }
+    temp_v0_2 = _ZNK3paf4View10FindWidgetEPKc(D_0000F140, &D_0000C138);
+    if (temp_v0_2 != NULL) {
+        M2C_FIELD(temp_v0_2, s8 *, 0x1FE) = 0;
+        M2C_FIELD(temp_v0_2, s8 *, 0x1FF) = 0;
+        _ZN3paf8PhWidget13UpdateCamerasEv(temp_v0_2);
+    }
+    temp_v0_3 = _ZNK3paf4View10FindWidgetEPKc(D_0000F140, &D_0000C148);
+    if (temp_v0_3 != NULL) {
+        M2C_FIELD(temp_v0_3, s8 *, 0x1FE) = 0;
+        M2C_FIELD(temp_v0_3, s8 *, 0x1FF) = 0;
+        _ZN3paf8PhWidget13UpdateCamerasEv(temp_v0_3);
+    }
+    temp_v0_4 = _ZNK3paf4View10FindWidgetEPKc(D_0000F140, &D_0000C15C);
+    if (temp_v0_4 != NULL) {
+        M2C_FIELD(temp_v0_4, s8 *, 0x1FE) = 0;
+        M2C_FIELD(temp_v0_4, s8 *, 0x1FF) = 0;
+        _ZN3paf8PhWidget13UpdateCamerasEv(temp_v0_4);
+    }
+    temp_v0_5 = _ZNK3paf4View10FindWidgetEPKc(D_0000F140, &D_0000C170);
+    if (temp_v0_5 != NULL) {
+        M2C_FIELD(temp_v0_5, s8 *, 0x1FE) = 0;
+        M2C_FIELD(temp_v0_5, s8 *, 0x1FF) = 0;
+        _ZN3paf8PhWidget13UpdateCamerasEv(temp_v0_5);
+    }
+    temp_v0_6 = _ZNK3paf4View10FindWidgetEPKc(D_0000F140, &D_0000C188);
+    if (temp_v0_6 != NULL) {
+        M2C_FIELD(temp_v0_6, s8 *, 0x1FE) = 0;
+        M2C_FIELD(temp_v0_6, s8 *, 0x1FF) = 0;
+        _ZN3paf8PhWidget13UpdateCamerasEv(temp_v0_6);
+    }
+    temp_v0_7 = _ZNK3paf4View10FindWidgetEPKc(D_0000F140, &D_0000C09C);
+    if (temp_v0_7 != NULL) {
+        M2C_FIELD(temp_v0_7, s8 *, 0x1FE) = 0;
+        M2C_FIELD(temp_v0_7, s8 *, 0x1FF) = 0;
+        _ZN3paf8PhWidget13UpdateCamerasEv(temp_v0_7);
+    }
+    temp_v0_8 = _ZNK3paf4View10FindWidgetEPKc(D_0000F140, &D_0000C1A0);
+    if (temp_v0_8 != NULL) {
+        M2C_FIELD(temp_v0_8, s8 *, 0x1FE) = 0;
+        M2C_FIELD(temp_v0_8, s8 *, 0x1FF) = 0;
+        _ZN3paf8PhWidget13UpdateCamerasEv(temp_v0_8);
+    }
+}
+#endif
+
+#if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000192C);
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00001988);
@@ -2339,9 +2405,56 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00003058);
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000326C);
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000032F0);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000338C);
+#endif
 
+#if FW_VERSION == 100
+void func_0000338C(void) {
+    void *sp0;
+    void *temp_v0;
+    void *temp_v0_2;
+    void *temp_v0_3;
+    void *temp_v0_4;
+
+    func_00001194();
+    temp_v0 = _ZNK3paf4View10FindWidgetEPKc(D_0000F140, &D_000118F4);
+    if (temp_v0 != NULL) {
+        M2C_FIELD(temp_v0, s8 *, 0x1FE) = 0;
+        M2C_FIELD(temp_v0, s8 *, 0x1FF) = 0;
+        _ZN3paf8PhWidget13UpdateCamerasEv(temp_v0);
+    }
+    temp_v0_2 = _ZNK3paf4View10FindWidgetEPKc(D_0000F140, &D_00011908);
+    if (temp_v0_2 != NULL) {
+        M2C_FIELD(temp_v0_2, s8 *, 0x1FE) = 0;
+        M2C_FIELD(temp_v0_2, s8 *, 0x1FF) = 0;
+        _ZN3paf8PhWidget13UpdateCamerasEv(temp_v0_2);
+    }
+    temp_v0_3 = _ZNK3paf4View10FindWidgetEPKc(D_0000F140, &D_00011914);
+    if (temp_v0_3 != NULL) {
+        M2C_FIELD(temp_v0_3, s8 *, 0x1FE) = 0;
+        M2C_FIELD(temp_v0_3, s8 *, 0x1FF) = 0;
+        _ZN3paf8PhWidget13UpdateCamerasEv(temp_v0_3);
+    }
+    temp_v0_4 = _ZNK3paf4View10FindWidgetEPKc(D_0000F140, &D_00011920);
+    if (temp_v0_4 != NULL) {
+        M2C_FIELD(temp_v0_4, s8 *, 0x1FE) = 0;
+        M2C_FIELD(temp_v0_4, s8 *, 0x1FF) = 0;
+        _ZN3paf8PhWidget13UpdateCamerasEv(temp_v0_4);
+    }
+    _ZN3paf4View8PageOpenEPKcii(D_0000F140, &D_00011F64, 0, 1);
+    _ZN3paf4View12PageActivateEPKc(D_0000F140, &D_00011F64);
+    _ZN3paf4View9PlaySoundEPKc(D_0000F140, &D_000118C0);
+    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, _ZN3vsh14GetString_BackE6Locale(-1));
+    func_000053DC(&sp0);
+    _ZN3vsh25ShowButtonNavigation_BackEb(1);
+    _ZN3paf9PhSRender8SetStyleEii(_ZN3paf8PhAppear12ShadowRenderEv(), 6, D_0000F2AC);
+}
+#endif
+
+#if FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000034C0);
 
 void func_000035CC(void) {

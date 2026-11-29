@@ -79,7 +79,21 @@ void func_00101C14(struct Unk_func_00101BC4_0 *arg0) {
     }
 }
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00101C84);
+#else
+void func_00101C84(s32 arg0) {
+    void *sp0;
+    s32 temp_v0;
+
+    if (arg0 != 0) {
+        temp_v0 = M2C_FIELD(arg0, s32 *, 4);
+        if (temp_v0 > 0) {
+            sceKernelCancelSema(temp_v0, -1, &sp0);
+        }
+    }
+}
+#endif
 
 u8 func_00101CB8(u8 *arg0) {
     u8 var_v0;
@@ -157,7 +171,21 @@ void func_001020E4(struct Unk_func_00102094_0 *arg0) {
     }
 }
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00102168);
+#else
+void func_00102168(s32 arg0) {
+    void *sp0;
+    s32 temp_v0;
+
+    if (arg0 != 0) {
+        temp_v0 = M2C_FIELD(arg0, s32 *, 0xC);
+        if (temp_v0 > 0) {
+            sceKernelCancelSema(temp_v0, -1, &sp0);
+        }
+    }
+}
+#endif
 
 u8 func_0010219C(u8 *arg0) {
     u8 var_v0;

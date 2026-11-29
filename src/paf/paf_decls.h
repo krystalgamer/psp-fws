@@ -5210,6 +5210,9 @@ extern s32 D_00138F9C;
 extern s32 D_00138FA0;
 extern s32 D_001397B0;
 extern void *D_00139804;
+#if FW_VERSION == 100
+extern u8 D_0013BA10;
+#endif
 extern s32 D_0013BAB8;
 extern s32 D_0013BABC;
 extern M2C_UNK D_0013BAEC;
@@ -6683,7 +6686,7 @@ u32 func_00077108(struct Unk_func_00077108_0 *arg0);
 s32 func_000779E0(s32);
 s32 func_00078110(s32 arg0);
 void func_00078130(void *arg0);
-s32 func_00078140(s32);
+void func_00078140(s32 arg0);
 s32 func_0007949C(s32, s32);
 s32 func_00079954(s32, s32, s32, s32, s32, s32);
 void func_00079E14(void);
@@ -6930,6 +6933,9 @@ M2C_UNK func_000C25D8(s32);
 M2C_UNK func_000C2C80(M2C_UNK, M2C_UNK);
 void func_000C2CEC(void);
 void func_000C2D0C(void);
+#if FW_VERSION == 100
+void func_000C2D68(void *arg0);
+#endif
 void func_000C2EEC(s32 arg0, s32 arg1, s32 arg2);
 void func_000C2F08(void* arg0, s32 arg1, float arg2);
 void func_000C2F24(void* arg0, s32 arg1, void* arg2);
@@ -7510,13 +7516,13 @@ void func_00101AC0(struct Unk_func_00101AC0_0 *arg0, s32 arg1, s32 arg2);
 void func_00101B74(struct Unk_func_00101B74_0 *arg0);
 void func_00101BC4(struct Unk_func_00101BC4_0 *arg0);
 void func_00101C14(struct Unk_func_00101BC4_0 *arg0);
-M2C_UNK func_00101C84(s32);
+void func_00101C84(s32 arg0);
 u8 func_00101CB8(u8 *arg0);
 s32 func_00101CCC(struct Unk_func_00101CCC_0 *arg0);
 void func_00101D50(struct Unk_func_00101D50_0 *arg0);
 void func_00102094(struct Unk_func_00102094_0 *arg0);
 void func_001020E4(struct Unk_func_00102094_0 *arg0);
-M2C_UNK func_00102168(s32);
+void func_00102168(s32 arg0);
 u8 func_0010219C(u8 *arg0);
 s32 func_001021B0(struct Unk_func_001021B0_0 *arg0);
 void func_00102234(struct Unk_func_00102234_0 *arg0);
@@ -8237,6 +8243,9 @@ M2C_UNK sceCccSetCTable(...);
 M2C_UNK sceCccSetTable(...);
 s32 sceCtrlReadBufferPositive(void *, s32);
 s32 sceCtrlSetSamplingMode(u32);
+#if FW_VERSION == 100
+M2C_UNK sceDisplaySetFrameBuf(s32, M2C_UNK, M2C_UNK, M2C_UNK);
+#endif
 s32 sceDisplayWaitVblankStart(void);
 M2C_UNK sceFontClose(s32);
 s32 sceFontDoneLib(s32);

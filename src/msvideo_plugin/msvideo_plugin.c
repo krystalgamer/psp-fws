@@ -6,11 +6,28 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00000024);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_000000AC);
 
+#if FW_VERSION >= 103
 INCLUDE_ASM("nonmatchings/msvideo_plugin", module_start);
-
-#if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin", module_stop);
 #else
+s32 module_start(s32 arg0, s32 *arg1) {
+    func_00000000();
+    func_00002844(*arg1);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin", module_stop);
+#endif
+
+#if FW_VERSION == 100
+s32 module_stop(void) {
+    func_00044B78();
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 201
 s32 module_stop(void) {
     func_0005FF5C();
     return 0;

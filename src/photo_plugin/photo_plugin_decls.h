@@ -1321,7 +1321,7 @@ void func_0001359C(M2C_UNK **arg0);
 void func_000135DC(M2C_UNK **arg0, M2C_UNK *arg1);
 void func_0001361C(void *arg0);
 void func_0001366C(s32 arg0);
-s32 func_00013688(s32);
+void func_00013688(s32 arg0);
 void func_00013694(void);
 s32 func_000136B0(void);
 void func_00014AE8(void);

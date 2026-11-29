@@ -571,7 +571,7 @@ s32 func_0000420C(void);
 s32 func_00004218(void *arg0);
 void func_00004330(M2C_UNK **arg0, s32 arg1, s32 arg2);
 s32 func_00004504(void);
-M2C_UNK func_0000456C(M2C_UNK);
+void func_0000456C(M2C_UNK arg0);
 s32 func_00004578(void);
 s32 func_00004584(struct Unk_func_00004584_0 *arg0);
 void func_000045D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
