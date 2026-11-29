@@ -1,5 +1,6 @@
 /* compiler[200v2]: 1.5.1 */
 /* cflags[200v2]: -O2 */
+/* SDK libgum.o (cc1 1.5.1), after psp-compiler-ground decomp_src/UTST99332/graphics_basic/libgum.c */
 #include "common.h"
 
 #if FW_VERSION == 200

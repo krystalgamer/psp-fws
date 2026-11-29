@@ -1,5 +1,6 @@
 /* compiler[200v2]: 1.6.1 */
 /* cflags[200v2]: -O2 */
+/* SDK gim_activate.o (cc1 1.6.1), after psp-compiler-ground decomp_src/psp184/spaceinvaders/gim_activate.c */
 #include "common.h"
 
 #if FW_VERSION == 200

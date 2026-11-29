@@ -1,5 +1,6 @@
 /* compiler[200v2]: 1.6.1 */
 /* cflags[200v2]: -O2 */
+/* SDK load_bmp.o (cc1 1.6.1), after psp-compiler-ground decomp_src/psp184/spaceinvaders/load_bmp.c */
 #include "common.h"
 
 #if FW_VERSION == 200

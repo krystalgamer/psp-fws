@@ -1,5 +1,6 @@
 /* compiler[200v2]: 1.6.1 */
 /* cflags[200v2]: -O2 */
+/* SDK gmo_bone.o (cc1 1.6.1), after psp-compiler-ground decomp_src/umdt/graphics_model/gmo_bone.c */
 #include "common.h"
 
 #if FW_VERSION == 200
