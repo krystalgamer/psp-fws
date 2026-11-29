@@ -487,7 +487,36 @@ end:
 #endif
 
 #if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/mscm", sceMScmRegisterCLD);
+s32 sceMScmRegisterCLD(s32 slot, SceMScmCLD *cld) {
+    s32 ret;
+    s32 ok;
+    void *buf;
+    char *name;
+    u32 len;
+
+    if (cld == NULL) {
+        ret = 0x80220081;
+        goto end;
+    }
+    if (slot != 0) {
+        ret = 0x80220081;
+        goto end;
+    }
+    len = strlen(cld->name);
+    if (sceKernelTryAllocateVpl(D_00007388, (len < 0x100) ? len + 1 : 0x100, &buf) < 0) {
+        ret = 0x80220082;
+        goto end;
+    }
+    name = buf;
+    memset(name, 0, len + 1);
+    strncpy(name, cld->name, len);
+    memcpy(&D_00007838[slot].drv, cld, sizeof(SceMScmCLD));
+    D_00007838[slot].drv.name = name;
+    D_00007838[slot].attached = 1;
+    ret = 0;
+end:
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 250
@@ -539,7 +568,27 @@ s32 sceMScmUnRegisterCLD(s32 slot, SceMScmCLD *cld) {
 #endif
 
 #if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/mscm", sceMScmUnRegisterCLD);
+s32 sceMScmUnRegisterCLD(s32 slot, SceMScmCLD *cld) {
+    SceMScmSlotCB *cb;
+
+    if (cld == NULL) {
+        return 0x80220081;
+    }
+    if (slot != 0) {
+        return 0x80220081;
+    }
+    cb = &D_00007838[slot];
+    if (strncmp(D_00007838[slot].drv.name, cld->name, 0xFF) != 0) {
+        return 0x80220081;
+    }
+    {
+        SceUID vpl = D_00007388;
+        cb->attached = 0;
+        sceKernelFreeVpl(vpl, D_00007838[slot].drv.name);
+    }
+    memset(cb, 0, 0x20);
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -643,7 +692,21 @@ s32 sceMScmGetRegisteredCLDMCount(s32 slot) {
 #endif
 
 #if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/mscm", sceMScmGetRegisteredCLDMCount);
+s32 sceMScmGetRegisteredCLDMCount(s32 slot) {
+    s32 count;
+    s32 i;
+
+    count = 0;
+    if (slot != 0) {
+        return 0x80220081;
+    }
+    sceKernelWaitSema(D_00007784[slot], 1, 0);
+    for (i = 0; i < 3; i++) {
+        count += D_00007860[slot * 3 + i];
+    }
+    sceKernelSignalSema(D_00007784[slot], 1);
+    return count;
+}
 #endif
 
 #if FW_VERSION >= 250
@@ -1260,7 +1323,38 @@ s32 sceMScmWriteMSRegHelper(SceMScmHC *hc, u8 *buf, s32 size, s32 timeout) {
 #endif
 
 #if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/mscm", sceMScmWriteMSRegHelper);
+s32 sceMScmWriteMSRegHelper(SceMScmHC *hc, u8 *buf, s32 size, s32 timeout) {
+    s32 retry;
+    s32 ret;
+
+    retry = 5;
+    do {
+        ret = sceMScmSendTPC(hc, 0xB, size, timeout);
+        if (ret < 0) {
+            break;
+        }
+        ret = sceMScmWriteDataPIO(hc, buf, size, timeout);
+        if (ret < 0) {
+            if (ret == 0x80220087) {
+                continue;
+            }
+            break;
+        }
+        ret = func_00004D94(hc, timeout);
+        if (ret < 0) {
+            break;
+        }
+        if (sceMScmHCLastStatus(hc) & 0x100) {
+            ret = 0x80220089;
+            continue;
+        }
+        if (sceMScmHCLastStatus(hc) & 0x200) {
+            ret = 0x80220088;
+        }
+        break;
+    } while (retry-- != 0);
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 250
@@ -1486,7 +1580,44 @@ s32 sceMScmTPCSetRWRegAdrs(SceMScmHC *hc, u8 *adr, s32 timeout) {
 #endif
 
 #if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/mscm", sceMScmTPCSetRWRegAdrs);
+s32 sceMScmTPCSetRWRegAdrs(SceMScmHC *hc, u8 *adr, s32 timeout) {
+    SceMScmHC *h;
+    s32 retry;
+    s32 ret;
+
+    h = hc->hc;
+    h->readAddr = adr[0];
+    h->readSize = adr[1];
+    h->writeAddr = adr[2];
+    h->writeSize = adr[3];
+    retry = 5;
+    do {
+        ret = sceMScmSendTPC(hc, 8, 4, timeout);
+        if (ret < 0) {
+            break;
+        }
+        ret = sceMScmWriteDataPIO(hc, adr, 4, timeout);
+        if (ret < 0) {
+            if (ret == 0x80220087) {
+                continue;
+            }
+            break;
+        }
+        ret = func_00004D94(hc, timeout);
+        if (ret < 0) {
+            break;
+        }
+        if (sceMScmHCLastStatus(hc) & 0x100) {
+            ret = 0x80220089;
+            continue;
+        }
+        if (sceMScmHCLastStatus(hc) & 0x200) {
+            ret = 0x80220088;
+        }
+        break;
+    } while (retry-- != 0);
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 250
@@ -1558,7 +1689,37 @@ s32 sceMScmTPCReadShortData(SceMScmHC *hc, u8 *buf, s32 size, s32 timeout) {
 #endif
 
 #if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/mscm", sceMScmTPCReadShortData);
+s32 sceMScmTPCReadShortData(SceMScmHC *hc, u8 *buf, s32 size, s32 timeout) {
+    s32 retry;
+    s32 ret;
+
+    retry = 5;
+    switch (size) {
+    case 0x20:
+    case 0x40:
+    case 0x80:
+    case 0x100:
+        break;
+    default:
+        return 0x80220081;
+    }
+    do {
+        ret = sceMScmSendTPC(hc, 3, size, timeout);
+        if (ret < 0) {
+            break;
+        }
+        ret = sceMScmReadDataPIO(hc, buf, size, timeout);
+        if (ret < 0) {
+            if (ret == 0x80220089) {
+                continue;
+            }
+            break;
+        }
+        ret = func_00004D94(hc, timeout);
+        break;
+    } while (retry-- != 0);
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 250
@@ -1644,7 +1805,44 @@ s32 sceMScmTPCWriteShortData(SceMScmHC *hc, u8 *buf, s32 size, s32 timeout) {
 #endif
 
 #if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/mscm", sceMScmTPCWriteShortData);
+s32 sceMScmTPCWriteShortData(SceMScmHC *hc, u8 *buf, s32 size, s32 timeout) {
+    s32 retry;
+    s32 ret;
+
+    retry = 5;
+    switch (size) {
+    case 0x20:
+    case 0x40:
+    case 0x80:
+    case 0x100:
+        break;
+    default:
+        return 0x80220081;
+    }
+    do {
+        ret = sceMScmSendTPC(hc, 0xC, size, timeout);
+        if (ret < 0) {
+            break;
+        }
+        ret = sceMScmWriteDataPIO(hc, buf, size, timeout);
+        if (ret < 0) {
+            if (ret == 0x80220087) {
+                continue;
+            }
+            break;
+        }
+        ret = func_00004D94(hc, timeout);
+        if (ret < 0) {
+            break;
+        }
+        if (sceMScmHCLastStatus(hc) & 0x100) {
+            ret = 0x80220089;
+            continue;
+        }
+        break;
+    } while (retry-- != 0);
+    return ret;
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/mscm", sceMScmReadDataPIO);
@@ -2044,7 +2242,40 @@ s32 sceMScmTPCSetCmdHelper(SceMScmHC *hc, u8 cmd, s32 timeout) {
 #endif
 
 #if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/mscm", sceMScmTPCSetCmdHelper);
+s32 sceMScmTPCSetCmdHelper(SceMScmHC *hc, u8 cmd, s32 timeout) {
+    u8 buf[4];
+    s32 retry;
+    s32 ret;
+
+    buf[0] = cmd;
+    retry = 5;
+    do {
+        ret = sceMScmSendTPC(hc, 0xE, 1, timeout);
+        if (ret < 0) {
+            break;
+        }
+        ret = sceMScmWriteDataPIO(hc, buf, 1, timeout);
+        if (ret < 0) {
+            if (ret == 0x80220087) {
+                continue;
+            }
+            break;
+        }
+        ret = func_00004D94(hc, timeout);
+        if (ret < 0) {
+            continue;
+        }
+        if (sceMScmHCLastStatus(hc) & 0x100) {
+            ret = 0x80220089;
+            continue;
+        }
+        if (sceMScmHCLastStatus(hc) & 0x200) {
+            ret = 0x80220088;
+        }
+        break;
+    } while (retry-- != 0);
+    return ret;
+}
 #endif
 
 s32 sceMScmTPCExSetCmd(SceMScmHC *hc, u8 cmd, s8 *arg, u8 *intr, s32 timeout) {
@@ -2147,7 +2378,41 @@ s32 sceMScmTPCExSetCmdHelper(SceMScmHC *hc, u8 cmd, s8 *arg, s32 timeout) {
 #endif
 
 #if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/mscm", sceMScmTPCExSetCmdHelper);
+s32 sceMScmTPCExSetCmdHelper(SceMScmHC *hc, u8 cmd, s8 *arg, s32 timeout) {
+    s8 buf[8];
+    s32 retry;
+    s32 ret;
+
+    buf[0] = cmd;
+    memcpy(&buf[1], arg, 6);
+    retry = 5;
+    do {
+        ret = sceMScmSendTPC(hc, 9, 7, timeout);
+        if (ret < 0) {
+            break;
+        }
+        ret = sceMScmWriteDataPIO(hc, buf, 7, timeout);
+        if (ret < 0) {
+            if (ret == 0x80220087) {
+                continue;
+            }
+            break;
+        }
+        ret = func_00004D94(hc, timeout);
+        if (ret < 0) {
+            break;
+        }
+        if (sceMScmHCLastStatus(hc) & 0x100) {
+            ret = 0x80220089;
+            continue;
+        }
+        if (sceMScmHCLastStatus(hc) & 0x200) {
+            ret = 0x80220088;
+        }
+        break;
+    } while (retry-- != 0);
+    return ret;
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/mscm", sceMScmTPCGetInt);
@@ -2223,7 +2488,38 @@ s32 sceMScmTPCGetIntHelper(SceMScmHC *hc, u8 *intr, s32 timeout) {
 #endif
 
 #if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/mscm", sceMScmTPCGetIntHelper);
+s32 sceMScmTPCGetIntHelper(SceMScmHC *hc, u8 *intr, s32 timeout) {
+    s32 retry;
+    s32 ret;
+
+    retry = 5;
+    do {
+        ret = sceMScmSendTPC(hc, 7, 1, timeout);
+        if (ret < 0) {
+            break;
+        }
+        ret = sceMScmReadDataPIO(hc, intr, 1, timeout);
+        if (ret < 0) {
+            if (ret == 0x80220087) {
+                continue;
+            }
+            break;
+        }
+        ret = func_00004D94(hc, timeout);
+        if (ret < 0) {
+            break;
+        }
+        if (sceMScmHCLastStatus(hc) & 0x200) {
+            ret = 0x80220088;
+            continue;
+        }
+        if (sceMScmHCLastStatus(hc) & 0x100) {
+            ret = 0x80220089;
+        }
+        break;
+    } while (retry-- != 0);
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -3344,13 +3640,7 @@ s32 func_00005E58(s32 slot, s32 on) {
     }
     return ret;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/mscm", func_00005EB0);
-#endif
-
-#if FW_VERSION == 100
 s32 func_00005EB0(s32 slot) {
     s32 var_v1;
 
@@ -3365,6 +3655,8 @@ s32 func_00005EB0(s32 slot) {
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/mscm", func_00005EB0);
+
 INCLUDE_RODATA("nonmatchings/mscm", D_00007128);
 
 INCLUDE_RODATA("nonmatchings/mscm", D_00007190);
