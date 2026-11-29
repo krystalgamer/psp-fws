@@ -777,11 +777,11 @@ def once(retrying=False):
                 if not placed_lead and lead:
                     out += [asm_entry(nn, nk, folder) for nn, nk in lead]
                     placed_lead = True
-                if rv not in e.vers or e.name in done:
+                key = alias.get((e.name, e.text), e.name)  # C++ definitions: their symbol (short names repeat)
+                if rv not in e.vers or key in done:
                     out.append(e)
                     continue
-                done.add(e.name)
-                key = alias.get((e.name, e.text), e.name)
+                done.add(key)
                 stt = status.get(key)
                 if stt == "shared":
                     e.vers = e.vers | NV
@@ -860,7 +860,8 @@ def once(retrying=False):
             live = [n for n in status if status[n] == "shared" and fr.get(n)
                     and (n in csyms or re.search(rf"^(?!static)[^\n;#]*\b{n}\([^;{{}}]*\)\s*\{{", text, re.M))]
             cls = argparse.Namespace(version=new, module=mod)
-            moved = AD.first_displaced(mods, cls) if built else None
+            linked = built and (ROOT / "tmp/build" / new / f"{mod}.elf").exists()
+            moved = AD.first_displaced(mods, cls) if linked else None
             differ = [n for n in live if n not in demoted and built[fr[n][0]:fr[n][1]] != mods.base[fr[n][0]:fr[n][1]]]
             if moved is not None:
                 before = [(fr[n][0] - mods.text_off, n) for n in live if fr[n][0] - mods.text_off < moved and n not in demoted]
