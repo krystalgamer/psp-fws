@@ -5433,10 +5433,29 @@ void func_0003D93C(M2C_UNK **arg0) {
     *arg0 = &D_0009E098;
     func_0005190C((s32) arg0);
 }
+#endif
 
+#if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_0003D964);
+#endif
 
+#if FW_VERSION == 260
+void func_0003D964(M2C_UNK **arg0) {
+    *arg0 = &D_0009E098;
+    func_0005190C((s32) arg0);
+}
+#endif
+
+#if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_0003D98C);
+#endif
+
+#if FW_VERSION == 260
+void func_0003D98C(M2C_UNK **arg0) {
+    *arg0 = &D_0009E098;
+    func_0005190C((s32) arg0);
+    _ZdlPv(arg0);
+}
 #endif
 
 #if FW_VERSION < 330
@@ -5833,8 +5852,14 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_000487CC);
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00048818);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00048874);
+#endif
+
+#if FW_VERSION == 260
+s32 func_00048874(void) {
+    return 0x80070005;
+}
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 330
@@ -5843,8 +5868,14 @@ s32 func_00048874(void) {
 }
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00048880);
+#endif
+
+#if FW_VERSION == 260
+s32 func_00048880(void) {
+    return 0x80070005;
+}
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 330
@@ -5919,8 +5950,14 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00049B50);
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00049D4C);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00049EC8);
+#endif
+
+#if FW_VERSION == 260
+s32 func_00049EC8(void) {
+    return 0x80070005;
+}
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 330
@@ -5929,8 +5966,14 @@ s32 func_00049EC8(void) {
 }
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00049ED4);
+#endif
+
+#if FW_VERSION == 260
+s32 func_00049ED4(void) {
+    return 0x80070005;
+}
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 330
@@ -5940,7 +5983,12 @@ s32 func_00049ED4(void) {
 #endif
 
 #if FW_VERSION == 260
-INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", _ZN14Class_0009E218C2Ev);
+s32 _ZN14Class_0009E218C2Ev(s32 arg0) {
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0009E218;
+    return (s32) &D_0009E218;
+}
 #endif
 
 #if FW_VERSION >= 271 && FW_VERSION < 330
