@@ -624,6 +624,8 @@
   "Class_000201C8_2": "#ifdef __cplusplus\n/* vtable _ZTV16Class_000201C8_2 is data (vptr = label - 8 + 8) */\nclass Class_000201C8_2 {\npublic:\n    virtual ~Class_000201C8_2();\n};\n#endif",
   "D_0001C24C_s": "struct D_0001C24C_s {\n    s32 unk0;\n    s32 unk4;\n    s32 unk8;\n    s32 unkC;\n    s32 unk10;\n    s32 unk14;\n    s32 unk18;\n    s32 unk1C;\n};",
   "D_00047E40_s": "struct D_00047E40_s {\n    s32 unk0;\n    s32 unk4;\n};",
+  "LAYOUT_102_P16": "/* class layouts: fields moved by 16 bytes from FW 102 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 102\n#define LAYOUT_102_P16 (16)\n#else\n#define LAYOUT_102_P16 0\n#endif",
+  "LAYOUT_102_P4": "/* class layouts: fields moved by 4 bytes from FW 102 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 102\n#define LAYOUT_102_P4 (4)\n#else\n#define LAYOUT_102_P4 0\n#endif",
   "Unk_func_000040A8_0": "struct Unk_func_000040A8_0 {\n    u8 pad0[0x14];\n    s32 unk14;\n    u8 pad18[0x8];\n    s32 unk20;\n    u8 unk24;\n};",
   "Unk_func_00004584_0": "struct Unk_func_00004584_0 {\n    u8 pad0[0x38];\n    u32 unk38;\n};",
   "Unk_func_00004BDC_0": "struct Unk_func_00004BDC_0 {\n    u8 pad0[0x64];\n    s8 unk64;\n};",
