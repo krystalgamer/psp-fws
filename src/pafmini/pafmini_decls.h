@@ -438,6 +438,14 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* dtor still asm/m2c (not trivial) */
+class Class_000D93A0 {
+public:
+    virtual ~Class_000D93A0();
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_000DAFE8 is data (vptr = label - 8 + 8) */
 class Class_000DAFE8 {
 public:
@@ -493,6 +501,14 @@ public:
 class Class_000D1EB0 : public Class_000FF5D8 {
 public:
     virtual ~Class_000D1EB0();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00105610 is data (vptr = label - 8 + 8) */
+class Class_00105610 : public Class_000D93A0 {
+public:
+    virtual ~Class_00105610();
 };
 #endif
 
@@ -3035,9 +3051,11 @@ typedef struct Class_000D75B0 Class_000D75B0;
 typedef struct Class_000D8188 Class_000D8188;
 typedef struct Class_000D8898 Class_000D8898;
 typedef struct Class_000D8BF8 Class_000D8BF8;
+typedef struct Class_000D93A0 Class_000D93A0;
 typedef struct Class_000DAFE8 Class_000DAFE8;
 typedef struct Class_000DB140 Class_000DB140;
 typedef struct Class_000FF5D8 Class_000FF5D8;
+typedef struct Class_00105610 Class_00105610;
 typedef struct Cond Cond;
 typedef struct CriticalSection CriticalSection;
 typedef struct Framework Framework;
@@ -3129,6 +3147,9 @@ struct Class_000D8BF8 {
     u8 pad6C9[0x37];
     void **unk700;
 };
+struct Class_000D93A0 {
+    void *vptr;
+};
 struct Class_000DAFE8 {
     void *vptr;
     u32 unk4;
@@ -3139,6 +3160,9 @@ struct Class_000DB140 {
 struct Class_000FF5D8 {
     void *vptr;
     s32 unk4;
+};
+struct Class_00105610 {
+    void *vptr;
 };
 struct Cond {
     void *vptr;
@@ -3668,12 +3692,16 @@ s32 _ZN14Class_000D8898D2Ev(s32);
 void _ZN14Class_000D8BF8D0Ev(M2C_UNK **arg0);
 void _ZN14Class_000D8BF8D1Ev(M2C_UNK **arg0);
 void _ZN14Class_000D8BF8D2Ev(M2C_UNK **arg0);
+s32 _ZN14Class_000D93A0D2Ev(s32);
 void _ZN14Class_000DAFE8D0Ev(struct Unk_func_0008A244_0 *arg0);
 void _ZN14Class_000DAFE8D1Ev(struct Unk_func_0008A21C_0 *arg0);
 void _ZN14Class_000DAFE8D2Ev(void *arg0);
 void _ZN14Class_000FF5D8D0Ev(struct Unk_func_00013BB8_0 *arg0);
 void _ZN14Class_000FF5D8D1Ev(struct Unk_func_00013BA4_0 *arg0);
 s32 _ZN14Class_000FF5D8D2Ev(s32 arg0);
+void _ZN14Class_00105610D0Ev(M2C_UNK **arg0);
+void _ZN14Class_00105610D1Ev(M2C_UNK **arg0);
+void _ZN14Class_00105610D2Ev(M2C_UNK **arg0);
 void _ZN15psjsstring_impl6DecRefEv(void);
 void _ZN3paf10MessageBox25SetMessageBoxSoundHandlerEPFvNS0_9SoundTypeEE(s32 arg0);
 void _ZN3paf10MessageBox25SetQueryButtonInfoHandlerEPFbNS0_10ButtonTypeEPNS0_10ButtonInfoEE(s32 arg0);

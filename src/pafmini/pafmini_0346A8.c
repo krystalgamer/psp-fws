@@ -5082,33 +5082,10 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00075140);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00075180);
 
-void func_000751C0(M2C_UNK **arg0) {
-    *arg0 = &D_00105610;
-    func_0005AB94((s32) ((u8 *) arg0 + 0x678));
-    func_000682D0((s32) arg0);
+Class_00105610::~Class_00105610() {
+    func_0005AB94((s32) ((u8 *) this + 0x678));
 }
 
-void func_000751FC(M2C_UNK **arg0) {
-    *arg0 = &D_00105610;
-    func_0005AB94((s32) ((u8 *) arg0 + 0x678));
-    func_000682D0((s32) arg0);
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000772EC);
-#endif
-
-#if FW_VERSION == 100
-void func_00075238_v100(M2C_UNK **arg0) {
-    *arg0 = &D_00105610;
-    func_0005AB94((s32) ((u8 *) arg0 + 0x678));
-    func_000682D0((s32) arg0);
-    operator delete((void *) (arg0));
-}
-#endif
-
-#if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0007527C);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000756E4);
@@ -5142,6 +5119,8 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005CA88);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00076094);
 
 INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_00105610);
+
+__asm__(".globl _ZTV14Class_00105610\n_ZTV14Class_00105610 = D_00105610 - 8\n");
 #endif
 
 #if FW_VERSION == 250
