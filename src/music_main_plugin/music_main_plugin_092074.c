@@ -464,7 +464,7 @@ void func_00085780(s32 **arg0) {
     _ZN14Class_00097DA8D2Ev();
 }
 
-void func_00086794(s32 **arg0) {
+void func_00086794(M2C_UNK **arg0) {
     *arg0 = &D_00097CB8;
     _ZN14Class_00097DA8D2Ev();
 }
@@ -1090,7 +1090,7 @@ Class_00097F78::~Class_00097F78() {
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_00088D2C);
 
-void func_0008A19C(s32 **arg0) {
+void func_0008A19C(M2C_UNK **arg0) {
     func_00085A84(arg0, (s32) &D_00097FA0);
     *arg0 = &D_00097FC0;
 }

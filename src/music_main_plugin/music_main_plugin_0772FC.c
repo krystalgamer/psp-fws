@@ -2105,11 +2105,11 @@ void func_00083114(M2C_UNK **arg0) {
     *arg0 = &D_000A1F60;
 }
 
-void func_00083124(M2C_UNK **arg0) {
+void func_00083124(s32 **arg0) {
     *arg0 = &D_000A1F60;
 }
 
-void func_00083134(M2C_UNK **arg0) {
+void func_00083134(s32 **arg0) {
     *arg0 = &D_000A1F60;
     operator delete((void *) (arg0));
 }
