@@ -164,6 +164,12 @@ segments:
       - [0x169784, c, paf_16B064]
       - [0x1697D0, c, paf_16B0B0]
       - [0x1697D0, c, paf_crtend]
+      - [0x169828, c, paf_addsub_df]
+      - [0x169C4C, c, paf_mul_df]
+      - [0x169FC4, c, paf_x1227E0]
+      - [0x16A04C, c, paf__pack_df]
+      - [0x16A2B4, c, paf__unpack_df]
+      - [0x16A3C8, c, paf__fpcmp_parts_df]
       - { start: 0x16A52C, type: asm, name: fini, linker_section: .fini }
       - { start: 0x16A548, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x16A850, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
@@ -242,8 +248,7 @@ segments:
       - [0x1A065C, .rodata, paf_lib3_libgu]
       - [0x1A06DC, .rodata, paf_270_tail]
       - [0x1A06E8, .rodata, paf_168290]
-      - [0x1A0880, .rodata, paf_16B0B0]
-      - [0x1A0880, .rodata, paf_crtend]
+      - [0x1A0880, .rodata, paf__fpcmp_parts_df]
       - { start: 0x1A0928, type: prxpad, order: .rodata }
   - name: paf_seg1
     type: code
