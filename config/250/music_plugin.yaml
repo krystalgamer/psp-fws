@@ -60,7 +60,7 @@ segments:
       - [0x1C3B8, c, music_plugin_00024250]
       - [0x2139C, c, music_plugin_00029198]
       - [0x57160, c, music_plugin_000363AC]
-      - [0x57A20, c, music_plugin_00041D54]
+      - [0x57A00, c, music_plugin_00041D54]
       - [0x58DE4, c, music_plugin_0004B204]
       - [0x59304, c, music_plugin_04DA94]
       - [0x5A904, c, music_plugin_0004F644]
