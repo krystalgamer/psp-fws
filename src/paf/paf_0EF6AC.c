@@ -377,9 +377,9 @@ INCLUDE_ASM("nonmatchings/paf_0EF6AC", _ZN3paf6PhText12SetFontStyleERKNS_11PhFon
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", _ZN3paf6PhText15SetShadowRenderEPNS_9PhSRenderE);
 #endif
 
-void func_000F202C(struct Unk_func_000F202C_0 *arg0, s32 arg1, s32 arg2) {
+void func_000F202C(struct Unk_func_000F202C_0 *arg0, s32 arg1, bool arg2) {
     arg0->unk334 = 1;
-    _ZN3paf8PhWidget8SetStyleEib((s32) arg0, arg1, arg2 & 0xFF);
+    ((paf::PhWidget *) ((s32) arg0))->paf::PhWidget::SetStyle((int) (arg1), arg2);
 }
 
 void func_000F2050(struct Unk_func_000F2050_0 *arg0, s32 arg1, s32 arg2) {

@@ -7399,7 +7399,7 @@ M2C_UNK func_000F1BF4(M2C_UNK, M2C_UNK);
 void func_000F1C54(void);
 s32 func_000F1C74(s32 arg0, s32 arg1);
 s32 func_000F1CA0(void);
-void func_000F202C(struct Unk_func_000F202C_0 *arg0, s32 arg1, s32 arg2);
+void func_000F202C(struct Unk_func_000F202C_0 *arg0, s32 arg1, bool arg2);
 void func_000F2050(struct Unk_func_000F2050_0 *arg0, s32 arg1, s32 arg2);
 void func_000F2074(struct Unk_func_000F2074_0 *arg0, s32 arg1, float farg0);
 void func_000F209C(struct Unk_func_000F209C_0 *arg0, s32 arg1, s32 arg2);
