@@ -428,9 +428,17 @@ s32 sceKernelRegisterExitCallback(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/loadexec", sceKernelUnregisterExitCallback);
+#if FW_VERSION == 103
+s32 sceKernelUnregisterExitCallback(void) {
+    return sceKernelRegisterExitCallback(0);
+}
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/loadexec", sceKernelUnregisterExitCallback);
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/loadexec", sceKernelCheckExitCallback);
 #endif
 
