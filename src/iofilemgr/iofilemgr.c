@@ -506,13 +506,7 @@ void func_0000184C(s32 arg0) {
 INCLUDE_ASM("nonmatchings/iofilemgr", func_00001874);
 
 INCLUDE_ASM("nonmatchings/iofilemgr", func_000018B0);
-#endif
 
-#if (FW_VERSION >= 150 && FW_VERSION < 270) || FW_VERSION == 271
-INCLUDE_ASM("nonmatchings/iofilemgr", func_0000191C);
-#endif
-
-#if FW_VERSION == 270
 void *func_0000191C(void) {
     void *temp_v0;
 
@@ -522,9 +516,7 @@ void *func_0000191C(void) {
     }
     return temp_v0;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
 void func_00001968(s32 arg0) {
     sceKernelFreeHeapMemory(D_00004E4C, arg0);
 }
@@ -558,11 +550,7 @@ INCLUDE_ASM("nonmatchings/iofilemgr", func_00001F7C);
 INCLUDE_ASM("nonmatchings/iofilemgr", func_00001D08);
 #endif
 
-#if (FW_VERSION >= 150 && FW_VERSION < 270) || FW_VERSION == 271
-INCLUDE_ASM("nonmatchings/iofilemgr", func_00001C80);
-#endif
-
-#if FW_VERSION == 270
+#if FW_VERSION >= 150 && FW_VERSION < 282
 s32 func_00001C80(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x34) == 0) {
         M2C_FIELD(arg0, s32 *, 0x34) = 1;
@@ -574,13 +562,7 @@ s32 func_00001C80(void *arg0) {
     }
     return 0;
 }
-#endif
 
-#if (FW_VERSION >= 150 && FW_VERSION < 270) || FW_VERSION == 271
-INCLUDE_ASM("nonmatchings/iofilemgr", func_00001CD0);
-#endif
-
-#if FW_VERSION == 270
 s32 func_00001CD0(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x34) != 0) {
         M2C_FIELD(arg0, s32 *, 0x34) = 0;
@@ -1283,11 +1265,7 @@ s32 sceIoGetIobUserLevel(struct Unk_IoFileMgrForKernel_BD17474F_0 *arg0) {
 }
 #endif
 
-#if (FW_VERSION >= 150 && FW_VERSION < 270) || FW_VERSION == 271
-INCLUDE_ASM("nonmatchings/iofilemgr", func_00002BAC);
-#endif
-
-#if FW_VERSION == 270
+#if FW_VERSION >= 150 && FW_VERSION < 282
 u32 func_00002BAC(s32 arg0, void *arg1, u32 arg2) {
     if (sceKernelDipsw(0xFU) != 1) {
 
