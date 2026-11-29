@@ -1903,9 +1903,27 @@ void _ZN14Class_0005DFF8D0Ev(s32 **arg0) {
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002C878);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002C894);
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002C8DC);
+#endif
 
+#if FW_VERSION == 100
+s32 func_0002C8DC(void *arg0, s32 arg1) {
+    s32 var_v1;
+
+    var_v1 = 0x80070057;
+    if (arg1 != 0) {
+        sce_paf_private_strncpy(arg0 + 0xC, arg1, 0x400);
+        M2C_FIELD(arg0, s8 *, 0x40C) = 0;
+        var_v1 = 0;
+    }
+    return var_v1;
+}
+#endif
+
+#if FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002C924);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002C95C);
