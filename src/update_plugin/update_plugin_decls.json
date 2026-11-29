@@ -3,7 +3,6 @@
   "InputDevice_PspPad_Lock": "M2C_UNK InputDevice_PspPad_Lock();",
   "InputDevice_PspPad_Unlock": "M2C_UNK InputDevice_PspPad_Unlock();",
   "Job_Start": "M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *);",
-  "_ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_": "M2C_UNK _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(s32, M2C_UNK, void (*)(s32, void *), M2C_UNK);",
   "_ZN3vsh30SetButtonNavigationString_BackEPKw": "M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);",
   "_ZN3vsh31SetButtonNavigationString_EnterEPKw": "M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);",
   "func_00000000": "M2C_UNK func_00000000();",
@@ -147,7 +146,7 @@
   "vsh_475ABD41": "M2C_UNK vsh_475ABD41(s32);"
  },
  "types": {
-  "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int BusyIcon_Dec();\n    int BusyIcon_Inc();\n    int GetString_Cancel();\n    int GetString_Enter();\n    int Infobar_Close(bool);\n    int ShowButtonNavigation_Back(bool);\n}\n}\nnamespace paf {\nclass PhHandler {\npublic:\n    int KillTimerCB(int);\n};\n}\nnamespace vsh {\nclass MessageDialog {\npublic:\n    int HideDelete();\n};\n}\n#endif",
+  "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int BusyIcon_Dec();\n    int BusyIcon_Inc();\n    int GetString_Cancel();\n    int GetString_Enter();\n    int Infobar_Close(bool);\n    int ShowButtonNavigation_Back(bool);\n}\n}\nnamespace paf {\nclass PhHandler {\npublic:\n    int KillTimerCB(int);\n    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);\n};\n}\nnamespace vsh {\nclass MessageDialog {\npublic:\n    int HideDelete();\n};\n}\n#endif",
   "Unk_func_000002A4_temp_v0": "struct Unk_func_000002A4_temp_v0 {\n    u8 pad0[0x40];\n    u8 unk40;\n    u8 pad41[0x3];\n    s32 unk44;\n    u8 pad48[0x4];\n    s32 unk4C;\n    u8 pad50[0x11];\n    u8 unk61;\n    u8 pad62[0x1E];\n    s32 unk80;\n    s8 unk84;\n};",
   "Unk_func_00002360_temp_v0": "struct Unk_func_00002360_temp_v0 {\n    u8 pad0[0x4];\n    M2C_UNK (*unk4)(M2C_UNK *, M2C_UNK);\n};",
   "Unk_func_0000292C_temp_v0": "struct Unk_func_0000292C_temp_v0 {\n    u8 pad0[0x10];\n    M2C_UNK (*unk10)(void (*)(s32));\n};",
