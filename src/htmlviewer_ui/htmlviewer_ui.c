@@ -17415,7 +17415,7 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui", _read_r);
 INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_00058C94);
 #endif
 
-#if FW_VERSION >= 280 && FW_VERSION < 303
+#if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_00050100);
 
 INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_00050128);
@@ -17715,17 +17715,9 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_00052978);
 INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_000529E4);
 
 INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_00052A18);
-#endif
 
-#if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_00052AF4);
-#endif
 
-#if FW_VERSION == 280
-INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_00052C7C_v280);
-#endif
-
-#if FW_VERSION >= 280 && FW_VERSION < 303
 INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_00052D08);
 
 INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_00052D78);
@@ -17813,17 +17805,9 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_000552CC);
 INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_000552E0);
 
 INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_000553BC);
-#endif
 
-#if FW_VERSION == 282
 INCLUDE_RODATA("nonmatchings/htmlviewer_ui", D_0005EC60_v282);
-#endif
 
-#if FW_VERSION == 280
-INCLUDE_RODATA("nonmatchings/htmlviewer_ui", D_0005EDE0_v280);
-#endif
-
-#if FW_VERSION >= 280 && FW_VERSION < 303
 INCLUDE_RODATA("nonmatchings/htmlviewer_ui", D_0005EDE8);
 
 INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_000553D0);
@@ -17955,7 +17939,7 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_000589C4);
 INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_0005A8E0);
 #endif
 
-#if (FW_VERSION >= 280 && FW_VERSION < 303) || FW_VERSION >= 311
+#if FW_VERSION == 282 || FW_VERSION >= 311
 INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_0005AEB4);
 #endif
 
@@ -17965,7 +17949,7 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_00059368);
 INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_000596F4);
 #endif
 
-#if FW_VERSION >= 280 && FW_VERSION < 303
+#if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_00054170);
 
 INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_000544E8);
@@ -17977,7 +17961,7 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_0005AF00);
 INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_0005B278);
 #endif
 
-#if (FW_VERSION >= 280 && FW_VERSION < 303) || FW_VERSION >= 311
+#if FW_VERSION == 282 || FW_VERSION >= 311
 INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_0005B49C);
 #endif
 
@@ -17987,13 +17971,13 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_00059984);
 INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_000599E8);
 #endif
 
-#if (FW_VERSION >= 280 && FW_VERSION < 303) || (FW_VERSION >= 311 && FW_VERSION < 352)
+#if FW_VERSION == 282 || (FW_VERSION >= 311 && FW_VERSION < 352)
 INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_0005B4D0);
 
 INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_0005B548);
 #endif
 
-#if (FW_VERSION >= 280 && FW_VERSION < 303) || FW_VERSION >= 311
+#if FW_VERSION == 282 || FW_VERSION >= 311
 INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_0005B60C);
 #endif
 
@@ -18009,7 +17993,7 @@ INCLUDE_RODATA("nonmatchings/htmlviewer_ui", D_0005E6AC);
 INCLUDE_RODATA("nonmatchings/htmlviewer_ui", D_0005E700);
 #endif
 
-#if (FW_VERSION >= 280 && FW_VERSION < 303) || (FW_VERSION >= 311 && FW_VERSION < 352)
+#if FW_VERSION == 282 || (FW_VERSION >= 311 && FW_VERSION < 352)
 INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_0005B63C);
 
 INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_0005B8A4);
@@ -18017,7 +18001,7 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_0005B8A4);
 INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_0005B9B8);
 #endif
 
-#if FW_VERSION >= 280 && FW_VERSION < 303
+#if FW_VERSION == 282
 INCLUDE_RODATA("nonmatchings/htmlviewer_ui", D_0005EE0C);
 
 INCLUDE_RODATA("nonmatchings/htmlviewer_ui", D_0005EE10);
@@ -18027,17 +18011,9 @@ INCLUDE_RODATA("nonmatchings/htmlviewer_ui", D_0005EE20);
 INCLUDE_RODATA("nonmatchings/htmlviewer_ui", D_0005EF38);
 
 INCLUDE_RODATA("nonmatchings/htmlviewer_ui", D_0005EF3C);
-#endif
 
-#if FW_VERSION == 282
 INCLUDE_RODATA("nonmatchings/htmlviewer_ui", D_0005EDC0);
-#endif
 
-#if FW_VERSION == 280
-INCLUDE_RODATA("nonmatchings/htmlviewer_ui", D_0005EF40_v280);
-#endif
-
-#if FW_VERSION >= 280 && FW_VERSION < 303
 INCLUDE_RODATA("nonmatchings/htmlviewer_ui", D_0005EF44);
 
 INCLUDE_RODATA("nonmatchings/htmlviewer_ui", D_00059940);
