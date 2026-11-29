@@ -4,7 +4,7 @@
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
-#if FW_VERSION >= 201
+#if FW_VERSION >= 201 && FW_VERSION < 271
 void func_00018700(s32 arg0) {
     func_000186F8(arg0 - 0x3C);
 }
@@ -30,18 +30,22 @@ void func_00018700(s32 arg0) {
 void func_000138A8(s32 **arg0) {
     *arg0 = &D_000636E0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 void func_0001871C(M2C_UNK **arg0) {
     *arg0 = &D_000636E0;
 }
 #endif
 
+#if FW_VERSION < 271
 void func_0001872C(s32 **arg0) {
     *arg0 = &D_000636E0;
     operator delete((void *) (arg0));
 }
+#endif
 
-#if FW_VERSION == 250
+#if FW_VERSION >= 250 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00020B1C);
 #endif
 
@@ -4368,7 +4372,7 @@ s32 func_0002D49C(void) {
 }
 #endif
 
-#if FW_VERSION >= 201
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0002D4A4);
 #endif
 
