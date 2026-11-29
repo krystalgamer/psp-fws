@@ -332,6 +332,22 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* dtor still asm/m2c (not trivial) */
+class Class_00056DF0 {
+public:
+    virtual ~Class_00056DF0();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00056E00 is data (vptr = label - 8 + 8) */
+class Class_00056E00 : public Class_00056DF0 {
+public:
+    virtual ~Class_00056E00();
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_00056EA0 is data (vptr = label - 8 + 8) */
 class Class_00056EA0 {
 public:
@@ -1320,6 +1336,8 @@ typedef struct Class_00056BC0 Class_00056BC0;
 typedef struct Class_00056BD8 Class_00056BD8;
 typedef struct Class_00056BF0 Class_00056BF0;
 typedef struct Class_00056D48 Class_00056D48;
+typedef struct Class_00056DF0 Class_00056DF0;
+typedef struct Class_00056E00 Class_00056E00;
 typedef struct Class_00056EA0 Class_00056EA0;
 typedef struct Class_0007D8C0 Class_0007D8C0;
 struct Class_00054D80 {
@@ -1458,6 +1476,12 @@ struct Class_00056BF0 {
     void *vptr;
 };
 struct Class_00056D48 {
+    void *vptr;
+};
+struct Class_00056DF0 {
+    void *vptr;
+};
+struct Class_00056E00 {
     void *vptr;
 };
 struct Class_00056EA0 {
@@ -1813,6 +1837,10 @@ void _ZN14Class_00056BF0C2Eiii(struct Unk_func_000442B0_0 *arg0, s32 arg1, s32 a
 s32 _ZN14Class_00056BF0D2Ev(s32);
 void _ZN14Class_00056D48D1Ev(M2C_UNK **arg0);
 void _ZN14Class_00056D48D2Ev(M2C_UNK **arg0);
+s32 _ZN14Class_00056DF0D2Ev(s32);
+void _ZN14Class_00056E00D0Ev(s32 **arg0);
+void _ZN14Class_00056E00D1Ev(M2C_UNK **arg0);
+void _ZN14Class_00056E00D2Ev(M2C_UNK **arg0);
 void _ZN14Class_00056EA0D0Ev(s32 **arg0);
 void _ZN14Class_00056EA0D1Ev(struct Unk_func_0004A980_0 *arg0);
 void _ZN14Class_00056EA0D2Ev(struct Unk_func_0004A934_0 *arg0);

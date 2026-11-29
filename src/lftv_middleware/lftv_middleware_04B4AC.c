@@ -12,7 +12,13 @@ s32 *func_0004B4AC(void) {
 INCLUDE_RODATA("nonmatchings/lftv_middleware_04B4AC", D_00056DF0);
 
 INCLUDE_RODATA("nonmatchings/lftv_middleware_04B4AC", D_00056E00);
+#endif
 
+#if FW_VERSION >= 303 && FW_VERSION < 352
+__asm__(".globl _ZTV14Class_00056E00\n_ZTV14Class_00056E00 = D_00056E00 - 8\n");
+#endif
+
+#if FW_VERSION >= 303
 INCLUDE_RODATA("nonmatchings/lftv_middleware_04B4AC", D_00056E10);
 
 INCLUDE_RODATA("nonmatchings/lftv_middleware_04B4AC", D_00056E20);
