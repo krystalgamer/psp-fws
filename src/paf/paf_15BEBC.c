@@ -22,19 +22,140 @@ INCLUDE_ASM("nonmatchings/paf_15BEBC", func_0015C748);
 
 INCLUDE_ASM("nonmatchings/paf_15BEBC", func_0015C824);
 
-INCLUDE_ASM("nonmatchings/paf_15BEBC", func_0015C854);
+void *func_0015C854( void *src, int *val )
+{
+ if ( 3 & (int)src ) {
+  unsigned char *cp = (unsigned char *)src ;
+  *val = ( cp[ 3 ] << 24 ) | ( cp[ 2 ] << 16 ) | ( cp[ 1 ] << 8 ) | cp[ 0 ] ;
+ } else {
+  *val = *(int *)src ;
+ }
+ return (int *)src + 1 ;
+}
 
-INCLUDE_ASM("nonmatchings/paf_15BEBC", func_0015C8A0);
+void func_0015C8A0( void *dst, void *src, int width, int height )
+{
+ width = ( width + 1 ) / 2 ;
+ int pitch = ( width + 3 ) & ~3 ;
+ int pitch2 = ( width + 15 ) & ~15 ;
+ char *sp = (char *)src ;
+ char *dp = (char *)dst + pitch2 * ( height - 1 ) ;
+ { int i ; for ( i = 0 ; i < height ; i ++ ) {
+  char *sp2 = sp ;
+  char *dp2 = dp ;
+  { int j ; for ( j = 0 ; j < width ; j ++ ) {
+   int src = 0xff & sp2[ 0 ] ;
+   dp2[ 0 ] = ( src << 4 ) | ( src >> 4 ) ;
+   dp2 ++ ;
+   sp2 ++ ;
+  } }
+  sp += pitch ;
+  dp -= pitch2 ;
+ } }
+}
 
-INCLUDE_ASM("nonmatchings/paf_15BEBC", func_0015C92C);
+void func_0015C92C( void *dst, void *src, int width, int height )
+{
+ int pitch = ( width + 3 ) & ~3 ;
+ int pitch2 = ( width + 15 ) & ~15 ;
+ char *sp = (char *)src ;
+ char *dp = (char *)dst + pitch2 * ( height - 1 ) ;
+ { int i ; for ( i = 0 ; i < height ; i ++ ) {
+  char *sp2 = sp ;
+  char *dp2 = dp ;
+  { int j ; for ( j = 0 ; j < width ; j ++ ) {
+   dp2[ 0 ] = sp2[ 0 ] ;
+   dp2 ++ ;
+   sp2 ++ ;
+  } }
+  sp += pitch ;
+  dp -= pitch2 ;
+ } }
+}
 
-INCLUDE_ASM("nonmatchings/paf_15BEBC", func_0015C9A0);
+void func_0015C9A0( void *dst, void *src, int width, int height )
+{
+ int pitch = ( width + 1 ) & ~1 ;
+ int pitch2 = ( width + 7 ) & ~7 ;
+ short *sp = (short *)src ;
+ short *dp = (short *)dst + pitch2 * ( height - 1 ) ;
+ { int i ; for ( i = 0 ; i < height ; i ++ ) {
+  short *sp2 = sp ;
+  short *dp2 = dp ;
+  { int j ; for ( j = 0 ; j < width ; j ++ ) {
+   int src = *( sp2 ++ ) ;
+   int r = ( 0x7c00 & src ) >> 10 ;
+   int b = ( 0x001f & src ) << 10 ;
+   *( dp2 ++ ) = 0x8000 | ( 0x03e0 & src ) | r | b ;
+  } }
+  sp += pitch ;
+  dp -= pitch2 ;
+ } }
+}
 
-INCLUDE_ASM("nonmatchings/paf_15BEBC", func_0015CA44);
+void func_0015CA44( void *dst, void *src, int width, int height )
+{
+ int pitch = ( width + 1 ) & ~1 ;
+ int pitch2 = ( width + 7 ) & ~7 ;
+ short *sp = (short *)src ;
+ short *dp = (short *)dst + pitch2 * ( height - 1 ) ;
+ { int i ; for ( i = 0 ; i < height ; i ++ ) {
+  short *sp2 = sp ;
+  short *dp2 = dp ;
+  { int j ; for ( j = 0 ; j < width ; j ++ ) {
+   int src = *( sp2 ++ ) ;
+   int r = ( 0xf800 & src ) >> 11 ;
+   int b = ( 0x001f & src ) << 11 ;
+   *( dp2 ++ ) = r | ( 0x07e0 & src ) | b ;
+  } }
+  sp += pitch ;
+  dp -= pitch2 ;
+ } }
+}
 
-INCLUDE_ASM("nonmatchings/paf_15BEBC", func_0015CAE0);
+void func_0015CAE0( void *dst, void *src, int width, int height )
+{
+ int pitch = ( width * 3 + 3 ) & ~3 ;
+ int pitch2 = ( width * 4 + 15 ) & ~15 ;
+ char *sp = (char *)src ;
+ char *dp = (char *)dst + pitch2 * ( height - 1 ) ;
+ { int i ; for ( i = 0 ; i < height ; i ++ ) {
+  char *sp2 = sp ;
+  char *dp2 = dp ;
+  { int j ; for ( j = 0 ; j < width ; j ++ ) {
+   dp2[ 0 ] = sp2[ 2 ] ;
+   dp2[ 1 ] = sp2[ 1 ] ;
+   dp2[ 2 ] = sp2[ 0 ] ;
+   dp2[ 3 ] = (char)0xff ;
+   dp2 += 4 ;
+   sp2 += 3 ;
+  } }
+  sp += pitch ;
+  dp -= pitch2 ;
+ } }
+}
 
-INCLUDE_ASM("nonmatchings/paf_15BEBC", func_0015CB78);
+void func_0015CB78( void *dst, void *src, int width, int height, int alpha )
+{
+ int pitch = width * 4 ;
+ int pitch2 = ( width * 4 + 15 ) & ~15 ;
+ char *sp = (char *)src ;
+ char *dp = (char *)dst + pitch2 * ( height - 1 ) ;
+ { int i ; for ( i = 0 ; i < height ; i ++ ) {
+  char *sp2 = sp ;
+  char *dp2 = dp ;
+  { int j ; for ( j = 0 ; j < width ; j ++ ) {
+   dp2[ 0 ] = sp2[ 2 ] ;
+   dp2[ 1 ] = sp2[ 1 ] ;
+   dp2[ 2 ] = sp2[ 0 ] ;
+   dp2[ 3 ] = sp2[ 3 ] | alpha ;
+   dp2 += 4 ;
+   sp2 += 4 ;
+  } }
+  sp += pitch ;
+  dp -= pitch2 ;
+ } }
+}
 
 INCLUDE_ASM("nonmatchings/paf_15BEBC", func_0015CC00);
 
@@ -49,7 +170,16 @@ void *func_0015D298(u8 *arg0, u8 *arg1) {
     return arg0 + 1;
 }
 
-INCLUDE_ASM("nonmatchings/paf_15BEBC", func_0015D2A8);
+void *func_0015D2A8( void *src, unsigned short *val )
+{
+ if ( 1 & (int)src ) {
+  unsigned char *cp = (unsigned char *)src ;
+  *val = ( cp[ 1 ] << 8 ) | cp[ 0 ] ;
+ } else {
+  *val = *(unsigned short *)src ;
+ }
+ return (unsigned short *)src + 1 ;
+}
 
 INCLUDE_ASM("nonmatchings/paf_15BEBC", func_0015D2D8);
 
