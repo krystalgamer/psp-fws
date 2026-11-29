@@ -87,6 +87,12 @@ segments:
       - [0xE48F4, c, pafmini_150_libgum]
       - [0xE6014, c, pafmini_0E5F94]
       - [0xE8000, c, pafmini_crtend]
+      - [0xE8058, c, pafmini_addsub_df]
+      - [0xE847C, c, pafmini_mul_df]
+      - [0xE87F4, c, pafmini_x0FB174]
+      - [0xE887C, c, pafmini__pack_df]
+      - [0xE8B18, c, pafmini__unpack_df]
+      - [0xE8C34, c, pafmini__fpcmp_parts_df]
       - { start: 0xE8D84, type: asm, name: fini, linker_section: .fini }
       - { start: 0xE8DA0, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0xE8F88, type: prxpad, order: .text }
@@ -122,7 +128,7 @@ segments:
       - [0xFA5DC, .rodata, pafmini_150_libgu]
       - [0xFAE4C, .rodata, pafmini_150_libgum]
       - [0xFAE88, .rodata, pafmini_0E5F94]
-      - [0xFAE98, .rodata, pafmini_crtend]
+      - [0xFAE98, .rodata, pafmini__fpcmp_parts_df]
   - name: pafmini_seg1
     type: code
     start: 0xFAF10
