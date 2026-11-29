@@ -1250,7 +1250,7 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_0000CC3C);
 
 #if FW_VERSION < 270
 void func_00009824(s32 arg0, s32 arg1, s32 arg2) {
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10001, (s32) &func_0000992C, arg2);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_0000992C), (void*) (arg2));
     if (D_00048960 == NULL) {
 
     } else {
@@ -3079,7 +3079,7 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_000142A0);
 
 #if FW_VERSION < 350
 void func_000143C8(s32 arg0, s32 arg1, s32 arg2) {
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10001, (s32) func_0001459C, arg2);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0001459C), (void*) (arg2));
     if (D_0005F7C8 != NULL) {
         func_0002D1AC((s32) D_0005F7C8, arg0);
         D_0005F7C8->pad0[0x1C] = 1;
@@ -5471,7 +5471,7 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_0001EE18);
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_007618", func_0001EEA8);
 
 void func_0001EF08(s32 arg0, s32 arg1, s32 arg2) {
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10001, (s32) &func_0001F03C, arg2);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_0001F03C), (void*) (arg2));
     if (D_0005F838 == 0) {
 
     } else {
@@ -5794,8 +5794,8 @@ void func_00020D64(s32 arg0, s32 arg1, s32 arg2) {
     if (M2C_FIELD(func_0003896C(1), s32 (**)(), 0x7C)() != 2) {
         Job_Start(0, (s32 *) func_00020C14, 0, -1, -1, &func_00020C1C);
     } else {
-        _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10001, (s32) &func_000213A0, arg2);
-        _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x80005, (s32) func_00020C9C, 0);
+        ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_000213A0), (void*) (arg2));
+        ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80005, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_00020C9C), (void*) (0));
         M2C_FIELD(D_0005F840, s8 *, 0x24) = 1;
     }
 }

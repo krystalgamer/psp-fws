@@ -41,7 +41,6 @@
   "_ZN16Class_00023EF8_4D2Ev": "void _ZN16Class_00023EF8_4D2Ev(M2C_UNK **arg0);",
   "_ZN3paf8PhWidgetD2Ev": "M2C_UNK _ZN3paf8PhWidgetD2Ev();",
   "_ZN3paf9PhSRender8SetStyleEif": "M2C_UNK _ZN3paf9PhSRender8SetStyleEif(s32);",
-  "_ZNK3paf9PhSRender8GetStyleEiRf": "M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRf(s32);",
   "func_00000000": "M2C_UNK func_00000000();",
   "func_0000015C": "void func_0000015C(s32 arg0);",
   "func_00000180_v300": "void func_00000180_v300(void);",
@@ -447,7 +446,7 @@
   "func_0001ACB4": "void func_0001ACB4(struct Unk_vt_func_0001ACB4_arg0 **arg0);",
   "func_0001ACD8": "void func_0001ACD8(s32 arg0, s32 arg1, s32 arg2);",
   "func_0001ACF4": "void func_0001ACF4(s32 arg0, s32 arg1, s32 arg2);",
-  "func_0001AD10": "void func_0001AD10(s32 arg0);",
+  "func_0001AD10": "void func_0001AD10(s32 arg0, s32 arg1, s32 arg2);",
   "func_0001AD2C": "void func_0001AD2C(s32 arg0, s32 arg1, s32 arg2);",
   "func_0001AE48": "void func_0001AE48(void);",
   "func_0001AE50": "s32 func_0001AE50(void);",
@@ -528,7 +527,7 @@
   "sce_paf_private_strlen": "s32 sce_paf_private_strlen(s32);"
  },
  "types": {
-  "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int BusyIcon_Dec();\n    int BusyIcon_Inc();\n    int ShowButtonNavigation_Back(bool);\n    int ShowButtonNavigation_Enter(bool);\n    int ShowButtonNavigation_Option(bool);\n}\n}\nnamespace paf {\nclass PhSpin {\npublic:\n    int SetSelected(int);\n};\n}\nnamespace vsh {\nclass FixedAlloc {\npublic:\n    int Lock(char const*);\n    int Unlock(char const*);\n    static int Instance();\n};\n}\nnamespace vsh {\nclass MessageDialog {\npublic:\n    int HideDelete();\n};\n}\nclass vec4;\nnamespace paf {\nclass PhSRender {\npublic:\n    int GetStyle(int, bool&) const;\n    int GetStyle(int, int&) const;\n    int GetStyle(int, vec4&) const;\n    int SetStyle(int, int);\n    int SetStyle(int, vec4 const&);\n};\n}\n#endif",
+  "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int BusyIcon_Dec();\n    int BusyIcon_Inc();\n    int ShowButtonNavigation_Back(bool);\n    int ShowButtonNavigation_Enter(bool);\n    int ShowButtonNavigation_Option(bool);\n}\n}\nnamespace paf {\nclass PhSpin {\npublic:\n    int SetSelected(int);\n};\n}\nnamespace vsh {\nclass FixedAlloc {\npublic:\n    int Lock(char const*);\n    int Unlock(char const*);\n    static int Instance();\n};\n}\nnamespace vsh {\nclass MessageDialog {\npublic:\n    int HideDelete();\n};\n}\nclass vec4;\nnamespace paf {\nclass PhSRender {\npublic:\n    int GetStyle(int, bool&) const;\n    int GetStyle(int, int&) const;\n    int GetStyle(int, vec4&) const;\n    int SetStyle(int, int);\n    int SetStyle(int, vec4 const&);\n    int GetStyle(int, float&) const;\n};\n}\n#endif",
   "Class_00022C20": "#ifdef __cplusplus\n/* dtor still asm/m2c (not trivial) */\nclass Class_00022C20 {\npublic:\n    Class_00022C20();\n    virtual ~Class_00022C20();\n};\n#endif",
   "Class_00022C20_2": "#ifdef __cplusplus\n/* vtable _ZTV16Class_00022C20_2 is data (vptr = label - 8 + 8) */\nclass Class_00022C20_2 {\npublic:\n    virtual ~Class_00022C20_2();\n};\n#endif",
   "Class_00022C20_3": "#ifdef __cplusplus\n/* vtable _ZTV16Class_00022C20_3 is data (vptr = label - 8 + 8) */\nclass Class_00022C20_3 {\npublic:\n    virtual ~Class_00022C20_3();\n};\n#endif",

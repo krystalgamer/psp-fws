@@ -3,7 +3,7 @@
 /* SDK gim_activate.o (cc1 1.6.1), after psp-compiler-ground decomp_src/psp184/spaceinvaders/gim_activate.c */
 #include "common.h"
 
-#if FW_VERSION == 152 || FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260
+#if FW_VERSION == 152 || (FW_VERSION >= 201 && FW_VERSION < 270)
 #include "common.h"
 
 /* declarations recovered from DWARF (UTST99332 graphics_model gim_picture) */
@@ -146,6 +146,7 @@ void sceGuTexMode( int tpsm, int maxmips, int a2, int swizzle ) ;
 void sceGuTexImage( int mipmap, int width, int height, int tbw, const void *tbp ) ;
 void sceGuClutMode( int cpsm, int shift, int mask, int a3 ) ;
 void sceGuClutLoad( int num_blocks, const void *cbp ) ;
+
 static __inline__ int sceGimPicturePow2( int n )
 {
 	return 1 << ( 32 - __builtin_allegrex_clz( n - 1 ) ) ;

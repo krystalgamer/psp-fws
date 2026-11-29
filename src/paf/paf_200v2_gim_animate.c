@@ -141,19 +141,17 @@ void func_00103480( SceGimPicture *picture, int param, float value );
 void eval_fcurve( SceGimPicture *picture, SceGimSequenceHeader *sequence, int index, float frame );
 
 void func_00102FF4( SceGimPicture *picture, int plane ) ;
+
 static __inline__ int sceGimPicturePow2( int n )
 {
 	return 1 << ( 32 - __builtin_allegrex_clz( n - 1 ) ) ;
 }
-
 
 typedef struct {
 	unsigned short param ;
 	unsigned short interp ;
 	unsigned int keyframes ;
 } SceGimFunction ;
-
-
 
 void sceGimPictureAnimate( SceGimPicture *picture, float step )
 {
@@ -198,5 +196,4 @@ INCLUDE_ASM("nonmatchings/paf_200v2_gim_animate", func_001536C4);
 INCLUDE_ASM("nonmatchings/paf_200v2_gim_animate", func_00103828);
 
 INCLUDE_ASM("nonmatchings/paf_200v2_gim_animate", sceGimPictureActivate);
-
 #endif

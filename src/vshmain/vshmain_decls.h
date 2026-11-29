@@ -32,6 +32,7 @@ namespace paf {
 class PhHandler {
 public:
     int KillTimerCB(int);
+    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
 };
 }
 namespace paf {
@@ -758,7 +759,6 @@ M2C_UNK PhiPostSystemEvent(M2C_UNK, s32, s32);
 void _ZN11PageManager5ClearEv(struct Unk_vsh_7ADF6A69_0 *arg0);
 M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(s32, M2C_UNK *);
 M2C_UNK _ZN3paf7PhXmBar6RedrawEii(s32, s32, M2C_UNK, s32);
-s32 _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(s32, s32, s32, s32);
 void _ZN3vsh10FixedAlloc6UnlockEPKc(struct Unk_vsh_6286E89D_0 *arg0);
 void *_ZN3vsh10FixedAlloc8InstanceEv(void);
 void _ZN3vsh11ContentInfo13SetOnplayFuncEPFvPvES1_(struct Unk_vsh_FA1DE461_0 *arg0, s32 arg1, s32 arg2);

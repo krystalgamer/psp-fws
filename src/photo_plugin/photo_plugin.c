@@ -185,7 +185,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00000458);
 
 #if FW_VERSION < 250
 void func_000004EC(s32 arg0) {
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x80004, (s32) &func_00000180, 0);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_00000180), (void*) (0));
 }
 #endif
 
@@ -509,7 +509,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_000009C8);
 
 #if FW_VERSION < 201
 void func_000009D0(s32 arg0) {
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x80004, (s32) &func_00000180, 0);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_00000180), (void*) (0));
 }
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_000009FC);
@@ -532,7 +532,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00000B28);
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00000B78);
 
 void func_00000D2C(s32 arg0) {
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x2000C, (s32) &func_00000B78, 0);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x2000C, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_00000B78), (void*) (0));
 }
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00000D58);
@@ -540,7 +540,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00000D58);
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00000D80);
 
 void func_00000EBC(s32 arg0) {
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x2000C, (s32) &func_00000D80, 0);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x2000C, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_00000D80), (void*) (0));
 }
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00000EE8);
@@ -820,7 +820,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00002B54);
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00002B98);
 
 void func_00002E40(s32 arg0) {
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x2000C, (s32) &func_00002B98, 0);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x2000C, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_00002B98), (void*) (0));
 }
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00002E6C);

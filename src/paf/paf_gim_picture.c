@@ -36,45 +36,6 @@ _Bool func_0015A8AC( SceGimPicture *picture, SceGimChunk *chunk );
 void sceGimPictureActivate( SceGimPicture *picture );
 void sceGimPictureSetEnableBits( SceGimPicture *picture, int bits, int value );
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 INCLUDE_ASM("nonmatchings/paf_gim_picture", func_0015A4BC);
 
 void func_0015A5E4( SceGimPicture *picture )
@@ -576,5 +537,4 @@ static void func_00118054(SceGimPicture *picture)
 	if (picture->m_flags & 0xa)
 		picture->m_flags |= 0x10;
 }
-
 #endif

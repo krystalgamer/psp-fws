@@ -48,6 +48,7 @@ class PhHandler {
 public:
     int IsTimerCB(int);
     int KillTimerCB(int);
+    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
 };
 }
 namespace paf {
@@ -807,7 +808,6 @@ void _ZN14Class_0002F158D1Ev(struct Unk_func_00003E14_0 *arg0);
 void _ZN14Class_0002F158D2Ev(struct Unk_func_00003DCC_0 *arg0);
 s32 _ZN3paf5Image4OpenEPKcPvNS_11ImageFormatEjj(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 M2C_UNK _ZN3paf8PhWidget13UpdateCamerasEv(void);
-s32 _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(s32, s32, s32, s32);
 M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
 M2C_UNK func_00000000(...);
 void func_0000015C(s32 arg0);

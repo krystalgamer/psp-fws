@@ -51,6 +51,12 @@ public:
     static int SetShadowBlendMode(int);
 };
 }
+namespace paf {
+class PhHandler {
+public:
+    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
+};
+}
 #endif
 
 struct D_000081DC_s {
@@ -116,6 +122,7 @@ typedef struct Cond Cond;
 typedef struct Framework Framework;
 typedef struct PhAppear PhAppear;
 typedef struct PhApplication PhApplication;
+typedef struct PhHandler PhHandler;
 typedef struct Thread Thread;
 struct Cond {
     void *vptr;
@@ -127,6 +134,9 @@ struct PhAppear {
     void *vptr;
 };
 struct PhApplication {
+    void *vptr;
+};
+struct PhHandler {
     void *vptr;
 };
 struct Thread {
@@ -229,7 +239,6 @@ M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *);
 M2C_UNK _ZN3paf4View6UnloadEPKcPFvS2_E(s32, void (*)());
 M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(s32, void (*)());
 M2C_UNK _ZN3paf6ThreadD2Ev(void *);
-M2C_UNK _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(void *, M2C_UNK, void (*)(), M2C_UNK);
 M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
 M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);
 void func_0000010C(void);

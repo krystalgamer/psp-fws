@@ -3,7 +3,7 @@
 /* SDK libgu.o (cc1 1.6.1), after psp-compiler-ground decomp_src/psp184/spaceinvaders/libgu.c */
 #include "common.h"
 
-#if FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260
+#if FW_VERSION >= 201 && FW_VERSION < 270
 #include "common.h"
 
 typedef struct {
@@ -238,7 +238,6 @@ static __inline__ void send_commandi_stall(int cmd, int argument)
 		sceGeListUpdateStallAddr(D_0016B3B8[0], D_0016B408->current);
 }
 
-
 void sceGuCallMode(int mode);
 
 void sceGuSignal(int signal, int behavior);
@@ -270,7 +269,6 @@ void sceGuDrawArray(int prim, int vtype, int count, const void *indices, const v
 void sceGuDrawBezier(int vtype, int ucount, int vcount, const void *indices, const void *vertices);
 
 void sceGuDrawSpline(int vtype, int ucount, int vcount, int uedge, int vedge, const void *indices, const void *vertices);
-
 
 typedef struct __attribute__((packed)) {
 	unsigned short u, v;
@@ -513,10 +511,14 @@ INCLUDE_RODATA("nonmatchings/paf_lib2_libgu", D_001A299C);
 INCLUDE_ASM("nonmatchings/paf_lib2_libgu", sceGuInit);
 
 #if FW_VERSION == 201
+
 INCLUDE_ASM("nonmatchings/paf_lib2_libgu", func_00119F0C);
+
 #endif
 #if FW_VERSION == 250 || FW_VERSION == 260
+
 INCLUDE_ASM("nonmatchings/paf_lib2_libgu", sceGuTerm);
+
 #endif
 
 INCLUDE_RODATA("nonmatchings/paf_lib2_libgu", D_001A29C8);
@@ -1045,10 +1047,14 @@ void sceGuMorphWeight(int index, float weight)
 }
 
 #if FW_VERSION == 201
+
 INCLUDE_ASM("nonmatchings/paf_lib2_libgu", func_0011CF38);
+
 #endif
 #if FW_VERSION == 250 || FW_VERSION == 260
+
 INCLUDE_ASM("nonmatchings/paf_lib2_libgu", sceGuDebugPrint);
+
 #endif
 
 void *sceGuSetCallback(int signal, void (*callback)(int))
@@ -1071,10 +1077,14 @@ void *sceGuSetCallback(int signal, void (*callback)(int))
 INCLUDE_ASM("nonmatchings/paf_lib2_libgu", sceGumSetMatrixStack);
 
 #if FW_VERSION == 201
+
 INCLUDE_ASM("nonmatchings/paf_lib2_libgu", func_0011D80C);
+
 #endif
 #if FW_VERSION == 250 || FW_VERSION == 260
+
 INCLUDE_ASM("nonmatchings/paf_lib2_libgu", sceGumLoadIdentity);
+
 #endif
 
 INCLUDE_ASM("nonmatchings/paf_lib2_libgu", func_00109630);
@@ -1082,10 +1092,14 @@ INCLUDE_ASM("nonmatchings/paf_lib2_libgu", func_00109630);
 INCLUDE_ASM("nonmatchings/paf_lib2_libgu", func_00109A5C);
 
 #if FW_VERSION == 201
+
 INCLUDE_ASM("nonmatchings/paf_lib2_libgu", func_00109E78);
+
 #endif
 #if FW_VERSION == 250 || FW_VERSION == 260
+
 INCLUDE_ASM("nonmatchings/paf_lib2_libgu", sceGumPerspective);
+
 #endif
 
 INCLUDE_ASM("nonmatchings/paf_lib2_libgu", func_0015A0B8);
@@ -1097,10 +1111,14 @@ INCLUDE_ASM("nonmatchings/paf_lib2_libgu", func_0010AC24);
 INCLUDE_ASM("nonmatchings/paf_lib2_libgu", sceGumSetCurMatrix);
 
 #if FW_VERSION == 201
+
 INCLUDE_ASM("nonmatchings/paf_lib2_libgu", func_0010ADE0);
+
 #endif
 #if FW_VERSION == 250 || FW_VERSION == 260
+
 INCLUDE_ASM("nonmatchings/paf_lib2_libgu", sceGumUpdateMatrix);
+
 #endif
 
 INCLUDE_ASM("nonmatchings/paf_lib2_libgu", func_0010B478);
@@ -1110,14 +1128,18 @@ INCLUDE_ASM("nonmatchings/paf_lib2_libgu", func_0010B4F8);
 INCLUDE_ASM("nonmatchings/paf_lib2_libgu", func_0010B578);
 
 #if FW_VERSION == 201
+
 INCLUDE_ASM("nonmatchings/paf_lib2_libgu", func_0015B78C);
 
 INCLUDE_RODATA("nonmatchings/paf_lib2_libgu", D_0019652C);
 
 INCLUDE_RODATA("nonmatchings/paf_lib2_libgu", D_00122B84);
+
 #endif
 #if FW_VERSION == 250 || FW_VERSION == 260
+
 INCLUDE_ASM("nonmatchings/paf_lib2_libgu", sceGumRotateY);
+
 #endif
 
 INCLUDE_ASM("nonmatchings/paf_lib2_libgu", sceGumRotateZ);
@@ -1129,23 +1151,31 @@ INCLUDE_ASM("nonmatchings/paf_lib2_libgu", sceGumScale);
 INCLUDE_ASM("nonmatchings/paf_lib2_libgu", func_0010C0CC);
 
 #if FW_VERSION == 201
+
 INCLUDE_ASM("nonmatchings/paf_lib2_libgu", func_0011E438);
+
 #endif
 #if FW_VERSION == 250 || FW_VERSION == 260
+
 INCLUDE_ASM("nonmatchings/paf_lib2_libgu", func_0015FC60);
 
 #endif
 #if FW_VERSION == 250
+
 INCLUDE_RODATA("nonmatchings/paf_lib2_libgu", D_0019AF34);
+
 #endif
 #if FW_VERSION == 260
+
 INCLUDE_RODATA("nonmatchings/paf_lib2_libgu", D_0019CA74);
+
 #endif
 #if FW_VERSION == 250 || FW_VERSION == 260
 
 INCLUDE_RODATA("nonmatchings/paf_lib2_libgu", D_00122B84);
 
 INCLUDE_ASM("nonmatchings/paf_lib2_libgu", sceGumMatrixMode);
+
 #endif
 
 INCLUDE_ASM("nonmatchings/paf_lib2_libgu", sceGumPushMatrix);

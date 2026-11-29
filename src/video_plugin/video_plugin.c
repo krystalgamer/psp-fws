@@ -388,7 +388,7 @@ void func_00000F04(s32 arg0) {
         M2C_FIELD(D_00045A3C, s32 *, 0x14) = arg0;
         M2C_FIELD(M2C_FIELD(D_00045A3C, void **, 0), M2C_UNK (**)(void *), 8)(D_00045A3C);
     }
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x80004, &func_000045E0, 0);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_000045E0), (void*) (0));
 }
 #endif
 
@@ -3932,7 +3932,7 @@ void func_0000FF84(void *arg0) {
 
     } else {
         func_00004D84(temp_v0 + 4, (s32) "NavigationMenuPage");
-        _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(M2C_FIELD(arg0, s32 *, 0x14), 0x10002, &func_00010074, (s32) arg0);
+        ((paf::PhHandler *) (M2C_FIELD(arg0, s32 *, 0x14)))->paf::PhHandler::SetCallBack(0x10002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_00010074), (void*) ((s32) arg0));
     }
 }
 

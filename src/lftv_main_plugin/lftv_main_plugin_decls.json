@@ -130,9 +130,7 @@
   "_ZN3paf4View6UnloadEPS0_PFvPKcE": "M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(s32, M2C_UNK);",
   "_ZN3paf8PhWidget13UpdateCamerasEv": "s32 _ZN3paf8PhWidget13UpdateCamerasEv(void *);",
   "_ZN3paf8PhWidgetD2Ev": "M2C_UNK _ZN3paf8PhWidgetD2Ev();",
-  "_ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_": "s32 _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(s32, s32, s32, s32);",
   "_ZN3paf9PhSRender8SetStyleEif": "M2C_UNK _ZN3paf9PhSRender8SetStyleEif(s32);",
-  "_ZNK3paf9PhSRender8GetStyleEiRf": "M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRf(s32);",
   "func_00000000": "M2C_UNK func_00000000();",
   "func_00000168": "void func_00000168(s32 arg0);",
   "func_0000035C": "void func_0000035C(void);",
@@ -969,7 +967,7 @@
   "func_0004897C": "void func_0004897C(struct Unk_vt_func_0004897C_arg0 **arg0);",
   "func_000489A0": "void func_000489A0(s32 arg0, s32 arg1, s32 arg2);",
   "func_000489BC": "void func_000489BC(s32 arg0, s32 arg1, s32 arg2);",
-  "func_000489D8": "void func_000489D8(s32 arg0);",
+  "func_000489D8": "void func_000489D8(s32 arg0, s32 arg1, s32 arg2);",
   "func_000489F4": "void func_000489F4(s32 arg0, s32 arg1, s32 arg2);",
   "func_00048B10": "void func_00048B10(void);",
   "func_00048B18": "s32 func_00048B18(void);",
@@ -1216,7 +1214,7 @@
   "vsh_58925420": "M2C_UNK vsh_58925420();"
  },
  "types": {
-  "0_cxx_calls": "#ifdef __cplusplus\nclass psjsname_impl {\npublic:\n    int DecRef();\n};\nclass PSJSValueImpl {\npublic:\n    int DecRef();\n};\nnamespace paf {\nclass PhHandler {\npublic:\n    int IsTimerCB(int);\n    int KillTimerCB(int);\n};\n}\nextern \"C++\" {\nnamespace vsh {\n    int BusyIcon_Dec();\n    int BusyIcon_Inc();\n}\n}\nnamespace paf {\nclass PhApplication {\npublic:\n    static int FinishDispList();\n    static int StartDispList();\n};\n}\nextern \"C++\" {\nint netconf_clear_temporary_apcnf();\nint netconf_write_apcnf(int);\nint netconf_write_temporary_apcnf();\n}\nclass vec4;\nnamespace paf {\nclass PhSRender {\npublic:\n    int GetStyle(int, bool&) const;\n    int GetStyle(int, int&) const;\n    int GetStyle(int, vec4&) const;\n    int SetStyle(int, int);\n    int SetStyle(int, vec4 const&);\n};\n}\n#endif",
+  "0_cxx_calls": "#ifdef __cplusplus\nclass psjsname_impl {\npublic:\n    int DecRef();\n};\nclass PSJSValueImpl {\npublic:\n    int DecRef();\n};\nnamespace paf {\nclass PhHandler {\npublic:\n    int IsTimerCB(int);\n    int KillTimerCB(int);\n    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);\n};\n}\nextern \"C++\" {\nnamespace vsh {\n    int BusyIcon_Dec();\n    int BusyIcon_Inc();\n}\n}\nnamespace paf {\nclass PhApplication {\npublic:\n    static int FinishDispList();\n    static int StartDispList();\n};\n}\nextern \"C++\" {\nint netconf_clear_temporary_apcnf();\nint netconf_write_apcnf(int);\nint netconf_write_temporary_apcnf();\n}\nclass vec4;\nnamespace paf {\nclass PhSRender {\npublic:\n    int GetStyle(int, bool&) const;\n    int GetStyle(int, int&) const;\n    int GetStyle(int, vec4&) const;\n    int SetStyle(int, int);\n    int SetStyle(int, vec4 const&);\n    int GetStyle(int, float&) const;\n};\n}\n#endif",
   "Class_000419D0": "#ifdef __cplusplus\n/* vtable _ZTV14Class_000419D0 is data (vptr = label - 8 + 8) */\nclass Class_000419D0 : public Class_0005B860 {\npublic:\n    virtual ~Class_000419D0();\n};\n#endif",
   "Class_00042B28": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00042B28 is data (vptr = label - 8 + 8) */\nclass Class_00042B28 : public Class_0005B860 {\npublic:\n    virtual ~Class_00042B28();\n};\n#endif",
   "Class_00042E88": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00042E88 is data (vptr = label - 8 + 8) */\nclass Class_00042E88 : public Class_0005B860 {\npublic:\n    virtual ~Class_00042E88();\n};\n#endif",

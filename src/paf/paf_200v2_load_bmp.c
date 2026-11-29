@@ -13,19 +13,6 @@ _Bool func_0015C410( SceGimPicture *picture, const void *buf, int size );
 void *read_header( void *src, BmpHeader *header );
 void *read_short( void *src, short *val );
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 INCLUDE_ASM("nonmatchings/paf_200v2_load_bmp", func_0015C410);
 
 INCLUDE_ASM("nonmatchings/paf_200v2_load_bmp", func_0015C748);
@@ -272,5 +259,4 @@ void func_0015CD78( void *dst, void *src, int width, int height )
   x_pos += count ;
  }
 }
-
 #endif

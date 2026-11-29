@@ -18,12 +18,6 @@ extern void (*g_free_memory2)( void *addr );
 
 void sceGimPictureSetMemoryManager( void *(*alloc_func)( size_t size ), void (*free_func)( void *addr ) );
 
-
-
-
-
-
-
 INCLUDE_ASM("nonmatchings/paf_151_gim_callback", func_0015A38C);
 
 void func_0015A3D0( void *(*alloc_func)( size_t size ), void (*free_func)( void *addr ) )
@@ -55,5 +49,4 @@ void func_0015A494( void *addr )
 }
 
 INCLUDE_RODATA("nonmatchings/paf_151_gim_callback", D_001A2120);
-
 #endif

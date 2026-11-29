@@ -276,8 +276,14 @@ class Form:
             if statement or self.cret == "void":
                 return e if statement else None
             return f"(({self.cret}) {e})"
-        if self.kind == "method" and len(args) < n + 1 and args and not any(
-                "float" in t for t in self.params) and all(j in ENCL for j in range(len(args), n + 1)):
+        byval_float = any(t.strip() in ("float", "double") for t in self.params)
+        static_ok = self.kind == "ns" or getattr(self, "decl_static", None) or self.name in STATICS
+        if static_ok and len(args) < n and not byval_float and all(j in ENCL for j in range(len(args), n)):
+            L = len(args)  # a static/namespace function: the dropped ones are the caller's a<L>..
+            args = list(args) + [ENCL[j] for j in range(L, n)]
+            ENCL_USED.update(j for j in range(L, n) if j in ENCL_EXT)
+        if self.kind == "method" and len(args) < n + 1 and args and not byval_float \
+                and all(j in ENCL for j in range(len(args), n + 1)):
             # m2c drops arguments passed through unchanged: they are the enclosing function's own
             # parameters in the same registers
             L = len(args)
@@ -486,7 +492,7 @@ def main():
                 if hm and not mm and ENCL is not None and "f32" not in hm[1] and "float" not in hm[1] \
                         and not re.search(r"[CD][0-2]E", e.name) and "..." not in hm[1]:
                     # a C function: m2c lists only the parameters it uses; a1..a3 may be passed through
-                    for j in range(0, 4):
+                    for j in range(0, 8):  # EABI: a0-a3, t0-t3
                         if j not in ENCL:
                             ENCL[j] = f"arg{j}"
                             ENCL_EXT[j] = f"s32 arg{j}"
@@ -672,7 +678,39 @@ def main():
         base_map.write_text((ROOT / f"tmp/build/{ver}/{mod}.map").read_text())
     orig_text = {id(e): e.text for es in ents.values() for e in es}
     skip_funcs = set()
-    for rnd in range(6):
+
+    def reload():
+        nonlocal store, types, shared, ents
+        restore()
+        store = json.loads(keep[sp])
+        types = store.setdefault("types", {})
+        shared = {k: p.read_text() for k, p in SHARED.items()}
+        ents = {f: FM.parse(keep[f], fv) for f in files}
+
+    def changed_funcs(skip):
+        for fm in forms.values():
+            fm.used = False
+        apply_all(skip, bad_names)
+        return sorted({e.name for es in ents.values() for e in es if getattr(e, "new", e.text) != e.text})
+
+    def bisect(v, skip):
+        """One function whose rewrite makes version v fail (single-version builds)."""
+        cands = changed_funcs(skip)
+        reload()
+        print(f"  bisecting {len(cands)} changed functions on {v}")
+        while len(cands) > 1:
+            half = cands[:len(cands) // 2]
+            for fm in forms.values():
+                fm.used = False
+            apply_all(skip | (set(cands) - set(half)), bad_names)
+            write()
+            fix_callers()
+            r = subprocess.run(["tools/regress.sh", f"{v}:{mod}"], cwd=ROOT, capture_output=True, text=True)
+            ok = r.stdout.strip().endswith(": OK")
+            reload()
+            cands = cands[len(cands) // 2:] if ok else half
+        return set(cands)
+    for rnd in range(10):
         write()
         fix_callers()
         if a.no_build:
@@ -709,12 +747,14 @@ def main():
                 for fn in re.findall(r"In (?:member )?function `[^']*?(~?\w+)\(", mk.stdout + mk.stderr):
                     culprits.add(fn)
             print(f"  compile errors in {sorted(culprits)[:8]}")
-        if not culprits:
-            print("\n".join(bad[:4]))
-            break
-        if culprits <= skip_funcs or all(c.startswith(("D_", "jtbl_")) for c in culprits):
-            print("  no progress (data or the same functions differ)")
-            break
+        if not culprits or culprits <= skip_funcs or all(c.startswith(("D_", "jtbl_")) or c == "func_00000000"
+                                                         for c in culprits):
+            v0 = re.match(r"^(\w+):", bad[0])[1]
+            culprits = bisect(v0, skip_funcs)
+            print(f"  bisect: {sorted(culprits)}")
+            if not culprits or culprits <= skip_funcs:
+                print("\n".join(bad[:4]))
+                break
         skip_funcs |= culprits
         for fm in forms.values():
             fm.used = False

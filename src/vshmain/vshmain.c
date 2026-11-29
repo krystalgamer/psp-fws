@@ -4981,9 +4981,9 @@ void func_0000EC84(void) {
 
 #if FW_VERSION < 250
 void func_0000ECA4(s32 arg0) {
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x80004, (s32) &func_0000FBA8, 0);
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10001, (s32) &func_0000FE28, 0);
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x80003, (s32) &func_0000FC30, 0);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_0000FBA8), (void*) (0));
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_0000FE28), (void*) (0));
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80003, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_0000FC30), (void*) (0));
 }
 #else
 INCLUDE_ASM("nonmatchings/vshmain", func_0000ECA4);
@@ -9888,7 +9888,7 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0001E734);
 void func_0001E734(s32 arg0) {
     void **temp_v0;
 
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x80003, (s32) &func_00014A8C, 0);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80003, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_00014A8C), (void*) (0));
     if (M2C_FIELD(D_0003089C, s32 *, 0xA8) == 0) {
 
     } else {
@@ -9904,7 +9904,7 @@ void func_0001E734(s32 arg0) {
 void func_0001E734(s32 arg0) {
     void **temp_v0;
 
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x80003, (s32) &func_00014A8C, 0);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80003, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_00014A8C), (void*) (0));
     if (D_0003089C->unkA4 == 0) {
 
     } else {
@@ -9920,7 +9920,7 @@ void func_0001E734(s32 arg0) {
 void func_0001E734(s32 arg0) {
     void **temp_v0;
 
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x80003, (s32) &func_00010174, 0);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80003, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_00010174), (void*) (0));
     if (M2C_FIELD(D_0003089C, s32 *, 0x60) == 0) {
 
     } else {

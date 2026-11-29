@@ -3,7 +3,7 @@
 /* SDK gmo_material.o (cc1 1.6.1), after psp-compiler-ground decomp_src/umdt/graphics_model/gmo_material.c */
 #include "common.h"
 
-#if FW_VERSION == 152 || FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260
+#if FW_VERSION == 152 || (FW_VERSION >= 201 && FW_VERSION < 270)
 #include "paf_gmo_private.h"
 extern char D_00138E50[];
 #define Factors D_00138E50
@@ -68,24 +68,6 @@ vec4 *func_00157A38( vec4 *dst, unsigned int src );
 unsigned int func_00157B30( const vec4 *src );
 unsigned int func_00157C44( unsigned int src1, unsigned int src2, float rate );
 float *func_00157D40( float *dst, const float *src1, const float *src2, int dim, float rate );
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 INCLUDE_ASM("nonmatchings/paf_lib_gmo_material", func_001563B8);
 
@@ -324,44 +306,68 @@ INCLUDE_RODATA("nonmatchings/paf_lib_gmo_material", D_001A1FDC);
 INCLUDE_RODATA("nonmatchings/paf_lib_gmo_material", D_001A1FE0);
 
 #if FW_VERSION == 152
+
 INCLUDE_RODATA("nonmatchings/paf_lib_gmo_material", D_001248F0);
+
 #endif
 #if FW_VERSION == 201
+
 INCLUDE_RODATA("nonmatchings/paf_lib_gmo_material", D_00196320);
+
 #endif
 #if FW_VERSION == 250
+
 INCLUDE_RODATA("nonmatchings/paf_lib_gmo_material", D_0019A3E0);
+
 #endif
 #if FW_VERSION == 260
+
 INCLUDE_RODATA("nonmatchings/paf_lib_gmo_material", D_0019BF20);
+
 #endif
 
 #if FW_VERSION == 152
+
 INCLUDE_RODATA("nonmatchings/paf_lib_gmo_material", D_0012490C);
+
 #endif
 #if FW_VERSION == 201
+
 INCLUDE_RODATA("nonmatchings/paf_lib_gmo_material", D_0019633C);
+
 #endif
 #if FW_VERSION == 250
+
 INCLUDE_RODATA("nonmatchings/paf_lib_gmo_material", D_0019A3FC);
+
 #endif
 #if FW_VERSION == 260
+
 INCLUDE_RODATA("nonmatchings/paf_lib_gmo_material", D_0019BF3C);
+
 #endif
 
 INCLUDE_RODATA("nonmatchings/paf_lib_gmo_material", D_001A2030);
 
 #if FW_VERSION == 152
+
 INCLUDE_RODATA("nonmatchings/paf_lib_gmo_material", D_00124940);
+
 #endif
 #if FW_VERSION == 201
+
 INCLUDE_RODATA("nonmatchings/paf_lib_gmo_material", D_00196370);
+
 #endif
 #if FW_VERSION == 250
+
 INCLUDE_RODATA("nonmatchings/paf_lib_gmo_material", D_0019A430);
+
 #endif
 #if FW_VERSION == 260
+
 INCLUDE_RODATA("nonmatchings/paf_lib_gmo_material", D_0019BF70);
+
 #endif
 
 INCLUDE_RODATA("nonmatchings/paf_lib_gmo_material", D_001A209C);

@@ -3,7 +3,7 @@
 /* SDK load_tga.o (cc1 1.6.1), after psp-compiler-ground decomp_src/umdt/graphics_model/load_tga.c */
 #include "common.h"
 
-#if FW_VERSION == 152 || FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260
+#if FW_VERSION == 152 || (FW_VERSION >= 201 && FW_VERSION < 270)
 /* SDK gim_picture library: devkit 0.6.0's src/gim_picture/load_tga.c, preprocessed (macros expanded) */
 #include "paf_gim_private.h"
 
@@ -41,10 +41,6 @@ enum {
  IMAGE_DESC_FLIP_H = 0x10,
  IMAGE_DESC_FLIP_V = 0x20,
 } ;
-
-
-
-
 
 _Bool func_0015CE68( SceGimPicture *picture, const void *buf, int size )
 {

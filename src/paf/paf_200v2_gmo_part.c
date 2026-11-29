@@ -39,30 +39,6 @@ void func_00156060( SceGmoDrawBSpline *cmd );
 void func_0015615C( SceGmoDrawRectMesh *cmd );
 void func_001562A4( SceGmoDrawRectPatch *cmd );
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 SceGmoPart *func_001556A4( SceGmoChunk *chunk )
 {
  SceGmoPart *part = (SceGmoPart *)func_00151DB4( sizeof( SceGmoPart ) ) ;
@@ -177,5 +153,4 @@ void func_001559EC( SceGmoPart *part, SceGmoModel *model, SceGmoBone *bone )
   func_00155D20( part->m_meshes[ i ], model, bone, part ) ;
  } }
 }
-
 #endif

@@ -74,8 +74,10 @@ class Module:
         self.scores = {}
         self.setscores = {}  # name -> {setting: best score}, for version_flags without exact matches
         # Functions already defined in the source fix their own prototypes.
+        cxxmod = any(f.exists() and "/* lang: c++ */" in f.read_text() for f in self.files)
         for f in self.files:
-            if f.exists():
+            # a C++ module's C units (separate library TUs) use their own headers' types
+            if f.exists() and not (cxxmod and "/* lang: c++ */" not in f.read_text()):
                 for m in re.finditer(r"^((?!static\b)(?!(?:if|while|for|switch|return|else|do)\b)(?=[A-Za-z_])[\w \*]+?\b(\w+)\([^;{]*\))\s*\{", f.read_text(), re.M):
                     if m[2] not in self.store["funcs"] and not m[2].startswith("__"):
                         self.store["funcs"][m[2]] = m[1].strip() + ";"

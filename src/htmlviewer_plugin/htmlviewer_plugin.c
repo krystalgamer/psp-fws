@@ -1127,12 +1127,12 @@ void func_00000920(void) {
 #if FW_VERSION >= 350
 void func_00000940(struct Unk_func_00000940_0 *arg0) {
     InputDevice_PspPad_EnableAnalogThreshold(0x40);
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x80005, func_000011A4, &D_0000CC24);
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x80006, func_00000AD0, &D_0000CC24);
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10001, func_00000888, NULL);
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10002, func_000008B4, NULL);
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10006, func_000008E0, NULL);
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10007, func_00000920, NULL);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80005, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_000011A4), (void*) (&D_0000CC24));
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80006, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00000AD0), (void*) (&D_0000CC24));
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00000888), (void*) (NULL));
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_000008B4), (void*) (NULL));
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10006, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_000008E0), (void*) (NULL));
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10007, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00000920), (void*) (NULL));
     arg0->unk14 |= 0x20;
     M2C_FIELD(&D_0000CC24, s32 *, 0) = (s32) M2C_FIELD(((void *) paf::Framework::Instance()), s32 *, 0x9C);
     M2C_FIELD(&D_0000CC24, s32 *, 4) = (s32) M2C_FIELD(((void *) paf::Framework::Instance()), s32 *, 0xA0);
@@ -1142,12 +1142,12 @@ void func_00000940(struct Unk_func_00000940_0 *arg0) {
 #if FW_VERSION >= 310 && FW_VERSION < 350
 void func_00000940(struct Unk_func_00000940_0 *arg0) {
     InputDevice_PspPad_EnableAnalogThreshold(0x40);
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x80005, func_000011A4, (s32) &D_0000ABD0);
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x80006, func_00000AD0, (s32) &D_0000ABD0);
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10001, func_00000888, 0);
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10002, func_000008B4, 0);
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10006, func_000008E0, 0);
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10007, func_00000920, 0);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80005, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_000011A4), (void*) ((s32) &D_0000ABD0));
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80006, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00000AD0), (void*) ((s32) &D_0000ABD0));
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00000888), (void*) (0));
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_000008B4), (void*) (0));
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10006, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_000008E0), (void*) (0));
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10007, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00000920), (void*) (0));
     arg0->unk14 |= 0x20;
     M2C_FIELD(&D_0000ABD0, s32 *, 0) = (s32) M2C_FIELD(((void *) paf::Framework::Instance()), s32 *, 0x9C);
     M2C_FIELD(&D_0000ABD0, s32 *, 4) = (s32) M2C_FIELD(((void *) paf::Framework::Instance()), s32 *, 0xA0);
@@ -1158,11 +1158,11 @@ void func_00000940(struct Unk_func_00000940_0 *arg0) {
 void func_00000940(struct Unk_func_00000940_0 *arg0) {
     void *sp0;
     InputDevice_PspPad_EnableAnalogThreshold(0x40);
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x80006, func_00000AD0, 0);
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10001, func_00000888, 0);
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10002, func_000008B4, 0);
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10006, func_000008E0, 0);
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10007, func_00000920, 0);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80006, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00000AD0), (void*) (0));
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00000888), (void*) (0));
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_000008B4), (void*) (0));
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10006, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_000008E0), (void*) (0));
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10007, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00000920), (void*) (0));
     arg0->unk14 |= 0x20;
     _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, ((s32) vsh::GetString_Enter()));
     func_00003FAC((s32) &D_0000A570, &sp0);
@@ -1200,11 +1200,11 @@ void func_00000FC4(void) {
 #if FW_VERSION == 250 || FW_VERSION == 282
 void func_00000940(struct Unk_func_00000940_0 *arg0) {
     InputDevice_PspPad_EnableAnalogThreshold(0x40);
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x80006, func_00000AD0, 0);
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10001, func_00000888, 0);
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10002, func_000008B4, 0);
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10006, func_000008E0, 0);
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10007, func_00000920, 0);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80006, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00000AD0), (void*) (0));
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00000888), (void*) (0));
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_000008B4), (void*) (0));
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10006, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_000008E0), (void*) (0));
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10007, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00000920), (void*) (0));
     arg0->unk14 = (s32) (arg0->unk14 | 0x20);
 }
 #endif
@@ -1509,11 +1509,11 @@ void func_00000948(void) {
 
 void func_00000968(void *arg0) {
     InputDevice_PspPad_EnableAnalogThreshold(0x40);
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x80006, func_00000AF8, 0);
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10001, func_000008CC, 0);
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10002, func_000008F8, 0);
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10006, func_00000924, 0);
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10007, func_00000948, 0);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80006, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00000AF8), (void*) (0));
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_000008CC), (void*) (0));
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_000008F8), (void*) (0));
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10006, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00000924), (void*) (0));
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10007, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00000948), (void*) (0));
     M2C_FIELD(arg0, s32 *, 0x14) = (s32) (M2C_FIELD(arg0, s32 *, 0x14) | 0x20);
 }
 

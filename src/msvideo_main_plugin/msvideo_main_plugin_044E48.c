@@ -368,8 +368,8 @@ void func_00046EA8(s32 arg0, s32 arg1, s32 arg2) {
     ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::GetStyle((int) (arg1), *(int *) (arg2));
 }
 
-void func_00046EC4(s32 arg0) {
-    _ZNK3paf9PhSRender8GetStyleEiRf(arg0 + 8);
+void func_00046EC4(s32 arg0, s32 arg1, s32 arg2) {
+    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::GetStyle((int) (arg1), *(float *) (arg2));
 }
 
 void func_00046EE0(s32 arg0, s32 arg1, s32 arg2) {
@@ -5195,7 +5195,7 @@ void _ZN14Class_000B4080D0Ev(s32 **arg0) {
     func_00060204((s32) arg0);
     func_0005EFB8((s32) ((u8 *) arg0 + 0x14));
     func_0006014C_v300(arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 

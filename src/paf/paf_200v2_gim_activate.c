@@ -147,11 +147,11 @@ void sceGuTexMode( int tpsm, int maxmips, int a2, int swizzle ) ;
 void sceGuTexImage( int mipmap, int width, int height, int tbw, const void *tbp ) ;
 void sceGuClutMode( int cpsm, int shift, int mask, int a3 ) ;
 void sceGuClutLoad( int num_blocks, const void *cbp ) ;
+
 static __inline__ int sceGimPicturePow2( int n )
 {
 	return 1 << ( 32 - __builtin_allegrex_clz( n - 1 ) ) ;
 }
-
 
 void func_00107EB8( int mode, float bias ) ;
 void sceGuTexOffset( float u, float v ) ;
@@ -162,7 +162,6 @@ void sceGuTexFilter( int min, int mag ) ;
 void sceGuTexWrap( int u, int v ) ;
 extern const float D_00198824[4] ;
 extern const int D_00198834[][4] ;
-
 
 void func_0010385C( SceGimPicture *picture )
 {
@@ -294,5 +293,4 @@ void func_00103C3C( SceGimPicture *picture )
 		sceGuTexWrap( picture->m_wrap[ 0 ], picture->m_wrap[ 1 ] ) ;
 	}
 }
-
 #endif

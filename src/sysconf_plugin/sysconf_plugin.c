@@ -2256,7 +2256,7 @@ void func_000034E4(void) {
 }
 
 void func_000034EC(s32 arg0) {
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10001, (s32) func_000034E4, 0);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_000034E4), (void*) (0));
 }
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00003518);
@@ -2288,7 +2288,7 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000370C);
 
 #if FW_VERSION < 260
 void func_0000377C(s32 arg0) {
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10001, (s32) func_000034E4, 0);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_000034E4), (void*) (0));
 }
 #endif
 
@@ -2712,7 +2712,7 @@ void func_0000407C(void) {
 }
 
 void func_00004084(s32 arg0) {
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10001, (s32) func_0000407C, 0);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000407C), (void*) (0));
 }
 #endif
 
@@ -2761,7 +2761,7 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00004C48);
 
 #if FW_VERSION >= 150 && FW_VERSION < 260
 void func_00004128(s32 arg0) {
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10001, (s32) func_0000407C, 0);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000407C), (void*) (0));
 }
 #endif
 
@@ -3489,7 +3489,7 @@ void func_000069F8(void) {
 }
 
 void func_00006A00(s32 arg0) {
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10001, (s32) func_000069F8, 0);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_000069F8), (void*) (0));
 }
 #endif
 
@@ -3827,7 +3827,7 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000A79C);
 
 #if FW_VERSION < 260
 void func_00006C90(s32 arg0) {
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10001, (s32) func_000069F8, 0);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_000069F8), (void*) (0));
 }
 #endif
 
@@ -4064,7 +4064,7 @@ void func_000079C4(void) {
 }
 
 void func_000079CC(s32 arg0) {
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10001, (s32) func_000079C4, 0);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_000079C4), (void*) (0));
 }
 #endif
 
@@ -4114,7 +4114,7 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000B764);
 
 #if FW_VERSION < 260
 void func_0000B79C(s32 arg0) {
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10001, (s32) func_000079C4, 0);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_000079C4), (void*) (0));
 }
 #endif
 
@@ -5590,7 +5590,7 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000A92C);
 
 #if FW_VERSION < 260
 void func_0000A9F0(s32 arg0) {
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10001, (s32) func_0000A748, 0);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000A748), (void*) (0));
 }
 #endif
 
@@ -6128,7 +6128,7 @@ void func_0000C5B8(void) {
 }
 
 void func_0000C5C0(s32 arg0) {
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10001, (s32) func_0000C5B8, 0);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000C5B8), (void*) (0));
 }
 #endif
 
@@ -6182,7 +6182,7 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00014DEC);
 
 #if FW_VERSION < 260
 void func_00014E24(s32 arg0) {
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10001, (s32) func_0000C5B8, 0);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000C5B8), (void*) (0));
 }
 #endif
 
@@ -6288,7 +6288,7 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00013FD0);
 
 #if FW_VERSION < 260
 void func_0000CE78(s32 arg0) {
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10001, (s32) func_0000CE70, 0);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000CE70), (void*) (0));
 }
 #endif
 
@@ -6322,7 +6322,7 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000D098);
 
 #if FW_VERSION < 260
 void func_0000D108(s32 arg0) {
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10001, (s32) func_0000CE70, 0);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000CE70), (void*) (0));
 }
 #endif
 

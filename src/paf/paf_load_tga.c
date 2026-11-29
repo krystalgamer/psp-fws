@@ -42,13 +42,6 @@ enum {
  IMAGE_DESC_FLIP_V = 0x20,
 } ;
 
-
-
-
-
-
-
-
 _Bool func_0015CE68( SceGimPicture *picture, const void *buf, int size )
 {
  if ( picture == 0 ) return 0 ;
@@ -239,5 +232,4 @@ void func_0015D2D8( char *dp, char *sp, int count, int src_step, _Bool run )
      }
  }
 }
-
 #endif

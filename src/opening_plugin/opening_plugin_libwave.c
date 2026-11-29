@@ -3,7 +3,7 @@
 /* SDK libwave.o (cc1 1.6.1), after psp-compiler-ground decomp_src/psp184/UCJS90007/libwave.c */
 #include "common.h"
 
-#if FW_VERSION == 350 || FW_VERSION == 351 || FW_VERSION == 352
+#if FW_VERSION >= 350
 #include "common.h"
 /* libwave_sdk.h (inlined) */
 /* cflags: -O2 -frename-registers */
@@ -75,8 +75,6 @@ static void func_0000306C(int ch, void *dst);
 void func_000211A0(int ch, short *out, short *src);
 int func_0002053C(unsigned int args, void *argp);
 
-
-
 static __inline__ void wclr_i(void *dst, unsigned int n)
 {
 	char *p = dst;
@@ -130,9 +128,6 @@ int sceKernelDeleteThread(int thid);
 
 
 extern const signed char D_000301A4[2][5];
-
-
-
 
 int func_0000202C(unsigned int ch, int *left, int *right)
 {

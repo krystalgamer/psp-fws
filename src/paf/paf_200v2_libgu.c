@@ -233,15 +233,12 @@ extern const float D_0019652C;
 void sceGuSpecular(float power);
 void sceGuTexScale(float u, float v);
 
-
 static __inline__ void send_commandi_stall(int cmd, int argument)
 {
 	send_commandi(cmd, argument);
 	if (!D_0016B4C0 && !D_0016B40C)
 		sceGeListUpdateStallAddr(D_0016B3B8[0], D_0016B408->current);
 }
-
-
 
 void sceGuCallMode(int mode);
 
@@ -278,8 +275,6 @@ void sceGuDrawArray(int prim, int vtype, int count, const void *indices, const v
 void sceGuDrawBezier(int vtype, int ucount, int vcount, const void *indices, const void *vertices);
 
 void sceGuDrawSpline(int vtype, int ucount, int vcount, int uedge, int vedge, const void *indices, const void *vertices);
-
-
 
 typedef struct __attribute__((packed)) {
 	unsigned short u, v;
@@ -1126,5 +1121,4 @@ INCLUDE_ASM("nonmatchings/paf_200v2_libgu", sceGumLoadMatrix);
 INCLUDE_ASM("nonmatchings/paf_200v2_libgu", func_0010C5AC);
 
 INCLUDE_ASM("nonmatchings/paf_200v2_libgu", sceGumDrawArray);
-
 #endif

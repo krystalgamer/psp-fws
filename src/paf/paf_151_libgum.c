@@ -79,17 +79,6 @@ void sceGumLookAt(const ScePspFVector3 *eye, const ScePspFVector3 *center,
 		(v).z *= l; \
 	}
 
-
-
-
-
-
-
-
-
-
-
-
 static void func_0011D0DC(ScePspFMatrix4 *d, const ScePspFMatrix4 *a, const ScePspFMatrix4 *b)
 {
 	ScePspFMatrix4 t;
@@ -356,5 +345,4 @@ void func_00165368(int vtype, int ucount, int vcount, int uedge, int vedge, cons
 	func_001653F4();
 	func_0015F644(vtype, ucount, vcount, uedge, vedge, indices, vertices);
 }
-
 #endif

@@ -37,46 +37,6 @@ extern const signed char D_00198814[] ;
 
 extern const signed char D_0019881C[] ;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 INCLUDE_ASM("nonmatchings/paf_200v2_gim_picture", func_0015A4BC);
 
 void func_0015A5E4( SceGimPicture *picture )
@@ -683,5 +643,4 @@ static void func_00152FE0( SceGimPicture *picture )
 
 	func_00102FF4( picture, picture->m_image_plane ) ;
 }
-
 #endif

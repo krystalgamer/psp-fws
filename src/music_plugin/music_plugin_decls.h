@@ -25,6 +25,12 @@ public:
     static int Instance();
 };
 }
+namespace paf {
+class PhHandler {
+public:
+    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
+};
+}
 #endif
 
 #ifdef __cplusplus
@@ -1244,6 +1250,7 @@ typedef struct Class_00090590 Class_00090590;
 typedef struct Class_00091740 Class_00091740;
 typedef struct Class_00093028 Class_00093028;
 typedef struct FixedAlloc FixedAlloc;
+typedef struct PhHandler PhHandler;
 struct Class_0005CDA0 {
     void *vptr;
 };
@@ -1635,6 +1642,9 @@ struct Class_00093028 {
     void *vptr;
 };
 struct FixedAlloc {
+    void *vptr;
+};
+struct PhHandler {
     void *vptr;
 };
 #endif
@@ -2121,7 +2131,6 @@ void _ZN16Class_0005D138_2D2Ev(M2C_UNK **arg0);
 M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(s32, M2C_UNK);
 M2C_UNK _ZN3paf4View8PageOpenEPKcii(s32, M2C_UNK *, M2C_UNK, M2C_UNK);
 M2C_UNK _ZN3paf8PhWidgetD2Ev(void *self);
-s32 _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(s32, s32, s32, s32);
 s32 _Znaj(s32, s32);
 M2C_UNK func_00000000(...);
 void func_0000015C(s32 arg0);
