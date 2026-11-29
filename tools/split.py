@@ -188,9 +188,14 @@ def fix_ld_script(ld_path: Path, config_path: Path):
             names |= set(re.findall(r"^\s*(\w+)\s*=", f.read_text(), re.M))
     drop = set()
     for n in names:
-        m = re.match(r"^(_ZN\w+?)(D1|C1)(E\w*)$", n)
-        if m:
-            sib = m[1] + {"D1": "D2", "C1": "C2"}[m[2]] + m[3]
+        i = 3 if n.startswith("_ZN") else len(n)
+        while i < len(n) and n[i].isdigit():  # <length><identifier> parts of the nested name
+            j = i
+            while n[j].isdigit():
+                j += 1
+            i = j + int(n[i:j])
+        if n[i:i + 3] in ("D1E", "C1E"):
+            sib = n[:i] + {"D": "D2", "C": "C2"}[n[i]] + n[i + 2:]
             if sib not in names:
                 drop.add(sib)
     if drop:
