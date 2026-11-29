@@ -3776,19 +3776,13 @@ void func_00013E04(void *arg0, s32 arg1) {
 
 #if FW_VERSION == 100 || FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000163A0);
-#else
-void func_00011EE0(s32 arg0) {
-    func_00020A6C(arg0 + 0x44);
-}
-#endif
-
-#if FW_VERSION == 100
-void func_00011EE0(s32 arg0) {
-    func_00020A6C(arg0 + 0x40);
-}
 #endif
 
 #if FW_VERSION < 201
+void func_00011EE0(s32 arg0) {
+    func_00020A6C(arg0 + (PAF_BASE_SIZE + 0x8));
+}
+
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00011EFC);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00011F1C);

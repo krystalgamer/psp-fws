@@ -195,21 +195,11 @@ void func_0002BF20(s32 arg0) {
 void func_00028E28(s32 arg0) {
     func_000275CC(arg0 - 0x54);
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 void func_00028E44(s32 arg0) {
-    func_00031BD8(arg0 - 0x90);
+    func_00031BD8(arg0 - (PAF_BASE_SIZE + 0x54));
 }
-#endif
 
-#if FW_VERSION == 100
-void func_00028E44(s32 arg0) {
-    func_00031BD8(arg0 - 0x8C);
-}
-#endif
-
-#if FW_VERSION < 201
 void func_00028E60(s32 arg0) {
     func_00031BD8(arg0 - 0x54);
 }
