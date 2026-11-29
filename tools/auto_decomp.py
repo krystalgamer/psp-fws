@@ -73,6 +73,12 @@ class Module:
         self.stats = {}
         self.scores = {}
         self.setscores = {}  # name -> {setting: best score}, for version_flags without exact matches
+        # decls entries as loaded: in a shared source, entries this run adds are written
+        # guarded for this version only (write_decls), so other versions' C sees the same header
+        self.orig = {k: dict(self.store.get(k, {})) for k in ("funcs", "vars", "types")}
+        self.ctx_only = set()  # prototypes taken from C definitions (context for m2c and test compiles)
+        self.accepted_bodies = {}
+        self.base_views = None
         # Functions already defined in the source fix their own prototypes.
         cxxmod = any(f.exists() and "/* lang: c++ */" in f.read_text() for f in self.files)
         for f in self.files:
@@ -81,6 +87,7 @@ class Module:
                 for m in re.finditer(r"^((?!static\b)(?!(?:if|while|for|switch|return|else|do)\b)(?=[A-Za-z_])[\w \*]+?\b(\w+)\([^;{]*\))\s*\{", f.read_text(), re.M):
                     if m[2] not in self.store["funcs"] and not m[2].startswith("__"):
                         self.store["funcs"][m[2]] = m[1].strip() + ";"
+                        self.ctx_only.add(m[2])
 
     VERSION = None  # firmware version the module is built for (per-version compiler headers)
 
@@ -180,7 +187,60 @@ class Module:
     def write_decls(self):
         import structify
         structify.SRC[self.mod] = self.srcdir
-        structify.write_decls(self.mod, self.store)
+        structify.write_decls(self.mod, self.written_store())
+
+    def written_store(self):
+        """The store as written to disk. In a shared source, a prototype or extern this run adds is
+        guarded `#if FW_VERSION == <this version>`: other versions' existing C may call the function
+        unprototyped or declare it differently. Prototypes only taken from C definitions are written
+        when an accepted draft uses them. Entries that were there keep their text."""
+        if not self.shared:
+            return self.store
+        out = dict(self.store)
+        refs = "\n".join(self.accepted_bodies.values())
+        for kind in ("funcs", "vars", "types"):
+            d = {}
+            for k, v in self.store.get(kind, {}).items():
+                if k in self.orig[kind]:
+                    d[k] = v
+                elif kind == "funcs" and k in self.ctx_only and not re.search(rf"\b{re.escape(k)}\b", refs):
+                    continue
+                elif v.lstrip().startswith("#"):
+                    d[k] = v
+                else:
+                    d[k] = f"#if FW_VERSION == {FB.fwnum(self.ver)}\n{v}\n#endif"
+            out[kind] = d
+        return out
+
+    def _cpp_views(self):
+        """Preprocessed text of every source file for every other version sharing it."""
+        from concurrent.futures import ThreadPoolExecutor
+        me = FB.fwnum(self.ver)
+        jobs = [(f, v) for f in self.files if f.exists() for v in self.fwvers if v != me]
+
+        def one(fv):
+            f, v = fv
+            r = subprocess.run(["cpp", "-P", "-nostdinc", f"-I{ROOT / 'include'}", f"-I{self.srcdir}",
+                                f"-I{ROOT / 'src'}", f"-DFW_VERSION={v}", str(f)], capture_output=True, text=True)
+            return fv, r.stdout + r.stderr
+        with ThreadPoolExecutor(int(os.environ.get("AD_CPP_JOBS", "6"))) as ex:
+            return dict(ex.map(one, jobs))
+
+    def snapshot_others(self):
+        if self.shared:
+            self.base_views = self._cpp_views()
+
+    def others_changed(self):
+        """Files/versions (other than this one) whose preprocessed source differs from the snapshot."""
+        if not self.shared or self.base_views is None:
+            return []
+        now = self._cpp_views()
+        # line multisets: the decls writer may reorder unchanged type definitions
+        out = [fv for fv, t in now.items() if sorted(self.base_views.get(fv, "").splitlines()) != sorted(t.splitlines())]
+        if out and os.environ.get("AD_DEBUG_VIEWS"):
+            d = difflib.unified_diff(self.base_views[out[0]].splitlines(), now[out[0]].splitlines(), lineterm="", n=1)
+            print("\n".join(list(d)[:30]))
+        return out
 
 
 # 1.3.1 and 1.7.1 have never differed, so only the module's compiler is tried.
@@ -543,6 +603,7 @@ def passthrough_proto(callee, asm):
 def same_decl(a, b):
     """Declarations equal up to M2C_UNK (a typedef of s32) and whitespace."""
     # parameter names don't matter either (`f(s32)` == `f(s32 arg0)`)
+    a, b = (" ".join(l for l in x.splitlines() if not l.lstrip().startswith("#")) for x in (a, b))
     norm = lambda d: re.sub(r"\s*\*\s*", "*", re.sub(r"\s+", " ", re.sub(r"\s*\b(?:arg\d+|self)\s*(?=[,)])", "",
                                                                  re.sub(r"\bM2C_UNK\b", "s32", d)))).strip()
     return norm(a) == norm(b)
@@ -741,6 +802,7 @@ def main():
     if args.limit:
         names = names[:args.limit]
     mod.write_decls()
+    mod.snapshot_others()
     matched = 0
     accepted_now = []
     # shared sources: functions whose (normalised) asm already failed in another
@@ -782,6 +844,7 @@ def main():
                     fail_path.write_text(json.dumps(sorted(failed)))
             if res:
                 new_funcs, new_vars, sig, body = res
+                old_src = srcs[owner[name]]
                 record_intro(mod, name, dict(new_funcs, **{name: sig}), new_vars)
                 mod.store["funcs"].update(new_funcs)
                 mod.store["funcs"][name] = sig
@@ -794,9 +857,26 @@ def main():
                 if re.search(r"\b(shiftK1|k1IsUserMode|getK1|setK1)\(", body) and '#include "k1.h"' not in srcs[f]:
                     srcs[f] = srcs[f].replace('#include "common.h"\n', '#include "common.h"\n#include "k1.h"\n', 1)
                 f.write_text(srcs[f])
+                mod.accepted_bodies[name] = body
                 mod.write_decls()
-                matched += 1
-                accepted_now.append(name)
+                changed = mod.others_changed()
+                if changed:
+                    # the edit (an #if block rewrite or a declaration) reaches other versions' code
+                    print(f"  {name}: changes {len(changed)} other version views "
+                          f"(e.g. {changed[0][0].name} @ {changed[0][1]}); not kept", flush=True)
+                    srcs[f] = old_src
+                    f.write_text(old_src)
+                    mod.accepted_bodies.pop(name, None)
+                    undo_intro(mod, [name])
+                    if not mod.defined_elsewhere(name) and name not in mod.orig["funcs"]:
+                        mod.store["funcs"].pop(name, None)
+                    mod.write_decls()
+                    if key:
+                        failed.add(key)
+                    res = None
+                else:
+                    matched += 1
+                    accepted_now.append(name)
             print(f"[{i+1}/{len(names)}] {name}: {'MATCH' if res else '-'}", flush=True)
         if not parallel or matched == before or args.stats_only:
             break
@@ -927,6 +1007,8 @@ def error_culprits(out, live):
 
 
 def revert(mod, args, names):
+    for n in names:
+        mod.accepted_bodies.pop(n, None)
     restored = undo_intro(mod, names)
     if mod.shared and len(names) > 1:
         byfile = {}
