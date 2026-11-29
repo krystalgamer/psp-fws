@@ -9,7 +9,17 @@ void func_0000CE3C(M2C_UNK **arg0) {
 }
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 282
+#if FW_VERSION == 102
+s32 func_0000CE64(void *arg0) {
+    if (M2C_FIELD(arg0, s32 *, 0xA4C) != 0) {
+        func_000139C4(M2C_FIELD(arg0, s32 *, 0xA48));
+        M2C_FIELD(arg0, s32 *, 0xA4C) = 0;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 103 || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000CE64);
 #endif
 
@@ -46,7 +56,13 @@ s32 func_0000CE9C(void *arg0) {
 }
 #endif
 
-#if FW_VERSION == 102 || FW_VERSION >= 282
+#if FW_VERSION == 102
+s32 func_0000CE9C(void *arg0) {
+    return func_00013E50(M2C_FIELD(arg0, s32 *, 0xA48)) != 0;
+}
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000CE9C);
 #endif
 
@@ -2055,7 +2071,11 @@ void func_00011834(s32 arg0) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00011834);
+void func_00011834(s32 arg0) {
+    M2C_FIELD(arg0, s32 *, 0xA44) = 0;
+    sce_paf_private_memset(arg0 + 0xA30, 0, 0x10);
+    func_0001186C(arg0);
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0001186C);
@@ -2081,7 +2101,15 @@ void func_0000F480(void *arg0) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000F480);
+void func_0000F480(void *arg0) {
+    s32 temp_v0;
+
+    temp_v0 = M2C_FIELD(arg0, s32 *, 0xA44);
+    if (temp_v0 != 0) {
+        func_0001646C(temp_v0);
+        M2C_FIELD(arg0, s32 *, 0xA44) = 0;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000FA3C);
 #endif
@@ -2129,7 +2157,17 @@ void func_0000F644(void *arg0) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000F644);
+void func_0000F644(void *arg0) {
+    s32 temp_v0;
+
+    temp_v0 = M2C_FIELD(arg0, s32 *, 0xA30);
+    if (temp_v0 != 0) {
+        operator delete[]((void *) (temp_v0));
+        M2C_FIELD(arg0, s32 *, 0xA30) = 0;
+        M2C_FIELD(arg0, s32 *, 0xA34) = 0;
+        M2C_FIELD(arg0, s32 *, 0xA38) = 0;
+    }
+}
 #endif
 
 #if FW_VERSION >= 282

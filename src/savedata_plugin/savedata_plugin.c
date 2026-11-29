@@ -3196,21 +3196,21 @@ void func_0000ABBC(struct Unk_func_0000ABBC_0 *arg0) {
 }
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 260) || FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000ABCC);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 func_0000ABCC(s32 arg0) {
     s32 var_v0;
 
-    var_v0 = M2C_FIELD(arg0, s32 *, 0xA38);
+    var_v0 = M2C_FIELD(arg0, s32 *, (0xA38 + LAYOUT_102_P16));
     if (var_v0 != 0) {
         var_v0 = func_00013E50(var_v0);
-        M2C_FIELD(arg0, s32 *, 0xA38) = 0;
+        M2C_FIELD(arg0, s32 *, (0xA38 + LAYOUT_102_P16)) = 0;
     }
     return var_v0;
 }
+#endif
+
+#if (FW_VERSION >= 103 && FW_VERSION < 260) || FW_VERSION >= 282
+INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000ABCC);
 #endif
 
 #if FW_VERSION < 271

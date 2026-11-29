@@ -163,6 +163,13 @@ struct D_00023028_s {
     s32 unk4;
 };
 
+/* class layouts: fields moved by 16 bytes from FW 102 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 102
+#define LAYOUT_102_P16 (16)
+#else
+#define LAYOUT_102_P16 0
+#endif
+
 /* class layouts: fields moved by 4 bytes from FW 102 on (per-function offsets; classes not identified) */
 #if FW_VERSION >= 102
 #define LAYOUT_102_P4 (4)
