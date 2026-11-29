@@ -2504,17 +2504,9 @@ void func_0002D8BC(void *arg0, void *arg1) {
     M2C_FIELD(arg0, s32 *, 4) = sceKernelCreateEventFlag(arg1, 0x200U, 0U, NULL);
 }
 
-void func_000587CC(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00065260;
-    sceKernelDeleteEventFlag(M2C_FIELD(arg0, s32 *, 4));
+Class_0005E088::~Class_0005E088() {
+    sceKernelDeleteEventFlag(M2C_FIELD(this, s32 *, 4));
 }
-
-void func_0002D928(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00065260;
-    sceKernelDeleteEventFlag(M2C_FIELD(arg0, s32 *, 4));
-}
-
-INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_0005881C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_00058858);
 
@@ -2552,17 +2544,9 @@ INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_00058A50);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_00058A6C);
 
-void func_00058A88(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00065270;
-    sceKernelDeleteSema(M2C_FIELD(arg0, s32 *, 4));
+Class_0005E098::~Class_0005E098() {
+    sceKernelDeleteSema(M2C_FIELD(this, s32 *, 4));
 }
-
-void func_0002DBE4(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00065270;
-    sceKernelDeleteSema(M2C_FIELD(arg0, s32 *, 4));
-}
-
-INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_00058AD8);
 
 s32 func_00058B14(s32 arg0) {
     return arg0;
@@ -2642,7 +2626,11 @@ INCLUDE_RODATA("nonmatchings/music_plugin_0004F644", D_000658D8);
 #if FW_VERSION == 152
 INCLUDE_RODATA("nonmatchings/music_plugin_0004F644", D_00065260);
 
+__asm__(".globl _ZTV14Class_0005E088\n_ZTV14Class_0005E088 = D_00065260 - 8\n");
+
 INCLUDE_RODATA("nonmatchings/music_plugin_0004F644", D_00065270);
+
+__asm__(".globl _ZTV14Class_0005E098\n_ZTV14Class_0005E098 = D_00065270 - 8\n");
 #endif
 
 #if FW_VERSION < 260

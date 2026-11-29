@@ -561,20 +561,8 @@ INCLUDE_ASM("nonmatchings/music_plugin_00041D54", func_00047444);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00041D54", func_000474AC);
 
-void func_00047514(M2C_UNK **arg0) {
-    *arg0 = &D_0005FD60;
-    func_00055FF4((s32) ((u8 *) arg0 + 4));
-}
-
-void func_0004753C(M2C_UNK **arg0) {
-    *arg0 = &D_0005FD60;
-    func_00055FF4((s32) ((u8 *) arg0 + 4));
-}
-
-void func_00047564(s32 **arg0) {
-    *arg0 = &D_0005FD60;
-    func_00055FF4((s32) ((u8 *) arg0 + 4));
-    operator delete((void *) (arg0));
+Class_0005FD60::~Class_0005FD60() {
+    func_00055FF4((s32) ((u8 *) this + 4));
 }
 
 void func_000475A0(s32 arg0) {
@@ -915,6 +903,8 @@ Class_00060588::~Class_00060588() {
 INCLUDE_ASM("nonmatchings/music_plugin_00041D54", func_0004A9E0);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00041D54", D_0005FD60);
+
+__asm__(".globl _ZTV14Class_0005FD60\n_ZTV14Class_0005FD60 = D_0005FD60 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00041D54", D_0005FD70);
 
