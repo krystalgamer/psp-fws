@@ -12,6 +12,10 @@ void func_0005ECE0(void) {
     }
 }
 
+#if FW_VERSION == 350
+INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_0005FF5C);
+#endif
+
 #if FW_VERSION >= 280 && FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_00099538);
 #endif

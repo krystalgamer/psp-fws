@@ -1,0 +1,18 @@
+// function starts pinned by tools/add_version.py
+func_00000000 = 0x00000000; // type:func
+func_00000024 = 0x00000024; // type:func
+func_000000AC = 0x000000AC; // type:func
+func_0000015C = 0x0000015C; // type:func
+func_000001A4 = 0x000001A4; // type:func
+func_00000330 = 0x00000330; // type:func
+func_00000530 = 0x00000530; // type:func
+func_00000568 = 0x00000568; // type:func
+func_000005A0 = 0x000005A0; // type:func
+func_0000065C = 0x0000065C; // type:func
+func_000006B8 = 0x000006B8; // type:func
+func_000006E0 = 0x000006E0; // type:func
+func_00000704 = 0x00000704; // type:func
+func_000007E4 = 0x000007E4; // type:func
+func_00000A44 = 0x00000A44; // type:func
+func_00001C18 = 0x00001C18; // type:func
+func_00001CA4 = 0x00001CA4; // type:func
