@@ -39,11 +39,7 @@ INCLUDE_RODATA("nonmatchings/video_plugin", D_00002094);
 INCLUDE_ASM("nonmatchings/video_plugin", func_00000294);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/video_plugin", func_0000019C);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 260
 void func_0000019C(s32 arg0, s32 arg1) {
     if (D_00045A3C == NULL) {
 
@@ -51,6 +47,10 @@ void func_0000019C(s32 arg0, s32 arg1) {
         func_00001D04(D_00045A3C, arg0, arg1);
     }
 }
+#endif
+
+#if FW_VERSION == 260
+INCLUDE_ASM("nonmatchings/video_plugin", func_0000019C);
 #endif
 
 #if FW_VERSION < 271
