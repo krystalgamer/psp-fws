@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "msvideo_main_plugin_decls.h"
 
@@ -82,6 +84,8 @@ INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_020034", D_000B04D0);
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_020034", D_000B04E0);
 
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_020034", D_000B04F8);
+
+__asm__(".globl _ZTV19Class_000AFCF0_v300\n_ZTV19Class_000AFCF0_v300 = D_000B04F8 - 8\n");
 #endif
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_020034", func_00020ADC);
@@ -94,26 +98,15 @@ s32 func_00020B30(Class_000B2040 *arg0, s32 arg1) {
 #if FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_020034", func_00020B3C);
 #else
-void func_00020B3C(struct Unk_func_00020B3C_0 *arg0) {
-    arg0->unk0 = &D_000B04F8;
-    sceKernelDeleteSema(arg0->unk360);
-    func_00020C14((s32) ((u8 *)arg0 + 0x340));
-    func_00020C14((s32) ((u8 *)arg0 + 0x330));
-    _ZN3paf8PhWidgetD2Ev(arg0);
+Class_000AFCF0_v300::~Class_000AFCF0_v300() {
+    sceKernelDeleteSema(this->unk360);
+    func_00020C14((s32) ((u8 *)this + 0x340));
+    func_00020C14((s32) ((u8 *)this + 0x330));
 }
 #endif
 
 #if FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_020034", func_00020B88);
-#else
-void func_00020B88(struct Unk_func_00020B88_0 *arg0) {
-    arg0->unk0 = &D_000B04F8;
-    sceKernelDeleteSema(arg0->unk360);
-    func_00020C14((s32) ((u8 *)arg0 + 0x340));
-    func_00020C14((s32) ((u8 *)arg0 + 0x330));
-    _ZN3paf8PhWidgetD2Ev(arg0);
-    operator delete((void *) ((s32) arg0));
-}
 #endif
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_020034", func_00020BDC);
@@ -243,15 +236,7 @@ INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_020034", D_000B06AC);
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_020034", func_0002180C);
 
-void func_00021A30(M2C_UNK **arg0) {
-    *arg0 = &D_000B0700;
-    _ZN14Class_000AE948D2Ev((s32) arg0);
-}
-
-void func_00021A58(s32 **arg0) {
-    *arg0 = &D_000B0700;
-    _ZN14Class_000AE948D2Ev((s32) arg0);
-    operator delete((void *) ((s32) arg0));
+Class_000B0700_3::~Class_000B0700_3() {
 }
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_020034", func_00021A90);
@@ -267,6 +252,10 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_020034", func_00021F1C);
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_020034", D_000B06C0);
 
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_020034", D_000B0700);
+
+__asm__(".globl _ZTV16Class_000B0700_4\n_ZTV16Class_000B0700_4 = D_000B0700 - 8\n");
+
+__asm__(".globl _ZTV16Class_000B0700_3\n_ZTV16Class_000B0700_3 = D_000B0700 - 8\n");
 
 __asm__(".globl _ZTV16Class_000B0700_2\n_ZTV16Class_000B0700_2 = D_000B0700 - 8\n");
 

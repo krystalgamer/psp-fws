@@ -353,11 +353,19 @@ INCLUDE_RODATA("nonmatchings/lftv_middleware_023ABC", D_00055580);
 
 INCLUDE_RODATA("nonmatchings/lftv_middleware_023ABC", D_00055590);
 
+#if FW_VERSION < 352
+__asm__(".globl _ZTV14Class_00055590\n_ZTV14Class_00055590 = D_00055590 - 8\n");
+#endif
+
 INCLUDE_RODATA("nonmatchings/lftv_middleware_023ABC", D_000555A8);
 
 INCLUDE_RODATA("nonmatchings/lftv_middleware_023ABC", D_000555AC);
 
 INCLUDE_RODATA("nonmatchings/lftv_middleware_023ABC", D_000555C0);
+
+#if FW_VERSION < 352
+__asm__(".globl _ZTV14Class_000555C0\n_ZTV14Class_000555C0 = D_000555C0 - 8\n");
+#endif
 
 INCLUDE_RODATA("nonmatchings/lftv_middleware_023ABC", D_000555D0);
 

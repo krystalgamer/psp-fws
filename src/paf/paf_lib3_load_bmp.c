@@ -3,7 +3,7 @@
 /* SDK load_bmp.o (cc1 1.6.1), after psp-compiler-ground decomp_src/psp184/spaceinvaders/load_bmp.c */
 #include "common.h"
 
-#if FW_VERSION == 270 || FW_VERSION == 271 || FW_VERSION == 280
+#if FW_VERSION >= 270 && FW_VERSION < 282
 #include "common.h"
 #define read_header func_0015C748
 #define read_short func_0015C824
@@ -12,14 +12,6 @@
 _Bool func_0015C410( SceGimPicture *picture, const void *buf, int size );
 void *read_header( void *src, BmpHeader *header );
 void *read_short( void *src, short *val );
-
-
-
-
-
-
-
-
 
 INCLUDE_ASM("nonmatchings/paf_lib3_load_bmp", func_0015C410);
 

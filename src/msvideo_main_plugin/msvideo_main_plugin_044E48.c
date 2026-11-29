@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "msvideo_main_plugin_decls.h"
 
@@ -4637,13 +4639,12 @@ void func_00060358(struct Unk_func_00060358_0 *arg0) {
     }
 }
 
-void func_000603B0(struct Unk_func_000603B0_0 *arg0) {
+Class_000B40B8_2::~Class_000B40B8_2() {
     void *temp_s0;
     struct Unk_func_000603B0_var_v0 *var_v0;
 
-    arg0->unk0 = &D_000B40B8;
-    if (arg0->unk4 != 0) {
-        var_v0 = arg0->unk8;
+    if (this->unk4 != 0) {
+        var_v0 = this->unk8;
         if (var_v0 != NULL) {
             do {
                 temp_s0 = var_v0->unk8;
@@ -4654,26 +4655,6 @@ void func_000603B0(struct Unk_func_000603B0_0 *arg0) {
             } while (temp_s0 != NULL);
         }
     }
-}
-
-void func_00060408(struct Unk_func_00060408_0 *arg0) {
-    void *temp_s0;
-    struct Unk_func_00060408_var_v0 *var_v0;
-
-    arg0->unk0 = &D_000B40B8;
-    if (arg0->unk4 != 0) {
-        var_v0 = arg0->unk8;
-        if (var_v0 != NULL) {
-            do {
-                temp_s0 = var_v0->unk8;
-                if (var_v0 != NULL) {
-                    operator delete((void *) ((s32) var_v0));
-                }
-                var_v0 = temp_s0;
-            } while (temp_s0 != NULL);
-        }
-    }
-    operator delete((void *) ((s32) arg0));
 }
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_044E48", func_00060474);
@@ -5314,6 +5295,10 @@ void func_00060A90(void) {
 #endif
 
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_044E48", D_000B40B8);
+
+#if FW_VERSION == 352
+__asm__(".globl _ZTV16Class_000B40B8_2\n_ZTV16Class_000B40B8_2 = D_000B40B8 - 8\n");
+#endif
 
 #if FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_044E48", func_0005FE90);

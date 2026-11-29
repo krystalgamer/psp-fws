@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "lftv_main_plugin_decls.h"
 
@@ -107,15 +109,32 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_00024BE0);
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_00024D20);
 #endif
 
-#if FW_VERSION >= 270
+#if FW_VERSION >= 350
 void func_00024EA0(M2C_UNK **arg0) {
     *arg0 = &D_0005A900;
     func_0002CD70((s32) arg0);
 }
+#endif
 
+#if FW_VERSION >= 270 && FW_VERSION < 350
+void func_00024EA0(M2C_UNK **arg0) {
+    *arg0 = &D_0005A900;
+    _ZN14Class_0005B860D2Ev((s32) arg0);
+}
+#endif
+
+#if FW_VERSION >= 350
 void func_00024EC8(M2C_UNK **arg0) {
     *arg0 = &D_0005A900;
     func_0002CD70((s32) arg0);
+    operator delete((void *) (arg0));
+}
+#endif
+
+#if FW_VERSION >= 270 && FW_VERSION < 350
+void func_00024EC8(M2C_UNK **arg0) {
+    *arg0 = &D_0005A900;
+    _ZN14Class_0005B860D2Ev((s32) arg0);
     operator delete((void *) (arg0));
 }
 #endif
@@ -250,15 +269,32 @@ s32 func_00025848(struct Unk_func_00025848_0 *arg0) {
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_0002587C);
 #endif
 
-#if FW_VERSION >= 270
+#if FW_VERSION >= 350
 void func_00025944(M2C_UNK **arg0) {
     *arg0 = &D_0005AA70;
     func_0002CD70((s32) arg0);
 }
+#endif
 
+#if FW_VERSION >= 270 && FW_VERSION < 350
+void func_00025944(M2C_UNK **arg0) {
+    *arg0 = &D_0005AA70;
+    _ZN14Class_0005B860D2Ev((s32) arg0);
+}
+#endif
+
+#if FW_VERSION >= 350
 void func_0002596C(M2C_UNK **arg0) {
     *arg0 = &D_0005AA70;
     func_0002CD70((s32) arg0);
+    operator delete((void *) (arg0));
+}
+#endif
+
+#if FW_VERSION >= 270 && FW_VERSION < 350
+void func_0002596C(M2C_UNK **arg0) {
+    *arg0 = &D_0005AA70;
+    _ZN14Class_0005B860D2Ev((s32) arg0);
     operator delete((void *) (arg0));
 }
 #endif
@@ -404,15 +440,32 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_00025C3C);
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_00025D1C);
 #endif
 
-#if FW_VERSION >= 270
+#if FW_VERSION >= 350
 void func_00025DE8(M2C_UNK **arg0) {
     *arg0 = &D_0005AB30;
     func_0002CD70((s32) arg0);
 }
+#endif
 
+#if FW_VERSION >= 270 && FW_VERSION < 350
+void func_00025DE8(M2C_UNK **arg0) {
+    *arg0 = &D_0005AB30;
+    _ZN14Class_0005B860D2Ev((s32) arg0);
+}
+#endif
+
+#if FW_VERSION >= 350
 void func_00025E10(M2C_UNK **arg0) {
     *arg0 = &D_0005AB30;
     func_0002CD70((s32) arg0);
+    operator delete((void *) (arg0));
+}
+#endif
+
+#if FW_VERSION >= 270 && FW_VERSION < 350
+void func_00025E10(M2C_UNK **arg0) {
+    *arg0 = &D_0005AB30;
+    _ZN14Class_0005B860D2Ev((s32) arg0);
     operator delete((void *) (arg0));
 }
 #endif
@@ -523,18 +576,39 @@ s32 func_00026380(void) {
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_000263EC);
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_00026454);
+#endif
 
+#if FW_VERSION >= 350
 void func_000264EC(M2C_UNK **arg0) {
     *arg0 = &D_0005ABB0;
     func_0002CD70((s32) arg0);
 }
+#endif
 
+#if FW_VERSION >= 282 && FW_VERSION < 350
+void func_000264EC(M2C_UNK **arg0) {
+    *arg0 = &D_0005ABB0;
+    _ZN14Class_0005B860D2Ev((s32) arg0);
+}
+#endif
+
+#if FW_VERSION >= 350
 void func_00026514(M2C_UNK **arg0) {
     *arg0 = &D_0005ABB0;
     func_0002CD70((s32) arg0);
     operator delete((void *) (arg0));
 }
+#endif
 
+#if FW_VERSION >= 282 && FW_VERSION < 350
+void func_00026514(M2C_UNK **arg0) {
+    *arg0 = &D_0005ABB0;
+    _ZN14Class_0005B860D2Ev((s32) arg0);
+    operator delete((void *) (arg0));
+}
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_02433C", D_0005ABB0);
 #endif
 
@@ -672,15 +746,32 @@ void func_00026EBC(void) {
 }
 #endif
 
-#if FW_VERSION >= 270
+#if FW_VERSION >= 350
 void func_00026EC4(M2C_UNK **arg0) {
     *arg0 = &D_0005B8C0;
     func_0002CD70((s32) arg0);
 }
+#endif
 
+#if FW_VERSION >= 270 && FW_VERSION < 350
+void func_00026EC4(M2C_UNK **arg0) {
+    *arg0 = &D_0005B8C0;
+    _ZN14Class_0005B860D2Ev((s32) arg0);
+}
+#endif
+
+#if FW_VERSION >= 350
 void func_00026EEC(M2C_UNK **arg0) {
     *arg0 = &D_0005B8C0;
     func_0002CD70((s32) arg0);
+    operator delete((void *) (arg0));
+}
+#endif
+
+#if FW_VERSION >= 270 && FW_VERSION < 350
+void func_00026EEC(M2C_UNK **arg0) {
+    *arg0 = &D_0005B8C0;
+    _ZN14Class_0005B860D2Ev((s32) arg0);
     operator delete((void *) (arg0));
 }
 #endif
@@ -1470,9 +1561,10 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_0002B23C);
 #if FW_VERSION >= 270 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_02433C", D_00043798);
 
-INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_00024DC0);
+__asm__(".globl _ZTV14Class_00043798\n_ZTV14Class_00043798 = D_00043798 - 8\n");
 
-INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_00024DE8);
+Class_00043798::~Class_00043798() {
+}
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_00024E20);
 #endif
@@ -1587,15 +1679,32 @@ Class_0005B608::~Class_0005B608() {
 }
 #endif
 
-#if FW_VERSION >= 282
+#if FW_VERSION >= 350
 void func_0002B288(M2C_UNK **arg0) {
     *arg0 = &D_0005B608;
     func_0002CD70((s32) arg0);
 }
+#endif
 
+#if FW_VERSION >= 282 && FW_VERSION < 350
+void func_0002B288(M2C_UNK **arg0) {
+    *arg0 = &D_0005B608;
+    _ZN14Class_0005B860D2Ev((s32) arg0);
+}
+#endif
+
+#if FW_VERSION >= 350
 void func_0002B2B0(M2C_UNK **arg0) {
     *arg0 = &D_0005B608;
     func_0002CD70((s32) arg0);
+    operator delete((void *) (arg0));
+}
+#endif
+
+#if FW_VERSION >= 282 && FW_VERSION < 350
+void func_0002B2B0(M2C_UNK **arg0) {
+    *arg0 = &D_0005B608;
+    _ZN14Class_0005B860D2Ev((s32) arg0);
     operator delete((void *) (arg0));
 }
 #endif
@@ -1837,9 +1946,10 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_0002CA48);
 #if FW_VERSION >= 270 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_02433C", D_00043980);
 
-INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_00026348);
+__asm__(".globl _ZTV14Class_00043980\n_ZTV14Class_00043980 = D_00043980 - 8\n");
 
-INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_00026370);
+Class_00043980::~Class_00043980() {
+}
 #endif
 
 #if FW_VERSION < 270
@@ -1851,45 +1961,25 @@ __asm__(".globl _ZTV14Class_0005B608\n_ZTV14Class_0005B608 = D_0005B608 - 8\n");
 #if FW_VERSION >= 282 && FW_VERSION < 350
 void func_0002CBA0(M2C_UNK **arg0) {
     *arg0 = &D_0005B810;
-    func_0002CD70((s32) arg0);
+    _ZN14Class_0005B860D2Ev((s32) arg0);
 }
 
 void func_0002CBC8(M2C_UNK **arg0) {
     *arg0 = &D_0005B810;
-    func_0002CD70((s32) arg0);
+    _ZN14Class_0005B860D2Ev((s32) arg0);
     operator delete((void *) (arg0));
 }
 #endif
 
 #if FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_0002CC00);
-#endif
 
-#if FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", _ZN14Class_0005B860D2Ev);
-#endif
 
-#if FW_VERSION >= 270 && FW_VERSION < 350
-INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_0002CD70);
-#endif
-
-#if FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", _ZN14Class_0005B860D1Ev);
-#endif
 
-#if FW_VERSION >= 270 && FW_VERSION < 350
-INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_0002CE20);
-#endif
-
-#if FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", _ZN14Class_0005B860D0Ev);
-#endif
 
-#if FW_VERSION >= 270 && FW_VERSION < 350
-INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_0002CED0);
-#endif
-
-#if FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_0002CF90);
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_0002CFF8);
@@ -2233,12 +2323,12 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_0002E7EC);
 #if FW_VERSION >= 282 && FW_VERSION < 350
 void func_0002DFDC(M2C_UNK **arg0) {
     *arg0 = &D_0005B8C0;
-    func_0002CD70((s32) arg0);
+    _ZN14Class_0005B860D2Ev((s32) arg0);
 }
 
 void func_0002E004(M2C_UNK **arg0) {
     *arg0 = &D_0005B8C0;
-    func_0002CD70((s32) arg0);
+    _ZN14Class_0005B860D2Ev((s32) arg0);
     operator delete((void *) (arg0));
 }
 

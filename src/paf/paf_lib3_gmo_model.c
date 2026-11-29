@@ -3,7 +3,7 @@
 /* SDK gmo_model.o (cc1 1.6.1), after psp-compiler-ground decomp_src/umdt/graphics_model/gmo_model.c */
 #include "common.h"
 
-#if FW_VERSION == 270 || FW_VERSION == 271 || FW_VERSION == 280
+#if FW_VERSION >= 270 && FW_VERSION < 282
 /* SDK gmo_model library: devkit 0.6.0's src/gmo_model/gmo_model.c, preprocessed (macros expanded) */
 #include "paf_gmo_private.h"
 
@@ -29,30 +29,6 @@ SceGmoMaterial *func_001532C4( SceGmoModel *model, int index, SceGmoMaterial *ma
 SceGmoTexture *func_0015335C( SceGmoModel *model, int index, SceGmoTexture *texture, int flags );
 SceGmoMotion *func_001533F4( SceGmoModel *model, int index, SceGmoMotion *motion, int flags );
 void func_0015348C( SceGmoModel *model, float step );
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 INCLUDE_ASM("nonmatchings/paf_lib3_gmo_model", func_00151EE4);
 
@@ -237,9 +213,13 @@ INCLUDE_ASM("nonmatchings/paf_lib3_gmo_model", func_0015348C);
 INCLUDE_RODATA("nonmatchings/paf_lib3_gmo_model", D_001A1EDC);
 
 #if FW_VERSION == 270 || FW_VERSION == 271
+
 INCLUDE_RODATA("nonmatchings/paf_lib3_gmo_model", D_00136518);
+
 #endif
 #if FW_VERSION == 280
+
 INCLUDE_RODATA("nonmatchings/paf_lib3_gmo_model", D_001A1AF8);
+
 #endif
 #endif

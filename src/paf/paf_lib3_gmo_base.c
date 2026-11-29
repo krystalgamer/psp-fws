@@ -3,7 +3,7 @@
 /* SDK gmo_base.o (cc1 1.6.1), after psp-compiler-ground decomp_src/umdt/graphics_model/gmo_base.c */
 #include "common.h"
 
-#if FW_VERSION == 270 || FW_VERSION == 271 || FW_VERSION == 280
+#if FW_VERSION >= 270 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_lib3_gmo_base", func_0015A0E4);
 
 INCLUDE_ASM("nonmatchings/paf_lib3_gmo_base", func_0015A118);

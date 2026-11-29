@@ -6,6 +6,8 @@
   "InputDevice_PspPad_Lock": "M2C_UNK InputDevice_PspPad_Lock();",
   "InputDevice_PspPad_Unlock": "M2C_UNK InputDevice_PspPad_Unlock();",
   "Job_Start": "M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, s32, M2C_UNK, M2C_UNK, void (*)());",
+  "_ZN14Class_00020478D0Ev": "void _ZN14Class_00020478D0Ev(s32 **arg0);",
+  "_ZN14Class_00020478D1Ev": "void _ZN14Class_00020478D1Ev(s32 **arg0);",
   "_ZN14Class_00022C20C1Ev": "void _ZN14Class_00022C20C1Ev(M2C_UNK **arg0);",
   "_ZN14Class_00022C20C2Ev": "void _ZN14Class_00022C20C2Ev(M2C_UNK **arg0);",
   "_ZN14Class_00022C20D0Ev": "void _ZN14Class_00022C20D0Ev(M2C_UNK **arg0);",

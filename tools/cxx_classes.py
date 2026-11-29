@@ -154,17 +154,31 @@ def relayout(types):
 def first_mismatch(v, mod):
     """Name of the first symbol (from the link map) whose bytes differ from the baserom."""
     from elftools.elf.elffile import ELFFile
-    a = (ROOT / f"tmp/build/{v}/{mod}.prx").read_bytes()
-    b = (ROOT / f"tmp/baserom/{v}/{mod}.prx").read_bytes()
-    with open(ROOT / f"tmp/baserom/{v}/{mod}.prx", "rb") as fh:
-        seg = next(s for s in ELFFile(fh).iter_segments() if s["p_type"] == "PT_LOAD")
-        off, size = seg["p_offset"], seg["p_filesz"]
     syms = []
     for l in (ROOT / f"tmp/build/{v}/{mod}.map").read_text().splitlines():
         m = re.match(r"\s+0x([0-9a-f]+)\s+(\S.*?)\s*$", l)
         if m and not m[2].startswith("0x") and not m[2].endswith("NON_MATCHING"):
             syms.append((int(m[1], 16), m[2]))
     syms.sort()
+    # a function that changed size shifts everything after it: blame the one before the first shift
+    exp = {}
+    for q in (ROOT / f"config/{v}/symbol_addrs.{mod}.txt", ROOT / f"config/{v}/func_starts.{mod}.txt"):
+        if q.exists():
+            for mm in re.finditer(r"^(\w+) = 0x([0-9A-Fa-f]+);.*type:func", q.read_text(), re.M):
+                exp[mm[1]] = int(mm[2], 16)
+    prev = None
+    for x, n in syms:
+        if n in exp and exp[n] != x:
+            if prev:
+                return prev
+            break
+        if n in exp or "::" in n:
+            prev = n
+    a = (ROOT / f"tmp/build/{v}/{mod}.prx").read_bytes()
+    b = (ROOT / f"tmp/baserom/{v}/{mod}.prx").read_bytes()
+    with open(ROOT / f"tmp/baserom/{v}/{mod}.prx", "rb") as fh:
+        seg = next(s for s in ELFFile(fh).iter_segments() if s["p_type"] == "PT_LOAD")
+        off, size = seg["p_offset"], seg["p_filesz"]
     for i in range(off, off + size, 4):
         if a[i:i + 4] != b[i:i + 4]:
             va = i - off
@@ -178,7 +192,7 @@ def first_mismatch(v, mod):
     return None
 
 
-def dtor_body(text, label, structs):
+def dtor_body(text, label, structs, allow_empty=False):
     """m2c C of a non-trivial D2/D1 -> (body of `X::~X()`, base D2 name or None, {offset: field}) or
     None: the vptr store of `label` goes (the compiler emits it), a final `B(arg0);` is the base
     destructor, `arg0` becomes `this` (fields from m2c's struct of arg0)."""
@@ -200,7 +214,7 @@ def dtor_body(text, label, structs):
         base = bm[1]
         lines.pop()
     body = "\n".join(lines)
-    if re.search(r"\barg0->unk0\b|\*arg0\b|_ZdlPv|\breturn\b", body) or not body.strip():
+    if re.search(r"\barg0->unk0\b|\*arg0\b|_ZdlPv|\breturn\b", body) or not (body.strip() or allow_empty):
         return None
     fields = {}
     if m[1]:
@@ -374,7 +388,7 @@ def main():
         g0 = next(iter(c["by"].values()))
         sizes = tuple(g0["sizes"])
         k3 = 3 - len(sizes)  # 1: D1/D0 only (D2 dropped by gc; the unit gets -ffunction-sections)
-        nt = (sizes[:1] * k3 + sizes) not in TRIVIAL
+        nt = k3 > 0 or sizes not in TRIVIAL  # D1/D0 pairs: from their C (no template comparison)
         if nt and not a.nontrivial:
             reasons["not trivial"] += 1
             continue
@@ -424,13 +438,13 @@ def main():
                     continue
                 es = ents[where[0]]
                 cs = [es[k] for k in where[1][:-1] if es[k].kind == "cfunc"]
-                body = next((b for b in (dtor_body(e.text, g["vptr_label"], structs) for e in cs) if b), None)
+                body = next((b for b in (dtor_body(e.text, g["vptr_label"], structs, k3 > 0) for e in cs) if b), None)
                 if body is None and es[where[1][-1]].kind == "cfunc":
                     # only D0 in C: it is D1's body + operator delete(this)
                     d0 = re.sub(r"\n    (?:operator delete\(\(void \*\) \(arg0\)\)|_ZdlPv\((?:\([^()]*\) )?arg0\));(?=\n\}\n*$)",
                                 "", es[where[1][-1]].text)
                     if d0 != es[where[1][-1]].text:
-                        body = dtor_body(d0, g["vptr_label"], structs)
+                        body = dtor_body(d0, g["vptr_label"], structs, k3 > 0)
                 if not flags.startswith("cc1plus") or body is None:
                     if os.environ.get("CXX_DEBUG") and cs:
                         print("DBG", g["vptr_label"], cs[0].text[:240].replace("\n", " / "))
@@ -512,8 +526,7 @@ def main():
             lbl = names.get(vp) if vp else None
             if lbl and CG.word(raw, segs, vp - 8) == 0 and CG.word(raw, segs, vp - 4) == 0:
                 bc = "Class_" + lbl.replace("D_", "")
-                if bc not in taken:
-                    out = (bc, {"funcs": [(addr, b)], "vptr_label": lbl, "vtable_zero": True})
+                out = (bc, {"funcs": [(addr, b)], "vptr_label": lbl, "vtable_zero": True}, bc not in taken)
         _lone[(v, b)] = out
         return out
 
@@ -525,7 +538,7 @@ def main():
             p["base_cls"] = None
             state[id(p)] = True
             return True
-        bases = set()
+        bases, lone = set(), {}
         for v, t in p["todo"].items():
             b = t["base"]
             if p["nt"] and b is None:
@@ -540,12 +553,21 @@ def main():
                 ci, g = group_of[(v, b)]
                 bases.add(cname[ci])
                 asm_bases.setdefault(cname[ci], {})[v] = g
-            elif b and b.startswith("func_") and lone_d2(v, b):
+            elif b and b.startswith("func_") and lone_d2(v, b) and lone_d2(v, b)[2]:
                 # a base destructor whose D1/D0 clones are gone from the binary (only derived classes
                 # used it): the class comes from its own vptr store, the function becomes its D2
-                bc, g = lone_d2(v, b)
+                bc, g, _ = lone_d2(v, b)
                 bases.add(bc)
                 asm_bases.setdefault(bc, {})[v] = g
+            elif b and b.startswith("func_") and lone_d2(v, b):
+                lone[v] = lone_d2(v, b)[1]  # the same, its class named after another version's vptr label
+            else:
+                bases.add(None)
+        if lone:
+            # a lone base D2 in some versions: the class the other versions' bases agree on (local)
+            if len(bases) == 1 and next(iter(bases)) and "::" not in next(iter(bases)) and None not in bases:
+                for v, g in lone.items():
+                    asm_bases.setdefault(next(iter(bases)), {})[v] = g
             else:
                 bases.add(None)
         if len(bases) != 1 or None in bases:
@@ -626,7 +648,8 @@ def main():
                 fs.write_text(ft)
     for p in ok:
         cls, base = p["cls"], p["base_cls"]
-        if base and "::" in base and not re.search(rf"\bclass {base.split('::')[-1]}\b", paf_text):
+        if base and "::" in base and not re.search(rf"\bclass {base.split('::')[-1]}\b(?!;)",
+                                                   paf_text + "\n".join(types.values())):
             ns, cn = base.rsplit("::", 1)
             types.setdefault(f"0_{base}", f"#ifdef __cplusplus\nnamespace {ns} {{\nclass {cn} {{\npublic:\n    virtual ~{cn}();\n}};\n}}\n#endif")
         inh = f" : public {base}" if base else ""
@@ -736,7 +759,7 @@ def main():
         print("\n".join(sorted(bad)[:12]))
         culprits = set()
         for l in bad:
-            m = re.match(r"^(\w+):\S+: FAIL .*MISMATCH", l)
+            m = re.match(r"^(\w+):\S+: FAIL ", l)
             if m:
                 n = first_mismatch(m[1], mod)
                 cm = re.match(r"^(\w+)::~\1\(\)", n or "")

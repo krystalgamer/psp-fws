@@ -216,12 +216,12 @@ Class_00043D80::~Class_00043D80() {
 #if FW_VERSION >= 270 && FW_VERSION < 282
 void func_0001E898(M2C_UNK **arg0) {
     *arg0 = &D_00043D80;
-    func_0002CD70((s32) arg0);
+    _ZN14Class_0005B860D2Ev((s32) arg0);
 }
 
 void func_0001E8C0(M2C_UNK **arg0) {
     *arg0 = &D_00043D80;
-    func_0002CD70((s32) arg0);
+    _ZN14Class_0005B860D2Ev((s32) arg0);
     operator delete((void *) (arg0));
 }
 #endif
@@ -362,15 +362,34 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_023318", func_00020274);
 #if FW_VERSION < 270
 Class_0005A850::~Class_0005A850() {
 }
-#else
+#endif
+
+#if FW_VERSION >= 350
 void func_000242DC(M2C_UNK **arg0) {
     *arg0 = &D_0005A850;
     func_0002CD70((s32) arg0);
 }
+#endif
 
+#if FW_VERSION >= 270 && FW_VERSION < 350
+void func_000242DC(M2C_UNK **arg0) {
+    *arg0 = &D_0005A850;
+    _ZN14Class_0005B860D2Ev((s32) arg0);
+}
+#endif
+
+#if FW_VERSION >= 350
 void func_00024304(M2C_UNK **arg0) {
     *arg0 = &D_0005A850;
     func_0002CD70((s32) arg0);
+    operator delete((void *) (arg0));
+}
+#endif
+
+#if FW_VERSION >= 270 && FW_VERSION < 350
+void func_00024304(M2C_UNK **arg0) {
+    *arg0 = &D_0005A850;
+    _ZN14Class_0005B860D2Ev((s32) arg0);
     operator delete((void *) (arg0));
 }
 #endif

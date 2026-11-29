@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "paf_decls.h"
 
@@ -211,15 +213,8 @@ void func_000C45F4(struct Unk_func_000C45F4_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4604);
 
-void func_000C4644(M2C_UNK **arg0) {
-    *arg0 = &D_00199160;
-    func_000C4588((s32) ((u8 *) arg0 + 4));
-}
-
-void func_000C466C(M2C_UNK **arg0) {
-    *arg0 = &D_00199160;
-    func_000C4588((s32) ((u8 *) arg0 + 4));
-    operator delete((void *) (arg0));
+Class_00199160::~Class_00199160() {
+    func_000C4588((s32) ((u8 *) this + 4));
 }
 
 s32 func_000C46A8(s32 arg0, s32 arg1) {
@@ -255,6 +250,8 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", _ZN3paf12PhDispatcher14SetEventIgnoreEifb
 INCLUDE_RODATA("nonmatchings/paf_0C31CC", D_00199150);
 
 INCLUDE_RODATA("nonmatchings/paf_0C31CC", D_00199160);
+
+__asm__(".globl _ZTV14Class_00199160\n_ZTV14Class_00199160 = D_00199160 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/paf_0C31CC", D_00199168);
 

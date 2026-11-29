@@ -67,6 +67,22 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV14Class_00024EC8 is data (vptr = label - 8 + 8) */
+class Class_00024EC8 {
+public:
+    virtual ~Class_00024EC8();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00025008 is data (vptr = label - 8 + 8) */
+class Class_00025008 {
+public:
+    virtual ~Class_00025008();
+};
+#endif
+
+#ifdef __cplusplus
 /* dtor still asm/m2c (not trivial) */
 class Class_000250D0 {
 public:
@@ -83,6 +99,22 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV16Class_00025020_2 is data (vptr = label - 8 + 8) */
+class Class_00025020_2 : public Class_000250D0 {
+public:
+    virtual ~Class_00025020_2();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_00025020_3 is data (vptr = label - 8 + 8) */
+class Class_00025020_3 : public Class_000250D0 {
+public:
+    virtual ~Class_00025020_3();
+};
+#endif
+
+#ifdef __cplusplus
 /* dtor still asm/m2c (not trivial) */
 class Class_0002F158 {
 public:
@@ -95,6 +127,38 @@ public:
 class Class_0002F120 : public Class_0002F158 {
 public:
     virtual ~Class_0002F120();
+};
+#endif
+
+#ifdef __cplusplus
+/* dtor still asm/m2c (not trivial) */
+class Class_00031648 {
+public:
+    virtual ~Class_00031648();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000316C0 is data (vptr = label - 8 + 8) */
+class Class_000316C0 : public Class_00031648 {
+public:
+    virtual ~Class_000316C0();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_000316C0_2 is data (vptr = label - 8 + 8) */
+class Class_000316C0_2 : public Class_00031648 {
+public:
+    virtual ~Class_000316C0_2();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_000316C0_3 is data (vptr = label - 8 + 8) */
+class Class_000316C0_3 : public Class_00031648 {
+public:
+    virtual ~Class_000316C0_3();
 };
 #endif
 
@@ -648,17 +712,37 @@ struct Unk_vt_func_0002550C_arg1 {
 typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
+typedef struct Class_00024EC8 Class_00024EC8;
+typedef struct Class_00025008 Class_00025008;
 typedef struct Class_00025020 Class_00025020;
+typedef struct Class_00025020_2 Class_00025020_2;
+typedef struct Class_00025020_3 Class_00025020_3;
 typedef struct Class_000250D0 Class_000250D0;
 typedef struct Class_0002F120 Class_0002F120;
 typedef struct Class_0002F158 Class_0002F158;
+typedef struct Class_00031648 Class_00031648;
+typedef struct Class_000316C0 Class_000316C0;
+typedef struct Class_000316C0_2 Class_000316C0_2;
+typedef struct Class_000316C0_3 Class_000316C0_3;
 typedef struct FixedAlloc FixedAlloc;
 typedef struct Image Image;
 typedef struct PhAppear PhAppear;
 typedef struct PhHandler PhHandler;
 typedef struct PhSRender PhSRender;
 typedef struct PhXmList PhXmList;
+struct Class_00024EC8 {
+    void *vptr;
+};
+struct Class_00025008 {
+    void *vptr;
+};
 struct Class_00025020 {
+    void *vptr;
+};
+struct Class_00025020_2 {
+    void *vptr;
+};
+struct Class_00025020_3 {
     void *vptr;
 };
 struct Class_000250D0 {
@@ -668,6 +752,18 @@ struct Class_0002F120 {
     void *vptr;
 };
 struct Class_0002F158 {
+    void *vptr;
+};
+struct Class_00031648 {
+    void *vptr;
+};
+struct Class_000316C0 {
+    void *vptr;
+};
+struct Class_000316C0_2 {
+    void *vptr;
+};
+struct Class_000316C0_3 {
     void *vptr;
 };
 struct FixedAlloc {
@@ -794,6 +890,10 @@ M2C_UNK InputDevice_PspPad_Unlock(...);
 M2C_UNK Job_Cancel2(M2C_UNK, s32);
 M2C_UNK Job_Start(M2C_UNK, void (*)(void ***), void *, M2C_UNK, M2C_UNK, M2C_UNK *);
 s32 Job_isCanceled(...);
+void _ZN14Class_00024EC8D0Ev(M2C_UNK **arg0);
+void _ZN14Class_00024EC8D1Ev(M2C_UNK **arg0);
+void _ZN14Class_00025008D0Ev(s32 **arg0);
+void _ZN14Class_00025008D1Ev(s32 **arg0);
 void _ZN14Class_00025020D0Ev(M2C_UNK **arg0);
 void _ZN14Class_00025020D1Ev(M2C_UNK **arg0);
 void _ZN14Class_00025020D2Ev(M2C_UNK **arg0);
@@ -806,6 +906,19 @@ void _ZN14Class_0002F120D2Ev(M2C_UNK **arg0);
 void _ZN14Class_0002F158D0Ev(struct Unk_func_00003E5C_0 *arg0);
 void _ZN14Class_0002F158D1Ev(struct Unk_func_00003E14_0 *arg0);
 void _ZN14Class_0002F158D2Ev(struct Unk_func_00003DCC_0 *arg0);
+void _ZN14Class_00031648D0Ev(struct Unk_func_0002B5CC_0 *arg0);
+void _ZN14Class_00031648D1Ev(struct Unk_func_0002B584_0 *arg0);
+void _ZN14Class_00031648D2Ev(struct Unk_func_0002B53C_0 *arg0);
+void _ZN14Class_000316C0D0Ev(M2C_UNK **arg0);
+void _ZN14Class_000316C0D1Ev(M2C_UNK **arg0);
+void _ZN16Class_00025020_2D0Ev(M2C_UNK **arg0);
+void _ZN16Class_00025020_2D1Ev(M2C_UNK **arg0);
+void _ZN16Class_00025020_3D0Ev(M2C_UNK **arg0);
+void _ZN16Class_00025020_3D1Ev(M2C_UNK **arg0);
+void _ZN16Class_000316C0_2D0Ev(M2C_UNK **arg0);
+void _ZN16Class_000316C0_2D1Ev(M2C_UNK **arg0);
+void _ZN16Class_000316C0_3D0Ev(M2C_UNK **arg0);
+void _ZN16Class_000316C0_3D1Ev(M2C_UNK **arg0);
 s32 _ZN3paf5Image4OpenEPKcPvNS_11ImageFormatEjj(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 M2C_UNK _ZN3paf8PhWidget13UpdateCamerasEv(void);
 M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);

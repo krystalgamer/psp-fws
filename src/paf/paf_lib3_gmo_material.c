@@ -3,7 +3,7 @@
 /* SDK gmo_material.o (cc1 1.6.1), after psp-compiler-ground decomp_src/umdt/graphics_model/gmo_material.c */
 #include "common.h"
 
-#if FW_VERSION == 270 || FW_VERSION == 271
+#if FW_VERSION >= 270 && FW_VERSION < 280
 #include "paf_gmo_private.h"
 extern char D_00138E50[];
 #define Factors D_00138E50
@@ -68,24 +68,6 @@ vec4 *func_00157A38( vec4 *dst, unsigned int src );
 unsigned int func_00157B30( const vec4 *src );
 unsigned int func_00157C44( unsigned int src1, unsigned int src2, float rate );
 float *func_00157D40( float *dst, const float *src1, const float *src2, int dim, float rate );
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 INCLUDE_ASM("nonmatchings/paf_lib3_gmo_material", func_001563B8);
 
@@ -324,26 +306,38 @@ INCLUDE_RODATA("nonmatchings/paf_lib3_gmo_material", D_001A1FDC);
 INCLUDE_RODATA("nonmatchings/paf_lib3_gmo_material", D_001A1FE0);
 
 #if FW_VERSION == 270
+
 INCLUDE_RODATA("nonmatchings/paf_lib3_gmo_material", D_0019FAA0);
+
 #endif
 #if FW_VERSION == 271
+
 INCLUDE_RODATA("nonmatchings/paf_lib3_gmo_material", D_001A0A70);
+
 #endif
 
 #if FW_VERSION == 270
+
 INCLUDE_RODATA("nonmatchings/paf_lib3_gmo_material", D_0019FABC);
+
 #endif
 #if FW_VERSION == 271
+
 INCLUDE_RODATA("nonmatchings/paf_lib3_gmo_material", D_001A0A8C);
+
 #endif
 
 INCLUDE_RODATA("nonmatchings/paf_lib3_gmo_material", D_001A2030);
 
 #if FW_VERSION == 270
+
 INCLUDE_RODATA("nonmatchings/paf_lib3_gmo_material", D_0019FAF0);
+
 #endif
 #if FW_VERSION == 271
+
 INCLUDE_RODATA("nonmatchings/paf_lib3_gmo_material", D_001A0AC0);
+
 #endif
 
 INCLUDE_RODATA("nonmatchings/paf_lib3_gmo_material", D_001A209C);

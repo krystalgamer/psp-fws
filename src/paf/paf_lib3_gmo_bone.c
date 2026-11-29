@@ -3,7 +3,7 @@
 /* SDK gmo_bone.o (cc1 1.6.1), after psp-compiler-ground decomp_src/umdt/graphics_model/gmo_bone.c */
 #include "common.h"
 
-#if FW_VERSION == 270 || FW_VERSION == 271
+#if FW_VERSION >= 270 && FW_VERSION < 280
 /* SDK gmo_model library: devkit 0.6.0's src/gmo_model/gmo_bone.c, preprocessed (macros expanded), with the newer
    revision's SCEGMO_SCALE_3 (0xe1) support: HAS_SCALE_3 flag, vec3_div, flags renumbered */
 #include "paf_gmo_private.h"
@@ -93,10 +93,14 @@ quat *func_001554C0( quat *dst, const quat *src1, const quat *src2, float rate )
 
 
 #if FW_VERSION == 270
+
 INCLUDE_RODATA("nonmatchings/paf_lib3_gmo_bone", D_0019F9D4);
+
 #endif
 #if FW_VERSION == 271
+
 INCLUDE_RODATA("nonmatchings/paf_lib3_gmo_bone", D_001A09A4);
+
 #endif
 
 INCLUDE_ASM("nonmatchings/paf_lib3_gmo_bone", func_001535F8);

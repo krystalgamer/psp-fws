@@ -3,7 +3,7 @@
 /* SDK load_tm2.o (cc1 1.6.1), after psp-compiler-ground decomp_src/umdt/graphics_model/load_tm2.c */
 #include "common.h"
 
-#if FW_VERSION == 270 || FW_VERSION == 271 || FW_VERSION == 280
+#if FW_VERSION >= 270 && FW_VERSION < 282
 /* SDK gim_picture library: devkit 0.6.0's src/gim_picture/load_tm2.c, preprocessed (macros expanded) */
 #include "paf_gim_private.h"
 
@@ -53,8 +53,6 @@ void func_00104564( void *dst, const void *src, int width, int height, int type 
 static void func_0015D88C( void *clut, int format, int width ) ;
 
 void func_00104564( void *dst, const void *src, int width, int height, int type );
-
-
 
 _Bool func_0015D428( SceGimPicture *picture, const void *buf, int size, int index )
 {

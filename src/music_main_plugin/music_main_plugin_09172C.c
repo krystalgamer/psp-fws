@@ -55,18 +55,10 @@ void func_00081514(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x18) = 0;
 }
 
-void func_00081534(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00097B40;
-    M2C_FIELD(arg0, s32 *, 0x10) = -1;
-    M2C_FIELD(arg0, s32 *, 0x14) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x18) = arg2;
-}
-
-void func_00081554(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00097B40;
-    M2C_FIELD(arg0, s32 *, 0x10) = -1;
-    M2C_FIELD(arg0, s32 *, 0x14) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x18) = arg2;
+Class_00097B40::Class_00097B40(s32 arg1, s32 arg2) {
+    M2C_FIELD(this, s32 *, 0x10) = -1;
+    M2C_FIELD(this, s32 *, 0x14) = arg1;
+    M2C_FIELD(this, s32 *, 0x18) = arg2;
 }
 
 Class_00097B40::~Class_00097B40() {
@@ -139,18 +131,10 @@ void func_00082268(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
 }
 
-void func_00082284(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00097B88;
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
-    M2C_FIELD(arg0, s32 *, 8) = arg2;
-    M2C_FIELD(arg0, s32 *, 0xC) = arg3;
-}
-
-void func_000822A0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00097B88;
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
-    M2C_FIELD(arg0, s32 *, 8) = arg2;
-    M2C_FIELD(arg0, s32 *, 0xC) = arg3;
+Class_00097B88::Class_00097B88(s32 arg1, s32 arg2, s32 arg3) {
+    M2C_FIELD(this, s32 *, 4) = arg1;
+    M2C_FIELD(this, s32 *, 8) = arg2;
+    M2C_FIELD(this, s32 *, 0xC) = arg3;
 }
 #endif
 
@@ -214,32 +198,16 @@ INCLUDE_RODATA("nonmatchings/music_main_plugin_09172C", D_00097C98);
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/music_main_plugin_09172C", func_000828C4);
 
-void func_00082984(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00097B98;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+Class_00097B98::Class_00097B98() {
+    M2C_FIELD(this, s32 *, 4) = 0;
+    M2C_FIELD(this, s32 *, 8) = 0;
+    M2C_FIELD(this, s32 *, 0xC) = 0;
 }
 
-void func_000829A0(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00097B98;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-}
-
-void func_000829BC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00097B98;
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
-    M2C_FIELD(arg0, s32 *, 8) = arg2;
-    M2C_FIELD(arg0, s32 *, 0xC) = arg3;
-}
-
-void func_000829D8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00097B98;
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
-    M2C_FIELD(arg0, s32 *, 8) = arg2;
-    M2C_FIELD(arg0, s32 *, 0xC) = arg3;
+Class_00097B98::Class_00097B98(s32 arg1, s32 arg2, s32 arg3) {
+    M2C_FIELD(this, s32 *, 4) = arg1;
+    M2C_FIELD(this, s32 *, 8) = arg2;
+    M2C_FIELD(this, s32 *, 0xC) = arg3;
 }
 
 Class_00097B98::~Class_00097B98() {
@@ -333,13 +301,10 @@ void func_000835F4(void *arg0) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
 
-void func_0008360C(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00097BD0;
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
-    M2C_FIELD(arg0, s32 *, 8) = arg2;
+Class_00097BD0::Class_00097BD0(s32 arg1, s32 arg2) {
+    M2C_FIELD(this, s32 *, 4) = arg1;
+    M2C_FIELD(this, s32 *, 8) = arg2;
 }
-
-INCLUDE_ASM("nonmatchings/music_main_plugin_09172C", func_000918F8);
 
 Class_00097BD0::~Class_00097BD0() {
 }

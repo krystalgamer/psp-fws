@@ -210,21 +210,8 @@ INCLUDE_ASM("nonmatchings/camera_plugin_000634", func_00001D24);
 
 INCLUDE_ASM("nonmatchings/camera_plugin_000634", func_00001DA8);
 
-#if FW_VERSION < 350
 Class_00020478::~Class_00020478() {
 }
-#else
-void func_00001E54(s32 **arg0) {
-    *arg0 = &D_000217F8;
-    _ZN3paf8PhWidgetD2Ev();
-}
-
-void func_00001E7C(s32 **arg0) {
-    *arg0 = &D_000217F8;
-    _ZN3paf8PhWidgetD2Ev();
-    operator delete((void *) (arg0));
-}
-#endif
 
 #if FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/camera_plugin_000634", func_00001EB4);

@@ -33,6 +33,14 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV14Class_0000CE40 is data (vptr = label - 8 + 8) */
+class Class_0000CE40 : public paf::PhWidget {
+public:
+    virtual ~Class_0000CE40();
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_0000CEB0 is data (vptr = label - 8 + 8) */
 class Class_0000CEB0 {
 public:
@@ -46,6 +54,10 @@ public:
 /* vtable _ZTV14Class_0000CFD8 is data (vptr = label - 8 + 8) */
 class Class_0000CFD8 {
 public:
+    u8 pad4[0x1C];
+    s32 unk20;
+    s32 unk24;
+    Class_0000CFD8();
     virtual ~Class_0000CFD8();
 };
 #endif
@@ -62,6 +74,9 @@ public:
 /* vtable _ZTV14Class_0000D948 is data (vptr = label - 8 + 8) */
 class Class_0000D948 {
 public:
+    s32 unk4;
+    s32 unk8;
+    Class_0000D948(s32 arg1, s32 arg2);
     virtual ~Class_0000D948();
 };
 #endif
@@ -315,6 +330,7 @@ struct Unk_vt_func_00001CB8_arg0 {
 };
 
 #ifndef __cplusplus
+typedef struct Class_0000CE40 Class_0000CE40;
 typedef struct Class_0000CEB0 Class_0000CEB0;
 typedef struct Class_0000CFD8 Class_0000CFD8;
 typedef struct Class_0000D908 Class_0000D908;
@@ -323,18 +339,26 @@ typedef struct Class_0000D970 Class_0000D970;
 typedef struct Class_0000DA28 Class_0000DA28;
 typedef struct PhHandler PhHandler;
 typedef struct PhSRender PhSRender;
+struct Class_0000CE40 {
+    void *vptr;
+};
 struct Class_0000CEB0 {
     void *vptr;
     s32 unk4;
 };
 struct Class_0000CFD8 {
     void *vptr;
+    u8 pad4[0x1C];
+    s32 unk20;
+    s32 unk24;
 };
 struct Class_0000D908 {
     void *vptr;
 };
 struct Class_0000D948 {
     void *vptr;
+    s32 unk4;
+    s32 unk8;
 };
 struct Class_0000D970 {
     void *vptr;
@@ -376,17 +400,23 @@ extern void *D_0000E25C;
 extern M2C_UNK D_0000E260;
 extern s32 D_0000F268;
 
+void _ZN14Class_0000CE40D0Ev(void **arg0);
+void _ZN14Class_0000CE40D1Ev(void **arg0);
 void _ZN14Class_0000CEB0C1Eii(void *arg0, s32 arg1, s32 arg2);
 void _ZN14Class_0000CEB0C2Eii(void *arg0, s32 arg1, s32 arg2);
 void _ZN14Class_0000CEB0D0Ev(struct Unk_func_00000674_0 *arg0);
 void _ZN14Class_0000CEB0D1Ev(struct Unk_func_00000660_0 *arg0);
 void _ZN14Class_0000CEB0D2Ev(struct Unk_func_0000064C_0 *arg0);
+void _ZN14Class_0000CFD8C1Ev(struct Unk_func_00000D70_0 *arg0);
+void _ZN14Class_0000CFD8C2Ev(struct Unk_func_00000D58_0 *arg0);
 void _ZN14Class_0000CFD8D0Ev(M2C_UNK **arg0);
 void _ZN14Class_0000CFD8D1Ev(M2C_UNK **arg0);
 void _ZN14Class_0000CFD8D2Ev(M2C_UNK **arg0);
 void _ZN14Class_0000D908D0Ev(M2C_UNK **arg0);
 void _ZN14Class_0000D908D1Ev(M2C_UNK **arg0);
 void _ZN14Class_0000D908D2Ev(M2C_UNK **arg0);
+void _ZN14Class_0000D948C1Eii(struct Unk_func_0000802C_0 *arg0, s32 arg1, s32 arg2);
+void _ZN14Class_0000D948C2Eii(struct Unk_func_00007FD4_0 *arg0, s32 arg1, s32 arg2);
 void _ZN14Class_0000D948D0Ev(M2C_UNK **arg0);
 void _ZN14Class_0000D948D1Ev(M2C_UNK **arg0);
 void _ZN14Class_0000D948D2Ev(M2C_UNK **arg0);

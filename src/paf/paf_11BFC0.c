@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "paf_decls.h"
 
@@ -26,12 +28,7 @@ INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011C3C8);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011BFC0);
-
-void func_0011C02C(M2C_UNK **arg0) {
-    *arg0 = &D_0019D328;
-    func_000C3694((s32) arg0);
-    operator delete((void *) (arg0));
+Class_0019D328::~Class_0019D328() {
 }
 #endif
 
@@ -114,7 +111,13 @@ INCLUDE_ASM("nonmatchings/paf_11BFC0", _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9Im
 
 #if FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C354C);
+#endif
 
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/paf_11BFC0", _ZN14Class_001318A0D2Ev);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C3694);
 #endif
 
@@ -124,9 +127,19 @@ INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C5FD4);
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C6118);
 #endif
 
-#if FW_VERSION < 151
-INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C37C4);
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/paf_11BFC0", _ZN14Class_001318A0D1Ev);
+#endif
 
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C37C4);
+#endif
+
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/paf_11BFC0", _ZN14Class_001318A0D0Ev);
+#endif
+
+#if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C38F4);
 #endif
 
@@ -145,6 +158,8 @@ INCLUDE_RODATA("nonmatchings/paf_11BFC0", D_0019D310);
 INCLUDE_RODATA("nonmatchings/paf_11BFC0", D_0019D328);
 
 #if FW_VERSION == 100
+__asm__(".globl _ZTV14Class_0019D328\n_ZTV14Class_0019D328 = D_0019D328 - 8\n");
+
 INCLUDE_RODATA("nonmatchings/paf_11BFC0", D_001317F0);
 
 INCLUDE_RODATA("nonmatchings/paf_11BFC0", D_00131834);

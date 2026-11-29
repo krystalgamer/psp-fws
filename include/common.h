@@ -2,15 +2,22 @@
 #define COMMON_H
 
 #if defined(INCLUDE_ASM_FUNCTION_SECTIONS) && !defined(M2CTX) && !defined(PERMUTER)
-/* per-function sections, for a unit built with -ffunction-sections */
+/* a unit built with -ffunction-sections: an asm function stays in the section of the function
+   before it (cc1plus starts .text.NAME for each C function), which keeps the original order and
+   lets neighbouring asm functions branch into each other */
 #define INCLUDE_ASM(FOLDER, NAME) \
     __asm__( \
-        ".section .text." #NAME ",\"ax\",@progbits\n" \
         "    .set noat\n" \
         "    .set noreorder\n" \
         "    .include \"" FOLDER "/" #NAME ".s\"\n" \
         "    .set reorder\n" \
         "    .set at\n" \
+    )
+#define INCLUDE_RODATA(FOLDER, NAME) \
+    __asm__( \
+        ".pushsection .rodata\n" \
+        "    .include \"" FOLDER "/" #NAME ".s\"\n" \
+        ".popsection" \
     )
 #endif
 #include "include_asm.h"

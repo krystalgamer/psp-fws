@@ -439,23 +439,11 @@ INCLUDE_RODATA("nonmatchings/premo_plugin_011B50", D_0002A9D8);
 
 INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_00013FE0);
 
-#if FW_VERSION >= 310
 INCLUDE_ASM("nonmatchings/premo_plugin_011B50", _ZN14Class_00023DA0D2Ev);
-#else
-INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_000141F0);
-#endif
 
-#if FW_VERSION >= 310
 INCLUDE_ASM("nonmatchings/premo_plugin_011B50", _ZN14Class_00023DA0D1Ev);
-#else
-INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_00014248);
-#endif
 
-#if FW_VERSION >= 310
 INCLUDE_ASM("nonmatchings/premo_plugin_011B50", _ZN14Class_00023DA0D0Ev);
-#else
-INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_000142A0);
-#endif
 
 #if FW_VERSION >= 350 && FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_00014300);

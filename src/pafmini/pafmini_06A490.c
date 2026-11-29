@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "pafmini_decls.h"
 
@@ -134,15 +136,7 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006A8CC);
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006AA1C);
 #endif
 
-void func_0006AA5C(M2C_UNK **arg0) {
-    *arg0 = &D_000D9490;
-    _ZN3paf8PhWidgetD2Ev((s32) arg0);
-}
-
-void func_0006AA84(M2C_UNK **arg0) {
-    *arg0 = &D_000D9490;
-    _ZN3paf8PhWidgetD2Ev((s32) arg0);
-    operator delete((void *) (arg0));
+Class_000D9490::~Class_000D9490() {
 }
 
 s32 func_0006AABC(s32 arg0, s32 arg1) {
@@ -179,6 +173,8 @@ s32 func_0006AED4(void* arg0, void* arg1) {
 INCLUDE_RODATA("nonmatchings/pafmini_06A490", D_000D947C);
 
 INCLUDE_RODATA("nonmatchings/pafmini_06A490", D_000D9490);
+
+__asm__(".globl _ZTV14Class_000D9490\n_ZTV14Class_000D9490 = D_000D9490 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/pafmini_06A490", D_000D9560);
 

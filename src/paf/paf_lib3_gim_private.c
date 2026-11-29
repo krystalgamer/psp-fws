@@ -3,11 +3,9 @@
 /* SDK gim_private.o (cc1 1.5.1), after psp-compiler-ground decomp_src/umdt/graphics_model/gim_private.c */
 #include "common.h"
 
-#if FW_VERSION == 270 || FW_VERSION == 271 || FW_VERSION == 280
+#if FW_VERSION >= 270 && FW_VERSION < 282
 /* SDK gim_picture library: devkit 0.6.0's src/gim_picture/gim_private.c, preprocessed (macros expanded) */
 #include "paf_gim_private.h"
-
-
 
 int func_0015D9E8( SceGimChunk *chunk, int type )
 {

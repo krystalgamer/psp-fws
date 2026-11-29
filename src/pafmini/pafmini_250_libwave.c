@@ -75,10 +75,6 @@ static void func_000CA3E0(int ch, void *dst);
 static void func_000FA11C(int ch, short *out, short *src);
 static int func_000E6B38(unsigned int args, void *argp);
 
-
-
-
-
 static __inline__ void wclr_i(void *dst, unsigned int n)
 {
 	char *p = dst;
@@ -139,11 +135,6 @@ int sceKernelDeleteThread(int thid);
 
 
 extern const signed char D_000F907C[2][5];
-
-
-
-
-
 
 int sceWaveSetVoice(unsigned int ch, void *data, int size, int flags)
 {
@@ -746,5 +737,4 @@ INCLUDE_ASM("nonmatchings/pafmini_250_libwave", sceRegGetKeys);
 INCLUDE_ASM("nonmatchings/pafmini_250_libwave", sceRegRemoveCategory);
 
 INCLUDE_ASM("nonmatchings/pafmini_250_libwave", sceRegRemoveKey);
-
 #endif

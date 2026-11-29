@@ -3,14 +3,9 @@
 /* SDK gmo_private.o (cc1 1.6.1), after psp-compiler-ground decomp_src/umdt/graphics_model/gmo_private.c */
 #include "common.h"
 
-#if FW_VERSION == 270 || FW_VERSION == 271
+#if FW_VERSION >= 270 && FW_VERSION < 280
 /* SDK gmo_model library: devkit 0.6.0's src/gmo_model/gmo_private.c, preprocessed (macros expanded) */
 #include "paf_gmo_private.h"
-
-
-
-
-
 
 int func_00159454( SceGmoChunk *chunk, int type )
 {

@@ -159,7 +159,7 @@ def main():
             if g["kind"] != "pair" or g["vptr"] not in cls_of:
                 continue
             cls = cls_of[g["vptr"]]
-            if not any(f"{cls}::~{cls}()" in e.text for lst in comp.values() for _, e in lst):
+            if not any(re.search(rf"^{cls}::~{cls}\(\) \{{", e.text, re.M) for lst in comp.values() for _, e in lst):
                 reasons["dtor not C++ (no vtable alias)"] += 1
                 continue
             names = [x for _, x in g["funcs"]]
@@ -222,7 +222,11 @@ def main():
                     base_renames.append((v, base, bg))
             plans.append((v, cls, g, where, nt))
     ex = set(a.exclude.split(",")) - {""}
-    plans = [p for p in plans if p[1] not in ex]
+    # two pairs storing one vptr with one signature in a version can't both be its constructor
+    sigs = Counter((v, cls, nt[1] if nt else "v") for v, cls, g, _, nt in plans)
+    dup = {cls for (v, cls, _), k in sigs.items() if k > 1}
+    reasons["one class, two ctors with one signature"] += sum(1 for p in plans if p[1] in dup)
+    plans = [p for p in plans if p[1] not in ex and p[1] not in dup]
     base_renames = [b for b in base_renames if any(p[0] == b[0] for p in plans)]
     print(f"{mod}: {len(plans)} ctor pairs to convert; " + ", ".join(f"{k} {c}" for k, c in sorted(reasons.items())))
     if a.v:
@@ -244,7 +248,7 @@ def main():
                 keepcfg[q] = q.read_text()
         st, ft = sa.read_text(), (fs.read_text() if fs.exists() else "")
         for (addr, old), mn in zip(funcs, new):
-            st = re.sub(rf"^{old}\s*=.*\n", "", st, flags=re.M)
+            st = re.sub(rf"^(?:{old}|{mn})\s*=.*\n", "", st, flags=re.M)  # renamed once already (as a base)
             ft = re.sub(rf"^{old}\s*=.*\n", "", ft, flags=re.M)
             st = st.rstrip("\n") + f"\n{mn} = 0x{addr:08X}; // type:func\n"
         sa.write_text(st)

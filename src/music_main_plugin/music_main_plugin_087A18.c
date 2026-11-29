@@ -112,14 +112,7 @@ s32 func_00087FDC(struct Unk_func_00087FDC_0 *arg0) {
     return arg0->unk20;
 }
 
-void func_00087FE4(M2C_UNK **arg0) {
-    func_00088650();
-    *arg0 = &D_000A2180;
-}
-
-void func_00088014(M2C_UNK **arg0) {
-    func_00088650();
-    *arg0 = &D_000A2180;
+Class_00097DF8::Class_00097DF8() {
 }
 
 Class_00097DF8::~Class_00097DF8() {
@@ -204,9 +197,9 @@ s32 func_00088648(s32 arg0) {
     return arg0 + 0x19;
 }
 
-INCLUDE_ASM("nonmatchings/music_main_plugin_087A18", func_00088650);
+INCLUDE_ASM("nonmatchings/music_main_plugin_087A18", _ZN14Class_00097E48C2Ev);
 
-void func_00088680(s32 **arg0, s32 arg1, s32 arg2) {
+void _ZN14Class_00097E48C1Ev(s32 **arg0, s32 arg1, s32 arg2) {
     _ZN14Class_000A2078C2Eii((Unk_func_00086B4C_0*) arg0, arg1, arg2);
     *arg0 = &D_000A21D0;
 }
@@ -231,14 +224,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_087A18", func_0008883C);
 Class_000A2208::~Class_000A2208() {
 }
 
-void func_000888FC(M2C_UNK **arg0) {
-    func_0008BA14();
-    *arg0 = &D_000A21F8;
-}
-
-void func_0008892C(M2C_UNK **arg0) {
-    func_0008BA14();
-    *arg0 = &D_000A21F8;
+Class_000A21F8::Class_000A21F8() {
 }
 
 Class_000A21F8::~Class_000A21F8() {
@@ -289,14 +275,7 @@ s32 func_00088E18(struct Unk_func_00088E18_0 *arg0) {
     return arg0->unk2C;
 }
 
-void func_00088E20(M2C_UNK **arg0) {
-    func_00088650();
-    *arg0 = &D_000A2230;
-}
-
-void func_00088E50(M2C_UNK **arg0) {
-    func_00088650();
-    *arg0 = &D_000A2230;
+Class_00097E80::Class_00097E80() {
 }
 
 Class_00097E80::~Class_00097E80() {
@@ -445,14 +424,7 @@ s32 func_0008990C(struct Unk_func_0008990C_0 *arg0) {
     return arg0->unk2C;
 }
 
-void func_00089914(M2C_UNK **arg0) {
-    func_00088650();
-    *arg0 = &D_000A22F8;
-}
-
-void func_00089944(M2C_UNK **arg0) {
-    func_00088650();
-    *arg0 = &D_000A22F8;
+Class_00097F48::Class_00097F48() {
 }
 #endif
 

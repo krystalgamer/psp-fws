@@ -233,15 +233,12 @@ extern const float D_000DCCF0;
 void func_000E37D8(float power);
 void sceGuTexScale(float u, float v);
 
-
 static __inline__ void send_commandi_stall(int cmd, int argument)
 {
 	send_commandi(cmd, argument);
 	if (!n_bbox && !__aw_list_mode)
 		sceGeListUpdateStallAddr(queid[0], pList->current);
 }
-
-
 
 void sceGuCallMode(int mode);
 
@@ -278,8 +275,6 @@ void sceGuDrawArray(int prim, int vtype, int count, const void *indices, const v
 void sceGuDrawBezier(int vtype, int ucount, int vcount, const void *indices, const void *vertices);
 
 void sceGuDrawSpline(int vtype, int ucount, int vcount, int uedge, int vedge, const void *indices, const void *vertices);
-
-
 
 typedef struct __attribute__((packed)) {
 	unsigned short u, v;
@@ -1074,5 +1069,4 @@ void *sceGuSetCallback(int signal, void (*callback)(int))
 	}
 	return old;
 }
-
 #endif

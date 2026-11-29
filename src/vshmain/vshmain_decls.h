@@ -7,6 +7,7 @@
 #ifdef __cplusplus
 #include "paf.h"
 #include "vsh.h"
+#pragma interface
 extern "C" {
 #endif
 
@@ -71,6 +72,14 @@ public:
     void * Instance();
 };
 }
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0002B928 is data (vptr = label - 8 + 8) */
+class Class_0002B928 {
+public:
+    virtual ~Class_0002B928();
+};
 #endif
 
 struct D_00030398_s {
@@ -416,6 +425,7 @@ struct Unk_vt_func_0002129C_temp_v0 {
 typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
+typedef struct Class_0002B928 Class_0002B928;
 typedef struct FixedAlloc FixedAlloc;
 typedef struct Framework Framework;
 typedef struct MessageDialog MessageDialog;
@@ -423,6 +433,9 @@ typedef struct PageManager PageManager;
 typedef struct PhHandler PhHandler;
 typedef struct PhList PhList;
 typedef struct PhXmBar PhXmBar;
+struct Class_0002B928 {
+    void *vptr;
+};
 struct FixedAlloc {
     void *vptr;
 };
@@ -757,6 +770,8 @@ extern M2C_UNK func_00025388;
 s32 Job_isCanceled(M2C_UNK);
 M2C_UNK PhiPostSystemEvent(M2C_UNK, s32, s32);
 void _ZN11PageManager5ClearEv(struct Unk_vsh_7ADF6A69_0 *arg0);
+void _ZN14Class_0002B928D0Ev(M2C_UNK **arg0);
+void _ZN14Class_0002B928D1Ev(M2C_UNK **arg0);
 M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(s32, M2C_UNK *);
 M2C_UNK _ZN3paf7PhXmBar6RedrawEii(s32, s32, M2C_UNK, s32);
 void _ZN3vsh10FixedAlloc6UnlockEPKc(struct Unk_vsh_6286E89D_0 *arg0);

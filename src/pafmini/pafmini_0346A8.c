@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "pafmini_decls.h"
 
@@ -5150,6 +5152,8 @@ INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_001056E0);
 #if FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D8678);
 
+__asm__(".globl _ZTV14Class_000D8678\n_ZTV14Class_000D8678 = D_000D8678 - 8\n");
+
 void func_0007610C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
@@ -5201,15 +5205,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000763DC);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf11PhLabelTextC1EPNS_8PhWidgetEPNS_8PhAppearE);
 #endif
 
-void func_0005C768(M2C_UNK **arg0) {
-    *arg0 = &D_000D8678;
-    _ZN3paf8PhWidgetD2Ev((s32) arg0);
-}
-
-void func_0005C790(M2C_UNK **arg0) {
-    *arg0 = &D_000D8678;
-    _ZN3paf8PhWidgetD2Ev((s32) arg0);
-    operator delete((void *) (arg0));
+Class_000D8678::~Class_000D8678() {
 }
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -5284,15 +5280,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0007656C);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf11PhLabelTextC1EPNS_8PhWidgetEPNS_8PhAppearE);
 
-void func_0007677C(s32 **arg0) {
-    *arg0 = &D_001057D8;
-    _ZN3paf8PhWidgetD2Ev((s32) arg0);
-}
-
-void func_000767A4(s32 **arg0) {
-    *arg0 = &D_001057D8;
-    _ZN3paf8PhWidgetD2Ev((s32) arg0);
-    operator delete((void *) (arg0));
+Class_001057D8::~Class_001057D8() {
 }
 #endif
 
@@ -5381,8 +5369,12 @@ INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D8660);
 
 #if FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_001057D8);
+
+__asm__(".globl _ZTV14Class_001057D8\n_ZTV14Class_001057D8 = D_001057D8 - 8\n");
 #else
 INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D8678);
+
+__asm__(".globl _ZTV14Class_000D8678\n_ZTV14Class_000D8678 = D_000D8678 - 8\n");
 #endif
 
 INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D874C);
@@ -5919,15 +5911,7 @@ void func_0006158C(struct Unk_func_0006158C_0 *arg0, s32 arg1, s32 arg2) {
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf7PhMiconC1EPNS_8PhWidgetEPNS_8PhAppearE);
 
-void func_000616AC(M2C_UNK **arg0) {
-    *arg0 = &D_000D8990;
-    _ZN3paf8PhWidgetD2Ev((s32) arg0);
-}
-
-void func_000616D4(M2C_UNK **arg0) {
-    *arg0 = &D_000D8990;
-    _ZN3paf8PhWidgetD2Ev((s32) arg0);
-    operator delete((void *) (arg0));
+Class_000D8990::~Class_000D8990() {
 }
 
 void _ZN3paf7PhMicon8SetMovieERKNS_10MiconRCPtrINS_13MovieResourceEEE(struct Unk_scePaf_95708BC0_0 *arg0) {
@@ -6082,6 +6066,8 @@ INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D8980);
 #endif
 
 INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D8990);
+
+__asm__(".globl _ZTV14Class_000D8990\n_ZTV14Class_000D8990 = D_000D8990 - 8\n");
 
 #if FW_VERSION == 250
 INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D6F38);
