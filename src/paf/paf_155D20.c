@@ -22,7 +22,7 @@ INCLUDE_ASM("nonmatchings/paf_155D20", func_0015615C);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_001562A4);
 
-#if FW_VERSION == 151 || FW_VERSION == 200 || FW_VERSION >= 250
+#if FW_VERSION == 151 || FW_VERSION == 200 || FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/paf_155D20", func_001563B8);
 
 void func_001564A0(struct Unk_func_001564A0_0 *arg0) {
@@ -174,12 +174,6 @@ INCLUDE_RODATA("nonmatchings/paf_155D20", D_0019BF20);
 INCLUDE_RODATA("nonmatchings/paf_155D20", D_0019BF3C);
 #endif
 
-#if FW_VERSION == 250
-INCLUDE_RODATA("nonmatchings/paf_155D20", D_0019A3E0);
-
-INCLUDE_RODATA("nonmatchings/paf_155D20", D_0019A3FC);
-#endif
-
 #if FW_VERSION == 200
 INCLUDE_RODATA("nonmatchings/paf_155D20", D_001959E0);
 
@@ -198,7 +192,7 @@ INCLUDE_RODATA("nonmatchings/paf_155D20", D_001A1FF0);
 INCLUDE_RODATA("nonmatchings/paf_155D20", D_001A200C);
 #endif
 
-#if FW_VERSION == 151 || FW_VERSION == 200 || FW_VERSION >= 250
+#if FW_VERSION == 151 || FW_VERSION == 200 || FW_VERSION >= 260
 INCLUDE_RODATA("nonmatchings/paf_155D20", D_001A2030);
 #endif
 
@@ -218,10 +212,6 @@ INCLUDE_RODATA("nonmatchings/paf_155D20", D_0019FAF0);
 INCLUDE_RODATA("nonmatchings/paf_155D20", D_0019BF70);
 #endif
 
-#if FW_VERSION == 250
-INCLUDE_RODATA("nonmatchings/paf_155D20", D_0019A430);
-#endif
-
 #if FW_VERSION == 200
 INCLUDE_RODATA("nonmatchings/paf_155D20", D_00195A30);
 #endif
@@ -234,7 +224,7 @@ INCLUDE_RODATA("nonmatchings/paf_155D20", D_00122140);
 INCLUDE_RODATA("nonmatchings/paf_155D20", D_001A2040);
 #endif
 
-#if FW_VERSION == 151 || FW_VERSION == 200 || FW_VERSION >= 250
+#if FW_VERSION == 151 || FW_VERSION == 200 || FW_VERSION >= 260
 INCLUDE_RODATA("nonmatchings/paf_155D20", D_001A209C);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_00157950);
@@ -374,7 +364,7 @@ INCLUDE_ASM("nonmatchings/paf_155D20", func_00158AB8);
 INCLUDE_ASM("nonmatchings/paf_155D20", func_00158AC8);
 #endif
 
-#if FW_VERSION == 151 || FW_VERSION == 200 || (FW_VERSION >= 250 && FW_VERSION < 282)
+#if FW_VERSION == 151 || FW_VERSION == 200 || (FW_VERSION >= 260 && FW_VERSION < 282)
 INCLUDE_ASM("nonmatchings/paf_155D20", sceGmoMotionSetFrameRepeat);
 #endif
 
@@ -393,7 +383,7 @@ void sceGmoMotionSetFrameRepeat(struct Unk_func_00158ADC_0 *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 151 || FW_VERSION == 200 || FW_VERSION >= 250
+#if FW_VERSION == 151 || FW_VERSION == 200 || FW_VERSION >= 260
 s32 func_00158B08(struct Unk_func_00158B08_0 *arg0) {
     s32 var_v0;
 
@@ -459,10 +449,6 @@ INCLUDE_RODATA("nonmatchings/paf_155D20", D_0019FBAC);
 INCLUDE_RODATA("nonmatchings/paf_155D20", D_0019C02C);
 #endif
 
-#if FW_VERSION == 250
-INCLUDE_RODATA("nonmatchings/paf_155D20", D_0019A4EC);
-#endif
-
 #if FW_VERSION == 200
 INCLUDE_RODATA("nonmatchings/paf_155D20", D_00195AEC);
 #endif
@@ -471,13 +457,13 @@ INCLUDE_RODATA("nonmatchings/paf_155D20", D_00195AEC);
 INCLUDE_RODATA("nonmatchings/paf_155D20", D_001221FC);
 #endif
 
-#if FW_VERSION == 151 || FW_VERSION == 200 || FW_VERSION >= 250
+#if FW_VERSION == 151 || FW_VERSION == 200 || FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/paf_155D20", func_00159390);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015941C);
 #endif
 
-#if FW_VERSION == 200 || FW_VERSION >= 250
+#if FW_VERSION == 200 || FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/paf_155D20", func_00159454);
 #endif
 
@@ -507,7 +493,7 @@ s32 func_00159454(void *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 151 || FW_VERSION == 200 || FW_VERSION >= 250
+#if FW_VERSION == 151 || FW_VERSION == 200 || FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/paf_155D20", func_001594B8);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015952C);
@@ -525,7 +511,7 @@ INCLUDE_ASM("nonmatchings/paf_155D20", func_001596BC);
 INCLUDE_RODATA("nonmatchings/paf_155D20", D_001A20FC);
 #endif
 
-#if FW_VERSION == 151 || FW_VERSION == 200 || FW_VERSION >= 250
+#if FW_VERSION == 151 || FW_VERSION == 200 || FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015977C);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_00159818);
@@ -646,7 +632,7 @@ INCLUDE_ASM("nonmatchings/paf_155D20", func_0015A8AC);
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015AB20);
 #endif
 
-#if FW_VERSION == 200 || (FW_VERSION >= 250 && FW_VERSION < 282)
+#if FW_VERSION == 200 || (FW_VERSION >= 260 && FW_VERSION < 282)
 INCLUDE_ASM("nonmatchings/paf_155D20", func_001025B0);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureSetImageCrop);
@@ -726,17 +712,17 @@ s32 func_0015ACE4(struct Unk_func_0015ACE4_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION == 151 || FW_VERSION == 200 || FW_VERSION >= 250
+#if FW_VERSION == 151 || FW_VERSION == 200 || FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015ACF8);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015AD70);
 #endif
 
-#if FW_VERSION == 151 || FW_VERSION == 200 || (FW_VERSION >= 250 && FW_VERSION < 282)
+#if FW_VERSION == 151 || FW_VERSION == 200 || (FW_VERSION >= 260 && FW_VERSION < 282)
 INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureSetImagePixels);
 #endif
 
-#if FW_VERSION == 200 || (FW_VERSION >= 250 && FW_VERSION < 282)
+#if FW_VERSION == 200 || (FW_VERSION >= 260 && FW_VERSION < 282)
 INCLUDE_ASM("nonmatchings/paf_155D20", func_001027CC);
 #endif
 
@@ -744,7 +730,7 @@ INCLUDE_ASM("nonmatchings/paf_155D20", func_001027CC);
 INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureSetPalettePixels);
 #endif
 
-#if FW_VERSION == 151 || FW_VERSION == 200 || (FW_VERSION >= 250 && FW_VERSION < 282)
+#if FW_VERSION == 151 || FW_VERSION == 200 || (FW_VERSION >= 260 && FW_VERSION < 282)
 INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureReallocImage);
 #endif
 
@@ -756,7 +742,7 @@ INCLUDE_ASM("nonmatchings/paf_155D20", func_0015AE60);
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015AED8);
 #endif
 
-#if FW_VERSION == 151 || FW_VERSION == 200 || FW_VERSION >= 250
+#if FW_VERSION == 151 || FW_VERSION == 200 || FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015B154);
 
 s32 func_0015B334(s32 arg0) {
@@ -772,7 +758,7 @@ s32 func_0015B334(s32 arg0) {
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015B350);
 #endif
 
-#if FW_VERSION == 200 || (FW_VERSION >= 250 && FW_VERSION < 282)
+#if FW_VERSION == 200 || (FW_VERSION >= 260 && FW_VERSION < 282)
 INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureGetFrameLoop);
 #endif
 
@@ -788,13 +774,13 @@ s32 func_0015B368(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 151 || FW_VERSION == 200 || FW_VERSION >= 250
+#if FW_VERSION == 151 || FW_VERSION == 200 || FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015B374);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015B384);
 #endif
 
-#if FW_VERSION == 200 || (FW_VERSION >= 250 && FW_VERSION < 282)
+#if FW_VERSION == 200 || (FW_VERSION >= 260 && FW_VERSION < 282)
 INCLUDE_ASM("nonmatchings/paf_155D20", func_00102D04);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_00102D34);
@@ -814,13 +800,13 @@ s32 func_0015B3C8(struct Unk_func_0015B3C8_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION == 151 || FW_VERSION == 200 || FW_VERSION >= 250
+#if FW_VERSION == 151 || FW_VERSION == 200 || FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015B3E8);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015B3F8);
 #endif
 
-#if FW_VERSION == 200 || (FW_VERSION >= 250 && FW_VERSION < 282)
+#if FW_VERSION == 200 || (FW_VERSION >= 260 && FW_VERSION < 282)
 INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureSetImageFrame);
 #endif
 
@@ -840,7 +826,7 @@ void sceGimPictureSetImageFrame(struct Unk_func_0015B40C_0 *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 200 || (FW_VERSION >= 250 && FW_VERSION < 282)
+#if FW_VERSION == 200 || (FW_VERSION >= 260 && FW_VERSION < 282)
 INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureGetImageFrame);
 #endif
 
@@ -868,7 +854,7 @@ s32 sceGimPictureGetImageFrame(struct Unk_func_0015B41C_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION == 200 || (FW_VERSION >= 250 && FW_VERSION < 282)
+#if FW_VERSION == 200 || (FW_VERSION >= 260 && FW_VERSION < 282)
 INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureSetImageFrame2);
 #endif
 
@@ -888,7 +874,7 @@ void sceGimPictureSetImageFrame2(struct Unk_func_0015B430_0 *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 200 || (FW_VERSION >= 250 && FW_VERSION < 282)
+#if FW_VERSION == 200 || (FW_VERSION >= 260 && FW_VERSION < 282)
 INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureGetImageFrame2);
 #endif
 
@@ -916,7 +902,7 @@ s32 sceGimPictureGetImageFrame2(struct Unk_func_0015B440_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION == 200 || (FW_VERSION >= 250 && FW_VERSION < 282)
+#if FW_VERSION == 200 || (FW_VERSION >= 260 && FW_VERSION < 282)
 INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureSetPaletteFrame);
 #endif
 
@@ -936,7 +922,7 @@ void sceGimPictureSetPaletteFrame(struct Unk_func_0015B454_0 *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 200 || (FW_VERSION >= 250 && FW_VERSION < 282)
+#if FW_VERSION == 200 || (FW_VERSION >= 260 && FW_VERSION < 282)
 INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureGetPaletteFrame);
 #endif
 
@@ -964,7 +950,7 @@ s32 sceGimPictureGetPaletteFrame(struct Unk_func_0015B464_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION == 200 || (FW_VERSION >= 250 && FW_VERSION < 282)
+#if FW_VERSION == 200 || (FW_VERSION >= 260 && FW_VERSION < 282)
 INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureSetPaletteFrame2);
 #endif
 
@@ -984,7 +970,7 @@ void sceGimPictureSetPaletteFrame2(struct Unk_func_0015B478_0 *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 200 || (FW_VERSION >= 250 && FW_VERSION < 282)
+#if FW_VERSION == 200 || (FW_VERSION >= 260 && FW_VERSION < 282)
 INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureGetPaletteFrame2);
 #endif
 
@@ -1012,13 +998,13 @@ s32 sceGimPictureGetPaletteFrame2(struct Unk_func_0015B488_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION == 151 || FW_VERSION == 200 || FW_VERSION >= 250
+#if FW_VERSION == 151 || FW_VERSION == 200 || FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015B49C);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015B4AC);
 #endif
 
-#if FW_VERSION == 200 || (FW_VERSION >= 250 && FW_VERSION < 282)
+#if FW_VERSION == 200 || (FW_VERSION >= 260 && FW_VERSION < 282)
 INCLUDE_ASM("nonmatchings/paf_155D20", func_00102E2C);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_00102E40);
