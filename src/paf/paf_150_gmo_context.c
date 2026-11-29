@@ -48,21 +48,6 @@ void sceGmoContextDefaultTexOffs( const rect *offs );
 void sceGmoContextDefaultTexCrop( const rect *crop );
 void sceGmoContextDefaultTexTrim( const rect *trim );
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 void func_001596BC()
 {
  SceGmoContext *c = &D_001D77B0 ;
@@ -278,5 +263,4 @@ void func_00159EA8()
 }
 
 INCLUDE_ASM("nonmatchings/paf_150_gmo_context", func_00159F98);
-
 #endif

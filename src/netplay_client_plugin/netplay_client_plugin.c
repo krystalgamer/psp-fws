@@ -966,7 +966,7 @@ void func_00002530(void) {
 #if FW_VERSION >= 201 && FW_VERSION < 260
 void func_00002530(void) {
     void *sp0;
-    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, _ZN3vsh14GetString_BackE6Locale(-1));
+    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, ((s32) vsh::GetString_Back((Locale) (-1))));
     func_00003E08(&sp0);
     func_00005150((s32) &D_0000E8CC);
 }
@@ -1027,10 +1027,10 @@ INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00001824);
 #if FW_VERSION == 100
 void func_00001824(s32 arg0) {
     void *sp0;
-    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, _ZN3vsh14GetString_BackE6Locale(-1));
+    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, ((s32) vsh::GetString_Back((Locale) (-1))));
     func_00003E08(&sp0);
     vsh::ShowButtonNavigation_Enter((bool) 1);
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10001, &func_000023B0, 0);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_000023B0), (void*) (0));
 }
 #endif
 
@@ -1076,7 +1076,7 @@ void func_00001B7C(s32 arg0) {
     D_00006F3C = 0;
     D_00006F38 = 0;
     vsh::BusyIcon_Inc();
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10001, &func_00001210, 0);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_00001210), (void*) (0));
 }
 #endif
 
@@ -1294,7 +1294,7 @@ void func_0000209C(s32 arg0) {
     _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, scePaf_BB3CBD19(((s32) paf::View::Find((char const*) (&D_0000E140))), &D_0000E158, -1));
     func_00003E08(&sp0);
     vsh::ShowButtonNavigation_Enter((bool) 0);
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10001, &func_000012BC, 0);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_000012BC), (void*) (0));
     Job_Start(0, &func_00002528, arg0, -1, -1, &func_000015D4);
 }
 #endif
@@ -1384,7 +1384,7 @@ void func_000024C8(s32 arg0) {
     void **temp_v0;
     void **temp_v0_2;
 
-    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp10, _ZN3vsh14GetString_BackE6Locale(-1));
+    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp10, ((s32) vsh::GetString_Back((Locale) (-1))));
     func_00003E08((s32) &sp10);
     vsh::ShowButtonNavigation_Enter((bool) 1);
     temp_v0 = ((void **) ((paf::View *) (D_0000E900))->paf::View::FindWidget((char const*) (&D_00006718)));
@@ -1394,7 +1394,7 @@ void func_000024C8(s32 arg0) {
     if (temp_v0_2 != NULL) {
         M2C_FIELD(*temp_v0_2, M2C_UNK (**)(void **, s32 *, M2C_UNK), 0xB0)(temp_v0_2, &sp10, 0);
     }
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10001, &func_00001374, 0);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_00001374), (void*) (0));
     func_00003E08((s32) &sp10);
 }
 #endif
@@ -1404,7 +1404,7 @@ void func_000024C8(s32 arg0) {
     M2C_UNK sp10;
     void **temp_v0;
 
-    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp10, _ZN3vsh14GetString_BackE6Locale(-1));
+    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp10, ((s32) vsh::GetString_Back((Locale) (-1))));
     func_00003E08((s32) &sp10);
     vsh::ShowButtonNavigation_Enter((bool) 1);
     _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(&sp10, scePaf_BB3CBD19(D_0000E900, &D_00006730, -1), 0, 0, 0, 0, 0, 0, 0, 0, 0);
@@ -1412,7 +1412,7 @@ void func_000024C8(s32 arg0) {
     if (temp_v0 != NULL) {
         M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK *, M2C_UNK), 0xB0)(temp_v0, &sp10, 0);
     }
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10001, &func_00001374, 0);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_00001374), (void*) (0));
     func_00003E08((s32) &sp10);
 }
 #endif

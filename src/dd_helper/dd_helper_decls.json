@@ -19,7 +19,6 @@
   "_ZN14Class_0002C078D2Ev": "void _ZN14Class_0002C078D2Ev(M2C_UNK **arg0);",
   "_ZN3paf4View12SetInterfaceEiPv": "M2C_UNK _ZN3paf4View12SetInterfaceEiPv(s32, M2C_UNK, M2C_UNK *);",
   "_ZN3paf4View15SetEventHandlerEPKNS_18EventFunctionEntryE": "M2C_UNK _ZN3paf4View15SetEventHandlerEPKNS_18EventFunctionEntryE(s32, M2C_UNK *);",
-  "_ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_": "M2C_UNK _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(s32, M2C_UNK, M2C_UNK *, M2C_UNK);",
   "_ZN3vsh30SetButtonNavigationString_BackEPKw": "M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);",
   "_ZN3vsh31SetButtonNavigationString_EnterEPKw": "M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);",
   "func_00000000": "M2C_UNK func_00000000();",
@@ -487,7 +486,7 @@
   "vshMgVideoInit": "M2C_UNK vshMgVideoInit();"
  },
  "types": {
-  "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int BusyIcon_Dec();\n    int BusyIcon_Inc();\n    int GetString_Back();\n    int GetString_Enter();\n}\n}\nnamespace paf {\nclass PhMenuList {\npublic:\n    int SetSelected(int);\n    static int WidgetType();\n};\n}\n#endif",
+  "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int BusyIcon_Dec();\n    int BusyIcon_Inc();\n    int GetString_Back();\n    int GetString_Enter();\n}\n}\nnamespace paf {\nclass PhMenuList {\npublic:\n    int SetSelected(int);\n    static int WidgetType();\n};\n}\nnamespace paf {\nclass PhHandler {\npublic:\n    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);\n};\n}\n#endif",
   "Class_0000AAB8": "#ifdef __cplusplus\n/* vtable _ZTV14Class_0000AAB8 is data (vptr = label - 8 + 8) */\nclass Class_0000AAB8 {\npublic:\n    s32 unk4;\n    s32 unk8;\n    Class_0000AAB8(s32 arg1, s32 arg2);\n    virtual ~Class_0000AAB8();\n};\n#endif",
   "Class_0000B538": "#ifdef __cplusplus\n/* vtable _ZTV14Class_0000B538 is data (vptr = label - 8 + 8) */\nclass Class_0000B538 {\npublic:\n    s32 unk4;\n    s32 unk8;\n    s32 unkC;\n    u8 pad10[0x8];\n    s32 unk18;\n    virtual ~Class_0000B538();\n};\n#endif",
   "Class_0002C078": "#ifdef __cplusplus\n/* vtable _ZTV14Class_0002C078 is data (vptr = label - 8 + 8) */\nclass Class_0002C078 {\npublic:\n    virtual ~Class_0002C078();\n};\n#endif",

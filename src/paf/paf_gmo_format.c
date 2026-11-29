@@ -11,11 +11,7 @@ _Bool sceGmoModelCheckFileHeader( const void *buf, int size );
 int sceGmoModelGetChunkCount( const void *buf, int size );
 SceGmoChunk *sceGmoModelGetChunk( const void *buf, int size, int index );
 
-
-
-
 INCLUDE_ASM("nonmatchings/paf_gmo_format", func_00159390);
 
 INCLUDE_ASM("nonmatchings/paf_gmo_format", func_0015941C);
-
 #endif

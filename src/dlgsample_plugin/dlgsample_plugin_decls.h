@@ -16,6 +16,12 @@ namespace vsh {
     int ShowButtonNavigation_Back(bool);
 }
 }
+enum Locale {};
+extern "C++" {
+namespace vsh {
+    int GetString_Back(Locale);
+}
+}
 #endif
 
 typedef void (*func_ptr)(void);
@@ -39,7 +45,6 @@ extern void __register_frame_info(const void *begin, void *object) __attribute__
 
 s32 _ZN3paf4View12SetInterfaceEiPv(s32 view, s32 id, void *iface);
 s32 _ZN3paf4View15SetEventHandlerEPKNS_18EventFunctionEntryE(s32 view, const void *entries);
-s32 _ZN3vsh14GetString_BackE6Locale(M2C_UNK);
 M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
 M2C_UNK func_00000000(...);
 void func_00000024(void);

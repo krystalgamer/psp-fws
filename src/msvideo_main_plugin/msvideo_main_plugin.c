@@ -993,9 +993,26 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_00004D20);
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin", _ZN14Class_000AF080D2Ev);
 
+#if FW_VERSION >= 301
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin", _ZN14Class_000AF080D1Ev);
+#else
+void _ZN14Class_000AF080D1Ev(M2C_UNK **arg0) {
+    *arg0 = &D_000AF080;
+    func_0000BF00((s32) ((u8 *) arg0 + 0x20));
+    _ZN14Class_000AE948D2Ev((s32) arg0);
+}
+#endif
 
+#if FW_VERSION >= 301
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin", _ZN14Class_000AF080D0Ev);
+#else
+void _ZN14Class_000AF080D0Ev(M2C_UNK **arg0) {
+    *arg0 = &D_000AF080;
+    func_0000BF00((s32) ((u8 *) arg0 + 0x20));
+    _ZN14Class_000AE948D2Ev((s32) arg0);
+    _ZdlPv(arg0);
+}
+#endif
 
 s32 func_00004E78(struct Unk_func_00004E78_0 *arg0) {
     return arg0->unk2C;

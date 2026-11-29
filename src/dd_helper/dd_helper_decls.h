@@ -27,6 +27,12 @@ public:
     static int WidgetType();
 };
 }
+namespace paf {
+class PhHandler {
+public:
+    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
+};
+}
 #endif
 
 #ifdef __cplusplus
@@ -222,6 +228,7 @@ struct Unk_func_00008478_0 {
 typedef struct Class_0000AAB8 Class_0000AAB8;
 typedef struct Class_0000B538 Class_0000B538;
 typedef struct Class_0002C078 Class_0002C078;
+typedef struct PhHandler PhHandler;
 typedef struct PhMenuList PhMenuList;
 struct Class_0000AAB8 {
     void *vptr;
@@ -237,6 +244,9 @@ struct Class_0000B538 {
     s32 unk18;
 };
 struct Class_0002C078 {
+    void *vptr;
+};
+struct PhHandler {
     void *vptr;
 };
 struct PhMenuList {
@@ -325,7 +335,6 @@ void _ZN14Class_0002C078D1Ev(M2C_UNK **arg0);
 void _ZN14Class_0002C078D2Ev(M2C_UNK **arg0);
 M2C_UNK _ZN3paf4View12SetInterfaceEiPv(s32, M2C_UNK, M2C_UNK *);
 M2C_UNK _ZN3paf4View15SetEventHandlerEPKNS_18EventFunctionEntryE(s32, M2C_UNK *);
-M2C_UNK _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(s32, M2C_UNK, M2C_UNK *, M2C_UNK);
 M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
 M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);
 M2C_UNK func_00000000(...);

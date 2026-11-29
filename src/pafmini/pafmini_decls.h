@@ -182,6 +182,7 @@ public:
     int HandleKeycodeEvent(paf::PhEvent*);
     int HandleSystemEvent(paf::PhEvent*);
     int KillTimerCB(int);
+    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
 };
 }
 namespace paf {

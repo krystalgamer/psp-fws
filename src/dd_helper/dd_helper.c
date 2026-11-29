@@ -3346,7 +3346,7 @@ void func_0001630C(s32 arg0) {
     if (M2C_FIELD(temp_v0, u8 *, 0x40) != 1) {
 
     } else {
-        _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x80005, &func_000163A8, 0);
+        ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80005, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_000163A8), (void*) (0));
     }
 }
 #endif
