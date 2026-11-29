@@ -4,7 +4,16 @@
 #include "lftv_main_plugin_decls.h"
 
 #if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/lftv_main_plugin_051C5C", func_00051BF4);
+s32 func_00051BF4(s32 arg0) {
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0005DAA0;
+    M2C_FIELD(arg0, M2C_UNK **, 0x2C) = &D_0005DAD0;
+    _ZN14Class_0005D9E8D2Ev(arg0 + 0x2C);
+    M2C_FIELD(arg0, M2C_UNK **, 0x14) = &D_0005DAD0;
+    _ZN14Class_0005D9E8D2Ev(arg0 + 0x14);
+    func_00051884(arg0 + 4);
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0005DB00;
+    return (s32) &D_0005DB00;
+}
 
 void func_00051C5C(struct Unk_func_00051C5C_0 *arg0) {
     arg0->unk0 = &D_0005DAA0;

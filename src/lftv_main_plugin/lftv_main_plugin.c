@@ -904,7 +904,12 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin", func_00000D40);
 #endif
 
 #if FW_VERSION >= 270 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/lftv_main_plugin", func_00000D74);
+void func_00000D74(void *arg0) {
+    M2C_FIELD(arg0, M2C_UNK **, 0x128) = &D_0003FFF0;
+    M2C_FIELD(arg0, M2C_UNK **, 0xEC) = &D_0003FFE0;
+    M2C_FIELD(arg0, M2C_UNK **, 0xB0) = &D_0003FFE0;
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00057290;
+}
 #endif
 
 #if FW_VERSION == 260
