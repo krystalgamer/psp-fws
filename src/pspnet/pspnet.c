@@ -1317,11 +1317,7 @@ void threadinfo_term(void) {
 }
 #endif
 
-#if FW_VERSION >= 250 && FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/pspnet", threadinfo_term);
-#endif
-
-#if FW_VERSION == 271
+#if FW_VERSION >= 250 && FW_VERSION < 282
 void threadinfo_term(void) {
     struct SceNetThreadInfo *var_s0;
 
@@ -3917,11 +3913,7 @@ void ether_ifattach(struct ifnet *ifp, const u8 *lla) {
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/pspnet", func_00006AA0);
-#endif
-
-#if FW_VERSION == 271
+#if FW_VERSION >= 201 && FW_VERSION < 282
 void func_00006AA0(void *arg0) {
     void *temp_s0;
 
