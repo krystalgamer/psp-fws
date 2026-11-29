@@ -398,6 +398,7 @@ s32 isofs_devctl(SceIoIob *iob, char *dev, s32 cmd, void *indata, SceSize inlen,
 s32 isofs_exec_ioctl_cmd(SceIoIob *iob, s32 cmd, void *indata, SceSize inlen, void *outdata, SceSize outlen);
 s32 isofs_exit(void *entry);
 s32 isofs_get_direc_count(s8 *table, s32 size, s32 *outRet);
+s32 isofs_get_umdpfi(void *arg0, const char *dev, s32 arg2);
 s32 isofs_getstat(SceIoIob *iob, char *path, SceIoStat *stat);
 IsofsFile *isofs_init_fd(IsofsFile *file, IsoDirectory *dir, SceIoIob *iob, s32 *outRet);
 IsofsFile *isofs_init_vfd(IsofsFile *file, SceIoIob *iob, u32 lbn, u32 size, s32 *outRet);
@@ -405,6 +406,7 @@ s32 isofs_ioctl(SceIoIob *iob, s32 cmd, void *indata, SceSize inlen, void *outda
 SceOff isofs_lseek(SceIoIob *iob, SceOff ofs, s32 whence);
 void *isofs_new_ptbl(IsofsUnit *unit, u32 *req, s32 *outRet);
 s32 isofs_open(SceIoIob *iob, char *path, s32 flags, SceMode mode);
+s32 isofs_parse_argument(s32 argc, char **argv, s32 *t, s32 *m, s32 *o, s32 *l);
 s32 isofs_read(SceIoIob *iob, void *buf, SceSize size);
 s32 isofs_release_blkdev(char *blkDev, s32 unitNum);
 SceOff isofs_set_lseek(IsofsFile *file, SceOff ofs, s32 whence);
@@ -422,6 +424,7 @@ IsofsFile *sceIsofsFileAllocVfile(IsofsUnit *unit, SceIoIob *iob, u32 lbn, u32 s
 s32 sceIsofsFileInit(IsofsFd *fd, s32 filesCount);
 s32 sceIsofsFileTerm(IsofsFile *files);
 IsofsUnit *sceIsofsGetFileSystem(s32 unitNum);
+s32 sceIsofsGetPathTable(IsofsUnit *unit, u32 *req);
 s32 sceIsofsLbInit(IsofsUnit *unit, s32 count, s32 filesCount);
 void sceIsofsLbTerm(IsofsUnit *unit);
 IsofsPath *sceIsofsLookupDir(IsofsUnit *unit, char *path, s32 level, SceSize len, s32 flag, s32 *outRet);
