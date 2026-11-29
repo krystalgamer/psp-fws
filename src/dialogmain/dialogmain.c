@@ -1551,7 +1551,36 @@ INCLUDE_ASM("nonmatchings/dialogmain", func_00003258);
 
 INCLUDE_ASM("nonmatchings/dialogmain", func_00003294);
 
-#if FW_VERSION == 103 || (FW_VERSION >= 201 && FW_VERSION < 282)
+#if FW_VERSION == 103
+void func_00003150(void *arg0) {
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, s32 *, 0x94) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D60)));
+        M2C_FIELD(arg0, s32 *, 0x98) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D6C)));
+        M2C_FIELD(arg0, s32 *, 0x9C) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D78)));
+        M2C_FIELD(arg0, s32 *, 0xA0) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D78)));
+        M2C_FIELD(arg0, s32 *, 0xA4) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D84)));
+        M2C_FIELD(arg0, s32 *, 0xA8) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D78)));
+        M2C_FIELD(arg0, s32 *, 0xAC) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D60)));
+        M2C_FIELD(arg0, s32 *, 0xB0) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D78)));
+        M2C_FIELD(arg0, s32 *, 0xB4) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D6C)));
+        M2C_FIELD(arg0, s32 *, 0xB8) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D6C)));
+        M2C_FIELD(arg0, s32 *, 0xBC) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D6C)));
+        M2C_FIELD(arg0, s32 *, 0xC0) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D60)));
+        M2C_FIELD(arg0, s32 *, 0xC4) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D78)));
+        M2C_FIELD(arg0, s32 *, 0xC8) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D60)));
+        M2C_FIELD(arg0, s32 *, 0xCC) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D6C)));
+        M2C_FIELD(arg0, s32 *, 0xD0) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D78)));
+        M2C_FIELD(arg0, s32 *, 0xD4) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D60)));
+        M2C_FIELD(arg0, s32 *, 0xD8) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D6C)));
+        M2C_FIELD(arg0, s32 *, 0xDC) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D78)));
+        M2C_FIELD(arg0, s32 *, 0xE0) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D60)));
+        M2C_FIELD(arg0, s32 *, 0xE4) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D6C)));
+        M2C_FIELD(arg0, s32 *, 0xE8) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D78)));
+    }
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/dialogmain", func_00003150);
 #endif
 
