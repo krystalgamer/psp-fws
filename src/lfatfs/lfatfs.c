@@ -649,10 +649,27 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_00001CC0);
 INCLUDE_ASM("nonmatchings/lfatfs", func_000017FC);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 103
+s32 func_00001954(void) {
+    func_0000BC14(&D_0000D8C0_v102);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/lfatfs", func_00001954);
 
-INCLUDE_ASM("nonmatchings/lfatfs", func_00001978);
+s32 func_00001978(void) {
+    sceKernelUnregisterSysEventHandler(&D_0000D8C0_v102);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 103
+s32 func_00001978(void) {
+    func_0000BC1C(&D_0000D8C0_v102);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
@@ -2860,7 +2877,30 @@ s32 disk_read(UFatUnit *unit, void *buf, s32 sector, s32 count) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/lfatfs", buf_read);
+s32 buf_read(UFatUnit *unit, s32 offset, u8 *buf, s32 size) {
+    UFatBuf *b;
+    s32 sector = offset >> 9;
+    s32 off = offset & 0x1FF;
+    s32 n, ret;
+
+    while (size > 0) {
+        n = size;
+        if (0x200 - off < size) {
+            n = 0x200 - off;
+        }
+        size -= n;
+        ret = func_00005E68(&b, unit, sector, 1);
+        if (ret < 0) {
+            Kprintf("lfatfs.c:%s:buf_lookup(%d) -> %d\n", "buf_read", sector, ret);
+            return ret;
+        }
+        bcopy(b->data + off, buf, n);
+        buf += n;
+        sector++;
+        off = 0;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/lfatfs", func_000031E8);
 #endif
