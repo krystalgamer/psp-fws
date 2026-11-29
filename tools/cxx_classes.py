@@ -227,6 +227,7 @@ def dtor_body(text, label, structs, allow_empty=False):
     if re.search(r"\barg0->unk", body) and not fields:
         return None
     body = re.sub(r"\barg0\b", "this", body)
+    body = re.sub(r"(?<![\w)\].>])this ([+-]) ", r"(u8 *) this \1 ", body)  # m2c's arg0 + N is in bytes
     return body, base, fields
 
 

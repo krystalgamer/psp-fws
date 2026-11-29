@@ -100,7 +100,8 @@ def ctor_body(text, label, structs):
                 fields[o] = f
     if re.search(r"\barg0->unk", body) and not fields:
         return None
-    return params, sig, re.sub(r"\barg0\b", "this", body), base, fields, bargs
+    body = re.sub(r"(?<![\w)\].>])this ([+-]) ", r"(u8 *) this \1 ", re.sub(r"\barg0\b", "this", body))
+    return params, sig, body, base, fields, bargs
 
 
 SIZES = {"s32": 4, "u32": 4, "s16": 2, "u16": 2, "s8": 1, "u8": 1, "f32": 4, "void": 4}
