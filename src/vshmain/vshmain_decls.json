@@ -5,7 +5,6 @@
   "_ZN11PageManager5ClearEv": "void _ZN11PageManager5ClearEv(struct Unk_vsh_7ADF6A69_0 *arg0);",
   "_ZN3paf4View6UnloadEPS0_PFvPKcE": "M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(s32, M2C_UNK *);",
   "_ZN3paf7PhXmBar6RedrawEii": "M2C_UNK _ZN3paf7PhXmBar6RedrawEii(s32, s32, M2C_UNK, s32);",
-  "_ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_": "s32 _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(s32, s32, s32, s32);",
   "_ZN3vsh10FixedAlloc6UnlockEPKc": "void _ZN3vsh10FixedAlloc6UnlockEPKc(struct Unk_vsh_6286E89D_0 *arg0);",
   "_ZN3vsh10FixedAlloc8InstanceEv": "void *_ZN3vsh10FixedAlloc8InstanceEv(void);",
   "_ZN3vsh11ContentInfo13SetOnplayFuncEPFvPvES1_": "void _ZN3vsh11ContentInfo13SetOnplayFuncEPFvPvES1_(struct Unk_vsh_FA1DE461_0 *arg0, s32 arg1, s32 arg2);",
@@ -557,7 +556,7 @@
   "vsh_FDEE4109": "s32 vsh_FDEE4109(void);"
  },
  "types": {
-  "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int ShowButtonNavigation_Enter(bool);\n}\n}\nnamespace paf {\nclass Framework {\npublic:\n    static int Instance();\n    ~Framework();\n};\n}\nextern \"C++\" {\nnamespace vsh {\n    int DeallocateCccBuffer();\n}\n}\nnamespace paf {\nclass PhHandler {\npublic:\n    int KillTimerCB(int);\n};\n}\nnamespace paf {\nclass PhXmBar {\npublic:\n    int GetFocusedItemIndex(int);\n};\n}\nnamespace vsh {\nclass MessageDialog {\npublic:\n    int HideDelete();\n};\n}\nnamespace paf {\nclass PhList {\npublic:\n    int SetItemNum(int);\n};\n}\n#endif",
+  "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int ShowButtonNavigation_Enter(bool);\n}\n}\nnamespace paf {\nclass Framework {\npublic:\n    static int Instance();\n    ~Framework();\n};\n}\nextern \"C++\" {\nnamespace vsh {\n    int DeallocateCccBuffer();\n}\n}\nnamespace paf {\nclass PhHandler {\npublic:\n    int KillTimerCB(int);\n    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);\n};\n}\nnamespace paf {\nclass PhXmBar {\npublic:\n    int GetFocusedItemIndex(int);\n};\n}\nnamespace vsh {\nclass MessageDialog {\npublic:\n    int HideDelete();\n};\n}\nnamespace paf {\nclass PhList {\npublic:\n    int SetItemNum(int);\n};\n}\n#endif",
   "0_cxx_methods": "#ifdef __cplusplus\nclass PageManager {\npublic:\n    void Clear();\n};\nextern \"C++\" {\nnamespace vsh {\n    void RaiseFatalError(unsigned int);\n}\n}\nnamespace vsh {\nclass FixedAlloc {\npublic:\n    void * Instance();\n};\n}\n#endif",
   "D_00030398_s": "struct D_00030398_s {\n    volatile s32 unk0;\n    volatile s32 unk4;\n    volatile s32 unk8;\n    M2C_UNK * unkC;\n    volatile s32 unk10;\n    volatile s32 unk14;\n    volatile s32 unk18;\n    volatile s32 unk1C;\n    volatile s32 unk20;\n};",
   "Unk_D_0003089C": "struct Unk_D_0003089C {\n    u8 pad0[0x84];\n    s32 unk84;\n    u8 pad88[0x18];\n    s32 unkA0;\n    s32 unkA4;\n    u8 padA8[0x8];\n    s32 unkB0;\n    u8 padB4[0x18];\n    u8 unkCC;\n    u8 padCD[0x4B];\n    struct Unk_func_0001AE48_temp_v1 *unk118;\n    u8 pad11C[0x390];\n    void *unk4AC;\n    u8 pad4B0[0x70];\n    s32 unk520;\n};",
