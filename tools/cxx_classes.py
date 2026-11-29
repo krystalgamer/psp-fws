@@ -59,7 +59,7 @@ def template_shapes(flags, size):
         from elftools.elf.elffile import ELFFile
         d = ROOT / "tmp/scratch/cxx_tpl"
         d.mkdir(parents=True, exist_ok=True)
-        cc, *fl = flags.split()
+        cc, *fl = [x for x in flags.split() if x != "-ffunction-sections"]  # the template reads .text
         src, asm, obj = d / f"t{size:x}.ii", d / f"t{size:x}.s", d / f"t{size:x}.o"
         src.write_text(TEMPLATES[size])
         subprocess.run([str(ROOT / "tmp/toolchains/bin" / cc), *fl, "-G0", "-quiet", "-o", str(asm), str(src)],
