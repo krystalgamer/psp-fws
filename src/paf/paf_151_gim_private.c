@@ -7,10 +7,6 @@
 /* SDK gim_picture library: devkit 0.6.0's src/gim_picture/gim_private.c, preprocessed (macros expanded) */
 #include "paf_gim_private.h"
 
-
-
-
-
 int func_0015D9E8( SceGimChunk *chunk, int type )
 {
  int count = 0 ;
@@ -33,5 +29,4 @@ SceGimChunk *func_0015DA34( SceGimChunk *chunk, int type, int index )
  }
  return 0 ;
 }
-
 #endif

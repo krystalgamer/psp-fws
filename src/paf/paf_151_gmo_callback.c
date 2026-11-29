@@ -29,15 +29,6 @@ void sceGmoModelFreeMemory2( void *addr );
 SceGimPicture *func_00151E6C( const char *filename );
 void func_00151EA8( const char *filename, SceGimPicture *picture );
 
-
-
-
-
-
-
-
-
-
 INCLUDE_ASM("nonmatchings/paf_151_gmo_callback", func_00151D28);
 
 INCLUDE_ASM("nonmatchings/paf_151_gmo_callback", func_00151D6C);
@@ -61,5 +52,4 @@ INCLUDE_RODATA("nonmatchings/paf_151_gmo_callback", D_001A1E60);
 INCLUDE_RODATA("nonmatchings/paf_151_gmo_callback", D_001A1E70);
 
 INCLUDE_RODATA("nonmatchings/paf_151_gmo_callback", D_001A1E80);
-
 #endif

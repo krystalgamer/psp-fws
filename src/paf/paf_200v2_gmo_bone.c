@@ -73,35 +73,6 @@ quat *func_0015529C( quat *dst, const vec3 *src );
 quat *func_001553B0( quat *dst, const vec3 *src );
 quat *func_001554C0( quat *dst, const quat *src1, const quat *src2, float rate );
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 INCLUDE_RODATA("nonmatchings/paf_200v2_gmo_bone", D_00195914);
 
 INCLUDE_ASM("nonmatchings/paf_200v2_gmo_bone", func_001535F8);
@@ -352,5 +323,4 @@ INCLUDE_ASM("nonmatchings/paf_200v2_gmo_bone", func_0015529C);
 INCLUDE_ASM("nonmatchings/paf_200v2_gmo_bone", func_001553B0);
 
 INCLUDE_ASM("nonmatchings/paf_200v2_gmo_bone", func_001554C0);
-
 #endif

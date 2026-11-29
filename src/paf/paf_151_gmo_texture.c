@@ -10,18 +10,6 @@
 _Bool func_00158158( SceGmoTexture *texture, SceGmoChunk *chunk );
 _Bool func_001583E0( SceGmoTexture *texture );
 
-
-
-
-
-
-
-
-
-
-
-
-
 SceGmoTexture *func_00157F90( SceGmoChunk *chunk )
 {
  SceGmoTexture *texture = (SceGmoTexture *)func_00151DB4( sizeof( SceGmoTexture ) ) ;
@@ -132,5 +120,4 @@ SceGimPicture *func_001583CC( SceGmoTexture *texture )
 }
 
 INCLUDE_ASM("nonmatchings/paf_151_gmo_texture", func_001583E0);
-
 #endif

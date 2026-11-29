@@ -3,7 +3,7 @@
 /* SDK libgum.o (cc1 1.6.1), after psp-compiler-ground decomp_src/psp184/spaceinvaders/libgum.c */
 #include "common.h"
 
-#if FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260
+#if FW_VERSION >= 201 && FW_VERSION < 270
 #include "common.h"
 
 /* declarations recovered from DWARF */
@@ -190,18 +190,6 @@ void func_001653F4(void);
 
 
 typedef struct { int D_00161B6C; ScePspFMatrix4 *D_00161B70; MATRIX_STACK D_00161B74[4]; int D_00161BA4[4]; } _SceGumContext;
-
-
-
-
-
-
-
-
-
-
-
-
 
 void func_00165280(int prim, int type, int n_verts, int n_prims, const void *idx, const void *p)
 {

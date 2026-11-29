@@ -3,20 +3,12 @@
 /* SDK gmo_texture.o (cc1 1.6.1), after psp-compiler-ground decomp_src/umdt/graphics_model/gmo_texture.c */
 #include "common.h"
 
-#if FW_VERSION == 152 || FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260
+#if FW_VERSION == 152 || (FW_VERSION >= 201 && FW_VERSION < 270)
 /* SDK gmo_model library: devkit 0.6.0's src/gmo_model/gmo_texture.c, preprocessed (macros expanded) */
 #include "paf_gmo_private.h"
 
 _Bool func_00158158( SceGmoTexture *texture, SceGmoChunk *chunk );
 _Bool func_001583E0( SceGmoTexture *texture );
-
-
-
-
-
-
-
-
 
 SceGmoTexture *func_00157F90( SceGmoChunk *chunk )
 {

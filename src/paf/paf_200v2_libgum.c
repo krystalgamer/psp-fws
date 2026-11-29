@@ -64,7 +64,6 @@ void func_0010B4F8(SceGumContext *ctx);
 void func_0010B578(float angle);
 void func_001653F4(void);
 
-
 static __inline__ ScePspFMatrix4 *_sceGumMulMatrix(ScePspFMatrix4 *m0, const ScePspFMatrix4 *m1, const ScePspFMatrix4 *m2)
 {
  ScePspFMatrix4 tm;
@@ -98,7 +97,6 @@ static __inline__ ScePspFVector4 *_sceGumHomogeneousTransform(ScePspFVector4 *v0
  memcpy(v0, &tv, sizeof(ScePspFVector4));
  return (v0);
 }
-
 
 static __inline__ void _sceGumTranslate(const ScePspFVector3 *v)
 {
@@ -161,24 +159,6 @@ void func_001653F4(void);
 
 typedef struct { int D_00161B6C; ScePspFMatrix4 *D_00161B70; MATRIX_STACK D_00161B74[4]; int D_00161BA4[4]; } _SceGumContext;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 void func_00165280(int prim, int type, int n_verts, int n_prims, const void *idx, const void *p)
 {
  func_001653F4();
@@ -200,5 +180,4 @@ void func_00165368(int type, int ucount, int vcount, int uflag,
  func_0015F644(type, ucount, vcount, uflag, vflag, idx, p);
  return;
 }
-
 #endif

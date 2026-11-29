@@ -3,7 +3,7 @@
 /* SDK gim_animate.o (cc1 1.6.1), after psp-compiler-ground decomp_src/psp184/spaceinvaders/gim_animate.c */
 #include "common.h"
 
-#if FW_VERSION == 152 || FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260
+#if FW_VERSION == 152 || (FW_VERSION >= 201 && FW_VERSION < 270)
 #include "common.h"
 #define eval_fcurve func_0010362C
 
@@ -141,6 +141,7 @@ void func_00103480( SceGimPicture *picture, int param, float value );
 void eval_fcurve( SceGimPicture *picture, SceGimSequenceHeader *sequence, int index, float frame );
 
 void func_00102FF4( SceGimPicture *picture, int plane ) ;
+
 static __inline__ int sceGimPicturePow2( int n )
 {
 	return 1 << ( 32 - __builtin_allegrex_clz( n - 1 ) ) ;
@@ -151,7 +152,6 @@ typedef struct {
 	unsigned short interp ;
 	unsigned int keyframes ;
 } SceGimFunction ;
-
 
 void sceGimPictureAnimate( SceGimPicture *picture, float step )
 {
@@ -192,10 +192,14 @@ INCLUDE_ASM("nonmatchings/paf_lib_gim_animate", func_00103480);
 INCLUDE_ASM("nonmatchings/paf_lib_gim_animate", func_0010362C);
 
 #if FW_VERSION == 152
+
 INCLUDE_ASM("nonmatchings/paf_lib_gim_animate", func_00103820_v152);
+
 #endif
 #if FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260
+
 INCLUDE_ASM("nonmatchings/paf_lib_gim_animate", func_001536C4);
+
 #endif
 
 INCLUDE_ASM("nonmatchings/paf_lib_gim_animate", func_00103828);

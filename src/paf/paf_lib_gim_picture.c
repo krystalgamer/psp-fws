@@ -3,7 +3,7 @@
 /* SDK gim_picture.o (cc1 1.6.1), after psp-compiler-ground decomp_src/psp184/spaceinvaders/gim_picture.c */
 #include "common.h"
 
-#if FW_VERSION == 152 || FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260
+#if FW_VERSION == 152 || (FW_VERSION >= 201 && FW_VERSION < 270)
 #include "common.h"
 #include "paf_gim_picture_sdk.h"
 
@@ -41,32 +41,6 @@ extern const signed char D_0012721C[] ;
 #if FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260
 extern const signed char D_0019881C[] ;
 #endif
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 INCLUDE_ASM("nonmatchings/paf_lib_gim_picture", func_0015A4BC);
 
