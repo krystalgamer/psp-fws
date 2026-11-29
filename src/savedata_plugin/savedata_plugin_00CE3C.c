@@ -9,11 +9,11 @@ void func_0000CE3C(M2C_UNK **arg0) {
 }
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION < 103
 s32 func_0000CE64(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0xA4C) != 0) {
-        func_000139C4(M2C_FIELD(arg0, s32 *, 0xA48));
-        M2C_FIELD(arg0, s32 *, 0xA4C) = 0;
+    if (M2C_FIELD(arg0, s32 *, (0xA3C + LAYOUT_102_P16)) != 0) {
+        func_000139C4(M2C_FIELD(arg0, s32 *, (0xA38 + LAYOUT_102_P16)));
+        M2C_FIELD(arg0, s32 *, (0xA3C + LAYOUT_102_P16)) = 0;
     }
     return 0;
 }
@@ -28,16 +28,6 @@ s32 func_0000CE64(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0xA3C) != 0) {
         func_000139C4(M2C_FIELD(arg0, s32 *, 0xA38));
         M2C_FIELD(arg0, s32 *, 0xA38) = 0;
-        M2C_FIELD(arg0, s32 *, 0xA3C) = 0;
-    }
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 100
-s32 func_0000CE64(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0xA3C) != 0) {
-        func_000139C4(M2C_FIELD(arg0, s32 *, 0xA38));
         M2C_FIELD(arg0, s32 *, 0xA3C) = 0;
     }
     return 0;
