@@ -42,6 +42,12 @@ public:
     int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
 };
 }
+extern "C++" {
+namespace vsh {
+    RetByValue SetButtonNavigationString_Back(wchar_t const*);
+    RetByValue SetButtonNavigationString_Enter(wchar_t const*);
+}
+}
 #endif
 
 struct D_0001F31C_s {
@@ -228,8 +234,6 @@ M2C_UNK _ZN3paf4View12PageActivateEPKc(void *self, char *);
 M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(s32, M2C_UNK *);
 M2C_UNK _ZN3paf4View8PageOpenEPKcii(s32, M2C_UNK *, M2C_UNK, M2C_UNK);
 M2C_UNK _ZN3paf4View9PageCloseEPKc(void *self, char *);
-M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
-M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);
 M2C_UNK _ZN3vsh9PowerLockC1Ev(void *);
 M2C_UNK func_00000000(...);
 void func_0000015C(void);

@@ -7,8 +7,6 @@
   "_ZN3paf4View6UnloadEPS0_PFvPKcE": "M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(s32, M2C_UNK *);",
   "_ZN3paf4View8PageOpenEPKcii": "M2C_UNK _ZN3paf4View8PageOpenEPKcii(s32, M2C_UNK *, M2C_UNK, M2C_UNK);",
   "_ZN3paf4View9PageCloseEPKc": "M2C_UNK _ZN3paf4View9PageCloseEPKc(void *self, char *);",
-  "_ZN3vsh30SetButtonNavigationString_BackEPKw": "M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);",
-  "_ZN3vsh31SetButtonNavigationString_EnterEPKw": "M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);",
   "_ZN3vsh9PowerLockC1Ev": "M2C_UNK _ZN3vsh9PowerLockC1Ev(void *);",
   "func_00000000": "M2C_UNK func_00000000();",
   "func_0000015C": "void func_0000015C(void);",
@@ -321,7 +319,7 @@
   "vsh_8F76CA2A": "M2C_UNK vsh_8F76CA2A();"
  },
  "types": {
-  "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int ShowButtonNavigation_Back(bool);\n    int ShowButtonNavigation_Enter(bool);\n}\n}\nextern \"C++\" {\nnamespace vsh {\n    int BusyIcon_Dec();\n    int BusyIcon_Inc();\n    int GetString_Back();\n    int GetString_Enter();\n    int RemoveConfig(int);\n}\n}\nextern \"C++\" {\nnamespace paf {\n    int Sleep(int);\n}\n}\nclass PageManager {\npublic:\n    int Clear();\n    static int Exit();\n};\nnamespace paf {\nclass PhHandler {\npublic:\n    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);\n};\n}\n#endif",
+  "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int ShowButtonNavigation_Back(bool);\n    int ShowButtonNavigation_Enter(bool);\n}\n}\nextern \"C++\" {\nnamespace vsh {\n    int BusyIcon_Dec();\n    int BusyIcon_Inc();\n    int GetString_Back();\n    int GetString_Enter();\n    int RemoveConfig(int);\n}\n}\nextern \"C++\" {\nnamespace paf {\n    int Sleep(int);\n}\n}\nclass PageManager {\npublic:\n    int Clear();\n    static int Exit();\n};\nnamespace paf {\nclass PhHandler {\npublic:\n    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);\n};\n}\nextern \"C++\" {\nnamespace vsh {\n    RetByValue SetButtonNavigationString_Back(wchar_t const*);\n    RetByValue SetButtonNavigationString_Enter(wchar_t const*);\n}\n}\n#endif",
   "D_0001F31C_s": "struct D_0001F31C_s {\n    u8 pad0[0x8];\n    volatile s32 unk8;\n};",
   "Unk_func_00000824_temp_a0": "struct Unk_func_00000824_temp_a0 {\n    u8 pad0[0x4];\n    s32 unk4;\n};",
   "Unk_func_00006CFC_0": "struct Unk_func_00006CFC_0 {\n    u8 pad0[0x1D0];\n    s32 unk1D0;\n};",

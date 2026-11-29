@@ -2439,9 +2439,9 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000050D8);
 
 void func_00005464(void) {
     void *sp0;
-    _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, ((s32) vsh::GetString_Enter()));
+    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter()))));
     func_00000B48(&sp0);
-    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, ((s32) vsh::GetString_Back()));
+    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back()))));
     func_00000B48(&sp0);
     vsh::ShowButtonNavigation_Enter((bool) 1);
     vsh::ShowButtonNavigation_Back((bool) 1);
@@ -2846,9 +2846,9 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000052C4);
 
 void func_00005650(void) {
     void *sp0;
-    _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, ((s32) vsh::GetString_Enter()));
+    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter()))));
     func_00000B48(&sp0);
-    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, ((s32) vsh::GetString_Back()));
+    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back()))));
     func_00000B48(&sp0);
     vsh::ShowButtonNavigation_Enter((bool) 1);
     vsh::ShowButtonNavigation_Back((bool) 1);
@@ -5562,9 +5562,9 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000F2C0);
 
 void func_0000F64C(void) {
     void *sp0;
-    _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, ((s32) vsh::GetString_Enter()));
+    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter()))));
     func_00000B48(&sp0);
-    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, ((s32) vsh::GetString_Back()));
+    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back()))));
     func_00000B48(&sp0);
     vsh::ShowButtonNavigation_Enter((bool) 1);
     vsh::ShowButtonNavigation_Back((bool) 1);
@@ -5601,9 +5601,9 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000F56C);
 
 void func_0000F8F8(void) {
     void *sp0;
-    _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, ((s32) vsh::GetString_Enter()));
+    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter()))));
     func_00000B48(&sp0);
-    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, ((s32) vsh::GetString_Back()));
+    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back()))));
     func_00000B48(&sp0);
     vsh::ShowButtonNavigation_Enter((bool) 1);
     vsh::ShowButtonNavigation_Back((bool) 1);
