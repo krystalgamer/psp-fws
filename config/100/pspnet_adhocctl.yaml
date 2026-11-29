@@ -54,11 +54,15 @@ segments:
     vram: 0x0
     subsegments:
       - [0x80, c, pspnet_adhocctl]
+      - [0x4E44, c, pspnet_adhocctl_fixunsdfsi]
       - [0x4EC8, c, pspnet_adhocctl_addsub_df]
       - [0x52EC, c, pspnet_adhocctl_mul_df]
       - [0x5664, c, pspnet_adhocctl_x0055E4]
+      - [0x56EC, c, pspnet_adhocctl_si_to_df]
       - [0x57C8, c, pspnet_adhocctl_df_to_si]
       - [0x5898, c, pspnet_adhocctl_x005818]
+      - [0x5B34, c, pspnet_adhocctl_unpack_df]
+      - [0x5C50, c, pspnet_adhocctl_fpcmp_parts_df]
       - { start: 0x5DA0, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x5F48, type: prxpad, order: .text }
       - { start: 0x5F50, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
@@ -72,7 +76,7 @@ segments:
       - { start: 0x61E0, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - { start: 0x62B4, type: prxpad, order: .rodata }
       - [0x62B8, .rodata, pspnet_adhocctl]
-      - [0x62DC, .rodata, pspnet_adhocctl_x005818]
+      - [0x62DC, .rodata, pspnet_adhocctl_fpcmp_parts_df]
   - name: pspnet_adhocctl_seg1
     type: code
     start: 0x63E0

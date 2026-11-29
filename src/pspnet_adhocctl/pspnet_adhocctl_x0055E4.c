@@ -8,6 +8,4 @@
 
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl_x0055E4", func_000055E4);
-
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl_x0055E4", func_0000566C);
 #endif

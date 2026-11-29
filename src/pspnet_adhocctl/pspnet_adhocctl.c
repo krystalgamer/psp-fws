@@ -976,10 +976,6 @@ u8 *func_00004D58(u8 *arg0, u8 *arg1) {
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00004D90);
 #endif
 
-#if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00004DC4);
-#endif
-
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00005750);
 
