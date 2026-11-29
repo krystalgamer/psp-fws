@@ -1111,7 +1111,14 @@ void _sce_pspnet_pmp_unlock(s32 arg0) {
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", _sce_pspnet_pmp_unlock);
+void _sce_pspnet_pmp_unlock(s32 arg0) {
+    if (arg0 == 0) {
+
+    } else {
+        D_000033F8 = -1;
+        sceKernelSignalSema(D_000033F4, 1);
+    }
+}
 #endif
 
 #if FW_VERSION < 282
