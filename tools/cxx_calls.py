@@ -448,6 +448,7 @@ def main():
 
     def apply_all(skip_funcs, skip_names):
         tot_c = tot_r = 0
+        EXT_PROTO.clear()  # a skipped function keeps its prototype
         for f, es in ents.items():
             for e in es:
                 if e.kind != "cfunc" or "{" not in e.text:
