@@ -832,7 +832,7 @@ void func_000149E0(void);
 s32 func_00014AF8(s32);
 void func_00014E4C(s32 arg0);
 s32 func_00015468(s32, s32, s32);
-s32 func_000155DC(const char *path, u32 attr); /* mkdir */
+s32 func_000155DC(const char *path, u32 attr);
 s32 func_00015908(const char *path, u32 attr);
 s32 func_00015AE8(s32, s32, s32);
 #if FW_VERSION == 201

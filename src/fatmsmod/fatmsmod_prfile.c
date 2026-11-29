@@ -1937,7 +1937,28 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_000150A0);
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00015508);
 #endif
 
+#if FW_VERSION < 271
+s32 func_000155DC(const char *path, u32 attr) {
+    char buf[0x104];
+
+    if (path == NULL || (u32)func_00004E68((s8 *)path) >= 0x104) {
+    bad:
+        D_00019E08 = 0x16;
+        return -1;
+    }
+    func_000079CC(buf, path);
+    if (attr & ~0x33) {
+        goto bad;
+    }
+    attr |= 0x10;
+    if (func_00004E68((s8 *)buf) == 0) {
+        goto bad;
+    }
+    return func_0000C928(buf, attr);
+}
+#else
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_000155DC);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_000163EC);
@@ -1983,7 +2004,27 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0001573C);
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0001577C);
 #endif
 
+#if FW_VERSION < 271
+s32 func_00015908(const char *path, u32 attr) {
+    char buf[0x104];
+
+    if (path == NULL || (u32)func_00004E68((s8 *)path) >= 0x104) {
+    bad:
+        D_00019E08 = 0x16;
+        return -1;
+    }
+    func_000079CC(buf, path);
+    if (attr & ~0x27) {
+        goto bad;
+    }
+    if (func_00004E68((s8 *)buf) == 0) {
+        goto bad;
+    }
+    return func_0000C928(buf, attr);
+}
+#else
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00015908);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_000166C4);
