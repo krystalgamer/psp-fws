@@ -183,7 +183,33 @@ INCLUDE_RODATA("nonmatchings/blkdev", D_00001014);
 INCLUDE_RODATA("nonmatchings/blkdev", D_00001034);
 #endif
 
-INCLUDE_ASM("nonmatchings/blkdev", sceBLKGetUnitNum);
+static inline s32 chrdiff(u8 a, u8 b) {
+    return a - b;
+}
+
+s32 sceBLKGetUnitNum(const char *name) {
+    s32 i;
+#if FW_VERSION == 100
+    blkdevAssert(name != NULL, D_00001034, "sceBLKGetUnitNum", 0x148);
+#elif FW_VERSION < 150
+    blkdevAssert(name != NULL, D_00001034, "sceBLKGetUnitNum", 0x149);
+#elif FW_VERSION < 201
+    blkdevAssert(name != NULL, D_00001034, "sceBLKGetUnitNum", 0x145);
+#endif
+    if (name == NULL || strlen(name) >= 0x20)
+        return 0x80213001;
+    for (i = 0; i < (s32)strlen(name); i++) {
+        if (!(look_ctype_table(name[i]) & 8))
+            break;
+        name++;
+    }
+    while (chrdiff(*name, ':') != 0) {
+        if (look_ctype_table(*name) & 4)
+            return strtol(name, NULL, 10);
+        name++;
+    }
+    return 0x80213003;
+}
 
 #if FW_VERSION < 201
 s32 sceBLKInvalidateDeviceName(const char *name) {
@@ -202,7 +228,9 @@ s32 sceBLKInvalidateDeviceName(const char *name) {
     sceKernelSignalSema(D_00000F10, 1);
     return 0x80213003;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 s32 sceBLKInvalidateDeviceName(const char *name) {
     s32 i;
     if (name == NULL)
