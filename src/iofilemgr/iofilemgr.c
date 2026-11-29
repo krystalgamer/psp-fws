@@ -126,19 +126,11 @@ INCLUDE_ASM("nonmatchings/iofilemgr", fdputc);
 INCLUDE_ASM("nonmatchings/iofilemgr", fdgetc);
 
 INCLUDE_ASM("nonmatchings/iofilemgr", fdgets);
-#endif
 
-#if FW_VERSION >= 330 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/iofilemgr", putchar);
-#endif
-
-#if FW_VERSION == 352
 void putchar(s32 arg0) {
     fdputc(arg0, 1);
 }
-#endif
 
-#if FW_VERSION >= 330
 INCLUDE_ASM("nonmatchings/iofilemgr", fdputs);
 
 INCLUDE_ASM("nonmatchings/iofilemgr", puts);
@@ -1416,11 +1408,7 @@ void add_device_list(SceIoDeviceList *list) {
 }
 #endif
 
-#if FW_VERSION >= 282 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/iofilemgr", add_device_list);
-#endif
-
-#if FW_VERSION == 352
+#if FW_VERSION >= 282
 void add_device_list(SceIoDeviceList *list) {
     s32 temp_a0;
 
@@ -1429,7 +1417,9 @@ void add_device_list(SceIoDeviceList *list) {
     D_00005860 = list;
     sceKernelCpuResumeIntr(temp_a0);
 }
+#endif
 
+#if FW_VERSION == 352
 /* Warning: struct SceIoDirent is not defined (only forward-declared) */
 /* Warning: struct SceIoStat is not defined (only forward-declared) */
 #endif
@@ -1504,11 +1494,7 @@ void add_alias_tbl(SceIoAlias *alias) {
 }
 #endif
 
-#if FW_VERSION >= 282 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/iofilemgr", add_alias_tbl);
-#endif
-
-#if FW_VERSION == 352
+#if FW_VERSION >= 282
 void add_alias_tbl(SceIoAlias *alias) {
     s32 temp_a0;
 
@@ -1517,7 +1503,9 @@ void add_alias_tbl(SceIoAlias *alias) {
     D_00005864 = alias;
     sceKernelCpuResumeIntr(temp_a0);
 }
+#endif
 
+#if FW_VERSION == 352
 /* Warning: struct SceIoDirent is not defined (only forward-declared) */
 /* Warning: struct SceIoStat is not defined (only forward-declared) */
 #endif
@@ -1542,13 +1530,7 @@ s32 delete_alias_tbl(SceIoAlias *alias) {
 
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/iofilemgr", delete_alias_tbl);
-#endif
 
-#if FW_VERSION >= 282 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/iofilemgr", alloc_alias_tbl);
-#endif
-
-#if FW_VERSION == 352
 SceIoAlias *alloc_alias_tbl(void) {
     SceIoAlias *temp_v0;
 
@@ -1558,7 +1540,9 @@ SceIoAlias *alloc_alias_tbl(void) {
     }
     return temp_v0;
 }
+#endif
 
+#if FW_VERSION == 352
 /* Warning: struct SceIoDirent is not defined (only forward-declared) */
 /* Warning: struct SceIoStat is not defined (only forward-declared) */
 #endif
@@ -2298,11 +2282,7 @@ s32 func_0000467C(void) {
 INCLUDE_ASM("nonmatchings/iofilemgr", func_00004684);
 #endif
 
-#if FW_VERSION >= 282 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/iofilemgr", func_00004690);
-#endif
-
-#if FW_VERSION == 352
+#if FW_VERSION >= 310
 u32 func_00004690(s32 arg0, void *arg1, u32 arg2) {
     if (sceKernelDipsw(0x3BU) != 1) {
 
@@ -2311,6 +2291,10 @@ u32 func_00004690(s32 arg0, void *arg1, u32 arg2) {
     }
     return arg2;
 }
+#endif
+
+#if FW_VERSION >= 282 && FW_VERSION < 310
+INCLUDE_ASM("nonmatchings/iofilemgr", func_00004690);
 #endif
 
 #if FW_VERSION >= 350
