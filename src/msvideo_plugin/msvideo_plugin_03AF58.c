@@ -3,7 +3,7 @@
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
-#if FW_VERSION == 201
+#if FW_VERSION >= 201
 s32 func_0003AF58(void **arg0, s32 arg1, s32 *arg2) {
     s32 temp_v0;
     s32 var_a2;
@@ -96,7 +96,13 @@ s32 func_0003B3C8(struct Unk_func_000396F4_0 *arg0, s32 *arg1) {
     }
     return var_v1;
 }
+#endif
 
+#if FW_VERSION == 250
+INCLUDE_ASM("nonmatchings/msvideo_plugin_03AF58", func_0003B3E8);
+#endif
+
+#if FW_VERSION == 201
 s32 func_0003B3E8(s32 arg0, s32 arg1) {
     s32 temp_v0;
     s32 var_a1;
@@ -108,9 +114,17 @@ s32 func_0003B3E8(s32 arg0, s32 arg1) {
     }
     return var_a1;
 }
+#endif
 
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03AF58", func_0003B438);
+#endif
 
+#if FW_VERSION == 250
+INCLUDE_ASM("nonmatchings/msvideo_plugin_03AF58", func_0003B4AC);
+#endif
+
+#if FW_VERSION == 201
 s32 func_0003B4AC(struct Unk_func_00039778_0 *arg0, s32 *arg1) {
     s32 var_v1;
 
