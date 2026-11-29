@@ -20,6 +20,7 @@
   "free_heap": "s32 free_heap(SceUID heap, void *mem);",
   "free_heap_all": "s32 free_heap_all(void);",
   "func_00000020": "s32 func_00000020(void);",
+  "func_00000020_v150": "#if FW_VERSION == 150\ns32 func_00000020_v150(void);\n#endif",
   "func_00000020_v201": "#if FW_VERSION == 201\ns32 func_00000020_v201(void);\n#endif",
   "func_00000048": "void func_00000048(void);",
   "func_00000134": "M2C_UNK func_00000134();",

@@ -545,6 +545,9 @@ s32 df_write(); /* 1.00 df_write(SceIoIob *, const void *, SceSize) */
 s32 free_heap(SceUID heap, void *mem);
 s32 free_heap_all(void);
 s32 func_00000020(void);
+#if FW_VERSION == 150
+s32 func_00000020_v150(void);
+#endif
 #if FW_VERSION == 201
 s32 func_00000020_v201(void);
 #endif
