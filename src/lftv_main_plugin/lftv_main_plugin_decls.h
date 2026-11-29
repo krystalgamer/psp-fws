@@ -25,6 +25,7 @@ class PhHandler {
 public:
     int IsTimerCB(int);
     int KillTimerCB(int);
+    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
 };
 }
 extern "C++" {
@@ -2452,7 +2453,6 @@ M2C_UNK _ZN3paf4View6UnloadEPKcPFvS2_E(M2C_UNK *, M2C_UNK);
 M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(s32, M2C_UNK);
 s32 _ZN3paf8PhWidget13UpdateCamerasEv(void *);
 M2C_UNK _ZN3paf8PhWidgetD2Ev(void *self);
-s32 _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(s32, s32, s32, s32);
 M2C_UNK _ZN3paf9PhSRender8SetStyleEif(s32);
 M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRf(s32);
 M2C_UNK func_00000000(...);
