@@ -1937,14 +1937,14 @@ INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00003D9C);
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00003E94);
 #endif
 
-#if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00003ECC);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 282)
 s32 func_00003ECC(void) {
     return __builtin_allegrex_min(sceNetAdhocDownloadAbortRequestSession(), 0);
 }
+#endif
+
+#if FW_VERSION == 100 || FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00003ECC);
 #endif
 
 #if FW_VERSION < 282
@@ -2068,7 +2068,27 @@ s32 func_000046B8(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 102
+s32 func_000046B8(void) {
+    if (D_00006D48 != 0) {
+        D_0000EAD4 = 0;
+        sceNetAdhocctlDisconnect();
+        func_000064A8();
+        D_00006D48 = 0;
+    }
+    sceNetAdhocMatchingTerm();
+    if (D_00006D40 >= 0) {
+        sceNetAdhocctlDelHandler(D_00006D40);
+        D_00006D40 = -1;
+    }
+    sceNetAdhocctlTerm();
+    sceNetAdhocTerm();
+    sceNetTerm();
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_000046B8);
 #endif
 

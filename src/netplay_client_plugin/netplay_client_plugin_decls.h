@@ -170,6 +170,8 @@ extern M2C_UNK D_00006748;
 extern s32 D_00006CD0;
 extern M2C_UNK D_00006CEC;
 extern M2C_UNK D_00006CFC;
+extern s32 D_00006D40;
+extern s32 D_00006D48;
 extern s32 D_00006D9C;
 extern M2C_UNK D_00006EAC;
 extern s32 D_00006EC4;
