@@ -781,7 +781,9 @@ s32 func_000038EC(SceNetApctlCtx *ctx, SceNetInAddrPacked *ip, SceNetInAddrPacke
 s32 func_00003908(u32 *out);
 s32 func_00003978(void);
 s32 func_00003AA8(SceNetDhcpCtx *dc);
+s32 func_00003B10(s32 arg0, s32 arg1);
 void func_00003B30(s32 arg0);
+s32 func_00003B4C(s32 arg0, s32 arg1);
 void func_00003B50(s32 arg0);
 s32 func_00003C64(void);
 s32 func_00003CD0(SceNetDhcpCtx *dc);
@@ -871,7 +873,7 @@ s32 func_000097FC(void *arg0);
 M2C_UNK *func_00009850(struct Unk_func_00009850_0 *arg0);
 s32 func_00009880(s32 arg0);
 s32 func_0000989C(void *arg0);
-s32 func_000098A4(s32);
+s32 func_000098A4(s32 arg0);
 s32 func_000098AC(void *arg0);
 s32 func_000098BC(void *arg0);
 s32 func_000098D0(void *arg0);
