@@ -10,9 +10,11 @@ against V's asm functions; pairs scoring >= --min-score are carried with
 `port.py MOD P V SRC=DST --apply` (port.py names V's globals like P's, scoped to V's own
 entries first, and hand.py runs the shared regress). Chains work: a version that gained C
 is a source for the next ones. Prints one line per carried batch and a per-version summary.
+Pairs port.py did not match are remembered in tmp/carry_near_fail.json and skipped next time.
 Nothing is committed; run `tools/regress.sh --shared FIRST:MOD` and commit afterwards.
 """
 import argparse
+import json
 import os
 import re
 import subprocess
@@ -69,7 +71,11 @@ def pairs_for(mod, P, V, src, asm_v, c_p, min_score):
     return out
 
 
+FAIL = ROOT / "tmp/carry_near_fail.json"
+
+
 def carry_module(mod, a):
+    failed = set(json.loads(FAIL.read_text()).get(mod, [])) if FAIL.exists() else set()
     allv = versions(mod)
     vers = [v for v in allv if not a.vers or v in a.vers]
     state = {v: c_and_asm(mod, v) for v in allv}
@@ -86,7 +92,7 @@ def carry_module(mod, a):
             src = sorted(n for n in c_p - c_v if len(n) > 0)
             if not src or not asm_v:
                 continue
-            pairs = [p for p in pairs_for(mod, P, V, src, asm_v, c_p, a.min_score)]
+            pairs = [p for p in pairs_for(mod, P, V, src, asm_v, c_p, a.min_score) if f"{P}:{V}:{p}" not in failed]
             if not pairs:
                 continue
             if a.dry_run:
@@ -98,6 +104,7 @@ def carry_module(mod, a):
                                    cwd=ROOT, capture_output=True, text=True)
                 out = r.stdout + r.stderr
                 ms = re.findall(r"^(\w+) -> \d+:(\w+): RESULT: MATCH", out, re.M)
+                failed |= {f"{P}:{V}:{p}" for p in part if p.split("=")[0] not in {s for s, _ in ms}}
                 ok = "shared regress failed" not in out and "Traceback" not in out
                 print(f"{mod} {P} -> {V}: {len(ms)}/{len(part)} match" + ("" if ok else " (not applied: see port.py)"),
                       flush=True)
@@ -109,6 +116,10 @@ def carry_module(mod, a):
             state[V] = c_and_asm(mod, V)
             if len(state[V][0]) > before:
                 total[V] = total.get(V, 0) + len(state[V][0]) - before
+    if not a.dry_run:
+        allf = json.loads(FAIL.read_text()) if FAIL.exists() else {}
+        allf[mod] = sorted(failed)
+        FAIL.write_text(json.dumps(allf))
     print(f"{mod}: +{sum(total.values())} " + " ".join(f"{v}:+{n}" for v, n in sorted(total.items())), flush=True)
     return total
 
