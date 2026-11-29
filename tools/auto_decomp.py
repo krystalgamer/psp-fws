@@ -256,6 +256,17 @@ OPTS = ("-O2", "-O1", "-Os", "-O0", "-O3", "-O2 -frename-registers", "-Os -frena
         "-O1 -frename-registers")
 
 
+def text_sec(elf, name):
+    """Name of the section holding function NAME: `.text`, or `.text.NAME` under -ffunction-sections."""
+    symtab = elf.get_section_by_name(".symtab")
+    for sym in symtab.iter_symbols() if symtab and name else []:
+        if sym.name == name and sym["st_info"]["type"] == "STT_FUNC" and isinstance(sym["st_shndx"], int):
+            sec = elf.get_section(sym["st_shndx"]).name
+            if sec.startswith(".text"):
+                return sec
+    return ".text"
+
+
 def func_range(elf, name):
     """(start, end) of function NAME in a compiled object's .text, or (0, None) (whole .text)."""
     if not name:
@@ -290,10 +301,11 @@ def compile_words(c_text, compiler="1.7.1", opt="-O2"):
         if r.returncode:
             return None, r.stderr
         elf = ELFFile(open(o, "rb"))
-        text = elf.get_section_by_name(".text").data()
+        tsec = text_sec(elf, os.environ.get("AD_FUNC"))
+        text = elf.get_section_by_name(tsec).data()
         kinds = {}
         for sec in elf.iter_sections():
-            if isinstance(sec, RelocationSection) and sec.name == ".rel.text":
+            if isinstance(sec, RelocationSection) and sec.name == ".rel" + tsec:
                 for rel in sec.iter_relocations():
                     t = rel["r_info_type"]
                     kinds[rel["r_offset"]] = "26" if t == 4 else "16" if t in (5, 6) else "32"
