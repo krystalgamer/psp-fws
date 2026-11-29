@@ -1010,7 +1010,7 @@ void _ZN14Class_000AF080D0Ev(M2C_UNK **arg0) {
     *arg0 = &D_000AF080;
     func_0000BF00((s32) ((u8 *) arg0 + 0x20));
     _ZN14Class_000AE948D2Ev((s32) arg0);
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 

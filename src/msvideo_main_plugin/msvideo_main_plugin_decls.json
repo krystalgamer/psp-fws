@@ -120,8 +120,6 @@
   "_ZN3vsh31SetButtonNavigationString_EnterEPKw": "M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);",
   "_ZNK3paf4View10GetTextureEPKc": "s32 _ZNK3paf4View10GetTextureEPKc(s32, s32);",
   "_ZNK3paf4View12GetInterfaceEi": "s32 _ZNK3paf4View12GetInterfaceEi(s32, M2C_UNK);",
-  "_ZNK3paf9PhSRender8GetStyleEiRf": "M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRf(s32);",
-  "_ZdlPv": "M2C_UNK _ZdlPv(M2C_UNK **);",
   "func_000001B8": "s32 func_000001B8(s32);",
   "func_0000029C": "M2C_UNK func_0000029C(M2C_UNK);",
   "func_000007E0": "void func_000007E0(void);",
@@ -908,7 +906,7 @@
   "func_00046E68": "void func_00046E68(struct Unk_vt_func_00046E68_arg0 **arg0);",
   "func_00046E8C": "void func_00046E8C(s32 arg0, s32 arg1, s32 arg2);",
   "func_00046EA8": "void func_00046EA8(s32 arg0, s32 arg1, s32 arg2);",
-  "func_00046EC4": "void func_00046EC4(s32 arg0);",
+  "func_00046EC4": "void func_00046EC4(s32 arg0, s32 arg1, s32 arg2);",
   "func_00046EE0": "void func_00046EE0(s32 arg0, s32 arg1, s32 arg2);",
   "func_00046FFC": "s32 func_00046FFC(void);",
   "func_00047004": "s32 func_00047004(void);",
@@ -2102,7 +2100,7 @@
   "vsh_3B9060A8": "M2C_UNK vsh_3B9060A8(M2C_UNK);"
  },
  "types": {
-  "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int Infobar_Close(bool);\n    int ShowButtonNavigation_Back(bool);\n    int ShowButtonNavigation_Enter(bool);\n}\n}\nnamespace paf {\nclass PhHandler {\npublic:\n    int KillTimerCB(int);\n};\n}\nnamespace paf {\nclass PhSpin {\npublic:\n    int SetSelected(int);\n};\n}\nnamespace vsh {\nclass MessageDialog {\npublic:\n    int HideDelete();\n};\n}\nnamespace paf {\nclass Framework {\npublic:\n    static void * Instance();\n};\n}\nnamespace vsh {\nclass FixedAlloc {\npublic:\n    int Instance();\n    int Unlock(char const*);\n};\n}\nnamespace paf {\nclass PhApplication {\npublic:\n    static int FinishDispList();\n    static int StartDispList();\n};\n}\nclass vec4;\nnamespace paf {\nclass PhSRender {\npublic:\n    int GetStyle(int, bool&) const;\n    int GetStyle(int, int&) const;\n    int GetStyle(int, vec4&) const;\n    int SetStyle(int, int);\n    int SetStyle(int, vec4 const&);\n};\n}\n#endif",
+  "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int Infobar_Close(bool);\n    int ShowButtonNavigation_Back(bool);\n    int ShowButtonNavigation_Enter(bool);\n}\n}\nnamespace paf {\nclass PhHandler {\npublic:\n    int KillTimerCB(int);\n};\n}\nnamespace paf {\nclass PhSpin {\npublic:\n    int SetSelected(int);\n};\n}\nnamespace vsh {\nclass MessageDialog {\npublic:\n    int HideDelete();\n};\n}\nnamespace paf {\nclass Framework {\npublic:\n    static void * Instance();\n};\n}\nnamespace vsh {\nclass FixedAlloc {\npublic:\n    int Instance();\n    int Unlock(char const*);\n};\n}\nnamespace paf {\nclass PhApplication {\npublic:\n    static int FinishDispList();\n    static int StartDispList();\n};\n}\nclass vec4;\nnamespace paf {\nclass PhSRender {\npublic:\n    int GetStyle(int, bool&) const;\n    int GetStyle(int, int&) const;\n    int GetStyle(int, vec4&) const;\n    int SetStyle(int, int);\n    int SetStyle(int, vec4 const&);\n    int GetStyle(int, float&) const;\n};\n}\n#endif",
   "Class_000AE948": "#ifdef __cplusplus\n/* dtor still asm/m2c (not trivial) */\nclass Class_000AE948 {\npublic:\n    s32 unk4;\n    u8 pad8[0x4];\n    s32 unkC;\n    virtual ~Class_000AE948();\n};\n#endif",
   "Class_000AF080": "#ifdef __cplusplus\n/* dtor still asm/m2c (not trivial) */\nclass Class_000AF080 {\npublic:\n    virtual ~Class_000AF080();\n};\n#endif",
   "Class_000AF408": "#ifdef __cplusplus\n/* dtor still asm/m2c (not trivial) */\nclass Class_000AF408 {\npublic:\n    virtual ~Class_000AF408();\n};\n#endif",

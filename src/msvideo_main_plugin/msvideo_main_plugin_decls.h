@@ -66,6 +66,7 @@ public:
     int GetStyle(int, vec4&) const;
     int SetStyle(int, int);
     int SetStyle(int, vec4 const&);
+    int GetStyle(int, float&) const;
 };
 }
 #endif
@@ -3990,8 +3991,6 @@ M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
 M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);
 s32 _ZNK3paf4View10GetTextureEPKc(s32, s32);
 s32 _ZNK3paf4View12GetInterfaceEi(s32, M2C_UNK);
-M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRf(s32);
-M2C_UNK _ZdlPv(M2C_UNK **);
 s32 func_000001B8(s32);
 M2C_UNK func_0000029C(M2C_UNK);
 void func_000007E0(void);
@@ -4778,7 +4777,7 @@ void func_00046E44(struct Unk_vt_func_00046E44_arg0 **arg0);
 void func_00046E68(struct Unk_vt_func_00046E68_arg0 **arg0);
 void func_00046E8C(s32 arg0, s32 arg1, s32 arg2);
 void func_00046EA8(s32 arg0, s32 arg1, s32 arg2);
-void func_00046EC4(s32 arg0);
+void func_00046EC4(s32 arg0, s32 arg1, s32 arg2);
 void func_00046EE0(s32 arg0, s32 arg1, s32 arg2);
 s32 func_00046FFC(void);
 s32 func_00047004(void);
