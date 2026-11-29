@@ -2437,7 +2437,31 @@ INCLUDE_RODATA("nonmatchings/pspnet_apctl_0016E0", D_00010AFC);
 INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_000051A0);
 
 #if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00004F14);
+s32 func_00004F14(SceSize args, void *argp) {
+    SceNetDhcpCtx *dc = &D_0001243C;
+    s32 prev = 0;
+    s32 ret;
+
+    dc->state = 0;
+    dc->startTime = sceNetGetSystemClockSec();
+    for (;;) {
+        ret = D_0000EFB0[dc->state](dc, prev);
+        if (ret < 0) {
+            break;
+        }
+        prev = dc->state;
+        dc->state = ret;
+        if (sceKernelPollSema(dc->sema, 1) == 0) {
+            func_00005D14(dc, dc->state, 0);
+        }
+    }
+    if (dc->callback != NULL) {
+        dc->callback(4, ret);
+    }
+    func_00004424(dc->ifname);
+    sceKernelExitThread(0);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100

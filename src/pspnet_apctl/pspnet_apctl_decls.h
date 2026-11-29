@@ -620,6 +620,8 @@ extern s32 (*D_00010A70[])(SceNetApctlCtx *ctx, s32 prev, s32 *state, s32 *event
 
 extern s32 (*D_00010A70[])(SceNetApctlCtx *ctx, s32 prev, s32 *state, s32 *event);
 
+extern s32 (*D_0000EFB0[7])(SceNetDhcpCtx *dc, s32 prev);
+
 extern s32 (*D_00010578[7])(SceNetDhcpCtx *dc, s32 prev);
 
 /* clears the resolver configuration (inlined at every use) */
@@ -872,7 +874,7 @@ s32 func_00009328(void);
 s32 func_00009348(void);
 s32 *func_0000936C(void *arg0);
 s32 func_0000939C(s32 arg0);
-s32 func_000093C0(s32);
+s32 func_000093C0(s32 arg0);
 s32 func_00009500(void);
 s32 func_00009588(s32 arg0);
 s32 func_00009708(void *arg0);

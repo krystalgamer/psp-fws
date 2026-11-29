@@ -169,7 +169,7 @@
   "func_00009348": "s32 func_00009348(void);",
   "func_0000936C": "s32 *func_0000936C(void *arg0);",
   "func_0000939C": "s32 func_0000939C(s32 arg0);",
-  "func_000093C0": "s32 func_000093C0(s32);",
+  "func_000093C0": "s32 func_000093C0(s32 arg0);",
   "func_00009500": "s32 func_00009500(void);",
   "func_00009588": "s32 func_00009588(s32 arg0);",
   "func_00009708": "s32 func_00009708(void *arg0);",
@@ -381,6 +381,7 @@
   "hand_func_00003754": "extern s32 (*D_000081A8[7])(SceNetDhcpCtx *dc, s32 prev);",
   "hand_func_00003AA8": "extern s32 (*D_00010A70[])(SceNetApctlCtx *ctx, s32 prev, s32 *state, s32 *event);",
   "hand_func_00004AEC": "extern s32 (*D_00010A70[])(SceNetApctlCtx *ctx, s32 prev, s32 *state, s32 *event);",
+  "hand_func_00004F14": "extern s32 (*D_0000EFB0[7])(SceNetDhcpCtx *dc, s32 prev);",
   "hand_func_00005394": "extern s32 (*D_00010578[7])(SceNetDhcpCtx *dc, s32 prev);",
   "zz_apctlResetDns": "/* clears the resolver configuration (inlined at every use) */\nstatic __inline s32 apctlResetDns(void) {\n    u32 dns1[4];\n    u32 dns2[4];\n\n    dns2[0] = 0;\n    dns1[0] = 0;\n    return sceNetConfigSetDNS(dns1, dns2);\n}",
   "zz_apctlSetStatic": "/* static address setup (inlined into func_00001C54; func_000038EC is the same code) */\nstatic __inline s32 apctlSetStatic(SceNetApctlCtx *ctx, u32 *ip, u32 *bcast, u32 *mask, u32 *route, u32 *dns1, u32 *dns2) {\n    s32 ret;\n\n    ret = sceNetConfigSetIfaddr(ctx, ip, bcast, mask);\n    if (ret >= 0) {\n        sceNetConfigSetDefaultRoute(route);\n        if (ctx->conf.manualDns == 1) {\n            ret = sceNetConfigSetDNS(dns1, dns2);\n        }\n    }\n    return ret;\n}"
