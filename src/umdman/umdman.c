@@ -935,7 +935,9 @@ void sceUmdMan_driver_43AA300A(void) {
     sceKernelWaitSema(D_000179A0, 1, NULL);
 }
 
-INCLUDE_ASM("nonmatchings/umdman", func_0000310C);
+void func_0000310C(void) {
+    sceKernelPollSema(D_000179A0, 1);
+}
 
 void sceUmdMan_driver_10089E13(void) {
     sceKernelSignalSema(D_000179A0, 1);
@@ -7239,7 +7241,9 @@ void func_00007C3C(u32 v) {
 }
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/umdman", func_00007ED4);
+s32 func_00007ED4(void) {
+    return func_0000998C();
+}
 #endif
 
 #if FW_VERSION < 201
