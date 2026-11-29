@@ -6709,13 +6709,7 @@ void func_00009B70(u32 mask) {
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/umdman", func_00006D78);
-#endif
 
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/umdman", func_00007148);
-#endif
-
-#if FW_VERSION >= 250
 void func_00007148(s32 arg0) {
     s32 temp_a0;
 
@@ -6953,21 +6947,11 @@ s32 func_000076B4(void) {
 }
 #endif
 
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/umdman", func_000076B4);
-#endif
-
-#if FW_VERSION >= 250
+#if FW_VERSION >= 201
 s32 func_000076B4(void) {
     return D_00012D00;
 }
-#endif
 
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/umdman", func_000076C0);
-#endif
-
-#if FW_VERSION >= 250
 void func_000076C0(s32 arg0) {
     D_00012CD4 = arg0 + 0x30000;
 }
@@ -8904,8 +8888,34 @@ void func_0000B0E0(void) {
 }
 #endif
 
-#if (FW_VERSION >= 201 && FW_VERSION < 271) || (FW_VERSION >= 300 && FW_VERSION < 310)
+#if (FW_VERSION >= 250 && FW_VERSION < 271) || (FW_VERSION >= 300 && FW_VERSION < 310)
 INCLUDE_ASM("nonmatchings/umdman", func_0000B0E0);
+#endif
+
+#if FW_VERSION == 201
+void func_0000B0E0(void) {
+    s32 temp_s0;
+    s32 temp_v0;
+    s32 temp_v0_2;
+
+    func_0000AB38();
+    temp_s0 = sceKernelCpuSuspendIntr();
+    temp_v0 = sceKernelReleaseSubIntrHandler(4, 0x18);
+    if (temp_v0 >= 0) {
+
+    } else {
+        Kprintf(&D_00011490, &D_000110B4, &D_00011478, temp_v0);
+    }
+    temp_v0_2 = sceKernelReleaseSubIntrHandler(4, 0x1A);
+    if (temp_v0_2 < 0) {
+        Kprintf(&D_00011490, &D_000110B4, &D_00011478, temp_v0_2);
+    }
+    sceKernelCpuResumeIntr(temp_s0);
+    func_0000A28C();
+    func_000072E0();
+    sceKernelUnregisterSysEventHandler(&D_00011ACC);
+    sceKernelDisableIntr(6);
+}
 #endif
 
 #if FW_VERSION >= 280 && FW_VERSION < 300
