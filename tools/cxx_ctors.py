@@ -81,10 +81,12 @@ def ctor_body(text, label, structs):
     k = 0
     while k < len(lines) and (re.match(r"^    [\w ]+\**\s*\w+(?:\[\w+\])?;$", lines[k]) or not lines[k].strip()):
         k += 1
-    base = None
-    bm = re.match(r"^    (\w+)\((?:(?:\([^()]*\) )?arg0)?\);$", lines[k]) if k < len(lines) else None
+    base, bargs = None, ""
+    bm = re.match(r"^    (\w+)\((?:(?:\([^()]*\) )?arg0((?:, [^;]*)?))?\);$", lines[k]) if k < len(lines) else None
     if bm:
-        base = bm[1]
+        base, bargs = bm[1], (bm[2] or "")[2:]
+        if re.search(r"\barg0\b", bargs):
+            return None
         del lines[k]
     body = "\n".join(lines).rstrip()
     if re.search(r"\barg0->unk0\b|\*arg0\b|\breturn\b", body):
@@ -98,7 +100,26 @@ def ctor_body(text, label, structs):
                 fields[o] = f
     if re.search(r"\barg0->unk", body) and not fields:
         return None
-    return params, sig, re.sub(r"\barg0\b", "this", body), base, fields
+    return params, sig, re.sub(r"\barg0\b", "this", body), base, fields, bargs
+
+
+def base_call_args(mangled, args):
+    """Arguments of a base ctor call cast to its demangled parameter types (the overload)."""
+    d = subprocess.run(["c++filt", mangled], capture_output=True, text=True).stdout.strip()
+    m = re.search(r"\((.*)\)$", d)
+    types = [t.strip() for t in m[1].split(",")] if m and m[1] else []
+    parts, depth, cur = [], 0, ""
+    for ch in args:
+        if ch == "," and depth == 0:
+            parts.append(cur.strip())
+            cur = ""
+            continue
+        depth += (ch == "(") - (ch == ")")
+        cur += ch
+    parts.append(cur.strip())
+    if len(types) != len(parts):
+        return args
+    return ", ".join(f"({t}) ({p})" for t, p in zip(types, parts))
 
 
 def ctor_shapes(flags, size):
@@ -213,7 +234,12 @@ def main():
                     reasons["base mismatch"] += 1
                     continue
                 bnew = ctor_names(base) if "::" not in base else [f"_ZN{CC.mangle_cls(base)}C{k}Ev" for k in (2, 1)]
-                if b != bnew[0]:
+                if nt is not None and nt[5]:
+                    # base ctor with arguments: `: Base(args)`, the base's ctor must have that name already
+                    if not b.startswith(f"_ZN{CC.mangle_cls(base)}C2E") or b.endswith("C2Ev"):
+                        reasons["base ctor with arguments not named"] += 1
+                        continue
+                elif b != bnew[0]:
                     bg = pair_by_c2.get(b)
                     if not bg or base not in vptr_of or bg["vptr"] != vptr_of[base] \
                             or any(x.startswith("_Z") for _, x in bg["funcs"]):
@@ -271,9 +297,13 @@ def main():
         assert [es[k].name for k in idxs] == names, (cls, v)
         for k in idxs:
             es[k].vers = es[k].vers - {n}
-        params, sig, body, _, fields = nt if nt else ("", "v", "", None, {})
+        params, sig, body, bname, fields, bargs = nt if nt else ("", "v", "", None, {}, "")
         body = body + "\n" if body.strip() else ""
-        es.insert(idxs[0], FM.Entry(frozenset([n]), "cfunc", f"{cls}_ctor", f"{cls}::{cls}({params}) {{\n{body}}}\n"))
+        init = ""
+        if bargs:
+            k0, base0 = declared[cls]
+            init = f" : {base0}({base_call_args(bname, bargs)})"
+        es.insert(idxs[0], FM.Entry(frozenset([n]), "cfunc", f"{cls}_ctor", f"{cls}::{cls}({params}){init} {{\n{body}}}\n"))
         if fields:
             k, _ = declared[cls]
             fs = CC.struct_fields(types[k])
