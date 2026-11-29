@@ -115,15 +115,19 @@ def map_syms(path):
     return out
 
 
-def shifted_func(base_map, new_map):
-    """The symbol right before the first one whose address moved (that function changed size)."""
+def shifted_funcs(base_map, new_map):
+    """Functions that changed size: the function symbol before each place the shift grows."""
     a, b = map_syms(base_map), map_syms(new_map)
-    prev = None
+    prev, last, out = None, 0, set()
     for n, x in sorted(a.items(), key=lambda kv: kv[1]):
-        if n in b and b[n] != x:
-            return prev
+        if n not in b or " " in n or n.startswith(("D_", "jtbl_")):
+            continue
+        if b[n] - x != last:
+            if b[n] - x > last and prev:
+                out.add(prev)
+            last = b[n] - x
         prev = n
-    return None
+    return out
 
 
 def ctype_ret(proto):
@@ -663,8 +667,8 @@ def main():
             m = re.match(r"^(\w+):\S+: FAIL (.*)", l)
             if m and "MISMATCH" in m[2]:
                 n = first_bad_func(m[1], mod) or ""
-                if m[1] == ver and base_map.exists() and (n in ("", "func_00000000") or n.startswith("D_")):
-                    n = shifted_func(base_map, ROOT / f"tmp/build/{ver}/{mod}.map") or n
+                if m[1] == ver and base_map.exists():
+                    culprits |= shifted_funcs(base_map, ROOT / f"tmp/build/{ver}/{mod}.map")
                 culprits.add(n)
                 dm = structify._demangle(n) if n.startswith("_Z") else ""
                 mm = re.search(r"(~?\w+)\(", dm or "")
