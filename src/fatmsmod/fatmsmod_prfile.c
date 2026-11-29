@@ -1723,9 +1723,28 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00010854);
 
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00010A3C);
 
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00010BB0);
+void func_00010BB0(u16 *date, u16 *time) {
+    PfDate d;
+    PfTime t;
 
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00010C38);
+    func_00006B10(&d, &t);
+    *date = ((d.year - 1980) << 9) | (d.month << 5) | d.day;
+    *time = (t.hour << 11) | (t.minute << 5) | (t.second / 2);
+}
+
+void func_00010C38(FatDirEnt *de, s8 create) {
+    u16 date;
+    u16 time;
+
+    func_00010BB0(&date, &time);
+    de->wdate = date;
+    de->wtime = time;
+    if (create == 1) {
+        de->ctime = time;
+        de->cdate = date;
+    }
+    de->adate = date;
+}
 
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00010C9C);
 
@@ -2882,13 +2901,19 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00013240);
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_000221CC);
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00022314);
+void func_00022314(s32 arg0, s32 arg1, s32 arg2) {
+    if (D_0002C7CC != 0) {
+        func_000221CC(arg0, arg1, arg2);
+    } else {
+        func_00013240(arg0, arg1, arg2);
+    }
+}
 #endif
 
 #if FW_VERSION == 271
+INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00022314);
+
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00020EB0);
 
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_000216C4);

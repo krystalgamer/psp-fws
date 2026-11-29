@@ -299,7 +299,18 @@ s32 stub_pf_fopen(s32 a0, s32 a1, s32 a2) {
 #endif
 
 #if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00004E70);
+s32 func_00004E70(s32 a0, s32 a1, s32 a2) {
+    SceMsStubMsg msg;
+
+    msg.cmd = 0x1;
+    msg.p2 = a0;
+    msg.p3 = a1;
+    msg.p7 = a2;
+    if (FcpSendMsg(&msg) == -1) {
+        return 0;
+    }
+    return msg.ret;
+}
 #endif
 
 s32 stub_pf_fread(s32 a0, s32 a1, s32 a2, s32 a3) {
