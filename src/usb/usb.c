@@ -1219,7 +1219,15 @@ INCLUDE_ASM("nonmatchings/usb", func_00004050);
 
 INCLUDE_ASM("nonmatchings/usb", func_00004100);
 
-INCLUDE_ASM("nonmatchings/usb", func_000041FC);
+void func_000041FC(s32 n) {
+    UsbbdHwEp *ep = &g_usbbdHw.eps[n];
+
+    if (ep->flags & 1) {
+        ep->flags &= ~8;
+        ((volatile u32 *)0xBD800200)[n * 8] |= 0x80;
+        ep->flags &= ~1;
+    }
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/usb", func_00004258);
