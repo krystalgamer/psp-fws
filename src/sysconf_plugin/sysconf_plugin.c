@@ -1627,13 +1627,13 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00002058);
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000021C4);
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 282)
 void func_00000C34(void) {
     sceKernelPowerTick(1);
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00000C34);
 #endif
 
