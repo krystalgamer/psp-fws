@@ -84,7 +84,7 @@ segments:
       - [0xCD938, c, pafmini_0AD564]
       - [0xD7DA0, c, pafmini_0BB9C0]
       - [0xDEC94, c, pafmini_152_libgu]
-      - [0xE5E04, c, pafmini_152_libgum]
+      - [0xE2B80, c, pafmini_152_libgum]
       - [0xE5F78, c, pafmini_0E5EF8]
       - [0xE8020, c, pafmini_crtend]
       - [0xE8078, c, pafmini_addsub_df]
@@ -125,6 +125,7 @@ segments:
       - [0xF9514, .rodata, pafmini_0AD564]
       - [0xF9ABC, .rodata, pafmini_0BB9C0]
       - [0xFA61C, .rodata, pafmini_152_libgu]
+      - [0xFAE8C, .rodata, pafmini_152_libgum]
       - [0xFAECC, .rodata, pafmini_0E5EF8]
       - [0xFAEDC, .rodata, pafmini__fpcmp_parts_df]
   - name: pafmini_seg1
