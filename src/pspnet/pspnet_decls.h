@@ -744,6 +744,9 @@ void func_00004430(struct ifnet *ifp, struct ifreq *ifr);
 void func_00005404(void *arg0);
 void func_00005744(struct Unk_func_00005744_0 *arg0);
 s32 func_000064CC(struct socket *so, u32 cmd, void *data);
+#if FW_VERSION == 271
+void func_00006AA0(void *arg0);
+#endif
 void func_00006AA8(void *arg0);
 s32 func_00007020(void *a0, void *a1, void *a2, void *a3);
 void func_000075C0(struct ifnet *ifp);
