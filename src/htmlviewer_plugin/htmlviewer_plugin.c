@@ -534,7 +534,7 @@ void func_00000614(void) {
 }
 #endif
 
-#if FW_VERSION == 250 || FW_VERSION >= 282
+#if FW_VERSION < 260 || FW_VERSION >= 282
 INCLUDE_RODATA("nonmatchings/htmlviewer_plugin", D_00006BB8);
 #endif
 
@@ -704,7 +704,7 @@ INCLUDE_RODATA("nonmatchings/htmlviewer_plugin", D_00008CC4);
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_000006E8);
 #endif
 
-#if FW_VERSION == 250 || (FW_VERSION >= 300 && FW_VERSION < 310)
+#if FW_VERSION < 260 || (FW_VERSION >= 300 && FW_VERSION < 310)
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00000614);
 #endif
 
@@ -972,7 +972,7 @@ INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00000660);
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00000A2C);
 #endif
 
-#if FW_VERSION == 250
+#if FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_000006DC);
 #endif
 
@@ -994,6 +994,10 @@ s32 func_000006DC(void) {
     }
     return 0;
 }
+#endif
+
+#if FW_VERSION == 201
+INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00000770);
 #endif
 
 #if FW_VERSION == 250 || FW_VERSION >= 282
@@ -1020,7 +1024,7 @@ void func_00000C9C(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 310
+#if FW_VERSION == 201 || FW_VERSION >= 310
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00000784);
 #endif
 
@@ -1036,6 +1040,16 @@ s32 func_00000784(s32 arg0) {
     }
     return var_v0;
 }
+#endif
+
+#if FW_VERSION == 201
+INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_000007DC);
+
+INCLUDE_RODATA("nonmatchings/htmlviewer_plugin", D_00006EC4);
+
+INCLUDE_RODATA("nonmatchings/htmlviewer_plugin", D_0000418C);
+
+INCLUDE_RODATA("nonmatchings/htmlviewer_plugin", D_0000419C);
 #endif
 
 #if FW_VERSION >= 350
@@ -1096,7 +1110,7 @@ INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00000C78_v300);
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_000007DC);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/htmlviewer_plugin", D_00006EC4);
 
 INCLUDE_RODATA("nonmatchings/htmlviewer_plugin", D_00006ED4);
@@ -1116,9 +1130,15 @@ INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_000008B4);
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00003B90);
 #endif
 
-#if FW_VERSION == 250 || FW_VERSION >= 282
+#if FW_VERSION < 260 || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_000008E0);
+#endif
 
+#if FW_VERSION == 201
+INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00000920);
+#endif
+
+#if FW_VERSION == 250 || FW_VERSION >= 282
 void func_00000920(void) {
     func_00003B90(0, 0);
 }
@@ -1197,6 +1217,10 @@ void func_00000FC4(void) {
 }
 #endif
 
+#if FW_VERSION == 201
+INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00000940);
+#endif
+
 #if FW_VERSION == 250 || FW_VERSION == 282
 void func_00000940(struct Unk_func_00000940_0 *arg0) {
     InputDevice_PspPad_EnableAnalogThreshold(0x40);
@@ -1207,6 +1231,10 @@ void func_00000940(struct Unk_func_00000940_0 *arg0) {
     ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10007, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00000920), (void*) (0));
     arg0->unk14 = (s32) (arg0->unk14 | 0x20);
 }
+#endif
+
+#if FW_VERSION == 201
+INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_000004FC);
 #endif
 
 #if FW_VERSION == 250 || FW_VERSION >= 282
@@ -1223,7 +1251,9 @@ INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00000A90);
 
 #if FW_VERSION >= 310
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_000011A4);
+#endif
 
+#if FW_VERSION == 201 || FW_VERSION >= 310
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00000AD0);
 #endif
 
@@ -1242,12 +1272,22 @@ void func_00000AD0(void) {
 
 #if FW_VERSION == 250 || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00000B24);
+#endif
 
+#if FW_VERSION < 260 || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00000BBC);
+#endif
 
+#if FW_VERSION == 250 || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00000C24);
+#endif
 
+#if FW_VERSION < 260 || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00000C78);
+#endif
+
+#if FW_VERSION == 201
+INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00000668);
 #endif
 
 #if FW_VERSION >= 300
@@ -1260,7 +1300,7 @@ INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00001300);
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00001FC4);
 #endif
 
-#if FW_VERSION == 250 || (FW_VERSION >= 282 && FW_VERSION < 350)
+#if FW_VERSION < 260 || (FW_VERSION >= 282 && FW_VERSION < 350)
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00000CC0);
 #endif
 
@@ -1268,15 +1308,23 @@ INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00000CC0);
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00000D14);
 #endif
 
-#if FW_VERSION == 250 || FW_VERSION == 282
+#if FW_VERSION < 260 || FW_VERSION == 282
 void func_00000D14(void) {
     InputDevice_PspPad_Unlock();
     func_00003980(4);
 }
 #endif
 
-#if FW_VERSION == 250 || FW_VERSION >= 282
+#if FW_VERSION == 201
+INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_0000072C);
+#endif
+
+#if FW_VERSION < 260 || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00000D38);
+#endif
+
+#if FW_VERSION == 201
+INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_000009C0);
 #endif
 
 #if FW_VERSION < 282
@@ -1285,6 +1333,10 @@ INCLUDE_RODATA("nonmatchings/htmlviewer_plugin", D_00004F64);
 INCLUDE_RODATA("nonmatchings/htmlviewer_plugin", D_00004F6C);
 
 INCLUDE_RODATA("nonmatchings/htmlviewer_plugin", D_00004F74);
+#endif
+
+#if FW_VERSION == 201
+INCLUDE_RODATA("nonmatchings/htmlviewer_plugin", D_00004210);
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
@@ -1306,8 +1358,20 @@ void func_00000F60(void) {
 }
 #endif
 
-#if FW_VERSION == 250 || FW_VERSION >= 282
+#if FW_VERSION < 260 || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00000F84);
+#endif
+
+#if FW_VERSION == 201
+INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00001174);
+
+INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00001208);
+
+INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00000C7C);
+
+INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00001304);
+
+INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00000CFC);
 #endif
 
 #if FW_VERSION >= 310
@@ -1371,13 +1435,21 @@ INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00001A14);
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00001A50);
 #endif
 
-#if FW_VERSION == 250
+#if FW_VERSION < 260
 INCLUDE_RODATA("nonmatchings/htmlviewer_plugin", D_00004FF0);
 #endif
 
 #if FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/htmlviewer_plugin", D_00006FA0);
+#endif
 
+#if FW_VERSION == 201
+INCLUDE_RODATA("nonmatchings/htmlviewer_plugin", D_00004298);
+
+INCLUDE_RODATA("nonmatchings/htmlviewer_plugin", D_000042B0);
+#endif
+
+#if FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/htmlviewer_plugin", D_00005010);
 #endif
 
@@ -1399,7 +1471,9 @@ INCLUDE_RODATA("nonmatchings/htmlviewer_plugin", D_000061EC);
 INCLUDE_RODATA("nonmatchings/htmlviewer_plugin", D_0000502C);
 
 INCLUDE_RODATA("nonmatchings/htmlviewer_plugin", D_00005044);
+#endif
 
+#if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/htmlviewer_plugin", D_0000505C);
 
 INCLUDE_RODATA("nonmatchings/htmlviewer_plugin", D_0000507C);
@@ -1417,7 +1491,7 @@ INCLUDE_RODATA("nonmatchings/htmlviewer_plugin", D_00005084);
 INCLUDE_RODATA("nonmatchings/htmlviewer_plugin", D_00006270);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/htmlviewer_plugin", D_00005094);
 #endif
 
@@ -1455,6 +1529,52 @@ INCLUDE_RODATA("nonmatchings/htmlviewer_plugin", D_00005BF0);
 INCLUDE_RODATA("nonmatchings/htmlviewer_plugin", D_0000512C);
 
 INCLUDE_RODATA("nonmatchings/htmlviewer_plugin", D_0000513C);
+#endif
+
+#if FW_VERSION == 201
+INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00000E38);
+
+INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00000ED0);
+
+INCLUDE_RODATA("nonmatchings/htmlviewer_plugin", D_000043E4);
+
+INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00000F94);
+
+INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_000010F4);
+
+INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00001238_v201);
+
+INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00001288);
+
+INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_000012C4);
+
+INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00001418);
+
+INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_000015C0);
+
+INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_000016A0);
+
+INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_000017EC);
+
+INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_000018E4);
+
+INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_000024FC);
+
+INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00001A4C);
+
+INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00001AB0);
+
+INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00001BEC);
+
+INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00001C48);
+
+INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00001D3C);
+
+INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00001D94);
+
+INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00002D4C);
+
+INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00002E84);
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
@@ -1557,7 +1677,9 @@ void func_00000F50(void) {
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00000F84);
 #endif
 
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00001174);
+#endif
 
 #if FW_VERSION == 250
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00001208);
@@ -1579,9 +1701,27 @@ s32 func_00001208(void) {
 }
 #endif
 
+#if FW_VERSION == 201
+INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00001238);
+#else
 void func_00001238(s32 arg0) {
     vsh::RaiseFatalError((unsigned int) (arg0));
 }
+#endif
+
+#if FW_VERSION == 201
+INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00001EB0);
+
+INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00001F68);
+
+INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00001FB8);
+
+INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_0000204C);
+
+INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00002068);
+
+INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_000020A0);
+#endif
 
 #if FW_VERSION >= 270 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_000012FC);
@@ -1599,11 +1739,15 @@ INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_000012E0);
 
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00002E60);
-#else
+#endif
+
+#if FW_VERSION >= 250 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00001304);
 #endif
 
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00001368);
+#endif
 
 #if FW_VERSION >= 270 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00001478);
@@ -1615,7 +1759,7 @@ INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_000015CC);
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_000016D0);
 #endif
 
-#if FW_VERSION < 270
+#if FW_VERSION >= 250 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00000E38);
 #endif
 
@@ -1629,7 +1773,7 @@ INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00001468);
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_00000F38);
 #endif
 
-#if FW_VERSION < 270
+#if FW_VERSION >= 250 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin", func_0000100C);
 #endif
 
