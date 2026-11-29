@@ -765,7 +765,7 @@ int func_0000BB58(const void *s1, const void *s2, int n);
 u8 *func_0000BB98(u8 *dst, u8 *src, s32 n);
 void *func_0000BBCC(void *s, int c, int n);
 char *func_0000BBF8(char *dst, const char *src);
-int func_0000BC98(const char *s1, const char *s2);
+s32 func_0000BC98(const char *s1, const char *s2);
 char *func_0000BDF0(const char *s, int c);
 int func_0000BE38(const char *s);
 char *func_0000C0AC(const char *s, int c);
