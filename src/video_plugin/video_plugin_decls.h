@@ -295,6 +295,13 @@ public:
 #define LAYOUT_103_P16 0
 #endif
 
+/* class layouts: fields moved by 24 bytes from FW 103 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 103
+#define LAYOUT_103_P24 (24)
+#else
+#define LAYOUT_103_P24 0
+#endif
+
 /* class layouts: fields moved by 4 bytes from FW 103 on (per-function offsets; classes not identified) */
 #if FW_VERSION >= 103
 #define LAYOUT_103_P4 (4)
@@ -349,6 +356,13 @@ public:
 #define LAYOUT_150_P80 (80)
 #else
 #define LAYOUT_150_P80 0
+#endif
+
+/* class layouts: fields moved by 4 bytes from FW 201 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 201
+#define LAYOUT_201_P4 (4)
+#else
+#define LAYOUT_201_P4 0
 #endif
 
 /* class layouts: fields moved by 48 bytes from FW 201 on (per-function offsets; classes not identified) */

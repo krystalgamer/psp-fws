@@ -6854,26 +6854,14 @@ void func_0001FC28(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION < 201
 void func_0001FC48(s32 arg0) {
-    func_00036A38(arg0 + 0x218);
+    func_00036A38(arg0 + (0x200 + LAYOUT_103_P24 + LAYOUT_150_P8));
 }
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/video_plugin", func_0001FC48);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void func_0001FC48(s32 arg0) {
-    func_00036A38(arg0 + 0x220);
-}
-#endif
-
-#if FW_VERSION == 100
-void func_0001FC48(s32 arg0) {
-    func_00036A38(arg0 + 0x200);
-}
 #endif
 
 #if FW_VERSION == 103
@@ -7021,26 +7009,14 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00020634);
 INCLUDE_ASM("nonmatchings/video_plugin", func_000206DC);
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION < 201
 void func_00020758(s32 arg0, s32 arg1) {
-    func_000365E0(arg0 + 0x218, arg1);
+    func_000365E0(arg0 + (0x200 + LAYOUT_103_P24 + LAYOUT_150_P8), arg1);
 }
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/video_plugin", func_00020758);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00020758(s32 arg0, s32 arg1) {
-    func_000365E0(arg0 + 0x220, arg1);
-}
-#endif
-
-#if FW_VERSION == 100
-void func_00020758(s32 arg0, s32 arg1) {
-    func_000365E0(arg0 + 0x200, arg1);
-}
 #endif
 
 #if FW_VERSION == 103
