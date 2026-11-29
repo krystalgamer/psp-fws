@@ -33,18 +33,7 @@ Class_000B0700_4::~Class_000B0700_4() {
     D_000B61F0 = 0;
 }
 
-void func_000284AC(struct Unk_func_000284AC_0 *arg0, s32 arg1, s32 arg2) {
-    arg0->unkC = arg2;
-    arg0->unk0 = &D_000B10E0;
-    arg0->unk8 = arg1;
-    arg0->unk4 = 0;
-}
-
-void func_000284C8(struct Unk_func_000284C8_0 *arg0, s32 arg1, s32 arg2) {
-    arg0->unkC = arg2;
-    arg0->unk0 = &D_000B10E0;
-    arg0->unk8 = arg1;
-    arg0->unk4 = 0;
+Class_000B10E0::Class_000B10E0(s32 arg1, s32 arg2) : unk4(0), unk8(arg1), unkC(arg2) {
 }
 
 Class_000B10E0::~Class_000B10E0() {
@@ -59,7 +48,7 @@ void *func_00028540(s32 arg0, s32 arg1) {
     var_v0 = D_000B61F4;
     if (var_v0 == 0) {
         temp_v0 = ((s32) operator new((unsigned int) (0x10)));
-        func_000284C8(temp_v0, arg0, arg1);
+        _ZN14Class_000B10E0C1Eii(temp_v0, arg0, arg1);
         D_000B61F4 = (s32) temp_v0;
         var_v0 = (s32) temp_v0;
     }
@@ -75,7 +64,7 @@ void *func_00028540(s32 arg0, s32 arg1) {
     var_v0 = D_000B61F4;
     if (var_v0 == 0) {
         temp_v0 = ((s32) operator new((unsigned int) (0x10)));
-        func_000284C8(temp_v0, arg0, arg1);
+        _ZN14Class_000B10E0C1Eii(temp_v0, arg0, arg1);
         D_000B61F4 = (s32) temp_v0;
         var_v0 = (s32) temp_v0;
     }
@@ -91,7 +80,7 @@ void *func_00028540(s32 arg0, s32 arg1) {
     var_v0 = D_000B61F4;
     if (var_v0 == 0) {
         temp_v0 = ((s32) operator new((unsigned int) (0x10)));
-        func_000284C8(temp_v0, arg0, arg1);
+        _ZN14Class_000B10E0C1Eii(temp_v0, arg0, arg1);
         D_000B61F4 = (s32) temp_v0;
         var_v0 = (s32) temp_v0;
     }

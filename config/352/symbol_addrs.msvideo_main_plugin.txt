@@ -532,3 +532,5 @@ _ZN14Class_000B2960C2Ev = 0x0003A298; // type:func
 _ZN14Class_000B2960C1Ev = 0x0003A2C8; // type:func
 _ZN14Class_000B2D20C2Ev = 0x0003E1F0; // type:func
 _ZN14Class_000B2D20C1Ev = 0x0003E220; // type:func
+_ZN14Class_000B10E0C2Eii = 0x000284AC; // type:func
+_ZN14Class_000B10E0C1Eii = 0x000284C8; // type:func
