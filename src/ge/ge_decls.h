@@ -195,7 +195,6 @@ void func_00001FCC(s32 arg0, s32 arg1, s32 arg2);
 s32 func_00001FF8(void);
 s32 func_00002990(s32, s32, s32, s32, s32);
 s32 func_0000428C(s32, s32, s32, s32, s32);
-void _sceGeErrorInterrupt(u32 attr, u32 unk1, s32 arg2);
 s32 func_00005140(s32, s32, s32, s32, s32);
 s32 module_start(void);
 void *sceGeEdramGetAddr(void);
