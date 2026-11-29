@@ -2,6 +2,7 @@
  "funcs": {
   "func_00000000": "void func_00000000(u32 arg0);",
   "func_00000028": "s32 func_00000028(s32 arg0);",
+  "func_000001FC": "#if FW_VERSION == 352\ns32 func_000001FC(s32);\n#endif",
   "func_000004C4": "s32 func_000004C4(void);",
   "func_0000070C": "s32 func_0000070C(void);",
   "func_000012B8": "s32 func_000012B8(void);",
@@ -10,6 +11,7 @@
   "func_00001D04": "void func_00001D04(s32 arg0);",
   "func_00001E08": "void func_00001E08(s32 arg0);",
   "func_00001E78": "void func_00001E78(s32 arg0);",
+  "func_00001F2C": "#if FW_VERSION == 352\nvoid func_00001F2C(void);\n#endif",
   "func_000025F0": "s32 func_000025F0(s32);",
   "func_00002B54": "void func_00002B54(s32 arg0);",
   "func_00002BB4": "void func_00002BB4(s32 arg0);",
@@ -28,6 +30,7 @@
   "func_000048AC": "s32 func_000048AC(s32);",
   "func_00004954": "s32 func_00004954(s32);",
   "func_00004A08": "void func_00004A08(s32 arg0, s32 arg1);",
+  "func_00004A40": "#if FW_VERSION == 352\nvoid func_00004A40(s32 arg0, s32 arg1);\n#endif",
   "module_reboot_before": "s32 module_reboot_before(void);",
   "module_reboot_phase": "s32 module_reboot_phase(s32 arg0);",
   "sceAudioRoutingGetMode": "s32 sceAudioRoutingGetMode(void);",
@@ -35,6 +38,7 @@
   "sceAudioRoutingSetMode": "s32 sceAudioRoutingSetMode(s32 arg0);",
   "sceAudioRoutingSetVolumeMode": "s32 sceAudioRoutingSetVolumeMode(s32 arg0);",
   "sceCodecSelectVolumeTable": "M2C_UNK sceCodecSelectVolumeTable(s32);",
+  "sceCtrlSetButtonIntercept": "#if FW_VERSION == 352\nu32 sceCtrlSetButtonIntercept(u32, u32);\n#endif",
   "sceDisplaySetHoldMode": "s32 sceDisplaySetHoldMode(s32);",
   "sceDisplaySetMode": "s32 sceDisplaySetMode(s32, s32, s32);",
   "sceImposeChanges": "s32 sceImposeChanges(void);",
@@ -56,6 +60,7 @@
   "scePowerIsPowerOnline": "s32 scePowerIsPowerOnline(void);",
   "scePowerRequestSuspend": "s32 scePowerRequestSuspend(void);"
  },
+ "types": {},
  "vars": {
   "D_0000F334": "extern s32 D_0000F334;",
   "D_0000F510": "extern u32 *D_0000F510;",
