@@ -197,7 +197,8 @@ s32 func_00001578(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_000015AC);
+void func_000015AC(void) {
+}
 #endif
 
 #if FW_VERSION >= 303
@@ -431,7 +432,7 @@ s32 func_000035C4(void *arg0) {
 }
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 func_000035C4(void *arg0) {
     s32 temp_a3;
     void *var_v1;
@@ -446,10 +447,6 @@ s32 func_000035C4(void *arg0) {
     M2C_FIELD(var_v1, s32 *, 0x4DC) = 0;
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_000035C4);
 #endif
 
 #if FW_VERSION == 100
@@ -486,7 +483,7 @@ s32 func_0000361C(void *arg0) {
 }
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 func_0000361C(void *arg0) {
     s32 temp_a3;
     void *var_v1;
@@ -501,10 +498,6 @@ s32 func_0000361C(void *arg0) {
     M2C_FIELD(var_v1, s32 *, 0x4D8) = 0;
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_0000361C);
 #endif
 
 #if FW_VERSION == 100
