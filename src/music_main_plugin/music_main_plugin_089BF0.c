@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "music_main_plugin_decls.h"
 
@@ -232,10 +234,8 @@ void func_0008B390(struct Unk_func_0008B390_0 *arg0) {
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
-void func_0008B390(struct Unk_func_0008B390_0 *arg0) {
-    _ZN14Class_000A2088C2Ei((Unk_func_00086A54_0*) arg0, (s32) &D_000A2470);
-    arg0->unk0 = &D_000A2490;
-    arg0->unk18 = 0;
+Class_000A2490::Class_000A2490() : Class_000A2088((int) ((s32) &D_000A2470)) {
+    this->unk18 = 0;
 }
 #endif
 
@@ -296,9 +296,7 @@ void func_0008B6B8(M2C_UNK **arg0) {
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
-void func_0008B6B8(M2C_UNK **arg0) {
-    _ZN14Class_000A2088C2Ei((Unk_func_00086A54_0*) arg0, (s32) &D_000A24A0);
-    *arg0 = &D_000A24C0;
+Class_000A24C0::Class_000A24C0() : Class_000A2088((int) ((s32) &D_000A24A0)) {
 }
 #endif
 

@@ -771,6 +771,7 @@ class Class_0009BC50 : public Class_0009E218 {
 public:
     u8 padC[0x404];
     s32 unk410;
+    Class_0009BC50();
     virtual ~Class_0009BC50();
 };
 #endif
@@ -779,6 +780,7 @@ public:
 /* vtable _ZTV14Class_0009E470 is data (vptr = label - 8 + 8) */
 class Class_0009E470 : public Class_0009E218 {
 public:
+
 
     Class_0009E470();
     virtual ~Class_0009E470();
@@ -1363,6 +1365,7 @@ public:
 /* vtable _ZTV14Class_000A2270 is data (vptr = label - 8 + 8) */
 class Class_000A2270 : public Class_000A2088 {
 public:
+    Class_000A2270();
 
     virtual ~Class_000A2270();
 };
@@ -1381,6 +1384,7 @@ public:
 /* vtable _ZTV14Class_000A22A0 is data (vptr = label - 8 + 8) */
 class Class_000A22A0 : public Class_000A2088 {
 public:
+    Class_000A22A0();
 
     virtual ~Class_000A22A0();
 };
@@ -1399,6 +1403,7 @@ public:
 /* vtable _ZTV14Class_000A22D0 is data (vptr = label - 8 + 8) */
 class Class_000A22D0 : public Class_000A2088 {
 public:
+    Class_000A22D0();
 
     virtual ~Class_000A22D0();
 };
@@ -1462,6 +1467,8 @@ public:
 /* vtable _ZTV14Class_000A2490 is data (vptr = label - 8 + 8) */
 class Class_000A2490 : public Class_000A2088 {
 public:
+    s32 unk18;
+    Class_000A2490();
 
     virtual ~Class_000A2490();
 };
@@ -1480,6 +1487,7 @@ public:
 /* vtable _ZTV14Class_000A24C0 is data (vptr = label - 8 + 8) */
 class Class_000A24C0 : public Class_000A2088 {
 public:
+    Class_000A24C0();
 
     virtual ~Class_000A24C0();
 };
@@ -5084,6 +5092,7 @@ struct Class_000A2490 {
     s32 unkC;
     s32 unk10;
     s32 unk14;
+    s32 unk18;
 };
 struct Class_000A24B0 {
     void *vptr;
@@ -5894,6 +5903,7 @@ s32 _ZN14Class_0009BB48D2Ev(s32);
 void _ZN14Class_0009BBB8D0Ev(M2C_UNK **arg0);
 void _ZN14Class_0009BBB8D1Ev(M2C_UNK **arg0);
 void _ZN14Class_0009BBB8D2Ev(M2C_UNK **arg0);
+void _ZN14Class_0009BC50C1Ev(struct Unk_func_0001AF98_0 *arg0);
 void _ZN14Class_0009BC50D0Ev(M2C_UNK **arg0);
 void _ZN14Class_0009BC50D1Ev(M2C_UNK **arg0);
 void _ZN14Class_0009BC50D2Ev(M2C_UNK **arg0);
@@ -6150,16 +6160,19 @@ void _ZN14Class_000A2260C2Eii(s32 **arg0, s32 arg1, s32 arg2);
 void _ZN14Class_000A2260D0Ev(s32 **arg0);
 void _ZN14Class_000A2260D1Ev(s32 **arg0);
 void _ZN14Class_000A2260D2Ev(s32 **arg0);
+void _ZN14Class_000A2270C1Ev(M2C_UNK **arg0);
 void _ZN14Class_000A2290C1Eii(s32 **arg0, s32 arg1, s32 arg2);
 void _ZN14Class_000A2290C2Eii(s32 **arg0, s32 arg1, s32 arg2);
 void _ZN14Class_000A2290D0Ev(s32 **arg0);
 void _ZN14Class_000A2290D1Ev(s32 **arg0);
 void _ZN14Class_000A2290D2Ev(s32 **arg0);
+void _ZN14Class_000A22A0C1Ev(M2C_UNK **arg0);
 void _ZN14Class_000A22C0C1Eii(s32 **arg0, s32 arg1, s32 arg2);
 void _ZN14Class_000A22C0C2Eii(s32 **arg0, s32 arg1, s32 arg2);
 void _ZN14Class_000A22C0D0Ev(s32 **arg0);
 void _ZN14Class_000A22C0D1Ev(s32 **arg0);
 void _ZN14Class_000A22C0D2Ev(s32 **arg0);
+void _ZN14Class_000A22D0C1Ev(M2C_UNK **arg0);
 void _ZN14Class_000A2328C1Eii(s32 **arg0, s32 arg1, s32 arg2);
 void _ZN14Class_000A2328C2Eii(s32 **arg0, s32 arg1, s32 arg2);
 void _ZN14Class_000A2328D0Ev(s32 **arg0);
@@ -6175,11 +6188,13 @@ void _ZN14Class_000A2480C2Eii(s32 **arg0, s32 arg1, s32 arg2);
 void _ZN14Class_000A2480D0Ev(s32 **arg0);
 void _ZN14Class_000A2480D1Ev(s32 **arg0);
 void _ZN14Class_000A2480D2Ev(s32 **arg0);
+void _ZN14Class_000A2490C1Ev(struct Unk_func_0008B390_0 *arg0);
 void _ZN14Class_000A24B0C1Eii(s32 **arg0, s32 arg1, s32 arg2);
 void _ZN14Class_000A24B0C2Eii(s32 **arg0, s32 arg1, s32 arg2);
 void _ZN14Class_000A24B0D0Ev(s32 **arg0);
 void _ZN14Class_000A24B0D1Ev(s32 **arg0);
 void _ZN14Class_000A24B0D2Ev(s32 **arg0);
+void _ZN14Class_000A24C0C1Ev(M2C_UNK **arg0);
 void _ZN14Class_000A24E0C1Ev(s32 **arg0, s32 arg1, s32 arg2);
 s32 _ZN14Class_000A24E0C2Ev(void);
 void _ZN14Class_000A24E0D0Ev(s32 **arg0);

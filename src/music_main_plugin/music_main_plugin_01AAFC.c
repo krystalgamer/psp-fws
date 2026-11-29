@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "music_main_plugin_decls.h"
 
@@ -36,10 +38,8 @@ __asm__(".globl _ZTV14Class_0009BC50\n_ZTV14Class_0009BC50 = D_00099220 - 8\n");
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 330
-void func_0001ADA4(struct Unk_func_0001ADA4_0 *arg0) {
-    _ZN14Class_0009E218C2Ev(arg0);
-    arg0->unk0 = &D_0009BBD8;
-    arg0->unk4 = 2;
+Class_0009BC50::Class_0009BC50() {
+    this->unk4 = 2;
 }
 #endif
 
@@ -82,11 +82,17 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_01AAFC", func_00022970);
 Class_0009E470::Class_0009E470() {
     this->unk4 = 1;
 }
-#else
-void func_0001AF98(struct Unk_func_0001AF98_0 *arg0) {
-    _ZN14Class_0009E218C2Ev(arg0);
-    arg0->unk0 = &D_0009BC50;
-    arg0->unk4 = 1;
+#endif
+
+#if FW_VERSION == 260
+Class_0009BC50::Class_0009BC50() {
+    this->unk4 = 1;
+}
+#endif
+
+#if FW_VERSION >= 271 && FW_VERSION < 330
+Class_0009E470::Class_0009E470() {
+    this->unk4 = 1;
 }
 #endif
 
