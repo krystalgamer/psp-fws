@@ -352,9 +352,19 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00000740);
 
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000054C);
+#endif
 
+#if FW_VERSION >= 282 && FW_VERSION < 350
+void func_000005EC(s32 arg0) {
+    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_0001EF80));
+}
+#endif
+
+#if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000005EC);
+#endif
 
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00000610);
 
 void func_0000073C(void) {
