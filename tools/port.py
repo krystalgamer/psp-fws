@@ -288,10 +288,26 @@ def main():
             names_needed.update({m: t for m, t in base.items()})
     if a.apply and names_needed:
         # name DST's auto-named globals like SRC's (the base label of each struct global)
+        # scoped first: only DST's own source entries take the new names; other versions' C that shares
+        # the auto label (another address there) keeps it. Then every version that has the same auto label
+        # and no global of that name yet (DST's shared entries use the label too); global rename last.
         specs = [f"{a.dst_ver}:{t}={m}" for m, t in names_needed.items()]
-        r = subprocess.run([str(ROOT / ".venv/bin/python"), str(ROOT / "tools/rename_sym.py"), a.module, *specs, "--force"],
-                           cwd=ROOT, capture_output=True, text=True)
-        print(r.stdout.strip().splitlines()[-1] if r.stdout.strip() else r.stderr.strip()[-500:])
+        wide = []
+        for m, t in names_needed.items():
+            vs = [a.dst_ver]
+            for cfg in sorted((ROOT / "config").glob(f"*/symbol_addrs.{a.module}.txt")):
+                v = cfg.parent.name
+                if v == a.dst_ver or re.search(rf"^\s*{m}\s*=", cfg.read_text(), re.M):
+                    continue
+                if subprocess.run(["grep", "-rqsw", t, str(ROOT / "tmp/asm" / v / a.module)]).returncode == 0:
+                    vs.append(v)
+            wide.append(f"{','.join(vs)}:{t}={m}")
+        for sp, extra in ((specs, ["--scoped"]), (wide, []), (specs, [])):
+            r = subprocess.run([str(ROOT / ".venv/bin/python"), str(ROOT / "tools/rename_sym.py"), a.module, *sp,
+                                "--force", *extra], cwd=ROOT, capture_output=True, text=True)
+            print(r.stdout.strip().splitlines()[-1] if r.stdout.strip() else r.stderr.strip()[-500:])
+            if r.returncode == 0 and "verification failed" not in r.stdout:
+                break
     if a.apply and matched:
         decls = work / "_all.h"
         decls.write_text("".join(df.read_text() for _, df in matched))
