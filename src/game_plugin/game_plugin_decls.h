@@ -25,6 +25,9 @@ public:
 }
 class PageManager {
 public:
+    /* polymorphic (derived classes share its vptr), destructor trivial (none called) */
+    PAF_VSLOT(00);
+    PageManager(int);
     int ReturnTopmenu(int);
     static int Clear();
     static int Exit();
@@ -33,7 +36,7 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00012158 is data (D_00012158 - 8); D2 not in the binary */
-class Class_00012158 {
+class Class_00012158 : public PageManager {
 public:
     virtual ~Class_00012158();
 };
