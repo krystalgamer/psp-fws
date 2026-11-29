@@ -446,7 +446,5 @@ func_00017AA0 = 0x00017AA0; // type:func
 func_00017AC4 = 0x00017AC4; // type:func
 func_00017AE0 = 0x00017AE0; // type:func
 func_00017AFC = 0x00017AFC; // type:func
-func_00017B18 = 0x00017B18; // type:func
-func_00017B40 = 0x00017B40; // type:func
 func_00017B7C = 0x00017B7C; // type:func
 func_00017BD4 = 0x00017BD4; // type:func

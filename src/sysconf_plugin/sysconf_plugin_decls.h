@@ -50,6 +50,14 @@ namespace vsh {
 }
 #endif
 
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0001EF18: D_0001EF18 - 8; D2 not in the binary */
+class Class_0001EF18 {
+public:
+    virtual ~Class_0001EF18();
+};
+#endif
+
 struct D_0001F31C_s {
     u8 pad0[0x8];
     volatile s32 unk8;
@@ -161,8 +169,12 @@ struct Unk_func_00017AFC_0 {
 typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
+typedef struct Class_0001EF18 Class_0001EF18;
 typedef struct PageManager PageManager;
 typedef struct PhHandler PhHandler;
+struct Class_0001EF18 {
+    void *vptr;
+};
 struct PageManager {
     void *vptr;
 };
@@ -253,12 +265,14 @@ void func_000005EC(s32 arg0);
 M2C_UNK func_00000610(M2C_UNK, M2C_UNK);
 void func_00000684(void);
 void func_000006A4(void);
+void func_000006F4(void *);
 void func_0000070C(void);
 void func_0000073C(void);
 void func_0000075C(void);
 void func_0000075C_v271(void);
 s32 func_00000770(void);
 void func_00000824(void **arg0);
+void func_00000844(void *);
 void func_00000864(void **arg0);
 void func_000008C0(void **arg0, void *arg1);
 s32 func_000008E0(void);

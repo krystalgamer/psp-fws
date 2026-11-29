@@ -1,7 +1,14 @@
 /* lang: c++ */
-/* cflags: -Os */
+/* cflags: -Os -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
+#pragma interface
 #include "common.h"
 #include "sysconf_plugin_decls.h"
+
+#if FW_VERSION >= 260
+/* this unit's copy of the vtable was a discarded COMDAT: its references resolved to 0 (vptr = 8) */
+__asm__("_ZTV14Class_0001EF18 = 0\n");
+#endif
 
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00000000);
@@ -7138,8 +7145,6 @@ void func_00017AFC(struct Unk_func_00017AFC_0 *arg0, s32 arg1) {
 void func_00017B18(void *arg0, s32 arg1) {
     ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageActivate((char const*) (arg1));
 }
-#else
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00017B18);
 #endif
 
 #if FW_VERSION < 282
@@ -7151,7 +7156,18 @@ void func_0000EE48(void *arg0, s32 arg1) {
     ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageRoot((char const*) (arg1));
 }
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000EE64);
 #endif
 
+#if FW_VERSION < 260
+INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000EE64);
+
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00017B40);
+#elif FW_VERSION < 282
+Class_0001EF18::~Class_0001EF18() {
+    func_000006F4((u8 *) this + 0x20);
+}
+#else
+Class_0001EF18::~Class_0001EF18() {
+    func_00000844((u8 *) this + 0x20);
+}
+#endif
