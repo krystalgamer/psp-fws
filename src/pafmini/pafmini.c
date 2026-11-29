@@ -1436,7 +1436,7 @@ INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View8PageOpenEPvii);
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View8PageOpenEPKcii);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void paf::View::PageOpen(char const* cxxp1, int cxxp2, int cxxp3) {
     struct Unk_scePaf_F609FA81_0 *arg0 = (struct Unk_scePaf_F609FA81_0 *) this;
     s32 arg1 = (s32) cxxp1;
@@ -1445,7 +1445,7 @@ void paf::View::PageOpen(char const* cxxp1, int cxxp2, int cxxp3) {
     void *sp0;
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x50);
+    temp_v0 = M2C_FIELD(arg0, s32 *, (0x50 + LAYOUT_150_P4));
     if (temp_v0 == 0) {
 
     } else if (PAF_Resource_GetPageNodeByID(temp_v0, arg1, &sp0) == 0) {
@@ -1464,24 +1464,6 @@ void paf::View::PageOpen(char const* cxxp1, int cxxp2, int cxxp3) {
     s32 temp_v0;
 
     temp_v0 = arg0->unk58;
-    if (temp_v0 == 0) {
-
-    } else if (PAF_Resource_GetPageNodeByID(temp_v0, arg1, &sp0) == 0) {
-        ((paf::View *) ((s32) arg0))->paf::View::PageOpen((void*) (sp0), (int) (arg2), (int) (arg3));
-    }
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void paf::View::PageOpen(char const* cxxp1, int cxxp2, int cxxp3) {
-    struct Unk_scePaf_F609FA81_0 *arg0 = (struct Unk_scePaf_F609FA81_0 *) this;
-    s32 arg1 = (s32) cxxp1;
-    s32 arg2 = (s32) cxxp2;
-    s32 arg3 = (s32) cxxp3;
-    void *sp0;
-    s32 temp_v0;
-
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x54);
     if (temp_v0 == 0) {
 
     } else if (PAF_Resource_GetPageNodeByID(temp_v0, arg1, &sp0) == 0) {
@@ -1504,14 +1486,14 @@ INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View9PageCloseEPv);
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View9PageCloseEPKc);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void paf::View::PageClose(char const* cxxp1) {
     struct Unk_scePaf_3481F595_0 *arg0 = (struct Unk_scePaf_3481F595_0 *) this;
     s32 arg1 = (s32) cxxp1;
     void *sp0;
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x50);
+    temp_v0 = M2C_FIELD(arg0, s32 *, (0x50 + LAYOUT_150_P4));
     if (temp_v0 == 0) {
 
     } else if (PAF_Resource_GetPageNodeByID(temp_v0, arg1, &sp0) == 0) {
@@ -1528,22 +1510,6 @@ void paf::View::PageClose(char const* cxxp1) {
     s32 temp_v0;
 
     temp_v0 = arg0->unk58;
-    if (temp_v0 == 0) {
-
-    } else if (PAF_Resource_GetPageNodeByID(temp_v0, arg1, &sp0) == 0) {
-        ((paf::View *) ((s32) arg0))->paf::View::PageClose((void*) (sp0));
-    }
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void paf::View::PageClose(char const* cxxp1) {
-    struct Unk_scePaf_3481F595_0 *arg0 = (struct Unk_scePaf_3481F595_0 *) this;
-    s32 arg1 = (s32) cxxp1;
-    void *sp0;
-    s32 temp_v0;
-
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x54);
     if (temp_v0 == 0) {
 
     } else if (PAF_Resource_GetPageNodeByID(temp_v0, arg1, &sp0) == 0) {
@@ -1560,14 +1526,14 @@ INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View12PageActivateEPv);
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View12PageActivateEPKc);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void paf::View::PageActivate(char const* cxxp1) {
     struct Unk_scePaf_CAF05F1D_0 *arg0 = (struct Unk_scePaf_CAF05F1D_0 *) this;
     s32 arg1 = (s32) cxxp1;
     void *sp0;
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x50);
+    temp_v0 = M2C_FIELD(arg0, s32 *, (0x50 + LAYOUT_150_P4));
     if (temp_v0 == 0) {
 
     } else if (PAF_Resource_GetPageNodeByID(temp_v0, arg1, &sp0) == 0) {
@@ -1584,22 +1550,6 @@ void paf::View::PageActivate(char const* cxxp1) {
     s32 temp_v0;
 
     temp_v0 = arg0->unk58;
-    if (temp_v0 == 0) {
-
-    } else if (PAF_Resource_GetPageNodeByID(temp_v0, arg1, &sp0) == 0) {
-        ((paf::View *) ((s32) arg0))->paf::View::PageActivate((void*) (sp0));
-    }
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void paf::View::PageActivate(char const* cxxp1) {
-    struct Unk_scePaf_CAF05F1D_0 *arg0 = (struct Unk_scePaf_CAF05F1D_0 *) this;
-    s32 arg1 = (s32) cxxp1;
-    void *sp0;
-    s32 temp_v0;
-
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x54);
     if (temp_v0 == 0) {
 
     } else if (PAF_Resource_GetPageNodeByID(temp_v0, arg1, &sp0) == 0) {
@@ -1618,14 +1568,14 @@ INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View14PageInactivateEPv);
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View14PageInactivateEPKc);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void paf::View::PageInactivate(char const* cxxp1) {
     struct Unk_scePaf_5470B915_0 *arg0 = (struct Unk_scePaf_5470B915_0 *) this;
     s32 arg1 = (s32) cxxp1;
     void *sp0;
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x50);
+    temp_v0 = M2C_FIELD(arg0, s32 *, (0x50 + LAYOUT_150_P4));
     if (temp_v0 == 0) {
 
     } else if (PAF_Resource_GetPageNodeByID(temp_v0, arg1, &sp0) == 0) {
@@ -1646,22 +1596,6 @@ void paf::View::PageInactivate(char const* cxxp1) {
 
     } else if (PAF_Resource_GetPageNodeByID(temp_v0, arg1, &sp0) == 0) {
         ((paf::View *) ((s32) arg0))->paf::View::PageInactivate((void*) (sp0));
-    }
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void paf::View::PageInactivate(char const* cxxp1) {
-    struct Unk_scePaf_5470B915_0 *arg0 = (struct Unk_scePaf_5470B915_0 *) this;
-    s32 arg1 = (s32) cxxp1;
-    void *sp0;
-    s32 temp_v0;
-
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x54);
-    if (temp_v0 == 0) {
-
-    } else if (PAF_Resource_GetPageNodeByID(temp_v0, arg1, &sp0) == 0) {
-        func_00004EC0((s32) arg0, sp0);
     }
 }
 #endif
@@ -1981,30 +1915,13 @@ INCLUDE_ASM("nonmatchings/pafmini", func_00009D9C);
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View9PlaySoundEPKc);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void paf::View::PlaySound(char const* cxxp1) {
     struct Unk_scePaf_49CE42F7_0 *arg0 = (struct Unk_scePaf_49CE42F7_0 *) this;
     char* arg1 = (char*) cxxp1;
     s32 temp_v0;
 
-    if (M2C_FIELD(arg0, u8 *, 0x1D0) == 0) {
-
-    } else {
-        temp_v0 = ((s32) ((paf::View *) (arg0))->paf::View::GetSound((char const*) (arg1)));
-        if (temp_v0 != 0) {
-            func_00009D9C(arg0, temp_v0);
-        }
-    }
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void paf::View::PlaySound(char const* cxxp1) {
-    struct Unk_scePaf_49CE42F7_0 *arg0 = (struct Unk_scePaf_49CE42F7_0 *) this;
-    char* arg1 = (char*) cxxp1;
-    s32 temp_v0;
-
-    if (M2C_FIELD(arg0, u8 *, 0x1D4) == 0) {
+    if (M2C_FIELD(arg0, u8 *, (0x1D0 + LAYOUT_150_P4)) == 0) {
 
     } else {
         temp_v0 = ((s32) ((paf::View *) (arg0))->paf::View::GetSound((char const*) (arg1)));
@@ -2094,35 +2011,17 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000A528);
 INCLUDE_ASM("nonmatchings/pafmini", func_0000A634);
 #endif
 
-#if FW_VERSION == 201
+#if FW_VERSION < 250
 void func_0000A6D0(struct Unk_func_0000A6D0_0 *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0x1E8) == 0) {
-        func_00011C1C(M2C_FIELD(arg0, s32 *, 0x64));
-        M2C_FIELD(arg0, s32 *, 0x64) = 0;
+    if (M2C_FIELD(arg0, s32 *, (0x1E0 + LAYOUT_150_P4 + LAYOUT_201_P4)) == 0) {
+        func_00011C1C(M2C_FIELD(arg0, s32 *, (0x5C + LAYOUT_150_P4 + LAYOUT_201_P4)));
+        M2C_FIELD(arg0, s32 *, (0x5C + LAYOUT_150_P4 + LAYOUT_201_P4)) = 0;
     }
 }
 #endif
 
 #if FW_VERSION == 250
 INCLUDE_ASM("nonmatchings/pafmini", func_0000A6D0);
-#endif
-
-#if FW_VERSION == 100
-void func_0000A6D0(struct Unk_func_0000A6D0_0 *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0x1E0) == 0) {
-        func_00011C1C(M2C_FIELD(arg0, s32 *, 0x5C));
-        M2C_FIELD(arg0, s32 *, 0x5C) = 0;
-    }
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void func_0000A6D0(struct Unk_func_0000A6D0_0 *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0x1E4) == 0) {
-        func_00011C1C(M2C_FIELD(arg0, s32 *, 0x60));
-        M2C_FIELD(arg0, s32 *, 0x60) = 0;
-    }
-}
 #endif
 
 #if FW_VERSION == 282
