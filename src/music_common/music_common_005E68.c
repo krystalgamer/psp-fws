@@ -381,15 +381,11 @@ s32 music_common_4DA67FC0(s32 arg0) {
 s32 music_common_291D0F22(s32 arg0) {
     return arg0 + 0x80;
 }
-
-s32 music_common_309C70F5(struct Unk_music_common_309C70F5_0 *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x9C);
-}
 #endif
 
-#if FW_VERSION >= 300 && FW_VERSION < 310
+#if FW_VERSION >= 300 && FW_VERSION < 350
 s32 music_common_309C70F5(struct Unk_music_common_309C70F5_0 *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x7C);
+    return M2C_FIELD(arg0, s32 *, (0x7C + LAYOUT_310_P32));
 }
 #endif
 
@@ -397,22 +393,14 @@ s32 music_common_309C70F5(struct Unk_music_common_309C70F5_0 *arg0) {
 s32 music_common_309C70F5(struct Unk_music_common_309C70F5_0 *arg0) {
     return arg0->unk78;
 }
-#endif
-
-#if FW_VERSION >= 310
+#else
 void func_000061B8(struct Unk_func_000061B8_0 *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x9C) = arg1;
+    M2C_FIELD(arg0, s32 *, (0x7C + LAYOUT_310_P32)) = arg1;
 }
 #endif
 
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/music_common_005E68", music_common_2A8FAB94);
-#endif
-
-#if FW_VERSION >= 300 && FW_VERSION < 310
-void func_000061B8(struct Unk_func_000061B8_0 *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x7C) = arg1;
-}
 #endif
 
 #if FW_VERSION < 300
@@ -425,7 +413,7 @@ void func_000061B8(struct Unk_func_000061B8_0 *arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/music_common_005E68", music_common_DD1980DD);
 #endif
 
-#if FW_VERSION >= 310 && FW_VERSION < 330
+#if FW_VERSION >= 300 && FW_VERSION < 330
 void music_common_DD1980DD(struct Unk_music_common_DD1980DD_0 *arg0) {
     func_00005CC4((struct Unk_func_00005CC4_0 *) arg0);
     func_00005CC4((struct Unk_func_00005CC4_0 *) &arg0->pad0[0x10]);
@@ -433,19 +421,7 @@ void music_common_DD1980DD(struct Unk_music_common_DD1980DD_0 *arg0) {
     func_00005CC4((struct Unk_func_00005CC4_0 *) &arg0->pad0[0x30]);
     func_00005CC4((struct Unk_func_00005CC4_0 *) &arg0->pad0[0x40]);
     func_00006008((struct Unk_func_00006008_0 *) &arg0->pad0[0x50]);
-    M2C_FIELD(arg0, s32 *, 0x9C) = 0;
-}
-#endif
-
-#if FW_VERSION >= 300 && FW_VERSION < 310
-void music_common_DD1980DD(struct Unk_music_common_DD1980DD_0 *arg0) {
-    func_00005CC4((struct Unk_func_00005CC4_0 *) arg0);
-    func_00005CC4((struct Unk_func_00005CC4_0 *) &arg0->pad0[0x10]);
-    func_00005CC4((struct Unk_func_00005CC4_0 *) &arg0->pad0[0x20]);
-    func_00005CC4((struct Unk_func_00005CC4_0 *) &arg0->pad0[0x30]);
-    func_00005CC4((struct Unk_func_00005CC4_0 *) &arg0->pad0[0x40]);
-    func_00006008((struct Unk_func_00006008_0 *) &arg0->pad0[0x50]);
-    M2C_FIELD(arg0, s32 *, 0x7C) = 0;
+    M2C_FIELD(arg0, s32 *, (0x7C + LAYOUT_310_P32)) = 0;
 }
 #endif
 
