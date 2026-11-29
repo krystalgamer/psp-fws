@@ -362,7 +362,7 @@ s32 func_00003514(void *arg0) {
 }
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 func_00003514(void *arg0) {
     s32 temp_a3;
     void *var_v1;
@@ -377,10 +377,6 @@ s32 func_00003514(void *arg0) {
     M2C_FIELD(var_v1, s32 *, 0x4D4) = 0;
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00003514);
 #endif
 
 #if FW_VERSION == 100
