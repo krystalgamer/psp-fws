@@ -42,45 +42,6 @@ const float *sceGimPictureGetFrameLoop( SceGimPicture *picture );
 const float *sceGimPictureGetImageCrop( SceGimPicture *picture );
 void reconfigure_picture(SceGimPicture *picture);
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 INCLUDE_ASM("nonmatchings/paf_gim_picture", func_0015A4BC);
 
 void func_0015A5E4( SceGimPicture *picture )
@@ -367,5 +328,4 @@ void sceGimPictureSetImageCrop( SceGimPicture *picture, const float *crop )
 INCLUDE_ASM("nonmatchings/paf_gim_picture", sceGimPictureGetImageCrop);
 
 INCLUDE_ASM("nonmatchings/paf_gim_picture", func_00118054);
-
 #endif

@@ -43,18 +43,6 @@ static void func_0015CD78( void *dst, void *src, int width, int height ) ;
 _Bool sceGimPictureLoadBmp( SceGimPicture *picture, const void *buf, int size );
 void copy_rle4( void *dst, void *src, int width, int height );
 
-
-
-
-
-
-
-
-
-
-
-
-
 INCLUDE_ASM("nonmatchings/paf_load_bmp", func_0015C410);
 
 void *func_0015C748( void *src, BmpHeader *header )
@@ -270,5 +258,4 @@ void func_0015CD78( void *dst, void *src, int width, int height )
   x_pos += count ;
  }
 }
-
 #endif

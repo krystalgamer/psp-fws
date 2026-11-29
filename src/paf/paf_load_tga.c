@@ -45,11 +45,6 @@ enum {
 _Bool sceGimPictureLoadTga( SceGimPicture *picture, const void *buf, int size );
 void copy_pixels( char *dp, char *sp, int count, int src_step, _Bool run );
 
-
-
-
-
-
 INCLUDE_ASM("nonmatchings/paf_load_tga", func_0015CE68);
 
 void *func_0015D1E4( void *src, TgaHeader *header )
@@ -90,5 +85,4 @@ void *func_0015D2A8( void *src, unsigned short *val )
 }
 
 INCLUDE_ASM("nonmatchings/paf_load_tga", func_0015D2D8);
-
 #endif

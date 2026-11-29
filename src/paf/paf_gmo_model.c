@@ -30,42 +30,6 @@ SceGmoTexture *func_0015335C( SceGmoModel *model, int index, SceGmoTexture *text
 SceGmoMotion *func_001533F4( SceGmoModel *model, int index, SceGmoMotion *motion, int flags );
 void func_0015348C( SceGmoModel *model, float step );
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 INCLUDE_ASM("nonmatchings/paf_gmo_model", func_00151EE4);
 
 void func_00152108( SceGmoModel *model )
@@ -249,5 +213,4 @@ INCLUDE_ASM("nonmatchings/paf_gmo_model", func_0015348C);
 INCLUDE_RODATA("nonmatchings/paf_gmo_model", D_001A1EDC);
 
 INCLUDE_RODATA("nonmatchings/paf_gmo_model", D_00136518);
-
 #endif

@@ -54,9 +54,6 @@ static void func_0015D88C( void *clut, int format, int width ) ;
 
 void func_00119458( void *dst, const void *src, int width, int height, int type );
 
-
-
-
 _Bool func_0015D428( SceGimPicture *picture, const void *buf, int size, int index )
 {
  if ( picture == 0 ) return 0 ;
@@ -147,5 +144,4 @@ void func_0015D88C( void *clut, int format, int width )
 INCLUDE_ASM("nonmatchings/paf_150_load_tm2", func_0015D924);
 
 INCLUDE_ASM("nonmatchings/paf_150_load_tm2", func_0015D9B0);
-
 #endif

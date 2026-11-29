@@ -55,9 +55,6 @@ static void func_0015D88C( void *clut, int format, int width ) ;
 _Bool sceGimPictureLoadTm2( SceGimPicture *picture, const void *buf, int size, int index );
 void copy_pixels( void *dst, const void *src, int width, int height, int type );
 
-
-
-
 INCLUDE_ASM("nonmatchings/paf_load_tm2", func_0015D428);
 
 INCLUDE_ASM("nonmatchings/paf_load_tm2", func_00119458);
@@ -92,5 +89,4 @@ void func_0015D88C( void *clut, int format, int width )
      }
  }
 }
-
 #endif
