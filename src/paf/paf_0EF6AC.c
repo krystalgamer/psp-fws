@@ -387,10 +387,10 @@ void func_000F2050(struct Unk_func_000F2050_0 *arg0, s32 arg1, s32 arg2) {
     ((paf::PhWidget *) (arg0))->paf::PhWidget::SetStyle((int) (arg1), (int) (arg2));
 }
 
-void func_000F2074(struct Unk_func_000F2074_0 *arg0) {
+void func_000F2074(struct Unk_func_000F2074_0 *arg0, s32 arg1, float farg0) {
     arg0->unk334 = 1;
     arg0->unk335 = 1;
-    _ZN3paf8PhWidget8SetStyleEif((s32) arg0);
+    ((paf::PhWidget *) ((s32) arg0))->paf::PhWidget::SetStyle((int) (arg1), (float) (farg0));
 }
 
 void func_000F209C(struct Unk_func_000F209C_0 *arg0, s32 arg1, s32 arg2) {
