@@ -4462,7 +4462,11 @@ void func_00005944(void) {
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/vshmain", func_00005094);
 
-INCLUDE_ASM("nonmatchings/vshmain", func_0000E06C);
+void func_0000E06C(struct Unk_func_0000E06C_0 *arg0) {
+    arg0->unk0 = 0;
+    arg0->unk4 = 0;
+    arg0->unk8 = 0;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 350
