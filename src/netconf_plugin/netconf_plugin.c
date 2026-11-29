@@ -4360,11 +4360,7 @@ void func_00004F54(void) {
 }
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || (FW_VERSION >= 201 && FW_VERSION < 282)
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_00003060);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 s32 func_00003060(void) {
     s32 temp_s0;
 
@@ -4380,6 +4376,10 @@ s32 func_00003060(void) {
     func_00002C90(0);
     return func_00005C24(0);
 }
+#endif
+
+#if FW_VERSION == 102 || (FW_VERSION >= 201 && FW_VERSION < 282)
+INCLUDE_ASM("nonmatchings/netconf_plugin", func_00003060);
 #endif
 
 #if FW_VERSION == 100
