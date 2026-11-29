@@ -40,6 +40,7 @@ public:
     int GetStyle(int, vec4&) const;
     int SetStyle(int, int);
     int SetStyle(int, vec4 const&);
+    int GetStyle(int, float&) const;
 };
 }
 #endif
@@ -1701,7 +1702,6 @@ s32 _ZN14Class_0002C150D2Ev(void *self);
 M2C_UNK _ZN14Class_0002C1D0D0Ev(s32);
 void _ZN14Class_0002C1D0D2Ev(s32 **arg0);
 M2C_UNK _ZN3paf9PhSRender8SetStyleEif(s32);
-M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRf(s32);
 void func_0000018C(void);
 void func_0000018C_v310(void);
 void func_0000018C_v311(void);
@@ -2020,7 +2020,7 @@ void func_00013D00(struct Unk_vt_func_00013D00_arg0 **arg0);
 void func_00013D24(struct Unk_vt_func_00013D24_arg0 **arg0);
 void func_00013D48(s32 arg0, s32 arg1, s32 arg2);
 void func_00013D64(s32 arg0, s32 arg1, s32 arg2);
-void func_00013D80(s32 arg0);
+void func_00013D80(s32 arg0, s32 arg1, s32 arg2);
 void func_00013D9C(s32 arg0, s32 arg1, s32 arg2);
 void func_00013EB8(void);
 s32 func_00013EC0(void);
