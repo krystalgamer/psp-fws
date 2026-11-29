@@ -4209,21 +4209,12 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_000450E8);
 #endif
 
 #if FW_VERSION == 260
-void func_000450E8(s32 **arg0) {
-    _ZN14Class_00092948C2Ev(arg0);
-    *arg0 = &D_00091A50;
+Class_00091A50_b2::Class_00091A50_b2() {
 }
 #endif
 
 #if FW_VERSION >= 271 && FW_VERSION < 330
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00045168);
-#endif
-
-#if FW_VERSION == 260
-void func_00045168(s32 **arg0) {
-    _ZN14Class_00092948C2Ev(arg0);
-    *arg0 = &D_00091A50;
-}
 #endif
 
 #if FW_VERSION == 271
@@ -10036,23 +10027,13 @@ Class_000A03C8::Class_000A03C8() {
 #endif
 
 #if FW_VERSION == 260
-void func_00063658(struct Unk_func_00063658_0 *arg0) {
-    func_00080388();
-    arg0->unk0 = &D_000A03C8;
-    arg0->unk28 = 5;
+Class_000A03C8_b2::Class_000A03C8_b2() {
+    this->unk28 = 5;
 }
 #endif
 
 #if FW_VERSION >= 330
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00063690);
-#endif
-
-#if FW_VERSION == 260
-void func_00063690(struct Unk_func_00063690_0 *arg0) {
-    func_00080388();
-    arg0->unk0 = &D_000A03C8;
-    arg0->unk28 = 5;
-}
 #endif
 
 #if FW_VERSION >= 282
