@@ -1,5 +1,6 @@
 /* compiler[250]: 1.6.1 */
 /* cflags[250]: -O2 */
+/* SDK libgum.o (cc1 1.6.1), after psp-compiler-ground decomp_src/htmlviewer/htmlviewer/libgum.c */
 #include "common.h"
 
 #if FW_VERSION == 250
