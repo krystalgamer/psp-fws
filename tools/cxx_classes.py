@@ -192,7 +192,7 @@ def first_mismatch(v, mod):
     return None
 
 
-def dtor_body(text, label, structs):
+def dtor_body(text, label, structs, allow_empty=False):
     """m2c C of a non-trivial D2/D1 -> (body of `X::~X()`, base D2 name or None, {offset: field}) or
     None: the vptr store of `label` goes (the compiler emits it), a final `B(arg0);` is the base
     destructor, `arg0` becomes `this` (fields from m2c's struct of arg0)."""
@@ -214,7 +214,7 @@ def dtor_body(text, label, structs):
         base = bm[1]
         lines.pop()
     body = "\n".join(lines)
-    if re.search(r"\barg0->unk0\b|\*arg0\b|_ZdlPv|\breturn\b", body) or not body.strip():
+    if re.search(r"\barg0->unk0\b|\*arg0\b|_ZdlPv|\breturn\b", body) or not (body.strip() or allow_empty):
         return None
     fields = {}
     if m[1]:
@@ -388,7 +388,7 @@ def main():
         g0 = next(iter(c["by"].values()))
         sizes = tuple(g0["sizes"])
         k3 = 3 - len(sizes)  # 1: D1/D0 only (D2 dropped by gc; the unit gets -ffunction-sections)
-        nt = (sizes[:1] * k3 + sizes) not in TRIVIAL
+        nt = k3 > 0 or sizes not in TRIVIAL  # D1/D0 pairs: from their C (no template comparison)
         if nt and not a.nontrivial:
             reasons["not trivial"] += 1
             continue
@@ -438,13 +438,13 @@ def main():
                     continue
                 es = ents[where[0]]
                 cs = [es[k] for k in where[1][:-1] if es[k].kind == "cfunc"]
-                body = next((b for b in (dtor_body(e.text, g["vptr_label"], structs) for e in cs) if b), None)
+                body = next((b for b in (dtor_body(e.text, g["vptr_label"], structs, k3 > 0) for e in cs) if b), None)
                 if body is None and es[where[1][-1]].kind == "cfunc":
                     # only D0 in C: it is D1's body + operator delete(this)
                     d0 = re.sub(r"\n    (?:operator delete\(\(void \*\) \(arg0\)\)|_ZdlPv\((?:\([^()]*\) )?arg0\));(?=\n\}\n*$)",
                                 "", es[where[1][-1]].text)
                     if d0 != es[where[1][-1]].text:
-                        body = dtor_body(d0, g["vptr_label"], structs)
+                        body = dtor_body(d0, g["vptr_label"], structs, k3 > 0)
                 if not flags.startswith("cc1plus") or body is None:
                     if os.environ.get("CXX_DEBUG") and cs:
                         print("DBG", g["vptr_label"], cs[0].text[:240].replace("\n", " / "))
