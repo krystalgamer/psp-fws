@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "savedata_utility_decls.h"
 
@@ -1951,15 +1953,8 @@ void func_00016058(void *arg0) {
 
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_000160CC);
 
-void func_000161F0(M2C_UNK **arg0) {
-    *arg0 = &D_000202C8;
-    func_00010078((s32) ((u8 *) arg0 + 0x20));
-}
-
-void func_00016218(M2C_UNK **arg0) {
-    *arg0 = &D_000202C8;
-    func_00010078((s32) ((u8 *) arg0 + 0x20));
-    operator delete((void *) (arg0));
+Class_000202C8_2::~Class_000202C8_2() {
+    func_00010078((s32) ((u8 *) this + 0x20));
 }
 #endif
 
@@ -2155,6 +2150,8 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0001CE7C);
 
 #if FW_VERSION < 271
 INCLUDE_RODATA("nonmatchings/savedata_utility_017068", D_000202C8);
+
+__asm__(".globl _ZTV16Class_000202C8_2\n_ZTV16Class_000202C8_2 = D_000202C8 - 8\n");
 
 __asm__(".globl _ZTV14Class_000202C8\n_ZTV14Class_000202C8 = D_000202C8 - 8\n");
 #endif
