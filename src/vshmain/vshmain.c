@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "vshmain_decls.h"
 
@@ -12350,15 +12352,8 @@ void func_00023C44(struct Unk_func_00023C44_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/vshmain", func_00023CB8);
 
-void func_00023DDC(M2C_UNK **arg0) {
-    *arg0 = &D_0002B928;
-    func_0000E07C((u8 *) arg0 + 0x20);
-}
-
-void func_00023E04(M2C_UNK **arg0) {
-    *arg0 = &D_0002B928;
-    func_0000E07C((u8 *) arg0 + 0x20);
-    operator delete((void *) ((s32) arg0));
+Class_0002B928::~Class_0002B928() {
+    func_0000E07C((u8 *) this + 0x20);
 }
 
 #if FW_VERSION < 201
@@ -12464,6 +12459,8 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00024048);
 INCLUDE_RODATA("nonmatchings/vshmain", D_0002B920);
 
 INCLUDE_RODATA("nonmatchings/vshmain", D_0002B928);
+
+__asm__(".globl _ZTV14Class_0002B928\n_ZTV14Class_0002B928 = D_0002B928 - 8\n");
 
 #if FW_VERSION >= 330
 INCLUDE_ASM("nonmatchings/vshmain", func_00027F94);
