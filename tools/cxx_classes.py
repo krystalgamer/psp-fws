@@ -559,7 +559,8 @@ def main():
                 bc, g, _ = lone_d2(v, b)
                 bases.add(bc)
                 asm_bases.setdefault(bc, {})[v] = g
-            elif b and b.startswith("func_") and lone_d2(v, b):
+            elif b and b.startswith("func_") and lone_d2(v, b) \
+                    and dtor_names(lone_d2(v, b)[0])[0] not in _ld[v][1].values():  # its D2 isn't elsewhere
                 lone[v] = lone_d2(v, b)[:2]  # the same, its class named after another version's vptr label
             else:
                 bases.add(None)
@@ -634,6 +635,10 @@ def main():
         for v, g in byv.items():
             if all(MANGLED.match(n) for _, n in g["funcs"]):
                 continue
+            held = re.findall(rf"^{new[0]} = 0x([0-9A-Fa-f]+);",
+                              (ROOT / f"config/{v}/symbol_addrs.{mod}.txt").read_text(), re.M)
+            if any(int(x, 16) != g["funcs"][0][0] for x in held):
+                continue  # the name is another function's in this version
             n = fwnum(v)
             renames.setdefault(n, {}).update(dict(zip([x for _, x in g["funcs"]], new)))
             for q in (ROOT / f"config/{v}/symbol_addrs.{mod}.txt", ROOT / f"config/{v}/func_starts.{mod}.txt"):
