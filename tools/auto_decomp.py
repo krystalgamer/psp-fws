@@ -264,6 +264,11 @@ def text_sec(elf, name):
             sec = elf.get_section(sym["st_shndx"]).name
             if sec.startswith(".text"):
                 return sec
+    if not name and not elf.get_section_by_name(".text").data_size:
+        # no name: the last function section (the draft is the file's last definition)
+        secs = [sec.name for sec in elf.iter_sections() if sec.name.startswith(".text.") and sec.data_size]
+        if secs:
+            return secs[-1]
     return ".text"
 
 
