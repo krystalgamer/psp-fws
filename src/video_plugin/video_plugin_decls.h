@@ -281,6 +281,14 @@ public:
 };
 #endif
 
+/* The module's classes start with a paf base object (a secondary base or the class's own fields follow it):
+   0x38 bytes in 1.00, 0x3C from 1.03 on. */
+#if FW_VERSION == 100
+#define PAF_BASE_SIZE 0x38
+#else
+#define PAF_BASE_SIZE 0x3C
+#endif
+
 struct Unk_func_00000550_temp_v0_2 {
     u8 pad0[0x8];
     M2C_UNK (*unk8)(M2C_UNK);

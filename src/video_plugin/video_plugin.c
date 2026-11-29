@@ -5755,22 +5755,15 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0001A0B8);
 INCLUDE_ASM("nonmatchings/video_plugin", func_00017DEC);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION < 201
 s32 func_00017F58(void) {
-    ((PSJSExec *) (((s32) paf::View::Find((char const*) (&D_00042B2C))) + 0xF4))->PSJSExec::FinalizeExecSync();
+    ((PSJSExec *) (((s32) paf::View::Find((char const*) (&D_00042B2C))) + (PAF_BASE_SIZE + 0xB8)))->PSJSExec::FinalizeExecSync();
     return 0;
 }
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/video_plugin", func_00017F58);
-#endif
-
-#if FW_VERSION == 100
-s32 func_00017F58(void) {
-    ((PSJSExec *) (((s32) paf::View::Find((char const*) (&D_00042B2C))) + 0xF0))->PSJSExec::FinalizeExecSync();
-    return 0;
-}
 #endif
 
 #if FW_VERSION == 103
@@ -7063,15 +7056,9 @@ void func_0001FBD0(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 271
+#if FW_VERSION < 271
 void func_0001FBEC(s32 arg0) {
-    func_00038384(arg0 + 0x44);
-}
-#endif
-
-#if FW_VERSION == 100
-void func_0001FBEC(s32 arg0) {
-    func_00038384(arg0 + 0x40);
+    func_00038384(arg0 + (PAF_BASE_SIZE + 0x8));
 }
 #endif
 
