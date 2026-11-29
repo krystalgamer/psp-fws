@@ -354,6 +354,9 @@ struct Unk_func_00013798_0 {
     s32 unkFAE0;
 };
 
+#if FW_VERSION == 150
+#endif
+
 /* extra trailing argument of the PrFILE path calls (1.50+) */
 #if FW_VERSION >= 150
 #define PF_ARG(x) , x
@@ -548,6 +551,8 @@ s32 func_00000020(void);
 #if FW_VERSION == 150
 s32 func_00000020_v150(void);
 #endif
+s32 func_00000020_v151(void);
+s32 func_00000020_v152(void);
 #if FW_VERSION == 201
 s32 func_00000020_v201(void);
 #endif
