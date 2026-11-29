@@ -3057,14 +3057,8 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_000480E4);
 #endif
 
 #if FW_VERSION == 100
-void func_0002D878(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0005E088;
-    M2C_FIELD(arg0, s32 *, 4) = sceKernelCreateEventFlag(arg1, 0x200U, 0U, NULL);
-}
-
-void func_0002D8BC(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0005E088;
-    M2C_FIELD(arg0, s32 *, 4) = sceKernelCreateEventFlag(arg1, 0x200U, 0U, NULL);
+Class_0005E088::Class_0005E088(void *arg1) {
+    M2C_FIELD(this, s32 *, 4) = sceKernelCreateEventFlag(arg1, 0x200U, 0U, NULL);
 }
 
 Class_0005E088::~Class_0005E088() {
@@ -3562,10 +3556,9 @@ s32 func_00031E1C(void) {
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 260
-void func_0003C38C(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000627B8;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+Class_00062E20::Class_00062E20() {
+    M2C_FIELD(this, s32 *, 4) = 0;
+    M2C_FIELD(this, s32 *, 8) = 0;
 }
 #endif
 
@@ -3573,14 +3566,6 @@ void func_0003C38C(void *arg0) {
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0003C38C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00034584);
-#endif
-
-#if FW_VERSION >= 152 && FW_VERSION < 260
-void func_00034244(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000627B8;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 260
@@ -4170,16 +4155,8 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00035D38);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00035D8C);
 
-void func_00035DB8(void *arg0) {
-    func_000362A4();
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0005E738;
-    M2C_FIELD(arg0, s32 *, 0x28) = 0;
-}
-
-void func_00035DEC(void *arg0) {
-    func_000362A4();
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0005E738;
-    M2C_FIELD(arg0, s32 *, 0x28) = 0;
+Class_0005E738::Class_0005E738() {
+    M2C_FIELD(this, s32 *, 0x28) = 0;
 }
 
 Class_0005E738::~Class_0005E738() {
@@ -4206,9 +4183,9 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00036174);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_000361BC);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_000362A4);
+INCLUDE_ASM("nonmatchings/music_plugin_00029198", _ZN14Class_0005E798C2Ev);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_000362E4);
+INCLUDE_ASM("nonmatchings/music_plugin_00029198", _ZN14Class_0005E798C1Ev);
 
 Class_0005E798::~Class_0005E798() {
 }

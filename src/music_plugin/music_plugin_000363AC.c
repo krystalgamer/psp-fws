@@ -11,7 +11,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_00036448);
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_00036598);
 
 void func_000366B0(void *arg0) {
-    func_000362A4();
+    _ZN14Class_0005E798C2Ev();
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0005E7C8;
     M2C_FIELD(arg0, s32 *, 0x28) = 0;
 }
@@ -790,10 +790,9 @@ INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_00041C68);
 #endif
 
 #if FW_VERSION < 150
-void func_0003C38C(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0005F628;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+Class_0005F628::Class_0005F628() {
+    M2C_FIELD(this, s32 *, 4) = 0;
+    M2C_FIELD(this, s32 *, 8) = 0;
 }
 #endif
 
@@ -802,12 +801,6 @@ INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_0003C3A4);
 #endif
 
 #if FW_VERSION < 150
-void func_0003C3A4(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0005F628;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-}
-
 Class_0005F628::~Class_0005F628() {
 }
 
