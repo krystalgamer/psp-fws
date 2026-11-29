@@ -2053,14 +2053,14 @@ s32 func_00004504(void) {
 }
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000456C);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_0000456C(M2C_UNK arg0) {
 
 }
+#endif
+
+#if FW_VERSION >= 282
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000456C);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
