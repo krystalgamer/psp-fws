@@ -28,7 +28,7 @@ void func_0000018C(void) {
     ((paf::View *) (D_0000053C))->paf::View::PageOpen((char const*) (&D_000004CC), 0, 0);
     ((paf::View *) (D_0000053C))->paf::View::PageActivate((char const*) (&D_000004CC));
     vsh::ShowButtonNavigation_Back((bool) 1);
-    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, ((s32) vsh::GetString_Back((Locale) (-1))));
+    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back((Locale) (-1))))));
     func_000002C4(&sp0);
 }
 
