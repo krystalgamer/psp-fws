@@ -1052,14 +1052,7 @@ Class_00097FC0::~Class_00097FC0() {
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_00088FA4);
 
-void func_00088FAC(s32 **arg0, s32 arg1, s32 arg2) {
-    _ZN14Class_00097CF0C2Eii(arg0, arg1, arg2);
-    *arg0 = &D_00097FB0;
-}
-
-void func_0008A294(s32 **arg0, s32 arg1, s32 arg2) {
-    _ZN14Class_00097CF0C2Eii(arg0, arg1, arg2);
-    *arg0 = &D_00097FB0;
+Class_00097FB0::Class_00097FB0(s32 arg1, s32 arg2) : Class_00097CF0((int) (arg1), (int) (arg2)) {
 }
 
 Class_00097FB0::~Class_00097FB0() {
