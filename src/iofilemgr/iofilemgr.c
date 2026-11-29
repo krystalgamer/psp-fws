@@ -541,7 +541,7 @@ INCLUDE_ASM("nonmatchings/iofilemgr", func_00001990);
 INCLUDE_ASM("nonmatchings/iofilemgr", func_00001D70);
 #endif
 
-#if FW_VERSION == 151
+#if FW_VERSION >= 150 && FW_VERSION < 152
 s32 func_00001B1C(SceIoIob **outIob) {
     s32 intr;
     SceIoIob *iob;
@@ -569,7 +569,7 @@ s32 func_00001B1C(SceIoIob **outIob) {
 }
 #endif
 
-#if FW_VERSION == 150 || (FW_VERSION >= 152 && FW_VERSION < 260)
+#if FW_VERSION >= 152 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/iofilemgr", func_00001B1C);
 #endif
 
@@ -1268,7 +1268,7 @@ s32 sceIoGetThreadCwd(SceUID thid, char *dir, SceSize len) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 270
 s32 sceIoGetThreadCwd(SceUID thid, char *dir, SceSize len) {
     char **cwd;
     SceSize n;
@@ -1292,7 +1292,7 @@ s32 sceIoGetThreadCwd(SceUID thid, char *dir, SceSize len) {
 }
 #endif
 
-#if FW_VERSION >= 250 && FW_VERSION < 282
+#if FW_VERSION >= 270 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/iofilemgr", sceIoGetThreadCwd);
 #endif
 
@@ -2369,7 +2369,9 @@ s32 func_0000467C(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/iofilemgr", func_00004684);
+SceOff func_00004684(void) {
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 310
@@ -2383,11 +2385,7 @@ u32 func_00004690(s32 arg0, void *arg1, u32 arg2) {
 }
 #endif
 
-#if FW_VERSION >= 300 && FW_VERSION < 310
-INCLUDE_ASM("nonmatchings/iofilemgr", func_00004690);
-#endif
-
-#if FW_VERSION == 282
+#if FW_VERSION >= 282 && FW_VERSION < 310
 u32 func_00004690(s32 arg0, void *arg1, u32 arg2) {
     if (sceKernelDipsw(0xFU) != 1) {
 
