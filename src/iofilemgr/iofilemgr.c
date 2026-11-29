@@ -1233,7 +1233,7 @@ s32 sceIoGetThreadCwd(SceUID thid, char *dir, SceSize len) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 152
+#if FW_VERSION >= 150 && FW_VERSION < 250
 s32 sceIoGetThreadCwd(SceUID thid, char *dir, SceSize len) {
     char **cwd;
     SceSize n;
@@ -1257,9 +1257,11 @@ s32 sceIoGetThreadCwd(SceUID thid, char *dir, SceSize len) {
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 282
+#if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/iofilemgr", sceIoGetThreadCwd);
+#endif
 
+#if FW_VERSION >= 152 && FW_VERSION < 282
 s32 sceIoGetIobUserLevel(struct Unk_IoFileMgrForKernel_BD17474F_0 *arg0) {
     return arg0->unk80;
 }
