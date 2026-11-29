@@ -22,6 +22,7 @@ INCLUDE_ASM("nonmatchings/paf_155D20", func_0015615C);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_001562A4);
 
+#if FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/paf_155D20", func_001563B8);
 
 void func_001564A0(struct Unk_func_001564A0_0 *arg0) {
@@ -147,6 +148,7 @@ INCLUDE_RODATA("nonmatchings/paf_155D20", D_001A1FD8);
 INCLUDE_RODATA("nonmatchings/paf_155D20", D_001A1FDC);
 
 INCLUDE_RODATA("nonmatchings/paf_155D20", D_001A1FE0);
+#endif
 
 #if FW_VERSION == 280
 INCLUDE_RODATA("nonmatchings/paf_155D20", D_001A1C00);
@@ -202,25 +204,15 @@ INCLUDE_RODATA("nonmatchings/paf_155D20", D_001220F0);
 INCLUDE_RODATA("nonmatchings/paf_155D20", D_0012210C);
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/paf_155D20", D_00123F70);
-
-INCLUDE_RODATA("nonmatchings/paf_155D20", D_00123F8C);
-#endif
-
-#if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/paf_155D20", D_00136620);
-
-INCLUDE_RODATA("nonmatchings/paf_155D20", D_0013663C);
-#endif
-
 #if FW_VERSION == 282
 INCLUDE_RODATA("nonmatchings/paf_155D20", D_001A1FF0);
 
 INCLUDE_RODATA("nonmatchings/paf_155D20", D_001A200C);
 #endif
 
+#if FW_VERSION >= 151
 INCLUDE_RODATA("nonmatchings/paf_155D20", D_001A2030);
+#endif
 
 #if FW_VERSION == 280
 INCLUDE_RODATA("nonmatchings/paf_155D20", D_001A1C50);
@@ -258,18 +250,11 @@ INCLUDE_RODATA("nonmatchings/paf_155D20", D_00124940);
 INCLUDE_RODATA("nonmatchings/paf_155D20", D_00122140);
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/paf_155D20", D_00123FC0);
-#endif
-
-#if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/paf_155D20", D_00136670);
-#endif
-
 #if FW_VERSION == 282
 INCLUDE_RODATA("nonmatchings/paf_155D20", D_001A2040);
 #endif
 
+#if FW_VERSION >= 151
 INCLUDE_RODATA("nonmatchings/paf_155D20", D_001A209C);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_00157950);
@@ -306,7 +291,7 @@ INCLUDE_ASM("nonmatchings/paf_155D20", func_001582AC);
 
 void func_001582DC(struct Unk_func_001582DC_0 *arg0) {
     if (arg0 != NULL) {
-        func_0015B9B0(arg0->unk10);
+        sceGimPictureAnimate(arg0->unk10);
     }
 }
 
@@ -315,8 +300,8 @@ void func_001582FC(struct Unk_func_001582FC_0 *arg0) {
 
     if (arg0 != NULL) {
         temp_s0 = arg0->unk10;
-        func_0015BEC4(temp_s0);
-        func_00159C00(func_0015ACAC(temp_s0));
+        sceGimPictureActivate(temp_s0);
+        func_00159C00(sceGimPictureGetImageCrop(temp_s0));
     }
 }
 
@@ -407,11 +392,14 @@ s32 func_00158AAC(s32 arg0) {
 INCLUDE_ASM("nonmatchings/paf_155D20", func_00158AB8);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_00158AC8);
+#endif
 
-#if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_155D20", func_00158ADC);
-#else
-void func_00158ADC(struct Unk_func_00158ADC_0 *arg0, s32 arg1) {
+#if FW_VERSION >= 151 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/paf_155D20", sceGmoMotionSetFrameRepeat);
+#endif
+
+#if FW_VERSION == 282
+void sceGmoMotionSetFrameRepeat(struct Unk_func_00158ADC_0 *arg0, s32 arg1) {
     s32 temp_v0;
 
     if (arg0 != NULL) {
@@ -425,6 +413,7 @@ void func_00158ADC(struct Unk_func_00158ADC_0 *arg0, s32 arg1) {
 }
 #endif
 
+#if FW_VERSION >= 151
 s32 func_00158B08(struct Unk_func_00158B08_0 *arg0) {
     s32 var_v0;
 
@@ -472,6 +461,7 @@ INCLUDE_ASM("nonmatchings/paf_155D20", func_00158C0C);
 INCLUDE_ASM("nonmatchings/paf_155D20", func_00158F78);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_001591AC);
+#endif
 
 #if FW_VERSION == 280
 INCLUDE_RODATA("nonmatchings/paf_155D20", D_001A1D0C);
@@ -509,21 +499,17 @@ INCLUDE_RODATA("nonmatchings/paf_155D20", D_001249FC);
 INCLUDE_RODATA("nonmatchings/paf_155D20", D_001221FC);
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/paf_155D20", D_0012407C);
-#endif
-
-#if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/paf_155D20", D_0013672C);
-#endif
-
+#if FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/paf_155D20", func_00159390);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015941C);
+#endif
 
 #if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_155D20", func_00159454);
-#else
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 200
 s32 func_00159454(void *arg0, s32 arg1) {
     s32 var_a3;
     void *temp_a2;
@@ -549,6 +535,7 @@ s32 func_00159454(void *arg0, s32 arg1) {
 }
 #endif
 
+#if FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/paf_155D20", func_001594B8);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015952C);
@@ -560,11 +547,13 @@ INCLUDE_ASM("nonmatchings/paf_155D20", func_001595F4);
 INCLUDE_ASM("nonmatchings/paf_155D20", func_00159658);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_001596BC);
+#endif
 
 #if FW_VERSION == 282
 INCLUDE_RODATA("nonmatchings/paf_155D20", D_001A20FC);
 #endif
 
+#if FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015977C);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_00159818);
@@ -683,6 +672,7 @@ INCLUDE_ASM("nonmatchings/paf_155D20", func_0015A7B0);
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015A8AC);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015AB20);
+#endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_155D20", func_001025B0);
@@ -701,17 +691,17 @@ s32 func_001025B0(void *arg0) {
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_155D20", func_00117FE0);
+INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureSetImageCrop);
 
-INCLUDE_ASM("nonmatchings/paf_155D20", func_0015ACAC);
+INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureGetImageCrop);
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_155D20", func_0015AC44);
+INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureGetImage);
 #endif
 
 #if FW_VERSION == 152
-s32 func_0015AC44(struct Unk_func_0015AC44_0 *arg0) {
+s32 sceGimPictureGetImage(struct Unk_func_0015AC44_0 *arg0) {
     s32 var_v0;
 
     var_v0 = 0;
@@ -738,12 +728,12 @@ s32 func_00102650(void *arg0) {
 }
 #endif
 
-#if FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/paf_155D20", func_0015B9B0);
+#if FW_VERSION == 151
+INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureAnimate);
 
-INCLUDE_ASM("nonmatchings/paf_155D20", func_0015BEC4);
+INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureActivate);
 
-s32 func_00117814(void *arg0) {
+s32 sceGimPictureGetEnableBits(void *arg0) {
     s32 var_v0;
 
     var_v0 = 0;
@@ -754,8 +744,8 @@ s32 func_00117814(void *arg0) {
 }
 #endif
 
-#if FW_VERSION < 152 || FW_VERSION == 282
-s32 func_0015AC44(struct Unk_func_0015AC44_0 *arg0) {
+#if FW_VERSION == 151 || FW_VERSION == 282
+s32 sceGimPictureGetImage(struct Unk_func_0015AC44_0 *arg0) {
     s32 var_v0;
 
     var_v0 = 0;
@@ -769,11 +759,11 @@ s32 func_0015AC44(struct Unk_func_0015AC44_0 *arg0) {
 #if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015AC58);
 
-INCLUDE_ASM("nonmatchings/paf_155D20", func_0015ACAC);
+INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureGetImageCrop);
 #endif
 
-#if FW_VERSION < 152
-s32 func_0015ACD0(struct Unk_func_0015ACD0_0 *arg0) {
+#if FW_VERSION == 151
+s32 sceGimPictureGetPalette(struct Unk_func_0015ACD0_0 *arg0) {
     s32 var_v0;
 
     var_v0 = 0;
@@ -785,7 +775,7 @@ s32 func_0015ACD0(struct Unk_func_0015ACD0_0 *arg0) {
 #endif
 
 #if FW_VERSION == 282
-s32 func_0015ACD0(struct Unk_func_0015ACD0_0 *arg0) {
+s32 sceGimPictureGetPalette(struct Unk_func_0015ACD0_0 *arg0) {
     s32 var_v0;
 
     var_v0 = 0;
@@ -806,25 +796,29 @@ s32 func_0015ACE4(struct Unk_func_0015ACE4_0 *arg0) {
 }
 #endif
 
+#if FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015ACF8);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015AD70);
+#endif
 
-#if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_155D20", func_00117940);
+#if FW_VERSION >= 151 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureSetImagePixels);
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_155D20", func_001027CC);
 #endif
 
-#if FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/paf_155D20", func_001179C0);
+#if FW_VERSION == 151
+INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureSetPalettePixels);
 #endif
 
-#if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_155D20", func_00117A40);
-#else
+#if FW_VERSION >= 151 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureReallocImage);
+#endif
+
+#if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015ADE8);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015AE60);
@@ -832,6 +826,7 @@ INCLUDE_ASM("nonmatchings/paf_155D20", func_0015AE60);
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015AED8);
 #endif
 
+#if FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015B154);
 
 s32 func_0015B334(s32 arg0) {
@@ -845,19 +840,20 @@ s32 func_0015B334(s32 arg0) {
 }
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015B350);
+#endif
 
-#if FW_VERSION < 151 || (FW_VERSION >= 200 && FW_VERSION < 282)
-INCLUDE_ASM("nonmatchings/paf_155D20", func_00117ED0);
+#if FW_VERSION >= 200 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureGetFrameLoop);
 #endif
 
 #if FW_VERSION == 152
-s32 func_00117ED0(s32 arg0) {
+s32 sceGimPictureGetFrameLoop(s32 arg0) {
     return (arg0 == 0) ? 0 : (arg0 + 0x30);
 }
 #endif
 
 #if FW_VERSION == 151
-s32 func_00117ED0(s32 arg0) {
+s32 sceGimPictureGetFrameLoop(s32 arg0) {
     return (arg0 == 0) ? 0 : (arg0 + 0x1C);
 }
 #endif
@@ -868,9 +864,11 @@ s32 func_0015B368(s32 arg0) {
 }
 #endif
 
+#if FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015B374);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015B384);
+#endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_155D20", func_00102D04);
@@ -906,24 +904,26 @@ s32 func_0015B3C8(struct Unk_func_0015B3C8_0 *arg0) {
 }
 #endif
 
+#if FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015B3E8);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015B3F8);
+#endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_155D20", func_0015B40C);
+INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureSetImageFrame);
 #endif
 
 #if FW_VERSION == 152 || FW_VERSION == 282
-void func_0015B40C(struct Unk_func_0015B40C_0 *arg0, s32 arg1) {
+void sceGimPictureSetImageFrame(struct Unk_func_0015B40C_0 *arg0, s32 arg1) {
     if (arg0 != NULL) {
         arg0->unk44 = arg1;
     }
 }
 #endif
 
-#if FW_VERSION < 152
-void func_0015B40C(struct Unk_func_0015B40C_0 *arg0, s32 arg1) {
+#if FW_VERSION == 151
+void sceGimPictureSetImageFrame(struct Unk_func_0015B40C_0 *arg0, s32 arg1) {
     if (arg0 != NULL) {
         M2C_FIELD(arg0, s32 *, 0x30) = arg1;
     }
@@ -931,11 +931,11 @@ void func_0015B40C(struct Unk_func_0015B40C_0 *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_155D20", func_0015B41C);
+INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureGetImageFrame);
 #endif
 
 #if FW_VERSION == 152 || FW_VERSION == 282
-s32 func_0015B41C(struct Unk_func_0015B41C_0 *arg0) {
+s32 sceGimPictureGetImageFrame(struct Unk_func_0015B41C_0 *arg0) {
     s32 var_v0;
 
     var_v0 = 0;
@@ -946,8 +946,8 @@ s32 func_0015B41C(struct Unk_func_0015B41C_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION < 152
-s32 func_0015B41C(struct Unk_func_0015B41C_0 *arg0) {
+#if FW_VERSION == 151
+s32 sceGimPictureGetImageFrame(struct Unk_func_0015B41C_0 *arg0) {
     s32 var_v0;
 
     var_v0 = 0;
@@ -959,19 +959,19 @@ s32 func_0015B41C(struct Unk_func_0015B41C_0 *arg0) {
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_155D20", func_0015B430);
+INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureSetImageFrame2);
 #endif
 
 #if FW_VERSION == 152 || FW_VERSION == 282
-void func_0015B430(struct Unk_func_0015B430_0 *arg0, s32 arg1) {
+void sceGimPictureSetImageFrame2(struct Unk_func_0015B430_0 *arg0, s32 arg1) {
     if (arg0 != NULL) {
         arg0->unk48 = arg1;
     }
 }
 #endif
 
-#if FW_VERSION < 152
-void func_0015B430(struct Unk_func_0015B430_0 *arg0, s32 arg1) {
+#if FW_VERSION == 151
+void sceGimPictureSetImageFrame2(struct Unk_func_0015B430_0 *arg0, s32 arg1) {
     if (arg0 != NULL) {
         M2C_FIELD(arg0, s32 *, 0x34) = arg1;
     }
@@ -979,11 +979,11 @@ void func_0015B430(struct Unk_func_0015B430_0 *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_155D20", func_0015B440);
+INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureGetImageFrame2);
 #endif
 
 #if FW_VERSION == 152 || FW_VERSION == 282
-s32 func_0015B440(struct Unk_func_0015B440_0 *arg0) {
+s32 sceGimPictureGetImageFrame2(struct Unk_func_0015B440_0 *arg0) {
     s32 var_v0;
 
     var_v0 = 0;
@@ -994,8 +994,8 @@ s32 func_0015B440(struct Unk_func_0015B440_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION < 152
-s32 func_0015B440(struct Unk_func_0015B440_0 *arg0) {
+#if FW_VERSION == 151
+s32 sceGimPictureGetImageFrame2(struct Unk_func_0015B440_0 *arg0) {
     s32 var_v0;
 
     var_v0 = 0;
@@ -1007,19 +1007,19 @@ s32 func_0015B440(struct Unk_func_0015B440_0 *arg0) {
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_155D20", func_0015B454);
+INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureSetPaletteFrame);
 #endif
 
 #if FW_VERSION == 152 || FW_VERSION == 282
-void func_0015B454(struct Unk_func_0015B454_0 *arg0, s32 arg1) {
+void sceGimPictureSetPaletteFrame(struct Unk_func_0015B454_0 *arg0, s32 arg1) {
     if (arg0 != NULL) {
         arg0->unk4C = arg1;
     }
 }
 #endif
 
-#if FW_VERSION < 152
-void func_0015B454(struct Unk_func_0015B454_0 *arg0, s32 arg1) {
+#if FW_VERSION == 151
+void sceGimPictureSetPaletteFrame(struct Unk_func_0015B454_0 *arg0, s32 arg1) {
     if (arg0 != NULL) {
         M2C_FIELD(arg0, s32 *, 0x38) = arg1;
     }
@@ -1027,11 +1027,11 @@ void func_0015B454(struct Unk_func_0015B454_0 *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_155D20", func_0015B464);
+INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureGetPaletteFrame);
 #endif
 
 #if FW_VERSION == 152 || FW_VERSION == 282
-s32 func_0015B464(struct Unk_func_0015B464_0 *arg0) {
+s32 sceGimPictureGetPaletteFrame(struct Unk_func_0015B464_0 *arg0) {
     s32 var_v0;
 
     var_v0 = 0;
@@ -1042,8 +1042,8 @@ s32 func_0015B464(struct Unk_func_0015B464_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION < 152
-s32 func_0015B464(struct Unk_func_0015B464_0 *arg0) {
+#if FW_VERSION == 151
+s32 sceGimPictureGetPaletteFrame(struct Unk_func_0015B464_0 *arg0) {
     s32 var_v0;
 
     var_v0 = 0;
@@ -1055,19 +1055,19 @@ s32 func_0015B464(struct Unk_func_0015B464_0 *arg0) {
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_155D20", func_0015B478);
+INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureSetPaletteFrame2);
 #endif
 
 #if FW_VERSION == 152 || FW_VERSION == 282
-void func_0015B478(struct Unk_func_0015B478_0 *arg0, s32 arg1) {
+void sceGimPictureSetPaletteFrame2(struct Unk_func_0015B478_0 *arg0, s32 arg1) {
     if (arg0 != NULL) {
         arg0->unk4C = arg1;
     }
 }
 #endif
 
-#if FW_VERSION < 152
-void func_0015B478(struct Unk_func_0015B478_0 *arg0, s32 arg1) {
+#if FW_VERSION == 151
+void sceGimPictureSetPaletteFrame2(struct Unk_func_0015B478_0 *arg0, s32 arg1) {
     if (arg0 != NULL) {
         M2C_FIELD(arg0, s32 *, 0x38) = arg1;
     }
@@ -1075,11 +1075,11 @@ void func_0015B478(struct Unk_func_0015B478_0 *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_155D20", func_0015B488);
+INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureGetPaletteFrame2);
 #endif
 
 #if FW_VERSION == 152 || FW_VERSION == 282
-s32 func_0015B488(struct Unk_func_0015B488_0 *arg0) {
+s32 sceGimPictureGetPaletteFrame2(struct Unk_func_0015B488_0 *arg0) {
     s32 var_v0;
 
     var_v0 = 0;
@@ -1090,8 +1090,8 @@ s32 func_0015B488(struct Unk_func_0015B488_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION < 152
-s32 func_0015B488(struct Unk_func_0015B488_0 *arg0) {
+#if FW_VERSION == 151
+s32 sceGimPictureGetPaletteFrame2(struct Unk_func_0015B488_0 *arg0) {
     s32 var_v0;
 
     var_v0 = 0;
@@ -1102,9 +1102,11 @@ s32 func_0015B488(struct Unk_func_0015B488_0 *arg0) {
 }
 #endif
 
+#if FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015B49C);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015B4AC);
+#endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_155D20", func_00102E2C);
@@ -1256,7 +1258,7 @@ INCLUDE_ASM("nonmatchings/paf_155D20", func_0010313C_v152);
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_155D20", func_0015B9B0);
+INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureAnimate);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_00103480);
 
@@ -1284,17 +1286,17 @@ void func_00103828(void) {
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_155D20", func_0015BEC4);
+INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureActivate);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0010385C);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_00103C3C);
 #endif
 
-#if FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/paf_155D20", func_00117FE0);
+#if FW_VERSION == 151
+INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureSetImageCrop);
 
-INCLUDE_ASM("nonmatchings/paf_155D20", func_0015ACAC);
+INCLUDE_ASM("nonmatchings/paf_155D20", sceGimPictureGetImageCrop);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_00118054);
 #endif

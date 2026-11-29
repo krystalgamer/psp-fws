@@ -15,6 +15,7 @@ options:
   cache_path: tmp/build/201/.splat_cache.savedata_auto_dialog
   symbol_addrs_path:
     - config/201/symbol_addrs.savedata_auto_dialog.txt
+    - config/201/func_starts.savedata_auto_dialog.txt
     - tmp/build/201/prx_syms.savedata_auto_dialog.txt
   reloc_addrs_path: [tmp/build/201/reloc_addrs.savedata_auto_dialog.txt]
   asset_path: tmp/assets/201/savedata_auto_dialog
@@ -55,6 +56,10 @@ segments:
       - { start: 0x80, type: asm, name: init, linker_section: .init }
       - { start: 0xA4, type: prxpad, order: .text }
       - [0xB0, c, savedata_auto_dialog]
+      - [0x413D4, c, savedata_auto_dialog_gim_callback]
+      - [0x41920, c, savedata_auto_dialog_libgu]
+      - [0x45938, c, savedata_auto_dialog_libgum]
+      - [0x48D30, c, savedata_auto_dialog_048CB0]
       - { start: 0x49E08, type: asm, name: fini, linker_section: .fini }
       - { start: 0x49E24, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x4A154, type: prxpad, order: .text }
@@ -72,6 +77,9 @@ segments:
       - { start: 0x4A5E0, type: rodata, name: jcr, linker_section: .jcr }
       - { start: 0x4A5E4, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - [0x4A618, .rodata, savedata_auto_dialog]
+      - [0x4C6C0, .rodata, savedata_auto_dialog_libgu]
+      - [0x4CF30, .rodata, savedata_auto_dialog_libgum]
+      - [0x4CF80, .rodata, savedata_auto_dialog_048CB0]
       - { start: 0x4D094, type: prxpad, order: .rodata }
   - name: savedata_auto_dialog_seg1
     type: code

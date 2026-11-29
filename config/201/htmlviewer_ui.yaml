@@ -15,6 +15,7 @@ options:
   cache_path: tmp/build/201/.splat_cache.htmlviewer_ui
   symbol_addrs_path:
     - config/201/symbol_addrs.htmlviewer_ui.txt
+    - config/201/func_starts.htmlviewer_ui.txt
     - tmp/build/201/prx_syms.htmlviewer_ui.txt
   reloc_addrs_path: [tmp/build/201/reloc_addrs.htmlviewer_ui.txt]
   asset_path: tmp/assets/201/htmlviewer_ui
@@ -53,6 +54,25 @@ segments:
     vram: 0x0
     subsegments:
       - [0x80, c, htmlviewer_ui]
+      - [0x429B4, c, htmlviewer_ui_libgum]
+      - [0x45E70, c, htmlviewer_ui_libgu]
+      - [0x49E48, c, htmlviewer_ui_libwave]
+      - [0x4BB68, c, htmlviewer_ui_04BAE8]
+      - [0x4CF64, c, htmlviewer_ui_nl005DD4]
+      - [0x4D344, c, htmlviewer_ui_nl006D0C]
+      - [0x4D740, c, htmlviewer_ui_nl001718]
+      - [0x4D7F8, c, htmlviewer_ui_nl0082BC]
+      - [0x4DD80, c, htmlviewer_ui_nl003FA4]
+      - [0x4DE94, c, htmlviewer_ui_nl005694]
+      - [0x4DF88, c, htmlviewer_ui_nl005788]
+      - [0x4E200, c, htmlviewer_ui_nl005A00]
+      - [0x4E5C8, c, htmlviewer_ui_nl0061C0]
+      - [0x4E6D0, c, htmlviewer_ui_nl0063C0]
+      - [0x4E828, c, htmlviewer_ui_nl006564]
+      - [0x4F0D4, c, htmlviewer_ui_nl007340]
+      - [0x4F1A8, c, htmlviewer_ui_nl0088F0]
+      - [0x4F3EC, c, htmlviewer_ui_nl008D68]
+      - [0x4F450, c, htmlviewer_ui_04F3D0]
       - { start: 0x503E8, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x50C40, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
       - { start: 0x50C44, type: rodata, name: lib_ent, linker_section: .lib.ent }
@@ -64,6 +84,11 @@ segments:
       - { start: 0x50DFC, type: rodata, name: resident, linker_section: .rodata.sceResident }
       - { start: 0x50FEC, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - [0x51418, .rodata, htmlviewer_ui]
+      - [0x53B98, .rodata, htmlviewer_ui_libgum]
+      - [0x53BDC, .rodata, htmlviewer_ui_libgu]
+      - [0x5444C, .rodata, htmlviewer_ui_libwave]
+      - [0x54468, .rodata, htmlviewer_ui_04BAE8]
+      - [0x5496C, .rodata, htmlviewer_ui_04F3D0]
       - { start: 0x5497C, type: prxpad, order: .rodata }
   - name: htmlviewer_ui_seg1
     type: code

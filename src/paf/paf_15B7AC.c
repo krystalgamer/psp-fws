@@ -17,7 +17,7 @@ s32 func_0015B7C4(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/paf_15B7AC", func_0015B7D0);
 
-INCLUDE_ASM("nonmatchings/paf_15B7AC", func_0015B9B0);
+INCLUDE_ASM("nonmatchings/paf_15B7AC", sceGimPictureAnimate);
 
 INCLUDE_ASM("nonmatchings/paf_15B7AC", func_0015BB14);
 
