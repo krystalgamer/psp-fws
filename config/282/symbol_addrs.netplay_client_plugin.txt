@@ -123,3 +123,7 @@ _ZN3vsh10FixedAlloc6UnlockEPKc = 0x0000D734; // type:func
 _ZN3vsh10FixedAlloc4LockEPKc = 0x0000D73C; // type:func
 vsh_824EB801 = 0x0000D744; // type:func
 vsh_9C91AC59 = 0x0000D74C; // type:func
+_ZN14Class_0000E6C0D1Ev = 0x0000525C; // type:func
+_ZN14Class_0000E6C0D0Ev = 0x00005284; // type:func
+_ZN16Class_0000E6C0_2D1Ev = 0x00006FEC; // type:func
+_ZN16Class_0000E6C0_2D0Ev = 0x00007014; // type:func

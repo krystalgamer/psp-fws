@@ -7,6 +7,7 @@
 #ifdef __cplusplus
 #include "paf.h"
 #include "vsh.h"
+#pragma interface
 extern "C" {
 #endif
 
@@ -35,6 +36,22 @@ public:
     int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
 };
 }
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0000E6C0 is data (vptr = label - 8 + 8) */
+class Class_0000E6C0 {
+public:
+    virtual ~Class_0000E6C0();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_0000E6C0_2 is data (vptr = label - 8 + 8) */
+class Class_0000E6C0_2 {
+public:
+    virtual ~Class_0000E6C0_2();
+};
 #endif
 
 struct Unk_func_00004BA8_0 {
@@ -126,7 +143,15 @@ struct Unk_func_00006E54_0 {
 typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
+typedef struct Class_0000E6C0 Class_0000E6C0;
+typedef struct Class_0000E6C0_2 Class_0000E6C0_2;
 typedef struct PhHandler PhHandler;
+struct Class_0000E6C0 {
+    void *vptr;
+};
+struct Class_0000E6C0_2 {
+    void *vptr;
+};
 struct PhHandler {
     void *vptr;
 };
@@ -196,6 +221,10 @@ extern s32 func_00002528;
 
 s32 Job_Cancel(M2C_UNK, s32);
 M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, s32, M2C_UNK, M2C_UNK, M2C_UNK *);
+void _ZN14Class_0000E6C0D0Ev(M2C_UNK **arg0);
+void _ZN14Class_0000E6C0D1Ev(M2C_UNK **arg0);
+void _ZN16Class_0000E6C0_2D0Ev(s32 **arg0);
+void _ZN16Class_0000E6C0_2D1Ev(M2C_UNK **arg0);
 M2C_UNK _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(M2C_UNK *, s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
 M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
 M2C_UNK func_00000000(...);
