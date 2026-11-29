@@ -7,6 +7,7 @@
 #ifdef __cplusplus
 #include "paf.h"
 #include "vsh.h"
+#pragma interface
 extern "C" {
 #endif
 
@@ -26,6 +27,22 @@ namespace paf {
     int Sleep(int);
 }
 }
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00004490 is data (vptr = label - 8 + 8) */
+class Class_00004490 {
+public:
+    virtual ~Class_00004490();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_00004490_2 is data (vptr = label - 8 + 8) */
+class Class_00004490_2 {
+public:
+    virtual ~Class_00004490_2();
+};
 #endif
 
 struct Unk_func_00001EC8_0 {
@@ -93,6 +110,17 @@ struct Unk_func_00003514_0 {
 
 typedef void (*func_ptr)(void);
 
+#ifndef __cplusplus
+typedef struct Class_00004490 Class_00004490;
+typedef struct Class_00004490_2 Class_00004490_2;
+struct Class_00004490 {
+    void *vptr;
+};
+struct Class_00004490_2 {
+    void *vptr;
+};
+#endif
+
 extern s8 D_0000375C;
 extern s8 D_00003770;
 extern M2C_UNK D_000037C0;
@@ -122,6 +150,10 @@ extern M2C_UNK func_00000F58;
 extern s32 func_00000FD8;
 
 M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, s32, M2C_UNK, M2C_UNK, M2C_UNK *);
+void _ZN14Class_00004490D0Ev(M2C_UNK **arg0);
+void _ZN14Class_00004490D1Ev(M2C_UNK **arg0);
+void _ZN16Class_00004490_2D0Ev(s32 **arg0);
+void _ZN16Class_00004490_2D1Ev(M2C_UNK **arg0);
 M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
 M2C_UNK func_00000000(...);
 M2C_UNK func_0000015C(...);
