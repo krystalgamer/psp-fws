@@ -1337,8 +1337,20 @@ s32 scePowerGetTachyonVoltage(s32 *arg0, s32 *arg1) {
 }
 #endif
 
-#if (FW_VERSION >= 150 && FW_VERSION < 250) || FW_VERSION >= 282
+#if (FW_VERSION >= 150 && FW_VERSION < 250) || (FW_VERSION >= 282 && FW_VERSION < 352)
 INCLUDE_ASM("nonmatchings/power", scePowerSetTachyonVoltage);
+#endif
+
+#if FW_VERSION == 352
+s32 scePowerSetTachyonVoltage(s32 arg0, s32 arg1) {
+    if (arg0 != -1) {
+        D_0000B380 = (s16) arg0;
+    }
+    if (arg1 != -1) {
+        D_0000B382 = (s16) arg1;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 282
@@ -1353,9 +1365,25 @@ s32 scePowerGetDdrVoltage(s32 *arg0, s32 *arg1) {
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION >= 282 && FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/power", scePowerSetDdrVoltage);
+#endif
 
+#if FW_VERSION == 352
+s32 scePowerSetDdrVoltage(s32 arg0, s32 arg1) {
+    if (arg0 != -1) {
+        D_0000B388 = (s16) arg0;
+    }
+    if (arg1 != -1) {
+        D_0000B38A = (s16) arg1;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/power", scePowerGetCurrentDdrStrength);
 
 s32 scePowerGetDdrStrength(s32 *arg0, s32 *arg1) {
@@ -1369,8 +1397,20 @@ s32 scePowerGetDdrStrength(s32 *arg0, s32 *arg1) {
 }
 #endif
 
-#if FW_VERSION >= 250
+#if FW_VERSION >= 250 && FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/power", scePowerSetDdrStrength);
+#endif
+
+#if FW_VERSION == 352
+s32 scePowerSetDdrStrength(s32 arg0, s32 arg1) {
+    if (arg0 != -1) {
+        D_0000B390 = (s16) arg0;
+    }
+    if (arg1 != -1) {
+        D_0000B392 = (s16) arg1;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1379,8 +1419,22 @@ s32 scePowerLimitScCpuClock(s32 lower, s32 upper) {
     g_PowerFreq.scCpuClockUpperLimit = upper;
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/power", scePowerLimitScCpuClock);
+#endif
+
+#if FW_VERSION == 352
+s32 scePowerLimitScCpuClock(s32 lower, s32 upper) {
+    if (lower != -1) {
+        D_0000B396 = (s16) lower;
+    }
+    if (upper != -1) {
+        D_0000B398 = (s16) upper;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1389,8 +1443,22 @@ s32 scePowerLimitScBusClock(s32 lower, s32 upper) {
     g_PowerFreq.scBusClockUpperLimit = upper;
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/power", scePowerLimitScBusClock);
+#endif
+
+#if FW_VERSION == 352
+s32 scePowerLimitScBusClock(s32 lower, s32 upper) {
+    if (lower != -1) {
+        D_0000B39A = (s16) lower;
+    }
+    if (upper != -1) {
+        D_0000B39C = (s16) upper;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1399,8 +1467,22 @@ s32 scePowerLimitPllClock(s32 lower, s32 upper) {
     g_PowerFreq.pllClockUpperLimit = upper;
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/power", scePowerLimitPllClock);
+#endif
+
+#if FW_VERSION == 352
+s32 scePowerLimitPllClock(s32 lower, s32 upper) {
+    if (lower != -1) {
+        D_0000B39E = (s16) lower;
+    }
+    if (upper != -1) {
+        D_0000B3A0 = (s16) upper;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -2049,8 +2131,25 @@ s32 scePowerIsLowBattery(void) {
     setK1(oldK1);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 282 && FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/power", scePowerIsLowBattery);
+#endif
+
+#if FW_VERSION == 352
+s32 scePowerIsLowBattery(void) {
+    u32 temp_s0;
+    u32 var_a0;
+
+    temp_s0 = shiftK1();
+    var_a0 = 0;
+    if (D_0000B3DC == 2) {
+        var_a0 = sceSysconIsLowBattery();
+    }
+    setK1(temp_s0);
+    return (s32) var_a0;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
