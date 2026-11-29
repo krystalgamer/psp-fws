@@ -6569,11 +6569,7 @@ void func_0004DC9C(struct Unk_func_0004DC9C_0 *arg0) {
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 330
-void func_0004DC9C(struct Unk_func_0004DC9C_0 *arg0) {
-    _ZN14Class_000A08B8C2Ev();
-    arg0->unk2C = 0x190;
-    arg0->unk0 = &D_0009E588;
-    arg0->unk28 = 0;
+Class_0009B308::Class_0009B308() : unk28(0), unk2C(0x190) {
 }
 #endif
 
@@ -6584,18 +6580,7 @@ void func_0004DCD8(struct Unk_func_0004DCD8_0 *arg0) {
     arg0->unk0 = &D_0009E588;
     arg0->unk28 = 0;
 }
-#endif
 
-#if FW_VERSION >= 282 && FW_VERSION < 330
-void func_0004DCD8(struct Unk_func_0004DCD8_0 *arg0) {
-    _ZN14Class_000A08B8C2Ev();
-    arg0->unk2C = 0x190;
-    arg0->unk0 = &D_0009E588;
-    arg0->unk28 = 0;
-}
-#endif
-
-#if FW_VERSION >= 330
 void func_0004DD14(M2C_UNK **arg0) {
     *arg0 = &D_0009E588;
     _ZN16Class_000A08B8_2D2Ev((s32) arg0);

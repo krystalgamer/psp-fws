@@ -1190,6 +1190,10 @@ public:
 /* vtable _ZTV14Class_0009B308 is data (vptr = label - 8 + 8) */
 class Class_0009B308 : public Class_000A08B8 {
 public:
+    u8 pad4[0x24];
+    s32 unk28;
+    s32 unk2C;
+    Class_0009B308();
     virtual ~Class_0009B308();
 };
 #endif
@@ -4918,6 +4922,9 @@ struct Class_0009B2D8 {
 };
 struct Class_0009B308 {
     void *vptr;
+    u8 pad4[0x24];
+    s32 unk28;
+    s32 unk2C;
 };
 struct Class_0009B368 {
     void *vptr;
@@ -6399,6 +6406,8 @@ void _ZN14Class_00098188C1Eii(M2C_UNK **arg0, s32 arg1, s32 arg2);
 void _ZN14Class_00098188C2Eii(M2C_UNK **arg0, s32 arg1, s32 arg2);
 void _ZN14Class_00098198C1Ev(void *arg0);
 s32 _ZN14Class_00099190D2Ev(s32);
+void _ZN14Class_0009B308C1Ev(struct Unk_func_0004DCD8_0 *arg0);
+void _ZN14Class_0009B308C2Ev(struct Unk_func_0004DC9C_0 *arg0);
 void _ZN14Class_0009B308D0Ev(M2C_UNK **arg0);
 void _ZN14Class_0009B308D1Ev(M2C_UNK **arg0);
 void _ZN14Class_0009B308D2Ev(M2C_UNK **arg0);
