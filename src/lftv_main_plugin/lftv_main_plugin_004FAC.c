@@ -66,23 +66,14 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_004FAC", func_00004F50);
 #endif
 
 #if FW_VERSION == 250
-void func_00004F50(M2C_UNK **arg0) {
-    *arg0 = &D_000576E8;
-    sce_paf_private_memset((s32) ((u8 *) arg0 + 0x2D8), 0, 0x2D4);
-    sce_paf_private_memset((s32) ((u8 *) arg0 + 4), 0, 0x2D4);
+Class_000576E8::Class_000576E8() {
+    sce_paf_private_memset((s32) ((u8 *) this + 0x2D8), 0, 0x2D4);
+    sce_paf_private_memset((s32) ((u8 *) this + 4), 0, 0x2D4);
 }
 #endif
 
 #if FW_VERSION == 260
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_004FAC", func_00004FA0);
-#endif
-
-#if FW_VERSION == 250
-void func_00004FA0(M2C_UNK **arg0) {
-    *arg0 = &D_000576E8;
-    sce_paf_private_memset((s32) ((u8 *) arg0 + 0x2D8), 0, 0x2D4);
-    sce_paf_private_memset((s32) ((u8 *) arg0 + 4), 0, 0x2D4);
-}
 #endif
 
 #if FW_VERSION < 270
