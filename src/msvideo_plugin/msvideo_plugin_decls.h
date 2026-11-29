@@ -363,6 +363,13 @@ struct D_00065E24_s {
 #define LAYOUT_103_P20 0
 #endif
 
+/* class layouts: fields moved by 380 bytes from FW 103 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 103
+#define LAYOUT_103_P380 (380)
+#else
+#define LAYOUT_103_P380 0
+#endif
+
 /* class layouts: fields moved by 56 bytes from FW 103 on (per-function offsets; classes not identified) */
 #if FW_VERSION >= 103
 #define LAYOUT_103_P56 (56)

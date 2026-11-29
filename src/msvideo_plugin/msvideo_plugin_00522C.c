@@ -1447,7 +1447,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000B608);
 void func_0000B6AC(struct Unk_func_0000B6AC_0 *arg0) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x1A8);
+    temp_v0 = M2C_FIELD(arg0, s32 *, (0x2C + LAYOUT_103_P380 + LAYOUT_150_P4));
     if (temp_v0 == 0) {
 
     } else {
@@ -1464,7 +1464,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000B6AC);
 void func_0000B6DC(struct Unk_func_0000B6DC_0 *arg0) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x1A8);
+    temp_v0 = M2C_FIELD(arg0, s32 *, (0x2C + LAYOUT_103_P380 + LAYOUT_150_P4));
     if (temp_v0 == 0) {
 
     } else {
@@ -1487,7 +1487,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000A8AC);
 void func_0000B6AC(struct Unk_func_0000B6AC_0 *arg0) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x1AC);
+    temp_v0 = M2C_FIELD(arg0, s32 *, (0x2C + LAYOUT_103_P380 + LAYOUT_150_P4));
     if (temp_v0 == 0) {
 
     } else {
@@ -1498,7 +1498,7 @@ void func_0000B6AC(struct Unk_func_0000B6AC_0 *arg0) {
 void func_0000B6DC(struct Unk_func_0000B6DC_0 *arg0) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x1AC);
+    temp_v0 = M2C_FIELD(arg0, s32 *, (0x2C + LAYOUT_103_P380 + LAYOUT_150_P4));
     if (temp_v0 == 0) {
 
     } else {
@@ -2736,7 +2736,7 @@ void func_0000D2A4(void) {
 void func_0000B6AC(struct Unk_func_0000B6AC_0 *arg0) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x2C);
+    temp_v0 = M2C_FIELD(arg0, s32 *, (0x2C + LAYOUT_103_P380 + LAYOUT_150_P4));
     if (temp_v0 == 0) {
 
     } else {
@@ -2747,7 +2747,7 @@ void func_0000B6AC(struct Unk_func_0000B6AC_0 *arg0) {
 void func_0000B6DC(struct Unk_func_0000B6DC_0 *arg0) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x2C);
+    temp_v0 = M2C_FIELD(arg0, s32 *, (0x2C + LAYOUT_103_P380 + LAYOUT_150_P4));
     if (temp_v0 == 0) {
 
     } else {

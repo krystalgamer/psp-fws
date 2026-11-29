@@ -1831,6 +1831,7 @@
   "LAYOUT_103_M48": "/* class layouts: fields moved by -48 bytes from FW 103 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 103\n#define LAYOUT_103_M48 (-48)\n#else\n#define LAYOUT_103_M48 0\n#endif",
   "LAYOUT_103_P12": "/* class layouts: fields moved by 12 bytes from FW 103 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 103\n#define LAYOUT_103_P12 (12)\n#else\n#define LAYOUT_103_P12 0\n#endif",
   "LAYOUT_103_P20": "/* class layouts: fields moved by 20 bytes from FW 103 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 103\n#define LAYOUT_103_P20 (20)\n#else\n#define LAYOUT_103_P20 0\n#endif",
+  "LAYOUT_103_P380": "/* class layouts: fields moved by 380 bytes from FW 103 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 103\n#define LAYOUT_103_P380 (380)\n#else\n#define LAYOUT_103_P380 0\n#endif",
   "LAYOUT_103_P56": "/* class layouts: fields moved by 56 bytes from FW 103 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 103\n#define LAYOUT_103_P56 (56)\n#else\n#define LAYOUT_103_P56 0\n#endif",
   "LAYOUT_103_P8": "/* class layouts: fields moved by 8 bytes from FW 103 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 103\n#define LAYOUT_103_P8 (8)\n#else\n#define LAYOUT_103_P8 0\n#endif",
   "LAYOUT_103_P88": "/* class layouts: fields moved by 88 bytes from FW 103 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 103\n#define LAYOUT_103_P88 (88)\n#else\n#define LAYOUT_103_P88 0\n#endif",
