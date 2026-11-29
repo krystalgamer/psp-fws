@@ -230,7 +230,37 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlAddInternalHandler);
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", LinkDiscoverSkip);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 201 && FW_VERSION < 282
+s32 sceNetAdhocctl_lib_CDEA7ACB(void *arg0) {
+    s32 var_v0;
+
+    var_v0 = 0x80410B08;
+    if (D_00005960 != 0) {
+        var_v0 = 0x80410B04;
+        if (arg0 != NULL) {
+            var_v0 = func_00002AE0(arg0);
+        }
+    }
+    return var_v0;
+}
+#endif
+
+#if FW_VERSION >= 282
+s32 sceNetAdhocctl_lib_CDEA7ACB(void *arg0) {
+    s32 var_v0;
+
+    var_v0 = 0x80410B08;
+    if (D_000062B0 != 0) {
+        var_v0 = 0x80410B04;
+        if (arg0 != NULL) {
+            var_v0 = func_00003270(arg0);
+        }
+    }
+    return var_v0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctl_lib_CDEA7ACB);
 #endif
 
