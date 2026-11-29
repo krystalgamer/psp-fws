@@ -105,13 +105,12 @@ def main():
         if rc:
             restore()
             sys.exit(f"{v}: split_tu failed: {out[-500:]}")
-        # split_tu re-pins every function start of the current build; inside a shared source those pins
-        # (labels of C functions' inner symbols) would split other versions' C functions: keep the old list
+        # split_tu re-pins every function start of the current build. A version that already has pins keeps its
+        # list (new pins taken from C TUs shared with other versions split C functions); a version without
+        # pins (one TU so far) needs them: boundaries found through calls across the new TUs.
         fs = ROOT / "config" / v / f"func_starts.{mod}.txt"
         if cfgs.get(fs) is not None:
             fs.write_text(cfgs[fs])
-        elif fs.exists():
-            fs.write_text("// function starts pinned by tools/split_tu.py\n")
     text = saved[owner]
     first = re.search(r"^(INCLUDE_ASM|INCLUDE_RODATA|#if|\w[\w \*]*\b\w+\(.*\)\s*\{$)", text, re.M)
     header = text[:first.start()]
