@@ -187,7 +187,36 @@ INCLUDE_ASM("nonmatchings/paf_15BEBC", func_0015D428);
 
 INCLUDE_ASM("nonmatchings/paf_15BEBC", func_0015D668);
 
-INCLUDE_ASM("nonmatchings/paf_15BEBC", func_0015D88C);
+void func_0015D88C( void *clut, int format, int width )
+{
+ if ( width != 256 ) return ;
+
+ int *ptr = (int *)clut ;
+ switch ( format ) {
+     case 1 : {
+  { int i ; for ( i = 0 ; i < 8 ; i ++ ) {
+   { int j ; for ( j = 0 ; j < 4 ; j ++ ) {
+    int tmp = ptr[ 4 + j ] ;
+    ptr[ 4 + j ] = ptr[ 8 + j ] ;
+    ptr[ 8 + j ] = tmp ;
+   } }
+   ptr += 16 ;
+  } }
+  break ;
+     }
+     case 3 : {
+  { int i ; for ( i = 0 ; i < 8 ; i ++ ) {
+   { int j ; for ( j = 0 ; j < 8 ; j ++ ) {
+    int tmp = ptr[ 8 + j ] ;
+    ptr[ 8 + j ] = ptr[ 16 + j ] ;
+    ptr[ 16 + j ] = tmp ;
+   } }
+   ptr += 32 ;
+  } }
+  break ;
+     }
+ }
+}
 
 INCLUDE_ASM("nonmatchings/paf_15BEBC", func_0015D924);
 
@@ -531,7 +560,12 @@ void sceGumDrawArray(s32 arg0, s32 arg1, s32 arg2, void *arg3, void *arg4) {
     sceGuDrawArray(arg0, arg1, arg2, arg3, arg4);
 }
 
-INCLUDE_ASM("nonmatchings/paf_15BEBC", func_00165280);
+void func_00165280(int prim, int type, int n_verts, int n_prims, const void *idx, const void *p)
+{
+ func_001653F4();
+ func_0015F3E4(prim, type, n_verts, n_prims, idx, p);
+ return;
+}
 
 void sceGumDrawBezier(s32 arg0, s32 arg1, s32 arg2, void *arg3, void *arg4) {
     func_001653F4();
