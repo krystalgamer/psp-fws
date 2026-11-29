@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "camera_plugin_decls.h"
 
@@ -209,9 +211,7 @@ INCLUDE_ASM("nonmatchings/camera_plugin_000634", func_00001D24);
 INCLUDE_ASM("nonmatchings/camera_plugin_000634", func_00001DA8);
 
 #if FW_VERSION < 350
-void func_00001E54(s32 **arg0) {
-    *arg0 = &D_00020478;
-    _ZN3paf8PhWidgetD2Ev();
+Class_00020478::~Class_00020478() {
 }
 #else
 void func_00001E54(s32 **arg0) {
@@ -220,13 +220,7 @@ void func_00001E54(s32 **arg0) {
 }
 #endif
 
-#if FW_VERSION < 350
-void func_00001E7C(s32 **arg0) {
-    *arg0 = &D_00020478;
-    _ZN3paf8PhWidgetD2Ev();
-    operator delete((void *) (arg0));
-}
-#else
+#if FW_VERSION >= 350
 void func_00001E7C(s32 **arg0) {
     *arg0 = &D_000217F8;
     _ZN3paf8PhWidgetD2Ev();

@@ -1,6 +1,18 @@
 #ifndef COMMON_H
 #define COMMON_H
 
+#if defined(INCLUDE_ASM_FUNCTION_SECTIONS) && !defined(M2CTX) && !defined(PERMUTER)
+/* per-function sections, for a unit built with -ffunction-sections */
+#define INCLUDE_ASM(FOLDER, NAME) \
+    __asm__( \
+        ".section .text." #NAME ",\"ax\",@progbits\n" \
+        "    .set noat\n" \
+        "    .set noreorder\n" \
+        "    .include \"" FOLDER "/" #NAME ".s\"\n" \
+        "    .set reorder\n" \
+        "    .set at\n" \
+    )
+#endif
 #include "include_asm.h"
 
 typedef signed char s8;

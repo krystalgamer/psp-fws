@@ -56,6 +56,14 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV14Class_00020478 is data (vptr = label - 8 + 8); D2 not in the binary (-ffunction-sections, gc) */
+class Class_00020478 : public paf::PhWidget {
+public:
+    virtual ~Class_00020478();
+};
+#endif
+
+#ifdef __cplusplus
 /* dtor still asm/m2c (not trivial) */
 class Class_00022C20 {
 public:
@@ -563,6 +571,7 @@ struct Unk_vt_func_0001ACB4_arg0 {
 };
 
 #ifndef __cplusplus
+typedef struct Class_00020478 Class_00020478;
 typedef struct Class_00022C20 Class_00022C20;
 typedef struct Class_00022C20_2 Class_00022C20_2;
 typedef struct Class_00022C20_3 Class_00022C20_3;
@@ -582,6 +591,9 @@ typedef struct FixedAlloc FixedAlloc;
 typedef struct MessageDialog MessageDialog;
 typedef struct PhSRender PhSRender;
 typedef struct PhSpin PhSpin;
+struct Class_00020478 {
+    void *vptr;
+};
 struct Class_00022C20 {
     void *vptr;
 };
