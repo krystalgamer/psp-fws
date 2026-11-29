@@ -328,6 +328,48 @@ struct D_00065E24_s {
     s32 unk80;
 };
 
+/* class layouts: fields moved by -200 bytes from FW 103 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 103
+#define LAYOUT_103_M200 (-200)
+#else
+#define LAYOUT_103_M200 0
+#endif
+
+/* class layouts: fields moved by -48 bytes from FW 103 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 103
+#define LAYOUT_103_M48 (-48)
+#else
+#define LAYOUT_103_M48 0
+#endif
+
+/* class layouts: fields moved by 12 bytes from FW 103 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 103
+#define LAYOUT_103_P12 (12)
+#else
+#define LAYOUT_103_P12 0
+#endif
+
+/* class layouts: fields moved by 20 bytes from FW 103 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 103
+#define LAYOUT_103_P20 (20)
+#else
+#define LAYOUT_103_P20 0
+#endif
+
+/* class layouts: fields moved by 56 bytes from FW 103 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 103
+#define LAYOUT_103_P56 (56)
+#else
+#define LAYOUT_103_P56 0
+#endif
+
+/* class layouts: fields moved by 4 bytes from FW 150 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 150
+#define LAYOUT_150_P4 (4)
+#else
+#define LAYOUT_150_P4 0
+#endif
+
 /* The module's classes start with a paf base object (a secondary base or the class's own fields follow it):
    0x38 bytes in 1.00, 0x3C from 1.03 on. */
 #if FW_VERSION == 100

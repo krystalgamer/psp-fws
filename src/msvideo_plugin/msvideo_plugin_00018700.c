@@ -3580,23 +3580,12 @@ s32 func_0002346C(void *arg0) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_000234B0);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_000234EC);
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 s32 func_00023528(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x150) = arg1;
+    M2C_FIELD(arg0, s32 *, (0x13C + LAYOUT_103_P20)) = arg1;
     return 0;
 }
-#endif
 
-#if FW_VERSION == 100
-s32 func_00023528(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x13C) = arg1;
-    return 0;
-}
-#endif
-
-#if FW_VERSION < 201
 s32 func_00023534(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, (PAF_BASE_SIZE + 0x8)) = arg1;
     func_0001D340((s32) (arg0 + PAF_BASE_SIZE), arg1 + 0x2C, (s32) arg0);
@@ -4314,20 +4303,14 @@ void func_00025DA4(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 void func_00025DC0(s32 arg0) {
-    func_00025978(arg0 - 0x3C);
+    func_00025978(arg0 - (0x38 + LAYOUT_150_P4));
 }
 #endif
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00025DC0);
-#endif
-
-#if FW_VERSION == 100
-void func_00025DC0(s32 arg0) {
-    func_00025978(arg0 - 0x38);
-}
 #endif
 
 #if FW_VERSION == 201

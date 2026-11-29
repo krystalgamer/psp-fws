@@ -1076,17 +1076,9 @@ void func_000186C8(s32 **arg0) {
 s32 func_0001387C(void) {
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 s32 func_00013884(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x994);
-}
-#endif
-
-#if FW_VERSION == 100
-s32 func_00013884(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x95C);
+    return M2C_FIELD(arg0, s32 *, (0x95C + LAYOUT_103_P56));
 }
 #endif
 
