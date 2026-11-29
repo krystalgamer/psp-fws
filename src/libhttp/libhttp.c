@@ -5513,7 +5513,26 @@ M2C_UNK *func_0000BB14(void) {
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/libhttp", func_0000BB20);
+void *func_0000BB20(const void *s, int c, int n) {
+    const unsigned char *p = s;
+    const unsigned char *r;
+    unsigned char ch;
+
+    ch = c;
+    if (p != NULL) {
+        r = NULL;
+        while (n > 0) {
+            r = p;
+            n--;
+            if (*p++ == ch) {
+                goto found;
+            }
+        }
+    }
+    r = NULL;
+found:
+    return (void *)r;
+}
 
 int func_0000BB58(const void *s1, const void *s2, int n) {
     const unsigned char *a = s1;
