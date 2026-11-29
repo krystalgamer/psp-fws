@@ -73,7 +73,7 @@ segments:
       - [0x5A480, c, music_main_plugin_072B60]
       - [0x5E16C, c, music_main_plugin_076710]
       - [0x5ECE4, c, music_main_plugin_0772FC]
-      - [0x74C74, c, music_main_plugin_083810]
+      - [0x74BE4, c, music_main_plugin_083810]
       - [0x76C5C, c, music_main_plugin_0873D4]
       - [0x78270, c, music_main_plugin_087A18]
       - [0x78494, c, music_main_plugin_089BF0]
