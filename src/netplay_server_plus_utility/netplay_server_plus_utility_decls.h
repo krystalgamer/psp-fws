@@ -7,6 +7,7 @@
 #ifdef __cplusplus
 #include "paf.h"
 #include "vsh.h"
+#pragma interface
 extern "C" {
 #endif
 
@@ -16,6 +17,22 @@ namespace paf {
     int Sleep(int);
 }
 }
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00004750 is data (vptr = label - 8 + 8) */
+class Class_00004750 {
+public:
+    virtual ~Class_00004750();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_00004750_2 is data (vptr = label - 8 + 8) */
+class Class_00004750_2 {
+public:
+    virtual ~Class_00004750_2();
+};
 #endif
 
 struct Unk_func_00001884_1 {
@@ -86,6 +103,17 @@ struct Unk_func_000036C4_0 {
     s32 unk8;
 };
 
+#ifndef __cplusplus
+typedef struct Class_00004750 Class_00004750;
+typedef struct Class_00004750_2 Class_00004750_2;
+struct Class_00004750 {
+    void *vptr;
+};
+struct Class_00004750_2 {
+    void *vptr;
+};
+#endif
+
 extern s32 D_00004750;
 extern M2C_UNK D_00004824;
 extern s32 D_00004890;
@@ -93,6 +121,10 @@ extern s8 D_00004894;
 extern M2C_UNK D_0000495C;
 extern s32 D_000049C0;
 
+void _ZN14Class_00004750D0Ev(M2C_UNK **arg0);
+void _ZN14Class_00004750D1Ev(M2C_UNK **arg0);
+void _ZN16Class_00004750_2D0Ev(s32 **arg0);
+void _ZN16Class_00004750_2D1Ev(M2C_UNK **arg0);
 M2C_UNK func_00000000(...);
 M2C_UNK func_0000015C(...);
 s32 func_000001FC(void);
