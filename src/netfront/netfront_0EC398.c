@@ -3017,15 +3017,3 @@ INCLUDE_ASM("nonmatchings/netfront_0EC398", func_0010BE14);
 INCLUDE_ASM("nonmatchings/netfront_0EC398", func_0010C35C);
 
 INCLUDE_ASM("nonmatchings/netfront_0EC398", func_0010C3E0);
-
-INCLUDE_ASM("nonmatchings/netfront_0EC398", func_0010C4EC);
-
-void func_0010C5A4(void) {
-    s32 temp_a0;
-
-    temp_a0 = sceKernelCpuSuspendIntr();
-    if (D_00134458 == 0) {
-        D_0013445C = temp_a0;
-    }
-    D_00134458 += 1;
-}

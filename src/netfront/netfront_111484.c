@@ -11,9 +11,3 @@ void func_00111484(void) {
 }
 
 INCLUDE_ASM("nonmatchings/netfront_111484", func_001114A8);
-
-INCLUDE_ASM("nonmatchings/netfront_111484", func_00111610);
-
-INCLUDE_ASM("nonmatchings/netfront_111484", func_00111700);
-
-INCLUDE_ASM("nonmatchings/netfront_111484", func_00111A00);
