@@ -100,7 +100,11 @@ def ctor_body(text, label, structs):
                 fields[o] = f
     if re.search(r"\barg0->unk", body) and not fields:
         return None
-    return params, sig, re.sub(r"\barg0\b", "this", body), base, fields, bargs
+    body = re.sub(r"(?<![\w)\].>])this ([+-]) ", r"(u8 *) this \1 ", re.sub(r"\barg0\b", "this", body))
+    return params, sig, body, base, fields, bargs
+
+
+SIZES = {"s32": 4, "u32": 4, "s16": 2, "u16": 2, "s8": 1, "u8": 1, "f32": 4, "void": 4}
 
 
 def meminit_split(body):
@@ -112,7 +116,8 @@ def meminit_split(body):
         if not m:
             break
         o = int(m[1], 16) if m[1] else int(m[2], 0)
-        inits.append((o, f"unk{o:X}", "0" if m[3] == "NULL" else m[3]))
+        tm = re.match(r"^    M2C_FIELD\(this, (.+?) ?\*, ", lines[0])
+        inits.append((o, f"unk{o:X}", "0" if m[3] == "NULL" else m[3], tm[1] if tm else None))
         lines.pop(0)
     rest = "\n".join(lines)
     return (rest + "\n" if rest.strip() else ""), inits
@@ -422,8 +427,13 @@ def main():
         if a.meminit:
             body, inits = meminit_split(body)
             if inits:
-                init = (init + ", " if init else " : ") + ", ".join(f"{fn}({fv})" for _, fn, fv in sorted(inits))
-                meminit_used.append((declared[cls][0], [fn for _, fn, _ in inits]))
+                init = (init + ", " if init else " : ") + ", ".join(f"{fn}({fv})" for _, fn, fv, _ in sorted(inits))
+                meminit_used.append((declared[cls][0], [fn for _, fn, _, _ in inits]))
+                fields = dict(fields)
+                for o, fn, _, ty in inits:  # M2C_FIELD stores: the field from the cast type
+                    sz = 4 if ty and ty.endswith("*") else SIZES.get(ty)
+                    if sz and o not in fields and not re.search(rf"\b{fn};", types[declared[cls][0]]):
+                        fields[o] = (sz, f"{ty} {fn};")
         es.insert(idxs[0], FM.Entry(frozenset([n]), "cfunc", f"{cls}_ctor", f"{cls}::{cls}({params}){init} {{\n{body}}}\n"))
         if fields:
             k, _ = declared[cls]

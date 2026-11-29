@@ -3600,36 +3600,21 @@ s32 func_0001A234(void *arg0) {
 INCLUDE_ASM("nonmatchings/music_plugin", func_0001A23C);
 
 INCLUDE_ASM("nonmatchings/music_plugin", func_0001A294);
+#endif
 
+#if FW_VERSION < 150
+Class_0005CF48::~Class_0005CF48() {
+    func_0001A3CC((s32) this);
+    func_0001AE14((s32) ((u8 *) this + 0x6C));
+    func_0001ADC4((s32) ((u8 *) this + 0x5C));
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin", _ZN14Class_0005CF48D2Ev);
-#endif
 
-#if FW_VERSION < 150
-void _ZN14Class_0005CF48D1Ev(M2C_UNK **arg0) {
-    *arg0 = &D_0005CF48;
-    func_0001A3CC((s32) arg0);
-    func_0001AE14((s32) ((u8 *) arg0 + 0x6C));
-    func_0001ADC4((s32) ((u8 *) arg0 + 0x5C));
-    _ZN14Class_0005CF20D2Ev((s32) arg0);
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin", _ZN14Class_0005CF48D1Ev);
-#endif
 
-#if FW_VERSION < 150
-void _ZN14Class_0005CF48D0Ev(s32 **arg0) {
-    *arg0 = &D_0005CF48;
-    func_0001A3CC((s32) arg0);
-    func_0001AE14((s32) ((u8 *) arg0 + 0x6C));
-    func_0001ADC4((s32) ((u8 *) arg0 + 0x5C));
-    _ZN14Class_0005CF20D2Ev((s32) arg0);
-    operator delete((void *) (arg0));
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin", _ZN14Class_0005CF48D0Ev);
 #endif
 
@@ -4283,7 +4268,13 @@ INCLUDE_RODATA("nonmatchings/music_plugin", D_0005CF38);
 INCLUDE_RODATA("nonmatchings/music_plugin", D_0005CF3C);
 
 INCLUDE_RODATA("nonmatchings/music_plugin", D_0005CF48);
+#endif
 
+#if FW_VERSION < 150
+__asm__(".globl _ZTV14Class_0005CF48\n_ZTV14Class_0005CF48 = D_0005CF48 - 8\n");
+#endif
+
+#if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/music_plugin", D_0005CFA0);
 #endif
 

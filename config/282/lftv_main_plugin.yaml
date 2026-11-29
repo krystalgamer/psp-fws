@@ -68,7 +68,7 @@ segments:
       - [0x3E748, c, lftv_main_plugin_03E688]
       - [0x3F184, c, lftv_main_plugin_03F0C4]
       - [0x3F338, c, lftv_main_plugin_03F278]
-      - [0x51D1C, c, lftv_main_plugin_051C5C]
+      - [0x51CB4, c, lftv_main_plugin_051C5C]
       - [0x523D4, c, lftv_main_plugin_052314]
       - { start: 0x53C68, type: asm, name: fini, linker_section: .fini }
       - { start: 0x53C84, type: asm, name: sceStub, linker_section: .sceStub.text }

@@ -1,11 +1,10 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "paf_decls.h"
 
-void func_000EBD10(M2C_UNK **arg0) {
-    *arg0 = &D_0019AB08;
-    _ZN3paf8PhWidgetD2Ev((s32) arg0);
-    operator delete((void *) (arg0));
+Class_0019AB08::~Class_0019AB08() {
 }
 
 void _ZN3paf7PhModel15SetTextureImageERKNS_12SurfaceRCPtrINS_7SurfaceEEEi(struct Unk_scePaf_22B0D7D8_0 *arg0) {
@@ -119,9 +118,15 @@ INCLUDE_RODATA("nonmatchings/paf_0EBD10", D_0019AA10);
 
 INCLUDE_RODATA("nonmatchings/paf_0EBD10", D_0019AA20);
 
+#if FW_VERSION < 250 || FW_VERSION == 282
+__asm__(".globl _ZTV14Class_0019AA20\n_ZTV14Class_0019AA20 = D_0019AA20 - 8\n");
+#endif
+
 INCLUDE_RODATA("nonmatchings/paf_0EBD10", D_0019AAF8);
 
 INCLUDE_RODATA("nonmatchings/paf_0EBD10", D_0019AB08);
+
+__asm__(".globl _ZTV14Class_0019AB08\n_ZTV14Class_0019AB08 = D_0019AB08 - 8\n");
 
 #if FW_VERSION < 280
 INCLUDE_RODATA("nonmatchings/paf_0EBD10", D_0012F0EC);

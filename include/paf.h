@@ -7,6 +7,7 @@
 #include "common.h"
 
 #ifdef __cplusplus
+namespace paf { enum PhTextAttrType {}; }
 /* a class returned by value (hidden pointer) whose real type is not known yet: non-POD, so
    it is returned in memory; `new (&local) RetByValue(f())` constructs it in place */
 struct RetByValue {
@@ -82,6 +83,8 @@ public:
     int SetAnim(int, float, float, int, vec4 const&);
     int SetStyle(int, int);
     int SetStyle(int, vec4 const&);
+    int SetStyle(int, float);
+    int SetStyle(int, bool);
 };
 
 class View {
@@ -137,6 +140,11 @@ public:
     int SetStyle(int, vec4 const&);
     int GetStyle(int, int&) const;
     int SetStyle(int, int);
+};
+
+class PhSText {
+public:
+    int SetColumnOffset(float);
 };
 
 } // namespace paf

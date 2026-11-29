@@ -17,14 +17,14 @@ void func_00078408(struct Unk_func_00078408_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/pafmini_0783D0", func_00078438);
 
-void func_00078450(struct Unk_func_00078450_0 *arg0) {
+void func_00078450(struct Unk_func_00078450_0 *arg0, float farg0) {
     s32 temp_v0;
 
     temp_v0 = arg0->unk1C;
     if (temp_v0 == 0) {
 
     } else {
-        _ZN3paf7PhSText15SetColumnOffsetEf(temp_v0);
+        ((paf::PhSText *) (temp_v0))->paf::PhSText::SetColumnOffset((float) (farg0));
     }
 }
 

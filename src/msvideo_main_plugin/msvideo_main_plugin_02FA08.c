@@ -132,83 +132,10 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", func_00030314);
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", func_000303D4);
 
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", _ZN14Class_000B2040D2Ev);
-
-#if FW_VERSION < 350
-void _ZN14Class_000B2040D1Ev(s32 **arg0) {
-    *arg0 = &D_000B2040;
-    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x01000009);
-    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x0100000A);
-    _ZN3paf8PhWidgetD2Ev(arg0);
+Class_000B2040::~Class_000B2040() {
+    ((paf::PhHandler *) ((s32) this))->paf::PhHandler::KillTimerCB(0x01000009);
+    ((paf::PhHandler *) ((s32) this))->paf::PhHandler::KillTimerCB(0x0100000A);
 }
-#endif
-
-#if FW_VERSION == 350
-void _ZN14Class_000B2040D1Ev(s32 **arg0) {
-    *arg0 = &D_000B2188_v350;
-    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x01000009);
-    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x0100000A);
-    _ZN3paf8PhWidgetD2Ev(arg0);
-}
-#endif
-
-#if FW_VERSION == 351
-void _ZN14Class_000B2040D1Ev(s32 **arg0) {
-    *arg0 = &D_000B2188_v351;
-    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x01000009);
-    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x0100000A);
-    _ZN3paf8PhWidgetD2Ev(arg0);
-}
-#endif
-
-#if FW_VERSION == 352
-void _ZN14Class_000B2040D1Ev(s32 **arg0) {
-    *arg0 = &D_000B2188;
-    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x01000009);
-    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x0100000A);
-    _ZN3paf8PhWidgetD2Ev(arg0);
-}
-#endif
-
-#if FW_VERSION < 350
-void _ZN14Class_000B2040D0Ev(s32 **arg0) {
-    *arg0 = &D_000B2040;
-    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x01000009);
-    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x0100000A);
-    _ZN3paf8PhWidgetD2Ev(arg0);
-    operator delete((void *) ((s32) arg0));
-}
-#endif
-
-#if FW_VERSION == 350
-void _ZN14Class_000B2040D0Ev(s32 **arg0) {
-    *arg0 = &D_000B2188_v350;
-    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x01000009);
-    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x0100000A);
-    _ZN3paf8PhWidgetD2Ev(arg0);
-    operator delete((void *) ((s32) arg0));
-}
-#endif
-
-#if FW_VERSION == 351
-void _ZN14Class_000B2040D0Ev(s32 **arg0) {
-    *arg0 = &D_000B2188_v351;
-    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x01000009);
-    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x0100000A);
-    _ZN3paf8PhWidgetD2Ev(arg0);
-    operator delete((void *) ((s32) arg0));
-}
-#endif
-
-#if FW_VERSION == 352
-void _ZN14Class_000B2040D0Ev(s32 **arg0) {
-    *arg0 = &D_000B2188;
-    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x01000009);
-    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x0100000A);
-    _ZN3paf8PhWidgetD2Ev(arg0);
-    operator delete((void *) ((s32) arg0));
-}
-#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", func_0003058C);
 
@@ -295,14 +222,20 @@ INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_02FA08", D_000B2174);
 
 #if FW_VERSION == 351
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_02FA08", D_000B2188_v351);
+
+__asm__(".globl _ZTV14Class_000B2040\n_ZTV14Class_000B2040 = D_000B2188_v351 - 8\n");
 #endif
 
 #if FW_VERSION == 350
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_02FA08", D_000B2188_v350);
+
+__asm__(".globl _ZTV14Class_000B2040\n_ZTV14Class_000B2040 = D_000B2188_v350 - 8\n");
 #endif
 
 #if FW_VERSION < 350
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_02FA08", D_000B2040);
+
+__asm__(".globl _ZTV14Class_000B2040\n_ZTV14Class_000B2040 = D_000B2040 - 8\n");
 #endif
 
 #if FW_VERSION >= 310 && FW_VERSION < 352
@@ -319,6 +252,8 @@ __asm__(".globl _ZTV14Class_000B2C30\n_ZTV14Class_000B2C30 = D_000B3568 - 8\n");
 
 #if FW_VERSION == 352
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_02FA08", D_000B2188);
+
+__asm__(".globl _ZTV14Class_000B2040\n_ZTV14Class_000B2040 = D_000B2188 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_02FA08", D_000B2260);
 
@@ -1628,39 +1563,8 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", func_00039E28);
 #if FW_VERSION < 350
 Class_000B2870::~Class_000B2870() {
 }
-#endif
-
-#if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", func_00039E58);
-#endif
-
-#if FW_VERSION == 352
-void func_00039E58(M2C_UNK **arg0) {
-    *arg0 = &D_000B2870;
-    _ZN14Class_000B2D20D2Ev((s32) arg0);
-}
-#endif
-
-#if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", func_00039E80);
-#endif
-
-#if FW_VERSION == 352
-void func_00039E80(M2C_UNK **arg0) {
-    *arg0 = &D_000B2870;
-    _ZN14Class_000B2D20D2Ev((s32) arg0);
-}
-#endif
-
-#if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", func_00039EA8);
-#endif
-
-#if FW_VERSION == 352
-void func_00039EA8(M2C_UNK **arg0) {
-    *arg0 = &D_000B2870;
-    _ZN14Class_000B2D20D2Ev((s32) arg0);
-    operator delete((void *) ((s32) arg0));
+#else
+Class_000B2870_b2::~Class_000B2870_b2() {
 }
 #endif
 
@@ -1870,7 +1774,9 @@ INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_02FA08", D_000B2850);
 
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_02FA08", D_000B2870);
 
-#if FW_VERSION < 350
+#if FW_VERSION >= 350
+__asm__(".globl _ZTV17Class_000B2870_b2\n_ZTV17Class_000B2870_b2 = D_000B2870 - 8\n");
+#else
 __asm__(".globl _ZTV14Class_000B2870\n_ZTV14Class_000B2870 = D_000B2870 - 8\n");
 #endif
 

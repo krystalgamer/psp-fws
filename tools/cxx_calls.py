@@ -58,6 +58,8 @@ BYREF = re.compile(r"^(?:\([^()]*\) )?&sp\w*$")
 RETBYVALUE = ("/* a class returned by value (hidden pointer) whose real type is not known yet: non-POD, so\n"
               "   it is returned in memory; `new (&local) RetByValue(f())` constructs it in place */\n"
               "struct RetByValue {\n    int w;\n    RetByValue(const RetByValue &);\n};")
+BOOL_PARAMS, ENCL_OWN = set(), set()  # enclosing parameters retyped bool; its own declared parameters
+FLOATS_USED = [0]  # f32 parameters appended to the enclosing definition (dropped float pass-through)
 ENCL = {}  # parameter names of the function being rewritten: register index -> name
 STATICS = set()
 PLACEMENT = "inline void *operator new(unsigned int, void *p) { return p; }  /* no throw(): no NULL check */"
@@ -232,6 +234,12 @@ class Form:
             tt = t.strip()
             if tt.endswith("&"):
                 out.append(f"*({tt[:-1].strip()} *) ({a})")
+            elif tt == "bool" and re.fullmatch(r"(?:\(\w+\) )?\(?(arg\d+)\)?(?: & 0xFF)?", a) \
+                    and re.fullmatch(r"(?:\(\w+\) )?\(?(arg\d+)\)?(?: & 0xFF)?", a)[1] in ENCL_OWN:
+                # the enclosing function passes its own (bool) parameter through: typed bool there
+                p = re.fullmatch(r"(?:\(\w+\) )?\(?(arg\d+)\)?(?: & 0xFF)?", a)[1]
+                BOOL_PARAMS.add(p)
+                out.append(p)
             elif SMALL.match(tt.replace(" const", "").strip()):
                 if not re.fullmatch(r"-?(?:0x[0-9A-Fa-f]+|\d+)", a):
                     self.last_why = f"computed {tt} argument"
@@ -312,6 +320,18 @@ class Form:
             L = len(args)  # a static/namespace function: the dropped ones are the caller's a<L>..
             args = list(args) + [ENCL[j] for j in range(L, n)]
             ENCL_USED.update(j for j in range(L, n) if j in ENCL_EXT)
+        if self.kind == "method" and len(args) < n + 1 and args and byval_float and ENCL.get("nofloat"):
+            # dropped float arguments ($f12..): the enclosing function's own, appended to its prototype
+            miss = self.params[len(args) - 1:]
+            nf = len(miss) - next((i for i, t in enumerate(miss) if t.strip() in ("float", "double")), len(miss))
+            ints = miss[:len(miss) - nf]
+            if 0 < nf <= 2 and all(t.strip() == "float" for t in miss[len(ints):]) \
+                    and not any(t.strip() in ("float", "double") for t in ints) \
+                    and all(j in ENCL for j in range(len(args), len(args) + len(ints))):
+                L = len(args)
+                args = list(args) + [ENCL[j] for j in range(L, L + len(ints))] + [f"farg{i}" for i in range(nf)]
+                ENCL_USED.update(j for j in range(L, L + len(ints)) if j in ENCL_EXT)
+                FLOATS_USED[0] = max(FLOATS_USED[0], nf)
         if self.kind == "method" and len(args) < n + 1 and args and not byval_float \
                 and all(j in ENCL for j in range(len(args), n + 1)):
             # m2c drops arguments passed through unchanged: they are the enclosing function's own
@@ -362,21 +382,31 @@ def declared_already(text, cb, m):
     return existing_ret(text, cb, mm[1], params) is not None
 
 
+TYPEDEFS = {"s32": "int", "u32": "unsignedint", "s16": "short", "u16": "unsignedshort", "s8": "signedchar",
+            "u8": "unsignedchar", "f32": "float", "M2C_UNK": "int"}
+
+
 def existing_ret(text, cls_block, meth, params):
     """Return type of an existing declaration of meth(params) in a class block, or None."""
     body = text[cls_block[0]:cls_block[1]]
     def norm(s):  # `const char *` == `char const*`, paf::View == View inside namespace paf
         s = re.sub(r"\s+", " ", s).strip()
         s = re.sub(r"^const (\w+)", r"\1 const", s)
-        return re.sub(r"\s+", "", s).replace("paf::", "").replace("vsh::", "")
+        s = re.sub(r"\s+", "", s).replace("paf::", "").replace("vsh::", "")
+        base = re.match(r"^(\w+)(.*)$", s)
+        if base and base[1] in TYPEDEFS:  # s32 == int, ...
+            s = TYPEDEFS[base[1]] + base[2]
+        return s
     TW = {"int", "char", "short", "long", "float", "double", "bool", "void", "unsigned", "signed", "const"}
 
     def strip_name(p):
         mm = re.match(r"^(.*?[\s*&])(\w+)$", p.strip())
         return mm[1].strip() if mm and mm[2] not in TW and mm[1].strip() else p.strip()
     for m in re.finditer(rf"^\s*(?:virtual\s+|static\s+)?(.*?)\b{re.escape(meth)}\s*\(([^)]*)\)", body, re.M):
-        ps = [strip_name(p) for p in CM.split_top(m[2]) if p.strip()]
-        if [norm(p) for p in ps] == [norm(p) for p in params]:
+        if m[1].rstrip().endswith("~"):
+            continue  # the destructor
+        ps = [strip_name(p) for p in CM.split_top(m[2]) if p.strip() and p.strip() != "void"]
+        if [norm(p) for p in ps] == [norm(p) for p in params if p.strip() != "void"]:
             return m[1].strip() or "void"
     return None
 
@@ -509,6 +539,11 @@ def main():
                     continue
                 hm = re.search(r"\(([^()]*)\)\s*$", head)
                 ENCL.clear()
+                FLOATS_USED[0] = 0
+                BOOL_PARAMS.clear()
+                ENCL_OWN.clear()
+                if hm and not re.search(r"[CD][0-2]E", e.name) and not e.name.startswith("_Z"):
+                    ENCL_OWN.update(re.findall(r"\b(?:s32|s16|s8|u8|u16|u32|int) (arg\d+)\b", hm[1]))
                 if hm and "f32" not in hm[1] and "float" not in hm[1]:
                     for x in hm[1].split(","):
                         am = re.search(r"\barg(\d+)$", x.strip())
@@ -533,7 +568,20 @@ def main():
                             if j not in ENCL:
                                 ENCL[j] = f"arg{j}"
                                 ENCL_EXT[j] = ("s32" if not t.strip().endswith(("*", "&")) else "void *") + f" arg{j}"
+                if hm and not re.search(r"\b(?:f32|float|double)\b|\.\.\.", hm[1]) and not re.search(r"[CD][0-2]E", e.name) \
+                        and not mm:
+                    ENCL["nofloat"] = True
                 nb, c, r = rewrite_text(body, skip_names)
+                ENCL.pop("nofloat", None)
+                if BOOL_PARAMS:
+                    newp = re.sub(r"\b(?:s32|s16|s8|u8|u16|u32|int) (" + "|".join(sorted(BOOL_PARAMS)) + r")\b",
+                                  r"bool \1", hm[1])
+                    head = head[:hm.start(1)] + newp + head[hm.end(1):]
+                    hm = re.search(r"\(([^()]*)\)\s*$", head)
+                    EXT_PROTO[e.name] = [x.strip() for x in newp.split(",")]
+                    nb = re.sub(r"\b(" + "|".join(sorted(BOOL_PARAMS)) + r") & 0xFF\b", r"\1", nb)
+                if FLOATS_USED[0] and not ENCL_USED:
+                    ENCL_USED.add(-1)  # only floats added
                 if ENCL_USED:  # parameters added to the enclosing definition
                     have = [x.strip() for x in hm[1].split(",") if x.strip() and x.strip() != "void"]
                     k = max(ENCL_USED)
@@ -542,6 +590,8 @@ def main():
                         am = re.search(r"\barg(\d+)$", x)
                         byreg[int(am[1]) if am else len(byreg)] = x
                     full = [byreg.get(j) or ENCL_EXT.get(j) or f"s32 arg{j}" for j in range(max(k, max(byreg, default=-1)) + 1)]
+                    full += [f"float farg{i}" for i in range(FLOATS_USED[0])]  # $f12.. do not shift a0-a3
+                    FLOATS_USED[0] = 0
                     head = head[:hm.start(1)] + ", ".join(full) + head[hm.end(1):]
                     EXT_PROTO[e.name] = full
                     ENCL_USED.clear()
@@ -612,6 +662,10 @@ def main():
         for en in sorted(used_enums):
             ns, _, cn = en.rpartition("::")
             if re.search(rf"\b(?:enum|class|struct|typedef)\b[^;{{]*\b{cn}\b", alltypes):
+                continue
+            if ns in SHARED:  # the shared header's classes use it: declared there, before them
+                tshared[ns] = tshared[ns].replace("#ifdef __cplusplus\n", f"#ifdef __cplusplus\nnamespace {ns} {{ enum {cn} {{}}; }}\n", 1)
+                alltypes += tshared[ns]
                 continue
             gen.insert(0, f"namespace {ns} {{ enum {cn} {{}}; }}\n" if ns else f"enum {cn} {{}};\n")
         if gen:  # added to an earlier run's block (its declarations are still used)

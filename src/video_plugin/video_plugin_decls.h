@@ -80,6 +80,7 @@ public:
     int SetStyle(int, int);
     int SetStyle(int, vec4 const&);
     int GetStyle(int, float&) const;
+    int SetStyle(int, float);
 };
 }
 enum Locale {};
@@ -126,6 +127,10 @@ public:
 /* vtable _ZTV14Class_00041F30 is data (vptr = label - 8 + 8) */
 class Class_00041F30 {
 public:
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    Class_00041F30(s32 arg1, s32 arg2);
     virtual ~Class_00041F30();
 };
 #endif
@@ -334,6 +339,9 @@ struct Class_00041F08 {
 };
 struct Class_00041F30 {
     void *vptr;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
 };
 struct Class_000426E8 {
     void *vptr;
@@ -566,6 +574,7 @@ void _ZN14Class_00041598D0Ev(s32 **arg0);
 void _ZN14Class_00041598D1Ev(s32 **arg0);
 void _ZN14Class_00041F08D0Ev(M2C_UNK **arg0);
 void _ZN14Class_00041F08D1Ev(M2C_UNK **arg0);
+void _ZN14Class_00041F30C2Eii(void *arg0, s32 arg1, s32 arg2);
 void _ZN14Class_00041F30D1Ev(s32 **arg0);
 void _ZN14Class_00041F30D2Ev(s32 **arg0);
 void _ZN14Class_000426E8D0Ev(s32 **arg0);
@@ -606,7 +615,6 @@ M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(s32, M2C_UNK *);
 M2C_UNK _ZN3paf7PhSPrimC2ERNS_9PhSRenderE(void *self, void *);
 M2C_UNK _ZN3paf8PhButtonD2Ev(M2C_UNK **);
 M2C_UNK _ZN3paf8PhWidgetD2Ev(M2C_UNK **);
-M2C_UNK _ZN3paf9PhSRender8SetStyleEif(s32);
 M2C_UNK _ZdlPv(void *);
 M2C_UNK func_00000000(...);
 s32 func_0000019C(s32, s32);
@@ -1595,7 +1603,7 @@ void func_00031EEC(void *arg0);
 void func_00031F08(void *arg0);
 void func_00031F3C(void *arg0, s32 arg1);
 void func_00031F64(s32 arg0, s32 arg1, s32 arg2);
-void func_00031F80(s32 arg0);
+void func_00031F80(s32 arg0, s32 arg1, float farg0);
 void func_00031F9C(s32 arg0, s32 arg1, s32 arg2);
 void func_000320DC(void **arg0);
 void func_00032100(void **arg0);

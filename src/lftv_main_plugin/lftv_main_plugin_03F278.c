@@ -3253,6 +3253,4 @@ void func_00051B68(struct Unk_func_00051B68_0 *arg0, s32 arg1, s32 arg2) {
     _ZN14Class_0005D9E8C2Eiii((Unk_func_00050BD4_0*) &arg0->unk2C, arg2, 0x10, 0);
     arg0->unk2C = &D_0005DAD0;
 }
-
-INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_00051BF4);
 #endif

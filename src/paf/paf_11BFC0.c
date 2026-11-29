@@ -5,6 +5,19 @@
 #include "paf_decls.h"
 
 #if FW_VERSION == 282
+void func_0011BF54(struct Unk_func_0011BF54_0 *arg0) {
+    arg0->unk0 = &D_0019D328;
+    if (arg0->unk6C == 0) {
+
+    } else {
+        func_001654B8(0, 0, 0);
+    }
+    if (arg0->unk68 > 0) {
+        sceKernelDeleteEventFlag(arg0->unk68);
+    }
+    func_0011CE28((s32) arg0);
+}
+
 void func_0011BFC0(struct Unk_func_0011BFC0_0 *arg0) {
     arg0->unk0 = &D_0019D328;
     if (arg0->unk6C == 0) {
@@ -233,6 +246,8 @@ INCLUDE_RODATA("nonmatchings/paf_11BFC0", D_001318A0);
 INCLUDE_RODATA("nonmatchings/paf_11BFC0", D_001318C0);
 
 INCLUDE_RODATA("nonmatchings/paf_11BFC0", D_0019D390);
+
+__asm__(".globl _ZTV14Class_0019D390\n_ZTV14Class_0019D390 = D_0019D390 - 8\n");
 #endif
 
 #if FW_VERSION < 270
@@ -414,6 +429,8 @@ INCLUDE_RODATA("nonmatchings/paf_11BFC0", D_0019D360);
 INCLUDE_RODATA("nonmatchings/paf_11BFC0", D_0019D380);
 
 INCLUDE_RODATA("nonmatchings/paf_11BFC0", D_0019D390);
+
+__asm__(".globl _ZTV14Class_0019D390\n_ZTV14Class_0019D390 = D_0019D390 - 8\n");
 #endif
 
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011E784);

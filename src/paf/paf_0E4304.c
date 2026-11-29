@@ -5,10 +5,7 @@
 #include "paf_decls.h"
 
 #if FW_VERSION < 270 || FW_VERSION == 282
-void func_000E4304(M2C_UNK **arg0) {
-    *arg0 = &D_0019A4A0;
-    _ZN3paf8PhWidgetD2Ev((s32) arg0);
-    operator delete((void *) (arg0));
+Class_0019A4A0::~Class_0019A4A0() {
 }
 #endif
 
@@ -207,10 +204,18 @@ s32 func_0008A97C(void) {
 
 INCLUDE_RODATA("nonmatchings/paf_0E4304", D_0019A3B8);
 
+#if FW_VERSION >= 270
+__asm__(".globl _ZTV16Class_0019A3B8_2\n_ZTV16Class_0019A3B8_2 = D_0019A3B8 - 8\n");
+#else
+__asm__(".globl _ZTV14Class_0019A3B8\n_ZTV14Class_0019A3B8 = D_0019A3B8 - 8\n");
+#endif
+
 #if FW_VERSION < 270 || FW_VERSION == 282
 INCLUDE_RODATA("nonmatchings/paf_0E4304", D_0019A488);
 
 INCLUDE_RODATA("nonmatchings/paf_0E4304", D_0019A4A0);
+
+__asm__(".globl _ZTV14Class_0019A4A0\n_ZTV14Class_0019A4A0 = D_0019A4A0 - 8\n");
 #endif
 
 #if FW_VERSION < 282
@@ -323,11 +328,23 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E44A0);
 
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E4728);
 
+#if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E49B0);
+#else
+INCLUDE_ASM("nonmatchings/paf_0E4304", _ZN14Class_0019A6C0D2Ev);
+#endif
 
+#if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E4B28);
+#else
+INCLUDE_ASM("nonmatchings/paf_0E4304", _ZN14Class_0019A6C0D1Ev);
+#endif
 
+#if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E4CA0);
+#else
+INCLUDE_ASM("nonmatchings/paf_0E4304", _ZN14Class_0019A6C0D0Ev);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E4E20);
 
