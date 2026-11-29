@@ -3770,7 +3770,15 @@ INCLUDE_ASM("nonmatchings/sysmem", strncmp);
 
 INCLUDE_ASM("nonmatchings/sysmem", strncpy);
 
-INCLUDE_ASM("nonmatchings/sysmem", strnlen);
+s32 strnlen(const char *s, s32 max) {
+    u32 n = 0;
+    if (s == NULL) {
+        return 0;
+    }
+    for (; *s++ != '\0' && n < max; n++) {
+    }
+    return n;
+}
 
 INCLUDE_ASM("nonmatchings/sysmem", strlen);
 
