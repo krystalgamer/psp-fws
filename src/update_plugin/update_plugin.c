@@ -950,7 +950,10 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00001380);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/update_plugin", func_00000F5C);
+void func_00000F5C(void) {
+    func_00005364()->unk40 = 1;
+    D_000061F4 = Job_Start(0, &func_00000F94, 0, -1, -1, &func_00001164);
+}
 #endif
 
 #if FW_VERSION < 103
@@ -1236,7 +1239,10 @@ void func_0000217C(void) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/update_plugin", func_0000214C);
+void func_0000214C(s32 arg0) {
+    sceKernelPowerTick(0);
+    func_0000142C(arg0, func_00005364()->unk44);
+}
 #endif
 
 #if FW_VERSION < 103
@@ -1540,11 +1546,7 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00002D84);
 
 INCLUDE_ASM("nonmatchings/update_plugin", func_00002F68);
 
-#if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/update_plugin", func_00001DE0);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 102 && FW_VERSION < 282
 void func_00001DE0(s32 arg0, void *arg1) {
     if ((u32) (M2C_FIELD(arg1, u8 *, 8) - 5) >= 2U) {
 
@@ -1552,6 +1554,10 @@ void func_00001DE0(s32 arg0, void *arg1) {
         func_00000AB4(arg0, (s32) arg1);
     }
 }
+#endif
+
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/update_plugin", func_00001DE0);
 #endif
 
 #if FW_VERSION == 201
@@ -2170,14 +2176,10 @@ void func_00003F14(void *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 void func_00003F14(void *arg0) {
     sceIoClose(M2C_FIELD(arg0, s32 *, 0x50));
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/update_plugin", func_00003F14);
 #endif
 
 #if FW_VERSION < 103
@@ -2239,7 +2241,17 @@ void func_0000593C(void) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/update_plugin", func_00003F30);
+s32 func_00003F30(void *arg0) {
+    s32 temp_v0;
+    s32 var_v1;
+
+    var_v1 = -1;
+    temp_v0 = M2C_FIELD(arg0, s32 *, 0x50);
+    if (temp_v0 >= 0) {
+        var_v1 = sceIoWrite(temp_v0);
+    }
+    return var_v1;
+}
 #endif
 
 #if FW_VERSION < 103
