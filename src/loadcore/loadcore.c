@@ -1939,8 +1939,23 @@ void sceKernelFreeModule(SceModule *mod) {
 }
 #endif
 
-#if FW_VERSION >= 282
+#if FW_VERSION >= 282 && FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/loadcore", sceKernelCreateAssignModule);
+#endif
+
+#if FW_VERSION == 352
+void *sceKernelCreateAssignModule(void *arg0) {
+    SceModule *temp_v0;
+    s32 temp_s2;
+
+    temp_s2 = func_0000665C();
+    temp_v0 = sceKernelCreateModule();
+    if (temp_v0 != NULL) {
+        sceKernelAssignModule(temp_v0, arg0);
+    }
+    func_00006688(temp_s2);
+    return temp_v0;
+}
 #endif
 
 #if FW_VERSION < 150
