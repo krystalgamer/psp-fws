@@ -45,6 +45,17 @@ int netconf_clear_temporary_apcnf();
 int netconf_write_apcnf(int);
 int netconf_write_temporary_apcnf();
 }
+class vec4;
+namespace paf {
+class PhSRender {
+public:
+    int GetStyle(int, bool&) const;
+    int GetStyle(int, int&) const;
+    int GetStyle(int, vec4&) const;
+    int SetStyle(int, int);
+    int SetStyle(int, vec4 const&);
+};
+}
 #endif
 
 #ifdef __cplusplus
@@ -1743,6 +1754,7 @@ typedef struct Class_0005D948 Class_0005D948;
 typedef struct PSJSValueImpl PSJSValueImpl;
 typedef struct PhApplication PhApplication;
 typedef struct PhHandler PhHandler;
+typedef struct PhSRender PhSRender;
 typedef struct psjsname_impl psjsname_impl;
 struct Class_000419D0 {
     void *vptr;
@@ -1921,6 +1933,9 @@ struct PhApplication {
     void *vptr;
 };
 struct PhHandler {
+    void *vptr;
+};
+struct PhSRender {
     void *vptr;
 };
 struct psjsname_impl {
@@ -2290,13 +2305,8 @@ M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(s32, M2C_UNK);
 s32 _ZN3paf8PhWidget13UpdateCamerasEv(void *);
 M2C_UNK _ZN3paf8PhWidgetD2Ev(void *self);
 s32 _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(s32, s32, s32, s32);
-M2C_UNK _ZN3paf9PhSRender8SetStyleEiRK4vec4(s32);
 M2C_UNK _ZN3paf9PhSRender8SetStyleEif(s32);
-M2C_UNK _ZN3paf9PhSRender8SetStyleEii(s32);
-M2C_UNK _ZNK3paf9PhSRender8GetStyleEiR4vec4(s32);
-M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRb(s32);
 M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRf(s32);
-M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRi(s32);
 M2C_UNK func_00000000(...);
 void func_00000168(s32 arg0);
 void func_0000035C(void);
@@ -3121,20 +3131,20 @@ void func_0004868C(M2C_UNK **arg0);
 void func_000486B4(struct Unk_func_000486B4_0 *arg0);
 void func_000486D0(struct Unk_func_000486D0_0 *arg0);
 void func_00048704(struct Unk_func_00048704_0 *arg0, s32 arg1);
-void func_0004872C(s32 arg0);
+void func_0004872C(s32 arg0, s32 arg1, s32 arg2);
 void func_00048748(s32 arg0);
 s32 func_00048760(s32, s32, s32, s32, s32);
-void func_00048764(s32 arg0);
+void func_00048764(s32 arg0, s32 arg1, s32 arg2);
 void func_000488A4(struct Unk_vt_func_000488A4_arg0 **arg0);
 void func_000488C8(struct Unk_vt_func_000488C8_arg0 **arg0);
 void func_000488EC(struct Unk_vt_func_000488EC_arg0 **arg0);
 void func_00048934(struct Unk_vt_func_00048934_arg0 **arg0);
 void func_00048958(struct Unk_vt_func_00048958_arg0 **arg0);
 void func_0004897C(struct Unk_vt_func_0004897C_arg0 **arg0);
-void func_000489A0(s32 arg0);
-void func_000489BC(s32 arg0);
+void func_000489A0(s32 arg0, s32 arg1, s32 arg2);
+void func_000489BC(s32 arg0, s32 arg1, s32 arg2);
 void func_000489D8(s32 arg0);
-void func_000489F4(s32 arg0);
+void func_000489F4(s32 arg0, s32 arg1, s32 arg2);
 void func_00048B10(void);
 s32 func_00048B18(void);
 s32 func_00048B20(void);

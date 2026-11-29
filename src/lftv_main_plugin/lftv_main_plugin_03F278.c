@@ -1790,16 +1790,16 @@ void func_00048704(struct Unk_func_00048704_0 *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_0004870C);
 
-void func_0004872C(s32 arg0) {
-    _ZN3paf9PhSRender8SetStyleEii(arg0 + 8);
+void func_0004872C(s32 arg0, s32 arg1, s32 arg2) {
+    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::SetStyle((int) (arg1), (int) (arg2));
 }
 
 void func_00048748(s32 arg0) {
     _ZN3paf9PhSRender8SetStyleEif(arg0 + 8);
 }
 
-void func_00048764(s32 arg0) {
-    _ZN3paf9PhSRender8SetStyleEiRK4vec4(arg0 + 8);
+void func_00048764(s32 arg0, s32 arg1, s32 arg2) {
+    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::SetStyle((int) (arg1), *(vec4 const *) (arg2));
 }
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_00048780);
@@ -1838,20 +1838,20 @@ void func_0004897C(struct Unk_vt_func_0004897C_arg0 **arg0) {
     (*arg0)->unk28();
 }
 
-void func_000489A0(s32 arg0) {
-    _ZNK3paf9PhSRender8GetStyleEiRb(arg0 + 8);
+void func_000489A0(s32 arg0, s32 arg1, s32 arg2) {
+    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::GetStyle((int) (arg1), *(bool *) (arg2));
 }
 
-void func_000489BC(s32 arg0) {
-    _ZNK3paf9PhSRender8GetStyleEiRi(arg0 + 8);
+void func_000489BC(s32 arg0, s32 arg1, s32 arg2) {
+    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::GetStyle((int) (arg1), *(int *) (arg2));
 }
 
 void func_000489D8(s32 arg0) {
     _ZNK3paf9PhSRender8GetStyleEiRf(arg0 + 8);
 }
 
-void func_000489F4(s32 arg0) {
-    _ZNK3paf9PhSRender8GetStyleEiR4vec4(arg0 + 8);
+void func_000489F4(s32 arg0, s32 arg1, s32 arg2) {
+    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::GetStyle((int) (arg1), *(vec4 *) (arg2));
 }
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_00048A10);

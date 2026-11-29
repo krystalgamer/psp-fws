@@ -3542,7 +3542,7 @@ void func_00016AA8(s32 **arg0) {
 #endif
 
 #if FW_VERSION >= 282
-void func_00016AA8(M2C_UNK **arg0) {
+void func_00016AA8(s32 **arg0) {
     *arg0 = &D_00059530;
     func_0002CD70((s32) arg0);
 }
