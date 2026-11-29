@@ -33,7 +33,7 @@ void func_00001670(void) {
 }
 #endif
 
-#if FW_VERSION < 350
+#if FW_VERSION >= 250 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin_001670", func_00001760);
 
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin_001670", func_00001840);
@@ -47,7 +47,7 @@ INCLUDE_ASM("nonmatchings/htmlviewer_plugin_001670", func_00001890);
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin_001670", func_000022F8);
 #endif
 
-#if FW_VERSION < 350
+#if FW_VERSION >= 250 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin_001670", func_000018EC);
 #endif
 
@@ -55,7 +55,7 @@ INCLUDE_ASM("nonmatchings/htmlviewer_plugin_001670", func_000018EC);
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin_001670", func_000024F0);
 #endif
 
-#if FW_VERSION < 300
+#if FW_VERSION >= 250 && FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin_001670", func_00001A1C);
 #endif
 
@@ -63,11 +63,11 @@ INCLUDE_ASM("nonmatchings/htmlviewer_plugin_001670", func_00001A1C);
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin_001670", func_00001B98);
 #endif
 
-#if FW_VERSION < 270
+#if FW_VERSION >= 250 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin_001670", func_0000142C);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin_001670", func_0000167C);
 #endif
 
@@ -85,7 +85,7 @@ INCLUDE_ASM("nonmatchings/htmlviewer_plugin_001670", func_00002E0C);
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin_001670", func_00002E78);
 #endif
 
-#if FW_VERSION < 350
+#if FW_VERSION >= 250 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin_001670", func_000022A4);
 
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin_001670", func_000023D8);
@@ -95,7 +95,7 @@ INCLUDE_ASM("nonmatchings/htmlviewer_plugin_001670", func_000023D8);
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin_001670", func_000024AC);
 #endif
 
-#if FW_VERSION < 300
+#if FW_VERSION >= 250 && FW_VERSION < 300
 void func_000024AC(void) {
     func_00003980(1);
     vsh::BusyIcon_Inc();
@@ -104,7 +104,7 @@ void func_000024AC(void) {
 }
 #endif
 
-#if FW_VERSION < 350
+#if FW_VERSION >= 250 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin_001670", func_000024FC);
 
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin_001670", func_00002614);
@@ -128,7 +128,7 @@ void func_000026F8(void) {
 }
 #endif
 
-#if FW_VERSION < 300
+#if FW_VERSION >= 250 && FW_VERSION < 300
 void func_000026F8(void) {
     s32 temp_v0;
     struct Unk_func_000026F8_temp_v0_2 *temp_v0_2;
@@ -145,7 +145,7 @@ void func_000026F8(void) {
 }
 #endif
 
-#if FW_VERSION < 350
+#if FW_VERSION >= 250 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin_001670", func_00002764);
 #endif
 
@@ -212,7 +212,7 @@ void func_0000280C(void) {
 }
 #endif
 
-#if FW_VERSION < 330
+#if FW_VERSION >= 250 && FW_VERSION < 330
 void func_0000280C(void) {
     func_000050D0();
 }

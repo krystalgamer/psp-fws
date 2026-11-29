@@ -162,7 +162,7 @@ def entries(text):
     kind: asm | rodata | cfunc | other."""
     out, pos = [], 0
     pat = re.compile(r'^INCLUDE_ASM\("[^"]+", (\w+)\);\n|^INCLUDE_RODATA\("[^"]+", (\w+)\);\n|'
-                     r'^(?!static)[^\n;#]*?\b(\w+)\([^;{}]*\)\s*\{\n.*?^\}\n', re.M | re.S)
+                     r'^(?!static)[^\n;#]*?\b(\w+)\([^;{}]*\)\s*(?:const\s*)?\{\n.*?^\}\n', re.M | re.S)
     for m in pat.finditer(text):
         if m.start() > pos:
             out.append(("other", None, text[pos:m.start()]))
@@ -170,6 +170,47 @@ def entries(text):
         out.append((kind, m[1] or m[2] or m[3], m[0]))
         pos = m.end()
     out.append(("other", None, text[pos:]))
+    return out
+
+
+def cxx_aliases(ref, mod, stems, S, rv):
+    """{(entry name, entry text): symbol} for C entries whose name is not their symbol (C++ definitions
+    `T paf::X::m(..) {` are entries named m): REF's function symbols of each object (ELF, address order within
+    the object's .text from the linker map) walked together with the object's REF entries."""
+    from elftools.elf.elffile import ELFFile
+    mp, ep = ROOT / "tmp/build" / ref / f"{mod}.map", ROOT / "tmp/build" / ref / f"{mod}.elf"
+    if not mp.exists() or not ep.exists():
+        return {}
+    rng = {}
+    for line in mp.read_text(errors="replace").splitlines():
+        m = re.match(r"^ \.text\s+0x([0-9a-f]+)\s+0x([0-9a-f]+) \S*/src/" + mod + r"/(\w+)\.c\.o$", line)
+        if m:
+            a = int(m[1], 16)
+            rng[m[3]] = (a, a + int(m[2], 16))
+    fsyms = {}
+    for s in ELFFile(open(ep, "rb")).get_section_by_name(".symtab").iter_symbols():
+        if s["st_info"]["type"] == "STT_FUNC" and s.name and not s.name.endswith("NON_MATCHING"):
+            fsyms.setdefault(s["st_value"], s.name)
+    src = ROOT / "src" / mod
+    out = {}
+    for st in stems:
+        if st not in rng or not (src / f"{st}.c").exists():
+            continue
+        lo, hi = rng[st]
+        names = [fsyms[a] for a in sorted(fsyms) if lo <= a < hi]
+        ents = [e for e in FM.parse((src / f"{st}.c").read_text(), S) if rv in e.vers and e.kind in ("asm", "cfunc")]
+        j, got = 0, {}
+        for e in ents:
+            k = next((k for k in range(j, min(j + 3, len(names)))
+                      if names[k] == e.name or (e.kind == "cfunc" and re.search(rf"\d{e.name}E", names[k]))), None)
+            if k is None:
+                got = None
+                break
+            if names[k] != e.name:
+                got[(e.name, e.text)] = names[k]
+            j = k + 1
+        if got:
+            out.update(got)
     return out
 
 
@@ -417,7 +458,7 @@ def once(retrying=False):
     if run("git", "diff", "--quiet", "--", f"src/{mod}", f"config/{new}/{mod}.yaml", f"config/{ref}/{mod}.yaml",
            *([] if retrying else [f"config/{new}/symbol_addrs.{mod}.txt"]))[0]:
         sys.exit(f"{mod}: local changes, aborting")
-    if a.extend and not retrying:
+    if a.extend:  # retries start from a restored (unextended) source too
         run(sys.executable, "tools/extend_version.py", mod, ref, new, check=True)
     stems = list(dict.fromkeys(x[2] for x in rsub))
     symf = ROOT / "config" / new / f"symbol_addrs.{mod}.txt"
@@ -542,6 +583,21 @@ def once(retrying=False):
                 return f" rom:0x{roms[y][0]:X}"
             inside = [nm for nm, lo, hi in seg_range if lo <= addr < hi]
             return f" segment:{inside[-1]}" if len(inside) > 1 else ""
+        # a REF name NEW already gives to another address (its own real symbol, e.g. an import/export) cannot
+        # name this one too: the pair keeps NEW's auto name
+        own = {}
+        body0 = sym0
+        for b, e_ in ((BEGIN, END), (SBEGIN, SEND)):
+            if b in body0:
+                body0 = body0[:body0.index(b)] + body0[body0.index(e_) + len(e_) + 1:]
+        for n_, a_ in re.findall(r"^\s*(\w+)\s*=\s*0x([0-9A-Fa-f]+)\s*;", body0, re.M):
+            own[n_] = int(a_, 16)
+        for y, x in list(mapping.items()):
+            m_ = re.fullmatch(r"(?:func|D|jtbl)_([0-9A-F]{8})", y)
+            if x != y and x in own and m_ and own[x] != int(m_[1], 16):
+                del mapping[y]
+                if rev.get(x) == y:
+                    del rev[x]
         force = {}
         if FBEGIN in sym0:
             for ln in sym0[sym0.index(FBEGIN):sym0.index(FEND)].splitlines()[1:]:
@@ -565,10 +621,13 @@ def once(retrying=False):
         vlabels = set()
         for p in (ROOT / "tmp/asm" / new / mod).rglob("*.s"):
             vlabels.update(AUTO.findall(p.read_text()))
+        # addresses NEW's symbol file already names (exports/NIDs): an auto label there is that symbol
+        named_at = {int(a, 16) for n, a in re.findall(r"^\s*(\w+)\s*=\s*0x([0-9A-Fa-f]+)\s*;", sym0, re.M)
+                    if not AUTO.fullmatch(n)}
         for nn in sorted(vlabels | {n for n, _, _, _ in N}):
             if nn in canon_taken and mapping.get(nn) != nn and nn not in rev.values():
                 m = re.fullmatch(r"(func|D|jtbl)_([0-9A-F]{8})", nn)
-                if m:
+                if m and int(m[2], 16) not in named_at:
                     attrs = ((" type:func" if m[1] == "func" else "") + where(nn, int(m[2], 16))).strip()
                     lines.append(f"{nn}_v{nv} = 0x{m[2]};" + (f" // {attrs}" if attrs else ""))
         body = symf.read_text() if symf.exists() else sym0  # with the seeded names
@@ -656,6 +715,9 @@ def once(retrying=False):
         new_labels = set()
         for p in (ROOT / "tmp/asm" / new / mod).rglob("*.s"):
             new_labels.update(re.findall(r"^\s*(?:dlabel|glabel)\s+(\w+)", p.read_text(), re.M))
+        # C++ definitions are entries named by their unqualified name (GetModel); the alignment knows the
+        # mangled symbols: pair each C entry of REF with REF's symbol at its position in the object
+        alias = cxx_aliases(ref, mod, stems, S, rv)
         lead = after.pop(None, [])
         stats = {"shared": 0, "modified": 0, "ref_only": 0, "new_only": sum(len(v) for v in after.values()) + len(lead)}
         done = set()
@@ -681,7 +743,8 @@ def once(retrying=False):
                     out.append(e)
                     continue
                 done.add(e.name)
-                stt = status.get(e.name)
+                key = alias.get((e.name, e.text), e.name)
+                stt = status.get(key)
                 if stt == "shared":
                     e.vers = e.vers | NV
                     stats["shared"] += 1
@@ -689,15 +752,17 @@ def once(retrying=False):
                 elif stt == "modified":
                     stats["modified"] += 1
                     if e.kind == "cfunc":
-                        out.append(FM.Entry(NV, "asm", e.name, f'INCLUDE_ASM("{folder}", {e.name});\n'))
+                        out.append(FM.Entry(NV, "asm", key, f'INCLUDE_ASM("{folder}", {key});\n'))
+                        e.vers = e.vers - NV  # --extend may already have widened the condition to NEW
                     else:
                         e.vers = e.vers | NV
                     out.append(e)
                 else:
                     stats["ref_only"] += 1
+                    e.vers = e.vers - NV
                     out.append(e)
-                if e.name in after:
-                    out += [asm_entry(nn, nk, folder) for nn, nk in after.pop(e.name)]
+                if key in after:
+                    out += [asm_entry(nn, nk, folder) for nn, nk in after.pop(key)]
             if st == stems[-1] and after:
                 out += [asm_entry(nn, nk, folder) for v in after.values() for nn, nk in v]
             cfile.write_text(FM.emit(FM.dedupe(out), S2))
@@ -721,22 +786,39 @@ def once(retrying=False):
             mods = AD.Module(new, mod)
             built = (ROOT / "tmp/build" / new / f"{mod}.prx").read_bytes() if (ROOT / "tmp/build" / new / f"{mod}.prx").exists() else b""
             text = "".join(f.read_text() for f in cfiles)
-            live = [n for n in mods.funcs if status.get(n) == "shared" and re.search(rf"^(?!static)[^\n;#]*\b{n}\([^;{{}}]*\)\s*\{{", text, re.M)]
+            csyms = set(alias.values())
+            # shared C is named by REF; NEW's split may still call the function by its own (unrenamed) name
+            rn2nn = {rn: nn for nn, rn in nmap.items()}
+            esym = {}
+            if built:
+                from elftools.elf.elffile import ELFFile as _E
+                for s_ in _E(open(ROOT / "tmp/build" / new / f"{mod}.elf", "rb")).get_section_by_name(".symtab").iter_symbols():
+                    if s_["st_info"]["type"] == "STT_FUNC" and s_["st_size"]:
+                        esym[s_.name] = (mods.text_off + s_["st_value"], mods.text_off + s_["st_value"] + s_["st_size"], None)
+            fr = {n: mods.funcs.get(n) or mods.funcs.get(rn2nn.get(n, "")) or esym.get(n) for n in status}
+            live = [n for n in status if status[n] == "shared" and fr.get(n)
+                    and (n in csyms or re.search(rf"^(?!static)[^\n;#]*\b{n}\([^;{{}}]*\)\s*\{{", text, re.M))]
             cls = argparse.Namespace(version=new, module=mod)
             moved = AD.first_displaced(mods, cls) if built else None
+            differ = [n for n in live if n not in demoted and built[fr[n][0]:fr[n][1]] != mods.base[fr[n][0]:fr[n][1]]]
             if moved is not None:
-                before = [(mods.funcs[n][0] - mods.text_off, n) for n in live if mods.funcs[n][0] - mods.text_off < moved]
-                bad = [max(before)[1]] if before else []
+                before = [(fr[n][0] - mods.text_off, n) for n in live if fr[n][0] - mods.text_off < moved and n not in demoted]
+                bad = [max(before)[1]] if before else differ[:1]
             else:
-                bad = [n for n in live if built[mods.funcs[n][0]:mods.funcs[n][1]] != mods.base[mods.funcs[n][0]:mods.funcs[n][1]]]
+                bad = differ
             bad = [n for n in bad if n not in demoted]
             demoted.update(bad)
             if not bad:
+                # shared INCLUDE_RODATA whose label NEW's split migrated into an asm function: keep it unmigrated
+                gone = set(re.findall(r"can't open nonmatchings/\w+/(\w+)\.s for reading", outp))
+                if gone:
+                    raise Unmigrate({rev.get(g, g) for g in gone})
                 raise RuntimeError(f"{new} mismatch outside shared C functions:\n{outp[-800:]}")
             for n in bad:
                 for cf in cfiles:
                     ents = FM.parse(cf.read_text(), S2)
-                    hit = next((k for k, e in enumerate(ents) if e.kind == "cfunc" and e.name == n and nv in e.vers), None)
+                    hit = next((k for k, e in enumerate(ents) if e.kind == "cfunc" and nv in e.vers
+                                and (e.name == n or alias.get((e.name, e.text)) == n)), None)
                     if hit is not None:
                         ents[hit].vers = ents[hit].vers - NV
                         ents.insert(hit, FM.Entry(NV, "asm", n, f'INCLUDE_ASM("nonmatchings/{cf.stem}", {n});\n'))
@@ -770,7 +852,7 @@ def once(retrying=False):
             if rv:
                 fl.append(f"{lab} = 0x{rv[1]:08X}; // rom:0x{rv[0]:X} force_not_migration:True")
         symf.write_text(old.rstrip("\n") + ("\n" if old.strip() else "") + "\n".join([FBEGIN] + fl + [FEND]) + "\n")
-        print(f"{mod}: {len(u.args[0])} rodata pieces will not migrate; retrying")
+        print(f"{mod}: {len(u.args[0])} rodata pieces will not migrate ({sorted(u.args[0])[:4]} -> {fl[:2]}); retrying")
         raise Retry()
     except Exception as e:  # noqa: BLE001
         if not a.keep:

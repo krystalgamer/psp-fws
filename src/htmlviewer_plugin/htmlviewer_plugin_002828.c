@@ -2,7 +2,7 @@
 #include "common.h"
 #include "htmlviewer_plugin_decls.h"
 
-#if FW_VERSION < 350
+#if FW_VERSION >= 250 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin_002828", func_00002828);
 #endif
 
@@ -101,7 +101,7 @@ INCLUDE_ASM("nonmatchings/htmlviewer_plugin_002828", func_0000476C);
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin_002828", func_00004554);
 #endif
 
-#if FW_VERSION < 350
+#if FW_VERSION >= 250 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin_002828", func_00002A28);
 #endif
 
@@ -152,7 +152,7 @@ void func_00001EEC(void) {
 }
 #endif
 
-#if FW_VERSION < 270
+#if FW_VERSION >= 250 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin_002828", func_00001F4C);
 #endif
 
@@ -223,11 +223,11 @@ void func_00002BF4(void) {
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin_002828", func_00003C10);
 #endif
 
-#if FW_VERSION < 300
+#if FW_VERSION >= 250 && FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin_002828", func_00002C80);
 #endif
 
-#if FW_VERSION < 350
+#if FW_VERSION >= 250 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin_002828", func_00002D4C);
 
 INCLUDE_ASM("nonmatchings/htmlviewer_plugin_002828", func_00002D70);
