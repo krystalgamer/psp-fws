@@ -4960,13 +4960,7 @@ INCLUDE_ASM("nonmatchings/wlan", func_000128A4);
 INCLUDE_ASM("nonmatchings/wlan", func_00012934);
 
 INCLUDE_ASM("nonmatchings/wlan", func_000129EC);
-#endif
 
-#if FW_VERSION >= 282 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/wlan", func_00012ABC);
-#endif
-
-#if FW_VERSION == 352
 s32 func_00012ABC(void *arg0, void *arg1) {
     void *temp_v0;
 
@@ -4981,9 +4975,7 @@ s32 func_00012ABC(void *arg0, void *arg1) {
     sceKernelSendMbx(M2C_FIELD(arg0, u32 *, 0xFC), temp_v0);
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/wlan", func_00012B4C);
 
 INCLUDE_ASM("nonmatchings/wlan", func_00012BDC);
