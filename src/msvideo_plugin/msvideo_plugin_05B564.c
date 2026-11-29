@@ -11,13 +11,12 @@ void func_0005BAA4(struct Unk_func_0005BAA4_0 *arg0) {
     arg0->unk8 = 0;
 }
 
-void func_0005BABC(struct Unk_func_0005BABC_0 *arg0) {
+Class_00065A58::~Class_00065A58() {
     s32 **temp_s0;
     s32 **var_v0;
 
-    arg0->unk0 = &D_00065A58;
-    if (arg0->unk4 != 0) {
-        var_v0 = arg0->unk8;
+    if (this->unk4 != 0) {
+        var_v0 = this->unk8;
         if (var_v0 != NULL) {
             do {
                 temp_s0 = M2C_FIELD(var_v0, s32 ***, 8);
@@ -29,27 +28,7 @@ void func_0005BABC(struct Unk_func_0005BABC_0 *arg0) {
         }
     }
 }
-
-void func_0005BB14(struct Unk_func_0005BB14_0 *arg0) {
-    s32 **temp_s0;
-    s32 **var_v0;
-
-    arg0->unk0 = &D_00065A58;
-    if (arg0->unk4 != 0) {
-        var_v0 = arg0->unk8;
-        if (var_v0 != NULL) {
-            do {
-                temp_s0 = M2C_FIELD(var_v0, s32 ***, 8);
-                if (var_v0 != NULL) {
-                    operator delete((void *) (var_v0));
-                }
-                var_v0 = temp_s0;
-            } while (temp_s0 != NULL);
-        }
-    }
-}
-#endif
-
+#else
 void func_0005BB6C(s32 **arg0) {
     s32 **temp_s0;
     s32 **var_v0;
@@ -69,6 +48,7 @@ void func_0005BB6C(s32 **arg0) {
     }
     operator delete((void *) (arg0));
 }
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005BBD8);
 
@@ -113,6 +93,10 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_00041FCC);
 #endif
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_05B564", D_00065A58);
+
+#if FW_VERSION == 201
+__asm__(".globl _ZTV14Class_00065A58\n_ZTV14Class_00065A58 = D_00065A58 - 8\n");
+#endif
 
 #if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_05B564", D_000493E0);
