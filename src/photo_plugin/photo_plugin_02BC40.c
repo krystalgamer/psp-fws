@@ -1070,7 +1070,7 @@ void func_0001E614(s32 **arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_0001E614(M2C_UNK **arg0) {
+void func_0001E614(s32 **arg0) {
     *arg0 = &D_00025020;
     _ZN14Class_000250D0D2Ev((s32) arg0);
 }
@@ -1085,7 +1085,7 @@ void func_0001E63C(s32 **arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_0001E63C(M2C_UNK **arg0) {
+void func_0001E63C(s32 **arg0) {
     *arg0 = &D_00025020;
     _ZN14Class_000250D0D2Ev((s32) arg0);
     operator delete((void *) ((s32) arg0));
@@ -1732,7 +1732,7 @@ void func_00021E00(s32 **arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00021E00(M2C_UNK **arg0) {
+void func_00021E00(s32 **arg0) {
     *arg0 = &D_00025100;
     _ZN14Class_000250D0D2Ev((s32) arg0);
     operator delete((void *) ((s32) arg0));
@@ -1747,7 +1747,7 @@ void func_00021E38(s32 **arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00021E38(M2C_UNK **arg0) {
+void func_00021E38(s32 **arg0) {
     *arg0 = &D_00025100;
     _ZN14Class_000250D0D2Ev((s32) arg0);
 }
