@@ -1076,30 +1076,13 @@ INCLUDE_ASM("nonmatchings/paf", func_0000B914);
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View9PlaySoundEPKc);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 200
+#if FW_VERSION < 200
 void paf::View::PlaySound(char const* cxxp1) {
     struct Unk_scePaf_49CE42F7_0 *arg0 = (struct Unk_scePaf_49CE42F7_0 *) this;
     char* arg1 = (char*) cxxp1;
     s32 temp_v0;
 
-    if (M2C_FIELD(arg0, u8 *, 0x1D4) == 0) {
-
-    } else {
-        temp_v0 = ((s32) ((paf::View *) (arg0))->paf::View::GetSound((char const*) (arg1)));
-        if (temp_v0 != 0) {
-            func_0000B914(arg0, temp_v0);
-        }
-    }
-}
-#endif
-
-#if FW_VERSION == 100
-void paf::View::PlaySound(char const* cxxp1) {
-    struct Unk_scePaf_49CE42F7_0 *arg0 = (struct Unk_scePaf_49CE42F7_0 *) this;
-    char* arg1 = (char*) cxxp1;
-    s32 temp_v0;
-
-    if (M2C_FIELD(arg0, u8 *, 0x1D0) == 0) {
+    if (M2C_FIELD(arg0, u8 *, (0x1D0 + LAYOUT_150_P4)) == 0) {
 
     } else {
         temp_v0 = ((s32) ((paf::View *) (arg0))->paf::View::GetSound((char const*) (arg1)));
@@ -1181,20 +1164,11 @@ INCLUDE_ASM("nonmatchings/paf", func_0000C004);
 INCLUDE_ASM("nonmatchings/paf", func_0000C0A0);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 200
+#if FW_VERSION < 200
 void func_0000C0A0(struct Unk_func_0000C0A0_0 *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0x1E4) == 0) {
-        func_00042208(M2C_FIELD(arg0, s32 *, 0x58));
-        M2C_FIELD(arg0, s32 *, 0x58) = 0;
-    }
-}
-#endif
-
-#if FW_VERSION == 100
-void func_0000C0A0(struct Unk_func_0000C0A0_0 *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0x1E0) == 0) {
-        func_00042208(M2C_FIELD(arg0, s32 *, 0x54));
-        M2C_FIELD(arg0, s32 *, 0x54) = 0;
+    if (M2C_FIELD(arg0, s32 *, (0x1E0 + LAYOUT_150_P4)) == 0) {
+        func_00042208(M2C_FIELD(arg0, s32 *, (0x54 + LAYOUT_150_P4)));
+        M2C_FIELD(arg0, s32 *, (0x54 + LAYOUT_150_P4)) = 0;
     }
 }
 #endif
@@ -1224,20 +1198,11 @@ INCLUDE_ASM("nonmatchings/paf", func_0000C0D8);
 INCLUDE_ASM("nonmatchings/paf", func_0000C174);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 200
+#if FW_VERSION < 200
 void func_0000C174(struct Unk_func_0000C174_0 *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0x1E4) == 0) {
-        func_00042208(M2C_FIELD(arg0, s32 *, 0x5C));
-        M2C_FIELD(arg0, s32 *, 0x5C) = 0;
-    }
-}
-#endif
-
-#if FW_VERSION == 100
-void func_0000C174(struct Unk_func_0000C174_0 *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0x1E0) == 0) {
-        func_00042208(M2C_FIELD(arg0, s32 *, 0x58));
-        M2C_FIELD(arg0, s32 *, 0x58) = 0;
+    if (M2C_FIELD(arg0, s32 *, (0x1E0 + LAYOUT_150_P4)) == 0) {
+        func_00042208(M2C_FIELD(arg0, s32 *, (0x58 + LAYOUT_150_P4)));
+        M2C_FIELD(arg0, s32 *, (0x58 + LAYOUT_150_P4)) = 0;
     }
 }
 #endif
@@ -1267,20 +1232,11 @@ INCLUDE_ASM("nonmatchings/paf", func_0000C1AC);
 INCLUDE_ASM("nonmatchings/paf", func_0000C248);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 200
+#if FW_VERSION < 200
 void func_0000C248(struct Unk_func_0000C248_0 *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0x1E4) == 0) {
-        func_00042208(M2C_FIELD(arg0, s32 *, 0x60));
-        M2C_FIELD(arg0, s32 *, 0x60) = 0;
-    }
-}
-#endif
-
-#if FW_VERSION == 100
-void func_0000C248(struct Unk_func_0000C248_0 *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0x1E0) == 0) {
-        func_00042208(M2C_FIELD(arg0, s32 *, 0x5C));
-        M2C_FIELD(arg0, s32 *, 0x5C) = 0;
+    if (M2C_FIELD(arg0, s32 *, (0x1E0 + LAYOUT_150_P4)) == 0) {
+        func_00042208(M2C_FIELD(arg0, s32 *, (0x5C + LAYOUT_150_P4)));
+        M2C_FIELD(arg0, s32 *, (0x5C + LAYOUT_150_P4)) = 0;
     }
 }
 #endif
@@ -2690,21 +2646,15 @@ s32 func_000124F4(void) {
 INCLUDE_ASM("nonmatchings/paf", _ZN13PSJSPageTable12PageCloseAllEPN3paf4ViewE);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 200
+#if (FW_VERSION >= 150 && FW_VERSION < 200) || FW_VERSION == 282
 void _ZN13PSJSPageTable12PageCloseAllEPN3paf4ViewE(s32 arg0) {
-    ((PSJSExec *) (arg0 + 0xF4))->PSJSExec::RegistExecTopPriority((void (*)(void*, void*, void*, bool)) ((s32) &func_00012530), (void*) (arg0), (void*) (0), (void*) (0), (bool) 0);
+    ((PSJSExec *) (arg0 + (0xF4 + LAYOUT_282_P4)))->PSJSExec::RegistExecTopPriority((void (*)(void*, void*, void*, bool)) ((s32) &func_00012530), (void*) (arg0), (void*) (0), (void*) (0), (bool) 0);
 }
 #endif
 
 #if FW_VERSION == 100
 void _ZN13PSJSPageTable12PageCloseAllEPN3paf4ViewE(s32 arg0) {
     func_00010420(arg0 + 0xF0, (s32) &func_00012530, arg0, 0, 0, 0);
-}
-#endif
-
-#if FW_VERSION == 282
-void _ZN13PSJSPageTable12PageCloseAllEPN3paf4ViewE(s32 arg0) {
-    ((PSJSExec *) (arg0 + 0xF8))->PSJSExec::RegistExecTopPriority((void (*)(void*, void*, void*, bool)) ((s32) &func_00012530), (void*) (arg0), (void*) (0), (void*) (0), (bool) 0);
 }
 #endif
 
