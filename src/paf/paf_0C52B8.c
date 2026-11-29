@@ -1695,9 +1695,21 @@ void func_00078130(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_00078140);
+#endif
 
+#if FW_VERSION == 100
+void func_00078140(s32 arg0) {
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+}
+#endif
+
+#if FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_00078150);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000781BC);

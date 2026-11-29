@@ -280,7 +280,9 @@ void func_000C2F08(void* arg0, s32 arg1, float arg2) {
     ((paf::PhSPrim *) (arg0))->paf::PhSPrim::SetStyle((int) (arg1), (float) (arg2));
 }
 #else
-INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C2F08);
+void func_000C2F08(void*arg0, s32 arg1, float arg2) {
+    func_00069280((s32) arg0, arg1);
+}
 #endif
 
 void func_000C2F24(void* arg0, s32 arg1, void* arg2) {
