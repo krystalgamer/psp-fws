@@ -436,7 +436,8 @@ def main():
                 # somewhere (a list-freeing dtor next to it) is no D0
                 cl = g.get("calls") or []
                 nbr = [sum(1 for w in sh if (w >> 26) in (1, 4, 5, 6, 7, 20, 21, 22, 23)) for sh in g["shapes"]]
-                if len(cl) != len(names) or not cl[-1] or cl[-1][:-1] != cl[0] or cl[-1][-1] not in g["delete"] \
+                d0x = [c for c in cl[-1] if c in g["delete"]] if cl else []
+                if len(cl) != len(names) or len(d0x) != 1 or sorted(cl[-1]) != sorted(cl[0] + d0x) \
                         or nbr[-1] != nbr[0] or g["sizes"][-1] - g["sizes"][0] > 0x30:
                     why["not a D2/D1/D0 triple"] += 1
                     continue
