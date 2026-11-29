@@ -28,7 +28,6 @@
   "func_00001FF8": "s32 func_00001FF8(void);",
   "func_00002990": "s32 func_00002990(s32, s32, s32, s32, s32);",
   "func_0000428C": "s32 func_0000428C(s32, s32, s32, s32, s32);",
-  "_sceGeErrorInterrupt": "void _sceGeErrorInterrupt(u32 attr, u32 unk1, s32 arg2);",
   "func_00005140": "s32 func_00005140(s32, s32, s32, s32, s32);",
   "module_start": "s32 module_start(void);",
   "sceGeEdramGetAddr": "void *sceGeEdramGetAddr(void);",

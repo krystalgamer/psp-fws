@@ -13,6 +13,9 @@ extern u32 *D_00018648;
 
 void func_00000000(u32 arg0);
 s32 func_00000028(s32 arg0);
+#if FW_VERSION == 352
+s32 func_000001FC(s32);
+#endif
 s32 func_000004C4(void);
 s32 func_0000070C(void);
 s32 func_000012B8(void);
@@ -21,6 +24,9 @@ s32 func_00001324(s32, s32, s32, s32);
 void func_00001D04(s32 arg0);
 void func_00001E08(s32 arg0);
 void func_00001E78(s32 arg0);
+#if FW_VERSION == 352
+void func_00001F2C(void);
+#endif
 s32 func_000025F0(s32);
 void func_00002B54(s32 arg0);
 void func_00002BB4(s32 arg0);
@@ -39,6 +45,9 @@ s32 func_000047EC(s32, s32);
 s32 func_000048AC(s32);
 s32 func_00004954(s32);
 void func_00004A08(s32 arg0, s32 arg1);
+#if FW_VERSION == 352
+void func_00004A40(s32 arg0, s32 arg1);
+#endif
 s32 module_reboot_before(void);
 s32 module_reboot_phase(s32 arg0);
 s32 sceAudioRoutingGetMode(void);
@@ -46,6 +55,9 @@ s32 sceAudioRoutingGetVolumeMode(void);
 s32 sceAudioRoutingSetMode(s32 arg0);
 s32 sceAudioRoutingSetVolumeMode(s32 arg0);
 M2C_UNK sceCodecSelectVolumeTable(s32);
+#if FW_VERSION == 352
+u32 sceCtrlSetButtonIntercept(u32, u32);
+#endif
 s32 sceDisplaySetHoldMode(s32);
 s32 sceDisplaySetMode(s32, s32, s32);
 s32 sceImposeChanges(void);

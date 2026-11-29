@@ -58,9 +58,56 @@ INCLUDE_RODATA("nonmatchings/fatmsmod", D_000146FC);
 INCLUDE_ASM("nonmatchings/fatmsmod", func_00000020_v150);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/fatmsmod", func_00000020);
+#if FW_VERSION == 152
+s32 func_00000020(void) {
+    func_00000020_v152();
+    sceIoAddDrv((SceIoDeviceTable *) &D_0001B6A4);
+    return sceIoAddDrv((SceIoDeviceTable *) &D_0001B790);
+}
+#endif
 
+#if FW_VERSION == 151
+s32 func_00000020(void) {
+    func_00000020_v151();
+    sceIoAddDrv((SceIoDeviceTable *) &D_0001B6A4);
+    return sceIoAddDrv((SceIoDeviceTable *) &D_0001B790);
+}
+#endif
+
+#if FW_VERSION == 271
+s32 func_00000020(void) {
+    func_00007AE0();
+    return sceIoAddDrv(&D_0002BD1C);
+}
+#endif
+
+#if FW_VERSION == 260
+INCLUDE_ASM("nonmatchings/fatmsmod", func_00000020);
+#endif
+
+#if FW_VERSION == 250
+s32 func_00000020(void) {
+    func_00000020_v250();
+    return sceIoAddDrv((SceIoDeviceTable *) &D_0002BD1C);
+}
+#endif
+
+#if FW_VERSION == 150
+s32 func_00000020(void) {
+    func_00000020_v150();
+    sceIoAddDrv((SceIoDeviceTable *) &D_0001B6A4);
+    return sceIoAddDrv((SceIoDeviceTable *) &D_0001B790);
+}
+#endif
+
+#if FW_VERSION == 201
+s32 func_00000020(void) {
+    func_00000020_v201();
+    return sceIoAddDrv((SceIoDeviceTable *) &D_0002BD1C);
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 /* 2.01+ delete one driver instead of two */
 
 void func_000004B8(void) {

@@ -313,6 +313,9 @@ void func_0000581C(void);
 void func_00005870(void);
 void func_00005914(void);
 s32 func_00005A70(void);
+#if FW_VERSION == 352
+void func_00005AB0(void);
+#endif
 s32 func_00005AF0(void);
 s32 func_00005B10(void);
 void func_00005B1C(void);
@@ -325,6 +328,9 @@ s32 func_00005CC8(void);
 void func_000061EC(void);
 s32 func_000070E8(void);
 void func_000071AC(void);
+#if FW_VERSION == 352
+s32 func_000071F0(s32 arg0);
+#endif
 s32 func_000072A0(void);
 s32 func_0000732C(void);
 s32 func_00007344(void);
@@ -347,7 +353,28 @@ s32 func_00008318_v301(void);
 s32 func_00008318_v302(void);
 s32 func_00008318_v303(void);
 void *func_00008334(void *arg0, void *arg1);
+#if FW_VERSION == 352
+s32 func_00008348(void);
+#endif
 s32 func_00008634(SceUsbdDriver *drv);
+#if FW_VERSION == 352
+s32 func_000086CC(void);
+#endif
+#if FW_VERSION == 352
+s32 func_0000877C(void);
+#endif
+#if FW_VERSION == 352
+s32 func_0000883C(void);
+#endif
+#if FW_VERSION == 352
+void func_00008860(void);
+#endif
+#if FW_VERSION == 352
+void func_0000887C(void);
+#endif
+#if FW_VERSION == 352
+s32 func_00008898(void);
+#endif
 s32 func_00008A24(void);
 s32 func_00008A30(void);
 void func_00008AA8(void);
@@ -365,14 +392,23 @@ s32 module_stop(void);
 M2C_UNK sceGpioPortClear(M2C_UNK);
 M2C_UNK sceGpioPortSet(M2C_UNK);
 s32 sceGpioSetPortMode(M2C_UNK, M2C_UNK);
+#if FW_VERSION == 352
+s32 sceKernelClearEventFlag(s32, u32);
+#endif
 SceUID sceKernelCreateFpl(const char *name, s32 part, u32 attr, u32 size, u32 blocks, void *opt);
 s32 sceKernelCreateSema(void *, u32, s32, s32, void *);
 void sceKernelDcacheWritebackRange(const void *p, u32 size);
+#if FW_VERSION == 352
+s32 sceKernelDeleteFpl(s32);
+#endif
 M2C_UNK sceKernelDisableIntr(M2C_UNK);
 s32 sceKernelPowerLock(s32);
 s32 sceKernelPowerUnlock(s32);
 s32 sceKernelRegisterSysEventHandler(M2C_UNK *);
 M2C_UNK sceKernelReleaseIntrHandler(M2C_UNK);
+#if FW_VERSION == 352
+s32 sceKernelSetEventFlag(s32, u32);
+#endif
 s32 sceKernelSignalSema(s32, s32);
 s32 sceKernelTryAllocateFpl(SceUID fpl, void **data);
 s32 sceKernelUnregisterSysEventHandler(M2C_UNK *);

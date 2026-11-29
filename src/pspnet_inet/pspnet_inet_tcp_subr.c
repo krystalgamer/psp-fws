@@ -6,64 +6,7 @@
 #include "common.h"
 #include "pspnet_inet_decls.h"
 
-#if FW_VERSION < 151
-void tcp_segsize(struct tcpcb *tp, int *txsegsizep, int *rxsegsizep)
-{
-	struct inpcb *inp = tp->t_inpcb;
-	struct rtentry *rt;
-	struct ifnet *ifp;
-	int size;
-	int iphlen;
-
-	switch (tp->t_family) {
-	case AF_INET:
-		iphlen = sizeof(struct ip);
-		break;
-	default:
-		size = tcp_mssdflt;
-		goto out;
-	}
-
-	if (inp)
-		rt = in_pcbrtentry(inp);
-	else
-		rt = NULL;
-	if (rt == NULL) {
-		size = tcp_mssdflt;
-		goto out;
-	}
-
-	ifp = rt->rt_ifp;
-
-	size = tcp_mssdflt;
-	if (tp->t_mtudisc && rt->rt_rmx.rmx_mtu != 0)
-		size = rt->rt_rmx.rmx_mtu - iphlen - sizeof(struct tcphdr);
-	else if (tp->t_mtudisc || ifp->if_flags & IFF_LOOPBACK)
-		size = ifp->if_mtu - iphlen - sizeof(struct tcphdr);
-	else if (inp && in_localaddr(inp->inp_faddr))
-		size = ifp->if_mtu - iphlen - sizeof(struct tcphdr);
-	size -= tcp_optlen(tp);
-	if (inp) {
-		size -= ip_optlen(inp);
-	}
-
- out:
-	*txsegsizep = min(tp->t_peermss, size);
-	*rxsegsizep = min(tp->t_ourmss, size);
-
-	if (*txsegsizep != tp->t_segsz) {
-		if (*txsegsizep < tp->t_segsz) {
-			tp->snd_cwnd = max((tp->snd_cwnd / tp->t_segsz)
-					   * *txsegsizep, *txsegsizep);
-			tp->snd_ssthresh = max((tp->snd_ssthresh / tp->t_segsz)
-						* *txsegsizep, *txsegsizep);
-		}
-		tp->t_segsz = *txsegsizep;
-	}
-}
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 260
+#if FW_VERSION < 260
 void tcp_segsize(struct tcpcb *tp, int *txsegsizep, int *rxsegsizep)
 {
 	struct inpcb *inp = tp->t_inpcb;
@@ -527,49 +470,7 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00022F68);
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00024C00);
 #endif
 
-#if FW_VERSION < 282
-void tcp_mss_from_peer(struct tcpcb *tp, s32 offer) {
-    struct socket *so;
-    struct rtentry *rt;
-    u32 bufsize;
-    s32 mss;
-
-    so = NULL;
-    rt = NULL;
-    if (tp->t_inpcb) {
-        so = tp->t_inpcb->inp_socket;
-        rt = in_pcbrtentry(tp->t_inpcb);
-    }
-    mss = tcp_mssdflt;
-    if (offer) {
-        mss = offer;
-    }
-    mss = max(mss, 32);
-    tp->t_peermss = mss;
-    mss -= tcp_optlen(tp);
-    if (tp->t_inpcb) {
-        mss -= ip_optlen(tp->t_inpcb);
-    }
-    if (rt != NULL && rt->rt_rmx.rmx_sendpipe != 0) {
-        bufsize = rt->rt_rmx.rmx_sendpipe;
-    } else {
-        bufsize = so->so_snd.sb_hiwat;
-    }
-    if (bufsize < mss) {
-        mss = bufsize;
-    } else {
-        bufsize = roundup(bufsize, mss);
-        if (bufsize > 0x40000) {
-            bufsize = 0x40000;
-        }
-        (void)sbreserve(&so->so_snd, bufsize);
-    }
-    tp->t_segsz = mss;
-    if (rt != NULL && rt->rt_rmx.rmx_ssthresh) {
-        tp->snd_ssthresh = max(2 * mss, rt->rt_rmx.rmx_ssthresh);
-    }
-}
-#else
+#if FW_VERSION >= 282
 s32 func_000232C0(struct Unk_func_000232C0_0 *arg0) {
     s32 var_v0;
     struct Unk_func_000232C0_temp_v1 *temp_v1;
@@ -600,6 +501,7 @@ s32 func_000232C0(struct Unk_func_000232C0_0 *arg0) {
 }
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00023344);
+#endif
 
 void tcp_mss_from_peer(struct tcpcb *tp, s32 offer) {
     struct socket *so;
@@ -642,7 +544,6 @@ void tcp_mss_from_peer(struct tcpcb *tp, s32 offer) {
         tp->snd_ssthresh = max(2 * mss, rt->rt_rmx.rmx_ssthresh);
     }
 }
-#endif
 
 void tcp_rmx_rtt(struct tcpcb *tp) {
     struct rtentry *rt = NULL;
@@ -3568,10 +3469,32 @@ s32 sceNetInetGetErrno(void) {
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", sceNetInetGetPspError);
 #endif
 
-#if FW_VERSION >= 350
+#if FW_VERSION >= 350 && FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", sceNetInetAddArp);
+#endif
 
+#if FW_VERSION == 352
+void sceNetInetAddArp(s32 arg0, s32 arg1) {
+    sceNetConfigAddArp(arg0, arg1);
+}
+#endif
+
+#if FW_VERSION >= 350 && FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", sceNetInetDelArp);
+#endif
 
+#if FW_VERSION == 352
+void sceNetInetDelArp(s32 arg0, s32 arg1) {
+    sceNetConfigDelArp(arg0, arg1);
+}
+#endif
+
+#if FW_VERSION >= 350 && FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", sceNetInetGetArpInfo);
+#endif
+
+#if FW_VERSION == 352
+void sceNetInetGetArpInfo(s32 arg0, s32 arg1) {
+    sceNetConfigGetArpInfo(arg0, arg1);
+}
 #endif

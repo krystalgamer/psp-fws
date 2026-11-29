@@ -201,7 +201,16 @@ extern s32 D_000110A0;
 extern M2C_UNK D_000110B4;
 extern s32 D_00011114;
 extern M2C_UNK D_00011254;
+#if FW_VERSION == 201
+extern M2C_UNK D_00011478;
+#endif
+#if FW_VERSION == 201
+extern s8 D_00011490;
+#endif
 extern M2C_UNK D_00011A80;
+#if FW_VERSION == 201
+extern s32 D_00011ACC;
+#endif
 extern s32 D_00011B0C;
 extern s32 D_00011B40;
 extern s32 D_00011B44;
@@ -442,6 +451,9 @@ s32 func_00009FF4(s32 type, u32 a, u32 b, u32 c, u32 d, u8 *out);
 s32 func_0000A084(void);
 s32 func_0000A0B4(u32 addr0, u32 len0, u32 addr1, u32 len1, u32 addr2, u32 len2, u32 addr3, u32 len3);
 s32 func_0000A190(s32 arg0, s32 arg1, s32 arg2);
+#if FW_VERSION == 201
+s32 func_0000A28C(void);
+#endif
 void func_0000A2B8(s32 arg0, s32 arg1);
 s32 func_0000A2EC(void);
 s32 func_0000A30C(void);

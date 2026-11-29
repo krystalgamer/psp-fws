@@ -2,14 +2,25 @@
  "funcs": {
   "Kprintf": "M2C_UNK Kprintf(M2C_UNK *, M2C_UNK *);",
   "func_0000005C": "s32 func_0000005C(void);",
+  "func_000000B4": "#if FW_VERSION == 352\nvoid func_000000B4(s32 a, s32 b);\n#endif",
   "func_00002474": "void func_00002474(void);",
   "func_00002490": "s32 func_00002490(void);",
+  "func_000024B0": "#if FW_VERSION == 352\nvoid func_000024B0(s32 arg0, s32 arg1);\n#endif",
+  "func_000024DC": "#if FW_VERSION == 352\nvoid func_000024DC(s32 arg0, s32 arg1);\n#endif",
+  "func_00002508": "#if FW_VERSION == 352\nvoid func_00002508(s32 arg0, s32 arg1);\n#endif",
+  "func_000030B4": "#if FW_VERSION == 352\nvoid func_000030B4(s32 arg0);\n#endif",
+  "func_000030DC": "#if FW_VERSION == 352\nvoid func_000030DC(s32 arg0);\n#endif",
   "memset": "M2C_UNK memset(M2C_UNK *, M2C_UNK, M2C_UNK);",
   "module_start": "s32 module_start(void);",
   "module_stop": "s32 module_stop(void);",
   "sceKernelClearEventFlag": "s32 sceKernelClearEventFlag(SceUID evf, u32 bits);",
   "sceKernelSetEventFlag": "s32 sceKernelSetEventFlag(SceUID evf, u32 bits);",
+  "sceNpDrmDecActivation": "#if FW_VERSION == 352\ns32 sceNpDrmDecActivation(s32, s32);\n#endif",
+  "scePcactAuth2BB": "#if FW_VERSION == 352\ns32 scePcactAuth2BB(s32, s32, s32);\n#endif",
+  "sceSemawm_4C268535": "#if FW_VERSION == 352\nM2C_UNK sceSemawm_4C268535(M2C_UNK *, s32, s32);\n#endif",
   "sceSemawm_51E51869": "s32 sceSemawm_51E51869(void);",
+  "sceSemawm_5B6C204D": "#if FW_VERSION == 352\nM2C_UNK sceSemawm_5B6C204D(M2C_UNK *, s32, s32);\n#endif",
+  "sceSemawm_6FEA0A45": "#if FW_VERSION == 352\nM2C_UNK sceSemawm_6FEA0A45(M2C_UNK *, s32, s32);\n#endif",
   "sceSemawm_77C42467": "s32 sceSemawm_77C42467(void);",
   "sceUsbstor_internal_2CAFEFF1": "s32 sceUsbstor_internal_2CAFEFF1(M2C_UNK *);",
   "sceUsbstor_internal_489E6BF1": "s32 sceUsbstor_internal_489E6BF1(M2C_UNK *);"
@@ -20,6 +31,9 @@
  "vars": {
   "D_00001B60": "extern s32 D_00001B60;",
   "D_00001F00": "extern s32 D_00001F00;",
-  "D_00001F20": "extern SceUsbstorBoot D_00001F20;"
+  "D_00001F20": "extern SceUsbstorBoot D_00001F20;",
+  "D_00002FD0": "#if FW_VERSION == 352\nextern M2C_UNK D_00002FD0;\n#endif",
+  "D_00003D50": "#if FW_VERSION == 352\nextern M2C_UNK D_00003D50;\n#endif",
+  "D_00003D90": "#if FW_VERSION == 352\nextern M2C_UNK D_00003D90;\n#endif"
  }
 }

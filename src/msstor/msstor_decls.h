@@ -505,6 +505,9 @@ s32 func_0000700C(s32 mode, SceIoIob *iob, s32 cmd, void *in, SceSize inlen, voi
 s32 func_00007108(s32 mode, SceIoIob *iob, s32 cmd, void *in, SceSize inlen, void *out, SceSize outlen);
 s32 func_00007234(SceIoIob *iob, s32 cmd, void *in, SceSize inlen, void *out, SceSize outlen);
 s32 func_000072A4(SceIoIob *iob, s32 cmd, void *in, SceSize inlen, void *out, SceSize outlen);
+#if FW_VERSION == 201
+s32 func_00007498(s32);
+#endif
 s32 func_000075DC(struct Unk_func_000075DC_0 *arg0);
 void func_00007798(struct Unk_func_00007798_0 *arg0);
 void func_000077A0(struct Unk_func_000077A0_0 *arg0, s32 arg1);

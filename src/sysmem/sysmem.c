@@ -2056,8 +2056,23 @@ s32 sceKernelGetAllowReplaceUmd(s32 *arg0) {
 }
 
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelSetAllowReplaceUmd);
+#endif
 
+#if (FW_VERSION >= 201 && FW_VERSION < 260) || FW_VERSION >= 270
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelSetParamSfo);
+#endif
+
+#if FW_VERSION == 260
+s32 sceKernelSetParamSfo(u8 *arg0, s32 arg1) {
+    u8 *temp_a0;
+
+    strncpy(&D_0001028C, arg0, 0xDU);
+    temp_a0 = &D_0001028C - 0x44;
+    M2C_FIELD(temp_a0, s32 *, 0x54) = arg1;
+    M2C_FIELD(temp_a0, s32 *, 4) = (s32) (M2C_FIELD(temp_a0, s32 *, 4) | 0x100);
+    M2C_FIELD(temp_a0, s8 *, 0x51) = 0;
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 350
@@ -3289,7 +3304,20 @@ s32 sceKernelPowerLock(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysmem", sceKernelPowerLock);
+s32 sceKernelPowerLock(s32 arg0) {
+    s32 temp_a0;
+    s32 var_v0;
+
+    if (D_0000F87C != 0) {
+        var_v0 = M2C_FIELD(D_0000F87C, s32 (**)(), 8)();
+    } else {
+        temp_a0 = suspendIntr();
+        D_0000F878 += 1;
+        resumeIntr(temp_a0);
+        var_v0 = 0;
+    }
+    return var_v0;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -3340,7 +3368,20 @@ s32 sceKernelPowerUnlock(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysmem", sceKernelPowerUnlock);
+s32 sceKernelPowerUnlock(s32 arg0) {
+    s32 temp_a0;
+    s32 var_v0;
+
+    if (D_0000F87C != 0) {
+        var_v0 = M2C_FIELD(D_0000F87C, s32 (**)(), 0xC)();
+    } else {
+        temp_a0 = suspendIntr();
+        D_0000F878 -= 1;
+        resumeIntr(temp_a0);
+        var_v0 = 0;
+    }
+    return var_v0;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -4641,7 +4682,10 @@ s32 sceKernelGetSystemStatus(void) {
     return D_0000FB9C;
 }
 
-INCLUDE_ASM("nonmatchings/sysmem", sceKernelSetSystemStatus);
+s32 sceKernelSetSystemStatus(s32 arg0) {
+    D_0000FB9C = arg0;
+    return arg0;
+}
 
 INCLUDE_ASM("nonmatchings/sysmem", func_0000C778);
 
@@ -4695,8 +4739,14 @@ INCLUDE_ASM("nonmatchings/sysmem", sceKernelGetMEeDramSaveSize);
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelGetAWeDramSaveSize);
 #endif
 
-#if (FW_VERSION >= 280 && FW_VERSION < 282) || (FW_VERSION >= 300 && FW_VERSION < 352)
+#if (FW_VERSION >= 280 && FW_VERSION < 282) || (FW_VERSION >= 300 && FW_VERSION < 351)
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelDevkitVersion);
+#endif
+
+#if FW_VERSION == 351
+s32 sceKernelDevkitVersion(void) {
+    return 0x03050110;
+}
 #endif
 
 #if FW_VERSION == 282
