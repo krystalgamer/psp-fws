@@ -59,6 +59,13 @@ struct D_000207F0_s {
     volatile s32 unk1C;
 };
 
+/* class layouts: fields moved by 4 bytes from FW 201 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 201
+#define LAYOUT_201_P4 (4)
+#else
+#define LAYOUT_201_P4 0
+#endif
+
 struct Unk_D_000203F4 {
     u8 pad0[0x34];
     void *unk34;
