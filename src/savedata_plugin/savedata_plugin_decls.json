@@ -21,9 +21,6 @@
   "_ZN16Class_00022B58_2D0Ev": "void _ZN16Class_00022B58_2D0Ev(M2C_UNK **arg0);",
   "_ZN16Class_00022B58_2D1Ev": "void _ZN16Class_00022B58_2D1Ev(M2C_UNK **arg0);",
   "_ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_": "M2C_UNK _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(M2C_UNK *, s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);",
-  "_ZN3vsh30SetButtonNavigationString_BackEPKw": "M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);",
-  "_ZN3vsh31SetButtonNavigationString_EnterEPKw": "M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);",
-  "_ZN3vsh32SetButtonNavigationString_OptionEPKw": "M2C_UNK _ZN3vsh32SetButtonNavigationString_OptionEPKw(void *, s32);",
   "_ZNK3paf4View10GetTextureEPKc": "M2C_UNK _ZNK3paf4View10GetTextureEPKc(s32 *, s32, const char *);",
   "_ZdaPv": "M2C_UNK _ZdaPv(s32);",
   "func_00000000": "M2C_UNK func_00000000();",
@@ -530,7 +527,7 @@
   "vsh_FA1DE461": "M2C_UNK vsh_FA1DE461(s32, M2C_UNK *, void *);"
  },
  "types": {
-  "0_cxx_calls": "#ifdef __cplusplus\nnamespace paf {\nclass PhSRender {\npublic:\n    int SetStyle(int, int);\n};\n}\nnamespace paf {\nclass PhAppear {\npublic:\n    static int ShadowRender();\n};\n}\nnamespace paf {\nclass PhHandler {\npublic:\n    int KillTimerCB(int);\n};\n}\nextern \"C++\" {\nnamespace vsh {\n    int GetString_Back();\n    int GetString_Enter();\n    int GetString_Option();\n}\n}\nnamespace vsh {\nclass MessageDialog {\npublic:\n    int HideDelete();\n};\n}\nenum Locale {};\nextern \"C++\" {\nnamespace vsh {\n    int GetString_Back(Locale);\n    int GetString_Enter(Locale);\n    int GetString_Option(Locale);\n}\n}\n#endif",
+  "0_cxx_calls": "#ifdef __cplusplus\nnamespace paf {\nclass PhSRender {\npublic:\n    int SetStyle(int, int);\n};\n}\nnamespace paf {\nclass PhAppear {\npublic:\n    static int ShadowRender();\n};\n}\nnamespace paf {\nclass PhHandler {\npublic:\n    int KillTimerCB(int);\n};\n}\nextern \"C++\" {\nnamespace vsh {\n    int GetString_Back();\n    int GetString_Enter();\n    int GetString_Option();\n}\n}\nnamespace vsh {\nclass MessageDialog {\npublic:\n    int HideDelete();\n};\n}\nenum Locale {};\nextern \"C++\" {\nnamespace vsh {\n    int GetString_Back(Locale);\n    int GetString_Enter(Locale);\n    int GetString_Option(Locale);\n}\n}\nextern \"C++\" {\nnamespace vsh {\n    RetByValue SetButtonNavigationString_Back(wchar_t const*);\n    RetByValue SetButtonNavigationString_Enter(wchar_t const*);\n    RetByValue SetButtonNavigationString_Option(wchar_t const*);\n}\n}\n#endif",
   "Class_00021E38": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00021E38 is data (vptr = label - 8 + 8) */\nclass Class_00021E38 : public Class_000226A0 {\npublic:\n    virtual ~Class_00021E38();\n};\n#endif",
   "Class_00022488": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00022488 is data (vptr = label - 8 + 8) */\nclass Class_00022488 : public Class_000226D0 {\npublic:\n    virtual ~Class_00022488();\n};\n#endif",
   "Class_000224C8": "#ifdef __cplusplus\n/* vtable _ZTV14Class_000224C8 is data (vptr = label - 8 + 8) */\nclass Class_000224C8 {\npublic:\n    virtual ~Class_000224C8();\n};\n#endif",
