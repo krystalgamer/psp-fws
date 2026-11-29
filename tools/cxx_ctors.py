@@ -170,7 +170,7 @@ def main():
     for t in types.values():
         for m in re.finditer(r"struct (\w+) \{\n(.*?)\n\};", t, re.S):
             structs[m[1]] = CC.struct_fields(m[2])
-    reasons, plans, base_renames = Counter(), [], []
+    reasons, plans, base_renames, pending = Counter(), [], [], set()
     for v in vers:
         n = CC.fwnum(v)
         comp = {f: [(k, e) for k, e in enumerate(es) if n in e.vers and e.kind in ("asm", "cfunc")] for f, es in ents.items()}
@@ -242,7 +242,9 @@ def main():
                 bnew = ctor_names(base) if "::" not in base else [f"_ZN{CC.mangle_cls(base)}C{k}Ev" for k in (2, 1)]
                 if nt is not None and nt[5]:
                     # base ctor with arguments: `: Base(args)`, the base's ctor must have that name already
-                    if not b.startswith(f"_ZN{CC.mangle_cls(base)}C2E") or b.endswith("C2Ev"):
+                    if b.startswith("func_"):
+                        pending.add(id(g))  # fine if the base's own pair is converted in this run
+                    elif not b.startswith(f"_ZN{CC.mangle_cls(base)}C2E") or b.endswith("C2Ev"):
                         reasons["base ctor with arguments not named"] += 1
                         continue
                 elif b != bnew[0]:
@@ -267,6 +269,13 @@ def main():
         reasons["base ctor has parameters"] += sum(1 for p in plans if (p[0], p[4][3] if p[4] else p[2]["base"]) in clash)
         plans = [p for p in plans if (p[0], p[4][3] if p[4] else p[2]["base"]) not in clash]
         base_renames = [b for b in base_renames if (b[0], b[2]["funcs"][0][1]) not in clash]
+    while True:
+        own_c2 = {(p[0], p[2]["funcs"][0][1]): p[1] for p in plans}
+        keep_p = [p for p in plans if id(p[2]) not in pending or own_c2.get((p[0], p[4][3])) == declared[p[1]][1]]
+        if len(keep_p) == len(plans):
+            break
+        reasons["base ctor with arguments not named"] += len(plans) - len(keep_p)
+        plans = keep_p
     base_renames = [b for b in base_renames if any(p[0] == b[0] for p in plans)]
     print(f"{mod}: {len(plans)} ctor pairs to convert; " + ", ".join(f"{k} {c}" for k, c in sorted(reasons.items())))
     if a.v:
