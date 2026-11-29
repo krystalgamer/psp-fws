@@ -1013,18 +1013,10 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00003F04);
 #endif
 
 #if FW_VERSION >= 201
-void func_00003D94(struct Unk_func_00003D94_0 *arg0, s32 arg1) {
-    arg0->unk0 = &D_0002F158;
-    arg0->unk8 = arg1;
-    arg0->unk4 = 0;
-    arg0->unkC = 0;
-}
-
-void func_00003DB0(struct Unk_func_00003DB0_0 *arg0, s32 arg1) {
-    arg0->unk0 = &D_0002F158;
-    arg0->unk8 = arg1;
-    arg0->unk4 = 0;
-    arg0->unkC = 0;
+Class_0002F158::Class_0002F158(s32 arg1) {
+    this->unk8 = arg1;
+    this->unk4 = 0;
+    this->unkC = 0;
 }
 
 Class_0002F158::~Class_0002F158() {
