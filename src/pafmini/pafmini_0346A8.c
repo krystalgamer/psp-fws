@@ -1867,13 +1867,9 @@ void *func_0005A71C(void **arg0) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00042AC4);
 #endif
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00042B80);
-#else
 s32 func_00042B80(s32 arg0, s32 arg1) {
     return D_000E1090 == arg1;
 }
-#endif
 
 s32 func_00042B94(void) {
     return D_000E1090;

@@ -35,9 +35,6 @@ s32 func_00078800(struct Unk_func_00078800_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00078838);
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/pafmini_078748", func_00078850);
-#else
 M2C_UNK func_00078850(s32 arg0) {
     s32 var_v0;
 
@@ -49,7 +46,6 @@ M2C_UNK func_00078850(s32 arg0) {
     }
     return var_v0;
 }
-#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00092874);
