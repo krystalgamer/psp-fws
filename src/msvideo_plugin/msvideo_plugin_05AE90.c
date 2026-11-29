@@ -1,5 +1,6 @@
 /* lang: c++ */
-/* cflags: -Os */
+/* cflags: -Os -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
@@ -8,9 +9,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05AE90", func_0005AE90);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05AE90", func_0005AECC);
 
-void func_0005B424(M2C_UNK **arg0) {
-    _ZN14Class_000657F8C2Ev((Unk_func_00059F54_0*) arg0);
-    *arg0 = &D_00065968;
+Class_00065968::Class_00065968() {
 }
 
 Class_00065968::~Class_00065968() {
