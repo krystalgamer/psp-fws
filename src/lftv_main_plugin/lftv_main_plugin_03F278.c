@@ -2709,7 +2709,7 @@ void func_0004E500(struct Unk_func_0004E500_0 *arg0) {
     arg0->unk8 = 0;
 }
 
-INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_0004E518);
+INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", _ZN14Class_0005D7C8D2Ev);
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_0004E594);
 
@@ -2747,15 +2747,7 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_0004E9DC);
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_0004EAC0);
 
-void func_0004EBCC(M2C_UNK **arg0) {
-    *arg0 = &D_0005D7B0;
-    func_0004E518((s32) arg0);
-}
-
-void func_0004EBF4(M2C_UNK **arg0) {
-    *arg0 = &D_0005D7B0;
-    func_0004E518((s32) arg0);
-    operator delete((void *) (arg0));
+Class_0005D7B0::~Class_0005D7B0() {
 }
 
 void _ZN14Class_0005D820C2Eii(struct Unk_func_0004EC2C_0 *arg0, s32 arg1, s32 arg2) {
@@ -3001,6 +2993,8 @@ INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D7A0);
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D7A4);
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D7B0);
+
+__asm__(".globl _ZTV14Class_0005D7B0\n_ZTV14Class_0005D7B0 = D_0005D7B0 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D7C8);
 
