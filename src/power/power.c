@@ -1702,11 +1702,7 @@ INCLUDE_ASM("nonmatchings/power", func_00004548);
 INCLUDE_ASM("nonmatchings/power", scePowerBatteryForbidCharging);
 #endif
 
-#if (FW_VERSION >= 103 && FW_VERSION < 201) || FW_VERSION >= 250
-INCLUDE_ASM("nonmatchings/power", scePowerBatteryPermitCharging);
-#endif
-
-#if FW_VERSION == 201
+#if FW_VERSION >= 103 && FW_VERSION < 282
 s32 scePowerBatteryPermitCharging(void) {
     s32 temp_s0;
     s32 temp_s2;
@@ -1731,6 +1727,8 @@ s32 scePowerBatteryPermitCharging(void) {
 #endif
 
 #if FW_VERSION >= 282
+INCLUDE_ASM("nonmatchings/power", scePowerBatteryPermitCharging);
+
 INCLUDE_ASM("nonmatchings/power", scePowerBatteryEnableUsbCharging);
 
 INCLUDE_ASM("nonmatchings/power", scePowerBatteryDisableUsbCharging);
