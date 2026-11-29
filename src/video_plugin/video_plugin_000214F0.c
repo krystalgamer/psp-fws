@@ -6095,16 +6095,16 @@ void func_00031F3C(void *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00031F44);
 
-void func_00031F64(s32 arg0) {
-    _ZN3paf9PhSRender8SetStyleEii(arg0 + 8);
+void func_00031F64(s32 arg0, s32 arg1, s32 arg2) {
+    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::SetStyle((int) (arg1), (int) (arg2));
 }
 
 void func_00031F80(s32 arg0) {
     _ZN3paf9PhSRender8SetStyleEif(arg0 + 8);
 }
 
-void func_00031F9C(s32 arg0) {
-    _ZN3paf9PhSRender8SetStyleEiRK4vec4(arg0 + 8);
+void func_00031F9C(s32 arg0, s32 arg1, s32 arg2) {
+    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::SetStyle((int) (arg1), *(vec4 const *) (arg2));
 }
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00031FB8);
@@ -6183,20 +6183,20 @@ void func_000321B4(void **arg0) {
 #endif
 
 #if FW_VERSION < 271
-void func_000321D8(s32 arg0) {
-    _ZNK3paf9PhSRender8GetStyleEiRb(arg0 + 8);
+void func_000321D8(s32 arg0, s32 arg1, s32 arg2) {
+    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::GetStyle((int) (arg1), *(bool *) (arg2));
 }
 
-void func_000321F4(s32 arg0) {
-    _ZNK3paf9PhSRender8GetStyleEiRi(arg0 + 8);
+void func_000321F4(s32 arg0, s32 arg1, s32 arg2) {
+    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::GetStyle((int) (arg1), *(int *) (arg2));
 }
 
 void func_00032210(s32 arg0) {
     _ZNK3paf9PhSRender8GetStyleEiRf(arg0 + 8);
 }
 
-void func_0003222C(s32 arg0) {
-    _ZNK3paf9PhSRender8GetStyleEiR4vec4(arg0 + 8);
+void func_0003222C(s32 arg0, s32 arg1, s32 arg2) {
+    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::GetStyle((int) (arg1), *(vec4 *) (arg2));
 }
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00032248);

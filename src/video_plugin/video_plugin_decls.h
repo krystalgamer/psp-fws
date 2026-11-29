@@ -69,6 +69,17 @@ extern "C++" {
 int PSJS_Free(void*);
 int PSJS_Malloc(unsigned int);
 }
+class vec4;
+namespace paf {
+class PhSRender {
+public:
+    int GetStyle(int, bool&) const;
+    int GetStyle(int, int&) const;
+    int GetStyle(int, vec4&) const;
+    int SetStyle(int, int);
+    int SetStyle(int, vec4 const&);
+};
+}
 #endif
 
 #ifdef __cplusplus
@@ -135,6 +146,7 @@ typedef struct PSJSExec PSJSExec;
 typedef struct PSJSHeap PSJSHeap;
 typedef struct PhApplication PhApplication;
 typedef struct PhHandler PhHandler;
+typedef struct PhSRender PhSRender;
 typedef struct PhScene PhScene;
 struct Class_00040E98 {
     void *vptr;
@@ -167,6 +179,9 @@ struct PhApplication {
     void *vptr;
 };
 struct PhHandler {
+    void *vptr;
+};
+struct PhSRender {
     void *vptr;
 };
 struct PhScene {
@@ -335,17 +350,12 @@ M2C_UNK _ZN3paf7PhSPrimC2ERNS_9PhSRenderE(void *self, void *);
 M2C_UNK _ZN3paf8PhButtonD2Ev(M2C_UNK **);
 M2C_UNK _ZN3paf8PhWidgetD2Ev(M2C_UNK **);
 M2C_UNK _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(s32, s32, M2C_UNK *, M2C_UNK);
-M2C_UNK _ZN3paf9PhSRender8SetStyleEiRK4vec4(s32);
 M2C_UNK _ZN3paf9PhSRender8SetStyleEif(s32);
-M2C_UNK _ZN3paf9PhSRender8SetStyleEii(s32);
 s32 _ZN3vsh14GetString_BackE6Locale(M2C_UNK);
 s32 _ZN3vsh15GetString_EnterE6Locale(M2C_UNK);
 M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
 M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);
-M2C_UNK _ZNK3paf9PhSRender8GetStyleEiR4vec4(s32);
-M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRb(s32);
 M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRf(s32);
-M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRi(s32);
 M2C_UNK _ZdlPv(void *);
 M2C_UNK func_00000000(...);
 s32 func_0000019C(s32, s32);
@@ -1333,19 +1343,19 @@ void func_00031EC4(s32 **arg0);
 void func_00031EEC(void *arg0);
 void func_00031F08(void *arg0);
 void func_00031F3C(void *arg0, s32 arg1);
-void func_00031F64(s32 arg0);
+void func_00031F64(s32 arg0, s32 arg1, s32 arg2);
 void func_00031F80(s32 arg0);
-void func_00031F9C(s32 arg0);
+void func_00031F9C(s32 arg0, s32 arg1, s32 arg2);
 void func_000320DC(void **arg0);
 void func_00032100(void **arg0);
 void func_00032124(void **arg0);
 void func_0003216C(void **arg0);
 void func_00032190(void **arg0);
 void func_000321B4(void **arg0);
-void func_000321D8(s32 arg0);
-void func_000321F4(s32 arg0);
+void func_000321D8(s32 arg0, s32 arg1, s32 arg2);
+void func_000321F4(s32 arg0, s32 arg1, s32 arg2);
 void func_00032210(s32 arg0);
-void func_0003222C(s32 arg0);
+void func_0003222C(s32 arg0, s32 arg1, s32 arg2);
 s32 func_000322F8(s32, s32, s32, s32);
 void func_00032348(void);
 s32 func_00032350(void);
