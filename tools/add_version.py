@@ -583,6 +583,21 @@ def once(retrying=False):
                 return f" rom:0x{roms[y][0]:X}"
             inside = [nm for nm, lo, hi in seg_range if lo <= addr < hi]
             return f" segment:{inside[-1]}" if len(inside) > 1 else ""
+        # a REF name NEW already gives to another address (its own real symbol, e.g. an import/export) cannot
+        # name this one too: the pair keeps NEW's auto name
+        own = {}
+        body0 = sym0
+        for b, e_ in ((BEGIN, END), (SBEGIN, SEND)):
+            if b in body0:
+                body0 = body0[:body0.index(b)] + body0[body0.index(e_) + len(e_) + 1:]
+        for n_, a_ in re.findall(r"^\s*(\w+)\s*=\s*0x([0-9A-Fa-f]+)\s*;", body0, re.M):
+            own[n_] = int(a_, 16)
+        for y, x in list(mapping.items()):
+            m_ = re.fullmatch(r"(?:func|D|jtbl)_([0-9A-F]{8})", y)
+            if x != y and x in own and m_ and own[x] != int(m_[1], 16):
+                del mapping[y]
+                if rev.get(x) == y:
+                    del rev[x]
         force = {}
         if FBEGIN in sym0:
             for ln in sym0[sym0.index(FBEGIN):sym0.index(FEND)].splitlines()[1:]:
@@ -771,7 +786,8 @@ def once(retrying=False):
             mods = AD.Module(new, mod)
             built = (ROOT / "tmp/build" / new / f"{mod}.prx").read_bytes() if (ROOT / "tmp/build" / new / f"{mod}.prx").exists() else b""
             text = "".join(f.read_text() for f in cfiles)
-            live = [n for n in mods.funcs if status.get(n) == "shared" and re.search(rf"^(?!static)[^\n;#]*\b{n}\([^;{{}}]*\)\s*\{{", text, re.M)]
+            csyms = set(alias.values())
+            live = [n for n in mods.funcs if status.get(n) == "shared" and (n in csyms or re.search(rf"^(?!static)[^\n;#]*\b{n}\([^;{{}}]*\)\s*\{{", text, re.M))]
             cls = argparse.Namespace(version=new, module=mod)
             moved = AD.first_displaced(mods, cls) if built else None
             if moved is not None:
@@ -790,7 +806,8 @@ def once(retrying=False):
             for n in bad:
                 for cf in cfiles:
                     ents = FM.parse(cf.read_text(), S2)
-                    hit = next((k for k, e in enumerate(ents) if e.kind == "cfunc" and e.name == n and nv in e.vers), None)
+                    hit = next((k for k, e in enumerate(ents) if e.kind == "cfunc" and nv in e.vers
+                                and (e.name == n or alias.get((e.name, e.text)) == n)), None)
                     if hit is not None:
                         ents[hit].vers = ents[hit].vers - NV
                         ents.insert(hit, FM.Entry(NV, "asm", n, f'INCLUDE_ASM("nonmatchings/{cf.stem}", {n});\n'))
