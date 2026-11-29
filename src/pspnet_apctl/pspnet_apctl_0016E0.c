@@ -974,30 +974,16 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00001E20);
 
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00003974);
-#endif
 
-#if FW_VERSION >= 282 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00003B10);
-#endif
-
-#if FW_VERSION == 352
 s32 func_00003B10(s32 arg0, s32 arg1) {
     func_00009588(arg1);
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 282
 void func_00003B30(s32 arg0) {
     func_0000BC08(arg0);
 }
-#endif
 
-#if FW_VERSION >= 282 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00003B4C);
-#endif
-
-#if FW_VERSION == 352
 s32 func_00003B4C(s32 arg0, s32 arg1) {
     s32 var_a0;
     s32 var_v0;
@@ -1016,9 +1002,7 @@ s32 func_00003B4C(s32 arg0, s32 arg1) {
     }
     return var_v0;
 }
-#endif
 
-#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00003BAC);
 
 s32 func_00003C64(void) {
