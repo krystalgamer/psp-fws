@@ -530,6 +530,7 @@ def once(retrying=False):
         run("make", "split", f"VERSION={new}", f"MODULE={mod}", check=True)
         # REF's named functions found in NEW by their masked words get their names in NEW first: the alignment
         # compares callee names, so a named REF callee vs. NEW's auto name would hide equal functions
+        roms0 = label_roms(ROOT / "tmp/asm" / new / mod)  # NEW's own labels, before REF names are seeded
         seeds = seed_names(ref, new, mod, symf)
         if seeds:
             print(f"{new}: {len(seeds)} REF function names seeded by masked-word match")
@@ -668,15 +669,23 @@ def once(retrying=False):
         for p in (ROOT / "tmp/asm" / new / mod).rglob("*.s"):
             vlabels.update(AUTO.findall(p.read_text()))
         # only names that label something in NEW (a name in the text may be a REF name for another address)
-        vlabels = {n for n in vlabels if n not in roms or roms[n][1] == int(n[-8:], 16)}
+        vlabels = {n for n in vlabels if (n in roms0 and roms0[n][1] == int(n[-8:], 16))
+                   or (n not in roms and n not in roms0) or (n in roms and roms[n][1] == int(n[-8:], 16))}
         # addresses NEW's symbol file already names (exports/NIDs): an auto label there is that symbol
         named_at = {int(a, 16) for n, a in re.findall(r"^\s*(\w+)\s*=\s*0x([0-9A-Fa-f]+)\s*;", sym0, re.M)
                     if not AUTO.fullmatch(n)}
         # addresses this run already names (shared names, e.g. an earlier version's _vNNN name)
         lines_at = {int(a, 16) for a in re.findall(r"= 0x([0-9A-Fa-f]+);", "\n".join(lines))}
+        # a seeded REF name for the same address that is an earlier version's _vNNN of this name: NEW uses it
+        seeded_at = {int(a, 16): n_ for n_, a in re.findall(r"^\s*(\w+)\s*=\s*0x([0-9A-Fa-f]+)\s*;",
+                                                            symf.read_text() if symf.exists() else "", re.M)}
+        vrename = {}
         for nn in sorted(vlabels | {n for n, _, _, _ in N}):
             if nn in canon_taken and mapping.get(nn) != nn and nn not in rev.values():
                 m = re.fullmatch(r"(func|D|jtbl)_([0-9A-F]{8})", nn)
+                if m and re.fullmatch(rf"{nn}_v\w+", seeded_at.get(int(m[2], 16), "")):
+                    vrename[nn] = seeded_at[int(m[2], 16)]
+                    continue
                 if m and int(m[2], 16) not in named_at and int(m[2], 16) not in lines_at:
                     attrs = ((" type:func" if m[1] == "func" else "") + where(nn, int(m[2], 16))).strip()
                     lines.append(f"{nn}_v{nv} = 0x{m[2]};" + (f" // {attrs}" if attrs else ""))
@@ -695,7 +704,7 @@ def once(retrying=False):
                     pt = re.sub(rf"^(\s*){y}(\s*=)", rf"\g<1>{x}\g<2>", pt, flags=re.M)
             if pt != pinf.read_text():
                 pinf.write_text(pt)
-        renamed = lambda n: (mapping.get(n) if mapping.get(n) else (f"{n}_v{nv}" if n in canon_taken and n not in rev.values() else n))  # noqa: E731
+        renamed = lambda n: (mapping.get(n) if mapping.get(n) else vrename.get(n) or (f"{n}_v{nv}" if n in canon_taken and n not in rev.values() else n))  # noqa: E731
         dbg = os.environ.get("AVDEBUG")
         if dbg:
             print("DEBUG", dbg, "status", status.get(dbg), "mapping", mapping.get(dbg), "rev", rev.get(dbg),
@@ -1007,6 +1016,19 @@ def once(retrying=False):
                 no_place.update(dup)
                 print(f"  {len(dup)} placed functions are C in {new} too: asm dropped {sorted(dup)[:3]}")
                 continue
+            # NEW's asm branching into a function that has a start (name) but no entry: place that function
+            for fp, ln in re.findall(r"^(tmp/asm/\S+\.s):(\d+): Error: Cannot branch to undefined symbol", outp, re.M):
+                try:
+                    t_ = (ROOT / fp).read_text().splitlines()[int(ln) - 1]
+                except (OSError, IndexError):
+                    continue
+                for tgt in re.findall(r"\.L([0-9A-F]{8})", t_):
+                    exp_ = expected_new()
+                    symt_ = (symf.read_text() if symf.exists() else "") + (pinf.read_text() if pinf.exists() else "")
+                    fn_ = set(re.findall(r"(?m)^(\w+)\s*=\s*0x[0-9A-Fa-f]+;[^\n]*type:func", symt_))
+                    c_ = [(v_, k_) for k_, v_ in exp_.items() if k_ in fn_ and v_ <= int(tgt, 16)]
+                    if c_:
+                        undef.add(max(c_)[1])
             if not undef and "undefined reference" not in outp:
                 miss = missing_before_displacement()
                 if miss:
