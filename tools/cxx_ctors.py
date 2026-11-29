@@ -403,9 +403,19 @@ def main():
         if fields:
             k, _ = declared[cls]
             fs = CC.struct_fields(types[k])
-            add = [f[1] for o, f in sorted(fields.items()) if o not in fs]
-            if add:
-                types[k] = types[k].replace("public:\n", "public:\n" + "".join(f"    {d}\n" for d in add), 1)
+            if any(o not in fs for o in fields):
+                allf = dict(fs)
+                for o, fd in fields.items():
+                    allf.setdefault(o, fd)
+                body_, pos = [], 4
+                for o in sorted(allf):
+                    sz, d = allf[o]
+                    if o > pos:
+                        body_.append(f"    u8 pad{pos:X}[0x{o - pos:X}];")
+                    body_.append(f"    {d}")
+                    pos = o + sz
+                t = re.sub(r"\n    (?:u8 pad\w+\[[^\]]*\];|[^\n(]*\bunk[0-9A-F]+(?:\[[^\]]*\])?;)(?=\n)", "", types[k])
+                types[k] = t.replace("public:\n", "public:\n" + "\n".join(body_) + "\n", 1)
         rename_cfg(v, g["funcs"], ctor_names(cls, sig)[2 - len(g["funcs"]):])  # C1-only: its C1 name
         if len(g["funcs"]) == 1:
             single_units.add(f)
