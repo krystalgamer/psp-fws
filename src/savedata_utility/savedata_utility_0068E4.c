@@ -25,7 +25,14 @@ void func_00006AEC(M2C_UNK **arg0) {
     *arg0 = &D_00024D50;
     operator delete((void *) (arg0));
 }
+#endif
 
+#if FW_VERSION >= 282
+Class_00024D50::~Class_00024D50() {
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 void func_00006B14(M2C_UNK **arg0) {
     *arg0 = &D_00024D50;
 }
@@ -38,7 +45,9 @@ void func_00006B34(M2C_UNK **arg0) {
     *arg0 = &D_00024D50;
     operator delete((void *) (arg0));
 }
+#endif
 
+#if FW_VERSION >= 150
 void func_00006B5C(struct Unk_func_00006B5C_0 *arg0) {
     func_000072DC(arg0->unk4);
 }
@@ -60,7 +69,14 @@ void func_00006BCC(M2C_UNK **arg0) {
     *arg0 = &D_00024D50;
     operator delete((void *) (arg0));
 }
+#endif
 
+#if FW_VERSION >= 282
+Class_00024D50_2::~Class_00024D50_2() {
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 void func_00006BF4(M2C_UNK **arg0) {
     *arg0 = &D_00024D50;
 }
@@ -73,7 +89,9 @@ void func_00006C14(M2C_UNK **arg0) {
     *arg0 = &D_00024D50;
     operator delete((void *) (arg0));
 }
+#endif
 
+#if FW_VERSION >= 150
 void func_00006C3C(struct Unk_func_00006C3C_0 *arg0) {
     func_000072DC(arg0->unk4);
 }
