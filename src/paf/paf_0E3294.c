@@ -2,26 +2,21 @@
 #include "common.h"
 #include "paf_decls.h"
 
-#if FW_VERSION == 100
-void func_000E3244(s32 **arg0) {
-    *arg0 = &D_0019A3B8;
-    func_000E1730((s32) ((u8 *) arg0 + 0x678));
-    func_000F022C((s32) arg0);
-}
-
-/* lang: c++ */
-#include "common.h"
-#include "paf_decls.h"
-
-void func_000E326C(s32 **arg0) {
-    *arg0 = &D_0019A3B8;
-    func_000E1730((s32) ((u8 *) arg0 + 0x678));
-    func_000F022C((s32) arg0);
+#if FW_VERSION < 270
+Class_0019A3B8::~Class_0019A3B8() {
+    func_000E1730((s32) ((u8 *) this + 0x678));
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_0E3294", func_000E3244);
+#if FW_VERSION == 100
+/* lang: c++ */
+#include "common.h"
+#include "paf_decls.h"
+#endif
+
+#if FW_VERSION >= 270
+Class_0019A3B8_2::~Class_0019A3B8_2() {
+}
 #endif
 
 #if FW_VERSION == 150
@@ -66,19 +61,6 @@ INCLUDE_ASM("nonmatchings/paf_0E3294", func_000E3244);
 #include "paf_decls.h"
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 270
-INCLUDE_ASM("nonmatchings/paf_0E3294", func_000E326C);
-#endif
-
-#if FW_VERSION < 270
-void func_000E3294(s32 **arg0) {
-    *arg0 = &D_0019A3B8;
-    func_000E1730((s32) ((u8 *) arg0 + 0x678));
-    func_000F022C((s32) arg0);
-    operator delete((void *) (arg0));
-}
-#endif
-
 #if FW_VERSION == 270
 /* lang: c++ */
 #include "common.h"
@@ -97,32 +79,10 @@ void func_000E3294(s32 **arg0) {
 #include "paf_decls.h"
 #endif
 
-#if FW_VERSION >= 270 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_0E3294", func_000E326C);
-
-INCLUDE_ASM("nonmatchings/paf_0E3294", func_000E3294);
-#endif
-
 #if FW_VERSION == 282
-void func_000E3244(s32 **arg0) {
-    *arg0 = &D_0019A3B8;
-    func_000F022C((s32) arg0);
-}
-
 /* lang: c++ */
 #include "common.h"
 #include "paf_decls.h"
-
-void func_000E326C(s32 **arg0) {
-    *arg0 = &D_0019A3B8;
-    func_000F022C((s32) arg0);
-}
-
-void func_000E3294(s32 **arg0) {
-    *arg0 = &D_0019A3B8;
-    func_000F022C((s32) arg0);
-    operator delete((void *) (arg0));
-}
 #endif
 
 INCLUDE_RODATA("nonmatchings/paf_0E3294", D_0019A2A0);

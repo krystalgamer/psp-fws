@@ -1,4 +1,4 @@
-#if (FW_VERSION >= 260 && FW_VERSION < 282) || FW_VERSION >= 300
+#if FW_VERSION >= 260 && FW_VERSION < 282
 /* lang: c++ */
 #include "common.h"
 #include "paf_decls.h"

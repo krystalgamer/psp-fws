@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "paf_decls.h"
 
@@ -13,17 +15,8 @@ INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EB3B0);
 #endif
 
 #if FW_VERSION == 282
-void func_000EE370(struct Unk_func_000EE370_0 *arg0) {
-    arg0->unk0 = &D_0019AE48;
-    sceKernelDeleteSema(arg0->unk370);
-    _ZN3paf8PhWidgetD2Ev((s32) arg0);
-}
-
-void func_000EE3AC(struct Unk_func_000EE3AC_0 *arg0) {
-    arg0->unk0 = &D_0019AE48;
-    sceKernelDeleteSema(arg0->unk370);
-    _ZN3paf8PhWidgetD2Ev((s32) arg0);
-    operator delete((void *) (arg0));
+Class_0019AE48_2::~Class_0019AE48_2() {
+    sceKernelDeleteSema(this->unk370);
 }
 
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EE3F0);
@@ -92,6 +85,10 @@ s32 paf::PhScene::WidgetType() {
 INCLUDE_RODATA("nonmatchings/paf_0EE3AC", D_0019AE34);
 
 INCLUDE_RODATA("nonmatchings/paf_0EE3AC", D_0019AE48);
+
+#if FW_VERSION == 282
+__asm__(".globl _ZTV16Class_0019AE48_2\n_ZTV16Class_0019AE48_2 = D_0019AE48 - 8\n");
+#endif
 
 INCLUDE_RODATA("nonmatchings/paf_0EE3AC", D_0019AF18);
 

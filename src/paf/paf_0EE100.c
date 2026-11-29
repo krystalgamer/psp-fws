@@ -1,18 +1,10 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "paf_decls.h"
 
-#if FW_VERSION < 300
-void func_000EE0D8(M2C_UNK **arg0) {
-    *arg0 = &D_0019AD38;
-    _ZN3paf8PhWidgetD2Ev((s32) arg0);
-}
-#endif
-
-void func_000EE100(M2C_UNK **arg0) {
-    *arg0 = &D_0019AD38;
-    _ZN3paf8PhWidgetD2Ev((s32) arg0);
-    operator delete((void *) (arg0));
+Class_0019AD38::~Class_0019AD38() {
 }
 
 s32 func_000EE138(s32 arg0, s32 arg1) {
@@ -38,6 +30,8 @@ INCLUDE_RODATA("nonmatchings/paf_0EE100", D_0019AC58);
 INCLUDE_RODATA("nonmatchings/paf_0EE100", D_0019AD28);
 
 INCLUDE_RODATA("nonmatchings/paf_0EE100", D_0019AD38);
+
+__asm__(".globl _ZTV14Class_0019AD38\n_ZTV14Class_0019AD38 = D_0019AD38 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/paf_0EE100", D_0019AE0C);
 

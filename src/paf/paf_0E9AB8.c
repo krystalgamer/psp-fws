@@ -3,9 +3,7 @@
 #include "paf_decls.h"
 
 #if FW_VERSION < 250 || FW_VERSION == 282
-void func_000E9A68(M2C_UNK **arg0) {
-    *arg0 = &D_0019AA20;
-    func_000E49B0((s32) arg0);
+Class_0019AA20::~Class_0019AA20() {
 }
 #endif
 
@@ -59,18 +57,20 @@ INCLUDE_ASM("nonmatchings/paf_0E9AB8", _ZN3paf10PhMenuListD2Ev);
 #include "paf_decls.h"
 #endif
 
-#if FW_VERSION < 260 || FW_VERSION == 282
+#if FW_VERSION == 250
 void func_000E9A90(M2C_UNK **arg0) {
     *arg0 = &D_0019AA20;
     func_000E49B0((s32) arg0);
 }
 #endif
 
+#if FW_VERSION >= 250 && FW_VERSION < 282
 void func_000E9AB8(M2C_UNK **arg0) {
     *arg0 = &D_0019AA20;
     func_000E49B0((s32) arg0);
     operator delete((void *) (arg0));
 }
+#endif
 
 #if FW_VERSION == 280
 INCLUDE_ASM("nonmatchings/paf_0E9AB8", func_000E9824);

@@ -2,11 +2,8 @@
 #include "common.h"
 #include "paf_decls.h"
 
-#if FW_VERSION < 300
-void func_0011E908(M2C_UNK **arg0) {
-    *arg0 = &D_0019D390;
+Class_0019D390::~Class_0019D390() {
 }
-#endif
 
 #if FW_VERSION == 100
 /* lang: c++ */
@@ -79,17 +76,6 @@ void func_0011E908(M2C_UNK **arg0) {
 #include "common.h"
 #include "paf_decls.h"
 #endif
-
-#if FW_VERSION < 300
-void func_0011E918(M2C_UNK **arg0) {
-    *arg0 = &D_0019D390;
-}
-#endif
-
-void func_0011E928(M2C_UNK **arg0) {
-    *arg0 = &D_0019D390;
-    operator delete((void *) (arg0));
-}
 
 #if FW_VERSION >= 271 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_11E928", func_0011DA28);

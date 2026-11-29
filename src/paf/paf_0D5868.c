@@ -6,9 +6,7 @@
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5814);
 
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5868);
-#endif
-
-#if FW_VERSION == 282
+#else
 void func_000D5814(struct Unk_func_000D5814_0 *arg0) {
     arg0->unk0 = &D_00199A10;
     ((paf::Cond *) ((Unk_scePaf_1B043852_0* ) ((u8 *)arg0 + 0x28)))->paf::Cond::~Cond();
@@ -17,9 +15,7 @@ void func_000D5814(struct Unk_func_000D5814_0 *arg0) {
     func_000D58C4((s32) ((u8 *)arg0 + 8));
     _ZN3paf6ThreadD2Ev((s32) arg0);
 }
-#endif
 
-#if FW_VERSION >= 282
 void func_000D5868(struct Unk_func_000D5868_0 *arg0) {
     arg0->unk0 = &D_00199A10;
     ((paf::Cond *) ((Unk_scePaf_1B043852_0* ) ((u8 *)arg0 + 0x28)))->paf::Cond::~Cond();

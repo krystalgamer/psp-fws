@@ -2,12 +2,10 @@
 #include "common.h"
 #include "paf_decls.h"
 
-#if FW_VERSION < 300
 void _ZN3paf8PhButtonD2Ev(M2C_UNK **arg0) {
     *arg0 = &D_00199D28;
     _ZN3paf8PhWidgetD2Ev((s32) arg0);
 }
-#endif
 
 #if FW_VERSION == 100
 /* lang: c++ */
@@ -81,12 +79,10 @@ void _ZN3paf8PhButtonD2Ev(M2C_UNK **arg0) {
 #include "paf_decls.h"
 #endif
 
-#if FW_VERSION < 300
 void func_000DA89C(M2C_UNK **arg0) {
     *arg0 = &D_00199D28;
     _ZN3paf8PhWidgetD2Ev((s32) arg0);
 }
-#endif
 
 void func_000DA8C4(M2C_UNK **arg0) {
     *arg0 = &D_00199D28;

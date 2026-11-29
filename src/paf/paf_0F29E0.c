@@ -4,17 +4,7 @@
 #include "common.h"
 #include "paf_decls.h"
 
-#if FW_VERSION < 300
-void func_000F29B8(M2C_UNK **arg0) {
-    *arg0 = &D_0019B398;
-    _ZN3paf8PhWidgetD2Ev((s32) arg0);
-}
-#endif
-
-void func_000F29E0(M2C_UNK **arg0) {
-    *arg0 = &D_0019B398;
-    _ZN3paf8PhWidgetD2Ev((s32) arg0);
-    operator delete((void *) (arg0));
+Class_0019B398::~Class_0019B398() {
 }
 
 s32 func_000F2A18(s32 arg0, s32 arg1) {
@@ -38,6 +28,8 @@ s32 paf::PhXmBar::WidgetType() {
 INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0019B384);
 
 INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0019B398);
+
+__asm__(".globl _ZTV14Class_0019B398\n_ZTV14Class_0019B398 = D_0019B398 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0019B468);
 

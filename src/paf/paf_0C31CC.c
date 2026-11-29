@@ -4,11 +4,8 @@
 #include "common.h"
 #include "paf_decls.h"
 
-#if FW_VERSION < 300
-void func_000C31AC(M2C_UNK **arg0) {
-    *arg0 = &D_00199150;
+Class_00199150::~Class_00199150() {
 }
-#endif
 
 #if FW_VERSION == 100
 /* lang: c++ */
@@ -81,17 +78,6 @@ void func_000C31AC(M2C_UNK **arg0) {
 #include "common.h"
 #include "paf_decls.h"
 #endif
-
-#if FW_VERSION < 300
-void func_000C31BC(M2C_UNK **arg0) {
-    *arg0 = &D_00199150;
-}
-#endif
-
-void func_000C31CC(M2C_UNK **arg0) {
-    *arg0 = &D_00199150;
-    operator delete((void *) (arg0));
-}
 
 #if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C31F4);
@@ -332,6 +318,8 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4844);
 INCLUDE_ASM("nonmatchings/paf_0C31CC", _ZN3paf12PhDispatcher14SetEventIgnoreEifb);
 
 INCLUDE_RODATA("nonmatchings/paf_0C31CC", D_00199150);
+
+__asm__(".globl _ZTV14Class_00199150\n_ZTV14Class_00199150 = D_00199150 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/paf_0C31CC", D_00199160);
 

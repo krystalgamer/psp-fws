@@ -3,17 +3,14 @@
 #include "paf_decls.h"
 
 #if FW_VERSION == 100
-void func_000BF3F4(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0019D238;
-    sceKernelDeleteThread(M2C_FIELD(arg0, u32 *, 4));
+Class_0019D238::~Class_0019D238() {
+    sceKernelDeleteThread(M2C_FIELD(this, u32 *, 4));
 }
 
 /* lang: c++ */
 #include "common.h"
 #include "paf_decls.h"
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 300
+#else
 INCLUDE_ASM("nonmatchings/paf_1188C8", _ZN3paf6ThreadD2Ev);
 #endif
 
@@ -83,12 +80,11 @@ INCLUDE_ASM("nonmatchings/paf_1188C8", _ZN3paf6ThreadD2Ev);
 #include "paf_decls.h"
 #endif
 
-#if FW_VERSION < 300
+#if FW_VERSION >= 150
 void func_001188A0(struct Unk_func_001188A0_0 *arg0) {
     arg0->unk0 = &D_0019D238;
     sceKernelDeleteThread(arg0->unk4);
 }
-#endif
 
 void func_001188C8(struct Unk_func_001188C8_0 *arg0) {
     arg0->unk0 = &D_0019D238;
@@ -96,7 +92,6 @@ void func_001188C8(struct Unk_func_001188C8_0 *arg0) {
     operator delete((void *) (arg0));
 }
 
-#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_1188C8", _ZN3paf6Thread5StartEv);
 #else
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_000BF480);
@@ -172,6 +167,10 @@ INCLUDE_ASM("nonmatchings/paf_1188C8", _ZmlRK4vec4f);
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118B3C);
 
 INCLUDE_RODATA("nonmatchings/paf_1188C8", D_0019D238);
+
+#if FW_VERSION == 100
+__asm__(".globl _ZTV14Class_0019D238\n_ZTV14Class_0019D238 = D_0019D238 - 8\n");
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_1188C8", _ZdvRK4vec4f);
 
