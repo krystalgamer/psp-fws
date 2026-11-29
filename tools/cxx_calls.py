@@ -613,6 +613,10 @@ def main():
             ns, _, cn = en.rpartition("::")
             if re.search(rf"\b(?:enum|class|struct|typedef)\b[^;{{]*\b{cn}\b", alltypes):
                 continue
+            if ns in SHARED:  # the shared header's classes use it: declared there, before them
+                tshared[ns] = tshared[ns].replace("#ifdef __cplusplus\n", f"#ifdef __cplusplus\nnamespace {ns} {{ enum {cn} {{}}; }}\n", 1)
+                alltypes += tshared[ns]
+                continue
             gen.insert(0, f"namespace {ns} {{ enum {cn} {{}}; }}\n" if ns else f"enum {cn} {{}};\n")
         if gen:  # added to an earlier run's block (its declarations are still used)
             prev = types.get("0_cxx_calls", "#ifdef __cplusplus\n#endif")
