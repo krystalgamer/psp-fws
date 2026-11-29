@@ -6104,7 +6104,23 @@ INCLUDE_RODATA("nonmatchings/threadman", D_00015560);
 INCLUDE_ASM("nonmatchings/threadman", func_0000D820);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 150
+s32 func_0000DBF8(void) {
+    s32 ok;
+
+    ok = sceKernelCreateUIDtype("Timer", 0x14, D_00015DD0, NULL, &g_threadmanInfo.uidTimerType) == 0;
+    thtimerAssert(ok, D_00014F2C, "initAlarm", 0x762);
+    ok = sceKernelCreateUIDtypeInherit("Timer", "Delay", 0x30, D_00015D88, NULL, &g_threadmanInfo.uidDelayType) == 0;
+    thtimerAssert(ok, D_00014F2C, "initAlarm", 0x764);
+    ok = sceKernelCreateUIDtypeInherit("Timer", "Alarm", 0x30, D_00015DA0, NULL, &g_threadmanInfo.uidAlarmType) == 0;
+    thtimerAssert(ok, D_00014F2C, "initAlarm", 0x765);
+    ok = sceKernelCreateUIDtypeInherit("Timer", "VTimer", 0x30, D_00015DB8, NULL, &g_threadmanInfo.uidVTimerType) == 0;
+    thtimerAssert(ok, D_00014F2C, "initAlarm", 0x766);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/threadman", func_0000DBF8);
 #endif
 
