@@ -281,6 +281,111 @@ public:
 };
 #endif
 
+/* class layouts: fields moved by -4 bytes from FW 103 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 103
+#define LAYOUT_103_M4 (-4)
+#else
+#define LAYOUT_103_M4 0
+#endif
+
+/* class layouts: fields moved by 16 bytes from FW 103 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 103
+#define LAYOUT_103_P16 (16)
+#else
+#define LAYOUT_103_P16 0
+#endif
+
+/* class layouts: fields moved by -36 bytes from FW 150 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 150
+#define LAYOUT_150_M36 (-36)
+#else
+#define LAYOUT_150_M36 0
+#endif
+
+/* class layouts: fields moved by 12 bytes from FW 150 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 150
+#define LAYOUT_150_P12 (12)
+#else
+#define LAYOUT_150_P12 0
+#endif
+
+/* class layouts: fields moved by 132 bytes from FW 150 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 150
+#define LAYOUT_150_P132 (132)
+#else
+#define LAYOUT_150_P132 0
+#endif
+
+/* class layouts: fields moved by 16 bytes from FW 150 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 150
+#define LAYOUT_150_P16 (16)
+#else
+#define LAYOUT_150_P16 0
+#endif
+
+/* class layouts: fields moved by 4 bytes from FW 150 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 150
+#define LAYOUT_150_P4 (4)
+#else
+#define LAYOUT_150_P4 0
+#endif
+
+/* class layouts: fields moved by 8 bytes from FW 150 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 150
+#define LAYOUT_150_P8 (8)
+#else
+#define LAYOUT_150_P8 0
+#endif
+
+/* class layouts: fields moved by 80 bytes from FW 150 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 150
+#define LAYOUT_150_P80 (80)
+#else
+#define LAYOUT_150_P80 0
+#endif
+
+/* class layouts: fields moved by -4 bytes from FW 260 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 260
+#define LAYOUT_260_M4 (-4)
+#else
+#define LAYOUT_260_M4 0
+#endif
+
+/* class layouts: fields moved by 40 bytes from FW 260 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 260
+#define LAYOUT_260_P40 (40)
+#else
+#define LAYOUT_260_P40 0
+#endif
+
+/* class layouts: fields moved by 48 bytes from FW 260 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 260
+#define LAYOUT_260_P48 (48)
+#else
+#define LAYOUT_260_P48 0
+#endif
+
+/* class layouts: fields moved by 608 bytes from FW 260 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 260
+#define LAYOUT_260_P608 (608)
+#else
+#define LAYOUT_260_P608 0
+#endif
+
+/* class layouts: fields moved by 612 bytes from FW 260 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 260
+#define LAYOUT_260_P612 (612)
+#else
+#define LAYOUT_260_P612 0
+#endif
+
+/* class layouts: fields moved by 8 bytes from FW 260 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 260
+#define LAYOUT_260_P8 (8)
+#else
+#define LAYOUT_260_P8 0
+#endif
+
 /* The module's classes start with a paf base object (a secondary base or the class's own fields follow it):
    0x38 bytes in 1.00, 0x3C from 1.03 on. */
 #if FW_VERSION == 100
