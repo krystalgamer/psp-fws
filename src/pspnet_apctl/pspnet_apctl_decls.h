@@ -725,7 +725,7 @@ s32 func_00000C38(SceNetApctlCtx *ctx, s32 index, s32 code, union SceNetApctlBSS
 s32 func_00000CB0(void);
 s32 func_00000D54(void *func, void *arg, s32 *id);
 s32 func_00000D60(s32, s32, s32, s32);
-s32 func_00000E28(s32 id);
+s32 func_00000E28(s32 connIndex);
 s32 func_00000EC8(SceNetApctlCtx *ctx, s32 prev);
 s32 func_00000F00(s32, s32);
 s32 func_00000F18(s32, s32);
