@@ -156,6 +156,11 @@ void func_000005D8(void *arg0, s32 arg1, s32 arg2) {
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_000005D8);
 #endif
 
+#if FW_VERSION < 350
+Class_0000CEB0::~Class_0000CEB0() {
+    this->unk4 = 0;
+}
+#else
 void func_0000064C(struct Unk_func_0000064C_0 *arg0) {
     arg0->unk0 = &D_0000CEB0;
     arg0->unk4 = 0;
@@ -165,10 +170,13 @@ void func_00000660(struct Unk_func_00000660_0 *arg0) {
     arg0->unk0 = &D_0000CEB0;
     arg0->unk4 = 0;
 }
+#endif
 
-#if FW_VERSION < 352
+#if FW_VERSION >= 350 && FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00000674);
-#else
+#endif
+
+#if FW_VERSION == 352
 void func_00000674(struct Unk_func_00000674_0 *arg0) {
     arg0->unk0 = &D_0000CEB0;
     arg0->unk4 = 0;
@@ -312,6 +320,10 @@ INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00000B20);
 INCLUDE_RODATA("nonmatchings/visualizer_plugin", D_0000CE90);
 
 INCLUDE_RODATA("nonmatchings/visualizer_plugin", D_0000CEB0);
+
+#if FW_VERSION < 350
+__asm__(".globl _ZTV14Class_0000CEB0\n_ZTV14Class_0000CEB0 = D_0000CEB0 - 8\n");
+#endif
 
 INCLUDE_RODATA("nonmatchings/visualizer_plugin", D_0000CEB8);
 
@@ -1013,6 +1025,11 @@ INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00009160);
 
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_0000917C);
 
+#if FW_VERSION < 350
+Class_0000D970::~Class_0000D970() {
+    sceKernelDeleteSema(this->unk4);
+}
+#else
 void func_00009198(struct Unk_func_00009198_0 *arg0) {
     arg0->unk0 = &D_0000D970;
     sceKernelDeleteSema(arg0->unk4);
@@ -1022,10 +1039,13 @@ void func_000091C0(struct Unk_func_000091C0_0 *arg0) {
     arg0->unk0 = &D_0000D970;
     sceKernelDeleteSema(arg0->unk4);
 }
+#endif
 
-#if FW_VERSION < 352
+#if FW_VERSION >= 350 && FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_000091E8);
-#else
+#endif
+
+#if FW_VERSION == 352
 void func_000091E8(struct Unk_func_000091E8_0 *arg0) {
     arg0->unk0 = &D_0000D970;
     sceKernelDeleteSema(arg0->unk4);
@@ -1046,6 +1066,10 @@ INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00009238);
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00009274);
 
 INCLUDE_RODATA("nonmatchings/visualizer_plugin", D_0000D970);
+
+#if FW_VERSION < 350
+__asm__(".globl _ZTV14Class_0000D970\n_ZTV14Class_0000D970 = D_0000D970 - 8\n");
+#endif
 
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_000092B0);
 

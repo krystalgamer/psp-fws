@@ -3,6 +3,9 @@
   "#pragma interface"
  ],
  "funcs": {
+  "_ZN14Class_0000CEB0D0Ev": "void _ZN14Class_0000CEB0D0Ev(struct Unk_func_00000674_0 *arg0);",
+  "_ZN14Class_0000CEB0D1Ev": "void _ZN14Class_0000CEB0D1Ev(struct Unk_func_00000660_0 *arg0);",
+  "_ZN14Class_0000CEB0D2Ev": "void _ZN14Class_0000CEB0D2Ev(struct Unk_func_0000064C_0 *arg0);",
   "_ZN14Class_0000CFD8D0Ev": "void _ZN14Class_0000CFD8D0Ev(M2C_UNK **arg0);",
   "_ZN14Class_0000CFD8D1Ev": "void _ZN14Class_0000CFD8D1Ev(M2C_UNK **arg0);",
   "_ZN14Class_0000CFD8D2Ev": "void _ZN14Class_0000CFD8D2Ev(M2C_UNK **arg0);",
@@ -12,6 +15,9 @@
   "_ZN14Class_0000D948D0Ev": "void _ZN14Class_0000D948D0Ev(M2C_UNK **arg0);",
   "_ZN14Class_0000D948D1Ev": "void _ZN14Class_0000D948D1Ev(M2C_UNK **arg0);",
   "_ZN14Class_0000D948D2Ev": "void _ZN14Class_0000D948D2Ev(M2C_UNK **arg0);",
+  "_ZN14Class_0000D970D0Ev": "void _ZN14Class_0000D970D0Ev(struct Unk_func_000091E8_0 *arg0);",
+  "_ZN14Class_0000D970D1Ev": "void _ZN14Class_0000D970D1Ev(struct Unk_func_000091C0_0 *arg0);",
+  "_ZN14Class_0000D970D2Ev": "void _ZN14Class_0000D970D2Ev(struct Unk_func_00009198_0 *arg0);",
   "_ZN14Class_0000DA28C1Ev": "void _ZN14Class_0000DA28C1Ev(M2C_UNK **arg0);",
   "_ZN14Class_0000DA28C2Ev": "void _ZN14Class_0000DA28C2Ev(M2C_UNK **arg0);",
   "_ZN14Class_0000DA28D0Ev": "void _ZN14Class_0000DA28D0Ev(M2C_UNK **arg0);",
@@ -146,9 +152,11 @@
  },
  "types": {
   "0_cxx_calls": "#ifdef __cplusplus\nnamespace paf {\nclass PhHandler {\npublic:\n    int KillTimerCB(int);\n};\n}\nclass vec4;\nnamespace paf {\nclass PhSRender {\npublic:\n    int GetStyle(int, bool&) const;\n    int GetStyle(int, int&) const;\n    int GetStyle(int, vec4&) const;\n    int SetStyle(int, int);\n    int SetStyle(int, vec4 const&);\n};\n}\n#endif",
+  "Class_0000CEB0": "#ifdef __cplusplus\n/* vtable _ZTV14Class_0000CEB0 is data (vptr = label - 8 + 8) */\nclass Class_0000CEB0 {\npublic:\n    s32 unk4;\n    virtual ~Class_0000CEB0();\n};\n#endif",
   "Class_0000CFD8": "#ifdef __cplusplus\n/* vtable _ZTV14Class_0000CFD8 is data (vptr = label - 8 + 8) */\nclass Class_0000CFD8 {\npublic:\n    virtual ~Class_0000CFD8();\n};\n#endif",
   "Class_0000D908": "#ifdef __cplusplus\n/* vtable _ZTV14Class_0000D908 is data (vptr = label - 8 + 8) */\nclass Class_0000D908 {\npublic:\n    virtual ~Class_0000D908();\n};\n#endif",
   "Class_0000D948": "#ifdef __cplusplus\n/* vtable _ZTV14Class_0000D948 is data (vptr = label - 8 + 8) */\nclass Class_0000D948 {\npublic:\n    virtual ~Class_0000D948();\n};\n#endif",
+  "Class_0000D970": "#ifdef __cplusplus\n/* vtable _ZTV14Class_0000D970 is data (vptr = label - 8 + 8) */\nclass Class_0000D970 {\npublic:\n    s32 unk4;\n    virtual ~Class_0000D970();\n};\n#endif",
   "Class_0000DA28": "#ifdef __cplusplus\n/* vtable _ZTV14Class_0000DA28 is data (vptr = label - 8 + 8) */\nclass Class_0000DA28 {\npublic:\n    Class_0000DA28();\n    virtual ~Class_0000DA28();\n};\n#endif",
   "Unk_func_0000064C_0": "struct Unk_func_0000064C_0 {\n    M2C_UNK * unk0;\n    s32 unk4;\n};",
   "Unk_func_00000660_0": "struct Unk_func_00000660_0 {\n    M2C_UNK * unk0;\n    s32 unk4;\n};",
