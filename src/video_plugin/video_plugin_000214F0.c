@@ -2,6 +2,7 @@
 /* cflags[152]: -O2 -ffunction-sections */
 /* cflags[150]: -O2 -ffunction-sections */
 /* cflags[100,103]: -O2 -ffunction-sections */
+/* cflags[201,250]: -O2 -ffunction-sections */
 /* cflags: -Os -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
