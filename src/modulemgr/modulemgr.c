@@ -17,7 +17,31 @@ static inline void *getRa(void) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/modulemgr", func_00000000);
+#endif
 
+#if FW_VERSION == 102
+s32 func_00000050(SceSize argSize, void *argp) {
+    SceModuleLink *list;
+    SceUID evid;
+
+    modMgrCB.threadId = func_0000471C("SceKernelModmgrWorker", func_00002190, 0x20, 0x4000, 0, NULL);
+    modMgrCB.semaId = func_000046EC("SceKernelModmgr", 0, 1, 1, NULL);
+    if (modMgrCB.semaId < 0) {
+        func_000045D4("modulemgr.c:%s:modMgrCB.semid 0x%x\n", "ModuleMgrInit", modMgrCB.semaId);
+        func_000045D4(D_00006D34, D_00006D64, "ModuleMgrInit", 0xC7);
+        func_000045CC(0, 0);
+    }
+    evid = func_00004704("SceKernelModmgr", 0, 0, NULL);
+    modMgrCB.userThreadId = -1;
+    modMgrCB.eventId = evid;
+    list = &modMgrCB.list;
+    list->next = list;
+    list->prev = list;
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/modulemgr", func_00000050);
 #endif
 
