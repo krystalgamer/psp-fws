@@ -234,7 +234,9 @@ s32 sceUpdateDownloadSetDestCode(s32 arg0) {
 }
 
 #if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/libupdown", sceUpdateDownloadSetServerRegion);
+void sceUpdateDownloadSetServerRegion(s32 arg0) {
+    func_00001888(arg0 & 0xFF);
+}
 #else
 void sceUpdateDownloadSetServerRegion(s32 arg0) {
     func_0000191C(arg0 & 0xFF);
