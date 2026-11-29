@@ -2054,13 +2054,7 @@ s32 func_00004C6C(void) {
 }
 
 INCLUDE_ASM("nonmatchings/power", func_00004C7C);
-#endif
 
-#if FW_VERSION == 282
-INCLUDE_ASM("nonmatchings/power", scePowerBatteryUpdateInfo);
-#endif
-
-#if FW_VERSION >= 300
 s32 scePowerBatteryUpdateInfo(void) {
     s32 temp_s1;
 
@@ -2070,9 +2064,7 @@ s32 scePowerBatteryUpdateInfo(void) {
     sceKernelCpuResumeIntr(temp_s1);
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 282
 s32 scePowerGetForceSuspendCapacity(void) {
     return D_0000B3B4;
 }
