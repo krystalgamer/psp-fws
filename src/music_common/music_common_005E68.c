@@ -195,7 +195,7 @@ void music_common_8E41320F(void *arg0) {
     music_common_9054BC13(arg0 + 0x20);
     music_common_9054BC13(arg0 + 0x30);
     music_common_9054BC13(arg0 + 0x40);
-    _ZN14Class_0001F2A8C1Ev((s32) (arg0 + 0x50));
+    new ((void *) ((s32) (arg0 + 0x50))) Class_0001F2A8();
     func_00006748(arg0 + 0x80);
     M2C_FIELD(arg0, s32 *, 0x9C) = 0;
 }
