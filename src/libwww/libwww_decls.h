@@ -3361,6 +3361,7 @@ void func_0000D384(struct Unk_vt_func_0000D384_arg0 **arg0);
 s32 func_0000D3C0(s32);
 s32 func_0000D5D4(s32 arg0, s32 arg1, s32 arg2);
 s32 func_0000D628(s32, s32, s32);
+s32 func_0000D988(s32, s32);
 s32 func_0000DA84(s32, s32, s32);
 s32 func_0000DC1C(s32, s32);
 void func_0000E97C(void *arg0, s32 arg1, s32 arg2, s32 arg3);

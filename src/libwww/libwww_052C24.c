@@ -9660,11 +9660,7 @@ void func_000BF0C0(void) {
 
 INCLUDE_ASM("nonmatchings/libwww_052C24", func_000BF0C8);
 
-#if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/libwww_052C24", func_000BF1CC);
-#endif
-
-#if FW_VERSION == 282
+#if FW_VERSION >= 271 && FW_VERSION < 303
 void *func_000BF1CC(void) {
     s32 temp_s2;
     void **temp_v0_2;
@@ -9679,6 +9675,10 @@ void *func_000BF1CC(void) {
     }
     return temp_v0;
 }
+#endif
+
+#if FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/libwww_052C24", func_000BF1CC);
 #endif
 
 #if FW_VERSION >= 303

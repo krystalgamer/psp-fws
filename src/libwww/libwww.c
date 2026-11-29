@@ -3183,7 +3183,22 @@ void func_0000F6AC(void **arg0, void *arg1) {
         sceHVNetfront_Module_A2F4AC9E((s32) arg1);
     }
 }
-#else
+#endif
+
+#if FW_VERSION >= 303
+void func_0000F6AC(void **arg0, void *arg1) {
+    void *temp_s0;
+
+    temp_s0 = *arg0;
+    if (M2C_FIELD(temp_s0, s32 *, 0x30) & 8) {
+        M2C_FIELD(temp_s0, s32 *, 0x28) = func_0000D988((s32) temp_s0, func_0000D628((s32) temp_s0, M2C_FIELD(temp_s0, s32 *, 0x28), M2C_FIELD(arg1, s32 *, 0x18)));
+        M2C_FIELD(temp_s0, s32 *, 0x30) = (s32) (M2C_FIELD(temp_s0, s32 *, 0x30) & ~8);
+        sceHVNetfront_Module_A2F4AC9E((s32) arg1);
+    }
+}
+#endif
+
+#if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/libwww", func_0000F6AC);
 #endif
 
