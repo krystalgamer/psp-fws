@@ -61,9 +61,6 @@
   "_ZN16Class_00027328_2D2Ev": "void _ZN16Class_00027328_2D2Ev(M2C_UNK **arg0);",
   "_ZN3paf12SurfaceRCPtrINS_7SurfaceEE6AddRefEv": "void _ZN3paf12SurfaceRCPtrINS_7SurfaceEE6AddRefEv(void *self);",
   "_ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_": "void _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_(void *self, void *p);",
-  "_ZN3vsh14GetString_BackE6Locale": "s32 _ZN3vsh14GetString_BackE6Locale(M2C_UNK);",
-  "_ZN3vsh15GetString_EnterE6Locale": "s32 _ZN3vsh15GetString_EnterE6Locale(M2C_UNK);",
-  "_ZN3vsh16GetString_OptionE6Locale": "s32 _ZN3vsh16GetString_OptionE6Locale(M2C_UNK);",
   "_ZN3vsh30SetButtonNavigationString_BackEPKw": "M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);",
   "_ZN3vsh31SetButtonNavigationString_EnterEPKw": "M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);",
   "_ZN3vsh32SetButtonNavigationString_OptionEPKw": "M2C_UNK _ZN3vsh32SetButtonNavigationString_OptionEPKw(void *, s32);",
@@ -615,7 +612,7 @@
   "sce_paf_private_qsort": "M2C_UNK sce_paf_private_qsort();"
  },
  "types": {
-  "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int Infobar_Close(bool);\n}\n}\nnamespace paf {\nclass PhXmList {\npublic:\n    int SetItemNum(int);\n};\n}\nnamespace paf {\nclass PhHandler {\npublic:\n    int KillTimerCB(int);\n};\n}\nextern \"C++\" {\nnamespace vsh {\n    int GetString_Back();\n    int GetString_Enter();\n    int GetString_Option();\n}\n}\nnamespace vsh {\nclass MessageDialog {\npublic:\n    int HideDelete();\n};\n}\n#endif",
+  "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int Infobar_Close(bool);\n}\n}\nnamespace paf {\nclass PhXmList {\npublic:\n    int SetItemNum(int);\n};\n}\nnamespace paf {\nclass PhHandler {\npublic:\n    int KillTimerCB(int);\n};\n}\nextern \"C++\" {\nnamespace vsh {\n    int GetString_Back();\n    int GetString_Enter();\n    int GetString_Option();\n}\n}\nnamespace vsh {\nclass MessageDialog {\npublic:\n    int HideDelete();\n};\n}\nenum Locale {};\nextern \"C++\" {\nnamespace vsh {\n    int GetString_Back(Locale);\n    int GetString_Enter(Locale);\n    int GetString_Option(Locale);\n}\n}\n#endif",
   "Class_000119A0": "#ifdef __cplusplus\n/* base class of Class_00024F10: ctor/dtor are single out-of-line copies (C2/D2 only:\n   header inlines too big to inline, or another TU's linkonce); fields not typed yet */\nclass Class_000119A0 {\npublic:\n    Class_000119A0(s32 arg1, s32 arg2);\n    virtual void vfunc00();\n    virtual void vfunc04();\n#if FW_VERSION >= 150\n    virtual void vfunc08();\n#endif\n    virtual ~Class_000119A0();\n};\n#endif",
   "Class_0001F6D0": "#ifdef __cplusplus\n/* vtable _ZTV14Class_0001F6D0 is data (vptr = label - 8 + 8) */\nclass Class_0001F6D0 : public Class_00025288 {\npublic:\n    virtual ~Class_0001F6D0();\n};\n#endif",
   "Class_0001F908": "#ifdef __cplusplus\n/* vtable _ZTV14Class_0001F908 is data (vptr = label - 8 + 8) */\nclass Class_0001F908 : public Class_000252B8 {\npublic:\n    virtual ~Class_0001F908();\n};\n#endif",
