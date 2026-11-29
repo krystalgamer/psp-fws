@@ -65,6 +65,10 @@ namespace vsh {
     int GetString_Enter();
 }
 }
+extern "C++" {
+int PSJS_Free(void*);
+int PSJS_Malloc(unsigned int);
+}
 #endif
 
 #ifdef __cplusplus
@@ -315,8 +319,6 @@ extern s32 func_00034D24;
 M2C_UNK InputDevice_PspHprm_Lock(...);
 M2C_UNK InputDevice_PspPad_Lock(...);
 M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, void (*)());
-M2C_UNK _Z11PSJS_Mallocj(u32);
-M2C_UNK _Z9PSJS_FreePv(void *);
 void _ZN14Class_00040E98D0Ev(s32 **arg0);
 void _ZN14Class_00040E98D1Ev(s32 **arg0);
 void _ZN14Class_00040E98D2Ev(s32 **arg0);

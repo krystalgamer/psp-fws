@@ -6410,43 +6410,43 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0001C760);
 INCLUDE_ASM("nonmatchings/video_plugin", func_0001C8C8);
 
 void func_0001CA60(s32 arg0) {
-    _Z11PSJS_Mallocj(arg0);
+    ::PSJS_Malloc((unsigned int) (arg0));
 }
 
 void func_0001CA7C(s32 arg0) {
-    _Z9PSJS_FreePv(arg0);
+    ::PSJS_Free((void*) (arg0));
 }
 
 void func_0001CA98(s32 arg0) {
-    _Z11PSJS_Mallocj(arg0);
+    ::PSJS_Malloc((unsigned int) (arg0));
 }
 
 void func_0001CAB4(s32 arg0) {
-    _Z9PSJS_FreePv(arg0);
+    ::PSJS_Free((void*) (arg0));
 }
 
 void func_0001CAD0(s32 arg0) {
-    _Z11PSJS_Mallocj(arg0);
+    ::PSJS_Malloc((unsigned int) (arg0));
 }
 
 void func_0001CAEC(s32 arg0) {
-    _Z9PSJS_FreePv(arg0);
+    ::PSJS_Free((void*) (arg0));
 }
 
 void func_0001CB08(s32 arg0) {
-    _Z11PSJS_Mallocj(arg0);
+    ::PSJS_Malloc((unsigned int) (arg0));
 }
 
 void func_0001CB24(s32 arg0) {
-    _Z9PSJS_FreePv(arg0);
+    ::PSJS_Free((void*) (arg0));
 }
 
 void func_0001CB40(s32 arg0) {
-    _Z11PSJS_Mallocj(arg0);
+    ::PSJS_Malloc((unsigned int) (arg0));
 }
 
 void func_0001CB5C(s32 arg0) {
-    _Z9PSJS_FreePv(arg0);
+    ::PSJS_Free((void*) (arg0));
 }
 #endif
 
@@ -6516,23 +6516,23 @@ void func_0001EFDC(s32 **arg0) {
 
 #if FW_VERSION == 100
 void func_0001CB78(s32 arg0) {
-    _Z11PSJS_Mallocj(arg0);
+    ::PSJS_Malloc((unsigned int) (arg0));
 }
 
 void func_0001CB94(s32 arg0) {
-    _Z9PSJS_FreePv(arg0);
+    ::PSJS_Free((void*) (arg0));
 }
 
 void func_0001CBB0(s32 arg0) {
-    _Z11PSJS_Mallocj(arg0);
+    ::PSJS_Malloc((unsigned int) (arg0));
 }
 
 void func_0001CBCC(s32 arg0) {
-    _Z9PSJS_FreePv(arg0);
+    ::PSJS_Free((void*) (arg0));
 }
 
 void func_0001CBE8(s32 arg0) {
-    _Z11PSJS_Mallocj(arg0);
+    ::PSJS_Malloc((unsigned int) (arg0));
 }
 #endif
 
@@ -6549,7 +6549,7 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0001CC04);
 
 #if FW_VERSION == 100
 void func_0001CC04(s32 **arg0) {
-    _Z9PSJS_FreePv(arg0);
+    ::PSJS_Free((void*) (arg0));
 }
 #endif
 
@@ -6574,7 +6574,7 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0001CC20);
 
 #if FW_VERSION == 100
 void func_0001CC20(s32 **arg0) {
-    _Z11PSJS_Mallocj(arg0);
+    ::PSJS_Malloc((unsigned int) (arg0));
 }
 #endif
 
@@ -6599,7 +6599,7 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0001CC3C);
 
 #if FW_VERSION == 100
 void func_0001CC3C(s32 **arg0) {
-    _Z9PSJS_FreePv(arg0);
+    ::PSJS_Free((void*) (arg0));
 }
 #endif
 
@@ -6624,7 +6624,7 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0001CC58);
 
 #if FW_VERSION == 100
 void func_0001CC58(s32 **arg0) {
-    _Z11PSJS_Mallocj(arg0);
+    ::PSJS_Malloc((unsigned int) (arg0));
 }
 #endif
 
@@ -6649,7 +6649,7 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0001CC74);
 
 #if FW_VERSION == 100
 void func_0001CC74(s32 **arg0) {
-    _Z9PSJS_FreePv(arg0);
+    ::PSJS_Free((void*) (arg0));
 }
 #endif
 
@@ -6674,7 +6674,7 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0001CC90);
 
 #if FW_VERSION == 100
 void func_0001CC90(s32 **arg0) {
-    _Z11PSJS_Mallocj(arg0);
+    ::PSJS_Malloc((unsigned int) (arg0));
 }
 #endif
 
@@ -6699,7 +6699,7 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0001CCAC);
 
 #if FW_VERSION == 100
 void func_0001CCAC(s32 **arg0) {
-    _Z9PSJS_FreePv(arg0);
+    ::PSJS_Free((void*) (arg0));
 }
 #endif
 
