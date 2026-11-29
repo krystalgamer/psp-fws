@@ -224,7 +224,7 @@ class Form:
                 todo += [fp[1].strip()] + ([] if fp[2].strip() in ("", "void") else CM.split_top(fp[2]))
                 continue
             out |= set(CM.param_ok(t, set(SHARED)) or [])
-        return out
+        return out - {"wchar_t", "bool", "char", "short", "int", "long", "float", "double", "void"}
 
     def cast_args(self, args):
         out = []
