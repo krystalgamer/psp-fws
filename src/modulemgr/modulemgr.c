@@ -807,9 +807,34 @@ INCLUDE_ASM("nonmatchings/modulemgr", func_00000614);
 INCLUDE_ASM("nonmatchings/modulemgr", func_000051E4);
 #endif
 
-#if FW_VERSION >= 350
+#if FW_VERSION >= 350 && FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/modulemgr", func_0000631C);
+#endif
 
+#if FW_VERSION == 352
+s32 func_0000631C(void *arg0) {
+    s32 temp_v0;
+    u32 temp_s1;
+    u32 var_s0;
+
+    temp_v0 = M2C_FIELD(arg0, s32 *, 0x44);
+    if (temp_v0 != 0) {
+        var_s0 = M2C_FIELD(arg0, u32 *, 0x40);
+        temp_s1 = var_s0 + temp_v0;
+        if (var_s0 < temp_s1) {
+            do {
+                if (M2C_FIELD(var_s0, s16 *, 6) >= 0) {
+                    sceKernelReleaseLibrary((void *) var_s0);
+                }
+                var_s0 += M2C_FIELD(var_s0, u8 *, 8) * 4;
+            } while (var_s0 < temp_s1);
+        }
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/modulemgr", func_00006390);
 #endif
 
