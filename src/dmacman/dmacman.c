@@ -827,11 +827,7 @@ s32 sceKernelDmaOpFreeLink(SceDmaOp *op)
 }
 #endif
 
-#if (FW_VERSION >= 150 && FW_VERSION < 201) || FW_VERSION >= 250
-INCLUDE_ASM("nonmatchings/dmacman", sceKernelDmaOpFreeLink);
-#endif
-
-#if FW_VERSION == 201
+#if FW_VERSION >= 152 && FW_VERSION < 250
 s32 sceKernelDmaOpFreeLink(SceDmaOp *op) {
     s32 var_v1;
 
@@ -844,6 +840,10 @@ s32 sceKernelDmaOpFreeLink(SceDmaOp *op) {
     }
     return var_v1;
 }
+#endif
+
+#if FW_VERSION == 150 || FW_VERSION >= 250
+INCLUDE_ASM("nonmatchings/dmacman", sceKernelDmaOpFreeLink);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
