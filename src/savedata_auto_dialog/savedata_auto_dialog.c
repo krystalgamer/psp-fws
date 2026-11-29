@@ -220,7 +220,9 @@ void func_00000340(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000340);
+void func_00000340(void) {
+    D_000214A9 = 1;
+}
 #endif
 
 #if FW_VERSION == 100

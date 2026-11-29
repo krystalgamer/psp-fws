@@ -380,6 +380,7 @@ extern s32 D_00020A20;
 extern u8 D_00020A24;
 extern u8 D_00020A25;
 extern s32 D_00020A2C;
+extern s8 D_000214A9;
 extern s32 D_00047D24;
 extern M2C_UNK D_00047D34;
 extern struct D_00047E40_s D_00047E40;
