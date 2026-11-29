@@ -1191,17 +1191,17 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000DF40);
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000D48C);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000D674);
-#endif
-
-#if FW_VERSION >= 250 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 282
 void func_0000D674(paf::View *view, paf::PhWidget *widget, s32 idx) {
     widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (idx << 16) | 1);
     widget->SetTexture(view->GetTexture("tex_broken_data"), idx << 16);
     widget->SetTexture(view->GetTexture("tex_broken_data_f"), (idx << 16) | 7);
     widget->SetTexture(view->GetTexture("tex_broken_data_s"), (idx << 16) | 0xE);
 }
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000D674);
 #endif
 
 #if FW_VERSION == 100
