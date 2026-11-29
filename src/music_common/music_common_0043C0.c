@@ -145,7 +145,7 @@ void func_000045FC(void *arg0) {
     func_00005D08((s32) arg0);
     func_0000640C((s32) arg0);
     M2C_FIELD(arg0, s8 *, 0xAF) = 0;
-    _ZN14Class_0001EF20D1Ev(arg0 + 0x90);
+    ((Class_0001EF20 *) (arg0 + 0x90))->Class_0001EF20::~Class_0001EF20();
 }
 
 void func_00005524(void *arg0) {
@@ -154,7 +154,7 @@ void func_00005524(void *arg0) {
     func_00005D08((s32) arg0);
     func_0000640C((s32) arg0);
     M2C_FIELD(arg0, s8 *, 0xAF) = 0;
-    _ZN14Class_0001EF20D1Ev(arg0 + 0x90);
+    ((Class_0001EF20 *) (arg0 + 0x90))->Class_0001EF20::~Class_0001EF20();
 }
 
 void func_00005574(void *arg0) {
@@ -163,7 +163,7 @@ void func_00005574(void *arg0) {
     func_00005D08((s32) arg0);
     func_0000640C((s32) arg0);
     M2C_FIELD(arg0, s8 *, 0xAF) = 0;
-    _ZN14Class_0001EF20D1Ev(arg0 + 0x90);
+    ((Class_0001EF20 *) (arg0 + 0x90))->Class_0001EF20::~Class_0001EF20();
     operator delete((void *) (arg0));
 }
 

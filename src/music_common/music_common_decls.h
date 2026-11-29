@@ -634,13 +634,11 @@ extern s32 D_00025320;
 extern s32 D_00025B94;
 
 void _ZN14Class_0001EF20D0Ev(struct Unk_func_0000471C_0 *arg0);
-void _ZN14Class_0001EF20D1Ev(struct Unk_func_000046F4_0 *arg0);
 void _ZN14Class_0001EF20D2Ev(struct Unk_func_000046CC_0 *arg0);
 void _ZN14Class_0001F298D0Ev(M2C_UNK **arg0);
 void _ZN14Class_0001F298D1Ev(M2C_UNK **arg0);
 void _ZN14Class_0001F298D2Ev(M2C_UNK **arg0);
 void _ZN14Class_0001F2A8D0Ev(M2C_UNK **arg0);
-M2C_UNK _ZN14Class_0001F2A8D1Ev(s32);
 void _ZN14Class_0001F2A8D2Ev(M2C_UNK **arg0);
 void _ZN14Class_0001F2C8D0Ev(M2C_UNK **arg0);
 void _ZN14Class_0001F2C8D2Ev(M2C_UNK **arg0);
