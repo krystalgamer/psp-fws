@@ -508,7 +508,7 @@ void sceKernelAllocHeapMemory(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 250
 SceSysmemMemoryPartition *MpidToCB(s32 mpid) {
     SceSysmemUidCB *uid;
     SceSysmemMemoryPartition *part;
@@ -639,9 +639,7 @@ s32 func_0000165C(void) {
 
 #if FW_VERSION >= 250
 INCLUDE_RODATA("nonmatchings/sysmem", D_0000F3C0);
-#endif
 
-#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/sysmem", MpidToCB);
 #endif
 
@@ -1268,7 +1266,7 @@ INCLUDE_ASM("nonmatchings/sysmem", func_000035F4);
 
 #if FW_VERSION >= 201
 void func_0000373C(void) {
-    sceKernelCreateUIDtype((s32) "SceSysMemMemoryBlock", 0xC, (s32) &D_0000F3F0, 0, (s32) &D_0000F8C0);
+    sceKernelCreateUIDtype((s32) "SceSysMemMemoryBlock", 0xC, (s32) &D_0000F3F0, 0, (s32) &g_MemBlockType);
 }
 #endif
 
@@ -1320,9 +1318,7 @@ s32 _FreePartitionMemory(void *addr) {
 }
 #else
 INCLUDE_ASM("nonmatchings/sysmem", _FreePartitionMemory);
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 sceKernelFreePartitionMemory(SceUID id) {
     SceSysmemUidCB *uid;
     s32 oldIntr = suspendIntr();
@@ -1335,7 +1331,9 @@ s32 sceKernelFreePartitionMemory(SceUID id) {
     resumeIntr(oldIntr);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelFreePartitionMemory);
 #endif
 
@@ -1425,9 +1423,7 @@ u32 sceKernelGetBlockHeadAddr(SceUID id) {
     setK1(oldK1);
     return addr;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#else
 u32 sceKernelGetBlockHeadAddr(SceUID id) {
     SceSysmemUidCB *uid;
     u32 addr;
@@ -1440,10 +1436,6 @@ u32 sceKernelGetBlockHeadAddr(SceUID id) {
     resumeIntr(oldIntr);
     return addr;
 }
-#endif
-
-#if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/sysmem", sceKernelGetBlockHeadAddr);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -1518,7 +1510,6 @@ INCLUDE_ASM("nonmatchings/sysmem", func_00003EE0);
 INCLUDE_ASM("nonmatchings/sysmem", func_00003F68);
 #endif
 
-#if FW_VERSION < 201
 s32 func_00004350(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
     SceSysmemMemoryBlock *blk;
     sceKernelCallUIDObjCommonFunction(uid, uidWithFunc, funcId, ap);
@@ -1528,9 +1519,8 @@ s32 func_00004350(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, 
     blk->part = NULL;
     return uid->uid;
 }
-#else
-INCLUDE_ASM("nonmatchings/sysmem", func_00004350);
 
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/sysmem", func_00004398);
 #endif
 
