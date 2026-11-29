@@ -54,6 +54,10 @@ OPS = {"_Znwj": "operator new", "_Znaj": "operator new[]", "_ZdlPv": "operator d
 from collections import Counter  # noqa: E402
 RAW_WHY = Counter()
 ENCL_EXT, ENCL_USED, EXT_PROTO = {}, set(), {}
+BYREF = re.compile(r"^(?:\([^()]*\) )?&sp\w*$")
+RETBYVALUE = ("/* a class returned by value (hidden pointer) whose real type is not known yet: non-POD, so\n"
+              "   it is returned in memory; `new (&local) RetByValue(f())` constructs it in place */\n"
+              "struct RetByValue {\n    int w;\n    RetByValue(const RetByValue &);\n};")
 ENCL = {}  # parameter names of the function being rewritten: register index -> name
 STATICS = set()
 PLACEMENT = "inline void *operator new(unsigned int, void *p) { return p; }  /* no throw(): no NULL check */"
@@ -266,6 +270,11 @@ class Form:
             ca = self.cast_args(args[1:])
             return None if ca is None else f"new ((void *) ({args[0]})) {self.qual}({', '.join(ca)})"
         if self.kind == "global":
+            if len(args) < n and not any(t.strip() in ("float", "double") for t in self.params) \
+                    and all(j in ENCL for j in range(len(args), n)):
+                L = len(args)  # dropped pass-through arguments: the caller's a<L>..
+                args = list(args) + [ENCL[j] for j in range(L, n)]
+                ENCL_USED.update(j for j in range(L, n) if j in ENCL_EXT)
             if len(args) != n:
                 self.last_why = "arity"
                 return None
@@ -277,6 +286,27 @@ class Form:
                 return e if statement else None
             return f"(({self.cret}) {e})"
         byval_float = any(t.strip() in ("float", "double") for t in self.params)
+        k = 2 if self.kind == "method" else 1
+        if statement and self.kind in ("ns", "global", "method") and len(args) == n + k and BYREF.match(args[0]) \
+                and self.dret in ("M2C_UNK", "s32", "int", "void", "void *", "RetByValue"):
+            # one argument too many, the address of a local first: the callee returns a class by value
+            # through a hidden pointer (a0; `this` follows). The real class is unknown: RetByValue is
+            # non-POD (returned in memory), the copy is elided into the local.
+            ca = self.cast_args(args[k:])
+            if ca is None:
+                return None
+            if self.kind == "method":
+                inner = f"(({self.qual} *) ({args[1]}))->{self.qual}::{self.meth}({', '.join(ca)})"
+                self.member = True
+            elif self.kind == "global":
+                inner = f"::{self.meth}({', '.join(ca)})"
+            else:
+                inner = f"{self.qual}::{self.meth}({', '.join(ca)})"
+            self.byval, self.dret = True, "RetByValue"
+            return f"new ((void *) ({args[0]})) RetByValue({inner})"
+        if getattr(self, "byval", False):
+            self.last_why = "returns a class by value"
+            return None
         static_ok = self.kind == "ns" or getattr(self, "decl_static", None) or self.name in STATICS
         if static_ok and len(args) < n and not byval_float and all(j in ENCL for j in range(len(args), n)):
             L = len(args)  # a static/namespace function: the dropped ones are the caller's a<L>..
@@ -454,7 +484,7 @@ def main():
                 why = "doesn't compile/mismatch" if m[1] in skip else (
                     "no form" if not fm else fm.why or getattr(fm, "last_why", None) or fm.kind or "?")
                 RAW_WHY[re.sub(r"\d+ args for \d+ params", "arity", why)] += 1
-                if os.environ.get("CC_EX") and why.startswith(os.environ["CC_EX"]):
+                if os.environ.get("CC_EX") and re.sub(r"\d+ args for \d+ params", "arity", why).startswith(os.environ["CC_EX"]):
                     print("   ex:", why, structify._demangle(m[1]), "|", ", ".join(sub)[:80], "| encl", dict(ENCL))
                 if fm is not None:
                     fm.last_why = None
@@ -529,8 +559,10 @@ def main():
             if not getattr(fm, "used", False) or fm.kind == "op":
                 continue
             fwds |= fm.fwd()
-            if fm.kind == "ctor":
+            if fm.kind == "ctor" or getattr(fm, "byval", False):
                 need_place = True
+            if getattr(fm, "byval", False) and "struct RetByValue" not in tshared["paf"]:
+                tshared["paf"] = tshared["paf"].replace("#ifdef __cplusplus\n", "#ifdef __cplusplus\n" + RETBYVALUE + "\n", 1)
             if fm.kind == "global":
                 members.setdefault(("global", ""), []).append(f"{fm.dret} {fm.meth}({', '.join(fm.params)});")
             elif fm.kind == "ns":
