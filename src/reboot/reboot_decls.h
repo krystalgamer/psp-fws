@@ -415,6 +415,9 @@ extern s32 (*D_0001713C)(void);
 extern u32 D_00017140;
 extern s32 D_00017144;
 extern s32 D_00017148;
+#if FW_VERSION == 151
+extern s32 D_00017334;
+#endif
 extern void *D_00017344;
 extern void **D_00017348;
 extern void *D_0001734C;
@@ -502,6 +505,9 @@ s32 func_0000443C(void);
 s32 func_00004444(void);
 s32 func_00004558(void *dst, void *src, s32 cmd);
 void func_00005290(u32 *p, s32 n);
+#if FW_VERSION == 151
+s32 func_00005E10(s32 arg0);
+#endif
 s32 func_00007140(void);
 s32 func_000071F0(void);
 s32 func_000071F8(void);

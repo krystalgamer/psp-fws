@@ -466,9 +466,20 @@ INCLUDE_ASM("nonmatchings/reboot_002D0C", func_00005518);
 INCLUDE_ASM("nonmatchings/reboot_002D0C", func_000059A8);
 
 INCLUDE_ASM("nonmatchings/reboot_002D0C", func_00005BD4);
+#endif
 
+#if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/reboot_002D0C", func_00005E10);
+#endif
 
+#if FW_VERSION == 151
+s32 func_00005E10(s32 arg0) {
+    D_00017334 = arg0;
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/reboot_002D0C", func_00005E20);
 
 INCLUDE_ASM("nonmatchings/reboot_002D0C", func_00005EAC);
