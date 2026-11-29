@@ -467,7 +467,12 @@ s32 func_00000688(s32 arg0, void *arg1) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/threadman", func_000006A8);
+s32 func_000006A8(void) {
+    s32 ok = sceKernelCreateUIDtype("WaitQ", 0x14, D_000153E0, NULL, &g_threadmanInfo.uidWaitQType) == 0;
+
+    thutilsAssert(ok, D_00014948, "initWaitQ", 0x120);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100
