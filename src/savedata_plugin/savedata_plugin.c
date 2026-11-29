@@ -20,11 +20,7 @@ s32 module_start(s32 arg0, s32 *arg1) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin", module_stop);
-#endif
-
-#if FW_VERSION == 100 || (FW_VERSION >= 201 && FW_VERSION < 282)
+#if FW_VERSION < 282
 s32 module_stop(void) {
     func_0001F998();
     return 0;
