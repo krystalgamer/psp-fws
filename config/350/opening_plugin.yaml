@@ -55,7 +55,7 @@ segments:
     subsegments:
       - [0xA0, c, opening_plugin]
       - [0x1AC, c, opening_plugin_main]
-      - [0x20CC, c, opening_plugin_350_libwave]
+      - [0x20CC, c, opening_plugin_libwave]
       - [0x367C, c, opening_plugin_350_tail]
       - [0x3990, c, opening_plugin_crtend]
       - { start: 0x3A04, type: asm, name: sceStub, linker_section: .sceStub.text }
@@ -68,7 +68,7 @@ segments:
       - { start: 0x3D20, type: rodata, name: lib_stub_btm, linker_section: .lib.stub.btm }
       - { start: 0x3D24, type: rodata, name: module_info, linker_section: .rodata.sceModuleInfo }
       - [0x3D58, .rodata, opening_plugin_main]
-      - [0x42A4, .rodata, opening_plugin_350_libwave]
+      - [0x42A4, .rodata, opening_plugin_libwave]
   - name: opening_plugin_seg1
     type: code
     start: 0x103C0
