@@ -8906,11 +8906,7 @@ void func_0000B0E0(void) {
 }
 #endif
 
-#if (FW_VERSION >= 250 && FW_VERSION < 271) || (FW_VERSION >= 301 && FW_VERSION < 310)
-INCLUDE_ASM("nonmatchings/umdman", func_0000B0E0);
-#endif
-
-#if FW_VERSION == 300
+#if FW_VERSION >= 300 && FW_VERSION < 310
 void func_0000B0E0(void) {
     s32 temp_s0;
 
@@ -8925,6 +8921,10 @@ void func_0000B0E0(void) {
     sceKernelUnregisterSysEventHandler(&D_00010B80);
     sceKernelDisableIntr(6);
 }
+#endif
+
+#if FW_VERSION >= 250 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/umdman", func_0000B0E0);
 #endif
 
 #if FW_VERSION == 201
