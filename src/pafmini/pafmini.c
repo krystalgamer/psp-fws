@@ -2094,7 +2094,16 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000A528);
 INCLUDE_ASM("nonmatchings/pafmini", func_0000A634);
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
+#if FW_VERSION == 201
+void func_0000A6D0(struct Unk_func_0000A6D0_0 *arg0) {
+    if (M2C_FIELD(arg0, s32 *, 0x1E8) == 0) {
+        func_00011C1C(M2C_FIELD(arg0, s32 *, 0x64));
+        M2C_FIELD(arg0, s32 *, 0x64) = 0;
+    }
+}
+#endif
+
+#if FW_VERSION == 250
 INCLUDE_ASM("nonmatchings/pafmini", func_0000A6D0);
 #endif
 
