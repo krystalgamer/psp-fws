@@ -540,9 +540,11 @@ def main():
             p.write_text(t)
 
     nots = 0
+    # a module that is C++ already: its remaining C units are C on purpose (separate library TUs)
+    already = any(MARK in f.read_text() for f in files)
     for f in files:
         t = f.read_text()
-        if MARK not in t:
+        if MARK not in t and not already:
             # only C written for cc1: a unit that is already C++ may use `!` on purpose (xori form)
             t, n = rewrite_not(MARK + "\n" + t)
             nots += n
