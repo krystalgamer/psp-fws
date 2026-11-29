@@ -681,7 +681,6 @@
   "_ZN20Class_00092EE8_b2_b2D1Ev": "void _ZN20Class_00092EE8_b2_b2D1Ev(M2C_UNK **arg0);",
   "_ZN20Class_00092EE8_b2_b2D2Ev": "void _ZN20Class_00092EE8_b2_b2D2Ev(M2C_UNK **arg0);",
   "_ZN3paf8PhWidgetD2Ev": "M2C_UNK _ZN3paf8PhWidgetD2Ev();",
-  "_ZN3paf9PhSRender8SetStyleEif": "M2C_UNK _ZN3paf9PhSRender8SetStyleEif(s32);",
   "func_00000000": "M2C_UNK func_00000000();",
   "func_00000168": "void func_00000168(s32 arg0);",
   "func_0000050C": "void func_0000050C(void);",
@@ -1819,7 +1818,7 @@
   "func_0006B38C": "void func_0006B38C(void *arg0);",
   "func_0006B3C0": "void func_0006B3C0(void *arg0, s32 arg1);",
   "func_0006B3E8": "void func_0006B3E8(s32 arg0, s32 arg1, s32 arg2);",
-  "func_0006B404": "void func_0006B404(s32 arg0);",
+  "func_0006B404": "void func_0006B404(s32 arg0, s32 arg1, float farg0);",
   "func_0006B420": "void func_0006B420(s32 arg0, s32 arg1, s32 arg2);",
   "func_0006B4E0": "s32 func_0006B4E0(struct Unk_func_0006B4E0_0 *arg0);",
   "func_0006B514": "s32 func_0006B514(struct Unk_func_0006B514_0 *arg0);",
@@ -2840,7 +2839,7 @@
   "vsh_D8D84529": "M2C_UNK vsh_D8D84529();"
  },
  "types": {
-  "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int Infobar_Close(bool);\n    int ShowButtonNavigation_Back(bool);\n    int ShowButtonNavigation_Enter(bool);\n}\n}\nnamespace paf {\nclass PhHandler {\npublic:\n    int KillTimerCB(int);\n    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);\n};\n}\nextern \"C++\" {\nnamespace vsh {\n    int BusyIcon_Dec();\n    int Infobar_IsOpened();\n}\n}\nnamespace vsh {\nclass MessageDialog {\npublic:\n    int HideDelete();\n};\n}\nnamespace vsh {\nclass FixedAlloc {\npublic:\n    int Lock(char const*);\n    int Unlock(char const*);\n    static int Instance();\n};\n}\nclass vec4;\nnamespace paf {\nclass PhSRender {\npublic:\n    int GetStyle(int, bool&) const;\n    int GetStyle(int, int&) const;\n    int GetStyle(int, vec4&) const;\n    int SetStyle(int, int);\n    int SetStyle(int, vec4 const&);\n    int GetStyle(int, float&) const;\n};\n}\nextern \"C++\" {\nnamespace vsh {\n    RetByValue SetButtonNavigationString_Enter(wchar_t const*);\n}\n}\n#endif",
+  "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int Infobar_Close(bool);\n    int ShowButtonNavigation_Back(bool);\n    int ShowButtonNavigation_Enter(bool);\n}\n}\nnamespace paf {\nclass PhHandler {\npublic:\n    int KillTimerCB(int);\n    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);\n};\n}\nextern \"C++\" {\nnamespace vsh {\n    int BusyIcon_Dec();\n    int Infobar_IsOpened();\n}\n}\nnamespace vsh {\nclass MessageDialog {\npublic:\n    int HideDelete();\n};\n}\nnamespace vsh {\nclass FixedAlloc {\npublic:\n    int Lock(char const*);\n    int Unlock(char const*);\n    static int Instance();\n};\n}\nclass vec4;\nnamespace paf {\nclass PhSRender {\npublic:\n    int GetStyle(int, bool&) const;\n    int GetStyle(int, int&) const;\n    int GetStyle(int, vec4&) const;\n    int SetStyle(int, int);\n    int SetStyle(int, vec4 const&);\n    int GetStyle(int, float&) const;\n    int SetStyle(int, float);\n};\n}\nextern \"C++\" {\nnamespace vsh {\n    RetByValue SetButtonNavigationString_Enter(wchar_t const*);\n}\n}\n#endif",
   "Class_00091A50": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00091A50 is data (vptr = label - 8 + 8) */\nclass Class_00091A50 : public Class_000A04F0 {\npublic:\n    virtual ~Class_00091A50();\n};\n#endif",
   "Class_00091A50_b2": "#ifdef __cplusplus\n/* vtable _ZTV17Class_00091A50_b2 is data (vptr = label - 8 + 8) */\nclass Class_00091A50_b2 : public Class_00092948 {\npublic:\n    Class_00091A50_b2();\n    virtual ~Class_00091A50_b2();\n};\n#endif",
   "Class_00092948": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00092948 is data (vptr = label - 8 + 8) */\nclass Class_00092948 {\npublic:\n    Class_00092948();\n    virtual ~Class_00092948();\n};\n#endif",
