@@ -29,6 +29,7 @@ extern s32 D_00002F90;
 extern s32 D_00002F94;
 extern s32 D_00003F84;
 extern s32 D_00003FC0;
+extern struct D_0000404C_s D_00003FCC;
 extern s32 D_00003FD4;
 extern s32 D_00003FEC;
 extern M2C_UNK D_0000400C;
