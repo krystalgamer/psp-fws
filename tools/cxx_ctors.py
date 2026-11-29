@@ -103,6 +103,18 @@ def ctor_body(text, label, structs):
     return params, sig, re.sub(r"\barg0\b", "this", body), base, fields, bargs
 
 
+def split_args(args):
+    parts, depth, cur = [], 0, ""
+    for ch in args:
+        if ch == "," and depth == 0:
+            parts.append(cur.strip())
+            cur = ""
+            continue
+        depth += (ch == "(") - (ch == ")")
+        cur += ch
+    return parts + [cur.strip()] if cur.strip() or parts else []
+
+
 def base_call_args(mangled, args):
     """Arguments of a base ctor call cast to its demangled parameter types (the overload)."""
     d = subprocess.run(["c++filt", mangled], capture_output=True, text=True).stdout.strip()
@@ -203,7 +215,7 @@ def main():
     for t in types.values():
         for m in re.finditer(r"struct (\w+) \{\n(.*?)\n\};", t, re.S):
             structs[m[1]] = CC.struct_fields(m[2])
-    reasons, plans, base_renames, pending = Counter(), [], [], set()
+    reasons, plans, base_renames, pending, fallback = Counter(), [], [], set(), {}
     for v in vers:
         n = CC.fwnum(v)
         comp = {f: [(k, e) for k, e in enumerate(es) if n in e.vers and e.kind in ("asm", "cfunc")] for f, es in ents.items()}
@@ -278,6 +290,17 @@ def main():
                     # base ctor with arguments: `: Base(args)`, the base's ctor must have that name already
                     if b.startswith("func_"):
                         pending.add(id(g))  # fine if the base's own pair is converted in this run
+                        bg = pair_by_c2.get(b)
+                        if bg and "::" not in base and base in vptr_of and bg["vptr"] == vptr_of[base] \
+                                and not any(x.startswith("_Z") for _, x in bg["funcs"]):
+                            # or else named from the base's declared ctor with that many parameters
+                            nargs = len(split_args(nt[5]))
+                            decl = [m_[1] for m_ in re.finditer(rf"^    {base}\((.+)\);$", types[declared[base][0]], re.M)
+                                    if len(m_[1].split(",")) == nargs]
+                            bp = decl[0] if len(decl) == 1 else ", ".join(f"s32 arg{i + 1}" for i in range(nargs)) \
+                                if not decl else None
+                            if bp and mangle_params(bp) is not None:
+                                fallback[id(g)] = (v, base, bg, bp)
                     elif not b.startswith(f"_ZN{CC.mangle_cls(base)}C2E") or b.endswith("C2Ev"):
                         reasons["base ctor with arguments not named"] += 1
                         continue
@@ -305,12 +328,24 @@ def main():
         base_renames = [b for b in base_renames if (b[0], b[2]["funcs"][0][1]) not in clash]
     while True:
         own_c2 = {(p[0], p[2]["funcs"][0][1]): p[1] for p in plans}
-        keep_p = [p for p in plans if id(p[2]) not in pending or own_c2.get((p[0], p[4][3])) == declared[p[1]][1]]
+        keep_p = [p for p in plans if id(p[2]) not in pending or own_c2.get((p[0], p[4][3])) == declared[p[1]][1]
+                  or id(p[2]) in fallback]
         if len(keep_p) == len(plans):
             break
         reasons["base ctor with arguments not named"] += len(plans) - len(keep_p)
         plans = keep_p
     base_renames = [b for b in base_renames if any(p[0] == b[0] for p in plans)]
+    own_c2 = {(p[0], p[2]["funcs"][0][1]) for p in plans}
+    sig_renames = {}
+    for p in plans:
+        fb = fallback.get(id(p[2]))
+        if fb and (p[0], p[4][3]) not in own_c2:
+            sig_renames[(fb[0], fb[2]["funcs"][0][0])] = fb
+    ev = {(b[0], b[2]["funcs"][0][0]) for b in base_renames}
+    if set(sig_renames) & ev:  # one base pair, called with and without arguments: leave it
+        bad = {sig_renames[k][2]["funcs"][0][1] for k in set(sig_renames) & ev}
+        plans = [p for p in plans if not (id(p[2]) in fallback and p[4][3] in bad)]
+        sig_renames = {k: x for k, x in sig_renames.items() if k not in ev}
     print(f"{mod}: {len(plans)} ctor pairs to convert; " + ", ".join(f"{k} {c}" for k, c in sorted(reasons.items())))
     if a.v:
         for v, cls, g, _, nt in plans:
@@ -346,6 +381,10 @@ def main():
         rename_cfg(v, bg["funcs"], ctor_names(base))
         k, _ = declared[base]
         types[k] = declare_ctor(types[k], base)
+    for v, base, bg, bp in sig_renames.values():
+        rename_cfg(v, bg["funcs"], ctor_names(base, mangle_params(bp)))
+        k, _ = declared[base]
+        types[k] = declare_ctor(types[k], base, bp)
     for v, cls, g, (f, _), nt in plans:
         n = CC.fwnum(v)
         es = ents[f]
