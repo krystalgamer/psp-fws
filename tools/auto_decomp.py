@@ -204,7 +204,7 @@ class Module:
             d = {}
             for k, v in self.store.get(kind, {}).items():
                 if k in self.orig[kind]:
-                    d[k] = v
+                    d[k] = self._merge_entry(self.orig[kind][k], v, re.search(rf"\b{re.escape(k)}\b", refs))
                 elif kind == "funcs" and k in self.ctx_only and not re.search(rf"\b{re.escape(k)}\b", refs):
                     continue
                 elif v.lstrip().startswith("#"):
@@ -213,6 +213,28 @@ class Module:
                     d[k] = f"#if FW_VERSION == {FB.fwnum(self.ver)}\n{v}\n#endif"
             out[kind] = d
         return out
+
+    def _merge_entry(self, orig, new, used):
+        """An entry that was there before this run keeps its text for every other version: a
+        hand-written (unguarded) one wins; a guarded one (`#if FW_VERSION ...` for other versions)
+        that this version's drafts use (`used`) or redeclare gets this version added to its
+        condition (same text) or a block of its own."""
+        if not orig.lstrip().startswith("#") or (orig == new and not used):
+            return orig
+        me = FB.fwnum(self.ver)
+        m = re.fullmatch(r"\s*#if ([^\n]+)\n(.*)\n#endif\s*", orig, re.S)
+        if not m or "#" in m[2]:
+            return orig if orig == new else f"{orig}\n#if FW_VERSION == {me}\n{new}\n#endif"
+        expr = m[1].replace("&&", " and ").replace("||", " or ").replace("FW_VERSION", str(me))
+        expr = re.sub(r"!(?!=)", " not ", expr)
+        try:
+            if re.fullmatch(r"[\d\s()<>=!andortn]+", expr) and eval(expr):
+                return orig
+        except SyntaxError:
+            pass
+        if orig == new or same_decl(m[2], new):
+            return f"#if {m[1]} || FW_VERSION == {me}\n{m[2]}\n#endif"
+        return f"{orig}\n#if FW_VERSION == {me}\n{new}\n#endif"
 
     def _cpp_views(self):
         """Preprocessed text of every source file for every other version sharing it."""
