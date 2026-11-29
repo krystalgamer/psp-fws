@@ -79,9 +79,6 @@ INCLUDE_RODATA("nonmatchings/np9660", D_00004A80);
 
 INCLUDE_ASM("nonmatchings/np9660", module_start);
 
-#if FW_VERSION >= 351
-INCLUDE_ASM("nonmatchings/np9660", module_reboot_before);
-#else
 s32 module_reboot_before(void) {
     func_00000D68();
     sceIoDelDrv(&D_00004A60);
@@ -92,7 +89,6 @@ s32 module_reboot_before(void) {
     }
     return 0;
 }
-#endif
 
 s32 sceUmdManIsDvdDrive(void) {
     return 0;
@@ -390,9 +386,6 @@ s32 func_00002474(void) {
 
 INCLUDE_ASM("nonmatchings/np9660", func_00002480);
 
-#if FW_VERSION >= 351
-INCLUDE_ASM("nonmatchings/np9660", func_00002528);
-#else
 s32 func_00002528(void) {
     s32 var_v1;
 
@@ -404,7 +397,6 @@ s32 func_00002528(void) {
     D_00004D1C = 0;
     return var_v1;
 }
-#endif
 
 s32 func_00002578(void) {
     return 0;
