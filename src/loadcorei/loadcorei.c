@@ -400,11 +400,38 @@ INCLUDE_ASM("nonmatchings/loadcorei", func_00005F64);
 
 INCLUDE_ASM("nonmatchings/loadcorei", func_00005F98);
 
-INCLUDE_ASM("nonmatchings/loadcorei", func_00006118);
+s32 func_00006118(s32 arg0) {
+    void *sp0;
+    s32 var_v1;
 
-INCLUDE_ASM("nonmatchings/loadcorei", func_00006154);
+    var_v1 = 0;
+    if (func_00005F98(arg0, 0, &sp0, 0, 0, 0) >= 0) {
+        var_v1 = sp0;
+    }
+    return var_v1;
+}
 
-INCLUDE_ASM("nonmatchings/loadcorei", func_00006190);
+s32 func_00006154(s32 arg0) {
+    void *sp0;
+    s32 var_v1;
+
+    var_v1 = 0;
+    if (func_00005F98(arg0, 0, 0, &sp0, 0, 0) >= 0) {
+        var_v1 = sp0;
+    }
+    return var_v1;
+}
+
+s32 func_00006190(s32 arg0) {
+    void *sp0;
+    s32 var_v1;
+
+    var_v1 = 0;
+    if (func_00005F98(arg0, 0, 0, 0, 0, &sp0) >= 0) {
+        var_v1 = sp0;
+    }
+    return var_v1;
+}
 
 INCLUDE_ASM("nonmatchings/loadcorei", func_000061CC);
 
