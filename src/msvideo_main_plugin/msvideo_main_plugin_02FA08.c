@@ -162,7 +162,7 @@ void _ZN14Class_000B2040D1Ev(s32 **arg0) {
 #endif
 
 #if FW_VERSION == 352
-void _ZN14Class_000B2040D1Ev(M2C_UNK **arg0) {
+void _ZN14Class_000B2040D1Ev(s32 **arg0) {
     *arg0 = &D_000B2188;
     ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x01000009);
     ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x0100000A);
@@ -201,7 +201,7 @@ void _ZN14Class_000B2040D0Ev(s32 **arg0) {
 #endif
 
 #if FW_VERSION == 352
-void _ZN14Class_000B2040D0Ev(M2C_UNK **arg0) {
+void _ZN14Class_000B2040D0Ev(s32 **arg0) {
     *arg0 = &D_000B2188;
     ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x01000009);
     ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::KillTimerCB(0x0100000A);
@@ -832,7 +832,7 @@ s32 func_00037628(void) {
 #endif
 
 #if FW_VERSION == 352
-void func_000358C8(M2C_UNK **arg0) {
+void func_000358C8(s32 **arg0) {
     *arg0 = &D_000B24C0;
     operator delete((void *) ((s32) arg0));
 }
@@ -3092,7 +3092,7 @@ void func_00041860(s32 **arg0) {
     operator delete((void *) ((s32) arg0));
 }
 #else
-void func_00041860(M2C_UNK **arg0) {
+void func_00041860(s32 **arg0) {
     *arg0 = &D_000B2F00;
     func_00041904((s32) arg0);
     operator delete((void *) ((s32) arg0));
@@ -3237,7 +3237,7 @@ void func_00042578(s32 **arg0) {
     operator delete((void *) ((s32) arg0));
 }
 #else
-void func_00042578(M2C_UNK **arg0) {
+void func_00042578(s32 **arg0) {
     *arg0 = &D_000B2F30;
     func_0004276C((Unk_func_0004276C_0*) arg0);
     operator delete((void *) ((s32) arg0));

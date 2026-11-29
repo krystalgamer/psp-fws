@@ -23,7 +23,7 @@ void func_000749D4(s32 **arg0) {
     operator delete((void *) ((s32) arg0));
 }
 #else
-void func_000749D4(M2C_UNK **arg0) {
+void func_000749D4(s32 **arg0) {
     *arg0 = &D_000B48E0;
     func_00075144();
     *arg0 = &D_000AF3E8;

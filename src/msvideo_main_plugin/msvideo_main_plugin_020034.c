@@ -148,7 +148,7 @@ void func_00020E40(s32 **arg0) {
     operator delete((void *) ((s32) arg0));
 }
 #else
-void func_00020E40(M2C_UNK **arg0) {
+void func_00020E40(s32 **arg0) {
     *arg0 = &D_000B0700;
     D_000B6140 = 0;
     _ZN14Class_000AE948D2Ev((s32) arg0);
@@ -279,7 +279,7 @@ void func_00021A58(s32 **arg0) {
     operator delete((void *) ((s32) arg0));
 }
 #else
-void func_00021A58(M2C_UNK **arg0) {
+void func_00021A58(s32 **arg0) {
     *arg0 = &D_000B0700;
     _ZN14Class_000AE948D2Ev((s32) arg0);
     operator delete((void *) ((s32) arg0));
@@ -487,7 +487,7 @@ void func_00023FF4(s32 **arg0) {
     operator delete((void *) ((s32) arg0));
 }
 #else
-void func_00023FF4(M2C_UNK **arg0) {
+void func_00023FF4(s32 **arg0) {
     *arg0 = &D_000B0700;
     D_000B61E4 = 0;
     _ZN14Class_000AE948D2Ev((s32) arg0);

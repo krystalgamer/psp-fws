@@ -480,7 +480,7 @@ void func_0000FC48(s32 **arg0) {
 #endif
 
 #if FW_VERSION == 352
-void func_0000FC48(M2C_UNK **arg0) {
+void func_0000FC48(s32 **arg0) {
     *arg0 = &D_000AF3E8;
     operator delete((void *) ((s32) arg0));
 }

@@ -41,7 +41,7 @@ void func_0002846C(s32 **arg0) {
     operator delete((void *) ((s32) arg0));
 }
 #else
-void func_0002846C(M2C_UNK **arg0) {
+void func_0002846C(s32 **arg0) {
     *arg0 = &D_000B0700;
     D_000B61F0 = 0;
     _ZN14Class_000AE948D2Ev((s32) arg0);
@@ -243,7 +243,7 @@ void func_0002915C(s32 **arg0) {
     operator delete((void *) ((s32) arg0));
 }
 #else
-void func_0002915C(M2C_UNK **arg0) {
+void func_0002915C(s32 **arg0) {
     *arg0 = &D_000B1378;
     D_000B61F8 = 0;
     _ZN14Class_000AE948D2Ev((s32) arg0);
@@ -367,7 +367,7 @@ void func_00029778(s32 **arg0) {
     operator delete((void *) ((s32) arg0));
 }
 #else
-void func_00029778(M2C_UNK **arg0) {
+void func_00029778(s32 **arg0) {
     *arg0 = &D_000B13E0;
     D_000B61FC = NULL;
     _ZN14Class_000AE948D2Ev((s32) arg0);
@@ -526,7 +526,7 @@ void func_0002A3E0(s32 **arg0) {
     operator delete((void *) ((s32) arg0));
 }
 #else
-void func_0002A3E0(M2C_UNK **arg0) {
+void func_0002A3E0(s32 **arg0) {
     *arg0 = &D_000B1520;
     D_000B6200 = 0;
     _ZN14Class_000AE948D2Ev((s32) arg0);
@@ -634,7 +634,7 @@ void func_0002ABE4(s32 **arg0) {
     operator delete((void *) ((s32) arg0));
 }
 #else
-void func_0002ABE4(M2C_UNK **arg0) {
+void func_0002ABE4(s32 **arg0) {
     *arg0 = &D_000B1600;
     D_000B6208 = 0;
     operator delete((void *) ((s32) arg0));
@@ -1145,7 +1145,7 @@ void func_0002C290(s32 **arg0) {
     operator delete((void *) ((s32) arg0));
 }
 #else
-void func_0002C290(M2C_UNK **arg0) {
+void func_0002C290(s32 **arg0) {
     *arg0 = &D_000B16C0;
     operator delete((void *) ((s32) arg0));
 }
