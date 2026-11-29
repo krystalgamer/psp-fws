@@ -2011,8 +2011,20 @@ s32 sceKernelSetUmdData(u8 *arg0) {
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelSetUmdData);
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 300
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/sysmem", func_000058DC);
+#endif
+
+#if FW_VERSION == 282
+s32 func_000058DC(u8 *arg0) {
+    u8 *temp_a0;
+
+    strncpy(&D_00010260, arg0, 0xAU);
+    temp_a0 = &D_00010260 - 0x18;
+    M2C_FIELD(temp_a0, s8 *, 0x22) = 0;
+    M2C_FIELD(temp_a0, s32 *, 4) = (s32) (M2C_FIELD(temp_a0, s32 *, 4) | 2);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 201
@@ -4675,8 +4687,14 @@ INCLUDE_ASM("nonmatchings/sysmem", sceKernelGetMEeDramSaveSize);
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelGetAWeDramSaveSize);
 #endif
 
-#if FW_VERSION >= 280 && FW_VERSION < 352
+#if (FW_VERSION >= 280 && FW_VERSION < 282) || (FW_VERSION >= 300 && FW_VERSION < 352)
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelDevkitVersion);
+#endif
+
+#if FW_VERSION == 282
+s32 sceKernelDevkitVersion(void) {
+    return 0x02080210;
+}
 #endif
 
 #if FW_VERSION == 352
