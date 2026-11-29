@@ -3,7 +3,7 @@
 /* SDK gmo_callback.o (cc1 1.6.1), after psp-compiler-ground decomp_src/umdt/graphics_model/gmo_callback.c */
 #include "common.h"
 
-#if FW_VERSION == 270 || FW_VERSION == 271 || FW_VERSION == 280
+#if FW_VERSION >= 270 && FW_VERSION < 282
 /* SDK gmo_model library: devkit 0.6.0's src/gmo_model/gmo_callback.c, preprocessed (macros expanded) */
 #include "paf_gmo_private.h"
 #define g_alloc_memory D_001A4D24
@@ -29,15 +29,11 @@ void func_0015A494( void *addr );
 SceGimPicture *func_00151E6C( const char *filename );
 void func_00151EA8( const char *filename, SceGimPicture *picture );
 
-
-
-
-
-
-
 INCLUDE_ASM("nonmatchings/paf_lib3_gmo_callback", func_00151D28);
 
 INCLUDE_ASM("nonmatchings/paf_lib3_gmo_callback", func_00151D6C);
+
+INCLUDE_ASM("nonmatchings/paf_lib3_gmo_callback", sceGmoModelSetPictureManager);
 
 INCLUDE_ASM("nonmatchings/paf_lib3_gmo_callback", func_00151DB4);
 

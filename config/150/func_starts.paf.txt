@@ -764,3 +764,4 @@ func_0010CC44 = 0x0010CC44; // type:func
 func_0010CC80 = 0x0010CC80; // type:func
 func_0010CE7C = 0x0010CE7C; // type:func
 func_0010F1A0 = 0x0010F1A0; // type:func
+sceGmoModelSetPictureManager = 0x000FB3F0; // type:func

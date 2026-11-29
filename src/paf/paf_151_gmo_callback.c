@@ -33,6 +33,8 @@ INCLUDE_ASM("nonmatchings/paf_151_gmo_callback", func_00151D28);
 
 INCLUDE_ASM("nonmatchings/paf_151_gmo_callback", func_00151D6C);
 
+INCLUDE_ASM("nonmatchings/paf_151_gmo_callback", sceGmoModelSetPictureManager);
+
 INCLUDE_ASM("nonmatchings/paf_151_gmo_callback", func_00151DB4);
 
 INCLUDE_ASM("nonmatchings/paf_151_gmo_callback", func_00151DE8);

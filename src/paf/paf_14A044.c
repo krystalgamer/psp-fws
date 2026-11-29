@@ -1040,6 +1040,8 @@ INCLUDE_ASM("nonmatchings/paf_14A044", func_00151D28);
 
 INCLUDE_ASM("nonmatchings/paf_14A044", func_00151D6C);
 
+INCLUDE_ASM("nonmatchings/paf_14A044", sceGmoModelSetPictureManager);
+
 INCLUDE_ASM("nonmatchings/paf_14A044", func_00151DB4);
 
 INCLUDE_ASM("nonmatchings/paf_14A044", func_00151DE8);
