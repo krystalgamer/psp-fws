@@ -58,6 +58,11 @@ public:
     int GetStyle(int, float&) const;
 };
 }
+extern "C++" {
+namespace vsh {
+    RetByValue SetButtonNavigationString_Enter(wchar_t const*);
+}
+}
 #endif
 
 #ifdef __cplusplus
@@ -6563,7 +6568,6 @@ void _ZN19Class_00097DC8_v271D1Ev(struct Unk_func_00006DFC_0 *arg0);
 s32 _ZN19Class_00097DC8_v271D2Ev(s32);
 M2C_UNK _ZN3paf8PhWidgetD2Ev(void *self);
 M2C_UNK _ZN3paf9PhSRender8SetStyleEif(s32);
-M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);
 M2C_UNK func_00000000(...);
 void func_00000168(s32 arg0);
 void func_0000050C(void);

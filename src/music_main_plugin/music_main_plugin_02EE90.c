@@ -1116,7 +1116,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_0003D110);
 #if FW_VERSION >= 300 && FW_VERSION < 310
 void func_0003D280(s32 arg0, s32 arg1) {
     void *sp0;
-    _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, M2C_FIELD(((M2C_FIELD((arg1 + arg0), u8 *, 0x34) * 4) + arg0), s32 *, 0xA8));
+    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (M2C_FIELD(((M2C_FIELD((arg1 + arg0), u8 *, 0x34) * 4) + arg0), s32 *, 0xA8))));
     func_00003414(&sp0);
 }
 #endif
@@ -3112,7 +3112,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_00037528);
 #if FW_VERSION >= 282 && FW_VERSION < 310
 void func_00037528(s32 arg0, s32 arg1) {
     void *sp0;
-    _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, M2C_FIELD(((M2C_FIELD((arg1 + arg0), u8 *, 0x20) * 4) + arg0), s32 *, 0x94));
+    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (M2C_FIELD(((M2C_FIELD((arg1 + arg0), u8 *, 0x20) * 4) + arg0), s32 *, 0x94))));
     func_00003414(&sp0);
 }
 #endif
