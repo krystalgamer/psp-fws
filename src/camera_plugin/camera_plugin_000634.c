@@ -223,7 +223,7 @@ void func_00001E54(s32 **arg0) {
 #endif
 
 #if FW_VERSION == 352
-void func_00001E54(M2C_UNK **arg0) {
+void func_00001E54(s32 **arg0) {
     *arg0 = &D_000217F8;
     _ZN3paf8PhWidgetD2Ev();
 }
@@ -256,7 +256,7 @@ INCLUDE_ASM("nonmatchings/camera_plugin_000634", func_00001EEC);
 #endif
 
 #if FW_VERSION == 352
-void func_00001E7C(M2C_UNK **arg0) {
+void func_00001E7C(s32 **arg0) {
     *arg0 = &D_000217F8;
     _ZN3paf8PhWidgetD2Ev();
     operator delete((void *) (arg0));
