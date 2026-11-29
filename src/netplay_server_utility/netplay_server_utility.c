@@ -601,7 +601,7 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000015BC);
 void func_00001790(s32 arg0) {
     void *sp0;
     D_00004160 = 4;
-    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, ((s32) vsh::GetString_Cancel()));
+    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Cancel()))));
     func_000017D0(&sp0);
     vsh::ShowButtonNavigation_Enter((bool) 0);
     Job_Start(0, &func_00000E6C, arg0, -1, -1, &func_00000FD8);
@@ -612,7 +612,7 @@ void func_00001790(s32 arg0) {
 void func_00001790(s32 arg0) {
     void *sp0;
     D_00004160 = 4;
-    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, scePaf_BB3CBD19(((s32) paf::View::Find((char const*) (&D_000037C0))), &D_000037E4, -1));
+    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (scePaf_BB3CBD19(((s32) paf::View::Find((char const*) (&D_000037C0))), &D_000037E4, -1))));
     func_000017D0(&sp0);
     vsh::ShowButtonNavigation_Enter((bool) 0);
     Job_Start(0, &func_00000E6C, arg0, -1, -1, &func_00000FD8);
@@ -749,7 +749,7 @@ void func_00001724(void) {
 void func_0000172C(s32 arg0) {
     void *sp0;
     D_000045E4 = 4;
-    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, ((s32) vsh::GetString_Cancel()));
+    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Cancel()))));
     func_000017D0(&sp0);
     vsh::ShowButtonNavigation_Enter((bool) 0);
     Job_Start(0, &func_00000E38, arg0, -1, -1, &func_00000F58);
