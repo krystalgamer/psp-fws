@@ -6801,7 +6801,7 @@ void func_00034C9C(void *arg0) {
     if (temp_v0 == 0) {
 
     } else {
-        _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(temp_v0, 0x10001, &func_00034D24, (s32) arg0);
+        ((paf::PhHandler *) (temp_v0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_00034D24), (void*) ((s32) arg0));
     }
 }
 #endif
@@ -6894,9 +6894,9 @@ void func_00034E4C(s32 arg0, s32 arg1) {
 #if FW_VERSION < 260
 void func_00034E9C(void) {
     void *sp0;
-    _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, _ZN3vsh15GetString_EnterE6Locale(-1));
+    _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, ((s32) vsh::GetString_Enter((Locale) (-1))));
     func_00001A30(&sp0);
-    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, _ZN3vsh14GetString_BackE6Locale(-1));
+    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, ((s32) vsh::GetString_Back((Locale) (-1))));
     func_00001A30(&sp0);
 }
 #endif
