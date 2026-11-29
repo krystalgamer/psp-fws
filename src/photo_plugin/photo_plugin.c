@@ -1234,25 +1234,14 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00004A3C);
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00004ADC);
 #endif
 
-#if FW_VERSION >= 260 && FW_VERSION < 280
+#if FW_VERSION >= 250 && FW_VERSION < 280
 void func_00004ADC(void ***arg0) {
     void **temp_a0;
 
     sceKernelPowerLock(0);
     sceKernelPowerUnlock(0);
     temp_a0 = *arg0;
-    M2C_FIELD(*temp_a0, M2C_UNK (**)(void **), 0x28)(temp_a0);
-}
-#endif
-
-#if FW_VERSION == 250
-void func_00004ADC(void ***arg0) {
-    void **temp_a0;
-
-    sceKernelPowerLock(0);
-    sceKernelPowerUnlock(0);
-    temp_a0 = *arg0;
-    M2C_FIELD(*temp_a0, M2C_UNK (**)(void **), 0x24)(temp_a0);
+    M2C_FIELD(*temp_a0, M2C_UNK (**)(void **), (0x24 + LAYOUT_260_P4))(temp_a0);
 }
 #endif
 
@@ -2244,15 +2233,9 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_0000AA7C);
 INCLUDE_ASM("nonmatchings/photo_plugin", func_0000AB80);
 #endif
 
-#if FW_VERSION >= 260
+#if FW_VERSION >= 250
 void func_0000AC80(struct Unk_func_0000AC80_0 *arg0) {
-    func_0000AC9C(M2C_FIELD(arg0, s32 *, 0x34));
-}
-#endif
-
-#if FW_VERSION == 250
-void func_0000AC80(struct Unk_func_0000AC80_0 *arg0) {
-    func_0000AC9C(M2C_FIELD(arg0, s32 *, 0x30));
+    func_0000AC9C(M2C_FIELD(arg0, s32 *, (0x30 + LAYOUT_260_P4)));
 }
 #endif
 
@@ -2404,20 +2387,11 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_0000B458);
 INCLUDE_ASM("nonmatchings/photo_plugin", func_0000B4B4);
 #endif
 
-#if FW_VERSION >= 260
+#if FW_VERSION >= 250
 void func_0000B518(struct Unk_func_0000B518_0 *arg0) {
     void **temp_a0;
 
-    temp_a0 = M2C_FIELD(arg0, void ***, 0x34);
-    M2C_FIELD(*temp_a0, M2C_UNK (**)(void **), 8)(temp_a0);
-}
-#endif
-
-#if FW_VERSION == 250
-void func_0000B518(struct Unk_func_0000B518_0 *arg0) {
-    void **temp_a0;
-
-    temp_a0 = M2C_FIELD(arg0, void ***, 0x30);
+    temp_a0 = M2C_FIELD(arg0, void ***, (0x30 + LAYOUT_260_P4));
     M2C_FIELD(*temp_a0, M2C_UNK (**)(void **), 8)(temp_a0);
 }
 #endif

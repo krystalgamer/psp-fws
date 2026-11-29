@@ -1390,12 +1390,12 @@ void func_0001D0BC(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION < 201
 void func_0001D0D8(s32 arg0) {
     s32 *temp_s0;
     void **temp_v0;
 
-    temp_s0 = arg0 + 0x20;
+    temp_s0 = arg0 + (0x28 + LAYOUT_103_M8);
     if (sce_paf_private_strcmp(temp_s0, &D_0002FCC8) == 0) {
 
     } else {
@@ -1409,23 +1409,6 @@ void func_0001D0D8(s32 arg0) {
 
 #if FW_VERSION >= 250 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001D0D8);
-#endif
-
-#if FW_VERSION == 100
-void func_0001D0D8(s32 arg0) {
-    s32 *temp_s0;
-    void **temp_v0;
-
-    temp_s0 = arg0 + 0x28;
-    if (sce_paf_private_strcmp(temp_s0, &D_0002FCC8) == 0) {
-
-    } else {
-        temp_v0 = ((void **) ((paf::View *) (D_00031B30))->paf::View::FindWidget((char const*) (temp_s0)));
-        if (temp_v0 != NULL) {
-            M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0xB8)(temp_v0, 0, 0);
-        }
-    }
-}
 #endif
 
 #if FW_VERSION >= 350
