@@ -736,6 +736,33 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* constructed inline by `new` (tools/cxx_newinline.py); vtable _ZTV14Class_0005D778 is data */
+class Class_0005D778 : public Class_0005D5C8 {
+public:
+    Class_0005D778(int a1, int a2) : Class_0005D5C8(a1, a2) {}
+    virtual ~Class_0005D778();
+};
+#endif
+
+#ifdef __cplusplus
+/* constructed inline by `new` (tools/cxx_newinline.py); vtable _ZTV14Class_0005D840 is data */
+class Class_0005D840 : public Class_0005D5C8 {
+public:
+    Class_0005D840(int a1, int a2) : Class_0005D5C8(a1, a2) {}
+    virtual ~Class_0005D840();
+};
+#endif
+
+#ifdef __cplusplus
+/* constructed inline by `new` (tools/cxx_newinline.py); vtable _ZTV14Class_0005DA78 is data */
+class Class_0005DA78 : public Class_0005D5C8 {
+public:
+    Class_0005DA78(int a1, int a2) : Class_0005D5C8(a1, a2) {}
+    virtual ~Class_0005DA78();
+};
+#endif
+
+#ifdef __cplusplus
 /* dtor still asm/m2c (not trivial) */
 class Class_0005D758 {
 public:
@@ -2301,15 +2328,18 @@ typedef struct Class_0005D5C8 Class_0005D5C8;
 typedef struct Class_0005D700 Class_0005D700;
 typedef struct Class_0005D738 Class_0005D738;
 typedef struct Class_0005D758 Class_0005D758;
+typedef struct Class_0005D778 Class_0005D778;
 typedef struct Class_0005D7E0 Class_0005D7E0;
 typedef struct Class_0005D800 Class_0005D800;
 typedef struct Class_0005D820 Class_0005D820;
+typedef struct Class_0005D840 Class_0005D840;
 typedef struct Class_0005D878 Class_0005D878;
 typedef struct Class_0005D8A0 Class_0005D8A0;
 typedef struct Class_0005D8C0 Class_0005D8C0;
 typedef struct Class_0005D918 Class_0005D918;
 typedef struct Class_0005D948 Class_0005D948;
 typedef struct Class_0005D9E8 Class_0005D9E8;
+typedef struct Class_0005DA78 Class_0005DA78;
 typedef struct PSJSValueImpl PSJSValueImpl;
 typedef struct PhApplication PhApplication;
 typedef struct PhHandler PhHandler;
@@ -2721,6 +2751,11 @@ struct Class_0005D738 {
 struct Class_0005D758 {
     void *vptr;
 };
+struct Class_0005D778 {
+    void *vptr;
+    s32 unk4;
+    s32 unk8;
+};
 struct Class_0005D7E0 {
     void *vptr;
 };
@@ -2729,6 +2764,11 @@ struct Class_0005D800 {
 };
 struct Class_0005D820 {
     void *vptr;
+};
+struct Class_0005D840 {
+    void *vptr;
+    s32 unk4;
+    s32 unk8;
 };
 struct Class_0005D878 {
     void *vptr;
@@ -2754,6 +2794,11 @@ struct Class_0005D9E8 {
     u8 padC[0x4];
     s32 unk10;
     s32 unk14;
+};
+struct Class_0005DA78 {
+    void *vptr;
+    s32 unk4;
+    s32 unk8;
 };
 struct PSJSValueImpl {
     void *vptr;

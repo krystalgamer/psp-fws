@@ -2595,10 +2595,7 @@ void _ZN14Class_0005D758C2Eii(struct Unk_func_0004D77C_0 *arg0, s32 arg1, s32 ar
     void **temp_v0;
 
     arg0->unk0 = &D_0005D758;
-    temp_v0 = ((void **) operator new((unsigned int) (0xC)));
-    _ZN14Class_0005D5C8C2Eii((Unk_func_0004AA5C_0*) temp_v0, arg1, arg2);
-    arg0->unk4 = temp_v0;
-    *temp_v0 = &D_0005D778;
+    arg0->unk4 = (__typeof__(arg0->unk4)) new Class_0005D778((int) (arg1), (int) (arg2));
     arg0->unk8 = 0;
 }
 
@@ -2606,10 +2603,7 @@ void _ZN14Class_0005D758C1Eii(struct Unk_func_0004D7F8_0 *arg0, s32 arg1, s32 ar
     void **temp_v0;
 
     arg0->unk0 = &D_0005D758;
-    temp_v0 = ((void **) operator new((unsigned int) (0xC)));
-    _ZN14Class_0005D5C8C2Eii((Unk_func_0004AA5C_0*) temp_v0, arg1, arg2);
-    arg0->unk4 = temp_v0;
-    *temp_v0 = &D_0005D778;
+    arg0->unk4 = (__typeof__(arg0->unk4)) new Class_0005D778((int) (arg1), (int) (arg2));
     arg0->unk8 = 0;
 }
 
@@ -2680,6 +2674,8 @@ __asm__(".globl _ZTV14Class_0005D738\n_ZTV14Class_0005D738 = D_0005D738 - 8\n");
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D758);
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D778);
+
+__asm__(".globl _ZTV14Class_0005D778\n_ZTV14Class_0005D778 = D_0005D778 - 8\n");
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_0004DF28);
 
@@ -2766,10 +2762,7 @@ void _ZN14Class_0005D820C2Eii(struct Unk_func_0004EC2C_0 *arg0, s32 arg1, s32 ar
     void **temp_v0;
 
     arg0->unk0 = &D_0005D820;
-    temp_v0 = ((void **) operator new((unsigned int) (0xC)));
-    _ZN14Class_0005D5C8C2Eii((Unk_func_0004AA5C_0*) temp_v0, arg1, arg2);
-    arg0->unk4 = temp_v0;
-    *temp_v0 = &D_0005D840;
+    arg0->unk4 = (__typeof__(arg0->unk4)) new Class_0005D840((int) (arg1), (int) (arg2));
     arg0->unk8 = 0;
 }
 
@@ -2777,10 +2770,7 @@ void _ZN14Class_0005D820C1Eii(struct Unk_func_0004ECA8_0 *arg0, s32 arg1, s32 ar
     void **temp_v0;
 
     arg0->unk0 = &D_0005D820;
-    temp_v0 = ((void **) operator new((unsigned int) (0xC)));
-    _ZN14Class_0005D5C8C2Eii((Unk_func_0004AA5C_0*) temp_v0, arg1, arg2);
-    arg0->unk4 = temp_v0;
-    *temp_v0 = &D_0005D840;
+    arg0->unk4 = (__typeof__(arg0->unk4)) new Class_0005D840((int) (arg1), (int) (arg2));
     arg0->unk8 = 0;
 }
 
@@ -3026,6 +3016,8 @@ INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D820);
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D840);
 
+__asm__(".globl _ZTV14Class_0005D840\n_ZTV14Class_0005D840 = D_0005D840 - 8\n");
+
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D860);
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D868);
@@ -3177,10 +3169,7 @@ void func_0005134C(struct Unk_func_0005134C_0 *arg0, s32 arg1, s32 arg2) {
     void **temp_v0;
 
     arg0->unk0 = &D_0005DA58;
-    temp_v0 = ((void **) operator new((unsigned int) (0xC)));
-    _ZN14Class_0005D5C8C2Eii((Unk_func_0004AA5C_0*) temp_v0, arg1, arg2);
-    arg0->unk4 = temp_v0;
-    *temp_v0 = &D_0005DA78;
+    arg0->unk4 = (__typeof__(arg0->unk4)) new Class_0005DA78((int) (arg1), (int) (arg2));
     arg0->unk8 = 0;
 }
 
@@ -3188,10 +3177,7 @@ void func_000513C8(struct Unk_func_000513C8_0 *arg0, s32 arg1, s32 arg2) {
     void **temp_v0;
 
     arg0->unk0 = &D_0005DA58;
-    temp_v0 = ((void **) operator new((unsigned int) (0xC)));
-    _ZN14Class_0005D5C8C2Eii((Unk_func_0004AA5C_0*) temp_v0, arg1, arg2);
-    arg0->unk4 = temp_v0;
-    *temp_v0 = &D_0005DA78;
+    arg0->unk4 = (__typeof__(arg0->unk4)) new Class_0005DA78((int) (arg1), (int) (arg2));
     arg0->unk8 = 0;
 }
 

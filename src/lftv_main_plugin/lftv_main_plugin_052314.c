@@ -91,6 +91,8 @@ INCLUDE_RODATA("nonmatchings/lftv_main_plugin_052314", D_0005DA58);
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_052314", D_0005DA78);
 
+__asm__(".globl _ZTV14Class_0005DA78\n_ZTV14Class_0005DA78 = D_0005DA78 - 8\n");
+
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_052314", D_0005DAA0);
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_052314", D_0005DAC0);
