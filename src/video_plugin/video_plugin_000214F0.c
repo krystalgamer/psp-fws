@@ -3134,7 +3134,18 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00025EFC);
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00025F44);
 #endif
 
-#if FW_VERSION < 150 || (FW_VERSION >= 201 && FW_VERSION < 260)
+#if FW_VERSION >= 201 && FW_VERSION < 260
+void func_00025F8C(void *arg0) {
+    func_00025670(arg0 + 0xC);
+    func_00026BE0((s32) (arg0 + 0x38));
+    func_00027F20((s32) (arg0 + 0x4C));
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+}
+#endif
+
+#if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00025F8C);
 #endif
 
@@ -3160,7 +3171,18 @@ void func_00025F8C(void *arg0) {
 }
 #endif
 
-#if FW_VERSION < 150 || (FW_VERSION >= 201 && FW_VERSION < 260)
+#if FW_VERSION >= 201 && FW_VERSION < 260
+void func_00025FC8(void *arg0) {
+    func_00025670(arg0 + 0xC);
+    func_00026BE0((s32) (arg0 + 0x38));
+    func_00027F20((s32) (arg0 + 0x4C));
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+}
+#endif
+
+#if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00025FC8);
 #endif
 
@@ -6381,23 +6403,27 @@ void func_00033AA0(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00033B38);
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00033B80);
-#endif
-
-#if FW_VERSION < 201
+#if FW_VERSION < 260
 void func_00033B80(void *arg0, u32 arg1) {
     if (arg1 >= 3U) {
 
     } else {
-        M2C_FIELD(arg0, u32 *, 0x500) = arg1;
+        M2C_FIELD(arg0, u32 *, (0x500 + LAYOUT_201_P48)) = arg1;
         func_00033DA4((s32) arg0);
     }
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00033BAC);
+#if FW_VERSION == 260
+INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00033B80);
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
+void func_00033BAC(void *arg0, s32 arg1, s32 arg2) {
+    M2C_FIELD(arg0, s32 *, 0x534) = arg1;
+    M2C_FIELD(arg0, s32 *, 0x538) = arg2;
+    func_00033DA4((s32) arg0);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -6411,14 +6437,6 @@ void func_00033BAC(void *arg0, s32 arg1, s32 arg2) {
 #if FW_VERSION < 150
 void func_00033BAC(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x504) = arg1;
-    func_00033DA4((s32) arg0);
-}
-#endif
-
-#if FW_VERSION == 260
-void func_00033BAC(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0x534) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x538) = arg2;
     func_00033DA4((s32) arg0);
 }
 #endif
@@ -6716,7 +6734,27 @@ void func_00034938(void *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 260
+void func_00034938(void *arg0) {
+    s32 temp_v0;
+    void *temp_v0_2;
+
+    temp_v0 = M2C_FIELD(arg0, s32 *, 0x14);
+    if (temp_v0 == 0) {
+
+    } else {
+        temp_v0_2 = ((void *) ((paf::PhWidget *) (temp_v0))->paf::PhWidget::FindChild((char const*) ("video_home_menu_plane"), 0));
+        M2C_FIELD(arg0, void **, (0x24 + LAYOUT_103_M4)) = temp_v0_2;
+        if (temp_v0_2 != NULL) {
+            M2C_FIELD(temp_v0_2, s8 *, 0x1FD) = 0;
+            M2C_FIELD(temp_v0_2, s8 *, 0x1FE) = 0;
+            ((paf::PhWidget *) (temp_v0_2))->paf::PhWidget::UpdateCameras();
+        }
+    }
+}
+#endif
+
+#if FW_VERSION == 260
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00034938);
 #endif
 
