@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
@@ -254,17 +256,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00019134);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00019258);
 
-void func_0001932C(s32 **arg0) {
-    *arg0 = &D_00063900;
+Class_00063900::~Class_00063900() {
     D_0007E540 = 0;
-    _ZN14Class_00062640D2Ev((s32) arg0);
-}
-
-void func_00019358(s32 **arg0) {
-    *arg0 = &D_00063900;
-    D_0007E540 = 0;
-    _ZN14Class_00062640D2Ev((s32) arg0);
-    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00019398);
@@ -306,6 +299,8 @@ s32 func_00019588(s32 arg0, s32 arg1) {
 #endif
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00018700", D_00063900);
+
+__asm__(".globl _ZTV14Class_00063900\n_ZTV14Class_00063900 = D_00063900 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00018700", D_00063930);
 
@@ -473,17 +468,8 @@ void func_0001BA50(void) {
     }
 }
 
-void func_0001BA68(s32 **arg0) {
-    *arg0 = &D_00063BC8;
+Class_00063BC8::~Class_00063BC8() {
     D_0007E590 = NULL;
-    _ZN14Class_00062640D2Ev((s32) arg0);
-}
-
-void func_0001BA94(s32 **arg0) {
-    *arg0 = &D_00063BC8;
-    D_0007E590 = NULL;
-    _ZN14Class_00062640D2Ev((s32) arg0);
-    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001BAD4);
@@ -491,6 +477,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001BAD4);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001BB90);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00018700", D_00063BC8);
+
+__asm__(".globl _ZTV14Class_00063BC8\n_ZTV14Class_00063BC8 = D_00063BC8 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00018700", D_00063BF8);
 
@@ -526,17 +514,8 @@ s32 func_0001BFF8(void) {
     return 1;
 }
 
-void func_0001C020(s32 **arg0) {
-    *arg0 = &D_00063C38;
+Class_00063C38::~Class_00063C38() {
     D_0007E594 = 0;
-    _ZN14Class_00062640D2Ev((s32) arg0);
-}
-
-void func_0001C04C(s32 **arg0) {
-    *arg0 = &D_00063C38;
-    D_0007E594 = 0;
-    _ZN14Class_00062640D2Ev((s32) arg0);
-    operator delete((void *) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001C08C);
@@ -550,6 +529,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001C3E8);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001C4D8);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00018700", D_00063C38);
+
+__asm__(".globl _ZTV14Class_00063C38\n_ZTV14Class_00063C38 = D_00063C38 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00018700", D_00063C68);
 
@@ -1130,17 +1111,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0002064C);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00020740);
 
-void func_00020808(s32 **arg0) {
-    *arg0 = &D_00063FA0;
-    func_000208C0((s32) ((u8 *) arg0 + 0x330));
-    _ZN3paf8PhWidgetD2Ev(arg0);
-}
-
-void func_00020844(s32 **arg0) {
-    *arg0 = &D_00063FA0;
-    func_000208C0((s32) ((u8 *) arg0 + 0x330));
-    _ZN3paf8PhWidgetD2Ev(arg0);
-    operator delete((void *) (arg0));
+Class_00063FA0::~Class_00063FA0() {
+    func_000208C0((s32) ((u8 *) this + 0x330));
 }
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00020888);
@@ -1183,6 +1155,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001B508);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00018700", D_00048218);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00018700", D_00063FA0);
+
+__asm__(".globl _ZTV14Class_00063FA0\n_ZTV14Class_00063FA0 = D_00063FA0 - 8\n");
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001B7A4);
 
@@ -1530,6 +1504,8 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00018700", D_00064118);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00018700", D_000641B0);
 #else
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00018700", D_00063FA0);
+
+__asm__(".globl _ZTV14Class_00063FA0\n_ZTV14Class_00063FA0 = D_00063FA0 - 8\n");
 #endif
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00018700", D_00064080);
