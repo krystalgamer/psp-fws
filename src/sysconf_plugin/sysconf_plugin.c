@@ -7129,8 +7129,8 @@ void func_00017AE0(struct Unk_func_00017AE0_0 *arg0, s32 arg1) {
     ((paf::View *) (arg0->unk4))->paf::View::PageClose((char const*) (arg1));
 }
 
-void func_00017AFC(struct Unk_func_00017AFC_0 *arg0) {
-    _ZNK3paf4View8PageRootEPKc(arg0->unk4);
+void func_00017AFC(struct Unk_func_00017AFC_0 *arg0, s32 arg1) {
+    ((paf::View *) (arg0->unk4))->paf::View::PageRoot((char const*) (arg1));
 }
 #endif
 
@@ -7147,8 +7147,8 @@ void func_0000EE2C(void *arg0, s32 arg1) {
     ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageClose((char const*) (arg1));
 }
 
-void func_0000EE48(void *arg0) {
-    _ZNK3paf4View8PageRootEPKc(M2C_FIELD(arg0, s32 *, 4));
+void func_0000EE48(void *arg0, s32 arg1) {
+    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageRoot((char const*) (arg1));
 }
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000EE64);
