@@ -458,7 +458,7 @@ def once(retrying=False):
     if run("git", "diff", "--quiet", "--", f"src/{mod}", f"config/{new}/{mod}.yaml", f"config/{ref}/{mod}.yaml",
            *([] if retrying else [f"config/{new}/symbol_addrs.{mod}.txt"]))[0]:
         sys.exit(f"{mod}: local changes, aborting")
-    if a.extend and not retrying:
+    if a.extend:  # retries start from a restored (unextended) source too
         run(sys.executable, "tools/extend_version.py", mod, ref, new, check=True)
     stems = list(dict.fromkeys(x[2] for x in rsub))
     symf = ROOT / "config" / new / f"symbol_addrs.{mod}.txt"
@@ -606,10 +606,13 @@ def once(retrying=False):
         vlabels = set()
         for p in (ROOT / "tmp/asm" / new / mod).rglob("*.s"):
             vlabels.update(AUTO.findall(p.read_text()))
+        # addresses NEW's symbol file already names (exports/NIDs): an auto label there is that symbol
+        named_at = {int(a, 16) for n, a in re.findall(r"^\s*(\w+)\s*=\s*0x([0-9A-Fa-f]+)\s*;", sym0, re.M)
+                    if not AUTO.fullmatch(n)}
         for nn in sorted(vlabels | {n for n, _, _, _ in N}):
             if nn in canon_taken and mapping.get(nn) != nn and nn not in rev.values():
                 m = re.fullmatch(r"(func|D|jtbl)_([0-9A-F]{8})", nn)
-                if m:
+                if m and int(m[2], 16) not in named_at:
                     attrs = ((" type:func" if m[1] == "func" else "") + where(nn, int(m[2], 16))).strip()
                     lines.append(f"{nn}_v{nv} = 0x{m[2]};" + (f" // {attrs}" if attrs else ""))
         body = symf.read_text() if symf.exists() else sym0  # with the seeded names
@@ -779,6 +782,10 @@ def once(retrying=False):
             bad = [n for n in bad if n not in demoted]
             demoted.update(bad)
             if not bad:
+                # shared INCLUDE_RODATA whose label NEW's split migrated into an asm function: keep it unmigrated
+                gone = set(re.findall(r"can't open nonmatchings/\w+/(\w+)\.s for reading", outp))
+                if gone:
+                    raise Unmigrate({rev.get(g, g) for g in gone})
                 raise RuntimeError(f"{new} mismatch outside shared C functions:\n{outp[-800:]}")
             for n in bad:
                 for cf in cfiles:
@@ -817,7 +824,7 @@ def once(retrying=False):
             if rv:
                 fl.append(f"{lab} = 0x{rv[1]:08X}; // rom:0x{rv[0]:X} force_not_migration:True")
         symf.write_text(old.rstrip("\n") + ("\n" if old.strip() else "") + "\n".join([FBEGIN] + fl + [FEND]) + "\n")
-        print(f"{mod}: {len(u.args[0])} rodata pieces will not migrate; retrying")
+        print(f"{mod}: {len(u.args[0])} rodata pieces will not migrate ({sorted(u.args[0])[:4]} -> {fl[:2]}); retrying")
         raise Retry()
     except Exception as e:  # noqa: BLE001
         if not a.keep:
