@@ -620,11 +620,29 @@ INCLUDE_ASM("nonmatchings/mpeg", func_0000787C);
 
 INCLUDE_ASM("nonmatchings/mpeg", func_00007AC8);
 
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/mpeg", func_00007AF4);
+#else
+s32 func_00007AF4(s32 arg0) {
+    return (M2C_FIELD(arg0, u8 *, 1) + (M2C_FIELD(arg0, u8 *, 0) << 8)) & 0xFFFF;
+}
+#endif
 
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/mpeg", func_00007B0C);
+#else
+s32 func_00007B0C(s32 arg0) {
+    return (M2C_FIELD(arg0, u8 *, 0) << 0x10) + (M2C_FIELD(arg0, u8 *, 1) << 8) + M2C_FIELD(arg0, u8 *, 2);
+}
+#endif
 
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/mpeg", func_00007B2C);
+#else
+s32 func_00007B2C(s32 arg0) {
+    return (M2C_FIELD(arg0, u8 *, 0) << 0x18) + (M2C_FIELD(arg0, u8 *, 1) << 0x10) + (M2C_FIELD(arg0, u8 *, 2) << 8) + M2C_FIELD(arg0, u8 *, 3);
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/mpeg", func_00007B58);
 
