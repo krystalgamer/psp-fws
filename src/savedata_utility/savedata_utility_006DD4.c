@@ -518,21 +518,30 @@ void func_0000AED4(struct Unk_func_0000AED4_0 *arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000AEE8);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 250)
+Class_00024FC8::Class_00024FC8(s32 arg1, s32 arg2) : Class_0001FC80((int) (arg1), (int) (arg2)) {
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 void func_0000AF30(M2C_UNK **arg0, s32 arg1, s32 arg2) {
     _ZN14Class_0001FC80C2Eii(arg0, arg1, arg2);
     *arg0 = &D_00024F40;
 }
-#else
+#endif
+
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000AF30);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION >= 102 && FW_VERSION < 150
 void func_0000AF60(M2C_UNK **arg0, s32 arg1, s32 arg2) {
     _ZN14Class_0001FC80C2Eii(arg0, arg1, arg2);
     *arg0 = &D_00024F40;
 }
-#else
+#endif
+
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000AF60);
 #endif
 

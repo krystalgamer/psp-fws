@@ -167,6 +167,7 @@ public:
    D_00025300 after) [D1, D0, vfunc08, vfunc0C]; 2.71+ dropped the field at 0x20 */
 class Class_0001FC80 : public Class_00025160 {
 public:
+    Class_0001FC80();
     Class_0001FC80(s32 owner, s32 arg2);
     virtual ~Class_0001FC80();
     void LoadTexture();
@@ -1100,6 +1101,8 @@ void _ZN14Class_00024D50D2Ev(M2C_UNK **arg0);
 void _ZN14Class_00024E28D0Ev(M2C_UNK **arg0);
 void _ZN14Class_00024E28D1Ev(M2C_UNK **arg0);
 void _ZN14Class_00024E28D2Ev(M2C_UNK **arg0);
+void _ZN14Class_00024FC8C1Eii(M2C_UNK **arg0, s32 arg1, s32 arg2);
+void _ZN14Class_00024FC8C2Eii(M2C_UNK **arg0, s32 arg1, s32 arg2);
 void _ZN14Class_000250E0D0Ev(M2C_UNK **arg0);
 void _ZN14Class_000250E0D1Ev(M2C_UNK **arg0);
 void _ZN14Class_000250E0D2Ev(M2C_UNK **arg0);
