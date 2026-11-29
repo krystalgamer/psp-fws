@@ -98,6 +98,7 @@
   "func_00010B04": "s32 func_00010B04(void);",
   "func_00010B0C": "s32 func_00010B0C(void);",
   "func_00010F6C": "void func_00010F6C(void *arg0);",
+  "func_0001232C": "#if FW_VERSION == 271\ns32 func_0001232C(void *arg0);\n#endif",
   "func_000144F0": "void func_000144F0(void *arg0);",
   "func_00015218": "void func_00015218(void *arg0);",
   "func_000152F4": "s32 func_000152F4(s32);",

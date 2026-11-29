@@ -4823,8 +4823,27 @@ s32 func_00012584(SceWlanMac *m, u8 *f) {
 INCLUDE_ASM("nonmatchings/wlan", func_00012584);
 #endif
 
-#if FW_VERSION >= 260 && FW_VERSION < 282
+#if FW_VERSION == 260
 INCLUDE_ASM("nonmatchings/wlan", func_0001232C);
+#endif
+
+#if FW_VERSION == 271
+s32 func_0001232C(void *arg0) {
+    void *temp_s0;
+    void *temp_v0;
+
+    temp_s0 = M2C_FIELD(M2C_FIELD(arg0, void **, 0xB8), s32 *, 0x40) + 4;
+    temp_v0 = func_0000840C(M2C_FIELD(arg0, SceWlanSoftc **, 0x100), 0xC4U);
+    memset(temp_v0, 0, 0xC4);
+    M2C_FIELD(temp_v0, s32 *, 8) = 0x204;
+    if (((M2C_FIELD(temp_s0, u8 *, 7) << 8) | M2C_FIELD(temp_s0, u8 *, 6)) == 0) {
+        M2C_FIELD(temp_v0, s32 *, 0xC) = 0;
+    } else {
+        M2C_FIELD(temp_v0, s32 *, 0xC) = -1;
+    }
+    sceKernelSendMbx(M2C_FIELD(arg0, u32 *, 0xFC), temp_v0);
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 150
