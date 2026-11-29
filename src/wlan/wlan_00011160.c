@@ -1,8 +1,8 @@
 /* compiler[271]: 1.9.2 */
-/* cflags[271]: -O2 -frename-registers -mext -fno-gcse */
+/* cflags[271]: -O2 -frename-registers -fno-builtin -mext -fno-gcse */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
-/* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext -fno-gcse */
-/* cflags: -O2 -frename-registers -fno-gcse */
+/* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -fno-builtin -mext -fno-gcse */
+/* cflags: -O2 -frename-registers -fno-builtin -fno-gcse */
 /* cflags[100,102,103,150,152]: -O2 -frename-registers -fno-builtin -fno-gcse */
 #include "common.h"
 #include "k1.h"

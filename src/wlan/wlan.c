@@ -1,8 +1,8 @@
 /* compiler[271]: 1.9.2 */
-/* cflags[271]: -O2 -frename-registers -mext */
+/* cflags[271]: -O2 -frename-registers -fno-builtin -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
-/* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
-/* cflags: -O2 -frename-registers */
+/* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -fno-builtin -mext */
+/* cflags: -O2 -frename-registers -fno-builtin */
 /* cflags[100,102,103,150,152]: -O2 -frename-registers -fno-builtin */
 #include "common.h"
 #include "k1.h"
@@ -1731,7 +1731,23 @@ s32 func_0000368C(SceWlanSoftc *sc) {
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/wlan", func_0000368C);
+s32 func_0000368C(SceWlanSoftc *sc) {
+    s32 intr;
+    SceWlanMsg *msg;
+
+    sc->unk2BC = 0;
+    intr = sceKernelCpuSuspendIntr();
+    msg = &D_0002D740;
+    msg->cmd = 0x80000007;
+    if ((msg->state & 1) == 0) {
+        msg->state = 3;
+        sceKernelSendMbx(sc->mbx, msg);
+    }
+    sceKernelCpuResumeIntr(intr);
+    if (sc->thread264 > 0)
+        sceKernelTerminateThread(sc->thread264);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 103
@@ -2665,7 +2681,7 @@ s32 func_000068B4(SceWlanMac *mac, u32 mode) {
 INCLUDE_ASM("nonmatchings/wlan", func_000068B4);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION < 282
 s32 func_00006A24(SceWlanMac *mac, s32 on) {
     s32 intr = sceKernelCpuSuspendIntr();
     SceWlanBus *bus = &mac->bus;
@@ -2688,13 +2704,7 @@ s32 func_00006A24(SceWlanMac *mac, s32 on) {
     sceKernelCpuResumeIntr(intr);
     return 0;
 }
-#endif
 
-#if FW_VERSION == 271
-INCLUDE_ASM("nonmatchings/wlan", func_00006A24);
-#endif
-
-#if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/wlan", func_00006B04);
 #endif
 
@@ -3109,9 +3119,7 @@ void func_00008424(void *arg0) {
     M2C_FIELD(arg0, s32 *, 8) = (s32) (M2C_FIELD(arg0, s32 *, 8) | 8);
     *temp_a3 |= 0x400;
 }
-#endif
 
-#if FW_VERSION < 271
 s32 func_00008480(SceWlanMac *mac, s32 on) {
     s8 v;
 
@@ -3126,13 +3134,7 @@ s32 func_00008480(SceWlanMac *mac, s32 on) {
         return -1;
     return 0;
 }
-#endif
 
-#if FW_VERSION == 271
-INCLUDE_ASM("nonmatchings/wlan", func_00008480);
-#endif
-
-#if FW_VERSION < 271
 s32 func_00008524(SceWlanMac *mac, s32 bit) {
     u8 mask = 1 << bit;
     u8 v;
@@ -3149,13 +3151,7 @@ s32 func_00008524(SceWlanMac *mac, s32 bit) {
     mac->flags &= ~2;
     return 0;
 }
-#endif
 
-#if FW_VERSION == 271
-INCLUDE_ASM("nonmatchings/wlan", func_00008524);
-#endif
-
-#if FW_VERSION < 282
 s32 func_000085CC(SceWlanMac *mac, s32 bit) {
     u8 mask = 1 << bit;
     u8 v;
@@ -4961,9 +4957,7 @@ INCLUDE_ASM("nonmatchings/wlan", func_00012C6C);
 INCLUDE_ASM("nonmatchings/wlan", func_00012CFC);
 
 INCLUDE_ASM("nonmatchings/wlan", func_00012D8C);
-#endif
-
-#if FW_VERSION < 271
+#else
 s32 func_00013620(SceWlanMac *mac, void *buf, u32 size) {
     u16 n;
 
@@ -4975,8 +4969,20 @@ s32 func_00013620(SceWlanMac *mac, void *buf, u32 size) {
     func_0000AF9C(mac, 0x42, &n);
     return func_0000A294(mac, 0x102, n, buf);
 }
-#else
-INCLUDE_ASM("nonmatchings/wlan", func_00013620);
+#endif
+
+#if FW_VERSION >= 282
+s32 func_00013620(SceWlanMac *mac, void *buf, u32 size) {
+    u16 n;
+
+    if (size > 0xFFFF)
+        return 0;
+    if (mac->flags & 0x20)
+        return 0;
+    n = (size + 3) & ~3;
+    func_0000AF9C(mac, 0x42, &n);
+    return func_0000C800(mac, 0x102, n, buf);
+}
 #endif
 
 #if FW_VERSION < 150
