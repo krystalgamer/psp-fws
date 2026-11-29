@@ -405,6 +405,8 @@ def seed_names(ref, new, mod, symf):
             continue
         if any(addr < s < addr + 4 * len(w) for s in starts):
             continue  # would swallow a function start NEW already has
+        if addr not in starts and st.unpack_from("<I", m.base, m.text_off + addr - 8)[0] != 0x03E00008:
+            continue  # a new start only right after a `jr $ra` (+ delay slot): a merged function, not a block
         if AUTO.fullmatch(n):
             if addr in starts:
                 continue  # already a function of NEW; the alignment pairs the auto names
@@ -826,6 +828,8 @@ def once(retrying=False):
         # 5. verify NEW; demote shared C functions that differ, then REF
         mods = AD.Module.__new__(AD.Module)
         demoted = set()
+        def new_asm_names():
+            return {e.name for f in cfiles for e in FM.parse(f.read_text(), S2) if e.kind == "asm" and nv in e.vers}
         for rnd in range(60):
             run("rm", "-rf", f"tmp/asm/{new}/{mod}", f"tmp/build/{new}/src/{mod}")
             run("make", "split", f"VERSION={new}", f"MODULE={mod}", check=True)
@@ -846,8 +850,10 @@ def once(retrying=False):
                         syms = CXX_ALL.get((e.name, e.text)) or [alias.get((e.name, e.text), e.name)]
                         if e.kind == "cfunc" and nv in e.vers:
                             e.vers = e.vers - NV
+                            have = new_asm_names()
                             for sym in syms:
-                                out2.append(FM.Entry(NV, "asm", sym, f'INCLUDE_ASM("nonmatchings/{cf.stem}", {sym});\n'))
+                                if sym not in have:
+                                    out2.append(FM.Entry(NV, "asm", sym, f'INCLUDE_ASM("nonmatchings/{cf.stem}", {sym});\n'))
                                 demoted.add(sym)
                             changed = True
                         out2.append(e)
@@ -866,7 +872,8 @@ def once(retrying=False):
                         if e.kind == "cfunc" and nv in e.vers and alias.get((e.name, e.text), e.name) in callers:
                             sym = alias.get((e.name, e.text), e.name)
                             e.vers = e.vers - NV
-                            ents.insert(ents.index(e), FM.Entry(NV, "asm", sym, f'INCLUDE_ASM("nonmatchings/{cf.stem}", {sym});\n'))
+                            if sym not in new_asm_names():
+                                ents.insert(ents.index(e), FM.Entry(NV, "asm", sym, f'INCLUDE_ASM("nonmatchings/{cf.stem}", {sym});\n'))
                             demoted.add(sym)
                             ch = True
                             hitn += 1
@@ -914,7 +921,8 @@ def once(retrying=False):
                                 and (e.name == n or alias.get((e.name, e.text)) == n)), None)
                     if hit is not None:
                         ents[hit].vers = ents[hit].vers - NV
-                        ents.insert(hit, FM.Entry(NV, "asm", n, f'INCLUDE_ASM("nonmatchings/{cf.stem}", {n});\n'))
+                        if n not in new_asm_names():
+                            ents.insert(hit, FM.Entry(NV, "asm", n, f'INCLUDE_ASM("nonmatchings/{cf.stem}", {n});\n'))
                         cf.write_text(FM.emit(FM.dedupe(ents), S2))
                         break
                 print(f"  {n}: C differs in {new}, asm there")
