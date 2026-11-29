@@ -4153,11 +4153,11 @@ void func_00002BD0(void) {
     s32 temp_s0;
 
     temp_s0 = M2C_FIELD(((void *) paf::Framework::Instance()), s32 *, 0x90);
-    _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, _ZN3vsh15GetString_EnterE6Locale(temp_s0));
+    _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, ((s32) vsh::GetString_Enter((Locale) (temp_s0))));
     func_000032EC(&sp0);
-    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, _ZN3vsh14GetString_BackE6Locale(temp_s0));
+    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, ((s32) vsh::GetString_Back((Locale) (temp_s0))));
     func_000032EC(&sp0);
-    _ZN3vsh32SetButtonNavigationString_OptionEPKw(&sp0, _ZN3vsh16GetString_OptionE6Locale(temp_s0));
+    _ZN3vsh32SetButtonNavigationString_OptionEPKw(&sp0, ((s32) vsh::GetString_Option((Locale) (temp_s0))));
     func_000032EC(&sp0);
     vsh::ShowButtonNavigation_Enter((bool) 0);
     vsh::ShowButtonNavigation_Back((bool) 0);
@@ -4177,11 +4177,11 @@ void func_00002BD0(void) {
 
     if ((D_000142F0 & 0x80) == 0) {
         temp_s0 = M2C_FIELD(((void *) paf::Framework::Instance()), s32 *, 0x90);
-        _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, _ZN3vsh15GetString_EnterE6Locale(temp_s0));
+        _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, ((s32) vsh::GetString_Enter((Locale) (temp_s0))));
         func_000032EC(&sp0);
-        _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, _ZN3vsh14GetString_BackE6Locale(temp_s0));
+        _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, ((s32) vsh::GetString_Back((Locale) (temp_s0))));
         func_000032EC(&sp0);
-        _ZN3vsh32SetButtonNavigationString_OptionEPKw(&sp0, _ZN3vsh16GetString_OptionE6Locale(temp_s0));
+        _ZN3vsh32SetButtonNavigationString_OptionEPKw(&sp0, ((s32) vsh::GetString_Option((Locale) (temp_s0))));
         func_000032EC(&sp0);
         D_000142EC = 0;
         D_000142F0 = 0;
@@ -4845,7 +4845,7 @@ void func_00004A10(s32 arg0) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 void func_00004A90(s32 arg0) {
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10001, (s32) func_000049D8, 0);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_000049D8), (void*) (0));
     func_00005C24(0);
     func_00002C90(3);
 }
@@ -6291,7 +6291,7 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00006D54);
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00006D54(s32 arg0) {
     D_00013DC0 = 1;
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x10001, (s32) func_000065E0, 0);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_000065E0), (void*) (0));
     func_0000647C(M2C_FIELD(arg0, s32 *, 0x1D0));
     func_00006458();
 }
@@ -6630,8 +6630,8 @@ void func_0000C610(void) {
 #endif
 
 void func_0000C644(s32 arg0, s32 arg1, s32 arg2) {
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x80003, (s32) func_0000C5E4, arg2);
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x80002, (s32) func_0000C610, arg2);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80003, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000C5E4), (void*) (arg2));
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000C610), (void*) (arg2));
     func_0000C4A0(arg0, 9);
 }
 
@@ -6667,8 +6667,8 @@ void func_0000C6B0(s32 arg0) {
 #endif
 
 void func_0000C6E0(s32 arg0, s32 arg1, s32 arg2) {
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x80003, (s32) func_0000C5E4, arg2);
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x80002, (s32) func_0000C610, arg2);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80003, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000C5E4), (void*) (arg2));
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000C610), (void*) (arg2));
     func_0000C4A0(arg0, 0xA);
 }
 
@@ -6756,8 +6756,8 @@ void func_0000C8A8(void) {
 #endif
 
 void func_0000C8DC(s32 arg0, s32 arg1, s32 arg2) {
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x80003, (s32) func_0000C87C, arg2);
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x80002, (s32) func_0000C8A8, arg2);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80003, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000C87C), (void*) (arg2));
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000C8A8), (void*) (arg2));
     func_0000C4A0(arg0, 5);
 }
 
@@ -6793,8 +6793,8 @@ void func_0000C948(s32 arg0) {
 #endif
 
 void func_0000C978(s32 arg0, s32 arg1, s32 arg2) {
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x80003, (s32) func_0000C87C, arg2);
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x80002, (s32) func_0000C8A8, arg2);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80003, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000C87C), (void*) (arg2));
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000C8A8), (void*) (arg2));
     func_0000C4A0(arg0, 6);
 }
 
@@ -6830,8 +6830,8 @@ void func_0000C9E4(s32 arg0) {
 #endif
 
 void func_0000CA14(s32 arg0, s32 arg1, s32 arg2) {
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x80003, (s32) func_0000C87C, arg2);
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x80002, (s32) func_0000C8A8, arg2);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80003, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000C87C), (void*) (arg2));
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000C8A8), (void*) (arg2));
     func_0000C4A0(arg0, 7);
 }
 
@@ -6867,8 +6867,8 @@ void func_0000CA80(s32 arg0) {
 #endif
 
 void func_0000CAB0(s32 arg0, s32 arg1, s32 arg2) {
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x80003, (s32) func_0000C87C, arg2);
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x80002, (s32) func_0000C8A8, arg2);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80003, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000C87C), (void*) (arg2));
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000C8A8), (void*) (arg2));
     func_0000C4A0(arg0, 9);
 }
 
@@ -6904,8 +6904,8 @@ void func_0000CB1C(s32 arg0) {
 #endif
 
 void func_0000CB4C(s32 arg0, s32 arg1, s32 arg2) {
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x80003, (s32) func_0000C87C, arg2);
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg0, 0x80002, (s32) func_0000C8A8, arg2);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80003, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000C87C), (void*) (arg2));
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000C8A8), (void*) (arg2));
     func_0000C4A0(arg0, 0xA);
 }
 
@@ -6998,7 +6998,7 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000D1E4);
 #if FW_VERSION >= 150 && FW_VERSION < 282
 void func_0000D240(void *arg0) {
     D_00013DC0 = 1;
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_((s32) arg0, 0x10001, (s32) func_000065E0, 0);
+    ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_000065E0), (void*) (0));
     func_0000D1E4(((void **) ((paf::PhWidget *) (M2C_FIELD(arg0, s32 *, 0x1D0)))->paf::PhWidget::FindChild((char const*) (&D_0001DDF8), 0)));
     func_00005C24(3);
     func_00002C90(5);

@@ -31,6 +31,20 @@ public:
     static void * Instance();
 };
 }
+enum Locale {};
+extern "C++" {
+namespace vsh {
+    int GetString_Back(Locale);
+    int GetString_Enter(Locale);
+    int GetString_Option(Locale);
+}
+}
+namespace paf {
+class PhHandler {
+public:
+    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
+};
+}
 #endif
 
 struct D_000207F0_s {
@@ -189,7 +203,11 @@ typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
 typedef struct Framework Framework;
+typedef struct PhHandler PhHandler;
 struct Framework {
+    void *vptr;
+};
+struct PhHandler {
     void *vptr;
 };
 #endif
@@ -488,10 +506,6 @@ void _Z29netconf_clear_temporary_apcnfv(void);
 void _Z33netconf_set_temporary_apcnf_entryiP23SceUtilityNetParamEntry(void);
 M2C_UNK _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(M2C_UNK *, s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
 M2C_UNK _ZN3paf4View4FindEPKc(M2C_UNK *);
-s32 _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(s32, s32, s32, s32);
-s32 _ZN3vsh14GetString_BackE6Locale(s32);
-s32 _ZN3vsh15GetString_EnterE6Locale(s32);
-s32 _ZN3vsh16GetString_OptionE6Locale(s32);
 M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
 M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);
 M2C_UNK _ZN3vsh32SetButtonNavigationString_OptionEPKw(void *, s32);
