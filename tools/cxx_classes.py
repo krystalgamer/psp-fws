@@ -526,8 +526,7 @@ def main():
             lbl = names.get(vp) if vp else None
             if lbl and CG.word(raw, segs, vp - 8) == 0 and CG.word(raw, segs, vp - 4) == 0:
                 bc = "Class_" + lbl.replace("D_", "")
-                if bc not in taken:
-                    out = (bc, {"funcs": [(addr, b)], "vptr_label": lbl, "vtable_zero": True})
+                out = (bc, {"funcs": [(addr, b)], "vptr_label": lbl, "vtable_zero": True}, bc not in taken)
         _lone[(v, b)] = out
         return out
 
@@ -539,7 +538,7 @@ def main():
             p["base_cls"] = None
             state[id(p)] = True
             return True
-        bases = set()
+        bases, lone = set(), {}
         for v, t in p["todo"].items():
             b = t["base"]
             if p["nt"] and b is None:
@@ -554,12 +553,21 @@ def main():
                 ci, g = group_of[(v, b)]
                 bases.add(cname[ci])
                 asm_bases.setdefault(cname[ci], {})[v] = g
-            elif b and b.startswith("func_") and lone_d2(v, b):
+            elif b and b.startswith("func_") and lone_d2(v, b) and lone_d2(v, b)[2]:
                 # a base destructor whose D1/D0 clones are gone from the binary (only derived classes
                 # used it): the class comes from its own vptr store, the function becomes its D2
-                bc, g = lone_d2(v, b)
+                bc, g, _ = lone_d2(v, b)
                 bases.add(bc)
                 asm_bases.setdefault(bc, {})[v] = g
+            elif b and b.startswith("func_") and lone_d2(v, b):
+                lone[v] = lone_d2(v, b)[1]  # the same, its class named after another version's vptr label
+            else:
+                bases.add(None)
+        if lone:
+            # a lone base D2 in some versions: the class the other versions' bases agree on (local)
+            if len(bases) == 1 and next(iter(bases)) and "::" not in next(iter(bases)) and None not in bases:
+                for v, g in lone.items():
+                    asm_bases.setdefault(next(iter(bases)), {})[v] = g
             else:
                 bases.add(None)
         if len(bases) != 1 or None in bases:
