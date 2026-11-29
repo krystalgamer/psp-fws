@@ -192,6 +192,38 @@ spimdisasm.mips.sections.MipsSectionBase.SectionBase.checkWordIsASymbolReference
 
 splat.platforms.psp.init = _psp_init
 
+
+def _version_text(c_file: Path) -> str:
+    """The C file as the config's firmware version compiles it (FW_VERSION blocks of other versions removed):
+    splat decides which functions/data are C-defined or INCLUDE_ASM'ed from this text, and a shared source
+    defines names for other versions that this version must still get as asm."""
+    text = c_file.read_text(encoding="utf-8")
+    m = re.search(r"config/(\d+)\w*/[^/]+\.yaml$", sys.argv[-1])
+    if not m or "FW_VERSION" not in text:
+        return text
+    sys.path.insert(0, str(Path(__file__).parent))
+    import fwmodel
+    v = int(m[1])
+    return "".join(e.text if e.text.endswith("\n") else e.text + "\n" for e in fwmodel.parse(text, [v]) if v in e.vers)
+
+
+def _patch_c_detection():
+    from splat.segtypes.common.c import CommonSegC
+
+    class _P:
+        def __init__(self, p):
+            self.p = p
+
+        def read_text(self, encoding=None):
+            return _version_text(self.p)
+
+    for name in ("get_funcs_defined_in_c", "get_global_asm_funcs", "get_global_asm_rodata_syms"):
+        orig = getattr(CommonSegC, name)
+        setattr(CommonSegC, name, staticmethod(lambda c_file, _o=orig: _o(_P(Path(c_file)))))
+
+
+_patch_c_detection()
+
 if __name__ == "__main__":
     sys.argv[1:1] = ["split"]
     try:
