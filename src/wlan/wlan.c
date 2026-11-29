@@ -4823,11 +4823,7 @@ s32 func_00012584(SceWlanMac *m, u8 *f) {
 INCLUDE_ASM("nonmatchings/wlan", func_00012584);
 #endif
 
-#if FW_VERSION == 260
-INCLUDE_ASM("nonmatchings/wlan", func_0001232C);
-#endif
-
-#if FW_VERSION == 271
+#if FW_VERSION >= 260 && FW_VERSION < 282
 s32 func_0001232C(void *arg0) {
     void *temp_s0;
     void *temp_v0;
