@@ -466,6 +466,9 @@ extern PfDrives D_00019E28;
 extern PfSavedEnt D_00019E2C;
 extern s32 D_0001A040;
 extern u32 *D_0001A07C; /* card status word */
+extern u32 *D_0001A17C;
+extern u32 *D_0001A1FC;
+extern s32 D_0001B088;
 extern s32 D_0001B0C8;
 extern s32 D_0001B248;
 extern FatmsHeapEnt D_0001B298[128];
@@ -569,6 +572,8 @@ M2C_UNK func_00000E00();
 M2C_UNK func_00000EF8();
 s32 func_00001834(u32 attr);
 char *func_00001A18(char *s);
+s32 func_00001CD0_v151(u32 attr);
+s32 func_00001CD8(u32 attr);
 s32 func_00001DCC(FatmsPrivate *priv, SceIoDirent *dirent);
 s32 func_00001F98(void);
 s32 func_000026FC(void);
@@ -718,7 +723,7 @@ s32 func_0000B5CC(void);
 void func_0000B650(void);
 s32 func_0000B71C(const char *cwd, char *path);
 s32 func_0000B738(s32, s32, s32, s32);
-s32 func_0000B7E4(void *arg0); /* path starts with a separator or drive */
+s32 func_0000B7E4(void *arg0);
 s32 func_0000B818(char *path); /* normalise a path in place */
 s32 func_0000B978(s32, s32);
 void func_0000BA20(void *arg0);
@@ -792,6 +797,7 @@ void func_00013B38(s32 arg0, s32 arg1);
 void func_00013E3C(void);
 void *func_0001443C(SceUID heapid, SceSize size);
 char *func_0001444C(char *d, const char *s);
+SceUID func_00014458(const char *file, s32 flags, SceMode mode);
 SceUID func_00014484(const char *name, s32 attr, s32 bits, void *opt);
 s32 func_0001449C(SceUID evf, u32 bits, u32 wait, u32 *outBits, u32 *timeout);
 s32 func_000144A8(const char *fmt, ...);

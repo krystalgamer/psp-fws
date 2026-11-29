@@ -740,7 +740,72 @@ void func_000065E4(void) {
         sceIoClose(fd);
     }
 }
-#else
+#endif
+
+#if FW_VERSION == 102
+static inline s32 ms_is_inserted(void) {
+    s32 val;
+    s32 ret;
+
+    ret = sceIoDevctl("mscmhc0:", 0x2025801, NULL, 0, &val, 4);
+    if (ret < 0) {
+        return ret;
+    }
+    return val == 4;
+}
+
+static inline SceUID ms_open(void) {
+    if (ms_is_inserted()) {
+        return sceIoOpen(D_000241C8, 1, 0);
+    }
+    return -1;
+}
+
+void func_000065E4(void) {
+    SceUID fd;
+
+    fd = ms_open();
+    if (fd < 0) {
+        *D_0001A17C = 0x4000;
+    } else {
+        *D_0001A17C |= 0x2000;
+        sceIoClose(fd);
+    }
+}
+#endif
+
+#if FW_VERSION == 103
+static inline s32 ms_is_inserted(void) {
+    s32 val;
+    s32 ret;
+
+    ret = sceIoDevctl("mscmhc0:", 0x2025801, NULL, 0, &val, 4);
+    if (ret < 0) {
+        return ret;
+    }
+    return val == 4;
+}
+
+static inline SceUID ms_open(void) {
+    if (ms_is_inserted()) {
+        return func_00014458(D_000241C8, 1, 0);
+    }
+    return -1;
+}
+void func_000065E4(void) {
+    SceUID fd;
+
+    fd = ms_open();
+    if (fd < 0) {
+        *D_0001A1FC = 0x4000;
+    } else {
+        *D_0001A1FC |= 0x2000;
+        sceIoClose(fd);
+    }
+}
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_000065E4);
 #endif
 
