@@ -2759,7 +2759,9 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00043F64);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00043F7C);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00058890);
+s32 func_00058890(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 4) > 0;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00043F90);
 
