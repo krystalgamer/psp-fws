@@ -8233,11 +8233,7 @@ s32 func_0000A2EC(void) {
 INCLUDE_RODATA("nonmatchings/umdman", D_0000FF9C);
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/umdman", func_0000A344);
-#endif
-
-#if FW_VERSION == 151
+#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 func_0000A344(void) {
     s32 temp_s1;
     s32 temp_v0;
@@ -9052,7 +9048,17 @@ s32 func_0000A92C(s32 arg0, s32 arg1, s32 arg2) {
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/umdman", func_0000B2AC);
+s32 func_0000B2AC(s32 arg0, s32 arg1, s32 arg2) {
+    s32 temp_v0;
+
+    temp_v0 = func_0000B378(arg0, arg1, arg2);
+    if (temp_v0 == 0) {
+
+    } else {
+        Kprintf("%sERROR: %s: sceUmdManIntrCallSubIntr(%x)\n", &D_000110B4, "SPKCallIntrHandler", temp_v0);
+    }
+    return -1;
+}
 #endif
 
 #if FW_VERSION < 150
