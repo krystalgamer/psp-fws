@@ -6166,8 +6166,8 @@ void func_000321F4(s32 arg0, s32 arg1, s32 arg2) {
     ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::GetStyle((int) (arg1), *(int *) (arg2));
 }
 
-void func_00032210(s32 arg0) {
-    _ZNK3paf9PhSRender8GetStyleEiRf(arg0 + 8);
+void func_00032210(s32 arg0, s32 arg1, s32 arg2) {
+    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::GetStyle((int) (arg1), *(float *) (arg2));
 }
 
 void func_0003222C(s32 arg0, s32 arg1, s32 arg2) {
