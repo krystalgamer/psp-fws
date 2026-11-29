@@ -185,6 +185,7 @@ void func_00002984(s32 arg0);
 s32 func_00002A24(s32, s32, s32);
 s32 func_00002AE0(void *arg0);
 s32 func_000030BC(s32 *arg0);
+s32 func_00003190(void *arg0);
 s32 func_00003270(void *arg0);
 s32 func_00003360(void);
 s32 func_0000338C(void);
