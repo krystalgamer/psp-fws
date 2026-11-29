@@ -19,14 +19,7 @@ void func_00087A50(struct Unk_func_00087A50_0 *arg0) {
 Class_000A2130::~Class_000A2130() {
 }
 
-void func_00087B10(s32 **arg0, s32 arg1, s32 arg2) {
-    _ZN14Class_000A20D0C2Eii((Unk_func_00087424_0*) arg0, arg1, arg2);
-    *arg0 = &D_000A2120;
-}
-
-void func_00087B40(s32 **arg0, s32 arg1, s32 arg2) {
-    _ZN14Class_000A20D0C2Eii((Unk_func_00087424_0*) arg0, arg1, arg2);
-    *arg0 = &D_000A2120;
+Class_000A2120::Class_000A2120(s32 arg1, s32 arg2) : Class_000A20D0((int) (arg1), (int) (arg2)) {
 }
 
 Class_000A2120::~Class_000A2120() {
@@ -43,22 +36,13 @@ void func_00087C44(M2C_UNK **arg0) {
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
-void func_00087C44(M2C_UNK **arg0) {
-    _ZN14Class_000A2088C2Ei((Unk_func_00086A54_0*) arg0, (s32) &D_000A2140);
-    *arg0 = &D_000A2160;
+Class_000A2160::Class_000A2160() : Class_000A2088((int) ((s32) &D_000A2140)) {
 }
 #endif
 
 #if FW_VERSION >= 350
 void func_00087C7C(M2C_UNK **arg0) {
     func_00086A54((Unk_func_00086A54_0*) arg0, (s32) &D_000A2140);
-    *arg0 = &D_000A2160;
-}
-#endif
-
-#if FW_VERSION >= 282 && FW_VERSION < 350
-void func_00087C7C(M2C_UNK **arg0) {
-    _ZN14Class_000A2088C2Ei((Unk_func_00086A54_0*) arg0, (s32) &D_000A2140);
     *arg0 = &D_000A2160;
 }
 #endif
@@ -141,14 +125,7 @@ u8 func_000882C0(struct Unk_func_000882C0_0 *arg0) {
     return arg0->unk1A;
 }
 
-void func_000882C8(s32 **arg0, s32 arg1, s32 arg2) {
-    _ZN14Class_000A20D0C2Eii((Unk_func_00087424_0*) arg0, arg1, arg2);
-    *arg0 = &D_000A21A8;
-}
-
-void func_000882F8(s32 **arg0, s32 arg1, s32 arg2) {
-    _ZN14Class_000A20D0C2Eii((Unk_func_00087424_0*) arg0, arg1, arg2);
-    *arg0 = &D_000A21A8;
+Class_000A21A8::Class_000A21A8(s32 arg1, s32 arg2) : Class_000A20D0((int) (arg1), (int) (arg2)) {
 }
 
 Class_000A21A8::~Class_000A21A8() {
@@ -306,14 +283,7 @@ s32 func_00089148(Class_000A2270 *arg0) {
     return arg0->unk10;
 }
 
-void func_00089150(s32 **arg0, s32 arg1, s32 arg2) {
-    _ZN14Class_000A2078C2Eii((Unk_func_00086B4C_0*) arg0, arg1, arg2);
-    *arg0 = &D_000A2260;
-}
-
-void func_00089180(s32 **arg0, s32 arg1, s32 arg2) {
-    _ZN14Class_000A2078C2Eii((Unk_func_00086B4C_0*) arg0, arg1, arg2);
-    *arg0 = &D_000A2260;
+Class_000A2260::Class_000A2260(s32 arg1, s32 arg2) : Class_000A2078((int) (arg1), (int) (arg2)) {
 }
 
 Class_000A2260::~Class_000A2260() {
@@ -344,14 +314,7 @@ s32 func_000893D0(Class_000A22A0 *arg0) {
     return arg0->unk10;
 }
 
-void func_000893D8(s32 **arg0, s32 arg1, s32 arg2) {
-    _ZN14Class_000A2078C2Eii((Unk_func_00086B4C_0*) arg0, arg1, arg2);
-    *arg0 = &D_000A2290;
-}
-
-void func_00089408(s32 **arg0, s32 arg1, s32 arg2) {
-    _ZN14Class_000A2078C2Eii((Unk_func_00086B4C_0*) arg0, arg1, arg2);
-    *arg0 = &D_000A2290;
+Class_000A2290::Class_000A2290(s32 arg1, s32 arg2) : Class_000A2078((int) (arg1), (int) (arg2)) {
 }
 
 Class_000A2290::~Class_000A2290() {
@@ -382,14 +345,7 @@ s32 func_00089658(Class_000A22D0 *arg0) {
     return arg0->unk10;
 }
 
-void func_00089660(s32 **arg0, s32 arg1, s32 arg2) {
-    _ZN14Class_000A2078C2Eii((Unk_func_00086B4C_0*) arg0, arg1, arg2);
-    *arg0 = &D_000A22C0;
-}
-
-void func_00089690(s32 **arg0, s32 arg1, s32 arg2) {
-    _ZN14Class_000A2078C2Eii((Unk_func_00086B4C_0*) arg0, arg1, arg2);
-    *arg0 = &D_000A22C0;
+Class_000A22C0::Class_000A22C0(s32 arg1, s32 arg2) : Class_000A2078((int) (arg1), (int) (arg2)) {
 }
 
 Class_000A22C0::~Class_000A22C0() {

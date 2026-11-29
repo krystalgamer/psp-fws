@@ -126,14 +126,7 @@ s32 func_000877F0(struct Unk_func_000877F0_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_0873D4", func_000877F8);
 
-void func_00087800(s32 **arg0, s32 arg1, s32 arg2) {
-    _ZN14Class_000A20D0C2Eii((Unk_func_00087424_0*) arg0, arg1, arg2);
-    *arg0 = &D_000A20F8;
-}
-
-void func_00087830(s32 **arg0, s32 arg1, s32 arg2) {
-    _ZN14Class_000A20D0C2Eii((Unk_func_00087424_0*) arg0, arg1, arg2);
-    *arg0 = &D_000A20F8;
+Class_000A20F8::Class_000A20F8(s32 arg1, s32 arg2) : Class_000A20D0((int) (arg1), (int) (arg2)) {
 }
 
 Class_000A20F8::~Class_000A20F8() {
