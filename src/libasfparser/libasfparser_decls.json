@@ -4,6 +4,7 @@
   "func_00000214": "s32 func_00000214(s32 arg0, s32 arg1, void **arg2);",
   "func_00000548": "void func_00000548(void *arg0, s32 arg1, s32 arg2, s32 arg3);",
   "func_00000698": "s32 func_00000698(s32, s32, s32, s32);",
+  "func_00000698_v260": "s32 func_00000698_v260(s32, s32, s32, s32);",
   "func_00000698_v271": "s32 func_00000698_v271(s32, s32, s32, s32);",
   "func_000006D8": "void func_000006D8(void *arg0);",
   "func_00000750": "s32 func_00000750(s32);",

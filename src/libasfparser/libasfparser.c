@@ -61,7 +61,30 @@ s32 sceAsfInitParser(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #endif
 
 #if FW_VERSION == 260
-INCLUDE_ASM("nonmatchings/libasfparser", sceAsfInitParser);
+s32 sceAsfInitParser(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 var_v0;
+
+    var_v0 = 0x86400001;
+    if (arg0 != NULL) {
+        var_v0 = func_00000698_v260((s32) arg0, arg1, arg2, arg3);
+        if (var_v0 >= 0) {
+            var_v0 = func_00002640((s32) arg0);
+            if (var_v0 >= 0) {
+                var_v0 = func_00002998((s32) arg0);
+                if (var_v0 >= 0) {
+                    var_v0 = func_00002B34((s32) arg0);
+                    if (var_v0 >= 0) {
+                        var_v0 = func_00000860((s32) arg0);
+                        if (var_v0 >= 0) {
+                            var_v0 = func_00001E7C((s32) arg0);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return var_v0;
+}
 #endif
 
 #if FW_VERSION == 250
@@ -1112,7 +1135,16 @@ INCLUDE_ASM("nonmatchings/libasfparser", func_000044E4);
 INCLUDE_ASM("nonmatchings/libasfparser", func_00004568);
 
 INCLUDE_ASM("nonmatchings/libasfparser", func_00004700);
-#else
+#endif
+
+#if FW_VERSION >= 260 && FW_VERSION < 282
+void func_0000478C(struct Unk_func_0000478C_0 *arg0, s32 arg1) {
+    func_000047A0(arg0);
+    arg0->unk2CC = arg1;
+}
+#endif
+
+#if FW_VERSION == 250
 INCLUDE_ASM("nonmatchings/libasfparser", func_0000478C);
 #endif
 
