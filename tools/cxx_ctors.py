@@ -108,7 +108,7 @@ def meminit_split(body):
     lines, inits = body.split("\n"), []
     while lines:
         m = re.match(r"^    (?:this->unk([0-9A-F]+)|M2C_FIELD\(this, [\w ]+\*, (0x[0-9A-Fa-f]+|\d+)\)) = "
-                     r"(-?(?:0x[0-9A-Fa-f]+|\d+)|NULL);$", lines[0])
+                     r"(-?(?:0x[0-9A-Fa-f]+|\d+)|NULL|arg\d+);$", lines[0])
         if not m:
             break
         o = int(m[1], 16) if m[1] else int(m[2], 0)
