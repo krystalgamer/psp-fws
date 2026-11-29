@@ -1495,11 +1495,11 @@ void func_0000D6C8(void) {
 #if FW_VERSION < 260
 void func_0000D6C8(void) {
     void *sp0;
-    _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, _ZN3vsh15GetString_EnterE6Locale(-1));
+    _ZN3vsh31SetButtonNavigationString_EnterEPKw(&sp0, ((s32) vsh::GetString_Enter((Locale) (-1))));
     func_000020C4(&sp0);
-    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, _ZN3vsh14GetString_BackE6Locale(-1));
+    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, ((s32) vsh::GetString_Back((Locale) (-1))));
     func_000020C4(&sp0);
-    _ZN3vsh32SetButtonNavigationString_OptionEPKw(&sp0, _ZN3vsh16GetString_OptionE6Locale(-1));
+    _ZN3vsh32SetButtonNavigationString_OptionEPKw(&sp0, ((s32) vsh::GetString_Option((Locale) (-1))));
     func_000020C4(&sp0);
 }
 #endif

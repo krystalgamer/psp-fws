@@ -16,9 +16,6 @@
   "_ZN14Class_00022B58D1Ev": "void _ZN14Class_00022B58D1Ev(M2C_UNK **arg0);",
   "_ZN14Class_00022B58D2Ev": "void _ZN14Class_00022B58D2Ev(M2C_UNK **arg0);",
   "_ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_": "M2C_UNK _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(M2C_UNK *, s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);",
-  "_ZN3vsh14GetString_BackE6Locale": "s32 _ZN3vsh14GetString_BackE6Locale(M2C_UNK);",
-  "_ZN3vsh15GetString_EnterE6Locale": "s32 _ZN3vsh15GetString_EnterE6Locale(M2C_UNK);",
-  "_ZN3vsh16GetString_OptionE6Locale": "s32 _ZN3vsh16GetString_OptionE6Locale(M2C_UNK);",
   "_ZN3vsh30SetButtonNavigationString_BackEPKw": "M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);",
   "_ZN3vsh31SetButtonNavigationString_EnterEPKw": "M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);",
   "_ZN3vsh32SetButtonNavigationString_OptionEPKw": "M2C_UNK _ZN3vsh32SetButtonNavigationString_OptionEPKw(void *, s32);",
@@ -528,7 +525,7 @@
   "vsh_FA1DE461": "M2C_UNK vsh_FA1DE461(s32, M2C_UNK *, void *);"
  },
  "types": {
-  "0_cxx_calls": "#ifdef __cplusplus\nnamespace paf {\nclass PhSRender {\npublic:\n    int SetStyle(int, int);\n};\n}\nnamespace paf {\nclass PhAppear {\npublic:\n    static int ShadowRender();\n};\n}\nnamespace paf {\nclass PhHandler {\npublic:\n    int KillTimerCB(int);\n};\n}\nextern \"C++\" {\nnamespace vsh {\n    int GetString_Back();\n    int GetString_Enter();\n    int GetString_Option();\n}\n}\nnamespace vsh {\nclass MessageDialog {\npublic:\n    int HideDelete();\n};\n}\n#endif",
+  "0_cxx_calls": "#ifdef __cplusplus\nnamespace paf {\nclass PhSRender {\npublic:\n    int SetStyle(int, int);\n};\n}\nnamespace paf {\nclass PhAppear {\npublic:\n    static int ShadowRender();\n};\n}\nnamespace paf {\nclass PhHandler {\npublic:\n    int KillTimerCB(int);\n};\n}\nextern \"C++\" {\nnamespace vsh {\n    int GetString_Back();\n    int GetString_Enter();\n    int GetString_Option();\n}\n}\nnamespace vsh {\nclass MessageDialog {\npublic:\n    int HideDelete();\n};\n}\nenum Locale {};\nextern \"C++\" {\nnamespace vsh {\n    int GetString_Back(Locale);\n    int GetString_Enter(Locale);\n    int GetString_Option(Locale);\n}\n}\n#endif",
   "Class_00021E38": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00021E38 is data (vptr = label - 8 + 8) */\nclass Class_00021E38 : public Class_000226A0 {\npublic:\n    virtual ~Class_00021E38();\n};\n#endif",
   "Class_000224C8": "#ifdef __cplusplus\n/* vtable _ZTV14Class_000224C8 is data (vptr = label - 8 + 8) */\nclass Class_000224C8 {\npublic:\n    virtual ~Class_000224C8();\n};\n#endif",
   "Class_00022508": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00022508 is data (vptr = label - 8 + 8) */\nclass Class_00022508 {\npublic:\n    virtual ~Class_00022508();\n};\n#endif",
