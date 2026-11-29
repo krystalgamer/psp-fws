@@ -397,11 +397,7 @@ void rtfree(struct rtentry *rt) {
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/pspnet_inet_route", rtioctl);
-#endif
-
-#if FW_VERSION == 271
+#if FW_VERSION >= 201 && FW_VERSION < 282
 s32 rtioctl(u32 cmd, void *data) {
     return 0x5F;
 }
