@@ -49,11 +49,21 @@ INCLUDE_ASM("nonmatchings/pafmini_0C5C84", sceGumLoadMatrix);
 
 INCLUDE_ASM("nonmatchings/pafmini_0C5C84", func_000E5CD4);
 
-INCLUDE_ASM("nonmatchings/pafmini_0C5C84", sceGumDrawArray);
+void sceGumDrawArray(int prim, int vtype, int count, const void *indices, const void *vertices)
+{
+	__checkUpdate();
+	sceGuDrawArray(prim, vtype, count, indices, vertices);
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_0C5C84", sceGumDrawArrayN);
+void sceGumDrawArrayN(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    __checkUpdate();
+    sceGuDrawArrayN(arg0, arg1, arg2, arg3, arg4, arg5);
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_0C5C84", sceGumDrawBezier);
+void sceGumDrawBezier(s32 arg0, s32 arg1, s32 arg2, void *arg3, void *arg4) {
+    __checkUpdate();
+    sceGuDrawBezier(arg0, arg1, arg2, (s32) arg3, (s32) arg4);
+}
 
 void sceGumDrawSpline(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     __checkUpdate();
