@@ -484,7 +484,7 @@ s32 PSJSError::IsSubClass(unsigned short const* cxxp1) const {
 
     var_a2 = 1;
     if ((s32) arg1 != (s32) &D_0016FC7C) {
-        var_a2 = _ZNK10PSJSObject10IsSubClassEPKt(arg0, arg1);
+        var_a2 = ((s32) ((PSJSObject *) (arg0))->PSJSObject::IsSubClass((unsigned short const*) (arg1)));
     }
     return var_a2;
 }

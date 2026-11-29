@@ -4168,7 +4168,6 @@ M2C_UNK _ZNK3paf7PhSPrim8GetStyleEiRi(s32);
 s16 _ZNK3paf7Surface13GetActivePageENS0_8PageModeE(struct Unk_scePaf_0598FFD6_0 *arg0, s32 arg1);
 s32 _ZNK3paf8PhButton9IsInheritEPKc(s32 arg0, s32 arg1);
 s32 _ZNK3paf8PhWidget10GetTextureERNS_12SurfaceRCPtrINS_7SurfaceEEEi(Class_000D8898 *arg0);
-s32 _ZNK3paf8PhWidget9IsInheritEPKc(s32 arg0, s32 arg1);
 s32 _ZNK3paf9PhSRender8GetStyleEiR4vec4(void);
 s32 _ZNK3paf9PhSRender8GetStyleEiRb(void);
 s32 _ZNK3paf9PhSRender8GetStyleEiRf(void);

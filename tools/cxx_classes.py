@@ -402,7 +402,7 @@ def main():
             if m:
                 cls = m[2]
         cls = cls or cname.get(ci) or "Class_" + (g0["vptr_label"] or "").replace("D_", "")
-        todo, why = {}, Counter()
+        todo, why, vwhy = {}, Counter(), {}
         for v, g in c["by"].items():
             names = [n for _, n in g["funcs"]]
             if all(MANGLED.match(n) for n in names) and (not nt or any(
@@ -411,9 +411,11 @@ def main():
                 continue  # done (a non-trivial base with mangled names may still be asm)
             if any(n.startswith("_Z") and not MANGLED.match(n) for n in names):
                 why["real (exported) names"] += 1
+                vwhy[v] = "real (exported) names"
                 continue
             if tuple(g["sizes"]) != sizes or not g["vptr"] or not g["vtable_zero"] or not g["vptr_label"]:
                 why["vtable"] += 1
+                vwhy[v] = "vtable"
                 continue
             where = None
             for f, lst in comp[v].items():
@@ -440,6 +442,7 @@ def main():
                 if len(cl) != len(names) or len(d0x) != 1 or sorted(cl[-1]) != sorted(cl[0] + d0x) \
                         or nbr[-1] != nbr[0] or g["sizes"][-1] - g["sizes"][0] > 0x30:
                     why["not a D2/D1/D0 triple"] += 1
+                    vwhy[v] = "not a D2/D1/D0 triple"
                     continue
                 es = ents[where[0]]
                 cs = [es[k] for k in where[1][:-1] if es[k].kind == "cfunc"]
@@ -454,13 +457,16 @@ def main():
                     if os.environ.get("CXX_DEBUG") and cs:
                         print("DBG", g["vptr_label"], cs[0].text[:240].replace("\n", " / "))
                     why["dtor body not in C (or not convertible)"] += 1
+                    vwhy[v] = "dtor body not in C (or not convertible)"
                     continue
             elif not flags.startswith("cc1plus") or template_shapes(flags, sizes[0])[k3:] != [list(x) for x in g["shapes"]]:
                 why["code differs from the unit's compiler"] += 1
+                vwhy[v] = "code differs from the unit's compiler"
                 continue
             lu = label_unit(v, g["vptr_label"])
             if lu is None:
                 why["vtable label not found"] += 1
+                vwhy[v] = "vtable label not found"
                 continue
             todo[v] = {"names": names, "where": where, "label": g["vptr_label"], "label_unit": lu,
                        "base": body[1] if nt else g["base"], "funcs": g["funcs"],
@@ -474,6 +480,9 @@ def main():
             continue
         if why:
             reasons["some versions skipped"] += 1
+            for v, w in vwhy.items():
+                for _, n in c["by"][v]["funcs"]:
+                    NAME_WHY.setdefault(n, "version skipped: " + w)
         fields = {}
         for t in todo.values():
             for o, f in t["fields"].items():
@@ -617,6 +626,14 @@ def main():
                 if len(keep_v) < len(p["todo"]):
                     for c, v in added:
                         asm_bases.get(c, {}).pop(v, None)
+                    rest = {v: t for v, t in p["todo"].items() if v not in keep_v}
+                    if len(cnt) == 2 and set(rest) <= set(vb):
+                        # the other versions' base is one other class: a class of their own (same code,
+                        # another base), converted as a separate plan
+                        k = 2
+                        while f"{p['cls']}_b{k}" in taken or any(q["cls"] == f"{p['cls']}_b{k}" for q in plans):
+                            k += 1
+                        plans.append(dict(p, cls=f"{p['cls']}_b{k}", todo=rest, partial=True, done=[]))
                     p["todo"] = {v: t for v, t in p["todo"].items() if v in keep_v}
                     p["partial"] = True
                     del state[id(p)]
@@ -638,13 +655,31 @@ def main():
             for t in p["todo"].values():
                 for n in t["names"]:
                     NAME_WHY[n] = "base not a class: " + str(t["base"])
+        elif p["cls"] in declared and declared[p["cls"]] != p["base_cls"] \
+                and any(MANGLED.match(n) for t in p["todo"].values() for n in t["names"]):
+            reasons["declared with another base"] += 1  # its names are the class's already (bases of others)
+            for t in p["todo"].values():
+                for n in t["names"]:
+                    NAME_WHY[n] = f"declared with another base ({declared[p['cls']]} vs {p['base_cls']}), named"
         elif p["cls"] in declared and declared[p["cls"]] != p["base_cls"]:
-            reasons["declared with another base"] += 1
+            # declared by other versions with another base: these versions' class of its own
+            k = 2
+            while f"{p['cls']}_b{k}" in declared and declared[f"{p['cls']}_b{k}"] != p["base_cls"] \
+                    or any(q["cls"] == f"{p['cls']}_b{k}" and q is not p and q.get("base_cls") != p["base_cls"] for q in plans):
+                k += 1
+            p["cls"] = f"{p['cls']}_b{k}"
+            reasons["split from a class with another base"] += 1
+            ok.append(p)
         else:
             ok.append(p)
     ok.sort(key=lambda p: (p["base_cls"] or "") in {q["cls"] for q in ok})  # bases first in the decls
     if a.exclude:
         ex = set(a.exclude.split(","))
+        for p in ok:
+            if p["cls"] in ex or p["base_cls"] in ex:
+                for t in p["todo"].values():
+                    for n in t["names"]:
+                        NAME_WHY[n] = "excluded (mismatch): " + (p["cls"] if p["cls"] in ex else "base " + p["base_cls"])
         ok = [p for p in ok if p["cls"] not in ex and p["base_cls"] not in ex]
     if a.limit:
         ok = ok[:a.limit]

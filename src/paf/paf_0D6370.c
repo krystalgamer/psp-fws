@@ -548,7 +548,7 @@ s32 paf::PhButton::IsInherit(char const* cxxp1) const {
 
     var_v0 = 1;
     if (D_001A47B4 != arg1) {
-        var_v0 = _ZNK3paf8PhWidget9IsInheritEPKc(arg0, arg1);
+        var_v0 = ((s32) ((paf::PhWidget *) (arg0))->paf::PhWidget::IsInherit((char const*) (arg1)));
     }
     return var_v0;
 }

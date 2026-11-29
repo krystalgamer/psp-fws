@@ -48,7 +48,7 @@ void *func_00028540(s32 arg0, s32 arg1) {
     var_v0 = D_000B61F4;
     if (var_v0 == 0) {
         temp_v0 = ((s32) operator new((unsigned int) (0x10)));
-        _ZN14Class_000B10E0C1Eii(temp_v0, arg0, arg1);
+        new ((void *) (temp_v0)) Class_000B10E0((int) (arg0), (int) (arg1));
         D_000B61F4 = (s32) temp_v0;
         var_v0 = (s32) temp_v0;
     }
@@ -64,7 +64,7 @@ void *func_00028540(s32 arg0, s32 arg1) {
     var_v0 = D_000B61F4;
     if (var_v0 == 0) {
         temp_v0 = ((s32) operator new((unsigned int) (0x10)));
-        _ZN14Class_000B10E0C1Eii(temp_v0, arg0, arg1);
+        new ((void *) (temp_v0)) Class_000B10E0((int) (arg0), (int) (arg1));
         D_000B61F4 = (s32) temp_v0;
         var_v0 = (s32) temp_v0;
     }
@@ -80,7 +80,7 @@ void *func_00028540(s32 arg0, s32 arg1) {
     var_v0 = D_000B61F4;
     if (var_v0 == 0) {
         temp_v0 = ((s32) operator new((unsigned int) (0x10)));
-        _ZN14Class_000B10E0C1Eii(temp_v0, arg0, arg1);
+        new ((void *) (temp_v0)) Class_000B10E0((int) (arg0), (int) (arg1));
         D_000B61F4 = (s32) temp_v0;
         var_v0 = (s32) temp_v0;
     }

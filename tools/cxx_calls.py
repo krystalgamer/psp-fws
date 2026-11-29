@@ -362,21 +362,31 @@ def declared_already(text, cb, m):
     return existing_ret(text, cb, mm[1], params) is not None
 
 
+TYPEDEFS = {"s32": "int", "u32": "unsignedint", "s16": "short", "u16": "unsignedshort", "s8": "signedchar",
+            "u8": "unsignedchar", "f32": "float", "M2C_UNK": "int"}
+
+
 def existing_ret(text, cls_block, meth, params):
     """Return type of an existing declaration of meth(params) in a class block, or None."""
     body = text[cls_block[0]:cls_block[1]]
     def norm(s):  # `const char *` == `char const*`, paf::View == View inside namespace paf
         s = re.sub(r"\s+", " ", s).strip()
         s = re.sub(r"^const (\w+)", r"\1 const", s)
-        return re.sub(r"\s+", "", s).replace("paf::", "").replace("vsh::", "")
+        s = re.sub(r"\s+", "", s).replace("paf::", "").replace("vsh::", "")
+        base = re.match(r"^(\w+)(.*)$", s)
+        if base and base[1] in TYPEDEFS:  # s32 == int, ...
+            s = TYPEDEFS[base[1]] + base[2]
+        return s
     TW = {"int", "char", "short", "long", "float", "double", "bool", "void", "unsigned", "signed", "const"}
 
     def strip_name(p):
         mm = re.match(r"^(.*?[\s*&])(\w+)$", p.strip())
         return mm[1].strip() if mm and mm[2] not in TW and mm[1].strip() else p.strip()
     for m in re.finditer(rf"^\s*(?:virtual\s+|static\s+)?(.*?)\b{re.escape(meth)}\s*\(([^)]*)\)", body, re.M):
-        ps = [strip_name(p) for p in CM.split_top(m[2]) if p.strip()]
-        if [norm(p) for p in ps] == [norm(p) for p in params]:
+        if m[1].rstrip().endswith("~"):
+            continue  # the destructor
+        ps = [strip_name(p) for p in CM.split_top(m[2]) if p.strip() and p.strip() != "void"]
+        if [norm(p) for p in ps] == [norm(p) for p in params if p.strip() != "void"]:
             return m[1].strip() or "void"
     return None
 
@@ -612,6 +622,10 @@ def main():
         for en in sorted(used_enums):
             ns, _, cn = en.rpartition("::")
             if re.search(rf"\b(?:enum|class|struct|typedef)\b[^;{{]*\b{cn}\b", alltypes):
+                continue
+            if ns in SHARED:  # the shared header's classes use it: declared there, before them
+                tshared[ns] = tshared[ns].replace("#ifdef __cplusplus\n", f"#ifdef __cplusplus\nnamespace {ns} {{ enum {cn} {{}}; }}\n", 1)
+                alltypes += tshared[ns]
                 continue
             gen.insert(0, f"namespace {ns} {{ enum {cn} {{}}; }}\n" if ns else f"enum {cn} {{}};\n")
         if gen:  # added to an earlier run's block (its declarations are still used)

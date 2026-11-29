@@ -246,6 +246,8 @@ __asm__(".globl _ZTV14Class_00097CA8\n_ZTV14Class_00097CA8 = D_00097CA8 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/music_main_plugin_092074", D_00097CB8);
 
+__asm__(".globl _ZTV16Class_00097CB8_2\n_ZTV16Class_00097CB8_2 = D_00097CB8 - 8\n");
+
 INCLUDE_RODATA("nonmatchings/music_main_plugin_092074", D_0009ED28);
 
 INCLUDE_RODATA("nonmatchings/music_main_plugin_092074", D_00097CF0);
@@ -467,20 +469,7 @@ void func_0008672C(Unk_func_00087A18_0 *arg0) {
     M2C_FIELD(arg0, s32 *, 0x28) = 0;
 }
 
-void func_00085780(s32 **arg0) {
-    *arg0 = &D_00097CB8;
-    _ZN14Class_00097DA8D2Ev();
-}
-
-void func_00086794(M2C_UNK **arg0) {
-    *arg0 = &D_00097CB8;
-    _ZN14Class_00097DA8D2Ev();
-}
-
-void func_000857D0(s32 **arg0) {
-    *arg0 = &D_00097CB8;
-    _ZN14Class_00097DA8D2Ev();
-    operator delete((void *) (arg0));
+Class_00097CB8_2::~Class_00097CB8_2() {
 }
 
 s32 func_00085808(void) {

@@ -5406,7 +5406,7 @@ s32 func_00009458(void) {
     s32 temp_s0;
 
     paf::Sleep(0x1F4);
-    _ZN3vsh9PowerLockC1Ev(&sp0);
+    new ((void *) (&sp0)) vsh::PowerLock();
     temp_s0 = func_00000770();
     ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
     return temp_s0;

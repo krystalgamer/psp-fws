@@ -7,7 +7,6 @@
   "_ZN3paf4View6UnloadEPS0_PFvPKcE": "M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(s32, M2C_UNK *);",
   "_ZN3paf4View8PageOpenEPKcii": "M2C_UNK _ZN3paf4View8PageOpenEPKcii(s32, M2C_UNK *, M2C_UNK, M2C_UNK);",
   "_ZN3paf4View9PageCloseEPKc": "M2C_UNK _ZN3paf4View9PageCloseEPKc(void *self, char *);",
-  "_ZN3vsh9PowerLockC1Ev": "M2C_UNK _ZN3vsh9PowerLockC1Ev(void *);",
   "func_00000000": "M2C_UNK func_00000000();",
   "func_0000015C": "void func_0000015C(void);",
   "func_0000030C": "s32 func_0000030C(s32 arg0);",
