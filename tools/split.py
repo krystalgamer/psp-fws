@@ -102,50 +102,6 @@ def fix_unsupported(asm_dir: Path, reloc_roms=frozenset()):
                 changed = True
         if changed:
             path.write_text("".join(lines))
-    group_cross_branches(asm_dir)
-
-
-def group_cross_branches(asm_dir: Path):
-    """Functions that PC-branch into each other's labels must share one section in a
-    -ffunction-sections unit (INCLUDE_ASM_FUNCTION_SECTIONS): gas can't branch across sections."""
-    mark = ".ifdef INCLUDE_ASM_FUNCTION_SECTIONS\n"
-    for d in {p.parent for p in asm_dir.rglob("*.s") if "nonmatchings" in p.parts}:
-        files = sorted(d.glob("*.s"))
-        texts = {p: p.read_text() for p in files}
-        owner = {}
-        for p, t in texts.items():
-            for lab in re.findall(r"^\s*(\.L\w+):", t, re.M):
-                owner.setdefault(lab, p)
-            for lab in re.findall(r"^(?:glabel|jlabel)\s+(\w+)", t, re.M):
-                owner.setdefault(lab, p)
-        parent = {p: p for p in files}
-
-        def find(p):
-            while parent[p] != p:
-                parent[p] = parent[parent[p]]
-                p = parent[p]
-            return p
-        for p, t in texts.items():
-            for line in t.splitlines():
-                m = INSN_RE.match(line)
-                if not m or not m["op"].startswith("b"):
-                    continue
-                ops = line.split("*/", 1)[-1].split()[1:]
-                q = owner.get(ops[-1].split(",")[-1]) if ops else None
-                if q is not None and q != p:
-                    parent[find(p)] = find(q)
-        comp = {}
-        for p in files:
-            comp.setdefault(find(p), []).append(p)
-        for ps in comp.values():
-            if len(ps) < 2:
-                continue
-            name = min(ps).stem
-            for p in ps:
-                t = texts[p]
-                if mark in t:
-                    continue
-                p.write_text(f'{mark}.section .text.{name},"ax",@progbits\n.endif\n' + t)
 
 
 def cfg_module(cfg):
