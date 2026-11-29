@@ -3,7 +3,7 @@
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
-#if FW_VERSION == 201
+#if FW_VERSION >= 201
 s32 func_00041CE8(s32 arg0, s32 arg1) {
     s32 var_v0;
 
@@ -27,6 +27,10 @@ s32 func_00041D30(s32 arg0, s32 arg1) {
 #endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_041CE8", func_00041D5C);
+
+#if FW_VERSION == 250
+INCLUDE_ASM("nonmatchings/msvideo_plugin_041CE8", func_0002AC48);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_041CE8", func_00041DD4);
 
