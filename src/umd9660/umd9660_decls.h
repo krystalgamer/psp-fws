@@ -410,6 +410,7 @@ u8 func_000053D8(void);
 u8 func_000053E4(void);
 u8 func_000053F0(void);
 u32 func_00005420(s32 arg0);
+s32 func_00005674(SceUmdDrive *umd, SceUmdCdSpeedCmd *cmd);
 void func_00005B20(s32 arg0);
 void func_00005B2C(s32 arg0);
 s32 look_ctype_table(s32 c);
