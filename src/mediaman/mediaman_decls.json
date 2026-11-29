@@ -30,6 +30,7 @@
   "sceGpioPortSet": "M2C_UNK sceGpioPortSet(M2C_UNK);",
   "sceGpioSetIntrMode": "M2C_UNK sceGpioSetIntrMode(M2C_UNK, M2C_UNK);",
   "sceGpioSetPortMode": "s32 sceGpioSetPortMode(M2C_UNK, M2C_UNK);",
+  "sceKernelChangeThreadPriority": "M2C_UNK sceKernelChangeThreadPriority(s32, s32);",
   "sceKernelClearEventFlag": "#if FW_VERSION == 103\ns32 sceKernelClearEventFlag(s32, u32);\n#endif",
   "sceKernelCpuResumeIntr": "void sceKernelCpuResumeIntr(s32);",
   "sceKernelCpuSuspendIntr": "s32 sceKernelCpuSuspendIntr(void);",
@@ -71,7 +72,9 @@
   "strcmp": "s32 strcmp(s32, M2C_UNK *);"
  },
  "types": {
-  "SceMediaMan": "/* media manager control block (uOFW SceMediaMan); 1.5x: no replace callback */\ntypedef struct {\n    u32 activateGp; /* 0x00 */\n    u32 deactivateGp; /* 0x04 */\n    u32 infoGp; /* 0x08 */\n    u32 mediaPresentGp; /* 0x0C */\n#if FW_VERSION >= 201\n    u32 replaceGp; /* 0x10 */\n#endif\n    void *activateParam; /* 0x10 (2.01+: 0x14) */\n    void *deactivateParam; /* 0x14 (2.01+: 0x18) */\n    void *infoDiscInfo; /* 0x18 (2.01+: 0x1C) */\n    void *mediaPresentParam; /* 0x1C (2.01+: 0x20) */\n    s32 (*infoCb)(void *discInfo); /* 0x20 (2.01+: 0x24) */\n    s32 (*mediaPresentCb)(void *param); /* 0x24 (2.01+: 0x28) */\n    s32 (*activateCb)(s32 mode, void *param); /* 0x28 (2.01+: 0x2C) */\n    s32 (*deactivateCb)(s32 mode, void *param); /* 0x2C (2.01+: 0x30) */\n#if FW_VERSION >= 201\n    s32 (*replaceCb)(s32 status); /* 0x34 */\n#endif\n} SceMediaMan;"
+  "SceMediaMan": "/* media manager control block (uOFW SceMediaMan); 1.5x: no replace callback */\ntypedef struct {\n    u32 activateGp; /* 0x00 */\n    u32 deactivateGp; /* 0x04 */\n    u32 infoGp; /* 0x08 */\n    u32 mediaPresentGp; /* 0x0C */\n#if FW_VERSION >= 201\n    u32 replaceGp; /* 0x10 */\n#endif\n    void *activateParam; /* 0x10 (2.01+: 0x14) */\n    void *deactivateParam; /* 0x14 (2.01+: 0x18) */\n    void *infoDiscInfo; /* 0x18 (2.01+: 0x1C) */\n    void *mediaPresentParam; /* 0x1C (2.01+: 0x20) */\n    s32 (*infoCb)(void *discInfo); /* 0x20 (2.01+: 0x24) */\n    s32 (*mediaPresentCb)(void *param); /* 0x24 (2.01+: 0x28) */\n    s32 (*activateCb)(s32 mode, void *param); /* 0x28 (2.01+: 0x2C) */\n    s32 (*deactivateCb)(s32 mode, void *param); /* 0x2C (2.01+: 0x30) */\n#if FW_VERSION >= 201\n    s32 (*replaceCb)(s32 status); /* 0x34 */\n#endif\n} SceMediaMan;",
+  "hand_func_00001B2C": "#if FW_VERSION == 103\n#endif",
+  "hand_func_00002480": "#if FW_VERSION == 103\n#endif"
  },
  "vars": {
   "D_00000FD0": "extern s32 D_00000FD0;",
