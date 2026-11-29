@@ -1925,7 +1925,15 @@ INCLUDE_ASM("nonmatchings/sysmem", func_0000547C);
 
 INCLUDE_ASM("nonmatchings/sysmem", func_000054C8);
 
-INCLUDE_ASM("nonmatchings/sysmem", func_000054FC);
+s32 func_000054FC(const char *s, s32 max) {
+    u32 n = 0;
+    if (s == NULL) {
+        return 0;
+    }
+    for (; *s++ != '\0' && n < max; n++) {
+    }
+    return n;
+}
 
 INCLUDE_ASM("nonmatchings/sysmem", func_00005544);
 #endif
