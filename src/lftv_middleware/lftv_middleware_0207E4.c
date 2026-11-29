@@ -211,15 +211,29 @@ s32 func_00022384(void) {
     return -1;
 }
 
+#if FW_VERSION == 352
 void func_0002238C(M2C_UNK **arg0) {
     func_00043FA4();
     *arg0 = &D_000555C0;
 }
+#else
+void func_0002238C(M2C_UNK **arg0) {
+    _ZN14Class_00056BA8C2Ev();
+    *arg0 = &D_000555C0;
+}
+#endif
 
+#if FW_VERSION == 352
 void func_000223BC(M2C_UNK **arg0) {
     func_00043FA4();
     *arg0 = &D_000555C0;
 }
+#else
+void func_000223BC(M2C_UNK **arg0) {
+    _ZN14Class_00056BA8C2Ev();
+    *arg0 = &D_000555C0;
+}
+#endif
 
 void func_000223EC(M2C_UNK **arg0) {
     func_00044064();

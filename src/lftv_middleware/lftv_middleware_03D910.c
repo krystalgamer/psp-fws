@@ -709,6 +709,15 @@ INCLUDE_ASM("nonmatchings/lftv_middleware_03D910", func_00041664);
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_03D910", func_000416C0);
 
+#if FW_VERSION < 352
+Class_00056AD0::Class_00056AD0(s32 arg1, s32 arg2) {
+    this->unk4 = 0;
+    func_000443A4((s32) ((u8 *)this + 8), arg1);
+    func_00042110((s32) (&this->unk1C), arg2);
+    this->unk1C = &D_00056AA0;
+    func_0003DA68((s32) ((u8 *)this + 0x34), 0, 0);
+}
+#else
 void func_0004171C(struct Unk_func_0004171C_0 *arg0, s32 arg1, s32 arg2) {
     arg0->unk0 = &D_00056AD0;
     arg0->unk4 = 0;
@@ -726,7 +735,17 @@ void func_0004178C(struct Unk_func_0004178C_0 *arg0, s32 arg1, s32 arg2) {
     arg0->unk1C = &D_00056AA0;
     func_0003DA68((s32) ((u8 *)arg0 + 0x34), 0, 0);
 }
+#endif
 
+#if FW_VERSION < 352
+Class_00056AD0::Class_00056AD0(s32 arg1, s32 arg2, s32 arg3) {
+    this->unk4 = 0;
+    func_000443A4((s32) ((u8 *)this + 8), arg1);
+    func_00042110((s32) (&this->unk1C), arg2);
+    this->unk1C = &D_00056AA0;
+    func_0003DB94((s32) ((u8 *)this + 0x34), arg3);
+}
+#else
 void func_000417FC(struct Unk_func_000417FC_0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     arg0->unk0 = &D_00056AD0;
     arg0->unk4 = 0;
@@ -744,6 +763,7 @@ void func_00041874(struct Unk_func_00041874_0 *arg0, s32 arg1, s32 arg2, s32 arg
     arg0->unk1C = &D_00056AA0;
     func_0003DB94((s32) ((u8 *)arg0 + 0x34), arg3);
 }
+#endif
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_03D910", func_000418EC);
 
@@ -1033,25 +1053,53 @@ INCLUDE_ASM("nonmatchings/lftv_middleware_03D910", func_00043D5C);
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_03D910", func_00043D8C);
 
+#if FW_VERSION == 352
 void func_00043DBC(M2C_UNK **arg0, s32 arg1, s32 arg2) {
     func_0004171C((Unk_func_0004171C_0*) arg0, arg1, arg2);
     *arg0 = &D_00056B90;
 }
+#else
+void func_00043DBC(M2C_UNK **arg0, s32 arg1, s32 arg2) {
+    _ZN14Class_00056AD0C2Eii((Unk_func_0004171C_0*) arg0, arg1, arg2);
+    *arg0 = &D_00056B90;
+}
+#endif
 
+#if FW_VERSION == 352
 void func_00043DEC(M2C_UNK **arg0, s32 arg1, s32 arg2) {
     func_0004171C((Unk_func_0004171C_0*) arg0, arg1, arg2);
     *arg0 = &D_00056B90;
 }
+#else
+void func_00043DEC(M2C_UNK **arg0, s32 arg1, s32 arg2) {
+    _ZN14Class_00056AD0C2Eii((Unk_func_0004171C_0*) arg0, arg1, arg2);
+    *arg0 = &D_00056B90;
+}
+#endif
 
+#if FW_VERSION == 352
 void func_00043E1C(M2C_UNK **arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_000417FC((Unk_func_000417FC_0*) arg0, arg1, arg2, arg3);
     *arg0 = &D_00056B90;
 }
+#else
+void func_00043E1C(M2C_UNK **arg0, s32 arg1, s32 arg2, s32 arg3) {
+    _ZN14Class_00056AD0C2Eiii((Unk_func_000417FC_0*) arg0, arg1, arg2, arg3);
+    *arg0 = &D_00056B90;
+}
+#endif
 
+#if FW_VERSION == 352
 void func_00043E4C(M2C_UNK **arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_000417FC((Unk_func_000417FC_0*) arg0, arg1, arg2, arg3);
     *arg0 = &D_00056B90;
 }
+#else
+void func_00043E4C(M2C_UNK **arg0, s32 arg1, s32 arg2, s32 arg3) {
+    _ZN14Class_00056AD0C2Eiii((Unk_func_000417FC_0*) arg0, arg1, arg2, arg3);
+    *arg0 = &D_00056B90;
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_03D910", func_00043E7C);
 
@@ -1084,26 +1132,55 @@ void func_00043F84(struct Unk_func_00041CF8_0 *arg0) {
     func_00041CF8(arg0);
 }
 
+#if FW_VERSION == 352
 INCLUDE_ASM("nonmatchings/lftv_middleware_03D910", func_00043FA4);
+#else
+INCLUDE_ASM("nonmatchings/lftv_middleware_03D910", _ZN14Class_00056BA8C2Ev);
+#endif
 
+#if FW_VERSION == 352
 INCLUDE_ASM("nonmatchings/lftv_middleware_03D910", func_00043FD4);
+#else
+INCLUDE_ASM("nonmatchings/lftv_middleware_03D910", _ZN14Class_00056BA8C1Ev);
+#endif
 
+#if FW_VERSION == 352
 void func_00044004(M2C_UNK **arg0, s32 arg1, s32 arg2) {
     func_0004171C((Unk_func_0004171C_0*) arg0, arg1, arg2);
     *arg0 = &D_00056BA8;
 }
+#else
+void func_00044004(M2C_UNK **arg0, s32 arg1, s32 arg2) {
+    _ZN14Class_00056AD0C2Eii((Unk_func_0004171C_0*) arg0, arg1, arg2);
+    *arg0 = &D_00056BA8;
+}
+#endif
 
+#if FW_VERSION == 352
 void func_00044034(M2C_UNK **arg0, s32 arg1, s32 arg2) {
     func_0004171C((Unk_func_0004171C_0*) arg0, arg1, arg2);
     *arg0 = &D_00056BA8;
 }
+#else
+void func_00044034(M2C_UNK **arg0, s32 arg1, s32 arg2) {
+    _ZN14Class_00056AD0C2Eii((Unk_func_0004171C_0*) arg0, arg1, arg2);
+    *arg0 = &D_00056BA8;
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_03D910", func_00044064);
 
+#if FW_VERSION == 352
 void func_00044094(M2C_UNK **arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_000417FC((Unk_func_000417FC_0*) arg0, arg1, arg2, arg3);
     *arg0 = &D_00056BA8;
 }
+#else
+void func_00044094(M2C_UNK **arg0, s32 arg1, s32 arg2, s32 arg3) {
+    _ZN14Class_00056AD0C2Eiii((Unk_func_000417FC_0*) arg0, arg1, arg2, arg3);
+    *arg0 = &D_00056BA8;
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_03D910", func_000440C4);
 
