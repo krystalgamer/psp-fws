@@ -6055,7 +6055,6 @@ M2C_UNK _ZN3paf8PhWidgetD2Ev(void);
 M2C_UNK _ZN3paf9PhSRender8SetStyleEif(s32);
 M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);
 M2C_UNK _ZNK3paf9PhSRender8GetStyleEiRf(s32);
-M2C_UNK _ZdlPv(M2C_UNK **);
 M2C_UNK func_00000000(...);
 void func_00000168(s32 arg0);
 void func_0000050C(void);

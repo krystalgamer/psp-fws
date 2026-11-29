@@ -1159,7 +1159,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_00088F6C);
 void func_00088F6C(s32 **arg0) {
     *arg0 = &D_00097FC0;
     _ZN14Class_00097D00D2Ev();
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 
