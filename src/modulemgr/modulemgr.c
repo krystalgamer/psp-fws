@@ -807,11 +807,7 @@ INCLUDE_ASM("nonmatchings/modulemgr", func_00000614);
 INCLUDE_ASM("nonmatchings/modulemgr", func_000051E4);
 #endif
 
-#if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/modulemgr", func_0000631C);
-#endif
-
-#if FW_VERSION == 352
+#if FW_VERSION >= 350
 s32 func_0000631C(void *arg0) {
     s32 temp_v0;
     u32 temp_s1;
@@ -832,9 +828,7 @@ s32 func_0000631C(void *arg0) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/modulemgr", func_00006390);
 #endif
 
