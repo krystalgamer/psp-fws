@@ -560,13 +560,15 @@ def main():
                 bases.add(bc)
                 asm_bases.setdefault(bc, {})[v] = g
             elif b and b.startswith("func_") and lone_d2(v, b):
-                lone[v] = lone_d2(v, b)[1]  # the same, its class named after another version's vptr label
+                lone[v] = lone_d2(v, b)[:2]  # the same, its class named after another version's vptr label
             else:
                 bases.add(None)
         if lone:
             # a lone base D2 in some versions: the class the other versions' bases agree on (local)
+            if not bases and len({bc for bc, _ in lone.values()}) == 1:
+                bases = {bc for bc, _ in lone.values()}  # its label's class, declared by other versions
             if len(bases) == 1 and next(iter(bases)) and "::" not in next(iter(bases)) and None not in bases:
-                for v, g in lone.items():
+                for v, (_, g) in lone.items():
                     asm_bases.setdefault(next(iter(bases)), {})[v] = g
             else:
                 bases.add(None)
