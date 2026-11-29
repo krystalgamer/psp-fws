@@ -218,9 +218,7 @@ void func_00001E54(s32 **arg0) {
     *arg0 = &D_000217F8;
     _ZN3paf8PhWidgetD2Ev();
 }
-#endif
 
-#if FW_VERSION >= 350
 void func_00001E7C(s32 **arg0) {
     *arg0 = &D_000217F8;
     _ZN3paf8PhWidgetD2Ev();
