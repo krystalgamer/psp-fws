@@ -565,7 +565,7 @@ def main():
     left = []
     for rnd in range(a.rounds + 1):
         last = rnd == a.rounds  # the extra round only verifies
-        jobs = [(f, v) for f in files for v in vers]
+        jobs = [(f, v) for f in files if MARK in f.read_text() for v in vers]  # C units are not checked here
         with ThreadPoolExecutor(max(1, a.jobs * 2)) as ex:
             res = list(ex.map(lambda fv: (fv[0], compile_errors(*fv)), jobs))
         errs = {}
