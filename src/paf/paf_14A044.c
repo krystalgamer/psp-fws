@@ -164,21 +164,11 @@ void sce_paf_private_mtrim(void) {
 }
 #endif
 
-#if FW_VERSION >= 200 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_14A044", func_000F4B48);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 200
+#if FW_VERSION >= 150 && FW_VERSION < 282
 s32 func_000F4B48(void) {
     return D_001ABCF8;
 }
-#endif
 
-#if FW_VERSION >= 200 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_14A044", func_000F4B54);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 200
 void func_000F4B54(s32 arg0, s32 arg1) {
     if (D_001ABCF8 != 0) {
 
