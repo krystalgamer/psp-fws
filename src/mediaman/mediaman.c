@@ -180,7 +180,18 @@ s32 func_00000138(void) {
 
 INCLUDE_ASM("nonmatchings/mediaman", sceUmdCallBackInit);
 
-INCLUDE_ASM("nonmatchings/mediaman", func_00000248);
+void func_00000248(void) {
+    s32 i;
+
+    sceUmd_F8FD25E7();
+    sceUmdUnRegisterGetUMDInfoCallBack();
+    sceUmdUnRegisterPowerOnOffUMDCallBack();
+    sceUmdUnRegisterActivateDVDCallBack();
+    for (i = 0; i < D_00002980.insertCount; i++)
+        sceUmdUnRegisterInsertEjectUMDCallBack(i);
+    for (i = 0; i < D_00002980.suspendCount; i++)
+        sceUmdUnRegisterSuspendResumeUMDCallBack(i);
+}
 
 INCLUDE_RODATA("nonmatchings/mediaman", D_000028C0);
 
