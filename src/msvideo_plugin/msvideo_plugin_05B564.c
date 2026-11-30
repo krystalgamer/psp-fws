@@ -168,9 +168,15 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_00041E3C);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_00041E7C);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_00041EBC);
+void func_00041EBC(void *arg0) {
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000493E0;
+    func_000252D4(M2C_FIELD(arg0, s32 *, 4));
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_00041EE4);
+void func_00041EE4(void *arg0) {
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000493E0;
+    func_000252D4(M2C_FIELD(arg0, s32 *, 4));
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_00041F0C);
 
