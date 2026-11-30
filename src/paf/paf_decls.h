@@ -12,295 +12,6 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
-class vec4;
-namespace paf { class SurfacePool; }
-namespace paf { class PhSRender; }
-namespace paf { class PhEvent; }
-class PSJSContext {
-public:
-    s32 GetUserData() const;
-    s32 SetUserData(void*);
-};
-class PSJSError {
-public:
-    s32 IsSubClass(unsigned short const*) const;
-};
-class PSJSPage {
-public:
-    s32 IsOpen() const;
-};
-namespace paf {
-class Cond {
-public:
-    s32 Wait();
-    void Notify();
-    ~Cond();
-};
-}
-namespace paf {
-class CriticalSection {
-public:
-    void Enter();
-    void Leave();
-};
-}
-namespace paf {
-class Framework {
-public:
-    s32 Instance();
-};
-}
-namespace paf {
-class Image {
-public:
-    s32 Convert32();
-    s32 Copy();
-    s32 GetErrorType();
-    s32 CopyWithEdge();
-    s32 Mirror();
-};
-}
-namespace paf {
-class MiconPointee {
-public:
-    void AddRef();
-};
-}
-namespace paf {
-class PhAppear {
-public:
-    M2C_UNK * ShadowRender();
-};
-}
-namespace paf {
-class PhApplication {
-public:
-    void StartDispList();
-    void FinishDispList();
-    M2C_UNK * GetRootSurface();
-};
-}
-namespace paf {
-class PhButton {
-public:
-    s32 IsInherit(char const*) const;
-    s32 WidgetType();
-};
-}
-namespace paf {
-class PhClock {
-public:
-    s32 WidgetType();
-};
-}
-namespace paf {
-class PhHandler {
-public:
-    s32 HandlePointEvent(paf::PhEvent*);
-    s32 HandleCommandEvent(paf::PhEvent*);
-    s32 PauseTimerAll();
-    s32 StartTimerAll();
-    int DoCallBack(int, paf::PhEvent*);
-    int HandleKeycodeEvent(paf::PhEvent*);
-    int HandleSystemEvent(paf::PhEvent*);
-    int KillTimerCB(int);
-    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
-};
-}
-namespace paf {
-class PhIPAddr {
-public:
-    s32 WidgetType();
-};
-}
-namespace paf {
-class PhInfoList {
-public:
-    s32 WidgetType();
-};
-}
-namespace paf {
-class PhItemSpin {
-public:
-    s32 WidgetType();
-};
-}
-namespace paf {
-class PhLabelText {
-public:
-    void ReleaseSurface();
-    void SetPrivateSurfacePool(paf::SurfacePool*);
-};
-}
-namespace paf {
-class PhList {
-public:
-    void Redraw();
-    int SetItemNum(int);
-};
-}
-namespace paf {
-class PhMenuList {
-public:
-    s32 WidgetType();
-    s32 SetItemNum(int);
-};
-}
-namespace paf {
-class PhMicon {
-public:
-    void GetBGColor() const;
-    void Play();
-    void Stop();
-    void GetChannels() const;
-    void GetRepeat() const;
-    void GetVolume() const;
-    void GetLoop() const;
-    void GetWidth() const;
-    void GetHeight() const;
-    void GetTime() const;
-};
-}
-namespace paf {
-class PhModel {
-public:
-    s32 WidgetType();
-    void GetMotionCount() const;
-    void GetCurrentMotion() const;
-    void GetFrame() const;
-};
-}
-namespace paf {
-class PhNumSpin {
-public:
-    s32 WidgetType();
-};
-}
-namespace paf {
-class PhPlane {
-public:
-    s32 WidgetType();
-};
-}
-namespace paf {
-class PhProgress {
-public:
-    s32 WidgetType();
-    void SetShadowRender(paf::PhSRender*);
-};
-}
-namespace paf {
-class PhSRender {
-public:
-    s32 SetStyle(int, float);
-    s32 SetStyle(int, vec4 const&);
-    s32 GetStyle(int, bool&) const;
-    s32 GetStyle(int, float&) const;
-    s32 GetStyle(int, vec4&) const;
-    int GetStyle(int, int&) const;
-    int SetStyle(int, int);
-};
-}
-namespace paf {
-class PhScene {
-public:
-    s32 WidgetType();
-};
-}
-namespace paf {
-class PhScroll {
-public:
-    s32 WidgetType();
-};
-}
-namespace paf {
-class PhSpin {
-public:
-    s32 WidgetType();
-    int SetSelected(int);
-};
-}
-namespace paf {
-class PhText {
-public:
-    s32 WidgetType();
-    void GetFirstLine() const;
-    s32 GetTextLength() const;
-    s32 GetLineCount() const;
-    s32 GetCurrentPos() const;
-    s32 EraseText(int);
-    void ReleaseSurface();
-};
-}
-namespace paf {
-class PhXmBar {
-public:
-    s32 WidgetType();
-};
-}
-namespace paf {
-class PhXmItem {
-public:
-    s32 WidgetType();
-};
-}
-namespace paf {
-class PhXmList {
-public:
-    s32 WidgetType();
-    s32 SetItemNum(int);
-    s32 SetKeyMask(int);
-    int FocusIn(float);
-    int Redraw(int);
-};
-}
-namespace paf {
-class SurfaceBase {
-public:
-    s32 PixelsToBytes(int) const;
-};
-}
-namespace paf {
-class Thread {
-public:
-    void Join();
-};
-}
-class psjsstring_impl {
-public:
-    void DecRef();
-};
-#endif
-
-#ifdef __cplusplus
-class vec4;
-class PSJSValueImpl;
-class PSJSContext;
-class PSJSObject {
-public:
-    int IsSubClass(unsigned short const*) const;
-};
-class PSJSValueImpl {
-public:
-    int DecRef();
-};
-class PSJSValue {
-public:
-    int Assign(PSJSContext const&, PSJSValueImpl*);
-};
-extern "C++" {
-int PSJS_Exec(PSJSContext const&);
-int PSJS_Free(void*);
-int PSJS_Malloc(unsigned int);
-}
-class PSJSExec {
-public:
-    int RegistExec(void (*)(void*, void*, void*, bool), void*, void*, void*, bool);
-    int RegistExecTopPriority(void (*)(void*, void*, void*, bool), void*, void*, void*, bool);
-};
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV14Class_00126EC8 is data (vptr = label - 8 + 8) */
 class Class_00126EC8 {
 public:
@@ -314,6 +25,30 @@ public:
 class Class_00126EC8_2 {
 public:
     virtual ~Class_00126EC8_2();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_001270A0 is data (D_001270A0 - 8) */
+class Class_001270A0 {
+public:
+    Class_001270A0(s32 arg1, s32 arg2);
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    virtual ~Class_001270A0();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_001270BC is data (D_001270BC - 8) */
+class Class_001270BC {
+public:
+    Class_001270BC(s32 arg1, s32 arg2);
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    virtual ~Class_001270BC();
 };
 #endif
 
@@ -347,14 +82,6 @@ public:
 class Class_0016EE58 {
 public:
     virtual ~Class_0016EE58();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_0016EE68 is data (vptr = label - 8 + 8) */
-class Class_0016EE68 {
-public:
-    virtual ~Class_0016EE68();
 };
 #endif
 
@@ -459,6 +186,28 @@ public:
 class Class_001717B4_3 : public Class_00126EC8 {
 public:
     virtual ~Class_001717B4_3();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00171880 is data (D_00171880 - 8) */
+class Class_00171880 {
+public:
+    Class_00171880();
+    u8 pad4[0x650];
+    s32 unk654;
+    virtual ~Class_00171880();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_001718F0 is data (D_001718F0 - 8) */
+class Class_001718F0 {
+public:
+    Class_001718F0();
+    s32 unk4;
+    s32 unk8;
+    virtual ~Class_001718F0();
 };
 #endif
 
@@ -794,6 +543,540 @@ struct D_001E0ECC_s {
 #define LAYOUT_282_P8 (8)
 #else
 #define LAYOUT_282_P8 0
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTVN3paf7PhEventE is data (D_0016EE68 - 8 in 1.00) */
+namespace paf {
+class PhEvent {
+public:
+    PhEvent();
+    PhEvent(u32 type, s32 arg);
+    PhEvent(u32 type, u32 mod, u32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+    virtual ~PhEvent();
+    u32 type;   /* low 16 bits: event, high 16 bits: modifier */
+    u32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+};
+}
+#endif
+
+#ifdef __cplusplus
+class vec4;
+namespace paf { class SurfacePool; }
+namespace paf { class PhSRender; }
+namespace paf { class PhEvent; }
+class PSJSContext {
+public:
+    s32 GetUserData() const;
+    s32 SetUserData(void*);
+};
+class PSJSError {
+public:
+    s32 IsSubClass(unsigned short const*) const;
+};
+class PSJSPage {
+public:
+    s32 IsOpen() const;
+};
+namespace paf {
+class Cond {
+public:
+    s32 Wait();
+    void Notify();
+    ~Cond();
+};
+}
+namespace paf {
+class CriticalSection {
+public:
+    void Enter();
+    void Leave();
+};
+}
+namespace paf {
+class Framework {
+public:
+    s32 Instance();
+};
+}
+namespace paf {
+class Image {
+public:
+    s32 Convert32();
+    s32 Copy();
+    s32 GetErrorType();
+    s32 CopyWithEdge();
+    s32 Mirror();
+};
+}
+namespace paf {
+class MiconPointee {
+public:
+    void AddRef();
+};
+}
+namespace paf {
+class PhAppear {
+public:
+    M2C_UNK * ShadowRender();
+};
+}
+namespace paf {
+class PhApplication {
+public:
+    void StartDispList();
+    void FinishDispList();
+    M2C_UNK * GetRootSurface();
+};
+}
+namespace paf {
+class PhButton {
+public:
+    s32 IsInherit(char const*) const;
+    s32 WidgetType();
+};
+}
+namespace paf {
+class PhClock {
+public:
+    s32 WidgetType();
+};
+}
+namespace paf {
+class PhHandler {
+public:
+    s32 HandlePointEvent(paf::PhEvent*);
+    s32 HandleCommandEvent(paf::PhEvent*);
+    s32 PauseTimerAll();
+    s32 StartTimerAll();
+    int DoCallBack(int, paf::PhEvent*);
+    int HandleKeycodeEvent(paf::PhEvent*);
+    int HandleSystemEvent(paf::PhEvent*);
+    int KillTimerCB(int);
+    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
+};
+}
+namespace paf {
+class PhIPAddr {
+public:
+    s32 WidgetType();
+};
+}
+namespace paf {
+class PhInfoList {
+public:
+    s32 WidgetType();
+};
+}
+namespace paf {
+class PhItemSpin {
+public:
+    s32 WidgetType();
+};
+}
+namespace paf {
+class PhLabelText {
+public:
+    void ReleaseSurface();
+    void SetPrivateSurfacePool(paf::SurfacePool*);
+};
+}
+namespace paf {
+class PhList {
+public:
+    void Redraw();
+    int SetItemNum(int);
+};
+}
+namespace paf {
+class PhMenuList {
+public:
+    s32 WidgetType();
+    s32 SetItemNum(int);
+};
+}
+namespace paf {
+class PhMicon {
+public:
+    void GetBGColor() const;
+    void Play();
+    void Stop();
+    void GetChannels() const;
+    void GetRepeat() const;
+    void GetVolume() const;
+    void GetLoop() const;
+    void GetWidth() const;
+    void GetHeight() const;
+    void GetTime() const;
+};
+}
+namespace paf {
+class PhModel {
+public:
+    s32 WidgetType();
+    void GetMotionCount() const;
+    void GetCurrentMotion() const;
+    void GetFrame() const;
+};
+}
+namespace paf {
+class PhNumSpin {
+public:
+    s32 WidgetType();
+};
+}
+namespace paf {
+class PhPlane {
+public:
+    s32 WidgetType();
+};
+}
+namespace paf {
+class PhProgress {
+public:
+    s32 WidgetType();
+    void SetShadowRender(paf::PhSRender*);
+};
+}
+namespace paf {
+class PhSRender {
+public:
+    s32 SetStyle(int, float);
+    s32 SetStyle(int, vec4 const&);
+    s32 GetStyle(int, bool&) const;
+    s32 GetStyle(int, float&) const;
+    s32 GetStyle(int, vec4&) const;
+    int GetStyle(int, int&) const;
+    int SetStyle(int, int);
+};
+}
+namespace paf {
+class PhScene {
+public:
+    s32 WidgetType();
+};
+}
+namespace paf {
+class PhScroll {
+public:
+    s32 WidgetType();
+};
+}
+namespace paf {
+class PhSpin {
+public:
+    s32 WidgetType();
+    int SetSelected(int);
+};
+}
+namespace paf {
+class PhText {
+public:
+    s32 WidgetType();
+    void GetFirstLine() const;
+    s32 GetTextLength() const;
+    s32 GetLineCount() const;
+    s32 GetCurrentPos() const;
+    s32 EraseText(int);
+    void ReleaseSurface();
+};
+}
+namespace paf {
+class PhXmBar {
+public:
+    s32 WidgetType();
+};
+}
+namespace paf {
+class PhXmItem {
+public:
+    s32 WidgetType();
+};
+}
+namespace paf {
+class PhXmList {
+public:
+    s32 WidgetType();
+    s32 SetItemNum(int);
+    s32 SetKeyMask(int);
+    int FocusIn(float);
+    int Redraw(int);
+};
+}
+namespace paf {
+class SurfaceBase {
+public:
+    s32 PixelsToBytes(int) const;
+};
+}
+namespace paf {
+class Thread {
+public:
+    void Join();
+};
+}
+class psjsstring_impl {
+public:
+    void DecRef();
+};
+#endif
+
+#ifdef __cplusplus
+class vec4;
+class PSJSValueImpl;
+class PSJSContext;
+class PSJSValueImpl {
+public:
+    int DecRef();
+};
+/* a reference to a PSJSValueImpl (released by the inline destructor) */
+class PSJSValue {
+public:
+    PSJSValueImpl *impl;
+    int Assign(PSJSContext const&, PSJSValueImpl*);
+    ~PSJSValue() { if (impl) impl->DecRef(); }
+};
+/* name -> value tree (nodes: parent, left, right, psjsname, PSJSValueImpl); name guessed */
+class PSJSAttrMap {
+public:
+    void *root;
+    s32 unk4;
+    s32 unk8;
+    ~PSJSAttrMap();
+};
+class PSJSHeap {
+public:
+    static void private_free(void *);
+};
+struct PSJSValueListNode {
+    PSJSValueListNode *prev;
+    PSJSValueListNode *next;
+    PSJSValueImpl *value;
+};
+/* circular list of PSJSValueImpl references with a sentinel head node; name guessed */
+class PSJSValueList {
+public:
+    PSJSValueListNode *head;
+    ~PSJSValueList();
+};
+/* array of PSJSValueImpl references; name guessed */
+class PSJSValueArray {
+public:
+    PSJSValueImpl **data;
+    s32 count;
+    ~PSJSValueArray();
+};
+/* vtable _ZTV10PSJSObject is data (D_001704C0 - 8 in 1.00); its destructor is inline (copies are
+   emitted where the vtable is, and inlined in every derived destructor) */
+class PSJSObject {
+public:
+    virtual ~PSJSObject() {}
+    int IsSubClass(unsigned short const*) const;
+    static void operator delete(void *);
+    s32 unk4;
+    PSJSAttrMap attrs;           /* 0x08 */
+    PSJSValue proto;             /* 0x14 */
+    PSJSContext const *context;  /* 0x18 */
+};
+extern "C++" {
+int PSJS_Exec(PSJSContext const&);
+int PSJS_Free(void*);
+int PSJS_Malloc(unsigned int);
+}
+class PSJSExec {
+public:
+    int RegistExec(void (*)(void*, void*, void*, bool), void*, void*, void*, bool);
+    int RegistExecTopPriority(void (*)(void*, void*, void*, bool), void*, void*, void*, bool);
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00126170 is data (D_00126170 - 8) */
+class Class_00126170 : public PSJSObject {
+public:
+    PSJSValueArray unk1C;
+    virtual ~Class_00126170();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00126230 is data (D_00126230 - 8) */
+class Class_00126230 : public PSJSObject {
+public:
+    virtual ~Class_00126230();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0016F100 is data (D_0016F100 - 8) */
+class Class_0016F100 : public PSJSObject {
+public:
+    virtual ~Class_0016F100();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0016F138 is data (D_0016F138 - 8) */
+class Class_0016F138 : public PSJSObject {
+public:
+    virtual ~Class_0016F138();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0016F170 is data (D_0016F170 - 8) */
+class Class_0016F170 : public PSJSObject {
+public:
+    virtual ~Class_0016F170();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0016F1A8 is data (D_0016F1A8 - 8) */
+class Class_0016F1A8 : public PSJSObject {
+public:
+    virtual ~Class_0016F1A8();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0016F1E0 is data (D_0016F1E0 - 8) */
+class Class_0016F1E0 : public PSJSObject {
+public:
+    virtual ~Class_0016F1E0();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0016F218 is data (D_0016F218 - 8) */
+class Class_0016F218 : public PSJSObject {
+public:
+    virtual ~Class_0016F218();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0016F288 is data (D_0016F288 - 8) */
+class Class_0016F288 : public PSJSObject {
+public:
+    virtual ~Class_0016F288();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0016F2C0 is data (D_0016F2C0 - 8) */
+class Class_0016F2C0 : public PSJSObject {
+public:
+    s32 unk1C;
+    s32 unk20;
+    PSJSValue unk24;
+    PSJSValue unk28;
+    PSJSValue unk2C;
+    PSJSValue unk30;
+    virtual ~Class_0016F2C0();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0016F3B8 is data (D_0016F3B8 - 8) */
+class Class_0016F3B8 : public PSJSObject {
+public:
+    s32 unk1C;
+    PSJSValueList unk20;
+    virtual ~Class_0016F3B8();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0016F6B8 is data (D_0016F6B8 - 8); destructor inline (inlined in the derived
+   destructors; its own copy, emitted with the vtable, stays C: func_00019564/func_000195DC) */
+class Class_0016F6B8 : public PSJSObject {
+public:
+    s32 unk1C;
+    s32 unk20;
+    PSJSValue unk24;
+    virtual ~Class_0016F6B8() {}
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0016F5D8 is data (D_0016F5D8 - 8) */
+class Class_0016F5D8 : public Class_0016F6B8 {
+public:
+    PSJSValue unk28;
+    PSJSValue unk2C;
+    PSJSValue unk30;
+    PSJSValue unk34;
+    PSJSValue unk38;
+    PSJSValue unk3C;
+    PSJSValue unk40;
+    PSJSValue unk44;
+    virtual ~Class_0016F5D8();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0016F610 is data (D_0016F610 - 8) */
+class Class_0016F610 : public Class_0016F6B8 {
+public:
+    PSJSValue unk28;
+    virtual ~Class_0016F610();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0016F648 is data (D_0016F648 - 8) */
+class Class_0016F648 : public Class_0016F6B8 {
+public:
+    virtual ~Class_0016F648();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0016F680 is data (D_0016F680 - 8) */
+class Class_0016F680 : public Class_0016F6B8 {
+public:
+    PSJSValue unk28;
+    PSJSValue unk2C;
+    virtual ~Class_0016F680();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0016FCD0 is data (D_0016FCD0 - 8) */
+class Class_0016FCD0 : public PSJSObject {
+public:
+    virtual ~Class_0016FCD0();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0016FE50 is data (D_0016FE50 - 8) */
+class Class_0016FE50 : public PSJSObject {
+public:
+    virtual ~Class_0016FE50();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0016FFC0 is data (D_0016FFC0 - 8) */
+class Class_0016FFC0 : public PSJSObject {
+public:
+    virtual ~Class_0016FFC0();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00170570 is data (D_00170570 - 8) */
+class Class_00170570 : public PSJSObject {
+public:
+    virtual ~Class_00170570();
+};
 #endif
 
 struct Unk_D_001A4E1C {
@@ -4984,13 +5267,34 @@ struct Unk_vt_scePaf_C2E4423A_temp_v1 {
 typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
+typedef struct Class_00126170 Class_00126170;
+typedef struct Class_00126230 Class_00126230;
 typedef struct Class_00126EC8 Class_00126EC8;
 typedef struct Class_00126EC8_2 Class_00126EC8_2;
+typedef struct Class_001270A0 Class_001270A0;
+typedef struct Class_001270BC Class_001270BC;
 typedef struct Class_0012EA98 Class_0012EA98;
 typedef struct Class_001318A0 Class_001318A0;
 typedef struct Class_0016AAE0 Class_0016AAE0;
 typedef struct Class_0016EE58 Class_0016EE58;
-typedef struct Class_0016EE68 Class_0016EE68;
+typedef struct Class_0016F100 Class_0016F100;
+typedef struct Class_0016F138 Class_0016F138;
+typedef struct Class_0016F170 Class_0016F170;
+typedef struct Class_0016F1A8 Class_0016F1A8;
+typedef struct Class_0016F1E0 Class_0016F1E0;
+typedef struct Class_0016F218 Class_0016F218;
+typedef struct Class_0016F288 Class_0016F288;
+typedef struct Class_0016F2C0 Class_0016F2C0;
+typedef struct Class_0016F3B8 Class_0016F3B8;
+typedef struct Class_0016F5D8 Class_0016F5D8;
+typedef struct Class_0016F610 Class_0016F610;
+typedef struct Class_0016F648 Class_0016F648;
+typedef struct Class_0016F680 Class_0016F680;
+typedef struct Class_0016F6B8 Class_0016F6B8;
+typedef struct Class_0016FCD0 Class_0016FCD0;
+typedef struct Class_0016FE50 Class_0016FE50;
+typedef struct Class_0016FFC0 Class_0016FFC0;
+typedef struct Class_00170570 Class_00170570;
 typedef struct Class_00171640 Class_00171640;
 typedef struct Class_00171684 Class_00171684;
 typedef struct Class_001716C0 Class_001716C0;
@@ -5004,6 +5308,8 @@ typedef struct Class_00171704_7 Class_00171704_7;
 typedef struct Class_001717B4 Class_001717B4;
 typedef struct Class_001717B4_2 Class_001717B4_2;
 typedef struct Class_001717B4_3 Class_001717B4_3;
+typedef struct Class_00171880 Class_00171880;
+typedef struct Class_001718F0 Class_001718F0;
 typedef struct Class_001909D0 Class_001909D0;
 typedef struct Class_00199150 Class_00199150;
 typedef struct Class_00199160 Class_00199160;
@@ -5030,17 +5336,22 @@ typedef struct CriticalSection CriticalSection;
 typedef struct Framework Framework;
 typedef struct Image Image;
 typedef struct MiconPointee MiconPointee;
+typedef struct PSJSAttrMap PSJSAttrMap;
 typedef struct PSJSContext PSJSContext;
 typedef struct PSJSError PSJSError;
 typedef struct PSJSExec PSJSExec;
+typedef struct PSJSHeap PSJSHeap;
 typedef struct PSJSObject PSJSObject;
 typedef struct PSJSPage PSJSPage;
 typedef struct PSJSValue PSJSValue;
+typedef struct PSJSValueArray PSJSValueArray;
 typedef struct PSJSValueImpl PSJSValueImpl;
+typedef struct PSJSValueList PSJSValueList;
 typedef struct PhAppear PhAppear;
 typedef struct PhApplication PhApplication;
 typedef struct PhButton PhButton;
 typedef struct PhClock PhClock;
+typedef struct PhEvent PhEvent;
 typedef struct PhHandler PhHandler;
 typedef struct PhIPAddr PhIPAddr;
 typedef struct PhInfoList PhInfoList;
@@ -5064,12 +5375,32 @@ typedef struct PhXmList PhXmList;
 typedef struct SurfaceBase SurfaceBase;
 typedef struct Thread Thread;
 typedef struct psjsstring_impl psjsstring_impl;
+struct Class_00126170 {
+    void *vptr;
+    s32 unk4;
+};
+struct Class_00126230 {
+    void *vptr;
+    s32 unk4;
+};
 struct Class_00126EC8 {
     void *vptr;
     s32 unk4;
 };
 struct Class_00126EC8_2 {
     void *vptr;
+};
+struct Class_001270A0 {
+    void *vptr;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+};
+struct Class_001270BC {
+    void *vptr;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
 };
 struct Class_0012EA98 {
     void *vptr;
@@ -5084,8 +5415,97 @@ struct Class_0016AAE0 {
 struct Class_0016EE58 {
     void *vptr;
 };
-struct Class_0016EE68 {
+struct Class_0016F100 {
     void *vptr;
+    s32 unk4;
+};
+struct Class_0016F138 {
+    void *vptr;
+    s32 unk4;
+};
+struct Class_0016F170 {
+    void *vptr;
+    s32 unk4;
+};
+struct Class_0016F1A8 {
+    void *vptr;
+    s32 unk4;
+};
+struct Class_0016F1E0 {
+    void *vptr;
+    s32 unk4;
+};
+struct Class_0016F218 {
+    void *vptr;
+    s32 unk4;
+};
+struct Class_0016F288 {
+    void *vptr;
+    s32 unk4;
+};
+struct Class_0016F2C0 {
+    void *vptr;
+    s32 unk4;
+    u8 pad8[0x14];
+    s32 unk1C;
+    s32 unk20;
+};
+struct Class_0016F3B8 {
+    void *vptr;
+    s32 unk4;
+    u8 pad8[0x14];
+    s32 unk1C;
+};
+struct Class_0016F5D8 {
+    void *vptr;
+    s32 unk4;
+    u8 pad8[0x14];
+    s32 unk1C;
+    s32 unk20;
+};
+struct Class_0016F610 {
+    void *vptr;
+    s32 unk4;
+    u8 pad8[0x14];
+    s32 unk1C;
+    s32 unk20;
+};
+struct Class_0016F648 {
+    void *vptr;
+    s32 unk4;
+    u8 pad8[0x14];
+    s32 unk1C;
+    s32 unk20;
+};
+struct Class_0016F680 {
+    void *vptr;
+    s32 unk4;
+    u8 pad8[0x14];
+    s32 unk1C;
+    s32 unk20;
+};
+struct Class_0016F6B8 {
+    void *vptr;
+    s32 unk4;
+    u8 pad8[0x14];
+    s32 unk1C;
+    s32 unk20;
+};
+struct Class_0016FCD0 {
+    void *vptr;
+    s32 unk4;
+};
+struct Class_0016FE50 {
+    void *vptr;
+    s32 unk4;
+};
+struct Class_0016FFC0 {
+    void *vptr;
+    s32 unk4;
+};
+struct Class_00170570 {
+    void *vptr;
+    s32 unk4;
 };
 struct Class_00171640 {
     void *vptr;
@@ -5131,6 +5551,16 @@ struct Class_001717B4_2 {
 struct Class_001717B4_3 {
     void *vptr;
     s32 unk4;
+};
+struct Class_00171880 {
+    void *vptr;
+    u8 pad4[0x650];
+    s32 unk654;
+};
+struct Class_001718F0 {
+    void *vptr;
+    s32 unk4;
+    s32 unk8;
 };
 struct Class_001909D0 {
     void *vptr;
@@ -5212,6 +5642,11 @@ struct Image {
 struct MiconPointee {
     void *vptr;
 };
+struct PSJSAttrMap {
+    void *vptr;
+    s32 unk4;
+    s32 unk8;
+};
 struct PSJSContext {
     void *vptr;
 };
@@ -5221,8 +5656,12 @@ struct PSJSError {
 struct PSJSExec {
     void *vptr;
 };
+struct PSJSHeap {
+    void *vptr;
+};
 struct PSJSObject {
     void *vptr;
+    s32 unk4;
 };
 struct PSJSPage {
     void *vptr;
@@ -5230,7 +5669,13 @@ struct PSJSPage {
 struct PSJSValue {
     void *vptr;
 };
+struct PSJSValueArray {
+    void *vptr;
+};
 struct PSJSValueImpl {
+    void *vptr;
+};
+struct PSJSValueList {
     void *vptr;
 };
 struct PhAppear {
@@ -5244,6 +5689,16 @@ struct PhButton {
 };
 struct PhClock {
     void *vptr;
+};
+struct PhEvent {
+    void *vptr;
+    u8 pad4[0x4];
+    u32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
 };
 struct PhHandler {
     void *vptr;
@@ -5805,8 +6260,6 @@ void _ZN14Class_0016AAE0D1Ev(M2C_UNK **arg0);
 void _ZN14Class_0016AAE0D2Ev(M2C_UNK **arg0);
 void _ZN14Class_0016EE58D0Ev(M2C_UNK **arg0);
 void _ZN14Class_0016EE58D1Ev(M2C_UNK **arg0);
-void _ZN14Class_0016EE68D0Ev(M2C_UNK **arg0);
-void _ZN14Class_0016EE68D1Ev(M2C_UNK **arg0);
 void _ZN14Class_00171640D0Ev(M2C_UNK **arg0);
 void _ZN14Class_00171640D1Ev(M2C_UNK **arg0);
 void _ZN14Class_00171640D2Ev(M2C_UNK **arg0);
@@ -5965,8 +6418,6 @@ void _ZN3paf6PhText9ShowCaretEb(struct Unk_scePaf_905CF2A7_0 *arg0, s32 arg1);
 void _ZN3paf6Thread4JoinEv(struct Unk_scePaf_5775283A_0 *arg0);
 s32 _ZN3paf6ThreadD2Ev(s32);
 s32 _ZN3paf7PhClock10WidgetTypeEv(void);
-void _ZN3paf7PhEventC1Ejjjiiii(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
-void _ZN3paf7PhEventC1Ev(struct Unk_scePaf_2313DDCA_0 *arg0);
 void _ZN3paf7PhMicon10SetBGColorERK4vec4(struct Unk_scePaf_D153385E_0 *arg0);
 void _ZN3paf7PhMicon11SetChannelsEi(struct Unk_scePaf_5CE11C03_0 *arg0);
 void _ZN3paf7PhMicon4PlayEv(struct Unk_scePaf_2120282A_0 *arg0);
@@ -6303,56 +6754,7 @@ s32 func_0001320C(void);
 s32 func_000132F4(s32 arg0, s32 arg1);
 s32 func_00013308(s32 arg0, s32 arg1);
 M2C_UNK *func_0001333C(void);
-#if FW_VERSION == 100
-void func_00013460(void *arg0);
-#endif
-#if FW_VERSION == 100
-void func_00013524(void *arg0);
-#endif
 void *func_00013570(void **arg0);
-#if FW_VERSION == 100
-void func_000135F0(void *arg0);
-#endif
-#if FW_VERSION == 100
-void func_00013640(void *arg0);
-#endif
-#if FW_VERSION == 100
-void func_000137C0(void *arg0);
-#endif
-#if FW_VERSION == 100
-void func_00013810(void *arg0);
-#endif
-#if FW_VERSION == 100
-void func_00013868(void *arg0);
-#endif
-#if FW_VERSION == 100
-void func_000138B8(void *arg0);
-#endif
-#if FW_VERSION == 100
-void func_00013910(void *arg0);
-#endif
-#if FW_VERSION == 100
-void func_00013960(void *arg0);
-#endif
-#if FW_VERSION == 100
-void func_000139B8(void *arg0);
-#endif
-#if FW_VERSION == 100
-void func_00013A08(void *arg0);
-#endif
-#if FW_VERSION == 100
-void func_00013A60(void *arg0);
-#endif
-#if FW_VERSION == 100
-void func_00013AB0(void *arg0);
-#endif
-#if FW_VERSION == 100
-void func_00013B08(void *arg0);
-#endif
-#if FW_VERSION == 100
-void func_00013B58(void *arg0);
-#endif
-void func_00013BB0(s32 arg0);
 M2C_UNK func_00013BCC(...);
 M2C_UNK func_00013BF8(s32);
 s32 func_00013DC8(s32 arg0, s32 arg1);
@@ -6362,13 +6764,6 @@ s32 func_00014A24(s32 arg0, s32 arg1);
 s32 func_00014A38(s32 arg0, s32 arg1);
 M2C_UNK *func_00014A6C(void);
 void ***func_00014C08(void ***arg0, struct Unk_func_00014C08_1 *arg1, void **arg2);
-#if FW_VERSION == 100
-void func_00014C94(void *arg0);
-#endif
-#if FW_VERSION == 100
-void func_00014CF8(void *arg0);
-#endif
-void func_00014D64(void **arg0);
 s32 func_00014DE0(s32, s32, s32);
 s32 func_00014EF0(s32 arg0, s32 arg1);
 s32 func_00014F04(s32 arg0, s32 arg1);
@@ -6397,33 +6792,8 @@ void func_0001731C(void *arg0, s32 arg1, s32 arg2);
 void func_0001734C(void *arg0, s32 arg1, s32 arg2);
 void func_0001737C(void *arg0, s32 arg1, s32 arg2);
 void func_000173AC(void *arg0, s32 arg1, s32 arg2);
-#if FW_VERSION == 100
 void func_00019564(void *arg0);
-#endif
-#if FW_VERSION == 100
 void func_000195DC(void *arg0);
-#endif
-#if FW_VERSION == 100
-void func_0001965C(void *arg0);
-#endif
-#if FW_VERSION == 100
-void func_00019718(void *arg0);
-#endif
-#if FW_VERSION == 100
-void func_000197DC(void *arg0);
-#endif
-#if FW_VERSION == 100
-void func_00019854(void *arg0);
-#endif
-#if FW_VERSION == 100
-void func_000198D4(void *arg0);
-#endif
-#if FW_VERSION == 100
-void func_00019974(void *arg0);
-#endif
-#if FW_VERSION == 100
-void func_00019A1C(void *arg0);
-#endif
 M2C_UNK func_0001B198(s32 *);
 void func_0001B1D4(s32 *arg0);
 void func_0001B1FC(s32 **arg0, s32 **arg1);
@@ -6445,17 +6815,8 @@ s32 *func_00022AAC(void);
 void func_00022C40(void *arg0, s32 arg1, s32 *arg2);
 void func_000254C0(void);
 void func_000254EC(void);
-#if FW_VERSION == 100
-void func_00025B28(void *arg0);
-#endif
 s32 func_00025D6C(s32 arg0, s32 arg1);
 s32 *func_00025DB4(void);
-#if FW_VERSION == 100
-void func_00026064(void *arg0);
-#endif
-#if FW_VERSION == 100
-s32 func_0002722C(s32);
-#endif
 void func_000272A0(struct Unk_func_000272A0_0 *arg0);
 void func_00027324(struct Unk_func_00027324_0 *arg0);
 void func_000273A8(struct Unk_func_000273A8_0 *arg0);
@@ -6483,21 +6844,12 @@ s32 func_00027E50(s32, s32);
 s32 func_00027F68(s32, s32);
 s32 func_00028190(s32 arg0, s32 arg1);
 M2C_UNK *func_000281D8(void);
-#if FW_VERSION == 100
-void func_0002897C(void *arg0);
-#endif
 s32 func_00028C24(s32 arg0, s32 arg1);
 s32 func_00028C38(s32 arg0, s32 arg1);
 M2C_UNK *func_00028C6C(void);
-#if FW_VERSION == 100
-void func_0002939C(void *arg0);
-#endif
 s32 func_000295A4(s32 arg0, s32 arg1);
 s32 func_000295B8(s32 arg0, s32 arg1);
 M2C_UNK *func_000295EC(void);
-#if FW_VERSION == 100
-void func_00029DF4(void *arg0);
-#endif
 u8 func_0002A23C(void);
 void func_0002A318(s32 arg0, s32 arg1);
 s32 *func_0002C514(s32 *arg0, s32 arg1, s32 arg2);
@@ -6545,9 +6897,6 @@ void func_0002F3E4(void *arg0);
 s32 func_0002F584(s32 arg0, s32 arg1);
 s32 func_0002F598(s32 arg0, s32 arg1);
 M2C_UNK *func_0002F5CC(void);
-#if FW_VERSION == 100
-void func_0002FAB8(void *arg0);
-#endif
 #if FW_VERSION == 100
 void func_0002FBD0(s32 arg0, s32 *arg1, s32 **arg2);
 #endif
@@ -6606,13 +6955,8 @@ void func_0003C52C(s32 **arg0);
 void func_0003C554(s32 **arg0);
 void func_0003D0AC(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_0003D24C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-void func_0003D780(void *arg0, s32 arg1, s32 arg2);
 s32 func_0003D8D4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-void func_0003D9B0(void *arg0, s32 arg1, s32 arg2);
-void func_0003D9CC(void *arg0, s32 arg1, s32 arg2);
 s32 func_0003DB04(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-void func_0003E80C(void *arg0);
-void func_0003E824(void *arg0);
 s32 func_0003EBB0(s32 arg0, s32 arg1);
 M2C_UNK *func_0003EBE4(void);
 s32 func_0003F334(s32, s32);
@@ -6777,8 +7121,6 @@ s32 func_000511B0(struct Unk_func_000511B0_0 *arg0);
 M2C_UNK func_00051204(M2C_UNK, M2C_UNK);
 void func_00051290(void);
 void func_000512B0(void);
-void func_000512D0(void *arg0);
-void func_000512F4(void *arg0);
 void func_00051318(M2C_UNK **arg0);
 void func_00051328(M2C_UNK **arg0);
 void func_00051338(M2C_UNK **arg0);
@@ -7315,10 +7657,6 @@ void func_000C4FCC(struct Unk_func_000C4FCC_0 *arg0);
 s32 func_000C517C(s32, s32);
 void func_000C523C(struct Unk_func_000C523C_0 *arg0);
 s32 func_000C5248(void);
-void func_000C5250(struct Unk_func_000C5250_0 *arg0);
-void func_000C5290(struct Unk_func_000C5290_0 *arg0, s32 arg1, s32 arg2);
-void func_000C52B8(struct Unk_func_000C52B8_0 *arg0, s32 arg1, s32 arg2);
-void func_000C52E0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 void func_000C53CC(s32 arg0, s32 arg1);
 void func_000C53D8(void *arg0, s32 arg1);
 void func_000C5434(s32 arg0);

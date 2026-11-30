@@ -64,7 +64,6 @@ void func_000E4C20(SceGumContext *ctx);
 void func_000E4CA0(float angle);
 void __checkUpdate(void);
 
-
 static __inline__ ScePspFMatrix4 *_sceGumMulMatrix(ScePspFMatrix4 *m0, const ScePspFMatrix4 *m1, const ScePspFMatrix4 *m2)
 {
  ScePspFMatrix4 tm;
@@ -98,7 +97,6 @@ static __inline__ ScePspFVector4 *_sceGumHomogeneousTransform(ScePspFVector4 *v0
  memcpy(v0, &tv, sizeof(ScePspFVector4));
  return (v0);
 }
-
 
 static __inline__ void _sceGumTranslate(const ScePspFVector3 *v)
 {
@@ -148,24 +146,6 @@ void __checkUpdate(void);
 
 
 typedef struct { int D_00120EF0; ScePspFMatrix4 *D_00120EF4; MATRIX_STACK D_00120EF8_v152[4]; int D_00120F28[4]; } _SceGumContext;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 void func_000F7738(ScePspFMatrix4 *m, int proj, int view, int world, int tex)
 {
@@ -473,6 +453,10 @@ void func_000E3C9C(const ScePspFVector3 *eye, const ScePspFVector3 *center,
 
 INCLUDE_ASM("nonmatchings/pafmini_152_libgum", func_000E434C);
 
+INCLUDE_ASM("nonmatchings/pafmini_152_libgum", func_000E4B2C);
+
+INCLUDE_ASM("nonmatchings/pafmini_152_libgum", func_000E4B84);
+
 void func_000E4BA0(SceGumContext *ctx)
 {
 	int i;
@@ -687,5 +671,4 @@ void sceGumDrawSpline(int type, int ucount, int vcount, int uflag,
  sceGuDrawSpline(type, ucount, vcount, uflag, vflag, idx, p);
  return;
 }
-
 #endif

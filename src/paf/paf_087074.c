@@ -154,6 +154,10 @@ INCLUDE_ASM("nonmatchings/paf_087074", jpeg_read_header);
 
 INCLUDE_ASM("nonmatchings/paf_087074", func_0008A3BC);
 
+INCLUDE_ASM("nonmatchings/paf_087074", func_000442BC);
+
+INCLUDE_ASM("nonmatchings/paf_087074", func_00044320);
+
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/paf_087074", D_001853D8);
 
@@ -178,6 +182,8 @@ INCLUDE_ASM("nonmatchings/paf_087074", func_00086060);
 
 #if FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_087074", func_00044724);
+
+INCLUDE_ASM("nonmatchings/paf_087074", func_0004481C);
 #endif
 
 #if FW_VERSION == 282
@@ -295,6 +301,8 @@ INCLUDE_ASM("nonmatchings/paf_087074", func_0008E8D8);
 
 INCLUDE_ASM("nonmatchings/paf_087074", func_0008E980);
 
+INCLUDE_ASM("nonmatchings/paf_087074", func_000479FC);
+
 INCLUDE_ASM("nonmatchings/paf_087074", func_0008EAE0);
 
 #if FW_VERSION == 282
@@ -312,6 +320,8 @@ INCLUDE_ASM("nonmatchings/paf_087074", func_0008EF3C);
 INCLUDE_ASM("nonmatchings/paf_087074", func_0008F1E8);
 
 INCLUDE_ASM("nonmatchings/paf_087074", func_0008F3D4);
+
+INCLUDE_ASM("nonmatchings/paf_087074", func_000483AC);
 
 INCLUDE_ASM("nonmatchings/paf_087074", func_0008F4D0);
 

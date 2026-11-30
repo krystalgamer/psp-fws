@@ -546,7 +546,13 @@ void sceGuSetDither(const int *matrix)
 
 INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000F4428);
 
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E12C4);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E1404);
+
 INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E1410);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E14BC);
 
 void sceGuContinue(void)
 {
@@ -554,6 +560,10 @@ void sceGuContinue(void)
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E14F8);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E15E8);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E1654);
 
 INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000F47AC);
 
@@ -565,7 +575,93 @@ INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E16D8);
 
 INCLUDE_ASM("nonmatchings/pafmini_150_libgu", sceGuEnable);
 
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E17D4);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E17E4);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E18B8);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E18C8);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E18D8);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E18E8);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E18F8);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E1908);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E1918);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E1928);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E1938);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E1948);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E1958);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E1968);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E1978);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E1988);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E1998);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E19A8);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E19B8);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E19C8);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E19D8);
+
 INCLUDE_ASM("nonmatchings/pafmini_150_libgu", sceGuDisable);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E1AB0);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E1AC0);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E1B4C);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E1B5C);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E1B6C);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E1B7C);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E1B8C);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E1B9C);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E1BAC);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E1BBC);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E1BCC);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E1BDC);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E1BEC);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E1BFC);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E1C0C);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E1C1C);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E1C2C);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E1C3C);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E1C4C);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E1C5C);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E1C6C);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E1CC4);
 
 unsigned int sceGuGetAllStatus(void)
 {
@@ -669,6 +765,8 @@ void func_000F5188(int vtype, int ucount, int vcount, const void *indices, const
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_150_libgu", sceGuDrawSpline);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E25B0);
 
 void func_000E26C0(void)
 {
@@ -1017,6 +1115,8 @@ void func_000E37D8(float power)
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E3804);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E3844);
 
 void sceGuShadeModel(int mode)
 {

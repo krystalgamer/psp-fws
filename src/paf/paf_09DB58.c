@@ -129,6 +129,10 @@ INCLUDE_ASM("nonmatchings/paf_09DB58", func_0009DCF8);
 
 INCLUDE_ASM("nonmatchings/paf_09DB58", func_0009DD34);
 
+INCLUDE_ASM("nonmatchings/paf_09DB58", func_000547C4);
+
+INCLUDE_ASM("nonmatchings/paf_09DB58", func_00054868);
+
 INCLUDE_ASM("nonmatchings/paf_09DB58", func_0009DE68);
 
 s32 func_0009DEA4(s32 arg0, struct Unk_func_0009DEA4_1 *arg1) {

@@ -35,6 +35,10 @@ INCLUDE_RODATA("nonmatchings/pafmini_033B18", D_000D6BE4);
 
 INCLUDE_ASM("nonmatchings/pafmini_033B18", _ZN3paf8DateTime6FormatEPwjPKw);
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pafmini_033B18", func_00054C28_h);
+#endif
+
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/pafmini_033B18", func_00053DA4);
 #endif

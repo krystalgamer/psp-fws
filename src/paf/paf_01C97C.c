@@ -174,7 +174,7 @@ INCLUDE_RODATA("nonmatchings/paf_01C97C", D_00170F78);
 INCLUDE_RODATA("nonmatchings/paf_01C97C", D_00126064);
 #endif
 
-INCLUDE_ASM("nonmatchings/paf_01C97C", func_0002722C);
+INCLUDE_ASM("nonmatchings/paf_01C97C", _ZN14PSJSValueArrayD1Ev);
 
 void func_000272A0(struct Unk_func_000272A0_0 *arg0) {
     arg0->unk0 = 0;
