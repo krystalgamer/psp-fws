@@ -4,13 +4,122 @@
 #include "common.h"
 #include "k1.h"
 #include "pspnet_adhoc_auth_decls.h"
+#if FW_VERSION == 100
+#include "pspnet_adhoc_auth_tony.h"
+#endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 303
+#if FW_VERSION == 100
+int sceNetAdhocAuthInit(void)
+{
+	int ret;
+	unsigned int oldk1;
+
+	K1_SAVE(oldk1);
+	ret = 0x80410601;
+	if (D_00003FF0 > 0)
+		goto end;
+	ret = func_000015D4();
+	if (ret < 0)
+		goto end;
+	ret = func_000011F0();
+	if (ret < 0)
+		goto err1;
+	ret = sceNetIfhandle_driver_0542835F(func_00000000, func_0000025C, func_000014AC);
+	if (ret < 0)
+		goto err2;
+	D_00003FF0 = 1;
+	K1_RESTORE(oldk1);
+	return 0;
+err2:
+	func_000011F8();
+err1:
+	func_00001290();
+end:
+	K1_RESTORE(oldk1);
+	return ret;
+}
+#else
+#if FW_VERSION == 100
+int sceNetAdhocAuthInit(void)
+{
+	int ret;
+	unsigned int oldk1;
+
+	K1_SAVE(oldk1);
+	ret = 0x80410601;
+	if (D_00003FF0 > 0)
+		goto end;
+	ret = func_000015D4();
+	if (ret < 0)
+		goto end;
+	ret = func_000011F0();
+	if (ret < 0)
+		goto err1;
+	ret = sceNetIfhandle_driver_0542835F(func_00000000, func_0000025C, func_000014AC);
+	if (ret < 0)
+		goto err2;
+	D_00003FF0 = 1;
+	K1_RESTORE(oldk1);
+	return 0;
+err2:
+	func_000011F8();
+err1:
+	func_00001290();
+end:
+	K1_RESTORE(oldk1);
+	return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", sceNetAdhocAuthInit);
+#endif
+#endif
 #endif
 
 #if FW_VERSION < 303
+#if FW_VERSION == 100
+int func_00000000(struct mbuf *m)
+{
+	char *buf = 0;
+	char *p;
+	struct sa *sa;
+	int r;
+
+	if (m->m_pkthdr.len != m->m_len) {
+		buf = sceNetMallocInternal(m->m_pkthdr.len - 0x10);
+		if (buf == 0)
+			return -1;
+		sceNetMCopydata(m, 0x10, m->m_pkthdr.len - 0x10, buf);
+		p = buf;
+	} else
+		p = m->m_data + 0x10;
+	sceKernelWaitSema(D_00004600, 1, 0);
+	sa = func_00001848((unsigned char *)m->m_data + 6);
+	if (sa == 0)
+		goto fail;
+	if (m->m_flags & M_BCAST)
+		r = sceMemab_driver_4DF566D3(sa, p + 0x20, m->m_pkthdr.len - 0x30, p, 1, 1);
+	else if (m->m_flags & M_MCAST)
+		goto fail;
+	else
+		r = sceMemab_driver_B54E1AA7(sa, p + 0x20, m->m_pkthdr.len - 0x30, p, 1, 1);
+	if (r < 0)
+		goto fail;
+	if (buf) {
+		sceNetMCopyback(m, 0x30, m->m_pkthdr.len - 0x30, p);
+		sceNetFreeInternal(buf);
+	}
+	sceKernelSignalSema(D_00004600, 1);
+	return 0;
+fail:
+	sceKernelSignalSema(D_00004600, 1);
+	if (buf)
+		sceNetFreeInternal(buf);
+	return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00000000);
+#endif
 #endif
 
 #if FW_VERSION < 152 || FW_VERSION >= 303
@@ -115,7 +224,94 @@ INCLUDE_RODATA("nonmatchings/pspnet_adhoc_auth", D_0000491C);
 INCLUDE_RODATA("nonmatchings/pspnet_adhoc_auth", D_00004954);
 #endif
 
+#if FW_VERSION == 100
+int _sce_pspnet_adhoc_prp_start(const char *ifname, int prio, int stack, int *params, int maxpeers, const unsigned char *key)
+{
+	int ret;
+	int s;
+	AuthCtx *ctx;
+	unsigned int oldk1;
+
+	K1_SAVE(oldk1);
+	if (ifname == 0 || !k1ok(ifname) || params == 0 || !k1ok(params) || key == 0 || (K1_USER() && (int)key < 0)) {
+		K1_RESTORE(oldk1);
+		return 0x80410687;
+	}
+	if (D_00003FF0 <= 0) {
+		ret = 0x80410681;
+		goto end;
+	}
+	if (D_00004614 != 0) {
+		ret = 0x80410683;
+		goto end;
+	}
+	auth_reset(50);
+	ret = func_00003F2C();
+	if (ret < 0)
+		goto clr;
+	ctx = D_00004614;
+	ret = 0x80410687;
+	ctx->unk0 = 0;
+	ctx->first = 0;
+	ctx->last = &ctx->first;
+	ctx->ifh = sceNetIfhandle_driver_9CBA24D4(ifname);
+	if (D_00004614->ifh == 0)
+		goto err;
+	ret = sceNetIfhandle_driver_C5623112(D_00004614->ifh, D_00004614->mac.data);
+	if (ret < 0)
+		goto err;
+	memcpy(D_00004614->key.data, key, 0x80);
+	ctx = D_00004614;
+	ctx->unkA8 = maxpeers;
+	ctx->alarmTime = params[0];
+	ctx->arg.msg.type = 3;
+	ctx->unkDC = params[1];
+	ctx->msg.type = 0;
+	ctx->unkE0 = params[2];
+	ctx->msg.peer = 0;
+	ctx->unkE4 = params[3];
+	ctx->arg.ctx = ctx;
+	ctx->unkE8 = params[4];
+	ctx->arg.peer = 0;
+	ctx->arg.msg.peer = 0;
+	ctx->mbx = sceKernelCreateMbx("SceNetAdhocAuth", 0, 0);
+	if (D_00004614->mbx < 0) {
+		ret = D_00004614->mbx;
+		goto err;
+	}
+	D_00004614->thid = sceKernelCreateThread("SceNetAdhocAuth", func_00001B84, prio, stack, 0x200001, 0);
+	if (D_00004614->thid < 0) {
+		ret = D_00004614->thid;
+		goto err_mbx;
+	}
+	ret = sceKernelStartThread(D_00004614->thid, 4, &D_00004614);
+	if (ret < 0)
+		goto err_thread;
+	s = sceKernelCpuSuspendIntr();
+	if (D_00004614->alarm > 0) {
+		sceKernelCancelAlarm(D_00004614->alarm);
+		D_00004614->alarm = 0;
+	}
+	D_00004614->alarm = sceKernelSetAlarm(D_00004614->alarmTime, func_000034C0, &D_00004614->arg);
+	sceKernelCpuResumeIntr(s);
+	func_000039D4(&D_00004614->unk0, 1);
+	K1_RESTORE(oldk1);
+	return 0;
+err_thread:
+	sceKernelDeleteThread(D_00004614->thid);
+err_mbx:
+	sceKernelDeleteMbx(D_00004614->mbx);
+err:
+	func_00003F80();
+clr:
+	D_00004614 = 0;
+end:
+	K1_RESTORE(oldk1);
+	return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", _sce_pspnet_adhoc_prp_start);
+#endif
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", _sce_pspnet_adhoc_prp_stop);
 
@@ -123,17 +319,178 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", sceNetAdhocAuth_driver_6CE209A3);
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", sceNetAdhocAuth_driver_2AD8C677);
 
+#if FW_VERSION == 100
+int _sce_pspnet_adhoc_prp_get_peer_list(unsigned int *plen, char *buf)
+{
+	AuthPeerInfo *ent, *prev = 0;
+	unsigned int len = 0;
+	int ret = 0;
+	int locked;
+	Peer *p;
+	unsigned int oldk1;
+
+	K1_SAVE(oldk1);
+	if (plen == 0 || !k1ok(plen) || (buf != 0 && !k1ok(buf))) {
+		K1_RESTORE(oldk1);
+		return 0x80410687;
+	}
+	if (D_00003FF0 <= 0) {
+		ret = 0x80410681;
+		goto end;
+	}
+	if (D_00004614 == 0) {
+		ret = 0x80410682;
+		goto end;
+	}
+	locked = func_00003FBC();
+	for (p = D_00004614->first; p; p = p->next) {
+		if (p->state != 4)
+			continue;
+		if (buf) {
+			if (*plen < len + sizeof(AuthPeerInfo))
+				break;
+			ent = (AuthPeerInfo *)(buf + len);
+			ent->next = 0;
+			ent->mac = p->sa.mac;
+			ent->key = p->key;
+			if (prev)
+				prev->next = ent;
+			prev = ent;
+		}
+		len += sizeof(AuthPeerInfo);
+	}
+	func_00003AC8(locked);
+	*plen = len;
+end:
+	K1_RESTORE(oldk1);
+	return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", _sce_pspnet_adhoc_prp_get_peer_list);
+#endif
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", sceNetAdhocAuth_driver_CF4D9BED);
 #endif
 
+#if FW_VERSION == 100
+int _sce_pspnet_adhoc_prp_get_addr_by_name(const unsigned char *key, unsigned int *plen, char *buf)
+{
+	int locked;
+	AuthPeerInfo *ent, *prev = 0;
+	unsigned int len = 0;
+	int ret = 0;
+	int found = 0;
+	Peer *p;
+	unsigned int oldk1;
+
+	K1_SAVE(oldk1);
+	if (key == 0 || !k1ok(key) || plen == 0 || !k1ok(plen) || (buf != 0 && !k1ok(buf))) {
+		K1_RESTORE(oldk1);
+		return 0x80410687;
+	}
+	if (D_00003FF0 <= 0) {
+		ret = 0x80410681;
+		goto end;
+	}
+	if (D_00004614 == 0) {
+		ret = 0x80410682;
+		goto end;
+	}
+	locked = func_00003FBC();
+	for (p = D_00004614->first; p; p = p->next) {
+		if (p->state != 4)
+			continue;
+		if (memcmp(p->key.data, key, 0x80) != 0)
+			continue;
+		found++;
+		if (buf) {
+			if (*plen < len + sizeof(AuthPeerInfo))
+				break;
+			ent = (AuthPeerInfo *)(buf + len);
+			ent->next = 0;
+			ent->mac = p->sa.mac;
+			ent->key = p->key;
+			if (prev)
+				prev->next = ent;
+			prev = ent;
+		}
+		len += sizeof(AuthPeerInfo);
+	}
+	func_00003AC8(locked);
+	*plen = len;
+	if (found == 0)
+		ret = 0x80410716;
+end:
+	K1_RESTORE(oldk1);
+	return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", _sce_pspnet_adhoc_prp_get_addr_by_name);
+#endif
 
+#if FW_VERSION == 100
+int _sce_pspnet_adhoc_prp_get_name_by_addr(const unsigned char *mac, unsigned char *key)
+{
+	int ret = 0;
+	int locked;
+	Peer *p;
+	unsigned int oldk1;
+
+	K1_SAVE(oldk1);
+	if (mac == 0 || !k1ok(mac) || key == 0 || !k1ok(key)) {
+		K1_RESTORE(oldk1);
+		return 0x80410687;
+	}
+	if (D_00003FF0 <= 0) {
+		ret = 0x80410681;
+		goto end;
+	}
+	if (D_00004614 == 0) {
+		ret = 0x80410682;
+		goto end;
+	}
+	locked = func_00003FBC();
+	for (p = D_00004614->first; p; p = p->next)
+		if (p->state == 4 && memcmp(p->sa.mac.data, mac, 6) == 0)
+			break;
+	func_00003AC8(locked);
+	if (p == 0)
+		ret = 0x80410716;
+	else
+		memcpy(key, p->key.data, 0x80);
+end:
+	K1_RESTORE(oldk1);
+	return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", _sce_pspnet_adhoc_prp_get_name_by_addr);
+#endif
 
+#if FW_VERSION == 100
+int func_000014AC(struct mbuf *m)
+{
+	int s;
+
+	if (m->m_pkthdr.len < 0x14)
+		return -1;
+	s = sceKernelCpuSuspendIntr();
+	if (D_00004614 == 0 || IF_QFULL(&D_00004798))
+		goto fail;
+	IF_ENQUEUE(&D_00004798, m);
+	if (!(D_00004614->flags & 1)) {
+		D_00004614->flags |= 1;
+		sceKernelSendMbx(D_00004614->mbx, &D_00004614->msg);
+	}
+	sceKernelCpuResumeIntr(s);
+	return 0;
+fail:
+	sceKernelCpuResumeIntr(s);
+	return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_000014AC);
+#endif
 
 #if FW_VERSION < 303
 s32 func_000011F0(void) {
@@ -184,11 +541,64 @@ void func_00001650(void) {
 }
 #endif
 
+#if FW_VERSION == 100
+int func_00001690(struct sa *sa)
+{
+	struct sahead *head;
+	int ret = 0;
+
+	if (sa_lookup(sa->mac.data) != 0)
+		ret = 0x80410686;
+	else {
+		head = &D_00004704[sa->mac.data[5] & 0xF];
+		if ((sa->next = head->first) != 0)
+			head->first->prev = &sa->next;
+		else
+			head->last = &sa->next;
+		head->first = sa;
+		sa->prev = &head->first;
+	}
+	return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00001690);
+#endif
 
+#if FW_VERSION == 100
+int func_00001770(struct sa *sa)
+{
+	struct sahead *head;
+	int ret = 0;
+
+	if (sa_lookup(sa->mac.data) == 0)
+		ret = 0x80410685;
+	else {
+		head = &D_00004704[sa->mac.data[5] & 0xF];
+		if (sa->next != 0)
+			sa->next->prev = sa->prev;
+		else
+			head->last = sa->prev;
+		*sa->prev = sa->next;
+	}
+	return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00001770);
+#endif
 
+#if FW_VERSION == 100
+struct sa *func_00001848(const unsigned char *mac)
+{
+	struct sa *p;
+
+	for (p = D_00004704[mac[5] & 0xF].first; p; p = p->next)
+		if (memcmp(p->mac.data, mac, 6) == 0)
+			break;
+	return p;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00001848);
+#endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 303
 s32 func_00001578(void) {
@@ -228,7 +638,36 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00001B78);
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00001B84);
 #endif
 
+#if FW_VERSION == 100
+void func_00001CE4(AuthCtx *ctx)
+{
+	struct mbuf *m;
+	char *buf;
+	int s;
+
+	for (;;) {
+		s = sceKernelCpuSuspendIntr();
+		IF_DEQUEUE(&D_00004798, m);
+		sceKernelCpuResumeIntr(s);
+		if (m == 0)
+			break;
+		if (m->m_pkthdr.len != m->m_len) {
+			buf = sceNetMallocInternal(m->m_pkthdr.len);
+			if (buf == 0)
+				goto next;
+			sceNetMCopydata(m, 0, m->m_pkthdr.len, buf);
+		} else
+			buf = m->m_data;
+		func_000027F8(ctx, buf, m->m_pkthdr.len);
+		if (m->m_pkthdr.len != m->m_len)
+			sceNetFreeInternal(buf);
+next:
+		sceNetMFreem(m);
+	}
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00001CE4);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00001758);
@@ -248,7 +687,40 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00001A34);
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00001DD8);
 #endif
 
+#if FW_VERSION == 100
+void func_0000203C(AuthCtx *ctx)
+{
+	int locked;
+	struct mbuf *m;
+	char *eh;
+	int s;
+
+	locked = func_00003FBC();
+	if (ctx->unk0 != 1)
+		goto out;
+	if (ctx->npeers >= ctx->unkA8)
+		goto alarm;
+	m = func_0000268C(ctx, 2, ctx->key.data);
+	if (m) {
+		int s1;
+
+		m->m_flags |= M_BCAST;
+		send_pkt(ctx, m, D_00003F80);
+	}
+alarm:
+	s = sceKernelCpuSuspendIntr();
+	if (ctx->alarm > 0) {
+		sceKernelCancelAlarm(ctx->alarm);
+		ctx->alarm = 0;
+	}
+	ctx->alarm = sceKernelSetAlarm(ctx->alarmTime, func_000034C0, &ctx->arg);
+	sceKernelCpuResumeIntr(s);
+out:
+	func_00003AC8(locked);
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_0000203C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_000021D8);
 
@@ -284,7 +756,67 @@ INCLUDE_RODATA("nonmatchings/pspnet_adhoc_auth", D_000045A4);
 
 INCLUDE_RODATA("nonmatchings/pspnet_adhoc_auth", D_000045AC);
 
+#if FW_VERSION == 100
+void func_000027F8(AuthCtx *ctx, char *buf, int len)
+{
+	struct authhdr *h;
+	unsigned short l;
+	int locked;
+	Peer *peer;
+	int r;
+
+	if (memcmp(ctx->mac.data, buf + 6, 6) == 0)
+		return;
+	h = (struct authhdr *)(buf + 0x10);
+	if (h->ver != 1)
+		return;
+	if (h->type == 0 || h->type > 8)
+		return;
+	memcpy(&l, h->len, 2);
+	l = ntohs16(l);
+	if (l != D_000045AC[h->type])
+		return;
+	if (len < l + 0x14)
+		return;
+	locked = func_00003FBC();
+	peer = func_00003E04(ctx, (unsigned char *)buf + 6);
+	switch (h->type) {
+	case 2:
+		func_00002694(ctx, peer, buf);
+		break;
+	case 3:
+		func_00002934(ctx, peer, buf);
+		break;
+	case 4:
+		func_000032C4(ctx, peer, buf);
+		break;
+	case 5:
+		func_00003540(ctx, peer, buf);
+		break;
+	case 6:
+		func_000037C8(ctx, peer, buf);
+		break;
+	case 7:
+		if (peer == 0)
+			break;
+		if (memcmp(buf, D_00003F80, 6) == 0)
+			r = sceMemab_driver_4DF566D3(&peer->sa, 0, 0, buf + 0x14, 0, 0);
+		else
+			r = sceMemab_driver_B54E1AA7(&peer->sa, 0, 0, buf + 0x14, 0, 0);
+		if (r < 0)
+			break;
+		func_00003E5C(ctx, peer, 0);
+		func_00003BB0(ctx, peer);
+		break;
+	case 8:
+		func_00003970(ctx, peer, buf);
+		break;
+	}
+	func_00003AC8(locked);
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_000027F8);
+#endif
 
 #if FW_VERSION == 352
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00002B64);
@@ -613,9 +1145,34 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00003A04);
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00003C94);
 #endif
 
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00003E04);
+#if FW_VERSION == 100
+Peer *func_00003E04(AuthCtx *ctx, const unsigned char *mac)
+{
+	Peer *p;
 
+	for (p = ctx->first; p; p = p->next)
+		if (memcmp(p->sa.mac.data, mac, 6) == 0)
+			break;
+	return p;
+}
+#else
+INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00003E04);
+#endif
+
+#if FW_VERSION == 100
+void func_00003E5C(AuthCtx *ctx, Peer *peer, int state)
+{
+	sceKernelWaitSema(D_00004600, 1, 0);
+	if (peer->state != 4 && state == 4)
+		func_00001690(&peer->sa);
+	if (peer->state == 4 && state != 4)
+		func_00001770(&peer->sa);
+	sceKernelSignalSema(D_00004600, 1);
+	peer->state = state;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00003E5C);
+#endif
 
 #if FW_VERSION < 303
 void func_000039D4(s32 *arg0, s32 arg1) {
@@ -627,7 +1184,18 @@ void func_00003F24(s32 *arg0, s32 arg1) {
 }
 #endif
 
+#if FW_VERSION == 100
+int func_00003F2C(void)
+{
+	D_00003FE0 = sceKernelCreateSema("SceNetAdhocAuthLock", 0, 1, 1, 0);
+	if (D_00003FE0 < 0)
+		return D_00003FE0;
+	D_00003FE4 = -1;
+	return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00003F2C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00003F80);
 
