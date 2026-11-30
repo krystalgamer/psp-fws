@@ -3427,9 +3427,85 @@ void func_0002BDB4(void *arg0) {
         _sce_pspnet_callout_reset(arg0 + 0x4D8, 2, &func_00029280, arg0);
     }
 }
+#endif
 
+#if FW_VERSION < 201
+s32 func_0002BE00(struct pppoe_softc *sc) {
+    struct mbuf *m0;
+    s32 len, l1 = 0, l2 = 0;
+    u8 *p;
+
+    if (sc->sc_state > 1)
+        return 0;
+
+    len = 2 + 2 + 2 + 2 + sizeof sc;
+    if (sc->sc_service_name != NULL) {
+        l1 = func_0002CC78(sc->sc_service_name);
+        len += l1;
+    }
+    if (sc->sc_concentrator_name != NULL) {
+        l2 = func_0002CC78(sc->sc_concentrator_name);
+        len += 2 + 2 + l2;
+    }
+
+    m0 = func_0002A570(len + 6);
+    if (!m0)
+        return 0x69;
+
+    p = mtod(m0, u8 *);
+    PPPOE_ADD_HEADER(p, 0x09, 0, len);
+    PPPOE_ADD_16(p, 0x0101);
+    if (sc->sc_service_name != NULL) {
+        PPPOE_ADD_16(p, l1);
+        func_0002C918(p, (const u8 *)sc->sc_service_name, l1);
+        p += l1;
+    } else {
+        PPPOE_ADD_16(p, 0);
+    }
+    if (sc->sc_concentrator_name != NULL) {
+        PPPOE_ADD_16(p, 0x0102);
+        PPPOE_ADD_16(p, l2);
+        func_0002C918(p, (const u8 *)sc->sc_concentrator_name, l2);
+        p += l2;
+    }
+    PPPOE_ADD_16(p, 0x0103);
+    PPPOE_ADD_16(p, sizeof(sc));
+    memcpy_i(p, &sc, sizeof sc);
+
+    /* inlined pppoe_output(sc, m0) */
+    {
+        struct pppoe_softc *osc = sc;
+        s32 oerr;
+
+        if (osc->sc_eth_if == NULL) {
+            sceNetMFreem(m0);
+            oerr = 5;
+        } else {
+            struct sockaddr dst;
+            struct pppoe_ether_header *eh;
+            u16 etype;
+
+            memset_i(&dst, 0, sizeof dst);
+            dst.sa_family = 0;
+            eh = (struct pppoe_ether_header *)&dst.sa_data;
+            etype = osc->sc_state == 3 ? 0x8864 : 0x8863;
+            eh->ether_type = htons(etype);
+            memcpy_i(&eh->ether_dhost, osc->sc_dest, sizeof osc->sc_dest);
+            m0->m_flags &= ~(0x100 | 0x200);
+            ((struct ifnet *)osc)->if_data.ifi_opackets++;
+            osc->sc_eth_if->if_output(osc->sc_eth_if, m0, &dst, NULL);
+            oerr = 0;
+        }
+        return oerr;
+    }
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_0002BE00);
-#else
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00029AC0);
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00029C28);
@@ -3448,7 +3524,26 @@ void func_0002A244(struct Unk_func_0002A244_0 *arg0) {
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_0002A290);
 #endif
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_0002A570);
+struct mbuf *func_0002A570(u32 len) {
+    struct mbuf *m;
+    struct mbuf *n;
+
+    MGETHDR(m, M_DONTWAIT, MT_DATA);
+    if (m == NULL)
+        return NULL;
+    if (len + 14 > MHLEN) {
+        MCLGET(m, M_DONTWAIT);
+        if ((m->m_flags & M_EXT) == 0) {
+            MFREE(m, n);
+            return NULL;
+        }
+    }
+    m->m_data += 14;
+    m->m_len = len;
+    m->m_pkthdr.len = len;
+    m->m_pkthdr.rcvif = NULL;
+    return m;
+}
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", _sce_pspnet_pppoe_init);
