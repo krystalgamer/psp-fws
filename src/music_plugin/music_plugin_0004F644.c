@@ -2345,7 +2345,9 @@ INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_0002DDA8);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_00057824);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_0005782C);
+s32 func_0005782C(void) {
+    return sceKernelGetThreadId();
+}
 #endif
 
 #if FW_VERSION == 150
@@ -2419,7 +2421,9 @@ INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_00059320);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_0005933C);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_00059344);
+s32 func_00059344(void) {
+    return sceKernelGetThreadId();
+}
 #endif
 
 #if FW_VERSION == 152

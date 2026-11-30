@@ -2443,12 +2443,20 @@ void func_00005B2C(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/umd9660", func_000053B4);
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 func_000053B4(void) {
+    return D_0000842C;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
+s32 func_000053B4(void) {
+    return D_0000896C;
+}
 #endif
 
 #if FW_VERSION == 100
-u8 func_000053B4(void) {
+s32 func_000053B4(void) {
     return D_000083A8;
 }
 #endif

@@ -721,9 +721,30 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001D3D4);
 
 #if FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001D61C);
+#endif
 
+#if FW_VERSION < 201
+void func_0001D894(void *arg0, void *arg1) {
+    if (M2C_FIELD(arg1, s32 *, 0x1C) != 2) {
+
+    } else {
+        if (M2C_FIELD(arg0, u8 *, 0x1FE) != 0) {
+            M2C_FIELD(arg0, s8 *, 0x1FF) = 0;
+            M2C_FIELD(arg0, u8 *, 0x1FE) = 0U;
+        } else {
+            M2C_FIELD(arg0, u8 *, 0x1FE) = 1U;
+            M2C_FIELD(arg0, s8 *, 0x1FF) = 1;
+        }
+        ((paf::PhWidget *) (arg0))->paf::PhWidget::UpdateCameras();
+    }
+}
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001D894);
+#endif
 
+#if FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001D8E4);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001D9C0);
@@ -2104,7 +2125,9 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001F728);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001F768);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001F788);
+s32 func_0001F788(void *arg0, s32 arg1) {
+    return func_00025324(M2C_FIELD(arg0, s32 *, 4), ~arg1) == 0;
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001F7AC);
 #endif
@@ -2900,7 +2923,16 @@ void func_00021938(s32 arg0) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00023A40);
+void func_00023A40(void *arg0) {
+    void *var_v0;
+
+    var_v0 = M2C_FIELD(arg0, void **, 0x84);
+    if (var_v0 != NULL) {
+        do {
+            var_v0 = M2C_FIELD(var_v0, void **, 0x24);
+        } while (var_v0 != NULL);
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -3419,7 +3451,16 @@ void func_00022594(s32 arg0) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00024708);
+void func_00024708(void *arg0) {
+    void *var_v0;
+
+    var_v0 = M2C_FIELD(arg0, void **, 0x68);
+    if (var_v0 != NULL) {
+        do {
+            var_v0 = M2C_FIELD(var_v0, void **, 0xC0);
+        } while (var_v0 != NULL);
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -3727,7 +3768,16 @@ void func_00024EF0(s32 arg0) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00027148);
+void func_00027148(void *arg0) {
+    void *var_v0;
+
+    var_v0 = M2C_FIELD(arg0, void **, 0x54);
+    if (var_v0 != NULL) {
+        do {
+            var_v0 = M2C_FIELD(var_v0, void **, 0x14);
+        } while (var_v0 != NULL);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00027168);
 
@@ -3737,7 +3787,15 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00027344);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0002738C);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_000273E8);
+s32 func_000273E8(void *arg0) {
+    void *temp_s1;
+
+    temp_s1 = arg0 + (PAF_BASE_SIZE + 0xC);
+    func_000250D4((s32) temp_s1);
+    M2C_FIELD(arg0, s8 *, (PAF_BASE_SIZE + 0x14)) = 0;
+    func_000250F0((s32) temp_s1);
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0002742C);
 
@@ -3747,9 +3805,13 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_000274A4);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_000274D0);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_000277A0);
+void func_000277A0(s32 arg0) {
+    func_00024D88(arg0 - PAF_BASE_SIZE);
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_000277BC);
+void func_000277BC(s32 arg0) {
+    func_00024E38(arg0 - PAF_BASE_SIZE);
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_000277D8);
 #endif

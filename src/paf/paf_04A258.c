@@ -671,7 +671,12 @@ void func_0003D780(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
 }
 
-INCLUDE_ASM("nonmatchings/paf_04A258", func_00048064);
+void func_00048064(struct Unk_func_00048064_0 *arg0, s32 arg1, s32 arg2) {
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001270BC;
+    M2C_FIELD(arg0, s32 *, 4) = arg1;
+    M2C_FIELD(arg0, s32 *, 8) = arg2;
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+}
 #endif
 
 #if FW_VERSION < 282
