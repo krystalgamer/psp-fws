@@ -72,17 +72,17 @@ s32 func_00000414(void) {
 }
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/clockgen", func_0000041C);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 func_0000041C(void) {
     func_000006C0(1, M2C_VFIELD(&D_00000930.mutex, u8, 5) & 0xFF);
     func_000006C0(2, M2C_VFIELD(&D_00000930.mutex, u8, 6) & 0xFF);
     sceKernelSignalSema(M2C_VFIELD(&D_00000930.mutex, s32, 0), 1);
     return 0;
 }
+#endif
+
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/clockgen", func_0000041C);
 #endif
 
 #if FW_VERSION == 100
