@@ -2470,11 +2470,40 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00017AFC);
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00017C48);
 #endif
 
-#if FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000D440);
+#if FW_VERSION < 201
+s32 func_0000D440(const char *path, PfStatWords *st) {
+    char buf[0x104];
+
+    if (path == NULL || (u32)func_00004E68((s8 *)path) >= 0x104) {
+        D_00019E08 = 0x16;
+        return -1;
+    }
+    func_000079CC(buf, path);
+    if (func_0000B71C(D_00027804, buf) == -1) {
+        D_00019E08 = 2;
+        return -1;
+    }
+    if (func_0000B440(buf, 1) == -1)
+        return -1;
+    if (func_0000B1D8((s32)&D_00027934, 1) == -1) {
+        func_0000B650();
+        return -1;
+    }
+    st->attr = D_00027934.de.attr;
+    st->size = D_00027934.de.size;
+    st->wtime = (s16)D_00027934.de.wtime;
+    st->wdate = (s16)D_00027934.de.wdate;
+    st->ctime = (s16)D_00027934.de.ctime;
+    st->cdate = (s16)D_00027934.de.cdate;
+    st->adate = (s16)D_00027934.de.adate;
+    func_0000B650();
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000D440);
+
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00018520);
 #endif
 
