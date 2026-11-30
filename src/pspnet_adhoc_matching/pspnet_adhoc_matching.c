@@ -117,7 +117,39 @@ int sceNetAdhocMatchingSetHelloOpt(int id, int optlen, void *opt)
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", sceNetAdhocMatchingSetHelloOpt);
 #endif
 
+#if FW_VERSION < 150
+int sceNetAdhocMatchingGetHelloOpt(int id, int *optlen, void *opt)
+{
+    s32 err = 0;
+    s32 s, len;
+    char *c;
+
+    if (D_00003400 == 0)
+        return 0x80410813;
+    if (optlen == NULL)
+        return 0x80410806;
+    s = _sce_pspnet_pmp_lock();
+    c = _sce_pspnet_pmp_get_ctx(id);
+    if (c == NULL) {
+        err = 0x80410807;
+    } else if (*(s32 *)(c + 0xC) == 2) {
+        err = 0x80410801;
+    } else if (*(s32 *)(c + 8) != 2) {
+        err = 0x8041080B;
+    } else {
+        len = *(s32 *)(c + 0x44) - 12;
+        if (opt != NULL && len > 0) {
+            len = (*optlen < len) ? *optlen : len;
+            __builtin_memcpy(opt, *(char **)(c + 0x48) + 12, len);
+        }
+        *optlen = len;
+    }
+    _sce_pspnet_pmp_unlock(s);
+    return err;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", sceNetAdhocMatchingGetHelloOpt);
+#endif
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", sceNetAdhocMatchingGetMembers);
 
