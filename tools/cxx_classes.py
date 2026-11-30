@@ -854,8 +854,9 @@ def main():
             les = ents[lf]
             pos = next((k + 1 for k, e in enumerate(les) if e.kind == "rodata" and e.name == t["label"] and n in e.vers), len(les))
             vt = vtable_name(cls)
-            les.insert(pos, FM.Entry(frozenset([n]), "alias", vt,
-                                     f'__asm__(".globl {vt}\\n{vt} = {t["label"]} - 8\\n");\n'))
+            if not any(n in e.vers and f".globl {vt}\\n" in e.text for es_ in ents.values() for e in es_):
+                les.insert(pos, FM.Entry(frozenset([n]), "alias", vt,
+                                         f'__asm__(".globl {vt}\\n{vt} = {t["label"]} - 8\\n");\n'))
             renames.setdefault(n, {}).update(dict(zip(t["names"], new)))
             for q in (ROOT / f"config/{v}/symbol_addrs.{mod}.txt", ROOT / f"config/{v}/func_starts.{mod}.txt"):
                 if q.exists() and q not in keepcfg:
