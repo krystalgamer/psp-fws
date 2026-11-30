@@ -1878,6 +1878,52 @@ s32 sceNet_lib_E9D457B6(struct ifnet *ifp, u32 cmd, void *data);
 		ia = ia->ia_hash.le_next; \
 	} while ((ia != NULL) && !in_hosteq(ia->ia_addr.sin_addr, addr)); \
 }
+/* struct radix_mask (radix.h) */
+struct radix_mask {
+    s16 rm_b;
+    s8 rm_unused;
+    u8 rm_flags;
+    struct radix_mask *rm_mklist;
+    union {
+        char *rmu_mask;
+        struct radix_node *rmu_leaf;
+    } rm_rmu;
+    s32 rm_refs;
+};
+#define rm_mask rm_rmu.rmu_mask
+#define rm_leaf rm_rmu.rmu_leaf
+/* radix.c helpers that SCE's build inlines into rn_match */
+extern char *rn_ones;
+static __inline s32 rn_satsifies_leaf(char *trial, struct radix_node *leaf, s32 skip) {
+    char *cp = trial, *cp2 = leaf->rn_key, *cp3 = leaf->rn_mask;
+    char *cplim;
+    s32 length = min(*(u8 *)cp, *(u8 *)cp2);
+
+    if (cp3 == 0)
+        cp3 = rn_ones;
+    else
+        length = min(length, *(u8 *)cp3);
+    cplim = cp + length;
+    cp3 += skip;
+    cp2 += skip;
+    for (cp += skip; cp < cplim; cp++, cp2++, cp3++)
+        if ((*cp ^ *cp2) & *cp3)
+            return 0;
+    return 1;
+}
+static __inline struct radix_node *rn_search_m_inline(void *v_arg, struct radix_node *head, void *m_arg) {
+    struct radix_node *x;
+    char *v = v_arg, *m = m_arg;
+
+    for (x = head; x->rn_b >= 0;) {
+        if ((x->rn_bmask & m[x->rn_off]) && (x->rn_bmask & v[x->rn_off]))
+            x = x->rn_r;
+        else
+            x = x->rn_l;
+    }
+    return x;
+}
+
 
 struct SceTailqHead {
     void *tqh_first;

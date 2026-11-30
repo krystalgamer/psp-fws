@@ -1415,7 +1415,76 @@ struct ifqueue *sceNetInet_lib_D7928A6D(void) {
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_00009B84);
 
+#if FW_VERSION < 282
+struct radix_node *func_0000A144(void *v_arg, struct radix_node_head *head) {
+    char *v = v_arg;
+    struct radix_node *t = head->rnh_treetop, *x;
+    char *cp = v, *cp2;
+    char *cplim;
+    struct radix_node *saved_t, *top = t;
+    s32 off = t->rn_off, vlen = *(u8 *)cp, matched_off;
+    s32 test, b, rn_b;
+
+    /* open-coded rn_search(v, top) */
+    for (; t->rn_b >= 0;) {
+        if (t->rn_bmask & cp[t->rn_off])
+            t = t->rn_r;
+        else
+            t = t->rn_l;
+    }
+    if (t->rn_mask)
+        vlen = *(u8 *)t->rn_mask;
+    cp += off;
+    cp2 = t->rn_key + off;
+    cplim = v + vlen;
+    for (; cp < cplim; cp++, cp2++)
+        if (*cp != *cp2)
+            goto on1;
+    if ((t->rn_flags & RNF_ROOT) && t->rn_dupedkey)
+        t = t->rn_dupedkey;
+    return t;
+on1:
+    test = (*cp ^ *cp2) & 0xff;
+    for (b = 7; (test >>= 1) > 0;)
+        b--;
+    matched_off = cp - v;
+    b += matched_off << 3;
+    rn_b = -1 - b;
+    if ((saved_t = t)->rn_mask == 0)
+        t = t->rn_dupedkey;
+    for (; t; t = t->rn_dupedkey)
+        if (t->rn_flags & RNF_NORMAL) {
+            if (rn_b <= t->rn_b)
+                return t;
+        } else if (rn_satsifies_leaf(v, t, matched_off))
+            return t;
+    t = saved_t;
+    do {
+        struct radix_mask *m;
+        t = t->rn_p;
+        m = t->rn_mklist;
+        if (m) {
+            do {
+                if (m->rm_flags & RNF_NORMAL) {
+                    if (rn_b <= m->rm_b)
+                        return m->rm_leaf;
+                } else {
+                    off = min(t->rn_off, matched_off);
+                    x = rn_search_m_inline(v, t, m->rm_mask);
+                    while (x && x->rn_mask != m->rm_mask)
+                        x = x->rn_dupedkey;
+                    if (x && rn_satsifies_leaf(v, x, off))
+                        return x;
+                }
+                m = m->rm_mklist;
+            } while (m);
+        }
+    } while (t != top);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_0000A144);
+#endif
 
 struct radix_node *func_0000A470(void *v_arg, struct radix_node_head *head, s32 *dupentry, struct radix_node nodes[2]) {
     char *v = v_arg;
