@@ -406,7 +406,15 @@ s32 func_00002420(struct Unk_func_00002420_0 *arg0) {
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002480);
 
 #if FW_VERSION < 151
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00001C24);
+s32 func_00001C24(void *arg0, s32 arg1) {
+    s32 temp_v0;
+    s32 mask;
+
+    temp_v0 = sceNetAdhocPdpSend(M2C_FIELD(arg0, s32 *, 0x34), arg1 + 8, (u32) M2C_FIELD(arg0, u16 *, 0x14), M2C_FIELD(arg0, void **, 0x64), M2C_FIELD(arg0, s32 *, 0x60), 0U, 1);
+    mask = temp_v0 != (s32)0x80410709;
+    mask = -mask;
+    return temp_v0 & mask;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
