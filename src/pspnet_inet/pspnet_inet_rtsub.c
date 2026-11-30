@@ -50,7 +50,7 @@ void func_0000D25C(s32 *arg0, s32 arg1) {
 
 s32 func_0000D264(void *arg0, s32 arg1) {
     if ((M2C_FIELD(arg0, s32 *, 0x34) & 0x2000) && (M2C_FIELD(arg0, s32 *, 0x80) == arg1)) {
-        func_0000D378((s32) arg0);
+        func_0000D378((struct rtentry *)arg0);
     }
     return 0;
 }
@@ -63,71 +63,53 @@ void func_0000D330(s32 *arg0, s32 arg1) {
 
 s32 func_0000D338(struct Unk_func_0000D338_0 *arg0, s32 arg1) {
     if ((arg0->unk34 & 0x2000) && (arg0->unk80 == arg1)) {
-        func_0000D378((s32) arg0);
+        func_0000D378((struct rtentry *)arg0);
     }
     return 0;
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_rtsub", func_0000D378);
-
 #if FW_VERSION < 201
-static __inline void rt_adjustcount(int af, int cnt) {
-	route_cb.any_count += cnt;
-	switch (af) {
-	case AF_INET:
-		route_cb.ip_count += cnt;
-		return;
-	case AF_IPX:
-		route_cb.ipx_count += cnt;
-		return;
-	case AF_NS:
-		route_cb.ns_count += cnt;
-		return;
-	case AF_ISO:
-		route_cb.iso_count += cnt;
-		return;
-	}
-}
+s32 func_0000D378(struct rtentry *rt) {
+    s32 error;
+    struct rt_addrinfo info;
 
-s32 func_0000D484(struct socket *so, s32 req, struct mbuf *m, struct mbuf *nam, struct mbuf *control)
-{
-	int error = 0;
-	struct rawcb *rp = (struct rawcb *)so->so_pcb;
-	int s;
+    memset_i(&info, 0, sizeof(info));
+    info.rti_info[RTAX_DST] = rt_key(rt);
+    info.rti_info[RTAX_NETMASK] = rt_mask(rt);
+    info.rti_info[RTAX_GATEWAY] = rt->rt_gateway;
+    error = rtrequest(2, rt_key(rt), rt->rt_gateway, rt_mask(rt), rt->rt_flags, &rt);
 
-	if (req == PRU_ATTACH) {
-		rp = sceNetMallocInternal(sizeof(*rp));
-		if ((so->so_pcb = rp) != NULL)
-			bzero(so->so_pcb, sizeof(*rp));
+    rt_missmsg(2, &info, rt->rt_flags, error);
 
-	}
-	if (req == PRU_DETACH && rp)
-		rt_adjustcount(rp->rcb_proto.sp_protocol, -1);
-	s = _sce_pspnet_spllock();
+    if (error == 0 && rt->rt_refcnt <= 0) {
+        rt->rt_refcnt++;
+        /* inlined rtfree(rt) */
+        {
+            struct rtentry *frt = rt;
+            struct ifaddr *fifa;
 
-	if (req == PRU_ATTACH) {
-		error = raw_attach(so, (int)(long)nam);
-	} else
-		error = func_0000F040(so, req, m, nam, control);
-
-	rp = (struct rawcb *)so->so_pcb;
-	if (req == PRU_ATTACH && rp) {
-		if (error) {
-			sceNetFreeInternal(rp);
-			_sce_pspnet_splunlock(s);
-			return (error);
-		}
-		rt_adjustcount(rp->rcb_proto.sp_protocol, 1);
-		rp->rcb_laddr = &route_src;
-		rp->rcb_faddr = &route_dst;
-		soisconnected(so);
-		so->so_options |= SO_USELOOPBACK;
-	}
-	_sce_pspnet_splunlock(s);
-	return (error);
+            frt->rt_refcnt--;
+            if (frt->rt_refcnt <= 0 && (frt->rt_flags & RTF_UP) == 0) {
+                rttrash--;
+                if (frt->rt_refcnt < 0)
+                    goto done;
+                rt_timer_remove_all(frt);
+                fifa = frt->rt_ifa;
+                if (--fifa->ifa_refcnt == 0)
+                    _sce_pspnet_ifafree(fifa);
+                sceNetFreeInternal(frt->rt_nodes[0].rn_key);
+                sceNetFreeInternal(frt);
+            }
+        done:;
+        }
+    }
+    return error;
 }
 #else
+INCLUDE_ASM("nonmatchings/pspnet_inet_rtsub", func_0000D378);
+#endif
+
 static __inline void rt_adjustcount(int af, int cnt) {
 	route_cb.any_count += cnt;
 	switch (af) {
@@ -145,6 +127,7 @@ static __inline void rt_adjustcount(int af, int cnt) {
 		return;
 	}
 }
+
 s32 func_0000D484(struct socket *so, s32 req, struct mbuf *m, struct mbuf *nam, struct mbuf *control)
 {
 	int error = 0;
@@ -182,7 +165,6 @@ s32 func_0000D484(struct socket *so, s32 req, struct mbuf *m, struct mbuf *nam, 
 	_sce_pspnet_splunlock(s);
 	return (error);
 }
-#endif
 
 #if FW_VERSION >= 350
 INCLUDE_RODATA("nonmatchings/pspnet_inet_rtsub", D_0002B4EC);
@@ -951,9 +933,9 @@ release:
 }
 #else
 INCLUDE_ASM("nonmatchings/pspnet_inet_rtsub", func_0000F040);
+#endif
 
-#if FW_VERSION < 282
-
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_inet_rtsub", func_0000F1F8);
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_rtsub", func_0000F204);
@@ -967,8 +949,6 @@ __inline void raw_setpeeraddr(struct rawcb *rp, struct mbuf *nam) {
     nam->m_len = rp->rcb_faddr->sa_len;
     sceNetBcopy(rp->rcb_faddr, mtod(nam, u8 *), nam->m_len);
 }
-
-#endif
 #endif
 
 #if FW_VERSION >= 282

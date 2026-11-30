@@ -2756,7 +2756,7 @@ void func_0000D25C(s32 *arg0, s32 arg1);
 s32 func_0000D264(void *arg0, s32 arg1);
 void func_0000D330(s32 *arg0, s32 arg1);
 s32 func_0000D338(struct Unk_func_0000D338_0 *arg0, s32 arg1);
-s32 func_0000D378(s32);
+s32 func_0000D378(struct rtentry *rt);
 s32 func_0000D484(struct socket *so, s32 req, struct mbuf *m, struct mbuf *nam, struct mbuf *control);
 void func_0000DD34(s32 arg0, void *arg1, void *arg2);
 void func_0000DDCC(s32 arg0, struct Unk_func_0000DDCC_1 *arg1, struct Unk_func_0000DDCC_2 *arg2);
