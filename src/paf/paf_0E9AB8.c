@@ -565,3 +565,5 @@ void func_000EBBB8(struct Unk_func_000EBBB8_0 *arg0, s32 arg1, s32 arg2) {
 }
 
 INCLUDE_ASM("nonmatchings/paf_0E9AB8", _ZN3paf7PhModelC1EPNS_8PhWidgetEPNS_8PhAppearE);
+
+INCLUDE_ASM("nonmatchings/paf_0E9AB8", func_0009013C);

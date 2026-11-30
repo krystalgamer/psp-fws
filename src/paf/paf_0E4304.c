@@ -567,6 +567,10 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", _ZN3paf6PhList12PushBackItemEi);
 INCLUDE_ASM("nonmatchings/paf_0E4304", _ZN3paf6PhList10SetItemNumEi);
 #endif
 
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008D5B8);
+#endif
+
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0E4304", _ZN3paf6PhList12PushBackItemEi);
 
@@ -856,3 +860,5 @@ void func_000E9100(struct Unk_func_000E9100_0 *arg0, s32 arg1, s32 arg2) {
 }
 
 INCLUDE_ASM("nonmatchings/paf_0E4304", _ZN3paf7PhMiconC1EPNS_8PhWidgetEPNS_8PhAppearE);
+
+INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008E3F8);

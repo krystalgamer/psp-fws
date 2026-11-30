@@ -220,13 +220,33 @@ INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F0F30);
 
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F0F6C);
 
+#if FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00094CEC);
+#endif
+
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F1080);
+
+#if FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00094E00);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F1194);
 
+#if FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00094F10);
+#endif
+
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F129C);
 
+#if FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_0009501C);
+#endif
+
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F13B0);
+
+#if FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00095130);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F14FC);
 

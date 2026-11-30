@@ -111,6 +111,8 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F32B0);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf7PhXmBar10DeleteItemEiif);
 
+INCLUDE_ASM("nonmatchings/paf_0F29E0", func_00096D6C);
+
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F339C);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf7PhXmBar10InsertItemEii);
@@ -181,6 +183,8 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf7PhXmBar9ShowLabelEiff);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf7PhXmBar9HideLabelEiff);
 
+INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000980A4);
+
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf7PhXmBar8ShowFadeEff);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf7PhXmBar8HideFadeEff);
@@ -196,6 +200,8 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", scePaf_04EF78CD);
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf7PhXmBar12AnimIconPlayEiif);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf7PhXmBar12AnimIconStopEii);
+
+INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000983B8);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F4A98);
 
@@ -254,6 +260,10 @@ s32 paf::PhXmItem::WidgetType() {
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F4F20);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmItemC1EPNS_8PhWidgetEPNS_8PhAppearE);
+
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/paf_0F29E0", func_00098A60);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F5144);
 
