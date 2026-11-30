@@ -252,8 +252,16 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_000098B8);
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_00022488);
 
 __asm__(".globl _ZTV14Class_00022488\n_ZTV14Class_00022488 = D_00022488 - 8\n");
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_000098E8);
+#endif
+
+#if FW_VERSION == 100
+void func_000098E8(void) {
+    sce_paf_private_printf((s32 *) "CSdReader\n");
+}
 #endif
 
 #if FW_VERSION < 282
