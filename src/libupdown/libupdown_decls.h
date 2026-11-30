@@ -11,7 +11,7 @@ extern s32 D_00003AC0;
 
 M2C_UNK func_00000550(s32);
 M2C_UNK func_00000564(s32);
-M2C_UNK func_00000D70();
+s32 func_00000D70(const char *url);
 s32 func_000017D0(void);
 M2C_UNK func_00001888(s32);
 M2C_UNK func_0000191C(s32);
@@ -28,7 +28,7 @@ M2C_UNK sceKernelGetSystemTimeLow();
 s32 sceUpdateDownloadAbort(void);
 s32 sceUpdateDownloadSetDestCode(s32 arg0);
 void sceUpdateDownloadSetServerRegion(s32 arg0);
-void sceUpdateDownloadSetUrl(void);
+void sceUpdateDownloadSetUrl(const char *url);
 s32 sceUpdateDownloadSetVersion(s32);
 
 #endif
