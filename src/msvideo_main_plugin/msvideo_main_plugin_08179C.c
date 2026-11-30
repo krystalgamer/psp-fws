@@ -1290,7 +1290,9 @@ INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_08179C", D_000B48D0);
 
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_08179C", D_000B48E0);
 
-#if FW_VERSION < 350
+#if FW_VERSION >= 350
+__asm__(".globl _ZTV14Class_000B48E0\n_ZTV14Class_000B48E0 = D_000B48E0 - 8\n");
+#else
 __asm__(".globl _ZTV14Class_000B48E0\n_ZTV14Class_000B48E0 = D_000B48E0 - 8\n");
 #endif
 
