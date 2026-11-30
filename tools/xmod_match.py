@@ -17,7 +17,7 @@ renamed to the target name, and is verified with tools/hand_try.py in the target
   takes the existing prototype (types and parameter names) and is verified again.
 Matches are inserted per module and version: same-module sources with tools/port.py --apply
 (it also names the target's globals like the source's), the others with tools/hand.py (batch
-first, then one by one if the batch is restored); both keep the C for every sharing version
+first; a restored batch is bisected recursively); both keep the C for every sharing version
 that matches.
 Failed pairs are remembered in tmp/xmod_fail.json (--retry ignores it). Commits nothing:
 run `tools/regress.sh --shared FIRST:MOD` and commit afterwards.
@@ -276,19 +276,19 @@ def insert(mod, ver, ms):
         got |= g
         other += [m for m in part if m["t"][2] not in g]  # not taken by port.py: try the adapted body
     if other:
-        decls = sorted({d for m in other for d in m["decls"]})
-        out, g = run([m["file"] for m in other], decls)
-        if "restored" in out and len(other) > 1:
-            g = set()
-            for m in other:
-                o1, g1 = run([m["file"]], m["decls"])
-                g |= g1
-        elif not g:
-            for ln in out.splitlines():
-                if "FAIL" in ln or "no version matches" in ln or "rror" in ln:
-                    print(f"    {mod} {ver}: {ln[:300]}", flush=True)
-                    break
-        got |= g
+        def apply_set(part):
+            # a restored batch is split in halves (recursively) to isolate the culprits
+            out, g = run([m["file"] for m in part], sorted({d for m in part for d in m["decls"]}))
+            if "restored" in out and len(part) > 1:
+                h = len(part) // 2
+                return apply_set(part[:h]) | apply_set(part[h:])
+            if not g:
+                for ln in out.splitlines():
+                    if "FAIL" in ln or "no version matches" in ln or "rror" in ln:
+                        print(f"    {mod} {ver}: {ln[:300]}", flush=True)
+                        break
+            return g
+        got |= apply_set(other)
     return got
 
 
