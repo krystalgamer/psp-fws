@@ -79,13 +79,29 @@ struct SceNetInetSockaddrIn {
     SceChar8 sin_zero[8];
 } /* size 0x10 */;
 
+/* _sce_pspnet_resolver_get_resolver_ctx as inlined into _sce_pspnet_resolver_delete_ctx (1.00) */
+extern s32 D_00001F78;
+static __inline__ __attribute__((always_inline)) struct _sce_pspnet_resolver_ctx_list *get_ctx_inline(int id, struct _sce_pspnet_resolver_ctx_list **prev_ptr)
+{
+    struct _sce_pspnet_resolver_ctx_list *e, *prev = NULL;
+
+    for (e = (struct _sce_pspnet_resolver_ctx_list *)D_00001F78; e != NULL; e = e->next) {
+        if (e->rid == id)
+            break;
+        prev = e;
+    }
+    if (prev_ptr != NULL)
+        *prev_ptr = prev;
+    return e;
+}
+
 extern s32 D_00001F74;
 extern s32 D_00001F78;
 extern M2C_UNK D_000022B1;
 extern s32 D_00002340;
 extern s32 D_00002344;
 
-int _sce_pspnet_resolver_delete_ctx(int id);
+int _sce_pspnet_resolver_delete_ctx(int rid);
 struct _sce_pspnet_resolver_ctx_list *_sce_pspnet_resolver_get_resolver_ctx(int id, struct _sce_pspnet_resolver_ctx_list **prev_ptr);
 s32 _sce_pspnet_resolver_init(void);
 int _sce_pspnet_resolver_net_init(void);

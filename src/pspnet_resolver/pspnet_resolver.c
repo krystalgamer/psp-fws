@@ -313,7 +313,30 @@ INCLUDE_ASM("nonmatchings/pspnet_resolver", _sce_pspnet_resolver_get_resolver_ct
 #endif
 
 #if FW_VERSION < 150 || FW_VERSION == 282
-INCLUDE_ASM("nonmatchings/pspnet_resolver", _sce_pspnet_resolver_delete_ctx);
+int _sce_pspnet_resolver_delete_ctx(int rid)
+{
+    struct _sce_pspnet_resolver_ctx_list *e, *prev = NULL;
+    int intr;
+    int ret = 0;
+
+    intr = sceKernelCpuSuspendIntr();
+    if ((e = get_ctx_inline(rid, &prev)) == NULL) {
+        ret = 0x80410408;
+        goto out;
+    }
+    if (e->resolving > 0) {
+        ret = 0x80410409;
+    } else {
+        if (prev == NULL)
+            D_00001F78 = (s32)((struct _sce_pspnet_resolver_ctx_list *)D_00001F78)->next;
+        else
+            prev->next = e->next;
+        sceNetFreeInternal(e);
+    }
+out:
+    sceKernelCpuResumeIntr(intr);
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 150
