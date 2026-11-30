@@ -4,6 +4,30 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#if FW_VERSION == 100
+#define LIBSYM_strcmp __asm__("strcmp")
+#else
+#define LIBSYM_strcmp
+#endif
+
+#if FW_VERSION == 100
+#define LIBSYM_strncmp __asm__("strncmp")
+#else
+#define LIBSYM_strncmp
+#endif
+
+#if FW_VERSION == 100
+#define LIBSYM_strncpy __asm__("strncpy")
+#else
+#define LIBSYM_strncpy
+#endif
+
+#if FW_VERSION == 100
+#define LIBSYM_strrchr __asm__("strrchr")
+#else
+#define LIBSYM_strrchr
+#endif
+
 struct Unk_func_00003BB4_0 {
     u8 pad0[0x48];
     s32 unk48;
@@ -340,12 +364,15 @@ extern u32 D_00016CF8;
 extern u32 D_00016CFC;
 extern u8 D_000177B8[];
 extern LFlashDev D_0001B9B8;
+extern s32 D_0001BB80;
 extern u8 D_0001BB90[];
 extern u8 D_00027D10[];
 extern M2C_UNK D_0002BD1C;
 extern u8 D_0002EB1C[];
 extern u8 D_0002EBFC[];
 
+M2C_UNK D_000140D4();
+M2C_UNK D_000140EC();
 s32 FlashInitialize(void);
 s32 Kprintf(const char *fmt, ...);
 s32 UFatChdir(s32 arg0, s32 arg1);
@@ -388,7 +415,10 @@ void func_00001C58(s32 intr);
 s32 func_00001CB8(s32 arg0);
 s32 func_00001D2C(s32 arg0);
 s32 func_00001D68(s32 arg0);
-s32 func_00001F84(const char *a, const char *b);
+s32 func_00001F84(const char *a, const char *b) LIBSYM_strcmp;
+s32 func_00002144(const char *s1, const char *s2, s32 n) LIBSYM_strncmp;
+char *func_000021DC(char *dst, const char *src, s32 n) LIBSYM_strncpy;
+char *func_00002258(const char *s, char c) LIBSYM_strrchr;
 M2C_UNK func_00003174();
 s32 func_0000326C(s32 baud);
 s32 func_000032CC(s8 c);
@@ -409,6 +439,7 @@ s32 func_00003BCC(s32 arg0, SceLoadCoreExecFileInfo *arg1, s32 *arg2);
 s32 func_00003ED8(SceHeader *hdr);
 void func_000054EC(u32 *p, s32 n);
 s32 func_00006114(void);
+s32 func_000061BC(void);
 s32 func_000061C4(void);
 s32 func_000061CC(void);
 s32 func_00006230(void);
@@ -456,6 +487,7 @@ void func_0000C820(void *arg0, s32 arg1, u8 *arg2);
 s32 func_0000C8B0(LFlashDev *dev);
 s32 func_0000C9F8(void *arg);
 s32 func_0000CA8C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 func_0000CE0C(s32 arg0);
 s32 func_0000CE50(void);
 s32 func_0000CE94(void);
 s32 func_0000CEB4(void);
@@ -483,12 +515,14 @@ s32 func_0000FCA0(void);
 const char *func_0000FEBC(const char *s, s32 *out);
 s32 func_000100C4(u32 ppn, void *user, void *spare, u32 len, s32 mode);
 s32 func_000102AC(u32 ppn, void *user, void *spare, u32 len, s32 mode);
+s32 func_000106E8(void);
 s32 func_000106F0(void);
 s32 func_000107AC(s32 a0);
 s32 func_000107E4(void);
 s32 func_0001192C(void);
 s32 func_00011938(void);
 s32 func_00011944(void);
+void func_00011EB8(void);
 s32 func_00011ED8(void);
 s32 func_00011EF8(void);
 s32 func_00011F18(void);

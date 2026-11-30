@@ -607,9 +607,23 @@ void PartitionServiceInit(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysmem", PartitionServiceInit);
+#if FW_VERSION == 150
+/* 1.50: the partition UID function table (g_PartFuncs in 1.00-1.03) */
+extern SceSysmemUidLookupFunc D_0000F370[];
 
+void PartitionServiceInit(void) {
+    if (sceKernelCreateUIDtype("SceSysmemMemoryPartition", sizeof(SceSysmemMemoryPartition), D_0000F370, NULL, &g_PartType) != 0) {
+        Kprintf(D_0000AEE4, D_0000AED8, "PartitionServiceInit", 152);
+        sceKernelAssert(0, 0);
+    }
+}
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/sysmem", PartitionServiceInit);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysmem", func_00001244);
 
 INCLUDE_RODATA("nonmatchings/sysmem", D_0000DE5C);
@@ -618,9 +632,27 @@ INCLUDE_RODATA("nonmatchings/sysmem", D_0000DE6C);
 
 INCLUDE_ASM("nonmatchings/sysmem", func_000013E4);
 
-INCLUDE_ASM("nonmatchings/sysmem", func_000014A8);
+s32 func_000014A8(s32 arg0) {
+    s32 temp_s1;
+    s32 temp_v0;
+    s32 var_v0;
 
-INCLUDE_ASM("nonmatchings/sysmem", func_0000152C);
+    temp_s1 = suspendIntr();
+    temp_v0 = sceKernelDeleteUID(arg0);
+    if (temp_v0 != 0) {
+        Kprintf(D_0000AEE4, D_0000AED8, "sceKernelDeleteMemoryPartition", 0x10F);
+        sceKernelAssert(0, 0);
+        var_v0 = temp_v0;
+    } else {
+        resumeIntr(temp_s1);
+        var_v0 = 0;
+    }
+    return var_v0;
+}
+
+s32 func_0000152C(void) {
+    return 0x80020002;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -630,7 +662,9 @@ INCLUDE_ASM("nonmatchings/sysmem", func_00001458);
 
 INCLUDE_ASM("nonmatchings/sysmem", _DeleteMemoryPartition);
 
-INCLUDE_ASM("nonmatchings/sysmem", func_00001644);
+s32 func_00001644(void) {
+    return 0x80020002;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -2864,7 +2898,7 @@ s32 sceKernelRenameUID(SceUID id, const char *name) {
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelRenameUID);
 #endif
 
-#if FW_VERSION < 150 || (FW_VERSION >= 300 && FW_VERSION < 350)
+#if FW_VERSION < 350
 s32 sceKernelGetUIDtype(SceUID id) {
     SceSysmemUidCB *uid = UIDCB(id);
     if (id <= 0 || uid->uid != id) {
@@ -3275,10 +3309,6 @@ s32 sceKernelRegisterSysEventHandler(SceSysEventHandler *handler) {
 }
 #else
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelRegisterSysEventHandler);
-
-SceSysEventHandler *sceKernelReferSysEventHandlers(void) {
-    return g_sysEventHandlers;
-}
 #endif
 
 #if FW_VERSION < 150
@@ -3287,7 +3317,7 @@ INCLUDE_ASM("nonmatchings/sysmem", sceKernelUnregisterSysEventHandler);
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelSysEventDispatch);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102
 SceSysEventHandler *sceKernelReferSysEventHandlers(void) {
     return g_sysEventHandlers;
 }
@@ -4527,7 +4557,11 @@ INCLUDE_ASM("nonmatchings/sysmem", sceKernelGetSysMemoryInfo);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysmem", func_0000C524);
+s32 func_0000C524(void *arg0) {
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0000D484;
+    M2C_FIELD(arg0, M2C_UNK **, 4) = &D_0000D4D4;
+    return 2;
+}
 #endif
 
 #if FW_VERSION >= 280

@@ -358,11 +358,17 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00009C84);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000AB78);
+void func_0000AB78(M2C_UNK **arg0) {
+    *arg0 = &D_000224F8;
+    func_00009EC0((s32) arg0);
+}
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000AA2C);
+void func_0000AA2C(M2C_UNK **arg0) {
+    *arg0 = &D_000224F8;
+    func_00009EC0((s32) arg0);
+}
 #endif
 
 #if FW_VERSION == 102
@@ -554,7 +560,17 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000A324);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000B50C);
+s32 func_0000B50C(void *arg0, s32 arg1) {
+    s32 temp_v1;
+    s32 var_a2;
+
+    temp_v1 = M2C_FIELD(arg0, s32 *, (0xC + LAYOUT_150_P4));
+    var_a2 = 0;
+    if ((temp_v1 != 0) && (M2C_FIELD(arg0, s32 *, 8) >= arg1)) {
+        var_a2 = M2C_FIELD(((arg1 * 0x34) + temp_v1), s32 *, 0x30);
+    }
+    return var_a2;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -1343,7 +1359,13 @@ void func_0000F184(void) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000F1A0);
 
 #if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000C900);
+void func_0000C900(struct Unk_func_000040AC_0 *arg0, s32 arg1) {
+    arg0->unk0 = &D_00022578;
+    func_0000F280((Class_00022578*) arg0);
+    arg0->unk4 = arg1;
+    arg0->unk10 = -1;
+    arg0->unk14 = -1;
+}
 
 Class_00022578::~Class_00022578() {
 }

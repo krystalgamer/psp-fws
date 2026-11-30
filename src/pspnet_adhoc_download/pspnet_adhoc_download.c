@@ -443,7 +443,9 @@ void *func_00001E48(void *s, int c, int n) {
 #if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_000022E0);
 
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00002328);
+void func_00002328(s32 arg0, s32 arg1) {
+    func_00001D60(arg1, arg0);
+}
 #endif
 
 #if FW_VERSION < 152

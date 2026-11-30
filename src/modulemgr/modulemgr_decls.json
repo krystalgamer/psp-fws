@@ -53,6 +53,7 @@
   "func_0000468C": "s32 func_0000468C(s32 size, SceUID *list);",
   "func_00004694": "s32 func_00004694(SceUID mpid, SceSysmemPartitionInfo *info);",
   "func_0000469C": "SceUID func_0000469C(SceUID mpid, const char *name, u32 type, SceSize size, void *addr);",
+  "func_000046A4": "s32 func_000046A4(SceUID id, s32 leftShift, s32 rightShift);",
   "func_000046B4": "void *func_000046B4(SceUID id);",
   "func_000046D4": "void *func_000046D4(void *s, s32 c, SceSize n);",
   "func_000046E4": "s32 func_000046E4(SceUID thid, u32 *timeout);",

@@ -4983,9 +4983,22 @@ void *adhocMemset(void *s, s32 c, s32 n) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/pspnet_adhoc", func_00007344);
+s32 func_00007344(const void *a, const void *b, s32 n) {
+    const u8 *p1 = a;
+    const u8 *p2 = b;
 
-INCLUDE_ASM("nonmatchings/pspnet_adhoc", func_0000738C);
+    for (; n > 0; n--) {
+        if (*p1 != *p2)
+            return (*p1 < *p2) ? -1 : 1;
+        p1++;
+        p2++;
+    }
+    return 0;
+}
+
+void func_0000738C(const void *src, void *dst, s32 n) {
+    adhocMemmove(dst, src, n);
+}
 #endif
 
 #if FW_VERSION < 152

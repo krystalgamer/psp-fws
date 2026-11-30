@@ -4455,7 +4455,17 @@ s32 func_0000302C(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 201)
+void func_00003274(void) {
+    if (((s32) vsh::Infobar_IsOpened()) == 0) {
+
+    } else {
+        vsh::Infobar_Close((bool) 0);
+    }
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00003274);
 #endif
 

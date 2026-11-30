@@ -36,7 +36,9 @@ INCLUDE_RODATA("nonmatchings/rebooti_00550C", D_000138BC);
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000611C);
 
-INCLUDE_ASM("nonmatchings/rebooti_00550C", func_000061BC);
+s32 func_000061BC(void) {
+    return 0;
+}
 
 s32 func_000061C4(void) {
     return 0;
@@ -594,7 +596,13 @@ INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000CD24);
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000CD88);
 
-INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000CE0C);
+s32 func_0000CE0C(s32 arg0) {
+    static const char str1[] = "lflash.c:%s:(mode %d)\n";
+    static const char str2[] = "lflash_read_only_mode";
+    Kprintf((s8 *) str1, str2, arg0);
+    D_0001BB80 = arg0;
+    return 0;
+}
 
 s32 func_0000CE50(void) {
     s32 var_v1;
@@ -963,7 +971,9 @@ INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0001056C);
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0001064C);
 
-INCLUDE_ASM("nonmatchings/rebooti_00550C", func_000106E8);
+s32 func_000106E8(void) {
+    return 0;
+}
 
 s32 func_000106F0(void) {
     return 0;

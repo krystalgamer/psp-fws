@@ -38,7 +38,9 @@ INCLUDE_RODATA("nonmatchings/reboot_008F5C", D_00015558);
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00007148);
 
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00005F60);
+s32 func_00005F60(void) {
+    return 0;
+}
 
 s32 func_000071F0(void) {
     return 0;
@@ -677,13 +679,41 @@ INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000DEF4);
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000CB2C);
 
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000CBB0);
+#if FW_VERSION == 151
+s32 func_0000CBB0(s32 arg0) {
+    static const char str1[] = "lflash.c:%s:(mode %d)\n";
+    static const char str2[] = "lflash_read_only_mode";
+    Kprintf((s8 *) str1, str2, arg0);
+    D_0001DA58 = arg0;
+    return 0;
+}
+#endif
 
-#if FW_VERSION >= 150
-s32 func_0000E020(void) {
+#if FW_VERSION == 150
+s32 func_0000CBB0(s32 arg0) {
+    static const char str1[] = "lflash.c:%s:(mode %d)\n";
+    static const char str2[] = "lflash_read_only_mode";
+    Kprintf((s8 *) str1, str2, arg0);
+    D_0001D998 = arg0;
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 100
+s32 func_0000CBB0(s32 arg0) {
+    static const char str1[] = "lflash.c:%s:(mode %d)\n";
+    static const char str2[] = "lflash_read_only_mode";
+    Kprintf((s8 *) str1, str2, arg0);
+    D_0001B600 = arg0;
     return 0;
 }
 #else
+s32 func_0000E020(void) {
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 100
 s32 func_0000E028(void) {
     s32 var_v1;
 
@@ -693,9 +723,7 @@ s32 func_0000E028(void) {
     }
     return var_v1;
 }
-#endif
-
-#if FW_VERSION >= 150
+#else
 s32 func_0000E028(void) {
     s32 ret;
 
@@ -1123,9 +1151,13 @@ INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00011864);
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00011944);
 
 #if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00011924);
+s32 func_00011924(void) {
+    return 0;
+}
 #else
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0001048C);
+s32 func_0001048C(void) {
+    return 0;
+}
 #endif
 
 s32 func_000119F0(void) {

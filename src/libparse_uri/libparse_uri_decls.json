@@ -23,10 +23,16 @@
   "_scheme_parse": "int _scheme_parse(unsigned char *scheme, const unsigned char *uri, SceSize *require, SceSize prepare, SceBool output);",
   "_userinfo_parse": "int _userinfo_parse(const SceUChar *str, SceUChar *pool, SceSize pool_size, SceSize *username_size, SceSize *password_size, SceBool output);",
   "func_0000181C": "M2C_UNK *func_0000181C(void);",
-  "func_000018A0": "u8 *func_000018A0(u8 *arg0, u8 *arg1, s32 arg2);",
+  "func_000018A0": "u8 *func_000018A0(u8 *arg0, u8 *arg1, s32 arg2) LIBSYM_memcpy;",
   "func_00001B98": "M2C_UNK *func_00001B98(void);",
+  "func_00001BA4": "void *func_00001BA4(const void *s, int c, int n) LIBSYM_memchr;",
   "func_00001C24": "u8 *func_00001C24(u8 *arg0, u8 *arg1, s32 arg2);",
-  "func_00001DE4": "u8 *func_00001DE4(u8 *arg0, u8 *arg1);",
+  "func_00001C58": "void *func_00001C58(void *s, int c, int n) LIBSYM_memset;",
+  "func_00001D24": "s32 func_00001D24(const char *s1, const char *s2) LIBSYM_strcmp;",
+  "func_00001DE4": "u8 *func_00001DE4(u8 *arg0, u8 *arg1) LIBSYM_strcpy;",
+  "func_00001E80": "char *func_00001E80(const char *s, int c) LIBSYM_strrchr;",
+  "func_00001EC8": "int func_00001EC8(const char *s) LIBSYM_strlen;",
+  "func_00002144": "char *func_00002144(const char *s, int c) LIBSYM_strchr;",
   "func_000021BC": "u8 *func_000021BC(u8 *arg0, u8 *arg1);",
   "module_start": "s32 module_start(void);",
   "module_stop": "s32 module_stop(void);",
@@ -36,7 +42,15 @@
   "uri_encoded_lenN": "int uri_encoded_lenN(const unsigned char *s, unsigned int n);"
  },
  "types": {
-  "000_dwarf": "/* devkit 0.6.0 DWARF (tools/dwarf_types.py) */\nstruct SceUriElement;\n\ntypedef unsigned char SceUChar8;\n\ntypedef int SceBool;\n\ntypedef int SceInt32;\n\ntypedef short unsigned int SceUShort16;\n\ntypedef char SceChar8;\n\ntypedef unsigned char SceUChar;\n\ntypedef enum {\n    UNKNOWN = 0,\n    HTTP = 80,\n    HTTPS = 443,\n    FTP = 21,\n    SSH = 22,\n    GOPHER = 70,\n    IMAP = 143,\n    RTSP = 554,\n} /* size 0x4 */ _DEFAULT_PORT;\n\ntypedef unsigned int SceUInt32;\n\nstruct SceUriElement {\n    unsigned char *scheme;\n    unsigned char *hostname;\n    short unsigned int port;\n    unsigned char *path;\n    unsigned char *query;\n    unsigned char *username;\n    unsigned char *password;\n    unsigned char *fragment;\n    SceBool opaque;\n} /* size 0x24 */;\n\ntypedef struct SceUriElement SceUriElement;"
+  "000_dwarf": "/* devkit 0.6.0 DWARF (tools/dwarf_types.py) */\nstruct SceUriElement;\n\ntypedef unsigned char SceUChar8;\n\ntypedef int SceBool;\n\ntypedef int SceInt32;\n\ntypedef short unsigned int SceUShort16;\n\ntypedef char SceChar8;\n\ntypedef unsigned char SceUChar;\n\ntypedef enum {\n    UNKNOWN = 0,\n    HTTP = 80,\n    HTTPS = 443,\n    FTP = 21,\n    SSH = 22,\n    GOPHER = 70,\n    IMAP = 143,\n    RTSP = 554,\n} /* size 0x4 */ _DEFAULT_PORT;\n\ntypedef unsigned int SceUInt32;\n\nstruct SceUriElement {\n    unsigned char *scheme;\n    unsigned char *hostname;\n    short unsigned int port;\n    unsigned char *path;\n    unsigned char *query;\n    unsigned char *username;\n    unsigned char *password;\n    unsigned char *fragment;\n    SceBool opaque;\n} /* size 0x24 */;\n\ntypedef struct SceUriElement SceUriElement;",
+  "0_libsym_memchr": "#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152 || FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260\n#define LIBSYM_memchr __asm__(\"memchr\")\n#else\n#define LIBSYM_memchr\n#endif",
+  "0_libsym_memcpy": "#if FW_VERSION == 151 || FW_VERSION == 152 || FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260 || FW_VERSION == 271\n#define LIBSYM_memcpy __asm__(\"memcpy\")\n#else\n#define LIBSYM_memcpy\n#endif",
+  "0_libsym_memset": "#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152 || FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260\n#define LIBSYM_memset __asm__(\"memset\")\n#else\n#define LIBSYM_memset\n#endif",
+  "0_libsym_strchr": "#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152 || FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260\n#define LIBSYM_strchr __asm__(\"strchr\")\n#else\n#define LIBSYM_strchr\n#endif",
+  "0_libsym_strcmp": "#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152 || FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260\n#define LIBSYM_strcmp __asm__(\"strcmp\")\n#else\n#define LIBSYM_strcmp\n#endif",
+  "0_libsym_strcpy": "#if FW_VERSION == 151 || FW_VERSION == 152 || FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260 || FW_VERSION == 271\n#define LIBSYM_strcpy __asm__(\"strcpy\")\n#else\n#define LIBSYM_strcpy\n#endif",
+  "0_libsym_strlen": "#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152 || FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260\n#define LIBSYM_strlen __asm__(\"strlen\")\n#else\n#define LIBSYM_strlen\n#endif",
+  "0_libsym_strrchr": "#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152 || FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260\n#define LIBSYM_strrchr __asm__(\"strrchr\")\n#else\n#define LIBSYM_strrchr\n#endif"
  },
  "vars": {
   "D_00002A19": "extern M2C_UNK D_00002A19;",

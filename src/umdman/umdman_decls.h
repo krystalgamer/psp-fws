@@ -72,12 +72,16 @@ typedef struct {
 #endif
     SceAtaCmd *cmd;           /* 0x1C (1.50+: 0x18) */
     u32 unk20;                /* 0x20 (1.50+: 0x1C) */
+#if FW_VERSION < 150
     u8 pad24[0x4];
-    u8 sense[0x12];           /* 0x28 (1.50+: 0x24) */
+#else
+    u8 pad20[0x8];
+#endif
+    u8 sense[0x12];           /* 0x28 */
 #if FW_VERSION < 150
     u8 pad3A[0x6];
 #else
-    u8 pad36[0xA];
+    u8 pad3A[0x6];
 #endif
 } SceUmdDrive;
 
@@ -228,11 +232,13 @@ extern s32 D_00012CD0;
 extern s32 D_00012CD4;
 extern s32 D_00012D00;
 extern s32 D_00013280;
+extern s32 D_00013390;
 extern s32 D_000179A0;
 extern M2C_UNK D_0001874C;
 extern s32 D_0001878C;
 extern s32 D_000187C0;
 extern s32 D_000187C8;
+extern s32 D_000188D0;
 extern M2C_UNK D_00018940;
 extern M2C_UNK D_00019940;
 extern s32 D_00019A78;
@@ -243,14 +249,29 @@ extern s32 D_00019B38;
 extern s32 D_00019B3C;
 extern s32 D_00019B40;
 extern s32 D_00019B44;
+#if FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
+extern s32 D_00019B54;
+#endif
 extern s32 D_00019B5C;
 extern s32 D_00019B60;
 extern s32 D_00019B64;
 extern s32 *D_00019B70;
 extern s32 D_00019C50;
+#if FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
+extern s32 D_00019C54;
+#endif
+#if FW_VERSION == 150 || FW_VERSION == 151
+extern s32 D_00019C58;
+#endif
+#if FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
+extern s32 D_00019C60;
+#endif
 extern s32 D_00019C64;
 extern s32 D_00019C6C;
 extern s32 D_00019C74;
+#if FW_VERSION == 152
+extern s32 D_0001A45C;
+#endif
 extern M2C_UNK D_0001AD8C;
 extern s32 D_0001ADF0;
 extern s32 D_0001AE1C;
@@ -279,6 +300,9 @@ extern s32 D_0001C050;
 extern s32 D_0001C058;
 extern s32 D_0001C05C;
 
+#if FW_VERSION == 150
+M2C_UNK D_00010174();
+#endif
 s32 Kprintf(const char *fmt, ...);
 M2C_UNK LoadExecForKernel_11412288(s32 (*)());
 void func_000008D0(s32 arg0, s32 arg1);
@@ -490,6 +514,9 @@ s32 func_0000A92C(s32 arg0, s32 arg1, s32 arg2);
 s32 func_0000A96C(void);
 void func_0000AAC8(void);
 s32 func_0000AB38(void);
+#if FW_VERSION == 150
+s32 func_0000AC10(void);
+#endif
 void func_0000AC20(s32 arg0);
 s32 func_0000AD24(s32 arg0, s32 arg1, s32 arg2);
 void func_0000AD5C(void);
@@ -537,17 +564,27 @@ void func_0000C31C(void);
 void func_0000C350(void);
 void func_0000C370(void);
 void func_0000C390(void);
+#if FW_VERSION == 150 || FW_VERSION == 151
+void func_0000C3DC(void);
+#endif
 s32 func_0000C424(s32, s32, s32);
 s32 func_0000C478(void);
+#if FW_VERSION == 152
+void func_0000CA2C(void);
+#endif
 s32 func_0000CADC(void);
 void func_0000CAE8(s32 arg0);
 s32 func_0000CD24(void);
 s32 func_0000D2D0(void);
 void func_0000D2DC(s32 arg0);
 s32 func_0000D2E8(void);
+s32 func_0000DEF8(s32, void *, void *);
 s32 func_0000E0AC(void);
 void func_0000E0B8(s32 arg0);
 s32 func_0000E0C4(void);
+#if FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
+s32 func_0000E2D4(void);
+#endif
 void func_0000E428(void);
 s32 func_0000E9D0(s32, s32);
 void func_0000EA44(void);

@@ -4,6 +4,18 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#if FW_VERSION == 102 || FW_VERSION == 103
+#define LIBSYM_memchr __asm__("memchr")
+#else
+#define LIBSYM_memchr
+#endif
+
+#if FW_VERSION == 102 || FW_VERSION == 103
+#define LIBSYM_strlen __asm__("strlen")
+#else
+#define LIBSYM_strlen
+#endif
+
 struct D_0000F8C4_s {
     volatile s32 unk0;
     volatile s32 unk4;
@@ -243,6 +255,12 @@ extern s32 D_0000C844;
 extern s32 D_0000C848;
 extern s32 D_0000C888;
 extern u32 D_0000C8F8[11];
+#if FW_VERSION == 152 || FW_VERSION == 151 || FW_VERSION == 150
+extern M2C_UNK D_0000D484;
+#endif
+#if FW_VERSION == 152 || FW_VERSION == 151 || FW_VERSION == 150
+extern M2C_UNK D_0000D4D4;
+#endif
 extern char D_0000EABC[];
 extern char D_0000EAF8[];
 extern char D_0000EB1C[];
@@ -333,6 +351,15 @@ SceSysmemHoldHead *AllocSceUIDHoldHead(void);
 char *AllocSceUIDnamestr(const char *str1, const char *str2);
 SceSysmemUidCB *AllocSceUIDobjectCB(s32 size);
 void *AllocSceUIDtypeCB(void);
+#if FW_VERSION == 151
+M2C_UNK D_0000DE74();
+#endif
+#if FW_VERSION == 150
+M2C_UNK D_0000DEB4();
+#endif
+#if FW_VERSION == 152
+M2C_UNK D_0000DED4();
+#endif
 s32 FreeSceUIDHoldElement(void *arg0);
 s32 FreeSceUIDHoldHead(void *arg0);
 s32 FreeSceUIDnamestr(void *arg0);
@@ -383,6 +410,15 @@ s32 func_00000F64(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, 
 s32 func_000011F4(void);
 s32 func_00001200(void);
 s32 func_000013E4(SceSysmemMemoryPartition *part);
+#if FW_VERSION == 152 || FW_VERSION == 151 || FW_VERSION == 150
+s32 func_000014A8(s32 arg0);
+#endif
+#if FW_VERSION == 152 || FW_VERSION == 151 || FW_VERSION == 150
+s32 func_0000152C(void);
+#endif
+#if FW_VERSION == 100 || FW_VERSION == 103 || FW_VERSION == 102
+s32 func_00001644(void);
+#endif
 s32 func_00001650(void);
 s32 func_0000165C(void);
 s32 func_000017D8(struct Unk_func_000017D8_0 *arg0);
@@ -431,8 +467,8 @@ s32 func_00005DBC(const char *s1, const char *s2);
 void func_00006080(u8 *arg0, u8 *arg1);
 void func_000065F8(u8 *arg0, u8 *arg1);
 s32 func_00006620(void);
-void *func_000070E0(const void *s, s32 c, s32 n);
-s32 func_00007118(const char *s);
+void *func_000070E0(const void *s, s32 c, s32 n) LIBSYM_memchr;
+s32 func_00007118(const char *s) LIBSYM_strlen;
 s32 func_00007A38(s32 arg0, s32 arg1);
 s32 func_00007AE4(u32 mode, u32 maskA, u32 maskB, u32 *val);
 s32 func_00007F4C(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
@@ -449,6 +485,9 @@ s32 func_0000A6B4(s32 arg0);
 s32 func_0000AA28(s32 arg0, s32 arg1);
 s32 func_0000AAD8(u32 bit, s32 set);
 s32 func_0000AD04(s32 arg0, s32 arg1);
+#if FW_VERSION == 152 || FW_VERSION == 151 || FW_VERSION == 150
+s32 func_0000C524(void *arg0);
+#endif
 s32 func_0000C690(void);
 void func_0000C88C(u8 *arg0, u8 *arg1, u32 arg2);
 s32 func_0000C994(s32 arg0);

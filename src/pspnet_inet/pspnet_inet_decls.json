@@ -234,6 +234,7 @@
   "func_00029C28": "void func_00029C28(struct mbuf *m, s32 off);",
   "func_00029F28": "void func_00029F28(struct sppp *sp);",
   "func_0002A244": "void func_0002A244(struct Unk_func_0002A244_0 *arg0);",
+  "func_0002A2DC": "#if FW_VERSION == 103\nvoid func_0002A2DC(struct sppp *arg0);\n#endif",
   "func_0002A4DC": "void func_0002A4DC(void);",
   "func_0002A51C": "void func_0002A51C(void);",
   "func_0002A538": "void func_0002A538(void *arg0);",

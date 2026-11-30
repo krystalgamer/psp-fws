@@ -26,7 +26,9 @@ s32 sceNandCollectEcc(s32 a0, s32 a1) {
 
 INCLUDE_ASM("nonmatchings/rebooti_011950", func_00011C14);
 
-INCLUDE_ASM("nonmatchings/rebooti_011950", func_00011EB8);
+void func_00011EB8(void) {
+    func_00012310(1U, 1);
+}
 
 s32 func_00011ED8(void) {
     return func_00012310(1, 0);

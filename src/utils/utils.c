@@ -356,11 +356,19 @@ INCLUDE_ASM("nonmatchings/utils", sceKernelGzipGetInfo);
 INCLUDE_ASM("nonmatchings/utils", sceKernelGzipGetCompressedData);
 #endif
 
-#if FW_VERSION < 150 || FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/utils", sceKernelGzipIsValid);
+#if FW_VERSION < 150
+s32 sceKernelGzipIsValid(u8 *p) {
+    s32 ret = 1;
+    if (p[0] != 0x1F || p[1] != 0x8B) {
+        ret = 0;
+    }
+    return ret;
+}
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/utils", sceKernelGzipIsValid);
+#else
 INCLUDE_ASM("nonmatchings/utils", sceKernelGzipGetInfo);
 #endif
 
@@ -385,7 +393,13 @@ s32 sceKernelGzipGetCompressedData(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/utils", sceKernelGzipIsValid);
+s32 sceKernelGzipIsValid(u8 *p) {
+    s32 ret = 1;
+    if (p[0] != 0x1F || p[1] != 0x8B) {
+        ret = 0;
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 201

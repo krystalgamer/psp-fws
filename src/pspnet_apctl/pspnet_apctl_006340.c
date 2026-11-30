@@ -423,7 +423,31 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00004E50);
 #endif
 
 #if FW_VERSION < 151
-INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00004EBC);
+s32 func_00004EBC(s8 *opt, SceNetDhcpLease *l) {
+    s32 len = opt[1];
+
+    if (len >= 0x100) {
+        len = 0xFF;
+    }
+    switch (opt[0]) {
+    case 12:
+        memset(l->hostname, 0, sizeof(l->hostname));
+        memcpy(l->hostname, opt + 2, len);
+        *((u8 *)l + len + 0xD9) = 0;
+        break;
+    case 15:
+        memset(l->domain, 0, sizeof(l->domain));
+        memcpy(l->domain, opt + 2, len);
+        *((u8 *)l + len + 0x1D9) = 0;
+        break;
+    case 56:
+        memset(l->message, 0, sizeof(l->message));
+        memcpy(l->message, opt + 2, len);
+        *((u8 *)l + len + 0x2D9) = 0;
+        break;
+    }
+    return 0;
+}
 
 s32 func_00004FC4(s8 *opt, SceNetDhcpLease *l) {
     switch (opt[0]) {
@@ -1665,9 +1689,23 @@ void *func_00007504(void *dst, s32 c, s32 n) {
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00007184);
+int func_00007184(const void *s1, const void *s2, int n) {
+    const unsigned char *a = s1;
+    const unsigned char *b = s2;
 
-INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_000071CC);
+    for (; n > 0; n--) {
+        if (*a != *b) {
+            return (*a < *b) ? -1 : 1;
+        }
+        a++;
+        b++;
+    }
+    return 0;
+}
+
+void func_000071CC(const void *src, void *dst, s32 n) {
+    func_0000741C(dst, src, n);
+}
 #endif
 
 #if FW_VERSION < 151

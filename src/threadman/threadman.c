@@ -1410,7 +1410,22 @@ INCLUDE_ASM("nonmatchings/threadman", func_00002188);
 INCLUDE_ASM("nonmatchings/threadman", func_00002214);
 #endif
 
+#if FW_VERSION < 300
+void func_000022E4(SceThread *thread) {
+    SceThread *cur, *cb;
+    SceThread *head = (SceThread *)&thread->callbacks;
+
+    for (cur = thread->callbacks.next; cur != head; ) {
+        cur->status = 0;
+        cb = cur;
+        cur = cur->next;
+        sceKernelDeleteUID(cb->uid);
+    }
+    thread->unk58 = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/threadman", func_000022E4);
+#endif
 
 #if FW_VERSION < 150
 s32 sceKernelNotifyCallback(SceUID cbid, s32 arg) {
@@ -6978,9 +6993,30 @@ s32 sceKernelSetThreadmanLogHandler(SceThreadmanLogHandler handler, SceThreadman
 }
 
 INCLUDE_ASM("nonmatchings/threadman", func_00012FD8);
+#endif
 
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/threadman", func_0001308C);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_0001308C(SceThread *arg0) {
+    SceThread *temp_a5;
+    u32 temp_t4;
+    u32 temp_t7;
+
+    temp_t4 = arg0->currentPriority;
+    temp_a5 = g_threadmanInfo.readyQueue[temp_t4].next;
+    temp_t7 = temp_t4 >> 5;
+    arg0->prev = temp_a5->prev;
+    temp_a5->prev = arg0;
+    arg0->next = temp_a5;
+    g_threadmanInfo.readyPriorityMask[temp_t7] |= 1 << (temp_t4 & 0x1F);
+    arg0->prev->next = arg0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 void func_0000F0E4(SceThread *thread, u32 prio) {
     SceThread *next = thread->next;
     SceThread *prev = thread->prev;

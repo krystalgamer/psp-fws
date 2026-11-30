@@ -96,7 +96,14 @@ INCLUDE_ASM("nonmatchings/sircs", module_start);
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/sircs", func_00000628);
+s32 func_00000628(void) {
+    sceKernelReleaseIntrHandler(0xE);
+    sceKernelDeleteSema(M2C_VFIELD(&D_00002148, s32, 0x10));
+    sceKernelDeleteEventFlag(M2C_VFIELD(&D_00002148, s32, 0x14));
+    func_00001AB0();
+    func_00000518();
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 271

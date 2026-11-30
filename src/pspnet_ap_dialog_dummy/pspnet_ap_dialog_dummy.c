@@ -196,12 +196,21 @@ s32 func_00000570(const char *a, const char *b) {
 #endif
 
 #if FW_VERSION == 151
-INCLUDE_ASM("nonmatchings/pspnet_ap_dialog_dummy", func_00000570);
-
-INCLUDE_ASM("nonmatchings/pspnet_ap_dialog_dummy", func_000005F0);
+s32 func_00000570(const char *a, const char *b) {
+    if (a == NULL || b == NULL) {
+        if (a == b)
+            return 0;
+        return (a == NULL) ? -1 : 1;
+    }
+    while (*a == *b++) {
+        if (*a++ == 0)
+            return 0;
+    }
+    return *a - *(b - 1);
+}
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 250
 char *func_000005F0(const char *s, char c) {
     if (s == NULL)
         return NULL;
@@ -211,9 +220,7 @@ char *func_000005F0(const char *s, char c) {
     } while (*s++ != '\0');
     return NULL;
 }
-#endif
 
-#if FW_VERSION < 250
 char *func_00000620(const char *s, char c) {
     const char *p = s;
 

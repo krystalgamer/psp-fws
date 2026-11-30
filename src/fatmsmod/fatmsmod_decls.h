@@ -505,6 +505,7 @@ extern s8 D_00027C98;
 extern char D_00027C99[];
 extern u32 D_00027CC4[1]; /* per drive: first freed cluster hint */
 extern PfDrive *D_00027CC8[1]; /* per drive (index drive - A; one drive in 1.00) */
+extern u32 D_00027DC4[1];
 extern s32 D_00027DCC; /* short-name tail position */
 extern s8 D_00027DD0[1]; /* per drive: 1 = flush after each operation */
 extern s32 D_00027DD4;
@@ -614,6 +615,9 @@ s32 func_000039E8(void);
 s32 func_00003A34(s32 unit, s32 stat);
 s32 func_00003A50(s32 unit, s32 arg);
 s32 func_00003CD8(void);
+#if FW_VERSION == 100
+s32 func_000041D0(void);
+#endif
 s32 func_00004544(s32 unit); /* close the block device */
 s8 *func_000045F4(void);
 s32 func_00004600(void);

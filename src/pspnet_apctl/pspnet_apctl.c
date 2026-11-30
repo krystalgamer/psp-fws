@@ -959,7 +959,36 @@ end:
 }
 #endif
 
-#if FW_VERSION < 260
+#if FW_VERSION < 150
+s32 func_000002BC(SceNetApctlCtx *ctx) {
+    SceNetApctlScanParam param;
+    s32 unk;
+    s32 ret;
+    s32 i;
+    s32 ch;
+
+    ret = sceNetConfigUpInterface(ctx);
+    if (ret >= 0) {
+        memset(&param, 0, sizeof(param));
+        param.unk0 = 1;
+        for (i = 0, ch = 1; i < 14; i++, ch++) {
+            param.channels[i] = ch;
+        }
+        param.unk3C = 1;
+        param.unk40 = 0;
+        param.unk44 = 6;
+        param.unk48 = 500;
+        memset(ctx->scanBuf, 0, sizeof(ctx->scanBuf));
+        ctx->scanBufLen = sizeof(ctx->scanBuf);
+        unk = 0;
+        ret = sceNetConfig80211ScanRequest(ctx, &param, &ctx->scanBufLen, ctx->scanBuf, &unk);
+    }
+    sceNetConfigDownInterface(ctx);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/pspnet_apctl", func_000002BC);
 #endif
 

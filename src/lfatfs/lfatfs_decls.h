@@ -263,6 +263,8 @@ struct Unk_func_0000A3DC_0 {
     s32 ** unk8;
 };
 
+static __inline s32 imin(s32 a, s32 b) { return a < b ? a : b; }
+
 /* lfatfs.c wait_sema() (1.00) / wait_sema_lock() (1.50+, with a power lock), inlined into every UFat* entry point. */
 extern char D_0000CF5C[];
 extern char D_0000C5B4[];
@@ -487,6 +489,7 @@ s32 func_00001C24(void);
 s32 func_00001C48(void);
 s32 func_0000286C(struct Unk_func_0000286C_0 *arg0);
 s32 func_000028E8(void);
+s32 func_00002B88(void);
 s32 func_00002C24(void);
 s32 func_00002C6C(SceIoIob *iob, const char *oldname, const char *newname);
 s32 func_00002CAC(SceIoIob *iob, char *name);
