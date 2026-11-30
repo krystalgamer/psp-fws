@@ -293,9 +293,39 @@ INCLUDE_ASM("nonmatchings/utility", func_000001E4);
 INCLUDE_ASM("nonmatchings/utility", func_00000280);
 #endif
 
-#if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/utility", func_000002AC);
+#if FW_VERSION < 150
+s32 func_000002AC(SceUID modid)
+{
+    s32 ret;
+    s32 status;
+    struct {
+        u32 size;
+        u32 mpidstack;
+        u32 stacksize;
+        s32 priority;
+        u32 attribute;
+    } opt;
 
+    opt.size = 0x14;
+    opt.mpidstack = 5;
+    opt.stacksize = 0x1000;
+    opt.priority = ((struct { u8 pad[0x10]; s32 prio; } *)D_0000510C)->prio;
+    opt.attribute = 0;
+    ret = sceKernelStopModule(modid, 0, NULL, &status, NULL);
+    if (ret < 0)
+        return ret;
+    ret = sceKernelUnloadModule(modid);
+    if (ret < 0)
+        return ret;
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/utility", func_000002AC);
+#endif
+
+#if FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/utility", func_00000364);
 #endif
 
@@ -399,7 +429,34 @@ s32 func_00000988(s32 arg0, s32 arg1) {
 
 #if FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/utility", func_00000A78);
+#endif
 
+#if FW_VERSION == 100
+s32 func_00000C08(s32 mode, s32 speed)
+{
+    s32 ret;
+
+    sceKernelWaitSema(D_000050F0, 1, NULL);
+    D_00005110 = speed;
+    if (D_00005100 != mode) {
+        sceKernelSignalSema(D_000050F0, 1);
+        ret = 0x80110000;
+        ret |= 5;
+    } else if (D_00005104 != 2) {
+        sceKernelSignalSema(D_000050F0, 1);
+        ret = 0x80110000;
+        ret |= 1;
+    } else {
+        sceKernelSignalSema(D_000050F4, 1);
+        sceKernelWaitSema(D_000050F8, 1, NULL);
+        sceKernelSignalSema(D_000050F0, 1);
+        ret = 0;
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/utility", func_00000C08);
 #endif
 

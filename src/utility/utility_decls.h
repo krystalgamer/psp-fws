@@ -182,7 +182,7 @@ extern s32 D_00009F3C;
 M2C_UNK Kprintf(M2C_UNK *, s32, s32, s32);
 s32 func_000000B4(s32, s32);
 s32 func_000000C4(s32, s32);
-s32 func_000002AC(s32);
+s32 func_000002AC(SceUID modid);
 s32 func_000004D4(s32);
 s32 func_00000550(s32);
 s32 func_000008F8(s32);
