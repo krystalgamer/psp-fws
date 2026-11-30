@@ -1117,7 +1117,9 @@ INCLUDE_ASM("nonmatchings/paf", func_0000BAEC);
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View12StopSoundAllEv);
 
-INCLUDE_ASM("nonmatchings/paf", _ZNK3paf4View9GetWidgetEPv);
+s32 _ZNK3paf4View9GetWidgetEPv(s32 arg0, s32 arg1) {
+    return *func_0003F340(arg1);
+}
 #else
 INCLUDE_ASM("nonmatchings/paf", func_0000B738);
 

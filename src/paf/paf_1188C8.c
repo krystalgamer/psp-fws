@@ -418,7 +418,18 @@ void func_000C6E04(void *arg0) {
     func_000C3694((s32) arg0);
 }
 
-INCLUDE_ASM("nonmatchings/paf_1188C8", func_0011BFC0);
+void func_0011BFC0(struct Unk_func_0011BFC0_0 *arg0) {
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0019D328;
+    if (M2C_FIELD(arg0, u8 *, 0x80) == 0) {
+
+    } else {
+        func_0010BEEC(0, 0, 0);
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x7C) > 0) {
+        sceKernelDeleteEventFlag(M2C_FIELD(arg0, s32 *, 0x7C));
+    }
+    func_000C3694((s32) arg0);
+}
 
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_0011C02C);
 #endif
