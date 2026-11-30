@@ -221,7 +221,9 @@ typedef struct {
     u32 fatBufSector; /* 0x4, first sector in fatBuf (-1 = invalid) */
     u8 pad8[4];
     u8 *fatBuf; /* 0xC, FAT sector buffer */
-    u8 pad10[0xC];
+    u32 cwdSector; /* 0x10, saved directory cursor sector */
+    s32 unk14; /* 0x14, saved cursor unk58 */
+    u8 pad18[4];
     s32 unk1C; /* 0x1C */
 } PfVolume;
 
