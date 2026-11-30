@@ -2864,7 +2864,7 @@ s32 sceKernelRenameUID(SceUID id, const char *name) {
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelRenameUID);
 #endif
 
-#if FW_VERSION < 150 || (FW_VERSION >= 300 && FW_VERSION < 350)
+#if FW_VERSION < 350
 s32 sceKernelGetUIDtype(SceUID id) {
     SceSysmemUidCB *uid = UIDCB(id);
     if (id <= 0 || uid->uid != id) {
@@ -3275,10 +3275,6 @@ s32 sceKernelRegisterSysEventHandler(SceSysEventHandler *handler) {
 }
 #else
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelRegisterSysEventHandler);
-
-SceSysEventHandler *sceKernelReferSysEventHandlers(void) {
-    return g_sysEventHandlers;
-}
 #endif
 
 #if FW_VERSION < 150
@@ -3287,7 +3283,7 @@ INCLUDE_ASM("nonmatchings/sysmem", sceKernelUnregisterSysEventHandler);
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelSysEventDispatch);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102
 SceSysEventHandler *sceKernelReferSysEventHandlers(void) {
     return g_sysEventHandlers;
 }
