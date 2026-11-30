@@ -1272,7 +1272,24 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00003920);
 #if FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_0000245C);
 
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002528);
+void func_00002528(void *ctx, void *m, s32 state)
+{
+    s32 old = M2C_FIELD(m, s32 *, 4);
+
+    if (old == state)
+        return;
+    if ((u32)(old - 3) < 2 && M2C_FIELD(m, s32 *, 0x20) > 0) {
+        sceKernelFreeVpl(D_00003DB0, M2C_FIELD(m, void **, 0x24));
+        M2C_FIELD(m, s32 *, 0x20) = 0;
+        M2C_FIELD(m, s32 *, 0x24) = 0;
+    }
+    if (M2C_FIELD(m, s32 *, 4) == 5 || state == 5) {
+        M2C_FIELD(m, s32 *, 4) = state;
+        func_00002480(ctx);
+    } else {
+        M2C_FIELD(m, s32 *, 4) = state;
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -1711,7 +1728,28 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002C90);
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002CE4);
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 282
+#if FW_VERSION == 152
+void func_00002528(void *ctx, void *m, s32 state)
+{
+    s32 old = M2C_FIELD(m, s32 *, 4);
+
+    if (old == state)
+        return;
+    if ((u32)(old - 3) < 2 && M2C_FIELD(m, s32 *, 0x20) > 0) {
+        sceKernelFreeVpl(D_00003DB0, M2C_FIELD(m, void **, 0x24));
+        M2C_FIELD(m, s32 *, 0x20) = 0;
+        M2C_FIELD(m, s32 *, 0x24) = 0;
+    }
+    if (M2C_FIELD(m, s32 *, 4) == 5 || state == 5) {
+        M2C_FIELD(m, s32 *, 4) = state;
+        func_00002480(ctx);
+    } else {
+        M2C_FIELD(m, s32 *, 4) = state;
+    }
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002528);
 #endif
 
