@@ -163,7 +163,31 @@ INCLUDE_ASM("nonmatchings/libparse_uri", func_00001A7C);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION <= 152
+int _path_parse(const SceUChar8 *str, SceUChar8 *path, SceSize *require, SceSize prepare, SceBool output)
+{
+    int len = 0;
+    SceSize size;
+
+    if (str == NULL)
+        return 0x80433060;
+    for (;; len++) {
+        if ((str[len] != 0x3F) & (str[len] != 0x23) && str[len] != 0) continue; break;
+    }
+    size = len + 1;
+    if (output == 1) {
+        if (prepare < size)
+            return 0x80433022;
+        func_000018A0(path, (u8 *)str, len);
+        path[len] = 0;
+    }
+    if (require != NULL)
+        *require = size;
+    return len;
+}
+#else
 INCLUDE_ASM("nonmatchings/libparse_uri", _path_parse);
+#endif
 
 #if FW_VERSION <= 152
 int _fragment_parse(const SceUChar8 *str, SceUChar8 *frag, SceSize *require, SceSize prepare, SceBool output)
@@ -194,7 +218,33 @@ INCLUDE_ASM("nonmatchings/libparse_uri", _fragment_parse);
 
 INCLUDE_ASM("nonmatchings/libparse_uri", _portnum_parse);
 
+#if FW_VERSION <= 152
+int _query_parse(const SceUChar8 *str, SceUChar8 *query, SceSize *require, SceSize prepare, SceBool output)
+{
+    int len = 0;
+    SceSize size;
+
+    if (str == NULL)
+        return 0x80433060;
+    for (;; len++) {
+        if ((str[len] != 0x23) & (str[len] != 0))
+            continue;
+        break;
+    }
+    size = len + 1;
+    if (output == 1) {
+        if (prepare < size)
+            return 0x80433022;
+        func_000018A0(query, (u8 *)str, len);
+        query[len] = 0;
+    }
+    if (require != NULL)
+        *require = size;
+    return len;
+}
+#else
 INCLUDE_ASM("nonmatchings/libparse_uri", _query_parse);
+#endif
 #endif
 
 #if FW_VERSION < 271
