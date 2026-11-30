@@ -1705,7 +1705,25 @@ INCLUDE_ASM("nonmatchings/sysmem", func_0000541C);
 
 INCLUDE_ASM("nonmatchings/sysmem", func_00005448);
 
-INCLUDE_ASM("nonmatchings/sysmem", func_00005470);
+void *func_00005470(void *dst, const void *src, s32 n) {
+    u8 *d;
+    const u8 *s;
+
+    d = dst;
+    s = src;
+    if (dst == NULL)
+        return NULL;
+    if (d >= s) {
+        for (n--; n >= 0; n--)
+            d[n] = s[n];
+    } else {
+        while (n > 0) {
+            *d++ = *s++;
+            n--;
+        }
+    }
+    return dst;
+}
 
 void func_000054E4(u8 *arg0, u8 *arg1) {
     u8 *var_a0;
@@ -1756,7 +1774,17 @@ void uidStrncpy(u8 *arg0, u8 *arg1, u32 arg2) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/sysmem", func_00005574);
+int func_00005574(const char *s) {
+    int len = 0;
+
+    if (s == NULL) {
+        return 0;
+    }
+    while (*s++ != '\0') {
+        len++;
+    }
+    return len;
+}
 
 s32 uidStrnlen(const char *s, s32 max) {
     u32 n = 0;
