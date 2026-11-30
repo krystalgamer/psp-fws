@@ -230,9 +230,78 @@ void tcp_init(void) {
 }
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION < 201
+struct mbuf *tcp_template(struct tcpcb *tp) {
+    struct inpcb *inp = tp->t_inpcb;
+    struct tcphdr *n;
+    struct mbuf *m;
+    s32 hlen;
+
+    switch (tp->t_family) {
+    case AF_INET:
+        hlen = sizeof(struct ip);
+        if (inp)
+            break;
+        return NULL;
+    default:
+        hlen = 0;
+        return NULL;
+    }
+    m = tp->t_template;
+    if (m && m->m_len == hlen + sizeof(struct tcphdr))
+        ;
+    else {
+        if (m)
+            sceNetMFreem(m);
+        m = tp->t_template = NULL;
+        MGETHDR(m, M_DONTWAIT, MT_HEADER);
+        if (m && hlen + sizeof(struct tcphdr) > MHLEN) {
+            MCLGET(m, M_DONTWAIT);
+            if ((m->m_flags & M_EXT) == 0) {
+                sceNetMFree(m);
+                m = NULL;
+            }
+        }
+        if (m == NULL)
+            return NULL;
+        m->m_pkthdr.len = m->m_len = hlen + sizeof(struct tcphdr);
+    }
+    memset(mtod(m, u8 *), 0, m->m_len);
+    switch (tp->t_family) {
+    case AF_INET: {
+        struct ipovly *ipov;
+        mtod(m, struct ip *)->ip_hl_v = (mtod(m, struct ip *)->ip_hl_v & 0xF) | (4 << 4);
+        ipov = mtod(m, struct ipovly *);
+        ipov->ih_pr = 6;
+        ipov->ih_len = htons(sizeof(struct tcphdr));
+        if (inp) {
+            ipov->ih_src = inp->inp_laddr;
+            ipov->ih_dst = inp->inp_faddr;
+        }
+        break;
+    }
+    }
+    n = (struct tcphdr *)(mtod(m, u8 *) + hlen);
+    if (inp) {
+        n->th_sport = inp->inp_lport;
+        n->th_dport = inp->inp_fport;
+    }
+    n->th_seq = 0;
+    n->th_ack = 0;
+    n->th_x2_off = 5 << 4;
+    n->th_flags = 0;
+    n->th_win = 0;
+    n->th_sum = 0;
+    n->th_urp = 0;
+    return m;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", tcp_template);
-#else
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00022714);
 #endif
 

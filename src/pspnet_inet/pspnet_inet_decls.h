@@ -1757,6 +1757,11 @@ typedef u32 tcp_seq;
 #if FW_VERSION >= 201
 #define func_0002C978 sceNetBcmp
 #define func_0002C94C sceNetMemset
+#define MEMSET_LBL
+#else
+/* 1.x: the local memset; memset() calls are gcc builtins, bzero() calls are not */
+#define MEMSET_LBL __asm__("memset")
+void *memset(void *p, s32 c, u32 n);
 #endif
 /* SCE 1.x memset expands small constant sizes inline; 2.x always calls sceNetMemset */
 #if FW_VERSION >= 201
@@ -1960,7 +1965,7 @@ static __inline s32 rn_lexobetter(void *m_arg, void *n_arg) {
     return 0;
 }
 void *sceNetMallocInternal(u32 size);
-void *func_0002C94C(void *p, s32 c, s32 n);
+void *func_0002C94C(void *p, s32 c, s32 n) MEMSET_LBL;
 static __inline struct radix_mask *rn_new_radix_mask(struct radix_node *tt, struct radix_mask *next) {
     struct radix_mask *m;
 
@@ -2896,7 +2901,7 @@ char func_0002C7E0(char c);
 s32 func_0002C80C(s32 c);
 s32 *func_0002C820(void);
 void *func_0002C864(void *dst, const void *src, s32 n);
-void *func_0002C94C(void *p, s32 c, s32 n);
+void *func_0002C94C(void *p, s32 c, s32 n) MEMSET_LBL;
 s32 func_0002C978(const void *b1, const void *b2, u32 len);
 void func_0002C9B8(const void *src, void *dst, s32 len);
 void func_0002C9DC(u8 *p, s32 n);

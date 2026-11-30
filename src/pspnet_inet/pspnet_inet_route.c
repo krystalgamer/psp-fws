@@ -425,7 +425,31 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_route", func_0000D170);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pspnet_inet_route", route_init);
+void route_init(void) {
+
+    route_cb.ip_count = 0;
+    route_cb.ip6_count = 0;
+    route_cb.ipx_count = 0;
+    route_cb.ns_count = 0;
+    route_cb.iso_count = 0;
+    route_cb.any_count = 0;
+    memset(rt_tables, 0, sizeof(rt_tables));
+    rt_stat.rts_badredirect = 0;
+    rt_stat.rts_dynamic = 0;
+    rt_stat.rts_newgateway = 0;
+    rt_stat.rts_unreach = 0;
+    rt_stat.rts_wildcard = 0;
+    D_0002C534 = 0;
+    rttrash = 0;
+    rn_init();
+    {
+        void **table = (void **)rt_tables;
+        struct domain *dom;
+        for (dom = domains; dom; dom = dom->dom_next)
+            if (dom->dom_rtattach)
+                dom->dom_rtattach(&table[dom->dom_family], dom->dom_rtoffset);
+    }
+}
 #endif
 
 #if FW_VERSION >= 282
