@@ -489,7 +489,7 @@ s32 func_000E55A4(void *arg0, s32 arg1, float *arg2) {
 
     var_a5 = 0;
     if (arg1 != 0x30) {
-        var_a5 = _ZN3paf8PhWidget8GetStyleEiRf(arg0, arg1, arg2);
+        var_a5 = ((M2C_UNK) ((paf::PhWidget *) (arg0))->paf::PhWidget::GetStyle((int) (arg1), *(float *) (arg2)));
     } else {
         *arg2 = M2C_FIELD(arg0, float *, 0x334);
     }
