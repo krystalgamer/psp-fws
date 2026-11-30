@@ -10,3 +10,7 @@ rn_search = 0x0000B55C; // type:func
 rtable_init = 0x0000D00C; // type:func
 func_00012A08 = 0x00012A08; // type:func
 ifa_ifwithaf = 0x000094FC; // type:func
+sysctl_quad = 0x00008AB4; // type:func
+sysctl_rdquad = 0x00008B70; // type:func
+sysctl_rdstring = 0x00008BE4; // type:func
+sysctl_struct = 0x00008C8C; // type:func

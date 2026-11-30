@@ -941,7 +941,123 @@ s32 sysctl_int(void *oldp, u32 *oldlenp, void *newp, u32 newlen, s32 *valp) {
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sysctl_int);
 #endif
 
+#if FW_VERSION < 201
+s32 sysctl_rdint(void *oldp, u32 *oldlenp, void *newp, s32 val) {
+    if (newp)
+        return 1;
+    if (oldlenp) {
+        if (!oldp) {
+            *oldlenp = sizeof(s32);
+        } else {
+            if (*oldlenp < sizeof(s32))
+                return 0xC;
+            *oldlenp = sizeof(s32);
+            func_0002C9B8(&val, oldp, sizeof(s32));
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sysctl_rdint);
+#endif
+
+#if FW_VERSION < 201
+s32 sysctl_quad(void *oldp, u32 *oldlenp, void *newp, u32 newlen, s64 *valp) {
+    s32 isnew = newp != NULL;
+    s32 badlen = newlen != sizeof(s64);
+
+    if (isnew & badlen)
+        return 0x16;
+    if (oldlenp) {
+        if (!oldp) {
+            *oldlenp = sizeof(s64);
+        } else {
+            if (*oldlenp < sizeof(s64))
+                return 0xC;
+            *oldlenp = sizeof(s64);
+            func_0002C9B8(valp, oldp, sizeof(s64));
+        }
+    }
+    if (isnew & 1)
+        func_0002C9B8(newp, valp, sizeof(s64));
+    return 0;
+}
+#else
+INCLUDE_ASM("nonmatchings/pspnet_inet_api", sysctl_quad);
+#endif
+
+#if FW_VERSION < 201
+s32 sysctl_rdquad(void *oldp, u32 *oldlenp, void *newp, s64 val) {
+    if (newp)
+        return 1;
+    if (oldlenp) {
+        if (!oldp) {
+            *oldlenp = sizeof(s64);
+        } else {
+            if (*oldlenp < sizeof(s64))
+                return 0xC;
+            *oldlenp = sizeof(s64);
+            func_0002C9B8(&val, oldp, sizeof(s64));
+        }
+    }
+    return 0;
+}
+#else
+INCLUDE_ASM("nonmatchings/pspnet_inet_api", sysctl_rdquad);
+#endif
+
+#if FW_VERSION < 201
+s32 sysctl_rdstring(void *oldp, u32 *oldlenp, void *newp, const char *str) {
+    s32 error = 0, err = 0;
+    u32 len;
+
+    if (newp)
+        return 1;
+    if (oldlenp) {
+        len = func_0002CC78(str) + 1;
+        if (!oldp) {
+            *oldlenp = len;
+        } else {
+            if (*oldlenp < len) {
+                len = *oldlenp;
+                err = 0xC;
+            } else {
+                *oldlenp = len;
+            }
+            func_0002C9B8(str, oldp, len);
+            error = err;
+        }
+    }
+    return error;
+}
+#else
+INCLUDE_ASM("nonmatchings/pspnet_inet_api", sysctl_rdstring);
+#endif
+
+#if FW_VERSION < 201
+s32 sysctl_struct(void *oldp, u32 *oldlenp, void *newp, u32 newlen, void *sp, u32 len) {
+    s32 isnew = newp != NULL;
+    s32 badlen = newlen != len;
+
+    if (isnew & badlen)
+        return 0x16;
+    if (oldlenp) {
+        if (!oldp) {
+            *oldlenp = len;
+        } else {
+            if (*oldlenp < len)
+                return 0xC;
+            *oldlenp = len;
+            func_0002C9B8(sp, oldp, len);
+        }
+    }
+    if (isnew & 1)
+        func_0002C9B8(newp, sp, len);
+    return 0;
+}
+#else
+INCLUDE_ASM("nonmatchings/pspnet_inet_api", sysctl_struct);
+#endif
 
 #if FW_VERSION < 201
 s32 sysctl_rdstruct(void *oldp, u32 *oldlenp, void *newp, const void *sp, u32 len) {

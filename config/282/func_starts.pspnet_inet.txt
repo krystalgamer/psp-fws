@@ -244,3 +244,7 @@ func_0002A570 = 0x0002A570; // type:func
 func_0002AA4C = 0x0002AA4C; // type:func
 func_0002AF14 = 0x0002AF14; // type:func
 ifa_ifwithaf = 0x000094E4; // type:func
+sysctl_quad = 0x00008A9C; // type:func
+sysctl_rdquad = 0x00008B58; // type:func
+sysctl_rdstring = 0x00008BCC; // type:func
+sysctl_struct = 0x00008C74; // type:func

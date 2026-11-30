@@ -3,3 +3,7 @@ sbappendrecord = 0x00005B34; // type:func
 rn_search = 0x0000B218; // type:func
 rtable_init = 0x0000CCFC; // type:func
 ifa_ifwithaf = 0x000091BC; // type:func
+sysctl_quad = 0x00008774; // type:func
+sysctl_rdquad = 0x00008830; // type:func
+sysctl_rdstring = 0x000088A4; // type:func
+sysctl_struct = 0x0000894C; // type:func

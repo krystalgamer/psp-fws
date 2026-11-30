@@ -24,3 +24,7 @@ func_000297CC = 0x000297CC; // type:func
 func_000298B8 = 0x000298B8; // type:func
 func_00029B94 = 0x00029B94; // type:func
 ifa_ifwithaf = 0x000095FC; // type:func
+sysctl_quad = 0x00008BB4; // type:func
+sysctl_rdquad = 0x00008C70; // type:func
+sysctl_rdstring = 0x00008CE4; // type:func
+sysctl_struct = 0x00008D8C; // type:func

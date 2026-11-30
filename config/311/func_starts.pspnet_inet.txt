@@ -14,3 +14,7 @@ func_00002684 = 0x00002684; // type:func
 rn_search = 0x0000B538; // type:func
 rtable_init = 0x0000CFE0; // type:func
 ifa_ifwithaf = 0x000094E0; // type:func
+sysctl_quad = 0x00008A98; // type:func
+sysctl_rdquad = 0x00008B54; // type:func
+sysctl_rdstring = 0x00008BC8; // type:func
+sysctl_struct = 0x00008C70; // type:func

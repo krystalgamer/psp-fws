@@ -68,3 +68,7 @@ func_0002D5EC = 0x0002D5EC; // type:func
 func_0002D6AC = 0x0002D6AC; // type:func
 func_0002D6CC = 0x0002D6CC; // type:func
 ifa_ifwithaf = 0x00009364; // type:func
+sysctl_quad = 0x0000891C; // type:func
+sysctl_rdquad = 0x000089D8; // type:func
+sysctl_rdstring = 0x00008A4C; // type:func
+sysctl_struct = 0x00008AF4; // type:func
