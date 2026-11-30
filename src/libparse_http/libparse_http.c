@@ -47,7 +47,33 @@ INCLUDE_ASM("nonmatchings/libparse_http", func_000004DC);
 INCLUDE_ASM("nonmatchings/libparse_http", strncmp_uc);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION < 201
+int func_00000564(u8 *buf, SceSize len, u8 **line, SceSize *linelen)
+{
+    SceSize i;
+    int cr;
+    int found = 0;
+
+    for (i = 0, cr = 0; i <= len; i++) {
+        if (buf[i] == '\n') {
+            if (i != 0 && buf[i - 1] == '\r')
+                cr = 1;
+            found = 1;
+            break;
+        }
+    }
+    if (found == 0)
+        return 0x80432060;
+    if (cr)
+        *linelen = i - 1;
+    else
+        *linelen = i;
+    *line = buf;
+    return i + 1;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/libparse_http", func_00000564);
 #endif
 
@@ -253,27 +279,11 @@ s32 func_000009F0(const char *s1, const char *s2, s32 n) {
 }
 
 INCLUDE_ASM("nonmatchings/libparse_http", func_000009D8);
-
-char *func_00000AA0(char *dst, const char *src, int n)
-{
-	char *p = dst;
-	int i;
-
-	if (dst == NULL || src == NULL)
-		return NULL;
-	for (i = 0; i < n; i++) {
-		if ((*p++ = *src++) == '\0') {
-			for (i++; i < n; i++)
-				*p++ = '\0';
-			return dst;
-		}
-	}
-	return dst;
-}
 #endif
 
 #if FW_VERSION < 151
 INCLUDE_ASM("nonmatchings/libparse_http", func_000009DC);
+#endif
 
 char *func_00000AA0(char *dst, const char *src, int n)
 {
@@ -291,7 +301,6 @@ char *func_00000AA0(char *dst, const char *src, int n)
 	}
 	return dst;
 }
-#endif
 
 char *func_00000BD0(const char *s, char c) {
     if (s == NULL)
