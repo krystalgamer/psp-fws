@@ -84,7 +84,32 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", sceNetAdhocMatchingCancelTarge
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103
+int sceNetAdhocMatchingDelete(int id)
+{
+    s32 err = 0;
+    s32 s;
+    char *c;
+
+    if (D_00003400 == 0)
+        return 0x80410813;
+    s = _sce_pspnet_pmp_lock();
+    c = _sce_pspnet_pmp_get_ctx(id);
+    if (c == NULL)
+        err = 0x80410807;
+    else if (*(s32 *)(c + 8) != 0)
+        err = 0x8041080A;
+    else {
+        func_00002824(*(s32 *)(c + 0x1C));
+        *(s32 *)(c + 0x1C) = 0;
+        func_00003388((void *)c);
+    }
+    _sce_pspnet_pmp_unlock(s);
+    return err;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", sceNetAdhocMatchingDelete);
+#endif
 #else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", sceNetAdhocMatchingGetPoolMaxAlloc);
 #endif
