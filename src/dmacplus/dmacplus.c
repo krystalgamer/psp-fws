@@ -545,9 +545,58 @@ s32 func_00001798(void) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusSc2MeNormal16);
+#if FW_VERSION < 260
+s32 sceDmacplusSc2MeNormal16(void *dst, void *src, u32 size) {
+    s32 intr;
 
+    if (size >= 0x1000)
+        return 0x80000104;
+    intr = sceKernelCpuSuspendIntr();
+    if (M2C_VFIELD(&D_0000400C, s32, 4) != 0) {
+        sceKernelCpuResumeIntr(intr);
+        return 0x80000021;
+    }
+    M2C_VFIELD(&D_0000400C, s32, 4) = 1;
+    *(volatile u32 *)0xBC800180 = __builtin_allegrex_ext((u32)src, 0, 29);
+    *(volatile u32 *)0xBC800184 = __builtin_allegrex_ext((u32)dst, 0, 29);
+    *(volatile u32 *)0xBC800188 = 0;
+    *(volatile u32 *)0xBC80018C = size | 0x82909000;
+    sceKernelClearEventFlag(M2C_FIELD(&D_0000400C, s32 *, 0), ~3);
+    *(volatile u32 *)0xBC800190 = 0xC001;
+    sceKernelCpuResumeIntrWithSync(intr);
+    return 0;
+}
+#else
+INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusSc2MeNormal16);
+#endif
+
+#if FW_VERSION < 260
+s32 sceDmacplusSc2MeLLI(u32 *lli) {
+    s32 intr;
+    u32 ctrl;
+
+    intr = sceKernelCpuSuspendIntr();
+    if (M2C_VFIELD(&D_0000400C, s32, 4) != 0) {
+        sceKernelCpuResumeIntr(intr);
+        return 0x80000021;
+    }
+    M2C_VFIELD(&D_0000400C, s32, 4) = 1;
+    *(volatile u32 *)0xBC800180 = lli[0];
+    *(volatile u32 *)0xBC800184 = lli[1];
+    *(volatile u32 *)0xBC800188 = lli[2];
+    ctrl = lli[3];
+    if ((ctrl & 0x8000000) == 0)
+        *(volatile u32 *)0xBC80018C = ctrl | 0x2489000;
+    else
+        *(volatile u32 *)0xBC80018C = ctrl | 0xA909000;
+    sceKernelClearEventFlag(M2C_FIELD(&D_0000400C, s32 *, 0), ~3);
+    *(volatile u32 *)0xBC800190 = 0xC001;
+    sceKernelCpuResumeIntrWithSync(intr);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusSc2MeLLI);
+#endif
 
 INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusSc2MeSync);
 
