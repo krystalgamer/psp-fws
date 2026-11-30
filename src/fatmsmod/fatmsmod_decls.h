@@ -576,6 +576,7 @@ extern void *D_0003F728;
 extern s32 D_0004139C;
 extern M2C_UNK D_00042A80;
 extern s8 PRX_ZERO;
+extern s32 g_autoAssignRes; /* result of the last auto assign */
 extern FatmsMountInfo g_mountInfo;
 extern SceUID g_msStubMbx;
 
@@ -943,6 +944,7 @@ s32 module_start(void);
 s32 prErr(s32 err);
 s32 sceFatMS_driver_BCB9DEDB(void);
 s32 sceIoAddDrv(SceIoDeviceTable *drv);
+s32 sceIoAssign(const char *dev1, const char *dev2, const char *dev3, s32 mode, void *unk1, s32 unk2);
 s32 sceIoClose(SceUID fd);
 s32 sceIoDelDrv(const char *name);
 s32 sceIoDevctl(const char *dev, u32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen);

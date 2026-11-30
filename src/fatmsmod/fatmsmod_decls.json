@@ -340,6 +340,7 @@
   "prErr": "s32 prErr(s32 err);",
   "sceFatMS_driver_BCB9DEDB": "s32 sceFatMS_driver_BCB9DEDB(void);",
   "sceIoAddDrv": "s32 sceIoAddDrv(SceIoDeviceTable *drv);",
+  "sceIoAssign": "s32 sceIoAssign(const char *dev1, const char *dev2, const char *dev3, s32 mode, void *unk1, s32 unk2);",
   "sceIoClose": "s32 sceIoClose(SceUID fd);",
   "sceIoDelDrv": "s32 sceIoDelDrv(const char *name);",
   "sceIoDevctl": "s32 sceIoDevctl(const char *dev, u32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen);",
@@ -538,6 +539,7 @@
   "D_0004139C": "extern s32 D_0004139C;",
   "D_00042A80": "extern M2C_UNK D_00042A80;",
   "PRX_ZERO": "extern s8 PRX_ZERO;",
+  "g_autoAssignRes": "extern s32 g_autoAssignRes; /* result of the last auto assign */",
   "g_mountInfo": "extern FatmsMountInfo g_mountInfo;",
   "g_msStubMbx": "extern SceUID g_msStubMbx;"
  }
