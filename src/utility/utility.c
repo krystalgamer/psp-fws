@@ -3496,7 +3496,70 @@ out:
     func_00002494(k1);
     return ret;
 }
+#endif
 
+#if FW_VERSION < 150
+s32 func_00001EA4(const char *path, const char *name, s32 *value)
+{
+    s32 ret;
+    struct {
+        u32 regtype;
+        char name[256];
+        u32 namelen;
+        u32 unk2;
+        u32 unk3;
+    } param;
+    s32 h;
+    s32 hc;
+    u32 keyhd;
+    s32 type;
+    s32 size;
+
+    memset(&param, 0, sizeof(param));
+    param.regtype = 1;
+    param.unk2 = 1;
+    param.unk3 = 1;
+    ret = sceRegOpenRegistry(&param, 2, &h);
+    if (ret != 0) {
+        ((void (*)(const char *, ...))Kprintf)(D_00007914, ret);
+        return ret;
+    }
+    ret = sceRegOpenCategory(h, path, 2, &hc);
+    if (ret != 0) {
+        sceRegCloseRegistry(h);
+        return ret;
+    }
+    ret = sceRegGetKeyInfo(hc, name, &keyhd, &type, &size);
+    if (ret != 0) {
+        sceRegCloseCategory(hc);
+        sceRegCloseRegistry(h);
+        return ret;
+    }
+    if (type != 2) {
+        sceRegCloseCategory(hc);
+        sceRegCloseRegistry(h);
+        return 0x80110101;
+    }
+    if (size != 4) {
+        sceRegCloseCategory(hc);
+        sceRegCloseRegistry(h);
+        return 0x80110102;
+    }
+    if (func_000024BC(value, 4) == 0)
+        return 0x8001000E;
+    ret = sceRegGetKeyValue(hc, keyhd, value, 4);
+    if (ret != 0) {
+        sceRegCloseCategory(hc);
+        sceRegCloseRegistry(h);
+        return ret;
+    }
+    sceRegCloseCategory(hc);
+    sceRegCloseRegistry(h);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/utility", func_00001EA4);
 #endif
 
@@ -3539,9 +3602,76 @@ s32 sceUtilityGetSystemParamString(s32 arg0, void *arg1, u32 arg2) {
 INCLUDE_ASM("nonmatchings/utility", func_00003BF8);
 #endif
 
-#if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/utility", func_000020C0);
+#if FW_VERSION < 150
+s32 func_000020C0(const char *path, const char *name, char *buf, u32 size)
+{
+    s32 ret;
+    struct {
+        u32 regtype;
+        char name[256];
+        u32 namelen;
+        u32 unk2;
+        u32 unk3;
+    } param;
+    s32 h;
+    s32 hc;
+    u32 keyhd;
+    s32 type;
+    u32 ksize;
 
+    memset(&param, 0, sizeof(param));
+    param.regtype = 1;
+    param.unk2 = 1;
+    param.unk3 = 1;
+    ret = sceRegOpenRegistry(&param, 2, &h);
+    if (ret != 0) {
+        ((void (*)(const char *, ...))Kprintf)(D_00007914, ret);
+        return ret;
+    }
+    ret = sceRegOpenCategory(h, path, 2, &hc);
+    if (ret != 0) {
+        sceRegCloseRegistry(h);
+        return ret;
+    }
+    ret = sceRegGetKeyInfo(hc, name, &keyhd, &type, &ksize);
+    if (ret != 0) {
+        sceRegCloseCategory(hc);
+        sceRegCloseRegistry(h);
+        return ret;
+    }
+    if (type != 3) {
+        sceRegCloseCategory(hc);
+        sceRegCloseRegistry(h);
+        return 0x80110101;
+    }
+    if (ksize > size) {
+        sceRegCloseCategory(hc);
+        sceRegCloseRegistry(h);
+        return 0x80110102;
+    }
+    if (func_000024BC(buf, size) == 0)
+        return 0x8001000E;
+    ret = sceRegGetKeyValue(hc, keyhd, buf, size);
+    if (ret != 0) {
+        sceRegCloseCategory(hc);
+        sceRegCloseRegistry(h);
+        return ret;
+    }
+    if (buf[ksize - 1] != '\0') {
+        ((void (*)(const char *, ...))Kprintf)("registry entry is not terminated correctly.\n");
+        buf[ksize - 1] = '\0';
+    }
+    sceRegCloseCategory(hc);
+    sceRegCloseRegistry(h);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/utility", func_000020C0);
+#endif
+
+#if FW_VERSION < 250
 s32 func_00002320(const char *path, const char *name, s32 value)
 {
     s32 ret;
