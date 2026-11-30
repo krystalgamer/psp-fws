@@ -58,6 +58,7 @@ s32 func_00000954(const char *s) LIBSYM_strlen;
 u8 *func_00000B4C(u8 *arg0, u8 *arg1) LIBSYM_strcpy;
 char *func_00000BD0(const char *s, char c) LIBSYM_strchr;
 u8 *func_00000C48(u8 *arg0, u8 *arg1);
+char http_toupper_ext(char c) __asm__("func_000006C4");
 s32 module_start(void);
 s32 module_stop(void);
 int sceParseHttpStatusLine(const SceUChar8 *status_line, SceSize line_len, SceInt32 *http_major_ver, SceInt32 *http_minor_ver, SceInt32 *response_code, const SceUChar8 **reason_phrase, SceSize *phrase_len);

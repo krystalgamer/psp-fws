@@ -17,6 +17,7 @@
   "func_00000B4C": "u8 *func_00000B4C(u8 *arg0, u8 *arg1) LIBSYM_strcpy;",
   "func_00000BD0": "char *func_00000BD0(const char *s, char c) LIBSYM_strchr;",
   "func_00000C48": "u8 *func_00000C48(u8 *arg0, u8 *arg1);",
+  "http_toupper_ext": "char http_toupper_ext(char c) __asm__(\"func_000006C4\");",
   "module_start": "s32 module_start(void);",
   "module_stop": "s32 module_stop(void);",
   "sceParseHttpStatusLine": "int sceParseHttpStatusLine(const SceUChar8 *status_line, SceSize line_len, SceInt32 *http_major_ver, SceInt32 *http_minor_ver, SceInt32 *response_code, const SceUChar8 **reason_phrase, SceSize *phrase_len);",
