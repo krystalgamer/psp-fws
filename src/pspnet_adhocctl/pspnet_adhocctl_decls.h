@@ -228,6 +228,7 @@ extern s32 D_00005B50;
 extern s32 D_00005B54;
 extern M2C_UNK D_00005BE4;
 extern M2C_UNK D_0000610C;
+extern char D_00006138[]; /* "wlan" */
 extern s32 D_000062A0;
 extern s32 D_000062A4;
 extern s32 D_000062B0;
@@ -235,10 +236,17 @@ extern s32 D_000062BC;
 extern M2C_UNK D_00006361;
 extern M2C_UNK D_000063F4;
 extern s32 D_00006400;
+extern int D_00006BD0; /* saved 80211 conf byte (func_000042E4) */
 
 s32 _sce_pspnet_adhocctl_get_state(s32 *arg0);
 void func_0000155C(s32 arg0, s32 arg1);
 s32 func_000015AC(s32, s32, s32, s32);
+struct SceNetAdhocctlAdhocId;
+int func_00001720(int stacksize, int prio, const struct SceNetAdhocctlAdhocId *adhoc_id);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+struct SceNetAdhocctlAdhocId;
+int func_0000184C(int stacksize, int prio, const struct SceNetAdhocctlAdhocId *adhoc_id);
+#endif
 s32 func_000018F8(void);
 s32 func_00001BD4(s32, s32, s32, s32);
 void func_00002014(struct Unk_func_00002014_0 *arg0);
@@ -249,7 +257,7 @@ s32 func_000022D4(void *arg0);
 s32 func_000023B4(s32 *arg0);
 s32 func_00002650(void *arg0);
 void func_00002984(s32 arg0);
-s32 func_00002A24(s32, s32, s32);
+s32 func_00002A24(s32 a0, s32 a1, s32 a2);
 s32 func_00002AE0(void *arg0);
 s32 func_000030BC(s32 *arg0);
 s32 func_00003190(void *arg0);

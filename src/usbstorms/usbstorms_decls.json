@@ -1,6 +1,14 @@
 {
  "funcs": {
+  "D_00002AB0": "#if FW_VERSION == 100\nM2C_UNK D_00002AB0();\n#endif",
+  "D_00002ADC": "#if FW_VERSION == 100\nM2C_UNK D_00002ADC();\n#endif",
+  "D_00002B08": "#if FW_VERSION == 100\nM2C_UNK D_00002B08();\n#endif",
+  "D_00002B38": "#if FW_VERSION == 100\nM2C_UNK D_00002B38();\n#endif",
+  "D_00002B68": "#if FW_VERSION == 100\nM2C_UNK D_00002B68();\n#endif",
+  "D_00002BA4": "#if FW_VERSION == 100\nM2C_UNK D_00002BA4();\n#endif",
+  "D_00002BC8": "#if FW_VERSION == 100\nM2C_UNK D_00002BC8();\n#endif",
   "Kprintf": "M2C_UNK Kprintf(M2C_UNK *, M2C_UNK *);",
+  "func_00000700": "#if FW_VERSION == 100\ns32 func_00000700(void);\n#endif",
   "func_000026C0": "M2C_UNK func_000026C0(M2C_UNK *, M2C_UNK *);",
   "func_00002770": "s32 func_00002770(M2C_UNK *);",
   "func_00002778": "s32 func_00002778(M2C_UNK *);",
@@ -9,21 +17,30 @@
   "memset": "M2C_UNK memset(M2C_UNK *, M2C_UNK, M2C_UNK);",
   "module_start": "s32 module_start(void);",
   "module_stop": "s32 module_stop(void);",
+  "sceIoClose": "#if FW_VERSION == 100\ns32 sceIoClose(s32);\n#endif",
+  "sceIoDevctl": "#if FW_VERSION == 100\ns32 sceIoDevctl(void *, s32, void *, u32, void *, u32);\n#endif",
+  "sceKernelDeleteEventFlag": "#if FW_VERSION == 100\ns32 sceKernelDeleteEventFlag(s32);\n#endif",
+  "sceKernelDeleteFpl": "#if FW_VERSION == 100\ns32 sceKernelDeleteFpl(s32);\n#endif",
+  "sceKernelDeleteSema": "#if FW_VERSION == 100\ns32 sceKernelDeleteSema(s32);\n#endif",
   "sceKernelPowerUnlock": "s32 sceKernelPowerUnlock(s32);",
+  "sceKernelTerminateDeleteThread": "#if FW_VERSION == 100\ns32 sceKernelTerminateDeleteThread(s32);\n#endif",
   "sceRegCloseCategory": "M2C_UNK sceRegCloseCategory(s32);",
   "sceRegCloseRegistry": "M2C_UNK sceRegCloseRegistry(s32);",
   "sceUsbstor_internal_2CAFEFF1": "s32 sceUsbstor_internal_2CAFEFF1(M2C_UNK *);",
   "sceUsbstor_internal_489E6BF1": "s32 sceUsbstor_internal_489E6BF1(M2C_UNK *);"
  },
- "types": {},
+ "types": {
+  "UsbStorMsState": "/* usbstorms SCSI state (D_00002D20, 0x60 bytes in 1.00-1.03) */\ntypedef struct {\n    u32 flags; /* 0x0, bit 0 = medium present */\n    s32 unk4; /* 0x4 */\n    s32 unk8;\n    s32 unkC;\n    s32 unk10;\n    s32 unk14;\n    u8 unk18;\n    u8 unk19;\n    u8 pad1A[2];\n    s32 unk1C;\n    s32 unk20;\n    s32 unk24;\n    s32 unk28;\n    s32 unk2C;\n    s32 unk30;\n    s32 unk34;\n    s32 unk38;\n    s32 unk3C;\n    s32 unk40;\n    s32 unk44;\n    s32 unk48;\n    s32 unk4C;\n    s32 unk50;\n    s32 unk54;\n    u8 sense[4]; /* 0x58: [1] sense key, [2] ASC, [3] ASCQ */\n    s8 unk5C[4];\n} UsbStorMsState;\ntypedef char chk_UsbStorMsState[(sizeof(UsbStorMsState) == 0x60) ? 1 : -1];"
+ },
  "vars": {
   "D_00002A14": "extern s32 D_00002A14;",
   "D_00002D00": "extern s32 D_00002D00;",
-  "D_00002D20": "extern s32 D_00002D20;",
+  "D_00002D20": "extern UsbStorMsState D_00002D20;",
   "D_00002DB0": "extern s32 D_00002DB0;",
   "D_00002DD0": "extern s32 D_00002DD0;",
   "D_00002E00": "extern s32 D_00002E00;",
   "D_00002E10": "extern s32 D_00002E10;",
+  "D_00003430": "#if FW_VERSION == 100\nextern M2C_UNK D_00003430;\n#endif",
   "D_00003460": "extern s32 D_00003460;"
  }
 }

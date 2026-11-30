@@ -48,3 +48,4 @@ D_0000360C = 0x00002A90; // rom:0x2B10
 D_000038C4 = 0x00002C44; // rom:0x2CC4
 func_000026A8 = 0x00001C28; // type:func
 // shared names (tools/add_version.py) end
+D_00002D20 = 0x00002D20; // size:0x60

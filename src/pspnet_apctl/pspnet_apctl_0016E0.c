@@ -766,7 +766,12 @@ s32 func_00001BC0(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00001DB8_v102);
+void func_00001DB8_v102(s32 arg0, s32 arg1, s32 arg2, s32 arg3, SceNetInAddrPacked *arg4, SceNetInAddrPacked *arg5, SceNetInAddrPacked *arg6) {
+    if (sceNetConfigSetIfaddr() >= 0) {
+        sceNetConfigSetDefaultRoute(arg4);
+        sceNetConfigSetDNS(arg5, arg6);
+    }
+}
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 282
@@ -789,11 +794,7 @@ s32 func_00001E28(s32 arg0, SceNetInAddrPacked *arg1, s32 arg2, s32 arg3, SceNet
 }
 #endif
 
-#if FW_VERSION == 151
-INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00001E14);
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 152
 void func_00001E14(s32 arg0, s32 arg1, s32 arg2, s32 arg3, SceNetInAddrPacked *arg4, SceNetInAddrPacked *arg5, SceNetInAddrPacked *arg6) {
     if (sceNetConfigSetIfaddr() >= 0) {
         sceNetConfigSetDefaultRoute(arg4);
@@ -3047,7 +3048,35 @@ void func_00005D14(SceNetDhcpCtx *dc, s32 state, s32 err) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00005E00);
+u16 func_00005E00(void *pseudo, void *data, s32 len)
+{
+    const u16 *w;
+    u32 sum = 0;
+    s32 i;
+    u16 last;
+
+    w = pseudo;
+    for (i = 0; i < 6; i++)
+        sum += *w++;
+    w = data;
+    while (len > 1) {
+        sum += *w++;
+        len -= 2;
+    }
+    if (len == 1) {
+        ((u8 *)&last)[0] = *(const u8 *)w;
+        ((u8 *)&last)[1] = 0;
+        sum += last;
+    }
+    sum = (sum >> 16) + (sum & 0xFFFF);
+    sum += sum >> 16;
+    {
+        u16 r = ~sum;
+        if (r == 0)
+            r = 0xFFFF;
+        return r;
+    }
+}
 
 u16 func_00005E90(u16 *p, s32 nwords) {
     u32 sum = 0;

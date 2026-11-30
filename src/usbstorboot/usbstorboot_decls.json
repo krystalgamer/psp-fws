@@ -1,8 +1,12 @@
 {
  "funcs": {
+  "D_00001BF0": "#if FW_VERSION == 100\nM2C_UNK D_00001BF0();\n#endif",
+  "D_00001C10": "#if FW_VERSION == 100\nM2C_UNK D_00001C10();\n#endif",
+  "D_00001C34": "#if FW_VERSION == 100\nM2C_UNK D_00001C34();\n#endif",
   "Kprintf": "M2C_UNK Kprintf(M2C_UNK *, M2C_UNK *);",
   "func_0000005C": "s32 func_0000005C(void);",
   "func_000000B4": "#if FW_VERSION == 352\nvoid func_000000B4(s32 a, s32 b);\n#endif",
+  "func_000007B0": "#if FW_VERSION == 100\ns32 func_000007B0(void);\n#endif",
   "func_00002474": "void func_00002474(void);",
   "func_00002490": "s32 func_00002490(void);",
   "func_000024B0": "#if FW_VERSION == 352\nvoid func_000024B0(s32 arg0, s32 arg1);\n#endif",
@@ -14,7 +18,10 @@
   "module_start": "s32 module_start(void);",
   "module_stop": "s32 module_stop(void);",
   "sceKernelClearEventFlag": "s32 sceKernelClearEventFlag(SceUID evf, u32 bits);",
+  "sceKernelDeleteEventFlag": "#if FW_VERSION == 100\ns32 sceKernelDeleteEventFlag(s32);\n#endif",
+  "sceKernelDeleteFpl": "#if FW_VERSION == 100\ns32 sceKernelDeleteFpl(s32);\n#endif",
   "sceKernelSetEventFlag": "s32 sceKernelSetEventFlag(SceUID evf, u32 bits);",
+  "sceKernelTerminateDeleteThread": "#if FW_VERSION == 100\ns32 sceKernelTerminateDeleteThread(s32);\n#endif",
   "sceNpDrmDecActivation": "#if FW_VERSION == 352\ns32 sceNpDrmDecActivation(s32, s32);\n#endif",
   "scePcactAuth2BB": "#if FW_VERSION == 352\ns32 scePcactAuth2BB(s32, s32, s32);\n#endif",
   "sceSemawm_4C268535": "#if FW_VERSION == 352\nM2C_UNK sceSemawm_4C268535(M2C_UNK *, s32, s32);\n#endif",
