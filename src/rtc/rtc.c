@@ -520,7 +520,30 @@ INCLUDE_ASM("nonmatchings/rtc", sceRtcCheckValid);
 
 INCLUDE_ASM("nonmatchings/rtc", sceRtcGetDosTime);
 
+#if FW_VERSION < 270
+s32 sceRtcGetWin32FileTime(const pspTime *date, u64 *win32Time) {
+    u64 tick;
+    u32 oldK1 = shiftK1();
+
+    if ((k1IsUserMode() && IS_USER_ADDR(date) == 0) || (k1IsUserMode() && IS_USER_ADDR(win32Time) == 0)) {
+        setK1(oldK1);
+        return 0x80000023;
+    }
+    sceRtcGetTick(date, &tick);
+    if (tick < 0xB36168B6A58000ULL) {
+        if (win32Time != NULL)
+            *win32Time = 0;
+        setK1(oldK1);
+        return 0x800001FE;
+    }
+    if (win32Time != NULL)
+        *win32Time = (tick - 0xB36168B6A58000ULL) * 10;
+    setK1(oldK1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/rtc", sceRtcGetWin32FileTime);
+#endif
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/rtc", sceRtcGetTime64_t);
@@ -530,7 +553,36 @@ INCLUDE_ASM("nonmatchings/rtc", sceRtcGetTime64_t);
 INCLUDE_ASM("nonmatchings/rtc", func_000011E0);
 #endif
 
+#if FW_VERSION < 270
+s32 sceRtcGetTime_t(const pspTime *date, u32 *time) {
+    u64 tick;
+    u32 oldK1 = shiftK1();
+
+    if ((k1IsUserMode() && IS_USER_ADDR(date) == 0) || (k1IsUserMode() && IS_USER_ADDR(time) == 0)) {
+        setK1(oldK1);
+        return 0x80000023;
+    }
+    sceRtcGetTick(date, &tick);
+    if (tick < 0xDCBFFEFF2BC000ULL) {
+        if (time != NULL)
+            *time = 0;
+        setK1(oldK1);
+        return 0x800001FE;
+    }
+    if (tick > 0xE4611EFF2BBFFFULL) {
+        if (time != NULL)
+            *time = 0x7FFFFFFF;
+        setK1(oldK1);
+        return 0x800001FE;
+    }
+    if (time != NULL)
+        *time = (tick - 0xDCBFFEFF2BC000ULL) / 1000000;
+    setK1(oldK1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/rtc", sceRtcGetTime_t);
+#endif
 
 INCLUDE_ASM("nonmatchings/rtc", sceRtcSetTick);
 
