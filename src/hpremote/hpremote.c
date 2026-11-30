@@ -342,9 +342,78 @@ s32 sceHprmPeekCurrentKey(u32 *key) {
 INCLUDE_ASM("nonmatchings/hpremote", sceHprmPeekCurrentKey);
 #endif
 
-INCLUDE_ASM("nonmatchings/hpremote", sceHprmPeekLatch);
+#if FW_VERSION < 271
+s32 sceHprmPeekLatch(u32 *latch) {
+    u32 oldK1;
+    s32 intr;
+    s32 ret;
 
+    oldK1 = shiftK1Noreorder();
+    intr = sceKernelCpuSuspendIntr();
+    if (k1IsUserMode() && (s32)latch < 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x80000023;
+    }
+    if (k1IsUserMode()) {
+        u32 c = D_00002080.latch[2], e = D_00002080.latch[3], a = D_00002080.latch[0], b = D_00002080.latch[1];
+        latch[2] = c & 0xBD;
+        latch[3] = e & 0xBD;
+        latch[0] = a & 0xBD;
+        latch[1] = b & 0xBD;
+    } else {
+        latch[0] = *(volatile u32 *)&D_00002080.latch[0];
+        latch[1] = *(volatile u32 *)&D_00002080.latch[1];
+        latch[2] = *(volatile u32 *)&D_00002080.latch[2];
+        latch[3] = *(volatile u32 *)&D_00002080.latch[3];
+    }
+    ret = D_00002080.latchCount;
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return ret;
+}
+#else
+INCLUDE_ASM("nonmatchings/hpremote", sceHprmPeekLatch);
+#endif
+
+#if FW_VERSION < 271
+s32 sceHprmReadLatch(u32 *latch) {
+    u32 oldK1;
+    s32 intr;
+    s32 ret;
+
+    oldK1 = shiftK1Noreorder();
+    intr = sceKernelCpuSuspendIntr();
+    if (k1IsUserMode() && (s32)latch < 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x80000023;
+    }
+    if (k1IsUserMode()) {
+        u32 c = D_00002080.latch[2], e = D_00002080.latch[3], a = D_00002080.latch[0], b = D_00002080.latch[1];
+        latch[2] = c & 0xBD;
+        latch[3] = e & 0xBD;
+        latch[0] = a & 0xBD;
+        latch[1] = b & 0xBD;
+    } else {
+        latch[0] = *(volatile u32 *)&D_00002080.latch[0];
+        latch[1] = *(volatile u32 *)&D_00002080.latch[1];
+        latch[2] = *(volatile u32 *)&D_00002080.latch[2];
+        latch[3] = *(volatile u32 *)&D_00002080.latch[3];
+    }
+    *(volatile u32 *)&D_00002080.latch[0] = 0;
+    *(volatile u32 *)&D_00002080.latch[1] = 0;
+    *(volatile u32 *)&D_00002080.latch[2] = 0;
+    *(volatile u32 *)&D_00002080.latch[3] = 0;
+    ret = D_00002080.latchCount;
+    D_00002080.latchCount = 0;
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/hpremote", sceHprmReadLatch);
+#endif
 
 s32 module_start(void) {
     sceHprmInit();
