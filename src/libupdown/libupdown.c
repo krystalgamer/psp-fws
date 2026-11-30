@@ -9,6 +9,9 @@
 /* cflags[100,102,103]: -O2 -frename-registers */
 #include "common.h"
 #include "libupdown_decls.h"
+#if FW_VERSION <= 152
+extern const char D_000037C0[];
+#endif
 
 INCLUDE_ASM("nonmatchings/libupdown", func_00000000);
 
@@ -310,11 +313,40 @@ s32 module_stop(void) {
     return 0;
 }
 
+#if FW_VERSION <= 152
+char func_00002510(char c)
+{
+	int f = D_000037C0[c + 1];
+
+	if (f & 2)
+		c -= 0x20;
+	return c;
+}
+#else
 INCLUDE_ASM("nonmatchings/libupdown", func_00002510);
+#endif
 
+#if FW_VERSION <= 152
+char func_0000253C(char c)
+{
+	int f = D_000037C0[c + 1];
+
+	if (f & 1)
+		c += 0x20;
+	return c;
+}
+#else
 INCLUDE_ASM("nonmatchings/libupdown", func_0000253C);
+#endif
 
+#if FW_VERSION <= 152
+char func_00002568(int c)
+{
+	return D_000037C0[c + 1];
+}
+#else
 INCLUDE_ASM("nonmatchings/libupdown", func_00002568);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

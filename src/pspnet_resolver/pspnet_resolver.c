@@ -5,6 +5,9 @@
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "pspnet_resolver_decls.h"
+#if FW_VERSION <= 152
+extern const char D_000022B0[];
+#endif
 
 INCLUDE_ASM("nonmatchings/pspnet_resolver", sceNetResolverStartNtoA);
 
@@ -431,11 +434,40 @@ s32 module_stop(void) {
     return 0;
 }
 
+#if FW_VERSION <= 152
+char func_00001B54(char c)
+{
+	int f = D_000022B0[c + 1];
+
+	if (f & 2)
+		c -= 0x20;
+	return c;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_resolver", func_00001B54);
+#endif
 
+#if FW_VERSION <= 152
+char func_00001B80(char c)
+{
+	int f = D_000022B0[c + 1];
+
+	if (f & 1)
+		c += 0x20;
+	return c;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_resolver", func_00001B80);
+#endif
 
+#if FW_VERSION <= 152
+char func_00001BAC(int c)
+{
+	return D_000022B0[c + 1];
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_resolver", func_00001BAC);
+#endif
 
 M2C_UNK *func_00001BC0(void) {
     return &D_000022B1;
