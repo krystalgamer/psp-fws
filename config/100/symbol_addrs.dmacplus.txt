@@ -86,7 +86,7 @@ D_00002E90 = 0x00002E24; // rom:0x2EA4
 D_00003FC0 = 0x00003F80;
 D_0000400C = 0x00003FD0;
 D_00004020 = 0x00003FE8;
-D_00004034 = 0x00004000;
+D_00004034 = 0x00004000; // size:0x1C
 func_00002198 = 0x0000220C; // type:func rom:0x228C
 func_00002528 = 0x00002530; // type:func rom:0x25B0
 // shared names (tools/add_version.py) end

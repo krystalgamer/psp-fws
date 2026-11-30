@@ -73,7 +73,7 @@ sceSysregAudioClkoutIoDisable = 0x00002910; // type:func
 D_000032E4 = 0x00002D64;
 audioOutput = 0x00001158; // type:func
 // shared names (tools/add_version.py) end
-g_audio = 0x00002E40;
+g_audio = 0x00002E40; // size:0x578
 updateAudioBuf = 0x00000000; // type:func
 dmaUpdate = 0x00000220; // type:func
 audioMixerThread = 0x0000028C; // type:func

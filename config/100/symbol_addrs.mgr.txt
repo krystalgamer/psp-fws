@@ -127,7 +127,7 @@ D_0000AFBC = 0x00009528;
 D_0000AFC0 = 0x0000952C;
 D_0000AFCC = 0x00009538;
 D_0000AFD8 = 0x00009544;
-g_mgrMsCtrl = 0x00009558;
+g_mgrMsCtrl = 0x00009558; // size:0x258
 D_0000B004 = 0x00009564;
 D_0000B008 = 0x00009568;
 D_0000B00C = 0x0000956C;
@@ -247,5 +247,5 @@ func_00008EB0 = 0x00007678; // type:func
 func_0000A070 = 0x00008848; // type:func
 func_0000A1C8 = 0x000089A0; // type:func
 // shared names (tools/add_version.py) end
-g_mgrIb2Ctrl = 0x00009C68;
+g_mgrIb2Ctrl = 0x00009C68; // size:0x8
 g_mgrKeyRegs = 0x00009C8C;
