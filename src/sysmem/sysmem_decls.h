@@ -255,6 +255,12 @@ extern s32 D_0000C844;
 extern s32 D_0000C848;
 extern s32 D_0000C888;
 extern u32 D_0000C8F8[11];
+#if FW_VERSION == 152 || FW_VERSION == 151 || FW_VERSION == 150
+extern M2C_UNK D_0000D484;
+#endif
+#if FW_VERSION == 152 || FW_VERSION == 151 || FW_VERSION == 150
+extern M2C_UNK D_0000D4D4;
+#endif
 extern char D_0000EABC[];
 extern char D_0000EAF8[];
 extern char D_0000EB1C[];
@@ -345,6 +351,15 @@ SceSysmemHoldHead *AllocSceUIDHoldHead(void);
 char *AllocSceUIDnamestr(const char *str1, const char *str2);
 SceSysmemUidCB *AllocSceUIDobjectCB(s32 size);
 void *AllocSceUIDtypeCB(void);
+#if FW_VERSION == 151
+M2C_UNK D_0000DE74();
+#endif
+#if FW_VERSION == 150
+M2C_UNK D_0000DEB4();
+#endif
+#if FW_VERSION == 152
+M2C_UNK D_0000DED4();
+#endif
 s32 FreeSceUIDHoldElement(void *arg0);
 s32 FreeSceUIDHoldHead(void *arg0);
 s32 FreeSceUIDnamestr(void *arg0);
@@ -395,7 +410,13 @@ s32 func_00000F64(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, 
 s32 func_000011F4(void);
 s32 func_00001200(void);
 s32 func_000013E4(SceSysmemMemoryPartition *part);
-#if FW_VERSION == 100
+#if FW_VERSION == 152 || FW_VERSION == 151 || FW_VERSION == 150
+s32 func_000014A8(s32 arg0);
+#endif
+#if FW_VERSION == 152 || FW_VERSION == 151 || FW_VERSION == 150
+s32 func_0000152C(void);
+#endif
+#if FW_VERSION == 100 || FW_VERSION == 103 || FW_VERSION == 102
 s32 func_00001644(void);
 #endif
 s32 func_00001650(void);
@@ -464,6 +485,9 @@ s32 func_0000A6B4(s32 arg0);
 s32 func_0000AA28(s32 arg0, s32 arg1);
 s32 func_0000AAD8(u32 bit, s32 set);
 s32 func_0000AD04(s32 arg0, s32 arg1);
+#if FW_VERSION == 152 || FW_VERSION == 151 || FW_VERSION == 150
+s32 func_0000C524(void *arg0);
+#endif
 s32 func_0000C690(void);
 void func_0000C88C(u8 *arg0, u8 *arg1, u32 arg2);
 s32 func_0000C994(s32 arg0);
