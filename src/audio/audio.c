@@ -595,7 +595,24 @@ void audioHwInit(void) {
 INCLUDE_ASM("nonmatchings/audio", audioEventHandler);
 #endif
 
+#if FW_VERSION < 201
+s32 audioSRCOutputDmaCb(s32 arg0, s32 arg1) {
+    s32 shift;
+
+    if (arg1 != 0) {
+        dmaUpdate(1);
+        return -1;
+    }
+    shift = (*(u32 *)(arg0 + 40) + 0x80000000 - (u32)&g_audio.dmaLink[5] < 32) ? 8 : 0;
+    *(s32 *)__builtin_allegrex_ins(0xA0000000, (u32)((u32 *)&g_audio.dmaLink[4].next + shift), 0, 29) = 0;
+    if (*(u32 *)(arg0 + 40) == 0)
+        *(s32 *)__builtin_allegrex_ins(0xA0000000, (u32)&g_audio.dmaLink[6].next, 0, 29) = 0;
+    sceKernelSetEventFlag(g_audio.evFlagId[1], 1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/audio", audioSRCOutputDmaCb);
+#endif
 
 INCLUDE_ASM("nonmatchings/audio", sceAudioSRCChReserve);
 
@@ -783,4 +800,19 @@ INCLUDE_ASM("nonmatchings/audio", audioInput);
 INCLUDE_ASM("nonmatchings/audio", audioInputSetup);
 #endif
 
+#if FW_VERSION < 201
+s32 audioInputDmaCb(s32 arg0, s32 arg1) {
+    s32 shift;
+
+    if (arg1 != 0) {
+        dmaUpdate(2);
+        return -1;
+    }
+    shift = (*(u32 *)(arg0 + 40) + 0x80000000 - (u32)&g_audio.dmaLink[9] < 32) ? 8 : 0;
+    *(s32 *)__builtin_allegrex_ins(0xA0000000, (u32)((u32 *)&g_audio.dmaLink[8].next + shift), 0, 29) = 0;
+    sceKernelSetEventFlag(g_audio.evFlagId[2], 1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/audio", audioInputDmaCb);
+#endif
