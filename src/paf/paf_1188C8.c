@@ -183,12 +183,24 @@ INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118C7C);
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_1188C8", _ZmLR4vec4f);
 #else
-INCLUDE_ASM("nonmatchings/paf_1188C8", func_000BF7E4);
+void *func_000BF7E4(void *arg0, float fparg0) {
+    M2C_FIELD(arg0, float *, 0) = (float) (M2C_FIELD(arg0, float *, 0) * fparg0);
+    M2C_FIELD(arg0, float *, 4) = (float) (M2C_FIELD(arg0, float *, 4) * fparg0);
+    M2C_FIELD(arg0, float *, 8) = (float) (M2C_FIELD(arg0, float *, 8) * fparg0);
+    M2C_FIELD(arg0, float *, 0xC) = (float) (M2C_FIELD(arg0, float *, 0xC) * fparg0);
+    return arg0;
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118CFC);
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118D54);
+#else
+float func_00118D54(void *arg0, void *arg1) {
+    return (M2C_FIELD(arg0, float *, 0) * M2C_FIELD(arg1, float *, 0)) + (M2C_FIELD(arg0, float *, 4) * M2C_FIELD(arg1, float *, 4)) + (M2C_FIELD(arg0, float *, 8) * M2C_FIELD(arg1, float *, 8));
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118D84);
 
@@ -200,7 +212,13 @@ INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118ED8);
 
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118F30);
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118FD8);
+#else
+float func_00118FD8(void *arg0, void *arg1) {
+    return (M2C_FIELD(arg0, float *, 0) * M2C_FIELD(arg1, float *, 0)) + (M2C_FIELD(arg0, float *, 4) * M2C_FIELD(arg1, float *, 4)) + (M2C_FIELD(arg0, float *, 8) * M2C_FIELD(arg1, float *, 8)) + (M2C_FIELD(arg0, float *, 0xC) * M2C_FIELD(arg1, float *, 0xC));
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00119018);
 
