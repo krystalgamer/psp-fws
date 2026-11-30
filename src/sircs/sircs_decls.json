@@ -42,7 +42,7 @@
   "module_reboot_before": "s32 module_reboot_before(void);",
   "sceGpioPortSet": "M2C_UNK sceGpioPortSet(M2C_UNK);",
   "sceIoAddDrv": "M2C_UNK sceIoAddDrv(M2C_UNK *);",
-  "sceIoDelDrv": "M2C_UNK sceIoDelDrv(s32);",
+  "sceIoDelDrv": "s32 sceIoDelDrv(const char *name);",
   "sceKernelDeleteEventFlag": "s32 sceKernelDeleteEventFlag(s32);",
   "sceKernelDeleteSema": "s32 sceKernelDeleteSema(s32);",
   "sceKernelPowerLock": "s32 sceKernelPowerLock(s32);",

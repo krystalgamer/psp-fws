@@ -318,9 +318,36 @@ INCLUDE_RODATA("nonmatchings/sircs", D_000026A8);
 
 INCLUDE_RODATA("nonmatchings/sircs", D_000026BC);
 
-#if FW_VERSION < 282
+#if FW_VERSION < 152
+s32 func_00001068(void) {
+    s32 ret;
+
+    ret = 0;
+    D_00002720.fplId = sceKernelCreateFpl("SceIrdaDriver", 1, 1, D_00002720.unk38, 2, NULL);
+    if (D_00002720.fplId < 0)
+        goto fail;
+    if (sceKernelTryAllocateFpl(D_00002720.fplId, &D_00002720.buf2) < 0)
+        goto fail;
+    if (sceKernelTryAllocateFpl(D_00002720.fplId, &D_00002720.buf1) < 0)
+        goto fail;
+    sceKernelRegisterIntrHandler(0x25, 1, func_00002018, &D_00002720, 0);
+    sceKernelEnableIntr(0x25);
+    D_00002720.evfId = sceKernelCreateEventFlag("SceIrdaDriver", 0x201, 0, 0);
+    if (D_00002720.evfId < 0)
+        goto fail;
+end:
+    return ret;
+fail:
+    ret = 0x802A0006;
+    goto end;
+}
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/sircs", func_00001068);
-#else
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/sircs", func_00001748);
 #endif
 
@@ -465,7 +492,24 @@ INCLUDE_ASM("nonmatchings/sircs", func_0000139C);
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/sircs", func_000013A0);
+s32 func_000013A0(void) {
+    bzero(&D_000026A8, sizeof(SceIoDeviceTable));
+    bzero(&D_000020A4, sizeof(SceIoDeviceFunction));
+    D_000026A8.dt_string = D_000026A0;
+    D_000026A8.dt_type = 1;
+    D_000026A8.dt_size = 0;
+    D_000026A8.dt_func = &D_000020A4;
+    D_000020A4.df_init = func_00001AD8;
+    D_000020A4.df_exit = func_000014F8;
+    D_000020A4.df_open = func_00001524;
+    D_000020A4.df_close = func_00001540;
+    D_000020A4.df_read = func_00001B88;
+    D_000020A4.df_write = func_00001BA8;
+    D_000020A4.df_ioctl = func_00000EC8;
+    D_000020A4.df_devctl = func_00001050;
+    sceIoAddDrv(&D_000026A8);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 282
@@ -484,7 +528,7 @@ s32 func_00001A8C(void) {
 #endif
 
 s32 func_00001AB0(void) {
-    sceIoDelDrv(D_000026A8);
+    sceIoDelDrv(D_000026A8.dt_string);
     return 0;
 }
 

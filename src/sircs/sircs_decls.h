@@ -156,7 +156,7 @@ s32 func_00002140(s32 a);
 s32 module_reboot_before(void);
 M2C_UNK sceGpioPortSet(M2C_UNK);
 M2C_UNK sceIoAddDrv(M2C_UNK *);
-M2C_UNK sceIoDelDrv(s32);
+s32 sceIoDelDrv(const char *name);
 s32 sceKernelDeleteEventFlag(s32);
 s32 sceKernelDeleteSema(s32);
 s32 sceKernelPowerLock(s32);
