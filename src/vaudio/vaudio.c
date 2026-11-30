@@ -134,7 +134,26 @@ s32 func_000004A4(void) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vaudio", func_000004A4);
+s32 func_000004A4(void) {
+    s32 ret;
+    s32 err;
+
+    ret = sceKernelCreateSema("SceVaudio", 0x100, 1, 1, NULL);
+    D_00000990.sema = ret;
+    if (ret < 0)
+        return ret;
+    ret = sceKernelCreateFpl("SceVaudioWork", 2, 0x100, 0x428F, 1, NULL);
+    D_00000990.fpl = ret;
+    if (ret < 0)
+        return ret;
+    err = sceKernelAllocateFpl(ret, &D_00000990.work, NULL);
+    if (err < 0) {
+        func_000006F4(D_00000990.fpl);
+        return err;
+    }
+    D_00000990.work = (void *)((u32)D_00000990.work | ((((s32)D_00000990.work >> 31) + 2) << 29));
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 271
