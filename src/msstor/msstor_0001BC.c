@@ -265,7 +265,27 @@ INCLUDE_ASM("nonmatchings/msstor_0001BC", func_00001160);
 
 INCLUDE_ASM("nonmatchings/msstor_0001BC", func_00001288);
 
+#if FW_VERSION < 201
+s32 func_00001400(SceMSstorDev *dev) {
+    s32 ret;
+
+    ret = func_00000654(dev, 1);
+    if (ret != 0)
+        return ret;
+    ret = func_0000149C(dev);
+    if (ret != 0)
+        return ret;
+    ret = func_00000A84(dev);
+    if (ret != 0)
+        return ret;
+    ret = func_000010B0(dev);
+    if ((u32)(ret + 15) < 2 || ret == 0)
+        return 0;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msstor_0001BC", func_00001400);
+#endif
 
 s32 func_00001474(SceMSstorDev *dev) {
     return func_000006DC(dev, 0x11, 0, 0, 1000);

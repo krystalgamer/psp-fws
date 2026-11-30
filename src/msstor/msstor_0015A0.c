@@ -381,7 +381,43 @@ u32 func_0000351C(SceMSstorDev *dev) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00003588);
+s32 func_00003588(SceMSstorDev *dev) {
+    s32 ret;
+
+    ret = func_00004664(dev);
+    if (ret < 0)
+        return ret;
+    ret = func_00003A60(dev);
+    if (ret != 0)
+        goto out;
+    ret = func_00001BF0(dev);
+    if (ret != 0)
+        goto out;
+    dev->mediaType.parallel = dev->boot[0x1D3];
+    dev->mediaType.deviceId = dev->boot[0x1D8];
+    if (dev->mediaType.parallel != 0) {
+        ret = func_00000654(dev, 1);
+        if (ret != 0)
+            goto out;
+    }
+    ret = func_000080E4(dev);
+    if (ret != 0)
+        goto out;
+    if (dev->writable != 0) {
+        ret = func_000036F8(dev);
+        if (ret != 0)
+            goto out;
+    }
+    ret = func_000032A4(dev);
+    if (ret != 0)
+        goto out;
+    ret = func_00001F78(dev);
+    if ((u32)(ret + 15) < 2 || ret == 0)
+        ret = 0;
+out:
+    func_000046FC(dev);
+    return ret;
+}
 
 s32 func_0000366C(SceMSstorDev *dev, s32 block, s32 page, u8 *extra) {
     s32 ret;
