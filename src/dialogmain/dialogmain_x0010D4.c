@@ -1336,11 +1336,15 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_0000709C);
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00005FF8);
 
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000060E0);
+void func_000060E0(s32 arg0) {
+    sceIoClose(arg0);
+}
 
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000060FC);
 
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000062D8_h);
+void func_000062D8_h(s32 arg0) {
+    D_00008A20 = arg0;
+}
 #endif
 
 #if FW_VERSION < 201
