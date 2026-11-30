@@ -40,7 +40,27 @@ INCLUDE_ASM("nonmatchings/libparse_uri", _is_scheme_char);
 INCLUDE_ASM("nonmatchings/libparse_uri", sceUriEscape);
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/libparse_uri", func_000001A0);
+char *func_000001A0(const unsigned char *src, char *dst, unsigned int n)
+{
+    char *d;
+
+    if (dst == NULL)
+        return NULL;
+    d = dst;
+    while (n-- != 0) {
+        if (D_00002A98[*src] == 3) {
+            d[0] = '%';
+            d[1] = D_00002A14[*src >> 4];
+            d[2] = D_00002A14[*src & 0xF];
+            d += 3;
+        } else {
+            *d++ = *src;
+        }
+        src++;
+    }
+    *d = '\0';
+    return dst;
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/libparse_uri", sceUriUnescape);
