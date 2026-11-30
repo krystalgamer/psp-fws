@@ -247,10 +247,12 @@
   "Unk_func_00005744_var_s0": "struct Unk_func_00005744_var_s0 {\n    u8 pad0[0x4];\n    struct Unk_func_00005744_var_s0 *unk4;\n};"
  },
  "vars": {
+  "D_00009D5C": "extern const u32 D_00009D5C[]; /* ether_crc32_le crctab */",
   "D_0000A0D0": "extern s32 D_0000A0D0;",
   "D_0000A0E4": "extern s32 D_0000A0E4;",
   "D_0000A0EC": "extern s32 D_0000A0EC;",
   "D_0000A0F0": "extern u8 D_0000A0F0[6];",
+  "D_0000A0F8": "extern const char D_0000A0F8[]; /* \"0123456789abcdef\" */",
   "D_0000A0FC": "extern s32 D_0000A0FC;",
   "D_0000A10D": "extern s32 D_0000A10D;",
   "D_0000A7E0": "extern s32 D_0000A7E0;",
@@ -313,6 +315,7 @@
   "D_0000B0B8": "extern struct ifnet **D_0000B0B8;",
   "D_0000B0CC": "extern s32 D_0000B0CC;",
   "D_0000B0D4": "extern s32 D_0000B0D4;",
+  "D_0000B0D8": "extern char D_0000B0D8[]; /* ether_sprintf buffer */",
   "D_0000B0EC": "extern s32 D_0000B0EC;",
   "D_0000B0F0": "extern s32 D_0000B0F0;",
   "D_0000B370": "extern s32 D_0000B370;",

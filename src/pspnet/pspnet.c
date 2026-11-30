@@ -3865,7 +3865,19 @@ INCLUDE_ASM("nonmatchings/pspnet", func_000069AC);
 #endif
 
 #if FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/pspnet", func_000069D4);
+char *func_000069D4(const u8 *ap)
+{
+    char *cp = D_0000B0D8;
+    s32 i;
+
+    for (i = 0; i < 6; i++) {
+        *cp++ = D_0000A0F8[*ap >> 4];
+        *cp++ = D_0000A0F8[*ap++ & 0xf];
+        *cp++ = ':';
+    }
+    *--cp = 0;
+    return D_0000B0D8;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -3967,7 +3979,19 @@ void ether_ifdetach(struct ifnet *ifp) {
     sdl->sdl_type = 0;
 }
 
-INCLUDE_ASM("nonmatchings/pspnet", ether_crc32_le);
+u32 ether_crc32_le(const u8 *buf, u32 len)
+{
+    u32 crc;
+    u32 i;
+
+    crc = 0xffffffffU;
+    for (i = 0; i < len; i++) {
+        crc ^= buf[i];
+        crc = (crc >> 4) ^ D_00009D5C[crc & 0xf];
+        crc = (crc >> 4) ^ D_00009D5C[crc & 0xf];
+    }
+    return crc;
+}
 
 u32 ether_crc32_be(const u8 *buf, u32 len) {
     u32 i, crc, carry;
