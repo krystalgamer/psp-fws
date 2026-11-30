@@ -150,7 +150,9 @@ segments:
       - [0x1053D4, c, paf_lib_gim_private]
       - [0x105480, c, paf_152_libgu]
       - [0x109458, c, paf_152_libgum]
+      - [0x10C97C, c, paf_152_libwave]
       - [0x10E714, c, paf_16730C]
+      - [0x10E720, c, paf_152_tail]
       - [0x10F140, c, paf_168290]
       - [0x10F458, c, paf_16888C]
       - [0x10F574, c, paf_168918]
@@ -257,6 +259,7 @@ segments:
       - [0x124BEC, .rodata, paf_lib_load_tm2]
       - [0x124C04, .rodata, paf_152_libgu]
       - [0x125474, .rodata, paf_152_libgum]
+      - [0x1254B4, .rodata, paf_152_libwave]
       - [0x1254C0, .rodata, paf_168290]
       - [0x12553C, .rodata, paf__fpcmp_parts_df]
       - { start: 0x1255E0, type: prxpad, order: .rodata }

@@ -10,11 +10,13 @@ void sceRegRemoveKey(void) {
 }
 #endif
 
+#if FW_VERSION != 152
 INCLUDE_ASM("nonmatchings/paf_16730C", func_00167320);
 
 INCLUDE_ASM("nonmatchings/paf_16730C", func_00167398);
 
 INCLUDE_ASM("nonmatchings/paf_16730C", func_00167500);
+#endif
 
 #if FW_VERSION >= 270 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_16730C", func_00165E20);
@@ -40,7 +42,7 @@ INCLUDE_ASM("nonmatchings/paf_16730C", func_0015EC60);
 INCLUDE_ASM("nonmatchings/paf_16730C", func_0015ECFC);
 #endif
 
-#if FW_VERSION < 200
+#if FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/paf_16730C", func_00120A50);
 #endif
 
@@ -52,6 +54,7 @@ INCLUDE_ASM("nonmatchings/paf_16730C", func_00167928);
 INCLUDE_ASM("nonmatchings/paf_16730C", func_001679DC);
 #endif
 
+#if FW_VERSION != 152
 INCLUDE_ASM("nonmatchings/paf_16730C", func_00167BB4);
 
 INCLUDE_ASM("nonmatchings/paf_16730C", func_00167C54);
@@ -61,6 +64,7 @@ INCLUDE_ASM("nonmatchings/paf_16730C", func_00167CFC);
 INCLUDE_ASM("nonmatchings/paf_16730C", func_00167DA0);
 
 INCLUDE_ASM("nonmatchings/paf_16730C", func_00167DF8);
+#endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_16730C", func_0015F0D4);
@@ -70,7 +74,7 @@ INCLUDE_ASM("nonmatchings/paf_16730C", func_0015F3F8);
 INCLUDE_ASM("nonmatchings/paf_16730C", func_0015F44C);
 #endif
 
-#if FW_VERSION < 200
+#if FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/paf_16730C", func_00120F20);
 
 INCLUDE_ASM("nonmatchings/paf_16730C", func_00120F78);
