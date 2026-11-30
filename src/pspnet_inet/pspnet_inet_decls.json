@@ -149,6 +149,7 @@
   "func_0000F730": "void func_0000F730(s32 req, struct rtentry *rt);",
   "func_0000FA70": "void func_0000FA70(struct ifnet *ifp, struct in_addr *sip, struct in_addr *tip, u8 *enaddr);",
   "func_0000FDC0": "void func_0000FDC0(void);",
+  "func_0000FED8": "void func_0000FED8(struct mbuf *m);",
   "func_00010528": "void func_00010528(struct mbuf *m);",
   "func_000106E0": "s32 func_000106E0(void);",
   "func_00010700": "s32 func_00010700(void);",

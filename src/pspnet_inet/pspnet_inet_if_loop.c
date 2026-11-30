@@ -82,7 +82,32 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_0000FA70);
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_0000FBD0);
 
+#if FW_VERSION < 250
+void func_0000FDC0(void) {
+    struct mbuf *m;
+    struct arphdr *ar;
+    s32 s;
+
+    while (D_0002BF8C.ifq_head) {
+        s = _sce_pspnet_spllock();
+        IF_DEQUEUE(&D_0002BF8C, m);
+        _sce_pspnet_splunlock(s);
+
+        if (m->m_len >= sizeof(struct arphdr) &&
+            (ar = mtod(m, struct arphdr *)) &&
+            m->m_len >= sizeof(struct arphdr) + 2 * (ar->ar_hln + ar->ar_pln))
+            switch (ntohs(ar->ar_pro)) {
+            case ETHERTYPE_IP:
+            case ETHERTYPE_IPTRAILERS:
+                func_0000FED8(m);
+                continue;
+            }
+        sceNetMFreem(m);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_0000FDC0);
+#endif
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_0000FED8);
 
@@ -290,9 +315,48 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_00011DC8);
 INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_00011D6C);
 #endif
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_00012230);
+void func_00012230(struct in_ifaddr *oia) {
+    struct in_ifaddr *ia;
+    struct in_multi *inm, *next;
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_00012354);
+    IFP_TO_IA(oia->ia_ifp, ia);
+    if (ia) {
+        for (inm = oia->ia_multiaddrs.lh_first; inm; inm = next) {
+            next = inm->inm_list.le_next;
+            if (--inm->inm_ia->ia_ifa.ifa_refcnt == 0)
+                _sce_pspnet_ifafree(&inm->inm_ia->ia_ifa);
+            ia->ia_ifa.ifa_refcnt++;
+            inm->inm_ia = ia;
+            LIST_INSERT_HEAD(&ia->ia_multiaddrs, inm, inm_list);
+        }
+    } else {
+        TAILQ_INSERT_TAIL(&in_mk, oia, ia_list);
+        oia->ia_ifa.ifa_refcnt++;
+    }
+}
+
+void func_00012354(struct in_ifaddr *ia, struct ifnet *ifp) {
+    struct in_ifaddr *oia;
+
+    for (oia = in_mk.tqh_first; oia != NULL; oia = oia->ia_list.tqe_next) {
+        if (oia->ia_ifp == ifp) {
+            struct in_multi *inm, *next;
+
+            for (inm = oia->ia_multiaddrs.lh_first; inm != NULL; inm = next) {
+                next = inm->inm_list.le_next;
+                if (--inm->inm_ia->ia_ifa.ifa_refcnt == 0)
+                    _sce_pspnet_ifafree(&inm->inm_ia->ia_ifa);
+                ia->ia_ifa.ifa_refcnt++;
+                inm->inm_ia = ia;
+                LIST_INSERT_HEAD(&ia->ia_multiaddrs, inm, inm_list);
+            }
+            TAILQ_REMOVE(&in_mk, oia, ia_list);
+            if (--oia->ia_ifa.ifa_refcnt == 0)
+                _sce_pspnet_ifafree(&oia->ia_ifa);
+            break;
+        }
+    }
+}
 
 #if FW_VERSION >= 151 && FW_VERSION < 282
 struct in_multi *func_00012108(struct in_addr *ap, struct ifnet *ifp) {
