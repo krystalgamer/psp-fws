@@ -168,7 +168,10 @@ typedef struct {
     u32 fatSectors; /* 0x10, sectors per FAT */
     u8 pad14[4];
     u16 unk18; /* 0x18, power of two <= 0x80, else 1 */
-    u8 pad1A[0xE];
+    u8 pad1A[6];
+    u16 unk20; /* 0x20 */
+    u8 pad22[2];
+    u32 unk24; /* 0x24 */
 } PfGeometry;
 typedef char chk_PfGeometry[(sizeof(PfGeometry) == 0x28) ? 1 : -1];
 
@@ -476,6 +479,7 @@ extern s32 D_0001B6A4;
 extern s32 D_0001B790;
 extern PfFatInfo D_0001BCC4;
 extern PfFatInfo D_0001BCC8;
+extern u32 D_0001BCD0;
 extern s32 D_0001BCE4;
 extern PfCwd D_0001BCE8;
 extern u32 *D_0001BD00;
@@ -751,6 +755,7 @@ s32 func_0000BBAC(s32);
 void func_0000BC38(s32 a0, const char *path);
 void func_0000BC84(void);
 s32 func_0000BCF0(void);
+u32 func_0000C03C(u32 x);
 s32 func_0000C108(s32 drv);
 s32 func_0000C120(s32);
 s32 func_0000C7A8(s32, s32, s32, s32);
