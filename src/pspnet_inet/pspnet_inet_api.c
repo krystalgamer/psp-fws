@@ -1645,7 +1645,118 @@ struct radix_node *func_0000A61C(void *n_arg, s32 search, s32 skip) {
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_0000A61C);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION < 201
+struct radix_node *func_0000A804(void *v_arg, void *n_arg, struct radix_node_head *head, struct radix_node treenodes[2]) {
+    char *v = (char *)v_arg, *netmask = (char *)n_arg;
+    struct radix_node *t, *x = 0, *tt;
+    struct radix_node *saved_tt, *top = head->rnh_treetop;
+    s16 b = 0, b_leaf = 0;
+    s32 keyduplicated;
+    char *mmask;
+    struct radix_mask *m, **mp;
+
+    if (netmask) {
+        if ((x = func_0000A61C(netmask, 0, top->rn_off)) == 0)
+            return 0;
+        b_leaf = x->rn_b;
+        b = -1 - x->rn_b;
+        netmask = x->rn_key;
+    }
+    saved_tt = tt = func_0000A470(v, head, &keyduplicated, treenodes);
+    if (keyduplicated) {
+        for (t = tt; tt; t = tt, tt = tt->rn_dupedkey) {
+            if (tt->rn_mask == netmask)
+                return 0;
+            if (netmask == 0 ||
+                (tt->rn_mask &&
+                 ((b_leaf < tt->rn_b) ||
+                  rn_refines_inline(netmask, tt->rn_mask) ||
+                  rn_lexobetter(netmask, tt->rn_mask))))
+                break;
+        }
+        if (tt == saved_tt) {
+            struct radix_node *xx = x;
+            (tt = treenodes)->rn_dupedkey = t;
+            tt->rn_flags = t->rn_flags;
+            tt->rn_p = x = t->rn_p;
+            t->rn_p = tt;
+            if (x->rn_l == t)
+                x->rn_l = tt;
+            else
+                x->rn_r = tt;
+            saved_tt = tt;
+            x = xx;
+        } else {
+            (tt = treenodes)->rn_dupedkey = t->rn_dupedkey;
+            t->rn_dupedkey = tt;
+            tt->rn_p = t;
+            if (tt->rn_dupedkey)
+                tt->rn_dupedkey->rn_p = tt;
+        }
+        tt->rn_key = (char *)v;
+        tt->rn_b = -1;
+        tt->rn_flags = RNF_ACTIVE;
+    }
+    if (netmask) {
+        tt->rn_mask = netmask;
+        tt->rn_b = x->rn_b;
+        tt->rn_flags |= x->rn_flags & RNF_NORMAL;
+    }
+    t = saved_tt->rn_p;
+    if (keyduplicated)
+        goto on2;
+    b_leaf = -1 - t->rn_b;
+    if (t->rn_r == saved_tt)
+        x = t->rn_l;
+    else
+        x = t->rn_r;
+    if (x->rn_b < 0) {
+        for (mp = &t->rn_mklist; x; x = x->rn_dupedkey)
+            if (x->rn_mask && (x->rn_b >= b_leaf) && x->rn_mklist == 0) {
+                *mp = m = rn_new_radix_mask(x, 0);
+                if (m)
+                    mp = &m->rm_mklist;
+            }
+    } else if (x->rn_mklist) {
+        for (mp = &x->rn_mklist; (m = *mp); mp = &m->rm_mklist)
+            if (m->rm_b >= b_leaf)
+                break;
+        t->rn_mklist = m;
+        *mp = 0;
+    }
+on2:
+    if ((netmask == 0) || (b > t->rn_b))
+        return tt;
+    b_leaf = tt->rn_b;
+    do {
+        x = t;
+        t = t->rn_p;
+    } while (b <= t->rn_b && x != top);
+    for (mp = &x->rn_mklist; (m = *mp); mp = &m->rm_mklist) {
+        if (m->rm_b < b_leaf)
+            continue;
+        if (m->rm_b > b_leaf)
+            break;
+        if (m->rm_flags & RNF_NORMAL) {
+            mmask = m->rm_leaf->rn_mask;
+            if (tt->rn_flags & RNF_NORMAL)
+                return tt;
+        } else
+            mmask = m->rm_mask;
+        if (mmask == netmask) {
+            m->rm_refs++;
+            tt->rn_mklist = m;
+            return tt;
+        }
+        if (rn_refines_inline(netmask, mmask) || rn_lexobetter(netmask, mmask))
+            break;
+    }
+    *mp = rn_new_radix_mask(tt, *mp);
+    return tt;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_0000A804);
 #endif
 

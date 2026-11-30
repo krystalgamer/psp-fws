@@ -1892,8 +1892,9 @@ struct radix_mask {
 };
 #define rm_mask rm_rmu.rmu_mask
 #define rm_leaf rm_rmu.rmu_leaf
-/* radix.c helpers that SCE's build inlines into rn_match */
+/* radix.c helpers that SCE's build inlines into rn_match/rn_addroute */
 extern char *rn_ones;
+extern struct radix_mask *D_0002F2F8; /* rn_mkfreelist */
 static __inline s32 rn_satsifies_leaf(char *trial, struct radix_node *leaf, s32 skip) {
     char *cp = trial, *cp2 = leaf->rn_key, *cp3 = leaf->rn_mask;
     char *cplim;
@@ -1922,6 +1923,64 @@ static __inline struct radix_node *rn_search_m_inline(void *v_arg, struct radix_
             x = x->rn_l;
     }
     return x;
+}
+
+static __inline s32 rn_refines_inline(void *m_arg, void *n_arg) {
+    char *m = m_arg, *n = n_arg;
+    char *lim, *lim2 = lim = n + *(u8 *)n;
+    s32 longer = (*(u8 *)n++) - (s32)(*(u8 *)m++);
+    s32 masks_are_equal = 1;
+
+    if (longer > 0)
+        lim -= longer;
+    while (n < lim) {
+        if (*n & ~(*m))
+            return 0;
+        if (*n++ != *m++)
+            masks_are_equal = 0;
+    }
+    while (n < lim2)
+        if (*n++)
+            return 0;
+    if (masks_are_equal && (longer < 0))
+        for (lim2 = m - longer; m < lim2;)
+            if (*m++)
+                return 1;
+    return (!masks_are_equal);
+}
+static __inline s32 rn_lexobetter(void *m_arg, void *n_arg) {
+    u8 *mp = m_arg, *np = n_arg, *lim;
+
+    if (*mp > *np)
+        return 1;
+    if (*mp == *np)
+        for (lim = mp + *mp; mp < lim;)
+            if (*mp++ > *np++)
+                return 1;
+    return 0;
+}
+void *sceNetMallocInternal(u32 size);
+void *func_0002C94C(void *p, s32 c, s32 n);
+static __inline struct radix_mask *rn_new_radix_mask(struct radix_node *tt, struct radix_mask *next) {
+    struct radix_mask *m;
+
+    if (D_0002F2F8) {
+        m = D_0002F2F8;
+        D_0002F2F8 = m->rm_mklist;
+    } else
+        m = sceNetMallocInternal(sizeof(*m));
+    if (m == 0)
+        return 0;
+    memset_i(m, 0, sizeof(*m));
+    m->rm_b = tt->rn_b;
+    m->rm_flags = tt->rn_flags;
+    if (tt->rn_flags & RNF_NORMAL)
+        m->rm_leaf = tt;
+    else
+        m->rm_mask = tt->rn_mask;
+    m->rm_mklist = next;
+    tt->rn_mklist = m;
+    return m;
 }
 
 
@@ -2159,6 +2218,8 @@ struct Unk_func_0002A244_0 {
     u8 pad0[0x4BC];
     s32 unk4BC;
 };
+
+struct radix_node *func_0000A804(void *v_arg, void *n_arg, struct radix_node_head *head, struct radix_node treenodes[2]);
 
 struct radix_node *func_0000AE9C(void *v_arg, void *netmask_arg, struct radix_node_head *head);
 
