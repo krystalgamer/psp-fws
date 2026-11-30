@@ -213,6 +213,8 @@ struct Unk_func_00019D48_0 {
     s32 unk8;
 };
 
+typedef float f32;
+
 typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
@@ -249,6 +251,7 @@ extern s32 D_000130D8;
 extern M2C_UNK D_000130EC;
 extern s32 D_000130F8;
 extern s32 D_0001311C;
+extern M2C_UNK D_00013120;
 extern s32 D_00013150;
 extern s32 D_00013154;
 extern s32 D_00013158;
@@ -292,6 +295,7 @@ extern s32 D_0001D1D8;
 extern s32 D_0001D20C;
 extern s32 D_0001D228;
 extern M2C_UNK D_0001D294;
+extern M2C_UNK D_0001D884;
 extern s32 D_0001DAF0;
 extern s32 D_0001DB90;
 extern M2C_UNK D_0001DB98;
@@ -398,6 +402,7 @@ extern s32 D_00020444;
 extern s32 D_00020448;
 extern M2C_UNK D_0002044C;
 extern M2C_UNK D_00020458;
+extern M2C_UNK D_00020474;
 extern s32 D_000204C4;
 extern s32 D_000204C8;
 extern s32 D_000204CC;
@@ -536,6 +541,12 @@ M2C_UNK _ZN3paf4View4FindEPKc(M2C_UNK *);
 #if FW_VERSION == 100
 M2C_UNK _ZN3vsh12BusyIcon_IncEv();
 #endif
+#if FW_VERSION == 100
+s32 _ZN3vsh13Infobar_CloseEv();
+#endif
+#if FW_VERSION == 100
+s32 _ZN3vsh16Infobar_IsOpenedEv();
+#endif
 M2C_UNK func_00000000(...);
 s32 func_0000015C(void);
 void func_0000015C_v201(s32 arg0);
@@ -576,6 +587,7 @@ s32 func_00000D08(s32 arg0);
 void func_00000D18(void);
 #endif
 void func_00000D34(void);
+s32 func_00000D50(...);
 s32 func_00000D84(void);
 s32 func_00000DE0(s32 arg0);
 s32 func_00000E28(s32, s32, s32);
@@ -588,7 +600,7 @@ s32 func_00000FD8(s32);
 M2C_UNK func_00001088(...);
 void func_000011F0(s32 arg0, void *arg1, s32 arg2);
 s32 func_00001238(void *arg0);
-s32 func_0000128C(s32);
+s32 func_0000128C(s32 arg0);
 s32 func_000012E8(void);
 s32 func_00001304(void);
 void func_00001310(s32 arg0);
@@ -596,6 +608,7 @@ void func_0000131C(void);
 void func_00001338(void);
 s32 func_00001354(s32);
 s32 func_000013A4(void);
+M2C_UNK func_000013A8(M2C_UNK, M2C_UNK);
 void func_000014D4(s32 arg0, void *arg1, s32 arg2);
 s32 func_0000151C(void *arg0);
 s32 func_00001768(s32);
@@ -732,6 +745,7 @@ void func_00004540(s32 arg0);
 void func_000045B8(void);
 s32 func_000045E8(s32, s32);
 void func_00004754(void);
+s32 func_00004760(s32 arg0);
 s32 func_00004794(void);
 s32 func_000047A0(s32 arg0, s32 arg1, s32 arg2);
 #if FW_VERSION == 100
@@ -855,10 +869,12 @@ s32 func_00008B60(void);
 void func_00008B9C(void);
 #endif
 s32 func_00008BEC(void);
+s32 func_00008D1C(s32, s32, s32);
 void func_00008D60(void);
 void func_00008D84(s8 arg0);
 u8 func_00008D90(void);
 void func_00008D9C(void);
+s32 func_00008DBC(s32 arg0);
 s32 func_00008DEC(void);
 s32 func_00008DF8(void);
 s32 func_00008E04(void);
@@ -944,6 +960,7 @@ void func_0000CA80(s32 arg0);
 void func_0000CAB0(s32 arg0, s32 arg1, s32 arg2);
 s32 func_0000CAFC(void);
 void func_0000CB1C(s32 arg0);
+M2C_UNK func_0000CB30(void *);
 void func_0000CB4C(s32 arg0, s32 arg1, s32 arg2);
 void func_0000CBB8(s32 arg0);
 void func_0000CBE8(s32 arg0);
@@ -954,8 +971,10 @@ void func_0000CC28(s8 arg0);
 u8 func_0000CC34(void);
 void func_0000CCAC(void);
 s32 func_0000CDF8(void);
+s32 func_0000CE80(...);
 s32 func_0000CF24(s32);
 s32 func_0000D024(s32, s32);
+s32 func_0000D180(...);
 s32 func_0000D1E4(s32);
 s32 func_0000D204(void);
 #if FW_VERSION == 100
@@ -965,6 +984,7 @@ s32 func_0000D230(s32, s32);
 void func_0000D240(void *arg0);
 s32 func_0000D2BC(s32 arg0);
 s32 func_0000D2DC(s32 arg0);
+M2C_UNK func_0000D31C(f32);
 void func_0000D498(s32 arg0);
 s32 func_0000D518(void *arg0);
 void func_0000D674(void);
@@ -974,8 +994,12 @@ void func_0000D6DC(s8 arg0);
 u8 func_0000D6E8(void);
 void func_0000D760(void);
 void func_0000D78C(s32 arg0);
+M2C_UNK func_0000D7E0(void *);
 void func_0000D838(void);
 void func_0000D910(void);
+M2C_UNK func_0000D92C(f32);
+M2C_UNK func_0000D9FC(f32);
+M2C_UNK func_0000DBB0(f32, M2C_UNK *);
 s32 func_0000DE28(s32, s32);
 void func_0000DEB8(void);
 void func_0000DED8(void);
@@ -1195,6 +1219,7 @@ s32 sceNetGetLocalEtherAddr(void *);
 s32 sceNetWisprStart(s32);
 s32 sceNetWisprStop(...);
 s32 sceUtilityCheckNetParam(s32);
+s32 sceUtilityCopyNetParam(M2C_UNK, s32);
 s32 sceUtilityCreateNetParam(s32);
 s32 sceUtilityDeleteNetParam(...);
 M2C_UNK sceUtilityGetNetParamLatestID(...);

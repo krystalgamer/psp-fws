@@ -3,7 +3,11 @@
 #include "common.h"
 #include "opening_plugin_decls.h"
 
-INCLUDE_ASM("nonmatchings/opening_plugin_main", module_start);
+s32 module_start(s32 arg0, s32 *arg1) {
+    func_00000000();
+    func_00000E84(*arg1);
+    return 0;
+}
 
 s32 module_stop(void) {
     func_0000107C();

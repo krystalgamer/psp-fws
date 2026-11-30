@@ -270,6 +270,8 @@ struct Unk_func_00018204_0 {
     s32 unk8;
 };
 
+typedef float f32;
+
 #ifndef __cplusplus
 typedef struct Class_0001F5F8 Class_0001F5F8;
 typedef struct Class_0001F790 Class_0001F790;
@@ -359,6 +361,7 @@ extern s32 D_0001FDE0;
 extern s32 D_0001FDF8;
 extern s32 D_0001FE08;
 extern s32 D_0001FE18;
+extern M2C_UNK D_0001FE30;
 extern s32 D_0001FE90;
 extern s32 D_0001FEA0;
 extern M2C_UNK D_0001FEE4;
@@ -368,14 +371,22 @@ extern s32 D_0001FF1C;
 extern s32 D_0001FF30;
 extern s32 D_0001FF44;
 extern s32 D_0001FFC8;
+extern M2C_UNK D_0001FFD8;
 extern s32 D_00020010;
 extern M2C_UNK D_000200B8;
 extern s32 D_000201C8;
 extern M2C_UNK D_000202BC;
 extern M2C_UNK D_00020530;
 extern M2C_UNK D_000208A8;
+#if FW_VERSION == 100
+extern M2C_UNK D_00020930;
+#endif
 extern s8 D_00020A00;
 extern u8 D_00020A01;
+#if FW_VERSION == 100
+extern s32 D_00020A04;
+#endif
+extern s32 D_00020A1C;
 extern s32 D_00020A20;
 extern u8 D_00020A24;
 extern u8 D_00020A25;
@@ -451,10 +462,15 @@ extern M2C_UNK func_00000474;
 extern M2C_UNK func_000005D0;
 extern M2C_UNK func_000005E8;
 extern M2C_UNK func_000007FC;
+extern M2C_UNK func_000075EC;
+extern M2C_UNK func_000109B4;
 extern M2C_UNK func_000492DC;
 extern M2C_UNK func_00049314;
 
 M2C_UNK Job_Cancel(M2C_UNK, s32);
+#if FW_VERSION == 100
+M2C_UNK Job_Start(M2C_UNK, void (*)(), s32, M2C_UNK, M2C_UNK, s32 (*)(s32));
+#endif
 s32 Job_isCanceled(s32);
 void _ZN14Class_0001F5F8D0Ev(M2C_UNK **arg0);
 void _ZN14Class_0001F5F8D1Ev(M2C_UNK **arg0);
@@ -496,8 +512,15 @@ void _ZN14Class_000201C8D2Ev(M2C_UNK **arg0);
 void _ZN16Class_000201C8_2D0Ev(s32 **arg0);
 void _ZN16Class_000201C8_2D1Ev(s32 **arg0);
 void _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_(s32 *arg0, s32 arg1);
+#if FW_VERSION == 100
+s32 _ZN3paf6Module12SetInterfaceEiPv(s32, s32, s32);
+#endif
+s32 _ZN3paf8PhWidget11SetIntervalEifPFvPS0_PNS_7PhTimerEiPvES4_(f32, s32, M2C_UNK, M2C_UNK *, s32);
+M2C_UNK _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(M2C_UNK, s32, M2C_UNK *, void *);
 M2C_UNK _ZNK3paf4View10GetTextureEPKc(s32 *, s32, M2C_UNK *);
+s32 _ZNK3paf4View8PageRootEPKc(s32, s32 *);
 M2C_UNK _ZdaPv(s32);
+s32 _ZdlPv(s32);
 M2C_UNK func_00000000(...);
 void func_0000010C(void);
 void func_0000015C(void);
@@ -513,6 +536,9 @@ s32 func_000002B4(s32 arg0);
 void func_000002E0(void);
 void func_000002EC(void);
 M2C_UNK func_000002FC(...);
+#if FW_VERSION == 100
+void func_00000304(void);
+#endif
 void func_00000338(void);
 void func_00000340(void);
 u8 func_0000034C(void);
@@ -556,7 +582,11 @@ void func_00001EA4(void *arg0);
 s32 func_00001EC8(s32, s32);
 void func_000024C4(void);
 u8 func_000024E8(void);
+s32 func_000024F4(void);
 void func_000026EC(s32 arg0);
+#if FW_VERSION == 100
+void func_0000276C(s32 arg0);
+#endif
 void func_00002790(s32 arg0, s32 arg1);
 void func_000027C8(s32 arg0, s32 arg1);
 s32 func_000027E8(void);
@@ -603,6 +633,7 @@ void func_00004D0C(s32 arg0);
 void func_00004D50(s32 arg0);
 void func_00004D94(s32 arg0);
 void func_00004DD8(s32 arg0);
+s32 func_00004EB0(void *, M2C_UNK, s32);
 s32 func_000050D4(void);
 s32 func_000051B8(s32, s32);
 s32 func_00005218(s32);
@@ -621,14 +652,19 @@ s32 func_00005A50(s32, s32, s32, s32);
 s32 func_00005B84(s32 arg0);
 void func_00005C50(s32 *arg0, s32 *arg1);
 void func_00005E74(s32 arg0, void *arg1);
+s32 func_00006038(void *arg0, s32 arg1);
+s32 func_0000618C(void *, s32);
 u32 func_0000641C(struct Unk_func_0000641C_0 *arg0, u32 arg1);
 void func_00006674(void *arg0, void *arg1);
 M2C_UNK *func_000066AC(void);
+s32 func_000067C8(void *);
+s32 func_000069B0(void *arg0);
 M2C_UNK func_00006AF0(...);
 void func_00006BB8(s32 arg0, void *arg1);
 s32 func_00006E94(s32);
 s32 func_00006F0C(s32);
 void func_000072DC(void);
+s32 func_000072E4(void *arg0);
 s32 func_00007440(s32 arg0);
 s32 func_00007458(void *arg0, s32 arg1);
 s32 func_0000757C(s32);
@@ -644,6 +680,9 @@ void func_000086DC(s32 arg0);
 s32 func_00008724(s32, s32, s32);
 void func_000087B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_000088A8(s32 arg0, u32 arg1);
+#if FW_VERSION == 100
+void func_0000898C(s32 arg0, void *arg1);
+#endif
 void func_000089F4(s32 **arg0, s32 arg1);
 void func_00008A24(s32 **arg0, s32 arg1);
 void func_00008A54(M2C_UNK **arg0);
@@ -652,7 +691,9 @@ void func_00008AA4(s32 **arg0);
 void func_00008D0C(M2C_UNK **arg0);
 void func_00008D1C(M2C_UNK **arg0);
 void func_00008D2C(s32 **arg0);
+#if FW_VERSION == 100
 s32 func_00008E48(void *arg0, u32 arg1);
+#endif
 void func_0000912C(M2C_UNK **arg0);
 void func_00009154(M2C_UNK **arg0);
 void func_0000917C(M2C_UNK **arg0);
@@ -660,6 +701,7 @@ void func_000091A4(M2C_UNK **arg0);
 void func_000091CC(s32 **arg0);
 s32 func_00009204(s32);
 s32 func_00009220(s32 arg0);
+s32 func_0000927C(s32);
 s32 func_000092F0(void *arg0);
 s32 func_000092F8(void *arg0, s32 arg1);
 s32 func_000093CC(s32 arg0);
@@ -667,6 +709,7 @@ s32 func_000093F0(s32, s32, s32);
 s32 func_000094AC(s32, s32, s32);
 s32 func_0000957C(void);
 void func_00009584(s32 arg0, s32 arg1);
+s32 func_00009668(s32, s32, s32, M2C_UNK);
 void func_00009724(s32 **arg0, s32 arg1);
 s32 func_0000974C(void *arg0, s32 arg1);
 s32 func_000097E8(s32, s32, s32);
@@ -690,12 +733,17 @@ void func_00009F80(s32 arg0, s32 arg1);
 void func_00009FF0(M2C_UNK **arg0);
 void func_0000A074(s32 **arg0);
 s32 func_0000A174(...);
-s32 func_0000A1DC(s32);
-M2C_UNK func_0000A284(s32);
+s32 func_0000A1DC(s32 arg0);
+void func_0000A230(M2C_UNK **arg0);
+s32 func_0000A284(s32 arg0);
+M2C_UNK func_0000A358(s32);
 void func_0000A374(s32 arg0);
 void func_0000A564(s32 arg0, s32 arg1, s32 *arg2);
 void func_0000A670(void *arg0);
+s32 func_0000A680(s32);
 void func_0000A6C0(void *arg0);
+M2C_UNK func_0000A6D0(s32);
+M2C_UNK func_0000A710(s32);
 s32 func_0000A734(s32);
 s32 func_0000A7D4(u8 *arg0, s32 arg1);
 void func_0000A7FC(s32 *arg0, s32 arg1, s32 arg2);
@@ -708,6 +756,7 @@ void func_0000AC0C(s32 *arg0, s32 arg1, s32 arg2);
 void func_0000AC34(s32 *arg0, s32 arg1);
 void func_0000AD10(void);
 void func_0000AD18(void);
+M2C_UNK func_0000AD20(s32, M2C_UNK);
 void func_0000AD70(s32 arg0);
 void func_0000AF14(struct Unk_func_0000AF14_0 *arg0);
 s32 func_0000AFB8(void *arg0);
@@ -746,7 +795,12 @@ void func_0000BD10(M2C_UNK **arg0);
 void func_0000BD20(s32 **arg0);
 void func_0000BD48(void *arg0);
 void func_0000BD58(void *arg0, s32 arg1);
+#if FW_VERSION == 100
+void func_0000BD60(void *arg0, s32 arg1, s32 arg2);
+#endif
+#if FW_VERSION == 100
 s32 func_0000BDB8(void *arg0, s32 arg1);
+#endif
 s32 func_0000BDE0(void *arg0);
 s32 func_0000BDF0(void *arg0);
 s32 func_0000BE00(void *arg0, s32 arg1);
@@ -759,6 +813,9 @@ void func_0000BF1C(s32 **arg0);
 void func_0000BF44(s32 **arg0);
 void func_0000BF7C(void *arg0);
 void ***func_0000C3E4(void ***arg0, void *arg1, void **arg2);
+void func_0000C45C(M2C_UNK **arg0);
+void func_0000C498(M2C_UNK **arg0);
+void func_0000C4D4(M2C_UNK **arg0);
 s32 func_0000C60C(s32 arg0, s32 arg1);
 void func_0000C638(void *arg0, s32 arg1);
 s32 func_0000C664(void);
@@ -777,11 +834,15 @@ M2C_UNK *func_0000CD48(s32 arg0);
 void func_0000DA54(s32 arg0, void **arg1, s32 arg2);
 void func_0000DC6C(s32 arg0, void **arg1, s32 arg2);
 void func_0000E254(void *arg0);
+M2C_UNK func_0000E264(void *);
+M2C_UNK func_0000E2CC(void *);
 void func_0000E3E0(s32 *arg0, s32 arg1);
 s32 func_0000E65C(s32);
-s32 func_0000E6EC(s32);
+s32 func_0000E6EC(s32 arg0);
 void func_0000E728(M2C_UNK **arg0);
 void func_0000E764(s32 **arg0);
+void func_0000E7A4(void *arg0);
+M2C_UNK func_0000E7E0(void *);
 void func_0000E834(void *arg0);
 void func_0000E9F8(void *arg0);
 s32 func_0000EA3C(s32, s32);
@@ -823,6 +884,7 @@ void func_00010594(void *arg0, s32 arg1);
 void func_000105B8(void *arg0, s32 arg1);
 void func_000105D4(void *arg0, s32 arg1);
 void func_000105F0(void *arg0, s32 *arg1);
+void func_00010930(void *arg0, M2C_UNK arg1);
 s32 func_00010BE4(s32 arg0);
 void func_00010D80(void *arg0);
 s32 func_00010DB8(s32, s32);
@@ -858,7 +920,9 @@ s32 func_000134CC(void *arg0);
 M2C_UNK *func_0001351C(void);
 s32 func_00013528(s32 arg0);
 s32 func_00013644(s32, s32);
+#if FW_VERSION == 100
 s32 func_0001391C(void *arg0, s32 *arg1, s32 *arg2);
+#endif
 s32 func_00013A10(void);
 s32 func_00013B14(s32, s32, s32, s32, s32, s32);
 s32 func_00013C14(void);
@@ -869,6 +933,9 @@ s32 func_00013F38(void *arg0);
 M2C_UNK *func_00013F4C(M2C_UNK **arg0, s32 arg1);
 s32 *func_00013F88(s32 **arg0, s32 arg1);
 void func_00014000(s32 arg0);
+#if FW_VERSION == 100
+s32 func_0001409C(s32);
+#endif
 s32 func_00014104(void);
 s32 func_00014148(void);
 s32 func_000141C8(void);
@@ -885,6 +952,9 @@ M2C_UNK func_00014418(...);
 s32 func_0001445C(struct Unk_func_0001445C_0 *arg0);
 D_0001C24C_s *func_000144AC(void);
 s32 func_000144B8(s32 arg0);
+#if FW_VERSION == 100
+s32 func_0001451C(s32 arg0);
+#endif
 s32 func_00014554(s32);
 s32 func_0001456C(s32, s32, s32);
 s32 func_00014630(s32, s32);

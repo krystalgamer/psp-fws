@@ -1616,7 +1616,18 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00002014);
 INCLUDE_ASM("nonmatchings/update_plugin", func_00002024);
 #endif
 
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/update_plugin", func_00002F68);
+#else
+void func_00002F68(s32 arg0, void *arg1) {
+    if (M2C_FIELD(arg1, u16 *, 4) == 0x401) {
+        if (M2C_FIELD(arg1, s32 *, 0xC) == 0) {
+            sceUpdateDownloadAbort();
+            func_000019CC(&D_00007A34, 0, 0);
+        }
+    }
+}
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
 void func_00001DE0(s32 arg0, void *arg1) {
@@ -2140,12 +2151,35 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_000052DC);
 
 INCLUDE_ASM("nonmatchings/update_plugin", func_00005364);
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/update_plugin", func_00003C04);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION == 100
+void func_00003C04(void) {
+    s32 temp_s0;
+
+    temp_s0 = D_00005AD0;
+    if (temp_s0 == 0) {
+        D_00005AD0 = 0;
+    } else {
+        func_000034F0(temp_s0 + 0x50);
+        func_000034F0(temp_s0 + 0x14);
+        func_00006170(temp_s0 + 4);
+        _ZdlPv(temp_s0);
+        D_00005AD0 = 0;
+    }
+}
+#endif
+
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/update_plugin", func_00003C64);
+#endif
+
+#if FW_VERSION == 100
+s32 func_00003C64(void) {
+    return 1;
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201

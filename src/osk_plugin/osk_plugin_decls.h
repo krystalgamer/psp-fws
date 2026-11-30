@@ -248,6 +248,9 @@ extern s32 D_0000F2AC;
 #endif
 extern s32 D_0000F360;
 extern M2C_UNK D_0000F364;
+#if FW_VERSION == 100
+extern s32 D_0000F388;
+#endif
 extern s32 D_0000F390;
 extern s32 D_0000F394;
 extern s32 D_0001044C;
@@ -356,11 +359,17 @@ M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
 #if FW_VERSION == 100
 void *_ZNK3paf4View10FindWidgetEPKc(s32, M2C_UNK *);
 #endif
+#if FW_VERSION == 100
+M2C_UNK _ZdlPv(s32);
+#endif
 M2C_UNK func_00000000(...);
 void func_00000330(void);
 s32 func_00000338(void *arg0, s32 arg1);
 void func_00000368(void);
 void func_0000038C(void);
+#if FW_VERSION == 100
+u8 func_000003D8(void);
+#endif
 void func_000003E4(void);
 u8 func_0000042C(void);
 void func_0000044C(void);
@@ -424,6 +433,9 @@ void func_00005E8C(void);
 s32 func_0000601C(struct Unk_func_0000601C_0 *arg0, s32 arg1);
 M2C_UNK func_00006134(...);
 void func_00006344(void);
+#if FW_VERSION == 100
+void func_000063F0(void *arg0);
+#endif
 void func_0000643C(void *arg0);
 s32 func_000064F0(void);
 s32 func_0000664C(s32);
@@ -461,6 +473,9 @@ void func_000085E0(void *arg0);
 s32 func_00008618(void *arg0, s32 arg1);
 s32 func_000086C8(void);
 s32 func_0000967C(void);
+#if FW_VERSION == 100
+s32 func_000097DC(void);
+#endif
 void func_00009C00(s32 arg0, s32 arg1);
 void func_00009C14(s32 arg0);
 s32 func_00009C7C(s32);

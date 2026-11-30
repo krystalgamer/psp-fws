@@ -145,6 +145,8 @@ struct Unk_func_00006E54_0 {
     s32 unk8;
 };
 
+typedef float f32;
+
 typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
@@ -233,6 +235,8 @@ void _ZN14Class_0000E6C0D1Ev(M2C_UNK **arg0);
 void _ZN16Class_0000E6C0_2D0Ev(s32 **arg0);
 void _ZN16Class_0000E6C0_2D1Ev(M2C_UNK **arg0);
 M2C_UNK _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(M2C_UNK *, s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
+M2C_UNK _ZN3paf8PhWidget8ShowFadeEfbi(f32, M2C_UNK, M2C_UNK, M2C_UNK);
+M2C_UNK _ZN3vsh26ShowButtonNavigation_EnterEb(M2C_UNK);
 M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
 M2C_UNK func_00000000(...);
 void func_0000015C(void);
@@ -302,7 +306,9 @@ void func_000029F8(void);
 void func_00002C70(void);
 s32 func_00002CC4(s32);
 s32 func_00002D4C(void);
+s32 *func_00002D68(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2);
 void func_00002F04(void);
+s32 func_000031B0(M2C_UNK, M2C_UNK);
 void *func_000034B8(void **arg0);
 void func_000035E8(void);
 void func_00003664(void *arg0);

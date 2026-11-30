@@ -63,6 +63,8 @@ struct Unk_vt_func_00003FD4_temp_v0 {
 
 typedef void (*func_ptr)(void);
 
+typedef float f32;
+
 #ifndef __cplusplus
 typedef struct RebootLock RebootLock;
 struct RebootLock {
@@ -85,12 +87,15 @@ extern func_ptr D_00008488[];
 extern M2C_UNK D_00008858;
 extern M2C_UNK D_00008870;
 extern s32 D_000088A8;
+extern M2C_UNK D_000088C4;
 extern s32 D_00008918;
 extern s32 D_0000891C;
 extern s32 D_00008940_v100;
 extern s32 D_00008944;
 extern s32 D_00008950;
+extern M2C_UNK D_00008960;
 extern u8 D_00008960_v100;
+extern s32 D_00008964;
 extern s32 D_000089A8;
 extern s32 D_000089D0;
 extern s32 D_000089D4;
@@ -100,11 +105,17 @@ extern s32 D_00008A00;
 extern s32 D_00008A04;
 extern s32 D_00008A08;
 extern s32 D_00008A0C;
+#if FW_VERSION == 100
+extern s32 D_00008A20;
+#endif
 extern s32 D_00008D60;
 extern s32 D_00008D6C;
 extern s32 D_00008D78;
 extern s32 D_00008D84;
 extern s32 D_00008DC8;
+extern M2C_UNK D_00008DE0;
+extern M2C_UNK D_00008E1C;
+extern M2C_UNK D_00008E30;
 extern u8 D_000094FC;
 extern s32 D_000097F0;
 extern s32 D_00009818;
@@ -191,6 +202,12 @@ extern M2C_UNK func_0000292C;
 
 s32 File_AllocLoad(const char *, M2C_UNK, M2C_UNK, M2C_UNK *, M2C_UNK);
 M2C_UNK PhiPostSystemEvent(M2C_UNK, s32, s32);
+M2C_UNK _ZN3paf4View16PlayAnimSequenceEPNS_8PhWidgetEPKc(s32, s32, M2C_UNK *);
+M2C_UNK _ZN3paf8PhWidget8HideFadeEfbi(f32, s32, M2C_UNK, M2C_UNK);
+M2C_UNK _ZN3paf9PhHandler11KillTimerCBEi(s32, M2C_UNK);
+s32 _ZNK3paf4View10FindWidgetEPKc(s32, M2C_UNK *);
+s32 _ZNK3paf4View8PageRootEPKc(s32, M2C_UNK *);
+M2C_UNK func_00000000(...);
 void func_00000130(void);
 void func_000001DC(void);
 s32 func_000001F0(void);
@@ -206,7 +223,11 @@ void func_00000E6C(void);
 void func_00000E78(void);
 void func_00000E94(void);
 void func_00000F4C(void);
+M2C_UNK func_00001024(M2C_UNK, M2C_UNK);
 void func_00001104(void);
+#if FW_VERSION == 100
+void func_0000113C(void);
+#endif
 void func_00001158(void);
 void func_00001174(void);
 void func_00001190(void);
@@ -260,6 +281,7 @@ void func_00003150(void *arg0);
 void func_00003660(struct Unk_func_00003660_0 *arg0);
 u8 func_00003850(void);
 s32 *func_0000385C(s32 *arg0);
+M2C_UNK func_00003B68(f32, M2C_UNK);
 u8 func_00003FC8(void);
 s32 *func_00003FD4(s32 *arg0);
 void func_00004650(void);
@@ -301,7 +323,13 @@ void func_00005F14(void);
 void func_00005F40(void);
 s32 func_0000602C(void);
 s32 func_00006034(void);
+#if FW_VERSION == 100
+void func_000060E0(s32 arg0);
+#endif
 s32 func_00006164(void);
+#if FW_VERSION == 100
+void func_000062D8_h(s32 arg0);
+#endif
 void func_000062E4(void);
 s32 func_000062FC(void);
 s32 func_00006300_v250(void);
@@ -336,6 +364,7 @@ void func_00007468(void);
 void func_000078E8(void);
 M2C_UNK func_00007940(...);
 s32 module_reboot_before(void);
+s32 module_start(void);
 s32 module_stop(void);
 M2C_UNK sceCccSetCTable(s32, s32);
 s32 sceIoClose(s32);
@@ -355,6 +384,9 @@ M2C_UNK sce_paf_private_memcpy(...);
 M2C_UNK sce_paf_private_memset(...);
 M2C_UNK sce_paf_private_printf(const char *, s32);
 M2C_UNK sce_paf_private_qsort(...);
+#if FW_VERSION == 100
+M2C_UNK sce_paf_private_sinf();
+#endif
 M2C_UNK sce_paf_private_sqrtf(...);
 M2C_UNK sce_paf_private_strcmp(...);
 M2C_UNK sce_paf_private_strcpy(...);

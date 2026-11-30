@@ -232,7 +232,26 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00010390);
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0001046C);
 #endif
 
+#if FW_VERSION < 250
+void func_0001732C(void *arg0, M2C_UNK arg1) {
+    s32 temp_v0;
+
+    temp_v0 = M2C_FIELD(arg0, s32 *, 0x14);
+    if (temp_v0 == 0) {
+
+    } else {
+        func_00011BDC(temp_v0);
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x18) == 0) {
+
+    } else {
+        func_0001244C(M2C_FIELD(arg0, s32 *, 0x18), arg1);
+    }
+    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg1, 0x2000B, &func_000173B0, arg0);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0001732C);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_000173B0);
 
@@ -821,7 +840,13 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00012950);
 
 #if FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00012C64);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 260
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00012C98);
+#endif
+
+#if FW_VERSION == 100
 s32 func_00012C98(void *arg0, s32 *arg1, s32 *arg2) {
     s32 var_v0;
 
@@ -837,7 +862,9 @@ s32 func_00012C98(void *arg0, s32 *arg1, s32 *arg2) {
     }
     return var_v0;
 }
+#endif
 
+#if FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00012CD0);
 #endif
 
@@ -1007,7 +1034,9 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00015628);
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00013714);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00013898);
+s32 func_00013898(s32 arg0) {
+    return (-(func_00018E3C(arg0) == 1) & 0x7FF7CFEC) - 0x7FF7CFEC;
+}
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350

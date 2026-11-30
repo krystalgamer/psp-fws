@@ -60,6 +60,18 @@ struct FatDirEntry {
     u32 fileSize; /* 0x1C */
 };
 
+#if FW_VERSION == 100
+#define LIBSYM_strcmp __asm__("strcmp")
+#else
+#define LIBSYM_strcmp
+#endif
+
+#if FW_VERSION == 100
+#define LIBSYM_strncmp __asm__("strncmp")
+#else
+#define LIBSYM_strncmp
+#endif
+
 typedef struct UFatUnit UFatUnit;
 /* FAT volume (unit), 1.00: 0x274 bytes, array at D_0000D608, count D_0000D604 */
 struct UFatUnit {
@@ -480,7 +492,8 @@ s32 func_00001D64(s32 arg0);
 s32 func_00001D68(s32 arg0);
 s32 func_00001D74(void);
 s32 func_00001D80(u32 intrNum, s32 *state);
-s32 func_00001F84(const char *s1, const char *s2);
+s32 func_00001F84(const char *s1, const char *s2) LIBSYM_strcmp;
+s32 func_00002144(const char *s1, const char *s2, s32 n) LIBSYM_strncmp;
 void func_00002A00(u8 *arg0, u8 *arg1);
 void func_00002A4C(u8 *arg0, u8 *arg1, u32 arg2);
 s32 func_00002C2C(void);

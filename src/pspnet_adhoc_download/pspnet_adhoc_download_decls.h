@@ -4,12 +4,39 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#if FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 152
+#define LIBSYM_memchr __asm__("memchr")
+#else
+#define LIBSYM_memchr
+#endif
+
+#if FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150
+#define LIBSYM_memcmp __asm__("memcmp")
+#else
+#define LIBSYM_memcmp
+#endif
+
+#if FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 152
+#define LIBSYM_memcpy __asm__("memcpy")
+#else
+#define LIBSYM_memcpy
+#endif
+
+#if FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 152
+#define LIBSYM_memset __asm__("memset")
+#else
+#define LIBSYM_memset
+#endif
+
 extern s32 D_00002390;
 extern s32 D_00003D90;
 
 s32 *func_00000A9C(void *arg0);
+void *func_00001D28(const void *s, int c, int n) LIBSYM_memchr;
 s32 func_00001D60(s32, s32);
-u8 *func_00001E14(u8 *arg0, u8 *arg1, s32 arg2);
+int func_00001DD4(const void *s1, const void *s2, int n) LIBSYM_memcmp;
+u8 *func_00001E14(u8 *arg0, u8 *arg1, s32 arg2) LIBSYM_memcpy;
+void *func_00001E48(void *s, int c, int n) LIBSYM_memset;
 void func_00001EB4(s32 arg0, s32 arg1);
 void func_00001ED8(void *p, s32 n);
 s32 func_000020D4(s32);

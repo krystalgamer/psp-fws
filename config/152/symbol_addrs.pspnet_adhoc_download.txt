@@ -82,10 +82,10 @@ func_00002118 = 0x00002058; // type:func rom:0x20D8
 func_00002150 = 0x00002090; // type:func rom:0x2110
 func_000021C4 = 0x00002104; // type:func rom:0x2184
 func_000020E4 = 0x0000212C; // type:func rom:0x21AC
-func_00001D28 = 0x0000218C; // type:func rom:0x220C
+memchr = 0x0000218C; // type:func rom:0x220C
 func_00001D60 = 0x000021C4; // type:func rom:0x2244
 func_00001DD4 = 0x00002238; // type:func rom:0x22B8
-func_00001E14 = 0x00002280; // type:func rom:0x2300
-func_00001E48 = 0x000022B4; // type:func rom:0x2334
+memcpy = 0x00002280; // type:func rom:0x2300
+memset = 0x000022B4; // type:func rom:0x2334
 func_00001ED8 = 0x0000234C; // type:func rom:0x23CC
 // shared names (tools/add_version.py) end

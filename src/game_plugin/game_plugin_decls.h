@@ -183,6 +183,8 @@ struct Unk_func_000084EC_0 {
     s32 unk4;
 };
 
+typedef float f32;
+
 typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
@@ -284,12 +286,15 @@ extern M2C_UNK func_00006B7C;
 extern M2C_UNK func_00006F0C;
 extern M2C_UNK func_00007058;
 
+M2C_UNK InputDevice_PspPad_Lock(...);
 M2C_UNK InputDevice_PspPad_Unlock(...);
 M2C_UNK _ZN11PageManagerC2Ei(void *self, s32);
 void _ZN14Class_00012158C1Ei(void *arg0, s32 arg1);
 void _ZN14Class_00012158C2Ei(void *arg0, s32 arg1);
+M2C_UNK _ZN3paf8PhWidget11SetIntervalEifPFvPS0_PNS_7PhTimerEiPvES4_(f32, s32, M2C_UNK, s32, s32);
 M2C_UNK _ZN3vsh26ShowButtonNavigation_EnterEb(M2C_UNK);
 M2C_UNK func_00000000(...);
+void func_00000458(void);
 s32 func_000004E8(s32 arg0);
 void func_00000510(void);
 void func_0000052C(void);
@@ -312,7 +317,9 @@ void func_0000076C(void);
 void func_00000868(s32 arg0);
 M2C_UNK func_0000088C(M2C_UNK, M2C_UNK);
 void func_00000938(void);
+#if FW_VERSION == 100
 s32 func_00000948(s32 arg0);
+#endif
 void func_00000958(void);
 void func_00000978(s32 *arg0, s32 arg1);
 void func_00000998(s32 *arg0, s32 arg1);
@@ -342,6 +349,9 @@ s32 func_000011C4(s32);
 void func_00001208(void);
 void func_00001298(s32 arg0);
 s32 func_000012D0(s32);
+#if FW_VERSION == 100
+void func_00001374(M2C_UNK **arg0);
+#endif
 void func_000013BC(M2C_UNK **arg0);
 void func_000016B8(void);
 void func_00001730(s32 arg0);
@@ -349,7 +359,7 @@ s32 func_0000179C(void);
 void func_00002640(s32 arg0);
 s32 func_0000270C(s32 arg0, u32 arg1);
 void func_00002880(s32 arg0);
-s32 func_00002A60(s32, s32, s32);
+s32 func_00002A60(s32 arg0, s32 arg1, s32 arg2);
 void func_00002A98(s32 arg0, void *arg1);
 void func_00002B1C(s32 arg0, s32 arg1, s32 arg2);
 s32 func_00002B38(void);
@@ -366,6 +376,9 @@ void func_000036D4(void);
 void func_000039C4(void);
 void func_00003B64(s32 arg0, s32 arg1);
 void func_00003DF8(s32 arg0, s32 arg1);
+#if FW_VERSION == 100
+void func_00003F08(M2C_UNK **arg0);
+#endif
 void func_00003F18(M2C_UNK **arg0);
 M2C_UNK func_00003F78(s32, s32, s32);
 void func_0000403C(M2C_UNK **arg0);
@@ -397,6 +410,8 @@ s32 func_00006768(void);
 void func_00006974(void);
 s32 func_00006B24(s32);
 void func_00006B84(void);
+M2C_UNK func_00006BA0(M2C_UNK);
+void func_00006BE4(void);
 void func_00006BF4(void);
 M2C_UNK func_00006EF4(M2C_UNK);
 s32 func_00006F48(void);
@@ -407,6 +422,7 @@ void func_000073D4(void *arg0, s32 arg1);
 void func_0000740C(void *arg0, s32 arg1);
 s32 func_0000744C(s32);
 s32 func_00007490(s32 arg0);
+s32 func_000074D0(M2C_UNK *);
 void func_000074E0(void *arg0, s32 arg1);
 void func_00007500(void *arg0);
 void func_00007584(void **arg0);

@@ -16,7 +16,7 @@ func_000019F8 = 0x000018E8; // type:func rom:0x1988
 func_00001A7C = 0x0000196C; // type:func rom:0x1A0C
 func_0000181C = 0x00001B98; // type:func rom:0x1C38
 func_00001868 = 0x00001BDC; // type:func rom:0x1C7C
-func_000018A0 = 0x00001C24; // type:func rom:0x1CC4
+memcpy = 0x00001C24; // type:func rom:0x1CC4
 func_00001DEC = 0x00002174; // type:func rom:0x2214
-func_00001DE4 = 0x000021BC; // type:func rom:0x225C
+strcpy = 0x000021BC; // type:func rom:0x225C
 // shared names (tools/add_version.py) end

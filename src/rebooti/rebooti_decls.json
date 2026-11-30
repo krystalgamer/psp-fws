@@ -42,7 +42,10 @@
   "func_00001CB8": "s32 func_00001CB8(s32 arg0);",
   "func_00001D2C": "s32 func_00001D2C(s32 arg0);",
   "func_00001D68": "s32 func_00001D68(s32 arg0);",
-  "func_00001F84": "s32 func_00001F84(const char *a, const char *b);",
+  "func_00001F84": "s32 func_00001F84(const char *a, const char *b) LIBSYM_strcmp;",
+  "func_00002144": "s32 func_00002144(const char *s1, const char *s2, s32 n) LIBSYM_strncmp;",
+  "func_000021DC": "char *func_000021DC(char *dst, const char *src, s32 n) LIBSYM_strncpy;",
+  "func_00002258": "char *func_00002258(const char *s, char c) LIBSYM_strrchr;",
   "func_00003174": "M2C_UNK func_00003174();",
   "func_0000326C": "s32 func_0000326C(s32 baud);",
   "func_000032CC": "s32 func_000032CC(s8 c);",
@@ -235,6 +238,10 @@
   "vsprintf": "s32 vsprintf(char *buf, const char *fmt, void *ap);"
  },
  "types": {
+  "0_libsym_strcmp": "#if FW_VERSION == 100\n#define LIBSYM_strcmp __asm__(\"strcmp\")\n#else\n#define LIBSYM_strcmp\n#endif",
+  "0_libsym_strncmp": "#if FW_VERSION == 100\n#define LIBSYM_strncmp __asm__(\"strncmp\")\n#else\n#define LIBSYM_strncmp\n#endif",
+  "0_libsym_strncpy": "#if FW_VERSION == 100\n#define LIBSYM_strncpy __asm__(\"strncpy\")\n#else\n#define LIBSYM_strncpy\n#endif",
+  "0_libsym_strrchr": "#if FW_VERSION == 100\n#define LIBSYM_strrchr __asm__(\"strrchr\")\n#else\n#define LIBSYM_strrchr\n#endif",
   "Unk_func_00003BB4_0": "struct Unk_func_00003BB4_0 {\n    u8 pad0[0x48];\n    s32 unk48;\n};",
   "Unk_func_00003ED8_0": "struct Unk_func_00003ED8_0 {\n    s32 unk0;\n    s32 unk4;\n};",
   "Unk_func_00007EF0_0": "struct Unk_func_00007EF0_0 {\n    u8 pad0[0x10];\n    s32 unk10;\n};",

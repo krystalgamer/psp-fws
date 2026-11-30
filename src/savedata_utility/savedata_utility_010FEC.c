@@ -727,16 +727,37 @@ void func_00013450(struct Unk_func_00013450_0 *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION < 250 || FW_VERSION >= 282
+#if (FW_VERSION >= 102 && FW_VERSION < 250) || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00013458);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+void func_00013458(void *arg0, s32 arg1, s32 arg2) {
+    if (M2C_FIELD(arg0, s32 *, 8) & 0x19) {
+        M2C_FIELD(arg0, s32 *, 0x10) = arg1;
+        M2C_FIELD(arg0, s32 *, 0x14) = -1;
+        if ((arg2 & 0xFF) != 1) {
+
+        } else {
+            _ZN14Class_000251605ResetEv(arg0);
+        }
+    } else {
+        M2C_FIELD(arg0, s32 *, 0x14) = arg1;
+        func_0000BA5C(arg0);
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000B9D8);
+#endif
+
+#if FW_VERSION == 100
 s32 func_0000B9D8(void *arg0, s32 arg1) {
     s32 var_v1;
 
     var_v1 = 1;
-    if (((M2C_FIELD(arg0, s32 *, 8) & 0x18) == 0) || (arg1 != M2C_FIELD(arg0, s32 *, 0x10))) {
+    if (!(M2C_FIELD(arg0, s32 *, 8) & 0x18) || (arg1 != M2C_FIELD(arg0, s32 *, 0x10))) {
         var_v1 = 0;
     }
     return var_v1;
@@ -927,11 +948,33 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00013A4C);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00013B28);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00013B68);
+void func_00013B68(M2C_UNK **arg0) {
+    void *temp_s0;
 
-INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00013BA4);
+    *arg0 = &D_000252A0;
+    temp_s0 = ((char *)arg0 + 4);
+    func_00015388(temp_s0);
+    func_00015320(temp_s0);
+}
 
-INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00013BE0);
+void func_00013BA4(M2C_UNK **arg0) {
+    void *temp_s0;
+
+    *arg0 = &D_000252A0;
+    temp_s0 = ((char *)arg0 + 4);
+    func_00015388(temp_s0);
+    func_00015320(temp_s0);
+}
+
+void func_00013BE0(M2C_UNK **arg0) {
+    void *temp_s1;
+
+    *arg0 = &D_000252A0;
+    temp_s1 = ((char *)arg0 + 4);
+    func_00015388(temp_s1);
+    func_00015320(temp_s1);
+    _ZdlPv(arg0);
+}
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00013C30);
 
@@ -1423,7 +1466,15 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00015700);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00015738);
 
+#if FW_VERSION < 271
+s32 _ZN14Class_000252B8D2Ev(s32 arg0) {
+    (*(void **)(arg0)) = &D_000252B8;
+    func_0000E454((void *) arg0);
+    return func_00000464(arg0 + 4);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", _ZN14Class_000252B8D2Ev);
+#endif
 
 #if FW_VERSION < 271
 void _ZN14Class_000252B8D1Ev(M2C_UNK **arg0) {

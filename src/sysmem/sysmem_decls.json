@@ -105,8 +105,8 @@
   "func_00006080": "void func_00006080(u8 *arg0, u8 *arg1);",
   "func_000065F8": "void func_000065F8(u8 *arg0, u8 *arg1);",
   "func_00006620": "s32 func_00006620(void);",
-  "func_000070E0": "void *func_000070E0(const void *s, s32 c, s32 n);",
-  "func_00007118": "s32 func_00007118(const char *s);",
+  "func_000070E0": "void *func_000070E0(const void *s, s32 c, s32 n) LIBSYM_memchr;",
+  "func_00007118": "s32 func_00007118(const char *s) LIBSYM_strlen;",
   "func_00007A38": "s32 func_00007A38(s32 arg0, s32 arg1);",
   "func_00007AE4": "s32 func_00007AE4(u32 mode, u32 maskA, u32 maskB, u32 *val);",
   "func_00007F4C": "s32 func_00007F4C(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);",
@@ -276,6 +276,8 @@
   "wmemclear": "void wmemclear(void *dst, u32 size);"
  },
  "types": {
+  "0_libsym_memchr": "#if FW_VERSION == 102 || FW_VERSION == 103\n#define LIBSYM_memchr __asm__(\"memchr\")\n#else\n#define LIBSYM_memchr\n#endif",
+  "0_libsym_strlen": "#if FW_VERSION == 102 || FW_VERSION == 103\n#define LIBSYM_strlen __asm__(\"strlen\")\n#else\n#define LIBSYM_strlen\n#endif",
   "D_0000F8C4_s": "struct D_0000F8C4_s {\n    volatile s32 unk0;\n    volatile s32 unk4;\n    volatile s8 unk8;\n    u8 pad9[0xF];\n    volatile s8 unk18;\n    u8 pad19[0x27];\n    volatile s32 unk40;\n    volatile s8 unk44;\n    u8 pad45[0xF];\n    volatile s32 unk54;\n    volatile s32 unk58;\n    volatile s32 unk5C;\n    volatile s32 unk60;\n    volatile s32 unk64;\n};",
   "SYSMEM_C_LINE": "/* __LINE__ of the original sysmem.c (assert / Kprintf messages), relative to 1.00 */\n#if FW_VERSION == 100\n#define SYSMEM_C_LINE(n) (n)\n#elif FW_VERSION == 102 || FW_VERSION == 103\n#define SYSMEM_C_LINE(n) ((n) + 2)\n#elif FW_VERSION == 150 || FW_VERSION == 151\n#define SYSMEM_C_LINE(n) ((n) + 5)\n#elif FW_VERSION == 152\n#define SYSMEM_C_LINE(n) ((n) + 7)\n#elif FW_VERSION == 201\n#define SYSMEM_C_LINE(n) ((n) + 24)\n#elif FW_VERSION == 250\n#define SYSMEM_C_LINE(n) ((n) + 52)\n#elif FW_VERSION == 260\n#define SYSMEM_C_LINE(n) ((n) + 67)\n#elif FW_VERSION == 270 || FW_VERSION == 271\n#define SYSMEM_C_LINE(n) ((n) + 68)\n#else\n#define SYSMEM_C_LINE(n) ((n) + 278)\n#endif",
   "SceKernelDebugHandlers": "typedef s32 (*SceKernelKprintfHandler)(void *arg, const char *fmt, __builtin_va_list ap);\ntypedef s32 (*SceKernelDebugIoHandler)(s32 fd, void *data, s32 len);\ntypedef void (*SceKernelAssertHandler)(s32 unk);",

@@ -559,9 +559,22 @@ INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00001150);
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_000011C4);
 
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00001298);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00001374);
+#endif
 
+#if FW_VERSION == 100
+void func_00001374(M2C_UNK **arg0) {
+    *arg0 = &D_00011860;
+    func_00000EA0((s32) ((u8 *) arg0 + 0x3C));
+    func_000011C4((s32) ((u8 *) arg0 + 0x1C));
+    func_000010E4((s32) ((u8 *) arg0 + 0xC));
+}
+#endif
+
+#if FW_VERSION < 271
 void func_000013BC(M2C_UNK **arg0) {
     *arg0 = &D_00011860;
     func_00000EA0((s32) ((u8 *) arg0 + 0x3C));
@@ -1128,7 +1141,15 @@ INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00002BA4);
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00002BDC);
 #endif
 
-#if FW_VERSION < 250 || FW_VERSION >= 282
+#if FW_VERSION < 201
+s32 func_00002A60(s32 arg0, s32 arg1, s32 arg2) {
+    InputDevice_PspPad_Lock();
+    _ZN3paf8PhWidget11SetIntervalEifPFvPS0_PNS_7PhTimerEiPvES4_(100.0f, arg0, 1, arg1, arg2);
+    return func_000074D0(&D_000115B0);
+}
+#endif
+
+#if FW_VERSION == 201 || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00002A60);
 #endif
 

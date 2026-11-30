@@ -232,7 +232,15 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_015C1C", D_0001FC30);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_000169EC);
 
+#if FW_VERSION < 271
+void func_00016A44(s32 arg0, s32 arg1) {
+    if (arg1 != 0) {
+        func_00016E94(arg1, 0, 0, arg0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_00016A44);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_00016A78);
 
