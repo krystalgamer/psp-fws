@@ -2538,7 +2538,31 @@ INCLUDE_ASM("nonmatchings/loadcore", func_000065EC);
 INCLUDE_ASM("nonmatchings/loadcore", func_00007040);
 #endif
 
-#if FW_VERSION < 260
+#if FW_VERSION < 150
+s32 func_000055E0(void *dst, s32 dstSize, u8 *src, u32 *outCrc) {
+    u32 trailer[2];
+    void *next;
+    s32 data;
+    s32 ret;
+
+    data = func_000058D0((s32)src);
+    if (data == 0)
+        return 0x80020001;
+    if (src[2] != 8)
+        return 0x80000004;
+    ret = func_000059B0(dst, dstSize, data, &next);
+    if (ret < 0)
+        return ret;
+    func_00006584(trailer, next, 8);
+    if (ret != trailer[1])
+        return 0x80000108;
+    if (outCrc != NULL)
+        *outCrc = trailer[0];
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/loadcore", func_000055E0);
 #endif
 
