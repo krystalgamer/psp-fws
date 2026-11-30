@@ -454,6 +454,7 @@ s32 func_0000EDD4(void *arg0);
 s32 func_0000EDDC(void *arg0);
 s32 func_0000EDE4(void *arg0);
 void func_0000EDEC(void *arg0, s32 *arg1);
+void func_0000EE10(s32 *arg0, s32 arg1);
 void func_0000EE2C(void *arg0, s32 arg1);
 void func_0000EE48(void *arg0, s32 arg1);
 void func_0000EEA8(void **arg0);
