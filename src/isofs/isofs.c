@@ -376,7 +376,43 @@ INCLUDE_ASM("nonmatchings/isofs", func_0000083C);
 INCLUDE_ASM("nonmatchings/isofs", func_00000934);
 
 INCLUDE_ASM("nonmatchings/isofs", func_00000A28);
+#endif
 
+#if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/isofs", D_0000841C);
+
+INCLUDE_RODATA("nonmatchings/isofs", D_00008424);
+
+INCLUDE_RODATA("nonmatchings/isofs", D_0000843C);
+
+INCLUDE_RODATA("nonmatchings/isofs", D_0000845C);
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_RODATA("nonmatchings/isofs", D_00008448);
+
+INCLUDE_RODATA("nonmatchings/isofs", D_00008450);
+
+INCLUDE_RODATA("nonmatchings/isofs", D_00008468);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_RODATA("nonmatchings/isofs", D_00008488);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/isofs", D_00008490);
+
+INCLUDE_RODATA("nonmatchings/isofs", D_000084A8);
+
+INCLUDE_RODATA("nonmatchings/isofs", D_000084C8);
+#endif
+
+#if FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/isofs", func_00000BAC);
+#endif
+
+#if FW_VERSION < 201
 s32 func_00000D28(void) {
     IsofsMgr *mgr = isofsGetMgr();
     s32 i;
