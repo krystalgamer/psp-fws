@@ -87,15 +87,14 @@ void func_0001129C(SceWlanMac *mac) {
         func_000067B8(mac->sc, s);
     }
 }
-#endif
 
-#if FW_VERSION < 150
 s32 func_00011A08(SceWlanMac *mac);
 #define func_00015C9C_ready func_00011A08
 #else
 s32 func_00011E64(SceWlanMac *mac);
 #define func_00015C9C_ready func_00011E64
 #endif
+
 void func_0000F39C(SceWlanMac *mac, s32 arg);
 
 #if FW_VERSION < 282
@@ -144,6 +143,28 @@ INCLUDE_ASM("nonmatchings/wlan_00011160", func_00015C9C);
 
 #if FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/wlan_00011160", func_00015E14);
+#endif
+
+#if FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/wlan_00011160", func_000115E0);
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/wlan_00011160", func_00011650);
+#endif
+
+#if FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/wlan_00011160", func_000116A8);
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/wlan_00011160", func_00011718_h);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/wlan_00011160", func_00011A3C);
+
+INCLUDE_ASM("nonmatchings/wlan_00011160", func_00011B04);
 #endif
 
 #if FW_VERSION < 282
