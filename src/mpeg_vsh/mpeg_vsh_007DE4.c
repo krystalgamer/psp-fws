@@ -5,7 +5,7 @@
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "mpeg_vsh_decls.h"
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 #include "mpeg_vsh_tony.h"
 #endif
 
@@ -214,7 +214,7 @@ s32 func_00006518(s32 arg0) {
     return var_v0;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 int module_start(void)
 {
 	if (func_00005FC8() < 0)

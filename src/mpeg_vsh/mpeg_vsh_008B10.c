@@ -6,7 +6,7 @@
 /* cflags: -Os -frename-registers */
 #include "common.h"
 #include "mpeg_vsh_decls.h"
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 #include "mpeg_vsh_tony.h"
 #endif
 
@@ -207,7 +207,7 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00006E74);
 
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00006F48);
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern char *D_00007F00;
 char *func_000072D8(char *s, const char *delim)
 {
@@ -217,7 +217,7 @@ char *func_000072D8(char *s, const char *delim)
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_000072D8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 int func_000072F8(const char *s, int *out)
 {
 	char *end;
@@ -249,7 +249,7 @@ s32 func_0000732C(s32 arg0) {
 #endif
 
 #if FW_VERSION < 271
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 char func_00007340(char c)
 {
 	int f = D_00007C60[c + 1];
@@ -262,7 +262,7 @@ char func_00007340(char c)
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00007340);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 char func_0000736C(char c)
 {
 	int f = D_00007C60[c + 1];
@@ -275,7 +275,7 @@ char func_0000736C(char c)
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_0000736C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 char func_00007398(int c)
 {
 	return D_00007C60[c + 1];
@@ -297,7 +297,7 @@ s32 func_00009214(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 unsigned int func_00009224(int type, int ch)
 {
 	int sh = 0;
@@ -330,7 +330,7 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_000091BC);
 #endif
 
 #if FW_VERSION < 271
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 int func_0000744C(int *type, int *ch, unsigned int str_id)
 {
 	int ret = 0;
@@ -422,7 +422,7 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_0000744C);
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_000092B8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 unsigned int func_00009504(int type)
 {
 	if (type > 16)
@@ -437,7 +437,7 @@ s32 func_00009530(s32 arg0) {
     return (M2C_FIELD(arg0, u8 *, 1) + (M2C_FIELD(arg0, u8 *, 0) << 8)) & 0xFFFF;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_00009548(s32 _p0)
 {
 	void * p = (void *)_p0;
@@ -449,7 +449,7 @@ s32 func_00009548(s32 _p0)
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00009548);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_00009568(s32 _p0)
 {
 	void * p = (void *)_p0;

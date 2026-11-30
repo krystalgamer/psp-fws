@@ -8,7 +8,7 @@
 /* cflags: -Os -frename-registers */
 #include "common.h"
 #include "mpeg_vsh_decls.h"
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 #include "mpeg_vsh_tony.h"
 #endif
 
@@ -524,7 +524,7 @@ s32 func_000079D8(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 int func_00007A08(int id, unsigned int timeout)
 {
 	int ret = 0;
@@ -579,7 +579,7 @@ s32 func_00007A68(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 int func_00007A94(int id, int *count)
 {
 	SceKernelSemaInfo info;
@@ -617,7 +617,7 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh_005C8C", func_00007AF8);
 INCLUDE_ASM("nonmatchings/mpeg_vsh_005C8C", func_00007BAC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 int func_00007BF0(VideoCtx *ctx, VideoInfo *info, void *buf0, void *buf1, int a4, int *edram, int a6, int a7, int a8, int a9, int a10)
 {
 	int ret;
