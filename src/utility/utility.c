@@ -1252,7 +1252,16 @@ s32 func_000012C4(void)
     return ret != 0;
 }
 
-INCLUDE_ASM("nonmatchings/utility", sceUtilityGameSharingInitStart);
+s32 sceUtilityGameSharingInitStart(void *param)
+{
+    u32 k1;
+    s32 ret;
+
+    k1 = func_00001AD0();
+    ret = func_00000458(3, param);
+    func_00001AFC(k1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -1268,7 +1277,16 @@ s32 sceUtilityGameSharingInitStart(void *arg0) {
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/utility", sceUtilityGameSharingShutdownStart);
+s32 sceUtilityGameSharingShutdownStart(void)
+{
+    u32 k1;
+    s32 ret;
+
+    k1 = func_00001AD0();
+    ret = func_00000A78(3);
+    func_00001AFC(k1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -2154,10 +2172,32 @@ s32 sceUtilityGameSharingShutdownStart(void) {
 }
 #endif
 
+#if FW_VERSION < 250
+s32 sceUtilityGameSharingUpdate(s32 speed)
+{
+    u32 k1;
+    s32 ret;
+
+    k1 = func_00001AD0();
+    ret = func_00000C08(3, speed);
+    func_00001AFC(k1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/utility", sceUtilityGameSharingUpdate);
+#endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/utility", sceUtilityGameSharingGetStatus);
+s32 sceUtilityGameSharingGetStatus(void)
+{
+    u32 k1;
+    s32 ret;
+
+    k1 = func_00001AD0();
+    ret = func_00000D08(3);
+    func_00001AFC(k1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -2183,17 +2223,62 @@ INCLUDE_ASM("nonmatchings/utility", sceNetplayDialogGetStatus);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/utility", func_00001410);
+s32 func_00001410(void *param)
+{
+    u32 k1;
+    s32 ret;
 
-INCLUDE_ASM("nonmatchings/utility", func_0000145C);
+    k1 = func_00001AD0();
+    ret = func_00000458(3, param);
+    func_00001AFC(k1);
+    return ret;
+}
 
-INCLUDE_ASM("nonmatchings/utility", func_000014A0);
+s32 func_0000145C(void)
+{
+    u32 k1;
+    s32 ret;
 
-INCLUDE_ASM("nonmatchings/utility", func_000014EC);
+    k1 = func_00001AD0();
+    ret = func_00000A78(3);
+    func_00001AFC(k1);
+    return ret;
+}
+
+s32 func_000014A0(s32 speed)
+{
+    u32 k1;
+    s32 ret;
+
+    k1 = func_00001AD0();
+    ret = func_00000C08(3, speed);
+    func_00001AFC(k1);
+    return ret;
+}
+
+s32 func_000014EC(void)
+{
+    u32 k1;
+    s32 ret;
+
+    k1 = func_00001AD0();
+    ret = func_00000D08(3);
+    func_00001AFC(k1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/utility", sceUtilityNetconfInitStart);
+s32 sceUtilityNetconfInitStart(void *param)
+{
+    u32 k1;
+    s32 ret;
+
+    k1 = func_00001AD0();
+    ret = func_00000458(4, param);
+    func_00001AFC(k1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -2209,7 +2294,16 @@ s32 sceUtilityNetconfInitStart(void *arg0) {
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/utility", sceUtilityNetconfShutdownStart);
+s32 sceUtilityNetconfShutdownStart(void)
+{
+    u32 k1;
+    s32 ret;
+
+    k1 = func_00001AD0();
+    ret = func_00000A78(4);
+    func_00001AFC(k1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -2256,10 +2350,32 @@ s32 sceUtilityNetconfShutdownStart(void) {
 }
 #endif
 
+#if FW_VERSION < 250
+s32 sceUtilityNetconfUpdate(s32 speed)
+{
+    u32 k1;
+    s32 ret;
+
+    k1 = func_00001AD0();
+    ret = func_00000C08(4, speed);
+    func_00001AFC(k1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/utility", sceUtilityNetconfUpdate);
+#endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/utility", sceUtilityNetconfGetStatus);
+s32 sceUtilityNetconfGetStatus(void)
+{
+    u32 k1;
+    s32 ret;
+
+    k1 = func_00001AD0();
+    ret = func_00000D08(4);
+    func_00001AFC(k1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -2275,7 +2391,16 @@ s32 sceUtilityNetconfGetStatus(void) {
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/utility", sceUtilitySavedataInitStart);
+s32 sceUtilitySavedataInitStart(void *param)
+{
+    u32 k1;
+    s32 ret;
+
+    k1 = func_00001AD0();
+    ret = func_00000458(1, param);
+    func_00001AFC(k1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -2291,7 +2416,16 @@ s32 sceUtilitySavedataInitStart(void *arg0) {
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/utility", sceUtilitySavedataShutdownStart);
+s32 sceUtilitySavedataShutdownStart(void)
+{
+    u32 k1;
+    s32 ret;
+
+    k1 = func_00001AD0();
+    ret = func_00000A78(1);
+    func_00001AFC(k1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -2338,10 +2472,32 @@ s32 sceUtilitySavedataShutdownStart(void) {
 }
 #endif
 
+#if FW_VERSION < 250
+s32 sceUtilitySavedataUpdate(s32 speed)
+{
+    u32 k1;
+    s32 ret;
+
+    k1 = func_00001AD0();
+    ret = func_00000C08(1, speed);
+    func_00001AFC(k1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/utility", sceUtilitySavedataUpdate);
+#endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/utility", sceUtilitySavedataGetStatus);
+s32 sceUtilitySavedataGetStatus(void)
+{
+    u32 k1;
+    s32 ret;
+
+    k1 = func_00001AD0();
+    ret = func_00000D08(1);
+    func_00001AFC(k1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -2365,7 +2521,16 @@ INCLUDE_ASM("nonmatchings/utility", sceUtilitySavedataErrUpdate);
 
 INCLUDE_ASM("nonmatchings/utility", sceUtilitySavedataErrGetStatus);
 
-INCLUDE_ASM("nonmatchings/utility", sceUtilityMsgDialogInitStart);
+s32 sceUtilityMsgDialogInitStart(void *param)
+{
+    u32 k1;
+    s32 ret;
+
+    k1 = func_00001AD0();
+    ret = func_00000458(5, param);
+    func_00001AFC(k1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -2381,7 +2546,16 @@ s32 sceUtilityMsgDialogInitStart(void *arg0) {
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/utility", sceUtilityMsgDialogShutdownStart);
+s32 sceUtilityMsgDialogShutdownStart(void)
+{
+    u32 k1;
+    s32 ret;
+
+    k1 = func_00001AD0();
+    ret = func_00000A78(5);
+    func_00001AFC(k1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -2428,10 +2602,32 @@ s32 sceUtilityMsgDialogShutdownStart(void) {
 }
 #endif
 
+#if FW_VERSION < 250
+s32 sceUtilityMsgDialogUpdate(s32 speed)
+{
+    u32 k1;
+    s32 ret;
+
+    k1 = func_00001AD0();
+    ret = func_00000C08(5, speed);
+    func_00001AFC(k1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/utility", sceUtilityMsgDialogUpdate);
+#endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/utility", sceUtilityMsgDialogGetStatus);
+s32 sceUtilityMsgDialogGetStatus(void)
+{
+    u32 k1;
+    s32 ret;
+
+    k1 = func_00001AD0();
+    ret = func_00000D08(5);
+    func_00001AFC(k1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -2459,7 +2655,16 @@ s32 sceUtilityMsgDialogAbort(void) {
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/utility", sceUtilityOskInitStart);
+s32 sceUtilityOskInitStart(void *param)
+{
+    u32 k1;
+    s32 ret;
+
+    k1 = func_00001AD0();
+    ret = func_00000458(6, param);
+    func_00001AFC(k1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -2475,7 +2680,16 @@ s32 sceUtilityOskInitStart(void *arg0) {
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/utility", sceUtilityOskShutdownStart);
+s32 sceUtilityOskShutdownStart(void)
+{
+    u32 k1;
+    s32 ret;
+
+    k1 = func_00001AD0();
+    ret = func_00000A78(6);
+    func_00001AFC(k1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -2532,10 +2746,32 @@ s32 sceUtilityOskShutdownStart(void) {
 }
 #endif
 
+#if FW_VERSION < 250
+s32 sceUtilityOskUpdate(s32 speed)
+{
+    u32 k1;
+    s32 ret;
+
+    k1 = func_00001AD0();
+    ret = func_00000C08(6, speed);
+    func_00001AFC(k1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/utility", sceUtilityOskUpdate);
+#endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/utility", sceUtilityOskGetStatus);
+s32 sceUtilityOskGetStatus(void)
+{
+    u32 k1;
+    s32 ret;
+
+    k1 = func_00001AD0();
+    ret = func_00000D08(6);
+    func_00001AFC(k1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
