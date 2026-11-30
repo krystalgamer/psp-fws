@@ -254,7 +254,50 @@ void func_00001320(void) {
 
 INCLUDE_ASM("nonmatchings/pspnet_inet", func_00001334);
 
+#if FW_VERSION < 201
+s32 func_000014DC(char **bufp, u32 *lenp)
+{
+    s32 mib[6];
+    u32 needed;
+    char *buf;
+    s32 ret = 0;
+
+retry:
+    mib[0] = 4;
+    mib[1] = 17;
+    mib[2] = 0;
+    mib[3] = 2;
+    mib[4] = 1;
+    mib[5] = 0;
+    if (sceNetInet_lib_B3FF98EB(mib, 6, NULL, &needed, NULL, 0) < 0)
+        return 0x80410208;
+    if (needed == 0) {
+        *lenp = 0;
+        return 0;
+    }
+    buf = sceNetMallocInternal(needed);
+    if (buf == NULL)
+        return 0x80410001;
+    memset(buf, 0, needed);
+    if (sceNetInet_lib_B3FF98EB(mib, 6, buf, &needed, NULL, 0) < 0) {
+        if (sceNetInetGetErrno() == 0x1C) {
+            sceNetFreeInternal(buf);
+            goto retry;
+        }
+        ret = 0x80410208;
+    } else {
+        *bufp = buf;
+        *lenp = needed;
+    }
+    if (ret < 0) {
+        if (buf != NULL)
+            sceNetFreeInternal(buf);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet", func_000014DC);
+#endif
 
 INCLUDE_ASM("nonmatchings/pspnet_inet", func_00001624);
 
