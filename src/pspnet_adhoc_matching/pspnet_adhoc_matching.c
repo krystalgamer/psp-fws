@@ -7,7 +7,35 @@
 #include "pspnet_adhoc_matching_decls.h"
 #include "pspnet_adhoc_matching_hand.h"
 
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103
+int sceNetAdhocMatchingInit(u32 poolsize)
+{
+    s32 ret;
+
+    if (D_00003400 > 0)
+        return 0x80410812;
+    ret = _sce_pspnet_pmp_lockinit();
+    if (ret >= 0) {
+        ret = _sce_pspnet_pmp_malloc_init(poolsize);
+        if (ret >= 0) {
+            ret = func_000026F8();
+            if (ret >= 0) {
+                ret = sceNetGetLocalEtherAddr(&D_00003410);
+                if (ret >= 0) {
+                    D_00003400 = 1;
+                    return 0;
+                }
+                func_00002708();
+            }
+            _sce_pspnet_pmp_malloc_term();
+        }
+        _sce_pspnet_pmp_lockterm();
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", sceNetAdhocMatchingInit);
+#endif
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", sceNetAdhocMatchingCreate);
 
@@ -63,7 +91,31 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", sceNetAdhocMatchingSelectTarge
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", sceNetAdhocMatchingCancelTarget);
 #endif
 
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103
+int sceNetAdhocMatchingSetHelloOpt(int id, int optlen, void *opt)
+{
+    s32 err, s;
+    char *c;
+
+    if (D_00003400 == 0)
+        return 0x80410813;
+    err = 0x80410807;
+    s = _sce_pspnet_pmp_lock();
+    c = _sce_pspnet_pmp_get_ctx(id);
+    if (c != NULL) {
+        err = 0x80410801;
+        if (*(s32 *)(c + 0xC) != 2) {
+            err = 0x8041080B;
+            if (*(s32 *)(c + 8) == 2)
+                err = func_0000194C(c, optlen, opt);
+        }
+    }
+    _sce_pspnet_pmp_unlock(s);
+    return err;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", sceNetAdhocMatchingSetHelloOpt);
+#endif
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", sceNetAdhocMatchingGetHelloOpt);
 
