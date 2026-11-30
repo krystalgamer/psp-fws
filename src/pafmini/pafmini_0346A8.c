@@ -5756,7 +5756,8 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZNK3paf11PhLabelText12GetTextWidthEv
 #endif
 
 #if FW_VERSION == 100
-float _ZNK3paf11PhLabelText12GetTextWidthEv(void *arg0) {
+float paf::PhLabelText::GetTextWidth() const {
+    void *arg0 = (void *) this;
     return M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1E8), void **, 0x1C), float *, 0x130);
 }
 #endif

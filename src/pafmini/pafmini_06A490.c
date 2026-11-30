@@ -1080,7 +1080,7 @@ void func_0008B2D0(s32 arg0, s32 arg1, bool*arg2) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_0008B2D0(s32 arg0, s32 arg1, bool* arg2) {
+void func_0008B2D0(s32 arg0, s32 arg1, bool*arg2) {
     ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::GetStyle((int) (arg1), *(bool *) (arg2));
 }
 #endif
@@ -1104,7 +1104,7 @@ void func_0008B308(s32 arg0, s32 arg1, float*arg2) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_0008B308(s32 arg0, s32 arg1, float* arg2) {
+void func_0008B308(s32 arg0, s32 arg1, float*arg2) {
     ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::GetStyle((int) (arg1), *(float *) (arg2));
 }
 #endif

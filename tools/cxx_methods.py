@@ -226,6 +226,20 @@ def main():
                 why["differs between versions"] = why.get("differs between versions", 0) + 1
                 continue
             plans.append((f, e, new, qual, member, fwd, in_shared, hm["name"]))
+    # a member already declared in its class with another return type (e.g. `int` vs m2c's `s32`)
+    def declared_as(qual, member):
+        nm = re.sub(r"^\s*(?:static\s+)?[\w:<>\s\*&]+?\s(\**\w+\()", r"\1", member.strip()).lstrip("*")
+        for t in list(shared_text.values()) + list(types.values()):
+            se = class_block(t, qual)
+            if se:
+                for l in t[se[0]:se[1]].split("\n"):
+                    if nm in l and l.strip() != member.strip():
+                        return True
+        return False
+    kept = [p for p in plans if not declared_as(p[3], p[4])]
+    if len(kept) != len(plans):
+        why["declared with another return type"] = len(plans) - len(kept)
+        plans = kept
     print(f"{mod}: {len(plans)} member functions to define; skipped: "
           + ", ".join(f"{k} {n}" for k, n in sorted(why.items())))
     if a.v:
@@ -280,6 +294,11 @@ def main():
             kk = declared[qual]
             s0, e0 = class_block(types[kk], qual)
             types[kk] = types[kk][:e0] + missing(types[kk], (s0, e0), ms) + types[kk][e0:]
+        elif "::" in qual and any(class_block(t, qual) for t in types.values()):
+            # a namespace class the store already defines (an earlier run's block)
+            kk = next(k for k, t in types.items() if class_block(t, qual))
+            s0, e0 = class_block(types[kk], qual)
+            types[kk] = types[kk][:e0] + missing(types[kk], (s0, e0), ms) + types[kk][e0:]
         else:
             ns, _, cn = qual.rpartition("::")
             if ns and ns not in namespaces:
@@ -292,7 +311,12 @@ def main():
         ns, _, cn = c.rpartition("::")
         gen.insert(0, f"namespace {ns} {{ class {cn}; }}\n" if ns else f"class {cn};\n")
     if gen:
-        types["0_cxx_methods"] = "#ifdef __cplusplus\n" + "".join(gen) + "#endif"
+        # keep the block of earlier runs (its classes may have got members above)
+        prev = types.get("0_cxx_methods", "")
+        if prev.rstrip().endswith("#endif"):
+            types["0_cxx_methods"] = prev[:prev.rstrip().rindex("#endif")] + "".join(gen) + "#endif"
+        else:
+            types["0_cxx_methods"] = "#ifdef __cplusplus\n" + "".join(gen) + "#endif"
     for f, e, new, *_ in plans:
         e.text = new
     for f in files:

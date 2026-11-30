@@ -112,6 +112,7 @@ public:
     int SetInterface(int, void*);
     int GetTopPage() const;
     int ForEachPage(bool (*)(paf::View*, void*, void*), void*);
+    s32 PageRoot(void*) const;
 };
 
 class SurfacePool {
