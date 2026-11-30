@@ -43,6 +43,16 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_006DD4", D_00024CE8);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_006DD4", D_00024D50);
 
+__asm__(".globl _ZTV16Class_00024D50_8\n_ZTV16Class_00024D50_8 = D_00024D50 - 8\n");
+
+__asm__(".globl _ZTV16Class_00024D50_7\n_ZTV16Class_00024D50_7 = D_00024D50 - 8\n");
+
+__asm__(".globl _ZTV16Class_00024D50_6\n_ZTV16Class_00024D50_6 = D_00024D50 - 8\n");
+
+__asm__(".globl _ZTV16Class_00024D50_5\n_ZTV16Class_00024D50_5 = D_00024D50 - 8\n");
+
+__asm__(".globl _ZTV16Class_00024D50_4\n_ZTV16Class_00024D50_4 = D_00024D50 - 8\n");
+
 __asm__(".globl _ZTV16Class_00024D50_2\n_ZTV16Class_00024D50_2 = D_00024D50 - 8\n");
 
 __asm__(".globl _ZTV14Class_00024D50\n_ZTV14Class_00024D50 = D_00024D50 - 8\n");
@@ -1854,12 +1864,6 @@ s32 func_0000998C(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 250 && FW_VERSION < 282
-void func_00011D68(M2C_UNK **arg0) {
-    *arg0 = &D_00025100;
-}
-#endif
-
 #if FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_000099AC);
 
@@ -1878,16 +1882,10 @@ s32 func_00009AEC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00009B10);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00015534);
-
-void func_00009C84(M2C_UNK **arg0) {
-    *arg0 = &D_00025100;
-}
 #endif
 
 #if FW_VERSION < 282
-void func_00009C94(M2C_UNK **arg0) {
-    *arg0 = &D_00025100;
-    operator delete((void *) (arg0));
+Class_00025100::~Class_00025100() {
 }
 
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", _ZN14Class_000119A0C2Eii);

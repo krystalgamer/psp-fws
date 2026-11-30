@@ -126,7 +126,7 @@ def groups(ver, mod):
                 "base": names.get(base[0], f"func_{base[0]:08X}") if base else None,
             })
             i += len(g)
-        elif z - a > 8 and 0 < (z2 - a2) - (z - a) <= 0x30 and calls(w1) \
+        elif z - a > 8 and 0 < (z2 - a2) - (z - a) <= 0x30 \
                 and len([c for c in calls(w2) if c in dele]) == 1 \
                 and sorted(calls(w2)) == sorted(calls(w1) + [c for c in calls(w2) if c in dele]) \
                 and vptr(w1) is not None and vptr(w1) == vptr(w2):

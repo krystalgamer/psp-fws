@@ -467,7 +467,10 @@ def main():
                         body = dtor_body(d0, g["vptr_label"], structs, k3 > 0)
                 if body is None and a.asm_dtors and flags.startswith("cc1plus") \
                         and len(where[1]) == 3 and all(es[k].kind == "asm" for k in where[1]):
-                    body = ("", g["base"], {}, None, True)  # the dtor stays asm, under its mangled names
+                    # the dtor stays asm, under its mangled names; its base dtor is the D2's last call
+                    cl0 = (g.get("calls") or [[]])[0]
+                    bnm = CG.load(v, mod)[1].get(cl0[-1]) if cl0 else None
+                    body = ("", bnm or g["base"], {}, None, True)
                 if not flags.startswith("cc1plus") or body is None:
                     if os.environ.get("CXX_DEBUG") and cs:
                         print("DBG", g["vptr_label"], cs[0].text[:240].replace("\n", " / "))
@@ -851,8 +854,9 @@ def main():
             les = ents[lf]
             pos = next((k + 1 for k, e in enumerate(les) if e.kind == "rodata" and e.name == t["label"] and n in e.vers), len(les))
             vt = vtable_name(cls)
-            les.insert(pos, FM.Entry(frozenset([n]), "alias", vt,
-                                     f'__asm__(".globl {vt}\\n{vt} = {t["label"]} - 8\\n");\n'))
+            if not any(n in e.vers and f".globl {vt}\\n" in e.text for es_ in ents.values() for e in es_):
+                les.insert(pos, FM.Entry(frozenset([n]), "alias", vt,
+                                         f'__asm__(".globl {vt}\\n{vt} = {t["label"]} - 8\\n");\n'))
             renames.setdefault(n, {}).update(dict(zip(t["names"], new)))
             for q in (ROOT / f"config/{v}/symbol_addrs.{mod}.txt", ROOT / f"config/{v}/func_starts.{mod}.txt"):
                 if q.exists() and q not in keepcfg:

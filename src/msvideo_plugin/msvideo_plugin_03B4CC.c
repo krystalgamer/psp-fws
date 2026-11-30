@@ -490,7 +490,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_000326E4);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 280
-void func_0003FC30(struct Unk_func_0003FC30_0 *arg0) {
+void func_0003FC30(Unk_func_0003FC30_0 *arg0) {
     u32 var_s1;
 
     arg0->unk0 = 8;

@@ -57,6 +57,5 @@ func_00003D98 = 0x00004160; // type:func
 func_00003DF0 = 0x000041B8; // type:func
 func_00003E50 = 0x00004218; // type:func
 func_00003EA8 = 0x00004270; // type:func
-func_00003F08 = 0x000042D0; // type:func
 func_000061D0 = 0x00007580; // type:func
 func_0000A1D0 = 0x0000A1D0; // type:func

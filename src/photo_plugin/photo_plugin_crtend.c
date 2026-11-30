@@ -19,7 +19,13 @@ INCLUDE_ASM("nonmatchings/photo_plugin_crtend", func_0002D7DC);
 INCLUDE_RODATA("nonmatchings/photo_plugin_crtend", D_000250D0);
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_crtend", D_000250E8);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+__asm__(".globl _ZTV16Class_000250E8_2\n_ZTV16Class_000250E8_2 = D_000250E8 - 8\n");
+#endif
+
+#if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/photo_plugin_crtend", D_00025100);
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_crtend", D_00025118);

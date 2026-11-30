@@ -35,9 +35,17 @@ INCLUDE_ASM("nonmatchings/premo_plugin_023E68", func_0001C138_v310);
 void func_00024200(s32 arg0) {
     func_0002259C(arg0 - 0x84);
 }
-#else
+#endif
+
+#if FW_VERSION >= 330 && FW_VERSION < 350
 void func_00024200(s32 arg0) {
     func_0002259C(arg0 - 0x7C);
+}
+#endif
+
+#if FW_VERSION < 330
+void func_00024200(s32 arg0) {
+    ((Class_0002C080 *) (arg0 - 0x7C))->Class_0002C080::~Class_0002C080();
 }
 #endif
 
@@ -45,23 +53,45 @@ void func_00024200(s32 arg0) {
 void func_0002421C(s32 arg0) {
     func_0002259C(arg0 - 0x68);
 }
-#else
+#endif
+
+#if FW_VERSION >= 330 && FW_VERSION < 350
 void func_0002421C(s32 arg0) {
     func_0002259C(arg0 - 0x64);
 }
 #endif
 
+#if FW_VERSION < 330
+void func_0002421C(s32 arg0) {
+    ((Class_0002C080 *) (arg0 - 0x64))->Class_0002C080::~Class_0002C080();
+}
+#else
 void func_00024238(s32 arg0) {
     func_0002259C(arg0 - 0x38);
 }
+#endif
+
+#if FW_VERSION < 330
+void func_00024238(s32 arg0) {
+    ((Class_0002C080 *) (arg0 - 0x38))->Class_0002C080::~Class_0002C080();
+}
+#endif
 
 #if FW_VERSION >= 350
 void func_00024254(s32 arg0) {
     func_0002263C(arg0 - 0x84);
 }
-#else
+#endif
+
+#if FW_VERSION >= 330 && FW_VERSION < 350
 void func_00024254(s32 arg0) {
     func_0002263C(arg0 - 0x7C);
+}
+#endif
+
+#if FW_VERSION < 330
+void func_00024254(s32 arg0) {
+    _ZN14Class_0002C080D0Ev(arg0 - 0x7C);
 }
 #endif
 
@@ -69,15 +99,29 @@ void func_00024254(s32 arg0) {
 void func_00024270(s32 arg0) {
     func_0002263C(arg0 - 0x68);
 }
-#else
+#endif
+
+#if FW_VERSION >= 330 && FW_VERSION < 350
 void func_00024270(s32 arg0) {
     func_0002263C(arg0 - 0x64);
 }
 #endif
 
+#if FW_VERSION < 330
+void func_00024270(s32 arg0) {
+    _ZN14Class_0002C080D0Ev(arg0 - 0x64);
+}
+#else
 void func_0002428C(s32 arg0) {
     func_0002263C(arg0 - 0x38);
 }
+#endif
+
+#if FW_VERSION < 330
+void func_0002428C(s32 arg0) {
+    _ZN14Class_0002C080D0Ev(arg0 - 0x38);
+}
+#endif
 
 void func_000242A8(s32 arg0) {
     func_000226F8(arg0 - 0x38);
