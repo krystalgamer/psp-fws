@@ -7059,7 +7059,9 @@ s32 func_00007BE8(void) {
 #if FW_VERSION >= 150 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/umdman", func_000076F8);
 
-INCLUDE_ASM("nonmatchings/umdman", func_00007894);
+s32 func_00007894(void) {
+    return __builtin_allegrex_min(sceKernelAllocateFpl(D_000188D0, &D_00018940, NULL), 0);
+}
 #endif
 
 #if FW_VERSION < 150
@@ -7095,8 +7097,18 @@ void sceUmdManSPKInitConfiguration(void) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/umdman", func_0000B128);
+#endif
 
-INCLUDE_ASM("nonmatchings/umdman", func_0000B2C4);
+#if FW_VERSION == 102
+s32 func_0000B2C4(void) {
+    return __builtin_allegrex_min(sceKernelAllocateFpl(D_00013390, &D_0000EC80, NULL), 0);
+}
+#endif
+
+#if FW_VERSION == 103
+s32 func_0000B2C4(void) {
+    return __builtin_allegrex_min(func_0000DEF8(D_00013390, &D_0000EC80, NULL), 0);
+}
 #endif
 
 #if FW_VERSION == 100
