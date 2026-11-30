@@ -2661,7 +2661,7 @@ void func_00013688(s32 arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
 }
 
-void func_00013694(void) {
+void func_00013694(s32 arg0) {
     func_000136B0();
 }
 
@@ -2741,7 +2741,7 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000256EC);
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001202C);
 
-s32 func_000120D0(void) {
+s32 func_000120D0(s32 arg0) {
     return ((s32) ((paf::PhHandler *) (((void **) ((paf::View *) (D_00031B30))->paf::View::FindWidget((char const*) (&D_00030C74)))))->paf::PhHandler::IsTimerCB(0)) & 0xFF;
 }
 #endif

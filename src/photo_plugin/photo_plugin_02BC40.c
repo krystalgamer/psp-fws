@@ -138,11 +138,11 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002CB84);
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002CC08);
 #endif
 
-void func_0002CC40(void) {
+void func_0002CC40(s32 arg0) {
     func_0002CE54();
 }
 
-void func_0002CC5C(void) {
+void func_0002CC5C(s32 arg0) {
     func_0002CE60();
 }
 
