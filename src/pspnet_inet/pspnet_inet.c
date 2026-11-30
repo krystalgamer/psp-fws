@@ -107,13 +107,57 @@ INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigFlushArp);
 
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigGetArpInfo);
 
+#if FW_VERSION < 201
+s32 sceNetConfigAddRoute(struct in_addr *dstaddr, struct in_addr *gwaddr, struct in_addr *maskaddr) {
+    struct sockaddr_in dst;
+    struct sockaddr_in gw;
+    struct sockaddr_in mask;
+
+    memset_i(&dst, 0, sizeof(dst));
+    memset_i(&gw, 0, sizeof(gw));
+    memset_i(&mask, 0, sizeof(mask));
+    dst.sin_addr.s_addr = dstaddr->s_addr;
+    gw.sin_addr.s_addr = gwaddr->s_addr;
+    mask.sin_addr.s_addr = maskaddr->s_addr;
+    mask.sin_family = AF_INET;
+    gw.sin_family = AF_INET;
+    dst.sin_family = AF_INET;
+    mask.sin_len = sizeof(mask);
+    gw.sin_len = sizeof(gw);
+    dst.sin_len = sizeof(dst);
+    return func_00001334(1, &dst, &gw, &mask, 0x803);
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigAddRoute);
+#endif
 
 #if FW_VERSION >= 152
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigAddMRoute);
 #endif
 
+#if FW_VERSION < 201
+s32 sceNetConfigDelRoute(struct in_addr *dstaddr, struct in_addr *gwaddr, struct in_addr *maskaddr) {
+    struct sockaddr_in dst;
+    struct sockaddr_in gw;
+    struct sockaddr_in mask;
+
+    memset_i(&dst, 0, sizeof(dst));
+    memset_i(&gw, 0, sizeof(gw));
+    memset_i(&mask, 0, sizeof(mask));
+    dst.sin_addr.s_addr = dstaddr->s_addr;
+    gw.sin_addr.s_addr = gwaddr->s_addr;
+    mask.sin_addr.s_addr = maskaddr->s_addr;
+    mask.sin_family = AF_INET;
+    gw.sin_family = AF_INET;
+    dst.sin_family = AF_INET;
+    mask.sin_len = sizeof(mask);
+    gw.sin_len = sizeof(gw);
+    dst.sin_len = sizeof(dst);
+    return func_00001334(2, &dst, &gw, &mask, 0x802);
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigDelRoute);
+#endif
 
 #if FW_VERSION >= 152
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigDelMRoute);
