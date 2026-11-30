@@ -161,11 +161,60 @@ INCLUDE_ASM("nonmatchings/msstor_0001BC", func_00000D20);
 
 INCLUDE_ASM("nonmatchings/msstor_0001BC", func_00000DD4);
 
-INCLUDE_ASM("nonmatchings/msstor_0001BC", func_00000F0C);
+s32 func_00000F0C(SceMSstorDev *dev) {
+    u8 *buf = (u8 *)dev + 0x4660;
+    u8 *ref = (u8 *)dev + D_000098B8;
+    s32 ret;
 
-INCLUDE_ASM("nonmatchings/msstor_0001BC", func_00000FD0);
+    ret = func_00007B38(dev, dev->partStart, 1, buf);
+    if (ret != 0)
+        return ret;
+    if (buf[0] != 0xEB && buf[0] != 0xE9)
+        return -14;
+    if (buf[0x1FE] != 0x55 || buf[0x1FF] != 0xAA)
+        return -14;
+    dev->unk4E64 |= 2;
+    if (memcmp((u8 *)dev + 0x466B, ref + 0x426B, 0x19) == 0)
+        dev->unk4E64 |= 8;
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/msstor_0001BC", func_000010B0);
+s32 func_00000FD0(SceMSstorDev *dev) {
+    u8 *buf = (u8 *)dev + 0x4660;
+    u8 *ref = (u8 *)dev + D_000098CC;
+    s32 ret;
+
+    ret = func_00007B38(dev, dev->partStart, 1, buf);
+    if (ret != 0)
+        return ret;
+    if (buf[0] != 0xEB && buf[0] != 0xE9)
+        return -14;
+    if (buf[0x1FE] != 0x55 || buf[0x1FF] != 0xAA)
+        return -14;
+    dev->unk4E64 |= 2;
+    if (memcmp((u8 *)dev + 0x466B, ref + 0x426B, 0x1D) == 0 && memcmp((u8 *)dev + 0x468C, ref + 0x428C, 8) == 0)
+        dev->unk4E64 |= 8;
+    return 0;
+}
+
+s32 func_000010B0(SceMSstorDev *dev) {
+    s32 ret;
+
+    dev->partStart = 0;
+    dev->unk4E64 = 0;
+    if (D_0000988C[0].enabled == 0 || func_00000D20(dev) != 0)
+        return -1;
+    if (D_0000988C[1].enabled == 0)
+        return -1;
+    ret = func_00000DD4(dev);
+    if (ret != 0)
+        return ret;
+    if (D_0000988C[2].enabled != 0)
+        return func_00000F0C(dev);
+    if (D_0000988C[3].enabled != 0)
+        return func_00000FD0(dev);
+    return -1;
+}
 
 INCLUDE_ASM("nonmatchings/msstor_0001BC", func_00001160);
 
