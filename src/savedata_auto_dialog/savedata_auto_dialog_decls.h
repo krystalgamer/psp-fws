@@ -16,6 +16,7 @@ namespace paf {
 class PhHandler {
 public:
     int KillTimerCB(int);
+    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
 };
 }
 namespace vsh {
@@ -39,6 +40,22 @@ namespace vsh {
     RetByValue SetButtonNavigationString_Option(wchar_t const*);
 }
 }
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_0001F5F8_2 is data (vptr = label - 8 + 8) */
+class Class_0001F5F8_2 {
+public:
+    virtual ~Class_0001F5F8_2();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_0001F988_2 is data (vptr = label - 8 + 8) */
+class Class_0001F988_2 {
+public:
+    virtual ~Class_0001F988_2();
+};
 #endif
 
 #ifdef __cplusplus
@@ -104,7 +121,15 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* dtor still asm/m2c (not trivial) */
+/* vtable _ZTV14Class_0001FFD8 is data (vptr = label - 8 + 8) */
+class Class_0001FFD8 {
+public:
+    virtual ~Class_0001FFD8();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00020010 is data (vptr = label - 8 + 8) */
 class Class_00020010 {
 public:
     virtual ~Class_00020010();
@@ -274,13 +299,16 @@ typedef float f32;
 
 #ifndef __cplusplus
 typedef struct Class_0001F5F8 Class_0001F5F8;
+typedef struct Class_0001F5F8_2 Class_0001F5F8_2;
 typedef struct Class_0001F790 Class_0001F790;
 typedef struct Class_0001F988 Class_0001F988;
+typedef struct Class_0001F988_2 Class_0001F988_2;
 typedef struct Class_0001FE08 Class_0001FE08;
 typedef struct Class_0001FE30 Class_0001FE30;
 typedef struct Class_0001FE90 Class_0001FE90;
 typedef struct Class_0001FEA0 Class_0001FEA0;
 typedef struct Class_0001FFC8 Class_0001FFC8;
+typedef struct Class_0001FFD8 Class_0001FFD8;
 typedef struct Class_00020010 Class_00020010;
 typedef struct Class_000201C8 Class_000201C8;
 typedef struct Class_000201C8_2 Class_000201C8_2;
@@ -289,10 +317,16 @@ typedef struct PhHandler PhHandler;
 struct Class_0001F5F8 {
     void *vptr;
 };
+struct Class_0001F5F8_2 {
+    void *vptr;
+};
 struct Class_0001F790 {
     void *vptr;
 };
 struct Class_0001F988 {
+    void *vptr;
+};
+struct Class_0001F988_2 {
     void *vptr;
 };
 struct Class_0001FE08 {
@@ -308,6 +342,9 @@ struct Class_0001FEA0 {
     void *vptr;
 };
 struct Class_0001FFC8 {
+    void *vptr;
+};
+struct Class_0001FFD8 {
     void *vptr;
 };
 struct Class_00020010 {
@@ -505,20 +542,23 @@ s32 _ZN14Class_0001FFC8C2Ei(s32 arg0, s32 arg1);
 void _ZN14Class_0001FFC8D0Ev(s32 **arg0);
 void _ZN14Class_0001FFC8D1Ev(M2C_UNK **arg0);
 s32 _ZN14Class_0001FFC8D2Ev(void);
+void _ZN14Class_0001FFD8D0Ev(M2C_UNK **arg0);
+void _ZN14Class_0001FFD8D1Ev(M2C_UNK **arg0);
+void _ZN14Class_0001FFD8D2Ev(M2C_UNK **arg0);
 void _ZN14Class_00020010D0Ev(s32 **arg0);
 void _ZN14Class_00020010D1Ev(M2C_UNK **arg0);
 s32 _ZN14Class_00020010D2Ev(s32 arg0);
 void _ZN14Class_000201C8D0Ev(s32 **arg0);
 void _ZN14Class_000201C8D1Ev(M2C_UNK **arg0);
 void _ZN14Class_000201C8D2Ev(M2C_UNK **arg0);
+void _ZN16Class_0001F5F8_2D0Ev(M2C_UNK **arg0);
+void _ZN16Class_0001F5F8_2D1Ev(M2C_UNK **arg0);
+void _ZN16Class_0001F988_2D0Ev(s32 **arg0);
+void _ZN16Class_0001F988_2D1Ev(M2C_UNK **arg0);
 void _ZN16Class_000201C8_2D0Ev(s32 **arg0);
 void _ZN16Class_000201C8_2D1Ev(s32 **arg0);
 void _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_(s32 *arg0, s32 arg1);
-#if FW_VERSION == 100
-s32 _ZN3paf6Module12SetInterfaceEiPv(s32, s32, s32);
-#endif
 s32 _ZN3paf8PhWidget11SetIntervalEifPFvPS0_PNS_7PhTimerEiPvES4_(f32, s32, M2C_UNK, M2C_UNK *, s32);
-M2C_UNK _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(M2C_UNK, s32, M2C_UNK *, void *);
 M2C_UNK _ZNK3paf4View10GetTextureEPKc(s32 *, s32, M2C_UNK *);
 s32 _ZNK3paf4View8PageRootEPKc(s32, s32 *);
 M2C_UNK _ZdaPv(s32);

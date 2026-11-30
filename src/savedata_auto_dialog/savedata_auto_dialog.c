@@ -999,15 +999,8 @@ void func_000005CC(M2C_UNK **arg0) {
     func_0000E6EC((s32) arg0);
 }
 
-void func_000005F4(M2C_UNK **arg0) {
-    *arg0 = &D_0001F5F8;
-    func_0000E6EC((s32) arg0);
-}
-
-void func_0000061C(M2C_UNK **arg0) {
-    *arg0 = &D_0001F5F8;
-    func_0000E6EC((s32) arg0);
-    operator delete((void *) (arg0));
+Class_0001F5F8_2::~Class_0001F5F8_2() {
+    func_0000E6EC((s32) this);
 }
 #endif
 
@@ -1260,6 +1253,10 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000019A4);
 
 #if FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001F5F8);
+#endif
+
+#if FW_VERSION == 100
+__asm__(".globl _ZTV16Class_0001F5F8_2\n_ZTV16Class_0001F5F8_2 = D_0001F5F8 - 8\n");
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -1708,7 +1705,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000276C);
 
 #if FW_VERSION == 100
 void func_0000276C(s32 arg0) {
-    _ZN3paf6Module12SetInterfaceEiPv(arg0, 1, (s32) &D_00020930);
+    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_00020930));
 }
 #endif
 
@@ -1881,15 +1878,8 @@ void func_00003C80(M2C_UNK **arg0) {
     func_0000A1DC((s32) arg0);
 }
 
-void func_00003CA8(M2C_UNK **arg0) {
-    *arg0 = &D_0001F988;
-    func_0000A1DC((s32) arg0);
-}
-
-void func_00003CD0(s32 **arg0) {
-    *arg0 = &D_0001F988;
-    func_0000A1DC((s32) arg0);
-    operator delete((void *) (arg0));
+Class_0001F988_2::~Class_0001F988_2() {
+    func_0000A1DC((s32) this);
 }
 #endif
 
@@ -1975,6 +1965,10 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00004AF4);
 
 #if FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001F988);
+#endif
+
+#if FW_VERSION == 100
+__asm__(".globl _ZTV16Class_0001F988_2\n_ZTV16Class_0001F988_2 = D_0001F988 - 8\n");
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -3567,7 +3561,19 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000C378);
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000C3DC);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000C41C);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+Class_0001FFD8::~Class_0001FFD8() {
+    void *temp_s0;
+
+    temp_s0 = ((char *)this + 4);
+    func_0000E2CC(temp_s0);
+    func_0000E264(temp_s0);
+}
+#endif
+
+#if FW_VERSION == 100
 void func_0000C45C(M2C_UNK **arg0) {
     void *temp_s0;
 
@@ -3593,9 +3599,11 @@ void func_0000C4D4(M2C_UNK **arg0) {
     temp_s1 = ((char *)arg0 + 4);
     func_0000E2CC(temp_s1);
     func_0000E264(temp_s1);
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
+#endif
 
+#if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000C524);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000C5D0);
@@ -4037,10 +4045,9 @@ s32 func_0000E6EC(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-s32 _ZN14Class_00020010D2Ev(s32 arg0) {
-    (*(void **)(arg0)) = &D_00020010;
-    func_0000E834((void *) arg0);
-    return func_0000053C(arg0 + 4);
+Class_00020010::~Class_00020010() {
+    func_0000E834(this);
+    func_0000053C((s32) ((u8 *) (u8 *) this + 4));
 }
 #endif
 
@@ -4050,27 +4057,8 @@ void func_0000E728(M2C_UNK **arg0) {
     func_0000E834(arg0);
     func_0000053C((s32) ((u8 *) arg0 + 4));
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-void _ZN14Class_00020010D1Ev(M2C_UNK **arg0) {
-    *arg0 = &D_00020010;
-    func_0000E834(arg0);
-    func_0000053C((s32) ((u8 *) arg0 + 4));
-}
-#endif
-
-#if FW_VERSION == 100
 void func_0000E764(s32 **arg0) {
-    *arg0 = &D_00020010;
-    func_0000E834(arg0);
-    func_0000053C((s32) ((u8 *) arg0 + 4));
-    operator delete((void *) (arg0));
-}
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-void _ZN14Class_00020010D0Ev(s32 **arg0) {
     *arg0 = &D_00020010;
     func_0000E834(arg0);
     func_0000053C((s32) ((u8 *) arg0 + 4));
@@ -4162,7 +4150,13 @@ __asm__(".globl _ZTV14Class_0001FFC8\n_ZTV14Class_0001FFC8 = D_0001FFC8 - 8\n");
 
 #if FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001FFD8);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+__asm__(".globl _ZTV14Class_0001FFD8\n_ZTV14Class_0001FFD8 = D_0001FFD8 - 8\n");
+#endif
+
+#if FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001FFE0);
 #endif
 
@@ -4258,7 +4252,13 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000ED5C);
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000EDE8);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_00020010);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+__asm__(".globl _ZTV14Class_00020010\n_ZTV14Class_00020010 = D_00020010 - 8\n");
+#endif
+
+#if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000EE7C);
 
 void func_0000EF10(void *arg0, s32 arg1) {
@@ -4591,7 +4591,7 @@ void func_00010930(void *arg0, M2C_UNK arg1) {
     } else {
         func_0000AD20(M2C_FIELD(arg0, s32 *, 0x18), arg1);
     }
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg1, 0x2000B, &func_000109B4, arg0);
+    ((paf::PhHandler *) (arg1))->paf::PhHandler::SetCallBack(0x2000B, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_000109B4), (void*) (arg0));
 }
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000109B4);
