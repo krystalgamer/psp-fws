@@ -7,6 +7,14 @@
 #include "k1.h"
 #include "hpremote_decls.h"
 
+/* gp switch whose callee loads must stay after it (memory clobber) */
+static inline u32 hprmSetGpMem(u32 gp) {
+    u32 old;
+    asm volatile("move %0, $gp" : "=r"(old));
+    asm volatile("move $gp, %0" : : "r"(gp) : "memory");
+    return old;
+}
+
 #if FW_VERSION >= 350
 INCLUDE_RODATA("nonmatchings/hpremote", D_00002104);
 
@@ -86,9 +94,53 @@ void func_000001B8(void) {
 INCLUDE_ASM("nonmatchings/hpremote", func_00000368);
 
 INCLUDE_ASM("nonmatchings/hpremote", func_000003D4);
-#else
-INCLUDE_ASM("nonmatchings/hpremote", func_000001FC);
+#endif
 
+#if FW_VERSION < 310
+void func_000001FC(s32 connected) {
+    D_00002080.unk1A6 = connected;
+    if (connected != 0) {
+        sceKernelSetEventFlag(D_00002080.evf, 1);
+        sceKernelClearEventFlag(D_00002080.evf, ~2);
+        D_00002080.connect[1] = -1;
+        D_00002080.connect[0] = 1;
+        D_00002080.connect[2] = -1;
+    } else {
+        sceKernelSetEventFlag(D_00002080.evf, 2);
+        sceKernelClearEventFlag(D_00002080.evf, ~1);
+        D_00002080.connect[0] = 0;
+        D_00002080.connect[1] = 0;
+        D_00002080.connect[2] = 0;
+    }
+    D_00002080.connectPending = 1;
+}
+#endif
+
+#if FW_VERSION >= 310 && FW_VERSION < 350
+INCLUDE_ASM("nonmatchings/hpremote", func_000001FC);
+#endif
+
+#if FW_VERSION < 310
+s32 func_00000290(void) {
+    struct D_00002080_s *p;
+    u32 oldGp;
+
+    func_0000030C();
+    p = &D_00002080;
+    if (p->connectPending != 0) {
+        p->connectPending = 0;
+        if (p->connectFunc != NULL) {
+            oldGp = hprmSetGpMem(p->connectGp);
+            ((void (*)(s32, s32, s32, void *))p->connectFunc)(p->connect[0], p->connect[1], p->connect[2], p->connectArg);
+            pspSetGp(oldGp);
+        }
+        func_00000B40();
+    }
+    return -1;
+}
+#endif
+
+#if FW_VERSION >= 310 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/hpremote", func_00000290);
 #endif
 
