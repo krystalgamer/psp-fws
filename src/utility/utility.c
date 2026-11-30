@@ -3585,7 +3585,25 @@ s32 func_00002558(void)
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/utility", func_00002584);
 
-INCLUDE_ASM("nonmatchings/utility", func_0000277C);
+s32 func_0000277C(s32 hd, const char *name, s32 *out)
+{
+    s32 ret;
+    u32 keyhd;
+    s32 type;
+    s32 size;
+
+    ret = sceRegGetKeyInfo(hd, name, &keyhd, &type, &size);
+    if (ret != 0)
+        return ret;
+    if (type != 2)
+        return 0x80110101;
+    if (size != 4)
+        return 0x80110102;
+    ret = sceRegGetKeyValue(hd, keyhd, out, 4);
+    if (ret != 0)
+        return ret;
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 250
@@ -4435,7 +4453,32 @@ out:
 
 INCLUDE_ASM("nonmatchings/utility", func_00003794);
 
-INCLUDE_ASM("nonmatchings/utility", func_00003D1C);
+s32 func_00003D1C(s32 id)
+{
+    s32 hd;
+    s32 opened = 0;
+    s32 ret = 0;
+
+    ret = func_00003ED0(id);
+    if (ret < 0)
+        return ret;
+    if (ret > 0)
+        return 0x80110681;
+    ret = func_00003288(id, &hd, 1);
+    if (ret < 0)
+        goto out;
+    opened = 1;
+    ret = func_00003794(hd);
+    if (ret < 0) {
+        func_00003320(hd);
+        opened = 0;
+        func_0000370C(id);
+    }
+out:
+    if (opened > 0)
+        func_00003320(hd);
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 201
