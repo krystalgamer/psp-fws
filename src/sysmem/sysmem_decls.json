@@ -351,6 +351,7 @@
   "D_0000FC40": "extern s32 D_0000FC40;",
   "D_0000FC44": "extern s32 D_0000FC44;",
   "D_0000FC48": "extern s32 D_0000FC48;",
+  "D_0000FC50": "extern u32 D_0000FC50[11];",
   "D_0000FC54": "extern s32 D_0000FC54;",
   "D_0000FC58": "extern s32 D_0000FC58;",
   "D_0000FC90": "extern s32 D_0000FC90;",

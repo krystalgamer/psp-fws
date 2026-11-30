@@ -270,6 +270,7 @@ extern s32 D_0000FC3C;
 extern s32 D_0000FC40;
 extern s32 D_0000FC44;
 extern s32 D_0000FC48;
+extern u32 D_0000FC50[11];
 extern s32 D_0000FC54;
 extern s32 D_0000FC58;
 extern s32 D_0000FC90;
