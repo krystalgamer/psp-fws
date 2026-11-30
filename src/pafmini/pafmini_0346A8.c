@@ -1597,7 +1597,14 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003E6FC);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00041728);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004175C);
+#else
+void func_0004175C(void *arg0, float fparg0) {
+    M2C_FIELD(arg0, float *, 0x10) = fparg0;
+    func_00059A5C((s32) arg0);
+}
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004177C);
@@ -2358,7 +2365,14 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf10MessageBox8SetColorEffff);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004722C);
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", scePaf_09AC6844);
+#else
+void scePaf_09AC6844(void *arg0, float fparg0) {
+    M2C_FIELD(arg0, float *, 0xE8) = fparg0;
+    func_0004540C((s32) arg0);
+}
+#endif
 
 void func_00047288(struct Unk_func_00047288_0 *arg0, s32 arg1) {
     arg0->unkE4 = arg1;
@@ -2755,7 +2769,29 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004B43C);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf7PhSText15SetColumnOffsetEf);
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004B508);
+#else
+s32 func_0004B508(void *arg0, u32 arg1) {
+    s32 var_a2;
+
+    var_a2 = -1;
+    if ((u32) M2C_FIELD(arg0, u32 *, 0x38) >= arg1) {
+        if (M2C_FIELD(arg0, u32 *, 0x158) != arg1) {
+            goto block_3;
+        }
+        if (M2C_FIELD(arg0, s32 *, 0x184) & 0x20) {
+block_3:
+            M2C_FIELD(arg0, u32 *, 0x158) = arg1;
+            M2C_FIELD(arg0, s32 *, 0x184) = (s32) (M2C_FIELD(arg0, s32 *, 0x184) & ~0x20);
+            func_0004C5FC((s32) arg0);
+        }
+        D_0010FA54 = 0;
+        var_a2 = 0;
+    }
+    return var_a2;
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004B570);
 
@@ -3574,9 +3610,21 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000515A4);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000515B0);
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000515BC);
+#else
+void func_000515BC(float fparg0) {
+    D_000E121C = fparg0;
+}
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000515C8);
+#else
+float func_000515C8(void) {
+    return D_000E121C;
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000515D4);
 
@@ -4262,9 +4310,28 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00056C30);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00056C88);
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhCamera16SetVirtualScreenEfff);
+#else
+void _ZN3paf8PhCamera16SetVirtualScreenEfff(void *arg0, float fparg0, float fparg1, float fparg2) {
+    M2C_FIELD(arg0, float *, 0x330) = fparg0;
+    M2C_FIELD(arg0, float *, 0x334) = fparg1;
+    if (fparg2 > 0.0f) {
+        M2C_FIELD(arg0, float *, 0x338) = fparg2;
+    }
+    func_00056EE8((s32) arg0);
+}
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00056D1C);
+#else
+void func_00056D1C(void *arg0, float *arg1, float *arg2, float *arg3) {
+    *arg1 = M2C_FIELD(arg0, float *, 0x330);
+    *arg2 = M2C_FIELD(arg0, float *, 0x334);
+    *arg3 = M2C_FIELD(arg0, float *, 0x338);
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00056D38);
 
@@ -5494,14 +5561,30 @@ void paf::PhLabelText::ReleaseSurface() {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005D2D8);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0007682C);
+#endif
 
+#if FW_VERSION == 100
+float func_0007682C(void *arg0) {
+    return M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1E8), void **, 0x1C), float *, 0x154);
+}
+#endif
+
+#if FW_VERSION < 282
 void _ZN3paf11PhLabelText15SetColumnOffsetEf(struct Unk_scePaf_BFFAEE83_0 *arg0) {
     _ZN3paf7PhSText15SetColumnOffsetEf(M2C_FIELD(arg0->unk1E8, s32 *, 0x1C));
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZNK3paf11PhLabelText12GetTextWidthEv);
+#endif
+
+#if FW_VERSION == 100
+float _ZNK3paf11PhLabelText12GetTextWidthEv(void *arg0) {
+    return M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1E8), void **, 0x1C), float *, 0x130);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -5740,8 +5823,22 @@ s32 func_00077A00(void *arg0, s32 arg1, s32 *arg2) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005D9E4);
 #endif
 
-#if FW_VERSION != 250
+#if (FW_VERSION >= 150 && FW_VERSION < 250) || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005DA30);
+#endif
+
+#if FW_VERSION == 100
+s32 func_0005DA30(void *arg0, s32 arg1, float *arg2) {
+    s32 var_a5;
+
+    var_a5 = 0;
+    if (arg1 != 0x30) {
+        var_a5 = _ZN3paf8PhWidget8GetStyleEiRf(arg0, arg1, arg2);
+    } else {
+        *arg2 = M2C_FIELD(arg0, float *, 0x334);
+    }
+    return var_a5;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282

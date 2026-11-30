@@ -1181,7 +1181,9 @@ INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000D213C);
 
 INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000D2158);
 
-#if FW_VERSION >= 151
+#if FW_VERSION < 151
+INCLUDE_ASM("nonmatchings/pafmini_0196D0", png_set_sig_bytes);
+#else
 void png_set_sig_bytes(struct Unk_scePaf_1A1F232F_0 *arg0, s32 arg1) {
     if (arg1 < 9) {
 
@@ -1190,8 +1192,6 @@ void png_set_sig_bytes(struct Unk_scePaf_1A1F232F_0 *arg0, s32 arg1) {
     }
     arg0->unk4EC = __builtin_allegrex_max(arg1, 0);
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_0196D0", png_set_sig_bytes);
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 282
