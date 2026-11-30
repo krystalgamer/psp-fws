@@ -13,7 +13,12 @@ INCLUDE_ASM("nonmatchings/paf_gmo_base", func_0015A1C8);
 
 INCLUDE_ASM("nonmatchings/paf_gmo_base", func_0015A1E8);
 
-INCLUDE_ASM("nonmatchings/paf_gmo_base", func_0015A210);
+void func_0015A210(struct Unk_func_0015A210_0 *arg0) {
+    if (arg0 != NULL) {
+        arg0->unk4 = 0;
+        arg0->unk0 = 0;
+    }
+}
 
 void func_0015A228(s32 arg0) {
     func_0015A26C(arg0, 0);

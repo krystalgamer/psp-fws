@@ -8,6 +8,7 @@
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "usbstor_decls.h"
+#include "usbstor_hand.h"
 
 INCLUDE_ASM("nonmatchings/usbstor", func_00000000);
 
@@ -115,7 +116,24 @@ INCLUDE_ASM("nonmatchings/usbstor", sceUsbstor_internal_2CAFEFF1);
 
 INCLUDE_ASM("nonmatchings/usbstor", sceUsbstorGetString);
 
+#if FW_VERSION < 282
+s32 sceUsbstorGetStatus(void)
+{
+    s32 ret = 0;
+    s32 i;
+    u32 oldK1 = shiftK1();
+    UsbstorCtx *c = (UsbstorCtx *)&D_000029F0;
+    for (i = 0; i < c->nluns; i++) {
+        u8 s = c->luns[i]->status;
+        if (s != 0)
+            ret |= s;
+    }
+    setK1(oldK1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstor", sceUsbstorGetStatus);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/usbstor", func_000008FC);
@@ -311,7 +329,22 @@ INCLUDE_ASM("nonmatchings/usbstor", func_00001908);
 INCLUDE_ASM("nonmatchings/usbstor", func_00001A0C);
 #endif
 
+#if FW_VERSION <= 152
+void func_00001B0C(void)
+{
+    s32 i;
+
+    for (i = 0; i < ((UsbstorCtx *)&D_000029F0)->nluns; i++) {
+        UsbstorLun *l = ((UsbstorCtx *)&D_000029F0)->luns[i];
+        if (l->cb != NULL)
+            l->cb(2, ((UsbstorCtx *)&D_000029F0)->cbarg);
+    }
+    ((UsbstorCtx *)&D_000029F0)->flags &= ~1;
+    sceKernelSetEventFlag(((UsbstorCtx *)&D_000029F0)->evf, 2);
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstor", func_00001B0C);
+#endif
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/usbstor", func_00001BB0);

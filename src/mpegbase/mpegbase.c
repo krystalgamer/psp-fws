@@ -5,6 +5,7 @@
 #include "common.h"
 #include "k1.h"
 #include "mpegbase_decls.h"
+#include "mpegbase_tony.h"
 
 #if FW_VERSION == 260
 INCLUDE_RODATA("nonmatchings/mpegbase", D_0000195C);
@@ -57,14 +58,172 @@ s32 module_stop(void) {
 #endif
 
 #if FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/mpegbase", sceMpegbase_driver_AC9E717E);
+#if FW_VERSION <= 152
+int sceMpegbase_driver_AC9E717E(int arg0, CscParam *param)
+{
+	register unsigned int k1 asm("$27");
+	unsigned int oldk1;
+	int ret;
 
-INCLUDE_ASM("nonmatchings/mpegbase", sceMpegBaseCscInit);
+	K1_SAVE(oldk1);
+	ret = sceKernelWaitSema(D_00002080.sema, 1, 0);
+	if (ret < 0) {
+		K1_RESTORE(oldk1);
+		return ret;
+	}
+	if ((k1 & 0x18) && (int)((unsigned int)param | ((unsigned int)param + sizeof(CscParam))) < 0) {
+		ret = 0x80000023;
+	} else {
+		*(CscParam *)D_00002080.coef = *param;
+		ret = sceDmacplusAvcSetDestConf(0, arg0, &D_00002080);
+		D_00002080.unk18 = arg0;
+		D_00002080.unk1C = 0;
+	}
+	sceKernelSignalSema(D_00002080.sema, 1);
+	K1_RESTORE(oldk1);
+	return ret;
+}
+#else
+INCLUDE_ASM("nonmatchings/mpegbase", sceMpegbase_driver_AC9E717E);
 #endif
 
-INCLUDE_ASM("nonmatchings/mpegbase", sceMpegBaseCscAvc);
+#if FW_VERSION <= 152
+static inline int cscSetParam(int arg0)
+{
+	int ret = sceDmacplusAvcSetDestConf(0, arg0, &D_00002080);
+	D_00002080.unk18 = arg0;
+	D_00002080.unk1C = 0;
+	return ret;
+}
+int sceMpegBaseCscInit(int arg0)
+{
+	unsigned int oldk1;
+	int ret;
 
+	K1_SAVE(oldk1);
+	ret = sceKernelWaitSema(D_00002080.sema, 1, 0);
+	if (ret < 0) {
+		K1_RESTORE(oldk1);
+		return ret;
+	}
+	{
+		D_00002080.coef[0] = 0x95;
+		D_00002080.coef[1] = 0x0;
+		D_00002080.coef[2] = 0xCC;
+		D_00002080.coef[3] = 0x95;
+		D_00002080.coef[4] = 0x3CE;
+		D_00002080.coef[5] = 0x398;
+		D_00002080.coef[6] = 0x95;
+		D_00002080.coef[7] = 0x102;
+		D_00002080.coef[8] = 0x0;
+		D_00002080.coef[9] = 0x10;
+		D_00002080.coef[10] = 0x1;
+		ret = cscSetParam(arg0);
+		sceKernelSignalSema(D_00002080.sema, 1);
+	}
+	K1_RESTORE(oldk1);
+	return ret;
+}
+#else
+INCLUDE_ASM("nonmatchings/mpegbase", sceMpegBaseCscInit);
+#endif
+#endif
+
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103
+int sceMpegBaseCscAvc(unsigned int dst, unsigned int dst2, int width, CscAvcParam *p)
+{
+	register unsigned int k1 asm("$27");
+	unsigned int oldk1;
+	int ret;
+	unsigned int sz1, sz2, size;
+
+	K1_SAVE(oldk1);
+	ret = sceKernelWaitSema(D_00002080.sema, 1, 0);
+	if (ret < 0) {
+		K1_RESTORE(oldk1);
+		return ret;
+	}
+	sz1 = (unsigned int)(p->width * p->height) / 4;
+	sz2 = (unsigned int)(p->width * p->height) / 8;
+	size = width ? width : D_00002080.unk18;
+	size = size * p->height * 4;
+	if (staBufBad((unsigned int)p, sizeof(CscAvcParam))
+	    || dynBufBad(p->buf[0], sz1)
+	    || dynBufBad(p->buf[2], sz1)
+	    || dynBufBad(p->buf[4], sz2)
+	    || dynBufBad(p->buf[6], sz2)
+	    || dynBufBad(p->buf[1], sz1)
+	    || dynBufBad(p->buf[3], sz1)
+	    || dynBufBad(p->buf[5], sz2)
+	    || dynBufBad(p->buf[7], sz2)
+	    || dynBufBad(dst, size)
+	    || (dst2 != 0 && K1_USER() && !dynBufOk(dst2, size))) {
+		ret = 0x80000023;
+	} else {
+		if (width != 0) {
+			ret = sceDmacplusAvcSetDestConf(D_00002080.unk1C, width, &D_00002080);
+			if (ret != 0)
+				goto end;
+		}
+		ret = sceDmacplusAvcDoAVCdec((void *)dst, (void *)dst2, p);
+		if (ret == 0)
+			ret = sceDmacplusAvcSync(0, 0);
+	}
+end:
+	sceKernelSignalSema(D_00002080.sema, 1);
+	K1_RESTORE(oldk1);
+	return ret;
+}
+#else
+INCLUDE_ASM("nonmatchings/mpegbase", sceMpegBaseCscAvc);
+#endif
+
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103
+int sceMpegBaseCscVme(unsigned int dst, unsigned int dst2, int width, CscVmeParam *p)
+{
+	register unsigned int k1 asm("$27");
+	unsigned int oldk1;
+	int ret;
+	unsigned int sz1, sz2, size;
+
+	K1_SAVE(oldk1);
+	ret = sceKernelWaitSema(D_00002080.sema, 1, 0);
+	if (ret < 0) {
+		K1_RESTORE(oldk1);
+		return ret;
+	}
+	sz1 = (unsigned int)(p->width * p->height) / 2;
+	sz2 = (unsigned int)(p->width * p->height) / 8;
+	size = width ? width : D_00002080.unk18;
+	size = size * p->height * 4;
+	if (staBufBad((unsigned int)p, sizeof(CscVmeParam))
+	    || dynBufBad(p->buf[0], sz1)
+	    || dynBufBad(p->buf[1], sz1)
+	    || dynBufBad(p->buf[2], sz2)
+	    || dynBufBad(p->buf[3], sz2)
+	    || dynBufBad(p->buf[4], sz2)
+	    || dynBufBad(p->buf[5], sz2)
+	    || dynBufBad(dst, size)
+	    || (dst2 != 0 && K1_USER() && !dynBufOk(dst2, size))) {
+		ret = 0x80000023;
+	} else {
+		if (width != 0) {
+			ret = sceDmacplusAvcSetDestConf(D_00002080.unk1C, width, &D_00002080);
+			if (ret != 0)
+				goto end;
+		}
+		ret = sceDmacplusAvcDoVME((void *)dst, (void *)dst2, p);
+		if (ret == 0)
+			ret = sceDmacplusAvcSync(0, 0);
+	}
+end:
+	sceKernelSignalSema(D_00002080.sema, 1);
+	K1_RESTORE(oldk1);
+	return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/mpegbase", sceMpegBaseCscVme);
+#endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/mpegbase", sceMpegBaseCscAvcRange);
@@ -247,5 +406,36 @@ void func_00001C48(void) {
     sceKernelPollSema(D_00002740, 1);
 }
 
+#if FW_VERSION <= 152
+int func_00001C6C(unsigned int dst, unsigned int src, unsigned int size)
+{
+	int ret = 0;
+	int buf[4];
+	unsigned int d, s;
+
+	if (size == 0)
+		return 0;
+	s = src;
+	d = dst;
+	while (size != 0) {
+		if (size > 0xFFF0) {
+			ret = sceDmacplusMe2ScNormal16((void *)d, (void *)s, 0xFFF);
+			size -= 0xFFF0;
+			s += 0xFFF0;
+			d += 0xFFF0;
+		} else {
+			ret = sceDmacplusMe2ScNormal16((void *)d, (void *)s, size >> 4);
+			size = 0;
+		}
+		if (ret != 0)
+			break;
+		ret = sceDmacplusMe2ScSync(0, buf);
+		if (ret != 0)
+			break;
+	}
+	return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/mpegbase", func_00001C6C);
+#endif
 #endif

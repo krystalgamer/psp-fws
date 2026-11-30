@@ -323,9 +323,26 @@ s32 sceSTimerSetTMCY(s32 timerId, u32 cycle) {
 INCLUDE_ASM("nonmatchings/systimer", sceSTimerSetTMCY);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/systimer", func_00000878);
+#if FW_VERSION == 150
+s32 func_00000878(void) {
+    s32 i;
 
+    for (i = 0; i < 4; i++) {
+        SceHwTimer *reg = g_timerCB.SYSTMR[i].regadr;
+        STimerRegSave[i].Control = reg->timerData;
+        STimerRegSave[i].N = reg->prsclNumerator;
+        STimerRegSave[i].M = reg->prsclDenominator;
+        sceKernelDisableIntr(g_timerCB.SYSTMR[i].intrcode);
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/systimer", func_00000878);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/systimer", func_000008F0);
 #endif
 

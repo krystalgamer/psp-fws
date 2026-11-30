@@ -4,6 +4,7 @@
 #include "common.h"
 #include "k1.h"
 #include "msaudio_decls.h"
+#include "msaudio_hand.h"
 
 INCLUDE_ASM("nonmatchings/msaudio", func_00000000);
 
@@ -275,7 +276,24 @@ s32 func_00001908(struct Unk_func_00001908_0 *arg0) {
 }
 #endif
 
+#if FW_VERSION <= 152
+s32 func_00001938(const char *name, s32 *sema, s32 init, s32 max)
+{
+    s32 ret = 0;
+    s32 id;
+
+    if (*sema <= 0) {
+        id = sceKernelCreateSema(name, 0xFF, init, max, NULL);
+        if (id > 0)
+            *sema = id;
+        else
+            ret = id;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msaudio", func_00001938);
+#endif
 
 #if FW_VERSION < 340
 s32 func_0000035C(s32 *arg0) {
@@ -402,7 +420,31 @@ INCLUDE_RODATA("nonmatchings/msaudio", D_000069F0);
 
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioInit);
 
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 151
+M2C_UNK sceMSAudioEnd(void)
+{
+    s32 ret = 0x8050800F;
+
+    if (D_00003080.state != 0) {
+        ret = func_00001A58();
+        if (ret >= 0) {
+            ret = func_0000035C(&D_00003080.slots[0].unk0);
+            if (ret >= 0) {
+                ret = func_0000035C(&D_00003080.sema);
+                if (ret >= 0) {
+                    ret = sceMgrMSEnd();
+                    if (ret >= 0)
+                        sceMgrEnd();
+                }
+            }
+        }
+    }
+    D_00003080.state = 0;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioEnd);
+#endif
 
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioAuth);
 
@@ -440,7 +482,23 @@ INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioCheckICV);
 
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioCheckICVn);
 
+#if FW_VERSION < 152
+s32 sceMSAudioDeauth(void)
+{
+    s32 ret = 0x8050800F;
+
+    if (D_00003080.state != 0) {
+        ret = sceMgrMSDeauth(D_00003080.slots[0].id);
+        if (ret < 0)
+            ret = func_00000000(ret);
+        else
+            D_00003080.state = 1;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioDeauth);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 340
 s32 func_00002700(void *arg0) {
@@ -507,7 +565,27 @@ s32 sceMSAudioEndFringe(void) {
 
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioDecryptTrack);
 
+#if FW_VERSION == 100
+s32 sceMSAudioInvalidateICV(void)
+{
+    s32 ret = 0x80508005;
+
+    if (D_00003080.state >= 3) {
+        ret = sceMgrMSInvalidateICV(D_00003080.slots[0].id);
+        if (ret < 0) {
+            if (ret != (s32)0x80504003)
+                ret = func_00000000(ret);
+            else
+                ret = 0;
+        }
+    }
+    if (ret == (s32)0x80508007 || ret == (s32)0x80508008)
+        D_00003080.state = 1;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioInvalidateICV);
+#endif
 
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioReadMACList);
 
@@ -547,7 +625,16 @@ s32 sceMSAudioCalculateICVn(void) {
 
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioUpdateIBD);
 
+#if FW_VERSION < 152
+s32 sceMSAudioGetInitialEKB(void *a, void *b)
+{
+    if (a == NULL || b == NULL)
+        return 0x8050800D;
+    return sceMgrGetInitialEKB(a, b);
+}
+#else
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioGetInitialEKB);
+#endif
 
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioFormatICV);
 

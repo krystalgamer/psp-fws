@@ -1749,11 +1749,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005A25C);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005A440);
 #endif
 
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005A5B4);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION < 282
 void func_0005A5B4(M2C_UNK **arg0, M2C_UNK *arg1) {
     M2C_UNK *temp_a2;
     M2C_UNK *temp_v0;
@@ -1777,9 +1773,7 @@ void func_0005A5B4(M2C_UNK **arg0, M2C_UNK *arg1) {
     }
     M2C_FIELD(temp_v1, M2C_UNK **, 0) = temp_a2;
 }
-#endif
 
-#if FW_VERSION < 282
 void func_0005A5F4(M2C_UNK **arg0, M2C_UNK *arg1) {
     M2C_UNK *temp_a2;
     M2C_UNK *temp_v0;
@@ -1941,11 +1935,7 @@ s32 paf::PhHandler::HandleCommandEvent(paf::PhEvent* cxxp1) {
     }
     return 1;
 }
-#endif
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf9PhHandler17HandleSystemEventEPNS_7PhEventE);
-#else
 s32 _ZN3paf9PhHandler17HandleSystemEventEPNS_7PhEventE(void *self, void *arg1) {
     u32 temp_a0;
 
@@ -1956,6 +1946,10 @@ s32 _ZN3paf9PhHandler17HandleSystemEventEPNS_7PhEventE(void *self, void *arg1) {
     }
     return 1;
 }
+#endif
+
+#if FW_VERSION == 282
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf9PhHandler17HandleSystemEventEPNS_7PhEventE);
 #endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00043550);
@@ -5710,7 +5704,21 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf6PhList8GetStyleEiRi);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf6PhList8GetStyleEiRf);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_00077A00(void *arg0, s32 arg1, s32 *arg2) {
+    s32 var_a5;
+
+    var_a5 = 0;
+    if (arg1 != 0xE) {
+        var_a5 = ((M2C_UNK) ((paf::PhWidget *) (arg0))->paf::PhWidget::GetStyle((int) (arg1), *(int *) (arg2)));
+    } else {
+        *arg2 = M2C_FIELD(arg0, s32 *, (0x360 + LAYOUT_150_P4));
+    }
+    return var_a5;
+}
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00077A00);
 #endif
 

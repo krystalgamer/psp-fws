@@ -1105,7 +1105,9 @@ void func_00002674(void) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin", func_00002AF8);
+void func_00002AF8(s32 arg0) {
+    func_00002188(1);
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_00002B14);
 
@@ -6320,7 +6322,23 @@ void func_0001CCAC(s32 **arg0) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin", func_0001EA54);
+void func_0001EA54(void **arg0) {
+    void *temp_s0;
+    void *var_a0;
+    void *var_v0;
+
+    var_a0 = *arg0;
+    var_v0 = M2C_FIELD(var_a0, void **, 4);
+    if (var_v0 != var_a0) {
+        do {
+            temp_s0 = M2C_FIELD(var_v0, void **, 4);
+            PSJSHeap::private_free((void*) (var_v0));
+            var_a0 = *arg0;
+            var_v0 = temp_s0;
+        } while (temp_s0 != var_a0);
+    }
+    PSJSHeap::private_free((void*) (var_a0));
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250

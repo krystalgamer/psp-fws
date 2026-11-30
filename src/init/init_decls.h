@@ -27,7 +27,7 @@ extern s32 D_00002520;
 extern s32 D_00002620;
 extern s32 D_00002644;
 
-M2C_UNK Kprintf(s8 *, M2C_UNK *);
+M2C_UNK Kprintf(const char *, ...);
 s32 func_00001208(void);
 s32 func_00001284(void);
 s32 func_000012D0(InitModInfo *mod);

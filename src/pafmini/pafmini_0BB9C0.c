@@ -526,14 +526,45 @@ INCLUDE_RODATA("nonmatchings/pafmini_0BB9C0", D_000FA0D4);
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000EFE8C);
+void *func_000EFE8C(const void *s, s32 c, s32 n) {
+    const u8 *p = s;
+    u8 ch = c;
+    if (p != NULL) {
+        while (n > 0) {
+            if (*p == ch) {
+                return (void *)p;
+            }
+            p++;
+            n--;
+        }
+    }
+    return NULL;
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_memcmp);
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_memcpy);
 
-INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_memmove);
+void *sce_paf_private_memmove(void *dst, const void *src, s32 n) {
+    u8 *d = dst;
+    const u8 *s = src;
+
+    if (dst == NULL) {
+        return NULL;
+    }
+    if (d >= s) {
+        while (--n >= 0) {
+            d[n] = s[n];
+        }
+    } else {
+        while (n > 0) {
+            *d++ = *s++;
+            n--;
+        }
+    }
+    return dst;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_memset);
 
@@ -542,20 +573,26 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_bcopy);
 #endif
 
 #if FW_VERSION < 250
-void func_000F006C(s32 arg0, s32 arg1) {
-    sce_paf_private_memmove(arg1, arg0);
+void func_000F006C(const void *src, void *dst, s32 n) {
+    sce_paf_private_memmove(dst, src, n);
 }
 #endif
 
 #if FW_VERSION == 282
-void sce_paf_private_bcopy(s32 arg0, M2C_UNK arg1) {
-    sce_paf_private_memmove(arg1, arg0);
+void sce_paf_private_bcopy(const void *src, void *dst, s32 n) {
+    sce_paf_private_memmove(dst, src, n);
 }
 #endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_bzero);
 
-INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BFC0C);
+void func_000BFC0C(char **pp, s32 c) {
+    if (c < 256) {
+        *(*pp)++ = c;
+    } else {
+        **pp = 0;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BFC30);
 
@@ -751,7 +788,22 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000C08A8);
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_strcat);
 
+#if FW_VERSION < 201
+char *sce_paf_private_strchr(const char *s, int c) {
+    c = (char)c;
+    if (s == NULL) {
+        return NULL;
+    }
+    do {
+        if (*s == c) {
+            return (char *)s;
+        }
+    } while (*s++ != '\0');
+    return NULL;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_strchr);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_strcmp);
 
@@ -761,7 +813,20 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_strcpy);
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000C0BD8);
 
-INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000C0C74);
+char *func_000C0C74(const char *s, char c) {
+    const char *p = s;
+
+    if (s == NULL)
+        return NULL;
+    while (*p++ != '\0')
+        ;
+    p--;
+    do {
+        if (*p == c)
+            return (char *)p;
+    } while (s < p--);
+    return NULL;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_strlen);
 
@@ -781,9 +846,35 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_strpbrk);
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000F1388);
 #endif
 
-INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_strrchr);
+char *sce_paf_private_strrchr(const char *s, char c) {
+    const char *p = s;
 
-INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000C0FDC);
+    if (s == NULL)
+        return NULL;
+    while (*p++ != '\0')
+        ;
+    p--;
+    do {
+        if (*p == c)
+            return (char *)p;
+    } while (s < p--);
+    return NULL;
+}
+
+u32 func_000C0FDC(const char *s, const char *set) {
+    const char *p = s;
+    const char *q;
+
+    for (; *p != '\0'; p++) {
+        for (q = set; *q != '\0'; q++) {
+            if (*q == *p)
+                break;
+        }
+        if (*q == '\0')
+            break;
+    }
+    return p - s;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_strstr);
 

@@ -227,7 +227,35 @@ s32 module_bootstart(void) {
 }
 
 #if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/uart4", func_0000047C);
+void func_0000047C(s32 mode) {
+    volatile u32 *hw = (volatile u32 *)0xBE4C0000;
+    s32 v;
+
+    if (mode == 0) {
+        hw[11] = hw[11] & ~0x10;
+        return;
+    }
+    hw[11] = hw[11] | 0x10;
+    switch (mode) {
+    case 8:
+        v = 9;
+        break;
+    case 16:
+        v = 0x12;
+        break;
+    case 24:
+        v = 0x1B;
+        break;
+    case 28:
+        v = 0x24;
+        break;
+    case 4:
+    default:
+        hw[13] = 0;
+        return;
+    }
+    hw[13] = v;
+}
 #endif
 
 #if FW_VERSION == 152
