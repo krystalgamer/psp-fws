@@ -361,8 +361,6 @@ extern SceMSstorOps *D_00009888;
 extern struct Unk_D_00009888 *D_00009888;
 #endif
 extern SceMSstorBootFmt D_0000988C[];
-extern s32 D_000098B8;
-extern s32 D_000098CC;
 extern M2C_UNK D_000098DC;
 extern struct D_000099D4_s D_000099D4;
 extern SceMScmCLDMInfo D_00009A28;

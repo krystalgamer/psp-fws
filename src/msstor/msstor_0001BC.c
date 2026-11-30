@@ -157,13 +157,32 @@ INCLUDE_ASM("nonmatchings/msstor_0001BC", func_00000978);
 
 INCLUDE_ASM("nonmatchings/msstor_0001BC", func_00000A84);
 
-INCLUDE_ASM("nonmatchings/msstor_0001BC", func_00000D20);
+s32 func_00000D20(SceMSstorDev *dev) {
+    u8 *b = &dev->boot[D_0000988C[0].bootOff];
+    u8 id;
+
+    if (b[0] != 2)
+        return -1;
+    id = b[0x38];
+    dev->mediaType.deviceId = id;
+    dev->mediaType.parallel = b[0x33];
+    if (id != 0) {
+        if (id < 3)
+            return -1;
+        dev->mediaType2 = 0x41;
+        dev->writable = 0;
+    }
+    if (b[0x2E] & 0xC0)
+        return -1;
+    dev->unk4E60 = ((u32)(((b[0x2C] << 8) | b[0x2D]) * ((b[2] << 8) | b[3])) >> 9) * ((b[6] << 8) | b[7]);
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/msstor_0001BC", func_00000DD4);
 
 s32 func_00000F0C(SceMSstorDev *dev) {
     u8 *buf = (u8 *)dev + 0x4660;
-    u8 *ref = (u8 *)dev + D_000098B8;
+    u8 *ref = (u8 *)dev + D_0000988C[2].bootOff;
     s32 ret;
 
     ret = func_00007B38(dev, dev->partStart, 1, buf);
@@ -181,7 +200,7 @@ s32 func_00000F0C(SceMSstorDev *dev) {
 
 s32 func_00000FD0(SceMSstorDev *dev) {
     u8 *buf = (u8 *)dev + 0x4660;
-    u8 *ref = (u8 *)dev + D_000098CC;
+    u8 *ref = (u8 *)dev + D_0000988C[3].bootOff;
     s32 ret;
 
     ret = func_00007B38(dev, dev->partStart, 1, buf);

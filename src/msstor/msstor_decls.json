@@ -265,8 +265,6 @@
   "D_0000986C": "extern SceMSstorOps D_0000986C;",
   "D_00009888": "#if FW_VERSION < 201\nextern SceMSstorOps *D_00009888;\n#else\nextern struct Unk_D_00009888 *D_00009888;\n#endif",
   "D_0000988C": "extern SceMSstorBootFmt D_0000988C[];",
-  "D_000098B8": "extern s32 D_000098B8;",
-  "D_000098CC": "extern s32 D_000098CC;",
   "D_000098DC": "extern M2C_UNK D_000098DC;",
   "D_000099D4": "extern struct D_000099D4_s D_000099D4;",
   "D_00009A28": "extern SceMScmCLDMInfo D_00009A28;",
