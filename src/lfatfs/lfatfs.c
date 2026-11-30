@@ -4027,7 +4027,27 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_00009110);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/lfatfs", func_000085E8);
+s32 func_000085E8(void) {
+    static const char fn[] = "test_open";
+    static const char fmt[] = "lflash.c:%s:failed: res = 0x%x\n";
+    s32 isInval;
+    s32 isNoDev;
+    s32 res;
+
+    res = df_open(NULL, NULL, 0, 0);
+    if (res >= 0)
+        return res;
+    isNoDev = res == 0x80010013;
+    if (isNoDev)
+        return res;
+    isInval = res == 0x80010016;
+    if (isInval)
+        return res;
+    Kprintf(fmt, fn, res);
+    Kprintf(D_0000D874, D_0000C56C, fn, 0x919);
+    sceKernelAssert(0, 0);
+    return res;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -5198,7 +5218,26 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_0000A024);
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 250)
-INCLUDE_ASM("nonmatchings/lfatfs", SegmentSetLPEntry);
+s32 SegmentSetLPEntry(LFlashSegment *seg, u32 lbn, u32 pbn) {
+    static const char fmtNull[] = "lflash.c:%s:pSeg is NULL\n";
+    static const char fn[] = "SegmentSetLPEntry";
+    static const char fmtL[] = "lflash.c:%s:l %d\n";
+
+    if (seg == NULL) {
+        Kprintf(fmtNull, fn);
+        return 0x80270001;
+    }
+    if (lbn < seg->firstLbn) {
+        Kprintf(fmtL, fn, lbn);
+        return 0x80270001;
+    }
+    if (lbn >= seg->maxLbn) {
+        Kprintf(fmtL, fn, lbn);
+        return 0x80270001;
+    }
+    seg->lpTable[lbn - seg->firstLbn] = pbn;
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 201

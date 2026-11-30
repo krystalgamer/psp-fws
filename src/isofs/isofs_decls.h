@@ -346,6 +346,7 @@ s32 func_00001C5C(const char *path);
 void func_00002328(void);
 void func_00002364(struct Unk_func_00002364_0 *arg0);
 s32 func_00002374(void *arg0);
+s32 func_000026E4(SceIoIob *iob, IsofsUnit *unit, SceSize size, void *buf);
 s32 func_00002D7C(void);
 s32 func_00003A24(IsofsUnit *unit, u32 lbn, void *buf);
 void func_00003AE8(void *arg0);

@@ -221,7 +221,9 @@ typedef struct {
     u32 fatBufSector; /* 0x4, first sector in fatBuf (-1 = invalid) */
     u8 pad8[4];
     u8 *fatBuf; /* 0xC, FAT sector buffer */
-    u8 pad10[0xC];
+    u32 cwdSector; /* 0x10, saved directory cursor sector */
+    s32 unk14; /* 0x14, saved cursor unk58 */
+    u8 pad18[4];
     s32 unk1C; /* 0x1C */
 } PfVolume;
 
@@ -363,6 +365,17 @@ struct Unk_func_00013798_0 {
 
 #if FW_VERSION == 150
 #endif
+
+typedef struct {
+    long wtime; 
+    long wdate; 
+    u32 size; 
+    u8 attr; 
+    u8 padD[3];
+    long ctime; 
+    long cdate; 
+    long adate; 
+} PfStatWords;
 
 typedef struct {
     u32 totalClusters; 
@@ -784,7 +797,7 @@ s32 func_0000C7A8(s32, s32, s32, s32);
 s32 func_0000C7E8(s8 drive, u32 mode);
 s32 func_0000C928(char *path, u32 attr);
 s32 func_0000CC88(void);
-s32 func_0000D440(s32, s32);
+s32 func_0000D440(const char *path, PfStatWords *st);
 s32 func_0000D558(s8 drive, PfDiskInfo *info);
 s32 func_0000D67C(void);
 void func_0000D70C(s32 arg0, s32 arg1, s8 arg2, s8 arg3);
