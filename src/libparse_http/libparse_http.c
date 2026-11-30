@@ -120,7 +120,30 @@ s32 func_00000954(const char *s) {
     return n;
 }
 
+#if FW_VERSION <= 152
+char *func_00000988(char *dest, const char *src, int nn)
+{
+	char *s1 = dest;
+	const char *s2 = src;
+	int n = nn;
+	char *w = NULL;
+
+	if (dest == NULL || src == NULL)
+		return w;
+	while (*s1++)
+		;
+	s1--;
+	while ((*s1++ = *s2++) != 0) {
+		if (--n < 0) {
+			s1[-1] = '\0';
+			break;
+		}
+	}
+	return dest;
+}
+#else
 INCLUDE_ASM("nonmatchings/libparse_http", func_00000988);
+#endif
 
 INCLUDE_ASM("nonmatchings/libparse_http", func_000009F0);
 

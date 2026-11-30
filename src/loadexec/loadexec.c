@@ -468,7 +468,27 @@ void sceKernelLoadExecBufferVSHPlain(s32 arg0, s32 arg1, s32 arg2) {
 #if FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/loadexec", sceKernelLoadExecBufferVSHFromHost);
 
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103
+extern u8 D_00002E48[];
+void sceKernelLoadExecBufferPlain0(s32 size, void *buf, s32 argsize, void *argp)
+{
+    struct {
+        s32 size;
+        s32 args;
+        void *argp;
+        u8 unkC[0xC];
+        void *key;
+        u8 unk1C[0x14];
+    } opt;
+
+    opt.args = argsize;
+    opt.argp = argp;
+    opt.key = D_00002E48;
+    func_00001B64(0x100, size, (s32)buf, (s32)&opt, 0x10000);
+}
+#else
 INCLUDE_ASM("nonmatchings/loadexec", sceKernelLoadExecBufferPlain0);
+#endif
 
 INCLUDE_ASM("nonmatchings/loadexec", sceKernelLoadExecBufferPlain);
 #endif
