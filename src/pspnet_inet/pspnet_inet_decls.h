@@ -2146,6 +2146,12 @@ struct in_multi *func_00012108(struct in_addr *ap, struct ifnet *ifp);
 
 extern void (*const D_0002DFB4)(struct sppp *sp);
 
+struct ppp_header {
+    u8 address;
+    u8 control;
+    u16 protocol;
+} __attribute__((packed));
+
 #define PPPOE_ADD_16(PTR, VAL)			\
 		*(PTR)++ = (VAL) / 256;		\
 		*(PTR)++ = (VAL) % 256
@@ -2674,6 +2680,7 @@ s32 func_00028FBC(struct mbuf *m);
 s32 func_00029108(struct ifnet *ifp, u32 cmd, void *data);
 void func_00029280(void *arg);
 s32 func_00029330(void *arg0);
+s32 func_00029384(struct ifnet *ifp, struct mbuf *m, struct sockaddr *dst, struct rtentry *rt);
 s32 func_00029460(struct pppoe_softc *sc);
 void func_000299E4(struct mbuf *m, s32 type, s32 *isr);
 void func_00029F28(struct sppp *sp);

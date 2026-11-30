@@ -2744,9 +2744,109 @@ s32 func_00029330(void *arg0) {
 }
 #endif
 
-#if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00029384);
+#if FW_VERSION < 250
+s32 func_00029384(struct ifnet *ifp, struct mbuf *m, struct sockaddr *dst, struct rtentry *rt) {
+    struct sppp *sp = (struct sppp *)ifp;
+    struct ppp_header *h = NULL;
+    s32 s, rv = 0;
+    u16 protocol;
+    u32 len;
 
+    s = _sce_pspnet_spllock();
+
+    if ((ifp->if_flags & (IFF_UP | 0x40)) != (IFF_UP | 0x40)) {
+        sceNetMFreem(m);
+        _sce_pspnet_splunlock(s);
+        return 0x73;
+    }
+
+    if (dst->sa_family == AF_INET) {
+        struct ip *ip;
+
+        if (m->m_len >= sizeof(struct ip) && (ip = mtod(m, struct ip *)) != NULL &&
+            ip->ip_src.s_addr == 0) {
+            u8 p = ip->ip_p;
+            sceNetMFreem(m);
+            _sce_pspnet_splunlock(s);
+            if (p == 6)
+                return 0x7D;
+            else
+                return 0;
+        }
+    }
+
+    if ((sp->pp_flags & 0x20) == 0) {
+        M_PREPEND(m, 4, 1);
+        if (!m) {
+            ifp->if_data.ifi_oerrors++;
+            _sce_pspnet_splunlock(s);
+            return 0x69;
+        }
+        h = mtod(m, struct ppp_header *);
+        h->address = 0xFF;
+        h->control = 3;
+    }
+
+    switch (dst->sa_family) {
+    case AF_INET:
+        protocol = htons(0x21);
+        if (sp->state[IDX_IPCP] != STATE_OPENED)
+            rv = 0x73;
+        break;
+    default:
+        sceNetMFreem(m);
+        ifp->if_data.ifi_oerrors++;
+        _sce_pspnet_splunlock(s);
+        return 0x6A;
+    }
+
+    if (sp->pp_flags & 0x20) {
+        M_PREPEND(m, 2, 1);
+        if (m == NULL) {
+            ifp->if_data.ifi_oerrors++;
+            _sce_pspnet_splunlock(s);
+            return 0x69;
+        }
+        memcpy_i(mtod(m, u8 *), &protocol, 2);
+    } else {
+        memcpy_i(&h->protocol, &protocol, 2);
+    }
+
+    len = m->m_pkthdr.len;
+    if (ifp->if_snd.ifq_len >= ifp->if_snd.ifq_maxlen) {
+        ifp->if_snd.ifq_drops++;
+        sceNetMFreem(m);
+        if (rv == 0)
+            rv = 0x69;
+    } else {
+        m->m_nextpkt = NULL;
+        if (ifp->if_snd.ifq_tail == NULL)
+            ifp->if_snd.ifq_head = m;
+        else
+            ifp->if_snd.ifq_tail->m_nextpkt = m;
+        ifp->if_snd.ifq_tail = m;
+        ifp->if_snd.ifq_len++;
+    }
+    if (rv != 0) {
+        ifp->if_data.ifi_oerrors++;
+        _sce_pspnet_splunlock(s);
+        return rv;
+    }
+
+    if (!(ifp->if_flags & 0x400))
+        (*ifp->if_start)(ifp);
+
+    ifp->if_data.ifi_obytes += len + sp->pp_framebytes;
+    _sce_pspnet_splunlock(s);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 250 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00029384);
+#endif
+
+#if FW_VERSION < 282
 void func_00027C20(void) {
 
 }
