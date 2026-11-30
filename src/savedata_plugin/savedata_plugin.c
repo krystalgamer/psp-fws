@@ -326,6 +326,10 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_000003B0);
 #endif
 
 #if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00020748);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000048C);
+
 s32 func_00000764(void *arg0) {
     s32 temp_v0;
 

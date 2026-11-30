@@ -553,6 +553,8 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000B38C);
 
 #if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000B1C0);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000B3A8);
 #endif
 
 #if FW_VERSION < 201
