@@ -330,7 +330,49 @@ s32 func_00001160(SceMSstorDev *dev, s32 lba, s32 count) {
 INCLUDE_ASM("nonmatchings/msstor_0001BC", func_00001160);
 #endif
 
+#if FW_VERSION < 201
+s32 func_00001288(SceMSstorDev *dev, s32 count) {
+    u8 sys;
+    u8 intr;
+    u8 st;
+    u8 buf[0x20];
+    s32 timeout;
+    s32 ret;
+    s32 oldIntr;
+
+    sys = 0;
+    ret = func_00000978(dev, 0x17, 1, &sys);
+    if (ret != 0)
+        return ret;
+    ret = func_0000083C(dev, 2, 1, &st);
+    timeout = 3000;
+    if (ret != 0)
+        return ret;
+    if (st & 2)
+        timeout = 3500;
+    ret = func_0000172C(dev, 0x10, 0, (u16)count);
+    if (ret != 0)
+        return ret;
+    ret = func_00000784(dev, timeout, &intr);
+    if (ret != 0)
+        return ret;
+    while (intr & 0x20) {
+        ret = func_00001534(dev, 0x20, buf);
+        if (ret != 0)
+            return ret;
+        oldIntr = sceKernelCpuSuspendIntr();
+        dev->unk4E74 = (buf[0] << 24) | (buf[1] << 16) | (buf[2] << 8) | buf[3];
+        dev->unk4E70 = (buf[4] << 24) | (buf[5] << 16) | (buf[6] << 8) | buf[7];
+        sceKernelCpuResumeIntr(oldIntr);
+        ret = func_00000784(dev, 3000, &intr);
+        if (ret != 0)
+            return ret;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msstor_0001BC", func_00001288);
+#endif
 
 #if FW_VERSION < 201
 s32 func_00001400(SceMSstorDev *dev) {
