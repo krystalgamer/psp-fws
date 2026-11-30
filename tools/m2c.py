@@ -26,6 +26,9 @@ def main():
     args, rest = ap.parse_known_args()
 
     asm = ROOT / "tmp/asm" / args.version / args.module / "nonmatchings" / args.module / f"{args.function}.s"
+    if not asm.exists():  # modules split into several files: nonmatchings/<file>/<function>.s
+        found = sorted((ROOT / "tmp/asm" / args.version / args.module / "nonmatchings").glob(f"*/{args.function}.s"))
+        asm = found[0] if found else asm
     text = re.sub(r"\$(\d+)\b", lambda m: "$" + ABI[int(m[1])] if int(m[1]) < 32 else m[0], asm.read_text())
 
     from srcdir import src_dir

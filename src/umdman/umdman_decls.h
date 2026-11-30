@@ -71,7 +71,8 @@ typedef struct {
     SceUID semaId;            /* 0x18 */
 #endif
     SceAtaCmd *cmd;           /* 0x1C (1.50+: 0x18) */
-    u8 pad20[0x8];
+    u32 unk20;                /* 0x20 (1.50+: 0x1C) */
+    u8 pad24[0x4];
     u8 sense[0x12];           /* 0x28 (1.50+: 0x24) */
 #if FW_VERSION < 150
     u8 pad3A[0x6];
@@ -180,7 +181,7 @@ extern M2C_UNK D_0000EC20;
 extern M2C_UNK D_0000EC30;
 extern s32 D_0000EC40;
 extern u8 D_0000EC80[];
-extern M2C_UNK D_0000FC80;
+extern u32 D_0000FC80[5];
 extern SceUmdBlock256 D_0000FCC0;
 extern s32 D_0000FDB0;
 extern s32 D_0000FDC0;
@@ -347,6 +348,7 @@ s32 func_00005050(SceUmdDrive *drive, s32 ret);
 s32 func_0000530C(SceUmdDrive *drive);
 s32 func_00005338(SceUmdDrive *drive, s32 ret);
 s32 func_00005358(s32 cmd, SceUmdDrive *drive);
+s32 func_000054FC(s32 cmd, SceUmdDrive *drive, void *param);
 s32 func_0000567C(s32 cmd, SceUmdDrive *drive);
 s32 func_000057C0(void);
 s32 func_00005828(u32 size);
@@ -355,6 +357,7 @@ s32 func_0000590C(u32 *out);
 s32 func_0000599C(s32 n);
 s32 func_00005B6C(s32 n, void *reply, s32 a2);
 u32 func_00005BD0(void);
+s32 func_00005CBC(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10, s32 a11);
 s32 func_00005CE4(s32 n);
 s32 func_00005EAC(s32 n, void *reply, s32 a2);
 void func_00005F0C(u32 *out);
@@ -680,7 +683,7 @@ void sceUmdManIsDvdDrive(void);
 void sceUmdManIsUmdDrive(void);
 void sceUmdManLPNAssertWakeup(void);
 s32 sceUmdManLPNCreateCmd(s32 cmd, SceUmdDrive *drive, void *param);
-M2C_UNK *sceUmdManLPNGetVersion(void);
+u32 *sceUmdManLPNGetVersion(void);
 void sceUmdManLPNNegateWakeup(void);
 s32 sceUmdManLPNReadAlive(void);
 s32 sceUmdManLeptonAliveOnOff(void);

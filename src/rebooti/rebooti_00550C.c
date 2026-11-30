@@ -957,7 +957,13 @@ s32 func_000106F0(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/rebooti_00550C", func_000106F8);
+s32 func_000106F8(void) {
+    func_00012208();
+    func_0001233C();
+    *(volatile u32 *)0xBD101038 = 0x303;
+    *(volatile u32 *)0xBD101004 |= 0x80;
+    return 0;
+}
 
 s32 sceNandSetWriteProtect(s32 protect) {
     u32 v = *(volatile u32 *)0xBD101004;

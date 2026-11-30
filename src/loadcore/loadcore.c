@@ -551,13 +551,41 @@ INCLUDE_ASM("nonmatchings/loadcore", module_bootstart);
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/loadcore", func_00001138);
 
-INCLUDE_ASM("nonmatchings/loadcore", func_000012EC);
+s32 func_000012EC(SceStubLibrary *lib) {
+    u32 *stub;
+    u32 i;
+
+    i = lib->stubCount;
+    if (i != 0) {
+        stub = lib->stubTable;
+        do {
+            i--;
+            stub[0] = 0x54C;
+            stub[1] = 0;
+            stub += 2;
+        } while (i != 0);
+    }
+    lib->status &= ~2;
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/loadcore", func_0000132C);
 
 INCLUDE_ASM("nonmatchings/loadcore", func_000013AC);
 
-INCLUDE_ASM("nonmatchings/loadcore", func_000014B0);
+s32 func_000014B0(SceResidentLibrary *a, SceResidentLibrary *b) {
+    s32 ret;
+
+    ret = 0;
+    if (b->unk20 != a->unk20) {
+        return ret;
+    }
+    ret = 1;
+    if (b->attribute & 2) {
+        return ret;
+    }
+    return func_00000ACC(a, b) == 0;
+}
 #endif
 
 #if FW_VERSION < 152
@@ -696,7 +724,21 @@ void sceKernelRegisterLibraryForUser(s32 arg0) {
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/loadcore", func_00001888);
 
-INCLUDE_ASM("nonmatchings/loadcore", func_00001A00);
+SceResidentLibrary *func_00001A00(void *ent) {
+    SceResidentLibrary *prev = (SceResidentLibrary *)&g_loadCore;
+    SceResidentLibrary *lib;
+
+    if (g_loadCore.registeredLibs != NULL) {
+        do {
+            lib = prev->next;
+            if (lib->libEntryTable == ent) {
+                break;
+            }
+            prev = lib;
+        } while (lib->next != NULL);
+    }
+    return prev;
+}
 #endif
 
 #if FW_VERSION < 282
@@ -2216,7 +2258,13 @@ INCLUDE_ASM("nonmatchings/loadcore", func_000055E0);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/loadcore", func_000056A4);
+s32 func_000056A4(u8 *p) {
+    s32 ret = 1;
+    if (p[0] != 0x1F || p[1] != 0x8B) {
+        ret = 0;
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 260
