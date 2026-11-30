@@ -281,7 +281,23 @@ INCLUDE_ASM("nonmatchings/mediaman", sceUmdUnRegisterSuspendResumeUMDCallBack);
 
 INCLUDE_ASM("nonmatchings/mediaman", sceUmdRegisterInsertEjectUMDCallBack);
 
-INCLUDE_ASM("nonmatchings/mediaman", sceUmdUnRegisterInsertEjectUMDCallBack);
+s32 sceUmdUnRegisterInsertEjectUMDCallBack(s32 id) {
+    s32 intr;
+
+    if (D_00002980.insertCount == 0 || id < 0 || id >= 9)
+        return 0x80010001;
+    intr = sceKernelCpuSuspendIntr();
+    if (D_00002980.slot[0][id] != 0x10) {
+        sceKernelCpuResumeIntr(intr);
+        return 0x80010016;
+    }
+    D_00002980.slot[0][id] = 0x80;
+    D_00002980.slotArg[0][id] = 0;
+    D_00002980.slotFunc[0][id] = 0;
+    D_00002980.insertCount--;
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
 
 s32 sceUmdUnRegisterPowerOnOffUMDCallBack(void) {
     s32 temp_v0;

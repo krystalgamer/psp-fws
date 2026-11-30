@@ -30,10 +30,7 @@ typedef struct {
 typedef struct {
     s32 insertCount;        /* 0x00 */
     s32 suspendCount;       /* 0x04 */
-    s32 unk8[8];            /* 0x08 */
-    s32 unk28[8];           /* 0x28 */
-    s32 unk48[8];           /* 0x48 */
-    s32 unk68[8];           /* 0x68 */
+    s32 slot[4][8];         /* 0x08: [0] insert/eject state, [1] suspend/resume state, [2]/[3] their gp */
     u32 infoGp;             /* 0x88 */
     u32 powerOnOffGp;       /* 0x8C */
     u32 activateGp;         /* 0x90 */
@@ -44,14 +41,12 @@ typedef struct {
     void *activateArg;      /* 0xA4 */
     u32 getPowerGp;         /* 0xA8 */
     void *getPowerArg;      /* 0xAC */
-    s32 unkB0[8];           /* 0xB0 */
-    s32 unkD0[8];           /* 0xD0 */
+    s32 slotArg[2][8];      /* 0xB0: insert/eject, suspend/resume arg */
     void *infoFunc;         /* 0xF0 */
     void *activateFunc;     /* 0xF4 */
     void *f6acFunc;         /* 0xF8 */
     void *powerOnOffFunc;   /* 0xFC */
-    s32 unk100[8];          /* 0x100 */
-    s32 unk120[8];          /* 0x120 */
+    s32 slotFunc[2][8];     /* 0x100: insert/eject, suspend/resume func */
     void *getPowerFunc;     /* 0x140 */
 } SceUmdCbState;
 typedef char chk_SceUmdCbState[(sizeof(SceUmdCbState) == 0x144) ? 1 : -1];
