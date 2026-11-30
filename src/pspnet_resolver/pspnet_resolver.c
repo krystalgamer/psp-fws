@@ -11,9 +11,75 @@
 extern const char D_000022B0[];
 #endif
 
-INCLUDE_ASM("nonmatchings/pspnet_resolver", sceNetResolverStartNtoA);
+#if FW_VERSION < 150
+int sceNetResolverStartNtoA(int rid, const char *hostname, struct SceNetInetInAddr *addr, u_int timeout, int retry)
+{
+	struct _sce_pspnet_resolver_ctx_list *ctx;
+	int s;
+	int ret;
 
+	ret = 0x80410405;
+	if (rid < 0)
+		goto end;
+	ret = 0x80410403;
+	if (hostname == NULL || addr == NULL)
+		goto end;
+	s = sceKernelCpuSuspendIntr();
+	ctx = _sce_pspnet_resolver_get_resolver_ctx(rid, NULL);
+	if (ctx == NULL) {
+		sceKernelCpuResumeIntr(s);
+		ret = 0x80410408;
+		goto end;
+	}
+	if (ctx->resolving > 0) {
+		sceKernelCpuResumeIntr(s);
+		ret = 0x80410409;
+		goto end;
+	}
+	ctx->resolving = 1;
+	sceKernelCpuResumeIntr(s);
+	ret = func_000007D4(ctx, 0, hostname, 0, addr, timeout, retry);
+end:
+	return ret;
+}
+#else
+INCLUDE_ASM("nonmatchings/pspnet_resolver", sceNetResolverStartNtoA);
+#endif
+
+#if FW_VERSION < 150
+int sceNetResolverStartAtoN(int rid, const struct SceNetInetInAddr *addr, char *hostname, size_t hostname_len, u_int timeout, int retry)
+{
+	struct _sce_pspnet_resolver_ctx_list *ctx;
+	int s;
+	int ret;
+
+	ret = 0x80410405;
+	if (rid < 0)
+		goto end;
+	ret = 0x80410403;
+	if (hostname == NULL || addr == NULL)
+		goto end;
+	s = sceKernelCpuSuspendIntr();
+	ctx = _sce_pspnet_resolver_get_resolver_ctx(rid, NULL);
+	if (ctx == NULL) {
+		sceKernelCpuResumeIntr(s);
+		ret = 0x80410408;
+		goto end;
+	}
+	if (ctx->resolving > 0) {
+		sceKernelCpuResumeIntr(s);
+		ret = 0x80410409;
+		goto end;
+	}
+	ctx->resolving = 1;
+	sceKernelCpuResumeIntr(s);
+	ret = func_000007D4(ctx, 1, hostname, hostname_len, (void *)addr, timeout, retry);
+end:
+	return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_resolver", sceNetResolverStartAtoN);
+#endif
 
 INCLUDE_ASM("nonmatchings/pspnet_resolver", sceNetResolverStop);
 
