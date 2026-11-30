@@ -618,7 +618,20 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_00106604);
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00106658);
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001066D0);
+#else
+s32 func_001066D0(void *arg0, s32 arg1, float fparg0) {
+    s32 temp_v0;
+    s32 var_v1;
+
+    temp_v0 = M2C_FIELD(arg0, s32 *, 0x1C);
+    if ((temp_v0 == 0) || (var_v1 = 0, (func_000CE8C4(temp_v0) != 0))) {
+        var_v1 = M2C_FIELD(M2C_FIELD(arg0, void **, 0), s32 (**)(void *, s32, float), 0x14)(arg0, arg1, fparg0);
+    }
+    return var_v1;
+}
+#endif
 
 s32 func_00106744(struct Unk_func_00106744_0 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     s32 temp_v0;
