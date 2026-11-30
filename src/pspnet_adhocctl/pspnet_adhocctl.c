@@ -1235,7 +1235,30 @@ s32 func_000022A4(void *arg0) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 103
+s32 func_000022D4(void *arg0)
+{
+	struct adhocctl_ctx *p = (struct adhocctl_ctx *)&D_000063F4;
+	struct SceNetAdhocctlParameter *param = arg0;
+	struct bss_desc desc;
+	int ret;
+
+	ret = 0x80410B09;
+	if (p->state == 0)
+		goto end;
+	ret = sceNetConfig80211GetBssDesc("wlan", &desc);
+	if (ret < 0)
+		goto end;
+	param->bssid = desc.bssid;
+	param->channel = p->channel;
+	param->group_name = p->group_name;
+	ret = sceUtilityGetSystemParamString(1, (char *)&param->nickname, 0x80);
+end:
+	return ret;
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000022D4);
 #endif
 
