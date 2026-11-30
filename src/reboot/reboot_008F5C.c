@@ -1190,7 +1190,13 @@ s32 sceNandWritePagesRawExtra(u32 ppn, void *user, void *spare, u32 len) {
     return func_000115B8(ppn, user, spare, len, (user == NULL) ? 0x30 : 0x20);
 }
 #else
-INCLUDE_ASM("nonmatchings/reboot_008F5C", sceNandWritePagesRawExtra);
+s32 sceNandWritePagesRawExtra(u32 ppn, void *user, void *spare, u32 len) {
+    s32 mode = 0x20;
+    if (user == NULL) {
+        mode = 0x30;
+    }
+    return func_000115B8(ppn, user, spare, len, mode);
+}
 #endif
 
 s32 sceNandReadPagesRawAll(u32 ppn, void *user, void *spare, u32 len) {
