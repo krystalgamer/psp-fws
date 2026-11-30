@@ -113,13 +113,12 @@ int sceAudiocodecCheckNeedMem(unsigned int *codec, int type);
 int sceAudiocodecGetEDRAM(unsigned int *codec, int type);
 int sceAudiocodecReleaseEDRAM(unsigned int *codec);
 void func_000016A4(AtracCtx *ctx, int codec);
-unsigned int func_0000114C(unsigned int base, unsigned int pos, unsigned int end, unsigned int size);
 void func_00002320(unsigned char *dst, unsigned char *src, int n);
-void func_00003148(AtracInfo *info, AtracBufInfo *out);
-void func_00003160(AtracInfo *info, AtracBufInfo *out);
-void func_00003178(AtracInfo *info, AtracBufInfo *out);
-void func_0000340C(AtracInfo *info, unsigned int pos, AtracBufInfo *out);
-unsigned int func_0000224C(unsigned int a, unsigned int b);
+void func_000031B4(AtracInfo *info, AtracBufInfo *out);
+void func_000031CC(AtracInfo *info, AtracBufInfo *out);
+void func_000031E4(AtracInfo *info, AtracBufInfo *out);
+void func_00003478(AtracInfo *info, unsigned int pos, AtracBufInfo *out);
+unsigned int func_000022E4(unsigned int a, unsigned int b);
 
 typedef struct {
 	unsigned int value;
@@ -129,7 +128,7 @@ typedef struct {
 
 extern ParamEnt D_00003900[3];
 
-int func_00000D3C(AtracCtx *ctx, WaveFmt *fmt);
+int func_00000D30(AtracCtx *ctx, WaveFmt *fmt);
 int sceAtracGetAtracID(int codec);
 unsigned int func_00002B44(AtracInfo *info);
 unsigned int func_00002C24(AtracInfo *info);
@@ -138,40 +137,35 @@ int func_00000E00(AtracCtx *ctx);
 int func_00000E84(unsigned int size, unsigned int key, unsigned int *out);
 int func_00000EEC(AtracCtx *ctx, short *out, int *samples, int *finish);
 int sceAudiocodecDecode(unsigned int *codec, int type);
-unsigned int func_000010DC(AtracInfo *info);
-unsigned int func_0000214C(AtracInfo *info);
+unsigned int func_000010D0(AtracInfo *info);
 int func_000028CC(AtracInfo *info);
 
 int func_00002150(AtracInfo *info);
 int func_00002A78(AtracInfo *info);
 int func_00002218(AtracInfo *info);
-unsigned int func_000022B0(AtracInfo *info);
-int func_00001F04(const unsigned char *a, const unsigned char *b, unsigned int n);
+int func_00001F9C(const unsigned char *a, const unsigned char *b, unsigned int n);
 void func_00002918(AtracInfo *info);
 int func_00002CC8(AtracInfo *info);
-int func_00002D18(AtracInfo *info);
-int func_00002DD0(AtracInfo *info);
-void func_000031CC(AtracInfo *info, unsigned int pos, AtracBufInfo *out);
-void func_00003538(AtracInfo *info, unsigned int pos, unsigned int x, unsigned int y);
-int func_00003334(AtracInfo *info, unsigned int pos, unsigned int x, unsigned int y);
+void func_00003238(AtracInfo *info, unsigned int pos, AtracBufInfo *out);
+void func_000035A4(AtracInfo *info, unsigned int pos, unsigned int x, unsigned int y);
+int func_000033A0(AtracInfo *info, unsigned int pos, unsigned int x, unsigned int y);
 int func_00001748(unsigned char *buf, unsigned int size, WaveFmt *fmt, unsigned int *a, unsigned int *c, unsigned int *d, int *e, int *f, int *g);
-int func_00001D94(Guid *a, Guid *b);
+int func_00001E24(Guid *a, Guid *b);
+unsigned int func_00001DFC(const unsigned char *buf, unsigned int *pos, unsigned int size);
+unsigned short func_00001E8C(const unsigned char *buf, unsigned int *pos, unsigned int size);
 extern Guid D_00003834;
 extern Guid D_00003844;
 int func_000024A0(AtracInfo *info, WaveFmt *fmt, unsigned char *buf, unsigned int a, unsigned int bufSize, unsigned int b, unsigned int c, unsigned int d, int e, int f, int g);
 int func_00002588(AtracInfo *info, int type);
-void func_000025D4(AtracInfo *info, unsigned int x, WaveFmt *fmt);
+void func_00002550(AtracInfo *info, unsigned int x, WaveFmt *fmt);
 void func_00002628(AtracInfo *info, unsigned int endSample, unsigned int dataSize, int skip0, int loopStart, int loopEnd);
 void func_00002714(AtracInfo *info, unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5);
-int func_00002744(AtracInfo *info);
+int func_000026C0(AtracInfo *info);
 int func_000027F8(AtracInfo *info, unsigned int a, unsigned int b);
-unsigned int func_00002F10(unsigned int a, unsigned int b, unsigned int c, unsigned int d);
-unsigned int func_00002F50(unsigned int a, unsigned int b, unsigned int c, unsigned int d);
+unsigned int func_00002F7C(unsigned int a, unsigned int b, unsigned int c, unsigned int d);
 unsigned int func_00002FE0(unsigned int a, unsigned int b, unsigned int start, unsigned int end, unsigned int lim);
 unsigned int func_000030D0(AtracInfo *info);
-unsigned int func_000030FC(unsigned int a, unsigned int b, unsigned int c, unsigned int d);
 int func_000020FC(AtracInfo *info, unsigned int pos);
-unsigned int func_00002820(unsigned int a, unsigned int b, unsigned int c);
 
 #endif
 
