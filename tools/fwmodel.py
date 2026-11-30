@@ -102,7 +102,7 @@ def parse(text, versions):
         m = FWCOND.match(lines[i].rstrip("\n"))
         if m and m[1] == "if":
             flush(allv)
-            # collect the whole #if ... #endif (no nesting of FW conditions inside)
+            # collect the whole #if ... #endif (nested FW conditions: parsed per branch below)
             branches, cur, cond, depth = [], [], m[2], 0
             start = i
             i += 1
@@ -151,7 +151,11 @@ def parse(text, versions):
             for cond, body in branches:
                 vs = frozenset(v for v in allv - taken if cond is None or evaluate(cond, v))
                 taken |= vs
-                _items("".join(body), vs, out)
+                if any(FWCOND.match(ln.rstrip("\n")) for ln in body):
+                    # nested FW conditions: an inner block is compiled by the versions of both conditions
+                    out.extend(parse("".join(body), sorted(vs)) if vs else [])
+                else:
+                    _items("".join(body), vs, out)
             i += 1
             continue
         if re.match(r"^#\s*if", lines[i]):
