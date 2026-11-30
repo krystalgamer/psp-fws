@@ -499,6 +499,8 @@ extern const u16 D_00024DC0[]; /* 1.03: 94 x 94 code table */
 extern PfVolume *D_000276E4; /* current volume */
 extern s32 (*D_000276E8)(s32, s32, s32);
 extern s32 (*D_000276EC)(s32, s32, s32);
+extern s8 D_000276F8;
+extern s8 D_000276F9;
 extern char D_000276FC[0x104];
 extern s32 (*D_000277EC)(s32, s32, s32);
 extern PfDirCursor *D_00027800;
@@ -516,6 +518,7 @@ extern PfDrive *D_00027CC8[1]; /* per drive (index drive - A; one drive in 1.00)
 extern u32 D_00027DC4[1];
 extern s32 D_00027DCC; /* short-name tail position */
 extern s8 D_00027DD0[1]; /* per drive: 1 = flush after each operation */
+extern s8 D_00027DD1;
 extern s32 D_00027DD4;
 extern s32 (*D_00029730)(s32, s32, s32);
 extern s32 D_0002B084;
