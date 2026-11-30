@@ -554,7 +554,8 @@ struct sppp {
     u8 unkE0[0x128 - 0xE0];
     struct ifqueue pp_cpq;          /* 0x128 */
     s32 pp_flags;                   /* 0x13C PP_* */
-    u8 unk140[0x148 - 0x140];
+    s32 pp_framebytes;              /* 0x140 */
+    u8 unk144[0x148 - 0x144];
     u32 pp_seq[IDX_COUNT];          /* 0x148 local sequence numbers */
     u8 unk158[0x168 - 0x158];
     u64 pp_saved_mtu;               /* 0x168 SCE: if_mtu before ipcp.tlu clamped it */
@@ -597,6 +598,10 @@ struct sppp {
     void (*pp_con)(struct sppp *sp);    /* 0x4B0 */
 };
 
+struct pppoe_info {
+    u8 b[0x100];
+};
+
 /* NetBSD if_pppoe.c softc (1.00 offsets) */
 struct pppoe_softc {
     struct sppp sc_sppp;                /* 0x000 */
@@ -611,6 +616,8 @@ struct pppoe_softc {
     s32 sc_padi_retried;                /* 0x4FC */
     s32 sc_padr_retried;                /* 0x500 */
     s32 unk504;                         /* 0x504 */
+    s32 unk508;                         /* 0x508 */
+    struct pppoe_info unk50C;           /* 0x50C */
 };
 
 
@@ -2120,6 +2127,8 @@ struct pppoe_ether_header {
 } __attribute__((__packed__));
 struct mbuf *func_0002A570(u32 len);
 
+struct ifnet *_sce_pspnet_ifunit(const char *name);
+
 extern struct sockaddr_in D_0002CA48 __attribute__((aligned(4)));
 
 extern char D_0002CC88[18] __attribute__((aligned(4)));
@@ -2234,6 +2243,7 @@ extern s32 D_0002C610;
 extern struct ifqueue D_0002C614;
 extern s32 D_0002C614_v201;
 extern s32 D_0002C618;
+extern struct pppoe_softc D_0002C628;
 extern s32 D_0002C6A0;
 extern s32 D_0002C6A8;
 extern u8 D_0002CC50[]; /* pffasttimo_ch */
@@ -2587,6 +2597,7 @@ void func_00025638(struct sppp *sp, u16 proto, u8 type, u8 ident, u16 len, void 
 void func_00026930(void);
 void func_00026FF4(const struct cp *cp, struct sppp *sp, u32 type, u32 id, ...);
 s32 func_0002766C(const u8 *s, s32 max);
+void func_000276A4(struct ifnet *ifp);
 void func_000277E0(struct sppp *sp);
 s32 func_00027830(struct Unk_func_00027830_0 *arg0);
 void func_00027C20(void);
@@ -2604,9 +2615,11 @@ void func_00028B38(struct sppp *sp);
 void func_00028B7C(void);
 s32 func_00028D50(void);
 s32 func_00028FA0(void *arg0);
+s32 func_00029108(struct ifnet *ifp, u32 cmd, void *data);
 void func_00029280(void *arg);
 s32 func_00029330(void *arg0);
 s32 func_00029460(struct pppoe_softc *sc);
+void func_00029F28(struct sppp *sp);
 void func_0002A244(struct Unk_func_0002A244_0 *arg0);
 void func_0002A4DC(void);
 void func_0002A51C(void);
@@ -2617,6 +2630,8 @@ void func_0002A67C(void);
 s32 func_0002AA4C(s32, s32, s32);
 void func_0002AF14(void);
 s32 func_0002B24C(struct ifnet *outgoing_if, u32 session, const u8 *dest);
+void func_0002B350(struct ifnet *ifp);
+void func_0002BD24(struct sppp *sp);
 void func_0002BDB4(void *arg0);
 s32 func_0002BE00(struct pppoe_softc *sc);
 s32 func_0002C4CC(s32, s32, s32);

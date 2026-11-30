@@ -3214,8 +3214,86 @@ void func_000299E4(struct mbuf *m, s32 type, s32 *isr) {
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00029B94);
 #endif
 
-#if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_0002B640);
+#if FW_VERSION < 151
+s32 func_0002B640(const char *ethname) {
+    static const char name[] = "pppoe0";
+    struct pppoe_softc *sc = &D_0002C628;
+    struct ifnet *ifp = (struct ifnet *)sc;
+
+    D_0002C600.ifq_head = NULL;
+    D_0002C600.ifq_tail = NULL;
+    D_0002C600.ifq_len = 0;
+    D_0002C600.ifq_drops = 0;
+    D_0002C600.ifq_maxlen = 0x32;
+    D_0002C614.ifq_head = NULL;
+    D_0002C614.ifq_tail = NULL;
+    D_0002C614.ifq_len = 0;
+    D_0002C614.ifq_drops = 0;
+    D_0002C614.ifq_maxlen = 0x32;
+    func_0002C94C(sc, 0, 0x610);
+    sc->sc_eth_if = _sce_pspnet_ifunit(ethname);
+    if (sc->sc_eth_if == NULL)
+        return -1;
+    memcpy_i(ifp->if_xname, name, 6);
+    ifp->if_softc = sc;
+    ifp->if_mtu = 0x5D4;
+    ifp->if_flags = 0x8810;
+    ifp->if_type = 0x17;
+    ifp->if_hdrlen = 0x14;
+    sc->sc_sppp.pp_flags |= 0x21;
+    ifp->if_ioctl = func_00029108;
+    ifp->if_snd.ifq_maxlen = 0x32;
+    func_0002C94C(sc->sc_dest, 0xFF, sizeof(sc->sc_dest));
+    _sce_pspnet_callout_init(sc->sc_timeout);
+    ifp->if_start = func_0002B350;
+    sc->sc_sppp.pp_tls = func_0002BD24;
+    sc->sc_sppp.pp_tlf = func_0002BDB4;
+    sc->sc_sppp.pp_framebytes = 6;
+    _sce_pspnet_if_attach(ifp);
+    func_000276A4(ifp);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 201
+s32 func_0002B640(const char *ethname) {
+    static const char name[] = "pppoe0";
+    struct pppoe_softc *sc = &D_0002C628;
+    struct ifnet *ifp = (struct ifnet *)sc;
+
+    D_0002C600.ifq_head = NULL;
+    D_0002C600.ifq_tail = NULL;
+    D_0002C600.ifq_len = 0;
+    D_0002C600.ifq_drops = 0;
+    D_0002C600.ifq_maxlen = 0x32;
+    D_0002C614.ifq_head = NULL;
+    D_0002C614.ifq_tail = NULL;
+    D_0002C614.ifq_len = 0;
+    D_0002C614.ifq_drops = 0;
+    D_0002C614.ifq_maxlen = 0x32;
+    func_0002C94C(sc, 0, 0x610);
+    sc->sc_eth_if = _sce_pspnet_ifunit(ethname);
+    if (sc->sc_eth_if == NULL)
+        return -1;
+    memcpy_i(ifp->if_xname, name, 6);
+    ifp->if_softc = sc;
+    ifp->if_mtu = 0x5D4;
+    ifp->if_flags = 0x8810;
+    ifp->if_type = 0x17;
+    ifp->if_hdrlen = 0x14;
+    sc->sc_sppp.pp_flags |= 0x21;
+    ifp->if_ioctl = func_00029108;
+    ifp->if_snd.ifq_maxlen = 0x32;
+    func_0002C94C(sc->sc_dest, 0xFF, sizeof(sc->sc_dest));
+    _sce_pspnet_callout_init(sc->sc_timeout);
+    ifp->if_start = func_0002B350;
+    sc->sc_sppp.pp_tls = func_00029F28;
+    sc->sc_sppp.pp_tlf = func_0002BDB4;
+    sc->sc_sppp.pp_framebytes = 6;
+    _sce_pspnet_if_attach(ifp);
+    func_000276A4(ifp);
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 282
