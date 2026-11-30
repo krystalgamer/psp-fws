@@ -543,6 +543,10 @@ def stack_base_local(out, name):
     body = out[m.end():]
     if re.search(r"\bsp\b", body) and not re.search(r"^\s+[\w *]+\bsp0;$", body, re.M):
         body = "    void *sp0;\n" + re.sub(r"(\(\w+\) )?\bsp\b", "&sp0", body)
+    # other stack slots m2c uses but doesn't declare (spN): plain words
+    for v in sorted(set(re.findall(r"\b(sp[0-9A-F]+)\b", body))):
+        if not re.search(rf"^\s+[\w *]+\b{v}(\[\w*\])?;", body, re.M):
+            body = f"    s32 {v};\n" + body
     return out[:m.end()] + body
 
 
@@ -690,6 +694,20 @@ def fill_params(body, name):
         return body
     full = [idx.get(i, f"s32 arg{i}") for i in range(max(idx) + 1)]
     return m[1] + ", ".join(full) + m[3]
+
+
+def deref_params(body, name):
+    """`s32 argN` that the body dereferences (`*argN = ...`): m2c took the int type from a guessed all-s32
+    callee prototype; the parameter is a pointer (C++ rejects `*int`)."""
+    m = re.match(rf"^(.*?\b{name}\()([^)]*)(\).*)$", body, re.S)
+    if not m:
+        return body
+    rest = m[3]
+    ps = m[2]
+    for a in re.findall(r"\bs32 (arg\d+)\b", ps):
+        if re.search(rf"(?<![\w)\]])\*{a}\b", rest):
+            ps = re.sub(rf"\bs32 {a}\b", f"s32 *{a}", ps)
+    return m[1] + ps + rest
 
 
 def byte_offsets(body, name):
@@ -845,6 +863,8 @@ def _try_func(mod, name, header_ctx, target, seen):
     if not out:
         return _why(name, 'm2c failed')
     out = join_halves(out)
+    # m2c's float types (no typedef in the repo's headers)
+    out = re.sub(r"\bf32\b", "float", re.sub(r"\bf64\b", "double", out))
     out = stack_base_local(out, name)
     # cc1 emits its own divide-by-zero check (bnez + break 7)
     out = re.sub(r"^\s*if \([^()]+ == 0\) \{\n\s*M2C_BREAK\((?:0, )?7\);\n\s*\}\n", "", out, flags=re.M)
@@ -852,6 +872,7 @@ def _try_func(mod, name, header_ctx, target, seen):
     if body is not None:
         body = fill_params(body, name)
         body = byte_offsets(body, name)
+        body = deref_params(body, name)
     if body is not None and name in mod.store["funcs"] and name not in mod.store.get("dwarf", []):
         body = adopt_decl(mod.store["funcs"][name], body, name)
     if body is not None and name in mod.store.get("dwarf", []) and "{" in body:
