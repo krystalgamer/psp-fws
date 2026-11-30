@@ -1,5 +1,7 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
 /* compiler[280-352]: 1.9.2 */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "premo_plugin_decls.h"
 
@@ -112,9 +114,7 @@ INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_0001272C);
 
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_00012A70);
-#endif
 
-#if FW_VERSION >= 350 && FW_VERSION < 352
 void func_00012BF8(struct Unk_func_00012BF8_0 *arg0) {
     struct Unk_func_00012BF8_temp_v0 *temp_v0;
 
@@ -134,31 +134,7 @@ void func_00012C70(struct Unk_func_00012C70_0 *arg0) {
     arg0->unk40 = 1;
     func_00012BF8((Unk_func_00012BF8_0*) arg0);
 }
-#endif
 
-#if FW_VERSION == 352
-void func_00012BF8(struct Unk_func_00012BF8_0 *arg0) {
-    struct Unk_func_00012BF8_temp_v0 *temp_v0;
-
-    temp_v0 = arg0->unk4;
-    if (temp_v0 != NULL) {
-        temp_v0->unk348 = 0;
-    }
-    func_000086F0((s32) ((u8 *)arg0 + 0xB4), 0);
-    func_000086F0((s32) ((u8 *)arg0 + 0x664), 0);
-    func_000086F0((s32) ((u8 *)arg0 + 0x660), 0);
-    func_0001391C((u8 *)arg0 + 0x66C, 0);
-    func_000086F0((s32) ((u8 *)arg0 + 0x6D4), 0);
-    func_000086F0((s32) ((u8 *)arg0 + 0x668), 0);
-}
-
-void func_00012C70(struct Unk_func_00012C70_0 *arg0) {
-    arg0->unk40 = 1;
-    func_00012BF8((Unk_func_00012BF8_0*) arg0);
-}
-#endif
-
-#if FW_VERSION >= 350
 void func_00012C94(struct Unk_func_00012C94_0 *arg0) {
     if (arg0->unk664 != 0) {
         arg0->unk40 = 0;
@@ -220,71 +196,27 @@ INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_0000C5F8);
 
 INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_00013994);
 
-void func_000139B4(M2C_UNK **arg0) {
-    *arg0 = &D_0002A9D0;
+Class_0002A9D0::~Class_0002A9D0() {
 }
+
+Class_0002A9C0::~Class_0002A9C0() {
+}
+
+#if FW_VERSION >= 350
+Class_0002A9A8::~Class_0002A9A8() {
+}
+#endif
 
 #if FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_000139C4);
-#else
-void func_000139C4(M2C_UNK **arg0) {
-    *arg0 = &D_0002A9D0;
-    operator delete((void *) ((s32) arg0));
-}
-#endif
-
-void func_000139EC(M2C_UNK **arg0) {
-    *arg0 = &D_0002A9C0;
-}
-
-#if FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_000139FC);
-#endif
-
-#if FW_VERSION >= 350 && FW_VERSION < 352
-void func_00013A24(M2C_UNK **arg0) {
-    *arg0 = &D_0002A9A8;
-}
-
-void func_00013A34(M2C_UNK **arg0) {
-    *arg0 = &D_0002A9A8;
-    operator delete((void *) ((s32) arg0));
-}
-#endif
-
-#if FW_VERSION == 352
-void func_000139FC(M2C_UNK **arg0) {
-    *arg0 = &D_0002A9C0;
-    operator delete((void *) ((s32) arg0));
-}
-
-void func_00013A24(M2C_UNK **arg0) {
-    *arg0 = &D_0002A9A8;
-}
-
-void func_00013A34(M2C_UNK **arg0) {
-    *arg0 = &D_0002A9A8;
-    operator delete((void *) ((s32) arg0));
-}
-#else
 INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_00013A5C);
-#endif
-
-#if FW_VERSION == 352
-void func_00013A5C(struct Unk_func_00013A5C_0 *arg0) {
-    arg0->unk0 = &D_0002A910;
-    arg0->unk8 = &D_0002A9C0;
-}
 #else
-INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_00013A78);
+Class_0002A910::~Class_0002A910() {
+    this->unk8 = &D_0002A9C0;
+}
 #endif
 
-#if FW_VERSION == 352
-void func_00013A78(struct Unk_func_00013A78_0 *arg0) {
-    arg0->unk0 = &D_0002A910;
-    arg0->unk8 = &D_0002A9C0;
-    operator delete((void *) ((s32) arg0));
-}
+#if FW_VERSION < 352
+INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_00013A78);
 #endif
 
 void func_00013AAC(struct Unk_func_00013AAC_0 *arg0, s32 arg1) {
@@ -409,13 +341,23 @@ INCLUDE_RODATA("nonmatchings/premo_plugin_011B50", D_0002A878);
 
 INCLUDE_RODATA("nonmatchings/premo_plugin_011B50", D_0002A910);
 
+#if FW_VERSION == 352
+__asm__(".globl _ZTV14Class_0002A910\n_ZTV14Class_0002A910 = D_0002A910 - 8\n");
+#endif
+
 #if FW_VERSION >= 350
 INCLUDE_RODATA("nonmatchings/premo_plugin_011B50", D_0002A9A8);
+
+__asm__(".globl _ZTV14Class_0002A9A8\n_ZTV14Class_0002A9A8 = D_0002A9A8 - 8\n");
 #endif
 
 INCLUDE_RODATA("nonmatchings/premo_plugin_011B50", D_0002A9C0);
 
+__asm__(".globl _ZTV14Class_0002A9C0\n_ZTV14Class_0002A9C0 = D_0002A9C0 - 8\n");
+
 INCLUDE_RODATA("nonmatchings/premo_plugin_011B50", D_0002A9D0);
+
+__asm__(".globl _ZTV14Class_0002A9D0\n_ZTV14Class_0002A9D0 = D_0002A9D0 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/premo_plugin_011B50", D_0002A9D8);
 

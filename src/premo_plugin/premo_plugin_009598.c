@@ -1324,41 +1324,18 @@ INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_0001080C);
 INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_00010860);
 
 INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_00010994);
+
+void func_00010CC4(void) {
+}
 #endif
 
 #if FW_VERSION >= 350 && FW_VERSION < 352
-void func_00010CC4(void) {
-}
-
 INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_00010CCC);
-
-INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_00010CF0);
-
-INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_00010DB8);
-
-void func_00010E4C(void) {
-    struct Unk_func_00010E4C_temp_v0 *temp_v0;
-
-    temp_v0 = func_00002478();
-    if (temp_v0->unk314 != 0) {
-
-    } else if (func_000090E0((u8 *)temp_v0 + 0x240, 4) != 0x800201AF) {
-        func_00006E3C((s32) temp_v0, 3);
-        func_00010DB8();
-    }
-}
 #endif
 
 #if FW_VERSION < 330
 INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_00009D30);
-#endif
 
-#if FW_VERSION == 352
-void func_00010CC4(void) {
-}
-#endif
-
-#if FW_VERSION < 330
 void func_00010CCC(void) {
     vsh::ShowButtonNavigation_Enter((bool) 1);
     vsh::ShowButtonNavigation_Back((bool) 1);
@@ -1379,11 +1356,11 @@ INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_00009E24);
 INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_00009EA8);
 #endif
 
-#if FW_VERSION == 352
+#if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_00010CF0);
 #endif
 
-#if FW_VERSION < 330 || FW_VERSION == 352
+#if FW_VERSION < 330 || FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_00010DB8);
 #endif
 
@@ -1401,7 +1378,7 @@ void func_00010E4C(void) {
 }
 #endif
 
-#if FW_VERSION == 352
+#if FW_VERSION >= 350
 void func_00010E4C(void) {
     struct Unk_func_00010E4C_temp_v0 *temp_v0;
 
