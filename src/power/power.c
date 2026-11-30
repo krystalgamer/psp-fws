@@ -415,7 +415,40 @@ void _scePowerLowBatteryCallback(s32 enable, void *argp) {
 }
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION < 201
+s32 scePowerWaitRequestCompletion(void) {
+    u32 oldK1;
+    s32 status;
+    u32 flags;
+
+    oldK1 = shiftK1();
+    status = sceKernelPollEventFlag(g_PowerSwitch.eventId, 0xFFFFFFFF, 1, &flags);
+    if (status < 0 && status != (s32)0x800201AF) {
+        setK1(oldK1);
+        return status;
+    }
+    if ((flags & 0x70) == 0) {
+        setK1(oldK1);
+        return 0;
+    }
+    if ((flags & 0x20000) == 0) {
+        status = sceKernelWaitEventFlag(g_PowerSwitch.eventId, 0x20000, 1, &flags, NULL);
+        if (status < 0) {
+            setK1(oldK1);
+            return status;
+        }
+    }
+    status = sceKernelWaitEventFlag(g_PowerSwitch.eventId, 0x40000, 1, &flags, NULL);
+    if (status < 0) {
+        setK1(oldK1);
+        return status;
+    }
+    setK1(oldK1);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/power", scePowerWaitRequestCompletion);
 #endif
 
