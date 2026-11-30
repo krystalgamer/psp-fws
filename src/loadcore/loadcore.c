@@ -2339,7 +2339,28 @@ s32 func_00006550(const char *s) {
     return len;
 }
 
+#if FW_VERSION < 250
+void *func_00006584(void *dst, const void *src, s32 n) {
+    u8 *d;
+    const u8 *s;
+    s32 i;
+
+    if (dst == NULL)
+        return NULL;
+    if ((((u32)dst | (u32)src | n) & 3) == 0)
+        return func_00005FF0(dst, src, n);
+    d = dst;
+    s = src;
+    i = n;
+    while (i > 0) {
+        i--;
+        *d++ = *s++;
+    }
+    return dst;
+}
+#else
 INCLUDE_ASM("nonmatchings/loadcore", func_00006584);
+#endif
 
 #if FW_VERSION < 250
 void *func_000065EC(void *p, s32 c, s32 n) {
