@@ -698,7 +698,20 @@ INCLUDE_ASM("nonmatchings/iofilemgr", module_reboot_before);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/iofilemgr", terminate_iofm);
+s32 terminate_iofm(s32 arg) {
+    s32 ret;
+
+    if (arg == 0) {
+        func_00002FA4();
+        ret = sceKernelFreeKTLS(g_ktls);
+        if (ret < 0)
+            Kprintf("iofilemgr.c:%s:sceKernelFreeKTLS failed 0x%08x\n", "terminate_iofm", ret);
+        ret = sceKernelDeleteHeap(g_heap);
+        if (ret < 0)
+            Kprintf("iofilemgr.c:%s:sceKernelDeleteHeap failed 0x%08x\n", "terminate_iofm", ret);
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/iofilemgr", async_loop);
 
@@ -789,7 +802,27 @@ s32 sceIoCloseAsync(SceUID fd) {
 }
 #endif
 
+#if FW_VERSION < 150
+s32 sceIoCloseAll(void) {
+    SceIoIob *iob;
+    s32 fd;
+    u32 oldK1 = shiftK1();
+
+    for (fd = 0; fd < 64; fd++) {
+        if (validate_fd(fd, 0, 4, 6, &iob) < 0)
+            continue;
+        if ((iob->i_flgs & 8) != 0)
+            continue;
+        if (iob->i_de != NULL && iob->i_de->d_dp->dt_func->df_close != NULL)
+            iob->i_de->d_dp->dt_func->df_close(iob);
+        free_iob(iob);
+    }
+    setK1(oldK1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/iofilemgr", sceIoCloseAll);
+#endif
 
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/iofilemgr", func_00001064);
