@@ -111,3 +111,4 @@ _nulldev_offt = 0x00003960; // type:func rom:0x39E0
 g_ktls = 0x00004E50;
 g_ioOverrangeFmt = 0x00004554;
 D_00004E48_v151 = 0x00004E58;
+g_heap = 0x00004E4C;
