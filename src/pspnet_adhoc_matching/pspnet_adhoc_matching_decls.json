@@ -117,6 +117,6 @@
   "func_00002374": "s32 func_00002374(void *arg0);",
   "func_00002948": "extern M2C_UNK func_00002948;",
   "func_000035DC": "extern M2C_UNK func_000035DC;",
-  "pmp_rexmt_handler": "extern M2C_UNK pmp_rexmt_handler;"
+  "pmp_rexmt_handler": "s32 pmp_rexmt_handler(void *arg0);"
  }
 }

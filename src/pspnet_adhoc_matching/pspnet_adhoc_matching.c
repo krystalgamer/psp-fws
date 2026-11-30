@@ -5,6 +5,7 @@
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "pspnet_adhoc_matching_decls.h"
+#include "pspnet_adhoc_matching_hand.h"
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", sceNetAdhocMatchingInit);
 
@@ -690,7 +691,24 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_000029A4);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION <= 152
+s32 pmp_rexmt_handler(void *arg0)
+{
+    char *c = arg0;
+    u32 f = *(u32 *)(c + 0x4C);
+
+    if (!(f & 1)) {
+        *(u32 *)(c + 0x4C) = f | 1;
+        *(s32 *)(c + 0x44) = 2;
+        *(void **)(c + 0x48) = c;
+        sceKernelSendMbx(*(u32 *)(c + 0x58), c + 0x3C);
+    }
+    *(s32 *)(c + 0x50) = 0;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", pmp_rexmt_handler);
+#endif
 
 s32 pmp_keepalive_handler(void *arg0) {
     s32 temp_a2;
@@ -1361,7 +1379,20 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002A74);
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00003424);
 #endif
 
+#if FW_VERSION <= 152
+void *func_00003560(void *ctx, const void *mac)
+{
+    void **p;
+
+    for (p = *(void ***)((char *)ctx + 0x6C); p != NULL; p = *p) {
+        if (func_00002E98(p + 2, mac, 6) == 0)
+            break;
+    }
+    return p;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00003560);
+#endif
 
 #if FW_VERSION >= 300
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00004018);
