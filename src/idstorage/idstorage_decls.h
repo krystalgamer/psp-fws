@@ -19,13 +19,15 @@ typedef struct {
     u8 unk15;
     u8 dirty;
     u8 unk17;
-    u32 unk18;
+    s16 indexPos; /* 0x18: block of the index (1.00) */
+    u16 unk1A;
     u32 unk1C;
     u16 index[512];
     SceIdStorageItem store[32];
     void *pool;
 } SceIdStorage;
 
+extern char D_0000217C[];
 extern s32 D_000021F0;
 extern SceIdStorage D_00006630;
 extern u8 D_00006644;

@@ -339,7 +339,7 @@ char *strcpy(char *d, const char *s);
 SceSize strlen(const char *s);
 char *strncpy(char *d, const char *s, SceSize n);
 s32 strtol(const char *s, char **end, s32 base);
-s32 terminate_iofm(s32);
+s32 terminate_iofm(s32 arg);
 s32 validate_fd(SceUID fd, s32 flags, s32 arg2, s32 arg3, SceIoIob **outIob);
 s32 xx_dir(const char *path, SceMode mode, s32 action);
 s32 xx_stat(const char *file, SceIoStat *stat, u32 bits, s32 get);

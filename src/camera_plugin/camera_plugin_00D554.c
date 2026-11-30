@@ -358,11 +358,7 @@ INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_000125C0);
 #if FW_VERSION >= 350 && FW_VERSION < 352
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_000126E8);
 
-INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_000128BC);
-
-void func_000128CC(M2C_UNK **arg0) {
-    *arg0 = &D_00023C38;
-    operator delete((void *) (arg0));
+Class_00023C38::~Class_00023C38() {
 }
 
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_000127B8);
@@ -377,6 +373,8 @@ void func_0001281C(void) {
 
 #if FW_VERSION >= 330 && FW_VERSION < 352
 INCLUDE_RODATA("nonmatchings/camera_plugin_00D554", D_00023C38);
+
+__asm__(".globl _ZTV14Class_00023C38\n_ZTV14Class_00023C38 = D_00023C38 - 8\n");
 #endif
 
 #if FW_VERSION < 350 || FW_VERSION == 352
@@ -384,20 +382,13 @@ INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_000126E8);
 #endif
 
 #if FW_VERSION >= 330 && FW_VERSION < 350
-INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_000128BC);
-
-void func_000128CC(M2C_UNK **arg0) {
-    *arg0 = &D_00023C38;
-    operator delete((void *) (arg0));
+Class_00023C38::~Class_00023C38() {
 }
 #endif
 
 #if FW_VERSION == 352
-void func_00012780(M2C_UNK **arg0) {
-    *arg0 = &D_00023C80;
+Class_00023C80::~Class_00023C80() {
 }
-
-INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_00012790);
 #endif
 
 #if FW_VERSION < 350 || FW_VERSION == 352
@@ -417,6 +408,8 @@ void func_0001281C(void) {
 }
 
 INCLUDE_RODATA("nonmatchings/camera_plugin_00D554", D_00023C80);
+
+__asm__(".globl _ZTV14Class_00023C80\n_ZTV14Class_00023C80 = D_00023C80 - 8\n");
 #endif
 
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_00012860);
@@ -830,6 +823,8 @@ INCLUDE_RODATA("nonmatchings/camera_plugin_00D554", D_00023E88);
 
 INCLUDE_RODATA("nonmatchings/camera_plugin_00D554", D_00023EB0);
 
+__asm__(".globl _ZTV16Class_00023EB0_5\n_ZTV16Class_00023EB0_5 = D_00023EB0 - 8\n");
+
 __asm__(".globl _ZTV16Class_00023EB0_4\n_ZTV16Class_00023EB0_4 = D_00023EB0 - 8\n");
 
 __asm__(".globl _ZTV16Class_00023EB0_3\n_ZTV16Class_00023EB0_3 = D_00023EB0 - 8\n");
@@ -838,11 +833,7 @@ __asm__(".globl _ZTV16Class_00023EB0_2\n_ZTV16Class_00023EB0_2 = D_00023EB0 - 8\
 
 __asm__(".globl _ZTV14Class_00023EB0\n_ZTV14Class_00023EB0 = D_00023EB0 - 8\n");
 
-INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_00017F7C);
-
-void func_00017F8C(M2C_UNK **arg0) {
-    *arg0 = &D_00023EB0;
-    operator delete((void *) (arg0));
+Class_00023EB0_5::~Class_00023EB0_5() {
 }
 #endif
 
@@ -1066,11 +1057,8 @@ INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_000179C0);
 
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_00017B18);
 
-void func_00017E44(M2C_UNK **arg0) {
-    *arg0 = &D_00023EF8;
+Class_00023EF8_5::~Class_00023EF8_5() {
 }
-
-INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_00017E54);
 #endif
 
 #if FW_VERSION < 310
@@ -1134,6 +1122,8 @@ s32 func_00017F18(void) {
 INCLUDE_RODATA("nonmatchings/camera_plugin_00D554", D_00023ED0);
 
 INCLUDE_RODATA("nonmatchings/camera_plugin_00D554", D_00023EF8);
+
+__asm__(".globl _ZTV16Class_00023EF8_5\n_ZTV16Class_00023EF8_5 = D_00023EF8 - 8\n");
 
 __asm__(".globl _ZTV16Class_00023EF8_4\n_ZTV16Class_00023EF8_4 = D_00023EF8 - 8\n");
 
@@ -1378,8 +1368,8 @@ void func_0001AA64(s32 arg0, s32 arg1, s32 arg2) {
     ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::SetStyle((int) (arg1), (int) (arg2));
 }
 
-void func_0001AA80(s32 arg0) {
-    _ZN3paf9PhSRender8SetStyleEif(arg0 + 8);
+void func_0001AA80(s32 arg0, s32 arg1, float farg0) {
+    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::SetStyle((int) (arg1), (float) (farg0));
 }
 
 void func_0001AA9C(s32 arg0, s32 arg1, s32 arg2) {
@@ -1522,6 +1512,8 @@ INCLUDE_RODATA("nonmatchings/camera_plugin_00D554", D_000241E0);
 
 INCLUDE_RODATA("nonmatchings/camera_plugin_00D554", D_00022C20);
 
+__asm__(".globl _ZTV16Class_00022C20_6\n_ZTV16Class_00022C20_6 = D_00022C20 - 8\n");
+
 __asm__(".globl _ZTV16Class_00022C20_5\n_ZTV16Class_00022C20_5 = D_00022C20 - 8\n");
 
 __asm__(".globl _ZTV16Class_00022C20_4\n_ZTV16Class_00022C20_4 = D_00022C20 - 8\n");
@@ -1530,13 +1522,7 @@ __asm__(".globl _ZTV16Class_00022C20_3\n_ZTV16Class_00022C20_3 = D_00022C20 - 8\
 
 __asm__(".globl _ZTV16Class_00022C20_2\n_ZTV16Class_00022C20_2 = D_00022C20 - 8\n");
 
-void func_00018248(s32 **arg0) {
-    *arg0 = &D_00022C20;
-}
-
-void func_00018258(M2C_UNK **arg0) {
-    *arg0 = &D_00022C20;
-    operator delete((void *) (arg0));
+Class_00022C20_6::~Class_00022C20_6() {
 }
 
 void func_00018280(void *arg0, s32 arg1, s32 arg2, s32 arg3) {

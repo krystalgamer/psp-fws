@@ -77,6 +77,7 @@ INCLUDE_ASM("nonmatchings/usbstormgr", func_000002F8);
 
 #if FW_VERSION < 340
 INCLUDE_ASM("nonmatchings/usbstormgr", func_000003C8);
+#endif
 
 #if FW_VERSION == 100
 s32 func_00000468(s32 arg)
@@ -91,10 +92,13 @@ s32 func_00000468(s32 arg)
     }
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 340
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00000468);
 #endif
-#else
+
+#if FW_VERSION >= 340
 INCLUDE_ASM("nonmatchings/usbstormgr", func_000003C4);
 
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00000480);
@@ -142,9 +146,7 @@ s32 func_0000050C(s32 arg0, s32 arg1) {
     }
     return var_v1;
 }
-#endif
 
-#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 151
 s32 func_00000538(s32 a, u8 *p, s32 c)
 {
     switch (*p) {
@@ -228,7 +230,7 @@ INCLUDE_ASM("nonmatchings/usbstormgr", func_00000C30);
 
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00000E74);
 
-#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 151
+#if FW_VERSION < 152
 s32 func_00000F68(struct Unk_func_0000019C_0 *arg0, struct Unk_func_0000019C_1 *arg1)
 {
     UsbstormgrState *s = (UsbstormgrState *)&D_00004B00;
@@ -316,7 +318,25 @@ INCLUDE_ASM("nonmatchings/usbstormgr", func_00001B78);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/usbstormgr", func_00001868);
+s32 func_00001868(void)
+{
+    u32 *p;
+    s32 i, j;
+    s32 ret;
+
+    p = D_00004B48;
+    for (i = 0; i < 16; i++) {
+        p++;
+        for (j = 0; j < 7; j++, p++) {
+            ret = -1;
+            if (*p != 0)
+                goto end;
+        }
+    }
+    ret = 0;
+end:
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 152
@@ -508,7 +528,7 @@ s32 func_00003C78(void)
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00003C78);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 s32 module_start(void)
 {
     memset(&D_00004B00, 0, 0x68);
@@ -520,7 +540,7 @@ s32 module_start(void)
 INCLUDE_ASM("nonmatchings/usbstormgr", module_start);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 s32 module_stop(void)
 {
     if (sceUsbstor_internal_2CAFEFF1(D_00005130) < 0)

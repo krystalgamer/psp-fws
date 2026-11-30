@@ -15,7 +15,32 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_00005C9C);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetSocket);
+s32 sceNetInetSocket(s32 domain, s32 type, s32 protocol)
+{
+    struct SceNetInetWaiter *w;
+    struct socket *so;
+    s32 fd;
+    s32 s;
+    s32 error;
+
+    w = _sce_pspnet_thread_enter();
+    if (w == NULL)
+        return -1;
+    error = 0x18;
+    s = _sce_pspnet_spllock();
+    fd = falloc();
+    if (fd < 0)
+        goto out;
+    error = socreate(domain, &so, type, protocol);
+    if (error)
+        goto out;
+    so->so_fd = fd;
+out:
+    _sce_pspnet_splunlock(s);
+    if (_sce_pspnet_thread_leave(w, error) < 0)
+        return -1;
+    return so->so_fd;
+}
 #endif
 
 #if FW_VERSION >= 282
@@ -604,19 +629,13 @@ s32 pollscan(void *p, struct pollfd *fds, s32 nfd, s32 *retval) {
 }
 
 void func_00007E00(struct SceNetInetWaiter *w, struct SceNetInetPollfd *fds, s32 n) {
-    struct socket *so;
-    s32 i;
-    for (i = 0; i < n; i++, fds++) {
-        so = getsock(fds->fd);
-        if (so != NULL && so->so_waiter == NULL) {
-            so->so_waiter = w;
-            so->so_selnext = w->sockets;
-            w->sockets = so;
-        }
-    }
+    poll_waiter(w, fds, n, 0);
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_00007E78);
+void func_00007E78(struct SceNetInetWaiter *w, struct SceNetInetPollfd *fds, s32 n)
+{
+    poll_waiter(w, fds, n, 1);
+}
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", _sce_pspnet_ioctl_wait);
 
@@ -878,7 +897,55 @@ s32 sceNetInetSocketAbort(s32 s) {
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetSocketAbort);
 #endif
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_00008704);
+s32 func_00008704(s32 a0, s32 a1, s32 a2, s32 a3)
+{
+    struct SceNetInetWaiter *w = (struct SceNetInetWaiter *)a0;
+    u32 *ibitp = (u32 *)a1;
+    s32 nfd = a2;
+    s32 msk, i, j, fd;
+    s32 bits;
+    struct socket *so;
+
+    for (msk = 0; msk < 3; msk++) {
+        for (i = 0; i < nfd; i += 32) {
+            bits = *ibitp++;
+            while ((j = ffs_inline(bits)) && (fd = i + --j) < nfd) {
+                bits &= ~(1 << j);
+                so = getsock(fd);
+                if (so == NULL)
+                    continue;
+                if (a3 == 0) {
+                    if (so->so_waiter == NULL) {
+                        struct socket *n = w->sockets;
+                        so->so_waiter = w;
+                        w->sockets = so;
+                        so->so_selnext = n;
+                    }
+                } else if (a3 == 1) {
+                    if (so->so_waiter == w) {
+                        struct socket *p;
+                        so->so_waiter = NULL;
+                        p = w->sockets;
+                        if (p == so) {
+                            w->sockets = so->so_selnext;
+                        } else {
+                            for (;;) {
+                                if (p == NULL)
+                                    break;
+                                if (p->so_selnext != so) {
+                                    p = p->so_selnext;
+                                    continue;
+                                }
+                                p->so_selnext = so->so_selnext;
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
 
 #if FW_VERSION < 201
 s32 func_00008874(void *oldp, u32 *oldlenp, void *newp, u32 newlen, char *str, u32 maxlen) {
@@ -1058,10 +1125,6 @@ s32 sysctl_struct(void *oldp, u32 *oldlenp, void *newp, u32 newlen, void *sp, u3
 #else
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sysctl_struct);
 #endif
-
-
-
-
 
 #if FW_VERSION < 201
 s32 sysctl_rdstruct(void *oldp, u32 *oldlenp, void *newp, const void *sp, u32 len) {
@@ -1281,7 +1344,6 @@ struct ifaddr *ifa_ifwithaf(s32 af) {
     }
     return NULL;
 }
-
 
 #if FW_VERSION < 282
 void func_000093F0(s32 arg0) {

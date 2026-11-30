@@ -75,6 +75,22 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV14Class_0002A540 is data (vptr = label - 8 + 8) */
+class Class_0002A540 {
+public:
+    virtual ~Class_0002A540();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0002ABF0 is data (vptr = label - 8 + 8) */
+class Class_0002ABF0 {
+public:
+    virtual ~Class_0002ABF0();
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_0002B928 is data (vptr = label - 8 + 8) */
 class Class_0002B928 {
 public:
@@ -532,6 +548,8 @@ typedef float f32;
 typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
+typedef struct Class_0002A540 Class_0002A540;
+typedef struct Class_0002ABF0 Class_0002ABF0;
 typedef struct Class_0002B928 Class_0002B928;
 typedef struct FixedAlloc FixedAlloc;
 typedef struct Framework Framework;
@@ -540,6 +558,12 @@ typedef struct PageManager PageManager;
 typedef struct PhHandler PhHandler;
 typedef struct PhList PhList;
 typedef struct PhXmBar PhXmBar;
+struct Class_0002A540 {
+    void *vptr;
+};
+struct Class_0002ABF0 {
+    void *vptr;
+};
 struct Class_0002B928 {
     void *vptr;
 };
@@ -911,11 +935,16 @@ s32 Job_isCanceled(M2C_UNK);
 M2C_UNK PhiPostSystemEvent(M2C_UNK, s32, s32);
 void _ZN11PageManager4ExitEv(void *arg0);
 void _ZN11PageManager5ClearEv(struct Unk_vsh_7ADF6A69_0 *arg0);
+void _ZN14Class_0002A540D0Ev(M2C_UNK **arg0);
+void _ZN14Class_0002A540D1Ev(M2C_UNK **arg0);
+void _ZN14Class_0002ABF0D0Ev(M2C_UNK **arg0);
+#if FW_VERSION == 100
+void _ZN14Class_0002ABF0D1Ev(M2C_UNK **arg0);
+#endif
 void _ZN14Class_0002B928D0Ev(M2C_UNK **arg0);
 void _ZN14Class_0002B928D1Ev(M2C_UNK **arg0);
 M2C_UNK _ZN3paf4View16PlayAnimSequenceEPNS_8PhWidgetEPKc(s32, s32, M2C_UNK *);
 M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(s32, M2C_UNK *);
-void _ZN3paf4View9PageCloseEPKc(s32, M2C_UNK *);
 M2C_UNK _ZN3paf7PhXmBar6RedrawEii(s32, s32, M2C_UNK, s32);
 M2C_UNK _ZN3paf8PhWidget8HideFadeEfbi(f32, s32, M2C_UNK, M2C_UNK);
 M2C_UNK _ZN3paf9PhHandler11KillTimerCBEi(s32, M2C_UNK);
@@ -927,9 +956,6 @@ void _ZN3vsh15RaiseFatalErrorEj(s32 arg0);
 M2C_UNK _ZN3vsh9PowerLockD1Ev(void *);
 s32 _ZNK3paf4View10FindWidgetEPKc(s32, M2C_UNK *);
 s32 _ZNK3paf4View8PageRootEPKc(s32, M2C_UNK *);
-#if FW_VERSION == 100
-M2C_UNK _ZdlPv(s32);
-#endif
 M2C_UNK func_00000000(...);
 s32 func_000002B4(void);
 void func_00000310(void);

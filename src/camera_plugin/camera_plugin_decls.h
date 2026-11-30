@@ -51,6 +51,7 @@ public:
     int SetStyle(int, int);
     int SetStyle(int, vec4 const&);
     int GetStyle(int, float&) const;
+    int SetStyle(int, float);
 };
 }
 #endif
@@ -60,6 +61,14 @@ public:
 class Class_00020478 : public paf::PhWidget {
 public:
     virtual ~Class_00020478();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00022AE8 is data (vptr = label - 8 + 8) */
+class Class_00022AE8 {
+public:
+    virtual ~Class_00022AE8();
 };
 #endif
 
@@ -105,10 +114,34 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV16Class_00022C20_6 is data (vptr = label - 8 + 8) */
+class Class_00022C20_6 {
+public:
+    virtual ~Class_00022C20_6();
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_00023B30 is data (vptr = label - 8 + 8) */
 class Class_00023B30 {
 public:
     virtual ~Class_00023B30();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00023C38 is data (vptr = label - 8 + 8) */
+class Class_00023C38 {
+public:
+    virtual ~Class_00023C38();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00023C80 is data (vptr = label - 8 + 8) */
+class Class_00023C80 {
+public:
+    virtual ~Class_00023C80();
 };
 #endif
 
@@ -178,6 +211,14 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV16Class_00023EB0_5 is data (vptr = label - 8 + 8) */
+class Class_00023EB0_5 {
+public:
+    virtual ~Class_00023EB0_5();
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_00023EF8 is data (vptr = label - 8 + 8) */
 class Class_00023EF8 {
 public:
@@ -206,6 +247,14 @@ public:
 class Class_00023EF8_4 {
 public:
     virtual ~Class_00023EF8_4();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_00023EF8_5 is data (vptr = label - 8 + 8) */
+class Class_00023EF8_5 {
+public:
+    virtual ~Class_00023EF8_5();
 };
 #endif
 
@@ -619,12 +668,16 @@ struct Unk_vt_func_0001ACB4_arg0 {
 
 #ifndef __cplusplus
 typedef struct Class_00020478 Class_00020478;
+typedef struct Class_00022AE8 Class_00022AE8;
 typedef struct Class_00022C20 Class_00022C20;
 typedef struct Class_00022C20_2 Class_00022C20_2;
 typedef struct Class_00022C20_3 Class_00022C20_3;
 typedef struct Class_00022C20_4 Class_00022C20_4;
 typedef struct Class_00022C20_5 Class_00022C20_5;
+typedef struct Class_00022C20_6 Class_00022C20_6;
 typedef struct Class_00023B30 Class_00023B30;
+typedef struct Class_00023C38 Class_00023C38;
+typedef struct Class_00023C80 Class_00023C80;
 typedef struct Class_00023D78 Class_00023D78;
 typedef struct Class_00023E20 Class_00023E20;
 typedef struct Class_00023E20_2 Class_00023E20_2;
@@ -633,16 +686,21 @@ typedef struct Class_00023EB0 Class_00023EB0;
 typedef struct Class_00023EB0_2 Class_00023EB0_2;
 typedef struct Class_00023EB0_3 Class_00023EB0_3;
 typedef struct Class_00023EB0_4 Class_00023EB0_4;
+typedef struct Class_00023EB0_5 Class_00023EB0_5;
 typedef struct Class_00023EF8 Class_00023EF8;
 typedef struct Class_00023EF8_2 Class_00023EF8_2;
 typedef struct Class_00023EF8_3 Class_00023EF8_3;
 typedef struct Class_00023EF8_4 Class_00023EF8_4;
+typedef struct Class_00023EF8_5 Class_00023EF8_5;
 typedef struct Class_00023FC0 Class_00023FC0;
 typedef struct FixedAlloc FixedAlloc;
 typedef struct MessageDialog MessageDialog;
 typedef struct PhSRender PhSRender;
 typedef struct PhSpin PhSpin;
 struct Class_00020478 {
+    void *vptr;
+};
+struct Class_00022AE8 {
     void *vptr;
 };
 struct Class_00022C20 {
@@ -660,7 +718,16 @@ struct Class_00022C20_4 {
 struct Class_00022C20_5 {
     void *vptr;
 };
+struct Class_00022C20_6 {
+    void *vptr;
+};
 struct Class_00023B30 {
+    void *vptr;
+};
+struct Class_00023C38 {
+    void *vptr;
+};
+struct Class_00023C80 {
     void *vptr;
 };
 struct Class_00023D78 {
@@ -691,6 +758,9 @@ struct Class_00023EB0_3 {
 struct Class_00023EB0_4 {
     void *vptr;
 };
+struct Class_00023EB0_5 {
+    void *vptr;
+};
 struct Class_00023EF8 {
     void *vptr;
 };
@@ -701,6 +771,9 @@ struct Class_00023EF8_3 {
     void *vptr;
 };
 struct Class_00023EF8_4 {
+    void *vptr;
+};
+struct Class_00023EF8_5 {
     void *vptr;
 };
 struct Class_00023FC0 {
@@ -844,11 +917,15 @@ M2C_UNK InputDevice_PspPad_Unlock(...);
 M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, s32, M2C_UNK, M2C_UNK, void (*)());
 void _ZN14Class_00020478D0Ev(s32 **arg0);
 void _ZN14Class_00020478D1Ev(s32 **arg0);
+void _ZN14Class_00022AE8D0Ev(M2C_UNK **arg0);
+void _ZN14Class_00022AE8D1Ev(M2C_UNK **arg0);
 void _ZN14Class_00022C20C1Ev(M2C_UNK **arg0);
 void _ZN14Class_00022C20C2Ev(M2C_UNK **arg0);
 void _ZN14Class_00022C20D0Ev(M2C_UNK **arg0);
 void _ZN14Class_00022C20D1Ev(M2C_UNK **arg0);
 s32 _ZN14Class_00022C20D2Ev(void);
+void _ZN14Class_00023C38D0Ev(M2C_UNK **arg0);
+void _ZN14Class_00023C80D1Ev(M2C_UNK **arg0);
 void _ZN14Class_00023D78D0Ev(void *arg0);
 void _ZN14Class_00023D78D1Ev(struct Unk_func_00015934_0 *arg0);
 void _ZN14Class_00023D78D2Ev(struct Unk_func_000158EC_0 *arg0);
@@ -872,19 +949,22 @@ void _ZN16Class_00022C20_4D2Ev(s32 **arg0);
 void _ZN16Class_00022C20_5D0Ev(M2C_UNK **arg0);
 void _ZN16Class_00022C20_5D1Ev(s32 **arg0);
 void _ZN16Class_00022C20_5D2Ev(s32 **arg0);
+void _ZN16Class_00022C20_6D0Ev(M2C_UNK **arg0);
+void _ZN16Class_00022C20_6D1Ev(s32 **arg0);
 void _ZN16Class_00023E20_2D1Ev(M2C_UNK **arg0);
 void _ZN16Class_00023E20_3D1Ev(M2C_UNK **arg0);
 void _ZN16Class_00023EB0_2D0Ev(M2C_UNK **arg0);
 void _ZN16Class_00023EB0_3D0Ev(M2C_UNK **arg0);
 void _ZN16Class_00023EB0_4D0Ev(M2C_UNK **arg0);
+void _ZN16Class_00023EB0_5D0Ev(M2C_UNK **arg0);
 void _ZN16Class_00023EF8_2D1Ev(M2C_UNK **arg0);
 void _ZN16Class_00023EF8_2D2Ev(M2C_UNK **arg0);
 void _ZN16Class_00023EF8_3D1Ev(M2C_UNK **arg0);
 void _ZN16Class_00023EF8_3D2Ev(M2C_UNK **arg0);
 void _ZN16Class_00023EF8_4D1Ev(M2C_UNK **arg0);
 void _ZN16Class_00023EF8_4D2Ev(M2C_UNK **arg0);
+void _ZN16Class_00023EF8_5D1Ev(M2C_UNK **arg0);
 M2C_UNK _ZN3paf8PhWidgetD2Ev(void *self);
-M2C_UNK _ZN3paf9PhSRender8SetStyleEif(s32);
 M2C_UNK func_00000000(...);
 void func_0000015C(s32 arg0);
 void func_00000180_v300(void);
@@ -1280,7 +1360,7 @@ s32 func_0001A948(s32 arg0);
 void func_0001AA08(s32 **arg0);
 void func_0001AA3C(struct Unk_func_0001AA3C_0 *arg0, s32 arg1);
 void func_0001AA64(s32 arg0, s32 arg1, s32 arg2);
-void func_0001AA80(s32 arg0);
+void func_0001AA80(s32 arg0, s32 arg1, float farg0);
 void func_0001AA9C(s32 arg0, s32 arg1, s32 arg2);
 void func_0001ABDC(struct Unk_vt_func_0001ABDC_arg0 **arg0);
 void func_0001AC00(struct Unk_vt_func_0001AC00_arg0 **arg0);

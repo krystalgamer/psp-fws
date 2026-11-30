@@ -53,6 +53,7 @@
   "0_libsym_strrchr": "#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152 || FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260\n#define LIBSYM_strrchr __asm__(\"strrchr\")\n#else\n#define LIBSYM_strrchr\n#endif"
  },
  "vars": {
+  "D_00002A14": "extern const char *D_00002A14; /* hex digits */",
   "D_00002A19": "extern M2C_UNK D_00002A19;",
   "D_00002E11": "extern M2C_UNK D_00002E11;"
  }

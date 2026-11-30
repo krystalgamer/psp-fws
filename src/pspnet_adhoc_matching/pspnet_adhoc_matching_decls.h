@@ -16,7 +16,7 @@
 #define LIBSYM_memcmp
 #endif
 
-#if FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
 #define LIBSYM_memcpy __asm__("memcpy")
 #else
 #define LIBSYM_memcpy
@@ -140,6 +140,12 @@ struct Unk_func_00002CC0_0 {
     s32 unk6C;
 };
 
+struct MatchingThreads {
+    u8 unk0[0x38];
+    s32 thid;   
+    s32 mbx;    
+};
+
 extern s32 D_000033F4;
 extern s32 D_000033F8;
 extern s32 D_00003404;
@@ -168,6 +174,7 @@ void _sce_pspnet_pmp_malloc_term(void);
 void _sce_pspnet_pmp_stoptimer(void *arg0);
 void _sce_pspnet_pmp_unlock(s32 arg0);
 void func_00000D58(void *arg0, s32 *arg1);
+s32 func_00000DBC(SceSize args, void *argp);
 void func_0000113C(struct Unk_func_0000113C_0 *arg0, s32 *arg1);
 void func_0000181C(void *arg0);
 void func_00001A74(void *arg0);
@@ -193,6 +200,7 @@ s32 func_000026F8(void);
 s32 func_00002708(void);
 void func_00002794(struct Unk_func_00002794_0 *arg0, s32 *arg1);
 void func_000027D8(void);
+s32 func_000027FC(SceSize args, void *argp);
 s32 func_00002824(s32 arg0);
 s32 func_000028B4(void);
 void func_000029F8(struct Unk_func_000029F8_0 *arg0, struct Unk_func_000029F8_1 *arg1);

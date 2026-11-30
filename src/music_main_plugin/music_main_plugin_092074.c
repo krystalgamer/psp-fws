@@ -513,22 +513,9 @@ Class_00097CA8::~Class_00097CA8() {
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_00085920);
 
-void _ZN14Class_00097D00C2Ei(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00097D00;
-    M2C_FIELD(arg0, s32 *, 4) = -1;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    sce_paf_private_memcpy(arg0 + 8, arg1, 4);
-}
+Class_00097D00::Class_00097D00(s32 arg1) : unk4(-1), unkC(0), unk10(0), unk14(0) {
+    sce_paf_private_memcpy((u8 *) this + 8, arg1, 4);
 
-void _ZN14Class_00097D00C1Ei(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00097D00;
-    M2C_FIELD(arg0, s32 *, 4) = -1;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    sce_paf_private_memcpy(arg0 + 8, arg1, 4);
 }
 
 Class_00097D00::~Class_00097D00() {

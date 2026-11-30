@@ -333,6 +333,11 @@ public:
 /* vtable _ZTV14Class_00097D00 (vptr D_00097D00) */
 class Class_00097D00 {
 public:
+    s32 unk4;
+    u8 pad8[0x4];
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
     Class_00097D00();
     Class_00097D00(s32 arg1);
     virtual ~Class_00097D00();
@@ -4931,12 +4936,22 @@ struct Class_00097CF0 {
 };
 struct Class_00097D00 {
     void *vptr;
+    s32 unk4;
+    u8 pad8[0x4];
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
 };
 struct Class_00097D20 {
     void *vptr;
 };
 struct Class_00097D30 {
     void *vptr;
+    s32 unk4;
+    u8 pad8[0x4];
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
 };
 struct Class_00097D48 {
     void *vptr;
@@ -4963,6 +4978,11 @@ struct Class_00097DC8_v271 {
 };
 struct Class_00097DD8 {
     void *vptr;
+    s32 unk4;
+    u8 pad8[0x4];
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
 };
 struct Class_00097DF8 {
     void *vptr;
@@ -4993,18 +5013,33 @@ struct Class_00097EB0 {
 };
 struct Class_00097EC0 {
     void *vptr;
+    s32 unk4;
+    u8 pad8[0x4];
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
 };
 struct Class_00097EE0 {
     void *vptr;
 };
 struct Class_00097EF0 {
     void *vptr;
+    s32 unk4;
+    u8 pad8[0x4];
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
 };
 struct Class_00097F10 {
     void *vptr;
 };
 struct Class_00097F20 {
     void *vptr;
+    s32 unk4;
+    u8 pad8[0x4];
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
 };
 struct Class_00097F48 {
     void *vptr;
@@ -5017,12 +5052,22 @@ struct Class_00097F78 {
 };
 struct Class_00097F88 {
     void *vptr;
+    s32 unk4;
+    u8 pad8[0x4];
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
 };
 struct Class_00097FB0 {
     void *vptr;
 };
 struct Class_00097FC0 {
     void *vptr;
+    s32 unk4;
+    u8 pad8[0x4];
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
 };
 struct Class_00098068 {
     void *vptr;
@@ -5041,6 +5086,11 @@ struct Class_00098188 {
 };
 struct Class_00098198 {
     void *vptr;
+    s32 unk4;
+    u8 pad8[0x4];
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
 };
 struct Class_00099190 {
     void *vptr;
@@ -5293,6 +5343,11 @@ struct Class_0009F0F8 {
 };
 struct Class_0009F108 {
     void *vptr;
+    s32 unk4;
+    u8 pad8[0x4];
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
 };
 struct Class_0009F560 {
     void *vptr;

@@ -31,6 +31,9 @@
 extern s32 D_00002390;
 extern s32 D_00003D90;
 
+#if FW_VERSION == 100
+M2C_UNK D_00003BEC();
+#endif
 s32 *func_00000A9C(void *arg0);
 void *func_00001D28(const void *s, int c, int n) LIBSYM_memchr;
 s32 func_00001D60(s32, s32);
@@ -44,6 +47,9 @@ void func_00002118(void);
 void func_000021C4(void *arg0);
 s32 module_start(void);
 s32 module_stop(void);
+#if FW_VERSION == 100
+s32 sceKernelCreateVpl(void *, s32, u32, u32, void *);
+#endif
 s32 sceKernelDeleteVpl(s32);
 s32 sceKernelFreeVpl(s32, void *);
 s32 sceNetAdhocDownloadInitServer(s32 arg0);

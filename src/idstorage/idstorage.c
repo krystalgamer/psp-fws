@@ -69,7 +69,86 @@ INCLUDE_RODATA("nonmatchings/idstorage", D_000021CC);
 
 INCLUDE_RODATA("nonmatchings/idstorage", D_0000217C);
 
+#if FW_VERSION == 100
+s32 sceIdStorageInit(void) {
+    u8 extra[16];
+    s32 ret;
+    s32 i;
+    u32 blk;
+
+    memset(&D_00006630, 0, sizeof(D_00006630));
+    if (sceNandGetPageSize() != 0x200)
+        return -1;
+    sceNandSetWriteProtect(0);
+    D_00006630.pagesPerBlock = sceNandGetPagesPerBlock();
+    ret = sceKernelCreateFpl(D_0000217C, 1, 1, 0x4000, 1, NULL);
+    if (ret < 0)
+        return ret;
+    D_00006630.fpl = ret;
+    ret = sceKernelAllocateFpl(ret, &D_00006630.pool, NULL);
+    if (ret < 0)
+        goto delfpl;
+    ret = sceKernelCreateSema(D_0000217C, 1, 1, 1, NULL);
+    if (ret < 0)
+        goto delfpl;
+    D_00006630.sema = ret;
+    D_00006630.owner = -1;
+    ret = sceNandLock(0);
+    if (ret < 0)
+        return ret;
+    D_00006630.unk10 = -1;
+    for (blk = 0; blk < 0x200; blk += D_00006630.pagesPerBlock) {
+        ret = sceNandReadExtraOnly(blk + 0x600, extra, 1);
+        if (ret == 0) {
+            i = extra[5];
+            if (i != 0xFF) {
+                ret = -1;
+            } else {
+                if (extra[6] == 0xC9 && extra[7] == 0xE4 && extra[8] == 0x5A && extra[9] == 0xA5) {
+                    D_00006630.unk15 = 1;
+                    D_00006630.unk10 = 0;
+                    break;
+                }
+                ret = sceNandCollectEcc(extra + 4, ((extra[0xD] << 8) | extra[0xC]) & 0xFFF);
+                if (ret != -3 && extra[6] == 0x73) {
+                    D_00006630.unk10 = extra[7];
+                    if (extra[8] >= 2) {
+                        ret = -1;
+                    } else {
+                        if (extra[9] >= 2)
+                            D_00006630.unk15 = 1;
+                        break;
+                    }
+                }
+            }
+        }
+    }
+    if (D_00006630.unk10 == 0)
+        ret = -1;
+    if (ret == 0) {
+        for (i = 0; i < 4; i++) {
+            ret = sceNandReadPages(blk + 0x600, D_00006630.index, NULL, 2);
+            if (ret >= 0)
+                break;
+        }
+    }
+    if (ret < 0) {
+        Kprintf("ID storage is unformated\n");
+        D_00006630.formatted = 0;
+    } else {
+        D_00006630.indexPos = blk;
+        D_00006630.formatted = 1;
+    }
+    sceKernelRegisterSysEventHandler(&D_000021F0);
+    sceNandUnlock();
+    return 0;
+delfpl:
+    sceKernelDeleteFpl(D_00006630.fpl);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/idstorage", sceIdStorageInit);
+#endif
 
 #if FW_VERSION < 271
 s32 _sceIdStorageSysEventHandler(s32 id, char *name, void *param, s32 *res) {

@@ -33,6 +33,10 @@ Class_0002C150::~Class_0002C150() {
 
 INCLUDE_RODATA("nonmatchings/premo_plugin_02435C", D_0002C080);
 
+#if FW_VERSION < 330
+__asm__(".globl _ZTV14Class_0002C080\n_ZTV14Class_0002C080 = D_0002C080 - 8\n");
+#endif
+
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/premo_plugin_02435C", func_00024414);
 #else
@@ -115,7 +119,7 @@ INCLUDE_ASM("nonmatchings/premo_plugin_02435C", func_00024924);
 INCLUDE_ASM("nonmatchings/premo_plugin_02435C", func_000249A4);
 
 #if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_02435C", func_00024A24);
+INCLUDE_ASM("nonmatchings/premo_plugin_02435C", _ZN14Class_0002C1D0D2Ev);
 #endif
 
 #if FW_VERSION == 352
@@ -133,9 +137,9 @@ Class_0002C1D0::~Class_0002C1D0() {
 #endif
 
 #if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_02435C", func_00024A64);
+INCLUDE_ASM("nonmatchings/premo_plugin_02435C", _ZN14Class_0002C1D0D1Ev);
 
-INCLUDE_ASM("nonmatchings/premo_plugin_02435C", func_00024AA4);
+INCLUDE_ASM("nonmatchings/premo_plugin_02435C", _ZN14Class_0002C1D0D0Ev);
 #endif
 
 INCLUDE_ASM("nonmatchings/premo_plugin_02435C", func_00024AF4);
@@ -259,7 +263,7 @@ void func_0002586C(s32 arg0) {
 
 #if FW_VERSION >= 350 && FW_VERSION < 352
 void func_00025888(s32 arg0) {
-    func_00024A64(arg0 - 0x4C);
+    ((Class_0002C1D0 *) (arg0 - 0x4C))->Class_0002C1D0::~Class_0002C1D0();
 }
 #endif
 
@@ -277,7 +281,7 @@ void func_00025888(s32 arg0) {
 
 #if FW_VERSION >= 350 && FW_VERSION < 352
 void func_000258A4(s32 arg0) {
-    func_00024A64(arg0 - 0x30);
+    ((Class_0002C1D0 *) (arg0 - 0x30))->Class_0002C1D0::~Class_0002C1D0();
 }
 #endif
 
@@ -357,7 +361,9 @@ void func_0002599C(void) {
 
 INCLUDE_RODATA("nonmatchings/premo_plugin_02435C", D_0002C1D0);
 
-#if FW_VERSION < 350 || FW_VERSION == 352
+#if FW_VERSION >= 350 && FW_VERSION < 352
+__asm__(".globl _ZTV14Class_0002C1D0\n_ZTV14Class_0002C1D0 = D_0002C1D0 - 8\n");
+#else
 __asm__(".globl _ZTV14Class_0002C1D0\n_ZTV14Class_0002C1D0 = D_0002C1D0 - 8\n");
 #endif
 

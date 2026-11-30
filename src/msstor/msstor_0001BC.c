@@ -128,7 +128,30 @@ s32 func_000008B8(SceMSstorDev *dev, u8 cmd, s32 timeout) {
     return func_000077C4(sceMScmTPCSetCmd(dev->hc, cmd, &intr, timeout * 1000));
 }
 
-INCLUDE_ASM("nonmatchings/msstor_0001BC", func_000008F0);
+s32 func_000008F0(SceMSstorDev *dev, u32 block, s32 page, s32 cmdParam, u8 *extra, s32 withExtra) {
+    u8 buf[9];
+    s32 n;
+    u32 lo;
+
+    n = 5;
+    if (withExtra == 1) {
+        n = 6;
+        if (cmdParam != 0x80) {
+            buf[8] = extra[3];
+            n = 9;
+            buf[7] = extra[2];
+            buf[6] = extra[1];
+        }
+        buf[5] = extra[0];
+    }
+    buf[4] = page;
+    buf[3] = cmdParam;
+    lo = (u16)block;
+    buf[1] = lo >> 8;
+    buf[0] = block >> 16;
+    buf[2] = lo;
+    return func_00000978(dev, 0x11, n, buf);
+}
 
 INCLUDE_ASM("nonmatchings/msstor_0001BC", func_00000978);
 

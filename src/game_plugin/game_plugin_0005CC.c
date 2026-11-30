@@ -1,5 +1,6 @@
 /* lang: c++ */
-/* cflags: -O2 */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "game_plugin_decls.h"
 
@@ -158,13 +159,7 @@ INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000DA8);
 
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000DEC);
 
-void func_00000E68(M2C_UNK **arg0) {
-    *arg0 = &D_00011890;
-}
-
-void func_00000E78(s32 **arg0) {
-    *arg0 = &D_00011890;
-    operator delete((void *) (arg0));
+Class_00011890::~Class_00011890() {
 }
 #endif
 
@@ -357,11 +352,15 @@ INCLUDE_RODATA("nonmatchings/game_plugin_0005CC", D_000113BC);
 
 INCLUDE_RODATA("nonmatchings/game_plugin_0005CC", D_00011860);
 
+__asm__(".globl _ZTV14Class_00011860\n_ZTV14Class_00011860 = D_00011860 - 8\n");
+
 INCLUDE_RODATA("nonmatchings/game_plugin_0005CC", D_00011870);
 
 INCLUDE_RODATA("nonmatchings/game_plugin_0005CC", D_00011880);
 
 INCLUDE_RODATA("nonmatchings/game_plugin_0005CC", D_00011890);
+
+__asm__(".globl _ZTV14Class_00011890\n_ZTV14Class_00011890 = D_00011890 - 8\n");
 #endif
 
 #if FW_VERSION == 102
@@ -580,28 +579,11 @@ INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00001150);
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_000011C4);
 
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00001298);
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00001374);
-#endif
-
-#if FW_VERSION == 100
-void func_00001374(M2C_UNK **arg0) {
-    *arg0 = &D_00011860;
-    func_00000EA0((s32) ((u8 *) arg0 + 0x3C));
-    func_000011C4((s32) ((u8 *) arg0 + 0x1C));
-    func_000010E4((s32) ((u8 *) arg0 + 0xC));
-}
-#endif
-
-#if FW_VERSION < 271
-void func_000013BC(M2C_UNK **arg0) {
-    *arg0 = &D_00011860;
-    func_00000EA0((s32) ((u8 *) arg0 + 0x3C));
-    func_000011C4((s32) ((u8 *) arg0 + 0x1C));
-    func_000010E4((s32) ((u8 *) arg0 + 0xC));
-    operator delete((void *) (arg0));
+Class_00011860::~Class_00011860() {
+    func_00000EA0((s32) ((u8 *) (u8 *) this + 0x3C));
+    func_000011C4((s32) ((u8 *) (u8 *) this + 0x1C));
+    func_000010E4((s32) ((u8 *) (u8 *) this + 0xC));
 }
 #endif
 
@@ -612,13 +594,7 @@ INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000EA0);
 #if FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000DEC);
 
-void func_00000E68(M2C_UNK **arg0) {
-    *arg0 = &D_00011890;
-}
-
-void func_00000E78(s32 **arg0) {
-    *arg0 = &D_00011890;
-    operator delete((void *) (arg0));
+Class_00011890::~Class_00011890() {
 }
 #endif
 
@@ -672,12 +648,22 @@ INCLUDE_RODATA("nonmatchings/game_plugin_0005CC", D_00011758);
 
 #if FW_VERSION != 103
 INCLUDE_RODATA("nonmatchings/game_plugin_0005CC", D_00011860);
+#endif
 
+#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 271)
+__asm__(".globl _ZTV14Class_00011860\n_ZTV14Class_00011860 = D_00011860 - 8\n");
+#endif
+
+#if FW_VERSION != 103
 INCLUDE_RODATA("nonmatchings/game_plugin_0005CC", D_00011870);
 
 INCLUDE_RODATA("nonmatchings/game_plugin_0005CC", D_00011880);
 
 INCLUDE_RODATA("nonmatchings/game_plugin_0005CC", D_00011890);
+#endif
+
+#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 271) || FW_VERSION >= 282
+__asm__(".globl _ZTV14Class_00011890\n_ZTV14Class_00011890 = D_00011890 - 8\n");
 #endif
 
 #if FW_VERSION >= 310

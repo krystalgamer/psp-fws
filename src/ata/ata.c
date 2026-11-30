@@ -1319,7 +1319,6 @@ void func_00002570(s32 mode) {
     asm volatile("sync");
 }
 
-#if FW_VERSION >= 150
 void func_000025E4(s32 mode) {
     u32 v;
     switch (mode) {
@@ -1343,8 +1342,9 @@ void func_000025E4(s32 mode) {
     ATA_AHB_REG(0x14) = v;
     asm volatile("sync");
 }
-#else
-INCLUDE_ASM("nonmatchings/ata", func_000025E4);
+#if FW_VERSION < 150
+/* the 1.0x jump table is followed by a padding word */
+__asm__(".section .rodata\n.word 0\n.section .text");
 
 void func_00001ED8(s32 mode) {
     switch (mode) {

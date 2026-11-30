@@ -79,11 +79,11 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0001712C);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00017174);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_000171BC);
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", _ZN16Class_00025348_3D2Ev);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00017234);
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", _ZN16Class_00025348_3D1Ev);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_000172AC);
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", _ZN16Class_00025348_3D0Ev);
 #endif
 
 #if FW_VERSION < 271
@@ -228,17 +228,43 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_000184FC);
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00018540);
 #endif
 
-#if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0001022C);
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", _ZN14Class_0001FD00C2Ev);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0001022C);
+#endif
+
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", _ZN14Class_0001FD00C1Ev);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00010270);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", _ZN14Class_0001FD00D2Ev);
+#endif
+
+#if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_000102B4);
+#endif
 
+#if FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", _ZN14Class_0001FD00D1Ev);
+#endif
+
+#if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00010390);
+#endif
 
+#if FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", _ZN14Class_0001FD00D0Ev);
+#endif
+
+#if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0001046C);
 #endif
 

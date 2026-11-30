@@ -1146,3 +1146,5 @@ func_0000F064_v260 = 0x0000F064; // type:func rom:0xF0E4
 // shared names (tools/add_version.py) end
 _ZN14Class_0001EF18D1Ev = 0x000164C0; // type:func
 _ZN14Class_0001EF18D0Ev = 0x000164E8; // type:func
+_ZN14Class_000187C8D1Ev = 0x00001C54; // type:func
+_ZN14Class_000187C8D0Ev = 0x00001C64; // type:func

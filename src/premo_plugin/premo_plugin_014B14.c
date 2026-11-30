@@ -1,5 +1,7 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
 /* compiler[280-352]: 1.9.2 */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "premo_plugin_decls.h"
 
@@ -356,11 +358,11 @@ INCLUDE_ASM("nonmatchings/premo_plugin_014B14", func_00016BEC);
 
 INCLUDE_ASM("nonmatchings/premo_plugin_014B14", func_00016D1C);
 
-INCLUDE_ASM("nonmatchings/premo_plugin_014B14", func_00016E4C);
+INCLUDE_ASM("nonmatchings/premo_plugin_014B14", _ZN14Class_0002AD10D2Ev);
 
-INCLUDE_ASM("nonmatchings/premo_plugin_014B14", func_00016EE0);
+INCLUDE_ASM("nonmatchings/premo_plugin_014B14", _ZN14Class_0002AD10D1Ev);
 
-INCLUDE_ASM("nonmatchings/premo_plugin_014B14", func_00016F74);
+INCLUDE_ASM("nonmatchings/premo_plugin_014B14", _ZN14Class_0002AD10D0Ev);
 
 INCLUDE_RODATA("nonmatchings/premo_plugin_014B14", D_0002AC88);
 
@@ -460,7 +462,7 @@ s32 func_00017F2C(struct Unk_func_00017F2C_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/premo_plugin_014B14", func_00017F88);
 
-#if FW_VERSION >= 350 && FW_VERSION < 352
+#if FW_VERSION >= 350
 s32 func_00018058(struct Unk_func_00018058_0 *arg0) {
     s32 temp_a1;
 
@@ -469,26 +471,13 @@ s32 func_00018058(struct Unk_func_00018058_0 *arg0) {
     arg0->unk6C = (s32) (arg0->unk6C + temp_a1);
     return temp_a1;
 }
-#endif
-
-#if FW_VERSION < 350
+#else
 s32 func_00018058(struct Unk_func_00018058_0 *arg0) {
     s32 temp_a1;
 
     temp_a1 = M2C_FIELD(arg0, s32 *, 0x74);
     M2C_FIELD(arg0, s32 *, 0x74) = 0;
     M2C_FIELD(arg0, s32 *, 0x68) = (s32) (M2C_FIELD(arg0, s32 *, 0x68) + temp_a1);
-    return temp_a1;
-}
-#endif
-
-#if FW_VERSION == 352
-s32 func_00018058(struct Unk_func_00018058_0 *arg0) {
-    s32 temp_a1;
-
-    temp_a1 = arg0->unk7C;
-    arg0->unk7C = 0;
-    arg0->unk6C = (s32) (arg0->unk6C + temp_a1);
     return temp_a1;
 }
 #endif
@@ -502,42 +491,22 @@ void func_00018090(struct Unk_func_00018090_0 *arg0) {
 }
 
 void func_000180AC(s32 arg0) {
-    func_00016EE0(arg0 - 0x38);
+    ((Class_0002AD10 *) (arg0 - 0x38))->Class_0002AD10::~Class_0002AD10();
 }
 
 void func_000180C8(s32 arg0) {
-    func_00016F74(arg0 - 0x38);
+    _ZN14Class_0002AD10D0Ev(arg0 - 0x38);
 }
 
 void func_000180E4(s32 arg0) {
     func_000178C8(arg0 - 0x38);
 }
 
-void func_00018100(M2C_UNK **arg0) {
-    *arg0 = &D_0002AE78;
+Class_0002AE78::~Class_0002AE78() {
 }
 
-#if FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_014B14", func_00018110);
-#else
-void func_00018110(M2C_UNK **arg0) {
-    *arg0 = &D_0002AE78;
-    operator delete((void *) ((s32) arg0));
+Class_0002AE28::~Class_0002AE28() {
 }
-#endif
-
-void func_00018138(M2C_UNK **arg0) {
-    *arg0 = &D_0002AE28;
-}
-
-#if FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_014B14", func_00018148);
-#else
-void func_00018148(M2C_UNK **arg0) {
-    *arg0 = &D_0002AE28;
-    operator delete((void *) ((s32) arg0));
-}
-#endif
 
 void func_00018170(struct Unk_func_00018170_0 *arg0) {
     func_0001B1BC(arg0->unk4);
@@ -666,18 +635,8 @@ s32 func_00018440(struct Unk_func_00018440_0 *arg0, s32 arg1) {
     return 0;
 }
 
-void func_0001844C(M2C_UNK **arg0) {
-    *arg0 = &D_0002AED8;
+Class_0002AED8::~Class_0002AED8() {
 }
-
-#if FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_014B14", func_0001845C);
-#else
-void func_0001845C(M2C_UNK **arg0) {
-    *arg0 = &D_0002AED8;
-    operator delete((void *) ((s32) arg0));
-}
-#endif
 
 s32 func_00018484(void) {
     return 0x80004001;
@@ -687,18 +646,8 @@ s32 func_00018490(void) {
     return 0x80004001;
 }
 
-void func_0001849C(M2C_UNK **arg0) {
-    *arg0 = &D_0002AEF8;
+Class_0002AEF8::~Class_0002AEF8() {
 }
-
-#if FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_014B14", func_000184AC);
-#else
-void func_000184AC(M2C_UNK **arg0) {
-    *arg0 = &D_0002AEF8;
-    operator delete((void *) ((s32) arg0));
-}
-#endif
 
 s32 func_000184D4(struct Unk_func_000184D4_0 *arg0) {
     return arg0->unk10;
@@ -748,44 +697,14 @@ s32 func_00018524(struct Unk_func_00018524_0 *arg0) {
 }
 #endif
 
-void func_0001852C(M2C_UNK **arg0) {
-    *arg0 = &D_0002AEF8;
+Class_0002AEF8_2::~Class_0002AEF8_2() {
 }
 
-#if FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_014B14", func_0001853C);
-#else
-void func_0001853C(M2C_UNK **arg0) {
-    *arg0 = &D_0002AEF8;
-    operator delete((void *) ((s32) arg0));
-}
-#endif
-
-void func_00018564(M2C_UNK **arg0) {
-    *arg0 = &D_0002AED8;
+Class_0002AED8_2::~Class_0002AED8_2() {
 }
 
-#if FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_014B14", func_00018574);
-#else
-void func_00018574(M2C_UNK **arg0) {
-    *arg0 = &D_0002AED8;
-    operator delete((void *) ((s32) arg0));
+Class_0002AE90::~Class_0002AE90() {
 }
-#endif
-
-void func_0001859C(M2C_UNK **arg0) {
-    *arg0 = &D_0002AE90;
-}
-
-#if FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_014B14", func_000185AC);
-#else
-void func_000185AC(M2C_UNK **arg0) {
-    *arg0 = &D_0002AE90;
-    operator delete((void *) ((s32) arg0));
-}
-#endif
 
 INCLUDE_ASM("nonmatchings/premo_plugin_014B14", func_000185D4);
 

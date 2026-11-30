@@ -137,7 +137,7 @@ typedef struct SceResidentLibrary {
     u16 stubCount; /* 0xE */
     u32 *entryTable; /* 0x10 */
     void *libEntryTable; /* 0x14 */
-    u32 unk18;
+    struct SceStubLibrary *stubs; /* 0x18: stubs linked to this library */
     u32 unk1C;
     u32 unk20;
 } SceResidentLibrary;
@@ -221,6 +221,17 @@ typedef struct {
     u32 linkedLoadCoreStubs; /* 0x2C */
 } SceLoadCore;
 
+/* 1.00 allocated-block record (0x1C bytes); flags: low 16 = type (0x200), 0x10000 = allocated */
+typedef struct {
+    u32 unk0;
+    u32 unk4;
+    u32 flags; /* 0x8 */
+    SceUID memId; /* 0xC */
+    u32 unk10;
+    u32 unk14;
+    u32 unk18;
+} SceLoadCoreAllocBlock;
+
 struct Unk_LoadCoreForKernel_C0913394_0 {
     u8 pad0[0xD4];
     s32 unkD4;
@@ -234,6 +245,7 @@ struct Unk_func_0000630C_0 {
 extern char D_000065E4[];
 extern char D_00006604[];
 extern char D_00006610[];
+extern char D_00006E0C[];
 extern u8 D_00007244[];
 extern SceSysCallEntryTable *D_00007268; /* g_pFreeSysEnt */
 extern void *D_00007270;
@@ -305,7 +317,7 @@ s32 func_00001830(s32, s32, s32, s32);
 s32 func_00001B6C(s32, s32, s32);
 s32 func_00001D1C(s32);
 s32 func_00001ECC(void);
-s32 func_00001F94(s32, s32);
+s32 func_00001F94(SceModule *mod, SceResidentLibraryEntryTable *ent);
 SceUID func_000020A0(void);
 void func_00002144(void *start, u32 size);
 void func_00002204(u32 arg0, u32 arg1, s32 arg2);
@@ -347,7 +359,7 @@ void func_00004DBC(SceModule *mod);
 s32 func_000051C0(s32 arg0);
 s32 func_00005338(const char *s1, const char *s2);
 void func_000054D0(void);
-s32 func_000056D8(s32, s32, s32, s32, s32, s32);
+s32 func_000056D8(u8 *src, u8 **extra, u8 **name, u8 **comment, u16 *crc, u8 **data);
 u8 *func_000057D0(u8 *arg0, u8 *arg1);
 s32 func_00005858(s32 arg0);
 s32 func_00005894(s32 arg0);

@@ -797,7 +797,16 @@ s32 func_00001AC8(MgrIb2Ctrl *ctrl) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/mgr", func_00001B24);
+s32 func_00001B24(void) {
+    u32 res;
+    u32 timeout = 1000000;
+
+    if ((*(volatile u32 *)0xBE100084 & 1) == 0)
+        return 0;
+    if (sceKernelWaitEventFlag(g_mgrIb2Ctrl.evf, 1, 0x11, &res, &timeout) == 0x800201A8)
+        return 0x80502002;
+    return 0;
+}
 
 #if FW_VERSION < 352
 void func_00001B90(void) {

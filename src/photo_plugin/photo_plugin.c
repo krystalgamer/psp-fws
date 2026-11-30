@@ -753,7 +753,7 @@ void func_00001518(s32 arg0, void *arg1) {
     if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
 
     } else {
-        temp_v0 = _Znwj(1);
+        temp_v0 = ((s32) operator new((unsigned int) (1)));
         D_00031B44 = temp_v0;
         func_0001FFA8(temp_v0);
     }
@@ -1632,14 +1632,8 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00006CFC);
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00006D5C);
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00006DEC);
-#endif
 
-#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/photo_plugin", _ZN14Class_0002F050D2Ev);
-#endif
-
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00006E78);
 #endif
 
 #if FW_VERSION >= 260
@@ -1738,33 +1732,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00007AA8);
 INCLUDE_ASM("nonmatchings/photo_plugin", func_0000738C);
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_000075E0);
-#endif
 
-#if FW_VERSION == 201
-void func_00007820(struct Unk_func_00007820_0 *arg0) {
-    s32 *var_v1;
-    s32 temp_v0;
-    s32 temp_v0_2;
-
-    var_v1 = arg0->unk38;
-    arg0->unk0 = &D_0002F000;
-    if (var_v1 != NULL) {
-        temp_v0 = *var_v1;
-        if (temp_v0 != 0) {
-            operator delete[]((void *) (temp_v0));
-            var_v1 = arg0->unk38;
-        }
-        temp_v0_2 = M2C_FIELD(var_v1, s32 *, 4);
-        if (temp_v0_2 != 0) {
-            operator delete[]((void *) (temp_v0_2));
-        }
-        operator delete((void *) ((s32) arg0->unk38));
-    }
-    func_00006E78((s32) arg0);
-}
-#endif
-
-#if FW_VERSION == 250
 void func_00007820(struct Unk_func_00007820_0 *arg0) {
     s32 *var_v1;
     s32 temp_v0;
@@ -1786,34 +1754,7 @@ void func_00007820(struct Unk_func_00007820_0 *arg0) {
     }
     _ZN14Class_0002F050D2Ev((s32) arg0);
 }
-#endif
 
-#if FW_VERSION == 201
-void func_0000789C(struct Unk_func_0000789C_0 *arg0) {
-    s32 *var_v1;
-    s32 temp_v0;
-    s32 temp_v0_2;
-
-    var_v1 = arg0->unk38;
-    arg0->unk0 = &D_0002F000;
-    if (var_v1 != NULL) {
-        temp_v0 = *var_v1;
-        if (temp_v0 != 0) {
-            operator delete[]((void *) (temp_v0));
-            var_v1 = arg0->unk38;
-        }
-        temp_v0_2 = M2C_FIELD(var_v1, s32 *, 4);
-        if (temp_v0_2 != 0) {
-            operator delete[]((void *) (temp_v0_2));
-        }
-        operator delete((void *) ((s32) arg0->unk38));
-    }
-    func_00006E78((s32) arg0);
-    operator delete((void *) ((s32) arg0));
-}
-#endif
-
-#if FW_VERSION == 250
 void func_0000789C(struct Unk_func_0000789C_0 *arg0) {
     s32 *var_v1;
     s32 temp_v0;
@@ -2304,20 +2245,20 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00009FD8);
 #if FW_VERSION >= 201
 Class_0002F178::~Class_0002F178() {
 }
-#else
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/photo_plugin", _ZN16Class_000245B8_2D2Ev);
+#endif
+
+#if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00003898);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin", func_000038F0);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/photo_plugin", _ZN16Class_000245B8_2D1Ev);
 
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00003948);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin", func_000039C8);
-
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00003A20);
+INCLUDE_ASM("nonmatchings/photo_plugin", _ZN16Class_000245B8_2D0Ev);
 #endif
 
 #if FW_VERSION == 100
@@ -2522,6 +2463,10 @@ INCLUDE_RODATA("nonmatchings/photo_plugin", D_0002F1B0);
 INCLUDE_RODATA("nonmatchings/photo_plugin", D_0002F1E8);
 #endif
 
+#if FW_VERSION == 201
+__asm__(".globl _ZTV14Class_0002F1E8\n_ZTV14Class_0002F1E8 = D_0002F1E8 - 8\n");
+#endif
+
 #if FW_VERSION >= 250
 __asm__(".globl _ZTV6Class_\n_ZTV6Class_ = D_0002F1E8 - 8\n");
 #endif
@@ -2564,15 +2509,7 @@ Class_::~Class_() {
 #endif
 
 #if FW_VERSION == 201
-void func_0000B3E8(M2C_UNK **arg0) {
-    *arg0 = &D_0002F1E8;
-    func_00006E78((s32) arg0);
-}
-
-void func_0000B410(M2C_UNK **arg0) {
-    *arg0 = &D_0002F1E8;
-    func_00006E78((s32) arg0);
-    operator delete((void *) ((s32) arg0));
+Class_0002F1E8::~Class_0002F1E8() {
 }
 #endif
 

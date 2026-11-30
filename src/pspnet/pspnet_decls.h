@@ -540,10 +540,12 @@ extern __inline__ struct ifnet *ifunit_inline(const char *name) {
     return NULL;
 }
 
+extern const u32 D_00009D5C[]; /* ether_crc32_le crctab */
 extern s32 D_0000A0D0;
 extern s32 D_0000A0E4;
 extern s32 D_0000A0EC;
 extern u8 D_0000A0F0[6];
+extern const char D_0000A0F8[]; /* "0123456789abcdef" */
 extern s32 D_0000A0FC;
 extern s32 D_0000A10D;
 extern s32 D_0000A7E0;
@@ -606,6 +608,7 @@ extern s32 D_0000B0B0;
 extern struct ifnet **D_0000B0B8;
 extern s32 D_0000B0CC;
 extern s32 D_0000B0D4;
+extern char D_0000B0D8[]; /* ether_sprintf buffer */
 extern s32 D_0000B0EC;
 extern s32 D_0000B0F0;
 extern s32 D_0000B370;

@@ -1115,11 +1115,14 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_0000193C);
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00001980);
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 300
-INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00001948);
+#if FW_VERSION >= 280 && FW_VERSION < 300
+Class_0009F340::~Class_0009F340() {
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 280
+INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00001948);
+
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_0000198C);
 #endif
 
@@ -1143,15 +1146,11 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00001C08_v271);
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00001C40);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00001C88);
-#endif
 
-#if FW_VERSION >= 271 && FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00002110);
 #endif
 
 #if FW_VERSION >= 280 && FW_VERSION < 300
-INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00004A34);
-
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00004A6C);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00004A74);
@@ -1395,6 +1394,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00008BF0);
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00008CD0);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin", D_0009F340);
+
+__asm__(".globl _ZTV14Class_0009F340\n_ZTV14Class_0009F340 = D_0009F340 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin", D_0009F3B0);
 
@@ -1658,11 +1659,11 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_0000D644);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_0000D678);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin", func_0000D6AC);
+INCLUDE_ASM("nonmatchings/msvideo_plugin", _ZN14Class_0009F890D2Ev);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin", func_0000D7B4);
+INCLUDE_ASM("nonmatchings/msvideo_plugin", _ZN14Class_0009F890D1Ev);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin", func_0000D8BC);
+INCLUDE_ASM("nonmatchings/msvideo_plugin", _ZN14Class_0009F890D0Ev);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_0000D9CC);
 
@@ -1690,11 +1691,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_0000DFC4);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_0000E0D4);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin", func_0000E124);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin", func_0000E14C);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin", func_0000E174);
+Class_0009FAB8::~Class_0009FAB8() {
+}
 #endif
 
 #if FW_VERSION >= 280 && FW_VERSION < 300
@@ -1748,11 +1746,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_0000DFC4);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_0000E0D4);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin", func_0000E124);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin", func_0000E14C);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin", func_0000E174);
+Class_0009FAB8::~Class_0009FAB8() {
+}
 #endif
 
 #if FW_VERSION >= 280 && FW_VERSION < 300
@@ -1793,6 +1788,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_0000EDB4);
 
 #if FW_VERSION >= 280 && FW_VERSION < 300
 INCLUDE_RODATA("nonmatchings/msvideo_plugin", D_0009FAB8);
+
+__asm__(".globl _ZTV14Class_0009FAB8\n_ZTV14Class_0009FAB8 = D_0009FAB8 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin", D_0009FAC8);
 
@@ -2042,11 +2039,11 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_000131A8);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_000131E8);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00013228);
+INCLUDE_ASM("nonmatchings/msvideo_plugin", _ZN14Class_00061BA0D2Ev);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00013254);
+INCLUDE_ASM("nonmatchings/msvideo_plugin", _ZN14Class_00061BA0D1Ev);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00013280);
+INCLUDE_ASM("nonmatchings/msvideo_plugin", _ZN14Class_00061BA0D0Ev);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_000132C0);
 #endif
@@ -2110,11 +2107,11 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00013A54);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00013A84);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00013AB4);
+INCLUDE_ASM("nonmatchings/msvideo_plugin", _ZN14Class_000A0128D2Ev);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00013AE0);
+INCLUDE_ASM("nonmatchings/msvideo_plugin", _ZN14Class_000A0128D1Ev);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00013B0C);
+INCLUDE_ASM("nonmatchings/msvideo_plugin", _ZN14Class_000A0128D0Ev);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00013B4C);
 #endif
@@ -2142,15 +2139,17 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00013CC0);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin", D_000A0128);
 
+__asm__(".globl _ZTV14Class_000A0128\n_ZTV14Class_000A0128 = D_000A0128 - 8\n");
+
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00013CFC);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00013D40);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00013D84);
+INCLUDE_ASM("nonmatchings/msvideo_plugin", _ZN14Class_00061CC8D2Ev);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00013DB0);
+INCLUDE_ASM("nonmatchings/msvideo_plugin", _ZN14Class_00061CC8D1Ev);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00013DDC);
+INCLUDE_ASM("nonmatchings/msvideo_plugin", _ZN14Class_00061CC8D0Ev);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00013E1C);
 #endif
@@ -2206,11 +2205,11 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00016254);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_000162A8);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin", func_000162FC);
+INCLUDE_ASM("nonmatchings/msvideo_plugin", _ZN14Class_00062138D2Ev);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00016328);
+INCLUDE_ASM("nonmatchings/msvideo_plugin", _ZN14Class_00062138D1Ev);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00016354);
+INCLUDE_ASM("nonmatchings/msvideo_plugin", _ZN14Class_00062138D0Ev);
 #endif
 
 #if FW_VERSION >= 280 && FW_VERSION < 300
@@ -2306,11 +2305,11 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00016254);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_000162A8);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin", func_000162FC);
+INCLUDE_ASM("nonmatchings/msvideo_plugin", _ZN14Class_00062138D2Ev);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00016328);
+INCLUDE_ASM("nonmatchings/msvideo_plugin", _ZN14Class_00062138D1Ev);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00016354);
+INCLUDE_ASM("nonmatchings/msvideo_plugin", _ZN14Class_00062138D0Ev);
 #endif
 
 #if FW_VERSION >= 280 && FW_VERSION < 300
@@ -2405,11 +2404,11 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_000173B8);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_000173E8);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00017418);
+INCLUDE_ASM("nonmatchings/msvideo_plugin", _ZN14Class_000A08B0D2Ev);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00017444);
+INCLUDE_ASM("nonmatchings/msvideo_plugin", _ZN14Class_000A08B0D1Ev);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00017470);
+INCLUDE_ASM("nonmatchings/msvideo_plugin", _ZN14Class_000A08B0D0Ev);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_000174B0);
 
@@ -2440,6 +2439,8 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin", D_000A089C);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin", D_000A08A0);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin", D_000A08B0);
+
+__asm__(".globl _ZTV14Class_000A08B0\n_ZTV14Class_000A08B0 = D_000A08B0 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin", D_000A08F0);
 

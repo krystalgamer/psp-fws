@@ -3,30 +3,9 @@
 #include "common.h"
 #include "msvideo_main_plugin_decls.h"
 
-#if FW_VERSION < 350
 Class_000B48E0::~Class_000B48E0() {
     func_00075144();
 }
-#else
-void func_0007495C(M2C_UNK **arg0) {
-    *arg0 = &D_000B48E0;
-    func_00075144();
-    *arg0 = &D_000AF3E8;
-}
-
-void func_00074998(M2C_UNK **arg0) {
-    *arg0 = &D_000B48E0;
-    func_00075144();
-    *arg0 = &D_000AF3E8;
-}
-
-void func_000749D4(s32 **arg0) {
-    *arg0 = &D_000B48E0;
-    func_00075144();
-    *arg0 = &D_000AF3E8;
-    operator delete((void *) ((s32) arg0));
-}
-#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_07495C", func_00074A18);
 

@@ -154,7 +154,7 @@
   "strlen": "SceSize strlen(const char *s);",
   "strncpy": "char *strncpy(char *d, const char *s, SceSize n);",
   "strtol": "s32 strtol(const char *s, char **end, s32 base);",
-  "terminate_iofm": "s32 terminate_iofm(s32);",
+  "terminate_iofm": "s32 terminate_iofm(s32 arg);",
   "validate_fd": "s32 validate_fd(SceUID fd, s32 flags, s32 arg2, s32 arg3, SceIoIob **outIob);",
   "xx_dir": "s32 xx_dir(const char *path, SceMode mode, s32 action);",
   "xx_stat": "s32 xx_stat(const char *file, SceIoStat *stat, u32 bits, s32 get);"

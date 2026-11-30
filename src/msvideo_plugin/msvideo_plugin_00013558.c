@@ -1,5 +1,7 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
 /* compiler[280-352]: 1.9.2 */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
@@ -569,12 +571,6 @@ void func_00015718(s32 arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00015734);
 #endif
 
-#if FW_VERSION < 201
-void func_00013600(s32 **arg0) {
-    *arg0 = &D_00063588;
-}
-#endif
-
 #if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00017E78);
 
@@ -751,16 +747,10 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_000183F0);
 void func_00018410(s32 arg0) {
     func_00017758(arg0 - 0x40);
 }
-
-void func_0001842C(M2C_UNK **arg0) {
-    *arg0 = &D_00063588;
-}
 #endif
 
 #if FW_VERSION < 271
-void func_0001843C(s32 **arg0) {
-    *arg0 = &D_00063588;
-    operator delete((void *) (arg0));
+Class_00063588::~Class_00063588() {
 }
 #endif
 
@@ -1164,10 +1154,6 @@ s32 func_00013834(void) {
 s32 func_0001383C(void) {
     return 0;
 }
-
-void func_00013844(s32 **arg0) {
-    *arg0 = &D_000636E0;
-}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
@@ -1190,16 +1176,10 @@ s32 func_000186A8(void) {
 s32 func_000186B0(void) {
     return 0;
 }
-
-void func_000186B8(M2C_UNK **arg0) {
-    *arg0 = &D_000636E0;
-}
 #endif
 
 #if FW_VERSION < 271
-void func_000186C8(s32 **arg0) {
-    *arg0 = &D_000636E0;
-    operator delete((void *) (arg0));
+Class_000636E0::~Class_000636E0() {
 }
 #endif
 

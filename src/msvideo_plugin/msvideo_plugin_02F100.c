@@ -27,12 +27,30 @@ void func_0002F218(s32 arg0) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", func_0002F234);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", func_0002F27C);
+#endif
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", func_0002F2C4);
+#if FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", _ZN14Class_00048EF0D2Ev);
+#endif
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", func_0002F2F4);
+#if FW_VERSION == 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", _ZN17Class_00048EF0_b2D2Ev);
+#endif
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", func_0002F324);
+#if FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", _ZN14Class_00048EF0D1Ev);
+#endif
+
+#if FW_VERSION == 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", _ZN17Class_00048EF0_b2D1Ev);
+#endif
+
+#if FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", _ZN14Class_00048EF0D0Ev);
+#endif
+
+#if FW_VERSION == 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", _ZN17Class_00048EF0_b2D0Ev);
 #endif
 
 #if FW_VERSION < 201
@@ -70,21 +88,21 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", func_0002F954);
 
 #if FW_VERSION < 201
 void func_00026348(s32 arg0) {
-    func_0002F2F4(arg0 - PAF_BASE_SIZE);
+    ((Class_00048EF0 *) (arg0 - PAF_BASE_SIZE))->Class_00048EF0::~Class_00048EF0();
 }
 
 void func_00026364(s32 arg0) {
-    func_0002F324(arg0 - PAF_BASE_SIZE);
+    _ZN14Class_00048EF0D0Ev(arg0 - PAF_BASE_SIZE);
 }
 #endif
 
 #if FW_VERSION == 201
 void func_0002F994(s32 arg0) {
-    func_0002F2F4(arg0 - 0x3C);
+    ((Class_00048EF0_b2 *) (arg0 - 0x3C))->Class_00048EF0_b2::~Class_00048EF0_b2();
 }
 
 void func_0002F9B0(s32 arg0) {
-    func_0002F324(arg0 - 0x3C);
+    _ZN17Class_00048EF0_b2D0Ev(arg0 - 0x3C);
 }
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", func_0002F9CC);
@@ -100,6 +118,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", func_0002FD0C);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", func_0002FDF0);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_02F100", D_00064F38);
+
+__asm__(".globl _ZTV17Class_00048EF0_b2\n_ZTV17Class_00048EF0_b2 = D_00064F38 - 8\n");
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", func_000300C0);
 

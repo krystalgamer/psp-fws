@@ -308,6 +308,9 @@ def main():
     ap.add_argument("--migrate", action="store_true", help="only move old version-listed vtable aliases")
     ap.add_argument("--nontrivial", action="store_true", help="also dtors with a body (from the C of D2/D1)")
     ap.add_argument("--exclude", default="", help="classes to leave alone (comma-separated)")
+    ap.add_argument("--asm-dtors", action="store_true",
+                    help="also classes whose dtor is still asm: declare the class and its vtable alias and give the "
+                         "asm D2/D1/D0 the mangled names, so their constructors (tools/cxx_ctors.py) can be C++")
     a = ap.parse_args()
     mod = a.module
     have = sorted((p.parent.name for p in ROOT.glob(f"config/*/{mod}.yaml")), key=lambda v: (fwnum(v), v))
@@ -462,6 +465,12 @@ def main():
                                 "", es[where[1][-1]].text)
                     if d0 != es[where[1][-1]].text:
                         body = dtor_body(d0, g["vptr_label"], structs, k3 > 0)
+                if body is None and a.asm_dtors and flags.startswith("cc1plus") \
+                        and len(where[1]) == 3 and all(es[k].kind == "asm" for k in where[1]):
+                    # the dtor stays asm, under its mangled names; its base dtor is the D2's last call
+                    cl0 = (g.get("calls") or [[]])[0]
+                    bnm = CG.load(v, mod)[1].get(cl0[-1]) if cl0 else None
+                    body = ("", bnm or g["base"], {}, None, True)
                 if not flags.startswith("cc1plus") or body is None:
                     if os.environ.get("CXX_DEBUG") and cs:
                         print("DBG", g["vptr_label"], cs[0].text[:240].replace("\n", " / "))
@@ -480,7 +489,7 @@ def main():
             todo[v] = {"names": names, "where": where, "label": g["vptr_label"], "label_unit": lu,
                        "base": body[1] if nt else g["base"], "funcs": g["funcs"],
                        "body": body[0] if nt else "", "fields": body[2] if nt else {},
-                       "base_line": body[3] if nt else None}
+                       "base_line": body[3] if nt else None, "asm": bool(nt and len(body) > 4)}
         if not todo:
             if why:
                 reasons[max(why, key=why.get)] += 1
@@ -832,10 +841,11 @@ def main():
             lst = [k for k, e in enumerate(es) if n in e.vers and e.kind in ("asm", "cfunc")]
             idxs = [k for k in lst if es[k].name in t["names"]]
             assert [es[k].name for k in idxs] == t["names"], (cls, v)
-            for k in idxs:
-                es[k].vers = es[k].vers - {n}
-            body = (t["body"] + "\n") if t["body"] else ""
-            es.insert(idxs[0], FM.Entry(frozenset([n]), "cfunc", cls, f"{cls}::~{cls}() {{\n{body}}}\n"))
+            if not t.get("asm"):
+                for k in idxs:
+                    es[k].vers = es[k].vers - {n}
+                body = (t["body"] + "\n") if t["body"] else ""
+                es.insert(idxs[0], FM.Entry(frozenset([n]), "cfunc", cls, f"{cls}::~{cls}() {{\n{body}}}\n"))
             if base in ext_bases and (f, n, base) not in ext_done:
                 ext_done.add((f, n, base))
                 d2 = dtor_names(base)[0]
@@ -844,8 +854,9 @@ def main():
             les = ents[lf]
             pos = next((k + 1 for k, e in enumerate(les) if e.kind == "rodata" and e.name == t["label"] and n in e.vers), len(les))
             vt = vtable_name(cls)
-            les.insert(pos, FM.Entry(frozenset([n]), "alias", vt,
-                                     f'__asm__(".globl {vt}\\n{vt} = {t["label"]} - 8\\n");\n'))
+            if not any(n in e.vers and f".globl {vt}\\n" in e.text for es_ in ents.values() for e in es_):
+                les.insert(pos, FM.Entry(frozenset([n]), "alias", vt,
+                                         f'__asm__(".globl {vt}\\n{vt} = {t["label"]} - 8\\n");\n'))
             renames.setdefault(n, {}).update(dict(zip(t["names"], new)))
             for q in (ROOT / f"config/{v}/symbol_addrs.{mod}.txt", ROOT / f"config/{v}/func_starts.{mod}.txt"):
                 if q.exists() and q not in keepcfg:
@@ -877,7 +888,7 @@ def main():
                     txt = re.sub(rf"\b{o}\b", nn, txt)
                 out.append(FM.Entry(frozenset(vs), e.kind, e.name, txt))
         f.write_text(FM.emit(FM.dedupe(out), fv))
-    for f in {t["where"][0] for p in ok for t in p["todo"].values() if len(t["names"]) == 2}:
+    for f in {t["where"][0] for p in ok for t in p["todo"].values() if len(t["names"]) == 2 and not t.get("asm")}:
         mark_function_sections(f)
     for m in renames.values():
         for o, nn in m.items():

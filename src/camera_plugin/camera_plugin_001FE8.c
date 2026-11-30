@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "camera_plugin_decls.h"
 
@@ -29,9 +31,7 @@ __asm__(".globl _ZTV14Class_00020478\n_ZTV14Class_00020478 = D_000217F8 - 8\n");
 #else
 INCLUDE_RODATA("nonmatchings/camera_plugin_001FE8", D_00020478);
 
-#if FW_VERSION < 350
 __asm__(".globl _ZTV14Class_00020478\n_ZTV14Class_00020478 = D_00020478 - 8\n");
-#endif
 #endif
 
 INCLUDE_ASM("nonmatchings/camera_plugin_001FE8", func_00002030);
@@ -855,13 +855,7 @@ void func_00005F90(void **arg0, void *arg1) {
     func_00002008(arg0);
 }
 
-void func_00005FB0(M2C_UNK **arg0) {
-    *arg0 = &D_00022AE8;
-}
-
-void func_00005FC0(M2C_UNK **arg0) {
-    *arg0 = &D_00022AE8;
-    operator delete((void *) (arg0));
+Class_00022AE8::~Class_00022AE8() {
 }
 
 #if FW_VERSION >= 330 && FW_VERSION < 352
@@ -1123,6 +1117,8 @@ void func_0000651C(s32 arg0, void *arg1) {
 }
 
 INCLUDE_RODATA("nonmatchings/camera_plugin_001FE8", D_00022AE8);
+
+__asm__(".globl _ZTV14Class_00022AE8\n_ZTV14Class_00022AE8 = D_00022AE8 - 8\n");
 
 #if FW_VERSION >= 330 && FW_VERSION < 352
 INCLUDE_RODATA("nonmatchings/camera_plugin_001FE8", D_00022AA8);

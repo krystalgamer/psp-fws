@@ -1,5 +1,6 @@
 /* lang: c++ */
-/* cflags: -Os */
+/* cflags: -Os -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "game_plugin_decls.h"
 
@@ -184,26 +185,14 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003E50);
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003EA8);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 350
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003F08);
-#endif
-
-#if FW_VERSION == 100
-void func_00003F08(M2C_UNK **arg0) {
-    *arg0 = &D_00011AE8;
+#if FW_VERSION < 350
+Class_00011AE8::~Class_00011AE8() {
 }
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
-void func_000040DC(M2C_UNK **arg0) {
-    *arg0 = &D_00011AC8;
-    operator delete((void *) (arg0));
-}
-
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004104);
-#endif
 
-#if FW_VERSION < 282
 void func_00003F18(M2C_UNK **arg0) {
     *arg0 = &D_00011AE8;
     operator delete((void *) (arg0));
@@ -213,13 +202,6 @@ void func_00003F18(M2C_UNK **arg0) {
 #if FW_VERSION >= 350
 void func_0000403C(M2C_UNK **arg0) {
     *arg0 = &D_00019308;
-    operator delete((void *) (arg0));
-}
-#endif
-
-#if FW_VERSION >= 282 && FW_VERSION < 350
-void func_0000403C(M2C_UNK **arg0) {
-    *arg0 = &D_00011AD8;
     operator delete((void *) (arg0));
 }
 #endif
@@ -245,15 +227,25 @@ INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00010BE8);
 
 INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00011AC8);
 
+#if FW_VERSION >= 250 && FW_VERSION < 282
+__asm__(".globl _ZTV14Class_00011AE8\n_ZTV14Class_00011AE8 = D_00011AC8 - 8\n");
+#endif
+
 #if FW_VERSION >= 350
 INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00019308);
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
 INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00011AD8);
+
+__asm__(".globl _ZTV14Class_00011AE8\n_ZTV14Class_00011AE8 = D_00011AD8 - 8\n");
 #endif
 
 INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00011AE8);
+
+#if FW_VERSION < 250
+__asm__(".globl _ZTV14Class_00011AE8\n_ZTV14Class_00011AE8 = D_00011AE8 - 8\n");
+#endif
 
 INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00011AF0);
 

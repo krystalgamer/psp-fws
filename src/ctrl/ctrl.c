@@ -103,9 +103,83 @@ INCLUDE_ASM("nonmatchings/ctrl", sceCtrlGetSamplingMode);
 
 INCLUDE_ASM("nonmatchings/ctrl", sceCtrlSetSamplingCycle);
 
-INCLUDE_ASM("nonmatchings/ctrl", sceCtrlPeekLatch);
+#if FW_VERSION < 103 || FW_VERSION == 260
+s32 sceCtrlPeekLatch(u32 *latch) {
+    u32 oldK1;
+    s32 intr;
+    s32 ret;
 
+    oldK1 = shiftK1Noreorder();
+    intr = sceKernelCpuSuspendIntr();
+    if (k1IsUserMode() && (s32)latch < 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x80000023;
+    }
+    if (k1IsUserMode()) {
+        latch[0] = ((u32 *)&D_00001D70.userLatch)[0];
+        latch[1] = ((u32 *)&D_00001D70.userLatch)[1];
+        latch[2] = ((u32 *)&D_00001D70.userLatch)[2];
+        latch[3] = ((u32 *)&D_00001D70.userLatch)[3];
+        ret = ((u32 *)&D_00001D70.userLatch)[4];
+    } else {
+        latch[0] = ((u32 *)&D_00001D70.kernelLatch)[0];
+        latch[1] = ((u32 *)&D_00001D70.kernelLatch)[1];
+        latch[2] = ((u32 *)&D_00001D70.kernelLatch)[2];
+        latch[3] = ((u32 *)&D_00001D70.kernelLatch)[3];
+        ret = ((u32 *)&D_00001D70.kernelLatch)[4];
+    }
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return ret;
+}
+#else
+INCLUDE_ASM("nonmatchings/ctrl", sceCtrlPeekLatch);
+#endif
+
+#if FW_VERSION < 103 || FW_VERSION == 260
+s32 sceCtrlReadLatch(u32 *latch) {
+    u32 oldK1;
+    s32 intr;
+    s32 ret;
+
+    oldK1 = shiftK1Noreorder();
+    intr = sceKernelCpuSuspendIntr();
+    if (k1IsUserMode() && (s32)latch < 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x80000023;
+    }
+    if (k1IsUserMode()) {
+        latch[0] = ((u32 *)&D_00001D70.userLatch)[0];
+        latch[1] = ((u32 *)&D_00001D70.userLatch)[1];
+        latch[2] = ((u32 *)&D_00001D70.userLatch)[2];
+        latch[3] = ((u32 *)&D_00001D70.userLatch)[3];
+        ret = D_00001D70.userLatch.count;
+        ((u32 *)&D_00001D70.userLatch)[0] = 0;
+        D_00001D70.userLatch.count = 0;
+        ((u32 *)&D_00001D70.userLatch)[2] = 0;
+        ((u32 *)&D_00001D70.userLatch)[3] = 0;
+        ((u32 *)&D_00001D70.userLatch)[1] = 0;
+    } else {
+        latch[0] = ((u32 *)&D_00001D70.kernelLatch)[0];
+        latch[1] = ((u32 *)&D_00001D70.kernelLatch)[1];
+        latch[2] = ((u32 *)&D_00001D70.kernelLatch)[2];
+        latch[3] = ((u32 *)&D_00001D70.kernelLatch)[3];
+        ((u32 *)&D_00001D70.kernelLatch)[0] = 0;
+        ((u32 *)&D_00001D70.kernelLatch)[1] = 0;
+        ((u32 *)&D_00001D70.kernelLatch)[2] = 0;
+        ((u32 *)&D_00001D70.kernelLatch)[3] = 0;
+        ret = D_00001D70.kernelLatch.count;
+        D_00001D70.kernelLatch.count = 0;
+    }
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/ctrl", sceCtrlReadLatch);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/ctrl", func_00000CC4);

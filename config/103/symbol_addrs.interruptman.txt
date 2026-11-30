@@ -1,5 +1,5 @@
 // shared names (tools/add_version.py) begin
-g_intrInfo = 0x00003950; // rom:0x3A00
+g_intrInfo = 0x00003950; // size:0x1080 rom:0x3A00
 D_00003F6C = 0x00003ABC; // rom:0x3B6C
 D_00003F80 = 0x00003AD0; // rom:0x3B80
 D_00003F8C = 0x00003ADC; // rom:0x3B8C

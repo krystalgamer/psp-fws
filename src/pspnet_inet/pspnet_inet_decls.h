@@ -1112,6 +1112,28 @@ typedef char chk_tcpstat[(sizeof(struct tcpstat) == 0x220) ? 1 : -1];
         } \
     } \
 } while (0)
+/* sceNetInetPoll waiter attach (mode 0) / detach (mode 1); SCE built it inline into func_00007E00/func_00007E78 */
+struct socket *getsock(s32 s);
+static __inline__ __attribute__((always_inline)) void poll_waiter(struct SceNetInetWaiter *w, struct SceNetInetPollfd *fds, s32 n, s32 mode)
+{
+    struct socket *so;
+    struct socket *p;
+    s32 i;
+
+    for (i = 0; i < n; i++, fds++) {
+        so = getsock(fds->fd);
+        if (so == NULL)
+            continue;
+        if (mode == 0) {
+            if (so->so_waiter == NULL)
+                SO_WAITER_ATTACH(w, so);
+        } else if (mode == 1) {
+            if (so->so_waiter == w)
+                SO_WAITER_DETACH(w, so);
+        }
+    }
+}
+
 
 /* struct iovec / msghdr (sys/uio.h, sys/socket.h) */
 struct iovec {
@@ -1345,6 +1367,34 @@ static __inline s32 tcp_reass_lock_try(struct tcpcb *tp) {
     return 1;
 }
 #define TCP_REASS_LOCK_TRY(tp) tcp_reass_lock_try(tp)
+/* libkern ffs(), inlined into selscan (func_00008704) */
+static __inline s32 ffs_inline(s32 mask) {
+    s32 bit;
+    if (mask == 0) {
+        return 0;
+    }
+    for (bit = 1; !(mask & 1); bit++) {
+        mask >>= 1;
+    }
+    return bit;
+}
+/* getsock() (pspnet_inet.c) as inlined into falloc */
+extern struct soqhead so_list;
+static __inline struct socket *getsock_inline(s32 s) {
+    struct socket *so;
+    s32 x;
+    if ((u32)(s - 1) >= 0xFF) {
+        return NULL;
+    }
+    x = _sce_pspnet_spllock();
+    for (so = so_list.tqh_first; so != NULL; so = so->so_list.tqe_next) {
+        if (so->so_fd == s) {
+            break;
+        }
+    }
+    _sce_pspnet_splunlock(x);
+    return so;
+}
 #define TCP_REASS_UNLOCK(tp) do { s32 _s = _sce_pspnet_spllock(); (tp)->t_flags &= ~0x4000; _sce_pspnet_splunlock(_s); } while (0)
 #define TCPT_RANGESET(tv, value, tvmin, tvmax) { (tv) = (value); if ((tv) < (tvmin)) (tv) = (tvmin); else if ((tv) > (tvmax)) (tv) = (tvmax); }
 #define roundup(x, y) ((((x) + ((y) - 1)) / (y)) * (y))
@@ -2726,7 +2776,7 @@ void func_000076E0(s32 arg0, s32 arg1, s32 arg2);
 void func_00007A88(s32 arg0, s32 arg1, s32 arg2);
 void func_00007AA4(s32 arg0, s32 arg1, s32 arg2);
 void func_00007E00(struct SceNetInetWaiter *w, struct SceNetInetPollfd *fds, s32 n);
-s32 func_00008704(s32, s32, s32, s32);
+s32 func_00008704(s32 a0, s32 a1, s32 a2, s32 a3);
 void func_000093F0(s32 arg0);
 void func_0000940C(s32 arg0);
 void func_00009548(s32 arg0);
@@ -3071,7 +3121,7 @@ s32 sceNetConfigGetDNS(SceNetBytes4 *primary, SceNetBytes4 *secondary);
 s32 sceNetConfigGetDefaultRoute(struct in_addr *gw);
 s32 sceNetConfigGetRouteInfo(s32 *len, void *buf);
 s32 sceNetConfigSetDNS(SceNetBytes4 *primary, SceNetBytes4 *secondary);
-s32 sceNetConfigSetIfaddr(const char *name, struct in_addr *addr, s32 flags, struct in_addr *mask);
+s32 sceNetConfigSetIfaddr(const char *name, struct in_addr *addr, struct in_addr *broad, struct in_addr *mask);
 void sceNetFreeInternal(void *p);
 s32 sceNetGetSystemClockSec(void);
 s32 sceNetIfhandle_lib_5FB31C72(s32 *max_linkhdr, s32 *a1, s32 *a2, s32 *a3);
@@ -3169,7 +3219,7 @@ void sppp_lcp_tls(struct sppp *sp);
 void sppp_lcp_up(struct sppp *sp);
 s32 sppp_ncp_check(struct sppp *sp);
 void sppp_pap_TO(void *arg);
-void sppp_pap_open(struct sppp *sp);
+void sppp_pap_open(struct sppp *arg0);
 void sppp_pap_scr(struct sppp *sp);
 void sppp_pap_tld(struct sppp *sp);
 void sppp_to_event(const struct cp *cp, struct sppp *sp);

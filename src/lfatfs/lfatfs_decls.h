@@ -77,7 +77,8 @@ struct UFatUnit {
     s32 sectorsPerCluster; /* 0x48 */
     s32 clusterSize; /* 0x4C */
     s32 activeFat; /* 0x50 */
-    u8 pad54[0x8];
+    u8 pad54[0x4];
+    s32 fsInfoSector; /* 0x58, 0 = none */
     s32 freeCount; /* 0x5C */
     s32 nextFree; /* 0x60 */
     s32 cachedSector; /* 0x64 */
@@ -155,7 +156,8 @@ struct UFatNode {
     s32 curCluster; /* 0x1C */
     u8 pad20[0x4];
     FatDirEntry dirent; /* 0x24 */
-    u8 pad44[0x10];
+    u8 pad44[0xC];
+    s32 dirty; /* 0x50 */
 };
 
 typedef struct UFatBuf UFatBuf;

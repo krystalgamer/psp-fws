@@ -15,7 +15,13 @@ static inline void atacmdAssert(s32 ok, const char *file, const char *func, s32 
     }
 }
 
-INCLUDE_ASM("nonmatchings/atacmd", sceAtaGetByteLimitCount);
+u32 sceAtaGetByteLimitCount(u32 count) {
+    if (count < 0x800)
+        return 0x800;
+    if (count > 0x7FFF)
+        return 0x8000;
+    return 0x4000;
+}
 
 #if FW_VERSION < 150
 s32 sceAtaExecSetFeaturesCmd(SceAtaDrive *drive, u8 feature, s8 a2, s8 a3, s32 a4) {

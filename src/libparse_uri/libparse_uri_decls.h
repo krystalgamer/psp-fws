@@ -94,6 +94,7 @@ typedef struct SceUriElement SceUriElement;
 #define LIBSYM_strrchr
 #endif
 
+extern const char *D_00002A14; /* hex digits */
 extern M2C_UNK D_00002A19;
 extern M2C_UNK D_00002E11;
 

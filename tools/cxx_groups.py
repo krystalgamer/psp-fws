@@ -127,12 +127,10 @@ def groups(ver, mod):
             })
             i += len(g)
         elif z - a > 8 and 0 < (z2 - a2) - (z - a) <= 0x30 \
-                and (calls(w1) or (z - a == 0x10 and calls(w2) and set(calls(w2)) <= dele)) \
                 and len([c for c in calls(w2) if c in dele]) == 1 \
                 and sorted(calls(w2)) == sorted(calls(w1) + [c for c in calls(w2) if c in dele]) \
                 and vptr(w1) is not None and vptr(w1) == vptr(w2):
-            # D1/D0 of a virtual dtor whose D2 was dropped (-ffunction-sections + gc: no derived class);
-            # without a base the D1 is only the vptr store (0x10) and the D0 calls nothing but delete
+            # D1/D0 of a virtual dtor whose D2 was dropped (-ffunction-sections + gc: no derived class)
             g = [(a, z), (a2, z2)]
             vp = vptr(w1)
             base = [c for c in calls(w1) if c not in dele]

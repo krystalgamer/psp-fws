@@ -421,28 +421,12 @@ s32 func_000019AC(void) {
     return D_0000DC20;
 }
 
-void func_000019B8(M2C_UNK **arg0) {
-    *arg0 = &D_0000D1D0;
+Class_0000D1D0::~Class_0000D1D0() {
 }
 
-#if FW_VERSION < 352
-void func_000019C8(s32 **arg0) {
-    *arg0 = &D_0000D1D0;
-    operator delete((void *) ((void **) arg0));
+Class_0000D138::~Class_0000D138() {
+    this->unk8 = &D_0000D1D0;
 }
-#else
-void func_000019C8(s32 **arg0) {
-    *arg0 = &D_0000D1D0;
-    operator delete((void *) (arg0));
-}
-#endif
-
-void func_000019F0(struct Unk_func_000019F0_0 *arg0) {
-    arg0->unk0 = &D_0000D138;
-    arg0->unk8 = &D_0000D1D0;
-}
-
-INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00001A0C);
 
 void func_00001A40(struct Unk_func_00001A40_0 *arg0, s32 arg1) {
     arg0->unk4 = arg1;
@@ -561,11 +545,11 @@ INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00001E94);
 
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00001F68);
 
-INCLUDE_ASM("nonmatchings/visualizer_plugin", func_0000203C);
+INCLUDE_ASM("nonmatchings/visualizer_plugin", _ZN16Class_0000D228_2D2Ev);
 
-INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00002100);
+INCLUDE_ASM("nonmatchings/visualizer_plugin", _ZN16Class_0000D228_2D1Ev);
 
-INCLUDE_ASM("nonmatchings/visualizer_plugin", func_000021C4);
+INCLUDE_ASM("nonmatchings/visualizer_plugin", _ZN16Class_0000D228_2D0Ev);
 
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00002290);
 #endif
@@ -574,7 +558,11 @@ INCLUDE_RODATA("nonmatchings/visualizer_plugin", D_0000D0A0);
 
 INCLUDE_RODATA("nonmatchings/visualizer_plugin", D_0000D138);
 
+__asm__(".globl _ZTV14Class_0000D138\n_ZTV14Class_0000D138 = D_0000D138 - 8\n");
+
 INCLUDE_RODATA("nonmatchings/visualizer_plugin", D_0000D1D0);
+
+__asm__(".globl _ZTV14Class_0000D1D0\n_ZTV14Class_0000D1D0 = D_0000D1D0 - 8\n");
 
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_000022CC);
@@ -583,11 +571,11 @@ INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00001DBC);
 
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00001EF8);
 
-INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00002034);
+INCLUDE_ASM("nonmatchings/visualizer_plugin", _ZN14Class_0000D228D2Ev);
 
-INCLUDE_ASM("nonmatchings/visualizer_plugin", func_000020F8);
+INCLUDE_ASM("nonmatchings/visualizer_plugin", _ZN14Class_0000D228D1Ev);
 
-INCLUDE_ASM("nonmatchings/visualizer_plugin", func_000021BC);
+INCLUDE_ASM("nonmatchings/visualizer_plugin", _ZN14Class_0000D228D0Ev);
 #endif
 
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00002364);
@@ -611,15 +599,35 @@ INCLUDE_RODATA("nonmatchings/visualizer_plugin", D_0000D21C);
 
 INCLUDE_RODATA("nonmatchings/visualizer_plugin", D_0000D228);
 
+#if FW_VERSION >= 350
+__asm__(".globl _ZTV16Class_0000D228_2\n_ZTV16Class_0000D228_2 = D_0000D228 - 8\n");
+#else
+__asm__(".globl _ZTV14Class_0000D228\n_ZTV14Class_0000D228 = D_0000D228 - 8\n");
+#endif
+
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00002C58);
 
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00002ED4);
 
-INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00003150);
+#if FW_VERSION >= 350
+__asm__("_ZN19Ext_scePaf_25DBB2B8D2Ev = scePaf_25DBB2B8\n");
 
-INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00003228);
+INCLUDE_ASM("nonmatchings/visualizer_plugin", _ZN16Class_0000D4E8_2D2Ev);
+#else
+INCLUDE_ASM("nonmatchings/visualizer_plugin", _ZN14Class_0000D4E8D2Ev);
+#endif
 
-INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00003300);
+#if FW_VERSION >= 350
+INCLUDE_ASM("nonmatchings/visualizer_plugin", _ZN16Class_0000D4E8_2D1Ev);
+#else
+INCLUDE_ASM("nonmatchings/visualizer_plugin", _ZN14Class_0000D4E8D1Ev);
+#endif
+
+#if FW_VERSION >= 350
+INCLUDE_ASM("nonmatchings/visualizer_plugin", _ZN16Class_0000D4E8_2D0Ev);
+#else
+INCLUDE_ASM("nonmatchings/visualizer_plugin", _ZN14Class_0000D4E8D0Ev);
+#endif
 
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_000033E0);
@@ -663,61 +671,47 @@ INCLUDE_ASM("nonmatchings/visualizer_plugin", func_000058A8);
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_000033E0);
 #endif
 
-void func_00005928(M2C_UNK **arg0) {
-    *arg0 = &D_0000D518;
+Class_0000D518::~Class_0000D518() {
 }
 
-#if FW_VERSION < 352
-void func_00005938(s32 **arg0) {
-    *arg0 = &D_0000D518;
-    operator delete((void *) ((void **) arg0));
+Class_0000D508::~Class_0000D508() {
 }
-#else
-void func_00005938(s32 **arg0) {
-    *arg0 = &D_0000D518;
-    operator delete((void *) (arg0));
-}
-#endif
-
-void func_00005960(M2C_UNK **arg0) {
-    *arg0 = &D_0000D508;
-}
-
-#if FW_VERSION < 352
-void func_00005970(s32 **arg0) {
-    *arg0 = &D_0000D508;
-    operator delete((void *) ((void **) arg0));
-}
-#else
-void func_00005970(s32 **arg0) {
-    *arg0 = &D_0000D508;
-    operator delete((void *) (arg0));
-}
-#endif
 
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00005998);
 
 INCLUDE_RODATA("nonmatchings/visualizer_plugin", D_0000D4E8);
 
+#if FW_VERSION >= 350
+__asm__(".globl _ZTV16Class_0000D4E8_2\n_ZTV16Class_0000D4E8_2 = D_0000D4E8 - 8\n");
+#else
+__asm__(".globl _ZTV14Class_0000D4E8\n_ZTV14Class_0000D4E8 = D_0000D4E8 - 8\n");
+#endif
+
 INCLUDE_RODATA("nonmatchings/visualizer_plugin", D_0000D508);
 
+__asm__(".globl _ZTV14Class_0000D508\n_ZTV14Class_0000D508 = D_0000D508 - 8\n");
+
 INCLUDE_RODATA("nonmatchings/visualizer_plugin", D_0000D518);
+
+__asm__(".globl _ZTV14Class_0000D518\n_ZTV14Class_0000D518 = D_0000D518 - 8\n");
 
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_000059DC);
 
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00005AC8);
 
-INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00005BB4);
+INCLUDE_ASM("nonmatchings/visualizer_plugin", _ZN14Class_0000D588D2Ev);
 
-INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00005BF0);
+INCLUDE_ASM("nonmatchings/visualizer_plugin", _ZN14Class_0000D588D1Ev);
 
-INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00005C2C);
+INCLUDE_ASM("nonmatchings/visualizer_plugin", _ZN14Class_0000D588D0Ev);
 
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00005C78);
 
 INCLUDE_ASM("nonmatchings/visualizer_plugin", func_00005CD0);
 
 INCLUDE_RODATA("nonmatchings/visualizer_plugin", D_0000D588);
+
+__asm__(".globl _ZTV14Class_0000D588\n_ZTV14Class_0000D588 = D_0000D588 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/visualizer_plugin", D_0000D5A0);
 

@@ -2676,7 +2676,7 @@ void icmp_mtudisc(struct icmp *icp, struct in_addr faddr) {
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", icmp_mtudisc);
 #endif
 
-#if FW_VERSION == 151
+#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 func_000195E0(s32 mtu, s32 dir) {
     s32 i;
 
@@ -2702,7 +2702,7 @@ s32 func_000195E0(s32 mtu, s32 dir) {
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_000195E0);
 #endif
 

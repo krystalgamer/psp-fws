@@ -302,11 +302,15 @@ __asm__(".globl _ZTV14Class_00056208\n_ZTV14Class_00056208 = D_00056208 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/lftv_middleware_0308D4", D_00056230);
 
+__asm__(".globl _ZTV14Class_00056230\n_ZTV14Class_00056230 = D_00056230 - 8\n");
+
 INCLUDE_RODATA("nonmatchings/lftv_middleware_0308D4", D_00056250);
 
 INCLUDE_RODATA("nonmatchings/lftv_middleware_0308D4", D_0005625C);
 
 INCLUDE_RODATA("nonmatchings/lftv_middleware_0308D4", D_00056270);
+
+__asm__(".globl _ZTV16Class_00056270_2\n_ZTV16Class_00056270_2 = D_00056270 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/lftv_middleware_0308D4", D_00056280);
 #endif
@@ -375,6 +379,8 @@ INCLUDE_RODATA("nonmatchings/lftv_middleware_0308D4", D_00056208);
 __asm__(".globl _ZTV14Class_00056208\n_ZTV14Class_00056208 = D_00056208 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/lftv_middleware_0308D4", D_00056230);
+
+__asm__(".globl _ZTV14Class_00056230\n_ZTV14Class_00056230 = D_00056230 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/lftv_middleware_0308D4", D_00056250);
 

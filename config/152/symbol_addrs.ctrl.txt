@@ -54,7 +54,7 @@ sceSysconCmdExecAsync = 0x0000179C; // type:func
 // shared names (tools/add_version.py) begin
 D_00001D20 = 0x00001B6C; // rom:0x1BEC
 D_000018E0 = 0x00001B80; // rom:0x1C00
-D_00001D70 = 0x00001BC0;
+D_00001D70 = 0x00001BC0; // size:0xA44
 D_00001928 = 0x00001BC8;
 D_0000192C = 0x00001BCC;
 D_00001BFC = 0x00001BDC;

@@ -605,7 +605,32 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_000068D4);
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00006948);
 #endif
 
-INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00006F34);
+s32 func_00006F34(s8 *opt, SceNetDhcpLease *l)
+{
+    s32 val = 0;
+
+    switch (opt[1]) {
+    case 0:
+        break;
+    case 2:
+        break;
+    case 4:
+        val = ((((((u8)opt[2] << 8) + (u8)opt[3]) << 8) + (u8)opt[4]) << 8) + (u8)opt[5];
+        break;
+    }
+    switch (opt[0]) {
+    case 51:
+        l->unk3DC = val;
+        break;
+    case 58:
+        l->unk3E0 = val;
+        break;
+    case 59:
+        l->unk3E4 = val;
+        break;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00006FC8);
 
