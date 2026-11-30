@@ -1892,7 +1892,23 @@ s32 func_00002FF0(s32 a0, s32 a1, s32 a2, u32 *arg) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/mscm", func_00003020);
+s32 func_00003020(u32 addr, u32 size, s32 wb) {
+    u32 start = addr & ~0x3F;
+    u32 end = addr + size;
+    u32 endA = end & ~0x3F;
+
+    if (start < addr) {
+        sceKernelDcacheWritebackInvalidateRange((void *)start, 0x40);
+        start += 0x40;
+    }
+    if (wb != 0)
+        sceKernelDcacheWritebackInvalidateRange((void *)start, endA - start);
+    else
+        sceKernelDcacheInvalidateRange((void *)start, endA - start);
+    if (endA < end)
+        sceKernelDcacheWritebackInvalidateRange((void *)endA, end - endA);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 282
