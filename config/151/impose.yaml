@@ -15,6 +15,7 @@ options:
   cache_path: tmp/build/151/.splat_cache.impose
   symbol_addrs_path:
     - config/151/symbol_addrs.impose.txt
+    - config/151/func_starts.impose.txt
     - tmp/build/151/prx_syms.impose.txt
   reloc_addrs_path: [tmp/build/151/reloc_addrs.impose.txt]
   asset_path: tmp/assets/151/impose
