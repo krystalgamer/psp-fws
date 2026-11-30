@@ -1156,29 +1156,7 @@ s32 sceSysconCtrlTachyonWDT(u32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/syscon", func_00001C40);
-
-INCLUDE_ASM("nonmatchings/syscon", func_00001CF8);
-#endif
-
-#if FW_VERSION == 100
-s32 sceSysconResetDevice(s32 reset, s32 mode) {
-    if (reset == 1) {
-        if (mode == 1) {
-        } else if (mode == 2) {
-            reset = 0x41;
-        } else {
-            return 0x80000107;
-        }
-    } else if (mode != 0) {
-        reset |= 0x80;
-    }
-    return func_0000193C(reset, 0x32, 3);
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 310
+#if FW_VERSION >= 102 && FW_VERSION < 310
 s32 sceSysconResetDevice(s32 reset, s32 mode) {
     s32 ret;
     s32 val;
@@ -1200,6 +1178,26 @@ s32 sceSysconResetDevice(s32 reset, s32 mode) {
             sceSysconCtrlLED(1, 1);
     }
     return ret;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/syscon", func_00001CF8);
+#endif
+
+#if FW_VERSION == 100
+s32 sceSysconResetDevice(s32 reset, s32 mode) {
+    if (reset == 1) {
+        if (mode == 1) {
+        } else if (mode == 2) {
+            reset = 0x41;
+        } else {
+            return 0x80000107;
+        }
+    } else if (mode != 0) {
+        reset |= 0x80;
+    }
+    return func_0000193C(reset, 0x32, 3);
 }
 #endif
 

@@ -163,3 +163,4 @@ sceKernelDeleteSema = 0x00003130; // type:func
 sceKernelWaitSema = 0x00003140; // type:func
 sceKernelDcacheWritebackAll = 0x00003150; // type:func
 sceKernelIcacheInvalidateAll = 0x00003158; // type:func
+sceSysconResetDevice = 0x00001C40; // type:func
