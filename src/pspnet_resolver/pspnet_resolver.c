@@ -462,7 +462,25 @@ found:
     return (void *)r;
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_resolver", func_00001C04);
+void *func_00001C04(void *dst, const void *src, s32 n) {
+    u8 *d;
+    const u8 *s;
+
+    d = dst;
+    s = src;
+    if (dst == NULL)
+        return NULL;
+    if (d >= s) {
+        for (n--; n >= 0; n--)
+            d[n] = s[n];
+    } else {
+        while (n > 0) {
+            *d++ = *s++;
+            n--;
+        }
+    }
+    return dst;
+}
 #endif
 
 #if FW_VERSION == 152
@@ -559,8 +577,8 @@ int func_00001D18(const void *s1, const void *s2, int n) {
     return 0;
 }
 
-void func_00001D58(s32 arg0, s32 arg1) {
-    func_00001C04(arg1, arg0);
+void func_00001D58(const void *src, void *dst, s32 n) {
+    func_00001C04(dst, src, n);
 }
 #endif
 
