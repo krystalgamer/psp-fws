@@ -590,7 +590,28 @@ s32 func_000012EC(SceStubLibrary *lib) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/loadcore", func_0000132C);
+s32 func_0000132C(SceResidentLibrary *lib, SceStubLibrary *stub) {
+    SceStubLibrary *p;
+    SceStubLibrary *cur;
+
+    SceStubLibrary *first = (SceStubLibrary *)lib->unk18;
+    if (first == stub) {
+        lib->unk18 = (u32)stub->next;
+        return 0;
+    }
+    p = first;
+    while (p->next != NULL) {
+        cur = p->next;
+        if (cur == stub) {
+            p->next = cur->next;
+            cur->next = NULL;
+            return 0;
+        }
+        p = cur;
+    }
+    Kprintf("loadcore.c:%s:illegal situation\n", "aUnLinkLibEntries");
+    return 0x80020001;
+}
 
 INCLUDE_ASM("nonmatchings/loadcore", func_000013AC);
 
@@ -1756,7 +1777,30 @@ void func_00004A80(u32 *p, s32 n) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/loadcore", func_00004AA0);
+s32 func_00004AA0(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+    SceModule *mod;
+
+    sceKernelCallUIDObjCommonFunction(uid, uidWithFunc, funcId, ap);
+    mod = (SceModule *)((u8 *)uid + g_ModuleType->size * 4);
+    mod->status = 0;
+    mod->next = NULL;
+    mod->modId = uid->uid;
+    mod->version[1] = 0;
+    mod->terminal = 0;
+    mod->moduleStart = -1;
+    mod->attribute = 0;
+    mod->entTop = (void *)-1;
+    mod->moduleStop = -1;
+    mod->moduleBootstart = -1;
+    mod->moduleRebootBefore = -1;
+    mod->textSize = 0;
+    mod->dataSize = 0;
+    mod->bssSize = 0;
+    mod->stubTop = (void *)-1;
+    mod->entryAddr = -1;
+    mod->version[0] = 0;
+    return uid->uid;
+}
 #endif
 
 #if FW_VERSION < 282
