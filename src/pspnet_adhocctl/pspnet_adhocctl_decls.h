@@ -152,6 +152,72 @@ struct SceNetConfig80211BssDescList {
     struct SceNetConfig80211BssDesc bssdesc;
 } /* size 0x50 */;
 
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
+#define LIBSYM_memchr __asm__("memchr")
+#else
+#define LIBSYM_memchr
+#endif
+
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150
+#define LIBSYM_memcmp __asm__("memcmp")
+#else
+#define LIBSYM_memcmp
+#endif
+
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
+#define LIBSYM_memcpy __asm__("memcpy")
+#else
+#define LIBSYM_memcpy
+#endif
+
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
+#define LIBSYM_memmove __asm__("memmove")
+#else
+#define LIBSYM_memmove
+#endif
+
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
+#define LIBSYM_memset __asm__("memset")
+#else
+#define LIBSYM_memset
+#endif
+
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
+#define LIBSYM_strchr __asm__("strchr")
+#else
+#define LIBSYM_strchr
+#endif
+
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
+#define LIBSYM_strcpy __asm__("strcpy")
+#else
+#define LIBSYM_strcpy
+#endif
+
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
+#define LIBSYM_strlen __asm__("strlen")
+#else
+#define LIBSYM_strlen
+#endif
+
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150
+#define LIBSYM_strncmp __asm__("strncmp")
+#else
+#define LIBSYM_strncmp
+#endif
+
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
+#define LIBSYM_strncpy __asm__("strncpy")
+#else
+#define LIBSYM_strncpy
+#endif
+
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
+#define LIBSYM_strrchr __asm__("strrchr")
+#else
+#define LIBSYM_strrchr
+#endif
+
 struct Unk_func_00002014_0 {
     u8 pad0[0x8];
     s32 unk8;
@@ -193,11 +259,18 @@ s32 func_0000338C(void);
 void func_00003958(s32 arg0);
 s32 func_00003A00(s32, s32, s32);
 M2C_UNK *func_00004938(void);
-void *func_0000497C(void *dst, const void *src, s32 n);
-u8 *func_00004A30(u8 *arg0, u8 *arg1, s32 arg2);
-void *func_00004A64(void *s, int c, int n);
+void *func_00004944(const void *s, int c, int n) LIBSYM_memchr;
+void *func_0000497C(void *dst, const void *src, s32 n) LIBSYM_memmove;
+u8 *func_00004A30(u8 *arg0, u8 *arg1, s32 arg2) LIBSYM_memcpy;
+void *func_00004A64(void *s, int c, int n) LIBSYM_memset;
+int func_00004A90(const void *s1, const void *s2, int n) LIBSYM_memcmp;
 void func_00004AD0(const void *src, void *dst, s32 n);
-u8 *func_00004D58(u8 *arg0, u8 *arg1);
+char *func_00004BCC(const char *s, int c) LIBSYM_strrchr;
+s32 func_00004C14(const char *s1, const char *s2, s32 n) LIBSYM_strncmp;
+char *func_00004CAC(char *dst, const char *src, s32 n) LIBSYM_strncpy;
+char *func_00004D28(const char *s, int c) LIBSYM_strchr;
+u8 *func_00004D58(u8 *arg0, u8 *arg1) LIBSYM_strcpy;
+int func_00004D90(const char *s) LIBSYM_strlen;
 void func_00004E78(void);
 s32 func_00004EB4(void);
 void func_00004F10(s32 arg0);
