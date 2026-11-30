@@ -154,6 +154,15 @@ def base_call_args(mangled, args):
     return ", ".join(f"({t}) ({p})" for t, p in zip(types, parts))
 
 
+WHY = {}
+
+
+def _why(reasons, k, g):
+    reasons[k] += 1
+    for _, n in g["funcs"]:
+        WHY.setdefault(n, k)
+
+
 def c1_only(v, mod, gs, comp, cls_of, declared, structs, pair_by_c2):
     """C functions that are a class's complete ctor alone (C2 dropped by gc: no derived class): they
     call the base C2 first and then store the class's vptr. -> single-function `pair` groups."""
@@ -213,8 +222,9 @@ def main():
     ap.add_argument("--no-build", action="store_true")
     ap.add_argument("-v", action="store_true")
     ap.add_argument("--nontrivial", action="store_true", help="also ctors with a body (from the C of C2/C1)")
-    ap.add_argument("--meminit", action="store_true",
-                    help="leading constant field stores as member initializers (SCE's scheduling of some ctors)")
+    ap.add_argument("--meminit", action="store_true", default=True,
+                    help="leading constant field stores as member initializers (SCE's scheduling of some ctors) (default)")
+    ap.add_argument("--no-meminit", dest="meminit", action="store_false")
     ap.add_argument("--only", default="", help="classes to convert (comma-separated)")
     ap.add_argument("--exclude", default="", help="classes to leave alone (comma-separated)")
     a = ap.parse_args()
@@ -253,26 +263,28 @@ def main():
         gs = gs + c1_only(v, mod, gs, comp, cls_of, declared, structs, pair_by_c2)
         for g in gs:
             if g["kind"] != "pair" or g["vptr"] not in cls_of:
+                for _, n_ in g["funcs"]:
+                    WHY.setdefault(n_, "not a pair" if g["kind"] != "pair" else "vptr class has no converted dtor" if g["vptr"] else "no vptr")
                 continue
             cls = cls_of[g["vptr"]]
             vt = CC.vtable_name(cls)
             if not any(re.search(rf"^{cls}::~{cls}\(\) \{{", e.text, re.M) for lst in comp.values() for _, e in lst) \
                     and not any(n in e.vers and f".globl {vt}\\n" in e.text for es in ents.values() for e in es):
-                reasons["dtor not C++ (no vtable alias)"] += 1
+                _why(reasons, "dtor not C++ (no vtable alias)", g)
                 continue
             names = [x for _, x in g["funcs"]]
             if all(x.startswith(f"_ZN{CC.mangle_cls(cls)}C") for x in names) and not any(
                     e.kind == "cfunc" and e.name in names and not re.search(rf"^{cls}::{cls}\(", e.text, re.M)
                     for lst in comp.values() for _, e in lst):
-                reasons["done"] += 1
+                _why(reasons, "done", g)
                 continue
             if any(x.startswith("_Z") and not x.startswith(f"_ZN{CC.mangle_cls(cls)}C") for x in names):
-                reasons["other mangled names"] += 1
+                _why(reasons, "other mangled names", g)
                 continue
             size = g["sizes"][0]
             triv = tuple(g["sizes"]) in ((0x10, 0x10), (0x28, 0x28))
             if (not triv and not a.nontrivial) or cls not in declared:
-                reasons["not trivial"] += 1
+                _why(reasons, "not trivial", g)
                 continue
             where = None
             for f, lst in comp.items():
@@ -282,35 +294,35 @@ def main():
                 elif idx:
                     where = where or "split"
             if not isinstance(where, tuple):
-                reasons["entries not consecutive"] += 1
+                _why(reasons, "entries not consecutive", g)
                 continue
             flags = CC.unit_flags(where[0], v)
             if not flags.startswith("cc1plus"):
-                reasons["not C++"] += 1
+                _why(reasons, "not C++", g)
                 continue
             base = declared[cls][1]
             nt = None
             if not (triv and ctor_shapes(flags, size) == [list(x) for x in g["shapes"]]):
                 if not a.nontrivial:
-                    reasons["not trivial"] += 1
+                    _why(reasons, "not trivial", g)
                     continue
                 es = ents[where[0]]
                 nt = next((b for b in (ctor_body(es[k].text, g["vptr_label"], structs) for k in where[1]
                                        if es[k].kind == "cfunc") if b), None)
                 if nt is None:
-                    reasons["ctor body not in C (or not convertible)"] += 1
+                    _why(reasons, "ctor body not in C (or not convertible)", g)
                     continue
                 have = CC.struct_fields(types[declared[cls][0]])
                 if any(o in have and have[o] != f for o, f in nt[4].items()):
-                    reasons["field differs from the class's"] += 1
+                    _why(reasons, "field differs from the class's", g)
                     continue
             if (nt is None and size == 0x10 and base) or (nt is not None and bool(nt[3]) != bool(base)):
-                reasons["base mismatch"] += 1
+                _why(reasons, "base mismatch", g)
                 continue
             if (nt is None and size == 0x28) or (nt is not None and base):
                 b = nt[3] if nt is not None else g["base"]
                 if not base:
-                    reasons["base mismatch"] += 1
+                    _why(reasons, "base mismatch", g)
                     continue
                 bnew = ctor_names(base) if "::" not in base else [f"_ZN{CC.mangle_cls(base)}C{k}Ev" for k in (2, 1)]
                 if nt is not None and nt[5]:
@@ -329,13 +341,13 @@ def main():
                             if bp and mangle_params(bp) is not None:
                                 fallback[id(g)] = (v, base, bg, bp)
                     elif not b.startswith(f"_ZN{CC.mangle_cls(base)}C2E") or b.endswith("C2Ev"):
-                        reasons["base ctor with arguments not named"] += 1
+                        _why(reasons, "base ctor with arguments not named", g)
                         continue
                 elif b != bnew[0]:
                     bg = pair_by_c2.get(b)
                     if not bg or base not in vptr_of or bg["vptr"] != vptr_of[base] \
                             or any(x.startswith("_Z") for _, x in bg["funcs"]):
-                        reasons["base ctor not found"] += 1
+                        _why(reasons, "base ctor not found", g)
                         continue
                     base_renames.append((v, base, bg))
             plans.append((v, cls, g, where, nt))
@@ -376,6 +388,8 @@ def main():
         plans = [p for p in plans if not (id(p[2]) in fallback and p[4][3] in bad)]
         sig_renames = {k: x for k, x in sig_renames.items() if k not in ev}
     print(f"{mod}: {len(plans)} ctor pairs to convert; " + ", ".join(f"{k} {c}" for k, c in sorted(reasons.items())))
+    if os.environ.get("CXX_WHY"):
+        Path(os.environ["CXX_WHY"]).write_text(json.dumps(WHY))
     if a.v:
         for v, cls, g, _, nt in plans:
             print(f"  {v}: {cls}::{cls}({nt[0] if nt else ''})  {' '.join(x for _, x in g['funcs'])}")
