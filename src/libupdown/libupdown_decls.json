@@ -7,6 +7,7 @@
   "func_00001888": "M2C_UNK func_00001888(s32);",
   "func_0000191C": "M2C_UNK func_0000191C(s32);",
   "func_000020A0": "void func_000020A0(s32 arg0);",
+  "func_000021D0": "s32 func_000021D0(s32);",
   "func_0000257C": "s32 *func_0000257C(void);",
   "func_0000258C": "void func_0000258C(void);",
   "func_00002600": "u8 *func_00002600(u8 *arg0, u8 *arg1, s32 arg2);",
