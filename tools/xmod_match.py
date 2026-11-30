@@ -2,7 +2,7 @@
 """Decompile asm functions by reusing existing C for identical code anywhere in the project.
 
     tools/xmod_match.py [MOD ...] [--vers 100,102,103,150,151,152] [--src-mods MOD,...]
-                        [--min-words 6] [-j 4] [--dry-run] [--no-apply] [--retry]
+                        [--min-words 6] [-j 4] [--dry-run] [--no-apply] [--retry] [--only REGEX]
 
 Every function of every module/version (C or asm; ranges from the split asm and the build's
 symbol table, code from the baserom) is indexed by its words with relocatable fields masked
@@ -15,8 +15,10 @@ renamed to the target name, and is verified with tools/hand_try.py in the target
 - "literal differs"     -> the string literals are replaced by the target's;
 - a target name whose existing prototype differs from the source definition: the definition
   takes the existing prototype (types and parameter names) and is verified again.
-Matches are inserted with tools/hand.py per module and version (batch first, then one by
-one if the batch is restored), which keeps the C for every sharing version that matches.
+Matches are inserted per module and version: same-module sources with tools/port.py --apply
+(it also names the target's globals like the source's), the others with tools/hand.py (batch
+first, then one by one if the batch is restored); both keep the C for every sharing version
+that matches.
 Failed pairs are remembered in tmp/xmod_fail.json (--retry ignores it). Commits nothing:
 run `tools/regress.sh --shared FIRST:MOD` and commit afterwards.
 C++ units are handled like C ones (hand_try compiles the body in the unit, as C++).
@@ -251,13 +253,37 @@ def insert(mod, ver, ms):
             return "timeout", set()
         out = o.stdout + o.stderr
         return out, set(re.findall(r"^(\w+): C for \[", out, re.M))
-    decls = sorted({d for m in ms for d in m["decls"]})
-    out, got = run([m["file"] for m in ms], decls)
-    if "restored" in out and len(ms) > 1:
-        got = set()
-        for m in ms:
-            o1, g1 = run([m["file"]], m["decls"])
-            got |= g1
+    def run_port(sv, pairs):
+        # same module: port.py also names the target version's globals like the source's
+        cmd = [PY, str(ROOT / "tools/port.py"), mod, str(sv), str(ver), *pairs, "--apply"]
+        try:
+            o = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=3600)
+        except subprocess.TimeoutExpired:
+            return "timeout", set()
+        out = o.stdout + o.stderr
+        return out, set(re.findall(r"^(\w+): C for \[", out, re.M))
+    got = set()
+    same = [m for m in ms if m["s"][0] == mod]
+    other = [m for m in ms if m["s"][0] != mod]
+    for sv in sorted({m["s"][1] for m in same}):
+        part = [m for m in same if m["s"][1] == sv]
+        out, g = run_port(sv, [f"{m['s'][2]}={m['t'][2]}" for m in part])
+        got |= g
+        other += [m for m in part if m["t"][2] not in g]  # not taken by port.py: try the adapted body
+    if other:
+        decls = sorted({d for m in other for d in m["decls"]})
+        out, g = run([m["file"] for m in other], decls)
+        if "restored" in out and len(other) > 1:
+            g = set()
+            for m in other:
+                o1, g1 = run([m["file"]], m["decls"])
+                g |= g1
+        elif not g:
+            for ln in out.splitlines():
+                if "FAIL" in ln or "no version matches" in ln or "rror" in ln:
+                    print(f"    {mod} {ver}: {ln[:300]}", flush=True)
+                    break
+        got |= g
     return got
 
 
@@ -271,6 +297,7 @@ def main():
     ap.add_argument("--dry-run", action="store_true", help="only list the candidate pairs")
     ap.add_argument("--no-apply", action="store_true", help="verify, do not insert")
     ap.add_argument("--retry", action="store_true", help="ignore tmp/xmod_fail.json")
+    ap.add_argument("--only", help="regex on MOD:VER:NAME of the targets (ignores tmp/xmod_fail.json for them)")
     a = ap.parse_args()
     allm = modules()
     tgt = a.modules or allm
@@ -280,7 +307,10 @@ def main():
     items = pairs_from(idx)
     failed = set(json.loads(FAIL.read_text())) if FAIL.exists() and not a.retry else set()
     fk = lambda t: f"{t[0]}:{t[1]}:{t[2]}"  # noqa: E731
-    items = [it for it in items if fk(it[0]) not in failed]
+    if a.only:
+        items = [it for it in items if re.search(a.only, fk(it[0]))]
+    else:
+        items = [it for it in items if fk(it[0]) not in failed]
     print(f"{len(items)} asm functions with identical C elsewhere", flush=True)
     if a.dry_run:
         for t, s in sorted(items):
