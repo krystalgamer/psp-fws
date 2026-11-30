@@ -128,6 +128,7 @@ extern s32 D_00002794;
 extern M2C_UNK func_00002044;
 
 s32 bzero();
+s32 func_000002E8();
 void func_000004D8(void);
 void func_00000518(void);
 s32 func_00000554(void);
@@ -140,6 +141,7 @@ s32 func_00000EC8();
 s32 func_00001050();
 s32 func_000011F8(void *arg0);
 s32 func_00001394(void);
+s32 func_000013A0(void);
 s32 func_000013F0(void);
 s32 func_000014DC(void);
 s32 func_000014F8(void);

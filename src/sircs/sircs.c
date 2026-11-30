@@ -101,7 +101,29 @@ void func_00000518(void) {
 s32 func_00000554(void) {
     return D_00002160;
 }
+#endif
 
+#if FW_VERSION < 250
+s32 module_start(void) {
+    D_00002148.powerLocked = 0;
+    D_00002148.unk4 = 0;
+    D_00002148.unk8 = 0;
+    D_00002148.unkC = 0;
+    D_00002148.sema = 0;
+    D_00002148.evf = 0;
+    D_00002148.unk18 = 0;
+    if (sceKernelRegisterIntrHandler(0xE, 1, func_000002E8, NULL, NULL) == 0) {
+        D_00002148.sema = sceKernelCreateSema(D_0000263C, 1, 1, 1, NULL);
+        D_00002148.evf = sceKernelCreateEventFlag(D_0000263C, 1, 0, NULL);
+        D_00002148.unk18 = 0;
+        D_00002148.powerLocked = 0;
+        func_000013A0();
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/sircs", module_start);
 #endif
 
@@ -145,7 +167,29 @@ s32 module_reboot_before(void) {
     sceSysregSircsIoDisable();
     return 0;
 }
+#endif
 
+#if FW_VERSION < 250
+s32 sceSircsInit(void) {
+    D_00002148.powerLocked = 0;
+    D_00002148.unk4 = 0;
+    D_00002148.unk8 = 0;
+    D_00002148.unkC = 0;
+    D_00002148.sema = 0;
+    D_00002148.evf = 0;
+    D_00002148.unk18 = 0;
+    if (sceKernelRegisterIntrHandler(0xE, 1, func_000002E8, NULL, NULL) != 0)
+        return -1;
+    D_00002148.sema = sceKernelCreateSema(D_0000263C, 1, 1, 1, NULL);
+    D_00002148.evf = sceKernelCreateEventFlag(D_0000263C, 1, 0, NULL);
+    D_00002148.unk18 = 0;
+    D_00002148.powerLocked = 0;
+    func_000013A0();
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/sircs", sceSircsInit);
 #endif
 
