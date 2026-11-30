@@ -235,9 +235,51 @@ s32 sceNetInetRecvfrom(s32 s, void *buf, u32 len, s32 flags, struct sockaddr *fr
     }
     return retsize;
 }
+#else
+s32 sceNetInetRecvmsg(s32 s, struct msghdr *mp, s32 flags) {
+    struct SceNetInetWaiter *w;
+    struct msghdr msg;
+    struct iovec aiov[8], *uiov, *iov;
+    s32 retsize;
+    s32 error;
+
+    INET_THREAD_ENTER(w, error, 0xFA0);
+    if (w == NULL)
+        return -1;
+    msg = *mp;
+    if ((u32)msg.msg_iovlen > 8) {
+        if ((u32)msg.msg_iovlen > 1024) {
+            error = 0x7A;
+            goto out;
+        }
+        iov = sceNetMallocInternal(sizeof(struct iovec) * msg.msg_iovlen);
+        if (iov == NULL) {
+            error = 0xC;
+            goto out;
+        }
+    } else
+        iov = aiov;
+    if ((u32)msg.msg_iovlen > 0)
+        func_0002C918((u8 *)iov, (u8 *)msg.msg_iov, msg.msg_iovlen * sizeof(struct iovec));
+    uiov = msg.msg_iov;
+    msg.msg_flags = flags;
+    msg.msg_iov = iov;
+    if ((error = func_00006AB0(w, s, &msg, NULL, &retsize)) == 0) {
+        msg.msg_iov = uiov;
+        *mp = msg;
+    }
+    if (iov != aiov)
+        sceNetFreeInternal(iov);
+out:
+    if (_sce_pspnet_thread_leave(w, error) < 0)
+        return -1;
+    return retsize;
+}
 #endif
 
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetRecvmsg);
+#endif
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_00006AB0);
 
