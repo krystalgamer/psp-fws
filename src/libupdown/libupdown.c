@@ -9,6 +9,7 @@
 /* cflags[100,102,103]: -O2 -frename-registers */
 #include "common.h"
 #include "libupdown_decls.h"
+#include "libupdown_hand.h"
 #if FW_VERSION <= 152
 extern const char D_000037C0[];
 #endif
@@ -48,7 +49,26 @@ void func_0000016C(void *arg0) {
 INCLUDE_ASM("nonmatchings/libupdown", func_0000016C);
 #endif
 
+#if FW_VERSION <= 152
+typedef struct UpdNode { void *data; s32 unk4; struct UpdNode *next; } UpdNode;
+void func_000001EC(UpdNode *n)
+{
+    UpdNode *next;
+
+    while (n != NULL) {
+        if (n->data != NULL) {
+            func_000021D0(n->data);
+            n->data = NULL;
+        }
+        next = n->next;
+        n->next = NULL;
+        func_000021D0(n);
+        n = next;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/libupdown", func_000001EC);
+#endif
 
 INCLUDE_ASM("nonmatchings/libupdown", func_00000250);
 
@@ -90,11 +110,27 @@ INCLUDE_ASM("nonmatchings/libupdown", func_000002E8);
 
 INCLUDE_ASM("nonmatchings/libupdown", func_00000480);
 
+#if FW_VERSION <= 152
+s32 func_000004F8(const u8 *s, u32 n)
+{
+    u32 i = 0; while (s[i] != 10 && i < n) i++; if (i != n) i++; return i;
+}
+#else
 INCLUDE_ASM("nonmatchings/libupdown", func_000004F8);
+#endif
 
 INCLUDE_ASM("nonmatchings/libupdown", func_00000550);
 
+#if FW_VERSION <= 152
+M2C_UNK func_00000564(v)
+    s32 v;
+{
+    D_00003094 = v;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/libupdown", func_00000564);
+#endif
 
 INCLUDE_ASM("nonmatchings/libupdown", func_00000574);
 
@@ -126,7 +162,22 @@ INCLUDE_ASM("nonmatchings/libupdown", func_00001DA4);
 INCLUDE_ASM("nonmatchings/libupdown", func_00000C10);
 #endif
 
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150
+void func_00000D1C(void)
+{
+    s32 id;
+
+    if (*(volatile s32 *)&D_00003098 >= 0) {
+        sceNetApctlDelHandler(*(volatile s32 *)&D_00003098);
+        D_00003098 = -1;
+    }
+    id = sceNetApctlAddHandler(func_00001DA4, 0);
+    if (id >= 0)
+        D_00003098 = id;
+}
+#else
 INCLUDE_ASM("nonmatchings/libupdown", func_00000D1C);
+#endif
 
 INCLUDE_ASM("nonmatchings/libupdown", func_00000D70);
 
@@ -150,9 +201,29 @@ INCLUDE_ASM("nonmatchings/libupdown", func_00001534);
 
 INCLUDE_ASM("nonmatchings/libupdown", func_000017D0);
 
-INCLUDE_ASM("nonmatchings/libupdown", func_000018A0);
+#if FW_VERSION <= 152
+s32 func_000018A0(void)
+{
+    s32 info[32];
 
+    if (sceNetApctlGetInfo(0xD, info) < 0 || info[0] != 1)
+        return 0;
+    return 1;
+}
+#else
+INCLUDE_ASM("nonmatchings/libupdown", func_000018A0);
+#endif
+
+#if FW_VERSION <= 152
+void func_000018E0(void)
+{
+    if (D_00003098 >= 0)
+        sceNetApctlDelHandler(*(volatile s32 *)&D_00003098);
+    D_00003098 = -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/libupdown", func_000018E0);
+#endif
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/libupdown", func_00001888);
@@ -246,7 +317,20 @@ INCLUDE_ASM("nonmatchings/libupdown", func_000020D8);
 
 INCLUDE_ASM("nonmatchings/libupdown", func_0000214C);
 
+#if FW_VERSION <= 152
+s32 func_000021D0(s32 p)
+{
+    if (D_00003AC0 == 1) {
+        if (D_00003AC8.mode == 1)
+            D_00003AC8.free((void *)p);
+        else
+            sceKernelFreeVpl(D_00003AC8.vpl, (void *)p);
+        D_00003AD8--;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/libupdown", func_000021D0);
+#endif
 
 INCLUDE_ASM("nonmatchings/libupdown", sceUpdateDownloadInitEx);
 
@@ -514,7 +598,30 @@ int func_000028A0(const char *s) {
     return len;
 }
 
+#if FW_VERSION <= 152
+char *func_000028D4(char *dest, const char *src, int nn)
+{
+	char *s1 = dest;
+	const char *s2 = src;
+	int n = nn;
+	char *w = NULL;
+
+	if (dest == NULL || src == NULL)
+		return w;
+	while (*s1++)
+		;
+	s1--;
+	while ((*s1++ = *s2++) != 0) {
+		if (--n < 0) {
+			s1[-1] = '\0';
+			break;
+		}
+	}
+	return dest;
+}
+#else
 INCLUDE_ASM("nonmatchings/libupdown", func_000028D4);
+#endif
 
 INCLUDE_ASM("nonmatchings/libupdown", func_0000293C);
 
