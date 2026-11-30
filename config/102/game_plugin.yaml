@@ -54,7 +54,8 @@ segments:
     vram: 0x0
     subsegments:
       - { start: 0x80, type: asm, name: init, linker_section: .init }
-      - [0xA4, c, game_plugin]
+      - [0xA4, c, game_plugin_crtbegin]
+      - [0x18C, c, game_plugin]
       - [0x630, c, game_plugin_0005CC]
       - [0x2964, c, game_plugin_002BB0]
       - [0x7120, c, game_plugin_0075DC]

@@ -54,7 +54,8 @@ segments:
     vram: 0x0
     subsegments:
       - { start: 0x80, type: asm, name: init, linker_section: .init }
-      - [0xA4, c, music_plugin]
+      - [0xA4, c, music_plugin_crtbegin]
+      - [0x18C, c, music_plugin]
       - [0x1FE40, c, music_plugin_0001E7E0]
       - [0x25968, c, music_plugin_00024250]
       - [0x2A8B0, c, music_plugin_00029198]
