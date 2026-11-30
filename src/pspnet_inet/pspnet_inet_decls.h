@@ -593,7 +593,9 @@ struct sppp {
     u8 unk382[0x394 - 0x382];
     s32 unk394;                     /* 0x394 pap request timeout */
     s32 unk398;                     /* 0x398 pap request retries */
-    u8 unk39C[0x4A0 - 0x39C];
+    u8 chap_ident;                  /* 0x39C SCE: last CHAP challenge, for resends */
+    u8 chap_value[0xFF];            /* 0x39D */
+    s32 chap_value_len;             /* 0x49C */
     void (*pp_up)(struct sppp *sp);     /* 0x4A0 */
     void (*pp_down)(struct sppp *sp);   /* 0x4A4 */
     void (*pp_tls)(struct sppp *sp);    /* 0x4A8 */
@@ -2618,6 +2620,7 @@ void func_000288E4(void);
 void func_000289B0(struct Unk_func_000289B0_0 *arg0);
 void func_000289C0(void *arg0);
 void func_00028A18(void);
+void func_00028A20(void *cookie);
 void func_00028B30(void);
 void func_00028B38(struct sppp *sp);
 void func_00028B7C(void);

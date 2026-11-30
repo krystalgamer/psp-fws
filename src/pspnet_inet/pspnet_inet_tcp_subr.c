@@ -2527,7 +2527,67 @@ void func_00026C04(struct sppp *sp) {
     func_00025638(sp, 0x8021, 1, sp->confid[IDX_IPCP], i, &opt);
 }
 
+#if FW_VERSION < 201
+void func_00026D7C(struct sppp *sp, struct mbuf *m) {
+    u8 ident;
+    u8 digest[16];
+    u8 dsize;
+    u8 ctx[0x60];
+    u8 *h;
+    s32 len, x;
+    u8 *value;
+    s32 value_len, name_len;
+    u8 type;
+
+    len = m->m_pkthdr.len;
+    if (len < 4)
+        return;
+    h = mtod(m, u8 *);
+    type = h[0];
+    ident = h[1];
+    if (len > (u16)((h[2] << 8) + h[3]))
+        len = (u16)((h[2] << 8) + h[3]);
+    switch (type) {
+    case 1:
+        value = 1 + (h + 4);
+        value_len = value[-1];
+        name_len = len - value_len - 5;
+        if (name_len < 0)
+            break;
+        sceKernelUtilsMd5BlockInit(ctx);
+        sceKernelUtilsMd5BlockUpdate(ctx, &ident, 1);
+        sceKernelUtilsMd5BlockUpdate(ctx, sp->myauth_secret, sp->myauth_secret_len);
+        sceKernelUtilsMd5BlockUpdate(ctx, value, value_len);
+        sceKernelUtilsMd5BlockResult(ctx, digest);
+        dsize = sizeof digest;
+        func_00026FF4(&chap, sp, 2, ident,
+                      sizeof dsize, &dsize, sizeof digest, digest,
+                      (u32)sp->myauth_name_len, sp->myauth_name, 0);
+        _sce_pspnet_callout_reset(sp->ch[IDX_CHAP], sp->unk394, func_00028A20, sp);
+        sp->rst_counter[IDX_CHAP] = sp->unk398;
+        sp->chap_ident = ident;
+        func_0002C918(sp->chap_value, value, value_len);
+        sp->chap_value_len = value_len;
+        break;
+    case 2:
+        break;
+    case 3:
+        _sce_pspnet_callout_stop(sp->ch[IDX_CHAP]);
+        x = _sce_pspnet_spllock();
+        sp->pp_flags &= ~0x10;
+        _sce_pspnet_splunlock(x);
+        func_0002757C(sp);
+        break;
+    case 4:
+        _sce_pspnet_callout_stop(sp->ch[IDX_CHAP]);
+        x = _sce_pspnet_spllock();
+        _sce_pspnet_splunlock(x);
+        break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00026D7C);
+#endif
 
 void func_00026F58(struct sppp *sp, struct mbuf *m) {
     u8 *h;
