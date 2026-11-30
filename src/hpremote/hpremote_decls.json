@@ -4,7 +4,7 @@
   "func_0000030C": "s32 func_0000030C(void);",
   "func_00000AE4": "s32 func_00000AE4(void);",
   "func_00000AF4": "s32 func_00000AF4(void);",
-  "func_00001250": "s32 func_00001250(s32 arg0);",
+  "func_00001250": "s32 func_00001250(s32 ev);",
   "func_0000134C": "s32 func_0000134C(s32 arg0);",
   "func_000016EC": "void func_000016EC(s8 arg0);",
   "func_00001924": "s32 func_00001924(void);",
@@ -28,7 +28,8 @@
   "sceSysregUartIoDisable": "M2C_UNK sceSysregUartIoDisable(M2C_UNK);"
  },
  "types": {
-  "D_00002080_s": "struct D_00002080_s {\n    u8 pad0[0x120];\n    volatile s32 unk120;\n    u8 pad124[0xA0];\n    volatile s32 unk1C4;\n    volatile s32 unk1C8;\n    volatile s32 unk1CC;\n    volatile s32 unk1D0;\n    volatile s32 unk1D4;\n    volatile s32 unk1D8;\n};"
+  "D_00002080_s": "struct D_00002080_s {\n    u8 pad0[0x120];\n    volatile s32 unk120;\n    u8 pad124[0xA0];\n    volatile s32 unk1C4;\n    volatile s32 unk1C8;\n    volatile s32 unk1CC;\n    volatile s32 unk1D0;\n    volatile s32 unk1D4;\n    volatile s32 unk1D8;\n};",
+  "zz_gp_helpers": "static inline u32 pspGetGp(void) {\n    u32 gp;\n    asm volatile(\"move %0, $gp\" : \"=r\"(gp));\n    return gp;\n}\nstatic inline u32 pspSetGp(u32 gp) {\n    u32 old;\n    asm volatile(\"move %0, $gp\" : \"=r\"(old));\n    asm volatile(\"move $gp, %0\" : : \"r\"(gp));\n    return old;\n}"
  },
  "vars": {
   "D_00002078": "extern s32 D_00002078;",

@@ -16,6 +16,18 @@ struct D_00002080_s {
     volatile s32 unk1D8;
 };
 
+static inline u32 pspGetGp(void) {
+    u32 gp;
+    asm volatile("move %0, $gp" : "=r"(gp));
+    return gp;
+}
+static inline u32 pspSetGp(u32 gp) {
+    u32 old;
+    asm volatile("move %0, $gp" : "=r"(old));
+    asm volatile("move $gp, %0" : : "r"(gp));
+    return old;
+}
+
 extern s32 D_00002078;
 extern struct D_00002080_s D_00002080;
 extern s32 D_0000213C;
@@ -39,7 +51,7 @@ void func_000001B8(void);
 s32 func_0000030C(void);
 s32 func_00000AE4(void);
 s32 func_00000AF4(void);
-s32 func_00001250(s32 arg0);
+s32 func_00001250(s32 ev);
 s32 func_0000134C(s32 arg0);
 void func_000016EC(s8 arg0);
 s32 func_00001924(void);
