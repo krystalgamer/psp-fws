@@ -115,6 +115,21 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlInit);
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlJoin);
 #endif
 
+#if FW_VERSION < 201
+static __inline__ __attribute__((always_inline)) int check_group_name(const struct SceNetAdhocctlGroupName *group_name)
+{
+	int i;
+
+	for (i = 0; i < 8; i++) {
+		if (group_name->data[i] == '\0')
+			break;
+		if (!isalnum(group_name->data[i]))
+			return ERR_INVALID_ARG;
+	}
+	return i;
+}
+#endif
+
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlCreateEnterGameMode);
 
 #if FW_VERSION >= 201
@@ -145,19 +160,6 @@ s32 sceNetAdhocctlTerm(void) {
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlTerm);
 #else
-static inline int check_group_name(const struct SceNetAdhocctlGroupName *group_name)
-{
-	int i;
-
-	for (i = 0; i < 8; i++) {
-		if (group_name->data[i] == '\0')
-			break;
-		if (!isalnum(group_name->data[i]))
-			return ERR_INVALID_ARG;
-	}
-	return i;
-}
-
 int sceNetAdhocctlConnect(const struct SceNetAdhocctlGroupName *group_name)
 {
 	int ret;
