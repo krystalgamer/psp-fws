@@ -44,6 +44,8 @@
   "module_stop": "s32 module_stop(void);",
   "parse_dns_header": "int parse_dns_header(const char **top_ptr, const char *border, u_int16_t id, u_int16_t *qdcount, u_int16_t *ancount, int *tryagain);",
   "sceKernelCheckThreadStack": "s32 sceKernelCheckThreadStack(void);",
+  "sceNetInetGetErrno": "int sceNetInetGetErrno(void);",
+  "sceNetInetRecvfrom": "int sceNetInetRecvfrom(int s, void *buf, int len, int flags, void *from, int *fromlen);",
   "sceNetResolverCreate": "int sceNetResolverCreate(int *rid, void *buf, size_t buflen);",
   "sceNetResolverDelete": "s32 sceNetResolverDelete(s32 arg0);",
   "sceNetResolverInit": "int sceNetResolverInit(void);",

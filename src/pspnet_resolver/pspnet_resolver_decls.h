@@ -128,6 +128,8 @@ s32 module_start(void);
 s32 module_stop(void);
 int parse_dns_header(const char **top_ptr, const char *border, u_int16_t id, u_int16_t *qdcount, u_int16_t *ancount, int *tryagain);
 s32 sceKernelCheckThreadStack(void);
+int sceNetInetGetErrno(void);
+int sceNetInetRecvfrom(int s, void *buf, int len, int flags, void *from, int *fromlen);
 int sceNetResolverCreate(int *rid, void *buf, size_t buflen);
 s32 sceNetResolverDelete(s32 arg0);
 int sceNetResolverInit(void);

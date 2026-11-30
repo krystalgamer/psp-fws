@@ -454,7 +454,29 @@ INCLUDE_ASM("nonmatchings/pspnet_resolver", func_000010C8);
 INCLUDE_ASM("nonmatchings/pspnet_resolver", send_query_message);
 #endif
 
-INCLUDE_ASM("nonmatchings/pspnet_resolver", func_000011E8);
+s32 func_000011E8(void *ctx, void *buf, s32 *len)
+{
+    u8 from[16];
+    s32 fromlen;
+    s32 ret;
+    s32 err;
+
+    ret = 0x8041040E;
+    if (M2C_FIELD(ctx, s32 *, 0x14) > 0)
+        goto end;
+    ret = sceNetInetRecvfrom(M2C_FIELD(ctx, s32 *, 0x10), buf, *len, 0, from, &fromlen);
+    if (ret >= 0) {
+        *len = ret;
+        goto end;
+    }
+    err = sceNetInetGetErrno();
+    ret = 0x8041040E;
+    if (err == 4)
+        goto end;
+    ret = (err == 11) ? 0x80410410 : 0x8041040F;
+end:
+    return ret;
+}
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_resolver", func_0000131C);
