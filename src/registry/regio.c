@@ -233,7 +233,19 @@ s32 regHeapInit(s32 arg0, s32 size) {
     return ret;
 }
 #else
-INCLUDE_ASM("nonmatchings/regio", regHeapInit);
+s32 regHeapInit(s32 arg0, s32 size) {
+    s32 ret;
+
+    g_vplId = -1;
+    g_vplMaxUsed = -1;
+    g_vplId = sceKernelCreateVpl("SceRegMemBlock", 1, 0, size, NULL);
+    ret = g_vplId;
+    if (g_vplId >= 0) {
+        g_vplMaxUsed = 0;
+        ret = 0;
+    }
+    return ret;
+}
 #endif
 
 void regHeapDelete(void) {
