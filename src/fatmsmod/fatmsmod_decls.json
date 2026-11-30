@@ -480,6 +480,7 @@
   "D_00027C99": "extern char D_00027C99[];",
   "D_00027CC4": "extern u32 D_00027CC4[1]; /* per drive: first freed cluster hint */",
   "D_00027CC8": "extern PfDrive *D_00027CC8[1]; /* per drive (index drive - A; one drive in 1.00) */",
+  "D_00027DC4": "extern u32 D_00027DC4[1];",
   "D_00027DCC": "extern s32 D_00027DCC; /* short-name tail position */",
   "D_00027DD0": "extern s8 D_00027DD0[1]; /* per drive: 1 = flush after each operation */",
   "D_00027DD4": "extern s32 D_00027DD4;",

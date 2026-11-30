@@ -959,7 +959,104 @@ s32 func_00006694(s32 drive, s32 stat) {
     }
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION == 102
+s32 func_00006694(s32 drive, s32 stat) {
+    if (drive != 0) {
+        Kprintf("ms_drv/ms_drv.c:%s:Now, driver 0 only\n", "ms_driver_set_card_stat");
+        return -1;
+    }
+    if (stat == 0x10) {
+        *D_0001A17C |= 0x2000;
+        func_000041D8();
+    } else if (stat == 0x20) {
+        *D_0001A17C = 0x4000;
+        func_00004544(drive);
+    } else {
+        return -1;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 103
+s32 func_00006694(s32 drive, s32 stat) {
+    if (drive != 0) {
+        func_000144A8("ms_drv/ms_drv.c:%s:Now, driver 0 only\n", "ms_driver_set_card_stat");
+        return -1;
+    }
+    if (stat == 0x10) {
+        *D_0001A1FC |= 0x2000;
+        func_000041D8();
+    } else if (stat == 0x20) {
+        *D_0001A1FC = 0x4000;
+        func_00004544(drive);
+    } else {
+        return -1;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 150
+s32 func_00006694(s32 drive, s32 stat) {
+    if (drive != 0) {
+        Kprintf("ms_drv/ms_drv.c:%s:Now, driver 0 only\n", "ms_driver_set_card_stat");
+        return -1;
+    }
+    if (stat == 0x10) {
+        *D_0001BEC0 |= 0x2000;
+        func_000041D8();
+    } else if (stat == 0x20) {
+        *D_0001BEC0 = 0x4000;
+        func_00004544(drive);
+    } else {
+        return -1;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 151
+s32 func_00006694(s32 drive, s32 stat) {
+    if (drive != 0) {
+        Kprintf("ms_drv/ms_drv.c:%s:Now, driver 0 only\n", "ms_driver_set_card_stat");
+        return -1;
+    }
+    if (stat == 0x10) {
+        *D_0001BD00 |= 0x2000;
+        func_00005134();
+    } else if (stat == 0x20) {
+        *D_0001BD00 = 0x4000;
+        func_00004544(drive);
+    } else {
+        return -1;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 152
+s32 func_00006694(s32 drive, s32 stat) {
+    if (drive != 0) {
+        Kprintf("ms_drv/ms_drv.c:%s:Now, driver 0 only\n", "ms_driver_set_card_stat");
+        return -1;
+    }
+    if (stat == 0x10) {
+        *D_0001BD40 |= 0x2000;
+        func_00005134();
+    } else if (stat == 0x20) {
+        *D_0001BD40 = 0x4000;
+        func_00004544(drive);
+    } else {
+        return -1;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00006694);
 #endif
 

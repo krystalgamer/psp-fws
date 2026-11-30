@@ -620,9 +620,36 @@ s32 func_000095BC(u32 cl, u32 n, u32 *last, u32 *added) {
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_000096A8);
 #endif
 
-#if FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00009B3C);
+#if FW_VERSION == 100
+s32 func_00009B3C(u32 cl) {
+    u32 next;
+    s32 hinted = 0;
+    s32 ret;
 
+    while (1) {
+        if (func_000086E8(cl, &next) == -1) {
+            ret = next != 0; ret = -ret;
+            break;
+        }
+        if (func_00008954(cl, 0) == -1) {
+            ret = -1;
+            break;
+        }
+        if (hinted == 0) {
+            hinted = 1;
+            D_00027CC4[D_00019E0C - 'A'] = cl;
+        }
+        cl = next;
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00009B3C);
+#endif
+
+#if FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00009BF0);
 
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00009DC0);
