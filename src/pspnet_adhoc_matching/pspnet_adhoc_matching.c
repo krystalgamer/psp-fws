@@ -210,7 +210,35 @@ void sceNetAdhocMatchingGetPoolMaxAlloc(void) {
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00000E88);
 #endif
 
+#if FW_VERSION < 201
+s32 func_00001054(struct MatchingThreads *arg0, s32 prio, s32 stack)
+{
+    struct MatchingThreads *p = arg0;
+    s32 ret;
+
+    p->mbx = sceKernelCreateMbx("SceNetAdhocMatchingEvent", 0, NULL);
+    if (p->mbx < 0) {
+        ret = arg0->mbx;
+        goto end;
+    }
+    if ((arg0->thid = sceKernelCreateThread("SceNetAdhocMatchingEvent", func_00000DBC, prio, stack, 0, NULL)) < 0) {
+        ret = arg0->thid;
+        goto err1;
+    }
+    ret = sceKernelStartThread(arg0->thid, sizeof(arg0), &arg0);
+    if (ret < 0) {
+        sceKernelDeleteThread(arg0->thid);
+        goto err1;
+    }
+    return 0;
+err1:
+    sceKernelDeleteMbx(arg0->mbx);
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00001054);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00000D58);

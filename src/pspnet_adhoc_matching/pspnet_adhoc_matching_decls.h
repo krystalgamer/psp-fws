@@ -140,6 +140,12 @@ struct Unk_func_00002CC0_0 {
     s32 unk6C;
 };
 
+struct MatchingThreads {
+    u8 unk0[0x38];
+    s32 thid;   
+    s32 mbx;    
+};
+
 extern s32 D_000033F4;
 extern s32 D_000033F8;
 extern s32 D_00003404;
@@ -168,6 +174,7 @@ void _sce_pspnet_pmp_malloc_term(void);
 void _sce_pspnet_pmp_stoptimer(void *arg0);
 void _sce_pspnet_pmp_unlock(s32 arg0);
 void func_00000D58(void *arg0, s32 *arg1);
+s32 func_00000DBC(SceSize args, void *argp);
 void func_0000113C(struct Unk_func_0000113C_0 *arg0, s32 *arg1);
 void func_0000181C(void *arg0);
 void func_00001A74(void *arg0);

@@ -8,6 +8,7 @@
   "_sce_pspnet_pmp_stoptimer": "void _sce_pspnet_pmp_stoptimer(void *arg0);",
   "_sce_pspnet_pmp_unlock": "void _sce_pspnet_pmp_unlock(s32 arg0);",
   "func_00000D58": "void func_00000D58(void *arg0, s32 *arg1);",
+  "func_00000DBC": "s32 func_00000DBC(SceSize args, void *argp);",
   "func_0000113C": "void func_0000113C(struct Unk_func_0000113C_0 *arg0, s32 *arg1);",
   "func_0000181C": "void func_0000181C(void *arg0);",
   "func_00001A74": "void func_00001A74(void *arg0);",
@@ -105,7 +106,8 @@
   "Unk_func_00002BB8_0": "struct Unk_func_00002BB8_0 {\n    u8 pad0[0x6C];\n    s32 unk6C;\n};",
   "Unk_func_00002C08_0": "struct Unk_func_00002C08_0 {\n    u8 pad0[0x48];\n    s32 unk48;\n    void *unk4C;\n    s32 unk50;\n    s32 unk54;\n    u8 pad58[0x8];\n    u32 unk60;\n};",
   "Unk_func_00002C64_0": "struct Unk_func_00002C64_0 {\n    u8 pad0[0x48];\n    s32 unk48;\n    void *unk4C;\n    s32 unk50;\n    s32 unk54;\n    u8 pad58[0x8];\n    u32 unk60;\n};",
-  "Unk_func_00002CC0_0": "struct Unk_func_00002CC0_0 {\n    u8 pad0[0x40];\n    u32 unk40;\n    u8 pad44[0x14];\n    s32 unk58;\n    s32 unk5C;\n    s32 unk60;\n    u8 pad64[0x8];\n    s32 unk6C;\n};"
+  "Unk_func_00002CC0_0": "struct Unk_func_00002CC0_0 {\n    u8 pad0[0x40];\n    u32 unk40;\n    u8 pad44[0x14];\n    s32 unk58;\n    s32 unk5C;\n    s32 unk60;\n    u8 pad64[0x8];\n    s32 unk6C;\n};",
+  "hand_func_00001054": "struct MatchingThreads {\n    u8 unk0[0x38];\n    s32 thid;   \n    s32 mbx;    \n};"
  },
  "vars": {
   "D_000033F4": "extern s32 D_000033F4;",
