@@ -270,6 +270,10 @@ void func_000121E8(void) {
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_000121F0);
 
+#if FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000A6A4);
+#endif
+
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00012268);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_000122E0);
@@ -727,6 +731,14 @@ void func_00013450(struct Unk_func_00013450_0 *arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00013458);
 #endif
 
+#if FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000B9D8);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000D580);
+#endif
+
 #if FW_VERSION == 271
 s32 func_0000BA00(void *arg0) {
     return __builtin_allegrex_ext(M2C_FIELD(arg0, s32 *, 8), 4, 1);
@@ -1035,6 +1047,18 @@ void func_0000E42C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5,
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000C868);
 #endif
 
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000CB70);
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000D644);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000D85C);
+#endif
+
 #if FW_VERSION < 250
 INCLUDE_RODATA("nonmatchings/savedata_utility_010FEC", D_00025148);
 #endif
@@ -1077,6 +1101,8 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00014A68);
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000E4D8);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000E578);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000E898);
 #endif
 
 #if FW_VERSION < 260

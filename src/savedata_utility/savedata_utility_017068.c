@@ -415,6 +415,8 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_017068", D_0001FCF0);
 INCLUDE_RODATA("nonmatchings/savedata_utility_017068", D_0001FD00);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00010A8C);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00010B1C);
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 271
@@ -671,6 +673,8 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00019D40);
 
 #if FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00011CA4);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00011DB0);
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
@@ -774,21 +778,51 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_017068", D_0002546C);
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00012DA0);
 
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00012E7C);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00013018);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00013280);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_000133F8);
+
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00013450);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00014018);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00014100);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_000142B8);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00014540);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_000146E0);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00014738);
 #endif
 
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00012368);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00012444);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_000125A0);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_000127D8);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00012950);
 #endif
 
 #if FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00012C64);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00012C98);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00012CD0);
 #endif
@@ -930,6 +964,8 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00019048);
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00014124);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_000142B4);
 #endif
 
 #if FW_VERSION >= 350
@@ -950,10 +986,14 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0001A23C);
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00015498);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00015628);
 #endif
 
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00013714);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00013898);
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
@@ -1545,16 +1585,32 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0001B8A4);
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0001B948);
 #endif
 
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_000154EC);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00015F58);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_000173D0);
+#endif
+
 #if FW_VERSION < 250 || (FW_VERSION >= 282 && FW_VERSION < 350)
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0001BA70);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00017538);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00017654);
 #endif
 
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00015654);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00015758);
 #endif
 
 #if FW_VERSION < 260
