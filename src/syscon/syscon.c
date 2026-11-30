@@ -122,7 +122,25 @@ INCLUDE_ASM("nonmatchings/syscon", sceSysconCmdCancel);
 
 INCLUDE_ASM("nonmatchings/syscon", sceSysconCmdSync);
 
-INCLUDE_ASM("nonmatchings/syscon", func_00001444);
+s32 func_00001444(s32 *ptr, s32 cmd) {
+    SceSysconPacket packet;
+    s32 ret;
+    s32 tmp;
+
+    if (ptr == NULL)
+        return 0x80000103;
+    packet.tx[0] = cmd;
+    packet.tx[1] = 2;
+    ret = sceSysconCmdExec(&packet, 0);
+    if (ret < 0)
+        return ret;
+    if ((u8)(packet.rx[1] - 4) >= 4)
+        return 0x80250001;
+    tmp = 0;
+    memcpy(&tmp, &packet.rx[3], packet.rx[1] - 3);
+    *ptr = tmp;
+    return 0;
+}
 
 s32 module_start(void) {
     sceSysconInit();
@@ -1486,7 +1504,19 @@ s32 sceSysconBatteryReadNVM(u32 addr) {
     return (packet.rx[5] << 8) | packet.rx[4];
 }
 
-INCLUDE_ASM("nonmatchings/syscon", sceSysconBatteryAuth);
+s32 sceSysconBatteryAuth(void) {
+    SceSysconPacket packet;
+    s32 ret;
+
+    packet.tx[0] = 0x7F;
+    packet.tx[1] = 2;
+    ret = sceSysconCmdExec(&packet, 0);
+    if (ret < 0)
+        return ret;
+    if ((s8)packet.rx[3] < 0)
+        return 1;
+    return 0;
+}
 
 s32 sceSysconBatteryNop(void) {
     SceSysconPacket packet;

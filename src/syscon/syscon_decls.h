@@ -80,7 +80,7 @@ extern s32 D_00004628;
 extern s32 D_0000462C;
 
 s32 _sceSysconGetBaryonVersion(void);
-s32 func_00001444(s32, s32);
+s32 func_00001444(s32 *ptr, s32 cmd);
 s32 func_000016C0(s32 *arg0, s32 *arg1);
 s32 func_000017C0(void);
 s32 func_0000193C(u32 val, s32 cmd, s32 size);
