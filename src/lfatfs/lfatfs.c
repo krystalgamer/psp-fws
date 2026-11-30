@@ -400,11 +400,27 @@ INCLUDE_RODATA("nonmatchings/lfatfs", D_0000CE20);
 INCLUDE_RODATA("nonmatchings/lfatfs", D_0000CE50);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/lfatfs", module_reboot_before);
+#if FW_VERSION == 102
+s32 module_reboot_before(void) {
+    s32 ret;
+
+    func_00002B88();
+    ret = sceIoUnassign(D_0000CD94);
+    if (ret < 0) {
+        Kprintf("lfatfs.c:%s:sceIoUnassign(%s) failed 0x%08x\n", "_sceLfatfsRebootBefore", D_0000CD94, ret);
+    }
+    ret = sceIoUnassign(D_0000CDB4);
+    if (ret < 0) {
+        Kprintf("lfatfs.c:%s:sceIoUnassign(%s) failed 0x%08x\n", "_sceLfatfsRebootBefore", D_0000CDB4, ret);
+    }
+    func_00008914();
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/lfatfs", module_reboot_before);
+
 INCLUDE_ASM("nonmatchings/lfatfs", func_00000DE8);
 #endif
 
