@@ -4,6 +4,7 @@
 /* cflags[151]: -Os */
 #include "common.h"
 #include "usbstormgr_decls.h"
+#include "usbstormgr_hand.h"
 
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00000000);
 
@@ -108,7 +109,14 @@ INCLUDE_ASM("nonmatchings/usbstormgr", func_00000538);
 
 INCLUDE_ASM("nonmatchings/usbstormgr", func_000005A0);
 
+#if FW_VERSION < 152
+s32 func_00000730(u32 ev)
+{
+    switch (ev) { case 1: break; case 2: case 4: D_000051A0 = 1; break; } return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00000730);
+#endif
 
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00000764);
 
@@ -188,7 +196,18 @@ INCLUDE_ASM("nonmatchings/usbstormgr", func_0000109C);
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00001304);
 #endif
 
+#if FW_VERSION == 100
+s32 func_000013FC(s32 a, s32 b, s32 c, s32 d)
+{
+    s32 ret = sceMgrGenerateICV(a, b, 0, c, D_00004B54);
+
+    if (ret < 0)
+        ret = func_00000000(ret, d);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstormgr", func_000013FC);
+#endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 340
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00001460);
@@ -408,11 +427,43 @@ void func_00003B58(void) {
 
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00003B84);
 
+#if FW_VERSION < 152
+s32 func_00003C78(void)
+{
+    u8 buf[16];
+
+    func_000002F8(buf, 1);
+    sceMgrMSEnd();
+    sceMgrEnd();
+    sceKernelDeleteFpl(D_000051A4);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00003C78);
+#endif
 
+#if FW_VERSION <= 152
+s32 module_start(void)
+{
+    memset(&D_00004B00, 0, 0x68);
+    if (sceUsbstor_internal_489E6BF1(D_00005130) < 0)
+        return 1;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstormgr", module_start);
+#endif
 
+#if FW_VERSION <= 152
+s32 module_stop(void)
+{
+    if (sceUsbstor_internal_2CAFEFF1(D_00005130) < 0)
+        return 1;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstormgr", module_stop);
+#endif
 
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00003D14);
 
