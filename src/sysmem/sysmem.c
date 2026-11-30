@@ -4121,9 +4121,13 @@ s32 sceKernelDipswAll(void) {
     return D_0000FB84;
 }
 
-INCLUDE_ASM("nonmatchings/sysmem", sceKernelDipswSet);
+s32 sceKernelDipswSet(u32 arg0) {
+    return func_0000AAD8(arg0, 1);
+}
 
-INCLUDE_ASM("nonmatchings/sysmem", sceKernelDipswClear);
+s32 sceKernelDipswClear(u32 arg0) {
+    return func_0000AAD8(arg0, 0);
+}
 
 s32 sceKernelDipswCpTime(void) {
     return D_0000FB88;
