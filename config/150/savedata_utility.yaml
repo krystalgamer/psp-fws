@@ -60,6 +60,7 @@ segments:
       - [0x103E0, c, savedata_utility_015C1C]
       - [0x11944, c, savedata_utility_017068]
       - [0x201BC, c, savedata_utility_crtend]
+      - [0x20214, c, savedata_utility_divdi3]
       - { start: 0x207C4, type: asm, name: fini, linker_section: .fini }
       - { start: 0x207E0, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x20C68, type: prxpad, order: .text }
@@ -82,7 +83,7 @@ segments:
       - [0x21BC8, .rodata, savedata_utility_010FEC]
       - [0x21D90, .rodata, savedata_utility_015C1C]
       - [0x21E00, .rodata, savedata_utility_017068]
-      - [0x223C0, .rodata, savedata_utility_crtend]
+      - [0x223C0, .rodata, savedata_utility_divdi3]
       - { start: 0x224C8, type: prxpad, order: .rodata }
   - name: savedata_utility_seg1
     type: code

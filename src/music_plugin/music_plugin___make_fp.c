@@ -1,10 +1,12 @@
 /* compiler[100,103,150]: 1.5.1 */
+/* compiler[152]: 1.6.1 */
+/* cflags[152]: -O2 */
 /* cflags[100,103,150]: -O2 */
 /* library object, the same source as ah/__make_fp.c */
 /* cflags: -O2 */
 #include "common.h"
 
-#if FW_VERSION < 152
+#if FW_VERSION <= 152
 /* upstream: libgcc fp-bit.c (_make_sf.o), tree: 1.6.1 */
 # 1 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/fp-bit/func_00059374.c"
 # 1 "<built-in>"

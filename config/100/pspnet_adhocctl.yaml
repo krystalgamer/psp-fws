@@ -76,7 +76,9 @@ segments:
       - { start: 0x61E0, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - { start: 0x62B4, type: prxpad, order: .rodata }
       - [0x62B8, .rodata, pspnet_adhocctl]
-      - [0x62DC, .rodata, pspnet_adhocctl_fpcmp_parts_df]
+      - [0x63B0, .rodata, pspnet_adhocctl_fixunsdfsi]
+      - [0x63C0, .rodata, pspnet_adhocctl_si_to_df]
+      - [0x63C8, .rodata, pspnet_adhocctl_fpcmp_parts_df]
   - name: pspnet_adhocctl_seg1
     type: code
     start: 0x63E0
