@@ -4,6 +4,36 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#if FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
+#define LIBSYM_memchr __asm__("memchr")
+#else
+#define LIBSYM_memchr
+#endif
+
+#if FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
+#define LIBSYM_memcmp __asm__("memcmp")
+#else
+#define LIBSYM_memcmp
+#endif
+
+#if FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
+#define LIBSYM_memcpy __asm__("memcpy")
+#else
+#define LIBSYM_memcpy
+#endif
+
+#if FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
+#define LIBSYM_memmove __asm__("memmove")
+#else
+#define LIBSYM_memmove
+#endif
+
+#if FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
+#define LIBSYM_memset __asm__("memset")
+#else
+#define LIBSYM_memset
+#endif
+
 struct Unk_func_0000113C_0 {
     u8 pad0[0x3C];
     u32 unk3C;
@@ -172,9 +202,12 @@ void func_00002BB8(struct Unk_func_00002BB8_0 *arg0);
 s32 func_00002C08(struct Unk_func_00002C08_0 *arg0);
 s32 func_00002C64(struct Unk_func_00002C64_0 *arg0);
 s32 func_00002CC0(struct Unk_func_00002CC0_0 *arg0);
-void *func_00002E24(void *dst, const void *src, s32 n);
-u8 *func_00002ED8(u8 *arg0, u8 *arg1, s32 arg2);
+void *func_00002DEC(const void *s, int c, int n) LIBSYM_memchr;
+void *func_00002E24(void *dst, const void *src, s32 n) LIBSYM_memmove;
+int func_00002E98(const void *s1, const void *s2, int n) LIBSYM_memcmp;
+u8 *func_00002ED8(u8 *arg0, u8 *arg1, s32 arg2) LIBSYM_memcpy;
 void func_00002EE8(void);
+void *func_00002F0C(void *s, int c, int n) LIBSYM_memset;
 void func_00002F78(const void *src, void *dst, s32 n);
 s32 func_00002FC4(void);
 s32 func_00002FD4(void);
