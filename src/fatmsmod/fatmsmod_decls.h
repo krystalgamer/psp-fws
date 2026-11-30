@@ -695,6 +695,7 @@ void func_000057CC(s32 arg0); /* 2.60: another function under this name */
 #else
 s32 func_000057CC(char *path);
 #endif
+s32 func_00005868(SceMsStubMsg *msg); /* 1.50+: run one stub request */
 s32 func_00005D18(s32 *flag);
 s32 func_00006148(char *name, s32 *index, u8 *kind);
 s32 func_0000635C(void);
@@ -962,7 +963,9 @@ s32 sceKernelDeleteThread(SceUID thid);
 s32 sceKernelFreeHeapMemory(SceUID heapid, void *block);
 s32 sceKernelGetThreadCurrentPriority(void);
 s32 sceKernelNotifyCallback(SceUID cb, s32 arg);
+s32 sceKernelPowerLock(s32);
 s32 sceKernelPowerLockForUser(s32 unk);
+s32 sceKernelPowerUnlock(s32);
 s32 sceKernelPowerUnlockForUser(s32 unk);
 s32 sceKernelReceiveMbx(SceUID mbx, void **msg, u32 *timeout);
 s32 sceKernelResumeDispatchThread(s32 state);

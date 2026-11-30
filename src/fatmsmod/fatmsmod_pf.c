@@ -1301,7 +1301,7 @@ s32 FcpSendMsg(SceMsStubMsg *msg) {
     return 0;
 }
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 func_00006A54(SceSize args, void *argp)
 {
     SceMsStubPacket *pkt;
@@ -1321,9 +1321,15 @@ s32 func_00006A54(SceSize args, void *argp)
             evf = msg->evf;
             if ((u32)(msg->prio - 1) < 0x7E)
                 sceKernelChangeThreadPriority(0, msg->prio);
+#if FW_VERSION < 150
             sceKernelPowerLockForUser(0);
             func_000048B8(msg);
             sceKernelPowerUnlockForUser(0);
+#else
+            sceKernelPowerLock(0);
+            func_00005868(msg);
+            sceKernelPowerUnlock(0);
+#endif
             sceKernelSetEventFlag(evf, 0x105A);
         }
     }
