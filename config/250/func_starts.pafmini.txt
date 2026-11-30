@@ -133,3 +133,7 @@ func_000AAE84 = 0x0008E8AC; // type:func
 func_000AC53C = 0x0008FF64; // type:func
 func_000AE39C = 0x00091EA8; // type:func
 func_00033EAC = 0x00035200; // type:func
+func_00033ED8 = 0x0003522C; // type:func
+func_000DE8A4 = 0x000C3108; // type:func
+func_000DE918 = 0x000C317C; // type:func
+func_000DCE00 = 0x000C1648; // type:func

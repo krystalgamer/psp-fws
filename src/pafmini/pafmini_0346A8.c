@@ -314,6 +314,8 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00033BCC);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00033EAC);
 
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00033ED8);
+
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00033FC0);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", sceFontOpenUserFile);
