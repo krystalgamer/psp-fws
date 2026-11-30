@@ -38,44 +38,12 @@ end:
 	return ret;
 }
 #else
-#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103
-int sceNetAdhocAuthInit(void)
-{
-	int ret;
-	unsigned int oldk1;
-
-	K1_SAVE(oldk1);
-	ret = 0x80410601;
-	if (D_00003FF0 > 0)
-		goto end;
-	ret = func_000015D4();
-	if (ret < 0)
-		goto end;
-	ret = func_000011F0();
-	if (ret < 0)
-		goto err1;
-	ret = sceNetIfhandle_driver_0542835F(func_00000000, func_0000025C, func_000014AC);
-	if (ret < 0)
-		goto err2;
-	D_00003FF0 = 1;
-	K1_RESTORE(oldk1);
-	return 0;
-err2:
-	func_000011F8();
-err1:
-	func_00001290();
-end:
-	K1_RESTORE(oldk1);
-	return ret;
-}
-#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", sceNetAdhocAuthInit);
-#endif
 #endif
 #endif
 
 #if FW_VERSION < 303
-#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 152
+#if FW_VERSION <= 152
 int func_00000000(struct mbuf *m)
 {
 	char *buf = 0;
@@ -121,7 +89,39 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00000000);
 #endif
 
 #if FW_VERSION < 152 || FW_VERSION >= 303
+#if FW_VERSION <= 152
+int sceNetAdhocAuthInit(void)
+{
+	int ret;
+	unsigned int oldk1;
+
+	K1_SAVE(oldk1);
+	ret = 0x80410601;
+	if (D_00003FF0 > 0)
+		goto end;
+	ret = func_000015D4();
+	if (ret < 0)
+		goto end;
+	ret = func_000011F0();
+	if (ret < 0)
+		goto err1;
+	ret = sceNetIfhandle_driver_0542835F(func_00000000, func_0000025C, func_000014AC);
+	if (ret < 0)
+		goto err2;
+	D_00003FF0 = 1;
+	K1_RESTORE(oldk1);
+	return 0;
+err2:
+	func_000011F8();
+err1:
+	func_00001290();
+end:
+	K1_RESTORE(oldk1);
+	return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", sceNetAdhocAuthInit);
+#endif
 #endif
 
 #if FW_VERSION < 152
@@ -317,7 +317,7 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", sceNetAdhocAuth_driver_6CE209A3);
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", sceNetAdhocAuth_driver_2AD8C677);
 
-#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 152
+#if FW_VERSION <= 152
 int _sce_pspnet_adhoc_prp_get_peer_list(unsigned int *plen, char *buf)
 {
 	AuthPeerInfo *ent, *prev = 0;
@@ -371,7 +371,7 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", _sce_pspnet_adhoc_prp_get_peer_lis
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", sceNetAdhocAuth_driver_CF4D9BED);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 152
+#if FW_VERSION <= 152
 int _sce_pspnet_adhoc_prp_get_addr_by_name(const unsigned char *key, unsigned int *plen, char *buf)
 {
 	int locked;
@@ -427,7 +427,7 @@ end:
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", _sce_pspnet_adhoc_prp_get_addr_by_name);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 152
+#if FW_VERSION <= 152
 int _sce_pspnet_adhoc_prp_get_name_by_addr(const unsigned char *mac, unsigned char *key)
 {
 	int ret = 0;
@@ -465,7 +465,7 @@ end:
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", _sce_pspnet_adhoc_prp_get_name_by_addr);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 152
+#if FW_VERSION <= 152
 int func_000014AC(struct mbuf *m)
 {
 	int s;
@@ -560,7 +560,7 @@ void func_00001650(void) {
 }
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 152
+#if FW_VERSION <= 152
 int func_00001690(struct sa *sa)
 {
 	struct sahead *head;
@@ -583,7 +583,7 @@ int func_00001690(struct sa *sa)
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00001690);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 152
+#if FW_VERSION <= 152
 int func_00001770(struct sa *sa)
 {
 	struct sahead *head;
@@ -605,7 +605,7 @@ int func_00001770(struct sa *sa)
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00001770);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 152
+#if FW_VERSION <= 152
 struct sa *func_00001848(const unsigned char *mac)
 {
 	struct sa *p;
@@ -657,7 +657,7 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00001B78);
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00001B84);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 152
+#if FW_VERSION <= 152
 void func_00001CE4(AuthCtx *ctx)
 {
 	struct mbuf *m;
@@ -706,7 +706,7 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00001A34);
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00001DD8);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 152
+#if FW_VERSION <= 152
 void func_0000203C(AuthCtx *ctx)
 {
 	int locked;
@@ -1164,7 +1164,7 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00003A04);
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00003C94);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 152
+#if FW_VERSION <= 152
 Peer *func_00003E04(AuthCtx *ctx, const unsigned char *mac)
 {
 	Peer *p;
@@ -1178,7 +1178,7 @@ Peer *func_00003E04(AuthCtx *ctx, const unsigned char *mac)
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00003E04);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 152
+#if FW_VERSION <= 152
 void func_00003E5C(AuthCtx *ctx, Peer *peer, int state)
 {
 	sceKernelWaitSema(D_00004600, 1, 0);

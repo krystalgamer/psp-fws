@@ -358,20 +358,7 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegAvcDecodeDetailIndex);
 #endif
 
 #if FW_VERSION == 260
-#if FW_VERSION <= 152
-int sceMpegAvcDecodeDetail2(SceMpeg *mp, VideoCtx **out)
-{
-	int ret;
-
-	ret = func_00001FC8(mp);
-	if (ret != 0)
-		return ret;
-	*out = mp->sys->video;
-	return 0;
-}
-#else
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegAvcDecodeDetail2);
-#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
@@ -428,7 +415,22 @@ s32 sceMpegAvcDecodeDetail(void *arg0, void *arg1) {
 #endif
 
 #if FW_VERSION < 260
+#if FW_VERSION <= 152
+s32 sceMpegAvcDecodeDetail2(s32 _p0, s32 _p1)
+{
+	SceMpeg * mp = (SceMpeg *)_p0;
+	VideoCtx ** out = (VideoCtx **)_p1;
+	int ret;
+
+	ret = func_00001FC8(mp);
+	if (ret != 0)
+		return ret;
+	*out = mp->sys->video;
+	return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegAvcDecodeDetail2);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
