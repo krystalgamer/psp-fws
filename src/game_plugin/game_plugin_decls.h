@@ -7,6 +7,7 @@
 #ifdef __cplusplus
 #include "paf.h"
 #include "vsh.h"
+#pragma interface
 extern "C" {
 #endif
 
@@ -32,6 +33,14 @@ public:
     int ReturnTopmenu(int);
     static int Clear();
     static int Exit();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00011860 is data (vptr = label - 8 + 8) */
+class Class_00011860 {
+public:
+    virtual ~Class_00011860();
 };
 #endif
 
@@ -188,9 +197,13 @@ typedef float f32;
 typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
+typedef struct Class_00011860 Class_00011860;
 typedef struct Class_00012158 Class_00012158;
 typedef struct PageManager PageManager;
 typedef struct PhHandler PhHandler;
+struct Class_00011860 {
+    void *vptr;
+};
 struct Class_00012158 {
     void *vptr;
     u8 pad4[0x2C];
@@ -294,6 +307,10 @@ extern M2C_UNK func_00007058;
 M2C_UNK InputDevice_PspPad_Lock(...);
 M2C_UNK InputDevice_PspPad_Unlock(...);
 M2C_UNK _ZN11PageManagerC2Ei(void *self, s32);
+void _ZN14Class_00011860D0Ev(M2C_UNK **arg0);
+#if FW_VERSION == 100
+void _ZN14Class_00011860D1Ev(M2C_UNK **arg0);
+#endif
 void _ZN14Class_00012158C1Ei(void *arg0, s32 arg1);
 void _ZN14Class_00012158C2Ei(void *arg0, s32 arg1);
 M2C_UNK _ZN3paf8PhWidget11SetIntervalEifPFvPS0_PNS_7PhTimerEiPvES4_(f32, s32, M2C_UNK, s32, s32);
