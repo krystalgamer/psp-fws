@@ -5,6 +5,9 @@
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "libatrac3plus_decls.h"
+#if FW_VERSION == 152
+#include "libatrac3plus_tony.h"
+#endif
 #if FW_VERSION == 150
 #include "libatrac3plus_tony.h"
 #endif
@@ -1859,7 +1862,28 @@ int func_000028CC(AtracInfo *info)
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_000028CC);
 #endif
 
+#if FW_VERSION == 152
+void func_00002918(AtracInfo *info)
+{
+	int n = func_00002218(info);
+
+	info->unk28 += info->sampleSize;
+	if (info->unk20 != 0) {
+		info->unk20--;
+		return;
+	}
+	info->unkC += n;
+	if (func_00002014(info) == 1 && info->unkC > info->unk1C) {
+		info->unk28 = func_00002044(info, info->unk18);
+		info->unk20 = func_000020FC(info, info->unk18);
+		info->unkC = info->unk18;
+		if (info->loopNum > 0)
+			info->loopNum--;
+	}
+}
+#else
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002918);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
