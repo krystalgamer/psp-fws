@@ -23,7 +23,11 @@ struct D_00001D70_s {
             s32 samplingMode;
             s32 unk10;
             u32 unk14;
-            u8 pad18[0x8A - 0x18];
+            s32 unk18;
+            u8 sysconPacket[0xC];
+            u8 unk28;
+            u8 unk29;
+            u8 pad2A[0x8A - 0x2A];
             u8 unk8A;
             u8 pad8B[0x91C - 0x8B];
             SceCtrlRapidFire rapidFire[16];
@@ -69,6 +73,7 @@ extern M2C_UNK func_00000334;
 #endif
 
 s32 func_00000294();
+s32 func_000003D4();
 s32 func_00000804(s32, s32, s32);
 s32 func_000011E4(void);
 s32 func_000011F0(void);

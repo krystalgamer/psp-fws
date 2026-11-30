@@ -153,7 +153,39 @@ INCLUDE_ASM("nonmatchings/ctrl", sceCtrlSetIdleCancelThreshold);
 INCLUDE_ASM("nonmatchings/ctrl", sceCtrlGetIdleCancelThreshold);
 #endif
 
+#if FW_VERSION < 103 || (FW_VERSION >= 260 && FW_VERSION < 350)
+u32 sceCtrlSetButtonIntercept(u32 buttons, u32 mode) {
+    s32 intr;
+    s32 prev;
+    u32 support;
+    u32 apply;
+
+    prev = 0;
+    intr = sceKernelCpuSuspendIntr();
+    support = D_00001D70.maskSupportButtons;
+    apply = D_00001D70.maskApplyButtons;
+    if ((support & buttons) == 0)
+        prev = 1;
+    else if (apply & buttons)
+        prev = 2;
+    if (mode == 0) {
+        support |= buttons;
+        apply &= ~buttons;
+    } else if (mode == 1) {
+        support &= ~buttons;
+        apply &= ~buttons;
+    } else if (mode == 2) {
+        support |= buttons;
+        apply |= buttons;
+    }
+    D_00001D70.maskSupportButtons = support;
+    D_00001D70.maskApplyButtons = apply;
+    sceKernelCpuResumeIntr(intr);
+    return prev;
+}
+#else
 INCLUDE_ASM("nonmatchings/ctrl", sceCtrlSetButtonIntercept);
+#endif
 
 #if FW_VERSION < 103
 s32 sceCtrlGetButtonIntercept(u32 mask) {
