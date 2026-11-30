@@ -236,6 +236,7 @@ extern s32 D_000062BC;
 extern M2C_UNK D_00006361;
 extern M2C_UNK D_000063F4;
 extern s32 D_00006400;
+extern int D_00006BD0; /* saved 80211 conf byte (func_000042E4) */
 
 s32 _sce_pspnet_adhocctl_get_state(s32 *arg0);
 void func_0000155C(s32 arg0, s32 arg1);
@@ -250,7 +251,7 @@ s32 func_000022D4(void *arg0);
 s32 func_000023B4(s32 *arg0);
 s32 func_00002650(void *arg0);
 void func_00002984(s32 arg0);
-s32 func_00002A24(s32, s32, s32);
+s32 func_00002A24(s32 a0, s32 a1, s32 a2);
 s32 func_00002AE0(void *arg0);
 s32 func_000030BC(s32 *arg0);
 s32 func_00003190(void *arg0);
