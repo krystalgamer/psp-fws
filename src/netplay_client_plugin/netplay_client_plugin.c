@@ -369,7 +369,13 @@ INCLUDE_RODATA("nonmatchings/netplay_client_plugin", D_0000E028);
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_000006A4);
 
-INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_0000082C);
+void func_0000082C(s32 arg0) {
+    if (arg0 == 0) {
+
+    } else {
+        func_00005874();
+    }
+}
 
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00000854);
 
@@ -793,11 +799,15 @@ INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00000C18);
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00000F40);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00001144);
+#if FW_VERSION == 102
+void func_00001144(void) {
+    sceKernelPowerTick(0);
+}
 #endif
 
 #if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00001144);
+
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_000023B0);
 
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00001260);
@@ -940,7 +950,9 @@ INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_0000156C);
 
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_000015E8);
 
-INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00001608);
+void func_00001608(void) {
+    func_00005150((s32) &D_0000E8CC);
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
