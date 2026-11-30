@@ -29,7 +29,10 @@ struct D_00002080_s {
             s8 unk1A7;
             u8 pad1A8[4];
             s32 model[3];       /* 0x1AC */
-            u8 pad1B8[0x28];
+            u8 pad1B8[0x10];
+            u32 latch[4];       /* 0x1C8 */
+            s32 latchCount;     /* 0x1D8 */
+            u8 pad1DC[4];
             u8 connectPending;  /* 0x1E0 */
             s8 connect[3];      /* 0x1E1 */
             void *connectFunc;  /* 0x1E4 */
