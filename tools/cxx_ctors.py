@@ -107,7 +107,7 @@ def ctor_body(text, label, structs):
 SIZES = {"s32": 4, "u32": 4, "s16": 2, "u16": 2, "s8": 1, "u8": 1, "f32": 4, "void": 4}
 
 
-def meminit_split(body):
+def meminit_split(body, stop=None):
     """Leading `this->unkN = const;` / `M2C_FIELD(this, T *, N) = const;` -> [(offset, field, value)]."""
     lines, inits = body.split("\n"), []
     while lines:
@@ -116,6 +116,8 @@ def meminit_split(body):
         if not m:
             break
         o = int(m[1], 16) if m[1] else int(m[2], 0)
+        if stop and stop(o):
+            break
         tm = re.match(r"^    M2C_FIELD\(this, (.+?) ?\*, ", lines[0])
         inits.append((o, f"unk{o:X}", "0" if m[3] == "NULL" else m[3], tm[1] if tm else None))
         lines.pop(0)
@@ -443,7 +445,13 @@ def main():
             k0, base0 = declared[cls]
             init = f" : {base0}({base_call_args(bname, bargs)})"
         if a.meminit:
-            body, inits = meminit_split(body)
+            anc, c_ = [], declared.get(cls, (None, None))[1]
+            while c_ and c_ in declared and c_ not in anc:
+                anc.append(c_)
+                c_ = declared[c_][1]
+            anc_text = "\n".join(types.get(declared[c_][0], "") for c_ in anc)
+            # a base class's field can't be a member initializer: the leading stores stop there
+            body, inits = meminit_split(body, lambda o: bool(re.search(rf"\bunk{o:X}\b", anc_text)))
             if inits:
                 init = (init + ", " if init else " : ") + ", ".join(f"{fn}({fv})" for _, fn, fv, _ in sorted(inits))
                 meminit_used.append((declared[cls][0], [fn for _, fn, _, _ in inits]))
@@ -509,6 +517,30 @@ def main():
         for q, txt in list(keep.items()) + list(keepcfg.items()):
             q.write_text(txt)
         raise SystemExit(f"fields overlap the base's in {', '.join(bad)}; restored")
+    # member initializers of fields that ended up in a base class (declared there in this run): body statements
+    moved_fns = set()
+
+    def _fix(mm):
+        own = types[declared[mm[1]][0]] if mm[1] in declared else None
+        if own is None:
+            return mm[0]
+        keep_i, moved = [], []
+        for x in split_args(mm[3]):
+            fm = re.match(r"^(unk[0-9A-F]+)\((.*)\)$", x)
+            if fm and not re.search(rf"\b{fm[1]};", own):
+                moved.append(f"    this->{fm[1]} = {fm[2]};\n")
+                moved_fns.add((mm[1], fm[1]))
+            else:
+                keep_i.append(x)
+        if not moved:
+            return mm[0]
+        return f"{mm[1]}::{mm[1]}({mm[2]})" + (f" : {', '.join(keep_i)}" if keep_i else "") + " {\n" + "".join(moved)
+    for f in ents:
+        t = f.read_text()
+        t2 = re.sub(r"^(\w+)::\1\(([^()]*)\) : (.*?) \{\n", _fix, t, flags=re.M)
+        if t2 != t:
+            f.write_text(t2)
+    meminit_used = [(k_, [fn for fn in fns if not any(fn == y for _, y in moved_fns)]) for k_, fns in meminit_used]
     structify.SRC[mod] = sd
     structify.write_decls(mod, store)
     print(f"converted {len(plans)} ctor pairs in {len(renames)} versions")
