@@ -26,6 +26,36 @@ typedef struct {
 #endif
 } SceMediaMan;
 
+/* 1.00-1.03 mediaman callback state (D_00002980) */
+typedef struct {
+    s32 insertCount;        /* 0x00 */
+    s32 suspendCount;       /* 0x04 */
+    s32 unk8[8];            /* 0x08 */
+    s32 unk28[8];           /* 0x28 */
+    s32 unk48[8];           /* 0x48 */
+    s32 unk68[8];           /* 0x68 */
+    u32 infoGp;             /* 0x88 */
+    u32 powerOnOffGp;       /* 0x8C */
+    u32 activateGp;         /* 0x90 */
+    u32 f6acGp;             /* 0x94 */
+    void *infoArg;          /* 0x98 */
+    void *powerOnOffArg;    /* 0x9C */
+    void *f6acArg;          /* 0xA0 */
+    void *activateArg;      /* 0xA4 */
+    u32 getPowerGp;         /* 0xA8 */
+    void *getPowerArg;      /* 0xAC */
+    s32 unkB0[8];           /* 0xB0 */
+    s32 unkD0[8];           /* 0xD0 */
+    void *infoFunc;         /* 0xF0 */
+    void *activateFunc;     /* 0xF4 */
+    void *f6acFunc;         /* 0xF8 */
+    void *powerOnOffFunc;   /* 0xFC */
+    s32 unk100[8];          /* 0x100 */
+    s32 unk120[8];          /* 0x120 */
+    void *getPowerFunc;     /* 0x140 */
+} SceUmdCbState;
+typedef char chk_SceUmdCbState[(sizeof(SceUmdCbState) == 0x144) ? 1 : -1];
+
 #if FW_VERSION == 103
 #endif
 
@@ -57,7 +87,7 @@ extern s32 D_00001304;
 extern s32 D_00001328;
 extern s32 D_0000132C;
 extern s32 D_00002920[];
-extern M2C_UNK D_00002980;
+extern SceUmdCbState D_00002980;
 extern s32 D_00002AE0;
 extern s32 D_00002AF0;
 extern s32 D_00002B00;
