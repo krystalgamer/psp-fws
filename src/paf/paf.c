@@ -2885,41 +2885,299 @@ INCLUDE_ASM("nonmatchings/paf", func_00013348);
 INCLUDE_ASM("nonmatchings/paf", func_000133D4);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf", func_00013460);
+#else
+void func_00013460(void *arg0) {
+    s32 temp_a0;
 
+    temp_a0 = M2C_FIELD(arg0, s32 *, 0x30);
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0016F2C0;
+    if (temp_a0 == 0) {
+
+    } else {
+        _ZN13PSJSValueImpl6DecRefEv(temp_a0);
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x2C) == 0) {
+
+    } else {
+        _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x2C));
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x28) == 0) {
+
+    } else {
+        _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x28));
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x24) == 0) {
+
+    } else {
+        _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x24));
+    }
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001704C0;
+    if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x14));
+    }
+    func_00013BB0((s32) (arg0 + 8));
+}
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf", func_00013524);
+#else
+void func_00013524(void *arg0) {
+    s32 temp_a0;
 
+    temp_a0 = M2C_FIELD(arg0, s32 *, 0x30);
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0016F2C0;
+    if (temp_a0 == 0) {
+
+    } else {
+        _ZN13PSJSValueImpl6DecRefEv(temp_a0);
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x2C) == 0) {
+
+    } else {
+        _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x2C));
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x28) == 0) {
+
+    } else {
+        _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x28));
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x24) == 0) {
+
+    } else {
+        _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x24));
+    }
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001704C0;
+    if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x14));
+    }
+    func_00013BB0((s32) (arg0 + 8));
+    _ZN10PSJSObjectdlEPv(arg0);
+}
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf", func_000135F0);
+#else
+void func_000135F0(void *arg0) {
+    s32 temp_v1;
 
+    temp_v1 = M2C_FIELD(arg0, s32 *, 0x14);
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001704C0;
+    if (temp_v1 != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(temp_v1);
+    }
+    func_00013BB0((s32) (arg0 + 8));
+}
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf", func_00013640);
+#else
+void func_00013640(void *arg0) {
+    s32 temp_v1;
+
+    temp_v1 = M2C_FIELD(arg0, s32 *, 0x14);
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001704C0;
+    if (temp_v1 != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(temp_v1);
+    }
+    func_00013BB0((s32) (arg0 + 8));
+    _ZN10PSJSObjectdlEPv(arg0);
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/paf", func_00013698);
 
 INCLUDE_ASM("nonmatchings/paf", func_00013728);
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf", func_000137C0);
+#else
+void func_000137C0(void *arg0) {
+    s32 temp_v1;
 
+    temp_v1 = M2C_FIELD(arg0, s32 *, 0x14);
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001704C0;
+    if (temp_v1 != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(temp_v1);
+    }
+    func_00013BB0((s32) (arg0 + 8));
+}
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf", func_00013810);
+#else
+void func_00013810(void *arg0) {
+    s32 temp_v1;
 
+    temp_v1 = M2C_FIELD(arg0, s32 *, 0x14);
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001704C0;
+    if (temp_v1 != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(temp_v1);
+    }
+    func_00013BB0((s32) (arg0 + 8));
+    _ZN10PSJSObjectdlEPv(arg0);
+}
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf", func_00013868);
+#else
+void func_00013868(void *arg0) {
+    s32 temp_v1;
 
+    temp_v1 = M2C_FIELD(arg0, s32 *, 0x14);
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001704C0;
+    if (temp_v1 != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(temp_v1);
+    }
+    func_00013BB0((s32) (arg0 + 8));
+}
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf", func_000138B8);
+#else
+void func_000138B8(void *arg0) {
+    s32 temp_v1;
 
+    temp_v1 = M2C_FIELD(arg0, s32 *, 0x14);
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001704C0;
+    if (temp_v1 != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(temp_v1);
+    }
+    func_00013BB0((s32) (arg0 + 8));
+    _ZN10PSJSObjectdlEPv(arg0);
+}
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf", func_00013910);
+#else
+void func_00013910(void *arg0) {
+    s32 temp_v1;
 
+    temp_v1 = M2C_FIELD(arg0, s32 *, 0x14);
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001704C0;
+    if (temp_v1 != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(temp_v1);
+    }
+    func_00013BB0((s32) (arg0 + 8));
+}
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf", func_00013960);
+#else
+void func_00013960(void *arg0) {
+    s32 temp_v1;
 
+    temp_v1 = M2C_FIELD(arg0, s32 *, 0x14);
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001704C0;
+    if (temp_v1 != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(temp_v1);
+    }
+    func_00013BB0((s32) (arg0 + 8));
+    _ZN10PSJSObjectdlEPv(arg0);
+}
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf", func_000139B8);
+#else
+void func_000139B8(void *arg0) {
+    s32 temp_v1;
 
+    temp_v1 = M2C_FIELD(arg0, s32 *, 0x14);
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001704C0;
+    if (temp_v1 != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(temp_v1);
+    }
+    func_00013BB0((s32) (arg0 + 8));
+}
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf", func_00013A08);
+#else
+void func_00013A08(void *arg0) {
+    s32 temp_v1;
 
+    temp_v1 = M2C_FIELD(arg0, s32 *, 0x14);
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001704C0;
+    if (temp_v1 != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(temp_v1);
+    }
+    func_00013BB0((s32) (arg0 + 8));
+    _ZN10PSJSObjectdlEPv(arg0);
+}
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf", func_00013A60);
+#else
+void func_00013A60(void *arg0) {
+    s32 temp_v1;
 
+    temp_v1 = M2C_FIELD(arg0, s32 *, 0x14);
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001704C0;
+    if (temp_v1 != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(temp_v1);
+    }
+    func_00013BB0((s32) (arg0 + 8));
+}
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf", func_00013AB0);
+#else
+void func_00013AB0(void *arg0) {
+    s32 temp_v1;
 
+    temp_v1 = M2C_FIELD(arg0, s32 *, 0x14);
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001704C0;
+    if (temp_v1 != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(temp_v1);
+    }
+    func_00013BB0((s32) (arg0 + 8));
+    _ZN10PSJSObjectdlEPv(arg0);
+}
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf", func_00013B08);
+#else
+void func_00013B08(void *arg0) {
+    s32 temp_v1;
 
+    temp_v1 = M2C_FIELD(arg0, s32 *, 0x14);
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001704C0;
+    if (temp_v1 != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(temp_v1);
+    }
+    func_00013BB0((s32) (arg0 + 8));
+}
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf", func_00013B58);
+#else
+void func_00013B58(void *arg0) {
+    s32 temp_v1;
+
+    temp_v1 = M2C_FIELD(arg0, s32 *, 0x14);
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001704C0;
+    if (temp_v1 != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(temp_v1);
+    }
+    func_00013BB0((s32) (arg0 + 8));
+    _ZN10PSJSObjectdlEPv(arg0);
+}
+#endif
 
 void func_00013BB0(s32 arg0) {
     func_00013BCC();
@@ -3088,9 +3346,40 @@ void ***func_00014C08(void ***arg0, struct Unk_func_00014C08_1 *arg1, void **arg
     return arg0;
 }
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf", func_00014C94);
+#else
+void func_00014C94(void *arg0) {
+    s32 temp_v1;
 
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0016F3B8;
+    func_00014D64(arg0 + 0x20);
+    temp_v1 = M2C_FIELD(arg0, s32 *, 0x14);
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001704C0;
+    if (temp_v1 != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(temp_v1);
+    }
+    func_00013BB0((s32) (arg0 + 8));
+}
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf", func_00014CF8);
+#else
+void func_00014CF8(void *arg0) {
+    s32 temp_v1;
+
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0016F3B8;
+    func_00014D64(arg0 + 0x20);
+    temp_v1 = M2C_FIELD(arg0, s32 *, 0x14);
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001704C0;
+    if (temp_v1 != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(temp_v1);
+    }
+    func_00013BB0((s32) (arg0 + 8));
+    _ZN10PSJSObjectdlEPv(arg0);
+}
+#endif
 
 void func_00014D64(void **arg0) {
     s32 temp_v0;
