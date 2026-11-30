@@ -5636,6 +5636,18 @@ extern M2C_UNK func_00083C54;
 extern M2C_UNK func_0008C394;
 extern M2C_UNK func_000B8804;
 
+#if FW_VERSION == 100
+M2C_UNK D_00128D74();
+#endif
+#if FW_VERSION == 100
+M2C_UNK D_00128E40();
+#endif
+#if FW_VERSION == 100
+M2C_UNK D_0012949C();
+#endif
+#if FW_VERSION == 100
+M2C_UNK D_0012A100();
+#endif
 s32 Heap_Alloc(s32, s32, s32);
 s32 Heap_CheckMemoryBounds(void);
 s32 Heap_Create(s32, s32, s32);
