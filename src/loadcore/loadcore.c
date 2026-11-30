@@ -27,7 +27,7 @@ static inline void moduleAssert(s32 ok, const char *file, const char *func, s32 
     }
 }
 
-#if FW_VERSION < 151
+#if FW_VERSION < 152
 s32 func_00000000(void) {
     s32 i;
 
@@ -87,7 +87,7 @@ SceResidentLibrary *func_00000098(SceResidentLibrary *lib) {
 }
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 152
 SceResidentLibrary *func_00000098(SceResidentLibrary *lib) {
     if (lib >= &g_LoadCoreLibEntries[0] && lib < &g_LoadCoreLibEntries[30]) {
         lib->next = g_FreeLibEnt;
@@ -99,7 +99,7 @@ SceResidentLibrary *func_00000098(SceResidentLibrary *lib) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/loadcore", func_00000098);
 #endif
 
