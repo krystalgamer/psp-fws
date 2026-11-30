@@ -3419,7 +3419,13 @@ s32 vshKernelLoadExecBufferVSHUsbWlanDebug(s32 a0, s32 a1, s32 a2) {
 }
 #endif
 
-#if FW_VERSION == 103 || FW_VERSION == 201
+#if FW_VERSION >= 103 && FW_VERSION < 152
+s32 vshKernelLoadExecBufferVSHUsbWlanDebug(s32 a0, s32 a1, s32 a2) {
+    return sceKernelLoadExecBufferVSHUsbWlanDebug(a0, a1, a2);
+}
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/vshbridge", vshKernelLoadExecBufferVSHUsbWlanDebug);
 #endif
 
@@ -3470,12 +3476,6 @@ s32 func_000020F8(void) {
 INCLUDE_ASM("nonmatchings/vshbridge", vshReceivePowerCallback);
 
 INCLUDE_ASM("nonmatchings/vshbridge", func_00002184);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 152
-s32 vshKernelLoadExecBufferVSHUsbWlanDebug(s32 a0, s32 a1, s32 a2) {
-    return sceKernelLoadExecBufferVSHUsbWlanDebug(a0, a1, a2);
-}
 #endif
 
 #if FW_VERSION < 103
