@@ -87,7 +87,7 @@
   "func_00006350": "s32 func_00006350(void);",
   "func_0000864C": "#if FW_VERSION == 201\nvoid func_0000864C(void);\n#endif",
   "memset": "M2C_UNK memset(s32 *, M2C_UNK, M2C_UNK);",
-  "module_start": "s32 module_start(void);",
+  "module_start": "#if FW_VERSION < 250\ns32 module_start(SceSize args, void *argp);\n#else\ns32 module_start(void);\n#endif",
   "sceKernelDeleteEventFlag": "s32 sceKernelDeleteEventFlag(s32);",
   "sceKernelDeleteSema": "s32 sceKernelDeleteSema(s32);",
   "sceKernelExitDeleteThread": "s32 sceKernelExitDeleteThread(s32);",

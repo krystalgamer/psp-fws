@@ -283,7 +283,11 @@ s32 func_00006350(void);
 void func_0000864C(void);
 #endif
 M2C_UNK memset(s32 *, M2C_UNK, M2C_UNK);
+#if FW_VERSION < 250
+s32 module_start(SceSize args, void *argp);
+#else
 s32 module_start(void);
+#endif
 s32 sceKernelDeleteEventFlag(s32);
 s32 sceKernelDeleteSema(s32);
 s32 sceKernelExitDeleteThread(s32);

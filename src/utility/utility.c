@@ -82,7 +82,11 @@ INCLUDE_RODATA("nonmatchings/utility", D_00006AA4);
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/utility", module_start);
+s32 module_start(SceSize args, void *argp)
+{
+    sceUtilityInit();
+    return 0;
+}
 #endif
 
 INCLUDE_RODATA("nonmatchings/utility", D_00006C98);
