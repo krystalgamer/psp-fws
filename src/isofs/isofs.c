@@ -474,7 +474,26 @@ void *func_00000A28(const char *id, u32 lbn, u32 size)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/isofs", func_00000A28);
+void *func_00000A28(const char *id, u32 lbn, u32 size)
+{
+    IsofsMgr *mgr = isofsGetMgr();
+    s32 i;
+
+    cacheAssert(size != 0, STR_CACHE_C, STR_CACHE_CHECK, 0x15E);
+    cacheAssert(id != NULL, STR_CACHE_C, STR_CACHE_CHECK, 0x15F);
+    if (id == NULL)
+        return NULL;
+    if (mgr->driveType == 2)
+        lbn = func_0000506C(lbn);
+    for (i = 0; i < 16; i++) {
+        if (g_isofsCache[i].umdId != NULL && g_isofsCache[i].lbn == lbn && g_isofsCache[i].size == size
+            && strncmp(g_isofsCache[i].umdId, id, strlen(id)) == 0) {
+            g_isofsCache[i].refCount++;
+            return g_isofsCache[i].memory;
+        }
+    }
+    return NULL;
+}
 #endif
 
 #if FW_VERSION == 150
