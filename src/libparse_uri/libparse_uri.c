@@ -30,6 +30,10 @@ INCLUDE_ASM("nonmatchings/libparse_uri", _is_scheme_char);
 
 INCLUDE_ASM("nonmatchings/libparse_uri", sceUriEscape);
 
+#if FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/libparse_uri", func_000001A0);
+#endif
+
 INCLUDE_ASM("nonmatchings/libparse_uri", sceUriUnescape);
 
 INCLUDE_ASM("nonmatchings/libparse_uri", sceUriParse);
@@ -60,6 +64,10 @@ INCLUDE_RODATA("nonmatchings/libparse_uri", D_00002798);
 
 #if FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/libparse_uri", sceUriBuild);
+#endif
+
+#if FW_VERSION < 151
+INCLUDE_ASM("nonmatchings/libparse_uri", func_00000C9C);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
@@ -491,7 +499,6 @@ s32 func_00001D24(const char *s1, const char *s2) {
 INCLUDE_ASM("nonmatchings/libparse_uri", func_00001DA4);
 
 #if FW_VERSION < 151
-#if FW_VERSION <= 152
 char *func_00001AC8(const char *s, char c)
 {
 	if (s == NULL)
@@ -502,9 +509,6 @@ char *func_00001AC8(const char *s, char c)
 	} while (*s++ != '\0');
 	return NULL;
 }
-#else
-INCLUDE_ASM("nonmatchings/libparse_uri", func_00001AC8);
-#endif
 #endif
 
 char *func_00001E80(const char *s, int c) {
@@ -568,7 +572,6 @@ INCLUDE_ASM("nonmatchings/libparse_uri", func_00001F64);
 #if FW_VERSION < 151
 INCLUDE_ASM("nonmatchings/libparse_uri", func_00001C74);
 
-#if FW_VERSION <= 152
 char *func_00001D38(char *dst, const char *src, int n)
 {
 	char *p = dst;
@@ -585,9 +588,6 @@ char *func_00001D38(char *dst, const char *src, int n)
 	}
 	return dst;
 }
-#else
-INCLUDE_ASM("nonmatchings/libparse_uri", func_00001D38);
-#endif
 #endif
 
 char *func_00002144(const char *s, int c) {
