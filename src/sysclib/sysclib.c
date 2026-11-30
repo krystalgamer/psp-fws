@@ -50,7 +50,21 @@ INCLUDE_ASM("nonmatchings/sysclib", strtol);
 
 INCLUDE_ASM("nonmatchings/sysclib", strtoul);
 #else
-INCLUDE_ASM("nonmatchings/sysclib", func_000007A8);
+int func_000007A8(int c) {
+    char ch = c;
+    int ret;
+
+    if (look_ctype_table(ch) & 4) {
+        ret = ch - '0';
+    } else {
+        if (look_ctype_table(ch) & 3) {
+            ret = tolower(ch) - 0x57;
+        } else {
+            ret = 9999999;
+        }
+    }
+    return ret;
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/sysclib", strcat);
