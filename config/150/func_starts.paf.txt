@@ -813,3 +813,7 @@ func_00031DA8_h = 0x000327E8; // type:func
 func_0003268C = 0x000330CC; // type:func
 func_000326D0 = 0x00033110; // type:func
 func_00034250 = 0x00034D78; // type:func
+func_00054EAC = 0x00055E9C; // type:func
+func_00054F10 = 0x00055F00; // type:func
+func_00054FBC = 0x00055FAC; // type:func
+func_00055008 = 0x00055FF8; // type:func

@@ -22,6 +22,16 @@ INCLUDE_RODATA("nonmatchings/paf_09DF4C", D_00192F38);
 
 INCLUDE_ASM("nonmatchings/paf_09DF4C", png_get_IHDR);
 
+#if FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/paf_09DF4C", func_00054EAC);
+
+INCLUDE_ASM("nonmatchings/paf_09DF4C", func_00054F10);
+
+INCLUDE_ASM("nonmatchings/paf_09DF4C", func_00054FBC);
+
+INCLUDE_ASM("nonmatchings/paf_09DF4C", func_00055008);
+#endif
+
 INCLUDE_ASM("nonmatchings/paf_09DF4C", png_get_PLTE);
 
 INCLUDE_ASM("nonmatchings/paf_09DF4C", func_0009E658);

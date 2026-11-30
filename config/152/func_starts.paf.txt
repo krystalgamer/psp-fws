@@ -119,3 +119,7 @@ func_00031D9C = 0x00031B2C; // type:func
 func_00031DA8_h = 0x00031B38; // type:func
 func_0003268C = 0x0003241C; // type:func
 func_000326D0 = 0x00032460; // type:func
+func_00054EAC = 0x000542C0; // type:func
+func_00054F10 = 0x00054324; // type:func
+func_00054FBC = 0x000543D0; // type:func
+func_00055008 = 0x0005441C; // type:func
