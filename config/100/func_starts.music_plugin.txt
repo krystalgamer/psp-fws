@@ -1949,3 +1949,5 @@ func_00056D60 = 0x00056D60; // type:func
 func_00057054 = 0x00057054; // type:func
 func_0004E7BC = 0x0004E7BC; // type:func
 func_0004EC64 = 0x0004EC64; // type:func
+func_00041A1C_h = 0x0003F388; // type:func
+func_00041CBC = 0x0003F628; // type:func

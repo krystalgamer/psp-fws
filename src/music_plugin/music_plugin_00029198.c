@@ -2399,6 +2399,8 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0003D4D0);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0003D4F4);
 
+INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0003D52C);
+
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0003D5B8);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_000884A0);
@@ -2406,7 +2408,13 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_000884A0);
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0003D644);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0003D864);
+#endif
 
+#if FW_VERSION == 201
+INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0003DA84);
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0003DB2C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0003DBD4);
@@ -2675,7 +2683,19 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_000887D0);
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00040788);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0004090C);
+#endif
 
+#if FW_VERSION == 201
+INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00040A90);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00040B04);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00040B78);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00040BF4);
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00040BFC);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00040C44);
@@ -3895,6 +3915,14 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029198", _ZN14Class_00062E20D2Ev);
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00032538);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00032594);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00034DB8);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00033E14);
 #endif
 
 #if FW_VERSION == 100
