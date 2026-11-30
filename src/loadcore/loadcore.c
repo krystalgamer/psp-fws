@@ -2576,7 +2576,67 @@ s32 func_000056A4(u8 *p) {
 }
 #endif
 
-#if FW_VERSION < 260
+#if FW_VERSION < 201
+s32 func_000056D8(u8 *src, u8 **extra, u8 **name, u8 **comment, u16 *crc, u8 **data) {
+    struct {
+        u16 magic;
+        u8 method;
+        u8 flags;
+        u32 mtime;
+        u8 xfl;
+        u8 os;
+        u8 pad[2];
+    } hdr;
+    u8 *p = src + 10;
+    u32 len;
+
+    if (extra != NULL)
+        *extra = NULL;
+    if (name != NULL)
+        *name = NULL;
+    if (comment != NULL)
+        *comment = NULL;
+    if (crc != NULL)
+        *crc = 0;
+    if (data != NULL)
+        *data = NULL;
+    if (src == NULL)
+        return 0x80000103;
+    func_00006584(&hdr, src, 12);
+    if (hdr.magic != 0x8B1F)
+        return 0x80000108;
+    if (hdr.flags & 4) {
+        len = p[0] | (p[1] << 8);
+        if (extra != NULL)
+            *extra = p;
+        p += len;
+    }
+    if (hdr.flags & 8) {
+        if (name != NULL)
+            *name = p;
+        while (*p != 0)
+            p++;
+        p++;
+    }
+    if (hdr.flags & 0x10) {
+        if (comment != NULL)
+            *comment = p;
+        while (*p != 0)
+            p++;
+        p++;
+    }
+    if (hdr.flags & 2) {
+        if (crc != NULL)
+            *crc = p[0] | (p[1] << 8);
+        p += 2;
+    }
+    if (data != NULL)
+        *data = p;
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/loadcore", func_000056D8);
 #endif
 

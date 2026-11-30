@@ -359,7 +359,7 @@ void func_00004DBC(SceModule *mod);
 s32 func_000051C0(s32 arg0);
 s32 func_00005338(const char *s1, const char *s2);
 void func_000054D0(void);
-s32 func_000056D8(s32, s32, s32, s32, s32, s32);
+s32 func_000056D8(u8 *src, u8 **extra, u8 **name, u8 **comment, u16 *crc, u8 **data);
 u8 *func_000057D0(u8 *arg0, u8 *arg1);
 s32 func_00005858(s32 arg0);
 s32 func_00005894(s32 arg0);
