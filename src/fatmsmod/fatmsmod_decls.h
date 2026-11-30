@@ -78,7 +78,7 @@ typedef struct {
     s32 unk2C; /* 0x2C */
 #endif
     u32 sector; /* 0x30 (2.01+: 0x40), sector holding the entry */
-    u8 pad34[4];
+    s32 unk34; /* 0x34 */
     s32 unk38; /* 0x38 */
     u32 dirtyMask; /* 0x3C, dirty sectors of the directory buffer */
     u8 pad40[4];
@@ -146,7 +146,9 @@ typedef struct {
     u8 pad34[8];
     s32 unk3C;
     s32 unk40;
-    u8 pad44[8];
+    u8 pad44[4];
+    u16 unk48; /* 0x48, open mode bits */
+    u8 pad4A[2];
     s32 unk4C;
     s32 unk50; /* 0x50 (2.01+: 0x60) */
     u8 unk54;
@@ -796,6 +798,7 @@ s32 func_0000C120(s32);
 s32 func_0000C7A8(s32, s32, s32, s32);
 s32 func_0000C7E8(s8 drive, u32 mode);
 s32 func_0000C928(char *path, u32 attr);
+PfFile *func_0000CB14(const char *path, s32 mode);
 s32 func_0000CC88(void);
 s32 func_0000D440(const char *path, PfStatWords *st);
 s32 func_0000D558(s8 drive, PfDiskInfo *info);
@@ -820,6 +823,7 @@ s32 func_0000F7D8(PfFile *fp);
 s32 func_0000F8A4(PfFile *fp);
 s32 func_0000F8F8(PfFile *fp);
 void func_0000FD04(PfFile *fp);
+PfFile *func_0000FD3C(char *path, s32 mode); /* find a free open-file slot */
 s32 func_0000FE34(PfDirCursor *cur);
 s32 func_00010238(s32, s32, s32);
 s32 func_00010A64(s32);
@@ -840,7 +844,7 @@ s32 func_00013044(struct Unk_func_00013044_0 *arg0);
 s32 func_00013110(s32, s32);
 void func_000131D8(s32 arg0, s32 arg1);
 s32 func_00013214(void *arg0);
-s32 func_00013240(s32, s32, s32);
+s32 func_00013240(); /* (s32, const char *name, const FatDirEnt *src, s32) */
 s32 func_00013248(s32);
 s32 func_000132E8();
 s32 func_00013448();

@@ -2364,7 +2364,55 @@ void func_00016484(s32 arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00015770);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION < 201
+s32 func_0000C928(char *path, u32 attr)
+{
+    u8 kind;
+    s32 idx;
+    s32 ret;
+
+    if (func_0000B71C(D_00027804, path) == -1) {
+        D_00019E08 = 2;
+        return -1;
+    }
+    if (func_0000B440(path, 3) == -1)
+        return -1;
+    func_00006148(D_00027C99, &idx, &kind);
+    if (kind & 2) {
+        D_00019E08 = 0xD;
+        func_0000B650();
+        return -1;
+    }
+    if (func_0000B1D8((s32)&D_00027934, 1) == -1) {
+        func_0000B650();
+        return -1;
+    }
+    if (D_00027934.de.attr & 0x10) {
+        if (!(attr & 0x10)) {
+            D_00019E08 = 0xD;
+            func_0000B650();
+            return -1;
+        }
+    } else if (attr & 0x10) {
+        D_00019E08 = 0xD;
+        func_0000B650();
+        return -1;
+    }
+    D_00027934.de.attr = attr;
+    if (func_00007814(&D_00027934) == -1) {
+        func_0000B650();
+        return -1;
+    }
+    ret = func_00009DC0();
+    ret |= func_00009BF0();
+    if (ret != 0)
+        D_00019E08 = D_00019E04;
+    func_0000B650();
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000C928);
 #endif
 
@@ -2433,7 +2481,45 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00016798);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000CB14);
+PfFile *func_0000CB14(const char *path, s32 mode)
+{
+    char buf[0x104];
+    PfFile *f;
+
+    if (path == NULL || (u32)func_00004E68((s8 *)path) >= 0x104) {
+        D_00019E08 = 0x16;
+        return NULL;
+    }
+    func_000079CC(buf, path);
+    f = func_0000FD3C(buf, 3);
+    if (f == NULL)
+        return NULL;
+    if (func_0000B1D8((s32)f, 0) == -1) {
+        if (D_00019E04 == 0x11)
+            D_00019E08 = D_00019E04;
+        func_0000B650();
+        return NULL;
+    }
+    if (func_0000FE34((PfDirCursor *)f) == -1) {
+        func_0000B650();
+        return NULL;
+    }
+    if (D_00027DD0[D_00019E0C - 'A'] == 1) {
+        if (func_00009BF0() == -1 || func_00009DC0() == -1) {
+            D_00019E08 = D_00019E04;
+            func_0000B650();
+            return NULL;
+        }
+    }
+    func_0000FD04(f);
+    f->unk48 = 4;
+    if (D_000276E4->flags & 0x9000) {
+        if (mode == 0x800 && D_0002790C.unk18 >= 2)
+            f->unk48 = 0x804;
+    }
+    func_0000B650();
+    return f;
+}
 #endif
 
 #if FW_VERSION < 271
