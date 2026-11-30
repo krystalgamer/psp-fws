@@ -95,6 +95,10 @@ s32 func_00000554(void) {
 INCLUDE_ASM("nonmatchings/sircs", module_start);
 #endif
 
+#if FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/sircs", func_00000628);
+#endif
+
 #if FW_VERSION == 271
 s32 func_00000634(void) {
     sceKernelReleaseIntrHandler(0xE);
