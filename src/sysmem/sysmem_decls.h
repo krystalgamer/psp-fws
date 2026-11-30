@@ -4,6 +4,18 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#if FW_VERSION == 102 || FW_VERSION == 103
+#define LIBSYM_memchr __asm__("memchr")
+#else
+#define LIBSYM_memchr
+#endif
+
+#if FW_VERSION == 102 || FW_VERSION == 103
+#define LIBSYM_strlen __asm__("strlen")
+#else
+#define LIBSYM_strlen
+#endif
+
 struct D_0000F8C4_s {
     volatile s32 unk0;
     volatile s32 unk4;
@@ -431,8 +443,8 @@ s32 func_00005DBC(const char *s1, const char *s2);
 void func_00006080(u8 *arg0, u8 *arg1);
 void func_000065F8(u8 *arg0, u8 *arg1);
 s32 func_00006620(void);
-void *func_000070E0(const void *s, s32 c, s32 n);
-s32 func_00007118(const char *s);
+void *func_000070E0(const void *s, s32 c, s32 n) LIBSYM_memchr;
+s32 func_00007118(const char *s) LIBSYM_strlen;
 s32 func_00007A38(s32 arg0, s32 arg1);
 s32 func_00007AE4(u32 mode, u32 maskA, u32 maskB, u32 *val);
 s32 func_00007F4C(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
