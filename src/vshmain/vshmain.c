@@ -1832,7 +1832,7 @@ void func_00003E1C(void) {
 INCLUDE_ASM("nonmatchings/vshmain", func_00003E3C);
 
 #if FW_VERSION < 201
-void func_00001B44(void) {
+void func_00001B44(s32 arg0) {
     func_000041B4();
 }
 #else
@@ -2854,7 +2854,7 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00002B4C);
 
 INCLUDE_ASM("nonmatchings/vshmain", func_00002B90);
 
-s32 func_00002C28(void) {
+s32 func_00002C28(s32 arg0) {
     s32 temp_v0;
     s32 temp_v0_2;
 
@@ -4650,7 +4650,7 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00005504);
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
-void func_00005504(void) {
+void func_00005504(s32 arg0) {
     s32 temp_s0;
 
     temp_s0 = D_0001A98C;
@@ -4798,7 +4798,7 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0000E884);
 #endif
 
 #if FW_VERSION < 201
-void func_00005864(void) {
+void func_00005864(s32 arg0) {
     func_00024048();
 }
 #endif
@@ -6021,7 +6021,7 @@ INCLUDE_ASM("nonmatchings/vshmain", func_000073B8);
 
 INCLUDE_ASM("nonmatchings/vshmain", func_0000746C);
 
-void func_000074EC(void) {
+void func_000074EC(s32 arg0) {
     void *sp0;
     if (M2C_FIELD(D_0003089C, s32 *, 0x3C) == 0) {
         sceVshCommonUtil_5A3449D5(&sp0);
@@ -11950,20 +11950,20 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0002427C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_0002427C(void) {
+void func_0002427C(s32 arg0) {
     func_0001A214(0);
 }
 #endif
 
 #if FW_VERSION == 100
-void func_0002427C(void) {
+void func_0002427C(s32 arg0) {
     func_00014DF4(1);
     sceUmdActivate(1, &D_000193BC);
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00014E90(void) {
+void func_00014E90(s32 arg0) {
     func_0001A5B0();
 }
 #endif
@@ -11973,7 +11973,7 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00014E90);
 #endif
 
 #if FW_VERSION == 100
-void func_00014E90(void) {
+void func_00014E90(s32 arg0) {
     func_00014DF4(0);
     sceUmdDeactivate(2, &D_000193BC);
 }
@@ -11992,7 +11992,7 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00014EBC);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00014EBC(void) {
+void func_00014EBC(s32 arg0) {
     func_0001A5B0();
 }
 
