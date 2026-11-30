@@ -2135,3 +2135,4 @@ func_00002A7C = 0x00002BA0; // type:func
 func_00002B00 = 0x00002C24; // type:func
 func_00025024 = 0x00025024; // type:func
 func_0003073C = 0x0003A39C; // type:func
+func_000063B0 = 0x000077FC; // type:func

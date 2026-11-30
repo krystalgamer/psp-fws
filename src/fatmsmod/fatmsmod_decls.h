@@ -170,7 +170,7 @@ typedef struct {
     u8 pad9[3];
     u32 totalSectors; /* 0xC */
     u32 fatSectors; /* 0x10, sectors per FAT */
-    u8 pad14[4];
+    u32 rootCluster; /* 0x14, FAT32 root directory cluster */
     u16 unk18; /* 0x18, power of two <= 0x80, else 1 */
     u8 pad1A[6];
     u16 unk20; /* 0x20 */
@@ -364,6 +364,14 @@ struct Unk_func_00013798_0 {
 #if FW_VERSION == 150
 #endif
 
+typedef struct {
+    u32 totalClusters; 
+    u32 freeClusters; 
+    u32 unk8; 
+    u32 bytesPerSector; 
+    u32 sectorsPerCluster; 
+} PfDiskInfo;
+
 /* extra trailing argument of the PrFILE path calls (1.50+) */
 #if FW_VERSION >= 150
 #define PF_ARG(x) , x
@@ -468,6 +476,8 @@ extern s32 D_00019E04;
 extern s32 D_00019E08; /* PrFILE errnum */
 extern s8 D_00019E0C; /* current drive letter */
 extern s32 D_00019E10[26]; /* last driver error per drive, index drive - 'A' */
+extern s32 D_00019E14[];
+extern s32 D_00019E18[];
 extern s8 D_00019E1C;
 extern PfDrives D_00019E28;
 extern PfSavedEnt D_00019E2C;
@@ -494,6 +504,7 @@ extern char D_00023B8C[]; /* "prfile_mod.c:%s:driver deleted\n" */
 extern M2C_UNK D_0002411C;
 extern const char D_000241C8[]; /* "msstor0:" */
 extern char D_000243D8[]; /* 2.50-2.71 "prfile_mod.c:%s:driver deleted\n" */
+extern const s8 D_00024BE0[];
 extern const char D_00024BF0[]; /* characters not allowed in names */
 extern const u16 D_00024DC0[]; /* 1.03: 94 x 94 code table */
 extern PfVolume *D_000276E4; /* current volume */
@@ -686,7 +697,7 @@ void func_00006B10(PfDate *d, PfTime *t);
 s32 func_000072F0(PfDirCursor *cur);
 s32 func_000075CC(); /* FcpSendMsg wrapper; 1.50+ take one more argument */
 s32 func_0000764C(void);
-s32 func_000076F4(s32, s32);
+s32 func_000076F4(const u8 *src, u8 *ent);
 void *func_00007718(void *dst0, const void *src0, u32 length);
 s32 func_00007814(PfDirCursor *cur);
 s32 func_000078D8(PfDirCursor *cur, s32 x);
@@ -697,6 +708,7 @@ char *func_000079CC(char *dst, const char *src);
 char *func_000079F8(const char *s, s32 c);
 char *func_00007A20(char *dst, const char *src);
 s32 func_00007A5C(const char *s1, const char *s2);
+s32 func_00007A88(u32 cl, u32 sec, u32 *out);
 char *func_00007AB4(char *dst, const char *src, u32 n);
 #if FW_VERSION == 271
 s32 func_00007AE0(void);
@@ -713,6 +725,7 @@ s32 func_00008708(s32 arg0);
 s32 func_000088F8(s32 arg0);
 s8 func_00008900(s8 arg0);
 s32 func_00008954(u32 cl, u32 value); /* set FAT entry */
+s32 func_00008EFC(u32 cl, s32 n, u32 *out);
 s32 func_00009018(u32 sector);
 s32 func_000090A8(u32 cl, u32 *newcl); /* allocate a free cluster after cl */
 s32 func_0000931C(void);
@@ -731,6 +744,7 @@ s32 func_0000A698(s32 a0, s32 a1, s32 a2);
 s32 func_0000A714(s32 a0, s32 a1, s32 n);
 s32 func_0000A744(s32 a0, s32 a1, s32 a2);
 s32 func_0000A7C0(const u8 *s);
+u32 func_0000A82C(u32 sector, u32 x);
 s32 func_0000A8F8(s32);
 void func_0000A90C(u8 *buf, s32 len);
 s32 func_0000A99C(PfDirCursor *cur);
@@ -771,6 +785,8 @@ s32 func_0000C7E8(s8 drive, u32 mode);
 s32 func_0000C928(char *path, u32 attr);
 s32 func_0000CC88(void);
 s32 func_0000D440(s32, s32);
+s32 func_0000D558(s8 drive, PfDiskInfo *info);
+s32 func_0000D67C(void);
 void func_0000D70C(s32 arg0, s32 arg1, s8 arg2, s8 arg3);
 s32 func_0000D950(FatDirEnt **de, u32 *pos); /* find the volume-label entry */
 s32 func_0000DA6C(s32, s32, s32, s32);

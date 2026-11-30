@@ -17,6 +17,26 @@ s32 FlashInitialize(void) {
 
 INCLUDE_ASM("nonmatchings/reboot", func_00000000);
 
+#if FW_VERSION == 150
+INCLUDE_RODATA("nonmatchings/reboot", D_000146A4);
+
+INCLUDE_RODATA("nonmatchings/reboot", D_000146CC);
+
+INCLUDE_RODATA("nonmatchings/reboot", D_000146DC);
+#endif
+
+#if FW_VERSION == 151
+INCLUDE_RODATA("nonmatchings/reboot", D_00014764);
+
+INCLUDE_RODATA("nonmatchings/reboot", D_0001478C);
+
+INCLUDE_RODATA("nonmatchings/reboot", D_0001479C);
+#endif
+
+#if FW_VERSION >= 150
+INCLUDE_ASM("nonmatchings/reboot", func_0000015C);
+#endif
+
 INCLUDE_ASM("nonmatchings/reboot", sceKernelReboot);
 
 s32 module_bootstart(void) {

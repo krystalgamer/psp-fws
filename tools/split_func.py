@@ -114,6 +114,7 @@ def add_unmigrated_rodata(a, groups, parsed, fv, have, write):
 
 
 DIRTY = False
+SHARED = {}  # (version, hidden address) -> rodata names both halves use
 
 
 class Skip(Exception):
@@ -187,7 +188,44 @@ class Planner:
                     found[v] = (n, r - mod.text_off + (n_words - len(hid)) * 4)
                     break
         print(f"{name}: " + ", ".join(f"{v}@0x{x:X} (in {n})" for v, (n, x) in sorted(found.items())))
+        for v, (n, x) in found.items():
+            sh = self.shared_rodata(v, n, x)
+            if sh:
+                SHARED[v, x] = sh
+                print(f"  {v}: rodata migrated into {n} that both halves use: {', '.join(sh)} (INCLUDE_RODATA)")
         return name, found
+
+    def shared_rodata(self, v, parent, x):
+        """Rodata symbols splat migrated into PARENT's asm that the code before and after X both reference: once
+        split, splat migrates them nowhere and writes them only for an INCLUDE_RODATA (or they go undefined)."""
+        mod = self.mod(v)
+        r, e, _ = mod.funcs[parent]
+        f = next((ROOT / "tmp/asm" / v / self.module / "nonmatchings").glob(f"*/{parent}.s"), None)
+        if f is None:
+            return []
+        own = re.findall(r"^dlabel (\w+)", f.read_text(), re.M)
+        if not own:
+            return []
+        if (v, "relsyms") not in self.mw:
+            rs = {}
+            p = ROOT / "tmp/build" / v / f"reloc_addrs.{self.module}.txt"
+            for line in p.read_text().splitlines():
+                m = re.match(r"rom:(0[xX][0-9A-Fa-f]+) reloc:\S+ symbol:(\w+)", line)
+                if m:
+                    rs[int(m[1], 16)] = m[2]
+            self.mw[v, "relsyms"] = rs
+        rs = self.mw[v, "relsyms"]
+        cut = mod.text_off + x
+        head = {s for a, s in rs.items() if r <= a < cut}
+        tail = {s for a, s in rs.items() if cut <= a < e}
+        # splat's own references (lui/addiu pairs) are not in reloc_addrs: read the parent's asm
+        txt = f.read_text()
+        for m in re.finditer(r"/\* ([0-9A-F]+) [0-9A-F]{8} [0-9A-F]{8} \*/.*?%(?:hi|lo|got)\((\w+)\)", txt):
+            (head if int(m[1], 16) < cut else tail).add(m[2])
+        # spimdisasm migrates a contiguous run only: the parent's rodata after the first shared symbol is no
+        # longer migrated either
+        first = next((k for k, s in enumerate(own) if s in head and s in tail), None)
+        return [] if first is None else own[first:]
 
 
 def apply(module, ver, plans, explicit=False):
@@ -242,7 +280,14 @@ def apply(module, ver, plans, explicit=False):
                 t = fs.read_text() if fs.exists() else \
                     "// hidden functions split out of their predecessors (tools/split_func.py)\n"
                 if f"0x{x:08X};" not in t:
-                    write(fs, t.rstrip("\n") + f"\n{vname[v]} = 0x{x:08X}; // type:func\n")
+                    t = t.rstrip("\n") + f"\n{vname[v]} = 0x{x:08X}; // type:func\n"
+                    # the rodata run now included from the source: keep splat from migrating the part only the
+                    # new function uses into it (its order relative to the shared part would change)
+                    for s in SHARED.get((v, x), []):
+                        m = re.fullmatch(r"D_([0-9A-F]{8})", s)
+                        if m and f"{s} =" not in t:
+                            t += f"{s} = 0x{m[1]}; // force_not_migration:True\n"
+                    write(fs, t)
                 cfg = ROOT / "config" / v / f"{module}.yaml"
                 ct = cfg.read_text()
                 rel = f"config/{v}/func_starts.{module}.txt"
@@ -261,7 +306,15 @@ def apply(module, ver, plans, explicit=False):
             nm = vname[have[vs[0]]]
             folder = re.match(r'INCLUDE_ASM\("([^"]+)"', e.text)[1]
             inserts.setdefault(id(e), []).append(
-                (found[have[min(vs)]][1], FM.Entry(frozenset(vs), "asm", nm, f'INCLUDE_ASM("{folder}", {nm});\n')))
+                ((found[have[min(vs)]][1], 1), FM.Entry(frozenset(vs), "asm", nm, f'INCLUDE_ASM("{folder}", {nm});\n')))
+            # shared rodata right before it (after the parent's own migrated rodata), per name's versions
+            byname = {}
+            for n in vs:
+                for s in SHARED.get((have[n], found[have[n]][1]), []):
+                    byname.setdefault(s, []).append(n)
+            for k, (s, svs) in enumerate(byname.items()):
+                inserts[id(e)].append(((found[have[min(vs)]][1], 0, k),
+                                       FM.Entry(frozenset(svs), "rodata", s, f'INCLUDE_RODATA("{folder}", {s});\n')))
     for f, ents in parsed.items():
         out = []
         for e in ents:
