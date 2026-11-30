@@ -232,6 +232,7 @@ void func_00001F40(struct Unk_func_00001F40_0 *arg0, s32 arg1);
 void func_00001F5C(struct Unk_func_00001F5C_0 *arg0, s32 arg1);
 void func_00001F78(M2C_UNK **arg0);
 void func_00001FA0(M2C_UNK **arg0);
+s32 func_00001FB4(void);
 s32 func_000023A8(void);
 s32 func_00002468(void);
 s32 func_000025AC(s32);

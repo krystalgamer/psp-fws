@@ -57,7 +57,12 @@ INCLUDE_ASM("nonmatchings/loadcorei", func_000006AC);
 
 INCLUDE_ASM("nonmatchings/loadcorei", func_000008D0);
 
-INCLUDE_ASM("nonmatchings/loadcorei", func_00000A7C);
+void func_00000A7C(u32 *src, u32 *dst, s32 n) {
+    s32 i;
+
+    for (i = n - 1; i >= 0; i--)
+        dst[i] = src[i];
+}
 
 void func_00000AAC(struct Unk_func_00000AAC_0 *arg0, struct Unk_func_00000AAC_1 *arg1) {
     func_00005BF8(arg0->unk4, arg1->unk4);
@@ -287,9 +292,30 @@ INCLUDE_RODATA("nonmatchings/loadcorei", D_00007C7C);
 
 INCLUDE_ASM("nonmatchings/loadcorei", sceKernelApplyPspRelSection);
 
-INCLUDE_ASM("nonmatchings/loadcorei", func_000052A4);
+void func_000052A4(u32 *src, u32 *dst, u32 size) {
+    u32 *end;
+    u32 *p;
 
-INCLUDE_ASM("nonmatchings/loadcorei", func_00005324);
+    if (dst == src)
+        return;
+    if (dst < src) {
+        end = src + (size >> 2);
+        while (src < end)
+            *dst++ = *src++;
+    } else {
+        p = src + (size >> 2);
+        dst += size >> 2;
+        while (src < p)
+            *--dst = *--p;
+    }
+}
+
+void func_00005324(u32 *p, s32 n) {
+    while (n > 0) {
+        n--;
+        *p++ = 0;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/loadcorei", func_00005344);
 
@@ -384,11 +410,34 @@ INCLUDE_ASM("nonmatchings/loadcorei", sceKernelIcacheClearAll);
 
 INCLUDE_ASM("nonmatchings/loadcorei", func_00005BF8);
 
-INCLUDE_ASM("nonmatchings/loadcorei", func_00005CB0);
+char *func_00005CB0(char *dst, const char *src, s32 n) {
+    char *d = dst;
+    s32 i;
+
+    if (dst == NULL || src == NULL)
+        return NULL;
+    for (i = 0; i < n; i++) {
+        if ((*d++ = *src++) == '\0') {
+            for (i++; i < n; i++)
+                *d++ = '\0';
+            return dst;
+        }
+    }
+    return dst;
+}
 
 INCLUDE_ASM("nonmatchings/loadcorei", func_00005D2C);
 
-INCLUDE_ASM("nonmatchings/loadcorei", func_00005D94);
+s32 func_00005D94(const char *s) {
+    s32 len;
+
+    len = 0;
+    if (s == NULL)
+        return len;
+    while (*s++ != '\0')
+        len++;
+    return len;
+}
 
 INCLUDE_ASM("nonmatchings/loadcorei", func_00005DC8);
 

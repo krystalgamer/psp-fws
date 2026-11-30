@@ -500,7 +500,7 @@ INCLUDE_ASM("nonmatchings/iofilemgr", func_00001794);
 INCLUDE_ASM("nonmatchings/iofilemgr", func_00001800);
 
 void func_0000184C(s32 arg0) {
-    sceKernelFreeHeapMemory(D_00004E4C, arg0);
+    sceKernelFreeHeapMemory(g_heap, arg0);
 }
 
 void func_00001874(SceIoAlias *alias) {
@@ -517,7 +517,7 @@ INCLUDE_ASM("nonmatchings/iofilemgr", func_000018B0);
 void *func_0000191C(void) {
     void *temp_v0;
 
-    temp_v0 = sceKernelAllocHeapMemory(D_00004E4C, 0x70U);
+    temp_v0 = sceKernelAllocHeapMemory(g_heap, 0x70U);
     if (temp_v0 != NULL) {
         memset(temp_v0, 0, 0x70U);
     }
@@ -525,7 +525,7 @@ void *func_0000191C(void) {
 }
 
 void func_00001968(s32 arg0) {
-    sceKernelFreeHeapMemory(D_00004E4C, arg0);
+    sceKernelFreeHeapMemory(g_heap, arg0);
 }
 #endif
 
@@ -1788,7 +1788,7 @@ s32 iob_power_unlock(SceIoIob *iob) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 282
 void free_cwd(char **ktls) {
     u32 cwd;
 
@@ -1801,16 +1801,6 @@ void free_cwd(char **ktls) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void free_cwd(char **ktls) {
-    u32 cwd;
-
-    cwd = (u32)*ktls;
-    if (cwd != 0) {
-        sceKernelFreeHeapMemory(D_00004E4C, (void *)cwd);
-        *ktls = NULL;
-    }
-}
-
 s32 func_00002C48(void) {
     return 0x80020328;
 }
@@ -1823,7 +1813,37 @@ INCLUDE_ASM("nonmatchings/iofilemgr", func_000031F8);
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 270
-INCLUDE_ASM("nonmatchings/iofilemgr", func_0000396C);
+s32 func_0000396C(SceIoIob *iob, s32 cmd) {
+    s32 ret;
+    char **ktls;
+    char *cwd;
+
+    if (iob->asyncThread == 0) {
+        ret = func_00003A6C(iob);
+        if (ret < 0) {
+            return ret;
+        }
+    }
+    if (sceKernelPollSema(iob->asyncSema, 1) < 0) {
+        return 0x80020329;
+    }
+    iob->asyncCwd = NULL;
+    if (cmd == 1) {
+        ktls = sceKernelGetKTLS(g_ktls);
+        if (ktls != NULL && *ktls != NULL) {
+            cwd = sceKernelAllocHeapMemory(g_heap, strlen(*ktls) + 1);
+            iob->asyncCwd = cwd;
+            if (cwd == NULL) {
+                sceKernelSignalSema(iob->asyncSema, 1);
+                return 0x80020190;
+            }
+            strcpy(cwd, *ktls);
+        }
+    }
+    iob->k1 = getK1();
+    iob->asyncCmd = cmd;
+    return sceKernelSetEventFlag(iob->asyncEvFlag, 3);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -2137,7 +2157,37 @@ INCLUDE_ASM("nonmatchings/iofilemgr", func_000042A4);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/iofilemgr", func_0000396C);
+s32 func_0000396C(SceIoIob *iob, s32 cmd) {
+    s32 ret;
+    char **ktls;
+    char *cwd;
+
+    if (iob->asyncThread == 0) {
+        ret = func_00003A6C(iob);
+        if (ret < 0) {
+            return ret;
+        }
+    }
+    if (sceKernelPollSema(iob->asyncSema, 1) < 0) {
+        return 0x80020329;
+    }
+    iob->asyncCwd = NULL;
+    if (cmd == 1) {
+        ktls = sceKernelGetKTLS(g_ktls);
+        if (ktls != NULL && *ktls != NULL) {
+            cwd = sceKernelAllocHeapMemory(g_heap, strlen(*ktls) + 1);
+            iob->asyncCwd = cwd;
+            if (cwd == NULL) {
+                sceKernelSignalSema(iob->asyncSema, 1);
+                return 0x80020190;
+            }
+            strcpy(cwd, *ktls);
+        }
+    }
+    iob->k1 = getK1();
+    iob->asyncCmd = cmd;
+    return sceKernelSetEventFlag(iob->asyncEvFlag, 3);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 270

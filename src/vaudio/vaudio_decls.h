@@ -21,6 +21,7 @@ extern SceVaudio D_00000990;
 extern const u32 D_00000D9C[][4];
 
 s32 func_000005DC(s32 freq);
+SceUID func_000006CC(const char *name, u32 attr, s32 init, s32 max, void *opt);
 s32 func_0000078C(s32, s32, s32, s32);
 s32 sceAudioSRCChRelease(void);
 s32 sceAudioSRCChReserve(s32 samples, s32 freq, s32 channels);

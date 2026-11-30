@@ -2239,7 +2239,9 @@ INCLUDE_ASM("nonmatchings/fatmsmod", func_000034C4);
 
 INCLUDE_ASM("nonmatchings/fatmsmod", func_000034F8);
 
-INCLUDE_ASM("nonmatchings/fatmsmod", func_00003514);
+void func_00003514(s32 arg0) {
+    func_00001FA4(arg0);
+}
 
 void func_00003530(s32 arg0) {
     func_00002778(arg0);
@@ -2307,7 +2309,9 @@ INCLUDE_ASM("nonmatchings/fatmsmod", func_000038D4);
 
 INCLUDE_ASM("nonmatchings/fatmsmod", func_00003908);
 
-INCLUDE_ASM("nonmatchings/fatmsmod", func_00003924);
+void func_00003924(s32 arg0) {
+    func_00001FA4(arg0);
+}
 
 void func_00003940(s32 arg0) {
     func_00002778(arg0);

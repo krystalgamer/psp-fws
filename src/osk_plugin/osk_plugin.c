@@ -2985,15 +2985,42 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00006318);
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00006384);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 102
+void func_00006F1C(void) {
+    sceUtilityDialogPowerLock(0);
+    RebootLock_Lock();
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00006F1C);
+#endif
 
+#if FW_VERSION == 102
+void func_00006F40(void) {
+    sceKernelPowerLock(0);
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00006F40);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00006F5C);
+#endif
 
+#if FW_VERSION == 102
+void func_00006F80(void) {
+    sceKernelPowerUnlock(0);
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00006F80);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000643C);
 #endif
 

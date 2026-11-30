@@ -110,7 +110,30 @@ INCLUDE_RODATA("nonmatchings/vaudio", D_0000102C);
 
 INCLUDE_RODATA("nonmatchings/vaudio", D_00000D9C);
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 102
+s32 func_000004A4(void) {
+    s32 ret;
+    s32 err;
+
+    ret = func_000006CC("SceVaudio", 0x100, 1, 1, NULL);
+    D_00000990.sema = ret;
+    if (ret < 0)
+        return ret;
+    ret = sceKernelCreateFpl("SceVaudioWork", 2, 0x100, 0x428F, 1, NULL);
+    D_00000990.fpl = ret;
+    if (ret < 0)
+        return ret;
+    err = sceKernelAllocateFpl(ret, &D_00000990.work, NULL);
+    if (err < 0) {
+        sceKernelDeleteFpl(D_00000990.fpl);
+        return err;
+    }
+    D_00000990.work = (void *)((u32)D_00000990.work | ((((s32)D_00000990.work >> 31) + 2) << 29));
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/vaudio", func_000004A4);
 #endif
 
@@ -200,7 +223,28 @@ s32 sceVaudio_driver_DCC18F25(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vaudio", func_00000584);
+const char *func_00000584(u32 type) {
+    const char *s = NULL;
+
+    switch (type) {
+    case 3:
+        s = "JAZZ";
+        break;
+    case 2:
+        s = "POPS";
+        break;
+    case 1:
+        s = "HEAVY";
+        break;
+    case 4:
+        s = "UNIQUE";
+        break;
+    case 0:
+        s = "THRU";
+        break;
+    }
+    return s;
+}
 
 INCLUDE_ASM("nonmatchings/vaudio", func_000005EC);
 #endif

@@ -35,5 +35,9 @@ void func_000000AC(void) {
 }
 
 #if FW_VERSION >= 102
-INCLUDE_ASM("nonmatchings/msgdialog_plugin", module_start);
+s32 module_start(s32 arg0, s32 *arg1) {
+    func_00000000();
+    func_000003F0(*arg1);
+    return 0;
+}
 #endif

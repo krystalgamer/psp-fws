@@ -673,7 +673,9 @@ s32 sceDmacplusSc128Resume(void) {
 }
 
 #if FW_VERSION < 300
-INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusSc128Memcpy);
+s32 sceDmacplusSc128Memcpy(SceUID fd, const void *data, SceSize size) {
+    return func_00002528(fd, data, size, 0);
+}
 #endif
 
 #if FW_VERSION < 150

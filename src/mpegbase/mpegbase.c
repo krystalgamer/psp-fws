@@ -10,17 +10,17 @@
 INCLUDE_RODATA("nonmatchings/mpegbase", D_0000195C);
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 250
-INCLUDE_ASM("nonmatchings/mpegbase", sceMpegBaseInit);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 102 && FW_VERSION < 250
 s32 sceMpegBaseInit(void) {
     func_000014C0();
     func_00000C04();
     func_00001B98();
     return 0;
 }
+#endif
+
+#if FW_VERSION >= 250
+INCLUDE_ASM("nonmatchings/mpegbase", sceMpegBaseInit);
 #endif
 
 #if FW_VERSION == 100
@@ -33,17 +33,17 @@ s32 sceMpegBaseInit(void) {
 }
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 250
-INCLUDE_ASM("nonmatchings/mpegbase", module_stop);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 102 && FW_VERSION < 250
 s32 module_stop(void) {
     func_00001BD4();
     func_00001500();
     func_00000C54();
     return 0;
 }
+#endif
+
+#if FW_VERSION >= 250
+INCLUDE_ASM("nonmatchings/mpegbase", module_stop);
 #endif
 
 #if FW_VERSION == 100

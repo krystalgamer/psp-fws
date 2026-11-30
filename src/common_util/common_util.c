@@ -39,7 +39,15 @@ INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfGetRegistry);
 
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfSetRegistry);
 
-INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfCloseRegistry);
+int vshRegSysconfCloseRegistry(u32 h, int flush) {
+    if (flush == 0) {
+        sceRegCloseRegistry(h);
+    } else if (flush == 1) {
+        sceRegFlushRegistry(h);
+        sceRegCloseRegistry(h);
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfGetAuthPassword);
 
@@ -287,7 +295,15 @@ INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfGetRegistry);
 
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfSetRegistry);
 
-INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfCloseRegistry);
+int vshRegSysconfCloseRegistry(u32 h, int flush) {
+    if (flush == 0) {
+        sceRegCloseRegistry(h);
+    } else if (flush == 1) {
+        sceRegFlushRegistry(h);
+        sceRegCloseRegistry(h);
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfGetAuthPassword);
 
@@ -928,9 +944,29 @@ INCLUDE_ASM("nonmatchings/common_util", sceVshCommonUtil_28B6AD3B);
 INCLUDE_ASM("nonmatchings/common_util", func_00001B90);
 
 INCLUDE_ASM("nonmatchings/common_util", func_00001CEC);
+#endif
 
+#if FW_VERSION == 102
+void func_00001DD8(void *arg0) {
+    s32 temp_v0;
+
+    temp_v0 = M2C_FIELD(arg0, s32 *, 8);
+    if (temp_v0 == 0) {
+
+    } else {
+        sceSystemFileFree(temp_v0);
+    }
+    if (M2C_FIELD(arg0, s32 *, 4) >= 0) {
+        sceIoClose(M2C_FIELD(arg0, s32 *, 4));
+    }
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/common_util", func_00001DD8);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/common_util", func_00001E28);
 
 INCLUDE_ASM("nonmatchings/common_util", func_00001EE8);

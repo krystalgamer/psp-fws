@@ -768,7 +768,9 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00012568);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00012C80);
+s32 func_00012C80(s32 arg0, u32 arg1) {
+    return (((s32) (arg0 + 1) / (s32) (arg1 >> 5)) + 1) * arg1;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282

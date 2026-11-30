@@ -1136,7 +1136,7 @@ void func_0000214C(s32 arg0) {
 INCLUDE_ASM("nonmatchings/update_plugin", func_00002100);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 void func_0000214C(s32 arg0) {
     sceKernelPowerTick(0);
     func_0000142C(arg0, func_00005364()->unk44);
@@ -1235,13 +1235,6 @@ void func_0000217C(void) {
     InputDevice_PspPad_Lock();
     vsh::BusyIcon_Inc();
     Job_Start(0, &func_000025CC, 0, -1, -1, &func_00002614);
-}
-#endif
-
-#if FW_VERSION == 103
-void func_0000214C(s32 arg0) {
-    sceKernelPowerTick(0);
-    func_0000142C(arg0, func_00005364()->unk44);
 }
 #endif
 
@@ -1592,16 +1585,47 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_000022E8);
 INCLUDE_ASM("nonmatchings/update_plugin", func_00002378);
 
 INCLUDE_ASM("nonmatchings/update_plugin", func_00002404);
+#endif
 
-INCLUDE_ASM("nonmatchings/update_plugin", func_0000244C);
-
-INCLUDE_ASM("nonmatchings/update_plugin", func_00002468);
+#if FW_VERSION == 102
+void func_0000244C(void) {
+    sce_paf_private_malloc();
+}
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/update_plugin", func_000027C8);
+INCLUDE_ASM("nonmatchings/update_plugin", func_0000244C);
+#endif
 
-INCLUDE_ASM("nonmatchings/update_plugin", func_00002828);
+#if FW_VERSION == 102
+void func_00002468(void) {
+    sce_paf_private_free();
+}
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/update_plugin", func_00002468);
+
+void func_000027C8(s32 arg0) {
+    struct Unk_func_000002A4_temp_v0 *temp_v0;
+
+    temp_v0 = func_00005364();
+    if (temp_v0->pad50[0x20] != 0) {
+
+    } else {
+        ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(1);
+        func_00004B3C((s32) temp_v0, (s32) &D_00007788);
+    }
+}
+
+void func_00002828(s32 arg0) {
+    if (func_00005364()->unk40 != 0) {
+
+    } else {
+        ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(3);
+        func_000028A8((s32) &func_00002870);
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -2216,7 +2240,7 @@ s32 func_00003F30(void *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 s32 func_00003F30(void *arg0) {
     s32 temp_v0;
     s32 var_v1;
@@ -2237,20 +2261,6 @@ void func_00005920(void) {
 
 void func_0000593C(void) {
     sce_paf_private_free();
-}
-#endif
-
-#if FW_VERSION == 103
-s32 func_00003F30(void *arg0) {
-    s32 temp_v0;
-    s32 var_v1;
-
-    var_v1 = -1;
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x50);
-    if (temp_v0 >= 0) {
-        var_v1 = sceIoWrite(temp_v0);
-    }
-    return var_v1;
 }
 #endif
 

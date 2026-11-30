@@ -2323,9 +2323,26 @@ s32 func_00002950(void) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/vshmain", func_000027F0);
+#endif
 
+#if FW_VERSION == 103
+void func_0000285C(void) {
+    void *sp0;
+    new ((void *) (&sp0)) vsh::PowerLock(0);
+    func_0000286C();
+    vshMeRpcLock();
+    func_00002750((s32) "flash0:/kd/mebooter_umdvideo.prx", 0);
+    vshMeRpcUnlock();
+    func_00002950();
+    ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
+}
+#endif
+
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/vshmain", func_0000285C);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/vshmain", func_000028B0);
 #endif
 
@@ -4821,7 +4838,10 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0000E934);
 INCLUDE_ASM("nonmatchings/vshmain", func_0000EAB4);
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshmain", func_000060EC);
+s32 func_000060EC(void) {
+    vshCtrlReadBufferPositive(&D_0001A9B0, 1);
+    return M2C_FIELD(&D_0001A9B0, s32 *, 4);
+}
 #endif
 
 #if FW_VERSION == 102
@@ -8918,7 +8938,10 @@ void func_0000F360(s32 *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain", func_00010F10);
+void func_00010F10(s32 *arg0, s32 arg1) {
+    *arg0 = arg1;
+    func_00009514();
+}
 
 INCLUDE_ASM("nonmatchings/vshmain", func_00008FA0);
 #endif
@@ -8970,7 +8993,14 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0000F418);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain", func_00011194);
+void func_00011194(void **arg0) {
+    void *temp_a0;
+
+    temp_a0 = *arg0;
+    if (temp_a0 != NULL) {
+        M2C_FIELD(temp_a0, s32 *, 4) = (s32) (M2C_FIELD(temp_a0, s32 *, 4) + 1);
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -12025,20 +12055,24 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00014EF0);
 
 #if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/vshmain", func_00017860);
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain", func_0001795C);
+void func_0001795C(s32 arg0) {
+    sceSystemFileFree(arg0);
+}
 #endif
 
 #if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/vshmain", func_0001795C);
+
 INCLUDE_ASM("nonmatchings/vshmain", func_00017A64);
 
 INCLUDE_ASM("nonmatchings/vshmain", func_00017AB0);
 
 INCLUDE_ASM("nonmatchings/vshmain", func_00017B5C);
 
-INCLUDE_ASM("nonmatchings/vshmain", func_00017C3C);
+void func_00017C3C(s32 arg0) {
+    sceSystemFileFree(arg0);
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150

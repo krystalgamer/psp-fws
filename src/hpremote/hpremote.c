@@ -316,11 +316,7 @@ s32 sceHprmGetIdleCancelKey(s32 *arg0) {
 }
 #endif
 
-#if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/hpremote", func_00001250);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 103 && FW_VERSION < 282
 s32 func_00001250(s32 arg0) {
     switch (arg0) {                                 /* irregular */
     case 0x1000C:
@@ -333,6 +329,10 @@ s32 func_00001250(s32 arg0) {
     }
     return 0;
 }
+#endif
+
+#if FW_VERSION < 103
+INCLUDE_ASM("nonmatchings/hpremote", func_00001250);
 #endif
 
 #if FW_VERSION >= 282

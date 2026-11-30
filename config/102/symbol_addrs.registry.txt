@@ -127,3 +127,5 @@ sceKernelTryAllocateVpl = 0x00006538; // type:func
 sceKernelFreeVpl = 0x00006540; // type:func
 sceKernelReferVplStatus = 0x00006548; // type:func
 g_initialized = 0x000068B0;
+g_vplId = 0x000068A0; // rom:0x6920
+g_vplMaxUsed = 0x000068A4; // rom:0x6924

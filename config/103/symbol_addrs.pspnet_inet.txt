@@ -728,3 +728,4 @@ tcp_reass = 0x0001D258; // type:func
 tcp_newreno = 0x00020A20; // type:func
 icmp_ratelimit = 0x0001A410; // type:func
 icmp_reflect = 0x000198F4; // type:func
+func_0002A548 = 0x0002A51C; // type:func

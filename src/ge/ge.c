@@ -729,13 +729,151 @@ INCLUDE_ASM("nonmatchings/ge", sceGeListDeQueue);
 INCLUDE_ASM("nonmatchings/ge", sceGeListUpdateStallAddr);
 
 INCLUDE_ASM("nonmatchings/ge", sceGeListSync);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceGeDrawSync(s32 mode) {
+    u32 oldK1 = geShiftK1();
+    s32 ret;
+    s32 oldIntr;
+    s32 i;
+    SceGeDisplayList *dl;
+    SceGeDisplayList *cur;
+
+    if (mode == 0) {
+        sceKernelWaitEventFlag(g_AwQueue.drawingEvFlagId, 2, 0, NULL, NULL);
+        dl = g_AwQueue.lists;
+        ret = 0;
+        for (i = 0; i < 64; i++, dl++) {
+            if (dl->state == SCE_GE_DL_STATE_COMPLETED) {
+                dl->state = SCE_GE_DL_STATE_NONE;
+            }
+        }
+    } else if (mode == 1) {
+        ret = 0;
+        oldIntr = sceKernelCpuSuspendIntr();
+        cur = g_AwQueue.active_first;
+        if (cur != NULL) {
+            ret = (cur->stall == HW_GE_LISTADDR) ? 3 : 2;
+        }
+        sceKernelCpuResumeIntr(oldIntr);
+    } else {
+        ret = 0x80000107;
+    }
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/ge", sceGeDrawSync);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceGeBreak(u32 resetQueue, u32 *buf) {
+    u32 oldK1 = geShiftK1();
+    s32 oldIntr;
+    SceGeDisplayList *dl;
+    SceGeDisplayList *newDl;
+    u32 op;
+    s32 i;
+
+    if (k1IsUserMode() && (s32)((u32)buf | ((u32)buf + 16)) < 0) {
+        setK1(oldK1);
+        return 0x80000023;
+    }
+    oldIntr = sceKernelCpuSuspendIntr();
+    dl = g_AwQueue.active_first;
+    if (dl != NULL) {
+        if (resetQueue == 0) {
+            if (dl->state == SCE_GE_DL_STATE_RUNNING) {
+                HW_GE_EXEC = 0;
+                pspSync();
+                dl->state = SCE_GE_DL_STATE_PAUSED;
+                dl->signal = SCE_GE_DL_SIGNAL_HANDLER_SUSPEND;
+                while ((HW_GE_EXEC & 1) != 0)
+                    ;
+                dl->list = HW_GE_LISTADDR;
+                dl->stall = HW_GE_STALLADDR;
+                op = *(u8 *)(HW_GE_LISTADDR + 0x40000000 - 1);
+                if (op == 0x0C || op == 0x0F) {
+                    dl->signal = SCE_GE_DL_SIGNAL_BREAK;
+                } else {
+                    buf[0] = 0x0F000000;
+                    buf[1] = 0x0C000000;
+                    sceKernelDcacheWritebackInvalidateRange(buf, 8);
+                    newDl = (SceGeDisplayList *)func_00002990(buf, NULL, -1, NULL, 1);
+                    HW_GE_STALLADDR = newDl->stall & 0x1FFFFFFF;
+                    newDl->signal = SCE_GE_DL_SIGNAL_BREAK;
+                    HW_GE_LISTADDR = newDl->list & 0x1FFFFFFF;
+                    newDl->state = SCE_GE_DL_STATE_PAUSED;
+                    HW_GE_EXEC = 1;
+                    pspSync();
+                }
+            }
+        } else if (resetQueue == 1) {
+            _sceGeReset();
+            for (i = 0; i < 64; i++) {
+                g_AwQueue.lists[i].next = &g_AwQueue.lists[i + 1];
+                g_AwQueue.lists[i].prev = &g_AwQueue.lists[i - 1];
+            }
+            g_AwQueue.active_first = NULL;
+            g_AwQueue.free_first = &g_AwQueue.lists[0];
+            g_AwQueue.free_last = &g_AwQueue.lists[63];
+            g_AwQueue.lists[0].prev = NULL;
+            g_AwQueue.lists[63].next = NULL;
+            g_AwQueue.stackOff = 0;
+        } else {
+            dl = (SceGeDisplayList *)-1;
+        }
+    }
+    sceKernelCpuResumeIntr(oldIntr);
+    setK1(oldK1);
+    return (s32)dl;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/ge", sceGeBreak);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceGeContinue(void) {
+    s32 ret = 0;
+    u32 oldK1 = geShiftK1();
+    s32 oldIntr = sceKernelCpuSuspendIntr();
+    SceGeDisplayList *dl = g_AwQueue.active_first;
+
+    if (dl != NULL) {
+        if (dl->state == SCE_GE_DL_STATE_PAUSED) {
+            dl->state = SCE_GE_DL_STATE_RUNNING;
+            if (dl->signal != SCE_GE_DL_SIGNAL_BREAK) {
+                if (dl->ctx != NULL && dl->signal == SCE_GE_DL_SIGNAL_NONE) {
+                    sceGeSaveContext(dl->ctx);
+                }
+                sceSysregAwRegABusClockEnable();
+                HW_GE_STALLADDR = (u32)dl->stall & 0x1FFFFFFF;
+                HW_GE_LISTADDR = (u32)dl->list & 0x1FFFFFFF;
+                sceKernelClearEventFlag(g_AwQueue.drawingEvFlagId, ~2);
+                HW_GE_EXEC |= 1;
+                pspSync();
+            }
+            dl->signal = SCE_GE_DL_SIGNAL_NONE;
+        } else {
+            ret = -1;
+        }
+    }
+    sceKernelCpuResumeIntr(oldIntr);
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/ge", sceGeContinue);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/ge", sceGeSetCallback);
 #endif
 
@@ -787,16 +925,20 @@ s32 _sceGeQueueEnd(void) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 s32 _sceGeQueueEnd(void) {
-    sceKernelDeleteEventFlag(M2C_VFIELD(&D_00003ABC, s32, 0x810));
-    sceKernelDeleteEventFlag(M2C_VFIELD(&D_00003ABC, s32, 0x814));
-    sceKernelDeleteEventFlag(M2C_VFIELD(&D_00003ABC, s32, 0x818));
+    sceKernelDeleteEventFlag(g_AwQueue.drawingEvFlagId);
+    sceKernelDeleteEventFlag(g_AwQueue.listEvFlagIds[0]);
+    sceKernelDeleteEventFlag(g_AwQueue.listEvFlagIds[1]);
     return 0;
 }
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 282
 s32 _sceGeQueueStatus(void) {
+#if FW_VERSION < 201
+    return (g_AwQueue.active_first == NULL) ? 0 : -1;
+#else
     return (D_00003ABC == 0) ? 0 : -1;
+#endif
 }
 #endif
 
