@@ -302,9 +302,36 @@ s32 func_00009484(void) {
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00009490);
+#else
+s32 buf_read(UFatUnit *unit, s32 offset, u8 *buf, s32 size) {
+    UFatBuf *b;
+    s32 sector = offset >> 9;
+    s32 off = offset & 0x1FF;
+    s32 n, ret;
+
+    while (size > 0) {
+        n = size;
+        if (0x200 - off < size) {
+            n = 0x200 - off;
+        }
+        size -= n;
+        ret = func_0000BA58(&b, unit, sector, 1);
+        if (ret < 0) {
+            Kprintf("lfatfs.c:%s:buf_lookup(%d) -> %d\n", "buf_read", sector, ret);
+            return ret;
+        }
+        bcopy(b->data + off, buf, n);
+        buf += n;
+        sector++;
+        off = 0;
+    }
+    return 0;
+}
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/reboot_008F5C", buf_read);
+#endif
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00009638);
 
@@ -885,7 +912,32 @@ s32 func_00010968(const char *s, s32 *unit, s32 *part, s32 *single) {
     return ret;
 }
 #else
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00010968);
+s32 func_00010968(const char *s, s32 *unit, s32 *part, s32 *single) {
+    const char *p;
+    s32 ret;
+
+    *single = 0;
+    *part = 0;
+    *unit = 0;
+    p = func_00011160(s, unit);
+    if (*p == '\0') {
+        return 0;
+    }
+    if (*p != ',') {
+        return -1;
+    }
+    p++;
+    if (func_00002F5C("single", p) == 0) {
+        *single = 1;
+        return 0;
+    }
+    p = func_00011160(p, part);
+    ret = -1;
+    if (*p == '\0') {
+        ret = 0;
+    }
+    return ret;
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00010A14);
