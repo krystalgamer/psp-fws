@@ -58,7 +58,7 @@ sceSysregUartIoDisable = 0x00001B60; // type:func
 // shared names (tools/add_version.py) begin
 D_00001FD8 = 0x00001F10; // rom:0x1F90
 D_00002030 = 0x00001F70; // rom:0x1FF0
-D_00002080 = 0x00001FC0;
+D_00002080 = 0x00001FC0; // size:0x1F0
 D_00002078 = 0x000020D8;
 D_00002176 = 0x00002166;
 D_00002124 = 0x00002184;

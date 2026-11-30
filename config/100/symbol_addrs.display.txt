@@ -80,4 +80,4 @@ func_00002C9C = 0x00001944; // type:func
 func_00002CC0 = 0x00001968; // type:func
 func_00002CF8 = 0x000019A0; // type:func
 // shared names (tools/add_version.py) end
-g_display = 0x00002150;
+g_display = 0x00002150; // size:0x8C

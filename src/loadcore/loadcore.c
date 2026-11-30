@@ -411,7 +411,18 @@ INCLUDE_ASM("nonmatchings/loadcore", func_000008D0);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/loadcore", func_00000A3C);
+s32 func_00000A3C(void) {
+    u32 f;
+    s32 ret;
+
+    ret = 0;
+    if (g_loadCore.unk24 != NULL) {
+        f = ((u32 *)g_loadCore.unk24)[2];
+        if (f != 0)
+            ret = ((s32 (*)(void))f)();
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
@@ -2328,7 +2339,28 @@ s32 func_00006550(const char *s) {
     return len;
 }
 
+#if FW_VERSION < 250
+void *func_00006584(void *dst, const void *src, s32 n) {
+    u8 *d;
+    const u8 *s;
+    s32 i;
+
+    if (dst == NULL)
+        return NULL;
+    if ((((u32)dst | (u32)src | n) & 3) == 0)
+        return func_00005FF0(dst, src, n);
+    d = dst;
+    s = src;
+    i = n;
+    while (i > 0) {
+        i--;
+        *d++ = *s++;
+    }
+    return dst;
+}
+#else
 INCLUDE_ASM("nonmatchings/loadcore", func_00006584);
+#endif
 
 #if FW_VERSION < 250
 void *func_000065EC(void *p, s32 c, s32 n) {

@@ -966,7 +966,33 @@ s32 sceDmacplusMe2ScResume(void) {
 }
 #endif
 
+#if FW_VERSION < 250
+s32 sceDmacplusMe2ScLLI(void *lli) {
+    s32 intr;
+
+    intr = sceKernelCpuSuspendIntr();
+    if (D_00004020.state != 0 || func_00001328() != 0) {
+err:
+        sceKernelCpuResumeIntr(intr);
+        return 0x80000021;
+    }
+    if (func_00001A64() != 0)
+        goto err;
+    D_00004020.state = 1;
+    func_00001334(1);
+    func_00001A70(1);
+    *(volatile u32 *)0xBC8001A0 = 0;
+    *(volatile u32 *)0xBC8001A4 = 0;
+    *(volatile u32 *)0xBC8001A8 = __builtin_allegrex_ext((u32)lli, 0, 29);
+    *(volatile u32 *)0xBC8001AC = 0x1489000;
+    sceKernelClearEventFlag(D_00004020.evf, ~3);
+    *(volatile u32 *)0xBC8001B0 = 0xC001;
+    sceKernelCpuResumeIntrWithSync(intr);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusMe2ScLLI);
+#endif
 
 #if FW_VERSION < 260
 s32 func_000020C4(void) {

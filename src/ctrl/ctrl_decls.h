@@ -4,6 +4,16 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#define IS_USER_ADDR(p) (((u32)(p) >> 31) ^ 1)
+
+typedef struct {
+    u32 make;
+    u32 brk;
+    u32 press;
+    u32 release;
+    s32 count;
+} SceCtrlLatchState;
+
 typedef struct {
     u32 uiMask;
     u32 uiTrigger;
@@ -29,7 +39,11 @@ struct D_00001D70_s {
             u8 unk29;
             u8 pad2A[0x8A - 0x2A];
             u8 unk8A;
-            u8 pad8B[0x91C - 0x8B];
+            u8 pad8B[0xDC - 0x8B];
+            SceCtrlLatchState userLatch;   /* 0xDC */
+            u8 padF0[0x4FC - 0xF0];
+            SceCtrlLatchState kernelLatch; /* 0x4FC */
+            u8 pad510[0x91C - 0x510];
             SceCtrlRapidFire rapidFire[16];
             u8 padA1C[0x10];
             u32 maskSupportButtons;
@@ -41,8 +55,6 @@ struct D_00001D70_s {
     volatile s32 unkA3C;
     volatile s32 unkA40;
 };
-
-#define IS_USER_ADDR(p) (((u32)(p) >> 31) ^ 1)
 
 #if FW_VERSION != 201
 s32 func_00000334();

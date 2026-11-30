@@ -49,7 +49,7 @@ sceKernelUnregisterSysEventHandler = 0x00001534; // type:func
 sceSysconCmdExecAsync = 0x0000153C; // type:func
 // shared names (tools/add_version.py) begin
 D_00001D20 = 0x000018CC;
-D_00001D70 = 0x00001920;
+D_00001D70 = 0x00001920; // size:0xA44
 func_000001C0 = 0x00000178; // type:func
 func_00000804 = 0x00000698; // type:func
 // shared names (tools/add_version.py) end

@@ -396,14 +396,6 @@ s32 sceRtcGetCurrentClockLocalTime(pspTime *time) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-u64 sceRtcGetAccumlativeTime(void) {
-    u64 base = (u64)g_rtc.clockAdjust * 500000 + g_rtc.clockUs;
-
-    return base + (sceKernelGetSystemTimeWide() - g_rtc.sysTimeAtSync);
-}
-#endif
-
 #if FW_VERSION >= 250 && FW_VERSION < 270
 s32 sceRtcGetCurrentClockLocalTime(pspTime *time) {
     s32 ret;
@@ -429,9 +421,7 @@ u64 sceRtcGetAccumlativeTime(void) {
 
     return base + (sceKernelGetSystemTimeWide() - g_rtc.sysTimeAtSync);
 }
-#endif
-
-#if FW_VERSION >= 150
+#else
 u64 sceRtcGetAccumlativeTime(void) {
     u64 base = (u64)g_rtc.clockAdjust * 500000 + g_rtc.clockUs;
 
@@ -476,13 +466,84 @@ s32 sceRtcIsLeapYear(s32 year) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/rtc", sceRtcGetDaysInMonth);
+s32 sceRtcGetDaysInMonth(s32 year, s32 month) {
+    s32 ret;
 
+    if (year <= 0 || month <= 0 || month > 12)
+        return 0x800001FF;
+    if (sceRtcIsLeapYear(year) != 0)
+        ret = g_daysInMonth[1][month - 1];
+    else
+        ret = g_daysInMonth[0][month - 1];
+    return ret;
+}
+
+#if FW_VERSION < 151
+s32 sceRtcCheckValid(const pspTime *date) {
+    s32 days;
+    s32 ret;
+
+    ret = -1;
+    if (date->year == 0)
+        goto end;
+    if (date->year >= 10000)
+        goto end;
+    ret = -2;
+    if (date->month == 0)
+        goto end;
+    if (date->month >= 13)
+        goto end;
+    if (sceRtcIsLeapYear(date->year) != 0)
+        days = g_daysInMonth[1][date->month - 1];
+    else
+        days = g_daysInMonth[0][date->month - 1];
+    ret = -3;
+    if (date->day == 0)
+        goto end;
+    if (days < date->day)
+        goto end;
+    ret = -4;
+    if (date->hour >= 24)
+        goto end;
+    if (date->minutes >= 60)
+        goto end;
+    ret = -5;
+    if (date->seconds >= 60)
+        goto end;
+    ret = (date->microseconds < 1000000) ? 0 : -6;
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/rtc", sceRtcCheckValid);
+#endif
 
 INCLUDE_ASM("nonmatchings/rtc", sceRtcGetDosTime);
 
+#if FW_VERSION < 270
+s32 sceRtcGetWin32FileTime(const pspTime *date, u64 *win32Time) {
+    u64 tick;
+    u32 oldK1 = shiftK1();
+
+    if ((k1IsUserMode() && IS_USER_ADDR(date) == 0) || (k1IsUserMode() && IS_USER_ADDR(win32Time) == 0)) {
+        setK1(oldK1);
+        return 0x80000023;
+    }
+    sceRtcGetTick(date, &tick);
+    if (tick < 0xB36168B6A58000ULL) {
+        if (win32Time != NULL)
+            *win32Time = 0;
+        setK1(oldK1);
+        return 0x800001FE;
+    }
+    if (win32Time != NULL)
+        *win32Time = (tick - 0xB36168B6A58000ULL) * 10;
+    setK1(oldK1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/rtc", sceRtcGetWin32FileTime);
+#endif
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/rtc", sceRtcGetTime64_t);
@@ -492,15 +553,89 @@ INCLUDE_ASM("nonmatchings/rtc", sceRtcGetTime64_t);
 INCLUDE_ASM("nonmatchings/rtc", func_000011E0);
 #endif
 
+#if FW_VERSION < 270
+s32 sceRtcGetTime_t(const pspTime *date, u32 *time) {
+    u64 tick;
+    u32 oldK1 = shiftK1();
+
+    if ((k1IsUserMode() && IS_USER_ADDR(date) == 0) || (k1IsUserMode() && IS_USER_ADDR(time) == 0)) {
+        setK1(oldK1);
+        return 0x80000023;
+    }
+    sceRtcGetTick(date, &tick);
+    if (tick < 0xDCBFFEFF2BC000ULL) {
+        if (time != NULL)
+            *time = 0;
+        setK1(oldK1);
+        return 0x800001FE;
+    }
+    if (tick > 0xE4611EFF2BBFFFULL) {
+        if (time != NULL)
+            *time = 0x7FFFFFFF;
+        setK1(oldK1);
+        return 0x800001FE;
+    }
+    if (time != NULL)
+        *time = (tick - 0xDCBFFEFF2BC000ULL) / 1000000;
+    setK1(oldK1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/rtc", sceRtcGetTime_t);
+#endif
 
 INCLUDE_ASM("nonmatchings/rtc", sceRtcSetTick);
 
 INCLUDE_ASM("nonmatchings/rtc", sceRtcGetTick);
 
-INCLUDE_ASM("nonmatchings/rtc", sceRtcTickAddMonths);
+#if FW_VERSION < 270
+s32 sceRtcTickAddMonths(u64 *destTick, const u64 *srcTick, s32 numMonths) {
+    pspTime date;
+    s32 days;
+    s32 months;
+    u32 oldK1 = shiftK1();
 
+    if ((k1IsUserMode() && IS_USER_ADDR(destTick) == 0) || (k1IsUserMode() && IS_USER_ADDR(srcTick) == 0)) {
+        setK1(oldK1);
+        return 0x80000023;
+    }
+    sceRtcSetTick(&date, srcTick);
+    months = date.year * 12 + date.month + numMonths - 1;
+    date.year = months / 12;
+    date.month = months % 12 + 1;
+    days = sceRtcGetDaysInMonth(date.year, date.month);
+    if (days < date.day)
+        date.day = days;
+    sceRtcGetTick(&date, destTick);
+    setK1(oldK1);
+    return 0;
+}
+#else
+INCLUDE_ASM("nonmatchings/rtc", sceRtcTickAddMonths);
+#endif
+
+#if FW_VERSION < 270
+s32 sceRtcTickAddYears(u64 *destTick, const u64 *srcTick, s32 numYears) {
+    pspTime date;
+    s32 days;
+    u32 oldK1 = shiftK1();
+
+    if ((k1IsUserMode() && IS_USER_ADDR(destTick) == 0) || (k1IsUserMode() && IS_USER_ADDR(srcTick) == 0)) {
+        setK1(oldK1);
+        return 0x80000023;
+    }
+    sceRtcSetTick(&date, srcTick);
+    date.year += numYears;
+    days = sceRtcGetDaysInMonth(date.year, date.month);
+    if (days < date.day)
+        date.day = days;
+    sceRtcGetTick(&date, destTick);
+    setK1(oldK1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/rtc", sceRtcTickAddYears);
+#endif
 
 u32 sceRtcGetTickResolution(void) {
     return 0xF4240U;
@@ -722,7 +857,43 @@ INCLUDE_RODATA("nonmatchings/rtc", D_000045C0_v300);
 #if FW_VERSION >= 300
 INCLUDE_ASM("nonmatchings/rtc", func_00003038);
 #else
-INCLUDE_ASM("nonmatchings/rtc", func_000030C4);
+s32 func_000030C4(const s8 *s) {
+    s32 ret;
+
+    switch ((s[0] << 16) | (s[1] << 8) | s[2]) {
+    case 0x474D54:
+        ret = 0;
+        break;
+    case 0x455354:
+        ret = -300;
+        break;
+    case 0x454454:
+        ret = -240;
+        break;
+    case 0x435354:
+        ret = -360;
+        break;
+    case 0x434454:
+        ret = -300;
+        break;
+    case 0x4D5354:
+        ret = -420;
+        break;
+    case 0x4D4454:
+        ret = -360;
+        break;
+    case 0x505354:
+        ret = -480;
+        break;
+    case 0x504454:
+        ret = -420;
+        break;
+    default:
+        ret = -1;
+        break;
+    }
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/rtc", func_00003188);
 #endif

@@ -1484,7 +1484,16 @@ s32 func_0000684C(s32 fd) {
 INCLUDE_ASM("nonmatchings/mgr_seed", func_00006884);
 
 #if FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/mgr_seed", func_00005194);
+s32 func_00005194(s32 arg0, s32 arg1) {
+    s32 ret;
+
+    ret = func_00006884(arg0, arg1);
+    if (ret < 0)
+        return ret;
+    if (*(s32 *)&g_mgrMsCtrl.info.status & 0x80)
+        return 0x80505008;
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 340
