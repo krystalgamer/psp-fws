@@ -136,7 +136,9 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_0002B320);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_0002B344);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_0002B368);
+s32 func_0002B368(void *arg0) {
+    return func_0002A754(M2C_FIELD(arg0, s32 *, 0x98)) == 1;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -889,7 +891,16 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_000368D4);
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_0002D8B8);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_0002DAB4);
+void func_0002DAB4(void *arg0) {
+    s32 temp_v1;
+
+    temp_v1 = M2C_FIELD(arg0, s32 *, 0x14);
+    if (temp_v1 != -1) {
+        M2C_FIELD(arg0, s32 *, 0x14) = (s32) (temp_v1 + 1);
+        return;
+    }
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

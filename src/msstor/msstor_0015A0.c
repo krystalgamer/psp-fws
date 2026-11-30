@@ -23,7 +23,23 @@ s32 func_000016E4(SceMSstorDev *dev, s32 on) {
     return sceMScmSetHCTransferMode(dev->hc, 1, 1, 2);
 }
 
-INCLUDE_ASM("nonmatchings/msstor_0015A0", func_0000172C);
+s32 func_0000172C(SceMSstorDev *dev, s32 cmd, u32 addr, u16 count) {
+    u8 arg[8];
+    u16 hi;
+    u16 lo;
+
+    hi = addr >> 16;
+    lo = addr;
+    arg[0] = count >> 8;
+    arg[1] = count;
+    arg[2] = hi >> 8;
+    arg[3] = hi;
+    arg[4] = lo >> 8;
+    arg[5] = addr;
+    arg[7] = 0;
+    arg[6] = 0;
+    return func_000077C4(sceMScmTPCExSetCmdHelper(dev->hc, cmd, (s8 *)arg, -1));
+}
 
 s32 func_00001794(SceMSstorDev *dev, u8 *intr) {
     return func_000077C4(sceMScmTPCGetIntHelper(dev->hc, intr, -1));

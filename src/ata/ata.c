@@ -465,7 +465,19 @@ s32 func_0000176C(void) {
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/ata", func_00001218);
+s32 func_00001218(void) {
+    SceAtaCallBack *cb = &D_000046A8;
+    s32 ret = 0;
+    u32 gp;
+    s32 r;
+    if (D_000046A8.func != NULL) {
+        gp = pspSetGp(cb->gp);
+        r = D_000046A8.func();
+        pspSetGp(gp);
+        ret = r;
+    }
+    return ret;
+}
 
 s32 func_00001274(u32 usec) {
     s32 intr;

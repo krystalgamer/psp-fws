@@ -1149,11 +1149,23 @@ s32 func_000026F0(void) {
 }
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_0000275C);
+#endif
 
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002794);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 _sce_pspnet_pmp_malloc_init(u32 arg0) {
+    s32 temp_v0;
+    s32 temp_v0_2;
+
+    temp_v0_2 = sceKernelCreateVpl("SceNetAdhocMatchingMemoryPool", 2, 0U, arg0, NULL);
+    temp_v0 = __builtin_allegrex_min(temp_v0_2, 0);
+    D_00003DB0 = temp_v0_2;
+    return temp_v0;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", _sce_pspnet_pmp_malloc_init);
+
 void func_000027D8(void) {
     if (D_00003DB0 >= 0) {
         sceKernelDeleteVpl((u32) D_00003DB0);

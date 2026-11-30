@@ -2484,13 +2484,15 @@ INCLUDE_ASM("nonmatchings/libhttp", sceHttpCreateRequest);
 int sceHttpCreateRequest(int connection_id, int method, const unsigned char *path, SceULong64 content_length) {
     return func_0000992C(connection_id, method, path, content_length);
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/libhttp", sceHttpCreateRequestWithURL);
+int sceHttpCreateRequestWithURL(int connection_id, int method, const unsigned char *url, SceULong64 content_length) {
+    return func_000091B0(connection_id, method, url, content_length);
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/libhttp", sceHttpCreateRequestWithURL);
+
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpDeleteRequest);
 #endif
 

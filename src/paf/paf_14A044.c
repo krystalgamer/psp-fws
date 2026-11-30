@@ -564,7 +564,20 @@ INCLUDE_RODATA("nonmatchings/paf_14A044", D_00123954);
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/paf_14A044", func_0010A93C);
+void *func_0010A93C(const void *s, s32 c, s32 n) {
+    const u8 *p = s;
+    u8 ch = c;
+    if (p != NULL) {
+        while (n > 0) {
+            if (*p == ch) {
+                return (void *)p;
+            }
+            p++;
+            n--;
+        }
+    }
+    return NULL;
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_memcmp);
@@ -593,7 +606,13 @@ void sce_paf_private_bcopy(s32 arg0, M2C_UNK arg1) {
 
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_bzero);
 
-INCLUDE_ASM("nonmatchings/paf_14A044", func_0014E290);
+void func_0014E290(char **pp, s32 c) {
+    if (c < 256) {
+        *(*pp)++ = c;
+    } else {
+        **pp = 0;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014E2B4);
 
@@ -797,7 +816,22 @@ INCLUDE_ASM("nonmatchings/paf_14A044", func_0014F078);
 
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_strcat);
 
+#if FW_VERSION < 200
+char *sce_paf_private_strchr(const char *s, int c) {
+    c = (char)c;
+    if (s == NULL) {
+        return NULL;
+    }
+    do {
+        if (*s == c) {
+            return (char *)s;
+        }
+    } while (*s++ != '\0');
+    return NULL;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_strchr);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_strcmp);
 
@@ -807,7 +841,20 @@ INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_strcpy);
 
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014F3A8);
 
-INCLUDE_ASM("nonmatchings/paf_14A044", func_0014F444);
+char *func_0014F444(const char *s, char c) {
+    const char *p = s;
+
+    if (s == NULL)
+        return NULL;
+    while (*p++ != '\0')
+        ;
+    p--;
+    do {
+        if (*p == c)
+            return (char *)p;
+    } while (s < p--);
+    return NULL;
+}
 
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_strlen);
 
@@ -827,9 +874,35 @@ INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_strpbrk);
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0010BE38);
 #endif
 
-INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_strrchr);
+char *sce_paf_private_strrchr(const char *s, char c) {
+    const char *p = s;
 
-INCLUDE_ASM("nonmatchings/paf_14A044", func_0014F7AC);
+    if (s == NULL)
+        return NULL;
+    while (*p++ != '\0')
+        ;
+    p--;
+    do {
+        if (*p == c)
+            return (char *)p;
+    } while (s < p--);
+    return NULL;
+}
+
+u32 func_0014F7AC(const char *s, const char *set) {
+    const char *p = s;
+    const char *q;
+
+    for (; *p != '\0'; p++) {
+        for (q = set; *q != '\0'; q++) {
+            if (*q == *p)
+                break;
+        }
+        if (*q == '\0')
+            break;
+    }
+    return p - s;
+}
 
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_strstr);
 
