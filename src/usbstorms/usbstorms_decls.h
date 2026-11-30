@@ -4,9 +4,40 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+/* usbstorms SCSI state (D_00002D20, 0x60 bytes in 1.00-1.03) */
+typedef struct {
+    u32 flags; /* 0x0, bit 0 = medium present */
+    s32 unk4; /* 0x4 */
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    u8 unk18;
+    u8 unk19;
+    u8 pad1A[2];
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
+    s32 unk28;
+    s32 unk2C;
+    s32 unk30;
+    s32 unk34;
+    s32 unk38;
+    s32 unk3C;
+    s32 unk40;
+    s32 unk44;
+    s32 unk48;
+    s32 unk4C;
+    s32 unk50;
+    s32 unk54;
+    u8 sense[4]; /* 0x58: [1] sense key, [2] ASC, [3] ASCQ */
+    s8 unk5C[4];
+} UsbStorMsState;
+typedef char chk_UsbStorMsState[(sizeof(UsbStorMsState) == 0x60) ? 1 : -1];
+
 extern s32 D_00002A14;
 extern s32 D_00002D00;
-extern s32 D_00002D20;
+extern UsbStorMsState D_00002D20;
 extern s32 D_00002DB0;
 extern s32 D_00002DD0;
 extern s32 D_00002E00;
