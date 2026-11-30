@@ -1462,7 +1462,7 @@ struct llinfo_arp {
     struct { struct llinfo_arp *le_next; struct llinfo_arp **le_prev; } la_list; /* 0x00 */
     struct rtentry *la_rt;              /* 0x08 */
     struct mbuf *la_hold;               /* 0x0C */
-    s32 la_asked;                       /* 0x10 */
+    long la_asked;                       /* 0x10 */
 };
 
 extern s32 arp_locked; /* arp_locked */
@@ -2124,6 +2124,20 @@ struct sockaddr_inarp {
     u16 sin_other;
 };
 
+static __inline void arptfree(struct llinfo_arp *la) {
+    struct rtentry *rt = la->la_rt;
+    struct sockaddr_dl *sdl;
+
+    if (rt->rt_refcnt > 0 && (sdl = (struct sockaddr_dl *)rt->rt_gateway) &&
+        sdl->sdl_family == 0x12) {
+        sdl->sdl_alen = 0;
+        la->la_asked = 0;
+        rt->rt_flags &= ~8;
+        return;
+    }
+    rtrequest(2, rt_key(rt), NULL, rt_mask(rt), 0, NULL);
+}
+
 struct inpcb *in_pcblookup_port(struct inpcbtable *table, struct in_addr laddr, u32 lport_arg, s32 lookup_wildcard);
 
 struct inpcb *in_pcblookup_port(struct inpcbtable *table, struct in_addr laddr, u32 lport_arg, s32 lookup_wildcard);
@@ -2304,6 +2318,7 @@ extern s32 D_0002DCE4;
 extern s32 D_0002DD74;
 extern struct tcpcb *D_0002DF54;
 extern struct route D_0002E19C;
+extern s32 D_0002E540;
 extern s32 D_0002E5EC;
 extern s32 D_0002E5F0;
 extern s32 D_0002E5F4; /* lowportmin */
@@ -2332,12 +2347,15 @@ extern s32 D_0002EB8C;
 extern s32 D_0002EB90;
 extern s32 D_0002EB94;
 extern struct sockaddr_inarp D_0002EB98;
+extern u8 D_0002EBA8[4];
+extern u8 D_0002EBAC[4];
 extern char D_0002EBB0[16]; /* inet_ntoa buf */
 extern char D_0002F288[18] __attribute__((aligned(4)));
 extern s32 D_0002F2F8;
 extern s32 D_0002F500;
 extern s32 D_0002F50C;
 extern s32 D_0002F510;
+extern u8 D_0002F514[];
 extern struct route D_0002FF98; /* ipforward_rt */
 extern s32 D_000302E4;
 extern char *addmask_key; /* addmask_key */
@@ -2588,6 +2606,7 @@ s32 func_000106E0(void);
 s32 func_00010700(void);
 void func_000107F8(struct ifnet *ifp);
 s32 func_00010874(struct socket *so, s32 cmd, void *data, struct ifnet *ifp);
+void func_00010A28(void *arg);
 void func_00010B98(void);
 s32 func_00010C08(struct socket *so, s32 cmd, void *data, struct ifnet *ifp);
 s32 func_00010D50(struct socket *so, s32 cmd, void *data, struct ifnet *ifp);
