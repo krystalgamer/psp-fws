@@ -738,7 +738,7 @@ s32 sce_paf_private_ferror(struct Unk_scePaf_0B4C0DB6_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000C04C4);
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 151
 void sce_paf_private_atoi(s32 arg0) {
     sce_paf_private_strtol(arg0, 0, 0xA);
 }
@@ -764,12 +764,24 @@ s32 func_000DBB04(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000F0A08);
-#endif
-
-#if FW_VERSION >= 150
+#if FW_VERSION >= 151
+#if FW_VERSION == 151
+M2C_UNK sce_paf_private_rand(...)
+{
+    D_000E1554 = D_000E1554 * 0x41C64E6D + 12345;
+    return ((u32)D_000E1554 >> 16) & 0x7FFF;
+}
+#else
+#if FW_VERSION == 152
+M2C_UNK sce_paf_private_rand(...)
+{
+    D_000E1554 = D_000E1554 * 0x41C64E6D + 12345;
+    return ((u32)D_000E1554 >> 16) & 0x7FFF;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_rand);
+#endif
+#endif
 
 void sce_paf_private_srand(s32 arg0) {
     D_000E1554 = arg0;
@@ -792,7 +804,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000C08A8);
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_strcat);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 char *sce_paf_private_strchr(const char *s, int c) {
     c = (char)c;
     if (s == NULL) {
@@ -811,7 +823,7 @@ char *sce_paf_private_strchr(const char *s, int c) {
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_strchr);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_strcmp);
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_strcasecmp);
@@ -846,7 +858,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_strncmp);
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_strncasecmp);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_strncpy);
 #endif
 
@@ -854,11 +866,11 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_strncpy);
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_strpbrk);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 151 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000F1388);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 151
 char *sce_paf_private_strrchr(const char *s, char c) {
     const char *p = s;
 
@@ -896,11 +908,11 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_strstr);
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_strtok);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 151 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000F14F8);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_strtok_r);
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_strtol);
@@ -910,11 +922,11 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_strtol);
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_strtoul);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 151 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000F17AC);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000C154C);
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_wcschr);
@@ -926,7 +938,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_wcscmp);
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_wcscasecmp);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_wcscpy);
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000C17BC);
@@ -946,11 +958,11 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000C1AA8);
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_wcsrchr);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000F1E98);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000C1B48);
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000C1C1C);
@@ -994,15 +1006,11 @@ INCLUDE_RODATA("nonmatchings/pafmini_0BB9C0", D_000FA170);
 INCLUDE_RODATA("nonmatchings/pafmini_0BB9C0", D_000F83B0);
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/pafmini_0BB9C0", D_000FA130);
-#endif
-
 #if FW_VERSION == 282
 INCLUDE_RODATA("nonmatchings/pafmini_0BB9C0", D_000DF7DC);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 151
 INCLUDE_RODATA("nonmatchings/pafmini_0BB9C0", D_000DF9C0);
 
 INCLUDE_RODATA("nonmatchings/pafmini_0BB9C0", D_000DF9C4);
@@ -1018,25 +1026,19 @@ INCLUDE_RODATA("nonmatchings/pafmini_0BB9C0", D_000DF9F4);
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000C2AFC);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 151 && FW_VERSION < 250
 INCLUDE_RODATA("nonmatchings/pafmini_0BB9C0", D_0010CD84);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000C3384);
-#endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000F36F8);
-#endif
-
-#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000C33BC);
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000C34F0);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 151 && FW_VERSION < 250
 void func_000F38C4(u32 *arg0) {
     *arg0 = sceIoOpen(&D_0010CD84, 3, 0);
 }
