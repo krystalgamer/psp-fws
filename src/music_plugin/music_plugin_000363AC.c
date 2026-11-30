@@ -1439,9 +1439,13 @@ Class_0005F848::Class_0005F848() {
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_0003EC30);
 
-INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_0003EC98);
+void func_0003EC98(void **arg0, M2C_UNK arg1, M2C_UNK arg2) {
+    M2C_FIELD(*arg0, s32 (**)(void *, s32, s32, s32), 0x28)(arg0, 0x20, arg1, arg2);
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_0003ECC4);
+void func_0003ECC4(void **arg0, M2C_UNK arg1, M2C_UNK arg2) {
+    M2C_FIELD(*arg0, s32 (**)(void *, s32, s32, s32), 0x28)(arg0, 0x120, arg1, arg2);
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", _ZN14Class_0005F800C2Ev);
 
