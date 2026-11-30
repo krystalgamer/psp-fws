@@ -2268,7 +2268,32 @@ void func_00026930(void) {
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", _sce_pspnet_pppoe_init);
+s32 _sce_pspnet_pppoe_init(const char *ethname) {
+    s32 s, s2, ret;
+
+    s = _sce_pspnet_spllock();
+    ret = func_0002B640(ethname);
+    if (ret < 0)
+        goto fail;
+    ret = _sce_pspnet_start_of_pppoe_module_in_netintr(func_00028E80);
+    if (ret < 0)
+        goto undo;
+    ret = func_00009968((s32)func_000299E4);
+    if (ret < 0)
+        goto undo;
+    _sce_pspnet_splunlock(s);
+    return 0;
+
+undo:
+    s2 = _sce_pspnet_spllock();
+    func_00009984();
+    _sce_pspnet_stop_of_pppoe_module_in_netintr();
+    func_00028D50();
+    _sce_pspnet_splunlock(s2);
+fail:
+    _sce_pspnet_splunlock(s);
+    return ret;
+}
 
 s32 _sce_pspnet_pppoe_term(void) {
     s32 temp_s0;

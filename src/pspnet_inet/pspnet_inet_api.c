@@ -1160,7 +1160,26 @@ void func_00009A14(void *arg0, void *arg1, u16 arg2, void *arg3) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_00009A58);
+void func_00009A58(struct ifnet *ifp, struct mbuf *m, s32 type, s32 unused, struct ifqueue **inqp, s32 *isrp, s32 *done) {
+    switch ((u16)type) {
+    case 0x800:
+        *isrp = 2;
+        *inqp = &ipintrq;
+        break;
+    case 0x806:
+        *isrp = 0x1C;
+        *inqp = &D_0002BF8C;
+        break;
+    case 0x8035:
+        arpintr(m);
+        *done = 1;
+        break;
+    default:
+        sceNetMFreem(m);
+        *done = 1;
+        break;
+    }
+}
 
 #if FW_VERSION < 282
 s32 func_00009968(s32 arg0) {
