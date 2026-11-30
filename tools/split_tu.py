@@ -80,6 +80,14 @@ def main():
         cuts.setdefault(owner, []).append((name, cflags))
 
     cfg_text = cfg.read_text()
+    # rodata labels splat migrated into a function's asm, by function (before the split)
+    held_by = {}
+    for s in asm_dir.glob("*/*.s"):
+        for sec in re.split(r"^\s*\.(?:section|pushsection)\s+", s.read_text(), flags=re.M)[1:]:
+            sec = re.split(r"^\s*\.popsection", sec, flags=re.M)[0]
+            if sec.startswith((".rodata", ".late_rodata")):
+                for lab in re.findall(r"^\s*dlabel\s+(\w+)", sec, re.M):
+                    held_by.setdefault(lab, s.stem)
     # Function boundaries found through calls from other segments must survive
     # the split: pin every current function start as a symbol.
     starts_file = ROOT / "config" / ver / f"func_starts.{mod}.txt"
@@ -90,6 +98,11 @@ def main():
     lines_ = sorted({(s["st_value"], s.name) for s in elf.get_section_by_name(".symtab").iter_symbols()
                      if s["st_shndx"] == shndx and s["st_info"]["type"] == "STT_FUNC" and "." not in s.name
                      and s.name not in known})
+    # keep pins of earlier runs (e.g. split_func's hidden entries, which need not be ELF functions)
+    if starts_file.exists():
+        have = {n for _, n in lines_}
+        lines_ = sorted(set(lines_) | {(int(a, 16), n) for n, a in re.findall(
+            r"^(\w+) = 0x([0-9A-Fa-f]+);", starts_file.read_text(), re.M) if n not in have and n not in known})
     starts_file.write_text("// function starts pinned by tools/split_tu.py\n" + "".join(
         f"{n} = 0x{a:08X}; // type:func\n" for a, n in lines_))
     rel = f"config/{ver}/func_starts.{mod}.txt"
@@ -119,9 +132,37 @@ def main():
         starts.sort()
         pieces = []
         bounds = [s[0] for s in starts] + [len(lines)]
-        pieces.append((owner.stem, None, lines[first:bounds[0]]))
+        # a cut inside open #if blocks: close them at the end of the previous piece and reopen them (with the
+        # block's declarations before its first entry) at the start of the new one
+        def open_blocks(upto):
+            stack = []
+            for i in range(first, upto):
+                l = lines[i]
+                if re.match(r"^#\s*if", l):
+                    stack.append(i)
+                elif re.match(r"^#\s*endif", l) and stack:
+                    stack.pop()
+            return stack
+
+        def entry(l):
+            return l.startswith(("INCLUDE_ASM", "INCLUDE_RODATA")) or re.match(r"^\w[\w \*]*\b\w+\(.*\)\s*\{$", l)
+
+        def reopen(stack):
+            out = []
+            for i in stack:
+                j = i + 1
+                while j < len(lines) and not entry(lines[j]) and not re.match(r"^#\s*(if|else|elif|endif)", lines[j]):
+                    j += 1
+                out += lines[i:j]
+            return out
+
+        seg_bounds = [first] + [s[0] for s in starts] + [len(lines)]
+        stacks = [open_blocks(b) for b in seg_bounds]
+        body0 = lines[first:bounds[0]] + ["#endif\n"] * len(stacks[1])
+        pieces.append((owner.stem, None, body0))
         for k, (idx, name, cflags) in enumerate(starts):
-            pieces.append((stem_opt or f"{mod}_{addr[name]:06X}", (name, cflags), lines[idx:bounds[k + 1]]))
+            body = reopen(stacks[k + 1]) + lines[idx:bounds[k + 1]] + ["#endif\n"] * len(stacks[k + 2])
+            pieces.append((stem_opt or f"{mod}_{addr[name]:06X}", (name, cflags), body))
 
         def rodata_start(body, stem):
             lo = None
@@ -132,7 +173,8 @@ def main():
                 if m:
                     s = ROOT / "tmp/asm" / ver / mod / m[1] / f"{m[2]}.s"
                     if s.exists():
-                        for sec in re.split(r"^\s*\.section\s+", s.read_text(), flags=re.M)[1:]:
+                        for sec in re.split(r"^\s*\.(?:section|pushsection)\s+", s.read_text(), flags=re.M)[1:]:
+                            sec = re.split(r"^\s*\.popsection", sec, flags=re.M)[0]
                             if sec.startswith((".rodata", ".late_rodata")):
                                 cands += re.findall(r"^\s*(?:glabel|dlabel|jlabel)\s+(\w+)", sec, re.M)
                 for c in cands:
@@ -204,6 +246,25 @@ def main():
     cfg.write_text(cfg_text)
     if config_only:
         return
+    # rodata that splat migrated into one function's asm but that functions of another piece also use is split
+    # out as a standalone rodata file now: include it where the function that held it is
+    rc, out = run("make", "split", f"VERSION={ver}", f"MODULE={mod}")
+    if rc:
+        sys.exit(out)
+    for c in src_dir.glob("*.c"):
+        text = c.read_text()
+        stem_dir = asm_dir / c.stem
+        if not stem_dir.is_dir() or "INCLUDE_ASM" not in text:
+            continue
+        for s in sorted(stem_dir.glob("*.s")):
+            lab = s.stem
+            if lab not in held_by or f", {lab});" in text:
+                continue
+            fn = held_by[lab]
+            m = re.search(rf'^INCLUDE_ASM\("[^"]+", {re.escape(fn)}\);\n', text, re.M)
+            if m:
+                text = text[:m.start()] + f'INCLUDE_RODATA("nonmatchings/{c.stem}", {lab});\n\n' + text[m.start():]
+        c.write_text(text)
     rc, out = run("tools/regress.sh", "--shared", f"{ver}:{mod}")
     print(out.strip())
     sys.exit(rc)
