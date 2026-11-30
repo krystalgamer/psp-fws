@@ -467,7 +467,11 @@ def run_m2c(mod, name, ctx, target="mips-gcc-c"):
         if out is None:
             r = subprocess.run([sys.executable, str(ROOT / "tools/m2c_allegrex.py")] + argv,
                                capture_output=True, text=True, timeout=120)
-            out = r.stdout if r.returncode == 0 else ""
+            out = r.stdout if r.returncode == 0 or "Decompilation failure in function" in r.stdout else ""
+    # failure notes for data labels m2c took for functions (their own decompilation is checked below)
+    out = re.sub(r"/\*\nDecompilation failure in function (?!" + re.escape(name) + r"\b)\w+:\n.*?\*/\n", "", out or "", flags=re.S)
+    if re.search(r"Decompilation failure in function " + re.escape(name) + r"\b", out):
+        return None
     return out if out and "M2C_ERROR" not in out else None
 
 
@@ -506,7 +510,9 @@ def m2c_inproc(argv, timeout=120):
     try:
         with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(io.StringIO()):
             rc = m2cmain.run(m2cmain.parse_flags(argv))
-        return buf.getvalue() if rc == 0 else ""
+        # rc 1 also when only another "function" of the file failed (a data label: "contains no
+        # instructions"): the function itself may be fine
+        return buf.getvalue() if rc == 0 or "Decompilation failure in function" in buf.getvalue() else ""
     except _M2CTimeout:
         return ""
     except SystemExit as e:
@@ -782,15 +788,23 @@ def try_func(mod, name, header_ctx):
     return None
 
 
+WHY = {}
+
+
+def _why(name, reason):
+    WHY.setdefault(name, reason)
+    return None
+
+
 def _try_func(mod, name, header_ctx, target, seen):
     guessed = guess_callees(mod, name, target)
     header_ctx += "\n".join(guessed.values()) + "\n"
     out = run_m2c(mod, name, header_ctx, target)
     if out in seen:
-        return None
+        return _why(name, 'same draft')
     seen.add(out)
     if not out:
-        return None
+        return _why(name, 'm2c failed')
     out = join_halves(out)
     out = stack_base_local(out, name)
     # cc1 emits its own divide-by-zero check (bnez + break 7)
@@ -811,7 +825,7 @@ def _try_func(mod, name, header_ctx, target, seen):
     bad = r"\b(sp|subroutine_arg\d+|saved_reg_\w+|unksp\w*|k1)\b" if ALLOW_GOTO else \
         r"\b(sp|subroutine_arg\d+|saved_reg_\w+|unksp\w*|goto|k1)\b"
     if body is None or re.search(bad, body):
-        return None
+        return _why(name, 'bad token: ' + (re.search(bad, body)[1] if body else 'no body'))
     new_funcs, new_vars = {}, {}
     for d in decls:
         d = re.sub(r"\s*/\*.*\*/\s*$", "", d).strip()
@@ -822,12 +836,12 @@ def _try_func(mod, name, header_ctx, target, seen):
         elif vm:
             new_vars[vm[1]] = d if d.startswith("extern") else "extern " + d.split(" ", 1)[1]
         else:
-            return None
+            return _why(name, 'odd decl')
     for k, v in guessed.items():
         if re.search(rf"\b{k}\b", body):
             new_funcs[k] = v
     if pure_callee(mod, name, body):
-        return None
+        return _why(name, 'pure callee')
     sig = body.split("{", 1)[0].strip() + ";"
     for k, v in list(new_funcs.items()) + [(name, sig)]:
         if k in mod.store["funcs"] and not same_decl(mod.store["funcs"][k], v):
@@ -835,16 +849,16 @@ def _try_func(mod, name, header_ctx, target, seen):
             # code already calls it under the old one
             if k != name or (re.search(rf"^(?!INCLUDE_ASM).*\b{k}\(", mod.all_text(), re.M)
                              and not void_ok(mod, k, mod.store["funcs"][k], v)):
-                return None
+                return _why(name, 'decl conflict: ' + ('own' if k == name else 'callee'))
             # another firmware version defines it in C with the old prototype
             if mod.shared and mod.defined_elsewhere(name):
-                return None
+                return _why(name, 'defined elsewhere')
             # the prototype line itself may change in the other versions' views (callers ignore the value)
             mod.decl_swaps[mod.store["funcs"][k].strip()] = v.strip()
             header_ctx = header_ctx.replace(mod.store["funcs"][k].strip(), v.strip())
     for k, v in new_vars.items():
         if k in mod.store["vars"] and not same_decl(mod.store["vars"][k], v):
-            return None
+            return _why(name, 'var conflict')
     text = header_ctx + "\n" + "\n".join(new_vars.values()) + "\n" + "\n".join(
         v for k, v in new_funcs.items() if k not in mod.store["funcs"]) + "\n" + body
     target = mod.target_words(name)
@@ -857,6 +871,7 @@ def _try_func(mod, name, header_ctx, target, seen):
         comp, opt = setting.split(" ", 1)
         words, err = compile_words(text, comp, opt)
         if words is None:
+            _why(name, 'compile: ' + (re.search(r"error: ([^:]*?)(?=\n\S|$)", re.sub(r"\n\s+", " ", err or "")) or ["", "?"])[1][:80])
             continue
         if words == target:
             matching.add(setting)
