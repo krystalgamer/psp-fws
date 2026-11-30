@@ -1782,7 +1782,26 @@ INCLUDE_ASM("nonmatchings/power", scePowerBatteryDisableUsbCharging);
 INCLUDE_ASM("nonmatchings/power", scePowerGetBatteryChargingStatus);
 #endif
 
+#if FW_VERSION < 201
+s32 scePowerIsSuspendRequired(void) {
+    s32 ret;
+    u32 oldK1 = shiftK1Noreorder();
+
+    if (sceSysconIsAcSupplied() != 0) {
+        ret = 0;
+    } else {
+        ret = scePowerGetBatteryRemainCapacity();
+        if (ret < 0)
+            ret = 0;
+        else
+            ret = (u32)ret < (u32)g_Battery.forceSuspendCapacity;
+    }
+    setK1(oldK1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/power", scePowerIsSuspendRequired);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
 s32 scePowerGetBatteryRemainCapacity(void) {
