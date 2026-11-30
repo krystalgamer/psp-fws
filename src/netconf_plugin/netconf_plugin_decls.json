@@ -13,6 +13,8 @@
   "_ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_": "M2C_UNK _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(M2C_UNK *, s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);",
   "_ZN3paf4View4FindEPKc": "M2C_UNK _ZN3paf4View4FindEPKc(M2C_UNK *);",
   "_ZN3vsh12BusyIcon_IncEv": "#if FW_VERSION == 100\nM2C_UNK _ZN3vsh12BusyIcon_IncEv();\n#endif",
+  "_ZN3vsh13Infobar_CloseEv": "#if FW_VERSION == 100\ns32 _ZN3vsh13Infobar_CloseEv();\n#endif",
+  "_ZN3vsh16Infobar_IsOpenedEv": "#if FW_VERSION == 100\ns32 _ZN3vsh16Infobar_IsOpenedEv();\n#endif",
   "func_00000000": "M2C_UNK func_00000000();",
   "func_0000015C": "s32 func_0000015C(void);",
   "func_0000015C_v201": "void func_0000015C_v201(s32 arg0);",

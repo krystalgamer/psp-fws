@@ -4442,7 +4442,17 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00005A9C);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000302C);
+s32 func_0000302C(s32 arg0) {
+    s32 var_v0;
+
+    var_v0 = _ZN3vsh16Infobar_IsOpenedEv();
+    if (var_v0 == 0) {
+
+    } else {
+        var_v0 = _ZN3vsh13Infobar_CloseEv();
+    }
+    return var_v0;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
