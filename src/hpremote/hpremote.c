@@ -4,6 +4,7 @@
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
+#include "k1.h"
 #include "hpremote_decls.h"
 
 #if FW_VERSION >= 350
@@ -210,7 +211,25 @@ INCLUDE_ASM("nonmatchings/hpremote", sceHprmRegisterCallback);
 INCLUDE_ASM("nonmatchings/hpremote", sceHprm_driver_FD7DE6CD);
 
 INCLUDE_ASM("nonmatchings/hpremote", sceHprmUpdateCableType);
-#else
+#endif
+
+#if FW_VERSION < 201
+s32 sceHprmUnregitserCallback(s32 id) {
+    u32 oldK1;
+
+    oldK1 = shiftK1();
+    if (id < 0)
+        return 0x80000102;
+    if (k1IsUserMode() && id >= 16)
+        return 0x80000023;
+    if (D_00002080.cbIds[id] >= 0)
+        D_00002080.cbIds[id] = -1;
+    setK1(oldK1);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/hpremote", sceHprmUnregitserCallback);
 #endif
 
@@ -251,7 +270,25 @@ s32 sceHprmSetIdleCancelKey(s32 arg0) {
 }
 #endif
 
+#if FW_VERSION < 271
+s32 sceHprmPeekCurrentKey(u32 *key) {
+    u32 oldK1;
+
+    oldK1 = shiftK1Noreorder();
+    if (k1IsUserMode() && (s32)key < 0) {
+        setK1(oldK1);
+        return 0x80000023;
+    }
+    if (k1IsUserMode())
+        *key = D_00002124 & 0xBD;
+    else
+        *key = D_00002124;
+    setK1(oldK1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/hpremote", sceHprmPeekCurrentKey);
+#endif
 
 INCLUDE_ASM("nonmatchings/hpremote", sceHprmPeekLatch);
 
