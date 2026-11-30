@@ -5,6 +5,9 @@
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "libatrac3plus_decls.h"
+#if FW_VERSION == 150
+#include "libatrac3plus_tony.h"
+#endif
 #if FW_VERSION == 103
 #include "libatrac3plus_tony.h"
 #endif
@@ -1365,7 +1368,18 @@ int func_00002014(AtracInfo *info)
 	return ret;
 }
 #else
+#if FW_VERSION == 150
+int func_00002014(AtracInfo *info)
+{
+	int ret = 0;
+
+	if (info->unk1C != 0 && (info->loopNum != 0 || info->unk1C >= info->unkC))
+		ret = 1;
+	return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002014);
+#endif
 #endif
 #endif
 #endif
@@ -1395,6 +1409,18 @@ unsigned int func_00002044(AtracInfo *info, unsigned int pos)
 }
 #else
 #if FW_VERSION == 103
+unsigned int func_00002044(AtracInfo *info, unsigned int pos)
+{
+	int n = frameSamples(info);
+	int skip = frameSkip(info);
+	unsigned int off = (pos / n - 1) * info->sampleSize;
+
+	if (pos % n < skip && off != 0)
+		off -= info->sampleSize;
+	return off + info->unk2C;
+}
+#else
+#if FW_VERSION == 150
 unsigned int func_00002044(AtracInfo *info, unsigned int pos)
 {
 	int n = frameSamples(info);
@@ -1410,6 +1436,7 @@ INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002044);
 #endif
 #endif
 #endif
+#endif
 
 #if FW_VERSION == 100
 int func_000020B4(AtracInfo *info, unsigned int pos)
@@ -1428,6 +1455,14 @@ int func_000020B4(AtracInfo *info, unsigned int pos)
 }
 #else
 #if FW_VERSION == 103
+int func_000020B4(AtracInfo *info, unsigned int pos)
+{
+	unsigned int off = ((pos / frameSamples(info)) + 1) * info->sampleSize - 1;
+
+	return off + info->unk2C;
+}
+#else
+#if FW_VERSION == 150
 int func_000020B4(AtracInfo *info, unsigned int pos)
 {
 	unsigned int off = ((pos / frameSamples(info)) + 1) * info->sampleSize - 1;
@@ -1439,6 +1474,7 @@ INCLUDE_ASM("nonmatchings/libatrac3plus", func_000020B4);
 #endif
 #endif
 #endif
+#endif
 
 #if FW_VERSION == 100
 int func_000020FC(AtracInfo *info, unsigned int pos)
@@ -1465,6 +1501,18 @@ int func_000020FC(AtracInfo *info, unsigned int pos)
 }
 #else
 #if FW_VERSION == 103
+int func_000020FC(AtracInfo *info, unsigned int pos)
+{
+	int n = frameSamples(info);
+	int ret = 1;
+	int skip = frameSkip(info);
+
+	if (pos % n < skip)
+		ret = 2;
+	return ret;
+}
+#else
+#if FW_VERSION == 150
 int func_000020FC(AtracInfo *info, unsigned int pos)
 {
 	int n = frameSamples(info);
@@ -1477,6 +1525,7 @@ int func_000020FC(AtracInfo *info, unsigned int pos)
 }
 #else
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_000020FC);
+#endif
 #endif
 #endif
 #endif
@@ -1916,7 +1965,20 @@ unsigned int func_00002348(AtracInfo *info)
 	return ret;
 }
 #else
+#if FW_VERSION == 150
+unsigned int func_00002348(AtracInfo *info)
+{
+	unsigned int ret = 0;
+	int n = frameSamples(info);
+	unsigned int end = ((info->unkC + n) & -n) - 1;
+
+	if (info->unk14 < end)
+		ret = end - info->unk14;
+	return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002348);
+#endif
 #endif
 #endif
 #endif
@@ -2138,7 +2200,27 @@ int func_00002D84(AtracInfo *info)
 	return ret;
 }
 #else
+#if FW_VERSION == 150
+int func_00002D84(AtracInfo *info)
+{
+	int ret = func_00002E3C(info);
+
+	if (info->loopNum >= 0) {
+		unsigned int end = func_000020B4(info, info->unk1C);
+		unsigned int pos = info->unk28 + info->unk3C;
+
+		if (pos >= end + 1) {
+			unsigned int n = pos - end - 1;
+			unsigned int s = func_00002044(info, info->unk18);
+			if ((int)(n / (end - s + 1)) >= info->loopNum)
+				ret = -3;
+		}
+	}
+	return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002D84);
+#endif
 #endif
 #endif
 #endif
@@ -2216,7 +2298,18 @@ unsigned int func_00002FBC(unsigned int a, unsigned int b, unsigned int c, unsig
 	return r;
 }
 #else
+#if FW_VERSION == 150
+unsigned int func_00002FBC(unsigned int a, unsigned int b, unsigned int c, unsigned int d)
+{
+	unsigned int r = 0;
+
+	if ((b + c < a) & (c < d))
+		r = b + c;
+	return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002FBC);
+#endif
 #endif
 #endif
 #endif
