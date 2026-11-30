@@ -2796,7 +2796,15 @@ s32 func_00024FB8(void) {
 s32 func_00024FC0(void) {
     return 0;
 }
+#endif
 
+#if FW_VERSION < 201
+void func_00024FC8(void **arg0, s32 arg1) {
+    M2C_FIELD(*arg0, s32 (**)(void *, s32, s32), 0x20)(arg0, arg1, 1);
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00024FC8);
 #endif
 
@@ -2871,11 +2879,29 @@ s32 func_00025078(void) {
 s32 func_00025080(void) {
     return 1;
 }
+#endif
 
+#if FW_VERSION < 201
+void func_00025088(void **arg0) {
+    M2C_FIELD(*arg0, s32 (**)(void *, s32), 0x40)(arg0, 1);
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00025088);
+#endif
 
+#if FW_VERSION < 201
+void func_000250AC(void **arg0, s32 arg1, s32 arg2, M2C_UNK arg3) {
+    M2C_FIELD(*arg0, s32 (**)(void *, s32, s32), 0x40)(arg0, 1, arg3);
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000250AC);
+#endif
 
+#if FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000250D4);
 #endif
 
@@ -6796,7 +6822,15 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00031FFC);
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0003203C);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00032078);
+#endif
 
+#if FW_VERSION < 260
+void func_000320B8(void **arg0, s32 arg1, s32 arg2) {
+    M2C_FIELD(*arg0, s32 (**)(void *, s32, s32), 0xC)(arg0, arg1, arg2 & 0xFF);
+}
+#endif
+
+#if FW_VERSION == 260
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000320B8);
 #endif
 
@@ -6830,7 +6864,13 @@ void func_00032124(void **arg0) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00032124);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION < 260
+void func_00032148(void **arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_FIELD(*arg0, s32 (**)(void *, s32, s32, s32), 0x1C)(arg0, arg1, arg2, arg3 & 0xFF);
+}
+#endif
+
+#if FW_VERSION == 260
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00032148);
 #endif
 
