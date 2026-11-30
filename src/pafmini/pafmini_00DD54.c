@@ -1642,6 +1642,10 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", _Z13PSJS_ExecFuncRK11PSJSContextRK9PS
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", _Z21PSJS_InternalExecFuncRK11PSJSContextRK9PSJSValueRS2_iPS2_S6_);
 #endif
 
+#if FW_VERSION >= 151 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001EE9C);
+#endif
+
 #if FW_VERSION < 151
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001F1E0);
 #endif
@@ -3754,11 +3758,15 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000334B8);
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", PAF_Resource_GetFileType);
 
+INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000ECB8);
+
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", PAF_Resource_GetScript);
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000330FC);
+
+INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00033130);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00033164);
 #endif
@@ -3808,6 +3816,8 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", PAF_Resource_SetLocale);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", PAF_Resource_GetFileType);
 
+INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000EEB8);
+
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", PAF_Resource_GetScript);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000EF70);
@@ -3827,7 +3837,9 @@ void func_0000F2D0(s32 arg0, s32 arg1, s32 arg2) {
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000F2F4);
 
-#if FW_VERSION < 151
+#if FW_VERSION >= 151
+INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0003361C);
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00033B6C);
 #endif
 
@@ -3867,6 +3879,12 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000F918);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", PAF_Resource_ResolveRefString);
 
+#if FW_VERSION >= 151 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00033D30);
+
+INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00033E24);
+#endif
+
 #if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00035074);
 
@@ -3893,6 +3911,10 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00034888);
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0003495C);
 #endif
 
+#if FW_VERSION >= 151 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000340DC);
+#endif
+
 #if FW_VERSION < 151
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00034AA4);
 #endif
@@ -3901,6 +3923,8 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00034AA4);
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000FD40);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000FDD4);
+
+INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000FE9C);
 #endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000FF30);
@@ -4019,6 +4043,10 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001137C);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00011418);
 
+#if FW_VERSION >= 151
+INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000351FC);
+#endif
+
 #if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00036AD8);
 #endif
@@ -4029,6 +4057,10 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00035D7C);
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00035E38);
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00035488);
 #endif
 
 #if FW_VERSION == 150
@@ -4053,6 +4085,8 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00036144);
 
 #if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00011668);
+
+INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00011838);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000118D4);
 #endif

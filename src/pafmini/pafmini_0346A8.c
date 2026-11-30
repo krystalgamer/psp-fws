@@ -312,6 +312,8 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00033870);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00033BCC);
 
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00033EAC);
+
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00033FC0);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", sceFontOpenUserFile);
@@ -2604,6 +2606,10 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000493D4);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00049444);
 
+#if FW_VERSION >= 151 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00060518);
+#endif
+
 #if FW_VERSION < 151
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00060560);
 #endif
@@ -4604,6 +4610,10 @@ INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000F2A14);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf7PhClock9SetFormatEii);
 #endif
 
+#if FW_VERSION >= 151 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00070328);
+#endif
+
 #if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00071FA8);
 #endif
@@ -4709,6 +4719,18 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00072318);
 
 #if FW_VERSION >= 151 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000706DC);
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000707B4);
+
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00070818);
+
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00070820);
+
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00070828);
+
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00070868);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282

@@ -1185,6 +1185,10 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009EF90);
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009F2E4);
 #endif
 
+#if FW_VERSION >= 151 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A15E8);
+#endif
+
 #if FW_VERSION < 151
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009F5BC);
 
@@ -2447,6 +2451,10 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008E13C);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", _ZN3paf7SurfaceC1Eii9ImageMode10ImageOrderbiPvi);
 
+#if FW_VERSION >= 151 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/pafmini_078748", func_000AAE84);
+#endif
+
 #if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000ACB6C);
 #endif
@@ -2639,6 +2647,10 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008F8DC);
 #endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008F974);
+
+#if FW_VERSION >= 151 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/pafmini_078748", func_000AC53C);
+#endif
 
 #if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000AE210);
@@ -2907,6 +2919,10 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000ABAC4);
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00090714);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000907CC);
+
+#if FW_VERSION >= 151
+INCLUDE_ASM("nonmatchings/pafmini_078748", func_000AE39C);
+#endif
 
 #if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000B007C);

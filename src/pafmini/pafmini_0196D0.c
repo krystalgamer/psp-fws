@@ -548,15 +548,21 @@ INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000CEBA4);
 
 #if FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000FF7B0);
-#if FW_VERSION == 100 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
+#endif
+
+#if FW_VERSION < 201
 __asm__(".globl _ZTV14Class_000FF7B0\n_ZTV14Class_000FF7B0 = D_000FF7B0 - 8\n");
 #endif
 
+#if FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000FF7CC);
-#if FW_VERSION == 100 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
+#endif
+
+#if FW_VERSION < 201
 __asm__(".globl _ZTV14Class_000FF7CC\n_ZTV14Class_000FF7CC = D_000FF7CC - 8\n");
 #endif
 
+#if FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000FF7E8);
 #endif
 
@@ -608,7 +614,6 @@ Class_000FF7CC::Class_000FF7CC(s32 arg1, s32 arg2) {
     this->unkC = 0;
 }
 
-
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003D0D4);
 
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003D130);
@@ -630,7 +635,6 @@ Class_000FF7B0::Class_000FF7B0(s32 arg1, s32 arg2) {
     this->unk8 = arg2;
     this->unkC = 0;
 }
-
 
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003D304);
 
@@ -723,6 +727,10 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001C1F4);
 
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003D82C);
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003CC38);
 #endif
 
 #if FW_VERSION < 151
@@ -992,7 +1000,8 @@ void func_0001E09C(void) {
 #endif
 
 INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000D1FB0);
-#if FW_VERSION == 100 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
+
+#if FW_VERSION < 201
 __asm__(".globl _ZTV14Class_000D1FB0\n_ZTV14Class_000D1FB0 = D_000D1FB0 - 8\n");
 #endif
 
@@ -1210,6 +1219,8 @@ void png_set_sig_bytes(struct Unk_scePaf_1A1F232F_0 *arg0, s32 arg1) {
 
 #if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001F334);
+
+INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003EC10);
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 282
@@ -1218,6 +1229,10 @@ INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000EB4A4);
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001F334);
+#endif
+
+#if FW_VERSION == 151
+INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003EC10);
 #endif
 
 #if FW_VERSION == 150

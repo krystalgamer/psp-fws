@@ -601,6 +601,22 @@ INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E1948);
 
 INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E1958);
 
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E1968);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E1978);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E1988);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E1998);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E19A8);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E19B8);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E19C8);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E19D8);
+
 INCLUDE_ASM("nonmatchings/pafmini_150_libgu", sceGuDisable);
 
 INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E1AB0);

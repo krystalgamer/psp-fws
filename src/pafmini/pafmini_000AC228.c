@@ -70,8 +70,14 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AC4CC);
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", sceCccDecodeSJIS);
+
+INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00090D00);
 #else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AC5B0);
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AEE44);
 #endif
 
 #if FW_VERSION < 151
