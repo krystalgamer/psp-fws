@@ -1016,6 +1016,10 @@ void sbinsertoob(struct sockbuf *sb, struct mbuf *m0) {
 
 INCLUDE_ASM("nonmatchings/pspnet_inet", sbappendaddr);
 
+#if FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pspnet_inet", func_00004F38);
+#endif
+
 INCLUDE_ASM("nonmatchings/pspnet_inet", sbcompress);
 
 void sbflush(struct sockbuf *sb) {
