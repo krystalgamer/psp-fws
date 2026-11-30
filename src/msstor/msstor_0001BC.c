@@ -153,7 +153,35 @@ s32 func_000008F0(SceMSstorDev *dev, u32 block, s32 page, s32 cmdParam, u8 *extr
     return func_00000978(dev, 0x11, n, buf);
 }
 
+#if FW_VERSION < 201
+s32 func_00000978(SceMSstorDev *dev, s32 addr, s32 size, u8 *buf) {
+    u8 busy;
+    s32 saved = 0;
+    s32 ret;
+
+    if ((u32)(size - 1) >= 0x100)
+        return -1;
+    ret = func_000018D8(dev, 2, 1, addr, size);
+    if (ret != 0)
+        return ret;
+    if (!(dev->mediaType2 & 0x40)) {
+        ret = func_0000181C(dev, 1, &busy);
+        if (ret != 0)
+            return ret;
+        busy &= 2;
+        if (busy)
+            saved = sceMScmHCSetBusyCount(dev->hc, 0);
+    }
+    ret = func_00001B88(dev, size, buf);
+    if (ret != 0)
+        return ret;
+    if (!(dev->mediaType2 & 0x40) && busy)
+        sceMScmHCSetBusyCount(dev->hc, (u16)saved);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msstor_0001BC", func_00000978);
+#endif
 
 INCLUDE_ASM("nonmatchings/msstor_0001BC", func_00000A84);
 
@@ -261,7 +289,46 @@ s32 func_000010B0(SceMSstorDev *dev) {
     return -1;
 }
 
+#if FW_VERSION < 201
+s32 func_00001160(SceMSstorDev *dev, s32 lba, s32 count) {
+    u8 sys;
+    u8 intr;
+    u8 st;
+    u8 buf[0x20];
+    s32 timeout;
+    s32 ret;
+
+    if (count <= 0)
+        return -1;
+    sys = 0;
+    ret = func_00000978(dev, 0x17, 1, &sys);
+    if (ret != 0)
+        return ret;
+    ret = func_0000083C(dev, 2, 1, &st);
+    timeout = 1000;
+    if (ret != 0)
+        return ret;
+    if (st & 2)
+        timeout = 1500;
+    ret = func_0000172C(dev, 0x26, lba, (u16)count);
+    if (ret != 0)
+        return ret;
+    ret = func_00000784(dev, timeout, &intr);
+    if (ret != 0)
+        return ret;
+    while (intr & 0x20) {
+        ret = func_00001534(dev, 0x20, buf);
+        if (ret != 0)
+            return ret;
+        ret = func_00000784(dev, 1000, &intr);
+        if (ret != 0)
+            return ret;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msstor_0001BC", func_00001160);
+#endif
 
 INCLUDE_ASM("nonmatchings/msstor_0001BC", func_00001288);
 
