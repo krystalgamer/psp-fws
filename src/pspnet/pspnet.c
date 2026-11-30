@@ -1628,7 +1628,7 @@ void _sce_pspnet_callout_reset_usec(struct callout *c, u32 usec, void (*func)(vo
 INCLUDE_ASM("nonmatchings/pspnet", _sce_pspnet_callout_reset_usec);
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 271
+#if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/pspnet", _sce_pspnet_callout_stop);
 #else
 void _sce_pspnet_callout_stop(struct callout *c) {
