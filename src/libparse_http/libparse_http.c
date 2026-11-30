@@ -91,7 +91,7 @@ M2C_UNK *func_00000704(void) {
 }
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 char *func_00000710(char *dest, const char *src)
 {
 	char *s1 = dest;
@@ -118,6 +118,12 @@ INCLUDE_ASM("nonmatchings/libparse_http", func_00000710);
 
 INCLUDE_ASM("nonmatchings/libparse_http", func_000007B0);
 
+#if FW_VERSION < 151
+INCLUDE_ASM("nonmatchings/libparse_http", func_00000788);
+
+INCLUDE_ASM("nonmatchings/libparse_http", func_00000830);
+#endif
+
 char *func_0000090C(const char *s, char c) {
     const char *p = s;
 
@@ -143,7 +149,7 @@ s32 func_00000954(const char *s) {
     return n;
 }
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 char *func_00000988(char *dest, const char *src, int nn)
 {
 	char *s1 = dest;
@@ -169,6 +175,12 @@ INCLUDE_ASM("nonmatchings/libparse_http", func_00000988);
 #endif
 
 INCLUDE_ASM("nonmatchings/libparse_http", func_000009F0);
+
+#if FW_VERSION < 151
+INCLUDE_ASM("nonmatchings/libparse_http", func_000009DC);
+
+INCLUDE_ASM("nonmatchings/libparse_http", func_00000AA0);
+#endif
 
 char *func_00000BD0(const char *s, char c) {
     if (s == NULL)
