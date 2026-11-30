@@ -5,15 +5,38 @@
 #include "m2c_macros.h"
 
 struct D_00002080_s {
-    u8 pad0[0x120];
-    volatile s32 unk120;
-    u8 pad124[0xA0];
-    volatile s32 unk1C4;
-    volatile s32 unk1C8;
-    volatile s32 unk1CC;
-    volatile s32 unk1D0;
-    volatile s32 unk1D4;
-    volatile s32 unk1D8;
+    union {
+        struct {
+            u8 pad0[0x120];
+            volatile s32 unk120;
+            u8 pad124[0xA0];
+            volatile s32 unk1C4;
+            volatile s32 unk1C8;
+            volatile s32 unk1CC;
+            volatile s32 unk1D0;
+            volatile s32 unk1D4;
+            volatile s32 unk1D8;
+        };
+        /* 1.00-1.03 layout */
+        struct {
+            u8 padv0[0x118];
+            s32 evf;            /* 0x118 */
+            s32 thread;         /* 0x11C */
+            u8 pad120[4];
+            SceUID cbIds[32];   /* 0x124 */
+            u8 pad1A4[2];
+            s8 unk1A6;
+            s8 unk1A7;
+            u8 pad1A8[4];
+            s32 model[3];       /* 0x1AC */
+            u8 pad1B8[0x28];
+            u8 connectPending;  /* 0x1E0 */
+            s8 connect[3];      /* 0x1E1 */
+            void *connectFunc;  /* 0x1E4 */
+            u32 connectGp;      /* 0x1E8 */
+            void *connectArg;   /* 0x1EC */
+        };
+    };
 };
 
 static inline u32 pspGetGp(void) {
