@@ -86,9 +86,19 @@ void ***func_000132BC(void ***arg0, struct Unk_func_000132BC_1 *arg1, void **arg
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00013324);
+void func_00013324(void *arg0) {
+    func_00018BAC();
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00022738;
+    M2C_FIELD(arg0, s32 *, 0x30) = -1;
+    M2C_FIELD(arg0, s8 *, 0x34) = 0;
+}
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00013360);
+void func_00013360(void *arg0) {
+    func_00018BAC();
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00022738;
+    M2C_FIELD(arg0, s32 *, 0x30) = -1;
+    M2C_FIELD(arg0, s8 *, 0x34) = 0;
+}
 
 Class_00022B58::~Class_00022B58() {
     func_00013604((s32) ((u8 *) this + 0x20));
