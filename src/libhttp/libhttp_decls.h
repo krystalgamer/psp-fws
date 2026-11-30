@@ -364,6 +364,54 @@ typedef struct {
     u8 reserved[0x2C - 0x22];
 } SceUriElement100;
 
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
+#define LIBSYM_memcmp __asm__("memcmp")
+#else
+#define LIBSYM_memcmp
+#endif
+
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
+#define LIBSYM_memcpy __asm__("memcpy")
+#else
+#define LIBSYM_memcpy
+#endif
+
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
+#define LIBSYM_memset __asm__("memset")
+#else
+#define LIBSYM_memset
+#endif
+
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
+#define LIBSYM_strchr __asm__("strchr")
+#else
+#define LIBSYM_strchr
+#endif
+
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
+#define LIBSYM_strcmp __asm__("strcmp")
+#else
+#define LIBSYM_strcmp
+#endif
+
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
+#define LIBSYM_strcpy __asm__("strcpy")
+#else
+#define LIBSYM_strcpy
+#endif
+
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
+#define LIBSYM_strlen __asm__("strlen")
+#else
+#define LIBSYM_strlen
+#endif
+
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
+#define LIBSYM_strncpy __asm__("strncpy")
+#else
+#define LIBSYM_strncpy
+#endif
+
 /* 1.00-1.03 template (sceHttpCreateTemplate); offsets from the 1.00 asm.
  * Embedded in SceHttpConn (+0xA4) and SceHttpReq (+0x84/+0x88). */
 typedef struct SceHttpTmpl {
@@ -762,15 +810,16 @@ int func_0000BAD4(int c);
 void func_0000BAF8(void *arg0);
 int func_0000BB00(int c);
 s32 *func_0000BB14(void);
-int func_0000BB58(const void *s1, const void *s2, int n);
-u8 *func_0000BB98(u8 *dst, u8 *src, s32 n);
-void *func_0000BBCC(void *s, int c, int n);
+int func_0000BB58(const void *s1, const void *s2, int n) LIBSYM_memcmp;
+u8 *func_0000BB98(u8 *dst, u8 *src, s32 n) LIBSYM_memcpy;
+void *func_0000BBCC(void *s, int c, int n) LIBSYM_memset;
 char *func_0000BBF8(char *dst, const char *src);
-s32 func_0000BC98(const char *s1, const char *s2);
+s32 func_0000BC98(const char *s1, const char *s2) LIBSYM_strcmp;
 char *func_0000BDF0(const char *s, int c);
-int func_0000BE38(const char *s);
-char *func_0000C0AC(const char *s, int c);
-char *func_0000C0DC(char *dst, const char *src);
+int func_0000BE38(const char *s) LIBSYM_strlen;
+char *func_0000C030(char *dst, const char *src, s32 n) LIBSYM_strncpy;
+char *func_0000C0AC(const char *s, int c) LIBSYM_strchr;
+char *func_0000C0DC(char *dst, const char *src) LIBSYM_strcpy;
 s32 func_0000C114(s32, s32, s32);
 void func_0000C1F0(_SceHttpReqHeaderList *list);
 int func_0000C2F0(int c);
