@@ -544,7 +544,17 @@ s32 sceDmacplusSc2MeInit(void) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusSc2MeEnd);
+s32 sceDmacplusSc2MeEnd(void) {
+    s32 intr;
+
+    intr = sceKernelCpuSuspendIntr();
+    *(volatile u32 *)0xBC800190 = 0;
+    sceKernelReleaseSubIntrHandler(0x15, 5);
+    sceKernelReleaseSubIntrHandler(0x15, 4);
+    sceKernelDeleteEventFlag(D_0000400C);
+    sceKernelCpuResumeIntrWithSync(intr);
+    return 0;
+}
 
 #if FW_VERSION >= 102 && FW_VERSION < 152
 s32 sceDmacplusSc2MeQuerySuspend(void) {
@@ -601,7 +611,11 @@ INCLUDE_ASM("nonmatchings/dmacplus", func_00001C40);
 #endif
 
 #if FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/dmacplus", func_00001C50);
+s32 func_00001C50(void) {
+    sceKernelSetEventFlag(M2C_FIELD(&D_0000400C, s32 *, 0), 1U);
+    M2C_FIELD(&D_0000400C, s32 *, 4) = 0;
+    return -1;
+}
 #endif
 
 #if FW_VERSION >= 282
@@ -723,7 +737,13 @@ INCLUDE_ASM("nonmatchings/dmacplus", func_000020CC);
 #endif
 
 #if FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/dmacplus", func_00002148);
+s32 func_00002148(void) {
+    sceKernelSetEventFlag(M2C_FIELD(&D_00004020, s32 *, 0), 1U);
+    func_00001A70(0);
+    func_00001334(0);
+    M2C_FIELD(&D_00004020, s32 *, 4) = 0;
+    return -1;
+}
 #endif
 
 #if FW_VERSION >= 282
@@ -734,11 +754,34 @@ INCLUDE_ASM("nonmatchings/dmacplus", func_000020DC);
 
 INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusSc128Suspend);
 
-INCLUDE_ASM("nonmatchings/dmacplus", func_00002198);
-
-#if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/dmacplus", func_00002250);
+#if FW_VERSION < 260
+s32 func_00002198(void) {
+    D_00004034.unk8 = 0;
+    sceKernelSetEventFlag(D_00004034.unk4, 1);
+    sceKernelSignalSema(D_00004034.unk0, 1);
+    return -1;
+}
 #else
+INCLUDE_ASM("nonmatchings/dmacplus", func_00002198);
+#endif
+
+#if FW_VERSION < 260
+s32 func_00002250(void) {
+    D_00004034.unk8 = 0;
+    D_00004034.unkC = *(volatile u32 *)0xBC8001C0;
+    D_00004034.unk10 = *(volatile u32 *)0xBC8001C4;
+    D_00004034.unk14 = *(volatile u32 *)0xBC8001C8;
+    D_00004034.unk18 = *(volatile u32 *)0xBC8001CC;
+    sceKernelSetEventFlag(D_00004034.unk4, 2);
+    return -1;
+}
+#endif
+
+#if FW_VERSION >= 260 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/dmacplus", func_00002250);
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/dmacplus", func_000021EC);
 #endif
 
@@ -784,7 +827,18 @@ s32 sceDmacplusSc128Init(void) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusSc128End);
+s32 sceDmacplusSc128End(void) {
+    s32 intr;
+
+    intr = sceKernelCpuSuspendIntr();
+    *(volatile u32 *)0xBC8001D0 = 0;
+    sceKernelReleaseSubIntrHandler(0x15, 8);
+    sceKernelReleaseSubIntrHandler(0x15, 9);
+    sceKernelDeleteSema(D_00004034.unk0);
+    sceKernelDeleteEventFlag(D_00004034.unk4);
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
 
 s32 sceDmacplusSc128QuerySuspend(void) {
     return 0;

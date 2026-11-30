@@ -5,8 +5,13 @@
 #include "m2c_macros.h"
 
 struct D_00004034_s {
-    volatile s32 unk0;
-    volatile s32 unk4;
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    u32 unkC;
+    u32 unk10;
+    u32 unk14;
+    u32 unk18;
 };
 
 struct D_0000404C_s {
@@ -32,6 +37,7 @@ extern s32 D_00003FAC;
 extern s32 D_00003FC0;
 extern s32 D_00003FD4;
 extern s32 D_00003FEC;
+extern s32 D_00004008;
 extern M2C_UNK D_0000400C;
 extern struct D_0000404C_s D_0000400C_v260;
 extern u16 D_0000400E;
@@ -39,15 +45,8 @@ extern M2C_UNK D_00004020;
 extern struct D_00004034_s D_00004034;
 extern struct D_0000404C_s D_0000404C;
 extern u16 D_0000404E;
-extern s32 func_00000288;
-extern s32 func_00001BCC;
-extern s32 func_00001C50;
-extern s32 func_000020C4;
-extern s32 func_00002148;
-extern s32 func_00002198;
-extern M2C_UNK func_000021EC;
-extern s32 func_00002250;
 
+s32 func_00000288();
 s32 func_00000694(s32 arg0, s32 arg1);
 s32 func_000006B4(s32 arg0, s32 arg1);
 s32 func_00000D18(void);
@@ -57,6 +56,13 @@ s32 func_0000177C(void);
 s32 func_00001798(void);
 s32 func_00001A64(void);
 s32 func_00001A70(s32 arg0);
+s32 func_00001BCC();
+s32 func_00001C50();
+s32 func_000020C4();
+s32 func_00002148();
+s32 func_00002198();
+s32 func_000021EC();
+s32 func_00002250();
 s32 func_00002528(SceUID fd, const void *data, SceSize size, s32 async);
 s32 module_reboot_before(void);
 s32 module_start(void);
