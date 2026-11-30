@@ -118,6 +118,10 @@ INCLUDE_ASM("nonmatchings/paf_01C19C", _Z31PSJS_BuildValue_TemporaryObjectRK11PS
 
 INCLUDE_ASM("nonmatchings/paf_01C19C", _Z33PSJS_RecycleValue_TemporaryObjectRK11PSJSContextR9PSJSValue);
 
+#if FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_01C19C", func_0001BD8C);
+#endif
+
 M2C_UNK *func_0001C91C(void) {
     return &D_0016FE80;
 }
