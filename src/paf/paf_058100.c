@@ -6,6 +6,14 @@ INCLUDE_ASM("nonmatchings/paf_058100", func_00058100);
 
 INCLUDE_ASM("nonmatchings/paf_058100", func_000581E0);
 
+#if FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_058100", func_00043480);
+
+INCLUDE_ASM("nonmatchings/paf_058100", func_00043504);
+
+INCLUDE_ASM("nonmatchings/paf_058100", func_00043588);
+#endif
+
 void func_00058420(struct Unk_func_00058420_0 *arg0) {
     s32 temp_v0;
 

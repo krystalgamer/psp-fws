@@ -4,6 +4,10 @@
 
 INCLUDE_ASM("nonmatchings/paf_09DF4C", func_0009DF4C);
 
+#if FW_VERSION < 270
+INCLUDE_ASM("nonmatchings/paf_09DF4C", func_000549D8);
+#endif
+
 INCLUDE_ASM("nonmatchings/paf_09DF4C", func_0009E044);
 
 s32 func_0009E0FC(s32 arg0, void *arg1, float *arg2) {
@@ -15,6 +19,12 @@ s32 func_0009E0FC(s32 arg0, void *arg1, float *arg2) {
 }
 
 INCLUDE_ASM("nonmatchings/paf_09DF4C", func_0009E13C);
+
+#if FW_VERSION < 270
+INCLUDE_ASM("nonmatchings/paf_09DF4C", func_00054BCC);
+
+INCLUDE_ASM("nonmatchings/paf_09DF4C", func_00054C10);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_09DF4C", func_0009E254);
 
@@ -35,6 +45,10 @@ INCLUDE_ASM("nonmatchings/paf_09DF4C", func_00055008);
 INCLUDE_ASM("nonmatchings/paf_09DF4C", png_get_PLTE);
 
 INCLUDE_ASM("nonmatchings/paf_09DF4C", func_0009E658);
+
+#if FW_VERSION < 270
+INCLUDE_ASM("nonmatchings/paf_09DF4C", func_00055100);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_09DF4C", png_get_tRNS);
 
@@ -309,6 +323,10 @@ INCLUDE_ASM("nonmatchings/paf_09DF4C", sce_png_read);
 
 INCLUDE_ASM("nonmatchings/paf_09DF4C", func_0009F6F0);
 
+#if FW_VERSION < 151
+INCLUDE_ASM("nonmatchings/paf_09DF4C", func_0005698C);
+#endif
+
 INCLUDE_ASM("nonmatchings/paf_09DF4C", png_read_image);
 
 INCLUDE_ASM("nonmatchings/paf_09DF4C", png_read_end);
@@ -422,6 +440,10 @@ INCLUDE_RODATA("nonmatchings/paf_09DF4C", D_001934DC);
 #endif
 
 INCLUDE_ASM("nonmatchings/paf_09DF4C", func_000A0B8C);
+
+#if FW_VERSION < 151
+INCLUDE_ASM("nonmatchings/paf_09DF4C", func_00058270);
+#endif
 
 #if FW_VERSION == 280
 INCLUDE_ASM("nonmatchings/paf_09DF4C", func_000A12B8);

@@ -25,6 +25,8 @@ s32 func_00042208(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/paf_042054", func_0004222C);
 
+INCLUDE_ASM("nonmatchings/paf_042054", func_00036C60);
+
 INCLUDE_ASM("nonmatchings/paf_042054", func_000422EC);
 
 INCLUDE_ASM("nonmatchings/paf_042054", func_00042360);
@@ -90,9 +92,15 @@ INCLUDE_ASM("nonmatchings/paf_042054", func_00042800);
 
 INCLUDE_ASM("nonmatchings/paf_042054", _ZN3paf5Image4LoadEb);
 
+#if FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_042054", func_0003738C);
+#endif
+
 INCLUDE_ASM("nonmatchings/paf_042054", _ZN3paf5Image8ToBufferEb);
 
 INCLUDE_ASM("nonmatchings/paf_042054", _ZN3paf5Image12ToCLUTBufferEb);
+
+INCLUDE_ASM("nonmatchings/paf_042054", func_000374FC);
 
 INCLUDE_ASM("nonmatchings/paf_042054", func_00042C04);
 
