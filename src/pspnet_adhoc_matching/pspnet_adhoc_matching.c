@@ -127,7 +127,25 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", sceNetAdhocMatchingSendData);
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", sceNetAdhocMatchingAbortSendData);
 #endif
 
+#if FW_VERSION < 150
+int sceNetAdhocMatchingTerm(void)
+{
+    s32 ret = 0;
+
+    if (D_00003400 == 0)
+        goto end;
+    ret = func_00002708();
+    if (ret < 0)
+        goto end;
+    _sce_pspnet_pmp_malloc_term();
+    _sce_pspnet_pmp_lockterm();
+    D_00003400 = 0;
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", sceNetAdhocMatchingTerm);
+#endif
 
 #if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", sceNetAdhocMatchingCancelTarget);
