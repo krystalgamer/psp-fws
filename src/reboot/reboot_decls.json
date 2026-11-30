@@ -40,7 +40,7 @@
   "func_00001D68": "s32 func_00001D68(s32 arg0);",
   "func_00001D74": "s32 func_00001D74(void);",
   "func_00001D80": "s32 func_00001D80(u32 intrNum, s32 *state);",
-  "func_00001F84": "s32 func_00001F84(const char *a, const char *b);",
+  "func_00001F84": "s32 func_00001F84(const char *s1, const char *s2);",
   "func_00002A00": "void func_00002A00(u8 *arg0, u8 *arg1);",
   "func_00002A4C": "void func_00002A4C(u8 *arg0, u8 *arg1, u32 arg2);",
   "func_00002C2C": "s32 func_00002C2C(void);",

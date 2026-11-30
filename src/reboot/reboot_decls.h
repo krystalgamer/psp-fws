@@ -480,7 +480,7 @@ s32 func_00001D64(s32 arg0);
 s32 func_00001D68(s32 arg0);
 s32 func_00001D74(void);
 s32 func_00001D80(u32 intrNum, s32 *state);
-s32 func_00001F84(const char *a, const char *b);
+s32 func_00001F84(const char *s1, const char *s2);
 void func_00002A00(u8 *arg0, u8 *arg1);
 void func_00002A4C(u8 *arg0, u8 *arg1, u32 arg2);
 s32 func_00002C2C(void);

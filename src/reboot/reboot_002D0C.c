@@ -97,7 +97,18 @@ s32 memcmp(const void *a, const void *b, s32 n) {
 }
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/reboot_002D0C", func_00001F84);
+s32 func_00001F84(const char *s1, const char *s2) {
+    if (s1 == NULL || s2 == NULL) {
+        if (s1 == s2)
+            return 0;
+        return (s1 == NULL) ? -1 : 1;
+    }
+    while (*s1 == *s2++) {
+        if (*s1++ == 0)
+            return 0;
+    }
+    return *s1 - *(s2 - 1);
+}
 #else
 s32 func_00002F5C(const char *s1, const char *s2) {
     if (s1 == NULL || s2 == NULL) {
@@ -142,7 +153,20 @@ char *strchr(const char *s, s32 c) {
 }
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/reboot_002D0C", func_00002144);
+s32 func_00002144(const char *s1, const char *s2, s32 n) {
+    if (s1 == NULL || s2 == NULL) {
+        if (s1 == s2)
+            return 0;
+        return (s1 == NULL) ? -1 : 1;
+    }
+    n--;
+    while (n >= 0 && *s1 == *s2++) {
+        if (*s1++ == 0)
+            return 0;
+        n--;
+    }
+    return (n < 0) ? 0 : *s1 - *(s2 - 1);
+}
 #else
 s32 func_0000311C(const char *s1, const char *s2, s32 n) {
     if (s1 == NULL || s2 == NULL) {
