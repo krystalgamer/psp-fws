@@ -112,6 +112,9 @@ def add_unmigrated_rodata(a, groups, parsed, fv, have, write):
     return added
 
 
+DIRTY = False
+
+
 class Skip(Exception):
     pass
 
@@ -225,6 +228,12 @@ def apply(module, ver, plans, explicit=False):
                         print(f"{e.name}: one entry for {sorted(have[n] for n in vs)}: naming it {nm} in all of them")
                         for n in vs:
                             vname[have[n]] = nm
+        # a default name another symbol of that version already has (renamed elsewhere) gets a suffix
+        for v in list(vname):
+            if not explicit and taken(module, v, vname[v], found[v][1]):
+                nm = vname[v]
+                for w in [w for w in vname if vname[w] == nm]:
+                    vname[w] = f"{nm}_h"
         all_groups.append((groups, have))
         try:
             for v, (n, x) in found.items():
@@ -261,6 +270,8 @@ def apply(module, ver, plans, explicit=False):
             write(f, FM.emit(out, fv))
     if not backup:
         return True
+    global DIRTY
+    DIRTY = True
 
     def regress():
         r = subprocess.run(["tools/regress.sh", "--shared", f"{ver}:{module}"], cwd=ROOT, capture_output=True,
@@ -279,6 +290,9 @@ def apply(module, ver, plans, explicit=False):
                 if add_unmigrated_rodata(Args(module), g2, parsed2, fv, have, write):
                     added = True
                     parsed2 = {f: FM.parse(f.read_text(), fv) for f in parsed}
+            # the other way round: rodata splat now migrates into the new function's asm has no file of its own
+            if drop_migrated_rodata(module, parsed, fv, write):
+                added = True
             if added:
                 bad = regress()
     except KeyboardInterrupt:
@@ -286,10 +300,48 @@ def apply(module, ver, plans, explicit=False):
         sys.exit("interrupted, restored (re-run the shared regress)")
     if bad:
         restore()
-        regress()
         print(f"FAILED, restored: {bad[:3]}")
-        return False
+        return bad
     return True
+
+
+def drop_migrated_rodata(module, parsed, fv, write):
+    """Remove the versions whose split asm no longer has the file from INCLUDE_RODATA entries. True if any."""
+    import fwmodel as FM
+    vdir = {}
+    for v in (p.name for p in (ROOT / "tmp/asm").iterdir() if (p / module).is_dir()):
+        m = re.match(r"\d+", v)
+        if m and int(m[0]) in fv:
+            vdir.setdefault(int(m[0]), v)
+    changed = False
+    for f in parsed:
+        ents = FM.parse(f.read_text(), fv)
+        out, ch = [], False
+        for e in ents:
+            if e.kind == "rodata":
+                folder = re.match(r'INCLUDE_RODATA\("([^"]+)"', e.text)[1]
+                gone = {n for n in e.vers if n in vdir
+                        and not (ROOT / "tmp/asm" / vdir[n] / module / folder / f"{e.name}.s").exists()}
+                if gone:
+                    print(f"{e.name}: migrated into a function's asm in {sorted(gone)}: INCLUDE_RODATA dropped there")
+                    ch = True
+                    if gone == set(e.vers):
+                        continue
+                    e = FM.Entry(frozenset(set(e.vers) - gone), e.kind, e.name, e.text, e.extra)
+            out.append(e)
+        if ch:
+            write(f, FM.emit(out, fv))
+            changed = True
+    return changed
+
+
+def taken(module, v, nm, x):
+    """NM is already another address's symbol in version V's symbol files."""
+    for p in (ROOT / "config" / v).glob(f"*.{module}.txt"):
+        m = re.search(rf"^{re.escape(nm)}\s*=\s*0x([0-9A-Fa-f]+);", p.read_text(), re.M)
+        if m and int(m[1], 16) != x:
+            return True
+    return False
 
 
 class Args:
@@ -332,14 +384,26 @@ def main():
     ok, failed = [], []
 
     def run(ps):
-        if apply(a.module, a.ver, ps, explicit=bool(a.name)):
+        global DIRTY
+        r = apply(a.module, a.ver, ps, explicit=bool(a.name))
+        if r is True:
+            DIRTY = False
             ok.extend(ps)
-        elif len(ps) == 1:
+            return
+        if len(ps) == 1:
             failed.append(ps[0])
+            return
+        # the plans the error names (by address) fail; the others are tried again together
+        named = [p for p in ps if any(f"{x:08X}" in l for l in r for _, x in p[2].values())]
+        if named and len(named) < len(ps):
+            failed.extend(named)
+            run([p for p in ps if p not in named])
         else:
             run(ps[:len(ps) // 2])
             run(ps[len(ps) // 2:])
     run(plans)
+    if DIRTY:  # the last batch was restored: rebuild the restored state
+        subprocess.run(["tools/regress.sh", "--shared", f"{a.ver}:{a.module}"], cwd=ROOT, capture_output=True)
     for v, name, found in ok:
         print(f"{name}: OK, split in {sorted(found)}")
     for v, name, found in failed:
