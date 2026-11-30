@@ -68,10 +68,6 @@ int sceKernelDeleteThread(int thid);
 int sceKernelExitThread(int status);
 static int func_000E6B38(unsigned int args, void *argp);
 
-
-
-
-
 static __inline__ void wclr(void *dst, int n)
 {
 	char *p = dst;
@@ -143,11 +139,6 @@ typedef int (*SceWaveCallback)(int ch, void *buf, int size, int arg);
 
 extern const signed char D_000F907C[2][5];
 
-
-
-
-
-
 INCLUDE_ASM("nonmatchings/pafmini_0E4220", func_000E5F94);
 
 INCLUDE_ASM("nonmatchings/pafmini_0E4220", func_000F8F1C);
@@ -155,6 +146,8 @@ INCLUDE_ASM("nonmatchings/pafmini_0E4220", func_000F8F1C);
 INCLUDE_ASM("nonmatchings/pafmini_0E4220", func_000F89D0);
 
 INCLUDE_ASM("nonmatchings/pafmini_0E4220", func_000E62B4);
+
+INCLUDE_ASM("nonmatchings/pafmini_0E4220", func_000E4630);
 
 int func_000E6400(unsigned int ch, int *left, int *right)
 {
@@ -662,5 +655,4 @@ INCLUDE_ASM("nonmatchings/pafmini_0E4220", func_000CCB10);
 INCLUDE_ASM("nonmatchings/pafmini_0E4220", func_000CCB88);
 
 INCLUDE_ASM("nonmatchings/pafmini_0E4220", func_000CCCF0);
-
 #endif

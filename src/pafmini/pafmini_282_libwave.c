@@ -213,6 +213,8 @@ int sceWaveSetVolume(unsigned int ch, unsigned int left, unsigned int right)
 
 INCLUDE_ASM("nonmatchings/pafmini_282_libwave", func_000CB2A4);
 
+INCLUDE_ASM("nonmatchings/pafmini_282_libwave", func_000CB394);
+
 int func_000CB3F0(unsigned int ch, int *left, int *right)
 {
 	if (ch >= 8)
