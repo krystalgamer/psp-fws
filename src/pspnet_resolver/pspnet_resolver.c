@@ -665,9 +665,23 @@ void *func_00001CEC(void *s, int c, int n) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/pspnet_resolver", func_00001CA4);
+int func_00001CA4(const void *s1, const void *s2, int n) {
+    const unsigned char *a = s1;
+    const unsigned char *b = s2;
 
-INCLUDE_ASM("nonmatchings/pspnet_resolver", func_00001CEC_h);
+    for (; n > 0; n--) {
+        if (*a != *b) {
+            return (*a < *b) ? -1 : 1;
+        }
+        a++;
+        b++;
+    }
+    return 0;
+}
+
+void func_00001CEC_h(const void *src, void *dst, s32 n) {
+    func_00001C04(dst, src, n);
+}
 #endif
 
 #if FW_VERSION < 152

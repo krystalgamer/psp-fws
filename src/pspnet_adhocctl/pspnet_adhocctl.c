@@ -475,7 +475,16 @@ int LinkDiscoverSkip(void)
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
+int LinkDiscoverSkip(void)
+{
+	if (D_000062B0 == 0)
+		return ERR_NOT_INITIALIZED;
+	return func_0000258C();
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", LinkDiscoverSkip);
 #endif
 
