@@ -160,7 +160,18 @@ char *strchr(const char *s, char c) {
     return NULL;
 }
 
-INCLUDE_ASM("nonmatchings/sysclib", strcmp);
+s32 strcmp(const char *s1, const char *s2) {
+    if (s1 == NULL || s2 == NULL) {
+        if (s1 == s2)
+            return 0;
+        return (s1 == NULL) ? -1 : 1;
+    }
+    while (*s1 == *s2++) {
+        if (*s1++ == 0)
+            return 0;
+    }
+    return *s1 - *(s2 - 1);
+}
 
 #if FW_VERSION < 150
 u8 *strcpy(u8 *arg0, u8 *arg1) {
@@ -249,9 +260,35 @@ char *strrchr(const char *s, char c) {
 
 INCLUDE_ASM("nonmatchings/sysclib", strncat);
 
-INCLUDE_ASM("nonmatchings/sysclib", strncmp);
+s32 strncmp(const char *s1, const char *s2, s32 n) {
+    if (s1 == NULL || s2 == NULL) {
+        if (s1 == s2)
+            return 0;
+        return (s1 == NULL) ? -1 : 1;
+    }
+    n--;
+    while (n >= 0 && *s1 == *s2++) {
+        if (*s1++ == 0)
+            return 0;
+        n--;
+    }
+    return (n < 0) ? 0 : *s1 - *(s2 - 1);
+}
 
-INCLUDE_ASM("nonmatchings/sysclib", memchr);
+void *memchr(const void *s, s32 c, s32 n) {
+    const u8 *p = s;
+    u8 ch = c;
+    if (p != NULL) {
+        while (n > 0) {
+            if (*p == ch) {
+                return (void *)p;
+            }
+            p++;
+            n--;
+        }
+    }
+    return NULL;
+}
 
 s32 memcmp(const void *a, const void *b, s32 n) {
     const u8 *p = a;
@@ -293,7 +330,13 @@ INCLUDE_ASM("nonmatchings/sysclib", __udivdi3);
 INCLUDE_ASM("nonmatchings/sysclib", __umoddi3);
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysclib", func_00001ABC);
+void func_00001ABC(char **pp, s32 c) {
+    if (c < 256) {
+        *(*pp)++ = c;
+    } else {
+        **pp = 0;
+    }
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/sysclib", sprintf);
@@ -301,7 +344,13 @@ INCLUDE_ASM("nonmatchings/sysclib", sprintf);
 INCLUDE_ASM("nonmatchings/sysclib", func_00001CE4);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysclib", func_00001B30);
+void func_00001B30(char **pp, s32 c) {
+    if (c < 256) {
+        *(*pp)++ = c;
+    } else {
+        **pp = 0;
+    }
+}
 #endif
 
 #if FW_VERSION < 150

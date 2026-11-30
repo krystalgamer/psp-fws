@@ -52,7 +52,8 @@
   "SceSysEventHandler": "typedef struct SceSysEventHandler {\n    s32 size;\n    char *name;\n    s32 typeMask;\n    s32 (*handler)(s32 ev_id, char *ev_name, void *param, s32 *result);\n    s32 r28;\n    s32 busy;\n    struct SceSysEventHandler *next;\n    s32 reserved[9];\n} SceSysEventHandler;"
  },
  "vars": {
-  "D_0000394C": "#if FW_VERSION == 260\nextern s32 D_0000394C;\n#endif",
+  "D_0000384C": "#if FW_VERSION == 352\nextern s32 D_0000384C;\n#endif",
+  "D_0000394C": "#if FW_VERSION == 260 || FW_VERSION == 201 || FW_VERSION == 271\nextern s32 D_0000394C;\n#endif",
   "g_audio": "extern SceAudio g_audio;",
   "g_audioEvent": "extern SceSysEventHandler g_audioEvent;"
  }

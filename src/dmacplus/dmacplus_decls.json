@@ -9,6 +9,7 @@
   "func_00001798": "s32 func_00001798(void);",
   "func_00001A64": "s32 func_00001A64(void);",
   "func_00001A70": "s32 func_00001A70(s32 arg0);",
+  "func_00002528": "s32 func_00002528(SceUID fd, const void *data, SceSize size, s32 async);",
   "module_reboot_before": "s32 module_reboot_before(void);",
   "module_start": "s32 module_start(void);",
   "sceDmacplusAvcEnd": "s32 sceDmacplusAvcEnd(void);",

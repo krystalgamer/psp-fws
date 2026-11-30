@@ -857,7 +857,36 @@ s32 func_00010960(void) {
     return 0;
 }
 
+#if FW_VERSION == 100
+s32 func_00010968(const char *s, s32 *unit, s32 *part, s32 *single) {
+    const char *p;
+    s32 ret;
+
+    *single = 0;
+    *part = 0;
+    *unit = 0;
+    p = func_0000FC60_v100(s, unit);
+    if (*p == '\0') {
+        return 0;
+    }
+    if (*p != ',') {
+        return -1;
+    }
+    p++;
+    if (func_00001F84("single", p) == 0) {
+        *single = 1;
+        return 0;
+    }
+    p = func_0000FC60_v100(p, part);
+    ret = -1;
+    if (*p == '\0') {
+        ret = 0;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00010968);
+#endif
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00010A14);
 
@@ -1031,7 +1060,17 @@ s32 func_000119F0(void) {
     return 0;
 }
 
+#if FW_VERSION == 100
+s32 sceNandResume(void) {
+    func_000134BC();
+    func_000135F0();
+    *(volatile u32 *)0xBD101038 = 0x303;
+    *(volatile u32 *)0xBD101004 |= 0x80;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/reboot_008F5C", sceNandResume);
+#endif
 
 #if FW_VERSION == 100
 s32 sceNandSetWriteProtect(s32 protect) {

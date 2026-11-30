@@ -47,11 +47,23 @@ s32 audioOutputDmaCb(s32 unused, s32 arg1) {
 }
 #endif
 
-#if (FW_VERSION >= 201 && FW_VERSION < 260) || FW_VERSION >= 271
+#if FW_VERSION == 250 || (FW_VERSION >= 282 && FW_VERSION < 352)
 INCLUDE_ASM("nonmatchings/audio", audioOutputDmaCb);
 #endif
 
-#if FW_VERSION == 260
+#if FW_VERSION == 352
+s32 audioOutputDmaCb(s32 unused, s32 arg1) {
+    sceKernelSetEventFlag(D_0000384C, 0x80000000U);
+    if (arg1 == 0) {
+
+    } else {
+        dmaUpdate(0);
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 201 || (FW_VERSION >= 260 && FW_VERSION < 282)
 s32 audioOutputDmaCb(s32 unused, s32 arg1) {
     sceKernelSetEventFlag(D_0000394C, 0x80000000U);
     if (arg1 == 0) {

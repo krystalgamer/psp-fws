@@ -353,12 +353,51 @@ s32 module_stop(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00001D28);
+void *func_00001D28(const void *s, int c, int n) {
+    const unsigned char *p = s;
+    const unsigned char *r;
+    unsigned char ch;
+
+    ch = c;
+    if (p != NULL) {
+        r = NULL;
+        while (n > 0) {
+            r = p;
+            n--;
+            if (*p++ == ch) {
+                goto found;
+            }
+        }
+    }
+    r = NULL;
+found:
+    return (void *)r;
+}
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00001D60);
+#endif
 
+#if FW_VERSION < 152
+int func_00001DD4(const void *s1, const void *s2, int n) {
+    const unsigned char *a = s1;
+    const unsigned char *b = s2;
+
+    for (; n > 0; n--) {
+        if (*a != *b) {
+            return (*a < *b) ? -1 : 1;
+        }
+        a++;
+        b++;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00001DD4);
+#endif
 
+#if FW_VERSION < 201
 u8 *func_00001E14(u8 *arg0, u8 *arg1, s32 arg2) {
     s32 var_a2;
     u8 *var_a1;
@@ -385,7 +424,20 @@ u8 *func_00001E14(u8 *arg0, u8 *arg1, s32 arg2) {
     return var_v0;
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00001E48);
+void *func_00001E48(void *s, int c, int n) {
+    unsigned char *p;
+    unsigned char ch;
+
+    if (s != NULL) {
+        ch = c;
+        p = s;
+        while (n > 0) {
+            n--;
+            *p++ = ch;
+        }
+    }
+    return s;
+}
 #endif
 
 #if FW_VERSION == 152
@@ -393,7 +445,19 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_000022E0);
 #endif
 
 #if FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00001E74);
+int func_00001E74(const void *s1, const void *s2, int n) {
+    const unsigned char *a = s1;
+    const unsigned char *b = s2;
+
+    for (; n > 0; n--) {
+        if (*a != *b) {
+            return (*a < *b) ? -1 : 1;
+        }
+        a++;
+        b++;
+    }
+    return 0;
+}
 
 void func_00001EB4(s32 arg0, s32 arg1) {
     func_00001D60(arg1, arg0);

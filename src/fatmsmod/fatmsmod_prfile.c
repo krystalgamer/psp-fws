@@ -587,7 +587,35 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00010420);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_000095BC);
+s32 func_000095BC(u32 cl, u32 n, u32 *last, u32 *added) {
+    u32 newcl;
+    u32 cnt = 0;
+    u32 i;
+    s32 ret = 0;
+
+    for (i = 0; i < n; i++) {
+        ret = func_000090A8(cl, &newcl);
+        if (ret == -1) {
+            if (newcl == 0) {
+                D_00019E04 = 0x1C;
+            }
+            break;
+        }
+        ret = func_00008954(newcl, 0x0FFFFFFF);
+        if (ret == -1) {
+            break;
+        }
+        ret = func_00008954(cl, newcl);
+        if (ret == -1) {
+            break;
+        }
+        cl = newcl;
+        cnt++;
+    }
+    *last = cl;
+    *added = cnt;
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_000096A8);
 #endif
@@ -1937,7 +1965,28 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_000150A0);
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00015508);
 #endif
 
+#if FW_VERSION < 271
+s32 func_000155DC(const char *path, u32 attr) {
+    char buf[0x104];
+
+    if (path == NULL || (u32)func_00004E68((s8 *)path) >= 0x104) {
+    bad:
+        D_00019E08 = 0x16;
+        return -1;
+    }
+    func_000079CC(buf, path);
+    if (attr & ~0x33) {
+        goto bad;
+    }
+    attr |= 0x10;
+    if (func_00004E68((s8 *)buf) == 0) {
+        goto bad;
+    }
+    return func_0000C928(buf, attr);
+}
+#else
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_000155DC);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_000163EC);
@@ -1983,7 +2032,27 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0001573C);
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0001577C);
 #endif
 
+#if FW_VERSION < 271
+s32 func_00015908(const char *path, u32 attr) {
+    char buf[0x104];
+
+    if (path == NULL || (u32)func_00004E68((s8 *)path) >= 0x104) {
+    bad:
+        D_00019E08 = 0x16;
+        return -1;
+    }
+    func_000079CC(buf, path);
+    if (attr & ~0x27) {
+        goto bad;
+    }
+    if (func_00004E68((s8 *)buf) == 0) {
+        goto bad;
+    }
+    return func_0000C928(buf, attr);
+}
+#else
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00015908);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_000166C4);

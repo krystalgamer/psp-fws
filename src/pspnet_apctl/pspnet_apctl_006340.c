@@ -1568,11 +1568,42 @@ s32 module_stop(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_000073E4);
+void *func_000073E4(const void *s, int c, int n) {
+    const unsigned char *p = s;
+    const unsigned char *r;
+    unsigned char ch;
+
+    ch = c;
+    if (p != NULL) {
+        r = NULL;
+        while (n > 0) {
+            r = p;
+            n--;
+            if (*p++ == ch) {
+                goto found;
+            }
+        }
+    }
+    r = NULL;
+found:
+    return (void *)r;
+}
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_0000741C);
 
-INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00007490);
+int func_00007490(const void *s1, const void *s2, int n) {
+    const unsigned char *a = s1;
+    const unsigned char *b = s2;
+
+    for (; n > 0; n--) {
+        if (*a != *b) {
+            return (*a < *b) ? -1 : 1;
+        }
+        a++;
+        b++;
+    }
+    return 0;
+}
 
 u8 *func_000074D0(u8 *arg0, u8 *arg1, s32 arg2) {
     s32 var_a2;
@@ -1620,7 +1651,19 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00007184);
 #endif
 
 #if FW_VERSION < 151
-INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00007530);
+int func_00007530(const void *s1, const void *s2, int n) {
+    const unsigned char *a = s1;
+    const unsigned char *b = s2;
+
+    for (; n > 0; n--) {
+        if (*a != *b) {
+            return (*a < *b) ? -1 : 1;
+        }
+        a++;
+        b++;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 282

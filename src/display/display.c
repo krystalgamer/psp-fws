@@ -1011,9 +1011,41 @@ INCLUDE_RODATA("nonmatchings/display", D_00002018);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/display", func_00001708);
+s32 func_00001708(void)
+{
+    u32 oldK1 = shiftK1();
+    s32 ret = 1;
 
-INCLUDE_ASM("nonmatchings/display", func_000017A4);
+    if (sceDisplayGetCurrentHcount() >= g_Vblank.vblankStart) {
+        ret = sceKernelWaitEventFlag(g_Vblank.evflg, 1, 1, NULL, NULL);
+        if (ret < 0) {
+            Kprintf(&D_00002018, "sceDisplayWaitVblank", ret);
+            setK1(oldK1);
+            return ret;
+        }
+        ret = 0;
+    }
+    setK1(oldK1);
+    return ret;
+}
+
+s32 func_000017A4(void)
+{
+    u32 oldK1 = shiftK1();
+    s32 ret = 1;
+
+    if (sceDisplayGetCurrentHcount() >= g_Vblank.vblankStart) {
+        ret = sceKernelWaitEventFlagCB(g_Vblank.evflg, 1, 1, NULL, NULL);
+        if (ret < 0) {
+            Kprintf(&D_00002018, "sceDisplayWaitVblankCB", ret);
+            setK1(oldK1);
+            return ret;
+        }
+        ret = 0;
+    }
+    setK1(oldK1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 282)
@@ -1281,9 +1313,31 @@ INCLUDE_RODATA("nonmatchings/display", D_00002060);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/display", func_00001B00);
+s32 func_00001B00(void) {
+    s32 temp_v0;
+    u32 temp_s1;
 
-INCLUDE_ASM("nonmatchings/display", func_00001B7C);
+    temp_s1 = shiftK1();
+    temp_v0 = sceKernelWaitEventFlag(g_Vblank.evflg, 1U, 1, NULL, NULL);
+    if (temp_v0 < 0) {
+        Kprintf(&D_00002060, "sceDisplayWaitVblankStart", temp_v0);
+    }
+    setK1(temp_s1);
+    return temp_v0;
+}
+
+s32 func_00001B7C(void) {
+    s32 temp_v0;
+    u32 temp_s1;
+
+    temp_s1 = shiftK1();
+    temp_v0 = sceKernelWaitEventFlagCB(g_Vblank.evflg, 1U, 1, NULL, NULL);
+    if (temp_v0 < 0) {
+        Kprintf(&D_00002060, "sceDisplayWaitVblankStartCB", temp_v0);
+    }
+    setK1(temp_s1);
+    return temp_v0;
+}
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 282)

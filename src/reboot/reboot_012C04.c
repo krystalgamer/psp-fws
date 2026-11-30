@@ -28,40 +28,40 @@ s32 sceNandCollectEcc(s32 a0, s32 a1) {
 
 INCLUDE_ASM("nonmatchings/reboot_012C04", func_00012EC8);
 
-void func_0001318C(void) {
-    func_000135C4(1, 0);
+s32 func_0001318C(void) {
+    return func_000135C4(1, 0);
 }
 
-void func_000131AC(void) {
-    func_000135C4(2, 1);
+s32 func_000131AC(void) {
+    return func_000135C4(2, 1);
 }
 
-void func_000131CC(void) {
-    func_000135C4(2, 0);
+s32 func_000131CC(void) {
+    return func_000135C4(2, 0);
 }
 
-void func_000131EC(void) {
-    func_000135C4(4, 1);
+s32 func_000131EC(void) {
+    return func_000135C4(4, 1);
 }
 
-void func_0001320C(void) {
-    func_000135C4(4, 0);
+s32 func_0001320C(void) {
+    return func_000135C4(4, 0);
 }
 
-void func_0001322C(void) {
-    func_000135C4(8, 1);
+s32 func_0001322C(void) {
+    return func_000135C4(8, 1);
 }
 
-void func_0001324C(void) {
-    func_000135C4(8, 0);
+s32 func_0001324C(void) {
+    return func_000135C4(8, 0);
 }
 
-void func_0001326C(void) {
-    func_000135C4(0x10, 1);
+s32 func_0001326C(void) {
+    return func_000135C4(0x10, 1);
 }
 
-void func_0001328C(void) {
-    func_000135C4(0x10, 0);
+s32 func_0001328C(void) {
+    return func_000135C4(0x10, 0);
 }
 
 s32 sceSysregDmacBusClockEnable(u32 n) {
@@ -78,28 +78,28 @@ s32 sceSysregDmacBusClockDisable(u32 n) {
     return 0x80000102;
 }
 
-void func_00013334(void) {
-    func_000135C4(0x80, 1);
+s32 func_00013334(void) {
+    return func_000135C4(0x80, 1);
 }
 
-void func_00013354(void) {
-    func_000135C4(0x80, 0);
+s32 func_00013354(void) {
+    return func_000135C4(0x80, 0);
 }
 
-void func_00013374(void) {
-    func_000135C4(0x100, 1);
+s32 func_00013374(void) {
+    return func_000135C4(0x100, 1);
 }
 
-void func_00013394(void) {
-    func_000135C4(0x100, 0);
+s32 func_00013394(void) {
+    return func_000135C4(0x100, 0);
 }
 
-void func_000133B4(void) {
-    func_000135C4(0x200, 1);
+s32 func_000133B4(void) {
+    return func_000135C4(0x200, 1);
 }
 
-void func_000133D4(void) {
-    func_000135C4(0x200, 0);
+s32 func_000133D4(void) {
+    return func_000135C4(0x200, 0);
 }
 
 s32 sceSysregMsifBusClockEnable(u32 n) {
@@ -116,28 +116,28 @@ s32 sceSysregMsifBusClockDisable(u32 n) {
     return 0x80000102;
 }
 
-void sceSysregEmcddrBusClockEnable(void) {
-    func_000135C4(0x1000, 1);
+s32 sceSysregEmcddrBusClockEnable(void) {
+    return func_000135C4(0x1000, 1);
 }
 
-void sceSysregEmcddrBusClockDisable(void) {
-    func_000135C4(0x1000, 0);
+s32 sceSysregEmcddrBusClockDisable(void) {
+    return func_000135C4(0x1000, 0);
 }
 
-void func_000134BC(void) {
-    func_000135C4(0x2000, 1);
+s32 func_000134BC(void) {
+    return func_000135C4(0x2000, 1);
 }
 
-void func_000134DC(void) {
-    func_000135C4(0x2000, 0);
+s32 func_000134DC(void) {
+    return func_000135C4(0x2000, 0);
 }
 
-void sceSysregApbBusClockEnable(void) {
-    func_000135C4(0x4000, 1);
+s32 sceSysregApbBusClockEnable(void) {
+    return func_000135C4(0x4000, 1);
 }
 
-void sceSysregApbBusClockDisable(void) {
-    func_000135C4(0x4000, 0);
+s32 sceSysregApbBusClockDisable(void) {
+    return func_000135C4(0x4000, 0);
 }
 
 s32 sceSysregAudioBusClockEnable(u32 n) {
@@ -169,28 +169,28 @@ s32 func_000135C4(u32 mask, s32 on) {
 INCLUDE_ASM("nonmatchings/reboot_012C04", func_000135C4);
 #endif
 
-void func_000135F0(void) {
-    func_00013AAC(2, 1);
+s32 func_000135F0(void) {
+    return func_00013AAC(2, 1);
 }
 
-void func_00013610(void) {
-    func_00013AAC(2, 0);
+s32 func_00013610(void) {
+    return func_00013AAC(2, 0);
 }
 
-void func_00013630(void) {
-    func_00013AAC(4, 1);
+s32 func_00013630(void) {
+    return func_00013AAC(4, 1);
 }
 
-void func_00013650(void) {
-    func_00013AAC(4, 0);
+s32 func_00013650(void) {
+    return func_00013AAC(4, 0);
 }
 
-void func_00013670(void) {
-    func_00013AAC(8, 1);
+s32 func_00013670(void) {
+    return func_00013AAC(8, 1);
 }
 
-void func_00013690(void) {
-    func_00013AAC(8, 0);
+s32 func_00013690(void) {
+    return func_00013AAC(8, 0);
 }
 
 s32 sceSysregMsifIoEnable(u32 n) {
@@ -207,12 +207,12 @@ s32 sceSysregMsifIoDisable(u32 n) {
     return 0x80000102;
 }
 
-void func_00013738(void) {
-    func_00013AAC(0x40, 1);
+s32 func_00013738(void) {
+    return func_00013AAC(0x40, 1);
 }
 
-void func_00013758(void) {
-    func_00013AAC(0x40, 0);
+s32 func_00013758(void) {
+    return func_00013AAC(0x40, 0);
 }
 
 s32 sceSysregAudioIoEnable(u32 n) {
@@ -229,28 +229,28 @@ s32 sceSysregAudioIoDisable(u32 n) {
     return 0x80000102;
 }
 
-void func_00013800(void) {
-    func_00013AAC(0x200, 1);
+s32 func_00013800(void) {
+    return func_00013AAC(0x200, 1);
 }
 
-void func_00013820(void) {
-    func_00013AAC(0x200, 0);
+s32 func_00013820(void) {
+    return func_00013AAC(0x200, 0);
 }
 
-void func_00013840(void) {
-    func_00013AAC(0x400, 1);
+s32 func_00013840(void) {
+    return func_00013AAC(0x400, 1);
 }
 
-void func_00013860(void) {
-    func_00013AAC(0x400, 0);
+s32 func_00013860(void) {
+    return func_00013AAC(0x400, 0);
 }
 
-void sceSysregAudioClkoutIoEnable(void) {
-    func_00013AAC(0x800, 1);
+s32 sceSysregAudioClkoutIoEnable(void) {
+    return func_00013AAC(0x800, 1);
 }
 
-void sceSysregAudioClkoutIoDisable(void) {
-    func_00013AAC(0x800, 0);
+s32 sceSysregAudioClkoutIoDisable(void) {
+    return func_00013AAC(0x800, 0);
 }
 
 s32 func_000138C0(void) {
@@ -261,12 +261,12 @@ s32 func_000138CC(void) {
     return 0x80000004;
 }
 
-void func_000138D8(void) {
-    func_00013AAC(0x2000, 1);
+s32 func_000138D8(void) {
+    return func_00013AAC(0x2000, 1);
 }
 
-void func_000138F8(void) {
-    func_00013AAC(0x2000, 0);
+s32 func_000138F8(void) {
+    return func_00013AAC(0x2000, 0);
 }
 
 s32 sceSysregUartIoEnable(u32 n) {
