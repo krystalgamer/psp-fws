@@ -2460,9 +2460,28 @@ void func_00025D34(s32 **arg0) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00025D5C);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00018700", D_00064670);
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00025DEC);
+#endif
 
+#if FW_VERSION == 100
+s32 func_00025DEC(s32 arg0, void **arg1) {
+    static const char str1[] = "int osw_task_entry(unsigned int, void*)";
+    static const char str2[] = "size == 4";
+    void *temp_v1;
+
+    if (arg0 != 4) {
+        func_000267E4((s32) str1, (s32) &D_000646AC, 0x45, (s32) str2);
+    }
+    temp_v1 = *arg1;
+    M2C_FIELD(temp_v1, M2C_UNK (**)(s32), 0x24)(M2C_FIELD(temp_v1, s32 *, 0));
+    return 0;
+}
+#endif
+
+#if FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00025E50);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00018700", D_000646AC);

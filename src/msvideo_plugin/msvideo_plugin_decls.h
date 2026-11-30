@@ -2670,6 +2670,24 @@ extern s32 func_00005C64;
 extern M2C_UNK func_00006258;
 extern s32 func_000064B0;
 
+#if FW_VERSION == 100
+M2C_UNK D_00046504();
+#endif
+#if FW_VERSION == 100
+M2C_UNK D_00046520();
+#endif
+#if FW_VERSION == 100
+M2C_UNK D_00047410();
+#endif
+#if FW_VERSION == 100
+M2C_UNK D_000487F0();
+#endif
+#if FW_VERSION == 100
+M2C_UNK D_00048818();
+#endif
+#if FW_VERSION == 100
+M2C_UNK D_000493E8();
+#endif
 M2C_UNK InputDevice_PspHprm_Unlock(...);
 M2C_UNK InputDevice_PspPad_Unlock(...);
 M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK *);
@@ -2753,6 +2771,9 @@ s32 _ZN3vsh15GetString_EnterE6Locale(M2C_UNK);
 M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);
 #if FW_VERSION == 100
 M2C_UNK _ZdlPv(void *);
+#endif
+#if FW_VERSION == 100
+s32 _Znwj(M2C_UNK);
 #endif
 M2C_UNK func_00000000(...);
 s32 func_000004F8(void);
@@ -3012,6 +3033,9 @@ s32 func_00012544(s32 arg0);
 s32 func_0001254C(s32 arg0);
 u8 func_000125EC(void *arg0);
 s32 func_000125F4(s32, s32);
+#if FW_VERSION == 100
+s32 func_00012674(s32 arg0);
+#endif
 s32 func_000126E8(void);
 M2C_UNK func_00012A4C(s32);
 s32 func_00012AB8(void);
@@ -3758,6 +3782,9 @@ void func_00025D34(s32 **arg0);
 s32 func_00025D5C(s32, s32);
 void func_00025DA4(s32 arg0);
 void func_00025DC0(s32 arg0);
+#if FW_VERSION == 100
+s32 func_00025DEC(s32 arg0, void **arg1);
+#endif
 M2C_UNK func_00025FC4(s32, s32);
 M2C_UNK func_000260A0(M2C_UNK, M2C_UNK);
 void func_00026348(s32 arg0);
@@ -4496,6 +4523,9 @@ void func_0005BAA4(struct Unk_func_0005BAA4_0 *arg0);
 void func_0005BABC(struct Unk_func_0005BABC_0 *arg0);
 void func_0005BB14(struct Unk_func_0005BB14_0 *arg0);
 void func_0005BB6C(s32 **arg0);
+#if FW_VERSION == 100
+void func_0005BFD4(s32 arg0);
+#endif
 s32 func_0005C148(void);
 void func_0005C150(void);
 void func_0005C158(void);
