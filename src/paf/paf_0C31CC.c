@@ -379,16 +379,9 @@ s32 func_000C5248(void) {
     return 0;
 }
 
-void func_000C5250(struct Unk_func_000C5250_0 *arg0) {
-    arg0->unk0 = &D_0016EE68;
-    arg0->unk4 = 0x110000;
-    arg0->unk8 = 0;
-    arg0->unk1C = 0;
+paf::PhEvent::PhEvent() {
+    this->type = 0x110000;
+    this->unk8 = 0;
+    this->unk1C = 0;
 }
 
-void _ZN3paf7PhEventC1Ev(struct Unk_scePaf_2313DDCA_0 *arg0) {
-    arg0->unk0 = &D_0016EE68;
-    arg0->unk4 = 0x110000;
-    arg0->unk8 = 0;
-    arg0->unk1C = 0;
-}

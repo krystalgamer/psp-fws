@@ -1971,7 +1971,7 @@ INCLUDE_ASM("nonmatchings/paf", func_0000E92C);
 INCLUDE_ASM("nonmatchings/paf", func_0000E980);
 #endif
 
-Class_0016EE68::~Class_0016EE68() {
+paf::PhEvent::~PhEvent() {
 }
 
 Class_0016EE58::~Class_0016EE58() {
@@ -2104,7 +2104,7 @@ __asm__(".globl _ZTV14Class_0016EE58\n_ZTV14Class_0016EE58 = D_0016EE58 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/paf", D_0016EE68);
 
-__asm__(".globl _ZTV14Class_0016EE68\n_ZTV14Class_0016EE68 = D_0016EE68 - 8\n");
+__asm__(".globl _ZTVN3paf7PhEventE\n_ZTVN3paf7PhEventE = D_0016EE68 - 8\n");
 
 INCLUDE_ASM("nonmatchings/paf", func_0000EC48);
 
