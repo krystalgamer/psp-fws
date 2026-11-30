@@ -1449,7 +1449,7 @@ s32 func_00005BA0(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 func_00005A70(void) {
     sceKernelPowerLock(0);
     sceKernelDisableIntr(0x3B);
@@ -1466,10 +1466,6 @@ s32 func_00005A70(void) {
     sceKernelReleaseIntrHandler(0x1A);
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/usb", func_00005A70);
 #endif
 
 #if FW_VERSION == 100
