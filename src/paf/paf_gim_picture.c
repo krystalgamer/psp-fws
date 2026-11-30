@@ -1,5 +1,5 @@
 /* compiler[100]: 1.5.1 */
-/* cflags[100]: -O2 */
+/* cflags[100]: -O2 -fno-merge-constants */
 /* SDK gim_picture.o (cc1 1.6.1), after psp-compiler-ground decomp_src/umdt/graphics_model/gim_picture.c */
 #include "common.h"
 
@@ -36,7 +36,41 @@ _Bool func_0015A8AC( SceGimPicture *picture, SceGimChunk *chunk );
 void sceGimPictureActivate( SceGimPicture *picture );
 void sceGimPictureSetEnableBits( SceGimPicture *picture, int bits, int value );
 
-INCLUDE_ASM("nonmatchings/paf_gim_picture", func_0015A4BC);
+SceGimPicture *func_0015A4BC( SceGimChunk *chunk )
+{
+ SceGimPicture *picture = (SceGimPicture *)func_0015A404( sizeof( SceGimPicture ) ) ;
+ if ( picture == 0 ) {
+  ;
+  return 0 ;
+ }
+ picture->m_reference = 1 ;
+ picture->m_flags = 0 ;
+ picture->m_image = 0 ;
+ picture->m_palette = 0 ;
+ picture->m_sequence = 0 ;
+ picture->m_buf_width = 0 ;
+ picture->m_clut_load = 0 ;
+ picture->m_frame_loop[ 0 ] = -1000000.0f ;
+ picture->m_frame_loop[ 1 ] = 1000000.0f ;
+ picture->m_frame_rate = 12.0f ;
+ picture->m_frame = 0.0f ;
+ picture->m_enable_bits = 0 ;
+ picture->m_image_frame = 0 ;
+ picture->m_image_frame2 = 0 ;
+ picture->m_palette_frame = 0 ;
+ picture->m_palette_frame2 = 0 ;
+ picture->m_dissolve = 0.0f ;
+ picture->m_image_crop[ 0 ] = 0.0f ;
+ picture->m_image_crop[ 1 ] = 0.0f ;
+ picture->m_image_crop[ 2 ] = 1.0f ;
+ picture->m_image_crop[ 3 ] = 1.0f ;
+
+ if ( chunk != 0 && !func_0015A8AC( picture, chunk ) ) {
+  func_0015A5E4( picture ) ;
+  return 0 ;
+ }
+ return picture ;
+}
 
 void func_0015A5E4( SceGimPicture *picture )
 {

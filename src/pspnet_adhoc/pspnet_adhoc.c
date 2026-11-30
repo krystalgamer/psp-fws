@@ -635,7 +635,50 @@ void adhocDescWakeup(SceNetAdhocDesc *d, s32 events) {
     }
 }
 
+#if FW_VERSION <= 152
+s32 sceNetAdhocPdpCreate(SceNetEtherAddr *saddr, u16 sport, u32 bufsize, s32 flag)
+{
+	SceNetAdhocDesc *so;
+	s32 s;
+	s32 ret;
+	s32 id;
+
+	if (saddr == NULL)
+		return 0x80410711;
+	s = _sce_pspnet_spllock();
+	if (g_adhocInit == 0) {
+		ret = 0x80410712;
+		goto out;
+	}
+	id = adhocDescAllocId();
+	if (id < 0) {
+		ret = 0x8041070F;
+		goto out;
+	}
+	if ((ret = adhocDescAlloc(1, &so)) < 0)
+		goto out;
+	if ((ret = pdpAttach(so)) < 0)
+		goto err1;
+	if ((ret = pdpSetRcvBuf(so->pcb, bufsize)) < 0)
+		goto err2;
+	if ((ret = pdpBind(so->pcb, saddr, sport)) < 0)
+		goto err3;
+	so->id = id;
+	_sce_pspnet_splunlock(s);
+	return id;
+err3:
+	pdpFlush(so->pcb);
+err2:
+	pdpDetach(so);
+err1:
+	adhocDescFree(so);
+out:
+	_sce_pspnet_splunlock(s);
+	return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc", sceNetAdhocPdpCreate);
+#endif
 
 #if FW_VERSION < 201
 s32 sceNetAdhocPdpSend(s32 id, const SceNetEtherAddr *daddr, u16 dport, const void *data, s32 len, u32 timeout, s32 nonblock) {
@@ -1419,7 +1462,49 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc", pdpInput);
 INCLUDE_ASM("nonmatchings/pspnet_adhoc", func_000022FC);
 #endif
 
+#if FW_VERSION <= 152
+s32 sceNetAdhocGetPdpStat(s32 *buflen, SceNetAdhocPdpStat *buf)
+{
+	SceNetAdhocPdpPcb *pcb;
+	SceNetAdhocPdpStat *st, *prev;
+	s32 s;
+	s32 ret;
+	s32 len;
+
+	ret = 0;
+	prev = NULL;
+	len = 0;
+	if (buflen == NULL)
+		return 0x80410711;
+	s = _sce_pspnet_spllock();
+	if (g_adhocInit == 0) {
+		ret = 0x80410712;
+		goto out;
+	}
+	for (pcb = g_pdpList.first; pcb != NULL; pcb = pcb->next) {
+		if (buf != NULL) {
+			if (*buflen < len + sizeof(*st))
+				break;
+			st = (SceNetAdhocPdpStat *)((char *)buf + len);
+			st->next = NULL;
+			st->id = pcb->desc->id;
+			st->laddr = pcb->laddr;
+			st->lport = pcb->lport;
+			st->rcv_sb_cc = pcb->rcvcc;
+			if (prev != NULL)
+				prev->next = st;
+			prev = st;
+		}
+		len += sizeof(*st);
+	}
+out:
+	_sce_pspnet_splunlock(s);
+	*buflen = len;
+	return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc", sceNetAdhocGetPdpStat);
+#endif
 
 s32 pdpInit(void) {
     g_pdpList.first = NULL;
@@ -3659,7 +3744,53 @@ s32 ptpPoll(SceNetAdhocDesc *d, s32 events) {
     return ret;
 }
 
+#if FW_VERSION <= 152
+s32 sceNetAdhocGetPtpStat(s32 *buflen, SceNetAdhocPtpStat *buf)
+{
+	SceNetAdhocPtpPcb *pcb;
+	SceNetAdhocPtpStat *st, *prev;
+	s32 s;
+	s32 ret;
+	s32 len;
+
+	ret = 0;
+	prev = NULL;
+	len = 0;
+	if (buflen == NULL)
+		return 0x80410711;
+	s = _sce_pspnet_spllock();
+	if (g_adhocInit == 0) {
+		ret = 0x80410712;
+		goto out;
+	}
+	for (pcb = g_ptpList.first; pcb != NULL; pcb = pcb->next) {
+		if (buf != NULL) {
+			if (*buflen < len + sizeof(*st))
+				break;
+			st = (SceNetAdhocPtpStat *)((char *)buf + len);
+			st->next = NULL;
+			st->id = pcb->desc->id;
+			st->laddr = pcb->laddr;
+			st->paddr = pcb->paddr;
+			st->lport = pcb->lport;
+			st->pport = pcb->pport;
+			st->snd_sb_cc = pcb->snd.cc;
+			st->rcv_sb_cc = pcb->rcv.cc;
+			st->state = pcb->state;
+			if (prev != NULL)
+				prev->next = st;
+			prev = st;
+		}
+		len += sizeof(*st);
+	}
+out:
+	_sce_pspnet_splunlock(s);
+	*buflen = len;
+	return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc", sceNetAdhocGetPtpStat);
+#endif
 
 s32 ptpInit(void) {
     g_ptpList.first = NULL;

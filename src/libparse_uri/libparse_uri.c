@@ -5,6 +5,9 @@
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "libparse_uri_decls.h"
+#if FW_VERSION <= 152
+extern const char D_00002E10[];
+#endif
 
 #if (FW_VERSION >= 150 && FW_VERSION < 282) || FW_VERSION >= 300
 INCLUDE_ASM("nonmatchings/libparse_uri", func_00000000);
@@ -182,11 +185,40 @@ INCLUDE_ASM("nonmatchings/libparse_uri", func_0000196C);
 INCLUDE_ASM("nonmatchings/libparse_uri", func_00001AEC);
 #endif
 
+#if FW_VERSION <= 152
+char func_00001B2C(char c)
+{
+	int f = D_00002E10[c + 1];
+
+	if (f & 2)
+		c -= 0x20;
+	return c;
+}
+#else
 INCLUDE_ASM("nonmatchings/libparse_uri", func_00001B2C);
+#endif
 
+#if FW_VERSION <= 152
+char func_00001B58(char c)
+{
+	int f = D_00002E10[c + 1];
+
+	if (f & 1)
+		c += 0x20;
+	return c;
+}
+#else
 INCLUDE_ASM("nonmatchings/libparse_uri", func_00001B58);
+#endif
 
+#if FW_VERSION <= 152
+char func_00001B84(int c)
+{
+	return D_00002E10[c + 1];
+}
+#else
 INCLUDE_ASM("nonmatchings/libparse_uri", func_00001B84);
+#endif
 
 #if FW_VERSION < 282
 M2C_UNK *func_0000181C(void) {

@@ -1,5 +1,5 @@
 /* compiler[151]: 1.6.1 */
-/* cflags[151]: -O2 */
+/* cflags[151]: -O2 -fno-merge-constants */
 /* SDK gmo_bone.o (cc1 1.6.1), after psp-compiler-ground decomp_src/umdt/graphics_model/gmo_bone.c */
 #include "common.h"
 
@@ -267,7 +267,16 @@ _Bool func_00154E14( SceGmoBone *bone, const float *weights, int n_weights )
  return 1 ;
 }
 
-INCLUDE_ASM("nonmatchings/paf_151_gmo_bone", func_00154EA4);
+void func_00154EA4( float *weights, int n_weights, float index )
+{
+ memset( weights, 0, sizeof( float ) * n_weights ) ;
+ int index2 = (int)floorf( index ) ;
+ if ( index2 < 0 ) index2 = 0 ;
+ if ( index2 > n_weights - 2 ) index2 = n_weights - 2 ;
+ index -= (float)index2 ;
+ weights[ index2 + 0 ] = 1.0f - index ;
+ weights[ index2 + 1 ] = index ;
+}
 
 mat4 *func_00154F30( mat4 *dst, const mat4 *src1, const mat4 *src2 )
 {
@@ -314,13 +323,106 @@ vec4 *func_00155100( vec4 *dst, const vec4 *src1, float src2 )
  return dst ;
 }
 
-INCLUDE_ASM("nonmatchings/paf_151_gmo_bone", func_00155138);
+float *func_00155138( float *dst, const float *src1, const float *src2, int dim, float rate )
+{
+ if ( rate >= 1.0f ) return (float *)memcpy( dst, src2, sizeof( float ) * dim ) ;
+ if ( rate <= 0.0f ) return (float *)memcpy( dst, src1, sizeof( float ) * dim ) ;
+ float *dp = dst ;
+ { int i ; for ( i = 0 ; i < dim ; i ++ ) {
+  float a = *( src1 ++ ) ;
+  float b = *( src2 ++ ) ;
+  *( dp ++ ) = ( b - a ) * rate + a ;
+ } }
+ return dst ;
+}
 
-INCLUDE_ASM("nonmatchings/paf_151_gmo_bone", func_001551DC);
+mat4 *func_001551DC( mat4 *dst, const quat *src )
+{
+ float x = src->x ;
+ float y = src->y ;
+ float z = src->z ;
+ float w = src->w ;
+ float *m = (float *)dst ;
+ m[ 0 ] = 1 - 2 * y * y - 2 * z * z ;
+ m[ 1 ] = 2 * x * y + 2 * w * z ;
+ m[ 2 ] = 2 * z * x - 2 * w * y ;
+ m[ 3 ] = 0 ;
+ m[ 4 ] = 2 * x * y - 2 * w * z ;
+ m[ 5 ] = 1 - 2 * x * x - 2 * z * z ;
+ m[ 6 ] = 2 * y * z + 2 * w * x ;
+ m[ 7 ] = 0 ;
+ m[ 8 ] = 2 * z * x + 2 * w * y ;
+ m[ 9 ] = 2 * y * z - 2 * w * x ;
+ m[ 10 ] = 1 - 2 * x * x - 2 * y * y ;
+ m[ 11 ] = 0 ;
+ m[ 12 ] = 0 ;
+ m[ 13 ] = 0 ;
+ m[ 14 ] = 0 ;
+ m[ 15 ] = 1 ;
+ return dst ;
+}
 
-INCLUDE_ASM("nonmatchings/paf_151_gmo_bone", func_0015529C);
+quat *func_0015529C( quat *dst, const vec3 *src )
+{
+ float x = src->x * 0.5f ;
+ float y = src->y * 0.5f ;
+ float z = src->z * 0.5f ;
+ float cx = cosf( x ) ;
+ float sx = sinf( x ) ;
+ float cy = cosf( y ) ;
+ float sy = sinf( y ) ;
+ float cz = cosf( z ) ;
+ float sz = sinf( z ) ;
+ dst->x = cz * cy * sx - cx * sz * sy ;
+ dst->y = cx * cz * sy + cy * sz * sx ;
+ dst->z = cx * cy * sz - cz * sy * sx ;
+ dst->w = cz * cy * cx + sz * sy * sx ;
+ return dst ;
+}
 
-INCLUDE_ASM("nonmatchings/paf_151_gmo_bone", func_001553B0);
+quat *func_001553B0( quat *dst, const vec3 *src )
+{
+ float x = src->x * 0.5f ;
+ float y = src->y * 0.5f ;
+ float z = src->z * 0.5f ;
+ float cx = cosf( x ) ;
+ float sx = sinf( x ) ;
+ float cy = cosf( y ) ;
+ float sy = sinf( y ) ;
+ float cz = cosf( z ) ;
+ float sz = sinf( z ) ;
+ dst->x = cy * cz * sx + sy * cx * sz ;
+ dst->y = sy * cx * cz - cy * sx * sz ;
+ dst->z = cy * cx * sz - sy * cz * sx ;
+ dst->w = cy * cx * cz + sy * sx * sz ;
+ return dst ;
+}
 
-INCLUDE_ASM("nonmatchings/paf_151_gmo_bone", func_001554C0);
+quat *func_001554C0( quat *dst, const quat *src1, const quat *src2, float rate )
+{
+ if ( rate >= 1.0f ) return (quat *)memcpy( dst, src2, sizeof( quat ) ) ;
+ if ( rate <= 0.0f ) return (quat *)memcpy( dst, src1, sizeof( quat ) ) ;
+ float c = src1->x * src2->x + src1->y * src2->y + src1->z * src2->z + src1->w * src2->w ;
+ int reverse = 0 ;
+ if ( c < 0.0f ) {
+  c = - c ;
+  reverse = 1 ;
+ }
+ if ( c < 1.0f ) {
+  float angle = acosf( c ) ;
+  float s = sinf( angle ) ;
+  if ( s != 0.0f ) {
+   float r1 = sinf( ( 1 - rate ) * angle ) / s ;
+   float r2 = sinf( rate * angle ) / s ;
+   if ( reverse ) r2 = - r2 ;
+   dst->x = src1->x * r1 + src2->x * r2 ;
+   dst->y = src1->y * r1 + src2->y * r2 ;
+   dst->z = src1->z * r1 + src2->z * r2 ;
+   dst->w = src1->w * r1 + src2->w * r2 ;
+   return dst ;
+  }
+ }
+ *dst = *src2 ;
+ return dst ;
+}
 #endif
