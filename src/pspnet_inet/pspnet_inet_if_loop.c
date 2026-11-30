@@ -39,7 +39,7 @@ s32 loioctl(struct ifnet *ifp, u32 cmd, void *data) {
 }
 
 #if FW_VERSION < 201
-void loopattach(void) {
+void loopattach(s32 n) {
     struct ifnet *ifp = &loif;
 
     func_0002CCAC(ifp->if_xname, "lo%d", 0);
@@ -54,7 +54,7 @@ void loopattach(void) {
     _sce_pspnet_if_attach(ifp);
 }
 #else
-void loopattach(void) {
+void loopattach(s32 n) {
     struct ifnet *ifp = &loif;
 
     sceNetSprintf(ifp->if_xname, "lo%d", 0);

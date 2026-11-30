@@ -7,7 +7,35 @@
 #include "pspnet_inet_decls.h"
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetInetInit);
+s32 sceNetInetInit(void) {
+    struct in_addr addr, mask;
+    s32 ret;
+
+    if ((ret = func_00001C80()) < 0)
+        goto fail;
+    func_000042F4();
+    if ((ret = func_00001D50()) < 0)
+        goto fail;
+    if ((ret = _sce_pspnet_start_of_inet_module_in_ifhandle_ether(arp_ifinit)) < 0)
+        goto fail;
+    if ((ret = func_0000963C()) < 0)
+        goto fail;
+    if ((ret = func_0000999C()) < 0)
+        goto fail;
+    if ((ret = _sce_pspnet_start_of_inet_module_in_netintr(ipintr, func_0000FDC0)) < 0)
+        goto fail;
+    func_00001584();
+    loopattach(1);
+    addr.s_addr = htonl(0x7F000001);
+    mask.s_addr = htonl(0xFF000000);
+    if ((ret = sceNetConfigSetIfaddr("lo0", &addr, 0, &mask)) < 0)
+        goto fail;
+    return 0;
+
+fail:
+    sceNetInetTerm();
+    return ret;
+}
 
 s32 sceNetInetTerm(void) {
     INET_STACK_CHECK(0xFF0);
@@ -168,8 +196,8 @@ INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetInetGetTcpcbstat);
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetInetGetUdpcbstat);
 
 #if FW_VERSION < 282
-void func_00001D50(void) {
-    _sce_pspnet_start_of_inet_module_in_sched(&func_00001BE4, func_00001DD8);
+s32 func_00001D50(void) {
+    return _sce_pspnet_start_of_inet_module_in_sched(&func_00001BE4, func_00001DD8);
 }
 
 s32 func_00001D78(void) {

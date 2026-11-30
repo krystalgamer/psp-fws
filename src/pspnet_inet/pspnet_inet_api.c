@@ -1140,8 +1140,8 @@ s32 func_00009788(struct socket *so, s32 cmd, void *data, void *ifp) {
 }
 
 #if FW_VERSION < 282
-void func_0000963C(void) {
-    _sce_pspnet_start_of_inet_module_in_if_core(&link_rtrequest, func_000097BC, func_000093F0, func_0000940C, &func_000095AC, &func_00009650, func_00009548, func_00009564, func_000095A4, func_000095C0, func_000095DC, &func_00009764, &func_00009788);
+s32 func_0000963C(void) {
+    return _sce_pspnet_start_of_inet_module_in_if_core(&link_rtrequest, func_000097BC, func_000093F0, func_0000940C, &func_000095AC, &func_00009650, func_00009548, func_00009564, func_000095A4, func_000095C0, func_000095DC, &func_00009764, &func_00009788);
 }
 
 s32 func_000096D0(void) {
@@ -1251,8 +1251,8 @@ s32 func_00009984(void) {
     return 0;
 }
 
-void func_0000999C(void) {
-    _sce_pspnet_start_of_inet_module_in_if_ethersubr_core(&func_00009B84, &func_00009A14, &func_00009A58, &ether_multiaddr);
+s32 func_0000999C(void) {
+    return _sce_pspnet_start_of_inet_module_in_if_ethersubr_core(&func_00009B84, &func_00009A14, &func_00009A58, &ether_multiaddr);
 }
 
 s32 func_000099D4(void) {
