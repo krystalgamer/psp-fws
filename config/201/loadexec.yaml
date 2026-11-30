@@ -15,6 +15,7 @@ options:
   cache_path: tmp/build/201/.splat_cache.loadexec
   symbol_addrs_path:
     - config/201/symbol_addrs.loadexec.txt
+    - config/201/func_starts.loadexec.txt
     - tmp/build/201/prx_syms.loadexec.txt
   reloc_addrs_path: [tmp/build/201/reloc_addrs.loadexec.txt]
   asset_path: tmp/assets/201/loadexec

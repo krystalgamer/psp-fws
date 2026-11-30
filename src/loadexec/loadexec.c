@@ -178,6 +178,154 @@ s32 func_00000A68(void)
 INCLUDE_ASM("nonmatchings/loadexec", func_00000C18);
 #endif
 
+#if FW_VERSION == 151
+INCLUDE_RODATA("nonmatchings/loadexec", D_00002C50);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_00002C58);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_00002C80);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_00002CA8);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_00002CD4);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_00002CE0);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_00002CEC);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_00002D18);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_00002D40);
+
+INCLUDE_ASM("nonmatchings/loadexec", func_00000D28);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_RODATA("nonmatchings/loadexec", D_00002C60);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_00002C68);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_00002C90);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_00002CB8);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_00002CE4);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_00002CF0);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_00002CFC);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_00002D28);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_00002D50);
+
+INCLUDE_ASM("nonmatchings/loadexec", func_00000D38);
+#endif
+
+#if FW_VERSION == 260
+INCLUDE_RODATA("nonmatchings/loadexec", D_00002F98);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_00002FA0);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_00002FC8);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_00002FF0);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_0000301C);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_00003028);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_00003034);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_00003060);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_00003088);
+#endif
+
+#if FW_VERSION == 201
+INCLUDE_RODATA("nonmatchings/loadexec", D_00002E08);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_00002E10);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_00002E38);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_00002E60);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_00002E8C);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_00002E98);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_00002EA4);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_00002ED0);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_00002EF8);
+#endif
+
+#if FW_VERSION == 270
+INCLUDE_RODATA("nonmatchings/loadexec", D_000030DC);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_000030E4);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_0000310C);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_00003134);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_00003160);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_0000316C);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_00003178);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_000031A4);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_000031CC);
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_RODATA("nonmatchings/loadexec", D_00002998);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_000029A0);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_000029C8);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_000029F0);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_00002A1C);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_00002A28);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_00002A34);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_00002A60);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_00002A88);
+#endif
+
+#if FW_VERSION == 250
+INCLUDE_RODATA("nonmatchings/loadexec", D_00003000);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_00003008);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_00003030);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_00003058);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_00003084);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_00003090);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_0000309C);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_000030C8);
+
+INCLUDE_RODATA("nonmatchings/loadexec", D_000030F0);
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/loadexec", func_00000D80);
+#endif
+
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/loadexec", func_00000CA4);
 #endif
