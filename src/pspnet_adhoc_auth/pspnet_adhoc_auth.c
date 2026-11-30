@@ -509,7 +509,28 @@ void func_000015B0(void) {
 }
 #endif
 
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103
+int func_000015D4(void)
+{
+	static const char s0[] = "SceNetAdhocAuth";
+	int ret;
+	int i;
+
+	if (sceAdhocBBInit() < 0)
+		return 0x80410688;
+	for (i = 0; i < 16; i++) {
+		D_00004704[i].first = 0;
+		D_00004704[i].last = &D_00004704[i].first;
+	}
+	ret = sceKernelCreateSema(s0, 0, 1, 1, 0);
+	if (ret < 0)
+		return ret;
+	D_00004600 = ret;
+	return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_000015D4);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 303
 s32 func_00001290(void) {
