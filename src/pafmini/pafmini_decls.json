@@ -3,6 +3,7 @@
   "#pragma interface"
  ],
  "funcs": {
+  "D_000FFAB0": "#if FW_VERSION == 100\nM2C_UNK D_000FFAB0();\n#endif",
   "Heap_Alloc": "s32 Heap_Alloc(s32, s32, s32);",
   "Heap_CheckMemoryBounds": "s32 Heap_CheckMemoryBounds(void);",
   "Heap_Create": "s32 Heap_Create(s32, s32, s32);",

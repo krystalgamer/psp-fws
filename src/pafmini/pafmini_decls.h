@@ -3820,6 +3820,9 @@ extern void *pList;
 extern s32 queid;
 extern void *vram_top;
 
+#if FW_VERSION == 100
+M2C_UNK D_000FFAB0();
+#endif
 s32 Heap_Alloc(s32, s32, s32);
 s32 Heap_CheckMemoryBounds(void);
 s32 Heap_Create(s32, s32, s32);
