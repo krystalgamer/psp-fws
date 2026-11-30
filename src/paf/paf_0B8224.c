@@ -34,6 +34,10 @@ INCLUDE_RODATA("nonmatchings/paf_0B8224", D_00198784);
 
 INCLUDE_ASM("nonmatchings/paf_0B8224", _ZN3paf8DateTime6FormatEPwjPKw);
 
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/paf_0B8224", func_00067DE0);
+#endif
+
 #if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/paf_0B8224", _ZN3paf8DateTime3UTCEv);
 #endif

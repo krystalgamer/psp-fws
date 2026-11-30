@@ -176,6 +176,10 @@ typedef int (*SceWaveCallback)(int ch, void *buf, int size, int arg);
 
 INCLUDE_ASM("nonmatchings/pafmini_0F89D0", func_000F89D0);
 
+INCLUDE_ASM("nonmatchings/pafmini_0F89D0", func_000F8B28);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F89D0", func_000F8C18);
+
 int func_000F8C84(unsigned int ch)
 {
 	if (ch >= 8)
@@ -186,6 +190,8 @@ int func_000F8C84(unsigned int ch)
 INCLUDE_ASM("nonmatchings/pafmini_0F89D0", func_000F8CB8);
 
 INCLUDE_ASM("nonmatchings/pafmini_0F89D0", func_000F8E10);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F89D0", func_000F8E24);
 
 INCLUDE_ASM("nonmatchings/pafmini_0F89D0", func_000F8F1C);
 
@@ -259,6 +265,8 @@ int func_000F938C(unsigned int ch, int mode)
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_0F89D0", func_000F93EC);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F89D0", func_000F9478);
 
 int func_000F94D8(unsigned int ch)
 {

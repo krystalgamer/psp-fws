@@ -27,6 +27,10 @@ INCLUDE_ASM("nonmatchings/pafmini_019014", func_00019128);
 
 INCLUDE_ASM("nonmatchings/pafmini_019014", func_000191D0);
 
+#if FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pafmini_019014", func_000383B4);
+#endif
+
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_019014", func_00019278);
 #endif

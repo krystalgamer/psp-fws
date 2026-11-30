@@ -144,6 +144,8 @@ static void __checkUpdate(void)
 
 INCLUDE_ASM("nonmatchings/pafmini_0F7300", func_000F7738);
 
+INCLUDE_ASM("nonmatchings/pafmini_0F7300", func_000F78F0);
+
 void sceGumUpdateMatrix(void)
 {
 	__checkUpdate();
