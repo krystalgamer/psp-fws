@@ -3546,6 +3546,12 @@ extern M2C_UNK D_000D8F40;
 extern M2C_UNK D_000D9150;
 extern M2C_UNK D_000D9490;
 extern M2C_UNK D_000D9B60;
+#if FW_VERSION == 100
+extern float D_000DA37C;
+#endif
+#if FW_VERSION == 100
+extern float D_000DA398;
+#endif
 extern M2C_UNK D_000DAC9C;
 extern M2C_UNK D_000DACA8;
 extern M2C_UNK D_000DAD98;
@@ -5406,6 +5412,9 @@ s32 func_00077CFC(s32);
 #endif
 s32 func_00077D2C(s32, s32, s32, s32);
 s32 func_00077FE0(s32, s32, s32);
+#if FW_VERSION == 100
+s32 func_0007804C(void *arg0, s32 arg1, float fparg0);
+#endif
 s32 func_000780C0(struct Unk_func_000780C0_0 *arg0, M2C_UNK arg1, M2C_UNK arg2);
 s32 func_00078134(struct Unk_func_00078134_0 *arg0, M2C_UNK arg1, M2C_UNK arg2);
 s32 func_000781A8(struct Unk_func_000781A8_0 *arg0);
@@ -5428,6 +5437,12 @@ s32 func_00078548(s32);
 s32 func_0007857C(s32);
 s32 func_000785B0(s32);
 void func_000785E4(struct Unk_func_000785E4_0 *arg0);
+#if FW_VERSION == 100
+float func_00078614(void *arg0);
+#endif
+#if FW_VERSION == 100
+float func_0007862C(void *arg0);
+#endif
 s32 func_00078644(struct Unk_func_00078644_0 *arg0, s32 arg1, s32 arg2);
 s32 func_000786AC(struct Unk_func_000786AC_0 *arg0, s32 arg1);
 s32 func_000786E0(struct Unk_func_000786E0_0 *arg0, s32 arg1);
@@ -5437,6 +5452,9 @@ s32 func_00078760(s32);
 s32 func_00078798(s32);
 void func_000787D0(struct Unk_func_000787D0_0 *arg0);
 s32 func_00078800(struct Unk_func_00078800_0 *arg0);
+#if FW_VERSION == 100
+float func_00078838(void *arg0);
+#endif
 M2C_UNK func_00078850(s32 arg0);
 M2C_UNK func_00078880(s32);
 void func_00078940(void *arg0, s32 arg1);
@@ -5453,12 +5471,21 @@ M2C_UNK func_0007EE24(s32);
 s32 func_000805DC(void *arg0, s32 arg1);
 void func_00080CD4(void);
 void func_000813F0(struct Unk_func_000813F0_0 *arg0, struct Unk_func_000813F0_1 *arg1);
+#if FW_VERSION == 100
+void func_00081414(void *arg0, s32 arg1);
+#endif
 s32 func_00081478(s32);
 M2C_UNK func_000814CC(s32);
 #if FW_VERSION == 100
 void func_00082BE8(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 #endif
+#if FW_VERSION == 100
+void func_00082D88(void *arg0, void *arg1, s32 arg2, void *arg3);
+#endif
 void func_00082EBC(void);
+#if FW_VERSION == 100
+void func_00083510(void *arg0, void *arg1, s32 arg2, void *arg3);
+#endif
 M2C_UNK func_00084464(M2C_UNK, M2C_UNK);
 void func_000844BC(void);
 s32 func_000861E4(void *arg0, s32 arg1);
@@ -5548,6 +5575,12 @@ s32 func_0008A2E8(s32 arg0, void ***arg1);
 #endif
 s32 func_0008A314(struct Unk_func_0008A314_0 *arg0);
 D_000E202C_s *func_0008A364(void);
+#if FW_VERSION == 100
+float func_0008A6D0(void *arg0, void *arg1);
+#endif
+#if FW_VERSION == 100
+float func_0008A954(void *arg0, void *arg1);
+#endif
 M2C_UNK func_0008A9D8(...);
 s32 func_0008AFB0(s32 arg0);
 void func_0008B27C(s32 arg0, s32 arg1, s32 arg2);
@@ -5757,6 +5790,9 @@ s32 func_0009924C(void);
 void func_0009ACD4(void);
 void func_0009AFA8(void);
 s32 func_0009B04C(s32, s32);
+#if FW_VERSION == 100
+s32 func_0009B76C(void *arg0, s32 arg1, void *arg2);
+#endif
 void func_0009C174(void);
 s32 func_0009C6F8(void);
 s32 func_0009CE78(s32, s32);
@@ -5767,6 +5803,9 @@ s32 func_0009EA14(s32, s32);
 s32 func_0009ED0C(s32);
 void func_0009EDA0(s32 arg0);
 s32 func_0009F8B8(s32);
+#if FW_VERSION == 100
+u8 *func_000A05D8(void *arg0);
+#endif
 s32 func_000A0774(void *arg0);
 s32 func_000A07F0(void *arg0);
 void func_000A1978(s16 arg0, s16 arg1, s16 arg2);
@@ -5782,6 +5821,9 @@ s32 func_000A476C(void *arg0);
 void func_000A47CC(void *arg0);
 void func_000A4940(void *arg0);
 void func_000A4A14(void *arg0);
+#if FW_VERSION == 100
+void *func_000A4D30(void *arg0, float fparg0);
+#endif
 void func_000A60AC(void);
 M2C_UNK func_000A60D0(...);
 s32 func_000A615C(void);
@@ -6321,6 +6363,9 @@ void sce_paf_private_bcopy(const void *src, void *dst, s32 n);
 s32 sce_paf_private_check_leak(void);
 s32 sce_paf_private_check_leak2(void);
 M2C_UNK sce_paf_private_cosf(...);
+#if FW_VERSION == 100
+float sce_paf_private_fabsf(float fparg0);
+#endif
 M2C_UNK sce_paf_private_fclose(s32);
 s32 sce_paf_private_feof(struct Unk_scePaf_680513D9_0 *arg0);
 s32 sce_paf_private_ferror(struct Unk_scePaf_0B4C0DB6_0 *arg0);

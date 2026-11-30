@@ -1721,7 +1721,20 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00077F80);
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00077FD4);
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0007804C);
+#else
+s32 func_0007804C(void *arg0, s32 arg1, float fparg0) {
+    s32 temp_v0;
+    s32 var_v1;
+
+    temp_v0 = M2C_FIELD(arg0, s32 *, 0x1C);
+    if ((temp_v0 == 0) || (var_v1 = 0, (func_0004A184(temp_v0) != 0))) {
+        var_v1 = M2C_FIELD(M2C_FIELD(arg0, void **, 0), s32 (**)(void *, s32, float), 0x14)(arg0, arg1, fparg0);
+    }
+    return var_v1;
+}
+#endif
 
 s32 func_000780C0(struct Unk_func_000780C0_0 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     s32 temp_v0;
