@@ -1551,9 +1551,32 @@ INCLUDE_ASM("nonmatchings/isofs", func_000024C4);
 INCLUDE_ASM("nonmatchings/isofs", func_00002528);
 #endif
 
-#if FW_VERSION < 280
-INCLUDE_ASM("nonmatchings/isofs", func_000026E4);
+#if FW_VERSION < 150
+s32 func_000026E4(SceIoIob *iob, IsofsUnit *unit, SceSize size, void *buf) {
+    u32 args[8];
+    IsofsFile *file;
+    s32 ret;
 
+    if (iob == NULL || unit == NULL || buf == NULL)
+        return 0x80010016;
+    file = iob->i_private;
+    args[1] = 1;
+    args[0] = 0;
+    ret = sceIsofsReadFile(unit->blockDev, file, buf, size, args);
+    if (ret < 0)
+        return ret;
+    file->fpos += ret;
+    if ((u64)file->size < (u64)file->fpos)
+        file->fpos = file->size;
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 280
+INCLUDE_ASM("nonmatchings/isofs", func_000026E4);
+#endif
+
+#if FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/isofs", func_000027C0);
 
 INCLUDE_ASM("nonmatchings/isofs", func_000028B4);
@@ -1598,7 +1621,31 @@ INCLUDE_RODATA("nonmatchings/isofs", D_00008770);
 
 INCLUDE_ASM("nonmatchings/isofs", dvd_get_controlimg_lbn);
 
-INCLUDE_ASM("nonmatchings/isofs", func_00004D70);
+s32 func_00004D70(void) {
+    static const char s[] = "USER_L0.IMG;1";
+    char name[0x20];
+    u8 *rec;
+    u32 off = 0;
+    u32 len;
+    s32 ret;
+
+    for (;;) {
+        rec = (u8 *)D_00009B40 + off;
+        ret = 0x80010002;
+        if (rec[0] == 0)
+            break;
+        memcpy(name, rec + 0x21, rec[0x20]);
+        len = rec[0x20];
+        name[len] = '\0';
+        if (strncmp(name, s, len) == 0) {
+            D_00009B80 = rec[2] | (rec[3] << 8) | (rec[4] << 16) | (rec[5] << 24);
+            ret = 0;
+            break;
+        }
+        off += rec[0];
+    }
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/isofs", func_00004E3C);
 
@@ -1673,9 +1720,7 @@ u8 func_00005054(void) {
 u8 func_00005060(void) {
     return D_00009C83;
 }
-#endif
 
-#if FW_VERSION == 152
 s32 func_0000506C(u32 arg0) {
     s32 temp_s1;
     s32 var_v0;
@@ -1688,26 +1733,15 @@ s32 func_0000506C(u32 arg0) {
     }
     return var_v0;
 }
+#endif
 
+#if FW_VERSION == 152
 void func_000050B8(void *arg0) {
     sceUmd9660_driver_DB1AC979(M2C_FIELD(arg0, s32 *, 0xA0));
 }
 #endif
 
 #if FW_VERSION < 152
-s32 func_0000506C(u32 arg0) {
-    s32 temp_s1;
-    s32 var_v0;
-
-    if (sceUmd9660_driver_2C6C3F4C() < arg0) {
-        temp_s1 = (arg0 - sceUmd9660_driver_2C6C3F4C()) - 1;
-        var_v0 = sceUmd9660_driver_C7CD9CE8() + temp_s1;
-    } else {
-        var_v0 = sceUmd9660_driver_44EF600C() + arg0;
-    }
-    return var_v0;
-}
-
 void func_000050CC(void *arg0) {
     sceUmd9660_driver_DB1AC979(M2C_FIELD(arg0, s32 *, 0xA0));
 }
