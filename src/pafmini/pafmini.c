@@ -2681,7 +2681,7 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000C9C0);
 INCLUDE_ASM("nonmatchings/pafmini", func_0000CA14);
 #endif
 
-Class_000D1940::~Class_000D1940() {
+paf::PhEvent::~PhEvent() {
 }
 
 Class_000D1930::~Class_000D1930() {

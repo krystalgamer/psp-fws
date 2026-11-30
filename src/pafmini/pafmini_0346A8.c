@@ -1327,62 +1327,36 @@ s32 func_00040B4C(void) {
     return 0;
 }
 
-void func_00040B54(struct Unk_func_00040B54_0 *arg0) {
-    arg0->unk0 = &D_000D1940;
-    arg0->unk4 = 0x110000;
-    arg0->unk8 = 0;
-    arg0->unk1C = 0;
+paf::PhEvent::PhEvent() {
+    this->type = 0x110000;
+    this->unk8 = 0;
+    this->unk1C = 0;
 }
 
-void _ZN3paf7PhEventC1Ev(struct Unk_scePaf_2313DDCA_0 *arg0) {
-    arg0->unk0 = &D_000D1940;
-    arg0->unk4 = 0x110000;
-    arg0->unk8 = 0;
-    arg0->unk1C = 0;
+
+paf::PhEvent::PhEvent(u32 arg1, s32 arg2) {
+    this->type = (arg1 & 0xFFFF) | 0x410000;
+    this->unk8 = 0;
+    this->unk1C = arg2;
 }
 
-void func_00040B94(struct Unk_func_00040B94_0 *arg0, s32 arg1, s32 arg2) {
-    arg0->unk1C = arg2;
-    arg0->unk0 = &D_000D1940;
-    arg0->unk4 = (s32) ((arg1 & 0xFFFF) | 0x410000);
-    arg0->unk8 = 0;
-}
-
-void func_00040BBC(struct Unk_func_00040BBC_0 *arg0, s32 arg1, s32 arg2) {
-    arg0->unk1C = arg2;
-    arg0->unk0 = &D_000D1940;
-    arg0->unk4 = (s32) ((arg1 & 0xFFFF) | 0x410000);
-    arg0->unk8 = 0;
-}
 
 #if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00040BE4);
 #else
-void func_00040BE4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    M2C_FIELD(arg0, s32 *, 0x18) = arg7;
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000D1940;
-    M2C_FIELD(arg0, s32 *, 4) = (s32) ((arg2 & 0xFFFF0000) | (arg1 & 0xFFFF));
-    M2C_FIELD(arg0, s32 *, 8) = arg3;
-    M2C_FIELD(arg0, s32 *, 0xC) = arg4;
-    M2C_FIELD(arg0, s32 *, 0x10) = arg5;
-    M2C_FIELD(arg0, s32 *, 0x14) = arg6;
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+paf::PhEvent::PhEvent(u32 arg1, u32 arg2, u32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+    this->type = (arg2 & 0xFFFF0000) | (arg1 & 0xFFFF);
+    this->unk8 = arg3;
+    this->unkC = arg4;
+    this->unk10 = arg5;
+    this->unk14 = arg6;
+    this->unk1C = 0;
+    this->unk18 = arg7;
 }
 #endif
 
 #if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf7PhEventC1Ejjjiiii);
-#else
-void _ZN3paf7PhEventC1Ejjjiiii(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    M2C_FIELD(arg0, s32 *, 0x18) = arg7;
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000D1940;
-    M2C_FIELD(arg0, s32 *, 4) = (s32) ((arg2 & 0xFFFF0000) | (arg1 & 0xFFFF));
-    M2C_FIELD(arg0, s32 *, 8) = arg3;
-    M2C_FIELD(arg0, s32 *, 0xC) = arg4;
-    M2C_FIELD(arg0, s32 *, 0x10) = arg5;
-    M2C_FIELD(arg0, s32 *, 0x14) = arg6;
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-}
 #endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00040C54);

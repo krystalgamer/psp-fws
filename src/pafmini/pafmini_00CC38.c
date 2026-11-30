@@ -47,7 +47,7 @@ __asm__(".globl _ZTV14Class_000D1930\n_ZTV14Class_000D1930 = D_000D1930 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/pafmini_00CC38", D_000D1940);
 
-__asm__(".globl _ZTV14Class_000D1940\n_ZTV14Class_000D1940 = D_000D1940 - 8\n");
+__asm__(".globl _ZTVN3paf7PhEventE\n_ZTVN3paf7PhEventE = D_000D1940 - 8\n");
 
 INCLUDE_ASM("nonmatchings/pafmini_00CC38", func_0000CCDC);
 

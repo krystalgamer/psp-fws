@@ -20,390 +20,10 @@ void PSJS_Malloc(unsigned int);
 #endif
 
 #ifdef __cplusplus
-class vec4;
-class psjsvector;
-class psjsstring_impl;
-class psjsstring;
-class psjsname;
-namespace paf { class SurfacePool; }
-namespace paf { class PhSRender; }
-namespace paf { class PhEvent; }
-class PSJSValueImpl;
-class PSJSValue;
-class PSJSObject;
-class PSJSFile;
-class PSJSContext;
-class PSJSAPIEntry;
-class PSJSContext {
-public:
-    void SetUserData(void*);
-    void RegistGlobal(char const*, PSJSValueImpl*);
-    void GetUserData() const;
-    void Load(PSJSFile const*);
-    void RegistStandard();
-    void RegistMethodToObj(PSJSValue&, PSJSAPIEntry const*);
-    void RegistExtensionVector();
-    void FindGlobal(char const*) const;
-    void SetException(PSJSValue const&);
-    void RegistGlobal(char const*, int);
-};
-class PSJSError {
-public:
-    void IsSubClass(unsigned short const*) const;
-};
-class PSJSExec {
-public:
-    void FinalizeExecSync();
-};
-class PSJSHeap {
-public:
-    void private_malloc(unsigned int);
-    void private_free(void*);
-};
-class PSJSObject {
-public:
-    void DelAttr(psjsname const&);
-    void DelAttr(int);
-    void SetAttr(psjsname const&, PSJSValue const&);
-    void SetAttr(int, PSJSValue const&);
-    void IsSubClass(unsigned short const*) const;
-    void GetAttr(psjsname const&, PSJSValue*) const;
-    void GetAttr(int, PSJSValue*) const;
-};
-class PSJSPage {
-public:
-    void IsOpen() const;
-};
-class PSJSPageTable {
-public:
-    void PageCloseAll(paf::View*);
-};
-class PSJSValue {
-public:
-    void SetAttr(psjsname const&, PSJSValue const&);
-    void ToBool() const;
-    void GetAttr(PSJSContext const&, psjsname const&, PSJSValue*) const;
-    void IsClass(unsigned short const*) const;
-    void ToFloat() const;
-    void ToInt32() const;
-    void ToUint32() const;
-    void Assign(PSJSContext const&, PSJSValueImpl*);
-    void ToString() const;
-    void SetPrototype(PSJSValue const&);
-    void IsSubClass(unsigned short const*) const;
-    void ToNumber(PSJSContext const&) const;
-};
-class PSJSValueImpl {
-public:
-    void NewFromPool(PSJSContext const&);
-    void NewFromPool(PSJSContext const&, PSJSObject*);
-    void NewFromPool(PSJSContext const&, psjsstring const&);
-    void NewFromPool(PSJSContext const&, float);
-    void NewFromPool(PSJSContext const&, int);
-    void DecRef();
-    void NewFromPool(PSJSContext const&, psjsvector const&);
-};
-extern "C++" {
-namespace paf {
-    void Sleep(int);
-}
-}
-namespace paf {
-class Cond {
-public:
-    s32 Wait();
-    void Notify();
-    ~Cond();
-};
-}
-namespace paf {
-class CriticalSection {
-public:
-    void Enter();
-    void Leave();
-};
-}
-namespace paf {
-class Framework {
-public:
-    s32 Instance();
-};
-}
-namespace paf {
-class Image {
-public:
-    s32 Convert32();
-    s32 Copy();
-    s32 GetErrorType();
-    s32 CopyWithEdge();
-    s32 Mirror();
-};
-}
-namespace paf {
-class MiconPointee {
-public:
-    void AddRef();
-    void Release();
-};
-}
-namespace paf {
-class PhAppear {
-public:
-    M2C_UNK * ShadowRender();
-};
-}
-namespace paf {
-class PhApplication {
-public:
-    void StartDispList();
-    void FinishDispList();
-    M2C_UNK * GetRootSurface();
-};
-}
-namespace paf {
-class PhButton {
-public:
-    s32 IsInherit(char const*) const;
-    s32 WidgetType();
-};
-}
-namespace paf {
-class PhClock {
-public:
-    void WidgetType();
-    void SetFormat(int, int);
-    void SetShadowRender(paf::PhSRender*);
-};
-}
-namespace paf {
-class PhHandler {
-public:
-    s32 HandlePointEvent(paf::PhEvent*);
-    s32 HandleCommandEvent(paf::PhEvent*);
-    s32 PauseTimerAll();
-    s32 StartTimerAll();
-    int DoCallBack(int, paf::PhEvent*);
-    int HandleKeycodeEvent(paf::PhEvent*);
-    int HandleSystemEvent(paf::PhEvent*);
-    int KillTimerCB(int);
-    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
-};
-}
-namespace paf {
-class PhIPAddr {
-public:
-    s32 WidgetType();
-};
-}
-namespace paf {
-class PhInfoList {
-public:
-    s32 WidgetType();
-};
-}
-namespace paf {
-class PhItemSpin {
-public:
-    void WidgetType();
-};
-}
-namespace paf {
-class PhLabelText {
-public:
-    void ReleaseSurface();
-    void SetPrivateSurfacePool(paf::SurfacePool*);
-};
-}
-namespace paf {
-class PhList {
-public:
-    void Redraw();
-    int SetItemNum(int);
-};
-}
-namespace paf {
-class PhMenuList {
-public:
-    s32 WidgetType();
-    s32 SetItemNum(int);
-};
-}
-namespace paf {
-class PhMicon {
-public:
-    void GetBGColor() const;
-    void GetChannels() const;
-    void GetRepeat() const;
-    void GetVolume() const;
-    void GetLoop() const;
-    void GetWidth() const;
-    void GetHeight() const;
-    void GetTime() const;
-};
-}
-namespace paf {
-class PhModel {
-public:
-    void WidgetType();
-    void SetPatchDivide(int);
-    void SetModel(void*, int);
-    void SetCurrentMotion(int, float);
-    void GetMotionCount() const;
-    void GetFrame() const;
-    void SetFrameLoop(float, float);
-    void SetFrameRepeat(int);
-    void SetFrame(float);
-    void SetFrameRate(float);
-    void GetCurrentMotion() const;
-};
-}
-namespace paf {
-class PhNumSpin {
-public:
-    s32 WidgetType();
-};
-}
-namespace paf {
-class PhPlane {
-public:
-    s32 WidgetType();
-};
-}
-namespace paf {
-class PhProgress {
-public:
-    s32 WidgetType();
-    void SetShadowRender(paf::PhSRender*);
-};
-}
-namespace paf {
-class PhSRender {
-public:
-    s32 SetStyle(int, float);
-    s32 SetStyle(int, vec4 const&);
-    s32 GetStyle(int, bool&) const;
-    s32 GetStyle(int, float&) const;
-    s32 GetStyle(int, vec4&) const;
-    int GetStyle(int, int&) const;
-    int SetStyle(int, int);
-};
-}
-namespace paf {
-class PhScene {
-public:
-    s32 WidgetType();
-};
-}
-namespace paf {
-class PhScroll {
-public:
-    s32 WidgetType();
-};
-}
-namespace paf {
-class PhSpin {
-public:
-    s32 WidgetType();
-    int SetSelected(int);
-};
-}
-namespace paf {
-class PhText {
-public:
-    s32 WidgetType();
-    void GetFirstLine() const;
-    s32 GetTextLength() const;
-    s32 GetLineCount() const;
-    s32 GetCurrentPos() const;
-    s32 EraseText(int);
-    void ReleaseSurface();
-};
-}
-namespace paf {
-class PhXmBar {
-public:
-    void SetListNum(int);
-    void SetFocusIndex(int, int);
-    void Redraw(int, int);
-    void DeleteItem(int, int, float);
-    void InsertItem(int, int);
-    void UpdateItems(int);
-    void AnimIconPlay(int, int, float);
-    void AnimIconStop(int, int);
-    void GetFocusedItemIndex(int);
-    void CloseOff(int, int, float, float);
-    void SelectOut(float);
-    void ScrollDown(float, paf::PhEvent*);
-    void ScrollLeft(float, paf::PhEvent*);
-    void ScrollRight(float, paf::PhEvent*);
-    void ScrollUp(float, paf::PhEvent*);
-    void WidgetType();
-    void SelectIn(float, float, float);
-    void SetOtherItemAlpha(float, float, float);
-    void SetTopAlpha(float, float, float);
-    void SetTopLabelAlpha(float, float, float);
-    void SetOtherTopAlpha(float, float, float);
-    void HideFade(float, float);
-    void SetFade(float, float, float);
-    void SetAlpha(float, float, float);
-    void ShowFade(float, float);
-    void HideLabel(int, float, float);
-    void ShowLabel(int, float, float);
-    void IconSize(int, int, vec4 const&, float, float);
-};
-}
-namespace paf {
-class PhXmItem {
-public:
-    s32 WidgetType();
-};
-}
-namespace paf {
-class PhXmList {
-public:
-    s32 WidgetType();
-    s32 SetItemNum(int);
-    s32 SetKeyMask(int);
-    int FocusIn(float);
-    int Redraw(int);
-};
-}
-namespace paf {
-class SurfaceBase {
-public:
-    s32 PixelsToBytes(int) const;
-};
-}
-namespace paf {
-class Thread {
-public:
-    void Join();
-};
-}
-class psjsname_impl {
-public:
-    void DecRef();
-};
-class psjsstring_impl {
-public:
-    void DecRef();
-    void compare(psjsstring_impl const*) const;
-};
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV14Class_000D1930 is data (vptr = label - 8 + 8) */
 class Class_000D1930 {
 public:
     virtual ~Class_000D1930();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_000D1940 is data (vptr = label - 8 + 8) */
-class Class_000D1940 {
-public:
-    virtual ~Class_000D1940();
 };
 #endif
 
@@ -846,6 +466,398 @@ struct D_00106F70_s {
 #define LAYOUT_282_M16 (-16)
 #else
 #define LAYOUT_282_M16 0
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTVN3paf7PhEventE is data (D_000D1940 - 8 in 1.00) */
+namespace paf {
+class PhEvent {
+public:
+    PhEvent();
+    PhEvent(u32 type, s32 arg);
+    PhEvent(u32 type, u32 mod, u32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+    virtual ~PhEvent();
+    u32 type;   /* low 16 bits: event, high 16 bits: modifier */
+    u32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+};
+}
+#endif
+
+#ifdef __cplusplus
+class vec4;
+class psjsvector;
+class psjsstring_impl;
+class psjsstring;
+class psjsname;
+namespace paf { class SurfacePool; }
+namespace paf { class PhSRender; }
+namespace paf { class PhEvent; }
+class PSJSValueImpl;
+class PSJSValue;
+class PSJSObject;
+class PSJSFile;
+class PSJSContext;
+class PSJSAPIEntry;
+class PSJSContext {
+public:
+    void SetUserData(void*);
+    void RegistGlobal(char const*, PSJSValueImpl*);
+    void GetUserData() const;
+    void Load(PSJSFile const*);
+    void RegistStandard();
+    void RegistMethodToObj(PSJSValue&, PSJSAPIEntry const*);
+    void RegistExtensionVector();
+    void FindGlobal(char const*) const;
+    void SetException(PSJSValue const&);
+    void RegistGlobal(char const*, int);
+};
+class PSJSError {
+public:
+    void IsSubClass(unsigned short const*) const;
+};
+class PSJSExec {
+public:
+    void FinalizeExecSync();
+};
+class PSJSHeap {
+public:
+    void private_malloc(unsigned int);
+    void private_free(void*);
+};
+class PSJSObject {
+public:
+    void DelAttr(psjsname const&);
+    void DelAttr(int);
+    void SetAttr(psjsname const&, PSJSValue const&);
+    void SetAttr(int, PSJSValue const&);
+    void IsSubClass(unsigned short const*) const;
+    void GetAttr(psjsname const&, PSJSValue*) const;
+    void GetAttr(int, PSJSValue*) const;
+};
+class PSJSPage {
+public:
+    void IsOpen() const;
+};
+class PSJSPageTable {
+public:
+    void PageCloseAll(paf::View*);
+};
+class PSJSValue {
+public:
+    void SetAttr(psjsname const&, PSJSValue const&);
+    void ToBool() const;
+    void GetAttr(PSJSContext const&, psjsname const&, PSJSValue*) const;
+    void IsClass(unsigned short const*) const;
+    void ToFloat() const;
+    void ToInt32() const;
+    void ToUint32() const;
+    void Assign(PSJSContext const&, PSJSValueImpl*);
+    void ToString() const;
+    void SetPrototype(PSJSValue const&);
+    void IsSubClass(unsigned short const*) const;
+    void ToNumber(PSJSContext const&) const;
+};
+class PSJSValueImpl {
+public:
+    void NewFromPool(PSJSContext const&);
+    void NewFromPool(PSJSContext const&, PSJSObject*);
+    void NewFromPool(PSJSContext const&, psjsstring const&);
+    void NewFromPool(PSJSContext const&, float);
+    void NewFromPool(PSJSContext const&, int);
+    void DecRef();
+    void NewFromPool(PSJSContext const&, psjsvector const&);
+};
+extern "C++" {
+namespace paf {
+    void Sleep(int);
+}
+}
+namespace paf {
+class Cond {
+public:
+    s32 Wait();
+    void Notify();
+    ~Cond();
+};
+}
+namespace paf {
+class CriticalSection {
+public:
+    void Enter();
+    void Leave();
+};
+}
+namespace paf {
+class Framework {
+public:
+    s32 Instance();
+};
+}
+namespace paf {
+class Image {
+public:
+    s32 Convert32();
+    s32 Copy();
+    s32 GetErrorType();
+    s32 CopyWithEdge();
+    s32 Mirror();
+};
+}
+namespace paf {
+class MiconPointee {
+public:
+    void AddRef();
+    void Release();
+};
+}
+namespace paf {
+class PhAppear {
+public:
+    M2C_UNK * ShadowRender();
+};
+}
+namespace paf {
+class PhApplication {
+public:
+    void StartDispList();
+    void FinishDispList();
+    M2C_UNK * GetRootSurface();
+};
+}
+namespace paf {
+class PhButton {
+public:
+    s32 IsInherit(char const*) const;
+    s32 WidgetType();
+};
+}
+namespace paf {
+class PhClock {
+public:
+    void WidgetType();
+    void SetFormat(int, int);
+    void SetShadowRender(paf::PhSRender*);
+};
+}
+namespace paf {
+class PhHandler {
+public:
+    s32 HandlePointEvent(paf::PhEvent*);
+    s32 HandleCommandEvent(paf::PhEvent*);
+    s32 PauseTimerAll();
+    s32 StartTimerAll();
+    int DoCallBack(int, paf::PhEvent*);
+    int HandleKeycodeEvent(paf::PhEvent*);
+    int HandleSystemEvent(paf::PhEvent*);
+    int KillTimerCB(int);
+    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
+};
+}
+namespace paf {
+class PhIPAddr {
+public:
+    s32 WidgetType();
+};
+}
+namespace paf {
+class PhInfoList {
+public:
+    s32 WidgetType();
+};
+}
+namespace paf {
+class PhItemSpin {
+public:
+    void WidgetType();
+};
+}
+namespace paf {
+class PhLabelText {
+public:
+    void ReleaseSurface();
+    void SetPrivateSurfacePool(paf::SurfacePool*);
+};
+}
+namespace paf {
+class PhList {
+public:
+    void Redraw();
+    int SetItemNum(int);
+};
+}
+namespace paf {
+class PhMenuList {
+public:
+    s32 WidgetType();
+    s32 SetItemNum(int);
+};
+}
+namespace paf {
+class PhMicon {
+public:
+    void GetBGColor() const;
+    void GetChannels() const;
+    void GetRepeat() const;
+    void GetVolume() const;
+    void GetLoop() const;
+    void GetWidth() const;
+    void GetHeight() const;
+    void GetTime() const;
+};
+}
+namespace paf {
+class PhModel {
+public:
+    void WidgetType();
+    void SetPatchDivide(int);
+    void SetModel(void*, int);
+    void SetCurrentMotion(int, float);
+    void GetMotionCount() const;
+    void GetFrame() const;
+    void SetFrameLoop(float, float);
+    void SetFrameRepeat(int);
+    void SetFrame(float);
+    void SetFrameRate(float);
+    void GetCurrentMotion() const;
+};
+}
+namespace paf {
+class PhNumSpin {
+public:
+    s32 WidgetType();
+};
+}
+namespace paf {
+class PhPlane {
+public:
+    s32 WidgetType();
+};
+}
+namespace paf {
+class PhProgress {
+public:
+    s32 WidgetType();
+    void SetShadowRender(paf::PhSRender*);
+};
+}
+namespace paf {
+class PhSRender {
+public:
+    s32 SetStyle(int, float);
+    s32 SetStyle(int, vec4 const&);
+    s32 GetStyle(int, bool&) const;
+    s32 GetStyle(int, float&) const;
+    s32 GetStyle(int, vec4&) const;
+    int GetStyle(int, int&) const;
+    int SetStyle(int, int);
+};
+}
+namespace paf {
+class PhScene {
+public:
+    s32 WidgetType();
+};
+}
+namespace paf {
+class PhScroll {
+public:
+    s32 WidgetType();
+};
+}
+namespace paf {
+class PhSpin {
+public:
+    s32 WidgetType();
+    int SetSelected(int);
+};
+}
+namespace paf {
+class PhText {
+public:
+    s32 WidgetType();
+    void GetFirstLine() const;
+    s32 GetTextLength() const;
+    s32 GetLineCount() const;
+    s32 GetCurrentPos() const;
+    s32 EraseText(int);
+    void ReleaseSurface();
+};
+}
+namespace paf {
+class PhXmBar {
+public:
+    void SetListNum(int);
+    void SetFocusIndex(int, int);
+    void Redraw(int, int);
+    void DeleteItem(int, int, float);
+    void InsertItem(int, int);
+    void UpdateItems(int);
+    void AnimIconPlay(int, int, float);
+    void AnimIconStop(int, int);
+    void GetFocusedItemIndex(int);
+    void CloseOff(int, int, float, float);
+    void SelectOut(float);
+    void ScrollDown(float, paf::PhEvent*);
+    void ScrollLeft(float, paf::PhEvent*);
+    void ScrollRight(float, paf::PhEvent*);
+    void ScrollUp(float, paf::PhEvent*);
+    void WidgetType();
+    void SelectIn(float, float, float);
+    void SetOtherItemAlpha(float, float, float);
+    void SetTopAlpha(float, float, float);
+    void SetTopLabelAlpha(float, float, float);
+    void SetOtherTopAlpha(float, float, float);
+    void HideFade(float, float);
+    void SetFade(float, float, float);
+    void SetAlpha(float, float, float);
+    void ShowFade(float, float);
+    void HideLabel(int, float, float);
+    void ShowLabel(int, float, float);
+    void IconSize(int, int, vec4 const&, float, float);
+};
+}
+namespace paf {
+class PhXmItem {
+public:
+    s32 WidgetType();
+};
+}
+namespace paf {
+class PhXmList {
+public:
+    s32 WidgetType();
+    s32 SetItemNum(int);
+    s32 SetKeyMask(int);
+    int FocusIn(float);
+    int Redraw(int);
+};
+}
+namespace paf {
+class SurfaceBase {
+public:
+    s32 PixelsToBytes(int) const;
+};
+}
+namespace paf {
+class Thread {
+public:
+    void Join();
+};
+}
+class psjsname_impl {
+public:
+    void DecRef();
+};
+class psjsstring_impl {
+public:
+    void DecRef();
+    void compare(psjsstring_impl const*) const;
+};
 #endif
 
 struct Unk_D_000E15A8 {
@@ -3298,7 +3310,6 @@ typedef void (*func_ptr)(void);
 #ifndef __cplusplus
 typedef struct Class_000D0798 Class_000D0798;
 typedef struct Class_000D1930 Class_000D1930;
-typedef struct Class_000D1940 Class_000D1940;
 typedef struct Class_000D1E30 Class_000D1E30;
 typedef struct Class_000D1E74 Class_000D1E74;
 typedef struct Class_000D1EB0 Class_000D1EB0;
@@ -3354,6 +3365,7 @@ typedef struct PhAppear PhAppear;
 typedef struct PhApplication PhApplication;
 typedef struct PhButton PhButton;
 typedef struct PhClock PhClock;
+typedef struct PhEvent PhEvent;
 typedef struct PhHandler PhHandler;
 typedef struct PhIPAddr PhIPAddr;
 typedef struct PhInfoList PhInfoList;
@@ -3383,9 +3395,6 @@ struct Class_000D0798 {
     s32 unk4;
 };
 struct Class_000D1930 {
-    void *vptr;
-};
-struct Class_000D1940 {
     void *vptr;
 };
 struct Class_000D1E30 {
@@ -3588,6 +3597,16 @@ struct PhButton {
 };
 struct PhClock {
     void *vptr;
+};
+struct PhEvent {
+    void *vptr;
+    u8 pad4[0x4];
+    u32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
 };
 struct PhHandler {
     void *vptr;
@@ -4079,8 +4098,6 @@ void _ZN14Class_000D0798D1Ev(M2C_UNK **arg0);
 void _ZN14Class_000D0798D2Ev(M2C_UNK **arg0);
 void _ZN14Class_000D1930D0Ev(M2C_UNK **arg0);
 void _ZN14Class_000D1930D1Ev(M2C_UNK **arg0);
-void _ZN14Class_000D1940D0Ev(M2C_UNK **arg0);
-void _ZN14Class_000D1940D1Ev(M2C_UNK **arg0);
 void _ZN14Class_000D1E30D0Ev(M2C_UNK **arg0);
 void _ZN14Class_000D1E30D1Ev(M2C_UNK **arg0);
 void _ZN14Class_000D1E30D2Ev(M2C_UNK **arg0);
@@ -4243,8 +4260,6 @@ void _ZN3paf7PhClock7GetTimeERNS0_10datetime_tE(void);
 void _ZN3paf7PhClock7SetTimeERKNS0_10datetime_tE(void);
 void _ZN3paf7PhClock9SetFormatEii(void);
 void _ZN3paf7PhClockC1EPNS_8PhWidgetE(void);
-void _ZN3paf7PhEventC1Ejjjiiii(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
-void _ZN3paf7PhEventC1Ev(struct Unk_scePaf_2313DDCA_0 *arg0);
 void _ZN3paf7PhMicon8SetMovieERKNS_10MiconRCPtrINS_13MovieResourceEEE(struct Unk_scePaf_95708BC0_0 *arg0);
 void _ZN3paf7PhMicon8SetMusicERKNS_10MiconRCPtrINS_13MusicResourceEEE(struct Unk_scePaf_C85155C9_0 *arg0);
 void _ZN3paf7PhModel10WidgetTypeEv(void);
@@ -5058,10 +5073,6 @@ void func_000408D0(struct Unk_func_000408D0_0 *arg0);
 s32 func_00040A80(s32, s32);
 void func_00040B40(struct Unk_func_00040B40_0 *arg0);
 s32 func_00040B4C(void);
-void func_00040B54(struct Unk_func_00040B54_0 *arg0);
-void func_00040B94(struct Unk_func_00040B94_0 *arg0, s32 arg1, s32 arg2);
-void func_00040BBC(struct Unk_func_00040BBC_0 *arg0, s32 arg1, s32 arg2);
-void func_00040BE4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 #if FW_VERSION == 100
 void func_00040CD0(s32 arg0, s32 arg1);
 #endif
