@@ -71,7 +71,8 @@ typedef struct {
     SceUID semaId;            /* 0x18 */
 #endif
     SceAtaCmd *cmd;           /* 0x1C (1.50+: 0x18) */
-    u8 pad20[0x8];
+    u32 unk20;                /* 0x20 (1.50+: 0x1C) */
+    u8 pad24[0x4];
     u8 sense[0x12];           /* 0x28 (1.50+: 0x24) */
 #if FW_VERSION < 150
     u8 pad3A[0x6];

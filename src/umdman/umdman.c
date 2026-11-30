@@ -7417,7 +7417,26 @@ INCLUDE_ASM("nonmatchings/umdman", sceUmdManGetFmtVersion);
 INCLUDE_ASM("nonmatchings/umdman", func_00007EDC);
 #endif
 
+#if FW_VERSION < 150 || FW_VERSION == 151
+s32 func_00007F24(u32 *stat, u32 *out) {
+    func_00005F0C(stat);
+    func_000087C4(out);
+    if (*stat & 0x80000) {
+        return 0x8021100A;
+    } else if (*stat & 0x40000) {
+        return 0x8021100B;
+    } else if (*stat & 0x10000) {
+        return 0x80211006;
+    } else if (*stat & 0x20000) {
+        return 0x8021100C;
+    } else if (*stat & 1) {
+        return 0;
+    }
+    return 0x80211006;
+}
+#else
 INCLUDE_ASM("nonmatchings/umdman", func_00007F24);
+#endif
 
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/umdman", func_0000A630);
@@ -7629,7 +7648,26 @@ INCLUDE_ASM("nonmatchings/umdman", func_000084C0);
 #if FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/umdman", func_000085D8);
 
-INCLUDE_ASM("nonmatchings/umdman", func_000086D0);
+s32 func_000086D0(s32 op, SceUmdDrive *drive, u16 *param) {
+    s32 ret = 0x80010016;
+
+    if (drive == NULL || drive->unk20 == 0 || param == NULL)
+        return ret;
+    drive->cmd->buf[0] = op;
+    ret = 0;
+    drive->cmd->buf[1] = 0;
+    drive->cmd->buf[2] = 0;
+    drive->cmd->buf[3] = 0;
+    drive->cmd->buf[4] = 0;
+    drive->cmd->buf[5] = 0;
+    drive->cmd->buf[6] = 0;
+    drive->cmd->buf[7] = param[1] >> 8;
+    drive->cmd->buf[8] = param[1];
+    drive->cmd->buf[9] = 0;
+    drive->cmd->buf[10] = 0;
+    drive->cmd->buf[11] = 0;
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/umdman", func_0000879C);
 #endif
