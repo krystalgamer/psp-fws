@@ -1298,7 +1298,16 @@ int func_00003F2C(void)
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00003F2C);
 #endif
 
+#if FW_VERSION < 201
+void func_00003F80(void)
+{
+    if (D_00003FE0 > 0)
+        sceKernelDeleteSema(D_00003FE0);
+    D_00003FE0 = -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00003F80);
+#endif
 
 #if FW_VERSION < 303
 s32 func_00003FBC(void) {
