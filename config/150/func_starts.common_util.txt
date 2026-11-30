@@ -17,3 +17,5 @@ func_00002224 = 0x00002224; // type:func
 func_00001F44 = 0x00001F44; // type:func
 func_000020E8 = 0x000020E8; // type:func
 func_00000920 = 0x00000F68; // type:func
+func_00000E84 = 0x000014CC; // type:func
+D_0000B8B8 = 0x0000B8B8; // force_not_migration:True

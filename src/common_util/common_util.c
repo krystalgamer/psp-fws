@@ -421,12 +421,40 @@ INCLUDE_RODATA("nonmatchings/common_util", D_0000ABF4);
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/common_util", func_00000E00);
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_RODATA("nonmatchings/common_util", D_0000ADB0);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/common_util", D_0000AEA4);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/common_util", func_00000E84);
 
 INCLUDE_ASM("nonmatchings/common_util", func_00000F04);
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfGetSummerTimeMode);
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_RODATA("nonmatchings/common_util", D_0000B898);
+#endif
+
+#if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/common_util", D_0000AC14);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_RODATA("nonmatchings/common_util", D_0000B8B8);
+#endif
+
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+INCLUDE_ASM("nonmatchings/common_util", func_00000E84);
 
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfGetDateTimeFormat);
 #endif

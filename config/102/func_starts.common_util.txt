@@ -35,3 +35,5 @@ func_000015D8 = 0x000015D8; // type:func
 func_00001C50 = 0x00001C50; // type:func
 func_00001D88 = 0x00001D88; // type:func
 func_00000920 = 0x00000920; // type:func
+func_00000E84 = 0x00000E84; // type:func
+D_0000ADB0 = 0x0000ADB0; // force_not_migration:True
