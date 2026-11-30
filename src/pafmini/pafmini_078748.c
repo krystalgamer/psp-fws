@@ -1366,6 +1366,8 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000881C0);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00088284);
 
+INCLUDE_ASM("nonmatchings/pafmini_078748", func_00088348);
+
 Class_000D7610::~Class_000D7610() {
 }
 
