@@ -376,7 +376,29 @@ INCLUDE_ASM("nonmatchings/codec", func_00000EC4);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION <= 152
+s32 func_00000C50(s32 ev)
+{
+    switch (ev) {
+    case 0x4003:
+        sceGpioSetPortMode(1, 2);
+        sceGpioSetPortMode(5, 2);
+        D_00001280.unk4[0x56] = 0;
+        break;
+    case 0x401:
+        return func_00000E60();
+    case 0x10003:
+        sceGpioSetPortMode(1, 0);
+        sceGpioSetPortMode(5, 0);
+        sceGpioPortSet(0x20);
+        sceGpioPortClear(2);
+        break;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/codec", func_00000C50);
+#endif
 #endif
 
 #if FW_VERSION < 260

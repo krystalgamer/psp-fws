@@ -1071,7 +1071,29 @@ s32 func_00002CC0(struct Unk_func_00002CC0_0 *arg0) {
 #endif
 
 #if FW_VERSION < 103 || FW_VERSION >= 282
+#if FW_VERSION <= 152
+void func_00002D1C(void *ctx, void *e)
+{
+    void **p, **prev = NULL;
+
+    for (p = *(void ***)((char *)ctx + 0x6C); p != NULL; prev = p, p = *p) {
+        if (p == e) {
+            if (prev == NULL)
+                *(void **)((char *)ctx + 0x6C) = *p;
+            else
+                *prev = *p;
+            if (((void **)e)[7] != NULL) {
+                sceKernelFreeVpl(D_00003DB0, ((void **)e)[7]);
+                ((void **)e)[7] = NULL;
+            }
+            sceKernelFreeVpl(D_00003DB0, e);
+            break;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002D1C);
+#endif
 #endif
 
 #if FW_VERSION >= 300
