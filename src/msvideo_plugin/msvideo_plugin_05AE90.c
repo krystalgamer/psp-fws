@@ -44,6 +44,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05AE90", func_0004C308);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05AE90", func_0004C348);
 
+INCLUDE_ASM("nonmatchings/msvideo_plugin_05AE90", func_0004C3BC);
+
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05AE90", func_0004C4B8);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05AE90", func_0004C5B4);

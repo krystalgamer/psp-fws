@@ -7,7 +7,7 @@
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00000000);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 extern "C" {
 typedef void (*crt_func_t)(void);
 extern unsigned char D_00065DC0;
@@ -21,6 +21,7 @@ extern void _Jv_RegisterClasses(void *) __attribute__((weak));
 void func_00000024(void);
 void func_000000AC(void);
 }
+
 void func_00000024(void)
 {
     crt_func_t f;
@@ -39,7 +40,7 @@ void func_00000024(void)
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00000024);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 void func_000000AC(void)
 {
     if (__register_frame_info)
@@ -553,6 +554,14 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00000BF0);
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00000C38);
 #endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00000D3C);
+#endif
+
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00000C18);
+#endif
+
 #if FW_VERSION < 201
 s32 func_00000CF4(void) {
     s32 var_v0;
@@ -887,6 +896,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00003BE4);
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00003C5C);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00003E58);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00003F18);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin", _ZN14Class_00062640D2Ev);
 
