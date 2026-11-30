@@ -1,5 +1,5 @@
 /* compiler[152]: 1.6.1 */
-/* cflags[152]: -O2 */
+/* cflags[152]: -O2 -fno-merge-constants */
 /* SDK libgu.o (cc1 1.6.1), after psp-compiler-ground decomp_src/psp184/spaceinvaders/libgu.c */
 #include "common.h"
 
@@ -537,7 +537,26 @@ INCLUDE_RODATA("nonmatchings/paf_152_libgu", D_001A2958);
 
 INCLUDE_RODATA("nonmatchings/paf_152_libgu", D_001A299C);
 
-INCLUDE_ASM("nonmatchings/paf_152_libgu", sceGuInit);
+void sceGuInit(void)
+{
+	struct {
+		void (*signal_func)(int, void *);
+		void *signal_arg;
+		void (*finish_func)(int, void *);
+		void *finish_arg;
+	} callback;
+
+	callback.signal_func = func_00119884;
+	callback.signal_arg = &D_0016B3C4;
+	callback.finish_func = func_00119900;
+	callback.finish_arg = &D_0016B3C4;
+	D_0016B3F4 = sceGeSetCallback(&callback);
+	D_001D7A0C = sceGeEdramGetAddr();
+	D_0016B3B8[0] = sceGeListEnQueue((void *)((unsigned int)D_001A2584 & 0x1fffffff), 0, D_0016B3F4, 0);
+	func_0015DC94();
+	D_0016B3C4.event = sceKernelCreateEventFlag("SceGuSignal", 0x200, 3, 0);
+	sceGeListSync(D_0016B3B8[0], 0);
+}
 
 void func_00119F0C(void)
 {
@@ -1095,7 +1114,16 @@ void func_00109CD4(int u, int v)
 	send_commandi(199, ((v << 8) | u));
 }
 
-INCLUDE_ASM("nonmatchings/paf_152_libgu", func_00107EB8);
+void func_00107EB8(unsigned int mode, float bias)
+{
+	int offset = (int)(bias * 16.0f);
+
+	if (offset >= 128)
+		offset = 127;
+	else if (offset < -128)
+		offset = -128;
+	send_commandi(200, (((unsigned int)offset) << 16) | mode);
+}
 
 void sceGuTexMapMode(int mode, unsigned int a1, unsigned int a2)
 {
@@ -1155,7 +1183,17 @@ void sceGuClutLoad(int num_blocks, const void *cbp)
 	send_commandi(196, num_blocks);
 }
 
-INCLUDE_ASM("nonmatchings/paf_152_libgu", func_0010A100);
+void func_0010A100(float near, float far, unsigned int color)
+{
+	float range = far - near;
+	float distance = 0.0f;
+
+	if (range != 0.0f)
+		distance = 1.0f / range;
+	send_commandi(207, color & 0xffffff);
+	send_commandi(205, (*(unsigned int *)&far) >> 8);
+	send_commandi(206, (*(unsigned int *)&distance) >> 8);
+}
 
 void func_0010A180(int func, unsigned int color, unsigned int mask)
 {

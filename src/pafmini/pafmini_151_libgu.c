@@ -1,5 +1,5 @@
 /* compiler[151]: 1.6.1 */
-/* cflags[151]: -O2 */
+/* cflags[151]: -O2 -fno-merge-constants */
 /* SDK libgu.o (cc1 1.6.1), after psp-compiler-ground decomp_src/psp184/spaceinvaders/libgu.c */
 #include "common.h"
 
@@ -1068,7 +1068,16 @@ void sceGuTexWrap(int u, int v)
 	send_commandi(199, ((v << 8) | u));
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_151_libgu", func_000E2050);
+void func_000E2050(unsigned int mode, float bias)
+{
+	int offset = (int)(bias * 16.0f);
+
+	if (offset >= 128)
+		offset = 127;
+	else if (offset < -128)
+		offset = -128;
+	send_commandi(200, (((unsigned int)offset) << 16) | mode);
+}
 
 void sceGuTexMapMode(int mode, unsigned int a1, unsigned int a2)
 {
@@ -1128,7 +1137,17 @@ void sceGuClutLoad(int num_blocks, const void *cbp)
 	send_commandi(196, num_blocks);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_151_libgu", func_000E41A8);
+void func_000E41A8(float near, float far, unsigned int color)
+{
+	float range = far - near;
+	float distance = 0.0f;
+
+	if (range != 0.0f)
+		distance = 1.0f / range;
+	send_commandi(207, color & 0xffffff);
+	send_commandi(205, (*(unsigned int *)&far) >> 8);
+	send_commandi(206, (*(unsigned int *)&distance) >> 8);
+}
 
 void func_000E4228(int func, unsigned int color, unsigned int mask)
 {
