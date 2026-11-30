@@ -184,8 +184,14 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003E50);
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003EA8);
 #endif
 
-#if FW_VERSION < 350
+#if FW_VERSION >= 102 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003F08);
+#endif
+
+#if FW_VERSION == 100
+void func_00003F08(M2C_UNK **arg0) {
+    *arg0 = &D_00011AE8;
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
