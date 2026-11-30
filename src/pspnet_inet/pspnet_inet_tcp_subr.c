@@ -3949,7 +3949,38 @@ char *sceNetInet_lib_2595064C(struct in_addr in) {
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", sceNetInet_lib_2595064C);
 #endif
 
+#if FW_VERSION < 201
+const char *sceNetInetInetNtop(s32 af, const void *src, char *dst, u32 size) {
+    struct SceNetInetWaiter *w;
+    const char *ret;
+
+    w = _sce_pspnet_thread_enter();
+    if (w == NULL)
+        return NULL;
+    if (af == 2) {
+        /* inlined inet_ntop4 */
+        static const char fmt[] = "%u.%u.%u.%u";
+        char tmp[sizeof "255.255.255.255"];
+        const u8 *s = src;
+        u32 l;
+
+        l = func_0002CCAC(tmp, fmt, s[0], s[1], s[2], s[3]);
+        ret = NULL;
+        if ((l == 0) | (l >= size)) {
+            _sce_pspnet_set_thread_errno(0x1C);
+        } else {
+            func_0002CC40((u8 *)dst, (u8 *)tmp);
+            ret = dst;
+        }
+        _sce_pspnet_thread_leave(w, w->error);
+        return ret;
+    }
+    _sce_pspnet_thread_leave(w, 0x6A);
+    return NULL;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", sceNetInetInetNtop);
+#endif
 
 #if FW_VERSION < 201
 s32 sceNetInetInetPton(s32 af, const char *src, void *dst) {
