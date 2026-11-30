@@ -3431,7 +3431,24 @@ void *func_0002C94C(void *p, s32 c, s32 n) {
     return p;
 }
 
+#if FW_VERSION <= 152
+s32 func_0002C978(const void *a, const void *b, u32 _p2)
+{
+	int n = (int)_p2;
+	const unsigned char *p = a;
+	const unsigned char *q = b;
+
+	for (; n > 0; n--) {
+		if (*p != *q)
+			return (*p < *q) ? -1 : 1;
+		p++;
+		q++;
+	}
+	return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_0002C978);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282

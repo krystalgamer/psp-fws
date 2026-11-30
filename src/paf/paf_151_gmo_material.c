@@ -1,5 +1,5 @@
 /* compiler[151]: 1.6.1 */
-/* cflags[151]: -O2 */
+/* cflags[151]: -O2 -fno-merge-constants */
 /* SDK gmo_material.o (cc1 1.6.1), after psp-compiler-ground decomp_src/umdt/graphics_model/gmo_material.c */
 #include "common.h"
 
@@ -69,7 +69,41 @@ unsigned int func_00157B30( const vec4 *src );
 unsigned int func_00157C44( unsigned int src1, unsigned int src2, float rate );
 float *func_00157D40( float *dst, const float *src1, const float *src2, int dim, float rate );
 
-INCLUDE_ASM("nonmatchings/paf_151_gmo_material", func_001563B8);
+SceGmoMaterial *func_001563B8( SceGmoChunk *chunk )
+{
+ SceGmoMaterial *material = (SceGmoMaterial *)func_00151DB4( sizeof( SceGmoMaterial ) ) ;
+ if ( material == 0 ) {
+  ;
+  return 0 ;
+ }
+ func_0015A0E4( &( material->m_base ) ) ;
+ material->m_initial = 0 ;
+ material->m_reference = 1 ;
+ material->m_flags = 0 ;
+
+ material->m_n_layers = 0 ;
+
+ material->m_enable_mask = 0 ;
+ material->m_enable_bits = 0 ;
+ material->m_colors[ COLOR_BLACK ] = 0xff000000 ;
+ material->m_colors[ COLOR_DIFFUSE ] = 0xffffffff ;
+ material->m_colors[ COLOR_SPECULAR ] = 0xff000000 ;
+ material->m_colors[ COLOR_EMISSION ] = 0xff000000 ;
+ material->m_colors[ COLOR_AMBIENT ] = 0xffffffff ;
+ material->m_colors[ COLOR_REFLECTION ] = 0x00ffffff ;
+ material->m_shininess = 0.0f ;
+ material->m_refraction = 1.0f ;
+ material->m_bump = 0.0f ;
+
+ material->m_anim_flags = 0 ;
+ memset( material->m_anim_weights, 0, sizeof( material->m_anim_weights ) ) ;
+
+ if ( chunk != 0 && !func_001566A4( material, chunk ) ) {
+  func_001564A0( material ) ;
+  return 0 ;
+ }
+ return material ;
+}
 
 void func_001564A0( SceGmoMaterial *material )
 {
@@ -148,7 +182,72 @@ SceGmoLayer *func_00156D7C( SceGmoMaterial *material, int index )
  return material->m_layers[ index ] ;
 }
 
-INCLUDE_ASM("nonmatchings/paf_151_gmo_material", func_00156DA8);
+void func_00156DA8( SceGmoMaterial *material )
+{
+ int flags = material->m_anim_flags ;
+ int reset = ANIM_COMPLETE ;
+ int modified = ( flags & ANIM_MODIFIED ) ;
+ int complete = ( flags & ANIM_COMPLETE ) >> 16 ;
+ int incomplete = modified & ~complete ;
+ if ( incomplete ) {
+  float val[ 5 ] ;
+  SceGmoMaterial *initial = material->m_initial ;
+  if ( incomplete & HAS_DIFFUSE ) {
+   float w = 1.0f - material->m_anim_weights[ 0 ] ;
+   func_00157A38( (vec4 *)val, initial->m_colors[ COLOR_DIFFUSE ] ) ;
+   func_00156AE4( material, SCEGMO_DIFFUSE, 0, val, 4, w ) ;
+   if ( w > 0.99f ) reset |= HAS_DIFFUSE ;
+  }
+  if ( incomplete & HAS_SPECULAR ) {
+   float w = 1.0f - material->m_anim_weights[ 1 ] ;
+   func_00157A38( (vec4 *)val, initial->m_colors[ COLOR_SPECULAR ] ) ;
+   val[ 4 ] = initial->m_shininess ;
+   func_00156AE4( material, SCEGMO_SPECULAR, 0, val, 5, w ) ;
+   if ( w > 0.99f ) reset |= HAS_SPECULAR ;
+  }
+  if ( incomplete & HAS_EMISSION ) {
+   float w = 1.0f - material->m_anim_weights[ 2 ] ;
+   func_00157A38( (vec4 *)val, initial->m_colors[ COLOR_EMISSION ] ) ;
+   func_00156AE4( material, SCEGMO_EMISSION, 0, val, 4, w ) ;
+   if ( w > 0.99f ) reset |= HAS_EMISSION ;
+  }
+  if ( incomplete & HAS_AMBIENT ) {
+   float w = 1.0f - material->m_anim_weights[ 3 ] ;
+   func_00157A38( (vec4 *)val, initial->m_colors[ COLOR_AMBIENT ] ) ;
+   func_00156AE4( material, SCEGMO_AMBIENT, 0, val, 4, w ) ;
+   if ( w > 0.99f ) reset |= HAS_AMBIENT ;
+  }
+  if ( incomplete & HAS_REFLECTION ) {
+   float w = 1.0f - material->m_anim_weights[ 4 ] ;
+   func_00157A38( (vec4 *)val, initial->m_colors[ COLOR_REFLECTION ] ) ;
+   func_00156AE4( material, SCEGMO_REFLECTION, 0, val + 3, 1, w ) ;
+   if ( w > 0.99f ) reset |= HAS_REFLECTION ;
+  }
+  if ( incomplete & HAS_REFRACTION ) {
+   material->m_refraction = initial->m_refraction ;
+   reset |= HAS_REFRACTION ;
+  }
+  if ( incomplete & HAS_BUMP ) {
+   material->m_bump = initial->m_bump ;
+   reset |= HAS_BUMP ;
+  }
+  if ( incomplete & HAS_TEX_CROPS ) {
+   { int i ; for ( i = 0 ; i < material->m_n_layers ; i ++ ) {
+    if ( incomplete & ( HAS_TEX_CROP << i ) ) {
+     SceGmoLayer *layer1 = material->m_layers[ i ] ;
+     SceGmoLayer *layer2 = layer1->m_initial ;
+     const rect *crop = func_0015792C( layer2 ) ;
+     func_001578E0( layer1, crop ) ;
+     reset |= HAS_TEX_CROP << i ;
+    }
+   } }
+  }
+ }
+ material->m_anim_flags &= ~reset ;
+ if ( modified ) {
+  memset( material->m_anim_weights, 0, sizeof( material->m_anim_weights ) ) ;
+ }
+}
 
 _Bool func_001570C0( SceGmoMaterial *material )
 {
@@ -315,7 +414,58 @@ INCLUDE_RODATA("nonmatchings/paf_151_gmo_material", D_00122140);
 
 INCLUDE_RODATA("nonmatchings/paf_151_gmo_material", D_001A209C);
 
-INCLUDE_ASM("nonmatchings/paf_151_gmo_material", func_00157950);
+_Bool func_00157950( SceGmoLayer *layer )
+{
+ layer->m_blend_func[ 0 ] = 0 ;
+ layer->m_blend_func[ 1 ] = 2 ;
+ layer->m_blend_func[ 2 ] = 3 ;
+ layer->m_blend_func[ 3 ] = 0xffffffff ;
+ layer->m_blend_func[ 4 ] = 0xffffffff ;
+
+ layer->m_diffuse = COLOR_BLACK ;
+ layer->m_specular = COLOR_BLACK ;
+ layer->m_ambient = COLOR_BLACK ;
+
+ layer->m_enable_mask = SCEGMO_ENABLE_SEPARATE_SPECULAR ;
+ layer->m_enable_bits = 0 ;
+
+ switch ( layer->m_map_type ) {
+     case SCEGMO_DIFFUSE : {
+
+  layer->m_diffuse = COLOR_DIFFUSE ;
+  break ;
+     }
+     case SCEGMO_SPECULAR : {
+
+  layer->m_blend_func[ 2 ] = 10 ;
+  layer->m_specular = COLOR_SPECULAR ;
+  break ;
+     }
+     case SCEGMO_EMISSION : {
+  layer->m_blend_func[ 1 ] = 10 ;
+  layer->m_blend_func[ 2 ] = 10 ;
+  layer->m_ambient = COLOR_EMISSION ;
+  layer->m_enable_mask |= SCEGMO_ENABLE_LIGHTING ;
+
+  break ;
+     }
+     case SCEGMO_AMBIENT : {
+
+  layer->m_blend_func[ 2 ] = 10 ;
+  layer->m_ambient = COLOR_AMBIENT ;
+  break ;
+     }
+     case SCEGMO_REFLECTION : {
+  layer->m_ambient = COLOR_REFLECTION ;
+  layer->m_enable_mask |= SCEGMO_ENABLE_LIGHTING ;
+
+  layer->m_enable_mask |= SCEGMO_ENABLE_SHADE_MAP ;
+  layer->m_enable_bits |= SCEGMO_ENABLE_SHADE_MAP ;
+  break ;
+     }
+ }
+ return 1 ;
+}
 
 INCLUDE_ASM("nonmatchings/paf_151_gmo_material", func_00157A38);
 

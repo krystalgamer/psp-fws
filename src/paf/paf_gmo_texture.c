@@ -1,5 +1,5 @@
 /* compiler[100]: 1.6.1 */
-/* cflags[100]: -O2 */
+/* cflags[100]: -O2 -fno-merge-constants */
 /* SDK gmo_texture.o (cc1 1.6.1), after psp-compiler-ground decomp_src/umdt/graphics_model/gmo_texture.c */
 #include "common.h"
 
