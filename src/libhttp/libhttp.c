@@ -5631,11 +5631,33 @@ INCLUDE_ASM("nonmatchings/libhttp", func_0000BD18);
 #endif
 
 #if FW_VERSION < 151
-INCLUDE_ASM("nonmatchings/libhttp", func_0000BDC0);
+char *func_0000BDC0(const char *s, int c) {
+    c = (char)c;
+    if (s == NULL) {
+        return NULL;
+    }
+    do {
+        if (*s == c) {
+            return (char *)s;
+        }
+    } while (*s++ != '\0');
+    return NULL;
+}
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/libhttp", func_0000D094);
+char *func_0000D094(const char *s, int c) {
+    c = (char)c;
+    if (s == NULL) {
+        return NULL;
+    }
+    do {
+        if (*s == c) {
+            return (char *)s;
+        }
+    } while (*s++ != '\0');
+    return NULL;
+}
 #endif
 
 #if FW_VERSION < 201
