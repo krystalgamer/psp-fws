@@ -320,7 +320,9 @@ struct Unk_func_0000630C_0 {
 extern char D_00006EE4[];
 extern char D_00006F04[];
 extern char D_00006F10[];
+extern char D_00007AD8[];
 extern u8 D_00007FC4[];
+extern SceSysCallEntryTable *D_00007FE8;
 extern s32 D_00007FF0;
 extern s32 D_00009694;
 extern SceResidentLibrary *g_FreeLibEnt; /* g_FreeLibEnt */
@@ -358,8 +360,8 @@ s32 func_000053CC(struct Unk_func_000053CC_0 *arg0);
 void func_000053F4(void);
 s32 func_00005478(s32);
 void func_00005660(SceModule *mod);
-M2C_UNK func_00005BF8(s32, s32);
-s32 func_00005F98(s32, s32, s32, s32, s32, s32);
+s32 func_00005BF8(const char *s1, const char *s2);
+s32 func_00005F98(u8 *src, u8 **extra, u8 **name, u8 **comment, u16 *crc, u8 **data);
 s32 func_00006118(s32 arg0);
 s32 func_00006154(s32 arg0);
 s32 func_00006190(s32 arg0);
@@ -375,7 +377,7 @@ s32 sceKernelCreateUIDtype(const char *name, s32 size, void *funcTable, void *pa
 void sceKernelDeleteModule(struct Unk_LoadCoreForKernel_6B2371C2_0 *arg0);
 M2C_UNK sceKernelDeleteUID(s32);
 s32 sceKernelFindModuleByName(s32 arg0);
-void * sceKernelFindModuleByUID(s32);
+SceModule *sceKernelFindModuleByUID(SceUID uid);
 void sceKernelFreeModule(struct Unk_LoadCoreForKernel_6B2371C2_0 *arg0);
 s32 sceKernelGetUIDcontrolBlockWithType(s32, void *, void *);
 void sceKernelLinkLibraryEntries(s32 arg0, s32 arg1);
