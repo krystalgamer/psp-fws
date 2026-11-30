@@ -2797,7 +2797,7 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00003698);
 #endif
 
 #if FW_VERSION < 250
-void func_00000C80(void) {
+void func_00000C80(s32 arg0) {
     sceNetAdhocctlDisconnect();
 }
 #endif
@@ -2850,7 +2850,7 @@ s32 func_00000CE4(s32 arg0) {
     return temp_a0;
 }
 
-s32 func_00000D08(void) {
+s32 func_00000D08(s32 arg0) {
     s32 temp_v0;
 
     temp_v0 = D_00012C2C;
@@ -3616,7 +3616,7 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_000043F0);
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00004484);
 
 #if FW_VERSION < 282
-s32 func_00001DB0(void) {
+s32 func_00001DB0(s32 arg0) {
     s32 temp_v0;
 
     temp_v0 = D_00012EFC;
@@ -3680,7 +3680,7 @@ void func_00004754(void) {
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00004760);
 
 #if FW_VERSION < 282
-s32 func_00001EAC(void) {
+s32 func_00001EAC(s32 arg0) {
     return D_000204C4;
 }
 #endif
@@ -4034,7 +4034,7 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00004C80);
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00004DA0);
 #else
-void func_00004DA0(void) {
+void func_00004DA0(s32 arg0) {
     func_0000252C();
 }
 #endif
@@ -5270,7 +5270,7 @@ u8 func_00006D60(void) {
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00004BD4);
 
-s32 func_00004BEC(void) {
+s32 func_00004BEC(s32 arg0) {
     return D_000130D4;
 }
 #endif
@@ -10680,7 +10680,7 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00015CC4);
 #endif
 
 #if FW_VERSION == 260
-s32 func_0000D2BC(void) {
+s32 func_0000D2BC(s32 arg0) {
     s32 var_v0;
 
     var_v0 = -1;
@@ -10712,7 +10712,7 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000D284);
 #endif
 
 #if FW_VERSION < 260
-s32 func_0000D2BC(void) {
+s32 func_0000D2BC(s32 arg0) {
     s32 var_v0;
 
     var_v0 = -1;
@@ -10805,7 +10805,7 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000E028);
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000E0BC);
 
-void func_0000E1E0(void) {
+void func_0000E1E0(s32 arg0) {
 
 }
 
