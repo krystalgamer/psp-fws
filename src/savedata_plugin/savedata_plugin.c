@@ -330,6 +330,10 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00020748);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000048C);
 
+INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000568);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000064C);
+
 s32 func_00000764(void *arg0) {
     s32 temp_v0;
 
