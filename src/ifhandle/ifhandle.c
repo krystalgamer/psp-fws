@@ -6,6 +6,9 @@
 #include "common.h"
 #include "k1.h"
 #include "ifhandle_decls.h"
+#if FW_VERSION < 104
+#include "ifhandle_tony.h"
+#endif
 #if FW_VERSION == 150
 #include "ifhandle_tony.h"
 #endif
@@ -1246,11 +1249,58 @@ s32 sceNetIfhandle_driver_29ED84C5(void) {
 }
 #endif
 
+#if FW_VERSION < 104
+int sceNetGetMallocStatInternal(int *stat)
+{
+	int ret;
+	SceKernelVplInfo info;
+	unsigned int oldk1;
+
+	K1_SAVE(oldk1);
+	if (stat == 0 || (K1_USER() && (int)stat < 0)) {
+		K1_RESTORE(oldk1);
+		return 0x80410103;
+	}
+	info.size = sizeof(info);
+	ret = sceKernelReferVplStatus(D_00003B28, &info);
+	if (ret < 0) {
+		K1_RESTORE(oldk1);
+		return ret;
+	}
+	stat[1] = 0;
+	stat[2] = 0;
+	stat[1] = D_00003B2C;
+	stat[0] = info.poolSize;
+	stat[2] = info.freeSize;
+	K1_RESTORE(oldk1);
+	return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetGetMallocStatInternal);
+#endif
 
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetMallocInternal);
 
+#if FW_VERSION < 104
+void sceNetFreeInternal(void *p)
+{
+	int ret;
+	unsigned int oldk1;
+
+	K1_SAVE(oldk1);
+	if (p == 0)
+		goto end;
+	if (K1_USER() && (int)p < 0)
+		goto end;
+	ret = sceKernelFreeVpl(D_00003B28, p);
+	if (ret < 0)
+		Kprintf("sceNetFree: invalid ptr 0x%x, ret = 0x%08x\n", p, ret);
+end:
+	K1_RESTORE(oldk1);
+}
+#else
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetFreeInternal);
+#endif
 
 #if FW_VERSION < 282
 s32 func_000018BC(void) {
@@ -1262,15 +1312,159 @@ s32 func_00001330(void) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/ifhandle", sceNetMGetclr);
+#if FW_VERSION < 104
+struct mbuf *sceNetMGetclr(int nowait, int type)
+{
+	struct mbuf *m;
+	unsigned int oldk1;
 
+	K1_SAVE(oldk1);
+	m = sceNetMallocInternal(MSIZE);
+	if (m == 0) {
+		K1_RESTORE(oldk1);
+		return 0;
+	}
+	m->m_type = type;
+	m->m_next = 0;
+	m->m_nextpkt = 0;
+	m->m_data = m->m_dat;
+	m->m_flags = 0;
+	memset(m->m_dat, 0, MLEN);
+	K1_RESTORE(oldk1);
+	return m;
+}
+#else
+INCLUDE_ASM("nonmatchings/ifhandle", sceNetMGetclr);
+#endif
+
+#if FW_VERSION < 104
+struct mbuf *sceNetMFree(struct mbuf *m)
+{
+	struct mbuf *n;
+	unsigned int oldk1;
+
+	K1_SAVE(oldk1);
+	if (m == 0 || (K1_USER() && (int)m < 0)) {
+		K1_RESTORE(oldk1);
+		return 0;
+	}
+	if ((m->m_flags & M_PKTHDR) && m->m_pkthdr.aux) {
+		sceNetMFreem(m->m_pkthdr.aux);
+		m->m_pkthdr.aux = 0;
+	}
+	if (m->m_flags & M_EXT) {
+		if (m->m_ext.ext_nextref != m) {
+			m->m_ext.ext_nextref->m_ext.ext_prevref = m->m_ext.ext_prevref;
+			m->m_ext.ext_prevref->m_ext.ext_nextref = m->m_ext.ext_nextref;
+		} else if (m->m_flags & M_CLUSTER)
+			sceNetFreeInternal(m->m_ext.ext_buf);
+		else if (m->m_ext.ext_free)
+			(*m->m_ext.ext_free)(m->m_ext.ext_buf, m->m_ext.ext_size, m->m_ext.ext_arg);
+		else
+			sceNetFreeInternal(m->m_ext.ext_buf);
+		m->m_flags &= ~(M_EXT | M_CLUSTER);
+		m->m_ext.ext_size = 0;
+	}
+	n = m->m_next;
+	sceNetFreeInternal(m);
+	K1_RESTORE(oldk1);
+	return n;
+}
+#else
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetMFree);
+#endif
 
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetMFreem);
 
-INCLUDE_ASM("nonmatchings/ifhandle", sceNetMPrepend);
+#if FW_VERSION < 104
+struct mbuf *sceNetMPrepend(struct mbuf *m, int len, int how)
+{
+	struct mbuf *mn;
+	unsigned int oldk1;
 
+	K1_SAVE(oldk1);
+	if (m == 0 || (K1_USER() && (int)m < 0))
+		goto fail;
+	MGET(mn, how, m->m_type);
+	if (mn == 0) {
+		sceNetMFreem(m);
+		goto fail;
+	}
+	if (m->m_flags & M_PKTHDR) {
+		M_COPY_PKTHDR(mn, m);
+		m->m_flags &= ~M_PKTHDR;
+	}
+	mn->m_next = m;
+	m = mn;
+	if (len < MHLEN)
+		MH_ALIGN(m, len);
+	m->m_len = len;
+	K1_RESTORE(oldk1);
+	return m;
+fail:
+	K1_RESTORE(oldk1);
+	return 0;
+}
+#else
+INCLUDE_ASM("nonmatchings/ifhandle", sceNetMPrepend);
+#endif
+
+#if FW_VERSION < 104
+struct mbuf *sceNetMCopypacket(struct mbuf *m, int how)
+{
+	struct mbuf *top, *n, *o;
+	unsigned int oldk1;
+
+	K1_SAVE(oldk1);
+	if (m == 0 || (K1_USER() && (int)m < 0))
+		goto fail;
+	MGET(n, how, m->m_type);
+	top = n;
+	if (!n)
+		goto nospace;
+
+	M_COPY_PKTHDR(n, m);
+	n->m_len = m->m_len;
+	if (m->m_flags & M_EXT) {
+		n->m_data = m->m_data;
+		n->m_ext = m->m_ext;
+		MCLADDREFERENCE(m, n);
+	} else {
+		memcpy(mtod(n, char *), mtod(m, char *), n->m_len);
+	}
+
+	m = m->m_next;
+	while (m) {
+		MGET(o, how, m->m_type);
+		if (!o)
+			goto nospace;
+
+		n->m_next = o;
+		n = n->m_next;
+
+		n->m_len = m->m_len;
+		if (m->m_flags & M_EXT) {
+			n->m_data = m->m_data;
+			n->m_ext = m->m_ext;
+			MCLADDREFERENCE(m, n);
+		} else {
+			memcpy(mtod(n, char *), mtod(m, char *), n->m_len);
+		}
+
+		m = m->m_next;
+	}
+	K1_RESTORE(oldk1);
+	return top;
+nospace:
+	sceNetMFreem(top);
+	D_000043D8++;
+fail:
+	K1_RESTORE(oldk1);
+	return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetMCopypacket);
+#endif
 
 #if FW_VERSION >= 351
 INCLUDE_RODATA("nonmatchings/ifhandle", D_00003668);
@@ -1286,9 +1480,128 @@ INCLUDE_ASM("nonmatchings/ifhandle", sceNetMCopydata);
 
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetMAdj);
 
-INCLUDE_ASM("nonmatchings/ifhandle", sceNetMPullup);
+#if FW_VERSION < 104
+struct mbuf *sceNetMPullup(struct mbuf *n, int len)
+{
+	struct mbuf *m;
+	int count;
+	int space;
+	unsigned int oldk1;
 
+	K1_SAVE(oldk1);
+	if (n == 0 || (K1_USER() && (int)n < 0))
+		goto fail;
+	if ((n->m_flags & M_EXT) == 0 &&
+	    n->m_data + len < &n->m_dat[MLEN] && n->m_next) {
+		if (n->m_len >= len) {
+			K1_RESTORE(oldk1);
+			return n;
+		}
+		m = n;
+		n = n->m_next;
+		len -= m->m_len;
+	} else {
+		if (len > MHLEN)
+			goto bad;
+		MGET(m, M_DONTWAIT, n->m_type);
+		if (m == 0)
+			goto bad;
+		m->m_len = 0;
+		if (n->m_flags & M_PKTHDR) {
+			M_COPY_PKTHDR(m, n);
+			n->m_flags &= ~M_PKTHDR;
+		}
+	}
+	space = &m->m_dat[MLEN] - (m->m_data + m->m_len);
+	do {
+		count = min(min(max(len, D_000043CC), space), n->m_len);
+		memcpy(mtod(m, char *) + m->m_len, mtod(n, char *), count);
+		len -= count;
+		m->m_len += count;
+		n->m_len -= count;
+		space -= count;
+		if (n->m_len)
+			n->m_data += count;
+		else
+			n = sceNetMFree(n);
+	} while (len > 0 && n);
+	if (len > 0) {
+		sceNetMFree(m);
+		goto bad;
+	}
+	m->m_next = n;
+	K1_RESTORE(oldk1);
+	return m;
+bad:
+	sceNetMFreem(n);
+	D_000043DC++;
+fail:
+	K1_RESTORE(oldk1);
+	return 0;
+}
+#else
+INCLUDE_ASM("nonmatchings/ifhandle", sceNetMPullup);
+#endif
+
+#if FW_VERSION < 104
+struct mbuf *func_00001E90(struct mbuf *m0, int len0, int wait)
+{
+	struct mbuf *m, *n;
+	unsigned int len = len0, remain, len_save;
+
+	for (m = m0; m && len > m->m_len; m = m->m_next)
+		len -= m->m_len;
+	if (m == 0)
+		return 0;
+	remain = m->m_len - len;
+	if (m0->m_flags & M_PKTHDR) {
+		MGETHDR(n, wait, m0->m_type);
+		if (n == 0)
+			return 0;
+		n->m_pkthdr.rcvif = m0->m_pkthdr.rcvif;
+		n->m_pkthdr.len = m0->m_pkthdr.len - len0;
+		len_save = m0->m_pkthdr.len;
+		m0->m_pkthdr.len = len0;
+		if (m->m_flags & M_EXT)
+			goto extpacket;
+		if (remain > MHLEN) {
+			MH_ALIGN(n, 0);
+			n->m_next = func_00001E90(m, len, wait);
+			if (n->m_next == 0) {
+				sceNetMFree(n);
+				m0->m_pkthdr.len = len_save;
+				return 0;
+			} else
+				return n;
+		} else
+			MH_ALIGN(n, remain);
+	} else if (remain == 0) {
+		n = m->m_next;
+		m->m_next = 0;
+		return n;
+	} else {
+		MGET(n, wait, m->m_type);
+		if (n == 0)
+			return 0;
+		M_ALIGN(n, remain);
+	}
+extpacket:
+	if (m->m_flags & M_EXT) {
+		n->m_ext = m->m_ext;
+		MCLADDREFERENCE(m, n);
+		n->m_data = m->m_data + len;
+	} else {
+		memcpy(mtod(n, char *), mtod(m, char *) + len, remain);
+	}
+	n->m_len = remain;
+	m->m_len = len;
+	n->m_next = m->m_next;
+	m->m_next = 0;
+	return n;
+}
+#else
 INCLUDE_ASM("nonmatchings/ifhandle", func_00001E90);
+#endif
 
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetMCopyback);
 
@@ -1320,17 +1633,115 @@ void sceNetIfhandle_driver_0FB8AE0D(void) {
 }
 #endif
 
+#if FW_VERSION < 104
+struct mbuf *sceNetMGet(int nowait, int type)
+{
+	struct mbuf *m;
+	unsigned int oldk1;
+
+	K1_SAVE(oldk1);
+	m = sceNetMallocInternal(MSIZE);
+	if (m) {
+		m->m_type = type;
+		m->m_data = m->m_dat;
+		m->m_next = 0;
+		m->m_nextpkt = 0;
+		m->m_flags = 0;
+	}
+	K1_RESTORE(oldk1);
+	return m;
+}
+#else
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetMGet);
+#endif
 
+#if FW_VERSION < 104
+struct mbuf *sceNetMGethdr(int nowait, int type)
+{
+	struct mbuf *m;
+	unsigned int oldk1;
+
+	K1_SAVE(oldk1);
+	m = sceNetMallocInternal(MSIZE);
+	if (m) {
+		m->m_type = type;
+		m->m_data = m->m_pktdat;
+		m->m_flags = M_PKTHDR;
+		m->m_next = 0;
+		m->m_nextpkt = 0;
+		m->m_pkthdr.aux = 0;
+	}
+	K1_RESTORE(oldk1);
+	return m;
+}
+#else
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetMGethdr);
+#endif
 
+#if FW_VERSION < 104
+struct mbuf *sceNetMCopym(struct mbuf *m, int off, int len, int wait)
+{
+	struct mbuf *n;
+	unsigned int oldk1;
+
+	K1_SAVE(oldk1);
+	if (m == 0 || (K1_USER() && (int)m < 0)) {
+		K1_RESTORE(oldk1);
+		return 0;
+	}
+	n = func_00002690(m, off, len, wait, 0);
+	K1_RESTORE(oldk1);
+	return n;
+}
+#else
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetMCopym);
+#endif
 
+#if FW_VERSION < 104
+struct mbuf *sceNetMDup(struct mbuf *m, int off, int len, int wait)
+{
+	struct mbuf *n;
+	unsigned int oldk1;
+
+	K1_SAVE(oldk1);
+	if (m == 0 || (K1_USER() && (int)m < 0)) {
+		K1_RESTORE(oldk1);
+		return 0;
+	}
+	n = func_00002690(m, off, len, wait, 1);
+	K1_RESTORE(oldk1);
+	return n;
+}
+#else
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetMDup);
+#endif
 
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetMCat);
 
+#if FW_VERSION < 104
+int sceNetIfhandle_driver_5FB31C72(int *a, int *b, int *c, int *d)
+{
+	unsigned int oldk1;
+
+	K1_SAVE(oldk1);
+	if ((a && !k1ok(a)) || (b && !k1ok(b)) || (c && !k1ok(c)) || (d && !k1ok(d))) {
+		K1_RESTORE(oldk1);
+		return 0x80410003;
+	}
+	if (a)
+		*a = D_000043C8;
+	if (b)
+		*b = D_000043CC;
+	if (c)
+		*c = D_000043D0;
+	if (d)
+		*d = D_000043D4;
+	K1_RESTORE(oldk1);
+	return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetIfhandle_driver_5FB31C72);
+#endif
 
 #if FW_VERSION < 282
 s32 sceNetIfhandle_driver_62B20015(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
