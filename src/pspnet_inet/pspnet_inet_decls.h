@@ -2115,6 +2115,8 @@ struct inpcb *in_pcblookup_port(struct inpcbtable *table, struct in_addr laddr, 
 
 struct in_multi *func_00012108(struct in_addr *ap, struct ifnet *ifp);
 
+extern void (*const D_0002DFB4)(struct sppp *sp);
+
 #define PPPOE_ADD_16(PTR, VAL)			\
 		*(PTR)++ = (VAL) / 256;		\
 		*(PTR)++ = (VAL) % 256

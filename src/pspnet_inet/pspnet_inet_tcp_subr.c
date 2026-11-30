@@ -2380,7 +2380,33 @@ void sppp_cp_change_state(const struct cp *cp, struct sppp *sp, s32 newstate) {
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00025FCC);
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_000263D0);
+void func_000263D0(struct sppp *sp, u8 *h, s32 len) {
+    u8 *buf, *p;
+
+    len -= 4;
+    buf = sceNetMallocInternal(len);
+    if (!buf)
+        return;
+
+    p = h + 4;
+    for (; len > 1 && p[1]; len -= p[1], p += p[1]) {
+        switch (*p) {
+        case 5:
+            if (len >= 6 && p[1] == 6) {
+                sp->lcp_magic = (u32)p[2] << 24 | (u32)p[3] << 16 | p[4] << 8 | p[5];
+                sp->lcp_opts |= 1 << 5;
+            }
+            break;
+        case 1:
+            if (len >= 4 && p[1] == 4) {
+                sp->lcp_mru = p[2] * 256 + p[3];
+                sp->lcp_opts |= 1 << 1;
+            }
+            break;
+        }
+    }
+    sceNetFreeInternal(buf);
+}
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00026500);
 
@@ -3022,7 +3048,32 @@ void func_00028A18(void) {
 }
 #endif
 
+#if FW_VERSION < 103
+void func_00028A20(void *cookie) {
+    struct sppp *sp = cookie;
+    u8 ctx[0x60];
+    u8 digest[16];
+    u8 dsize;
+
+    if (--sp->rst_counter[IDX_CHAP] < 0) {
+        D_0002DFB4(sp);
+        sppp_cp_change_state(&pap, sp, STATE_CLOSED);
+        return;
+    }
+    sceKernelUtilsMd5BlockInit(ctx);
+    sceKernelUtilsMd5BlockUpdate(ctx, (u8 *)sp + 0x39C, 1);
+    sceKernelUtilsMd5BlockUpdate(ctx, sp->myauth_secret, sp->myauth_secret_len);
+    sceKernelUtilsMd5BlockUpdate(ctx, (u8 *)sp + 0x39D, *(s32 *)((u8 *)sp + 0x49C));
+    sceKernelUtilsMd5BlockResult(ctx, digest);
+    dsize = sizeof digest;
+    func_00026FF4(&chap, sp, 2, *((u8 *)sp + 0x39C),
+                  sizeof dsize, &dsize, sizeof digest, digest,
+                  (u32)sp->myauth_name_len, sp->myauth_name, 0);
+    _sce_pspnet_callout_reset(sp->ch[IDX_CHAP], sp->unk394, func_00028A20, sp);
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00028A20);
+#endif
 
 #if FW_VERSION < 282
 void func_0002A62C(void) {
