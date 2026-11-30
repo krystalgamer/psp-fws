@@ -261,7 +261,14 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000BF4DC);
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C5E28);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C5E5C);
+#else
+void func_000C5E5C(void *arg0, float fparg0) {
+    M2C_FIELD(arg0, float *, 0x10) = fparg0;
+    func_0006DAD8((s32) arg0);
+}
+#endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C5E7C);
@@ -1086,7 +1093,14 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", _ZN3paf10MessageBox8SetColorEffff);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CB92C);
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0C52B8", scePaf_09AC6844);
+#else
+void scePaf_09AC6844(void *arg0, float fparg0) {
+    M2C_FIELD(arg0, float *, 0xE8) = fparg0;
+    func_000C9B0C((s32) arg0);
+}
+#endif
 
 void func_000CB988(struct Unk_func_000CB988_0 *arg0, s32 arg1) {
     arg0->unkE4 = arg1;

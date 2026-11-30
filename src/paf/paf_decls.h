@@ -5375,6 +5375,9 @@ extern M2C_UNK D_001704C0;
 #endif
 extern M2C_UNK D_001704F0;
 extern M2C_UNK D_001705A0;
+#if FW_VERSION == 100
+extern M2C_UNK D_00170818;
+#endif
 extern M2C_UNK D_00170D48;
 extern M2C_UNK D_00170F2C;
 extern s32 D_00170F78;
@@ -5493,6 +5496,9 @@ extern s32 D_001A45E0;
 extern s32 D_001A4624;
 extern M2C_UNK D_001A4628;
 extern s32 D_001A4694;
+#if FW_VERSION == 100
+extern float D_001A47AC;
+#endif
 extern s32 D_001A47B0;
 extern s32 D_001A47B4;
 extern s32 D_001A47B8;
@@ -5704,6 +5710,9 @@ M2C_UNK *_Z25PSJS_ClassType_ScriptFuncv(void);
 s32 _Z9PSJS_ExecRK11PSJSContext(s32);
 M2C_UNK _Z9PSJS_FreePv(void *);
 s32 _ZN10PSJSObject7DelAttrERK8psjsname(s32 arg0);
+#if FW_VERSION == 100
+s32 _ZN10PSJSObjectC2ERK11PSJSContext(s32, s32);
+#endif
 void _ZN10PSJSObjectdlEPv(void* arg0);
 void _ZN10PSJSObjectnwEj(u32 arg0);
 s32 _ZN11PSJSContext11SetUserDataEPv(void **arg0, s32 arg1);
@@ -5861,6 +5870,9 @@ void _ZN3paf5SleepEi(s32 arg0);
 s32 _ZN3paf6PhList10SetItemNumEi(void *self, s32);
 void _ZN3paf6PhList6RedrawEv(struct Unk_scePaf_44EB8C62_0 *arg0);
 s32 _ZN3paf6PhSpin10WidgetTypeEv(void);
+#if FW_VERSION == 100
+s32 _ZN3paf6PhSpin11SetAnimTimeEf(void *arg0, float fparg0);
+#endif
 s32 _ZN3paf6PhSpin11SetSelectedEi(s32, s32);
 s32 _ZN3paf6PhText10RemoveAttrENS_14PhTextAttrTypeEjj(struct Unk_scePaf_AEEF2A7C_0 *arg0);
 s32 _ZN3paf6PhText10WidgetTypeEv(void);
@@ -5916,6 +5928,9 @@ M2C_UNK *_ZN3paf8PhAppear12ShadowRenderEv(void);
 s32 _ZN3paf8PhAppear18SetShadowBlendModeEi(s32 arg0);
 s32 _ZN3paf8PhButton10WidgetTypeEv(void);
 void _ZN3paf8PhButtonD2Ev(M2C_UNK **arg0);
+#if FW_VERSION == 100
+void _ZN3paf8PhCamera16SetVirtualScreenEfff(void *arg0, float fparg0, float fparg1, float fparg2);
+#endif
 s32 _ZN3paf8PhIPAddr10WidgetTypeEv(void);
 s32 _ZN3paf8PhScroll10WidgetTypeEv(void);
 void _ZN3paf8PhScroll15SetShadowRenderEPNS_9PhSRenderE(struct Unk_scePaf_C07B7162_0 *arg0);
@@ -5979,6 +5994,9 @@ void _ZN9PSJSValuedaEPv(void* arg0);
 void _ZN9PSJSValuenaEj(u32 arg0);
 s32 _ZNK10PSJSObject10IsSubClassEPKt(s32 arg0, s32 arg1);
 s32 _ZNK11PSJSContext11GetUserDataEv(void **arg0);
+#if FW_VERSION == 100
+float _ZNK3paf11PhLabelText12GetTextWidthEv(void *arg0);
+#endif
 s32 _ZNK3paf11SurfaceBase13PixelsToBytesEi(struct Unk_scePaf_08DD2D50_0 *arg0, s32 arg1);
 s32 _ZNK3paf4View8PageRootEPv(s32 arg0, s32 arg1);
 s32 _ZNK3paf4View9GetWidgetEPv(s32 arg0, s32 arg1);
@@ -6453,6 +6471,9 @@ s32 func_0002F598(s32 arg0, s32 arg1);
 M2C_UNK *func_0002F5CC(void);
 #if FW_VERSION == 100
 void func_0002FAB8(void *arg0);
+#endif
+#if FW_VERSION == 100
+void func_0002FBD0(s32 arg0, s32 *arg1, s32 **arg2);
 #endif
 s32 func_0002FC40(s32 arg0, s32 arg1);
 s32 func_0002FC54(s32 arg0, s32 arg1);
@@ -6982,6 +7003,9 @@ void func_0008A838(s32 **arg0);
 void func_0008A860(s32 **arg0);
 s32 func_0008A898(void *arg0);
 void func_0008A8A8(void *arg0);
+#if FW_VERSION == 100
+float func_0008A8E8(void *arg0);
+#endif
 M2C_UNK func_0008A928(s32, s32, M2C_UNK);
 s32 func_0008A944(s32 arg0, s32 arg1);
 s32 func_0008A970(void);
@@ -7002,6 +7026,9 @@ void func_00091208(struct Unk_func_00091208_0 *arg0);
 void func_00091394(s32 arg0, s32 arg1, s32 arg2, s32 *arg3);
 void func_0009139C(s32 arg0, s32 arg1, s32 arg2, s32 *arg3);
 s32 func_00091BD4(s32 arg0, s32 arg1, s32 arg2);
+#if FW_VERSION == 100
+s32 func_00092630(void *arg0, float fparg0);
+#endif
 s32 func_00092C78(s32);
 s32 func_00092E9C(s32);
 s32 func_00093BBC(s32, s32, s32);
@@ -7055,6 +7082,9 @@ s32 func_0009DEA4(s32 arg0, struct Unk_func_0009DEA4_1 *arg1);
 s32 func_0009DEDC(s32 arg0, struct Unk_func_0009DEDC_1 *arg1);
 u8 func_0009DF14(s32 arg0, struct Unk_func_0009DF14_1 *arg1);
 s32 func_0009DF34(s32 arg0, s32 arg1);
+#if FW_VERSION == 100
+s32 func_0009E0FC(s32 arg0, void *arg1, float *arg2);
+#endif
 M2C_UNK func_0009E980(...);
 M2C_UNK func_0009EA54(...);
 void func_0009EAD4(struct Unk_func_0009EAD4_0 *arg0);
@@ -7222,6 +7252,9 @@ void func_000C5D14(void);
 void func_000C5D34(void);
 void func_000C5DFC(void *arg0);
 void func_000C5E18(void *arg0);
+#if FW_VERSION == 100
+void func_000C5E5C(void *arg0, float fparg0);
+#endif
 void func_000C5E7C(struct Unk_func_000C5E7C_0 *arg0, struct Unk_func_000C5E7C_1 *arg1);
 s32 func_000C5EAC(s32);
 s32 func_000C5EC0(s32, s32, s32);
@@ -7373,6 +7406,9 @@ void func_000D5814(struct Unk_func_000D5814_0 *arg0);
 void func_000D5868(struct Unk_func_000D5868_0 *arg0);
 s32 func_000D58C4(s32);
 M2C_UNK func_000D5CE4(...);
+#if FW_VERSION == 100
+void func_000D5CFC(float fparg0);
+#endif
 void func_000D60F4(s32 arg0);
 void func_000D6360(M2C_UNK **arg0);
 void func_000D6370(M2C_UNK **arg0);
@@ -7414,6 +7450,12 @@ void func_000DA8C4(M2C_UNK **arg0);
 s32 func_000DAC28(s32 arg0, s32 arg1);
 s32 func_000DAC54(void);
 s32 func_000DAC60(void);
+#if FW_VERSION == 100
+void func_000DB45C(void *arg0, float *arg1, float *arg2, float *arg3);
+#endif
+#if FW_VERSION == 100
+s32 func_000DB628(s32);
+#endif
 s32 func_000DB944(s32 arg0);
 s32 func_000DB98C(u8 *arg0, s32 arg1);
 void func_000DBB08(struct Unk_func_000DBB08_0 *arg0);
@@ -7527,6 +7569,9 @@ s32 func_000E49B0(s32);
 s32 func_000E4F0C(struct Unk_func_000E4F0C_0 *arg0, struct Unk_func_000E4F0C_1 *arg1);
 s32 func_000E5428(s32, s32, s32);
 M2C_UNK func_000E5558(...);
+#if FW_VERSION == 100
+s32 func_000E55A4(void *arg0, s32 arg1, float *arg2);
+#endif
 s32 func_000E58B4(s32, s32, s32, s32);
 s32 func_000E5B88(s32, s32, s32);
 s32 func_000E5E5C(s32, s32, s32, s32);
@@ -7618,6 +7663,9 @@ s32 func_000EF4C0(s32 arg0, s32 arg1);
 s32 func_000EF4EC(void);
 void func_000EF684(M2C_UNK **arg0);
 void func_000EF6AC(M2C_UNK **arg0);
+#if FW_VERSION == 100
+s32 func_000EF9C0(void *arg0, float fparg0);
+#endif
 s32 func_000EFBA8(s32 arg0, s32 arg1);
 s32 func_000EFBD4(void);
 s32 func_000F0218(s32);
@@ -7822,7 +7870,22 @@ void func_00103960(s32 arg0, M2C_UNK arg1);
 void func_001039D4(s32 arg0, s32 arg1, s32 arg2);
 s32 func_00103AE4(struct Unk_func_00103AE4_0 *arg0, s32 arg1);
 void func_00103CE8(s32 arg0, M2C_UNK arg1);
+#if FW_VERSION == 100
+void func_00104C54(void *arg0, float fparg0);
+#endif
+#if FW_VERSION == 100
+s32 func_00104D9C(s32);
+#endif
+#if FW_VERSION == 100
+void func_00106210(void *arg0, float fparg0);
+#endif
+#if FW_VERSION == 100
+void func_00106230(void *arg0, float fparg0);
+#endif
 M2C_UNK func_00106250(s32);
+#if FW_VERSION == 100
+s32 func_00106380(s32);
+#endif
 s32 func_00106744(struct Unk_func_00106744_0 *arg0, M2C_UNK arg1, M2C_UNK arg2);
 s32 func_001067B8(struct Unk_func_001067B8_0 *arg0, M2C_UNK arg1, M2C_UNK arg2);
 s32 func_0010682C(struct Unk_func_0010682C_0 *arg0);
@@ -8598,6 +8661,9 @@ s32 sceKernelWaitEventFlag(u32, u32, s32, void *, void *);
 s32 sceKernelWaitSema(u32, s32, void *);
 M2C_UNK sceKernelWaitThreadEnd(s32, M2C_UNK);
 void scePaf_02A6AA18(void);
+#if FW_VERSION == 100
+void scePaf_09AC6844(void *arg0, float fparg0);
+#endif
 s32 scePaf_1232B7A3(struct Unk_scePaf_1232B7A3_0 *arg0, s32 arg1, s32 arg2);
 void scePaf_17BC4F41(s32 arg0);
 void scePaf_1BD0E905(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);

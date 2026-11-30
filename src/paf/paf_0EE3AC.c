@@ -46,8 +46,23 @@ INCLUDE_ASM("nonmatchings/paf_0EE3AC", _ZN3paf10PhProgress18RequestChangeValueEf
 
 #if FW_VERSION >= 280
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", _ZN3paf10PhProgress9StopValueEi);
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_00092630);
+#endif
+
+#if FW_VERSION == 100
+s32 func_00092630(void *arg0, float fparg0) {
+    s32 var_v0;
+
+    var_v0 = -1;
+    if (!(fparg0 <= 0.0f)) {
+        M2C_FIELD(arg0, float *, 0x344) = fparg0;
+        var_v0 = 0;
+    }
+    return var_v0;
+}
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
