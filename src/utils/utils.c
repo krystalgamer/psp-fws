@@ -1,6 +1,7 @@
 /* cflags[152]: -O2 -frename-registers */
 /* cflags[150]: -O2 -frename-registers */
 #include "common.h"
+#include "k1.h"
 #include "utils_decls.h"
 
 /* SCE assert helper (utils_kernel.c): the inlined __FILE__/__FUNCTION__ arguments end up in
