@@ -709,6 +709,53 @@ s32 func_00002018(s32 unused, s32 arg) {
     return -1;
 }
 
-INCLUDE_ASM("nonmatchings/sircs", func_00002044);
+#if FW_VERSION < 271
+s32 func_00002044(SceSircs *arg) {
+    volatile SceSircs *s = arg;
+    s32 ret;
 
+    ret = arg->unk8[1];
+    if ((*(volatile u32 *)0xBE540018 & 0x20) == 0) {
+        while ((*(volatile u32 *)0xBE540018 & 0x20) == 0 && s->unk18 != 0) {
+            *(volatile u32 *)0xBE540000 = ((u8 *)arg->buf1)[s->unk1C];
+            s->unk1C = (s->unk1C + 1) % s->unk34;
+            s->unk18--;
+        }
+        if (s->unk18 == 0 && (*(volatile u32 *)0xBE540018 & 8) == 0) {
+            func_00001A14();
+            sceKernelSetEventFlag(s->evfId, 0x20);
+            s->alarmId = 0;
+            ret = 0;
+        }
+    }
+    return ret;
+}
+#else
+INCLUDE_ASM("nonmatchings/sircs", func_00002044);
+#endif
+
+#if FW_VERSION < 271
+s32 func_00002140(SceSircs *arg) {
+    volatile SceSircs *s = arg;
+    volatile u32 *hw = (volatile u32 *)0xBE540000;
+    s32 got = 0;
+    u16 v;
+
+    while ((*(volatile u32 *)0xBE540018 & 0x10) == 0 && s->unk24 < s->unk38) {
+        v = *(volatile u32 *)0xBE540000;
+        if ((v & 0xF00) != 0)
+            hw[1] = *(volatile u32 *)0xBE540004;
+        else {
+            ((u8 *)arg->buf2)[s->unk2C] = v;
+            got = 1;
+            s->unk2C = (s->unk2C + 1) % s->unk38;
+            s->unk24++;
+        }
+    }
+    if (got)
+        sceKernelSetEventFlag(arg->evfId, 0x10);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/sircs", func_00002140);
+#endif
