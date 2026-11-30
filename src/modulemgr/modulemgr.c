@@ -774,10 +774,40 @@ s32 func_00000474(void *libEntry) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/modulemgr", func_00000518);
+#if FW_VERSION == 102
+s32 func_00000518(SceLoadCoreExecFileInfo *execInfo) {
+    s32 ret;
 
-INCLUDE_ASM("nonmatchings/modulemgr", func_0000059C);
+    if (execInfo->isCompressed != 0) {
+        ret = func_000046A4(execInfo->decompressionMemId, 0, execInfo->modCodeSize - execInfo->maxAllocSize);
+        if (ret < 0) {
+            func_000045D4("modulemgr.c:%s:sceKernelResizeMemoryBlock failed 0x%x, block 0x%08x\n", "shrink_file_block", ret,
+                    execInfo->decompressionMemId);
+            return ret;
+        }
+        execInfo->maxAllocSize = execInfo->modCodeSize;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/modulemgr", func_00000518);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 func_0000059C(u32 addr, SceSize size, u32 base, SceSize baseSize) {
+    u32 end;
+
+    if (addr >= base && addr < base + baseSize) {
+        return 1;
+    }
+    end = addr + size - 1;
+    if (end >= base && end < base + baseSize) {
+        return 1;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -1744,10 +1774,38 @@ s32 start_exe_thread(SceModuleMgrParam *modParams) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/modulemgr", func_000026F8);
+#if FW_VERSION < 150
+s32 func_000026F8(SceModuleMgrParam *modParams, SceKernelLMOption *option) {
+    if (option != NULL) {
+        modParams->mpIdText = option->mpIdText;
+        modParams->mpIdData = option->mpIdData;
+        modParams->position = option->position;
+        modParams->access = option->access;
+    } else {
+        modParams->access = 1;
+        modParams->mpIdText = 0;
+        modParams->mpIdData = 0;
+        modParams->position = 0;
+    }
+    modParams->unk44 = 0;
+    modParams->unk48 = 0;
+    modParams->unk58 = 0;
+    modParams->pExecInfo = NULL;
+    return start_exe_thread(modParams);
+}
+#endif
 
-INCLUDE_ASM("nonmatchings/modulemgr", func_000027B4);
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 func_000027B4(SceUID fd, s32 flags, SceKernelLMOption *option) {
+    SceModuleMgrParam modParams;
+
+    memset(&modParams, 0, sizeof(modParams));
+    modParams.modeStart = CMD_LOAD_MODULE;
+    modParams.modeFinish = CMD_RELOCATE_MODULE;
+    modParams.fd = fd;
+    modParams.fileBase = NULL;
+    return func_000026F8(&modParams, option);
+}
 #endif
 
 #if FW_VERSION == 102
@@ -1817,25 +1875,6 @@ SceUID sceKernelLoadModuleBufferWithApitype(void *buf, s32 flags, s32 apiType, S
 #endif
 
 #if FW_VERSION == 100
-s32 func_000026F8(SceModuleMgrParam *modParams, SceKernelLMOption *option) {
-    if (option != NULL) {
-        modParams->mpIdText = option->mpIdText;
-        modParams->mpIdData = option->mpIdData;
-        modParams->position = option->position;
-        modParams->access = option->access;
-    } else {
-        modParams->access = 1;
-        modParams->mpIdText = 0;
-        modParams->mpIdData = 0;
-        modParams->position = 0;
-    }
-    modParams->unk44 = 0;
-    modParams->unk48 = 0;
-    modParams->unk58 = 0;
-    modParams->pExecInfo = NULL;
-    return start_exe_thread(modParams);
-}
-
 s32 func_00002764(SceUID fd, s32 flags, SceKernelLMOption *option) {
     SceModuleMgrParam modParams;
 
