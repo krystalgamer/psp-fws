@@ -395,6 +395,9 @@ s32 func_00000F64(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, 
 s32 func_000011F4(void);
 s32 func_00001200(void);
 s32 func_000013E4(SceSysmemMemoryPartition *part);
+#if FW_VERSION == 100
+s32 func_00001644(void);
+#endif
 s32 func_00001650(void);
 s32 func_0000165C(void);
 s32 func_000017D8(struct Unk_func_000017D8_0 *arg0);

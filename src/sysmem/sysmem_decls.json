@@ -57,6 +57,7 @@
   "func_000011F4": "s32 func_000011F4(void);",
   "func_00001200": "s32 func_00001200(void);",
   "func_000013E4": "s32 func_000013E4(SceSysmemMemoryPartition *part);",
+  "func_00001644": "#if FW_VERSION == 100\ns32 func_00001644(void);\n#endif",
   "func_00001650": "s32 func_00001650(void);",
   "func_0000165C": "s32 func_0000165C(void);",
   "func_000017D8": "s32 func_000017D8(struct Unk_func_000017D8_0 *arg0);",
