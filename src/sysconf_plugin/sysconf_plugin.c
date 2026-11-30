@@ -14,11 +14,9 @@ __asm__("_ZTV14Class_0001EF18 = 0\n");
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00000000);
 #endif
 
-#if FW_VERSION > 152
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00000024);
-#endif
 
-#if FW_VERSION > 152
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000000AC);
 #endif
 
@@ -5482,6 +5480,10 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000BD34);
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000A4EC);
 
+INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000A6EC);
+
+INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000A774);
+
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000A250);
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000A9D4);
@@ -5607,6 +5609,10 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000F064_v260);
 
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000A92C);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000A840);
 #endif
 
 #if FW_VERSION < 260

@@ -4,3 +4,7 @@ func_00000024 = 0x00000024; // type:func
 func_000000AC = 0x000000AC; // type:func
 func_0000015C = 0x0000015C; // type:func
 func_00002B8C = 0x00002B8C; // type:func
+func_000097DC = 0x0000A7A0; // type:func
+func_00008560 = 0x00008738; // type:func
+func_00008660 = 0x00008838; // type:func
+func_000003F0 = 0x000003F0; // type:func

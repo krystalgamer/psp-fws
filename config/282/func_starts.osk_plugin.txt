@@ -255,3 +255,4 @@ func_00010ACC = 0x00010ACC; // type:func
 func_00010BE0 = 0x00010BE0; // type:func
 func_00010D44 = 0x00010D44; // type:func
 func_00010E74 = 0x00010E74; // type:func
+func_000003F8 = 0x00000440; // type:func

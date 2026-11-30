@@ -3844,6 +3844,30 @@ s32 _sce_pspnet_stop_of_inet_module_in_if_core(void) {
 
 INCLUDE_ASM("nonmatchings/pspnet", func_000064CC);
 
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/pspnet", func_0000662C);
+#endif
+
+#if FW_VERSION < 152
+INCLUDE_ASM("nonmatchings/pspnet", func_00006654);
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/pspnet", func_0000681C);
+#endif
+
+#if FW_VERSION < 152
+INCLUDE_ASM("nonmatchings/pspnet", func_00006844);
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/pspnet", func_000069AC);
+#endif
+
+#if FW_VERSION < 152
+INCLUDE_ASM("nonmatchings/pspnet", func_000069D4);
+#endif
+
 #if FW_VERSION < 201
 void ether_ifattach(struct ifnet *ifp, const u8 *lla) {
     struct sockaddr_dl *sdl;
@@ -5079,9 +5103,7 @@ char *sceNetStrrchr(const char *s, s32 c) {
     } while (s < p--);
     return NULL;
 }
-#endif
 
-#if FW_VERSION >= 201 || FW_VERSION == 151
 INCLUDE_ASM("nonmatchings/pspnet", __udivdi3);
 
 INCLUDE_ASM("nonmatchings/pspnet", __umoddi3);

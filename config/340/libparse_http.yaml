@@ -15,6 +15,7 @@ options:
   cache_path: tmp/build/340/.splat_cache.libparse_http
   symbol_addrs_path:
     - config/340/symbol_addrs.libparse_http.txt
+    - config/340/func_starts.libparse_http.txt
     - tmp/build/340/prx_syms.libparse_http.txt
   reloc_addrs_path: [tmp/build/340/reloc_addrs.libparse_http.txt]
   asset_path: tmp/assets/340/libparse_http

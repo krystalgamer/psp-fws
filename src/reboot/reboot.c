@@ -113,6 +113,8 @@ INCLUDE_ASM("nonmatchings/reboot", func_00000E4C);
 #else
 INCLUDE_ASM("nonmatchings/reboot", func_00000554);
 
+INCLUDE_ASM("nonmatchings/reboot", func_00000700);
+
 INCLUDE_ASM("nonmatchings/reboot", func_00000720);
 
 INCLUDE_ASM("nonmatchings/reboot", func_00000A9C);
@@ -126,6 +128,8 @@ INCLUDE_ASM("nonmatchings/reboot", func_00000E48);
 
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/reboot", func_000010E4);
+
+INCLUDE_ASM("nonmatchings/reboot", func_00001290);
 #else
 u32 func_000010CC(char **pp) {
     char *p = *pp;

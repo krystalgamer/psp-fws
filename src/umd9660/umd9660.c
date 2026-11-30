@@ -386,13 +386,17 @@ s32 umd9660_init(void *dev) {
 }
 
 /* the devctl helpers have other auto names in these versions */
+#endif
+
 #if FW_VERSION == 103
 #define func_00003818 func_000039E8
 #define func_000038F0 func_00003B9C
 #define func_0000397C func_00003C88
 #define func_00003A74 func_00003DC0
 #define func_00003E54 func_00004288
-#elif FW_VERSION >= 150 && FW_VERSION < 152
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 152
 #define func_000022E8 func_000022EC
 #define func_000023E4 func_000023E0
 #define func_00003818 func_000038C8
@@ -403,7 +407,9 @@ s32 umd9660_init(void *dev) {
 #define func_000042A8 func_00003F40
 #define func_00003C8C func_00004038
 #define func_00003E54 func_00004218
-#elif FW_VERSION == 152
+#endif
+
+#if FW_VERSION == 152
 #define func_000022E8 func_000022EC
 #define func_000023E4 func_000023E0
 #define func_00003818 func_000038A4
@@ -416,6 +422,7 @@ s32 umd9660_init(void *dev) {
 #define func_00003E54 func_00004218
 #endif
 
+#if FW_VERSION < 201
 s32 umd9660_exec_devctl(SceIoIob *iob, const char *name, s32 cmd, void *indata, SceSize inlen, void *outdata, SceSize outlen) {
     SceUmd9660Drive *drive;
     SceUmd9660DevctlArgs args;
@@ -1417,6 +1424,8 @@ INCLUDE_ASM("nonmatchings/umd9660", func_00003C8C);
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/umd9660", func_00004288);
 
+INCLUDE_ASM("nonmatchings/umd9660", func_00004350);
+
 SceUmd9660File *func_00004450(void) {
     return D_00007000;
 }
@@ -1426,7 +1435,13 @@ SceUmd9660File *func_00004450(void) {
 INCLUDE_ASM("nonmatchings/umd9660", func_00004038);
 
 INCLUDE_ASM("nonmatchings/umd9660", func_00004218);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/umd9660", func_000042EC);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 s32 func_000043FC(void) {
     return 0;
 }

@@ -24,6 +24,10 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000173B0);
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00017428);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000174A0);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000174F8);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00017550);
 #endif
 
 #if FW_VERSION >= 201
@@ -883,6 +887,12 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000178F4);
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00017988);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00017A1C);
+#endif
+
+#if FW_VERSION == 250
+INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00017A74);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00017ACC);
 #endif
 
 #if FW_VERSION >= 260
@@ -2434,7 +2444,17 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00011848);
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000118C0);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00011910);
+#endif
 
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001036C);
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000113AC);
+#endif
+
+#if FW_VERSION < 201
 s32 func_00011B28(void) {
     return 0;
 }
@@ -3104,7 +3124,11 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00021EC4);
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00013FEC);
 
+INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00014024);
+
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00013074);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001468C);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00013350);
 
@@ -3146,13 +3170,25 @@ void func_00022BF8(void *arg0) {
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00012D9C);
 
+INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00012DD4);
+
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00013074);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00021EFC);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00014750);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00022260);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00014DB8);
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 300)

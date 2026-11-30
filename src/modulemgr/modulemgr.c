@@ -776,6 +776,8 @@ s32 func_00000474(void *libEntry) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/modulemgr", func_00000518);
+
+INCLUDE_ASM("nonmatchings/modulemgr", func_0000059C);
 #endif
 
 #if FW_VERSION == 100
@@ -1744,6 +1746,8 @@ s32 start_exe_thread(SceModuleMgrParam *modParams) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/modulemgr", func_000026F8);
+
+INCLUDE_ASM("nonmatchings/modulemgr", func_000027B4);
 #endif
 
 #if FW_VERSION == 102

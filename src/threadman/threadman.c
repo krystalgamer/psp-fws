@@ -6979,6 +6979,8 @@ s32 sceKernelSetThreadmanLogHandler(SceThreadmanLogHandler handler, SceThreadman
 
 INCLUDE_ASM("nonmatchings/threadman", func_00012FD8);
 
+INCLUDE_ASM("nonmatchings/threadman", func_0001308C);
+
 void func_0000F0E4(SceThread *thread, u32 prio) {
     SceThread *next = thread->next;
     SceThread *prev = thread->prev;
@@ -6993,6 +6995,8 @@ void func_0000F0E4(SceThread *thread, u32 prio) {
 }
 
 INCLUDE_ASM("nonmatchings/threadman", func_0001313C);
+
+INCLUDE_ASM("nonmatchings/threadman", func_00013224);
 #endif
 
 #if FW_VERSION >= 270 && FW_VERSION < 282
@@ -7478,6 +7482,8 @@ s32 sceKernelSetThreadmanLogHandler(SceThreadmanLogHandler handler, SceThreadman
 
 INCLUDE_ASM("nonmatchings/threadman", func_00013C4C);
 
+INCLUDE_ASM("nonmatchings/threadman", func_00013D00);
+
 void func_00013D58(SceThread *thread, u32 prio) {
     SceThread *next = thread->next;
     SceThread *prev = thread->prev;
@@ -7492,6 +7498,8 @@ void func_00013D58(SceThread *thread, u32 prio) {
 }
 
 INCLUDE_ASM("nonmatchings/threadman", func_00013DB0);
+
+INCLUDE_ASM("nonmatchings/threadman", func_00013E98);
 #endif
 
 #if FW_VERSION < 150

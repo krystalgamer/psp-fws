@@ -6,3 +6,4 @@ func_0000015C = 0x0000015C; // type:func
 func_00000180 = 0x00000180; // type:func
 func_000001A4 = 0x000001A4; // type:func
 func_00000980 = 0x00000980; // type:func
+func_00000CE0 = 0x00000CE0; // type:func

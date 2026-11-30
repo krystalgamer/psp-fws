@@ -15,6 +15,7 @@ options:
   cache_path: tmp/build/201/.splat_cache.uart4
   symbol_addrs_path:
     - config/201/symbol_addrs.uart4.txt
+    - config/201/func_starts.uart4.txt
     - tmp/build/201/prx_syms.uart4.txt
   reloc_addrs_path: [tmp/build/201/reloc_addrs.uart4.txt]
   asset_path: tmp/assets/201/uart4

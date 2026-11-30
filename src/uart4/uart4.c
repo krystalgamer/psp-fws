@@ -144,6 +144,8 @@ s32 sceKernelUart4SendBytes(const char *buf, s32 len) {
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/uart4", sceKernelUart4SendBytes);
 
+INCLUDE_ASM("nonmatchings/uart4", func_000002F4);
+
 INCLUDE_ASM("nonmatchings/uart4", func_0000031C);
 #else
 s32 func_00000458(void) {

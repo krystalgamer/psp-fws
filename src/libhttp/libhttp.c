@@ -230,9 +230,7 @@ INCLUDE_ASM("nonmatchings/libhttp", sceHttpReadData);
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpSendRequest);
 #endif
 
-#if FW_VERSION < 150 || FW_VERSION >= 282
 #if FW_VERSION < 150
-
 int sceHttpCreateTemplate(const unsigned char *user_agent, int http_ver, int netcnf) {
     _SceHttpReqHeaderList *h = NULL;
     _SceHttpReqHeaderList *last = NULL;
@@ -329,12 +327,10 @@ fail:
 out:
     return ret;
 }
-
-#else
-
-INCLUDE_ASM("nonmatchings/libhttp", sceHttpCreateTemplate);
-
 #endif
+
+#if FW_VERSION >= 282
+INCLUDE_ASM("nonmatchings/libhttp", sceHttpCreateTemplate);
 #endif
 
 #if FW_VERSION < 150
@@ -4272,6 +4268,8 @@ INCLUDE_ASM("nonmatchings/libhttp", func_0000B7D8);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/libhttp", func_0000649C);
+
+INCLUDE_ASM("nonmatchings/libhttp", func_00006524);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -5193,6 +5191,10 @@ INCLUDE_ASM("nonmatchings/libhttp", sceHttpGetNetworkPspError);
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpGetAllHeader);
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/libhttp", func_0000BF18);
+#endif
+
 #if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/libhttp", func_00013A74);
 #endif
@@ -5591,7 +5593,6 @@ void *func_0000BBCC(void *s, int c, int n) {
     return s;
 }
 
-#if FW_VERSION <= 152
 char * func_0000BBF8(char *dest, const char *src)
 {
 	char *s1 = dest;
@@ -5612,9 +5613,6 @@ char * func_0000BBF8(char *dest, const char *src)
 	}
 	return NULL;
 }
-#else
-INCLUDE_ASM("nonmatchings/libhttp", func_0000BBF8);
-#endif
 
 s32 func_0000BC98(const char *s1, const char *s2) {
     if (s1 == NULL || s2 == NULL) {
@@ -5630,7 +5628,17 @@ s32 func_0000BC98(const char *s1, const char *s2) {
 }
 
 INCLUDE_ASM("nonmatchings/libhttp", func_0000BD18);
+#endif
 
+#if FW_VERSION < 151
+INCLUDE_ASM("nonmatchings/libhttp", func_0000BDC0);
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/libhttp", func_0000D094);
+#endif
+
+#if FW_VERSION < 201
 char *func_0000BDF0(const char *s, int c) {
     const char *p;
 
@@ -5662,7 +5670,6 @@ int func_0000BE38(const char *s) {
     return len;
 }
 
-#if FW_VERSION <= 152
 char *func_0000BE6C(char *dest, const char *src, int nn)
 {
 	char *s1 = dest;
@@ -5683,9 +5690,6 @@ char *func_0000BE6C(char *dest, const char *src, int nn)
 	}
 	return dest;
 }
-#else
-INCLUDE_ASM("nonmatchings/libhttp", func_0000BE6C);
-#endif
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201

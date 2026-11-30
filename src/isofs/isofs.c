@@ -371,6 +371,10 @@ INCLUDE_ASM("nonmatchings/isofs", func_00000504);
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/isofs", func_000005B0);
 
+INCLUDE_ASM("nonmatchings/isofs", func_0000083C);
+
+INCLUDE_ASM("nonmatchings/isofs", func_00000934);
+
 INCLUDE_ASM("nonmatchings/isofs", func_00000A28);
 
 s32 func_00000D28(void) {
@@ -1359,7 +1363,21 @@ INCLUDE_ASM("nonmatchings/isofs", func_00001CC8);
 
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/isofs", func_00002DDC);
+#endif
 
+#if FW_VERSION >= 151 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/isofs", func_00002FD8);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/isofs", func_00002FE8);
+#endif
+
+#if FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/isofs", func_00002FC0);
+#endif
+
+#if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/isofs", isofsReadIsoDir);
 
 INCLUDE_ASM("nonmatchings/isofs", sceIsofsCheckVFile);
@@ -1545,6 +1563,18 @@ INCLUDE_ASM("nonmatchings/isofs", func_000028B4);
 INCLUDE_ASM("nonmatchings/isofs", func_00004538);
 #endif
 
+#if FW_VERSION >= 151 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/isofs", func_00004728);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/isofs", func_0000477C);
+#endif
+
+#if FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/isofs", func_00004714);
+#endif
+
 #if FW_VERSION >= 201 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/isofs", func_00002B40);
 #endif
@@ -1647,6 +1677,8 @@ u8 func_00005060(void) {
 
 #if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/isofs", func_0000506C);
+
+INCLUDE_ASM("nonmatchings/isofs", func_000050B8);
 #endif
 
 #if FW_VERSION < 152

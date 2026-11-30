@@ -38,6 +38,8 @@ INCLUDE_RODATA("nonmatchings/reboot_008F5C", D_00015558);
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00007148);
 
+INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00005F60);
+
 s32 func_000071F0(void) {
     return 0;
 }
@@ -587,6 +589,12 @@ s32 func_0000DA70(LFlashDev *dev) {
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000DAC0);
 
+#if FW_VERSION >= 150
+INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000DA8C);
+#else
+INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000C734);
+#endif
+
 INCLUDE_RODATA("nonmatchings/reboot_008F5C", D_00015C64);
 
 s32 func_0000DBB8(void *arg) {
@@ -651,6 +659,8 @@ INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000DC9C);
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000DDA8);
 
+INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000CA70);
+
 #if FW_VERSION >= 150
 INCLUDE_RODATA("nonmatchings/reboot_008F5C", D_00015D38);
 #endif
@@ -664,6 +674,10 @@ INCLUDE_RODATA("nonmatchings/reboot_008F5C", D_00015D9C);
 INCLUDE_RODATA("nonmatchings/reboot_008F5C", D_00015DBC);
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000DEF4);
+
+INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000CB2C);
+
+INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000CBB0);
 
 #if FW_VERSION >= 150
 s32 func_0000E020(void) {
@@ -1108,6 +1122,12 @@ INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00011864);
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00011944);
 
+#if FW_VERSION >= 150
+INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00011924);
+#else
+INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0001048C);
+#endif
+
 s32 func_000119F0(void) {
     return 0;
 }
@@ -1257,7 +1277,15 @@ INCLUDE_ASM("nonmatchings/reboot_008F5C", sceNandDoMarkAsBadBlock);
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0001277C);
 
+INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00011358);
+
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_000128FC);
+
+#if FW_VERSION >= 150
+INCLUDE_ASM("nonmatchings/reboot_008F5C", func_000128D4);
+#else
+INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00011488);
+#endif
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", sceNandTestBlock);
 

@@ -174,6 +174,20 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003F1C);
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003F78);
 #endif
 
+#if FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003D98);
+
+INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003DF0);
+
+INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003E50);
+
+INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003EA8);
+#endif
+
+#if FW_VERSION < 350
+INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003F08);
+#endif
+
 #if FW_VERSION >= 250 && FW_VERSION < 282
 void func_000040DC(M2C_UNK **arg0) {
     *arg0 = &D_00011AC8;
@@ -1276,6 +1290,10 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00007C5C);
 #endif
 
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00007148);
+
+#if FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000061D0);
+#endif
 
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000071EC);
 

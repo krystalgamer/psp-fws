@@ -47,3 +47,4 @@ func_0000DACC = 0x0000DACC; // type:func
 func_0000DAFC = 0x0000DAFC; // type:func
 func_0000DB1C = 0x0000DB1C; // type:func
 func_0000DB3C = 0x0000DB3C; // type:func
+func_0000BDC0 = 0x0000C7D4; // type:func

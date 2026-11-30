@@ -15,6 +15,7 @@ options:
   cache_path: tmp/build/152/.splat_cache.sircs
   symbol_addrs_path:
     - config/152/symbol_addrs.sircs.txt
+    - config/152/func_starts.sircs.txt
     - tmp/build/152/prx_syms.sircs.txt
   reloc_addrs_path: [tmp/build/152/reloc_addrs.sircs.txt]
   asset_path: tmp/assets/152/sircs

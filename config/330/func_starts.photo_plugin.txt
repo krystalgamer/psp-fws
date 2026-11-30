@@ -5,3 +5,4 @@ func_000000AC = 0x000000AC; // type:func
 func_0000015C = 0x0000015C; // type:func
 func_00000180 = 0x00000180; // type:func
 func_00021D20 = 0x00021D20; // type:func
+func_000176C0 = 0x0002CCB0; // type:func

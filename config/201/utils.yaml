@@ -15,6 +15,7 @@ options:
   cache_path: tmp/build/201/.splat_cache.utils
   symbol_addrs_path:
     - config/201/symbol_addrs.utils.txt
+    - config/201/func_starts.utils.txt
     - tmp/build/201/prx_syms.utils.txt
   reloc_addrs_path: [tmp/build/201/reloc_addrs.utils.txt]
   asset_path: tmp/assets/201/utils

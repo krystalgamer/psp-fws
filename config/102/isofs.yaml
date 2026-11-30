@@ -15,6 +15,7 @@ options:
   cache_path: tmp/build/102/.splat_cache.isofs
   symbol_addrs_path:
     - config/102/symbol_addrs.isofs.txt
+    - config/102/func_starts.isofs.txt
     - tmp/build/102/prx_syms.isofs.txt
   reloc_addrs_path: [tmp/build/102/reloc_addrs.isofs.txt]
   asset_path: tmp/assets/102/isofs

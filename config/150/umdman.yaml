@@ -15,6 +15,7 @@ options:
   cache_path: tmp/build/150/.splat_cache.umdman
   symbol_addrs_path:
     - config/150/symbol_addrs.umdman.txt
+    - config/150/func_starts.umdman.txt
     - tmp/build/150/prx_syms.umdman.txt
   reloc_addrs_path: [tmp/build/150/reloc_addrs.umdman.txt]
   asset_path: tmp/assets/150/umdman

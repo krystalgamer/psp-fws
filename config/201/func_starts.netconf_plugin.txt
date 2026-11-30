@@ -211,3 +211,6 @@ func_00017CD4 = 0x00017CD4; // type:func
 func_00017DCC = 0x00017DCC; // type:func
 func_00017E40 = 0x00017E40; // type:func
 func_00017E98 = 0x00017E98; // type:func
+func_00008CE8 = 0x0000F13C; // type:func
+func_0000DAD8 = 0x00016610; // type:func
+func_00002FD8 = 0x00004B28; // type:func

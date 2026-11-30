@@ -28,3 +28,7 @@ func_0000C26C = 0x0000C26C; // type:func
 func_0000D348 = 0x0000D348; // type:func
 func_0000D6C8 = 0x0000D6C8; // type:func
 func_0000F568 = 0x0000F568; // type:func
+func_00008CE8 = 0x0000949C; // type:func
+func_0000DAD8 = 0x0000E5A8; // type:func
+func_00002ECC = 0x00002ECC; // type:func
+func_00003274 = 0x00003274; // type:func

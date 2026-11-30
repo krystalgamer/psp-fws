@@ -6,7 +6,7 @@
 INCLUDE_ASM("nonmatchings/common_util", func_00000000);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 extern "C" {
 typedef void (*crt_func_t)(void);
 extern unsigned char D_00008BC0;
@@ -20,6 +20,7 @@ extern void _Jv_RegisterClasses(void *) __attribute__((weak));
 void func_00000024(void);
 void func_000000AC(void);
 }
+
 void func_00000024(void)
 {
     crt_func_t f;
@@ -38,7 +39,7 @@ void func_00000024(void)
 INCLUDE_ASM("nonmatchings/common_util", func_00000024);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 void func_000000AC(void)
 {
     if (__register_frame_info)
@@ -377,6 +378,8 @@ INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfGetTimezoneArea);
 
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfSetTimezoneArea);
 
+INCLUDE_ASM("nonmatchings/common_util", func_00000CFC);
+
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfSetTimezoneOffset);
 
 INCLUDE_RODATA("nonmatchings/common_util", D_0000ABA0);
@@ -392,12 +395,16 @@ INCLUDE_RODATA("nonmatchings/common_util", D_0000ABF4);
 INCLUDE_ASM("nonmatchings/common_util", func_00000E00);
 
 INCLUDE_ASM("nonmatchings/common_util", func_00000F04);
+
+INCLUDE_ASM("nonmatchings/common_util", func_00000FBC);
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfGetSummerTimeMode);
 
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfGetDateTimeFormat);
+
+INCLUDE_ASM("nonmatchings/common_util", func_00000FBC);
 #endif
 
 #if FW_VERSION >= 282
@@ -516,6 +523,8 @@ INCLUDE_ASM("nonmatchings/common_util", func_00000724);
 
 INCLUDE_ASM("nonmatchings/common_util", _ZN3vsh9PowerLockC1Ei);
 
+INCLUDE_ASM("nonmatchings/common_util", func_000007AC);
+
 void _ZN3vsh9PowerLockD1Ev(s32 *arg0) {
     if ((*arg0 & 1) == 0) {
 
@@ -546,6 +555,8 @@ INCLUDE_ASM("nonmatchings/common_util", func_000006B4);
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/common_util", sceVshCommonUtil_094B0219);
 
+INCLUDE_ASM("nonmatchings/common_util", func_000007A4);
+
 INCLUDE_ASM("nonmatchings/common_util", sceVshCommonUtil_D24DD449);
 
 void sceVshCommonUtil_50B05438(s32 arg0, s32 arg1) {
@@ -556,6 +567,8 @@ void sceVshCommonUtil_50B05438(s32 arg0, s32 arg1) {
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/common_util", _ZN3vsh9PowerLockC1Ei);
+
+INCLUDE_ASM("nonmatchings/common_util", func_0000073C);
 
 void _ZN3vsh9PowerLockD1Ev(s32 *arg0) {
     if ((*arg0 & 1) == 0) {
@@ -606,10 +619,14 @@ INCLUDE_ASM("nonmatchings/common_util", func_0000139C);
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/common_util", func_00001440);
+
+INCLUDE_ASM("nonmatchings/common_util", func_00001484);
 #endif
 
 #if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/common_util", func_000013D8);
+
+INCLUDE_ASM("nonmatchings/common_util", func_00001414);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -624,6 +641,8 @@ INCLUDE_ASM("nonmatchings/common_util", func_000014DC);
 INCLUDE_ASM("nonmatchings/common_util", func_000014FC);
 
 INCLUDE_ASM("nonmatchings/common_util", func_0000157C);
+
+INCLUDE_ASM("nonmatchings/common_util", func_000015D8);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -650,6 +669,8 @@ INCLUDE_ASM("nonmatchings/common_util", _ZN3vsh9GetMsInfoEPjS0_S0_S0_);
 INCLUDE_ASM("nonmatchings/common_util", func_00001A44);
 
 INCLUDE_ASM("nonmatchings/common_util", _ZN3vsh9PowerLockC1Ei);
+
+INCLUDE_ASM("nonmatchings/common_util", func_00001ACC);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -724,6 +745,8 @@ INCLUDE_ASM("nonmatchings/common_util", RebootLock_Lock);
 
 INCLUDE_ASM("nonmatchings/common_util", RebootLock_Unlock);
 
+INCLUDE_ASM("nonmatchings/common_util", func_00001CD0);
+
 void _ZN3vsh10RebootLockC1Ev(void) {
     RebootLock_Lock();
 }
@@ -784,6 +807,8 @@ void sceVshCommonUtil_8BC15F89(void) {
 
 INCLUDE_ASM("nonmatchings/common_util", sceVshCommonUtil_EA163CDB);
 
+INCLUDE_ASM("nonmatchings/common_util", func_000009A8);
+
 void sceVshCommonUtil_9480072F(void) {
     sceVshCommonUtil_8BC15F89();
 }
@@ -802,6 +827,8 @@ void vsh::RebootLock::Exit() {
 INCLUDE_ASM("nonmatchings/common_util", RebootLock_Lock);
 
 INCLUDE_ASM("nonmatchings/common_util", RebootLock_Unlock);
+
+INCLUDE_ASM("nonmatchings/common_util", func_00000940);
 
 void _ZN3vsh10RebootLockC1Ev(void) {
     RebootLock_Lock();
@@ -872,6 +899,14 @@ INCLUDE_ASM("nonmatchings/common_util", sceVshCommonUtil_D1CEB56C);
 INCLUDE_ASM("nonmatchings/common_util", sceVshCommonUtil_2ACAD845);
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/common_util", func_00001F44);
+#endif
+
+#if FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/common_util", func_00001550);
+#endif
+
 #if FW_VERSION >= 150 && FW_VERSION < 350
 void sceVshCommonUtil_98E57F6D(struct Unk_sceVshCommonUtil_98E57F6D_0 *arg0) {
     s32 temp_a0;
@@ -924,6 +959,8 @@ INCLUDE_RODATA("nonmatchings/common_util", D_00008A7C);
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/common_util", func_0000192C);
+
+INCLUDE_ASM("nonmatchings/common_util", func_000019D0);
 
 INCLUDE_RODATA("nonmatchings/common_util", D_0000AEE4);
 
@@ -978,14 +1015,38 @@ INCLUDE_ASM("nonmatchings/common_util", sceVshCommonUtil_71DB8B88);
 INCLUDE_ASM("nonmatchings/common_util", sceVshCommonUtil_63FFE887);
 #endif
 
+#if FW_VERSION >= 152 && FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/common_util", func_000020D8);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/common_util", func_000020E8);
+#endif
+
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/common_util", func_000016F4);
+#endif
+
 #if FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/common_util", sceVshCommonUtil_28B6AD3B);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/common_util", func_00002224);
+#endif
+
+#if FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/common_util", func_00001830);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/common_util", func_00001B90);
 
+INCLUDE_ASM("nonmatchings/common_util", func_00001C50);
+
 INCLUDE_ASM("nonmatchings/common_util", func_00001CEC);
+
+INCLUDE_ASM("nonmatchings/common_util", func_00001D88);
 #endif
 
 #if FW_VERSION == 102
@@ -1028,6 +1089,14 @@ INCLUDE_ASM("nonmatchings/common_util", sceVshCommonUtil_394CBE00);
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 350)
 INCLUDE_ASM("nonmatchings/common_util", _ZN3vsh22SetDateTimeDisplayTypeEii);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/common_util", func_00002368);
+#endif
+
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/common_util", func_00001974);
 #endif
 
 #if FW_VERSION >= 300 && FW_VERSION < 350
@@ -1152,6 +1221,14 @@ INCLUDE_ASM("nonmatchings/common_util", func_000012C0);
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 INCLUDE_ASM("nonmatchings/common_util", sceVshCommonUtil_9E7D761E);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/common_util", func_000024A0);
+#endif
+
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/common_util", func_00001B24);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

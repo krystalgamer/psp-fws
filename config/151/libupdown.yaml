@@ -15,6 +15,7 @@ options:
   cache_path: tmp/build/151/.splat_cache.libupdown
   symbol_addrs_path:
     - config/151/symbol_addrs.libupdown.txt
+    - config/151/func_starts.libupdown.txt
     - tmp/build/151/prx_syms.libupdown.txt
   reloc_addrs_path: [tmp/build/151/reloc_addrs.libupdown.txt]
   asset_path: tmp/assets/151/libupdown

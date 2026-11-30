@@ -174,6 +174,8 @@ INCLUDE_ASM("nonmatchings/utils", func_00000E08);
 INCLUDE_ASM("nonmatchings/utils", func_00000E38);
 
 INCLUDE_ASM("nonmatchings/utils", func_00000E64);
+
+INCLUDE_ASM("nonmatchings/utils", func_000013B4_h);
 #endif
 
 #if FW_VERSION < 150
@@ -200,6 +202,8 @@ INCLUDE_ASM("nonmatchings/utils", func_00000F84);
 
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/utils", func_00000F98);
+
+INCLUDE_ASM("nonmatchings/utils", func_000014EC);
 
 INCLUDE_ASM("nonmatchings/utils", func_00001514);
 #endif
@@ -534,6 +538,18 @@ INCLUDE_ASM("nonmatchings/utils", func_00001824);
 INCLUDE_ASM("nonmatchings/utils", func_00001830);
 
 INCLUDE_ASM("nonmatchings/utils", func_000018D0);
+
+INCLUDE_ASM("nonmatchings/utils", func_00002D80);
+
+INCLUDE_ASM("nonmatchings/utils", func_00002D98);
+
+INCLUDE_ASM("nonmatchings/utils", func_00002DA8);
+
+INCLUDE_ASM("nonmatchings/utils", func_00002DC0);
+
+INCLUDE_ASM("nonmatchings/utils", func_00002DD0);
+
+INCLUDE_ASM("nonmatchings/utils", func_00002DE8);
 
 INCLUDE_ASM("nonmatchings/utils", func_00001958);
 
