@@ -29,10 +29,4 @@ int func_0000C2F0(int c) {
 void func_00015A10(s32 arg0) {
     func_0000C114(arg0, 0, 0xA);
 }
-
-INCLUDE_ASM("nonmatchings/libhttp_strtol", __udivdi3);
-
-INCLUDE_ASM("nonmatchings/libhttp_strtol", __umoddi3);
-
-INCLUDE_RODATA("nonmatchings/libhttp_strtol", D_000179D0);
 #endif
