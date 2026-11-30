@@ -607,6 +607,10 @@ struct pppoe_softc {
     u8 unk4C8[8];
     u8 *sc_ac_cookie;                   /* 0x4D0 */
     s32 sc_ac_cookie_len;               /* 0x4D4 */
+    u8 sc_timeout[0x24];                /* 0x4D8 callout */
+    s32 sc_padi_retried;                /* 0x4FC */
+    s32 sc_padr_retried;                /* 0x500 */
+    s32 unk504;                         /* 0x504 */
 };
 
 
@@ -2587,6 +2591,7 @@ s32 func_00028D50(void);
 s32 func_00028FA0(void *arg0);
 void func_00029280(void *arg);
 s32 func_00029330(void *arg0);
+s32 func_00029460(struct pppoe_softc *sc);
 void func_0002A244(struct Unk_func_0002A244_0 *arg0);
 void func_0002A4DC(void);
 void func_0002A51C(void);
@@ -2598,6 +2603,7 @@ s32 func_0002AA4C(s32, s32, s32);
 void func_0002AF14(void);
 s32 func_0002B24C(struct ifnet *ifp, u16 session, const u8 *dest);
 void func_0002BDB4(void *arg0);
+s32 func_0002BE00(struct pppoe_softc *sc);
 s32 func_0002C4CC(s32, s32, s32);
 char func_0002C7B4(char c);
 char func_0002C7E0(char c);

@@ -3068,7 +3068,47 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00028FBC);
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00029108);
 
+#if FW_VERSION < 282
+void func_00029280(void *arg) {
+    struct pppoe_softc *sc = arg;
+    s32 x;
+
+    switch (sc->sc_state) {
+    case 1:
+        x = _sce_pspnet_spllock();
+        sc->sc_padi_retried++;
+        if (func_0002BE00(sc) != 0) {
+            sc->sc_padi_retried--;
+        }
+        _sce_pspnet_callout_reset(sc->sc_timeout, 500, func_00029280, sc);
+        _sce_pspnet_splunlock(x);
+        break;
+    case 2:
+        x = _sce_pspnet_spllock();
+        sc->sc_padr_retried++;
+        if (sc->sc_padr_retried >= 2) {
+            func_0002C94C(sc->sc_dest, 0xFF, sizeof(sc->sc_dest));
+            sc->sc_state = 1;
+            sc->sc_padr_retried = 0;
+            func_0002BE00(sc);
+            _sce_pspnet_callout_reset(sc->sc_timeout, 500, func_00029280, sc);
+            _sce_pspnet_splunlock(x);
+            return;
+        }
+        if (func_00029460(sc) != 0) {
+            sc->sc_padr_retried--;
+        }
+        _sce_pspnet_callout_reset(sc->sc_timeout, 500, func_00029280, sc);
+        _sce_pspnet_splunlock(x);
+        break;
+    case 4:
+        func_000293A4(sc);
+        break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00029280);
+#endif
 
 #if FW_VERSION < 201
 s32 func_000293A4(struct pppoe_softc *sc) {
