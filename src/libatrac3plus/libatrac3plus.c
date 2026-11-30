@@ -5,7 +5,7 @@
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "libatrac3plus_decls.h"
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 152
 #include "libatrac3plus_tony.h"
 #endif
 #include "libatrac3plus_tony.h"
@@ -162,7 +162,7 @@ int sceAtracSetData(unsigned int id, unsigned char *buf, unsigned int size)
 	return func_00000D30(&D_000039A0[id], &fmt);
 }
 #else
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103
 int sceAtracSetData(unsigned int id, unsigned char *buf, unsigned int size)
 {
 	int ret;
@@ -1466,7 +1466,7 @@ unsigned int func_00002044(AtracInfo *info, unsigned int pos)
 	return off + info->unk2C;
 }
 #else
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150
 unsigned int func_00002044(AtracInfo *info, unsigned int pos)
 {
 	int n = frameSamples(info);
@@ -1526,7 +1526,7 @@ int func_000020B4(AtracInfo *info, unsigned int pos)
 	return off + info->unk2C;
 }
 #else
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150
 int func_000020B4(AtracInfo *info, unsigned int pos)
 {
 	unsigned int off = ((pos / frameSamples(info)) + 1) * info->sampleSize - 1;
@@ -1602,7 +1602,7 @@ int func_000020FC(AtracInfo *info, unsigned int pos)
 	return ret;
 }
 #else
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 152
 int func_000020FC(AtracInfo *info, unsigned int pos)
 {
 	int n = frameSamples(info);
