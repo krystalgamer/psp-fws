@@ -1,5 +1,10 @@
 /* lang: c++ */
 /* cflags: -Os -frename-registers */
+
+#if FW_VERSION == 352
+void operator delete(void *) throw() __asm__("scePaf_6261C0A5");
+#endif
+
 #include "common.h"
 #include "lftv_middleware_decls.h"
 
@@ -44,29 +49,11 @@ Class_00056460::Class_00056460() {
 INCLUDE_ASM("nonmatchings/lftv_middleware_037308", func_00037838);
 #endif
 
-#if FW_VERSION >= 303 && FW_VERSION < 352
+#if FW_VERSION >= 303
 Class_00056460::~Class_00056460() {
     func_00037ABC((s32) this);
 }
-#endif
 
-#if FW_VERSION == 352
-void func_00037888(s32 **arg0) {
-    *arg0 = &D_00056460;
-    func_00037ABC((s32) arg0);
-    func_00039E1C(arg0);
-}
-
-void func_000378C0(s32 **arg0) {
-    *arg0 = &D_00056460;
-    func_00037ABC((s32) arg0);
-    func_00039E1C(arg0);
-}
-
-INCLUDE_ASM("nonmatchings/lftv_middleware_037308", func_000378F8);
-#endif
-
-#if FW_VERSION >= 303
 s32 func_00037938(struct Unk_func_00037938_0 *arg0, s32 arg1) {
     arg0->unkB0 = arg1;
     return 0;

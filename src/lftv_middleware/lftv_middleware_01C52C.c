@@ -1,5 +1,10 @@
 /* lang: c++ */
 /* cflags: -O2 -frename-registers */
+
+#if FW_VERSION == 352
+void operator delete(void *) throw() __asm__("scePaf_6261C0A5");
+#endif
+
 #include "common.h"
 #include "lftv_middleware_decls.h"
 
@@ -7,27 +12,13 @@ s32 func_0001C52C(void) {
     return D_0005BD44;
 }
 
-#if FW_VERSION < 352
 Class_00054D80::~Class_00054D80() {
     D_0005BD44 = 0;
 }
-#else
-void func_0001C538(M2C_UNK **arg0) {
-    *arg0 = &D_00054D80;
-    D_0005BD44 = 0;
-}
 
-void func_0001C550(M2C_UNK **arg0) {
-    *arg0 = &D_00054D80;
-    D_0005BD44 = 0;
-}
-
-INCLUDE_ASM("nonmatchings/lftv_middleware_01C52C", func_0001C568);
-
+#if FW_VERSION == 352
 INCLUDE_ASM("nonmatchings/lftv_middleware_01C52C", func_0001C594);
-#endif
-
-#if FW_VERSION < 352
+#else
 void func_0001C594(struct Unk_func_0001C594_0 *arg0, s32 arg1) {
     arg0->unk40 = arg1;
     arg0->unk0 = &D_00054DD0;
@@ -107,7 +98,9 @@ void func_0001C684(void *arg0, s32 arg1) {
     func_00049648();
     sce_paf_private_printf(&D_00054E18, &D_00054E2C);
 }
-#else
+#endif
+
+#if FW_VERSION == 352
 INCLUDE_ASM("nonmatchings/lftv_middleware_01C52C", func_0001C684);
 #endif
 
@@ -173,7 +166,9 @@ INCLUDE_RODATA("nonmatchings/lftv_middleware_01C52C", D_00054C60);
 
 INCLUDE_RODATA("nonmatchings/lftv_middleware_01C52C", D_00054D80);
 
-#if FW_VERSION < 352
+#if FW_VERSION == 352
+__asm__(".globl _ZTV14Class_00054D80\n_ZTV14Class_00054D80 = D_00054D80 - 8\n");
+#else
 __asm__(".globl _ZTV14Class_00054D80\n_ZTV14Class_00054D80 = D_00054D80 - 8\n");
 #endif
 

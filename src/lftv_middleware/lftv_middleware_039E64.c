@@ -237,23 +237,11 @@ INCLUDE_ASM("nonmatchings/lftv_middleware_039E64", func_0003B038);
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_039E64", func_0003B0F8);
 
-#if FW_VERSION == 352
-INCLUDE_ASM("nonmatchings/lftv_middleware_039E64", func_0003B134);
-#else
 INCLUDE_ASM("nonmatchings/lftv_middleware_039E64", _ZN14Class_00056690D2Ev);
-#endif
 
-#if FW_VERSION == 352
-INCLUDE_ASM("nonmatchings/lftv_middleware_039E64", func_0003B1A8);
-#else
 INCLUDE_ASM("nonmatchings/lftv_middleware_039E64", _ZN14Class_00056690D1Ev);
-#endif
 
-#if FW_VERSION == 352
-INCLUDE_ASM("nonmatchings/lftv_middleware_039E64", func_0003B21C);
-#else
 INCLUDE_ASM("nonmatchings/lftv_middleware_039E64", _ZN14Class_00056690D0Ev);
-#endif
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_039E64", func_0003B298);
 

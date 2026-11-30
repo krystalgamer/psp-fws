@@ -2201,6 +2201,7 @@ void _ZN14Class_00056BD8D1Ev(M2C_UNK **arg0);
 void _ZN14Class_00056BD8D2Ev(M2C_UNK **arg0);
 void _ZN14Class_00056BF0C1Eiii(struct Unk_func_000442FC_0 *arg0, s32 arg1, s32 arg2, s32 arg3);
 void _ZN14Class_00056BF0C2Eiii(struct Unk_func_000442B0_0 *arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 _ZN14Class_00056BF0D1Ev(s32);
 s32 _ZN14Class_00056BF0D2Ev(s32);
 void _ZN14Class_00056D48D1Ev(M2C_UNK **arg0);
 void _ZN14Class_00056D48D2Ev(M2C_UNK **arg0);

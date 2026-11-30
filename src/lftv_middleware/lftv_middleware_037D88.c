@@ -1,13 +1,14 @@
 /* lang: c++ */
 /* cflags: -Os -frename-registers */
+
+#if FW_VERSION == 352
+void operator delete(void *) throw() __asm__("scePaf_6261C0A5");
+#endif
+
 #include "common.h"
 #include "lftv_middleware_decls.h"
 
-#if FW_VERSION == 352
-INCLUDE_ASM("nonmatchings/lftv_middleware_037D88", func_00037D88);
-#endif
-
-#if FW_VERSION >= 303 && FW_VERSION < 352
+#if FW_VERSION >= 303
 INCLUDE_ASM("nonmatchings/lftv_middleware_037D88", _ZN14Class_00056480D0Ev);
 #endif
 

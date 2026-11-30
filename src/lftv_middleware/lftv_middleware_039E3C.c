@@ -18,7 +18,7 @@ void func_00039E3C(s32 **arg0) {
 #endif
 
 #if FW_VERSION == 352
-void func_00039E3C(s32 **arg0) {
+void _ZN14Class_00056628D0Ev(s32 **arg0) {
     *arg0 = &D_00056628;
     scePaf_6261C0A5(arg0);
 }
