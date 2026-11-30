@@ -182,13 +182,9 @@ void func_0002CA60(void *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_000176C0);
-#else
 s32 func_000176C0(void *arg0) {
     return *M2C_FIELD(arg0, s32 **, 4);
 }
-#endif
 
 u16 func_0002CA9C(struct Unk_func_0002CA9C_0 *arg0) {
     return *arg0->unk4;
@@ -784,7 +780,9 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001BE78);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C0B8);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C0F8);
+void func_0001C0F8(void) {
+    D_00026908 = 0;
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C104);
 
@@ -1402,7 +1400,9 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001DDE8);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001FCE0);
+void func_0001FCE0(void) {
+
+}
 #endif
 
 #if FW_VERSION == 100

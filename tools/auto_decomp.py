@@ -711,6 +711,21 @@ def deref_params(body, name):
     return m[1] + ps + rest
 
 
+def vcall_this(body):
+    """C++ virtual calls through `*argN` whose m2c draft omits the object (`M2C_FIELD(*arg0, T, 0x2C)(6, 9)`):
+    $a0 is passed unchanged, so m2c doesn't see it; every member call passes `this` first."""
+    pat = re.compile(r"M2C_FIELD\(\*(arg\d+), ([^,]*?\(\*\*\)\([^()]*\)), (0x[0-9A-Fa-f]+|\d+)\)\(([^()]*)\)")
+
+    def fix(m):
+        args = [a.strip() for a in m[4].split(",") if a.strip()]
+        if (args and args[0] == m[1]) or len(args) > 3:
+            return m[0]
+        ret = m[2].split("(**)")[0].strip() or "s32"
+        ptypes = ", ".join(["void *"] + ["s32"] * len(args))
+        return f"M2C_FIELD(*{m[1]}, {ret} (**)({ptypes}), {m[3]})({', '.join([m[1]] + args)})"
+    return pat.sub(fix, body)
+
+
 def byte_offsets(body, name):
     """`(arg0 + 4)` on a `T **` parameter: m2c means bytes (the asm adds 4), C scales by the element."""
     m = re.match(rf"^.*?\b{name}\(([^)]*)\)", body, re.S)
@@ -874,6 +889,7 @@ def _try_func(mod, name, header_ctx, target, seen):
         body = fill_params(body, name)
         body = byte_offsets(body, name)
         body = deref_params(body, name)
+        body = vcall_this(body)
     if body is not None and name in mod.store["funcs"] and name not in mod.store.get("dwarf", []):
         body = adopt_decl(mod.store["funcs"][name], body, name)
     if body is not None and name in mod.store.get("dwarf", []) and "{" in body:

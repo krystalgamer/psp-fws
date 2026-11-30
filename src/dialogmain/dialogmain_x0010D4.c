@@ -706,7 +706,31 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004C4C);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004CE0);
+void func_00004CE0(s32 arg0) {
+    if (D_0000978C == NULL) {
+
+    } else {
+        M2C_FIELD(*D_0000978C, M2C_UNK (**)(void **, M2C_UNK, s32), 0x6C)(D_0000978C, 6, arg0);
+    }
+    if (D_00009798 != NULL) {
+        M2C_FIELD(*D_00009798, M2C_UNK (**)(void **, M2C_UNK, s32), 0x6C)(D_00009798, 6, arg0);
+    }
+    if (D_000097A0 != NULL) {
+        M2C_FIELD(*D_000097A0, M2C_UNK (**)(void **, M2C_UNK, s32), 0x6C)(D_000097A0, 6, arg0);
+    }
+    if (D_000097A8 != NULL) {
+        M2C_FIELD(*D_000097A8, M2C_UNK (**)(void **, M2C_UNK, s32), 0x6C)(D_000097A8, 6, arg0);
+    }
+    if (D_000097AC != NULL) {
+        M2C_FIELD(*D_000097AC, M2C_UNK (**)(void **, M2C_UNK, s32), 0x6C)(D_000097AC, 6, arg0);
+    }
+    if (D_000097B0 != NULL) {
+        M2C_FIELD(*D_000097B0, M2C_UNK (**)(void **, M2C_UNK, s32), 0x6C)(D_000097B0, 6, arg0);
+    }
+    if (D_000097B4 != NULL) {
+        M2C_FIELD(*D_000097B4, M2C_UNK (**)(void **, M2C_UNK, s32), 0x6C)(D_000097B4, 6, arg0);
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -1204,7 +1228,9 @@ s32 func_00005E78(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000068A4);
+s32 func_000068A4(void) {
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 103
@@ -1216,7 +1242,9 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000068AC);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00006900);
+s32 func_00006900(void) {
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00006908);
 #endif

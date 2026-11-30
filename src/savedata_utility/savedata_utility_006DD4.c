@@ -1551,11 +1551,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000A268);
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00008974);
 #endif
 
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00008A68);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 func_00008A68(void *arg0, u32 arg1) {
     s32 var_v1;
     u32 temp_v0;
@@ -1883,7 +1879,9 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00009B10);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00015534);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00009C84);
+void func_00009C84(M2C_UNK **arg0) {
+    *arg0 = &D_00025100;
+}
 #endif
 
 #if FW_VERSION < 282
@@ -1951,7 +1949,13 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00009EA4);
 #endif
 
 #if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00009EFC);
+void func_00009EFC(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, s32 *, 0) = arg1;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00009F14);
 #endif

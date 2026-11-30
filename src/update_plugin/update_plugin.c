@@ -1616,9 +1616,7 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00002014);
 INCLUDE_ASM("nonmatchings/update_plugin", func_00002024);
 #endif
 
-#if FW_VERSION >= 102
-INCLUDE_ASM("nonmatchings/update_plugin", func_00002F68);
-#else
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 void func_00002F68(s32 arg0, void *arg1) {
     if (M2C_FIELD(arg1, u16 *, 4) == 0x401) {
         if (M2C_FIELD(arg1, s32 *, 0xC) == 0) {
@@ -1627,6 +1625,8 @@ void func_00002F68(s32 arg0, void *arg1) {
         }
     }
 }
+#else
+INCLUDE_ASM("nonmatchings/update_plugin", func_00002F68);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282

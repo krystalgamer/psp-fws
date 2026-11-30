@@ -2337,7 +2337,10 @@ INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_00057394);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_000573D0);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_000573E8);
+void func_000573E8(void *arg0, void *arg1) {
+    M2C_FIELD(arg0, s32 **, 0) = &D_00063BE8;
+    M2C_FIELD(arg0, s32 *, 4) = (s32) M2C_FIELD(arg1, s32 *, 4);
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_00057400);
 
@@ -2375,7 +2378,9 @@ INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_0002DBE4);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_00057650);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_0005768C);
+s32 func_0005768C(s32 arg0) {
+    return arg0;
+}
 
 s32 func_0002DC50(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 4) > 0;
@@ -2391,7 +2396,9 @@ INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_0002DD6C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_0002DDA8);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_00057824);
+s32 func_00057824(void) {
+    return -1;
+}
 
 s32 func_0005782C(void) {
     return sceKernelGetThreadId();
@@ -2411,7 +2418,10 @@ INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_00058E90);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_00058ECC);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_00058EE4);
+void func_00058EE4(void *arg0, void *arg1) {
+    M2C_FIELD(arg0, s32 **, 0) = &D_000658C8;
+    M2C_FIELD(arg0, s32 *, 4) = (s32) M2C_FIELD(arg1, s32 *, 4);
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_00058EFC);
 
@@ -2449,7 +2459,9 @@ INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_0002DBE4);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_0005914C);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_00059188);
+s32 func_00059188(s32 arg0) {
+    return arg0;
+}
 
 s32 func_0002DC50(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 4) > 0;
@@ -2465,9 +2477,13 @@ INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_0002DD6C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_0002DDA8);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_00059320);
+void func_00059320(u32 arg0) {
+    sceKernelDelayThread(arg0);
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_0005933C);
+s32 func_0005933C(void) {
+    return -1;
+}
 
 s32 func_00059344(void) {
     return sceKernelGetThreadId();
@@ -2586,7 +2602,10 @@ Class_0005E088::~Class_0005E088() {
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_00058858);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_00058870);
+void func_00058870(void *arg0, void *arg1) {
+    M2C_FIELD(arg0, s32 **, 0) = &D_00065260;
+    M2C_FIELD(arg0, s32 *, 4) = (s32) M2C_FIELD(arg1, s32 *, 4);
+}
 
 s32 func_00058888(s32 arg0) {
     return arg0;
