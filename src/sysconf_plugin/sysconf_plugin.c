@@ -14,11 +14,9 @@ __asm__("_ZTV14Class_0001EF18 = 0\n");
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00000000);
 #endif
 
-#if FW_VERSION > 152
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00000024);
-#endif
 
-#if FW_VERSION > 152
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000000AC);
 #endif
 
@@ -3485,7 +3483,10 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00009028);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000067E0);
+void func_000067E0(void) {
+    func_00016F78(D_0001F550);
+    D_0001F554 = 1;
+}
 
 void func_0000680C(void) {
 
@@ -6822,7 +6823,9 @@ void func_0000E038(void) {
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000E054);
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000E098);
+void func_0000E098(void) {
+    func_0000E054(0);
+}
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000E0B4);
 
@@ -7026,7 +7029,10 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000E9EC);
 #endif
 
 #if FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000EAB4);
+s32 func_0000EAB4(void **arg0) {
+    M2C_FIELD(*(void **)(arg0), M2C_UNK (**)(void **, s32), 0x18)(arg0, func_0000E898());
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 282
