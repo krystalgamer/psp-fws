@@ -103,6 +103,14 @@ class Module:
         return "\n".join(f.read_text() for f in self.files if f.exists())
 
     def file_of(self, name):
+        # an INCLUDE_ASM entry compiled for this version decides (version-specific files share names)
+        import fwmodel as FM
+        v = FB.fwnum(self.ver)
+        for f in self.files:
+            t = f.read_text()
+            if f", {name});" in t and any(e.name == name and v in e.vers and e.kind == "asm"
+                                          for e in FM.parse(t, self.fwvers)):
+                return f
         for f in self.files:
             t = f.read_text()
             # a definition starts at column 0 (statements like `if (f(x) == 0) {` are indented)
