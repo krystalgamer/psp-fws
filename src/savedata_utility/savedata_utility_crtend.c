@@ -15,12 +15,6 @@ void func_000237C8(void) {
 INCLUDE_ASM("nonmatchings/savedata_utility_crtend", func_00023820);
 #endif
 
-#if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_crtend", func_0001E1FC);
-#endif
-
+#if FW_VERSION >= 250
 INCLUDE_RODATA("nonmatchings/savedata_utility_crtend", D_000256F0);
-
-#if FW_VERSION < 250
-INCLUDE_RODATA("nonmatchings/savedata_utility_crtend", D_00020358);
 #endif
