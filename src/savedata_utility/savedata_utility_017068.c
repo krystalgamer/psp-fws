@@ -257,7 +257,7 @@ void func_0001732C(void *arg0, M2C_UNK arg1) {
     } else {
         func_0001244C(M2C_FIELD(arg0, s32 *, 0x18), arg1);
     }
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg1, 0x2000B, &func_000173B0, arg0);
+    ((paf::PhHandler *) (arg1))->paf::PhHandler::SetCallBack(0x2000B, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_000173B0), (void*) (arg0));
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0001732C);

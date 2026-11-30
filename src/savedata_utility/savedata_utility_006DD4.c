@@ -1940,7 +1940,7 @@ void func_00009EA4(M2C_UNK **arg0) {
     func_00011FAC(temp_s0);
     func_00011F6C(temp_s0);
     func_00012A0C(((char *)arg0 + 4));
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 

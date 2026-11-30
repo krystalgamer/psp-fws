@@ -28,6 +28,7 @@ namespace paf {
 class PhHandler {
 public:
     int KillTimerCB(int);
+    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
 };
 }
 extern "C++" {
@@ -259,6 +260,14 @@ public:
     s8 unk18;
     Class_0001F6D0(s32 arg1);
     virtual ~Class_0001F6D0();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000252A0 is data (vptr = label - 8 + 8) */
+class Class_000252A0 {
+public:
+    virtual ~Class_000252A0();
 };
 #endif
 
@@ -950,6 +959,7 @@ typedef struct Class_000250F0 Class_000250F0;
 typedef struct Class_00025148 Class_00025148;
 typedef struct Class_00025160 Class_00025160;
 typedef struct Class_00025288 Class_00025288;
+typedef struct Class_000252A0 Class_000252A0;
 typedef struct Class_000252B8 Class_000252B8;
 typedef struct Class_00027328 Class_00027328;
 typedef struct Class_00027328_2 Class_00027328_2;
@@ -1050,6 +1060,9 @@ struct Class_00025160 {
 struct Class_00025288 {
     void *vptr;
     s32 unk4;
+};
+struct Class_000252A0 {
+    void *vptr;
 };
 struct Class_000252B8 {
     void *vptr;
@@ -1221,6 +1234,9 @@ s32 _ZN14Class_00025288C2Ei(s32 arg0, s32 arg1);
 void _ZN14Class_00025288D0Ev(M2C_UNK **arg0);
 void _ZN14Class_00025288D1Ev(M2C_UNK **arg0);
 s32 _ZN14Class_00025288D2Ev(void);
+void _ZN14Class_000252A0D0Ev(M2C_UNK **arg0);
+void _ZN14Class_000252A0D1Ev(M2C_UNK **arg0);
+void _ZN14Class_000252A0D2Ev(M2C_UNK **arg0);
 void _ZN14Class_000252B8D0Ev(M2C_UNK **arg0);
 void _ZN14Class_000252B8D1Ev(M2C_UNK **arg0);
 s32 _ZN14Class_000252B8D2Ev(s32 arg0);
@@ -1247,11 +1263,9 @@ void _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_(void *self, void *p);
 M2C_UNK _ZN3paf8PhWidget10SetTimeoutEifPFvPS0_PNS_7PhTimerEiPvES4_(f32, M2C_UNK, M2C_UNK, M2C_UNK *, s32);
 s32 _ZN3paf8PhWidget11SetIntervalEifPFvPS0_PNS_7PhTimerEiPvES4_(f32, s32, M2C_UNK, M2C_UNK *, s32);
 M2C_UNK _ZN3paf9PhHandler11KillTimerCBEi(M2C_UNK, M2C_UNK);
-M2C_UNK _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(M2C_UNK, s32, M2C_UNK *, void *);
 void _ZNK3paf4View10GetTextureEPKc(void *ret, void *self, const char *name);
 s32 _ZNK3paf4View8PageRootEPKc(s32, s32 *);
 M2C_UNK _ZdaPv(s32);
-M2C_UNK _ZdlPv(M2C_UNK **);
 M2C_UNK func_00000000(...);
 void func_00000190(void);
 void func_000001B4(void);
