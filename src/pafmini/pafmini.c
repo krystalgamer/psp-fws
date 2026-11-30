@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "pafmini_decls.h"
 
@@ -2679,22 +2681,10 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000C9C0);
 INCLUDE_ASM("nonmatchings/pafmini", func_0000CA14);
 #endif
 
-void func_0000CA68(M2C_UNK **arg0) {
-    *arg0 = &D_000D1940;
+Class_000D1940::~Class_000D1940() {
 }
 
-void func_0000CA78(M2C_UNK **arg0) {
-    *arg0 = &D_000D1940;
-    operator delete((void *) (arg0));
-}
-
-void func_0000CAA0(M2C_UNK **arg0) {
-    *arg0 = &D_000D1930;
-}
-
-void func_0000CAB0(M2C_UNK **arg0) {
-    *arg0 = &D_000D1930;
-    operator delete((void *) (arg0));
+Class_000D1930::~Class_000D1930() {
 }
 
 INCLUDE_ASM("nonmatchings/pafmini", func_0000CAD8);

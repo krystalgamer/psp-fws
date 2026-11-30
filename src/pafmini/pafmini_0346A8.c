@@ -952,7 +952,7 @@ void func_0003E80C(void*arg0, s32 arg1, float arg2) {
     func_00055204((s32) arg0, arg1);
 }
 #else
-void func_0003E80C(void* arg0, s32 arg1, float arg2) {
+void func_0003E80C(void*arg0, s32 arg1, float arg2) {
     ((paf::PhSPrim *) (arg0))->paf::PhSPrim::SetStyle((int) (arg1), (float) (arg2));
 }
 #endif
@@ -966,7 +966,7 @@ void func_0003E844(void*arg0, s32 arg1, bool*arg2) {
     func_000553F0((s32) arg0, arg1);
 }
 #else
-void func_0003E844(void* arg0, s32 arg1, bool* arg2) {
+void func_0003E844(void*arg0, s32 arg1, bool*arg2) {
     ((paf::PhSPrim *) (arg0))->paf::PhSPrim::GetStyle((int) (arg1), *(bool *) (arg2));
 }
 #endif
@@ -976,7 +976,7 @@ void func_0003E860(void*arg0, s32 arg1, float*arg2) {
     func_00055438((s32) arg0, arg1);
 }
 #else
-void func_0003E860(void* arg0, s32 arg1, float* arg2) {
+void func_0003E860(void*arg0, s32 arg1, float*arg2) {
     ((paf::PhSPrim *) (arg0))->paf::PhSPrim::GetStyle((int) (arg1), *(float *) (arg2));
 }
 #endif
@@ -991,13 +991,7 @@ void func_0003E87C(void *arg0, s32 arg1, void *arg2) {
 }
 #endif
 
-void func_0003E898(M2C_UNK **arg0) {
-    *arg0 = &D_000D7588;
-}
-
-void func_0003E8A8(M2C_UNK **arg0) {
-    *arg0 = &D_000D7588;
-    operator delete((void *) (arg0));
+Class_000D7588::~Class_000D7588() {
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003E8D0);
@@ -1015,6 +1009,8 @@ INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D7540);
 INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D7548);
 
 INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D7588);
+
+__asm__(".globl _ZTV14Class_000D7588\n_ZTV14Class_000D7588 = D_000D7588 - 8\n");
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003EA60);
 
@@ -1230,20 +1226,13 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003FF08);
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003FF48);
 #else
-void func_0003FF48(M2C_UNK **arg0) {
-    *arg0 = &D_000D75C0;
-    func_0003FE8C((s32) ((u8 *) arg0 + 4));
+Class_000D75C0::~Class_000D75C0() {
+    func_0003FE8C((s32) ((u8 *) (u8 *) this + 4));
 }
 #endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003FF70);
-#else
-void func_0003FF70(M2C_UNK **arg0) {
-    *arg0 = &D_000D75C0;
-    func_0003FE8C((s32) ((u8 *) arg0 + 4));
-    _ZdlPv(arg0);
-}
 #endif
 
 s32 func_0003FFAC(s32 arg0, s32 arg1) {
@@ -1281,6 +1270,10 @@ INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D75B0);
 __asm__(".globl _ZTV14Class_000D75B0\n_ZTV14Class_000D75B0 = D_000D75B0 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D75C0);
+
+#if FW_VERSION == 100
+__asm__(".globl _ZTV14Class_000D75C0\n_ZTV14Class_000D75C0 = D_000D75C0 - 8\n");
+#endif
 
 INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D75C8);
 
@@ -3794,13 +3787,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00051B94);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00051BF8);
 
-void func_00051C20(M2C_UNK **arg0) {
-    *arg0 = &D_000D7F58;
-}
-
-void func_00051C30(M2C_UNK **arg0) {
-    *arg0 = &D_000D7F58;
-    operator delete((void *) (arg0));
+Class_000D7F58::~Class_000D7F58() {
 }
 
 void func_00051C58(void) {
@@ -3827,6 +3814,8 @@ s32 paf::PhWidget::WidgetType() {
 }
 
 INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D7F58);
+
+__asm__(".globl _ZTV14Class_000D7F58\n_ZTV14Class_000D7F58 = D_000D7F58 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D7F68);
 
@@ -4910,35 +4899,16 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00070D2C);
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00057B5C);
 #else
-void func_00057B5C(M2C_UNK **arg0) {
-    *arg0 = &D_000D8450;
-    func_0005A984((s32) ((u8 *) arg0 + 0x370));
-    func_00073454((s32) ((u8 *) arg0 + 0x360));
-    _ZN3paf8PhWidgetD2Ev((s32) arg0);
+Class_000D8450::~Class_000D8450() {
+    func_0005A984((s32) ((u8 *) (u8 *) this + 0x370));
+    func_00073454((s32) ((u8 *) (u8 *) this + 0x360));
 }
 #endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00057BA0);
-#else
-void func_00057BA0(M2C_UNK **arg0) {
-    *arg0 = &D_000D8450;
-    func_0005A984((s32) ((u8 *) arg0 + 0x370));
-    func_00073454((s32) ((u8 *) arg0 + 0x360));
-    _ZN3paf8PhWidgetD2Ev((s32) arg0);
-}
-#endif
 
-#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00057BE4);
-#else
-void func_00057BE4(M2C_UNK **arg0) {
-    *arg0 = &D_000D8450;
-    func_0005A984((s32) ((u8 *) arg0 + 0x370));
-    func_00073454((s32) ((u8 *) arg0 + 0x360));
-    _ZN3paf8PhWidgetD2Ev((s32) arg0);
-    _ZdlPv(arg0);
-}
 #endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00057C30);
@@ -5190,6 +5160,10 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005B154);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005B1F0);
 
 INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D8450);
+
+#if FW_VERSION == 100
+__asm__(".globl _ZTV14Class_000D8450\n_ZTV14Class_000D8450 = D_000D8450 - 8\n");
+#endif
 
 INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D8520);
 

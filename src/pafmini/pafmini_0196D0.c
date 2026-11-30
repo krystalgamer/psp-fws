@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "pafmini_decls.h"
 
@@ -79,6 +81,8 @@ INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000FF5B4);
 
 INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000FF5D8);
 
+__asm__(".globl _ZTV16Class_000FF5D8_2\n_ZTV16Class_000FF5D8_2 = D_000FF5D8 - 8\n");
+
 __asm__(".globl _ZTV14Class_000FF5D8\n_ZTV14Class_000FF5D8 = D_000FF5D8 - 8\n");
 #endif
 
@@ -130,6 +134,8 @@ INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000FF5B4);
 
 INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000FF5D8);
 
+__asm__(".globl _ZTV16Class_000FF5D8_2\n_ZTV16Class_000FF5D8_2 = D_000FF5D8 - 8\n");
+
 __asm__(".globl _ZTV14Class_000FF5D8\n_ZTV14Class_000FF5D8 = D_000FF5D8 - 8\n");
 #endif
 
@@ -168,6 +174,8 @@ __asm__(".globl _ZTV14Class_000FF78C\n_ZTV14Class_000FF78C = D_000D04F0 - 8\n");
 INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000FF5B4);
 
 INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000FF5D8);
+
+__asm__(".globl _ZTV16Class_000FF5D8_2\n_ZTV16Class_000FF5D8_2 = D_000FF5D8 - 8\n");
 
 __asm__(".globl _ZTV14Class_000FF5D8\n_ZTV14Class_000FF5D8 = D_000FF5D8 - 8\n");
 
@@ -230,13 +238,7 @@ void func_0003A1B4(void) {
 
 }
 
-void func_0003A1BC(s32 **arg0) {
-    *arg0 = &D_000FF5D8;
-}
-
-void func_0003A1CC(s32 **arg0) {
-    *arg0 = &D_000FF5D8;
-    operator delete((void *) (arg0));
+Class_000FF5D8_2::~Class_000FF5D8_2() {
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001A9C8);
@@ -801,13 +803,7 @@ s32 func_0001CA08(void) {
 }
 #endif
 
-void func_0001CA10(M2C_UNK **arg0) {
-    *arg0 = &D_000D1ED8;
-}
-
-void func_0001CA20(M2C_UNK **arg0) {
-    *arg0 = &D_000D1ED8;
-    operator delete((void *) (arg0));
+Class_000D1ED8_2::~Class_000D1ED8_2() {
 }
 
 s32 func_0001CA48(void) {
@@ -842,6 +838,10 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001CC18);
 
 INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000D1ED8);
 
+__asm__(".globl _ZTV16Class_000D1ED8_3\n_ZTV16Class_000D1ED8_3 = D_000D1ED8 - 8\n");
+
+__asm__(".globl _ZTV16Class_000D1ED8_2\n_ZTV16Class_000D1ED8_2 = D_000D1ED8 - 8\n");
+
 __asm__(".globl _ZTV14Class_000D1ED8\n_ZTV14Class_000D1ED8 = D_000D1ED8 - 8\n");
 
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001CC3C);
@@ -858,13 +858,7 @@ s32 func_0001CE00(void) {
 
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001CE08);
 
-void func_0001CFB4(M2C_UNK **arg0) {
-    *arg0 = &D_000D1ED8;
-}
-
-void func_0001CFC4(M2C_UNK **arg0) {
-    *arg0 = &D_000D1ED8;
-    operator delete((void *) (arg0));
+Class_000D1ED8_3::~Class_000D1ED8_3() {
 }
 
 #if FW_VERSION >= 201
