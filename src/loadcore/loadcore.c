@@ -569,9 +569,46 @@ INCLUDE_ASM("nonmatchings/loadcore", func_000009D4);
 INCLUDE_ASM("nonmatchings/loadcore", module_bootstart);
 #endif
 
-#if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/loadcore", func_00001138);
+#if FW_VERSION < 103
+s32 func_00001138(SceStubLibrary *stub, SceResidentLibrary *lib) {
+    s32 i;
+    s32 j;
+    u32 nid;
+    u32 *ent;
 
+    for (i = 0; i < stub->stubCount; i++) {
+        nid = stub->nidTable[i];
+        for (j = 0; j < lib->stubCount; j++) {
+            if (nid == lib->entryTable[j])
+                break;
+        }
+        if (j == lib->stubCount) {
+            Kprintf("Cannot link function 0x%08x in [%s]\n", nid, lib->libName);
+            Kprintf("continue\n");
+            continue;
+        }
+        ent = &stub->stubTable[i * 2];
+        if (lib->attribute & 0x4000) {
+            ((volatile u32 *)ent)[1] = (((lib->unk1C + j) << 6) & 0x3FFFFC0) | 0xC;
+            ((volatile u32 *)ent)[0] = 0x03E00008;
+        } else {
+            s32 ok = ent[1] == 0;
+            ent[0] = 0x08000000 | ((lib->entryTable[lib->stubCount + lib->vStubCount + j] << 4) >> 6);
+            loadcoreAssert(ok, D_00006604, "aLinkClient", 0x200);
+        }
+    }
+    if ((lib->attribute & 0x4000) == 0)
+        func_00000674((s32)&lib->libName, (s32)&stub->libName);
+    stub->status = (stub->status & ~4) | 2;
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/loadcore", func_00001138);
+#endif
+
+#if FW_VERSION < 150
 s32 func_000012EC(SceStubLibrary *lib) {
     u32 *stub;
     u32 i;
