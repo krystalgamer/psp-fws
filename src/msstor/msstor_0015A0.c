@@ -120,7 +120,42 @@ INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00001550);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00001610);
+s32 func_00001610(SceMSstorDev *dev, s32 tpc, s32 size) {
+    switch (tpc) {
+    case 2:
+    case 13:
+        size = 0x200;
+        break;
+    case 4:
+    case 11:
+    case 19:
+    case 28:
+        size &= 0x3FF;
+        break;
+    case 8:
+        size = 4;
+        break;
+    case 7:
+    case 14:
+        size = 1;
+        break;
+    case 25:
+        size = 7;
+        break;
+    case 1:
+        size = 2;
+        break;
+    case 3:
+        size = 0x18;
+        break;
+    case 12:
+        size = 0x1A;
+        break;
+    default:
+        return -1;
+    }
+    return func_000077C4(sceMScmSendTPC(dev->hc, tpc, size, -1));
+}
 #endif
 
 #if FW_VERSION == 201
@@ -210,7 +245,28 @@ s32 func_000026A8(SceMSstorDev *dev) {
 
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_000026C8);
 
-INCLUDE_ASM("nonmatchings/msstor_0015A0", func_0000299C);
+s32 func_0000299C(SceMSstorDev *dev, s32 block, void *arg2) {
+    s32 ret;
+    u8 extra;
+
+    if (dev->writable == 0)
+        return -13;
+    if (dev->wpSwitch != 0)
+        return -12;
+    ret = func_000008F0(dev, block, 0, 0x20, NULL, 0);
+    if (ret != 0)
+        return ret;
+    ret = func_000008B8(dev, 0x99, 100);
+    if (ret == 0)
+        return 0;
+    if (ret != -6)
+        return ret;
+    extra = 0x7F;
+    ret = func_0000366C(dev, block, 0, &extra);
+    if (ret != 0)
+        return ret;
+    return -11;
+}
 
 INCLUDE_RODATA("nonmatchings/msstor_0015A0", D_00009194);
 
