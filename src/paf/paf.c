@@ -53,7 +53,7 @@ void memset(void) {
     sce_paf_private_memset();
 }
 
-void memcmp(void) {
+void memcmp(s32 arg0) {
     sce_paf_private_memcmp();
 }
 
@@ -328,7 +328,7 @@ INCLUDE_ASM("nonmatchings/paf", func_00001E84);
 
 INCLUDE_ASM("nonmatchings/paf", func_00001F70);
 
-void func_00001FE4(void) {
+void func_00001FE4(s32 arg0) {
     func_00002000();
 }
 
@@ -1254,7 +1254,7 @@ void func_0000C248(struct Unk_func_0000C248_0 *arg0) {
 INCLUDE_ASM("nonmatchings/paf", func_0000202C);
 #endif
 
-void func_0000C280(void) {
+void func_0000C280(s32 arg0) {
     func_0000CA7C();
 }
 
@@ -1262,23 +1262,23 @@ void func_0000C29C(void) {
     func_0000CAD4();
 }
 
-void func_0000C2B8(void) {
+void func_0000C2B8(s32 arg0) {
     func_0000CB2C();
 }
 
-void func_0000C2D4(void) {
+void func_0000C2D4(s32 arg0) {
     func_0000CB58();
 }
 
-void func_0000C2F0(void) {
+void func_0000C2F0(s32 arg0) {
     func_0000CBB0();
 }
 
-void func_0000C30C(void) {
+void func_0000C30C(s32 arg0) {
     func_0000CBDC();
 }
 
-void func_0000C328(void) {
+void func_0000C328(s32 arg0) {
     func_0000CC34();
 }
 
@@ -1288,13 +1288,13 @@ void func_0000C344(s32 *arg0, s32 arg1) {
 }
 
 #if FW_VERSION < 260 || FW_VERSION == 282
-void func_0000C364(void) {
+void func_0000C364(s32 arg0) {
     func_0000CC80();
 }
 #endif
 
 #if FW_VERSION < 282
-void func_0000BEDC(void) {
+void func_0000BEDC(s32 arg0) {
     func_0000C7CC();
 }
 #endif
@@ -2325,7 +2325,7 @@ void func_00010700(void) {
 
 INCLUDE_ASM("nonmatchings/paf", func_0001071C);
 
-void func_00010774(void) {
+void func_00010774(s32 arg0) {
     func_00010790();
 }
 
@@ -2401,13 +2401,13 @@ s32 func_0001039C(void *arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-s32 *func_000103D4(void) {
+s32 *func_000103D4(s32 arg0) {
     return &D_00138F34;
 }
 #endif
 
 #if FW_VERSION == 100
-M2C_UNK *func_000103D4(void) {
+M2C_UNK *func_000103D4(s32 arg0) {
     return &D_00138F34;
 }
 #endif
@@ -2921,7 +2921,7 @@ INCLUDE_ASM("nonmatchings/paf", func_00013B08);
 
 INCLUDE_ASM("nonmatchings/paf", func_00013B58);
 
-void func_00013BB0(void) {
+void func_00013BB0(s32 arg0) {
     func_00013BCC();
 }
 

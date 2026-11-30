@@ -858,7 +858,7 @@ s32 func_0012480C(struct Unk_func_0012480C_0 *arg0) {
     return 0;
 }
 
-s32 func_00124828(void) {
+s32 func_00124828(s32 arg0) {
     return 0;
 }
 

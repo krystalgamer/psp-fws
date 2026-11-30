@@ -46,7 +46,7 @@ void func_00049504(void) {
     func_00049D58();
 }
 
-void func_00049520(void) {
+void func_00049520(s32 arg0) {
     func_00049D58();
 }
 #endif

@@ -657,10 +657,10 @@ void sceRegCloseRegistry(void) {
 void sceRegRemoveRegistry(void) {
 }
 
-void sceRegOpenCategory(void) {
+void sceRegOpenCategory(s32 arg0) {
 }
 
-void sceRegCloseCategory(void) {
+void sceRegCloseCategory(s32 arg0) {
 }
 
 void sceRegFlushRegistry(void) {
@@ -678,7 +678,7 @@ void sceRegSetKeyValue(void) {
 void sceRegGetKeyInfo(void) {
 }
 
-void sceRegGetKeyValue(void) {
+void sceRegGetKeyValue(s32 arg0) {
 }
 
 void sceRegGetKeysNum(void) {

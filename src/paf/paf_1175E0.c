@@ -173,7 +173,7 @@ INCLUDE_ASM("nonmatchings/paf_1175E0", func_00117D2C);
 #if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_1175E0", func_00117D98);
 #else
-s32 func_00117D98(void) {
+s32 func_00117D98(s32 arg0) {
     sceRegCloseRegistry();
     return 0;
 }

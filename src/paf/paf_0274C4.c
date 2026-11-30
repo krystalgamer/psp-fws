@@ -698,7 +698,7 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", _ZN8PSJSHeapD1Ev);
 #endif
 
 #if FW_VERSION == 100
-void func_00027CB8(void) {
+void func_00027CB8(s32 arg0) {
     s32 temp_v0;
 
     temp_v0 = D_00138F4C - 1;

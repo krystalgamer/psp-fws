@@ -747,7 +747,7 @@ INCLUDE_RODATA("nonmatchings/paf_095A44", D_00192DE0);
 
 INCLUDE_ASM("nonmatchings/paf_095A44", func_0009CEF4);
 
-void func_0009CF74(void) {
+void func_0009CF74(s32 arg0) {
     func_0009EA54();
 }
 

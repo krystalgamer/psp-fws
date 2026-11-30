@@ -459,7 +459,7 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", _Z11PSJS_Mallocj);
 
 INCLUDE_ASM("nonmatchings/paf_02E9DC", _Z9PSJS_FreePv);
 
-void func_00032A0C(void) {
+void func_00032A0C(s32 arg0) {
     func_000331AC();
 }
 
@@ -2242,7 +2242,7 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00035F3C);
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00041484);
 #endif
 
-s32 func_00041960(void) {
+s32 func_00041960(s32 arg0) {
     return 0;
 }
 

@@ -119,13 +119,13 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", _ZN3paf13PhApplication14GetRootSurfaceEv)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
-s32 *func_0006B024(void) {
+s32 *func_0006B024(s32 arg0) {
     return &D_001A542C;
 }
 #endif
 
 #if FW_VERSION == 100
-M2C_UNK *func_0006B024(void) {
+M2C_UNK *func_0006B024(s32 arg0) {
     return &D_001A542C;
 }
 #endif
@@ -192,7 +192,7 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C3B04);
 
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C3B54);
 
-s32 func_000C3B84(void) {
+s32 func_000C3B84(s32 arg0) {
     return D_001A53E0;
 }
 

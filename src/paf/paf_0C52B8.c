@@ -523,7 +523,7 @@ void func_000C7108(void) {
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C7124);
 
-void func_000C717C(void) {
+void func_000C717C(s32 arg0) {
     func_000C7198();
 }
 
@@ -1739,7 +1739,7 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D1B14);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D1C10);
 
-void func_000D1D28(void) {
+void func_000D1D28(s32 arg0) {
     func_000D1D44();
 }
 
