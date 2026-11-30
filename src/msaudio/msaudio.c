@@ -464,7 +464,7 @@ s32 sceMSAudioDeauth(void)
     s32 ret = 0x8050800F;
 
     if (D_00003080.state != 0) {
-        ret = sceMgrMSDeauth(D_00003080.id);
+        ret = sceMgrMSDeauth(D_00003080.slots[0].id);
         if (ret < 0)
             ret = func_00000000(ret);
         else

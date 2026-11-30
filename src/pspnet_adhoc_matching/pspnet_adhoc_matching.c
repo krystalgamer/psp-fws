@@ -710,7 +710,22 @@ s32 pmp_keepalive_handler(void *arg0) {
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100 || FW_VERSION == 102
+s32 func_00002374(void *arg0)
+{
+    char *c = arg0;
+
+    if (!(*(u32 *)(c + 0x5C) & 1)) {
+        *(s32 *)(c + 0x54) = 4;
+        *(s32 *)(c + 0x58) = 0;
+        sceKernelSendMbx(*(u32 *)(c + 0x3C), c + 0x4C);
+    }
+    *(s32 *)(c + 0x68) = 0;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002374);
+#endif
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 282
@@ -1051,7 +1066,20 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002DC8);
 #endif
 
 #if FW_VERSION < 150 || FW_VERSION == 282
+#if FW_VERSION <= 152
+s32 _sce_pspnet_pmp_lockinit(void)
+{
+    s32 ret;
+
+    D_000033F4 = sceKernelCreateSema("SceNetAdhocMatchingLock", 0, 1, 1, NULL);
+    if (D_000033F4 < 0)
+        return D_000033F4;
+    D_000033F8 = -1;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", _sce_pspnet_pmp_lockinit);
+#endif
 #endif
 
 #if FW_VERSION < 150
@@ -1308,7 +1336,21 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002AAC);
 #endif
 
 #if FW_VERSION < 150 || FW_VERSION == 282
+#if FW_VERSION <= 152
+typedef struct PmpCtxLink { struct PmpCtxLink *next; s32 id; } PmpCtxLink;
+void *_sce_pspnet_pmp_get_ctx(s32 id)
+{
+    PmpCtxLink *c;
+
+    for (c = (PmpCtxLink *)D_00003DC8; c != NULL; c = c->next) {
+        if (c->id == id)
+            break;
+    }
+    return c;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", _sce_pspnet_pmp_get_ctx);
+#endif
 #endif
 
 #if FW_VERSION < 282
