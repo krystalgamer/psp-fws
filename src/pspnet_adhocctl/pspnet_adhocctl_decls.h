@@ -172,6 +172,7 @@ extern s32 D_00006400;
 
 s32 _sce_pspnet_adhocctl_get_state(s32 *arg0);
 void func_0000155C(s32 arg0, s32 arg1);
+s32 func_000015AC(s32, s32, s32, s32);
 s32 func_000018F8(void);
 s32 func_00001BD4(s32, s32, s32, s32);
 void func_00002014(struct Unk_func_00002014_0 *arg0);
@@ -194,6 +195,7 @@ s32 func_00003A00(s32, s32, s32);
 M2C_UNK *func_00004938(void);
 s32 func_0000497C(s32, s32);
 u8 *func_00004A30(u8 *arg0, u8 *arg1, s32 arg2);
+void *func_00004A64(void *s, int c, int n);
 void func_00004AD0(s32 arg0, s32 arg1);
 u8 *func_00004D58(u8 *arg0, u8 *arg1);
 void func_00004E78(void);
