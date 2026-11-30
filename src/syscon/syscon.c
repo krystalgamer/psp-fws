@@ -2,6 +2,7 @@
 /* cflags[271]: -O2 -frename-registers -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
+/* cflags[100,102,103,150,151,152,201,250,260]: -O2 -frename-registers -mulsw */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "syscon_decls.h"
@@ -968,15 +969,73 @@ INCLUDE_ASM("nonmatchings/syscon", func_00001D14);
 
 INCLUDE_ASM("nonmatchings/syscon", func_00001E60);
 
-INCLUDE_ASM("nonmatchings/syscon", sceSysconGetTimeStamp);
+s32 sceSysconGetTimeStamp(s8 *timeStamp) {
+    SceSysconPacket packet;
+    s32 ret;
+
+    if (timeStamp == NULL)
+        return 0x80000103;
+    packet.tx[0] = 0x11;
+    packet.tx[1] = 2;
+    ret = sceSysconCmdExec(&packet, 0);
+    if (ret < 0)
+        return ret;
+    memcpy(timeStamp, &packet.rx[3], 12);
+    timeStamp[12] = 0;
+    return 0;
+}
 
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/syscon", sceSysconGetGValue);
 #endif
 
-INCLUDE_ASM("nonmatchings/syscon", sceSysconWriteScratchPad);
+s32 sceSysconWriteScratchPad(u32 dst, void *src, u32 size) {
+    SceSysconPacket packet;
+    s32 ret;
+    u32 sizeCode;
 
-INCLUDE_ASM("nonmatchings/syscon", sceSysconReadScratchPad);
+    if (size != 1 && size != 2 && size != 4 && size != 8)
+        return 0x80000104;
+    if (dst % size != 0)
+        return 0x80000102;
+    if (dst + size > 0x20)
+        return 0x80000102;
+    sizeCode = size >> 1;
+    if (sizeCode == 4)
+        sizeCode = 3;
+    packet.tx[0] = 0x23;
+    packet.tx[1] = size + 3;
+    packet.tx[2] = (dst << 2) | sizeCode;
+    memcpy(&packet.tx[3], src, size);
+    ret = sceSysconCmdExec(&packet, 0);
+    if (ret >= 0)
+        return 0;
+    return ret;
+}
+
+s32 sceSysconReadScratchPad(u32 src, void *dst, u32 size) {
+    SceSysconPacket packet;
+    s32 ret;
+    u32 sizeCode;
+
+    if (size != 1 && size != 2 && size != 4 && size != 8)
+        return 0x80000104;
+    if (src % size != 0)
+        return 0x80000102;
+    if (src + size > 0x20)
+        return 0x80000102;
+    sizeCode = size >> 1;
+    if (sizeCode == 4)
+        sizeCode = 3;
+    packet.tx[0] = 0x24;
+    packet.tx[1] = 3;
+    packet.tx[2] = (src << 2) | sizeCode;
+    ret = sceSysconCmdExec(&packet, 0);
+    if (ret < 0)
+        return ret;
+    memcpy(dst, &packet.rx[3], size);
+    return 0;
+}
 
 #if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/syscon", sceSysconSendSetParam);
@@ -1041,61 +1100,83 @@ s32 sceSysconNop(void) {
     return sceSysconCmdExec(&packet, 0);
 }
 
-void sceSysconGetBaryonVersion(s32 arg0) {
-    func_00001444(arg0, 1);
+s32 sceSysconGetBaryonVersion(s32 *arg0) {
+    return func_00001444(arg0, 1);
 }
 
 #if FW_VERSION < 282
-void sceSysconGetTachyonTemp(s32 arg0) {
-    func_00001444(arg0, 5);
+s32 sceSysconGetTachyonTemp(s32 *arg0) {
+    return func_00001444(arg0, 5);
 }
 #endif
 
-void sceSysconGetPowerSupplyStatus(s32 arg0) {
-    func_00001444(arg0, 0xB);
+s32 sceSysconGetPowerSupplyStatus(s32 *arg0) {
+    return func_00001444(arg0, 0xB);
 }
 
 #if FW_VERSION < 282
-void sceSysconGetWakeUpFactor(s32 arg0) {
-    func_00001444(arg0, 0xE);
+s32 sceSysconGetWakeUpFactor(s32 *arg0) {
+    return func_00001444(arg0, 0xE);
 }
 
-void sceSysconGetWakeUpReq(s32 arg0) {
-    func_00001444(arg0, 0xF);
+s32 sceSysconGetWakeUpReq(s32 *arg0) {
+    return func_00001444(arg0, 0xF);
 }
 
-void sceSysconReadClock(s32 arg0) {
-    func_00001444(arg0, 9);
+s32 sceSysconReadClock(s32 *arg0) {
+    return func_00001444(arg0, 9);
 }
 
-void sceSysconWriteClock(s32 arg0) {
-    func_0000193C(arg0, 0x20, 6);
+s32 sceSysconWriteClock(u32 arg0) {
+    return func_0000193C(arg0, 0x20, 6);
 }
 
-void sceSysconReadAlarm(s32 arg0) {
-    func_00001444(arg0, 0xA);
+s32 sceSysconReadAlarm(s32 *arg0) {
+    return func_00001444(arg0, 0xA);
 }
 
-void sceSysconWriteAlarm(s32 arg0) {
-    func_0000193C(arg0, 0x22, 6);
+s32 sceSysconWriteAlarm(u32 arg0) {
+    return func_0000193C(arg0, 0x22, 6);
 }
 #endif
 
 #if FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/syscon", sceSysconSendSetParam);
+s32 sceSysconSendSetParam(u8 *param) {
+    SceSysconPacket packet;
+    s32 ret;
 
-INCLUDE_ASM("nonmatchings/syscon", sceSysconReceiveSetParam);
+    packet.tx[0] = 0x25;
+    packet.tx[1] = 0xA;
+    memcpy(&packet.tx[2], param, 8);
+    ret = sceSysconCmdExec(&packet, 0);
+    if (ret >= 0)
+        return 0;
+    return ret;
+}
+
+s32 sceSysconReceiveSetParam(u8 *param) {
+    SceSysconPacket packet;
+    s32 ret;
+
+    packet.tx[0] = 0x26;
+    packet.tx[1] = 2;
+    ret = sceSysconCmdExec(&packet, 0);
+    if (ret < 0)
+        return ret;
+    memcpy(param, &packet.rx[3], 8);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/syscon", sceSysconGetFallingDetectTime);
 
-void sceSysconGetWakeUpFactor(s32 arg0) {
-    func_00001444(arg0, 0xE);
+s32 sceSysconGetWakeUpFactor(s32 *arg0) {
+    return func_00001444(arg0, 0xE);
 }
 
-void sceSysconGetWakeUpReq(s32 arg0) {
-    func_00001444(arg0, 0xF);
+s32 sceSysconGetWakeUpReq(s32 *arg0) {
+    return func_00001444(arg0, 0xF);
 }
 #endif
 
@@ -1104,37 +1185,37 @@ INCLUDE_ASM("nonmatchings/syscon", sceSysconGetVideoCable);
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
-void sceSysconGetVideoCable(s32 arg0) {
-    func_00001444(arg0, 0x12);
+s32 sceSysconGetVideoCable(s32 *arg0) {
+    return func_00001444(arg0, 0x12);
 }
 #endif
 
 #if FW_VERSION >= 282
-void sceSysconReadClock(s32 arg0) {
-    func_00001444(arg0, 9);
+s32 sceSysconReadClock(s32 *arg0) {
+    return func_00001444(arg0, 9);
 }
 
-void sceSysconWriteClock(s32 arg0) {
-    func_0000193C(arg0, 0x20, 6);
+s32 sceSysconWriteClock(u32 arg0) {
+    return func_0000193C(arg0, 0x20, 6);
 }
 
-void sceSysconReadAlarm(s32 arg0) {
-    func_00001444(arg0, 0xA);
+s32 sceSysconReadAlarm(s32 *arg0) {
+    return func_00001444(arg0, 0xA);
 }
 
-void sceSysconWriteAlarm(s32 arg0) {
-    func_0000193C(arg0, 0x22, 6);
+s32 sceSysconWriteAlarm(u32 arg0) {
+    return func_0000193C(arg0, 0x22, 6);
 }
 
 INCLUDE_ASM("nonmatchings/syscon", sceSysconSetUSBStatus);
 #endif
 
-void sceSysconGetTachyonWDTStatus(s32 arg0) {
-    func_00001444(arg0, 0xC);
+s32 sceSysconGetTachyonWDTStatus(s32 *arg0) {
+    return func_00001444(arg0, 0xC);
 }
 
-void sceSysconCtrlAnalogXYPolling(s32 arg0) {
-    func_0000193C(arg0, 0x33, 3);
+s32 sceSysconCtrlAnalogXYPolling(u32 arg0) {
+    return func_0000193C(arg0, 0x33, 3);
 }
 
 #if FW_VERSION >= 310
@@ -1225,12 +1306,12 @@ INCLUDE_ASM("nonmatchings/syscon", func_000029B8);
 INCLUDE_ASM("nonmatchings/syscon", func_00002A40);
 #endif
 
-void sceSysconGetPommelVersion(s32 arg0) {
-    func_00001444(arg0, 0x40);
+s32 sceSysconGetPommelVersion(s32 *arg0) {
+    return func_00001444(arg0, 0x40);
 }
 
-void sceSysconGetPolestarVersion(s32 arg0) {
-    func_00001444(arg0, 0x41);
+s32 sceSysconGetPolestarVersion(s32 *arg0) {
+    return func_00001444(arg0, 0x41);
 }
 
 #if FW_VERSION >= 282
@@ -1250,8 +1331,8 @@ s32 sceSysconCtrlVoltage(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 282
-void sceSysconGetGSensorVersion(s32 arg0) {
-    func_00001444(arg0, 0x43);
+s32 sceSysconGetGSensorVersion(s32 *arg0) {
+    return func_00001444(arg0, 0x43);
 }
 #endif
 
@@ -1267,8 +1348,8 @@ void sceSysconCtrlGSensor(s32 arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-void sceSysconGetPowerStatus(s32 arg0) {
-    func_00001444(arg0, 0x46);
+s32 sceSysconGetPowerStatus(s32 *arg0) {
+    return func_00001444(arg0, 0x46);
 }
 
 void sceSysconWritePommelReg(s32 arg0, s32 arg1) {
@@ -1680,7 +1761,35 @@ void sceSysconBatteryGetChargeTime(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/syscon", func_000038C4);
 
+#if FW_VERSION < 201
+s32 sceSysconCtrlTachyonVoltage(s32 voltage) {
+    s32 status;
+    s32 ret;
+    s32 mask;
+
+    ret = sceSysconGetPowerStatus(&status);
+    if (ret < 0)
+        return ret;
+    mask = 0;
+    if ((status & 8) == 0)
+        mask = 8;
+    if ((status & 4) == 0)
+        mask |= 4;
+    if ((status & 2) == 0)
+        mask |= 2;
+    if (mask != 0) {
+        ret = sceSysconCtrlPower(mask, 1);
+        if (ret < 0)
+            return ret;
+    }
+    ret = sceSysconCtrlVoltage(1, voltage);
+    if (mask != 0)
+        sceSysconCtrlPower(mask, 0);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/syscon", sceSysconCtrlTachyonVoltage);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/syscon", func_00002CF4);
