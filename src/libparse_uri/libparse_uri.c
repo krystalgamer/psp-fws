@@ -567,7 +567,23 @@ char *func_00001EFC(char *dest, const char *src, int nn)
 INCLUDE_ASM("nonmatchings/libparse_uri", func_00001EFC);
 #endif
 
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150
+int func_00001F64(const char *s1, const char *s2, int n)
+{
+	if (s1 == NULL || s2 == NULL) {
+		if (s1 == s2)
+			return 0;
+		return (s1 == NULL) ? -1 : 1;
+	}
+	while (--n >= 0 && *s1 == *s2++) {
+		if (*s1++ == '\0')
+			return 0;
+	}
+	return (n < 0) ? 0 : *s1 - *(s2 - 1);
+}
+#else
 INCLUDE_ASM("nonmatchings/libparse_uri", func_00001F64);
+#endif
 
 #if FW_VERSION < 151
 INCLUDE_ASM("nonmatchings/libparse_uri", func_00001C74);
