@@ -8,7 +8,7 @@
 INCLUDE_ASM("nonmatchings/vshmain", func_00000000);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 extern "C" {
 typedef void (*crt_func_t)(void);
 extern unsigned char D_000302E0;
@@ -22,6 +22,7 @@ extern void _Jv_RegisterClasses(void *) __attribute__((weak));
 void func_00000024(void);
 void func_000000AC(void);
 }
+
 void func_00000024(void)
 {
     crt_func_t f;
@@ -40,7 +41,7 @@ void func_00000024(void)
 INCLUDE_ASM("nonmatchings/vshmain", func_00000024);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 void func_000000AC(void)
 {
     if (__register_frame_info)
@@ -4520,12 +4521,6 @@ void func_00005944(void) {
 
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/vshmain", func_00005094);
-
-void func_0000E06C(struct Unk_func_0000E06C_0 *arg0) {
-    arg0->unk0 = 0;
-    arg0->unk4 = 0;
-    arg0->unk8 = 0;
-}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 350
@@ -4570,13 +4565,11 @@ INCLUDE_ASM("nonmatchings/vshmain", vsh_A69448CB);
 INCLUDE_ASM("nonmatchings/vshmain", _ZN3vsh11VersionFile3GetEPS0_);
 #endif
 
-#if FW_VERSION >= 201
 void func_0000E06C(struct Unk_func_0000E06C_0 *arg0) {
     arg0->unk0 = 0;
     arg0->unk4 = 0;
     arg0->unk8 = 0;
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/vshmain", func_0000E07C);
 
@@ -5121,7 +5114,9 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0000FBA8);
 
 INCLUDE_ASM("nonmatchings/vshmain", func_0000FC30);
 
-INCLUDE_ASM("nonmatchings/vshmain", func_000060CC);
+void func_000060CC(s32 arg0, void *arg1) {
+    func_0000C128(D_0003089C, M2C_FIELD(arg1, s32 *, 0xC), M2C_FIELD(arg1, s32 *, 0x10), 0);
+}
 
 INCLUDE_ASM("nonmatchings/vshmain", func_0000FE28);
 #endif
@@ -8351,9 +8346,16 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0000EE78);
 INCLUDE_ASM("nonmatchings/vshmain", func_0000D6C0);
 
 INCLUDE_ASM("nonmatchings/vshmain", func_0000D738);
+
+void func_0000D844(void *arg0) {
+    s32 temp_s0;
+
+    temp_s0 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x60), s32 *, 0x338);
+    M2C_FIELD(arg0, s32 *, 0x30) = (s32) ((temp_s0 << 0x10) | *func_0000A82C());
+}
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/vshmain", func_0000D844);
 #endif
 
@@ -8573,7 +8575,14 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0001EB24);
 INCLUDE_ASM("nonmatchings/vshmain", func_0001BFB0);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 201 && FW_VERSION < 260)
+#if FW_VERSION == 100
+s32 func_0001BF38(Unk_D_0003089C *arg0) {
+    func_0001E5E4(&arg0->pad0[0x78]);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/vshmain", func_0001BF38);
 #endif
 
