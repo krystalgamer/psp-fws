@@ -384,7 +384,26 @@ void func_00001D08(void *arg0) {
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION <= 152
+s32 func_00001D40(void *arg0)
+{
+    char *c = arg0;
+    u8 bcast[6];
+    struct { u8 type; u8 len; u16 pad; } msg;
+    s32 ret;
+
+    func_00002F0C(bcast, 0xFF, 6);
+    msg.type = 1;
+    msg.len = 8;
+    msg.pad = 0;
+    ret = sceNetAdhocPdpSend(*(s32 *)(c + 0x34), bcast, *(u16 *)(c + 0x14), &msg, 4, 0, 1);
+    if (ret == (s32)0x80410709)
+        ret = 0;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00001D40);
+#endif
 #else
 void func_00002648(struct Unk_func_00002648_0 *arg0) {
     if (arg0->unk64 > 0) {
