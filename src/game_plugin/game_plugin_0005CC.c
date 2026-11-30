@@ -72,7 +72,10 @@ INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_000006D8);
 
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000810);
 
-INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000948);
+s32 func_00000948(s32 arg0) {
+    func_000074E0(&D_0001157C, arg0);
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000970);
 #endif
