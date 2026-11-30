@@ -40,8 +40,12 @@ INCLUDE_ASM("nonmatchings/paf_042054", _ZN3paf5Image4OpenEPKcPvNS_11ImageFormatE
 void _ZN3paf5Image4OpenEPvjS1_NS_11ImageFormatE(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *temp_v0;
 
+#if FW_VERSION < 200
+    temp_v0 = new Class_001270BC(arg0, arg1);
+#else
     temp_v0 = ((s32) operator new((unsigned int) (0x10)));
     func_00048064(temp_v0, arg0, arg1);
+#endif
     func_00042800((s32) temp_v0, arg2, arg3);
 }
 
@@ -67,8 +71,7 @@ INCLUDE_ASM("nonmatchings/paf_042054", _ZN3paf5Image7OpenGIMEPvj);
 void _ZN3paf5Image7OpenGIMEPvj(s32 arg0, s32 arg1) {
     void *temp_v0;
 
-    temp_v0 = ((s32) operator new((unsigned int) (0x10)));
-    func_0003D9CC(temp_v0, arg0, arg1);
+    temp_v0 = new Class_001270A0(arg0, arg1);
     func_00042800((s32) temp_v0, 0, 4);
 }
 #endif

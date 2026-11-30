@@ -666,19 +666,12 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_00048150);
 #if FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003D6B8);
 
-void func_0003D780(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001270BC;
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
-    M2C_FIELD(arg0, s32 *, 8) = arg2;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+Class_001270BC::Class_001270BC(s32 arg1, s32 arg2) {
+    this->unk4 = arg1;
+    this->unk8 = arg2;
+    this->unkC = 0;
 }
 
-void func_00048064(struct Unk_func_00048064_0 *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001270BC;
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
-    M2C_FIELD(arg0, s32 *, 8) = arg2;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-}
 #endif
 
 #if FW_VERSION < 282
@@ -700,19 +693,12 @@ s32 func_0003D8D4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 #if FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003D928);
 
-void func_0003D9B0(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001270A0;
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
-    M2C_FIELD(arg0, s32 *, 8) = arg2;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+Class_001270A0::Class_001270A0(s32 arg1, s32 arg2) {
+    this->unk4 = arg1;
+    this->unk8 = arg2;
+    this->unkC = 0;
 }
 
-void func_0003D9CC(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001270A0;
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
-    M2C_FIELD(arg0, s32 *, 8) = arg2;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-}
 
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003D9E8);
 
@@ -1340,8 +1326,14 @@ INCLUDE_RODATA("nonmatchings/paf_04A258", D_001717B4);
 __asm__(".globl _ZTV14Class_001717B4\n_ZTV14Class_001717B4 = D_001717B4 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/paf_04A258", D_001270A0);
+#if FW_VERSION == 100 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
+__asm__(".globl _ZTV14Class_001270A0\n_ZTV14Class_001270A0 = D_001270A0 - 8\n");
+#endif
 
 INCLUDE_RODATA("nonmatchings/paf_04A258", D_001270BC);
+#if FW_VERSION == 100 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
+__asm__(".globl _ZTV14Class_001270BC\n_ZTV14Class_001270BC = D_001270BC - 8\n");
+#endif
 
 INCLUDE_RODATA("nonmatchings/paf_04A258", D_001270D8);
 
@@ -1402,15 +1394,10 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_0004AB68);
 #endif
 
 #if FW_VERSION < 200
-void func_0003E80C(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00171880;
-    M2C_FIELD(arg0, s32 *, 0x654) = 1;
+Class_00171880::Class_00171880() {
+    this->unk654 = 1;
 }
 
-void func_0003E824(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00171880;
-    M2C_FIELD(arg0, s32 *, 0x654) = 1;
-}
 #endif
 
 #if FW_VERSION == 282
@@ -1650,21 +1637,15 @@ void func_000512B0(void) {
 #if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_04A258", func_000512D0);
 #else
-void func_000512D0(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001718F0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+Class_001718F0::Class_001718F0() {
+    this->unk4 = 0;
+    this->unk8 = 0;
 }
 #endif
 
 #if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_04A258", func_000512F4);
 #else
-void func_000512F4(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001718F0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-}
 
 Class_00171704_2::~Class_00171704_2() {
 }
@@ -1698,6 +1679,9 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_000514C0);
 #endif
 
 INCLUDE_RODATA("nonmatchings/paf_04A258", D_00171880);
+#if FW_VERSION == 100 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
+__asm__(".globl _ZTV14Class_00171880\n_ZTV14Class_00171880 = D_00171880 - 8\n");
+#endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004D3C0);
@@ -1798,6 +1782,9 @@ void func_00052380(void) {
 #endif
 
 INCLUDE_RODATA("nonmatchings/paf_04A258", D_001718F0);
+#if FW_VERSION == 100 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
+__asm__(".globl _ZTV14Class_001718F0\n_ZTV14Class_001718F0 = D_001718F0 - 8\n");
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_04A258", func_000523A0);
 
