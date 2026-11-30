@@ -806,9 +806,64 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00002D28);
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00002E3C);
 #endif
 
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00002F2C);
+#if FW_VERSION < 150
+s32 func_00002F2C(void)
+{
+	struct adhocctl_ctx *p = &D_000063F4;
+	int ret;
 
-#if FW_VERSION < 282
+	ret = ERR_BUSY;
+	if (p->busy != 0)
+		goto end;
+	p->busy = 1;
+	func_00004A64(p->scan, 0, sizeof(p->scan));
+	sceKernelSetEventFlag(p->evf, 4);
+	ret = 0;
+end:
+	return ret;
+}
+#else
+INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00002F2C);
+#endif
+
+#if FW_VERSION < 103
+s32 func_000020A8(void)
+{
+	struct adhocctl_ctx *p = &D_000063F4;
+	int ret;
+
+	ret = ERR_BUSY;
+	if (p->busy != 0)
+		goto end;
+	p->busy = 1;
+	sceKernelSetEventFlag(p->evf, 2);
+	ret = 0;
+end:
+	return ret;
+}
+#endif
+
+#if FW_VERSION == 103
+s32 func_000020A8(void)
+{
+	struct adhocctl_ctx *p = &D_000063F4;
+	int ret;
+
+	ret = 0x80410B0B;
+	if (p->state == 3)
+		goto end;
+	ret = ERR_BUSY;
+	if (p->busy != 0)
+		goto end;
+	p->busy = 1;
+	sceKernelSetEventFlag(p->evf, 2);
+	ret = 0;
+end:
+	return ret;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000020A8);
 #endif
 
@@ -816,7 +871,44 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000020A8);
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000027C8);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 103
+s32 func_000020F0(void)
+{
+	struct adhocctl_ctx *p = &D_000063F4;
+	int ret;
+
+	ret = ERR_BUSY;
+	if (p->busy != 0)
+		goto end;
+	p->busy = 1;
+	sceKernelSetEventFlag(p->evf, 0x40);
+	ret = 0;
+end:
+	return ret;
+}
+#endif
+
+#if FW_VERSION == 103
+s32 func_000020F0(void)
+{
+	struct adhocctl_ctx *p = &D_000063F4;
+	int ret;
+
+	ret = 0x80410B0B;
+	if (p->state == 1)
+		goto end;
+	ret = ERR_BUSY;
+	if (p->busy != 0)
+		goto end;
+	p->busy = 1;
+	sceKernelSetEventFlag(p->evf, 0x40);
+	ret = 0;
+end:
+	return ret;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000020F0);
 #endif
 

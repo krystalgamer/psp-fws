@@ -223,12 +223,17 @@ struct adhocctl_ctx {
 	int unk18;			
 	int busy;			
 	int unk20;			
-	int unk24;			
+#if FW_VERSION != 100
+	int unk24;			/* 1.02+ */
+#endif
 	struct SceNetAdhocctlGroupName group_name;	
 	struct scan_entry scan[20];	
 	struct SceNetAdhocctlScanInfo join_info;	
 	struct SceNetAdhocctlAdhocId adhoc_id;	
 };
+#if FW_VERSION == 100
+typedef char chk_adhocctl_ctx[(sizeof(struct adhocctl_ctx) == 0x6E4) ? 1 : -1];
+#endif
 
 struct gm_request {
 	int num;			
