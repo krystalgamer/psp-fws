@@ -119,3 +119,4 @@ sceKernelChangeThreadPriority = 0x00002690; // type:func
 sceKernelGetThreadmanIdType = 0x00002698; // type:func
 sceGpioPortSet = 0x000026A8; // type:func
 sceGpioSetIntrMode = 0x000026C0; // type:func
+sceUmdWaitDriveStatCB = 0x00002014; // type:func

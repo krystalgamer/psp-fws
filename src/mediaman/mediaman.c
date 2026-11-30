@@ -964,7 +964,7 @@ INCLUDE_ASM("nonmatchings/mediaman", sceUmdWaitDriveStatWithTimer);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/mediaman", func_00002014);
+INCLUDE_ASM("nonmatchings/mediaman", sceUmdWaitDriveStatCB);
 #endif
 
 #if FW_VERSION == 100
