@@ -396,14 +396,6 @@ s32 sceRtcGetCurrentClockLocalTime(pspTime *time) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-u64 sceRtcGetAccumlativeTime(void) {
-    u64 base = (u64)g_rtc.clockAdjust * 500000 + g_rtc.clockUs;
-
-    return base + (sceKernelGetSystemTimeWide() - g_rtc.sysTimeAtSync);
-}
-#endif
-
 #if FW_VERSION >= 250 && FW_VERSION < 270
 s32 sceRtcGetCurrentClockLocalTime(pspTime *time) {
     s32 ret;
@@ -429,9 +421,7 @@ u64 sceRtcGetAccumlativeTime(void) {
 
     return base + (sceKernelGetSystemTimeWide() - g_rtc.sysTimeAtSync);
 }
-#endif
-
-#if FW_VERSION >= 150
+#else
 u64 sceRtcGetAccumlativeTime(void) {
     u64 base = (u64)g_rtc.clockAdjust * 500000 + g_rtc.clockUs;
 
@@ -478,7 +468,45 @@ s32 sceRtcIsLeapYear(s32 year) {
 
 INCLUDE_ASM("nonmatchings/rtc", sceRtcGetDaysInMonth);
 
+#if FW_VERSION < 151
+s32 sceRtcCheckValid(const pspTime *date) {
+    s32 days;
+    s32 ret;
+
+    ret = -1;
+    if (date->year == 0)
+        goto end;
+    if (date->year >= 10000)
+        goto end;
+    ret = -2;
+    if (date->month == 0)
+        goto end;
+    if (date->month >= 13)
+        goto end;
+    if (sceRtcIsLeapYear(date->year) != 0)
+        days = g_daysInMonth[1][date->month - 1];
+    else
+        days = g_daysInMonth[0][date->month - 1];
+    ret = -3;
+    if (date->day == 0)
+        goto end;
+    if (days < date->day)
+        goto end;
+    ret = -4;
+    if (date->hour >= 24)
+        goto end;
+    if (date->minutes >= 60)
+        goto end;
+    ret = -5;
+    if (date->seconds >= 60)
+        goto end;
+    ret = (date->microseconds < 1000000) ? 0 : -6;
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/rtc", sceRtcCheckValid);
+#endif
 
 INCLUDE_ASM("nonmatchings/rtc", sceRtcGetDosTime);
 
