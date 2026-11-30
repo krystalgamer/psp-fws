@@ -661,7 +661,38 @@ INCLUDE_ASM("nonmatchings/pspnet_inet", func_00003A00);
 
 INCLUDE_ASM("nonmatchings/pspnet_inet", func_00003D28);
 
-INCLUDE_ASM("nonmatchings/pspnet_inet", soo_poll);
+s32 soo_poll(struct socket *so, s32 events, void *p) {
+    s32 revents = 0;
+    s32 s = _sce_pspnet_spllock();
+
+    if (events & (0x1 | 0x40))
+        if (so->so_rcv.sb_cc >= so->so_rcv.sb_lowat || (so->so_state & 0x20) ||
+            so->so_qlen || so->so_error)
+            revents |= events & (0x1 | 0x40);
+
+    if (events & (0x4 | 0x4))
+        if ((sbspace(&so->so_snd) >= so->so_snd.sb_lowat &&
+             ((so->so_state & 0x2) || (so->so_proto->pr_flags & 0x4) == 0)) ||
+            (so->so_state & 0x10) || so->so_error)
+            revents |= events & (0x4 | 0x4);
+
+    if (events & (0x2 | 0x80))
+        if (so->so_oobmark || (so->so_state & 0x40))
+            revents |= events & (0x2 | 0x80);
+
+    if (revents == 0) {
+        if (events & (0x1 | 0x2 | 0x40 | 0x80)) {
+            _sce_pspnet_selrecord(p, &so->so_rcv.sb_sel);
+            so->so_rcv.sb_flags |= 0x8;
+        }
+        if (events & (0x4 | 0x4)) {
+            _sce_pspnet_selrecord(p, &so->so_snd.sb_sel);
+            so->so_snd.sb_flags |= 0x8;
+        }
+    }
+    _sce_pspnet_splunlock(s);
+    return revents;
+}
 
 #if FW_VERSION < 282
 void func_000042F4(void) {
