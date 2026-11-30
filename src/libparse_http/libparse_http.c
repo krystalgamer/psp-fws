@@ -91,7 +91,7 @@ M2C_UNK *func_00000704(void) {
 }
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 char *func_00000710(char *dest, const char *src)
 {
 	char *s1 = dest;
@@ -116,7 +116,42 @@ char *func_00000710(char *dest, const char *src)
 INCLUDE_ASM("nonmatchings/libparse_http", func_00000710);
 #endif
 
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150
+int func_000007B0(const char *s1, const char *s2)
+{
+	if (s1 == NULL || s2 == NULL) {
+		if (s1 == s2)
+			return 0;
+		return (s1 == NULL) ? -1 : 1;
+	}
+	while (*s1 == *s2++) {
+		if (*s1++ == '\0')
+			return 0;
+	}
+	return *s1 - *(s2 - 1);
+}
+#else
 INCLUDE_ASM("nonmatchings/libparse_http", func_000007B0);
+#endif
+
+#if FW_VERSION < 151
+INCLUDE_ASM("nonmatchings/libparse_http", func_00000788);
+
+#if FW_VERSION <= 152
+char *func_00000830(const char *s, char c)
+{
+	if (s == NULL)
+		return NULL;
+	do {
+		if (*s == c)
+			return (char *)s;
+	} while (*s++ != '\0');
+	return NULL;
+}
+#else
+INCLUDE_ASM("nonmatchings/libparse_http", func_00000830);
+#endif
+#endif
 
 char *func_0000090C(const char *s, char c) {
     const char *p = s;
@@ -143,7 +178,7 @@ s32 func_00000954(const char *s) {
     return n;
 }
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 char *func_00000988(char *dest, const char *src, int nn)
 {
 	char *s1 = dest;
@@ -168,7 +203,48 @@ char *func_00000988(char *dest, const char *src, int nn)
 INCLUDE_ASM("nonmatchings/libparse_http", func_00000988);
 #endif
 
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150
+int func_000009F0(const char *s1, const char *s2, int n)
+{
+	if (s1 == NULL || s2 == NULL) {
+		if (s1 == s2)
+			return 0;
+		return (s1 == NULL) ? -1 : 1;
+	}
+	while (--n >= 0 && *s1 == *s2++) {
+		if (*s1++ == '\0')
+			return 0;
+	}
+	return (n < 0) ? 0 : *s1 - *(s2 - 1);
+}
+#else
 INCLUDE_ASM("nonmatchings/libparse_http", func_000009F0);
+#endif
+
+#if FW_VERSION < 151
+INCLUDE_ASM("nonmatchings/libparse_http", func_000009DC);
+
+#if FW_VERSION <= 152
+char *func_00000AA0(char *dst, const char *src, int n)
+{
+	char *p = dst;
+	int i;
+
+	if (dst == NULL || src == NULL)
+		return NULL;
+	for (i = 0; i < n; i++) {
+		if ((*p++ = *src++) == '\0') {
+			for (i++; i < n; i++)
+				*p++ = '\0';
+			return dst;
+		}
+	}
+	return dst;
+}
+#else
+INCLUDE_ASM("nonmatchings/libparse_http", func_00000AA0);
+#endif
+#endif
 
 char *func_00000BD0(const char *s, char c) {
     if (s == NULL)

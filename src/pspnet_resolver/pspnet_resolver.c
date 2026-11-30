@@ -6,7 +6,8 @@
 #include "common.h"
 #include "pspnet_resolver_decls.h"
 #include "pspnet_resolver_hand.h"
-#if FW_VERSION <= 152
+
+#if FW_VERSION < 201
 extern const char D_000022B0[];
 #endif
 
@@ -16,7 +17,7 @@ INCLUDE_ASM("nonmatchings/pspnet_resolver", sceNetResolverStartAtoN);
 
 INCLUDE_ASM("nonmatchings/pspnet_resolver", sceNetResolverStop);
 
-#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103
+#if FW_VERSION < 150
 int sceNetResolverInit(void)
 {
     s32 ret = 0x80000020;
@@ -59,7 +60,7 @@ s32 sceNetResolverTerm(void) {
 }
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 int sceNetResolverCreate(int * _p0, void *buf, size_t _p2)
 {
 	s32 * rid = (s32 *)_p0;
@@ -262,8 +263,7 @@ INCLUDE_ASM("nonmatchings/pspnet_resolver", func_000006D0);
 INCLUDE_ASM("nonmatchings/pspnet_resolver", func_0000070C);
 #endif
 
-#if FW_VERSION < 150 || FW_VERSION == 282
-#if FW_VERSION <= 152
+#if FW_VERSION < 150
 struct _sce_pspnet_resolver_ctx_list * _sce_pspnet_resolver_get_resolver_ctx(int id, struct _sce_pspnet_resolver_ctx_list **prev_ptr)
 {
     struct _sce_pspnet_resolver_ctx_list *e, *prev = NULL;
@@ -277,10 +277,13 @@ struct _sce_pspnet_resolver_ctx_list * _sce_pspnet_resolver_get_resolver_ctx(int
         *prev_ptr = prev;
     return e;
 }
-#else
+#endif
+
+#if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/pspnet_resolver", _sce_pspnet_resolver_get_resolver_ctx);
 #endif
 
+#if FW_VERSION < 150 || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/pspnet_resolver", _sce_pspnet_resolver_delete_ctx);
 #endif
 
@@ -342,8 +345,7 @@ INCLUDE_ASM("nonmatchings/pspnet_resolver", func_00000908);
 INCLUDE_ASM("nonmatchings/pspnet_resolver", func_00000F64);
 #endif
 
-#if FW_VERSION < 150 || FW_VERSION == 282
-#if FW_VERSION <= 152
+#if FW_VERSION < 150
 int _sce_pspnet_resolver_net_init(void)
 {
     u16 t[4];
@@ -352,9 +354,10 @@ int _sce_pspnet_resolver_net_init(void)
     D_00001F7C = t[0] ^ t[2] ^ sceKernelGetThreadId();
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_resolver", _sce_pspnet_resolver_net_init);
 #endif
+
+#if FW_VERSION == 282
+INCLUDE_ASM("nonmatchings/pspnet_resolver", _sce_pspnet_resolver_net_init);
 #endif
 
 #if FW_VERSION < 282
@@ -488,7 +491,6 @@ s32 module_stop(void) {
     return 0;
 }
 
-#if FW_VERSION <= 152
 char func_00001B54(char c)
 {
 	int f = D_000022B0[c + 1];
@@ -497,11 +499,7 @@ char func_00001B54(char c)
 		c -= 0x20;
 	return c;
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_resolver", func_00001B54);
-#endif
 
-#if FW_VERSION <= 152
 char func_00001B80(char c)
 {
 	int f = D_000022B0[c + 1];
@@ -510,18 +508,11 @@ char func_00001B80(char c)
 		c += 0x20;
 	return c;
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_resolver", func_00001B80);
-#endif
 
-#if FW_VERSION <= 152
 char func_00001BAC(int c)
 {
 	return D_000022B0[c + 1];
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_resolver", func_00001BAC);
-#endif
 
 M2C_UNK *func_00001BC0(void) {
     return &D_000022B1;
@@ -678,8 +669,45 @@ void func_00001D7C(void *s, s32 n) {
     }
 }
 
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150
+int func_00001DA4(const char *a, const char *b)
+{
+    if ((a == NULL) | (b == NULL)) {
+        if (a == b)
+            return 0;
+        return (a == NULL) ? -1 : 1;
+    }
+    while (*a == *b++) {
+        if (*a++ == '\0')
+            return 0;
+    }
+    return *a - *(b - 1);
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_resolver", func_00001DA4);
+#endif
+#endif
 
+#if FW_VERSION < 152
+#if FW_VERSION <= 152
+char *func_00001E24(const char *s, int c)
+{
+    char ch = c;
+
+    if (s == NULL)
+        return NULL;
+    do {
+        if (*s == ch)
+            return (char *)s;
+    } while (*s++ != 0);
+    return NULL;
+}
+#else
+INCLUDE_ASM("nonmatchings/pspnet_resolver", func_00001E24);
+#endif
+#endif
+
+#if FW_VERSION < 201
 char *func_00001E54(const char *s, int c) {
     const char *p;
 

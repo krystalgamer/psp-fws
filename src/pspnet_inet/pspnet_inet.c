@@ -7,7 +7,35 @@
 #include "pspnet_inet_decls.h"
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetInetInit);
+s32 sceNetInetInit(void) {
+    struct in_addr addr, mask;
+    s32 ret;
+
+    if ((ret = func_00001C80()) < 0)
+        goto fail;
+    func_000042F4();
+    if ((ret = func_00001D50()) < 0)
+        goto fail;
+    if ((ret = _sce_pspnet_start_of_inet_module_in_ifhandle_ether(arp_ifinit)) < 0)
+        goto fail;
+    if ((ret = func_0000963C()) < 0)
+        goto fail;
+    if ((ret = func_0000999C()) < 0)
+        goto fail;
+    if ((ret = _sce_pspnet_start_of_inet_module_in_netintr(ipintr, func_0000FDC0)) < 0)
+        goto fail;
+    func_00001584();
+    loopattach(1);
+    addr.s_addr = htonl(0x7F000001);
+    mask.s_addr = htonl(0xFF000000);
+    if ((ret = sceNetConfigSetIfaddr("lo0", &addr, 0, &mask)) < 0)
+        goto fail;
+    return 0;
+
+fail:
+    sceNetInetTerm();
+    return ret;
+}
 
 s32 sceNetInetTerm(void) {
     INET_STACK_CHECK(0xFF0);
@@ -79,19 +107,106 @@ INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigFlushArp);
 
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigGetArpInfo);
 
+#if FW_VERSION < 201
+s32 sceNetConfigAddRoute(struct in_addr *dstaddr, struct in_addr *gwaddr, struct in_addr *maskaddr) {
+    struct sockaddr_in dst;
+    struct sockaddr_in gw;
+    struct sockaddr_in mask;
+
+    memset_i(&dst, 0, sizeof(dst));
+    memset_i(&gw, 0, sizeof(gw));
+    memset_i(&mask, 0, sizeof(mask));
+    dst.sin_addr.s_addr = dstaddr->s_addr;
+    gw.sin_addr.s_addr = gwaddr->s_addr;
+    mask.sin_addr.s_addr = maskaddr->s_addr;
+    mask.sin_family = AF_INET;
+    gw.sin_family = AF_INET;
+    dst.sin_family = AF_INET;
+    mask.sin_len = sizeof(mask);
+    gw.sin_len = sizeof(gw);
+    dst.sin_len = sizeof(dst);
+    return func_00001334(1, &dst, &gw, &mask, 0x803);
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigAddRoute);
+#endif
 
 #if FW_VERSION >= 152
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigAddMRoute);
 #endif
 
+#if FW_VERSION < 201
+s32 sceNetConfigDelRoute(struct in_addr *dstaddr, struct in_addr *gwaddr, struct in_addr *maskaddr) {
+    struct sockaddr_in dst;
+    struct sockaddr_in gw;
+    struct sockaddr_in mask;
+
+    memset_i(&dst, 0, sizeof(dst));
+    memset_i(&gw, 0, sizeof(gw));
+    memset_i(&mask, 0, sizeof(mask));
+    dst.sin_addr.s_addr = dstaddr->s_addr;
+    gw.sin_addr.s_addr = gwaddr->s_addr;
+    mask.sin_addr.s_addr = maskaddr->s_addr;
+    mask.sin_family = AF_INET;
+    gw.sin_family = AF_INET;
+    dst.sin_family = AF_INET;
+    mask.sin_len = sizeof(mask);
+    gw.sin_len = sizeof(gw);
+    dst.sin_len = sizeof(dst);
+    return func_00001334(2, &dst, &gw, &mask, 0x802);
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigDelRoute);
+#endif
 
 #if FW_VERSION >= 152
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigDelMRoute);
 #endif
 
+#if FW_VERSION < 151
+s32 sceNetConfigSetDefaultRoute(struct in_addr *gwaddr) {
+    struct in_addr zero_dst, zero_mask;
+
+    /* inlined sceNetConfigDelDefaultRoute() */
+    {
+        struct sockaddr_in dst;
+        struct sockaddr_in mask;
+
+        memset_i(&dst, 0, sizeof(dst));
+        memset_i(&mask, 0, sizeof(mask));
+        mask.sin_family = AF_INET;
+        dst.sin_family = AF_INET;
+        mask.sin_len = sizeof(mask);
+        dst.sin_len = sizeof(dst);
+        func_00001334(2, &dst, NULL, &mask, 0x802);
+    }
+    zero_mask.s_addr = 0;
+    zero_dst.s_addr = 0;
+    /* inlined sceNetConfigAddRoute(&zero_dst, gwaddr, &zero_mask) */
+    {
+        struct in_addr *dstaddr = &zero_dst, *maskaddr = &zero_mask;
+        struct sockaddr_in dst;
+        struct sockaddr_in gw;
+        struct sockaddr_in mask;
+
+        memset_i(&dst, 0, sizeof(dst));
+        memset_i(&gw, 0, sizeof(gw));
+        memset_i(&mask, 0, sizeof(mask));
+        dst.sin_addr.s_addr = dstaddr->s_addr;
+        gw.sin_addr.s_addr = gwaddr->s_addr;
+        mask.sin_addr.s_addr = maskaddr->s_addr;
+        mask.sin_family = AF_INET;
+        gw.sin_family = AF_INET;
+        dst.sin_family = AF_INET;
+        mask.sin_len = sizeof(mask);
+        gw.sin_len = sizeof(gw);
+        dst.sin_len = sizeof(dst);
+        return func_00001334(1, &dst, &gw, &mask, 0x803);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigSetDefaultRoute);
+#endif
 
 s32 sceNetConfigDelDefaultRoute(void) {
     struct sockaddr_in dst;
@@ -168,8 +283,8 @@ INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetInetGetTcpcbstat);
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetInetGetUdpcbstat);
 
 #if FW_VERSION < 282
-void func_00001D50(void) {
-    _sce_pspnet_start_of_inet_module_in_sched(&func_00001BE4, func_00001DD8);
+s32 func_00001D50(void) {
+    return _sce_pspnet_start_of_inet_module_in_sched(&func_00001BE4, func_00001DD8);
 }
 
 s32 func_00001D78(void) {
@@ -219,7 +334,40 @@ void func_00001C28(struct socket *so) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/pspnet_inet", func_00001C80);
+s32 func_00001C80(void) {
+    struct domain *dp;
+    struct protosw *pr;
+    s32 max_linkhdr, max_protohdr, max_hdr, max_datalen;
+
+    pfslowtimo_now = 0;
+    pffasttimo_now = 0;
+    domains = NULL;
+#define ADDDOMAIN(x) { (x).dom_next = domains; domains = &(x); }
+    ADDDOMAIN(D_0002C1A8);
+    ADDDOMAIN(D_0002BFDC);
+    ADDDOMAIN(D_0002BF4C);
+#undef ADDDOMAIN
+
+    for (dp = domains; dp; dp = dp->dom_next) {
+        if (dp->dom_init)
+            (*dp->dom_init)();
+        for (pr = dp->dom_protosw; pr < dp->dom_protoswNPROTOSW; pr++)
+            if (pr->pr_init)
+                (*pr->pr_init)();
+    }
+
+    sceNetIfhandle_lib_5FB31C72(&max_linkhdr, &max_protohdr, &max_hdr, &max_datalen);
+    if (max_linkhdr < 16)
+        max_linkhdr = 16;
+    max_hdr = max_linkhdr + max_protohdr;
+    max_datalen = 0xD0 - max_hdr;
+    sceNetIfhandle_lib_62B20015(max_linkhdr, max_protohdr, max_hdr, max_datalen);
+    _sce_pspnet_callout_init(D_0002CC50);
+    _sce_pspnet_callout_init(D_0002CC74);
+    _sce_pspnet_callout_reset(D_0002CC50, 1, pffasttimo, NULL);
+    _sce_pspnet_callout_reset(D_0002CC74, 1, pfslowtimo, NULL);
+    return 0;
+}
 
 #if FW_VERSION < 282
 void func_00001FA4(void) {
