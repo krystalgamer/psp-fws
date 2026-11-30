@@ -787,7 +787,33 @@ struct tcpcb *tcp_drop(struct tcpcb *tp, s32 errno) {
     return tcp_close(tp);
 }
 
+#if FW_VERSION < 282
+void tcp_drain(void)
+{
+    struct inpcb *inp;
+    struct tcpcb *tp;
+    s32 s;
+
+    inp = tcbtable.inpt_queue.cqh_first;
+    if (inp)
+    for (; inp != (struct inpcb *)&tcbtable.inpt_queue; inp = inp->inp_queue.cqe_next) {
+        if ((tp = (struct tcpcb *)inp->inp_ppcb) != NULL) {
+            s = _sce_pspnet_spllock();
+            if (tp->t_flags & 0x4000) {
+                _sce_pspnet_splunlock(s);
+            } else {
+                tp->t_flags |= 0x4000;
+                _sce_pspnet_splunlock(s);
+                if (tcp_freeq(tp))
+                    tcp_stat.tcps_connsdrained++;
+                TCP_REASS_UNLOCK(tp);
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", tcp_drain);
+#endif
 
 void tcp_notify(struct inpcb *inp, s32 error) {
     struct tcpcb *tp = (struct tcpcb *)inp->inp_ppcb;
