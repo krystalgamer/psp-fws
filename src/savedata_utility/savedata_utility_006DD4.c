@@ -461,7 +461,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00006A98);
 #endif
 
 #if FW_VERSION < 150
-s32 func_00006B04(void) {
+s32 func_00006B04(s32 arg0) {
     return 0;
 }
 #endif

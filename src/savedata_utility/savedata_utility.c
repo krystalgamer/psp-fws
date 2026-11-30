@@ -157,7 +157,7 @@ INCLUDE_RODATA("nonmatchings/savedata_utility", D_000242FC);
 INCLUDE_ASM("nonmatchings/savedata_utility", func_000001E4);
 
 #if FW_VERSION < 282
-void func_000003B8(void) {
+void func_000003B8(s32 arg0) {
     if ((D_000205B5 == 0) && (D_000205B0 != 0)) {
         D_000205B4 = 1;
     }

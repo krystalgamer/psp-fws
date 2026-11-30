@@ -645,7 +645,7 @@ void func_0000B850(void) {
     sce_paf_private_free();
 }
 
-void func_0000B86C(void) {
+void func_0000B86C(s32 arg0) {
     sce_paf_private_qsort();
 }
 #endif
