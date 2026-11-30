@@ -233,8 +233,50 @@ INCLUDE_RODATA("nonmatchings/usbstorms", D_000035E8);
 
 INCLUDE_RODATA("nonmatchings/usbstorms", D_0000360C);
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/usbstorms", func_00000700);
+#endif
+
+#if FW_VERSION == 100
+s32 func_00000700(void) {
+    static const char str1[] = "%serror - cannot delete thread for medium\n";
+    static const char str2[] = "%serror - cannot delete thread for command\n";
+    static const char str3[] = "%serror - cannot unregister MSCM notification\n";
+    static const char str4[] = "%serror - cannot delete event flag for command\n";
+    static const char str5[] = "%serror - cannot delete event flag for MSCM notification\n";
+    static const char str6[] = "%serror - cannot delete semaphore\n";
+    static const char str7[] = "%serror - cannot delete fpl\n";
+    if (sceKernelTerminateDeleteThread(D_00002D20.unk38) < 0) {
+        Kprintf((s32 *) str1, &D_00003460);
+    }
+    if (sceKernelTerminateDeleteThread(D_00002D20.unk3C) >= 0) {
+
+    } else {
+        Kprintf((s32 *) str2, &D_00003460);
+    }
+    if (D_00002D20.unkC > 0) {
+        sceIoClose(D_00002D20.unkC);
+    }
+    D_00002D20.unkC = -1;
+    if (sceIoDevctl(&D_00003430, 0x0201D803, &D_00002D20.unk8, 4U, NULL, 0U) < 0) {
+        Kprintf((s32 *) str3, &D_00003460);
+    }
+    if (sceKernelDeleteEventFlag(D_00002D20.unk44) < 0) {
+        Kprintf((s32 *) str4, &D_00003460);
+    }
+    if (sceKernelDeleteEventFlag(D_00002D20.unk40) < 0) {
+        Kprintf((s32 *) str5, &D_00003460);
+    }
+    if (sceKernelDeleteSema(D_00002D20.unk48) < 0) {
+        Kprintf((s32 *) str6, &D_00003460);
+    }
+    if (sceKernelDeleteFpl(D_00002D20.unk4C) >= 0) {
+
+    } else {
+        Kprintf((s32 *) str7, &D_00003460);
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150

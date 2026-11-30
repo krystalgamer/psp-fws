@@ -281,7 +281,19 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00001B1C);
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00002008);
 #endif
 
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_000020D4);
+#else
+s32 func_000020D4(s32 arg0) {
+    s32 temp_v0;
+    s32 temp_v0_2;
+
+    temp_v0_2 = sceKernelCreateVpl("SceNetAdhocDownloadMemoryPool", 2, 0U, (u32) arg0, NULL);
+    temp_v0 = __builtin_allegrex_min(temp_v0_2, 0);
+    D_00003D90 = temp_v0_2;
+    return temp_v0;
+}
+#endif
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00002118);
