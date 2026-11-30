@@ -762,7 +762,26 @@ INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000EA00);
 
 INCLUDE_RODATA("nonmatchings/rebooti_00550C", D_00014874);
 
-INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000EBC8);
+s32 func_0000EBC8(LFlashSegment *seg, u32 lbn, u32 pbn) {
+    static const char fmtNull[] = "lflash.c:%s:pSeg is NULL\n";
+    static const char fn[] = "SegmentSetLPEntry";
+    static const char fmtL[] = "lflash.c:%s:l %d\n";
+
+    if (seg == NULL) {
+        Kprintf(fmtNull, fn);
+        return 0x80270001;
+    }
+    if (lbn < seg->firstLbn) {
+        Kprintf(fmtL, fn, lbn);
+        return 0x80270001;
+    }
+    if (lbn >= seg->maxLbn) {
+        Kprintf(fmtL, fn, lbn);
+        return 0x80270001;
+    }
+    seg->lpTable[lbn - seg->firstLbn] = pbn;
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000EC78);
 

@@ -316,7 +316,12 @@ INCLUDE_ASM("nonmatchings/reboot_002D0C", func_00004270);
 
 INCLUDE_ASM("nonmatchings/reboot_002D0C", func_00004298);
 
-INCLUDE_ASM("nonmatchings/reboot_002D0C", func_00004314);
+s32 func_00004314(void) {
+    if (*(volatile u32 *)0xBE4C0018 & 0x10) {
+        return -1;
+    }
+    return *(volatile u32 *)0xBE4C0000 & 0xFF;
+}
 
 INCLUDE_ASM("nonmatchings/reboot_002D0C", func_0000433C);
 
