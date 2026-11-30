@@ -179,7 +179,7 @@ s32 sceKernelSetEventFlag(s32, u32);
 s32 sceKernelSignalSema(s32, s32);
 #endif
 s32 sceUmdAssertLeptonWakeup(void);
-void sceUmdClearDriveStatus(s32 arg0);
+void sceUmdClearDriveStatus(s32 state);
 s32 sceUmdDisableUMDDetectIntr(void);
 s32 sceUmdEnableUMDDetectIntr(void);
 s32 sceUmdGetAssignedFlag(void);

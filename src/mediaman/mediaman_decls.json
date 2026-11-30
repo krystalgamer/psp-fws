@@ -42,7 +42,7 @@
   "sceKernelSetEventFlag": "s32 sceKernelSetEventFlag(s32, u32);",
   "sceKernelSignalSema": "#if FW_VERSION == 103\ns32 sceKernelSignalSema(s32, s32);\n#endif",
   "sceUmdAssertLeptonWakeup": "s32 sceUmdAssertLeptonWakeup(void);",
-  "sceUmdClearDriveStatus": "void sceUmdClearDriveStatus(s32 arg0);",
+  "sceUmdClearDriveStatus": "void sceUmdClearDriveStatus(s32 state);",
   "sceUmdDisableUMDDetectIntr": "s32 sceUmdDisableUMDDetectIntr(void);",
   "sceUmdEnableUMDDetectIntr": "s32 sceUmdEnableUMDDetectIntr(void);",
   "sceUmdGetAssignedFlag": "s32 sceUmdGetAssignedFlag(void);",
