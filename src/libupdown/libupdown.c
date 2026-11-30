@@ -170,7 +170,22 @@ INCLUDE_ASM("nonmatchings/libupdown", func_00000C0C);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION <= 152
+void func_00001DA4(s32 prev, s32 now, s32 ev, s32 err)
+{
+    if (prev == 4 && now == 0 && ev == 6) {
+        if (err == (s32)0x80410A07)
+            D_0000386C = 0x805F000E;
+        else if (err == (s32)0x80410A06)
+            D_0000386C = 0x805F000F;
+        else
+            return;
+        func_000017D0();
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/libupdown", func_00001DA4);
+#endif
 #endif
 
 #if FW_VERSION >= 282
@@ -194,7 +209,22 @@ void func_00000D1C(void)
 INCLUDE_ASM("nonmatchings/libupdown", func_00000D1C);
 #endif
 
+#if FW_VERSION <= 152
+s32 func_00000D70(const char *url)
+{
+    if (D_000030D0 != NULL) {
+        func_000021D0((s32)D_000030D0);
+        D_000030D0 = NULL;
+    }
+    D_000030D0 = func_0000214C(func_000028A0(url) + 1);
+    if (D_000030D0 == NULL)
+        return 0x805F0001;
+    func_00002B44(D_000030D0, (u8 *)url);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/libupdown", func_00000D70);
+#endif
 
 INCLUDE_ASM("nonmatchings/libupdown", func_00000DF4);
 
@@ -392,8 +422,8 @@ void sceUpdateDownloadSetServerRegion(s32 arg0) {
 }
 #endif
 
-void sceUpdateDownloadSetUrl(void) {
-    func_00000D70();
+void sceUpdateDownloadSetUrl(const char *url) {
+    func_00000D70(url);
 }
 
 s32 sceUpdateDownloadSetVersion(s32 version) {
@@ -415,7 +445,28 @@ s32 sceUpdateDownloadAbort(void) {
 INCLUDE_ASM("nonmatchings/libupdown", sceUpdateDownloadAbort);
 #endif
 
+#if FW_VERSION == 100
+s32 func_00002660(s32 _p0, s32 _p1)
+{
+	UpdMt * mt = (UpdMt *)_p0;
+	u32 seed = (u32)_p1;
+    s32 i;
+    u32 *p;
+
+    mt->state[0] = seed;
+    p = &mt->state[1];
+    for (i = 1; i < 624; i++) {
+        *p = 1812433253 * (p[-1] ^ (p[-1] >> 30)) + i;
+        p++;
+    }
+    mt->idx = 0;
+    for (i = 0; i < 624; i++)
+        func_000026F0(mt);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/libupdown", func_00002660);
+#endif
 
 INCLUDE_ASM("nonmatchings/libupdown", func_000026F0);
 
