@@ -16,6 +16,13 @@ static inline u32 geShiftK1(void) {
     return oldK1;
 }
 
+/* pspK1PtrOk as a bool: user-mode callers get (p >> 31) ^ 1 */
+static inline s32 geK1PtrOk(const void *p) {
+    if (!k1IsUserMode())
+        return 1;
+    return ((u32)p >> 31) ^ 1;
+}
+
 #if FW_VERSION < 201
 s32 _sceGeReset(void) {
     s32 oldIntr = sceKernelCpuSuspendIntr();
@@ -1278,7 +1285,40 @@ s32 sceGeContinue(void) {
 INCLUDE_ASM("nonmatchings/ge", sceGeContinue);
 #endif
 
-#if FW_VERSION < 150 || FW_VERSION >= 282
+#if FW_VERSION < 150
+s32 sceGeSetCallback(SceGeCallbackData *cb) {
+    u32 oldK1 = geShiftK1();
+    s32 oldIntr;
+    s32 i;
+
+    if (!geK1PtrOk(cb) || !geK1PtrOk(cb->signal_func) || !geK1PtrOk(cb->finish_func)) {
+        setK1(oldK1);
+        return 0x80000023;
+    }
+    oldIntr = sceKernelCpuSuspendIntr();
+    for (i = 0; i < 16; i++) {
+        if (((g_cbhook >> i) & 1) == 0) {
+            g_cbhook |= (1 << i);
+            break;
+        }
+    }
+    sceKernelCpuResumeIntr(oldIntr);
+    if (i == 16) {
+        setK1(oldK1);
+        return 0x80000022;
+    }
+    if (cb->signal_func != NULL)
+        sceKernelRegisterSubIntrHandler(25, i * 2, cb->signal_func, cb->signal_arg);
+    if (cb->finish_func != NULL)
+        sceKernelRegisterSubIntrHandler(25, i * 2 + 1, cb->finish_func, cb->finish_arg);
+    sceKernelEnableSubIntr(25, i * 2);
+    sceKernelEnableSubIntr(25, i * 2 + 1);
+    setK1(oldK1);
+    return i;
+}
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/ge", sceGeSetCallback);
 #endif
 
