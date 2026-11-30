@@ -49,7 +49,31 @@ s32 func_000001CC(struct Unk_func_000001CC_0 *arg0, struct Unk_func_000001CC_1 *
 
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00000204);
 
+#if FW_VERSION == 100
+s32 func_000002F8(void *buf, s32 n)
+{
+
+    s32 ret = 0;
+
+    if (((UsbstormgrState *)&D_00004B00)->ms >= 0) {
+        if (((UsbstormgrState *)&D_00004B00)->keyreg >= 0) {
+            ret = sceMgrFreeKeyReg(((UsbstormgrState *)&D_00004B00)->keyreg);
+            if (ret < 0)
+                ret = func_00000000(ret, (s32)buf);
+        }
+        if (n != 0) {
+            ret = sceMgrMSDeauth(((UsbstormgrState *)&D_00004B00)->ms);
+            if (ret < 0)
+                ret = func_00000000(ret, (s32)buf);
+        }
+    }
+    func_00003610();
+    ((UsbstormgrState *)&D_00004B00)->flags &= ~7;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstormgr", func_000002F8);
+#endif
 
 #if FW_VERSION < 340
 INCLUDE_ASM("nonmatchings/usbstormgr", func_000003C8);

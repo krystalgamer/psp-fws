@@ -17,12 +17,19 @@ s32 func_00000000(s32 err, s32 arg);
 typedef struct {
     u8 unk0[0x34];
     s32 ms;     /* 0x34 */
-    u8 unk38[0x14];
+    u32 mode;   /* 0x38 */
+    u8 unk3C[0xC];
+    s32 pool;   /* 0x48 */
     s32 page;   /* 0x4C */
-    u8 unk50[8];
+    u8 unk50[4];
+    s32 keyreg; /* 0x54 */
     u32 flags;  /* 0x58 */
     s32 unk5C;  /* 0x5C */
 } UsbstormgrState;
 s32 sceMgrMSReadSeqPage(s32 ms, s32 page, s32 n);
 s32 func_000005A0(s32 a, u8 *p, s32 c);
+s32 sceMgrFreeKeyReg(s32 reg);
+s32 sceMgrMSDeauth(s32 ms);
+void func_00003610(void);
+s32 sceMgrMSReadPoolPage(s32 ms, s32 pool, s32 n);
 #endif
