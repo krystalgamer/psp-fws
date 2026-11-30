@@ -764,11 +764,31 @@ SceResidentLibrary *func_00001A00(void *ent) {
     }
     return prev;
 }
+
+s32 sceKernelReleaseLibrary(SceResidentLibraryEntryTable *ent) {
+    s32 intr;
+    SceResidentLibrary *prev;
+    s32 ret;
+
+    intr = func_0000665C();
+    prev = func_00001A00(ent);
+    if (prev->next == NULL) {
+        func_00006688(intr);
+        Kprintf("There is no library [%s]\n", ent->libName);
+        Kprintf("loadcore.c:%s:SCE_KERNEL_ERROR_LIBRARY_NOTFOUND\n", "sceKernelReleaseLibrary");
+        return 0x8002013C;
+    }
+    ret = func_00001888(prev->next, prev);
+    func_00006688(intr);
+    return ret;
+}
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/loadcore", sceKernelReleaseLibrary);
-#else
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/loadcore", func_00000DB8);
 #endif
 
@@ -786,7 +806,29 @@ s32 sceKernelRegisterLibrary(s32 arg0) {
 INCLUDE_ASM("nonmatchings/loadcore", func_0000141C);
 #endif
 
-#if FW_VERSION < 150 || FW_VERSION >= 282
+#if FW_VERSION < 150
+s32 sceKernelCanReleaseLibrary(SceResidentLibraryEntryTable *ent) {
+    s32 intr;
+    SceResidentLibrary *lib;
+    SceStubLibrary *stub;
+
+    intr = func_0000665C();
+    lib = func_00001A00(ent)->next;
+    if (lib != NULL) {
+        for (stub = (SceStubLibrary *)lib->unk18; stub != NULL; stub = stub->next) {
+            if ((stub->attribute & 8) == 0) {
+                Kprintf("loadcore.c:%s:in use [%s]\n", "sceKernelCanReleaseLibrary", ent->libName);
+                func_00006688(intr);
+                return 0x8002013E;
+            }
+        }
+    }
+    func_00006688(intr);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/loadcore", sceKernelCanReleaseLibrary);
 #endif
 
