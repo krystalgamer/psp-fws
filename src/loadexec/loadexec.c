@@ -88,7 +88,25 @@ u32 func_00000130(char **pp) {
     return v;
 }
 
+#if FW_VERSION <= 152
+s32 func_00000214(char **path)
+{
+    char *s = *path;
+    s32 found = 0;
+
+    while (*s != '\0') {
+        if (*s++ == ':') {
+            found = 1;
+            break;
+        }
+    }
+    if (found == 1)
+        return func_00000AD0(path);
+    return func_00000C18(path);
+}
+#else
 INCLUDE_ASM("nonmatchings/loadexec", func_00000214);
+#endif
 
 INCLUDE_ASM("nonmatchings/loadexec", func_00000280);
 
@@ -545,7 +563,21 @@ INCLUDE_ASM("nonmatchings/loadexec", sceKernelCheckExitCallback);
 #endif
 
 #if FW_VERSION >= 260
+#if FW_VERSION <= 152
+s32 sceKernelInvokeExitCallback(void)
+{
+    s32 ret = 0x8002014D;
+
+    if (D_00003060 != 0) {
+        ret = sceKernelNotifyCallback(D_00003060, 0);
+        if (ret < 0)
+            Kprintf("loadexec.c:%s:sceKernelNotifyCallback: 0x%08x [0x%08x]\n", "sceKernelInvokeExitCallback", ret, D_00003060);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/loadexec", sceKernelInvokeExitCallback);
+#endif
 #endif
 
 #if FW_VERSION >= 350

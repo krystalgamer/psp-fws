@@ -560,7 +560,23 @@ INCLUDE_ASM("nonmatchings/impose", sceImposeEnd);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 282
+#if FW_VERSION == 100 || FW_VERSION == 102
+s32 sceImposeSuspend(void)
+{
+    if (D_00018648[0x90 / 4] == 0) {
+        D_00018648[0x8C / 4] = 1;
+        func_00000000(8);
+    }
+    if (D_00018648[0x94 / 4] != 0) {
+        sceDisplayEnable();
+        D_00018648[0x94 / 4] = 0;
+    }
+    sceKernelDisableSubIntr(0x1E, 0x14);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/impose", sceImposeSuspend);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150

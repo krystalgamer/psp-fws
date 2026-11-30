@@ -173,7 +173,24 @@ s32 sceKernelApplicationType(void) {
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/init", func_0000013C);
 
+#if FW_VERSION == 100
+s32 func_000001F0(void)
+{
+    s32 id = sceKernelGetChunk(0);
+    s32 *blk;
+
+    if (id > 0) {
+        blk = sceKernelGetBlockHeadAddr(id);
+        if (blk[4] != 0) {
+            Kprintf("init.c:%s:ExitCheck failed 0x%08x\n", "ExitCheck", blk[4]);
+            func_0000013C(blk[4]);
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/init", func_000001F0);
+#endif
 
 INCLUDE_ASM("nonmatchings/init", func_00000260);
 
