@@ -32,6 +32,18 @@ typedef struct {
 #if FW_VERSION == 103
 #endif
 
+static inline u32 pspGetGp(void) {
+    u32 gp;
+    asm volatile("move %0, $gp" : "=r"(gp));
+    return gp;
+}
+static inline u32 pspSetGp(u32 gp) {
+    u32 old;
+    asm volatile("move %0, $gp" : "=r"(old));
+    asm volatile("move $gp, %0" : : "r"(gp));
+    return old;
+}
+
 extern s32 D_00000FD0;
 extern s32 D_00000FD4;
 extern s32 D_00000FD8;
@@ -54,6 +66,7 @@ extern s32 D_00002B40;
 extern s32 D_00002B50;
 extern s32 D_00002B60;
 extern s32 D_00002B70;
+extern s32 D_00002B80;
 extern s32 D_00002B90;
 extern M2C_UNK D_00002BC0;
 #if FW_VERSION == 103

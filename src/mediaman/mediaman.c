@@ -251,7 +251,10 @@ s32 sceUmdAssertLeptonWakeup(void) {
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/mediaman", sceUmdNegateLeptonWakeup);
+s32 sceUmdNegateLeptonWakeup(void) {
+    sceGpioPortClear(0x02000000);
+    return ((u32)sceGpioPortRead() >> 25) & 1;
+}
 
 s32 sceUmdUnRegisterGetUMDInfoCallBack(void) {
     s32 temp_v0;
@@ -382,7 +385,13 @@ INCLUDE_ASM("nonmatchings/mediaman", sceUmdGetUMDPower);
 
 INCLUDE_ASM("nonmatchings/mediaman", func_000015A0);
 
-INCLUDE_ASM("nonmatchings/mediaman", func_000017AC);
+void func_000017AC(void) {
+    sceKernelDeleteSema(D_00002B80);
+    sceKernelDeleteThread(D_00002B70);
+    sceKernelDeleteEventFlag(D_00002B50);
+    sceKernelDeleteEventFlag(D_00002B90);
+    sceKernelDeleteEventFlag(D_00002B60);
+}
 #endif
 
 #if FW_VERSION < 150
@@ -445,7 +454,20 @@ s32 sceUmdGetUserEventFlagId(void) {
     return D_00002B50;
 }
 
-INCLUDE_ASM("nonmatchings/mediaman", sceUmdRegisterPowerOnOffUMDCallBack);
+s32 sceUmdRegisterPowerOnOffUMDCallBack(void *func, void *arg) {
+    s32 intr;
+    u32 gp;
+    void *base;
+
+    intr = sceKernelCpuSuspendIntr();
+    base = &D_00002980;
+    gp = pspGetGp();
+    M2C_VFIELD(base, void *, 0xFC) = func;
+    M2C_VFIELD(base, void *, 0x9C) = arg;
+    M2C_VFIELD(base, u32, 0x8C) = gp;
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -468,19 +490,70 @@ s32 func_00001C24(void) {
 }
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 282)
+#if FW_VERSION == 100
+s32 func_000019AC(void) {
+    u32 oldGp;
+    s32 ret;
+    void *base;
+    void *arg;
+    s32 (*cb)(s32, void *);
+
+    base = &D_00002980;
+    oldGp = pspSetGp(M2C_VFIELD(base, u32, 0x8C));
+    arg = M2C_VFIELD(base, void *, 0x9C);
+    cb = M2C_VFIELD(base, void *, 0xFC);
+    ret = cb(1, arg);
+    pspSetGp(oldGp);
+    if (ret != 0)
+        return ret;
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/mediaman", func_000019AC);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/mediaman", func_00001A04);
+s32 func_00001A04(void) {
+    u32 oldGp;
+    s32 ret;
+    void *base;
+    void *arg;
+    s32 (*cb)(s32, void *);
+
+    base = &D_00002980;
+    oldGp = pspSetGp(M2C_VFIELD(base, u32, 0x8C));
+    arg = M2C_VFIELD(base, void *, 0x9C);
+    cb = M2C_VFIELD(base, void *, 0xFC);
+    ret = cb(0, arg);
+    pspSetGp(oldGp);
+    if (ret != 0)
+        return ret;
+    return 0;
+}
 #endif
 
-#if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/mediaman", sceUmdRegisterGetUMDInfoCallBack);
+#if FW_VERSION < 150
+s32 sceUmdRegisterGetUMDInfoCallBack(void *func, void *arg) {
+    s32 intr;
+    u32 gp;
+    void *base;
+
+    intr = sceKernelCpuSuspendIntr();
+    base = &D_00002980;
+    gp = pspGetGp();
+    M2C_VFIELD(base, void *, 0xF0) = func;
+    M2C_VFIELD(base, void *, 0x98) = arg;
+    M2C_VFIELD(base, u32, 0x88) = gp;
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/mediaman", sceUmdRegisterGetUMDInfoCallBack);
+
 s32 sceUmdUnRegisterGetUMDInfoCallBack(void) {
     s32 temp_v0;
 
@@ -595,11 +668,50 @@ s32 sceUmdGetDetectUMDCallBackId(void) {
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/mediaman", sceUmd_F6AC1DBA);
+s32 sceUmd_F6AC1DBA(void *func, void *arg) {
+    s32 intr;
+    u32 gp;
+    void *base;
 
-INCLUDE_ASM("nonmatchings/mediaman", sceUmdRegisterActivateDVDCallBack);
+    intr = sceKernelCpuSuspendIntr();
+    base = &D_00002980;
+    gp = pspGetGp();
+    M2C_VFIELD(base, void *, 0xF8) = func;
+    M2C_VFIELD(base, void *, 0xA0) = arg;
+    M2C_VFIELD(base, u32, 0x94) = gp;
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/mediaman", sceUmdRegisterGetUMDPowerOnOffCallBack);
+s32 sceUmdRegisterActivateDVDCallBack(void *func, void *arg) {
+    s32 intr;
+    u32 gp;
+    void *base;
+
+    intr = sceKernelCpuSuspendIntr();
+    base = &D_00002980;
+    gp = pspGetGp();
+    M2C_VFIELD(base, void *, 0xF4) = func;
+    M2C_VFIELD(base, void *, 0xA4) = arg;
+    M2C_VFIELD(base, u32, 0x90) = gp;
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
+
+s32 sceUmdRegisterGetUMDPowerOnOffCallBack(void *func, void *arg) {
+    s32 intr;
+    u32 gp;
+    void *base;
+
+    intr = sceKernelCpuSuspendIntr();
+    base = &D_00002980;
+    gp = pspGetGp();
+    M2C_VFIELD(base, void *, 0x140) = func;
+    M2C_VFIELD(base, void *, 0xAC) = arg;
+    M2C_VFIELD(base, u32, 0xA8) = gp;
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
 
 s32 sceUmdUnRegisterGetUMDPowerOnOffCallBack(void) {
     s32 temp_v0;
@@ -921,7 +1033,14 @@ void sceUmdSetSuspendResumeMode(s32 arg0) {
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/mediaman", func_0000221C);
+s32 func_0000221C(void) {
+    s32 ret;
+
+    ret = func_0000235C();
+    if (ret != 0)
+        return ret;
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/mediaman", func_00002248);
 
