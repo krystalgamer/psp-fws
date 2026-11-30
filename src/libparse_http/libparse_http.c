@@ -91,7 +91,30 @@ M2C_UNK *func_00000704(void) {
 }
 #endif
 
+#if FW_VERSION <= 152
+char *func_00000710(char *dest, const char *src)
+{
+	char *s1 = dest;
+	const char *s2 = src;
+	char *w;
+
+	if (dest == NULL || src == NULL)
+		return NULL;
+
+	if (dest + func_00000954(dest) != src + func_00000954(src)) {
+		while (*s1++)
+			;
+		s1--;
+		while ((*s1++ = *s2++) != 0)
+			;
+		w = dest;
+		return w;
+	}
+	return NULL;
+}
+#else
 INCLUDE_ASM("nonmatchings/libparse_http", func_00000710);
+#endif
 
 INCLUDE_ASM("nonmatchings/libparse_http", func_000007B0);
 
