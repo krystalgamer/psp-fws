@@ -759,13 +759,79 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00002614);
 
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000019B8);
+
+int func_00001BE8(const struct SceNetAdhocctlGroupName *group_name)
+{
+	struct adhocctl_ctx *p = &D_000063F4;
+	int ret;
+
+	ret = ERR_BUSY;
+	if (p->busy != 0)
+		goto end;
+	p->busy = 1;
+	__builtin_memset(&p->group_name, 0, sizeof(p->group_name));
+	if (group_name != NULL)
+		strncpy((char *)p->group_name.data, (const char *)group_name->data, sizeof(p->group_name));
+	sceKernelSetEventFlag(p->evf, 1);
+	ret = 0;
+end:
+	return ret;
+}
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00001BE8);
+#endif
 
+#if FW_VERSION < 150
+int func_00001C5C(const struct SceNetAdhocctlGroupName *group_name)
+{
+	struct adhocctl_ctx *p = &D_000063F4;
+	int ret;
+
+	ret = ERR_BUSY;
+	if (p->busy != 0)
+		goto end;
+	p->busy = 1;
+	__builtin_memset(&p->group_name, 0, sizeof(p->group_name));
+	if (group_name != NULL)
+		strncpy((char *)p->group_name.data, (const char *)group_name->data, sizeof(p->group_name));
+	sceKernelSetEventFlag(p->evf, 0x80);
+	ret = 0;
+end:
+	return ret;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00001C5C);
+#endif
 
+#if FW_VERSION < 150
+int func_00001CD0(const struct SceNetAdhocctlScanInfo *info)
+{
+	struct adhocctl_ctx *p = &D_000063F4;
+	int ret;
+
+	ret = ERR_BUSY;
+	if (p->busy != 0)
+		goto end;
+	p->busy = 1;
+	ret = ERR_INVALID_ARG;
+	if (info == NULL)
+		goto end;
+	p->join_info = *info;
+	__builtin_memset(&p->group_name, 0, sizeof(p->group_name));
+	if (&info->group_name != NULL)
+		strncpy((char *)p->group_name.data, (const char *)info->group_name.data, sizeof(p->group_name));
+	sceKernelSetEventFlag(p->evf, 0x100);
+	ret = 0;
+end:
+	return ret;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00001CD0);
 #endif
 
