@@ -1645,9 +1645,19 @@ void func_000202FC(void) {
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001F3A8);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001F3EC);
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001F424);
+#endif
 
+#if FW_VERSION == 100
+float func_0001F424(void *arg0, void *arg1) {
+    return (M2C_FIELD(arg0, float *, 0) * M2C_FIELD(arg1, float *, 0)) + (M2C_FIELD(arg0, float *, 4) * M2C_FIELD(arg1, float *, 4));
+}
+#endif
+
+#if FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001F444);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001FBB0);

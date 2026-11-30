@@ -105,6 +105,9 @@ extern s32 D_00008A00;
 extern s32 D_00008A04;
 extern s32 D_00008A08;
 extern s32 D_00008A0C;
+#if FW_VERSION == 100
+extern s32 D_00008A20;
+#endif
 extern s32 D_00008D60;
 extern s32 D_00008D6C;
 extern s32 D_00008D78;
@@ -222,6 +225,9 @@ void func_00000E94(void);
 void func_00000F4C(void);
 M2C_UNK func_00001024(M2C_UNK, M2C_UNK);
 void func_00001104(void);
+#if FW_VERSION == 100
+void func_0000113C(void);
+#endif
 void func_00001158(void);
 void func_00001174(void);
 void func_00001190(void);
@@ -317,7 +323,13 @@ void func_00005F14(void);
 void func_00005F40(void);
 s32 func_0000602C(void);
 s32 func_00006034(void);
+#if FW_VERSION == 100
+void func_000060E0(s32 arg0);
+#endif
 s32 func_00006164(void);
+#if FW_VERSION == 100
+void func_000062D8_h(s32 arg0);
+#endif
 void func_000062E4(void);
 s32 func_000062FC(void);
 s32 func_00006300_v250(void);
@@ -372,6 +384,9 @@ M2C_UNK sce_paf_private_memcpy(...);
 M2C_UNK sce_paf_private_memset(...);
 M2C_UNK sce_paf_private_printf(const char *, s32);
 M2C_UNK sce_paf_private_qsort(...);
+#if FW_VERSION == 100
+M2C_UNK sce_paf_private_sinf();
+#endif
 M2C_UNK sce_paf_private_sqrtf(...);
 M2C_UNK sce_paf_private_strcmp(...);
 M2C_UNK sce_paf_private_strcpy(...);

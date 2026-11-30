@@ -442,8 +442,14 @@ INCLUDE_ASM("nonmatchings/dialogmain", func_00000E98);
 
 INCLUDE_ASM("nonmatchings/dialogmain", func_00001024);
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/dialogmain", func_0000113C);
+#endif
+
+#if FW_VERSION == 100
+void func_0000113C(void) {
+    sce_paf_private_sinf();
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -913,17 +919,15 @@ INCLUDE_RODATA("nonmatchings/dialogmain", D_00008D84);
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00008D98);
 
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00008DAC);
+
+INCLUDE_RODATA("nonmatchings/dialogmain", D_00008DBC);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_RODATA("nonmatchings/dialogmain", D_00008DBC);
-
 INCLUDE_RODATA("nonmatchings/dialogmain", D_000076E8);
 #endif
 
 #if FW_VERSION >= 282
-INCLUDE_RODATA("nonmatchings/dialogmain", D_00008DBC);
-
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00008DC8);
 #endif
 
@@ -1883,15 +1887,7 @@ void func_00005A40(s32 *arg0, s32 *arg1) {
 INCLUDE_ASM("nonmatchings/dialogmain", func_00005A60);
 
 INCLUDE_ASM("nonmatchings/dialogmain", func_00005AD8);
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/dialogmain", func_00005B74);
-
-INCLUDE_ASM("nonmatchings/dialogmain", func_00005B94);
-#endif
-
-#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/dialogmain", func_00005B74);
 
 INCLUDE_ASM("nonmatchings/dialogmain", func_00005B94);

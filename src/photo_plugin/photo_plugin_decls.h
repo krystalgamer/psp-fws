@@ -1139,6 +1139,9 @@ M2C_UNK _ZN3paf8PhXmList8ScrollUpEfPNS_7PhEventE(f32, s32, M2C_UNK);
 M2C_UNK _ZN3vsh10OptionMenu8SetAlphaEf(f32);
 void _ZN6Class_D0Ev(M2C_UNK **arg0);
 void _ZN6Class_D1Ev(M2C_UNK **arg0);
+#if FW_VERSION == 100
+M2C_UNK _ZdaPv(s32);
+#endif
 s32 _ZdlPv(s32);
 s32 _Znwj(M2C_UNK);
 M2C_UNK func_00000000(...);
@@ -1443,7 +1446,13 @@ M2C_UNK func_00017050(M2C_UNK, M2C_UNK);
 void func_00017138(void);
 void func_00017158(void);
 void func_00017360(struct Unk_func_00017360_0 *arg0);
+#if FW_VERSION == 100
+void func_00017660(void *arg0);
+#endif
 M2C_UNK func_00017678(...);
+#if FW_VERSION == 100
+s32 func_000176C0(void *arg0);
+#endif
 void func_00017A3C(void);
 void func_00017AA0(struct Unk_func_00017AA0_0 *arg0);
 void func_00017AD4(struct Unk_func_00017AD4_0 *arg0, s32 arg1);
@@ -1460,9 +1469,18 @@ void func_00018AE0(void *arg0);
 s32 func_00018B64(s32);
 void func_00018C2C(void *arg0);
 s32 func_00018CFC(void *arg0, void *arg1);
+#if FW_VERSION == 100
+void func_00018E38(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+#endif
 void func_000191D0(void);
 s32 func_000191E0(s32);
 M2C_UNK func_00019258(void *);
+#if FW_VERSION == 100
+s32 func_000193F8(s32);
+#endif
+#if FW_VERSION == 100
+void func_00019544(s32 arg0, s32 arg1);
+#endif
 void func_0001A110(void *arg0);
 void func_0001A174(void *arg0);
 void func_0001A1D8(void *arg0);
@@ -1535,6 +1553,9 @@ void func_0001E7D4(M2C_UNK **arg0);
 s32 func_0001E80C(void);
 s32 func_0001E814(void *arg0);
 void func_0001EEBC(s32 arg0);
+#if FW_VERSION == 100
+float func_0001F424(void *arg0, void *arg1);
+#endif
 s32 func_0001F760(s32, s32);
 void func_0001F7F4(void);
 void func_0001F814(void);
@@ -1667,6 +1688,9 @@ void func_0002BD60(M2C_UNK **arg0);
 void func_0002BD88(M2C_UNK **arg0);
 void func_0002C44C(s32 arg0, M2C_UNK arg1);
 void func_0002C470(s32 arg0, s32 arg1);
+#if FW_VERSION == 100
+void func_0002CA60(void *arg0);
+#endif
 u16 func_0002CA9C(struct Unk_func_0002CA9C_0 *arg0);
 s32 func_0002CAA8(struct Unk_func_0002CAA8_0 *arg0);
 s32 func_0002CAB4(struct Unk_func_0002CAB4_0 *arg0);

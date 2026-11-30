@@ -141,6 +141,9 @@ struct PhHandler {
 
 extern M2C_UNK D_00005224;
 extern M2C_UNK D_000059F8;
+#if FW_VERSION == 100
+extern s32 D_00005AD0;
+#endif
 extern M2C_UNK D_00005BB0;
 extern M2C_UNK D_00006114;
 extern s32 D_000061F4;
@@ -202,6 +205,9 @@ M2C_UNK InputDevice_PspPad_Lock(...);
 M2C_UNK InputDevice_PspPad_Unlock(...);
 M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *);
 M2C_UNK _ZN3paf8PhWidget8HideFadeEfbi(f32, M2C_UNK, M2C_UNK, M2C_UNK);
+#if FW_VERSION == 100
+M2C_UNK _ZdlPv(s32);
+#endif
 M2C_UNK func_00000000(...);
 void func_0000015C(s32 arg0);
 s32 func_00000180(void);
@@ -285,6 +291,9 @@ s32 func_000036EC(s32);
 s32 func_00003838(void);
 M2C_UNK func_000038C8(...);
 void func_00003C04(void);
+#if FW_VERSION == 100
+s32 func_00003C64(void);
+#endif
 void func_00003F14(void *arg0);
 s32 func_00003F30(void *arg0);
 s32 func_00004010(void);
