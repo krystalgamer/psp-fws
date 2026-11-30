@@ -4336,7 +4336,7 @@ s32 func_00012674(s32 arg0) {
     s32 temp_v0;
     s32 var_v0;
 
-    temp_v0 = _Znwj(0x9E8);
+    temp_v0 = ((M2C_UNK) operator new((unsigned int) (0x9E8)));
     func_0000FBDC(temp_v0, arg0);
     D_00049F24 = temp_v0;
     func_00024A8C(temp_v0, (s32) "ModeControl", 0x8000);

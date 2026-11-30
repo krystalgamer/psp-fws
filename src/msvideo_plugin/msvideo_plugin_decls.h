@@ -2788,12 +2788,6 @@ M2C_UNK _ZN3paf8PhWidgetD2Ev(M2C_UNK **);
 M2C_UNK _ZN3paf9PhHandler11KillTimerCBEi(void **, M2C_UNK);
 s32 _ZN3vsh15GetString_EnterE6Locale(M2C_UNK);
 M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);
-#if FW_VERSION == 100
-M2C_UNK _ZdlPv(void *);
-#endif
-#if FW_VERSION == 100
-s32 _Znwj(M2C_UNK);
-#endif
 M2C_UNK func_00000000(...);
 void func_000001DC(u32 arg0);
 void func_00000234(void);

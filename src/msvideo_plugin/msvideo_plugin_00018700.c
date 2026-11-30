@@ -1945,7 +1945,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_000244A4);
 void func_000244A4(void *arg0) {
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000643D8;
     func_000252D4(M2C_FIELD(arg0, s32 *, 4));
-    _ZdlPv(arg0);
+    operator delete((void *) (arg0));
 }
 #endif
 

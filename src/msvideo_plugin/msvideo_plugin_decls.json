@@ -96,8 +96,6 @@
   "_ZN3paf9PhHandler11KillTimerCBEi": "M2C_UNK _ZN3paf9PhHandler11KillTimerCBEi(void **, M2C_UNK);",
   "_ZN3vsh15GetString_EnterE6Locale": "s32 _ZN3vsh15GetString_EnterE6Locale(M2C_UNK);",
   "_ZN3vsh31SetButtonNavigationString_EnterEPKw": "M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);",
-  "_ZdlPv": "#if FW_VERSION == 100\nM2C_UNK _ZdlPv(void *);\n#endif",
-  "_Znwj": "#if FW_VERSION == 100\ns32 _Znwj(M2C_UNK);\n#endif",
   "func_00000000": "M2C_UNK func_00000000();",
   "func_000001DC": "void func_000001DC(u32 arg0);",
   "func_00000234": "void func_00000234(void);",
