@@ -445,7 +445,6 @@ func_0005922C (DFtype arg_a)
 }
 # 6 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/dp-bit/func_0005922C.c" 2
 #else
-#if FW_VERSION < 152
 /* upstream: libgcc dp-bit.c (_df_to_sf.o), tree: 1.6.1 */
 # 1 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/dp-bit/func_0005922C.c"
 # 1 "<built-in>"
@@ -884,9 +883,4 @@ func_0005922C (DFtype arg_a)
   return func_00059374 (in.class, in.sign, in.normal_exp, sffrac);
 }
 # 6 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/dp-bit/func_0005922C.c" 2
-#else
-#if FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/music_plugin___truncdfsf2", func_0005922C);
-#endif
-#endif
 #endif

@@ -6,7 +6,7 @@
 /* cflags: -O2 */
 #include "common.h"
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 /* upstream: libgcc fp-bit.c (_make_sf.o), tree: 1.6.1 */
 # 1 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/fp-bit/func_00059374.c"
 # 1 "<built-in>"
@@ -415,6 +415,7 @@ flip_sign ( fp_number_type * x)
 extern FLO_type func_0005975C ( fp_number_type * );
 # 1443 "/home/billy/psp-fws/tmp/toolchains/cg-head/tmp/gccbuild/1.6.1-head/gcc-bin/gcc/fp-bit.c"
 SFtype
+
 func_00059374(fp_class_type class,
              unsigned int sign,
              int exp,
@@ -428,9 +429,10 @@ func_00059374(fp_class_type class,
   in.fraction.ll = frac;
   return func_0005975C (&in);
 }
+
 # 6 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/fp-bit/func_00059374.c" 2
-#else
-#if FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/music_plugin___make_fp", func_00059374);
 #endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
+INCLUDE_ASM("nonmatchings/music_plugin___make_fp", func_00059374);
 #endif

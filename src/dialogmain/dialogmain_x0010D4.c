@@ -98,7 +98,9 @@ s32 module_reboot_before(void) {
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000018F0);
 
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00001A08);
+void func_00001A08(void) {
+    _ZN3paf4View9PageCloseEPKc(D_0000A288, &D_000088C4);
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150

@@ -211,3 +211,6 @@ _ZN16Class_00024D50_2D0Ev = 0x00006C14; // type:func
 _ZN16Class_00024D50_2C2Ev = 0x00006AC4; // type:func
 _ZN16Class_00024D50_2C1Ev = 0x00006AEC; // type:func
 _ZN14Class_0001F6D0C1Ei = 0x00009448; // type:func
+_ZN14Class_000252A0D2Ev = 0x00013B68; // type:func
+_ZN14Class_000252A0D1Ev = 0x00013BA4; // type:func
+_ZN14Class_000252A0D0Ev = 0x00013BE0; // type:func

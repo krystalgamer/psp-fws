@@ -4385,7 +4385,9 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000C354);
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000C49C);
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000C970);
+void func_0000C970(void) {
+    func_0000C49C(D_0001F5CC);
+}
 
 #if FW_VERSION < 250
 INCLUDE_RODATA("nonmatchings/sysconf_plugin", D_0001BE84);

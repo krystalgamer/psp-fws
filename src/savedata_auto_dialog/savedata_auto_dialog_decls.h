@@ -16,6 +16,7 @@ namespace paf {
 class PhHandler {
 public:
     int KillTimerCB(int);
+    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
 };
 }
 namespace vsh {
@@ -39,6 +40,22 @@ namespace vsh {
     RetByValue SetButtonNavigationString_Option(wchar_t const*);
 }
 }
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_0001F5F8_2 is data (vptr = label - 8 + 8) */
+class Class_0001F5F8_2 {
+public:
+    virtual ~Class_0001F5F8_2();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_0001F988_2 is data (vptr = label - 8 + 8) */
+class Class_0001F988_2 {
+public:
+    virtual ~Class_0001F988_2();
+};
 #endif
 
 #ifdef __cplusplus
@@ -104,7 +121,15 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* dtor still asm/m2c (not trivial) */
+/* vtable _ZTV14Class_0001FFD8 is data (vptr = label - 8 + 8) */
+class Class_0001FFD8 {
+public:
+    virtual ~Class_0001FFD8();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00020010 is data (vptr = label - 8 + 8) */
 class Class_00020010 {
 public:
     virtual ~Class_00020010();
@@ -274,13 +299,16 @@ typedef float f32;
 
 #ifndef __cplusplus
 typedef struct Class_0001F5F8 Class_0001F5F8;
+typedef struct Class_0001F5F8_2 Class_0001F5F8_2;
 typedef struct Class_0001F790 Class_0001F790;
 typedef struct Class_0001F988 Class_0001F988;
+typedef struct Class_0001F988_2 Class_0001F988_2;
 typedef struct Class_0001FE08 Class_0001FE08;
 typedef struct Class_0001FE30 Class_0001FE30;
 typedef struct Class_0001FE90 Class_0001FE90;
 typedef struct Class_0001FEA0 Class_0001FEA0;
 typedef struct Class_0001FFC8 Class_0001FFC8;
+typedef struct Class_0001FFD8 Class_0001FFD8;
 typedef struct Class_00020010 Class_00020010;
 typedef struct Class_000201C8 Class_000201C8;
 typedef struct Class_000201C8_2 Class_000201C8_2;
@@ -289,10 +317,16 @@ typedef struct PhHandler PhHandler;
 struct Class_0001F5F8 {
     void *vptr;
 };
+struct Class_0001F5F8_2 {
+    void *vptr;
+};
 struct Class_0001F790 {
     void *vptr;
 };
 struct Class_0001F988 {
+    void *vptr;
+};
+struct Class_0001F988_2 {
     void *vptr;
 };
 struct Class_0001FE08 {
@@ -308,6 +342,9 @@ struct Class_0001FEA0 {
     void *vptr;
 };
 struct Class_0001FFC8 {
+    void *vptr;
+};
+struct Class_0001FFD8 {
     void *vptr;
 };
 struct Class_00020010 {
@@ -351,6 +388,7 @@ extern s32 D_0001C288;
 extern s32 D_0001C670;
 extern s32 D_0001C6A4;
 extern M2C_UNK D_0001F5F8;
+extern M2C_UNK D_0001F618;
 extern s32 D_0001F790;
 extern s32 D_0001F988;
 extern M2C_UNK D_0001F9E0;
@@ -374,6 +412,7 @@ extern s32 D_0001FFC8;
 extern M2C_UNK D_0001FFD8;
 extern s32 D_00020010;
 extern M2C_UNK D_000200B8;
+extern M2C_UNK D_000200D0;
 extern s32 D_000201C8;
 extern M2C_UNK D_000202BC;
 extern M2C_UNK D_00020530;
@@ -503,20 +542,23 @@ s32 _ZN14Class_0001FFC8C2Ei(s32 arg0, s32 arg1);
 void _ZN14Class_0001FFC8D0Ev(s32 **arg0);
 void _ZN14Class_0001FFC8D1Ev(M2C_UNK **arg0);
 s32 _ZN14Class_0001FFC8D2Ev(void);
+void _ZN14Class_0001FFD8D0Ev(M2C_UNK **arg0);
+void _ZN14Class_0001FFD8D1Ev(M2C_UNK **arg0);
+void _ZN14Class_0001FFD8D2Ev(M2C_UNK **arg0);
 void _ZN14Class_00020010D0Ev(s32 **arg0);
 void _ZN14Class_00020010D1Ev(M2C_UNK **arg0);
 s32 _ZN14Class_00020010D2Ev(s32 arg0);
 void _ZN14Class_000201C8D0Ev(s32 **arg0);
 void _ZN14Class_000201C8D1Ev(M2C_UNK **arg0);
 void _ZN14Class_000201C8D2Ev(M2C_UNK **arg0);
+void _ZN16Class_0001F5F8_2D0Ev(M2C_UNK **arg0);
+void _ZN16Class_0001F5F8_2D1Ev(M2C_UNK **arg0);
+void _ZN16Class_0001F988_2D0Ev(s32 **arg0);
+void _ZN16Class_0001F988_2D1Ev(M2C_UNK **arg0);
 void _ZN16Class_000201C8_2D0Ev(s32 **arg0);
 void _ZN16Class_000201C8_2D1Ev(s32 **arg0);
 void _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_(s32 *arg0, s32 arg1);
-#if FW_VERSION == 100
-s32 _ZN3paf6Module12SetInterfaceEiPv(s32, s32, s32);
-#endif
 s32 _ZN3paf8PhWidget11SetIntervalEifPFvPS0_PNS_7PhTimerEiPvES4_(f32, s32, M2C_UNK, M2C_UNK *, s32);
-M2C_UNK _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(M2C_UNK, s32, M2C_UNK *, void *);
 M2C_UNK _ZNK3paf4View10GetTextureEPKc(s32 *, s32, M2C_UNK *);
 s32 _ZNK3paf4View8PageRootEPKc(s32, s32 *);
 M2C_UNK _ZdaPv(s32);
@@ -574,6 +616,8 @@ void func_00000A64(void);
 s32 func_00000AD8(void);
 u32 func_00000CE4(s32 arg0, void *arg1, u32 arg2);
 s32 func_00001414(s32 arg0);
+void func_0000143C(void *arg0);
+void func_00001470(void *arg0);
 s32 func_000017C8(void);
 s32 func_00001870(void *arg0);
 void func_0000187C(s32 arg0);
@@ -865,6 +909,8 @@ M2C_UNK func_0000FEAC(s32);
 void func_0000FF94(void **arg0);
 void func_0000FFEC(void *arg0);
 void ***func_00010048(void ***arg0, void *arg1, void **arg2);
+void func_000100B0(void *arg0);
+void func_000100EC(void *arg0);
 void func_00010128(M2C_UNK **arg0);
 void func_00010150(M2C_UNK **arg0);
 void func_00010178(s32 **arg0);
@@ -889,8 +935,10 @@ void func_00010594(void *arg0, s32 arg1);
 void func_000105B8(void *arg0, s32 arg1);
 void func_000105D4(void *arg0, s32 arg1);
 void func_000105F0(void *arg0, s32 *arg1);
+void func_0001060C(...);
 void func_00010930(void *arg0, M2C_UNK arg1);
 s32 func_00010BE4(s32 arg0);
+void func_00010BEC(...);
 void func_00010D60(void *arg0);
 void func_00010D80(void *arg0);
 s32 func_00010DB8(s32, s32);

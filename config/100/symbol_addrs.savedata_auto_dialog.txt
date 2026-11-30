@@ -238,3 +238,7 @@ func_00013F48 = 0x0001E3B0; // type:func rom:0x1E430
 _ZN16Class_000201C8_2D1Ev = 0x0001142C; // type:func
 _ZN16Class_000201C8_2D0Ev = 0x00011454; // type:func
 _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_ = 0x00003B2C; // type:func
+_ZN16Class_0001F5F8_2D1Ev = 0x000005F4; // type:func
+_ZN16Class_0001F5F8_2D0Ev = 0x0000061C; // type:func
+_ZN16Class_0001F988_2D1Ev = 0x00003CA8; // type:func
+_ZN16Class_0001F988_2D0Ev = 0x00003CD0; // type:func

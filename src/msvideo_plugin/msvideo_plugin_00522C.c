@@ -121,7 +121,13 @@ void func_000052C8(void *arg0) {
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00004858);
+void func_00004858(void *arg0) {
+    if (M2C_FIELD(arg0, u8 *, 0x480) == 0) {
+        InputDevice_PspPad_Lock();
+        InputDevice_PspHprm_Lock();
+        M2C_FIELD(arg0, u8 *, 0x480) = 1U;
+    }
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 300
@@ -280,7 +286,13 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00005E30);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00005F88);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000604C);
+void func_0000604C(void) {
+    if (D_00065FB0 == 0) {
+
+    } else {
+        func_00005E30(D_00065FB0);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00006080);
 #endif
@@ -338,7 +350,13 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00006628);
 #endif
 
 #if FW_VERSION < 280
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00006848);
+void func_00006848(void) {
+    if (D_00065FB0 == 0) {
+
+    } else {
+        func_00005E30(D_00065FB0);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000687C);
 
@@ -4318,7 +4336,7 @@ s32 func_00012674(s32 arg0) {
     s32 temp_v0;
     s32 var_v0;
 
-    temp_v0 = _Znwj(0x9E8);
+    temp_v0 = ((M2C_UNK) operator new((unsigned int) (0x9E8)));
     func_0000FBDC(temp_v0, arg0);
     D_00049F24 = temp_v0;
     func_00024A8C(temp_v0, (s32) "ModeControl", 0x8000);

@@ -28,6 +28,7 @@ namespace paf {
 class PhHandler {
 public:
     int KillTimerCB(int);
+    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
 };
 }
 extern "C++" {
@@ -259,6 +260,14 @@ public:
     s8 unk18;
     Class_0001F6D0(s32 arg1);
     virtual ~Class_0001F6D0();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000252A0 is data (vptr = label - 8 + 8) */
+class Class_000252A0 {
+public:
+    virtual ~Class_000252A0();
 };
 #endif
 
@@ -950,6 +959,7 @@ typedef struct Class_000250F0 Class_000250F0;
 typedef struct Class_00025148 Class_00025148;
 typedef struct Class_00025160 Class_00025160;
 typedef struct Class_00025288 Class_00025288;
+typedef struct Class_000252A0 Class_000252A0;
 typedef struct Class_000252B8 Class_000252B8;
 typedef struct Class_00027328 Class_00027328;
 typedef struct Class_00027328_2 Class_00027328_2;
@@ -1051,6 +1061,9 @@ struct Class_00025288 {
     void *vptr;
     s32 unk4;
 };
+struct Class_000252A0 {
+    void *vptr;
+};
 struct Class_000252B8 {
     void *vptr;
 };
@@ -1088,6 +1101,7 @@ extern const char D_0001FAE4[];
 extern const char D_0001FAF8[];
 extern const char D_0001FB0C[];
 extern M2C_UNK D_0001FC80;
+extern M2C_UNK D_0001FC98;
 extern M2C_UNK D_0001FDAC;
 extern M2C_UNK D_000202C8;
 extern s32 D_000205AC;
@@ -1099,6 +1113,7 @@ extern s32 D_00021ABC;
 extern s8 D_000225C4;
 extern s32 D_000225C8;
 extern func_ptr D_00024264[];
+extern M2C_UNK D_000243B0;
 extern M2C_UNK D_00024494;
 extern s32 D_0002458C;
 extern M2C_UNK D_000245CC;
@@ -1219,6 +1234,9 @@ s32 _ZN14Class_00025288C2Ei(s32 arg0, s32 arg1);
 void _ZN14Class_00025288D0Ev(M2C_UNK **arg0);
 void _ZN14Class_00025288D1Ev(M2C_UNK **arg0);
 s32 _ZN14Class_00025288D2Ev(void);
+void _ZN14Class_000252A0D0Ev(M2C_UNK **arg0);
+void _ZN14Class_000252A0D1Ev(M2C_UNK **arg0);
+void _ZN14Class_000252A0D2Ev(M2C_UNK **arg0);
 void _ZN14Class_000252B8D0Ev(M2C_UNK **arg0);
 void _ZN14Class_000252B8D1Ev(M2C_UNK **arg0);
 s32 _ZN14Class_000252B8D2Ev(s32 arg0);
@@ -1245,11 +1263,9 @@ void _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_(void *self, void *p);
 M2C_UNK _ZN3paf8PhWidget10SetTimeoutEifPFvPS0_PNS_7PhTimerEiPvES4_(f32, M2C_UNK, M2C_UNK, M2C_UNK *, s32);
 s32 _ZN3paf8PhWidget11SetIntervalEifPFvPS0_PNS_7PhTimerEiPvES4_(f32, s32, M2C_UNK, M2C_UNK *, s32);
 M2C_UNK _ZN3paf9PhHandler11KillTimerCBEi(M2C_UNK, M2C_UNK);
-M2C_UNK _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(M2C_UNK, s32, M2C_UNK *, void *);
 void _ZNK3paf4View10GetTextureEPKc(void *ret, void *self, const char *name);
 s32 _ZNK3paf4View8PageRootEPKc(s32, s32 *);
 M2C_UNK _ZdaPv(s32);
-M2C_UNK _ZdlPv(M2C_UNK **);
 M2C_UNK func_00000000(...);
 void func_00000190(void);
 void func_000001B4(void);
@@ -1259,6 +1275,8 @@ void func_000003B8(s32 arg0);
 void func_000003D8(void);
 void func_00000440(s32 arg0);
 s32 func_00000464(s32);
+void func_00000494(void *arg0);
+void func_000004D8(void *arg0);
 s32 func_000008A4(void *arg0);
 s32 func_000008C0(void *arg0);
 s32 func_00000A78(struct Unk_func_00000A78_0 *arg0);
@@ -1476,8 +1494,8 @@ s32 func_00009910(void);
 s32 func_0000998C(s32 arg0);
 s32 func_000099E8(s32 arg0);
 s32 func_00009AEC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_00009C84(M2C_UNK **arg0);
 void func_00009B04(s32 **arg0);
+void func_00009C84(M2C_UNK **arg0);
 void func_00009C94(M2C_UNK **arg0);
 void func_00009E50(M2C_UNK **arg0);
 void func_00009EA4(M2C_UNK **arg0);
@@ -1491,8 +1509,8 @@ s32 func_0000A290(s32 arg0);
 void func_0000A2E0(void *arg0);
 s32 func_0000A378(void *arg0, u32 arg1);
 void func_0000A428(void *arg0);
-void func_0000A8E8(void *arg0);
 void func_0000A610(s32 **arg0);
+void func_0000A8E8(void *arg0);
 void func_0000A930(void);
 void func_0000A938(void);
 s32 func_0000A940(s32, s32, s32);
@@ -1593,6 +1611,8 @@ u32 func_0000F9CC(void *arg0, u32 arg1);
 M2C_UNK func_0000FAF4(...);
 void func_0000FBB4(void **arg0);
 void ***func_0000FC68(void ***arg0, void *arg1, void **arg2);
+void func_0000FCD0(void *arg0);
+void func_0000FD0C(void *arg0);
 void func_0000FD48(M2C_UNK **arg0);
 void func_0000FD70(M2C_UNK **arg0);
 s32 func_0000FE18(void *arg0);
@@ -1618,6 +1638,7 @@ void func_000101B4(void *arg0, s32 arg1);
 void func_000101D8(void *arg0, s32 arg1);
 void func_000101F4(void *arg0, s32 arg1);
 void func_00010210(void *arg0, s32 *arg1);
+void func_0001022C(...);
 void func_000102E0(void);
 s32 func_00010444(s32 arg0);
 s32 func_00010828(...);
@@ -1737,6 +1758,7 @@ M2C_UNK func_000156E0(...);
 s32 func_00015770(s32);
 void func_000157FC(s32 arg0);
 M2C_UNK func_00015834(s32);
+void func_000159B0(...);
 void func_00015A68(struct Unk_func_00015A68_0 *arg0);
 M2C_UNK func_00015AAC(...);
 void func_00015B24(void *arg0);
