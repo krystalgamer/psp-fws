@@ -99,7 +99,18 @@ s32 memcmp(const void *a, const void *b, s32 n) {
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/reboot_002D0C", func_00001F84);
 #else
-INCLUDE_ASM("nonmatchings/reboot_002D0C", func_00002F5C);
+s32 func_00002F5C(const char *s1, const char *s2) {
+    if (s1 == NULL || s2 == NULL) {
+        if (s1 == s2)
+            return 0;
+        return (s1 == NULL) ? -1 : 1;
+    }
+    while (*s1 == *s2++) {
+        if (*s1++ == 0)
+            return 0;
+    }
+    return *s1 - *(s2 - 1);
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/reboot_002D0C", func_00002FDC);
@@ -133,12 +144,52 @@ char *strchr(const char *s, s32 c) {
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/reboot_002D0C", func_00002144);
 #else
-INCLUDE_ASM("nonmatchings/reboot_002D0C", func_0000311C);
+s32 func_0000311C(const char *s1, const char *s2, s32 n) {
+    if (s1 == NULL || s2 == NULL) {
+        if (s1 == s2)
+            return 0;
+        return (s1 == NULL) ? -1 : 1;
+    }
+    n--;
+    while (n >= 0 && *s1 == *s2++) {
+        if (*s1++ == 0)
+            return 0;
+        n--;
+    }
+    return (n < 0) ? 0 : *s1 - *(s2 - 1);
+}
 #endif
 
-INCLUDE_ASM("nonmatchings/reboot_002D0C", strncpy);
+char *strncpy(char *dst, const char *src, s32 n) {
+    char *d = dst;
+    s32 i;
 
-INCLUDE_ASM("nonmatchings/reboot_002D0C", strrchr);
+    if (dst == NULL || src == NULL)
+        return NULL;
+    for (i = 0; i < n; i++) {
+        if ((*d++ = *src++) == '\0') {
+            for (i++; i < n; i++)
+                *d++ = '\0';
+            return dst;
+        }
+    }
+    return dst;
+}
+
+char *strrchr(const char *s, char c) {
+    const char *p = s;
+
+    if (s == NULL)
+        return NULL;
+    while (*p++ != '\0')
+        ;
+    p--;
+    do {
+        if (*p == c)
+            return (char *)p;
+    } while (s < p--);
+    return NULL;
+}
 
 INCLUDE_ASM("nonmatchings/reboot_002D0C", prnt);
 
@@ -452,7 +503,23 @@ INCLUDE_ASM("nonmatchings/reboot_002D0C", func_00004DA0);
 
 INCLUDE_ASM("nonmatchings/reboot_002D0C", func_00004FDC);
 
-INCLUDE_ASM("nonmatchings/reboot_002D0C", func_00005210);
+void func_00005210(u32 *src, u32 *dst, u32 size) {
+    u32 *end;
+    u32 *p;
+
+    if (dst == src)
+        return;
+    if (dst < src) {
+        end = src + (size >> 2);
+        while (src < end)
+            *dst++ = *src++;
+    } else {
+        p = src + (size >> 2);
+        dst += size >> 2;
+        while (src < p)
+            *--dst = *--p;
+    }
+}
 
 void func_00005290(u32 *p, s32 n) {
     while (n > 0) {
