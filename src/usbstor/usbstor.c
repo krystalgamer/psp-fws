@@ -329,7 +329,7 @@ INCLUDE_ASM("nonmatchings/usbstor", func_00001908);
 INCLUDE_ASM("nonmatchings/usbstor", func_00001A0C);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 void func_00001B0C(void)
 {
     s32 i;
@@ -344,11 +344,11 @@ void func_00001B0C(void)
 }
 #else
 INCLUDE_ASM("nonmatchings/usbstor", func_00001B0C);
+
+INCLUDE_ASM("nonmatchings/usbstor", func_00001BB0);
 #endif
 
-#if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/usbstor", func_00001BB0);
-#else
+#if FW_VERSION < 201
 void func_00001BB0(void) {
     M2C_FIELD(&D_000029F0, s32 *, 0) = (s32) (M2C_FIELD(&D_000029F0, s32 *, 0) | 4);
     sceKernelSetEventFlag(M2C_FIELD(&D_000029F0, s32 *, 0x60), 4U);
@@ -364,13 +364,81 @@ void func_00001BE4(void) {
 }
 #endif
 
+#if FW_VERSION < 201
+void func_00001BEC(void *req)
+{
+    s32 rc = M2C_FIELD(req, s32 *, 0x18);
+
+    if (rc < 0) {
+        if (rc == -3) {
+            UsbstorCtx *c = (UsbstorCtx *)&D_000029F0;
+            sceKernelSetEventFlag(c->evf, 0x800);
+            sceKernelClearEventFlag(c->evf, ~0x800);
+        }
+    } else {
+        sceKernelSetEventFlag(D_00002CAC, 0x20);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstor", func_00001BEC);
+#endif
 
+#if FW_VERSION < 201
+void func_00001C50(void *req)
+{
+    s32 rc = M2C_FIELD(req, s32 *, 0x18);
+
+    if (rc < 0) {
+        if (rc == -3) {
+            UsbstorCtx *c = (UsbstorCtx *)&D_000029F0;
+            sceKernelSetEventFlag(c->evf, 0x400);
+            sceKernelClearEventFlag(c->evf, ~0x400);
+        }
+    } else {
+        sceKernelSetEventFlag(D_00002CAC, 0x10);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstor", func_00001C50);
+#endif
 
+#if FW_VERSION < 201
+void func_00001CB4(void *req)
+{
+    s32 rc = M2C_FIELD(req, s32 *, 0x18);
+
+    if (rc < 0) {
+        if (rc == -3) {
+            UsbstorCtx *c = (UsbstorCtx *)&D_000029F0;
+            sceKernelSetEventFlag(c->evf, 0x800);
+            sceKernelClearEventFlag(c->evf, ~0x800);
+        }
+    } else {
+        sceKernelSetEventFlag(D_00002CAC, 0x200);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstor", func_00001CB4);
+#endif
 
+#if FW_VERSION < 201
+void func_00001D18(void *req)
+{
+    s32 rc = M2C_FIELD(req, s32 *, 0x18);
+
+    if (rc < 0) {
+        if (rc == -3) {
+            UsbstorCtx *c = (UsbstorCtx *)&D_000029F0;
+            sceKernelSetEventFlag(c->evf, 0x400);
+            sceKernelClearEventFlag(c->evf, ~0x400);
+        }
+    } else {
+        sceKernelSetEventFlag(D_00002CAC, 0x100);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstor", func_00001D18);
+#endif
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/usbstor", func_00001BD8);
@@ -394,4 +462,22 @@ INCLUDE_ASM("nonmatchings/usbstor", func_00001D7C);
 INCLUDE_ASM("nonmatchings/usbstor", func_00001FDC);
 #endif
 
-INCLUDE_ASM("nonmatchings/usbstor", func_00002208);
+s32 func_00002208(s32 dir)
+{
+    u32 timeout = 1000000;
+    void *endp;
+    u32 bits;
+
+    endp = D_00002BCC;
+    bits = 0x400;
+    if (dir != 1) {
+        endp = D_00002BD8;
+        bits = 0x800;
+    }
+    if (sceUsbbdReqCancelAll(endp) == (s32)0x80243006) {
+        if (sceKernelWaitEventFlag(D_00002CAC, bits, 0x20, NULL, &timeout) < 0)
+            return 0x80243108;
+    }
+    sceUsbbdClearFIFO(endp);
+    return 0;
+}
