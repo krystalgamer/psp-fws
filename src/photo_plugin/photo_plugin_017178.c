@@ -1921,9 +1921,33 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000C548);
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000C650);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000C6D4);
+#endif
 
+#if FW_VERSION < 150
+void func_0000C758(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00024550;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s8 *, 0xC) = 0;
+    M2C_FIELD(arg0, s32 *, 0x10) = arg1;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000C758);
+#endif
 
+#if FW_VERSION < 150
+void func_0000C77C(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00024550;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s8 *, 0xC) = 0;
+    M2C_FIELD(arg0, s32 *, 0x10) = arg1;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000C77C);
 #endif
 

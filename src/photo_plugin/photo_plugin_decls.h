@@ -1318,6 +1318,8 @@ void func_0000C3E0(struct Unk_func_0000C3E0_0 *arg0);
 void func_0000C450(struct Unk_func_0000C450_0 *arg0);
 M2C_UNK func_0000C488(void *);
 s32 func_0000C650(void);
+void func_0000C758(void *arg0, s32 arg1);
+void func_0000C77C(void *arg0, s32 arg1);
 M2C_UNK func_0000CBD8(void *);
 void func_0000CE48(void *arg0);
 void func_0000CEB8(void *arg0);
