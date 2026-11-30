@@ -517,7 +517,29 @@ void func_00002648(struct Unk_func_00002648_0 *arg0) {
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002680);
 #endif
 
+#if FW_VERSION < 201
+s32 func_00002700(void *arg0, s32 prio, s32 stack)
+{
+    void *p = arg0;
+    s32 ret;
+
+    M2C_FIELD(p, s32 *, 0x40) = sceKernelCreateThread("SceNetAdhocMatchingInput", func_000027FC, prio, stack, 0, NULL);
+    if (M2C_FIELD(p, s32 *, 0x40) < 0) {
+        ret = M2C_FIELD(arg0, s32 *, 0x40);
+        goto end;
+    }
+    ret = sceKernelStartThread(M2C_FIELD(arg0, s32 *, 0x40), sizeof(arg0), &arg0);
+    if (ret < 0) {
+        sceKernelDeleteThread(M2C_FIELD(arg0, s32 *, 0x40));
+        goto end;
+    }
+    return 0;
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002700);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00001E50);
