@@ -1082,6 +1082,10 @@ INCLUDE_ASM("nonmatchings/pafmini", func_00000970);
 
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf9FrameworkC1ERKNS0_9InitParamE);
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pafmini", func_000008CC);
+#endif
+
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/pafmini", func_000008BC);
 #endif
@@ -1356,6 +1360,10 @@ INCLUDE_ASM("nonmatchings/pafmini", _ZNK3paf4View8ArgumentcvfEv);
 
 INCLUDE_ASM("nonmatchings/pafmini", scePaf_8860B0FD);
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pafmini", func_00002920);
+#endif
+
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/pafmini", func_00002814);
 #endif
@@ -1390,6 +1398,10 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000355C);
 
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini", func_00002F4C);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/pafmini", func_0000379C);
 #endif
 
 #if FW_VERSION == 100
@@ -1792,6 +1804,10 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000853C);
 
 INCLUDE_ASM("nonmatchings/pafmini", func_00008618);
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pafmini", func_00008AA0);
+#endif
+
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/pafmini", func_000087DC);
 #endif
@@ -1923,6 +1939,10 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000A614);
 
 INCLUDE_ASM("nonmatchings/pafmini", _ZNK3paf4View10GetTextureEPKc);
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pafmini", func_0000B12C);
+#endif
+
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/pafmini", func_0000ADD0);
 #endif
@@ -2017,7 +2037,15 @@ INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View12SetInterfaceEiPv);
 INCLUDE_ASM("nonmatchings/pafmini", func_0000B7E4);
 
 INCLUDE_ASM("nonmatchings/pafmini", func_0000B880);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pafmini", func_0000B8B8);
+
+INCLUDE_ASM("nonmatchings/pafmini", func_0000B954);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini", func_0000B98C);
 #endif
 

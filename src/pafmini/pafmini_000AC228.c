@@ -126,13 +126,17 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", sceCccUTF16toUTF8);
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", scePaf_B9383A25);
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 150
+INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B17C8);
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AD390);
 #endif
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", scePaf_F93D4E1F);
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 150
+INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B1894);
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AD42C);
 #endif
 
@@ -1288,7 +1292,11 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B3E04);
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B3E28);
 
+INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B3E9C);
+
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B3EF0);
+
+INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B3F48);
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B3FD4);
 
@@ -1422,7 +1430,11 @@ void func_00097770(s32 arg0, M2C_UNK arg1) {
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00097794);
 
+INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00097808);
+
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_0009785C);
+
+INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000978B4);
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00097940);
 
@@ -1498,6 +1510,8 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B5530);
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B5578);
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B55E8);
+
+INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B5688);
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B5890);
 
@@ -1638,6 +1652,8 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00098E9C);
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00098EE4);
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00098F54);
+
+INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00098FF4);
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000991FC);
 
