@@ -402,7 +402,32 @@ s32 func_00000934(const char *id, u32 lbn, u32 size)
     }
     return 0x8001B005;
 }
+#endif
 
+#if FW_VERSION == 100
+void *func_00000A28(const char *id, u32 lbn, u32 size)
+{
+    IsofsMgr *mgr = isofsGetMgr();
+    s32 i;
+
+    cacheAssert(size != 0, D_0000841C, D_00008424, 0x157);
+    cacheAssert(id != NULL, D_0000841C, D_00008424, 0x158);
+    if (id == NULL)
+        return NULL;
+    if (mgr->driveType == 2)
+        lbn = func_0000506C(lbn);
+    for (i = 0; i < 16; i++) {
+        if (g_isofsCache[i].umdId != NULL && g_isofsCache[i].lbn == lbn && g_isofsCache[i].size == size
+            && strncmp(g_isofsCache[i].umdId, id, strlen(id)) == 0) {
+            g_isofsCache[i].refCount++;
+            return g_isofsCache[i].memory;
+        }
+    }
+    return NULL;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/isofs", func_00000A28);
 #endif
 
@@ -470,7 +495,34 @@ INCLUDE_RODATA("nonmatchings/isofs", D_000084A8);
 INCLUDE_RODATA("nonmatchings/isofs", D_000084C8);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+s32 func_00000BAC(const char *id, u32 lbn, u32 size)
+{
+    IsofsMgr *mgr = isofsGetMgr();
+    s32 i;
+
+    cacheAssert(size != 0, D_0000841C, D_0000845C, 0x188);
+    cacheAssert(id != NULL, D_0000841C, D_0000845C, 0x189);
+    if (id == NULL)
+        return 0x80010016;
+    for (i = 0; i <= 16; i++) {
+        if (strcmp(g_isofsCache[i].umdId, id) == 0 && g_isofsCache[i].lbn == lbn
+            && g_isofsCache[i].size == size) {
+            g_isofsCache[i].used = 0;
+            g_isofsCache[i].unk21 = 0;
+            g_isofsCache[i].lbn = 0;
+            g_isofsCache[i].size = 0;
+            g_isofsCache[i].refCount = -1;
+            SysMemForKernel_7B749390(mgr->fplId, g_isofsCache[i].memory);
+            g_isofsCache[i].memory = NULL;
+            return 0;
+        }
+    }
+    return 0x80010002;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/isofs", func_00000BAC);
 #endif
 
