@@ -1,5 +1,5 @@
 /* lang: c++ */
-/* cflags: -Os */
+/* cflags: -O2 -fno-reorder-blocks */
 #include "common.h"
 #include "music_plugin_decls.h"
 
@@ -3696,44 +3696,11 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00032538);
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00032594);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void func_0003266C(void *arg0) {
-    s32 *temp_s1;
-    s32 temp_v0;
 
-    func_0003245C();
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0005E618;
-    M2C_FIELD(arg0, s32 *, 0x84) = 1;
-    M2C_FIELD(arg0, s32 *, 0x8C) = 0;
-    temp_s1 = ((s32 *) operator new((unsigned int) (4)));
-    temp_v0 = sceKernelCreateSema(&D_0005E5A8, 0x100U, 1, 1, NULL);
-    if (temp_v0 > 0) {
-        *temp_s1 = temp_v0;
-    }
-    M2C_FIELD(arg0, s32 **, 0x88) = temp_s1;
-}
-#endif
-
-#if FW_VERSION == 103 || (FW_VERSION >= 201 && FW_VERSION < 260)
+#if FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0003266C);
 #endif
 
-#if FW_VERSION == 100
-void func_0003266C(void *arg0) {
-    s32 *temp_s1;
-    s32 temp_v0;
-
-    func_0003245C();
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0005E618;
-    M2C_FIELD(arg0, s32 *, 0x80) = 1;
-    temp_s1 = ((s32 *) operator new((unsigned int) (4)));
-    temp_v0 = sceKernelCreateSema(&D_0005E5A8, 0x100U, 1, 1, NULL);
-    if (temp_v0 > 0) {
-        *temp_s1 = temp_v0;
-    }
-    M2C_FIELD(arg0, s32 **, 0x84) = temp_s1;
-}
-#endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 260
 Class_00062798::~Class_00062798() {

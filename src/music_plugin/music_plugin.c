@@ -1,5 +1,5 @@
 /* lang: c++ */
-/* cflags: -Os */
+/* cflags: -O2 -fno-reorder-blocks */
 #include "common.h"
 #include "music_plugin_decls.h"
 
@@ -2440,23 +2440,23 @@ s32 func_00014588(void) {
 }
 
 s32 func_000145A8(void) {
-    s32 var_v0;
+    char *base = *(char **)&D_00061FBC;
+    char *p = NULL;
 
-    var_v0 = 0;
-    if (D_00061FBC != 0) {
-        var_v0 = D_00061FBC + 0x519000;
+    if (base != NULL) {
+        p = base + 0x519000;
     }
-    return var_v0;
+    return (s32)p;
 }
 
 s32 func_000145CC(void) {
-    s32 var_v0;
+    char *base = *(char **)&D_00061FBC;
+    char *p = NULL;
 
-    var_v0 = 0;
-    if (D_00061FBC != 0) {
-        var_v0 = D_00061FBC + 0x625800;
+    if (base != NULL) {
+        p = base + 0x625800;
     }
-    return var_v0;
+    return (s32)p;
 }
 #endif
 
@@ -2470,13 +2470,13 @@ INCLUDE_ASM("nonmatchings/music_plugin", func_00015C0C);
 
 #if FW_VERSION >= 152 && FW_VERSION < 260
 s32 func_00015B1C(void) {
-    s32 var_v0;
+    char *base = *(char **)&D_00061FBC;
+    char *p = NULL;
 
-    var_v0 = 0;
-    if (D_00061FBC != 0) {
-        var_v0 = D_00061FBC + 0x725800;
+    if (base != NULL) {
+        p = base + 0x725800;
     }
-    return var_v0;
+    return (s32)p;
 }
 #endif
 
