@@ -6065,7 +6065,7 @@ void func_000F4130(void);
 s32 func_000F4FCC(s32, s32, s32, s32, s32);
 s32 func_000F5188(s32, s32, s32, s32, s32);
 s32 func_000F6390(s32);
-s32 func_000F7A30(void);
+void func_000F7A30(void);
 s32 func_000F865C(s32);
 void fwrite(void);
 M2C_UNK *get_crc_table(void);

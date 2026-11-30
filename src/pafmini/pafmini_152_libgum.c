@@ -1,5 +1,5 @@
 /* compiler[152]: 1.6.1 */
-/* cflags[152]: -O2 -frename-registers */
+/* cflags[152]: -O2 -frename-registers -fno-merge-constants */
 /* SDK libgum.o (cc1 1.6.1), after psp-compiler-ground decomp_src/units/si/libgum.c */
 #include "common.h"
 
@@ -64,7 +64,6 @@ void func_000E4C20(SceGumContext *ctx);
 void func_000E4CA0(float angle);
 void __checkUpdate(void);
 
-
 static __inline__ ScePspFMatrix4 *_sceGumMulMatrix(ScePspFMatrix4 *m0, const ScePspFMatrix4 *m1, const ScePspFMatrix4 *m2)
 {
  ScePspFMatrix4 tm;
@@ -98,7 +97,6 @@ static __inline__ ScePspFVector4 *_sceGumHomogeneousTransform(ScePspFVector4 *v0
  memcpy(v0, &tv, sizeof(ScePspFVector4));
  return (v0);
 }
-
 
 static __inline__ void _sceGumTranslate(const ScePspFVector3 *v)
 {
@@ -148,24 +146,6 @@ void __checkUpdate(void);
 
 
 typedef struct { int D_00120EF0; ScePspFMatrix4 *D_00120EF4; MATRIX_STACK D_00120EF8_v152[4]; int D_00120F28[4]; } _SceGumContext;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 void func_000F7738(ScePspFMatrix4 *m, int proj, int view, int world, int tex)
 {
@@ -230,7 +210,18 @@ void func_000F7738(ScePspFMatrix4 *m, int proj, int view, int world, int tex)
  return;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_152_libgum", func_000F7A30);
+void func_000F7A30(void)
+{
+	int i;
+
+	for (i = 0; i < 16; i++)
+		((float *)D_00120EF4)[i] = 0.0f;
+	D_00120EF4->x.x = 1.0f;
+	D_00120EF4->y.y = 1.0f;
+	D_00120EF4->z.z = 1.0f;
+	D_00120EF4->w.w = 1.0f;
+	D_00120F28[D_00120EF0] = 1;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_152_libgum", func_000E2D58);
 
@@ -383,5 +374,4 @@ void sceGumDrawSpline(int type, int ucount, int vcount, int uflag,
  sceGuDrawSpline(type, ucount, vcount, uflag, vflag, idx, p);
  return;
 }
-
 #endif
