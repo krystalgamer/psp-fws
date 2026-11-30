@@ -103,16 +103,12 @@ void func_0004EE10(void *arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_0004EE10);
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_0004EE18);
-#endif
-
-#if FW_VERSION < 150
+#if FW_VERSION < 152
 s32 func_0004EE18(void *arg0) {
     s32 var_v1;
 
     var_v1 = 0;
-    if (func_0002DC50(arg0 + 0x34) != 0) {
+    if (func_0002DC50(arg0 + (0x34 + LAYOUT_150_P12)) != 0) {
         if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
             if (M2C_FIELD(arg0, s32 *, 0x18) != 0) {
                 var_v1 = 1;
@@ -193,14 +189,14 @@ void func_0004EF00(void *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_0004EF08);
+#if FW_VERSION < 150 || (FW_VERSION >= 152 && FW_VERSION < 260)
+s32 func_0004EF08(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, (0x30 + LAYOUT_152_P12));
+}
 #endif
 
-#if FW_VERSION < 150
-s32 func_0004EF08(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x30);
-}
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_0004EF08);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
@@ -211,29 +207,25 @@ INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_00054A74);
 
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_0004EF10);
-#endif
 
-#if FW_VERSION < 150
 s32 func_0004EF64(s32 arg0) {
-    return (s32) ((u32) ~M2C_FIELD(arg0, s32 *, 0x1C) >> 0x1F);
+    return (s32) ((u32) ~M2C_FIELD(arg0, s32 *, (0x1C + LAYOUT_150_P4)) >> 0x1F);
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_0004EF64);
-#endif
-
-#if FW_VERSION < 150
-s32 func_0004EF74(s32 arg0) {
-    return (s32) ((u32) ~M2C_FIELD(arg0, s32 *, 0x1C) >> 0x1F);
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_0004EF74);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
+INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_0004EF64);
+#endif
+
+#if FW_VERSION < 201
+s32 func_0004EF74(s32 arg0) {
+    return (s32) ((u32) ~M2C_FIELD(arg0, s32 *, (0x1C + LAYOUT_150_P4)) >> 0x1F);
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
+INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_0004EF74);
+
 INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_00054B00);
 #endif
 

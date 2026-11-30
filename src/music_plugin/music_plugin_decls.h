@@ -1274,6 +1274,20 @@ public:
 };
 #endif
 
+/* class layouts: fields moved by 12 bytes from FW 150 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 150
+#define LAYOUT_150_P12 (12)
+#else
+#define LAYOUT_150_P12 0
+#endif
+
+/* class layouts: fields moved by 4 bytes from FW 150 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 150
+#define LAYOUT_150_P4 (4)
+#else
+#define LAYOUT_150_P4 0
+#endif
+
 /* class layouts: fields moved by 12 bytes from FW 152 on (per-function offsets; classes not identified) */
 #if FW_VERSION >= 152
 #define LAYOUT_152_P12 (12)

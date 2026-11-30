@@ -1529,6 +1529,8 @@
   "Class_00090590": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00090590 (vptr D_00090590) */\nclass Class_00090590 {\npublic:\n    Class_00090590();\n    virtual ~Class_00090590();\n};\n#endif",
   "Class_00091740": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00091740 (vptr D_00091740) */\nclass Class_00091740 {\npublic:\n    Class_00091740();\n    virtual ~Class_00091740();\n};\n#endif",
   "Class_00093028": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00093028 is data (vptr = label - 8 + 8) */\nclass Class_00093028 : public Class_0008D218 {\npublic:\n    virtual ~Class_00093028();\n};\n#endif",
+  "LAYOUT_150_P12": "/* class layouts: fields moved by 12 bytes from FW 150 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 150\n#define LAYOUT_150_P12 (12)\n#else\n#define LAYOUT_150_P12 0\n#endif",
+  "LAYOUT_150_P4": "/* class layouts: fields moved by 4 bytes from FW 150 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 150\n#define LAYOUT_150_P4 (4)\n#else\n#define LAYOUT_150_P4 0\n#endif",
   "LAYOUT_152_P12": "/* class layouts: fields moved by 12 bytes from FW 152 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 152\n#define LAYOUT_152_P12 (12)\n#else\n#define LAYOUT_152_P12 0\n#endif",
   "LAYOUT_152_P4": "/* class layouts: fields moved by 4 bytes from FW 152 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 152\n#define LAYOUT_152_P4 (4)\n#else\n#define LAYOUT_152_P4 0\n#endif",
   "LAYOUT_201_P4": "/* class layouts: fields moved by 4 bytes from FW 201 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 201\n#define LAYOUT_201_P4 (4)\n#else\n#define LAYOUT_201_P4 0\n#endif",
