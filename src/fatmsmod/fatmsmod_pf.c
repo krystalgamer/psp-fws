@@ -1301,7 +1301,36 @@ s32 FcpSendMsg(SceMsStubMsg *msg) {
     return 0;
 }
 
+#if FW_VERSION < 150
+s32 func_00006A54(SceSize args, void *argp)
+{
+    SceMsStubPacket *pkt;
+    SceMsStubPacket *p;
+    SceMsStubMsg *msg;
+    SceUID evf;
+    s32 ret;
+
+    if (func_00006918() < 0)
+        return 0x80020001;
+    for (;;) {
+        sceKernelChangeThreadPriority(0, 16);
+        ret = sceKernelReceiveMbx(g_msStubMbx, (void **)&pkt, NULL);
+        p = pkt;
+        if (ret == 0) {
+            msg = (SceMsStubMsg *)p->body;
+            evf = msg->evf;
+            if ((u32)(msg->prio - 1) < 0x7E)
+                sceKernelChangeThreadPriority(0, msg->prio);
+            sceKernelPowerLockForUser(0);
+            func_000048B8(msg);
+            sceKernelPowerUnlockForUser(0);
+            sceKernelSetEventFlag(evf, 0x105A);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00006A54);
+#endif
 
 void func_00006B10(PfDate *d, PfTime *t) {
     ScePspDateTime now;

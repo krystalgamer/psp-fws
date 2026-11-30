@@ -227,6 +227,7 @@ typedef struct {
     s32 unk14; /* 0x14, saved cursor unk58 */
     u8 pad18[4];
     s32 unk1C; /* 0x1C */
+    u32 fatBufSectors; /* 0x20, size of the FAT buffer in sectors */
 } PfVolume;
 
 /* PrFILE drive registration (D_00027CC8[drive - A]). */
