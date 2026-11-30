@@ -615,6 +615,9 @@ s32 func_000039E8(void);
 s32 func_00003A34(s32 unit, s32 stat);
 s32 func_00003A50(s32 unit, s32 arg);
 s32 func_00003CD8(void);
+#if FW_VERSION == 100
+s32 func_000041D0(void);
+#endif
 s32 func_00004544(s32 unit); /* close the block device */
 s8 *func_000045F4(void);
 s32 func_00004600(void);
