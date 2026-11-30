@@ -114,6 +114,8 @@ def carry_module(mod, a):
                             print("   ", line[:300])
             before = len(state[V][0])
             state[V] = c_and_asm(mod, V)
+            # matched by port.py but not kept by hand.py (the full build differs): do not retry
+            failed |= {f"{P}:{V}:{p}" for p in pairs if p.split("=")[1] not in state[V][0]}
             if len(state[V][0]) > before:
                 total[V] = total.get(V, 0) + len(state[V][0]) - before
     if not a.dry_run:
