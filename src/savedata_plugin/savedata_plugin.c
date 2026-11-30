@@ -811,7 +811,13 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001E04);
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001F70);
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001DE4);
+void func_00001DE4(s32 arg0, void *arg1) {
+    if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
+
+    } else {
+        func_000009C8(arg0, (s32) arg1);
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
