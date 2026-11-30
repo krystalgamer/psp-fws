@@ -660,10 +660,42 @@ void RegisterContextHooks(s32 arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/interruptman", ReleaseContextHooks);
 #endif
 
-#if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/interruptman", UnSupportIntr);
+#if FW_VERSION < 152 || FW_VERSION == 271
+s32 UnSupportIntr(u32 intrNum) {
+    s32 intr;
+    Interrupt *p;
 
-INCLUDE_ASM("nonmatchings/interruptman", SupportIntr);
+    if (intrNum >= 64)
+        return 0x80020065;
+    intr = sceKernelCpuSuspendIntr();
+    sceKernelSuspendIntr(intrNum, 0);
+    p = &g_intrInfo.intr[intrNum];
+    p->handler = 3;
+    p->level = 0;
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/interruptman", UnSupportIntr);
+#endif
+
+#if FW_VERSION < 282
+s32 SupportIntr(u32 intrNum) {
+    s32 intr;
+    Interrupt *p;
+
+    if (intrNum >= 64)
+        return 0x80020065;
+    intr = sceKernelCpuSuspendIntr();
+    sceKernelSuspendIntr(intrNum, 0);
+    p = &g_intrInfo.intr[intrNum];
+    p->handler = 0;
+    p->level = 3;
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -927,9 +959,35 @@ void ReleaseSubIntrruptMonitor(void) {
     g_intrInfo.subIntrMonitorBefore = 0;
 }
 
-INCLUDE_ASM("nonmatchings/interruptman", UnSupportIntr);
+s32 UnSupportIntr(u32 intrNum) {
+    s32 intr;
+    Interrupt *p;
 
-INCLUDE_ASM("nonmatchings/interruptman", SupportIntr);
+    if (intrNum >= 64)
+        return 0x80020065;
+    intr = sceKernelCpuSuspendIntr();
+    sceKernelSuspendIntr(intrNum, 0);
+    p = &g_intrInfo.intr[intrNum];
+    p->handler = 3;
+    p->level = 0;
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
+
+s32 SupportIntr(u32 intrNum) {
+    s32 intr;
+    Interrupt *p;
+
+    if (intrNum >= 64)
+        return 0x80020065;
+    intr = sceKernelCpuSuspendIntr();
+    sceKernelSuspendIntr(intrNum, 0);
+    p = &g_intrInfo.intr[intrNum];
+    p->handler = 0;
+    p->level = 3;
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
 
 s32 sceKernelGetIntrSyscallFrame(void) {
     return D_00004E7C;
