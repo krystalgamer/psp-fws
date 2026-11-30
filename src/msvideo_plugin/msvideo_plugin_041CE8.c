@@ -31,6 +31,10 @@ s32 func_00041D30(s32 arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_041CE8", func_00041D5C);
 #endif
 
+#if FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_041CE8", func_0003420C);
+#endif
+
 #if FW_VERSION >= 250 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_041CE8", func_0002AC48);
 #endif
@@ -75,6 +79,8 @@ s32 func_000422B8(struct Unk_func_000422B8_0 *arg0, s32 *arg1) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_041CE8", func_000422D4);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_041CE8", func_00042330);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_041CE8", func_00034834);
 #endif
 
 #if FW_VERSION < 152

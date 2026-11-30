@@ -1020,6 +1020,14 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_0003A1CC);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_0003A288);
 #endif
 
+#if FW_VERSION >= 152 && FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_0003073C);
+#endif
+
+#if FW_VERSION < 152
+INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_0002D220);
+#endif
+
 #if FW_VERSION >= 250 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_000229AC);
 #endif

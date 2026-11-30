@@ -730,3 +730,4 @@ tcp_newreno = 0x0001F0A4; // type:func
 icmp_reflect = 0x00018BE8; // type:func
 in_localaddr = 0x000123FC; // type:func
 in_canforward = 0x00012490; // type:func
+mtu_table = 0x0002CA9C; // rom:0x2CB1C

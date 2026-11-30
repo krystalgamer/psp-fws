@@ -572,6 +572,14 @@ void func_00000BF0(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00000C38);
 #endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00000D3C);
+#endif
+
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00000C18);
+#endif
+
 #if FW_VERSION < 201
 s32 func_00000CF4(void) {
     s32 var_v0;
@@ -930,6 +938,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00003BE4);
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00003C5C);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00003E58);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00003F18);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin", _ZN14Class_00062640D2Ev);
 

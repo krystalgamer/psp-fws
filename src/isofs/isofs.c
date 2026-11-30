@@ -1676,9 +1676,22 @@ u8 func_00005060(void) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/isofs", func_0000506C);
+s32 func_0000506C(u32 arg0) {
+    s32 temp_s1;
+    s32 var_v0;
 
-INCLUDE_ASM("nonmatchings/isofs", func_000050B8);
+    if (sceUmd9660_driver_2C6C3F4C() < arg0) {
+        temp_s1 = (arg0 - sceUmd9660_driver_2C6C3F4C()) - 1;
+        var_v0 = sceUmd9660_driver_C7CD9CE8() + temp_s1;
+    } else {
+        var_v0 = sceUmd9660_driver_44EF600C() + arg0;
+    }
+    return var_v0;
+}
+
+void func_000050B8(void *arg0) {
+    sceUmd9660_driver_DB1AC979(M2C_FIELD(arg0, s32 *, 0xA0));
+}
 #endif
 
 #if FW_VERSION < 152

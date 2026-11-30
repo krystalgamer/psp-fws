@@ -219,9 +219,32 @@ s32 func_000075BC(const char *a, const char *b) {
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pspnet_apctl_009850", func_000075BC);
+s32 func_000075BC(const char *a, const char *b) {
+    if (a == NULL || b == NULL) {
+        if (a == b)
+            return 0;
+        return (a == NULL) ? -1 : 1;
+    }
+    while (*a == *b++) {
+        if (*a++ == 0)
+            return 0;
+    }
+    return *a - *(b - 1);
+}
 
-INCLUDE_ASM("nonmatchings/pspnet_apctl_009850", func_00007298);
+char *func_00007298(const char *s, s32 c) {
+    char ch = c;
+
+    if (s == NULL) {
+        return NULL;
+    }
+    do {
+        if (*s == ch) {
+            return (char *)s;
+        }
+    } while (*s++ != '\0');
+    return NULL;
+}
 #endif
 
 #if FW_VERSION < 151

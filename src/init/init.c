@@ -83,7 +83,7 @@ s32 sceKernelRegisterChunk(u32 chunkId, s32 blockId) {
 INCLUDE_ASM("nonmatchings/init", sceKernelRegisterChunk);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 250
 s32 sceKernelReleaseChunk(u32 chunkId) {
     if (chunkId < 16) {
         D_00002248[chunkId] = -1;

@@ -765,7 +765,15 @@ s32 func_0000B9D8(void *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000D580);
+s32 func_0000D580(void *arg0, s32 arg1) {
+    s32 var_v1;
+
+    var_v1 = 1;
+    if (((M2C_FIELD(arg0, s32 *, 8) & 0x18) == 0) || (arg1 != M2C_FIELD(arg0, s32 *, 0x10))) {
+        var_v1 = 0;
+    }
+    return var_v1;
+}
 #endif
 
 #if FW_VERSION == 271

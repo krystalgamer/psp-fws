@@ -6897,7 +6897,10 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00016F78);
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000EB34);
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000EE10);
+void func_0000EE10(s32 *arg0, s32 arg1) {
+    *arg0 = arg1;
+    func_0000EEA8((s32) arg0);
+}
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000EE30);
 

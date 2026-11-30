@@ -414,7 +414,26 @@ INCLUDE_ASM("nonmatchings/loadcorei", sceKernelIcacheClearAll);
 
 INCLUDE_ASM("nonmatchings/loadcorei", func_00005BF8);
 
-INCLUDE_ASM("nonmatchings/loadcorei", func_00005C78);
+u8 *func_00005C78(u8 *arg0, u8 *arg1) {
+    u8 *var_a1;
+    u8 *var_a2;
+    u8 *var_v0;
+    u8 temp_v0;
+
+    var_a1 = arg1;
+    var_a2 = arg0;
+    var_v0 = NULL;
+    if (((arg0 == NULL) | (var_a1 == NULL)) == 0) {
+        do {
+            temp_v0 = *var_a1;
+            var_a1 += 1;
+            *var_a2 = temp_v0;
+            var_a2 += 1;
+        } while (temp_v0 != 0);
+        var_v0 = arg0;
+    }
+    return var_v0;
+}
 
 char *func_00005CB0(char *dst, const char *src, s32 n) {
     char *d = dst;
@@ -451,7 +470,13 @@ INCLUDE_ASM("nonmatchings/loadcorei", func_00005E30);
 
 INCLUDE_ASM("nonmatchings/loadcorei", func_00005EA0);
 
-INCLUDE_ASM("nonmatchings/loadcorei", func_00005F64);
+s32 func_00005F64(u8 *p) {
+    s32 ret = 1;
+    if (p[0] != 0x1F || p[1] != 0x8B) {
+        ret = 0;
+    }
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/loadcorei", func_00005F98);
 

@@ -2352,7 +2352,14 @@ void func_00020E78(void) {
 }
 #endif
 
-#if FW_VERSION == 103 || FW_VERSION >= 201
+#if FW_VERSION == 103
+void func_00020E98(s32 *arg0, s32 arg1) {
+    *arg0 = arg1;
+    func_00010DF4((s32) arg0);
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00020E98);
 #endif
 

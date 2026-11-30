@@ -464,7 +464,18 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetThreadExitDeleteEventFlag);
 
 #if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlAddInternalHandler);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+int LinkDiscoverSkip(void)
+{
+	if (D_000062B0 == 0)
+		return ERR_NOT_INITIALIZED;
+	return func_00002528();
+}
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", LinkDiscoverSkip);
 #endif
 
@@ -1286,9 +1297,23 @@ void *func_00004A64(void *s, int c, int n) {
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00005050);
+int func_00005050(const void *s1, const void *s2, int n) {
+    const unsigned char *a = s1;
+    const unsigned char *b = s2;
 
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00005098);
+    for (; n > 0; n--) {
+        if (*a != *b) {
+            return (*a < *b) ? -1 : 1;
+        }
+        a++;
+        b++;
+    }
+    return 0;
+}
+
+void func_00005098(const void *src, void *dst, s32 n) {
+    func_0000497C(dst, src, n);
+}
 #endif
 
 #if FW_VERSION < 151
@@ -1321,15 +1346,48 @@ void func_00004AF4(void *s, s32 n) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00004B1C);
+s32 func_00004B1C(const char *s1, const char *s2) {
+    if (s1 == NULL || s2 == NULL) {
+        if (s1 == s2)
+            return 0;
+        return (s1 == NULL) ? -1 : 1;
+    }
+    while (*s1 == *s2++) {
+        if (*s1++ == 0)
+            return 0;
+    }
+    return *s1 - *(s2 - 1);
+}
 #endif
 
 #if FW_VERSION < 151
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00004B9C);
+char *func_00004B9C(const char *s, int c) {
+    c = (char)c;
+    if (s == NULL) {
+        return NULL;
+    }
+    do {
+        if (*s == c) {
+            return (char *)s;
+        }
+    } while (*s++ != '\0');
+    return NULL;
+}
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00005164);
+char *func_00005164(const char *s, int c) {
+    c = (char)c;
+    if (s == NULL) {
+        return NULL;
+    }
+    do {
+        if (*s == c) {
+            return (char *)s;
+        }
+    } while (*s++ != '\0');
+    return NULL;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1454,7 +1512,9 @@ int func_00004D90(const char *s) {
 
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00005750);
+#endif
 
+#if FW_VERSION < 150 || FW_VERSION >= 282
 INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_00006138);
 
 INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_00006140);
@@ -1462,7 +1522,9 @@ INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_00006140);
 INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_00006144);
 
 INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_00006284);
+#endif
 
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_0000581C);
 
 void func_00005870(void) {
@@ -1485,14 +1547,6 @@ void func_00005918(s32 arg0) {
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_00006138);
-
-INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_00006140);
-
-INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_00006144);
-
-INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_00006284);
-
 INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_00006310);
 
 INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_00006314);

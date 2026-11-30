@@ -489,7 +489,7 @@ s32 func_00001C24(void);
 s32 func_00001C48(void);
 s32 func_0000286C(struct Unk_func_0000286C_0 *arg0);
 s32 func_000028E8(void);
-void func_00002B88(void);
+s32 func_00002B88(void);
 s32 func_00002C24(void);
 s32 func_00002C6C(SceIoIob *iob, const char *oldname, const char *newname);
 s32 func_00002CAC(SceIoIob *iob, char *name);

@@ -964,7 +964,22 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", in_purgeif);
 #if FW_VERSION >= 151 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_00012730);
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_000127F4);
+__inline void func_000127F4(struct ifnet *ifp) {
+    struct in_ifaddr *ia;
+
+    for (ia = in_mk.tqh_first; ia != NULL; ia = ia->ia_list.tqe_next) {
+        if (ia->ia_ifp != ifp)
+            continue;
+        if (ia->ia_list.tqe_next != NULL)
+            ia->ia_list.tqe_next->ia_list.tqe_prev = ia->ia_list.tqe_prev;
+        else
+            in_mk.tqh_last = ia->ia_list.tqe_prev;
+        *ia->ia_list.tqe_prev = ia->ia_list.tqe_next;
+        if (--ia->ia_ifa.ifa_refcnt == 0)
+            _sce_pspnet_ifafree(&ia->ia_ifa);
+        break;
+    }
+}
 #endif
 
 #if FW_VERSION < 151

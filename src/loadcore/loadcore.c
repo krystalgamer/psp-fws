@@ -2159,7 +2159,7 @@ INCLUDE_ASM("nonmatchings/loadcore", sceKernelDcacheWBinvAll);
 
 INCLUDE_ASM("nonmatchings/loadcore", sceKernelIcacheClearAll);
 
-#if FW_VERSION >= 152 && FW_VERSION < 250
+#if FW_VERSION < 250
 s32 func_00005338(const char *s1, const char *s2) {
     if (s1 == NULL || s2 == NULL) {
         if (s1 == s2)
@@ -2174,20 +2174,77 @@ s32 func_00005338(const char *s1, const char *s2) {
 }
 #endif
 
-#if FW_VERSION < 152 || (FW_VERSION >= 250 && FW_VERSION < 282)
+#if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/loadcore", func_00005338);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/loadcore", func_000053B8);
+u8 *func_000053B8(u8 *arg0, u8 *arg1) {
+    u8 *var_a1;
+    u8 *var_a2;
+    u8 *var_v0;
+    u8 temp_v0;
+
+    var_a1 = arg1;
+    var_a2 = arg0;
+    var_v0 = NULL;
+    if (((arg0 == NULL) | (var_a1 == NULL)) == 0) {
+        do {
+            temp_v0 = *var_a1;
+            var_a1 += 1;
+            *var_a2 = temp_v0;
+            var_a2 += 1;
+        } while (temp_v0 != 0);
+        var_v0 = arg0;
+    }
+    return var_v0;
+}
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/loadcore", func_00005668);
+u8 *func_00005668(u8 *arg0, u8 *arg1) {
+    u8 *var_a1;
+    u8 *var_a2;
+    u8 *var_v0;
+    u8 temp_a3;
+
+    var_a1 = arg1;
+    var_v0 = NULL;
+    var_a2 = arg0;
+    if (((arg0 == NULL) | (var_a1 == NULL)) == 0) {
+        do {
+            temp_a3 = *var_a1;
+            var_a1 += 1;
+            *var_a2 = temp_a3;
+            var_a2 += 1;
+        } while (temp_a3 != 0);
+        var_v0 = arg0;
+    }
+    return var_v0;
+}
 #endif
 
 #if FW_VERSION == 151
-INCLUDE_ASM("nonmatchings/loadcore", func_0000572C);
+u8 *func_0000572C(u8 *arg0, u8 *arg1) {
+    u8 *var_a1;
+    u8 *var_a2;
+    u8 *var_v0;
+    u8 temp_a3;
+
+    var_a1 = arg1;
+    var_v0 = NULL;
+    var_a2 = arg0;
+    if (((arg0 == NULL) | (var_a1 == NULL)) == 0) {
+        do {
+            temp_a3 = *var_a1;
+            var_a1 += 1;
+            *var_a2 = temp_a3;
+            var_a2 += 1;
+        } while (temp_a3 != 0);
+        var_v0 = arg0;
+    }
+    return var_v0;
+}
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 282
@@ -2335,11 +2392,23 @@ INCLUDE_ASM("nonmatchings/loadcore", func_00005B10);
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/loadcore", func_00005B44);
+s32 func_00005B44(s32 arg0) {
+    void *sp0;
+    s32 var_v1;
+
+    var_v1 = 0;
+    if (func_000056D8(arg0, 0, &sp0, 0, 0, 0) >= 0) {
+        var_v1 = sp0;
+    }
+    return var_v1;
+}
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/loadcore", func_00005C04);
+s32 func_00005C04(s32 arg0) {
+    void *sp0;
+    return (func_000056D8(arg0, 0, &sp0, 0, 0, 0) < 0) ? 0 : sp0;
+}
 #endif
 
 #if FW_VERSION < 151

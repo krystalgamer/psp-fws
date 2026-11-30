@@ -108,7 +108,10 @@ void func_00000458(void) {
 #if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/game_plugin", func_00000544);
 
-INCLUDE_ASM("nonmatchings/game_plugin", func_00000588);
+s32 func_00000588(s32 arg0) {
+    func_000074E0(&D_0001157C, arg0);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100

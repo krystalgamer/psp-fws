@@ -293,7 +293,16 @@ INCLUDE_ASM("nonmatchings/reboot_002D0C", func_000040C4);
 
 INCLUDE_ASM("nonmatchings/reboot_002D0C", func_000040CC);
 
-INCLUDE_ASM("nonmatchings/reboot_002D0C", func_000041E4);
+s32 func_000041E4(s32 bps) {
+    volatile u32 *hw = (volatile u32 *)0xBE4C0000;
+    u32 div = 96000000 / bps;
+    s32 intr = func_00002C2C();
+
+    hw[9] = div >> 6;
+    hw[10] = (div + 32) & 0x3F;
+    func_00002C58(intr);
+    return 0;
+}
 
 s32 func_00004244(s8 c) {
     if (*(volatile u32 *)0xBE4C0018 & 0x20) {

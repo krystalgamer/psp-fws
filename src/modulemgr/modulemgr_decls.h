@@ -306,6 +306,7 @@ s32 func_00004684(void);
 s32 func_0000468C(s32 size, SceUID *list);
 s32 func_00004694(SceUID mpid, SceSysmemPartitionInfo *info);
 SceUID func_0000469C(SceUID mpid, const char *name, u32 type, SceSize size, void *addr);
+s32 func_000046A4(SceUID id, s32 leftShift, s32 rightShift);
 void *func_000046B4(SceUID id);
 void *func_000046D4(void *s, s32 c, SceSize n);
 s32 func_000046E4(SceUID thid, u32 *timeout);

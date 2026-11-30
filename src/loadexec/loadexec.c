@@ -90,7 +90,6 @@ u32 func_00000130(char **pp) {
     return v;
 }
 
-#if FW_VERSION <= 152
 s32 func_00000214(char **path)
 {
     char *s = *path;
@@ -106,9 +105,6 @@ s32 func_00000214(char **path)
         return func_00000AD0(path);
     return func_00000C18(path);
 }
-#else
-INCLUDE_ASM("nonmatchings/loadexec", func_00000214);
-#endif
 
 INCLUDE_ASM("nonmatchings/loadexec", func_00000280);
 
@@ -162,8 +158,8 @@ INCLUDE_ASM("nonmatchings/loadexec", func_00000AD0);
 #if FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/loadexec", D_00002974);
 
-#if FW_VERSION <= 152
 extern const char D_00002974[];
+
 s32 func_00000A68(void)
 {
     s32 ret = sceIoAssign(D_00002974, "lflash0:0,0", "flashfat0:", 0, NULL, 0);
@@ -176,9 +172,6 @@ s32 func_00000A68(void)
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/loadexec", func_00000A68);
-#endif
 #endif
 
 #if FW_VERSION < 271
@@ -330,9 +323,9 @@ INCLUDE_ASM("nonmatchings/loadexec", LoadExecForUser_2AC9954B);
 #endif
 
 #if FW_VERSION < 150
-#if FW_VERSION <= 152
 extern u8 D_00002E60[];
 extern u8 D_00002E74[];
+
 s32 LoadExecForKernel_2AC9954B(s32 unused)
 {
     struct {
@@ -363,9 +356,6 @@ s32 LoadExecForKernel_2AC9954B(s32 unused)
     setK1(k1);
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/loadexec", LoadExecForKernel_2AC9954B);
-#endif
 
 s32 sceKernelExitGame(void) {
     return LoadExecForKernel_2AC9954B(0);
@@ -536,8 +526,7 @@ void sceKernelLoadExecBufferVSHPlain(s32 arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION < 152
-#if FW_VERSION == 100 || FW_VERSION == 102
+#if FW_VERSION < 103
 s32 sceKernelLoadExecBufferVSHFromHost(s32 size, void *buf, LoadExecOpt *opt)
 {
     LoadExecOpt def;
@@ -560,12 +549,15 @@ s32 sceKernelLoadExecBufferVSHFromHost(s32 size, void *buf, LoadExecOpt *opt)
     opt->unk20 = 0;
     return func_00001B64(0x100, size, (s32)buf, (s32)opt, 0);
 }
-#else
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/loadexec", sceKernelLoadExecBufferVSHFromHost);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103
+#if FW_VERSION < 150
 extern u8 D_00002E48[];
+
 void sceKernelLoadExecBufferPlain0(s32 size, void *buf, s32 argsize, void *argp)
 {
     struct {
@@ -582,11 +574,13 @@ void sceKernelLoadExecBufferPlain0(s32 size, void *buf, s32 argsize, void *argp)
     opt.key = D_00002E48;
     func_00001B64(0x100, size, (s32)buf, (s32)&opt, 0x10000);
 }
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/loadexec", sceKernelLoadExecBufferPlain0);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103
+#if FW_VERSION < 150
 s32 sceKernelLoadExecBufferPlain(s32 size, void *buf, LoadExecParam *param)
 {
     LoadExecOpt opt;
@@ -610,9 +604,10 @@ s32 sceKernelLoadExecBufferPlain(s32 size, void *buf, LoadExecParam *param)
         opt.path = D_00002E48;
     return func_00001B64(0x100, size, (s32)buf, (s32)&opt, 0x10000);
 }
-#else
-INCLUDE_ASM("nonmatchings/loadexec", sceKernelLoadExecBufferPlain);
 #endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 152
+INCLUDE_ASM("nonmatchings/loadexec", sceKernelLoadExecBufferPlain);
 #endif
 
 #if FW_VERSION < 150
@@ -651,7 +646,17 @@ INCLUDE_RODATA("nonmatchings/loadexec", D_00002FD4);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/loadexec", func_000023C0);
+s32 func_000023C0(void)
+{
+    s32 ret = 0x8002014D;
+
+    if (D_00003060 != 0) {
+        ret = sceKernelNotifyCallback(D_00003060, 0);
+        if (ret < 0)
+            Kprintf("loadexec.c:%s:sceKernelNotifyCallback: 0x%08x [0x%08x]\n", "sceKernelInvokeExitCallback", ret, D_00003060);
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
@@ -768,8 +773,7 @@ INCLUDE_ASM("nonmatchings/loadexec", sceKernelRegisterExitCallback);
 INCLUDE_ASM("nonmatchings/loadexec", sceKernelUnregisterExitCallback);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 260)
-#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 152)
 s32 sceKernelInvokeExitCallback(void)
 {
     s32 ret = 0x8002014D;
@@ -781,9 +785,10 @@ s32 sceKernelInvokeExitCallback(void)
     }
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/loadexec", sceKernelInvokeExitCallback);
 #endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 260
+INCLUDE_ASM("nonmatchings/loadexec", sceKernelInvokeExitCallback);
 #endif
 
 #if FW_VERSION >= 201

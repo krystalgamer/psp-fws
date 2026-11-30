@@ -354,7 +354,9 @@ INCLUDE_ASM("nonmatchings/lfatfs", assign_thread);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/lfatfs", func_00000D10);
+void func_00000D10(s32 arg0) {
+    sceKernelDeleteVpl(arg0);
+}
 
 s32 sceLfatfsWaitReady(void) {
     s32 ret = 0;
@@ -421,11 +423,15 @@ s32 module_reboot_before(void) {
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/lfatfs", module_reboot_before);
 
-INCLUDE_ASM("nonmatchings/lfatfs", func_00000DE8);
+void func_00000DE8(s32 arg0) {
+    sceKernelDeleteVpl(arg0);
+}
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/lfatfs", func_00000DB4);
+void func_00000DB4(s32 arg0) {
+    sceKernelDeleteVpl(arg0);
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -535,7 +541,9 @@ INCLUDE_ASM("nonmatchings/lfatfs", module_reboot_phase);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/lfatfs", func_00000FB0);
+void func_00000FB0(s32 arg0) {
+    sceKernelDeleteVpl(arg0);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282

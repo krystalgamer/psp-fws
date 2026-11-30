@@ -302,6 +302,7 @@ s32 func_00000534(s32 arg0);
 void func_00000558(void);
 void func_0000055C(void);
 void func_00000578(void);
+s32 func_00000588(s32 arg0);
 void func_0000058C(void);
 void func_000005C0(s32 arg0, s32 arg1, s32 arg2);
 void func_000005CC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
