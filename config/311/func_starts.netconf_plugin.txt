@@ -28,3 +28,4 @@ func_00011900 = 0x00011900; // type:func
 func_00014C5C = 0x00014C5C; // type:func
 func_00014CC4 = 0x00014CC4; // type:func
 func_00014CE4 = 0x00014CE4; // type:func
+func_00004A8C = 0x00004DB8; // type:func
