@@ -261,10 +261,12 @@ def main():
                 reasons["dtor not C++ (no vtable alias)"] += 1
                 continue
             names = [x for _, x in g["funcs"]]
-            if all(x.startswith(f"_ZN{CC.mangle_cls(cls)}C") for x in names):
+            if all(x.startswith(f"_ZN{CC.mangle_cls(cls)}C") for x in names) and not any(
+                    e.kind == "cfunc" and e.name in names and not re.search(rf"^{cls}::{cls}\(", e.text, re.M)
+                    for lst in comp.values() for _, e in lst):
                 reasons["done"] += 1
                 continue
-            if any(x.startswith("_Z") for x in names):
+            if any(x.startswith("_Z") and not x.startswith(f"_ZN{CC.mangle_cls(cls)}C") for x in names):
                 reasons["other mangled names"] += 1
                 continue
             size = g["sizes"][0]
