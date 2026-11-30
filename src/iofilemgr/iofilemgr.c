@@ -8,6 +8,13 @@
 #include "k1.h"
 #include "iofilemgr_decls.h"
 
+/* user-buffer check as an inline predicate: its early `return 1` makes the k1 test a branch-likely */
+static inline s32 k1BufOk(const void *p, u32 size) {
+    if (!k1IsUserMode())
+        return 1;
+    return (((u32)p | size | ((u32)p + size)) >> 31) == 0;
+}
+
 #if FW_VERSION >= 330
 INCLUDE_ASM("nonmatchings/iofilemgr", func_00000000);
 
@@ -757,7 +764,62 @@ s32 is_async_busy(SceIoIob *iob) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/iofilemgr", do_get_async_stat);
+s32 do_get_async_stat(SceUID fd, s64 *res, s32 poll, s32 cb) {
+    SceIoIob *iob;
+    u32 bits;
+    u32 oldK1;
+    s32 ret;
+
+    oldK1 = shiftK1();
+    if (!k1BufOk(res, 8)) {
+        Kprintf("iofilemgr.c:%s:Overrange pointer and size\n", "do_get_async_stat");
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    ret = validate_fd(fd, 0, 1, 1, &iob);
+    if (ret < 0) {
+        setK1(oldK1);
+        return ret;
+    }
+    if (iob->asyncThread == 0) {
+        goto noasync;
+    }
+    ret = sceKernelPollEventFlag(iob->asyncEvFlag, 5, 0x20, &bits);
+    if (ret != 0) {
+        if ((bits & 1) == 0) {
+            goto noasync;
+        }
+        if (poll) {
+            setK1(oldK1);
+            return 1;
+        }
+        if (cb) {
+            ret = sceKernelWaitEventFlagCB(iob->asyncEvFlag, 5, 0x20, &bits, NULL);
+        } else {
+            ret = sceKernelWaitEventFlag(iob->asyncEvFlag, 5, 0x20, &bits, NULL);
+        }
+        if (ret < 0) {
+            setK1(oldK1);
+            return ret;
+        }
+    }
+    *res = iob->asyncRet;
+    if (iob->asyncClosed) {
+        free_iob(iob);
+    } else {
+        ret = sceKernelSignalSema(iob->asyncSema, 1);
+        if (ret < 0) {
+            setK1(oldK1);
+            return ret;
+        }
+    }
+    setK1(oldK1);
+    return 0;
+
+noasync:
+    setK1(oldK1);
+    return 0x8002032A;
+}
 #endif
 
 #if FW_VERSION < 282
@@ -922,7 +984,36 @@ INCLUDE_ASM("nonmatchings/iofilemgr", sceIoReopen);
 #if FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/iofilemgr", D_0000466C);
 
-INCLUDE_ASM("nonmatchings/iofilemgr", do_read);
+s32 do_read(SceUID fd, void *data, SceSize size, s32 async) {
+    SceIoIob *iob;
+    u32 oldK1;
+    s32 ret;
+
+    oldK1 = shiftK1();
+    if (!k1BufOk(data, size)) {
+        Kprintf(D_0000466C, "do_read", data, size);
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    ret = validate_fd(fd, 1, 4, 0, &iob);
+    if (ret < 0) {
+        setK1(oldK1);
+        return ret;
+    }
+    if (iob->i_de->d_dp->dt_func->df_read == NULL) {
+        setK1(oldK1);
+        return 0x80020325;
+    }
+    if (!async) {
+        ret = iob->i_de->d_dp->dt_func->df_read(iob, data, size);
+    } else {
+        iob->asyncArgs[0] = (s32)data;
+        iob->asyncArgs[1] = size;
+        ret = start_async(iob, 3);
+    }
+    setK1(oldK1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 282
@@ -936,7 +1027,36 @@ s32 sceIoReadAsync(SceUID fd, void *data, SceSize size) {
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/iofilemgr", do_write);
+s32 do_write(SceUID fd, const void *data, SceSize size, s32 async) {
+    SceIoIob *iob;
+    u32 oldK1;
+    s32 ret;
+
+    oldK1 = shiftK1();
+    if (!k1BufOk(data, size)) {
+        Kprintf(D_0000466C, "do_write", data, size);
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    ret = validate_fd(fd, 2, 2, 0, &iob);
+    if (ret < 0) {
+        setK1(oldK1);
+        return ret;
+    }
+    if (iob->i_de->d_dp->dt_func->df_write == NULL) {
+        setK1(oldK1);
+        return 0x80020325;
+    }
+    if (!async) {
+        ret = iob->i_de->d_dp->dt_func->df_write(iob, data, size);
+    } else {
+        iob->asyncArgs[0] = (s32)data;
+        iob->asyncArgs[1] = size;
+        ret = start_async(iob, 4);
+    }
+    setK1(oldK1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 282
