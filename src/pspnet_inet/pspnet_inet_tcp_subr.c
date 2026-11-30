@@ -2929,7 +2929,9 @@ void sppp_pap_scr(struct sppp *sp) {
 }
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_0002A50C);
+void func_0002A50C(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0x254) = (s32) (M2C_FIELD(arg0, s32 *, 0x254) | 8);
+}
 
 void func_0002A548(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x18C) != 2) {
