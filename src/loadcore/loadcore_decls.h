@@ -221,6 +221,17 @@ typedef struct {
     u32 linkedLoadCoreStubs; /* 0x2C */
 } SceLoadCore;
 
+/* 1.00 allocated-block record (0x1C bytes); flags: low 16 = type (0x200), 0x10000 = allocated */
+typedef struct {
+    u32 unk0;
+    u32 unk4;
+    u32 flags; /* 0x8 */
+    SceUID memId; /* 0xC */
+    u32 unk10;
+    u32 unk14;
+    u32 unk18;
+} SceLoadCoreAllocBlock;
+
 struct Unk_LoadCoreForKernel_C0913394_0 {
     u8 pad0[0xD4];
     s32 unkD4;

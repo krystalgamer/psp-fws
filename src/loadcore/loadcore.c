@@ -1063,7 +1063,20 @@ INCLUDE_ASM("nonmatchings/loadcore", func_00002528);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/loadcore", func_00001ED4);
+void func_00001ED4(void *arg) {
+    u32 i;
+    SceLoadCoreAllocBlock *e;
+
+    for (i = 0; i < *(u32 *)((u8 *)arg + 0x1C); i++) {
+        e = &(*(SceLoadCoreAllocBlock **)((u8 *)arg + 0x20))[i];
+        if ((e->flags & 0xFFFF) == 0x200) {
+            if ((e->flags & 0x10000) != 0) {
+                sceKernelFreePartitionMemory(e->memId);
+                e->flags &= ~0x10000;
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/loadcore", func_00001F94);
 #endif
