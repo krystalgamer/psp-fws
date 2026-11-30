@@ -2968,7 +2968,7 @@ void rtable_init(void **table);
 void rtalloc(struct route *ro);
 struct rtentry *rtalloc1(struct sockaddr *dst, s32 report);
 void rtfree(struct rtentry *rt);
-s32 rtinit(s32, s32, s32);
+s32 rtinit(struct ifaddr *ifa, s32 cmd, s32 flags);
 s32 rtioctl(u32 cmd, void *data);
 void rtredirect(struct sockaddr *dst, struct sockaddr *gateway, struct sockaddr *netmask, s32 flags,
                 struct sockaddr *src, struct rtentry **rtp);

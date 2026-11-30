@@ -389,7 +389,7 @@
   "rtalloc": "void rtalloc(struct route *ro);",
   "rtalloc1": "struct rtentry *rtalloc1(struct sockaddr *dst, s32 report);",
   "rtfree": "void rtfree(struct rtentry *rt);",
-  "rtinit": "s32 rtinit(s32, s32, s32);",
+  "rtinit": "s32 rtinit(struct ifaddr *ifa, s32 cmd, s32 flags);",
   "rtioctl": "s32 rtioctl(u32 cmd, void *data);",
   "rtredirect": "void rtredirect(struct sockaddr *dst, struct sockaddr *gateway, struct sockaddr *netmask, s32 flags,\n                struct sockaddr *src, struct rtentry **rtp);",
   "rtrequest": "s32 rtrequest(s32 req, struct sockaddr *dst, struct sockaddr *gateway, struct sockaddr *netmask, s32 flags, struct rtentry **ret_nrt);",
