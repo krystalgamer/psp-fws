@@ -91,7 +91,29 @@ s32 module_start(SceSize args, void *argp)
 
 INCLUDE_RODATA("nonmatchings/utility", D_00006C98);
 
+#if FW_VERSION == 100
+s32 sceUtilityInit(void)
+{
+    D_000050F0 = sceKernelCreateSema("SceUtility1", 0, 1, 1, NULL);
+    if (D_000050F0 < 0)
+        return 0x80000041;
+    D_000050F4 = sceKernelCreateSema("SceUtility2", 0, 0, 1, NULL);
+    if (D_000050F4 < 0)
+        return 0x80000041;
+    D_000050F8 = sceKernelCreateSema("SceUtility3", 0, 0, 1, NULL);
+    if (D_000050F8 < 0)
+        return 0x80000041;
+    D_00005100 = 0;
+    D_00005104 = 0;
+    D_0000510C = 0;
+    D_000050F0 = -1;
+    func_00002584();
+    sceKernelRegisterSysEventHandler(&D_00004F80);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/utility", sceUtilityInit);
+#endif
 
 #if FW_VERSION == 201
 s32 sceUtilityEnd(void) {
