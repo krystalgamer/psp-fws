@@ -19,6 +19,17 @@ struct D_0000404C_s {
     volatile u16 unk2;
 };
 
+typedef struct {
+    s32 enabled;
+    s32 suspended;
+    s32 unk8;
+    u32 baseAddr;
+    u32 width;
+    u32 bufferWidth;
+    s32 pixelFormat;
+} SceDmacplusLcdcState;
+#define g_lcdc (*(volatile SceDmacplusLcdcState *)&D_00002F40)
+
 extern s32 D_00002E80;
 extern M2C_UNK D_00002EC8;
 extern s32 D_00002EEC;
@@ -28,6 +39,7 @@ extern s32 D_00002F4C;
 extern s32 D_00002F50;
 extern s32 D_00002F54;
 extern s32 D_00002F58;
+extern u8 D_00002F80[];
 extern s32 D_00002F88;
 extern s32 D_00002F8C;
 extern s32 D_00002F90;

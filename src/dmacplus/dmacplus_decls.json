@@ -70,7 +70,8 @@
  },
  "types": {
   "D_00004034_s": "struct D_00004034_s {\n    s32 unk0;\n    s32 unk4;\n    s32 unk8;\n    u32 unkC;\n    u32 unk10;\n    u32 unk14;\n    u32 unk18;\n};",
-  "D_0000404C_s": "struct D_0000404C_s {\n    s16 unk0;\n    volatile u16 unk2;\n};"
+  "D_0000404C_s": "struct D_0000404C_s {\n    s16 unk0;\n    volatile u16 unk2;\n};",
+  "SceDmacplusLcdcState": "typedef struct {\n    s32 enabled;\n    s32 suspended;\n    s32 unk8;\n    u32 baseAddr;\n    u32 width;\n    u32 bufferWidth;\n    s32 pixelFormat;\n} SceDmacplusLcdcState;\n#define g_lcdc (*(volatile SceDmacplusLcdcState *)&D_00002F40)"
  },
  "vars": {
   "D_00002E80": "extern s32 D_00002E80;",
@@ -82,6 +83,7 @@
   "D_00002F50": "extern s32 D_00002F50;",
   "D_00002F54": "extern s32 D_00002F54;",
   "D_00002F58": "extern s32 D_00002F58;",
+  "D_00002F80": "extern u8 D_00002F80[];",
   "D_00002F88": "extern s32 D_00002F88;",
   "D_00002F8C": "extern s32 D_00002F8C;",
   "D_00002F90": "extern s32 D_00002F90;",

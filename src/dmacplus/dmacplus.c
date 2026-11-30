@@ -305,7 +305,25 @@ INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusLcdcResume);
 
 INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusLcdcSetBaseAddr);
 
+#if FW_VERSION < 260
+s32 sceDmacplusLcdcSetFormat(u32 width, u32 bufferWidth, s32 pixelFormat) {
+    if ((width & 7) != 0 || (bufferWidth & 0x3F) != 0)
+        return 0x80000104;
+    if (pixelFormat >= 4)
+        return 0x80000108;
+    if (g_lcdc.suspended == 0 && g_lcdc.enabled != 0)
+        return 0x80000021;
+    g_lcdc.pixelFormat = pixelFormat;
+    g_lcdc.width = width;
+    g_lcdc.bufferWidth = bufferWidth;
+    *(volatile u32 *)0xBC800108 = width;
+    *(volatile u32 *)0xBC80010C = bufferWidth;
+    *(volatile u32 *)0xBC800104 = pixelFormat;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusLcdcSetFormat);
+#endif
 
 #if FW_VERSION < 282
 s32 sceDmacplusLcdcGetFormat(s32 *arg0, s32 *arg1, s32 *arg2) {
@@ -366,7 +384,25 @@ s32 sceDmacplusLcdcGetBaseAddr(void) {
 }
 #endif
 
+#if FW_VERSION < 260
+s32 sceDmacplusLcdcDisable(void) {
+    s32 intr;
+    s32 old;
+    u32 v;
+
+    old = g_lcdc.enabled;
+    if (old == 1) {
+        intr = sceKernelCpuSuspendIntr();
+        v = *(volatile u32 *)0xBC800110 & ~1;
+        g_lcdc.enabled = 0;
+        *(volatile u32 *)0xBC800110 = v;
+        sceKernelCpuResumeIntrWithSync(intr);
+    }
+    return old;
+}
+#else
 INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusLcdcDisable);
+#endif
 
 #if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/dmacplus", func_00000D14);
@@ -658,7 +694,17 @@ s32 sceDmacplusMe2ScInit(void) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusMe2ScEnd);
+s32 sceDmacplusMe2ScEnd(void) {
+    s32 intr;
+
+    intr = sceKernelCpuSuspendIntr();
+    *(volatile u32 *)0xBC8001B0 = 0;
+    sceKernelReleaseSubIntrHandler(0x15, 7);
+    sceKernelReleaseSubIntrHandler(0x15, 6);
+    sceKernelDeleteEventFlag(D_00004020);
+    sceKernelCpuResumeIntrWithSync(intr);
+    return 0;
+}
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 s32 sceDmacplusMe2ScQuerySuspend(void) {
