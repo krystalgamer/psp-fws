@@ -64,6 +64,7 @@ s32 func_000006B4(s32 arg0, s32 arg1);
 s32 func_00000D18(void);
 s32 func_00001328(void);
 s32 func_00001334(s32 arg0);
+s32 func_00001678();
 s32 func_0000177C(void);
 s32 func_00001798(void);
 s32 func_00001A64(void);

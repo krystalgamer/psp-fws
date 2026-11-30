@@ -101,7 +101,41 @@ s32 sceDmacplusAcquireIntr(u32 ch) {
     return bit;
 }
 
+#if FW_VERSION < 260
+s32 func_00000288(s32 intrNum, void *arg, s32 x) {
+    u32 enabled;
+    s32 i;
+    s32 sub;
+    u32 mask;
+
+    enabled = D_00002F00;
+    i = 0;
+    sub = 0;
+    do {
+        if (sub != 0) {
+            mask = 1 << i;
+            if (*(volatile u32 *)0xBC800004 & mask) {
+                *(volatile u32 *)0xBC800008 = mask;
+                if (enabled & (1 << sub))
+                    sceKernelCallSubIntrHandler(intrNum, sub, sub, x);
+            }
+        }
+        {
+            u32 m = 1 << i;
+            if (*(volatile u32 *)0xBC80000C & m) {
+                *(volatile u32 *)0xBC800010 = m;
+                if (enabled & (1 << (sub + 1)))
+                    sceKernelCallSubIntrHandler(intrNum, sub + 1, sub + 1, x);
+            }
+        }
+        sub += 2;
+        i++;
+    } while (sub < 10);
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/dmacplus", func_00000288);
+#endif
 
 #if FW_VERSION < 260
 s32 module_start(void) {
@@ -474,7 +508,28 @@ INCLUDE_RODATA("nonmatchings/dmacplus", D_00002E9C);
 INCLUDE_RODATA("nonmatchings/dmacplus", D_00002EC8);
 #endif
 
+#if FW_VERSION < 260
+s32 sceDmacplusAvcInit(void) {
+    s32 intr;
+
+    intr = sceKernelCpuSuspendIntr();
+    memset(&D_00003FC0, 0, 0x50);
+    M2C_FIELD(&D_00003FC0, u32 *, 0x38) = *(volatile u32 *)0xBC800150;
+    M2C_FIELD(&D_00003FC0, u32 *, 0x3C) = *(volatile u32 *)0xBC800154;
+    M2C_FIELD(&D_00003FC0, u32 *, 0x40) = *(volatile u32 *)0xBC800158;
+    M2C_FIELD(&D_00003FC0, u32 *, 0x44) = *(volatile u32 *)0xBC80015C;
+    M2C_FIELD(&D_00003FC0, s32 *, 0) = sceKernelCreateEventFlag("SceDmacplusAvc", 0x201, 0, NULL);
+    sceKernelRegisterSubIntrHandler(0x15, 3, func_00001678, NULL);
+    sceKernelRegisterSubIntrHandler(0x15, 2, func_0000177C, NULL);
+    sceKernelEnableSubIntr(0x15, 3);
+    sceKernelEnableSubIntr(0x15, 2);
+    *(volatile u32 *)0xBC800160 = 0;
+    sceKernelCpuResumeIntrWithSync(intr);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusAvcInit);
+#endif
 
 s32 sceDmacplusAvcEnd(void) {
     s32 intr;

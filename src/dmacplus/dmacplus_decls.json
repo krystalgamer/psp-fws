@@ -6,6 +6,7 @@
   "func_00000D18": "s32 func_00000D18(void);",
   "func_00001328": "s32 func_00001328(void);",
   "func_00001334": "s32 func_00001334(s32 arg0);",
+  "func_00001678": "s32 func_00001678();",
   "func_0000177C": "s32 func_0000177C(void);",
   "func_00001798": "s32 func_00001798(void);",
   "func_00001A64": "s32 func_00001A64(void);",
