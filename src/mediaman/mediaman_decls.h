@@ -56,6 +56,7 @@ extern s32 D_00001300;
 extern s32 D_00001304;
 extern s32 D_00001328;
 extern s32 D_0000132C;
+extern s32 D_00002920[];
 extern M2C_UNK D_00002980;
 extern s32 D_00002AE0;
 extern s32 D_00002AF0;

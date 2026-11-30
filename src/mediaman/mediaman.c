@@ -157,7 +157,26 @@ s32 module_start(void) {
     return func_00000138() != 0;
 }
 
-INCLUDE_ASM("nonmatchings/mediaman", func_00000138);
+s32 func_00000138(void) {
+    s32 ret;
+
+    ret = func_000002E0();
+    if (ret != 0)
+        return ret;
+    ret = func_0000221C();
+    if (ret != 0)
+        return ret;
+    sceUmdCallBackInit();
+    sceUmdSetDriveStatus(0);
+    ret = sceKernelRegisterSysEventHandler(&D_00002920);
+    if (ret != 0) {
+        func_00002248();
+        func_00000248();
+        return ret;
+    }
+    sceUmdSetAssignedFlag(0);
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/mediaman", sceUmdCallBackInit);
 
