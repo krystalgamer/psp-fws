@@ -23,9 +23,7 @@ INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000935D8);
 
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000EF900);
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000EF9C0);
-#else
+#if FW_VERSION < 280
 s32 func_000EF9C0(void *arg0, float fparg0) {
     s32 var_v0;
 
@@ -36,6 +34,8 @@ s32 func_000EF9C0(void *arg0, float fparg0) {
     }
     return var_v0;
 }
+#else
+INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000EF9C0);
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282

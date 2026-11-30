@@ -46,13 +46,7 @@ INCLUDE_ASM("nonmatchings/paf_0EE3AC", _ZN3paf10PhProgress18RequestChangeValueEf
 
 #if FW_VERSION >= 280
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", _ZN3paf10PhProgress9StopValueEi);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 280
-INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_00092630);
-#endif
-
-#if FW_VERSION == 100
+#else
 s32 func_00092630(void *arg0, float fparg0) {
     s32 var_v0;
 
