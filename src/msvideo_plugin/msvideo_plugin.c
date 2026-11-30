@@ -2416,9 +2416,25 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00017F80);
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00001AE8);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00001B2C);
+#endif
 
+#if FW_VERSION < 201
+void func_00001C08(void **arg0) {
+    M2C_FIELD(*arg0, s32 (**)(void *, s32, s32), 0x6C)(arg0, 6, 9);
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00001C08);
+#endif
 
+#if FW_VERSION < 201
+void func_00001C30(void **arg0) {
+    M2C_FIELD(*arg0, s32 (**)(void *, s32, s32), 0x6C)(arg0, 6, 3);
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00001C30);
 #endif
 

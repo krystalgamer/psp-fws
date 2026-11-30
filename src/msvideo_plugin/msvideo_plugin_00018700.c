@@ -1416,7 +1416,9 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00020A8C);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00020AC8);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00020B08);
+void func_00020B08(void **arg0, s32 arg1, s32 arg2) {
+    M2C_FIELD(*arg0, s32 (**)(void *, s32, s32), 0xC)(arg0, arg1, arg2 & 0xFF);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1448,7 +1450,9 @@ void func_00020B74(struct Unk_vt_func_00020B74_arg0 **arg0) {
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00020B98);
+void func_00020B98(void **arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_FIELD(*arg0, s32 (**)(void *, s32, s32, s32), 0x1C)(arg0, arg1, arg2, arg3 & 0xFF);
+}
 #endif
 
 #if FW_VERSION < 201
