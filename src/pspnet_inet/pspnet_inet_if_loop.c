@@ -278,7 +278,39 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_00010B84);
 INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_00010C08);
 #endif
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", in_purgeaddr);
+void in_purgeaddr(struct ifaddr *ifa, struct ifnet *ifp) {
+    struct in_ifaddr *ia = (void *)ifa;
+
+    func_00011D04((u8 *)ifp, (u8 *)ia);
+    LIST_REMOVE(ia, ia_hash);
+    TAILQ_REMOVE(&ifp->if_addrlist, &ia->ia_ifa, ifa_list);
+    if (--ia->ia_ifa.ifa_refcnt == 0)
+        _sce_pspnet_ifafree(&ia->ia_ifa);
+    TAILQ_REMOVE(&in_ifaddrhead, ia, ia_list);
+    if (ia->ia_allhosts != NULL)
+        in_delmulti(ia->ia_allhosts);
+    if (ia->ia_multiaddrs.lh_first != NULL && ifp->if_output != _sce_pspnet_if_nulloutput)
+        func_00012230(ia);
+    if (--ia->ia_ifa.ifa_refcnt == 0)
+        _sce_pspnet_ifafree(&ia->ia_ifa);
+    /* inlined in_setmaxmtu() */
+    {
+        struct in_ifaddr *ia;
+        struct ifnet *ifp;
+        u32 maxmtu = 0;
+
+        for (ia = in_ifaddrhead.tqh_first; ia != NULL; ia = ia->ia_list.tqe_next) {
+            if ((ifp = ia->ia_ifp) == NULL)
+                continue;
+            if ((ifp->if_flags & (IFF_UP | IFF_LOOPBACK)) != IFF_UP)
+                continue;
+            if (ifp->if_mtu > maxmtu)
+                maxmtu = ifp->if_mtu;
+        }
+        if (maxmtu)
+            in_maxmtu = maxmtu;
+    }
+}
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_00011968);

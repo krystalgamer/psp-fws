@@ -775,6 +775,7 @@ struct in_ifaddr {
     struct sockaddr_in ia_dstaddr;      /* 0x6C ia_broadaddr */
     struct sockaddr_in ia_sockmask;     /* 0x7C */
     struct { struct in_multi *lh_first; } ia_multiaddrs; /* 0x8C */
+    struct in_multi *ia_allhosts;       /* 0x90 */
 };
 
 /* struct in_multi (netinet/in_var.h; SCE field order) */
