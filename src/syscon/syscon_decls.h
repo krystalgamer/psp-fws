@@ -4,10 +4,19 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct {
+    void *volatile func;
+    volatile u32 gp;
+    void *volatile arg;
+} SceSysconCallback;
+
 struct D_00004600_s {
-    u8 pad0[0x24];
+    volatile s32 unk0;
+    u8 pad4[0x20];
     volatile s32 unk24;
-    u8 pad28[0x10];
+    u8 pad28[0x8];
+    volatile s32 unk30;
+    u8 pad34[0x4];
     volatile u8 unk38;
     volatile u8 unk39;
     volatile u8 unk3A;
@@ -16,18 +25,26 @@ struct D_00004600_s {
     volatile u8 unk3D;
     volatile u8 unk3E;
     volatile u8 unk3F;
-    volatile u8 unk40;
-    volatile u8 unk41;
-    volatile u8 unk42;
-    volatile u8 unk43;
-    volatile u8 unk44;
-    volatile u8 unk45;
-    volatile u8 unk46;
-    volatile u8 unk47;
-    volatile u8 unk48;
-    u8 pad49[0x1];
-    volatile u8 unk4A;
-    u8 pad4B[0xC1];
+    union {
+        struct {
+            volatile u8 unk40;
+            volatile u8 unk41;
+            volatile u8 unk42;
+            volatile u8 unk43;
+            volatile u8 unk44;
+            volatile u8 unk45;
+            volatile u8 unk46;
+            volatile u8 unk47;
+            volatile u8 unk48;
+            u8 pad49[0x1];
+            volatile u8 unk4A;
+        };
+        struct {
+            u8 pad40[0x8];
+            SceSysconCallback cb[16];
+        } cbs;
+    };
+    u8 pad108[0x4];
     volatile s32 unk10C;
     u8 pad110[0x20];
     volatile s32 unk130;
@@ -95,6 +112,7 @@ extern s32 D_00004540;
 extern s32 D_00004560;
 extern s32 D_00004564;
 extern s32 D_00004568;
+extern s32 D_000045C0[];
 extern struct D_00004600_s D_00004600;
 extern s32 D_00004628;
 extern s32 D_0000462C;
@@ -111,6 +129,7 @@ s32 func_00003078(void);
 s32 func_00003424(void);
 s32 func_000038C4(s32 cmd, void *ptr);
 s32 func_00003B1C(void);
+void func_00003BC4(u8 *cmd, s32 isNew);
 s32 module_start(void);
 M2C_UNK sceKernelDisableSubIntr(M2C_UNK, M2C_UNK);
 void sceSysconBatteryGetCap(s32 arg0);

@@ -150,11 +150,41 @@ s32 module_start(void) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/syscon", func_00000FF4);
-#else
-INCLUDE_ASM("nonmatchings/syscon", module_reboot_before);
 #endif
 
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 350)
+s32 module_reboot_before(void) {
+    D_00004600.unk30 = 1;
+    if (sceSysconCmdSync(0, 1) != 0) {
+        Kprintf("Syscon Cmd remained\n");
+        while (sceSysconCmdSync(0, 1) != 0)
+            sceKernelDelayThread(1000);
+    }
+    while (D_00004600.unk0 != 0)
+        sceKernelDelayThread(100000);
+    sceKernelUnregisterSysEventHandler(&D_000045C0);
+    sceKernelDisableSubIntr(4, 4);
+    sceKernelReleaseSubIntrHandler(4, 4);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 350
+INCLUDE_ASM("nonmatchings/syscon", module_reboot_before);
+#else
+s32 sceSysconEnd(void) {
+    while (D_00004600.unk0 != 0)
+        sceKernelDelayThread(100000);
+    sceKernelUnregisterSysEventHandler(&D_000045C0);
+    sceKernelDisableSubIntr(4, 4);
+    sceKernelReleaseSubIntrHandler(4, 4);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/syscon", sceSysconEnd);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 s32 func_00001120(void) {
@@ -1088,7 +1118,26 @@ s32 sceSysconResetDevice(s32 reset, s32 mode) {
 INCLUDE_ASM("nonmatchings/syscon", sceSysconResetDevice);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION >= 150
+#if FW_VERSION == 100
+s32 sceSysconPowerSuspend(u32 arg0) {
+    u8 buf[4];
+    s32 isNew;
+
+    isNew = (_sceSysconGetBaryonVersion() & 0xFF) == 1;
+    buf[0] = 0x36;
+    buf[1] = 3;
+    buf[2] = arg0;
+    buf[3] = ~(arg0 + 0x39);
+    sceKernelCpuSuspendIntr();
+    memcpy((void *)0x10000, func_00003BC4, (u32)sceKernelCpuSuspendIntr - (u32)func_00003BC4);
+    sceKernelDcacheWritebackAll();
+    sceKernelIcacheInvalidateAll();
+    ((void (*)(u8 *, s32))0x10000)(buf, isNew);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/syscon", sceSysconPowerSuspend);
 #endif
 

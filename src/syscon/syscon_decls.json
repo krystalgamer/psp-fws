@@ -12,6 +12,7 @@
   "func_00003424": "s32 func_00003424(void);",
   "func_000038C4": "s32 func_000038C4(s32 cmd, void *ptr);",
   "func_00003B1C": "s32 func_00003B1C(void);",
+  "func_00003BC4": "void func_00003BC4(u8 *cmd, s32 isNew);",
   "module_start": "s32 module_start(void);",
   "sceKernelDisableSubIntr": "M2C_UNK sceKernelDisableSubIntr(M2C_UNK, M2C_UNK);",
   "sceSysconBatteryGetCap": "void sceSysconBatteryGetCap(s32 arg0);",
@@ -114,7 +115,8 @@
   "sceSysconWritePommelReg": "void sceSysconWritePommelReg(s32 arg0, s32 arg1);"
  },
  "types": {
-  "D_00004600_s": "struct D_00004600_s {\n    u8 pad0[0x24];\n    volatile s32 unk24;\n    u8 pad28[0x10];\n    volatile u8 unk38;\n    volatile u8 unk39;\n    volatile u8 unk3A;\n    volatile u8 unk3B;\n    volatile u8 unk3C;\n    volatile u8 unk3D;\n    volatile u8 unk3E;\n    volatile u8 unk3F;\n    volatile u8 unk40;\n    volatile u8 unk41;\n    volatile u8 unk42;\n    volatile u8 unk43;\n    volatile u8 unk44;\n    volatile u8 unk45;\n    volatile u8 unk46;\n    volatile u8 unk47;\n    volatile u8 unk48;\n    u8 pad49[0x1];\n    volatile u8 unk4A;\n    u8 pad4B[0xC1];\n    volatile s32 unk10C;\n    u8 pad110[0x20];\n    volatile s32 unk130;\n    volatile s32 unk134;\n    volatile s32 unk138;\n};",
+  "D_00004600_s": "struct D_00004600_s {\n    volatile s32 unk0;\n    u8 pad4[0x20];\n    volatile s32 unk24;\n    u8 pad28[0x8];\n    volatile s32 unk30;\n    u8 pad34[0x4];\n    volatile u8 unk38;\n    volatile u8 unk39;\n    volatile u8 unk3A;\n    volatile u8 unk3B;\n    volatile u8 unk3C;\n    volatile u8 unk3D;\n    volatile u8 unk3E;\n    volatile u8 unk3F;\n    union {\n        struct {\n            volatile u8 unk40;\n            volatile u8 unk41;\n            volatile u8 unk42;\n            volatile u8 unk43;\n            volatile u8 unk44;\n            volatile u8 unk45;\n            volatile u8 unk46;\n            volatile u8 unk47;\n            volatile u8 unk48;\n            u8 pad49[0x1];\n            volatile u8 unk4A;\n        };\n        struct {\n            u8 pad40[0x8];\n            SceSysconCallback cb[16];\n        } cbs;\n    };\n    u8 pad108[0x4];\n    volatile s32 unk10C;\n    u8 pad110[0x20];\n    volatile s32 unk130;\n    volatile s32 unk134;\n    volatile s32 unk138;\n};",
+  "SceSysconCallback": "typedef struct {\n    void *volatile func;\n    volatile u32 gp;\n    void *volatile arg;\n} SceSysconCallback;",
   "SceSysconPacket": "typedef struct SceSysconPacket {\n    struct SceSysconPacket *next;\n    u32 status;\n    s32 semaId;\n    u8 tx[16];\n    u8 rx[16];\n    s32 (*callback)(struct SceSysconPacket *, void *argp);\n    u32 gp;\n    void *argp;\n    u32 time;\n    u32 delay;\n    u8 reserved[32];\n} SceSysconPacket;\ntypedef char chk_SceSysconPacket[(sizeof(SceSysconPacket) == 0x60) ? 1 : -1];",
   "zz_polestar_inline": "s32 sceSysconCmdExec(SceSysconPacket *packet, u32 flags);\ns32 func_0000193C(u32 val, s32 cmd, s32 size);\nstatic inline s32 rdPolestar(u8 reg, u32 *val) {\n    SceSysconPacket packet;\n    s32 ret;\n\n    packet.tx[0] = 0x4F;\n    packet.tx[1] = 3;\n    packet.tx[2] = reg;\n    ret = sceSysconCmdExec(&packet, 0);\n    if (ret < 0)\n        return ret;\n    *val = 0;\n    memcpy(val, &packet.rx[3], 2);\n    return 0;\n}\nstatic inline s32 wrPolestar(u8 reg, u32 val) {\n    return func_0000193C(((val & 0xFFFF) << 8) | reg, 0x4E, 5);\n}"
  },
@@ -144,6 +146,7 @@
   "D_00004560": "extern s32 D_00004560;",
   "D_00004564": "extern s32 D_00004564;",
   "D_00004568": "extern s32 D_00004568;",
+  "D_000045C0": "extern s32 D_000045C0[];",
   "D_00004600": "extern struct D_00004600_s D_00004600;",
   "D_00004628": "extern s32 D_00004628;",
   "D_0000462C": "extern s32 D_0000462C;"
