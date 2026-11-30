@@ -1417,7 +1417,86 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_00009B84);
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_0000A144);
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_0000A470);
+struct radix_node *func_0000A470(void *v_arg, struct radix_node_head *head, s32 *dupentry, struct radix_node nodes[2]) {
+    char *v = v_arg;
+    struct radix_node *top = head->rnh_treetop;
+    s32 head_off = top->rn_off, vlen = (s32)*((u8 *)v);
+    struct radix_node *t;
+    char *cp;
+    s32 b;
+    struct radix_node *tt;
+
+    /* inlined rn_search(v_arg, top) */
+    {
+        struct radix_node *x;
+        char *sv;
+
+        for (x = top, sv = v_arg; x->rn_b >= 0;) {
+            if (x->rn_bmask & sv[x->rn_off])
+                x = x->rn_r;
+            else
+                x = x->rn_l;
+        }
+        t = x;
+    }
+    cp = v + head_off;
+    {
+        char *cp2 = t->rn_key + head_off;
+        s32 cmp_res;
+        char *cplim = v + vlen;
+
+        while (cp < cplim)
+            if (*cp2++ != *cp++)
+                goto on1;
+        *dupentry = 1;
+        return t;
+    on1:
+        *dupentry = 0;
+        cmp_res = (cp[-1] ^ cp2[-1]) & 0xff;
+        for (b = (cp - v) << 3; cmp_res; b--)
+            cmp_res >>= 1;
+    }
+    {
+        struct radix_node *p, *x = top;
+        cp = v;
+        do {
+            p = x;
+            if (cp[x->rn_off] & x->rn_bmask)
+                x = x->rn_r;
+            else
+                x = x->rn_l;
+        } while (b > (u32)x->rn_b);
+        /* inlined rn_newpair(v_arg, b, nodes) */
+        {
+            void *nv = v_arg;
+            s32 nb = b;
+            struct radix_node *ntt = nodes, *nt = ntt + 1;
+            nt->rn_b = nb;
+            nt->rn_bmask = 0x80 >> (nb & 7);
+            nt->rn_l = ntt;
+            nt->rn_off = nb >> 3;
+            ntt->rn_b = -1;
+            ntt->rn_key = nv;
+            ntt->rn_p = nt;
+            ntt->rn_flags = nt->rn_flags = RNF_ACTIVE;
+            t = nt;
+        }
+        tt = t->rn_l;
+        if ((cp[p->rn_off] & p->rn_bmask) == 0)
+            p->rn_l = t;
+        else
+            p->rn_r = t;
+        x->rn_p = t;
+        t->rn_p = p;
+        if ((cp[t->rn_off] & t->rn_bmask) == 0) {
+            t->rn_r = x;
+        } else {
+            t->rn_r = tt;
+            t->rn_l = x;
+        }
+    }
+    return tt;
+}
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_0000A61C);
 

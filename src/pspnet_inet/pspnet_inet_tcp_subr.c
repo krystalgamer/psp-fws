@@ -3670,8 +3670,8 @@ void func_00028E80(void) {
     } while (disc_done || data_done);
 }
 
-s32 func_00028FA0(void *arg0) {
-    return func_00029C28(arg0, 0);
+void func_00028FA0(struct mbuf *m) {
+    func_00029C28(m, 0);
 }
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00028FBC);
