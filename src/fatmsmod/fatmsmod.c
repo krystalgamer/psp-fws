@@ -2118,7 +2118,31 @@ s32 func_00003A50(s32 unit, s32 arg) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/fatmsmod", func_00003AF4);
+#if FW_VERSION < 150
+s32 auto_assign_func(void)
+{
+    s32 blk = func_00004600();
+    s8 *dev = func_000045F4();
+    s32 ret;
+
+    if (*dev == 0) {
+        Kprintf("prfile_mod.c:%s:Attach failed, No Block device\n", "auto_assign_func");
+        return 0x80010013;
+    }
+    ret = sceIoAssign("ms0:", (char *)dev, "fatms0:", blk, NULL, 0);
+    g_autoAssignRes = ret;
+    if (ret != 0 && ret != 0x80020326)
+        Kprintf("prfile_mod.c:%s:Cannot assign, res:0x%x\n", "auto_assign_func", ret);
+    else
+        ret = 1;
+    ret = func_00003A50(0, ret);
+    if (ret < 0)
+        Kprintf("prfile_mod.c:%s:Callback fail\n", "auto_assign_func");
+    return ret;
+}
+#else
+INCLUDE_ASM("nonmatchings/fatmsmod", auto_assign_func);
+#endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/fatmsmod", D_000234E8);
