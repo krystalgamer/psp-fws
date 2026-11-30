@@ -760,6 +760,35 @@ def void_ok(mod, name, old, new):
     return True
 
 
+def dup_literals(mod):
+    """String literals that several asm functions of the module hold their own copy of."""
+    if getattr(mod, "_dups", None) is None:
+        import collections
+        c = collections.Counter()
+        for _, _, p in mod.funcs.values():
+            if p is not None and p.exists():
+                c.update(set(re.findall(r'\.asciz\s+("(?:[^"\\]|\\.)*")', p.read_text())))
+        mod._dups = {k for k, v in c.items() if v > 1}
+    return mod._dups
+
+
+def local_literals(mod, body):
+    """SCE's objects keep one copy of a literal per function; cc1 shares identical literals in a TU. A literal
+    other functions also hold becomes a function-local `static const char strN[]` (its own .rodata copy)."""
+    dups = dup_literals(mod)
+    head, sep, rest = body.partition("{\n")
+    decls, k = [], [0]
+
+    def rep(m):
+        if m[0] not in dups:
+            return m[0]
+        k[0] += 1
+        decls.append(f"    static const char str{k[0]}[] = {m[0]};\n")
+        return f"str{k[0]}"
+    rest = re.sub(r'"(?:[^"\\]|\\.)*"', rep, rest)
+    return head + sep + "".join(decls) + rest if decls else body
+
+
 def pure_callee(mod, name, body):
     """The draft calls a function its file defines earlier as side-effect free (`return K;` / empty) and drops
     the result: cc1 deletes such calls in the real file (not in the isolated test compile)."""
@@ -842,6 +871,7 @@ def _try_func(mod, name, header_ctx, target, seen):
             new_funcs[k] = v
     if pure_callee(mod, name, body):
         return _why(name, 'pure callee')
+    body = local_literals(mod, body)
     sig = body.split("{", 1)[0].strip() + ";"
     for k, v in list(new_funcs.items()) + [(name, sig)]:
         if k in mod.store["funcs"] and not same_decl(mod.store["funcs"][k], v):
@@ -1206,8 +1236,15 @@ def verify_and_revert(mod, args, accepted_now=()):
     src = mod.all_text()
     strings = [n for n in accepted_now if re.search(rf"\b{n}\([^;{{]*\)\s*{{\n(?:(?!^}}).)*\"", src, re.M | re.S)]
     if strings:
-        revert(mod, args, strings)
-        print(f"reverted {len(strings)} functions with string literals (data layout)")
+        # only the string functions that break the data layout (bisect), else all of them
+        culprits = find_culprits(mod, args, strings, max_builds=24)
+        if culprits is not None:
+            print(f"reverted {len(culprits)} of {len(strings)} functions with string literals (data layout): "
+                  f"{', '.join(culprits[:10])}")
+            strings = culprits
+        else:
+            revert(mod, args, strings)
+            print(f"reverted {len(strings)} functions with string literals (data layout)")
         if full_build_ok(args):
             return
     rest = [n for n in accepted_now if n not in strings]
