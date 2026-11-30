@@ -1122,11 +1122,11 @@ INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_0005C768);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_0005C7DC);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004F644", _ZN17Class_0005FCC0_b2D2Ev);
+INCLUDE_ASM("nonmatchings/music_plugin_0004F644", _ZN20Class_0005FCC0_b2_b2D2Ev);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004F644", _ZN17Class_0005FCC0_b2D1Ev);
+INCLUDE_ASM("nonmatchings/music_plugin_0004F644", _ZN20Class_0005FCC0_b2_b2D1Ev);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004F644", _ZN17Class_0005FCC0_b2D0Ev);
+INCLUDE_ASM("nonmatchings/music_plugin_0004F644", _ZN20Class_0005FCC0_b2_b2D0Ev);
 #endif
 
 #if FW_VERSION == 250
@@ -1223,6 +1223,8 @@ INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_0005DD68);
 INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_0005DF44);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0004F644", D_0008A0E0);
+
+__asm__(".globl _ZTV20Class_0005FCC0_b2_b2\n_ZTV20Class_0005FCC0_b2_b2 = D_0008A0E0 - 8\n");
 
 __asm__(".globl _ZTV17Class_0005FCC0_b2\n_ZTV17Class_0005FCC0_b2 = D_0008A0E0 - 8\n");
 
