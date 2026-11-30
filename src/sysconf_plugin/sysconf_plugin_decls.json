@@ -1,8 +1,15 @@
 {
+ "cxx_prelude": [
+  "#pragma interface"
+ ],
  "funcs": {
   "InputDevice_PspPad_Lock": "M2C_UNK InputDevice_PspPad_Lock();",
   "InputDevice_PspPad_Unlock": "M2C_UNK InputDevice_PspPad_Unlock();",
   "Job_Start": "M2C_UNK Job_Start(M2C_UNK, s32 (*)(), M2C_UNK, M2C_UNK, M2C_UNK, void (*)());",
+  "_ZN14Class_000187C8D0Ev": "void _ZN14Class_000187C8D0Ev(M2C_UNK **arg0);",
+  "_ZN14Class_000187C8D1Ev": "void _ZN14Class_000187C8D1Ev(M2C_UNK **arg0);",
+  "_ZN14Class_0001A668D0Ev": "void _ZN14Class_0001A668D0Ev(M2C_UNK **arg0);",
+  "_ZN14Class_0001A668D1Ev": "void _ZN14Class_0001A668D1Ev(M2C_UNK **arg0);",
   "_ZN3paf4View12PageActivateEPKc": "M2C_UNK _ZN3paf4View12PageActivateEPKc(void *self, char *);",
   "_ZN3paf4View6UnloadEPS0_PFvPKcE": "M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(s32, M2C_UNK *);",
   "_ZN3paf4View8PageOpenEPKcii": "M2C_UNK _ZN3paf4View8PageOpenEPKcii(s32, M2C_UNK *, M2C_UNK, M2C_UNK);",
@@ -333,6 +340,8 @@
  },
  "types": {
   "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int ShowButtonNavigation_Back(bool);\n    int ShowButtonNavigation_Enter(bool);\n}\n}\nextern \"C++\" {\nnamespace vsh {\n    int BusyIcon_Dec();\n    int BusyIcon_Inc();\n    int GetString_Back();\n    int GetString_Enter();\n    int RemoveConfig(int);\n}\n}\nextern \"C++\" {\nnamespace paf {\n    int Sleep(int);\n}\n}\nclass PageManager {\npublic:\n    int Clear();\n    static int Exit();\n};\nnamespace paf {\nclass PhHandler {\npublic:\n    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);\n};\n}\nextern \"C++\" {\nnamespace vsh {\n    RetByValue SetButtonNavigationString_Back(wchar_t const*);\n    RetByValue SetButtonNavigationString_Enter(wchar_t const*);\n}\n}\n#endif",
+  "Class_000187C8": "#ifdef __cplusplus\n/* vtable _ZTV14Class_000187C8 is data (vptr = label - 8 + 8) */\nclass Class_000187C8 {\npublic:\n    virtual ~Class_000187C8();\n};\n#endif",
+  "Class_0001A668": "#ifdef __cplusplus\n/* vtable _ZTV14Class_0001A668 is data (vptr = label - 8 + 8) */\nclass Class_0001A668 {\npublic:\n    virtual ~Class_0001A668();\n};\n#endif",
   "Class_0001EF18": "#ifdef __cplusplus\n/* vtable _ZTV14Class_0001EF18: D_0001EF18 - 8; D2 not in the binary */\nclass Class_0001EF18 {\npublic:\n    virtual ~Class_0001EF18();\n};\n#endif",
   "D_0001F31C_s": "struct D_0001F31C_s {\n    u8 pad0[0x8];\n    volatile s32 unk8;\n};",
   "Unk_func_00000824_temp_a0": "struct Unk_func_00000824_temp_a0 {\n    u8 pad0[0x4];\n    s32 unk4;\n};",

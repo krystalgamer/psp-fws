@@ -252,3 +252,5 @@ vshRegSysconfGetThemeSystemColor = 0x000183A8; // type:func
 vsh_FE0FDCDB = 0x000183B0; // type:func
 _ZN14Class_0001EF18D1Ev = 0x00017B18; // type:func
 _ZN14Class_0001EF18D0Ev = 0x00017B40; // type:func
+_ZN14Class_0001A668D1Ev = 0x00001C0C; // type:func
+_ZN14Class_0001A668D0Ev = 0x00001C1C; // type:func
