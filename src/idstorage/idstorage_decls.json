@@ -28,9 +28,10 @@
   "sceNandUnlock": "s32 sceNandUnlock(void);"
  },
  "types": {
-  "SceIdStorage": "typedef struct {\n    u16 keyId;\n    u8 state;\n    u8 unk3;\n} SceIdStorageItem;\ntypedef struct {\n    s32 fpl;\n    s32 sema;\n    s32 owner;\n    s32 pagesPerBlock;\n    u32 unk10;\n    u8 formatted;\n    u8 unk15;\n    u8 dirty;\n    u8 unk17;\n    u32 unk18;\n    u32 unk1C;\n    u16 index[512];\n    SceIdStorageItem store[32];\n    void *pool;\n} SceIdStorage;"
+  "SceIdStorage": "typedef struct {\n    u16 keyId;\n    u8 state;\n    u8 unk3;\n} SceIdStorageItem;\ntypedef struct {\n    s32 fpl;\n    s32 sema;\n    s32 owner;\n    s32 pagesPerBlock;\n    u32 unk10;\n    u8 formatted;\n    u8 unk15;\n    u8 dirty;\n    u8 unk17;\n    s16 indexPos; /* 0x18: block of the index (1.00) */\n    u16 unk1A;\n    u32 unk1C;\n    u16 index[512];\n    SceIdStorageItem store[32];\n    void *pool;\n} SceIdStorage;"
  },
  "vars": {
+  "D_0000217C": "extern char D_0000217C[];",
   "D_000021F0": "extern s32 D_000021F0;",
   "D_00006630": "extern SceIdStorage D_00006630;",
   "D_00006644": "extern u8 D_00006644;",
