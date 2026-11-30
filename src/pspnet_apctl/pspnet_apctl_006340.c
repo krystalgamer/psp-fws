@@ -1665,9 +1665,23 @@ void *func_00007504(void *dst, s32 c, s32 n) {
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00007184);
+int func_00007184(const void *s1, const void *s2, int n) {
+    const unsigned char *a = s1;
+    const unsigned char *b = s2;
 
-INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_000071CC);
+    for (; n > 0; n--) {
+        if (*a != *b) {
+            return (*a < *b) ? -1 : 1;
+        }
+        a++;
+        b++;
+    }
+    return 0;
+}
+
+void func_000071CC(const void *src, void *dst, s32 n) {
+    func_0000741C(dst, src, n);
+}
 #endif
 
 #if FW_VERSION < 151
