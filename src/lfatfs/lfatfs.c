@@ -4050,6 +4050,10 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_00008E24);
 INCLUDE_ASM("nonmatchings/lfatfs", df_open);
 #endif
 
+#if FW_VERSION < 103
+INCLUDE_ASM("nonmatchings/lfatfs", func_000087F8_h);
+#endif
+
 #if FW_VERSION >= 150 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/lfatfs", func_00009034);
 #endif
