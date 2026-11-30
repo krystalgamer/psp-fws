@@ -36,7 +36,11 @@ INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004B244);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004B2E0);
 
+INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004B370);
+
 INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004B3F8);
+
+INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004B488);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004B504);
 
@@ -48,6 +52,8 @@ s32 func_0004B640(s32 arg0, s32 *arg1) {
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004B650);
+
+INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004B910);
 
 void func_0004B918(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0xA) = 0;
@@ -185,6 +191,8 @@ s32 func_0004BD10(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004BD18);
 
+INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004BF34);
+
 void func_0004BF3C(s32 *arg0) {
     *arg0 = 0;
 }
@@ -229,6 +237,10 @@ INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004C290);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004C2DC);
 
+INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004C328);
+
+INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004C37C);
+
 s32 func_0004C384(s32 arg0) {
     return arg0 + 8;
 }
@@ -265,6 +277,10 @@ INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004C85C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004C8A8);
 
+INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004C8F4);
+
+INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004C948);
+
 s32 func_0004C950(s32 arg0) {
     return arg0 + 8;
 }
@@ -282,6 +298,8 @@ INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004CBB4);
 INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004CCBC);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004CD0C);
+
+INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004CD5C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004CD9C);
 
@@ -330,6 +348,8 @@ s32 func_0004D018(s32 arg0) {
 INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004D020);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004D1E4);
+
+INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004D2A0);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004D408);
 

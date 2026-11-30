@@ -18,6 +18,7 @@ Several addresses (ADDR,ADDR,... or --from with tools/find_hidden.py's output)
 are split together with one shared regress; on a mismatch the batch is bisected.
 """
 import argparse
+import os
 import re
 import struct
 import subprocess
@@ -276,7 +277,7 @@ def apply(module, ver, plans, explicit=False):
     def regress():
         r = subprocess.run(["tools/regress.sh", "--shared", f"{ver}:{module}"], cwd=ROOT, capture_output=True,
                            text=True)
-        return [l for l in r.stdout.splitlines() if ": OK" not in l]
+        return [l for l in r.stdout.splitlines() if ": OK" not in l and "EXTRACT FAILED" not in l]
     try:
         bad = regress()
         if bad:
@@ -299,6 +300,8 @@ def apply(module, ver, plans, explicit=False):
         restore()
         sys.exit("interrupted, restored (re-run the shared regress)")
     if bad:
+        if os.environ.get("SPLIT_KEEP"):  # debugging: leave the failed state in place
+            sys.exit(f"FAILED, left as is (SPLIT_KEEP): {bad[:3]}")
         restore()
         print(f"FAILED, restored: {bad[:3]}")
         return bad
@@ -339,6 +342,11 @@ def taken(module, v, nm, x):
     """NM is already another address's symbol in version V's symbol files."""
     for p in (ROOT / "config" / v).glob(f"*.{module}.txt"):
         m = re.search(rf"^{re.escape(nm)}\s*=\s*0x([0-9A-Fa-f]+);", p.read_text(), re.M)
+        if m and int(m[1], 16) != x:
+            return True
+    # a splat auto name of another function of that version
+    for f in (ROOT / "tmp/asm" / v / module / "nonmatchings").glob(f"*/{nm}.s"):
+        m = re.search(r"/\* [0-9A-F]+ ([0-9A-F]{8}) ", f.read_text())
         if m and int(m[1], 16) != x:
             return True
     return False

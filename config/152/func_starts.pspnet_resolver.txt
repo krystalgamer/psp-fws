@@ -1,2 +1,3 @@
 // hidden functions split out of their predecessors (tools/split_func.py)
 func_00001DB8 = 0x00001DB8; // type:func
+func_00001CEC_h = 0x00001CEC; // type:func

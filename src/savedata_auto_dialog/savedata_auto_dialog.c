@@ -2633,7 +2633,10 @@ void func_0000898C(s32 arg0, void *arg1) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000089F4);
+void func_000089F4(s32 **arg0, s32 arg1) {
+    func_0000BE84(arg0, arg1);
+    *arg0 = &D_0001FDE0;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150

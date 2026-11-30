@@ -666,6 +666,8 @@ void *func_00001CEC(void *s, int c, int n) {
 
 #if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/pspnet_resolver", func_00001CA4);
+
+INCLUDE_ASM("nonmatchings/pspnet_resolver", func_00001CEC_h);
 #endif
 
 #if FW_VERSION < 152
