@@ -107,7 +107,7 @@ typedef struct {
     u32 radr2;     /* 0xC */
 } SceGeStack;
 
-/* display list queue (1.00 layout) */
+/* display list queue */
 typedef struct {
     SceGeDisplayList *active_first;  /* 0x000: running list */
     SceGeDisplayList *active_last;   /* 0x004 */
@@ -115,9 +115,12 @@ typedef struct {
     SceGeDisplayList *free_last;     /* 0x00C */
     SceGeDisplayList lists[64];      /* 0x010 */
     SceUID drawingEvFlagId;          /* 0x810 */
-    s32 stackOff;                    /* 0x814 */
-    SceGeStack stack[32];            /* 0x818 */
-} SceGeQueue; /* 0xA18 */
+#if FW_VERSION >= 150
+    SceUID listEvFlagIds[2];         /* 0x814 */
+#endif
+    s32 stackOff;                    /* 0x814 (1.50+: 0x81C) */
+    SceGeStack stack[32];            /* 0x818 (1.50+: 0x820) */
+} SceGeQueue; /* 0xA18 (1.50+: 0xA20) */
 
 /* saved by _sceGeQueueSuspend (1.00) */
 typedef struct {

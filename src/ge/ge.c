@@ -787,16 +787,20 @@ s32 _sceGeQueueEnd(void) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 s32 _sceGeQueueEnd(void) {
-    sceKernelDeleteEventFlag(M2C_VFIELD(&D_00003ABC, s32, 0x810));
-    sceKernelDeleteEventFlag(M2C_VFIELD(&D_00003ABC, s32, 0x814));
-    sceKernelDeleteEventFlag(M2C_VFIELD(&D_00003ABC, s32, 0x818));
+    sceKernelDeleteEventFlag(g_AwQueue.drawingEvFlagId);
+    sceKernelDeleteEventFlag(g_AwQueue.listEvFlagIds[0]);
+    sceKernelDeleteEventFlag(g_AwQueue.listEvFlagIds[1]);
     return 0;
 }
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 282
 s32 _sceGeQueueStatus(void) {
+#if FW_VERSION < 201
+    return (g_AwQueue.active_first == NULL) ? 0 : -1;
+#else
     return (D_00003ABC == 0) ? 0 : -1;
+#endif
 }
 #endif
 
