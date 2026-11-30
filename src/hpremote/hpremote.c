@@ -622,7 +622,36 @@ INCLUDE_ASM("nonmatchings/hpremote", func_00001418);
 
 INCLUDE_ASM("nonmatchings/hpremote", func_00001658);
 
+#if FW_VERSION < 271
+s32 func_0000181C(u8 c) {
+    s32 intr;
+    s32 ret;
+    s32 tail;
+    s32 next;
+
+    intr = sceKernelCpuSuspendIntr();
+    ret = 0x80000021;
+    if (*(volatile s32 *)&D_00002080.txCount != 0 && (*(volatile u32 *)0xBE500018 & 0x20) == 0)
+        func_0000030C();
+    if (*(volatile s32 *)&D_00002080.txCount == 0 && (*(volatile u32 *)0xBE500018 & 0x20) == 0) {
+        *(volatile u32 *)0xBE500000 = c;
+        sceKernelCpuResumeIntr(intr);
+        return 0;
+    }
+    if (*(volatile s32 *)&D_00002080.txCount < 0x80) {
+        ret = 0;
+        tail = *(volatile s32 *)&D_00002080.txTail;
+        next = *(volatile s32 *)&D_00002080.txTail + 1;
+        D_00002080.txBuf[tail] = c;
+        *(volatile s32 *)&D_00002080.txTail = next % 0x80;
+        (*(volatile s32 *)&D_00002080.txCount)++;
+    }
+    sceKernelCpuResumeIntr(intr);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/hpremote", func_0000181C);
+#endif
 
 s32 func_00001924(void) {
     s32 temp_a4;
