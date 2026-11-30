@@ -423,7 +423,31 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00004E50);
 #endif
 
 #if FW_VERSION < 151
-INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00004EBC);
+s32 func_00004EBC(s8 *opt, SceNetDhcpLease *l) {
+    s32 len = opt[1];
+
+    if (len >= 0x100) {
+        len = 0xFF;
+    }
+    switch (opt[0]) {
+    case 12:
+        memset(l->hostname, 0, sizeof(l->hostname));
+        memcpy(l->hostname, opt + 2, len);
+        *((u8 *)l + len + 0xD9) = 0;
+        break;
+    case 15:
+        memset(l->domain, 0, sizeof(l->domain));
+        memcpy(l->domain, opt + 2, len);
+        *((u8 *)l + len + 0x1D9) = 0;
+        break;
+    case 56:
+        memset(l->message, 0, sizeof(l->message));
+        memcpy(l->message, opt + 2, len);
+        *((u8 *)l + len + 0x2D9) = 0;
+        break;
+    }
+    return 0;
+}
 
 s32 func_00004FC4(s8 *opt, SceNetDhcpLease *l) {
     switch (opt[0]) {
