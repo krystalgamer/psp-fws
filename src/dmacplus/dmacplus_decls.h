@@ -20,6 +20,16 @@ struct D_0000404C_s {
 };
 
 typedef struct {
+    s32 evf;
+    s32 state;
+    u32 regs[12];
+    u32 destConf[4];
+    u32 unk48;
+    u32 unk4C;
+} SceDmacplusAvcState;
+typedef char chk_SceDmacplusAvcState[(sizeof(SceDmacplusAvcState) == 0x50) ? 1 : -1];
+
+typedef struct {
     s32 enabled;
     s32 suspended;
     s32 unk8;
@@ -46,7 +56,7 @@ extern s32 D_00002F90;
 extern s32 D_00002F94;
 extern s32 D_00003F84;
 extern s32 D_00003FAC;
-extern s32 D_00003FC0;
+extern SceDmacplusAvcState D_00003FC0;
 extern s32 D_00003FD4;
 extern s32 D_00003FEC;
 extern s32 D_00004008;

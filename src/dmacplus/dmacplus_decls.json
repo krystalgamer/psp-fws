@@ -72,6 +72,7 @@
  "types": {
   "D_00004034_s": "struct D_00004034_s {\n    s32 unk0;\n    s32 unk4;\n    s32 unk8;\n    u32 unkC;\n    u32 unk10;\n    u32 unk14;\n    u32 unk18;\n};",
   "D_0000404C_s": "struct D_0000404C_s {\n    s16 unk0;\n    volatile u16 unk2;\n};",
+  "SceDmacplusAvcState": "typedef struct {\n    s32 evf;\n    s32 state;\n    u32 regs[12];\n    u32 destConf[4];\n    u32 unk48;\n    u32 unk4C;\n} SceDmacplusAvcState;\ntypedef char chk_SceDmacplusAvcState[(sizeof(SceDmacplusAvcState) == 0x50) ? 1 : -1];",
   "SceDmacplusLcdcState": "typedef struct {\n    s32 enabled;\n    s32 suspended;\n    s32 unk8;\n    u32 baseAddr;\n    u32 width;\n    u32 bufferWidth;\n    s32 pixelFormat;\n} SceDmacplusLcdcState;\n#define g_lcdc (*(volatile SceDmacplusLcdcState *)&D_00002F40)"
  },
  "vars": {
@@ -91,7 +92,7 @@
   "D_00002F94": "extern s32 D_00002F94;",
   "D_00003F84": "extern s32 D_00003F84;",
   "D_00003FAC": "extern s32 D_00003FAC;",
-  "D_00003FC0": "extern s32 D_00003FC0;",
+  "D_00003FC0": "extern SceDmacplusAvcState D_00003FC0;",
   "D_00003FD4": "extern s32 D_00003FD4;",
   "D_00003FEC": "extern s32 D_00003FEC;",
   "D_00004008": "extern s32 D_00004008;",

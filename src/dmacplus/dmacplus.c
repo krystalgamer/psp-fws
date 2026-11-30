@@ -514,11 +514,11 @@ s32 sceDmacplusAvcInit(void) {
 
     intr = sceKernelCpuSuspendIntr();
     memset(&D_00003FC0, 0, 0x50);
-    M2C_FIELD(&D_00003FC0, u32 *, 0x38) = *(volatile u32 *)0xBC800150;
-    M2C_FIELD(&D_00003FC0, u32 *, 0x3C) = *(volatile u32 *)0xBC800154;
-    M2C_FIELD(&D_00003FC0, u32 *, 0x40) = *(volatile u32 *)0xBC800158;
-    M2C_FIELD(&D_00003FC0, u32 *, 0x44) = *(volatile u32 *)0xBC80015C;
-    M2C_FIELD(&D_00003FC0, s32 *, 0) = sceKernelCreateEventFlag("SceDmacplusAvc", 0x201, 0, NULL);
+    D_00003FC0.destConf[0] = *(volatile u32 *)0xBC800150;
+    D_00003FC0.destConf[1] = *(volatile u32 *)0xBC800154;
+    D_00003FC0.destConf[2] = *(volatile u32 *)0xBC800158;
+    D_00003FC0.destConf[3] = *(volatile u32 *)0xBC80015C;
+    D_00003FC0.evf = sceKernelCreateEventFlag("SceDmacplusAvc", 0x201, 0, NULL);
     sceKernelRegisterSubIntrHandler(0x15, 3, func_00001678, NULL);
     sceKernelRegisterSubIntrHandler(0x15, 2, func_0000177C, NULL);
     sceKernelEnableSubIntr(0x15, 3);
@@ -538,7 +538,7 @@ s32 sceDmacplusAvcEnd(void) {
     *(volatile u32 *)0xBC800160 = 0;
     sceKernelReleaseSubIntrHandler(0x15, 3);
     sceKernelReleaseSubIntrHandler(0x15, 2);
-    sceKernelDeleteEventFlag(D_00003FC0);
+    sceKernelDeleteEventFlag(D_00003FC0.evf);
     sceKernelCpuResumeIntr(intr);
     return 0;
 }
@@ -606,8 +606,8 @@ INCLUDE_ASM("nonmatchings/dmacplus", func_00001780);
 
 #if FW_VERSION < 260
 s32 func_0000177C(void) {
-    sceKernelSetEventFlag(M2C_FIELD(&D_00003FC0, s32 *, 0), 1U);
-    M2C_FIELD(&D_00003FC0, s32 *, 4) = 0;
+    sceKernelSetEventFlag(D_00003FC0.evf, 1U);
+    D_00003FC0.state = 0;
     return -1;
 }
 #endif
@@ -616,7 +616,7 @@ s32 func_0000177C(void) {
 INCLUDE_ASM("nonmatchings/dmacplus", func_00001698);
 
 s32 func_00001798(void) {
-    sceKernelSetEventFlag(D_00003FC0, 1U);
+    sceKernelSetEventFlag(D_00003FC0.evf, 1U);
     D_0000404C.unk2 = (u16) (D_0000404C.unk2 & 0x7FFD);
     return -1;
 }
