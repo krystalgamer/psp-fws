@@ -2412,7 +2412,28 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00026C04);
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00026D7C);
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00026F58);
+void func_00026F58(struct sppp *sp, struct mbuf *m) {
+    u8 *h;
+    s32 s;
+
+    if (m->m_pkthdr.len < 5)
+        return;
+    h = mtod(m, u8 *);
+    switch (h[0]) {
+    case 1: /* PAP_REQ: SCE only authenticates itself */
+        break;
+    case 2:
+        _sce_pspnet_callout_stop((u8 *)sp + 0x1FC);
+        s = _sce_pspnet_spllock();
+        sp->pp_flags &= ~0x10;
+        _sce_pspnet_splunlock(s);
+        func_0002757C(sp);
+        break;
+    case 3:
+        _sce_pspnet_callout_stop((u8 *)sp + 0x1FC);
+        break;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00026FF4);
 
@@ -2420,7 +2441,23 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00027260);
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_000273BC);
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_0002757C);
+void func_0002757C(struct sppp *sp) {
+    s32 i;
+    u32 mask;
+
+    sp->pp_phase = SPPP_PHASE_NETWORK;
+    sp->unk174 = (sp->unk174 > SPPP_PHASE_NETWORK) ? sp->unk174 : SPPP_PHASE_NETWORK;
+
+    for (i = 0; i < IDX_COUNT; i++)
+        if ((cps[i])->flags & CP_NCP)
+            (cps[i])->Open(sp);
+
+    for (i = 0, mask = 1; i < IDX_COUNT; i++, mask <<= 1)
+        if ((sp->lcp_protos & mask) && ((cps[i])->flags & CP_NCP))
+            (cps[i])->Up(sp);
+
+    sppp_lcp_check_and_close(sp);
+}
 
 s32 func_0002766C(const u8 *s, s32 max) {
     s32 n;

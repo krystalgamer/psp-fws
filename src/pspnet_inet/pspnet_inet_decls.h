@@ -555,9 +555,10 @@ struct sppp {
     struct ifqueue pp_cpq;          /* 0x128 */
     s32 pp_flags;                   /* 0x13C PP_* */
     s32 pp_framebytes;              /* 0x140 */
-    u8 unk144[0x148 - 0x144];
+    s16 pp_loopcnt;                 /* 0x144 */
+    s16 unk146;
     u32 pp_seq[IDX_COUNT];          /* 0x148 local sequence numbers */
-    u8 unk158[0x168 - 0x158];
+    u32 pp_rseq[IDX_COUNT];         /* 0x158 remote sequence numbers */
     u64 pp_saved_mtu;               /* 0x168 SCE: if_mtu before ipcp.tlu clamped it */
     s32 pp_phase;                   /* 0x170 */
     s32 unk174;
@@ -566,7 +567,7 @@ struct sppp {
     s32 state[IDX_COUNT];           /* 0x180 STATE_* per control protocol */
     u8 confid[IDX_COUNT];           /* 0x190 */
     s32 rst_counter[IDX_COUNT];     /* 0x194 */
-    u8 unk1A4[0x1B4 - 0x1A4];
+    s32 fail_counter[IDX_COUNT];    /* 0x1A4 */
     u8 ch[IDX_COUNT][0x24];         /* 0x1B4 per-protocol timeout callouts */
     u32 lcp_opts;                   /* 0x244 lcp.opts */
     u32 lcp_magic;                  /* 0x248 */
@@ -591,7 +592,8 @@ struct sppp {
     u8 unk382[0x394 - 0x382];
     s32 unk394;                     /* 0x394 pap request timeout */
     s32 unk398;                     /* 0x398 pap request retries */
-    u8 unk39C[0x4A4 - 0x39C];
+    u8 unk39C[0x4A0 - 0x39C];
+    void (*pp_up)(struct sppp *sp);     /* 0x4A0 */
     void (*pp_down)(struct sppp *sp);   /* 0x4A4 */
     void (*pp_tls)(struct sppp *sp);    /* 0x4A8 */
     void (*pp_tlf)(struct sppp *sp);    /* 0x4AC */
