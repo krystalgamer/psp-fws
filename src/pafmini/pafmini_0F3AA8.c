@@ -590,7 +590,13 @@ void sceGuSetDither(const int *matrix)
 
 INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4428);
 
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F44FC);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F45D4);
+
 INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F45E0);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F465C);
 
 void sceGuContinue(void)
 {
@@ -599,11 +605,107 @@ void sceGuContinue(void)
 
 INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4698);
 
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4728);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4794);
+
 INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F47AC);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F47F4);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F480C);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4818);
 
 INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", sceGuEnable);
 
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4930);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4938);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F49A0);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F49A8);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F49B0);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F49B8);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F49C0);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F49C8);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F49D0);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F49D8);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F49E0);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F49E8);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F49F0);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F49F8);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4A00);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4A08);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4A10);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4A18);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4A20);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4A28);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4A30);
+
 INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", sceGuDisable);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4AF8);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4B00);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4B54);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4B5C);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4B64);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4B6C);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4B74);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4B7C);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4B84);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4B8C);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4B94);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4B9C);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4BA4);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4BAC);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4BB4);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4BBC);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4BC4);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4BCC);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4BD4);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4BDC);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4BE4);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4C14);
 
 unsigned int sceGuGetAllStatus(void)
 {
@@ -611,6 +713,8 @@ unsigned int sceGuGetAllStatus(void)
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000C4998);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4C74);
 
 void sceGuSetMatrix(int type, const ScePspFMatrix4 *matrix)
 {
@@ -701,6 +805,10 @@ void func_000F5188(int vtype, int ucount, int vcount, const void *indices, const
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", sceGuDrawSpline);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F5350);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F5458);
 
 void sceGuDrawSprite(int x, int y, int z, int u, int v, int flip, int rotate)
 {
@@ -1016,6 +1124,8 @@ void sceGuColorMaterial(int components)
 
 INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", sceGuMaterial);
 
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F6484);
+
 void sceGuModelColor(unsigned int emissive, unsigned int ambient, unsigned int diffuse, unsigned int specular)
 {
 	send_commandi(84, emissive & 0xffffff);
@@ -1087,6 +1197,14 @@ void sceGuLightSpot(int light, const ScePspFVector3 *direction, float exponent, 
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", sceGuLightColor);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F6820);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F6838);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F685C);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F6874);
 
 void sceGuTexMode(int tpsm, int maxmips, int a2, int swizzle)
 {
@@ -1240,6 +1358,8 @@ void sceGuPixelMask(unsigned int mask)
 
 INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F6ED4);
 
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F6F74);
+
 void sceGuLogicalOp(int op)
 {
 	send_commandi(230, op & 0x0f);
@@ -1280,6 +1400,8 @@ void sceGuMorphWeight(int index, float weight)
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F715C);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F72A8);
 
 void *sceGuSetCallback(int signal, void (*callback)(int))
 {

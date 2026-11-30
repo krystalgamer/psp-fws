@@ -1401,6 +1401,46 @@ INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000E6BE0);
 
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000E6BEC);
 
+INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000E6C7C);
+
+INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000E6C88);
+
+INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000E6C94);
+
+INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000E6CA0);
+
+INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000E6CAC);
+
+INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000E6CB8);
+
+INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000E6CC4);
+
+INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000E6CD0);
+
+INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000E6CDC);
+
+INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000E6CE4);
+
+INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000E6CF0);
+
+INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000E6CFC);
+
+INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000E6D08);
+
+INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000E6D14);
+
+INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000E6D20);
+
+INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000E6D2C);
+
+INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000E6D38);
+
+INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000E6D44);
+
+INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000E6D50);
+
+INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000E6D5C);
+
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000E6D68);
 
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000E6D84);
