@@ -354,6 +354,8 @@ INCLUDE_ASM("nonmatchings/lfatfs", assign_thread);
 #endif
 
 #if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/lfatfs", func_00000D10);
+
 s32 sceLfatfsWaitReady(void) {
     s32 ret = 0;
 
@@ -400,7 +402,17 @@ INCLUDE_RODATA("nonmatchings/lfatfs", D_0000CE50);
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/lfatfs", module_reboot_before);
+#endif
 
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/lfatfs", func_00000DE8);
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/lfatfs", func_00000DB4);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/lfatfs", func_00000DD0);
 #endif
 
@@ -504,7 +516,13 @@ INCLUDE_RODATA("nonmatchings/lfatfs", D_0000C990);
 INCLUDE_RODATA("nonmatchings/lfatfs", D_0000C9C0);
 
 INCLUDE_ASM("nonmatchings/lfatfs", module_reboot_phase);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/lfatfs", func_00000FB0);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 s32 sceLfatfsWaitReady(void) {
     s32 ret = 0;
 
@@ -3872,6 +3890,14 @@ void func_00008768(LFlashDev *dev, s32 page, u8 *data) {
 INCLUDE_ASM("nonmatchings/lfatfs", func_000087F8);
 #endif
 
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/lfatfs", func_00008A48);
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/lfatfs", func_000089D4);
+#endif
+
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/lfatfs", D_0000D4F4);
 
@@ -3947,6 +3973,18 @@ INCLUDE_ASM("nonmatchings/lfatfs", LFlashBlockBufferWritePage);
 INCLUDE_ASM("nonmatchings/lfatfs", test_open);
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 152
+INCLUDE_ASM("nonmatchings/lfatfs", func_00008D8C);
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/lfatfs", func_00009110);
+#endif
+
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/lfatfs", func_000085E8);
+#endif
+
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", func_00008E38);
 
@@ -3965,6 +4003,14 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_00008E24);
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", df_open);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 152
+INCLUDE_ASM("nonmatchings/lfatfs", func_00009034);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/lfatfs", func_00008C58);
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
