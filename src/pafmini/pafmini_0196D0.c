@@ -439,7 +439,12 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001969C);
 
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_00019A0C);
 
-INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_00017A78);
+void func_00017A78(struct Unk_func_00017A78_0 *arg0, s32 arg1, s32 arg2) {
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000FF7CC;
+    M2C_FIELD(arg0, s32 *, 4) = arg1;
+    M2C_FIELD(arg0, s32 *, 8) = arg2;
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_00019BBC);
 
@@ -586,7 +591,12 @@ void func_0003D09C(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_00017A78);
+void func_00017A78(struct Unk_func_00017A78_0 *arg0, s32 arg1, s32 arg2) {
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000FF7CC;
+    M2C_FIELD(arg0, s32 *, 4) = arg1;
+    M2C_FIELD(arg0, s32 *, 8) = arg2;
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003D0D4);
 
@@ -1171,9 +1181,7 @@ INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000D213C);
 
 INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000D2158);
 
-#if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pafmini_0196D0", png_set_sig_bytes);
-#else
+#if FW_VERSION >= 151
 void png_set_sig_bytes(struct Unk_scePaf_1A1F232F_0 *arg0, s32 arg1) {
     if (arg1 < 9) {
 
@@ -1182,6 +1190,8 @@ void png_set_sig_bytes(struct Unk_scePaf_1A1F232F_0 *arg0, s32 arg1) {
     }
     arg0->unk4EC = __builtin_allegrex_max(arg1, 0);
 }
+#else
+INCLUDE_ASM("nonmatchings/pafmini_0196D0", png_set_sig_bytes);
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 282
