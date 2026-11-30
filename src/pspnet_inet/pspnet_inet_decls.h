@@ -2881,6 +2881,9 @@ void func_000299E4(struct mbuf *m, s32 type, s32 *isr);
 void func_00029C28(struct mbuf *m, s32 off);
 void func_00029F28(struct sppp *sp);
 void func_0002A244(struct Unk_func_0002A244_0 *arg0);
+#if FW_VERSION == 103
+void func_0002A2DC(struct sppp *arg0);
+#endif
 void func_0002A4DC(void);
 void func_0002A51C(void);
 void func_0002A538(void *arg0);
