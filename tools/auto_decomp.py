@@ -333,7 +333,8 @@ def compile_words(c_text, compiler="1.7.1", opt="-O2"):
             return None, pre.stderr
         c.write_text(pre.stdout)
         cc, extra = (f"cc1plus-{compiler}", ["-fno-exceptions", "-fno-rtti", "-fpermissive"]) if cxx else (f"cc1-{compiler}", [])
-        r = subprocess.run([str(TOOLS / cc), *opt.split(), *extra, "-G0", "-quiet", str(c), "-o", str(s)],
+        ol = [x for x in opt.split() if not (os.environ.get("HT_NOFS") and x == "-ffunction-sections")]
+        r = subprocess.run([str(TOOLS / cc), *ol, *extra, "-G0", "-quiet", str(c), "-o", str(s)],
                            capture_output=True, text=True)
         if r.returncode or "warning: implicit" in r.stderr:
             return None, r.stderr

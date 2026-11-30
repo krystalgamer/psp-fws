@@ -103,6 +103,20 @@ public:
 /* vtable _ZTV14Class_0005DFA0 is data (vptr = label - 8 + 8) */
 class Class_0005DFA0 : public Class_0005CF48 {
 public:
+    u8 pad4[0x54];
+    s32 unk58;
+    u8 pad5C[0x24];
+    s32 unk80;
+    s32 unk84;
+    s32 unk88;
+    s32 unk8C;
+    s32 unk90;
+    s32 unk94;
+    s32 unk98;
+    s32 unk9C;
+    s32 unkA0;
+    s32 unkA4;
+    Class_0005DFA0();
     virtual ~Class_0005DFA0();
 };
 #endif
@@ -2335,6 +2349,19 @@ struct Class_0005DE90 {
 };
 struct Class_0005DFA0 {
     void *vptr;
+    u8 pad4[0x54];
+    s32 unk58;
+    u8 pad5C[0x24];
+    s32 unk80;
+    s32 unk84;
+    s32 unk88;
+    s32 unk8C;
+    s32 unk90;
+    s32 unk94;
+    s32 unk98;
+    s32 unk9C;
+    s32 unkA0;
+    s32 unkA4;
 };
 struct Class_0005DFF8 {
     void *vptr;
@@ -3503,6 +3530,8 @@ void _ZN14Class_0005D138D2Ev(M2C_UNK **arg0);
 void _ZN14Class_0005DE90D0Ev(s32 **arg0);
 void _ZN14Class_0005DE90D1Ev(s32 **arg0);
 void _ZN14Class_0005DE90D2Ev(s32 **arg0);
+void _ZN14Class_0005DFA0C1Ev(void *arg0);
+void _ZN14Class_0005DFA0C2Ev(void *arg0);
 void _ZN14Class_0005DFF8C1Ev(void *arg0);
 void _ZN14Class_0005DFF8C2Ev(void *arg0);
 void _ZN14Class_0005DFF8D0Ev(s32 **arg0);

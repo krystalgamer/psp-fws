@@ -46,7 +46,10 @@ def compiled_reloc_syms(c_text, comp, opt):
         c.write_text(subprocess.run(["cpp", "-P", "-undef", "-nostdinc", f"-I{ROOT / 'include'}"] + AD.cpp_inc() + (["-D__cplusplus=1"] if cxx else []) + ["-"],
                                     input=c_text, capture_output=True, text=True).stdout)
         cc, extra = (f"cc1plus-{comp}", ["-fno-exceptions", "-fno-rtti", "-fpermissive"]) if cxx else (f"cc1-{comp}", [])
-        subprocess.run([str(AD.TOOLS / cc), *opt.split(), *extra, "-G0", "-quiet", str(c), "-o", str(sf)],
+        ol = opt.split()
+        if os.environ.get("HT_NOFS"):  # ctor/dtor clones scored together: one .text in emission order
+            ol = [x for x in ol if x != "-ffunction-sections"]
+        subprocess.run([str(AD.TOOLS / cc), *ol, *extra, "-G0", "-quiet", str(c), "-o", str(sf)],
                        capture_output=True)
         subprocess.run([str(AD.TOOLS / "psp-as-1.3.1"), "-EL", "-G0", "-mulsw", "-o", str(o), str(sf)],
                        capture_output=True)
@@ -237,6 +240,27 @@ def cxx_name(mod, cls, dtor):
         except KeyError:
             continue
         rngs.append((mod.funcs[n][0], mod.funcs[n][1], n))
+    if not rngs:
+        # clones still named func_*: the clone group (tools/cxx_groups.py) that stores this class's vptr
+        names = [x for x in os.environ.get("HT_CLONES", "").split(",") if x]
+        if not names:
+            m = re.match(r"^Class_([0-9A-F]{8})", cls)
+            if m:
+                try:
+                    import cxx_groups as CG
+                    for g in CG.groups(mod.ver, mod.mod):
+                        if g.get("vptr_label") == f"D_{m[1]}" and (g["kind"] == "dtor") == dtor \
+                                and (dtor or g["kind"] == "pair"):
+                            names = [n for _, n in g["funcs"]]
+                            break
+                except Exception:
+                    names = []
+        for n in names:
+            try:
+                mod.target_words(n)
+            except KeyError:
+                continue
+            rngs.append((mod.funcs[n][0], mod.funcs[n][1], n))
     if not rngs:
         sys.exit(f"{key}: none of its mangled variants (_ZN{len(cls)}{cls}{'D2' if dtor else 'C2'}Ev, ...) "
                  f"is an asm function or in the build of {mod.ver}")
@@ -631,6 +655,8 @@ def main():
     target = mod.target_words(name)
     if full_defs:
         os.environ["AD_FUNC"] = name
+    else:
+        os.environ["HT_NOFS"] = "1"
     comp, own = AD.Module.file_setting(srcfile)
     if os.environ.get("HT_COMP"):  # try another compiler release with the file's flags
         comp = os.environ["HT_COMP"]

@@ -707,3 +707,5 @@ _ZN14Class_00061028D0Ev = 0x000555E4; // type:func
 _ZN14Class_00060FB8D2Ev = 0x00055964; // type:func
 _ZN14Class_00060FB8D1Ev = 0x000559A8; // type:func
 _ZN14Class_00060FB8D0Ev = 0x000559EC; // type:func
+_ZN14Class_0005DFA0C2Ev = 0x0002B3F0; // type:func
+_ZN14Class_0005DFA0C1Ev = 0x0002B454; // type:func

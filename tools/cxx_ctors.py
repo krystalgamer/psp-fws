@@ -227,6 +227,7 @@ def main():
     ap.add_argument("--meminit", action="store_true", default=True,
                     help="leading constant field stores as member initializers (SCE's scheduling of some ctors) (default)")
     ap.add_argument("--no-meminit", dest="meminit", action="store_false")
+    ap.add_argument("--typed-body", action="store_true", help="body stores as typed fields of the class")
     ap.add_argument("--only", default="", help="classes to convert (comma-separated)")
     ap.add_argument("--exclude", default="", help="classes to leave alone (comma-separated)")
     a = ap.parse_args()
@@ -460,6 +461,26 @@ def main():
                     sz = 4 if ty and ty.endswith("*") else SIZES.get(ty)
                     if sz and o not in fields and not re.search(rf"\b{fn};", types[declared[cls][0]]):
                         fields[o] = (sz, f"{ty} {fn};")
+        if a.typed_body:
+            # body stores through M2C_FIELD alias everything (char *): typed fields let the scheduler move the
+            # vptr store past them as in SCE's code
+            anc2, c_ = [], declared.get(cls, (None, None))[1]
+            while c_ and c_ in declared and c_ not in anc2:
+                anc2.append(c_)
+                c_ = declared[c_][1]
+            anc_t = "\n".join(types.get(declared[c_][0], "") for c_ in anc2)
+            fields = dict(fields)
+
+            def _typed(mm_):
+                ty, o = mm_[1].strip(), int(mm_[2], 0)
+                sz = 4 if ty.endswith("*") else SIZES.get(ty)
+                fn = f"unk{o:X}"
+                if not sz or o < 4 or re.search(rf"\b{fn}\b", anc_t) or (o in fields and fields[o][1] != f"{ty} {fn};"):
+                    return mm_[0]
+                fields[o] = (sz, f"{ty} {fn};")
+                return f"    this->{fn} = {mm_[3]};"
+            body = re.sub(r"^    M2C_FIELD\(this, ([\w ]+?\**) ?\*, (0x[0-9A-Fa-f]+|\d+)\) = ([^;]+);$", _typed, body,
+                          flags=re.M)
         es.insert(idxs[0], FM.Entry(frozenset([n]), "cfunc", f"{cls}_ctor", f"{cls}::{cls}({params}){init} {{\n{body}}}\n"))
         if fields:
             k, _ = declared[cls]
