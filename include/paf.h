@@ -85,6 +85,7 @@ public:
     int SetStyle(int, vec4 const&);
     int SetStyle(int, float);
     int SetStyle(int, bool);
+    int GetStyle(int, float&);
 };
 
 class View {

@@ -2302,7 +2302,7 @@ void func_00046540(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     if (temp_v0 == 0) {
 
     } else {
-        _ZN3paf8PhWidget13DestroyWidgetEv(temp_v0);
+        ((paf::PhWidget *) (temp_v0))->paf::PhWidget::DestroyWidget();
     }
 }
 #endif
@@ -4809,7 +4809,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000709EC);
 
 #if FW_VERSION == 100
 void func_000709EC(s32 arg0, s32 arg1, s32 arg2) {
-    _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x20005, arg1);
+    ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x20005, (paf::PhEvent*) (arg1));
 }
 #endif
 
@@ -4819,7 +4819,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00070A18);
 
 #if FW_VERSION == 100
 void func_00070A18(s32 arg0, s32 arg1, s32 arg2) {
-    _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x20006, arg1);
+    ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x20006, (paf::PhEvent*) (arg1));
 }
 #endif
 
@@ -4884,7 +4884,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00070BAC);
 
 #if FW_VERSION == 100
 void func_00070BAC(s32 arg0, s32 arg1, s32 arg2) {
-    _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x80004, arg1);
+    ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80004, (paf::PhEvent*) (arg1));
 }
 #endif
 
@@ -4894,7 +4894,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00070BD8);
 
 #if FW_VERSION == 100
 void func_00070BD8(s32 arg0, s32 arg1, s32 arg2) {
-    _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x80005, arg1);
+    ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80005, (paf::PhEvent*) (arg1));
 }
 #endif
 
@@ -4904,7 +4904,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00070C04);
 
 #if FW_VERSION == 100
 void func_00070C04(s32 arg0, s32 arg1, s32 arg2) {
-    _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x80006, arg1);
+    ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80006, (paf::PhEvent*) (arg1));
 }
 #endif
 
@@ -5323,8 +5323,8 @@ void func_0005C1A8(s32 arg0, void *arg1, s32 arg2) {
 
     } else if (func_0005BF80(arg2, 0) != -1) {
         M2C_FIELD(arg1, s32 *, 0xC) = (s32) M2C_FIELD(arg2, s32 *, 0x334);
-        _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x80006, (s32) arg1);
-        _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x80003, (s32) arg1);
+        ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80006, (paf::PhEvent*) ((s32) arg1));
+        ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80003, (paf::PhEvent*) ((s32) arg1));
     }
 }
 #endif
@@ -5333,7 +5333,7 @@ void func_0005C1A8(s32 arg0, void *arg1, s32 arg2) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005C234);
 #else
 void func_0005C234(s32 arg0, s32 arg1, s32 arg2) {
-    _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x80005, arg1);
+    ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80005, (paf::PhEvent*) (arg1));
 }
 #endif
 
@@ -5341,7 +5341,7 @@ void func_0005C234(s32 arg0, s32 arg1, s32 arg2) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005C260);
 #else
 void func_0005C260(s32 arg0, s32 arg1, s32 arg2) {
-    _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x80007, arg1);
+    ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80007, (paf::PhEvent*) (arg1));
 }
 #endif
 
@@ -5359,7 +5359,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005C2E4);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005C33C);
 #else
 void func_0005C33C(s32 arg0, s32 arg1, s32 arg2) {
-    _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x20003, arg1);
+    ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x20003, (paf::PhEvent*) (arg1));
 }
 #endif
 
@@ -5367,7 +5367,7 @@ void func_0005C33C(s32 arg0, s32 arg1, s32 arg2) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005C368);
 #else
 void func_0005C368(s32 arg0, s32 arg1, s32 arg2) {
-    _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE(arg2, 0x20004, arg1);
+    ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x20004, (paf::PhEvent*) (arg1));
 }
 #endif
 
@@ -6008,7 +6008,7 @@ s32 func_0005DA30(void *arg0, s32 arg1, float *arg2) {
 
     var_a5 = 0;
     if (arg1 != 0x30) {
-        var_a5 = _ZN3paf8PhWidget8GetStyleEiRf(arg0, arg1, arg2);
+        var_a5 = ((M2C_UNK) ((paf::PhWidget *) (arg0))->paf::PhWidget::GetStyle((int) (arg1), *(float *) (arg2)));
     } else {
         *arg2 = M2C_FIELD(arg0, float *, 0x334);
     }

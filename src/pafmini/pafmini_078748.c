@@ -583,7 +583,7 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_00082A28);
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00082BE8);
 #else
 void func_00082BE8(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
-    _ZN3paf9PhHandler11KillTimerCBEi(arg0, 0x0100001A);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(0x0100001A);
     M2C_FIELD(arg3, s32 *, 0x788) = 0;
 }
 #endif
