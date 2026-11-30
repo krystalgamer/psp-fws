@@ -2076,9 +2076,19 @@ INCLUDE_ASM("nonmatchings/registry", regRemoveFile);
 INCLUDE_ASM("nonmatchings/registry", regWriteFile);
 
 INCLUDE_ASM("nonmatchings/registry", regReadFile);
+#endif
 
+#if FW_VERSION == 102
+s32 regSeekFile(s32 fd, s32 offset, s32 whence) {
+    return ((s32)sceIoLseek(fd, offset, func_00006350(whence)) < 0) ? -9 : 0;
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/registry", regSeekFile);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/registry", regStatFile);
 
 INCLUDE_ASM("nonmatchings/registry", func_00006350);
