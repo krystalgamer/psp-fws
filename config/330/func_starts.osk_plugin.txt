@@ -31,3 +31,4 @@ func_0000E2F8 = 0x0000E2F8; // type:func
 func_0000E300 = 0x0000E300; // type:func
 func_0000E330 = 0x0000E330; // type:func
 func_0000E37C = 0x0000E37C; // type:func
+func_000003F8 = 0x00000440; // type:func
