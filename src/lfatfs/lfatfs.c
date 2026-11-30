@@ -5560,10 +5560,54 @@ INCLUDE_RODATA("nonmatchings/lfatfs", D_0000E414);
 INCLUDE_ASM("nonmatchings/lfatfs", ReadLogicalPage);
 #endif
 
-#if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/lfatfs", func_0000B1AC);
+#if FW_VERSION < 201
+s32 func_0000B1AC(void) {
+    s32 i = 0;
+    s32 status;
 
-INCLUDE_ASM("nonmatchings/lfatfs", func_0000B22C);
+    for (;;) {
+        sceNandLock(0);
+        status = sceNandReadStatus();
+        i++;
+        sceNandUnlock();
+        if ((s8)status >= 0) {
+            return 0;
+        }
+        if (i >= 6) {
+            return 0x80270001;
+        }
+        sceNandLock(1);
+        sceNandSetWriteProtect(1);
+        sceNandUnlock();
+    }
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/lfatfs", func_0000B1AC);
+#endif
+
+#if FW_VERSION < 282
+s32 func_0000B22C(void) {
+    s32 i = 0;
+    s32 status;
+
+    for (;;) {
+        sceNandLock(0);
+        status = sceNandReadStatus();
+        i++;
+        sceNandUnlock();
+        if ((s8)status < 0) {
+            return 0;
+        }
+        if (i >= 6) {
+            return 0x80270001;
+        }
+        sceNandLock(1);
+        sceNandSetWriteProtect(0);
+        sceNandUnlock();
+    }
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
