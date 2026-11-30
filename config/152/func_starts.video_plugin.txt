@@ -128,3 +128,4 @@ func_0001F20C = 0x0001F20C; // type:func
 func_0002B614 = 0x0002B614; // type:func
 func_00035C5C = 0x00035C5C; // type:func
 func_00036364 = 0x00036364; // type:func
+func_000106E4 = 0x000106D0; // type:func
