@@ -609,9 +609,10 @@ struct pppoe_softc {
     s32 sc_state;                       /* 0x4BC */
     u8 sc_dest[6];                      /* 0x4C0 */
     u16 sc_session;                     /* 0x4C6 */
-    u8 unk4C8[8];
+    char *sc_service_name;              /* 0x4C8 */
+    char *sc_concentrator_name;         /* 0x4CC */
     u8 *sc_ac_cookie;                   /* 0x4D0 */
-    s32 sc_ac_cookie_len;               /* 0x4D4 */
+    u32 sc_ac_cookie_len;               /* 0x4D4 */
     u8 sc_timeout[0x24];                /* 0x4D8 callout */
     s32 sc_padi_retried;                /* 0x4FC */
     s32 sc_padr_retried;                /* 0x500 */
