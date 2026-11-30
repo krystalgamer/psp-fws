@@ -8716,7 +8716,9 @@ INCLUDE_ASM("nonmatchings/umdman", func_0000A938);
 
 INCLUDE_ASM("nonmatchings/umdman", func_0000A9F0);
 
-INCLUDE_ASM("nonmatchings/umdman", func_0000AAA8);
+void func_0000AAA8(s32 arg0) {
+    func_00007AF0(~arg0 & 0xFFFF);
+}
 
 void func_0000AAC8(void) {
     s32 temp_s0;
