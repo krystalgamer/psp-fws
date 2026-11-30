@@ -2155,7 +2155,19 @@ s32 func_00052FA4(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_00052FAC);
+s32 func_00052FAC(s32 arg0, s32 *arg1) {
+    s32 temp_s0;
+    s32 var_v0;
+
+    var_v0 = -1;
+    if (arg1 != NULL) {
+        temp_s0 = *arg1;
+        func_00052FF4(temp_s0);
+        func_0002DD6C(temp_s0 + 0x140, temp_s0 + 0x148, temp_s0 + 0x150);
+        var_v0 = 1;
+    }
+    return var_v0;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_00052FF4);
 
