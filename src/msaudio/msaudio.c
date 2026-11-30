@@ -4,6 +4,7 @@
 #include "common.h"
 #include "k1.h"
 #include "msaudio_decls.h"
+#include "msaudio_hand.h"
 
 INCLUDE_ASM("nonmatchings/msaudio", func_00000000);
 
@@ -275,7 +276,24 @@ s32 func_00001908(struct Unk_func_00001908_0 *arg0) {
 }
 #endif
 
+#if FW_VERSION <= 152
+s32 func_00001938(const char *name, s32 *sema, s32 init, s32 max)
+{
+    s32 ret = 0;
+    s32 id;
+
+    if (*sema <= 0) {
+        id = sceKernelCreateSema(name, 0xFF, init, max, NULL);
+        if (id > 0)
+            *sema = id;
+        else
+            ret = id;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msaudio", func_00001938);
+#endif
 
 #if FW_VERSION < 340
 s32 func_0000035C(s32 *arg0) {
@@ -440,7 +458,23 @@ INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioCheckICV);
 
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioCheckICVn);
 
+#if FW_VERSION < 152
+s32 sceMSAudioDeauth(void)
+{
+    s32 ret = 0x8050800F;
+
+    if (D_00003080.state != 0) {
+        ret = sceMgrMSDeauth(D_00003080.id);
+        if (ret < 0)
+            ret = func_00000000(ret);
+        else
+            D_00003080.state = 1;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioDeauth);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 340
 s32 func_00002700(void *arg0) {
@@ -547,7 +581,16 @@ s32 sceMSAudioCalculateICVn(void) {
 
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioUpdateIBD);
 
+#if FW_VERSION < 152
+s32 sceMSAudioGetInitialEKB(void *a, void *b)
+{
+    if (a == NULL || b == NULL)
+        return 0x8050800D;
+    return sceMgrGetInitialEKB(a, b);
+}
+#else
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioGetInitialEKB);
+#endif
 
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioFormatICV);
 
