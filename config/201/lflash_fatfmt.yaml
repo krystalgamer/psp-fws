@@ -15,6 +15,7 @@ options:
   cache_path: tmp/build/201/.splat_cache.lflash_fatfmt
   symbol_addrs_path:
     - config/201/symbol_addrs.lflash_fatfmt.txt
+    - config/201/func_starts.lflash_fatfmt.txt
     - tmp/build/201/prx_syms.lflash_fatfmt.txt
   reloc_addrs_path: [tmp/build/201/reloc_addrs.lflash_fatfmt.txt]
   asset_path: tmp/assets/201/lflash_fatfmt
