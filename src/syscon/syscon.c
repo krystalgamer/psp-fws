@@ -989,9 +989,29 @@ s32 sceSysconCtrlTachyonWDT(u32 arg0) {
 INCLUDE_ASM("nonmatchings/syscon", func_00001C40);
 
 INCLUDE_ASM("nonmatchings/syscon", func_00001CF8);
-#else
-INCLUDE_ASM("nonmatchings/syscon", sceSysconResetDevice);
+#endif
 
+#if FW_VERSION == 100
+s32 sceSysconResetDevice(s32 reset, s32 mode) {
+    if (reset == 1) {
+        if (mode == 1) {
+        } else if (mode == 2) {
+            reset = 0x41;
+        } else {
+            return 0x80000107;
+        }
+    } else if (mode != 0) {
+        reset |= 0x80;
+    }
+    return func_0000193C(reset, 0x32, 3);
+}
+#endif
+
+#if FW_VERSION >= 150
+INCLUDE_ASM("nonmatchings/syscon", sceSysconResetDevice);
+#endif
+
+#if FW_VERSION == 100 || FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/syscon", sceSysconPowerSuspend);
 #endif
 
@@ -1109,13 +1129,59 @@ s32 sceSysconCtrlHRPower(s32 arg0) {
     }
     return temp_v0;
 }
-#else
+#endif
+
+#if FW_VERSION < 271
+s32 sceSysconCtrlHRPower(s32 power) {
+    s32 ret;
+
+    ret = func_0000193C(power, 0x34, 3);
+    if (ret >= 0)
+        func_00001BD8(power);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 271 && FW_VERSION < 310
 INCLUDE_ASM("nonmatchings/syscon", sceSysconCtrlHRPower);
 #endif
 
-INCLUDE_ASM("nonmatchings/syscon", sceSysconPowerStandby);
+#if FW_VERSION < 201
+s32 sceSysconPowerStandby(void) {
+    u8 buf[4];
 
+    buf[0] = 0x35;
+    buf[1] = 2;
+    buf[2] = 0xC8;
+    buf[3] = 0xFF;
+    sceKernelCpuSuspendIntr();
+    func_00003BC4(buf, 0);
+    return 0;
+}
+#else
+INCLUDE_ASM("nonmatchings/syscon", sceSysconPowerStandby);
+#endif
+
+#if FW_VERSION < 271
+s32 sceSysconCtrlPower(u32 dev, u32 on) {
+    u32 val;
+    s32 ret;
+
+    val = ((on & 1) << 23) | __builtin_allegrex_ext(dev, 0, 22);
+    ret = func_0000193C(val, 0x45, 5);
+    if (ret >= 0) {
+        if (val & 0x200)
+            func_00001AC0(on);
+        else if (val & 0x1000)
+            func_00001AE8(on);
+        else if (val & 0x100000)
+            func_00001B10(on);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/syscon", sceSysconCtrlPower);
+#endif
 
 INCLUDE_ASM("nonmatchings/syscon", sceSysconCtrlLED);
 
@@ -1216,7 +1282,20 @@ s32 sceSysconCtrlLeptonPower(s32 arg0) {
     }
     return temp_v0;
 }
-#else
+#endif
+
+#if FW_VERSION < 300
+s32 sceSysconCtrlLeptonPower(s32 power) {
+    s32 ret;
+
+    ret = func_0000193C(power, 0x4B, 3);
+    if (ret >= 0)
+        func_00001AC0(power);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 300 && FW_VERSION < 310
 INCLUDE_ASM("nonmatchings/syscon", sceSysconCtrlLeptonPower);
 #endif
 
@@ -1230,11 +1309,38 @@ s32 sceSysconCtrlMsPower(s32 arg0) {
     }
     return temp_v0;
 }
-#else
+#endif
+
+#if FW_VERSION < 300
+s32 sceSysconCtrlMsPower(s32 power) {
+    s32 ret;
+
+    ret = func_0000193C(power, 0x4C, 3);
+    if (ret >= 0)
+        func_00001AE8(power);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 300 && FW_VERSION < 310
 INCLUDE_ASM("nonmatchings/syscon", sceSysconCtrlMsPower);
 #endif
 
+#if FW_VERSION < 300
+s32 sceSysconCtrlWlanPower(s32 power) {
+    s32 ret;
+
+    ret = func_0000193C(power, 0x4D, 3);
+    if (ret >= 0) {
+        func_00001B10(power);
+        if (power != 0 && sceSysconGetWlanLedCtrl() == 1)
+            sceSysconCtrlLED(1, 1);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/syscon", sceSysconCtrlWlanPower);
+#endif
 
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/syscon", sceSysconCtrlHddPower);
@@ -1270,15 +1376,53 @@ s32 sceSysconForbidChargeBattery(void) {
 }
 #endif
 
+#if FW_VERSION < 201
+s32 sceSysconCtrlTachyonVmePower(s32 power) {
+    s32 ret;
+
+    ret = sceSysconCtrlPower(2, power);
+    if (ret >= 0)
+        func_00001B38(power);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/syscon", sceSysconCtrlTachyonVmePower);
-
-INCLUDE_ASM("nonmatchings/syscon", sceSysconCtrlTachyonAwPower);
-
-#if FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/syscon", sceSysconCtrlTachyonAvcPower);
 #endif
 
+#if FW_VERSION < 201
+s32 sceSysconCtrlTachyonAwPower(s32 power) {
+    s32 ret;
+
+    ret = sceSysconCtrlPower(4, power);
+    if (ret >= 0)
+        func_00001B60(power);
+    return ret;
+}
+#else
+INCLUDE_ASM("nonmatchings/syscon", sceSysconCtrlTachyonAwPower);
+#endif
+
+#if FW_VERSION < 271
+s32 sceSysconCtrlTachyonAvcPower(s32 power) {
+    s32 ret;
+
+    ret = sceSysconCtrlPower(8, power);
+    if (ret >= 0)
+        func_00001B88(power);
+    return ret;
+}
+
+s32 sceSysconCtrlLcdPower(s32 power) {
+    s32 ret;
+
+    ret = sceSysconCtrlPower(0x80000, power);
+    if (ret >= 0)
+        func_00001BB0(power);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/syscon", sceSysconCtrlLcdPower);
+#endif
 
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/syscon", sceSysconGetGSensorCarib);
@@ -1310,9 +1454,37 @@ INCLUDE_ASM("nonmatchings/syscon", sceSysconBatteryGetStatusCap);
 
 INCLUDE_ASM("nonmatchings/syscon", sceSysconBatteryGetInfo);
 
-INCLUDE_ASM("nonmatchings/syscon", sceSysconBatteryWriteNVM);
+s32 sceSysconBatteryWriteNVM(u32 addr, u16 data) {
+    SceSysconPacket packet;
+    s32 ret;
 
-INCLUDE_ASM("nonmatchings/syscon", sceSysconBatteryReadNVM);
+    if (addr >= 0x80)
+        return 0x80000102;
+    packet.tx[0] = 0x73;
+    packet.tx[1] = 5;
+    packet.tx[2] = addr;
+    packet.tx[3] = data;
+    packet.tx[4] = data >> 8;
+    ret = sceSysconCmdExec(&packet, 0);
+    if (ret >= 0)
+        return 0;
+    return ret;
+}
+
+s32 sceSysconBatteryReadNVM(u32 addr) {
+    SceSysconPacket packet;
+    s32 ret;
+
+    if (addr >= 0x80)
+        return 0x80000102;
+    packet.tx[0] = 0x74;
+    packet.tx[1] = 3;
+    packet.tx[2] = addr;
+    ret = sceSysconCmdExec(&packet, 0);
+    if (ret < 0)
+        return ret;
+    return (packet.rx[5] << 8) | packet.rx[4];
+}
 
 INCLUDE_ASM("nonmatchings/syscon", sceSysconBatteryAuth);
 
@@ -1360,7 +1532,17 @@ void sceSysconBatteryGetLimitTime(s32 arg0) {
     func_000038C4(0x69, arg0);
 }
 
-INCLUDE_ASM("nonmatchings/syscon", sceSysconBatteryGetStatus);
+s32 sceSysconBatteryGetStatus(s32 *status) {
+    u8 buf[16];
+    s32 ret;
+
+    ret = func_000038C4(0x6A, buf);
+    if (ret < 0)
+        return ret;
+    if (status != NULL)
+        *status = buf[0];
+    return 0;
+}
 
 void sceSysconBatteryGetCycle(s32 arg0) {
     func_000038C4(0x6B, arg0);
@@ -1481,9 +1663,29 @@ INCLUDE_ASM("nonmatchings/syscon", func_00003A78);
 #endif
 
 #if FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/syscon", sceSysconMsOn);
+s32 sceSysconMsOn(void) {
+    SceSysconPacket packet;
+    s32 ret;
 
-INCLUDE_ASM("nonmatchings/syscon", sceSysconMsOff);
+    packet.tx[0] = 0x1C;
+    packet.tx[1] = 2;
+    ret = sceSysconCmdExec(&packet, 0);
+    if (ret >= 0)
+        func_00001AE8(1);
+    return ret;
+}
+
+s32 sceSysconMsOff(void) {
+    SceSysconPacket packet;
+    s32 ret;
+
+    packet.tx[0] = 0x1D;
+    packet.tx[1] = 2;
+    ret = sceSysconCmdExec(&packet, 0);
+    if (ret >= 0)
+        func_00001AE8(0);
+    return ret;
+}
 
 s32 sceSysconWlanOn(void) {
     SceSysconPacket packet;
