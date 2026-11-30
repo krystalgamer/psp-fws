@@ -8761,13 +8761,7 @@ INCLUDE_RODATA("nonmatchings/umdman", D_00010128);
 INCLUDE_RODATA("nonmatchings/umdman", D_00010140);
 
 INCLUDE_ASM("nonmatchings/umdman", func_0000AB98);
-#endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/umdman", func_0000AC10);
-#endif
-
-#if FW_VERSION == 150
 s32 func_0000AC10(void) {
     s32 temp_s1;
     s32 temp_v0;
@@ -8780,9 +8774,7 @@ s32 func_0000AC10(void) {
     sceKernelCpuResumeIntr(temp_s1);
     return temp_v0;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManRegisterInsertEjectUMDCallBack);
 
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManUnRegisterInsertEjectUMDCallBack);
