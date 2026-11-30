@@ -1575,7 +1575,13 @@ INCLUDE_ASM("nonmatchings/music_plugin", func_0000A750);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin", func_000099AC);
+void func_000099AC(void) {
+    _ZN3paf4View9PageCloseEPKc(D_00061DFC, &D_0005C2B8);
+    _ZN3paf4View9PageCloseEPKc(D_00061DFC, &D_0005C15C);
+    _ZN3paf4View9PageCloseEPKc(D_00061DFC, &D_0005C2C8);
+    D_00061E3C = 0;
+    D_00061E48 = 0;
+}
 #endif
 
 #if FW_VERSION < 150
