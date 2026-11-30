@@ -1958,7 +1958,9 @@ INCLUDE_ASM("nonmatchings/pafmini", func_00009F74);
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View12StopSoundAllEv);
 
-INCLUDE_ASM("nonmatchings/pafmini", _ZNK3paf4View9GetWidgetEPv);
+s32 _ZNK3paf4View9GetWidgetEPv(s32 arg0, s32 arg1) {
+    return *func_0000ED54(arg1);
+}
 #else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000B054);
 
@@ -2509,11 +2511,7 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000D978);
 INCLUDE_ASM("nonmatchings/pafmini", func_0000DAEC);
 #endif
 
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini", func_0000DC60);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION < 282
 void func_0000DC60(M2C_UNK **arg0, M2C_UNK *arg1) {
     M2C_UNK *temp_a2;
     M2C_UNK *temp_v0;
@@ -2537,13 +2535,7 @@ void func_0000DC60(M2C_UNK **arg0, M2C_UNK *arg1) {
     }
     M2C_FIELD(temp_v1, M2C_UNK **, 0) = temp_a2;
 }
-#endif
 
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini", func_0000DCA0);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 282
 void func_0000DCA0(M2C_UNK **arg0, M2C_UNK *arg1) {
     M2C_UNK *temp_a2;
     M2C_UNK *temp_v0;
@@ -2567,13 +2559,7 @@ void func_0000DCA0(M2C_UNK **arg0, M2C_UNK *arg1) {
     }
     M2C_FIELD(temp_v1, M2C_UNK **, 0) = temp_a2;
 }
-#endif
 
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini", func_0000DCE0);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 282
 void func_0000DCE0(M2C_UNK **arg0, M2C_UNK *arg1) {
     M2C_UNK *temp_a2;
     M2C_UNK *temp_v0;
@@ -2597,13 +2583,7 @@ void func_0000DCE0(M2C_UNK **arg0, M2C_UNK *arg1) {
     }
     M2C_FIELD(temp_v1, M2C_UNK **, 0) = temp_a2;
 }
-#endif
 
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini", func_0000DD20);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 282
 void func_0000DD20(M2C_UNK **arg0, M2C_UNK *arg1) {
     M2C_UNK *temp_a2;
     M2C_UNK *temp_v0;
@@ -2627,9 +2607,7 @@ void func_0000DD20(M2C_UNK **arg0, M2C_UNK *arg1) {
     }
     M2C_FIELD(temp_v1, M2C_UNK **, 0) = temp_a2;
 }
-#endif
-
-#if FW_VERSION == 282
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000B4C8);
 
 INCLUDE_ASM("nonmatchings/pafmini", func_0000B6B8);
