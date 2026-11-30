@@ -1452,9 +1452,13 @@ Class_0005F800::~Class_0005F800() {
 
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_0003EE08);
 
-INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_0003EEB4);
+void func_0003EEB4(void **arg0, s32 arg1) {
+    M2C_FIELD(*arg0, void (**)(void **, s32, s32, s32), 0x2C)(arg0, arg1, 0, 0);
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_0003EEDC);
+void func_0003EEDC(void **arg0, s32 arg1, s32 arg2) {
+    M2C_FIELD(*arg0, void (**)(void **, s32, s32, s32), 0x2C)(arg0, arg1, 1, arg2);
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_0003EF04);
 

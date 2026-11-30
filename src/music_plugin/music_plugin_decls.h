@@ -3328,6 +3328,8 @@ s32 func_0003ECF0(void);
 s32 func_0003ED80(s32);
 void func_0003EDA8(s32 **arg0);
 void func_0003EDD0(s32 **arg0);
+void func_0003EEB4(void **arg0, s32 arg1);
+void func_0003EEDC(void **arg0, s32 arg1, s32 arg2);
 s32 func_0003F0D4(s32);
 s32 func_0003F128(s32);
 #if FW_VERSION == 100
