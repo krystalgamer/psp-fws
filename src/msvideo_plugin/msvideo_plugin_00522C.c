@@ -781,16 +781,16 @@ void func_0000788C(struct Unk_func_0000788C_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000788C);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_0000788C(struct Unk_func_0000788C_0 *arg0) {
     static const char str1[] = "msvideo_option_back_plane";
     static const char str2[] = "msvideo_option_list";
     sceVshCommonGui_7B52F0E6(arg0->unk4, arg0->unk8, (s32 *) str1, 0, (s32 *) str2, 0);
 }
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000788C);
 #endif
 
 #if FW_VERSION < 280
