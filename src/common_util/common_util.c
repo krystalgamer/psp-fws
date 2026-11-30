@@ -361,8 +361,36 @@ INCLUDE_RODATA("nonmatchings/common_util", D_0000AB5C);
 INCLUDE_ASM("nonmatchings/common_util", func_0000089C);
 #endif
 
+#if FW_VERSION == 102
+INCLUDE_RODATA("nonmatchings/common_util", D_0000AD18);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/common_util", D_0000AE0C);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/common_util", func_00000920);
+#endif
+
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfGetParentalLockLevel);
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_RODATA("nonmatchings/common_util", D_0000B800);
+#endif
+
+#if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/common_util", D_0000AB7C);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_RODATA("nonmatchings/common_util", D_0000B820);
+#endif
+
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+INCLUDE_ASM("nonmatchings/common_util", func_00000920);
 #endif
 
 #if FW_VERSION < 201
