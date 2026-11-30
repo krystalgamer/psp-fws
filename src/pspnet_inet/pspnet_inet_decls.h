@@ -555,7 +555,7 @@ struct sppp {
     struct ifqueue pp_cpq;          /* 0x128 */
     s32 pp_flags;                   /* 0x13C PP_* */
     s32 pp_framebytes;              /* 0x140 */
-    s16 pp_loopcnt;                 /* 0x144 */
+    u16 pp_alivecnt;                /* 0x144 */
     s16 unk146;
     u32 pp_seq[IDX_COUNT];          /* 0x148 local sequence numbers */
     u32 pp_rseq[IDX_COUNT];         /* 0x158 remote sequence numbers */
@@ -574,7 +574,8 @@ struct sppp {
     u32 lcp_mru;                    /* 0x24C */
     u32 lcp_their_mru;              /* 0x250 */
     s32 lcp_protos;                 /* 0x254 lcp.protos */
-    u32 lcp_echoid;                 /* 0x258 */
+    u8 lcp_echoid;                  /* 0x258 */
+    u8 unk259[3];
     s32 lcp_timeout;                /* 0x25C */
     s32 lcp_max_terminate;          /* 0x260 */
     s32 lcp_max_configure;          /* 0x264 */
@@ -2420,6 +2421,7 @@ s32 _sce_pspnet_get_if_core_variables(s32 *if_indexp, struct ifnet ***ifindex2if
 M2C_UNK _sce_pspnet_get_thread_errno();
 void *_sce_pspnet_hashinit(s32 elements, u32 *hashmask);
 void _sce_pspnet_if_attach(struct ifnet *ifp);
+void _sce_pspnet_if_detach(struct ifnet *ifp);
 void _sce_pspnet_if_down(struct ifnet *ifp);
 s32 _sce_pspnet_if_nulloutput();
 void _sce_pspnet_ifafree(struct ifaddr *ifa);
@@ -2618,8 +2620,9 @@ void func_00028A18(void);
 void func_00028B30(void);
 void func_00028B38(struct sppp *sp);
 void func_00028B7C(void);
-s32 func_00028D50(void);
+void func_00028D50(void);
 s32 func_00028FA0(void *arg0);
+s32 func_00028FBC(struct mbuf *m);
 s32 func_00029108(struct ifnet *ifp, u32 cmd, void *data);
 void func_00029280(void *arg);
 s32 func_00029330(void *arg0);

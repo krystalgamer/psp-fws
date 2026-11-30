@@ -2463,7 +2463,42 @@ void func_00026F58(struct sppp *sp, struct mbuf *m) {
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00026FF4);
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00027260);
+void func_00027260(void *dummy) {
+    struct sppp *sp = dummy;
+    struct ifnet *ifp = (struct ifnet *)sp;
+    struct mbuf *m;
+    s32 s;
+
+    s = _sce_pspnet_spllock();
+    if ((sp->pp_flags & 1) && (ifp->if_flags & 0x40) && sp->pp_phase >= SPPP_PHASE_AUTHENTICATE) {
+        if (sp->pp_alivecnt == 3) {
+            _sce_pspnet_if_down(ifp);
+            for (;;) {
+                IF_DEQUEUE(&sp->pp_cpq, m);
+                if (m == NULL)
+                    break;
+                sceNetMFreem(m);
+            }
+            sp->pp_alivecnt = 0;
+            lcp.Close(sp);
+            sppp_cp_change_state(&lcp, sp, STATE_STOPPED);
+            sp->pp_tlf(sp);
+        } else {
+            s32 nmagic;
+            if (sp->pp_alivecnt <= 3)
+                ++sp->pp_alivecnt;
+            {
+                u32 seq = sp->pp_seq[IDX_LCP] + 1;
+                sp->lcp_echoid = seq;
+                nmagic = htonl(sp->lcp_magic);
+                sp->pp_seq[IDX_LCP] = seq;
+            }
+            func_00025638(sp, 0xC021, 9, sp->lcp_echoid, 4, &nmagic);
+        }
+    }
+    _sce_pspnet_splunlock(s);
+    _sce_pspnet_callout_reset(D_0002C5DC, 1000, func_00027260, sp);
+}
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_000273BC);
 
@@ -3144,9 +3179,64 @@ void sppp_to_event(const struct cp *cp, struct sppp *sp) {
     _sce_pspnet_splunlock(s);
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00028D50);
+#if FW_VERSION < 300
+void func_00028D50(void) {
+    struct pppoe_softc *sc = &D_0002C628;
+    struct mbuf *m;
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00028E80);
+    _sce_pspnet_callout_stop(sc->sc_timeout);
+    for (;;) {
+        IF_DEQUEUE(&D_0002C600, m);
+        if (m == NULL)
+            break;
+        sceNetMFreem(m);
+    }
+    for (;;) {
+        IF_DEQUEUE(&D_0002C614, m);
+        if (m == NULL)
+            break;
+        sceNetMFreem(m);
+    }
+    func_000277E0(&sc->sc_sppp);
+    _sce_pspnet_if_detach((struct ifnet *)sc);
+    if (sc->sc_concentrator_name)
+        sceNetFreeInternal(sc->sc_concentrator_name);
+    if (sc->sc_service_name)
+        sceNetFreeInternal(sc->sc_service_name);
+    if (sc->sc_ac_cookie)
+        sceNetFreeInternal(sc->sc_ac_cookie);
+}
+#else
+INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00028D50);
+#endif
+
+void func_00028E80(void) {
+    struct mbuf *m;
+    s32 s, disc_done, data_done;
+
+    do {
+        disc_done = 0;
+        data_done = 0;
+        for (;;) {
+            s = _sce_pspnet_spllock();
+            IF_DEQUEUE(&D_0002C600, m);
+            _sce_pspnet_splunlock(s);
+            if (m == NULL)
+                break;
+            disc_done = 1;
+            func_00028FA0(m);
+        }
+        for (;;) {
+            s = _sce_pspnet_spllock();
+            IF_DEQUEUE(&D_0002C614, m);
+            _sce_pspnet_splunlock(s);
+            if (m == NULL)
+                break;
+            data_done = 1;
+            func_00028FBC(m);
+        }
+    } while (disc_done || data_done);
+}
 
 s32 func_00028FA0(void *arg0) {
     return func_00029C28(arg0, 0);
