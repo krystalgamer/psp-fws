@@ -153,6 +153,7 @@
   "func_00010528": "void func_00010528(struct mbuf *m);",
   "func_000106E0": "s32 func_000106E0(void);",
   "func_00010700": "s32 func_00010700(void);",
+  "func_000107F8": "void func_000107F8(struct ifnet *ifp);",
   "func_00010874": "s32 func_00010874(struct socket *so, s32 cmd, void *data, struct ifnet *ifp);",
   "func_00010B98": "void func_00010B98(void);",
   "func_00010C08": "s32 func_00010C08(struct socket *so, s32 cmd, void *data, struct ifnet *ifp);",

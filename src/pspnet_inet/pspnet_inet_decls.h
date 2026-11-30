@@ -2586,6 +2586,7 @@ void func_0000FED8(struct mbuf *m);
 void func_00010528(struct mbuf *m);
 s32 func_000106E0(void);
 s32 func_00010700(void);
+void func_000107F8(struct ifnet *ifp);
 s32 func_00010874(struct socket *so, s32 cmd, void *data, struct ifnet *ifp);
 void func_00010B98(void);
 s32 func_00010C08(struct socket *so, s32 cmd, void *data, struct ifnet *ifp);

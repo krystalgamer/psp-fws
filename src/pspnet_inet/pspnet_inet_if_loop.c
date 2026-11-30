@@ -78,7 +78,34 @@ void lortrequest(s32 cmd, struct rtentry *rt) {
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_0000F730);
 
+#if FW_VERSION < 201
+void func_0000FA70(struct ifnet *ifp, struct in_addr *sip, struct in_addr *tip, u8 *enaddr) {
+    struct mbuf *m;
+    struct arphdr *ah;
+    struct sockaddr sa;
+
+    if ((m = sceNetMGethdr(1, 1)) == NULL)
+        return;
+    m->m_len = sizeof(*ah) + 2 * sizeof(struct in_addr) + 2 * ifp->if_data.ifi_addrlen;
+    m->m_pkthdr.len = m->m_len;
+    MH_ALIGN(m, m->m_len);
+    ah = mtod(m, struct arphdr *);
+    func_0002C94C(ah, 0, m->m_len);
+    ah->ar_pro = htons(ETHERTYPE_IP);
+    ah->ar_hln = ifp->if_data.ifi_addrlen;
+    ah->ar_pln = sizeof(struct in_addr);
+    ah->ar_op = htons(1);
+    func_0002C9B8(enaddr, (u8 *)(ah + 1), ah->ar_hln);
+    func_0002C9B8(sip, (u8 *)(ah + 1) + ah->ar_hln, ah->ar_pln);
+    func_0002C9B8(tip, (u8 *)(ah + 1) + 2 * ah->ar_hln + ah->ar_pln, ah->ar_pln);
+    sa.sa_family = 0x1C;
+    sa.sa_len = 2;
+    m->m_flags |= 0x100;
+    (*ifp->if_output)(ifp, m, &sa, NULL);
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_0000FA70);
+#endif
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_0000FBD0);
 
@@ -233,7 +260,33 @@ void arpintr(struct mbuf *m) {
     sceNetMFreem(m);
 }
 
+#if FW_VERSION < 201
+void func_000107F8(struct ifnet *ifp) {
+    struct mbuf *m;
+    struct arphdr *ah;
+    struct sockaddr sa;
+
+    if ((m = sceNetMGethdr(1, 1)) == NULL)
+        return;
+    m->m_len = sizeof(*ah) + 2 * sizeof(struct in_addr) + 2 * ifp->if_data.ifi_addrlen;
+    m->m_pkthdr.len = m->m_len;
+    MH_ALIGN(m, m->m_len);
+    ah = mtod(m, struct arphdr *);
+    func_0002C94C(ah, 0, m->m_len);
+    ah->ar_pro = htons(ETHERTYPE_IP);
+    ah->ar_hln = ifp->if_data.ifi_addrlen;
+    ah->ar_pln = sizeof(struct in_addr);
+    ah->ar_op = htons(3);
+    func_0002C9B8(LLADDR(ifp->if_sadl), (u8 *)(ah + 1), ah->ar_hln);
+    func_0002C9B8(LLADDR(ifp->if_sadl), (u8 *)(ah + 1) + ah->ar_hln + ah->ar_pln, ah->ar_hln);
+    sa.sa_family = 0x1C;
+    sa.sa_len = 2;
+    m->m_flags |= 0x100;
+    (*ifp->if_output)(ifp, m, &sa, NULL);
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_000107F8);
+#endif
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_00010930);
 
