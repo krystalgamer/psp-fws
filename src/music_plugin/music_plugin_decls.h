@@ -2441,6 +2441,9 @@ void _ZN19Class_00060EB8_2_b2D2Ev(s32 arg0);
 M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(s32, M2C_UNK);
 M2C_UNK _ZN3paf4View8PageOpenEPKcii(s32, M2C_UNK *, M2C_UNK, M2C_UNK);
 M2C_UNK _ZN3paf8PhWidgetD2Ev(void *self);
+#if FW_VERSION == 100
+M2C_UNK _ZdlPv(M2C_UNK **);
+#endif
 s32 _Znaj(s32, s32);
 M2C_UNK func_00000000(...);
 void func_0000015C(s32 arg0);
@@ -2862,6 +2865,9 @@ s32 func_0002E558(s32 arg0);
 s32 func_0002E5EC(s32, s32);
 s32 func_0002E79C(void);
 void func_0002E898(s32 arg0);
+#if FW_VERSION == 100
+s32 func_0002E8B4(void);
+#endif
 s32 func_0002E968(void);
 s32 func_0002ED98(s32, s32, s32);
 s32 func_0002F074(void);
@@ -2872,6 +2878,9 @@ s32 func_0002F550(s32);
 s32 func_0002F660(void);
 s32 func_0002F9C0(void);
 void func_0002FABC(s32 arg0);
+#if FW_VERSION == 100
+s32 func_0002FAD8(void);
+#endif
 s32 func_0002FBC4(void);
 s32 func_00030354(s32);
 s32 func_00030E44(void);
@@ -3146,6 +3155,15 @@ void func_000493B0(s32 **arg0);
 void func_000493C0(s32 **arg0);
 s32 func_000493E8(s32 arg0);
 s32 func_000493F0(void *arg0);
+#if FW_VERSION == 100
+void func_00049928(M2C_UNK **arg0);
+#endif
+#if FW_VERSION == 100
+void func_00049950(M2C_UNK **arg0);
+#endif
+#if FW_VERSION == 100
+void func_00049978(M2C_UNK **arg0);
+#endif
 s32 func_000499B4(void *arg0);
 s32 func_000499C4(s32 arg0);
 s32 func_000499CC(s32 arg0);
@@ -3191,6 +3209,15 @@ void func_0004BA14(s32 arg0);
 void func_0004BA5C(void);
 void func_0004BB8C(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_0004BC00(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+#if FW_VERSION == 100
+void func_0004BC74(M2C_UNK **arg0);
+#endif
+#if FW_VERSION == 100
+void func_0004BC9C(M2C_UNK **arg0);
+#endif
+#if FW_VERSION == 100
+void func_0004BCC4(s32 **arg0);
+#endif
 s32 func_0004BD00(s32 arg0);
 s32 func_0004BD08(s32 arg0);
 s32 func_0004BD10(s32 arg0);
@@ -3378,6 +3405,15 @@ void func_00056A68(void);
 void func_00056A88(void);
 void func_00056AA8(void *arg0);
 void func_00056ADC(void *arg0);
+#if FW_VERSION == 100
+void func_00056B10(M2C_UNK **arg0);
+#endif
+#if FW_VERSION == 100
+void func_00056B38(M2C_UNK **arg0);
+#endif
+#if FW_VERSION == 100
+void func_00056B60(s32 **arg0);
+#endif
 void func_00056B9C(void *arg0);
 void func_00056BAC(void *arg0);
 void func_00056BBC(void *arg0, s32 arg1, s32 arg2, s32 arg3);
