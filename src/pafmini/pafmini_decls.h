@@ -20,6 +20,475 @@ void PSJS_Malloc(unsigned int);
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV14Class_000D1930 is data (vptr = label - 8 + 8) */
+class Class_000D1930 {
+public:
+    virtual ~Class_000D1930();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000D1ED8 is data (vptr = label - 8 + 8) */
+class Class_000D1ED8 {
+public:
+    virtual ~Class_000D1ED8();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_000D1ED8_2 is data (vptr = label - 8 + 8) */
+class Class_000D1ED8_2 {
+public:
+    virtual ~Class_000D1ED8_2();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_000D1ED8_3 is data (vptr = label - 8 + 8) */
+class Class_000D1ED8_3 {
+public:
+    virtual ~Class_000D1ED8_3();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000D1FB0 is data (D_000D1FB0 - 8) */
+class Class_000D1FB0 {
+public:
+    Class_000D1FB0();
+    s32 unk4;
+    s32 unk8;
+    virtual ~Class_000D1FB0();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000D7588 is data (vptr = label - 8 + 8) */
+class Class_000D7588 {
+public:
+    virtual ~Class_000D7588();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000D75B0 is data (vptr = label - 8 + 8) */
+class Class_000D75B0 {
+public:
+    virtual ~Class_000D75B0();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000D75C0 is data (vptr = label - 8 + 8) */
+class Class_000D75C0 {
+public:
+    virtual ~Class_000D75C0();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000D7610 is data (vptr = label - 8 + 8) */
+class Class_000D7610 : public paf::PhWidget {
+public:
+    virtual ~Class_000D7610();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000D7F58 is data (vptr = label - 8 + 8) */
+class Class_000D7F58 {
+public:
+    virtual ~Class_000D7F58();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000D8188 is data (vptr = label - 8 + 8) */
+class Class_000D8188 : public paf::PhWidget {
+public:
+    virtual ~Class_000D8188();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000D8450 is data (vptr = label - 8 + 8) */
+class Class_000D8450 : public paf::PhWidget {
+public:
+    virtual ~Class_000D8450();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000D8678 is data (vptr = label - 8 + 8) */
+class Class_000D8678 : public paf::PhWidget {
+public:
+    virtual ~Class_000D8678();
+};
+#endif
+
+#ifdef __cplusplus
+/* dtor still asm/m2c (not trivial) */
+class Class_000D8898 {
+public:
+    u8 pad4[0x1D0];
+    s32 unk1D4;
+    u8 pad1D8[0x10];
+    void ** unk1E8;
+    s32 unk1EC;
+    u8 pad1F0[0x141];
+    u8 unk331;
+    virtual ~Class_000D8898();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000D8990 is data (vptr = label - 8 + 8) */
+class Class_000D8990 : public paf::PhWidget {
+public:
+    virtual ~Class_000D8990();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000D8BF8 is data (vptr = label - 8 + 8) */
+class Class_000D8BF8 : public Class_000D8898 {
+public:
+    u8 pad332[0x396];
+    s8 unk6C8;
+    u8 pad6C9[0x37];
+    void **unk700;
+    virtual ~Class_000D8BF8();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000D8E30 is data (vptr = label - 8 + 8) */
+class Class_000D8E30 : public paf::PhWidget {
+public:
+    virtual ~Class_000D8E30();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000D8F40 is data (vptr = label - 8 + 8) */
+class Class_000D8F40 : public paf::PhWidget {
+public:
+    virtual ~Class_000D8F40();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_000D8F40_2 is data (vptr = label - 8 + 8) */
+class Class_000D8F40_2 : public paf::PhWidget {
+public:
+    u8 pad4[0x36C];
+    s32 unk370;
+    virtual ~Class_000D8F40_2();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000D9150 is data (vptr = label - 8 + 8) */
+class Class_000D9150 : public paf::PhWidget {
+public:
+    virtual ~Class_000D9150();
+};
+#endif
+
+#ifdef __cplusplus
+/* dtor still asm/m2c (not trivial) */
+class Class_000D93A0 {
+public:
+    virtual ~Class_000D93A0();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000D9490 is data (vptr = label - 8 + 8) */
+class Class_000D9490 : public paf::PhWidget {
+public:
+    virtual ~Class_000D9490();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000DAFE8 is data (vptr = label - 8 + 8) */
+class Class_000DAFE8 {
+public:
+    u32 unk4;
+    virtual ~Class_000DAFE8();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000DB140 is data (vptr = label - 8 + 8) */
+class Class_000DB140 {
+public:
+    virtual ~Class_000DB140();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000FF5D8 is data (vptr = label - 8 + 8) */
+class Class_000FF5D8 {
+public:
+    s32 unk4;
+    virtual ~Class_000FF5D8();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000D0798 is data (vptr = label - 8 + 8) */
+class Class_000D0798 : public Class_000FF5D8 {
+public:
+
+    virtual ~Class_000D0798();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000D1E30 is data (vptr = label - 8 + 8) */
+class Class_000D1E30 : public Class_000FF5D8 {
+public:
+    virtual ~Class_000D1E30();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000D1E74 is data (vptr = label - 8 + 8) */
+class Class_000D1E74 : public Class_000FF5D8 {
+public:
+    virtual ~Class_000D1E74();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000D1EB0 is data (vptr = label - 8 + 8) */
+class Class_000D1EB0 : public Class_000FF5D8 {
+public:
+    virtual ~Class_000D1EB0();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_000FF5D8_2 is data (vptr = label - 8 + 8) */
+class Class_000FF5D8_2 {
+public:
+    virtual ~Class_000FF5D8_2();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000FF78C is data (vptr = label - 8 + 8) */
+class Class_000FF78C : public Class_000FF5D8 {
+public:
+    virtual ~Class_000FF78C();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_000FF78C_2 is data (vptr = label - 8 + 8) */
+class Class_000FF78C_2 : public Class_000FF5D8 {
+public:
+    virtual ~Class_000FF78C_2();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_000FF78C_3 is data (vptr = label - 8 + 8) */
+class Class_000FF78C_3 : public Class_000FF5D8 {
+public:
+    virtual ~Class_000FF78C_3();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000FF7B0 is data (D_000FF7B0 - 8) */
+class Class_000FF7B0 {
+public:
+    Class_000FF7B0(s32 arg1, s32 arg2);
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    virtual ~Class_000FF7B0();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000FF7CC is data (D_000FF7CC - 8) */
+class Class_000FF7CC {
+public:
+    Class_000FF7CC(s32 arg1, s32 arg2);
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    virtual ~Class_000FF7CC();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00105610 is data (vptr = label - 8 + 8) */
+class Class_00105610 : public Class_000D93A0 {
+public:
+    virtual ~Class_00105610();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_001057D8 is data (vptr = label - 8 + 8) */
+class Class_001057D8 : public paf::PhWidget {
+public:
+    virtual ~Class_001057D8();
+};
+#endif
+
+#ifdef __cplusplus
+/* dtor still asm/m2c (not trivial) */
+class Class_001081C8 {
+public:
+    virtual ~Class_001081C8();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000DB0D8 is data (vptr = label - 8 + 8) */
+class Class_000DB0D8 : public Class_001081C8 {
+public:
+    virtual ~Class_000DB0D8();
+};
+#endif
+
+struct D_000E164C_s {
+    u8 pad0[0x4];
+    s32 unk4;
+};
+
+struct D_000E2000_s {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+};
+
+struct D_000E202C_s {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+};
+
+struct D_000E216C_s {
+    u8 pad0[0x9C];
+    volatile s32 unk9C;
+    u8 padA0[0x8];
+    volatile s32 unkA8;
+};
+
+struct D_000FDAC0_s {
+    volatile s32 unk0;
+    volatile s32 unk4;
+};
+
+struct D_00106F70_s {
+    u8 pad0[0x14];
+    struct Unk_D_00106F70_s_14 *unk14;
+    u8 pad18[0xB4];
+    s32 unkCC;
+    u8 padD0[0x8];
+    volatile s16 unkD8;
+    u8 padDA[0x2];
+    volatile s16 unkDC;
+    volatile s16 unkDE;
+    u8 padE0[0x2];
+    volatile s16 unkE2;
+    u8 padE4[0x1C];
+    volatile s16 unk100;
+    u8 pad102[0x17CE];
+    volatile u16 unk18D0;
+    u8 pad18D2[0x18];
+    volatile s16 unk18EA;
+    u8 pad18EC[0x1E];
+    volatile s16 unk190A;
+    volatile s16 unk190C;
+    u8 pad190E[0x1AE];
+    struct Unk_D_00106F70_s_1ABC *unk1ABC;
+    u8 pad1AC0[0x23C6];
+    volatile s16 unk3E86;
+    volatile s16 unk3E88;
+    u8 pad3E8A[0xEC];
+    volatile s16 unk3F76;
+    u8 pad3F78[0x182];
+    volatile s16 unk40FA;
+    u8 pad40FC[0x10];
+    volatile s8 unk410C;
+    volatile s8 unk410D;
+    volatile s8 unk410E;
+    volatile s8 unk410F;
+    volatile s8 unk4110;
+    volatile s8 unk4111;
+    u8 pad4112[0x6C];
+    volatile s8 unk417E;
+    u8 pad417F[0x43];
+    volatile s8 unk41C2;
+    u8 pad41C3[0xFB];
+    volatile s16 unk42BE;
+    u8 pad42C0[0x6560];
+    volatile s32 unkA820;
+};
+
+/* class layouts: fields moved by 4 bytes from FW 150 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 150
+#define LAYOUT_150_P4 (4)
+#else
+#define LAYOUT_150_P4 0
+#endif
+
+/* class layouts: fields moved by 8 bytes from FW 150 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 150
+#define LAYOUT_150_P8 (8)
+#else
+#define LAYOUT_150_P8 0
+#endif
+
+/* class layouts: fields moved by 4 bytes from FW 201 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 201
+#define LAYOUT_201_P4 (4)
+#else
+#define LAYOUT_201_P4 0
+#endif
+
+/* class layouts: fields moved by -16 bytes from FW 282 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 282
+#define LAYOUT_282_M16 (-16)
+#else
+#define LAYOUT_282_M16 0
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTVN3paf7PhEventE is data (D_000D1940 - 8 in 1.00) */
+namespace paf {
+class PhEvent {
+public:
+    PhEvent();
+    PhEvent(u32 type, s32 arg);
+    PhEvent(u32 type, u32 mod, u32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+    virtual ~PhEvent();
+    u32 type;   /* low 16 bits: event, high 16 bits: modifier */
+    u32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+};
+}
+#endif
+
+#ifdef __cplusplus
 class vec4;
 class psjsvector;
 class psjsstring_impl;
@@ -389,428 +858,6 @@ public:
     void DecRef();
     void compare(psjsstring_impl const*) const;
 };
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_000D1930 is data (vptr = label - 8 + 8) */
-class Class_000D1930 {
-public:
-    virtual ~Class_000D1930();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_000D1940 is data (vptr = label - 8 + 8) */
-class Class_000D1940 {
-public:
-    virtual ~Class_000D1940();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_000D1ED8 is data (vptr = label - 8 + 8) */
-class Class_000D1ED8 {
-public:
-    virtual ~Class_000D1ED8();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV16Class_000D1ED8_2 is data (vptr = label - 8 + 8) */
-class Class_000D1ED8_2 {
-public:
-    virtual ~Class_000D1ED8_2();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV16Class_000D1ED8_3 is data (vptr = label - 8 + 8) */
-class Class_000D1ED8_3 {
-public:
-    virtual ~Class_000D1ED8_3();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_000D7588 is data (vptr = label - 8 + 8) */
-class Class_000D7588 {
-public:
-    virtual ~Class_000D7588();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_000D75B0 is data (vptr = label - 8 + 8) */
-class Class_000D75B0 {
-public:
-    virtual ~Class_000D75B0();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_000D75C0 is data (vptr = label - 8 + 8) */
-class Class_000D75C0 {
-public:
-    virtual ~Class_000D75C0();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_000D7610 is data (vptr = label - 8 + 8) */
-class Class_000D7610 : public paf::PhWidget {
-public:
-    virtual ~Class_000D7610();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_000D7F58 is data (vptr = label - 8 + 8) */
-class Class_000D7F58 {
-public:
-    virtual ~Class_000D7F58();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_000D8188 is data (vptr = label - 8 + 8) */
-class Class_000D8188 : public paf::PhWidget {
-public:
-    virtual ~Class_000D8188();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_000D8450 is data (vptr = label - 8 + 8) */
-class Class_000D8450 : public paf::PhWidget {
-public:
-    virtual ~Class_000D8450();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_000D8678 is data (vptr = label - 8 + 8) */
-class Class_000D8678 : public paf::PhWidget {
-public:
-    virtual ~Class_000D8678();
-};
-#endif
-
-#ifdef __cplusplus
-/* dtor still asm/m2c (not trivial) */
-class Class_000D8898 {
-public:
-    u8 pad4[0x1D0];
-    s32 unk1D4;
-    u8 pad1D8[0x10];
-    void ** unk1E8;
-    s32 unk1EC;
-    u8 pad1F0[0x141];
-    u8 unk331;
-    virtual ~Class_000D8898();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_000D8990 is data (vptr = label - 8 + 8) */
-class Class_000D8990 : public paf::PhWidget {
-public:
-    virtual ~Class_000D8990();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_000D8BF8 is data (vptr = label - 8 + 8) */
-class Class_000D8BF8 : public Class_000D8898 {
-public:
-    u8 pad332[0x396];
-    s8 unk6C8;
-    u8 pad6C9[0x37];
-    void **unk700;
-    virtual ~Class_000D8BF8();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_000D8E30 is data (vptr = label - 8 + 8) */
-class Class_000D8E30 : public paf::PhWidget {
-public:
-    virtual ~Class_000D8E30();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_000D8F40 is data (vptr = label - 8 + 8) */
-class Class_000D8F40 : public paf::PhWidget {
-public:
-    virtual ~Class_000D8F40();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV16Class_000D8F40_2 is data (vptr = label - 8 + 8) */
-class Class_000D8F40_2 : public paf::PhWidget {
-public:
-    u8 pad4[0x36C];
-    s32 unk370;
-    virtual ~Class_000D8F40_2();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_000D9150 is data (vptr = label - 8 + 8) */
-class Class_000D9150 : public paf::PhWidget {
-public:
-    virtual ~Class_000D9150();
-};
-#endif
-
-#ifdef __cplusplus
-/* dtor still asm/m2c (not trivial) */
-class Class_000D93A0 {
-public:
-    virtual ~Class_000D93A0();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_000D9490 is data (vptr = label - 8 + 8) */
-class Class_000D9490 : public paf::PhWidget {
-public:
-    virtual ~Class_000D9490();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_000DAFE8 is data (vptr = label - 8 + 8) */
-class Class_000DAFE8 {
-public:
-    u32 unk4;
-    virtual ~Class_000DAFE8();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_000DB140 is data (vptr = label - 8 + 8) */
-class Class_000DB140 {
-public:
-    virtual ~Class_000DB140();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_000FF5D8 is data (vptr = label - 8 + 8) */
-class Class_000FF5D8 {
-public:
-    s32 unk4;
-    virtual ~Class_000FF5D8();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_000D0798 is data (vptr = label - 8 + 8) */
-class Class_000D0798 : public Class_000FF5D8 {
-public:
-
-    virtual ~Class_000D0798();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_000D1E30 is data (vptr = label - 8 + 8) */
-class Class_000D1E30 : public Class_000FF5D8 {
-public:
-    virtual ~Class_000D1E30();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_000D1E74 is data (vptr = label - 8 + 8) */
-class Class_000D1E74 : public Class_000FF5D8 {
-public:
-    virtual ~Class_000D1E74();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_000D1EB0 is data (vptr = label - 8 + 8) */
-class Class_000D1EB0 : public Class_000FF5D8 {
-public:
-    virtual ~Class_000D1EB0();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV16Class_000FF5D8_2 is data (vptr = label - 8 + 8) */
-class Class_000FF5D8_2 {
-public:
-    virtual ~Class_000FF5D8_2();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_000FF78C is data (vptr = label - 8 + 8) */
-class Class_000FF78C : public Class_000FF5D8 {
-public:
-    virtual ~Class_000FF78C();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV16Class_000FF78C_2 is data (vptr = label - 8 + 8) */
-class Class_000FF78C_2 : public Class_000FF5D8 {
-public:
-    virtual ~Class_000FF78C_2();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV16Class_000FF78C_3 is data (vptr = label - 8 + 8) */
-class Class_000FF78C_3 : public Class_000FF5D8 {
-public:
-    virtual ~Class_000FF78C_3();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_00105610 is data (vptr = label - 8 + 8) */
-class Class_00105610 : public Class_000D93A0 {
-public:
-    virtual ~Class_00105610();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_001057D8 is data (vptr = label - 8 + 8) */
-class Class_001057D8 : public paf::PhWidget {
-public:
-    virtual ~Class_001057D8();
-};
-#endif
-
-#ifdef __cplusplus
-/* dtor still asm/m2c (not trivial) */
-class Class_001081C8 {
-public:
-    virtual ~Class_001081C8();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_000DB0D8 is data (vptr = label - 8 + 8) */
-class Class_000DB0D8 : public Class_001081C8 {
-public:
-    virtual ~Class_000DB0D8();
-};
-#endif
-
-struct D_000E164C_s {
-    u8 pad0[0x4];
-    s32 unk4;
-};
-
-struct D_000E2000_s {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-};
-
-struct D_000E202C_s {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-};
-
-struct D_000E216C_s {
-    u8 pad0[0x9C];
-    volatile s32 unk9C;
-    u8 padA0[0x8];
-    volatile s32 unkA8;
-};
-
-struct D_000FDAC0_s {
-    volatile s32 unk0;
-    volatile s32 unk4;
-};
-
-struct D_00106F70_s {
-    u8 pad0[0x14];
-    struct Unk_D_00106F70_s_14 *unk14;
-    u8 pad18[0xB4];
-    s32 unkCC;
-    u8 padD0[0x8];
-    volatile s16 unkD8;
-    u8 padDA[0x2];
-    volatile s16 unkDC;
-    volatile s16 unkDE;
-    u8 padE0[0x2];
-    volatile s16 unkE2;
-    u8 padE4[0x1C];
-    volatile s16 unk100;
-    u8 pad102[0x17CE];
-    volatile u16 unk18D0;
-    u8 pad18D2[0x18];
-    volatile s16 unk18EA;
-    u8 pad18EC[0x1E];
-    volatile s16 unk190A;
-    volatile s16 unk190C;
-    u8 pad190E[0x1AE];
-    struct Unk_D_00106F70_s_1ABC *unk1ABC;
-    u8 pad1AC0[0x23C6];
-    volatile s16 unk3E86;
-    volatile s16 unk3E88;
-    u8 pad3E8A[0xEC];
-    volatile s16 unk3F76;
-    u8 pad3F78[0x182];
-    volatile s16 unk40FA;
-    u8 pad40FC[0x10];
-    volatile s8 unk410C;
-    volatile s8 unk410D;
-    volatile s8 unk410E;
-    volatile s8 unk410F;
-    volatile s8 unk4110;
-    volatile s8 unk4111;
-    u8 pad4112[0x6C];
-    volatile s8 unk417E;
-    u8 pad417F[0x43];
-    volatile s8 unk41C2;
-    u8 pad41C3[0xFB];
-    volatile s16 unk42BE;
-    u8 pad42C0[0x6560];
-    volatile s32 unkA820;
-};
-
-/* class layouts: fields moved by 4 bytes from FW 150 on (per-function offsets; classes not identified) */
-#if FW_VERSION >= 150
-#define LAYOUT_150_P4 (4)
-#else
-#define LAYOUT_150_P4 0
-#endif
-
-/* class layouts: fields moved by 8 bytes from FW 150 on (per-function offsets; classes not identified) */
-#if FW_VERSION >= 150
-#define LAYOUT_150_P8 (8)
-#else
-#define LAYOUT_150_P8 0
-#endif
-
-/* class layouts: fields moved by 4 bytes from FW 201 on (per-function offsets; classes not identified) */
-#if FW_VERSION >= 201
-#define LAYOUT_201_P4 (4)
-#else
-#define LAYOUT_201_P4 0
-#endif
-
-/* class layouts: fields moved by -16 bytes from FW 282 on (per-function offsets; classes not identified) */
-#if FW_VERSION >= 282
-#define LAYOUT_282_M16 (-16)
-#else
-#define LAYOUT_282_M16 0
 #endif
 
 struct Unk_D_000E15A8 {
@@ -3263,13 +3310,13 @@ typedef void (*func_ptr)(void);
 #ifndef __cplusplus
 typedef struct Class_000D0798 Class_000D0798;
 typedef struct Class_000D1930 Class_000D1930;
-typedef struct Class_000D1940 Class_000D1940;
 typedef struct Class_000D1E30 Class_000D1E30;
 typedef struct Class_000D1E74 Class_000D1E74;
 typedef struct Class_000D1EB0 Class_000D1EB0;
 typedef struct Class_000D1ED8 Class_000D1ED8;
 typedef struct Class_000D1ED8_2 Class_000D1ED8_2;
 typedef struct Class_000D1ED8_3 Class_000D1ED8_3;
+typedef struct Class_000D1FB0 Class_000D1FB0;
 typedef struct Class_000D7588 Class_000D7588;
 typedef struct Class_000D75B0 Class_000D75B0;
 typedef struct Class_000D75C0 Class_000D75C0;
@@ -3295,6 +3342,8 @@ typedef struct Class_000FF5D8_2 Class_000FF5D8_2;
 typedef struct Class_000FF78C Class_000FF78C;
 typedef struct Class_000FF78C_2 Class_000FF78C_2;
 typedef struct Class_000FF78C_3 Class_000FF78C_3;
+typedef struct Class_000FF7B0 Class_000FF7B0;
+typedef struct Class_000FF7CC Class_000FF7CC;
 typedef struct Class_00105610 Class_00105610;
 typedef struct Class_001057D8 Class_001057D8;
 typedef struct Class_001081C8 Class_001081C8;
@@ -3316,6 +3365,7 @@ typedef struct PhAppear PhAppear;
 typedef struct PhApplication PhApplication;
 typedef struct PhButton PhButton;
 typedef struct PhClock PhClock;
+typedef struct PhEvent PhEvent;
 typedef struct PhHandler PhHandler;
 typedef struct PhIPAddr PhIPAddr;
 typedef struct PhInfoList PhInfoList;
@@ -3347,9 +3397,6 @@ struct Class_000D0798 {
 struct Class_000D1930 {
     void *vptr;
 };
-struct Class_000D1940 {
-    void *vptr;
-};
 struct Class_000D1E30 {
     void *vptr;
     s32 unk4;
@@ -3370,6 +3417,11 @@ struct Class_000D1ED8_2 {
 };
 struct Class_000D1ED8_3 {
     void *vptr;
+};
+struct Class_000D1FB0 {
+    void *vptr;
+    s32 unk4;
+    s32 unk8;
 };
 struct Class_000D7588 {
     void *vptr;
@@ -3471,6 +3523,18 @@ struct Class_000FF78C_3 {
     void *vptr;
     s32 unk4;
 };
+struct Class_000FF7B0 {
+    void *vptr;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+};
+struct Class_000FF7CC {
+    void *vptr;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+};
 struct Class_00105610 {
     void *vptr;
 };
@@ -3533,6 +3597,16 @@ struct PhButton {
 };
 struct PhClock {
     void *vptr;
+};
+struct PhEvent {
+    void *vptr;
+    u8 pad4[0x4];
+    u32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
 };
 struct PhHandler {
     void *vptr;
@@ -4024,8 +4098,6 @@ void _ZN14Class_000D0798D1Ev(M2C_UNK **arg0);
 void _ZN14Class_000D0798D2Ev(M2C_UNK **arg0);
 void _ZN14Class_000D1930D0Ev(M2C_UNK **arg0);
 void _ZN14Class_000D1930D1Ev(M2C_UNK **arg0);
-void _ZN14Class_000D1940D0Ev(M2C_UNK **arg0);
-void _ZN14Class_000D1940D1Ev(M2C_UNK **arg0);
 void _ZN14Class_000D1E30D0Ev(M2C_UNK **arg0);
 void _ZN14Class_000D1E30D1Ev(M2C_UNK **arg0);
 void _ZN14Class_000D1E30D2Ev(M2C_UNK **arg0);
@@ -4188,8 +4260,6 @@ void _ZN3paf7PhClock7GetTimeERNS0_10datetime_tE(void);
 void _ZN3paf7PhClock7SetTimeERKNS0_10datetime_tE(void);
 void _ZN3paf7PhClock9SetFormatEii(void);
 void _ZN3paf7PhClockC1EPNS_8PhWidgetE(void);
-void _ZN3paf7PhEventC1Ejjjiiii(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
-void _ZN3paf7PhEventC1Ev(struct Unk_scePaf_2313DDCA_0 *arg0);
 void _ZN3paf7PhMicon8SetMovieERKNS_10MiconRCPtrINS_13MovieResourceEEE(struct Unk_scePaf_95708BC0_0 *arg0);
 void _ZN3paf7PhMicon8SetMusicERKNS_10MiconRCPtrINS_13MusicResourceEEE(struct Unk_scePaf_C85155C9_0 *arg0);
 void _ZN3paf7PhModel10WidgetTypeEv(void);
@@ -4721,8 +4791,6 @@ s32 func_0001CDF8(void);
 s32 func_0001CE00(void);
 void func_0001CFB4(M2C_UNK **arg0);
 void func_0001CFC4(M2C_UNK **arg0);
-void func_0001CFEC(void *arg0);
-void func_0001D010(void *arg0);
 void func_0001D034(M2C_UNK **arg0);
 void func_0001D044(M2C_UNK **arg0);
 void func_0001D054(M2C_UNK **arg0);
@@ -4957,10 +5025,7 @@ s32 func_0003C8FC(u8 *arg0);
 s32 func_0003C994(void);
 void func_0003C9C8(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_0003CB68(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-void func_0003D09C(void *arg0, s32 arg1, s32 arg2);
 s32 func_0003D1F0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-void func_0003D2CC(void *arg0, s32 arg1, s32 arg2);
-void func_0003D2E8(void *arg0, s32 arg1, s32 arg2);
 s32 func_0003D420(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void func_0003D5A4(struct Unk_func_0003D5A4_0 *arg0, s32 *arg1, s32 arg2);
 void func_0003DB7C(void *arg0);
@@ -5008,10 +5073,6 @@ void func_000408D0(struct Unk_func_000408D0_0 *arg0);
 s32 func_00040A80(s32, s32);
 void func_00040B40(struct Unk_func_00040B40_0 *arg0);
 s32 func_00040B4C(void);
-void func_00040B54(struct Unk_func_00040B54_0 *arg0);
-void func_00040B94(struct Unk_func_00040B94_0 *arg0, s32 arg1, s32 arg2);
-void func_00040BBC(struct Unk_func_00040BBC_0 *arg0, s32 arg1, s32 arg2);
-void func_00040BE4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 #if FW_VERSION == 100
 void func_00040CD0(s32 arg0, s32 arg1);
 #endif

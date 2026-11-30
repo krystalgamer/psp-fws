@@ -335,6 +335,10 @@ INCLUDE_ASM("nonmatchings/pafmini_020444", sce_png_read);
 
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_00021BE8);
 
+#if FW_VERSION >= 151 && FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/pafmini_020444", func_00041C30);
+#endif
+
 #if FW_VERSION < 151
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_00042950);
 #endif
@@ -427,7 +431,9 @@ INCLUDE_RODATA("nonmatchings/pafmini_020444", D_000D2894);
 
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_00023084);
 
-#if FW_VERSION < 151
+#if FW_VERSION >= 151
+INCLUDE_ASM("nonmatchings/pafmini_020444", func_00043514);
+#else
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_00044234);
 #endif
 
@@ -488,6 +494,10 @@ s32 func_00023AF0(s32 arg0) {
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_00023B00);
 
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_00023B4C);
+
+#if FW_VERSION >= 151 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/pafmini_020444", func_00043764);
+#endif
 
 #if FW_VERSION < 151
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_0004447C);
@@ -706,6 +716,10 @@ INCLUDE_ASM("nonmatchings/pafmini_020444", png_do_gray_to_rgb);
 #endif
 
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_00026138);
+
+#if FW_VERSION >= 151 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/pafmini_020444", func_00046390);
+#endif
 
 #if FW_VERSION < 151
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_000470C8);
@@ -1346,7 +1360,17 @@ INCLUDE_ASM("nonmatchings/pafmini_020444", func_00051D80);
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_00051F14);
-#else
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/pafmini_020444", func_00050FE8);
+
+INCLUDE_ASM("nonmatchings/pafmini_020444", func_0005113C);
+
+INCLUDE_ASM("nonmatchings/pafmini_020444", func_00051174);
+#endif
+
+#if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_000319EC);
 
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_00031D6C);
@@ -1408,6 +1432,10 @@ INCLUDE_ASM("nonmatchings/pafmini_020444", func_00030310);
 
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_000520DC);
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pafmini_020444", func_00051854);
 #endif
 
 #if FW_VERSION < 151

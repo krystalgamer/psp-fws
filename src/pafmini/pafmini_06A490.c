@@ -163,7 +163,9 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006AB00);
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmItemC1EPNS_8PhWidgetEPNS_8PhAppearE);
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 150
+INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00085290);
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_000820D0);
 #endif
 
@@ -539,6 +541,10 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006BF14);
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006C0CC);
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00086728);
+#endif
+
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_000834C8);
 #endif
@@ -763,9 +769,13 @@ s32 paf::PhXmList::SetKeyMask(int cxxp1) {
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_000714A8);
 
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00088288);
+#if FW_VERSION >= 150
+INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008B73C);
 #else
+INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00088288);
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList16UpdateLabelColorEv);
 #endif
 
