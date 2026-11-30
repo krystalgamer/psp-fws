@@ -1059,9 +1059,41 @@ loop:
 INCLUDE_ASM("nonmatchings/umdman", func_00002884);
 
 INCLUDE_ASM("nonmatchings/umdman", func_00002BC4);
+#endif
 
+#if FW_VERSION == 100
+s32 func_00002D1C(void) {
+    SceUmdDrive *drive;
+    s32 alarm;
+    s32 ret;
+    s32 intr;
+
+    drive = sceUmdManGetUmdDrive(0);
+    if (drive == NULL)
+        return 0x80010016;
+    alarm = sceUmdManSetAlarm(40000000);
+    for (;;) {
+        if (sceUmdManGetCommandTimerFlag() == 1) {
+            intr = sceKernelCpuSuspendIntr();
+            D_0000EB10 = 0x8001006E;
+            sceKernelCpuResumeIntr(intr);
+            return 0x80211007;
+        }
+        ret = sceUmdExecSetLockLengthCmd(drive, 0x40);
+        if (ret == 0)
+            break;
+        sceUmdExecReqSenseCmd(drive, drive->sense, 0x12);
+    }
+    sceUmdManCancelAlarm(alarm);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/umdman", func_00002D1C);
+#endif
 
+#if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/umdman", func_00002DF4);
 
 INCLUDE_ASM("nonmatchings/umdman", func_00003188);
