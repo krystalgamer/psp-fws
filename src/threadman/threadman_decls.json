@@ -132,6 +132,7 @@
   "func_000126C4": "void func_000126C4(SceThread *thread, SceKernelSysClock *out);",
   "func_000127F8": "void func_000127F8(struct Unk_func_000127F8_0 *arg0, s32 arg1);",
   "func_00012F30": "s32 func_00012F30(void);",
+  "func_0001308C": "#if FW_VERSION == 152 || FW_VERSION == 151 || FW_VERSION == 150\nvoid func_0001308C(SceThread *arg0);\n#endif",
   "func_000136C0": "s32 func_000136C0(void);",
   "func_00013A4C": "s32 func_00013A4C(SceSysmemUidCB *cb, SceSysmemUidCB *type, s32 funcId, void *ap);",
   "func_00013C88": "s32 func_00013C88(void);",
