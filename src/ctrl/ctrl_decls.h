@@ -48,6 +48,7 @@ extern s32 D_000018E0[];
 extern s32 D_00001928;
 extern s32 D_0000192C;
 extern u32 D_00001BFC;
+extern char D_00001D20[];
 extern struct D_00001D70_s D_00001D70;
 extern s8 D_00001D7F;
 extern s32 D_00001D88;
@@ -67,6 +68,7 @@ extern s32 D_000027B0;
 extern M2C_UNK func_00000334;
 #endif
 
+s32 func_00000294();
 s32 func_00000804(s32, s32, s32);
 s32 func_000011E4(void);
 s32 func_000011F0(void);

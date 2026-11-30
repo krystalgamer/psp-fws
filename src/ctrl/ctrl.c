@@ -7,7 +7,32 @@
 #include "k1.h"
 #include "ctrl_decls.h"
 
+#if FW_VERSION == 100
+s32 sceCtrlInit(void) {
+    s32 id;
+
+    memset(&D_00001D70, 0, 0xABC);
+    M2C_FIELD(&D_00001D70, u8 *, 0xA28) = 0x80;
+    M2C_FIELD(&D_00001D70, u8 *, 0xA29) = 0x80;
+    D_00001D70.unk4 = sceKernelCreateEventFlag(D_00001D20, 1, 0, 0);
+    id = sceSTimerAlloc();
+    if (id < 0)
+        return id;
+    D_00001D70.timerID = id;
+    sceSTimerSetPrscl(id, 1, 0x30);
+    D_00001D70.unk10 = -1;
+    sceKernelRegisterSysEventHandler(D_000018E0);
+    D_00001D70.unkA38 = 0x10E0000;
+    D_00001D70.maskSupportButtons = 0x2F3F9;
+    D_00001D70.unkA34 = 0x1FFF3F9;
+    D_00001D70.maskApplyButtons = 0;
+    sceKernelRegisterSubIntrHandler(0x1E, 0x13, func_00000294, 0);
+    sceKernelEnableSubIntr(0x1E, 0x13);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/ctrl", sceCtrlInit);
+#endif
 
 #if FW_VERSION < 201
 s32 sceCtrlEnd(void) {
