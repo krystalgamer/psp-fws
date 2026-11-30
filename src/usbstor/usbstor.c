@@ -462,4 +462,22 @@ INCLUDE_ASM("nonmatchings/usbstor", func_00001D7C);
 INCLUDE_ASM("nonmatchings/usbstor", func_00001FDC);
 #endif
 
-INCLUDE_ASM("nonmatchings/usbstor", func_00002208);
+s32 func_00002208(s32 dir)
+{
+    u32 timeout = 1000000;
+    void *endp;
+    u32 bits;
+
+    endp = D_00002BCC;
+    bits = 0x400;
+    if (dir != 1) {
+        endp = D_00002BD8;
+        bits = 0x800;
+    }
+    if (sceUsbbdReqCancelAll(endp) == (s32)0x80243006) {
+        if (sceKernelWaitEventFlag(D_00002CAC, bits, 0x20, NULL, &timeout) < 0)
+            return 0x80243108;
+    }
+    sceUsbbdClearFIFO(endp);
+    return 0;
+}
