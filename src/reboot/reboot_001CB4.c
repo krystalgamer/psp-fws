@@ -52,9 +52,13 @@ s32 func_00001BCC(u32 bit) {
     return 0x80020001;
 }
 #else
-INCLUDE_ASM("nonmatchings/reboot_001CB4", func_00001D20);
+void func_00001D20(s32 arg0) {
+    func_00001D80(arg0, 1);
+}
 
-INCLUDE_ASM("nonmatchings/reboot_001CB4", func_00001D3C);
+void func_00001D3C(s32 arg0) {
+    func_00001D80(arg0, 0);
+}
 #endif
 
 s32 func_00001D58(void) {
