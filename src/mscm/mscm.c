@@ -3504,7 +3504,34 @@ s32 func_00005B3C(SceMScmHC *hc, s32 *out) {
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/mscm", func_00005B64);
+s32 func_00005B64(s32 slot, s32 *out) {
+    s32 intr;
+    u32 v;
+    s32 ret = 0x80220081;
+
+    if (slot == 0) {
+        intr = sceKernelCpuSuspendIntr();
+        v = *(volatile u32 *)0xBC10005C & 3;
+        sceKernelCpuResumeIntr(intr);
+        switch (v) {
+        case 2:
+            *out = 1;
+            break;
+        case 1:
+            *out = 3;
+            break;
+        case 0:
+            *out = 2;
+            break;
+        default:
+            ret = 0xC0220000;
+            goto end;
+        }
+        ret = 0;
+    }
+end:
+    return ret;
+}
 
 s32 sceMScmSetPullDownRegByDesc(SceMScmHC *hc, s32 on) {
     s32 var_v0;
