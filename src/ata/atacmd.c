@@ -136,7 +136,13 @@ INCLUDE_ASM("nonmatchings/atacmd", func_00002124);
 INCLUDE_ASM("nonmatchings/atacmd", func_00002618);
 
 INCLUDE_ASM("nonmatchings/atacmd", func_000026D0);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/atacmd", func_000028F0);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/atacmd", func_00002970);
 
 INCLUDE_ASM("nonmatchings/atacmd", func_000029F4);
@@ -377,6 +383,10 @@ INCLUDE_ASM("nonmatchings/atacmd", sceAtaExecPacketCmdIE);
 INCLUDE_ASM("nonmatchings/atacmd", func_00002F1C);
 
 INCLUDE_ASM("nonmatchings/atacmd", func_000030F8);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/atacmd", func_00003240);
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
