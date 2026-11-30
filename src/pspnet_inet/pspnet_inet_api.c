@@ -751,7 +751,41 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetSocketAbort);
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_00008704);
 
+#if FW_VERSION < 201
+s32 func_00008874(void *oldp, u32 *oldlenp, void *newp, u32 newlen, char *str, u32 maxlen) {
+    s32 isnew = newp != NULL;
+    s32 toolong = newlen >= maxlen;
+    s32 error = 0, err = 0;
+    u32 len;
+    s32 ok;
+
+    if (isnew & toolong)
+        return 0x16;
+    if (oldlenp) {
+        len = func_0002CC78(str) + 1;
+        if (!oldp) {
+            *oldlenp = len;
+        } else {
+            if (*oldlenp < len) {
+                len = *oldlenp;
+                err = 0xC;
+            } else {
+                *oldlenp = len;
+            }
+            func_0002C9B8(str, oldp, len);
+            error = err;
+        }
+    }
+    ok = error == 0;
+    if (ok & isnew) {
+        func_0002C9B8(newp, str, newlen);
+        str[newlen] = 0;
+    }
+    return error;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_00008874);
+#endif
 
 #if FW_VERSION < 201
 s32 sysctl_int(void *oldp, u32 *oldlenp, void *newp, u32 newlen, s32 *valp) {

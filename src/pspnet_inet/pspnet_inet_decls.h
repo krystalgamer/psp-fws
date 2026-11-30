@@ -2113,6 +2113,16 @@ struct Unk_func_0002A244_0 {
     s32 unk4BC;
 };
 
+struct sockaddr_inarp {
+    u8 sin_len;
+    u8 sin_family;
+    u16 sin_port;
+    struct in_addr sin_addr;
+    struct in_addr sin_srcaddr;
+    u16 sin_tos;
+    u16 sin_other;
+};
+
 struct inpcb *in_pcblookup_port(struct inpcbtable *table, struct in_addr laddr, u32 lport_arg, s32 lookup_wildcard);
 
 struct inpcb *in_pcblookup_port(struct inpcbtable *table, struct in_addr laddr, u32 lport_arg, s32 lookup_wildcard);
@@ -2271,6 +2281,7 @@ extern struct radix_node_head *D_0002CCF4;
 extern s32 D_0002CCF8;
 extern s32 D_0002CCFC;
 extern u8 D_0002CD38[];
+extern struct sockaddr_inarp D_0002CD98;
 extern char D_0002CDB0[16]; /* 1.5x inet_ntoa buf */
 extern s32 D_0002CEB0;
 extern s32 D_0002CEBC;
@@ -2316,6 +2327,7 @@ extern s32 D_0002EB88;
 extern s32 D_0002EB8C;
 extern s32 D_0002EB90;
 extern s32 D_0002EB94;
+extern struct sockaddr_inarp D_0002EB98;
 extern char D_0002EBB0[16]; /* inet_ntoa buf */
 extern char D_0002F288[18] __attribute__((aligned(4)));
 extern s32 D_0002F2F8;
