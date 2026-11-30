@@ -149,6 +149,8 @@ segments:
       - [0x106864, c, paf_150_libgu]
       - [0x10A84C, c, paf_150_libgum]
       - [0x10BF6C, c, paf_10BEEC]
+      - [0x10BFD4, c, paf_150_libwave]
+      - [0x10D9CC, c, paf_150_tail]
       - [0x10DD80, c, paf_16730C]
       - [0x10E7B0, c, paf_168290]
       - [0x10EAC8, c, paf_16888C]
@@ -255,7 +257,7 @@ segments:
       - [0x1241CC, .rodata, paf_150_load_tm2]
       - [0x1241E4, .rodata, paf_150_libgu]
       - [0x124A54, .rodata, paf_150_libgum]
-      - [0x124A90, .rodata, paf_10BEEC]
+      - [0x124A90, .rodata, paf_150_libwave]
       - [0x124A9C, .rodata, paf_168290]
       - [0x124B18, .rodata, paf__fpcmp_parts_df]
   - name: paf_seg1
