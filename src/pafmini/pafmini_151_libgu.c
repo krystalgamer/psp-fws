@@ -557,6 +557,12 @@ INCLUDE_ASM("nonmatchings/pafmini_151_libgu", func_000E14F8);
 
 INCLUDE_ASM("nonmatchings/pafmini_151_libgu", func_000F47AC);
 
+INCLUDE_ASM("nonmatchings/pafmini_151_libgu", func_000DF950);
+
+INCLUDE_ASM("nonmatchings/pafmini_151_libgu", func_000DF968);
+
+INCLUDE_ASM("nonmatchings/pafmini_151_libgu", func_000DF974);
+
 INCLUDE_ASM("nonmatchings/pafmini_151_libgu", sceGuEnable);
 
 INCLUDE_ASM("nonmatchings/pafmini_151_libgu", sceGuDisable);
@@ -567,6 +573,8 @@ unsigned int sceGuGetAllStatus(void)
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_151_libgu", func_000C4998);
+
+INCLUDE_ASM("nonmatchings/pafmini_151_libgu", func_000DFFC0);
 
 void sceGuSetMatrix(int type, const ScePspFMatrix4 *matrix)
 {
@@ -1245,6 +1253,8 @@ void func_000E4694(int index, float weight)
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_151_libgu", func_000F715C);
+
+INCLUDE_ASM("nonmatchings/pafmini_151_libgu", func_000E2AA8);
 
 void *sceGuSetCallback(int signal, void (*callback)(int))
 {

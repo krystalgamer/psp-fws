@@ -114,6 +114,8 @@ void paf::PhApplication::FinishDispList() {
 
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C3338);
 
+INCLUDE_ASM("nonmatchings/paf_0C31CC", func_0006B018);
+
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0C31CC", _ZN3paf13PhApplication14GetRootSurfaceEv);
 #endif
@@ -334,6 +336,10 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", _ZN3paf12PhDispatcher9EventExecEPNS_7PhEv
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4AD8);
 
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4C10);
+
+#if FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_0C31CC", func_0006C994);
+#endif
 
 s32 func_000C4E70(struct Unk_func_000C4E70_0 *arg0) {
     return arg0->unk1B8;

@@ -952,7 +952,7 @@ void func_0003E80C(void*arg0, s32 arg1, float arg2) {
     func_00055204((s32) arg0, arg1);
 }
 #else
-void func_0003E80C(void* arg0, s32 arg1, float arg2) {
+void func_0003E80C(void*arg0, s32 arg1, float arg2) {
     ((paf::PhSPrim *) (arg0))->paf::PhSPrim::SetStyle((int) (arg1), (float) (arg2));
 }
 #endif
@@ -966,7 +966,7 @@ void func_0003E844(void*arg0, s32 arg1, bool*arg2) {
     func_000553F0((s32) arg0, arg1);
 }
 #else
-void func_0003E844(void* arg0, s32 arg1, bool* arg2) {
+void func_0003E844(void*arg0, s32 arg1, bool*arg2) {
     ((paf::PhSPrim *) (arg0))->paf::PhSPrim::GetStyle((int) (arg1), *(bool *) (arg2));
 }
 #endif
@@ -976,7 +976,7 @@ void func_0003E860(void*arg0, s32 arg1, float*arg2) {
     func_00055438((s32) arg0, arg1);
 }
 #else
-void func_0003E860(void* arg0, s32 arg1, float* arg2) {
+void func_0003E860(void*arg0, s32 arg1, float*arg2) {
     ((paf::PhSPrim *) (arg0))->paf::PhSPrim::GetStyle((int) (arg1), *(float *) (arg2));
 }
 #endif
@@ -991,13 +991,7 @@ void func_0003E87C(void *arg0, s32 arg1, void *arg2) {
 }
 #endif
 
-void func_0003E898(M2C_UNK **arg0) {
-    *arg0 = &D_000D7588;
-}
-
-void func_0003E8A8(M2C_UNK **arg0) {
-    *arg0 = &D_000D7588;
-    operator delete((void *) (arg0));
+Class_000D7588::~Class_000D7588() {
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003E8D0);
@@ -1015,6 +1009,8 @@ INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D7540);
 INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D7548);
 
 INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D7588);
+
+__asm__(".globl _ZTV14Class_000D7588\n_ZTV14Class_000D7588 = D_000D7588 - 8\n");
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003EA60);
 
@@ -1055,6 +1051,8 @@ void paf::PhApplication::FinishDispList() {
 #endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003EC3C);
+
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00056F9C);
 
 #if FW_VERSION == 250
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf13PhApplication14GetRootSurfaceEv);
@@ -1228,20 +1226,13 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003FF08);
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003FF48);
 #else
-void func_0003FF48(M2C_UNK **arg0) {
-    *arg0 = &D_000D75C0;
-    func_0003FE8C((s32) ((u8 *) arg0 + 4));
+Class_000D75C0::~Class_000D75C0() {
+    func_0003FE8C((s32) ((u8 *) (u8 *) this + 4));
 }
 #endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003FF70);
-#else
-void func_0003FF70(M2C_UNK **arg0) {
-    *arg0 = &D_000D75C0;
-    func_0003FE8C((s32) ((u8 *) arg0 + 4));
-    _ZdlPv(arg0);
-}
 #endif
 
 s32 func_0003FFAC(s32 arg0, s32 arg1) {
@@ -1280,6 +1271,10 @@ __asm__(".globl _ZTV14Class_000D75B0\n_ZTV14Class_000D75B0 = D_000D75B0 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D75C0);
 
+#if FW_VERSION == 100
+__asm__(".globl _ZTV14Class_000D75C0\n_ZTV14Class_000D75C0 = D_000D75C0 - 8\n");
+#endif
+
 INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D75C8);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004028C);
@@ -1289,6 +1284,10 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf12PhDispatcher9EventExecEPNS_7
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000403DC);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00040514);
+
+#if FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00058918);
+#endif
 
 s32 func_00040774(struct Unk_func_00040774_0 *arg0) {
     return arg0->unk1B8;
@@ -2263,6 +2262,10 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004540C);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00045560);
 
+#if FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005D0C4);
+#endif
+
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000428FC);
 #endif
@@ -2363,6 +2366,10 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", scePaf_6741C662);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf10MessageBox8SetColorEffff);
 
+#if FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005E584);
+#endif
+
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004722C);
 
 #if FW_VERSION >= 150
@@ -2400,7 +2407,23 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00047588);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", scePaf_6840D208);
 
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005EB2C);
+
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005EB34);
+
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005EB44);
+
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005EB54);
+
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005EB74);
+#endif
+
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00047880);
+
+#if FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005ED00);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", scePaf_F1546D14);
 
@@ -2525,6 +2548,8 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000487D0);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00048804);
 
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005FAC4);
+
 void func_000488EC(void) {
     func_000515A4();
 }
@@ -2550,6 +2575,8 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00048AB8);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00048B08);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00048B70);
+
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005FD88);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00048C48);
 
@@ -2590,6 +2617,10 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00049358);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000493D4);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00049444);
+
+#if FW_VERSION < 151
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00060560);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000494B8);
 
@@ -2699,6 +2730,8 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000624CC);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00060610);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0006075C);
+
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000608A8);
 #endif
 
 #if FW_VERSION == 282
@@ -2729,17 +2762,57 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000499C8);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00049D40);
 
+#if FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00060D80);
+#endif
+
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00049DA4);
+
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00060DE4);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00049E08);
 
+#if FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00060E4C);
+
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00060E54);
+
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00060E68);
+
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00060E70);
+
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00060E78);
+
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00060E80);
+#endif
+
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00049EAC);
+
+#if FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00060F8C);
+
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00060FAC);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00049FE8);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004A0A4);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004A184);
+
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0006121C);
+
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0006122C);
+
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0006123C);
+
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0006124C);
+
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0006125C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004A290);
 
@@ -2877,6 +2950,10 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004C5FC);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000634EC);
 #endif
 
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00063564);
+#endif
+
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00065238);
 #endif
@@ -2898,6 +2975,10 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004C7B0);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004C884);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004C958);
+
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000638DC);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004CC50);
 
@@ -3016,6 +3097,10 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004D3D4);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004D4D0);
 
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000645FC);
+#endif
+
 void func_0004D5E8(void) {
     func_0004D604();
 }
@@ -3128,6 +3213,10 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004E830);
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00065898);
+#endif
+
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000659E8);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -3472,6 +3561,10 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00050764);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00050844);
 
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000677D0);
+#endif
+
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000509A0);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00050A30);
@@ -3694,13 +3787,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00051B94);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00051BF8);
 
-void func_00051C20(M2C_UNK **arg0) {
-    *arg0 = &D_000D7F58;
-}
-
-void func_00051C30(M2C_UNK **arg0) {
-    *arg0 = &D_000D7F58;
-    operator delete((void *) (arg0));
+Class_000D7F58::~Class_000D7F58() {
 }
 
 void func_00051C58(void) {
@@ -3727,6 +3814,8 @@ s32 paf::PhWidget::WidgetType() {
 }
 
 INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D7F58);
+
+__asm__(".globl _ZTV14Class_000D7F58\n_ZTV14Class_000D7F58 = D_000D7F58 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D7F68);
 
@@ -3772,7 +3861,9 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000524CC);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhWidget13DestroyWidgetEv);
 
-#if FW_VERSION >= 201
+#if FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00069474);
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhWidget13SetAppearanceEPNS_8PhAppearE);
 #endif
 
@@ -3820,6 +3911,10 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhWidget20SetMetaAlpha_ontime
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000534E0);
 
+#if FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0006A348);
+#endif
+
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhWidget14SetPos_ontimerERK4vec4PS0_);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhWidget6GetPosEPS0_RK4vec4);
@@ -3843,6 +3938,8 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000539F8);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhWidget6GetRotEPS0_RK4vec4i);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00053B60);
+
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0006A948);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhWidget6LookAtEPS0_RK4vec4S1_S4_);
 
@@ -4284,6 +4381,8 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00056654);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000566A8);
 
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0006D418);
+
 INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D8000);
 
 INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D80D8);
@@ -4301,6 +4400,10 @@ INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D8258);
 INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D8264);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00056764);
+
+#if FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0006D5D4);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00056A48);
 
@@ -4431,6 +4534,8 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000718A8);
 
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0006F70C);
+
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0006F7E0);
 #endif
 
 #if FW_VERSION < 282
@@ -4499,6 +4604,8 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0006F998);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf7PhClock13SetDateFormatEi);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", scePaf_C6CF9352);
+
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0006FFE8);
 
 s32 func_0007003C(void *arg0, s32 *arg1, s32 *arg2) {
     *arg1 = M2C_FIELD(arg0, s32 *, 0x354);
@@ -4598,6 +4705,20 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000724E4);
 
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000703AC);
+
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000704A4);
+
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00070508);
+
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00070510);
+
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00070518);
+
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00070520);
+
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00070560);
+
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000705A0);
 #endif
 
 #if FW_VERSION < 201
@@ -4778,35 +4899,16 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00070D2C);
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00057B5C);
 #else
-void func_00057B5C(M2C_UNK **arg0) {
-    *arg0 = &D_000D8450;
-    func_0005A984((s32) ((u8 *) arg0 + 0x370));
-    func_00073454((s32) ((u8 *) arg0 + 0x360));
-    _ZN3paf8PhWidgetD2Ev((s32) arg0);
+Class_000D8450::~Class_000D8450() {
+    func_0005A984((s32) ((u8 *) (u8 *) this + 0x370));
+    func_00073454((s32) ((u8 *) (u8 *) this + 0x360));
 }
 #endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00057BA0);
-#else
-void func_00057BA0(M2C_UNK **arg0) {
-    *arg0 = &D_000D8450;
-    func_0005A984((s32) ((u8 *) arg0 + 0x370));
-    func_00073454((s32) ((u8 *) arg0 + 0x360));
-    _ZN3paf8PhWidgetD2Ev((s32) arg0);
-}
-#endif
 
-#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00057BE4);
-#else
-void func_00057BE4(M2C_UNK **arg0) {
-    *arg0 = &D_000D8450;
-    func_0005A984((s32) ((u8 *) arg0 + 0x370));
-    func_00073454((s32) ((u8 *) arg0 + 0x360));
-    _ZN3paf8PhWidgetD2Ev((s32) arg0);
-    _ZdlPv(arg0);
-}
 #endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00057C30);
@@ -4877,6 +4979,10 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000721B4);
 #endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf10PhInfoList10SetItemNumEi);
+
+#if FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0007236C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00059350);
 
@@ -5054,6 +5160,10 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005B154);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005B1F0);
 
 INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D8450);
+
+#if FW_VERSION == 100
+__asm__(".globl _ZTV14Class_000D8450\n_ZTV14Class_000D8450 = D_000D8450 - 8\n");
+#endif
 
 INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D8520);
 
@@ -5457,7 +5567,13 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005C638);
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000763DC);
-#else
+#endif
+
+#if FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000764A0);
+#endif
+
+#if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf11PhLabelTextC1EPNS_8PhWidgetEPNS_8PhAppearE);
 #endif
 
@@ -5535,7 +5651,13 @@ s32 func_0005C920(void) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0007656C);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf11PhLabelTextC1EPNS_8PhWidgetEPNS_8PhAppearE);
+#endif
 
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00076754);
+#endif
+
+#if FW_VERSION < 282
 Class_001057D8::~Class_001057D8() {
 }
 
@@ -5915,6 +6037,10 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf6PhList12PushBackItemEi);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf6PhList10SetItemNumEi);
 #endif
 
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000794FC);
+#endif
+
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf6PhList12PushBackItemEi);
 
@@ -6200,6 +6326,8 @@ void func_0006158C(struct Unk_func_0006158C_0 *arg0, s32 arg1, s32 arg2) {
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf7PhMiconC1EPNS_8PhWidgetEPNS_8PhAppearE);
+
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0007A33C);
 
 Class_000D8990::~Class_000D8990() {
 }

@@ -596,6 +596,8 @@ unsigned int sceGuGetAllStatus(void)
 
 INCLUDE_ASM("nonmatchings/pafmini_201_libgu", func_000C4998);
 
+INCLUDE_ASM("nonmatchings/pafmini_201_libgu", func_000C3124);
+
 void sceGuSetMatrix(int type, const ScePspFMatrix4 *matrix)
 {
 	const float *fmatrix = (const float *)matrix;

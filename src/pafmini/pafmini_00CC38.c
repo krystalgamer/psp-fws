@@ -43,7 +43,11 @@ void func_0000CC8C(struct Unk_func_0000CC8C_0 *arg0) {
 
 INCLUDE_RODATA("nonmatchings/pafmini_00CC38", D_000D1930);
 
+__asm__(".globl _ZTV14Class_000D1930\n_ZTV14Class_000D1930 = D_000D1930 - 8\n");
+
 INCLUDE_RODATA("nonmatchings/pafmini_00CC38", D_000D1940);
+
+__asm__(".globl _ZTV14Class_000D1940\n_ZTV14Class_000D1940 = D_000D1940 - 8\n");
 
 INCLUDE_ASM("nonmatchings/pafmini_00CC38", func_0000CCDC);
 
@@ -69,11 +73,23 @@ INCLUDE_ASM("nonmatchings/pafmini_00CC38", func_0000D2EC);
 
 INCLUDE_ASM("nonmatchings/pafmini_00CC38", func_0000D438);
 
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/pafmini_00CC38", func_0000EA6C);
+#endif
+
 INCLUDE_ASM("nonmatchings/pafmini_00CC38", func_0000D644);
 
 INCLUDE_ASM("nonmatchings/pafmini_00CC38", func_0000D704);
 
+#if FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pafmini_00CC38", func_0000EC2C);
+#endif
+
 INCLUDE_ASM("nonmatchings/pafmini_00CC38", _ZN3paf6ModuleC1EPKcS2_i);
+
+#if FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pafmini_00CC38", func_0000EEF4);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00CC38", _ZN3paf6ModuleD1Ev);
 
