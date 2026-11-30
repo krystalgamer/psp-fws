@@ -296,7 +296,9 @@ INCLUDE_ASM("nonmatchings/loadexec", LoadExecForUser_2AC9954B);
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/loadexec", LoadExecForKernel_2AC9954B);
 
-INCLUDE_ASM("nonmatchings/loadexec", sceKernelExitGame);
+s32 sceKernelExitGame(void) {
+    return LoadExecForKernel_2AC9954B(0);
+}
 #endif
 
 #if FW_VERSION < 152
