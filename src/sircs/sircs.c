@@ -291,7 +291,26 @@ s32 func_00001528(s32 *out) {
 INCLUDE_ASM("nonmatchings/sircs", func_00001528);
 #endif
 
+#if FW_VERSION < 271
+s32 func_00001590(void) {
+    s32 intr;
+
+    if (D_00002720.inited == 0)
+        return 0x80020323;
+    intr = sceKernelCpuSuspendIntr();
+    D_00002720.unk20 = 0;
+    D_00002720.unk18 = 0;
+    D_00002720.unk1C = 0;
+    while ((*(volatile u32 *)0xBE540018 & 8) != 0)
+        ;
+    sceKernelClearEventFlag(D_00002720.evfId, ~0x20);
+    sceKernelCpuResumeIntr(intr);
+    func_00001980();
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/sircs", func_00001590);
+#endif
 
 INCLUDE_ASM("nonmatchings/sircs", func_00001624);
 

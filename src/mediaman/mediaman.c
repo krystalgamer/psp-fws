@@ -1563,9 +1563,35 @@ void sceUmdUseUMDDetectIntr(void) {
 void sceUmdUnuseUMDDetectIntr(void) {
     sceGpioSetPortMode(0x1A, 2);
 }
+#endif
 
+#if FW_VERSION == 100
+s32 func_0000235C(void) {
+    s32 ret;
+    s32 id;
+    s32 intr;
+
+    ret = sceGpioSetPortMode(0x1A, 1);
+    if (ret >= 0)
+        ret = sceGpioSetIntrMode(0x1A, 4);
+    id = ret;
+    if (ret != 0)
+        return id;
+    id = sceKernelRegisterSubIntrHandler(4, 0x1A, func_0000098C, 0);
+    if (id < 0)
+        return id;
+    intr = sceKernelCpuSuspendIntr();
+    sceKernelDisableSubIntr(4, 0x1A);
+    sceKernelCpuResumeIntr(intr);
+    return id;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/mediaman", func_0000235C);
-#else
+#endif
+
+#if FW_VERSION >= 150
 s32 sceUmdCancelWaitDriveStat(void) {
     u32 oldK1;
     s32 evf;
