@@ -15,7 +15,32 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_00005C9C);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetSocket);
+s32 sceNetInetSocket(s32 domain, s32 type, s32 protocol)
+{
+    struct SceNetInetWaiter *w;
+    struct socket *so;
+    s32 fd;
+    s32 s;
+    s32 error;
+
+    w = _sce_pspnet_thread_enter();
+    if (w == NULL)
+        return -1;
+    error = 0x18;
+    s = _sce_pspnet_spllock();
+    fd = falloc();
+    if (fd < 0)
+        goto out;
+    error = socreate(domain, &so, type, protocol);
+    if (error)
+        goto out;
+    so->so_fd = fd;
+out:
+    _sce_pspnet_splunlock(s);
+    if (_sce_pspnet_thread_leave(w, error) < 0)
+        return -1;
+    return so->so_fd;
+}
 #endif
 
 #if FW_VERSION >= 282
@@ -1059,10 +1084,6 @@ s32 sysctl_struct(void *oldp, u32 *oldlenp, void *newp, u32 newlen, void *sp, u3
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sysctl_struct);
 #endif
 
-
-
-
-
 #if FW_VERSION < 201
 s32 sysctl_rdstruct(void *oldp, u32 *oldlenp, void *newp, const void *sp, u32 len) {
     if (newp != NULL) {
@@ -1281,7 +1302,6 @@ struct ifaddr *ifa_ifwithaf(s32 af) {
     }
     return NULL;
 }
-
 
 #if FW_VERSION < 282
 void func_000093F0(s32 arg0) {
