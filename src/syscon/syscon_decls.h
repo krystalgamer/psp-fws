@@ -14,7 +14,8 @@ struct D_00004600_s {
     volatile s32 unk0;
     u8 pad4[0x20];
     volatile s32 unk24;
-    u8 pad28[0x8];
+    volatile s32 unk28;
+    u8 pad2C[0x4];
     volatile s32 unk30;
     u8 pad34[0x4];
     volatile u8 unk38;
@@ -66,6 +67,20 @@ typedef struct SceSysconPacket {
     u8 reserved[32];
 } SceSysconPacket;
 typedef char chk_SceSysconPacket[(sizeof(SceSysconPacket) == 0x60) ? 1 : -1];
+
+typedef struct {
+    u32 unk0;
+    u32 unk4;
+    u32 unk8;
+    u32 unkC;
+    u32 unk10;
+    u32 unk14;
+    u32 unk18;
+    u32 unk1C;
+    u32 unk20;
+    u32 unk24;
+} SceSysconSpiHw;
+#define SYSCON_SPI ((volatile SceSysconSpiHw *)0xBE580000)
 
 s32 sceSysconCmdExec(SceSysconPacket *packet, u32 flags);
 s32 func_0000193C(u32 val, s32 cmd, s32 size);
