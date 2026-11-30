@@ -1229,7 +1229,26 @@ void func_00003958(s32 arg0) {
 }
 #endif
 
+#if FW_VERSION < 103
+int func_00003978(struct adhocctl_ctx *p)
+{
+	u32 bits;
+	int event;
+	int data;
+	int ret;
+
+	ret = sceKernelPollEventFlag(p->evf, 8, 0x11, &bits);
+	if (ret == 0x800201AF)
+		return 0;
+	if (ret < 0)
+		return ret;
+	if (bits & 8)
+		ret = func_00002A24((s32)p, (s32)&event, (s32)&data);
+	return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00003978);
+#endif
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00002A24);

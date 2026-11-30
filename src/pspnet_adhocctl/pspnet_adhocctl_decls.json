@@ -82,6 +82,7 @@
   "D_00005B54": "extern s32 D_00005B54;",
   "D_00005BE4": "extern M2C_UNK D_00005BE4;",
   "D_0000610C": "extern M2C_UNK D_0000610C;",
+  "D_00006138": "extern char D_00006138[]; /* \"wlan\" */",
   "D_000062A0": "extern s32 D_000062A0;",
   "D_000062A4": "extern s32 D_000062A4;",
   "D_000062B0": "extern s32 D_000062B0;",

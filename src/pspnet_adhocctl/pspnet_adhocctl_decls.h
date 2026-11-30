@@ -228,6 +228,7 @@ extern s32 D_00005B50;
 extern s32 D_00005B54;
 extern M2C_UNK D_00005BE4;
 extern M2C_UNK D_0000610C;
+extern char D_00006138[]; /* "wlan" */
 extern s32 D_000062A0;
 extern s32 D_000062A4;
 extern s32 D_000062B0;
