@@ -4029,7 +4029,14 @@ void func_00007438(s32 *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00007458);
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000074D0);
+void func_000074D0(void **arg0) {
+    void *temp_a0;
+
+    temp_a0 = *arg0;
+    if (temp_a0 != NULL) {
+        M2C_FIELD(temp_a0, s32 *, 4) = (s32) (M2C_FIELD(temp_a0, s32 *, 4) + 1);
+    }
+}
 #endif
 
 #if FW_VERSION < 282
@@ -6936,7 +6943,14 @@ void func_0000F560(s32 *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000F580);
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000F5F8);
+void func_0000F5F8(void **arg0) {
+    void *temp_a0;
+
+    temp_a0 = *arg0;
+    if (temp_a0 != NULL) {
+        M2C_FIELD(temp_a0, s32 *, 4) = (s32) (M2C_FIELD(temp_a0, s32 *, 4) + 1);
+    }
+}
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282

@@ -115,6 +115,7 @@
   "func_00003E44": "s32 func_00003E44(void);",
   "func_00003ECC": "s32 func_00003ECC(void);",
   "func_00004008": "s32 func_00004008(void);",
+  "func_000042B4": "s32 func_000042B4(void);",
   "func_00004338": "M2C_UNK func_00004338();",
   "func_000043E0": "void func_000043E0(void);",
   "func_00004428": "s32 func_00004428(void);",

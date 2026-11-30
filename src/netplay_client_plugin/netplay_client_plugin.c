@@ -2071,7 +2071,9 @@ INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_000041D0);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_000042B4);
+s32 func_000042B4(void) {
+    return __builtin_allegrex_min(D_0000EAD0, 0);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282

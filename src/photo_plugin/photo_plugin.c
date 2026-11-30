@@ -592,7 +592,13 @@ void func_00000D2C(s32 arg0) {
     ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x2000C, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_00000B78), (void*) (0));
 }
 
+#if FW_VERSION < 201
+void func_00000D58(void **arg0) {
+    M2C_FIELD(*arg0, s32 (**)(void *, s32, s32), 0x6C)(arg0, 0x2F, 3);
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00000D58);
+#endif
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00000D80);
 
@@ -988,11 +994,21 @@ void func_00002E40(s32 arg0) {
     ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x2000C, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_00002B98), (void*) (0));
 }
 
+#if FW_VERSION < 201
+void func_00002E6C(void **arg0) {
+    M2C_FIELD(*arg0, s32 (**)(void *, s32, s32), 0x6C)(arg0, 6, 9);
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00002E6C);
+#endif
 
+#if FW_VERSION < 201
+void func_00002E94(void **arg0) {
+    M2C_FIELD(*arg0, s32 (**)(void *, s32, s32), 0x6C)(arg0, 6, 3);
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00002E94);
 
-#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00002EBC);
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00002EE8);

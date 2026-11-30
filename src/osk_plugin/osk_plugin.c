@@ -359,14 +359,20 @@ u8 func_000003D8(void) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/osk_plugin", func_000003F0);
+u8 func_000003F0(void) {
+    return (u8) D_0000F170;
+}
 #endif
 
-#if (FW_VERSION >= 150 && FW_VERSION < 201) || FW_VERSION >= 260
-INCLUDE_ASM("nonmatchings/osk_plugin", func_000003F8);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+u8 func_000003F8(void) {
+    return (u8) D_00015FA8;
+}
 #endif
 
 #if FW_VERSION >= 260
+INCLUDE_ASM("nonmatchings/osk_plugin", func_000003F8);
+
 void func_0000044C(void) {
     sce_paf_private_strcmp();
 }
@@ -2143,7 +2149,11 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00000A98);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/osk_plugin", func_00001154);
+void func_00001154(void) {
+    if (D_00010450 == 0) {
+        D_00010440 = 0;
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 260
@@ -2439,7 +2449,13 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_000033C4);
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000037C4);
 
-INCLUDE_ASM("nonmatchings/osk_plugin", func_0000382C);
+void func_0000382C(void) {
+    if (D_00010450 == 0) {
+        M2C_FIELD(D_000102E0, s32 *, 8) = 0;
+        M2C_FIELD(D_000102E0, s32 *, 4) = 0;
+        M2C_FIELD(D_000102E0, s32 *, 0xC) = 0;
+    }
+}
 #endif
 
 #if FW_VERSION == 100
@@ -3204,7 +3220,9 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_0000664C);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/osk_plugin", func_00007B78);
+s32 func_00007B78(void) {
+    return 1;
+}
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00007B80);
 
@@ -4186,7 +4204,9 @@ s32 func_0000967C(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/osk_plugin", func_0000A504);
+void func_0000A504(s32 arg0) {
+    D_00010538 = arg0;
+}
 #endif
 
 #if FW_VERSION >= 282
@@ -4825,7 +4845,9 @@ void func_00009C14(s32 arg0) {
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000AA1C);
 
-INCLUDE_ASM("nonmatchings/osk_plugin", func_0000AA48);
+void func_0000AA48(void) {
+
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282

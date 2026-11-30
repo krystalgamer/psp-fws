@@ -1921,9 +1921,33 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000C548);
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000C650);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000C6D4);
+#endif
 
+#if FW_VERSION < 150
+void func_0000C758(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00024550;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s8 *, 0xC) = 0;
+    M2C_FIELD(arg0, s32 *, 0x10) = arg1;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000C758);
+#endif
 
+#if FW_VERSION < 150
+void func_0000C77C(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00024550;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s8 *, 0xC) = 0;
+    M2C_FIELD(arg0, s32 *, 0x10) = arg1;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000C77C);
 #endif
 
@@ -2061,7 +2085,12 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000DE8C);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000DF48);
+void func_0000DF48(void) {
+    if (D_0002672E != 0) {
+        InputDevice_PspPad_Unlock();
+        D_0002672E = 0;
+    }
+}
 #endif
 
 #if FW_VERSION < 150
@@ -2427,7 +2456,14 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000113F8);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00011454);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00011520);
+void func_00011520(void **arg0) {
+    void *temp_a0;
+
+    temp_a0 = *arg0;
+    if (temp_a0 != NULL) {
+        M2C_FIELD(temp_a0, s32 *, 4) = (s32) (M2C_FIELD(temp_a0, s32 *, 4) + 1);
+    }
+}
 #endif
 
 #if FW_VERSION < 201
@@ -3360,7 +3396,12 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00024298);
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000167E4);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00016880);
+void func_00016880(void) {
+    if (D_000268E0 != 0) {
+        func_00027044(D_000268E0);
+        D_000268E0 = 0;
+    }
+}
 #endif
 
 #if FW_VERSION < 150

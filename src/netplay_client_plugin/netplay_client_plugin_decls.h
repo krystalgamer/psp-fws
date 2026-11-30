@@ -340,6 +340,7 @@ s32 func_00003E08(s32);
 s32 func_00003E44(void);
 s32 func_00003ECC(void);
 s32 func_00004008(void);
+s32 func_000042B4(void);
 M2C_UNK func_00004338(...);
 void func_000043E0(void);
 s32 func_00004428(void);
