@@ -949,9 +949,48 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00011EDC);
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000AB38);
 #endif
 
-#if FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000ABF8);
+#if FW_VERSION < 201
+s32 func_0000ABF8(PfFile *fp) {
+    PfFile *f;
+    s32 i;
 
+    func_0000A128();
+    for (i = 0, f = D_0001BEFC; i < 10; i++, f++) {
+        if (fp == f)
+            break;
+    }
+    if (i == 10) {
+        D_00019E08 = 9;
+        return -1;
+    }
+    if (fp->flags >= 0) {
+        fp->unk50 = 9;
+        D_00019E08 = 9;
+        return -1;
+    }
+    D_00019E0C = fp->drive;
+    if (func_0000AAC4() == -1 || func_0000ACF8() == -1) {
+        fp->unk50 = D_00019E08;
+        func_0000B5CC();
+        return -1;
+    }
+    if (fp->flags >= 0) {
+        fp->unk50 = 9;
+        D_00019E08 = 9;
+        func_0000B5CC();
+        return -1;
+    }
+    D_00027DD4 = fp->unk58;
+    D_00027800 = (PfDirCursor *)fp;
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000ABF8);
+#endif
+
+#if FW_VERSION < 271
 s32 func_0000ACF8(void) {
     if (!(D_000276E4->flags & 1)) {
         D_00019E08 = 0xD;
@@ -2856,7 +2895,30 @@ void func_0000FD04(PfFile *fp) {
 
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000FD3C);
 
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000FE34);
+s32 func_0000FE34(PfDirCursor *cur) {
+    s32 x;
+
+    if (D_00027B98[0] != 0)
+        x = func_0000764C();
+    if (cur->unk5C != 0 && !(D_00027C98 & 1)) {
+        if (func_0000A3AC(cur) == -1) {
+            D_00019E08 = D_00019E04;
+            return -1;
+        }
+    }
+    cur->unk2C = 0;
+    cur->de.clusterLo = 0;
+    cur->de.clusterHi = 0;
+    func_00009F90(&cur->de, 1);
+    cur->de.attr = 0x20;
+    cur->de.size = 0;
+    if (cur->unk5C == 0) {
+        if (func_00007814(cur) == -1)
+            return -1;
+    } else if (func_000078D8(cur, x) == -1)
+        return -1;
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000FF1C);
 #endif

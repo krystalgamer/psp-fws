@@ -74,7 +74,8 @@ typedef struct {
 #if FW_VERSION >= 201
     u8 pad20[0x20];
 #else
-    u8 pad20[0x10];
+    u8 pad20[0xC];
+    s32 unk2C; /* 0x2C */
 #endif
     u32 sector; /* 0x30 (2.01+: 0x40), sector holding the entry */
     u8 pad34[4];
@@ -87,7 +88,8 @@ typedef struct {
     u8 pad50[8];
     s32 unk58; /* 0x58 */
 #if FW_VERSION < 201
-    u8 pad5C[0x100];
+    s8 unk5C; /* 0x5C */
+    u8 pad5D[0xFF];
     char path[0x104]; /* 0x15C */
     s8 index; /* 0x260, entry index within its sector */
     u8 pad261[3];
@@ -149,10 +151,12 @@ typedef struct {
     s32 unk50; /* 0x50 (2.01+: 0x60) */
     u8 unk54;
     s8 drive; /* 0x55 */
+    u8 pad56[2];
+    s32 unk58; /* 0x58 (2.01+: 0x68) */
 #if FW_VERSION >= 201
-    u8 pad56[0x700 - 0x66];
+    u8 pad5C[0x700 - 0x6C];
 #else
-    u8 pad56[0x264 - 0x56];
+    u8 pad5C[0x264 - 0x5C];
 #endif
 } PfFile;
 
@@ -682,6 +686,7 @@ s32 func_0000764C(void);
 s32 func_000076F4(s32, s32);
 void *func_00007718(void *dst0, const void *src0, u32 length);
 s32 func_00007814(PfDirCursor *cur);
+s32 func_000078D8(PfDirCursor *cur, s32 x);
 void *func_0000793C(void *s, s32 c, u32 n);
 s32 func_00007968(const void *s1, const void *s2, u32 n);
 s32 func_000079A8(s8 *arg0);
@@ -783,6 +788,7 @@ s32 func_0000F7D8(PfFile *fp);
 s32 func_0000F8A4(PfFile *fp);
 s32 func_0000F8F8(PfFile *fp);
 void func_0000FD04(PfFile *fp);
+s32 func_0000FE34(PfDirCursor *cur);
 s32 func_00010238(s32, s32, s32);
 s32 func_00010A64(s32);
 void func_00010BB0(u16 *date, u16 *time);
