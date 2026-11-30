@@ -1107,7 +1107,38 @@ void func_00001ED4(void *arg) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/loadcore", func_00001F94);
+s32 func_00001F94(SceModule *mod, SceResidentLibraryEntryTable *ent) {
+    u32 i;
+    u32 nid;
+
+    for (i = 0; i < ent->stubCount; i++) {
+        nid = ent->entryTable[i];
+        switch (nid) {
+        case 0xD632ACDB:
+            mod->moduleStart = ent->entryTable[ent->stubCount + ent->vStubCount + i];
+            break;
+        case 0xCEE8593C:
+            mod->moduleStop = ent->entryTable[ent->stubCount + ent->vStubCount + i];
+            break;
+        case 0xD3744BE0:
+            mod->moduleBootstart = ent->entryTable[ent->stubCount + ent->vStubCount + i];
+            break;
+        case 0x2F064FA6:
+            mod->moduleRebootBefore = ent->entryTable[ent->stubCount + ent->vStubCount + i];
+            break;
+        case 0x0F7C276C:
+        case 0x592743D8:
+        case 0x900DADE1:
+        case 0xCF0CC697:
+        case 0xF01D73A7:
+            break;
+        default:
+            Kprintf("loadcore.c:%s:Unknown NID 0x%08x\n", "ProcessModuleExportEnt", nid);
+            break;
+        }
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 103

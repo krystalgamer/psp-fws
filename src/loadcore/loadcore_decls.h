@@ -317,7 +317,7 @@ s32 func_00001830(s32, s32, s32, s32);
 s32 func_00001B6C(s32, s32, s32);
 s32 func_00001D1C(s32);
 s32 func_00001ECC(void);
-s32 func_00001F94(s32, s32);
+s32 func_00001F94(SceModule *mod, SceResidentLibraryEntryTable *ent);
 SceUID func_000020A0(void);
 void func_00002144(void *start, u32 size);
 void func_00002204(u32 arg0, u32 arg1, s32 arg2);
