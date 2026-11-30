@@ -40,6 +40,7 @@
   "func_00001CD8": "s32 func_00001CD8(u32 attr);",
   "func_00001DCC": "s32 func_00001DCC(FatmsPrivate *priv, SceIoDirent *dirent);",
   "func_00001F98": "s32 func_00001F98(void);",
+  "func_00001FA4": "s32 func_00001FA4(s32);",
   "func_000026FC": "s32 func_000026FC(void);",
   "func_00002708": "M2C_UNK func_00002708();",
   "func_00002778": "s32 func_00002778(s32);",
