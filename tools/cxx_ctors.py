@@ -481,6 +481,15 @@ def main():
                 return f"    this->{fn} = {mm_[3]};"
             body = re.sub(r"^    M2C_FIELD\(this, ([\w ]+?\**) ?\*, (0x[0-9A-Fa-f]+|\d+)\) = ([^;]+);$", _typed, body,
                           flags=re.M)
+            if cls in os.environ.get("CXX_REVERSE", "").split(","):
+                # SCE's source order of independent stores is the reverse of the scheduled one here
+                bl = body.rstrip("\n").split("\n")
+                st = [i for i, l in enumerate(bl) if re.match(r"^    this->unk[0-9A-F]+ = [^;]+;$", l)]
+                for i, j in zip(st, reversed(st)):
+                    if i >= j:
+                        break
+                    bl[i], bl[j] = bl[j], bl[i]
+                body = "\n".join(bl) + "\n"
         es.insert(idxs[0], FM.Entry(frozenset([n]), "cfunc", f"{cls}_ctor", f"{cls}::{cls}({params}){init} {{\n{body}}}\n"))
         if fields:
             k, _ = declared[cls]

@@ -4258,28 +4258,15 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00035E24);
 #endif
 
 #if FW_VERSION < 150
-void func_00033820(void *arg0) {
-    _ZN14Class_0005CF20C2Ev(arg0);
-    M2C_FIELD(arg0, s32 *, 4) = 2;
-    M2C_FIELD(arg0, s32 **, 0) = &D_0005E670;
-    M2C_FIELD(arg0, s32 *, 0x58) = 0;
+Class_0005E670::Class_0005E670() {
+    this->unk58 = 0;
+    this->unk4 = 2;
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00033820);
-#endif
 
-#if FW_VERSION < 150
-void func_0003385C(void *arg0) {
-    _ZN14Class_0005CF20C2Ev(arg0);
-    M2C_FIELD(arg0, s32 *, 4) = 2;
-    M2C_FIELD(arg0, s32 **, 0) = &D_0005E670;
-    M2C_FIELD(arg0, s32 *, 0x58) = 0;
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0003385C);
 #endif
 
