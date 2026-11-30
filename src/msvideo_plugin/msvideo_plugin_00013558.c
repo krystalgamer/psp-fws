@@ -40,9 +40,13 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00014400);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00014474);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_000144E8);
+void func_000144E8(s32 arg0) {
+    func_00010264(arg0 - PAF_BASE_SIZE);
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00014504);
+void func_00014504(s32 arg0) {
+    func_000102C0(arg0 - PAF_BASE_SIZE);
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00014520);
 
@@ -56,7 +60,9 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00014598);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_000145B4);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_000145D0);
+void func_000145D0(s32 arg0) {
+    func_0001058C(arg0 - PAF_BASE_SIZE);
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_000145EC);
 
@@ -80,9 +86,13 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00014738);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_000147AC);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00014820);
+void func_00014820(s32 arg0) {
+    func_0001121C(arg0 - PAF_BASE_SIZE);
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_0001483C);
+void func_0001483C(s32 arg0) {
+    func_0001139C(arg0 - PAF_BASE_SIZE);
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00014858);
 
@@ -92,21 +102,35 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00014894);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_000148B0);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_000148D0);
+void func_000148D0(s32 arg0) {
+    func_00012D34(arg0 - PAF_BASE_SIZE);
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_000148EC);
+void func_000148EC(s32 arg0) {
+    func_00015CE8(arg0 - PAF_BASE_SIZE);
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00014908);
+void func_00014908(s32 arg0) {
+    func_00011B54(arg0 - PAF_BASE_SIZE);
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00014924);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00014990);
+void func_00014990(s32 arg0) {
+    func_00011C00(arg0 - PAF_BASE_SIZE);
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_000149AC);
+void func_000149AC(s32 arg0) {
+    func_00011C08(arg0 - PAF_BASE_SIZE);
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_000149C8);
+void func_000149C8(s32 arg0) {
+    func_00011C10(arg0 - PAF_BASE_SIZE);
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_000149E4);
+void func_000149E4(s32 arg0) {
+    func_00011C18(arg0 - PAF_BASE_SIZE);
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00014A00);
 
@@ -116,27 +140,43 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00014A38);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00014A54);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00014A70);
+void func_00014A70(s32 arg0) {
+    func_00011E2C(arg0 - PAF_BASE_SIZE);
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00014A8C);
+void func_00014A8C(s32 arg0) {
+    func_00011E4C(arg0 - PAF_BASE_SIZE);
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00014AA8);
+void func_00014AA8(s32 arg0) {
+    func_0001636C(arg0 - PAF_BASE_SIZE);
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00014AC4);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00014AE0);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00014AFC);
+void func_00014AFC(s32 arg0) {
+    func_00011EE0(arg0 - PAF_BASE_SIZE);
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00014B18);
+void func_00014B18(s32 arg0) {
+    func_00011EFC(arg0 - PAF_BASE_SIZE);
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00014B34);
+void func_00014B34(s32 arg0) {
+    func_00011F1C(arg0 - PAF_BASE_SIZE);
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00014B50);
+void func_00014B50(s32 arg0) {
+    func_00011F3C(arg0 - PAF_BASE_SIZE);
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00014B6C);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00014B88);
+void func_00014B88(s32 arg0) {
+    func_00016574(arg0 - PAF_BASE_SIZE);
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00014BA4);
 
@@ -144,41 +184,71 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00014BC0);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00014BDC);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00014BF8);
+void func_00014BF8(s32 arg0) {
+    func_0001217C(arg0 - PAF_BASE_SIZE);
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00014C14);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00014C30);
+void func_00014C30(s32 arg0) {
+    func_000121C4(arg0 - PAF_BASE_SIZE);
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00014C4C);
+void func_00014C4C(s32 arg0) {
+    func_000121CC(arg0 - PAF_BASE_SIZE);
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00014C68);
+void func_00014C68(s32 arg0) {
+    func_000167C4(arg0 - PAF_BASE_SIZE);
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00014C84);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00014CA0);
+void func_00014CA0(s32 arg0) {
+    func_00016880(arg0 - PAF_BASE_SIZE);
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00014CBC);
+void func_00014CBC(s32 arg0) {
+    func_0001234C(arg0 - PAF_BASE_SIZE);
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00014CD8);
+void func_00014CD8(s32 arg0) {
+    func_000168FC(arg0 - PAF_BASE_SIZE);
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00014CF4);
+void func_00014CF4(s32 arg0) {
+    func_000169B8(arg0 - PAF_BASE_SIZE);
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00014D10);
+void func_00014D10(s32 arg0) {
+    func_00012524(arg0 - PAF_BASE_SIZE);
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00014D2C);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00014D4C);
+void func_00014D4C(s32 arg0) {
+    func_00012534(arg0 - PAF_BASE_SIZE);
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00014D68);
+void func_00014D68(s32 arg0) {
+    func_0001253C(arg0 - PAF_BASE_SIZE);
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00014D84);
+void func_00014D84(s32 arg0) {
+    func_00012544(arg0 - PAF_BASE_SIZE);
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00014DA0);
+void func_00014DA0(s32 arg0) {
+    func_0001254C(arg0 - PAF_BASE_SIZE);
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00014DBC);
+void func_00014DBC(s32 arg0) {
+    func_00016D1C(arg0 - PAF_BASE_SIZE);
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00014DD8);
+void func_00014DD8(s32 arg0) {
+    func_00016D60(arg0 - PAF_BASE_SIZE);
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00014DF4);
 
@@ -186,9 +256,13 @@ void func_00014E10(s32 arg0, s32 arg1) {
     func_000125F4(arg0 - 0x3C, arg1);
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00014E2C);
+void func_00014E2C(s32 arg0) {
+    func_00016E78(arg0 - PAF_BASE_SIZE);
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00014E48);
+void func_00014E48(s32 arg0) {
+    func_00016F20(arg0 - PAF_BASE_SIZE);
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00014E64);
 
@@ -298,17 +372,27 @@ void func_000151A0(s32 arg0) {
     func_00015CE8(arg0 - 0x3C);
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_000151BC);
+void func_000151BC(s32 arg0) {
+    func_00011B54(arg0 - 0x3C);
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_000151D8);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00015244);
+void func_00015244(s32 arg0) {
+    func_00011C00(arg0 - 0x3C);
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00015260);
+void func_00015260(s32 arg0) {
+    func_00011C08(arg0 - 0x3C);
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_0001527C);
+void func_0001527C(s32 arg0) {
+    func_00011C10(arg0 - 0x3C);
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00015298);
+void func_00015298(s32 arg0) {
+    func_00011C18(arg0 - 0x3C);
+}
 
 void func_000152B4(s32 arg0, s32 arg1) {
     func_00011C20(arg0 - 0x3C, arg1);
@@ -392,15 +476,21 @@ void func_00015490(s32 arg0, s32 arg1) {
     func_00012134(arg0 - 0x3C, arg1);
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_000154AC);
+void func_000154AC(s32 arg0) {
+    func_0001217C(arg0 - 0x3C);
+}
 
 void func_000154C8(s32 arg0, s32 *arg1) {
     func_00012184(arg0 - 0x3C, arg1);
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_000154E4);
+void func_000154E4(s32 arg0) {
+    func_000121C4(arg0 - 0x3C);
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00015500);
+void func_00015500(s32 arg0) {
+    func_000121CC(arg0 - 0x3C);
+}
 
 void func_0001551C(s32 arg0) {
     func_000167C4(arg0 - 0x3C);
@@ -414,7 +504,9 @@ void func_00015554(s32 arg0) {
     func_00016880(arg0 - 0x3C);
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00015570);
+void func_00015570(s32 arg0) {
+    func_0001234C(arg0 - 0x3C);
+}
 
 void func_0001558C(s32 arg0) {
     func_000168FC(arg0 - 0x3C);
@@ -424,17 +516,27 @@ void func_000155A8(s32 arg0) {
     func_000169B8(arg0 - 0x3C);
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_000155C4);
+void func_000155C4(s32 arg0) {
+    func_00012524(arg0 - 0x3C);
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_000155E0);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00015600);
+void func_00015600(s32 arg0) {
+    func_00012534(arg0 - 0x3C);
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_0001561C);
+void func_0001561C(s32 arg0) {
+    func_0001253C(arg0 - 0x3C);
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00015638);
+void func_00015638(s32 arg0) {
+    func_00012544(arg0 - 0x3C);
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00015654);
+void func_00015654(s32 arg0) {
+    func_0001254C(arg0 - 0x3C);
+}
 
 void func_00015670(s32 arg0) {
     func_00016D1C(arg0 - 0x3C);
