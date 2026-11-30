@@ -782,11 +782,21 @@ s32 sceDmacplusSc2MeResume(void) {
 }
 #endif
 
-#if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/dmacplus", func_00001BCC);
+#if FW_VERSION < 260
+s32 func_00001BCC(void) {
+    *(volatile u32 *)0xBC800190 &= ~1;
+    D_0000400C.regs[0] = *(volatile u32 *)0xBC800180;
+    D_0000400C.regs[1] = *(volatile u32 *)0xBC800184;
+    D_0000400C.regs[2] = *(volatile u32 *)0xBC800188;
+    D_0000400C.regs[3] = *(volatile u32 *)0xBC80018C;
+    sceKernelSetEventFlag(D_0000400C.evf, 2);
+    return -1;
+}
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/dmacplus", func_00001BCC);
+
 INCLUDE_ASM("nonmatchings/dmacplus", func_00001C40);
 #endif
 
@@ -946,11 +956,21 @@ s32 sceDmacplusMe2ScResume(void) {
 
 INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusMe2ScLLI);
 
-#if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/dmacplus", func_000020C4);
+#if FW_VERSION < 260
+s32 func_000020C4(void) {
+    *(volatile u32 *)0xBC8001B0 &= ~1;
+    D_00004020.regs[0] = *(volatile u32 *)0xBC8001A0;
+    D_00004020.regs[1] = *(volatile u32 *)0xBC8001A4;
+    D_00004020.regs[2] = *(volatile u32 *)0xBC8001A8;
+    D_00004020.regs[3] = *(volatile u32 *)0xBC8001AC;
+    sceKernelSetEventFlag(D_00004020.evf, 2);
+    return -1;
+}
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/dmacplus", func_000020C4);
+
 INCLUDE_ASM("nonmatchings/dmacplus", func_000020CC);
 #endif
 
