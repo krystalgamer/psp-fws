@@ -3368,7 +3368,19 @@ int func_0002AAC8(const void *s1, const void *s2, int n) {
 #endif
 
 #if FW_VERSION < 151
-INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_0002C8D8);
+int func_0002C8D8(const void *s1, const void *s2, int n) {
+    const unsigned char *a = s1;
+    const unsigned char *b = s2;
+
+    for (; n > 0; n--) {
+        if (*a != *b) {
+            return (*a < *b) ? -1 : 1;
+        }
+        a++;
+        b++;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -3493,7 +3505,20 @@ s32 func_0002ACFC(const char *s1, const char *s2, s32 n) {
 #endif
 
 #if FW_VERSION < 151
-INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_0002CAFC);
+s32 func_0002CAFC(const char *s1, const char *s2, s32 n) {
+    if (s1 == NULL || s2 == NULL) {
+        if (s1 == s2)
+            return 0;
+        return (s1 == NULL) ? -1 : 1;
+    }
+    n--;
+    while (n >= 0 && *s1 == *s2++) {
+        if (*s1++ == 0)
+            return 0;
+        n--;
+    }
+    return (n < 0) ? 0 : *s1 - *(s2 - 1);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -3571,7 +3596,13 @@ s32 func_0002CCAC(char *buf, const char *fmt, ...) {
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_0002CCF8);
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_0002D420);
+void func_0002D420(char **pp, s32 c) {
+    if (c < 256) {
+        *(*pp)++ = c;
+    } else {
+        **pp = 0;
+    }
+}
 
 INCLUDE_RODATA("nonmatchings/pspnet_inet_tcp_subr", D_0002E290);
 #endif
