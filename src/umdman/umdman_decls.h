@@ -249,7 +249,7 @@ extern s32 D_00019B38;
 extern s32 D_00019B3C;
 extern s32 D_00019B40;
 extern s32 D_00019B44;
-#if FW_VERSION == 150
+#if FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
 extern s32 D_00019B54;
 #endif
 extern s32 D_00019B5C;
@@ -257,18 +257,21 @@ extern s32 D_00019B60;
 extern s32 D_00019B64;
 extern s32 *D_00019B70;
 extern s32 D_00019C50;
-#if FW_VERSION == 150
+#if FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
 extern s32 D_00019C54;
 #endif
-#if FW_VERSION == 150
+#if FW_VERSION == 150 || FW_VERSION == 151
 extern s32 D_00019C58;
 #endif
-#if FW_VERSION == 150
+#if FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
 extern s32 D_00019C60;
 #endif
 extern s32 D_00019C64;
 extern s32 D_00019C6C;
 extern s32 D_00019C74;
+#if FW_VERSION == 152
+extern s32 D_0001A45C;
+#endif
 extern M2C_UNK D_0001AD8C;
 extern s32 D_0001ADF0;
 extern s32 D_0001AE1C;
@@ -561,11 +564,14 @@ void func_0000C31C(void);
 void func_0000C350(void);
 void func_0000C370(void);
 void func_0000C390(void);
-#if FW_VERSION == 150
+#if FW_VERSION == 150 || FW_VERSION == 151
 void func_0000C3DC(void);
 #endif
 s32 func_0000C424(s32, s32, s32);
 s32 func_0000C478(void);
+#if FW_VERSION == 152
+void func_0000CA2C(void);
+#endif
 s32 func_0000CADC(void);
 void func_0000CAE8(s32 arg0);
 s32 func_0000CD24(void);
@@ -576,7 +582,7 @@ s32 func_0000DEF8(s32, void *, void *);
 s32 func_0000E0AC(void);
 void func_0000E0B8(s32 arg0);
 s32 func_0000E0C4(void);
-#if FW_VERSION == 150
+#if FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
 s32 func_0000E2D4(void);
 #endif
 void func_0000E428(void);

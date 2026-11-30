@@ -9486,11 +9486,7 @@ INCLUDE_ASM("nonmatchings/umdman", func_0000C66C);
 INCLUDE_ASM("nonmatchings/umdman", func_0000C184);
 #endif
 
-#if FW_VERSION == 151
-INCLUDE_ASM("nonmatchings/umdman", func_0000C3DC);
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 152
 void func_0000C3DC(void) {
     if (sceAtaIsDvdDrive() == 0) {
 
@@ -9501,7 +9497,13 @@ void func_0000C3DC(void) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/umdman", func_0000CA2C);
+void func_0000CA2C(void) {
+    if (sceAtaIsDvdDrive() == 0) {
+
+    } else {
+        sceKernelTerminateDeleteThread(D_00019B54);
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -9582,11 +9584,17 @@ INCLUDE_ASM("nonmatchings/umdman", func_0000DBC0);
 INCLUDE_ASM("nonmatchings/umdman", func_0000DECC);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/umdman", func_0000E2D4);
+#if FW_VERSION == 152
+s32 func_0000E2D4(void) {
+    sceKernelTerminateDeleteThread(D_0001A45C);
+    sceKernelTerminateDeleteThread(D_00019C54);
+    sceKernelDeleteSema(D_00019C64);
+    sceKernelDeleteEventFlag(D_00019C60);
+    return 0;
+}
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 152
 s32 func_0000E2D4(void) {
     sceKernelTerminateDeleteThread(D_00019C58);
     sceKernelTerminateDeleteThread(D_00019C54);
