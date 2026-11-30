@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "paf_decls.h"
 
@@ -1957,22 +1959,10 @@ INCLUDE_ASM("nonmatchings/paf", func_0000E92C);
 INCLUDE_ASM("nonmatchings/paf", func_0000E980);
 #endif
 
-void func_0000E9D4(M2C_UNK **arg0) {
-    *arg0 = &D_0016EE68;
+Class_0016EE68::~Class_0016EE68() {
 }
 
-void func_0000E9E4(M2C_UNK **arg0) {
-    *arg0 = &D_0016EE68;
-    operator delete((void *) (arg0));
-}
-
-void func_0000EA0C(M2C_UNK **arg0) {
-    *arg0 = &D_0016EE58;
-}
-
-void func_0000EA1C(M2C_UNK **arg0) {
-    *arg0 = &D_0016EE58;
-    operator delete((void *) (arg0));
+Class_0016EE58::~Class_0016EE58() {
 }
 
 INCLUDE_ASM("nonmatchings/paf", func_0000EA44);
@@ -2098,7 +2088,11 @@ void func_0000EBF8(struct Unk_func_0000EBF8_0 *arg0) {
 
 INCLUDE_RODATA("nonmatchings/paf", D_0016EE58);
 
+__asm__(".globl _ZTV14Class_0016EE58\n_ZTV14Class_0016EE58 = D_0016EE58 - 8\n");
+
 INCLUDE_RODATA("nonmatchings/paf", D_0016EE68);
+
+__asm__(".globl _ZTV14Class_0016EE68\n_ZTV14Class_0016EE68 = D_0016EE68 - 8\n");
 
 INCLUDE_ASM("nonmatchings/paf", func_0000EC48);
 

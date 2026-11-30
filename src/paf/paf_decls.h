@@ -310,6 +310,14 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV16Class_00126EC8_2 is data (vptr = label - 8 + 8) */
+class Class_00126EC8_2 {
+public:
+    virtual ~Class_00126EC8_2();
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_0012EA98 is data (vptr = label - 8 + 8) */
 class Class_0012EA98 : public paf::PhWidget {
 public:
@@ -331,6 +339,22 @@ class Class_0016AAE0 : public Class_00126EC8 {
 public:
 
     virtual ~Class_0016AAE0();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0016EE58 is data (vptr = label - 8 + 8) */
+class Class_0016EE58 {
+public:
+    virtual ~Class_0016EE58();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0016EE68 is data (vptr = label - 8 + 8) */
+class Class_0016EE68 {
+public:
+    virtual ~Class_0016EE68();
 };
 #endif
 
@@ -395,6 +419,22 @@ public:
 class Class_00171704_5 {
 public:
     virtual ~Class_00171704_5();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_00171704_6 is data (vptr = label - 8 + 8) */
+class Class_00171704_6 {
+public:
+    virtual ~Class_00171704_6();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_00171704_7 is data (vptr = label - 8 + 8) */
+class Class_00171704_7 {
+public:
+    virtual ~Class_00171704_7();
 };
 #endif
 
@@ -4945,9 +4985,12 @@ typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
 typedef struct Class_00126EC8 Class_00126EC8;
+typedef struct Class_00126EC8_2 Class_00126EC8_2;
 typedef struct Class_0012EA98 Class_0012EA98;
 typedef struct Class_001318A0 Class_001318A0;
 typedef struct Class_0016AAE0 Class_0016AAE0;
+typedef struct Class_0016EE58 Class_0016EE58;
+typedef struct Class_0016EE68 Class_0016EE68;
 typedef struct Class_00171640 Class_00171640;
 typedef struct Class_00171684 Class_00171684;
 typedef struct Class_001716C0 Class_001716C0;
@@ -4956,6 +4999,8 @@ typedef struct Class_00171704_2 Class_00171704_2;
 typedef struct Class_00171704_3 Class_00171704_3;
 typedef struct Class_00171704_4 Class_00171704_4;
 typedef struct Class_00171704_5 Class_00171704_5;
+typedef struct Class_00171704_6 Class_00171704_6;
+typedef struct Class_00171704_7 Class_00171704_7;
 typedef struct Class_001717B4 Class_001717B4;
 typedef struct Class_001717B4_2 Class_001717B4_2;
 typedef struct Class_001717B4_3 Class_001717B4_3;
@@ -5023,6 +5068,9 @@ struct Class_00126EC8 {
     void *vptr;
     s32 unk4;
 };
+struct Class_00126EC8_2 {
+    void *vptr;
+};
 struct Class_0012EA98 {
     void *vptr;
 };
@@ -5032,6 +5080,12 @@ struct Class_001318A0 {
 struct Class_0016AAE0 {
     void *vptr;
     s32 unk4;
+};
+struct Class_0016EE58 {
+    void *vptr;
+};
+struct Class_0016EE68 {
+    void *vptr;
 };
 struct Class_00171640 {
     void *vptr;
@@ -5058,6 +5112,12 @@ struct Class_00171704_4 {
     void *vptr;
 };
 struct Class_00171704_5 {
+    void *vptr;
+};
+struct Class_00171704_6 {
+    void *vptr;
+};
+struct Class_00171704_7 {
     void *vptr;
 };
 struct Class_001717B4 {
@@ -5709,12 +5769,12 @@ void _TIFFsetLongArray(s32 arg0, s32 arg1, s32 arg2);
 void _TIFFsetNString(s32 arg0, s32 arg1, s32 arg2);
 void _TIFFsetShortArray(s32 arg0, s32 arg1, s32 arg2);
 void _TIFFsetString(s32 arg0, M2C_UNK arg1);
-M2C_UNK _Z11PSJS_Mallocj(u32);
+M2C_UNK _Z11PSJS_Mallocj(u32 arg0);
 M2C_UNK *_Z20PSJS_ClassType_Arrayv(void);
 M2C_UNK *_Z25PSJS_ClassType_NativeFuncv(void);
 M2C_UNK *_Z25PSJS_ClassType_ScriptFuncv(void);
 s32 _Z9PSJS_ExecRK11PSJSContext(s32);
-M2C_UNK _Z9PSJS_FreePv(void *);
+M2C_UNK _Z9PSJS_FreePv(void *arg0);
 s32 _ZN10PSJSObject7DelAttrERK8psjsname(s32 arg0);
 #if FW_VERSION == 100
 s32 _ZN10PSJSObjectC2ERK11PSJSContext(s32, s32);
@@ -5743,6 +5803,10 @@ s32 _ZN14Class_001318A0D2Ev(s32);
 void _ZN14Class_0016AAE0D0Ev(M2C_UNK **arg0);
 void _ZN14Class_0016AAE0D1Ev(M2C_UNK **arg0);
 void _ZN14Class_0016AAE0D2Ev(M2C_UNK **arg0);
+void _ZN14Class_0016EE58D0Ev(M2C_UNK **arg0);
+void _ZN14Class_0016EE58D1Ev(M2C_UNK **arg0);
+void _ZN14Class_0016EE68D0Ev(M2C_UNK **arg0);
+void _ZN14Class_0016EE68D1Ev(M2C_UNK **arg0);
 void _ZN14Class_00171640D0Ev(M2C_UNK **arg0);
 void _ZN14Class_00171640D1Ev(M2C_UNK **arg0);
 void _ZN14Class_00171640D2Ev(M2C_UNK **arg0);
@@ -5799,6 +5863,8 @@ void _ZN14Class_0019D390D0Ev(M2C_UNK **arg0);
 void _ZN14Class_0019D390D1Ev(M2C_UNK **arg0);
 void _ZN14Class_0019D390D2Ev(M2C_UNK **arg0);
 void _ZN15psjsstring_impl6DecRefEv(s32 *arg0);
+void _ZN16Class_00126EC8_2D0Ev(s32 **arg0);
+void _ZN16Class_00126EC8_2D1Ev(s32 **arg0);
 void _ZN16Class_00171704_2D0Ev(M2C_UNK **arg0);
 void _ZN16Class_00171704_2D1Ev(M2C_UNK **arg0);
 void _ZN16Class_00171704_2D2Ev(M2C_UNK **arg0);
@@ -5811,6 +5877,10 @@ void _ZN16Class_00171704_4D2Ev(s32 **arg0);
 void _ZN16Class_00171704_5D0Ev(M2C_UNK **arg0);
 void _ZN16Class_00171704_5D1Ev(M2C_UNK **arg0);
 void _ZN16Class_00171704_5D2Ev(M2C_UNK **arg0);
+void _ZN16Class_00171704_6D0Ev(M2C_UNK **arg0);
+void _ZN16Class_00171704_6D1Ev(M2C_UNK **arg0);
+void _ZN16Class_00171704_7D0Ev(M2C_UNK **arg0);
+void _ZN16Class_00171704_7D1Ev(M2C_UNK **arg0);
 void _ZN16Class_001717B4_2D0Ev(s32 **arg0);
 void _ZN16Class_001717B4_2D1Ev(s32 **arg0);
 void _ZN16Class_001717B4_2D2Ev(s32 **arg0);
