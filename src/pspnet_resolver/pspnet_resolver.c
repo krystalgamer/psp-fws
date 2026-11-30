@@ -32,11 +32,28 @@ int sceNetResolverInit(void)
     _sce_pspnet_resolver_term();
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_resolver", sceNetResolverInit);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+int sceNetResolverInit(void)
+{
+    s32 ret = 0x80000020;
+
+    if (D_00002340 <= 0) {
+        ret = func_0000055C();
+        if (ret >= 0) {
+            D_00002340 = 1;
+            return 0;
+        }
+    }
+    func_000005B0();
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/pspnet_resolver", sceNetResolverInit);
+
 INCLUDE_ASM("nonmatchings/pspnet_resolver", sceNetResolverTerm);
 #endif
 
@@ -138,7 +155,19 @@ s32 func_000005B0(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_resolver", func_000005D0);
+struct _sce_pspnet_resolver_ctx_list * func_000005D0(int id, struct _sce_pspnet_resolver_ctx_list **prev_ptr)
+{
+    struct _sce_pspnet_resolver_ctx_list *e, *prev = NULL;
+
+    for (e = (struct _sce_pspnet_resolver_ctx_list *)D_00001F78; e != NULL; e = e->next) {
+        if (e->rid == id)
+            break;
+        prev = e;
+    }
+    if (prev_ptr != NULL)
+        *prev_ptr = prev;
+    return e;
+}
 
 INCLUDE_ASM("nonmatchings/pspnet_resolver", func_0000060C);
 #endif
@@ -687,9 +716,31 @@ int func_00001DA4(const char *a, const char *b)
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/pspnet_resolver", func_00001DA4);
+s32 func_00001DA4(const char *s1, const char *s2) {
+    if (s1 == NULL || s2 == NULL) {
+        if (s1 == s2)
+            return 0;
+        return (s1 == NULL) ? -1 : 1;
+    }
+    while (*s1 == *s2++) {
+        if (*s1++ == 0)
+            return 0;
+    }
+    return *s1 - *(s2 - 1);
+}
 
-INCLUDE_ASM("nonmatchings/pspnet_resolver", func_00001DB8);
+char *func_00001DB8(const char *s, int c) {
+    c = (char)c;
+    if (s == NULL) {
+        return NULL;
+    }
+    do {
+        if (*s == c) {
+            return (char *)s;
+        }
+    } while (*s++ != '\0');
+    return NULL;
+}
 #endif
 
 #if FW_VERSION < 152
