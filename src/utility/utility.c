@@ -3420,7 +3420,42 @@ void sceUtilitySavedataErrGetStatus(void) {
 }
 #endif
 
+#if FW_VERSION < 250
+s32 sceUtilitySetSystemParamInt(s32 id, s32 value)
+{
+    s32 ret;
+    u32 k1;
+
+    k1 = func_00002468();
+    switch (id) {
+    case 2:
+        switch (value) {
+        case 0:
+        case 1:
+        case 6:
+        case 11:
+            ret = func_00002320(D_00004C74, D_00004C8C, value);
+            break;
+        default:
+            ret = 0x80110104;
+            break;
+        }
+        break;
+    case 3:
+        if (value != 0 && value != 1)
+            value = 1;
+        ret = func_00002320(D_0000782C, D_00007848, value);
+        break;
+    default:
+        ret = 0x80110103;
+        break;
+    }
+    func_00002494(k1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/utility", sceUtilitySetSystemParamInt);
+#endif
 
 #if FW_VERSION == 271
 INCLUDE_RODATA("nonmatchings/utility", D_00007514);
@@ -3471,7 +3506,45 @@ INCLUDE_RODATA("nonmatchings/utility", D_00007854);
 INCLUDE_RODATA("nonmatchings/utility", D_0000786C);
 #endif
 
+#if FW_VERSION < 150
+s32 sceUtilityGetSystemParamInt(s32 id, s32 *value)
+{
+    s32 ret;
+    u32 k1;
+
+    k1 = func_00002468();
+    switch (id) {
+    case 2:
+        ret = func_00001EA4(D_00004C74, D_00004C8C, value);
+        break;
+    case 3:
+        ret = func_00001EA4(D_0000782C, D_00007848, value);
+        break;
+    case 4:
+        ret = func_00001EA4("/CONFIG/DATE", "date_format", value);
+        break;
+    case 5:
+        ret = func_00001EA4("/CONFIG/DATE", "time_format", value);
+        break;
+    case 6:
+        ret = func_00001EA4("/CONFIG/DATE", "time_zone_offset", value);
+        break;
+    case 7:
+        ret = func_00001EA4("/CONFIG/DATE", "summer_time", value);
+        break;
+    case 8:
+        ret = func_00001EA4("/CONFIG/SYSTEM/XMB", "language", value);
+        break;
+    default:
+        ret = 0x80110103;
+        break;
+    }
+    func_00002494(k1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/utility", sceUtilityGetSystemParamInt);
+#endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/utility", func_000038DC);

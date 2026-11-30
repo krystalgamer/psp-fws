@@ -74,6 +74,8 @@ struct Unk_func_00005054_0 {
     s32 unk4;
 };
 
+extern char D_00004C74[];
+extern char D_00004C8C[];
 extern s32 D_00004F80;
 extern s32 D_00004FC0_v150;
 extern s32 D_00004FC0_v152;
@@ -120,6 +122,8 @@ extern s32 D_00006D6C;
 extern s32 D_00006D70;
 extern s32 D_00006D74;
 extern s32 D_00007008;
+extern char D_0000782C[];
+extern char D_00007848[];
 extern char D_00007914[];
 extern M2C_UNK D_00007980;
 extern M2C_UNK D_000079A0;

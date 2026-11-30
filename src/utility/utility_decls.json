@@ -221,6 +221,8 @@
   "Unk_func_00005054_0": "struct Unk_func_00005054_0 {\n    s32 unk0;\n    s32 unk4;\n};"
  },
  "vars": {
+  "D_00004C74": "extern char D_00004C74[];",
+  "D_00004C8C": "extern char D_00004C8C[];",
   "D_00004F80": "extern s32 D_00004F80;",
   "D_00004FC0_v150": "extern s32 D_00004FC0_v150;",
   "D_00004FC0_v152": "extern s32 D_00004FC0_v152;",
@@ -267,6 +269,8 @@
   "D_00006D70": "extern s32 D_00006D70;",
   "D_00006D74": "extern s32 D_00006D74;",
   "D_00007008": "extern s32 D_00007008;",
+  "D_0000782C": "extern char D_0000782C[];",
+  "D_00007848": "extern char D_00007848[];",
   "D_00007914": "extern char D_00007914[];",
   "D_00007980": "extern M2C_UNK D_00007980;",
   "D_000079A0": "extern M2C_UNK D_000079A0;",
