@@ -2445,7 +2445,7 @@ void func_000065FC(s32 arg0) {
     D_00021CA8 = arg0;
 }
 
-s32 func_00006608(void) {
+s32 func_00006608(s32 arg0) {
     return D_00021CA8;
 }
 #endif

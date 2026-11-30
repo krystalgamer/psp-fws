@@ -1143,7 +1143,7 @@ void func_0000C87C(void) {
     sce_paf_private_free();
 }
 
-void func_0000C898(void) {
+void func_0000C898(s32 arg0) {
     sce_paf_private_qsort();
 }
 #else

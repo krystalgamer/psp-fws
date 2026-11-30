@@ -198,11 +198,11 @@ void func_000111A4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5,
 #endif
 
 #if FW_VERSION < 282
-void func_000111EC(void) {
+void func_000111EC(s32 arg0) {
     vsh::OptionMenu::Show();
 }
 
-void func_00011208(void) {
+void func_00011208(s32 arg0) {
     vsh::OptionMenu::Hide();
 }
 
