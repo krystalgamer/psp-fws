@@ -179,7 +179,30 @@ s32 func_00000AF4(void) {
 }
 #endif
 
+#if FW_VERSION < 310
+void func_00000B40(void) {
+    void *base = &D_00002080;
+    s32 state;
+    s32 i;
+    SceUID *cb;
+
+    state = 0;
+    if (M2C_FIELD(base, s8 *, 0x1E1) == 1)
+        state = 1;
+    if (M2C_FIELD(base, s8 *, 0x1E2) == 1)
+        state |= 2;
+    if (M2C_FIELD(base, s8 *, 0x1E3) == 1)
+        state |= 4;
+    cb = (SceUID *)((u8 *)base + 0x124);
+    for (i = 0x1F; i >= 0; i--) {
+        if (*cb >= 0)
+            sceKernelNotifyCallback(*cb, state);
+        cb++;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/hpremote", func_00000B40);
+#endif
 
 INCLUDE_ASM("nonmatchings/hpremote", sceHprmRegisterCallback);
 
@@ -191,7 +214,23 @@ INCLUDE_ASM("nonmatchings/hpremote", sceHprmUpdateCableType);
 INCLUDE_ASM("nonmatchings/hpremote", sceHprmUnregitserCallback);
 #endif
 
+#if FW_VERSION < 310
+s32 sceHprmGetModel(s32 *a, s32 *b, s32 *c) {
+    void *base = &D_00002080;
+
+    if (M2C_FIELD(base, s8 *, 0x1E2) != 1)
+        return 0x80000025;
+    if (a != NULL)
+        *a = M2C_FIELD(base, s32 *, 0x1AC);
+    if (b != NULL)
+        *b = M2C_FIELD(base, s32 *, 0x1B0);
+    if (c != NULL)
+        *c = M2C_FIELD(base, s32 *, 0x1B4);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/hpremote", sceHprmGetModel);
+#endif
 
 #if FW_VERSION >= 350
 s32 sceHprmReset(void) {
@@ -223,9 +262,37 @@ s32 module_start(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/hpremote", module_reboot_before);
+s32 module_reboot_before(void) {
+    void *base;
 
-INCLUDE_ASM("nonmatchings/hpremote", sceHprmEnd);
+    sceKernelUnregisterSysEventHandler(&D_00002030);
+    base = &D_00002080;
+    sceKernelSetEventFlag(M2C_FIELD(base, s32 *, 0x118), 0x80000000);
+    sceKernelWaitThreadEnd(M2C_FIELD(base, s32 *, 0x11C), 0);
+    sceKernelDeleteThread(M2C_FIELD(base, s32 *, 0x11C));
+    sceKernelDeleteEventFlag(M2C_FIELD(base, s32 *, 0x118));
+    sceKernelReleaseSubIntrHandler(0x1E, 0x18);
+    sceKernelReleaseIntrHandler(0x24);
+    sceSysconSetHPConnectCallback(0, 0);
+    sceSysregUartIoDisable(4);
+    return 0;
+}
+
+s32 sceHprmEnd(void) {
+    void *base;
+
+    sceKernelUnregisterSysEventHandler(&D_00002030);
+    base = &D_00002080;
+    sceKernelSetEventFlag(M2C_FIELD(base, s32 *, 0x118), 0x80000000);
+    sceKernelWaitThreadEnd(M2C_FIELD(base, s32 *, 0x11C), 0);
+    sceKernelDeleteThread(M2C_FIELD(base, s32 *, 0x11C));
+    sceKernelDeleteEventFlag(M2C_FIELD(base, s32 *, 0x118));
+    sceKernelReleaseSubIntrHandler(0x1E, 0x18);
+    sceKernelReleaseIntrHandler(0x24);
+    sceSysconSetHPConnectCallback(0, 0);
+    sceSysregUartIoDisable(4);
+    return 0;
+}
 
 #if FW_VERSION >= 350
 s32 sceHprmSuspend(void) {
@@ -275,7 +342,24 @@ s32 sceHprmResume(void) {
 INCLUDE_ASM("nonmatchings/hpremote", sceHprmResume);
 #endif
 
+#if FW_VERSION < 310
+s32 sceHprmSetConnectCallback(void *func, void *arg) {
+    s32 intr;
+    u32 gp;
+    void *base;
+
+    intr = sceKernelCpuSuspendIntr();
+    base = &D_00002080;
+    M2C_VFIELD(base, void *, 0x1E4) = func;
+    gp = pspGetGp();
+    M2C_VFIELD(base, void *, 0x1EC) = arg;
+    M2C_VFIELD(base, u32, 0x1E8) = gp;
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/hpremote", sceHprmSetConnectCallback);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 u8 sceHprmGetHpDetect(void) {
@@ -332,7 +416,17 @@ s32 func_00001250(s32 arg0) {
 #endif
 
 #if FW_VERSION < 103
-INCLUDE_ASM("nonmatchings/hpremote", func_00001250);
+s32 func_00001250(s32 ev) {
+    if (ev == 0x400C) {
+        sceSysregUartIoDisable(4);
+        sceSysregUartClkEnable(4);
+    } else if (ev == 0x1000C) {
+        sceSysregUartClkEnable(4);
+        func_000001B8();
+        sceKernelSetEventFlag(D_00002078, 8);
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 282
@@ -407,7 +501,19 @@ s32 func_0000134C(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION < 350
+#if FW_VERSION < 330
+void func_000013AC(s32 v) {
+    void *base = &D_00002080;
+
+    M2C_FIELD(base, s8 *, 0x1A7) = v;
+    if (v != 0)
+        sceKernelSetEventFlag(M2C_FIELD(base, s32 *, 0x118), 4);
+    else
+        sceKernelClearEventFlag(M2C_FIELD(base, s32 *, 0x118), ~4);
+}
+#endif
+
+#if FW_VERSION >= 330 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/hpremote", func_000013AC);
 #endif
 

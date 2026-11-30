@@ -7,9 +7,53 @@
 #include "k1.h"
 #include "ctrl_decls.h"
 
-INCLUDE_ASM("nonmatchings/ctrl", sceCtrlInit);
+#if FW_VERSION == 100
+s32 sceCtrlInit(void) {
+    s32 id;
 
+    memset(&D_00001D70, 0, 0xABC);
+    M2C_FIELD(&D_00001D70, u8 *, 0xA28) = 0x80;
+    M2C_FIELD(&D_00001D70, u8 *, 0xA29) = 0x80;
+    D_00001D70.unk4 = sceKernelCreateEventFlag(D_00001D20, 1, 0, 0);
+    id = sceSTimerAlloc();
+    if (id < 0)
+        return id;
+    D_00001D70.timerID = id;
+    sceSTimerSetPrscl(id, 1, 0x30);
+    D_00001D70.unk10 = -1;
+    sceKernelRegisterSysEventHandler(D_000018E0);
+    D_00001D70.unkA38 = 0x10E0000;
+    D_00001D70.maskSupportButtons = 0x2F3F9;
+    D_00001D70.unkA34 = 0x1FFF3F9;
+    D_00001D70.maskApplyButtons = 0;
+    sceKernelRegisterSubIntrHandler(0x1E, 0x13, func_00000294, 0);
+    sceKernelEnableSubIntr(0x1E, 0x13);
+    return 0;
+}
+#else
+INCLUDE_ASM("nonmatchings/ctrl", sceCtrlInit);
+#endif
+
+#if FW_VERSION < 201
+s32 sceCtrlEnd(void) {
+    s32 id;
+
+    sceKernelUnregisterSysEventHandler(D_000018E0);
+    id = D_00001D70.timerID;
+    D_00001D70.timerID = -1;
+    if (id >= 0) {
+        sceSTimerStopCount(id);
+        sceSTimerFree(id);
+    }
+    sceKernelReleaseSubIntrHandler(0x1E, 0x13);
+    sceKernelDeleteEventFlag(D_00001D70.unk4);
+    while (D_00001D70.unk14 != 0)
+        sceDisplayWaitVblankStart();
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/ctrl", sceCtrlEnd);
+#endif
 
 INCLUDE_ASM("nonmatchings/ctrl", func_000001C0);
 
@@ -109,7 +153,39 @@ INCLUDE_ASM("nonmatchings/ctrl", sceCtrlSetIdleCancelThreshold);
 INCLUDE_ASM("nonmatchings/ctrl", sceCtrlGetIdleCancelThreshold);
 #endif
 
+#if FW_VERSION < 103 || (FW_VERSION >= 260 && FW_VERSION < 350)
+u32 sceCtrlSetButtonIntercept(u32 buttons, u32 mode) {
+    s32 intr;
+    s32 prev;
+    u32 support;
+    u32 apply;
+
+    prev = 0;
+    intr = sceKernelCpuSuspendIntr();
+    support = D_00001D70.maskSupportButtons;
+    apply = D_00001D70.maskApplyButtons;
+    if ((support & buttons) == 0)
+        prev = 1;
+    else if (apply & buttons)
+        prev = 2;
+    if (mode == 0) {
+        support |= buttons;
+        apply &= ~buttons;
+    } else if (mode == 1) {
+        support &= ~buttons;
+        apply &= ~buttons;
+    } else if (mode == 2) {
+        support |= buttons;
+        apply |= buttons;
+    }
+    D_00001D70.maskSupportButtons = support;
+    D_00001D70.maskApplyButtons = apply;
+    sceKernelCpuResumeIntr(intr);
+    return prev;
+}
+#else
 INCLUDE_ASM("nonmatchings/ctrl", sceCtrlSetButtonIntercept);
+#endif
 
 #if FW_VERSION < 103
 s32 sceCtrlGetButtonIntercept(u32 mask) {
@@ -154,9 +230,24 @@ s32 sceCtrlSuspend(void) {
     return 0;
 }
 
-#if FW_VERSION != 201
+#if FW_VERSION < 201 || FW_VERSION == 250
+s32 sceCtrlResume(void) {
+    D_00001D70.unk10 = -1;
+    if (D_00001D70.samplingCycle == 0) {
+        sceKernelEnableSubIntr(0x1E, 0x13);
+    } else {
+        sceSTimerStartCount(D_00001D70.timerID);
+        sceSTimerSetHandler(D_00001D70.timerID, D_00001D70.samplingCycle, func_00000334, 0);
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/ctrl", sceCtrlResume);
-#else
+#endif
+
+#if FW_VERSION == 201
 s32 sceCtrlResume(void) {
     D_00001D70.unk10 = -1;
     if (D_00001D70.samplingCycle == 0) {
@@ -373,7 +464,27 @@ s32 sceCtrlGetSuspendingExtraSamples(void) {
 }
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION >= 150
+#if FW_VERSION == 100
+s32 sceCtrlSetSpecialButtonCallback(u32 slot, u32 mask, void *func, void *arg) {
+    s32 intr;
+    u8 *p;
+    u32 gp;
+
+    if (slot >= 4)
+        return 0x80000102;
+    intr = sceKernelCpuSuspendIntr();
+    p = (u8 *)&D_00001D70 + slot * 16;
+    M2C_FIELD(p, u32 *, 0xA3C) = mask;
+    M2C_FIELD(p, void **, 0xA40) = func;
+    asm volatile("move %0, $gp" : "=r"(gp));
+    M2C_FIELD(p, u32 *, 0xA44) = gp;
+    M2C_FIELD(p, void **, 0xA48) = arg;
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/ctrl", sceCtrlSetSpecialButtonCallback);
 #endif
 

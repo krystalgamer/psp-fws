@@ -15,7 +15,17 @@ INCLUDE_ASM("nonmatchings/sircs", sceSircsSend);
 #if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/sircs", sceSircsReceive);
 #else
-INCLUDE_ASM("nonmatchings/sircs", func_00000294);
+s32 func_00000294(u32 start) {
+    SceKernelSysClock clock;
+    s32 sec;
+    s32 usec;
+
+    clock.low = sceKernelGetSystemTimeLow() - start;
+    clock.hi = 0;
+    sceKernelSysClock2USec(&clock, &sec, &usec);
+    sceKernelDelayThread(45000 - usec);
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/sircs", func_000002E8);
 #endif
@@ -75,23 +85,45 @@ INCLUDE_ASM("nonmatchings/sircs", func_00000BA4);
 
 #if FW_VERSION < 282
 void func_000004D8(void) {
-    if (D_00002148 == 0) {
+    if (D_00002148.powerLocked == 0) {
         sceKernelPowerLock(0);
-        D_00002148 = 1;
+        D_00002148.powerLocked = 1;
     }
 }
 
 void func_00000518(void) {
-    if (D_00002148 != 0) {
+    if (D_00002148.powerLocked != 0) {
         sceKernelPowerUnlock(0);
-        D_00002148 = 0;
+        D_00002148.powerLocked = 0;
     }
 }
 
 s32 func_00000554(void) {
     return D_00002160;
 }
+#endif
 
+#if FW_VERSION < 250
+s32 module_start(void) {
+    D_00002148.powerLocked = 0;
+    D_00002148.unk4 = 0;
+    D_00002148.unk8 = 0;
+    D_00002148.unkC = 0;
+    D_00002148.sema = 0;
+    D_00002148.evf = 0;
+    D_00002148.unk18 = 0;
+    if (sceKernelRegisterIntrHandler(0xE, 1, func_000002E8, NULL, NULL) == 0) {
+        D_00002148.sema = sceKernelCreateSema(D_0000263C, 1, 1, 1, NULL);
+        D_00002148.evf = sceKernelCreateEventFlag(D_0000263C, 1, 0, NULL);
+        D_00002148.unk18 = 0;
+        D_00002148.powerLocked = 0;
+        func_000013A0();
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/sircs", module_start);
 #endif
 
@@ -135,7 +167,29 @@ s32 module_reboot_before(void) {
     sceSysregSircsIoDisable();
     return 0;
 }
+#endif
 
+#if FW_VERSION < 250
+s32 sceSircsInit(void) {
+    D_00002148.powerLocked = 0;
+    D_00002148.unk4 = 0;
+    D_00002148.unk8 = 0;
+    D_00002148.unkC = 0;
+    D_00002148.sema = 0;
+    D_00002148.evf = 0;
+    D_00002148.unk18 = 0;
+    if (sceKernelRegisterIntrHandler(0xE, 1, func_000002E8, NULL, NULL) != 0)
+        return -1;
+    D_00002148.sema = sceKernelCreateSema(D_0000263C, 1, 1, 1, NULL);
+    D_00002148.evf = sceKernelCreateEventFlag(D_0000263C, 1, 0, NULL);
+    D_00002148.unk18 = 0;
+    D_00002148.powerLocked = 0;
+    func_000013A0();
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/sircs", sceSircsInit);
 #endif
 
@@ -175,7 +229,20 @@ INCLUDE_ASM("nonmatchings/sircs", func_00001050);
 
 INCLUDE_ASM("nonmatchings/sircs", func_000011E4);
 
+#if FW_VERSION < 271
+s32 func_00001390(s32 *out) {
+    s32 intr;
+
+    if (D_00002720.inited == 0)
+        return 0x80020323;
+    intr = sceKernelCpuSuspendIntr();
+    *out = D_00002720.unk24;
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/sircs", func_00001390);
+#endif
 
 #if FW_VERSION < 282
 s32 func_000013F0(void) {
@@ -209,7 +276,20 @@ s32 func_000014DC(void) {
 INCLUDE_ASM("nonmatchings/sircs", func_000014DC);
 #endif
 
+#if FW_VERSION < 271
+s32 func_00001528(s32 *out) {
+    s32 intr;
+
+    if (D_00002720.inited == 0)
+        return 0x80020323;
+    intr = sceKernelCpuSuspendIntr();
+    *out = D_00002720.unk34 - D_00002720.unk18;
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/sircs", func_00001528);
+#endif
 
 INCLUDE_ASM("nonmatchings/sircs", func_00001590);
 
@@ -282,13 +362,67 @@ INCLUDE_RODATA("nonmatchings/sircs", D_000026A8);
 
 INCLUDE_RODATA("nonmatchings/sircs", D_000026BC);
 
-#if FW_VERSION < 282
+#if FW_VERSION < 152
+s32 func_00001068(void) {
+    s32 ret;
+
+    ret = 0;
+    D_00002720.fplId = sceKernelCreateFpl("SceIrdaDriver", 1, 1, D_00002720.unk38, 2, NULL);
+    if (D_00002720.fplId < 0)
+        goto fail;
+    if (sceKernelTryAllocateFpl(D_00002720.fplId, &D_00002720.buf2) < 0)
+        goto fail;
+    if (sceKernelTryAllocateFpl(D_00002720.fplId, &D_00002720.buf1) < 0)
+        goto fail;
+    sceKernelRegisterIntrHandler(0x25, 1, func_00002018, &D_00002720, 0);
+    sceKernelEnableIntr(0x25);
+    D_00002720.evfId = sceKernelCreateEventFlag("SceIrdaDriver", 0x201, 0, 0);
+    if (D_00002720.evfId < 0)
+        goto fail;
+end:
+    return ret;
+fail:
+    ret = 0x802A0006;
+    goto end;
+}
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/sircs", func_00001068);
-#else
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/sircs", func_00001748);
 #endif
 
+#if FW_VERSION < 271
+void func_00001830(void) {
+    sceKernelDisableIntr(0x25);
+    sceKernelReleaseIntrHandler(0x25);
+    if (D_00002720.alarmId > 0) {
+        sceKernelCancelAlarm(D_00002720.alarmId);
+        D_00002720.alarmId = 0;
+    }
+    if (D_00002720.evfId > 0) {
+        sceKernelDeleteEventFlag(D_00002720.evfId);
+        D_00002720.evfId = 0;
+    }
+    if (D_00002720.buf1 != NULL) {
+        sceKernelFreeFpl(D_00002720.fplId, D_00002720.buf1);
+        D_00002720.buf1 = NULL;
+    }
+    if (D_00002720.buf2 != NULL) {
+        sceKernelFreeFpl(D_00002720.fplId, D_00002720.buf2);
+        D_00002720.buf2 = NULL;
+    }
+    if (D_00002720.fplId > 0) {
+        sceKernelDeleteFpl(D_00002720.fplId);
+        D_00002720.fplId = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/sircs", func_00001830);
+#endif
 
 #if FW_VERSION == 271
 s32 func_000011F8(void *arg0) {
@@ -360,9 +494,30 @@ void func_00001980(void) {
 INCLUDE_ASM("nonmatchings/sircs", func_00001980);
 #endif
 
-INCLUDE_ASM("nonmatchings/sircs", func_000019C0);
+void func_000019C0(void) {
+    volatile u32 v;
 
-INCLUDE_ASM("nonmatchings/sircs", func_00001A14);
+    v = SIRCS_UART->unk30;
+    if ((v & 0x20) == 0) {
+        v &= ~1;
+        SIRCS_UART->unk30 = v;
+        v |= 0x21;
+        SIRCS_UART->unk30 = v;
+    }
+}
+
+void func_00001A14(void) {
+    volatile u32 v;
+
+    v = SIRCS_UART->unk30;
+    if (v & 0x20) {
+        v &= ~1;
+        SIRCS_UART->unk30 = v;
+        v &= ~0x20;
+        v |= 1;
+        SIRCS_UART->unk30 = v;
+    }
+}
 
 #if FW_VERSION < 282
 s32 func_00001394(void) {
@@ -381,7 +536,24 @@ INCLUDE_ASM("nonmatchings/sircs", func_0000139C);
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/sircs", func_000013A0);
+s32 func_000013A0(void) {
+    bzero(&D_000026A8, sizeof(SceIoDeviceTable));
+    bzero(&D_000020A4, sizeof(SceIoDeviceFunction));
+    D_000026A8.dt_string = D_000026A0;
+    D_000026A8.dt_type = 1;
+    D_000026A8.dt_size = 0;
+    D_000026A8.dt_func = &D_000020A4;
+    D_000020A4.df_init = func_00001AD8;
+    D_000020A4.df_exit = func_000014F8;
+    D_000020A4.df_open = func_00001524;
+    D_000020A4.df_close = func_00001540;
+    D_000020A4.df_read = func_00001B88;
+    D_000020A4.df_write = func_00001BA8;
+    D_000020A4.df_ioctl = func_00000EC8;
+    D_000020A4.df_devctl = func_00001050;
+    sceIoAddDrv(&D_000026A8);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 282
@@ -400,11 +572,22 @@ s32 func_00001A8C(void) {
 #endif
 
 s32 func_00001AB0(void) {
-    sceIoDelDrv(D_000026A8);
+    sceIoDelDrv(D_000026A8.dt_string);
     return 0;
 }
 
+#if FW_VERSION < 271
+s32 func_00001AD8(void) {
+    D_00002720.unk38 = 0x400;
+    D_00002720.unk34 = 0x400;
+    D_00002720.unk10 = 1;
+    sceGpioSetPortMode(2, 0);
+    sceKernelRegisterSysEventHandler(&D_00002050);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/sircs", func_00001AD8);
+#endif
 
 #if FW_VERSION < 282
 s32 func_000014F8(void) {
@@ -444,11 +627,38 @@ s32 func_00001BA8(s32 unused, s32 a, s32 b) {
     return func_00001EEC(a, b);
 }
 
-INCLUDE_ASM("nonmatchings/sircs", func_00001BC8);
+s32 func_00001BC8(s32 ev) {
+    if (ev == 0x400C) {
+        if (D_00002720.inited != 0)
+            func_00001718();
+    } else if (ev == 0x1000C) {
+        if (D_00002720.inited != 0)
+            func_00001624();
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/sircs", func_00001C34);
 
+#if FW_VERSION < 271
+s32 func_00001D5C(void) {
+    func_0000193C();
+    if (D_00002720.inited == 0) {
+        func_00001980();
+        return 0x802A0003;
+    }
+    if (--D_00002720.inited <= 0) {
+        func_00001718();
+        func_00001830();
+        D_00002720.inited = 0;
+        D_00002720.unk4 = 0;
+    }
+    func_00001980();
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/sircs", func_00001D5C);
+#endif
 
 INCLUDE_ASM("nonmatchings/sircs", func_00001DDC);
 

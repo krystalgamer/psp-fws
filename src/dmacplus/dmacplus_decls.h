@@ -5,14 +5,46 @@
 #include "m2c_macros.h"
 
 struct D_00004034_s {
-    volatile s32 unk0;
-    volatile s32 unk4;
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    u32 unkC;
+    u32 unk10;
+    u32 unk14;
+    u32 unk18;
 };
 
 struct D_0000404C_s {
     s16 unk0;
     volatile u16 unk2;
 };
+
+typedef struct {
+    s32 evf;
+    s32 state;
+    u32 regs[12];
+    u32 destConf[4];
+    u32 unk48;
+    u32 unk4C;
+} SceDmacplusAvcState;
+typedef char chk_SceDmacplusAvcState[(sizeof(SceDmacplusAvcState) == 0x50) ? 1 : -1];
+
+typedef struct {
+    s32 evf;
+    s32 state;
+    u32 regs[4];
+} SceDmacplusChState;
+
+typedef struct {
+    s32 enabled;
+    s32 suspended;
+    s32 unk8;
+    u32 baseAddr;
+    u32 width;
+    u32 bufferWidth;
+    s32 pixelFormat;
+} SceDmacplusLcdcState;
+#define g_lcdc (*(volatile SceDmacplusLcdcState *)&D_00002F40)
 
 extern s32 D_00002E80;
 extern M2C_UNK D_00002EC8;
@@ -23,40 +55,43 @@ extern s32 D_00002F4C;
 extern s32 D_00002F50;
 extern s32 D_00002F54;
 extern s32 D_00002F58;
+extern u8 D_00002F80[];
 extern s32 D_00002F88;
 extern s32 D_00002F8C;
 extern s32 D_00002F90;
 extern s32 D_00002F94;
 extern s32 D_00003F84;
 extern s32 D_00003FAC;
-extern s32 D_00003FC0;
+extern SceDmacplusAvcState D_00003FC0;
 extern s32 D_00003FD4;
 extern s32 D_00003FEC;
-extern M2C_UNK D_0000400C;
+extern s32 D_00004008;
+extern SceDmacplusChState D_0000400C;
 extern struct D_0000404C_s D_0000400C_v260;
 extern u16 D_0000400E;
-extern M2C_UNK D_00004020;
+extern SceDmacplusChState D_00004020;
 extern struct D_00004034_s D_00004034;
 extern struct D_0000404C_s D_0000404C;
 extern u16 D_0000404E;
-extern s32 func_00000288;
-extern s32 func_00001BCC;
-extern s32 func_00001C50;
-extern s32 func_000020C4;
-extern s32 func_00002148;
-extern s32 func_00002198;
-extern M2C_UNK func_000021EC;
-extern s32 func_00002250;
 
+s32 func_00000288();
 s32 func_00000694(s32 arg0, s32 arg1);
 s32 func_000006B4(s32 arg0, s32 arg1);
 s32 func_00000D18(void);
 s32 func_00001328(void);
 s32 func_00001334(s32 arg0);
+s32 func_00001678();
 s32 func_0000177C(void);
 s32 func_00001798(void);
 s32 func_00001A64(void);
 s32 func_00001A70(s32 arg0);
+s32 func_00001BCC();
+s32 func_00001C50();
+s32 func_000020C4();
+s32 func_00002148();
+s32 func_00002198();
+s32 func_000021EC();
+s32 func_00002250();
 s32 func_00002528(SceUID fd, const void *data, SceSize size, s32 async);
 s32 module_reboot_before(void);
 s32 module_start(void);

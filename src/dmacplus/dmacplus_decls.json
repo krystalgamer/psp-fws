@@ -1,14 +1,23 @@
 {
  "funcs": {
+  "func_00000288": "s32 func_00000288();",
   "func_00000694": "s32 func_00000694(s32 arg0, s32 arg1);",
   "func_000006B4": "s32 func_000006B4(s32 arg0, s32 arg1);",
   "func_00000D18": "s32 func_00000D18(void);",
   "func_00001328": "s32 func_00001328(void);",
   "func_00001334": "s32 func_00001334(s32 arg0);",
+  "func_00001678": "s32 func_00001678();",
   "func_0000177C": "s32 func_0000177C(void);",
   "func_00001798": "s32 func_00001798(void);",
   "func_00001A64": "s32 func_00001A64(void);",
   "func_00001A70": "s32 func_00001A70(s32 arg0);",
+  "func_00001BCC": "s32 func_00001BCC();",
+  "func_00001C50": "s32 func_00001C50();",
+  "func_000020C4": "s32 func_000020C4();",
+  "func_00002148": "s32 func_00002148();",
+  "func_00002198": "s32 func_00002198();",
+  "func_000021EC": "s32 func_000021EC();",
+  "func_00002250": "s32 func_00002250();",
   "func_00002528": "s32 func_00002528(SceUID fd, const void *data, SceSize size, s32 async);",
   "module_reboot_before": "s32 module_reboot_before(void);",
   "module_start": "s32 module_start(void);",
@@ -61,8 +70,11 @@
   "sceSysregDmacplusBusClockEnable": "M2C_UNK sceSysregDmacplusBusClockEnable();"
  },
  "types": {
-  "D_00004034_s": "struct D_00004034_s {\n    volatile s32 unk0;\n    volatile s32 unk4;\n};",
-  "D_0000404C_s": "struct D_0000404C_s {\n    s16 unk0;\n    volatile u16 unk2;\n};"
+  "D_00004034_s": "struct D_00004034_s {\n    s32 unk0;\n    s32 unk4;\n    s32 unk8;\n    u32 unkC;\n    u32 unk10;\n    u32 unk14;\n    u32 unk18;\n};",
+  "D_0000404C_s": "struct D_0000404C_s {\n    s16 unk0;\n    volatile u16 unk2;\n};",
+  "SceDmacplusAvcState": "typedef struct {\n    s32 evf;\n    s32 state;\n    u32 regs[12];\n    u32 destConf[4];\n    u32 unk48;\n    u32 unk4C;\n} SceDmacplusAvcState;\ntypedef char chk_SceDmacplusAvcState[(sizeof(SceDmacplusAvcState) == 0x50) ? 1 : -1];",
+  "SceDmacplusChState": "typedef struct {\n    s32 evf;\n    s32 state;\n    u32 regs[4];\n} SceDmacplusChState;",
+  "SceDmacplusLcdcState": "typedef struct {\n    s32 enabled;\n    s32 suspended;\n    s32 unk8;\n    u32 baseAddr;\n    u32 width;\n    u32 bufferWidth;\n    s32 pixelFormat;\n} SceDmacplusLcdcState;\n#define g_lcdc (*(volatile SceDmacplusLcdcState *)&D_00002F40)"
  },
  "vars": {
   "D_00002E80": "extern s32 D_00002E80;",
@@ -74,29 +86,23 @@
   "D_00002F50": "extern s32 D_00002F50;",
   "D_00002F54": "extern s32 D_00002F54;",
   "D_00002F58": "extern s32 D_00002F58;",
+  "D_00002F80": "extern u8 D_00002F80[];",
   "D_00002F88": "extern s32 D_00002F88;",
   "D_00002F8C": "extern s32 D_00002F8C;",
   "D_00002F90": "extern s32 D_00002F90;",
   "D_00002F94": "extern s32 D_00002F94;",
   "D_00003F84": "extern s32 D_00003F84;",
   "D_00003FAC": "extern s32 D_00003FAC;",
-  "D_00003FC0": "extern s32 D_00003FC0;",
+  "D_00003FC0": "extern SceDmacplusAvcState D_00003FC0;",
   "D_00003FD4": "extern s32 D_00003FD4;",
   "D_00003FEC": "extern s32 D_00003FEC;",
-  "D_0000400C": "extern M2C_UNK D_0000400C;",
+  "D_00004008": "extern s32 D_00004008;",
+  "D_0000400C": "extern SceDmacplusChState D_0000400C;",
   "D_0000400C_v260": "extern struct D_0000404C_s D_0000400C_v260;",
   "D_0000400E": "extern u16 D_0000400E;",
-  "D_00004020": "extern M2C_UNK D_00004020;",
+  "D_00004020": "extern SceDmacplusChState D_00004020;",
   "D_00004034": "extern struct D_00004034_s D_00004034;",
   "D_0000404C": "extern struct D_0000404C_s D_0000404C;",
-  "D_0000404E": "extern u16 D_0000404E;",
-  "func_00000288": "extern s32 func_00000288;",
-  "func_00001BCC": "extern s32 func_00001BCC;",
-  "func_00001C50": "extern s32 func_00001C50;",
-  "func_000020C4": "extern s32 func_000020C4;",
-  "func_00002148": "extern s32 func_00002148;",
-  "func_00002198": "extern s32 func_00002198;",
-  "func_000021EC": "extern M2C_UNK func_000021EC;",
-  "func_00002250": "extern s32 func_00002250;"
+  "D_0000404E": "extern u16 D_0000404E;"
  }
 }

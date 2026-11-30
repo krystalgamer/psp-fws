@@ -23,7 +23,11 @@ struct D_00001D70_s {
             s32 samplingMode;
             s32 unk10;
             u32 unk14;
-            u8 pad18[0x8A - 0x18];
+            s32 unk18;
+            u8 sysconPacket[0xC];
+            u8 unk28;
+            u8 unk29;
+            u8 pad2A[0x8A - 0x2A];
             u8 unk8A;
             u8 pad8B[0x91C - 0x8B];
             SceCtrlRapidFire rapidFire[16];
@@ -40,9 +44,15 @@ struct D_00001D70_s {
 
 #define IS_USER_ADDR(p) (((u32)(p) >> 31) ^ 1)
 
+#if FW_VERSION != 201
+s32 func_00000334();
+#endif
+
+extern s32 D_000018E0[];
 extern s32 D_00001928;
 extern s32 D_0000192C;
 extern u32 D_00001BFC;
+extern char D_00001D20[];
 extern struct D_00001D70_s D_00001D70;
 extern s8 D_00001D7F;
 extern s32 D_00001D88;
@@ -62,6 +72,8 @@ extern s32 D_000027B0;
 extern M2C_UNK func_00000334;
 #endif
 
+s32 func_00000294();
+s32 func_000003D4();
 s32 func_00000804(s32, s32, s32);
 s32 func_000011E4(void);
 s32 func_000011F0(void);

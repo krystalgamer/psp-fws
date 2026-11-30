@@ -48,7 +48,7 @@ typedef struct InterruptInfo {
     volatile s32 userIntrStack;     /* 0x1AC */
     volatile s32 userIntrStackSize; /* 0x1B0 */
     s32 unk1B4;                 /* 0x1B4 */
-    void *syscallTable;         /* 0x1B8 */
+    struct SceSyscallTable *syscallTable; /* 0x1B8 */
     s32 heapId;                 /* 0x1BC */
     s32 unk1C0;                 /* 0x1C0 */
     s32 intcState[2];           /* 0x1C4 */
@@ -87,6 +87,14 @@ typedef struct SceModule {
     u8 unk0[0x64];
     s32 gpValue; /* 0x64 */
 } SceModule;
+
+typedef struct SceSyscallTable {
+    struct SceSyscallTable *next;
+    s32 seed;
+    s32 tableSize;
+    s32 funcTableSize;
+    void *funcs[0];
+} SceSyscallTable;
 
 extern s32 D_00003AA8;
 extern s32 D_00003AAC;

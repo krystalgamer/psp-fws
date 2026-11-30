@@ -4,10 +4,20 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct {
+    void *volatile func;
+    volatile u32 gp;
+    void *volatile arg;
+} SceSysconCallback;
+
 struct D_00004600_s {
-    u8 pad0[0x24];
+    volatile s32 unk0;
+    struct SceSysconPacket *queue[2][4]; /* 0x04: [0] heads, [1] tails per priority */
     volatile s32 unk24;
-    u8 pad28[0x10];
+    volatile s32 unk28;
+    u8 pad2C[0x4];
+    volatile s32 unk30;
+    u8 pad34[0x4];
     volatile u8 unk38;
     volatile u8 unk39;
     volatile u8 unk3A;
@@ -16,24 +26,81 @@ struct D_00004600_s {
     volatile u8 unk3D;
     volatile u8 unk3E;
     volatile u8 unk3F;
-    volatile u8 unk40;
-    volatile u8 unk41;
-    volatile u8 unk42;
-    volatile u8 unk43;
-    volatile u8 unk44;
-    volatile u8 unk45;
-    volatile u8 unk46;
-    volatile u8 unk47;
-    volatile u8 unk48;
-    u8 pad49[0x1];
-    volatile u8 unk4A;
-    u8 pad4B[0xC1];
+    union {
+        struct {
+            volatile u8 unk40;
+            volatile u8 unk41;
+            volatile u8 unk42;
+            volatile u8 unk43;
+            volatile u8 unk44;
+            volatile u8 unk45;
+            volatile u8 unk46;
+            volatile u8 unk47;
+            volatile u8 unk48;
+            u8 pad49[0x1];
+            volatile u8 unk4A;
+        };
+        struct {
+            u8 pad40[0x8];
+            SceSysconCallback cb[16];
+        } cbs;
+    };
+    u8 pad108[0x4];
     volatile s32 unk10C;
     u8 pad110[0x20];
     volatile s32 unk130;
     volatile s32 unk134;
     volatile s32 unk138;
 };
+
+typedef struct SceSysconPacket {
+    struct SceSysconPacket *next;
+    u32 status;
+    s32 semaId;
+    u8 tx[16];
+    u8 rx[16];
+    s32 (*callback)(struct SceSysconPacket *, void *argp);
+    u32 gp;
+    void *argp;
+    u32 time;
+    u32 delay;
+    u8 reserved[32];
+} SceSysconPacket;
+typedef char chk_SceSysconPacket[(sizeof(SceSysconPacket) == 0x60) ? 1 : -1];
+
+typedef struct {
+    u32 unk0;
+    u32 unk4;
+    u32 unk8;
+    u32 unkC;
+    u32 unk10;
+    u32 unk14;
+    u32 unk18;
+    u32 unk1C;
+    u32 unk20;
+    u32 unk24;
+} SceSysconSpiHw;
+#define SYSCON_SPI ((volatile SceSysconSpiHw *)0xBE580000)
+
+s32 sceSysconCmdExec(SceSysconPacket *packet, u32 flags);
+s32 func_0000193C(u32 val, s32 cmd, s32 size);
+static inline s32 rdPolestar(u8 reg, u32 *val) {
+    SceSysconPacket packet;
+    s32 ret;
+
+    packet.tx[0] = 0x4F;
+    packet.tx[1] = 3;
+    packet.tx[2] = reg;
+    ret = sceSysconCmdExec(&packet, 0);
+    if (ret < 0)
+        return ret;
+    *val = 0;
+    memcpy(val, &packet.rx[3], 2);
+    return 0;
+}
+static inline s32 wrPolestar(u8 reg, u32 val) {
+    return func_0000193C(((val & 0xFFFF) << 8) | reg, 0x4E, 5);
+}
 
 extern s32 D_00004454;
 extern s8 D_00004468;
@@ -60,22 +127,24 @@ extern s32 D_00004540;
 extern s32 D_00004560;
 extern s32 D_00004564;
 extern s32 D_00004568;
+extern s32 D_000045C0[];
 extern struct D_00004600_s D_00004600;
 extern s32 D_00004628;
 extern s32 D_0000462C;
 
 s32 _sceSysconGetBaryonVersion(void);
-s32 func_00001444(s32, s32);
+s32 func_00001444(s32 *ptr, s32 cmd);
 s32 func_000016C0(s32 *arg0, s32 *arg1);
 s32 func_000017C0(void);
-s32 func_0000193C(s32, s32, s32);
+s32 func_0000193C(u32 val, s32 cmd, s32 size);
 s32 func_00001CA0(s32, s32, s32);
 s32 func_00002CE4(void);
 s32 func_00002D34(void);
 s32 func_00003078(void);
 s32 func_00003424(void);
-s32 func_000038C4(s32, s32);
+s32 func_000038C4(s32 cmd, void *ptr);
 s32 func_00003B1C(void);
+void func_00003BC4(u8 *cmd, s32 isNew);
 s32 module_start(void);
 M2C_UNK sceKernelDisableSubIntr(M2C_UNK, M2C_UNK);
 void sceSysconBatteryGetCap(s32 arg0);
@@ -93,25 +162,26 @@ void sceSysconBatteryGetTempAD(s32 arg0);
 void sceSysconBatteryGetTotalElec(s32 arg0);
 void sceSysconBatteryGetVolt(s32 arg0);
 void sceSysconBatteryGetVoltAD(s32 arg0);
-void sceSysconCtrlAnalogXYPolling(s32 arg0);
+s32 sceSysconCmdExec(SceSysconPacket *packet, u32 flags);
+s32 sceSysconCtrlAnalogXYPolling(u32 arg0);
 s32 sceSysconCtrlBtPower(s32 arg0);
 s32 sceSysconCtrlCharge(u32);
 void sceSysconCtrlGSensor(s32 arg0, s32 arg1, s32 arg2);
-s32 sceSysconCtrlHRPower(s32 arg0);
+s32 sceSysconCtrlHRPower(s32 power);
 s32 sceSysconCtrlLED(s32, s32);
-s32 sceSysconCtrlLeptonPower(s32 arg0);
-s32 sceSysconCtrlMsPower(s32 arg0);
+s32 sceSysconCtrlLeptonPower(s32 power);
+s32 sceSysconCtrlMsPower(s32 power);
 s32 sceSysconCtrlTachyonWDT(u32 arg0);
 s32 sceSysconCtrlVoltage(s32 arg0, s32 arg1);
 s32 sceSysconForbidChargeBattery(void);
 s32 sceSysconGetBaryonStatus(void);
 s32 sceSysconGetBaryonStatus2(void);
-void sceSysconGetBaryonVersion(s32 arg0);
+s32 sceSysconGetBaryonVersion(s32 *arg0);
 s8 sceSysconGetBtPowerCtrl(void);
 u32 sceSysconGetBtPowerStatus(void);
 s8 sceSysconGetBtSwitch(void);
 s8 sceSysconGetDvePowerCtrl(void);
-void sceSysconGetGSensorVersion(s32 arg0);
+s32 sceSysconGetGSensorVersion(s32 *arg0);
 s8 sceSysconGetHPConnect(void);
 s8 sceSysconGetHRPowerCtrl(void);
 u32 sceSysconGetHRPowerStatus(void);
@@ -123,22 +193,22 @@ s8 sceSysconGetLcdPowerCtrl(void);
 s8 sceSysconGetLeptonPowerCtrl(void);
 s8 sceSysconGetMsPowerCtrl(void);
 s8 sceSysconGetNandPowerCtrl(void);
-void sceSysconGetPolestarVersion(s32 arg0);
-void sceSysconGetPommelVersion(s32 arg0);
+s32 sceSysconGetPolestarVersion(s32 *arg0);
+s32 sceSysconGetPommelVersion(s32 *arg0);
 s32 sceSysconGetPowerError(s32 *arg0);
-void sceSysconGetPowerStatus(s32 arg0);
-void sceSysconGetPowerSupplyStatus(s32 arg0);
+s32 sceSysconGetPowerStatus(s32 *arg0);
+s32 sceSysconGetPowerSupplyStatus(s32 *arg0);
 u32 sceSysconGetPowerSwitch(void);
 s8 sceSysconGetTachyonAvcPowerCtrl(void);
 s8 sceSysconGetTachyonAwPowerCtrl(void);
-void sceSysconGetTachyonTemp(s32 arg0);
+s32 sceSysconGetTachyonTemp(s32 *arg0);
 s8 sceSysconGetTachyonVmePowerCtrl(void);
-void sceSysconGetTachyonWDTStatus(s32 arg0);
+s32 sceSysconGetTachyonWDTStatus(s32 *arg0);
 s8 sceSysconGetUmdSwitch(void);
 s8 sceSysconGetUsbPowerCtrl(void);
-void sceSysconGetVideoCable(s32 arg0);
-void sceSysconGetWakeUpFactor(s32 arg0);
-void sceSysconGetWakeUpReq(s32 arg0);
+s32 sceSysconGetVideoCable(s32 *arg0);
+s32 sceSysconGetWakeUpFactor(s32 *arg0);
+s32 sceSysconGetWakeUpReq(s32 *arg0);
 s8 sceSysconGetWlanLedCtrl(void);
 s8 sceSysconGetWlanPowerCtrl(void);
 u32 sceSysconGetWlanPowerStatus(void);
@@ -149,8 +219,8 @@ u32 sceSysconIsAlarmed(void);
 u32 sceSysconIsFalling(void);
 u32 sceSysconIsLowBattery(void);
 s32 sceSysconPermitChargeBattery(void);
-void sceSysconReadAlarm(s32 arg0);
-void sceSysconReadClock(s32 arg0);
+s32 sceSysconReadAlarm(s32 *arg0);
+s32 sceSysconReadClock(s32 *arg0);
 void sceSysconSetAcSupplyCallback(s32 arg0, s32 arg1);
 s32 sceSysconSetAffirmativeRertyMode(s32 arg0);
 void sceSysconSetAlarmCallback(s32 arg0, s32 arg1);
@@ -170,8 +240,8 @@ void sceSysconSetUmdSwitchCallback(s32 arg0, s32 arg1);
 void sceSysconSetWlanPowerCallback(s32 arg0, s32 arg1);
 void sceSysconSetWlanSwitchCallback(s32 arg0, s32 arg1);
 s32 sceSysconSuspend(void);
-void sceSysconWriteAlarm(s32 arg0);
-void sceSysconWriteClock(s32 arg0);
+s32 sceSysconWriteAlarm(u32 arg0);
+s32 sceSysconWriteClock(u32 arg0);
 void sceSysconWriteGSensorReg(s32 arg0, s32 arg1);
 void sceSysconWritePolestarReg(s32 arg0, s32 arg1);
 void sceSysconWritePommelReg(s32 arg0, s32 arg1);

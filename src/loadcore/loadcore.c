@@ -2330,7 +2330,28 @@ s32 func_00006550(const char *s) {
 
 INCLUDE_ASM("nonmatchings/loadcore", func_00006584);
 
+#if FW_VERSION < 250
+void *func_000065EC(void *p, s32 c, s32 n) {
+    u8 *d;
+    u8 ch;
+    s32 i;
+
+    if (p != NULL) {
+        if (c == 0 && (((u32)p | n) & 3) == 0)
+            return func_0000606C(p, c, n);
+        d = p;
+        ch = c;
+        i = n;
+        while (i > 0) {
+            i--;
+            *d++ = ch;
+        }
+    }
+    return p;
+}
+#else
 INCLUDE_ASM("nonmatchings/loadcore", func_000065EC);
+#endif
 
 #if FW_VERSION >= 310
 INCLUDE_ASM("nonmatchings/loadcore", func_00007040);

@@ -3,6 +3,7 @@
   "func_00000000": "s32 func_00000000(s32);",
   "func_00000138": "s32 func_00000138(void);",
   "func_0000042C": "s32 func_0000042C(void);",
+  "func_0000098C": "s32 func_0000098C();",
   "func_00000A00": "#if FW_VERSION == 103\ns32 func_00000A00(void);\n#endif",
   "func_00001448": "void func_00001448(s32 arg0);",
   "func_00001524": "void func_00001524(s32 arg0);",
@@ -74,8 +75,10 @@
  },
  "types": {
   "SceMediaMan": "/* media manager control block (uOFW SceMediaMan); 1.5x: no replace callback */\ntypedef struct {\n    u32 activateGp; /* 0x00 */\n    u32 deactivateGp; /* 0x04 */\n    u32 infoGp; /* 0x08 */\n    u32 mediaPresentGp; /* 0x0C */\n#if FW_VERSION >= 201\n    u32 replaceGp; /* 0x10 */\n#endif\n    void *activateParam; /* 0x10 (2.01+: 0x14) */\n    void *deactivateParam; /* 0x14 (2.01+: 0x18) */\n    void *infoDiscInfo; /* 0x18 (2.01+: 0x1C) */\n    void *mediaPresentParam; /* 0x1C (2.01+: 0x20) */\n    s32 (*infoCb)(void *discInfo); /* 0x20 (2.01+: 0x24) */\n    s32 (*mediaPresentCb)(void *param); /* 0x24 (2.01+: 0x28) */\n    s32 (*activateCb)(s32 mode, void *param); /* 0x28 (2.01+: 0x2C) */\n    s32 (*deactivateCb)(s32 mode, void *param); /* 0x2C (2.01+: 0x30) */\n#if FW_VERSION >= 201\n    s32 (*replaceCb)(s32 status); /* 0x34 */\n#endif\n} SceMediaMan;",
+  "SceUmdCbState": "/* 1.00-1.03 mediaman callback state (D_00002980) */\ntypedef struct {\n    s32 insertCount;        /* 0x00 */\n    s32 suspendCount;       /* 0x04 */\n    s32 unk8[8];            /* 0x08 */\n    s32 unk28[8];           /* 0x28 */\n    s32 unk48[8];           /* 0x48 */\n    s32 unk68[8];           /* 0x68 */\n    u32 infoGp;             /* 0x88 */\n    u32 powerOnOffGp;       /* 0x8C */\n    u32 activateGp;         /* 0x90 */\n    u32 f6acGp;             /* 0x94 */\n    void *infoArg;          /* 0x98 */\n    void *powerOnOffArg;    /* 0x9C */\n    void *f6acArg;          /* 0xA0 */\n    void *activateArg;      /* 0xA4 */\n    u32 getPowerGp;         /* 0xA8 */\n    void *getPowerArg;      /* 0xAC */\n    s32 unkB0[8];           /* 0xB0 */\n    s32 unkD0[8];           /* 0xD0 */\n    void *infoFunc;         /* 0xF0 */\n    void *activateFunc;     /* 0xF4 */\n    void *f6acFunc;         /* 0xF8 */\n    void *powerOnOffFunc;   /* 0xFC */\n    s32 unk100[8];          /* 0x100 */\n    s32 unk120[8];          /* 0x120 */\n    void *getPowerFunc;     /* 0x140 */\n} SceUmdCbState;\ntypedef char chk_SceUmdCbState[(sizeof(SceUmdCbState) == 0x144) ? 1 : -1];",
   "hand_func_00001B2C": "#if FW_VERSION == 103\n#endif",
-  "hand_func_00002480": "#if FW_VERSION == 103\n#endif"
+  "hand_func_00002480": "#if FW_VERSION == 103\n#endif",
+  "zz_gp_helpers": "static inline u32 pspGetGp(void) {\n    u32 gp;\n    asm volatile(\"move %0, $gp\" : \"=r\"(gp));\n    return gp;\n}\nstatic inline u32 pspSetGp(u32 gp) {\n    u32 old;\n    asm volatile(\"move %0, $gp\" : \"=r\"(old));\n    asm volatile(\"move $gp, %0\" : : \"r\"(gp));\n    return old;\n}"
  },
  "vars": {
   "D_00000FD0": "extern s32 D_00000FD0;",
@@ -90,7 +93,8 @@
   "D_00001304": "extern s32 D_00001304;",
   "D_00001328": "extern s32 D_00001328;",
   "D_0000132C": "extern s32 D_0000132C;",
-  "D_00002980": "extern M2C_UNK D_00002980;",
+  "D_00002920": "extern s32 D_00002920[];",
+  "D_00002980": "extern SceUmdCbState D_00002980;",
   "D_00002AE0": "extern s32 D_00002AE0;",
   "D_00002AF0": "extern s32 D_00002AF0;",
   "D_00002B00": "extern s32 D_00002B00;",
@@ -100,6 +104,7 @@
   "D_00002B50": "extern s32 D_00002B50;",
   "D_00002B60": "extern s32 D_00002B60;",
   "D_00002B70": "extern s32 D_00002B70;",
+  "D_00002B80": "extern s32 D_00002B80;",
   "D_00002B90": "extern s32 D_00002B90;",
   "D_00002BC0": "extern M2C_UNK D_00002BC0;",
   "D_00002D70": "#if FW_VERSION == 103\nextern s32 D_00002D70;\n#endif",
