@@ -209,7 +209,7 @@ s32 func_00001CB8(s32 arg0, s32 arg1, void *arg2);
 s32 func_00001D3C(s32 arg0, s32 arg1, void *arg2);
 s32 func_00001DC8(void);
 s32 func_0000207C(void);
-s32 func_00002870(void *arg);
+s32 func_00002870(void *arg0);
 s32 func_000029D8(void *arg0);
 s32 func_00002B08(void *arg0);
 #if FW_VERSION == 201
@@ -218,6 +218,7 @@ s32 func_00002B60(void);
 #if FW_VERSION == 201
 s32 func_00002B8C(s32);
 #endif
+s32 func_00002C38(void *arg);
 s32 func_00002E88(void *arg0);
 s32 func_00002FA0(void *arg0);
 s32 func_000034B0(void);

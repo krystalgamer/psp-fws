@@ -3457,7 +3457,28 @@ INCLUDE_ASM("nonmatchings/utility", func_0000277C);
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/utility", func_00002870);
+s32 func_00002870(void *arg0)
+{
+    struct { s32 id; s32 result; } *p;
+    s32 hd;
+    s32 ret = 0;
+    s32 opened = 0;
+
+    p = arg0;
+    ret = func_00004088();
+    if (ret < 0)
+        goto out;
+    ret = func_00003288(p->id, &hd, 0);
+    if (ret < 0)
+        goto out;
+    opened = 1;
+out:
+    if (opened > 0)
+        func_00003320(hd);
+    func_00004158();
+    p->result = ret;
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 282
@@ -3603,14 +3624,59 @@ INCLUDE_ASM("nonmatchings/utility", sceUtilityDeleteNetParam);
 
 #if FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/utility", func_00002C38);
+
+s32 sceUtilityCopyNetParam(s32 src, s32 dst)
+{
+    struct { s32 src; s32 dst; s32 result; } arg;
+    s32 ret = 0;
+    u32 k1;
+
+    k1 = func_000031B8();
+    if (src < 0 || dst < 0) {
+        ret = 0x80110602;
+    } else {
+        memset(&arg, 0, sizeof(arg));
+        arg.src = src;
+        arg.dst = dst;
+        ret = sceKernelExtendKernelStack(0x1000, func_00002C38, &arg);
+        if (ret < 0)
+            goto out;
+        ret = arg.result;
+    }
+out:
+    func_000031E4(k1);
+    return ret;
+}
 #endif
 
-#if FW_VERSION < 350
+#if FW_VERSION >= 250 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/utility", sceUtilityCopyNetParam);
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/utility", func_00002E28);
+s32 func_00002E28(void *arg0)
+{
+    struct { s32 id; s32 code; void *buf; s32 result; } *p;
+    s32 hd;
+    s32 ret = 0;
+    s32 opened = 0;
+
+    p = arg0;
+    ret = func_00004088();
+    if (ret < 0)
+        goto out;
+    ret = func_00003288(p->id, &hd, 0);
+    if (ret < 0)
+        goto out;
+    opened = 1;
+    ret = func_0000355C(hd, p->code, 0x80, p->buf);
+out:
+    if (opened > 0)
+        func_00003320(hd);
+    func_00004158();
+    p->result = ret;
+    return ret;
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/utility", sceUtilityGetNetParam);
@@ -3644,7 +3710,30 @@ INCLUDE_ASM("nonmatchings/utility", sceUtilityGetNetParamInt);
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/utility", func_00003004);
+s32 func_00003004(void *arg0)
+{
+    s32 hd;
+    struct { s32 a; s32 b; s32 result; } *p;
+    s32 ret = 0;
+    s32 opened = 0;
+
+    p = arg0;
+    ret = func_00004088();
+    if (ret < 0)
+        goto out;
+    ret = func_00003288(0, &hd, 0);
+    if (ret < 0)
+        goto out;
+    opened = 1;
+    ret = func_000036CC(hd, p->a, p->b);
+out:
+    if (opened > 0)
+        func_00003320(hd);
+    func_000041EC();
+    func_00004158();
+    p->result = ret;
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 350
