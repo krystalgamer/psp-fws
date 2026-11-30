@@ -39,8 +39,3 @@ void func_00010FDC(M2C_UNK **arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-void _ZN14Class_000250F0D1Ev(M2C_UNK **arg0) {
-    *arg0 = &D_000250F0;
-}
-#endif

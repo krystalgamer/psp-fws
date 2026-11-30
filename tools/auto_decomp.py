@@ -761,6 +761,44 @@ def void_ok(mod, name, old, new):
     return True
 
 
+RODATA_PAD = re.compile(r'\.asciz ""\s*\n\s*/\* 0+ \*/\s*\n\.align 2\s*\nenddlabel')
+
+
+def dup_literals(mod):
+    """String literals that several asm functions of the module hold their own copy of."""
+    if getattr(mod, "_dups", None) is None:
+        import collections
+        c = collections.Counter()
+        for _, _, p in mod.funcs.values():
+            if p is not None and p.exists():
+                c.update(set(re.findall(r'\.asciz\s+("(?:[^"\\]|\\.)*")', p.read_text())))
+        mod._dups = {k for k, v in c.items() if v > 1}
+    return mod._dups
+
+
+def local_literals(mod, body, name=None):
+    """SCE's objects keep one copy of a literal per function; cc1 shares identical literals in a TU, and emits a
+    function's literals in reverse evaluation order (call arguments: last first). A literal other functions
+    also hold, and every literal of a function with several, becomes a function-local `static const char strN[]`
+    declared in the asm's rodata order (statics are emitted in declaration order, each its own copy)."""
+    dups = dup_literals(mod)
+    own = []
+    if name and name in mod.funcs and mod.funcs[name][2] is not None:
+        for lit in re.findall(r'\.asciz\s+("(?:[^"\\]|\\.)*")', mod.funcs[name][2].read_text()):
+            if lit != '""' and lit not in own:
+                own.append(lit)
+    used = re.findall(r'"(?:[^"\\]|\\.)*"', body)
+    many = len([x for x in own if x in used]) >= 2
+    pick = [x for x in own if x in used and (many or x in dups)] + \
+           [x for x in dict.fromkeys(used) if x not in own and x in dups]
+    if not pick:
+        return body
+    head, sep, rest = body.partition("{\n")
+    names = {lit: f"str{i + 1}" for i, lit in enumerate(pick)}
+    decls = "".join(f"    static const char {names[lit]}[] = {lit};\n" for lit in pick)
+    rest = re.sub(r'"(?:[^"\\]|\\.)*"', lambda m: names.get(m[0], m[0]), rest)
+    return head + sep + decls + rest
+
 def pure_callee(mod, name, body):
     """The draft calls a function its file defines earlier as side-effect free (`return K;` / empty) and drops
     the result: cc1 deletes such calls in the real file (not in the isolated test compile)."""
@@ -769,7 +807,8 @@ def pure_callee(mod, name, body):
     except Exception:
         return False
     at = text.find(f", {name});")
-    head = text[:at] if at >= 0 else text
+    # cc1plus expands a TU's functions after parsing all of it: later definitions count too
+    head = text if "/* lang: c++ */" in text or at < 0 else text[:at]
     for c in set(re.findall(r"^\s*(\w+)\(", body.split("{", 1)[1], re.M)) - {name, "if", "while", "for", "switch", "return"}:
         m = re.search(rf"^[^\n;]*\b{c}\([^;{{]*\)\s*{{\n(.*?)^}}", head, re.M | re.S)
         if m and re.fullmatch(r"\s*(return [^;()]*;)?\s*", m[1]):
@@ -843,6 +882,11 @@ def _try_func(mod, name, header_ctx, target, seen):
             new_funcs[k] = v
     if pure_callee(mod, name, body):
         return _why(name, 'pure callee')
+    body = local_literals(mod, body, name)
+    if re.search(r'"', body) and RODATA_PAD.search(mod.funcs[name][2].read_text()):
+        # the function's rodata ends with zero padding (an unreferenced `.asciz ""`): the next object's alignment,
+        # which only the asm keeps; in C the following rodata moves
+        return _why(name, 'rodata tail padding')
     sig = body.split("{", 1)[0].strip() + ";"
     for k, v in list(new_funcs.items()) + [(name, sig)]:
         if k in mod.store["funcs"] and not same_decl(mod.store["funcs"][k], v):
@@ -1207,8 +1251,15 @@ def verify_and_revert(mod, args, accepted_now=()):
     src = mod.all_text()
     strings = [n for n in accepted_now if re.search(rf"\b{n}\([^;{{]*\)\s*{{\n(?:(?!^}}).)*\"", src, re.M | re.S)]
     if strings:
-        revert(mod, args, strings)
-        print(f"reverted {len(strings)} functions with string literals (data layout)")
+        # only the string functions that break the data layout (bisect), else all of them
+        culprits = find_culprits(mod, args, strings, max_builds=24)
+        if culprits is not None:
+            print(f"reverted {len(culprits)} of {len(strings)} functions with string literals (data layout): "
+                  f"{', '.join(culprits[:10])}")
+            strings = culprits
+        else:
+            revert(mod, args, strings)
+            print(f"reverted {len(strings)} functions with string literals (data layout)")
         if full_build_ok(args):
             return
     rest = [n for n in accepted_now if n not in strings]

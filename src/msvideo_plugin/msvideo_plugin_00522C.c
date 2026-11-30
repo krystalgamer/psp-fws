@@ -781,7 +781,15 @@ void func_0000788C(struct Unk_func_0000788C_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 150
+void func_0000788C(struct Unk_func_0000788C_0 *arg0) {
+    static const char str1[] = "msvideo_option_back_plane";
+    static const char str2[] = "msvideo_option_list";
+    sceVshCommonGui_7B52F0E6(arg0->unk4, arg0->unk8, (s32 *) str1, 0, (s32 *) str2, 0);
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000788C);
 #endif
 
@@ -4167,8 +4175,25 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00062E44);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0001A970);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION >= 103 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00012674);
+#endif
+
+#if FW_VERSION == 100
+s32 func_00012674(s32 arg0) {
+    s32 temp_v0;
+    s32 var_v0;
+
+    temp_v0 = _Znwj(0x9E8);
+    func_0000FBDC(temp_v0, arg0);
+    D_00049F24 = temp_v0;
+    func_00024A8C(temp_v0, (s32) "ModeControl", 0x8000);
+    var_v0 = D_00049F24 + 0x38;
+    if (D_00049F24 == 0) {
+        var_v0 = 0;
+    }
+    return var_v0;
+}
 #endif
 
 #if FW_VERSION == 201
