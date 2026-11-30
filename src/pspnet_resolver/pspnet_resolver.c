@@ -668,8 +668,9 @@ void func_00001D7C(void *s, s32 n) {
             *p++ = 0;
     }
 }
+#endif
 
-#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150
+#if FW_VERSION < 152
 int func_00001DA4(const char *a, const char *b)
 {
     if ((a == NULL) | (b == NULL)) {
@@ -683,13 +684,15 @@ int func_00001DA4(const char *a, const char *b)
     }
     return *a - *(b - 1);
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_resolver", func_00001DA4);
 #endif
+
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/pspnet_resolver", func_00001DA4);
+
+INCLUDE_ASM("nonmatchings/pspnet_resolver", func_00001DB8);
 #endif
 
 #if FW_VERSION < 152
-#if FW_VERSION <= 152
 char *func_00001E24(const char *s, int c)
 {
     char ch = c;
@@ -702,9 +705,6 @@ char *func_00001E24(const char *s, int c)
     } while (*s++ != 0);
     return NULL;
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_resolver", func_00001E24);
-#endif
 #endif
 
 #if FW_VERSION < 201
