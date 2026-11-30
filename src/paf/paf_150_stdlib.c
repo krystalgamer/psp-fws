@@ -1,0 +1,40 @@
+/* lang: c++ */
+/* compiler[150]: 1.3.1 */
+/* cflags[150]: -O2 */
+/* psp-1.4.0 object of the 1.50 .comment (index 171): SCE paf libc stdlib part; no cc1 1.4.0, 1.3.1 reproduces it */
+#include "common.h"
+#include "paf_decls.h"
+
+#if FW_VERSION == 150
+void sce_paf_private_atoi(s32 arg0) {
+    sce_paf_private_strtol(arg0, 0, 0xA);
+}
+
+void sce_paf_private_atol(s32 arg0) {
+    sce_paf_private_strtol(arg0, 0, 0xA);
+}
+
+#if FW_VERSION == 150
+extern "C" int func_0010B4B8(int x);
+int func_0010B4B8(int x)
+{
+    return x < 0 ? -x : x;
+}
+#else
+INCLUDE_ASM("nonmatchings/paf_150_stdlib", func_0010B4B8);
+#endif
+
+#if FW_VERSION == 150
+M2C_UNK sce_paf_private_rand(...)
+{
+    D_001A4BF4 = D_001A4BF4 * 0x41C64E6D + 12345;
+    return ((u32)D_001A4BF4 >> 16) & 0x7FFF;
+}
+#else
+INCLUDE_ASM("nonmatchings/paf_150_stdlib", sce_paf_private_rand);
+#endif
+
+void sce_paf_private_srand(s32 arg0) {
+    D_001A4BF4 = arg0;
+}
+#endif
