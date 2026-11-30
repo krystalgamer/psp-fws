@@ -23,9 +23,19 @@ void ***func_0000FC68(void ***arg0, void *arg1, void **arg2) {
 #endif
 
 #if FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0000FCD0);
+void func_0000FCD0(void *arg0) {
+    func_000159B0();
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0001FC98;
+    M2C_FIELD(arg0, s32 *, 0x30) = -1;
+    M2C_FIELD(arg0, s8 *, 0x34) = 0;
+}
 
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0000FD0C);
+void func_0000FD0C(void *arg0) {
+    func_000159B0();
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0001FC98;
+    M2C_FIELD(arg0, s32 *, 0x30) = -1;
+    M2C_FIELD(arg0, s8 *, 0x34) = 0;
+}
 
 Class_000202C8::~Class_000202C8() {
     func_00010078((s32) ((u8 *) this + 0x20));
