@@ -2414,6 +2414,18 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00047588);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", scePaf_6840D208);
 
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005EB2C);
+
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005EB34);
+
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005EB44);
+
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005EB54);
+
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005EB74);
+#endif
+
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00047880);
 
 #if FW_VERSION < 201
@@ -4603,6 +4615,8 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0006F998);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf7PhClock13SetDateFormatEi);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", scePaf_C6CF9352);
+
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0006FFE8);
 
 s32 func_0007003C(void *arg0, s32 *arg1, s32 *arg2) {
     *arg1 = M2C_FIELD(arg0, s32 *, 0x354);

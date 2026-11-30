@@ -88,6 +88,8 @@ s32 _ZN3paf6PhText10RemoveAttrENS_14PhTextAttrTypeEjj(struct Unk_scePaf_AEEF2A7C
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf6PhText14RemoveAllAttrsEv);
 
+INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00081D2C);
+
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZNK3paf6PhText12GetTextWidthEv);
 
 void paf::PhText::ReleaseSurface() {
@@ -160,6 +162,10 @@ s32 paf::PhXmItem::WidgetType() {
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006AB00);
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmItemC1EPNS_8PhWidgetEPNS_8PhAppearE);
+
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/pafmini_06A490", func_000820D0);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006AD24);
 
@@ -533,6 +539,10 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006BF14);
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006C0CC);
 
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/pafmini_06A490", func_000834C8);
+#endif
+
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006C398);
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006C4AC);
@@ -753,7 +763,9 @@ s32 paf::PhXmList::SetKeyMask(int cxxp1) {
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_000714A8);
 
-#if FW_VERSION >= 150
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00088288);
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList16UpdateLabelColorEv);
 #endif
 
@@ -772,6 +784,10 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00071810);
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_000718F0);
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_000719FC);
+
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008879C);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008BCBC);
@@ -1543,7 +1559,13 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0007571C);
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008C4E8);
+#endif
 
+#if FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008C52C);
+#endif
+
+#if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008C6A4);
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008C81C);

@@ -1397,6 +1397,10 @@ INCLUDE_RODATA("nonmatchings/pafmini_0AD564", D_0010C14C);
 
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000E6BD8);
 
+INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000E6BE0);
+
+INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000E6BEC);
+
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000E6D68);
 
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000E6D84);
