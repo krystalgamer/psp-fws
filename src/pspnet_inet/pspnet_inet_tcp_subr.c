@@ -2408,7 +2408,40 @@ void func_000263D0(struct sppp *sp, u8 *h, s32 len) {
     sceNetFreeInternal(buf);
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00026500);
+void func_00026500(struct sppp *sp) {
+    s32 i;
+    u32 mask;
+
+    for (i = 0; i < IDX_COUNT; i++)
+        if ((cps[i])->flags & CP_QUAL)
+            (cps[i])->Open(sp);
+
+    if ((sp->lcp_opts & (1 << 3)) != 0 || (sp->pp_flags & 0x10) != 0)
+        sp->pp_phase = SPPP_PHASE_AUTHENTICATE;
+    else
+        sp->pp_phase = SPPP_PHASE_NETWORK;
+    sp->unk174 = (sp->pp_phase > sp->unk174) ? sp->pp_phase : sp->unk174;
+
+    for (i = 0; i < IDX_COUNT; i++)
+        if ((cps[i])->flags & CP_AUTH)
+            (cps[i])->Open(sp);
+
+    if (sp->pp_phase == SPPP_PHASE_NETWORK) {
+        for (i = 0; i < IDX_COUNT; i++)
+            if ((cps[i])->flags & CP_NCP)
+                (cps[i])->Open(sp);
+    }
+
+    for (i = 0, mask = 1; i < IDX_COUNT; i++, mask <<= 1)
+        if ((sp->lcp_protos & mask) && ((cps[i])->flags & CP_LCP) == 0)
+            (cps[i])->Up(sp);
+
+    if (sp->pp_chg)
+        sp->pp_chg(sp, sp->pp_phase);
+
+    if (sp->pp_phase == SPPP_PHASE_NETWORK)
+        sppp_lcp_check_and_close(sp);
+}
 
 s32 sppp_ncp_check(struct sppp *sp) {
     s32 i, mask;
@@ -2432,9 +2465,67 @@ void sppp_lcp_check_and_close(struct sppp *sp) {
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00026788);
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00026A94);
+void func_00026A94(struct sppp *sp, u8 *h, s32 len) {
+    u8 *p;
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00026C04);
+    len -= 4;
+    p = h + 4;
+    for (; len > 1 && p[1]; len -= p[1], p += p[1]) {
+        switch (*p) {
+        case 3:
+            if (len >= 6 && p[1] == 6) {
+                sp->unk274 = (u32)p[2] << 24 | (u32)p[3] << 16 | p[4] << 8 | p[5];
+                sp->ipcp_flags |= 2;
+            }
+            break;
+        case 0x81:
+            if (len >= 6 && p[1] == 6) {
+                sp->unk178 = (u32)p[2] << 24 | (u32)p[3] << 16 | p[4] << 8 | p[5];
+                sp->ipcp_flags |= 4;
+            }
+            break;
+        case 0x83:
+            if (len >= 6 && p[1] == 6) {
+                sp->unk17C = (u32)p[2] << 24 | (u32)p[3] << 16 | p[4] << 8 | p[5];
+                sp->ipcp_flags |= 8;
+            }
+            break;
+        }
+    }
+}
+
+void func_00026C04(struct sppp *sp) {
+    u8 opt[6 + 6 + 6];
+    s32 i = 0;
+
+    if (sp->ipcp_opts & (1 << 3)) {
+        opt[i++] = 3;
+        opt[i++] = 6;
+        opt[i++] = (u32)sp->unk274 >> 24;
+        opt[i++] = (u32)sp->unk274 >> 16;
+        opt[i++] = (u32)sp->unk274 >> 8;
+        opt[i++] = sp->unk274;
+    }
+    if (sp->ipcp_opts & 0x20000000) {
+        opt[i++] = 0x81;
+        opt[i++] = 6;
+        opt[i++] = (u32)sp->unk178 >> 24;
+        opt[i++] = (u32)sp->unk178 >> 16;
+        opt[i++] = (u32)sp->unk178 >> 8;
+        opt[i++] = sp->unk178;
+        if (sp->ipcp_opts & 0x80000000) {
+            opt[i++] = 0x83;
+            opt[i++] = 6;
+            opt[i++] = (u32)sp->unk17C >> 24;
+            opt[i++] = (u32)sp->unk17C >> 16;
+            opt[i++] = (u32)sp->unk17C >> 8;
+            opt[i++] = sp->unk17C;
+        }
+    }
+
+    sp->confid[IDX_IPCP] = ++sp->pp_seq[IDX_IPCP];
+    func_00025638(sp, 0x8021, 1, sp->confid[IDX_IPCP], i, &opt);
+}
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00026D7C);
 

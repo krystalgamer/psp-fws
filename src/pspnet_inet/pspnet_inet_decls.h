@@ -599,6 +599,7 @@ struct sppp {
     void (*pp_tls)(struct sppp *sp);    /* 0x4A8 */
     void (*pp_tlf)(struct sppp *sp);    /* 0x4AC */
     void (*pp_con)(struct sppp *sp);    /* 0x4B0 */
+    void (*pp_chg)(struct sppp *sp, s32 new_state); /* 0x4B4 */
 };
 
 struct pppoe_info {
