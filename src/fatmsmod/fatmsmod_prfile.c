@@ -946,7 +946,24 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00011EDC);
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000AB38);
+void func_0000AB38(PfGeometry *g, PfVolume *vol) {
+    u32 m;
+
+    if (g->rootEntries == 0) {
+        vol->flags |= 0x1000;
+    } else if ((g->totalSectors - g->fatStart - g->fatSectors * g->numFats
+                - g->rootEntries / (g->bytesPerSector >> 5)) / g->sectorsPerCluster >= 0xFF6) {
+        vol->flags |= 0x8000;
+    } else {
+        g->unk18 = 1;
+    }
+    for (m = 0x80; m != 0; m >>= 1) {
+        if (g->unk18 == m)
+            break;
+    }
+    if (m == 0)
+        g->unk18 = 1;
+}
 #endif
 
 #if FW_VERSION < 201
