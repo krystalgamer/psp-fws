@@ -138,8 +138,7 @@ INCLUDE_ASM("nonmatchings/libupdown", func_000004F8);
 INCLUDE_ASM("nonmatchings/libupdown", func_00000550);
 
 #if FW_VERSION <= 152
-M2C_UNK func_00000564(v)
-    s32 v;
+M2C_UNK func_00000564(s32 v)
 {
     D_00003094 = v;
     return 0;
@@ -381,8 +380,8 @@ void sceUpdateDownloadSetUrl(void) {
     func_00000D70();
 }
 
-s32 sceUpdateDownloadSetVersion(void) {
-    func_00000564();
+s32 sceUpdateDownloadSetVersion(s32 version) {
+    func_00000564(version);
     return 0;
 }
 
