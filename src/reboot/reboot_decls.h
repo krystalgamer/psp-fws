@@ -443,6 +443,9 @@ extern SceNandInfo D_00018BCC;
 extern u32 D_00018BD0;
 extern u32 D_00018BD4;
 extern u8 D_00019690[];
+#if FW_VERSION == 100
+extern s32 D_0001B600;
+#endif
 extern LFlashDev D_0001D890;
 extern u8 D_0001DA68[];
 extern u8 D_00029BE8[];
@@ -452,6 +455,12 @@ extern M2C_UNK D_0002DBF4;
 extern u8 D_000309F4[];
 extern u8 D_00030AD4[];
 
+#if FW_VERSION == 100
+M2C_UNK D_00013B50();
+#endif
+#if FW_VERSION == 100
+M2C_UNK D_00013B68();
+#endif
 s32 Kprintf(const char *fmt, ...);
 s32 UFatChdir(s32 arg0, s32 arg1);
 s32 UFatRename(s32 arg0, s32 arg1, s32 arg2);
@@ -523,6 +532,9 @@ void func_00005290(u32 *p, s32 n);
 #if FW_VERSION == 151
 s32 func_00005E10(s32 arg0);
 #endif
+#if FW_VERSION == 100
+s32 func_00005F60(void);
+#endif
 s32 func_00007140(void);
 s32 func_000071F0(void);
 s32 func_000071F8(void);
@@ -557,6 +569,9 @@ M2C_UNK func_0000AFCC(s32, M2C_UNK);
 M2C_UNK func_0000B148(s32, M2C_UNK, M2C_UNK);
 s32 func_0000BFFC(UFatUnit *unit);
 s32 func_0000C0B4(UFatUnit *unit, s32 cluster);
+#if FW_VERSION == 100
+s32 func_0000CBB0(s32 arg0);
+#endif
 s32 func_0000D34C(UFatUnit *unit);
 s32 func_0000D3DC(UFatUnit *unit);
 s32 func_0000D694(struct Unk_func_0000D694_0 *arg0);
@@ -578,6 +593,9 @@ s64 func_0000FAE0(void *iob, SceOff off, s32 whence);
 M2C_UNK func_0000FC60();
 const char *func_0000FC60_v100(const char *s, s32 *out);
 void func_00010328(s32 arg0);
+#if FW_VERSION == 100
+s32 func_0001048C(void);
+#endif
 s32 func_00010960(void);
 s32 func_00010E08(void);
 s32 func_00010E14(void);
@@ -594,6 +612,9 @@ s32 func_000115B8(u32 ppn, void *user, void *spare, u32 len, s32 mode);
 s32 func_000119F0(void);
 s32 func_00011A80(s32 a0);
 s32 func_00011AB0(void);
+#if FW_VERSION == 100
+void func_00011C5C(void);
+#endif
 s32 func_00012BE0(void);
 s32 func_00012BEC(void);
 s32 func_00012BF8(void);

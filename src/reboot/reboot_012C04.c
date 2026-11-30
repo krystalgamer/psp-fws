@@ -31,7 +31,9 @@ INCLUDE_ASM("nonmatchings/reboot_012C04", func_00012EC8);
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/reboot_012C04", func_000130A8);
 #else
-INCLUDE_ASM("nonmatchings/reboot_012C04", func_00011C5C);
+void func_00011C5C(void) {
+    func_000135C4(1U, 1);
+}
 #endif
 
 s32 func_0001318C(void) {
