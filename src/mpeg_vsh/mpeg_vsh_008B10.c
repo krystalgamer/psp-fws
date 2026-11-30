@@ -124,7 +124,30 @@ void func_0000678C(void *s, s32 n) {
     }
 }
 
+#if FW_VERSION <= 152
+char *func_000067B4(char *dest, const char *src)
+{
+	char *s1 = dest;
+	const char *s2 = src;
+	char *w;
+
+	if (dest == NULL || src == NULL)
+		return NULL;
+
+	if (dest + strlen(dest) != src + strlen(src)) {
+		while (*s1++)
+			;
+		s1--;
+		while ((*s1++ = *s2++) != 0)
+			;
+		w = dest;
+		return w;
+	}
+	return NULL;
+}
+#else
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_000067B4);
+#endif
 
 char *func_00006854(const char *s, int c) {
     c = (char)c;
@@ -176,11 +199,50 @@ int func_00006A90(const char *s) {
     return len;
 }
 
+#if FW_VERSION <= 152
+char *func_00006AC4(char *dest, const char *src, int nn)
+{
+	char *s1 = dest;
+	const char *s2 = src;
+	int n = nn;
+	char *w = NULL;
+
+	if (dest == NULL || src == NULL)
+		return w;
+	while (*s1++)
+		;
+	s1--;
+	while ((*s1++ = *s2++) != 0) {
+		if (--n < 0) {
+			s1[-1] = '\0';
+			break;
+		}
+	}
+	return dest;
+}
+#else
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00006AC4);
+#endif
 
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00006B2C);
 
+#if FW_VERSION <= 152
+char *func_00006D04(const char *s1, const char *s2)
+{
+	char *s = (char *)s1;
+	char *k;
+
+	for (; *s != '\0'; s++) {
+		for (k = (char *)s2; *k != '\0'; k++) {
+			if (*k == *s)
+				return s;
+		}
+	}
+	return NULL;
+}
+#else
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00006D04);
+#endif
 
 char *func_00006D5C(const char *s, int c) {
     const char *p;
@@ -203,7 +265,53 @@ char *func_00006D5C(const char *s, int c) {
 
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00006DA4);
 
+#if FW_VERSION <= 152
+char *func_00006E74(char *s1, const char *s2, char **lasts)
+{
+	char *s;
+	char *d;
+	char *p, *t;
+	char *w;
+	int mark;
+	char c;
+
+	s = s1;
+	if (s == NULL) {
+		s = *lasts;
+		if (s == NULL)
+			return NULL;
+	}
+	while ((c = *s++) != '\0') {
+		mark = 0;
+		for (d = (char *)s2; *d != '\0'; d++) {
+			if (c == *d) {
+				mark = 1;
+				break;
+			}
+		}
+		if (!mark)
+			break;
+	}
+	if (c == '\0') {
+		*lasts = NULL;
+		return NULL;
+	}
+	t = s - 1;
+	while ((c = *s++) != '\0') {
+		for (d = (char *)s2; *d != '\0'; d++) {
+			if (c == *d) {
+				s[-1] = '\0';
+				*lasts = s;
+				return t;
+			}
+		}
+	}
+	*lasts = NULL;
+	return t;
+}
+#else
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00006E74);
+#endif
 
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00006F48);
 
