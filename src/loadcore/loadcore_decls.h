@@ -234,6 +234,7 @@ struct Unk_func_0000630C_0 {
 extern char D_000065E4[];
 extern char D_00006604[];
 extern char D_00006610[];
+extern char D_00006E0C[];
 extern u8 D_00007244[];
 extern SceSysCallEntryTable *D_00007268; /* g_pFreeSysEnt */
 extern void *D_00007270;

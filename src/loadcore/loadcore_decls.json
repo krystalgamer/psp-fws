@@ -165,6 +165,7 @@
   "D_000065E4": "extern char D_000065E4[];",
   "D_00006604": "extern char D_00006604[];",
   "D_00006610": "extern char D_00006610[];",
+  "D_00006E0C": "extern char D_00006E0C[];",
   "D_00007244": "extern u8 D_00007244[];",
   "D_00007268": "extern SceSysCallEntryTable *D_00007268; /* g_pFreeSysEnt */",
   "D_00007270": "extern void *D_00007270;",

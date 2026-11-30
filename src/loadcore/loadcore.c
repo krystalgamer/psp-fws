@@ -1485,7 +1485,28 @@ INCLUDE_RODATA("nonmatchings/loadcore", D_00006E0C);
 INCLUDE_ASM("nonmatchings/loadcore", func_00003B18);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION >= 152
+#if FW_VERSION == 100
+s32 sceKernelLoadExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
+    if (func_0000326C(buf) != 0)
+        buf += 0x40;
+    switch (execInfo->elfType) {
+    case 3:
+        func_00003B40(buf, execInfo);
+        return 0;
+    case 1:
+    case 2:
+        func_00003E60(buf, execInfo);
+        return 0;
+    case 0:
+    case -1:
+    default:
+        Kprintf(D_00006E0C, "sceKernelLoadExecutableObject");
+        return -1;
+    }
+}
+#endif
+
+#if FW_VERSION >= 152
 INCLUDE_ASM("nonmatchings/loadcore", sceKernelLoadExecutableObject);
 #endif
 
