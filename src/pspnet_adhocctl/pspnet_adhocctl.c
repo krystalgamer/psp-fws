@@ -1294,9 +1294,27 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000051D0);
 
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00003ED4);
+
+int func_000042E4(int value)
+{
+	struct wlan_conf conf;
+	int ret;
+	int old;
+
+	__builtin_memset(&conf, 0, sizeof(conf));
+	ret = sceNetConfig80211GetConf(D_00006284, &conf);
+	if (ret < 0)
+		return ret;
+	old = conf.unk11;
+	conf.unk11 = value;
+	ret = sceNetConfig80211SetConf(D_00006284, &conf);
+	if (ret < 0)
+		return ret;
+	return old;
+}
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000042E4);
 #endif
 
