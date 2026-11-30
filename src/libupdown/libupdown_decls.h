@@ -21,6 +21,7 @@ s32 *func_0000257C(void);
 void func_0000258C(void);
 u8 *func_00002600(u8 *arg0, u8 *arg1, s32 arg2);
 s32 func_00002660(s32, s32);
+int func_000028A0(const char *s);
 u8 *func_00002B44(u8 *arg0, u8 *arg1);
 s32 module_start(void);
 s32 module_stop(void);
