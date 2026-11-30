@@ -83,6 +83,18 @@ typedef struct {
 } SceSircs; /* partial */
 
 typedef struct {
+    s32 powerLocked;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    SceUID sema;
+    SceUID evf;
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+} SceSircsCtx;
+
+typedef struct {
     u32 unk0;
     u32 unk4;
     u32 unk8[4];
@@ -101,8 +113,9 @@ extern s32 D_00002050;
 extern SceIoDeviceFunction D_000020A4;
 extern s32 D_00002100;
 extern s32 D_00002140;
-extern s32 D_00002148;
+extern SceSircsCtx D_00002148;
 extern s32 D_00002160;
+extern char D_0000263C[];
 extern char D_000026A0[];
 extern SceIoDeviceTable D_000026A8;
 extern M2C_UNK D_000026E0;

@@ -85,16 +85,16 @@ INCLUDE_ASM("nonmatchings/sircs", func_00000BA4);
 
 #if FW_VERSION < 282
 void func_000004D8(void) {
-    if (D_00002148 == 0) {
+    if (D_00002148.powerLocked == 0) {
         sceKernelPowerLock(0);
-        D_00002148 = 1;
+        D_00002148.powerLocked = 1;
     }
 }
 
 void func_00000518(void) {
-    if (D_00002148 != 0) {
+    if (D_00002148.powerLocked != 0) {
         sceKernelPowerUnlock(0);
-        D_00002148 = 0;
+        D_00002148.powerLocked = 0;
     }
 }
 
