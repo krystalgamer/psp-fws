@@ -277,7 +277,50 @@ INCLUDE_ASM("nonmatchings/utility", sceUtilityDialogCtrlSetSamplingMode);
 INCLUDE_ASM("nonmatchings/utility", sceUtilityDialogCtrlGetSamplingMode);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION == 100
+s32 func_000001B8(const char *path, s32 mpid)
+{
+    s32 ret;
+    SceUID modid;
+    struct {
+        u32 size;
+        u32 mpidtext;
+        u32 mpiddata;
+        u32 flags;
+        u8 position;
+        u8 access;
+        u8 creserved[2];
+    } lopt;
+    struct {
+        u32 size;
+        u32 mpidstack;
+        u32 stacksize;
+        s32 priority;
+        u32 attribute;
+    } sopt;
+    s32 status;
+
+    lopt.size = 0x14;
+    lopt.mpidtext = mpid;
+    lopt.mpiddata = mpid;
+    lopt.position = 0;
+    lopt.access = 1;
+    modid = sceKernelLoadModule(path, 0, &lopt);
+    if (modid < 0)
+        return modid;
+    sopt.size = 0x14;
+    sopt.mpidstack = 5;
+    sopt.stacksize = 0x1000;
+    sopt.priority = ((struct { u8 pad[0x10]; s32 prio; } *)D_0000510C)->prio;
+    sopt.attribute = 0;
+    ret = sceKernelStartModule(modid, 0, NULL, &status, &sopt);
+    if (ret < 0)
+        return ret;
+    return modid;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/utility", func_000001B8);
 #endif
 
@@ -325,7 +368,25 @@ s32 func_000002AC(SceUID modid)
 INCLUDE_ASM("nonmatchings/utility", func_000002AC);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION == 100
+s32 func_00000364(SceSize args, void *argp)
+{
+    s32 mpid = 5;
+
+    D_00005114 = func_000001B8("flash0:/vsh/module/chnnlsv.prx", 1);
+    D_00005118 = func_000001B8("flash0:/vsh/module/heaparea2.prx", mpid);
+    D_00005124 = func_000001B8("flash0:/vsh/module/pafmini.prx", mpid);
+    D_0000511C = func_000001B8("flash0:/vsh/module/common_gui.prx", mpid);
+    D_00005120 = func_000001B8("flash0:/vsh/module/common_util.prx", mpid);
+    D_00005128 = func_000001B8("flash0:/vsh/module/dialogmain.prx", mpid);
+    sceKernelSignalSema(D_000050F4, 1);
+    sceKernelWaitSema(D_000050F8, 1, NULL);
+    sceKernelExitDeleteThread(0);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/utility", func_00000364);
 #endif
 
@@ -1303,7 +1364,21 @@ INCLUDE_ASM("nonmatchings/utility", func_00002B8C);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/utility", func_0000111C);
+s32 func_0000111C(s32 ev, s32 arg1, s32 arg2, s32 arg3)
+{
+    if (ev != 0x402)
+        goto end;
+    sceKernelWaitSema(D_000050F0, 1, NULL);
+    if (D_00005104 == 0) {
+        sceKernelSignalSema(D_000050F0, 1);
+        return 0;
+    }
+    D_00005108 = 1;
+    sceKernelSignalSema(D_000050F0, 1);
+    return -1;
+end:
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201
