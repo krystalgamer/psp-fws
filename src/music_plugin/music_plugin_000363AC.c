@@ -1169,7 +1169,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_00041F54);
 
 #if FW_VERSION == 100
 void func_0003C6A4(void *arg0) {
-    func_00048920();
+    _ZN14Class_0005FD70C2Ev();
     M2C_FIELD(arg0, s32 *, 0x80) = 1;
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0005F658;
     M2C_FIELD(arg0, s32 *, 0x84) = 0;
@@ -1182,7 +1182,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_0003C6A4);
 
 #if FW_VERSION == 100
 void func_0003C6E0(void *arg0) {
-    func_00048920();
+    _ZN14Class_0005FD70C2Ev();
     M2C_FIELD(arg0, s32 *, 0x80) = 1;
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0005F658;
     M2C_FIELD(arg0, s32 *, 0x84) = 0;
@@ -1606,31 +1606,20 @@ INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_0003F2D0);
 
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_0003F328);
 
-void func_00041A1C_h(void *arg0, s32 arg1) {
+Class_0005F860::Class_0005F860(s32 arg1) {
     s32 temp_v0;
 
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0005F860;
     temp_v0 = ((s32 *) operator new((unsigned int) (0x4184)));
     func_000402E0(temp_v0, arg1);
-    M2C_FIELD(arg0, s32 *, 4) = temp_v0;
-}
+    M2C_FIELD(this, s32 *, 4) = temp_v0;
 
-void func_0003F3E4(void *arg0, s32 arg1) {
-    s32 temp_v0;
-
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0005F860;
-    temp_v0 = ((s32 *) operator new((unsigned int) (0x4184)));
-    func_000402E0(temp_v0, arg1);
-    M2C_FIELD(arg0, s32 *, 4) = temp_v0;
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_0003F440);
 
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_0003F4A4);
 
-void func_0003F508(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0005F860;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+Class_0005F860::Class_0005F860() : unk4(0) {
 }
 #endif
 
@@ -1640,11 +1629,6 @@ Class_00060540::Class_00060540() {
 #endif
 
 #if FW_VERSION < 201
-void func_0003F51C(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0005F860;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-}
-
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", _ZN14Class_0005F860D2Ev);
 
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", _ZN14Class_0005F860D1Ev);
