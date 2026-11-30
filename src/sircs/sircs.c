@@ -285,7 +285,49 @@ s32 func_00000BA4(u8 *cmd, u32 *out) {
 INCLUDE_ASM("nonmatchings/sircs", func_00000C98);
 #endif
 
-INCLUDE_ASM("nonmatchings/sircs", func_00000EC8);
+s32 func_00000EC8(SceIoIob *iob, s32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen) {
+    s32 ret;
+
+    switch (cmd) {
+    case 0x05000004:
+    case 0x05000008:
+        ret = func_00001428();
+        break;
+    case 0x05000007:
+        ret = func_00001590();
+        break;
+    case 0x05000009:
+        ret = 0;
+        break;
+    case 0x05001003:
+        ret = func_000013F0();
+        break;
+    case 0x05001006:
+        ret = func_000014DC();
+        break;
+    case 0x05010001:
+        if (indata == NULL || inlen != 4)
+            return 0x80020324;
+        ret = func_000011E4(*(s32 *)indata);
+        break;
+    case 0x05020002:
+        if (outdata == NULL || outlen != 4)
+            ret = 0x80020324;
+        else
+            ret = func_00001390(outdata);
+        break;
+    case 0x05020005:
+        if (outdata == NULL || outlen != 4)
+            ret = 0x80020324;
+        else
+            ret = func_00001528(outdata);
+        break;
+    default:
+        ret = 0x80020325;
+        break;
+    }
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/sircs", func_00001050);
 
