@@ -72,6 +72,14 @@ namespace vsh {
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV16Class_000245B8_2 is data (vptr = label - 8 + 8) */
+class Class_000245B8_2 {
+public:
+    virtual ~Class_000245B8_2();
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_00024EC8 is data (vptr = label - 8 + 8) */
 class Class_00024EC8 {
 public:
@@ -92,6 +100,22 @@ public:
 class Class_00024EF0 : public Class_00024F30 {
 public:
     virtual ~Class_00024EF0();
+};
+#endif
+
+#ifdef __cplusplus
+/* dtor still asm/m2c (not trivial) */
+class Class_00024FE0_2 {
+public:
+    virtual ~Class_00024FE0_2();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_00024EC8_2 is data (vptr = label - 8 + 8) */
+class Class_00024EC8_2 : public Class_00024FE0_2 {
+public:
+    virtual ~Class_00024EC8_2();
 };
 #endif
 
@@ -205,6 +229,22 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV14Class_0002F1E8 is data (vptr = label - 8 + 8) */
+class Class_0002F1E8 : public Class_0002F050 {
+public:
+    virtual ~Class_0002F1E8();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00030C60 is data (vptr = label - 8 + 8) */
+class Class_00030C60 {
+public:
+    virtual ~Class_00030C60();
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_00031648 is data (vptr = label - 8 + 8) */
 class Class_00031648 {
 public:
@@ -234,6 +274,14 @@ public:
 class Class_000316C0_3 : public Class_00031648 {
 public:
     virtual ~Class_000316C0_3();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00032180 is data (vptr = label - 8 + 8) */
+class Class_00032180 {
+public:
+    virtual ~Class_00032180();
 };
 #endif
 
@@ -853,9 +901,12 @@ typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
 typedef struct Class_ Class_;
+typedef struct Class_000245B8_2 Class_000245B8_2;
 typedef struct Class_00024EC8 Class_00024EC8;
+typedef struct Class_00024EC8_2 Class_00024EC8_2;
 typedef struct Class_00024EF0 Class_00024EF0;
 typedef struct Class_00024F30 Class_00024F30;
+typedef struct Class_00024FE0_2 Class_00024FE0_2;
 typedef struct Class_00025008 Class_00025008;
 typedef struct Class_00025008_2 Class_00025008_2;
 typedef struct Class_00025020 Class_00025020;
@@ -868,10 +919,13 @@ typedef struct Class_0002F0E0 Class_0002F0E0;
 typedef struct Class_0002F120 Class_0002F120;
 typedef struct Class_0002F158 Class_0002F158;
 typedef struct Class_0002F178 Class_0002F178;
+typedef struct Class_0002F1E8 Class_0002F1E8;
+typedef struct Class_00030C60 Class_00030C60;
 typedef struct Class_00031648 Class_00031648;
 typedef struct Class_000316C0 Class_000316C0;
 typedef struct Class_000316C0_2 Class_000316C0_2;
 typedef struct Class_000316C0_3 Class_000316C0_3;
+typedef struct Class_00032180 Class_00032180;
 typedef struct FixedAlloc FixedAlloc;
 typedef struct Image Image;
 typedef struct PhAppear PhAppear;
@@ -881,13 +935,22 @@ typedef struct PhXmList PhXmList;
 struct Class_ {
     void *vptr;
 };
+struct Class_000245B8_2 {
+    void *vptr;
+};
 struct Class_00024EC8 {
+    void *vptr;
+};
+struct Class_00024EC8_2 {
     void *vptr;
 };
 struct Class_00024EF0 {
     void *vptr;
 };
 struct Class_00024F30 {
+    void *vptr;
+};
+struct Class_00024FE0_2 {
     void *vptr;
 };
 struct Class_00025008 {
@@ -939,6 +1002,12 @@ struct Class_0002F178 {
     s32 unk8;
     s32 unkC;
 };
+struct Class_0002F1E8 {
+    void *vptr;
+};
+struct Class_00030C60 {
+    void *vptr;
+};
 struct Class_00031648 {
     void *vptr;
     s32 unk4;
@@ -954,6 +1023,9 @@ struct Class_000316C0_2 {
 struct Class_000316C0_3 {
     void *vptr;
     s32 unk4;
+};
+struct Class_00032180 {
+    void *vptr;
 };
 struct FixedAlloc {
     void *vptr;
@@ -1121,6 +1193,8 @@ void _ZN14Class_0002F158D1Ev(struct Unk_func_00003E14_0 *arg0);
 void _ZN14Class_0002F158D2Ev(struct Unk_func_00003DCC_0 *arg0);
 void _ZN14Class_0002F178D0Ev(s32 **arg0);
 void _ZN14Class_0002F178D1Ev(s32 **arg0);
+void _ZN14Class_0002F1E8D0Ev(M2C_UNK **arg0);
+void _ZN14Class_0002F1E8D1Ev(M2C_UNK **arg0);
 void _ZN14Class_00031648D0Ev(struct Unk_func_0002B5CC_0 *arg0);
 void _ZN14Class_00031648D1Ev(struct Unk_func_0002B584_0 *arg0);
 void _ZN14Class_00031648D2Ev(struct Unk_func_0002B53C_0 *arg0);
@@ -1137,7 +1211,6 @@ void _ZN16Class_000316C0_2D0Ev(M2C_UNK **arg0);
 void _ZN16Class_000316C0_2D1Ev(M2C_UNK **arg0);
 void _ZN16Class_000316C0_3D0Ev(M2C_UNK **arg0);
 void _ZN16Class_000316C0_3D1Ev(M2C_UNK **arg0);
-void _ZN3paf4View12PageActivateEPKc(s32, M2C_UNK *);
 s32 _ZN3paf5Image4OpenEPKcPvNS_11ImageFormatEjj(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 M2C_UNK _ZN3paf8PhWidget13UpdateCamerasEv(void);
 M2C_UNK _ZN3paf8PhWidget8HideFadeEfbi(f32, s32, M2C_UNK, M2C_UNK);
@@ -1146,11 +1219,7 @@ M2C_UNK _ZN3paf8PhXmList8ScrollUpEfPNS_7PhEventE(f32, s32, M2C_UNK);
 M2C_UNK _ZN3vsh10OptionMenu8SetAlphaEf(f32);
 void _ZN6Class_D0Ev(M2C_UNK **arg0);
 void _ZN6Class_D1Ev(M2C_UNK **arg0);
-#if FW_VERSION == 100
-M2C_UNK _ZdaPv(s32);
-#endif
 s32 _ZdlPv(s32);
-s32 _Znwj(M2C_UNK);
 M2C_UNK func_00000000(...);
 void func_0000015C(s32 arg0);
 void func_000004EC(s32 arg0);

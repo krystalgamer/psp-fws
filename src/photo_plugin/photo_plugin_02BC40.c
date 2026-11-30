@@ -118,7 +118,7 @@ void func_00017660(void *arg0) {
     if (temp_v0 == 0) {
 
     } else {
-        _ZdaPv(temp_v0);
+        operator delete[]((void *) (temp_v0));
     }
 }
 #endif
@@ -177,7 +177,7 @@ void func_0002CA60(void *arg0) {
     if (temp_v0 == 0) {
 
     } else {
-        _ZdaPv(temp_v0);
+        operator delete[]((void *) (temp_v0));
     }
 }
 #endif
@@ -361,15 +361,31 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00017DC4);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A2C8);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN16Class_00024FE0_2D2Ev);
+#endif
+
+#if FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A358);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN16Class_00024FE0_2D1Ev);
+#endif
+
+#if FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A398);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN16Class_00024FE0_2D0Ev);
+#endif
+
+#if FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A3D8);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A358);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A398);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A3D8);
-
 s32 func_0001A420(void *arg0) {
     return M2C_FIELD(arg0, s32 *, (0x24 + LAYOUT_150_M4)) == 2;
 }
@@ -943,17 +959,29 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001D800);
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001D984);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001DA68);
-#endif
 
-#if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001DB4C);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001DBA8);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001DC04);
+INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN16Class_00024EC8_2D2Ev);
 #endif
 
 #if FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001DB4C);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN16Class_00024EC8_2D1Ev);
+#endif
+
+#if FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001DBA8);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN16Class_00024EC8_2D0Ev);
+#endif
+
+#if FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001DC04);
+
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001BA0C);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001BA7C);
@@ -1279,6 +1307,10 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_02BC40", D_00024EBC);
 
 #if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/photo_plugin_02BC40", D_00024EC8);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+__asm__(".globl _ZTV16Class_00024EC8_2\n_ZTV16Class_00024EC8_2 = D_00024EC8 - 8\n");
 #endif
 
 #if FW_VERSION < 150
