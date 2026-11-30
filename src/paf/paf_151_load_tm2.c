@@ -1,5 +1,5 @@
 /* compiler[151]: 1.6.1 */
-/* cflags[151]: -O2 */
+/* cflags[151]: -O2 -fno-merge-constants */
 /* SDK load_tm2.o (cc1 1.6.1), after psp-compiler-ground decomp_src/umdt/graphics_model/load_tm2.c */
 #include "common.h"
 
@@ -108,7 +108,85 @@ _Bool func_0015D428( SceGimPicture *picture, const void *buf, int size, int inde
  return 1 ;
 }
 
-INCLUDE_ASM("nonmatchings/paf_151_load_tm2", func_00104564);
+void func_00104564( void *dst, const void *src, int width, int height, int type )
+{
+ unsigned char *dp = (unsigned char *)dst ;
+ const unsigned char *sp = (unsigned char *)src ;
+
+ switch ( type ) {
+     case TM2_RGBA_5551 : {
+  int pitch = ( width * 2 + 15 ) & ~15 ;
+  { int i ; for ( i = 0 ; i < height ; i ++ ) {
+   unsigned char *dp2 = (unsigned char *)dp ;
+   { int j ; for ( j = 0 ; j < width ; j ++ ) {
+    dp2[ 0 ] = sp[ 0 ] ;
+    dp2[ 1 ] = sp[ 1 ] ;
+    dp2 += 2 ;
+    sp += 2 ;
+   } }
+   dp += pitch ;
+  } }
+  break ;
+     }
+     case TM2_RGBA_8880 : {
+  int pitch = ( width * 4 + 15 ) & ~15 ;
+  { int i ; for ( i = 0 ; i < height ; i ++ ) {
+   unsigned char *dp2 = (unsigned char *)dp ;
+   { int j ; for ( j = 0 ; j < width ; j ++ ) {
+    dp2[ 0 ] = sp[ 0 ] ;
+    dp2[ 1 ] = sp[ 1 ] ;
+    dp2[ 2 ] = sp[ 2 ] ;
+    dp2[ 3 ] = 0xff ;
+    dp2 += 4 ;
+    sp += 3 ;
+   } }
+   dp += pitch ;
+  } }
+  break ;
+     }
+     case TM2_RGBA_8888 : {
+  int pitch = ( width * 4 + 15 ) & ~15 ;
+  { int i ; for ( i = 0 ; i < height ; i ++ ) {
+   unsigned char *dp2 = (unsigned char *)dp ;
+   { int j ; for ( j = 0 ; j < width ; j ++ ) {
+    int a = sp[ 3 ] * 255 / 128 ;
+    if ( a > 255 ) a = 255 ;
+    dp2[ 0 ] = sp[ 0 ] ;
+    dp2[ 1 ] = sp[ 1 ] ;
+    dp2[ 2 ] = sp[ 2 ] ;
+    dp2[ 3 ] = a ;
+    dp2 += 4 ;
+    sp += 4 ;
+   } }
+   dp += pitch ;
+  } }
+  break ;
+     }
+     case TM2_INDEX_4 : {
+  width = ( width + 1 ) / 2 ;
+  int pitch = ( width + 15 ) & ~15 ;
+  { int i ; for ( i = 0 ; i < height ; i ++ ) {
+   unsigned char *dp2 = (unsigned char *)dp ;
+   { int j ; for ( j = 0 ; j < width ; j ++ ) {
+    *( dp2 ++ ) = *( sp ++ ) ;
+   } }
+   dp += pitch ;
+  } }
+  break ;
+     }
+     case TM2_INDEX_8 : {
+  int pitch = ( width + 15 ) & ~15 ;
+  { int i ; for ( i = 0 ; i < height ; i ++ ) {
+   unsigned char *dp2 = (unsigned char *)dp ;
+   { int j ; for ( j = 0 ; j < width ; j ++ ) {
+    *( dp2 ++ ) = *( sp ++ ) ;
+   } }
+   dp += pitch ;
+  } }
+  break ;
+     }
+ }
+}
 
 void func_0015D88C( void *clut, int format, int width )
 {

@@ -580,7 +580,13 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_000010E8);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin", func_000011A0);
+void func_000011A0(s32 arg0, void *arg1) {
+    if ((((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) || (D_00031B40 == NULL)) {
+
+    } else {
+        func_0001D298((s32) D_00031B40);
+    }
+}
 #endif
 
 #if FW_VERSION == 100
@@ -600,7 +606,13 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00001244);
 #endif
 
 #if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/photo_plugin", func_000013C8);
+void func_000013C8(s32 arg0, void *arg1) {
+    if ((((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) || (D_00031B40 == NULL)) {
+
+    } else {
+        func_0001D298((s32) D_00031B40);
+    }
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_0000140C);

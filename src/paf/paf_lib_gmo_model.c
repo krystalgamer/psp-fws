@@ -1,5 +1,5 @@
 /* compiler[152,201,250,260]: 1.6.1 */
-/* cflags[152,201,250,260]: -O2 */
+/* cflags[152,201,250,260]: -O2 -fno-merge-constants */
 /* SDK gmo_model.o (cc1 1.6.1), after psp-compiler-ground decomp_src/umdt/graphics_model/gmo_model.c */
 #include "common.h"
 
@@ -44,7 +44,21 @@ void func_00152108( SceGmoModel *model )
 
 INCLUDE_ASM("nonmatchings/paf_lib_gmo_model", func_0015215C);
 
-INCLUDE_ASM("nonmatchings/paf_lib_gmo_model", func_00152608);
+_Bool func_00152608( SceGmoModel *model, const void *buf, int size, int index )
+{
+ if ( model == 0 ) return 0 ;
+ if ( buf == 0 ) return 0 ;
+
+ if ( !func_00159390( buf, size ) ) return 0 ;
+
+ SceGmoChunk *chunk = func_0015941C( buf, size, index ) ;
+ if ( chunk == 0 ) {
+  ;
+  return 0 ;
+ }
+ ;
+ return func_001526A8( model, chunk ) ;
+}
 
 INCLUDE_ASM("nonmatchings/paf_lib_gmo_model", func_001526A8);
 

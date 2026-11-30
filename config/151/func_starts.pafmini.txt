@@ -29,3 +29,5 @@ func_000DBA10 = 0x000DBA10; // type:func
 func_000DBB04 = 0x000DBB04; // type:func
 func_000E2050 = 0x000E2050; // type:func
 sceGumUpdateMatrix = 0x000E3114; // type:func
+func_000E4630 = 0x000E4630; // type:func
+func_000E48E4 = 0x000E48E4; // type:func

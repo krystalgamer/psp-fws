@@ -68,10 +68,6 @@ int sceKernelDeleteThread(int thid);
 int sceKernelExitThread(int status);
 static int func_0011F664(unsigned int args, void *argp);
 
-
-
-
-
 static __inline__ void wclr(void *dst, int n)
 {
 	char *p = dst;
@@ -138,11 +134,6 @@ typedef int (*SceWaveCallback)(int ch, void *buf, int size, int arg);
 
 extern const signed char D_0007FB28[2][5];
 
-
-
-
-
-
 int func_00165520(void)
 {
 	if (D_00173514 != 0)
@@ -178,7 +169,43 @@ int func_00165520(void)
 
 INCLUDE_ASM("nonmatchings/paf_150_libwave", func_0011E914);
 
-INCLUDE_ASM("nonmatchings/paf_150_libwave", func_0010C2B4);
+INCLUDE_ASM("nonmatchings/paf_150_libwave", func_0010C214);
+
+int func_0010C2B4(unsigned int ch, int *left, int *right)
+{
+	if (ch >= 8)
+		return 0x80440005;
+	if (left == NULL)
+		return 0x8044000A;
+	if (right == NULL)
+		return 0x8044000A;
+	if (D_001E09E8[ch].vol_l <= 0)
+		*left = 0;
+	else if (D_001E09E8[ch].vol_l >= 128)
+		*left = (D_001E09E8[ch].vol_l - 1) / 32;
+	else
+		*left = D_001E09E8[ch].vol_l / 32;
+	if (D_001E09E8[ch].vol_r <= 0)
+		*right = 0;
+	else if (D_001E09E8[ch].vol_r >= 128)
+		*right = (D_001E09E8[ch].vol_r - 1) / 32;
+	else
+		*right = D_001E09E8[ch].vol_r / 32;
+	return 0;
+}
+
+int func_0010C3A4(unsigned int ch, unsigned int left, unsigned int right)
+{
+	if (ch >= 8)
+		return 0x80440005;
+	if (left > 0x1000)
+		return 0x8044000A;
+	if (right > 0x1000)
+		return 0x8044000A;
+	D_001E09E8[ch].vol_l = left;
+	D_001E09E8[ch].vol_r = right;
+	return 0;
+}
 
 int func_0010C400(unsigned int ch, int *left, int *right)
 {
@@ -600,5 +627,4 @@ static void func_0011FCD8(int ch, void *dst)
 		}
 	}
 }
-
 #endif

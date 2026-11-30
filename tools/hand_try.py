@@ -520,6 +520,8 @@ def main():
               f"the build); add one to the decls if the original was compiled with it")
     # drop the decls' own prototype/vars that the hand decls redefine
     hdr = mod.header()
+    if "/* lang: c++ */" not in Path(mod.file_of(name)).read_text():
+        hdr = hdr.replace("/* lang: c++ */\n", "")  # a C file of a module with C++ units compiles as C
     # only file-scope lines count (struct members and statements inside bodies don't)
     top = "\n".join(top_level_lines(extra))
     protos = re.findall(r"\b(\w+)\([^;{}]*\);\s*$", top, re.M)

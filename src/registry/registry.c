@@ -2076,9 +2076,21 @@ INCLUDE_ASM("nonmatchings/registry", regRemoveFile);
 INCLUDE_ASM("nonmatchings/registry", regWriteFile);
 
 INCLUDE_ASM("nonmatchings/registry", regReadFile);
+#endif
 
-INCLUDE_ASM("nonmatchings/registry", regSeekFile);
+#if FW_VERSION == 102
+s32 regSeekFile(s32 fd, s32 offset, s32 whence) {
+    return ((s32)sceIoLseek(fd, offset, func_00006350(whence)) < 0) ? -9 : 0;
+}
+#endif
 
+#if FW_VERSION == 103
+s32 regSeekFile(s32 fd, s32 offset, s32 whence) {
+    return ((s32)func_000064C0(fd, offset, func_00006350(whence)) < 0) ? -9 : 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/registry", regStatFile);
 
 INCLUDE_ASM("nonmatchings/registry", func_00006350);
@@ -2087,13 +2099,85 @@ INCLUDE_RODATA("nonmatchings/registry", D_00006888);
 
 INCLUDE_RODATA("nonmatchings/registry", D_00006890);
 
-INCLUDE_ASM("nonmatchings/registry", func_00006358);
+s32 func_00006358(s32 arg0, s32 size) {
+    s32 ret;
 
-INCLUDE_ASM("nonmatchings/registry", func_000063C4);
+    g_vplId = -1;
+    g_vplMaxUsed = -1;
+    g_vplId = sceKernelCreateVpl("reg", 1, 0, size, NULL);
+    ret = g_vplId;
+    if (g_vplId >= 0) {
+        g_vplMaxUsed = 0;
+        ret = 0;
+    }
+    return ret;
+}
+#endif
 
-INCLUDE_ASM("nonmatchings/registry", regAlloc);
+#if FW_VERSION == 102
+void func_000063C4(void) {
+    if (g_vplId >= 0) {
+        sceKernelDeleteVpl(g_vplId);
+        g_vplId = -1;
+    }
+}
+#endif
 
-INCLUDE_ASM("nonmatchings/registry", regFree);
+#if FW_VERSION == 103
+void func_000063C4(void) {
+    if (g_vplId >= 0) {
+        func_00006530(g_vplId);
+        g_vplId = -1;
+    }
+}
+#endif
+
+#if FW_VERSION == 102
+void *regAlloc(s32 size) {
+    void *ptr = NULL;
+    SceRegVplInfo info;
+    s32 used;
+
+    if (sceKernelTryAllocateVpl(g_vplId, size, &ptr) < 0)
+        return NULL;
+    info.size = sizeof(info);
+    if (sceKernelReferVplStatus(g_vplId, &info) == 0) {
+        used = info.poolSize - info.freeSize;
+        if (g_vplMaxUsed < used)
+            g_vplMaxUsed = used;
+    }
+    return ptr;
+}
+#endif
+
+#if FW_VERSION == 103
+void *regAlloc(s32 size) {
+    void *ptr = NULL;
+    SceRegVplInfo info;
+    s32 used;
+
+    if (func_00006538(g_vplId, size, &ptr) < 0)
+        return NULL;
+    info.size = sizeof(info);
+    if (func_00006548(g_vplId, &info) == 0) {
+        used = info.poolSize - info.freeSize;
+        if (g_vplMaxUsed < used)
+            g_vplMaxUsed = used;
+    }
+    return ptr;
+}
+#endif
+
+#if FW_VERSION == 102
+void regFree(void *ptr) {
+    sceKernelFreeVpl(g_vplId, ptr);
+}
+#endif
+
+#if FW_VERSION == 103
+void regFree(void *ptr) {
+    func_00006540(g_vplId, ptr);
+}
 #endif
 
 #if FW_VERSION >= 282

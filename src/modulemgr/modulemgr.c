@@ -2541,7 +2541,41 @@ bad:
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/modulemgr", func_000034B8);
+SceUID func_000034B8(SceSize bufSize, void *buf, s32 flags, SceKernelLMOption *option) {
+    SceModuleMgrParam modParams;
+    s32 oldK1;
+    s32 ret;
+
+    memset(&modParams, 0, sizeof(modParams));
+    oldK1 = shiftK1Noreorder();
+    if (option != NULL && k1IsUserMode() && (s32)((u32)option | ((u32)option + sizeof(*option))) < 0) {
+        goto bad;
+    }
+    if (k1IsUserMode() && (s32)((u32)buf | bufSize | ((u32)buf + bufSize)) < 0) {
+        goto bad;
+    }
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    if (k1IsUserMode() && func_0000480C() != 2) {
+        func_00004694("modulemgr.c:%s:This API for USBWLAN only\n", "sceKernelLoadModuleBufferUsbWlan");
+        setK1(oldK1);
+        return 0x80020149;
+    }
+    modParams.apiType = 0x30;
+    modParams.modeStart = CMD_RELOCATE_MODULE;
+    modParams.modeFinish = CMD_RELOCATE_MODULE;
+    modParams.fileBase = buf;
+    modParams.fd = (SceUID)buf;
+    ret = func_000026F8(&modParams, option);
+    setK1(oldK1);
+    return ret;
+bad:
+    func_00004694(D_00005B90, "sceKernelLoadModuleBufferUsbWlan");
+    setK1(oldK1);
+    return 0x800200D3;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -3126,7 +3160,44 @@ s32 func_00003D58(s32 unk, SceSize argSize, void *argp) {
 INCLUDE_ASM("nonmatchings/modulemgr", func_00003D58);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 102
+s32 func_00003E58(SceSize argSize, void *argp, s32 *pStatus, SceKernelSMOption *option) {
+    SceModuleMgrParam modParams;
+    u32 ra = (u32)getRa();
+    s32 oldK1;
+    s32 ret;
+
+    memset(&modParams, 0, sizeof(modParams));
+    oldK1 = shiftK1Noreorder();
+    if (argp != NULL && k1IsUserMode() && (s32)((u32)argp | argSize | ((u32)argp + argSize)) < 0) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (pStatus != NULL && k1IsUserMode() && (s32)((u32)pStatus | ((u32)pStatus + sizeof(*pStatus))) < 0) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (option != NULL && k1IsUserMode() && (s32)((u32)option | ((u32)option + sizeof(option))) < 0) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    if (k1IsUserMode()) {
+        ra = func_00004754();
+    }
+    ret = func_00003C5C(ra, argSize, argp, pStatus, option);
+    if (ret < 0) {
+        func_000045D4("modulemgr.c:%s:SelfStopUnloadModule failed: 0x%08x\n", "sceKernelStopUnloadSelfModule", ret);
+    }
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/modulemgr", func_00003E58);
 #endif
 

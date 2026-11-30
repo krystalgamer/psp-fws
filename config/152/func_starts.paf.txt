@@ -74,3 +74,5 @@ func_0010B8A8 = 0x0010B8A8; // type:func
 func_0010C0CC = 0x0010C0CC; // type:func
 func_0010C5AC = 0x0010C5AC; // type:func
 sceGmoModelSetPictureManager = 0x000F960C; // type:func
+func_0010CD4C = 0x0010CD4C; // type:func
+func_0010CBBC = 0x0010CBBC; // type:func

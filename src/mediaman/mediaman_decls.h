@@ -87,6 +87,7 @@ s32 func_00001980(void);
 #if FW_VERSION == 103
 void func_0000198C(s32 arg0);
 #endif
+M2C_UNK func_000019AC();
 #if FW_VERSION == 103
 void func_00001B2C(s32 arg0);
 #endif

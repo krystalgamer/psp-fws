@@ -82,6 +82,8 @@ INCLUDE_ASM("nonmatchings/pafmini_0C5C84", sceWaveSetVolume);
 
 INCLUDE_ASM("nonmatchings/pafmini_0C5C84", func_000E62B4);
 
+INCLUDE_ASM("nonmatchings/pafmini_0C5C84", func_000C9558);
+
 INCLUDE_ASM("nonmatchings/pafmini_0C5C84", func_000E6400);
 
 INCLUDE_ASM("nonmatchings/pafmini_0C5C84", func_000E6460);

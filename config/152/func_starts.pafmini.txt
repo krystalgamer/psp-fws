@@ -40,3 +40,5 @@ func_000E4CA0 = 0x000E4CA0; // type:func
 func_000E4FD0 = 0x000E4FD0; // type:func
 func_000E57F4 = 0x000E57F4; // type:func
 func_000E5CD4 = 0x000E5CD4; // type:func
+func_000E63CC = 0x000E63CC; // type:func
+func_000E6680 = 0x000E6680; // type:func

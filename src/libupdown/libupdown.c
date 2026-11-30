@@ -12,7 +12,38 @@
 
 INCLUDE_ASM("nonmatchings/libupdown", func_00000000);
 
+#if FW_VERSION < 271
+void func_0000016C(void *arg0) {
+    s32 temp_v1;
+    s32 temp_v1_2;
+    void *temp_a0;
+    void *temp_s0;
+    void *var_s1;
+
+    var_s1 = arg0;
+    if (arg0 != NULL) {
+        do {
+            temp_v1 = M2C_FIELD(var_s1, s32 *, 0);
+            if (temp_v1 != 0) {
+                func_000021D0(temp_v1);
+                M2C_FIELD(var_s1, s32 *, 0) = 0;
+            }
+            temp_v1_2 = M2C_FIELD(var_s1, s32 *, 4);
+            if (temp_v1_2 != 0) {
+                func_000021D0(temp_v1_2);
+                M2C_FIELD(var_s1, s32 *, 4) = 0;
+            }
+            temp_s0 = M2C_FIELD(var_s1, void **, 8);
+            M2C_FIELD(var_s1, void **, 8) = NULL;
+            temp_a0 = var_s1;
+            var_s1 = temp_s0;
+            func_000021D0((s32) temp_a0);
+        } while (temp_s0 != NULL);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/libupdown", func_0000016C);
+#endif
 
 INCLUDE_ASM("nonmatchings/libupdown", func_000001EC);
 

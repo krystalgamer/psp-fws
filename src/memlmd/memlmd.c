@@ -131,7 +131,6 @@ INCLUDE_ASM("nonmatchings/memlmd", func_00001270);
 
 INCLUDE_ASM("nonmatchings/memlmd", func_0000133C);
 
-#if FW_VERSION < 152
 s32 func_000013C8(s32 ev_id) {
     switch (ev_id) {
     case 0x4000:
@@ -141,11 +140,8 @@ s32 func_000013C8(s32 ev_id) {
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/memlmd", func_000013C8);
-#endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 func_00001414(void) {
     sceKernelUnregisterSysEventHandler(&D_00002B44);
     sceKernelReleaseIntrHandler(0x18);

@@ -243,11 +243,17 @@ void func_00000028(void) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshbridge", func_00000028);
+s32 func_00000028(const char *file, void *param) {
+    return func_00000B6C(file, param);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", func_0000004C);
+s32 func_0000004C(const char *file, void *param) {
+    return func_00000B64(file, param);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", func_00000068);
+s32 func_00000068(const char *file, void *param) {
+    return func_00000B74(file, param);
+}
 #endif
 
 #if FW_VERSION >= 282
@@ -474,7 +480,13 @@ s32 vshChkregCheckRegion(u32 umdRegion, u32 psp) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/vshbridge", vshChkregGetPsCode);
+s32 vshChkregGetPsCode(s32 a0) {
+    u32 oldK1 = shiftK1Noreorder();
+    s32 ret = sceChkregGetPsCode(a0);
+
+    setK1(oldK1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 152
@@ -494,7 +506,13 @@ s32 vshPowerSetWakeupCondition(s32 a0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/vshbridge", vshPowerSetWakeupCondition);
+s32 vshPowerSetWakeupCondition(s32 a0) {
+    u32 oldK1 = shiftK1Noreorder();
+    s32 ret = scePowerSetWakeupCondition(a0);
+
+    setK1(oldK1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 330
@@ -700,7 +718,13 @@ s32 vshMePowerControlAvcPower(s32 a0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/vshbridge", vshMePowerControlAvcPower);
+s32 vshMePowerControlAvcPower(s32 a0) {
+    u32 oldK1 = shiftK1Noreorder();
+    s32 ret = sceMePowerControlAvcPower(a0);
+
+    setK1(oldK1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 330
@@ -776,7 +800,13 @@ s32 vshDisplaySetHoldMode(s32 a0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/vshbridge", vshDisplaySetHoldMode);
+s32 vshDisplaySetHoldMode(s32 a0) {
+    u32 oldK1 = shiftK1Noreorder();
+    s32 ret = sceDisplaySetHoldMode(a0);
+
+    setK1(oldK1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 271 && FW_VERSION < 330
@@ -3033,15 +3063,7 @@ s32 vshKernelLoadExec(const char *file, void *param) {
     setK1(oldK1);
     return ret;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 152
-s32 vshKernelLoadExec(const char *file, void *param) {
-    return sceKernelLoadExec(file, param);
-}
-#endif
-
-#if FW_VERSION < 103
 s32 vshKernelLoadExecFromHost(const char *file, void *param) {
     u32 oldK1 = shiftK1Noreorder();
     s32 ret = sceKernelLoadExecFromHost(file, param);
@@ -3049,15 +3071,7 @@ s32 vshKernelLoadExecFromHost(const char *file, void *param) {
     setK1(oldK1);
     return ret;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 152
-s32 vshKernelLoadExecFromHost(const char *file, void *param) {
-    return sceKernelLoadExecFromHost(file, param);
-}
-#endif
-
-#if FW_VERSION < 103
 s32 func_0000095C(void) {
     u32 oldK1 = shiftK1Noreorder();
     s32 ret = sceKernelExitGame();
@@ -3071,11 +3085,19 @@ s32 func_0000095C(void) {
 INCLUDE_ASM("nonmatchings/vshbridge", func_0000095C);
 
 INCLUDE_ASM("nonmatchings/vshbridge", vshKernelLoadExecBufferPlain);
+#endif
 
-INCLUDE_ASM("nonmatchings/vshbridge", vshKernelLoadExec);
+#if FW_VERSION >= 103 && FW_VERSION < 152
+s32 vshKernelLoadExec(const char *file, void *param) {
+    return sceKernelLoadExec(file, param);
+}
 
-INCLUDE_ASM("nonmatchings/vshbridge", vshKernelLoadExecFromHost);
+s32 vshKernelLoadExecFromHost(const char *file, void *param) {
+    return sceKernelLoadExecFromHost(file, param);
+}
+#endif
 
+#if FW_VERSION == 103
 s32 func_00000938(void) {
     return sceKernelExitGame();
 }
@@ -3118,7 +3140,9 @@ s32 vshKernelLoadExecVSHDiscUpdater(const char *file, void *param) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshbridge", vshKernelLoadExecVSHDiscUpdater);
+s32 vshKernelLoadExecVSHDiscUpdater(const char *file, void *param) {
+    return sceKernelLoadExecVSHDiscUpdater(file, param);
+}
 #endif
 
 #if FW_VERSION < 103
@@ -3168,7 +3192,9 @@ s32 vshKernelLoadExecBufferVSHUsbWlan(s32 size, void *buf, void *param) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshbridge", vshKernelLoadExecBufferVSHUsbWlan);
+s32 vshKernelLoadExecBufferVSHUsbWlan(s32 size, void *buf, void *param) {
+    return sceKernelLoadExecBufferVSHUsbWlan(size, buf, param);
+}
 #endif
 
 #if FW_VERSION < 103
@@ -3191,12 +3217,6 @@ s32 vshKernelLoadExecVSHMs1(const char *file, void *param) {
 }
 #endif
 
-#if FW_VERSION == 103
-s32 vshKernelLoadExecVSHMs1(const char *file, void *param) {
-    return sceKernelLoadExecVSHMs1(file, param);
-}
-#endif
-
 #if FW_VERSION < 103
 s32 vshKernelLoadExecVSHMs2(const char *file, void *param) {
     u32 oldK1 = shiftK1Noreorder();
@@ -3213,12 +3233,6 @@ s32 vshKernelLoadExecVSHMs2(const char *file, void *param) {
         asm volatile("break");
         return 0x80000023;
     }
-    return sceKernelLoadExecVSHMs2(file, param);
-}
-#endif
-
-#if FW_VERSION == 103
-s32 vshKernelLoadExecVSHMs2(const char *file, void *param) {
     return sceKernelLoadExecVSHMs2(file, param);
 }
 #endif
@@ -3263,7 +3277,9 @@ s32 vshKernelLoadExecVSHDisk(const char *file, void *param) {
 s32 vshKernelLoadExecBufferVSHUsbWlan(s32 size, void *buf, void *param) {
     return sceKernelLoadExecBufferVSHUsbWlan(size, buf, param);
 }
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 152
 s32 vshKernelLoadExecVSHMs1(const char *file, void *param) {
     return sceKernelLoadExecVSHMs1(file, param);
 }
@@ -3389,11 +3405,7 @@ s32 vshKernelLoadExecVSHDiscDebug(s32 a0, s32 a1) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshbridge", vshKernelLoadExecVSHDiscDebug);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 152
+#if FW_VERSION >= 103 && FW_VERSION < 152
 s32 vshKernelLoadExecVSHDiscDebug(s32 a0, s32 a1) {
     return sceKernelLoadExecVSHDiscDebug(a0, a1);
 }
@@ -3409,7 +3421,13 @@ s32 vshKernelLoadExecBufferVSHUsbWlanDebug(s32 a0, s32 a1, s32 a2) {
 }
 #endif
 
-#if FW_VERSION == 103 || FW_VERSION == 201
+#if FW_VERSION >= 103 && FW_VERSION < 152
+s32 vshKernelLoadExecBufferVSHUsbWlanDebug(s32 a0, s32 a1, s32 a2) {
+    return sceKernelLoadExecBufferVSHUsbWlanDebug(a0, a1, a2);
+}
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/vshbridge", vshKernelLoadExecBufferVSHUsbWlanDebug);
 #endif
 
@@ -3460,12 +3478,6 @@ s32 func_000020F8(void) {
 INCLUDE_ASM("nonmatchings/vshbridge", vshReceivePowerCallback);
 
 INCLUDE_ASM("nonmatchings/vshbridge", func_00002184);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 152
-s32 vshKernelLoadExecBufferVSHUsbWlanDebug(s32 a0, s32 a1, s32 a2) {
-    return sceKernelLoadExecBufferVSHUsbWlanDebug(a0, a1, a2);
-}
 #endif
 
 #if FW_VERSION < 103

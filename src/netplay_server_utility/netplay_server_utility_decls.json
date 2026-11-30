@@ -81,6 +81,7 @@
   "func_00001F5C": "void func_00001F5C(struct Unk_func_00001F5C_0 *arg0, s32 arg1);",
   "func_00001F78": "void func_00001F78(M2C_UNK **arg0);",
   "func_00001FA0": "void func_00001FA0(M2C_UNK **arg0);",
+  "func_00001FB4": "s32 func_00001FB4(void);",
   "func_000023A8": "s32 func_000023A8(void);",
   "func_00002468": "s32 func_00002468(void);",
   "func_000025AC": "s32 func_000025AC(s32);",

@@ -52,6 +52,7 @@
   "func_00007210": "void func_00007210(M2C_UNK **arg0);",
   "func_0000721C": "void func_0000721C(M2C_UNK **arg0);",
   "func_00007220": "void func_00007220(M2C_UNK **arg0);",
+  "func_000072AC": "void func_000072AC(void);",
   "module_start": "s32 module_start(void);",
   "module_stop": "s32 module_stop(void);",
   "scePaf_4208F869": "M2C_UNK scePaf_4208F869(s32);",

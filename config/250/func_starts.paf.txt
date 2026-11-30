@@ -80,3 +80,4 @@ func_000E8BF4 = 0x000E8BF4; // type:func
 func_000EB3B0 = 0x000EB3B0; // type:func
 func_0015FC60 = 0x0015FC60; // type:func
 sceGmoModelSetPictureManager = 0x0014CE00; // type:func
+func_00160918 = 0x00160918; // type:func

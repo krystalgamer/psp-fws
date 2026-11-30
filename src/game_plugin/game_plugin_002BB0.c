@@ -1080,7 +1080,29 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005DC0);
 
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005DDC);
 
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005E88);
+void *func_00005E88(void **arg0) {
+    void *temp_v0;
+    void *temp_v0_2;
+    void *var_a0;
+    void *var_v0;
+    void *var_v1;
+
+    var_a0 = *arg0;
+    var_v0 = NULL;
+    if (var_a0 != NULL) {
+        temp_v0 = M2C_FIELD(var_a0, void **, 4);
+        if (temp_v0 != NULL) {
+            var_v1 = temp_v0;
+            do {
+                temp_v0_2 = M2C_FIELD(var_v1, void **, 4);
+                var_a0 = var_v1;
+                var_v1 = temp_v0_2;
+            } while (temp_v0_2 != NULL);
+        }
+        var_v0 = var_a0;
+    }
+    return var_v0;
+}
 
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005EC0);
 

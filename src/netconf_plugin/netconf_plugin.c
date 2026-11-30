@@ -4814,9 +4814,29 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_000046EC);
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000476C);
 
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000489C);
+void func_0000489C(s32 arg0) {
+    void **temp_s0;
+    void **temp_s1;
 
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000491C);
+    temp_s1 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) (&D_0001D20C), 0));
+    temp_s0 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) (&D_0001D228), 0));
+    func_00003060();
+    if (temp_s1 != NULL) {
+        M2C_FIELD(temp_s1, s8 *, 0x1FE) = 0;
+        M2C_FIELD(temp_s1, s8 *, 0x1FF) = 0;
+        ((paf::PhWidget *) (temp_s1))->paf::PhWidget::UpdateCameras();
+    }
+    if (temp_s0 != NULL) {
+        M2C_FIELD(temp_s0, s8 *, 0x1FE) = 0;
+        M2C_FIELD(temp_s0, s8 *, 0x1FF) = 0;
+        ((paf::PhWidget *) (temp_s0))->paf::PhWidget::UpdateCameras();
+    }
+}
+
+void func_0000491C(void) {
+    func_00005C24(0);
+    func_00002C90(3);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -5636,7 +5656,13 @@ void func_000091FC(void) {
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00009270);
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_00005CB8);
+void func_00005CB8(s32 arg0, void *arg1) {
+    if ((u32) (M2C_FIELD(arg1, u8 *, 8) - 5) >= 2U) {
+
+    } else {
+        func_00005D08(arg0, (s32) arg1);
+    }
+}
 #endif
 
 #if FW_VERSION >= 102
@@ -8320,7 +8346,9 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00009F20);
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00009F70);
 
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000A028);
+void func_0000A028(void) {
+    func_0000608C();
+}
 #endif
 
 #if FW_VERSION < 103 || FW_VERSION >= 282

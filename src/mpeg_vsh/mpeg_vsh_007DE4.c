@@ -219,11 +219,48 @@ s32 module_stop(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/mpeg_vsh_007DE4", func_000065DC);
+void *func_000065DC(const void *s, int c, int n) {
+    const unsigned char *p = s;
+    const unsigned char *r;
+    unsigned char ch;
+
+    ch = c;
+    if (p != NULL) {
+        r = NULL;
+        while (n > 0) {
+            r = p;
+            n--;
+            if (*p++ == ch) {
+                goto found;
+            }
+        }
+    }
+    r = NULL;
+found:
+    return (void *)r;
+}
 #endif
 
 #if FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/mpeg_vsh_007DE4", func_00006614);
+void *func_00006614(void *dst, const void *src, s32 n) {
+    u8 *d;
+    const u8 *s;
+
+    d = dst;
+    s = src;
+    if (dst == NULL)
+        return NULL;
+    if (d >= s) {
+        for (n--; n >= 0; n--)
+            d[n] = s[n];
+    } else {
+        while (n > 0) {
+            *d++ = *s++;
+            n--;
+        }
+    }
+    return dst;
+}
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 282
@@ -243,7 +280,19 @@ int func_000072B0(const void *s1, const void *s2, int n) {
 #endif
 
 #if FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/mpeg_vsh_007DE4", func_00006688);
+int func_00006688(const void *s1, const void *s2, int n) {
+    const unsigned char *a = s1;
+    const unsigned char *b = s2;
+
+    for (; n > 0; n--) {
+        if (*a != *b) {
+            return (*a < *b) ? -1 : 1;
+        }
+        a++;
+        b++;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 282

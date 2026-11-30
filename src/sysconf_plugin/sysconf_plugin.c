@@ -6876,7 +6876,14 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000EE10);
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000EE30);
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000EEA8);
+void func_0000EEA8(void **arg0) {
+    void *temp_a0;
+
+    temp_a0 = *arg0;
+    if (temp_a0 != NULL) {
+        M2C_FIELD(temp_a0, s32 *, 4) = (s32) (M2C_FIELD(temp_a0, s32 *, 4) + 1);
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282

@@ -27,12 +27,38 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AC274);
 #endif
 
 #if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", sceCccStrlenUTF16);
+s32 sceCccStrlenUTF16(const u16 *str) {
+    s32 len;
 
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", sceCccStrlenUTF8);
+    for (len = 0; sceCccDecodeUTF16(&str) != 0; len++) {
+    }
+    return len;
+}
 
+s32 sceCccStrlenUTF8(const u8 *str) {
+    s32 len;
+
+    for (len = 0; sceCccDecodeUTF8(&str) != 0; len++) {
+    }
+    return len;
+}
+#endif
+
+#if FW_VERSION < 201
+s32 sceCccStrlenSJIS(const u8 *str) {
+    s32 len;
+
+    for (len = 0; func_000AC5B0(&str) != 0; len++) {
+    }
+    return len;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", sceCccStrlenSJIS);
+#endif
 
+#if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", sceCccDecodeUTF16);
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", sceCccEncodeUTF16);

@@ -139,7 +139,20 @@ INCLUDE_ASM("nonmatchings/libparse_http", func_00000C28);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/libparse_http", func_00000B4C_v152);
+char *func_00000B4C_v152(const char *s, char c) {
+    const char *p = s;
+
+    if (s == NULL)
+        return NULL;
+    while (*p++ != '\0')
+        ;
+    p--;
+    do {
+        if (*p == c)
+            return (char *)p;
+    } while (s < p--);
+    return NULL;
+}
 #endif
 
 #if FW_VERSION < 282

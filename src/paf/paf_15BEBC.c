@@ -589,6 +589,8 @@ INCLUDE_ASM("nonmatchings/paf_15BEBC", sceWaveSetVolume);
 
 INCLUDE_ASM("nonmatchings/paf_15BEBC", func_00165888);
 
+INCLUDE_ASM("nonmatchings/paf_15BEBC", func_00165978);
+
 INCLUDE_ASM("nonmatchings/paf_15BEBC", func_001659D4);
 
 INCLUDE_ASM("nonmatchings/paf_15BEBC", func_00165A34);

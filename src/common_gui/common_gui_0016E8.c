@@ -280,7 +280,9 @@ void func_00002CE8(void) {
 }
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/common_gui_0016E8", func_000072AC);
+void func_000072AC(void) {
+    func_00002C7C(0, 0xFFFF);
+}
 
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", func_000072CC);
 

@@ -3278,7 +3278,9 @@ INCLUDE_ASM("nonmatchings/sysmem", sceKernelSysEventDispatch);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysmem", sceKernelReferSysEventHandlers);
+SceSysEventHandler *sceKernelReferSysEventHandlers(void) {
+    return g_sysEventHandlers;
+}
 #endif
 
 s32 func_00008284(void) {
@@ -4727,7 +4729,20 @@ s32 sceKernelSetSystemStatus(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/sysmem", func_0000C778);
 
-INCLUDE_ASM("nonmatchings/sysmem", func_0000C834);
+s32 func_0000C834(void) {
+    *(volatile u32 *)0xBC100040 = D_0000FC50[0];
+    *(volatile u32 *)0xBC000000 = D_0000FC50[1];
+    *(volatile u32 *)0xBC000004 = D_0000FC50[2];
+    *(volatile u32 *)0xBC000008 = D_0000FC50[3];
+    *(volatile u32 *)0xBC00000C = D_0000FC50[4];
+    *(volatile u32 *)0xBC000030 = D_0000FC50[5];
+    *(volatile u32 *)0xBC000034 = D_0000FC50[6];
+    *(volatile u32 *)0xBC000038 = D_0000FC50[7];
+    *(volatile u32 *)0xBC00003C = D_0000FC50[8];
+    *(volatile u32 *)0xBC000040 = D_0000FC50[9];
+    *(volatile u32 *)0xBC000044 = D_0000FC50[10];
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 150

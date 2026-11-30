@@ -3079,3 +3079,4 @@ func_000CE8A4 = 0x000CE8A4; // type:func
 func_000CEB0C = 0x000CEB0C; // type:func
 func_000CEC20 = 0x000CEC20; // type:func
 func_000CED84 = 0x000CED84; // type:func
+func_000CB394 = 0x000CB394; // type:func

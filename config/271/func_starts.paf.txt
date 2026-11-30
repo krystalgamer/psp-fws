@@ -178,3 +178,4 @@ func_0011DA28 = 0x0011DA28; // type:func
 func_00168F60 = 0x00168F60; // type:func
 func_00169414 = 0x00169414; // type:func
 sceGmoModelSetPictureManager = 0x00150E78; // type:func
+func_0016475C = 0x0016475C; // type:func
