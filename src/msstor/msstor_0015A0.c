@@ -505,7 +505,37 @@ s32 func_0000413C(SceMSstorDev *dev, s32 block, s32 page, u8 *extra) {
     return -10;
 }
 
+#if FW_VERSION < 152
+s32 func_00004204(SceMSstorDev *dev, u32 lba, s32 count, u8 *buf) {
+    u32 ppb;
+    u16 blk;
+    s32 page;
+    s32 last;
+    s32 ret;
+
+    if (buf == NULL)
+        return -1;
+    ppb = ((dev->boot[0x1A2] << 8) | dev->boot[0x1A3]) << 1;
+    blk = lba / ppb;
+    page = lba % ppb;
+    while (count != 0) {
+        if ((s32)ppb < page + count)
+            last = ppb - 1;
+        else
+            last = page + count - 1;
+        ret = func_00003EC8(dev, blk, page, last, buf);
+        buf += (last - page + 1) << 9;
+        count = count + (page - last) - 1;
+        blk++;
+        page = 0;
+        if (ret != 0)
+            return ret;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00004204);
+#endif
 
 void func_00004300(u8 *p, u8 c, s32 n) {
     while (n-- != 0) {
