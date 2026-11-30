@@ -3477,7 +3477,31 @@ s32 sceUtilityGetSystemParamString(s32 arg0, void *arg1, u32 arg2) {
 INCLUDE_ASM("nonmatchings/utility", func_00004A80);
 #endif
 
+#if FW_VERSION < 250
+s32 sceUtilityCheckNetParam(s32 id)
+{
+    struct { s32 id; s32 result; } arg;
+    s32 ret = 0;
+    u32 k1;
+
+    k1 = func_000031B8();
+    if (id < 0) {
+        ret = 0x80110602;
+    } else {
+        memset(&arg, 0, sizeof(arg));
+        arg.id = id;
+        ret = sceKernelExtendKernelStack(0x1000, func_00002870, &arg);
+        if (ret < 0)
+            goto out;
+        ret = arg.result;
+    }
+out:
+    func_000031E4(k1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/utility", sceUtilityCheckNetParam);
+#endif
 
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/utility", sceUtility_netparam_internal_636A8F8F);
@@ -3504,9 +3528,31 @@ out:
     p->result = ret;
     return ret;
 }
+
+s32 sceUtilityCreateNetParam(s32 id)
+{
+    struct { s32 id; s32 result; } arg;
+    s32 ret = 0;
+    u32 k1;
+
+    k1 = func_000031B8();
+    if (id < 0) {
+        ret = 0x80110602;
+    } else {
+        memset(&arg, 0, sizeof(arg));
+        arg.id = id;
+        ret = sceKernelExtendKernelStack(0x1000, func_000029D8, &arg);
+        if (ret < 0)
+            goto out;
+        ret = arg.result;
+    }
+out:
+    func_000031E4(k1);
+    return ret;
+}
 #endif
 
-#if FW_VERSION < 350
+#if FW_VERSION >= 250 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/utility", sceUtilityCreateNetParam);
 #endif
 
@@ -3527,9 +3573,31 @@ out:
     p->result = ret;
     return ret;
 }
+
+s32 sceUtilityDeleteNetParam(s32 id)
+{
+    struct { s32 id; s32 result; } arg;
+    s32 ret = 0;
+    u32 k1;
+
+    k1 = func_000031B8();
+    if (id < 0) {
+        ret = 0x80110602;
+    } else {
+        memset(&arg, 0, sizeof(arg));
+        arg.id = id;
+        ret = sceKernelExtendKernelStack(0x1000, func_00002B08, &arg);
+        if (ret < 0)
+            goto out;
+        ret = arg.result;
+    }
+out:
+    func_000031E4(k1);
+    return ret;
+}
 #endif
 
-#if FW_VERSION < 350
+#if FW_VERSION >= 250 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/utility", sceUtilityDeleteNetParam);
 #endif
 
