@@ -433,7 +433,8 @@ def run_m2c(mod, name, ctx, target="mips-gcc-c"):
     if "$k1" in asm:
         asm = k1_as_global(asm)
     cxx_ctx = "/* lang: c++ */" in ctx
-    ctx = subprocess.run(["cpp", "-P", "-undef", "-nostdinc", "-DM2CTX", f"-I{ROOT/'include'}", "-"],
+    ctx = subprocess.run(["cpp", "-P", "-undef", "-nostdinc", "-DM2CTX", "-D__builtin_va_arg(a,t)=(*(t *)0)",
+                          "-D__builtin_va_start(a,b)=0", "-D__builtin_va_end(a)=0", f"-I{ROOT/'include'}", "-"],
                          input=ctx, capture_output=True, text=True).stdout
     # C++ modules' decls declare unknown prototypes as `f(...)` (tools/structify.cxx_proto); m2c's C
     # parser rejects that, `f()` means the same to it
