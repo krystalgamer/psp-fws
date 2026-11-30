@@ -5081,9 +5081,11 @@ char *sceNetStrrchr(const char *s, s32 c) {
 }
 #endif
 
+#if FW_VERSION != 150
 INCLUDE_ASM("nonmatchings/pspnet", __udivdi3);
 
 INCLUDE_ASM("nonmatchings/pspnet", __umoddi3);
+#endif
 
 INCLUDE_RODATA("nonmatchings/pspnet", D_0000A574);
 
