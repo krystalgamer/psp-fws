@@ -3679,7 +3679,37 @@ out:
 }
 #endif
 
+#if FW_VERSION < 201
+s32 sceUtilityGetNetParam(s32 id, s32 code, void *buf)
+{
+    struct { s32 id; s32 code; void *buf; s32 result; } arg;
+    s32 ret = 0;
+    u32 k1;
+
+    k1 = func_000031B8();
+    if (id < 0) {
+        ret = 0x80110602;
+    } else if (buf == NULL) {
+        ret = 0x80110603;
+    } else if (code >= 0x12) {
+        ret = 0x80110604;
+    } else {
+        memset(&arg, 0, sizeof(arg));
+        arg.id = id;
+        arg.code = code;
+        arg.buf = buf;
+        ret = sceKernelExtendKernelStack(0x1000, func_00002E28, &arg);
+        if (ret < 0)
+            goto out;
+        ret = arg.result;
+    }
+out:
+    func_000031E4(k1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/utility", sceUtilityGetNetParam);
+#endif
 
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/utility", sceUtility_netparam_internal_D7BB6FFA);
@@ -3736,7 +3766,34 @@ out:
 }
 #endif
 
-#if FW_VERSION < 350
+#if FW_VERSION < 201
+s32 sceUtilitySetNetParam(s32 code, void *buf)
+{
+    struct { s32 code; void *buf; s32 result; } arg;
+    s32 ret = 0;
+    u32 k1;
+
+    k1 = func_000031B8();
+    if (buf == NULL) {
+        ret = 0x80110603;
+    } else if (code >= 0x12) {
+        ret = 0x80110604;
+    } else {
+        memset(&arg, 0, sizeof(arg));
+        arg.code = code;
+        arg.buf = buf;
+        ret = sceKernelExtendKernelStack(0x1000, func_00003004, &arg);
+        if (ret < 0)
+            goto out;
+        ret = arg.result;
+    }
+out:
+    func_000031E4(k1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/utility", sceUtilitySetNetParam);
 #endif
 
