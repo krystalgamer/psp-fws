@@ -903,7 +903,55 @@ s32 sceNetInetSocketAbort(s32 s) {
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetSocketAbort);
 #endif
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_00008704);
+s32 func_00008704(s32 a0, s32 a1, s32 a2, s32 a3)
+{
+    struct SceNetInetWaiter *w = (struct SceNetInetWaiter *)a0;
+    u32 *ibitp = (u32 *)a1;
+    s32 nfd = a2;
+    s32 msk, i, j, fd;
+    s32 bits;
+    struct socket *so;
+
+    for (msk = 0; msk < 3; msk++) {
+        for (i = 0; i < nfd; i += 32) {
+            bits = *ibitp++;
+            while ((j = ffs_inline(bits)) && (fd = i + --j) < nfd) {
+                bits &= ~(1 << j);
+                so = getsock(fd);
+                if (so == NULL)
+                    continue;
+                if (a3 == 0) {
+                    if (so->so_waiter == NULL) {
+                        struct socket *n = w->sockets;
+                        so->so_waiter = w;
+                        w->sockets = so;
+                        so->so_selnext = n;
+                    }
+                } else if (a3 == 1) {
+                    if (so->so_waiter == w) {
+                        struct socket *p;
+                        so->so_waiter = NULL;
+                        p = w->sockets;
+                        if (p == so) {
+                            w->sockets = so->so_selnext;
+                        } else {
+                            for (;;) {
+                                if (p == NULL)
+                                    break;
+                                if (p->so_selnext != so) {
+                                    p = p->so_selnext;
+                                    continue;
+                                }
+                                p->so_selnext = so->so_selnext;
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
 
 #if FW_VERSION < 201
 s32 func_00008874(void *oldp, u32 *oldlenp, void *newp, u32 newlen, char *str, u32 maxlen) {

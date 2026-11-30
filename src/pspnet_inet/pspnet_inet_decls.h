@@ -1345,6 +1345,17 @@ static __inline s32 tcp_reass_lock_try(struct tcpcb *tp) {
     return 1;
 }
 #define TCP_REASS_LOCK_TRY(tp) tcp_reass_lock_try(tp)
+/* libkern ffs(), inlined into selscan (func_00008704) */
+static __inline s32 ffs_inline(s32 mask) {
+    s32 bit;
+    if (mask == 0) {
+        return 0;
+    }
+    for (bit = 1; !(mask & 1); bit++) {
+        mask >>= 1;
+    }
+    return bit;
+}
 /* getsock() (pspnet_inet.c) as inlined into falloc */
 extern struct soqhead so_list;
 static __inline struct socket *getsock_inline(s32 s) {
@@ -2743,7 +2754,7 @@ void func_000076E0(s32 arg0, s32 arg1, s32 arg2);
 void func_00007A88(s32 arg0, s32 arg1, s32 arg2);
 void func_00007AA4(s32 arg0, s32 arg1, s32 arg2);
 void func_00007E00(struct SceNetInetWaiter *w, struct SceNetInetPollfd *fds, s32 n);
-s32 func_00008704(s32, s32, s32, s32);
+s32 func_00008704(s32 a0, s32 a1, s32 a2, s32 a3);
 void func_000093F0(s32 arg0);
 void func_0000940C(s32 arg0);
 void func_00009548(s32 arg0);
