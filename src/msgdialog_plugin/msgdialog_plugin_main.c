@@ -155,14 +155,10 @@ INCLUDE_ASM("nonmatchings/msgdialog_plugin_main", func_000005F4);
 INCLUDE_ASM("nonmatchings/msgdialog_plugin_main", func_000009E0_v271);
 #endif
 
-#if FW_VERSION >= 102
-INCLUDE_ASM("nonmatchings/msgdialog_plugin_main", func_00000ADC);
-#else
 void func_00000ADC(s32 arg0, s32 arg1) {
     func_00000B98(arg1);
     vsh::ShowButtonNavigation_Back((bool) 0);
 }
-#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/msgdialog_plugin_main", func_00000984);

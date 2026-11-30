@@ -104,7 +104,9 @@ s32 sceUmdGetUserEventFlagId(void) {
     return D_00000FDC;
 }
 
-INCLUDE_ASM("nonmatchings/mediaman", sceUmdGetDriveStatus);
+s32 sceUmdGetDriveStatus(void) {
+    return D_00000FD4;
+}
 
 s32 sceUmdGetAssignedFlag(void) {
     return D_00000FD0;
@@ -867,7 +869,20 @@ s32 sceUmdCheckMedium(void) {
     setK1(oldK1);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
+s32 sceUmdCheckMedium(void) {
+    s32 ret;
+    u32 oldK1 = shiftK1Noreorder();
+
+    ret = func_000019AC();
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/mediaman", sceUmdCheckMedium);
 #endif
 
@@ -991,7 +1006,20 @@ INCLUDE_ASM("nonmatchings/mediaman", sceUmdCancelWaitDriveStat);
 s32 sceUmdGetDriveStat(void) {
     return sceUmdGetDriveStatus();
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceUmdGetErrorStat(void) {
+    s32 ret;
+    u32 oldK1 = shiftK1Noreorder();
+
+    ret = func_0000042C();
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/mediaman", sceUmdGetErrorStat);
 #endif
 

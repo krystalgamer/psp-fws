@@ -486,6 +486,7 @@ void func_00002A4C(u8 *arg0, u8 *arg1, u32 arg2);
 s32 func_00002C2C(void);
 void func_00002C58(s32 intr);
 s32 func_00002CB8(s32 arg0);
+s32 func_00002F5C(const char *a, const char *b);
 void *func_00002FDC(void *dst, const void *src, s32 n);
 s32 func_0000326C(s32 baud);
 s32 func_000032F8(s8 arg0);
@@ -574,6 +575,7 @@ s32 func_00010EBC(void);
 #if FW_VERSION == 100
 s32 func_00010EC8(void);
 #endif
+const char *func_00011160(const char *s, s32 *out);
 s32 func_000113DC(u32 ppn, void *user, void *spare, u32 len, s32 mode);
 s32 func_000115B8(u32 ppn, void *user, void *spare, u32 len, s32 mode);
 s32 func_000119F0(void);

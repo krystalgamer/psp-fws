@@ -2929,9 +2929,17 @@ void sppp_pap_scr(struct sppp *sp) {
 }
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_0002A50C);
+void func_0002A50C(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0x254) = (s32) (M2C_FIELD(arg0, s32 *, 0x254) | 8);
+}
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_0002A51C);
+void func_0002A548(void *arg0) {
+    if (M2C_FIELD(arg0, s32 *, 0x18C) != 2) {
+        sppp_cp_change_state(&chap, arg0, STATE_CLOSED);
+    }
+    _sce_pspnet_callout_stop(arg0 + 0x220);
+    M2C_FIELD(arg0, s32 *, 0x254) = (s32) (M2C_FIELD(arg0, s32 *, 0x254) & ~8);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282

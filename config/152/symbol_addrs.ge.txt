@@ -64,8 +64,6 @@ D_00003174 = 0x00003148; // rom:0x31C8
 D_00003240 = 0x00003210; // rom:0x3290
 D_0000324C = 0x0000321C; // rom:0x329C
 _aw_ctx = 0x0000328C;
-D_00003ABC = 0x00003A8C;
-D_00003ACC = 0x00003A9C;
 D_000044DC = 0x000044AC;
 D_000044E0 = 0x000044C0;
 g_cbhook = 0x000044CC;
@@ -85,3 +83,4 @@ _sceGeErrorInterrupt = 0x0000282C; // type:func rom:0x28AC
 func_00002990 = 0x00002954; // type:func rom:0x29D4
 // shared names (tools/add_version.py) end
 _sceGeReset = 0x00000000; // type:func
+g_AwQueue = 0x00003A8C; // size:0xA20

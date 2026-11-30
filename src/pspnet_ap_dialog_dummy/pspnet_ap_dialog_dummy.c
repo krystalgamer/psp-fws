@@ -227,7 +227,20 @@ char *func_00000620(const char *s, char c) {
     return NULL;
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_ap_dialog_dummy", func_00000668);
+s32 func_00000668(const char *a, const char *b, s32 n) {
+    if (a == NULL || b == NULL) {
+        if (a == b)
+            return 0;
+        return (a == NULL) ? -1 : 1;
+    }
+    n--;
+    while (n >= 0 && *a == *b++) {
+        if (*a++ == 0)
+            return 0;
+        n--;
+    }
+    return (n < 0) ? 0 : *a - *(b - 1);
+}
 
 char *func_00000700(char *dst, const char *src, s32 n) {
     char *d = dst;

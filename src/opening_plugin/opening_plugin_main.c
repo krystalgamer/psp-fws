@@ -390,7 +390,10 @@ INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000A90);
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000AE0);
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000DD0);
+void func_00000DD0(void) {
+    scePowerCancelRequest();
+    sceKernelPowerUnlock(0);
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282

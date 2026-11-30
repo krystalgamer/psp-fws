@@ -1589,7 +1589,25 @@ found:
     return (void *)r;
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_0000741C);
+void *func_0000741C(void *dst, const void *src, s32 n) {
+    u8 *d;
+    const u8 *s;
+
+    d = dst;
+    s = src;
+    if (dst == NULL)
+        return NULL;
+    if (d >= s) {
+        for (n--; n >= 0; n--)
+            d[n] = s[n];
+    } else {
+        while (n > 0) {
+            *d++ = *s++;
+            n--;
+        }
+    }
+    return dst;
+}
 
 int func_00007490(const void *s1, const void *s2, int n) {
     const unsigned char *a = s1;

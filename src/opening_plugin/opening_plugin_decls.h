@@ -44,6 +44,7 @@ void func_00000790(void);
 void func_000009C0(s32 arg0);
 void func_00000A24(s32 arg0);
 void func_00000D8C(void);
+void func_00000DD0(void);
 void func_00000DE8(s32 *arg0, s32 arg1);
 void func_00000E00(void);
 void func_00000E08(s32 arg0, s32 arg1);

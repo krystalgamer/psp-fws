@@ -7774,7 +7774,27 @@ INCLUDE_ASM("nonmatchings/threadman", sceKernelExtendKernelStack);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/threadman", func_00012478);
+void func_00012478(void *arg0, s32 arg1) {
+    void *var_s0;
+
+    if (M2C_FIELD(arg0, s32 *, 0xD0) & 0x200000) {
+        sceKernelCpuResumeIntr(arg1);
+        memset(M2C_FIELD(arg0, s32 *, 0x70), 0, M2C_FIELD(arg0, s32 *, 0x74));
+        if (M2C_FIELD(arg0, s32 *, 0xD0) < 0) {
+            memset(M2C_FIELD(arg0, s32 *, 0x7C), 0, M2C_FIELD(arg0, s32 *, 0x80));
+            var_s0 = M2C_FIELD(arg0, void **, 0x84);
+        } else {
+            var_s0 = M2C_FIELD(arg0, void **, 0x84);
+        }
+        if (var_s0 != NULL) {
+            do {
+                memset(M2C_FIELD(var_s0, s32 *, 4), 0, M2C_FIELD(var_s0, s32 *, 8));
+                var_s0 = M2C_FIELD(var_s0, void **, 0);
+            } while (var_s0 != NULL);
+        }
+        sceKernelCpuSuspendIntr();
+    }
+}
 
 INCLUDE_ASM("nonmatchings/threadman", func_0001251C);
 #endif

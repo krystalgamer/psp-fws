@@ -37,7 +37,10 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_0000015C);
 
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000001F0);
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000001FC);
+s32 func_000001FC(void) {
+    func_0000015C();
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 102
@@ -1008,9 +1011,19 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000025AC);
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001F28);
 
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001F3C);
+#endif
 
+#if FW_VERSION == 102
+s32 func_00001FB4(void) {
+    return __builtin_allegrex_min(sceNetAdhocDownloadAbortReplySession(), 0);
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001FB4);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001FD8);
 #endif
 

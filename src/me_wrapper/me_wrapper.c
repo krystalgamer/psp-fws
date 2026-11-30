@@ -214,7 +214,13 @@ INCLUDE_ASM("nonmatchings/me_wrapper", sceMePowerSetCpuClockGear);
 
 INCLUDE_ASM("nonmatchings/me_wrapper", sceMePowerSetBusClockGear);
 
-INCLUDE_ASM("nonmatchings/me_wrapper", sceMePowerSelectAvcClock);
+void sceMePowerSelectAvcClock(s32 arg0) {
+    u32 temp_s0;
+
+    temp_s0 = shiftK1();
+    sceMeWrapper_driver_3D5F109C(8, arg0);
+    setK1(temp_s0);
+}
 
 INCLUDE_ASM("nonmatchings/me_wrapper", func_00000FEC);
 #endif
@@ -438,7 +444,17 @@ s32 func_0000145C(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 152
+s32 func_0000145C(void) {
+    while (*(volatile s32 *)0xBFC00700 == -3)
+        ;
+    sceMeCore_driver_B97B15D7();
+    *(volatile s32 *)0xBFC00700 = 0;
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/me_wrapper", func_0000145C);
 #endif
 

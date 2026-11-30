@@ -206,9 +206,13 @@ INCLUDE_ASM("nonmatchings/codec", sceCodecSetOutputVolume);
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/codec", func_000008C4);
 
-INCLUDE_ASM("nonmatchings/codec", func_0000096C);
+s32 func_0000096C(void) {
+    return func_00000924(-1, -1, 0, 0);
+}
 
-INCLUDE_ASM("nonmatchings/codec", func_00000994);
+s32 func_00000994(void) {
+    return func_00000924(0, 0, -1, 0);
+}
 #endif
 
 #if FW_VERSION == 271

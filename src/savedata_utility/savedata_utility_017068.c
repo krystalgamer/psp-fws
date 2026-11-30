@@ -614,7 +614,9 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0001137C);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00011EB8);
+s32 func_00011EB8(s32 arg0, u32 arg1) {
+    return (((s32) (arg0 + 1) / (s32) (arg1 >> 5)) + 1) * arg1;
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282

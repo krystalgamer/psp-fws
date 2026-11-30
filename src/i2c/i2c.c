@@ -342,11 +342,7 @@ s32 sceI2cReset(void) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/i2c", sceI2cSetClock);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 s32 sceI2cSetClock(s32 arg0, s32 arg1) {
     M2C_VFIELD(&D_000015B0, s32, 0x14) = arg1;
     M2C_VFIELD(&D_000015B0, s32, 0x10) = arg0;

@@ -51,9 +51,28 @@ s32 module_reboot_before(void) {
     sceKernelReleaseIntrHandler(4);
     return 0;
 }
+#endif
 
+#if FW_VERSION < 150
+s32 sceGpioInit(void) {
+    sceSysregGpioClkEnable();
+    D_00000E80.unk1C = 0;
+    D_00000E80.portMode = *(volatile u32 *)0xBE240000;
+    D_00000E80.portMode2 = *(volatile u32 *)0xBE240040;
+    D_00000E80.intrEnable = 0;
+    *(volatile u32 *)0xBE24001C = 0;
+    sceKernelRegisterIntrHandler(4, 1, func_000009F8, NULL, &D_00000D1C);
+    sceKernelEnableIntr(4);
+    sceKernelRegisterSysEventHandler(&D_00000CB0);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/gpio", sceGpioInit);
+#endif
 
+#if FW_VERSION < 282
 s32 sceGpioEnd(void) {
     sceKernelUnregisterSysEventHandler(&D_00000CB0);
     sceKernelReleaseIntrHandler(4);

@@ -2342,7 +2342,14 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00011334);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00010DF4);
+void func_00010DF4(void **arg0) {
+    void *temp_a0;
+
+    temp_a0 = *arg0;
+    if (temp_a0 != NULL) {
+        M2C_FIELD(temp_a0, s32 *, 4) = (s32) (M2C_FIELD(temp_a0, s32 *, 4) + 1);
+    }
+}
 #endif
 
 #if FW_VERSION == 100
@@ -2494,7 +2501,15 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00012730);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00012094);
+void func_00012094(s32 *arg0) {
+    s32 temp_v0;
+
+    temp_v0 = *arg0;
+    if (temp_v0 != 0) {
+        operator delete[]((void *) (temp_v0));
+        *arg0 = 0;
+    }
+}
 #endif
 
 #if FW_VERSION == 100
@@ -3300,7 +3315,14 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000249C0);
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00024B1C);
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00016CD8);
+void func_00016CD8(void) {
+    if (D_00031B30 == 0) {
+
+    } else {
+        ((paf::View *) (D_00031B30))->paf::View::PageClose((char const*) (&D_00030C94));
+        ((paf::View *) (D_00031B30))->paf::View::PageClose((char const*) (&D_00030CAC));
+    }
+}
 #endif
 
 #if FW_VERSION == 100

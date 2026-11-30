@@ -319,6 +319,7 @@ s32 func_0000474C(void);
 void func_00004750(void);
 u32 func_00004754(void);
 void func_0000475C(void);
+s32 func_0000480C(void);
 s32 func_00004BA4(s32);
 s32 func_0000552C(s32);
 #if FW_VERSION == 352

@@ -80,7 +80,14 @@ INCLUDE_ASM("nonmatchings/ifhandle", sceNetIfhandleSignalSema);
 
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetIfhandleWaitSema);
 
-INCLUDE_ASM("nonmatchings/ifhandle", sceNetIfhandlePollSema);
+s32 sceNetIfhandlePollSema(void) {
+    s32 ret;
+    u32 oldK1 = shiftK1Noreorder();
+
+    ret = sceKernelPollSema();
+    setK1(oldK1);
+    return ret;
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetDestroyIfhandleEther);

@@ -71,3 +71,4 @@ _sceGeErrorInterrupt = 0x00002868; // type:func rom:0x28E8
 // shared names (tools/add_version.py) end
 _sceGeReset = 0x00000000; // type:func
 _sceGeQueueStatus = 0x00002854; // type:func
+g_AwQueue = 0x00003ABC; // size:0xA20

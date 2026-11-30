@@ -441,9 +441,46 @@ M2C_UNK *func_00001BC0(void) {
     return &D_000022B1;
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_resolver", func_00001BCC);
+void *func_00001BCC(const void *s, int c, int n) {
+    const unsigned char *p = s;
+    const unsigned char *r;
+    unsigned char ch;
 
-INCLUDE_ASM("nonmatchings/pspnet_resolver", func_00001C04);
+    ch = c;
+    if (p != NULL) {
+        r = NULL;
+        while (n > 0) {
+            r = p;
+            n--;
+            if (*p++ == ch) {
+                goto found;
+            }
+        }
+    }
+    r = NULL;
+found:
+    return (void *)r;
+}
+
+void *func_00001C04(void *dst, const void *src, s32 n) {
+    u8 *d;
+    const u8 *s;
+
+    d = dst;
+    s = src;
+    if (dst == NULL)
+        return NULL;
+    if (d >= s) {
+        for (n--; n >= 0; n--)
+            d[n] = s[n];
+    } else {
+        while (n > 0) {
+            *d++ = *s++;
+            n--;
+        }
+    }
+    return dst;
+}
 #endif
 
 #if FW_VERSION == 152
@@ -463,7 +500,19 @@ int func_00001BFC(const void *s1, const void *s2, int n) {
 #endif
 
 #if FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/pspnet_resolver", func_00001C78);
+int func_00001C78(const void *s1, const void *s2, int n) {
+    const unsigned char *a = s1;
+    const unsigned char *b = s2;
+
+    for (; n > 0; n--) {
+        if (*a != *b) {
+            return (*a < *b) ? -1 : 1;
+        }
+        a++;
+        b++;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -493,7 +542,20 @@ u8 *func_00001CB8(u8 *arg0, u8 *arg1, s32 arg2) {
     return var_v0;
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_resolver", func_00001CEC);
+void *func_00001CEC(void *s, int c, int n) {
+    unsigned char *p;
+    unsigned char ch;
+
+    if (s != NULL) {
+        ch = c;
+        p = s;
+        while (n > 0) {
+            n--;
+            *p++ = ch;
+        }
+    }
+    return s;
+}
 #endif
 
 #if FW_VERSION == 152
@@ -501,19 +563,55 @@ INCLUDE_ASM("nonmatchings/pspnet_resolver", func_00001CA4);
 #endif
 
 #if FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/pspnet_resolver", func_00001D18);
+int func_00001D18(const void *s1, const void *s2, int n) {
+    const unsigned char *a = s1;
+    const unsigned char *b = s2;
 
-void func_00001D58(s32 arg0, s32 arg1) {
-    func_00001C04(arg1, arg0);
+    for (; n > 0; n--) {
+        if (*a != *b) {
+            return (*a < *b) ? -1 : 1;
+        }
+        a++;
+        b++;
+    }
+    return 0;
+}
+
+void func_00001D58(const void *src, void *dst, s32 n) {
+    func_00001C04(dst, src, n);
 }
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pspnet_resolver", func_00001D7C);
+void func_00001D7C(void *s, s32 n) {
+    u8 *p;
+
+    if (s != NULL) {
+        for (p = s; n > 0; n--)
+            *p++ = 0;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/pspnet_resolver", func_00001DA4);
 
-INCLUDE_ASM("nonmatchings/pspnet_resolver", func_00001E54);
+char *func_00001E54(const char *s, int c) {
+    const char *p;
+
+    c = (char)c;
+    p = s;
+    if (s == NULL) {
+        return NULL;
+    }
+    while (*p++ != '\0') {
+    }
+    p--;
+    do {
+        if (*p == c) {
+            return (char *)p;
+        }
+    } while (s < p--);
+    return NULL;
+}
 #endif
 
 #if FW_VERSION == 152
@@ -534,13 +632,52 @@ s32 func_00001E30(const char *s1, const char *s2, s32 n) {
 #endif
 
 #if FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/pspnet_resolver", func_00001E9C);
+s32 func_00001E9C(const char *s1, const char *s2, s32 n) {
+    if (s1 == NULL || s2 == NULL) {
+        if (s1 == s2)
+            return 0;
+        return (s1 == NULL) ? -1 : 1;
+    }
+    n--;
+    while (n >= 0 && *s1 == *s2++) {
+        if (*s1++ == 0)
+            return 0;
+        n--;
+    }
+    return (n < 0) ? 0 : *s1 - *(s2 - 1);
+}
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pspnet_resolver", func_00001F34);
+char *func_00001F34(char *dst, const char *src, s32 n) {
+    char *d;
+    s32 i;
 
-INCLUDE_ASM("nonmatchings/pspnet_resolver", func_00001FB0);
+    d = dst;
+    if (dst == NULL || src == NULL)
+        return NULL;
+    for (i = 0; i < n; i++) {
+        if ((*d++ = *src++) == 0) {
+            for (i++; i < n; i++)
+                *d++ = 0;
+            return dst;
+        }
+    }
+    return dst;
+}
+
+char *func_00001FB0(const char *s, int c) {
+    c = (char)c;
+    if (s == NULL) {
+        return NULL;
+    }
+    do {
+        if (*s == c) {
+            return (char *)s;
+        }
+    } while (*s++ != '\0');
+    return NULL;
+}
 
 u8 *func_00001FE0(u8 *arg0, u8 *arg1) {
     u8 *var_a1;
@@ -563,5 +700,15 @@ u8 *func_00001FE0(u8 *arg0, u8 *arg1) {
     return var_v0;
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_resolver", func_00002018);
+int func_00002018(const char *s) {
+    int len = 0;
+
+    if (s == NULL) {
+        return 0;
+    }
+    while (*s++ != '\0') {
+        len++;
+    }
+    return len;
+}
 #endif
