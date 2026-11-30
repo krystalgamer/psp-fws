@@ -63,11 +63,17 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00001CA8);
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00001CDC);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", module_start);
+#if FW_VERSION == 100
+s32 module_start(void) {
+    func_00000000();
+    func_00001024(0, 0);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", module_start);
+
 s32 module_stop(void) {
     func_000073DC();
     vsh::RebootLock::Exit();
