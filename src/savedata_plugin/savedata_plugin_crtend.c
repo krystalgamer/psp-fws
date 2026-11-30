@@ -15,7 +15,7 @@ void func_00020510(void) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_crtend", func_00021158);
 #endif
 
-#if FW_VERSION < 201 || FW_VERSION >= 282
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/savedata_plugin_crtend", func_00020568);
 #endif
 
@@ -23,12 +23,14 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_crtend", func_00020568);
 INCLUDE_ASM("nonmatchings/savedata_plugin_crtend", func_00020B3C);
 #endif
 
+#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/savedata_plugin_crtend", D_00022BD8);
+#endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/savedata_plugin_crtend", D_00023828);
 #endif
 
-#if FW_VERSION < 201 || FW_VERSION >= 282
+#if FW_VERSION >= 282
 INCLUDE_RODATA("nonmatchings/savedata_plugin_crtend", D_00022BE0);
 #endif
