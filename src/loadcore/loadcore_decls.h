@@ -98,6 +98,18 @@ typedef struct {
     void *vStubTable; /* 0x14 */
 } SceStubLibraryEntryTable;
 
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152 || FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260 || FW_VERSION == 270 || FW_VERSION == 271 || FW_VERSION == 300 || FW_VERSION == 301 || FW_VERSION == 302 || FW_VERSION == 303 || FW_VERSION == 310 || FW_VERSION == 311 || FW_VERSION == 330 || FW_VERSION == 340 || FW_VERSION == 350 || FW_VERSION == 351 || FW_VERSION == 352
+#define LIBSYM_strlen __asm__("strlen")
+#else
+#define LIBSYM_strlen
+#endif
+
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152 || FW_VERSION == 201
+#define LIBSYM_strncpy __asm__("strncpy")
+#else
+#define LIBSYM_strncpy
+#endif
+
 /* systable.c (1.00 layouts confirmed in the asm) */
 typedef struct SceSysCallEntryTable {
     struct SceSysCallEntryTable *next; /* 0x0 */
@@ -348,8 +360,8 @@ s32 func_00006274(SceSysmemUidCB *type, const char *name, s32 k1, SceSysmemUidCB
 s32 func_00006284(SceUID uid, SceSysmemUidCB *type, SceSysmemUidCB **cb);
 s32 func_0000630C(struct Unk_func_0000630C_0 *arg0);
 u8 *func_00006434(u8 *arg0, u8 *arg1);
-char *func_0000646C(char *dst, const char *src, s32 n);
-s32 func_00006550(const char *s);
+char *func_0000646C(char *dst, const char *src, s32 n) LIBSYM_strncpy;
+s32 func_00006550(const char *s) LIBSYM_strlen;
 s32 func_0000665C(void); /* sceKernelLoadCoreLock */
 s32 func_00006688(); /* sceKernelLoadCoreUnlock(intr) */
 s32 func_000066E8(s32 arg0);
