@@ -348,8 +348,14 @@ void func_0000038C(void) {
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000003A8);
 
-#if FW_VERSION < 103
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000003D8);
+#endif
+
+#if FW_VERSION == 100
+u8 func_000003D8(void) {
+    return (u8) D_0000F170;
+}
 #endif
 
 #if FW_VERSION == 103
@@ -3065,7 +3071,16 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00006384);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/osk_plugin", func_000063F0);
+void func_000063F0(void *arg0) {
+    s32 temp_v0;
+
+    temp_v0 = M2C_FIELD(arg0, s32 *, 8);
+    if (temp_v0 != 0) {
+        _ZdlPv(temp_v0);
+    }
+    func_0000967C();
+    scePaf_F93D4E1F(M2C_FIELD(arg0, s32 *, 0x420));
+}
 #endif
 
 #if FW_VERSION == 102
@@ -4776,9 +4791,19 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_0000C990);
 
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00009724);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000097DC);
+#endif
 
+#if FW_VERSION == 100
+s32 func_000097DC(void) {
+    return D_0000F388;
+}
+#endif
+
+#if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000097E8);
 #endif
 
