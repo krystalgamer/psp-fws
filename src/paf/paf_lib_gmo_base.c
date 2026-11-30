@@ -16,13 +16,19 @@ INCLUDE_ASM("nonmatchings/paf_lib_gmo_base", func_0015A1E8);
 
 INCLUDE_ASM("nonmatchings/paf_lib_gmo_base", func_0015A210);
 
-INCLUDE_ASM("nonmatchings/paf_lib_gmo_base", func_0015A228);
+void func_0015A228(s32 arg0) {
+    func_0015A26C(arg0, 0);
+}
 
 INCLUDE_ASM("nonmatchings/paf_lib_gmo_base", func_0015A244);
 
 INCLUDE_ASM("nonmatchings/paf_lib_gmo_base", func_0015A26C);
 
-INCLUDE_ASM("nonmatchings/paf_lib_gmo_base", func_0015A290);
+void func_0015A290(s32 *arg0) {
+    if (arg0 != NULL) {
+        *arg0 = 0;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/paf_lib_gmo_base", func_0015A2A0);
 

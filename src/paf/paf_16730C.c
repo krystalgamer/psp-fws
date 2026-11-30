@@ -2,12 +2,12 @@
 #include "common.h"
 #include "paf_decls.h"
 
-#if FW_VERSION != 151
-INCLUDE_ASM("nonmatchings/paf_16730C", sceRegRemoveKey);
-#else
+#if FW_VERSION == 151 || (FW_VERSION >= 200 && FW_VERSION < 270)
 void sceRegRemoveKey(void) {
 
 }
+#else
+INCLUDE_ASM("nonmatchings/paf_16730C", sceRegRemoveKey);
 #endif
 
 INCLUDE_ASM("nonmatchings/paf_16730C", func_00167320);

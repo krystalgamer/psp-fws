@@ -8221,6 +8221,7 @@ M2C_UNK func_0015B9B0(s32);
 s32 func_0015BEB4(void);
 void func_0015BEBC(void);
 M2C_UNK func_0015BEC4(s32);
+void *func_0015C824( void *src, short *val );
 void *func_0015C854( void *src, int *val );
 void func_0015C8A0( void *dst, void *src, int width, int height );
 void func_0015C92C( void *dst, void *src, int width, int height );

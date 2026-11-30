@@ -15,15 +15,46 @@ INCLUDE_ASM("nonmatchings/paf_150_gmo_base", func_0015A1E8);
 
 INCLUDE_ASM("nonmatchings/paf_150_gmo_base", func_0015A210);
 
-INCLUDE_ASM("nonmatchings/paf_150_gmo_base", func_0015A228);
+void func_0015A228(s32 arg0) {
+    func_0015A26C(arg0, 0);
+}
 
-INCLUDE_ASM("nonmatchings/paf_150_gmo_base", func_0015A244);
+void func_0015A244(s32 arg0, struct Unk_func_0015A244_1 *arg1) {
+    s32 var_v0;
 
-INCLUDE_ASM("nonmatchings/paf_150_gmo_base", func_0015A26C);
+    var_v0 = 0;
+    if (arg1 != NULL) {
+        var_v0 = arg1->unk4;
+    }
+    func_0015A26C(arg0, var_v0);
+}
 
-INCLUDE_ASM("nonmatchings/paf_150_gmo_base", func_0015A290);
+void func_0015A26C(s32 arg0, M2C_UNK arg1) {
+    func_0015A2D8(arg1, arg0);
+}
 
-INCLUDE_ASM("nonmatchings/paf_150_gmo_base", func_0015A2A0);
+void func_0015A290(s32 *arg0) {
+    if (arg0 != NULL) {
+        *arg0 = 0;
+    }
+}
+
+void func_0015A2A0(void **arg0) {
+    void *temp_v0;
+    void *var_v1;
+
+    if (arg0 != NULL) {
+        var_v1 = *arg0;
+        if (var_v1 != NULL) {
+            do {
+                temp_v0 = M2C_FIELD(var_v1, void **, 0);
+                M2C_FIELD(var_v1, s32 *, 4) = 0;
+                var_v1 = temp_v0;
+            } while (temp_v0 != NULL);
+        }
+        *arg0 = NULL;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/paf_150_gmo_base", func_0015A2D0);
 

@@ -468,7 +468,8 @@ INCLUDE_ASM("nonmatchings/paf_152_libgum", sceRegFlushCategory);
 
 INCLUDE_ASM("nonmatchings/paf_152_libgum", sceRegCreateKey);
 
-INCLUDE_ASM("nonmatchings/paf_152_libgum", sceRegSetKeyValue);
+void sceRegSetKeyValue(void) {
+}
 
 INCLUDE_ASM("nonmatchings/paf_152_libgum", sceRegGetKeyInfo);
 
