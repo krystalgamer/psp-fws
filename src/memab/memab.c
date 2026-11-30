@@ -1,8 +1,6 @@
 #include "common.h"
 #include "memab_decls.h"
-#if FW_VERSION <= 152
 #include "memab_tony.h"
-#endif
 
 #if FW_VERSION < 104
 void func_00000000(u8 *dst, const u8 *a, u32 alen, const u8 *b, u32 blen, const u8 *c, u32 clen, const u8 *d, u32 dlen)

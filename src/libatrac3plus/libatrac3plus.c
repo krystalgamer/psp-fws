@@ -5,9 +5,7 @@
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "libatrac3plus_decls.h"
-#if FW_VERSION <= 152
 #include "libatrac3plus_tony.h"
-#endif
 
 #if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/libatrac3plus", sceAtracReinit);
