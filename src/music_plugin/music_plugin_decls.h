@@ -1330,6 +1330,10 @@ typedef struct { u16 a; s16 b; } MusicU16Pair;
 typedef struct { s32 unk0; s32 unk4; } MusicPair_000620A8;
 typedef struct { MusicListNode *head; s32 size; } MusicList;
 
+typedef struct { s32 pad[5]; s32 *id; } MusicKObj18;
+typedef struct { s32 pad[4]; s32 *id; } MusicKObj14;
+typedef struct { s32 pad[3]; s32 *id; } MusicKObj10;
+
 #ifndef __cplusplus
 typedef struct Class_0005CDA0 Class_0005CDA0;
 typedef struct Class_0005CE98 Class_0005CE98;
@@ -1964,6 +1968,7 @@ extern s32 D_0005D138;
 extern MusicU16Pair D_0005D968[];
 extern u8 D_0005D9A0[];
 extern s32 D_0005DE90;
+extern M2C_UNK D_0005DFA0;
 extern s32 D_0005DFF8;
 extern s32 D_0005E020;
 extern s32 D_0005E038;
@@ -2043,6 +2048,9 @@ extern s32 D_000616BC;
 extern s32 D_00061834;
 extern M2C_UNK D_000618B0;
 extern s32 D_000618BC;
+extern MusicKObj10 D_000618CC[];
+extern MusicKObj14 D_0006190C[];
+extern MusicKObj18 D_00061984[];
 #if FW_VERSION == 100
 extern u8 D_00061C58;
 #endif
@@ -2987,9 +2995,9 @@ u8 func_00029CDC(void);
 s32 func_00029ED4(s32 arg0);
 s32 func_00029EDC(void);
 s32 func_00029F74(s32);
-s32 func_0002A070(s32);
-s32 func_0002A160(s32);
-s32 func_0002A25C(s32);
+s32 func_0002A070(u32 arg0);
+s32 func_0002A160(u32 arg0);
+s32 func_0002A25C(u32 arg0);
 s32 func_0002A308(void);
 s32 func_0002A394(void);
 s32 func_0002A420(void);
@@ -3011,6 +3019,8 @@ void func_0002A9EC(s32 **arg0);
 s32 func_0002ADB0(s32, s32);
 s32 func_0002B3D8(void);
 s32 func_0002B3E4(void);
+void func_0002B3F0(void *arg0);
+void func_0002B454(void *arg0);
 void func_0002C3A4(M2C_UNK **arg0);
 void func_0002C3CC(M2C_UNK **arg0);
 s32 func_0002C7A8(void);
