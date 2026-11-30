@@ -104,9 +104,26 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00018D60);
 
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_000174F4);
+#endif
 
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00017660);
-#else
+#endif
+
+#if FW_VERSION == 100
+void func_00017660(void *arg0) {
+    s32 temp_v0;
+
+    temp_v0 = M2C_FIELD(arg0, s32 *, 4);
+    if (temp_v0 == 0) {
+
+    } else {
+        _ZdaPv(temp_v0);
+    }
+}
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002C288);
 #endif
 
@@ -150,9 +167,28 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00019868);
 INCLUDE_RODATA("nonmatchings/photo_plugin_02BC40", D_00032C50);
 #endif
 
+#if FW_VERSION >= 103
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002CA60);
+#else
+void func_0002CA60(void *arg0) {
+    s32 temp_v0;
 
+    temp_v0 = M2C_FIELD(arg0, s32 *, 4);
+    if (temp_v0 == 0) {
+
+    } else {
+        _ZdaPv(temp_v0);
+    }
+}
+#endif
+
+#if FW_VERSION >= 103
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_000176C0);
+#else
+s32 func_000176C0(void *arg0) {
+    return *M2C_FIELD(arg0, s32 **, 4);
+}
+#endif
 
 u16 func_0002CA9C(struct Unk_func_0002CA9C_0 *arg0) {
     return *arg0->unk4;
@@ -499,7 +535,16 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001ADD0);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00018E38);
+void func_00018E38(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    if (arg0 != 0) {
+
+    } else {
+        func_0001A814(arg1, arg2);
+        if (arg3 == 0) {
+            func_00017DC4(arg1);
+        }
+    }
+}
 #endif
 
 #if FW_VERSION == 103
@@ -656,11 +701,19 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001AF78);
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001951C);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00019544);
 #endif
 
 #if FW_VERSION == 100
+void func_00019544(s32 arg0, s32 arg1) {
+    if (arg0 != 0) {
+
+    } else {
+        func_000193F8(arg1);
+    }
+}
+
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00019574);
 #endif
 
