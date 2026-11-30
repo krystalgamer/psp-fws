@@ -3025,6 +3025,7 @@ void save_rte(u8 *option, struct in_addr dst);
 s32 sb_lock(struct sockbuf *sb);
 void sbappend(struct sockbuf *sb, struct mbuf *m);
 s32 sbappendaddr(struct sockbuf *sb, struct sockaddr *asa, struct mbuf *m0, struct mbuf *control);
+s32 sbappendcontrol(struct sockbuf *sb, struct mbuf *m0, struct mbuf *control);
 __inline void sbappendrecord(struct sockbuf *sb, struct mbuf *m0);
 void sbcompress(struct sockbuf *sb, struct mbuf *m, struct mbuf *n);
 struct mbuf *sbcreatecontrol(void *p, s32 size, s32 type, s32 level);

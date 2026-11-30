@@ -28,3 +28,4 @@ sysctl_quad = 0x0000864C; // type:func
 sysctl_rdquad = 0x00008708; // type:func
 sysctl_rdstring = 0x0000877C; // type:func
 sysctl_struct = 0x00008824; // type:func
+sbappendcontrol = 0x00004C90; // type:func

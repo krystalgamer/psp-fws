@@ -397,6 +397,7 @@
   "sb_lock": "s32 sb_lock(struct sockbuf *sb);",
   "sbappend": "void sbappend(struct sockbuf *sb, struct mbuf *m);",
   "sbappendaddr": "s32 sbappendaddr(struct sockbuf *sb, struct sockaddr *asa, struct mbuf *m0, struct mbuf *control);",
+  "sbappendcontrol": "s32 sbappendcontrol(struct sockbuf *sb, struct mbuf *m0, struct mbuf *control);",
   "sbappendrecord": "__inline void sbappendrecord(struct sockbuf *sb, struct mbuf *m0);",
   "sbcompress": "void sbcompress(struct sockbuf *sb, struct mbuf *m, struct mbuf *n);",
   "sbcreatecontrol": "struct mbuf *sbcreatecontrol(void *p, s32 size, s32 type, s32 level);",

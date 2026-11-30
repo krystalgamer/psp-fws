@@ -1016,6 +1016,34 @@ void sbinsertoob(struct sockbuf *sb, struct mbuf *m0) {
 
 INCLUDE_ASM("nonmatchings/pspnet_inet", sbappendaddr);
 
+#if FW_VERSION < 201
+s32 sbappendcontrol(struct sockbuf *sb, struct mbuf *m0, struct mbuf *control) {
+    struct mbuf *m, *n;
+    s32 space = 0;
+
+    for (m = control;; m = m->m_next) {
+        space += m->m_len;
+        if (m->m_next == 0)
+            break;
+    }
+    n = m;
+    for (m = m0; m; m = m->m_next)
+        space += m->m_len;
+    if (space > sbspace(sb))
+        return 0;
+    n->m_next = m0;
+    for (m = control; m; m = m->m_next)
+        sballoc(sb, m);
+    if ((n = sb->sb_mb) != NULL) {
+        while (n->m_nextpkt)
+            n = n->m_nextpkt;
+        n->m_nextpkt = control;
+    } else
+        sb->sb_mb = control;
+    return 1;
+}
+#endif
+
 INCLUDE_ASM("nonmatchings/pspnet_inet", sbcompress);
 
 void sbflush(struct sockbuf *sb) {
