@@ -28,6 +28,7 @@ static inline u32 pspSetGp(u32 gp) {
     return old;
 }
 
+extern s32 D_00002030[];
 extern s32 D_00002078;
 extern struct D_00002080_s D_00002080;
 extern s32 D_0000213C;
