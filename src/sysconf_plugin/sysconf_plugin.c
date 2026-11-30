@@ -1318,16 +1318,12 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000019A4);
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
-void func_00001C54(M2C_UNK **arg0) {
-    *arg0 = &D_000187C8;
-}
-
-void func_00001C64(M2C_UNK **arg0) {
-    *arg0 = &D_000187C8;
-    operator delete((void *) (arg0));
+Class_000187C8::~Class_000187C8() {
 }
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin", D_000187C8);
+
+__asm__(".globl _ZTV14Class_000187C8\n_ZTV14Class_000187C8 = D_000187C8 - 8\n");
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -1410,16 +1406,12 @@ void func_00001B08(s32 arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00001B58);
 
-void func_00001C0C(M2C_UNK **arg0) {
-    *arg0 = &D_0001A668;
-}
-
-void func_00001C1C(M2C_UNK **arg0) {
-    *arg0 = &D_0001A668;
-    operator delete((void *) (arg0));
+Class_0001A668::~Class_0001A668() {
 }
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin", D_0001A668);
+
+__asm__(".globl _ZTV14Class_0001A668\n_ZTV14Class_0001A668 = D_0001A668 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin", D_0001A670);
 #endif
@@ -3369,8 +3361,8 @@ void func_00007744(void) {
     void *temp_s1;
 
     temp_s1 = D_0001F320;
-    _ZN3paf4View8PageOpenEPKcii((s32) temp_s1, *(s32 *)((D_0001309C * 4) + (char *)&D_000130A0), 0, 0);
-    _ZN3paf4View12PageActivateEPKc(temp_s1, *(s32 *)((D_0001309C * 4) + (char *)&D_000130A0));
+    ((paf::View *) ((s32) temp_s1))->paf::View::PageOpen((char const*) (*(s32 *)((D_0001309C * 4) + (char *)&D_000130A0)), 0, 0);
+    ((paf::View *) (temp_s1))->paf::View::PageActivate((char const*) (*(s32 *)((D_0001309C * 4) + (char *)&D_000130A0)));
 }
 #else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00007744);

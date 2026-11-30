@@ -38,6 +38,14 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV16Class_000049F8_2 is data (vptr = label - 8 + 8) */
+class Class_000049F8_2 : public Class_000047C8 {
+public:
+    virtual ~Class_000049F8_2();
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_00004AC8 is data (vptr = label - 8 + 8) */
 class Class_00004AC8 {
 public:
@@ -92,9 +100,15 @@ struct Unk_func_00001120_0 {
 
 #ifndef __cplusplus
 typedef struct Class_000047C8 Class_000047C8;
+typedef struct Class_000049F8_2 Class_000049F8_2;
 typedef struct Class_00004AC8 Class_00004AC8;
 typedef struct Class_00004AF0 Class_00004AF0;
 struct Class_000047C8 {
+    void *vptr;
+    s32 unk4;
+    s32 unk8;
+};
+struct Class_000049F8_2 {
     void *vptr;
     s32 unk4;
     s32 unk8;

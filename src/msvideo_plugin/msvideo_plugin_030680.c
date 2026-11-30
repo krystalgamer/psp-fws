@@ -61,7 +61,11 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_000307C0);
 #if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_030680", D_00048EB0);
 
+__asm__(".globl _ZTV14Class_00048EB0\n_ZTV14Class_00048EB0 = D_00048EB0 - 8\n");
+
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_030680", D_00048EF0);
+
+__asm__(".globl _ZTV14Class_00048EF0\n_ZTV14Class_00048EF0 = D_00048EF0 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_030680", D_00048F28);
 

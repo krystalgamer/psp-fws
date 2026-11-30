@@ -1,5 +1,6 @@
 /* lang: c++ */
-/* cflags: -Os */
+/* cflags: -Os -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "photo_plugin_decls.h"
 
@@ -146,13 +147,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_012A1C", func_00013418);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_012A1C", func_000134E4);
 
-void func_00013504(M2C_UNK **arg0) {
-    *arg0 = &D_0002FE68;
-}
-
-void func_00013514(M2C_UNK **arg0) {
-    *arg0 = &D_0002FE68;
-    operator delete((void *) ((s32) arg0));
+Class_0002FE68::~Class_0002FE68() {
 }
 
 void func_0001353C(M2C_UNK **arg0) {
@@ -160,13 +155,7 @@ void func_0001353C(M2C_UNK **arg0) {
     operator delete((void *) ((s32) arg0));
 }
 
-void func_00013564(M2C_UNK **arg0) {
-    *arg0 = &D_0002FE68;
-}
-
-void func_00013574(M2C_UNK **arg0) {
-    *arg0 = &D_0002FE68;
-    operator delete((void *) ((s32) arg0));
+Class_0002FE68_2::~Class_0002FE68_2() {
 }
 
 void func_0001359C(M2C_UNK **arg0) {
@@ -203,6 +192,10 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_012A1C", D_0002FE38);
 #if FW_VERSION >= 280
 INCLUDE_RODATA("nonmatchings/photo_plugin_012A1C", D_0002FE68);
 
+__asm__(".globl _ZTV16Class_0002FE68_2\n_ZTV16Class_0002FE68_2 = D_0002FE68 - 8\n");
+
+__asm__(".globl _ZTV14Class_0002FE68\n_ZTV14Class_0002FE68 = D_0002FE68 - 8\n");
+
 INCLUDE_RODATA("nonmatchings/photo_plugin_012A1C", D_00030740);
 #endif
 
@@ -210,6 +203,10 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_012A1C", D_00030740);
 INCLUDE_RODATA("nonmatchings/photo_plugin_012A1C", D_0002FE50);
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_012A1C", D_0002FE68);
+
+__asm__(".globl _ZTV16Class_0002FE68_2\n_ZTV16Class_0002FE68_2 = D_0002FE68 - 8\n");
+
+__asm__(".globl _ZTV14Class_0002FE68\n_ZTV14Class_0002FE68 = D_0002FE68 - 8\n");
 #endif
 
 #if FW_VERSION >= 201

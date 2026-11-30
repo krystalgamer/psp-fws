@@ -518,36 +518,20 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_000189C8);
 #endif
 
 #if FW_VERSION == 201
-void _ZN14Class_000657F8C2Ev(struct Unk_func_00059F54_0 *arg0) {
+Class_000657F8::Class_000657F8() {
     s32 temp_v0;
 
-    arg0->unk0 = &D_000657F8;
-    arg0->unk790 = -1;
-    arg0->unk780 = 0;
-    arg0->unk784 = 0;
-    arg0->unk788 = 0;
-    arg0->unk78C = 0;
-    sce_paf_private_memset((u8 *)arg0 + 4, 0, 0x74);
-    sce_paf_private_memset((u8 *)arg0 + 0x78, 0, 0x708);
+    this->unk790 = -1;
+    this->unk780 = 0;
+    this->unk784 = 0;
+    this->unk788 = 0;
+    this->unk78C = 0;
+    sce_paf_private_memset((u8 *)this + 4, 0, 0x74);
+    sce_paf_private_memset((u8 *)this + 0x78, 0, 0x708);
     temp_v0 = ((s32) operator new[]((unsigned int) (0xD000)));
-    arg0->unk780 = temp_v0;
-    arg0->unk784 = 0x400;
-}
+    this->unk780 = temp_v0;
+    this->unk784 = 0x400;
 
-void _ZN14Class_000657F8C1Ev(struct Unk_func_00059FCC_0 *arg0) {
-    s32 temp_v0;
-
-    arg0->unk0 = &D_000657F8;
-    arg0->unk790 = -1;
-    arg0->unk780 = 0;
-    arg0->unk784 = 0;
-    arg0->unk788 = 0;
-    arg0->unk78C = 0;
-    sce_paf_private_memset((u8 *)arg0 + 4, 0, 0x74);
-    sce_paf_private_memset((u8 *)arg0 + 0x78, 0, 0x708);
-    temp_v0 = ((s32) operator new[]((unsigned int) (0xD000)));
-    arg0->unk780 = temp_v0;
-    arg0->unk784 = 0x400;
 }
 
 Class_000657F8::~Class_000657F8() {
@@ -694,13 +678,33 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_00049478);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_000494B8);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_00049568);
+#endif
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_00049618);
+#if FW_VERSION >= 250 && FW_VERSION < 280
+INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", _ZN16Class_00062138_2D2Ev);
+#endif
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_00049644);
+#if FW_VERSION >= 280 && FW_VERSION < 300
+INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", _ZN16Class_00061BA0_2D2Ev);
+#endif
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_00049670_v250);
+#if FW_VERSION >= 250 && FW_VERSION < 280
+INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", _ZN16Class_00062138_2D1Ev);
+#endif
 
+#if FW_VERSION >= 280 && FW_VERSION < 300
+INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", _ZN16Class_00061BA0_2D1Ev);
+#endif
+
+#if FW_VERSION >= 250 && FW_VERSION < 280
+INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", _ZN16Class_00062138_2D0Ev);
+#endif
+
+#if FW_VERSION >= 280 && FW_VERSION < 300
+INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", _ZN16Class_00061BA0_2D0Ev);
+#endif
+
+#if FW_VERSION >= 250 && FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_000496B0);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_00049724);

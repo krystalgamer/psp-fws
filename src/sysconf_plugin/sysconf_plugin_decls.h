@@ -7,6 +7,7 @@
 #ifdef __cplusplus
 #include "paf.h"
 #include "vsh.h"
+#pragma interface
 extern "C" {
 #endif
 
@@ -48,6 +49,22 @@ namespace vsh {
     RetByValue SetButtonNavigationString_Enter(wchar_t const*);
 }
 }
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000187C8 is data (vptr = label - 8 + 8) */
+class Class_000187C8 {
+public:
+    virtual ~Class_000187C8();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0001A668 is data (vptr = label - 8 + 8) */
+class Class_0001A668 {
+public:
+    virtual ~Class_0001A668();
+};
 #endif
 
 #ifdef __cplusplus
@@ -171,9 +188,17 @@ typedef float f32;
 typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
+typedef struct Class_000187C8 Class_000187C8;
+typedef struct Class_0001A668 Class_0001A668;
 typedef struct Class_0001EF18 Class_0001EF18;
 typedef struct PageManager PageManager;
 typedef struct PhHandler PhHandler;
+struct Class_000187C8 {
+    void *vptr;
+};
+struct Class_0001A668 {
+    void *vptr;
+};
 struct Class_0001EF18 {
     void *vptr;
 };
@@ -250,6 +275,10 @@ extern M2C_UNK func_00009B00;
 M2C_UNK InputDevice_PspPad_Lock(...);
 M2C_UNK InputDevice_PspPad_Unlock(...);
 M2C_UNK Job_Start(M2C_UNK, s32 (*)(), M2C_UNK, M2C_UNK, M2C_UNK, void (*)());
+void _ZN14Class_000187C8D0Ev(M2C_UNK **arg0);
+void _ZN14Class_000187C8D1Ev(M2C_UNK **arg0);
+void _ZN14Class_0001A668D0Ev(M2C_UNK **arg0);
+void _ZN14Class_0001A668D1Ev(M2C_UNK **arg0);
 M2C_UNK _ZN3paf4View12PageActivateEPKc(void *self, char *);
 M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(s32, M2C_UNK *);
 M2C_UNK _ZN3paf4View8PageOpenEPKcii(s32, M2C_UNK *, M2C_UNK, M2C_UNK);

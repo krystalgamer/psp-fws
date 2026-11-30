@@ -40,5 +40,4 @@ func_00003D98 = 0x000041BC; // type:func
 func_00003DF0 = 0x00004214; // type:func
 func_00003E50 = 0x00004274; // type:func
 func_00003EA8 = 0x000042CC; // type:func
-func_00003F08 = 0x0000432C; // type:func
 func_000061D0 = 0x000072D0; // type:func
