@@ -178,7 +178,33 @@ s32 func_00000D20(SceMSstorDev *dev) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/msstor_0001BC", func_00000DD4);
+s32 func_00000DD4(SceMSstorDev *dev) {
+    SceMSstorBootFmt *fmt = D_0000988C;
+    u8 *buf = (u8 *)dev + 0x4660;
+    u8 *ref = &dev->boot[fmt[1].bootOff];
+    u32 n;
+    s32 ret;
+
+    dev->partStart = 0;
+    dev->unk4E64 = 0;
+    ret = func_00007B38(dev, 0, 1, buf);
+    if (ret != 0)
+        return ret;
+    n = buf[0x1C6] | (buf[0x1C7] << 8) | (buf[0x1C8] << 16) | (buf[0x1C9] << 24);
+    if (n < 2)
+        return -15;
+    dev->partStart = n;
+    n = buf[0x1CA] | (buf[0x1CB] << 8) | (buf[0x1CC] << 16) | (buf[0x1CD] << 24);
+    if ((u32)func_00001558((void *)dev) < n + dev->partStart || dev->partStart >= n) {
+        dev->partStart = 0;
+        return -15;
+    }
+    ret = fmt[1].unk8;
+    dev->unk4E64 |= 1;
+    if (memcmp((u8 *)dev + 0x481E, ref, ret) == 0)
+        dev->unk4E64 |= 4;
+    return 0;
+}
 
 s32 func_00000F0C(SceMSstorDev *dev) {
     u8 *buf = (u8 *)dev + 0x4660;
