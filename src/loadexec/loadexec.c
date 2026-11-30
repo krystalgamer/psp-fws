@@ -563,21 +563,7 @@ INCLUDE_ASM("nonmatchings/loadexec", sceKernelCheckExitCallback);
 #endif
 
 #if FW_VERSION >= 260
-#if FW_VERSION <= 152
-s32 sceKernelInvokeExitCallback(void)
-{
-    s32 ret = 0x8002014D;
-
-    if (D_00003060 != 0) {
-        ret = sceKernelNotifyCallback(D_00003060, 0);
-        if (ret < 0)
-            Kprintf("loadexec.c:%s:sceKernelNotifyCallback: 0x%08x [0x%08x]\n", "sceKernelInvokeExitCallback", ret, D_00003060);
-    }
-    return ret;
-}
-#else
 INCLUDE_ASM("nonmatchings/loadexec", sceKernelInvokeExitCallback);
-#endif
 #endif
 
 #if FW_VERSION >= 350
@@ -679,7 +665,21 @@ INCLUDE_ASM("nonmatchings/loadexec", sceKernelUnregisterExitCallback);
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 260)
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151
+s32 sceKernelInvokeExitCallback(void)
+{
+    s32 ret = 0x8002014D;
+
+    if (D_00003060 != 0) {
+        ret = sceKernelNotifyCallback(D_00003060, 0);
+        if (ret < 0)
+            Kprintf("loadexec.c:%s:sceKernelNotifyCallback: 0x%08x [0x%08x]\n", "sceKernelInvokeExitCallback", ret, D_00003060);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/loadexec", sceKernelInvokeExitCallback);
+#endif
 #endif
 
 #if FW_VERSION >= 201
