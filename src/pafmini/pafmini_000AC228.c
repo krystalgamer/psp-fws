@@ -74,6 +74,10 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", sceCccDecodeSJIS);
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AC5B0);
 #endif
 
+#if FW_VERSION < 151
+INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AC72C);
+#endif
+
 #if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00092B34);
 #endif
@@ -100,6 +104,12 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000ACB44);
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", sceCccUTF8toUTF16);
 #endif
 
+#if FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000ACCA0);
+
+INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000ACD78);
+#endif
+
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00091224);
 
@@ -116,7 +126,15 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", sceCccUTF16toUTF8);
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", scePaf_B9383A25);
 
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AD390);
+#endif
+
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", scePaf_F93D4E1F);
+
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AD42C);
+#endif
 
 s32 func_000930BC(void) {
     return 0;
@@ -290,9 +308,13 @@ s32 func_000936C8(struct Unk_func_000936C8_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", scePaf_60CBB63F);
 
+INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000ADA78);
+
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", scePaf_D6CDB3BB);
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00093810);
+
+INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000ADC08);
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000939B8);
 
