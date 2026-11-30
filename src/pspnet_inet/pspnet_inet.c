@@ -1117,9 +1117,51 @@ s32 sbappendcontrol(struct sockbuf *sb, struct mbuf *m0, struct mbuf *control) {
         sb->sb_mb = control;
     return 1;
 }
-#endif
 
+void sbcompress(struct sockbuf *sb, struct mbuf *m, struct mbuf *n) {
+    s32 eor = 0;
+    struct mbuf *o;
+
+    while (m) {
+        eor |= m->m_flags & M_EOR;
+        if (m->m_len == 0 &&
+            (eor == 0 ||
+             (((o = m->m_next) || (o = n)) &&
+              o->m_type == m->m_type))) {
+            m = sceNetMFree(m);
+            continue;
+        }
+        if (n && (n->m_flags & M_EOR) == 0 &&
+            n->m_type == m->m_type &&
+            (((n->m_flags & M_EXT) == 0 &&
+              n->m_data + n->m_len + m->m_len <= (u8 *)n + MSIZE) ||
+             ((~n->m_flags & (M_EXT | M_CLUSTER)) == 0 &&
+              !MCLISREFERENCED(n) &&
+              n->m_data + n->m_len + m->m_len <= n->m_ext.ext_buf + MCLBYTES))) {
+            memcpy(mtod(n, u8 *) + n->m_len, mtod(m, u8 *), m->m_len);
+            n->m_len += m->m_len;
+            sb->sb_cc += m->m_len;
+            m = sceNetMFree(m);
+            continue;
+        }
+        if (n)
+            n->m_next = m;
+        else
+            sb->sb_mb = m;
+        sballoc(sb, m);
+        n = m;
+        m->m_flags &= ~M_EOR;
+        m = m->m_next;
+        n->m_next = 0;
+    }
+    if (eor) {
+        if (n)
+            n->m_flags |= eor;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet", sbcompress);
+#endif
 
 void sbflush(struct sockbuf *sb) {
     while (sb->sb_mbcnt != 0) {
