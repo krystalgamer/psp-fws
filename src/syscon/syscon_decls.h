@@ -50,6 +50,26 @@ typedef struct SceSysconPacket {
 } SceSysconPacket;
 typedef char chk_SceSysconPacket[(sizeof(SceSysconPacket) == 0x60) ? 1 : -1];
 
+s32 sceSysconCmdExec(SceSysconPacket *packet, u32 flags);
+s32 func_0000193C(u32 val, s32 cmd, s32 size);
+static inline s32 rdPolestar(u8 reg, u32 *val) {
+    SceSysconPacket packet;
+    s32 ret;
+
+    packet.tx[0] = 0x4F;
+    packet.tx[1] = 3;
+    packet.tx[2] = reg;
+    ret = sceSysconCmdExec(&packet, 0);
+    if (ret < 0)
+        return ret;
+    *val = 0;
+    memcpy(val, &packet.rx[3], 2);
+    return 0;
+}
+static inline s32 wrPolestar(u8 reg, u32 val) {
+    return func_0000193C(((val & 0xFFFF) << 8) | reg, 0x4E, 5);
+}
+
 extern s32 D_00004454;
 extern s8 D_00004468;
 extern s8 D_00004469;

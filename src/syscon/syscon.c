@@ -1275,7 +1275,20 @@ void sceSysconWritePommelReg(s32 arg0, s32 arg1) {
     func_0000193C(((arg1 & 0xFFFF) << 8) | (arg0 & 0xFF), 0x48, 5);
 }
 
-INCLUDE_ASM("nonmatchings/syscon", sceSysconReadPommelReg);
+s32 sceSysconReadPommelReg(u8 reg, u32 *val) {
+    SceSysconPacket packet;
+    s32 ret;
+
+    packet.tx[0] = 0x49;
+    packet.tx[1] = 3;
+    packet.tx[2] = reg;
+    ret = sceSysconCmdExec(&packet, 0);
+    if (ret < 0)
+        return ret;
+    *val = 0;
+    memcpy(val, &packet.rx[3], 2);
+    return 0;
+}
 
 #if FW_VERSION < 282
 s32 sceSysconGetPowerError(s32 *arg0) {
@@ -1452,7 +1465,20 @@ void sceSysconWritePolestarReg(s32 arg0, s32 arg1) {
     func_0000193C(((arg1 & 0xFFFF) << 8) | (arg0 & 0xFF), 0x4E, 5);
 }
 
-INCLUDE_ASM("nonmatchings/syscon", sceSysconReadPolestarReg);
+s32 sceSysconReadPolestarReg(u8 reg, u32 *val) {
+    SceSysconPacket packet;
+    s32 ret;
+
+    packet.tx[0] = 0x4F;
+    packet.tx[1] = 3;
+    packet.tx[2] = reg;
+    ret = sceSysconCmdExec(&packet, 0);
+    if (ret < 0)
+        return ret;
+    *val = 0;
+    memcpy(val, &packet.rx[3], 2);
+    return 0;
+}
 
 #if FW_VERSION >= 282
 void sceSysconWriteGSensorReg(s32 arg0, s32 arg1) {
@@ -1463,14 +1489,64 @@ INCLUDE_ASM("nonmatchings/syscon", sceSysconReadGSensorReg);
 #endif
 
 #if FW_VERSION < 310
-INCLUDE_ASM("nonmatchings/syscon", sceSysconPermitChargeBattery);
+s32 sceSysconPermitChargeBattery(void) {
+    s32 ret;
+    u32 val;
 
-INCLUDE_ASM("nonmatchings/syscon", sceSysconForbidChargeBattery);
+    ret = rdPolestar(2, &val);
+    if (ret < 0)
+        return ret;
+    val &= ~0x200;
+    ret = wrPolestar(2, val);
+    return ret;
+}
+
+s32 sceSysconForbidChargeBattery(void) {
+    s32 ret;
+    u32 val;
+
+    ret = rdPolestar(2, &val);
+    if (ret < 0)
+        return ret;
+    val |= 0x200;
+    ret = wrPolestar(2, val);
+    return ret;
+}
 #endif
 
-INCLUDE_ASM("nonmatchings/syscon", sceSysconBatteryGetStatusCap);
+s32 sceSysconBatteryGetStatusCap(s32 *status, s32 *cap) {
+    SceSysconPacket packet;
+    s32 ret;
 
-INCLUDE_ASM("nonmatchings/syscon", sceSysconBatteryGetInfo);
+    packet.tx[0] = 0x61;
+    packet.tx[1] = 2;
+    ret = sceSysconCmdExec(&packet, 0);
+    if (ret < 0)
+        return ret;
+    if (status != NULL)
+        *status = packet.rx[3];
+    if (cap != NULL)
+        *cap = (packet.rx[5] << 8) | packet.rx[4];
+    return 0;
+}
+
+s32 sceSysconBatteryGetInfo(s32 *info) {
+    SceSysconPacket packet;
+    s32 ret;
+
+    packet.tx[0] = 0x6D;
+    packet.tx[1] = 2;
+    ret = sceSysconCmdExec(&packet, 0);
+    if (ret < 0)
+        return ret;
+    if (info != NULL) {
+        info[0] = (packet.rx[4] << 8) | packet.rx[3];
+        info[1] = packet.rx[5];
+        info[2] = packet.rx[6];
+        info[3] = packet.rx[7];
+    }
+    return 0;
+}
 
 s32 sceSysconBatteryWriteNVM(u32 addr, u16 data) {
     SceSysconPacket packet;
@@ -1684,7 +1760,18 @@ s32 func_00003B1C(void) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/syscon", sceSysconGetDigitalKey);
+s32 sceSysconGetDigitalKey(s8 *key) {
+    SceSysconPacket packet;
+    s32 ret;
+
+    packet.tx[0] = 2;
+    packet.tx[1] = 2;
+    ret = sceSysconCmdExec(&packet, 0);
+    if (ret < 0)
+        return ret;
+    memcpy(key, &packet.rx[3], 2);
+    return 0;
+}
 
 #if FW_VERSION >= 330
 INCLUDE_ASM("nonmatchings/syscon", func_00003968);
