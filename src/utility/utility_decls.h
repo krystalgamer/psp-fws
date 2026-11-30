@@ -120,6 +120,7 @@ extern s32 D_00006D6C;
 extern s32 D_00006D70;
 extern s32 D_00006D74;
 extern s32 D_00007008;
+extern char D_00007914[];
 extern M2C_UNK D_00007980;
 extern M2C_UNK D_000079A0;
 extern M2C_UNK D_00007BF0;

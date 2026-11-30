@@ -267,6 +267,7 @@
   "D_00006D70": "extern s32 D_00006D70;",
   "D_00006D74": "extern s32 D_00006D74;",
   "D_00007008": "extern s32 D_00007008;",
+  "D_00007914": "extern char D_00007914[];",
   "D_00007980": "extern M2C_UNK D_00007980;",
   "D_000079A0": "extern M2C_UNK D_000079A0;",
   "D_00007BF0": "extern M2C_UNK D_00007BF0;",

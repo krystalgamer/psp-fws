@@ -3542,7 +3542,45 @@ INCLUDE_ASM("nonmatchings/utility", func_00003BF8);
 #if FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/utility", func_000020C0);
 
-INCLUDE_ASM("nonmatchings/utility", func_00002320);
+s32 func_00002320(const char *path, const char *name, s32 value)
+{
+    s32 ret;
+    struct {
+        u32 regtype;
+        char name[256];
+        u32 namelen;
+        u32 unk2;
+        u32 unk3;
+    } param;
+    s32 h;
+    s32 hc;
+
+    memset(&param, 0, sizeof(param));
+    param.regtype = 1;
+    param.unk2 = 1;
+    param.unk3 = 1;
+    ret = sceRegOpenRegistry(&param, 2, &h);
+    if (ret != 0) {
+        ((void (*)(const char *, ...))Kprintf)(D_00007914, ret);
+        return ret;
+    }
+    ret = sceRegOpenCategory(h, path, 2, &hc);
+    if (ret != 0) {
+        sceRegCloseRegistry(h);
+        return ret;
+    }
+    ret = sceRegSetKeyValue(hc, name, &value, 4);
+    if (ret != 0) {
+        sceRegCloseCategory(hc);
+        sceRegCloseRegistry(h);
+        return ret;
+    }
+    sceRegFlushCategory(hc);
+    sceRegCloseCategory(hc);
+    sceRegFlushRegistry(h);
+    sceRegCloseRegistry(h);
+    return 0;
+}
 
 u32 func_00002468(void)
 {
@@ -4572,7 +4610,26 @@ s32 func_000041EC(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/utility", func_00004220);
+s32 func_00004220(s32 hd, const char *name, s32 type, s32 bufsize, s32 size, void *buf)
+{
+    s32 ret = 0;
+    s32 ktype;
+    s32 ksize;
+
+    ret = sceRegGetKeyInfoByName(hd, name, &ktype, &ksize);
+    if (ret < 0)
+        goto out;
+    if (type != ktype)
+        ret = 0x80110683;
+    else if (bufsize < ksize)
+        ret = 0x80110684;
+    else if (size < ksize)
+        ret = 0x80110685;
+    else
+        ret = sceRegGetKeyValueByName(hd, name, buf, size);
+out:
+    return ret;
+}
 
 s32 func_00004318(s32 hd, const char *name, s32 size, void *buf)
 {
