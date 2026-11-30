@@ -101,7 +101,7 @@ s32 func_00003B58(struct Unk_func_00003B58_0 *arg0);
 void func_00003DA0(void);
 void func_00003F24(s32 *arg0, s32 arg1);
 s32 func_00003F2C(void);
-s32 func_00003F80(void);
+void func_00003F80(void);
 s32 func_00003FBC(void);
 void func_00004028(s32 arg0);
 void func_00004064(void);

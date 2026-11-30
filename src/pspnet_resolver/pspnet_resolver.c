@@ -11,9 +11,75 @@
 extern const char D_000022B0[];
 #endif
 
-INCLUDE_ASM("nonmatchings/pspnet_resolver", sceNetResolverStartNtoA);
+#if FW_VERSION < 150
+int sceNetResolverStartNtoA(int rid, const char *hostname, struct SceNetInetInAddr *addr, u_int timeout, int retry)
+{
+	struct _sce_pspnet_resolver_ctx_list *ctx;
+	int s;
+	int ret;
 
+	ret = 0x80410405;
+	if (rid < 0)
+		goto end;
+	ret = 0x80410403;
+	if (hostname == NULL || addr == NULL)
+		goto end;
+	s = sceKernelCpuSuspendIntr();
+	ctx = _sce_pspnet_resolver_get_resolver_ctx(rid, NULL);
+	if (ctx == NULL) {
+		sceKernelCpuResumeIntr(s);
+		ret = 0x80410408;
+		goto end;
+	}
+	if (ctx->resolving > 0) {
+		sceKernelCpuResumeIntr(s);
+		ret = 0x80410409;
+		goto end;
+	}
+	ctx->resolving = 1;
+	sceKernelCpuResumeIntr(s);
+	ret = func_000007D4(ctx, 0, hostname, 0, addr, timeout, retry);
+end:
+	return ret;
+}
+#else
+INCLUDE_ASM("nonmatchings/pspnet_resolver", sceNetResolverStartNtoA);
+#endif
+
+#if FW_VERSION < 150
+int sceNetResolverStartAtoN(int rid, const struct SceNetInetInAddr *addr, char *hostname, size_t hostname_len, u_int timeout, int retry)
+{
+	struct _sce_pspnet_resolver_ctx_list *ctx;
+	int s;
+	int ret;
+
+	ret = 0x80410405;
+	if (rid < 0)
+		goto end;
+	ret = 0x80410403;
+	if (hostname == NULL || addr == NULL)
+		goto end;
+	s = sceKernelCpuSuspendIntr();
+	ctx = _sce_pspnet_resolver_get_resolver_ctx(rid, NULL);
+	if (ctx == NULL) {
+		sceKernelCpuResumeIntr(s);
+		ret = 0x80410408;
+		goto end;
+	}
+	if (ctx->resolving > 0) {
+		sceKernelCpuResumeIntr(s);
+		ret = 0x80410409;
+		goto end;
+	}
+	ctx->resolving = 1;
+	sceKernelCpuResumeIntr(s);
+	ret = func_000007D4(ctx, 1, hostname, hostname_len, (void *)addr, timeout, retry);
+end:
+	return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_resolver", sceNetResolverStartAtoN);
+#endif
 
 INCLUDE_ASM("nonmatchings/pspnet_resolver", sceNetResolverStop);
 
@@ -313,7 +379,30 @@ INCLUDE_ASM("nonmatchings/pspnet_resolver", _sce_pspnet_resolver_get_resolver_ct
 #endif
 
 #if FW_VERSION < 150 || FW_VERSION == 282
-INCLUDE_ASM("nonmatchings/pspnet_resolver", _sce_pspnet_resolver_delete_ctx);
+int _sce_pspnet_resolver_delete_ctx(int rid)
+{
+    struct _sce_pspnet_resolver_ctx_list *e, *prev = NULL;
+    int intr;
+    int ret = 0;
+
+    intr = sceKernelCpuSuspendIntr();
+    if ((e = get_ctx_inline(rid, &prev)) == NULL) {
+        ret = 0x80410408;
+        goto out;
+    }
+    if (e->resolving > 0) {
+        ret = 0x80410409;
+    } else {
+        if (prev == NULL)
+            D_00001F78 = (s32)((struct _sce_pspnet_resolver_ctx_list *)D_00001F78)->next;
+        else
+            prev->next = e->next;
+        sceNetFreeInternal(e);
+    }
+out:
+    sceKernelCpuResumeIntr(intr);
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -431,7 +520,29 @@ INCLUDE_ASM("nonmatchings/pspnet_resolver", func_000010C8);
 INCLUDE_ASM("nonmatchings/pspnet_resolver", send_query_message);
 #endif
 
-INCLUDE_ASM("nonmatchings/pspnet_resolver", func_000011E8);
+s32 func_000011E8(void *ctx, void *buf, s32 *len)
+{
+    u8 from[16];
+    s32 fromlen;
+    s32 ret;
+    s32 err;
+
+    ret = 0x8041040E;
+    if (M2C_FIELD(ctx, s32 *, 0x14) > 0)
+        goto end;
+    ret = sceNetInetRecvfrom(M2C_FIELD(ctx, s32 *, 0x10), buf, *len, 0, from, &fromlen);
+    if (ret >= 0) {
+        *len = ret;
+        goto end;
+    }
+    err = sceNetInetGetErrno();
+    ret = 0x8041040E;
+    if (err == 4)
+        goto end;
+    ret = (err == 11) ? 0x80410410 : 0x8041040F;
+end:
+    return ret;
+}
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_resolver", func_0000131C);
@@ -665,9 +776,23 @@ void *func_00001CEC(void *s, int c, int n) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/pspnet_resolver", func_00001CA4);
+int func_00001CA4(const void *s1, const void *s2, int n) {
+    const unsigned char *a = s1;
+    const unsigned char *b = s2;
 
-INCLUDE_ASM("nonmatchings/pspnet_resolver", func_00001CEC_h);
+    for (; n > 0; n--) {
+        if (*a != *b) {
+            return (*a < *b) ? -1 : 1;
+        }
+        a++;
+        b++;
+    }
+    return 0;
+}
+
+void func_00001CEC_h(const void *src, void *dst, s32 n) {
+    func_00001C04(dst, src, n);
+}
 #endif
 
 #if FW_VERSION < 152

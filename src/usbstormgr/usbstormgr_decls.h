@@ -55,6 +55,7 @@ struct Unk_func_000001CC_1 {
 };
 
 extern M2C_UNK D_00004B00;
+extern u32 *D_00004B48;
 extern struct D_00005150_s D_00005150;
 extern M2C_UNK D_00005170;
 extern M2C_UNK D_000051A0_v250;

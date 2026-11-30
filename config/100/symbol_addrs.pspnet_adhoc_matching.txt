@@ -71,3 +71,4 @@ pmp_keepalive_handler = 0x00002318; // type:func
 _sce_pspnet_pmp_lockterm = 0x00002624; // type:func
 _sce_pspnet_pmp_malloc_term = 0x00002770; // type:func
 _sce_pspnet_adhoc_matching_pool_maxalloc = 0x0000284C; // type:func
+memcpy = 0x00002ED8; // type:func rom:0x2F58
