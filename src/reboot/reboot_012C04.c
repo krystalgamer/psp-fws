@@ -320,14 +320,8 @@ s32 func_00013AAC(u32 mask, s32 on) {
 }
 #else
 INCLUDE_ASM("nonmatchings/reboot_012C04", func_00013AAC);
-
-INCLUDE_ASM("nonmatchings/reboot_012C04", func_00013AD8);
-
-INCLUDE_ASM("nonmatchings/reboot_012C04", func_0001404C);
 #endif
 
+#if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/reboot_012C04", D_00016C14);
-
-#if FW_VERSION >= 150
-INCLUDE_RODATA("nonmatchings/reboot_012C04", D_00016CE0);
 #endif
