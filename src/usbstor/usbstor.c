@@ -329,7 +329,22 @@ INCLUDE_ASM("nonmatchings/usbstor", func_00001908);
 INCLUDE_ASM("nonmatchings/usbstor", func_00001A0C);
 #endif
 
+#if FW_VERSION <= 152
+void func_00001B0C(void)
+{
+    s32 i;
+
+    for (i = 0; i < ((UsbstorCtx *)&D_000029F0)->nluns; i++) {
+        UsbstorLun *l = ((UsbstorCtx *)&D_000029F0)->luns[i];
+        if (l->cb != NULL)
+            l->cb(2, ((UsbstorCtx *)&D_000029F0)->cbarg);
+    }
+    ((UsbstorCtx *)&D_000029F0)->flags &= ~1;
+    sceKernelSetEventFlag(((UsbstorCtx *)&D_000029F0)->evf, 2);
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstor", func_00001B0C);
+#endif
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/usbstor", func_00001BB0);
