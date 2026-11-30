@@ -4,5 +4,12 @@
 #include "reboot_decls.h"
 
 #if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/reboot_002A28", func_00002A28);
+void func_00002A28(void *dst, u32 size) {
+    s32 *p = dst;
+    u32 n = size >> 2;
+    while (n != 0) {
+        n--;
+        *p++ = 0;
+    }
+}
 #endif

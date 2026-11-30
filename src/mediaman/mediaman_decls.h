@@ -139,7 +139,7 @@ s32 sceUmdEnableUMDDetectIntr(void);
 s32 sceUmdGetAssignedFlag(void);
 s32 sceUmdGetDetectUMDCallBackId(void);
 s32 sceUmdGetDiscInfo(s32 *arg0);
-void sceUmdGetDriveStat(void);
+s32 sceUmdGetDriveStat(void);
 M2C_UNK sceUmdGetDriveStatus();
 s32 sceUmdGetSuspendResumeMode(void);
 s32 sceUmdGetUserEventFlagId(void);

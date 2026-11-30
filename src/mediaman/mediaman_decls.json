@@ -46,7 +46,7 @@
   "sceUmdGetAssignedFlag": "s32 sceUmdGetAssignedFlag(void);",
   "sceUmdGetDetectUMDCallBackId": "s32 sceUmdGetDetectUMDCallBackId(void);",
   "sceUmdGetDiscInfo": "s32 sceUmdGetDiscInfo(s32 *arg0);",
-  "sceUmdGetDriveStat": "void sceUmdGetDriveStat(void);",
+  "sceUmdGetDriveStat": "s32 sceUmdGetDriveStat(void);",
   "sceUmdGetDriveStatus": "M2C_UNK sceUmdGetDriveStatus();",
   "sceUmdGetSuspendResumeMode": "s32 sceUmdGetSuspendResumeMode(void);",
   "sceUmdGetUserEventFlagId": "s32 sceUmdGetUserEventFlagId(void);",

@@ -5513,7 +5513,26 @@ M2C_UNK *func_0000BB14(void) {
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/libhttp", func_0000BB20);
+void *func_0000BB20(const void *s, int c, int n) {
+    const unsigned char *p = s;
+    const unsigned char *r;
+    unsigned char ch;
+
+    ch = c;
+    if (p != NULL) {
+        r = NULL;
+        while (n > 0) {
+            r = p;
+            n--;
+            if (*p++ == ch) {
+                goto found;
+            }
+        }
+    }
+    r = NULL;
+found:
+    return (void *)r;
+}
 
 int func_0000BB58(const void *s1, const void *s2, int n) {
     const unsigned char *a = s1;
@@ -5572,7 +5591,18 @@ void *func_0000BBCC(void *s, int c, int n) {
 
 INCLUDE_ASM("nonmatchings/libhttp", func_0000BBF8);
 
-INCLUDE_ASM("nonmatchings/libhttp", func_0000BC98);
+s32 func_0000BC98(const char *s1, const char *s2) {
+    if (s1 == NULL || s2 == NULL) {
+        if (s1 == s2)
+            return 0;
+        return (s1 == NULL) ? -1 : 1;
+    }
+    while (*s1 == *s2++) {
+        if (*s1++ == 0)
+            return 0;
+    }
+    return *s1 - *(s2 - 1);
+}
 
 INCLUDE_ASM("nonmatchings/libhttp", func_0000BD18);
 
@@ -5611,7 +5641,20 @@ INCLUDE_ASM("nonmatchings/libhttp", func_0000BE6C);
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/libhttp", func_0000D1A8);
+s32 func_0000D1A8(const char *s1, const char *s2, s32 n) {
+    if (s1 == NULL || s2 == NULL) {
+        if (s1 == s2)
+            return 0;
+        return (s1 == NULL) ? -1 : 1;
+    }
+    n--;
+    while (n >= 0 && *s1 == *s2++) {
+        if (*s1++ == 0)
+            return 0;
+        n--;
+    }
+    return (n < 0) ? 0 : *s1 - *(s2 - 1);
+}
 #endif
 
 #if FW_VERSION < 151
@@ -5621,7 +5664,22 @@ INCLUDE_ASM("nonmatchings/libhttp", func_0000BED4);
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/libhttp", func_0000BF6C);
 
-INCLUDE_ASM("nonmatchings/libhttp", func_0000C030);
+char *func_0000C030(char *dst, const char *src, s32 n) {
+    char *d;
+    s32 i;
+
+    d = dst;
+    if (dst == NULL || src == NULL)
+        return NULL;
+    for (i = 0; i < n; i++) {
+        if ((*d++ = *src++) == 0) {
+            for (i++; i < n; i++)
+                *d++ = 0;
+            return dst;
+        }
+    }
+    return dst;
+}
 
 char *func_0000C0AC(const char *s, int c) {
     c = (char)c;
@@ -5638,7 +5696,22 @@ char *func_0000C0AC(const char *s, int c) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/libhttp", func_0000DD2C);
+char *func_0000DD2C(const char *s, s32 c) {
+    const char *p;
+    char ch = c;
+
+    p = s;
+    if (s == NULL)
+        return NULL;
+    while (*p++ != 0)
+        ;
+    p--;
+    do {
+        if (*p == ch)
+            return (char *)p;
+    } while (s < p--);
+    return NULL;
+}
 #endif
 
 #if FW_VERSION < 201

@@ -2058,9 +2058,19 @@ INCLUDE_ASM("nonmatchings/registry", func_000058D8);
 INCLUDE_ASM("nonmatchings/registry", regCreateFile);
 
 INCLUDE_ASM("nonmatchings/registry", regOpenFile);
+#endif
 
+#if FW_VERSION == 102
+s32 regCloseFile(s32 arg0) {
+    return -(sceIoClose(arg0) < 0);
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/registry", regCloseFile);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/registry", regRemoveFile);
 
 INCLUDE_ASM("nonmatchings/registry", regWriteFile);

@@ -26,7 +26,7 @@
   "func_00000CB0": "s32 func_00000CB0(void);",
   "func_00000D54": "s32 func_00000D54(void *func, void *arg, s32 *id);",
   "func_00000D60": "s32 func_00000D60(s32, s32, s32, s32);",
-  "func_00000E28": "s32 func_00000E28(s32 id);",
+  "func_00000E28": "s32 func_00000E28(s32 connIndex);",
   "func_00000EC8": "s32 func_00000EC8(SceNetApctlCtx *ctx, s32 prev);",
   "func_00000F00": "s32 func_00000F00(s32, s32);",
   "func_00000F18": "s32 func_00000F18(s32, s32);",

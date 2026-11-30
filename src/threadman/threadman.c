@@ -467,7 +467,12 @@ s32 func_00000688(s32 arg0, void *arg1) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/threadman", func_000006A8);
+s32 func_000006A8(void) {
+    s32 ok = sceKernelCreateUIDtype("WaitQ", 0x14, D_000153E0, NULL, &g_threadmanInfo.uidWaitQType) == 0;
+
+    thutilsAssert(ok, D_00014948, "initWaitQ", 0x120);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -1778,7 +1783,19 @@ const char D_0001497C[] = "WaitQ";
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/threadman", func_00002614);
+/* "WaitQ" again: one literal per original object (thsema.c, ...), merged within this file */
+const char D_00014A0C[] = "WaitQ";
+
+s32 func_00002614(void) {
+    s32 ok;
+
+    ok = sceKernelCreateUIDtypeInherit(D_00014A0C, "ThreadEventHandler", 0x30, D_00015410, NULL,
+                                       &g_threadmanInfo.uidThreadEventHandlerType) == 0;
+    thcallbackAssert(ok, "thcallback.c", "initCallback", 0x40A);
+    ok = sceKernelCreateUIDtypeInherit(D_00014A0C, "Callback", 0x30, D_00015428, NULL, &g_threadmanInfo.uidCallbackType) == 0;
+    thcallbackAssert(ok, "thcallback.c", "initCallback", 0x40B);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -6104,7 +6121,39 @@ INCLUDE_RODATA("nonmatchings/threadman", D_00015560);
 INCLUDE_ASM("nonmatchings/threadman", func_0000D820);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 150
+s32 func_0000DBF8(void) {
+    s32 ok;
+
+    ok = sceKernelCreateUIDtype("Timer", 0x14, D_00015DD0, NULL, &g_threadmanInfo.uidTimerType) == 0;
+    thtimerAssert(ok, D_00014F2C, "initAlarm", 0x762);
+    ok = sceKernelCreateUIDtypeInherit("Timer", "Delay", 0x30, D_00015D88, NULL, &g_threadmanInfo.uidDelayType) == 0;
+    thtimerAssert(ok, D_00014F2C, "initAlarm", 0x764);
+    ok = sceKernelCreateUIDtypeInherit("Timer", "Alarm", 0x30, D_00015DA0, NULL, &g_threadmanInfo.uidAlarmType) == 0;
+    thtimerAssert(ok, D_00014F2C, "initAlarm", 0x765);
+    ok = sceKernelCreateUIDtypeInherit("Timer", "VTimer", 0x30, D_00015DB8, NULL, &g_threadmanInfo.uidVTimerType) == 0;
+    thtimerAssert(ok, D_00014F2C, "initAlarm", 0x766);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 151
+s32 func_0000DBF8(void) {
+    s32 ok;
+
+    ok = sceKernelCreateUIDtype("Timer", 0x14, D_00015D40, NULL, &g_threadmanInfo.uidTimerType) == 0;
+    thtimerAssert(ok, D_00014F2C, "initAlarm", 0x762);
+    ok = sceKernelCreateUIDtypeInherit("Timer", "Delay", 0x30, D_00015CF8, NULL, &g_threadmanInfo.uidDelayType) == 0;
+    thtimerAssert(ok, D_00014F2C, "initAlarm", 0x764);
+    ok = sceKernelCreateUIDtypeInherit("Timer", "Alarm", 0x30, D_00015D10, NULL, &g_threadmanInfo.uidAlarmType) == 0;
+    thtimerAssert(ok, D_00014F2C, "initAlarm", 0x765);
+    ok = sceKernelCreateUIDtypeInherit("Timer", "VTimer", 0x30, D_00015D28, NULL, &g_threadmanInfo.uidVTimerType) == 0;
+    thtimerAssert(ok, D_00014F2C, "initAlarm", 0x766);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/threadman", func_0000DBF8);
 #endif
 

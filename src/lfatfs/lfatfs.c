@@ -3653,8 +3653,36 @@ s32 func_00007F58(void *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/lfatfs", func_00008358);
+#if FW_VERSION == 102
+u16 func_00008358(LFlashDev *dev, u32 lbn) {
+    u32 segno = lbn / 480;
+    LFlashSegment *seg;
+
+    if (segno >= dev->nSegments) {
+        Kprintf("lflash.c:%s:lbn=%d[0x%x], [segno=%d >= max=%d]\n", "LbnToPbn", lbn, lbn, segno, dev->nSegments);
+        Kprintf(D_0000D874, D_0000C56C, "LbnToPbn", 0x661);
+        sceKernelAssert(0, 0);
+        return 0xFFFF;
+    }
+    seg = &dev->segments[segno];
+    return seg->lpTable[lbn - seg->firstLbn];
+}
+#endif
+
+#if FW_VERSION == 103
+u16 func_00008358(LFlashDev *dev, u32 lbn) {
+    u32 segno = lbn / 480;
+    LFlashSegment *seg;
+
+    if (segno >= dev->nSegments) {
+        Kprintf("lflash.c:%s:lbn=%d[0x%x], [segno=%d >= max=%d]\n", "LbnToPbn", lbn, lbn, segno, dev->nSegments);
+        Kprintf(D_0000D874, D_0000C56C, "LbnToPbn", 0x664);
+        sceKernelAssert(0, 0);
+        return 0xFFFF;
+    }
+    seg = &dev->segments[segno];
+    return seg->lpTable[lbn - seg->firstLbn];
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -4522,7 +4550,16 @@ INCLUDE_ASM("nonmatchings/lfatfs", df_close);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/lfatfs", Malloc);
+void *Malloc(SceSize size) {
+    void *p;
+
+    p = sceKernelAllocHeapMemory(D_0000D984, size);
+    if (p == NULL) {
+        Kprintf(D_0000D874, D_0000C56C, D_0000D8C0, 0x1CD);
+        sceKernelAssert(0, 0);
+    }
+    return p;
+}
 #endif
 
 #if FW_VERSION < 103
@@ -4569,7 +4606,33 @@ s32 func_00008F74(LFlashSegment *seg, s32 pbn) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/lfatfs", func_00008F74);
+s32 func_00008F74(LFlashSegment *seg, s32 pbn) {
+    LFlashFreeBlock *blk;
+    void *p;
+
+    p = sceKernelAllocHeapMemory(D_0000D984, sizeof(LFlashFreeBlock));
+    if (p == NULL) {
+        lflashAssert(0, D_0000C56C, D_0000D8C0, 0x1CD);
+    }
+    blk = p;
+    if (blk == NULL) {
+        lflashAssert(0, D_0000C56C, "SegmentAddFreeBlock", 0x429);
+        return 0x80270001;
+    }
+    blk->next = NULL;
+    blk->prev = NULL;
+    blk->pbn = pbn;
+    if (seg->freeHead == NULL && seg->freeTail == NULL) {
+        seg->freeHead = blk;
+        seg->freeTail = blk;
+    } else {
+        blk->prev = seg->freeTail;
+        seg->freeTail->next = blk;
+        seg->freeTail = blk;
+    }
+    seg->nFree++;
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
@@ -5145,9 +5208,79 @@ void func_00009F94(s32 arg0) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/lfatfs", func_0000A3A4);
+#endif
 
-INCLUDE_ASM("nonmatchings/lfatfs", func_0000A488);
+#if FW_VERSION == 102
+s32 func_0000A488(LFlashSegment *seg, s32 segno) {
+    u16 i;
+    void *p;
+    u16 *t;
 
+    seg->segno = segno;
+    seg->firstLbn = segno * 480;
+    seg->firstPbn = segno * 496;
+    seg->maxLbn = seg->firstLbn + 480;
+    seg->maxPbn = seg->firstPbn + 496;
+    if (seg->lpTable == NULL) {
+        p = sceKernelAllocHeapMemory(D_0000D984, 480 * sizeof(u16));
+        if (p == NULL) {
+            lflashAssert(0, D_0000C56C, D_0000D8C0, 0x1CA);
+        }
+        seg->lpTable = p;
+        if (seg->lpTable == NULL) {
+            Kprintf("lflash.c:%s:SCE_LFLASH_ERROR_ERROR\n", "SegmentInit");
+            lflashAssert(0, D_0000C56C, "SegmentInit", 0x6D7);
+            return 0x80270001;
+        }
+    }
+    t = seg->lpTable;
+    for (i = 0; i < 480; i++) {
+        *t = 0xFFFF;
+        t++;
+    }
+    seg->nFree = 0;
+    seg->freeHead = NULL;
+    seg->freeTail = NULL;
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 103
+s32 func_0000A488(LFlashSegment *seg, s32 segno) {
+    u16 i;
+    void *p;
+    u16 *t;
+
+    seg->segno = segno;
+    seg->firstLbn = segno * 480;
+    seg->firstPbn = segno * 496;
+    seg->maxLbn = seg->firstLbn + 480;
+    seg->maxPbn = seg->firstPbn + 496;
+    if (seg->lpTable == NULL) {
+        p = sceKernelAllocHeapMemory(D_0000D984, 480 * sizeof(u16));
+        if (p == NULL) {
+            lflashAssert(0, D_0000C56C, D_0000D8C0, 0x1CD);
+        }
+        seg->lpTable = p;
+        if (seg->lpTable == NULL) {
+            Kprintf("lflash.c:%s:SCE_LFLASH_ERROR_ERROR\n", "SegmentInit");
+            lflashAssert(0, D_0000C56C, "SegmentInit", 0x6DA);
+            return 0x80270001;
+        }
+    }
+    t = seg->lpTable;
+    for (i = 0; i < 480; i++) {
+        *t = 0xFFFF;
+        t++;
+    }
+    seg->nFree = 0;
+    seg->freeHead = NULL;
+    seg->freeTail = NULL;
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/lfatfs", func_0000A5C4);
 #endif
 
@@ -5427,10 +5560,54 @@ INCLUDE_RODATA("nonmatchings/lfatfs", D_0000E414);
 INCLUDE_ASM("nonmatchings/lfatfs", ReadLogicalPage);
 #endif
 
-#if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/lfatfs", func_0000B1AC);
+#if FW_VERSION < 201
+s32 func_0000B1AC(void) {
+    s32 i = 0;
+    s32 status;
 
-INCLUDE_ASM("nonmatchings/lfatfs", func_0000B22C);
+    for (;;) {
+        sceNandLock(0);
+        status = sceNandReadStatus();
+        i++;
+        sceNandUnlock();
+        if ((s8)status >= 0) {
+            return 0;
+        }
+        if (i >= 6) {
+            return 0x80270001;
+        }
+        sceNandLock(1);
+        sceNandSetWriteProtect(1);
+        sceNandUnlock();
+    }
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/lfatfs", func_0000B1AC);
+#endif
+
+#if FW_VERSION < 282
+s32 func_0000B22C(void) {
+    s32 i = 0;
+    s32 status;
+
+    for (;;) {
+        sceNandLock(0);
+        status = sceNandReadStatus();
+        i++;
+        sceNandUnlock();
+        if ((s8)status < 0) {
+            return 0;
+        }
+        if (i >= 6) {
+            return 0x80270001;
+        }
+        sceNandLock(1);
+        sceNandSetWriteProtect(0);
+        sceNandUnlock();
+    }
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282

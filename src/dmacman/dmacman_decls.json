@@ -19,6 +19,7 @@
   "sceKernelDisableIntr": "s32 sceKernelDisableIntr(s32 intno);",
   "sceKernelDmaOnDebugMode": "s32 sceKernelDmaOnDebugMode(void);",
   "sceKernelDmaOpAllCancel": "s32 sceKernelDmaOpAllCancel(void);",
+  "sceKernelDmaOpFreeLink": "#if FW_VERSION == 201\ns32 sceKernelDmaOpFreeLink(SceDmaOp *op);\n#endif",
   "sceKernelEnableIntr": "s32 sceKernelEnableIntr(s32 intno);",
   "sceKernelRegisterIntrHandler": "s32 sceKernelRegisterIntrHandler(s32 intno, s32 no, void *handler, s32 arg, void *opt);",
   "sceKernelRegisterResumeHandler": "s32 sceKernelRegisterResumeHandler(s32 reg, void *handler, void *param);",

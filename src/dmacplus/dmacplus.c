@@ -567,12 +567,6 @@ s32 sceDmacplusMe2ScSuspend(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-s32 sceDmacplusMe2ScResume(void) {
-    return 0;
-}
-#endif
-
 #if FW_VERSION == 100
 s32 sceDmacplusMe2ScResume(void) {
     D_00003FEC = 0;
@@ -590,7 +584,7 @@ s32 sceDmacplusMe2ScSuspend(void) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 102
 s32 sceDmacplusMe2ScResume(void) {
     return 0;
 }
@@ -680,8 +674,18 @@ s32 sceDmacplusSc128Resume(void) {
 
 #if FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusSc128Memcpy);
+#endif
 
+#if FW_VERSION < 150
+s32 sceDmacplusSc128TryMemcpy(SceUID fd, const void *data, SceSize size) {
+    return func_00002528(fd, data, size, 1);
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusSc128TryMemcpy);
+#endif
 
+#if FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/dmacplus", func_00002528);
 #endif

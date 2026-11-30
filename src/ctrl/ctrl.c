@@ -154,7 +154,20 @@ s32 sceCtrlSuspend(void) {
     return 0;
 }
 
+#if FW_VERSION != 201
 INCLUDE_ASM("nonmatchings/ctrl", sceCtrlResume);
+#else
+s32 sceCtrlResume(void) {
+    D_00001D70.unk10 = -1;
+    if (D_00001D70.samplingCycle == 0) {
+        sceKernelEnableSubIntr(0x1E, 0x13);
+    } else {
+        sceSTimerStartCount(D_00001D70.timerID);
+        sceSTimerSetHandler(D_00001D70.timerID, D_00001D70.samplingCycle, (s32) &func_00000334, NULL);
+    }
+    return 0;
+}
+#endif
 
 #if FW_VERSION < 260
 s32 sceCtrlSetSamplingMode(u32 mode) {
@@ -379,8 +392,23 @@ s32 sceCtrlClearRapidFire(u32 slot) {
     D_00001D70.rapidFire[slot].uiMask = 0;
     return 0;
 }
-#else
+#endif
+
+#if (FW_VERSION >= 103 && FW_VERSION < 201) || FW_VERSION == 250 || FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/ctrl", sceCtrlClearRapidFire);
+#endif
+
+#if FW_VERSION == 201
+s32 sceCtrlClearRapidFire(u32 slot) {
+    s32 var_v0;
+
+    var_v0 = 0x80000102;
+    if (slot < 0x10U) {
+        D_00001D70.rapidFire[slot].uiTrigger = 0;
+        var_v0 = 0;
+    }
+    return var_v0;
+}
 #endif
 
 #if FW_VERSION < 282
@@ -405,8 +433,26 @@ s32 func_00001214(void) {
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/ctrl", func_00001544);
+#endif
+
+#if FW_VERSION == 271
+s32 func_00001544(void) {
+    s32 temp_s1;
+    s32 var_a0;
+
+    temp_s1 = sceKernelCpuSuspendIntr();
+    if (D_00001D70.unk14 == 0) {
+        var_a0 = M2C_FIELD(&D_00001D70, s32 *, 0xA1C) & 0xFFFF0C06;
+    } else {
+        var_a0 = M2C_FIELD(&D_00001D70, s32 *, 0xA1C);
+    }
+    func_00000804(var_a0, (s32) D_00001D70.pad0[0xA28], (s32) D_00001D70.pad0[0xA29]);
+    sceKernelSetEventFlag(D_00001D70.unk4, 1U);
+    sceKernelCpuResumeIntr(temp_s1);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282

@@ -156,6 +156,9 @@ s32 sceKernelDeleteEventFlag(SceUID evid);
 s32 sceKernelDisableIntr(s32 intno);
 s32 sceKernelDmaOnDebugMode(void);
 s32 sceKernelDmaOpAllCancel(void);
+#if FW_VERSION == 201
+s32 sceKernelDmaOpFreeLink(SceDmaOp *op);
+#endif
 s32 sceKernelEnableIntr(s32 intno);
 s32 sceKernelRegisterIntrHandler(s32 intno, s32 no, void *handler, s32 arg, void *opt);
 s32 sceKernelRegisterResumeHandler(s32 reg, void *handler, void *param);

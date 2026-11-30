@@ -45,7 +45,7 @@
   "regClearHiveDirty": "s32 regClearHiveDirty(s32 index);",
   "regClearOpenedCategories": "void regClearOpenedCategories(SceRegIregHeader *hdr);",
   "regCloseCategory": "s32 regCloseCategory(SceRegIndexEntry *cat);",
-  "regCloseFile": "s32 regCloseFile(s32 fd);",
+  "regCloseFile": "s32 regCloseFile(s32 arg0);",
   "regCreateFile": "s32 regCreateFile(const char *name);",
   "regCreateHive": "s32 regCreateHive(SceRegParam *param, const char *ireg, const char *dreg);",
   "regFindCatNode": "SceRegCatNode *regFindCatNode(SceRegIndexEntry *cat);",
