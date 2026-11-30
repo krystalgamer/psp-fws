@@ -52,9 +52,64 @@ s32 sceNetInetGetErrno(void) {
     INET_STACK_CHECK(0xFF0);
     return _sce_pspnet_get_thread_errno();
 }
+
+s32 sceNetConfigGetIfaddr(const char *name, struct in_addr *addr, struct in_addr *broad, struct in_addr *mask)
+{
+    struct {
+        char ifr_name[16];
+        struct sockaddr ifr_addr;
+    } ifr;
+    s32 s;
+    s32 ret = 0;
+
+    s = sceNetInetSocket(2, 2, 0);
+    if (s < 0)
+        return 0x80410280;
+    memset_i(&ifr, 0, sizeof(ifr));
+    func_0002CB94(ifr.ifr_name, name, sizeof(ifr.ifr_name));
+    if (addr != NULL) {
+        ((struct sockaddr_in *)&ifr.ifr_addr)->sin_addr.s_addr = 0;
+        ret = _sce_pspnet_ioctl_wait(s, 0xC0206921, &ifr);
+        if (ret < 0) {
+            ret = 0;
+            if (sceNetInetGetErrno() != 0x80410183) {
+                ret = 0x80410204;
+                goto out;
+            }
+        }
+        addr->s_addr = ((struct sockaddr_in *)&ifr.ifr_addr)->sin_addr.s_addr;
+    }
+    if (mask != NULL) {
+        ((struct sockaddr_in *)&ifr.ifr_addr)->sin_addr.s_addr = 0;
+        ret = _sce_pspnet_ioctl_wait(s, 0xC0206925, &ifr);
+        if (ret < 0) {
+            ret = 0;
+            if (sceNetInetGetErrno() != 0x80410183) {
+                ret = 0x80410204;
+                goto out;
+            }
+        }
+        mask->s_addr = ((struct sockaddr_in *)&ifr.ifr_addr)->sin_addr.s_addr;
+    }
+    if (broad != NULL) {
+        ((struct sockaddr_in *)&ifr.ifr_addr)->sin_addr.s_addr = 0;
+        ret = _sce_pspnet_ioctl_wait(s, 0xC0206923, &ifr);
+        if (ret < 0) {
+            ret = 0;
+            if (sceNetInetGetErrno() != 0x80410183) {
+                ret = 0x80410204;
+                goto out;
+            }
+        }
+        broad->s_addr = ((struct sockaddr_in *)&ifr.ifr_addr)->sin_addr.s_addr;
+    }
+out:
+    sceNetInetClose(s);
+    return ret;
+}
 #endif
 
-#if FW_VERSION < 260
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigGetIfaddr);
 #endif
 
