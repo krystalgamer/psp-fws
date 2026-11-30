@@ -1178,7 +1178,32 @@ s32 sceSysconResetDevice(s32 reset, s32 mode) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 310
+s32 sceSysconResetDevice(s32 reset, s32 mode) {
+    s32 ret;
+    s32 val;
+
+    val = reset;
+    if (reset == 1) {
+        if (mode == 1) {
+        } else if (mode == 2) {
+            val = 0x41;
+        } else {
+            return 0x80000107;
+        }
+    } else if (mode != 0) {
+        val |= 0x80;
+    }
+    ret = func_0000193C(val, 0x32, 3);
+    if (ret >= 0 && (reset == 4) & (mode == 0)) {
+        if (sceSysconGetWlanLedCtrl() == 1)
+            sceSysconCtrlLED(1, 1);
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 310
 INCLUDE_ASM("nonmatchings/syscon", sceSysconResetDevice);
 #endif
 
