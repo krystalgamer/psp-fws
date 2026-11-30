@@ -104,7 +104,9 @@ s32 sceUmdGetUserEventFlagId(void) {
     return D_00000FDC;
 }
 
-INCLUDE_ASM("nonmatchings/mediaman", sceUmdGetDriveStatus);
+s32 sceUmdGetDriveStatus(void) {
+    return D_00000FD4;
+}
 
 s32 sceUmdGetAssignedFlag(void) {
     return D_00000FD0;
