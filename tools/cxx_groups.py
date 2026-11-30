@@ -68,7 +68,7 @@ def word(raw, segs, a):
 def groups(ver, mod):
     names, starts, raw, segs = load(ver, mod)
     text_end = segs[0]["p_vaddr"] + segs[0]["p_filesz"]
-    dele = {a for a, n in starts.items() if n == "_ZdlPv"}
+    dele = {a for a, n in starts.items() if n in ("_ZdlPv", "scePaf_6261C0A5")}  # paf's operator delete export
     addrs = sorted(a for a in starts if a < text_end)
     fs = list(zip(addrs, addrs[1:]))
 

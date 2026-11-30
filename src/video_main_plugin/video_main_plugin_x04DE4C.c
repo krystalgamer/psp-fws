@@ -50,6 +50,10 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_x04DE4C", func_0004FF58);
 INCLUDE_RODATA("nonmatchings/video_main_plugin_x04DE4C", D_00056760);
 #endif
 
+#if FW_VERSION >= 350
+__asm__(".globl _ZTV14Class_00056760\n_ZTV14Class_00056760 = D_00056760 - 8\n");
+#endif
+
 #if FW_VERSION >= 282 && FW_VERSION < 350
 __asm__(".globl _ZTV14Class_00056760\n_ZTV14Class_00056760 = D_00056760 - 8\n");
 #endif
@@ -58,6 +62,10 @@ __asm__(".globl _ZTV14Class_00056760\n_ZTV14Class_00056760 = D_00056760 - 8\n");
 INCLUDE_RODATA("nonmatchings/video_main_plugin_x04DE4C", D_00056780);
 
 INCLUDE_RODATA("nonmatchings/video_main_plugin_x04DE4C", D_000567A0);
+#endif
+
+#if FW_VERSION >= 350
+__asm__(".globl _ZTV14Class_000567A0\n_ZTV14Class_000567A0 = D_000567A0 - 8\n");
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350

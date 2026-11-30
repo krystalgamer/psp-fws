@@ -399,6 +399,14 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV16Class_00055AD0_2 is data (vptr = label - 8 + 8) */
+class Class_00055AD0_2 : public Class_00053580 {
+public:
+    virtual ~Class_00055AD0_2();
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_00055D10 is data (vptr = label - 8 + 8) */
 class Class_00055D10 : public Class_00053668_2 {
 public:
@@ -2240,6 +2248,7 @@ typedef struct Class_00054958 Class_00054958;
 typedef struct Class_00054E90 Class_00054E90;
 typedef struct Class_00055220 Class_00055220;
 typedef struct Class_00055AD0 Class_00055AD0;
+typedef struct Class_00055AD0_2 Class_00055AD0_2;
 typedef struct Class_00055D10 Class_00055D10;
 typedef struct Class_00055E70 Class_00055E70;
 typedef struct Class_00055F88 Class_00055F88;
@@ -2397,6 +2406,9 @@ struct Class_00055220 {
     void *vptr;
 };
 struct Class_00055AD0 {
+    void *vptr;
+};
+struct Class_00055AD0_2 {
     void *vptr;
 };
 struct Class_00055D10 {
@@ -2634,6 +2646,9 @@ M2C_UNK _ZN14Class_00052CC0D0Ev(s32);
 M2C_UNK _ZN14Class_00052CC0D1Ev(s32);
 void _ZN14Class_00053078D0Ev(M2C_UNK **arg0);
 void _ZN14Class_00053078D1Ev(M2C_UNK **arg0);
+void _ZN14Class_000535A0D0Ev(M2C_UNK **arg0);
+void _ZN14Class_000535A0D1Ev(M2C_UNK **arg0);
+void _ZN14Class_000535A0D2Ev(M2C_UNK **arg0);
 void _ZN14Class_000536F0D1Ev(struct Unk_func_00024D90_0 *arg0);
 void _ZN14Class_000536F0D2Ev(struct Unk_func_00024D44_0 *arg0);
 void _ZN14Class_00053718D0Ev(void *arg0);
@@ -2685,6 +2700,8 @@ void _ZN14Class_000567A0D0Ev(M2C_UNK **arg0);
 void _ZN14Class_000567A0D1Ev(M2C_UNK **arg0);
 void _ZN16Class_00053668_2D0Ev(struct Unk_func_00024388_0 *arg0);
 void _ZN16Class_00053668_2D1Ev(struct Unk_func_00024330_0 *arg0);
+M2C_UNK _ZN16Class_00055AD0_2D0Ev(s32);
+M2C_UNK _ZN16Class_00055AD0_2D1Ev(s32);
 void _ZN17Class_00051998_b2D0Ev(struct Unk_func_00032AA4_0 *arg0);
 void _ZN17Class_00051998_b2D1Ev(struct Unk_func_00032A64_0 *arg0);
 void _ZN17Class_00051998_b2D2Ev(struct Unk_func_00032A24_0 *arg0);

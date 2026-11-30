@@ -1,4 +1,9 @@
 /* lang: c++ */
+
+#if FW_VERSION >= 350
+void operator delete(void *) throw() __asm__("scePaf_6261C0A5");
+#endif
+
 #include "common.h"
 #include "video_main_plugin_decls.h"
 
@@ -729,21 +734,9 @@ INCLUDE_ASM("nonmatchings/video_main_plugin", func_00000344);
 
 INCLUDE_ASM("nonmatchings/video_main_plugin", func_00000838);
 
-INCLUDE_ASM("nonmatchings/video_main_plugin", func_00000894);
-
-void func_000004A4(M2C_UNK **arg0) {
-    *arg0 = &D_00051ED8;
+Class_00051ED8::~Class_00051ED8() {
     D_00057420 = 0;
-    func_00005878((s32) ((u8 *) arg0 + 0x28));
-    func_00036CC0((s32) arg0);
-}
-
-void func_000004E8(M2C_UNK **arg0) {
-    *arg0 = &D_00051ED8;
-    D_00057420 = 0;
-    func_00005878((s32) ((u8 *) arg0 + 0x28));
-    func_00036CC0((s32) arg0);
-    scePaf_6261C0A5((s32) arg0);
+    func_00005878((s32) ((u8 *) (u8 *) this + 0x28));
 }
 
 INCLUDE_ASM("nonmatchings/video_main_plugin", func_00000534);
@@ -816,15 +809,9 @@ INCLUDE_ASM("nonmatchings/video_main_plugin", func_000014D4);
 
 INCLUDE_ASM("nonmatchings/video_main_plugin", func_00001534);
 
-void func_00001594(M2C_UNK **arg0) {
-    *arg0 = &D_00051DD8;
+Class_00051DD8::~Class_00051DD8() {
     D_00057424 = 0;
-    func_00036CC0((s32) arg0);
 }
-
-INCLUDE_ASM("nonmatchings/video_main_plugin", func_0000118C);
-
-INCLUDE_ASM("nonmatchings/video_main_plugin", func_000011B8);
 
 INCLUDE_ASM("nonmatchings/video_main_plugin", func_000011F8);
 
