@@ -2611,6 +2611,9 @@ extern M2C_UNK D_00063F60;
 extern s32 D_00063FA0;
 extern s32 D_00064118;
 extern s32 D_000641B0;
+#if FW_VERSION == 100
+extern M2C_UNK D_000643D8;
+#endif
 extern s32 D_00064420;
 extern M2C_UNK D_000644C0;
 extern M2C_UNK D_000644E8;
@@ -2744,6 +2747,9 @@ s32 _ZN3paf8PhWidget9FindChildEPKci(s32, M2C_UNK *, M2C_UNK);
 M2C_UNK _ZN3paf8PhWidgetD2Ev(M2C_UNK **);
 s32 _ZN3vsh15GetString_EnterE6Locale(M2C_UNK);
 M2C_UNK _ZN3vsh31SetButtonNavigationString_EnterEPKw(void *, s32);
+#if FW_VERSION == 100
+M2C_UNK _ZdlPv(void *);
+#endif
 M2C_UNK func_00000000(...);
 s32 func_000004F8(void);
 s32 func_00000AD0(void);
@@ -3007,6 +3013,12 @@ s32 func_00012AB8(void);
 s32 func_00012AC0(void);
 s32 func_00012AC8(void);
 s32 func_00012AD0(void);
+#if FW_VERSION == 100
+void func_00012AF4(s32 arg0);
+#endif
+#if FW_VERSION == 100
+void func_00012B2C(s32 arg0);
+#endif
 void func_00012B48(s32 arg0, s32 arg1);
 void func_00012C4C(s32 arg0);
 M2C_UNK func_00012C54(s32);
@@ -3284,6 +3296,15 @@ void func_00017D28(s32 arg0);
 void func_00017D44(s32 arg0);
 void func_00017D80(s32 arg0);
 void func_00017D9C(s32 arg0);
+#if FW_VERSION == 100
+void func_00017DB8(s32 arg0);
+#endif
+#if FW_VERSION == 100
+void func_00017E40(s32 arg0);
+#endif
+#if FW_VERSION == 100
+void func_00017E5C(s32 arg0);
+#endif
 void func_00017E94(s32 arg0);
 void func_00017EB0(s32 arg0);
 void func_00017ECC(s32 arg0);
@@ -3596,6 +3617,9 @@ s32 func_00024268(void *arg0);
 s32 func_00024324(void *arg0, s32 arg1);
 s32 func_00024460(s32);
 s32 func_0002446C(s32);
+#if FW_VERSION == 100
+void func_000244A4(void *arg0);
+#endif
 void func_000244E0(void);
 s32 func_000244E8(s32, s32, s32);
 s32 func_00024508_v150(s32);

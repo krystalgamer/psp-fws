@@ -25,8 +25,14 @@ void func_000135C8(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION >= 103 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00017E5C);
+#endif
+
+#if FW_VERSION == 100
+void func_00017E5C(s32 arg0) {
+    func_00015EF0(arg0 - 0x3C);
+}
 #endif
 
 #if FW_VERSION == 103
