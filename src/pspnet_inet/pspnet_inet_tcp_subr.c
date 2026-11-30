@@ -3092,7 +3092,39 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_000296F8);
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_000297E4);
 #endif
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_000299E4);
+void func_000299E4(struct mbuf *m, s32 type, s32 *isr) {
+    struct ifqueue *inq;
+    s32 s;
+    u16 etype = type;
+
+    switch (etype) {
+    case 0x8863:
+    case 0x8864:
+        if (etype == 0x8863) {
+            inq = &D_0002C600;
+        } else {
+            inq = &D_0002C614;
+        }
+        s = _sce_pspnet_spllock();
+        if (inq->ifq_len >= inq->ifq_maxlen) {
+            inq->ifq_drops++;
+            sceNetMFreem(m);
+        } else {
+            m->m_nextpkt = NULL;
+            if (inq->ifq_tail == NULL) {
+                inq->ifq_head = m;
+            } else {
+                inq->ifq_tail->m_nextpkt = m;
+            }
+            inq->ifq_tail = m;
+            inq->ifq_len++;
+        }
+        _sce_pspnet_splunlock(s);
+        _sce_pspnet_schednetintr_with_evf(0x1E);
+        *isr = 1;
+        break;
+    }
+}
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00029B94);

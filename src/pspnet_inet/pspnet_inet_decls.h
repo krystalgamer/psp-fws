@@ -2194,10 +2194,12 @@ extern s32 D_0002C5C8;
 extern s32 D_0002C5CC;
 extern s32 D_0002C5D0;
 extern u8 D_0002C5DC[];
+extern struct ifqueue D_0002C600;
 #if FW_VERSION == 271
 extern void *D_0002C60C;
 #endif
 extern s32 D_0002C610;
+extern struct ifqueue D_0002C614;
 extern s32 D_0002C614_v201;
 extern s32 D_0002C618;
 extern s32 D_0002C6A0;
@@ -2379,6 +2381,7 @@ void _sce_pspnet_inet_sabort(struct socket *so);
 void _sce_pspnet_link_rtrequest(s32 cmd, struct rtentry *rt, struct sockaddr *sa);
 void _sce_pspnet_microtime(struct timeval *tv);
 s32 _sce_pspnet_pppoe_term(void);
+void _sce_pspnet_schednetintr_with_evf(s32 bits);
 void _sce_pspnet_selwakeup(struct selinfo *sip);
 s32 _sce_pspnet_spllock(void);
 void _sce_pspnet_splunlock(s32 s);
