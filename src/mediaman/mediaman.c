@@ -954,11 +954,7 @@ s32 func_00001F2C(void) {
 }
 #endif
 
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/mediaman", func_00000000);
-#endif
-
-#if FW_VERSION < 103
+#if FW_VERSION == 102
 void func_00001C60(void) {
     sceUmdDisableUMDDetectIntr();
     func_00001448(0x80000021);
@@ -966,25 +962,13 @@ void func_00001C60(void) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 func_00001C98(void) {
     return D_00002B40;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/mediaman", func_00001CA4);
-#endif
 
-#if FW_VERSION == 100
-void func_00001CA4(void) {
-    sceUmdDisableUMDDetectIntr();
-    func_00001524(0x80000021);
-    sceKernelSetEventFlag(D_00002B90, 0x200U);
-}
-#endif
-
-#if FW_VERSION < 150
 s32 func_00001CDC(void) {
     return D_00002B30;
 }
@@ -1008,19 +992,17 @@ s32 sceUmdGetAssignedFlag(void) {
 }
 #endif
 
-#if FW_VERSION < 150 || FW_VERSION >= 282
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 282
 void sceUmdSetAssignedFlag(s32 arg0) {
     D_000012F8 = arg0;
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 sceUmd_0F7E578A(void) {
     return D_00002B60;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/mediaman", func_00001E9C);
 #endif
 
@@ -1151,15 +1133,13 @@ INCLUDE_ASM("nonmatchings/mediaman", func_0000090C);
 INCLUDE_ASM("nonmatchings/mediaman", sceUmdUnRegisterUMDCallBack);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/mediaman", sceUmdActivate);
-#endif
-
 #if FW_VERSION >= 282
+INCLUDE_ASM("nonmatchings/mediaman", sceUmdActivate);
+
 INCLUDE_ASM("nonmatchings/mediaman", sceUmdDeactivate);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 sceUmdWaitDriveStatWithTimer(s32 stat, u32 timeout) {
     u32 oldK1;
     s32 evf;
@@ -1261,32 +1241,7 @@ s32 sceUmdWaitDriveStatCB(s32 stat, u32 timeout) {
 INCLUDE_ASM("nonmatchings/mediaman", sceUmdWaitDriveStatCB);
 #endif
 
-#if FW_VERSION == 100
-s32 sceUmdWaitDriveStatCB(s32 stat, u32 timeout) {
-    u32 oldK1;
-    s32 evf;
-    s32 ret;
-    u32 bits;
-    u32 t;
-
-    oldK1 = shiftK1Noreorder();
-    evf = sceUmdGetUserEventFlagId();
-    if ((stat & 0x3B) == 0) {
-        setK1(oldK1);
-        return 0x80010016;
-    }
-    t = timeout;
-    if (timeout == 0)
-        ret = sceKernelWaitEventFlag(evf, stat, 1, &bits, NULL);
-    else
-        ret = sceKernelWaitEventFlag(evf, stat, 1, &bits, &t);
-    sceKernelClearEventFlag(evf, ~stat);
-    setK1(oldK1);
-    return ret;
-}
-#endif
-
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 sceUmdRegisterUMDCallBack(SceUID cbId) {
     u32 oldK1;
     s32 intr;
@@ -1308,7 +1263,7 @@ s32 sceUmdRegisterUMDCallBack(SceUID cbId) {
 INCLUDE_ASM("nonmatchings/mediaman", sceUmdRegisterUMDCallBack);
 #endif
 
-#if FW_VERSION < 150 || FW_VERSION >= 282
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 282
 void sceUmdSetDetectUMDCallBackId(s32 arg0) {
     s32 temp_a0;
 
@@ -1318,7 +1273,7 @@ void sceUmdSetDetectUMDCallBackId(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION < 150 || FW_VERSION == 282
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION == 282
 s32 sceUmdUnRegisterUMDCallBack(s32 arg0) {
     s32 var_a0;
     u32 temp_v1;
@@ -1335,7 +1290,7 @@ s32 sceUmdUnRegisterUMDCallBack(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 sceUmdDeactivate(s32 mode, const char *aliasName) {
     u32 oldK1;
     s32 evf;
@@ -1352,7 +1307,7 @@ s32 sceUmdDeactivate(s32 mode, const char *aliasName) {
 }
 #endif
 
-#if FW_VERSION < 150 || (FW_VERSION >= 282 && FW_VERSION < 330)
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || (FW_VERSION >= 282 && FW_VERSION < 330)
 s32 sceUmdGetDiscInfo(s32 *arg0) {
     s32 var_a1;
     u32 temp_s0;
@@ -1371,13 +1326,13 @@ s32 sceUmdGetDiscInfo(s32 *arg0) {
 INCLUDE_ASM("nonmatchings/mediaman", sceUmdGetDiscInfo);
 #endif
 
-#if FW_VERSION < 150 || FW_VERSION >= 282
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 282
 s32 sceUmdGetDetectUMDCallBackId(void) {
     return D_0000132C;
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 sceUmdCheckMedium(void) {
     s32 ret;
     u32 oldK1 = shiftK1Noreorder();
@@ -1403,7 +1358,7 @@ s32 sceUmdCheckMedium(void) {
 INCLUDE_ASM("nonmatchings/mediaman", sceUmdCheckMedium);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 sceUmdWaitDriveStat(s32 stat) {
     u32 oldK1;
     s32 evf;
@@ -1421,7 +1376,9 @@ s32 sceUmdWaitDriveStat(s32 stat) {
     setK1(oldK1);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 150
 s32 sceUmdWaitDriveStat(s32 stat) {
     u32 oldK1;
     s32 evf;
@@ -1440,7 +1397,7 @@ s32 sceUmdWaitDriveStat(s32 stat) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 sceUmdGetDriveStat(void) {
     s32 ret;
     u32 oldK1 = shiftK1Noreorder();
@@ -1470,7 +1427,7 @@ void sceUmdSetSuspendResumeMode(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 func_0000221C(void) {
     s32 ret;
 
@@ -1551,43 +1508,11 @@ s32 func_00002480(void) {
 }
 #endif
 
-#if FW_VERSION == 100
-void sceUmdUseUMDDetectIntr(void) {
-    if (sceGpioSetPortMode(0x1A, 1) >= 0) {
-        sceGpioSetIntrMode(0x1A, 4);
-    }
-}
-#endif
-
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
 void sceUmdUnuseUMDDetectIntr(void) {
     sceGpioSetPortMode(0x1A, 2);
 }
-#endif
 
-#if FW_VERSION == 100
-s32 func_0000235C(void) {
-    s32 ret;
-    s32 id;
-    s32 intr;
-
-    ret = sceGpioSetPortMode(0x1A, 1);
-    if (ret >= 0)
-        ret = sceGpioSetIntrMode(0x1A, 4);
-    id = ret;
-    if (ret != 0)
-        return id;
-    id = sceKernelRegisterSubIntrHandler(4, 0x1A, func_0000098C, 0);
-    if (id < 0)
-        return id;
-    intr = sceKernelCpuSuspendIntr();
-    sceKernelDisableSubIntr(4, 0x1A);
-    sceKernelCpuResumeIntr(intr);
-    return id;
-}
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/mediaman", func_0000235C);
 #endif
 
