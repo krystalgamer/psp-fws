@@ -224,7 +224,7 @@ s32 func_00002B60(void);
 #if FW_VERSION == 201
 s32 func_00002B8C(s32);
 #endif
-s32 func_00002C38(void *arg);
+s32 func_00002C38(void *arg0);
 s32 func_00002E88(void *arg0);
 s32 func_00002FA0(void *arg0);
 s32 func_000034B0(void);

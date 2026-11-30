@@ -4071,7 +4071,38 @@ INCLUDE_ASM("nonmatchings/utility", sceUtilityDeleteNetParam);
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/utility", func_00002C38);
+s32 func_00002C38(void *arg0)
+{
+    s32 h1;
+    s32 h2;
+    struct { s32 src; s32 dst; s32 result; } *p;
+    s32 op1 = 0;
+    s32 op2 = 0;
+    s32 ret = 0;
+
+    p = arg0;
+    ret = func_00004088();
+    if (ret < 0)
+        goto out;
+    ret = func_00003288(p->src, &h1, 0);
+    if (ret < 0)
+        goto out;
+    op1 = 1;
+    ret = func_00003288(p->dst, &h2, 0);
+    if (ret < 0)
+        goto out;
+    op2 = 1;
+    ret = func_00003E14(h1, h2);
+out:
+    if (op1 > 0)
+        func_00003320(h1);
+    if (op2 > 0)
+        func_00003320(h2);
+    func_000041EC();
+    func_00004158();
+    p->result = ret;
+    return ret;
+}
 
 s32 sceUtilityCopyNetParam(s32 src, s32 dst)
 {
