@@ -3,15 +3,11 @@
 #include "common.h"
 #include "dlgsample_plugin_decls.h"
 
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/dlgsample_plugin_00010C", module_start);
-#else
 s32 module_start(s32 arg0, s32 *arg1) {
     func_00000000();
     func_000002A0(*arg1);
     return 0;
 }
-#endif
 
 s32 module_stop(void) {
     func_0000034C();
