@@ -1636,7 +1636,23 @@ s32 func_000040C8(SceUmd9660Drive *drive, s32 *mode, SceSize size) {
     }
     return sceUmdManChangePowerMode(drive->umdDrive, *mode);
 }
+#endif
 
+#if FW_VERSION < 201
+s32 func_00004114(char *desc) {
+    s32 ret;
+
+    if (desc == NULL)
+        return 0x80010016;
+    if (strncmp(desc + 1, "CD001", 5) == 0)
+        ret = 0;
+    else
+        ret = 0x8001B005;
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/umd9660", func_00004114);
 #endif
 
