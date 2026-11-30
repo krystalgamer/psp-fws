@@ -3601,6 +3601,7 @@ s32 func_0001C8E4(void);
 void func_0001C8EC(void);
 s32 func_0001CBB4(s32);
 void func_0001CC60(s32 arg0, void *arg1);
+s32 func_0001CD74(void *arg0);
 s32 func_0001CDA0(s32, s32);
 void func_0001CE70(s32 arg0);
 void func_0001D0D4(s32 arg0);

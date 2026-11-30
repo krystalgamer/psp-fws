@@ -660,7 +660,18 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00018700", D_00063E88);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001CCA0);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001CD74);
+s32 func_0001CD74(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0x24) = 0;
+    M2C_FIELD(arg0, s32 *, 0x28) = 0;
+    M2C_FIELD(arg0, s32 *, 0x50) = 0;
+    M2C_FIELD(arg0, s32 *, 0x70) = 0;
+    M2C_FIELD(arg0, s32 *, 0x74) = 0;
+    M2C_FIELD(arg0, s32 *, 0x78) = 0;
+    M2C_FIELD(arg0, s32 *, 0x7C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x80) = 0;
+    M2C_FIELD(arg0, s32 *, 0x84) = 0;
+    return 1;
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001CDA0);
 
