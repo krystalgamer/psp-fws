@@ -1,5 +1,5 @@
 /* compiler[100]: 1.5.1 */
-/* cflags[100]: -O2 */
+/* cflags[100]: -O2 -fno-merge-constants */
 /* SDK libgu.o (cc1 1.5.1), after psp-compiler-ground decomp_src/sampler/sampler/libgu.c */
 #include "common.h"
 
@@ -1114,7 +1114,16 @@ void func_0011C784(int u, int v)
 	func_00119930(199, ((v << 8) | u));
 }
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011C7A8);
+void func_0011C7A8(unsigned int mode, float bias)
+{
+	int offset = (int)(bias * 16.0f);
+
+	if (offset >= 128)
+		offset = 127;
+	else if (offset < -128)
+		offset = -128;
+	func_00119930(200, (((unsigned int)offset) << 16) | mode);
+}
 
 void sceGuTexMapMode(int mode, unsigned int a1, unsigned int a2)
 {
@@ -1184,7 +1193,17 @@ void sceGuClutLoad(int num_blocks, const void *cbp)
 	func_00119930(196, num_blocks);
 }
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011CB10);
+void func_0011CB10(float near, float far, unsigned int color)
+{
+	float range = far - near;
+	float distance = 0.0f;
+
+	if (range != 0.0f)
+		distance = 1.0f / range;
+	func_00119930(207, color & 0xffffff);
+	func_001199B4(205, far);
+	func_001199B4(206, distance);
+}
 
 void func_0011CB88(int func, unsigned int color, unsigned int mask)
 {
