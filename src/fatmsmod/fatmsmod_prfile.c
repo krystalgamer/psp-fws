@@ -5,9 +5,56 @@
 #include "fatmsmod_decls.h"
 #include "k1.h"
 
-#if FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00004FAC);
+#if FW_VERSION < 201
+void func_00004FAC(void)
+{
+    s32 shift = 0;
+    s32 n;
+    u32 t;
 
+    if (D_0002790C.bytesPerSector == 0)
+        return;
+    n = D_000276E4->fatBufSectors;
+    if (n < D_0002790C.fatSectors)
+        D_0001BCC4.cacheSectors = n;
+    else
+        D_0001BCC4.cacheSectors = D_0002790C.fatSectors;
+    if (D_0001BCC4.cacheSectors > 0x200000)
+        D_0001BCC4.cacheSectors = 0x200000;
+    if (D_0001BCC4.cacheSectors > 0x20)
+        D_0001BCC4.cacheSectors = 0x20;
+    D_0001BCC4.rootSectors = 0x1000 / D_0002790C.bytesPerSector;
+    if (D_0002790C.sectorsPerCluster < (u16)D_0001BCC4.rootSectors)
+        D_0001BCC4.rootSectors = D_0002790C.sectorsPerCluster;
+    if ((s32)D_0001BCC4.rootSectors > 0x20)
+        D_0001BCC4.rootSectors = 0x20;
+    t = (u32)D_0002790C.numFats * D_0002790C.fatSectors;
+    t += D_0002790C.fatStart;
+    if (D_0002790C.rootEntries == 0) {
+        D_0001BCC4.dataStart = t;
+        D_0001BCC4.rootStart = 0;
+    } else {
+        D_0001BCC4.rootStart = t;
+        D_0001BCC4.dataStart = D_0002790C.rootEntries / (D_0002790C.bytesPerSector >> 5) + t;
+    }
+    n = D_0002790C.sectorsPerCluster;
+    while (1) {
+        if (n == 0 || (n & 1))
+            break;
+        n >>= 1;
+        shift++;
+    }
+    D_0001BCC4.unk1C = ~(0xFFFF << shift);
+    D_0001BCC4.clusterShift = shift;
+    D_0001BCC4.clusterCount = ((D_0002790C.totalSectors - D_0001BCC4.dataStart) >> shift) + 2;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00004FAC);
+#endif
+
+#if FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00005118);
 #endif
 
