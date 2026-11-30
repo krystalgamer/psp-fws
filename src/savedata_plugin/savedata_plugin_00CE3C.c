@@ -921,7 +921,9 @@ void func_0000B964(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000C164);
+s32 func_0000C164(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0xC) != 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
@@ -938,7 +940,13 @@ void func_0000B9BC(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 func_0000B9D8(void) {
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000B9D8);
 #endif
 
