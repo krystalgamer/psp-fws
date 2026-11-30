@@ -4,6 +4,30 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#if FW_VERSION == 100
+#define LIBSYM_strcmp __asm__("strcmp")
+#else
+#define LIBSYM_strcmp
+#endif
+
+#if FW_VERSION == 100
+#define LIBSYM_strncmp __asm__("strncmp")
+#else
+#define LIBSYM_strncmp
+#endif
+
+#if FW_VERSION == 100
+#define LIBSYM_strncpy __asm__("strncpy")
+#else
+#define LIBSYM_strncpy
+#endif
+
+#if FW_VERSION == 100
+#define LIBSYM_strrchr __asm__("strrchr")
+#else
+#define LIBSYM_strrchr
+#endif
+
 struct Unk_func_00003BB4_0 {
     u8 pad0[0x48];
     s32 unk48;
@@ -388,7 +412,10 @@ void func_00001C58(s32 intr);
 s32 func_00001CB8(s32 arg0);
 s32 func_00001D2C(s32 arg0);
 s32 func_00001D68(s32 arg0);
-s32 func_00001F84(const char *a, const char *b);
+s32 func_00001F84(const char *a, const char *b) LIBSYM_strcmp;
+s32 func_00002144(const char *s1, const char *s2, s32 n) LIBSYM_strncmp;
+char *func_000021DC(char *dst, const char *src, s32 n) LIBSYM_strncpy;
+char *func_00002258(const char *s, char c) LIBSYM_strrchr;
 M2C_UNK func_00003174();
 s32 func_0000326C(s32 baud);
 s32 func_000032CC(s8 c);
