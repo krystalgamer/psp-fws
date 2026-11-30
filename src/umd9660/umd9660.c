@@ -1115,7 +1115,28 @@ INCLUDE_ASM("nonmatchings/umd9660", func_00002880);
 INCLUDE_ASM("nonmatchings/umd9660", func_00002E90);
 #endif
 
+#if FW_VERSION < 201
+s32 sceUmd9660InvalidateDeviceName(const char *name) {
+    const char *p = name;
+    s32 i;
+
+    if (name == NULL)
+        return 0x80010016;
+    i = 0;
+    if ((u32)strlen(name) >= 0x20)
+        return 0x80010024;
+    for (; i < strlen(name); i++) {
+        if (!(look_ctype_table(name[i]) & 8))
+            break;
+        p++;
+    }
+    if (strncmp(D_00005B30, p, 3) != 0)
+        return 0x80010013;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/umd9660", sceUmd9660InvalidateDeviceName);
+#endif
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/umd9660", func_00003470);
