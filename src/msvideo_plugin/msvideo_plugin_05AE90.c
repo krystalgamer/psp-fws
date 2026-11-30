@@ -48,11 +48,11 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05AE90", func_0004C3BC);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05AE90", func_0004C4B8);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_05AE90", func_0004C5B4);
+INCLUDE_ASM("nonmatchings/msvideo_plugin_05AE90", _ZN14Class_00063EB0D2Ev);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_05AE90", func_0004C6A4);
+INCLUDE_ASM("nonmatchings/msvideo_plugin_05AE90", _ZN14Class_00063EB0D1Ev);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_05AE90", func_0004C794);
+INCLUDE_ASM("nonmatchings/msvideo_plugin_05AE90", _ZN14Class_00063EB0D0Ev);
 #endif
 
 #if FW_VERSION >= 201
