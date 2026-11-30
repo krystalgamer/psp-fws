@@ -170,7 +170,7 @@ typedef struct {
     u8 pad9[3];
     u32 totalSectors; /* 0xC */
     u32 fatSectors; /* 0x10, sectors per FAT */
-    u8 pad14[4];
+    u32 rootCluster; /* 0x14, FAT32 root directory cluster */
     u16 unk18; /* 0x18, power of two <= 0x80, else 1 */
     u8 pad1A[6];
     u16 unk20; /* 0x20 */
@@ -494,6 +494,7 @@ extern char D_00023B8C[]; /* "prfile_mod.c:%s:driver deleted\n" */
 extern M2C_UNK D_0002411C;
 extern const char D_000241C8[]; /* "msstor0:" */
 extern char D_000243D8[]; /* 2.50-2.71 "prfile_mod.c:%s:driver deleted\n" */
+extern const s8 D_00024BE0[];
 extern const char D_00024BF0[]; /* characters not allowed in names */
 extern const u16 D_00024DC0[]; /* 1.03: 94 x 94 code table */
 extern PfVolume *D_000276E4; /* current volume */
@@ -686,7 +687,7 @@ void func_00006B10(PfDate *d, PfTime *t);
 s32 func_000072F0(PfDirCursor *cur);
 s32 func_000075CC(); /* FcpSendMsg wrapper; 1.50+ take one more argument */
 s32 func_0000764C(void);
-s32 func_000076F4(s32, s32);
+s32 func_000076F4(const u8 *src, u8 *ent);
 void *func_00007718(void *dst0, const void *src0, u32 length);
 s32 func_00007814(PfDirCursor *cur);
 s32 func_000078D8(PfDirCursor *cur, s32 x);
@@ -697,6 +698,7 @@ char *func_000079CC(char *dst, const char *src);
 char *func_000079F8(const char *s, s32 c);
 char *func_00007A20(char *dst, const char *src);
 s32 func_00007A5C(const char *s1, const char *s2);
+s32 func_00007A88(u32 cl, u32 sec, u32 *out);
 char *func_00007AB4(char *dst, const char *src, u32 n);
 #if FW_VERSION == 271
 s32 func_00007AE0(void);
