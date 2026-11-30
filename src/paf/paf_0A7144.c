@@ -2,11 +2,7 @@
 #include "common.h"
 #include "paf_decls.h"
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_0A7144", func_000A7144);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 280
 s32 func_000A7144(s32 arg0, struct Unk_func_000A7144_1 *arg1) {
     s32 temp_v0;
 
@@ -18,6 +14,10 @@ s32 func_000A7144(s32 arg0, struct Unk_func_000A7144_1 *arg1) {
     }
     return temp_v0;
 }
+#endif
+
+#if FW_VERSION == 280
+INCLUDE_ASM("nonmatchings/paf_0A7144", func_000A7144);
 #endif
 
 #if FW_VERSION == 282

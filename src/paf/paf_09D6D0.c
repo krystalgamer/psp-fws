@@ -2,14 +2,14 @@
 #include "common.h"
 #include "paf_decls.h"
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_09D6D0", func_0009D6D0);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 250
 const char * func_0009D6D0(void) {
     return (s8 *) " libpng version 1.2.6 - August 15, 2004 (header)\n";
 }
+#endif
+
+#if FW_VERSION >= 250 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/paf_09D6D0", func_0009D6D0);
 #endif
 
 #if FW_VERSION == 282

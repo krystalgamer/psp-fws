@@ -2,11 +2,7 @@
 #include "common.h"
 #include "paf_decls.h"
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_0A99B4", func_000A99B4);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 280
 void func_000A99B4(s32 arg0, struct Unk_func_000A99B4_1 *arg1) {
     u8 temp_v1;
     u8 temp_v1_2;
@@ -18,6 +14,10 @@ void func_000A99B4(s32 arg0, struct Unk_func_000A99B4_1 *arg1) {
         func_000544E4(arg0, (s32) "invalid chunk type");
     }
 }
+#endif
+
+#if FW_VERSION == 280
+INCLUDE_ASM("nonmatchings/paf_0A99B4", func_000A99B4);
 #endif
 
 #if FW_VERSION == 282
