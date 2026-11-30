@@ -1316,7 +1316,26 @@ void func_000030C8(void) {
 }
 #endif
 
+#if FW_VERSION <= 152
+s32 func_00003104(u32 size)
+{
+    s32 info[13];
+    void *p;
+
+    if (sceKernelTryAllocateVpl(D_00003DB0, size, &p) < 0)
+        return 0;
+    info[0] = sizeof(info);
+    if (sceKernelReferVplStatus(D_00003DB0, info) == 0) {
+        s32 used = info[10] - info[11];
+
+        if (D_00003404 < used)
+            D_00003404 = used;
+    }
+    return (s32)p;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00003104);
+#endif
 
 #if FW_VERSION < 282
 s32 func_00002824(s32 arg0) {

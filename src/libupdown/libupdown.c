@@ -108,7 +108,23 @@ INCLUDE_ASM("nonmatchings/libupdown", func_000002A0);
 INCLUDE_ASM("nonmatchings/libupdown", func_000002E8);
 #endif
 
+#if FW_VERSION <= 152
+u32 func_00000480(const u8 *s, u32 n)
+{
+    u32 i = 0;
+
+    if (n != 0) {
+        do {
+            if (s[i] != '#')
+                break;
+            i += func_000004F8(s + i, n - i);
+        } while (i < n);
+    }
+    return i;
+}
+#else
 INCLUDE_ASM("nonmatchings/libupdown", func_00000480);
+#endif
 
 #if FW_VERSION <= 152
 s32 func_000004F8(const u8 *s, u32 n)
