@@ -73,6 +73,13 @@ static inline u32 pspSetGp(u32 gp) {
     asm volatile("move $gp, %0" : : "r"(gp));
     return old;
 }
+/* 1.50+: gp switch with a memory clobber (uOFW pspSetGp) */
+static inline u32 pspSetGpMem(u32 gp) {
+    u32 old;
+    asm volatile("move %0, $gp" : "=r"(old));
+    asm volatile("move $gp, %0" : : "r"(gp) : "memory");
+    return old;
+}
 
 extern s32 D_00000FD0;
 extern s32 D_00000FD4;

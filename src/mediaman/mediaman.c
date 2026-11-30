@@ -90,9 +90,29 @@ INCLUDE_ASM("nonmatchings/mediaman", func_0000018C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/mediaman", func_00000264);
+s32 func_00000264(s32 mode) {
+    u32 oldGp;
+    s32 ret;
 
-INCLUDE_ASM("nonmatchings/mediaman", func_000002C0);
+    if (g_mediaMan.activateCb == NULL)
+        return 0x80010016;
+    oldGp = pspSetGpMem(g_mediaMan.activateGp);
+    ret = g_mediaMan.activateCb(mode, g_mediaMan.activateParam);
+    pspSetGp(oldGp);
+    return ret;
+}
+
+s32 func_000002C0(s32 mode) {
+    u32 oldGp;
+    s32 ret;
+
+    if (g_mediaMan.deactivateCb == NULL)
+        return 0x80010016;
+    oldGp = pspSetGpMem(g_mediaMan.deactivateGp);
+    ret = g_mediaMan.deactivateCb(mode, g_mediaMan.deactivateParam);
+    pspSetGp(oldGp);
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -548,7 +568,17 @@ s32 func_000019AC(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/mediaman", func_000019AC);
+s32 func_000019AC(void) {
+    u32 oldGp;
+    s32 ret;
+
+    if (g_mediaMan.mediaPresentCb == NULL)
+        return 0x80010016;
+    oldGp = pspSetGpMem(g_mediaMan.mediaPresentGp);
+    ret = g_mediaMan.mediaPresentCb(g_mediaMan.mediaPresentParam);
+    pspSetGp(oldGp);
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 100
