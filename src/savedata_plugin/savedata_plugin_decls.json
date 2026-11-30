@@ -560,6 +560,7 @@
   "D_00023028_s": "struct D_00023028_s {\n    s32 unk0;\n    s32 unk4;\n};",
   "LAYOUT_102_P16": "/* class layouts: fields moved by 16 bytes from FW 102 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 102\n#define LAYOUT_102_P16 (16)\n#else\n#define LAYOUT_102_P16 0\n#endif",
   "LAYOUT_102_P4": "/* class layouts: fields moved by 4 bytes from FW 102 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 102\n#define LAYOUT_102_P4 (4)\n#else\n#define LAYOUT_102_P4 0\n#endif",
+  "LAYOUT_103_P4": "/* class layouts: fields moved by 4 bytes from FW 103 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 103\n#define LAYOUT_103_P4 (4)\n#else\n#define LAYOUT_103_P4 0\n#endif",
   "LAYOUT_150_P4": "/* class layouts: fields moved by 4 bytes from FW 150 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 150\n#define LAYOUT_150_P4 (4)\n#else\n#define LAYOUT_150_P4 0\n#endif",
   "LAYOUT_201_M12": "/* class layouts: fields moved by -12 bytes from FW 201 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 201\n#define LAYOUT_201_M12 (-12)\n#else\n#define LAYOUT_201_M12 0\n#endif",
   "LAYOUT_201_M4": "/* class layouts: fields moved by -4 bytes from FW 201 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 201\n#define LAYOUT_201_M4 (-4)\n#else\n#define LAYOUT_201_M4 0\n#endif",
