@@ -1010,7 +1010,21 @@ INCLUDE_ASM("nonmatchings/sysmem", func_00001A68);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysmem", func_00001A80);
+s32 func_00001A80(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+    SceSysmemMemoryPartition *part;
+    s32 ret;
+    sceKernelCallUIDObjCommonFunction(uid, uidWithFunc, funcId, ap);
+    part = UID_CB_TO_DATA(uid, g_PartType, SceSysmemMemoryPartition);
+    part->size = 0;
+    part->attr = 0;
+    ret = uid->uid;
+    part->next = NULL;
+    part->addr = 0;
+    part->firstCtlBlk = NULL;
+    part->ctlBlkCount = 0;
+    part->unk18 = 0;
+    return ret;
+}
 
 s32 func_00001AE4(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
     s32 ret = _DeleteMemoryPartition(UID_CB_TO_DATA(uid, g_PartType, SceSysmemMemoryPartition));
@@ -1646,7 +1660,16 @@ INCLUDE_ASM("nonmatchings/sysmem", func_000046D4);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysmem", func_00003ED4);
+s32 func_00003ED4(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+    void **out;
+    u32 addr;
+    s32 ret;
+    out = __builtin_va_arg(ap, void **);
+    addr = func_00001CC0(uid->uid);
+    ret = uid->uid;
+    *out = (void *)addr;
+    return ret;
+}
 
 s32 func_00003F14(SceUID id) {
     SceSysmemUidCB *uid;
@@ -3243,7 +3266,36 @@ s32 func_00007F4C(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, 
 }
 
 #if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/sysmem", sceKernelUnregisterSysEventHandler);
+s32 sceKernelUnregisterSysEventHandler(SceSysEventHandler *handler) {
+    SceSysEventHandler *cur;
+    SceSysEventHandler *prev;
+    s32 ret;
+    s32 oldIntr = suspendIntr();
+
+    if (handler->busy != 0) {
+        resumeIntr(oldIntr);
+        return 0x80020001;
+    }
+    cur = g_sysEventHandlers;
+    prev = NULL;
+    while (cur != NULL) {
+        if (cur == handler) {
+            if (prev == NULL)
+                g_sysEventHandlers = cur->next;
+            else
+                prev->next = cur->next;
+            break;
+        }
+        prev = cur;
+        cur = cur->next;
+    }
+    resumeIntr(oldIntr);
+    if (cur != NULL)
+        ret = 0;
+    else
+        ret = 0x80020068;
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelSysEventDispatch);
 #else
@@ -3312,7 +3364,36 @@ INCLUDE_ASM("nonmatchings/sysmem", sceKernelRegisterSysEventHandler);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysmem", sceKernelUnregisterSysEventHandler);
+s32 sceKernelUnregisterSysEventHandler(SceSysEventHandler *handler) {
+    SceSysEventHandler *cur;
+    SceSysEventHandler *prev;
+    s32 ret;
+    s32 oldIntr = suspendIntr();
+
+    if (handler->busy != 0) {
+        resumeIntr(oldIntr);
+        return 0x80020001;
+    }
+    cur = g_sysEventHandlers;
+    prev = NULL;
+    while (cur != NULL) {
+        if (cur == handler) {
+            if (prev == NULL)
+                g_sysEventHandlers = cur->next;
+            else
+                prev->next = cur->next;
+            break;
+        }
+        prev = cur;
+        cur = cur->next;
+    }
+    resumeIntr(oldIntr);
+    if (cur != NULL)
+        ret = 0;
+    else
+        ret = 0x80020068;
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelSysEventDispatch);
 #endif
