@@ -2160,6 +2160,8 @@ struct Unk_func_0002A244_0 {
     s32 unk4BC;
 };
 
+struct radix_node *func_0000AE9C(void *v_arg, void *netmask_arg, struct radix_node_head *head);
+
 struct sockaddr_inarp {
     u8 sin_len;
     u8 sin_family;
@@ -2416,7 +2418,7 @@ extern u8 D_0002EBA8[4];
 extern u8 D_0002EBAC[4];
 extern char D_0002EBB0[16]; /* inet_ntoa buf */
 extern char D_0002F288[18] __attribute__((aligned(4)));
-extern s32 D_0002F2F8;
+extern struct radix_mask *D_0002F2F8; /* rn_mkfreelist */
 extern s32 D_0002F500;
 extern s32 D_0002F50C;
 extern s32 D_0002F510;

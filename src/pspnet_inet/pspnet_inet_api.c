@@ -1647,9 +1647,165 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_0000A61C);
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_0000A804);
+#endif
 
+#if FW_VERSION < 201
+struct radix_node *func_0000AE9C(void *v_arg, void *netmask_arg, struct radix_node_head *head) {
+    struct radix_node *t, *p, *x, *tt;
+    struct radix_mask *m, *saved_m, **mp;
+    struct radix_node *dupedkey, *saved_tt, *top;
+    char *v, *netmask;
+    s32 b, head_off, vlen;
+
+    v = v_arg;
+    netmask = netmask_arg;
+    x = head->rnh_treetop;
+    /* inlined rn_search(v, x) */
+    {
+        struct radix_node *sx;
+        char *sv;
+
+        for (sx = x, sv = v; sx->rn_b >= 0;) {
+            if (sx->rn_bmask & sv[sx->rn_off])
+                sx = sx->rn_r;
+            else
+                sx = sx->rn_l;
+        }
+        tt = sx;
+    }
+    head_off = x->rn_off;
+    vlen = *(u8 *)v;
+    saved_tt = tt;
+    top = x;
+    if (tt == 0 ||
+        (vlen - head_off == 0 ? 0 : func_0002C978(v + head_off, tt->rn_key + head_off, vlen - head_off)))
+        return 0;
+    if (netmask) {
+        if ((x = func_0000A61C(netmask, 1, head_off)) == 0)
+            return 0;
+        netmask = x->rn_key;
+        while (tt->rn_mask != netmask)
+            if ((tt = tt->rn_dupedkey) == 0)
+                return 0;
+    }
+    if (tt->rn_mask == 0 || (saved_m = m = tt->rn_mklist) == 0)
+        goto on1;
+    if (tt->rn_flags & RNF_NORMAL) {
+        if (m->rm_leaf != tt || m->rm_refs > 0) {
+            return 0;
+        }
+    } else {
+        if (m->rm_mask != tt->rn_mask) {
+            goto on1;
+        }
+        if (--m->rm_refs >= 0)
+            goto on1;
+    }
+    b = -1 - tt->rn_b;
+    t = saved_tt->rn_p;
+    if (b > t->rn_b)
+        goto on1;
+    do {
+        x = t;
+        t = t->rn_p;
+    } while (b <= t->rn_b && x != top);
+    for (mp = &x->rn_mklist; (m = *mp); mp = &m->rm_mklist)
+        if (m == saved_m) {
+            *mp = m->rm_mklist;
+            m->rm_mklist = D_0002F2F8;
+            D_0002F2F8 = m;
+            break;
+        }
+    if (m == 0) {
+        if (tt->rn_flags & RNF_NORMAL)
+            return 0;
+    }
+on1:
+    if (tt->rn_flags & RNF_ROOT)
+        return 0;
+    t = tt->rn_p;
+    dupedkey = saved_tt->rn_dupedkey;
+    if (dupedkey) {
+        if (tt == saved_tt) {
+            x = dupedkey;
+            x->rn_p = t;
+            if (t->rn_l == tt)
+                t->rn_l = x;
+            else
+                t->rn_r = x;
+        } else {
+            for (x = p = saved_tt; p && p->rn_dupedkey != tt;)
+                p = p->rn_dupedkey;
+            if (p) {
+                p->rn_dupedkey = tt->rn_dupedkey;
+                if (tt->rn_dupedkey)
+                    tt->rn_dupedkey->rn_p = p;
+            }
+        }
+        t = tt + 1;
+        if (t->rn_flags & RNF_ACTIVE) {
+            *++x = *t;
+            p = t->rn_p;
+            if (p->rn_l == t)
+                p->rn_l = x;
+            else
+                p->rn_r = x;
+            x->rn_l->rn_p = x;
+            x->rn_r->rn_p = x;
+        }
+        goto out;
+    }
+    if (t->rn_l == tt)
+        x = t->rn_r;
+    else
+        x = t->rn_l;
+    p = t->rn_p;
+    if (p->rn_r == t)
+        p->rn_r = x;
+    else
+        p->rn_l = x;
+    x->rn_p = p;
+    if (t->rn_mklist) {
+        if (x->rn_b >= 0) {
+            for (mp = &x->rn_mklist; (m = *mp);)
+                mp = &m->rm_mklist;
+            *mp = t->rn_mklist;
+        } else {
+            for (m = t->rn_mklist; m && x; x = x->rn_dupedkey)
+                if (m == x->rn_mklist) {
+                    struct radix_mask *mm = m->rm_mklist;
+                    x->rn_mklist = 0;
+                    if (--(m->rm_refs) < 0) {
+                        m->rm_mklist = D_0002F2F8;
+                        D_0002F2F8 = m;
+                    }
+                    m = mm;
+                }
+        }
+    }
+    x = tt + 1;
+    if (t != x) {
+        *t = *x;
+        t->rn_l->rn_p = t;
+        t->rn_r->rn_p = t;
+        p = x->rn_p;
+        if (p->rn_l == x)
+            p->rn_l = t;
+        else
+            p->rn_r = t;
+    }
+out:
+    tt->rn_flags &= ~RNF_ACTIVE;
+    tt[1].rn_flags &= ~RNF_ACTIVE;
+    return tt;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_0000AE9C);
-#else
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_0000A960);
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_0000AFE0);
