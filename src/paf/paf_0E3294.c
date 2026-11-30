@@ -201,6 +201,10 @@ INCLUDE_ASM("nonmatchings/paf_0E3294", func_000E41AC);
 INCLUDE_ASM("nonmatchings/paf_0E3294", func_0008A498);
 #endif
 
+#if FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_0E3294", func_0008A55C);
+#endif
+
 #if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_0E3294", _ZN3paf11PhLabelTextC1EPNS_8PhWidgetEPNS_8PhAppearE);
 #endif

@@ -126,6 +126,8 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DAD94);
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DADE8);
 
+INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000814D4);
+
 INCLUDE_RODATA("nonmatchings/paf_0DA8C4", D_00199BA0);
 
 INCLUDE_RODATA("nonmatchings/paf_0DA8C4", D_00199C78);
@@ -141,6 +143,10 @@ INCLUDE_RODATA("nonmatchings/paf_0DA8C4", D_00199DF8);
 INCLUDE_RODATA("nonmatchings/paf_0DA8C4", D_00199E04);
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DAEA4);
+
+#if FW_VERSION < 270
+INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00081690);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB188);
 
@@ -264,6 +270,8 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000859C0);
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000837C8);
 
+INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_0008389C);
+
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00083920);
 #endif
 
@@ -321,6 +329,8 @@ INCLUDE_RODATA("nonmatchings/paf_0DA8C4", D_0011BE64);
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf7PhClock13SetDateFormatEi);
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", scePaf_C6CF9352);
+
+INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000840A4);
 
 s32 func_000840F8(void *arg0, s32 *arg1, s32 *arg2) {
     *arg1 = M2C_FIELD(arg0, s32 *, 0x354);
@@ -434,6 +444,10 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DDC3C);
 #endif
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DDC7C);
+
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00084560);
+#endif
 
 #if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DDE68);
@@ -649,6 +663,10 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00086270);
 #endif
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf10PhInfoList10SetItemNumEi);
+
+#if FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00086428);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DFEEC);
 

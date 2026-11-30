@@ -25,7 +25,13 @@ INCLUDE_ASM("nonmatchings/paf_1175E0", func_0010FAEC);
 INCLUDE_ASM("nonmatchings/paf_1175E0", func_0010FAF8);
 
 INCLUDE_ASM("nonmatchings/paf_1175E0", func_0010FBBC);
+#endif
 
+#if FW_VERSION >= 200 && FW_VERSION < 280
+INCLUDE_ASM("nonmatchings/paf_1175E0", func_0010FC80);
+#endif
+
+#if FW_VERSION >= 200 && FW_VERSION < 282
 Class_001909D0::~Class_001909D0() {
 }
 

@@ -86,7 +86,13 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008A628);
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0E4304", _ZN3paf11PhLabelTextC1EPNS_8PhWidgetEPNS_8PhAppearE);
+#endif
 
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008A810);
+#endif
+
+#if FW_VERSION < 282
 Class_0012EA98::~Class_0012EA98() {
 }
 #endif

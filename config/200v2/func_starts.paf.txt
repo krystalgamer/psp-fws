@@ -1224,3 +1224,7 @@ func_00054BCC = 0x00099640; // type:func
 func_00054C10 = 0x00099684; // type:func
 func_00055100 = 0x00099B74; // type:func
 func_00054C7C = 0x000996F0; // type:func
+func_0007EA04 = 0x000D1A3C; // type:func
+func_000814D4 = 0x000D450C; // type:func
+func_00081690 = 0x000D46C8; // type:func
+func_0010FC80 = 0x0010FC80; // type:func
