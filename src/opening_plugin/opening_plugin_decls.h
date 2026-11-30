@@ -36,6 +36,7 @@ extern void _Jv_RegisterClasses(void *) __attribute__((weak));
 extern void __deregister_frame_info(const void *begin) __attribute__((weak));
 extern void __register_frame_info(const void *begin, void *object) __attribute__((weak));
 
+M2C_UNK func_00000000(...);
 void func_00000024(void);
 void func_000000AC(void);
 s32 func_00000570(void);
@@ -63,6 +64,7 @@ void func_000012EC(void **arg0);
 void func_000013E8(void **arg0, void *arg1);
 void func_00001AB8(s32 *arg0);
 void func_00001B58(s32 *arg0);
+s32 module_start(s32 arg0, s32 *arg1);
 s32 module_stop(void);
 s32 sceAtracGetNextDecodePosition(s32, void *);
 s32 sceAtracReleaseAtracID(s32);
