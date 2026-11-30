@@ -686,7 +686,7 @@ s32 func_00021668(void) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 271
-s32 func_00021670(void) {
+s32 func_00021670(s32 arg0) {
     return 0;
 }
 #endif
@@ -3802,7 +3802,7 @@ void func_0002B318(s32 *arg0, void *arg1) {
     *arg0 = temp_v0 | M2C_FIELD(arg1, u8 *, 1);
 }
 
-void func_000290E0(void) {
+void func_000290E0(s32 arg0) {
 
 }
 
@@ -3818,7 +3818,7 @@ void func_0002B42C(void) {
 #endif
 
 #if FW_VERSION < 271
-void func_00026F88(void) {
+void func_00026F88(s32 arg0) {
 
 }
 #endif
@@ -3947,7 +3947,7 @@ void func_000279E4(s32 arg0) {
     D_00045B94 = arg0;
 }
 
-void func_000279F0(void) {
+void func_000279F0(s32 arg0) {
 
 }
 
@@ -4005,7 +4005,7 @@ void func_00028A14(s32 arg0) {
     D_00045B98 = arg0;
 }
 
-void func_00028A20(void) {
+void func_00028A20(s32 arg0) {
 
 }
 #endif
@@ -4121,7 +4121,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002A858);
 #endif
 
 #if FW_VERSION < 150
-void func_000290E0(void) {
+void func_000290E0(s32 arg0) {
 
 }
 
@@ -4570,7 +4570,7 @@ void func_0002B718(void *arg0) {
     operator delete((void *) (arg0));
 }
 
-void func_0002B754(void) {
+void func_0002B754(s32 arg0) {
 
 }
 
@@ -4987,7 +4987,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002C700);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002C728);
 
-void func_0002C764(void) {
+void func_0002C764(s32 arg0) {
 
 }
 
@@ -5715,7 +5715,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002F2E0);
 #endif
 
 #if FW_VERSION < 271
-void func_0002F30C(void) {
+void func_0002F30C(s32 arg0) {
     sce_paf_private_malloc();
 }
 
@@ -6025,7 +6025,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00031740);
 #endif
 
 #if FW_VERSION < 271
-void func_00031804(void) {
+void func_00031804(s32 arg0) {
     paf::PhApplication::FinishDispList();
     paf::PhApplication::StartDispList();
 }
@@ -6948,7 +6948,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00039034);
 #endif
 
 #if FW_VERSION == 100
-void func_0003563C(void) {
+void func_0003563C(s32 arg0) {
 
 }
 
@@ -7090,7 +7090,7 @@ void func_00039CB0(void *arg0) {
 #endif
 
 #if FW_VERSION == 100
-void func_00036164(void) {
+void func_00036164(s32 arg0) {
 
 }
 #endif
@@ -7280,7 +7280,7 @@ void func_00036F5C(s32 arg0) {
     D_0004638C = arg0;
 }
 
-void func_00036F68(void) {
+void func_00036F68(s32 arg0) {
 
 }
 #endif
@@ -7493,7 +7493,7 @@ void func_00038E64(s32 arg0, s32 arg1, s32 arg2) {
     func_000371C8(arg0 - PAF_BASE_SIZE, arg1, arg2);
 }
 
-s32 func_00038E80(void) {
+s32 func_00038E80(s32 arg0) {
     return D_000463B8;
 }
 
