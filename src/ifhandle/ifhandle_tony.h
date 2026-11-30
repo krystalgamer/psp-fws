@@ -1,9 +1,9 @@
 #ifndef IFHANDLE_H
 #define IFHANDLE_H
-
 #define K1_SAVE(old) asm volatile(".set noreorder\n\tmove %0, $27\n\tsrl $27, $27, 16\n\t.set reorder" : "=r"(old))
 #define K1_RESTORE(old) asm volatile("move $27, %0" : : "r"(old))
 #define K1_USER() ({ unsigned int _u; asm volatile("andi %0, $27, 0x18" : "=r"(_u)); _u; })
+
 
 typedef struct {
 	int size;
@@ -13,7 +13,6 @@ typedef struct {
 	int freeSize;
 	int numWaitThreads;
 } SceKernelVplInfo;
-
 int sceKernelDeleteVpl(int uid);
 int sceKernelTryAllocateVpl(int uid, unsigned int size, void **data);
 int sceKernelFreeVpl(int uid, void *data);
@@ -22,19 +21,19 @@ int Kprintf(const char *fmt, ...);
 
 extern int D_00003B28;
 extern int D_00003B2C;
-
-
 #define MSIZE 256
 #define MLEN (MSIZE - sizeof(struct m_hdr))
 #define MHLEN (MLEN - sizeof(struct pkthdr))
-
 #define M_EXT 0x0001
 #define M_PKTHDR 0x0002
 #define M_EOR 0x0004
 #define M_CLUSTER 0x0008
-
 #define M_DONTWAIT 1
 #define M_WAIT 0
+
+
+
+
 
 struct mbuf;
 
@@ -80,21 +79,17 @@ struct mbuf {
 		char M_databuf[MLEN];
 	} M_dat;
 };
-
 #define m_next m_hdr.mh_next
 #define m_len m_hdr.mh_len
 #define m_data m_hdr.mh_data
 #define m_type m_hdr.mh_type
 #define m_flags m_hdr.mh_flags
 #define m_nextpkt m_hdr.mh_nextpkt
-
 #define m_pkthdr M_dat.MH.MH_pkthdr
 #define m_ext M_dat.MH.MH_dat.MH_ext
 #define m_pktdat M_dat.MH.MH_dat.MH_databuf
 #define m_dat M_dat.M_databuf
-
 #define mtod(m, t) ((t)((m)->m_data))
-
 #define MGET(m, how, type) \
 	do { \
 		(m) = sceNetMallocInternal(MSIZE); \
@@ -106,9 +101,7 @@ struct mbuf {
 			(m)->m_flags = 0; \
 		} \
 	} while (0)
-
 #define M_COPYFLAGS (~(M_EXT | M_CLUSTER))
-
 #define M_COPY_PKTHDR(to, from) \
 	do { \
 		(to)->m_pkthdr = (from)->m_pkthdr; \
@@ -116,12 +109,10 @@ struct mbuf {
 		(to)->m_flags = (from)->m_flags & M_COPYFLAGS; \
 		(to)->m_data = (to)->m_pktdat; \
 	} while (0)
-
 #define MH_ALIGN(m, len) \
 	do { \
 		(m)->m_data += (MHLEN - (len)) & ~(sizeof(long) - 1); \
 	} while (0)
-
 #define MGETHDR(m, how, type) \
 	do { \
 		(m) = sceNetMallocInternal(MSIZE); \
@@ -134,12 +125,10 @@ struct mbuf {
 			(m)->m_pkthdr.aux = 0; \
 		} \
 	} while (0)
-
 #define M_ALIGN(m, len) \
 	do { \
 		(m)->m_data += (MLEN - (len)) & ~(sizeof(long) - 1); \
 	} while (0)
-
 #define MCLADDREFERENCE(o, n) \
 	do { \
 		(n)->m_flags |= ((o)->m_flags & (M_EXT | M_CLUSTER)); \
@@ -148,6 +137,16 @@ struct mbuf {
 		(o)->m_ext.ext_nextref = (n); \
 		(n)->m_ext.ext_nextref->m_ext.ext_prevref = (n); \
 	} while (0)
+
+
+
+
+
+
+
+
+
+
 
 static inline unsigned int max(unsigned int a, unsigned int b)
 {
@@ -184,7 +183,6 @@ struct mbuf *func_00001E90(struct mbuf *m0, int len0, int wait);
 
 extern const char D_00003A44[];
 extern const char D_00003A50[];
-
 #define MBUF_PANIC_FN(fn) \
 	do { \
 		Kprintf(D_00003A44, D_00003A50, fn); \
@@ -192,15 +190,12 @@ extern const char D_00003A50[];
 			; \
 	} while (0)
 #define MBUF_PANIC() MBUF_PANIC_FN(__FUNCTION__)
-
 #define M_COPYALL 1000000000
 #define MCLBYTES 2048
-
 #define M_TRAILINGSPACE(m) \
 	((m)->m_flags & M_EXT ? (m)->m_ext.ext_buf + (m)->m_ext.ext_size - \
 	    ((m)->m_data + (m)->m_len) : \
 	    &(m)->m_dat[MLEN] - ((m)->m_data + (m)->m_len))
-
 #define MCLGET(m, how) \
 	do { \
 		(m)->m_ext.ext_buf = sceNetMallocInternal(MCLBYTES); \
@@ -216,6 +211,10 @@ extern const char D_00003A50[];
 		} \
 	} while (0)
 
+
+
+
+
 static inline unsigned int min(unsigned int a, unsigned int b)
 {
 	return a < b ? a : b;
@@ -223,12 +222,12 @@ static inline unsigned int min(unsigned int a, unsigned int b)
 
 extern const char D_00003AB4[];
 extern const char D_00003AC0[];
-
 #define MCLISREFERENCED(m) ((m)->m_ext.ext_nextref != (m))
 #define M_LEADINGSPACE(m) \
 	((m)->m_flags & M_EXT ? 0 : \
 	    (m)->m_flags & M_PKTHDR ? (m)->m_data - (m)->m_pktdat : \
 	    (m)->m_data - (m)->m_dat)
+
 
 void sceNetMAdj(struct mbuf *mp, int req_len);
 struct mbuf *sceNetMCopym(struct mbuf *m, int off, int len, int wait);
@@ -247,7 +246,6 @@ struct ifqueue {
 	int ifq_maxlen;
 	int ifq_drops;
 };
-
 #define IF_DEQUEUE(ifq, m) \
 	do { \
 		(m) = (ifq)->ifq_head; \
@@ -258,7 +256,6 @@ struct ifqueue {
 			(ifq)->ifq_len--; \
 		} \
 	} while (0)
-
 #define IF_ENQUEUE(ifq, m) \
 	do { \
 		(m)->m_nextpkt = 0; \
@@ -269,7 +266,6 @@ struct ifqueue {
 		(ifq)->ifq_tail = m; \
 		(ifq)->ifq_len++; \
 	} while (0)
-
 #define IF_PREPEND(ifq, m) \
 	do { \
 		(m)->m_nextpkt = (ifq)->ifq_head; \
@@ -278,6 +274,9 @@ struct ifqueue {
 		(ifq)->ifq_head = (m); \
 		(ifq)->ifq_len++; \
 	} while (0)
+
+
+
 
 struct evnode {
 	struct evnode *next;
@@ -349,11 +348,11 @@ struct ether_header {
 	unsigned char ether_shost[6];
 	unsigned short ether_type;
 } __attribute__((packed));
-
 #define ntohs(x) ((unsigned short)__builtin_allegrex_wsbh(x))
-
 #define M_BCAST 0x0100
 #define M_MCAST 0x0200
+
+
 
 extern const unsigned char D_00003B20[6];
 
@@ -375,6 +374,4 @@ static inline unsigned int irnd(void)
 	}
 	return D_00003BA0[D_000043C4];
 }
-
 #endif
-

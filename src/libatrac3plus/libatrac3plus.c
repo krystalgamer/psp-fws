@@ -5,6 +5,9 @@
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "libatrac3plus_decls.h"
+#if FW_VERSION == 100
+#include "libatrac3plus_tony.h"
+#endif
 #include "libatrac3plus_tony.h"
 
 #if FW_VERSION >= 250
@@ -159,7 +162,22 @@ int sceAtracSetData(unsigned int id, unsigned char *buf, unsigned int size)
 	return func_00000D30(&D_000039A0[id], &fmt);
 }
 #else
+#if FW_VERSION == 100
+int sceAtracSetData(unsigned int id, unsigned char *buf, unsigned int size)
+{
+	int ret;
+	WaveFmt fmt;
+
+	if (id >= 4 || !D_000039A0[id].inUse)
+		return 0x80630005;
+	ret = func_00002390(&D_000039A0[id].info, buf, size, size, &fmt);
+	if (ret < 0)
+		return ret;
+	return func_00000D30(&D_000039A0[id], &fmt);
+}
+#else
 INCLUDE_ASM("nonmatchings/libatrac3plus", sceAtracSetData);
+#endif
 #endif
 #endif
 #endif
@@ -1448,7 +1466,20 @@ unsigned int func_00002044(AtracInfo *info, unsigned int pos)
 	return off + info->unk2C;
 }
 #else
+#if FW_VERSION == 100
+unsigned int func_00002044(AtracInfo *info, unsigned int pos)
+{
+	int n = frameSamples(info);
+	int skip = frameSkip(info);
+	unsigned int off = (pos / n - 1) * info->sampleSize;
+
+	if (pos % n < skip && off != 0)
+		off -= info->sampleSize;
+	return off + info->unk2C;
+}
+#else
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002044);
+#endif
 #endif
 #endif
 #endif
@@ -1488,6 +1519,14 @@ int func_000020B4(AtracInfo *info, unsigned int pos)
 }
 #else
 #if FW_VERSION == 100 || FW_VERSION == 103 || FW_VERSION == 102 || FW_VERSION == 150
+int func_000020B4(AtracInfo *info, unsigned int pos)
+{
+	unsigned int off = ((pos / frameSamples(info)) + 1) * info->sampleSize - 1;
+
+	return off + info->unk2C;
+}
+#else
+#if FW_VERSION == 100
 int func_000020B4(AtracInfo *info, unsigned int pos)
 {
 	unsigned int off = ((pos / frameSamples(info)) + 1) * info->sampleSize - 1;
@@ -1501,6 +1540,7 @@ INCLUDE_ASM("nonmatchings/libatrac3plus", func_000020B4);
 #endif
 #endif
 #endif
+#endif
 
 #if FW_VERSION == 100 || FW_VERSION == 103 || FW_VERSION == 102 || FW_VERSION == 150 || FW_VERSION == 152
 int func_000020FC(AtracInfo *info, unsigned int pos)
@@ -1562,7 +1602,20 @@ int func_000020FC(AtracInfo *info, unsigned int pos)
 	return ret;
 }
 #else
+#if FW_VERSION == 100
+int func_000020FC(AtracInfo *info, unsigned int pos)
+{
+	int n = frameSamples(info);
+	int ret = 1;
+	int skip = frameSkip(info);
+
+	if (pos % n < skip)
+		ret = 2;
+	return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_000020FC);
+#endif
 #endif
 #endif
 #endif

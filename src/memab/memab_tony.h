@@ -1,7 +1,7 @@
 #ifndef MEMAB_H
 #define MEMAB_H
-
 #include "common.h"
+
 
 typedef struct {
 	u32 lo;
@@ -37,22 +37,22 @@ int sceIdStorageLookup(int key, int offset, void *buf, int len);
 int sceKernelDeleteSema(int id);
 int sceKernelSignalSema(int id, int n);
 int sceKernelWaitSema(int id, int n, unsigned int *timeout);
-
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
-
 #define MEMCPY(dst, src, n) \
 	do { \
 		u32 _i; \
 		for (_i = 0; _i < (n); _i++) \
 			(dst)[_i] = (src)[_i]; \
 	} while (0)
-
 #define MEMSET(dst, c, n) \
 	do { \
 		u32 _i; \
 		for (_i = 0; _i < (n); _i++) \
 			(dst)[_i] = (c); \
 	} while (0)
+
+
+
 
 static inline int memab_memcmp(const s8 *a, const s8 *b, int n)
 {
@@ -67,7 +67,6 @@ static inline int memab_memcmp(const s8 *a, const s8 *b, int n)
 	}
 	return 0;
 }
-
 #define MEMCMP(ret, a, b, n) \
 	do { \
 		const s8 *_a = (const s8 *)(a); \
@@ -83,11 +82,9 @@ static inline int memab_memcmp(const s8 *a, const s8 *b, int n)
 			} \
 		} \
 	} while (0)
-
 #define BYTES_TO_U64(p) \
 	(((u64)(p)[7] << 56) | ((u64)(p)[6] << 48) | ((u64)(p)[5] << 40) | ((u64)(p)[4] << 32) | \
 	 ((u64)(p)[3] << 24) | ((u64)(p)[2] << 16) | ((u64)(p)[1] << 8) | (u64)(p)[0])
-
 #define U64_TO_BYTES(p, v) \
 	do { \
 		(p)[0] = (v); \
@@ -99,6 +96,4 @@ static inline int memab_memcmp(const s8 *a, const s8 *b, int n)
 		(p)[6] = (v) >> 48; \
 		(p)[7] = (v) >> 56; \
 	} while (0)
-
 #endif
-

@@ -166,6 +166,4 @@ unsigned int func_00002F7C(unsigned int a, unsigned int b, unsigned int c, unsig
 unsigned int func_00002FE0(unsigned int a, unsigned int b, unsigned int start, unsigned int end, unsigned int lim);
 unsigned int func_000030D0(AtracInfo *info);
 int func_000020FC(AtracInfo *info, unsigned int pos);
-
 #endif
-
