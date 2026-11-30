@@ -24,6 +24,7 @@
   "func_0000004C": "s32 func_0000004C(s32);",
   "func_00000684": "u32 func_00000684(char **pp);",
   "func_00000768": "void func_00000768(s32 arg0);",
+  "func_00001290": "s32 func_00001290(void);",
   "func_0000129C": "void func_0000129C(s32 arg0);",
   "func_000012BC": "void *func_000012BC(const void *s, s32 c, s32 n);",
   "func_000012F4": "s32 func_000012F4(const char *s);",

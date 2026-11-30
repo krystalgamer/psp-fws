@@ -91,7 +91,9 @@ INCLUDE_ASM("nonmatchings/rebooti", func_00000E6C);
 
 INCLUDE_ASM("nonmatchings/rebooti", func_000010E4);
 
-INCLUDE_ASM("nonmatchings/rebooti", func_00001290);
+s32 func_00001290(void) {
+    return D_00015264;
+}
 
 void func_0000129C(s32 arg0) {
     D_00015264 = arg0;
