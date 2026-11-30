@@ -318,7 +318,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00006904);
 #endif
 
 #if FW_VERSION < 201
-s32 func_00005800(void) {
+s32 func_00005800(s32 arg0) {
     s32 sp0;
     s32 var_v1;
 
@@ -4727,13 +4727,13 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00015CE8);
 #endif
 
 #if FW_VERSION < 201
-s32 func_00011B54(void) {
+s32 func_00011B54(s32 arg0) {
     return 0;
 }
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
-s32 func_00015E20(void) {
+s32 func_00015E20(s32 arg0) {
     return 0;
 }
 #endif
@@ -4743,19 +4743,19 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00015E28);
 #endif
 
 #if FW_VERSION < 201
-s32 func_00011C00(void) {
+s32 func_00011C00(s32 arg0) {
     return 0;
 }
 
-s32 func_00011C08(void) {
+s32 func_00011C08(s32 arg0) {
     return 0;
 }
 
-s32 func_00011C10(void) {
+s32 func_00011C10(s32 arg0) {
     return 0;
 }
 
-s32 func_00011C18(void) {
+s32 func_00011C18(s32 arg0) {
     return 0;
 }
 
@@ -4765,11 +4765,11 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00011C68);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
-s32 func_00015EE8(void) {
+s32 func_00015EE8(s32 arg0) {
     return 0;
 }
 
-s32 func_00015EF0(void) {
+s32 func_00015EF0(s32 arg0) {
     return 0;
 }
 
@@ -5020,7 +5020,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00016724);
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00012134);
 
-s32 func_0001217C(void) {
+s32 func_0001217C(s32 arg0) {
     return 0;
 }
 
@@ -5034,11 +5034,11 @@ s32 func_00012184(void *arg0, s32 *arg1) {
     return 0;
 }
 
-s32 func_000121C4(void) {
+s32 func_000121C4(s32 arg0) {
     return 0;
 }
 
-s32 func_000121CC(void) {
+s32 func_000121CC(s32 arg0) {
     return 0;
 }
 #endif
@@ -5094,7 +5094,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00016880);
 #endif
 
 #if FW_VERSION < 201
-s32 func_0001234C(void) {
+s32 func_0001234C(s32 arg0) {
     return 0;
 }
 #endif
@@ -5112,27 +5112,27 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000169B8);
 #endif
 
 #if FW_VERSION < 201
-s32 func_00012524(void) {
+s32 func_00012524(s32 arg0) {
     return 0;
 }
 
-s32 func_0001252C(void) {
+s32 func_0001252C(s32 arg0) {
     return 0;
 }
 
-s32 func_00012534(void) {
+s32 func_00012534(s32 arg0) {
     return 0;
 }
 
-s32 func_0001253C(void) {
+s32 func_0001253C(s32 arg0) {
     return 0;
 }
 
-s32 func_00012544(void) {
+s32 func_00012544(s32 arg0) {
     return 0;
 }
 
-s32 func_0001254C(void) {
+s32 func_0001254C(s32 arg0) {
     return 0;
 }
 #endif
