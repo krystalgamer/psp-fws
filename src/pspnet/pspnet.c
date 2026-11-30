@@ -1554,7 +1554,33 @@ s32 sceNetBpfRead(s32 fd, void *buf, s32 len) {
 }
 #endif
 
+#if FW_VERSION < 201
+s32 sceNetBpfWrite(s32 fd, void *buf, s32 len) {
+    struct SceNetThreadInfo *ti;
+    struct uio uio;
+    struct iovec iov;
+    s32 error;
+    s32 ret;
+
+    ti = _sce_pspnet_thread_enter();
+    if (ti == NULL)
+        return -1;
+    uio.uio_iov = &iov;
+    uio.uio_iovcnt = 1;
+    uio.uio_rw = UIO_WRITE;
+    iov.iov_base = buf;
+    uio.uio_offset = 0;
+    uio.uio_resid = len;
+    iov.iov_len = len;
+    error = bpfwrite(fd, &uio);
+    ret = len - uio.uio_resid;
+    if (_sce_pspnet_thread_leave(ti, error) < 0)
+        return -1;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet", sceNetBpfWrite);
+#endif
 
 #if FW_VERSION < 201
 s32 sceNetBpfIoctl(s32 fd, u32 cmd, void *data) {
