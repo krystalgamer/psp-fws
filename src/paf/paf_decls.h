@@ -5636,6 +5636,18 @@ extern M2C_UNK func_00083C54;
 extern M2C_UNK func_0008C394;
 extern M2C_UNK func_000B8804;
 
+#if FW_VERSION == 100
+M2C_UNK D_00128D74();
+#endif
+#if FW_VERSION == 100
+M2C_UNK D_00128E40();
+#endif
+#if FW_VERSION == 100
+M2C_UNK D_0012949C();
+#endif
+#if FW_VERSION == 100
+M2C_UNK D_0012A100();
+#endif
 s32 Heap_Alloc(s32, s32, s32);
 s32 Heap_CheckMemoryBounds(void);
 s32 Heap_Create(s32, s32, s32);
@@ -7007,10 +7019,10 @@ void func_0009CE84(void *arg0);
 void func_0009CF74(s32 arg0);
 void func_0009CF90(struct Unk_func_0009CF90_0 *arg0);
 M2C_UNK func_0009CFC4(s32, M2C_UNK, M2C_UNK);
-const char *func_0009D6AC(void);
+const char * func_0009D6AC(void);
 M2C_UNK *func_0009D6B8(void);
 M2C_UNK *func_0009D6C4(void);
-const char *func_0009D6D0(void);
+const char * func_0009D6D0(void);
 void func_0009D75C(s32 arg0);
 s32 func_0009D778(void);
 s32 func_0009D798(void);

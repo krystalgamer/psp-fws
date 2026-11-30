@@ -252,8 +252,16 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_000098B8);
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_00022488);
 
 __asm__(".globl _ZTV14Class_00022488\n_ZTV14Class_00022488 = D_00022488 - 8\n");
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_000098E8);
+#endif
+
+#if FW_VERSION == 100
+void func_000098E8(void) {
+    sce_paf_private_printf((s32 *) "CSdReader\n");
+}
 #endif
 
 #if FW_VERSION < 282
@@ -1512,38 +1520,26 @@ void func_0000E840(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
 }
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION < 150
 void func_0000D7B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     func_0000D850(arg0);
-    M2C_FIELD(arg0, s32 *, 0xC) = arg3;
-    M2C_FIELD(arg0, s32 *, 0x10) = sceVshCommonGui_1A6F3382(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
+    M2C_FIELD(arg0, s32 *, (8 + LAYOUT_103_P4)) = arg3;
+    M2C_FIELD(arg0, s32 *, (0xC + LAYOUT_103_P4)) = sceVshCommonGui_1A6F3382(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
 }
 #endif
 
-#if FW_VERSION < 103
-void func_0000D7B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    func_0000D850(arg0);
-    M2C_FIELD(arg0, s32 *, 8) = arg3;
-    M2C_FIELD(arg0, s32 *, 0xC) = sceVshCommonGui_1A6F3382(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
-}
-
+#if FW_VERSION < 282
 s32 func_0000D850(s32 arg0) {
     s32 var_v0;
 
-    var_v0 = M2C_FIELD(arg0, s32 *, 0xC);
+    var_v0 = M2C_FIELD(arg0, s32 *, (0xC + LAYOUT_103_P4));
     if (var_v0 != 0) {
         var_v0 = ((M2C_UNK) ((vsh::MessageDialog *) (var_v0))->vsh::MessageDialog::HideDelete());
-        M2C_FIELD(arg0, s32 *, 0xC) = 0;
+        M2C_FIELD(arg0, s32 *, (0xC + LAYOUT_103_P4)) = 0;
     }
     return var_v0;
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000D850);
-#endif
-
-#if FW_VERSION >= 282
+#else
 void func_00010184(struct Unk_func_00010184_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     func_00010224(arg0);
     arg0->unkC = arg3;

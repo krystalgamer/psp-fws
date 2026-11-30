@@ -775,9 +775,17 @@ INCLUDE_ASM("nonmatchings/paf_095A44", func_0009D1B8);
 
 INCLUDE_ASM("nonmatchings/paf_095A44", func_0009D648);
 
-#if FW_VERSION < 282
+#if FW_VERSION < 250
+const char * func_0009D6AC(void) {
+    return (s8 *) "\n libpng version 1.2.6 - August 15, 2004\n   Copyright (c) 1998-2004 Glenn Randers-Pehrson\n   Copyright (c) 1996-1997 Andreas Dilger\n   Copyright (c) 1995-1996 Guy Eric Schalnat, Group 42, Inc.\n";
+}
+#endif
+
+#if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_095A44", func_0009D6AC);
-#else
+#endif
+
+#if FW_VERSION == 282
 const char *func_0009D6AC(void) {
     return "\n libpng version 1.2.10 - April 23, 2006\n   Copyright (c) 1998-2006 Glenn Randers-Pehrson\n   Copyright (c) 1996-1997 Andreas Dilger\n   Copyright (c) 1995-1996 Guy Eric Schalnat, Group 42, Inc.\n";
 }

@@ -3820,6 +3820,9 @@ extern void *pList;
 extern s32 queid;
 extern void *vram_top;
 
+#if FW_VERSION == 100
+M2C_UNK D_000FFAB0();
+#endif
 s32 Heap_Alloc(s32, s32, s32);
 s32 Heap_CheckMemoryBounds(void);
 s32 Heap_Create(s32, s32, s32);
@@ -4595,7 +4598,7 @@ s32 func_0001F334(s32, s32, s32);
 void func_0001F46C(void);
 void func_0001F488(struct Unk_func_0001F488_0 *arg0);
 M2C_UNK func_0001F4BC(s32, M2C_UNK, M2C_UNK);
-const char *func_0001FBA4(void);
+const char * func_0001FBA4(void);
 M2C_UNK *func_0001FBB0(void);
 M2C_UNK *func_0001FBBC(void);
 void func_0001FC54(s32 arg0);
@@ -5357,8 +5360,8 @@ void func_00078408(struct Unk_func_00078408_0 *arg0);
 M2C_UNK func_00078438(s32);
 void func_00078450(struct Unk_func_00078450_0 *arg0, float farg0);
 s32 func_00078498(s32 arg0);
-s32 func_000784B0(s32);
-s32 func_000784C8(s32);
+s32 func_000784B0(s32 arg0);
+s32 func_000784C8(s32 arg0);
 s32 func_000784E0(s32);
 s32 func_00078514(s32);
 s32 func_00078548(s32);

@@ -515,6 +515,15 @@ extern M2C_UNK func_00017788;
 extern M2C_UNK func_00018638;
 extern M2C_UNK func_00018928;
 
+#if FW_VERSION == 100
+M2C_UNK D_000110D8();
+#endif
+#if FW_VERSION == 100
+M2C_UNK D_00011B08();
+#endif
+#if FW_VERSION == 100
+M2C_UNK D_00012394();
+#endif
 M2C_UNK InputDevice_PspPad_Lock(...);
 M2C_UNK InputDevice_PspPad_Unlock(...);
 M2C_UNK Job_Start(M2C_UNK, s32 (*)(void *), void *, M2C_UNK, M2C_UNK, s32);
@@ -524,6 +533,9 @@ void _Z29netconf_clear_temporary_apcnfv(void);
 void _Z33netconf_set_temporary_apcnf_entryiP23SceUtilityNetParamEntry(void);
 M2C_UNK _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(M2C_UNK *, s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
 M2C_UNK _ZN3paf4View4FindEPKc(M2C_UNK *);
+#if FW_VERSION == 100
+M2C_UNK _ZN3vsh12BusyIcon_IncEv();
+#endif
 M2C_UNK func_00000000(...);
 s32 func_0000015C(void);
 void func_0000015C_v201(s32 arg0);
@@ -721,6 +733,9 @@ s32 func_000045E8(s32, s32);
 void func_00004754(void);
 s32 func_00004794(void);
 s32 func_000047A0(s32 arg0, s32 arg1, s32 arg2);
+#if FW_VERSION == 100
+void func_000047B8(void);
+#endif
 s32 func_00004834(s32 arg0, s32 arg1);
 void func_0000489C(s32 arg0);
 void func_000048B8(void);
@@ -835,6 +850,9 @@ void func_000086DC(s32 arg0, void *arg1);
 s32 func_00008860(s32, s32, s32, s32);
 s32 func_00008A58(void);
 s32 func_00008B60(void);
+#if FW_VERSION == 100
+void func_00008B9C(void);
+#endif
 s32 func_00008BEC(void);
 void func_00008D60(void);
 void func_00008D84(s8 arg0);
@@ -939,6 +957,9 @@ s32 func_0000CF24(s32);
 s32 func_0000D024(s32, s32);
 s32 func_0000D1E4(s32);
 s32 func_0000D204(void);
+#if FW_VERSION == 100
+void func_0000D210(void);
+#endif
 s32 func_0000D230(s32, s32);
 void func_0000D240(void *arg0);
 s32 func_0000D2BC(s32 arg0);

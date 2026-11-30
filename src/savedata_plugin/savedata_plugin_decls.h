@@ -177,6 +177,13 @@ struct D_00023028_s {
 #define LAYOUT_102_P4 0
 #endif
 
+/* class layouts: fields moved by 4 bytes from FW 103 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 103
+#define LAYOUT_103_P4 (4)
+#else
+#define LAYOUT_103_P4 0
+#endif
+
 /* class layouts: fields moved by 4 bytes from FW 150 on (per-function offsets; classes not identified) */
 #if FW_VERSION >= 150
 #define LAYOUT_150_P4 (4)
@@ -929,6 +936,27 @@ extern M2C_UNK func_0000E2F8;
 extern M2C_UNK func_0000E34C;
 extern M2C_UNK func_0000E950;
 
+#if FW_VERSION == 100
+M2C_UNK D_00020CD0();
+#endif
+#if FW_VERSION == 100
+M2C_UNK D_00020CE0();
+#endif
+#if FW_VERSION == 100
+M2C_UNK D_00020CEC();
+#endif
+#if FW_VERSION == 100
+M2C_UNK D_00020EEC();
+#endif
+#if FW_VERSION == 100
+M2C_UNK D_00020EFC();
+#endif
+#if FW_VERSION == 100
+M2C_UNK D_00020F08();
+#endif
+#if FW_VERSION == 100
+M2C_UNK D_00020FE8();
+#endif
 M2C_UNK Job_Cancel(M2C_UNK, s32);
 s32 Job_Start(M2C_UNK, M2C_UNK *, void *, M2C_UNK, M2C_UNK, M2C_UNK *);
 s32 Job_isCanceled(s32);
@@ -1047,6 +1075,9 @@ s32 func_00005EF8(s32);
 s32 func_00005FCC(s32, s32);
 s32 func_000060B4(s32, s32, s32, s32);
 void func_000061E0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
+#if FW_VERSION == 100
+void func_0000625C(s32 arg0, s32 arg1, void *arg2);
+#endif
 void func_000062B8(void);
 void func_000065FC(s32 arg0);
 s32 func_00006608(s32 arg0);
@@ -1088,6 +1119,9 @@ void func_000094B0(M2C_UNK **arg0);
 void func_000094E8(M2C_UNK **arg0);
 s32 func_00009528(s32, s32, s32);
 s32 func_00009680(void *arg0);
+#if FW_VERSION == 100
+void func_000098E8(void);
+#endif
 void func_0000992C(struct Unk_func_0000763C_0 *arg0);
 void func_00009978(struct Unk_func_00009978_0 *arg0);
 void func_000099B0(void *arg0);
@@ -1104,6 +1138,9 @@ void func_00009BF8(void);
 void func_00009C14(void);
 M2C_UNK func_00009C30(...);
 void func_00009C38(void);
+#if FW_VERSION == 100
+void func_00009CC8(s32 arg0, s32 arg1, void *arg2);
+#endif
 void func_00009D44(void);
 s32 func_00009D4C(s32, s32, s32);
 void func_00009E10(M2C_UNK **arg0);

@@ -2262,8 +2262,21 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_000061EC);
 
 #if FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00020CB8);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000625C);
+#endif
+
+#if FW_VERSION == 100
+void func_0000625C(s32 arg0, s32 arg1, void *arg2) {
+    static const char str1[] = "ope_title_name";
+    static const char str2[] = "ope_size";
+    static const char str3[] = "ope_makedate";
+    func_0000FA70(M2C_FIELD(arg2, s32 *, 0x30), 5, (s32) str1);
+    func_0000FA70(M2C_FIELD(arg2, s32 *, 0x30), 6, (s32) str2);
+    func_0000FA70(M2C_FIELD(arg2, s32 *, 0x30), 7, (s32) str3);
+}
 #endif
 
 #if FW_VERSION == 103
@@ -3066,7 +3079,18 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00009C30);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00022378);
 
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00009CC8);
+#else
+void func_00009CC8(s32 arg0, s32 arg1, void *arg2) {
+    static const char str1[] = "ope_title_name";
+    static const char str2[] = "ope_size";
+    static const char str3[] = "ope_makedate";
+    func_0000FA70(M2C_FIELD(arg2, s32 *, 0x30), 5, (s32) str1);
+    func_0000FA70(M2C_FIELD(arg2, s32 *, 0x30), 6, (s32) str2);
+    func_0000FA70(M2C_FIELD(arg2, s32 *, 0x30), 7, (s32) str3);
+}
+#endif
 
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00008804);
