@@ -6,7 +6,7 @@
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000000);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 extern "C" {
 typedef void (*crt_func_t)(void);
 extern unsigned char D_00020000;
@@ -20,6 +20,7 @@ extern void _Jv_RegisterClasses(void *) __attribute__((weak));
 void func_00000024(void);
 void func_000000AC(void);
 }
+
 void func_00000024(void)
 {
     crt_func_t f;
@@ -38,7 +39,7 @@ void func_00000024(void)
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000024);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 void func_000000AC(void)
 {
     if (__register_frame_info)
@@ -3070,7 +3071,39 @@ s32 func_00001238(void *arg0) {
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00002044);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION == 100
+s32 func_0000128C(s32 arg0) {
+    s32 var_v0;
+
+    if (((*(void **)(arg0)) != 0) || (var_v0 = func_00000D50(), (var_v0 == 0))) {
+        var_v0 = sceUtilityCheckNetParam(0);
+        if (var_v0 != 0) {
+
+        } else {
+            func_000013A8(0, 0);
+            func_000013A8(0, 1);
+            func_000013A8(0, 2);
+            func_000013A8(0, 3);
+            func_000013A8(0, 4);
+            func_000013A8(0, 5);
+            func_000013A8(0, 6);
+            func_000013A8(0, 7);
+            func_000013A8(0, 8);
+            func_000013A8(0, 9);
+            func_000013A8(0, 0xA);
+            func_000013A8(0, 0xB);
+            func_000013A8(0, 0xC);
+            func_000013A8(0, 0xD);
+            func_000013A8(0, 0xE);
+            func_000013A8(0, 0xF);
+            var_v0 = sceUtilityCopyNetParam(0, (*(void **)(arg0)));
+        }
+    }
+    return var_v0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000128C);
 #endif
 
