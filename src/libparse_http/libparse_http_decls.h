@@ -39,10 +39,15 @@ typedef unsigned int SceUInt32;
 #define LIBSYM_strrchr
 #endif
 
+#define HTTP_ISDIGIT(c) (((const u8 *)&D_00000C41)[(u8)(c)] & 4)
+
 extern M2C_UNK D_00000C41;
 extern const char D_00000D60[]; /* _ctype_ */
 extern M2C_UNK D_00000D61;
 
+int func_000002D8(const u8 *str, SceSize len, SceInt32 *major, SceInt32 *minor);
+int func_0000044C(const u8 *str, SceSize len, SceInt32 *code);
+int func_00000564(u8 *buf, SceSize len, u8 **line, SceSize *linelen);
 char func_000005F0(char c);
 M2C_UNK *func_0000065C(void);
 char func_000006C4(char c);

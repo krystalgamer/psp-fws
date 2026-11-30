@@ -35,7 +35,24 @@ INCLUDE_ASM("nonmatchings/libparse_http", func_000005A0);
 INCLUDE_ASM("nonmatchings/libparse_http", func_0000061C);
 #else
 INCLUDE_ASM("nonmatchings/libparse_http", func_000002D8);
+#endif
 
+#if FW_VERSION < 201
+int func_0000044C(const u8 *str, SceSize len, SceInt32 *code)
+{
+    int bad;
+
+    if (len < 4)
+        return 0x80432060;
+    bad = !HTTP_ISDIGIT(str[0]) || !HTTP_ISDIGIT(str[1]) || !HTTP_ISDIGIT(str[2]);
+    if (bad)
+        return 0x80432060;
+    *code = str[0] * 100 + str[1] * 10 + str[2] - 5328;
+    return 3;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/libparse_http", func_0000044C);
 #endif
 
