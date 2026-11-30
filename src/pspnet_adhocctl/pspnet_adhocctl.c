@@ -585,11 +585,32 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00001BA0);
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00001D84);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00001F90);
+#if FW_VERSION == 100
+int func_00001F90(struct adhocctl_ctx *p)
+{
+	int unk;
+	int ret;
+
+	ret = 0;
+	if (p->state == 3) {
+		ret = 0x80410B0B;
+		goto end;
+	}
+	_sce_pspnet_adhoc_prp_stop();
+	sceNetConfigSetIfEventFlag(&D_0000610C, 0, 0);
+	unk = 0;
+	sceNetConfig80211LeaveRequest(&D_0000610C, &unk);
+	sceNetConfigDownInterface(&D_0000610C);
+	sceWlanDevDetach();
+	p->state = 0;
+end:
+	return ret;
+}
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 282
+INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00001F90);
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000013A0);
 #endif
 
@@ -1093,7 +1114,26 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000030D0);
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000030FC);
 #endif
 
+#if FW_VERSION < 201
+s32 func_00003190(void *arg0)
+{
+	struct gm_info *info = arg0;
+	struct gm_request *gm = &D_00006AD8;
+	int ret;
+
+	ret = 0;
+	if (D_00006400 != 3) {
+		ret = ERR_NOT_ENTER_GAMEMODE;
+		goto end;
+	}
+	info->num = gm->num;
+	func_00004A30((u8 *)info->macs, (u8 *)gm->macs, gm->num * sizeof(struct SceNetEtherAddr));
+end:
+	return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00003190);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00002484);
