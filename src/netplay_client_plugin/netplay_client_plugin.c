@@ -8,9 +8,51 @@
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00000000);
 #endif
 
-INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00000024);
+#if FW_VERSION <= 152
+extern "C" {
+typedef void (*crt_func_t)(void);
+extern unsigned char D_0000E8B0;
+extern crt_func_t *D_0000E754;
+extern char D_0000DD80[];
+extern char D_0000E8B4[];
+extern void *D_0000DD7C[];
+extern void __deregister_frame_info(const void *) __attribute__((weak));
+extern void __register_frame_info(const void *, void *) __attribute__((weak));
+extern void _Jv_RegisterClasses(void *) __attribute__((weak));
+void func_00000024(void);
+void func_000000AC(void);
+}
+void func_00000024(void)
+{
+    crt_func_t f;
 
+    if (D_0000E8B0)
+        return;
+    while ((f = *D_0000E754)) {
+        D_0000E754++;
+        f();
+    }
+    if (__deregister_frame_info)
+        __deregister_frame_info(D_0000DD80);
+    D_0000E8B0 = 1;
+}
+#else
+INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00000024);
+#endif
+
+#if FW_VERSION <= 152
+void func_000000AC(void)
+{
+    if (__register_frame_info)
+        __register_frame_info(D_0000DD80, D_0000E8B4);
+    if (D_0000DD7C[0]) {
+        if (_Jv_RegisterClasses)
+            _Jv_RegisterClasses(D_0000DD7C);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_000000AC);
+#endif
 
 s32 module_start(s32 arg0, s32 *arg1) {
     func_00000000();
