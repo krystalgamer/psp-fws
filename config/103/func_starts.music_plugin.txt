@@ -220,7 +220,6 @@ func_00051C04 = 0x00054258; // type:func
 func_00051DC4 = 0x00054418; // type:func
 func_000520D8 = 0x0005472C; // type:func
 func_000526A0 = 0x00054CF4; // type:func
-func_00052C18 = 0x0005526C; // type:func
 func_0004E7BC = 0x00050E04; // type:func
 func_000020A0 = 0x000020A0; // type:func
 func_000171C8 = 0x000171C8; // type:func

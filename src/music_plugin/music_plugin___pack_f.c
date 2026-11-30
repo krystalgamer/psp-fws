@@ -501,6 +501,8 @@ INCLUDE_RODATA("nonmatchings/music_plugin___pack_f", D_0008BF60);
 
 __asm__(".globl _ZTV14Class_0008BF60\n_ZTV14Class_0008BF60 = D_0008BF60 - 8\n");
 
+__asm__(".globl _ZTV14Class_0008BF60\n_ZTV14Class_0008BF60 = D_0008BF60 - 8\n");
+
 INCLUDE_RODATA("nonmatchings/music_plugin___pack_f", D_0008BF78);
 
 __asm__(".globl _ZTV14Class_0008BF78\n_ZTV14Class_0008BF78 = D_0008BF78 - 8\n");
