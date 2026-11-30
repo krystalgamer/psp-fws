@@ -826,7 +826,60 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000019B8);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+int func_000023D8(SceSize args, void *argp);
+
+int func_00001720(int stacksize, int prio, const struct SceNetAdhocctlAdhocId *adhoc_id)
+{
+	struct adhocctl_ctx *p = (struct adhocctl_ctx *)&D_000063F4;
+	int ret;
+
+	func_00004A64(p, 0, sizeof(*p));
+	__builtin_memset(D_00006B94, 0, sizeof(D_00006B94));
+	if (p->state != 0)
+		return 0x80410B02;
+	p->state = 0;
+	ret = sceNetAdhocAuthInit();
+	if (ret < 0)
+		goto err0;
+	__builtin_memcpy(&p->adhoc_id, adhoc_id, sizeof(*adhoc_id));
+	p->sema = sceKernelCreateSema("SceNetAdhocctl", 0, 1, 1, 0);
+	if (p->sema < 0) {
+		ret = p->sema;
+		goto err1;
+	}
+	p->evf = sceKernelCreateEventFlag("SceNetAdhocctl", 0, 0, 0);
+	if (p->evf < 0) {
+		ret = p->evf;
+		goto err2;
+	}
+	p->thid = sceKernelCreateThread("SceNetAdhocctl", func_000023D8, prio, stacksize, 0, 0);
+	if (p->thid < 0) {
+		ret = p->thid;
+		goto err3;
+	}
+	ret = sceKernelStartThread(p->thid, sizeof(p), &p);
+	if (ret < 0)
+		goto err4;
+	p->unk20 = 5;
+	p->busy = 0;
+	p->unk18 = 0;
+	return ret;
+err4:
+	sceKernelTerminateThread(p->thid);
+	sceKernelDeleteThread(p->thid);
+err3:
+	sceKernelDeleteEventFlag(p->evf);
+err2:
+	sceKernelDeleteSema(p->sema);
+err1:
+	sceNetAdhocAuthTerm();
+err0:
+	return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00001720);
+#endif
 
 s32 func_000018F8(void)
 {
