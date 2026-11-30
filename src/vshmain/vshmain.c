@@ -1991,9 +1991,13 @@ void *func_0000482C(void **arg0) {
 
 INCLUDE_ASM("nonmatchings/vshmain", func_00004864);
 
-INCLUDE_ASM("nonmatchings/vshmain", func_000049D8);
+void func_000049D8(struct Unk_func_000049D8_0 *arg0) {
+    arg0->unk8 = arg0->unk4 = arg0->unk0 = 0;
+}
 
-INCLUDE_ASM("nonmatchings/vshmain", func_000049E8);
+void func_000049E8(struct Unk_func_000049E8_0 *arg0) {
+    arg0->unk8 = arg0->unk4 = arg0->unk0 = 0;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
