@@ -629,19 +629,13 @@ s32 pollscan(void *p, struct pollfd *fds, s32 nfd, s32 *retval) {
 }
 
 void func_00007E00(struct SceNetInetWaiter *w, struct SceNetInetPollfd *fds, s32 n) {
-    struct socket *so;
-    s32 i;
-    for (i = 0; i < n; i++, fds++) {
-        so = getsock(fds->fd);
-        if (so != NULL && so->so_waiter == NULL) {
-            so->so_waiter = w;
-            so->so_selnext = w->sockets;
-            w->sockets = so;
-        }
-    }
+    poll_waiter(w, fds, n, 0);
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_00007E78);
+void func_00007E78(struct SceNetInetWaiter *w, struct SceNetInetPollfd *fds, s32 n)
+{
+    poll_waiter(w, fds, n, 1);
+}
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", _sce_pspnet_ioctl_wait);
 

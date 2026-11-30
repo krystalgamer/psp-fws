@@ -1112,6 +1112,28 @@ typedef char chk_tcpstat[(sizeof(struct tcpstat) == 0x220) ? 1 : -1];
         } \
     } \
 } while (0)
+/* sceNetInetPoll waiter attach (mode 0) / detach (mode 1); SCE built it inline into func_00007E00/func_00007E78 */
+struct socket *getsock(s32 s);
+static __inline__ __attribute__((always_inline)) void poll_waiter(struct SceNetInetWaiter *w, struct SceNetInetPollfd *fds, s32 n, s32 mode)
+{
+    struct socket *so;
+    struct socket *p;
+    s32 i;
+
+    for (i = 0; i < n; i++, fds++) {
+        so = getsock(fds->fd);
+        if (so == NULL)
+            continue;
+        if (mode == 0) {
+            if (so->so_waiter == NULL)
+                SO_WAITER_ATTACH(w, so);
+        } else if (mode == 1) {
+            if (so->so_waiter == w)
+                SO_WAITER_DETACH(w, so);
+        }
+    }
+}
+
 
 /* struct iovec / msghdr (sys/uio.h, sys/socket.h) */
 struct iovec {
