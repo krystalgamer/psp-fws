@@ -121,7 +121,20 @@ INCLUDE_ASM("nonmatchings/libparse_http", func_000007B0);
 #if FW_VERSION < 151
 INCLUDE_ASM("nonmatchings/libparse_http", func_00000788);
 
+#if FW_VERSION <= 152
+char *func_00000830(const char *s, char c)
+{
+	if (s == NULL)
+		return NULL;
+	do {
+		if (*s == c)
+			return (char *)s;
+	} while (*s++ != '\0');
+	return NULL;
+}
+#else
 INCLUDE_ASM("nonmatchings/libparse_http", func_00000830);
+#endif
 #endif
 
 char *func_0000090C(const char *s, char c) {
@@ -179,7 +192,26 @@ INCLUDE_ASM("nonmatchings/libparse_http", func_000009F0);
 #if FW_VERSION < 151
 INCLUDE_ASM("nonmatchings/libparse_http", func_000009DC);
 
+#if FW_VERSION <= 152
+char *func_00000AA0(char *dst, const char *src, int n)
+{
+	char *p = dst;
+	int i;
+
+	if (dst == NULL || src == NULL)
+		return NULL;
+	for (i = 0; i < n; i++) {
+		if ((*p++ = *src++) == '\0') {
+			for (i++; i < n; i++)
+				*p++ = '\0';
+			return dst;
+		}
+	}
+	return dst;
+}
+#else
 INCLUDE_ASM("nonmatchings/libparse_http", func_00000AA0);
+#endif
 #endif
 
 char *func_00000BD0(const char *s, char c) {
