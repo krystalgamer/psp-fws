@@ -3138,7 +3138,31 @@ void func_0000FD04(PfFile *fp) {
     fp->unk40 = 0;
 }
 
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000FD3C);
+PfFile *func_0000FD3C(char *path, s32 mode)
+{
+    s8 m = mode;
+    s8 kind;
+    s32 idx;
+
+    if (func_0000B71C(D_00027804, path) == -1) {
+        D_00019E08 = 2;
+        return NULL;
+    }
+    if (func_0000B440(path, m) == -1)
+        return NULL;
+    func_00006148(D_00027C99, &idx, (u8 *)&kind);
+    if (kind == 0 || kind == 2) {
+        D_00019E08 = 0x18;
+        func_0000B650();
+        return NULL;
+    }
+    if ((m & 0x10) && (kind & 2)) {
+        D_00019E08 = 0xD;
+        func_0000B650();
+        return NULL;
+    }
+    return &D_0001BEFC[idx];
+}
 
 s32 func_0000FE34(PfDirCursor *cur) {
     s32 x;
@@ -3237,7 +3261,20 @@ void func_0001F448(s32 arg0, s32 arg1, s8 arg2) {
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_000117FC);
 
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_000118E4);
+s32 func_000118E4(const char *s)
+{
+    s32 ret = 0;
+    char c;
+
+    do {
+        c = *s++;
+        if (c == '*') {
+            ret = 1;
+            break;
+        }
+    } while (c != 0);
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
