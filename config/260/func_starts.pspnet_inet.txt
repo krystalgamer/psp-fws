@@ -9,3 +9,4 @@ sbappendrecord = 0x00005ADC; // type:func
 rn_search = 0x0000B55C; // type:func
 rtable_init = 0x0000D00C; // type:func
 func_00012A08 = 0x00012A08; // type:func
+ifa_ifwithaf = 0x000094FC; // type:func

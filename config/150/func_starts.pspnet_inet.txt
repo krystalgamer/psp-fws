@@ -10,3 +10,4 @@ rtable_init = 0x0000CF1C; // type:func
 ip_next_mtu = 0x0001A3C4; // type:func
 func_0002A538 = 0x0002A538; // type:func
 func_0002A548 = 0x0002A548; // type:func
+ifa_ifwithaf = 0x0000937C; // type:func

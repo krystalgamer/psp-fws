@@ -1137,7 +1137,30 @@ struct ifaddr *ifa_ifwithdstaddr(struct sockaddr *addr) {
     return (NULL);
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_api", ifa_ifwithladdr);
+struct ifaddr *ifa_ifwithladdr(struct sockaddr *addr) {
+    struct ifaddr *ia;
+
+    if ((ia = ifa_ifwithaddr_inline(addr)) || (ia = ifa_ifwithdstaddr_inline(addr)) ||
+        (ia = ifa_ifwithnet(addr)))
+        return ia;
+    return NULL;
+}
+
+struct ifaddr *ifa_ifwithaf(s32 af) {
+    struct ifnet *ifp;
+    struct ifaddr *ifa;
+    TAILQ_HEAD(, ifnet) ifnet;
+
+    _sce_pspnet_get_if_core_variables(NULL, NULL, NULL, (struct ifnet **)&ifnet);
+    for (ifp = ifnet.tqh_first; ifp != 0; ifp = ifp->if_list.tqe_next) {
+        if (ifp->if_output == _sce_pspnet_if_nulloutput)
+            continue;
+        for (ifa = ifp->if_addrlist.tqh_first; ifa != 0; ifa = ifa->ifa_list.tqe_next)
+            if (ifa->ifa_addr->sa_family == af)
+                return ifa;
+    }
+    return NULL;
+}
 
 #if FW_VERSION < 282
 void func_000093F0(s32 arg0) {

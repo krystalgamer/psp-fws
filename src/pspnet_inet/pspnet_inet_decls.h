@@ -1983,6 +1983,52 @@ static __inline struct radix_mask *rn_new_radix_mask(struct radix_node *tt, stru
     return m;
 }
 
+s32 _sce_pspnet_get_if_core_variables(s32 *if_indexp, struct ifnet ***ifindex2ifnetp, struct ifaddr ***ifnet_addrsp, struct ifnet **ifnetp);
+s32 _sce_pspnet_if_nulloutput();
+s32 func_0002C978(const void *b1, const void *b2, u32 len);
+/* if.c lookups that SCE's build inlines into ifa_ifwithladdr */
+static __inline struct ifaddr *ifa_ifwithaddr_inline(struct sockaddr *addr) {
+    struct ifnet *ifp;
+    struct ifaddr *ifa;
+    TAILQ_HEAD(, ifnet) ifnet;
+
+    _sce_pspnet_get_if_core_variables(NULL, NULL, NULL, (struct ifnet **)&ifnet);
+    for (ifp = ifnet.tqh_first; ifp != 0; ifp = ifp->if_list.tqe_next) {
+        if (ifp->if_output == _sce_pspnet_if_nulloutput)
+            continue;
+        for (ifa = ifp->if_addrlist.tqh_first; ifa != 0; ifa = ifa->ifa_list.tqe_next) {
+            if (ifa->ifa_addr->sa_family != addr->sa_family)
+                continue;
+            if (func_0002C978(addr, ifa->ifa_addr, addr->sa_len) == 0)
+                return (ifa);
+            if ((ifp->if_flags & 0x2) && ifa->ifa_dstaddr &&
+                ifa->ifa_dstaddr->sa_len != 0 &&
+                func_0002C978(ifa->ifa_dstaddr, addr, ifa->ifa_dstaddr->sa_len) == 0)
+                return (ifa);
+        }
+    }
+    return ((struct ifaddr *)0);
+}
+static __inline struct ifaddr *ifa_ifwithdstaddr_inline(struct sockaddr *addr) {
+    struct ifnet *ifp;
+    struct ifaddr *ifa;
+    TAILQ_HEAD(, ifnet) ifnet;
+
+    _sce_pspnet_get_if_core_variables(NULL, NULL, NULL, (struct ifnet **)&ifnet);
+    for (ifp = ifnet.tqh_first; ifp != 0; ifp = ifp->if_list.tqe_next) {
+        if (ifp->if_output == _sce_pspnet_if_nulloutput)
+            continue;
+        if (ifp->if_flags & 0x10)
+            for (ifa = ifp->if_addrlist.tqh_first; ifa != 0; ifa = ifa->ifa_list.tqe_next) {
+                if (ifa->ifa_addr->sa_family != addr->sa_family || ifa->ifa_dstaddr == NULL)
+                    continue;
+                if (func_0002C978(addr, ifa->ifa_dstaddr, addr->sa_len) == 0)
+                    return (ifa);
+            }
+    }
+    return (NULL);
+}
+
 
 struct SceTailqHead {
     void *tqh_first;
@@ -2291,6 +2337,8 @@ struct mbuf *func_0002A570(u32 len);
 struct ifnet *_sce_pspnet_ifunit(const char *name);
 
 extern struct sockaddr_in D_0002CA48 __attribute__((aligned(4)));
+
+struct ifaddr *ifa_ifwithaf(s32 af);
 
 extern char D_0002CC88[18] __attribute__((aligned(4)));
 
