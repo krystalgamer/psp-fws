@@ -38,6 +38,8 @@ INCLUDE_ASM("nonmatchings/paf_09DF4C", func_0009E658);
 
 INCLUDE_ASM("nonmatchings/paf_09DF4C", png_get_tRNS);
 
+INCLUDE_ASM("nonmatchings/paf_09DF4C", func_000551E4);
+
 #if FW_VERSION < 282
 u8 func_00055210(void *arg0) {
     u8 var_v0;
@@ -324,6 +326,12 @@ INCLUDE_ASM("nonmatchings/paf_09DF4C", func_000A066C);
 INCLUDE_ASM("nonmatchings/paf_09DF4C", func_000A0900);
 
 INCLUDE_ASM("nonmatchings/paf_09DF4C", png_set_read_fn);
+
+#if FW_VERSION < 270
+INCLUDE_ASM("nonmatchings/paf_09DF4C", func_00057704);
+
+INCLUDE_ASM("nonmatchings/paf_09DF4C", func_00057808);
+#endif
 
 s32 func_000A0B68(s32 arg0) {
     s32 temp_v0;
