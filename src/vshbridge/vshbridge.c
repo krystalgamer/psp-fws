@@ -3192,7 +3192,9 @@ s32 vshKernelLoadExecBufferVSHUsbWlan(s32 size, void *buf, void *param) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshbridge", vshKernelLoadExecBufferVSHUsbWlan);
+s32 vshKernelLoadExecBufferVSHUsbWlan(s32 size, void *buf, void *param) {
+    return sceKernelLoadExecBufferVSHUsbWlan(size, buf, param);
+}
 #endif
 
 #if FW_VERSION < 103
