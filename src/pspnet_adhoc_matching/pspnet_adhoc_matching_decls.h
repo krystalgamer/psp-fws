@@ -16,7 +16,7 @@
 #define LIBSYM_memcmp
 #endif
 
-#if FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
 #define LIBSYM_memcpy __asm__("memcpy")
 #else
 #define LIBSYM_memcpy

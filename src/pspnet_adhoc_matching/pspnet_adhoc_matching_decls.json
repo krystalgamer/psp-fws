@@ -89,7 +89,7 @@
  "types": {
   "0_libsym_memchr": "#if FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152\n#define LIBSYM_memchr __asm__(\"memchr\")\n#else\n#define LIBSYM_memchr\n#endif",
   "0_libsym_memcmp": "#if FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152\n#define LIBSYM_memcmp __asm__(\"memcmp\")\n#else\n#define LIBSYM_memcmp\n#endif",
-  "0_libsym_memcpy": "#if FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152\n#define LIBSYM_memcpy __asm__(\"memcpy\")\n#else\n#define LIBSYM_memcpy\n#endif",
+  "0_libsym_memcpy": "#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152\n#define LIBSYM_memcpy __asm__(\"memcpy\")\n#else\n#define LIBSYM_memcpy\n#endif",
   "0_libsym_memmove": "#if FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152\n#define LIBSYM_memmove __asm__(\"memmove\")\n#else\n#define LIBSYM_memmove\n#endif",
   "0_libsym_memset": "#if FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152\n#define LIBSYM_memset __asm__(\"memset\")\n#else\n#define LIBSYM_memset\n#endif",
   "Unk_func_0000113C_0": "struct Unk_func_0000113C_0 {\n    u8 pad0[0x3C];\n    u32 unk3C;\n    u32 unk40;\n};",

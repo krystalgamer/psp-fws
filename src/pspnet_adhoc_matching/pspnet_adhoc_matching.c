@@ -519,7 +519,24 @@ s32 func_0000256C(struct Unk_func_0000256C_0 *arg0, s32 arg1) {
 }
 #endif
 
+#if FW_VERSION < 201
+s32 func_000025B4(void *ctx, void *data, s32 len)
+{
+    u8 *buf;
+
+    buf = (u8 *)func_00003104(len);
+    if (buf == NULL)
+        return 0x80410809;
+    __builtin_memcpy(buf, data, len);
+    if (M2C_FIELD(ctx, s32 *, 0x64) != 0)
+        func_00002824(M2C_FIELD(ctx, s32 *, 0x64));
+    M2C_FIELD(ctx, u8 **, 0x64) = buf;
+    M2C_FIELD(ctx, s32 *, 0x60) = len;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_000025B4);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 void func_00001D08(void *arg0) {

@@ -69,3 +69,4 @@ sceNetAdhocPdpSend = 0x0000309C; // type:func rom:0x311C
 sceNetAdhocPdpRecv = 0x000030A4; // type:func rom:0x3124
 sceNetAdhocPdpDelete = 0x000030AC; // type:func rom:0x312C
 // shared names (tools/add_version.py) end
+memcpy = 0x00002ED8; // type:func rom:0x2F58
