@@ -178,6 +178,7 @@ void func_0000720C(M2C_UNK **arg0);
 void func_00007210(M2C_UNK **arg0);
 void func_0000721C(M2C_UNK **arg0);
 void func_00007220(M2C_UNK **arg0);
+void func_000072AC(void);
 s32 module_start(void);
 s32 module_stop(void);
 M2C_UNK scePaf_4208F869(s32);
