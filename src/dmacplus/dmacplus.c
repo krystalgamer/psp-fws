@@ -721,7 +721,35 @@ INCLUDE_ASM("nonmatchings/dmacplus", func_00001BD4);
 INCLUDE_ASM("nonmatchings/dmacplus", func_00001C54);
 #endif
 
+#if FW_VERSION < 260
+s32 sceDmacplusMe2ScNormal16(void *dst, void *src, u32 size) {
+    s32 intr;
+
+    if (size >= 0x1000)
+        return 0x80000104;
+    intr = sceKernelCpuSuspendIntr();
+    if (M2C_VFIELD(&D_00004020, s32, 4) != 0 || func_00001328() != 0) {
+err:
+        sceKernelCpuResumeIntr(intr);
+        return 0x80000021;
+    }
+    if (func_00001A64() != 0)
+        goto err;
+    M2C_VFIELD(&D_00004020, s32, 4) = 1;
+    func_00001334(1);
+    func_00001A70(1);
+    *(volatile u32 *)0xBC8001A0 = __builtin_allegrex_ext((u32)src, 0, 29);
+    *(volatile u32 *)0xBC8001A4 = __builtin_allegrex_ext((u32)dst, 0, 29);
+    *(volatile u32 *)0xBC8001A8 = 0;
+    *(volatile u32 *)0xBC8001AC = size | 0x81909000;
+    sceKernelClearEventFlag(M2C_FIELD(&D_00004020, s32 *, 0), ~3);
+    *(volatile u32 *)0xBC8001B0 = 0xC001;
+    sceKernelCpuResumeIntrWithSync(intr);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusMe2ScNormal16);
+#endif
 
 INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusMe2ScSync);
 
