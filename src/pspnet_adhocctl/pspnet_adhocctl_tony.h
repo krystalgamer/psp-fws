@@ -216,7 +216,9 @@ struct gm_param {
 struct adhocctl_ctx {
 	SceUID evf;			
 	SceUID thid;			
-	SceUID sema;			
+#if !(FW_VERSION >= 150 && FW_VERSION < 201)
+	SceUID sema;			/* not in 1.50-1.52 */
+#endif
 	int state;			
 	int channel;			
 	int unk14;			
@@ -225,6 +227,9 @@ struct adhocctl_ctx {
 	int unk20;			
 #if FW_VERSION != 100
 	int unk24;			/* 1.02+ */
+#endif
+#if FW_VERSION >= 150 && FW_VERSION < 201
+	int unk28_150;
 #endif
 	struct SceNetAdhocctlGroupName group_name;	
 	struct scan_entry scan[20];	
@@ -362,6 +367,7 @@ int sceUtilityGetSystemParamInt(int id, int *value);
 
 extern struct handler notify_handler __asm__("D_00007060");
 
+#if !(FW_VERSION >= 150 && FW_VERSION < 201)
 static inline void notify(int event, int error)
 {
 	struct adhocctl_ctx *p = &D_000063F4;
@@ -376,6 +382,7 @@ static inline void notify(int event, int error)
 		notify_handler.func(event, error, notify_handler.arg);
 	sceKernelSignalSema(p->sema, 1);
 }
+#endif
 
 static inline int find_bss(struct adhocctl_ctx *p, const struct SceNetEtherAddr *bssid)
 {
