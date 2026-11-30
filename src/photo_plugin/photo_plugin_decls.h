@@ -237,6 +237,69 @@ public:
 };
 #endif
 
+/* class layouts: fields moved by -4 bytes from FW 103 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 103
+#define LAYOUT_103_M4 (-4)
+#else
+#define LAYOUT_103_M4 0
+#endif
+
+/* class layouts: fields moved by -8 bytes from FW 103 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 103
+#define LAYOUT_103_M8 (-8)
+#else
+#define LAYOUT_103_M8 0
+#endif
+
+/* class layouts: fields moved by -12 bytes from FW 150 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 150
+#define LAYOUT_150_M12 (-12)
+#else
+#define LAYOUT_150_M12 0
+#endif
+
+/* class layouts: fields moved by -20 bytes from FW 150 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 150
+#define LAYOUT_150_M20 (-20)
+#else
+#define LAYOUT_150_M20 0
+#endif
+
+/* class layouts: fields moved by -4 bytes from FW 150 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 150
+#define LAYOUT_150_M4 (-4)
+#else
+#define LAYOUT_150_M4 0
+#endif
+
+/* class layouts: fields moved by -8 bytes from FW 150 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 150
+#define LAYOUT_150_M8 (-8)
+#else
+#define LAYOUT_150_M8 0
+#endif
+
+/* class layouts: fields moved by 4 bytes from FW 150 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 150
+#define LAYOUT_150_P4 (4)
+#else
+#define LAYOUT_150_P4 0
+#endif
+
+/* class layouts: fields moved by -8 bytes from FW 250 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 250
+#define LAYOUT_250_M8 (-8)
+#else
+#define LAYOUT_250_M8 0
+#endif
+
+/* class layouts: fields moved by 4 bytes from FW 260 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 260
+#define LAYOUT_260_P4 (4)
+#else
+#define LAYOUT_260_P4 0
+#endif
+
 struct Unk_D_00031B40 {
     u8 pad0[0x4];
     s32 unk4;
@@ -914,6 +977,7 @@ extern s32 D_00022E94;
 extern s32 D_00022EC0;
 extern M2C_UNK D_00023A1C;
 extern M2C_UNK D_00024550;
+extern s32 D_000247D8;
 extern s32 D_000248C0;
 extern M2C_UNK D_00024E8C;
 extern s32 D_00024EC8;
@@ -925,6 +989,8 @@ extern M2C_UNK D_000250D0;
 extern M2C_UNK D_00025100;
 extern u8 D_0002553E;
 extern s8 D_0002553F;
+extern s32 D_00026710;
+extern s32 D_00026714;
 extern s8 D_0002672F;
 extern func_ptr D_0002E4E4[];
 extern s32 D_0002EFC8;
@@ -1105,6 +1171,7 @@ void func_00003D94(struct Unk_func_00003D94_0 *arg0, s32 arg1);
 void func_00003DB0(struct Unk_func_00003DB0_0 *arg0, s32 arg1);
 void func_00003DCC(struct Unk_func_00003DCC_0 *arg0);
 void func_00003E14(struct Unk_func_00003E14_0 *arg0);
+void func_00003E38(void);
 void func_00003E5C(struct Unk_func_00003E5C_0 *arg0);
 s32 func_00003F04(s32, s32, s32);
 void func_00003F20(struct Unk_func_00003F20_0 *arg0, s32 arg1);
@@ -1128,6 +1195,7 @@ M2C_UNK func_00005214(...);
 void func_0000527C(s32 arg0);
 s32 func_0000529C(s32, s32, s32);
 M2C_UNK func_00005468(void *);
+void func_00005580(void);
 void func_00005870(void);
 s32 func_0000608C(s32);
 void func_00006BF4(void ***);
@@ -1284,7 +1352,7 @@ s32 func_00011848(void);
 s32 func_00011B28(void);
 s32 func_00011E20(s32, s32, s32);
 void func_0001206C(struct Unk_func_0001206C_0 *arg0, struct Unk_vt_func_0001206C_arg1 **arg1);
-s32 func_000120D0(void);
+s32 func_000120D0(s32 arg0);
 s32 func_00012174(s32);
 s32 func_00012230(void *arg0, s32 arg1);
 void func_0001262C(s32 arg0, M2C_UNK arg1);
@@ -1323,7 +1391,7 @@ void func_000135DC(M2C_UNK **arg0, M2C_UNK *arg1);
 void func_0001361C(void *arg0);
 void func_0001366C(s32 arg0);
 void func_00013688(s32 arg0);
-void func_00013694(void);
+void func_00013694(s32 arg0);
 s32 func_000136B0(void);
 void func_00014AE8(void);
 void func_00015390(void);
@@ -1568,8 +1636,8 @@ s32 func_0002CAA8(struct Unk_func_0002CAA8_0 *arg0);
 s32 func_0002CAB4(struct Unk_func_0002CAB4_0 *arg0);
 s32 func_0002CAFC(struct Unk_func_0002CAFC_0 *arg0);
 M2C_UNK func_0002CC08(M2C_UNK, s32);
-void func_0002CC40(void);
-void func_0002CC5C(void);
+void func_0002CC40(s32 arg0);
+void func_0002CC5C(s32 arg0);
 void *func_0002CCEC(void **arg0);
 s32 *func_0002CE1C(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2);
 M2C_UNK func_0002CE54(...);

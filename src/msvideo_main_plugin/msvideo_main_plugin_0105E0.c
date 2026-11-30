@@ -539,18 +539,10 @@ void func_00015AB0(struct Unk_func_00015AB0_0 *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 310 && FW_VERSION < 350
+#if FW_VERSION >= 301 && FW_VERSION < 350
 void func_00015AB0(struct Unk_func_00015AB0_0 *arg0, s32 arg1) {
     if (arg1 != 0) {
-        M2C_FIELD(arg0, s32 *, 0xC0) = arg1;
-    }
-}
-#endif
-
-#if FW_VERSION >= 301 && FW_VERSION < 310
-void func_00015AB0(struct Unk_func_00015AB0_0 *arg0, s32 arg1) {
-    if (arg1 != 0) {
-        M2C_FIELD(arg0, s32 *, 0xBC) = arg1;
+        M2C_FIELD(arg0, s32 *, (0xBC + LAYOUT_310_P4)) = arg1;
     }
 }
 #endif
@@ -603,15 +595,9 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_0105E0", func_00016148);
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_0105E0", func_000161A8);
 #endif
 
-#if FW_VERSION >= 310 && FW_VERSION < 350
+#if FW_VERSION >= 301 && FW_VERSION < 350
 s32 func_000161A8(struct Unk_func_000161A8_0 *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x6C);
-}
-#endif
-
-#if FW_VERSION >= 301 && FW_VERSION < 310
-s32 func_000161A8(struct Unk_func_000161A8_0 *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x68);
+    return M2C_FIELD(arg0, s32 *, (0x68 + LAYOUT_310_P4));
 }
 #endif
 
@@ -621,23 +607,9 @@ s32 func_000161A8(struct Unk_func_000161A8_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION < 310
 s32 func_000161B0(s32 arg0) {
-    return arg0 + 0x6C;
+    return arg0 + (0x6C + LAYOUT_310_P4 + LAYOUT_350_P4);
 }
-#endif
-
-#if FW_VERSION >= 350
-s32 func_000161B0(s32 arg0) {
-    return arg0 + 0x74;
-}
-#endif
-
-#if FW_VERSION >= 310 && FW_VERSION < 350
-s32 func_000161B0(s32 arg0) {
-    return arg0 + 0x70;
-}
-#endif
 
 #if FW_VERSION == 300
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_0105E0", func_000161B8);
@@ -701,15 +673,9 @@ s32 func_000161DC(struct Unk_func_000161DC_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 310 && FW_VERSION < 350
+#if FW_VERSION >= 301 && FW_VERSION < 350
 s32 func_000161DC(struct Unk_func_000161DC_0 *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xA4);
-}
-#endif
-
-#if FW_VERSION >= 301 && FW_VERSION < 310
-s32 func_000161DC(struct Unk_func_000161DC_0 *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xA0);
+    return M2C_FIELD(arg0, s32 *, (0xA0 + LAYOUT_310_P4));
 }
 #endif
 

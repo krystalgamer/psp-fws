@@ -400,15 +400,9 @@ void func_00031EF4(struct Unk_vt_func_00031EF4_arg0 **arg0) {
 }
 #endif
 
-#if FW_VERSION >= 310 && FW_VERSION < 330
+#if FW_VERSION >= 301 && FW_VERSION < 330
 void func_00031EF4(struct Unk_vt_func_00031EF4_arg0 **arg0) {
-    M2C_FIELD(*arg0, M2C_UNK (**)(), 0x8C)();
-}
-#endif
-
-#if FW_VERSION >= 301 && FW_VERSION < 310
-void func_00031EF4(struct Unk_vt_func_00031EF4_arg0 **arg0) {
-    M2C_FIELD(*arg0, M2C_UNK (**)(), 0xA0)();
+    M2C_FIELD(*arg0, M2C_UNK (**)(), (0xA0 + LAYOUT_310_M20))();
 }
 #endif
 
@@ -1610,31 +1604,17 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", func_0003BDAC);
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", func_0003C200);
 #endif
 
-#if FW_VERSION < 310
-s32 func_0003BDF8(void *arg0, s32 arg1, s32 arg2) {
-    s32 var_a0;
-
-    var_a0 = 0;
-    if (M2C_FIELD(arg0, s32 *, 0x678) == 1) {
-        var_a0 = (arg1 == 0x140) & (arg2 == 0xF0);
-    }
-    return var_a0;
-}
-#endif
-
-#if FW_VERSION >= 310 && FW_VERSION < 350
-s32 func_0003BDF8(void *arg0, s32 arg1, s32 arg2) {
-    s32 var_a0;
-
-    var_a0 = 0;
-    if (M2C_FIELD(arg0, s32 *, 0x6D8) == 1) {
-        var_a0 = (arg1 == 0x140) & (arg2 == 0xF0);
-    }
-    return var_a0;
-}
-#endif
-
 #if FW_VERSION < 350
+s32 func_0003BDF8(void *arg0, s32 arg1, s32 arg2) {
+    s32 var_a0;
+
+    var_a0 = 0;
+    if (M2C_FIELD(arg0, s32 *, (0x678 + LAYOUT_310_P96)) == 1) {
+        var_a0 = (arg1 == 0x140) & (arg2 == 0xF0);
+    }
+    return var_a0;
+}
+
 s32 func_0003BE28(void) {
     return 3;
 }
@@ -1646,15 +1626,13 @@ s32 func_0003BE90(void) {
 }
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", func_0003BE98);
-#endif
 
-#if FW_VERSION < 310
 s32 func_0003BEC4(void *arg0, void *arg1) {
     s32 temp_v0;
     s32 temp_v1;
     s32 var_a0;
 
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0x678);
+    temp_v1 = M2C_FIELD(arg0, s32 *, (0x678 + LAYOUT_310_P96));
     var_a0 = 0;
     if (temp_v1 == 1) {
         if ((M2C_FIELD(arg1, s32 *, 0) == temp_v1) && ((u32) M2C_FIELD(arg1, u32 *, 4) < 0x301U) && (M2C_FIELD(arg1, s32 *, 8) == 0x140) && (M2C_FIELD(arg1, s32 *, 0xC) == 0xF0)) {
@@ -1664,27 +1642,7 @@ s32 func_0003BEC4(void *arg0, void *arg1) {
     }
     return var_a0;
 }
-#endif
 
-#if FW_VERSION >= 310 && FW_VERSION < 350
-s32 func_0003BEC4(void *arg0, void *arg1) {
-    s32 temp_v0;
-    s32 temp_v1;
-    s32 var_a0;
-
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0x6D8);
-    var_a0 = 0;
-    if (temp_v1 == 1) {
-        if ((M2C_FIELD(arg1, s32 *, 0) == temp_v1) && ((u32) M2C_FIELD(arg1, u32 *, 4) < 0x301U) && (M2C_FIELD(arg1, s32 *, 8) == 0x140) && (M2C_FIELD(arg1, s32 *, 0xC) == 0xF0)) {
-            temp_v0 = M2C_FIELD(arg1, s32 *, 0x10);
-            var_a0 = (temp_v0 == 0x10001) | (temp_v0 == 0x40003);
-        }
-    }
-    return var_a0;
-}
-#endif
-
-#if FW_VERSION < 350
 void func_0003BF40(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 4) = arg1;
 }

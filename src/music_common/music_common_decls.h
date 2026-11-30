@@ -111,6 +111,20 @@ public:
 };
 #endif
 
+/* class layouts: fields moved by 16 bytes from FW 310 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 310
+#define LAYOUT_310_P16 (16)
+#else
+#define LAYOUT_310_P16 0
+#endif
+
+/* class layouts: fields moved by 32 bytes from FW 310 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 310
+#define LAYOUT_310_P32 (32)
+#else
+#define LAYOUT_310_P32 0
+#endif
+
 struct Unk_func_00002340_0 {
     u8 pad0[0x8];
     u8 unk8;

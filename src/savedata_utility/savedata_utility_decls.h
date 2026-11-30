@@ -308,6 +308,76 @@ struct D_00025C48_s {
     s32 unk4;
 };
 
+/* class layouts: fields moved by 4 bytes from FW 103 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 103
+#define LAYOUT_103_P4 (4)
+#else
+#define LAYOUT_103_P4 0
+#endif
+
+/* class layouts: fields moved by 4 bytes from FW 150 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 150
+#define LAYOUT_150_P4 (4)
+#else
+#define LAYOUT_150_P4 0
+#endif
+
+/* class layouts: fields moved by -12 bytes from FW 250 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 250
+#define LAYOUT_250_M12 (-12)
+#else
+#define LAYOUT_250_M12 0
+#endif
+
+/* class layouts: fields moved by -4 bytes from FW 250 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 250
+#define LAYOUT_250_M4 (-4)
+#else
+#define LAYOUT_250_M4 0
+#endif
+
+/* class layouts: fields moved by -8 bytes from FW 250 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 250
+#define LAYOUT_250_M8 (-8)
+#else
+#define LAYOUT_250_M8 0
+#endif
+
+/* class layouts: fields moved by 4 bytes from FW 260 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 260
+#define LAYOUT_260_P4 (4)
+#else
+#define LAYOUT_260_P4 0
+#endif
+
+/* class layouts: fields moved by -20 bytes from FW 271 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 271
+#define LAYOUT_271_M20 (-20)
+#else
+#define LAYOUT_271_M20 0
+#endif
+
+/* class layouts: fields moved by -32 bytes from FW 271 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 271
+#define LAYOUT_271_M32 (-32)
+#else
+#define LAYOUT_271_M32 0
+#endif
+
+/* class layouts: fields moved by -4 bytes from FW 271 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 271
+#define LAYOUT_271_M4 (-4)
+#else
+#define LAYOUT_271_M4 0
+#endif
+
+/* class layouts: fields moved by 4 bytes from FW 271 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 271
+#define LAYOUT_271_P4 (4)
+#else
+#define LAYOUT_271_P4 0
+#endif
+
 struct Unk_Unk_func_00000B08_0_50 {
     u8 pad0[0x30];
     s32 unk30;
@@ -1163,7 +1233,7 @@ M2C_UNK func_00000000(...);
 void func_00000190(void);
 void func_000001B4(void);
 u8 func_000001D8(void);
-void func_000003B8(void);
+void func_000003B8(s32 arg0);
 void func_000003D8(void);
 void func_00000440(s32 arg0);
 s32 func_00000464(s32);
@@ -1277,7 +1347,7 @@ s32 func_00006934(s32);
 void func_00006AB4(M2C_UNK **arg0);
 void func_00006AC4(M2C_UNK **arg0);
 void func_00006AEC(M2C_UNK **arg0);
-s32 func_00006B04(void);
+s32 func_00006B04(s32 arg0);
 void func_00006B14(M2C_UNK **arg0);
 void func_00006B24(M2C_UNK **arg0);
 void func_00006B34(M2C_UNK **arg0);
@@ -1405,7 +1475,7 @@ s32 func_0000B734(s32, s32);
 void func_0000B818(void);
 void func_0000B834(void);
 void func_0000B850(void);
-void func_0000B86C(void);
+void func_0000B86C(s32 arg0);
 void func_0000B978(void *arg0, s32 arg1);
 s32 func_0000BA00(void *arg0);
 s32 func_0000BA10(void *arg0);

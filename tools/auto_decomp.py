@@ -1033,7 +1033,7 @@ def main():
         old["scores"].update(mod.scores)
         old.setdefault("setscores", {}).update(mod.setscores)
         stats = old
-    if not FAST:  # keep the per-setting evidence of full runs
+    if not FAST or os.environ.get("AD_STATS"):  # keep the per-setting evidence of full runs (AD_STATS=1: also --fast)
         stats_path.write_text(json.dumps(stats))
     if args.stats_only:
         return

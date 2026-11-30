@@ -1234,25 +1234,14 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00004A3C);
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00004ADC);
 #endif
 
-#if FW_VERSION >= 260 && FW_VERSION < 280
+#if FW_VERSION >= 250 && FW_VERSION < 280
 void func_00004ADC(void ***arg0) {
     void **temp_a0;
 
     sceKernelPowerLock(0);
     sceKernelPowerUnlock(0);
     temp_a0 = *arg0;
-    M2C_FIELD(*temp_a0, M2C_UNK (**)(void **), 0x28)(temp_a0);
-}
-#endif
-
-#if FW_VERSION == 250
-void func_00004ADC(void ***arg0) {
-    void **temp_a0;
-
-    sceKernelPowerLock(0);
-    sceKernelPowerUnlock(0);
-    temp_a0 = *arg0;
-    M2C_FIELD(*temp_a0, M2C_UNK (**)(void **), 0x24)(temp_a0);
+    M2C_FIELD(*temp_a0, M2C_UNK (**)(void **), (0x24 + LAYOUT_260_P4))(temp_a0);
 }
 #endif
 
@@ -1692,120 +1681,57 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00008EF8);
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00008A5C);
-#endif
 
-#if FW_VERSION == 250
 void func_00008CD0(s32 **arg0) {
     s32 *temp_v1_2;
     s32 temp_v0;
     s32 temp_v0_2;
     s32 temp_v1;
 
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0x30);
+    temp_v1 = M2C_FIELD(arg0, s32 *, (0x38 + LAYOUT_250_M8));
     M2C_FIELD(arg0, s32 **, 0) = &D_0002EFC8;
     if (temp_v1 != 0) {
         operator delete[]((void *) (temp_v1));
-        M2C_FIELD(arg0, s32 *, 0x30) = 0;
+        M2C_FIELD(arg0, s32 *, (0x38 + LAYOUT_250_M8)) = 0;
     }
-    temp_v1_2 = M2C_FIELD(arg0, s32 **, 0x34);
+    temp_v1_2 = M2C_FIELD(arg0, s32 **, (0x3C + LAYOUT_250_M8));
     if (temp_v1_2 != NULL) {
         temp_v0 = *temp_v1_2;
         if (temp_v0 != 0) {
             operator delete[]((void *) (temp_v0));
         }
-        temp_v0_2 = M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x34), s32 *, 4);
+        temp_v0_2 = M2C_FIELD(M2C_FIELD(arg0, s32 **, (0x3C + LAYOUT_250_M8)), s32 *, 4);
         if (temp_v0_2 != 0) {
             operator delete[]((void *) (temp_v0_2));
         }
-        operator delete((void *) ((s32) M2C_FIELD(arg0, s32 **, 0x34)));
+        operator delete((void *) ((s32) M2C_FIELD(arg0, s32 **, (0x3C + LAYOUT_250_M8))));
     }
     _ZN14Class_0002F120D2Ev(arg0);
 }
-#endif
 
-#if FW_VERSION == 201
-void func_00008CD0(s32 **arg0) {
-    s32 *temp_v1_2;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 temp_v1;
-
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0x38);
-    M2C_FIELD(arg0, s32 **, 0) = &D_0002EFC8;
-    if (temp_v1 != 0) {
-        operator delete[]((void *) (temp_v1));
-        M2C_FIELD(arg0, s32 *, 0x38) = 0;
-    }
-    temp_v1_2 = M2C_FIELD(arg0, s32 **, 0x3C);
-    if (temp_v1_2 != NULL) {
-        temp_v0 = *temp_v1_2;
-        if (temp_v0 != 0) {
-            operator delete[]((void *) (temp_v0));
-        }
-        temp_v0_2 = M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x3C), s32 *, 4);
-        if (temp_v0_2 != 0) {
-            operator delete[]((void *) (temp_v0_2));
-        }
-        operator delete((void *) ((s32) M2C_FIELD(arg0, s32 **, 0x3C)));
-    }
-    _ZN14Class_0002F120D2Ev(arg0);
-}
-#endif
-
-#if FW_VERSION == 250
 void func_00008D6C(s32 **arg0) {
     s32 *temp_v1_2;
     s32 temp_v0;
     s32 temp_v0_2;
     s32 temp_v1;
 
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0x30);
+    temp_v1 = M2C_FIELD(arg0, s32 *, (0x38 + LAYOUT_250_M8));
     M2C_FIELD(arg0, s32 **, 0) = &D_0002EFC8;
     if (temp_v1 != 0) {
         operator delete[]((void *) (temp_v1));
-        M2C_FIELD(arg0, s32 *, 0x30) = 0;
+        M2C_FIELD(arg0, s32 *, (0x38 + LAYOUT_250_M8)) = 0;
     }
-    temp_v1_2 = M2C_FIELD(arg0, s32 **, 0x34);
+    temp_v1_2 = M2C_FIELD(arg0, s32 **, (0x3C + LAYOUT_250_M8));
     if (temp_v1_2 != NULL) {
         temp_v0 = *temp_v1_2;
         if (temp_v0 != 0) {
             operator delete[]((void *) (temp_v0));
         }
-        temp_v0_2 = M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x34), s32 *, 4);
+        temp_v0_2 = M2C_FIELD(M2C_FIELD(arg0, s32 **, (0x3C + LAYOUT_250_M8)), s32 *, 4);
         if (temp_v0_2 != 0) {
             operator delete[]((void *) (temp_v0_2));
         }
-        operator delete((void *) ((s32) M2C_FIELD(arg0, s32 **, 0x34)));
-    }
-    _ZN14Class_0002F120D2Ev(arg0);
-    operator delete((void *) ((s32) arg0));
-}
-#endif
-
-#if FW_VERSION == 201
-void func_00008D6C(s32 **arg0) {
-    s32 *temp_v1_2;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 temp_v1;
-
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0x38);
-    M2C_FIELD(arg0, s32 **, 0) = &D_0002EFC8;
-    if (temp_v1 != 0) {
-        operator delete[]((void *) (temp_v1));
-        M2C_FIELD(arg0, s32 *, 0x38) = 0;
-    }
-    temp_v1_2 = M2C_FIELD(arg0, s32 **, 0x3C);
-    if (temp_v1_2 != NULL) {
-        temp_v0 = *temp_v1_2;
-        if (temp_v0 != 0) {
-            operator delete[]((void *) (temp_v0));
-        }
-        temp_v0_2 = M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x3C), s32 *, 4);
-        if (temp_v0_2 != 0) {
-            operator delete[]((void *) (temp_v0_2));
-        }
-        operator delete((void *) ((s32) M2C_FIELD(arg0, s32 **, 0x3C)));
+        operator delete((void *) ((s32) M2C_FIELD(arg0, s32 **, (0x3C + LAYOUT_250_M8))));
     }
     _ZN14Class_0002F120D2Ev(arg0);
     operator delete((void *) ((s32) arg0));
@@ -2307,15 +2233,9 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_0000AA7C);
 INCLUDE_ASM("nonmatchings/photo_plugin", func_0000AB80);
 #endif
 
-#if FW_VERSION >= 260
+#if FW_VERSION >= 250
 void func_0000AC80(struct Unk_func_0000AC80_0 *arg0) {
-    func_0000AC9C(M2C_FIELD(arg0, s32 *, 0x34));
-}
-#endif
-
-#if FW_VERSION == 250
-void func_0000AC80(struct Unk_func_0000AC80_0 *arg0) {
-    func_0000AC9C(M2C_FIELD(arg0, s32 *, 0x30));
+    func_0000AC9C(M2C_FIELD(arg0, s32 *, (0x30 + LAYOUT_260_P4)));
 }
 #endif
 
@@ -2467,20 +2387,11 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_0000B458);
 INCLUDE_ASM("nonmatchings/photo_plugin", func_0000B4B4);
 #endif
 
-#if FW_VERSION >= 260
+#if FW_VERSION >= 250
 void func_0000B518(struct Unk_func_0000B518_0 *arg0) {
     void **temp_a0;
 
-    temp_a0 = M2C_FIELD(arg0, void ***, 0x34);
-    M2C_FIELD(*temp_a0, M2C_UNK (**)(void **), 8)(temp_a0);
-}
-#endif
-
-#if FW_VERSION == 250
-void func_0000B518(struct Unk_func_0000B518_0 *arg0) {
-    void **temp_a0;
-
-    temp_a0 = M2C_FIELD(arg0, void ***, 0x30);
+    temp_a0 = M2C_FIELD(arg0, void ***, (0x30 + LAYOUT_260_P4));
     M2C_FIELD(*temp_a0, M2C_UNK (**)(void **), 8)(temp_a0);
 }
 #endif

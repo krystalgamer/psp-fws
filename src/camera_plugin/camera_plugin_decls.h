@@ -218,6 +218,20 @@ public:
 };
 #endif
 
+/* class layouts: fields moved by -24 bytes from FW 310 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 310
+#define LAYOUT_310_M24 (-24)
+#else
+#define LAYOUT_310_M24 0
+#endif
+
+/* class layouts: fields moved by -4 bytes from FW 350 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 350
+#define LAYOUT_350_M4 (-4)
+#else
+#define LAYOUT_350_M4 0
+#endif
+
 struct Unk_D_00166C28 {
     u8 pad0[0x4];
     s32 unk4;

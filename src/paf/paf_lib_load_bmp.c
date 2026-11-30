@@ -17,7 +17,16 @@ INCLUDE_ASM("nonmatchings/paf_lib_load_bmp", func_0015C410);
 
 INCLUDE_ASM("nonmatchings/paf_lib_load_bmp", func_0015C748);
 
-INCLUDE_ASM("nonmatchings/paf_lib_load_bmp", func_0015C824);
+void *func_0015C824( void *src, short *val )
+{
+ if ( 1 & (int)src ) {
+  unsigned char *cp = (unsigned char *)src ;
+  *val = ( cp[ 1 ] << 8 ) | cp[ 0 ] ;
+ } else {
+  *val = *(short *)src ;
+ }
+ return (short *)src + 1 ;
+}
 
 void *func_0015C854( void *src, int *val )
 {

@@ -679,6 +679,83 @@ struct D_001E0ECC_s {
     volatile s32 unkA820;
 };
 
+/* class layouts: fields moved by 4 bytes from FW 150 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 150
+#define LAYOUT_150_P4 (4)
+#else
+#define LAYOUT_150_P4 0
+#endif
+
+/* class layouts: fields moved by 8 bytes from FW 150 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 150
+#define LAYOUT_150_P8 (8)
+#else
+#define LAYOUT_150_P8 0
+#endif
+
+/* class layouts: fields moved by 4 bytes from FW 200 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 200
+#define LAYOUT_200_P4 (4)
+#else
+#define LAYOUT_200_P4 0
+#endif
+
+/* class layouts: fields moved by 8 bytes from FW 200 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 200
+#define LAYOUT_200_P8 (8)
+#else
+#define LAYOUT_200_P8 0
+#endif
+
+/* class layouts: fields moved by -4 bytes from FW 270 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 270
+#define LAYOUT_270_M4 (-4)
+#else
+#define LAYOUT_270_M4 0
+#endif
+
+/* class layouts: fields moved by -8 bytes from FW 270 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 270
+#define LAYOUT_270_M8 (-8)
+#else
+#define LAYOUT_270_M8 0
+#endif
+
+/* class layouts: fields moved by 80 bytes from FW 270 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 270
+#define LAYOUT_270_P80 (80)
+#else
+#define LAYOUT_270_P80 0
+#endif
+
+/* class layouts: fields moved by 4 bytes from FW 280 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 280
+#define LAYOUT_280_P4 (4)
+#else
+#define LAYOUT_280_P4 0
+#endif
+
+/* class layouts: fields moved by -16 bytes from FW 282 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 282
+#define LAYOUT_282_M16 (-16)
+#else
+#define LAYOUT_282_M16 0
+#endif
+
+/* class layouts: fields moved by 4 bytes from FW 282 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 282
+#define LAYOUT_282_P4 (4)
+#else
+#define LAYOUT_282_P4 0
+#endif
+
+/* class layouts: fields moved by 8 bytes from FW 282 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 282
+#define LAYOUT_282_P8 (8)
+#else
+#define LAYOUT_282_P8 0
+#endif
+
 struct Unk_D_001A4E1C {
     u8 pad0[0x98];
     s32 unk98;
@@ -8148,6 +8225,7 @@ M2C_UNK func_0015B9B0(s32);
 s32 func_0015BEB4(void);
 void func_0015BEBC(void);
 M2C_UNK func_0015BEC4(s32);
+void *func_0015C824( void *src, short *val );
 void *func_0015C854( void *src, int *val );
 void func_0015C8A0( void *dst, void *src, int width, int height );
 void func_0015C92C( void *dst, void *src, int width, int height );

@@ -151,6 +151,20 @@ struct D_00047E40_s {
     s32 unk4;
 };
 
+/* class layouts: fields moved by 16 bytes from FW 102 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 102
+#define LAYOUT_102_P16 (16)
+#else
+#define LAYOUT_102_P16 0
+#endif
+
+/* class layouts: fields moved by 4 bytes from FW 102 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 102
+#define LAYOUT_102_P4 (4)
+#else
+#define LAYOUT_102_P4 0
+#endif
+
 struct Unk_func_000040A8_0 {
     u8 pad0[0x14];
     s32 unk14;
@@ -366,6 +380,7 @@ extern s32 D_00020A20;
 extern u8 D_00020A24;
 extern u8 D_00020A25;
 extern s32 D_00020A2C;
+extern s8 D_000214A9;
 extern s32 D_00047D24;
 extern M2C_UNK D_00047D34;
 extern struct D_00047E40_s D_00047E40;

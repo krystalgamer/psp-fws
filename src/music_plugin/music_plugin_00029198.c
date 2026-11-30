@@ -62,7 +62,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00029C38);
 #endif
 
 #if FW_VERSION < 260
-void func_00029C78(void) {
+void func_00029C78(s32 arg0) {
     M2C_VFIELD(&D_00062D54, s32, 0) = 0;
     M2C_VFIELD(&D_00062D54, s32, 0x18) = 0;
     M2C_VFIELD(&D_00062D54, s32, 4) = 0;
@@ -91,7 +91,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00029CE8);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00029D90);
 
-s32 func_00029ED4(void) {
+s32 func_00029ED4(s32 arg0) {
     return 0;
 }
 
@@ -252,7 +252,7 @@ s32 func_0002A5D4(void) {
     return 0;
 }
 
-s32 func_0002A5DC(void) {
+s32 func_0002A5DC(s32 arg0) {
     return 0;
 }
 
@@ -330,7 +330,7 @@ void func_0002A738(void) {
 
 }
 
-void func_0002A740(void) {
+void func_0002A740(s32 arg0) {
 
 }
 
@@ -1937,7 +1937,7 @@ Class_0005E020::~Class_0005E020() {
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002CA1C);
 
-s32 func_0002CA9C(void) {
+s32 func_0002CA9C(s32 arg0) {
     return 0;
 }
 
@@ -3231,12 +3231,23 @@ __asm__(".globl _ZTV14Class_0005E098\n_ZTV14Class_0005E098 = D_0005E098 - 8\n");
 #if FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002E79C);
 
-void func_0002E898(void) {
+void func_0002E898(s32 arg0) {
     func_0002E79C();
 }
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002E8B4);
+#endif
 
+#if FW_VERSION == 100
+s32 func_0002E8B4(void) {
+    func_0002E898(0);
+    return 0;
+}
+#endif
+
+#if FW_VERSION < 260
 INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005E0B8);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005E0D4);
@@ -3297,7 +3308,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002F25C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002F30C);
 
-s32 func_0002F3AC(void) {
+s32 func_0002F3AC(s32 arg0) {
     return 0;
 }
 
@@ -3341,12 +3352,23 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005E27C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002F9C0);
 
-void func_0002FABC(void) {
+void func_0002FABC(s32 arg0) {
     func_0002F9C0();
 }
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002FAD8);
+#endif
 
+#if FW_VERSION == 100
+s32 func_0002FAD8(void) {
+    func_0002FABC(0);
+    return 0;
+}
+#endif
+
+#if FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002FAF8);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005E2B4);
@@ -3657,7 +3679,25 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00032538);
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00032594);
 #endif
 
-#if (FW_VERSION >= 103 && FW_VERSION < 152) || (FW_VERSION >= 201 && FW_VERSION < 260)
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_0003266C(void *arg0) {
+    s32 *temp_s1;
+    s32 temp_v0;
+
+    func_0003245C();
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0005E618;
+    M2C_FIELD(arg0, s32 *, 0x84) = 1;
+    M2C_FIELD(arg0, s32 *, 0x8C) = 0;
+    temp_s1 = ((s32 *) operator new((unsigned int) (4)));
+    temp_v0 = sceKernelCreateSema(&D_0005E5A8, 0x100U, 1, 1, NULL);
+    if (temp_v0 > 0) {
+        *temp_s1 = temp_v0;
+    }
+    M2C_FIELD(arg0, s32 **, 0x88) = temp_s1;
+}
+#endif
+
+#if FW_VERSION == 103 || (FW_VERSION >= 201 && FW_VERSION < 260)
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0003266C);
 #endif
 
@@ -3675,24 +3715,6 @@ void func_0003266C(void *arg0) {
         *temp_s1 = temp_v0;
     }
     M2C_FIELD(arg0, s32 **, 0x84) = temp_s1;
-}
-#endif
-
-#if FW_VERSION == 152
-void func_0003266C(void *arg0) {
-    s32 *temp_s1;
-    s32 temp_v0;
-
-    func_0003245C();
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0005E618;
-    M2C_FIELD(arg0, s32 *, 0x84) = 1;
-    M2C_FIELD(arg0, s32 *, 0x8C) = 0;
-    temp_s1 = ((s32 *) operator new((unsigned int) (4)));
-    temp_v0 = sceKernelCreateSema(&D_0005E5A8, 0x100U, 1, 1, NULL);
-    if (temp_v0 > 0) {
-        *temp_s1 = temp_v0;
-    }
-    M2C_FIELD(arg0, s32 **, 0x88) = temp_s1;
 }
 #endif
 

@@ -747,7 +747,16 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00003F04);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00003DB0);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00003E38);
+void func_00003E38(void) {
+    if (D_00026710 != 0) {
+        func_00027044(D_00026710);
+        D_00026710 = 0;
+    }
+    if (D_00026714 != 0) {
+        func_00027044(D_00026714);
+        D_00026714 = 0;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00003E9C);
 
@@ -1028,7 +1037,19 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000183B8);
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00004AB0);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00005580);
+void func_00005580(void) {
+    void **temp_v0;
+
+    temp_v0 = ((void **) ((paf::View *) (D_00031B30))->paf::View::FindWidget((char const*) (&D_000247D8)));
+    if (temp_v0 != NULL) {
+        if ((((s32) ((paf::PhHandler *) (temp_v0))->paf::PhHandler::IsTimerCB(1)) & 0xFF) == 0) {
+
+        } else {
+            ((paf::PhHandler *) (temp_v0))->paf::PhHandler::KillTimerCB(1);
+        }
+        ((paf::View *) (D_00031B30))->paf::View::PageClose((char const*) (&D_000247D8));
+    }
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00005608);
 
@@ -1144,7 +1165,18 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001B35C);
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001B4E8);
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000182F8);
+void func_000182F8(void *arg0) {
+    struct Unk_func_00004460_0 *temp_a0;
+    struct Unk_func_00004460_0 *temp_s0;
+
+    func_0001D298();
+    temp_a0 = M2C_FIELD(arg0, struct Unk_func_00004460_0 **, 4);
+    if (M2C_FIELD(M2C_FIELD(temp_a0, void **, 0), s32 (**)(struct Unk_func_00004460_0 *), 0x10)(temp_a0) == 0) {
+        temp_s0 = M2C_FIELD(arg0, struct Unk_func_00004460_0 **, 4);
+        func_00004460(temp_s0);
+        func_00020EB8(M2C_FIELD(temp_s0, s32 *, 0x10), temp_s0);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000073E8);
 #endif
@@ -1390,12 +1422,12 @@ void func_0001D0BC(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION < 201
 void func_0001D0D8(s32 arg0) {
     s32 *temp_s0;
     void **temp_v0;
 
-    temp_s0 = arg0 + 0x20;
+    temp_s0 = arg0 + (0x28 + LAYOUT_103_M8);
     if (sce_paf_private_strcmp(temp_s0, &D_0002FCC8) == 0) {
 
     } else {
@@ -1409,23 +1441,6 @@ void func_0001D0D8(s32 arg0) {
 
 #if FW_VERSION >= 250 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001D0D8);
-#endif
-
-#if FW_VERSION == 100
-void func_0001D0D8(s32 arg0) {
-    s32 *temp_s0;
-    void **temp_v0;
-
-    temp_s0 = arg0 + 0x28;
-    if (sce_paf_private_strcmp(temp_s0, &D_0002FCC8) == 0) {
-
-    } else {
-        temp_v0 = ((void **) ((paf::View *) (D_00031B30))->paf::View::FindWidget((char const*) (temp_s0)));
-        if (temp_v0 != NULL) {
-            M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0xB8)(temp_v0, 0, 0);
-        }
-    }
-}
 #endif
 
 #if FW_VERSION >= 350
@@ -1648,23 +1663,12 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00009BCC);
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00009C28);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 void func_00009C28(void *arg0, void **arg1) {
-    if (M2C_FIELD(*arg1, s32 (**)(void **), 0x10)(arg1) != 0) {
+    if (M2C_FIELD(*arg1, s32 (**)(void **), (0x10 + LAYOUT_150_M4))(arg1) != 0) {
 
     } else {
-        M2C_FIELD(arg0, void ***, 0xC) = arg1;
-        func_0001A8A8((s32) arg1, (s32) &func_00009CB8, (s32) arg0);
-    }
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00009C28(void *arg0, void **arg1) {
-    if (M2C_FIELD(*arg1, s32 (**)(void **), 0xC)(arg1) != 0) {
-
-    } else {
-        M2C_FIELD(arg0, void ***, 8) = arg1;
+        M2C_FIELD(arg0, void ***, (0xC + LAYOUT_150_M4)) = arg1;
         func_0001A8A8((s32) arg1, (s32) &func_00009CB8, (s32) arg0);
     }
 }
@@ -1794,13 +1798,11 @@ void func_0000AB90(s32 arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000ABB4);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000B154);
-#endif
 
-#if FW_VERSION < 150
 void func_0000B664(void *arg0, void **arg1) {
     s32 temp_v0;
 
-    if (M2C_FIELD(*arg1, s32 (**)(void **), 0x10)(arg1) == 1) {
+    if (M2C_FIELD(*arg1, s32 (**)(void **), (0x10 + LAYOUT_150_M4))(arg1) == 1) {
         temp_v0 = M2C_FIELD(arg0, s32 *, 0x10);
         M2C_FIELD(arg0, void ***, 4) = arg1;
         if (temp_v0 != 0) {
@@ -1810,25 +1812,7 @@ void func_0000B664(void *arg0, void **arg1) {
         func_0000B73C((s32) arg0, (s32) arg1);
     }
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void func_0000B664(void *arg0, void **arg1) {
-    s32 temp_v0;
-
-    if (M2C_FIELD(*arg1, s32 (**)(void **), 0xC)(arg1) == 1) {
-        temp_v0 = M2C_FIELD(arg0, s32 *, 0x10);
-        M2C_FIELD(arg0, void ***, 4) = arg1;
-        if (temp_v0 != 0) {
-            func_00027044(temp_v0);
-            M2C_FIELD(arg0, s32 *, 0x10) = 0;
-        }
-        func_0000B73C((s32) arg0, (s32) arg1);
-    }
-}
-#endif
-
-#if FW_VERSION < 201
 void func_0000B6DC(void *arg0) {
     s32 temp_v0;
 
@@ -2209,29 +2193,16 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00010AFC);
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00010B70);
 #endif
 
-#if FW_VERSION < 150
-void func_00010BC8(s32 arg0) {
-    void *temp_v0;
-
-    temp_v0 = func_00012DE4();
-    if (temp_v0 != NULL) {
-        M2C_FIELD(temp_v0, M2C_UNK (**)(s32), 0x18)(arg0);
-    }
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00010BC8(s32 arg0) {
-    void *temp_v0;
-
-    temp_v0 = func_00012DE4();
-    if (temp_v0 != NULL) {
-        M2C_FIELD(temp_v0, M2C_UNK (**)(s32), 0x1C)(arg0);
-    }
-}
-#endif
-
 #if FW_VERSION < 201
+void func_00010BC8(s32 arg0) {
+    void *temp_v0;
+
+    temp_v0 = func_00012DE4();
+    if (temp_v0 != NULL) {
+        M2C_FIELD(temp_v0, M2C_UNK (**)(s32), (0x18 + LAYOUT_150_P4))(arg0);
+    }
+}
+
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00010C00);
 #endif
 
@@ -2690,7 +2661,7 @@ void func_00013688(s32 arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
 }
 
-void func_00013694(void) {
+void func_00013694(s32 arg0) {
     func_000136B0();
 }
 
@@ -2770,7 +2741,7 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000256EC);
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001202C);
 
-s32 func_000120D0(void) {
+s32 func_000120D0(s32 arg0) {
     return ((s32) ((paf::PhHandler *) (((void **) ((paf::View *) (D_00031B30))->paf::View::FindWidget((char const*) (&D_00030C74)))))->paf::PhHandler::IsTimerCB(0)) & 0xFF;
 }
 #endif

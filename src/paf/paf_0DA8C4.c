@@ -356,17 +356,13 @@ INCLUDE_RODATA("nonmatchings/paf_0DA8C4", D_0018D960);
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf7PhClock15SetShadowRenderEPNS_9PhSRenderE);
 #endif
 
-#if FW_VERSION >= 200 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DD9C8);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 200
+#if FW_VERSION >= 150 && FW_VERSION < 282
 void func_000DD9C8(struct Unk_func_000DD9C8_0 *arg0) {
     void **temp_v0;
 
     temp_v0 = arg0->unk3CC;
     if (temp_v0 != NULL) {
-        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0xB8)(temp_v0, 0, 0);
+        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), (0xB8 + LAYOUT_200_P4))(temp_v0, 0, 0);
     } else {
         func_000DDFC8((s32) arg0, 1);
     }

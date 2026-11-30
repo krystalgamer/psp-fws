@@ -296,21 +296,11 @@ INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011D3A0);
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011D414);
 
 INCLUDE_ASM("nonmatchings/paf_11BFC0", _ZN3paf7Surface10AttachCLUTERKNS_12SurfaceRCPtrINS_11SurfaceCLUTEEE);
-#endif
 
-#if FW_VERSION < 270
 void func_0011D4E8(s32 arg0) {
-    func_0000C934(arg0 + 0x70, 0);
+    func_0000C934(arg0 + (0x70 + LAYOUT_282_M16), 0);
 }
-#endif
 
-#if FW_VERSION == 282
-void func_0011D4E8(s32 arg0) {
-    func_0000C934(arg0 + 0x60, 0);
-}
-#endif
-
-#if FW_VERSION < 270 || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011D508);
 
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011D5AC);

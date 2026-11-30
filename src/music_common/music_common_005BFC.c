@@ -81,22 +81,14 @@ s32 music_common_90D09602(s32 arg0) {
 s32 music_common_D92D810F(s32 arg0) {
     return arg0 + 0x14;
 }
-
-s32 music_common_83F66E1F(s32 arg0) {
-    return arg0 + 0x24;
-}
-
-s32 music_common_EE5C2594(s32 arg0) {
-    return arg0 + 0x34;
-}
 #endif
 
-#if FW_VERSION < 310
+#if FW_VERSION < 350
 s32 music_common_83F66E1F(s32 arg0) {
-    return arg0 + 0x14;
+    return arg0 + (0x14 + LAYOUT_310_P16);
 }
 
 s32 music_common_EE5C2594(s32 arg0) {
-    return arg0 + 0x24;
+    return arg0 + (0x24 + LAYOUT_310_P16);
 }
 #endif

@@ -1075,7 +1075,7 @@ INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_00017E54);
 
 #if FW_VERSION < 310
 void func_00017E7C(struct Unk_func_00017E7C_0 *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s8 *, 0xA0) = 1;
+    M2C_FIELD(arg0, s8 *, (0xA0 + LAYOUT_310_M24 + LAYOUT_350_M4)) = 1;
 }
 #endif
 
@@ -1287,19 +1287,13 @@ INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_00017490);
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_0001A424);
 
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_0001A4BC);
-
-void func_00017E7C(struct Unk_func_00017E7C_0 *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s8 *, 0x84) = 1;
-}
-#endif
-
-#if FW_VERSION >= 310 && FW_VERSION < 350
-void func_00017E7C(struct Unk_func_00017E7C_0 *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s8 *, 0x88) = 1;
-}
 #endif
 
 #if FW_VERSION >= 310 && FW_VERSION < 352
+void func_00017E7C(struct Unk_func_00017E7C_0 *arg0, s32 arg1, s32 arg2) {
+    M2C_FIELD(arg0, s8 *, (0xA0 + LAYOUT_310_M24 + LAYOUT_350_M4)) = 1;
+}
+
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_00017E88);
 
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_0001A50C);

@@ -3,18 +3,14 @@
 #include "common.h"
 #include "paf_decls.h"
 
-#if FW_VERSION >= 200 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_01C19C", _ZN11PSJSContext22SetHeapIsEmptyCallbackEPFvPvES0_);
-#endif
-
-#if FW_VERSION < 200
+#if FW_VERSION < 282
 void _ZN11PSJSContext22SetHeapIsEmptyCallbackEPFvPvES0_(void **arg0, s32 arg1, s32 arg2) {
     void *temp_a0;
 
     temp_a0 = *arg0;
     if (temp_a0 != NULL) {
-        M2C_FIELD(temp_a0, s32 *, 0xAC) = arg2;
-        M2C_FIELD(temp_a0, s32 *, 0xA8) = arg1;
+        M2C_FIELD(temp_a0, s32 *, (0xAC + LAYOUT_200_P8)) = arg2;
+        M2C_FIELD(temp_a0, s32 *, (0xA8 + LAYOUT_200_P8)) = arg1;
     }
 }
 #endif

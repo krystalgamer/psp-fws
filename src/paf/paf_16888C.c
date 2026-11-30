@@ -30,20 +30,20 @@ s32 func_00121374(void) {
 }
 #endif
 
-#if FW_VERSION >= 200 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_16888C", func_0012137C);
-#endif
-
-#if FW_VERSION < 200
+#if FW_VERSION < 270
 s32 func_0012137C(void *arg0) {
     s32 var_a1;
 
     var_a1 = 0x80615001;
     if ((M2C_FIELD(arg0, s32 *, 0) & 0xF) == 0xF) {
-        var_a1 = M2C_FIELD(arg0, s32 *, 0xC);
+        var_a1 = M2C_FIELD(arg0, s32 *, (0xC + LAYOUT_200_P8));
     }
     return var_a1;
 }
+#endif
+
+#if FW_VERSION >= 270 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/paf_16888C", func_0012137C);
 #endif
 
 #if FW_VERSION < 282

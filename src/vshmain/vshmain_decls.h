@@ -94,6 +94,111 @@ struct D_00030398_s {
     volatile s32 unk20;
 };
 
+/* class layouts: fields moved by 12 bytes from FW 150 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 150
+#define LAYOUT_150_P12 (12)
+#else
+#define LAYOUT_150_P12 0
+#endif
+
+/* class layouts: fields moved by 4 bytes from FW 150 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 150
+#define LAYOUT_150_P4 (4)
+#else
+#define LAYOUT_150_P4 0
+#endif
+
+/* class layouts: fields moved by 56 bytes from FW 150 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 150
+#define LAYOUT_150_P56 (56)
+#else
+#define LAYOUT_150_P56 0
+#endif
+
+/* class layouts: fields moved by 632 bytes from FW 150 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 150
+#define LAYOUT_150_P632 (632)
+#else
+#define LAYOUT_150_P632 0
+#endif
+
+/* class layouts: fields moved by 4 bytes from FW 152 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 152
+#define LAYOUT_152_P4 (4)
+#else
+#define LAYOUT_152_P4 0
+#endif
+
+/* class layouts: fields moved by 4 bytes from FW 260 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 260
+#define LAYOUT_260_P4 (4)
+#else
+#define LAYOUT_260_P4 0
+#endif
+
+/* class layouts: fields moved by 4 bytes from FW 270 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 270
+#define LAYOUT_270_P4 (4)
+#else
+#define LAYOUT_270_P4 0
+#endif
+
+/* class layouts: fields moved by 4 bytes from FW 271 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 271
+#define LAYOUT_271_P4 (4)
+#else
+#define LAYOUT_271_P4 0
+#endif
+
+/* class layouts: fields moved by 1060 bytes from FW 300 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 300
+#define LAYOUT_300_P1060 (1060)
+#else
+#define LAYOUT_300_P1060 0
+#endif
+
+/* class layouts: fields moved by 12 bytes from FW 300 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 300
+#define LAYOUT_300_P12 (12)
+#else
+#define LAYOUT_300_P12 0
+#endif
+
+/* class layouts: fields moved by 12 bytes from FW 310 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 310
+#define LAYOUT_310_P12 (12)
+#else
+#define LAYOUT_310_P12 0
+#endif
+
+/* class layouts: fields moved by 20 bytes from FW 310 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 310
+#define LAYOUT_310_P20 (20)
+#else
+#define LAYOUT_310_P20 0
+#endif
+
+/* class layouts: fields moved by -4 bytes from FW 330 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 330
+#define LAYOUT_330_M4 (-4)
+#else
+#define LAYOUT_330_M4 0
+#endif
+
+/* class layouts: fields moved by 132 bytes from FW 330 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 330
+#define LAYOUT_330_P132 (132)
+#else
+#define LAYOUT_330_P132 0
+#endif
+
+/* class layouts: fields moved by 4 bytes from FW 330 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 330
+#define LAYOUT_330_P4 (4)
+#else
+#define LAYOUT_330_P4 0
+#endif
+
 struct Unk_D_0003089C {
     u8 pad0[0x84];
     s32 unk84;
@@ -803,7 +908,7 @@ s32 func_00001238(void);
 void func_00001798(void);
 void func_00001AD4(void);
 void func_00001AF4(void);
-void func_00001B44(void);
+void func_00001B44(s32 arg0);
 s32 func_00002750(s32, s32);
 void func_00002760(void);
 M2C_UNK func_000027AC(...);
@@ -819,7 +924,7 @@ void func_00002A80(void);
 s32 func_00002AA0(void);
 void func_00002B14(void);
 void func_00002B18(s32 arg0);
-s32 func_00002C28(void);
+s32 func_00002C28(s32 arg0);
 void func_00002CA4(s32 arg0);
 void func_00002DD4(void);
 s32 func_00002DDC(void);
@@ -853,9 +958,9 @@ s32 func_00004524(M2C_UNK, M2C_UNK);
 void *func_0000482C(void **arg0);
 void func_000049D8(struct Unk_func_000049D8_0 *arg0);
 void func_000049E8(struct Unk_func_000049E8_0 *arg0);
-void func_00005504(void);
+void func_00005504(s32 arg0);
 s32 func_00005738(void);
-void func_00005864(void);
+void func_00005864(s32 arg0);
 void func_00005944(void);
 void func_00005A38(void);
 void func_00005A54(void);
@@ -879,7 +984,7 @@ void func_00005CF8(void);
 void func_00005ED8(s32 arg0);
 void func_00006300(s32 arg0, void *arg1);
 s32 func_00006378(s32, s32);
-void func_000074EC(void);
+void func_000074EC(s32 arg0);
 void func_00007554(s32 arg0, void *arg1);
 void func_00007AE4(void);
 s32 func_00007BE0(s32 arg0, s32 arg1);
@@ -1048,8 +1153,8 @@ s32 func_00014D78(void);
 s32 func_00014D84(s32 arg0);
 s32 func_00014DF4(s32 arg0);
 s32 func_00014E8C(void);
-void func_00014E90(void);
-void func_00014EBC(void);
+void func_00014E90(s32 arg0);
+void func_00014EBC(s32 arg0);
 void func_00015254(s32 arg0);
 void func_00015260(s32 arg0);
 s32 func_0001542C(void);
@@ -1162,7 +1267,7 @@ s32 func_00024174(void);
 s32 func_00024180(s32 arg0);
 M2C_UNK func_000241E0(M2C_UNK);
 s32 func_00024274(void);
-void func_0002427C(void);
+void func_0002427C(s32 arg0);
 s32 func_000242B4(void);
 void func_000242BC(void);
 void func_000242D8(void);

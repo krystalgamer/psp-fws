@@ -645,7 +645,7 @@ void func_0000B850(void) {
     sce_paf_private_free();
 }
 
-void func_0000B86C(void) {
+void func_0000B86C(s32 arg0) {
     sce_paf_private_qsort();
 }
 #endif
@@ -980,21 +980,15 @@ void func_0000C784(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 250
+#if FW_VERSION < 250
 void func_0000C784(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     func_0000C824(arg0);
-    M2C_FIELD(arg0, s32 *, 0xC) = arg3;
-    M2C_FIELD(arg0, s32 *, 0x10) = sceVshCommonGui_1A6F3382(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
+    M2C_FIELD(arg0, s32 *, (8 + LAYOUT_103_P4)) = arg3;
+    M2C_FIELD(arg0, s32 *, (0xC + LAYOUT_103_P4)) = sceVshCommonGui_1A6F3382(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
 }
 #endif
 
 #if FW_VERSION < 103
-void func_0000C784(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    func_0000C824(arg0);
-    M2C_FIELD(arg0, s32 *, 8) = arg3;
-    M2C_FIELD(arg0, s32 *, 0xC) = sceVshCommonGui_1A6F3382(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
-}
-
 s32 func_0000C824(s32 arg0) {
     s32 var_v0;
 
@@ -1009,15 +1003,11 @@ s32 func_0000C824(s32 arg0) {
 
 #if FW_VERSION >= 103 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000C824);
-
-void func_0000C860(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-}
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 282
 void func_0000C860(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, s32 *, (0xC + LAYOUT_103_P4)) = 0;
 }
 #endif
 
@@ -1201,17 +1191,17 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000DF40);
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000D48C);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000D674);
-#endif
-
-#if FW_VERSION >= 250 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 282
 void func_0000D674(paf::View *view, paf::PhWidget *widget, s32 idx) {
     widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (idx << 16) | 1);
     widget->SetTexture(view->GetTexture("tex_broken_data"), idx << 16);
     widget->SetTexture(view->GetTexture("tex_broken_data_f"), (idx << 16) | 7);
     widget->SetTexture(view->GetTexture("tex_broken_data_s"), (idx << 16) | 0xE);
 }
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000D674);
 #endif
 
 #if FW_VERSION == 100

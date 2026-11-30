@@ -91,21 +91,13 @@ Class_0012EA98::~Class_0012EA98() {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 280
-s32 func_0008A898(void *arg0) {
-    return M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1E8), void **, 0x1C), s32 *, 0x148);
-}
-#endif
-
-#if FW_VERSION == 100
-s32 func_0008A898(void *arg0) {
-    return M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1E8), void **, 0x1C), s32 *, 0x144);
-}
-#endif
-
 #if FW_VERSION < 280
+s32 func_0008A898(void *arg0) {
+    return M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1E8), void **, 0x1C), s32 *, (0x144 + LAYOUT_150_P4));
+}
+
 void func_0008A8A8(void *arg0) {
-    func_000CEE18(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1E8), s32 *, 0x1C));
+    func_000CEE18(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1E8), s32 *, (0x1C + LAYOUT_280_P4)));
 }
 #endif
 
@@ -128,7 +120,7 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_000DE0F8);
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008A8E8);
 
 void _ZN3paf11PhLabelText15SetColumnOffsetEf(struct Unk_scePaf_BFFAEE83_0 *arg0) {
-    _ZN3paf7PhSText15SetColumnOffsetEf(M2C_FIELD(arg0->unk1E8, s32 *, 0x1C));
+    _ZN3paf7PhSText15SetColumnOffsetEf(M2C_FIELD(arg0->unk1E8, s32 *, (0x1C + LAYOUT_280_P4)));
 }
 
 INCLUDE_ASM("nonmatchings/paf_0E4304", _ZNK3paf11PhLabelText12GetTextWidthEv);
@@ -136,7 +128,7 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", _ZNK3paf11PhLabelText12GetTextWidthEv);
 
 #if FW_VERSION >= 150 && FW_VERSION < 280
 void func_0008CBA4(void *arg0, s32 arg1) {
-    func_0007949C(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1E8), s32 *, 0x1C), arg1);
+    func_0007949C(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1E8), s32 *, (0x1C + LAYOUT_280_P4)), arg1);
 }
 #endif
 
@@ -163,7 +155,9 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008A928);
 #if FW_VERSION == 280
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E408C);
 
-INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008A8A8);
+void func_0008A8A8(void *arg0) {
+    func_000CEE18(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1E8), s32 *, (0x1C + LAYOUT_280_P4)));
+}
 
 INCLUDE_ASM("nonmatchings/paf_0E4304", _ZN3paf11PhLabelText14ReleaseSurfaceEv);
 
@@ -171,11 +165,15 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E40DC);
 
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E40FC);
 
-INCLUDE_ASM("nonmatchings/paf_0E4304", _ZN3paf11PhLabelText15SetColumnOffsetEf);
+void _ZN3paf11PhLabelText15SetColumnOffsetEf(struct Unk_scePaf_BFFAEE83_0 *arg0) {
+    _ZN3paf7PhSText15SetColumnOffsetEf(M2C_FIELD(arg0->unk1E8, s32 *, (0x1C + LAYOUT_280_P4)));
+}
 
 INCLUDE_ASM("nonmatchings/paf_0E4304", _ZNK3paf11PhLabelText12GetTextWidthEv);
 
-INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008CBA4);
+void func_0008CBA4(void *arg0, s32 arg1) {
+    func_0007949C(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1E8), s32 *, (0x1C + LAYOUT_280_P4)), arg1);
+}
 
 INCLUDE_ASM("nonmatchings/paf_0E4304", _ZN3paf11PhLabelText21SetPrivateSurfacePoolEPNS_11SurfacePoolE);
 

@@ -281,6 +281,160 @@ public:
 };
 #endif
 
+/* class layouts: fields moved by -4 bytes from FW 103 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 103
+#define LAYOUT_103_M4 (-4)
+#else
+#define LAYOUT_103_M4 0
+#endif
+
+/* class layouts: fields moved by 16 bytes from FW 103 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 103
+#define LAYOUT_103_P16 (16)
+#else
+#define LAYOUT_103_P16 0
+#endif
+
+/* class layouts: fields moved by 24 bytes from FW 103 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 103
+#define LAYOUT_103_P24 (24)
+#else
+#define LAYOUT_103_P24 0
+#endif
+
+/* class layouts: fields moved by 4 bytes from FW 103 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 103
+#define LAYOUT_103_P4 (4)
+#else
+#define LAYOUT_103_P4 0
+#endif
+
+/* class layouts: fields moved by -36 bytes from FW 150 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 150
+#define LAYOUT_150_M36 (-36)
+#else
+#define LAYOUT_150_M36 0
+#endif
+
+/* class layouts: fields moved by 12 bytes from FW 150 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 150
+#define LAYOUT_150_P12 (12)
+#else
+#define LAYOUT_150_P12 0
+#endif
+
+/* class layouts: fields moved by 132 bytes from FW 150 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 150
+#define LAYOUT_150_P132 (132)
+#else
+#define LAYOUT_150_P132 0
+#endif
+
+/* class layouts: fields moved by 16 bytes from FW 150 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 150
+#define LAYOUT_150_P16 (16)
+#else
+#define LAYOUT_150_P16 0
+#endif
+
+/* class layouts: fields moved by 4 bytes from FW 150 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 150
+#define LAYOUT_150_P4 (4)
+#else
+#define LAYOUT_150_P4 0
+#endif
+
+/* class layouts: fields moved by 8 bytes from FW 150 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 150
+#define LAYOUT_150_P8 (8)
+#else
+#define LAYOUT_150_P8 0
+#endif
+
+/* class layouts: fields moved by 80 bytes from FW 150 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 150
+#define LAYOUT_150_P80 (80)
+#else
+#define LAYOUT_150_P80 0
+#endif
+
+/* class layouts: fields moved by 4 bytes from FW 201 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 201
+#define LAYOUT_201_P4 (4)
+#else
+#define LAYOUT_201_P4 0
+#endif
+
+/* class layouts: fields moved by 48 bytes from FW 201 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 201
+#define LAYOUT_201_P48 (48)
+#else
+#define LAYOUT_201_P48 0
+#endif
+
+/* class layouts: fields moved by 8 bytes from FW 201 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 201
+#define LAYOUT_201_P8 (8)
+#else
+#define LAYOUT_201_P8 0
+#endif
+
+/* class layouts: fields moved by 592 bytes from FW 250 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 250
+#define LAYOUT_250_P592 (592)
+#else
+#define LAYOUT_250_P592 0
+#endif
+
+/* class layouts: fields moved by 608 bytes from FW 250 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 250
+#define LAYOUT_250_P608 (608)
+#else
+#define LAYOUT_250_P608 0
+#endif
+
+/* class layouts: fields moved by -4 bytes from FW 260 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 260
+#define LAYOUT_260_M4 (-4)
+#else
+#define LAYOUT_260_M4 0
+#endif
+
+/* class layouts: fields moved by 40 bytes from FW 260 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 260
+#define LAYOUT_260_P40 (40)
+#else
+#define LAYOUT_260_P40 0
+#endif
+
+/* class layouts: fields moved by 48 bytes from FW 260 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 260
+#define LAYOUT_260_P48 (48)
+#else
+#define LAYOUT_260_P48 0
+#endif
+
+/* class layouts: fields moved by 608 bytes from FW 260 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 260
+#define LAYOUT_260_P608 (608)
+#else
+#define LAYOUT_260_P608 0
+#endif
+
+/* class layouts: fields moved by 612 bytes from FW 260 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 260
+#define LAYOUT_260_P612 (612)
+#else
+#define LAYOUT_260_P612 0
+#endif
+
+/* class layouts: fields moved by 8 bytes from FW 260 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 260
+#define LAYOUT_260_P8 (8)
+#else
+#define LAYOUT_260_P8 0
+#endif
+
 /* The module's classes start with a paf base object (a secondary base or the class's own fields follow it):
    0x38 bytes in 1.00, 0x3C from 1.03 on. */
 #if FW_VERSION == 100
@@ -701,7 +855,7 @@ void func_000020A0(void);
 M2C_UNK func_000020F8(...);
 s32 func_00002188(s32);
 s32 func_00002474(void);
-void func_000025A0(void);
+void func_000025A0(s32 arg0);
 s32 func_0000260C(void);
 void func_00002674(void);
 void func_00002A18(void);
@@ -737,7 +891,7 @@ void func_00007EDC(void);
 s32 func_000084E0(s32 arg0, s32 arg1);
 s32 *func_00008528(void);
 s32 func_00008D34(void *arg0, s32 arg1);
-void func_000096A4(void);
+void func_000096A4(s32 arg0);
 s32 func_000096C0(void);
 void *func_000097A4(void **arg0);
 void func_000098C8(void);
@@ -803,7 +957,7 @@ s32 func_0000ECF8(void *arg0);
 s32 func_0000EDAC(void *arg0);
 u8 func_0000EDC8(void *arg0);
 u8 func_0000EDD0(void *arg0);
-void func_0000F420(void);
+void func_0000F420(s32 arg0);
 s32 func_0000F5B8(void *arg0);
 void func_0000F5C0(void *arg0);
 void func_0000FA94(s32 arg0, s32 arg1, s32 arg2);
@@ -825,7 +979,7 @@ void func_00010CCC(void *arg0, s32 arg1, s32 arg2);
 void func_00010CE8(s32 **arg0);
 void func_00010D00(s32 **arg0);
 void *func_00010D44(s32 arg0, s32 arg1);
-s32 func_00010DB8(void);
+s32 func_00010DB8(s32 arg0);
 void func_000110E0(void);
 void func_0001121C(void *arg0);
 void func_000112DC(void *arg0);
@@ -888,7 +1042,7 @@ s32 func_000176D8(void);
 void func_000176E0(void);
 s32 func_000176E8(s32);
 void func_00017914(void);
-void func_00017928(void);
+void func_00017928(s32 arg0);
 s32 func_0001793C(s32 arg0, s32 arg1, s32 arg2);
 s32 func_00017988(s32 arg0, s32 arg1, s32 arg2);
 s32 func_000179D4(s32 arg0, s32 arg1, s32 arg2);
@@ -899,7 +1053,7 @@ s32 func_00017C0C(s32 *arg0, s32 arg1);
 s32 func_00017C44(s32, s32, s32);
 s32 func_00017CFC(s32 *arg0, s32 arg1);
 s32 func_00017F58(void);
-void func_00018000(void);
+void func_00018000(s32 arg0);
 void func_0001801C(s32 arg0);
 void func_000180A0(void);
 void func_000187D4(void *arg0);
@@ -985,11 +1139,11 @@ void func_0001F164(void **arg0);
 s32 func_0001F1F8(s32, s32);
 s32 func_0001F364(s32, s32, s32);
 s32 func_0001F590(s32, s32, s32);
-s32 func_0001F6B8(void);
-s32 func_0001F764(void);
-s32 func_0001F76C(void);
-s32 func_0001F774(void);
-s32 func_0001F77C(void);
+s32 func_0001F6B8(s32 arg0);
+s32 func_0001F764(s32 arg0);
+s32 func_0001F76C(s32 arg0);
+s32 func_0001F774(s32 arg0);
+s32 func_0001F77C(s32 arg0);
 s32 func_0001F784(s32, s32);
 s32 func_0001F890(s32, s32);
 void func_0001FA40(s32 arg0);
@@ -1006,19 +1160,19 @@ s32 func_0001FD1C(s32, s32);
 s32 func_0001FD4C(s32, s32);
 s32 func_0001FE68(s32, s32);
 s32 func_0001FEB0(s32, s32);
-s32 func_0001FEF8(void);
+s32 func_0001FEF8(s32 arg0);
 s32 func_0001FF00(s32, s32);
-s32 func_0001FF40(void);
-s32 func_0001FF48(void);
+s32 func_0001FF40(s32 arg0);
+s32 func_0001FF48(s32 arg0);
 s32 func_0001FF50(s32, s32, s32);
 s32 func_00020004(s32, s32, s32);
 s32 func_000200A4(s32, s32);
-s32 func_00020118(void);
+s32 func_00020118(s32 arg0);
 s32 func_00020120(s32, s32, s32);
 s32 func_000201DC(s32, s32, s32);
-s32 func_000202F0(void);
-s32 func_000202F8(void);
-s32 func_00020300(void);
+s32 func_000202F0(s32 arg0);
+s32 func_000202F8(s32 arg0);
+s32 func_00020300(s32 arg0);
 s32 func_00020308(s32, s32);
 s32 func_000203A0(s32, s32);
 s32 func_00020438(s32, s32);
@@ -1117,7 +1271,7 @@ s32 func_00021650(void);
 s32 func_00021658(void);
 s32 func_00021660(void);
 s32 func_00021668(void);
-s32 func_00021670(void);
+s32 func_00021670(s32 arg0);
 void func_00021678(s32 arg0);
 s32 func_0002185C(s32, s32);
 s32 func_000219D8(s32, s32);
@@ -1335,7 +1489,7 @@ s32 func_00026E7C(s32);
 s32 func_00026EC4(s32);
 s32 func_00026ED8(void);
 void func_00026F7C(s32 arg0);
-void func_00026F88(void);
+void func_00026F88(s32 arg0);
 void func_0002714C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_0002722C(s32, s32);
 s32 func_000272A4(void *arg0, s32 arg1);
@@ -1352,7 +1506,7 @@ void func_0002759C(M2C_UNK **arg0);
 s32 func_000278D4(s32);
 s32 func_00027958(s32);
 void func_000279E4(s32 arg0);
-void func_000279F0(void);
+void func_000279F0(s32 arg0);
 s32 func_00027D08(s32);
 s32 func_00027D38(s32);
 s32 func_00027E74(s32, s32, s32, s32);
@@ -1374,13 +1528,13 @@ void func_00028744(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_00028924(s32);
 s32 func_00028998(s32);
 void func_00028A14(s32 arg0);
-void func_00028A20(void);
+void func_00028A20(s32 arg0);
 s32 func_00028BE0(s32, s32, s32);
 void func_00028D48(void *arg0);
 void func_0002908C(s32 arg0);
 void func_000290A8(s32 arg0);
 void func_000290C4(s32 arg0, s32 arg1, s32 arg2);
-void func_000290E0(void);
+void func_000290E0(s32 arg0);
 s32 func_000290F0(void *arg0, s32 arg1);
 s32 func_000290F4(s32);
 void func_00029258(s32 arg0, s32 arg1);
@@ -1461,7 +1615,7 @@ void func_0002B42C(void);
 s32 func_0002B454(s32);
 s32 func_0002B548(void *arg0);
 void func_0002B718(void *arg0);
-void func_0002B754(void);
+void func_0002B754(s32 arg0);
 void func_0002B81C(M2C_UNK **arg0);
 void func_0002B85C(M2C_UNK **arg0);
 void func_0002B89C(M2C_UNK **arg0);
@@ -1501,7 +1655,7 @@ void func_0002C688(M2C_UNK **arg0);
 s32 func_0002C6B0(s32);
 s32 func_0002C6D8(s32);
 s32 func_0002C700(s32);
-void func_0002C764(void);
+void func_0002C764(s32 arg0);
 s32 func_0002C948(s32 *arg0);
 s32 func_0002C998(s32 *arg0, void *arg1);
 s32 func_0002C9E4(s32 arg0);
@@ -1565,7 +1719,7 @@ s32 func_0002F224(void *arg0, s32 arg1);
 void func_0002F2AC(s32 arg0);
 s32 func_0002F2C8(s32 arg0);
 s32 func_0002F2E0(s32 arg0);
-void func_0002F30C(void);
+void func_0002F30C(s32 arg0);
 s32 func_0002F328(s32);
 void func_0002F97C(s32 arg0);
 void func_0002F998(s32 arg0);
@@ -1609,7 +1763,7 @@ s32 func_00030BD8(s32, s32);
 s32 func_00030DE8(void *arg0, void *arg1);
 s32 func_00030E24(void *arg0, void *arg1);
 s32 func_00030E90(void *arg0, void *arg1);
-void func_00031804(void);
+void func_00031804(s32 arg0);
 s32 func_00031BF8(s32, s32);
 void func_00031E7C(s32 **arg0);
 void func_00031E8C(s32 **arg0);
@@ -1683,7 +1837,7 @@ void func_0003513C(s32 **arg0);
 void func_00035168(s32 **arg0);
 s32 func_000354A8(s32);
 s32 func_00035568(s32);
-void func_0003563C(void);
+void func_0003563C(s32 arg0);
 s32 func_00035860(s32, s32, s32, s32);
 s32 func_00035A70(void *arg0, s32 arg1);
 s32 func_00035A7C(void *arg0, s32 arg1);
@@ -1693,7 +1847,7 @@ void func_00035DEC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_00036040(s32);
 s32 func_000360C8(s32);
 void func_00036158(s32 arg0);
-void func_00036164(void);
+void func_00036164(s32 arg0);
 s32 func_000362FC(s32, s32, s32);
 s32 func_000365B8(void *arg0);
 s32 func_000365E0(s32, s32);
@@ -1706,7 +1860,7 @@ void func_00036AE4(s32 arg0, s32 arg1, s32 arg2);
 s32 func_00036E1C(s32);
 s32 func_00036EB8(s32);
 void func_00036F5C(s32 arg0);
-void func_00036F68(void);
+void func_00036F68(s32 arg0);
 s32 func_000371C8(s32, s32, s32);
 s32 func_000378D4(void *arg0);
 s32 func_000378F0(void *arg0);
@@ -1721,7 +1875,7 @@ s32 func_0003847C(void *arg0, s32 arg1);
 void func_00038E2C(s32 arg0);
 void func_00038E48(s32 arg0);
 void func_00038E64(s32 arg0, s32 arg1, s32 arg2);
-s32 func_00038E80(void);
+s32 func_00038E80(s32 arg0);
 void func_00039014(void *arg0);
 s32 func_00039AE4(s32);
 s32 func_00039B64(s32);

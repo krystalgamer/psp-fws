@@ -1955,7 +1955,7 @@ void func_00052420(void) {
 
 }
 
-void func_00052428(void) {
+void func_00052428(s32 arg0) {
 
 }
 #endif
@@ -2077,7 +2077,9 @@ s32 func_00052F94(void *arg0) {
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_00052F94);
+s32 func_00052F94(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x4);
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_000706AC);
 
@@ -2574,7 +2576,9 @@ s32 func_00058B14(s32 arg0) {
     return arg0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_00058B1C);
+s32 func_00058B1C(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 4) > 0;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_0002DC5C);
 
@@ -2798,7 +2802,7 @@ void func_00055140(void) {
 
 }
 
-void func_00055148(void) {
+void func_00055148(s32 arg0) {
 
 }
 
@@ -3020,11 +3024,11 @@ INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_0005608C);
 #endif
 
 #if FW_VERSION == 100
-void func_00056128(void) {
+void func_00056128(s32 arg0) {
     vshIoDevctl(&D_00061090, 0x01E080D4, 0, 0, 0, 0);
 }
 
-void func_00056160(void) {
+void func_00056160(s32 arg0) {
     vshIoDevctl(&D_00061090, 0x01E000D5, 0, 0, 0, 0);
 }
 
@@ -3197,12 +3201,38 @@ Class_0005FD70::~Class_0005FD70() {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_00056B10);
+#endif
 
+#if FW_VERSION == 100
+void func_00056B10(M2C_UNK **arg0) {
+    *arg0 = &D_000610F0;
+    func_00041A80((s32) ((u8 *) arg0 + 8));
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_00056B38);
+#endif
 
+#if FW_VERSION == 100
+void func_00056B38(M2C_UNK **arg0) {
+    *arg0 = &D_000610F0;
+    func_00041A80((s32) ((u8 *) arg0 + 8));
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_00056B60);
+#endif
+
+#if FW_VERSION == 100
+void func_00056B60(s32 **arg0) {
+    *arg0 = &D_000610F0;
+    func_00041A80((s32) ((u8 *) arg0 + 8));
+    _ZdlPv(arg0);
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
@@ -3271,7 +3301,7 @@ void func_00056BDC(void) {
 
 }
 
-void func_00056BE4(void) {
+void func_00056BE4(s32 arg0) {
 
 }
 #endif

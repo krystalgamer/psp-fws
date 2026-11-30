@@ -109,27 +109,19 @@ s32 func_0003B3C8(struct Unk_func_000396F4_0 *arg0, s32 *arg1) {
     }
     return var_v1;
 }
-#endif
 
-#if FW_VERSION >= 250 && FW_VERSION < 280
-INCLUDE_ASM("nonmatchings/msvideo_plugin_03AF58", func_0003B3E8);
-#endif
-
-#if FW_VERSION == 201
 s32 func_0003B3E8(s32 arg0, s32 arg1) {
     s32 temp_v0;
     s32 var_a1;
 
-    temp_v0 = func_0004D028(arg0 + 0x174, arg1, 1);
+    temp_v0 = func_0004D028(arg0 + (0x174 + LAYOUT_250_P12), arg1, 1);
     var_a1 = 0x2003;
     if (temp_v0 != 7) {
         var_a1 = ((((u32) (temp_v0 - 0x1018) < 2U) | (temp_v0 == 0x101B)) == 0) ? temp_v0 : 8;
     }
     return var_a1;
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03AF58", func_0003B438);
 #endif
 

@@ -162,7 +162,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_000200E0);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_00020150);
 
-void func_000201D0(void) {
+void func_000201D0(s32 arg0) {
     sceKernelExitThread(1);
 }
 
@@ -317,11 +317,11 @@ void func_000219A8(void) {
     func_00025EB0();
 }
 
-void func_000219C4(void) {
+void func_000219C4(s32 arg0) {
     func_000265BC();
 }
 
-void func_000219E0(void) {
+void func_000219E0(s32 arg0) {
     func_000266D0();
 }
 #endif
@@ -495,7 +495,7 @@ void func_00023BFC(s32 arg0) {
     func_00023870(__builtin_allegrex_min(sceIoClose(arg0), 0));
 }
 
-s32 func_00023C28(void) {
+s32 func_00023C28(s32 arg0) {
     return 0;
 }
 

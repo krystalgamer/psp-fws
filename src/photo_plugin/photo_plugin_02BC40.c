@@ -138,11 +138,11 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002CB84);
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002CC08);
 #endif
 
-void func_0002CC40(void) {
+void func_0002CC40(s32 arg0) {
     func_0002CE54();
 }
 
-void func_0002CC5C(void) {
+void func_0002CC5C(s32 arg0) {
     func_0002CE60();
 }
 
@@ -263,17 +263,9 @@ Class_00025008_2::~Class_00025008_2() {
 
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A244);
-#endif
 
-#if FW_VERSION < 150
 void func_0001A2C0(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x14) = arg1;
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void func_0001A2C0(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x10) = arg1;
+    M2C_FIELD(arg0, s32 *, (0x14 + LAYOUT_150_M4)) = arg1;
 }
 #endif
 
@@ -291,21 +283,11 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A358);
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A398);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A3D8);
-#endif
 
-#if FW_VERSION < 150
 s32 func_0001A420(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x24) == 2;
+    return M2C_FIELD(arg0, s32 *, (0x24 + LAYOUT_150_M4)) == 2;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_0001A420(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x20) == 2;
-}
-#endif
-
-#if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A430);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A534);
@@ -315,18 +297,16 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A534);
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_000180E8);
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_000181BC);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_000181BC(void **arg0, s32 arg1, s32 arg2) {
     void **temp_v0;
 
-    temp_v0 = M2C_FIELD(*arg0, void **(**)(), 0x24)();
+    temp_v0 = M2C_FIELD(*arg0, void **(**)(), (0x24 + LAYOUT_103_M4))();
     M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, s32, s32), 0xC)(temp_v0, arg1, arg2);
 }
+#endif
 
+#if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001820C);
 #endif
 
@@ -449,21 +429,12 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00018C60);
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001AD18);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 void func_0001AD18(void ***arg0) {
     void **temp_a0;
 
     temp_a0 = *arg0;
-    M2C_FIELD(*temp_a0, M2C_UNK (**)(void **), 0x30)(temp_a0);
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void func_0001AD18(void ***arg0) {
-    void **temp_a0;
-
-    temp_a0 = *arg0;
-    M2C_FIELD(*temp_a0, M2C_UNK (**)(void **), 0x1C)(temp_a0);
+    M2C_FIELD(*temp_a0, M2C_UNK (**)(void **), (0x30 + LAYOUT_150_M20))(temp_a0);
 }
 #endif
 
@@ -767,19 +738,11 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00024F30D0Ev);
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001CD50);
 #endif
 
-#if FW_VERSION < 150
-s32 func_0001CDD4(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x40);
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_0001CDD4(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x34);
-}
-#endif
-
 #if FW_VERSION < 201
+s32 func_0001CDD4(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, (0x40 + LAYOUT_150_M12));
+}
+
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00007000);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001CE30);
@@ -901,27 +864,19 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_02BC40", D_00024E98);
 
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001BD2C);
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C054);
-#endif
-
-#if FW_VERSION == 100
 s32 func_0001C054(void *arg0) {
     void *sp0;
     s32 temp_s0;
     void **temp_a1;
 
-    temp_a1 = M2C_FIELD(arg0, void ***, 0x54);
+    temp_a1 = M2C_FIELD(arg0, void ***, (0x54 + LAYOUT_103_M4));
     M2C_FIELD(*temp_a1, M2C_UNK (**)(void *, void **), 8)(&sp0, temp_a1);
     temp_s0 = func_0001A5EC((s32) arg0, &sp0);
     func_0000389C(&sp0);
     return temp_s0;
 }
-#endif
 
-#if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C0A4);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C154);
@@ -1048,51 +1003,23 @@ void func_0001E6B4(void *arg0) {
 s32 func_0001E6F4(void) {
     return 2;
 }
-#endif
 
-#if FW_VERSION < 150
 s32 func_0001E6FC(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x40) + M2C_FIELD(arg0, s32 *, 0x50);
+    return M2C_FIELD(arg0, s32 *, (0x40 + LAYOUT_150_M12)) + M2C_FIELD(arg0, s32 *, (0x50 + LAYOUT_150_M12));
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_0001E6FC(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x34) + M2C_FIELD(arg0, s32 *, 0x44);
-}
-#endif
-
-#if FW_VERSION < 150
 s32 func_0001E70C(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x50);
+    return M2C_FIELD(arg0, s32 *, (0x50 + LAYOUT_150_M12));
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_0001E70C(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x44);
-}
-#endif
-
-#if FW_VERSION < 201
 void func_0001E714(void) {
 
 }
-#endif
 
-#if FW_VERSION < 150
 void func_0001E71C(void **arg0) {
-    M2C_FIELD(*arg0, M2C_UNK (**)(), 0x18)();
+    M2C_FIELD(*arg0, M2C_UNK (**)(), (0x18 + LAYOUT_150_M4))();
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void func_0001E71C(void **arg0) {
-    M2C_FIELD(*arg0, M2C_UNK (**)(), 0x14)();
-}
-#endif
-
-#if FW_VERSION < 201
 void func_0001E740(void) {
     func_00007000();
 }
@@ -1257,24 +1184,20 @@ __asm__(".globl _ZTV14Class_00025008\n_ZTV14Class_00025008 = D_00025008 - 8\n");
 INCLUDE_RODATA("nonmatchings/photo_plugin_02BC40", D_00024168);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001D690);
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001D8DC);
-#endif
-
-#if FW_VERSION == 100
 void func_0001D8DC(void **arg0, s32 arg1, s32 arg2) {
     void **temp_v0;
 
-    temp_v0 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x54), void ***, 0x14);
+    temp_v0 = M2C_FIELD(M2C_FIELD(arg0, void **, (0x54 + LAYOUT_103_M4)), void ***, 0x14);
     if (temp_v0 != NULL) {
         M2C_FIELD(*temp_v0, M2C_UNK (**)(void **), 0xC)(temp_v0);
     } else {
         func_000181BC(arg0, arg1, arg2);
     }
 }
+#endif
 
+#if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001D924);
 #endif
 
@@ -1398,15 +1321,9 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001FC58);
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001FCBC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 s32 func_0001FCBC(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x54);
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_0001FCBC(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x4C);
+    return M2C_FIELD(arg0, s32 *, (0x54 + LAYOUT_150_M8));
 }
 #endif
 

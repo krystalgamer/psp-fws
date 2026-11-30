@@ -556,6 +556,8 @@
   "Class_00023EF8_3": "#ifdef __cplusplus\n/* vtable _ZTV16Class_00023EF8_3 is data (vptr = label - 8 + 8) */\nclass Class_00023EF8_3 {\npublic:\n    virtual ~Class_00023EF8_3();\n};\n#endif",
   "Class_00023EF8_4": "#ifdef __cplusplus\n/* vtable _ZTV16Class_00023EF8_4 is data (vptr = label - 8 + 8) */\nclass Class_00023EF8_4 {\npublic:\n    virtual ~Class_00023EF8_4();\n};\n#endif",
   "Class_00023FC0": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00023FC0 is data (vptr = label - 8 + 8) */\nclass Class_00023FC0 : public Class_00022C20 {\npublic:\n    Class_00023FC0();\n    virtual ~Class_00023FC0();\n};\n#endif",
+  "LAYOUT_310_M24": "/* class layouts: fields moved by -24 bytes from FW 310 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 310\n#define LAYOUT_310_M24 (-24)\n#else\n#define LAYOUT_310_M24 0\n#endif",
+  "LAYOUT_350_M4": "/* class layouts: fields moved by -4 bytes from FW 350 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 350\n#define LAYOUT_350_M4 (-4)\n#else\n#define LAYOUT_350_M4 0\n#endif",
   "Unk_D_00166C28": "struct Unk_D_00166C28 {\n    u8 pad0[0x4];\n    s32 unk4;\n};",
   "Unk_Unk_func_00001F08_0_330": "struct Unk_Unk_func_00001F08_0_330 {\n    u8 pad0[0x20];\n    s32 unk20;\n};",
   "Unk_Unk_func_00001F30_0_330": "struct Unk_Unk_func_00001F30_0_330 {\n    u8 pad0[0x44];\n    s8 unk44;\n};",

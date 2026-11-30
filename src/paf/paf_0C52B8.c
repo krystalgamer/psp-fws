@@ -587,17 +587,11 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C7470);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C74DC);
 
-#if FW_VERSION >= 200 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C754C);
-#endif
-
-#if FW_VERSION < 200
+#if FW_VERSION < 282
 void func_000C754C(struct Unk_vt_func_000C754C_arg0 **arg0) {
-    M2C_FIELD(*arg0, M2C_UNK (**)(), 0x14)();
+    M2C_FIELD(*arg0, M2C_UNK (**)(), (0x14 + LAYOUT_200_P4))();
 }
-#endif
-
-#if FW_VERSION == 282
+#else
 void func_000C754C(struct Unk_vt_func_000C754C_arg0 **arg0) {
     (*arg0)->unk18();
 }
@@ -957,20 +951,14 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C98D8);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C990C);
 
-#if FW_VERSION >= 200 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C99E0);
-#endif
-
-#if FW_VERSION < 200
+#if FW_VERSION < 282
 void func_000C99E0(struct Unk_func_000C99E0_0 *arg0) {
     void **temp_a0;
 
     temp_a0 = arg0->unk8C;
-    M2C_FIELD(*temp_a0, M2C_UNK (**)(void **, M2C_UNK, u8 *), 0x94)(temp_a0, 0x12, &arg0->pad0[0x60]);
+    M2C_FIELD(*temp_a0, M2C_UNK (**)(void **, M2C_UNK, u8 *), (0x94 + LAYOUT_200_P4))(temp_a0, 0x12, &arg0->pad0[0x60]);
 }
-#endif
-
-#if FW_VERSION == 282
+#else
 void func_000C99E0(struct Unk_func_000C99E0_0 *arg0) {
     struct Unk_vt_func_000C99E0_temp_a0 **temp_a0;
 

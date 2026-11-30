@@ -199,14 +199,12 @@ INCLUDE_ASM("nonmatchings/paf_11E928", func_0011E5A4);
 INCLUDE_ASM("nonmatchings/paf_11E928", func_000C5890);
 
 INCLUDE_ASM("nonmatchings/paf_11E928", func_000C5B34);
-
-s32 func_000C5BE4(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x40) * (3 - M2C_FIELD(arg0, s32 *, 0x20));
-}
 #endif
 
-#if FW_VERSION >= 270 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_11E928", func_000C5BE4);
+#if FW_VERSION < 282
+s32 func_000C5BE4(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, (0x40 + LAYOUT_270_M8)) * (3 - M2C_FIELD(arg0, s32 *, (0x20 + LAYOUT_270_M4)));
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -251,9 +249,9 @@ INCLUDE_ASM("nonmatchings/paf_11E928", func_000C5D54);
 INCLUDE_ASM("nonmatchings/paf_11E928", func_000C5DA8);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION < 250
 void func_000C5DFC(void *arg0) {
-    sceKernelDeleteSema(M2C_FIELD(arg0, s32 *, 0x20));
+    sceKernelDeleteSema(M2C_FIELD(arg0, s32 *, (0x18 + LAYOUT_150_P8)));
 }
 #endif
 
@@ -261,26 +259,14 @@ void func_000C5DFC(void *arg0) {
 INCLUDE_ASM("nonmatchings/paf_11E928", func_000C5DFC);
 #endif
 
-#if FW_VERSION == 100
-void func_000C5DFC(void *arg0) {
-    sceKernelDeleteSema(M2C_FIELD(arg0, s32 *, 0x18));
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION < 250
 void func_000C5E18(void *arg0) {
-    sceKernelDeleteSema(M2C_FIELD(arg0, s32 *, 0x20));
+    sceKernelDeleteSema(M2C_FIELD(arg0, s32 *, (0x18 + LAYOUT_150_P8)));
 }
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_11E928", func_000C5E18);
-#endif
-
-#if FW_VERSION == 100
-void func_000C5E18(void *arg0) {
-    sceKernelDeleteSema(M2C_FIELD(arg0, s32 *, 0x18));
-}
 #endif
 
 #if FW_VERSION < 282

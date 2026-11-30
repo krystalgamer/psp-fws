@@ -363,6 +363,27 @@ public:
 };
 #endif
 
+/* class layouts: fields moved by 16 bytes from FW 303 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 303
+#define LAYOUT_303_P16 (16)
+#else
+#define LAYOUT_303_P16 0
+#endif
+
+/* class layouts: fields moved by 4 bytes from FW 303 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 303
+#define LAYOUT_303_P4 (4)
+#else
+#define LAYOUT_303_P4 0
+#endif
+
+/* class layouts: fields moved by 8 bytes from FW 303 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 303
+#define LAYOUT_303_P8 (8)
+#else
+#define LAYOUT_303_P8 0
+#endif
+
 struct Unk_func_00018B54_0 {
     u8 pad0[0x20];
     s32 unk20;

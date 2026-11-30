@@ -3,11 +3,7 @@
 #include "common.h"
 #include "paf_decls.h"
 
-#if FW_VERSION >= 200 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_1696B0", func_001696B0);
-#endif
-
-#if FW_VERSION < 200
+#if FW_VERSION < 270
 s32 func_001696B0(struct Unk_func_001696B0_0 *arg0, s32 arg1) {
     s32 var_s0;
     s32 var_s1;
@@ -15,7 +11,7 @@ s32 func_001696B0(struct Unk_func_001696B0_0 *arg0, s32 arg1) {
     void *temp_a0;
     void *temp_s2;
 
-    temp_a0 = M2C_FIELD(arg0, void **, 0x18);
+    temp_a0 = M2C_FIELD(arg0, void **, (0x18 + LAYOUT_200_P8));
     var_v1 = 0x80615100;
     if (arg1 < (s32) M2C_FIELD(temp_a0, u8 *, 0x11)) {
         temp_s2 = temp_a0 + 0x12;
@@ -27,11 +23,15 @@ s32 func_001696B0(struct Unk_func_001696B0_0 *arg0, s32 arg1) {
                 var_s1 += func_0016B084((s32) (temp_s2 + var_s1));
             } while (var_s0 != 0);
         }
-        M2C_FIELD(arg0, void **, 0x1C) = (void *) (temp_s2 + var_s1);
+        M2C_FIELD(arg0, void **, (0x1C + LAYOUT_200_P8)) = (void *) (temp_s2 + var_s1);
         var_v1 = 0;
     }
     return var_v1;
 }
+#endif
+
+#if FW_VERSION >= 270 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/paf_1696B0", func_001696B0);
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282

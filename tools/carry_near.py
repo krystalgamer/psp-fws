@@ -134,12 +134,13 @@ def main():
     ap.add_argument("--min-score", type=float, default=0.97)
     ap.add_argument("--dry-run", action="store_true", help="only list the pairs")
     ap.add_argument("-v", "--verbose", action="store_true")
+    ap.add_argument("--cxx", action="store_true", help="also C++ / library-TU modules (named modules only; plain-name functions)")
     a = ap.parse_args()
     mods = a.modules or (sorted(p.name for p in (ROOT / "src").iterdir() if p.is_dir()) if a.all else [])
     if not mods:
         ap.error("give modules or --all")
     for m in mods:
-        if not plain_c(m):
+        if not plain_c(m) and not (a.cxx and a.modules):
             if a.modules:
                 print(f"{m}: skipped (C++ units or library TUs)")
             continue

@@ -80,27 +80,14 @@ void func_00028D38(void *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 152
+#if FW_VERSION < 152
 s32 func_00028D54(void *arg0) {
     s32 temp_s2;
     void *temp_s1;
 
-    temp_s1 = arg0 + 0x2CC;
+    temp_s1 = arg0 + (0x394 + LAYOUT_103_M200);
     func_000250D4((s32) temp_s1);
-    temp_s2 = M2C_FIELD(arg0, s32 *, 0x2A4);
-    func_000250F0((s32) temp_s1);
-    return temp_s2;
-}
-#endif
-
-#if FW_VERSION == 100
-s32 func_00028D54(void *arg0) {
-    s32 temp_s2;
-    void *temp_s1;
-
-    temp_s1 = arg0 + 0x394;
-    func_000250D4((s32) temp_s1);
-    temp_s2 = M2C_FIELD(arg0, s32 *, 0x36C);
+    temp_s2 = M2C_FIELD(arg0, s32 *, (0x36C + LAYOUT_103_M200));
     func_000250F0((s32) temp_s1);
     return temp_s2;
 }
@@ -665,25 +652,13 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00035A68);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00035D10);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 152
+#if FW_VERSION < 152
 void *func_0002A704(void *arg0) {
     void *var_v1;
 
     var_v1 = NULL;
-    if (M2C_FIELD(arg0, s32 *, 0x1A4) != 0) {
-        var_v1 = arg0 + 0xA4;
-    }
-    return var_v1;
-}
-#endif
-
-#if FW_VERSION == 100
-void *func_0002A704(void *arg0) {
-    void *var_v1;
-
-    var_v1 = NULL;
-    if (M2C_FIELD(arg0, s32 *, 0x190) != 0) {
-        var_v1 = arg0 + 0x90;
+    if (M2C_FIELD(arg0, s32 *, (0x190 + LAYOUT_103_P20)) != 0) {
+        var_v1 = arg0 + (0x90 + LAYOUT_103_P20);
     }
     return var_v1;
 }
@@ -765,17 +740,15 @@ s32 func_00035F08(struct Unk_func_00035F08_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00035F10);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00035F10(s32 arg0) {
-    return M2C_FIELD(arg0, s32 *, 8);
+    return M2C_FIELD(arg0, s32 *, (8 + LAYOUT_103_P88));
 }
 #endif
 
 #if FW_VERSION == 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00035F10);
+
 s32 func_00035F18(struct Unk_func_00035F18_0 *arg0) {
     return arg0->unk7C;
 }

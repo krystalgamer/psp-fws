@@ -511,9 +511,7 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", _ZN13PSJSValueImpl11NewFromPoolERK11PSJSC
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_02E9DC", _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti);
-#endif
-
-#if FW_VERSION < 200
+#else
 s32 _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti(s32 *arg0, s32 arg1) {
     s32 temp_v0;
     s32 temp_v0_2;
@@ -522,27 +520,7 @@ s32 _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti(s32 *arg0, s32 arg1) {
     var_v1 = 0;
     temp_v0 = *arg0;
     if (temp_v0 != 0) {
-        temp_v0_2 = func_000331AC(temp_v0 + 8);
-        var_v1 = temp_v0_2;
-        if (temp_v0_2 != 0) {
-            M2C_FIELD(var_v1, s32 *, 4) = 3;
-            M2C_FIELD(var_v1, s32 *, 8) = arg1;
-        }
-    }
-    return var_v1;
-}
-#endif
-
-#if FW_VERSION == 282
-s32 _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti(s32 *arg0, s32 arg1) {
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 var_v1;
-
-    var_v1 = 0;
-    temp_v0 = *arg0;
-    if (temp_v0 != 0) {
-        temp_v0_2 = func_000331AC(temp_v0 + 0x10);
+        temp_v0_2 = func_000331AC(temp_v0 + (8 + LAYOUT_282_P8));
         var_v1 = temp_v0_2;
         if (temp_v0_2 != 0) {
             M2C_FIELD(var_v1, s32 *, 4) = 3;

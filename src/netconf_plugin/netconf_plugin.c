@@ -4928,7 +4928,24 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00004410);
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_00004540);
+void func_00004540(s32 arg0) {
+    void **temp_s0;
+    void **temp_s1;
+
+    temp_s1 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) (&D_0001D20C), 0));
+    temp_s0 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) (&D_0001D228), 0));
+    func_00003060();
+    if (temp_s1 != NULL) {
+        M2C_FIELD(temp_s1, s8 *, 0x1FE) = 0;
+        M2C_FIELD(temp_s1, s8 *, 0x1FF) = 0;
+        ((paf::PhWidget *) (temp_s1))->paf::PhWidget::UpdateCameras();
+    }
+    if (temp_s0 != NULL) {
+        M2C_FIELD(temp_s0, s8 *, 0x1FE) = 0;
+        M2C_FIELD(temp_s0, s8 *, 0x1FF) = 0;
+        ((paf::PhWidget *) (temp_s0))->paf::PhWidget::UpdateCameras();
+    }
+}
 #endif
 
 #if FW_VERSION == 100
@@ -7156,28 +7173,15 @@ void func_0000D78C(s32 arg0) {
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000D78C);
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 260
+#if FW_VERSION >= 150 && FW_VERSION < 260
 void func_0000D78C(s32 arg0) {
     s32 sp10;
     void **temp_v0;
 
     _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(&sp10, func_0000D230((s32) &D_0001DE84, -1), 0, 0, 0, 0, 0, 0, 0, 0, 0);
     temp_v0 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) (&D_0001DE94), 0));
-    M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0x70)(temp_v0, 0xF, 0x20);
-    M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, s32 *, M2C_UNK), 0xB4)(temp_v0, &sp10, 0);
-    func_000032EC((s32) &sp10);
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void func_0000D78C(s32 arg0) {
-    s32 sp10;
-    void **temp_v0;
-
-    _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(&sp10, func_0000D230((s32) &D_0001DE84, -1), 0, 0, 0, 0, 0, 0, 0, 0, 0);
-    temp_v0 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) (&D_0001DE94), 0));
-    M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0x6C)(temp_v0, 0xF, 0x20);
-    M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, s32 *, M2C_UNK), 0xB0)(temp_v0, &sp10, 0);
+    M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), (0x6C + LAYOUT_201_P4))(temp_v0, 0xF, 0x20);
+    M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, s32 *, M2C_UNK), (0xB0 + LAYOUT_201_P4))(temp_v0, &sp10, 0);
     func_000032EC((s32) &sp10);
 }
 #endif

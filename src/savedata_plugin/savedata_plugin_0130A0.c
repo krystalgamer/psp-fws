@@ -198,11 +198,11 @@ void func_000111A4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5,
 #endif
 
 #if FW_VERSION < 282
-void func_000111EC(void) {
+void func_000111EC(s32 arg0) {
     vsh::OptionMenu::Show();
 }
 
-void func_00011208(void) {
+void func_00011208(s32 arg0) {
     vsh::OptionMenu::Hide();
 }
 
@@ -468,15 +468,9 @@ s32 func_00013C5C(void *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 282
 void func_00012C88(void *arg0, s8 arg1) {
-    M2C_FIELD(arg0, s8 *, 0x4D) = arg1;
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00012C88(void *arg0, s8 arg1) {
-    M2C_FIELD(arg0, s8 *, 0x51) = arg1;
+    M2C_FIELD(arg0, s8 *, (0x51 + LAYOUT_201_M4)) = arg1;
 }
 #endif
 
@@ -488,19 +482,11 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00012958);
 INCLUDE_RODATA("nonmatchings/savedata_plugin_0130A0", D_00021340);
 #endif
 
-#if FW_VERSION == 271
-s32 func_00012A58(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x18);
-}
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 271
-s32 func_00012A58(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x1C);
-}
-#endif
-
 #if FW_VERSION >= 201 && FW_VERSION < 282
+s32 func_00012A58(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, (0x1C + LAYOUT_271_M4));
+}
+
 M2C_UNK *func_00012A60(void) {
     return &D_000212D8;
 }
@@ -1415,7 +1401,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_000169C4);
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00016C28);
 #endif
 
-#if FW_VERSION == 271
+#if FW_VERSION >= 201 && FW_VERSION < 282
 void func_000157E8(void *arg0) {
     s32 temp_v1;
 
@@ -1426,23 +1412,7 @@ void func_000157E8(void *arg0) {
             func_00013D04(temp_v1);
             M2C_FIELD(arg0, s32 *, 0) = 0;
         }
-        sce_paf_private_memset((s32) arg0, 0, 0x10C);
-    }
-}
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 271
-void func_000157E8(void *arg0) {
-    s32 temp_v1;
-
-    if (arg0 != NULL) {
-        func_0001C2A0(M2C_FIELD(arg0, s32 *, 8));
-        temp_v1 = M2C_FIELD(arg0, s32 *, 0);
-        if (temp_v1 != 0) {
-            func_00013D04(temp_v1);
-            M2C_FIELD(arg0, s32 *, 0) = 0;
-        }
-        sce_paf_private_memset((s32) arg0, 0, 0x108);
+        sce_paf_private_memset((s32) arg0, 0, (0x108 + LAYOUT_271_P4));
     }
 }
 #endif
