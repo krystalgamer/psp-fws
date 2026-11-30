@@ -21,12 +21,38 @@ INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000C6D28);
 #endif
 
 #if FW_VERSION < 270
-INCLUDE_ASM("nonmatchings/paf_000C6CDC", sceCccStrlenUTF16);
+s32 sceCccStrlenUTF16(const u16 *str) {
+    s32 len;
 
-INCLUDE_ASM("nonmatchings/paf_000C6CDC", sceCccStrlenUTF8);
+    for (len = 0; sceCccDecodeUTF16(&str) != 0; len++) {
+    }
+    return len;
+}
 
+s32 sceCccStrlenUTF8(const u8 *str) {
+    s32 len;
+
+    for (len = 0; sceCccDecodeUTF8(&str) != 0; len++) {
+    }
+    return len;
+}
+#endif
+
+#if FW_VERSION < 200
+s32 sceCccStrlenSJIS(const u8 *str) {
+    s32 len;
+
+    for (len = 0; func_000C7064(&str) != 0; len++) {
+    }
+    return len;
+}
+#endif
+
+#if FW_VERSION >= 200 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", sceCccStrlenSJIS);
+#endif
 
+#if FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", sceCccDecodeUTF16);
 
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", sceCccEncodeUTF16);

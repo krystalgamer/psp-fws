@@ -5786,6 +5786,7 @@ s32 func_000AC168(s32 arg0);
 u32 func_000AC178(s32 arg0);
 s32 func_000AC184(u32 arg0);
 void func_000AC228(s32 arg0);
+s32 func_000AC5B0(const u8 **str);
 M2C_UNK func_000ACDC4(M2C_UNK);
 void func_000ACED4(void);
 void func_000ACEF0(void);
@@ -6101,9 +6102,14 @@ void png_set_user_transform_info(struct Unk_png_set_user_transform_info_0 *arg0,
 void png_start_read_image(struct Unk_scePaf_DB1549DF_0 *arg0);
 void rand(void);
 s32 reset_static_value(void);
+s32 sceCccDecodeUTF16(const u16 **str);
+s32 sceCccDecodeUTF8(const u8 **str);
 u32 sceCccIsValidUCS4(s32 arg0);
 M2C_UNK sceCccSetCTable(...);
 M2C_UNK sceCccSetTable(...);
+s32 sceCccStrlenSJIS(const u8 *str);
+s32 sceCccStrlenUTF16(const u16 *str);
+s32 sceCccStrlenUTF8(const u8 *str);
 s32 sceCtrlReadBufferPositive(void *, s32);
 s32 sceCtrlSetSamplingMode(u32);
 #if FW_VERSION == 100
