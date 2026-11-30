@@ -18,19 +18,31 @@ typedef struct {
 
 typedef struct {
     s32 inited;
-    u32 unk4[3];
+    s32 unk4;
+    u32 unk8[2];
     s32 unk10;
     s32 powerLocked;
     s32 unk18;
-    u32 unk1C[2];
+    s32 unk1C;
+    s32 unk20;
     s32 unk24;
-    u32 unk28[3];
+    s32 unk28;
+    s32 unk2C;
+    SceUID fplId;
     s32 unk34;
     s32 unk38;
+    void *buf1;
+    void *buf2;
+    SceUID evfId;
+    SceUID alarmId;
 } SceSircs; /* partial */
 
 typedef struct {
-    u32 unk0[12];
+    u32 unk0;
+    u32 unk4;
+    u32 unk8[4];
+    u32 unk18;
+    u32 unk1C[5];
     u32 unk30;
 } SceSircsUartHw;
 #define SIRCS_UART ((volatile SceSircsUartHw *)0xBE540000)
@@ -71,6 +83,7 @@ s32 func_000014F8(void);
 void func_00001524(void);
 void func_00001540(void);
 s32 func_00001718(void);
+void func_00001830(void);
 s32 func_000018E4(struct Unk_func_000018E4_0 *arg0);
 void func_00001980(void);
 void func_000019C0(void);

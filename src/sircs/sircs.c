@@ -324,7 +324,34 @@ INCLUDE_ASM("nonmatchings/sircs", func_00001068);
 INCLUDE_ASM("nonmatchings/sircs", func_00001748);
 #endif
 
+#if FW_VERSION < 271
+void func_00001830(void) {
+    sceKernelDisableIntr(0x25);
+    sceKernelReleaseIntrHandler(0x25);
+    if (D_00002720.alarmId > 0) {
+        sceKernelCancelAlarm(D_00002720.alarmId);
+        D_00002720.alarmId = 0;
+    }
+    if (D_00002720.evfId > 0) {
+        sceKernelDeleteEventFlag(D_00002720.evfId);
+        D_00002720.evfId = 0;
+    }
+    if (D_00002720.buf1 != NULL) {
+        sceKernelFreeFpl(D_00002720.fplId, D_00002720.buf1);
+        D_00002720.buf1 = NULL;
+    }
+    if (D_00002720.buf2 != NULL) {
+        sceKernelFreeFpl(D_00002720.fplId, D_00002720.buf2);
+        D_00002720.buf2 = NULL;
+    }
+    if (D_00002720.fplId > 0) {
+        sceKernelDeleteFpl(D_00002720.fplId);
+        D_00002720.fplId = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/sircs", func_00001830);
+#endif
 
 #if FW_VERSION == 271
 s32 func_000011F8(void *arg0) {
@@ -512,11 +539,38 @@ s32 func_00001BA8(s32 unused, s32 a, s32 b) {
     return func_00001EEC(a, b);
 }
 
-INCLUDE_ASM("nonmatchings/sircs", func_00001BC8);
+s32 func_00001BC8(s32 ev) {
+    if (ev == 0x400C) {
+        if (D_00002720.inited != 0)
+            func_00001718();
+    } else if (ev == 0x1000C) {
+        if (D_00002720.inited != 0)
+            func_00001624();
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/sircs", func_00001C34);
 
+#if FW_VERSION < 271
+s32 func_00001D5C(void) {
+    func_0000193C();
+    if (D_00002720.inited == 0) {
+        func_00001980();
+        return 0x802A0003;
+    }
+    if (--D_00002720.inited <= 0) {
+        func_00001718();
+        func_00001830();
+        D_00002720.inited = 0;
+        D_00002720.unk4 = 0;
+    }
+    func_00001980();
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/sircs", func_00001D5C);
+#endif
 
 INCLUDE_ASM("nonmatchings/sircs", func_00001DDC);
 
