@@ -2,7 +2,7 @@
 """Decompile asm functions by reusing existing C for identical code anywhere in the project.
 
     tools/xmod_match.py [MOD ...] [--vers 100,102,103,150,151,152] [--src-mods MOD,...]
-                        [--min-words 6] [-j 4] [--dry-run] [--no-apply] [--retry] [--only REGEX]
+                        [--min-words 6] [-j 4] [--dry-run] [--no-apply] [--retry] [--only REGEX] [--loose]
 
 Every function of every module/version (C or asm; ranges from the split asm and the build's
 symbol table, code from the baserom) is indexed by its words with relocatable fields masked
@@ -54,7 +54,12 @@ def modules():
     return sorted(p.name for p in (ROOT / "src").iterdir() if p.is_dir() and any(p.glob("*.c")))
 
 
+LOOSE = False
+
+
 def mkey(m, r, e):
+    if LOOSE:
+        return hashlib.sha1(repr(MF.opkeys(m, r, e)).encode()).hexdigest()
     h = hashlib.sha1()
     for a in range(r, e, 4):
         w = struct.unpack_from("<I", m.base, a)[0]
@@ -297,8 +302,11 @@ def main():
     ap.add_argument("--dry-run", action="store_true", help="only list the candidate pairs")
     ap.add_argument("--no-apply", action="store_true", help="verify, do not insert")
     ap.add_argument("--retry", action="store_true", help="ignore tmp/xmod_fail.json")
+    ap.add_argument("--loose", action="store_true", help="index by opcodes only (registers and fields may differ)")
     ap.add_argument("--only", help="regex on MOD:VER:NAME of the targets (ignores tmp/xmod_fail.json for them)")
     a = ap.parse_args()
+    global LOOSE
+    LOOSE = a.loose
     allm = modules()
     tgt = a.modules or allm
     src = a.src_mods or allm
