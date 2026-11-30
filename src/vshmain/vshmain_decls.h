@@ -909,6 +909,7 @@ M2C_UNK Heap_Free(s32, M2C_UNK, s32);
 #endif
 s32 Job_isCanceled(M2C_UNK);
 M2C_UNK PhiPostSystemEvent(M2C_UNK, s32, s32);
+void _ZN11PageManager4ExitEv(void *arg0);
 void _ZN11PageManager5ClearEv(struct Unk_vsh_7ADF6A69_0 *arg0);
 void _ZN14Class_0002B928D0Ev(M2C_UNK **arg0);
 void _ZN14Class_0002B928D1Ev(M2C_UNK **arg0);
@@ -1126,6 +1127,7 @@ s32 func_0000D7C4(void *arg0);
 s32 func_0000D804(void *arg0);
 #endif
 void func_0000D844(void *arg0);
+void func_0000DC08(void *arg0);
 void func_0000DD70(void);
 void func_0000DD94(void *arg0);
 void func_0000E06C(struct Unk_func_0000E06C_0 *arg0);

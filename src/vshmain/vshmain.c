@@ -8859,7 +8859,15 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0000D93C);
 
 INCLUDE_ASM("nonmatchings/vshmain", func_0000DB34);
 
-INCLUDE_ASM("nonmatchings/vshmain", func_0000DC08);
+void func_0000DC08(void *arg0) {
+    M2C_FIELD(arg0, s8 *, 0x11E) = 0;
+    M2C_FIELD(arg0, s8 *, 0x74) = 0;
+    M2C_FIELD(arg0, s32 *, 0x78) = 0;
+    M2C_FIELD(arg0, s32 *, 0x7C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x80) = 0;
+    M2C_FIELD(arg0, s32 *, 0x84) = 0;
+    M2C_FIELD(arg0, s32 *, 0x88) = 0;
+}
 
 INCLUDE_ASM("nonmatchings/vshmain", func_0000DC28);
 #endif
@@ -12275,7 +12283,15 @@ INCLUDE_ASM("nonmatchings/vshmain", vsh_4126457C);
 #endif
 
 #if FW_VERSION < 350
-INCLUDE_ASM("nonmatchings/vshmain", _ZN11PageManager4ExitEv);
+void _ZN11PageManager4ExitEv(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+}
 #endif
 
 #if FW_VERSION < 201
