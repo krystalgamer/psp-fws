@@ -546,7 +546,25 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_memcmp);
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_memcpy);
 
-INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_memmove);
+void *sce_paf_private_memmove(void *dst, const void *src, s32 n) {
+    u8 *d = dst;
+    const u8 *s = src;
+
+    if (dst == NULL) {
+        return NULL;
+    }
+    if (d >= s) {
+        while (--n >= 0) {
+            d[n] = s[n];
+        }
+    } else {
+        while (n > 0) {
+            *d++ = *s++;
+            n--;
+        }
+    }
+    return dst;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_memset);
 
@@ -555,14 +573,14 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_bcopy);
 #endif
 
 #if FW_VERSION < 250
-void func_000F006C(s32 arg0, s32 arg1) {
-    sce_paf_private_memmove(arg1, arg0);
+void func_000F006C(const void *src, void *dst, s32 n) {
+    sce_paf_private_memmove(dst, src, n);
 }
 #endif
 
 #if FW_VERSION == 282
-void sce_paf_private_bcopy(s32 arg0, M2C_UNK arg1) {
-    sce_paf_private_memmove(arg1, arg0);
+void sce_paf_private_bcopy(const void *src, void *dst, s32 n) {
+    sce_paf_private_memmove(dst, src, n);
 }
 #endif
 
