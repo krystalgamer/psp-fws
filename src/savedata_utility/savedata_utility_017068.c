@@ -1322,7 +1322,19 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00014468);
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0001A338);
 #endif
 
-#if FW_VERSION < 350
+#if FW_VERSION < 250
+void func_0001A59C(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s8 *, 0xC) = 0;
+    M2C_FIELD(arg0, s8 *, 0xEC) = 0;
+    M2C_FIELD(arg0, s16 *, 0xFA) = 0;
+    M2C_FIELD(arg0, s32 *, 0x100) = 0xFFF;
+}
+#endif
+
+#if FW_VERSION >= 250 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0001A59C);
 #endif
 
@@ -1953,7 +1965,15 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_017068", D_00026DA0);
 #if FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00015A90);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00015B24);
+void func_00015B24(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+}
 
 void func_00015B44(void *arg0) {
     ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageCloseAll();
