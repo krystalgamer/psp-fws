@@ -276,7 +276,7 @@
   "func_00014AF8": "s32 func_00014AF8(s32);",
   "func_00014E4C": "void func_00014E4C(s32 arg0);",
   "func_00015468": "s32 func_00015468(s32, s32, s32);",
-  "func_000155DC": "s32 func_000155DC(const char *path, u32 attr); /* mkdir */",
+  "func_000155DC": "s32 func_000155DC(const char *path, u32 attr);",
   "func_00015908": "s32 func_00015908(const char *path, u32 attr);",
   "func_00015AE8": "s32 func_00015AE8(s32, s32, s32);",
   "func_00016270": "#if FW_VERSION == 201\nvoid func_00016270(s32 arg0, s32 arg1, s32 arg2);\n#endif",

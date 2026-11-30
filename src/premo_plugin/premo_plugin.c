@@ -69,11 +69,7 @@ s32 func_000001C4(void) {
 }
 #endif
 
-#if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin", func_000001E4);
-#endif
-
-#if FW_VERSION == 352
+#if FW_VERSION >= 350
 void func_000001E4(void) {
     func_00001608(0x10, 0);
     func_0000170C();
@@ -82,11 +78,11 @@ void func_000001E4(void) {
     func_000002D4(2);
     func_00001650(0x10, 0);
 }
+#else
+INCLUDE_ASM("nonmatchings/premo_plugin", func_00000238);
 #endif
 
-#if FW_VERSION < 350
-INCLUDE_ASM("nonmatchings/premo_plugin", func_00000238);
-#else
+#if FW_VERSION >= 350
 INCLUDE_RODATA("nonmatchings/premo_plugin", D_00028230);
 
 INCLUDE_RODATA("nonmatchings/premo_plugin", D_00028234);
@@ -388,7 +384,16 @@ void func_00000474(void) {
 #endif
 
 #if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin", func_00000474);
+void func_00000474(void) {
+    sceVshBridge_002381F2(1, 2);
+    sceVshBridge_60C6E226(1, 2);
+    func_00001988();
+    func_00004AA4();
+    func_00009A60();
+    func_00001958();
+    func_00009364();
+    D_0002C9B0 = 0;
+}
 #endif
 
 #if FW_VERSION < 330
@@ -474,11 +479,14 @@ INCLUDE_ASM("nonmatchings/premo_plugin", func_00000B34);
 
 INCLUDE_ASM("nonmatchings/premo_plugin", func_00000B84);
 
-INCLUDE_ASM("nonmatchings/premo_plugin", func_00000C38);
+void func_00000C38(void) {
+}
 
-INCLUDE_ASM("nonmatchings/premo_plugin", func_00000C40);
+void func_00000C40(void) {
+}
 
-INCLUDE_ASM("nonmatchings/premo_plugin", func_00000C48);
+void func_00000C48(void) {
+}
 
 INCLUDE_ASM("nonmatchings/premo_plugin", func_00000C50);
 
@@ -518,11 +526,14 @@ INCLUDE_ASM("nonmatchings/premo_plugin", func_00000B34);
 
 INCLUDE_ASM("nonmatchings/premo_plugin", func_00000B84);
 
-INCLUDE_ASM("nonmatchings/premo_plugin", func_00000C38);
+void func_00000C38(void) {
+}
 
-INCLUDE_ASM("nonmatchings/premo_plugin", func_00000C40);
+void func_00000C40(void) {
+}
 
-INCLUDE_ASM("nonmatchings/premo_plugin", func_00000C48);
+void func_00000C48(void) {
+}
 
 INCLUDE_ASM("nonmatchings/premo_plugin", func_00000C50);
 
@@ -564,7 +575,14 @@ INCLUDE_ASM("nonmatchings/premo_plugin", func_000013C0);
 
 INCLUDE_ASM("nonmatchings/premo_plugin", func_000013F0);
 
-INCLUDE_ASM("nonmatchings/premo_plugin", func_00001430);
+void func_00001430(struct Unk_func_00001430_0 *arg0, M2C_UNK arg1) {
+    s32 temp_s0;
+
+    temp_s0 = (u8 *)arg0 + 0xE;
+    sce_paf_private_memset(temp_s0, 0, 0x80);
+    sce_paf_private_strcpy(temp_s0, arg1);
+    arg0->unkA5 = 1;
+}
 
 INCLUDE_ASM("nonmatchings/premo_plugin", func_0000148C);
 
@@ -1170,11 +1188,21 @@ INCLUDE_ASM("nonmatchings/premo_plugin", func_00001D88);
 #endif
 
 #if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin", func_00002C48);
+void func_00002C48(void) {
+    if (sceVshBridge_CE32A06A() != 1) {
 
-INCLUDE_ASM("nonmatchings/premo_plugin", func_00002C90);
+    } else {
+        scePaf_6CFE0C10(scePaf_F77E3DC0(), 0xF, 0);
+    }
+}
 
-INCLUDE_ASM("nonmatchings/premo_plugin", func_00002CAC);
+void func_00002C90(s32 arg0) {
+    func_000022B8(arg0 - 0x240);
+}
+
+void func_00002CAC(s32 arg0) {
+    func_00002330(arg0 - 0x240);
+}
 #endif
 
 #if FW_VERSION < 330
@@ -1212,9 +1240,23 @@ INCLUDE_ASM("nonmatchings/premo_plugin", func_00002D9C);
 
 INCLUDE_ASM("nonmatchings/premo_plugin", func_000034F8);
 
-INCLUDE_ASM("nonmatchings/premo_plugin", func_000037E4);
+void func_000037E4(struct Unk_func_000037E4_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    sceKernelWaitSema(arg0->unk260, 1, 0);
+    if (arg0->unk264 == 0) {
+        arg0->unk268 = arg2;
+        arg0->unk264 = arg1;
+        if (arg1 == 2) {
+            arg0->unk270 = arg3;
+        }
+        arg0->unk26C = arg4;
+    }
+    sceKernelSignalSema(arg0->unk260, 1);
+    func_0000903C((u8 *)arg0 + 0x240, 8);
+}
 
-INCLUDE_ASM("nonmatchings/premo_plugin", func_00003880);
+void func_00003880(s32 arg0) {
+    func_00002D9C(arg0 - 0x240);
+}
 #endif
 
 #if FW_VERSION < 330
@@ -1310,9 +1352,18 @@ INCLUDE_ASM("nonmatchings/premo_plugin", func_00002B08);
 #endif
 
 #if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin", func_00003A9C);
+u16 func_00003A9C(struct Unk_func_00003A9C_0 *arg0, u16 arg1) {
+    u16 temp_v0;
 
-INCLUDE_ASM("nonmatchings/premo_plugin", func_00003AA8);
+    temp_v0 = arg0->unk2BC;
+    arg0->unk2BC = arg1;
+    return temp_v0;
+}
+
+s32 func_00003AA8(struct Unk_func_00003AA8_0 *arg0) {
+    arg0->unk2BC = 0x244D;
+    return 0x244D;
+}
 #endif
 
 #if FW_VERSION >= 330 && FW_VERSION < 352
@@ -1388,9 +1439,67 @@ INCLUDE_ASM("nonmatchings/premo_plugin", func_00004874);
 
 INCLUDE_ASM("nonmatchings/premo_plugin", func_000048B0);
 
-INCLUDE_ASM("nonmatchings/premo_plugin", func_000048EC);
+void func_000048EC(struct Unk_func_000048EC_0 *arg0) {
+    s32 temp_s0;
+    s32 temp_s0_2;
+    s32 temp_v0;
+    s32 temp_v0_2;
 
-INCLUDE_ASM("nonmatchings/premo_plugin", func_0000499C);
+    temp_v0 = arg0->unk24;
+    if (temp_v0 != 0) {
+        operator delete[]((void *) (temp_v0));
+        arg0->unk24 = 0;
+    }
+    temp_v0_2 = arg0->unk2C;
+    if (temp_v0_2 != 0) {
+        operator delete[]((void *) (temp_v0_2));
+        arg0->unk2C = 0;
+    }
+    temp_s0 = arg0->unk108;
+    if (temp_s0 != 0) {
+        ((paf::Module *) (temp_s0))->paf::Module::~Module();
+        operator delete((void *) (temp_s0));
+        arg0->unk108 = 0;
+    }
+    temp_s0_2 = arg0->unk104;
+    if (temp_s0_2 != 0) {
+        ((paf::Module *) (temp_s0_2))->paf::Module::~Module();
+        operator delete((void *) (temp_s0_2));
+        arg0->unk104 = 0;
+    }
+    func_00004CF8(arg0);
+}
+
+void func_0000499C(struct Unk_func_0000499C_0 *arg0) {
+    s32 temp_s0;
+    s32 temp_s0_2;
+    s32 temp_v0;
+    s32 temp_v0_2;
+
+    temp_v0 = arg0->unk24;
+    if (temp_v0 != 0) {
+        operator delete[]((void *) (temp_v0));
+        arg0->unk24 = 0;
+    }
+    temp_v0_2 = arg0->unk2C;
+    if (temp_v0_2 != 0) {
+        operator delete[]((void *) (temp_v0_2));
+        arg0->unk2C = 0;
+    }
+    temp_s0 = arg0->unk108;
+    if (temp_s0 != 0) {
+        ((paf::Module *) (temp_s0))->paf::Module::~Module();
+        operator delete((void *) (temp_s0));
+        arg0->unk108 = 0;
+    }
+    temp_s0_2 = arg0->unk104;
+    if (temp_s0_2 != 0) {
+        ((paf::Module *) (temp_s0_2))->paf::Module::~Module();
+        operator delete((void *) (temp_s0_2));
+        arg0->unk104 = 0;
+    }
+    func_00004CF8(arg0);
+}
 
 INCLUDE_ASM("nonmatchings/premo_plugin", func_00004A4C);
 
@@ -1400,11 +1509,35 @@ INCLUDE_ASM("nonmatchings/premo_plugin", func_00004B34);
 
 INCLUDE_ASM("nonmatchings/premo_plugin", func_00004B74);
 
-INCLUDE_ASM("nonmatchings/premo_plugin", func_00004BB4);
+void func_00004BB4(struct Unk_func_00004BB4_0 *arg0, M2C_UNK arg1) {
+    s32 temp_s0;
 
-INCLUDE_ASM("nonmatchings/premo_plugin", func_00004C20);
+    temp_s0 = (u8 *)arg0 + 0x80;
+    if (sce_paf_private_memcmp(arg1, temp_s0, 0x10) != 0) {
+        sce_paf_private_memcpy(temp_s0, arg1, 0x10);
+        arg0->unkF0 = 1;
+    }
+}
 
-INCLUDE_ASM("nonmatchings/premo_plugin", func_00004C8C);
+void func_00004C20(struct Unk_func_00004C20_0 *arg0, M2C_UNK arg1) {
+    s32 temp_s0;
+
+    temp_s0 = (u8 *)arg0 + 0x90;
+    if (scePaf_B1975FE1(arg1, temp_s0, 0x41) != 0) {
+        sce_paf_private_strncpy(temp_s0, arg1, 0x40);
+        arg0->unkF1 = 1;
+    }
+}
+
+void func_00004C8C(struct Unk_func_00004C8C_0 *arg0, s32 arg1) {
+    s32 temp_s0;
+
+    temp_s0 = (u8 *)arg0 + 0xD1;
+    if (scePaf_B1975FE1(arg1, temp_s0, 0x1F) != 0) {
+        sce_paf_private_strncpy(temp_s0, arg1, 0x1E);
+        arg0->unkF2 = 1;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/premo_plugin", func_00004CF8);
 #endif
@@ -1426,7 +1559,19 @@ INCLUDE_ASM("nonmatchings/premo_plugin", func_00004F20);
 
 INCLUDE_ASM("nonmatchings/premo_plugin", func_00004FDC);
 
-INCLUDE_ASM("nonmatchings/premo_plugin", func_0000507C);
+void func_0000507C(s32 arg0, s32 arg1, struct Unk_func_0000507C_2 *arg2) {
+    switch (arg0) {                                 /* irregular */
+    case 4:
+        arg2->unk0 = (s32) (arg2->unk0 | 1);
+        return;
+    case 0:
+        if (arg1 < 0) {
+            *arg2->unk4 = arg1;
+        }
+        arg2->unk0 = (s32) (arg2->unk0 | 2);
+        return;
+    }
+}
 #endif
 
 #if FW_VERSION >= 330 && FW_VERSION < 350
@@ -1520,7 +1665,11 @@ INCLUDE_ASM("nonmatchings/premo_plugin", func_00005574);
 
 INCLUDE_ASM("nonmatchings/premo_plugin", func_000056B8);
 
-INCLUDE_ASM("nonmatchings/premo_plugin", func_000056E0);
+void func_000056E0(void) {
+    func_00001650(0x100000, 0);
+    func_000093BC();
+    func_0000948C();
+}
 
 INCLUDE_ASM("nonmatchings/premo_plugin", func_00005710);
 
@@ -1534,9 +1683,16 @@ INCLUDE_ASM("nonmatchings/premo_plugin", func_00005A28);
 
 INCLUDE_ASM("nonmatchings/premo_plugin", func_00005A80);
 
-INCLUDE_ASM("nonmatchings/premo_plugin", func_00005C30);
+void func_00005C30(void) {
+}
 
-INCLUDE_ASM("nonmatchings/premo_plugin", func_00005C38);
+void func_00005C38(void) {
+    s32 temp_s0;
+
+    temp_s0 = func_00002478() + 4;
+    func_00004A1C(temp_s0, 0, 8);
+    func_00004A1C(temp_s0, 1, 6);
+}
 
 INCLUDE_ASM("nonmatchings/premo_plugin", func_00005C7C);
 
@@ -1544,9 +1700,16 @@ INCLUDE_ASM("nonmatchings/premo_plugin", func_00005D5C);
 
 INCLUDE_ASM("nonmatchings/premo_plugin", func_00005DCC);
 
-INCLUDE_ASM("nonmatchings/premo_plugin", func_00005E70);
+void func_00005E70(void) {
+    s32 temp_s0;
 
-INCLUDE_ASM("nonmatchings/premo_plugin", func_00005EB4);
+    temp_s0 = func_00002478() + 4;
+    func_00004A1C(temp_s0, 0, 3);
+    func_00004A1C(temp_s0, 1, 6);
+}
+
+void func_00005EB4(void) {
+}
 
 INCLUDE_ASM("nonmatchings/premo_plugin", func_00005EBC);
 
@@ -1554,13 +1717,21 @@ INCLUDE_ASM("nonmatchings/premo_plugin", func_00005F44);
 
 INCLUDE_ASM("nonmatchings/premo_plugin", func_00006004);
 
-INCLUDE_ASM("nonmatchings/premo_plugin", func_0000608C);
+void func_0000608C(void) {
+    s32 temp_s0;
 
-INCLUDE_ASM("nonmatchings/premo_plugin", func_000060D0);
+    temp_s0 = func_00002478() + 4;
+    func_00004A1C(temp_s0, 0, 3);
+    func_00004A1C(temp_s0, 1, 6);
+}
+
+void func_000060D0(void) {
+}
 
 INCLUDE_ASM("nonmatchings/premo_plugin", func_000060D8);
 
-INCLUDE_ASM("nonmatchings/premo_plugin", func_00006154);
+void func_00006154(void) {
+}
 
 INCLUDE_ASM("nonmatchings/premo_plugin", func_0000615C);
 
@@ -1568,15 +1739,46 @@ INCLUDE_ASM("nonmatchings/premo_plugin", func_000061C8);
 
 INCLUDE_ASM("nonmatchings/premo_plugin", func_00006290);
 
-INCLUDE_ASM("nonmatchings/premo_plugin", func_00006604);
+void func_00006604(void) {
+}
 
 INCLUDE_ASM("nonmatchings/premo_plugin", func_0000660C);
 
-INCLUDE_ASM("nonmatchings/premo_plugin", func_000067E0);
+void func_000067E0(s32 arg0) {
+    s32 temp_v0;
+
+    if (D_0002CAE6 != 0) {
+        scePaf_6A82A8C6(arg0, 7);
+    } else {
+        temp_v0 = func_00004A4C();
+        if (temp_v0 != 0) {
+            if (M2C_FIELD(temp_v0, s32 *, 0xF8) & 0x8000) {
+                if (D_0002CAE5 != 0) {
+
+                } else {
+                    sceVshCommonGui_891DD627(1);
+                }
+                D_0002CAE5 = 1;
+            } else if (D_0002CAE5 == 0) {
+                D_0002CAE5 = 0;
+            } else {
+                sceVshCommonGui_891DD627(0);
+                D_0002CAE5 = 0;
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/premo_plugin", func_00006880);
 
-INCLUDE_ASM("nonmatchings/premo_plugin", func_000069A8);
+s32 func_000069A8(void) {
+    void *temp_s0;
+
+    temp_s0 = func_00002478() + 0x240;
+    func_0000903C(temp_s0, 0x8000);
+    func_00009080(temp_s0, 0x8000, 0);
+    return D_0002C9EC;
+}
 
 INCLUDE_ASM("nonmatchings/premo_plugin", func_000069F0);
 
@@ -1870,7 +2072,22 @@ INCLUDE_ASM("nonmatchings/premo_plugin", func_00007DC8);
 
 INCLUDE_ASM("nonmatchings/premo_plugin", func_00007E14);
 
-INCLUDE_ASM("nonmatchings/premo_plugin", func_00007EE4);
+void func_00007EE4(struct Unk_func_00007EE4_0 *arg0) {
+    arg0->unkC = 1;
+    arg0->unk0 = 0;
+    arg0->unk4 = 0;
+    arg0->unk8 = 0;
+    arg0->unk10 = 0;
+    arg0->unk14 = 0;
+    arg0->unk18 = 0;
+    arg0->unk19 = 0;
+    arg0->unk1C = 0;
+    arg0->unk20 = 0;
+    func_000086F0((s32) ((u8 *)arg0 + 0x24), 0);
+    func_00006A9C((s32) ((u8 *)arg0 + 0x28), (s32) &D_00029D88);
+    func_00006A9C((s32) ((u8 *)arg0 + 0x34), (s32) &D_00029D88);
+    arg0->unk40 = 0;
+}
 #endif
 
 #if FW_VERSION < 330
@@ -1916,7 +2133,11 @@ INCLUDE_ASM("nonmatchings/premo_plugin", func_00008100);
 
 INCLUDE_ASM("nonmatchings/premo_plugin", func_00008160);
 
-INCLUDE_ASM("nonmatchings/premo_plugin", func_000081A8);
+void func_000081A8(s32 arg0, s32 *arg1, M2C_UNK arg2, M2C_UNK arg3) {
+    func_000086F0(arg0 + 0x24, *arg1);
+    func_00006A9C(arg0 + 0x28, arg2);
+    func_00006A9C(arg0 + 0x34, arg3);
+}
 
 INCLUDE_ASM("nonmatchings/premo_plugin", func_00008208);
 
@@ -1945,9 +2166,19 @@ INCLUDE_ASM("nonmatchings/premo_plugin", func_00004D30);
 #endif
 
 #if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin", func_00008590);
+void func_00008590(struct Unk_func_00008590_0 *arg0) {
+    if (arg0->unk20 == 0) {
+        scePaf_E7275457(1);
+        arg0->unk20 = 1U;
+    }
+}
 
-INCLUDE_ASM("nonmatchings/premo_plugin", func_000085D0);
+void func_000085D0(struct Unk_func_000085D0_0 *arg0) {
+    if (arg0->unk20 != 0) {
+        scePaf_E7275457(0);
+        arg0->unk20 = 0U;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/premo_plugin", func_0000860C);
 #endif
@@ -2850,20 +3081,12 @@ INCLUDE_ASM("nonmatchings/premo_plugin", func_0000903C);
 INCLUDE_ASM("nonmatchings/premo_plugin", func_00009080);
 
 INCLUDE_ASM("nonmatchings/premo_plugin", func_000090E0);
-#endif
 
-#if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin", func_00009148);
-#endif
-
-#if FW_VERSION == 352
 void func_00009148(struct Unk_func_00009148_0 *arg0, u32 arg1) {
     void *sp0;
     sceKernelPollEventFlag(arg0->unkC, arg1, 1, &sp0);
 }
-#endif
 
-#if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/premo_plugin", func_0000916C);
 
 INCLUDE_ASM("nonmatchings/premo_plugin", func_000091B4);

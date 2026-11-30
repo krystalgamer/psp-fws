@@ -1507,17 +1507,11 @@ Class_00022C20_2::~Class_00022C20_2() {
 }
 #endif
 
-#if FW_VERSION >= 330 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/camera_plugin_00D554", _ZN14Class_00022C20D1Ev);
-#endif
-
-#if FW_VERSION == 352
+#if FW_VERSION >= 330
 void _ZN14Class_00022C20D1Ev(M2C_UNK **arg0) {
     *arg0 = &D_000241E0;
 }
-#endif
 
-#if FW_VERSION >= 330
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", _ZN14Class_00022C20D0Ev);
 #else
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_00017DB4);

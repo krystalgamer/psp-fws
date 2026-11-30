@@ -1356,11 +1356,42 @@ s32 module_stop(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002DEC);
+void *func_00002DEC(const void *s, int c, int n) {
+    const unsigned char *p = s;
+    const unsigned char *r;
+    unsigned char ch;
+
+    ch = c;
+    if (p != NULL) {
+        r = NULL;
+        while (n > 0) {
+            r = p;
+            n--;
+            if (*p++ == ch) {
+                goto found;
+            }
+        }
+    }
+    r = NULL;
+found:
+    return (void *)r;
+}
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002E24);
 
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002E98);
+int func_00002E98(const void *s1, const void *s2, int n) {
+    const unsigned char *a = s1;
+    const unsigned char *b = s2;
+
+    for (; n > 0; n--) {
+        if (*a != *b) {
+            return (*a < *b) ? -1 : 1;
+        }
+        a++;
+        b++;
+    }
+    return 0;
+}
 
 u8 *func_00002ED8(u8 *arg0, u8 *arg1, s32 arg2) {
     s32 var_a2;
@@ -1388,7 +1419,20 @@ u8 *func_00002ED8(u8 *arg0, u8 *arg1, s32 arg2) {
     return var_v0;
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002F0C);
+void *func_00002F0C(void *s, int c, int n) {
+    unsigned char *p;
+    unsigned char ch;
+
+    if (s != NULL) {
+        ch = c;
+        p = s;
+        while (n > 0) {
+            n--;
+            *p++ = ch;
+        }
+    }
+    return s;
+}
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
@@ -1396,7 +1440,19 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002F00);
 #endif
 
 #if FW_VERSION < 151
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002F38);
+int func_00002F38(const void *s1, const void *s2, int n) {
+    const unsigned char *a = s1;
+    const unsigned char *b = s2;
+
+    for (; n > 0; n--) {
+        if (*a != *b) {
+            return (*a < *b) ? -1 : 1;
+        }
+        a++;
+        b++;
+    }
+    return 0;
+}
 
 void func_00002F78(s32 arg0, s32 arg1) {
     func_00002E24(arg1, arg0);
@@ -1404,7 +1460,14 @@ void func_00002F78(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002F9C);
+void func_00002F9C(void *s, s32 n) {
+    u8 *p;
+
+    if (s != NULL) {
+        for (p = s; n > 0; n--)
+            *p++ = 0;
+    }
+}
 #endif
 
 #if FW_VERSION >= 282

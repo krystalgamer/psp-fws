@@ -224,6 +224,7 @@ s32 func_000012D0(void);
 void func_000012D4(void);
 void func_000012F0(void);
 void func_0000130C(void);
+s32 func_00001328(char *buf, const char *fmt, ...);
 void func_0000138C(void);
 s32 func_00001544(void);
 void func_00001888(void);
@@ -358,6 +359,7 @@ M2C_UNK sce_paf_private_sqrtf(...);
 M2C_UNK sce_paf_private_strcmp(...);
 M2C_UNK sce_paf_private_strcpy(...);
 M2C_UNK sce_paf_private_strlen(...);
+s32 sce_paf_private_vsprintf(char *buf, const char *fmt, __builtin_va_list ap);
 
 #ifdef __cplusplus
 }

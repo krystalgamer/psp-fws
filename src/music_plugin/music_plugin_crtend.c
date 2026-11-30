@@ -24,7 +24,3 @@ INCLUDE_ASM("nonmatchings/music_plugin_crtend", func_00058090);
 #if FW_VERSION == 250
 INCLUDE_ASM("nonmatchings/music_plugin_crtend", func_00088D58);
 #endif
-
-#if FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/music_plugin_crtend", func_00058640);
-#endif

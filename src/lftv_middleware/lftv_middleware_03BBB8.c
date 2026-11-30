@@ -51,7 +51,36 @@ void func_0003C01C(void *arg0) {
 }
 #endif
 
-#if (FW_VERSION >= 271 && FW_VERSION < 303) || FW_VERSION >= 311
+#if FW_VERSION >= 271 && FW_VERSION < 303
+void func_0003C01C(void *arg0) {
+    s32 temp_v0;
+
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s16 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    M2C_FIELD(arg0, s8 *, 0x20) = 0;
+    M2C_FIELD(arg0, s32 *, 0x24) = 0;
+    M2C_FIELD(arg0, s16 *, 0x28) = 0;
+    M2C_FIELD(arg0, s32 *, 0x2C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x30) = 0;
+    M2C_FIELD(arg0, s32 *, 0x34) = 0;
+    M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x50) = 0;
+    M2C_FIELD(arg0, s32 *, 0x54) = 0;
+    temp_v0 = ((s32) operator new((unsigned int) (0x414)));
+    func_0004A268(temp_v0);
+    M2C_FIELD(arg0, s32 *, 0x3C) = temp_v0;
+    D_00057470 += 1;
+}
+#endif
+
+#if FW_VERSION >= 311
 INCLUDE_ASM("nonmatchings/lftv_middleware_03BBB8", func_0003C01C);
 #endif
 

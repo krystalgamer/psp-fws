@@ -461,19 +461,19 @@ void func_000012F0(void) {
 void func_0000130C(void) {
     sce_paf_private_bsearch();
 }
-
-INCLUDE_ASM("nonmatchings/dialogmain", func_00001328);
+#else
+INCLUDE_ASM("nonmatchings/dialogmain", func_000010D4);
 #endif
 
-INCLUDE_ASM("nonmatchings/dialogmain", func_000010D4);
-
-#if FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 void func_0000138C(void) {
     func_00001544();
 }
 
 INCLUDE_ASM("nonmatchings/dialogmain", func_000013A8);
-#else
+#endif
+
+#if FW_VERSION >= 282
 void func_00001104(void) {
     func_000012D0();
 }
@@ -481,21 +481,25 @@ void func_00001104(void) {
 INCLUDE_ASM("nonmatchings/dialogmain", func_00001120);
 #endif
 
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/dialogmain", func_000011EC);
 
 INCLUDE_ASM("nonmatchings/dialogmain", func_0000123C);
+#endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/dialogmain", func_00001544);
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/dialogmain", func_00001234);
-#else
+#endif
+
+#if FW_VERSION == 201 || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/dialogmain", func_000012D0);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/dialogmain", func_00001598);
 #endif
 
@@ -503,7 +507,9 @@ INCLUDE_ASM("nonmatchings/dialogmain", func_00001598);
 INCLUDE_ASM("nonmatchings/dialogmain", func_000012FC);
 #endif
 
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/dialogmain", func_0000150C);
+#endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/dialogmain", func_00001500);
@@ -515,7 +521,7 @@ INCLUDE_ASM("nonmatchings/dialogmain", func_00001714);
 INCLUDE_ASM("nonmatchings/dialogmain", func_00001768);
 #endif
 
-#if FW_VERSION < 260
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/dialogmain", func_00001688);
 #endif
 
@@ -523,13 +529,13 @@ INCLUDE_ASM("nonmatchings/dialogmain", func_00001688);
 INCLUDE_ASM("nonmatchings/dialogmain", func_00001590);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/dialogmain", func_00001734);
 
 INCLUDE_ASM("nonmatchings/dialogmain", func_00001804);
 #endif
 
-#if FW_VERSION < 260
+#if FW_VERSION >= 201 && FW_VERSION < 260
 void *func_00001A3C(void **arg0) {
     void *temp_v0;
     void *temp_v0_2;
@@ -555,14 +561,8 @@ void *func_00001A3C(void **arg0) {
 }
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/dialogmain", func_00001A74);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/dialogmain", func_00001CA8);
-
-INCLUDE_ASM("nonmatchings/dialogmain", func_00001CDC);
 #endif
 
 #if FW_VERSION >= 282
@@ -575,21 +575,14 @@ INCLUDE_ASM("nonmatchings/dialogmain", func_000017CC);
 INCLUDE_ASM("nonmatchings/dialogmain", func_00001820);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION >= 150
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/dialogmain", module_start);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 s32 module_stop(void) {
     func_000073DC();
     vsh::RebootLock::Exit();
-    return 0;
-}
-#endif
-
-#if FW_VERSION < 150
-s32 module_stop(void) {
-    func_00006484();
     return 0;
 }
 #endif
@@ -610,14 +603,14 @@ s32 module_stop(void) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 201
 s32 module_reboot_before(void) {
     vsh::RebootLock::Reboot();
     return 0;
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/dialogmain", func_000018F0);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 void func_00001888(void) {
@@ -679,18 +672,12 @@ void func_00001950(void) {
 }
 #endif
 
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/dialogmain", func_00001A08);
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/dialogmain", func_00001DAC);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/dialogmain", func_00001EC4);
-#endif
-
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/dialogmain", func_00001CBC);
 #endif
 
 #if FW_VERSION >= 282
@@ -745,7 +732,9 @@ INCLUDE_RODATA("nonmatchings/dialogmain", D_00008870);
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00008888);
 #endif
 
+#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/dialogmain", D_000088A8);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00008034);
@@ -755,6 +744,7 @@ INCLUDE_RODATA("nonmatchings/dialogmain", D_0000804C);
 INCLUDE_RODATA("nonmatchings/dialogmain", D_0000806C);
 #endif
 
+#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/dialogmain", D_000088C4);
 
 INCLUDE_RODATA("nonmatchings/dialogmain", D_000088D4);
@@ -769,31 +759,22 @@ INCLUDE_RODATA("nonmatchings/dialogmain", D_00008928);
 
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00008940);
 
-#if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/dialogmain", D_000081C4);
-#endif
-
-#if FW_VERSION == 100 || FW_VERSION >= 150
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00008960);
-#endif
 
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00008970);
-
-#if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/dialogmain", D_00007288);
-
-INCLUDE_RODATA("nonmatchings/dialogmain", D_00007290);
-#endif
 
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00008980);
 
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00008998);
+#endif
 
 #if FW_VERSION >= 350
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00006E54);
 #endif
 
+#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/dialogmain", D_000089B4);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00008198);
@@ -803,6 +784,7 @@ INCLUDE_RODATA("nonmatchings/dialogmain", D_00008198);
 INCLUDE_RODATA("nonmatchings/dialogmain", D_000089D4);
 #endif
 
+#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/dialogmain", D_000089FC);
 
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00008A14);
@@ -810,8 +792,9 @@ INCLUDE_RODATA("nonmatchings/dialogmain", D_00008A14);
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00008A28);
 
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00008A40);
+#endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/dialogmain", D_0000734C);
 
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00007374);
@@ -823,15 +806,17 @@ INCLUDE_RODATA("nonmatchings/dialogmain", D_000073A8);
 INCLUDE_RODATA("nonmatchings/dialogmain", D_000073B4);
 #endif
 
-#if FW_VERSION < 201 || FW_VERSION >= 282
+#if FW_VERSION >= 282
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00008A54);
 
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00008A74);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/dialogmain", D_0000740C);
-#else
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00008A94);
 
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00008AB0);
@@ -841,6 +826,7 @@ INCLUDE_RODATA("nonmatchings/dialogmain", D_00008AC0);
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00008AE0);
 #endif
 
+#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00008B7C);
 
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00008C18);
@@ -876,34 +862,29 @@ INCLUDE_RODATA("nonmatchings/dialogmain", D_00008D84);
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00008D98);
 
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00008DAC);
-
-#if FW_VERSION >= 102 && FW_VERSION < 282
-INCLUDE_RODATA("nonmatchings/dialogmain", D_00008DBC);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_RODATA("nonmatchings/dialogmain", D_00008DBC);
+
 INCLUDE_RODATA("nonmatchings/dialogmain", D_000076E8);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION >= 282
-INCLUDE_RODATA("nonmatchings/dialogmain", D_00008DBC);
-#endif
-
 #if FW_VERSION >= 282
+INCLUDE_RODATA("nonmatchings/dialogmain", D_00008DBC);
+
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00008DC8);
 #endif
 
+#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00008DD4);
 
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00008DE0);
 
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00008DE8);
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_RODATA("nonmatchings/dialogmain", D_00008438);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/dialogmain", D_0000878C);
 #endif
 
@@ -911,13 +892,15 @@ INCLUDE_RODATA("nonmatchings/dialogmain", D_0000878C);
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00008DFC);
 #endif
 
+#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00008E1C);
+#endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00008954);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION >= 282
+#if FW_VERSION >= 282
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00008E30);
 #endif
 
@@ -929,6 +912,7 @@ INCLUDE_RODATA("nonmatchings/dialogmain", D_00008324);
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00008338);
 #endif
 
+#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00008E3C);
 
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00008E48);
@@ -948,18 +932,19 @@ INCLUDE_RODATA("nonmatchings/dialogmain", D_00008EB0);
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00008EC4);
 
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00008ED8);
-
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_RODATA("nonmatchings/dialogmain", D_0000886C);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_RODATA("nonmatchings/dialogmain", D_0000886C);
+
 INCLUDE_RODATA("nonmatchings/dialogmain", D_000077F4);
 #endif
 
+#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00008EE8);
+#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/dialogmain", D_0000889C);
 
 INCLUDE_RODATA("nonmatchings/dialogmain", D_000088AC);
@@ -969,9 +954,7 @@ INCLUDE_RODATA("nonmatchings/dialogmain", D_000088BC);
 INCLUDE_RODATA("nonmatchings/dialogmain", D_000088CC);
 
 INCLUDE_RODATA("nonmatchings/dialogmain", D_000088DC);
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00008720);
 #endif
 
@@ -987,18 +970,6 @@ INCLUDE_RODATA("nonmatchings/dialogmain", D_00008C0C);
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00008730);
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/dialogmain", D_000088AC_v152);
-
-INCLUDE_RODATA("nonmatchings/dialogmain", D_000088BC_v152);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/dialogmain", D_000088EC_v150);
-
-INCLUDE_RODATA("nonmatchings/dialogmain", D_000088FC);
 #endif
 
 #if FW_VERSION >= 282
@@ -1035,6 +1006,7 @@ INCLUDE_RODATA("nonmatchings/dialogmain", D_000071E0);
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00008FB0);
 #endif
 
+#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00008FE0);
 
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00008FF4);
@@ -1044,6 +1016,7 @@ INCLUDE_RODATA("nonmatchings/dialogmain", D_00009004);
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00009014);
 
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00009028);
+#endif
 
 #if FW_VERSION >= 310 && FW_VERSION < 330
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00008550);
@@ -1053,32 +1026,14 @@ INCLUDE_RODATA("nonmatchings/dialogmain", D_00008560);
 INCLUDE_RODATA("nonmatchings/dialogmain", D_0000856C);
 #endif
 
-#if FW_VERSION < 250 || FW_VERSION >= 282
+#if FW_VERSION == 201 || FW_VERSION >= 282
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00009040);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_RODATA("nonmatchings/dialogmain", D_000085A4);
-
-INCLUDE_RODATA("nonmatchings/dialogmain", D_000085B0);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/dialogmain", D_000087C0);
-#endif
 
-#if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/dialogmain", D_0000894C_v152);
-#endif
-
-#if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00008958);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/dialogmain", D_0000898C_v150);
-
-INCLUDE_RODATA("nonmatchings/dialogmain", D_00008998_v150);
 #endif
 
 #if FW_VERSION >= 282
@@ -1089,7 +1044,7 @@ INCLUDE_RODATA("nonmatchings/dialogmain", D_0000904C);
 INCLUDE_RODATA("nonmatchings/dialogmain", D_0000859C);
 #endif
 
-#if FW_VERSION < 350
+#if FW_VERSION >= 201 && FW_VERSION < 350
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00009060);
 
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00009070);
@@ -1097,13 +1052,7 @@ INCLUDE_RODATA("nonmatchings/dialogmain", D_00009070);
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00009080);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_RODATA("nonmatchings/dialogmain", D_000085F4);
-
-INCLUDE_RODATA("nonmatchings/dialogmain", D_000085FC);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/dialogmain", D_000089DC);
 
 INCLUDE_RODATA("nonmatchings/dialogmain", D_000089E4);
@@ -1115,31 +1064,15 @@ INCLUDE_RODATA("nonmatchings/dialogmain", D_00009090);
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00009098);
 #endif
 
+#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/dialogmain", D_000090A8);
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_RODATA("nonmatchings/dialogmain", D_00008614);
-
-INCLUDE_RODATA("nonmatchings/dialogmain", D_0000861C);
-
-INCLUDE_RODATA("nonmatchings/dialogmain", D_00008628);
-
-INCLUDE_RODATA("nonmatchings/dialogmain", D_00008630);
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/dialogmain", D_000089BC);
 
 INCLUDE_RODATA("nonmatchings/dialogmain", D_000089C4);
-#endif
 
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/dialogmain", D_000089FC_v150);
-
-INCLUDE_RODATA("nonmatchings/dialogmain", D_00008A04_v150);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00008A10);
 
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00008A18);
@@ -1155,23 +1088,17 @@ INCLUDE_RODATA("nonmatchings/dialogmain", D_000090C4);
 INCLUDE_RODATA("nonmatchings/dialogmain", D_000090CC);
 #endif
 
+#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/dialogmain", D_000090D8);
 
-#if FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/dialogmain", D_000078C4);
-#endif
-
 INCLUDE_RODATA("nonmatchings/dialogmain", D_000090E4);
-
-#if FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/dialogmain", D_000078E8);
-#endif
 
 INCLUDE_RODATA("nonmatchings/dialogmain", D_000090F4);
 
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00009108);
 
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00009134);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/dialogmain", D_000088C0);
@@ -1189,31 +1116,11 @@ INCLUDE_RODATA("nonmatchings/dialogmain", D_00009150);
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00009164);
 #endif
 
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/dialogmain", func_00001BF4);
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/dialogmain", func_00002088);
-
-INCLUDE_ASM("nonmatchings/dialogmain", func_0000215C);
-
-INCLUDE_ASM("nonmatchings/dialogmain", func_0000223C);
-
-INCLUDE_ASM("nonmatchings/dialogmain", func_000022E8);
-
-INCLUDE_ASM("nonmatchings/dialogmain", func_00002328);
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/dialogmain", func_00002424);
-
-INCLUDE_ASM("nonmatchings/dialogmain", func_000026A8);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/dialogmain", func_00002344);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/dialogmain", func_000021A0);
 
 INCLUDE_ASM("nonmatchings/dialogmain", func_00002274);
@@ -1229,10 +1136,6 @@ void func_00002440(void) {
 INCLUDE_ASM("nonmatchings/dialogmain", func_0000245C);
 
 INCLUDE_ASM("nonmatchings/dialogmain", func_000026F0);
-#endif
-
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/dialogmain", func_00001EDC);
 #endif
 
 #if FW_VERSION >= 282
@@ -1253,7 +1156,9 @@ INCLUDE_ASM("nonmatchings/dialogmain", func_00001FC4);
 INCLUDE_ASM("nonmatchings/dialogmain", func_00002258);
 #endif
 
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/dialogmain", func_0000230C);
+#endif
 
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/dialogmain", func_00001DA8);
@@ -1355,39 +1260,11 @@ INCLUDE_ASM("nonmatchings/dialogmain", func_00002AF8);
 INCLUDE_ASM("nonmatchings/dialogmain", func_00002DE0);
 
 INCLUDE_ASM("nonmatchings/dialogmain", func_00002EE4);
-#endif
 
-#if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/dialogmain", func_000020AC);
-
-INCLUDE_ASM("nonmatchings/dialogmain", func_00002170);
-#endif
-
-#if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/dialogmain", D_00007974);
-#endif
-
-#if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/dialogmain", func_000024B0);
-
-INCLUDE_ASM("nonmatchings/dialogmain", func_000026A4);
-
-INCLUDE_ASM("nonmatchings/dialogmain", func_000029BC);
-
-INCLUDE_ASM("nonmatchings/dialogmain", func_00002AA0);
-
-INCLUDE_ASM("nonmatchings/dialogmain", func_00002B90);
-
-INCLUDE_ASM("nonmatchings/dialogmain", func_00002C84);
-#endif
-
-#if FW_VERSION < 282
 s32 func_00002D78(void) {
     return D_00008950;
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
 u8 func_00003004(void) {
     return D_00009918;
 }
@@ -1549,97 +1426,12 @@ INCLUDE_ASM("nonmatchings/dialogmain", func_0000318C);
 INCLUDE_ASM("nonmatchings/dialogmain", func_00003258);
 #endif
 
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/dialogmain", func_00003294);
-
-#if FW_VERSION == 103
-void func_00003150(void *arg0) {
-    if (arg0 != NULL) {
-        M2C_FIELD(arg0, s32 *, 0x94) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D60)));
-        M2C_FIELD(arg0, s32 *, 0x98) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D6C)));
-        M2C_FIELD(arg0, s32 *, 0x9C) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D78)));
-        M2C_FIELD(arg0, s32 *, 0xA0) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D78)));
-        M2C_FIELD(arg0, s32 *, 0xA4) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D84)));
-        M2C_FIELD(arg0, s32 *, 0xA8) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D78)));
-        M2C_FIELD(arg0, s32 *, 0xAC) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D60)));
-        M2C_FIELD(arg0, s32 *, 0xB0) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D78)));
-        M2C_FIELD(arg0, s32 *, 0xB4) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D6C)));
-        M2C_FIELD(arg0, s32 *, 0xB8) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D6C)));
-        M2C_FIELD(arg0, s32 *, 0xBC) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D6C)));
-        M2C_FIELD(arg0, s32 *, 0xC0) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D60)));
-        M2C_FIELD(arg0, s32 *, 0xC4) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D78)));
-        M2C_FIELD(arg0, s32 *, 0xC8) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D60)));
-        M2C_FIELD(arg0, s32 *, 0xCC) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D6C)));
-        M2C_FIELD(arg0, s32 *, 0xD0) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D78)));
-        M2C_FIELD(arg0, s32 *, 0xD4) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D60)));
-        M2C_FIELD(arg0, s32 *, 0xD8) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D6C)));
-        M2C_FIELD(arg0, s32 *, 0xDC) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D78)));
-        M2C_FIELD(arg0, s32 *, 0xE0) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D60)));
-        M2C_FIELD(arg0, s32 *, 0xE4) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D6C)));
-        M2C_FIELD(arg0, s32 *, 0xE8) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D78)));
-    }
-}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/dialogmain", func_00003150);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00003150(void *arg0) {
-    if (arg0 != NULL) {
-        M2C_FIELD(arg0, s32 *, 0x94) = ((s32) ((paf::View *) (D_00009B80))->paf::View::GetSound((char const*) (&D_00008D60)));
-        M2C_FIELD(arg0, s32 *, 0x98) = ((s32) ((paf::View *) (D_00009B80))->paf::View::GetSound((char const*) (&D_00008D6C)));
-        M2C_FIELD(arg0, s32 *, 0x9C) = ((s32) ((paf::View *) (D_00009B80))->paf::View::GetSound((char const*) (&D_00008D78)));
-        M2C_FIELD(arg0, s32 *, 0xA0) = ((s32) ((paf::View *) (D_00009B80))->paf::View::GetSound((char const*) (&D_00008D78)));
-        M2C_FIELD(arg0, s32 *, 0xA4) = ((s32) ((paf::View *) (D_00009B80))->paf::View::GetSound((char const*) (&D_00008D84)));
-        M2C_FIELD(arg0, s32 *, 0xA8) = ((s32) ((paf::View *) (D_00009B80))->paf::View::GetSound((char const*) (&D_00008D78)));
-        M2C_FIELD(arg0, s32 *, 0xAC) = ((s32) ((paf::View *) (D_00009B80))->paf::View::GetSound((char const*) (&D_00008D60)));
-        M2C_FIELD(arg0, s32 *, 0xB0) = ((s32) ((paf::View *) (D_00009B80))->paf::View::GetSound((char const*) (&D_00008D78)));
-        M2C_FIELD(arg0, s32 *, 0xB4) = ((s32) ((paf::View *) (D_00009B80))->paf::View::GetSound((char const*) (&D_00008D6C)));
-        M2C_FIELD(arg0, s32 *, 0xB8) = ((s32) ((paf::View *) (D_00009B80))->paf::View::GetSound((char const*) (&D_00008D6C)));
-        M2C_FIELD(arg0, s32 *, 0xBC) = ((s32) ((paf::View *) (D_00009B80))->paf::View::GetSound((char const*) (&D_00008D6C)));
-        M2C_FIELD(arg0, s32 *, 0xC0) = ((s32) ((paf::View *) (D_00009B80))->paf::View::GetSound((char const*) (&D_00008D60)));
-        M2C_FIELD(arg0, s32 *, 0xC4) = ((s32) ((paf::View *) (D_00009B80))->paf::View::GetSound((char const*) (&D_00008D78)));
-        M2C_FIELD(arg0, s32 *, 0xC8) = ((s32) ((paf::View *) (D_00009B80))->paf::View::GetSound((char const*) (&D_00008D60)));
-        M2C_FIELD(arg0, s32 *, 0xCC) = ((s32) ((paf::View *) (D_00009B80))->paf::View::GetSound((char const*) (&D_00008D6C)));
-        M2C_FIELD(arg0, s32 *, 0xD0) = ((s32) ((paf::View *) (D_00009B80))->paf::View::GetSound((char const*) (&D_00008D78)));
-        M2C_FIELD(arg0, s32 *, 0xD4) = ((s32) ((paf::View *) (D_00009B80))->paf::View::GetSound((char const*) (&D_00008D60)));
-        M2C_FIELD(arg0, s32 *, 0xD8) = ((s32) ((paf::View *) (D_00009B80))->paf::View::GetSound((char const*) (&D_00008D6C)));
-        M2C_FIELD(arg0, s32 *, 0xDC) = ((s32) ((paf::View *) (D_00009B80))->paf::View::GetSound((char const*) (&D_00008D78)));
-        M2C_FIELD(arg0, s32 *, 0xE0) = ((s32) ((paf::View *) (D_00009B80))->paf::View::GetSound((char const*) (&D_00008D60)));
-        M2C_FIELD(arg0, s32 *, 0xE4) = ((s32) ((paf::View *) (D_00009B80))->paf::View::GetSound((char const*) (&D_00008D6C)));
-        M2C_FIELD(arg0, s32 *, 0xE8) = ((s32) ((paf::View *) (D_00009B80))->paf::View::GetSound((char const*) (&D_00008D78)));
-    }
-}
-#endif
-
-#if FW_VERSION < 103
-void func_00003150(void *arg0) {
-    if (arg0 != NULL) {
-        M2C_FIELD(arg0, s32 *, 0x90) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D60)));
-        M2C_FIELD(arg0, s32 *, 0x94) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D6C)));
-        M2C_FIELD(arg0, s32 *, 0x98) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D78)));
-        M2C_FIELD(arg0, s32 *, 0x9C) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D78)));
-        M2C_FIELD(arg0, s32 *, 0xA0) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D84)));
-        M2C_FIELD(arg0, s32 *, 0xA4) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D78)));
-        M2C_FIELD(arg0, s32 *, 0xA8) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D60)));
-        M2C_FIELD(arg0, s32 *, 0xAC) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D78)));
-        M2C_FIELD(arg0, s32 *, 0xB0) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D6C)));
-        M2C_FIELD(arg0, s32 *, 0xB4) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D6C)));
-        M2C_FIELD(arg0, s32 *, 0xB8) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D6C)));
-        M2C_FIELD(arg0, s32 *, 0xBC) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D60)));
-        M2C_FIELD(arg0, s32 *, 0xC0) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D78)));
-        M2C_FIELD(arg0, s32 *, 0xC4) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D60)));
-        M2C_FIELD(arg0, s32 *, 0xC8) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D6C)));
-        M2C_FIELD(arg0, s32 *, 0xCC) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D78)));
-        M2C_FIELD(arg0, s32 *, 0xD0) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D60)));
-        M2C_FIELD(arg0, s32 *, 0xD4) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D6C)));
-        M2C_FIELD(arg0, s32 *, 0xD8) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D78)));
-        M2C_FIELD(arg0, s32 *, 0xDC) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D60)));
-        M2C_FIELD(arg0, s32 *, 0xE0) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D6C)));
-        M2C_FIELD(arg0, s32 *, 0xE4) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D78)));
-    }
-}
 #endif
 
 #if FW_VERSION >= 350
@@ -1700,11 +1492,13 @@ void func_00003660(struct Unk_func_00003660_0 *arg0) {
 }
 #endif
 
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/dialogmain", func_00003824);
 
 INCLUDE_ASM("nonmatchings/dialogmain", func_000038C4);
 
 INCLUDE_ASM("nonmatchings/dialogmain", func_00003998);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/dialogmain", func_00003934);
@@ -1718,15 +1512,13 @@ INCLUDE_ASM("nonmatchings/dialogmain", func_000039D8);
 INCLUDE_ASM("nonmatchings/dialogmain", func_00003A60);
 #endif
 
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/dialogmain", func_00003AFC);
 
 INCLUDE_ASM("nonmatchings/dialogmain", func_00003B68);
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/dialogmain", func_00003B08);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/dialogmain", func_00003D30);
 #endif
 
@@ -1734,47 +1526,20 @@ INCLUDE_ASM("nonmatchings/dialogmain", func_00003D30);
 INCLUDE_ASM("nonmatchings/dialogmain", func_00003C30);
 #endif
 
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/dialogmain", func_00003D00);
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/dialogmain", func_00003DCC);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/dialogmain", func_0000402C);
-#endif
 
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/dialogmain", func_000037D8);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 282
 u8 func_00003850(void) {
     return D_00009BA0;
 }
 #endif
 
-#if FW_VERSION < 150
-u8 func_00003850(void) {
-    return D_00008960_v100;
-}
-#endif
-
 #if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/dialogmain", func_0000385C);
-#endif
-
-#if FW_VERSION < 201
-s32 *func_0000385C(s32 *arg0) {
-    void **temp_v0;
-
-    func_00004DD4(arg0, 0);
-    temp_v0 = ((void **) ((paf::View *) (D_0000A288))->paf::View::FindWidget((char const*) (&D_000076E8)));
-    if (temp_v0 != NULL) {
-        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, s32 *, M2C_UNK), 0xAC)(temp_v0, arg0, 0);
-    }
-    return arg0;
-}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -1824,11 +1589,13 @@ s32 *func_00003FD4(s32 *arg0) {
 }
 #endif
 
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/dialogmain", func_00004034);
 
 INCLUDE_ASM("nonmatchings/dialogmain", func_0000409C);
+#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/dialogmain", func_0000420C);
 
 INCLUDE_ASM("nonmatchings/dialogmain", func_000042CC);
@@ -1836,12 +1603,6 @@ INCLUDE_ASM("nonmatchings/dialogmain", func_000042CC);
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/dialogmain", func_00004144);
-#endif
-
-#if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/dialogmain", func_0000398C);
-
-INCLUDE_ASM("nonmatchings/dialogmain", func_00003A6C);
 #endif
 
 #if FW_VERSION >= 282
@@ -1856,11 +1617,13 @@ INCLUDE_ASM("nonmatchings/dialogmain", func_00004250);
 INCLUDE_ASM("nonmatchings/dialogmain", func_00004300);
 #endif
 
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/dialogmain", func_000042B4);
 
 INCLUDE_ASM("nonmatchings/dialogmain", func_000043A8);
 
 INCLUDE_ASM("nonmatchings/dialogmain", func_0000449C);
+#endif
 
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/dialogmain", func_00004084);
@@ -1886,7 +1649,7 @@ INCLUDE_ASM("nonmatchings/dialogmain", func_0000472C);
 INCLUDE_ASM("nonmatchings/dialogmain", func_00004610);
 #endif
 
-#if FW_VERSION < 330
+#if FW_VERSION >= 201 && FW_VERSION < 330
 INCLUDE_ASM("nonmatchings/dialogmain", func_0000452C);
 
 INCLUDE_ASM("nonmatchings/dialogmain", func_0000475C);
@@ -1894,66 +1657,24 @@ INCLUDE_ASM("nonmatchings/dialogmain", func_0000475C);
 INCLUDE_ASM("nonmatchings/dialogmain", func_0000498C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/dialogmain", func_00004B98);
-#endif
-
-#if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/dialogmain", func_00004358);
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/dialogmain", func_00004ACC);
 #endif
 
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/dialogmain", func_00004BFC);
 
 INCLUDE_ASM("nonmatchings/dialogmain", func_00004C98);
 
 INCLUDE_ASM("nonmatchings/dialogmain", func_00004CE4);
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/dialogmain", func_00004BB8);
 #endif
 
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/dialogmain", func_00004C4C);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/dialogmain", func_00004CE0);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/dialogmain", func_00004EAC);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00004F38(s32 arg0) {
-    if (D_00009BD8 == NULL) {
-
-    } else {
-        M2C_FIELD(*D_00009BD8, M2C_UNK (**)(void **, M2C_UNK, s32), 0x6C)(D_00009BD8, 6, arg0);
-    }
-    if (D_00009BE4 != NULL) {
-        M2C_FIELD(*D_00009BE4, M2C_UNK (**)(void **, M2C_UNK, s32), 0x6C)(D_00009BE4, 6, arg0);
-    }
-    if (D_00009BEC != NULL) {
-        M2C_FIELD(*D_00009BEC, M2C_UNK (**)(void **, M2C_UNK, s32), 0x6C)(D_00009BEC, 6, arg0);
-    }
-    if (D_00009BF4 != NULL) {
-        M2C_FIELD(*D_00009BF4, M2C_UNK (**)(void **, M2C_UNK, s32), 0x6C)(D_00009BF4, 6, arg0);
-    }
-    if (D_00009BF8 != NULL) {
-        M2C_FIELD(*D_00009BF8, M2C_UNK (**)(void **, M2C_UNK, s32), 0x6C)(D_00009BF8, 6, arg0);
-    }
-    if (D_00009BFC != NULL) {
-        M2C_FIELD(*D_00009BFC, M2C_UNK (**)(void **, M2C_UNK, s32), 0x6C)(D_00009BFC, 6, arg0);
-    }
-    if (D_00009C00 != NULL) {
-        M2C_FIELD(*D_00009C00, M2C_UNK (**)(void **, M2C_UNK, s32), 0x6C)(D_00009C00, 6, arg0);
-    }
-}
 #endif
 
 #if FW_VERSION >= 282
@@ -1988,7 +1709,9 @@ void func_00004F40(void) {
 }
 #endif
 
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/dialogmain", func_00004F48);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/dialogmain", func_00004D90);
@@ -1997,55 +1720,23 @@ void func_00004DD8(void) {
     func_000027F4();
     func_000029CC();
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/dialogmain", func_0000509C);
-#endif
-
-#if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/dialogmain", func_00004604);
-#endif
-
-#if FW_VERSION < 282
 void func_00004650(void) {
 
 }
 
 INCLUDE_ASM("nonmatchings/dialogmain", func_00004658);
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/dialogmain", func_00004EC0);
-
-INCLUDE_ASM("nonmatchings/dialogmain", func_00004F34);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/dialogmain", func_0000512C);
 
 INCLUDE_ASM("nonmatchings/dialogmain", func_000051AC);
-#endif
 
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/dialogmain", func_00004680);
-#endif
-
-#if FW_VERSION < 282
 void func_000049BC(void) {
 
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/dialogmain", func_0000539C);
-#endif
 
-#if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/dialogmain", func_000049C4);
-#endif
-
-#if FW_VERSION < 282
 void func_00004C64(void) {
 
 }
@@ -2059,9 +1750,7 @@ void func_00004D14(void) {
 void func_00004D34(void) {
     func_00004C6C(0, 0xFFFF);
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
 void func_0000585C(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
     func_00005B74((s32) arg0);
@@ -2104,19 +1793,14 @@ void func_00005A40(s32 *arg0, s32 *arg1) {
 }
 #endif
 
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/dialogmain", func_000059C0);
 
 INCLUDE_ASM("nonmatchings/dialogmain", func_000059F0);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/dialogmain", func_00004DD4);
-#endif
-
-#if FW_VERSION < 201
-void func_00004DD4(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
-    func_00005B74((s32) arg0);
-}
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 310
@@ -2126,27 +1810,25 @@ void func_00005A40(s32 *arg0, s32 *arg1) {
 }
 #endif
 
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/dialogmain", func_00005A60);
 
 INCLUDE_ASM("nonmatchings/dialogmain", func_00005AD8);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/dialogmain", func_00005B74);
-#endif
 
-#if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/dialogmain", func_00005B94);
-#endif
-
-#if FW_VERSION < 201 || FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/dialogmain", func_00005B74);
 #endif
 
 #if FW_VERSION >= 282
+INCLUDE_ASM("nonmatchings/dialogmain", func_00005B74);
+
 INCLUDE_ASM("nonmatchings/dialogmain", func_00005B94);
 #endif
 
-#if FW_VERSION < 300
+#if FW_VERSION >= 201 && FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/dialogmain", func_00005C48);
 #endif
 
@@ -2160,12 +1842,6 @@ s32 func_00005D70(void) {
 }
 #endif
 
-#if FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/dialogmain", D_00007A6C);
-
-INCLUDE_ASM("nonmatchings/dialogmain", func_00005130);
-#endif
-
 #if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/dialogmain", func_00005D80);
 
@@ -2174,7 +1850,7 @@ s32 func_00005EA0(void) {
 }
 #endif
 
-#if FW_VERSION < 300
+#if FW_VERSION >= 201 && FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/dialogmain", func_00005EB0);
 #endif
 
@@ -2352,286 +2028,6 @@ s32 func_00006034(void) {
 }
 #endif
 
-#if FW_VERSION == 152
-s32 func_00005420(void) {
-    s32 temp_s0;
-    s32 temp_s0_2;
-    s32 temp_s0_3;
-    s32 temp_s0_4;
-    s32 temp_v0;
-    s32 var_s2;
-
-    var_s2 = 0;
-    if (D_00009BFC_v152 == 1) {
-        temp_v0 = sceNetAdhocctlTerm();
-        var_s2 = temp_v0;
-        if (temp_v0 == 0) {
-
-        } else {
-            sce_paf_private_printf("sceNetAdhocctlTerm() failed. ret = %d\n", temp_v0);
-        }
-        temp_s0 = D_00009C24;
-        if (temp_s0 == 0) {
-
-        } else {
-            ((paf::Module *) (temp_s0))->paf::Module::~Module();
-            operator delete((void *) (temp_s0));
-        }
-        temp_s0_2 = D_00009C30;
-        D_00009C24 = 0;
-        if (temp_s0_2 == 0) {
-
-        } else {
-            ((paf::Module *) (temp_s0_2))->paf::Module::~Module();
-            operator delete((void *) (temp_s0_2));
-        }
-        temp_s0_3 = D_00009C2C_v152;
-        D_00009C30 = 0;
-        if (temp_s0_3 == 0) {
-
-        } else {
-            ((paf::Module *) (temp_s0_3))->paf::Module::~Module();
-            operator delete((void *) (temp_s0_3));
-        }
-        temp_s0_4 = D_00009C28;
-        D_00009C2C_v152 = 0;
-        if (temp_s0_4 == 0) {
-            D_00009C28 = 0;
-        } else {
-            ((paf::Module *) (temp_s0_4))->paf::Module::~Module();
-            operator delete((void *) (temp_s0_4));
-            D_00009C28 = 0;
-        }
-    }
-    D_00009BFC_v152 -= 1;
-    return var_s2;
-}
-#endif
-
-#if FW_VERSION == 150
-s32 func_00005420(void) {
-    s32 temp_s0;
-    s32 temp_s0_2;
-    s32 temp_s0_3;
-    s32 temp_s0_4;
-    s32 temp_v0;
-    s32 var_s2;
-
-    var_s2 = 0;
-    if (D_00009C3C == 1) {
-        temp_v0 = sceNetAdhocctlTerm();
-        var_s2 = temp_v0;
-        if (temp_v0 == 0) {
-
-        } else {
-            sce_paf_private_printf("sceNetAdhocctlTerm() failed. ret = %d\n", temp_v0);
-        }
-        temp_s0 = D_00009C64;
-        if (temp_s0 == 0) {
-
-        } else {
-            ((paf::Module *) (temp_s0))->paf::Module::~Module();
-            operator delete((void *) (temp_s0));
-        }
-        temp_s0_2 = D_00009C70;
-        D_00009C64 = 0;
-        if (temp_s0_2 == 0) {
-
-        } else {
-            ((paf::Module *) (temp_s0_2))->paf::Module::~Module();
-            operator delete((void *) (temp_s0_2));
-        }
-        temp_s0_3 = D_00009C6C;
-        D_00009C70 = 0;
-        if (temp_s0_3 == 0) {
-
-        } else {
-            ((paf::Module *) (temp_s0_3))->paf::Module::~Module();
-            operator delete((void *) (temp_s0_3));
-        }
-        temp_s0_4 = D_00009C68;
-        D_00009C6C = 0;
-        if (temp_s0_4 == 0) {
-            D_00009C68 = 0;
-        } else {
-            ((paf::Module *) (temp_s0_4))->paf::Module::~Module();
-            operator delete((void *) (temp_s0_4));
-            D_00009C68 = 0;
-        }
-    }
-    D_00009C3C -= 1;
-    return var_s2;
-}
-#endif
-
-#if FW_VERSION == 102
-s32 func_00005420(void) {
-    s32 temp_s0;
-    s32 temp_s0_2;
-    s32 temp_s0_3;
-    s32 temp_s0_4;
-    s32 temp_v0;
-    s32 var_s2;
-
-    var_s2 = 0;
-    if (D_000097F0 == 1) {
-        temp_v0 = sceNetAdhocctlTerm();
-        var_s2 = temp_v0;
-        if (temp_v0 == 0) {
-
-        } else {
-            sce_paf_private_printf("sceNetAdhocctlTerm() failed. ret = %d\n", temp_v0);
-        }
-        temp_s0 = D_00009818;
-        if (temp_s0 == 0) {
-
-        } else {
-            ((paf::Module *) (temp_s0))->paf::Module::~Module();
-            operator delete((void *) (temp_s0));
-        }
-        temp_s0_2 = D_00009824;
-        D_00009818 = 0;
-        if (temp_s0_2 == 0) {
-
-        } else {
-            ((paf::Module *) (temp_s0_2))->paf::Module::~Module();
-            operator delete((void *) (temp_s0_2));
-        }
-        temp_s0_3 = D_00009820;
-        D_00009824 = 0;
-        if (temp_s0_3 == 0) {
-
-        } else {
-            ((paf::Module *) (temp_s0_3))->paf::Module::~Module();
-            operator delete((void *) (temp_s0_3));
-        }
-        temp_s0_4 = D_0000981C;
-        D_00009820 = 0;
-        if (temp_s0_4 == 0) {
-            D_0000981C = 0;
-        } else {
-            ((paf::Module *) (temp_s0_4))->paf::Module::~Module();
-            operator delete((void *) (temp_s0_4));
-            D_0000981C = 0;
-        }
-    }
-    D_000097F0 -= 1;
-    return var_s2;
-}
-#endif
-
-#if FW_VERSION == 103
-s32 func_00005420(void) {
-    s32 temp_s0;
-    s32 temp_s0_2;
-    s32 temp_s0_3;
-    s32 temp_s0_4;
-    s32 temp_v0;
-    s32 var_s2;
-
-    var_s2 = 0;
-    if (D_00009AB8 == 1) {
-        temp_v0 = sceNetAdhocctlTerm();
-        var_s2 = temp_v0;
-        if (temp_v0 == 0) {
-
-        } else {
-            sce_paf_private_printf("sceNetAdhocctlTerm() failed. ret = %d\n", temp_v0);
-        }
-        temp_s0 = D_00009AE0;
-        if (temp_s0 == 0) {
-
-        } else {
-            ((paf::Module *) (temp_s0))->paf::Module::~Module();
-            operator delete((void *) (temp_s0));
-        }
-        temp_s0_2 = D_00009AEC;
-        D_00009AE0 = 0;
-        if (temp_s0_2 == 0) {
-
-        } else {
-            ((paf::Module *) (temp_s0_2))->paf::Module::~Module();
-            operator delete((void *) (temp_s0_2));
-        }
-        temp_s0_3 = D_00009AE8;
-        D_00009AEC = 0;
-        if (temp_s0_3 == 0) {
-
-        } else {
-            ((paf::Module *) (temp_s0_3))->paf::Module::~Module();
-            operator delete((void *) (temp_s0_3));
-        }
-        temp_s0_4 = D_00009AE4;
-        D_00009AE8 = 0;
-        if (temp_s0_4 == 0) {
-            D_00009AE4 = 0;
-        } else {
-            ((paf::Module *) (temp_s0_4))->paf::Module::~Module();
-            operator delete((void *) (temp_s0_4));
-            D_00009AE4 = 0;
-        }
-    }
-    D_00009AB8 -= 1;
-    return var_s2;
-}
-#endif
-
-#if FW_VERSION == 100
-s32 func_00005420(void) {
-    s32 temp_s0;
-    s32 temp_s0_2;
-    s32 temp_s0_3;
-    s32 temp_s0_4;
-    s32 temp_v0;
-    s32 var_s2;
-
-    var_s2 = 0;
-    if (D_000089A8 == 1) {
-        temp_v0 = sceNetAdhocctlTerm();
-        var_s2 = temp_v0;
-        if (temp_v0 == 0) {
-
-        } else {
-            sce_paf_private_printf("sceNetAdhocctlTerm() failed. ret = %d\n", temp_v0);
-        }
-        temp_s0 = D_000089D0;
-        if (temp_s0 == 0) {
-
-        } else {
-            ((paf::Module *) (temp_s0))->paf::Module::~Module();
-            operator delete((void *) (temp_s0));
-        }
-        temp_s0_2 = D_000089DC;
-        D_000089D0 = 0;
-        if (temp_s0_2 == 0) {
-
-        } else {
-            ((paf::Module *) (temp_s0_2))->paf::Module::~Module();
-            operator delete((void *) (temp_s0_2));
-        }
-        temp_s0_3 = D_000089D8;
-        D_000089DC = 0;
-        if (temp_s0_3 == 0) {
-
-        } else {
-            ((paf::Module *) (temp_s0_3))->paf::Module::~Module();
-            operator delete((void *) (temp_s0_3));
-        }
-        temp_s0_4 = D_000089D4;
-        D_000089D8 = 0;
-        if (temp_s0_4 == 0) {
-            D_000089D4 = 0;
-        } else {
-            ((paf::Module *) (temp_s0_4))->paf::Module::~Module();
-            operator delete((void *) (temp_s0_4));
-            D_000089D4 = 0;
-        }
-    }
-    D_000089A8 -= 1;
-    return var_s2;
-}
-#endif
-
 #if FW_VERSION == 282
 s32 func_0000602C(void) {
     s32 temp_s0;
@@ -2692,7 +2088,7 @@ s32 func_00006164(void) {
 }
 #endif
 
-#if FW_VERSION < 300
+#if FW_VERSION >= 201 && FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/dialogmain", func_00006174);
 
 INCLUDE_ASM("nonmatchings/dialogmain", func_000062D8);
@@ -2724,11 +2120,11 @@ s32 func_000065CC(void) {
 INCLUDE_ASM("nonmatchings/dialogmain", func_000066B4);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/dialogmain", func_00005838);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/dialogmain", func_00005874);
 #endif
 
@@ -2752,13 +2148,15 @@ INCLUDE_ASM("nonmatchings/dialogmain", func_0000670C);
 INCLUDE_ASM("nonmatchings/dialogmain", func_00006744);
 #endif
 
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/dialogmain", func_000069E0);
+#endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/dialogmain", func_00005B4C);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION == 201
 void func_00005B4C(s32 arg0) {
     func_00005874(arg0, 0x200, 0x110, 0x04000000);
 }
@@ -2783,23 +2181,25 @@ s32 func_00006BC4(void) {
 }
 
 INCLUDE_ASM("nonmatchings/dialogmain", func_00005970);
-#else
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 330
 INCLUDE_ASM("nonmatchings/dialogmain", func_00006A6C);
 #endif
 
-#if FW_VERSION < 150
-INCLUDE_RODATA("nonmatchings/dialogmain", D_00007D28);
-#endif
-
+#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/dialogmain", D_000095A0);
+#endif
 
 #if FW_VERSION >= 330
 INCLUDE_ASM("nonmatchings/dialogmain", func_00005A14);
-#else
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 330
 INCLUDE_ASM("nonmatchings/dialogmain", func_00006BC4);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 s32 func_00005DD8(void) {
     return D_00008A04;
 }
@@ -2815,9 +2215,7 @@ s32 func_00005DF0(void) {
 s32 func_00005DFC(void) {
     return D_00008A0C;
 }
-#endif
 
-#if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 282)
 s32 func_00005E08(s32 arg0) {
     if (arg0 != D_00008A00) {
         PhiPostSystemEvent(0x401, arg0, D_00008A00);
@@ -2826,25 +2224,7 @@ s32 func_00005E08(s32 arg0) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/dialogmain", func_00005E08);
-#endif
-
-#if FW_VERSION == 100
-s32 func_00005E08(s32 arg0) {
-    if (arg0 != D_00008A00) {
-        sce_paf_private_printf("ms status changed - %d\n", arg0);
-        PhiPostSystemEvent(0x401, arg0, D_00008A00);
-        D_00008A00 = arg0;
-        D_00008A08 += 1;
-    }
-    return 0;
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/dialogmain", func_00006AA4);
 
 s32 func_00006B38(void) {
@@ -2856,44 +2236,6 @@ INCLUDE_ASM("nonmatchings/dialogmain", func_00006B40);
 s32 func_00006B78(void) {
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/dialogmain", func_00005E78);
-#endif
-
-#if FW_VERSION == 100
-s32 func_00005E78(s32 arg0) {
-    if (arg0 != D_00008A04) {
-        sce_paf_private_printf("umd status changed - %d\n", arg0);
-        PhiPostSystemEvent(0x400, arg0, D_00008A04);
-        D_00008A04 = arg0;
-        D_00008A0C += 1;
-    }
-    return 0;
-}
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/dialogmain", func_000068A4);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/dialogmain", func_000069EC);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/dialogmain", func_000068AC);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/dialogmain", func_00006900);
-
-INCLUDE_ASM("nonmatchings/dialogmain", func_00006908);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/dialogmain", D_00008DB4);
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 330
@@ -2957,53 +2299,23 @@ s32 func_00006DF0(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 void func_00006DF8(void) {
     func_00006AA4(0);
 }
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || (FW_VERSION >= 282 && FW_VERSION < 330)
+#if FW_VERSION >= 282 && FW_VERSION < 330
 INCLUDE_ASM("nonmatchings/dialogmain", func_00006DF8);
 #endif
 
-#if FW_VERSION == 100
-void func_00006DF8(void) {
-    func_00005E78(1);
-    sceUmdActivate(1, &D_00007D28);
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 void func_00005F14(void) {
     func_00006E40();
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/dialogmain", func_00005F14);
-#endif
-
-#if FW_VERSION == 100
-void func_00005F14(void) {
-    func_00005E78(0);
-    sceUmdDeactivate(2, &D_00007D28);
-}
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/dialogmain", func_000069B8);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/dialogmain", func_00006BB8);
-#endif
 
-#if FW_VERSION < 103
-INCLUDE_ASM("nonmatchings/dialogmain", func_00005F40);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 282
 void func_00005F40(void) {
     func_00006E40();
 }
@@ -3021,41 +2333,7 @@ void func_00006E24(s32 arg0) {
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00008F28);
 
 INCLUDE_ASM("nonmatchings/dialogmain", func_00006E40);
-#endif
 
-#if FW_VERSION < 103
-INCLUDE_ASM("nonmatchings/dialogmain", func_00005F74);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/dialogmain", func_00006A98);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/dialogmain", func_00006B94);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/dialogmain", func_00006B2C);
-
-INCLUDE_ASM("nonmatchings/dialogmain", func_00006B78);
-
-INCLUDE_ASM("nonmatchings/dialogmain", func_00006C24);
-
-INCLUDE_ASM("nonmatchings/dialogmain", func_00006D04);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/dialogmain", func_00006BB0);
-#endif
-
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/dialogmain", func_00005FF8);
-
-INCLUDE_ASM("nonmatchings/dialogmain", func_000060FC);
-#endif
-
-#if FW_VERSION < 282
 void func_000062E4(void) {
     sceSystemFileFree();
 }
@@ -3103,39 +2381,19 @@ void func_00007468(void) {
 }
 #endif
 
-#if FW_VERSION < 330
+#if FW_VERSION >= 201 && FW_VERSION < 330
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00009674);
 
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00009690);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_RODATA("nonmatchings/dialogmain", D_00008BFC);
-
-INCLUDE_RODATA("nonmatchings/dialogmain", D_00008C34);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/dialogmain", D_00008ED8_v103);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00008FF0);
-#endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00008FE8);
-#endif
 
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/dialogmain", D_00009028_v150);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/dialogmain", D_0000904C);
-#endif
 
-#if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/dialogmain", func_00006300);
 #endif
 

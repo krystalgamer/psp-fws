@@ -1111,7 +1111,36 @@ u32 GetGp(void) {
     return gp;
 }
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+s32 _scePowerFreqInit(void) {
+    u32 fuse;
+
+    memset(&g_PowerFreq, 0, sizeof(ScePowerFrequency));
+    g_PowerFreq.scBusClockLowerLimit = 37;
+    g_PowerFreq.scBusClockUpperLimit = 166;
+    g_PowerFreq.scCpuClockLowerLimit = 1;
+    g_PowerFreq.pllClockLowerLimit = 1;
+    g_PowerFreq.scCpuClockUpperLimit = 333;
+    g_PowerFreq.pllClockUpperLimit = 333;
+    g_PowerFreq.cpuClockFrequencyInt = g_PowerFreq.pllClockFrequencyInt = 222;
+    g_PowerFreq.busClockFrequencyInt = 111;
+    g_PowerFreq.pllOutSelect = 3;
+    g_PowerFreq.isTachyonMaxVoltage = 0;
+    if (sceSysregGetTachyonVersion() < 0x140000) {
+        g_PowerFreq.tachyonDefaultVoltage = 0x400;
+        g_PowerFreq.tachyonMaxVoltage = 0;
+    } else {
+        fuse = sceSysregGetFuseConfig();
+        g_PowerFreq.tachyonMaxVoltage = ~fuse & 0x700;
+        g_PowerFreq.tachyonDefaultVoltage = 0xB00 - ((fuse & 0x3800) >> 3);
+    }
+    scePowerSetGeEdramRefreshMode(1);
+    g_PowerFreq.semaId = sceKernelCreateSema("ScePowerClock", 1, 1, 1, NULL);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/power", _scePowerFreqInit);
 #endif
 

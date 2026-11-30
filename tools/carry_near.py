@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Carry C functions to the opcode-identical functions of nearby firmware versions, under any name.
 
-    tools/carry_near.py MOD [MOD ...] [--vers 201,250] [--near 2] [--min-score 0.97] [--dry-run]
+    tools/carry_near.py MOD [MOD ...] [--vers 201,250 [--within]] [--near 2] [--min-score 0.97] [--dry-run]
     tools/carry_near.py --all            (every plain C module: no C++ units, no library TUs)
 
 For each version V of a module and each of the --near closest versions P on either side, every
@@ -83,7 +83,7 @@ def carry_module(mod, a):
     for V in vers:
         if not state[V][1]:
             continue
-        near = sorted((p for p in allv if p != V), key=lambda p: abs(p - V))
+        near = sorted((p for p in allv if p != V and (not a.within or p in vers)), key=lambda p: abs(p - V))
         below = [p for p in near if p < V][:a.near]
         above = [p for p in near if p > V][:a.near]
         for P in sorted(below + above, key=lambda p: abs(p - V)):
@@ -129,6 +129,7 @@ def main():
     ap.add_argument("modules", nargs="*")
     ap.add_argument("--all", action="store_true", help="every plain C module")
     ap.add_argument("--vers", type=lambda s: {int(x) for x in s.split(",")}, help="only carry into these versions")
+    ap.add_argument("--within", action="store_true", help="sources only from --vers too")
     ap.add_argument("--near", type=int, default=2, help="source versions on each side (default 2)")
     ap.add_argument("--min-score", type=float, default=0.97)
     ap.add_argument("--dry-run", action="store_true", help="only list the pairs")

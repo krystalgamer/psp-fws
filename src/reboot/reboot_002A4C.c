@@ -38,7 +38,15 @@ s32 func_00002A90(const char *s) {
     return len;
 }
 
-INCLUDE_ASM("nonmatchings/reboot_002A4C", func_00002AC4);
+u32 func_00002AC4(const char *s, u32 max) {
+    u32 i = 0;
+
+    if (s == NULL)
+        return 0;
+    for (; *s++ != '\0' && i < max; i++)
+        ;
+    return i;
+}
 
 INCLUDE_ASM("nonmatchings/reboot_002A4C", func_00002B0C);
 

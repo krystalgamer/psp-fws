@@ -31,11 +31,7 @@ INCLUDE_RODATA("nonmatchings/premo_plugin_011B50", D_0002A7C0);
 INCLUDE_RODATA("nonmatchings/premo_plugin_011B50", D_0002A7D0);
 #endif
 
-#if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_00011B70);
-#endif
-
-#if FW_VERSION == 352
+#if FW_VERSION >= 350
 s32 func_00011B70(void) {
     s32 var_v0;
     s32 var_v1;
@@ -52,13 +48,7 @@ s32 func_00011B70(void) {
     }
     return var_v1;
 }
-#endif
 
-#if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_00011BDC);
-#endif
-
-#if FW_VERSION == 352
 s32 func_00011BDC(void) {
     s32 var_v0;
 
@@ -69,13 +59,7 @@ s32 func_00011BDC(void) {
     }
     return var_v0;
 }
-#endif
 
-#if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_00011C14);
-#endif
-
-#if FW_VERSION == 352
 s32 func_00011C14(s32 arg0) {
     s32 temp_s1;
 
@@ -85,13 +69,7 @@ s32 func_00011C14(s32 arg0) {
     sceKernelSignalSema(D_0002CC00, 1);
     return temp_s1;
 }
-#endif
 
-#if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_00011C8C);
-#endif
-
-#if FW_VERSION == 352
 s32 func_00011C8C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_s0;
 
@@ -100,13 +78,7 @@ s32 func_00011C8C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     sceKernelSignalSema(D_0002CC00, 1);
     return temp_s0;
 }
-#endif
 
-#if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_00011D14);
-#endif
-
-#if FW_VERSION == 352
 s32 func_00011D14(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_s0;
 
@@ -115,13 +87,7 @@ s32 func_00011D14(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     sceKernelSignalSema(D_0002CC00, 1);
     return temp_s0;
 }
-#endif
 
-#if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_00011D9C);
-#endif
-
-#if FW_VERSION == 352
 s32 func_00011D9C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 temp_s0;
 
@@ -132,9 +98,7 @@ s32 func_00011D9C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     sceKernelSignalSema(D_0002CC00, 1);
     return temp_s0;
 }
-#endif
 
-#if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_00011E4C);
 
 INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_00011F80);
@@ -151,9 +115,25 @@ INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_00012A70);
 #endif
 
 #if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_00012BF8);
+void func_00012BF8(struct Unk_func_00012BF8_0 *arg0) {
+    struct Unk_func_00012BF8_temp_v0 *temp_v0;
 
-INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_00012C70);
+    temp_v0 = arg0->unk4;
+    if (temp_v0 != NULL) {
+        temp_v0->unk348 = 0;
+    }
+    func_000086F0((s32) ((u8 *)arg0 + 0xB4), 0);
+    func_000086F0((s32) ((u8 *)arg0 + 0x664), 0);
+    func_000086F0((s32) ((u8 *)arg0 + 0x660), 0);
+    func_0001391C((u8 *)arg0 + 0x66C, 0);
+    func_000086F0((s32) ((u8 *)arg0 + 0x6D4), 0);
+    func_000086F0((s32) ((u8 *)arg0 + 0x668), 0);
+}
+
+void func_00012C70(struct Unk_func_00012C70_0 *arg0) {
+    arg0->unk40 = 1;
+    func_00012BF8((Unk_func_00012BF8_0*) arg0);
+}
 #endif
 
 #if FW_VERSION == 352
@@ -178,11 +158,7 @@ void func_00012C70(struct Unk_func_00012C70_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_00012C94);
-#endif
-
-#if FW_VERSION == 352
+#if FW_VERSION >= 350
 void func_00012C94(struct Unk_func_00012C94_0 *arg0) {
     if (arg0->unk664 != 0) {
         arg0->unk40 = 0;
@@ -266,9 +242,14 @@ INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_000139FC);
 #endif
 
 #if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_00013A24);
+void func_00013A24(M2C_UNK **arg0) {
+    *arg0 = &D_0002A9A8;
+}
 
-INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_00013A34);
+void func_00013A34(M2C_UNK **arg0) {
+    *arg0 = &D_0002A9A8;
+    operator delete((void *) ((s32) arg0));
+}
 #endif
 
 #if FW_VERSION == 352

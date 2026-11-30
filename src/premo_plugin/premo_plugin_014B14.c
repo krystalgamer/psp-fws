@@ -3,11 +3,7 @@
 #include "common.h"
 #include "premo_plugin_decls.h"
 
-#if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_014B14", func_00014B14);
-#endif
-
-#if FW_VERSION == 352
+#if FW_VERSION >= 350
 void func_00014B14(struct Unk_func_00014B14_0 *arg0) {
     s32 temp_a0;
     s32 temp_a0_2;
@@ -41,9 +37,7 @@ void func_00014B14(struct Unk_func_00014B14_0 *arg0) {
         arg0->unk14 = 0;
     }
 }
-#endif
-
-#if FW_VERSION < 350
+#else
 void func_00014B14(struct Unk_func_00014B14_0 *arg0) {
     s32 temp_v0;
     s32 temp_v0_2;
@@ -73,11 +67,7 @@ void func_00014B14(struct Unk_func_00014B14_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_014B14", func_00014BC0);
-#endif
-
-#if FW_VERSION == 352
+#if FW_VERSION >= 350
 void func_00014BC0(struct Unk_func_00014BC0_0 *arg0) {
     s32 temp_a0;
     s32 temp_a0_2;
@@ -111,9 +101,7 @@ void func_00014BC0(struct Unk_func_00014BC0_0 *arg0) {
         arg0->unk14 = 0;
     }
 }
-#endif
-
-#if FW_VERSION < 350
+#else
 void func_00014BC0(struct Unk_func_00014BC0_0 *arg0) {
     s32 temp_v0;
     s32 temp_v0_2;
@@ -268,11 +256,7 @@ INCLUDE_ASM("nonmatchings/premo_plugin_014B14", func_00016238);
 
 INCLUDE_ASM("nonmatchings/premo_plugin_014B14", func_00016390);
 
-#if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_014B14", func_000163CC);
-#endif
-
-#if FW_VERSION == 352
+#if FW_VERSION >= 350
 s32 func_000163CC(struct Unk_func_000163CC_0 *arg0, s32 arg1) {
     struct Unk_func_000163CC_temp_v0 *temp_v0;
 
@@ -283,9 +267,7 @@ s32 func_000163CC(struct Unk_func_000163CC_0 *arg0, s32 arg1) {
     }
     return 0;
 }
-#endif
-
-#if FW_VERSION < 350
+#else
 s32 func_000163CC(struct Unk_func_000163CC_0 *arg0, s32 arg1) {
     struct Unk_func_000163CC_temp_v0 *temp_v0;
 
@@ -440,11 +422,7 @@ INCLUDE_ASM("nonmatchings/premo_plugin_014B14", func_000106BC);
 INCLUDE_ASM("nonmatchings/premo_plugin_014B14", func_00017E74);
 #endif
 
-#if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_014B14", func_00017F2C);
-#endif
-
-#if FW_VERSION == 352
+#if FW_VERSION >= 350
 s32 func_00017F2C(struct Unk_func_00017F2C_0 *arg0) {
     s32 temp_v0;
     s32 temp_v0_2;
@@ -461,9 +439,7 @@ s32 func_00017F2C(struct Unk_func_00017F2C_0 *arg0) {
     }
     return 0;
 }
-#endif
-
-#if FW_VERSION < 350
+#else
 s32 func_00017F2C(struct Unk_func_00017F2C_0 *arg0) {
     s32 temp_v0;
     s32 temp_v0_2;
@@ -485,7 +461,14 @@ s32 func_00017F2C(struct Unk_func_00017F2C_0 *arg0) {
 INCLUDE_ASM("nonmatchings/premo_plugin_014B14", func_00017F88);
 
 #if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_014B14", func_00018058);
+s32 func_00018058(struct Unk_func_00018058_0 *arg0) {
+    s32 temp_a1;
+
+    temp_a1 = arg0->unk7C;
+    arg0->unk7C = 0;
+    arg0->unk6C = (s32) (arg0->unk6C + temp_a1);
+    return temp_a1;
+}
 #endif
 
 #if FW_VERSION < 350
@@ -755,17 +738,11 @@ s32 func_0001851C(void) {
     return 0;
 }
 
-#if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_014B14", func_00018524);
-#endif
-
-#if FW_VERSION == 352
+#if FW_VERSION >= 350
 s32 func_00018524(struct Unk_func_00018524_0 *arg0) {
     return arg0->unk74;
 }
-#endif
-
-#if FW_VERSION < 350
+#else
 s32 func_00018524(struct Unk_func_00018524_0 *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x6C);
 }

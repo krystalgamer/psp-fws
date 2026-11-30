@@ -126,19 +126,13 @@ void func_0000994C(struct Unk_func_0000994C_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_00009990);
-#endif
-
-#if FW_VERSION == 352
+#if FW_VERSION >= 350
 void func_00009990(s32 arg0) {
     func_0000AA44();
     func_0000A41C(arg0, 0);
     func_00009FB4(arg0, 0);
 }
-#endif
-
-#if FW_VERSION < 350
+#else
 void func_00009990(s32 arg0) {
     func_0000AA44();
     func_00006544(arg0, 0);
@@ -148,19 +142,13 @@ void func_00009990(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_000099CC);
-#endif
-
-#if FW_VERSION == 352
+#if FW_VERSION >= 350
 void func_000099CC(s32 arg0) {
     func_0000AA44();
     func_0000A41C(arg0, 0);
     func_00009FB4(arg0, 0);
 }
-#endif
-
-#if FW_VERSION < 350
+#else
 void func_000099CC(s32 arg0) {
     func_0000AA44();
     func_00006544(arg0, 0);
@@ -180,13 +168,7 @@ INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_00009AAC);
 INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_00009B3C);
 
 INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_00009BC8);
-#endif
 
-#if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_00009C5C);
-#endif
-
-#if FW_VERSION == 352
 void func_00009C5C(void) {
     if (D_0002CB38 == 0) {
 
@@ -197,13 +179,7 @@ void func_00009C5C(void) {
         D_0002CB34->unk4 = -1;
     }
 }
-#endif
 
-#if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_00009CA4);
-#endif
-
-#if FW_VERSION == 352
 void func_00009CA4(s32 arg0) {
     struct Unk_func_00009CA4_temp_v0 *temp_v0;
 
@@ -319,11 +295,9 @@ INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_0000A580);
 
 #if FW_VERSION >= 350 && FW_VERSION < 352
 INCLUDE_RODATA("nonmatchings/premo_plugin_009598", D_0002A208);
-
-INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_0000A91C);
 #endif
 
-#if FW_VERSION == 352
+#if FW_VERSION >= 350
 void func_0000A91C(struct Unk_func_0000A91C_0 *arg0) {
     s32 temp_v0;
 
@@ -333,9 +307,7 @@ void func_0000A91C(struct Unk_func_0000A91C_0 *arg0) {
         arg0->unk8 = 0;
     }
 }
-#endif
-
-#if FW_VERSION < 350
+#else
 void func_0000A91C(struct Unk_func_0000A91C_0 *arg0) {
     s32 temp_v0;
 
@@ -717,27 +689,15 @@ INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_0000D50C);
 
 INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_0000D640);
 
-#if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_0000D6D4);
-#endif
-
-#if FW_VERSION == 352
+#if FW_VERSION >= 350
 void func_0000D6D4(void) {
     D_0002CB68 = 0;
 }
-#endif
 
-#if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_0000D6E0);
 
 INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_0000D780);
-#endif
 
-#if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_0000D890);
-#endif
-
-#if FW_VERSION == 352
 s32 func_0000D890(void) {
     void *temp_s0;
 
@@ -749,21 +709,82 @@ s32 func_0000D890(void) {
 #endif
 
 #if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_0000D8D4);
+void func_0000D8D4(void) {
+    s32 temp_v0;
+    void *temp_s0;
 
-INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_0000D9B8);
+    temp_v0 = func_00002478();
+    func_00004C2C(temp_v0 + 4, 1);
+    func_00001650(0x10000000, 0);
+    func_000093BC();
+    if (M2C_FIELD(temp_v0, u8 *, 0x274) == 0) {
+        if (func_000019A0() == 0) {
+            temp_s0 = func_00009A08();
+            if (((s32) paf::View::Find((char const*) (&D_0002A44C))) != 0) {
+                func_00009380();
+                func_0000A008((s32) temp_s0, 0, (s32) &func_0000D9E8);
+                func_000093BC();
+            } else {
+                func_00009460();
+                func_00009380();
+                func_00001608(0x01000000, 0);
+                func_00009D04((s32) temp_s0, (s32) &func_0000D9E8, (s32) func_0000D9B8);
+            }
+        }
+    }
+}
+
+void func_0000D9B8(void) {
+    func_00001650(0x01000000, 0);
+    func_000093BC();
+    func_0000948C();
+}
 
 INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_0000D9E8);
 
 INCLUDE_RODATA("nonmatchings/premo_plugin_009598", D_0002A484);
 
-INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_0000DB64);
+void func_0000DB64(void) {
+    func_00001650(0x20000, 0);
+    func_000093BC();
+    func_0000948C();
+    func_0000D780(1);
+}
 
-INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_0000DB9C);
+void func_0000DB9C(void) {
+    func_00009460();
+    func_00009380();
+    func_00001608(0x20000, 0);
+    func_0000A41C(func_00009A08(), (s32) func_0000DB64);
+}
 
-INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_0000DBE4);
+void func_0000DBE4(void) {
+    s32 temp_s0;
 
-INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_0000DC60);
+    func_000093BC();
+    func_0000948C();
+    func_00001650(0x10000, 0);
+    if (func_000019A0() != 0) {
+
+    } else {
+        func_0000A91C(func_00009A08());
+        temp_s0 = func_00002478() + 4;
+        func_00004C2C(temp_s0, 1);
+        func_00004D30(temp_s0);
+    }
+}
+
+void func_0000DC60(void) {
+    func_00009460();
+    func_00009380();
+    func_00001608(0x10000, 0);
+    if (func_000019A0() != 0) {
+        func_0000DBE4();
+    } else {
+        func_0000A1B4(func_00009A08(), (s32) func_0000DB9C, (s32) func_0000DBE4);
+        D_0002CB68 = 1;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_0000DCD8);
 
@@ -773,9 +794,13 @@ INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_0000DD24);
 #if FW_VERSION == 351
 INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_0000DE58);
 
-INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_0000DF70);
+void func_0000DF70(void) {
+    func_0000DE58(1, 0xFFFF);
+}
 
-INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_0000DF90);
+void func_0000DF90(void) {
+    func_0000DE58(0, 0xFFFF);
+}
 
 INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_0000DFB0);
 
@@ -892,29 +917,15 @@ INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_0000DD24);
 
 #if FW_VERSION == 350 || FW_VERSION == 352
 INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_0000DE58);
-#endif
 
-#if FW_VERSION == 350
-INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_0000DF70);
-#endif
-
-#if FW_VERSION == 352
 void func_0000DF70(void) {
     func_0000DE58(1, 0xFFFF);
 }
-#endif
 
-#if FW_VERSION == 350
-INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_0000DF90);
-#endif
-
-#if FW_VERSION == 352
 void func_0000DF90(void) {
     func_0000DE58(0, 0xFFFF);
 }
-#endif
 
-#if FW_VERSION == 350 || FW_VERSION == 352
 INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_0000DFB0);
 #endif
 
@@ -1071,7 +1082,9 @@ void func_0000F760(void) {
 #endif
 
 #if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_0000F850);
+void func_0000F850(void) {
+    func_0000ECCC(1);
+}
 #endif
 
 #if FW_VERSION < 350
@@ -1314,7 +1327,8 @@ INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_00010994);
 #endif
 
 #if FW_VERSION >= 350 && FW_VERSION < 352
-INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_00010CC4);
+void func_00010CC4(void) {
+}
 
 INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_00010CCC);
 
@@ -1322,7 +1336,17 @@ INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_00010CF0);
 
 INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_00010DB8);
 
-INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_00010E4C);
+void func_00010E4C(void) {
+    struct Unk_func_00010E4C_temp_v0 *temp_v0;
+
+    temp_v0 = func_00002478();
+    if (temp_v0->unk314 != 0) {
+
+    } else if (func_000090E0((u8 *)temp_v0 + 0x240, 4) != 0x800201AF) {
+        func_00006E3C((s32) temp_v0, 3);
+        func_00010DB8();
+    }
+}
 #endif
 
 #if FW_VERSION < 330

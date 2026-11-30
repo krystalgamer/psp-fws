@@ -72,7 +72,10 @@ typedef struct SceSysEventHandler {
     s32 reserved[9];
 } SceSysEventHandler;
 
-#if FW_VERSION == 260
+#if FW_VERSION == 352
+extern s32 D_0000384C;
+#endif
+#if FW_VERSION == 260 || FW_VERSION == 201 || FW_VERSION == 271
 extern s32 D_0000394C;
 #endif
 extern SceAudio g_audio;

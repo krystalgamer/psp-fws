@@ -22,7 +22,34 @@ INCLUDE_ASM("nonmatchings/loadexec", func_000001A8);
 
 INCLUDE_ASM("nonmatchings/loadexec", func_00000578);
 
-INCLUDE_ASM("nonmatchings/loadexec", func_00000924);
+u32 func_00000924(char **pp) {
+    char *p = *pp;
+    u32 v = 0;
+    s32 c;
+
+    while (*p == ' ' || *p == '\t') {
+        p++;
+    }
+    if (*p == '0' && (p[1] == 'x' || p[1] == 'X')) {
+        p += 2;
+    }
+    for (;;) {
+        c = *p++;
+        if ((u32)(c - '0') < 10) {
+            c -= '0';
+        } else if ((u32)(c - 'a') < 6) {
+            c -= 'a' - 10;
+        } else if ((u32)(c - 'A') < 6) {
+            c -= 'A' - 10;
+        } else {
+            break;
+        }
+        v = v * 16 + c;
+    }
+    p--;
+    *pp = p;
+    return v;
+}
 #endif
 
 #if FW_VERSION == 150
@@ -32,7 +59,34 @@ INCLUDE_RODATA("nonmatchings/loadexec", D_00002B70);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/loadexec", func_00000130);
+u32 func_00000130(char **pp) {
+    char *p = *pp;
+    u32 v = 0;
+    s32 c;
+
+    while (*p == ' ' || *p == '\t') {
+        p++;
+    }
+    if (*p == '0' && (p[1] == 'x' || p[1] == 'X')) {
+        p += 2;
+    }
+    for (;;) {
+        c = *p++;
+        if ((u32)(c - '0') < 10) {
+            c -= '0';
+        } else if ((u32)(c - 'a') < 6) {
+            c -= 'a' - 10;
+        } else if ((u32)(c - 'A') < 6) {
+            c -= 'A' - 10;
+        } else {
+            break;
+        }
+        v = v * 16 + c;
+    }
+    p--;
+    *pp = p;
+    return v;
+}
 
 INCLUDE_ASM("nonmatchings/loadexec", func_00000214);
 
@@ -428,9 +482,17 @@ s32 sceKernelRegisterExitCallback(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/loadexec", sceKernelUnregisterExitCallback);
+#if FW_VERSION == 103
+s32 sceKernelUnregisterExitCallback(void) {
+    return sceKernelRegisterExitCallback(0);
+}
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/loadexec", sceKernelUnregisterExitCallback);
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/loadexec", sceKernelCheckExitCallback);
 #endif
 

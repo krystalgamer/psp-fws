@@ -10,5 +10,3 @@ void func_0000FBD8(void) {
         (*p)();
     }
 }
-
-INCLUDE_ASM("nonmatchings/osk_plugin_crtend", func_0000FC30);

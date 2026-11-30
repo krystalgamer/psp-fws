@@ -1,5 +1,6 @@
 {
  "funcs": {
+  "LoadExecForKernel_2AC9954B": "s32 LoadExecForKernel_2AC9954B(s32);",
   "LoadExecForKernel_6D8D3A3A": "void LoadExecForKernel_6D8D3A3A(s32 arg0, s32 arg1);",
   "LoadExecForUser_2AC9954B": "s32 LoadExecForUser_2AC9954B(s32);",
   "LoadExecForUser_D1FB50DC": "s32 LoadExecForUser_D1FB50DC(s32);",

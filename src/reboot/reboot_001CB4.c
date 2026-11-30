@@ -52,9 +52,13 @@ s32 func_00001BCC(u32 bit) {
     return 0x80020001;
 }
 #else
-INCLUDE_ASM("nonmatchings/reboot_001CB4", func_00001D20);
+void func_00001D20(s32 arg0) {
+    func_00001D80(arg0, 1);
+}
 
-INCLUDE_ASM("nonmatchings/reboot_001CB4", func_00001D3C);
+void func_00001D3C(s32 arg0) {
+    func_00001D80(arg0, 0);
+}
 #endif
 
 s32 func_00001D58(void) {
@@ -89,7 +93,25 @@ INCLUDE_ASM("nonmatchings/reboot_001CB4", func_00002938);
 
 INCLUDE_ASM("nonmatchings/reboot_001CB4", func_00002964);
 
-INCLUDE_ASM("nonmatchings/reboot_001CB4", func_0000298C);
+void *func_0000298C(void *dst, const void *src, s32 n) {
+    u8 *d;
+    const u8 *s;
+
+    d = dst;
+    s = src;
+    if (dst == NULL)
+        return NULL;
+    if (d >= s) {
+        for (n--; n >= 0; n--)
+            d[n] = s[n];
+    } else {
+        while (n > 0) {
+            *d++ = *s++;
+            n--;
+        }
+    }
+    return dst;
+}
 
 void func_00002A00(u8 *arg0, u8 *arg1) {
     u8 *var_a0;

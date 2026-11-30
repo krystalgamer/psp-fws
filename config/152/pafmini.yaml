@@ -84,9 +84,17 @@ segments:
       - [0xCD938, c, pafmini_0AD564]
       - [0xD7DA0, c, pafmini_0BB9C0]
       - [0xDEC94, c, pafmini_152_libgu]
-      - [0xE5E04, c, pafmini_152_libgum]
+      - [0xE2B80, c, pafmini_152_libgum]
       - [0xE5F78, c, pafmini_0E5EF8]
+      - [0xE603C, c, pafmini_152_libwave]
+      - [0xE7B80, c, pafmini_152_tail]
       - [0xE8020, c, pafmini_crtend]
+      - [0xE8078, c, pafmini_addsub_df]
+      - [0xE849C, c, pafmini_mul_df]
+      - [0xE8814, c, pafmini_x0FB174]
+      - [0xE889C, c, pafmini__pack_df]
+      - [0xE8B3C, c, pafmini__unpack_df]
+      - [0xE8C58, c, pafmini__fpcmp_parts_df]
       - { start: 0xE8DBC, type: asm, name: fini, linker_section: .fini }
       - { start: 0xE8DD8, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0xE8FC0, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
@@ -119,8 +127,9 @@ segments:
       - [0xF9514, .rodata, pafmini_0AD564]
       - [0xF9ABC, .rodata, pafmini_0BB9C0]
       - [0xFA61C, .rodata, pafmini_152_libgu]
-      - [0xFAECC, .rodata, pafmini_0E5EF8]
-      - [0xFAEDC, .rodata, pafmini_crtend]
+      - [0xFAE8C, .rodata, pafmini_152_libgum]
+      - [0xFAECC, .rodata, pafmini_152_libwave]
+      - [0xFAEDC, .rodata, pafmini__fpcmp_parts_df]
   - name: pafmini_seg1
     type: code
     start: 0xFAF50

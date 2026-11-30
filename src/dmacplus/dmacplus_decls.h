@@ -57,6 +57,7 @@ s32 func_0000177C(void);
 s32 func_00001798(void);
 s32 func_00001A64(void);
 s32 func_00001A70(s32 arg0);
+s32 func_00002528(SceUID fd, const void *data, SceSize size, s32 async);
 s32 module_reboot_before(void);
 s32 module_start(void);
 s32 sceDmacplusAvcEnd(void);

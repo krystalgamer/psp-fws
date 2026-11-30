@@ -56,10 +56,17 @@ segments:
       - { start: 0xA0, type: asm, name: init, linker_section: .init }
       - [0xC4, c, osk_plugin]
       - [0xFC54, c, osk_plugin_crtend]
+      - [0xFCAC, c, osk_plugin___extendsfdf2]
       - [0xFCF8, c, osk_plugin_addsub_df]
       - [0x1011C, c, osk_plugin_mul_df]
       - [0x10494, c, osk_plugin_div_df]
       - [0x106B8, c, osk_plugin_x010BE4]
+      - [0x10740, c, osk_plugin___make_dp]
+      - [0x10774, c, osk_plugin___truncdfsf2]
+      - [0x107EC, c, osk_plugin___unpack_f]
+      - [0x108B0, c, osk_plugin___make_fp]
+      - [0x108E0, c, osk_plugin__pack_df]
+      - [0x10B48, c, osk_plugin__unpack_df]
       - [0x10C5C, c, osk_plugin_fpcmp_parts_df]
       - [0x10DC0, c, osk_plugin_x010D44]
       - { start: 0x10EF0, type: asm, name: fini, linker_section: .fini }

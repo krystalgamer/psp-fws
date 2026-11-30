@@ -278,11 +278,16 @@ OPTS = ("-O2", "-O1", "-Os", "-O0", "-O3", "-O2 -frename-registers", "-Os -frena
         "-O1 -frename-registers")
 
 
+def _is_sym(symname, name):
+    """NAME or, in C++ units, a free function NAME mangled (`_Z<len>NAME<params>`)."""
+    return symname == name or (name is not None and symname.startswith(f"_Z{len(name)}{name}"))
+
+
 def text_sec(elf, name):
     """Name of the section holding function NAME: `.text`, or `.text.NAME` under -ffunction-sections."""
     symtab = elf.get_section_by_name(".symtab")
     for sym in symtab.iter_symbols() if symtab and name else []:
-        if sym.name == name and sym["st_info"]["type"] == "STT_FUNC" and isinstance(sym["st_shndx"], int):
+        if _is_sym(sym.name, name) and sym["st_info"]["type"] == "STT_FUNC" and isinstance(sym["st_shndx"], int):
             sec = elf.get_section(sym["st_shndx"]).name
             if sec.startswith(".text"):
                 return sec
@@ -300,7 +305,7 @@ def func_range(elf, name):
         return 0, None
     symtab = elf.get_section_by_name(".symtab")
     for sym in symtab.iter_symbols() if symtab else []:
-        if sym.name == name and sym["st_info"]["type"] == "STT_FUNC" and sym["st_size"]:
+        if _is_sym(sym.name, name) and sym["st_info"]["type"] == "STT_FUNC" and sym["st_size"]:
             return sym["st_value"], sym["st_value"] + sym["st_size"]
     return 0, None
 

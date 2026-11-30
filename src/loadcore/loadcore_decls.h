@@ -333,7 +333,7 @@ s32 func_00004D14(s32 arg0);
 s32 func_00004D24(void);
 void func_00004DBC(SceModule *mod);
 s32 func_000051C0(s32 arg0);
-s32 func_00005338(const char *a, const char *b); /* strcmp */
+s32 func_00005338(const char *s1, const char *s2);
 void func_000054D0(void);
 s32 func_000056D8(s32, s32, s32, s32, s32, s32);
 u8 *func_000057D0(u8 *arg0, u8 *arg1);
@@ -348,7 +348,7 @@ s32 func_00006274(SceSysmemUidCB *type, const char *name, s32 k1, SceSysmemUidCB
 s32 func_00006284(SceUID uid, SceSysmemUidCB *type, SceSysmemUidCB **cb);
 s32 func_0000630C(struct Unk_func_0000630C_0 *arg0);
 u8 *func_00006434(u8 *arg0, u8 *arg1);
-char *func_0000646C(char *dst, const char *src, s32 n); /* strncpy */
+char *func_0000646C(char *dst, const char *src, s32 n);
 s32 func_00006550(const char *s);
 s32 func_0000665C(void); /* sceKernelLoadCoreLock */
 s32 func_00006688(); /* sceKernelLoadCoreUnlock(intr) */

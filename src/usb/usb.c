@@ -2051,7 +2051,53 @@ INCLUDE_RODATA("nonmatchings/usb", D_0000A690);
 INCLUDE_RODATA("nonmatchings/usb", D_0000A6B0);
 #endif
 
+#if FW_VERSION < 271
+s32 sceUsbGetDrvState(const char *name) {
+    u32 timeout = 1000000;
+    u32 oldK1;
+    s32 len;
+    s32 ret;
+
+    if (name == NULL) {
+        Kprintf(D_0000A5D4);
+        return 0x80000103;
+    }
+    oldK1 = shiftK1Noreorder();
+    if (sceKernelIsIntrContext() != 0) {
+        Kprintf(D_0000A46C);
+        setK1(oldK1);
+        return 0x80000030;
+    }
+    len = strlen(name);
+    ret = k1IsUserMode() && (s32)(((u32)name | len) | ((u32)name + len)) < 0;
+    if (ret) {
+        Kprintf(D_0000A690);
+        setK1(oldK1);
+        return 0x80000103;
+    }
+    ret = sceKernelWaitSema(g_usbbd.sema, 1, &timeout);
+    if (ret < 0) {
+        Kprintf(D_0000A5A4, ret);
+        setK1(oldK1);
+        return ret;
+    }
+    if (strncmp(name, D_0000A4C0, 12) == 0) {
+        ret = (g_usbbd.started == 1) ? 1 : 2;
+    } else if (func_00008244(g_usbbd.drivers, name) != NULL) {
+        ret = 1;
+    } else if (func_00008244(g_usbbdRegistered, name) != NULL) {
+        ret = 2;
+    } else {
+        Kprintf("usbbd ERROR : cannot find specified driver : %s\n", name);
+        ret = 0x80243005;
+    }
+    sceKernelSignalSema(g_usbbd.sema, 1);
+    setK1(oldK1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/usb", sceUsbGetDrvState);
+#endif
 
 SceUsbdDriver *func_00008244(SceUsbdDriver *list, const char *name) {
     while (list != NULL) {

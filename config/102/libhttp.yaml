@@ -55,6 +55,8 @@ segments:
     subsegments:
       - [0x80, c, libhttp]
       - [0xCA10, c, libhttp_strtol]
+      - [0xCC74, c, libhttp_udivdi3]
+      - [0xD1C4, c, libhttp_umoddi3]
       - { start: 0xD74C, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0xDA2C, type: prxpad, order: .text }
       - { start: 0xDA30, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
@@ -68,7 +70,7 @@ segments:
       - { start: 0xDDE8, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - { start: 0xDF58, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - [0xDFB8, .rodata, libhttp]
-      - [0xE45C, .rodata, libhttp_strtol]
+      - [0xE45C, .rodata, libhttp_umoddi3]
       - { start: 0xE55C, type: prxpad, order: .rodata }
   - name: libhttp_seg1
     type: code

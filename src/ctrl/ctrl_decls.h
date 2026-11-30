@@ -58,6 +58,9 @@ extern s32 D_000027A4;
 extern s32 D_000027A8;
 extern s32 D_000027AC;
 extern s32 D_000027B0;
+#if FW_VERSION == 201
+extern M2C_UNK func_00000334;
+#endif
 
 s32 func_00000804(s32, s32, s32);
 s32 func_000011E4(void);
@@ -67,6 +70,9 @@ s32 func_00001208(void);
 s32 func_00001214(void);
 s32 func_00001220(void);
 s32 func_00001298(s32, s32, s32);
+#if FW_VERSION == 271
+s32 func_00001544(void);
+#endif
 s32 func_00001548(void);
 s32 func_00001554(void);
 s32 func_00001560(void);
@@ -77,6 +83,9 @@ s32 func_00001600(void);
 s32 func_0000161C(s32, s32, s32);
 s32 module_reboot_before(void);
 s32 module_start(void);
+#if FW_VERSION == 201
+s32 sceCtrlClearRapidFire(u32 slot);
+#endif
 M2C_UNK sceCtrlEnd();
 s32 sceCtrlGetIdleCancelKey(s32 *arg0, s32 *arg1, s32 *arg2, s32 *arg3);
 s32 sceCtrlGetSuspendingExtraSamples(void);
@@ -85,6 +94,9 @@ s32 sceCtrlPeekBufferNegative(void *arg0, s32 arg1);
 s32 sceCtrlPeekBufferPositive(void *arg0, s32 arg1);
 s32 sceCtrlReadBufferNegative(void *arg0, s32 arg1);
 s32 sceCtrlReadBufferPositive(void *arg0, s32 arg1);
+#if FW_VERSION == 201
+s32 sceCtrlResume(void);
+#endif
 s32 sceCtrlSetIdleCancelKey(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 sceCtrlSetPollingMode(s8 arg0);
 s32 sceCtrlSetSuspendingExtraSamples(u32 arg0);
@@ -92,7 +104,16 @@ s32 sceCtrl_driver_CC70B61E(void);
 void sceKernelCpuResumeIntr(s32);
 s32 sceKernelCpuSuspendIntr(void);
 s32 sceKernelDisableSubIntr(s32, s32);
+#if FW_VERSION == 201
+s32 sceKernelEnableSubIntr(s32, s32);
+#endif
 s32 sceKernelSetEventFlag(s32, u32);
+#if FW_VERSION == 201
+s32 sceSTimerSetHandler(s32, s32, s32, void *);
+#endif
+#if FW_VERSION == 201
+s32 sceSTimerStartCount(s32);
+#endif
 s32 sceSTimerStopCount(s32);
 
 #endif

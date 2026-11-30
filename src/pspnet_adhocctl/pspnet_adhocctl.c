@@ -940,7 +940,20 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00004BCC);
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000051DC);
+s32 func_000051DC(const char *s1, const char *s2, s32 n) {
+    if (s1 == NULL || s2 == NULL) {
+        if (s1 == s2)
+            return 0;
+        return (s1 == NULL) ? -1 : 1;
+    }
+    n--;
+    while (n >= 0 && *s1 == *s2++) {
+        if (*s1++ == 0)
+            return 0;
+        n--;
+    }
+    return (n < 0) ? 0 : *s1 - *(s2 - 1);
+}
 #endif
 
 #if FW_VERSION < 151
@@ -976,35 +989,9 @@ u8 *func_00004D58(u8 *arg0, u8 *arg1) {
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00004D90);
 #endif
 
-#if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00004DC4);
-
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00004E48);
-
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00005190);
-
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000051F8);
-
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_0000526C);
-
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000055E4);
-
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_0000566C);
-
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00005748);
-
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00005818);
-
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00005AB4);
-
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00005BD0);
-#endif
-
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00005750);
-#endif
 
-#if FW_VERSION < 150 || FW_VERSION >= 282
 INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_00006138);
 
 INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_00006140);
@@ -1012,41 +999,7 @@ INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_00006140);
 INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_00006144);
 
 INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_00006284);
-#endif
 
-#if FW_VERSION < 150
-INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_00006310);
-
-INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_00006314);
-
-INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_00006318);
-
-INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_0000631C);
-
-INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_00006320);
-
-INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_00006324);
-
-INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_00006328);
-
-INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_0000632C);
-
-INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_00006330);
-
-INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_00006334);
-
-INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_00006338);
-
-INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_0000633C);
-
-INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_00006340);
-
-INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_00006344);
-
-INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_00006348);
-#endif
-
-#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_0000581C);
 
 void func_00005870(void) {

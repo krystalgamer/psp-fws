@@ -903,7 +903,8 @@ def once(retrying=False):
                 return None
             v, k = max(cand)
             # another name for the same address is built: an alias, not a missing function
-            return k if k not in have_syms and v not in built_addrs else None
+            # already an entry (placing it again would change nothing): not the cause
+            return k if k not in have_syms and v not in built_addrs and k not in new_asm_names() else None
         def relocate_intruder():
             """A NEW-only asm entry built at the first displaced address but expected later (placed out of order by
             the alignment): move it after the function NEW has before it. True if moved."""
@@ -924,20 +925,49 @@ def once(retrying=False):
                 prevs = sorted((v_, n_) for n_, v_ in exp.items() if v_ < exp[x] and n_ in built_at and n_ != x)
                 for cf in cfiles:
                     ents = FM.parse(cf.read_text(), S2)
-                    idx = [i for i, e in enumerate(ents) if e.kind == "asm" and e.name == x and e.vers == NV]
+                    idx = [i for i, e in enumerate(ents) if e.kind in ("asm", "rodata") and e.name == x and e.vers == NV]
                     if not idx:
                         continue
                     ent = ents.pop(idx[0])
-                    names = {e.name for e in ents if nv in e.vers and e.kind in ("asm", "cfunc")}
+                    kinds = ("rodata",) if ent.kind == "rodata" else ("asm", "cfunc")
+                    names = {e.name for e in ents if nv in e.vers and e.kind in kinds}
                     anchor = next((n_ for _, n_ in reversed(prevs) if n_ in names), None)
                     if anchor is None:
                         break
-                    j = max(i for i, e in enumerate(ents) if nv in e.vers and e.kind in ("asm", "cfunc") and e.name == anchor)
+                    j = max(i for i, e in enumerate(ents) if nv in e.vers and e.kind in kinds and e.name == anchor)
                     ents.insert(j + 1, ent)
                     cf.write_text(FM.emit(FM.dedupe(ents), S2))
                     print(f"  {x}: moved after {anchor} in {new}")
                     moved_any = True
                     break
+                else:
+                    # rodata NEW's split migrated into an asm function placed before its shared neighbour: keep it
+                    # unmigrated and include it after the rodata NEW has before it
+                    if not x.startswith("D_") or any(re.search(rf"^INCLUDE_RODATA\([^)]*\b{x}\)", cf.read_text(), re.M) for cf in cfiles):
+                        continue
+                    best_ = None
+                    for cf in cfiles:
+                        names = {e.name for e in FM.parse(cf.read_text(), S2) if nv in e.vers and e.kind == "rodata"}
+                        an = next(((v_, n_) for v_, n_ in reversed(prevs) if n_ in names), None)
+                        if an and (best_ is None or an[0] > best_[0]):
+                            best_ = (an[0], an[1], cf)
+                    for cf in ([best_[2]] if best_ else []):
+                        ents = FM.parse(cf.read_text(), S2)
+                        anchor = best_[1]
+                        j = max(i for i, e in enumerate(ents) if nv in e.vers and e.kind == "rodata" and e.name == anchor)
+                        ents.insert(j + 1, FM.Entry(NV, "rodata", x, f'INCLUDE_RODATA("nonmatchings/{cf.stem}", {x});\n'))
+                        cf.write_text(FM.emit(FM.dedupe(ents), S2))
+                        st_ = symf.read_text() if symf.exists() else ""
+                        m_ = re.search(rf"^{x} = [^\n]*", st_, re.M)
+                        if m_:
+                            if "force_not_migration" not in m_[0]:
+                                st_ = st_.replace(m_[0], m_[0] + (" force_not_migration:True" if "//" in m_[0] else " // force_not_migration:True"), 1)
+                        else:
+                            st_ = st_.rstrip("\n") + f"\n{x} = 0x{exp[x]:08X}; // force_not_migration:True\n"
+                        symf.write_text(st_)
+                        print(f"  {x}: unmigrated, after {anchor} in {new}")
+                        moved_any = True
+                        break
             return moved_any
 
         placed_f = []  # (vram, name) of functions placed for undefined references

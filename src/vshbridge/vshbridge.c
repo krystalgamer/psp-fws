@@ -2946,7 +2946,14 @@ s32 vshMeRpcLock(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/vshbridge", vshMeRpcLock);
+s32 vshMeRpcLock(void) {
+    s32 ret;
+    u32 oldK1 = shiftK1Noreorder();
+
+    ret = sceMeCore_driver_04AFF68E();
+    setK1(oldK1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -2976,7 +2983,14 @@ s32 vshMeRpcUnlock(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/vshbridge", vshMeRpcUnlock);
+s32 vshMeRpcUnlock(void) {
+    s32 ret;
+    u32 oldK1 = shiftK1Noreorder();
+
+    ret = sceMeCore_driver_B97B15D7();
+    setK1(oldK1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 103
@@ -3062,7 +3076,9 @@ INCLUDE_ASM("nonmatchings/vshbridge", vshKernelLoadExec);
 
 INCLUDE_ASM("nonmatchings/vshbridge", vshKernelLoadExecFromHost);
 
-INCLUDE_ASM("nonmatchings/vshbridge", func_00000938);
+s32 func_00000938(void) {
+    return sceKernelExitGame();
+}
 #endif
 
 #if FW_VERSION < 103
@@ -3076,7 +3092,9 @@ s32 vshKernelExitVSH(void) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshbridge", vshKernelExitVSH);
+s32 vshKernelExitVSH(void) {
+    return sceKernelExitGame();
+}
 #endif
 
 #if FW_VERSION < 103
@@ -3124,7 +3142,9 @@ s32 vshKernelLoadExecVSHDisk(const char *file, void *param) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshbridge", vshKernelLoadExecVSHDisk);
+s32 vshKernelLoadExecVSHDisk(const char *file, void *param) {
+    return sceKernelLoadExecVSHDisc(file, param);
+}
 #endif
 
 #if FW_VERSION < 103

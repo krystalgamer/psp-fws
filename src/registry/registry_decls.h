@@ -177,7 +177,7 @@ s32 regClearCatDirty(SceRegIndexEntry *cat);
 s32 regClearHiveDirty(s32 index);
 void regClearOpenedCategories(SceRegIregHeader *hdr);
 s32 regCloseCategory(SceRegIndexEntry *cat);
-s32 regCloseFile(s32 fd);
+s32 regCloseFile(s32 arg0);
 s32 regCreateFile(const char *name);
 s32 regCreateHive(SceRegParam *param, const char *ireg, const char *dreg);
 SceRegCatNode *regFindCatNode(SceRegIndexEntry *cat);

@@ -15,6 +15,7 @@ options:
   cache_path: tmp/build/103/.splat_cache.pspnet_adhocctl
   symbol_addrs_path:
     - config/103/symbol_addrs.pspnet_adhocctl.txt
+    - config/103/func_starts.pspnet_adhocctl.txt
     - tmp/build/103/prx_syms.pspnet_adhocctl.txt
   reloc_addrs_path: [tmp/build/103/reloc_addrs.pspnet_adhocctl.txt]
   asset_path: tmp/assets/103/pspnet_adhocctl
@@ -53,6 +54,15 @@ segments:
     vram: 0x0
     subsegments:
       - [0x80, c, pspnet_adhocctl]
+      - [0x52DC, c, pspnet_adhocctl_fixunsdfsi]
+      - [0x5360, c, pspnet_adhocctl_addsub_df]
+      - [0x5784, c, pspnet_adhocctl_mul_df]
+      - [0x5AFC, c, pspnet_adhocctl_x0055E4]
+      - [0x5B84, c, pspnet_adhocctl_si_to_df]
+      - [0x5C60, c, pspnet_adhocctl_df_to_si]
+      - [0x5D30, c, pspnet_adhocctl_x005818]
+      - [0x5FCC, c, pspnet_adhocctl_unpack_df]
+      - [0x60E8, c, pspnet_adhocctl_fpcmp_parts_df]
       - { start: 0x6238, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x63E8, type: prxpad, order: .text }
       - { start: 0x63F0, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
@@ -65,6 +75,7 @@ segments:
       - { start: 0x6504, type: rodata, name: resident, linker_section: .rodata.sceResident }
       - { start: 0x6690, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - [0x6768, .rodata, pspnet_adhocctl]
+      - [0x678C, .rodata, pspnet_adhocctl_fpcmp_parts_df]
   - name: pspnet_adhocctl_seg1
     type: code
     start: 0x6890
