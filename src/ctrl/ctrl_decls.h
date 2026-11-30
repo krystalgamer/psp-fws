@@ -40,6 +40,11 @@ struct D_00001D70_s {
 
 #define IS_USER_ADDR(p) (((u32)(p) >> 31) ^ 1)
 
+#if FW_VERSION != 201
+s32 func_00000334();
+#endif
+
+extern s32 D_000018E0[];
 extern s32 D_00001928;
 extern s32 D_0000192C;
 extern u32 D_00001BFC;
