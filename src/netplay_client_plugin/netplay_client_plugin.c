@@ -8,7 +8,7 @@
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00000000);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 extern "C" {
 typedef void (*crt_func_t)(void);
 extern unsigned char D_0000E8B0;
@@ -22,6 +22,7 @@ extern void _Jv_RegisterClasses(void *) __attribute__((weak));
 void func_00000024(void);
 void func_000000AC(void);
 }
+
 void func_00000024(void)
 {
     crt_func_t f;
@@ -40,7 +41,7 @@ void func_00000024(void)
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00000024);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 void func_000000AC(void)
 {
     if (__register_frame_info)
@@ -1621,7 +1622,10 @@ INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_0000431C);
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00002D68);
+s32 *func_00002D68(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+    *arg0 = func_000031B0(arg1, arg2);
+    return arg0;
+}
 
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00002DA0);
 #endif
