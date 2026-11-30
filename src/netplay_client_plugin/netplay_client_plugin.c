@@ -1622,7 +1622,10 @@ INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_0000431C);
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00002D68);
+s32 *func_00002D68(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+    *arg0 = func_000031B0(arg1, arg2);
+    return arg0;
+}
 
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00002DA0);
 #endif

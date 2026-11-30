@@ -22,7 +22,17 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003B6DC);
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0002E820);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0002E878);
+s32 func_0002E878(s32 arg0, s32 arg1) {
+    s32 temp_v0;
+
+    temp_v0 = M2C_FIELD(arg0, s32 *, 0xC);
+    if (temp_v0 == 0) {
+        (*(void **)(arg1)) = 0;
+    } else {
+        (*(void **)(arg1)) = (s32) (sce_paf_private_strlen(temp_v0) + 1);
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 280

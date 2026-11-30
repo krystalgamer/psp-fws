@@ -1,5 +1,5 @@
 /* lang: c++ */
-/* cflags: -Os */
+/* cflags: -O2 -fno-reorder-blocks */
 #include "common.h"
 #include "music_plugin_decls.h"
 
@@ -87,7 +87,9 @@ void func_0004BA14(s32 arg0) {
     func_0004B074(func_0004B9DC());
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004BA38);
+void func_0004BA38(void) {
+    func_0004B080(func_0004B9DC());
+}
 
 void func_0004BA5C(void) {
     func_0004B08C(func_0004B9DC());
@@ -99,9 +101,25 @@ INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004BAA4);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004BAC8);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004BAEC);
+void func_0004BAEC(void *arg0) {
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000608F0;
+    M2C_FIELD(arg0, s32 *, 4) = 0xFF;
+    M2C_FIELD(arg0, s32 *, 8) = -1;
+    func_00041A6C(arg0 + 0xC);
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004BB3C);
+void func_0004BB3C(void *arg0) {
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000608F0;
+    M2C_FIELD(arg0, s32 *, 4) = 0xFF;
+    M2C_FIELD(arg0, s32 *, 8) = -1;
+    func_00041A6C(arg0 + 0xC);
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+}
 
 void func_0004BB8C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000608F0;

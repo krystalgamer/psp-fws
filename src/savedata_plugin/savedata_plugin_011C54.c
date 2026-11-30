@@ -277,7 +277,11 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_011C54", D_00021270);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00012A24);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00012A7C);
+void func_00012A7C(s32 arg0, s32 arg1) {
+    if (arg1 != 0) {
+        func_00012ECC(arg1, 0, 0, arg0);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00012AB0);
 

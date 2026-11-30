@@ -1125,7 +1125,15 @@ INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00002BA4);
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00002BDC);
 #endif
 
-#if FW_VERSION < 250 || FW_VERSION >= 282
+#if FW_VERSION < 201
+s32 func_00002A60(s32 arg0, s32 arg1, s32 arg2) {
+    InputDevice_PspPad_Lock();
+    _ZN3paf8PhWidget11SetIntervalEifPFvPS0_PNS_7PhTimerEiPvES4_(100.0f, arg0, 1, arg1, arg2);
+    return func_000074D0(&D_000115B0);
+}
+#endif
+
+#if FW_VERSION == 201 || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00002A60);
 #endif
 

@@ -3073,7 +3073,39 @@ s32 func_00001238(void *arg0) {
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00002044);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION == 100
+s32 func_0000128C(s32 arg0) {
+    s32 var_v0;
+
+    if (((*(void **)(arg0)) != 0) || (var_v0 = func_00000D50(), (var_v0 == 0))) {
+        var_v0 = sceUtilityCheckNetParam(0);
+        if (var_v0 != 0) {
+
+        } else {
+            func_000013A8(0, 0);
+            func_000013A8(0, 1);
+            func_000013A8(0, 2);
+            func_000013A8(0, 3);
+            func_000013A8(0, 4);
+            func_000013A8(0, 5);
+            func_000013A8(0, 6);
+            func_000013A8(0, 7);
+            func_000013A8(0, 8);
+            func_000013A8(0, 9);
+            func_000013A8(0, 0xA);
+            func_000013A8(0, 0xB);
+            func_000013A8(0, 0xC);
+            func_000013A8(0, 0xD);
+            func_000013A8(0, 0xE);
+            func_000013A8(0, 0xF);
+            var_v0 = sceUtilityCopyNetParam(0, (*(void **)(arg0)));
+        }
+    }
+    return var_v0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000128C);
 #endif
 
@@ -3722,7 +3754,15 @@ void func_00004754(void) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_00004760);
+s32 func_00004760(s32 arg0) {
+    s32 var_a2;
+
+    var_a2 = -1;
+    if ((D_000204C4 != 0) && (arg0 < D_000204C4)) {
+        var_a2 = *(s32 *)((arg0 * 4) + (char *)&D_00020474);
+    }
+    return var_a2;
+}
 
 #if FW_VERSION < 282
 s32 func_00001EAC(s32 arg0) {
@@ -4402,7 +4442,17 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00005A9C);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000302C);
+s32 func_0000302C(s32 arg0) {
+    s32 var_v0;
+
+    var_v0 = _ZN3vsh16Infobar_IsOpenedEv();
+    if (var_v0 == 0) {
+
+    } else {
+        var_v0 = _ZN3vsh13Infobar_CloseEv();
+    }
+    return var_v0;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
@@ -8044,7 +8094,15 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin", D_000127F0);
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00008D1C);
 
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_00008DBC);
+s32 func_00008DBC(s32 arg0) {
+    s32 var_v0;
+
+    var_v0 = 0;
+    if (arg0 < D_00013150) {
+        var_v0 = *(s32 *)((arg0 * 8) + (char *)&D_00013120);
+    }
+    return var_v0;
+}
 
 s32 func_00008DEC(void) {
     return D_00013150;

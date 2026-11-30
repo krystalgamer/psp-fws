@@ -1858,15 +1858,56 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00011A0C);
 
 #if FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00009D5C);
+
+void _ZN14Class_000119A0D2Ev(M2C_UNK **arg0) {
+    void *temp_s1;
+
+    *arg0 = &D_0001F9F8;
+    temp_s1 = ((char *)arg0 + 0x24);
+    func_00011FAC(temp_s1);
+    func_00011F6C(temp_s1);
+    func_00012A0C(((char *)arg0 + 4));
+}
+#endif
+
+#if FW_VERSION == 271
+INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", _ZN14Class_000119A0D2Ev);
+#endif
+
+#if FW_VERSION < 271
+void func_00009E50(M2C_UNK **arg0) {
+    void *temp_s1;
+
+    *arg0 = &D_0001F9F8;
+    temp_s1 = ((char *)arg0 + 0x24);
+    func_00011FAC(temp_s1);
+    func_00011F6C(temp_s1);
+    func_00012A0C(((char *)arg0 + 4));
+}
+#endif
+
+#if FW_VERSION == 271
+INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00009E50);
+#endif
+
+#if FW_VERSION < 271
+void func_00009EA4(M2C_UNK **arg0) {
+    void *temp_s0;
+
+    *arg0 = &D_0001F9F8;
+    temp_s0 = ((char *)arg0 + 0x24);
+    func_00011FAC(temp_s0);
+    func_00011F6C(temp_s0);
+    func_00012A0C(((char *)arg0 + 4));
+    _ZdlPv(arg0);
+}
+#endif
+
+#if FW_VERSION == 271
+INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00009EA4);
 #endif
 
 #if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", _ZN14Class_000119A0D2Ev);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00009E50);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00009EA4);
-
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00009EFC);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00009F14);

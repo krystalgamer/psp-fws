@@ -178,7 +178,20 @@ s32 func_0002DFD8(s32 *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0002DFD8);
+s32 func_0002DFD8(s32 *arg0, s32 arg1) {
+    s32 temp_v0;
+    s32 var_a1;
+
+    temp_v0 = func_00043A14(*arg0, arg1, 1);
+    var_a1 = 0x2003;
+    if (temp_v0 != 7) {
+        var_a1 = 8;
+        if ((((u32) (temp_v0 - 0x1018) < 2U) | (temp_v0 == 0x101B)) == 0) {
+            var_a1 = temp_v0;
+        }
+    }
+    return var_a1;
+}
 #endif
 
 #if FW_VERSION < 201

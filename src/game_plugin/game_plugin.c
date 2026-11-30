@@ -100,7 +100,9 @@ INCLUDE_RODATA("nonmatchings/game_plugin", D_00011578);
 #endif
 
 #if FW_VERSION < 103
-INCLUDE_ASM("nonmatchings/game_plugin", func_00000458);
+void func_00000458(void) {
+    func_00006BA0(1);
+}
 #endif
 
 #if FW_VERSION == 102

@@ -166,6 +166,8 @@ struct Unk_func_00017AFC_0 {
     s32 unk4;
 };
 
+typedef float f32;
+
 typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
@@ -185,6 +187,8 @@ struct PhHandler {
 
 extern M2C_UNK D_000108D4;
 extern M2C_UNK D_00012708;
+extern s32 D_0001309C;
+extern M2C_UNK D_000130A0;
 extern M2C_UNK D_0001386C;
 extern s32 D_00014F1C;
 extern s32 D_00014F20;
@@ -225,6 +229,8 @@ extern s32 D_0001F394;
 extern s32 D_0001F3DC;
 extern s32 D_0001F3F4;
 extern s32 D_0001F418;
+extern s32 D_0001F550;
+extern s8 D_0001F554;
 extern s32 D_0001F55C;
 extern M2C_UNK D_00020874;
 extern M2C_UNK D_00020B70;
@@ -247,6 +253,7 @@ M2C_UNK _ZN3paf4View12PageActivateEPKc(void *self, char *);
 M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(s32, M2C_UNK *);
 M2C_UNK _ZN3paf4View8PageOpenEPKcii(s32, M2C_UNK *, M2C_UNK, M2C_UNK);
 M2C_UNK _ZN3paf4View9PageCloseEPKc(void *self, char *);
+M2C_UNK _ZN3paf8PhWidget10SetTimeoutEifPFvPS0_PNS_7PhTimerEiPvES4_(f32, M2C_UNK, M2C_UNK, void (*)(), M2C_UNK);
 M2C_UNK func_00000000(...);
 void func_0000015C(void);
 s32 func_0000030C(s32 arg0);
@@ -354,6 +361,7 @@ s32 func_00005814(void);
 void func_00005DBC(void);
 void func_00006064(void);
 s32 func_000067BC_v260(s32, s32);
+void func_000067E0(void);
 void func_0000680C(void);
 void func_00006858(void);
 s32 func_000068C8(s32, s32);
@@ -373,6 +381,7 @@ s32 func_000074D0(s32);
 s32 func_00007658(s32, s32);
 void func_000076D4(void);
 void func_000076F4(void);
+void func_00007744(void);
 void func_000079C4(void);
 void func_000079CC(s32 arg0);
 void func_00007EB4(void);
@@ -440,10 +449,14 @@ void func_0000DEF4(...);
 s32 func_0000DFD8(s32);
 void func_0000E02C(void);
 void func_0000E038(void);
+M2C_UNK func_0000E054(M2C_UNK);
+void func_0000E098(void);
 void func_0000E0D4(void);
 s32 func_0000E680(s32 arg0);
 void func_0000E6A4(void *arg0);
 void func_0000E700(void *arg0);
+s32 func_0000E898(...);
+s32 func_0000EAB4(void **arg0);
 s32 func_0000EAF0(s32, s32, s32, s32);
 void func_0000EBEC(...);
 s32 func_0000EDB4(void *arg0);
@@ -507,6 +520,7 @@ void func_00016B5C(void);
 void func_00016B78(...);
 void func_00016BEC(s32 arg0);
 s32 func_00016DD4(s32);
+M2C_UNK func_00016F78(s32);
 void func_000174C8(s32 *arg0, s32 arg1);
 M2C_UNK func_00017560(...);
 void func_00017644(struct Unk_func_00017644_0 *arg0);
