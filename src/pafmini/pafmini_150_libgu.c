@@ -548,12 +548,16 @@ INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000F4428);
 
 INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E1410);
 
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E14BC);
+
 void sceGuContinue(void)
 {
 	sceGeContinue();
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E14F8);
+
+INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E15E8);
 
 INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000F47AC);
 

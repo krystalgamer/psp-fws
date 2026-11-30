@@ -568,6 +568,8 @@ void sceGuCallMode(int mode)
 
 INCLUDE_ASM("nonmatchings/pafmini_201_libgu", func_000E1410);
 
+INCLUDE_ASM("nonmatchings/pafmini_201_libgu", func_000C27B4);
+
 void sceGuContinue(void)
 {
 	sceGeContinue();

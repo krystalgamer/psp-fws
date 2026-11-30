@@ -147,6 +147,8 @@ INCLUDE_ASM("nonmatchings/pafmini_0E5F94", func_000F8F1C);
 
 INCLUDE_ASM("nonmatchings/pafmini_0E5F94", func_000F89D0);
 
+INCLUDE_ASM("nonmatchings/pafmini_0E5F94", func_000E6214);
+
 int func_000E62B4(unsigned int ch, int *left, int *right)
 {
 	if (ch >= 8)
