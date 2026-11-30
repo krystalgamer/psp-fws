@@ -15,7 +15,17 @@ INCLUDE_ASM("nonmatchings/sircs", sceSircsSend);
 #if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/sircs", sceSircsReceive);
 #else
-INCLUDE_ASM("nonmatchings/sircs", func_00000294);
+s32 func_00000294(u32 start) {
+    SceKernelSysClock clock;
+    s32 sec;
+    s32 usec;
+
+    clock.low = sceKernelGetSystemTimeLow() - start;
+    clock.hi = 0;
+    sceKernelSysClock2USec(&clock, &sec, &usec);
+    sceKernelDelayThread(45000 - usec);
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/sircs", func_000002E8);
 #endif
@@ -175,7 +185,20 @@ INCLUDE_ASM("nonmatchings/sircs", func_00001050);
 
 INCLUDE_ASM("nonmatchings/sircs", func_000011E4);
 
+#if FW_VERSION < 271
+s32 func_00001390(s32 *out) {
+    s32 intr;
+
+    if (D_00002720.inited == 0)
+        return 0x80020323;
+    intr = sceKernelCpuSuspendIntr();
+    *out = D_00002720.unk24;
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/sircs", func_00001390);
+#endif
 
 #if FW_VERSION < 282
 s32 func_000013F0(void) {
@@ -209,7 +232,20 @@ s32 func_000014DC(void) {
 INCLUDE_ASM("nonmatchings/sircs", func_000014DC);
 #endif
 
+#if FW_VERSION < 271
+s32 func_00001528(s32 *out) {
+    s32 intr;
+
+    if (D_00002720.inited == 0)
+        return 0x80020323;
+    intr = sceKernelCpuSuspendIntr();
+    *out = D_00002720.unk34 - D_00002720.unk18;
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/sircs", func_00001528);
+#endif
 
 INCLUDE_ASM("nonmatchings/sircs", func_00001590);
 
@@ -360,9 +396,30 @@ void func_00001980(void) {
 INCLUDE_ASM("nonmatchings/sircs", func_00001980);
 #endif
 
-INCLUDE_ASM("nonmatchings/sircs", func_000019C0);
+void func_000019C0(void) {
+    volatile u32 v;
 
-INCLUDE_ASM("nonmatchings/sircs", func_00001A14);
+    v = SIRCS_UART->unk30;
+    if ((v & 0x20) == 0) {
+        v &= ~1;
+        SIRCS_UART->unk30 = v;
+        v |= 0x21;
+        SIRCS_UART->unk30 = v;
+    }
+}
+
+void func_00001A14(void) {
+    volatile u32 v;
+
+    v = SIRCS_UART->unk30;
+    if (v & 0x20) {
+        v &= ~1;
+        SIRCS_UART->unk30 = v;
+        v &= ~0x20;
+        v |= 1;
+        SIRCS_UART->unk30 = v;
+    }
+}
 
 #if FW_VERSION < 282
 s32 func_00001394(void) {
@@ -404,7 +461,18 @@ s32 func_00001AB0(void) {
     return 0;
 }
 
+#if FW_VERSION < 271
+s32 func_00001AD8(void) {
+    D_00002720.unk38 = 0x400;
+    D_00002720.unk34 = 0x400;
+    D_00002720.unk10 = 1;
+    sceGpioSetPortMode(2, 0);
+    sceKernelRegisterSysEventHandler(&D_00002050);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/sircs", func_00001AD8);
+#endif
 
 #if FW_VERSION < 282
 s32 func_000014F8(void) {

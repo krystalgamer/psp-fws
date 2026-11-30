@@ -12,9 +12,28 @@ struct D_00002770_s {
 };
 
 typedef struct {
-    u32 unk0[5];
+    u32 low;
+    u32 hi;
+} SceKernelSysClock;
+
+typedef struct {
+    s32 inited;
+    u32 unk4[3];
+    s32 unk10;
     s32 powerLocked;
+    s32 unk18;
+    u32 unk1C[2];
+    s32 unk24;
+    u32 unk28[3];
+    s32 unk34;
+    s32 unk38;
 } SceSircs; /* partial */
+
+typedef struct {
+    u32 unk0[12];
+    u32 unk30;
+} SceSircsUartHw;
+#define SIRCS_UART ((volatile SceSircsUartHw *)0xBE540000)
 
 struct Unk_func_000018E4_0 {
     u8 pad0[0x4C];
@@ -54,7 +73,7 @@ void func_00001540(void);
 s32 func_00001718(void);
 s32 func_000018E4(struct Unk_func_000018E4_0 *arg0);
 void func_00001980(void);
-s32 func_000019C0(void);
+void func_000019C0(void);
 s32 func_00001A74(void);
 void func_00001A80(s32 arg0);
 s32 func_00001A8C(void);
