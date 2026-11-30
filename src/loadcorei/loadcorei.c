@@ -18,17 +18,70 @@ static inline void moduleAssert(s32 ok, const char *file, const char *func, s32 
     }
 }
 
-INCLUDE_ASM("nonmatchings/loadcorei", func_00000000);
+s32 func_00000000(void) {
+    s32 i;
 
-INCLUDE_ASM("nonmatchings/loadcorei", func_00000048);
+    g_LoadCoreLibEntries[0].next = NULL;
+    for (i = 1; i < 30; i++)
+        g_LoadCoreLibEntries[i].next = &g_LoadCoreLibEntries[i - 1];
+    g_FreeLibEnt = &g_LoadCoreLibEntries[29];
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/loadcorei", func_00000098);
+SceResidentLibrary *func_00000048(void) {
+    SceResidentLibrary *lib;
 
-INCLUDE_ASM("nonmatchings/loadcorei", func_0000010C);
+    if (g_FreeLibEnt != NULL) {
+        lib = g_FreeLibEnt;
+        g_FreeLibEnt = lib->next;
+        lib->next = NULL;
+    } else {
+        lib = sceKernelAllocHeapMemory(func_00000C08(), sizeof(SceResidentLibrary));
+    }
+    return lib;
+}
 
-INCLUDE_ASM("nonmatchings/loadcorei", func_00000154);
+SceResidentLibrary *func_00000098(SceResidentLibrary *lib) {
+    if (lib >= &g_LoadCoreLibEntries[0] && lib < &g_LoadCoreLibEntries[30]) {
+        lib->next = g_FreeLibEnt;
+        g_FreeLibEnt = lib;
+        return lib;
+    }
+    sceKernelFreeHeapMemory(func_00000C08(), lib);
+    return g_FreeLibEnt;
+}
 
-INCLUDE_ASM("nonmatchings/loadcorei", func_000001A0);
+s32 func_0000010C(void) {
+    s32 i;
+
+    g_LoadCoreLibStubs[0].freeNext = NULL;
+    for (i = 1; i < 90; i++)
+        g_LoadCoreLibStubs[i].freeNext = &g_LoadCoreLibStubs[i - 1];
+    g_FreeLibStub = &g_LoadCoreLibStubs[89];
+    return 0;
+}
+
+SceStubLibrary *func_00000154(void) {
+    SceStubLibrary *stub;
+
+    if (g_FreeLibStub != NULL) {
+        stub = g_FreeLibStub;
+        g_FreeLibStub = stub->freeNext;
+    } else {
+        stub = sceKernelAllocHeapMemory(func_00000C08(), sizeof(SceStubLibrary));
+    }
+    return stub;
+}
+
+SceStubLibrary *func_000001A0(SceStubLibrary *stub) {
+    if (stub >= &g_LoadCoreLibStubs[0] && stub < &g_LoadCoreLibStubs[90]) {
+        stub->freeNext = g_FreeLibStub;
+        g_FreeLibStub = stub;
+        return stub;
+    }
+    sceKernelFreeHeapMemory(func_00000C08(), stub);
+    return g_FreeLibStub;
+}
 
 INCLUDE_ASM("nonmatchings/loadcorei", func_00000214);
 
@@ -41,11 +94,100 @@ s32 func_00000340(void) {
     return 0x80020001;
 }
 
-INCLUDE_ASM("nonmatchings/loadcorei", func_00000370);
+s32 func_00000370(u32 seed, SceSyscallTable **syscallTable) {
+    s32 i;
+    s32 status;
+    SceSyscallTable *tbl;
+    SceSysCallEntryTable *ent;
 
-INCLUDE_ASM("nonmatchings/loadcorei", func_00000488);
+    tbl = sceKernelAllocHeapMemory(func_00000C08(), sizeof(SceSyscallTable));
+    if (tbl == NULL) {
+        Kprintf("systable.c:%s:No Heap Memory\n", "SyscallTableInit");
+        return 0x80020001;
+    }
+    tbl->next = NULL;
+    tbl->seed = seed << 2;
+    tbl->funcTableSize = (seed << 2) + 0x3FFC;
+    tbl->tableSize = sizeof(SceSyscallTable);
+    for (i = 0; i < 4096; i++)
+        tbl->syscalls[i] = (void (*)())func_00000340;
+    ent = func_00000280();
+    g_pSysEntControl = ent;
+    ent->inUse = 0;
+    ent->next = NULL;
+    ent->startAddr = 0;
+    ent->numEntries = 0x1000;
+    status = sceKernelRegisterSystemCallTable(tbl);
+    if (status != 0) {
+        Kprintf("systable.c:%s:sceKernelRegisterSystemCallTable failed: 0x%X\n", "SyscallTableInit", status);
+        sceKernelFreeHeapMemory(func_00000C08(), tbl);
+        return status;
+    }
+    *syscallTable = tbl;
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/loadcorei", func_00000570);
+s32 func_00000488(s32 numEntries) {
+    SceSysCallEntryTable *cur;
+    SceSysCallEntryTable *ent;
+
+    for (cur = g_pSysEntControl; cur != NULL; cur = cur->next) {
+        if ((cur->inUse & 1) == 0) {
+            if (cur->numEntries == numEntries) {
+                cur->inUse |= 1;
+                return cur->startAddr;
+            }
+            if (cur->numEntries > numEntries) {
+                ent = func_00000280();
+                ent->inUse = 0;
+                ent->startAddr = cur->startAddr + (u16)numEntries;
+                ent->next = cur->next;
+                ent->numEntries = cur->numEntries - numEntries;
+                cur->inUse |= 1;
+                cur->numEntries = numEntries;
+                cur->next = ent;
+                return cur->startAddr;
+            }
+        }
+    }
+    Kprintf("systable.c:%s:Automatic SyscallTable grow needed\n", "AllocSysTable");
+    return 0x80020001;
+}
+
+SceSysCallEntryTable *func_00000570(u32 addr) {
+    SceSysCallEntryTable *cur;
+    SceSysCallEntryTable *prev;
+    SceSysCallEntryTable *next;
+
+    prev = NULL;
+    for (cur = g_pSysEntControl; cur != NULL; cur = cur->next) {
+        if (cur->startAddr == addr)
+            break;
+        prev = cur;
+    }
+    if (cur == NULL) {
+        Kprintf("systable.c:%s:Cannot found index %d\n", "FreeSysTable", addr);
+        return NULL;
+    }
+    if ((cur->inUse & 1) == 0) {
+        Kprintf("systable.c:%s:try to Release unused table: %d\n", "FreeSysTable", addr);
+        return NULL;
+    }
+    cur->inUse &= ~1;
+    if (prev != NULL && prev->inUse == 0) {
+        prev->numEntries += cur->numEntries;
+        prev->next = cur->next;
+        func_000002CC(cur);
+        cur = prev;
+    }
+    next = cur->next;
+    if (next == NULL || next->inUse != 0)
+        return cur;
+    cur->numEntries += next->numEntries;
+    cur->next = next->next;
+    func_000002CC(next);
+    return cur;
+}
 
 void func_00000674(s32 arg0, s32 arg1) {
     func_000008D0(arg0, arg1, 0);
@@ -59,7 +201,18 @@ INCLUDE_ASM("nonmatchings/loadcorei", func_000006AC);
 
 INCLUDE_ASM("nonmatchings/loadcorei", func_000008D0);
 
-INCLUDE_ASM("nonmatchings/loadcorei", func_00000A3C);
+s32 func_00000A3C(void) {
+    u32 f;
+    s32 ret;
+
+    ret = 0;
+    if (g_loadCore.unk24 != NULL) {
+        f = ((u32 *)g_loadCore.unk24)[2];
+        if (f != 0)
+            ret = ((s32 (*)(void))f)();
+    }
+    return ret;
+}
 
 void func_00000A7C(u32 *src, u32 *dst, s32 n) {
     s32 i;
@@ -88,23 +241,43 @@ s32 func_00000B10(struct Unk_func_00000B10_0 *arg0, struct Unk_func_00000B10_1 *
     return ((u16) arg0->unk8 >> 8) - ((u16) arg1->unkC >> 8);
 }
 
-INCLUDE_ASM("nonmatchings/loadcorei", func_00000B28);
+s32 func_00000B28(SceStubLibrary *list, SceStubLibrary *stub) {
+    for (; list != NULL; list = list->next) {
+        if (list->unk20 == stub->unk20)
+            return 1;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/loadcorei", func_00000B58);
 
 INCLUDE_ASM("nonmatchings/loadcorei", func_00000B98);
 
 SceUID func_00000C08(void) {
-    if (D_0000967C.linkedLoadCoreStubs != 1) {
+    if (g_loadCore.linkedLoadCoreStubs != 1) {
         Kprintf("loadcore.c:%s:Cannot allocate heap\n", "LoadCoreHeap");
         loadcoreAssert(0, D_00006F04, "LoadCoreHeap", 0xE7);
-    } else if (D_0000967C.loadCoreHeapId <= 0) {
-        D_0000967C.loadCoreHeapId = sceKernelCreateHeap(1, 0x1000, 1, D_00006F10);
+    } else if (g_loadCore.loadCoreHeapId <= 0) {
+        g_loadCore.loadCoreHeapId = sceKernelCreateHeap(1, 0x1000, 1, D_00006F10);
     }
-    return D_0000967C.loadCoreHeapId;
+    return g_loadCore.loadCoreHeapId;
 }
 
-INCLUDE_ASM("nonmatchings/loadcorei", func_00000CC0);
+void func_00000CC0(SceStubLibrary *stub) {
+    u32 i;
+    u32 *p;
+
+    i = stub->stubCount;
+    if (i != 0) {
+        p = stub->stubTable;
+        do {
+            i--;
+            p[0] = 0x03E00008;
+            p[1] = 0;
+            p += 2;
+        } while (i != 0);
+    }
+}
 
 INCLUDE_RODATA("nonmatchings/loadcorei", D_00006EE4);
 
@@ -116,13 +289,62 @@ INCLUDE_ASM("nonmatchings/loadcorei", module_bootstart);
 
 INCLUDE_ASM("nonmatchings/loadcorei", func_00001138);
 
-INCLUDE_ASM("nonmatchings/loadcorei", func_000012EC);
+s32 func_000012EC(SceStubLibrary *lib) {
+    u32 *stub;
+    u32 i;
 
-INCLUDE_ASM("nonmatchings/loadcorei", func_0000132C);
+    i = lib->stubCount;
+    if (i != 0) {
+        stub = lib->stubTable;
+        do {
+            i--;
+            stub[0] = 0x54C;
+            stub[1] = 0;
+            stub += 2;
+        } while (i != 0);
+    }
+    lib->status &= ~2;
+    return 0;
+}
+
+s32 func_0000132C(SceResidentLibrary *lib, SceStubLibrary *stub) {
+    SceStubLibrary *p;
+    SceStubLibrary *cur;
+
+    SceStubLibrary *first = lib->stubs;
+    if (first == stub) {
+        lib->stubs = stub->next;
+        return 0;
+    }
+    p = first;
+    while (p->next != NULL) {
+        cur = p->next;
+        if (cur == stub) {
+            p->next = cur->next;
+            cur->next = NULL;
+            return 0;
+        }
+        p = cur;
+    }
+    Kprintf("loadcore.c:%s:illegal situation\n", "aUnLinkLibEntries");
+    return 0x80020001;
+}
 
 INCLUDE_ASM("nonmatchings/loadcorei", func_000013AC);
 
-INCLUDE_ASM("nonmatchings/loadcorei", func_000014B0);
+s32 func_000014B0(SceResidentLibrary *a, SceResidentLibrary *b) {
+    s32 ret;
+
+    ret = 0;
+    if (b->unk20 != a->unk20) {
+        return ret;
+    }
+    ret = 1;
+    if (b->attribute & 2) {
+        return ret;
+    }
+    return func_00000ACC(a, b) == 0;
+}
 
 INCLUDE_ASM("nonmatchings/loadcorei", func_000014F8);
 
@@ -136,9 +358,39 @@ void sceKernelRegisterLibraryForUser(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/loadcorei", func_00001888);
 
-INCLUDE_ASM("nonmatchings/loadcorei", func_00001A00);
+SceResidentLibrary *func_00001A00(void *ent) {
+    SceResidentLibrary *prev = (SceResidentLibrary *)&g_loadCore;
+    SceResidentLibrary *lib;
 
-INCLUDE_ASM("nonmatchings/loadcorei", sceKernelReleaseLibrary);
+    if (g_loadCore.registeredLibs != NULL) {
+        do {
+            lib = prev->next;
+            if (lib->libEntryTable == ent) {
+                break;
+            }
+            prev = lib;
+        } while (lib->next != NULL);
+    }
+    return prev;
+}
+
+s32 sceKernelReleaseLibrary(SceResidentLibraryEntryTable *ent) {
+    s32 intr;
+    SceResidentLibrary *prev;
+    s32 ret;
+
+    intr = func_000061CC();
+    prev = func_00001A00(ent);
+    if (prev->next == NULL) {
+        func_000061F8(intr);
+        Kprintf("There is no library [%s]\n", ent->libName);
+        Kprintf("loadcore.c:%s:SCE_KERNEL_ERROR_LIBRARY_NOTFOUND\n", "sceKernelReleaseLibrary");
+        return 0x8002013C;
+    }
+    ret = func_00001888(prev->next, prev);
+    func_000061F8(intr);
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/loadcorei", sceKernelCanReleaseLibrary);
 
@@ -172,16 +424,60 @@ s32 sceKernelUnLinkLibraryEntries(u32 arg0, u32 arg1) {
 }
 
 M2C_UNK *sceKernelQueryLoadCoreCB(void) {
-    return (M2C_UNK *)&D_0000967C;
+    return (M2C_UNK *)&g_loadCore;
 }
 
 s32 func_00001ECC(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/loadcorei", func_00001ED4);
+void func_00001ED4(void *arg) {
+    u32 i;
+    SceLoadCoreAllocBlock *e;
 
-INCLUDE_ASM("nonmatchings/loadcorei", func_00001F94);
+    for (i = 0; i < *(u32 *)((u8 *)arg + 0x1C); i++) {
+        e = &(*(SceLoadCoreAllocBlock **)((u8 *)arg + 0x20))[i];
+        if ((e->flags & 0xFFFF) == 0x200) {
+            if ((e->flags & 0x10000) != 0) {
+                sceKernelFreePartitionMemory(e->memId);
+                e->flags &= ~0x10000;
+            }
+        }
+    }
+}
+
+s32 func_00001F94(SceModule *mod, SceResidentLibraryEntryTable *ent) {
+    u32 i;
+    u32 nid;
+
+    for (i = 0; i < ent->stubCount; i++) {
+        nid = ent->entryTable[i];
+        switch (nid) {
+        case 0xD632ACDB:
+            mod->moduleStart = ent->entryTable[ent->stubCount + ent->vStubCount + i];
+            break;
+        case 0xCEE8593C:
+            mod->moduleStop = ent->entryTable[ent->stubCount + ent->vStubCount + i];
+            break;
+        case 0xD3744BE0:
+            mod->moduleBootstart = ent->entryTable[ent->stubCount + ent->vStubCount + i];
+            break;
+        case 0x2F064FA6:
+            mod->moduleRebootBefore = ent->entryTable[ent->stubCount + ent->vStubCount + i];
+            break;
+        case 0x0F7C276C:
+        case 0x592743D8:
+        case 0x900DADE1:
+        case 0xCF0CC697:
+        case 0xF01D73A7:
+            break;
+        default:
+            Kprintf("loadcore.c:%s:Unknown NID 0x%08x\n", "ProcessModuleExportEnt", nid);
+            break;
+        }
+    }
+    return 0;
+}
 
 void func_00002144(void *start, u32 size) {
     SceResidentLibraryEntryTable *lib = start;
@@ -321,7 +617,30 @@ void func_00005324(u32 *p, s32 n) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/loadcorei", func_00005344);
+s32 func_00005344(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+    SceModule *mod;
+
+    sceKernelCallUIDObjCommonFunction(uid, uidWithFunc, funcId, ap);
+    mod = (SceModule *)((u8 *)uid + g_ModuleType->size * 4);
+    mod->status = 0;
+    mod->next = NULL;
+    mod->modId = uid->uid;
+    mod->version[1] = 0;
+    mod->terminal = 0;
+    mod->moduleStart = -1;
+    mod->attribute = 0;
+    mod->entTop = (void *)-1;
+    mod->moduleStop = -1;
+    mod->moduleBootstart = -1;
+    mod->moduleRebootBefore = -1;
+    mod->textSize = 0;
+    mod->dataSize = 0;
+    mod->bssSize = 0;
+    mod->stubTop = (void *)-1;
+    mod->entryAddr = -1;
+    mod->version[0] = 0;
+    return uid->uid;
+}
 
 s32 func_000053CC(struct Unk_func_000053CC_0 *arg0) {
     sceKernelCallUIDObjCommonFunction();
@@ -329,8 +648,8 @@ s32 func_000053CC(struct Unk_func_000053CC_0 *arg0) {
 }
 
 void func_000053F4(void) {
-    sceKernelCreateUIDtype("SceModule", 0xC0, D_00007FC4, NULL, &D_00007FF4);
-    moduleAssert(D_00007FF4 != NULL, "module.c", "ModuleServiceInit", 0x68);
+    sceKernelCreateUIDtype("SceModule", 0xC0, D_00007FC4, NULL, &g_ModuleType);
+    moduleAssert(g_ModuleType != NULL, "module.c", "ModuleServiceInit", 0x68);
 }
 
 INCLUDE_ASM("nonmatchings/loadcorei", func_00005478);
@@ -343,9 +662,9 @@ void *sceKernelModuleFromUID(s32 arg0) {
     void *var_s1;
 
     temp_s3 = func_000061CC();
-    temp_v0 = sceKernelGetUIDcontrolBlockWithType(arg0, D_00007FF4, &sp0);
+    temp_v0 = sceKernelGetUIDcontrolBlockWithType(arg0, g_ModuleType, &sp0);
     if (temp_v0 >= 0) {
-        var_s1 = sp0 + (M2C_FIELD(D_00007FF4, u8 *, 0x15) * 4);
+        var_s1 = sp0 + (M2C_FIELD(g_ModuleType, u8 *, 0x15) * 4);
     } else {
         temp_v0_2 = sceKernelFindModuleByUID(arg0);
         var_s1 = temp_v0_2;
@@ -357,13 +676,37 @@ void *sceKernelModuleFromUID(s32 arg0) {
     return var_s1;
 }
 
-INCLUDE_ASM("nonmatchings/loadcorei", sceKernelCreateModule);
+void * sceKernelCreateModule(void) {
+    SceSysmemUidCB *cb;
+    SceModule *mod;
+
+    sceKernelCreateUID(g_ModuleType, "module", 0, &cb);
+    mod = (SceModule *)((u8 *)cb + g_ModuleType->size * 4);
+    if (mod == NULL)
+        return NULL;
+    mod->modId = cb->uid;
+    mod->moduleStartThreadPriority = -1;
+    mod->moduleStartThreadStacksize = -1;
+    mod->moduleStartThreadAttr = -1;
+    mod->moduleStopThreadPriority = -1;
+    mod->moduleStopThreadStacksize = -1;
+    mod->moduleStopThreadAttr = -1;
+    mod->moduleRebootBeforeThreadPriority = -1;
+    mod->moduleRebootBeforeThreadStacksize = -1;
+    mod->moduleRebootBeforeThreadAttr = -1;
+    return mod;
+}
 
 void sceKernelDeleteModule(struct Unk_LoadCoreForKernel_6B2371C2_0 *arg0) {
     sceKernelDeleteUID(arg0->unk2C);
 }
 
-INCLUDE_ASM("nonmatchings/loadcorei", func_00005660);
+void func_00005660(SceModule *mod) {
+    char *name = mod->modName;
+
+    if (mod->moduleBlockId > 0)
+        sceKernelRenameUID(mod->moduleBlockId, name);
+}
 
 INCLUDE_ASM("nonmatchings/loadcorei", sceKernelModuleAssign);
 
@@ -384,9 +727,35 @@ void sceKernelFreeModule(struct Unk_LoadCoreForKernel_6B2371C2_0 *arg0) {
     sceKernelDeleteModule(arg0);
 }
 
-INCLUDE_ASM("nonmatchings/loadcorei", sceKernelRegisterModule);
+s32 sceKernelRegisterModule(SceModule *mod) {
+    SceModule *prev;
 
-INCLUDE_ASM("nonmatchings/loadcorei", sceKernelReleaseModule);
+    func_00005660(mod);
+    prev = (SceModule *)&g_loadCore.registeredMods;
+    mod->secId = g_loadCore.secModId++;
+    for (; prev->next != NULL; prev = prev->next)
+        ;
+    mod->next = prev->next;
+    prev->next = mod;
+    g_loadCore.regModCount++;
+    return 0;
+}
+
+s32 sceKernelReleaseModule(SceModule *mod) {
+    SceModule *prev;
+
+    if (mod == NULL)
+        return 0x80020324;
+    for (prev = (SceModule *)&g_loadCore.registeredMods; prev->next != NULL; prev = prev->next) {
+        if (prev->next == mod) {
+            prev->next = mod->next;
+            g_loadCore.regModCount--;
+            return 0;
+        }
+    }
+    Kprintf("module.c:%s:Cannot found modcb 0x%p\n", "sceKernelReleaseModule", mod);
+    return 0x80020001;
+}
 
 s32 sceKernelFindModuleByName(s32 arg0) {
     s32 temp_s0;
@@ -398,7 +767,15 @@ s32 sceKernelFindModuleByName(s32 arg0) {
     return temp_s0;
 }
 
-INCLUDE_ASM("nonmatchings/loadcorei", sceKernelFindModuleByAddress);
+SceModule *sceKernelFindModuleByAddress(u32 addr) {
+    SceModule *mod;
+
+    for (mod = g_loadCore.registeredMods; mod != NULL; mod = mod->next) {
+        if (addr >= mod->textAddr && addr < mod->textAddr + mod->textSize + mod->dataSize + mod->bssSize)
+            return mod;
+    }
+    return NULL;
+}
 
 INCLUDE_ASM("nonmatchings/loadcorei", sceKernelFindModuleByUID);
 
@@ -464,11 +841,65 @@ s32 func_00005D94(const char *s) {
     return len;
 }
 
-INCLUDE_ASM("nonmatchings/loadcorei", func_00005DC8);
+void *func_00005DC8(void *dst, const void *src, s32 n) {
+    u8 *d;
+    const u8 *s;
+    s32 i;
 
-INCLUDE_ASM("nonmatchings/loadcorei", func_00005E30);
+    if (dst == NULL)
+        return NULL;
+    if ((((u32)dst | (u32)src | n) & 3) == 0)
+        return func_000068B0(dst, src, n);
+    d = dst;
+    s = src;
+    i = n;
+    while (i > 0) {
+        i--;
+        *d++ = *s++;
+    }
+    return dst;
+}
 
-INCLUDE_ASM("nonmatchings/loadcorei", func_00005EA0);
+void *func_00005E30(void *p, s32 c, s32 n) {
+    u8 *d;
+    u8 ch;
+    s32 i;
+
+    if (p != NULL) {
+        if (c == 0 && (((u32)p | n) & 3) == 0)
+            return func_0000692C(p, c, n);
+        d = p;
+        ch = c;
+        i = n;
+        while (i > 0) {
+            i--;
+            *d++ = ch;
+        }
+    }
+    return p;
+}
+
+s32 func_00005EA0(void *dst, s32 dstSize, u8 *src, u32 *outCrc) {
+    u32 trailer[2];
+    void *next;
+    s32 data;
+    s32 ret;
+
+    data = func_00006190((s32)src);
+    if (data == 0)
+        return 0x80020001;
+    if (src[2] != 8)
+        return 0x80000004;
+    ret = func_00006270(dst, dstSize, data, &next);
+    if (ret < 0)
+        return ret;
+    func_00005DC8(trailer, next, 8);
+    if (ret != trailer[1])
+        return 0x80000108;
+    if (outCrc != NULL)
+        *outCrc = trailer[0];
+    return ret;
+}
 
 s32 func_00005F64(u8 *p) {
     s32 ret = 1;

@@ -15,7 +15,7 @@
   "func_00001B6C": "s32 func_00001B6C(s32, s32, s32);",
   "func_00001D1C": "M2C_UNK func_00001D1C(void *);",
   "func_00001ECC": "s32 func_00001ECC(void);",
-  "func_00001F94": "M2C_UNK func_00001F94(M2C_UNK, void *);",
+  "func_00001F94": "s32 func_00001F94(SceModule *mod, SceResidentLibraryEntryTable *ent);",
   "func_00002144": "void func_00002144(void *start, u32 size);",
   "func_00002204": "void func_00002204(u32 arg0, u32 arg1, M2C_UNK arg2);",
   "func_000029D8": "s32 func_000029D8(s32 arg0);",
@@ -25,6 +25,7 @@
   "func_000053CC": "s32 func_000053CC(struct Unk_func_000053CC_0 *arg0);",
   "func_000053F4": "void func_000053F4(void);",
   "func_00005478": "s32 func_00005478(s32);",
+  "func_00005660": "void func_00005660(SceModule *mod);",
   "func_00005BF8": "M2C_UNK func_00005BF8(s32, s32);",
   "func_00005F98": "s32 func_00005F98(s32, s32, s32, s32, s32, s32);",
   "func_00006118": "s32 func_00006118(s32 arg0);",
@@ -57,9 +58,19 @@
   "sceKernelUnLinkLibraryEntries": "s32 sceKernelUnLinkLibraryEntries(u32 arg0, u32 arg1);"
  },
  "types": {
-  "SceLoadCore": "/* loadcore control block (only the heap fields typed; see src/loadcore) */\ntypedef struct {\n    u8 unk0[0x28];\n    SceUID loadCoreHeapId; /* 0x28 */\n    u32 linkedLoadCoreStubs; /* 0x2C */\n} SceLoadCore;",
-  "SceResidentLibraryEntryTable": "typedef struct {\n    const char *libName; /* 0x0 */\n    u16 version; /* 0x4 */\n    u16 attribute; /* 0x6 */\n    u8 len; /* 0x8 */\n    u8 vStubCount; /* 0x9 */\n    u16 stubCount; /* 0xA */\n    u32 *entryTable; /* 0xC */\n} SceResidentLibraryEntryTable;",
+  "05_SceModuleInfo": "/* .rodata.sceModuleInfo */\ntypedef struct {\n    u16 modAttribute; /* 0x0 */\n    u8 modVersion[2]; /* 0x2 */\n    char modName[27]; /* 0x4 */\n    char terminal; /* 0x1F */\n    void *gpValue; /* 0x20 */\n    void *entTop; /* 0x24 */\n    void *entEnd; /* 0x28 */\n    void *stubTop; /* 0x2C */\n    void *stubEnd; /* 0x30 */\n} SceModuleInfo;",
+  "06_SceLoadCoreExecFileInfo": "/* loadcore exec file info (1.00 copy in loadelf.c). Offsets 0x8, 0x10, 0x20, 0x28, 0x34-0x3C, 0x48-0x58, 0x70-0x80 confirmed in the 1.00 asm;\n   names from uOFW (6.60 layout, same offsets up to here). */\ntypedef struct {\n    u32 unk0;\n    u32 modeAttribute; /* 0x4 */\n    u32 apiType; /* 0x8 */\n    u32 unkC;\n    u32 execSize; /* 0x10 */\n    u32 maxAllocSize; /* 0x14 */\n    s32 decompressionMemId; /* 0x18 */\n    void *fileBase; /* 0x1C */\n    s32 elfType; /* 0x20, 1 = PRX, 2 = ELF */\n    void *topAddr; /* 0x24 */\n    u32 entryAddr; /* 0x28 */\n    u32 unk2C;\n    u32 modCodeSize; /* 0x30 */\n    u32 textSize; /* 0x34 */\n    u32 dataSize; /* 0x38 */\n    u32 bssSize; /* 0x3C */\n    u32 partitionId; /* 0x40 */\n    u32 isKernelMod; /* 0x44 */\n    u32 isDecrypted; /* 0x48 */\n    u32 moduleInfoOffset; /* 0x4C */\n    SceModuleInfo *moduleInfo; /* 0x50 */\n    u32 isCompressed; /* 0x54 */\n    u16 modInfoAttribute; /* 0x58 */\n    u16 execAttribute; /* 0x5A */\n    u32 decSize; /* 0x5C */\n    u32 isDecompressed; /* 0x60 */\n    u32 isSignChecked; /* 0x64 */\n    char *secureInstallId; /* 0x68 */\n    u32 overlapSize; /* 0x6C */\n    void *exportsInfo; /* 0x70 */\n    u32 exportsSize; /* 0x74 */\n    void *importsInfo; /* 0x78 */\n    u32 importsSize; /* 0x7C */\n    char *strtab; /* 0x80 */\n    u8 numSegments; /* 0x84 */\n    u8 padding[3];\n    u32 segmentAddr[4]; /* 0x88 */\n    u32 segmentSize[4]; /* 0x98 */\n} SceLoadCoreExecFileInfo;\n/* \"~SCE\" wrapper header in front of a module (magic 0x4543537E, size at 4) */\ntypedef struct {\n    u32 magic; /* 0x0 */\n    u32 size; /* 0x4 */\n} SceHeader;",
+  "07_SceSysmemUidCB": "typedef struct SceSysmemUidCB {\n    struct SceSysmemUidCB *PARENT0; /* 0x0 */\n    struct SceSysmemUidCB *nextChild; /* 0x4 */\n    struct SceSysmemUidCB *meta; /* 0x8 */\n    SceUID uid; /* 0xC */\n    char *name; /* 0x10 */\n    u8 childSize; /* 0x14 */\n    u8 size; /* 0x15, words */\n    u16 attr; /* 0x16 */\n} SceSysmemUidCB;",
+  "08_entry_tables": "/* library entry tables as in the module files (.lib.ent / .lib.stub) */\ntypedef struct {\n    const char *libName; /* 0x0 */\n    u16 version; /* 0x4 */\n    u16 attribute; /* 0x6 */\n    u8 len; /* 0x8 */\n    u8 vStubCount; /* 0x9 */\n    u16 stubCount; /* 0xA */\n    u32 *entryTable; /* 0xC */\n} SceResidentLibraryEntryTable;\ntypedef struct {\n    const char *libName; /* 0x0 */\n    u16 version; /* 0x4 */\n    u16 attribute; /* 0x6 */\n    u8 len; /* 0x8 */\n    u8 vStubCount; /* 0x9 */\n    u16 stubCount; /* 0xA */\n    u32 *nidTable; /* 0xC */\n    u32 *stubTable; /* 0x10 */\n    void *vStubTable; /* 0x14 */\n} SceStubLibraryEntryTable;",
+  "0_libsym_strlen": "#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152 || FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260 || FW_VERSION == 270 || FW_VERSION == 271 || FW_VERSION == 300 || FW_VERSION == 301 || FW_VERSION == 302 || FW_VERSION == 303 || FW_VERSION == 310 || FW_VERSION == 311 || FW_VERSION == 330 || FW_VERSION == 340 || FW_VERSION == 350 || FW_VERSION == 351 || FW_VERSION == 352\n#define LIBSYM_strlen __asm__(\"strlen\")\n#else\n#define LIBSYM_strlen\n#endif",
+  "0_libsym_strncpy": "#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152 || FW_VERSION == 201\n#define LIBSYM_strncpy __asm__(\"strncpy\")\n#else\n#define LIBSYM_strncpy\n#endif",
+  "10_systable": "/* systable.c (1.00 layouts confirmed in the asm) */\ntypedef struct SceSysCallEntryTable {\n    struct SceSysCallEntryTable *next; /* 0x0 */\n    u16 inUse; /* 0x4, bit 0 */\n    u16 numEntries; /* 0x6 */\n    u32 startAddr; /* 0x8 */\n} SceSysCallEntryTable;\ntypedef char chk_SceSysCallEntryTable[(sizeof(SceSysCallEntryTable) == 0xC) ? 1 : -1];\ntypedef struct SceSyscallTable {\n    struct SceSyscallTable *next; /* 0x0 */\n    s32 seed; /* 0x4 */\n    s32 funcTableSize; /* 0x8 */\n    s32 tableSize; /* 0xC */\n    void (*syscalls[4096])(); /* 0x10 */\n} SceSyscallTable;",
+  "11_libs": "/* loadcore control blocks, 1.00 layout (smaller than uOFW's 6.60 ones) */\ntypedef struct SceResidentLibrary {\n    struct SceResidentLibrary *next; /* 0x0 */\n    const char *libName; /* 0x4 */\n    u16 version; /* 0x8 */\n    u16 attribute; /* 0xA */\n    u8 len; /* 0xC */\n    u8 vStubCount; /* 0xD */\n    u16 stubCount; /* 0xE */\n    u32 *entryTable; /* 0x10 */\n    void *libEntryTable; /* 0x14 */\n    struct SceStubLibrary *stubs; /* 0x18: stubs linked to this library */\n    u32 unk1C;\n    u32 unk20;\n} SceResidentLibrary;\ntypedef char chk_SceResidentLibrary[(sizeof(SceResidentLibrary) == 0x24) ? 1 : -1];\ntypedef struct SceStubLibrary {\n    struct SceStubLibrary *freeNext; /* 0x0, free-list link */\n    struct SceStubLibrary *next; /* 0x4 */\n    const char *libName; /* 0x8 */\n    u16 version; /* 0xC */\n    u16 attribute; /* 0xE */\n    u8 stubEntryTableLen; /* 0x10 */\n    u8 vStubCount; /* 0x11 */\n    u16 stubCount; /* 0x12 */\n    u32 *nidTable; /* 0x14 */\n    u32 *stubTable; /* 0x18 */\n    void *vStubTable; /* 0x1C */\n    u32 unk20; /* 0x20 */\n    u32 status; /* 0x24 bit 1: linked (cleared when the stubs are reset to syscall 0x15) */\n    u32 unk28; /* 0x28 */\n} SceStubLibrary;\ntypedef char chk_SceStubLibrary[(sizeof(SceStubLibrary) == 0x2C) ? 1 : -1];",
+  "12_SceModule": "/* module control block, 1.00 layout (0xC0; uOFW 6.60 is 0xE4) */\ntypedef struct SceModule {\n    struct SceModule *next; /* 0x0 */\n    u16 attribute; /* 0x4 */\n    u8 version[2]; /* 0x6 */\n    char modName[27]; /* 0x8 */\n    char terminal; /* 0x23 */\n    u16 status; /* 0x24 */\n    u16 padding; /* 0x26 */\n    SceUID secId; /* 0x28 */\n    SceUID modId; /* 0x2C */\n    SceUID userModThid; /* 0x30 */\n    SceUID moduleBlockId; /* 0x34 */\n    SceUID mpIdText; /* 0x38 */\n    SceUID mpIdData; /* 0x3C */\n    void *entTop; /* 0x40 */\n    SceSize entSize; /* 0x44 */\n    void *stubTop; /* 0x48 */\n    SceSize stubSize; /* 0x4C */\n    u32 moduleStart; /* 0x50 */\n    u32 moduleStop; /* 0x54 */\n    u32 moduleBootstart; /* 0x58 */\n    u32 moduleRebootBefore; /* 0x5C */\n    u32 entryAddr; /* 0x60 */\n    u32 gpValue; /* 0x64 */\n    u32 textAddr; /* 0x68 */\n    SceSize textSize; /* 0x6C */\n    SceSize dataSize; /* 0x70 */\n    SceSize bssSize; /* 0x74 */\n    u8 nSegments; /* 0x78 */\n    u8 padding2[3];\n    u32 segmentAddr[4]; /* 0x7C */\n    SceSize segmentSize[4]; /* 0x8C */\n    s32 moduleStartThreadPriority; /* 0x9C */\n    SceSize moduleStartThreadStacksize; /* 0xA0 */\n    u32 moduleStartThreadAttr; /* 0xA4 */\n    s32 moduleStopThreadPriority; /* 0xA8 */\n    SceSize moduleStopThreadStacksize; /* 0xAC */\n    u32 moduleStopThreadAttr; /* 0xB0 */\n    s32 moduleRebootBeforeThreadPriority; /* 0xB4 */\n    SceSize moduleRebootBeforeThreadStacksize; /* 0xB8 */\n    u32 moduleRebootBeforeThreadAttr; /* 0xBC */\n} SceModule;\ntypedef char chk_SceModule[(sizeof(SceModule) == 0xC0) ? 1 : -1];",
+  "13_SceLoadCore": "/* loadcore's control block (sceKernelQueryLoadCoreCB), 1.00 layout */\ntypedef struct {\n    SceResidentLibrary *registeredLibs; /* 0x0 */\n    u32 unk4;\n    u32 unk8;\n    u32 unkC;\n    struct SceStubLibrary *unLinkedStubLibs; /* 0x10: uOFW name */\n    SceModule *registeredMods; /* 0x14 */\n    u32 regModCount; /* 0x18 */\n    u32 secModId; /* 0x1C */\n    u32 *bootCallBacks; /* 0x20 */\n    void *unk24; /* 0x24 */\n    SceUID loadCoreHeapId; /* 0x28 */\n    u32 linkedLoadCoreStubs; /* 0x2C */\n} SceLoadCore;",
+  "SceLoadCoreAllocBlock": "/* 1.00 allocated-block record (0x1C bytes); flags: low 16 = type (0x200), 0x10000 = allocated */\ntypedef struct {\n    u32 unk0;\n    u32 unk4;\n    u32 flags; /* 0x8 */\n    SceUID memId; /* 0xC */\n    u32 unk10;\n    u32 unk14;\n    u32 unk18;\n} SceLoadCoreAllocBlock;",
   "Unk_LoadCoreForKernel_6B2371C2_0": "struct Unk_LoadCoreForKernel_6B2371C2_0 {\n    u8 pad0[0x2C];\n    s32 unk2C;\n};",
+  "Unk_LoadCoreForKernel_C0913394_0": "struct Unk_LoadCoreForKernel_C0913394_0 {\n    u8 pad0[0xD4];\n    s32 unkD4;\n};",
   "Unk_func_00000AAC_0": "struct Unk_func_00000AAC_0 {\n    u8 pad0[0x4];\n    s32 unk4;\n};",
   "Unk_func_00000AAC_1": "struct Unk_func_00000AAC_1 {\n    u8 pad0[0x4];\n    s32 unk4;\n};",
   "Unk_func_00000ACC_0": "struct Unk_func_00000ACC_0 {\n    u8 pad0[0x8];\n    u16 unk8;\n};",
@@ -73,7 +84,8 @@
   "Unk_func_00002B24_0": "struct Unk_func_00002B24_0 {\n    u8 pad0[0x48];\n    s32 unk48;\n};",
   "Unk_func_00002B3C_0": "struct Unk_func_00002B3C_0 {\n    u8 pad0[0x4];\n    u16 unk4;\n};",
   "Unk_func_000039A8_0": "struct Unk_func_000039A8_0 {\n    s32 unk0;\n    s32 unk4;\n};",
-  "Unk_func_000053CC_0": "struct Unk_func_000053CC_0 {\n    u8 pad0[0xC];\n    s32 unkC;\n};"
+  "Unk_func_000053CC_0": "struct Unk_func_000053CC_0 {\n    u8 pad0[0xC];\n    s32 unkC;\n};",
+  "Unk_func_0000630C_0": "struct Unk_func_0000630C_0 {\n    u8 pad0[0xC];\n    s32 unkC;\n};"
  },
  "vars": {
   "D_00006EE4": "extern char D_00006EE4[];",
@@ -81,8 +93,14 @@
   "D_00006F10": "extern char D_00006F10[];",
   "D_00007FC4": "extern u8 D_00007FC4[];",
   "D_00007FF0": "extern s32 D_00007FF0;",
-  "D_00007FF4": "extern void *D_00007FF4;",
-  "D_0000967C": "extern SceLoadCore D_0000967C;",
-  "D_00009694": "extern s32 D_00009694;"
+  "D_00009694": "extern s32 D_00009694;",
+  "g_FreeLibEnt": "extern SceResidentLibrary *g_FreeLibEnt; /* g_FreeLibEnt */",
+  "g_FreeLibStub": "extern SceStubLibrary *g_FreeLibStub; /* g_FreeLibStub */",
+  "g_LoadCoreLibEntries": "extern SceResidentLibrary g_LoadCoreLibEntries[30]; /* g_LoadCoreLibEntries */",
+  "g_LoadCoreLibStubs": "extern SceStubLibrary g_LoadCoreLibStubs[90]; /* g_LoadCoreLibStubs */",
+  "g_ModuleType": "extern SceSysmemUidCB *g_ModuleType; /* g_ModuleType */",
+  "g_loadCore": "extern SceLoadCore g_loadCore; /* g_loadCore */",
+  "g_pSysEntControl": "extern SceSysCallEntryTable *g_pSysEntControl; /* g_pSysEntControl */",
+  "initialSysEntTable": "extern SceSysCallEntryTable initialSysEntTable[60]; /* initialSysEntTable */"
  }
 }
