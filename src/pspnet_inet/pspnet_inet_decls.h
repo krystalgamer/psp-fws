@@ -392,7 +392,9 @@ struct radix_node {
 
 /* SCE: per-thread select/poll waiter (socket->so_waiter) */
 struct SceNetInetWaiter {
-    u8 unk0[0x20];
+    u8 unk0[0x10];
+    s32 error;                  /* 0x10 errno set by the library functions */
+    u8 unk14[0x20 - 0x14];
     s32 unk20;                  /* 0x20 waiting */
     u8 unk24[0x48 - 0x24];
     s32 flags;                  /* 0x48 */
