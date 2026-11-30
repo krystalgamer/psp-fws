@@ -755,7 +755,7 @@ void func_00013458(void *arg0, s32 arg1, s32 arg2) {
         if ((arg2 & 0xFF) != 1) {
 
         } else {
-            _ZN14Class_000251605ResetEv(arg0);
+            ((Class_00025160 *) (arg0))->Class_00025160::Reset();
         }
     } else {
         M2C_FIELD(arg0, s32 *, 0x14) = arg1;
@@ -960,32 +960,12 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00013A4C);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00013B28);
 
-void func_00013B68(M2C_UNK **arg0) {
+Class_000252A0::~Class_000252A0() {
     void *temp_s0;
 
-    *arg0 = &D_000252A0;
-    temp_s0 = ((char *)arg0 + 4);
+    temp_s0 = ((char *)this + 4);
     func_00015388(temp_s0);
     func_00015320(temp_s0);
-}
-
-void func_00013BA4(M2C_UNK **arg0) {
-    void *temp_s0;
-
-    *arg0 = &D_000252A0;
-    temp_s0 = ((char *)arg0 + 4);
-    func_00015388(temp_s0);
-    func_00015320(temp_s0);
-}
-
-void func_00013BE0(M2C_UNK **arg0) {
-    void *temp_s1;
-
-    *arg0 = &D_000252A0;
-    temp_s1 = ((char *)arg0 + 4);
-    func_00015388(temp_s1);
-    func_00015320(temp_s1);
-    _ZdlPv(arg0);
 }
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00013C30);
@@ -1408,6 +1388,8 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_010FEC", D_00025288);
 __asm__(".globl _ZTV14Class_00025288\n_ZTV14Class_00025288 = D_00025288 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_010FEC", D_000252A0);
+
+__asm__(".globl _ZTV14Class_000252A0\n_ZTV14Class_000252A0 = D_000252A0 - 8\n");
 #endif
 
 #if FW_VERSION == 271

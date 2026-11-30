@@ -235,9 +235,25 @@ void func_00000440(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00000464);
 
+#if FW_VERSION == 100
+void func_00000494(void *arg0) {
+    func_0001022C();
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000243B0;
+    M2C_FIELD(arg0, s32 *, 0x58) = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00000494);
+#endif
 
+#if FW_VERSION == 100
+void func_000004D8(void *arg0) {
+    func_0001022C();
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000243B0;
+    M2C_FIELD(arg0, s32 *, 0x58) = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility", func_000004D8);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00000530);

@@ -40,6 +40,8 @@ INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_000547BC);
 #if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/music_plugin_04DA94", D_000608F0);
 
+__asm__(".globl _ZTV14Class_000608F0\n_ZTV14Class_000608F0 = D_000608F0 - 8\n");
+
 INCLUDE_RODATA("nonmatchings/music_plugin_04DA94", D_00060900);
 
 __asm__(".globl _ZTV14Class_00060900\n_ZTV14Class_00060900 = D_00060900 - 8\n");

@@ -96,6 +96,17 @@ namespace vsh {
     RetByValue SetButtonNavigationString_Enter(wchar_t const*);
 }
 }
+extern "C++" {
+namespace vsh {
+    void Infobar_Close();
+}
+}
+namespace paf {
+class PhAppear {
+public:
+    int ShadowRender();
+};
+}
 #endif
 
 #ifdef __cplusplus
@@ -147,6 +158,8 @@ public:
 /* dtor still asm/m2c (not trivial) */
 class Class_00042AE0 {
 public:
+    Class_00042AE0();
+    Class_00042AE0(s32 arg1, s32 arg2, s32 arg3, s32 arg4);
     virtual ~Class_00042AE0();
 };
 #endif
@@ -200,6 +213,14 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV14Class_00043FA8 is data (vptr = label - 8 + 8) */
+class Class_00043FA8 {
+public:
+    virtual ~Class_00043FA8();
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_00043FF0 is data (vptr = label - 8 + 8) */
 class Class_00043FF0 {
 public:
@@ -208,9 +229,10 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* dtor still asm/m2c (not trivial) */
+/* vtable _ZTV14Class_00044140 is data (vptr = label - 8 + 8) */
 class Class_00044140 {
 public:
+    Class_00044140();
     virtual ~Class_00044140();
 };
 #endif
@@ -219,7 +241,16 @@ public:
 /* vtable _ZTV14Class_00043FD0 is data (vptr = label - 8 + 8) */
 class Class_00043FD0 : public Class_00044140 {
 public:
+    Class_00043FD0(M2C_UNK arg1, M2C_UNK arg2);
     virtual ~Class_00043FD0();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00044158 is data (vptr = label - 8 + 8) */
+class Class_00044158 {
+public:
+    virtual ~Class_00044158();
 };
 #endif
 
@@ -267,6 +298,11 @@ public:
 /* vtable _ZTV14Class_00044E58 is data (vptr = label - 8 + 8) */
 class Class_00044E58 : public Class_00042AE0 {
 public:
+    u8 pad4[0x1C];
+    s32 unk20;
+    s32 unk24;
+    s32 unk28;
+    Class_00044E58(s32 arg1);
     virtual ~Class_00044E58();
 };
 #endif
@@ -469,9 +505,11 @@ typedef struct Class_00042708 Class_00042708;
 typedef struct Class_00042738 Class_00042738;
 typedef struct Class_00042AC0 Class_00042AC0;
 typedef struct Class_00042AE0 Class_00042AE0;
+typedef struct Class_00043FA8 Class_00043FA8;
 typedef struct Class_00043FD0 Class_00043FD0;
 typedef struct Class_00043FF0 Class_00043FF0;
 typedef struct Class_00044140 Class_00044140;
+typedef struct Class_00044158 Class_00044158;
 typedef struct Class_000449D8 Class_000449D8;
 typedef struct Class_00044AA8 Class_00044AA8;
 typedef struct Class_00044D80 Class_00044D80;
@@ -483,6 +521,7 @@ typedef struct FixedAlloc FixedAlloc;
 typedef struct MessageDialog MessageDialog;
 typedef struct PSJSExec PSJSExec;
 typedef struct PSJSHeap PSJSHeap;
+typedef struct PhAppear PhAppear;
 typedef struct PhApplication PhApplication;
 typedef struct PhButton PhButton;
 typedef struct PhHandler PhHandler;
@@ -524,6 +563,9 @@ struct Class_00042AC0 {
 struct Class_00042AE0 {
     void *vptr;
 };
+struct Class_00043FA8 {
+    void *vptr;
+};
 struct Class_00043FD0 {
     void *vptr;
 };
@@ -531,6 +573,9 @@ struct Class_00043FF0 {
     void *vptr;
 };
 struct Class_00044140 {
+    void *vptr;
+};
+struct Class_00044158 {
     void *vptr;
 };
 struct Class_000449D8 {
@@ -550,6 +595,10 @@ struct Class_00044E20 {
 };
 struct Class_00044E58 {
     void *vptr;
+    u8 pad4[0x1C];
+    s32 unk20;
+    s32 unk24;
+    s32 unk28;
 };
 struct Class_00045238 {
     void *vptr;
@@ -564,6 +613,9 @@ struct PSJSExec {
     void *vptr;
 };
 struct PSJSHeap {
+    void *vptr;
+};
+struct PhAppear {
     void *vptr;
 };
 struct PhApplication {
@@ -687,6 +739,7 @@ extern s32 D_00045A60;
 extern u8 D_00045A70;
 extern s32 D_00045A74;
 extern void *D_00045A84;
+extern s32 D_00045A88;
 extern s32 D_00045A8C;
 extern s32 D_00045A90;
 extern s32 D_00045A94;
@@ -792,12 +845,20 @@ void _ZN14Class_00042738D2Ev(void *arg0);
 void _ZN14Class_00042AC0D0Ev(s32 **arg0);
 void _ZN14Class_00042AC0D1Ev(s32 **arg0);
 void _ZN14Class_00042AC0D2Ev(s32 **arg0);
+s32 _ZN14Class_00042AE0C2Eiiii(s32, s32, s32, s32, s32);
 s32 _ZN14Class_00042AE0D2Ev(s32);
+void _ZN14Class_00043FA8D0Ev(void *arg0);
+void _ZN14Class_00043FD0C1Eii(M2C_UNK **arg0, M2C_UNK arg1, M2C_UNK arg2);
+void _ZN14Class_00043FD0C2Eii(M2C_UNK **arg0, M2C_UNK arg1, M2C_UNK arg2);
 void _ZN14Class_00043FD0D0Ev(M2C_UNK **arg0);
 void _ZN14Class_00043FD0D1Ev(M2C_UNK **arg0);
 void _ZN14Class_00043FD0D2Ev(M2C_UNK **arg0);
+void _ZN14Class_00044140C1Ev(void *arg0);
+void _ZN14Class_00044140C2Ev(void *arg0);
 void _ZN14Class_00044140D1Ev(void *arg0);
 void _ZN14Class_00044140D2Ev(void *arg0);
+void _ZN14Class_00044158D0Ev(void *arg0);
+s32 _ZN14Class_00044158D2Ev(s32 arg0);
 void _ZN14Class_000449D8D0Ev(s32 **arg0);
 void _ZN14Class_000449D8D1Ev(s32 **arg0);
 void _ZN14Class_00044AA8D0Ev(s32 **arg0);
@@ -806,6 +867,7 @@ void _ZN14Class_00044D80D0Ev(s32 **arg0);
 void _ZN14Class_00044D80D1Ev(s32 **arg0);
 void _ZN14Class_00044E20D0Ev(s32 **arg0);
 void _ZN14Class_00044E20D1Ev(s32 **arg0);
+void _ZN14Class_00044E58C1Ei(s32 arg0, s32 arg1);
 void _ZN14Class_00044E58D0Ev(s32 **arg0);
 void _ZN14Class_00044E58D1Ev(s32 **arg0);
 void _ZN14Class_00045238C1EPv(void *arg0, void *arg1);
@@ -819,18 +881,15 @@ void _ZN16Class_00044DF0_2D0Ev(s32 **arg0);
 void _ZN16Class_00044DF0_2D1Ev(s32 **arg0);
 void _ZN16Class_00044DF0_2D2Ev(s32 **arg0);
 M2C_UNK _ZN3paf4View11ForEachPageEPFbPS0_PvS2_ES2_(s32, M2C_UNK *, void *);
-M2C_UNK _ZN3paf4View12PageActivateEPv(void *, s32);
 M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(s32, M2C_UNK *);
 M2C_UNK _ZN3paf7PhSPrimC2ERNS_9PhSRenderE(void *self, void *);
-s32 _ZN3paf8PhAppear12ShadowRenderEv(void *self);
 M2C_UNK _ZN3paf8PhButtonD2Ev(M2C_UNK **);
 M2C_UNK _ZN3paf8PhWidgetD2Ev(M2C_UNK **);
-M2C_UNK _ZN3paf9PhSRender8SetStyleEii(s32, M2C_UNK, s32);
 M2C_UNK _ZdlPv(void *);
-s32 _Znwj(M2C_UNK);
 M2C_UNK func_00000000(...);
 void func_0000019C(s32 arg0, s32 arg1);
 s32 func_000001DC(s32 arg0);
+void func_00000234(void);
 M2C_UNK func_00000268(...);
 void func_0000029C(void);
 void *func_000003EC(s32);
@@ -842,8 +901,10 @@ void func_00000548(void);
 void func_00000550(void);
 void func_0000057C(void);
 void func_00000588(M2C_UNK **arg0);
+void func_00000730(void *);
 void func_00000848(void *arg0);
 void func_000008FC(void *arg0);
+s32 func_00000910(void *arg0);
 void func_0000096C(void *arg0);
 void func_000009B0(void);
 s32 func_00000A38(s32);
@@ -1002,9 +1063,12 @@ s32 func_0000D7FC(s32);
 void func_0000D8C0(void *arg0);
 void func_0000D8CC(void *arg0);
 void func_0000D8D4(void *arg0);
+void func_0000D980(void **, M2C_UNK);
 M2C_UNK func_0000DBAC(s32, M2C_UNK);
 M2C_UNK func_0000DDF8(s32, M2C_UNK);
 void func_0000DFF0(void *arg0);
+void func_0000E02C(s32);
+void func_0000E170(s32);
 s32 func_0000E2B4(s32, s32, s32);
 s32 func_0000E3B0(s32, s32, s32, s32);
 s32 func_0000E420(s32, s32, s32);
@@ -1045,11 +1109,15 @@ void func_00010CE8(s32 **arg0);
 void func_00010D00(s32 **arg0);
 void *func_00010D44(s32 arg0, s32 arg1);
 s32 func_00010DB8(s32 arg0);
+void func_00011068(void *arg0);
 void func_000110E0(void);
+void func_00011124(void *arg0);
+void func_00011164(void *arg0);
 void func_000111A4(void *arg0);
 void func_0001121C(void *arg0);
 void func_000112A8(void *arg0);
 void func_000112DC(void *arg0);
+void func_00011524(...);
 s32 func_0001159C(s32, M2C_UNK, M2C_UNK);
 void func_0001172C(s32 arg0, M2C_UNK arg1, M2C_UNK arg2);
 s32 func_00011774(s32, s32, s32);

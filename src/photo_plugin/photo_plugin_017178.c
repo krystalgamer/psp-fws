@@ -1708,7 +1708,10 @@ void func_00009C28(void *arg0, void **arg1) {
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00009C88);
+void func_00009C88(void) {
+    func_00009BCC();
+    _ZN3paf4View12PageActivateEPKc(D_00031B30, &D_0003075C);
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00009CB8);
 
@@ -1746,7 +1749,10 @@ void func_0000A550(s32 arg0, void **arg1) {
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000A5B4);
+void func_0000A5B4(void) {
+    func_00009BCC();
+    _ZN3paf4View12PageActivateEPKc(D_00031B30, &D_00023A2C);
+}
 #endif
 
 #if FW_VERSION == 103

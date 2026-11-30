@@ -435,7 +435,6 @@ func_000591F8 (fp_class_type class, unsigned int sign, int exp, UDItype frac)
 }
 # 6 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/dp-bit/func_000591F8.c" 2
 #else
-#if FW_VERSION < 152
 /* upstream: libgcc dp-bit.c (_make_df.o), tree: 1.6.1 */
 # 1 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/dp-bit/func_000591F8.c"
 # 1 "<built-in>"
@@ -864,9 +863,4 @@ func_000591F8 (fp_class_type class, unsigned int sign, int exp, UDItype frac)
   return func_000593A4 (&in);
 }
 # 6 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/dp-bit/func_000591F8.c" 2
-#else
-#if FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/music_plugin_x05D258", func_000591F8);
-#endif
-#endif
 #endif

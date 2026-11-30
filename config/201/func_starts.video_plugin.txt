@@ -449,7 +449,6 @@ func_00016E7C = 0x0001A4C0; // type:func
 func_0001A514 = 0x0001D9FC; // type:func
 func_00025C0C = 0x00034650; // type:func
 func_0002B4B8 = 0x000379B0; // type:func
-func_0002B6F0 = 0x00037BE8; // type:func
 func_0002BE1C_h = 0x00038328; // type:func
 func_0002BED8 = 0x000383E4; // type:func
 func_0002C940 = 0x000390C8; // type:func

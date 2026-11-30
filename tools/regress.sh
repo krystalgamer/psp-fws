@@ -33,4 +33,6 @@ rc=$?
 python3 tools/check_headers.py $(printf '%s\n' "$@" | sed 's/.*://' | sort -u) >&2 || true
 # C definitions no version compiles (e.g. inserted in a block the target version does not build): warning only
 python3 tools/check_dead_c.py $(printf '%s\n' "$@" | sed 's/.*://' | sort -u) 2>/dev/null | sed 's/^/WARNING: dead C: /' >&2 || true
+# C-style C++ in C++ units (vptr stores, raw mangled calls, C ctors/dtors): warning only
+python3 tools/check_cxx_style.py --summary $(printf '%s\n' "$@" | sed 's/.*://' | sort -u) 2>/dev/null | sed 's/^/WARNING: c++ style: /' >&2 || true
 exit $rc

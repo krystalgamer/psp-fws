@@ -38,4 +38,3 @@ void func_00010FDC(M2C_UNK **arg0) {
     *arg0 = &D_000250F0;
 }
 #endif
-

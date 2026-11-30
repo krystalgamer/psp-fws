@@ -726,6 +726,19 @@ def vcall_this(body):
     return pat.sub(fix, body)
 
 
+def void_unused_results(new_funcs, body, known):
+    """m2c declares unknown callees `M2C_UNK f(...)`; when the draft never uses the result the callee is
+    void in the original: an int return keeps $v0 live across the call and shifts the register choice of the
+    next %hi load (`lui v1` instead of `lui v0`)."""
+    out = {}
+    for k, v in new_funcs.items():
+        if k not in known and v.startswith("M2C_UNK ") and re.search(rf"\b{k}\(", body) and not re.search(
+                rf"(?:[=(,!?:]|return|&&|\|\|)\s*{k}\(|\b{k}\([^;]*\)\s*(?:[=!<>]=|[<>+\-*/&|^?])", body):
+            v = "void" + v[len("M2C_UNK"):]
+        out[k] = v
+    return out
+
+
 def byte_offsets(body, name):
     """`(arg0 + 4)` on a `T **` parameter: m2c means bytes (the asm adds 4), C scales by the element."""
     m = re.match(rf"^.*?\b{name}\(([^)]*)\)", body, re.S)
@@ -917,6 +930,7 @@ def _try_func(mod, name, header_ctx, target, seen):
     for k, v in guessed.items():
         if re.search(rf"\b{k}\b", body):
             new_funcs[k] = v
+    new_funcs = void_unused_results(new_funcs, body, mod.store["funcs"])
     if pure_callee(mod, name, body):
         return _why(name, 'pure callee')
     body = local_literals(mod, body, name)

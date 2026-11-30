@@ -23,6 +23,8 @@ __asm__(".globl _ZTV14Class_00025288\n_ZTV14Class_00025288 = D_00025288 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_015C1C", D_000252A0);
 
+__asm__(".globl _ZTV14Class_000252A0\n_ZTV14Class_000252A0 = D_000252A0 - 8\n");
+
 INCLUDE_RODATA("nonmatchings/savedata_utility_015C1C", D_000252A8);
 #endif
 

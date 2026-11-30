@@ -426,7 +426,6 @@ func_00058640 (SFtype arg_a)
 }
 # 6 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/fp-bit/func_00058640.c" 2
 #else
-#if FW_VERSION < 152
 /* upstream: libgcc fp-bit.c (_sf_to_df.o), tree: 1.6.1 */
 # 1 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/fp-bit/func_00058640.c"
 # 1 "<built-in>"
@@ -846,9 +845,4 @@ func_00058640 (SFtype arg_a)
                     ((UDItype) in.fraction.ll) << (52+8-(23+7)));
 }
 # 6 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/fp-bit/func_00058640.c" 2
-#else
-#if FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/music_plugin___extendsfdf2", func_00058640);
-#endif
-#endif
 #endif
