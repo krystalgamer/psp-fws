@@ -68,7 +68,7 @@ INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_00006098);
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlInit);
 
 #if FW_VERSION >= 201
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 int sceNetAdhocctlJoin(const struct SceNetAdhocctlScanInfo *scan_info)
 {
 	int ret;
@@ -91,7 +91,7 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlJoin);
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlCreateEnterGameMode);
 
 #if FW_VERSION >= 201
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 int sceNetAdhocctlJoinEnterGameMode(const struct SceNetAdhocctlGroupName *group_name, const struct SceNetEtherAddr *host, int timeout, int flags)
 {
 	int ret;
@@ -109,7 +109,7 @@ int sceNetAdhocctlJoinEnterGameMode(const struct SceNetAdhocctlGroupName *group_
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlJoinEnterGameMode);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 int sceNetAdhocctlGetPeerList(int *buflen, void *buf)
 {
 	int ret;
@@ -131,7 +131,7 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlGetPeerList);
 
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlGetPeerInfo);
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 int sceNetAdhocctlGetAddrByName(const struct SceNetAdhocctlNickname *nickname, int *buflen, void *buf)
 {
 	int ret;
@@ -171,7 +171,7 @@ s32 sceNetAdhocctlTerm(void) {
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlTerm);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 static inline int check_group_name(const struct SceNetAdhocctlGroupName *group_name)
 {
 	int i;
@@ -199,7 +199,7 @@ int sceNetAdhocctlConnect(const struct SceNetAdhocctlGroupName *group_name)
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlConnect);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 int sceNetAdhocctlCreate(const struct SceNetAdhocctlGroupName *group_name)
 {
 	int ret;
@@ -221,7 +221,7 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlJoin);
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlJoinEnterGameMode);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 int sceNetAdhocctlScan(void)
 {
 	if (D_000062B0 == 0)
@@ -232,7 +232,7 @@ int sceNetAdhocctlScan(void)
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlScan);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 int sceNetAdhocctlDisconnect(void)
 {
 	if (D_000062B0 == 0)
@@ -243,7 +243,7 @@ int sceNetAdhocctlDisconnect(void)
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlDisconnect);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 int sceNetAdhocctlExitGameMode(void)
 {
 	if (D_000062B0 == 0)
@@ -254,7 +254,7 @@ int sceNetAdhocctlExitGameMode(void)
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlExitGameMode);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 int sceNetAdhocctlAddHandler(sceNetAdhocctlHandler handler, void *arg)
 {
 	int ret;
@@ -275,7 +275,7 @@ int sceNetAdhocctlAddHandler(sceNetAdhocctlHandler handler, void *arg)
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlAddHandler);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 int sceNetAdhocctlDelHandler(int id)
 {
 	if (D_000062B0 == 0)
@@ -377,7 +377,7 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlGetPeerList);
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlGetAddrByName);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 int sceNetAdhocctlGetNameByAddr(const struct SceNetEtherAddr *addr, struct SceNetAdhocctlNickname *nickname)
 {
 	if (D_000062B0 == 0)
@@ -407,7 +407,7 @@ s32 sceNetAdhocctlGetParameter(void *arg0) {
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlGetParameter);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 int sceNetAdhocctlGetScanInfo(int *buflen, void *buf)
 {
 	if (D_000062B0 == 0)
@@ -435,7 +435,7 @@ s32 sceNetAdhocctlGetGameModeInfo(void *arg0) {
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlGetGameModeInfo);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 int sceNetAdhocctl_lib_EFA6AEAF(const struct gm_param *param, int num, const struct SceNetEtherAddr *macs, int timeout, int flags)
 {
 	int ret;
@@ -457,7 +457,7 @@ end:
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctl_lib_EFA6AEAF);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 int sceNetThreadExitDeleteEventFlag(const struct gm_param *param, const struct SceNetEtherAddr *host, int timeout, int flags)
 {
 	int ret;
@@ -703,7 +703,7 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00001720);
 #endif
 
 #if FW_VERSION < 282
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103
 s32 func_000018F8(void)
 {
 	struct adhocctl_ctx *p = &D_000063F4;
@@ -818,7 +818,7 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000027C8);
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000020F0);
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103
 int func_00002138(sceNetAdhocctlHandler handler, void *arg, int *id)
 {
 	struct adhocctl_ctx *p = &D_000063F4;
@@ -849,7 +849,7 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00002138);
 #endif
 
 #if FW_VERSION < 282
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103
 int func_0000220C(int id)
 {
 	struct adhocctl_ctx *p = &D_000063F4;
@@ -1180,7 +1180,7 @@ s32 module_stop(void) {
     return 0;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 char func_000048CC(char c)
 {
 	int f = D_00006360[c + 1];
@@ -1193,7 +1193,7 @@ char func_000048CC(char c)
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000048CC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 char func_000048F8(char c)
 {
 	int f = D_00006360[c + 1];
@@ -1206,7 +1206,7 @@ char func_000048F8(char c)
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000048F8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 char func_00004924(int c)
 {
 	return D_00006360[c + 1];
