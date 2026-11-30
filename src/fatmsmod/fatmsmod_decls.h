@@ -690,6 +690,7 @@ s32 func_000051F8(); /* FcpSendMsg wrapper; 1.50+ take one more argument */
 s32 func_00005238(); /* FcpSendMsg wrapper; 1.50+ take one more argument */
 s32 func_000052D0(); /* FcpSendMsg wrapper; 1.50+ take one more argument */
 void func_000053FC(void);
+s32 func_00005444(SceSize args, void *argp); /* media thread */
 s32 func_0000565C(void);
 #if FW_VERSION == 260
 void func_000057CC(s32 arg0); /* 2.60: another function under this name */
@@ -699,6 +700,7 @@ s32 func_000057CC(char *path);
 s32 func_00005868(SceMsStubMsg *msg); /* 1.50+: run one stub request */
 s32 func_00005D18(s32 *flag);
 s32 func_00006148(char *name, s32 *index, u8 *kind);
+s32 func_00006240(void);
 s32 func_0000635C(void);
 s32 func_00006414(PfDirCursor *cur, char *name, s32 a2, s32 a3);
 void func_000065E4(void);
@@ -711,6 +713,7 @@ s32 func_000067F8(s32 a0);
 s32 func_00006838(s32 a0);
 s32 func_00006918(void);
 s32 func_00006960(void);
+s32 func_00006A54(SceSize args, void *argp); /* MS stub thread */
 void func_00006B10(PfDate *d, PfTime *t);
 s32 func_000072F0(PfDirCursor *cur);
 s32 func_000075CC(); /* FcpSendMsg wrapper; 1.50+ take one more argument */
@@ -957,6 +960,7 @@ s32 sceKernelCpuSuspendIntr(void);
 SceUID sceKernelCreateEventFlag(const char *name, s32 attr, s32 bits, void *opt);
 SceUID sceKernelCreateHeap(SceUID partitionid, SceSize size, s32 unk, const char *name);
 SceUID sceKernelCreateMbx(const char *name, u32 attr, void *opt);
+SceUID sceKernelCreateThread(const char *name, void *entry, s32 initPriority, s32 stackSize, u32 attr, void *option);
 s32 sceKernelDeleteEventFlag(SceUID evf);
 M2C_UNK sceKernelDeleteFpl();
 s32 sceKernelDeleteHeap(SceUID heapid);
@@ -973,6 +977,7 @@ s32 sceKernelReceiveMbx(SceUID mbx, void **msg, u32 *timeout);
 s32 sceKernelResumeDispatchThread(s32 state);
 s32 sceKernelSendMbx(SceUID mbx, void *msg);
 s32 sceKernelSetEventFlag(SceUID evf, u32 bits);
+s32 sceKernelStartThread(SceUID thid, SceSize arglen, void *argp);
 s32 sceKernelSuspendDispatchThread(void);
 s32 sceKernelTerminateThread(SceUID thid);
 s32 sceKernelWaitEventFlag(SceUID evf, u32 bits, u32 wait, u32 *outBits, u32 *timeout);
