@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "photo_plugin_decls.h"
 
@@ -1934,30 +1936,13 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000C6D4);
 #endif
 
 #if FW_VERSION < 150
-void func_0000C758(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00024550;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s8 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = arg1;
+Class_00024550_2::Class_00024550_2(s32 arg1) : unk4(0), unk8(0), unkC(0), unk10(arg1) {
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000C758);
-#endif
 
-#if FW_VERSION < 150
-void func_0000C77C(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00024550;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s8 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = arg1;
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000C77C);
 #endif
 
@@ -2477,13 +2462,7 @@ void func_00011520(void **arg0) {
 #endif
 
 #if FW_VERSION < 201
-void func_00011540(M2C_UNK **arg0) {
-    *arg0 = &D_00024550;
-}
-
-void func_00011550(M2C_UNK **arg0) {
-    *arg0 = &D_00024550;
-    operator delete((void *) ((s32) arg0));
+Class_00024550::~Class_00024550() {
 }
 
 void func_00011578(M2C_UNK **arg0) {
@@ -2491,13 +2470,7 @@ void func_00011578(M2C_UNK **arg0) {
     operator delete((void *) ((s32) arg0));
 }
 
-void func_000115A0(M2C_UNK **arg0) {
-    *arg0 = &D_00024550;
-}
-
-void func_000115B0(M2C_UNK **arg0) {
-    *arg0 = &D_00024550;
-    operator delete((void *) ((s32) arg0));
+Class_00024550_2::~Class_00024550_2() {
 }
 
 void func_000115D8(M2C_UNK **arg0) {
@@ -2582,6 +2555,10 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00024520);
 INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00024538);
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00024550);
+
+__asm__(".globl _ZTV16Class_00024550_2\n_ZTV16Class_00024550_2 = D_00024550 - 8\n");
+
+__asm__(".globl _ZTV14Class_00024550\n_ZTV14Class_00024550 = D_00024550 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00024568);
 
