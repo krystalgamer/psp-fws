@@ -309,7 +309,21 @@ INCLUDE_ASM("nonmatchings/codec", sceCodec_driver_4515AE04);
 INCLUDE_ASM("nonmatchings/codec", sceCodecSelectVolumeTable);
 #endif
 
+#if FW_VERSION <= 152
+s32 sceCodecStopEntry(void)
+{
+    s32 ret = func_00000924(-1, -1, -1, -1);
+
+    if (ret < 0)
+        return ret;
+    sceKernelUnregisterSysEventHandler(&D_00001234);
+    if (D_00001280.sema < 0)
+        return 0;
+    return sceKernelDeleteSema(D_00001280.sema);
+}
+#else
 INCLUDE_ASM("nonmatchings/codec", sceCodecStopEntry);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/codec", func_00000A64);

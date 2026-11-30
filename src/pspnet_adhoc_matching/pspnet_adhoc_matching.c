@@ -263,7 +263,22 @@ void func_00001A74(void *arg0) {
     }
 }
 
+#if FW_VERSION <= 152
+s32 func_00001AAC(void *arg0)
+{
+    char *c = arg0;
+    u8 bcast[6];
+    s32 ret;
+
+    func_00002F0C(bcast, 0xFF, 6);
+    ret = sceNetAdhocPdpSend(*(s32 *)(c + 0x34), bcast, *(u16 *)(c + 0x14), *(void **)(c + 0x48), *(s32 *)(c + 0x44), 0, 1);
+    if (ret == (s32)0x80410709)
+        ret = 0;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00001AAC);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -1341,7 +1356,31 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_000031AC);
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00003210);
 #endif
 
+#if FW_VERSION <= 152
+typedef struct PmpLink { struct PmpLink *next; } PmpLink;
+void func_00003388(PmpLink *e)
+{
+    PmpLink *p = (PmpLink *)D_00003DC8, *prev = NULL, *head;
+
+    if (p != NULL) {
+        head = p;
+        for (; p != NULL; prev = p, p = p->next) {
+            if (p == e) {
+                if (prev == NULL)
+                    head = e->next;
+                else
+                    prev->next = e->next;
+                p->next = NULL;
+                break;
+            }
+        }
+        D_00003DC8 = (s32)head;
+    }
+    sceKernelFreeVpl(D_00003DB0, e);
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00003388);
+#endif
 
 #if FW_VERSION >= 300
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00003E80);

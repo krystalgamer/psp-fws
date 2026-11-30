@@ -1,6 +1,6 @@
 {
  "funcs": {
-  "Kprintf": "M2C_UNK Kprintf(s8 *, M2C_UNK *);",
+  "Kprintf": "M2C_UNK Kprintf(const char *, ...);",
   "func_00001208": "s32 func_00001208(void);",
   "func_00001284": "s32 func_00001284(void);",
   "func_000012D0": "s32 func_000012D0(InitModInfo *mod);",

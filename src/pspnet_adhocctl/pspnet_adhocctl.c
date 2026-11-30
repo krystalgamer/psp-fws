@@ -68,88 +68,19 @@ INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_00006098);
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlInit);
 
 #if FW_VERSION >= 201
-#if FW_VERSION <= 152
-int sceNetAdhocctlJoin(const struct SceNetAdhocctlScanInfo *scan_info)
-{
-	int ret;
-
-	ret = ERR_NOT_INITIALIZED;
-	if (D_000062B0 != 0) {
-		ret = ERR_INVALID_ARG;
-		if (scan_info != NULL) {
-			if (&scan_info->group_name == NULL || (ret = check_group_name(&scan_info->group_name)) >= 0)
-				ret = func_00001CD0(scan_info);
-		}
-	}
-	return ret;
-}
-#else
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlJoin);
-#endif
 #endif
 
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlCreateEnterGameMode);
 
 #if FW_VERSION >= 201
-#if FW_VERSION <= 152
-int sceNetAdhocctlJoinEnterGameMode(const struct SceNetAdhocctlGroupName *group_name, const struct SceNetEtherAddr *host, int timeout, int flags)
-{
-	int ret;
-
-	ret = ERR_NOT_INITIALIZED;
-	if (D_000062B0 != 0) {
-		if (group_name == NULL || host == NULL)
-			ret = ERR_INVALID_ARG;
-		else if ((ret = check_group_name(group_name)) >= 0)
-			ret = func_00002E3C(group_name, host, D_00006144, timeout, flags);
-	}
-	return ret;
-}
-#else
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlJoinEnterGameMode);
-#endif
 
-#if FW_VERSION <= 152
-int sceNetAdhocctlGetPeerList(int *buflen, void *buf)
-{
-	int ret;
-
-	ret = ERR_NOT_INITIALIZED;
-	if (D_000062B0 != 0) {
-		if (buflen == NULL)
-			ret = ERR_INVALID_ARG;
-		else if (*buflen < 0)
-			ret = ERR_INVALID_ARG;
-		else
-			ret = sceNetAdhocAuth_lib_BD144DA6(buflen, buf);
-	}
-	return ret;
-}
-#else
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlGetPeerList);
-#endif
 
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlGetPeerInfo);
 
-#if FW_VERSION <= 152
-int sceNetAdhocctlGetAddrByName(const struct SceNetAdhocctlNickname *nickname, int *buflen, void *buf)
-{
-	int ret;
-
-	ret = ERR_NOT_INITIALIZED;
-	if (D_000062B0 != 0) {
-		if (nickname == NULL || buflen == NULL)
-			ret = ERR_INVALID_ARG;
-		else if (*buflen < 0)
-			ret = ERR_INVALID_ARG;
-		else
-			ret = sceNetAdhocAuth_lib_1F9A90B8(nickname, buflen, buf);
-	}
-	return ret;
-}
-#else
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlGetAddrByName);
-#endif
 #else
 s32 sceNetAdhocctlTerm(void) {
     s32 temp_v0;
@@ -216,9 +147,42 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlCreate);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlJoin);
+#if FW_VERSION <= 152
+int sceNetAdhocctlJoin(const struct SceNetAdhocctlScanInfo *scan_info)
+{
+	int ret;
 
+	ret = ERR_NOT_INITIALIZED;
+	if (D_000062B0 != 0) {
+		ret = ERR_INVALID_ARG;
+		if (scan_info != NULL) {
+			if (&scan_info->group_name == NULL || (ret = check_group_name(&scan_info->group_name)) >= 0)
+				ret = func_00001CD0(scan_info);
+		}
+	}
+	return ret;
+}
+#else
+INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlJoin);
+#endif
+
+#if FW_VERSION <= 152
+int sceNetAdhocctlJoinEnterGameMode(const struct SceNetAdhocctlGroupName *group_name, const struct SceNetEtherAddr *host, int timeout, int flags)
+{
+	int ret;
+
+	ret = ERR_NOT_INITIALIZED;
+	if (D_000062B0 != 0) {
+		if (group_name == NULL || host == NULL)
+			ret = ERR_INVALID_ARG;
+		else if ((ret = check_group_name(group_name)) >= 0)
+			ret = func_00002E3C(group_name, host, D_00006144, timeout, flags);
+	}
+	return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlJoinEnterGameMode);
+#endif
 #endif
 
 #if FW_VERSION <= 152
@@ -372,9 +336,45 @@ s32 sceNetAdhocctlGetAdhocId(void *arg0) {
     return var_v0;
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlGetPeerList);
+#if FW_VERSION <= 152
+int sceNetAdhocctlGetPeerList(int *buflen, void *buf)
+{
+	int ret;
 
+	ret = ERR_NOT_INITIALIZED;
+	if (D_000062B0 != 0) {
+		if (buflen == NULL)
+			ret = ERR_INVALID_ARG;
+		else if (*buflen < 0)
+			ret = ERR_INVALID_ARG;
+		else
+			ret = _sce_pspnet_adhoc_prp_get_peer_list(buflen, buf);
+	}
+	return ret;
+}
+#else
+INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlGetPeerList);
+#endif
+
+#if FW_VERSION <= 152
+int sceNetAdhocctlGetAddrByName(const struct SceNetAdhocctlNickname *nickname, int *buflen, void *buf)
+{
+	int ret;
+
+	ret = ERR_NOT_INITIALIZED;
+	if (D_000062B0 != 0) {
+		if (nickname == NULL || buflen == NULL)
+			ret = ERR_INVALID_ARG;
+		else if (*buflen < 0)
+			ret = ERR_INVALID_ARG;
+		else
+			ret = _sce_pspnet_adhoc_prp_get_addr_by_name(nickname, buflen, buf);
+	}
+	return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlGetAddrByName);
+#endif
 #endif
 
 #if FW_VERSION <= 152

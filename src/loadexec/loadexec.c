@@ -88,7 +88,25 @@ u32 func_00000130(char **pp) {
     return v;
 }
 
+#if FW_VERSION <= 152
+s32 func_00000214(char **path)
+{
+    char *s = *path;
+    s32 found = 0;
+
+    while (*s != '\0') {
+        if (*s++ == ':') {
+            found = 1;
+            break;
+        }
+    }
+    if (found == 1)
+        return func_00000AD0(path);
+    return func_00000C18(path);
+}
+#else
 INCLUDE_ASM("nonmatchings/loadexec", func_00000214);
+#endif
 
 INCLUDE_ASM("nonmatchings/loadexec", func_00000280);
 
@@ -468,7 +486,27 @@ void sceKernelLoadExecBufferVSHPlain(s32 arg0, s32 arg1, s32 arg2) {
 #if FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/loadexec", sceKernelLoadExecBufferVSHFromHost);
 
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103
+extern u8 D_00002E48[];
+void sceKernelLoadExecBufferPlain0(s32 size, void *buf, s32 argsize, void *argp)
+{
+    struct {
+        s32 size;
+        s32 args;
+        void *argp;
+        u8 unkC[0xC];
+        void *key;
+        u8 unk1C[0x14];
+    } opt;
+
+    opt.args = argsize;
+    opt.argp = argp;
+    opt.key = D_00002E48;
+    func_00001B64(0x100, size, (s32)buf, (s32)&opt, 0x10000);
+}
+#else
 INCLUDE_ASM("nonmatchings/loadexec", sceKernelLoadExecBufferPlain0);
+#endif
 
 INCLUDE_ASM("nonmatchings/loadexec", sceKernelLoadExecBufferPlain);
 #endif
@@ -627,7 +665,21 @@ INCLUDE_ASM("nonmatchings/loadexec", sceKernelUnregisterExitCallback);
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 260)
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151
+s32 sceKernelInvokeExitCallback(void)
+{
+    s32 ret = 0x8002014D;
+
+    if (D_00003060 != 0) {
+        ret = sceKernelNotifyCallback(D_00003060, 0);
+        if (ret < 0)
+            Kprintf("loadexec.c:%s:sceKernelNotifyCallback: 0x%08x [0x%08x]\n", "sceKernelInvokeExitCallback", ret, D_00003060);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/loadexec", sceKernelInvokeExitCallback);
+#endif
 #endif
 
 #if FW_VERSION >= 201
