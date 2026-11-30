@@ -466,7 +466,17 @@ s32 sceRtcIsLeapYear(s32 year) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/rtc", sceRtcGetDaysInMonth);
+s32 sceRtcGetDaysInMonth(s32 year, s32 month) {
+    s32 ret;
+
+    if (year <= 0 || month <= 0 || month > 12)
+        return 0x800001FF;
+    if (sceRtcIsLeapYear(year) != 0)
+        ret = g_daysInMonth[1][month - 1];
+    else
+        ret = g_daysInMonth[0][month - 1];
+    return ret;
+}
 
 #if FW_VERSION < 151
 s32 sceRtcCheckValid(const pspTime *date) {
@@ -750,7 +760,43 @@ INCLUDE_RODATA("nonmatchings/rtc", D_000045C0_v300);
 #if FW_VERSION >= 300
 INCLUDE_ASM("nonmatchings/rtc", func_00003038);
 #else
-INCLUDE_ASM("nonmatchings/rtc", func_000030C4);
+s32 func_000030C4(const s8 *s) {
+    s32 ret;
+
+    switch ((s[0] << 16) | (s[1] << 8) | s[2]) {
+    case 0x474D54:
+        ret = 0;
+        break;
+    case 0x455354:
+        ret = -300;
+        break;
+    case 0x454454:
+        ret = -240;
+        break;
+    case 0x435354:
+        ret = -360;
+        break;
+    case 0x434454:
+        ret = -300;
+        break;
+    case 0x4D5354:
+        ret = -420;
+        break;
+    case 0x4D4454:
+        ret = -360;
+        break;
+    case 0x505354:
+        ret = -480;
+        break;
+    case 0x504454:
+        ret = -420;
+        break;
+    default:
+        ret = -1;
+        break;
+    }
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/rtc", func_00003188);
 #endif
