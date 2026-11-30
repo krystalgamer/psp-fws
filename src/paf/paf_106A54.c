@@ -48,9 +48,6 @@ s32 func_00106B1C(s32 arg0) {
     return var_v0;
 }
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf_106A54", func_00106B34);
-#else
 s32 func_00106B34(s32 arg0) {
     s32 var_v0;
     void *temp_v1;
@@ -58,15 +55,11 @@ s32 func_00106B34(s32 arg0) {
     temp_v1 = M2C_FIELD(arg0, void **, 0x1C);
     var_v0 = 0;
     if (temp_v1 != NULL) {
-        var_v0 = M2C_FIELD(temp_v1, s32 *, 0x144);
+        var_v0 = M2C_FIELD(temp_v1, s32 *, (0x144 + LAYOUT_150_P4));
     }
     return var_v0;
 }
-#endif
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf_106A54", func_00106B4C);
-#else
 s32 func_00106B4C(s32 arg0) {
     s32 var_v0;
     void *temp_v1;
@@ -74,8 +67,7 @@ s32 func_00106B4C(s32 arg0) {
     temp_v1 = M2C_FIELD(arg0, void **, 0x1C);
     var_v0 = 0;
     if (temp_v1 != NULL) {
-        var_v0 = M2C_FIELD(temp_v1, s32 *, 0x158);
+        var_v0 = M2C_FIELD(temp_v1, s32 *, (0x158 + LAYOUT_150_P4));
     }
     return var_v0;
 }
-#endif

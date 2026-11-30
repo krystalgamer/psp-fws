@@ -316,9 +316,28 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_000249B0);
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00025078);
 
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_000257FC);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00025B28);
+#endif
 
+#if FW_VERSION == 100
+void func_00025B28(void *arg0) {
+    s32 temp_v1;
+
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00126170;
+    func_0002722C((s32) (arg0 + 0x1C));
+    temp_v1 = M2C_FIELD(arg0, s32 *, 0x14);
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001704C0;
+    if (temp_v1 != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(temp_v1);
+    }
+    func_00013BB0((s32) (arg0 + 8));
+}
+#endif
+
+#if FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00025B8C);
 
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00025C54);
@@ -450,9 +469,24 @@ INCLUDE_RODATA("nonmatchings/paf_0274C4", D_00111CCC);
 INCLUDE_RODATA("nonmatchings/paf_0274C4", D_00113B4C);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00026064);
+#endif
 
+#if FW_VERSION == 100
+void func_00026064(void *arg0) {
+    s32 temp_v1;
+
+    temp_v1 = M2C_FIELD(arg0, s32 *, 0x14);
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001704C0;
+    if (temp_v1 != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(temp_v1);
+    }
+    func_00013BB0((s32) (arg0 + 8));
+}
+#endif
+
+#if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_000260B4);
 #endif
 
@@ -540,7 +574,20 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_00028844);
 
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_000288E0);
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002897C);
+#else
+void func_0002897C(void *arg0) {
+    s32 temp_v1;
+
+    temp_v1 = M2C_FIELD(arg0, s32 *, 0x14);
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001704C0;
+    if (temp_v1 != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(temp_v1);
+    }
+    func_00013BB0((s32) (arg0 + 8));
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_000289CC);
 
@@ -596,7 +643,20 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_000291A4);
 
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_000292A0);
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002939C);
+#else
+void func_0002939C(void *arg0) {
+    s32 temp_v1;
+
+    temp_v1 = M2C_FIELD(arg0, s32 *, 0x14);
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001704C0;
+    if (temp_v1 != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(temp_v1);
+    }
+    func_00013BB0((s32) (arg0 + 8));
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_000293EC);
 
@@ -658,7 +718,20 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_00029B34);
 
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00029CF8);
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00029DF4);
+#else
+void func_00029DF4(void *arg0) {
+    s32 temp_v1;
+
+    temp_v1 = M2C_FIELD(arg0, s32 *, 0x14);
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001704C0;
+    if (temp_v1 != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(temp_v1);
+    }
+    func_00013BB0((s32) (arg0 + 8));
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00029E44);
 
@@ -698,7 +771,7 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", _ZN8PSJSHeapD1Ev);
 #endif
 
 #if FW_VERSION == 100
-void func_00027CB8(void) {
+void func_00027CB8(s32 arg0) {
     s32 temp_v0;
 
     temp_v0 = D_00138F4C - 1;

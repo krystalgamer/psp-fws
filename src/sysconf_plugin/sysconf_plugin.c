@@ -1738,7 +1738,7 @@ void func_00002294(void) {
 #endif
 
 #if FW_VERSION < 282
-void func_0000229C(void) {
+void func_0000229C(s32 arg0) {
     func_00002454();
 }
 #endif

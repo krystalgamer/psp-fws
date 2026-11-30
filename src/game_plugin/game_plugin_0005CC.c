@@ -491,7 +491,7 @@ INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000E1C);
 #endif
 
 #if FW_VERSION == 100
-void func_00000E6C(void) {
+void func_00000E6C(s32 arg0) {
     func_00000FE4();
 }
 

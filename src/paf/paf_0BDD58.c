@@ -294,7 +294,7 @@ void func_000C2F40(void* arg0, s32 arg1, bool* arg2) {
     ((paf::PhSPrim *) (arg0))->paf::PhSPrim::GetStyle((int) (arg1), *(bool *) (arg2));
 }
 #else
-void func_000C2F40(void* arg0, s32 arg1, bool* arg2) {
+void func_000C2F40(void*arg0, s32 arg1, bool*arg2) {
     func_0006946C((s32) arg0, arg1);
 }
 #endif
@@ -304,7 +304,7 @@ void func_000C2F5C(void* arg0, s32 arg1, float* arg2) {
     ((paf::PhSPrim *) (arg0))->paf::PhSPrim::GetStyle((int) (arg1), *(float *) (arg2));
 }
 #else
-void func_000C2F5C(void* arg0, s32 arg1, float* arg2) {
+void func_000C2F5C(void*arg0, s32 arg1, float*arg2) {
     func_000694B4((s32) arg0, arg1);
 }
 #endif

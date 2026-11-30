@@ -103,14 +103,14 @@ class Module:
         return "\n".join(f.read_text() for f in self.files if f.exists())
 
     def file_of(self, name):
-        # an INCLUDE_ASM entry compiled for this version decides (version-specific files share names)
-        import fwmodel as FM
-        v = FB.fwnum(self.ver)
-        for f in self.files:
-            t = f.read_text()
-            if f", {name});" in t and any(e.name == name and v in e.vers and e.kind == "asm"
-                                          for e in FM.parse(t, self.fwvers)):
-                return f
+        if self.shared:
+            # the same name can be another version's entry in another file: this version's file first
+            for f in self.files:
+                if f.exists():
+                    t = f.read_text()
+                    if name in t and (name in FB.asm_names(t, self.ver, self.fwvers)
+                                      or FB.has_c(t, self.ver, self.fwvers, name)):
+                        return f
         for f in self.files:
             t = f.read_text()
             # a definition starts at column 0 (statements like `if (f(x) == 0) {` are indented)
@@ -754,6 +754,22 @@ def void_ok(mod, name, old, new):
     return True
 
 
+def pure_callee(mod, name, body):
+    """The draft calls a function its file defines earlier as side-effect free (`return K;` / empty) and drops
+    the result: cc1 deletes such calls in the real file (not in the isolated test compile)."""
+    try:
+        text = mod.file_of(name).read_text()
+    except Exception:
+        return False
+    at = text.find(f", {name});")
+    head = text[:at] if at >= 0 else text
+    for c in set(re.findall(r"^\s*(\w+)\(", body.split("{", 1)[1], re.M)) - {name, "if", "while", "for", "switch", "return"}:
+        m = re.search(rf"^[^\n;]*\b{c}\([^;{{]*\)\s*{{\n(.*?)^}}", head, re.M | re.S)
+        if m and re.fullmatch(r"\s*(return [^;()]*;)?\s*", m[1]):
+            return True
+    return False
+
+
 def try_func(mod, name, header_ctx):
     """Try each m2c target, with the SDK prototype of the function first."""
     own = protos.sdk_protos().get(name) if name not in mod.store["funcs"] else None
@@ -810,6 +826,8 @@ def _try_func(mod, name, header_ctx, target, seen):
     for k, v in guessed.items():
         if re.search(rf"\b{k}\b", body):
             new_funcs[k] = v
+    if pure_callee(mod, name, body):
+        return None
     sig = body.split("{", 1)[0].strip() + ";"
     for k, v in list(new_funcs.items()) + [(name, sig)]:
         if k in mod.store["funcs"] and not same_decl(mod.store["funcs"][k], v):
@@ -927,6 +945,7 @@ def main():
         names = names[:args.limit]
     mod.write_decls()
     mod.snapshot_others()
+    mod.pre_run = {f: f.read_text() for f in list(mod.files) + [mod.decls_h, mod.store_path] if f.exists()}
     matched = 0
     accepted_now = []
     # shared sources: functions whose (normalised) asm already failed in another
@@ -1183,6 +1202,11 @@ def verify_and_revert(mod, args, accepted_now=()):
         print(f"reverted {len(rest)} more functions (full build mismatch)")
     else:
         print(f"reverted {len(culprits)} functions that change other code: {', '.join(culprits[:20])}")
+    if not full_build_ok(args) and getattr(mod, "pre_run", None):
+        # the reverts left a state that still doesn't build the original: back to the sources before this run
+        for f, t in mod.pre_run.items():
+            f.write_text(t)
+        print("full build still differs: sources restored to their state before this run")
 
 
 def find_culprits(mod, args, names, max_builds=80):

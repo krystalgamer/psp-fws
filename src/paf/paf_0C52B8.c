@@ -523,7 +523,7 @@ void func_000C7108(void) {
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C7124);
 
-void func_000C717C(void) {
+void func_000C717C(s32 arg0) {
     func_000C7198();
 }
 
@@ -647,7 +647,20 @@ s32 paf::PhHandler::HandleCommandEvent(paf::PhEvent* cxxp1) {
 }
 #endif
 
+#if FW_VERSION < 270
+s32 _ZN3paf9PhHandler17HandleSystemEventEPNS_7PhEventE(void *self, void *arg1) {
+    u32 temp_a0;
+
+    _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE((s32) self, 0x20000, (s32) arg1);
+    temp_a0 = M2C_FIELD(arg1, u32 *, 4);
+    if ((temp_a0 >> 0x10) & 1) {
+        M2C_FIELD(arg1, u32 *, 4) = (u32) ((temp_a0 & 0xFFF0FFFF) | 0x20000);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", _ZN3paf9PhHandler17HandleSystemEventEPNS_7PhEventE);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C7C50);
 
@@ -1683,21 +1696,13 @@ void func_00078130(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/paf_0C52B8", func_00078140);
-#endif
-
-#if FW_VERSION == 100
 void func_00078140(s32 arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
-#endif
 
-#if FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_00078150);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000781BC);
@@ -1739,7 +1744,7 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D1B14);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D1C10);
 
-void func_000D1D28(void) {
+void func_000D1D28(s32 arg0) {
     func_000D1D44();
 }
 

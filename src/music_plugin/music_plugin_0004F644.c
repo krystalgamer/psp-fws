@@ -3216,11 +3216,7 @@ void func_00056B10(M2C_UNK **arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_00056B38);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00056B38(M2C_UNK **arg0) {
     *arg0 = &D_000610F0;
     func_00041A80((s32) ((u8 *) arg0 + 8));

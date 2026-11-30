@@ -32,7 +32,9 @@ void func_0015A290(s32 *arg0) {
 
 INCLUDE_ASM("nonmatchings/paf_lib_gmo_base", func_0015A2A0);
 
-INCLUDE_ASM("nonmatchings/paf_lib_gmo_base", func_0015A2D0);
+void func_0015A2D0(void) {
+
+}
 
 INCLUDE_ASM("nonmatchings/paf_lib_gmo_base", func_0015A2D8);
 

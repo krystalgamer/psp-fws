@@ -56,7 +56,9 @@ void func_0015A2A0(void **arg0) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/paf_150_gmo_base", func_0015A2D0);
+void func_0015A2D0(void) {
+
+}
 
 INCLUDE_ASM("nonmatchings/paf_150_gmo_base", func_0015A2D8);
 

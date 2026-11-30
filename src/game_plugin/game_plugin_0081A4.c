@@ -171,7 +171,7 @@ Class_00012158::~Class_00012158() {
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/game_plugin_0081A4", func_000078EC);
 
-s32 func_0000797C(void) {
+s32 func_0000797C(s32 arg0) {
     sce_paf_private_free();
     return 0;
 }

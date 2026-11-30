@@ -360,7 +360,7 @@ INCLUDE_ASM("nonmatchings/paf_14A044", func_0014CDE8);
 
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014CE08);
 
-s32 func_0014D0E0(void) {
+s32 func_0014D0E0(s32 arg0) {
     func_0014C808(D_001ABD00);
     return 0;
 }
@@ -1051,7 +1051,7 @@ INCLUDE_ASM("nonmatchings/paf_14A044", func_00151B8C);
 INCLUDE_ASM("nonmatchings/paf_14A044", func_00151CC0);
 
 #if FW_VERSION == 100
-void func_0010E344(void) {
+void func_0010E344(s32 arg0) {
 
 }
 
@@ -1059,11 +1059,11 @@ void func_0010E34C(void) {
 
 }
 
-void func_0010E354(void) {
+void func_0010E354(s32 arg0) {
 
 }
 
-void func_0010E35C(void) {
+void func_0010E35C(s32 arg0) {
 
 }
 

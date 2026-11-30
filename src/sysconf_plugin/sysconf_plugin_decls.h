@@ -310,7 +310,7 @@ void func_00001C64(M2C_UNK **arg0);
 s32 func_00001CD0(void);
 void func_000021F8(void);
 void func_00002294(void);
-void func_0000229C(void);
+void func_0000229C(s32 arg0);
 s32 func_00002454(void);
 void *func_0000294C(void **arg0);
 void func_000034E4(void);

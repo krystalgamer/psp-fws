@@ -122,13 +122,7 @@ void func_0004BC00(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_FIELD(arg0, s32 *, 0x18) = arg2;
     M2C_FIELD(arg0, s32 *, 0x1C) = arg3;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004BC74);
-#endif
-
-#if FW_VERSION == 100
 void func_0004BC74(M2C_UNK **arg0) {
     *arg0 = &D_000608F0;
     func_00041A80((s32) ((u8 *) arg0 + 0xC));

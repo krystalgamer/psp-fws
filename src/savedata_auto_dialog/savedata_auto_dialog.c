@@ -288,7 +288,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000002FC);
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000037C);
 
-void func_000004DC(void) {
+void func_000004DC(s32 arg0) {
     if (D_00020A01 == 0) {
         D_00020A00 = 1;
     }
@@ -1138,7 +1138,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000013A8);
 #endif
 
 #if FW_VERSION < 201
-s32 func_00001414(void) {
+s32 func_00001414(s32 arg0) {
     return 0;
 }
 #endif
@@ -1580,7 +1580,7 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001F6EC);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00002540);
 
-void func_000026EC(void) {
+void func_000026EC(s32 arg0) {
     if ((D_00020A25 == 0) && (D_00020A20 != 0)) {
         D_00020A24 = 1;
     }
@@ -3015,7 +3015,7 @@ void func_0000BC30(void) {
     sce_paf_private_free();
 }
 
-void func_0000BC4C(void) {
+void func_0000BC4C(s32 arg0) {
     sce_paf_private_qsort();
 }
 #endif
@@ -4133,7 +4133,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00010BE4);
 #endif
 
 #if FW_VERSION == 100
-s32 func_00010BE4(void) {
+s32 func_00010BE4(s32 arg0) {
     return 1;
 }
 #endif

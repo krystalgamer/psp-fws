@@ -508,7 +508,7 @@ s32 func_0004C0D0(void) {
     return 0;
 }
 
-void func_0004C0D8(void) {
+void func_0004C0D8(s32 arg0) {
 
 }
 
