@@ -590,7 +590,19 @@ s32 sceDmacplusAvcResume(void) {
     M2C_VFIELD(&D_00003FC0, s32, 4) = 0;
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 260
+s32 sceDmacplusAvcResume(void) {
+    *(volatile u32 *)0xBC800150 = M2C_VFIELD(&D_00003FC0, s32, 0x38);
+    *(volatile u32 *)0xBC800154 = M2C_VFIELD(&D_00003FC0, s32, 0x3C);
+    *(volatile u32 *)0xBC800158 = M2C_VFIELD(&D_00003FC0, s32, 0x40);
+    *(volatile u32 *)0xBC80015C = M2C_VFIELD(&D_00003FC0, s32, 0x44);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusAvcResume);
 #endif
 
