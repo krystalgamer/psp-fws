@@ -259,7 +259,14 @@ void func_0000015C(void) {
 }
 #endif
 
+#if FW_VERSION < 350
+void func_000001AC(void) {
+    _ZN3paf4View12PageCloseAllEv(D_0000E900);
+    D_0000E904 = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_000001AC);
+#endif
 
 u8 func_000001D4(void) {
     return D_0000E904;
