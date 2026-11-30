@@ -2458,6 +2458,8 @@ extern s32 D_0002C618;
 extern struct pppoe_softc D_0002C628;
 extern s32 D_0002C6A0;
 extern s32 D_0002C6A8;
+extern s32 D_0002C748;
+extern s32 D_0002C760;
 extern u8 D_0002CC50[]; /* pffasttimo_ch */
 extern u8 D_0002CC74[]; /* pfslowtimo_ch */
 #if FW_VERSION == 352 || FW_VERSION == 351
@@ -2495,6 +2497,8 @@ extern struct tcpcb *D_0002DF54;
 extern struct route D_0002E19C;
 extern const char D_0002E4A8[];
 extern s32 D_0002E540;
+extern s32 D_0002E548;
+extern s32 D_0002E560;
 extern s32 D_0002E5EC;
 extern s32 D_0002E5F0;
 extern s32 D_0002E5F4; /* lowportmin */
@@ -2777,6 +2781,7 @@ void func_0000F27C(struct Unk_func_0000F27C_0 *arg0, struct Unk_func_0000F27C_1 
 void func_0000F2A8(struct Unk_func_0000F2A8_0 *arg0, struct Unk_func_0000F2A8_1 *arg1);
 void func_0000F730(s32 req, struct rtentry *rt);
 void func_0000FA70(struct ifnet *ifp, struct in_addr *sip, struct in_addr *tip, u8 *enaddr);
+s32 func_0000FBD0(struct ifnet *ifp, struct rtentry *rt, struct mbuf *m, struct sockaddr *dst, u8 *desten);
 void func_0000FDC0(void);
 void func_0000FED8(struct mbuf *m);
 void func_00010528(struct mbuf *m);
