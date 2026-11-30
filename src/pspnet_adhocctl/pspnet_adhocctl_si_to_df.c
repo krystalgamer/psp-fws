@@ -9,3 +9,9 @@
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl_si_to_df", func_0000566C);
 #endif
+
+#if FW_VERSION < 150
+INCLUDE_RODATA("nonmatchings/pspnet_adhocctl_si_to_df", D_00006340);
+
+INCLUDE_RODATA("nonmatchings/pspnet_adhocctl_si_to_df", D_00006344);
+#endif

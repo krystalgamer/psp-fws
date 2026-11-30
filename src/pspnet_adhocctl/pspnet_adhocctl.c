@@ -1174,3 +1174,29 @@ void func_00005918(s32 arg0) {
     }
 }
 #endif
+
+#if FW_VERSION < 150
+INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_00006138);
+
+INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_00006140);
+
+INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_00006144);
+
+INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_00006284);
+
+INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_00006310);
+
+INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_00006314);
+
+INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_00006318);
+
+INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_0000631C);
+
+INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_00006320);
+
+INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_00006324);
+
+INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_00006328);
+
+INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_0000632C);
+#endif
