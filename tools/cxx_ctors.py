@@ -255,7 +255,9 @@ def main():
             if g["kind"] != "pair" or g["vptr"] not in cls_of:
                 continue
             cls = cls_of[g["vptr"]]
-            if not any(re.search(rf"^{cls}::~{cls}\(\) \{{", e.text, re.M) for lst in comp.values() for _, e in lst):
+            vt = CC.vtable_name(cls)
+            if not any(re.search(rf"^{cls}::~{cls}\(\) \{{", e.text, re.M) for lst in comp.values() for _, e in lst) \
+                    and not any(n in e.vers and f".globl {vt}\\n" in e.text for es in ents.values() for e in es):
                 reasons["dtor not C++ (no vtable alias)"] += 1
                 continue
             names = [x for _, x in g["funcs"]]
