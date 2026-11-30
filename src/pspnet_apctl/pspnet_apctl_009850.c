@@ -178,8 +178,8 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl_009850", func_0000A3C0);
 #endif
 
 #if FW_VERSION < 151
-void func_0000A418(s32 arg0, s32 arg1) {
-    func_0000741C(arg1, arg0);
+void func_0000A418(const void *src, void *dst, s32 n) {
+    func_0000741C(dst, src, n);
 }
 #endif
 
