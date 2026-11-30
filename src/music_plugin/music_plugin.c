@@ -7,11 +7,9 @@
 INCLUDE_ASM("nonmatchings/music_plugin", func_00000000);
 #endif
 
-#if FW_VERSION > 152
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/music_plugin", func_00000024);
-#endif
 
-#if FW_VERSION > 152
 INCLUDE_ASM("nonmatchings/music_plugin", func_000000AC);
 #endif
 
@@ -1685,9 +1683,13 @@ void func_0000B288(void *arg0) {
 
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/music_plugin", func_0000B29C);
+
+void func_0000B2E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    _ZN3paf4View9PageCloseEPv(D_00061DFC, arg3);
+}
 #endif
 
-#if FW_VERSION < 260
+#if FW_VERSION >= 103 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin", func_0000B2E0);
 #endif
 
@@ -2098,11 +2100,35 @@ INCLUDE_ASM("nonmatchings/music_plugin", func_00013794);
 
 INCLUDE_ASM("nonmatchings/music_plugin", func_00013858);
 
-INCLUDE_ASM("nonmatchings/music_plugin", func_00013878);
+void func_00013878(MusicList *arg0) {
+    MusicListNode *node;
 
-INCLUDE_ASM("nonmatchings/music_plugin", func_000138B4);
+    arg0->size = 0;
+    node = (MusicListNode *)sce_paf_private_malloc2(0xC);
+    arg0->head = node;
+    node->next = node;
+    arg0->head->prev = arg0->head;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin", func_000138F0);
+void func_000138B4(MusicList *arg0) {
+    MusicListNode *node;
+
+    arg0->size = 0;
+    node = (MusicListNode *)sce_paf_private_malloc2(0xC);
+    arg0->head = node;
+    node->next = node;
+    arg0->head->prev = arg0->head;
+}
+
+void func_000138F0(MusicList *arg0) {
+    MusicListNode *node;
+
+    arg0->size = 0;
+    node = (MusicListNode *)sce_paf_private_malloc2(0xC);
+    arg0->head = node;
+    node->next = node;
+    arg0->head->prev = arg0->head;
+}
 
 void func_0001392C(void **arg0) {
     void *temp_s0;
@@ -2965,7 +2991,15 @@ INCLUDE_ASM("nonmatchings/music_plugin", func_000181A8);
 #endif
 
 #if FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/music_plugin", func_000181E0);
+void func_000181E0(MusicList *arg0) {
+    MusicListNode *node;
+
+    arg0->size = 0;
+    node = (MusicListNode *)sce_paf_private_malloc2(0xC);
+    arg0->head = node;
+    node->next = node;
+    arg0->head->prev = arg0->head;
+}
 
 void func_0001821C(void **arg0) {
     void *temp_s0;
@@ -3869,7 +3903,24 @@ INCLUDE_ASM("nonmatchings/music_plugin", func_0001B5D4);
 
 INCLUDE_ASM("nonmatchings/music_plugin", func_0001B66C);
 
-INCLUDE_ASM("nonmatchings/music_plugin", func_0001B800);
+s32 func_0001B800(void) {
+    s32 s;
+    s8 *p;
+
+    s = func_0001B850();
+    if (s != 0) {
+        p = sce_paf_private_strrchr(s, '.');
+        if (p != NULL) {
+            p += 1;
+            if (*p != 0) {
+                return (s32)p;
+            }
+        }
+        p = 0;
+        return (s32)p;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin", func_0001B850);
 

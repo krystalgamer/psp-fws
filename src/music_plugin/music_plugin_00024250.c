@@ -289,9 +289,13 @@ INCLUDE_ASM("nonmatchings/music_plugin_00024250", func_000276F4);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00024250", func_000277EC);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00024250", func_00027814);
+u8 func_00027814(u8 arg0) {
+    return D_0005D9A0[arg0];
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_00024250", func_0002782C);
+s32 func_0002782C(s32 arg0, s32 arg1) {
+    return func_00024BE0(D_0005D968[arg1].b * arg0, func_00024D50(arg1)) / 1000;
+}
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 260
