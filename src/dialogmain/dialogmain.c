@@ -7,9 +7,51 @@
 INCLUDE_ASM("nonmatchings/dialogmain", func_00000000);
 #endif
 
-INCLUDE_ASM("nonmatchings/dialogmain", func_00000024);
+#if FW_VERSION <= 152
+extern "C" {
+typedef void (*crt_func_t)(void);
+extern unsigned char D_000099C0;
+extern crt_func_t *D_00009884;
+extern char D_0000849C[];
+extern char D_000099C4[];
+extern void *D_00008498[];
+extern void __deregister_frame_info(const void *) __attribute__((weak));
+extern void __register_frame_info(const void *, void *) __attribute__((weak));
+extern void _Jv_RegisterClasses(void *) __attribute__((weak));
+void func_00000024(void);
+void func_000000AC(void);
+}
+void func_00000024(void)
+{
+    crt_func_t f;
 
+    if (D_000099C0)
+        return;
+    while ((f = *D_00009884)) {
+        D_00009884++;
+        f();
+    }
+    if (__deregister_frame_info)
+        __deregister_frame_info(D_0000849C);
+    D_000099C0 = 1;
+}
+#else
+INCLUDE_ASM("nonmatchings/dialogmain", func_00000024);
+#endif
+
+#if FW_VERSION <= 152
+void func_000000AC(void)
+{
+    if (__register_frame_info)
+        __register_frame_info(D_0000849C, D_000099C4);
+    if (D_00008498[0]) {
+        if (_Jv_RegisterClasses)
+            _Jv_RegisterClasses(D_00008498);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/dialogmain", func_000000AC);
+#endif
 
 INCLUDE_ASM("nonmatchings/dialogmain", func_0000010C);
 

@@ -8,9 +8,13 @@
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00000000);
 #endif
 
+#if FW_VERSION > 152
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00000024);
+#endif
 
+#if FW_VERSION > 152
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000000AC);
+#endif
 
 s32 module_start(s32 arg0, s32 *arg1) {
     func_00000000();

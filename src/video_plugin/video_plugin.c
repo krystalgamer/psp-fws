@@ -12,9 +12,59 @@
 INCLUDE_ASM("nonmatchings/video_plugin", func_00000000);
 #endif
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_00000024);
+#if FW_VERSION <= 152
+extern "C" {
+typedef void (*crt_func_t)(void);
+extern unsigned char D_00002810;
+extern crt_func_t *D_000027E4;
+extern char D_0000256C[];
+extern char D_00002814[];
+extern void *D_00002568[];
+extern void __deregister_frame_info(const void *) __attribute__((weak));
+extern void __register_frame_info(const void *, void *) __attribute__((weak));
+extern void _Jv_RegisterClasses(void *) __attribute__((weak));
+void func_00000024(void);
+void func_000000AC(void);
+}
+void func_00000024(void)
+{
+    crt_func_t f;
 
+    if (D_00002810)
+        return;
+    while ((f = *D_000027E4)) {
+        D_000027E4++;
+        f();
+    }
+    if (__deregister_frame_info)
+        __deregister_frame_info(D_0000256C);
+    D_00002810 = 1;
+}
+#else
+INCLUDE_ASM("nonmatchings/video_plugin", func_00000024);
+#endif
+
+#if FW_VERSION <= 152
+extern "C" {
+extern char D_0000256C[];
+extern char D_00002814[];
+extern void *D_00002568[];
+extern void __register_frame_info(const void *, void *) __attribute__((weak));
+extern void _Jv_RegisterClasses(void *) __attribute__((weak));
+void func_000000AC(void);
+}
+void func_000000AC(void)
+{
+    if (__register_frame_info)
+        __register_frame_info(D_0000256C, D_00002814);
+    if (D_00002568[0]) {
+        if (_Jv_RegisterClasses)
+            _Jv_RegisterClasses(D_00002568);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_000000AC);
+#endif
 
 s32 module_start(s32 arg0, s32 *arg1) {
     func_00000000();
@@ -3956,7 +4006,7 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00010DC4);
 INCLUDE_RODATA("nonmatchings/video_plugin", D_00041F08);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 __asm__(".globl _ZTV14Class_00041F08\n_ZTV14Class_00041F08 = D_00041F08 - 8\n");
 #endif
 

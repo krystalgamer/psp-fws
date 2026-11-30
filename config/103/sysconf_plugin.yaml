@@ -54,7 +54,8 @@ segments:
     vram: 0x0
     subsegments:
       - { start: 0x80, type: asm, name: init, linker_section: .init }
-      - [0xA4, c, sysconf_plugin]
+      - [0xA4, c, sysconf_plugin_crtbegin]
+      - [0x18C, c, sysconf_plugin]
       - [0xF8CC, c, sysconf_plugin_crtend]
       - { start: 0xF924, type: asm, name: fini, linker_section: .fini }
       - { start: 0xF940, type: asm, name: sceStub, linker_section: .sceStub.text }

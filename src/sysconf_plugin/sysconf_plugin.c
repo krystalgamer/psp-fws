@@ -14,9 +14,13 @@ __asm__("_ZTV14Class_0001EF18 = 0\n");
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00000000);
 #endif
 
+#if FW_VERSION > 152
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00000024);
+#endif
 
+#if FW_VERSION > 152
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000000AC);
+#endif
 
 s32 module_start(s32 arg0, s32 *arg1) {
     func_00000000();

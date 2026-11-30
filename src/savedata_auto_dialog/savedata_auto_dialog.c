@@ -8,9 +8,51 @@
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000000);
 #endif
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000024);
+#if FW_VERSION <= 152
+extern "C" {
+typedef void (*crt_func_t)(void);
+extern unsigned char D_0001C1E0;
+extern crt_func_t *D_0001B5F4;
+extern char D_0001AB10[];
+extern char D_0001C1E4[];
+extern void *D_0001AB0C[];
+extern void __deregister_frame_info(const void *) __attribute__((weak));
+extern void __register_frame_info(const void *, void *) __attribute__((weak));
+extern void _Jv_RegisterClasses(void *) __attribute__((weak));
+void func_00000024(void);
+void func_000000AC(void);
+}
+void func_00000024(void)
+{
+    crt_func_t f;
 
+    if (D_0001C1E0)
+        return;
+    while ((f = *D_0001B5F4)) {
+        D_0001B5F4++;
+        f();
+    }
+    if (__deregister_frame_info)
+        __deregister_frame_info(D_0001AB10);
+    D_0001C1E0 = 1;
+}
+#else
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000024);
+#endif
+
+#if FW_VERSION <= 152
+void func_000000AC(void)
+{
+    if (__register_frame_info)
+        __register_frame_info(D_0001AB10, D_0001C1E4);
+    if (D_0001AB0C[0]) {
+        if (_Jv_RegisterClasses)
+            _Jv_RegisterClasses(D_0001AB0C);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000000AC);
+#endif
 
 #if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000010C);
