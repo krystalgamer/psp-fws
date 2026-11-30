@@ -121,6 +121,8 @@ INCLUDE_ASM("nonmatchings/lflash_fatfmt", func_000009A8);
 
 #if FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/lflash_fatfmt", func_0000131C);
+
+INCLUDE_ASM("nonmatchings/lflash_fatfmt", func_00001408);
 #endif
 
 void sceLflashFatfmtStartFatfmt(void) {

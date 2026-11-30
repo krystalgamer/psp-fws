@@ -3882,6 +3882,8 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0000EC94);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin", func_00010684);
+
+INCLUDE_ASM("nonmatchings/video_plugin", func_000106E4);
 #endif
 
 #if FW_VERSION == 103
