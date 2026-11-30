@@ -57,7 +57,7 @@ void func_0004B920(void) {
 
 }
 
-void func_0004B928(void) {
+void func_0004B928(s32 arg0) {
 
 }
 
@@ -83,7 +83,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004B9F8);
 #endif
 
 #if FW_VERSION < 201
-void func_0004BA14(void) {
+void func_0004BA14(s32 arg0) {
     func_0004B074(func_0004B9DC());
 }
 
@@ -159,7 +159,7 @@ void func_0004BF54(void) {
 
 }
 
-void func_0004BF5C(void) {
+void func_0004BF5C(s32 arg0) {
 
 }
 

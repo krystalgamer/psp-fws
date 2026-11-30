@@ -1955,7 +1955,7 @@ void func_00052420(void) {
 
 }
 
-void func_00052428(void) {
+void func_00052428(s32 arg0) {
 
 }
 #endif
@@ -2802,7 +2802,7 @@ void func_00055140(void) {
 
 }
 
-void func_00055148(void) {
+void func_00055148(s32 arg0) {
 
 }
 
@@ -3024,11 +3024,11 @@ INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_0005608C);
 #endif
 
 #if FW_VERSION == 100
-void func_00056128(void) {
+void func_00056128(s32 arg0) {
     vshIoDevctl(&D_00061090, 0x01E080D4, 0, 0, 0, 0);
 }
 
-void func_00056160(void) {
+void func_00056160(s32 arg0) {
     vshIoDevctl(&D_00061090, 0x01E000D5, 0, 0, 0, 0);
 }
 
@@ -3275,7 +3275,7 @@ void func_00056BDC(void) {
 
 }
 
-void func_00056BE4(void) {
+void func_00056BE4(s32 arg0) {
 
 }
 #endif

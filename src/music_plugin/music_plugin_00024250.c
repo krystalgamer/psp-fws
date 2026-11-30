@@ -171,7 +171,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_00024250", func_00025EB0);
 #endif
 
 #if FW_VERSION < 201
-s32 func_00025EBC(void) {
+s32 func_00025EBC(s32 arg0) {
     s32 var_v0;
 
     var_v0 = vshMSAudioGetICVInfo();
@@ -215,7 +215,7 @@ void func_00026698(void) {
     vshMSAudioEndTrack();
 }
 
-void func_000266B4(void) {
+void func_000266B4(s32 arg0) {
     func_00026698();
 }
 

@@ -1884,7 +1884,7 @@ INCLUDE_ASM("nonmatchings/music_plugin", func_00010C84);
 
 INCLUDE_ASM("nonmatchings/music_plugin", func_000110CC);
 
-void func_00011130(void) {
+void func_00011130(s32 arg0) {
     s32 temp_s0;
 
     temp_s0 = func_0001C970(D_00061E1C) == 0;
@@ -2983,7 +2983,7 @@ void func_00018274(s32 arg0) {
     func_00018710(arg0);
 }
 
-void func_00018290(void) {
+void func_00018290(s32 arg0) {
     func_0001871C();
 }
 #endif
@@ -3830,7 +3830,7 @@ s8 *func_0001B8B0(s32 arg0, s32 arg1) {
     return (s8 *) var_a0;
 }
 
-s32 func_0001B920(void) {
+s32 func_0001B920(s32 arg0) {
     s32 temp_v0;
     s32 var_v0;
     s8 *temp_v0_2;
@@ -3950,7 +3950,7 @@ void func_0001BC8C(s32 **arg0) {
 #endif
 
 #if FW_VERSION < 260
-void func_0001BCCC(void) {
+void func_0001BCCC(s32 arg0) {
     func_0001E6FC();
 }
 
