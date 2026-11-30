@@ -243,13 +243,32 @@ s32 sceKernelDeleteHeap(SceUID id) {
 
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/sysmem", _AllocHeapMemory);
-#endif
 
+void *sceKernelAllocHeapMemoryWithOption(SceUID id, u32 size, SceSysmemHeapAllocOption *opt) {
+    SceSysmemUidCB *uid;
+    SceSysmemHeap *heap;
+    void *ret;
+    s32 oldIntr = suspendIntr();
+
+    if (sceKernelGetUIDcontrolBlockWithType(id, g_HeapType, &uid) != 0) {
+        resumeIntr(oldIntr);
+        return NULL;
+    }
+    heap = UID_CB_TO_DATA(uid, g_HeapType, SceSysmemHeap);
+    if (opt != NULL)
+        ret = _AllocHeapMemory(heap, size, opt->align);
+    else
+        ret = _AllocHeapMemory(heap, size, 0);
+    resumeIntr(oldIntr);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelAllocHeapMemoryWithOption);
 
-#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelAllocHeapMemory);
-#else
+#endif
+
+#if FW_VERSION < 150
 s32 _FreeHeapMemory(SceSysmemHeap *heap, void *addr) {
     SceSysmemHeapBlock *cur = heap->firstBlock->next;
     s32 ret;
