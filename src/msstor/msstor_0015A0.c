@@ -140,7 +140,23 @@ s32 func_00001834(SceMSstorDev *dev, s32 size, u8 *buf) {
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/msstor_0015A0", func_000048D4);
+s32 func_000048D4(SceMSstorDev *dev, void *buf) {
+    s32 retry = 3;
+    s32 ret;
+
+    do {
+        ret = func_000077C4(sceMScmSendTPC(dev->hc, 0xD, 0x200, -1));
+        if (ret != 0)
+            break;
+        ret = func_000077C4(sceMScmWriteDataPIO(dev->hc, buf, 0x200, 10000));
+        if (ret != 0)
+            break;
+        ret = func_000077C4(func_000019C8(dev, 1, 1));
+        if (ret != -3)
+            break;
+    } while (retry-- != 0);
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -731,7 +747,23 @@ s32 func_00004A40(SceIoIob *iob, char *name, s32 flags, SceMode mode) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00004A98);
+s32 func_00004A98(SceIoIob *iob, char *name, u32 flags, SceMode mode) {
+    SceMSstorIoCtx *ctx = iob->i_de->d_private;
+    SceMSstorDev *dev;
+
+    iob->i_private = ctx;
+    if ((flags & 0xA00) == 0xA00)
+        return 0x80220181;
+    if (flags & 2) {
+        dev = ctx->dev;
+        if (dev->writable == 0 || dev->wpSwitch != 0)
+            return 0x80220182;
+    }
+    ctx->retry = (flags >> 16) & 0xF;
+    ctx->openCount++;
+    iob->i_fpos = 0;
+    return 0;
+}
 
 s32 func_00004B14(SceIoIob *iob) {
     SceMSstorIoCtx *ctx;
