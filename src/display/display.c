@@ -754,7 +754,26 @@ INCLUDE_RODATA("nonmatchings/display", D_00002C30);
 INCLUDE_RODATA("nonmatchings/display", D_00003B94);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+s32 func_0000118C(void) {
+    s32 i;
+    SceUID id;
+
+    g_Vblank.vcount = 0;
+    g_Vblank.subIntrMask = 0;
+    id = sceKernelCreateEventFlag("SceDisplayVblank", 0x201, 0, NULL);
+    g_Vblank.evflg = id;
+    if (id < 0)
+        Kprintf("vblank.c:%s:g_Vblank.evflg failed 0x%08x\n", "_sceDisplayVblankInit", id);
+    sceSysregVblankIRQPolar(1);
+    func_000023B8();
+    sceKernelRegisterIntrHandler(0x1E, 1, func_00001254, NULL, &D_0000213C);
+    for (i = 0; i < 16; i++)
+        sceKernelSetUserModeIntrHanlerAcceptable(0x1E, i, 1);
+    sceKernelEnableIntr(0x1E);
+    return 0;
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/display", func_0000118C);
 #endif
 
@@ -1003,6 +1022,11 @@ void func_000023B8(void)
     ((volatile SceDisplayHwCounter *)0xBE740000)->unk24 = 1;
     sceKernelCpuResumeIntrWithSync(intr);
 }
+
+#if FW_VERSION == 100
+/* the strings of the C func_0000118C end unaligned; the asm table followed an aligned .s block */
+__asm__(".section .rodata\n.align 2\n.section .text");
+#endif
 
 #if FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/display", D_00001FF8);
