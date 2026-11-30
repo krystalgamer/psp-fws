@@ -3997,7 +3997,10 @@ INCLUDE_ASM("nonmatchings/utility", func_0000355C);
 
 INCLUDE_ASM("nonmatchings/utility", func_0000360C);
 
-INCLUDE_ASM("nonmatchings/utility", func_000036CC);
+s32 func_000036CC(s32 arg0, s32 arg1, s32 arg2)
+{
+    return func_0000360C(arg0, arg1, arg2);
+}
 #endif
 
 #if FW_VERSION == 201
@@ -4005,7 +4008,22 @@ INCLUDE_ASM("nonmatchings/utility", func_00005720);
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/utility", func_0000370C);
+s32 func_0000370C(s32 id)
+{
+    s32 ret = 0;
+    char name[0x2A];
+
+    if (id < 0) {
+        ret = 0x80110602;
+    } else {
+        ret = func_0000320C(id, name, sizeof(name));
+        if (ret < 0)
+            goto out;
+        ret = func_000043F4(name);
+    }
+out:
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/utility", func_00003794);
 
@@ -4023,7 +4041,13 @@ INCLUDE_ASM("nonmatchings/utility", func_00006338);
 #if FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/utility", func_00003F88);
 
-INCLUDE_ASM("nonmatchings/utility", func_00004034);
+s32 func_00004034(s32 arg0, s32 arg1, s32 arg2)
+{
+    s32 ret = 0;
+
+    ret = func_00003F88(D_00005138, arg0, arg1, arg2);
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/utility", func_00004088);
 
@@ -4050,9 +4074,25 @@ s32 func_000041EC(void) {
 
 INCLUDE_ASM("nonmatchings/utility", func_00004220);
 
-INCLUDE_ASM("nonmatchings/utility", func_00004318);
+s32 func_00004318(s32 hd, const char *name, s32 size, void *buf)
+{
+    s32 ret = 0;
 
-INCLUDE_ASM("nonmatchings/utility", func_0000436C);
+    ret = sceRegSetKeyValue(hd, name, buf, size);
+    return ret;
+}
+
+s32 func_0000436C(s32 hd, const char *name, s32 type, s32 size, s32 vsize, void *buf)
+{
+    s32 ret = 0;
+
+    ret = sceRegCreateKey(hd, name, type, size);
+    if (ret < 0)
+        goto out;
+    ret = func_00004318(hd, name, vsize, buf);
+out:
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 201
