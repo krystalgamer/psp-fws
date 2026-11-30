@@ -381,6 +381,8 @@ INCLUDE_ASM("nonmatchings/mediaman", func_00001998);
 INCLUDE_ASM("nonmatchings/mediaman", sceUmdGetUMDPower);
 
 INCLUDE_ASM("nonmatchings/mediaman", func_000015A0);
+
+INCLUDE_ASM("nonmatchings/mediaman", func_000017AC);
 #endif
 
 #if FW_VERSION < 150
