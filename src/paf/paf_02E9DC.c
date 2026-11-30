@@ -222,7 +222,22 @@ void func_0002FAB8(void *arg0) {
 
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002FB08);
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002FBD0);
+#else
+void func_0002FBD0(s32 arg0, s32 *arg1, s32 **arg2) {
+    s32 *temp_s1;
+
+    _ZN10PSJSObjectC2ERK11PSJSContext(arg0, arg1);
+    temp_s1 = *arg2;
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00170818;
+    M2C_FIELD(arg0, s32 **, 0x1C) = temp_s1;
+    if (temp_s1 != NULL) {
+        *temp_s1 += 1;
+    }
+    _ZN9PSJSValueaSERKS_(arg0 + 0x14, *arg1 + 0xE4);
+}
+#endif
 
 s32 func_0002FC40(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_001705A0;

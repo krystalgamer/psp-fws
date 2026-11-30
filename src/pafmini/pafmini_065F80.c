@@ -119,7 +119,16 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf10PhProgress18RequestChangeVal
 #endif
 
 #if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pafmini_065F80", func_0007E18C);
+s32 func_0007E18C(void *arg0, float fparg0) {
+    s32 var_v0;
+
+    var_v0 = -1;
+    if (!(fparg0 <= 0.0f)) {
+        M2C_FIELD(arg0, float *, 0x344) = fparg0;
+        var_v0 = 0;
+    }
+    return var_v0;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -309,7 +318,20 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf8PhScroll8SetValueEf);
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_000679A4);
 
+#if FW_VERSION < 282
+s32 func_00067A64(void *arg0, float fparg0) {
+    s32 var_v0;
+
+    var_v0 = -1;
+    if (!(fparg0 <= 0.0f)) {
+        M2C_FIELD(arg0, float *, 0x348) = fparg0;
+        var_v0 = 0;
+    }
+    return var_v0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067A64);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf8PhScroll15SetShadowRenderEPNS_9PhSRenderE);
@@ -497,7 +519,20 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf6PhSpin11SetSelectedEi);
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf6PhSpin14ChangeSelectedEii);
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf6PhSpin11SetAnimTimeEf);
+#else
+s32 _ZN3paf6PhSpin11SetAnimTimeEf(void *arg0, float fparg0) {
+    s32 var_v0;
+
+    var_v0 = -1;
+    if (!(fparg0 <= 0.0f)) {
+        M2C_FIELD(arg0, float *, 0x358) = fparg0;
+        var_v0 = 0;
+    }
+    return var_v0;
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_000698E4);
 
