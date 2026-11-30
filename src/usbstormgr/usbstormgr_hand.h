@@ -19,6 +19,9 @@ typedef struct {
     s32 ms;     /* 0x34 */
     u8 unk38[0x14];
     s32 page;   /* 0x4C */
+    u8 unk50[8];
+    u32 flags;  /* 0x58 */
+    s32 unk5C;  /* 0x5C */
 } UsbstormgrState;
 s32 sceMgrMSReadSeqPage(s32 ms, s32 page, s32 n);
 s32 func_000005A0(s32 a, u8 *p, s32 c);
