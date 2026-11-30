@@ -137,7 +137,7 @@ typedef struct SceResidentLibrary {
     u16 stubCount; /* 0xE */
     u32 *entryTable; /* 0x10 */
     void *libEntryTable; /* 0x14 */
-    u32 unk18;
+    struct SceStubLibrary *stubs; /* 0x18: stubs linked to this library */
     u32 unk1C;
     u32 unk20;
 } SceResidentLibrary;

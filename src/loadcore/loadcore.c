@@ -594,9 +594,9 @@ s32 func_0000132C(SceResidentLibrary *lib, SceStubLibrary *stub) {
     SceStubLibrary *p;
     SceStubLibrary *cur;
 
-    SceStubLibrary *first = (SceStubLibrary *)lib->unk18;
+    SceStubLibrary *first = lib->stubs;
     if (first == stub) {
-        lib->unk18 = (u32)stub->next;
+        lib->stubs = stub->next;
         return 0;
     }
     p = first;
@@ -613,7 +613,36 @@ s32 func_0000132C(SceResidentLibrary *lib, SceStubLibrary *stub) {
     return 0x80020001;
 }
 
-INCLUDE_ASM("nonmatchings/loadcore", func_000013AC);
+s32 func_000013AC(SceStubLibrary *stub) {
+    SceResidentLibrary *lib;
+
+    for (lib = g_loadCore.registeredLibs; lib != NULL; lib = lib->next) {
+        if (lib->attribute & 1)
+            continue;
+        if (func_00000AEC(lib, stub) != 0)
+            continue;
+        if (func_00000ADC(lib, stub) < 0)
+            continue;
+        if (lib->unk20 != 0) {
+            if (stub->unk28 == 0)
+                continue;
+        } else if (stub->unk28 != 0) {
+            if ((lib->attribute & 0x4000) == 0)
+                continue;
+        }
+        if (func_00000B28(lib->stubs, stub)) {
+            Kprintf("loadcore.c:%s:Warning: add libstub 0x%p twice\n", "aLinkLibEntries", stub);
+            return 0;
+        }
+        func_00001138(stub, lib);
+        stub->next = lib->stubs;
+        lib->stubs = stub;
+        sceKernelIcacheClearAll();
+        sceKernelDcacheWBinvAll();
+        return 0;
+    }
+    return 0x80020001;
+}
 
 s32 func_000014B0(SceResidentLibrary *a, SceResidentLibrary *b) {
     s32 ret;
@@ -836,7 +865,7 @@ s32 sceKernelCanReleaseLibrary(SceResidentLibraryEntryTable *ent) {
     intr = func_0000665C();
     lib = func_00001A00(ent)->next;
     if (lib != NULL) {
-        for (stub = (SceStubLibrary *)lib->unk18; stub != NULL; stub = stub->next) {
+        for (stub = lib->stubs; stub != NULL; stub = stub->next) {
             if ((stub->attribute & 8) == 0) {
                 Kprintf("loadcore.c:%s:in use [%s]\n", "sceKernelCanReleaseLibrary", ent->libName);
                 func_00006688(intr);
