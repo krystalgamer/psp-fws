@@ -8,7 +8,7 @@
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00000000);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 250
 extern "C" {
 typedef void (*crt_func_t)(void);
 extern unsigned char D_00025AF0;
@@ -22,6 +22,7 @@ extern void _Jv_RegisterClasses(void *) __attribute__((weak));
 void func_00000024(void);
 void func_000000AC(void);
 }
+
 void func_00000024(void)
 {
     crt_func_t f;
@@ -40,7 +41,7 @@ void func_00000024(void)
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00000024);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 250
 void func_000000AC(void)
 {
     if (__register_frame_info)
@@ -76,7 +77,15 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_000001B4);
 #endif
 
 #if FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/savedata_utility", func_000001C0);
+s32 func_000001C0(void) {
+    if (D_000205B0 == 0) {
+
+    } else {
+        M2C_FIELD(*(void **)(D_000205B0), M2C_UNK (**)(s32), 0xC)(D_000205B0);
+        func_000003B8(D_000205AC);
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 282
@@ -491,7 +500,23 @@ INCLUDE_RODATA("nonmatchings/savedata_utility", D_00024390);
 INCLUDE_RODATA("nonmatchings/savedata_utility", D_000243B0);
 #endif
 
-#if FW_VERSION < 250 || FW_VERSION >= 271
+#if FW_VERSION == 100
+void func_00000EA8(void) {
+    s32 temp_s0;
+
+    temp_s0 = D_000205B0;
+    func_00013C30(M2C_FIELD(temp_s0, s32 *, 0x30), 0, (s32) "page_listdata");
+    func_00013C30(M2C_FIELD(temp_s0, s32 *, 0x30), 2, (s32) "savedata_title_text");
+    func_00013C30(M2C_FIELD(temp_s0, s32 *, 0x30), 3, (s32) "detail_text");
+    func_00013C30(M2C_FIELD(temp_s0, s32 *, 0x30), 4, (s32) "detail_sub_text");
+    func_00013C30(M2C_FIELD(temp_s0, s32 *, 0x30), 5, (s32) "mini_title_name");
+    func_00013C30(M2C_FIELD(temp_s0, s32 *, 0x30), 6, (s32) "mini_size");
+    func_00013C30(M2C_FIELD(temp_s0, s32 *, 0x30), 7, (s32) "mini_makedate");
+    func_00001040(temp_s0, func_000008C0((void *) temp_s0));
+}
+#endif
+
+#if (FW_VERSION >= 102 && FW_VERSION < 250) || FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00000EA8);
 #endif
 
@@ -528,9 +553,24 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00000D40);
 
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00000D7C);
+
+s32 func_00000E3C(void *arg0, s32 arg1) {
+    s32 temp_v0;
+    s32 var_v1;
+
+    var_v1 = 0;
+    if (Job_isCanceled(arg1) == 0) {
+        temp_v0 = func_00000F90(arg0, func_000008C0(arg0));
+        var_v1 = temp_v0;
+        if (temp_v0 >= 0) {
+            var_v1 = func_00001FF4(arg0);
+        }
+    }
+    return var_v1;
+}
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00000E3C);
 #endif
 
@@ -1680,7 +1720,19 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00001FF4);
 
 INCLUDE_ASM("nonmatchings/savedata_utility", func_000020E0);
 
-INCLUDE_ASM("nonmatchings/savedata_utility", func_000021DC);
+s32 func_000021DC(void *arg0) {
+    s32 temp_a1;
+    s32 var_v0;
+    s32 var_v1;
+
+    func_0000F38C(M2C_FIELD(arg0, void **, 0x20), 1);
+    temp_a1 = M2C_FIELD(arg0, s32 *, 0x54);
+    var_v0 = func_00009288(M2C_FIELD(arg0, s32 *, 0x28), temp_a1 + 0x3C, temp_a1 + 0x4C, 1);
+    if ((var_v0 < 0) || (var_v0 = func_0000C0F8(M2C_FIELD(arg0, void **, 0x20), 0, M2C_FIELD(arg0, s32 *, 0x28)), var_v1 = 0, (var_v0 < 0))) {
+        var_v1 = var_v0;
+    }
+    return var_v1;
+}
 #endif
 
 #if FW_VERSION >= 282
