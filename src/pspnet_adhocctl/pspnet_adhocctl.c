@@ -65,7 +65,51 @@ INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_00006094);
 INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_00006098);
 #endif
 
+#if FW_VERSION < 201
+int sceNetAdhocctlInit(int stacksize, int prio, const struct SceNetAdhocctlAdhocId *adhoc_id)
+{
+	int ret;
+	int i;
+
+	ret = ERR_ALREADY_INITIALIZED;
+	if (D_000062B0 <= 0) {
+		if (stacksize == 0 || prio < 0)
+			goto invalid;
+		if (adhoc_id == NULL)
+			goto invalid;
+		ret = ERR_INVALID_ARG;
+#if FW_VERSION == 100
+		if ((unsigned int)adhoc_id->type >= 2 && adhoc_id->type != 0x80)
+			goto err;
+#else
+		if ((unsigned int)adhoc_id->type >= 3)
+			goto err;
+#endif
+		for (i = 0; i < 9; i++) {
+			if (adhoc_id->data[i] == '\0')
+				goto invalid;
+		}
+#if FW_VERSION >= 150
+		ret = func_0000184C(stacksize, prio, adhoc_id);
+#else
+		ret = func_00001720(stacksize, prio, adhoc_id);
+#endif
+		if (ret >= 0) {
+			D_000062B0 = 1;
+			return ret;
+		}
+	}
+err:
+	func_000018F8();
+	D_000062B0 = 0;
+	return ret;
+invalid:
+	ret = ERR_INVALID_ARG;
+	goto err;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlInit);
+#endif
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlJoin);
