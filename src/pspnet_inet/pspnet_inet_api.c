@@ -753,7 +753,30 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_00008704);
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_00008874);
 
+#if FW_VERSION < 201
+s32 sysctl_int(void *oldp, u32 *oldlenp, void *newp, u32 newlen, s32 *valp) {
+    s32 isnew = newp != NULL;
+    s32 badlen = newlen != sizeof(s32);
+
+    if (isnew & badlen)
+        return 0x16;
+    if (oldlenp) {
+        if (!oldp) {
+            *oldlenp = sizeof(s32);
+        } else {
+            if (*oldlenp < sizeof(s32))
+                return 0xC;
+            *oldlenp = sizeof(s32);
+            func_0002C9B8(valp, oldp, sizeof(s32));
+        }
+    }
+    if (isnew & 1)
+        func_0002C9B8(newp, valp, sizeof(s32));
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sysctl_int);
+#endif
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sysctl_rdint);
 
