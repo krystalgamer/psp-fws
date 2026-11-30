@@ -616,7 +616,11 @@ s32 sceUtility_private_B96C67EC(void) {
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/utility", sceUtilityDialogSetStatus);
+s32 sceUtilityDialogSetStatus(s32 status)
+{
+    D_00005104 = status;
+    return 0;
+}
 
 s32 sceUtilityDialogGetType(void) {
     return D_00005100;
@@ -656,7 +660,11 @@ s32 sceUtility_private_19461966(void) {
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/utility", sceUtilityDialogSetThreadId);
+s32 sceUtilityDialogSetThreadId(s32 thid)
+{
+    D_000050FC = thid;
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -1237,7 +1245,16 @@ void func_00001200(u32 k1)
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/utility", func_00001228);
+s32 func_00001228(void *addr, s32 size)
+{
+    s32 ret;
+
+    if (func_000012C4() == 0)
+        ret = 1;
+    else
+        ret = func_00001298((u32)addr | size | ((u32)addr + size));
+    return ret;
+}
 
 s32 func_00001298(s32 addr)
 {
@@ -3272,7 +3289,16 @@ INCLUDE_RODATA("nonmatchings/utility", D_000065CC);
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/utility", sceUtilitySetSystemParamString);
+s32 sceUtilitySetSystemParamString(s32 id, const char *str)
+{
+    s32 ret;
+    u32 k1;
+
+    k1 = func_00002468();
+    ret = 0x80110103;
+    func_00002494(k1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 282
@@ -3364,7 +3390,16 @@ void func_00002494(u32 k1)
     __asm__ __volatile__("move $27, %0" : : "r"(k1));
 }
 
-INCLUDE_ASM("nonmatchings/utility", func_000024BC);
+s32 func_000024BC(void *addr, s32 size)
+{
+    s32 ret;
+
+    if (func_00002558() == 0)
+        ret = 1;
+    else
+        ret = func_0000252C((u32)addr | size | ((u32)addr + size));
+    return ret;
+}
 
 s32 func_0000252C(s32 addr)
 {
