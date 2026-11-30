@@ -1943,7 +1943,20 @@ s32 paf::PhHandler::HandleCommandEvent(paf::PhEvent* cxxp1) {
 }
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf9PhHandler17HandleSystemEventEPNS_7PhEventE);
+#else
+s32 _ZN3paf9PhHandler17HandleSystemEventEPNS_7PhEventE(void *self, void *arg1) {
+    u32 temp_a0;
+
+    _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE((s32) self, 0x20000, (s32) arg1);
+    temp_a0 = M2C_FIELD(arg1, u32 *, 4);
+    if ((temp_a0 >> 0x10) & 1) {
+        M2C_FIELD(arg1, u32 *, 4) = (u32) ((temp_a0 & 0xFFF0FFFF) | 0x20000);
+    }
+    return 1;
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00043550);
 
