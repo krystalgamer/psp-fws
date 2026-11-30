@@ -14,3 +14,4 @@ func_00017914 = 0x00017914; // type:func
 func_00022BAC = 0x00022BAC; // type:func
 func_00022BF8 = 0x00022BF8; // type:func
 func_000253BC = 0x000253BC; // type:func
+func_000176C0 = 0x0002CB2C; // type:func
