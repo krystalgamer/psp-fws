@@ -1,65 +1,714 @@
 /* compiler[152]: 1.6.1 */
-/* cflags[152]: -O2 */
+/* cflags[152]: -O2 -frename-registers */
+/* SDK libwave.o (cc1 1.6.1), after psp-compiler-ground decomp_src/psp184/spaceinvaders/libwave.c */
 #include "common.h"
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/paf_152_libwave", func_00165520);
+#include "common.h"
+/* libwave_sdk.h (inlined) */
+/* cflags: -O2 -frename-registers */
+#include "common.h"
+
+typedef struct {
+	void *data;
+	unsigned int size;
+	int vol_l;
+	int vol_r;
+	int unk10;
+	int unk14;
+	int flags;
+	int stat;
+	int pos;
+	int unk24;
+	int unk28;
+	int unk2C;
+	int unk30;
+	int unk34;
+	int unk38;
+	int unk3C;
+	int unk40;
+	int unk44;
+	int unk48;
+} SceWaveVoice;
+
+typedef struct {
+	int thid;
+	int ch;
+	int prio;
+} SceWaveMain;
+
+extern volatile int D_00173514;
+extern volatile int D_001610F8;
+extern char D_0017351C[];
+extern char D_0017358C[];
+extern SceWaveVoice D_001E09E8[8];
+extern SceWaveVoice D_001745FC[8];
+extern SceWaveMain D_0017485C;
+extern void *D_00174868;
+extern void *D_0017486C;
+extern int D_001E0EBC[3];
+
+int sceAudioChReserve(int channel, int samplecount, int format);
+int sceAudioChRelease(int channel);
+int sceAudioSetChannelDataLen(int channel, int samplecount);
+int sceAudioChangeChannelVolume(int channel, int leftvol, int rightvol);
+
+int func_0011EBC8(unsigned int ch);
+int func_0011F28C(unsigned int ch);
+int sceAudioOutputPanned(int channel, int leftvol, int rightvol, void *buffer);
+int sceAudioOutputPannedBlocking(int channel, int leftvol, int rightvol, void *buffer);
+int sceAudioOutputBlocking(int channel, int vol, void *buffer);
+int sceAudioChangeChannelConfig(int channel, int format);
+int sceAudioGetChannelRestLength(int channel);
+int sceKernelCreateThread(const char *name, void *entry, int initPriority, int stackSize, unsigned int attr, void *option);
+int sceKernelStartThread(int thid, unsigned int arglen, void *argp);
+int sceKernelDelayThread(unsigned int delay);
+int sceKernelWaitThreadEnd(int thid, unsigned int *timeout);
+int sceKernelDeleteThread(int thid);
+int sceKernelExitThread(int status);
+static int func_0011F664(unsigned int args, void *argp);
+
+
+
+
+
+static __inline__ void wclr(void *dst, int n)
+{
+	char *p = dst;
+	int i;
+
+	for (i = 0; i < n; i++)
+		*p++ = 0;
+}
+
+static __inline__ void wcpy(void *dst, const void *src, int n)
+{
+	char *d = dst;
+	const char *s = src;
+	int i;
+
+	for (i = 0; i < n; i++)
+		*d++ = *s++;
+}
+
+int sceWaveSetVoice(unsigned int ch, void *data, int size, int flags);
+int sceWaveSetVolume(unsigned int ch, unsigned int left, unsigned int right);
+int sceWaveGetVolume(unsigned int ch, int *left, int *right);
+int sceWaveSetVolumeEx(unsigned int ch, unsigned int left, unsigned int right);
+int sceWavePlay(unsigned int ch, int left, int right);
+int sceWavePlayEx(unsigned int ch, unsigned int left, unsigned int right);
+int sceWaveAudioSetVolume(unsigned int ch, unsigned int left, unsigned int right);
+int func_0010AE58(int prio);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+extern char D_0016117C[2][0x700];
+static int func_0010CE7C(char *buf);
+static int func_0011F8F8(short *dst, unsigned char *vag, int *hist1, int *hist2);
+static void func_0011FA3C(int ch, void *buf);
+static void func_0011FCD8(int ch, void *buf);
+static void func_001201F0(int ch, char *dst, void *src);
+typedef int (*SceWaveCallback)(int ch, void *buf, int size, int arg);
+
+
+
+extern const signed char D_00122B84[2][5];
+
+
+
+
+
+
+int func_00165520(void)
+{
+	if (D_00173514 != 0)
+		return 0x80440001;
+	D_0017486C = D_0017351C;
+	D_00174868 = D_0017358C;
+	wclr(D_001E09E8, sizeof(D_001E09E8));
+	wclr(D_001745FC, sizeof(D_001745FC));
+	D_0017485C.ch = sceAudioChReserve(-1, 0x1c0, 0);
+	if (D_0017485C.ch < 0)
+		return 0x80440001;
+	D_001E0EBC[0] = sceAudioChReserve(-1, 0x100, 0);
+	if (D_001E0EBC[0] < 0) {
+		sceAudioChRelease(D_0017485C.ch);
+		return 0x80440001;
+	}
+	D_001E0EBC[1] = sceAudioChReserve(-1, 0x100, 0);
+	if (D_001E0EBC[1] < 0) {
+		sceAudioChRelease(D_0017485C.ch);
+		sceAudioChRelease(D_001E0EBC[0]);
+		return 0x80440001;
+	}
+	D_001E0EBC[2] = sceAudioChReserve(-1, 0x100, 0);
+	if (D_001E0EBC[2] < 0) {
+		sceAudioChRelease(D_0017485C.ch);
+		sceAudioChRelease(D_001E0EBC[0]);
+		sceAudioChRelease(D_001E0EBC[1]);
+		return 0x80440001;
+	}
+	D_00173514 = 1;
+	return 0;
+}
 
 INCLUDE_ASM("nonmatchings/paf_152_libwave", func_0011E914);
 
 INCLUDE_ASM("nonmatchings/paf_152_libwave", func_0010C2B4);
 
-INCLUDE_ASM("nonmatchings/paf_152_libwave", func_0010C400);
+int func_0010C400(unsigned int ch, int *left, int *right)
+{
+	if (ch >= 8)
+		return 0x80440005;
+	if (left == NULL)
+		return 0x8044000A;
+	if (right == NULL)
+		return 0x8044000A;
+	*left = D_001E09E8[ch].vol_l;
+	*right = D_001E09E8[ch].vol_r;
+	return 0;
+}
 
-INCLUDE_ASM("nonmatchings/paf_152_libwave", func_0010C460);
+int func_0010C460(unsigned int ch, int *rest)
+{
+	if (ch >= 8)
+		return 0x80440005;
+	if (rest == NULL)
+		return 0x8044000C;
+	if (D_001E09E8[ch].stat == 0)
+		*rest = 0;
+	else if (!(D_001E09E8[ch].flags & 0x400))
+		*rest = D_001E09E8[ch].size - D_001E09E8[ch].pos;
+	else
+		*rest = 0;
+	return 0;
+}
 
-INCLUDE_ASM("nonmatchings/paf_152_libwave", func_0011EBC8);
+int func_0011EBC8(unsigned int ch)
+{
+	if (ch >= 8)
+		return 0x80440005;
+	return D_001E09E8[ch].stat;
+}
 
 INCLUDE_ASM("nonmatchings/paf_152_libwave", func_0011EBFC);
 
-INCLUDE_ASM("nonmatchings/paf_152_libwave", func_0011F28C);
+int func_0011F28C(unsigned int ch)
+{
+	int ret = 0x80440005;
 
-INCLUDE_ASM("nonmatchings/paf_152_libwave", func_00165DC4);
+	if (ch < 8) {
+		if (D_001E09E8[ch].stat != 0) {
+			D_001E09E8[ch].flags |= 0x120000;
+			D_001745FC[ch].stat = 0;
+			D_001745FC[ch].pos = 0;
+			D_001745FC[ch].unk30 = 0;
+			D_001745FC[ch].unk34 = 0;
+			D_001745FC[ch].unk28 = 0;
+			D_001745FC[ch].unk2C = 0;
+		} else {
+			D_001E09E8[ch].pos = 0;
+			D_001E09E8[ch].unk30 = 0;
+			D_001E09E8[ch].unk34 = 0;
+			D_001E09E8[ch].unk28 = 0;
+			D_001E09E8[ch].unk2C = 0;
+		}
+		ret = 0;
+	}
+	return ret;
+}
+
+int func_00165DC4(unsigned int ch, int samplecount)
+{
+	if (ch >= 4)
+		return 0x80440010;
+	if ((unsigned int)(samplecount - 64) > 0xff80)
+		return 0x80440011;
+	if (samplecount & 0x3f)
+		return 0x80440011;
+	return sceAudioSetChannelDataLen(D_001E0EBC[ch], samplecount);
+}
 
 INCLUDE_ASM("nonmatchings/paf_152_libwave", func_00165E34);
 
 INCLUDE_ASM("nonmatchings/paf_152_libwave", func_0010C8B0);
 
-INCLUDE_ASM("nonmatchings/paf_152_libwave", func_00165E9C);
+int func_00165E9C(unsigned int ch, unsigned int left, unsigned int right, void *buf)
+{
+	if (ch >= 4)
+		return 0x80440010;
+	if (left > 0x8000)
+		return 0x8044000A;
+	if (right > 0x8000)
+		return 0x8044000A;
+	return sceAudioOutputPanned(D_001E0EBC[ch], left, right, buf);
+}
 
-INCLUDE_ASM("nonmatchings/paf_152_libwave", func_00165F04);
+int func_00165F04(unsigned int ch, unsigned int left, unsigned int right, void *buf)
+{
+	if (ch >= 4)
+		return 0x80440010;
+	if (left > 0x8000)
+		return 0x8044000A;
+	if (right > 0x8000)
+		return 0x8044000A;
+	return sceAudioOutputPannedBlocking(D_001E0EBC[ch], left, right, buf);
+}
 
-INCLUDE_ASM("nonmatchings/paf_152_libwave", func_0011EE60);
+int func_0011EE60(int prio)
+{
+	if (D_00173514 != 1)
+		return 0x80440003;
+	if ((unsigned int)(prio - 8) >= 0x70)
+		return 0x80440012;
+	return func_0010AE58(prio);
+}
 
-INCLUDE_ASM("nonmatchings/paf_152_libwave", func_0010C9E8);
+int func_0010C9E8(void)
+{
+	int i;
 
-INCLUDE_ASM("nonmatchings/paf_152_libwave", func_0010CA84);
+	if (D_00173514 != 3)
+		return 0x80440004;
+	for (i = 0; i < 8; i++)
+		func_0011F28C(i);
+	D_001610F8 = 1;
+	sceKernelWaitThreadEnd(D_0017485C.thid, NULL);
+	sceKernelDeleteThread(D_0017485C.thid);
+	D_001610F8 = 0;
+	D_00173514 = 1;
+	return 0;
+}
 
-INCLUDE_ASM("nonmatchings/paf_152_libwave", func_0010CB08);
+int func_0010CA84(void)
+{
+	if (D_00173514 != 1)
+		return 0x80440002;
+	sceAudioChRelease(D_0017485C.ch);
+	sceAudioChRelease(D_001E0EBC[0]);
+	sceAudioChRelease(D_001E0EBC[1]);
+	sceAudioChRelease(D_001E0EBC[2]);
+	D_00174868 = NULL;
+	D_0017486C = NULL;
+	D_00173514 = 0;
+	return 0;
+}
 
-INCLUDE_ASM("nonmatchings/paf_152_libwave", func_0010CB68);
+int func_0010CB08(unsigned int ch, int mode)
+{
+	if (ch >= 8)
+		return 0x80440005;
+	if ((unsigned int)(mode - 1) >= 2)
+		return 0x80440008;
+	D_001E09E8[ch].flags = (D_001E09E8[ch].flags & ~0xff) | mode;
+	return 0;
+}
 
-INCLUDE_ASM("nonmatchings/paf_152_libwave", func_0010CBC8);
+int func_0010CB68(unsigned int ch)
+{
+	if (ch >= 8)
+		return 0x80440005;
+	if (D_001E09E8[ch].stat != 0) {
+		D_001745FC[ch].stat = 0;
+		D_001E09E8[ch].flags |= 0x140000;
+	}
+	return 0;
+}
 
-INCLUDE_ASM("nonmatchings/paf_152_libwave", func_0010CC0C);
+int func_0010CBC8(unsigned int ch)
+{
+	if (ch >= 8)
+		return 0x80440005;
+	if (D_001E09E8[ch].stat == 0)
+		D_001E09E8[ch].stat = 1;
+	return 0;
+}
 
-INCLUDE_ASM("nonmatchings/paf_152_libwave", func_0010CC44);
+void func_0010CC0C(void)
+{
+	int i;
 
-INCLUDE_ASM("nonmatchings/paf_152_libwave", func_0010CC80);
+	for (i = 0; i < 8; i++)
+		func_0011F28C(i);
+}
+
+int func_0010CC44(unsigned int ch, int format)
+{
+	if (ch >= 4)
+		return 0x80440010;
+	return sceAudioChangeChannelConfig(D_001E0EBC[ch], format);
+}
+
+int func_0010CC80(unsigned int ch)
+{
+	if (ch >= 4)
+		return 0x80440010;
+	return sceAudioGetChannelRestLength(D_001E0EBC[ch]);
+}
 
 INCLUDE_ASM("nonmatchings/paf_152_libwave", func_0010AE58);
 
-INCLUDE_ASM("nonmatchings/paf_152_libwave", func_0011F664);
+static int func_0011F664(unsigned int args, void *argp)
+{
+	SceWaveMain *m = (SceWaveMain *)argp;
+	int i = 0;
+	int j;
 
-INCLUDE_ASM("nonmatchings/paf_152_libwave", func_0010CE7C);
+	while (D_001610F8 == 0) {
+		if (func_0010CE7C(D_0016117C[i]) == 0) {
+			sceKernelDelayThread(10000);
+			continue;
+		}
+		for (j = 1; j < 16; j++)
+			func_0010CE7C(D_0016117C[i] + j * 0x70);
+		sceAudioOutputBlocking(m->ch, 0x8000, D_0016117C[i]);
+		i = (i + 1) % 2;
+	}
+	sceAudioOutputBlocking(m->ch, 0, NULL);
+	sceKernelExitThread(0);
+	return 0;
+}
 
-INCLUDE_ASM("nonmatchings/paf_152_libwave", func_0011F8F8);
+static int func_0010CE7C(char *buf)
+{
+	int ch;
+	int n = 0;
 
-INCLUDE_ASM("nonmatchings/paf_152_libwave", func_0011FA3C);
+	wclr(buf, 0x70);
+	for (ch = 0; ch < 8; ch++) {
+		if (D_001E09E8[ch].stat == 0)
+			continue;
+		n++;
+		if (!(D_001E09E8[ch].flags & 0x400)) {
+			if (!(D_001E09E8[ch].flags & 0x100)) {
+				if (D_001E09E8[ch].data != NULL)
+					func_0011FA3C(ch, D_0017486C);
+			} else {
+				if (D_001E09E8[ch].data != NULL)
+					func_0011FCD8(ch, D_0017486C);
+			}
+		} else {
+			if (D_001E09E8[ch].unk44 != 0) {
+				wclr(D_0017486C, 0x70);
+				if (!(D_001E09E8[ch].flags & 0x100)) {
+					if (((SceWaveCallback)D_001E09E8[ch].unk44)(ch, D_00174868, 0x10, D_001E09E8[ch].unk48))
+						D_001E09E8[ch].stat = 0;
+					func_0011F8F8(D_0017486C, D_00174868, &D_001E09E8[ch].unk30, &D_001E09E8[ch].unk34);
+				} else {
+					if (((SceWaveCallback)D_001E09E8[ch].unk44)(ch, D_0017486C, 0x70, D_001E09E8[ch].unk48))
+						D_001E09E8[ch].stat = 0;
+				}
+			}
+		}
+		func_001201F0(ch, buf, D_0017486C);
+	}
+	return n;
+}
 
-INCLUDE_ASM("nonmatchings/paf_152_libwave", func_0011FCD8);
+static int func_0011F8F8(short *dst, unsigned char *vag, int *hist1, int *hist2)
+{
+	short *out;
+	int predict, shift, flags;
+	int s1, s2, f0, f1, i, k;
+	int d0, d1;
 
-INCLUDE_ASM("nonmatchings/paf_152_libwave", func_001201F0);
+	k = 2;
+	flags = vag[0];
+	predict = flags >> 4;
+	shift = flags & 0xF;
+	flags = vag[1];
+	s1 = *hist1;
+	s2 = *hist2;
+	f0 = D_00122B84[0][predict];
+	f1 = D_00122B84[1][predict];
+	if (flags == 7)
+		return flags;
+	out = dst;
+	for (i = 0; i < 14; i++) {
+		signed char b = vag[k++];
+
+		d0 = (((b << 28) >> (shift + 10)) + (s1 * f0 + s2 * f1)) >> 6;
+		if (d0 > 32767) d0 = 32767;
+		if (d0 < -32768) d0 = -32768;
+		*out++ = d0;
+		d1 = (((b & ~0xF) << (14 - shift)) + (d0 * f0 + s1 * f1)) >> 6;
+		if (d1 > 32767) d1 = 32767;
+		if (d1 < -32768) d1 = -32768;
+		*out++ = d1;
+		s2 = d0;
+		s1 = d1;
+	}
+	*hist1 = s1;
+	*hist2 = s2;
+	return flags;
+}
+
+static void func_0011FA3C(int ch, void *dst)
+{
+	char *data = D_001E09E8[ch].data;
+	int ret;
+
+	wclr(dst, 0x70);
+	switch ((unsigned char)D_001E09E8[ch].flags) {
+	case 0:
+		if (D_001E09E8[ch].pos + 16 <= (int)D_001E09E8[ch].size) {
+			wcpy(D_00174868, data + D_001E09E8[ch].pos, 16);
+			D_001E09E8[ch].pos += 16;
+			func_0011F8F8(dst, D_00174868, &D_001E09E8[ch].unk30, &D_001E09E8[ch].unk34);
+		} else {
+			D_001E09E8[ch].pos = 0;
+			D_001E09E8[ch].stat = 0;
+		}
+		break;
+	case 1:
+		if ((int)D_001E09E8[ch].size < 16)
+			break;
+		for (;;) {
+			if (D_001E09E8[ch].pos + 16 <= (int)D_001E09E8[ch].size) {
+				int i = 0;
+				char *d = D_00174868;
+				char *s = data + D_001E09E8[ch].pos;
+			cl:
+				*d++ = *s++;
+				i++;
+				if (i < 16)
+					goto cl;
+				goto decode;
+			}
+			break;
+		}
+		D_001E09E8[ch].pos = D_001E09E8[ch].unk10;
+		wcpy(D_00174868, data + D_001E09E8[ch].pos, 16);
+		goto decode;
+	case 2:
+		if ((int)D_001E09E8[ch].size < 16)
+			break;
+		if (D_001E09E8[ch].pos + 16 <= (int)D_001E09E8[ch].size) {
+			wcpy(D_00174868, data + D_001E09E8[ch].pos, 16);
+		} else {
+			D_001E09E8[ch].pos = 0;
+			D_001E09E8[ch].stat = 0;
+			break;
+		}
+	decode:
+		ret = func_0011F8F8(dst, D_00174868, &D_001E09E8[ch].unk30, &D_001E09E8[ch].unk34);
+		switch (ret) {
+		case 6:
+			D_001E09E8[ch].unk10 = D_001E09E8[ch].pos;
+			D_001E09E8[ch].pos += 16;
+			break;
+		case 3:
+			D_001E09E8[ch].unk14 = D_001E09E8[ch].pos;
+			D_001E09E8[ch].pos = D_001E09E8[ch].unk10;
+			break;
+		default:
+			D_001E09E8[ch].pos += 16;
+			break;
+		}
+		break;
+	}
+}
+
+static void func_0011FCD8(int ch, void *dst)
+{
+	char *data = D_001E09E8[ch].data;
+
+	if (!(D_001E09E8[ch].flags & 1)) {
+		if (!(D_001E09E8[ch].flags & 0x200)) {
+			if (D_001E09E8[ch].pos + 0x38 <= (int)D_001E09E8[ch].size) {
+				wcpy(dst, data + D_001E09E8[ch].pos, 0x38);
+				D_001E09E8[ch].pos += 0x38;
+			} else {
+				int m;
+
+				wclr(dst, 0x70);
+				m = D_001E09E8[ch].size - D_001E09E8[ch].pos;
+				wcpy(dst, data + D_001E09E8[ch].pos, m);
+				D_001E09E8[ch].pos = 0;
+				D_001E09E8[ch].stat = 0;
+			}
+		} else {
+			if (D_001E09E8[ch].pos + 0x70 <= (int)D_001E09E8[ch].size) {
+				wcpy(dst, data + D_001E09E8[ch].pos, 0x70);
+				D_001E09E8[ch].pos += 0x70;
+			} else {
+				int m;
+
+				wclr(dst, 0x70);
+				m = D_001E09E8[ch].size - D_001E09E8[ch].pos;
+				wcpy(dst, data + D_001E09E8[ch].pos, m);
+				D_001E09E8[ch].pos = 0;
+				D_001E09E8[ch].stat = 0;
+			}
+		}
+	} else {
+		for (;;) {
+			if (!(D_001E09E8[ch].flags & 0x200)) {
+				if ((int)D_001E09E8[ch].size >= 0x38) {
+					if (D_001E09E8[ch].pos + 0x38 < (int)D_001E09E8[ch].size) {
+						wcpy(dst, data + D_001E09E8[ch].pos, 0x38);
+						D_001E09E8[ch].pos += 0x38;
+					} else {
+						int m = D_001E09E8[ch].size - D_001E09E8[ch].pos;
+
+						wcpy(dst, data + D_001E09E8[ch].pos, m);
+						D_001E09E8[ch].pos = 0;
+						wcpy((char *)dst + m, data, 0x38 - m);
+						D_001E09E8[ch].pos = 0x38 - m;
+					}
+				} else {
+					int n, rem;
+
+					n = D_001E09E8[ch].size - D_001E09E8[ch].pos;
+					wcpy(dst, data + D_001E09E8[ch].pos, n);
+					D_001E09E8[ch].pos = 0;
+					rem = 0x38 - n;
+					for (;;) {
+						if ((int)D_001E09E8[ch].size < rem) {
+							wcpy((char *)dst + n, data, D_001E09E8[ch].size);
+							n += D_001E09E8[ch].size;
+							rem -= D_001E09E8[ch].size;
+						} else {
+							wcpy((char *)dst + n, data, rem);
+							D_001E09E8[ch].pos += rem;
+							break;
+						}
+					}
+				}
+				return;
+			}
+			break;
+		}
+		if ((int)D_001E09E8[ch].size >= 0x70) {
+			if (D_001E09E8[ch].pos + 0x70 < (int)D_001E09E8[ch].size) {
+				wcpy(dst, data + D_001E09E8[ch].pos, 0x70);
+				D_001E09E8[ch].pos += 0x70;
+			} else {
+				int m = D_001E09E8[ch].size - D_001E09E8[ch].pos;
+
+				wcpy(dst, data + D_001E09E8[ch].pos, m);
+				D_001E09E8[ch].pos = 0;
+				wcpy((char *)dst + m, data, 0x70 - m);
+				D_001E09E8[ch].pos = 0x70 - m;
+			}
+		} else {
+			int n, rem;
+
+			n = D_001E09E8[ch].size - D_001E09E8[ch].pos;
+			wcpy(dst, data + D_001E09E8[ch].pos, n);
+			D_001E09E8[ch].pos = 0;
+			rem = 0x70 - n;
+			for (;;) {
+				if ((int)D_001E09E8[ch].size < rem) {
+					wcpy((char *)dst + n, data, D_001E09E8[ch].size);
+					n += D_001E09E8[ch].size;
+					rem -= D_001E09E8[ch].size;
+				} else {
+					wcpy((char *)dst + n, data, rem);
+					D_001E09E8[ch].pos += rem;
+					break;
+				}
+			}
+		}
+	}
+}
+
+static void func_001201F0(int ch, char *out_, void *src_)
+{
+	short *out = (short *)out_;
+	short *src = (short *)src_;
+	int i;
+	int l, r, x;
+
+	for (i = 0; i < 28; i++) {
+		if (D_001E09E8[ch].flags & 0x100000) {
+			D_001E09E8[ch].unk38 = (D_001E09E8[ch].unk3C - D_001E09E8[ch].unk40) * 127 / D_001E09E8[ch].unk3C;
+			if (D_001E09E8[ch].unk38 < 0)
+				D_001E09E8[ch].unk38 = 0;
+			D_001E09E8[ch].unk40++;
+			if (D_001E09E8[ch].unk40 >= D_001E09E8[ch].unk3C) {
+				D_001E09E8[ch].flags &= ~0x100000;
+				D_001E09E8[ch].unk40 = 0;
+				if (D_001E09E8[ch].flags & 0x10000) {
+					D_001E09E8[ch].flags &= ~0x10000;
+					D_001E09E8[ch].stat = D_001745FC[ch].stat;
+					D_001E09E8[ch].pos = D_001745FC[ch].pos;
+					D_001E09E8[ch].vol_l = D_001745FC[ch].vol_l;
+					D_001E09E8[ch].vol_r = D_001745FC[ch].vol_r;
+					D_001E09E8[ch].unk30 = D_001745FC[ch].unk30;
+					D_001E09E8[ch].unk34 = D_001745FC[ch].unk34;
+					D_001E09E8[ch].unk28 = D_001745FC[ch].unk28;
+					D_001E09E8[ch].unk2C = D_001745FC[ch].unk2C;
+				} else if (D_001E09E8[ch].flags & 0x20000) {
+					D_001E09E8[ch].flags &= ~0x20000;
+					D_001E09E8[ch].stat = D_001745FC[ch].stat;
+					D_001E09E8[ch].pos = D_001745FC[ch].pos;
+					D_001E09E8[ch].unk30 = D_001745FC[ch].unk30;
+					D_001E09E8[ch].unk34 = D_001745FC[ch].unk34;
+					D_001E09E8[ch].unk28 = D_001745FC[ch].unk28;
+					D_001E09E8[ch].unk2C = D_001745FC[ch].unk2C;
+				} else if (D_001E09E8[ch].flags & 0x40000) {
+					D_001E09E8[ch].flags &= ~0x40000;
+					D_001E09E8[ch].stat = D_001745FC[ch].stat;
+				}
+			}
+		} else {
+			D_001E09E8[ch].unk38 = 127;
+		}
+		if (!(D_001E09E8[ch].flags & 0x100)) {
+			l = D_001E09E8[ch].vol_l * D_001E09E8[ch].unk38 / 127;
+			r = D_001E09E8[ch].vol_r * D_001E09E8[ch].unk38 / 127;
+			l = l * src[i] / 4096;
+			r = r * src[i] / 4096;
+		} else if (!(D_001E09E8[ch].flags & 0x200)) {
+			l = D_001E09E8[ch].vol_l * D_001E09E8[ch].unk38 / 127;
+			r = D_001E09E8[ch].vol_r * D_001E09E8[ch].unk38 / 127;
+			l = l * src[i] / 4096;
+			r = r * src[i] / 4096;
+		} else {
+			l = D_001E09E8[ch].vol_l * D_001E09E8[ch].unk38 / 127;
+			r = D_001E09E8[ch].vol_r * D_001E09E8[ch].unk38 / 127;
+			l = l * src[i * 2] / 4096;
+			r = r * src[i * 2 + 1] / 4096;
+		}
+		x = out[i * 2];
+		x += l;
+		if (x > 32767)
+			x = 32767;
+		if (x < -32768)
+			x = -32768;
+		out[i * 2] = x;
+		x = out[i * 2 + 1];
+		x += r;
+		if (x > 32767)
+			x = 32767;
+		if (x < -32768)
+			x = -32768;
+		out[i * 2 + 1] = x;
+	}
+}
 
 INCLUDE_ASM("nonmatchings/paf_152_libwave", sceRegExit);
 
@@ -90,4 +739,5 @@ INCLUDE_ASM("nonmatchings/paf_152_libwave", sceRegGetKeysNum);
 INCLUDE_ASM("nonmatchings/paf_152_libwave", sceRegGetKeys);
 
 INCLUDE_ASM("nonmatchings/paf_152_libwave", sceRegRemoveCategory);
+
 #endif
