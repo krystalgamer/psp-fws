@@ -1964,11 +1964,7 @@ s32 func_0002C8DC(void *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002C924);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 260
 void func_0002C924(void *arg0) {
     func_0002C7C0(arg0);
     M2C_FIELD(arg0, s32 **, 0) = &D_0005E020;
