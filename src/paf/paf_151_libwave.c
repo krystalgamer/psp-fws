@@ -1,5 +1,5 @@
 /* compiler[151]: 1.6.1 */
-/* cflags[151]: -O2 -frename-registers */
+/* cflags[151]: -O2 -frename-registers -fno-merge-constants */
 /* SDK libwave.o (cc1 1.6.1), after psp-compiler-ground decomp_src/psp184/spaceinvaders/libwave.c */
 #include "common.h"
 
@@ -165,9 +165,76 @@ int func_00165520(void)
 	return 0;
 }
 
-INCLUDE_ASM("nonmatchings/paf_151_libwave", func_0011E914);
+int func_0011E914(unsigned int ch, void *data, int size, int flags)
+{
+	SceWaveVoice *v;
 
-INCLUDE_ASM("nonmatchings/paf_151_libwave", func_0010A3B0);
+	if (ch >= 8)
+		return 0x80440005;
+	if ((unsigned int)size > 0x1800000)
+		return 0x80440007;
+	if (func_0011EBC8(ch) != 0)
+		return 0x80440009;
+	if (!(flags & 0x400)) {
+		if (data == NULL)
+			return 0x80440006;
+		if (size <= 0)
+			return 0x80440007;
+		v = &D_001E09E8[ch];
+		v->data = data;
+		v->size = size;
+		v->flags = flags;
+		v->pos = 0;
+		v->stat = 0;
+		v->vol_l = 0x1000;
+		v->vol_r = 0x1000;
+		v->unk3C = 0x70;
+		v->unk30 = 0;
+		v->unk34 = 0;
+		v->unk28 = 0;
+		v->unk2C = 0;
+		v->unk24 = 0;
+		v->unk10 = 0;
+		v->unk14 = 0;
+		v->unk40 = 0;
+	} else {
+		if (data != NULL)
+			return 0x80440006;
+		if (size != 0)
+			return 0x80440007;
+		v = &D_001E09E8[ch];
+		v->data = data;
+		v->size = size;
+		v->flags = flags;
+		v->pos = 0;
+		v->stat = 0;
+		v->vol_l = 0x1000;
+		v->vol_r = 0x1000;
+		v->unk3C = 0x70;
+		v->unk30 = 0;
+		v->unk34 = 0;
+		v->unk28 = 0;
+		v->unk2C = 0;
+		v->unk24 = 0;
+		v->unk10 = 0;
+		v->unk14 = 0;
+		v->unk40 = 0;
+	}
+	return 0;
+}
+
+int func_0010A3B0(unsigned int ch, unsigned int left, unsigned int right)
+{
+	if (ch >= 8)
+		return 0x80440005;
+	if (left >= 128)
+		return 0x8044000A;
+	if (right >= 128)
+		return 0x8044000A;
+	D_001E09E8[ch].vol_l = (int)(left << 12) / 127;
+	D_001E09E8[ch].vol_r = (int)(right << 12) / 127;
+	return 0;
+}
 
 int func_0010C2B4(unsigned int ch, int *left, int *right)
 {

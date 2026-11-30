@@ -1,5 +1,5 @@
 /* compiler[150]: 1.5.1 */
-/* cflags[150]: -O2 */
+/* cflags[150]: -O2 -fno-merge-constants */
 /* SDK load_bmp.o (cc1 1.5.1), after psp-compiler-ground decomp_src/umdt/graphics_model/load_bmp.c */
 #include "common.h"
 
@@ -42,7 +42,84 @@ static void func_0015CD78( void *dst, void *src, int width, int height ) ;
 
 _Bool func_0015C410( SceGimPicture *picture, const void *buf, int size );
 
-INCLUDE_ASM("nonmatchings/paf_150_load_bmp", func_0015C410);
+_Bool func_0015C410( SceGimPicture *picture, const void *buf, int size )
+{
+ if ( picture == 0 ) return 0 ;
+ func_0015AB20( picture ) ;
+
+ BmpHeader header ;
+ func_0015C748( (void *)buf, &header ) ;
+
+ int clut_size = ( header.bits - 54 ) / 4 ;
+ if ( clut_size > 0 && header.bit_count < 16 ) {
+  int width = ( clut_size <= 16 ) ? 16 : 256 ;
+  func_0015B154( picture, 3, width, 1, 1, 0 ) ;
+  void *dst = func_0015AD70( picture, 0, 0 ) ;
+  if ( dst == 0 ) return 0 ;
+  void *src = (char *)buf + 54 ;
+  func_0015CB78( dst, src, clut_size, 1, 255 ) ;
+ }
+
+ void *src = (char *)buf + header.bits ;
+ int width = header.width ;
+ int height = header.height ;
+ switch ( header.bit_count ) {
+     case 4 : {
+  sceGimPictureReallocImage( picture, 4, width, height, 1, 1, 0 ) ;
+  void *dst = func_0015ACF8( picture, 0, 0 ) ;
+  if ( dst == 0 ) return 0 ;
+  if ( header.compress == 0 ) {
+   func_0015C8A0( dst, src, width, height ) ;
+  } else {
+   func_0015CC00( dst, src, width, height ) ;
+  }
+  break ;
+     }
+     case 8 : {
+  sceGimPictureReallocImage( picture, 5, width, height, 1, 1, 0 ) ;
+  void *dst = func_0015ACF8( picture, 0, 0 ) ;
+  if ( dst == 0 ) return 0 ;
+  if ( header.compress == 0 ) {
+   func_0015C92C( dst, src, width, height ) ;
+  } else {
+   func_0015CD78( dst, src, width, height ) ;
+  }
+  break ;
+     }
+     case 16 : {
+  sceGimPictureReallocImage( picture, 1, width, height, 1, 1, 0 ) ;
+  void *dst = func_0015ACF8( picture, 0, 0 ) ;
+  if ( dst == 0 ) return 0 ;
+  if ( header.compress == 0 ) {
+   func_0015C9A0( dst, src, width, height ) ;
+  } else {
+   picture->m_image->format = 0 ;
+   func_0015CA44( dst, src, width, height ) ;
+  }
+  break ;
+     }
+     case 24 : {
+  sceGimPictureReallocImage( picture, 3, width, height, 1, 1, 0 ) ;
+  void *dst = func_0015ACF8( picture, 0, 0 ) ;
+  if ( dst == 0 ) return 0 ;
+  func_0015CAE0( dst, src, width, height ) ;
+  break ;
+     }
+     case 32 : {
+  sceGimPictureReallocImage( picture, 3, width, height, 1, 1, 0 ) ;
+  void *dst = func_0015ACF8( picture, 0, 0 ) ;
+  if ( dst == 0 ) return 0 ;
+  func_0015CB78( dst, src, width, height, 0 ) ;
+  break ;
+     }
+     default : {
+  ;
+  return 0 ;
+     }
+ }
+ sceKernelDcacheWritebackAll();
+ return 1 ;
+}
 
 void *func_0015C748( void *src, BmpHeader *header )
 {
