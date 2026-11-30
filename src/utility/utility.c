@@ -3453,7 +3453,22 @@ INCLUDE_ASM("nonmatchings/utility", sceUtility_netparam_internal_D6F3CC68);
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/utility", func_000029D8);
+s32 func_000029D8(void *arg0)
+{
+    struct { s32 hd; s32 result; } *p;
+    s32 ret = 0;
+
+    p = arg0;
+    ret = func_00004088();
+    if (ret < 0)
+        goto out;
+    ret = func_00003D1C(p->hd);
+out:
+    func_000041EC();
+    func_00004158();
+    p->result = ret;
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 350
@@ -3461,7 +3476,22 @@ INCLUDE_ASM("nonmatchings/utility", sceUtilityCreateNetParam);
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/utility", func_00002B08);
+s32 func_00002B08(void *arg0)
+{
+    struct { s32 hd; s32 result; } *p;
+    s32 ret = 0;
+
+    p = arg0;
+    ret = func_00004088();
+    if (ret < 0)
+        goto out;
+    ret = func_0000370C(p->hd);
+out:
+    func_000041EC();
+    func_00004158();
+    p->result = ret;
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 350
@@ -3953,7 +3983,13 @@ INCLUDE_ASM("nonmatchings/utility", func_0000320C);
 
 INCLUDE_ASM("nonmatchings/utility", func_00003288);
 
-INCLUDE_ASM("nonmatchings/utility", func_00003320);
+s32 func_00003320(s32 hd)
+{
+    s32 ret = 0;
+
+    ret = func_000041B0(hd);
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/utility", func_0000335C);
 
@@ -4000,7 +4036,12 @@ s32 func_00004158(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/utility", func_000041B0);
+s32 func_000041B0(s32 hd)
+{
+    sceRegFlushCategory(hd);
+    sceRegCloseCategory(hd);
+    return 0;
+}
 
 s32 func_000041EC(void) {
     sceRegFlushRegistry(D_00005138);
@@ -4019,7 +4060,13 @@ INCLUDE_ASM("nonmatchings/utility", func_0000682C);
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/utility", func_000043F4);
+s32 func_000043F4(const char *name)
+{
+    s32 ret = 0;
+
+    ret = sceRegRemoveCategory(D_00005138, name, 0);
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 201
