@@ -24,6 +24,8 @@ INCLUDE_ASM("nonmatchings/paf_09DF4C", func_0009E13C);
 INCLUDE_ASM("nonmatchings/paf_09DF4C", func_00054BCC);
 
 INCLUDE_ASM("nonmatchings/paf_09DF4C", func_00054C10);
+
+INCLUDE_ASM("nonmatchings/paf_09DF4C", func_00054C7C);
 #endif
 
 INCLUDE_ASM("nonmatchings/paf_09DF4C", func_0009E254);
