@@ -2190,13 +2190,20 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0003B890);
 
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002CBF8);
-#endif
 
-#if FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002CC1C);
+void func_0002CC1C(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    M2C_FIELD(arg0, s8 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    M2C_FIELD(arg0, s32 **, 0) = &D_0005E038;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
+INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002CC1C);
+
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", _ZN14Class_000880E0D2Ev);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0003B9B8);
@@ -3239,9 +3246,15 @@ Class_0005E088::~Class_0005E088() {
     sceKernelDeleteEventFlag(M2C_FIELD(this, s32 *, 4));
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002D98C);
+void func_0002D98C(void *arg0, void *arg1) {
+    M2C_FIELD(arg0, s32 **, 0) = &D_0005E088;
+    M2C_FIELD(arg0, s32 *, 4) = (s32) M2C_FIELD(arg1, s32 *, 4);
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002D9A4);
+void func_0002D9A4(void *arg0, void *arg1) {
+    M2C_FIELD(arg0, s32 **, 0) = &D_0005E088;
+    M2C_FIELD(arg0, s32 *, 4) = (s32) M2C_FIELD(arg1, s32 *, 4);
+}
 
 s32 func_0002D9BC(s32 arg0) {
     return arg0;
@@ -4325,9 +4338,23 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00051400);
 #endif
 
 #if FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00035994);
+void func_00035994(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    M2C_FIELD(arg0, s8 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    M2C_FIELD(arg0, s32 **, 0) = &D_0005E718;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_000359B8);
+void func_000359B8(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    M2C_FIELD(arg0, s8 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    M2C_FIELD(arg0, s32 **, 0) = &D_0005E718;
+}
 
 void _ZN14Class_0005E718D2Ev(s32 **arg0) {
     *arg0 = &D_0005E718;
