@@ -3070,7 +3070,31 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00029108);
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00029280);
 
+#if FW_VERSION < 201
+s32 func_000293A4(struct pppoe_softc *sc) {
+    s32 err;
+    s32 x;
+
+    err = 0x10;
+    x = _sce_pspnet_spllock();
+    if (sc->sc_state >= 3) {
+        err = func_0002B24C(sc->sc_eth_if, sc->sc_session, sc->sc_dest);
+    }
+    sc->sc_state = 0;
+    func_0002C94C(sc->sc_dest, 0xFF, sizeof(sc->sc_dest));
+    if (sc->sc_ac_cookie != NULL) {
+        sceNetFreeInternal(sc->sc_ac_cookie);
+        sc->sc_ac_cookie = NULL;
+    }
+    sc->sc_ac_cookie_len = 0;
+    sc->sc_session = 0;
+    sc->sc_sppp.pp_down(&sc->sc_sppp);
+    _sce_pspnet_splunlock(x);
+    return err;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_000293A4);
+#endif
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00029460);
 

@@ -590,10 +590,23 @@ struct sppp {
     u8 unk382[0x394 - 0x382];
     s32 unk394;                     /* 0x394 pap request timeout */
     s32 unk398;                     /* 0x398 pap request retries */
-    u8 unk39C[0x4A8 - 0x39C];
+    u8 unk39C[0x4A4 - 0x39C];
+    void (*pp_down)(struct sppp *sp);   /* 0x4A4 */
     void (*pp_tls)(struct sppp *sp);    /* 0x4A8 */
     void (*pp_tlf)(struct sppp *sp);    /* 0x4AC */
     void (*pp_con)(struct sppp *sp);    /* 0x4B0 */
+};
+
+/* NetBSD if_pppoe.c softc (1.00 offsets) */
+struct pppoe_softc {
+    struct sppp sc_sppp;                /* 0x000 */
+    struct ifnet *sc_eth_if;            /* 0x4B8 */
+    s32 sc_state;                       /* 0x4BC */
+    u8 sc_dest[6];                      /* 0x4C0 */
+    u16 sc_session;                     /* 0x4C6 */
+    u8 unk4C8[8];
+    u8 *sc_ac_cookie;                   /* 0x4D0 */
+    s32 sc_ac_cookie_len;               /* 0x4D4 */
 };
 
 
@@ -2583,6 +2596,7 @@ void func_0002A62C(void);
 void func_0002A67C(void);
 s32 func_0002AA4C(s32, s32, s32);
 void func_0002AF14(void);
+s32 func_0002B24C(struct ifnet *ifp, u16 session, const u8 *dest);
 void func_0002BDB4(void *arg0);
 s32 func_0002C4CC(s32, s32, s32);
 char func_0002C7B4(char c);
