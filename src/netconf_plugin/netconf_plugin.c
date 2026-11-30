@@ -5048,9 +5048,25 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin", D_00011EF4);
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000073F0);
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000047B8);
-#else
+#endif
+
+#if FW_VERSION == 100
+void func_000047B8(void) {
+    static const char str1[] = "msgnetconf_error_set_connecting";
+    func_00003060();
+    if (func_00003980() == 0) {
+        func_00000490();
+        _ZN3vsh12BusyIcon_IncEv();
+        func_00018ED0((s32) &D_000130C8, (s32) &func_0000757C);
+    } else {
+        func_00008860((s32) str1, 0x80110405, 0, 0);
+    }
+}
+#endif
+
+#if FW_VERSION >= 282
 void func_00007508(void) {
     func_00005B54();
     if (func_00003980() == 0) {
@@ -7929,8 +7945,15 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00008B60);
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin", D_0001E458);
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00008B9C);
+#endif
+
+#if FW_VERSION == 100
+void func_00008B9C(void) {
+    sceVshCommonGui_7B52F0E6(func_0000D204(), &D_0001E458, (s32 *) "plane_option_apnet", 1, &D_0001E468, 0);
+    D_0001315C = 1;
+}
 #endif
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin", D_0001E468);
@@ -10731,9 +10754,20 @@ s32 func_0000D2DC(s32 arg0) {
 s32 func_0000D204(void) {
     return D_000131C0;
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000D210);
+#endif
 
+#if FW_VERSION == 100
+void func_0000D210(void) {
+    static const char str1[] = "system_plugin";
+    _ZN3paf4View4FindEPKc((s32 *) str1);
+}
+#endif
+
+#if FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000D230);
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000D284);
