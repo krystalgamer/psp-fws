@@ -91,7 +91,13 @@ void func_000D5CFC(float fparg0) {
 }
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5D08);
+#else
+float func_000D5D08(void) {
+    return D_001A47AC;
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5D14);
 

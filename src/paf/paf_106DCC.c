@@ -31,7 +31,21 @@ s32 func_00106E84(struct Unk_func_00106E84_0 *arg0) {
     return var_v1;
 }
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00106EBC);
+#else
+float func_00106EBC(void *arg0) {
+    float var_f0;
+    void *temp_v0;
+
+    temp_v0 = M2C_FIELD(arg0, void **, 0x1C);
+    var_f0 = 0.0f;
+    if (temp_v0 != NULL) {
+        var_f0 = M2C_FIELD(temp_v0, float *, 0x130);
+    }
+    return var_f0;
+}
+#endif
 
 s32 func_00106ED4(s32 arg0) {
     s32 var_v0;
@@ -584,7 +598,18 @@ void func_0011126C(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0011129C);
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0011140C);
+#else
+void func_0011140C(void *arg0, void *arg1, s32 arg2, void *arg3) {
+    float temp_f2;
+    void **temp_a0;
+
+    temp_f2 = M2C_FIELD(arg1, float *, 0x10);
+    temp_a0 = M2C_FIELD(arg0, void ***, 0x1E8);
+    M2C_FIELD(*temp_a0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK, float), 0x24)(temp_a0, 6, 0x14, (M2C_FIELD(arg3, float *, 0x480) * (D_0019C5CC - temp_f2)) + (M2C_FIELD(arg3, float *, 0x490) * temp_f2));
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0011145C);
 
@@ -592,7 +617,18 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_001114FC);
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_001116D0);
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00111B94);
+#else
+void func_00111B94(void *arg0, void *arg1, s32 arg2, void *arg3) {
+    float temp_f2;
+    void **temp_a0;
+
+    temp_f2 = M2C_FIELD(arg1, float *, 0x10);
+    temp_a0 = M2C_FIELD(arg0, void ***, 0x1E8);
+    M2C_FIELD(*temp_a0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK, float), 0x24)(temp_a0, 2, 0x14, (M2C_FIELD(arg3, float *, 0x600) * (D_0019C5E8 - temp_f2)) + (M2C_FIELD(arg3, float *, 0x610) * temp_f2));
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00111BE4);
 
