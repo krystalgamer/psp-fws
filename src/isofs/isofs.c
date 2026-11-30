@@ -17,9 +17,34 @@ static inline void layerAssert(s32 ok, const char *file, const char *func, s32 l
     }
 }
 
+/* cache.c strings (format, file, function names) per version */
+
+#if FW_VERSION == 102
+extern char D_00008448[], D_00008450[], D_00008468[], D_00008488[];
+#define STR_CACHE_FMT D_00008468
+#define STR_CACHE_C D_00008448
+#define STR_CACHE_CHECK D_00008450
+#define STR_CACHE_DELETE D_00008488
+#endif
+
+#if FW_VERSION == 103
+extern char D_00008488[], D_00008490[], D_000084A8[], D_000084C8[];
+#define STR_CACHE_FMT D_000084A8
+#define STR_CACHE_C D_00008488
+#define STR_CACHE_CHECK D_00008490
+#define STR_CACHE_DELETE D_000084C8
+#endif
+
+#if FW_VERSION == 100 || FW_VERSION >= 150
+#define STR_CACHE_FMT D_0000843C
+#define STR_CACHE_C D_0000841C
+#define STR_CACHE_CHECK D_00008424
+#define STR_CACHE_DELETE D_0000845C
+#endif
+
 static inline void cacheAssert(s32 ok, const char *file, const char *func, s32 line) {
     if (!ok) {
-        Kprintf(D_0000843C, file, func, line);
+        Kprintf(STR_CACHE_FMT, file, func, line);
         sceKernelAssert(ok, 0);
     }
 }
@@ -404,14 +429,14 @@ s32 func_00000934(const char *id, u32 lbn, u32 size)
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void *func_00000A28(const char *id, u32 lbn, u32 size)
 {
     IsofsMgr *mgr = isofsGetMgr();
     s32 i;
 
-    cacheAssert(size != 0, D_0000841C, D_00008424, 0x157);
-    cacheAssert(id != NULL, D_0000841C, D_00008424, 0x158);
+    cacheAssert(size != 0, STR_CACHE_C, STR_CACHE_CHECK, 0x157);
+    cacheAssert(id != NULL, STR_CACHE_C, STR_CACHE_CHECK, 0x158);
     if (id == NULL)
         return NULL;
     if (mgr->driveType == 2)
@@ -427,7 +452,7 @@ void *func_00000A28(const char *id, u32 lbn, u32 size)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/isofs", func_00000A28);
 #endif
 
@@ -495,14 +520,14 @@ INCLUDE_RODATA("nonmatchings/isofs", D_000084A8);
 INCLUDE_RODATA("nonmatchings/isofs", D_000084C8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_00000BAC(const char *id, u32 lbn, u32 size)
 {
     IsofsMgr *mgr = isofsGetMgr();
     s32 i;
 
-    cacheAssert(size != 0, D_0000841C, D_0000845C, 0x188);
-    cacheAssert(id != NULL, D_0000841C, D_0000845C, 0x189);
+    cacheAssert(size != 0, STR_CACHE_C, STR_CACHE_DELETE, 0x188);
+    cacheAssert(id != NULL, STR_CACHE_C, STR_CACHE_DELETE, 0x189);
     if (id == NULL)
         return 0x80010016;
     for (i = 0; i <= 16; i++) {
@@ -520,10 +545,6 @@ s32 func_00000BAC(const char *id, u32 lbn, u32 size)
     }
     return 0x80010002;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/isofs", func_00000BAC);
 #endif
 
 #if FW_VERSION < 201
