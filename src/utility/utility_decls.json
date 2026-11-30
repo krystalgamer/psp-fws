@@ -134,7 +134,7 @@
   "sceUtilityGameSharingInitStart": "s32 sceUtilityGameSharingInitStart(void *param);",
   "sceUtilityGameSharingShutdownStart": "s32 sceUtilityGameSharingShutdownStart(void);",
   "sceUtilityGetNetParamLatestID": "void sceUtilityGetNetParamLatestID(s32 arg0);",
-  "sceUtilityGetSystemParamString": "s32 sceUtilityGetSystemParamString(s32 arg0, void *arg1, u32 arg2);",
+  "sceUtilityGetSystemParamString": "s32 sceUtilityGetSystemParamString(s32 id, void *str, u32 len);",
   "sceUtilityHtmlViewerGetStatus": "s32 sceUtilityHtmlViewerGetStatus(void);",
   "sceUtilityHtmlViewerInitStart": "s32 sceUtilityHtmlViewerInitStart(void *arg0);",
   "sceUtilityHtmlViewerShutdownStart": "s32 sceUtilityHtmlViewerShutdownStart(void);",

@@ -401,7 +401,27 @@ s32 func_00000988(s32 arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/utility", func_00000A78);
 
 INCLUDE_ASM("nonmatchings/utility", func_00000C08);
+#endif
 
+#if FW_VERSION == 100
+s32 func_00000D08(s32 mode)
+{
+    s32 ret;
+
+    sceKernelWaitSema(D_000050F0, 1, NULL);
+    if (D_00005100 != mode) {
+        sceKernelSignalSema(D_000050F0, 1);
+        ret = 0x80110000;
+        ret |= 5;
+    } else {
+        sceKernelSignalSema(D_000050F0, 1);
+        ret = D_00005104;
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/utility", func_00000D08);
 #endif
 
@@ -3328,7 +3348,22 @@ INCLUDE_ASM("nonmatchings/utility", func_00003A78);
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/utility", sceUtilityGetSystemParamString);
+s32 sceUtilityGetSystemParamString(s32 id, void *str, u32 len)
+{
+    s32 ret;
+    u32 k1;
+
+    k1 = func_00002468();
+    if (id != 1)
+        goto err;
+    ret = func_000020C0("/CONFIG/SYSTEM", "owner_name", str, len);
+    goto out;
+err:
+    ret = 0x80110103;
+out:
+    func_00002494(k1);
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/utility", func_00001EA4);
 #endif
@@ -3979,9 +4014,36 @@ s32 func_0000532C(void) {
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/utility", func_0000320C);
+s32 func_0000320C(s32 id, char *buf, u32 size)
+{
+    s32 ret;
 
-INCLUDE_ASM("nonmatchings/utility", func_00003288);
+    if (size < 0x2A) {
+        ret = 0x80110000;
+        ret |= 0x682;
+    } else {
+        sprintf(buf, "%s/%d", "/CONFIG/NETWORK/INFRASTRUCTURE", id);
+        ret = 0;
+    }
+    return ret;
+}
+
+s32 func_00003288(s32 id, s32 arg1, s32 arg2)
+{
+    s32 ret = 0;
+    char name[0x2A];
+
+    if (id < 0) {
+        ret = 0x80110602;
+    } else {
+        ret = func_0000320C(id, name, sizeof(name));
+        if (ret < 0)
+            goto out;
+        ret = func_00004034(name, arg2, arg1);
+    }
+out:
+    return ret;
+}
 
 s32 func_00003320(s32 hd)
 {

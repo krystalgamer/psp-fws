@@ -333,7 +333,7 @@ s32 sceUtilityGameSharingGetStatus(void);
 s32 sceUtilityGameSharingInitStart(void *param);
 s32 sceUtilityGameSharingShutdownStart(void);
 void sceUtilityGetNetParamLatestID(s32 arg0);
-s32 sceUtilityGetSystemParamString(s32 arg0, void *arg1, u32 arg2);
+s32 sceUtilityGetSystemParamString(s32 id, void *str, u32 len);
 s32 sceUtilityHtmlViewerGetStatus(void);
 s32 sceUtilityHtmlViewerInitStart(void *arg0);
 s32 sceUtilityHtmlViewerShutdownStart(void);
