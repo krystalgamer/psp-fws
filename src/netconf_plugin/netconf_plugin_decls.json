@@ -269,6 +269,7 @@
   "func_000060D4": "s32 func_000060D4(void);",
   "func_00006108": "void func_00006108(void);",
   "func_00006120": "void func_00006120(void);",
+  "func_00006318": "void func_00006318(void **arg0);",
   "func_00006434": "void func_00006434(s32 arg0, s32 arg1);",
   "func_00006458": "void func_00006458(void);",
   "func_00006478": "void func_00006478(void);",

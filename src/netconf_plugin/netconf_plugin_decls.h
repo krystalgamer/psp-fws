@@ -805,6 +805,7 @@ M2C_UNK func_0000608C(...);
 s32 func_000060D4(void);
 void func_00006108(void);
 void func_00006120(void);
+void func_00006318(void **arg0);
 void func_00006434(s32 arg0, s32 arg1);
 void func_00006458(void);
 void func_00006478(void);

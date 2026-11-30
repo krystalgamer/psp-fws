@@ -4633,7 +4633,15 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00003610);
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00006220);
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000629C);
+#endif
 
+#if FW_VERSION < 201
+void func_00006318(void **arg0) {
+    M2C_FIELD(*arg0, s32 (**)(void *, s32, s32), 0x6C)(arg0, 6, 9);
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00006318);
 #endif
 
