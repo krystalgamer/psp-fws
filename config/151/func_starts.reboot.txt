@@ -385,3 +385,4 @@ func_0000DA8C = 0x0000DB50; // type:func
 func_00011924 = 0x000119E8; // type:func
 func_000128D4 = 0x00012998; // type:func
 func_000130A8 = 0x0001316C; // type:func
+func_0000015C = 0x0000015C; // type:func
