@@ -1,5 +1,6 @@
 /* lang: c++ */
-/* cflags: -Os */
+/* cflags: -Os -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "msvideo_main_plugin_decls.h"
 
@@ -19,22 +20,10 @@ void func_00027668(void) {
     func_00027500(0, 0xFFFF);
 }
 
-void func_00027688(M2C_UNK **arg0) {
-    *arg0 = &D_000B0F78;
+Class_000B0F78::~Class_000B0F78() {
 }
 
-void func_00027698(s32 **arg0) {
-    *arg0 = &D_000B0F78;
-    operator delete((void *) ((s32) arg0));
-}
-
-void func_000276C0(M2C_UNK **arg0) {
-    *arg0 = &D_000B0F88;
-}
-
-void func_000276D0(s32 **arg0) {
-    *arg0 = &D_000B0F88;
-    operator delete((void *) ((s32) arg0));
+Class_000B0F88::~Class_000B0F88() {
 }
 
 #if FW_VERSION >= 350
@@ -49,7 +38,11 @@ INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_0274D4", D_000B0F38);
 
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_0274D4", D_000B0F78);
 
+__asm__(".globl _ZTV14Class_000B0F78\n_ZTV14Class_000B0F78 = D_000B0F78 - 8\n");
+
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_0274D4", D_000B0F88);
+
+__asm__(".globl _ZTV14Class_000B0F88\n_ZTV14Class_000B0F88 = D_000B0F88 - 8\n");
 
 #if FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_0274D4", func_00028EB8);

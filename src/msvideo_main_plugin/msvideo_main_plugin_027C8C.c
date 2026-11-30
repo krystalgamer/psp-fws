@@ -545,15 +545,8 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_0002AADC);
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_0002AB48);
 
-void func_0002ABCC(M2C_UNK **arg0) {
-    *arg0 = &D_000B1600;
+Class_000B1600::~Class_000B1600() {
     D_000B6208 = 0;
-}
-
-void func_0002ABE4(s32 **arg0) {
-    *arg0 = &D_000B1600;
-    D_000B6208 = 0;
-    operator delete((void *) ((s32) arg0));
 }
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_0002AC10);
@@ -652,6 +645,8 @@ void func_0002B3E4(struct Unk_func_0002B3E4_0 *arg0, M2C_UNK arg1) {
 #endif
 
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_027C8C", D_000B1600);
+
+__asm__(".globl _ZTV14Class_000B1600\n_ZTV14Class_000B1600 = D_000B1600 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_027C8C", D_000B1608);
 
