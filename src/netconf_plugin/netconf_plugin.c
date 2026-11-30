@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* cflags[100,102,103,150,151,152]: -O2 -fno-merge-constants */
 #include "common.h"
 #include "netconf_plugin_decls.h"
 
@@ -5360,7 +5361,15 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_000075F4);
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000076BC);
 #endif
 
+#if FW_VERSION == 100
+void func_0000777C(void) {
+    func_00005BBC();
+    func_00001C4C(0);
+    func_0000D92C(200.0f);
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000777C);
+#endif
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00004DD8);
@@ -5414,7 +5423,15 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00007BE0);
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00007CC4);
 #endif
 
-#if FW_VERSION < 250 || FW_VERSION >= 282
+#if FW_VERSION == 100
+void func_00007D58(void) {
+    func_00005BBC();
+    func_00001C4C(1);
+    func_0000D92C(200.0f);
+}
+#endif
+
+#if (FW_VERSION >= 102 && FW_VERSION < 250) || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00007D58);
 #endif
 
@@ -5662,9 +5679,19 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00007970);
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00007A24);
 #endif
 
-#if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_000053E4);
+#if FW_VERSION == 100
+void func_000053E4(void) {
+    func_00005BBC();
+    func_00001C4C(0);
+    func_0000D92C(200.0f);
+}
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/netconf_plugin", func_000053E4);
+#endif
+
+#if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00005414);
 #endif
 
@@ -5730,9 +5757,25 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00008FA8);
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00009038);
 
+#if FW_VERSION == 100
+void func_000090D8(void) {
+    func_000060D4();
+    func_00001C4C(0);
+    func_0000D92C(200.0f);
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000090D8);
+#endif
 
+#if FW_VERSION == 100
+void func_00009110(void) {
+    func_000060D4();
+    func_00001C4C(0x80110483);
+    func_0000D92C(200.0f);
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00009110);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00005E30);
