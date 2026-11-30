@@ -3394,7 +3394,22 @@ INCLUDE_ASM("nonmatchings/mscm", func_00005EE4);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/mscm", func_00005A44_v100);
+s32 func_00005A44_v100(s32 n) {
+    s32 ret = 0x80220081;
+
+    if (n < 2) {
+        if (n == 1) {
+            ret = sceIoDelDrv(*(const char **)D_00006B24);
+        } else {
+            ret = 0;
+            if (D_00007218 != 0) {
+                D_00007218 = 0;
+                ret = sceIoDelDrv(*(const char **)D_00006B10);
+            }
+        }
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 250
