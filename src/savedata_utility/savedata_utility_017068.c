@@ -840,13 +840,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00012950);
 
 #if FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00012C64);
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00012C98);
-#endif
-
-#if FW_VERSION == 100
 s32 func_00012C98(void *arg0, s32 *arg1, s32 *arg2) {
     s32 var_v0;
 
@@ -862,9 +856,7 @@ s32 func_00012C98(void *arg0, s32 *arg1, s32 *arg2) {
     }
     return var_v0;
 }
-#endif
 
-#if FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00012CD0);
 #endif
 

@@ -2421,7 +2421,11 @@ void func_00004220(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_utility", func_00004A10);
+void func_00004A10(s32 arg0, s32 arg1) {
+    _ZN14Class_00025288C2Ei(arg0, arg1);
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0001F6D0;
+    M2C_FIELD(arg0, s8 *, 0x10) = 1;
+}
 #endif
 
 #if FW_VERSION == 103
