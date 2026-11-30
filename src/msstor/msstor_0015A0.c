@@ -445,7 +445,29 @@ void func_00003EA8(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00003EC8);
 
-INCLUDE_ASM("nonmatchings/msstor_0015A0", func_0000413C);
+s32 func_0000413C(SceMSstorDev *dev, s32 block, s32 page, u8 *extra) {
+    s32 ret;
+
+    if (page < 0)
+        return -1;
+    if (dev->writable == 0)
+        return -13;
+    if (dev->wpSwitch != 0)
+        return -12;
+    ret = func_000008F0(dev, block, page, 0x40, extra, 1);
+    if (ret != 0)
+        return ret;
+    ret = func_000008B8(dev, 0x55, 10);
+    if (ret == 0)
+        return 0;
+    if (ret != -6)
+        return ret;
+    *extra = 0x7F;
+    ret = func_0000366C(dev, block, 0, extra);
+    if (ret != 0)
+        return ret;
+    return -10;
+}
 
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00004204);
 

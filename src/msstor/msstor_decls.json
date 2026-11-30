@@ -70,7 +70,7 @@
   "func_00003E20": "s32 func_00003E20(SceMSstorDev *dev);",
   "func_00003E88": "void func_00003E88(s32 arg0);",
   "func_00003EA8": "void func_00003EA8(s32 arg0);",
-  "func_0000413C": "s32 func_0000413C(SceMSstorDev *dev, s32 a1, s32 a2, s32 a3);",
+  "func_0000413C": "s32 func_0000413C(SceMSstorDev *dev, s32 block, s32 page, u8 *extra);",
   "func_00004300": "void func_00004300(u8 *p, u8 c, s32 n);",
   "func_0000432C": "void func_0000432C(u8 *dst, const u8 *src, s32 n);",
   "func_00004514": "s32 func_00004514(void);",
