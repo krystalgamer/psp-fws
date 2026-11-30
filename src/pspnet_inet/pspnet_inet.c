@@ -334,7 +334,40 @@ void func_00001C28(struct socket *so) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/pspnet_inet", func_00001C80);
+s32 func_00001C80(void) {
+    struct domain *dp;
+    struct protosw *pr;
+    s32 max_linkhdr, max_protohdr, max_hdr, max_datalen;
+
+    pfslowtimo_now = 0;
+    pffasttimo_now = 0;
+    domains = NULL;
+#define ADDDOMAIN(x) { (x).dom_next = domains; domains = &(x); }
+    ADDDOMAIN(D_0002C1A8);
+    ADDDOMAIN(D_0002BFDC);
+    ADDDOMAIN(D_0002BF4C);
+#undef ADDDOMAIN
+
+    for (dp = domains; dp; dp = dp->dom_next) {
+        if (dp->dom_init)
+            (*dp->dom_init)();
+        for (pr = dp->dom_protosw; pr < dp->dom_protoswNPROTOSW; pr++)
+            if (pr->pr_init)
+                (*pr->pr_init)();
+    }
+
+    sceNetIfhandle_lib_5FB31C72(&max_linkhdr, &max_protohdr, &max_hdr, &max_datalen);
+    if (max_linkhdr < 16)
+        max_linkhdr = 16;
+    max_hdr = max_linkhdr + max_protohdr;
+    max_datalen = 0xD0 - max_hdr;
+    sceNetIfhandle_lib_62B20015(max_linkhdr, max_protohdr, max_hdr, max_datalen);
+    _sce_pspnet_callout_init(D_0002CC50);
+    _sce_pspnet_callout_init(D_0002CC74);
+    _sce_pspnet_callout_reset(D_0002CC50, 1, pffasttimo, NULL);
+    _sce_pspnet_callout_reset(D_0002CC74, 1, pfslowtimo, NULL);
+    return 0;
+}
 
 #if FW_VERSION < 282
 void func_00001FA4(void) {

@@ -2166,13 +2166,16 @@ struct mbuf *func_00022714(struct tcpcb *tp);
 extern void (*const D_0002BB24)(struct sppp *sp); /* lcp.Close (split rodata label) */
 extern void (*const D_0002BBCC)(struct sppp *sp); /* pap.scr (split rodata label) */
 extern s32 D_0002BEC0;
+extern struct domain D_0002BF4C;
 extern struct ifqueue D_0002BF8C;
+extern struct domain D_0002BFDC;
 extern s32 D_0002C01C;
 extern s32 D_0002C020;
 extern s32 D_0002C02C;
 extern s32 D_0002C030;
 extern s32 D_0002C034;
 extern s32 D_0002C038;
+extern struct domain D_0002C1A8;
 extern s32 D_0002C1D8;
 extern s32 D_0002C1DC;
 extern s32 D_0002C1E4;
