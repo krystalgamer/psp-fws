@@ -2085,7 +2085,9 @@ s32 regSeekFile(s32 fd, s32 offset, s32 whence) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/registry", regSeekFile);
+s32 regSeekFile(s32 fd, s32 offset, s32 whence) {
+    return ((s32)func_000064C0(fd, offset, func_00006350(whence)) < 0) ? -9 : 0;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -2096,9 +2098,7 @@ INCLUDE_ASM("nonmatchings/registry", func_00006350);
 INCLUDE_RODATA("nonmatchings/registry", D_00006888);
 
 INCLUDE_RODATA("nonmatchings/registry", D_00006890);
-#endif
 
-#if FW_VERSION == 102
 s32 func_00006358(s32 arg0, s32 size) {
     s32 ret;
 
@@ -2114,10 +2114,6 @@ s32 func_00006358(s32 arg0, s32 size) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/registry", func_00006358);
-#endif
-
 #if FW_VERSION == 102
 void func_000063C4(void) {
     if (g_vplId >= 0) {
@@ -2128,7 +2124,12 @@ void func_000063C4(void) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/registry", func_000063C4);
+void func_000063C4(void) {
+    if (g_vplId >= 0) {
+        func_00006530(g_vplId);
+        g_vplId = -1;
+    }
+}
 #endif
 
 #if FW_VERSION == 102
@@ -2150,7 +2151,21 @@ void *regAlloc(s32 size) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/registry", regAlloc);
+void *regAlloc(s32 size) {
+    void *ptr = NULL;
+    SceRegVplInfo info;
+    s32 used;
+
+    if (func_00006538(g_vplId, size, &ptr) < 0)
+        return NULL;
+    info.size = sizeof(info);
+    if (func_00006548(g_vplId, &info) == 0) {
+        used = info.poolSize - info.freeSize;
+        if (g_vplMaxUsed < used)
+            g_vplMaxUsed = used;
+    }
+    return ptr;
+}
 #endif
 
 #if FW_VERSION == 102
@@ -2160,7 +2175,9 @@ void regFree(void *ptr) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/registry", regFree);
+void regFree(void *ptr) {
+    func_00006540(g_vplId, ptr);
+}
 #endif
 
 #if FW_VERSION >= 282
