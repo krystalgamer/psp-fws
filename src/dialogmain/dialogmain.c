@@ -7,7 +7,7 @@
 INCLUDE_ASM("nonmatchings/dialogmain", func_00000000);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 extern "C" {
 typedef void (*crt_func_t)(void);
 extern unsigned char D_000099C0;
@@ -21,6 +21,7 @@ extern void _Jv_RegisterClasses(void *) __attribute__((weak));
 void func_00000024(void);
 void func_000000AC(void);
 }
+
 void func_00000024(void)
 {
     crt_func_t f;
@@ -39,7 +40,7 @@ void func_00000024(void)
 INCLUDE_ASM("nonmatchings/dialogmain", func_00000024);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 void func_000000AC(void)
 {
     if (__register_frame_info)
@@ -440,6 +441,14 @@ INCLUDE_ASM("nonmatchings/dialogmain", func_00000E98);
 #endif
 
 INCLUDE_ASM("nonmatchings/dialogmain", func_00001024);
+
+#if FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/dialogmain", func_0000113C);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/dialogmain", func_00001314);
+#endif
 
 #if FW_VERSION < 201
 void func_00001158(void) {
@@ -1703,6 +1712,24 @@ INCLUDE_ASM("nonmatchings/dialogmain", func_0000498C);
 INCLUDE_ASM("nonmatchings/dialogmain", func_00004B98);
 #endif
 
+#if FW_VERSION >= 201 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/dialogmain", func_00004A48);
+
+INCLUDE_ASM("nonmatchings/dialogmain", func_00004A58);
+
+INCLUDE_ASM("nonmatchings/dialogmain", func_00004A68);
+
+INCLUDE_ASM("nonmatchings/dialogmain", func_00004A78);
+
+INCLUDE_ASM("nonmatchings/dialogmain", func_00004A88);
+
+INCLUDE_ASM("nonmatchings/dialogmain", func_00004A98);
+
+INCLUDE_ASM("nonmatchings/dialogmain", func_00004AA8);
+
+INCLUDE_ASM("nonmatchings/dialogmain", func_00004AB8);
+#endif
+
 #if FW_VERSION >= 282 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/dialogmain", func_00004ACC);
 #endif
@@ -2375,7 +2402,13 @@ void func_00006E24(s32 arg0) {
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00008F28);
 
 INCLUDE_ASM("nonmatchings/dialogmain", func_00006E40);
+#endif
 
+#if FW_VERSION >= 201 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/dialogmain", func_00007044);
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 void func_000062E4(void) {
     sceSystemFileFree();
 }

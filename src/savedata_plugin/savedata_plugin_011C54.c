@@ -191,6 +191,8 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00012C54_v260);
 
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_0000FDE4);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_0000FED4);
 #endif
 
 #if FW_VERSION >= 282
@@ -260,6 +262,10 @@ s32 func_00012860(void) {
 #endif
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00012868);
+
+#if FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_0001060C);
+#endif
 
 #if FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/savedata_plugin_011C54", D_00021238);

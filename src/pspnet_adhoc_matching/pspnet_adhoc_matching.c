@@ -7,7 +7,7 @@
 #include "pspnet_adhoc_matching_decls.h"
 #include "pspnet_adhoc_matching_hand.h"
 
-#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103
+#if FW_VERSION < 150
 int sceNetAdhocMatchingInit(u32 poolsize)
 {
     s32 ret;
@@ -91,7 +91,7 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", sceNetAdhocMatchingSelectTarge
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", sceNetAdhocMatchingCancelTarget);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103
+#if FW_VERSION < 150
 int sceNetAdhocMatchingSetHelloOpt(int id, int optlen, void *opt)
 {
     s32 err, s;
@@ -135,8 +135,7 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", sceNetAdhocMatchingCancelTarge
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", sceNetAdhocMatchingCancelTargetWithOpt);
 #endif
 
-#if FW_VERSION < 201
-#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103
+#if FW_VERSION < 150
 int sceNetAdhocMatchingDelete(int id)
 {
     s32 err = 0;
@@ -159,10 +158,13 @@ int sceNetAdhocMatchingDelete(int id)
     _sce_pspnet_pmp_unlock(s);
     return err;
 }
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", sceNetAdhocMatchingDelete);
 #endif
-#else
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", sceNetAdhocMatchingGetPoolMaxAlloc);
 #endif
 
@@ -340,7 +342,6 @@ void func_00001A74(void *arg0) {
     }
 }
 
-#if FW_VERSION <= 152
 s32 func_00001AAC(void *arg0)
 {
     char *c = arg0;
@@ -353,9 +354,6 @@ s32 func_00001AAC(void *arg0)
         ret = 0;
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00001AAC);
-#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -458,10 +456,7 @@ void func_00001D08(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x64) = 0;
     }
 }
-#endif
 
-#if FW_VERSION < 282
-#if FW_VERSION <= 152
 s32 func_00001D40(void *arg0)
 {
     char *c = arg0;
@@ -478,10 +473,13 @@ s32 func_00001D40(void *arg0)
         ret = 0;
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00001D40);
 #endif
-#else
+
+#if FW_VERSION >= 282
 void func_00002648(struct Unk_func_00002648_0 *arg0) {
     if (arg0->unk64 > 0) {
         func_00003178(arg0->unk68);
@@ -646,7 +644,7 @@ void func_00003308(void *arg0, void *arg1) {
 }
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103
+#if FW_VERSION < 150
 void func_00002A6C(void *ctx, void *peer)
 {
     char *c = ctx, *p = peer;
@@ -823,7 +821,6 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_000029A4);
 #endif
 
 #if FW_VERSION < 150
-#if FW_VERSION <= 152
 s32 pmp_rexmt_handler(void *arg0)
 {
     char *c = arg0;
@@ -838,9 +835,6 @@ s32 pmp_rexmt_handler(void *arg0)
     *(s32 *)(c + 0x50) = 0;
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", pmp_rexmt_handler);
-#endif
 
 s32 pmp_keepalive_handler(void *arg0) {
     s32 temp_a2;
@@ -859,8 +853,7 @@ s32 pmp_keepalive_handler(void *arg0) {
 }
 #endif
 
-#if FW_VERSION < 201
-#if FW_VERSION == 100 || FW_VERSION == 102
+#if FW_VERSION < 103
 s32 func_00002374(void *arg0)
 {
     char *c = arg0;
@@ -873,9 +866,12 @@ s32 func_00002374(void *arg0)
     *(s32 *)(c + 0x68) = 0;
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002374);
 #endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002374);
+
+INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_000023A8);
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 282
@@ -1147,8 +1143,7 @@ s32 func_00002CC0(struct Unk_func_00002CC0_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION < 103 || FW_VERSION >= 282
-#if FW_VERSION <= 152
+#if FW_VERSION < 103
 void func_00002D1C(void *ctx, void *e)
 {
     void **p, **prev = NULL;
@@ -1168,9 +1163,10 @@ void func_00002D1C(void *ctx, void *e)
         }
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002D1C);
 #endif
+
+#if FW_VERSION >= 282
+INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002D1C);
 #endif
 
 #if FW_VERSION >= 300
@@ -1237,8 +1233,7 @@ void func_000026A4(s32 arg0) {
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002DC8);
 #endif
 
-#if FW_VERSION < 150 || FW_VERSION == 282
-#if FW_VERSION <= 152
+#if FW_VERSION < 150
 s32 _sce_pspnet_pmp_lockinit(void)
 {
     s32 ret;
@@ -1249,9 +1244,10 @@ s32 _sce_pspnet_pmp_lockinit(void)
     D_000033F8 = -1;
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", _sce_pspnet_pmp_lockinit);
 #endif
+
+#if FW_VERSION == 282
+INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", _sce_pspnet_pmp_lockinit);
 #endif
 
 #if FW_VERSION < 150
@@ -1455,7 +1451,7 @@ void func_000030C8(void) {
 }
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 s32 func_00003104(u32 size)
 {
     s32 info[13];
@@ -1514,8 +1510,9 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_000031AC);
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00003210);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 typedef struct PmpLink { struct PmpLink *next; } PmpLink;
+
 void func_00003388(PmpLink *e)
 {
     PmpLink *p = (PmpLink *)D_00003DC8, *prev = NULL, *head;
@@ -1550,9 +1547,9 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00003EB0);
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002AAC);
 #endif
 
-#if FW_VERSION < 150 || FW_VERSION == 282
-#if FW_VERSION <= 152
+#if FW_VERSION < 150
 typedef struct PmpCtxLink { struct PmpCtxLink *next; s32 id; } PmpCtxLink;
+
 void *_sce_pspnet_pmp_get_ctx(s32 id)
 {
     PmpCtxLink *c;
@@ -1563,9 +1560,10 @@ void *_sce_pspnet_pmp_get_ctx(s32 id)
     }
     return c;
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", _sce_pspnet_pmp_get_ctx);
 #endif
+
+#if FW_VERSION == 282
+INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", _sce_pspnet_pmp_get_ctx);
 #endif
 
 #if FW_VERSION < 282
@@ -1576,7 +1574,7 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002A74);
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00003424);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 void *func_00003560(void *ctx, const void *mac)
 {
     void **p;
@@ -1737,6 +1735,8 @@ void *func_00002F0C(void *s, int c, int n) {
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002F00);
+
+INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002F48);
 #endif
 
 #if FW_VERSION < 151

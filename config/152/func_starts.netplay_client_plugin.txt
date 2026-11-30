@@ -30,3 +30,4 @@ func_0000232C = 0x0000232C; // type:func
 func_000026C4 = 0x000026C4; // type:func
 func_00003E44 = 0x00003E44; // type:func
 func_00003E58 = 0x00003E58; // type:func
+func_00003798 = 0x00003A64; // type:func

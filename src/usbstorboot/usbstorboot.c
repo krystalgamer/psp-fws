@@ -131,6 +131,14 @@ INCLUDE_ASM("nonmatchings/usbstorboot", sceUsbstorBootRegisterNotify);
 
 INCLUDE_ASM("nonmatchings/usbstorboot", sceUsbstorBootUnregisterNotify);
 
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/usbstorboot", func_00000BD8);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/usbstorboot", func_00000C00);
+#endif
+
 #if FW_VERSION == 352
 INCLUDE_ASM("nonmatchings/usbstorboot", module_start);
 

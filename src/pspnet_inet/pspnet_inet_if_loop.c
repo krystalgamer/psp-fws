@@ -963,6 +963,8 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", in_purgeif);
 
 #if FW_VERSION >= 151 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_00012730);
+
+INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_000127F4);
 #endif
 
 #if FW_VERSION < 151
@@ -991,4 +993,6 @@ s32 in_broadcast(struct in_addr in, struct ifnet *ifp) {
 
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_00012B9C);
+
+INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_00012C60);
 #endif

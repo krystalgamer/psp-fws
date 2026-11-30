@@ -3,3 +3,4 @@ func_00000E50 = 0x00000E50; // type:func
 func_00001154 = 0x00001154; // type:func
 func_000014B4 = 0x000014B4; // type:func
 func_00004730 = 0x00004730; // type:func
+func_00004B9C = 0x00005034; // type:func

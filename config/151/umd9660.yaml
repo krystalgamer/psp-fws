@@ -15,6 +15,7 @@ options:
   cache_path: tmp/build/151/.splat_cache.umd9660
   symbol_addrs_path:
     - config/151/symbol_addrs.umd9660.txt
+    - config/151/func_starts.umd9660.txt
     - tmp/build/151/prx_syms.umd9660.txt
   reloc_addrs_path: [tmp/build/151/reloc_addrs.umd9660.txt]
   asset_path: tmp/assets/151/umd9660

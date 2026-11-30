@@ -1,0 +1,4 @@
+// hidden functions split out of their predecessors (tools/split_func.py)
+func_00008C58 = 0x00008C58; // type:func
+func_00008A48 = 0x00008A48; // type:func
+func_00000DE8 = 0x00000DE8; // type:func

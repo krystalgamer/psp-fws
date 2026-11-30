@@ -53,6 +53,14 @@ INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_00009E94);
 INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_00009FDC);
 #endif
 
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_0000A1B8);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_0000A1D0);
+#endif
+
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_00008BB0);
 #endif
@@ -63,6 +71,8 @@ INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_00008D30);
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_000093D0);
+
+INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_000095C4);
 #endif
 
 #if FW_VERSION == 100

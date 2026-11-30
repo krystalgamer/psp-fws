@@ -1666,6 +1666,8 @@ void *func_00007504(void *dst, s32 c, s32 n) {
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00007184);
+
+INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_000071CC);
 #endif
 
 #if FW_VERSION < 151

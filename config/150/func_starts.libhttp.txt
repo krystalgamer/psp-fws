@@ -99,3 +99,6 @@ func_0000CE0C = 0x0000CE0C; // type:func
 func_0000CE28 = 0x0000CE28; // type:func
 func_0000CE44 = 0x0000CE44; // type:func
 func_0000CE60 = 0x0000CE60; // type:func
+func_0000BDC0 = 0x0000D1A4; // type:func
+func_00006524 = 0x00006524; // type:func
+func_0000BF18 = 0x0000BF18; // type:func

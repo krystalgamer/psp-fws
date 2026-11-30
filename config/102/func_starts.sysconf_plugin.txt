@@ -15,3 +15,4 @@ func_00000C48 = 0x00000C48; // type:func
 func_00001774 = 0x00001774; // type:func
 func_00007B80 = 0x00007B80; // type:func
 func_0000D530 = 0x0000D530; // type:func
+func_0000A840 = 0x0000A840; // type:func

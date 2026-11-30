@@ -1,6 +1,7 @@
 // function starts pinned by tools/split_tu.py
 rn_search = 0x0000B528; // type:func
 rtable_init = 0x0000CFD0; // type:func
+func_00012C60 = 0x00012C4C; // type:func
 ifa_ifwithaf = 0x000094D0; // type:func
 sysctl_quad = 0x00008A88; // type:func
 sysctl_rdquad = 0x00008B44; // type:func

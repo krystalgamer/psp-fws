@@ -2,6 +2,8 @@
 sbappendrecord = 0x00005B34; // type:func
 rn_search = 0x0000B218; // type:func
 rtable_init = 0x0000CCFC; // type:func
+func_000127F4 = 0x0001291C; // type:func
+func_000195E0 = 0x00019708; // type:func
 ifa_ifwithaf = 0x000091BC; // type:func
 sysctl_quad = 0x00008774; // type:func
 sysctl_rdquad = 0x00008830; // type:func

@@ -20,3 +20,4 @@ func_0000ED90 = 0x0000ED90; // type:func
 func_0001C924 = 0x0001C924; // type:func
 func_000213A4 = 0x000213A4; // type:func
 func_000214B0 = 0x000214B0; // type:func
+func_000176C0 = 0x0002C4C4; // type:func

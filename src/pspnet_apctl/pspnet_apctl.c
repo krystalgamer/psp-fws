@@ -65,7 +65,6 @@ void func_000000D8(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 201
 #if FW_VERSION >= 282
 s32 func_00001A3C(void);
 
@@ -84,8 +83,9 @@ s32 sceNetApctlTerm(void) {
     }
     return ret;
 }
+#endif
 
-#else
+#if FW_VERSION >= 201 && FW_VERSION < 282
 s32 func_00001914(void);
 
 s32 sceNetApctlTerm(void) {
@@ -103,7 +103,6 @@ s32 sceNetApctlTerm(void) {
     }
     return ret;
 }
-
 #endif
 
 #if FW_VERSION >= 282
@@ -122,8 +121,9 @@ s32 sceNetApctlAddHandler(void *handler, void *arg) {
     ret = func_00001B04(handler, arg, &id, 0);
     return (ret < 0) ? ret : id;
 }
+#endif
 
-#else
+#if FW_VERSION >= 201 && FW_VERSION < 282
 s32 func_000019DC(void *handler, void *arg, s32 *id, s32 type);
 
 s32 sceNetApctlAddHandler(void *handler, void *arg) {
@@ -139,8 +139,6 @@ s32 sceNetApctlAddHandler(void *handler, void *arg) {
     ret = func_000019DC(handler, arg, &id, 0);
     return (ret < 0) ? ret : id;
 }
-
-#endif
 #endif
 
 #if FW_VERSION == 150
@@ -179,7 +177,6 @@ s32 sceNetApctlAddHandler(void *arg0, void *arg1) {
 }
 #endif
 
-#if FW_VERSION >= 201
 #if FW_VERSION >= 282
 s32 func_00001C6C(s32 id, s32 type);
 
@@ -192,8 +189,9 @@ s32 sceNetApctlDelHandler(s32 id) {
     }
     return func_00001C6C(id, 0);
 }
+#endif
 
-#else
+#if FW_VERSION >= 201 && FW_VERSION < 282
 s32 func_00001B44(s32 id, s32 type);
 
 s32 sceNetApctlDelHandler(s32 id) {
@@ -205,8 +203,6 @@ s32 sceNetApctlDelHandler(s32 id) {
     }
     return func_00001B44(id, 0);
 }
-
-#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -215,7 +211,6 @@ s32 sceNetApctlDelHandler(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 201
 #if FW_VERSION >= 282
 s32 func_00002204(s32 connIndex);
 
@@ -228,8 +223,9 @@ s32 sceNetApctlConnect(s32 connIndex) {
     }
     return func_00002204(connIndex);
 }
+#endif
 
-#else
+#if FW_VERSION >= 201 && FW_VERSION < 282
 s32 func_00002024(s32 connIndex);
 
 s32 sceNetApctlConnect(s32 connIndex) {
@@ -241,7 +237,6 @@ s32 sceNetApctlConnect(s32 connIndex) {
     }
     return func_00002024(connIndex);
 }
-
 #endif
 
 #if FW_VERSION >= 282
@@ -256,8 +251,9 @@ s32 sceNetApctlDisconnect(void) {
     }
     return func_0000228C();
 }
+#endif
 
-#else
+#if FW_VERSION >= 201 && FW_VERSION < 282
 s32 func_00000FD0(void);
 
 s32 sceNetApctlDisconnect(void) {
@@ -269,8 +265,6 @@ s32 sceNetApctlDisconnect(void) {
     }
     return func_00000FD0();
 }
-
-#endif
 #endif
 
 #if FW_VERSION < 150
@@ -329,9 +323,9 @@ s32 sceNetApctlScan(void) {
 s32 sceNetApctlScan(void) {
     return func_00000FF8();
 }
-#else
-#if FW_VERSION >= 282
+#endif
 
+#if FW_VERSION >= 282
 s32 sceNetApctlScanSSID(const char *ssid) {
     s32 len;
 
@@ -347,9 +341,9 @@ s32 sceNetApctlScanSSID(const char *ssid) {
     }
     return func_000022B4((s32)ssid, len);
 }
+#endif
 
-#else
-
+#if FW_VERSION >= 201 && FW_VERSION < 282
 s32 sceNetApctlScanSSID(const char *ssid) {
     s32 len;
 
@@ -365,8 +359,6 @@ s32 sceNetApctlScanSSID(const char *ssid) {
     }
     return func_000020D8((s32)ssid, len);
 }
-
-#endif
 #endif
 
 #if FW_VERSION == 201 || FW_VERSION >= 282
@@ -497,13 +489,15 @@ s32 sceNetApctlGetBSSDescEntry(s32 index, s32 code, void *info) {
 INCLUDE_ASM("nonmatchings/pspnet_apctl", func_000004E4);
 #endif
 
-#if FW_VERSION >= 201
 #if FW_VERSION >= 282
 s32 func_0000201C(s32 code, void *info);
-#else
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 s32 func_000021E0(s32 code, void *info);
 #endif
 
+#if FW_VERSION >= 201
 s32 sceNetApctlGetInfo(s32 code, void *info) {
     if (sceKernelCheckThreadStack() < 0x13F0) {
         return 0x80410005;
@@ -615,7 +609,6 @@ s32 sceNetApctlGetState(s32 *state) {
 }
 #endif
 
-#if FW_VERSION >= 201
 #if FW_VERSION >= 282
 s32 func_00001B04(void *handler, void *arg, s32 *id, s32 type);
 
@@ -632,8 +625,9 @@ s32 sceNetApctlAddInternalHandler(void *handler, void *arg) {
     ret = func_00001B04(handler, arg, &id, 1);
     return (ret < 0) ? ret : id;
 }
+#endif
 
-#else
+#if FW_VERSION >= 201 && FW_VERSION < 282
 s32 func_000019DC(void *handler, void *arg, s32 *id, s32 type);
 
 s32 sceNetApctlAddInternalHandler(void *handler, void *arg) {
@@ -649,8 +643,6 @@ s32 sceNetApctlAddInternalHandler(void *handler, void *arg) {
     ret = func_000019DC(handler, arg, &id, 1);
     return (ret < 0) ? ret : id;
 }
-
-#endif
 #endif
 
 #if FW_VERSION == 150
@@ -676,7 +668,6 @@ s32 sceNetApctlAddInternalHandler(void *arg0, void *arg1) {
 }
 #endif
 
-#if FW_VERSION >= 201
 #if FW_VERSION >= 282
 s32 func_00001C6C(s32 id, s32 type);
 
@@ -689,8 +680,9 @@ s32 sceNetApctlDelInternalHandler(s32 id) {
     }
     return func_00001C6C(id, 1);
 }
+#endif
 
-#else
+#if FW_VERSION >= 201 && FW_VERSION < 282
 s32 func_00001B44(s32 id, s32 type);
 
 s32 sceNetApctlDelInternalHandler(s32 id) {
@@ -702,8 +694,6 @@ s32 sceNetApctlDelInternalHandler(s32 id) {
     }
     return func_00001B44(id, 1);
 }
-
-#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -842,7 +832,6 @@ s32 sceNetApctlGetBSSDescEntryUser(s32 index, s32 code, void *info) {
 }
 #endif
 
-#if FW_VERSION >= 201
 #if FW_VERSION >= 282
 s32 func_00001B04(void *handler, void *arg, s32 *id, s32 type);
 
@@ -859,8 +848,9 @@ s32 sceNetApctlAddInternal03Handler(void *handler, void *arg) {
     ret = func_00001B04(handler, arg, &id, 2);
     return (ret < 0) ? ret : id;
 }
+#endif
 
-#else
+#if FW_VERSION >= 201 && FW_VERSION < 282
 s32 func_000019DC(void *handler, void *arg, s32 *id, s32 type);
 
 s32 sceNetApctlAddInternal03Handler(void *handler, void *arg) {
@@ -876,7 +866,6 @@ s32 sceNetApctlAddInternal03Handler(void *handler, void *arg) {
     ret = func_000019DC(handler, arg, &id, 2);
     return (ret < 0) ? ret : id;
 }
-
 #endif
 
 #if FW_VERSION >= 282
@@ -891,8 +880,9 @@ s32 sceNetApctlDelInternal03Handler(s32 id) {
     }
     return func_00001C6C(id, 2);
 }
+#endif
 
-#else
+#if FW_VERSION >= 201 && FW_VERSION < 282
 s32 func_00001B44(s32 id, s32 type);
 
 s32 sceNetApctlDelInternal03Handler(s32 id) {
@@ -904,8 +894,6 @@ s32 sceNetApctlDelInternal03Handler(s32 id) {
     }
     return func_00001B44(id, 2);
 }
-
-#endif
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
@@ -1402,6 +1390,8 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl", func_00000F00);
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl", func_00000EC8);
 
+INCLUDE_ASM("nonmatchings/pspnet_apctl", func_00001098_h);
+
 s32 func_00000E28(s32 connIndex) {
     SceNetApctlCtx *ctx = &D_00011DD4;
     s32 ret;
@@ -1467,6 +1457,8 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl", func_00001098);
 INCLUDE_ASM("nonmatchings/pspnet_apctl", func_00000F18);
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl", func_00000FE8);
+
+INCLUDE_ASM("nonmatchings/pspnet_apctl", func_000010B0);
 #endif
 
 #if FW_VERSION == 100

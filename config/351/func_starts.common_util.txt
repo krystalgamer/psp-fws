@@ -2,3 +2,5 @@
 func_00000000 = 0x00000000; // type:func
 func_00000024 = 0x00000024; // type:func
 func_000000AC = 0x000000AC; // type:func
+func_000009A8 = 0x000009A8; // type:func
+func_000007A4 = 0x000007A4; // type:func

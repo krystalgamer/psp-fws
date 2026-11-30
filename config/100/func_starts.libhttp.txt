@@ -79,3 +79,4 @@ func_0000C0AC = 0x0000C0AC; // type:func
 func_0000C0DC = 0x0000C0DC; // type:func
 func_0000C114 = 0x0000C114; // type:func
 func_0000C2F0 = 0x0000C2F0; // type:func
+func_0000BDC0 = 0x0000BDC0; // type:func

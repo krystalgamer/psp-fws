@@ -91,6 +91,8 @@ INCLUDE_ASM("nonmatchings/rebooti", func_00000E6C);
 
 INCLUDE_ASM("nonmatchings/rebooti", func_000010E4);
 
+INCLUDE_ASM("nonmatchings/rebooti", func_00001290);
+
 void func_0000129C(s32 arg0) {
     D_00015264 = arg0;
 }
@@ -133,6 +135,8 @@ INCLUDE_RODATA("nonmatchings/rebooti", D_00012AF4);
 INCLUDE_RODATA("nonmatchings/rebooti", D_00012AFC);
 
 INCLUDE_ASM("nonmatchings/rebooti", Kprintf);
+
+INCLUDE_ASM("nonmatchings/rebooti", func_00001AE0);
 
 s32 func_00001B10(s32 arg0) {
     D_00015268 = arg0;

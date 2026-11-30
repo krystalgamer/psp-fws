@@ -1059,6 +1059,10 @@ s32 sysctl_struct(void *oldp, u32 *oldlenp, void *newp, u32 newlen, void *sp, u3
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sysctl_struct);
 #endif
 
+
+
+
+
 #if FW_VERSION < 201
 s32 sysctl_rdstruct(void *oldp, u32 *oldlenp, void *newp, const void *sp, u32 len) {
     if (newp != NULL) {
@@ -1277,6 +1281,7 @@ struct ifaddr *ifa_ifwithaf(s32 af) {
     }
     return NULL;
 }
+
 
 #if FW_VERSION < 282
 void func_000093F0(s32 arg0) {

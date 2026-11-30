@@ -39,6 +39,10 @@ INCLUDE_RODATA("nonmatchings/common_gui_0008C8", D_00003324);
 
 INCLUDE_ASM("nonmatchings/common_gui_0008C8", func_00000AC8);
 
+#if FW_VERSION < 260
+INCLUDE_ASM("nonmatchings/common_gui_0008C8", func_00003A50);
+#endif
+
 #if FW_VERSION >= 310
 INCLUDE_ASM("nonmatchings/common_gui_0008C8", func_00000CD4);
 #endif
@@ -96,6 +100,18 @@ INCLUDE_ASM("nonmatchings/common_gui_0008C8", sceVshCommonGui_4B8E817A);
 #endif
 
 INCLUDE_ASM("nonmatchings/common_gui_0008C8", func_00001100);
+
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/common_gui_0008C8", func_000041C4);
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/common_gui_0008C8", func_00005CA0);
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/common_gui_0008C8", func_00005CA4);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/common_gui_0008C8", func_00005DAC);

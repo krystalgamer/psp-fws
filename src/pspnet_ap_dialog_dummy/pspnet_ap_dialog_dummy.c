@@ -197,6 +197,8 @@ s32 func_00000570(const char *a, const char *b) {
 
 #if FW_VERSION == 151
 INCLUDE_ASM("nonmatchings/pspnet_ap_dialog_dummy", func_00000570);
+
+INCLUDE_ASM("nonmatchings/pspnet_ap_dialog_dummy", func_000005F0);
 #endif
 
 #if FW_VERSION < 151

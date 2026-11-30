@@ -22,3 +22,4 @@ func_000213A4 = 0x000213A4; // type:func
 func_000214A0 = 0x000214A0; // type:func
 func_0002A064 = 0x0002A064; // type:func
 func_0002A2B0 = 0x0002A2B0; // type:func
+func_000176C0 = 0x0002C4A8; // type:func

@@ -15,6 +15,7 @@ options:
   cache_path: tmp/build/350/.splat_cache.vshmain
   symbol_addrs_path:
     - config/350/symbol_addrs.vshmain.txt
+    - config/350/func_starts.vshmain.txt
     - tmp/build/350/prx_syms.vshmain.txt
   reloc_addrs_path: [tmp/build/350/reloc_addrs.vshmain.txt]
   asset_path: tmp/assets/350/vshmain

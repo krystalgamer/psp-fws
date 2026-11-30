@@ -126,9 +126,13 @@ INCLUDE_ASM("nonmatchings/common_gui_000438", func_000005CC_v102);
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/common_gui_000438", func_00000E44);
 
+INCLUDE_ASM("nonmatchings/common_gui_000438", func_000016BC);
+
 INCLUDE_ASM("nonmatchings/common_gui_000438", func_00001E74);
 
 INCLUDE_ASM("nonmatchings/common_gui_000438", func_0000262C);
+
+INCLUDE_ASM("nonmatchings/common_gui_000438", func_000026C0);
 
 INCLUDE_ASM("nonmatchings/common_gui_000438", func_00002754);
 
@@ -146,15 +150,27 @@ INCLUDE_ASM("nonmatchings/common_gui_000438", func_000005CC_v152);
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/common_gui_000438", _ZN3vsh11ContentInfoC1EPN3paf8PhWidgetEPviPNS1_8PhXmListE);
 
+INCLUDE_ASM("nonmatchings/common_gui_000438", func_000016F4);
+
 INCLUDE_ASM("nonmatchings/common_gui_000438", _ZN3vsh11ContentInfoC1EiPN3paf8PhWidgetES3_);
 
 INCLUDE_ASM("nonmatchings/common_gui_000438", _ZN3vsh11ContentInfo7SetTypeEiPv);
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/common_gui_000438", func_000026F4);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/common_gui_000438", func_000026F8);
 #endif
 
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/common_gui_000438", func_000005CC_v100);
 
 INCLUDE_ASM("nonmatchings/common_gui_000438", sceVshCommonGui_35D57A35);
+
+INCLUDE_ASM("nonmatchings/common_gui_000438", func_0000164C);
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
@@ -201,6 +217,10 @@ INCLUDE_ASM("nonmatchings/common_gui_000438", func_000041A0);
 INCLUDE_ASM("nonmatchings/common_gui_000438", _ZN3vsh11ContentInfo4HideEff);
 #endif
 
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/common_gui_000438", func_00002128);
+#endif
+
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/common_gui_000438", _ZN3vsh11ContentInfo4FullEff);
 
@@ -233,6 +253,8 @@ INCLUDE_ASM("nonmatchings/common_gui_000438", _ZN3vsh11ContentInfo12DeleteMotion
 
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/common_gui_000438", func_00002F78);
+
+INCLUDE_ASM("nonmatchings/common_gui_000438", func_00003028);
 #endif
 
 #if FW_VERSION == 103

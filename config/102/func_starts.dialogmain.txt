@@ -32,3 +32,5 @@ func_000069B8 = 0x000069B8; // type:func
 func_00006A98 = 0x00006A98; // type:func
 func_00006B94 = 0x00006B94; // type:func
 func_00006BB0 = 0x00006BB0; // type:func
+func_0000113C = 0x000011FC; // type:func
+func_00006F18 = 0x00006F18; // type:func

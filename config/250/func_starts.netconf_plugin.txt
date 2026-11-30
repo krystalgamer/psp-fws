@@ -89,3 +89,5 @@ func_00018ABC = 0x00018ABC; // type:func
 func_00018BD0 = 0x00018BD0; // type:func
 func_00018C18 = 0x00018C18; // type:func
 func_00018C60 = 0x00018C60; // type:func
+func_0000DAD8 = 0x00017CD8; // type:func
+func_00002FD8 = 0x00005598; // type:func

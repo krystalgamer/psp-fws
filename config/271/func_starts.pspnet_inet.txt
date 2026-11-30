@@ -111,6 +111,7 @@ func_00029460 = 0x00029460; // type:func
 func_000299E4 = 0x000299E4; // type:func
 func_00029C28 = 0x00029C28; // type:func
 func_0002A570 = 0x0002A570; // type:func
+func_000127F4 = 0x00012C60; // type:func
 ifa_ifwithaf = 0x000094E4; // type:func
 sysctl_quad = 0x00008A9C; // type:func
 sysctl_rdquad = 0x00008B58; // type:func
