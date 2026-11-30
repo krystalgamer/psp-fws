@@ -83,6 +83,7 @@ extern SceMediaMan g_mediaMan;
 s32 func_00000000(s32);
 s32 func_00000138(void);
 s32 func_0000042C(void);
+s32 func_0000098C();
 #if FW_VERSION == 103
 s32 func_00000A00(void);
 #endif

@@ -916,9 +916,29 @@ INCLUDE_ASM("nonmatchings/mediaman", func_00002014);
 INCLUDE_ASM("nonmatchings/mediaman", sceUmdWaitDriveStatCB);
 #endif
 
-#if FW_VERSION < 150 || FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/mediaman", sceUmdRegisterUMDCallBack);
+#if FW_VERSION < 150
+s32 sceUmdRegisterUMDCallBack(SceUID cbId) {
+    u32 oldK1;
+    s32 intr;
 
+    oldK1 = shiftK1Noreorder();
+    if (cbId < 0) {
+        setK1(oldK1);
+        return 0x80010016;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    D_0000132C = cbId;
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 282
+INCLUDE_ASM("nonmatchings/mediaman", sceUmdRegisterUMDCallBack);
+#endif
+
+#if FW_VERSION < 150 || FW_VERSION >= 282
 void sceUmdSetDetectUMDCallBackId(s32 arg0) {
     s32 temp_a0;
 
@@ -946,7 +966,20 @@ s32 sceUmdUnRegisterUMDCallBack(s32 arg0) {
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/mediaman", sceUmdDeactivate);
+s32 sceUmdDeactivate(s32 mode, const char *aliasName) {
+    u32 oldK1;
+    s32 evf;
+    s32 ret;
+
+    oldK1 = shiftK1Noreorder();
+    evf = func_00001940();
+    sceUmdSetDeactivateData(mode, aliasName);
+    func_000018DC(0x2000);
+    sceKernelSetEventFlag(evf, 0x2000);
+    ret = func_00001928();
+    setK1(oldK1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 150 || (FW_VERSION >= 282 && FW_VERSION < 330)
@@ -1000,7 +1033,27 @@ s32 sceUmdCheckMedium(void) {
 INCLUDE_ASM("nonmatchings/mediaman", sceUmdCheckMedium);
 #endif
 
+#if FW_VERSION < 150
+s32 sceUmdWaitDriveStat(s32 stat) {
+    u32 oldK1;
+    s32 evf;
+    s32 ret;
+    u32 bits;
+
+    oldK1 = shiftK1Noreorder();
+    evf = sceUmdGetUserEventFlagId();
+    if ((stat & 0x3B) == 0) {
+        setK1(oldK1);
+        return 0x80010016;
+    }
+    ret = sceKernelWaitEventFlag(evf, stat, 1, &bits, NULL);
+    sceKernelClearEventFlag(evf, ~stat);
+    setK1(oldK1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/mediaman", sceUmdWaitDriveStat);
+#endif
 
 #if FW_VERSION < 150
 s32 sceUmdGetDriveStat(void) {
