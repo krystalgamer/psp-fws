@@ -125,9 +125,31 @@ INCLUDE_RODATA("nonmatchings/syscon", D_000044B8);
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/syscon", func_00000360);
+#endif
 
+#if FW_VERSION < 103
+s32 sceSysconCmdExec(SceSysconPacket *packet, u32 flags) {
+    s32 ret;
+    register s32 ie asm("$8");
+
+    ret = 0x80000030;
+    if (sceKernelIsIntrContext() != 0)
+        return ret;
+    asm volatile(".word 0x70080024 /* mfie $8 */" : "=r"(ie));
+    if (ie == 0)
+        return 0x80000031;
+    ret = sceSysconCmdExecAsync(packet, flags, NULL, NULL);
+    if (ret < 0)
+        return ret;
+    return sceSysconCmdSync(packet, 0);
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/syscon", sceSysconCmdExec);
+#endif
 
+#if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/syscon", sceSysconCmdExecAsync);
 
 INCLUDE_ASM("nonmatchings/syscon", sceSysconCmdCancel);

@@ -12,7 +12,7 @@ typedef struct {
 
 struct D_00004600_s {
     volatile s32 unk0;
-    u8 pad4[0x20];
+    struct SceSysconPacket *queue[2][4]; /* 0x04: [0] heads, [1] tails per priority */
     volatile s32 unk24;
     volatile s32 unk28;
     u8 pad2C[0x4];
