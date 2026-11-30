@@ -2096,13 +2096,70 @@ INCLUDE_ASM("nonmatchings/registry", func_00006350);
 INCLUDE_RODATA("nonmatchings/registry", D_00006888);
 
 INCLUDE_RODATA("nonmatchings/registry", D_00006890);
+#endif
 
+#if FW_VERSION == 102
+s32 func_00006358(s32 arg0, s32 size) {
+    s32 ret;
+
+    g_vplId = -1;
+    g_vplMaxUsed = -1;
+    g_vplId = sceKernelCreateVpl("reg", 1, 0, size, NULL);
+    ret = g_vplId;
+    if (g_vplId >= 0) {
+        g_vplMaxUsed = 0;
+        ret = 0;
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/registry", func_00006358);
+#endif
 
+#if FW_VERSION == 102
+void func_000063C4(void) {
+    if (g_vplId >= 0) {
+        sceKernelDeleteVpl(g_vplId);
+        g_vplId = -1;
+    }
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/registry", func_000063C4);
+#endif
 
+#if FW_VERSION == 102
+void *regAlloc(s32 size) {
+    void *ptr = NULL;
+    SceRegVplInfo info;
+    s32 used;
+
+    if (sceKernelTryAllocateVpl(g_vplId, size, &ptr) < 0)
+        return NULL;
+    info.size = sizeof(info);
+    if (sceKernelReferVplStatus(g_vplId, &info) == 0) {
+        used = info.poolSize - info.freeSize;
+        if (g_vplMaxUsed < used)
+            g_vplMaxUsed = used;
+    }
+    return ptr;
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/registry", regAlloc);
+#endif
 
+#if FW_VERSION == 102
+void regFree(void *ptr) {
+    sceKernelFreeVpl(g_vplId, ptr);
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/registry", regFree);
 #endif
 
