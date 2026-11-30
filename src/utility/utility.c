@@ -512,9 +512,40 @@ s32 func_00000988(s32 arg0, s32 arg1) {
     sceKernelExitDeleteThread(0);
     return 0;
 }
+
+s32 func_00000A78(s32 mode)
+{
+    s32 ret;
+
+    sceKernelWaitSema(D_000050F0, 1, NULL);
+    if (D_00005100 != mode) {
+        sceKernelSignalSema(D_000050F0, 1);
+        return 0x80110005;
+    }
+    if (D_00005104 != 3) {
+        sceKernelSignalSema(D_000050F0, 1);
+        return 0x80110001;
+    }
+    D_0000512C = sceKernelCreateThread("SceUtilityShutdown", func_00000988, ((struct { u8 pad[0x10]; s32 prio; } *)D_0000510C)->prio, 0x800, 0, NULL);
+    if (D_0000512C <= 0) {
+        ret = D_0000512C;
+        D_0000512C = 0;
+        sceKernelSignalSema(D_000050F0, 1);
+        return ret;
+    }
+    ret = sceKernelStartThread(D_0000512C, 0, NULL);
+    if (ret != 0) {
+        sceKernelDeleteThread(D_0000512C);
+        D_0000512C = 0;
+        return ret;
+    }
+    D_00005104 = 4;
+    sceKernelSignalSema(D_000050F0, 1);
+    return 0;
+}
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/utility", func_00000A78);
 #endif
 
