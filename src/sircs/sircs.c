@@ -80,7 +80,38 @@ s32 sceSircsEnd(void) {
 #endif
 
 #if FW_VERSION != 271
-INCLUDE_ASM("nonmatchings/sircs", func_00000BA4);
+s32 func_00000BA4(u8 *cmd, u32 *out) {
+    s32 t = 3000;
+    s32 bit;
+    u8 lo = cmd[1];
+    u16 hi = *(u16 *)(cmd + 2);
+
+    *out++ = 0x10060;
+    *out++ = 0x18;
+    for (bit = 1; bit < 0x80; bit <<= 1) {
+        if (lo & bit) {
+            t += 1200;
+            *out++ = 0x10030;
+        } else {
+            t += 600;
+            *out++ = 0x10018;
+        }
+        *out++ = 0x18;
+        t += 600;
+    }
+    for (bit = 1; bit < (1 << (cmd[0] - 7)); bit <<= 1) {
+        if (hi & bit) {
+            t += 1200;
+            *out++ = 0x10030;
+        } else {
+            t += 600;
+            *out++ = 0x10018;
+        }
+        *out++ = 0x18;
+        t += 600;
+    }
+    return t;
+}
 #endif
 
 #if FW_VERSION < 282
@@ -216,7 +247,38 @@ s32 sceSircsEnd(void) {
 #endif
 
 #if FW_VERSION == 271
-INCLUDE_ASM("nonmatchings/sircs", func_00000BA4);
+s32 func_00000BA4(u8 *cmd, u32 *out) {
+    s32 t = 3000;
+    s32 bit;
+    u8 lo = cmd[1];
+    u16 hi = *(u16 *)(cmd + 2);
+
+    *out++ = 0x10060;
+    *out++ = 0x18;
+    for (bit = 1; bit < 0x80; bit <<= 1) {
+        if (lo & bit) {
+            t += 1200;
+            *out++ = 0x10030;
+        } else {
+            t += 600;
+            *out++ = 0x10018;
+        }
+        *out++ = 0x18;
+        t += 600;
+    }
+    for (bit = 1; bit < (1 << (cmd[0] - 7)); bit <<= 1) {
+        if (hi & bit) {
+            t += 1200;
+            *out++ = 0x10030;
+        } else {
+            t += 600;
+            *out++ = 0x10018;
+        }
+        *out++ = 0x18;
+        t += 600;
+    }
+    return t;
+}
 #endif
 
 #if FW_VERSION >= 271
