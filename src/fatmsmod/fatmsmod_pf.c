@@ -920,6 +920,7 @@ static inline SceUID ms_open(void) {
     }
     return -1;
 }
+
 void func_000065E4(void) {
     SceUID fd;
 
@@ -937,7 +938,26 @@ void func_000065E4(void) {
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_000065E4);
 #endif
 
+#if FW_VERSION == 100
+s32 func_00006694(s32 drive, s32 stat) {
+    if (drive != 0) {
+        Kprintf("ms_drv/ms_drv.c:%s:Now, driver 0 only\n", "ms_driver_set_card_stat");
+        return -1;
+    }
+    if (stat == 0x10) {
+        *D_0001A07C |= 0x2000;
+        func_000041D8();
+    } else if (stat == 0x20) {
+        *D_0001A07C = 0x4000;
+        func_00004544(drive);
+    } else {
+        return -1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00006694);
+#endif
 
 #if FW_VERSION < 282
 s32 func_00004544(s32 unit) {
