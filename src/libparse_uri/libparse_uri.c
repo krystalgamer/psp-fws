@@ -149,13 +149,82 @@ int uri_encoded_lenN(const unsigned char *s, unsigned int n)
     return len;
 }
 
-INCLUDE_ASM("nonmatchings/libparse_uri", uri_decoded_len);
+int uri_decoded_len(const unsigned char *s)
+{
+    int count = 0;
+    int c, h;
+
+    while (*s != '\0') {
+        c = *s;
+        if (c == '%') {
+            h = s[1];
+            if (h != 0 && URI_ISHEX(h)) {
+                h = s[2];
+                if (h != 0) {
+                    count += 3;
+                    if ((unsigned)(h - '0') < 10 || (unsigned)(h - 'A') < 6) {
+                        s++;
+                        continue;
+                    }
+                    s++;
+                    if ((unsigned)(h - 'a') < 6)
+                        continue;
+                }
+            }
+            return -1;
+        } else if (c == '+') {
+            count++;
+        } else if (D_00002A98[c] != 1) {
+            return -1;
+        } else {
+            count++;
+        }
+        s++;
+    }
+    return count;
+}
 
 INCLUDE_ASM("nonmatchings/libparse_uri", _userinfo_parse);
 
 INCLUDE_ASM("nonmatchings/libparse_uri", _scheme_parse);
 
-INCLUDE_ASM("nonmatchings/libparse_uri", _hostname_parse);
+static __inline int is_host_char_inl(const SceUChar8 c)
+{
+    extern M2C_UNK D_00002A19;
+
+    if (((const u8 *)&D_00002A19)[c] & 7 || c == '.' || c == '-')
+        return 1;
+    return 0;
+}
+
+int _hostname_parse(const SceUChar8 *str, SceUChar8 *pool, SceSize *require, SceSize pool_size, SceBool output)
+{
+    int i = 0;
+    SceSize n;
+
+    if (str == NULL)
+        return 0x80433060;
+loop1:
+    if (is_host_char_inl(str[i]) == 1) {
+        i++;
+        goto loop1;
+    }
+loop2:
+    if (i > 0 && str[i - 1] == '.') {
+        i--;
+        goto loop2;
+    }
+    n = i + 1;
+    if (output == 1) {
+        if (pool_size < n)
+            return 0x80433022;
+        func_000018A0(pool, (u8 *)str, i);
+        pool[i] = '\0';
+    }
+    if (require != NULL)
+        *require = n;
+    return i;
+}
 #endif
 
 #if FW_VERSION >= 282

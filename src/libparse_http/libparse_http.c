@@ -35,7 +35,24 @@ INCLUDE_ASM("nonmatchings/libparse_http", func_000005A0);
 INCLUDE_ASM("nonmatchings/libparse_http", func_0000061C);
 #else
 INCLUDE_ASM("nonmatchings/libparse_http", func_000002D8);
+#endif
 
+#if FW_VERSION < 201
+int func_0000044C(const u8 *str, SceSize len, SceInt32 *code)
+{
+    int bad;
+
+    if (len < 4)
+        return 0x80432060;
+    bad = !HTTP_ISDIGIT(str[0]) || !HTTP_ISDIGIT(str[1]) || !HTTP_ISDIGIT(str[2]);
+    if (bad)
+        return 0x80432060;
+    *code = str[0] * 100 + str[1] * 10 + str[2] - 5328;
+    return 3;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/libparse_http", func_0000044C);
 #endif
 
@@ -184,7 +201,19 @@ char *func_00000828(const char *s, char c) {
 #endif
 
 #if FW_VERSION < 151
-INCLUDE_ASM("nonmatchings/libparse_http", func_00000788);
+int func_00000788(const char *s1, const char *s2)
+{
+	if (s1 == NULL || s2 == NULL) {
+		if (s1 == s2)
+			return 0;
+		return (s1 == NULL) ? -1 : 1;
+	}
+	while (http_toupper_ext(*s1) == http_toupper_ext(*s2++)) {
+		if (*s1++ == '\0')
+			return 0;
+	}
+	return http_toupper_ext(*s1) - http_toupper_ext(*(s2 - 1));
+}
 
 char *func_00000830(const char *s, char c)
 {
@@ -282,7 +311,19 @@ INCLUDE_ASM("nonmatchings/libparse_http", func_000009D8);
 #endif
 
 #if FW_VERSION < 151
-INCLUDE_ASM("nonmatchings/libparse_http", func_000009DC);
+int func_000009DC(const char *s1, const char *s2, int n)
+{
+	if (s1 == NULL || s2 == NULL) {
+		if (s1 == s2)
+			return 0;
+		return (s1 == NULL) ? -1 : 1;
+	}
+	while (--n >= 0 && http_toupper_ext(*s1) == http_toupper_ext(*s2++)) {
+		if (*s1++ == '\0')
+			return 0;
+	}
+	return (n < 0) ? 0 : http_toupper_ext(*s1) - http_toupper_ext(*(s2 - 1));
+}
 #endif
 
 char *func_00000AA0(char *dst, const char *src, int n)

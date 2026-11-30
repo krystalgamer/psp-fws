@@ -3712,7 +3712,41 @@ s32 _sce_pspnet_if_exist(const char *name) {
     return 0;
 }
 
+#if FW_VERSION < 282
+s32 _sce_pspnet_ifioctl_sync(const char *name, s32 *result)
+{
+    struct ifnet *ifp;
+    s32 s;
+
+    if (result == NULL)
+        return 0x80410103;
+    s = _sce_pspnet_spllock();
+    for (ifp = TAILQ_FIRST(&D_0000BE54); ifp != NULL; ifp = TAILQ_NEXT(ifp, if_list)) {
+        if (ifp->if_output == _sce_pspnet_if_nulloutput)
+            continue;
+        if (sceNetStrcmp(ifp->if_xname, name) == 0) {
+            _sce_pspnet_splunlock(s);
+            goto found;
+        }
+    }
+    _sce_pspnet_splunlock(s);
+    ifp = NULL;
+found:
+    if (ifp == NULL)
+        return 0x80410180;
+    if (ifp->if_sce_unk108 > 0) {
+        do {
+            if (sceNetIfhandlePollSema(ifp->if_sce_sema100, 1) < 0)
+                return 0x80410181;
+        } while (--ifp->if_sce_unk108 > 0);
+    }
+    *result = ifp->if_sce_unk10C;
+    sceNetIfhandleSignalSema(ifp->if_sce_sema104, 1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet", _sce_pspnet_ifioctl_sync);
+#endif
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pspnet", sceNet_lib_E9D457B6);

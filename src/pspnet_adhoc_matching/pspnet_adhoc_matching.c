@@ -41,7 +41,38 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", sceNetAdhocMatchingCreate);
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", sceNetAdhocMatchingStart);
 
+#if FW_VERSION < 150
+int sceNetAdhocMatchingStop(int id)
+{
+    s32 err = 0;
+    s32 s;
+    char *c;
+
+    if (D_00003400 == 0)
+        return 0x80410813;
+    s = _sce_pspnet_pmp_lock();
+    c = _sce_pspnet_pmp_get_ctx(id);
+    if (c == NULL) {
+        err = 0x80410807;
+    } else if (*(s32 *)(c + 8) == 2) {
+        *(s32 *)(c + 8) = 1;
+        if (*(s32 *)(c + 0xC) == 1 || *(s32 *)(c + 0xC) == 3) {
+            func_0000226C(c);
+            func_00001A74(c);
+        }
+        func_00001D08(c);
+        func_00001E50(c, &s);
+        func_00000D58(c, &s);
+        func_0000245C(c);
+        func_0000181C(c);
+        *(s32 *)(c + 8) = 0;
+    }
+    _sce_pspnet_pmp_unlock(s);
+    return err;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", sceNetAdhocMatchingStop);
+#endif
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", sceNetAdhocMatchingDelete);
@@ -87,7 +118,40 @@ INCLUDE_RODATA("nonmatchings/pspnet_adhoc_matching", D_00004784);
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", sceNetAdhocMatchingSelectTarget);
 
-#if FW_VERSION < 250
+#if FW_VERSION < 150
+int sceNetAdhocMatchingCancelTarget(int id, unsigned char *mac)
+{
+    s32 err = 0;
+    s32 s;
+    char *c;
+    char *m;
+
+    if (D_00003400 == 0)
+        return 0x80410813;
+    if (mac == NULL)
+        return 0x80410806;
+    s = _sce_pspnet_pmp_lock();
+    c = _sce_pspnet_pmp_get_ctx(id);
+    if (c == NULL) {
+        err = 0x80410807;
+    } else if (*(s32 *)(c + 8) != 2) {
+        err = 0x8041080B;
+    } else {
+        m = (char *)func_00003560(c, mac);
+        if (m == NULL) {
+            err = 0x8041080C;
+        } else if (*(s32 *)(m + 4) != 1) {
+            _sce_pspnet_pmp_stoptimer(m);
+            func_0000184C(c, m, 5, 0, 0);
+            func_00002528(c, m, 1);
+        }
+    }
+    _sce_pspnet_pmp_unlock(s);
+    return err;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", sceNetAdhocMatchingCancelTarget);
 #endif
 
