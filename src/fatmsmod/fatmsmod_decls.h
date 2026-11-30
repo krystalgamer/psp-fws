@@ -364,6 +364,14 @@ struct Unk_func_00013798_0 {
 #if FW_VERSION == 150
 #endif
 
+typedef struct {
+    u32 totalClusters; 
+    u32 freeClusters; 
+    u32 unk8; 
+    u32 bytesPerSector; 
+    u32 sectorsPerCluster; 
+} PfDiskInfo;
+
 /* extra trailing argument of the PrFILE path calls (1.50+) */
 #if FW_VERSION >= 150
 #define PF_ARG(x) , x
@@ -468,6 +476,8 @@ extern s32 D_00019E04;
 extern s32 D_00019E08; /* PrFILE errnum */
 extern s8 D_00019E0C; /* current drive letter */
 extern s32 D_00019E10[26]; /* last driver error per drive, index drive - 'A' */
+extern s32 D_00019E14[];
+extern s32 D_00019E18[];
 extern s8 D_00019E1C;
 extern PfDrives D_00019E28;
 extern PfSavedEnt D_00019E2C;
@@ -775,6 +785,8 @@ s32 func_0000C7E8(s8 drive, u32 mode);
 s32 func_0000C928(char *path, u32 attr);
 s32 func_0000CC88(void);
 s32 func_0000D440(s32, s32);
+s32 func_0000D558(s8 drive, PfDiskInfo *info);
+s32 func_0000D67C(void);
 void func_0000D70C(s32 arg0, s32 arg1, s8 arg2, s8 arg3);
 s32 func_0000D950(FatDirEnt **de, u32 *pos); /* find the volume-label entry */
 s32 func_0000DA6C(s32, s32, s32, s32);

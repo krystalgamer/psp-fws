@@ -2499,7 +2499,30 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00017F14);
 #endif
 
 #if FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000D558);
+s32 func_0000D558(s8 drive, PfDiskInfo *info) {
+    u8 buf[16];
+
+    func_0000A128();
+    if (func_0000B50C(drive, buf) == -1)
+        return -1;
+    if (func_0000AAC4() == -1)
+        return -1;
+    if (func_0000ACF8() == -1) {
+        func_0000B5CC();
+        return -1;
+    }
+    if (D_00019E14[D_00019E0C - 'A'] >= 0) {
+        if (func_0000D67C() == -1)
+            return -1;
+    }
+    info->totalClusters = D_0001BCD0 - 2;
+    info->freeClusters = D_00019E14[D_00019E0C - 'A'] & 0x7FFFFFFF;
+    info->unk8 = D_00019E18[D_00019E0C - 'A'] & 0x7FFFFFFF;
+    info->bytesPerSector = D_0002790C.bytesPerSector;
+    info->sectorsPerCluster = D_0002790C.sectorsPerCluster;
+    func_0000B5CC();
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000D67C);
 #endif
