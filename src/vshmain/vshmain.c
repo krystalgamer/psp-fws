@@ -7119,17 +7119,18 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0001454C);
 #if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/vshmain", func_0000A9F8);
 #else
-void func_000090F0(M2C_UNK **arg0) {
-    *arg0 = &D_0002A540;
+Class_0002A540::~Class_0002A540() {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 void func_00009100(M2C_UNK **arg0) {
     *arg0 = &D_0002A540;
     operator delete((void *) ((s32) arg0));
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 void func_00014610(M2C_UNK **arg0) {
     *arg0 = &D_0002A540;
     operator delete((void *) ((s32) arg0));
@@ -7145,6 +7146,10 @@ INCLUDE_RODATA("nonmatchings/vshmain", D_00037D00);
 #endif
 
 INCLUDE_RODATA("nonmatchings/vshmain", D_0002A540);
+
+#if FW_VERSION == 100
+__asm__(".globl _ZTV14Class_0002A540\n_ZTV14Class_0002A540 = D_0002A540 - 8\n");
+#endif
 
 INCLUDE_RODATA("nonmatchings/vshmain", D_0002A548);
 
@@ -8556,7 +8561,7 @@ void func_0001AC5C(void *arg0) {
     temp_s0 = M2C_FIELD(arg0, s32 *, 0x70);
     if (temp_s0 != 0) {
         sceVshCommonGui_57F57F40(temp_s0);
-        _ZdlPv(temp_s0);
+        operator delete((void *) (temp_s0));
         M2C_FIELD(arg0, s32 *, 0x70) = 0;
     }
     M2C_FIELD(arg0, s8 *, 0x11C) = 0;
@@ -9586,7 +9591,7 @@ void func_0000F588(void *arg0) {
         Heap_Free(M2C_FIELD(arg0, s32 *, 0xC), 0, temp_v1);
     }
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0002ABF0;
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #endif
 
@@ -9623,24 +9628,25 @@ void func_0000F640(void *arg0) {
         Heap_Free(M2C_FIELD(arg0, s32 *, 0xC), 0, temp_v1);
     }
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0002ABF0;
-    _ZdlPv((s32) arg0);
+    operator delete((void *) ((s32) arg0));
 }
 #else
 INCLUDE_ASM("nonmatchings/vshmain", func_0000F6A0);
 #endif
 
 #if FW_VERSION == 100
-void func_0000F6A0(M2C_UNK **arg0) {
-    *arg0 = &D_0002ABF0;
+Class_0002ABF0::~Class_0002ABF0() {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 void func_0000F6B0(M2C_UNK **arg0) {
     *arg0 = &D_0002ABF0;
     operator delete((void *) ((s32) arg0));
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 void func_0001DB5C(M2C_UNK **arg0) {
     *arg0 = &D_0002ABF0;
     operator delete((void *) ((s32) arg0));
@@ -9654,6 +9660,10 @@ INCLUDE_RODATA("nonmatchings/vshmain", D_0002ABD0);
 INCLUDE_RODATA("nonmatchings/vshmain", D_0002ABE0);
 
 INCLUDE_RODATA("nonmatchings/vshmain", D_0002ABF0);
+
+#if FW_VERSION == 100
+__asm__(".globl _ZTV14Class_0002ABF0\n_ZTV14Class_0002ABF0 = D_0002ABF0 - 8\n");
+#endif
 
 INCLUDE_ASM("nonmatchings/vshmain", func_0001DB84);
 
@@ -10033,7 +10043,7 @@ void func_0001EBF0(void) {
 
 #if FW_VERSION < 350
 void func_0001ECA8(void) {
-    _ZN3paf4View9PageCloseEPKc(D_000308BC, &D_0002AD58);
+    ((paf::View *) (D_000308BC))->paf::View::PageClose((char const*) (&D_0002AD58));
 }
 #else
 INCLUDE_ASM("nonmatchings/vshmain", func_0001ECA8);
