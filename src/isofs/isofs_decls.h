@@ -295,6 +295,7 @@ extern s32 D_00007B40;
 extern char D_0000841C[];
 extern char D_0000843C[];
 extern char D_000084D8[];
+extern const char D_000086B0[]; /* ".." */
 extern char D_000086E4[];
 extern char D_00008700[];
 extern char D_00008750[];

@@ -371,9 +371,37 @@ INCLUDE_ASM("nonmatchings/isofs", func_00000504);
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/isofs", func_000005B0);
 
-INCLUDE_ASM("nonmatchings/isofs", func_0000083C);
+s32 func_0000083C(const char *id, u32 lbn, u32 size)
+{
+    s32 i;
 
-INCLUDE_ASM("nonmatchings/isofs", func_00000934);
+    if (isofsGetMgr()->driveType == 2)
+        lbn = func_0000506C(lbn);
+    for (i = 0; i < 16; i++) {
+        if (strcmp(g_isofsCache[i].umdId, id) == 0 && g_isofsCache[i].lbn == lbn
+            && g_isofsCache[i].size == size && g_isofsCache[i].used == 3) {
+            g_isofsCache[i].used &= ~2;
+            return 0;
+        }
+    }
+    return 0x8001B005;
+}
+
+s32 func_00000934(const char *id, u32 lbn, u32 size)
+{
+    s32 i;
+
+    if (isofsGetMgr()->driveType == 2)
+        lbn = func_0000506C(lbn);
+    for (i = 0; i < 16; i++) {
+        if (strcmp(g_isofsCache[i].umdId, id) == 0 && g_isofsCache[i].lbn == lbn
+            && g_isofsCache[i].size == size && g_isofsCache[i].used == 1) {
+            g_isofsCache[i].used |= 2;
+            return 0;
+        }
+    }
+    return 0x8001B005;
+}
 
 INCLUDE_ASM("nonmatchings/isofs", func_00000A28);
 #endif
@@ -1481,7 +1509,11 @@ INCLUDE_ASM("nonmatchings/isofs", func_00003A24);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/isofs", func_00003AC8);
+void func_00003AC8(char *p)
+{
+    memcpy(p, D_000086B0, 2);
+    p[2] = 0;
+}
 
 void func_00003AE8(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0) = 0x2E;
