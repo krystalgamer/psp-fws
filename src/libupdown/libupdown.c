@@ -138,8 +138,7 @@ INCLUDE_ASM("nonmatchings/libupdown", func_000004F8);
 INCLUDE_ASM("nonmatchings/libupdown", func_00000550);
 
 #if FW_VERSION <= 152
-M2C_UNK func_00000564(v)
-    s32 v;
+M2C_UNK func_00000564(s32 v)
 {
     D_00003094 = v;
     return 0;
@@ -331,7 +330,23 @@ void func_000020A0(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/libupdown", func_000020D8);
 
+#if FW_VERSION <= 152
+void *func_0000214C(u32 size)
+{
+    void *p = NULL;
+
+    if (D_00003AC0 == 1) {
+        if (D_00003AC8.mode == 1)
+            p = D_00003AC8.alloc(size);
+        else if (sceKernelTryAllocateVpl(D_00003AC8.vpl, size, &p) < 0)
+            p = NULL;
+    }
+    D_00003AD8++;
+    return p;
+}
+#else
 INCLUDE_ASM("nonmatchings/libupdown", func_0000214C);
+#endif
 
 #if FW_VERSION <= 152
 s32 func_000021D0(s32 p)
@@ -381,8 +396,8 @@ void sceUpdateDownloadSetUrl(void) {
     func_00000D70();
 }
 
-s32 sceUpdateDownloadSetVersion(void) {
-    func_00000564();
+s32 sceUpdateDownloadSetVersion(s32 version) {
+    func_00000564(version);
     return 0;
 }
 

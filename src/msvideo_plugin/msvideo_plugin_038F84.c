@@ -175,25 +175,25 @@ s32 func_0002C3AC(s32 *arg0, s32 arg1, s32 arg2) {
     return var_v1;
 }
 
-s32 func_0002C3E4(s32 *arg0) {
+s32 func_0002C3E4(s32 *arg0, s32 *arg1) {
     s32 var_v1;
 
     var_v1 = 4;
     if (arg0 != NULL) {
         if (*arg0 != 0) {
-            var_v1 = func_0002DFB4((s32) arg0);
+            var_v1 = func_0002DFB4((void **)arg0, arg1);
         }
     }
     return var_v1;
 }
 
-s32 func_0002C41C(s32 *arg0) {
+s32 func_0002C41C(s32 *arg0, s32 arg1) {
     s32 var_v1;
 
     var_v1 = 4;
     if (arg0 != NULL) {
         if (*arg0 != 0) {
-            var_v1 = func_0002DFD8();
+            var_v1 = func_0002DFD8(arg0, arg1);
         }
     }
     return var_v1;
@@ -427,12 +427,12 @@ s32 func_0002C59C(s32 arg0) {
     return var_v1;
 }
 
-s32 func_0002C5C8(s32 arg0) {
+s32 func_0002C5C8(s32 arg0, s32 *arg1) {
     s32 var_v1;
 
     var_v1 = 4;
     if (arg0 != 0) {
-        var_v1 = func_0002E310(arg0);
+        var_v1 = func_0002E310((struct Unk_func_00039644_0 *)arg0, arg1);
     }
     return var_v1;
 }
@@ -447,12 +447,12 @@ s32 func_0002C5F4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     return var_v1;
 }
 
-s32 func_0002C620(s32 arg0) {
+s32 func_0002C620(s32 arg0, s32 *arg1) {
     s32 var_v1;
 
     var_v1 = 4;
     if (arg0 != 0) {
-        var_v1 = func_0002E414(arg0);
+        var_v1 = func_0002E414((struct Unk_func_0003969C_0 *)arg0, arg1);
     }
     return var_v1;
 }
@@ -467,12 +467,12 @@ s32 func_0002C64C(s32 arg0) {
     return var_v1;
 }
 
-s32 func_0002C678(s32 arg0) {
+s32 func_0002C678(s32 arg0, s32 *arg1) {
     s32 var_v1;
 
     var_v1 = 4;
     if (arg0 != 0) {
-        var_v1 = func_0002E4CC(arg0);
+        var_v1 = func_0002E4CC((struct Unk_func_000396F4_0 *)arg0, arg1);
     }
     return var_v1;
 }

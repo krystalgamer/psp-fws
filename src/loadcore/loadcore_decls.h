@@ -143,8 +143,8 @@ typedef struct SceStubLibrary {
     u32 *stubTable; /* 0x18 */
     void *vStubTable; /* 0x1C */
     u32 unk20; /* 0x20 */
-    void *libStubTable; /* 0x24 */
-    u32 status; /* 0x28 */
+    u32 status; /* 0x24 bit 1: linked (cleared when the stubs are reset to syscall 0x15) */
+    u32 unk28; /* 0x28 */
 } SceStubLibrary;
 typedef char chk_SceStubLibrary[(sizeof(SceStubLibrary) == 0x2C) ? 1 : -1];
 
