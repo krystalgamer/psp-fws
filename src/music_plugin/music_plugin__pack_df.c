@@ -524,7 +524,6 @@ func_000593A4 ( fp_number_type * src)
 extern SFtype __make_fp (fp_class_type, unsigned int, int, USItype);
 # 6 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/tony_libs/pspnet_adhocctl/pack_df.c" 2
 #else
-#if FW_VERSION < 152
 /* upstream: libgcc dp-bit.c (_pack_df.o), tree: 1.5.1 */
 # 1 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/tony_libs/pspnet_adhocctl/pack_df.c"
 # 1 "<built-in>"
@@ -1042,9 +1041,4 @@ func_000593A4 ( fp_number_type * src)
 # 1500 "/home/billy/psp-fws/tmp/toolchains/cg-head/tmp/gccbuild/1.5.1-head/gcc-bin/gcc/dp-bit.c"
 extern SFtype __make_fp (fp_class_type, unsigned int, int, USItype);
 # 6 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/tony_libs/pspnet_adhocctl/pack_df.c" 2
-#else
-#if FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/music_plugin__pack_df", func_000593A4);
-#endif
-#endif
 #endif

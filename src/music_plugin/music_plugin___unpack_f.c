@@ -489,7 +489,6 @@ func_000592A8 (FLO_union_type * src, fp_number_type * dst)
 }
 # 6 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/fp-bit/func_000592A8.c" 2
 #else
-#if FW_VERSION < 152
 /* upstream: libgcc fp-bit.c (_unpack_sf.o), tree: 1.6.1 */
 # 1 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/fp-bit/func_000592A8.c"
 # 1 "<built-in>"
@@ -972,9 +971,4 @@ func_000592A8 (FLO_union_type * src, fp_number_type * dst)
     }
 }
 # 6 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/fp-bit/func_000592A8.c" 2
-#else
-#if FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/music_plugin___unpack_f", func_000592A8);
-#endif
-#endif
 #endif

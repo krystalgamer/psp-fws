@@ -5,8 +5,7 @@
 #include "common.h"
 #include "music_plugin_decls.h"
 
-#if FW_VERSION < 260
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 extern "C" {
 /* upstream: libgcc fp-bit.c (_pack_sf.o), tree: 1.6.1 */
 /* cflags: -O2 */
@@ -425,10 +424,13 @@ func_0005975C ( fp_number_type * src)
   return dst.value;
 }
 }
-#else
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin___pack_f", func_0005975C);
 #endif
 
+#if FW_VERSION < 260
 INCLUDE_RODATA("nonmatchings/music_plugin___pack_f", D_00061148);
 
 __asm__(".globl _ZTV14Class_00061148\n_ZTV14Class_00061148 = D_00061148 - 8\n");
