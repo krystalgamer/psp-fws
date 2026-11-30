@@ -187,6 +187,8 @@ struct PhHandler {
 
 extern M2C_UNK D_000108D4;
 extern M2C_UNK D_00012708;
+extern s32 D_0001309C;
+extern M2C_UNK D_000130A0;
 extern M2C_UNK D_0001386C;
 extern s32 D_00014F1C;
 extern s32 D_00014F20;
@@ -379,6 +381,7 @@ s32 func_000074D0(s32);
 s32 func_00007658(s32, s32);
 void func_000076D4(void);
 void func_000076F4(void);
+void func_00007744(void);
 void func_000079C4(void);
 void func_000079CC(s32 arg0);
 void func_00007EB4(void);

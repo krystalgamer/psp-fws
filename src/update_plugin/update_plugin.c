@@ -1580,18 +1580,43 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00002BFC);
 
 INCLUDE_ASM("nonmatchings/update_plugin", func_00002D84);
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
-void func_00002F68(s32 arg0, void *arg1) {
-    if (M2C_FIELD(arg1, u16 *, 4) == 0x401) {
-        if (M2C_FIELD(arg1, s32 *, 0xC) == 0) {
-            sceUpdateDownloadAbort();
-            func_000019CC(&D_00007A34, 0, 0);
-        }
-    }
-}
-#else
-INCLUDE_ASM("nonmatchings/update_plugin", func_00002F68);
+#if FW_VERSION < 103
+INCLUDE_ASM("nonmatchings/update_plugin", func_00001D14);
+
+INCLUDE_ASM("nonmatchings/update_plugin", func_00001D20);
+
+INCLUDE_ASM("nonmatchings/update_plugin", func_00001D2C);
+
+INCLUDE_ASM("nonmatchings/update_plugin", func_00001D40);
+
+INCLUDE_ASM("nonmatchings/update_plugin", func_00001D50);
+
+INCLUDE_ASM("nonmatchings/update_plugin", func_00001D64);
+
+INCLUDE_ASM("nonmatchings/update_plugin", func_00001D74);
+
+INCLUDE_ASM("nonmatchings/update_plugin", func_00001D84);
 #endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/update_plugin", func_00001FB4);
+
+INCLUDE_ASM("nonmatchings/update_plugin", func_00001FC0);
+
+INCLUDE_ASM("nonmatchings/update_plugin", func_00001FCC);
+
+INCLUDE_ASM("nonmatchings/update_plugin", func_00001FE0);
+
+INCLUDE_ASM("nonmatchings/update_plugin", func_00001FF0);
+
+INCLUDE_ASM("nonmatchings/update_plugin", func_00002004);
+
+INCLUDE_ASM("nonmatchings/update_plugin", func_00002014);
+
+INCLUDE_ASM("nonmatchings/update_plugin", func_00002024);
+#endif
+
+INCLUDE_ASM("nonmatchings/update_plugin", func_00002F68);
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
 void func_00001DE0(s32 arg0, void *arg1) {
@@ -2008,6 +2033,14 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00004490);
 
 INCLUDE_ASM("nonmatchings/update_plugin", func_0000454C);
 
+#if FW_VERSION < 103
+INCLUDE_ASM("nonmatchings/update_plugin", func_0000309C);
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/update_plugin", func_00003704);
+#endif
+
 INCLUDE_RODATA("nonmatchings/update_plugin", D_00007B94);
 
 INCLUDE_RODATA("nonmatchings/update_plugin", D_00007BA8);
@@ -2095,12 +2128,28 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00004FD0);
 
 INCLUDE_ASM("nonmatchings/update_plugin", func_00005130);
 
+#if FW_VERSION < 103
+INCLUDE_ASM("nonmatchings/update_plugin", func_00003AB4);
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/update_plugin", func_00004134);
+#endif
+
 INCLUDE_ASM("nonmatchings/update_plugin", func_000052DC);
 
 INCLUDE_ASM("nonmatchings/update_plugin", func_00005364);
 
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/update_plugin", func_00003C04);
+#endif
+
+#if FW_VERSION < 103
+INCLUDE_ASM("nonmatchings/update_plugin", func_00003C64);
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/update_plugin", func_000042E4);
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282

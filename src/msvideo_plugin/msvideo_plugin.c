@@ -464,7 +464,19 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_000015D8);
 
 #if FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_0000019C);
+#endif
 
+#if FW_VERSION < 260
+void func_000001DC(u32 arg0) {
+    if (arg0 >= 6U) {
+
+    } else {
+        func_000009D0(scePaf_BB3CBD19(D_00065DDC, *(s32 *)((arg0 * 4) + (char *)&D_00065C70), -1), 1, 0);
+    }
+}
+#endif
+
+#if FW_VERSION >= 260 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_000001DC);
 #endif
 

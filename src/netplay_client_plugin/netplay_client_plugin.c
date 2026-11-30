@@ -1772,6 +1772,10 @@ void func_000036FC(void) {
 
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00004C84);
 
+#if FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00003798);
+#endif
+
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00004C4C);
 #endif
@@ -2086,6 +2090,8 @@ INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_000057CC);
 
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_000040C4);
+
+INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00004178);
 #endif
 
 #if FW_VERSION < 201

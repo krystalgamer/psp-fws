@@ -30,6 +30,8 @@ INCLUDE_ASM("nonmatchings/loadcorei", func_00000154);
 
 INCLUDE_ASM("nonmatchings/loadcorei", func_000001A0);
 
+INCLUDE_ASM("nonmatchings/loadcorei", func_00000214);
+
 INCLUDE_ASM("nonmatchings/loadcorei", func_00000280);
 
 INCLUDE_ASM("nonmatchings/loadcorei", func_000002CC);
@@ -56,6 +58,8 @@ void func_00000690(s32 arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/loadcorei", func_000006AC);
 
 INCLUDE_ASM("nonmatchings/loadcorei", func_000008D0);
+
+INCLUDE_ASM("nonmatchings/loadcorei", func_00000A3C);
 
 void func_00000A7C(u32 *src, u32 *dst, s32 n) {
     s32 i;
@@ -409,6 +413,8 @@ INCLUDE_ASM("nonmatchings/loadcorei", sceKernelDcacheWBinvAll);
 INCLUDE_ASM("nonmatchings/loadcorei", sceKernelIcacheClearAll);
 
 INCLUDE_ASM("nonmatchings/loadcorei", func_00005BF8);
+
+INCLUDE_ASM("nonmatchings/loadcorei", func_00005C78);
 
 char *func_00005CB0(char *dst, const char *src, s32 n) {
     char *d = dst;

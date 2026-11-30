@@ -943,6 +943,14 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_api", sysctl_int);
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sysctl_rdint);
 
+INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_0000891C);
+
+INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_000089D8);
+
+INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_00008A4C);
+
+INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_00008AF4);
+
 #if FW_VERSION < 201
 s32 sysctl_rdstruct(void *oldp, u32 *oldlenp, void *newp, const void *sp, u32 len) {
     if (newp != NULL) {
@@ -1138,6 +1146,8 @@ struct ifaddr *ifa_ifwithdstaddr(struct sockaddr *addr) {
 }
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", ifa_ifwithladdr);
+
+INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_00009364);
 
 #if FW_VERSION < 282
 void func_000093F0(s32 arg0) {

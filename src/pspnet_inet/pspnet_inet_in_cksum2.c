@@ -2550,7 +2550,6 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00018A90);
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", icmp_reflect);
 #endif
 
-
 void icmp_send(struct mbuf *m, struct mbuf *opts) {
     struct ip *ip = mtod(m, struct ip *);
     s32 hlen;
@@ -2675,6 +2674,10 @@ void icmp_mtudisc(struct icmp *icp, struct in_addr faddr) {
 }
 #else
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", icmp_mtudisc);
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_000195E0);
 #endif
 
 #if FW_VERSION < 151
@@ -3374,20 +3377,14 @@ s32 rip_connect(struct inpcb *inp, struct mbuf *nam) {
     inp->inp_faddr = addr->sin_addr;
     return (0);
 }
+#endif
 
-#if FW_VERSION < 201
-
+#if FW_VERSION >= 151 && FW_VERSION < 282
 void rip_disconnect(struct inpcb *inp) {
     inp->inp_faddr = zeroin_addr;
 }
-
-#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-void rip_disconnect(struct inpcb *inp) {
-    inp->inp_faddr = zeroin_addr;
-}
-
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_0001B820);
 #endif

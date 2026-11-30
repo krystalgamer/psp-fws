@@ -135,6 +135,7 @@
   "func_00007658": "s32 func_00007658(s32, s32);",
   "func_000076D4": "void func_000076D4(void);",
   "func_000076F4": "void func_000076F4(void);",
+  "func_00007744": "void func_00007744(void);",
   "func_000079C4": "void func_000079C4(void);",
   "func_000079CC": "void func_000079CC(s32 arg0);",
   "func_00007EB4": "void func_00007EB4(void);",
@@ -357,6 +358,8 @@
  "vars": {
   "D_000108D4": "extern M2C_UNK D_000108D4;",
   "D_00012708": "extern M2C_UNK D_00012708;",
+  "D_0001309C": "extern s32 D_0001309C;",
+  "D_000130A0": "extern M2C_UNK D_000130A0;",
   "D_0001386C": "extern M2C_UNK D_0001386C;",
   "D_00014F1C": "extern s32 D_00014F1C;",
   "D_00014F20": "extern s32 D_00014F20;",

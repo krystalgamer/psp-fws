@@ -1,2 +1,5 @@
 // function starts pinned by tools/add_version.py
 func_00001E28 = 0x00001E28; // type:func
+func_000010B0 = 0x000010C4; // type:func
+func_000071CC = 0x00007228; // type:func
+func_00007298 = 0x000072F4; // type:func

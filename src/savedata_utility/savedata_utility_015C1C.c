@@ -141,6 +141,8 @@ INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_000170F0);
 
 #if FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_0000EDB8);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_0000EEA8);
 #endif
 
 #if FW_VERSION >= 282
@@ -215,6 +217,10 @@ s32 func_00016828(void) {
 #endif
 
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_00016830);
+
+#if FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_0000F5E0);
+#endif
 
 #if FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/savedata_utility_015C1C", D_0001FBF8);

@@ -110,3 +110,5 @@ func_00004D78 = 0x00004D78; // type:func
 func_00004FCC = 0x00004FCC; // type:func
 func_00005110 = 0x00005110; // type:func
 func_00005568 = 0x00005568; // type:func
+func_00004178 = 0x00004178; // type:func
+func_00003798 = 0x00003798; // type:func

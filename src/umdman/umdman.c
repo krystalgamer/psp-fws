@@ -388,6 +388,14 @@ INCLUDE_ASM("nonmatchings/umdman", func_000016C8);
 INCLUDE_ASM("nonmatchings/umdman", func_00001748);
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 152
+INCLUDE_ASM("nonmatchings/umdman", func_00001910);
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/umdman", func_0000191C);
+#endif
+
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/umdman", func_00001564);
 #endif
@@ -4892,6 +4900,10 @@ s32 sceUmdMan_driver_815AA6D3(SceUmdDrive *drive) {
 INCLUDE_ASM("nonmatchings/umdman", func_00009154);
 #endif
 
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/umdman", func_00009784);
+#endif
+
 #if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/umdman", func_00009298);
 #endif
@@ -6274,6 +6286,8 @@ done:
 
 INCLUDE_ASM("nonmatchings/umdman", func_000053F4);
 
+INCLUDE_ASM("nonmatchings/umdman", func_0000551C);
+
 INCLUDE_ASM("nonmatchings/umdman", func_0000567C);
 #endif
 
@@ -7044,6 +7058,8 @@ s32 func_00007BE8(void) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/umdman", func_000076F8);
+
+INCLUDE_ASM("nonmatchings/umdman", func_00007894);
 #endif
 
 #if FW_VERSION < 150
@@ -7079,6 +7095,8 @@ void sceUmdManSPKInitConfiguration(void) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/umdman", func_0000B128);
+
+INCLUDE_ASM("nonmatchings/umdman", func_0000B2C4);
 #endif
 
 #if FW_VERSION == 100
@@ -8696,6 +8714,10 @@ INCLUDE_RODATA("nonmatchings/umdman", D_000100DC);
 
 INCLUDE_ASM("nonmatchings/umdman", func_0000A938);
 
+INCLUDE_ASM("nonmatchings/umdman", func_0000A9F0);
+
+INCLUDE_ASM("nonmatchings/umdman", func_0000AAA8);
+
 void func_0000AAC8(void) {
     s32 temp_s0;
     s32 temp_v0;
@@ -8725,6 +8747,8 @@ INCLUDE_RODATA("nonmatchings/umdman", D_00010128);
 INCLUDE_RODATA("nonmatchings/umdman", D_00010140);
 
 INCLUDE_ASM("nonmatchings/umdman", func_0000AB98);
+
+INCLUDE_ASM("nonmatchings/umdman", func_0000AC10);
 
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManRegisterInsertEjectUMDCallBack);
 
@@ -9101,6 +9125,10 @@ INCLUDE_RODATA("nonmatchings/umdman", D_0001140C);
 INCLUDE_RODATA("nonmatchings/umdman", D_0001142C);
 
 INCLUDE_ASM("nonmatchings/umdman", func_0000AF50);
+
+INCLUDE_ASM("nonmatchings/umdman", func_0000B008);
+
+INCLUDE_ASM("nonmatchings/umdman", func_0000B0C0);
 #endif
 
 #if FW_VERSION >= 310
@@ -9249,6 +9277,8 @@ INCLUDE_RODATA("nonmatchings/umdman", D_00011478);
 INCLUDE_RODATA("nonmatchings/umdman", D_00011490);
 
 INCLUDE_ASM("nonmatchings/umdman", func_0000B1B0);
+
+INCLUDE_ASM("nonmatchings/umdman", func_0000B228);
 #endif
 
 #if FW_VERSION >= 201
@@ -9404,6 +9434,10 @@ s32 func_0000BCF4(void) {
 
 INCLUDE_ASM("nonmatchings/umdman", func_0000BD00);
 
+INCLUDE_ASM("nonmatchings/umdman", func_0000BDB8);
+
+INCLUDE_ASM("nonmatchings/umdman", func_0000BE14);
+
 INCLUDE_ASM("nonmatchings/umdman", func_0000BE7C);
 
 INCLUDE_ASM("nonmatchings/umdman", sceUmdMan_driver_77E6C03A);
@@ -9425,7 +9459,17 @@ INCLUDE_ASM("nonmatchings/umdman", func_0000C66C);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/umdman", func_0000C184);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 152
+INCLUDE_ASM("nonmatchings/umdman", func_0000C3DC);
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/umdman", func_0000CA2C);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/umdman", func_0000C410);
 
 s32 func_0000C478(void) {
@@ -9501,6 +9545,8 @@ INCLUDE_RODATA("nonmatchings/umdman", D_000104C0);
 INCLUDE_ASM("nonmatchings/umdman", func_0000DBC0);
 
 INCLUDE_ASM("nonmatchings/umdman", func_0000DECC);
+
+INCLUDE_ASM("nonmatchings/umdman", func_0000E2D4);
 
 void sceUmdManWaitSema(void) {
     sceKernelWaitSema(D_00019C64, 1, NULL);
@@ -9659,7 +9705,15 @@ s32 func_0000C2C8(void) {
 }
 
 INCLUDE_ASM("nonmatchings/umdman", func_0000C2D4);
+#endif
 
+#if FW_VERSION >= 201 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/umdman", func_0000C38C);
+
+INCLUDE_ASM("nonmatchings/umdman", func_0000C3E8);
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/umdman", func_0000C450);
 
 INCLUDE_ASM("nonmatchings/umdman", sceUmdMan_driver_77E6C03A);

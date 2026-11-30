@@ -751,6 +751,10 @@ s32 parseDigits4(const char *s) {
 
 INCLUDE_ASM("nonmatchings/rtc", func_00003374);
 
+#if FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/rtc", func_00002D34);
+#endif
+
 INCLUDE_ASM("nonmatchings/rtc", sceRtcFormatRFC2822);
 
 INCLUDE_ASM("nonmatchings/rtc", sceRtcFormatRFC3339);

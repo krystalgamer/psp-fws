@@ -338,6 +338,10 @@ void func_00000CDC(void) {
 
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000D14);
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000CE0);
+#endif
+
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000E6C);
 
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000ED0);

@@ -220,6 +220,8 @@ s32 func_000075BC(const char *a, const char *b) {
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pspnet_apctl_009850", func_000075BC);
+
+INCLUDE_ASM("nonmatchings/pspnet_apctl_009850", func_00007298);
 #endif
 
 #if FW_VERSION < 151

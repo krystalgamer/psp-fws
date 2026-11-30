@@ -107,6 +107,8 @@ void func_00000458(void) {
 
 #if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/game_plugin", func_00000544);
+
+INCLUDE_ASM("nonmatchings/game_plugin", func_00000588);
 #endif
 
 #if FW_VERSION == 100
@@ -201,6 +203,8 @@ INCLUDE_ASM("nonmatchings/game_plugin", func_00000A78);
 INCLUDE_ASM("nonmatchings/game_plugin", func_00000AA8);
 
 INCLUDE_ASM("nonmatchings/game_plugin", func_00000AD8);
+
+INCLUDE_ASM("nonmatchings/game_plugin", func_00000B44);
 
 INCLUDE_ASM("nonmatchings/game_plugin", func_00000BB8);
 

@@ -124,3 +124,6 @@ func_0002C1E8 = 0x0002C1E8; // type:func
 func_0002C528 = 0x0002C528; // type:func
 func_0002C660 = 0x0002C660; // type:func
 func_0002C6B4 = 0x0002C6B4; // type:func
+func_000176C0 = 0x0002BF34; // type:func
+func_00019868 = 0x0002BED4; // type:func
+func_00019518 = 0x0002BBDC; // type:func

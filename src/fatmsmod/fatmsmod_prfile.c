@@ -1491,6 +1491,10 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000BD30);
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000BE6C);
 #endif
 
+#if FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000C03C);
+#endif
+
 #if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00013FE0);
 

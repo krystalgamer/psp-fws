@@ -1348,6 +1348,7 @@ INCLUDE_ASM("nonmatchings/wlan", func_0000390C);
 
 #if FW_VERSION < 150
 typedef struct { u16 h[3]; } SceWlanEtherAddr16;
+
 s32 func_00003A20(SceWlanSoftc *sc) {
     u16 buf[10];
 
@@ -3936,7 +3937,21 @@ INCLUDE_ASM("nonmatchings/wlan", func_0000A620);
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/wlan", func_0000A294);
-#else
+#endif
+
+#if FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/wlan", func_0000A580);
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/wlan", func_0000AB0C);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/wlan", func_0000AC44);
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/wlan", func_0000C210);
 
 INCLUDE_ASM("nonmatchings/wlan", func_0000C508);

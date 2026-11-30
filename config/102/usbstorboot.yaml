@@ -15,6 +15,7 @@ options:
   cache_path: tmp/build/102/.splat_cache.usbstorboot
   symbol_addrs_path:
     - config/102/symbol_addrs.usbstorboot.txt
+    - config/102/func_starts.usbstorboot.txt
     - tmp/build/102/prx_syms.usbstorboot.txt
   reloc_addrs_path: [tmp/build/102/reloc_addrs.usbstorboot.txt]
   asset_path: tmp/assets/102/usbstorboot

@@ -15,6 +15,7 @@ options:
   cache_path: tmp/build/103/.splat_cache.savedata_auto_dialog
   symbol_addrs_path:
     - config/103/symbol_addrs.savedata_auto_dialog.txt
+    - config/103/func_starts.savedata_auto_dialog.txt
     - tmp/build/103/prx_syms.savedata_auto_dialog.txt
   reloc_addrs_path: [tmp/build/103/reloc_addrs.savedata_auto_dialog.txt]
   asset_path: tmp/assets/103/savedata_auto_dialog

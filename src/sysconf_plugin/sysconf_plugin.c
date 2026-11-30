@@ -3364,7 +3364,17 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000053D0);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00007384);
 #endif
 
+#if FW_VERSION < 260
+void func_00007744(void) {
+    void *temp_s1;
+
+    temp_s1 = D_0001F320;
+    _ZN3paf4View8PageOpenEPKcii((s32) temp_s1, *(s32 *)((D_0001309C * 4) + (char *)&D_000130A0), 0, 0);
+    _ZN3paf4View12PageActivateEPKc(temp_s1, *(s32 *)((D_0001309C * 4) + (char *)&D_000130A0));
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00007744);
+#endif
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin", D_0001B4C8);
 
@@ -5483,6 +5493,10 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000BD34);
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000A4EC);
 
+INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000A6EC);
+
+INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000A774);
+
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000A250);
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000A9D4);
@@ -5608,6 +5622,10 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000F064_v260);
 
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000A92C);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000A840);
 #endif
 
 #if FW_VERSION < 260

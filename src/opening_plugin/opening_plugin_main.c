@@ -510,6 +510,14 @@ INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000F48);
 
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000F78);
 
+#if FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000F34);
+
+INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000F8C);
+
+INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000FEC);
+#endif
+
 #if FW_VERSION >= 300 && FW_VERSION < 303
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_000013E8);
 #endif

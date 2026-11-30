@@ -6,7 +6,8 @@
 /* cflags: -Os -frename-registers */
 #include "common.h"
 #include "mpeg_vsh_decls.h"
-#if FW_VERSION <= 152
+
+#if FW_VERSION < 201
 #include "mpeg_vsh_tony.h"
 #endif
 
@@ -92,6 +93,8 @@ void *func_00009168(void *s, int c, int n) {
 
 #if FW_VERSION >= 152 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00007358);
+
+INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_000073A0);
 #endif
 
 #if FW_VERSION < 152
@@ -123,8 +126,9 @@ void func_0000678C(void *s, s32 n) {
             *p++ = 0;
     }
 }
+#endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 char *func_000067B4(char *dest, const char *src)
 {
 	char *s1 = dest;
@@ -145,10 +149,13 @@ char *func_000067B4(char *dest, const char *src)
 	}
 	return NULL;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_000067B4);
 #endif
 
+#if FW_VERSION < 271
 char *func_00006854(const char *s, int c) {
     c = (char)c;
     if (s == NULL) {
@@ -165,6 +172,22 @@ char *func_00006854(const char *s, int c) {
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00006884);
+#endif
+
+#if FW_VERSION < 152
+INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00006904);
+
+INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_000069AC);
+
+INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00006A18);
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_0000753C);
+
+INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_000075E8);
+
+INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00007654);
 #endif
 
 #if FW_VERSION < 271
@@ -198,8 +221,9 @@ int func_00006A90(const char *s) {
     }
     return len;
 }
+#endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 char *func_00006AC4(char *dest, const char *src, int nn)
 {
 	char *s1 = dest;
@@ -220,13 +244,29 @@ char *func_00006AC4(char *dest, const char *src, int nn)
 	}
 	return dest;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00006AC4);
 #endif
 
+#if FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00006B2C);
+#endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 152
+INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00006BC4);
+
+INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00006C88);
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00007804);
+
+INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_000078CC);
+#endif
+
+#if FW_VERSION < 201
 char *func_00006D04(const char *s1, const char *s2)
 {
 	char *s = (char *)s1;
@@ -240,10 +280,13 @@ char *func_00006D04(const char *s1, const char *s2)
 	}
 	return NULL;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00006D04);
 #endif
 
+#if FW_VERSION < 271
 char *func_00006D5C(const char *s, int c) {
     const char *p;
 
@@ -265,7 +308,10 @@ char *func_00006D5C(const char *s, int c) {
 
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00006DA4);
 
-#if FW_VERSION <= 152
+INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00006E10);
+#endif
+
+#if FW_VERSION < 201
 char *func_00006E74(char *s1, const char *s2, char **lasts)
 {
 	char *s;
@@ -309,23 +355,42 @@ char *func_00006E74(char *s1, const char *s2, char **lasts)
 	*lasts = NULL;
 	return t;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00006E74);
 #endif
 
+#if FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00006F48);
+#endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 152
+INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00007118);
+
+INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_000072A0);
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00007D58);
+
+INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00007EDC);
+#endif
+
+#if FW_VERSION < 201
 extern char *D_00007F00;
+
 char *func_000072D8(char *s, const char *delim)
 {
 	return strtok_r(s, delim, &D_00007F00);
 }
-#else
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_000072D8);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 int func_000072F8(const char *s, int *out)
 {
 	char *end;
@@ -333,9 +398,10 @@ int func_000072F8(const char *s, int *out)
 	*out = strtol(s, &end, 10);
 	return (int)end;
 }
-#else
-INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_000072F8);
 #endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_000072F8);
 #endif
 
 #if FW_VERSION < 152
@@ -356,8 +422,7 @@ s32 func_0000732C(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION < 271
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 char func_00007340(char c)
 {
 	int f = D_00007C60[c + 1];
@@ -366,11 +431,13 @@ char func_00007340(char c)
 		c -= 0x20;
 	return c;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00007340);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 char func_0000736C(char c)
 {
 	int f = D_00007C60[c + 1];
@@ -379,19 +446,24 @@ char func_0000736C(char c)
 		c += 0x20;
 	return c;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_0000736C);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 char func_00007398(int c)
 {
 	return D_00007C60[c + 1];
 }
-#else
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00007398);
 #endif
 
+#if FW_VERSION < 271
 M2C_UNK *func_000073AC(void) {
     return &D_00007C61;
 }
@@ -405,7 +477,7 @@ s32 func_00009214(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 unsigned int func_00009224(int type, int ch)
 {
 	int sh = 0;
@@ -437,8 +509,7 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00009224);
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_000091BC);
 #endif
 
-#if FW_VERSION < 271
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 int func_0000744C(int *type, int *ch, unsigned int str_id)
 {
 	int ret = 0;
@@ -521,16 +592,17 @@ int func_0000744C(int *type, int *ch, unsigned int str_id)
 	}
 	return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_0000744C);
 #endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_0000744C);
 #endif
 
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_000092B8);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 unsigned int func_00009504(int type)
 {
 	if (type > 16)
@@ -545,7 +617,7 @@ s32 func_00009530(s32 arg0) {
     return (M2C_FIELD(arg0, u8 *, 1) + (M2C_FIELD(arg0, u8 *, 0) << 8)) & 0xFFFF;
 }
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 s32 func_00009548(s32 _p0)
 {
 	void * p = (void *)_p0;
@@ -557,7 +629,7 @@ s32 func_00009548(s32 _p0)
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00009548);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 s32 func_00009568(s32 _p0)
 {
 	void * p = (void *)_p0;

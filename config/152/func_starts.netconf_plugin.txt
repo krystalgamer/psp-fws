@@ -6,3 +6,7 @@ func_0000434C = 0x0000434C; // type:func
 func_00009FDC = 0x00009FDC; // type:func
 func_0000D7A4 = 0x0000D7A4; // type:func
 func_0000DAC4 = 0x0000DAC4; // type:func
+func_00008CE8 = 0x0000985C; // type:func
+func_0000DAD8 = 0x0000E99C; // type:func
+func_00002FD8 = 0x00002F9C; // type:func
+func_00003274 = 0x000033C8; // type:func

@@ -1819,7 +1819,11 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_000244E8);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", _ZN14Class_00064400C1Eii);
+void _ZN14Class_00064400C1Eii(M2C_UNK **arg0, s32 arg1, s32 arg2) {
+    func_00024ED8(arg0);
+    *arg0 = &D_00064400;
+    func_000240E8((s32) (((char *)arg0 + 0x14)), 0x10, arg1, arg2);
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 250

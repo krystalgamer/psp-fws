@@ -15,6 +15,7 @@ options:
   cache_path: tmp/build/152/.splat_cache.sysmem
   symbol_addrs_path:
     - config/152/symbol_addrs.sysmem.txt
+    - config/152/func_starts.sysmem.txt
     - tmp/build/152/prx_syms.sysmem.txt
   reloc_addrs_path: [tmp/build/152/reloc_addrs.sysmem.txt]
   asset_path: tmp/assets/152/sysmem

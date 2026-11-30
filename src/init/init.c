@@ -96,6 +96,10 @@ s32 sceKernelReleaseChunk(u32 chunkId) {
 INCLUDE_ASM("nonmatchings/init", sceKernelReleaseChunk);
 #endif
 
+#if (FW_VERSION >= 152 && FW_VERSION < 250) || FW_VERSION == 260
+INCLUDE_ASM("nonmatchings/init", func_0000013C);
+#endif
+
 #if FW_VERSION >= 350
 INCLUDE_RODATA("nonmatchings/init", D_00001B10);
 
@@ -172,6 +176,7 @@ s32 sceKernelApplicationType(void) {
 
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/init", func_0000013C);
+#endif
 
 #if FW_VERSION == 100
 s32 func_000001F0(void)
@@ -188,10 +193,13 @@ s32 func_000001F0(void)
     }
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/init", func_000001F0);
 #endif
 
+#if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/init", func_00000260);
 
 INCLUDE_ASM("nonmatchings/init", func_00000358);
@@ -227,6 +235,14 @@ INCLUDE_RODATA("nonmatchings/init", D_0000213C);
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/init", func_000006CC);
+#endif
+
+#if FW_VERSION == 151
+INCLUDE_ASM("nonmatchings/init", func_00001070);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/init", func_00001078);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

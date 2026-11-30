@@ -36,6 +36,8 @@ INCLUDE_RODATA("nonmatchings/rebooti_00550C", D_000138BC);
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000611C);
 
+INCLUDE_ASM("nonmatchings/rebooti_00550C", func_000061BC);
+
 s32 func_000061C4(void) {
     return 0;
 }
@@ -542,6 +544,8 @@ s32 func_0000C8B0(LFlashDev *dev) {
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000C900);
 
+INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000C990);
+
 INCLUDE_RODATA("nonmatchings/rebooti_00550C", D_00013F98);
 
 s32 func_0000C9F8(void *arg) {
@@ -576,6 +580,8 @@ INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000CADC);
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000CBD8);
 
+INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000CCCC);
+
 INCLUDE_RODATA("nonmatchings/rebooti_00550C", D_0001406C);
 
 INCLUDE_RODATA("nonmatchings/rebooti_00550C", D_00014094);
@@ -585,6 +591,10 @@ INCLUDE_RODATA("nonmatchings/rebooti_00550C", D_000140A4);
 INCLUDE_RODATA("nonmatchings/rebooti_00550C", D_000140C4);
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000CD24);
+
+INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000CD88);
+
+INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000CE0C);
 
 s32 func_0000CE50(void) {
     s32 var_v1;
@@ -953,6 +963,8 @@ INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0001056C);
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0001064C);
 
+INCLUDE_ASM("nonmatchings/rebooti_00550C", func_000106E8);
+
 s32 func_000106F0(void) {
     return 0;
 }
@@ -1082,7 +1094,11 @@ INCLUDE_ASM("nonmatchings/rebooti_00550C", func_000113BC);
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_000114C8);
 
+INCLUDE_ASM("nonmatchings/rebooti_00550C", func_000115B4);
+
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_00011648);
+
+INCLUDE_ASM("nonmatchings/rebooti_00550C", func_000116E4);
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0001177C);
 

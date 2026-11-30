@@ -15,6 +15,7 @@ options:
   cache_path: tmp/build/152/.splat_cache.rtc
   symbol_addrs_path:
     - config/152/symbol_addrs.rtc.txt
+    - config/152/func_starts.rtc.txt
     - tmp/build/152/prx_syms.rtc.txt
   reloc_addrs_path: [tmp/build/152/reloc_addrs.rtc.txt]
   asset_path: tmp/assets/152/rtc

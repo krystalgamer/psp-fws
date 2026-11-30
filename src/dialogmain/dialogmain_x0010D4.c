@@ -667,6 +667,22 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_0000498C);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004B98);
+
+INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004C18);
+
+INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004C28);
+
+INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004C38);
+
+INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004C48);
+
+INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004C58);
+
+INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004C68);
+
+INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004C78);
+
+INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004C88);
 #endif
 
 #if FW_VERSION < 150
@@ -1275,6 +1291,14 @@ INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_00008F28);
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00006E40);
 #endif
 
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00007178);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000071BC);
+#endif
+
 #if FW_VERSION < 103
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00005F74);
 #endif
@@ -1301,10 +1325,22 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00006D04);
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00006BB0);
 #endif
 
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00006F18);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_0000709C);
+#endif
+
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00005FF8);
 
+INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000060E0);
+
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000060FC);
+
+INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000062D8_h);
 #endif
 
 #if FW_VERSION < 201

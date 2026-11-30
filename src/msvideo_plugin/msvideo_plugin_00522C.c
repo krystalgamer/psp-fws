@@ -2956,7 +2956,14 @@ void func_0000D944(void *arg0, s32 arg1, s32 arg2) {
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D9A0);
+s32 func_0000D9A0(void *arg0) {
+    s32 temp_a1;
+
+    temp_a1 = *(s32 *)((((M2C_FIELD(arg0, s32 *, 0x340) * 4) + M2C_FIELD(arg0, s32 *, 0x338)) * 4) + (char *)&D_00046FE4);
+    M2C_FIELD(arg0, s8 *, 0x33C) = 1;
+    M2C_FIELD(arg0, s32 *, 0x338) = temp_a1;
+    return temp_a1;
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D9D8);
 

@@ -302,6 +302,14 @@ s32 func_000008A4(void *arg0) {
 
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/savedata_utility", func_000004F4);
+
+INCLUDE_ASM("nonmatchings/savedata_utility", func_000005B8);
+
+INCLUDE_ASM("nonmatchings/savedata_utility", func_0000067C);
+
+INCLUDE_ASM("nonmatchings/savedata_utility", func_00000748);
+
+INCLUDE_ASM("nonmatchings/savedata_utility", func_00000850);
 #endif
 
 #if FW_VERSION == 271
@@ -2099,7 +2107,25 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00002E18);
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_utility", func_0000357C);
+#endif
 
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/savedata_utility", func_000036D0);
+
+INCLUDE_ASM("nonmatchings/savedata_utility", func_000036D8);
+
+INCLUDE_ASM("nonmatchings/savedata_utility", func_00003728);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/savedata_utility", func_000037F0);
+
+INCLUDE_ASM("nonmatchings/savedata_utility", func_000037F8);
+
+INCLUDE_ASM("nonmatchings/savedata_utility", func_00003848);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00003950);
 #endif
 
@@ -2378,10 +2404,24 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00004040);
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00004758);
 
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00004808);
+
+INCLUDE_ASM("nonmatchings/savedata_utility", func_00004918);
 #endif
 
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_utility", func_000041B8);
+#endif
+
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/savedata_utility", func_00004220);
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/savedata_utility", func_00004A10);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/savedata_utility", func_00004B44);
 #endif
 
 #if FW_VERSION >= 282

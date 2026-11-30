@@ -60,3 +60,4 @@ func_0000FAB8 = 0x0000FAB8; // type:func
 func_00010540 = 0x00010540; // type:func
 func_00010674 = 0x00010674; // type:func
 func_00010788 = 0x00010788; // type:func
+func_00000B44 = 0x00000D7C; // type:func

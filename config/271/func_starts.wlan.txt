@@ -18,3 +18,5 @@ func_0000CD60 = 0x0000FC98; // type:func
 func_0000FEE4 = 0x0000FEE4; // type:func
 func_000110D4 = 0x000110D4; // type:func
 func_0001760C = 0x0001760C; // type:func
+func_00011650 = 0x00015858; // type:func
+func_00011718_h = 0x00015920; // type:func

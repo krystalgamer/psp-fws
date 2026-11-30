@@ -635,7 +635,7 @@ void adhocDescWakeup(SceNetAdhocDesc *d, s32 events) {
     }
 }
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 s32 sceNetAdhocPdpCreate(SceNetEtherAddr *saddr, u16 sport, u32 bufsize, s32 flag)
 {
 	SceNetAdhocDesc *so;
@@ -1462,7 +1462,7 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc", pdpInput);
 INCLUDE_ASM("nonmatchings/pspnet_adhoc", func_000022FC);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 s32 sceNetAdhocGetPdpStat(s32 *buflen, SceNetAdhocPdpStat *buf)
 {
 	SceNetAdhocPdpPcb *pcb;
@@ -3744,7 +3744,7 @@ s32 ptpPoll(SceNetAdhocDesc *d, s32 events) {
     return ret;
 }
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 s32 sceNetAdhocGetPtpStat(s32 *buflen, SceNetAdhocPtpStat *buf)
 {
 	SceNetAdhocPtpPcb *pcb;
@@ -4984,6 +4984,8 @@ void *adhocMemset(void *s, s32 c, s32 n) {
 
 #if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/pspnet_adhoc", func_00007344);
+
+INCLUDE_ASM("nonmatchings/pspnet_adhoc", func_0000738C);
 #endif
 
 #if FW_VERSION < 152

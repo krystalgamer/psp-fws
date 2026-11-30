@@ -116,7 +116,7 @@ char *func_00000710(char *dest, const char *src)
 INCLUDE_ASM("nonmatchings/libparse_http", func_00000710);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150
+#if FW_VERSION < 151
 int func_000007B0(const char *s1, const char *s2)
 {
 	if (s1 == NULL || s2 == NULL) {
@@ -132,12 +132,15 @@ int func_000007B0(const char *s1, const char *s2)
 }
 #else
 INCLUDE_ASM("nonmatchings/libparse_http", func_000007B0);
+
+INCLUDE_ASM("nonmatchings/libparse_http", func_0000077C);
+
+INCLUDE_ASM("nonmatchings/libparse_http", func_00000828);
 #endif
 
 #if FW_VERSION < 151
 INCLUDE_ASM("nonmatchings/libparse_http", func_00000788);
 
-#if FW_VERSION <= 152
 char *func_00000830(const char *s, char c)
 {
 	if (s == NULL)
@@ -148,9 +151,6 @@ char *func_00000830(const char *s, char c)
 	} while (*s++ != '\0');
 	return NULL;
 }
-#else
-INCLUDE_ASM("nonmatchings/libparse_http", func_00000830);
-#endif
 #endif
 
 char *func_0000090C(const char *s, char c) {
@@ -203,7 +203,7 @@ char *func_00000988(char *dest, const char *src, int nn)
 INCLUDE_ASM("nonmatchings/libparse_http", func_00000988);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150
+#if FW_VERSION < 151
 int func_000009F0(const char *s1, const char *s2, int n)
 {
 	if (s1 == NULL || s2 == NULL) {
@@ -219,12 +219,15 @@ int func_000009F0(const char *s1, const char *s2, int n)
 }
 #else
 INCLUDE_ASM("nonmatchings/libparse_http", func_000009F0);
+
+INCLUDE_ASM("nonmatchings/libparse_http", func_000009D8);
+
+INCLUDE_ASM("nonmatchings/libparse_http", func_00000AA0);
 #endif
 
 #if FW_VERSION < 151
 INCLUDE_ASM("nonmatchings/libparse_http", func_000009DC);
 
-#if FW_VERSION <= 152
 char *func_00000AA0(char *dst, const char *src, int n)
 {
 	char *p = dst;
@@ -241,9 +244,6 @@ char *func_00000AA0(char *dst, const char *src, int n)
 	}
 	return dst;
 }
-#else
-INCLUDE_ASM("nonmatchings/libparse_http", func_00000AA0);
-#endif
 #endif
 
 char *func_00000BD0(const char *s, char c) {

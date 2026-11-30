@@ -15,6 +15,7 @@ options:
   cache_path: tmp/build/300/.splat_cache.threadman
   symbol_addrs_path:
     - config/300/symbol_addrs.threadman.txt
+    - config/300/func_starts.threadman.txt
     - tmp/build/300/prx_syms.threadman.txt
   reloc_addrs_path: [tmp/build/300/reloc_addrs.threadman.txt]
   asset_path: tmp/assets/300/threadman
