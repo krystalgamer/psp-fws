@@ -339,7 +339,21 @@ void sceSysconSetUmdSwitchCallback(s32 arg0, s32 arg1) {
     func_00001CA0(arg0, arg1, 7);
 }
 
-INCLUDE_ASM("nonmatchings/syscon", func_0000193C);
+s32 func_0000193C(u32 val, s32 cmd, s32 size) {
+    SceSysconPacket packet;
+    s32 ret;
+
+    packet.tx[0] = cmd;
+    packet.tx[1] = size;
+    packet.tx[2] = val;
+    packet.tx[3] = val >> 8;
+    packet.tx[4] = val >> 16;
+    packet.tx[5] = val >> 24;
+    ret = sceSysconCmdExec(&packet, 0);
+    if (ret >= 0)
+        return 0;
+    return ret;
+}
 
 #if FW_VERSION >= 310
 s32 sceSysconGetBaryonStatus(void) {
@@ -562,7 +576,10 @@ INCLUDE_ASM("nonmatchings/syscon", sceSysconGetBtPowerStatus);
 #endif
 
 #if FW_VERSION < 300
-INCLUDE_ASM("nonmatchings/syscon", func_00001AC0);
+s32 func_00001AC0(s32 arg0) {
+    D_00004600.unk3C = arg0;
+    return 0;
+}
 
 s8 sceSysconGetLeptonPowerCtrl(void) {
     return (s8) D_00004600.unk3C;
@@ -570,7 +587,10 @@ s8 sceSysconGetLeptonPowerCtrl(void) {
 #endif
 
 #if FW_VERSION < 310
-INCLUDE_ASM("nonmatchings/syscon", func_00001AE8);
+s32 func_00001AE8(s32 arg0) {
+    D_00004600.unk3D = arg0;
+    return 0;
+}
 #else
 s8 sceSysconGetLeptonPowerCtrl(void) {
     return D_0000446E;
@@ -590,7 +610,10 @@ s8 sceSysconGetMsPowerCtrl(void) {
 #endif
 
 #if FW_VERSION < 310
-INCLUDE_ASM("nonmatchings/syscon", func_00001B10);
+s32 func_00001B10(s32 arg0) {
+    D_00004600.unk3E = arg0;
+    return 0;
+}
 #else
 s8 sceSysconGetMsPowerCtrl(void) {
     return D_0000446F;
@@ -610,7 +633,10 @@ s8 sceSysconGetWlanPowerCtrl(void) {
 #endif
 
 #if FW_VERSION < 310
-INCLUDE_ASM("nonmatchings/syscon", func_00001B38);
+s32 func_00001B38(s32 arg0) {
+    D_00004600.unk3F = arg0;
+    return 0;
+}
 #else
 s8 sceSysconGetWlanPowerCtrl(void) {
     return D_00004470;
@@ -642,7 +668,10 @@ s8 sceSysconGetHddPowerCtrl(void) {
 #endif
 
 #if FW_VERSION < 310
-INCLUDE_ASM("nonmatchings/syscon", func_00001B60);
+s32 func_00001B60(s32 arg0) {
+    D_00004600.unk40 = arg0;
+    return 0;
+}
 #else
 s8 sceSysconGetHddPowerCtrl(void) {
     return D_00004471;
@@ -674,7 +703,10 @@ s8 sceSysconGetDvePowerCtrl(void) {
 #endif
 
 #if FW_VERSION < 310
-INCLUDE_ASM("nonmatchings/syscon", func_00001B88);
+s32 func_00001B88(s32 arg0) {
+    D_00004600.unk41 = arg0;
+    return 0;
+}
 #else
 s8 sceSysconGetDvePowerCtrl(void) {
     return D_00004472;
@@ -706,7 +738,10 @@ s8 sceSysconGetBtPowerCtrl(void) {
 #endif
 
 #if FW_VERSION < 310
-INCLUDE_ASM("nonmatchings/syscon", func_00001BB0);
+s32 func_00001BB0(s32 arg0) {
+    D_00004600.unk42 = arg0;
+    return 0;
+}
 #else
 s8 sceSysconGetBtPowerCtrl(void) {
     return D_00004473;
@@ -738,7 +773,10 @@ s8 sceSysconGetTachyonVmePowerCtrl(void) {
 #endif
 
 #if FW_VERSION < 310
-INCLUDE_ASM("nonmatchings/syscon", func_00001BD8);
+s32 func_00001BD8(s32 arg0) {
+    D_00004600.unk43 = arg0;
+    return 0;
+}
 #else
 s8 sceSysconGetUsbPowerCtrl(void) {
     return D_00004474;
@@ -770,7 +808,10 @@ s8 sceSysconGetTachyonAwPowerCtrl(void) {
 #endif
 
 #if FW_VERSION < 310
-INCLUDE_ASM("nonmatchings/syscon", func_00001C00);
+s32 func_00001C00(s32 arg0) {
+    D_00004600.unk44 = arg0;
+    return 0;
+}
 #else
 s8 sceSysconGetTachyonVmePowerCtrl(void) {
     return D_00004475;
@@ -954,7 +995,13 @@ INCLUDE_ASM("nonmatchings/syscon", sceSysconResetDevice);
 INCLUDE_ASM("nonmatchings/syscon", sceSysconPowerSuspend);
 #endif
 
-INCLUDE_ASM("nonmatchings/syscon", sceSysconNop);
+s32 sceSysconNop(void) {
+    SceSysconPacket packet;
+
+    packet.tx[0] = 0;
+    packet.tx[1] = 2;
+    return sceSysconCmdExec(&packet, 0);
+}
 
 void sceSysconGetBaryonVersion(s32 arg0) {
     func_00001444(arg0, 1);
@@ -1269,7 +1316,17 @@ INCLUDE_ASM("nonmatchings/syscon", sceSysconBatteryReadNVM);
 
 INCLUDE_ASM("nonmatchings/syscon", sceSysconBatteryAuth);
 
-INCLUDE_ASM("nonmatchings/syscon", sceSysconBatteryNop);
+s32 sceSysconBatteryNop(void) {
+    SceSysconPacket packet;
+    s32 ret;
+
+    packet.tx[0] = 0x60;
+    packet.tx[1] = 2;
+    ret = sceSysconCmdExec(&packet, 0);
+    if (ret >= 0)
+        return 0;
+    return ret;
+}
 
 void sceSysconBatteryGetTemp(s32 arg0) {
     func_000038C4(0x62, arg0);
@@ -1428,9 +1485,21 @@ INCLUDE_ASM("nonmatchings/syscon", sceSysconMsOn);
 
 INCLUDE_ASM("nonmatchings/syscon", sceSysconMsOff);
 
-INCLUDE_ASM("nonmatchings/syscon", sceSysconWlanOn);
+s32 sceSysconWlanOn(void) {
+    SceSysconPacket packet;
 
-INCLUDE_ASM("nonmatchings/syscon", sceSysconWlanOff);
+    packet.tx[0] = 0x1E;
+    packet.tx[1] = 2;
+    return sceSysconCmdExec(&packet, 0);
+}
+
+s32 sceSysconWlanOff(void) {
+    SceSysconPacket packet;
+
+    packet.tx[0] = 0x1F;
+    packet.tx[1] = 2;
+    return sceSysconCmdExec(&packet, 0);
+}
 #endif
 
 #if FW_VERSION < 330

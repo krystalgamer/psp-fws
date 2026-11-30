@@ -4,7 +4,7 @@
   "func_00001444": "s32 func_00001444(s32, s32);",
   "func_000016C0": "s32 func_000016C0(s32 *arg0, s32 *arg1);",
   "func_000017C0": "s32 func_000017C0(void);",
-  "func_0000193C": "s32 func_0000193C(s32, s32, s32);",
+  "func_0000193C": "s32 func_0000193C(u32 val, s32 cmd, s32 size);",
   "func_00001CA0": "s32 func_00001CA0(s32, s32, s32);",
   "func_00002CE4": "s32 func_00002CE4(void);",
   "func_00002D34": "s32 func_00002D34(void);",
@@ -29,6 +29,7 @@
   "sceSysconBatteryGetTotalElec": "void sceSysconBatteryGetTotalElec(s32 arg0);",
   "sceSysconBatteryGetVolt": "void sceSysconBatteryGetVolt(s32 arg0);",
   "sceSysconBatteryGetVoltAD": "void sceSysconBatteryGetVoltAD(s32 arg0);",
+  "sceSysconCmdExec": "s32 sceSysconCmdExec(SceSysconPacket *packet, u32 flags);",
   "sceSysconCtrlAnalogXYPolling": "void sceSysconCtrlAnalogXYPolling(s32 arg0);",
   "sceSysconCtrlBtPower": "s32 sceSysconCtrlBtPower(s32 arg0);",
   "sceSysconCtrlCharge": "s32 sceSysconCtrlCharge(u32);",
@@ -113,7 +114,8 @@
   "sceSysconWritePommelReg": "void sceSysconWritePommelReg(s32 arg0, s32 arg1);"
  },
  "types": {
-  "D_00004600_s": "struct D_00004600_s {\n    u8 pad0[0x24];\n    volatile s32 unk24;\n    u8 pad28[0x10];\n    volatile u8 unk38;\n    volatile u8 unk39;\n    volatile u8 unk3A;\n    volatile u8 unk3B;\n    volatile u8 unk3C;\n    volatile u8 unk3D;\n    volatile u8 unk3E;\n    volatile u8 unk3F;\n    volatile u8 unk40;\n    volatile u8 unk41;\n    volatile u8 unk42;\n    volatile u8 unk43;\n    volatile u8 unk44;\n    volatile u8 unk45;\n    volatile u8 unk46;\n    volatile u8 unk47;\n    volatile u8 unk48;\n    u8 pad49[0x1];\n    volatile u8 unk4A;\n    u8 pad4B[0xC1];\n    volatile s32 unk10C;\n    u8 pad110[0x20];\n    volatile s32 unk130;\n    volatile s32 unk134;\n    volatile s32 unk138;\n};"
+  "D_00004600_s": "struct D_00004600_s {\n    u8 pad0[0x24];\n    volatile s32 unk24;\n    u8 pad28[0x10];\n    volatile u8 unk38;\n    volatile u8 unk39;\n    volatile u8 unk3A;\n    volatile u8 unk3B;\n    volatile u8 unk3C;\n    volatile u8 unk3D;\n    volatile u8 unk3E;\n    volatile u8 unk3F;\n    volatile u8 unk40;\n    volatile u8 unk41;\n    volatile u8 unk42;\n    volatile u8 unk43;\n    volatile u8 unk44;\n    volatile u8 unk45;\n    volatile u8 unk46;\n    volatile u8 unk47;\n    volatile u8 unk48;\n    u8 pad49[0x1];\n    volatile u8 unk4A;\n    u8 pad4B[0xC1];\n    volatile s32 unk10C;\n    u8 pad110[0x20];\n    volatile s32 unk130;\n    volatile s32 unk134;\n    volatile s32 unk138;\n};",
+  "SceSysconPacket": "typedef struct SceSysconPacket {\n    struct SceSysconPacket *next;\n    u32 status;\n    s32 semaId;\n    u8 tx[16];\n    u8 rx[16];\n    s32 (*callback)(struct SceSysconPacket *, void *argp);\n    u32 gp;\n    void *argp;\n    u32 time;\n    u32 delay;\n    u8 reserved[32];\n} SceSysconPacket;\ntypedef char chk_SceSysconPacket[(sizeof(SceSysconPacket) == 0x60) ? 1 : -1];"
  },
  "vars": {
   "D_00004454": "extern s32 D_00004454;",

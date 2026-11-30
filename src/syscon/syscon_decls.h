@@ -35,6 +35,21 @@ struct D_00004600_s {
     volatile s32 unk138;
 };
 
+typedef struct SceSysconPacket {
+    struct SceSysconPacket *next;
+    u32 status;
+    s32 semaId;
+    u8 tx[16];
+    u8 rx[16];
+    s32 (*callback)(struct SceSysconPacket *, void *argp);
+    u32 gp;
+    void *argp;
+    u32 time;
+    u32 delay;
+    u8 reserved[32];
+} SceSysconPacket;
+typedef char chk_SceSysconPacket[(sizeof(SceSysconPacket) == 0x60) ? 1 : -1];
+
 extern s32 D_00004454;
 extern s8 D_00004468;
 extern s8 D_00004469;
@@ -68,7 +83,7 @@ s32 _sceSysconGetBaryonVersion(void);
 s32 func_00001444(s32, s32);
 s32 func_000016C0(s32 *arg0, s32 *arg1);
 s32 func_000017C0(void);
-s32 func_0000193C(s32, s32, s32);
+s32 func_0000193C(u32 val, s32 cmd, s32 size);
 s32 func_00001CA0(s32, s32, s32);
 s32 func_00002CE4(void);
 s32 func_00002D34(void);
@@ -93,6 +108,7 @@ void sceSysconBatteryGetTempAD(s32 arg0);
 void sceSysconBatteryGetTotalElec(s32 arg0);
 void sceSysconBatteryGetVolt(s32 arg0);
 void sceSysconBatteryGetVoltAD(s32 arg0);
+s32 sceSysconCmdExec(SceSysconPacket *packet, u32 flags);
 void sceSysconCtrlAnalogXYPolling(s32 arg0);
 s32 sceSysconCtrlBtPower(s32 arg0);
 s32 sceSysconCtrlCharge(u32);
