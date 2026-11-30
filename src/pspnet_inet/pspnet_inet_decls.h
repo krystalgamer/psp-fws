@@ -2382,6 +2382,7 @@ extern s32 D_0002DCE4;
 extern s32 D_0002DD74;
 extern struct tcpcb *D_0002DF54;
 extern struct route D_0002E19C;
+extern const char D_0002E4A8[];
 extern s32 D_0002E540;
 extern s32 D_0002E5EC;
 extern s32 D_0002E5F0;

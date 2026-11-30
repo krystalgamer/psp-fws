@@ -1567,7 +1567,83 @@ struct radix_node *func_0000A470(void *v_arg, struct radix_node_head *head, s32 
     return tt;
 }
 
+#if FW_VERSION < 151
+struct radix_node *func_0000A61C(void *n_arg, s32 search, s32 skip) {
+    char *netmask = (char *)n_arg;
+    struct radix_node *x;
+    char *cp, *cplim;
+    s32 b = 0, mlen, j;
+    s32 maskduplicated, m0, isnormal;
+    struct radix_node *saved_x;
+
+    if ((mlen = *(u8 *)netmask) > max_keylen)
+        mlen = max_keylen;
+    if (skip == 0)
+        skip = 1;
+    if (mlen <= skip)
+        return mask_rnhead->rnh_nodes;
+    if (skip > 1)
+        func_0002C9B8(rn_ones + 1, addmask_key + 1, skip - 1);
+    if ((m0 = mlen) > skip)
+        func_0002C9B8(netmask + skip, addmask_key + skip, mlen - skip);
+    for (cp = addmask_key + mlen; (cp > addmask_key) && cp[-1] == 0;)
+        cp--;
+    mlen = cp - addmask_key;
+    if (mlen <= skip) {
+        if (m0 >= D_0002EB74)
+            D_0002EB74 = mlen;
+        return mask_rnhead->rnh_nodes;
+    }
+    if (m0 < D_0002EB74)
+        func_0002C94C(addmask_key + m0, 0, D_0002EB74 - m0);
+    *addmask_key = D_0002EB74 = mlen;
+    /* inlined rn_search(addmask_key, rn_masktop) */
+    {
+        struct radix_node *sx;
+        char *sv;
+
+        for (sx = mask_rnhead->rnh_treetop, sv = addmask_key; sx->rn_b >= 0;) {
+            if (sx->rn_bmask & sv[sx->rn_off])
+                sx = sx->rn_r;
+            else
+                sx = sx->rn_l;
+        }
+        x = sx;
+    }
+    if ((mlen == 0 ? 0 : func_0002C978(addmask_key, x->rn_key, mlen)) != 0) /* Bcmp() */
+        x = 0;
+    if (x || search)
+        return x;
+    x = sceNetMallocInternal(max_keylen + 2 * sizeof(*x));
+    if ((saved_x = x) == 0)
+        return 0;
+    func_0002C94C(x, 0, max_keylen + 2 * sizeof(*x));
+    netmask = cp = (char *)(x + 2);
+    func_0002C9B8(addmask_key, cp, mlen);
+    x = func_0000A470(cp, mask_rnhead, &maskduplicated, x);
+    if (maskduplicated) {
+        sceNetFreeInternal(saved_x);
+        return x;
+    }
+    cplim = netmask + mlen;
+    isnormal = 1;
+    for (cp = netmask + skip; (cp < cplim) && *(u8 *)cp == 0xff;)
+        cp++;
+    if (cp != cplim) {
+        for (j = 0x80; (j & *cp) != 0; j >>= 1)
+            b++;
+        if (*cp != D_0002E4A8[b] || cp != (cplim - 1))
+            isnormal = 0;
+    }
+    b += (cp - netmask) << 3;
+    x->rn_b = -1 - b;
+    if (isnormal)
+        x->rn_flags |= RNF_NORMAL;
+    return x;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_0000A61C);
+#endif
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_0000A804);
