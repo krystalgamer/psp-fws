@@ -596,11 +596,29 @@ INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusAvcResume);
 
 INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusAvcSetDestConf);
 
-#if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/dmacplus", func_00001678);
+#if FW_VERSION < 260
+s32 func_00001678(void) {
+    *(volatile u32 *)0xBC800160 &= ~1;
+    D_00003FC0.regs[0] = *(volatile u32 *)0xBC800120;
+    D_00003FC0.regs[1] = *(volatile u32 *)0xBC800124;
+    D_00003FC0.regs[2] = *(volatile u32 *)0xBC800128;
+    D_00003FC0.regs[3] = *(volatile u32 *)0xBC80012C;
+    D_00003FC0.regs[4] = *(volatile u32 *)0xBC800130;
+    D_00003FC0.regs[5] = *(volatile u32 *)0xBC800134;
+    D_00003FC0.regs[6] = *(volatile u32 *)0xBC800138;
+    D_00003FC0.regs[7] = *(volatile u32 *)0xBC80013C;
+    D_00003FC0.regs[8] = *(volatile u32 *)0xBC800140;
+    D_00003FC0.regs[9] = *(volatile u32 *)0xBC800144;
+    D_00003FC0.regs[10] = *(volatile u32 *)0xBC800148;
+    D_00003FC0.regs[11] = *(volatile u32 *)0xBC80014C;
+    sceKernelSetEventFlag(D_00003FC0.evf, 2);
+    return -1;
+}
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/dmacplus", func_00001678);
+
 INCLUDE_ASM("nonmatchings/dmacplus", func_00001780);
 #endif
 
