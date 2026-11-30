@@ -140,7 +140,34 @@ s32 func_000047D8(SceNetDhcpCtx *dc) {
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_0000487C);
 #endif
 
-INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00006870);
+s32 func_00006870(void *pkt, s32 len)
+{
+    u32 overload = 0;
+    s32 r;
+
+    r = func_000070E8(pkt, len, 0, &overload);
+    if (r == -1)
+        goto err;
+    if (r == -2)
+        goto err;
+    if (overload & 1) {
+        r = func_000070E8(pkt, len, 1, NULL);
+        if (r == -1)
+            goto err;
+        if (r == -2)
+            goto err;
+    }
+    if (overload & 2) {
+        r = func_000070E8(pkt, len, 2, NULL);
+        if (r == -1)
+            goto err;
+        if (r == -2)
+            goto err;
+    }
+    return 0;
+err:
+    return -1;
+}
 
 #if FW_VERSION < 201
 s32 func_00004AEC(void *pkt, s32 len, SceNetDhcpLease *l) {
