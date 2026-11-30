@@ -10,7 +10,8 @@
 #include "common.h"
 #include "libupdown_decls.h"
 #include "libupdown_hand.h"
-#if FW_VERSION <= 152
+
+#if FW_VERSION < 201
 extern const char D_000037C0[];
 #endif
 
@@ -49,8 +50,9 @@ void func_0000016C(void *arg0) {
 INCLUDE_ASM("nonmatchings/libupdown", func_0000016C);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 typedef struct UpdNode { void *data; s32 unk4; struct UpdNode *next; } UpdNode;
+
 void func_000001EC(UpdNode *n)
 {
     UpdNode *next;
@@ -108,7 +110,7 @@ INCLUDE_ASM("nonmatchings/libupdown", func_000002A0);
 INCLUDE_ASM("nonmatchings/libupdown", func_000002E8);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 u32 func_00000480(const u8 *s, u32 n)
 {
     u32 i = 0;
@@ -126,7 +128,7 @@ u32 func_00000480(const u8 *s, u32 n)
 INCLUDE_ASM("nonmatchings/libupdown", func_00000480);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 s32 func_000004F8(const u8 *s, u32 n)
 {
     u32 i = 0; while (s[i] != 10 && i < n) i++; if (i != n) i++; return i;
@@ -137,7 +139,7 @@ INCLUDE_ASM("nonmatchings/libupdown", func_000004F8);
 
 INCLUDE_ASM("nonmatchings/libupdown", func_00000550);
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 M2C_UNK func_00000564(s32 v)
 {
     D_00003094 = v;
@@ -170,7 +172,6 @@ INCLUDE_ASM("nonmatchings/libupdown", func_00000C0C);
 #endif
 
 #if FW_VERSION == 100
-#if FW_VERSION <= 152
 void func_00001DA4(s32 prev, s32 now, s32 ev, s32 err)
 {
     if (prev == 4 && now == 0 && ev == 6) {
@@ -183,16 +184,13 @@ void func_00001DA4(s32 prev, s32 now, s32 ev, s32 err)
         func_000017D0();
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/libupdown", func_00001DA4);
-#endif
 #endif
 
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/libupdown", func_00000C10);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150
+#if FW_VERSION < 151
 void func_00000D1C(void)
 {
     s32 id;
@@ -209,7 +207,7 @@ void func_00000D1C(void)
 INCLUDE_ASM("nonmatchings/libupdown", func_00000D1C);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 s32 func_00000D70(const char *url)
 {
     if (D_000030D0 != NULL) {
@@ -246,7 +244,7 @@ INCLUDE_ASM("nonmatchings/libupdown", func_00001534);
 
 INCLUDE_ASM("nonmatchings/libupdown", func_000017D0);
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 s32 func_000018A0(void)
 {
     s32 info[32];
@@ -259,7 +257,7 @@ s32 func_000018A0(void)
 INCLUDE_ASM("nonmatchings/libupdown", func_000018A0);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 void func_000018E0(void)
 {
     if (D_00003098 >= 0)
@@ -360,7 +358,7 @@ void func_000020A0(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/libupdown", func_000020D8);
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 void *func_0000214C(u32 size)
 {
     void *p = NULL;
@@ -378,7 +376,7 @@ void *func_0000214C(u32 size)
 INCLUDE_ASM("nonmatchings/libupdown", func_0000214C);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 s32 func_000021D0(s32 p)
 {
     if (D_00003AC0 == 1) {
@@ -479,7 +477,6 @@ s32 module_stop(void) {
     return 0;
 }
 
-#if FW_VERSION <= 152
 char func_00002510(char c)
 {
 	int f = D_000037C0[c + 1];
@@ -488,11 +485,7 @@ char func_00002510(char c)
 		c -= 0x20;
 	return c;
 }
-#else
-INCLUDE_ASM("nonmatchings/libupdown", func_00002510);
-#endif
 
-#if FW_VERSION <= 152
 char func_0000253C(char c)
 {
 	int f = D_000037C0[c + 1];
@@ -501,18 +494,11 @@ char func_0000253C(char c)
 		c += 0x20;
 	return c;
 }
-#else
-INCLUDE_ASM("nonmatchings/libupdown", func_0000253C);
-#endif
 
-#if FW_VERSION <= 152
 char func_00002568(int c)
 {
 	return D_000037C0[c + 1];
 }
-#else
-INCLUDE_ASM("nonmatchings/libupdown", func_00002568);
-#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -648,7 +634,26 @@ s32 func_00002700(const char *s1, const char *s2) {
 }
 
 INCLUDE_ASM("nonmatchings/libupdown", func_00002780);
+#endif
 
+#if FW_VERSION < 151
+#if FW_VERSION <= 152
+char *func_00002828(const char *s, char c)
+{
+	if (s == NULL)
+		return NULL;
+	do {
+		if (*s == c)
+			return (char *)s;
+	} while (*s++ != '\0');
+	return NULL;
+}
+#else
+INCLUDE_ASM("nonmatchings/libupdown", func_00002828);
+#endif
+#endif
+
+#if FW_VERSION < 201
 char *func_00002858(const char *s, int c) {
     const char *p;
 
@@ -680,7 +685,6 @@ int func_000028A0(const char *s) {
     return len;
 }
 
-#if FW_VERSION <= 152
 char *func_000028D4(char *dest, const char *src, int nn)
 {
 	char *s1 = dest;
@@ -701,12 +705,52 @@ char *func_000028D4(char *dest, const char *src, int nn)
 	}
 	return dest;
 }
+
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150
+int func_0000293C(const char *s1, const char *s2, int n)
+{
+	if (s1 == NULL || s2 == NULL) {
+		if (s1 == s2)
+			return 0;
+		return (s1 == NULL) ? -1 : 1;
+	}
+	while (--n >= 0 && *s1 == *s2++) {
+		if (*s1++ == '\0')
+			return 0;
+	}
+	return (n < 0) ? 0 : *s1 - *(s2 - 1);
+}
 #else
-INCLUDE_ASM("nonmatchings/libupdown", func_000028D4);
+INCLUDE_ASM("nonmatchings/libupdown", func_0000293C);
+#endif
 #endif
 
-INCLUDE_ASM("nonmatchings/libupdown", func_0000293C);
+#if FW_VERSION < 151
+INCLUDE_ASM("nonmatchings/libupdown", func_000029D4);
 
+#if FW_VERSION <= 152
+char *func_00002A98(char *dst, const char *src, int n)
+{
+	char *p = dst;
+	int i;
+
+	if (dst == NULL || src == NULL)
+		return NULL;
+	for (i = 0; i < n; i++) {
+		if ((*p++ = *src++) == '\0') {
+			for (i++; i < n; i++)
+				*p++ = '\0';
+			return dst;
+		}
+	}
+	return dst;
+}
+#else
+INCLUDE_ASM("nonmatchings/libupdown", func_00002A98);
+#endif
+#endif
+
+#if FW_VERSION < 201
 char *func_00002B14(const char *s, int c) {
     c = (char)c;
     if (s == NULL) {

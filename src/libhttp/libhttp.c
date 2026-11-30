@@ -5591,7 +5591,30 @@ void *func_0000BBCC(void *s, int c, int n) {
     return s;
 }
 
+#if FW_VERSION <= 152
+char * func_0000BBF8(char *dest, const char *src)
+{
+	char *s1 = dest;
+	const char *s2 = src;
+	char *w;
+
+	if (dest == NULL || src == NULL)
+		return NULL;
+
+	if (dest + func_0000BE38(dest) != src + func_0000BE38(src)) {
+		while (*s1++)
+			;
+		s1--;
+		while ((*s1++ = *s2++) != 0)
+			;
+		w = dest;
+		return w;
+	}
+	return NULL;
+}
+#else
 INCLUDE_ASM("nonmatchings/libhttp", func_0000BBF8);
+#endif
 
 s32 func_0000BC98(const char *s1, const char *s2) {
     if (s1 == NULL || s2 == NULL) {
@@ -5639,7 +5662,30 @@ int func_0000BE38(const char *s) {
     return len;
 }
 
+#if FW_VERSION <= 152
+char *func_0000BE6C(char *dest, const char *src, int nn)
+{
+	char *s1 = dest;
+	const char *s2 = src;
+	int n = nn;
+	char *w = NULL;
+
+	if (dest == NULL || src == NULL)
+		return w;
+	while (*s1++)
+		;
+	s1--;
+	while ((*s1++ = *s2++) != 0) {
+		if (--n < 0) {
+			s1[-1] = '\0';
+			break;
+		}
+	}
+	return dest;
+}
+#else
 INCLUDE_ASM("nonmatchings/libhttp", func_0000BE6C);
+#endif
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
