@@ -386,7 +386,7 @@ void func_00002F9C(void);
 #if FW_VERSION == 100
 void func_0000338C(void);
 #endif
-void func_000035CC(void);
+void func_000035CC(s32 arg0);
 void func_00004044(void);
 void func_000040E8(s32 arg0, s32 arg1);
 s32 func_000047B8(void);
@@ -459,7 +459,7 @@ s32 func_00008618(void *arg0, s32 arg1);
 s32 func_000086C8(void);
 s32 func_0000967C(void);
 void func_00009C00(s32 arg0, s32 arg1);
-void func_00009C14(void);
+void func_00009C14(s32 arg0);
 s32 func_00009C7C(s32);
 s32 func_00009F7C(void);
 s32 func_00009FF0(s32, s32);

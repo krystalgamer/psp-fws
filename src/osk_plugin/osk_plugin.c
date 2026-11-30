@@ -2441,7 +2441,7 @@ void func_0000338C(void) {
 #if FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000034C0);
 
-void func_000035CC(void) {
+void func_000035CC(s32 arg0) {
     func_0000664C(D_0000F144);
 }
 
@@ -4666,7 +4666,7 @@ void func_00009C00(s32 arg0, s32 arg1) {
     D_0000F394 = arg1;
 }
 
-void func_00009C14(void) {
+void func_00009C14(s32 arg0) {
     func_00009F7C();
 }
 #endif
