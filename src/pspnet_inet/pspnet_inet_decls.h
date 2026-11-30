@@ -3186,7 +3186,7 @@ void sppp_lcp_tls(struct sppp *sp);
 void sppp_lcp_up(struct sppp *sp);
 s32 sppp_ncp_check(struct sppp *sp);
 void sppp_pap_TO(void *arg);
-void sppp_pap_open(struct sppp *sp);
+void sppp_pap_open(struct sppp *arg0);
 void sppp_pap_scr(struct sppp *sp);
 void sppp_pap_tld(struct sppp *sp);
 void sppp_to_event(const struct cp *cp, struct sppp *sp);

@@ -513,7 +513,7 @@
   "sppp_lcp_up": "void sppp_lcp_up(struct sppp *sp);",
   "sppp_ncp_check": "s32 sppp_ncp_check(struct sppp *sp);",
   "sppp_pap_TO": "void sppp_pap_TO(void *arg);",
-  "sppp_pap_open": "void sppp_pap_open(struct sppp *sp);",
+  "sppp_pap_open": "void sppp_pap_open(struct sppp *arg0);",
   "sppp_pap_scr": "void sppp_pap_scr(struct sppp *sp);",
   "sppp_pap_tld": "void sppp_pap_tld(struct sppp *sp);",
   "sppp_to_event": "void sppp_to_event(const struct cp *cp, struct sppp *sp);",

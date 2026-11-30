@@ -3494,7 +3494,14 @@ void sppp_pap_open(struct sppp *sp) {
 #endif
 
 #if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", sppp_pap_open);
+void sppp_pap_open(struct sppp *arg0) {
+    arg0->lcp_protos |= 4;
+    if (arg0->myauth_proto == 0xC023) {
+        D_0002BBCC(arg0);
+        _sce_pspnet_callout_reset(arg0->ch[2], arg0->unk394, sppp_pap_TO, arg0);
+        arg0->rst_counter[2] = arg0->unk398;
+    }
+}
 #endif
 
 #if FW_VERSION >= 103
