@@ -16,7 +16,7 @@ typedef struct {
     s32 sema;             /* 0x00C */
     MsaudioSlot slots[3]; /* 0x010 */
     u8 unk118[0x10];
-    u32 flags;            /* 0x128 */
+    s32 flags;            /* 0x128 */
 } MsaudioState;
 
 extern MsaudioState D_00003080;

@@ -78,7 +78,26 @@ INCLUDE_ASM("nonmatchings/impose", func_00000590);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+s32 func_00000444(void)
+{
+    u32 fl = D_00018648[0x58 / 4];
+    s32 idx = -1;
+
+    if (!(fl & 2))
+        return 0x80000105;
+    if (fl & 0x10)
+        idx = 0;
+    else if (fl & 0x40)
+        idx = 1;
+    if (idx == -1)
+        return -1;
+    ((void (*)(void))D_00018648[idx + 0xF0 / 4])();
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/impose", func_00000444);
+#endif
 #endif
 
 #if FW_VERSION < 270
@@ -1084,7 +1103,26 @@ s32 module_reboot_phase(s32 arg0) {
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION >= 150
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103
+s32 sceImposeResume(void)
+{
+    u32 pad[4];
+
+    D_00018648[0x90 / 4] = 0;
+    sceCtrlPeekBufferPositive(pad, 1);
+    if (pad[1] & 0x80000)
+        D_00018648[0x40 / 4] = 1;
+    else
+        D_00018648[0x40 / 4] = 0;
+    D_00018648[0x98 / 4] = 100;
+    D_00018648[0x9C / 4] = 5;
+    D_00018648[0xB0 / 4] = 0;
+    sceKernelEnableSubIntr(0x1E, 0x14);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/impose", sceImposeResume);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282

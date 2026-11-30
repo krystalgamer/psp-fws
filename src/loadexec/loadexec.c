@@ -8,6 +8,8 @@
 /* cflags: -O2 -frename-registers -mno-split-addresses */
 #include "common.h"
 #include "loadexec_decls.h"
+#include "loadexec_hand.h"
+#include "k1.h"
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/loadexec", D_00002B4C);
@@ -160,7 +162,23 @@ INCLUDE_ASM("nonmatchings/loadexec", func_00000AD0);
 #if FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/loadexec", D_00002974);
 
+#if FW_VERSION <= 152
+extern const char D_00002974[];
+s32 func_00000A68(void)
+{
+    s32 ret = sceIoAssign(D_00002974, "lflash0:0,0", "flashfat0:", 0, NULL, 0);
+
+    if (ret < 0) {
+        if (ret != (s32)0x80020326) {
+            Kprintf("flash.c:%s:sceIoAssign failed: 0x%08x\n", "FlashInitialize", ret);
+            return ret;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/loadexec", func_00000A68);
+#endif
 #endif
 
 #if FW_VERSION < 271
@@ -312,7 +330,42 @@ INCLUDE_ASM("nonmatchings/loadexec", LoadExecForUser_2AC9954B);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION <= 152
+extern u8 D_00002E60[];
+extern u8 D_00002E74[];
+s32 LoadExecForKernel_2AC9954B(s32 unused)
+{
+    struct {
+        s32 size;
+        s32 args;
+        void *argp;
+        void *key;
+        s32 unk10;
+        s32 unk14;
+        void *path;
+        s32 unk1C;
+        s32 unk20;
+        u8 unk24[0xC];
+    } opt;
+    s32 ret;
+    u32 k1 = shiftK1();
+
+    opt.size = 0x24;
+    opt.unk20 = 0x10000;
+    opt.key = D_00002E74;
+    opt.path = D_00002E60;
+    opt.args = 0;
+    opt.argp = 0;
+    opt.unk10 = 0;
+    opt.unk14 = 0;
+    opt.unk1C = 0;
+    ret = func_0000162C(0x210, 0, 0, &opt, 0);
+    setK1(k1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/loadexec", LoadExecForKernel_2AC9954B);
+#endif
 
 s32 sceKernelExitGame(void) {
     return LoadExecForKernel_2AC9954B(0);
@@ -484,7 +537,32 @@ void sceKernelLoadExecBufferVSHPlain(s32 arg0, s32 arg1, s32 arg2) {
 #endif
 
 #if FW_VERSION < 152
+#if FW_VERSION == 100 || FW_VERSION == 102
+s32 sceKernelLoadExecBufferVSHFromHost(s32 size, void *buf, LoadExecOpt *opt)
+{
+    LoadExecOpt def;
+
+    def.size = sizeof(def);
+    if (opt == NULL) {
+        def.key = NULL;
+        opt = &def;
+        def.args = 0;
+        def.argp = NULL;
+        def.unk10 = 0;
+        def.unk14 = 0;
+        def.unk20 = 0;
+        def.unk1C = 0;
+    }
+    if (opt->key == NULL && opt->path == NULL)
+        opt->key = D_00002E40;
+    if (opt->path == NULL)
+        opt->path = D_00002FD4;
+    opt->unk20 = 0;
+    return func_00001B64(0x100, size, (s32)buf, (s32)opt, 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/loadexec", sceKernelLoadExecBufferVSHFromHost);
+#endif
 
 #if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103
 extern u8 D_00002E48[];
@@ -508,7 +586,33 @@ void sceKernelLoadExecBufferPlain0(s32 size, void *buf, s32 argsize, void *argp)
 INCLUDE_ASM("nonmatchings/loadexec", sceKernelLoadExecBufferPlain0);
 #endif
 
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103
+s32 sceKernelLoadExecBufferPlain(s32 size, void *buf, LoadExecParam *param)
+{
+    LoadExecOpt opt;
+
+    opt.size = sizeof(opt);
+    opt.path = NULL;
+    opt.key = NULL;
+    opt.unk10 = 0;
+    opt.unk14 = 0;
+    opt.unk1C = 0;
+    if (param != NULL) {
+        opt.args = param->args;
+        opt.argp = param->argp;
+    } else {
+        opt.args = 0;
+        opt.argp = NULL;
+    }
+    if (opt.key == NULL && opt.path == NULL)
+        opt.key = D_00002E40;
+    if (opt.path == NULL)
+        opt.path = D_00002E48;
+    return func_00001B64(0x100, size, (s32)buf, (s32)&opt, 0x10000);
+}
+#else
 INCLUDE_ASM("nonmatchings/loadexec", sceKernelLoadExecBufferPlain);
+#endif
 #endif
 
 #if FW_VERSION < 150
