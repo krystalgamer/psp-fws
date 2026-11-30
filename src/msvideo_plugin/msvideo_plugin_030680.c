@@ -175,9 +175,13 @@ s32 func_00030C90(struct Unk_func_00030C90_0 *arg0) {
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_00030CCC);
+s32 func_00030CCC(s32 arg0) {
+    return func_00030F2C((*(void **)(arg0)));
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_00030CE8);
+s32 func_00030CE8(s32 arg0) {
+    return func_00030F3C((*(void **)(arg0)));
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_00030D04);
 
