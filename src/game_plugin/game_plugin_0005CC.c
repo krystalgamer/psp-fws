@@ -570,7 +570,9 @@ void func_00000E78(s32 **arg0) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_000010E8);
+s32 func_000010E8(s32 arg0, u32 arg1) {
+    return (((s32) (arg0 + 1) / (s32) (arg1 >> 5)) + 1) * arg1;
+}
 
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00001110);
 #endif
