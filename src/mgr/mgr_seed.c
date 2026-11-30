@@ -578,7 +578,43 @@ INCLUDE_ASM("nonmatchings/mgr_seed", sceMgrDecryptEKB);
 
 INCLUDE_ASM("nonmatchings/mgr_seed", sceMgr_driver_B434A376);
 
+#if FW_VERSION < 250
+s32 sceMgrDecryptLocalEKB(s32 arg0, u8 *ekb) {
+    MgrId16 *id = (MgrId16 *)func_000013E8();
+    u32 key[4];
+    s32 n;
+    u32 *src;
+    u8 *data;
+    s32 off;
+    s32 ret;
+
+    if (id == NULL) {
+        return 0x80501001;
+    }
+    if (func_00002498(arg0, ekb + 8) == 0) {
+        return 0;
+    }
+    n = (ekb[0] << 24) | (ekb[1] << 16) | (ekb[2] << 8) | ekb[3];
+    if (n < 0) {
+        return 0x80503001;
+    }
+    src = (u32 *)(n * 16 + (u32)ekb + 0x10);
+    data = (u8 *)(n * 16 + (u32)ekb + 0x20);
+    key[0] = src[0];
+    key[1] = src[1];
+    key[2] = src[2];
+    key[3] = src[3];
+    ret = sceMgrLock();
+    if (ret < 0) {
+        return ret;
+    }
+    ret = func_00003BFC(arg0, id, ekb, (MgrId16 *)key, data);
+    sceMgrUnLock();
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/mgr_seed", sceMgrDecryptLocalEKB);
+#endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 340
 INCLUDE_ASM("nonmatchings/mgr_seed", func_00004130);

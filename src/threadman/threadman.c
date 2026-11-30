@@ -1410,7 +1410,22 @@ INCLUDE_ASM("nonmatchings/threadman", func_00002188);
 INCLUDE_ASM("nonmatchings/threadman", func_00002214);
 #endif
 
+#if FW_VERSION < 300
+void func_000022E4(SceThread *thread) {
+    SceThread *cur, *cb;
+    SceThread *head = (SceThread *)&thread->callbacks;
+
+    for (cur = thread->callbacks.next; cur != head; ) {
+        cur->status = 0;
+        cb = cur;
+        cur = cur->next;
+        sceKernelDeleteUID(cb->uid);
+    }
+    thread->unk58 = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/threadman", func_000022E4);
+#endif
 
 #if FW_VERSION < 150
 s32 sceKernelNotifyCallback(SceUID cbid, s32 arg) {

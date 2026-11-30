@@ -3162,7 +3162,26 @@ void func_0000AB18(struct Unk_func_00008470_1 *arg0) {
 }
 #endif
 
+#if FW_VERSION < 201
+s32 func_0000ABA0(SceWlanMac *mac) {
+    u8 buf[4];
+    s32 ret;
+
+    buf[1] = 0x80;
+    func_00009160(mac, 0x10, &buf[1]);
+    func_00006A24(mac, 0);
+    ret = func_000091D4(&mac->bus, buf);
+    if (ret >= 0)
+        return 1;
+    buf[2] = 0x7F;
+    func_00009160(mac, 0x10, &buf[2]);
+    func_00006A24(mac, 1);
+    ret = func_000091D4(&mac->bus, buf);
+    if (ret < 0) return 1; return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/wlan", func_0000ABA0);
+#endif
 
 #if FW_VERSION < 282
 void func_00008394(void) {

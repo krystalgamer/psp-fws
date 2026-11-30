@@ -242,7 +242,7 @@ s32 sceUmdManGetInquiry(SceUmdDrive *drive, u8 len, void *buf) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 sceUmdManGetInquiry(SceUmdDrive *drive, u8 len, void *buf) {
     u8 param[0x10];
     s32 alarm;
@@ -268,7 +268,7 @@ s32 sceUmdManGetInquiry(SceUmdDrive *drive, u8 len, void *buf) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManGetInquiry);
 #endif
 

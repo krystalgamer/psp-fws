@@ -1395,7 +1395,12 @@ INCLUDE_ASM("nonmatchings/umd9660", func_00003410);
 INCLUDE_ASM("nonmatchings/umd9660", func_00003578);
 #endif
 
-INCLUDE_ASM("nonmatchings/umd9660", func_000036C4);
+s32 func_000036C4(SceUmd9660Drive *drive, void *indata, void *outdata) {
+    u8 unused[0x10];
+    for (;;) {
+        return 0x80010016;
+    }
+}
 
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/umd9660", func_000036D8);
