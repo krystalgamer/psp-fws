@@ -1143,9 +1143,49 @@ s32 _sceKernelGetCpuClockCounterHigh(void) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/interruptman", sceKernelRegisterSystemCallTable);
+s32 sceKernelRegisterSystemCallTable(SceSyscallTable *tbl) {
+    s32 intr;
+    SceSyscallTable *prev;
+    SceSyscallTable *cur;
+    SceSyscallTable *last;
 
-INCLUDE_ASM("nonmatchings/interruptman", sceKernelQuerySystemCall);
+    if (tbl->next != NULL)
+        return 0x80020036;
+    if (tbl->seed > tbl->tableSize || tbl->funcTableSize - 0x14 < tbl->tableSize - tbl->seed)
+        return 0x80020037;
+    intr = sceKernelCpuSuspendIntr();
+    prev = g_intrInfo.syscallTable;
+    cur = prev->next;
+    last = cur;
+    if (cur->seed != 0) {
+        do {
+            prev = cur;
+            cur = cur->next;
+        } while (cur->seed != 0);
+        last = cur;
+    }
+    tbl->next = last;
+    prev->next = tbl;
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
+
+s32 sceKernelQuerySystemCall(void *func) {
+    SceSyscallTable *t;
+    s32 i;
+    s32 n;
+
+    t = g_intrInfo.syscallTable;
+    do {
+        n = (t->funcTableSize - 0x10) / 4;
+        for (i = 0; i < n; i++) {
+            if (t->funcs[i] == func)
+                return t->seed / 4 + i;
+        }
+        t = t->next;
+    } while (t != NULL);
+    return -1;
+}
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/interruptman", func_000021D4);
