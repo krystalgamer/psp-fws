@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "paf_decls.h"
 
@@ -145,7 +147,7 @@ void func_0002F3E4(void *arg0) {
     if (temp_v1 != 0) {
         _ZN13PSJSValueImpl6DecRefEv(temp_v1);
     }
-    func_00013BB0((s32) (arg0 + 8));
+    ((PSJSAttrMap *) ((u8 *) arg0 + 8))->PSJSAttrMap::~PSJSAttrMap();
 }
 #endif
 
@@ -204,6 +206,9 @@ INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_00170458);
 INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_001704B8);
 
 INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_001704C0);
+#if FW_VERSION == 100
+__asm__(".globl _ZTV10PSJSObject\n_ZTV10PSJSObject = D_001704C0 - 8\n");
+#endif
 
 INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_001704F0);
 
@@ -212,19 +217,13 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002F7FC);
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002FAB8);
 #else
-void func_0002FAB8(void *arg0) {
-    s32 temp_v1;
-
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0x14);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001704C0;
-    if (temp_v1 != 0) {
-        _ZN13PSJSValueImpl6DecRefEv(temp_v1);
-    }
-    func_00013BB0((s32) (arg0 + 8));
+Class_00170570::~Class_00170570() {
 }
 #endif
 
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002FB08);
+#endif
 
 #if FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002D4B8);
@@ -288,6 +287,9 @@ INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_00170538);
 #endif
 
 INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_00170570);
+#if FW_VERSION == 100
+__asm__(".globl _ZTV14Class_00170570\n_ZTV14Class_00170570 = D_00170570 - 8\n");
+#endif
 
 INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_001705A0);
 

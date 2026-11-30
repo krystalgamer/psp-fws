@@ -1457,3 +1457,6 @@ _ZN16Class_00171704_6D1Ev = 0x0004D70C; // type:func
 _ZN16Class_00171704_6D0Ev = 0x0004D71C; // type:func
 _ZN16Class_00171704_7D1Ev = 0x0004ECF4; // type:func
 _ZN16Class_00171704_7D0Ev = 0x0004ED04; // type:func
+_ZN11PSJSAttrMapD1Ev = 0x00013BB0; // type:func
+_ZN13PSJSValueListD1Ev = 0x00014D64; // type:func
+_ZN14PSJSValueArrayD1Ev = 0x0002722C; // type:func
