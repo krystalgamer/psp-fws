@@ -24,6 +24,7 @@ void func_00000D48(void *arg0, s32 arg1);
 void func_00000EB4(struct Unk_func_00000EB4_0 *arg0, s32 arg1);
 s32 module_stop(void);
 s32 sceKernelDcacheInvalidateRange(void *, u32);
+s32 sceMeMemory_driver_5AD660FA(u32 a);
 M2C_UNK sceMePowerControlAvcPower(M2C_UNK);
 M2C_UNK sceMePowerControlDmacplusClock(M2C_UNK);
 s32 sceMeWrapper_driver_5AD660FA(u32 a);

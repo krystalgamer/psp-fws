@@ -21,7 +21,27 @@ s32 sceVideocodecReleaseEDRAM(u32 *buf) {
     setK1(oldK1);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceVideocodecReleaseEDRAM(u32 *buf) {
+    u32 oldK1 = shiftK1();
+    s32 ret = 0x806201FE;
+
+    if (k1IsUserMode() && (s32)((u32)buf | ((u32)buf + 0x54)) < 0) {
+        ret = 0x80000023;
+    } else if (buf[20] != 0) {
+        sceMeMemory_driver_5AD660FA(buf[20]);
+        buf[20] = 0;
+        ret = 0;
+        buf[5] = 0;
+    }
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/videocodec", sceVideocodecReleaseEDRAM);
 #endif
 
@@ -49,10 +69,6 @@ s32 sceVideocodecStartEntry(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/videocodec", sceVideocodecEndEntry);
-#endif
-
 #if FW_VERSION == 100
 s32 module_stop(void) {
     return 0;
@@ -69,7 +85,7 @@ s32 sceVideocodecStartEntry(void) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 102
 s32 sceVideocodecEndEntry(void) {
     sceMePowerControlDmacplusClock(0);
     sceMePowerControlAvcPower(0);
