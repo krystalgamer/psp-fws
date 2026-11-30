@@ -610,7 +610,43 @@ end:
 
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00001F90);
-#else
+#endif
+
+#if FW_VERSION < 201
+int func_000013A0(struct adhocctl_ctx *p)
+{
+	struct scan_req req;
+	struct scan_entry buf;
+	int size;
+	int unk;
+	int i;
+	int ret;
+	int r;
+
+	ret = sceWlanGetSwitchState();
+	if (ret == 0)
+		return 0x80410B03;
+	func_00004A64(&req, 0, sizeof(req));
+	func_00004A64(&buf, 0, sizeof(buf));
+	req.type = 2;
+	req.channels[0] = 1;
+	for (i = 1; i < 14; i++)
+		req.channels[i] = 0;
+	req.unk3C = 1;
+	req.unk40 = 0;
+	req.unk44 = 6;
+	req.unk48 = 100;
+	size = sizeof(buf);
+	unk = 0;
+	ret = sceNetConfig80211ScanRequest((const char *)&D_0000610C, &req, &size, &buf, &unk);
+	r = func_00003978(p);
+	if (((r >> 16) & 0xFFF) == 0x41)
+		return r;
+	return ret < 0 ? ret : 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000013A0);
 #endif
 
@@ -1641,7 +1677,30 @@ void func_00004F10(s32 arg0) {
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", get_taginfo);
+char *get_taginfo(u_int8_t tag0, void *buf, int buflen, int *datalen)
+{
+	u_int8_t *p = buf;
+	u_int8_t *end = p + buflen;
+	u_int8_t tag;
+	u_int16_t len;
+
+	while (p < end) {
+		tag = *p++;
+		if ((unsigned int)(end - p) < 2)
+			return 0;
+		__builtin_memcpy(&len, p, 2);
+		p += 2;
+		len = ntohs16(len);
+		if (end - p < len)
+			return 0;
+		if (tag == tag0) {
+			*datalen = len;
+			return (char *)p;
+		}
+		p += len;
+	}
+	return 0;
+}
 #endif
 
 #if FW_VERSION < 201
