@@ -8,6 +8,7 @@
 /* cflags: -O2 -frename-registers -mno-split-addresses */
 #include "common.h"
 #include "loadexec_decls.h"
+#include "loadexec_hand.h"
 #include "k1.h"
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
@@ -536,7 +537,32 @@ void sceKernelLoadExecBufferVSHPlain(s32 arg0, s32 arg1, s32 arg2) {
 #endif
 
 #if FW_VERSION < 152
+#if FW_VERSION == 100 || FW_VERSION == 102
+s32 sceKernelLoadExecBufferVSHFromHost(s32 size, void *buf, LoadExecOpt *opt)
+{
+    LoadExecOpt def;
+
+    def.size = sizeof(def);
+    if (opt == NULL) {
+        def.key = NULL;
+        opt = &def;
+        def.args = 0;
+        def.argp = NULL;
+        def.unk10 = 0;
+        def.unk14 = 0;
+        def.unk20 = 0;
+        def.unk1C = 0;
+    }
+    if (opt->key == NULL && opt->path == NULL)
+        opt->key = D_00002E40;
+    if (opt->path == NULL)
+        opt->path = D_00002FD4;
+    opt->unk20 = 0;
+    return func_00001B64(0x100, size, (s32)buf, (s32)opt, 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/loadexec", sceKernelLoadExecBufferVSHFromHost);
+#endif
 
 #if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103
 extern u8 D_00002E48[];
@@ -560,7 +586,33 @@ void sceKernelLoadExecBufferPlain0(s32 size, void *buf, s32 argsize, void *argp)
 INCLUDE_ASM("nonmatchings/loadexec", sceKernelLoadExecBufferPlain0);
 #endif
 
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103
+s32 sceKernelLoadExecBufferPlain(s32 size, void *buf, LoadExecParam *param)
+{
+    LoadExecOpt opt;
+
+    opt.size = sizeof(opt);
+    opt.path = NULL;
+    opt.key = NULL;
+    opt.unk10 = 0;
+    opt.unk14 = 0;
+    opt.unk1C = 0;
+    if (param != NULL) {
+        opt.args = param->args;
+        opt.argp = param->argp;
+    } else {
+        opt.args = 0;
+        opt.argp = NULL;
+    }
+    if (opt.key == NULL && opt.path == NULL)
+        opt.key = D_00002E40;
+    if (opt.path == NULL)
+        opt.path = D_00002E48;
+    return func_00001B64(0x100, size, (s32)buf, (s32)&opt, 0x10000);
+}
+#else
 INCLUDE_ASM("nonmatchings/loadexec", sceKernelLoadExecBufferPlain);
+#endif
 #endif
 
 #if FW_VERSION < 150

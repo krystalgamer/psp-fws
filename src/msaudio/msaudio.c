@@ -420,7 +420,31 @@ INCLUDE_RODATA("nonmatchings/msaudio", D_000069F0);
 
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioInit);
 
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 151
+M2C_UNK sceMSAudioEnd(void)
+{
+    s32 ret = 0x8050800F;
+
+    if (D_00003080.state != 0) {
+        ret = func_00001A58();
+        if (ret >= 0) {
+            ret = func_0000035C(&D_00003080.slots[0].unk0);
+            if (ret >= 0) {
+                ret = func_0000035C(&D_00003080.sema);
+                if (ret >= 0) {
+                    ret = sceMgrMSEnd();
+                    if (ret >= 0)
+                        sceMgrEnd();
+                }
+            }
+        }
+    }
+    D_00003080.state = 0;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioEnd);
+#endif
 
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioAuth);
 
@@ -541,7 +565,27 @@ s32 sceMSAudioEndFringe(void) {
 
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioDecryptTrack);
 
+#if FW_VERSION == 100
+s32 sceMSAudioInvalidateICV(void)
+{
+    s32 ret = 0x80508005;
+
+    if (D_00003080.state >= 3) {
+        ret = sceMgrMSInvalidateICV(D_00003080.slots[0].id);
+        if (ret < 0) {
+            if (ret != (s32)0x80504003)
+                ret = func_00000000(ret);
+            else
+                ret = 0;
+        }
+    }
+    if (ret == (s32)0x80508007 || ret == (s32)0x80508008)
+        D_00003080.state = 1;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioInvalidateICV);
+#endif
 
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioReadMACList);
 
