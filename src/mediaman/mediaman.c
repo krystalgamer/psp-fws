@@ -588,12 +588,6 @@ s32 sceUmdGetDiscInfo(s32 *arg0) {
 s32 sceUmdGetDetectUMDCallBackId(void) {
     return D_00001004;
 }
-
-INCLUDE_ASM("nonmatchings/mediaman", sceUmdCheckMedium);
-
-INCLUDE_ASM("nonmatchings/mediaman", sceUmdWaitDriveStat);
-
-INCLUDE_ASM("nonmatchings/mediaman", sceUmdCancelWaitDriveStat);
 #endif
 
 #if FW_VERSION < 150
@@ -862,24 +856,41 @@ INCLUDE_ASM("nonmatchings/mediaman", sceUmdGetDiscInfo);
 s32 sceUmdGetDetectUMDCallBackId(void) {
     return D_0000132C;
 }
-
-INCLUDE_ASM("nonmatchings/mediaman", sceUmdCheckMedium);
-
-INCLUDE_ASM("nonmatchings/mediaman", sceUmdWaitDriveStat);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/mediaman", sceUmdGetDriveStat);
-#endif
+s32 sceUmdCheckMedium(void) {
+    s32 ret;
+    u32 oldK1 = shiftK1Noreorder();
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-void sceUmdGetDriveStat(void) {
-    sceUmdGetDriveStatus();
+    ret = sceUmdIsUMD();
+    setK1(oldK1);
+    return ret;
 }
+#else
+INCLUDE_ASM("nonmatchings/mediaman", sceUmdCheckMedium);
 #endif
 
-#if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/mediaman", sceUmdGetErrorStat);
+INCLUDE_ASM("nonmatchings/mediaman", sceUmdWaitDriveStat);
+
+#if FW_VERSION < 150
+s32 sceUmdGetDriveStat(void) {
+    s32 ret;
+    u32 oldK1 = shiftK1Noreorder();
+
+    ret = sceUmdGetDriveStatus();
+    setK1(oldK1);
+    return ret;
+}
+
+s32 sceUmdGetErrorStat(void) {
+    s32 ret;
+    u32 oldK1 = shiftK1Noreorder();
+
+    ret = func_00001928();
+    setK1(oldK1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 103
@@ -974,13 +985,11 @@ void sceUmdUnuseUMDDetectIntr(void) {
 }
 
 INCLUDE_ASM("nonmatchings/mediaman", func_0000235C);
-#endif
-
-#if FW_VERSION >= 282
+#else
 INCLUDE_ASM("nonmatchings/mediaman", sceUmdCancelWaitDriveStat);
 
-void sceUmdGetDriveStat(void) {
-    sceUmdGetDriveStatus();
+s32 sceUmdGetDriveStat(void) {
+    return sceUmdGetDriveStatus();
 }
 
 INCLUDE_ASM("nonmatchings/mediaman", sceUmdGetErrorStat);
