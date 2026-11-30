@@ -1184,7 +1184,23 @@ INCLUDE_ASM("nonmatchings/umdman", func_00002884);
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/umdman", func_00004B24);
 
-INCLUDE_ASM("nonmatchings/umdman", func_00004BB4);
+s32 func_00004BB4(s32 cmd, SceUmdDrive *drive, void *param) {
+    s32 ret;
+    switch (cmd) {
+    case 0x28:
+        ret = func_000054FC(cmd, drive, param);
+        break;
+    case 0xF1:
+        ret = sceUmdManLPNCreateCmd(cmd, drive, param);
+        break;
+    default:
+        return 0x8021101D;
+    }
+    if (ret != 0) {
+        return ret;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/umdman", func_00004C0C);
 #endif
@@ -6391,7 +6407,10 @@ INCLUDE_ASM("nonmatchings/umdman", func_0000606C);
 INCLUDE_ASM("nonmatchings/umdman", func_0000617C);
 #endif
 
-INCLUDE_ASM("nonmatchings/umdman", func_00006250);
+s32 func_00006250(s32 *p) {
+    func_00005CBC(p[0], p[6], p[1], p[7], p[2], p[8], p[3], p[9], p[4], p[10], p[5], p[11]);
+    return 0;
+}
 
 #if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/umdman", func_000067DC);
@@ -8068,8 +8087,8 @@ INCLUDE_ASM("nonmatchings/umdman", func_00008E28);
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManLPNSetVersion);
 
-M2C_UNK *sceUmdManLPNGetVersion(void) {
-    return &D_0000FC80;
+u32 *sceUmdManLPNGetVersion(void) {
+    return D_0000FC80;
 }
 
 s32 func_0000B5A4(const SceUmdBlock256 *src) {
