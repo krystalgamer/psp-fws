@@ -100,9 +100,7 @@ s32 sceNetAdhocctlTerm(void) {
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlTerm);
-#endif
-
-#if FW_VERSION <= 152
+#else
 static inline int check_group_name(const struct SceNetAdhocctlGroupName *group_name)
 {
 	int i;
@@ -115,6 +113,7 @@ static inline int check_group_name(const struct SceNetAdhocctlGroupName *group_n
 	}
 	return i;
 }
+
 int sceNetAdhocctlConnect(const struct SceNetAdhocctlGroupName *group_name)
 {
 	int ret;
@@ -126,11 +125,11 @@ int sceNetAdhocctlConnect(const struct SceNetAdhocctlGroupName *group_name)
 	}
 	return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlConnect);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlConnect);
+#else
 int sceNetAdhocctlCreate(const struct SceNetAdhocctlGroupName *group_name)
 {
 	int ret;
@@ -142,12 +141,11 @@ int sceNetAdhocctlCreate(const struct SceNetAdhocctlGroupName *group_name)
 	}
 	return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlCreate);
 #endif
 
-#if FW_VERSION < 201
-#if FW_VERSION <= 152
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlCreate);
+#else
 int sceNetAdhocctlJoin(const struct SceNetAdhocctlScanInfo *scan_info)
 {
 	int ret;
@@ -162,11 +160,7 @@ int sceNetAdhocctlJoin(const struct SceNetAdhocctlScanInfo *scan_info)
 	}
 	return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlJoin);
-#endif
 
-#if FW_VERSION <= 152
 int sceNetAdhocctlJoinEnterGameMode(const struct SceNetAdhocctlGroupName *group_name, const struct SceNetEtherAddr *host, int timeout, int flags)
 {
 	int ret;
@@ -180,45 +174,40 @@ int sceNetAdhocctlJoinEnterGameMode(const struct SceNetAdhocctlGroupName *group_
 	}
 	return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlJoinEnterGameMode);
-#endif
-#endif
 
-#if FW_VERSION <= 152
 int sceNetAdhocctlScan(void)
 {
 	if (D_000062B0 == 0)
 		return ERR_NOT_INITIALIZED;
 	return func_00002F2C();
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlScan);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlScan);
+#else
 int sceNetAdhocctlDisconnect(void)
 {
 	if (D_000062B0 == 0)
 		return ERR_NOT_INITIALIZED;
 	return func_000020A8();
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlDisconnect);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlDisconnect);
+#else
 int sceNetAdhocctlExitGameMode(void)
 {
 	if (D_000062B0 == 0)
 		return ERR_NOT_INITIALIZED;
 	return func_000020F0();
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlExitGameMode);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlExitGameMode);
+#else
 int sceNetAdhocctlAddHandler(sceNetAdhocctlHandler handler, void *arg)
 {
 	int ret;
@@ -235,18 +224,20 @@ int sceNetAdhocctlAddHandler(sceNetAdhocctlHandler handler, void *arg)
 	}
 	return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlAddHandler);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlAddHandler);
+#else
 int sceNetAdhocctlDelHandler(int id)
 {
 	if (D_000062B0 == 0)
 		return ERR_NOT_INITIALIZED;
 	return func_0000220C(id);
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlDelHandler);
 #endif
 
@@ -336,7 +327,6 @@ s32 sceNetAdhocctlGetAdhocId(void *arg0) {
     return var_v0;
 }
 
-#if FW_VERSION <= 152
 int sceNetAdhocctlGetPeerList(int *buflen, void *buf)
 {
 	int ret;
@@ -352,11 +342,7 @@ int sceNetAdhocctlGetPeerList(int *buflen, void *buf)
 	}
 	return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlGetPeerList);
-#endif
 
-#if FW_VERSION <= 152
 int sceNetAdhocctlGetAddrByName(const struct SceNetAdhocctlNickname *nickname, int *buflen, void *buf)
 {
 	int ret;
@@ -372,12 +358,7 @@ int sceNetAdhocctlGetAddrByName(const struct SceNetAdhocctlNickname *nickname, i
 	}
 	return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlGetAddrByName);
-#endif
-#endif
 
-#if FW_VERSION <= 152
 int sceNetAdhocctlGetNameByAddr(const struct SceNetEtherAddr *addr, struct SceNetAdhocctlNickname *nickname)
 {
 	if (D_000062B0 == 0)
@@ -386,11 +367,11 @@ int sceNetAdhocctlGetNameByAddr(const struct SceNetEtherAddr *addr, struct SceNe
 		return ERR_INVALID_ARG;
 	return _sce_pspnet_adhoc_prp_get_name_by_addr(addr, nickname);
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlGetNameByAddr);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlGetNameByAddr);
+#else
 s32 sceNetAdhocctlGetParameter(void *arg0) {
     s32 var_v0;
 
@@ -403,22 +384,22 @@ s32 sceNetAdhocctlGetParameter(void *arg0) {
     }
     return var_v0;
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlGetParameter);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlGetParameter);
+#else
 int sceNetAdhocctlGetScanInfo(int *buflen, void *buf)
 {
 	if (D_000062B0 == 0)
 		return ERR_NOT_INITIALIZED;
 	return func_000019B8(buflen, buf);
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlGetScanInfo);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlGetScanInfo);
+#else
 s32 sceNetAdhocctlGetGameModeInfo(void *arg0) {
     s32 var_v0;
 
@@ -431,11 +412,11 @@ s32 sceNetAdhocctlGetGameModeInfo(void *arg0) {
     }
     return var_v0;
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlGetGameModeInfo);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlGetGameModeInfo);
+#else
 int sceNetAdhocctl_lib_EFA6AEAF(const struct gm_param *param, int num, const struct SceNetEtherAddr *macs, int timeout, int flags)
 {
 	int ret;
@@ -453,11 +434,11 @@ int sceNetAdhocctl_lib_EFA6AEAF(const struct gm_param *param, int num, const str
 end:
 	return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctl_lib_EFA6AEAF);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctl_lib_EFA6AEAF);
+#else
 int sceNetThreadExitDeleteEventFlag(const struct gm_param *param, const struct SceNetEtherAddr *host, int timeout, int flags)
 {
 	int ret;
@@ -475,7 +456,9 @@ int sceNetThreadExitDeleteEventFlag(const struct gm_param *param, const struct S
 end:
 	return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetThreadExitDeleteEventFlag);
 #endif
 
@@ -700,10 +683,7 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000019B8);
 
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00001720);
-#endif
 
-#if FW_VERSION < 282
-#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103
 s32 func_000018F8(void)
 {
 	struct adhocctl_ctx *p = &D_000063F4;
@@ -731,9 +711,10 @@ s32 func_000018F8(void)
 end:
 	return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000018F8);
 #endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000018F8);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -817,8 +798,9 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000027C8);
 
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000020F0);
+#endif
 
-#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103
+#if FW_VERSION < 150
 int func_00002138(sceNetAdhocctlHandler handler, void *arg, int *id)
 {
 	struct adhocctl_ctx *p = &D_000063F4;
@@ -843,13 +825,13 @@ end:
 	sceKernelSignalSema(p->sema, 1);
 	return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00002138);
-#endif
 #endif
 
-#if FW_VERSION < 282
-#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00002138);
+#endif
+
+#if FW_VERSION < 150
 int func_0000220C(int id)
 {
 	struct adhocctl_ctx *p = &D_000063F4;
@@ -864,12 +846,11 @@ int func_0000220C(int id)
 	sceKernelSignalSema(p->sema, 1);
 	return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_0000220C);
-#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_0000220C);
+
 s32 func_000023B4(s32 *arg0) {
     *arg0 = D_00006400;
     return 0;
@@ -1180,7 +1161,6 @@ s32 module_stop(void) {
     return 0;
 }
 
-#if FW_VERSION <= 152
 char func_000048CC(char c)
 {
 	int f = D_00006360[c + 1];
@@ -1189,11 +1169,7 @@ char func_000048CC(char c)
 		c -= 0x20;
 	return c;
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000048CC);
-#endif
 
-#if FW_VERSION <= 152
 char func_000048F8(char c)
 {
 	int f = D_00006360[c + 1];
@@ -1202,18 +1178,11 @@ char func_000048F8(char c)
 		c += 0x20;
 	return c;
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000048F8);
-#endif
 
-#if FW_VERSION <= 152
 char func_00004924(int c)
 {
 	return D_00006360[c + 1];
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00004924);
-#endif
 
 M2C_UNK *func_00004938(void) {
     return &D_00006361;
@@ -1318,6 +1287,8 @@ void *func_00004A64(void *s, int c, int n) {
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00005050);
+
+INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00005098);
 #endif
 
 #if FW_VERSION < 151
@@ -1351,7 +1322,17 @@ void func_00004AF4(void *s, s32 n) {
 }
 
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00004B1C);
+#endif
 
+#if FW_VERSION < 151
+INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00004B9C);
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00005164);
+#endif
+
+#if FW_VERSION < 201
 char *func_00004BCC(const char *s, int c) {
     const char *p;
 
