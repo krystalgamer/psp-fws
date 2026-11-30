@@ -607,9 +607,23 @@ void PartitionServiceInit(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysmem", PartitionServiceInit);
+#if FW_VERSION == 150
+/* 1.50: the partition UID function table (g_PartFuncs in 1.00-1.03) */
+extern SceSysmemUidLookupFunc D_0000F370[];
 
+void PartitionServiceInit(void) {
+    if (sceKernelCreateUIDtype("SceSysmemMemoryPartition", sizeof(SceSysmemMemoryPartition), D_0000F370, NULL, &g_PartType) != 0) {
+        Kprintf(D_0000AEE4, D_0000AED8, "PartitionServiceInit", 152);
+        sceKernelAssert(0, 0);
+    }
+}
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/sysmem", PartitionServiceInit);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysmem", func_00001244);
 
 INCLUDE_RODATA("nonmatchings/sysmem", D_0000DE5C);
@@ -629,8 +643,16 @@ INCLUDE_ASM("nonmatchings/sysmem", func_0000125C);
 INCLUDE_ASM("nonmatchings/sysmem", func_00001458);
 
 INCLUDE_ASM("nonmatchings/sysmem", _DeleteMemoryPartition);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/sysmem", func_00001644);
+#endif
+
+#if FW_VERSION == 100
+s32 func_00001644(void) {
+    return 0x80020002;
+}
 #endif
 
 #if FW_VERSION < 201

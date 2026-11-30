@@ -699,7 +699,9 @@ INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00006240);
 #endif
 
 #if FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_000041D0);
+s32 func_000041D0(void) {
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 282
