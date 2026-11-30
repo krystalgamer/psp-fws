@@ -8,11 +8,9 @@
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00000000);
 #endif
 
-#if FW_VERSION > 152
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00000024);
-#endif
 
-#if FW_VERSION > 152
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000000AC);
 #endif
 
@@ -843,9 +841,15 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001AD8);
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001D4C);
 #endif
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001DD4);
+void func_00001DD4(M2C_UNK **arg0) {
+    func_0000312C();
+    *arg0 = &D_000043B8;
+}
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001E04);
+void func_00001E04(M2C_UNK **arg0) {
+    func_0000312C();
+    *arg0 = &D_000043B8;
+}
 
 #if FW_VERSION < 282
 void func_000019A8(void) {
