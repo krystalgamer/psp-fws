@@ -822,7 +822,21 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00012950);
 #if FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00012C64);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00012C98);
+s32 func_00012C98(void *arg0, s32 *arg1, s32 *arg2) {
+    s32 var_v0;
+
+    var_v0 = 0x80084002;
+    if (arg0 != NULL) {
+        if (arg2 != NULL) {
+            *arg2 = M2C_FIELD(arg0, s32 *, 0x138);
+        }
+        if (arg1 != NULL) {
+            *arg1 = M2C_FIELD(arg0, s32 *, 0x134);
+        }
+        var_v0 = 0;
+    }
+    return var_v0;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00012CD0);
 #endif
