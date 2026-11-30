@@ -1515,7 +1515,9 @@ INCLUDE_ASM("nonmatchings/mgr_seed", func_00005324);
 #endif
 
 #if FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/mgr_seed", func_000053B0);
+s32 func_000053B0(s32 fd, u8 *buf, s32 mode) {
+    return func_00005834(sceIoIoctl(fd, (mode == 0) ? 0x2125803 : 0x213D020, &mode, 4, (mode != 0) ? buf : buf + 0x1A0, 0x200));
+}
 #endif
 
 #if FW_VERSION >= 340
