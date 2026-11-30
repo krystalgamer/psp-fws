@@ -387,7 +387,25 @@ fail:
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 282
+#if FW_VERSION >= 152 && FW_VERSION < 271
+s32 func_00001068(void) {
+    D_00002720.fplId = sceKernelCreateFpl("SceIrdaDriver", 1, 1, D_00002720.unk38, 2, NULL);
+    if (D_00002720.fplId < 0)
+        return 0x802A0006;
+    if (sceKernelTryAllocateFpl(D_00002720.fplId, &D_00002720.buf2) < 0)
+        return 0x802A0006;
+    if (sceKernelTryAllocateFpl(D_00002720.fplId, &D_00002720.buf1) < 0)
+        return 0x802A0006;
+    sceKernelRegisterIntrHandler(0x25, 1, func_00002018, &D_00002720, 0);
+    sceKernelEnableIntr(0x25);
+    D_00002720.evfId = sceKernelCreateEventFlag("SceIrdaDriver", 0x201, 0, 0);
+    if (D_00002720.evfId < 0)
+        return 0x802A0006;
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/sircs", func_00001068);
 #endif
 
