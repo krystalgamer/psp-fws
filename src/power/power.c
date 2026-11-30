@@ -72,7 +72,29 @@ INCLUDE_ASM("nonmatchings/power", scePowerUnregisterCallback);
 INCLUDE_ASM("nonmatchings/power", scePowerSetCallbackMode);
 
 INCLUDE_ASM("nonmatchings/power", scePowerGetCallbackMode);
-#else
+#endif
+
+#if FW_VERSION < 152
+s32 scePowerUnregitserCallback(s32 slot) {
+    u32 oldK1;
+
+    oldK1 = shiftK1Noreorder();
+    if (slot < 0) {
+        setK1(oldK1);
+        return 0x80000102;
+    }
+    if (k1IsUserMode() && slot >= 16) {
+        setK1(oldK1);
+        return 0x80000023;
+    }
+    if (g_Power.powerCallbackCBs[slot].cbid >= 0)
+        g_Power.powerCallbackCBs[slot].cbid = -1;
+    setK1(oldK1);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/power", scePowerUnregitserCallback);
 #endif
 
