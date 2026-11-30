@@ -446,6 +446,7 @@ s32 func_0000A5D0(s32 arg0);
 s32 func_0000A5FC(s32 arg0);
 s32 func_0000A6B4(s32 arg0);
 s32 func_0000AA28(s32 arg0, s32 arg1);
+s32 func_0000AAD8(u32 intrNum, s32 *state);
 s32 func_0000AD04(s32 arg0, s32 arg1);
 s32 func_0000C690(void);
 void func_0000C88C(u8 *arg0, u8 *arg1, u32 arg2);
