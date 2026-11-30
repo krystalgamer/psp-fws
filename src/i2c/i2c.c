@@ -412,6 +412,34 @@ s32 func_00001264(void) {
 INCLUDE_ASM("nonmatchings/i2c", func_00001264);
 #endif
 
+#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 282)
+s32 func_000012BC(void) {
+    s32 v;
+
+    *(volatile u32 *)0xBE20001C = 1;
+    while (*(volatile u32 *)0xBE20001C & 0x8000)
+        sceKernelDelayThread(100);
+    *(volatile u32 *)0xBE20002C = 1;
+    v = D_000015B0.unkC;
+    if (*(volatile u32 *)0xBE200010 != v) {
+        while (*(volatile u32 *)0xBE200010 & 0x8000)
+            sceKernelDelayThread(100);
+        *(volatile u32 *)0xBE200010 = v;
+        while (*(volatile u32 *)0xBE200010 & 0x8000)
+            sceKernelDelayThread(100);
+    }
+    v = D_000015B0.unk10;
+    if (*(volatile u32 *)0xBE200014 != v) {
+        while (*(volatile u32 *)0xBE200014 & 0x8000)
+            sceKernelDelayThread(100);
+        *(volatile u32 *)0xBE200014 = v;
+        while (*(volatile u32 *)0xBE200014 & 0x8000)
+            sceKernelDelayThread(100);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/i2c", func_000012BC);
+#endif
 
 INCLUDE_RODATA("nonmatchings/i2c", D_000016E0);
