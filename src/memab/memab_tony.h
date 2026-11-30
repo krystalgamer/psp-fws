@@ -32,6 +32,11 @@ extern u8 D_00002B80[];
 extern u8 *D_00002870;
 extern u8 *D_00002874;
 
+int sceUtilsBufferCopyWithRange(void *out, int outsize, void *in, int insize, int cmd);
+int sceIdStorageLookup(int key, int offset, void *buf, int len);
+int sceKernelDeleteSema(int id);
+int sceKernelSignalSema(int id, int n);
+int sceKernelWaitSema(int id, int n, unsigned int *timeout);
 
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
@@ -96,3 +101,4 @@ static inline int memab_memcmp(const s8 *a, const s8 *b, int n)
 	} while (0)
 
 #endif
+

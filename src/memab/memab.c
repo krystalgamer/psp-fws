@@ -1,6 +1,6 @@
 #include "common.h"
 #include "memab_decls.h"
-#if FW_VERSION < 104
+#if FW_VERSION <= 152
 #include "memab_tony.h"
 #endif
 
@@ -137,13 +137,29 @@ INCLUDE_ASM("nonmatchings/memab", func_00000708);
 INCLUDE_ASM("nonmatchings/memab", func_000008C4);
 
 #if FW_VERSION < 352
+#if FW_VERSION < 104
+int module_start(void)
+{
+	D_000028E0 = sceKernelCreateSema("SceMemab", 0, 1, 1, 0);
+	return D_000028E0 < 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/memab", module_start);
+#endif
 #else
 INCLUDE_ASM("nonmatchings/memab", module_start);
 #endif
 
 #if FW_VERSION < 352
+#if FW_VERSION < 104
+int module_stop(void)
+{
+	sceKernelDeleteSema(D_000028E0);
+	return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/memab", module_stop);
+#endif
 #else
 INCLUDE_ASM("nonmatchings/memab", module_stop);
 #endif

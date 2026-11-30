@@ -5,19 +5,7 @@
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "libatrac3plus_decls.h"
-#if FW_VERSION == 152
-#include "libatrac3plus_tony.h"
-#endif
-#if FW_VERSION == 150
-#include "libatrac3plus_tony.h"
-#endif
-#if FW_VERSION == 103
-#include "libatrac3plus_tony.h"
-#endif
-#if FW_VERSION == 102
-#include "libatrac3plus_tony.h"
-#endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 #include "libatrac3plus_tony.h"
 #endif
 

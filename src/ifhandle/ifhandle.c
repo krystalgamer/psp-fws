@@ -6,13 +6,7 @@
 #include "common.h"
 #include "k1.h"
 #include "ifhandle_decls.h"
-#if FW_VERSION < 104
-#include "ifhandle_tony.h"
-#endif
-#if FW_VERSION == 150
-#include "ifhandle_tony.h"
-#endif
-#if FW_VERSION < 104
+#if FW_VERSION <= 152
 #include "ifhandle_tony.h"
 #endif
 
