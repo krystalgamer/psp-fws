@@ -38,4 +38,3 @@ void func_0000CE2C(M2C_UNK **arg0) {
     *arg0 = &D_00022508;
 }
 #endif
-

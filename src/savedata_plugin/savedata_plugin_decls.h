@@ -28,6 +28,7 @@ namespace paf {
 class PhHandler {
 public:
     int KillTimerCB(int);
+    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
 };
 }
 extern "C++" {
@@ -61,6 +62,48 @@ namespace vsh {
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV14Class_00021038 is data (vptr = label - 8 + 8) */
+class Class_00021038 {
+public:
+    Class_00021038();
+    virtual ~Class_00021038();
+};
+#endif
+
+#ifdef __cplusplus
+/* destructor inline (only resets the vptr in derived dtors); vtable _ZTV14Class_00021DD0 is data */
+class Class_00021DD0 {
+public:
+    virtual ~Class_00021DD0() {}
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00020A08 is data (vptr = label - 8 + 8) */
+class Class_00020A08 : public Class_00021DD0 {
+public:
+    virtual ~Class_00020A08();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00021DC0 is data (vptr = label - 8 + 8) */
+class Class_00021DC0 : public Class_00021DD0 {
+public:
+    virtual ~Class_00021DC0();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00022070 is data (vptr = label - 8 + 8) */
+class Class_00022070 : public Class_00021038 {
+public:
+    Class_00022070();
+    virtual ~Class_00022070();
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_000224C8 is data (vptr = label - 8 + 8) */
 class Class_000224C8 {
 public:
@@ -83,7 +126,18 @@ public:
     u8 pad4[0x4];
     s32 unk8;
     s32 unkC;
+    Class_00022578();
+    Class_00022578(s32 arg1);
     virtual ~Class_00022578();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000212C0 is data (vptr = label - 8 + 8) */
+class Class_000212C0 : public Class_00022578 {
+public:
+    Class_000212C0(s32 arg1, s32 arg2);
+    virtual ~Class_000212C0();
 };
 #endif
 
@@ -115,6 +169,14 @@ public:
     s8 unk1C;
     Class_00021E38(s32 arg1);
     virtual ~Class_00021E38();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000226B8 is data (vptr = label - 8 + 8) */
+class Class_000226B8 {
+public:
+    virtual ~Class_000226B8();
 };
 #endif
 
@@ -802,13 +864,20 @@ typedef float f32;
 typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
+typedef struct Class_00020A08 Class_00020A08;
+typedef struct Class_00021038 Class_00021038;
+typedef struct Class_000212C0 Class_000212C0;
+typedef struct Class_00021DC0 Class_00021DC0;
+typedef struct Class_00021DD0 Class_00021DD0;
 typedef struct Class_00021E38 Class_00021E38;
+typedef struct Class_00022070 Class_00022070;
 typedef struct Class_00022488 Class_00022488;
 typedef struct Class_000224C8 Class_000224C8;
 typedef struct Class_00022508 Class_00022508;
 typedef struct Class_00022560 Class_00022560;
 typedef struct Class_00022578 Class_00022578;
 typedef struct Class_000226A0 Class_000226A0;
+typedef struct Class_000226B8 Class_000226B8;
 typedef struct Class_000226D0 Class_000226D0;
 typedef struct Class_00022B58 Class_00022B58;
 typedef struct Class_00022B58_2 Class_00022B58_2;
@@ -817,12 +886,33 @@ typedef struct MessageDialog MessageDialog;
 typedef struct PhAppear PhAppear;
 typedef struct PhHandler PhHandler;
 typedef struct PhSRender PhSRender;
+struct Class_00020A08 {
+    void *vptr;
+};
+struct Class_00021038 {
+    void *vptr;
+};
+struct Class_000212C0 {
+    void *vptr;
+    u8 pad4[0x4];
+    s32 unk8;
+    s32 unkC;
+};
+struct Class_00021DC0 {
+    void *vptr;
+};
+struct Class_00021DD0 {
+    void *vptr;
+};
 struct Class_00021E38 {
     void *vptr;
     s32 unk4;
     u8 pad8[0x10];
     s32 unk18;
     s8 unk1C;
+};
+struct Class_00022070 {
+    void *vptr;
 };
 struct Class_00022488 {
     void *vptr;
@@ -848,6 +938,9 @@ struct Class_00022578 {
 struct Class_000226A0 {
     void *vptr;
     s32 unk4;
+};
+struct Class_000226B8 {
+    void *vptr;
 };
 struct Class_000226D0 {
     void *vptr;
@@ -977,14 +1070,42 @@ M2C_UNK Heap_Free(s32, M2C_UNK, s32);
 M2C_UNK Job_Cancel(M2C_UNK, s32);
 s32 Job_Start(M2C_UNK, M2C_UNK *, void *, M2C_UNK, M2C_UNK, M2C_UNK *);
 s32 Job_isCanceled(s32);
+#if FW_VERSION == 100
+void _ZN14Class_00020A08D0Ev(s32 **arg0);
+#endif
+#if FW_VERSION == 100
+void _ZN14Class_00020A08D1Ev(void *arg0);
+#endif
+void _ZN14Class_00021038C2Ev(void *self);
+void _ZN14Class_00021038D0Ev(M2C_UNK **arg0);
+void _ZN14Class_00021038D1Ev(M2C_UNK **arg0);
+s32 _ZN14Class_00021038D2Ev(s32 arg0);
+void _ZN14Class_000212C0C1Eii(s32 arg0, s32 arg1, s32 arg2);
+void _ZN14Class_000212C0C2Eii(s32 arg0, s32 arg1, s32 arg2);
+#if FW_VERSION == 100
+void _ZN14Class_00021DC0D0Ev(s32 **arg0);
+#endif
+#if FW_VERSION == 100
+void _ZN14Class_00021DC0D1Ev(void *arg0);
+#endif
 void _ZN14Class_00021E38C1Ei(s32 arg0, s32 arg1);
 void _ZN14Class_00021E38C2Ei(s32 arg0, s32 arg1);
+void _ZN14Class_00022070C1Ev(M2C_UNK **arg0);
+void _ZN14Class_00022070C2Ev(M2C_UNK **arg0);
+void _ZN14Class_00022070D0Ev(M2C_UNK **arg0);
+void _ZN14Class_00022070D1Ev(M2C_UNK **arg0);
+void _ZN14Class_00022070D2Ev(M2C_UNK **arg0);
 void _ZN14Class_00022488D0Ev(M2C_UNK **arg0);
 void _ZN14Class_00022488D1Ev(M2C_UNK **arg0);
 void _ZN14Class_00022488D2Ev(M2C_UNK **arg0);
 void _ZN14Class_00022508D1Ev(M2C_UNK **arg0);
+void _ZN14Class_00022578C1Ei(struct Unk_func_000040AC_0 *arg0, s32 arg1);
+s32 _ZN14Class_00022578C2Ei(s32, s32);
 void _ZN14Class_000226A0C1Ei(struct Unk_func_0000FB84_0 *arg0, s32 arg1);
 s32 _ZN14Class_000226A0C2Ei(s32, s32);
+void _ZN14Class_000226B8D0Ev(M2C_UNK **arg0);
+void _ZN14Class_000226B8D1Ev(M2C_UNK **arg0);
+void _ZN14Class_000226B8D2Ev(M2C_UNK **arg0);
 void _ZN14Class_000226D0D0Ev(M2C_UNK **arg0);
 void _ZN14Class_000226D0D1Ev(M2C_UNK **arg0);
 s32 _ZN14Class_000226D0D2Ev(s32);
@@ -997,11 +1118,7 @@ M2C_UNK _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(M2C_UNK *, s32, M2C
 void _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_(s32 *arg0, s32 arg1);
 M2C_UNK _ZN3paf8PhWidget10SetTimeoutEifPFvPS0_PNS_7PhTimerEiPvES4_(f32, M2C_UNK, M2C_UNK, M2C_UNK *, s32);
 M2C_UNK _ZN3paf9PhHandler11KillTimerCBEi(M2C_UNK, M2C_UNK);
-M2C_UNK _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(M2C_UNK, s32, M2C_UNK *, void *);
 M2C_UNK _ZNK3paf4View10GetTextureEPKc(s32 *, s32, const char *);
-#if FW_VERSION == 100
-void *_ZNK3paf4View8PageRootEPKc(s32, s8 *);
-#endif
 M2C_UNK _ZdaPv(s32);
 M2C_UNK _ZdlPv(M2C_UNK **);
 M2C_UNK func_00000000(...);

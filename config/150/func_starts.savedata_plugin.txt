@@ -103,7 +103,6 @@ func_00003D40 = 0x0000420C; // type:func
 func_00003DA0 = 0x0000426C; // type:func
 func_00003DF8 = 0x000042C4; // type:func
 func_00003E58 = 0x00004324; // type:func
-func_000056EC = 0x00005F54; // type:func
 func_000095E4 = 0x0000A398; // type:func
 func_0000B6D0 = 0x0000C87C; // type:func
 func_0000CAD0 = 0x0000DB44; // type:func

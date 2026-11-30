@@ -393,7 +393,7 @@ void func_000139B8(void *arg0, M2C_UNK arg1) {
     } else {
         func_0000E28C(M2C_FIELD(arg0, s32 *, 0x18), arg1);
     }
-    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg1, 0x2000B, &func_00013A3C, arg0);
+    ((paf::PhHandler *) (arg1))->paf::PhHandler::SetCallBack(0x2000B, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_00013A3C), (void*) (arg0));
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_000139B8);
@@ -610,7 +610,13 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_0130A0", D_000227B8);
 
 #if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/savedata_plugin_0130A0", D_000212C0);
+#endif
 
+#if FW_VERSION == 100
+__asm__(".globl _ZTV14Class_000212C0\n_ZTV14Class_000212C0 = D_000212C0 - 8\n");
+#endif
+
+#if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/savedata_plugin_0130A0", D_00022738);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_0130A0", D_00021330);

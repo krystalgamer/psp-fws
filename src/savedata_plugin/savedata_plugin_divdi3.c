@@ -5,7 +5,6 @@
 #include "include_asm.h"
 
 #if FW_VERSION < 201
-
 struct rtx_def;
 typedef struct rtx_def *rtx;
 struct rtvec_def;

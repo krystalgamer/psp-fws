@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "savedata_plugin_decls.h"
 
@@ -341,13 +343,17 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_000003B0);
 
 #if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00020748);
+#endif
 
+#if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000048C);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000568);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000064C);
+#endif
 
+#if FW_VERSION == 100
 s32 func_00000764(void *arg0) {
     s32 temp_v0;
 
@@ -361,12 +367,6 @@ s32 func_00000764(void *arg0) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000048C);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000568);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000064C);
-
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00020768);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000764);
@@ -1626,17 +1626,15 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00003CE8);
 #endif
 
 #if FW_VERSION == 100
-void func_00003CE8(void *arg0) {
+Class_00020A08::~Class_00020A08() {
     s32 temp_v1;
 
-    temp_v1 = M2C_FIELD(arg0, s32 *, 8);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00020A08;
+    temp_v1 = M2C_FIELD(this, s32 *, 8);
     if (temp_v1 == 0) {
 
     } else {
-        Heap_Free(M2C_FIELD(arg0, s32 *, 0xC), 0, temp_v1);
+        Heap_Free(M2C_FIELD(this, s32 *, 0xC), 0, temp_v1);
     }
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00021DD0;
 }
 #endif
 
@@ -1644,60 +1642,26 @@ void func_00003CE8(void *arg0) {
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00003D40);
 #endif
 
-#if FW_VERSION == 100
-void func_00003D40(s32 **arg0) {
-    s32 temp_v1;
-
-    temp_v1 = M2C_FIELD(arg0, s32 *, 8);
-    M2C_FIELD(arg0, s32 **, 0) = &D_00020A08;
-    if (temp_v1 == 0) {
-
-    } else {
-        Heap_Free(M2C_FIELD(arg0, s32 *, 0xC), 0, temp_v1);
-    }
-    M2C_FIELD(arg0, s32 **, 0) = &D_00021DD0;
-    _ZdlPv(arg0);
-}
-#else
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00003DA0);
-#endif
-
-#if FW_VERSION == 100
-void func_00003DA0(void *arg0) {
+#else
+Class_00021DC0::~Class_00021DC0() {
     s32 temp_v1;
 
-    temp_v1 = M2C_FIELD(arg0, s32 *, 8);
-    M2C_FIELD(arg0, s32 **, 0) = &D_00021DC0;
+    temp_v1 = M2C_FIELD(this, s32 *, 8);
     if (temp_v1 == 0) {
 
     } else {
-        Heap_Free(M2C_FIELD(arg0, s32 *, 0xC), 0, temp_v1);
+        Heap_Free(M2C_FIELD(this, s32 *, 0xC), 0, temp_v1);
     }
-    M2C_FIELD(arg0, s32 **, 0) = &D_00021DD0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00003DF8);
-#endif
 
-#if FW_VERSION == 100
-void func_00003DF8(s32 **arg0) {
-    s32 temp_v1;
-
-    temp_v1 = M2C_FIELD(arg0, s32 *, 8);
-    M2C_FIELD(arg0, s32 **, 0) = &D_00021DC0;
-    if (temp_v1 == 0) {
-
-    } else {
-        Heap_Free(M2C_FIELD(arg0, s32 *, 0xC), 0, temp_v1);
-    }
-    M2C_FIELD(arg0, s32 **, 0) = &D_00021DD0;
-    _ZdlPv(arg0);
-}
-#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00003E58);
-#endif
-
-#if FW_VERSION == 100
+#else
 void func_00003E58(s32 **arg0) {
     *arg0 = &D_00021DD0;
 }
@@ -1774,11 +1738,19 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021DC0);
 #endif
 
 #if FW_VERSION == 100
+__asm__(".globl _ZTV14Class_00021DC0\n_ZTV14Class_00021DC0 = D_00021DC0 - 8\n");
+
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00020A08);
+
+__asm__(".globl _ZTV14Class_00020A08\n_ZTV14Class_00020A08 = D_00020A08 - 8\n");
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION >= 282
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021DD0);
+#endif
+
+#if FW_VERSION == 100
+__asm__(".globl _ZTV14Class_00021DD0\n_ZTV14Class_00021DD0 = D_00021DD0 - 8\n");
 #endif
 
 #if FW_VERSION < 201
@@ -2118,7 +2090,14 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_000066F4);
 
 #if FW_VERSION != 271
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00006854);
+#endif
 
+#if FW_VERSION < 271
+Class_00022070::Class_00022070() {
+}
+#endif
+
+#if FW_VERSION >= 282
 void func_000056EC(M2C_UNK **arg0) {
     func_0000D7F0();
     *arg0 = &D_00022070;
@@ -2131,14 +2110,7 @@ void func_00006920(M2C_UNK **arg0) {
 #endif
 
 #if FW_VERSION < 271
-void func_0000574C(M2C_UNK **arg0) {
-    *arg0 = &D_00022070;
-    func_0000D8E8((s32) arg0);
-}
-
-void func_00005774(M2C_UNK **arg0) {
-    *arg0 = &D_00022070;
-    func_0000D8E8((s32) arg0);
+Class_00022070::~Class_00022070() {
 }
 #endif
 
@@ -2203,14 +2175,6 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00006E5C);
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00006EF4);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00006F60);
-#endif
-
-#if FW_VERSION < 271
-void func_00006FF0(M2C_UNK **arg0) {
-    *arg0 = &D_00022070;
-    func_0000D8E8((s32) arg0);
-    operator delete((void *) (arg0));
-}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 271
@@ -2374,6 +2338,10 @@ void func_000068E0(s32 arg0) {
 
 #if FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00022070);
+#endif
+
+#if FW_VERSION < 271
+__asm__(".globl _ZTV14Class_00022070\n_ZTV14Class_00022070 = D_00022070 - 8\n");
 #endif
 
 #if FW_VERSION == 103
@@ -2915,7 +2883,7 @@ void func_00007900(s32 arg0, void *arg1) {
     void **temp_a0;
     void *temp_v0;
 
-    if ((arg1 != NULL) && (func_00010260(M2C_FIELD(arg1, s32 *, 0x2C)), temp_a0 = M2C_FIELD(arg1, void ***, 0x1C), temp_v0 = _ZNK3paf4View8PageRootEPKc(M2C_FIELD(*temp_a0, s32 (**)(void **), 0x24)(temp_a0), &D_000221AC), (temp_v0 != NULL))) {
+    if ((arg1 != NULL) && (func_00010260(M2C_FIELD(arg1, s32 *, 0x2C)), temp_a0 = M2C_FIELD(arg1, void ***, 0x1C), temp_v0 = ((M2C_UNK) ((paf::View *) (M2C_FIELD(*temp_a0, s32 (**)(void **), 0x24)(temp_a0)))->paf::View::PageRoot((char const*) (&D_000221AC))), (temp_v0 != NULL))) {
         if (arg0 == 0) {
             func_00007984(temp_v0, arg1);
         } else {

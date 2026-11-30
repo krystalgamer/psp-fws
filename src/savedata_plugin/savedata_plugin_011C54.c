@@ -36,6 +36,8 @@ __asm__(".globl _ZTV14Class_000226A0\n_ZTV14Class_000226A0 = D_000226A0 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_011C54", D_000226B8);
 
+__asm__(".globl _ZTV14Class_000226B8\n_ZTV14Class_000226B8 = D_000226B8 - 8\n");
+
 INCLUDE_RODATA("nonmatchings/savedata_plugin_011C54", D_000226C0);
 #endif
 
@@ -74,7 +76,17 @@ void func_0000F86C(s32 arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION == 100
+Class_000212C0::Class_000212C0(s32 arg1, s32 arg2) : Class_00022578(arg1) {
+    _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_((s32*) ((u8 *) this + 0x24), 0);
+    M2C_FIELD(this, s32 *, 0x28) = arg2;
+    M2C_FIELD(this, s32 *, 0x1C) = 0;
+    func_00011ED4(this);
+
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 271
 void func_0000F86C(s32 arg0, s32 arg1, s32 arg2) {
     func_0000F1A0(arg0, arg1);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000212C0;
@@ -96,7 +108,7 @@ void func_0000F8C4(s32 arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION >= 102 && FW_VERSION < 271
 void func_0000F8C4(s32 arg0, s32 arg1, s32 arg2) {
     func_0000F1A0(arg0, arg1);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000212C0;
@@ -107,11 +119,17 @@ void func_0000F8C4(s32 arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_0000F91C);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", _ZN14Class_000212C0D2Ev);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", _ZN14Class_000212C0D1Ev);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_0000F9A8_v100);
 #endif
 
@@ -123,8 +141,12 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00010BA8);
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00010984);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_0000FA34);
+#endif
+
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", _ZN14Class_000212C0D0Ev);
 #endif
 
 #if FW_VERSION != 271
