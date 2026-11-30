@@ -29,7 +29,9 @@ s32 sceNandCollectEcc(s32 a0, s32 a1) {
 INCLUDE_ASM("nonmatchings/reboot_012C04", func_00012EC8);
 
 #if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/reboot_012C04", func_000130A8);
+void func_000130A8(void) {
+    func_000135C4(1U, 1);
+}
 #else
 void func_00011C5C(void) {
     func_000135C4(1U, 1);

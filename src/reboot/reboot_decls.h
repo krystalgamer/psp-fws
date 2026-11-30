@@ -447,6 +447,12 @@ extern u8 D_00019690[];
 extern s32 D_0001B600;
 #endif
 extern LFlashDev D_0001D890;
+#if FW_VERSION == 150
+extern s32 D_0001D998;
+#endif
+#if FW_VERSION == 151
+extern s32 D_0001DA58;
+#endif
 extern u8 D_0001DA68[];
 extern u8 D_00029BE8[];
 extern M2C_UNK D_0002B79C;
@@ -460,6 +466,18 @@ M2C_UNK D_00013B50();
 #endif
 #if FW_VERSION == 100
 M2C_UNK D_00013B68();
+#endif
+#if FW_VERSION == 150
+M2C_UNK D_00015D0C();
+#endif
+#if FW_VERSION == 150
+M2C_UNK D_00015D24();
+#endif
+#if FW_VERSION == 151
+M2C_UNK D_00015DCC();
+#endif
+#if FW_VERSION == 151
+M2C_UNK D_00015DE4();
 #endif
 s32 Kprintf(const char *fmt, ...);
 s32 UFatChdir(s32 arg0, s32 arg1);
@@ -532,7 +550,7 @@ void func_00005290(u32 *p, s32 n);
 #if FW_VERSION == 151
 s32 func_00005E10(s32 arg0);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150 || FW_VERSION == 151
 s32 func_00005F60(void);
 #endif
 s32 func_00007140(void);
@@ -569,7 +587,7 @@ M2C_UNK func_0000AFCC(s32, M2C_UNK);
 M2C_UNK func_0000B148(s32, M2C_UNK, M2C_UNK);
 s32 func_0000BFFC(UFatUnit *unit);
 s32 func_0000C0B4(UFatUnit *unit, s32 cluster);
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150 || FW_VERSION == 151
 s32 func_0000CBB0(s32 arg0);
 #endif
 s32 func_0000D34C(UFatUnit *unit);
@@ -609,6 +627,9 @@ s32 func_00010EC8(void);
 const char *func_00011160(const char *s, s32 *out);
 s32 func_000113DC(u32 ppn, void *user, void *spare, u32 len, s32 mode);
 s32 func_000115B8(u32 ppn, void *user, void *spare, u32 len, s32 mode);
+#if FW_VERSION == 150 || FW_VERSION == 151
+s32 func_00011924(void);
+#endif
 s32 func_000119F0(void);
 s32 func_00011A80(s32 a0);
 s32 func_00011AB0(void);
@@ -618,6 +639,9 @@ void func_00011C5C(void);
 s32 func_00012BE0(void);
 s32 func_00012BEC(void);
 s32 func_00012BF8(void);
+#if FW_VERSION == 150 || FW_VERSION == 151
+void func_000130A8(void);
+#endif
 s32 func_0001318C(void);
 s32 func_000131AC(void);
 s32 func_000131CC(void);
