@@ -449,7 +449,36 @@ s32 func_00002420(struct Unk_func_00002420_0 *arg0) {
 }
 #endif
 
+#if FW_VERSION < 201
+s32 func_00002480(void *ctx)
+{
+    s32 count;
+    s32 n;
+    s32 size;
+    u8 *buf;
+    u16 len;
+
+    count = func_00003674(ctx, 5);
+    n = count * 6;
+    size = n + 10;
+    buf = (u8 *)func_00003104(size);
+    if (buf == NULL)
+        return 0x80410809;
+    buf[0] = 1;
+    buf[1] = 6;
+    len = __builtin_allegrex_wsbh((u16)(n + 6));
+    __builtin_memcpy(buf + 2, &len, 2);
+    __builtin_memcpy(buf + 4, &D_00003410, 6);
+    func_00002BD0(ctx, 5, buf + 10, &count);
+    if (M2C_FIELD(ctx, s32 *, 0x64) != 0)
+        func_00002824(M2C_FIELD(ctx, s32 *, 0x64));
+    M2C_FIELD(ctx, s32 *, 0x60) = size;
+    M2C_FIELD(ctx, u8 **, 0x64) = buf;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002480);
+#endif
 
 #if FW_VERSION < 151
 s32 func_00001C24(void *arg0, s32 arg1) {
