@@ -368,7 +368,26 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_000138C0);
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00013938);
 #endif
 
+#if FW_VERSION < 201
+void func_000139B8(void *arg0, M2C_UNK arg1) {
+    s32 temp_v0;
+
+    temp_v0 = M2C_FIELD(arg0, s32 *, 0x14);
+    if (temp_v0 == 0) {
+
+    } else {
+        func_0000DA2C(temp_v0);
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x18) == 0) {
+
+    } else {
+        func_0000E28C(M2C_FIELD(arg0, s32 *, 0x18), arg1);
+    }
+    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(arg1, 0x2000B, &func_00013A3C, arg0);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_000139B8);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00013A3C);
 

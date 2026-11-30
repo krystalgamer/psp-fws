@@ -6,7 +6,7 @@
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000000);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 extern "C" {
 typedef void (*crt_func_t)(void);
 extern unsigned char D_00022EC0;
@@ -20,6 +20,7 @@ extern void _Jv_RegisterClasses(void *) __attribute__((weak));
 void func_00000024(void);
 void func_000000AC(void);
 }
+
 void func_00000024(void)
 {
     crt_func_t f;
@@ -38,7 +39,7 @@ void func_00000024(void)
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000024);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 void func_000000AC(void)
 {
     if (__register_frame_info)
@@ -2887,7 +2888,13 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00009888);
 #endif
 
 #if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/savedata_plugin", func_00008448);
+void func_00008448(void *arg0) {
+    if (arg0 != NULL) {
+        func_00006504();
+        func_0000283C(arg0, 0x80101003);
+        func_00000B18(arg0, 0x80101003);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00008494);
 #else

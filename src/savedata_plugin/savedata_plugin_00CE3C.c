@@ -616,7 +616,19 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000D7F0);
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000D86C);
 #endif
 
+#if FW_VERSION < 271
+s32 func_0000D8E8(s32 arg0) {
+    s32 temp_s1;
+
+    (*(void **)(arg0)) = &D_00021038;
+    temp_s1 = arg0 + 0x24;
+    func_0000B420(temp_s1);
+    func_0000DDBC(temp_s1);
+    return func_0000E84C(arg0 + 4);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000D8E8);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000D924);
 
