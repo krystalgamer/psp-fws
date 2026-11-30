@@ -84,9 +84,59 @@ s32 sceNetInetBind(s32 s, const struct sockaddr *name, s32 namelen) {
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetAccept);
 
+#if FW_VERSION < 201
+s32 sceNetInetConnect(s32 s, const struct sockaddr *name, u32 namelen) {
+    struct SceNetInetWaiter *w;
+    struct socket *so;
+    struct mbuf *nam;
+    s32 error;
+
+    INET_THREAD_ENTER(w, error, 0xFD0);
+    if (w == NULL) {
+        return -1;
+    }
+    so = getsock(s);
+    if (so == NULL) {
+        error = 9; /* EBADF */
+    } else {
+        SO_WAITER_ATTACH(w, so);
+        error = 0x78; /* EALREADY */
+        if ((so->so_state & 0x84) == 0x84)
+            goto out;
+        error = sockargs(&nam, name, namelen, MT_SONAME);
+        if (error)
+            goto out;
+        error = soconnect(so, nam);
+        if (error)
+            goto bad;
+        if ((so->so_state & 0x84) == 0x84) {
+            error = 0x77; /* EINPROGRESS */
+            goto free;
+        }
+        s = _sce_pspnet_spllock();
+        while ((so->so_state & 4) && so->so_error == 0) {
+            error = _sce_pspnet_tsleep(&so->so_timeo, 0);
+            if (error)
+                break;
+        }
+        if (error == 0) {
+            error = so->so_error;
+            so->so_error = 0;
+        }
+        _sce_pspnet_splunlock(s);
+    bad:
+        so->so_state &= ~4;
+    free:
+        sceNetMFreem(nam);
+    out:
+        SO_WAITER_DETACH(w, so);
+    }
+    error = _sce_pspnet_thread_leave(w, error);
+    return error;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetConnect);
 
-#if FW_VERSION >= 201
 s32 sceNetInetSend(s32 s, const void *buf, u32 len, s32 flags) {
     struct SceNetInetWaiter *w;
     struct msghdr msg;
@@ -136,7 +186,9 @@ s32 sceNetInetSendto(s32 s, const void *buf, u32 len, s32 flags, const struct so
     }
     return retsize;
 }
-#else
+#endif
+
+#if FW_VERSION < 201
 s32 sceNetInetSendmsg(s32 s, const struct msghdr *mp, s32 flags) {
     struct SceNetInetWaiter *w;
     struct msghdr msg;
@@ -171,9 +223,7 @@ out:
         return -1;
     return retsize;
 }
-#endif
-
-#if FW_VERSION >= 201
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetSendmsg);
 #endif
 
