@@ -1,0 +1,419 @@
+#ifndef MPEG_H
+#define MPEG_H
+#ifndef NULL
+#define NULL ((void *)0)
+#endif
+
+
+typedef unsigned int size_t;
+
+extern const char D_00007C60[];
+#define _CTYPE(c) ((D_00007C60 + 1)[(int)(c)])
+#define abs func_0000732C
+#define toupper func_00007340
+#define tolower func_0000736C
+#define __ctype_flags func_00007398
+#define __ctype_ptr func_000073AC
+#define memchr func_000065DC
+#define memmove func_00006614
+#define memcmp func_00006688
+#define memcpy func_000066C8
+#define memset func_00009168
+#define bcmp func_00006728
+#define bcopy func_00006768
+#define bzero func_0000678C
+#define strcat func_000067B4
+#define strchr func_00006854
+#define strcmp func_00006884
+#define strcasecmp func_000067A4
+#define strcspn func_0000684C
+#define index func_00006854
+#define strrchr func_00006A48
+#define strlen func_00006A90
+#define strncat func_00006AC4
+#define strncmp func_000069CC
+#define strncasecmp func_00006A64
+#define strncpy func_00006B28
+#define strpbrk func_00006D04
+#define rindex func_00006D5C
+#define strspn func_00006C44
+#define strstr func_00006CB0
+#define strtok_r func_00006E74
+#define strtol func_00006F48
+#define strtoul func_00006FB8
+#define strcpy func_00007140
+#define strtok func_000072D8
+
+
+
+int abs(int x);
+char toupper(char c);
+char tolower(char c);
+char __ctype_flags(int c);
+void *memchr(const void *s, int c, int n);
+void *memmove(void *dst, const void *src, int n);
+int memcmp(const void *a, const void *b, int n);
+void *memset(void *dst, int c, int n);
+int bcmp(const void *a, const void *b, int n);
+void bcopy(const void *src, void *dst, int n);
+void bzero(void *p, int n);
+char *strcat(char *dst, const char *src);
+int strcasecmp(const char *s1, const char *s2);
+int strcspn(const char *s, const char *reject);
+int strlen(const char *s);
+char *strncat(char *dst, const char *src, int n);
+int strncmp(const char *s1, const char *s2, int n);
+int strncasecmp(const char *s1, const char *s2, int n);
+char *strncpy(char *dst, const char *src, int n);
+char *strpbrk(const char *s, const char *accept);
+int strspn(const char *s, const char *accept);
+char *strstr(const char *s, const char *find);
+char *strtok_r(char *s, const char *delim, char **last);
+long strtol(const char *s, char **endptr, int base);
+unsigned long strtoul(const char *s, char **endptr, int base);
+char *strcpy(char *dst, const char *src);
+char *strtok(char *s, const char *delim);
+
+
+
+typedef struct {
+	int size;
+	char name[32];
+	unsigned int attr;
+	int initCount;
+	int currentCount;
+	int maxCount;
+	int numWaitThreads;
+} SceKernelSemaInfo;
+int sceKernelDeleteSema(int id);
+int sceKernelSignalSema(int id, int n);
+int sceKernelPollSema(int id, int n);
+int sceKernelReferSemaStatus(int id, SceKernelSemaInfo *info);
+void sceKernelDcacheWritebackInvalidateRange(const void *p, unsigned int size);
+
+int sceVideocodecGetEDRAM(void *ctx, int type);
+int sceVideocodecInit(void *ctx, int type);
+int sceVideocodecSetMemory(void *ctx, int type);
+
+int sceAudiocodecCheckNeedMem(void *ctx, int codec);
+int sceAudiocodecInit(void *ctx, int codec);
+int sceAudiocodecGetEDRAM(void *ctx, int codec);
+int sceAudiocodecReleaseEDRAM(void *ctx);
+int func_00005D1C(int id);
+int func_000079D8(int id);
+int func_00007A08(int id, unsigned int timeout);
+int func_00005DB8(int id);
+int func_00007A68(int id);
+int func_00007A94(int id, int *count);
+
+
+typedef struct {
+	int unk0;
+	int unk4;
+	int unk8;
+	int unkC;
+	int unk10;
+	int unk14;
+	int unk18;
+	int unk1C;
+	int unk20;
+	int unk24;
+} VideoInfo;
+
+typedef struct {
+	int unk0;
+	int unk4;
+	int unk8;
+	int unkC;
+	int info;
+	int edram;
+	int unk18;
+	int unk1C;
+	int unk20;
+	void *unk24;
+	int unk28;
+	void *unk2C;
+	void *unk30;
+	int unk34;
+	int unk38;
+	int unk3C;
+	int unk40;
+	int unk44;
+	int unk48;
+	int unk4C;
+	int unk50;
+} VideoCtx;
+extern VideoInfo *D_00007BC4;
+extern VideoCtx D_00007C00;
+extern VideoInfo D_00007C80;
+extern int D_00007F04;
+
+int func_00005FC8(void);
+int func_00005CA8(int *out);
+int func_00007BF0(VideoCtx *ctx, VideoInfo *info, void *buf0, void *buf1, int a4, int *edram, int a6, int a7, int a8, int a9, int a10);
+void func_00005E54(void);
+int func_00005E78(int *out);
+int func_000060C0(void);
+
+
+typedef struct {
+	char c[2];
+} AudioParam2;
+
+typedef struct {
+	char c[4];
+} AudioParam4;
+
+typedef struct {
+	int unk0;
+	int unk4;
+	int unk8;
+	int edram;
+	int neededMem;
+	int unk14;
+	int unk18;
+	int unk1C;
+	int unk20;
+	int unk24;
+	AudioParam2 p28;
+	char pad2A[2];
+	AudioParam4 p2C;
+	int unk30;
+	int unk34[14];
+} AudioCtx;
+extern int D_00007F08;
+extern const AudioParam2 D_00007A84[];
+extern const AudioParam4 D_00007A88[];
+
+int func_000063E8(void);
+int func_00006158(int *needed, int type);
+int func_00008958(AudioCtx *ctx, int edram, unsigned int size, AudioParam2 *p2, AudioParam4 *p4);
+void func_00006314(void);
+int func_0000634C(int *needed, int type);
+int func_00006508(void);
+#define SCE_MPEG_ERROR_INVALID_VALUE	0x806101FE
+#define SCE_MPEG_ERROR_UNMATCHED_VERSION	0x80610002
+#define SCE_MPEG_ERROR_OUT_OF_MEMORY	0x80610022
+#define SCE_MPEG_ERROR_ALREADY_USED	0x80618005
+#define SCE_MPEG_ERROR_INTERNAL	0x80618006
+
+
+typedef struct SceMpegRingbuffer {
+	int iPackNum;
+	int iRead;
+	int iWrite;
+	int iDataPackNum;
+	int iPackSize;
+	void *pBuf;
+	int (*callback)(void *pBuf, int iPackNum, void *data);
+	void *pCallbackData;
+	void *pPack;
+	int iSemaRB;
+	struct SceMpeg *mp;
+} SceMpegRingbuffer;
+
+typedef struct SceMpegAu {
+	unsigned int ptsMSB;
+	unsigned int pts;
+	unsigned int dtsMSB;
+	unsigned int dts;
+	void *pEsBuf;
+	int iEsSize;
+} SceMpegAu;
+
+
+typedef struct {
+	unsigned int a, b, c, d;
+} AuTs;
+
+typedef struct MpegStream {
+	unsigned int id;
+	unsigned int mask;
+	struct StreamEntry *pair;
+	void *unkC;
+	int unk10;
+	int unk14;
+	int unk18;
+	short unk1C;
+	short unk1E;
+	int unk20;
+	int unk24;
+	int unk28;
+	int unk2C;
+	int unk30;
+	int unk34;
+	int unk38;
+	unsigned char hdr[4];
+} MpegStream;
+
+typedef struct StreamEntry {
+	int unk0;
+	int unk4;
+	MpegStream *stream;
+	int unkC;
+} StreamEntry;
+
+typedef struct StreamEntry64 {
+	int unk[16];
+} StreamEntry64;
+
+typedef struct AuNode {
+	int addr;
+	int unk4;
+	struct AuNode *next;
+	int size;
+} AuNode;
+
+typedef struct AuList {
+	int num;
+	AuNode nodes[100];
+} AuList;
+
+typedef struct CscBufs {
+	int p[8];
+} CscBufs;
+
+typedef struct Buf694 {
+	CscBufs bufs;
+	int unk20;
+} Buf694;
+
+typedef struct CscAvcParam {
+	unsigned int width;
+	unsigned int height;
+	int unk8;
+	int unkC;
+	void *buf[8];
+} CscAvcParam;
+
+int sceMpegBaseCscAvc(void *dst, int unk, int width, CscAvcParam *param);
+
+typedef struct MpegSys {
+	char magic[8];
+	char version[4];
+	int unkC;
+	SceMpegRingbuffer *rb;
+	void *pack;
+	StreamEntry *streams;
+	StreamEntry64 *streams64;
+	void *unk20;
+	int curList;
+	AuList lists[1];
+	int sema;
+	int unk670;
+	int unk674;
+	int mode;
+	int unk67C;
+	unsigned char flag[2];
+	short pad682;
+	int val[2];
+	VideoCtx *video;
+	VideoInfo *info;
+	struct Buf694 *buf694;
+	void *buf698;
+	int unk69C;
+	int edram;
+	int unk6A4;
+	int ddr;
+	int unk6AC;
+	int unk6B0;
+	int unk6B4;
+	int unk6B8;
+	int unk6BC;
+	int unk6C0;
+	AudioCtx *unk6C4;
+	int unk6C8;
+} MpegSys;
+
+typedef struct SceMpeg {
+	MpegSys *sys;
+} SceMpeg;
+
+typedef struct {
+	int unk0;
+	int unk4;
+} StreamTypeInfo;
+
+extern int D_00007F0C;
+extern const int D_00009B88[];
+void *func_00001310(unsigned int id, MpegSys *sys, int kind);
+int func_0000744C(int *type, int *ch, unsigned int id);
+unsigned int func_00009224(int type, int ch);
+unsigned int func_00009504(int type);
+int func_00000BD0(SceMpeg *mp, int type, int ch, int esBuf, MpegStream *stream);
+int sceMpegbase_0530BE4E(int mode);
+
+typedef struct {
+	unsigned int id;
+	unsigned int mask;
+} StreamID;
+
+extern const StreamID D_00009CC4[];
+
+int func_000015FC(SceMpeg *mp, SceMpegRingbuffer *rb, int num, int *out);
+int func_00003B90(SceMpegRingbuffer *rb, int num, int avail);
+int func_000036DC(SceMpegRingbuffer *rb, int num);
+void func_00003794(SceMpegRingbuffer *rb, int *pos, int addr);
+
+typedef struct SceMpegAuInfo {
+	int unk[11];
+} SceMpegAuInfo;
+
+typedef struct AuNode2 {
+	struct AuNode2 *next;
+	struct AuNode2 *prev;
+	SceMpegAuInfo info;
+} AuNode2;
+
+typedef struct AuList2 {
+	AuNode2 *tail;
+	AuNode2 *head;
+	int unk8;
+	int num;
+} AuList2;
+
+int func_00002040(void *addr);
+int func_000022B4(AuList2 *l, int start, int count, SceMpegAuInfo *dst, int *out);
+int func_00001474(AuList2 *l, int count, int *out);
+
+int func_00005A28(SceMpeg *mp, int h);
+
+int sceMpegBaseCscInit(int width);
+int func_000052E4(AuNode *node, int addr, int unk4, AuNode *next, int size);
+int func_000048BC(SceMpegRingbuffer *rb, unsigned char *a, unsigned char *b);
+
+typedef struct BitReader {
+	unsigned int bits;
+	int pos;
+	int unk8;
+	unsigned char *p;
+	int avail;
+	unsigned char *start;
+	unsigned char *end;
+	int unk1C;
+} BitReader;
+
+void func_00003A8C(BitReader *br, int n);
+
+typedef struct PackHeader {
+	int unk[6];
+} PackHeader;
+
+static __inline__ void BitFill(BitReader *br, int n)
+{
+	br->bits <<= n;
+	br->avail -= n;
+	while (br->avail < 25) {
+		br->bits |= *br->p++ << (24 - br->avail);
+		if (br->p >= br->end)
+			br->p = br->start;
+		br->avail += 8;
+	}
+	br->pos += n;
+}
+
+int func_000019B0(BitReader *br, PackHeader *ph);
+int func_00001F38(BitReader *br, SceMpegAuInfo *info);
+
+int func_00004D30(SceMpeg *mp, MpegStream *stream, int type, SceMpegAu *au);
+#endif

@@ -2,9 +2,13 @@
 /* cflags[271]: -Os -frename-registers -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -Os -frename-registers -mext */
+/* cflags[100,102,103,150,151,152]: -O2 -frename-registers */
 /* cflags: -Os -frename-registers */
 #include "common.h"
 #include "mpeg_vsh_decls.h"
+#if FW_VERSION == 100
+#include "mpeg_vsh_tony.h"
+#endif
 
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00008B10);
@@ -203,9 +207,27 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00006E74);
 
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00006F48);
 
+#if FW_VERSION == 100
+extern char *D_00007F00;
+char *func_000072D8(char *s, const char *delim)
+{
+	return strtok_r(s, delim, &D_00007F00);
+}
+#else
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_000072D8);
+#endif
 
+#if FW_VERSION == 100
+int func_000072F8(const char *s, int *out)
+{
+	char *end;
+
+	*out = strtol(s, &end, 10);
+	return (int)end;
+}
+#else
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_000072F8);
+#endif
 #endif
 
 #if FW_VERSION < 152
@@ -227,11 +249,40 @@ s32 func_0000732C(s32 arg0) {
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+char func_00007340(char c)
+{
+	int f = D_00007C60[c + 1];
+
+	if (f & 2)
+		c -= 0x20;
+	return c;
+}
+#else
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00007340);
+#endif
 
+#if FW_VERSION == 100
+char func_0000736C(char c)
+{
+	int f = D_00007C60[c + 1];
+
+	if (f & 1)
+		c += 0x20;
+	return c;
+}
+#else
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_0000736C);
+#endif
 
+#if FW_VERSION == 100
+char func_00007398(int c)
+{
+	return D_00007C60[c + 1];
+}
+#else
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00007398);
+#endif
 
 M2C_UNK *func_000073AC(void) {
     return &D_00007C61;
@@ -246,29 +297,169 @@ s32 func_00009214(s32 arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+unsigned int func_00009224(int type, int ch)
+{
+	int sh = 0;
+
+	if (type > 16)
+		return SCE_MPEG_ERROR_INVALID_VALUE;
+	switch (D_00009CC4[type].mask) {
+	case 0xFF000000:
+		sh = 24;
+		break;
+	case 0xFFFF0000:
+		sh = 16;
+		break;
+	case 0xFFFFFF00:
+		sh = 8;
+		break;
+	case 0xFFFFFFFF:
+		break;
+	default:
+		return 0;
+	}
+	return D_00009CC4[type].id | (ch << sh);
+}
+#else
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00009224);
+#endif
 
 #if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_000091BC);
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+int func_0000744C(int *type, int *ch, unsigned int str_id)
+{
+	int ret = 0;
+	unsigned int str_id_base = 0;
+	unsigned int str_id_ref;
+	unsigned int mask = 0;
+	int i = 0;
+
+	for (i = 0; i <= 16 && ret == 0; i++) {
+		switch (D_00009CC4[i].mask) {
+		case 0xFFFFFFFF:
+			str_id_base = str_id & 0xFFFFFF00;
+			if (str_id_base == D_00009CC4[i].id) {
+				*type = i;
+				ret = 1;
+				*ch = str_id & 0xFFFF;
+			}
+			break;
+		case 0xFFFFFF00:
+			str_id_ref = D_00009CC4[i].id;
+			if (str_id_ref == 0xBF01E000) {
+				str_id_base = str_id & 0xFFFFE000;
+				mask = 0x1F;
+			}
+			if (str_id_base == str_id_ref) {
+				*type = i;
+				*ch = (str_id >> 8) & mask;
+				ret = 1;
+			}
+			break;
+		case 0xFFFF0000:
+			str_id_ref = D_00009CC4[i].id;
+			switch (str_id_ref) {
+			case 0xBD800000:
+				str_id_base = str_id & 0xFFE00000;
+				mask = 0x1F;
+				break;
+			case 0xBD000000:
+			case 0xBD100000:
+			case 0xBD200000:
+				str_id_base = str_id & 0xFFF00000;
+				mask = 0xF;
+				break;
+			case 0xBD880000:
+			case 0xBD900000:
+			case 0xBDA00000:
+				str_id_base = str_id & 0xFFF80000;
+				mask = 0x7;
+				break;
+			default:
+				str_id_base = str_id & 0xFFFF0000;
+				mask = 0;
+				break;
+			}
+			if (str_id_base == str_id_ref) {
+				*type = i;
+				*ch = (str_id >> 16) & mask;
+				ret = 1;
+			}
+			break;
+		case 0xFF000000:
+			str_id_ref = D_00009CC4[i].id;
+			if (str_id_ref == 0xE0000000) {
+				str_id_base = str_id & 0xF0000000;
+				mask = 0xF;
+			} else if (str_id_ref == 0xC0000000) {
+				str_id_base = str_id & 0xE0000000;
+				mask = 0x1F;
+			} else {
+				str_id_base = str_id & 0xFF000000;
+				mask = 0;
+			}
+			if (str_id_base == str_id_ref) {
+				*type = i;
+				*ch = (str_id >> 24) & mask;
+				ret = 1;
+			}
+			break;
+		}
+	}
+	return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_0000744C);
+#endif
 #endif
 
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_000092B8);
 #endif
 
+#if FW_VERSION == 100
+unsigned int func_00009504(int type)
+{
+	if (type > 16)
+		return SCE_MPEG_ERROR_INVALID_VALUE;
+	return D_00009CC4[type].mask;
+}
+#else
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00009504);
+#endif
 
 s32 func_00009530(s32 arg0) {
     return (M2C_FIELD(arg0, u8 *, 1) + (M2C_FIELD(arg0, u8 *, 0) << 8)) & 0xFFFF;
 }
 
-INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00009548);
+#if FW_VERSION == 100
+s32 func_00009548(s32 _p0)
+{
+	void * p = (void *)_p0;
+	unsigned char *c = (unsigned char *)p;
 
+	return (c[0] << 16) + (c[1] << 8) + c[2];
+}
+#else
+INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00009548);
+#endif
+
+#if FW_VERSION == 100
+s32 func_00009568(s32 _p0)
+{
+	void * p = (void *)_p0;
+	unsigned char *c = (unsigned char *)p;
+
+	return (c[0] << 24) + (c[1] << 16) + (c[2] << 8) + c[3];
+}
+#else
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00009568);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00008C60);

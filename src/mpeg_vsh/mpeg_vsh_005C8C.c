@@ -8,6 +8,9 @@
 /* cflags: -Os -frename-registers */
 #include "common.h"
 #include "mpeg_vsh_decls.h"
+#if FW_VERSION == 100
+#include "mpeg_vsh_tony.h"
+#endif
 
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/mpeg_vsh_005C8C", func_00005C8C);
@@ -521,7 +524,18 @@ s32 func_000079D8(s32 arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+int func_00007A08(int id, unsigned int timeout)
+{
+	int ret = 0;
+
+	if (sceKernelWaitSema(id, 1, &timeout) != 0)
+		ret = 0x80000041;
+	return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/mpeg_vsh_005C8C", func_00007A08);
+#endif
 
 #if FW_VERSION < 152
 s32 func_00005DB8(s32 arg0) {
@@ -565,7 +579,21 @@ s32 func_00007A68(s32 arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+int func_00007A94(int id, int *count)
+{
+	SceKernelSemaInfo info;
+	int ret = 0;
+
+	if (sceKernelReferSemaStatus(id, &info) != 0)
+		ret = 0x80000041;
+	else
+		*count = info.currentCount;
+	return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/mpeg_vsh_005C8C", func_00007A94);
+#endif
 
 #if FW_VERSION == 271
 s32 func_00007A14(void) {
@@ -589,7 +617,53 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh_005C8C", func_00007AF8);
 INCLUDE_ASM("nonmatchings/mpeg_vsh_005C8C", func_00007BAC);
 #endif
 
+#if FW_VERSION == 100
+int func_00007BF0(VideoCtx *ctx, VideoInfo *info, void *buf0, void *buf1, int a4, int *edram, int a6, int a7, int a8, int a9, int a10)
+{
+	int ret;
+
+	func_000079D8(D_00007F04);
+	info->unk0 = 0;
+	info->unk4 = 0;
+	info->unk8 = 0;
+	info->unkC = 0;
+	info->unk10 = 0;
+	info->unk14 = 0;
+	info->unk18 = 0;
+	info->unk1C = 0;
+	info->unk20 = 0;
+	info->unk24 = 0;
+	memset(buf0, 0, 0xB0);
+	memset(buf1, 0, 0x64);
+	ctx->info = (int)info;
+	ctx->unk2C = buf0;
+	ctx->unk30 = buf1;
+	ctx->unk3C = 4;
+	ctx->unk38 = a4;
+	ret = sceVideocodecOpen(ctx, 0);
+	if (ret != 0)
+		goto err;
+	ctx->edram = *edram;
+	ctx->unk1C = a6;
+	ret = sceVideocodecInit(ctx, 0);
+	if (ret != 0)
+		goto err;
+	ctx->unk40 = a7;
+	ctx->unk44 = a8;
+	ctx->unk48 = a9;
+	ctx->unk4C = a10;
+	ret = sceVideocodecSetMemory(ctx, 0);
+	if (ret == 0) {
+		func_00007A68(D_00007F04);
+		return 0;
+	}
+err:
+	func_00007A68(D_00007F04);
+	return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/mpeg_vsh_005C8C", func_00007BF0);
+#endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 void func_00007B94(void) {
