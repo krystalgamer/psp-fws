@@ -2839,7 +2839,19 @@ void func_0000B010(s32 arg0, void *arg1) {
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000B050);
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_0000B130);
+s32 func_0000B130(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0x24) = 0;
+    M2C_FIELD(arg0, s32 *, 0x28) = 0;
+    M2C_FIELD(arg0, s32 *, 0x50) = 0;
+    M2C_FIELD(arg0, s32 *, 0x70) = 0;
+    M2C_FIELD(arg0, s32 *, 0x74) = 0;
+    M2C_FIELD(arg0, s32 *, 0x78) = 0;
+    M2C_FIELD(arg0, s32 *, 0x7C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x80) = 0;
+    M2C_FIELD(arg0, s32 *, 0x84) = 0;
+    M2C_FIELD(arg0, s32 *, 0x88) = 0;
+    return 1;
+}
 #endif
 
 #if FW_VERSION < 271
@@ -2945,7 +2957,19 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0000D0EC);
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000D12C);
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_0000B130);
+s32 func_0000B130(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0x24) = 0;
+    M2C_FIELD(arg0, s32 *, 0x28) = 0;
+    M2C_FIELD(arg0, s32 *, 0x50) = 0;
+    M2C_FIELD(arg0, s32 *, 0x70) = 0;
+    M2C_FIELD(arg0, s32 *, 0x74) = 0;
+    M2C_FIELD(arg0, s32 *, 0x78) = 0;
+    M2C_FIELD(arg0, s32 *, 0x7C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x80) = 0;
+    M2C_FIELD(arg0, s32 *, 0x84) = 0;
+    M2C_FIELD(arg0, s32 *, 0x88) = 0;
+    return 1;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -6043,9 +6067,35 @@ INCLUDE_RODATA("nonmatchings/video_plugin", D_00042B2C);
 INCLUDE_ASM("nonmatchings/video_plugin", func_000180A8);
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_0001830C);
+#endif
 
+#if FW_VERSION < 150
+s32 func_00018398(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0x50) = 0;
+    M2C_FIELD(arg0, s32 *, 0x54) = 0;
+    M2C_FIELD(arg0, s32 *, 0x58) = 0;
+    M2C_FIELD(arg0, s32 *, 0x5C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x60) = 0;
+    M2C_FIELD(arg0, s32 *, 0x64) = 0;
+    M2C_FIELD(arg0, s32 *, 0x68) = 0;
+    M2C_FIELD(arg0, s32 *, 0x6C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x70) = 0;
+    M2C_FIELD(arg0, s32 *, 0x74) = 0;
+    M2C_FIELD(arg0, s32 *, 0x78) = 0;
+    M2C_FIELD(arg0, s32 *, 0x7C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x80) = 0;
+    M2C_FIELD(arg0, s32 *, 0x84) = 0;
+    M2C_FIELD(arg0, s32 *, 0x88) = 0;
+    M2C_FIELD(arg0, s32 *, 0x8C) = 0;
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin", func_00018398);
+#endif
 
+#if FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin", func_000183E0);
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_00018454);
