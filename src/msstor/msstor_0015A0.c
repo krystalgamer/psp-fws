@@ -1430,7 +1430,33 @@ s32 func_00006AC8(SceIoIob *iob, s32 cmd, void *in, SceSize inlen, void *out, Sc
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00006BE8);
+s32 func_00006BE8(SceIoIob *iob, s32 cmd, void *in, SceSize inlen, void *out, SceSize outlen) {
+    s32 pw;
+    s32 ret;
+
+    ret = 0x80220183;
+    if (out == NULL || outlen < 4) {
+        goto end;
+    }
+    ret = sceMScmGetSlotPower(((SceMSstorIoCtx *)iob->i_private)->dev->hc, &pw);
+    if (ret < 0) {
+        goto end;
+    }
+    ret = 0x80220183;
+    switch (pw) {
+    case 2:
+        *(s32 *)out = 1;
+        break;
+    case 1:
+        *(s32 *)out = 0;
+        break;
+    default:
+        goto end;
+    }
+    ret = 0;
+end:
+    return ret;
+}
 
 s32 func_00006C70(SceIoIob *iob, s32 cmd, void *in, SceSize inlen, void *out, SceSize outlen, s32 flag) {
     s32 v;
