@@ -280,7 +280,14 @@ def apply(module, ver, plans, explicit=False):
                 t = fs.read_text() if fs.exists() else \
                     "// hidden functions split out of their predecessors (tools/split_func.py)\n"
                 if f"0x{x:08X};" not in t:
-                    write(fs, t.rstrip("\n") + f"\n{vname[v]} = 0x{x:08X}; // type:func\n")
+                    t = t.rstrip("\n") + f"\n{vname[v]} = 0x{x:08X}; // type:func\n"
+                    # the rodata run now included from the source: keep splat from migrating the part only the
+                    # new function uses into it (its order relative to the shared part would change)
+                    for s in SHARED.get((v, x), []):
+                        m = re.fullmatch(r"D_([0-9A-F]{8})", s)
+                        if m and f"{s} =" not in t:
+                            t += f"{s} = 0x{m[1]}; // force_not_migration:True\n"
+                    write(fs, t)
                 cfg = ROOT / "config" / v / f"{module}.yaml"
                 ct = cfg.read_text()
                 rel = f"config/{v}/func_starts.{module}.txt"
