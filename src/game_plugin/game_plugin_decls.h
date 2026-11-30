@@ -45,6 +45,22 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV14Class_00011890 is data (vptr = label - 8 + 8) */
+class Class_00011890 {
+public:
+    virtual ~Class_00011890();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00011AE8 is data (vptr = label - 8 + 8) */
+class Class_00011AE8 {
+public:
+    virtual ~Class_00011AE8();
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_00012158 is data (D_00012158 - 8); D2 not in the binary */
 class Class_00012158 : public PageManager {
 public:
@@ -198,10 +214,18 @@ typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
 typedef struct Class_00011860 Class_00011860;
+typedef struct Class_00011890 Class_00011890;
+typedef struct Class_00011AE8 Class_00011AE8;
 typedef struct Class_00012158 Class_00012158;
 typedef struct PageManager PageManager;
 typedef struct PhHandler PhHandler;
 struct Class_00011860 {
+    void *vptr;
+};
+struct Class_00011890 {
+    void *vptr;
+};
+struct Class_00011AE8 {
     void *vptr;
 };
 struct Class_00012158 {
@@ -310,6 +334,12 @@ M2C_UNK _ZN11PageManagerC2Ei(void *self, s32);
 void _ZN14Class_00011860D0Ev(M2C_UNK **arg0);
 #if FW_VERSION == 100
 void _ZN14Class_00011860D1Ev(M2C_UNK **arg0);
+#endif
+void _ZN14Class_00011890D0Ev(s32 **arg0);
+void _ZN14Class_00011890D1Ev(M2C_UNK **arg0);
+void _ZN14Class_00011AE8D0Ev(M2C_UNK **arg0);
+#if FW_VERSION == 100
+void _ZN14Class_00011AE8D1Ev(M2C_UNK **arg0);
 #endif
 void _ZN14Class_00012158C1Ei(void *arg0, s32 arg1);
 void _ZN14Class_00012158C2Ei(void *arg0, s32 arg1);
