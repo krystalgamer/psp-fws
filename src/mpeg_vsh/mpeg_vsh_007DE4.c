@@ -242,7 +242,25 @@ found:
 #endif
 
 #if FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/mpeg_vsh_007DE4", func_00006614);
+void *func_00006614(void *dst, const void *src, s32 n) {
+    u8 *d;
+    const u8 *s;
+
+    d = dst;
+    s = src;
+    if (dst == NULL)
+        return NULL;
+    if (d >= s) {
+        for (n--; n >= 0; n--)
+            d[n] = s[n];
+    } else {
+        while (n > 0) {
+            *d++ = *s++;
+            n--;
+        }
+    }
+    return dst;
+}
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 282

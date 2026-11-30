@@ -105,8 +105,8 @@ int func_00006728(const void *s1, const void *s2, int n) {
     return 0;
 }
 
-void func_00006768(s32 arg0, s32 arg1) {
-    func_00006614(arg1, arg0);
+void func_00006768(const void *src, void *dst, s32 n) {
+    func_00006614(dst, src, n);
 }
 #endif
 
