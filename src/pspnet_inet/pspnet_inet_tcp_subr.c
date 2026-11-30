@@ -2305,9 +2305,97 @@ s32 _sce_pspnet_pppoe_term(void) {
     _sce_pspnet_splunlock(temp_s0);
     return 0;
 }
-#endif
 
+void func_00024FB0(struct ifnet *ifp, struct mbuf *m) {
+    struct ppp_header *h = NULL;
+    struct ifqueue *inq = 0;
+    u16 protocol;
+    s32 s;
+    struct sppp *sp = (struct sppp *)ifp;
+
+    if (ifp->if_flags & IFF_UP) {
+        struct sce_pkthdr *ph = (struct sce_pkthdr *)&m->m_pkthdr;
+        ifp->if_data.ifi_ibytes += (u32)(ph->len + sp->pp_framebytes);
+    }
+
+    if (m->m_pkthdr.len <= 4) {
+    drop:
+        ++ifp->if_data.ifi_ierrors;
+        ++ifp->if_data.ifi_iqdrops;
+        sceNetMFreem(m);
+        return;
+    }
+
+    if (sp->pp_flags & 0x20) {
+        memcpy_i(&protocol, mtod(m, void *), 2);
+        protocol = ntohs(protocol);
+        sceNetMAdj(m, 2);
+    } else {
+        h = mtod(m, struct ppp_header *);
+        sceNetMAdj(m, 4);
+        if (h->address != 0xFF)
+            goto drop;
+        if (h->control != 3)
+            goto drop;
+        protocol = h->control;
+    }
+
+    switch (protocol) {
+    default:
+        if (sp->state[IDX_LCP] == STATE_OPENED) {
+            u16 prot = htons(protocol);
+            func_00025638(sp, 0xC021, 8, ++sp->pp_seq[IDX_LCP], m->m_pkthdr.len + 2, &prot);
+        }
+        ++ifp->if_data.ifi_noproto;
+        goto drop;
+    case 0xC021:
+        func_00027304(&lcp, sp, m);
+        sceNetMFreem(m);
+        return;
+    case 0xC023:
+        if (sp->pp_phase >= SPPP_PHASE_AUTHENTICATE)
+            func_00026F58(sp, m);
+        sceNetMFreem(m);
+        return;
+    case 0xC223:
+        if (sp->pp_phase >= SPPP_PHASE_AUTHENTICATE)
+            func_00026D7C(sp, m);
+        sceNetMFreem(m);
+        return;
+    case 0x8021:
+        if (sp->pp_phase == SPPP_PHASE_NETWORK)
+            func_00027304(&ipcp, sp, m);
+        sceNetMFreem(m);
+        return;
+    case 0x21:
+        if (sp->state[IDX_IPCP] == STATE_OPENED) {
+            _sce_pspnet_schednetintr(2);
+            inq = sceNetInet_lib_D7928A6D();
+        }
+        break;
+    }
+
+    if (!(ifp->if_flags & IFF_UP) || !inq)
+        goto drop;
+
+    s = _sce_pspnet_spllock();
+    if (inq->ifq_len >= inq->ifq_maxlen) {
+        inq->ifq_drops++;
+        _sce_pspnet_splunlock(s);
+        goto drop;
+    }
+    m->m_nextpkt = NULL;
+    if (inq->ifq_tail == NULL)
+        inq->ifq_head = m;
+    else
+        inq->ifq_tail->m_nextpkt = m;
+    inq->ifq_tail = m;
+    inq->ifq_len++;
+    _sce_pspnet_splunlock(s);
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00024FB0);
+#endif
 
 void sppp_flush(struct sppp *sp) {
     struct mbuf *m;

@@ -2144,6 +2144,13 @@ struct inpcb *in_pcblookup_port(struct inpcbtable *table, struct in_addr laddr, 
 
 struct in_multi *func_00012108(struct in_addr *ap, struct ifnet *ifp);
 
+struct sce_pkthdr {
+    struct ifnet *rcvif;
+    s32 len;
+    struct mbuf *aux;
+    u8 unk20[0x10];
+};
+
 struct ifreq_int {
     char ifr_name[16];
     s32 ifr_int;
@@ -2479,6 +2486,7 @@ void _sce_pspnet_inet_sabort(struct socket *so);
 void _sce_pspnet_link_rtrequest(s32 cmd, struct rtentry *rt, struct sockaddr *sa);
 void _sce_pspnet_microtime(struct timeval *tv);
 s32 _sce_pspnet_pppoe_term(void);
+void _sce_pspnet_schednetintr(s32 isr);
 void _sce_pspnet_schednetintr_with_evf(s32 bits);
 void _sce_pspnet_selwakeup(struct selinfo *sip);
 void _sce_pspnet_set_thread_errno(s32 err);
@@ -2661,6 +2669,7 @@ void func_000244B0(void);
 void func_00025638(struct sppp *sp, u16 proto, u8 type, u8 ident, u16 len, void *data);
 void func_00026930(void);
 void func_00026FF4(const struct cp *cp, struct sppp *sp, u32 type, u32 id, ...);
+void func_00027304(const struct cp *cp, struct sppp *sp, struct mbuf *m);
 s32 func_000273BC(struct sppp *sp, u32 cmd, void *data);
 s32 func_0002766C(const u8 *s, s32 max);
 void func_000276A4(struct ifnet *ifp);
