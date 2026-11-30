@@ -2340,6 +2340,17 @@ extern struct sockaddr_in D_0002CA48 __attribute__((aligned(4)));
 
 struct ifaddr *ifa_ifwithaf(s32 af);
 
+#define MGET(m, how, type) do { \
+    (m) = sceNetMallocInternal(MSIZE); \
+    if (m) { \
+        (m)->m_type = (type); \
+        (m)->m_data = (u8 *)&(m)->m_pkthdr; \
+        (m)->m_next = NULL; \
+        (m)->m_nextpkt = NULL; \
+        (m)->m_flags = 0; \
+    } \
+} while (0)
+
 extern char D_0002CC88[18] __attribute__((aligned(4)));
 
 struct mbuf *func_00022714(struct tcpcb *tp);
@@ -2885,7 +2896,6 @@ char func_0002C7E0(char c);
 s32 func_0002C80C(s32 c);
 s32 *func_0002C820(void);
 void *func_0002C864(void *dst, const void *src, s32 n);
-u8 *func_0002C918(u8 *dst, const u8 *src, s32 n);
 void *func_0002C94C(void *p, s32 c, s32 n);
 s32 func_0002C978(const void *b1, const void *b2, u32 len);
 void func_0002C9B8(const void *src, void *dst, s32 len);
@@ -2980,6 +2990,7 @@ s32 loioctl(struct ifnet *ifp, u32 cmd, void *data);
 void loopattach(s32 n);
 s32 looutput();
 void lortrequest(s32 cmd, struct rtentry *rt);
+void *memcpy(void *dst, const void *src, u32 n);
 s32 module_start(void);
 s32 module_stop(void);
 s32 net_sysctl(s32 *name, u32 namelen, void *oldp, u32 *oldlenp, void *newp, u32 newlen);

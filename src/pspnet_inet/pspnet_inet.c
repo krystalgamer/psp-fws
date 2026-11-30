@@ -1045,7 +1045,51 @@ void sbinsertoob(struct sockbuf *sb, struct mbuf *m0) {
     sbcompress(sb, m, m0);
 }
 
+#if FW_VERSION < 201
+s32 sbappendaddr(struct sockbuf *sb, struct sockaddr *asa, struct mbuf *m0, struct mbuf *control) {
+    struct mbuf *m, *n;
+    s32 space = asa->sa_len;
+
+    if (m0)
+        space += m0->m_pkthdr.len;
+    for (n = control; n; n = n->m_next) {
+        space += n->m_len;
+        if (n->m_next == 0)
+            break;
+    }
+    if (space > sbspace(sb))
+        return 0;
+    MGET(m, M_DONTWAIT, MT_SONAME);
+    if (m == 0)
+        return 0;
+    if (asa->sa_len > MLEN) {
+        MEXTMALLOC(m, asa->sa_len, M_NOWAIT);
+        if ((m->m_flags & M_EXT) == 0) {
+            sceNetMFree(m);
+            return 0;
+        }
+    }
+    m->m_len = asa->sa_len;
+    /* SCE: the builtin memcpy() (resolved to the local memcpy) */
+    memcpy(mtod(m, u8 *), (u8 *)asa, asa->sa_len);
+    if (n)
+        n->m_next = m0;
+    else
+        control = m0;
+    m->m_next = control;
+    for (n = m; n; n = n->m_next)
+        sballoc(sb, n);
+    if ((n = sb->sb_mb) != NULL) {
+        while (n->m_nextpkt)
+            n = n->m_nextpkt;
+        n->m_nextpkt = m;
+    } else
+        sb->sb_mb = m;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet", sbappendaddr);
+#endif
 
 #if FW_VERSION < 201
 s32 sbappendcontrol(struct sockbuf *sb, struct mbuf *m0, struct mbuf *control) {
@@ -1154,7 +1198,7 @@ struct mbuf *sbcreatecontrol(void *p, s32 size, s32 type, s32 level) {
         }
     }
     cp = mtod(m, struct cmsghdr *);
-    func_0002C918(CMSG_DATA(cp), p, size);
+    memcpy(CMSG_DATA(cp), p, size);
     m->m_len = CMSG_SPACE(size);
     cp->cmsg_len = CMSG_LEN(size);
     cp->cmsg_level = level;

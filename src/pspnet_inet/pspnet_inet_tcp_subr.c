@@ -2737,7 +2737,7 @@ void func_00026D7C(struct sppp *sp, struct mbuf *m) {
         _sce_pspnet_callout_reset(sp->ch[IDX_CHAP], sp->unk394, func_00028A20, sp);
         sp->rst_counter[IDX_CHAP] = sp->unk398;
         sp->chap_ident = ident;
-        func_0002C918(sp->chap_value, value, value_len);
+        memcpy(sp->chap_value, value, value_len);
         sp->chap_value_len = value_len;
         break;
     case 2:
@@ -3770,7 +3770,7 @@ s32 func_00029460(struct pppoe_softc *sc) {
     PPPOE_ADD_16(p, 0x0101);
     if (sc->sc_service_name != NULL) {
         PPPOE_ADD_16(p, l1);
-        func_0002C918(p, (const u8 *)sc->sc_service_name, l1);
+        memcpy(p, (const u8 *)sc->sc_service_name, l1);
         p += l1;
     } else {
         PPPOE_ADD_16(p, 0);
@@ -3778,7 +3778,7 @@ s32 func_00029460(struct pppoe_softc *sc) {
     if (sc->sc_ac_cookie_len > 0) {
         PPPOE_ADD_16(p, 0x0104);
         PPPOE_ADD_16(p, sc->sc_ac_cookie_len);
-        func_0002C918(p, sc->sc_ac_cookie, sc->sc_ac_cookie_len);
+        memcpy(p, sc->sc_ac_cookie, sc->sc_ac_cookie_len);
         p += sc->sc_ac_cookie_len;
     }
     PPPOE_ADD_16(p, 0x0103);
@@ -4067,7 +4067,7 @@ s32 func_0002BE00(struct pppoe_softc *sc) {
     PPPOE_ADD_16(p, 0x0101);
     if (sc->sc_service_name != NULL) {
         PPPOE_ADD_16(p, l1);
-        func_0002C918(p, (const u8 *)sc->sc_service_name, l1);
+        memcpy(p, (const u8 *)sc->sc_service_name, l1);
         p += l1;
     } else {
         PPPOE_ADD_16(p, 0);
@@ -4075,7 +4075,7 @@ s32 func_0002BE00(struct pppoe_softc *sc) {
     if (sc->sc_concentrator_name != NULL) {
         PPPOE_ADD_16(p, 0x0102);
         PPPOE_ADD_16(p, l2);
-        func_0002C918(p, (const u8 *)sc->sc_concentrator_name, l2);
+        memcpy(p, (const u8 *)sc->sc_concentrator_name, l2);
         p += l2;
     }
     PPPOE_ADD_16(p, 0x0103);
@@ -4445,30 +4445,19 @@ int func_0002C8D8(const void *s1, const void *s2, int n) {
 #endif
 
 #if FW_VERSION < 201
-u8 *func_0002C918(u8 *arg0, const u8 *arg1, s32 arg2) {
-    s32 var_a2;
-    u8 *var_a1;
-    u8 *var_v0;
-    u8 *var_v1;
-    u8 temp_a3;
+void *memcpy(void *dst, const void *src, u32 n) {
+    u8 *d;
+    const u8 *s = src;
+    s32 len = n;
 
-    var_a1 = arg1;
-    var_a2 = arg2;
-    var_v0 = NULL;
-    if (arg0 != NULL) {
-        var_v1 = arg0;
-        if (var_a2 > 0) {
-            do {
-                temp_a3 = *var_a1;
-                var_a2 -= 1;
-                var_a1 += 1;
-                *var_v1 = temp_a3;
-                var_v1 += 1;
-            } while (var_a2 > 0);
-        }
-        var_v0 = arg0;
+    if (dst == NULL)
+        return NULL;
+    d = dst;
+    while (len > 0) {
+        len--;
+        *d++ = *s++;
     }
-    return var_v0;
+    return dst;
 }
 
 void *func_0002C94C(void *p, s32 c, s32 n) {

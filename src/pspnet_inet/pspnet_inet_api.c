@@ -213,7 +213,7 @@ s32 sceNetInetSendmsg(s32 s, const struct msghdr *mp, s32 flags) {
     } else
         iov = aiov;
     if ((u32)msg.msg_iovlen > 0)
-        func_0002C918((u8 *)iov, (u8 *)msg.msg_iov, msg.msg_iovlen * sizeof(struct iovec));
+        memcpy((u8 *)iov, (u8 *)msg.msg_iov, msg.msg_iovlen * sizeof(struct iovec));
     msg.msg_iov = iov;
     error = func_00006568(w, s, &msg, flags, &retsize);
     if (iov != aiov)
@@ -310,7 +310,7 @@ s32 sceNetInetRecvmsg(s32 s, struct msghdr *mp, s32 flags) {
     } else
         iov = aiov;
     if ((u32)msg.msg_iovlen > 0)
-        func_0002C918((u8 *)iov, (u8 *)msg.msg_iov, msg.msg_iovlen * sizeof(struct iovec));
+        memcpy((u8 *)iov, (u8 *)msg.msg_iov, msg.msg_iovlen * sizeof(struct iovec));
     uiov = msg.msg_iov;
     msg.msg_flags = flags;
     msg.msg_iov = iov;
