@@ -231,7 +231,70 @@ void rt_maskedcopy(struct sockaddr *src, struct sockaddr *dst, struct sockaddr *
     }
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_route", rtinit);
+s32 rtinit(struct ifaddr *ifa, s32 cmd, s32 flags) {
+    struct rtentry *rt;
+    struct sockaddr *dst, *odst;
+    struct { u8 b[128]; } deldst;
+    struct rtentry *nrt = 0;
+    s32 error;
+
+    dst = flags & 0x4 ? ifa->ifa_dstaddr : ifa->ifa_addr;
+    if (cmd == 2) {
+        if ((flags & 0x4) == 0 && ifa->ifa_netmask) {
+            odst = dst;
+            dst = (struct sockaddr *)&deldst;
+            rt_maskedcopy(odst, dst, ifa->ifa_netmask);
+        }
+        if ((rt = rtalloc1(dst, 0)) != NULL) {
+            rt->rt_refcnt--;
+            if (rt->rt_ifa != ifa)
+                return (flags & 0x4 ? 0x76 : 0x72);
+        }
+    }
+    error = rtrequest(cmd, dst, ifa->ifa_addr, ifa->ifa_netmask, flags | ifa->ifa_flags, &nrt);
+    if (cmd == 2 && error == 0 && (rt = nrt)) {
+        func_0000E0EC(cmd, ifa, error, nrt);
+        if (rt->rt_refcnt <= 0) {
+            rt->rt_refcnt++;
+            /* inlined rtfree(rt) */
+            {
+                struct rtentry *frt = rt;
+                struct ifaddr *fifa;
+
+                frt->rt_refcnt--;
+                if (frt->rt_refcnt <= 0 && (frt->rt_flags & RTF_UP) == 0) {
+                    rttrash--;
+                    if (frt->rt_refcnt < 0)
+                        goto done;
+                    rt_timer_remove_all(frt);
+                    fifa = frt->rt_ifa;
+                    if (--fifa->ifa_refcnt == 0)
+                        _sce_pspnet_ifafree(fifa);
+                    sceNetFreeInternal(frt->rt_nodes[0].rn_key);
+                    sceNetFreeInternal(frt);
+                }
+            done:;
+            }
+        }
+    }
+    if (cmd == 1 && error == 0 && (rt = nrt)) {
+        rt->rt_refcnt--;
+        if (rt->rt_ifa != ifa) {
+            if (rt->rt_ifa->ifa_rtrequest)
+                rt->rt_ifa->ifa_rtrequest(2, rt, 0);
+            if (--rt->rt_ifa->ifa_refcnt == 0)
+                _sce_pspnet_ifafree(rt->rt_ifa);
+            rt->rt_ifa = ifa;
+            rt->rt_ifp = ifa->ifa_ifp;
+            rt->rt_rmx.rmx_mtu = ifa->ifa_ifp->if_mtu;
+            ifa->ifa_refcnt++;
+            if (ifa->ifa_rtrequest)
+                ifa->ifa_rtrequest(1, rt, 0);
+        }
+        func_0000E0EC(cmd, ifa, error, nrt);
+    }
+    return error;
+}
 
 void rt_timer_queue_destroy(struct rttimer_queue *rtq, s32 destroy) {
     struct rttimer *r;

@@ -6,7 +6,13 @@ INCLUDE_ASM("nonmatchings/pafmini_020444", func_00020444);
 
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_0002053C);
 
-INCLUDE_ASM("nonmatchings/pafmini_020444", func_000205F4);
+s32 func_000205F4(s32 arg0, void *arg1, float *arg2) {
+    if (((arg0 != 0) & (arg1 != NULL)) && (M2C_FIELD(arg1, s32 *, 8) & 1) && (arg2 != NULL)) {
+        *arg2 = M2C_FIELD(arg1, float *, 0x28);
+        return 1;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_00020634);
 

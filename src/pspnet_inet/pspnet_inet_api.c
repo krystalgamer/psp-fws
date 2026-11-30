@@ -213,7 +213,7 @@ s32 sceNetInetSendmsg(s32 s, const struct msghdr *mp, s32 flags) {
     } else
         iov = aiov;
     if ((u32)msg.msg_iovlen > 0)
-        func_0002C918((u8 *)iov, (u8 *)msg.msg_iov, msg.msg_iovlen * sizeof(struct iovec));
+        memcpy((u8 *)iov, (u8 *)msg.msg_iov, msg.msg_iovlen * sizeof(struct iovec));
     msg.msg_iov = iov;
     error = func_00006568(w, s, &msg, flags, &retsize);
     if (iov != aiov)
@@ -310,7 +310,7 @@ s32 sceNetInetRecvmsg(s32 s, struct msghdr *mp, s32 flags) {
     } else
         iov = aiov;
     if ((u32)msg.msg_iovlen > 0)
-        func_0002C918((u8 *)iov, (u8 *)msg.msg_iov, msg.msg_iovlen * sizeof(struct iovec));
+        memcpy((u8 *)iov, (u8 *)msg.msg_iov, msg.msg_iovlen * sizeof(struct iovec));
     uiov = msg.msg_iov;
     msg.msg_flags = flags;
     msg.msg_iov = iov;
@@ -941,15 +941,127 @@ s32 sysctl_int(void *oldp, u32 *oldlenp, void *newp, u32 newlen, s32 *valp) {
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sysctl_int);
 #endif
 
+#if FW_VERSION < 201
+s32 sysctl_rdint(void *oldp, u32 *oldlenp, void *newp, s32 val) {
+    if (newp)
+        return 1;
+    if (oldlenp) {
+        if (!oldp) {
+            *oldlenp = sizeof(s32);
+        } else {
+            if (*oldlenp < sizeof(s32))
+                return 0xC;
+            *oldlenp = sizeof(s32);
+            func_0002C9B8(&val, oldp, sizeof(s32));
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sysctl_rdint);
+#endif
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_0000891C);
+#if FW_VERSION < 201
+s32 sysctl_quad(void *oldp, u32 *oldlenp, void *newp, u32 newlen, s64 *valp) {
+    s32 isnew = newp != NULL;
+    s32 badlen = newlen != sizeof(s64);
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_000089D8);
+    if (isnew & badlen)
+        return 0x16;
+    if (oldlenp) {
+        if (!oldp) {
+            *oldlenp = sizeof(s64);
+        } else {
+            if (*oldlenp < sizeof(s64))
+                return 0xC;
+            *oldlenp = sizeof(s64);
+            func_0002C9B8(valp, oldp, sizeof(s64));
+        }
+    }
+    if (isnew & 1)
+        func_0002C9B8(newp, valp, sizeof(s64));
+    return 0;
+}
+#else
+INCLUDE_ASM("nonmatchings/pspnet_inet_api", sysctl_quad);
+#endif
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_00008A4C);
+#if FW_VERSION < 201
+s32 sysctl_rdquad(void *oldp, u32 *oldlenp, void *newp, s64 val) {
+    if (newp)
+        return 1;
+    if (oldlenp) {
+        if (!oldp) {
+            *oldlenp = sizeof(s64);
+        } else {
+            if (*oldlenp < sizeof(s64))
+                return 0xC;
+            *oldlenp = sizeof(s64);
+            func_0002C9B8(&val, oldp, sizeof(s64));
+        }
+    }
+    return 0;
+}
+#else
+INCLUDE_ASM("nonmatchings/pspnet_inet_api", sysctl_rdquad);
+#endif
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_00008AF4);
+#if FW_VERSION < 201
+s32 sysctl_rdstring(void *oldp, u32 *oldlenp, void *newp, const char *str) {
+    s32 error = 0, err = 0;
+    u32 len;
+
+    if (newp)
+        return 1;
+    if (oldlenp) {
+        len = func_0002CC78(str) + 1;
+        if (!oldp) {
+            *oldlenp = len;
+        } else {
+            if (*oldlenp < len) {
+                len = *oldlenp;
+                err = 0xC;
+            } else {
+                *oldlenp = len;
+            }
+            func_0002C9B8(str, oldp, len);
+            error = err;
+        }
+    }
+    return error;
+}
+#else
+INCLUDE_ASM("nonmatchings/pspnet_inet_api", sysctl_rdstring);
+#endif
+
+#if FW_VERSION < 201
+s32 sysctl_struct(void *oldp, u32 *oldlenp, void *newp, u32 newlen, void *sp, u32 len) {
+    s32 isnew = newp != NULL;
+    s32 badlen = newlen != len;
+
+    if (isnew & badlen)
+        return 0x16;
+    if (oldlenp) {
+        if (!oldp) {
+            *oldlenp = len;
+        } else {
+            if (*oldlenp < len)
+                return 0xC;
+            *oldlenp = len;
+            func_0002C9B8(sp, oldp, len);
+        }
+    }
+    if (isnew & 1)
+        func_0002C9B8(newp, sp, len);
+    return 0;
+}
+#else
+INCLUDE_ASM("nonmatchings/pspnet_inet_api", sysctl_struct);
+#endif
+
+
+
+
 
 #if FW_VERSION < 201
 s32 sysctl_rdstruct(void *oldp, u32 *oldlenp, void *newp, const void *sp, u32 len) {
@@ -1145,9 +1257,31 @@ struct ifaddr *ifa_ifwithdstaddr(struct sockaddr *addr) {
     return (NULL);
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_api", ifa_ifwithladdr);
+struct ifaddr *ifa_ifwithladdr(struct sockaddr *addr) {
+    struct ifaddr *ia;
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_00009364);
+    if ((ia = ifa_ifwithaddr_inline(addr)) || (ia = ifa_ifwithdstaddr_inline(addr)) ||
+        (ia = ifa_ifwithnet(addr)))
+        return ia;
+    return NULL;
+}
+
+struct ifaddr *ifa_ifwithaf(s32 af) {
+    struct ifnet *ifp;
+    struct ifaddr *ifa;
+    TAILQ_HEAD(, ifnet) ifnet;
+
+    _sce_pspnet_get_if_core_variables(NULL, NULL, NULL, (struct ifnet **)&ifnet);
+    for (ifp = ifnet.tqh_first; ifp != 0; ifp = ifp->if_list.tqe_next) {
+        if (ifp->if_output == _sce_pspnet_if_nulloutput)
+            continue;
+        for (ifa = ifp->if_addrlist.tqh_first; ifa != 0; ifa = ifa->ifa_list.tqe_next)
+            if (ifa->ifa_addr->sa_family == af)
+                return ifa;
+    }
+    return NULL;
+}
+
 
 #if FW_VERSION < 282
 void func_000093F0(s32 arg0) {
@@ -1425,17 +1559,508 @@ struct ifqueue *sceNetInet_lib_D7928A6D(void) {
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_00009B84);
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_0000A144);
-
-INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_0000A470);
-
-INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_0000A61C);
-
 #if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_0000A804);
+struct radix_node *func_0000A144(void *v_arg, struct radix_node_head *head) {
+    char *v = v_arg;
+    struct radix_node *t = head->rnh_treetop, *x;
+    char *cp = v, *cp2;
+    char *cplim;
+    struct radix_node *saved_t, *top = t;
+    s32 off = t->rn_off, vlen = *(u8 *)cp, matched_off;
+    s32 test, b, rn_b;
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_0000AE9C);
+    /* open-coded rn_search(v, top) */
+    for (; t->rn_b >= 0;) {
+        if (t->rn_bmask & cp[t->rn_off])
+            t = t->rn_r;
+        else
+            t = t->rn_l;
+    }
+    if (t->rn_mask)
+        vlen = *(u8 *)t->rn_mask;
+    cp += off;
+    cp2 = t->rn_key + off;
+    cplim = v + vlen;
+    for (; cp < cplim; cp++, cp2++)
+        if (*cp != *cp2)
+            goto on1;
+    if ((t->rn_flags & RNF_ROOT) && t->rn_dupedkey)
+        t = t->rn_dupedkey;
+    return t;
+on1:
+    test = (*cp ^ *cp2) & 0xff;
+    for (b = 7; (test >>= 1) > 0;)
+        b--;
+    matched_off = cp - v;
+    b += matched_off << 3;
+    rn_b = -1 - b;
+    if ((saved_t = t)->rn_mask == 0)
+        t = t->rn_dupedkey;
+    for (; t; t = t->rn_dupedkey)
+        if (t->rn_flags & RNF_NORMAL) {
+            if (rn_b <= t->rn_b)
+                return t;
+        } else if (rn_satsifies_leaf(v, t, matched_off))
+            return t;
+    t = saved_t;
+    do {
+        struct radix_mask *m;
+        t = t->rn_p;
+        m = t->rn_mklist;
+        if (m) {
+            do {
+                if (m->rm_flags & RNF_NORMAL) {
+                    if (rn_b <= m->rm_b)
+                        return m->rm_leaf;
+                } else {
+                    off = min(t->rn_off, matched_off);
+                    x = rn_search_m_inline(v, t, m->rm_mask);
+                    while (x && x->rn_mask != m->rm_mask)
+                        x = x->rn_dupedkey;
+                    if (x && rn_satsifies_leaf(v, x, off))
+                        return x;
+                }
+                m = m->rm_mklist;
+            } while (m);
+        }
+    } while (t != top);
+    return 0;
+}
 #else
+INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_0000A144);
+#endif
+
+struct radix_node *func_0000A470(void *v_arg, struct radix_node_head *head, s32 *dupentry, struct radix_node nodes[2]) {
+    char *v = v_arg;
+    struct radix_node *top = head->rnh_treetop;
+    s32 head_off = top->rn_off, vlen = (s32)*((u8 *)v);
+    struct radix_node *t;
+    char *cp;
+    s32 b;
+    struct radix_node *tt;
+
+    /* inlined rn_search(v_arg, top) */
+    {
+        struct radix_node *x;
+        char *sv;
+
+        for (x = top, sv = v_arg; x->rn_b >= 0;) {
+            if (x->rn_bmask & sv[x->rn_off])
+                x = x->rn_r;
+            else
+                x = x->rn_l;
+        }
+        t = x;
+    }
+    cp = v + head_off;
+    {
+        char *cp2 = t->rn_key + head_off;
+        s32 cmp_res;
+        char *cplim = v + vlen;
+
+        while (cp < cplim)
+            if (*cp2++ != *cp++)
+                goto on1;
+        *dupentry = 1;
+        return t;
+    on1:
+        *dupentry = 0;
+        cmp_res = (cp[-1] ^ cp2[-1]) & 0xff;
+        for (b = (cp - v) << 3; cmp_res; b--)
+            cmp_res >>= 1;
+    }
+    {
+        struct radix_node *p, *x = top;
+        cp = v;
+        do {
+            p = x;
+            if (cp[x->rn_off] & x->rn_bmask)
+                x = x->rn_r;
+            else
+                x = x->rn_l;
+        } while (b > (u32)x->rn_b);
+        /* inlined rn_newpair(v_arg, b, nodes) */
+        {
+            void *nv = v_arg;
+            s32 nb = b;
+            struct radix_node *ntt = nodes, *nt = ntt + 1;
+            nt->rn_b = nb;
+            nt->rn_bmask = 0x80 >> (nb & 7);
+            nt->rn_l = ntt;
+            nt->rn_off = nb >> 3;
+            ntt->rn_b = -1;
+            ntt->rn_key = nv;
+            ntt->rn_p = nt;
+            ntt->rn_flags = nt->rn_flags = RNF_ACTIVE;
+            t = nt;
+        }
+        tt = t->rn_l;
+        if ((cp[p->rn_off] & p->rn_bmask) == 0)
+            p->rn_l = t;
+        else
+            p->rn_r = t;
+        x->rn_p = t;
+        t->rn_p = p;
+        if ((cp[t->rn_off] & t->rn_bmask) == 0) {
+            t->rn_r = x;
+        } else {
+            t->rn_r = tt;
+            t->rn_l = x;
+        }
+    }
+    return tt;
+}
+
+#if FW_VERSION < 151
+struct radix_node *func_0000A61C(void *n_arg, s32 search, s32 skip) {
+    char *netmask = (char *)n_arg;
+    struct radix_node *x;
+    char *cp, *cplim;
+    s32 b = 0, mlen, j;
+    s32 maskduplicated, m0, isnormal;
+    struct radix_node *saved_x;
+
+    if ((mlen = *(u8 *)netmask) > max_keylen)
+        mlen = max_keylen;
+    if (skip == 0)
+        skip = 1;
+    if (mlen <= skip)
+        return mask_rnhead->rnh_nodes;
+    if (skip > 1)
+        func_0002C9B8(rn_ones + 1, addmask_key + 1, skip - 1);
+    if ((m0 = mlen) > skip)
+        func_0002C9B8(netmask + skip, addmask_key + skip, mlen - skip);
+    for (cp = addmask_key + mlen; (cp > addmask_key) && cp[-1] == 0;)
+        cp--;
+    mlen = cp - addmask_key;
+    if (mlen <= skip) {
+        if (m0 >= D_0002EB74)
+            D_0002EB74 = mlen;
+        return mask_rnhead->rnh_nodes;
+    }
+    if (m0 < D_0002EB74)
+        func_0002C94C(addmask_key + m0, 0, D_0002EB74 - m0);
+    *addmask_key = D_0002EB74 = mlen;
+    /* inlined rn_search(addmask_key, rn_masktop) */
+    {
+        struct radix_node *sx;
+        char *sv;
+
+        for (sx = mask_rnhead->rnh_treetop, sv = addmask_key; sx->rn_b >= 0;) {
+            if (sx->rn_bmask & sv[sx->rn_off])
+                sx = sx->rn_r;
+            else
+                sx = sx->rn_l;
+        }
+        x = sx;
+    }
+    if ((mlen == 0 ? 0 : func_0002C978(addmask_key, x->rn_key, mlen)) != 0) /* Bcmp() */
+        x = 0;
+    if (x || search)
+        return x;
+    x = sceNetMallocInternal(max_keylen + 2 * sizeof(*x));
+    if ((saved_x = x) == 0)
+        return 0;
+    func_0002C94C(x, 0, max_keylen + 2 * sizeof(*x));
+    netmask = cp = (char *)(x + 2);
+    func_0002C9B8(addmask_key, cp, mlen);
+    x = func_0000A470(cp, mask_rnhead, &maskduplicated, x);
+    if (maskduplicated) {
+        sceNetFreeInternal(saved_x);
+        return x;
+    }
+    cplim = netmask + mlen;
+    isnormal = 1;
+    for (cp = netmask + skip; (cp < cplim) && *(u8 *)cp == 0xff;)
+        cp++;
+    if (cp != cplim) {
+        for (j = 0x80; (j & *cp) != 0; j >>= 1)
+            b++;
+        if (*cp != D_0002E4A8[b] || cp != (cplim - 1))
+            isnormal = 0;
+    }
+    b += (cp - netmask) << 3;
+    x->rn_b = -1 - b;
+    if (isnormal)
+        x->rn_flags |= RNF_NORMAL;
+    return x;
+}
+#else
+INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_0000A61C);
+#endif
+
+#if FW_VERSION < 201
+struct radix_node *func_0000A804(void *v_arg, void *n_arg, struct radix_node_head *head, struct radix_node treenodes[2]) {
+    char *v = (char *)v_arg, *netmask = (char *)n_arg;
+    struct radix_node *t, *x = 0, *tt;
+    struct radix_node *saved_tt, *top = head->rnh_treetop;
+    s16 b = 0, b_leaf = 0;
+    s32 keyduplicated;
+    char *mmask;
+    struct radix_mask *m, **mp;
+
+    if (netmask) {
+        if ((x = func_0000A61C(netmask, 0, top->rn_off)) == 0)
+            return 0;
+        b_leaf = x->rn_b;
+        b = -1 - x->rn_b;
+        netmask = x->rn_key;
+    }
+    saved_tt = tt = func_0000A470(v, head, &keyduplicated, treenodes);
+    if (keyduplicated) {
+        for (t = tt; tt; t = tt, tt = tt->rn_dupedkey) {
+            if (tt->rn_mask == netmask)
+                return 0;
+            if (netmask == 0 ||
+                (tt->rn_mask &&
+                 ((b_leaf < tt->rn_b) ||
+                  rn_refines_inline(netmask, tt->rn_mask) ||
+                  rn_lexobetter(netmask, tt->rn_mask))))
+                break;
+        }
+        if (tt == saved_tt) {
+            struct radix_node *xx = x;
+            (tt = treenodes)->rn_dupedkey = t;
+            tt->rn_flags = t->rn_flags;
+            tt->rn_p = x = t->rn_p;
+            t->rn_p = tt;
+            if (x->rn_l == t)
+                x->rn_l = tt;
+            else
+                x->rn_r = tt;
+            saved_tt = tt;
+            x = xx;
+        } else {
+            (tt = treenodes)->rn_dupedkey = t->rn_dupedkey;
+            t->rn_dupedkey = tt;
+            tt->rn_p = t;
+            if (tt->rn_dupedkey)
+                tt->rn_dupedkey->rn_p = tt;
+        }
+        tt->rn_key = (char *)v;
+        tt->rn_b = -1;
+        tt->rn_flags = RNF_ACTIVE;
+    }
+    if (netmask) {
+        tt->rn_mask = netmask;
+        tt->rn_b = x->rn_b;
+        tt->rn_flags |= x->rn_flags & RNF_NORMAL;
+    }
+    t = saved_tt->rn_p;
+    if (keyduplicated)
+        goto on2;
+    b_leaf = -1 - t->rn_b;
+    if (t->rn_r == saved_tt)
+        x = t->rn_l;
+    else
+        x = t->rn_r;
+    if (x->rn_b < 0) {
+        for (mp = &t->rn_mklist; x; x = x->rn_dupedkey)
+            if (x->rn_mask && (x->rn_b >= b_leaf) && x->rn_mklist == 0) {
+                *mp = m = rn_new_radix_mask(x, 0);
+                if (m)
+                    mp = &m->rm_mklist;
+            }
+    } else if (x->rn_mklist) {
+        for (mp = &x->rn_mklist; (m = *mp); mp = &m->rm_mklist)
+            if (m->rm_b >= b_leaf)
+                break;
+        t->rn_mklist = m;
+        *mp = 0;
+    }
+on2:
+    if ((netmask == 0) || (b > t->rn_b))
+        return tt;
+    b_leaf = tt->rn_b;
+    do {
+        x = t;
+        t = t->rn_p;
+    } while (b <= t->rn_b && x != top);
+    for (mp = &x->rn_mklist; (m = *mp); mp = &m->rm_mklist) {
+        if (m->rm_b < b_leaf)
+            continue;
+        if (m->rm_b > b_leaf)
+            break;
+        if (m->rm_flags & RNF_NORMAL) {
+            mmask = m->rm_leaf->rn_mask;
+            if (tt->rn_flags & RNF_NORMAL)
+                return tt;
+        } else
+            mmask = m->rm_mask;
+        if (mmask == netmask) {
+            m->rm_refs++;
+            tt->rn_mklist = m;
+            return tt;
+        }
+        if (rn_refines_inline(netmask, mmask) || rn_lexobetter(netmask, mmask))
+            break;
+    }
+    *mp = rn_new_radix_mask(tt, *mp);
+    return tt;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_0000A804);
+#endif
+
+#if FW_VERSION < 201
+struct radix_node *func_0000AE9C(void *v_arg, void *netmask_arg, struct radix_node_head *head) {
+    struct radix_node *t, *p, *x, *tt;
+    struct radix_mask *m, *saved_m, **mp;
+    struct radix_node *dupedkey, *saved_tt, *top;
+    char *v, *netmask;
+    s32 b, head_off, vlen;
+
+    v = v_arg;
+    netmask = netmask_arg;
+    x = head->rnh_treetop;
+    /* inlined rn_search(v, x) */
+    {
+        struct radix_node *sx;
+        char *sv;
+
+        for (sx = x, sv = v; sx->rn_b >= 0;) {
+            if (sx->rn_bmask & sv[sx->rn_off])
+                sx = sx->rn_r;
+            else
+                sx = sx->rn_l;
+        }
+        tt = sx;
+    }
+    head_off = x->rn_off;
+    vlen = *(u8 *)v;
+    saved_tt = tt;
+    top = x;
+    if (tt == 0 ||
+        (vlen - head_off == 0 ? 0 : func_0002C978(v + head_off, tt->rn_key + head_off, vlen - head_off)))
+        return 0;
+    if (netmask) {
+        if ((x = func_0000A61C(netmask, 1, head_off)) == 0)
+            return 0;
+        netmask = x->rn_key;
+        while (tt->rn_mask != netmask)
+            if ((tt = tt->rn_dupedkey) == 0)
+                return 0;
+    }
+    if (tt->rn_mask == 0 || (saved_m = m = tt->rn_mklist) == 0)
+        goto on1;
+    if (tt->rn_flags & RNF_NORMAL) {
+        if (m->rm_leaf != tt || m->rm_refs > 0) {
+            return 0;
+        }
+    } else {
+        if (m->rm_mask != tt->rn_mask) {
+            goto on1;
+        }
+        if (--m->rm_refs >= 0)
+            goto on1;
+    }
+    b = -1 - tt->rn_b;
+    t = saved_tt->rn_p;
+    if (b > t->rn_b)
+        goto on1;
+    do {
+        x = t;
+        t = t->rn_p;
+    } while (b <= t->rn_b && x != top);
+    for (mp = &x->rn_mklist; (m = *mp); mp = &m->rm_mklist)
+        if (m == saved_m) {
+            *mp = m->rm_mklist;
+            m->rm_mklist = D_0002F2F8;
+            D_0002F2F8 = m;
+            break;
+        }
+    if (m == 0) {
+        if (tt->rn_flags & RNF_NORMAL)
+            return 0;
+    }
+on1:
+    if (tt->rn_flags & RNF_ROOT)
+        return 0;
+    t = tt->rn_p;
+    dupedkey = saved_tt->rn_dupedkey;
+    if (dupedkey) {
+        if (tt == saved_tt) {
+            x = dupedkey;
+            x->rn_p = t;
+            if (t->rn_l == tt)
+                t->rn_l = x;
+            else
+                t->rn_r = x;
+        } else {
+            for (x = p = saved_tt; p && p->rn_dupedkey != tt;)
+                p = p->rn_dupedkey;
+            if (p) {
+                p->rn_dupedkey = tt->rn_dupedkey;
+                if (tt->rn_dupedkey)
+                    tt->rn_dupedkey->rn_p = p;
+            }
+        }
+        t = tt + 1;
+        if (t->rn_flags & RNF_ACTIVE) {
+            *++x = *t;
+            p = t->rn_p;
+            if (p->rn_l == t)
+                p->rn_l = x;
+            else
+                p->rn_r = x;
+            x->rn_l->rn_p = x;
+            x->rn_r->rn_p = x;
+        }
+        goto out;
+    }
+    if (t->rn_l == tt)
+        x = t->rn_r;
+    else
+        x = t->rn_l;
+    p = t->rn_p;
+    if (p->rn_r == t)
+        p->rn_r = x;
+    else
+        p->rn_l = x;
+    x->rn_p = p;
+    if (t->rn_mklist) {
+        if (x->rn_b >= 0) {
+            for (mp = &x->rn_mklist; (m = *mp);)
+                mp = &m->rm_mklist;
+            *mp = t->rn_mklist;
+        } else {
+            for (m = t->rn_mklist; m && x; x = x->rn_dupedkey)
+                if (m == x->rn_mklist) {
+                    struct radix_mask *mm = m->rm_mklist;
+                    x->rn_mklist = 0;
+                    if (--(m->rm_refs) < 0) {
+                        m->rm_mklist = D_0002F2F8;
+                        D_0002F2F8 = m;
+                    }
+                    m = mm;
+                }
+        }
+    }
+    x = tt + 1;
+    if (t != x) {
+        *t = *x;
+        t->rn_l->rn_p = t;
+        t->rn_r->rn_p = t;
+        p = x->rn_p;
+        if (p->rn_l == x)
+            p->rn_l = t;
+        else
+            p->rn_r = t;
+    }
+out:
+    tt->rn_flags &= ~RNF_ACTIVE;
+    tt[1].rn_flags &= ~RNF_ACTIVE;
+    return tt;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_0000AE9C);
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_0000A960);
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_0000AFE0);

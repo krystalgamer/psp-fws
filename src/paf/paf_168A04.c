@@ -21,7 +21,41 @@ INCLUDE_ASM("nonmatchings/paf_168A04", func_00168A88);
 
 INCLUDE_ASM("nonmatchings/paf_168A04", func_00168B34);
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_168A04", func_00168BAC);
+#else
+s32 func_00168BAC(void *arg0, s32 arg1, s32 arg2) {
+    s32 var_a0;
+    s32 var_a4;
+    u8 temp_a3;
+    void *temp_a4;
+    void *var_v1;
+
+    temp_a4 = M2C_FIELD(arg0, void **, 0x1C);
+    temp_a3 = M2C_FIELD(temp_a4, u8 *, 5);
+    var_v1 = temp_a4 + 6;
+    var_a4 = 0x80615100;
+    var_a0 = 0;
+    if (temp_a3 != 0) {
+loop_1:
+        if (M2C_FIELD(var_v1, u8 *, 0) == arg1) {
+            if (M2C_FIELD(var_v1, u8 *, 1) == arg2) {
+                var_a4 = var_a0;
+            } else {
+                goto block_4;
+            }
+        } else {
+block_4:
+            var_a0 += 1;
+            var_v1 += 0x10;
+            if (var_a0 < (s32) temp_a3) {
+                goto loop_1;
+            }
+        }
+    }
+    return var_a4;
+}
+#endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_168A04", func_0015FAC8);

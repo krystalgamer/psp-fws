@@ -451,7 +451,19 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BEE80);
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BEEE0);
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_fabsf);
+#else
+float sce_paf_private_fabsf(float fparg0) {
+    float var_f1;
+
+    var_f1 = -fparg0;
+    if (!(fparg0 < 0.0f)) {
+        var_f1 = fparg0;
+    }
+    return var_f1;
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BEF58);
 
@@ -734,52 +746,23 @@ s32 sce_paf_private_ferror(struct Unk_scePaf_0B4C0DB6_0 *arg0) {
     }
     return var_v1;
 }
+#else
+extern "C" int func_000C04C4(int *p);
 #endif
 
-#if FW_VERSION == 100
-extern "C" int func_000C04C4(int *p);
-int func_000C04C4(int *p)
-{
-    int r = -1;
-
-    if (p != NULL && p[0] != 0) {
-        r = p[1];
-        if (r < -1)
-            r = -1;
-    }
-    return r;
-}
-#else
 #if FW_VERSION == 150
 extern "C" int func_000C04C4(int *p);
-int func_000C04C4(int *p)
-{
-    int r = -1;
+#endif
 
-    if (p != NULL && p[0] != 0) {
-        r = p[1];
-        if (r < -1)
-            r = -1;
-    }
-    return r;
-}
-#else
 #if FW_VERSION == 151
 extern "C" int func_000C04C4(int *p);
-int func_000C04C4(int *p)
-{
-    int r = -1;
+#endif
 
-    if (p != NULL && p[0] != 0) {
-        r = p[1];
-        if (r < -1)
-            r = -1;
-    }
-    return r;
-}
-#else
 #if FW_VERSION == 152
 extern "C" int func_000C04C4(int *p);
+#endif
+
+#if FW_VERSION < 201
 int func_000C04C4(int *p)
 {
     int r = -1;
@@ -793,9 +776,6 @@ int func_000C04C4(int *p)
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000C04C4);
-#endif
-#endif
-#endif
 #endif
 
 #if FW_VERSION >= 151
@@ -824,25 +804,19 @@ s32 func_000DBB04(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 151
-#if FW_VERSION == 151
+#if FW_VERSION >= 151 && FW_VERSION < 201
 M2C_UNK sce_paf_private_rand(...)
 {
     D_000E1554 = D_000E1554 * 0x41C64E6D + 12345;
     return ((u32)D_000E1554 >> 16) & 0x7FFF;
 }
-#else
-#if FW_VERSION == 152
-M2C_UNK sce_paf_private_rand(...)
-{
-    D_000E1554 = D_000E1554 * 0x41C64E6D + 12345;
-    return ((u32)D_000E1554 >> 16) & 0x7FFF;
-}
-#else
-INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_rand);
-#endif
 #endif
 
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_rand);
+#endif
+
+#if FW_VERSION >= 151
 void sce_paf_private_srand(s32 arg0) {
     D_000E1554 = arg0;
 }
@@ -858,33 +832,32 @@ void sce_paf_private_qsort(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_bsearch);
+#endif
 
 #if FW_VERSION == 151
 extern "C" int func_000C08A8(char c);
-int func_000C08A8(char c)
-{
-    if (sce_paf_private_look_ctype_table(c) & 4)
-        return c - '0';
-    if (!(sce_paf_private_look_ctype_table(c) & 3))
-        return 9999999;
-    return sce_paf_private_tolower(c) - 0x57;
-}
-#else
-#if FW_VERSION == 152
-extern "C" int func_000C08A8(char c);
-int func_000C08A8(char c)
-{
-    if (sce_paf_private_look_ctype_table(c) & 4)
-        return c - '0';
-    if (!(sce_paf_private_look_ctype_table(c) & 3))
-        return 9999999;
-    return sce_paf_private_tolower(c) - 0x57;
-}
-#else
-INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000C08A8);
-#endif
 #endif
 
+#if FW_VERSION == 152
+extern "C" int func_000C08A8(char c);
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 201
+int func_000C08A8(char c)
+{
+    if (sce_paf_private_look_ctype_table(c) & 4)
+        return c - '0';
+    if (!(sce_paf_private_look_ctype_table(c) & 3))
+        return 9999999;
+    return sce_paf_private_tolower(c) - 0x57;
+}
+#endif
+
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000C08A8);
+#endif
+
+#if FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_strcat);
 #endif
 

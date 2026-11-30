@@ -491,7 +491,14 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_00104AE8);
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00104B98);
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00104C54);
+#else
+void func_00104C54(void *arg0, float fparg0) {
+    M2C_FIELD(arg0, float *, 0xB60) = fparg0;
+    func_00104D9C((s32) arg0);
+}
+#endif
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_000A7A94);
@@ -567,9 +574,23 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_00105F98);
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00106140);
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00106210);
+#else
+void func_00106210(void *arg0, float fparg0) {
+    M2C_FIELD(arg0, float *, 0xE60) = fparg0;
+    func_00106380((s32) arg0);
+}
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00106230);
+#else
+void func_00106230(void *arg0, float fparg0) {
+    M2C_FIELD(arg0, float *, 0xE64) = fparg0;
+    func_00106380((s32) arg0);
+}
+#endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_000FEEF8);

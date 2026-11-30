@@ -661,7 +661,38 @@ INCLUDE_ASM("nonmatchings/pspnet_inet", func_00003A00);
 
 INCLUDE_ASM("nonmatchings/pspnet_inet", func_00003D28);
 
-INCLUDE_ASM("nonmatchings/pspnet_inet", soo_poll);
+s32 soo_poll(struct socket *so, s32 events, void *p) {
+    s32 revents = 0;
+    s32 s = _sce_pspnet_spllock();
+
+    if (events & (0x1 | 0x40))
+        if (so->so_rcv.sb_cc >= so->so_rcv.sb_lowat || (so->so_state & 0x20) ||
+            so->so_qlen || so->so_error)
+            revents |= events & (0x1 | 0x40);
+
+    if (events & (0x4 | 0x4))
+        if ((sbspace(&so->so_snd) >= so->so_snd.sb_lowat &&
+             ((so->so_state & 0x2) || (so->so_proto->pr_flags & 0x4) == 0)) ||
+            (so->so_state & 0x10) || so->so_error)
+            revents |= events & (0x4 | 0x4);
+
+    if (events & (0x2 | 0x80))
+        if (so->so_oobmark || (so->so_state & 0x40))
+            revents |= events & (0x2 | 0x80);
+
+    if (revents == 0) {
+        if (events & (0x1 | 0x2 | 0x40 | 0x80)) {
+            _sce_pspnet_selrecord(p, &so->so_rcv.sb_sel);
+            so->so_rcv.sb_flags |= 0x8;
+        }
+        if (events & (0x4 | 0x4)) {
+            _sce_pspnet_selrecord(p, &so->so_snd.sb_sel);
+            so->so_snd.sb_flags |= 0x8;
+        }
+    }
+    _sce_pspnet_splunlock(s);
+    return revents;
+}
 
 #if FW_VERSION < 282
 void func_000042F4(void) {
@@ -1014,13 +1045,123 @@ void sbinsertoob(struct sockbuf *sb, struct mbuf *m0) {
     sbcompress(sb, m, m0);
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_inet", sbappendaddr);
-
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pspnet_inet", func_00004F38);
+s32 sbappendaddr(struct sockbuf *sb, struct sockaddr *asa, struct mbuf *m0, struct mbuf *control) {
+    struct mbuf *m, *n;
+    s32 space = asa->sa_len;
+
+    if (m0)
+        space += m0->m_pkthdr.len;
+    for (n = control; n; n = n->m_next) {
+        space += n->m_len;
+        if (n->m_next == 0)
+            break;
+    }
+    if (space > sbspace(sb))
+        return 0;
+    MGET(m, M_DONTWAIT, MT_SONAME);
+    if (m == 0)
+        return 0;
+    if (asa->sa_len > MLEN) {
+        MEXTMALLOC(m, asa->sa_len, M_NOWAIT);
+        if ((m->m_flags & M_EXT) == 0) {
+            sceNetMFree(m);
+            return 0;
+        }
+    }
+    m->m_len = asa->sa_len;
+    /* SCE: the builtin memcpy() (resolved to the local memcpy) */
+    memcpy(mtod(m, u8 *), (u8 *)asa, asa->sa_len);
+    if (n)
+        n->m_next = m0;
+    else
+        control = m0;
+    m->m_next = control;
+    for (n = m; n; n = n->m_next)
+        sballoc(sb, n);
+    if ((n = sb->sb_mb) != NULL) {
+        while (n->m_nextpkt)
+            n = n->m_nextpkt;
+        n->m_nextpkt = m;
+    } else
+        sb->sb_mb = m;
+    return 1;
+}
+#else
+INCLUDE_ASM("nonmatchings/pspnet_inet", sbappendaddr);
 #endif
 
+#if FW_VERSION < 201
+s32 sbappendcontrol(struct sockbuf *sb, struct mbuf *m0, struct mbuf *control) {
+    struct mbuf *m, *n;
+    s32 space = 0;
+
+    for (m = control;; m = m->m_next) {
+        space += m->m_len;
+        if (m->m_next == 0)
+            break;
+    }
+    n = m;
+    for (m = m0; m; m = m->m_next)
+        space += m->m_len;
+    if (space > sbspace(sb))
+        return 0;
+    n->m_next = m0;
+    for (m = control; m; m = m->m_next)
+        sballoc(sb, m);
+    if ((n = sb->sb_mb) != NULL) {
+        while (n->m_nextpkt)
+            n = n->m_nextpkt;
+        n->m_nextpkt = control;
+    } else
+        sb->sb_mb = control;
+    return 1;
+}
+
+void sbcompress(struct sockbuf *sb, struct mbuf *m, struct mbuf *n) {
+    s32 eor = 0;
+    struct mbuf *o;
+
+    while (m) {
+        eor |= m->m_flags & M_EOR;
+        if (m->m_len == 0 &&
+            (eor == 0 ||
+             (((o = m->m_next) || (o = n)) &&
+              o->m_type == m->m_type))) {
+            m = sceNetMFree(m);
+            continue;
+        }
+        if (n && (n->m_flags & M_EOR) == 0 &&
+            n->m_type == m->m_type &&
+            (((n->m_flags & M_EXT) == 0 &&
+              n->m_data + n->m_len + m->m_len <= (u8 *)n + MSIZE) ||
+             ((~n->m_flags & (M_EXT | M_CLUSTER)) == 0 &&
+              !MCLISREFERENCED(n) &&
+              n->m_data + n->m_len + m->m_len <= n->m_ext.ext_buf + MCLBYTES))) {
+            memcpy(mtod(n, u8 *) + n->m_len, mtod(m, u8 *), m->m_len);
+            n->m_len += m->m_len;
+            sb->sb_cc += m->m_len;
+            m = sceNetMFree(m);
+            continue;
+        }
+        if (n)
+            n->m_next = m;
+        else
+            sb->sb_mb = m;
+        sballoc(sb, m);
+        n = m;
+        m->m_flags &= ~M_EOR;
+        m = m->m_next;
+        n->m_next = 0;
+    }
+    if (eor) {
+        if (n)
+            n->m_flags |= eor;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet", sbcompress);
+#endif
 
 void sbflush(struct sockbuf *sb) {
     while (sb->sb_mbcnt != 0) {
@@ -1099,7 +1240,7 @@ struct mbuf *sbcreatecontrol(void *p, s32 size, s32 type, s32 level) {
         }
     }
     cp = mtod(m, struct cmsghdr *);
-    func_0002C918(CMSG_DATA(cp), p, size);
+    memcpy(CMSG_DATA(cp), p, size);
     m->m_len = CMSG_SPACE(size);
     cp->cmsg_len = CMSG_LEN(size);
     cp->cmsg_level = level;
