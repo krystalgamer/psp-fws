@@ -713,6 +713,7 @@ s32 func_00008708(s32 arg0);
 s32 func_000088F8(s32 arg0);
 s8 func_00008900(s8 arg0);
 s32 func_00008954(u32 cl, u32 value); /* set FAT entry */
+s32 func_00008EFC(u32 cl, s32 n, u32 *out);
 s32 func_00009018(u32 sector);
 s32 func_000090A8(u32 cl, u32 *newcl); /* allocate a free cluster after cl */
 s32 func_0000931C(void);
@@ -731,6 +732,7 @@ s32 func_0000A698(s32 a0, s32 a1, s32 a2);
 s32 func_0000A714(s32 a0, s32 a1, s32 n);
 s32 func_0000A744(s32 a0, s32 a1, s32 a2);
 s32 func_0000A7C0(const u8 *s);
+u32 func_0000A82C(u32 sector, u32 x);
 s32 func_0000A8F8(s32);
 void func_0000A90C(u8 *buf, s32 len);
 s32 func_0000A99C(PfDirCursor *cur);
