@@ -167,6 +167,8 @@ int func_00165520(void)
 
 INCLUDE_ASM("nonmatchings/paf_152_libwave", func_0011E914);
 
+INCLUDE_ASM("nonmatchings/paf_152_libwave", func_0010CBBC);
+
 int func_0010C2B4(unsigned int ch, int *left, int *right)
 {
 	if (ch >= 8)

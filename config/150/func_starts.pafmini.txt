@@ -874,3 +874,4 @@ func_000E6A74 = 0x000E6A74; // type:func
 func_000E6B38 = 0x000E6B38; // type:func
 func_000E6C54 = 0x000E6C54; // type:func
 func_000E63A4 = 0x000E63A4; // type:func
+func_000E6658 = 0x000E6658; // type:func

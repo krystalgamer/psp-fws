@@ -218,6 +218,8 @@ int func_000F8C84(unsigned int ch)
 
 INCLUDE_ASM("nonmatchings/pafmini_152_libwave", func_000F8CB8);
 
+INCLUDE_ASM("nonmatchings/pafmini_152_libwave", func_000E6680);
+
 int func_000E6764(unsigned int ch)
 {
 	int ret = 0x80440005;

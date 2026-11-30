@@ -174,12 +174,6 @@ static inline int _waveThreadStart(int prio)
 
 typedef int (*SceWaveCallback)(int ch, void *buf, int size, int arg);
 
-
-
-
-
-
-
 INCLUDE_ASM("nonmatchings/pafmini_0F89D0", func_000F89D0);
 
 int func_000F8C84(unsigned int ch)
@@ -190,6 +184,8 @@ int func_000F8C84(unsigned int ch)
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_0F89D0", func_000F8CB8);
+
+INCLUDE_ASM("nonmatchings/pafmini_0F89D0", func_000F8E10);
 
 INCLUDE_ASM("nonmatchings/pafmini_0F89D0", func_000F8F1C);
 
@@ -636,5 +632,4 @@ INCLUDE_ASM("nonmatchings/pafmini_0F89D0", func_000CCB10);
 INCLUDE_ASM("nonmatchings/pafmini_0F89D0", func_000CCB88);
 
 INCLUDE_ASM("nonmatchings/pafmini_0F89D0", func_000CCCF0);
-
 #endif
