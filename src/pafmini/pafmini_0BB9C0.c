@@ -736,7 +736,67 @@ s32 sce_paf_private_ferror(struct Unk_scePaf_0B4C0DB6_0 *arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+extern "C" int func_000C04C4(int *p);
+int func_000C04C4(int *p)
+{
+    int r = -1;
+
+    if (p != NULL && p[0] != 0) {
+        r = p[1];
+        if (r < -1)
+            r = -1;
+    }
+    return r;
+}
+#else
+#if FW_VERSION == 150
+extern "C" int func_000C04C4(int *p);
+int func_000C04C4(int *p)
+{
+    int r = -1;
+
+    if (p != NULL && p[0] != 0) {
+        r = p[1];
+        if (r < -1)
+            r = -1;
+    }
+    return r;
+}
+#else
+#if FW_VERSION == 151
+extern "C" int func_000C04C4(int *p);
+int func_000C04C4(int *p)
+{
+    int r = -1;
+
+    if (p != NULL && p[0] != 0) {
+        r = p[1];
+        if (r < -1)
+            r = -1;
+    }
+    return r;
+}
+#else
+#if FW_VERSION == 152
+extern "C" int func_000C04C4(int *p);
+int func_000C04C4(int *p)
+{
+    int r = -1;
+
+    if (p != NULL && p[0] != 0) {
+        r = p[1];
+        if (r < -1)
+            r = -1;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000C04C4);
+#endif
+#endif
+#endif
+#endif
 
 #if FW_VERSION >= 151
 void sce_paf_private_atoi(s32 arg0) {
