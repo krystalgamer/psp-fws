@@ -123,11 +123,19 @@ s32 func_000001DC(s32 arg0) {
 INCLUDE_ASM("nonmatchings/video_plugin", func_000001DC);
 #endif
 
-#if FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/video_plugin", func_00000234);
+#if FW_VERSION < 260
+void func_00000234(void) {
+    if (D_00045A40 == NULL) {
+
+    } else {
+        func_00000730(D_00045A40);
+    }
+}
 #endif
 
 #if FW_VERSION == 260
+INCLUDE_ASM("nonmatchings/video_plugin", func_00000234);
+
 INCLUDE_ASM("nonmatchings/video_plugin", func_00000244);
 #endif
 
@@ -440,9 +448,28 @@ void func_00000848(void *arg0) {
 }
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_00000854);
+#endif
 
+#if FW_VERSION == 100
+s32 func_00000910(void *arg0) {
+    s32 temp_v0;
+
+    _ZN3vsh13Infobar_CloseEv();
+    temp_v0 = M2C_FIELD(arg0, s32 *, 0x14);
+    if (temp_v0 != 0) {
+        _ZN3paf9PhHandler11KillTimerCBEi(temp_v0, 0x03000007);
+    }
+    func_0001698C();
+    func_00000848(arg0);
+    return 1;
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/video_plugin", func_00000910);
+#endif
 
+#if FW_VERSION < 250
 void func_0000096C(void *arg0) {
     s32 temp_s1;
 
@@ -486,7 +513,17 @@ void func_00000F6C(void) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+void func_00000F6C(void) {
+    if (D_00045A38 == NULL) {
+
+    } else {
+        func_0000D980(D_00045A38, 0);
+    }
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/video_plugin", func_00000F6C);
 #endif
 
@@ -4267,7 +4304,17 @@ void func_00010128(void) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+void func_00010128(void) {
+    if (D_00045A88 == 0) {
+
+    } else {
+        func_0000D980(D_00045A88, 0);
+    }
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/video_plugin", func_00010128);
 #endif
 
@@ -4473,7 +4520,28 @@ __asm__(".globl _ZTV14Class_00041F08\n_ZTV14Class_00041F08 = D_00041F08 - 8\n");
 INCLUDE_ASM("nonmatchings/video_plugin", func_00010E4C);
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_00010F58);
+#endif
 
+#if FW_VERSION == 100
+void func_00011068(void *arg0) {
+    s32 temp_v0;
+
+    func_00011524();
+    temp_v0 = M2C_FIELD(arg0, s32 *, 0xC);
+    if (temp_v0 == 0) {
+
+    } else if (func_0000D48C(temp_v0) == 0) {
+        if (func_0000E84C(M2C_FIELD(arg0, s32 *, 0xC)) == 0) {
+            func_0000D6FC(M2C_FIELD(arg0, s32 *, 0xC));
+        } else {
+            func_0000D56C((void *) M2C_FIELD(arg0, s32 *, 0xC));
+        }
+        func_0000D4C8(M2C_FIELD(arg0, s32 *, 0xC));
+    }
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin", func_00011068);
 #endif
 
@@ -4487,9 +4555,39 @@ void func_000110E0(void) {
 INCLUDE_ASM("nonmatchings/video_plugin", func_000110E0);
 #endif
 
-#if FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/video_plugin", func_00011124);
+#if FW_VERSION == 100
+void func_00011124(void *arg0) {
+    s32 temp_v0;
 
+    func_00011524();
+    temp_v0 = M2C_FIELD(arg0, s32 *, 0xC);
+    if (temp_v0 == 0) {
+
+    } else {
+        func_0000E02C(temp_v0);
+    }
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/video_plugin", func_00011124);
+#endif
+
+#if FW_VERSION == 100
+void func_00011164(void *arg0) {
+    s32 temp_v0;
+
+    func_00011524();
+    temp_v0 = M2C_FIELD(arg0, s32 *, 0xC);
+    if (temp_v0 == 0) {
+
+    } else {
+        func_0000E170(temp_v0);
+    }
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin", func_00011164);
 #endif
 
