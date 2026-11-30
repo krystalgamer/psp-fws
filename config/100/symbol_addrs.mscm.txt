@@ -149,3 +149,5 @@ g_mediaEvf = 0x00006B4C;
 g_mainEvf = 0x00006B48;
 g_notifyEvf = 0x00007198;
 g_notifyCb = 0x0000721C;
+D_00006ED8 = 0x00006ED8; // size:0x28
+D_00006F14 = 0x00006F14; // size:0x27C

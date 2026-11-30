@@ -60,3 +60,4 @@ _sceIdStorageLockMutex = 0x00001C3C; // type:func
 func_00001CA0 = 0x00001CAC; // type:func
 _sceIdStorageFindKeyPos = 0x00001D2C; // type:func
 // shared names (tools/add_version.py) end
+D_00006630 = 0x00006630; // size:0x4A4
