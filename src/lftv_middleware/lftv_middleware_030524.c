@@ -9,7 +9,11 @@ INCLUDE_ASM("nonmatchings/lftv_middleware_030524", func_00030544);
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_030524", func_00030564);
 
+#if FW_VERSION == 352
 INCLUDE_ASM("nonmatchings/lftv_middleware_030524", func_00030574);
+#else
+INCLUDE_ASM("nonmatchings/lftv_middleware_030524", _ZN14Class_00056190D2Ev);
+#endif
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_030524", func_00030584);
 

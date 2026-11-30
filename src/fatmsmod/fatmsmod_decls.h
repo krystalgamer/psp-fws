@@ -78,7 +78,7 @@ typedef struct {
     s32 unk2C; /* 0x2C */
 #endif
     u32 sector; /* 0x30 (2.01+: 0x40), sector holding the entry */
-    u8 pad34[4];
+    s32 unk34; /* 0x34 */
     s32 unk38; /* 0x38 */
     u32 dirtyMask; /* 0x3C, dirty sectors of the directory buffer */
     u8 pad40[4];
@@ -146,7 +146,9 @@ typedef struct {
     u8 pad34[8];
     s32 unk3C;
     s32 unk40;
-    u8 pad44[8];
+    u8 pad44[4];
+    u16 unk48; /* 0x48, open mode bits */
+    u8 pad4A[2];
     s32 unk4C;
     s32 unk50; /* 0x50 (2.01+: 0x60) */
     u8 unk54;
@@ -225,6 +227,7 @@ typedef struct {
     s32 unk14; /* 0x14, saved cursor unk58 */
     u8 pad18[4];
     s32 unk1C; /* 0x1C */
+    u32 fatBufSectors; /* 0x20, size of the FAT buffer in sectors */
 } PfVolume;
 
 /* PrFILE drive registration (D_00027CC8[drive - A]). */
@@ -573,6 +576,7 @@ extern void *D_0003F728;
 extern s32 D_0004139C;
 extern M2C_UNK D_00042A80;
 extern s8 PRX_ZERO;
+extern s32 g_autoAssignRes; /* result of the last auto assign */
 extern FatmsMountInfo g_mountInfo;
 extern SceUID g_msStubMbx;
 
@@ -686,14 +690,17 @@ s32 func_000051F8(); /* FcpSendMsg wrapper; 1.50+ take one more argument */
 s32 func_00005238(); /* FcpSendMsg wrapper; 1.50+ take one more argument */
 s32 func_000052D0(); /* FcpSendMsg wrapper; 1.50+ take one more argument */
 void func_000053FC(void);
+s32 func_00005444(SceSize args, void *argp); /* media thread */
 s32 func_0000565C(void);
 #if FW_VERSION == 260
 void func_000057CC(s32 arg0); /* 2.60: another function under this name */
 #else
 s32 func_000057CC(char *path);
 #endif
+s32 func_00005868(SceMsStubMsg *msg); /* 1.50+: run one stub request */
 s32 func_00005D18(s32 *flag);
 s32 func_00006148(char *name, s32 *index, u8 *kind);
+s32 func_00006240(void);
 s32 func_0000635C(void);
 s32 func_00006414(PfDirCursor *cur, char *name, s32 a2, s32 a3);
 void func_000065E4(void);
@@ -706,6 +713,7 @@ s32 func_000067F8(s32 a0);
 s32 func_00006838(s32 a0);
 s32 func_00006918(void);
 s32 func_00006960(void);
+s32 func_00006A54(SceSize args, void *argp); /* MS stub thread */
 void func_00006B10(PfDate *d, PfTime *t);
 s32 func_000072F0(PfDirCursor *cur);
 s32 func_000075CC(); /* FcpSendMsg wrapper; 1.50+ take one more argument */
@@ -796,6 +804,7 @@ s32 func_0000C120(s32);
 s32 func_0000C7A8(s32, s32, s32, s32);
 s32 func_0000C7E8(s8 drive, u32 mode);
 s32 func_0000C928(char *path, u32 attr);
+PfFile *func_0000CB14(const char *path, s32 mode);
 s32 func_0000CC88(void);
 s32 func_0000D440(const char *path, PfStatWords *st);
 s32 func_0000D558(s8 drive, PfDiskInfo *info);
@@ -820,6 +829,7 @@ s32 func_0000F7D8(PfFile *fp);
 s32 func_0000F8A4(PfFile *fp);
 s32 func_0000F8F8(PfFile *fp);
 void func_0000FD04(PfFile *fp);
+PfFile *func_0000FD3C(char *path, s32 mode); /* find a free open-file slot */
 s32 func_0000FE34(PfDirCursor *cur);
 s32 func_00010238(s32, s32, s32);
 s32 func_00010A64(s32);
@@ -840,7 +850,7 @@ s32 func_00013044(struct Unk_func_00013044_0 *arg0);
 s32 func_00013110(s32, s32);
 void func_000131D8(s32 arg0, s32 arg1);
 s32 func_00013214(void *arg0);
-s32 func_00013240(s32, s32, s32);
+s32 func_00013240(); /* (s32, const char *name, const FatDirEnt *src, s32) */
 s32 func_00013248(s32);
 s32 func_000132E8();
 s32 func_00013448();
@@ -937,6 +947,7 @@ s32 module_start(void);
 s32 prErr(s32 err);
 s32 sceFatMS_driver_BCB9DEDB(void);
 s32 sceIoAddDrv(SceIoDeviceTable *drv);
+s32 sceIoAssign(const char *dev1, const char *dev2, const char *dev3, s32 mode, void *unk1, s32 unk2);
 s32 sceIoClose(SceUID fd);
 s32 sceIoDelDrv(const char *name);
 s32 sceIoDevctl(const char *dev, u32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen);
@@ -949,6 +960,7 @@ s32 sceKernelCpuSuspendIntr(void);
 SceUID sceKernelCreateEventFlag(const char *name, s32 attr, s32 bits, void *opt);
 SceUID sceKernelCreateHeap(SceUID partitionid, SceSize size, s32 unk, const char *name);
 SceUID sceKernelCreateMbx(const char *name, u32 attr, void *opt);
+SceUID sceKernelCreateThread(const char *name, void *entry, s32 initPriority, s32 stackSize, u32 attr, void *option);
 s32 sceKernelDeleteEventFlag(SceUID evf);
 M2C_UNK sceKernelDeleteFpl();
 s32 sceKernelDeleteHeap(SceUID heapid);
@@ -957,12 +969,15 @@ s32 sceKernelDeleteThread(SceUID thid);
 s32 sceKernelFreeHeapMemory(SceUID heapid, void *block);
 s32 sceKernelGetThreadCurrentPriority(void);
 s32 sceKernelNotifyCallback(SceUID cb, s32 arg);
+s32 sceKernelPowerLock(s32);
 s32 sceKernelPowerLockForUser(s32 unk);
+s32 sceKernelPowerUnlock(s32);
 s32 sceKernelPowerUnlockForUser(s32 unk);
 s32 sceKernelReceiveMbx(SceUID mbx, void **msg, u32 *timeout);
 s32 sceKernelResumeDispatchThread(s32 state);
 s32 sceKernelSendMbx(SceUID mbx, void *msg);
 s32 sceKernelSetEventFlag(SceUID evf, u32 bits);
+s32 sceKernelStartThread(SceUID thid, SceSize arglen, void *argp);
 s32 sceKernelSuspendDispatchThread(void);
 s32 sceKernelTerminateThread(SceUID thid);
 s32 sceKernelWaitEventFlag(SceUID evf, u32 bits, u32 wait, u32 *outBits, u32 *timeout);

@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "pafmini_decls.h"
 
@@ -1080,6 +1082,10 @@ INCLUDE_ASM("nonmatchings/pafmini", func_00000970);
 
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf9FrameworkC1ERKNS0_9InitParamE);
 
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/pafmini", func_000008BC);
+#endif
+
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf9FrameworkD1Ev);
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -1350,6 +1356,10 @@ INCLUDE_ASM("nonmatchings/pafmini", _ZNK3paf4View8ArgumentcvfEv);
 
 INCLUDE_ASM("nonmatchings/pafmini", scePaf_8860B0FD);
 
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/pafmini", func_00002814);
+#endif
+
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View9InitParamC1Ev);
 
 void _ZN3paf4View4LoadERKNS0_9InitParamEPFvPS0_E(s32 arg0, s32 arg1) {
@@ -1380,6 +1390,10 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000355C);
 
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini", func_00002F4C);
+#endif
+
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/pafmini", func_00003508);
 #endif
 
 #if FW_VERSION < 282
@@ -1778,6 +1792,10 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000853C);
 
 INCLUDE_ASM("nonmatchings/pafmini", func_00008618);
 
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/pafmini", func_000087DC);
+#endif
+
 INCLUDE_ASM("nonmatchings/pafmini", func_000086DC);
 
 INCLUDE_ASM("nonmatchings/pafmini", func_000088E0);
@@ -1905,6 +1923,10 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000A614);
 
 INCLUDE_ASM("nonmatchings/pafmini", _ZNK3paf4View10GetTextureEPKc);
 
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/pafmini", func_0000ADD0);
+#endif
+
 s32 paf::View::GetModel(char const* cxxp1) const {
     return 0;
 }
@@ -2003,6 +2025,10 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000B98C);
 INCLUDE_ASM("nonmatchings/pafmini", func_0000B558);
 
 INCLUDE_ASM("nonmatchings/pafmini", func_0000B590);
+
+INCLUDE_ASM("nonmatchings/pafmini", func_0000B5C8);
+
+INCLUDE_ASM("nonmatchings/pafmini", func_0000B600);
 
 INCLUDE_ASM("nonmatchings/pafmini", func_0000B638);
 #endif
@@ -2655,22 +2681,10 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000C9C0);
 INCLUDE_ASM("nonmatchings/pafmini", func_0000CA14);
 #endif
 
-void func_0000CA68(M2C_UNK **arg0) {
-    *arg0 = &D_000D1940;
+Class_000D1940::~Class_000D1940() {
 }
 
-void func_0000CA78(M2C_UNK **arg0) {
-    *arg0 = &D_000D1940;
-    operator delete((void *) (arg0));
-}
-
-void func_0000CAA0(M2C_UNK **arg0) {
-    *arg0 = &D_000D1930;
-}
-
-void func_0000CAB0(M2C_UNK **arg0) {
-    *arg0 = &D_000D1930;
-    operator delete((void *) (arg0));
+Class_000D1930::~Class_000D1930() {
 }
 
 INCLUDE_ASM("nonmatchings/pafmini", func_0000CAD8);

@@ -43,15 +43,23 @@ INCLUDE_ASM("nonmatchings/music_common_005BFC", func_00005CE4);
 INCLUDE_ASM("nonmatchings/music_common_005BFC", music_common_28010044);
 #endif
 
-INCLUDE_ASM("nonmatchings/music_common_005BFC", func_00005D74);
-
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/music_common_005BFC", music_common_F4165FC1);
+#if FW_VERSION >= 310
+INCLUDE_ASM("nonmatchings/music_common_005BFC", _ZN16Class_0001F2B8_2D2Ev);
 #else
-INCLUDE_ASM("nonmatchings/music_common_005BFC", music_common_D27DF99A);
+INCLUDE_ASM("nonmatchings/music_common_005BFC", _ZN14Class_0001F2B8D2Ev);
 #endif
 
-INCLUDE_ASM("nonmatchings/music_common_005BFC", func_00005E04);
+#if FW_VERSION >= 310
+INCLUDE_ASM("nonmatchings/music_common_005BFC", _ZN16Class_0001F2B8_2D1Ev);
+#else
+INCLUDE_ASM("nonmatchings/music_common_005BFC", _ZN14Class_0001F2B8D1Ev);
+#endif
+
+#if FW_VERSION >= 310
+INCLUDE_ASM("nonmatchings/music_common_005BFC", _ZN16Class_0001F2B8_2D0Ev);
+#else
+INCLUDE_ASM("nonmatchings/music_common_005BFC", _ZN14Class_0001F2B8D0Ev);
+#endif
 
 #if FW_VERSION >= 350
 s32 music_common_CC127E5B(s32 arg0) {

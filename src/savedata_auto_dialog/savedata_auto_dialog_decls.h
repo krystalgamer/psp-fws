@@ -145,6 +145,30 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* dtor still asm/m2c (not trivial) */
+class Class_00020098 {
+public:
+    virtual ~Class_00020098();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_0001F9F8_2 is data (vptr = label - 8 + 8) */
+class Class_0001F9F8_2 : public Class_00020098 {
+public:
+    virtual ~Class_0001F9F8_2();
+};
+#endif
+
+#ifdef __cplusplus
+/* dtor still asm/m2c (not trivial) */
+class Class_00020138 {
+public:
+    virtual ~Class_00020138();
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_000201C8 is data (vptr = label - 8 + 8) */
 class Class_000201C8 {
 public:
@@ -157,6 +181,14 @@ public:
 class Class_000201C8_2 {
 public:
     virtual ~Class_000201C8_2();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV19Class_000201C8_v102 is data (vptr = label - 8 + 8) */
+class Class_000201C8_v102 : public Class_00020138 {
+public:
+    virtual ~Class_000201C8_v102();
 };
 #endif
 
@@ -303,6 +335,7 @@ typedef struct Class_0001F5F8_2 Class_0001F5F8_2;
 typedef struct Class_0001F790 Class_0001F790;
 typedef struct Class_0001F988 Class_0001F988;
 typedef struct Class_0001F988_2 Class_0001F988_2;
+typedef struct Class_0001F9F8_2 Class_0001F9F8_2;
 typedef struct Class_0001FE08 Class_0001FE08;
 typedef struct Class_0001FE30 Class_0001FE30;
 typedef struct Class_0001FE90 Class_0001FE90;
@@ -310,8 +343,11 @@ typedef struct Class_0001FEA0 Class_0001FEA0;
 typedef struct Class_0001FFC8 Class_0001FFC8;
 typedef struct Class_0001FFD8 Class_0001FFD8;
 typedef struct Class_00020010 Class_00020010;
+typedef struct Class_00020098 Class_00020098;
+typedef struct Class_00020138 Class_00020138;
 typedef struct Class_000201C8 Class_000201C8;
 typedef struct Class_000201C8_2 Class_000201C8_2;
+typedef struct Class_000201C8_v102 Class_000201C8_v102;
 typedef struct MessageDialog MessageDialog;
 typedef struct PhHandler PhHandler;
 struct Class_0001F5F8 {
@@ -327,6 +363,9 @@ struct Class_0001F988 {
     void *vptr;
 };
 struct Class_0001F988_2 {
+    void *vptr;
+};
+struct Class_0001F9F8_2 {
     void *vptr;
 };
 struct Class_0001FE08 {
@@ -350,10 +389,19 @@ struct Class_0001FFD8 {
 struct Class_00020010 {
     void *vptr;
 };
+struct Class_00020098 {
+    void *vptr;
+};
+struct Class_00020138 {
+    void *vptr;
+};
 struct Class_000201C8 {
     void *vptr;
 };
 struct Class_000201C8_2 {
+    void *vptr;
+};
+struct Class_000201C8_v102 {
     void *vptr;
 };
 struct MessageDialog {

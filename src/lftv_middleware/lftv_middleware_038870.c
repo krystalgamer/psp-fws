@@ -128,6 +128,8 @@ INCLUDE_RODATA("nonmatchings/lftv_middleware_038870", D_00056648);
 INCLUDE_RODATA("nonmatchings/lftv_middleware_038870", D_00056660);
 
 INCLUDE_RODATA("nonmatchings/lftv_middleware_038870", D_00056690);
+
+__asm__(".globl _ZTV14Class_00056690\n_ZTV14Class_00056690 = D_00056690 - 8\n");
 #endif
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_038870", func_00039DB8);

@@ -3,23 +3,14 @@
 #include "common.h"
 #include "msvideo_main_plugin_decls.h"
 
-void func_0000C91C(struct Unk_func_0000C91C_0 *arg0, s32 arg1) {
-    func_00004C84(arg0, arg1, (s32) &D_000AF100, 2, 0x20);
-    arg0->unk0 = &D_000AF330;
-    arg0->unk68 = 0;
+Class_000AF330::Class_000AF330(s32 arg1) : Class_000AF080(arg1, (s32) &D_000AF100, 2, 0x20), unk68(0) {
 }
 
-void func_0000C960(struct Unk_func_0000C960_0 *arg0, s32 arg1) {
-    func_00004C84(arg0, arg1, (s32) &D_000AF100, 2, 0x20);
-    arg0->unk0 = &D_000AF330;
-    arg0->unk68 = 0;
-}
+INCLUDE_ASM("nonmatchings/msvideo_main_plugin_00C91C", _ZN14Class_000AF330D2Ev);
 
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin_00C91C", func_0000C9A4);
+INCLUDE_ASM("nonmatchings/msvideo_main_plugin_00C91C", _ZN14Class_000AF330D1Ev);
 
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin_00C91C", func_0000CB28);
-
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin_00C91C", func_0000CCAC);
+INCLUDE_ASM("nonmatchings/msvideo_main_plugin_00C91C", _ZN14Class_000AF330D0Ev);
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_00C91C", func_0000CE38);
 

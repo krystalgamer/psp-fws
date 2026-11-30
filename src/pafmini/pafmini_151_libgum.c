@@ -126,6 +126,8 @@ static void __checkUpdate(void)
 
 INCLUDE_ASM("nonmatchings/pafmini_151_libgum", func_000F7738);
 
+INCLUDE_ASM("nonmatchings/pafmini_151_libgum", func_000E30F0);
+
 void sceGumUpdateMatrix(void)
 {
 	__checkUpdate();

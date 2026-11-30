@@ -3,8 +3,12 @@
 #include "common.h"
 #include "lftv_middleware_decls.h"
 
-#if FW_VERSION >= 303
+#if FW_VERSION == 352
 INCLUDE_ASM("nonmatchings/lftv_middleware_037D88", func_00037D88);
+#endif
+
+#if FW_VERSION >= 303 && FW_VERSION < 352
+INCLUDE_ASM("nonmatchings/lftv_middleware_037D88", _ZN14Class_00056480D0Ev);
 #endif
 
 #if FW_VERSION < 282
@@ -29,9 +33,9 @@ INCLUDE_ASM("nonmatchings/lftv_middleware_037D88", func_00053050);
 #endif
 
 #if FW_VERSION == 282
-INCLUDE_ASM("nonmatchings/lftv_middleware_037D88", func_00035D48);
+INCLUDE_ASM("nonmatchings/lftv_middleware_037D88", _ZN19Class_00055D18_v282D2Ev);
 
-INCLUDE_ASM("nonmatchings/lftv_middleware_037D88", func_00035DA0);
+INCLUDE_ASM("nonmatchings/lftv_middleware_037D88", _ZN19Class_00055D18_v282D1Ev);
 #endif
 
 #if FW_VERSION < 282
@@ -40,7 +44,7 @@ Class_0007D8C0::~Class_0007D8C0() {
 #endif
 
 #if FW_VERSION == 282
-INCLUDE_ASM("nonmatchings/lftv_middleware_037D88", func_000530F4);
+INCLUDE_ASM("nonmatchings/lftv_middleware_037D88", _ZN19Class_00055D18_v282D0Ev);
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_037D88", func_00035E58);
 

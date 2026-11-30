@@ -79,11 +79,11 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0001712C);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00017174);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_000171BC);
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", _ZN16Class_00025348_3D2Ev);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00017234);
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", _ZN16Class_00025348_3D1Ev);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_000172AC);
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", _ZN16Class_00025348_3D0Ev);
 #endif
 
 #if FW_VERSION < 271

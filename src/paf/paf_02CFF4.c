@@ -32,6 +32,10 @@ INCLUDE_ASM("nonmatchings/paf_02CFF4", func_0002AB6C);
 
 INCLUDE_ASM("nonmatchings/paf_02CFF4", func_0002D288);
 
+#if FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_02CFF4", func_0002AE40);
+#endif
+
 INCLUDE_ASM("nonmatchings/paf_02CFF4", func_0002D40C);
 
 INCLUDE_RODATA("nonmatchings/paf_02CFF4", D_001702B4);

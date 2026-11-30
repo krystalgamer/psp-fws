@@ -222,6 +222,8 @@ INCLUDE_ASM("nonmatchings/pafmini_0E5F94", func_000F8CB8);
 
 INCLUDE_ASM("nonmatchings/pafmini_0E5F94", func_000E6658);
 
+INCLUDE_ASM("nonmatchings/pafmini_0E5F94", func_000E666C);
+
 int func_000E6764(unsigned int ch)
 {
 	int ret = 0x80440005;

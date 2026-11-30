@@ -17,9 +17,55 @@ static inline void layerAssert(s32 ok, const char *file, const char *func, s32 l
     }
 }
 
+/* cache.c strings (format, file, function names) per version */
+
+#if FW_VERSION == 102
+extern char D_00008448[], D_00008450[], D_00008468[], D_00008488[];
+#define STR_CACHE_FMT D_00008468
+#define STR_CACHE_C D_00008448
+#define STR_CACHE_CHECK D_00008450
+#define STR_CACHE_DELETE D_00008488
+#endif
+
+#if FW_VERSION == 103
+extern char D_00008488[], D_00008490[], D_000084A8[], D_000084C8[];
+#define STR_CACHE_FMT D_000084A8
+#define STR_CACHE_C D_00008488
+#define STR_CACHE_CHECK D_00008490
+#define STR_CACHE_DELETE D_000084C8
+#endif
+
+#if FW_VERSION == 150
+extern char D_0000888C[], D_00008894[], D_000088AC[];
+#define STR_CACHE_FMT D_000088AC
+#define STR_CACHE_C D_0000888C
+#define STR_CACHE_CHECK D_00008894
+#endif
+
+#if FW_VERSION == 151
+extern char D_0000882C[], D_00008834[], D_0000884C[];
+#define STR_CACHE_FMT D_0000884C
+#define STR_CACHE_C D_0000882C
+#define STR_CACHE_CHECK D_00008834
+#endif
+
+#if FW_VERSION == 152
+extern char D_000088EC[], D_000088F4[], D_0000890C[];
+#define STR_CACHE_FMT D_0000890C
+#define STR_CACHE_C D_000088EC
+#define STR_CACHE_CHECK D_000088F4
+#endif
+
+#if FW_VERSION == 100 || FW_VERSION >= 201
+#define STR_CACHE_FMT D_0000843C
+#define STR_CACHE_C D_0000841C
+#define STR_CACHE_CHECK D_00008424
+#define STR_CACHE_DELETE D_0000845C
+#endif
+
 static inline void cacheAssert(s32 ok, const char *file, const char *func, s32 line) {
     if (!ok) {
-        Kprintf(D_0000843C, file, func, line);
+        Kprintf(STR_CACHE_FMT, file, func, line);
         sceKernelAssert(ok, 0);
     }
 }
@@ -371,11 +417,83 @@ INCLUDE_ASM("nonmatchings/isofs", func_00000504);
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/isofs", func_000005B0);
 
-INCLUDE_ASM("nonmatchings/isofs", func_0000083C);
+s32 func_0000083C(const char *id, u32 lbn, u32 size)
+{
+    s32 i;
 
-INCLUDE_ASM("nonmatchings/isofs", func_00000934);
+    if (isofsGetMgr()->driveType == 2)
+        lbn = func_0000506C(lbn);
+    for (i = 0; i < 16; i++) {
+        if (strcmp(g_isofsCache[i].umdId, id) == 0 && g_isofsCache[i].lbn == lbn
+            && g_isofsCache[i].size == size && g_isofsCache[i].used == 3) {
+            g_isofsCache[i].used &= ~2;
+            return 0;
+        }
+    }
+    return 0x8001B005;
+}
 
-INCLUDE_ASM("nonmatchings/isofs", func_00000A28);
+s32 func_00000934(const char *id, u32 lbn, u32 size)
+{
+    s32 i;
+
+    if (isofsGetMgr()->driveType == 2)
+        lbn = func_0000506C(lbn);
+    for (i = 0; i < 16; i++) {
+        if (strcmp(g_isofsCache[i].umdId, id) == 0 && g_isofsCache[i].lbn == lbn
+            && g_isofsCache[i].size == size && g_isofsCache[i].used == 1) {
+            g_isofsCache[i].used |= 2;
+            return 0;
+        }
+    }
+    return 0x8001B005;
+}
+#endif
+
+#if FW_VERSION < 150
+void *func_00000A28(const char *id, u32 lbn, u32 size)
+{
+    IsofsMgr *mgr = isofsGetMgr();
+    s32 i;
+
+    cacheAssert(size != 0, STR_CACHE_C, STR_CACHE_CHECK, 0x157);
+    cacheAssert(id != NULL, STR_CACHE_C, STR_CACHE_CHECK, 0x158);
+    if (id == NULL)
+        return NULL;
+    if (mgr->driveType == 2)
+        lbn = func_0000506C(lbn);
+    for (i = 0; i < 16; i++) {
+        if (g_isofsCache[i].umdId != NULL && g_isofsCache[i].lbn == lbn && g_isofsCache[i].size == size
+            && strncmp(g_isofsCache[i].umdId, id, strlen(id)) == 0) {
+            g_isofsCache[i].refCount++;
+            return g_isofsCache[i].memory;
+        }
+    }
+    return NULL;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void *func_00000A28(const char *id, u32 lbn, u32 size)
+{
+    IsofsMgr *mgr = isofsGetMgr();
+    s32 i;
+
+    cacheAssert(size != 0, STR_CACHE_C, STR_CACHE_CHECK, 0x15E);
+    cacheAssert(id != NULL, STR_CACHE_C, STR_CACHE_CHECK, 0x15F);
+    if (id == NULL)
+        return NULL;
+    if (mgr->driveType == 2)
+        lbn = func_0000506C(lbn);
+    for (i = 0; i < 16; i++) {
+        if (g_isofsCache[i].umdId != NULL && g_isofsCache[i].lbn == lbn && g_isofsCache[i].size == size
+            && strncmp(g_isofsCache[i].umdId, id, strlen(id)) == 0) {
+            g_isofsCache[i].refCount++;
+            return g_isofsCache[i].memory;
+        }
+    }
+    return NULL;
+}
 #endif
 
 #if FW_VERSION == 150
@@ -443,7 +561,30 @@ INCLUDE_RODATA("nonmatchings/isofs", D_000084C8);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/isofs", func_00000BAC);
+s32 func_00000BAC(const char *id, u32 lbn, u32 size)
+{
+    IsofsMgr *mgr = isofsGetMgr();
+    s32 i;
+
+    cacheAssert(size != 0, STR_CACHE_C, STR_CACHE_DELETE, 0x188);
+    cacheAssert(id != NULL, STR_CACHE_C, STR_CACHE_DELETE, 0x189);
+    if (id == NULL)
+        return 0x80010016;
+    for (i = 0; i <= 16; i++) {
+        if (strcmp(g_isofsCache[i].umdId, id) == 0 && g_isofsCache[i].lbn == lbn
+            && g_isofsCache[i].size == size) {
+            g_isofsCache[i].used = 0;
+            g_isofsCache[i].unk21 = 0;
+            g_isofsCache[i].lbn = 0;
+            g_isofsCache[i].size = 0;
+            g_isofsCache[i].refCount = -1;
+            SysMemForKernel_7B749390(mgr->fplId, g_isofsCache[i].memory);
+            g_isofsCache[i].memory = NULL;
+            return 0;
+        }
+    }
+    return 0x80010002;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1431,7 +1572,101 @@ INCLUDE_RODATA("nonmatchings/isofs", D_00006908);
 INCLUDE_ASM("nonmatchings/isofs", func_00001CC8);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 103
+void *func_00002DDC(IsofsUnit *unit, s32 *outRet)
+{
+    IsofsMgr *mgr;
+    void *buf;
+    u32 n;
+    u32 args[8];
+
+    lookupAssert(unit != NULL, D_000060FC, "sceIsofsGetRootDirectoryRecord", 0x43A);
+    if (unit == NULL)
+        return NULL;
+    n = (unit->rootDirSize > 0x800 && !(unit->rootDirSize & 0x7FF)) ? unit->rootDirSize >> 11
+        : (unit->rootDirSize > 0x800 && (unit->rootDirSize & 0x7FF)) ? (unit->rootDirSize >> 11) + 1 : 1;
+    buf = func_00000A28(unit->blockDev, unit->rootDirLbn, n);
+    if (buf != NULL) {
+        func_00000DB4(unit->blockDev, unit->rootDirLbn, n);
+        *outRet = 0;
+        return buf;
+    }
+    mgr = isofsGetMgr();
+    buf = sceKernelAllocHeapMemory(mgr->fplId, n << 11);
+    if (buf == NULL) {
+        *outRet = 0x8001000C;
+        return NULL;
+    }
+    args[3] = n;
+    args[4] = n << 11;
+    args[5] = n << 11;
+    args[6] = 0;
+    args[7] = 0;
+    args[0] = 0;
+    args[1] = 0;
+    if (mgr->driveType == 2)
+        args[2] = func_0000506C(unit->rootDirLbn);
+    else
+        args[2] = unit->rootDirLbn;
+    *outRet = sceIoDevctl(unit->blockDev, 0x1E380C0, args, 0x20, buf, args[4]);
+    if (*outRet >= 0) {
+        *outRet = func_000005B0(unit->blockDev, 1, unit->rootDirLbn, buf, n);
+        if (*outRet == 0)
+            return buf;
+    }
+    SysMemForKernel_7B749390(mgr->fplId, buf);
+    return NULL;
+}
+#endif
+
+#if FW_VERSION == 103
+void *func_00002DDC(IsofsUnit *unit, s32 *outRet)
+{
+    IsofsMgr *mgr;
+    void *buf;
+    u32 n;
+    u32 args[8];
+
+    lookupAssert(unit != NULL, D_000060FC, "sceIsofsGetRootDirectoryRecord", (FW_VERSION == 103) ? 0x439 : 0x43A);
+    if (unit == NULL)
+        return NULL;
+    n = (unit->rootDirSize > 0x800 && !(unit->rootDirSize & 0x7FF)) ? unit->rootDirSize >> 11
+        : (unit->rootDirSize > 0x800 && (unit->rootDirSize & 0x7FF)) ? (unit->rootDirSize >> 11) + 1 : 1;
+    buf = func_00000A28(unit->blockDev, unit->rootDirLbn, n);
+    if (buf != NULL) {
+        func_00000DB4(unit->blockDev, unit->rootDirLbn, n);
+        *outRet = 0;
+        return buf;
+    }
+    mgr = isofsGetMgr();
+    buf = sceKernelAllocHeapMemory(mgr->fplId, n << 11);
+    if (buf == NULL) {
+        *outRet = 0x8001000C;
+        return NULL;
+    }
+    args[3] = n;
+    args[4] = n << 11;
+    args[5] = n << 11;
+    args[6] = 0;
+    args[7] = 0;
+    args[0] = 0;
+    args[1] = 0;
+    if (mgr->driveType == 2)
+        args[2] = func_0000506C(unit->rootDirLbn);
+    else
+        args[2] = unit->rootDirLbn;
+    *outRet = sceIoDevctl(unit->blockDev, 0x1E380C0, args, 0x20, buf, args[4]);
+    if (*outRet >= 0) {
+        *outRet = func_000005B0(unit->blockDev, 1, unit->rootDirLbn, buf, n);
+        if (*outRet == 0)
+            return buf;
+    }
+    SysMemForKernel_7B749390(mgr->fplId, buf);
+    return NULL;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/isofs", func_00002DDC);
 #endif
 
@@ -1481,7 +1716,11 @@ INCLUDE_ASM("nonmatchings/isofs", func_00003A24);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/isofs", func_00003AC8);
+void func_00003AC8(char *p)
+{
+    memcpy(p, D_000086B0, 2);
+    p[2] = 0;
+}
 
 void func_00003AE8(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0) = 0x2E;

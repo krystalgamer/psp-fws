@@ -82,6 +82,10 @@ INCLUDE_ASM("nonmatchings/paf_01C97C", _Z13PSJS_ExecFuncRK11PSJSContextRK9PSJSVa
 
 INCLUDE_ASM("nonmatchings/paf_01C97C", _Z21PSJS_InternalExecFuncRK11PSJSContextRK9PSJSValueRS2_iPS2_S6_);
 
+#if FW_VERSION < 151
+INCLUDE_ASM("nonmatchings/paf_01C97C", func_0001F8C4);
+#endif
+
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_01C97C", func_00024B6C);
 #endif

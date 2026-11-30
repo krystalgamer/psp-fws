@@ -4075,7 +4075,9 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_000087F8_h);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/lfatfs", func_00009034);
+void func_00009034(void) {
+
+}
 #endif
 
 #if FW_VERSION == 103
@@ -5208,7 +5210,26 @@ INCLUDE_RODATA("nonmatchings/lfatfs", D_0000CB54);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/lfatfs", func_00009D5C);
+s32 func_00009D5C(LFlashSegment *seg, u32 lbn, u32 pbn) {
+    static const char fmtNull[] = "lflash.c:%s:pSeg is NULL\n";
+    static const char fn[] = "SegmentSetLPEntry";
+    static const char fmtL[] = "lflash.c:%s:l %d\n";
+
+    if (seg == NULL) {
+        Kprintf(fmtNull, fn);
+        return 0x80270001;
+    }
+    if (lbn < seg->firstLbn) {
+        Kprintf(fmtL, fn, lbn);
+        return 0x80270001;
+    }
+    if (lbn >= seg->maxLbn) {
+        Kprintf(fmtL, fn, lbn);
+        return 0x80270001;
+    }
+    seg->lpTable[lbn - seg->firstLbn] = pbn;
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/lfatfs", func_00009E0C);
 

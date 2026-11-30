@@ -1001,9 +1001,9 @@ void func_00004C74(void) {
 void func_00004C7C(void) {
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_00004C84);
+INCLUDE_ASM("nonmatchings/msvideo_main_plugin", _ZN14Class_000AF080C2Eiiii);
 
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_00004D20);
+INCLUDE_ASM("nonmatchings/msvideo_main_plugin", _ZN14Class_000AF080C1Eiiii);
 
 #if FW_VERSION == 300
 Class_000AF080::~Class_000AF080() {

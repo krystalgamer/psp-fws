@@ -288,6 +288,22 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* dtor still asm/m2c (not trivial) */
+class Class_00025348_3 {
+public:
+    virtual ~Class_00025348_3();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00024390 is data (vptr = label - 8 + 8) */
+class Class_00024390 : public Class_00025348_3 {
+public:
+    virtual ~Class_00024390();
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_00027328 is data (vptr = label - 8 + 8) */
 class Class_00027328 {
 public:
@@ -948,6 +964,7 @@ typedef struct Class_0001FC80 Class_0001FC80;
 typedef struct Class_000202C8 Class_000202C8;
 typedef struct Class_000202C8_2 Class_000202C8_2;
 typedef struct Class_00020470 Class_00020470;
+typedef struct Class_00024390 Class_00024390;
 typedef struct Class_00024D50 Class_00024D50;
 typedef struct Class_00024D50_2 Class_00024D50_2;
 typedef struct Class_00024E28 Class_00024E28;
@@ -961,6 +978,7 @@ typedef struct Class_00025160 Class_00025160;
 typedef struct Class_00025288 Class_00025288;
 typedef struct Class_000252A0 Class_000252A0;
 typedef struct Class_000252B8 Class_000252B8;
+typedef struct Class_00025348_3 Class_00025348_3;
 typedef struct Class_00027328 Class_00027328;
 typedef struct Class_00027328_2 Class_00027328_2;
 typedef struct Class_00027400 Class_00027400;
@@ -1004,6 +1022,9 @@ struct Class_00020470 {
     s32 unk14;
     s32 unk18;
     s32 unk1C;
+};
+struct Class_00024390 {
+    void *vptr;
 };
 struct Class_00024D50 {
     void *vptr;
@@ -1065,6 +1086,9 @@ struct Class_000252A0 {
     void *vptr;
 };
 struct Class_000252B8 {
+    void *vptr;
+};
+struct Class_00025348_3 {
     void *vptr;
 };
 struct Class_00027328 {
@@ -1253,6 +1277,7 @@ void _ZN16Class_00024D50_2C2Ev(M2C_UNK **arg0);
 void _ZN16Class_00024D50_2D0Ev(M2C_UNK **arg0);
 void _ZN16Class_00024D50_2D1Ev(M2C_UNK **arg0);
 void _ZN16Class_00024D50_2D2Ev(M2C_UNK **arg0);
+void _ZN16Class_00025348_3D0Ev(M2C_UNK **arg0);
 void _ZN16Class_00027328_2C1Ev(M2C_UNK **arg0);
 void _ZN16Class_00027328_2C2Ev(M2C_UNK **arg0);
 void _ZN16Class_00027328_2D0Ev(M2C_UNK **arg0);

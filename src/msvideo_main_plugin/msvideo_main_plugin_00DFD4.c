@@ -31,6 +31,8 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_00DFD4", func_0000E054);
 
 #if FW_VERSION < 352
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_00DFD4", D_000AF330);
+
+__asm__(".globl _ZTV14Class_000AF330\n_ZTV14Class_000AF330 = D_000AF330 - 8\n");
 #endif
 
 #if FW_VERSION >= 350 && FW_VERSION < 352
@@ -39,6 +41,8 @@ INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_00DFD4", D_000AF3B8);
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_00DFD4", D_000AFBD0);
 
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_00DFD4", D_000AF3E8);
+
+__asm__(".globl _ZTV14Class_000AF3E8\n_ZTV14Class_000AF3E8 = D_000AF3E8 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_00DFD4", D_000AF3F0);
 #endif
