@@ -1881,7 +1881,83 @@ SceUID sceKernelLoadModuleBuffer(void *buf, s32 flags, SceKernelLMOption *option
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 102
+s32 func_0000293C(SceUID fd, s32 apiType) {
+    s32 ret;
+
+    switch (apiType) {
+    case 0:
+        break;
+    case 0x10:
+        if (!k1IsUserMode()) {
+            break;
+        }
+        ret = func_000045C4(fd, 0x8001, NULL, 0, NULL, 0);
+        if (ret < 0) {
+            func_000045D4("modulemgr.c:%s:WARNING: IOCTL_PERMIT(0x%08x) failed 0x%08x, 0x%08x\n", "LoadDeviceCheck", 0x8001, ret, 0x10);
+            return 0x80020146;
+        }
+        break;
+    case 0x11:
+        ret = func_000045C4(fd, 0x8002, NULL, 0, NULL, 0);
+        if (ret < 0) {
+            func_000045D4("modulemgr.c:%s:WARNING: IOCTL_PERMIT(0x%08x) failed 0x%08x, 0x%08x\n", "LoadDeviceCheck", 0x8002, ret, 0x11);
+            return 0x80020146;
+        }
+        break;
+    case 0x20:
+        ret = func_000045C4(fd, 0x8003, NULL, 0, NULL, 0);
+        if (ret < 0) {
+            func_000045D4("modulemgr.c:%s:SCE_IOCTL_PERMIT_XXX(0x%08x) failed 0x%08x, 0x%08x\n", "LoadDeviceCheck", 0x8003, ret, 0x20);
+            return 0x80020146;
+        }
+        break;
+    case 0x30:
+        break;
+    case 0x100:
+        break;
+    case 0x110:
+        ret = func_000045C4(fd, 0x8010, NULL, 0, NULL, 0);
+        if (ret < 0) {
+            func_000045D4("modulemgr.c:%s:IOCTL_PERMIT(0x%08x) failed 0x%08x, 0x%08x\n", "LoadDeviceCheck", 0x8010, ret, 0x110);
+            return 0x80020146;
+        }
+        break;
+    case 0x120:
+        ret = func_000045C4(fd, 0x8012, NULL, 0, NULL, 0);
+        if (ret < 0) {
+            func_000045D4("modulemgr.c:%s:SCE_IOCTL_PERMIT_XXX(0x%08x) failed 0x%08x, 0x%08x\n", "LoadDeviceCheck", 0x8012, ret, 0x120);
+            return 0x80020146;
+        }
+        break;
+    case 0x121:
+        ret = func_000045C4(fd, 0x8012, NULL, 0, NULL, 0);
+        if (ret < 0) {
+            func_000045D4("modulemgr.c:%s:SCE_IOCTL_PERMIT_XXX(0x%08x) failed 0x%08x, 0x%08x\n", "LoadDeviceCheck", 0x8012, ret, 0x121);
+            return 0x80020146;
+        }
+        break;
+    case 0x130:
+    case 0x131:
+        break;
+    case 0x140:
+    case 0x141:
+    case 0x142:
+        ret = func_000045C4(fd, 0x8013, NULL, 0, NULL, 0);
+        if (ret < 0) {
+            func_000045D4("modulemgr.c:%s:SCE_IOCTL_PERMIT_XXX(0x%08x) failed 0x%08x, 0x%08x\n", "LoadDeviceCheck", 0x8013, ret, apiType);
+            return 0x80020146;
+        }
+        break;
+    default:
+        func_000045D4("modulemgr.c:%s:Unknown apitype 0x%08x\n", "LoadDeviceCheck", apiType);
+        return 0x80020001;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/modulemgr", func_0000293C);
 #endif
 
@@ -2426,9 +2502,49 @@ bad:
 INCLUDE_ASM("nonmatchings/modulemgr", func_000032AC);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/modulemgr", func_000034B8);
+#if FW_VERSION == 102
+SceUID func_000034B8(SceSize bufSize, void *buf, s32 flags, SceKernelLMOption *option) {
+    SceModuleMgrParam modParams;
+    s32 oldK1;
+    s32 ret;
 
+    memset(&modParams, 0, sizeof(modParams));
+    oldK1 = shiftK1Noreorder();
+    if (option != NULL && k1IsUserMode() && (s32)((u32)option | ((u32)option + sizeof(*option))) < 0) {
+        goto bad;
+    }
+    if (k1IsUserMode() && (s32)((u32)buf | bufSize | ((u32)buf + bufSize)) < 0) {
+        goto bad;
+    }
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    if (k1IsUserMode() && func_0000474C() != 2) {
+        func_000045D4("modulemgr.c:%s:This API for USBWLAN only\n", "sceKernelLoadModuleBufferUsbWlan");
+        setK1(oldK1);
+        return 0x80020149;
+    }
+    modParams.apiType = 0x30;
+    modParams.modeStart = CMD_RELOCATE_MODULE;
+    modParams.modeFinish = CMD_RELOCATE_MODULE;
+    modParams.fileBase = buf;
+    modParams.fd = (SceUID)buf;
+    ret = func_000026F8(&modParams, option);
+    setK1(oldK1);
+    return ret;
+bad:
+    func_000045D4(D_00005B90, "sceKernelLoadModuleBufferUsbWlan");
+    setK1(oldK1);
+    return 0x800200D3;
+}
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/modulemgr", func_000034B8);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/modulemgr", func_000035F8);
 #endif
 
