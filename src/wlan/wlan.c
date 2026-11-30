@@ -1346,7 +1346,24 @@ s32 sceWlanGetSwitchState(void) {
 INCLUDE_ASM("nonmatchings/wlan", func_0000390C);
 #endif
 
-#if FW_VERSION < 150 || FW_VERSION >= 282
+#if FW_VERSION < 150
+typedef struct { u16 h[3]; } SceWlanEtherAddr16;
+s32 func_00003A20(SceWlanSoftc *sc) {
+    u16 buf[10];
+
+    ((u32 *)buf)[0] = 0;
+    ((u32 *)buf)[1] = 0;
+    ((u32 *)buf)[2] = 0;
+    ((u32 *)buf)[3] = 0;
+    ((u32 *)buf)[4] = 0;
+    func_0000A98C(sc->mac, 0x201, buf);
+    *(SceWlanEtherAddr16 *)&sc->etherAddr = *(SceWlanEtherAddr16 *)&buf[3];
+    sc->unkA0 = func_0000310C();
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/wlan", func_00003A20);
 #endif
 
