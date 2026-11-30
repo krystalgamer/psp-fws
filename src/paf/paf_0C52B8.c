@@ -647,9 +647,7 @@ s32 paf::PhHandler::HandleCommandEvent(paf::PhEvent* cxxp1) {
 }
 #endif
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf_0C52B8", _ZN3paf9PhHandler17HandleSystemEventEPNS_7PhEventE);
-#else
+#if FW_VERSION < 270
 s32 _ZN3paf9PhHandler17HandleSystemEventEPNS_7PhEventE(void *self, void *arg1) {
     u32 temp_a0;
 
@@ -660,6 +658,8 @@ s32 _ZN3paf9PhHandler17HandleSystemEventEPNS_7PhEventE(void *self, void *arg1) {
     }
     return 1;
 }
+#else
+INCLUDE_ASM("nonmatchings/paf_0C52B8", _ZN3paf9PhHandler17HandleSystemEventEPNS_7PhEventE);
 #endif
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C7C50);
@@ -1696,21 +1696,13 @@ void func_00078130(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/paf_0C52B8", func_00078140);
-#endif
-
-#if FW_VERSION == 100
 void func_00078140(s32 arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
-#endif
 
-#if FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_00078150);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000781BC);

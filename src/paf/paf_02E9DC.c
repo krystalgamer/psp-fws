@@ -489,13 +489,9 @@ s32 _Z11PSJS_Mallocj(u32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf_02E9DC", _Z9PSJS_FreePv);
-#else
 s32 _Z9PSJS_FreePv(void *arg0) {
     return _ZN8PSJSHeap12private_freeEPv(arg0);
 }
-#endif
 
 void func_00032A0C(s32 arg0) {
     func_000331AC();

@@ -553,22 +553,22 @@ INCLUDE_RODATA("nonmatchings/paf", D_0016E6F4);
 
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View8PageOpenEPvii);
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View8PageOpenEPKcii);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void _ZN3paf4View8PageOpenEPKcii(Unk_scePaf_F609FA81_0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *sp0;
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x50);
+    temp_v0 = M2C_FIELD(arg0, s32 *, (0x50 + LAYOUT_150_P4));
     if (temp_v0 == 0) {
 
     } else if (PAF_Resource_GetPageNodeByID(temp_v0, arg1, &sp0) == 0) {
         ((paf::View *) ((s32) arg0))->paf::View::PageOpen((void*) (sp0), (int) (arg2), (int) (arg3));
     }
 }
+#endif
+
+#if FW_VERSION >= 200 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View8PageOpenEPKcii);
 #endif
 
 #if FW_VERSION == 282
@@ -599,22 +599,22 @@ INCLUDE_RODATA("nonmatchings/paf", D_0016E78C);
 
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View9PageCloseEPv);
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View9PageCloseEPKc);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void _ZN3paf4View9PageCloseEPKc(Unk_scePaf_3481F595_0 *arg0, s32 arg1) {
     void *sp0;
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x50);
+    temp_v0 = M2C_FIELD(arg0, s32 *, (0x50 + LAYOUT_150_P4));
     if (temp_v0 == 0) {
 
     } else if (PAF_Resource_GetPageNodeByID(temp_v0, arg1, &sp0) == 0) {
         ((paf::View *) ((s32) arg0))->paf::View::PageClose((void*) (sp0));
     }
 }
+#endif
+
+#if FW_VERSION >= 200 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View9PageCloseEPKc);
 #endif
 
 #if FW_VERSION == 282
@@ -637,22 +637,22 @@ INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View12PageCloseAllEv);
 
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View12PageActivateEPv);
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View12PageActivateEPKc);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void _ZN3paf4View12PageActivateEPKc(Unk_scePaf_CAF05F1D_0 *arg0, s32 arg1) {
     void *sp0;
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x50);
+    temp_v0 = M2C_FIELD(arg0, s32 *, (0x50 + LAYOUT_150_P4));
     if (temp_v0 == 0) {
 
     } else if (PAF_Resource_GetPageNodeByID(temp_v0, arg1, &sp0) == 0) {
         ((paf::View *) ((s32) arg0))->paf::View::PageActivate((void*) (sp0));
     }
 }
+#endif
+
+#if FW_VERSION >= 200 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View12PageActivateEPKc);
 #endif
 
 #if FW_VERSION == 282
@@ -677,22 +677,22 @@ INCLUDE_ASM("nonmatchings/paf", func_00004F70);
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View14PageInactivateEPv);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View14PageInactivateEPKc);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void _ZN3paf4View14PageInactivateEPKc(Unk_scePaf_5470B915_0 *arg0, s32 arg1) {
     void *sp0;
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x50);
+    temp_v0 = M2C_FIELD(arg0, s32 *, (0x50 + LAYOUT_150_P4));
     if (temp_v0 == 0) {
 
     } else if (PAF_Resource_GetPageNodeByID(temp_v0, arg1, &sp0) == 0) {
         func_00004F70((s32) arg0, sp0);
     }
 }
+#endif
+
+#if FW_VERSION >= 200 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View14PageInactivateEPKc);
 #endif
 
 #if FW_VERSION == 282
@@ -3432,12 +3432,12 @@ INCLUDE_ASM("nonmatchings/paf", func_000153A8);
 
 INCLUDE_ASM("nonmatchings/paf", func_00015538);
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf", func_00015614);
-#else
+#if FW_VERSION < 200
 void func_00015614(void *arg0, s32 arg1, s32 arg2) {
-    ((PSJSExec *) (arg2 + 0xF0))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_00015644), (void*) (arg2), (void*) (M2C_FIELD(arg0, s32 *, 0x1C)), (void*) (0), (bool) 0);
+    ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_00015644), (void*) (arg2), (void*) (M2C_FIELD(arg0, s32 *, 0x1C)), (void*) (0), (bool) 0);
 }
+#else
+INCLUDE_ASM("nonmatchings/paf", func_00015614);
 #endif
 
 INCLUDE_ASM("nonmatchings/paf", func_00015644);

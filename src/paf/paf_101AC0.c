@@ -79,9 +79,6 @@ void func_00101C14(struct Unk_func_00101BC4_0 *arg0) {
     }
 }
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf_101AC0", func_00101C84);
-#else
 void func_00101C84(s32 arg0) {
     void *sp0;
     s32 temp_v0;
@@ -93,7 +90,6 @@ void func_00101C84(s32 arg0) {
         }
     }
 }
-#endif
 
 u8 func_00101CB8(u8 *arg0) {
     u8 var_v0;
