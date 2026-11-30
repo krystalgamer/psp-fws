@@ -395,15 +395,15 @@ INCLUDE_RODATA("nonmatchings/common_util", D_0000ABF4);
 INCLUDE_ASM("nonmatchings/common_util", func_00000E00);
 
 INCLUDE_ASM("nonmatchings/common_util", func_00000F04);
-
-INCLUDE_ASM("nonmatchings/common_util", func_00000FBC);
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfGetSummerTimeMode);
 
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfGetDateTimeFormat);
+#endif
 
+#if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/common_util", func_00000FBC);
 #endif
 
@@ -670,7 +670,18 @@ INCLUDE_ASM("nonmatchings/common_util", func_00001A44);
 
 INCLUDE_ASM("nonmatchings/common_util", _ZN3vsh9PowerLockC1Ei);
 
-INCLUDE_ASM("nonmatchings/common_util", func_00001ACC);
+void func_00001ACC(s32 *arg0) {
+    if ((*arg0 & 1) == 0) {
+
+    } else {
+        scePowerCancelRequest();
+    }
+    if (D_0000E7A0 != 0) {
+        ((M2C_UNK (*)(M2C_UNK)) D_0000E7A0)(0);
+    } else {
+        sceKernelPowerUnlock(0);
+    }
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -745,7 +756,9 @@ INCLUDE_ASM("nonmatchings/common_util", RebootLock_Lock);
 
 INCLUDE_ASM("nonmatchings/common_util", RebootLock_Unlock);
 
-INCLUDE_ASM("nonmatchings/common_util", func_00001CD0);
+void func_00001CD0(void) {
+    RebootLock_Lock();
+}
 
 void _ZN3vsh10RebootLockC1Ev(void) {
     RebootLock_Lock();
@@ -900,11 +913,45 @@ INCLUDE_ASM("nonmatchings/common_util", sceVshCommonUtil_2ACAD845);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/common_util", func_00001F44);
+void func_00001F44(struct Unk_sceVshCommonUtil_98E57F6D_0 *arg0) {
+    s32 temp_a0;
+
+    temp_a0 = arg0->unk8;
+    if (temp_a0 != 0) {
+        if (arg0->unk10 != 0) {
+            sceRegFlushCategory(temp_a0);
+        }
+        sceRegCloseCategory(arg0->unk8);
+    }
+    if (arg0->unk0 != 0) {
+        if (arg0->unk10 != 0) {
+            sceRegFlushRegistry(arg0->unk4);
+        }
+        sceRegCloseRegistry(arg0->unk4);
+    }
+}
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/common_util", func_00001550);
+void func_00001550(struct Unk_sceVshCommonUtil_98E57F6D_0 *arg0) {
+    s32 temp_a0;
+    s32 temp_a0_2;
+
+    temp_a0 = arg0->unk4;
+    if (temp_a0 != 0) {
+        if (arg0->padC[0] != 0) {
+            sceRegFlushCategory(temp_a0);
+        }
+        sceRegCloseCategory(arg0->unk4);
+    }
+    temp_a0_2 = M2C_FIELD(arg0, s32 *, 0);
+    if (temp_a0_2 != 0) {
+        if (arg0->padC[0] != 0) {
+            sceRegFlushRegistry(temp_a0_2);
+        }
+        sceRegCloseRegistry(M2C_FIELD(arg0, s32 *, 0));
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 350
@@ -1045,7 +1092,25 @@ INCLUDE_ASM("nonmatchings/common_util", func_00001B90);
 INCLUDE_ASM("nonmatchings/common_util", func_00001C50);
 
 INCLUDE_ASM("nonmatchings/common_util", func_00001CEC);
+#endif
 
+#if FW_VERSION == 102
+void func_00001D88(void *arg0) {
+    s32 temp_v0;
+
+    temp_v0 = M2C_FIELD(arg0, s32 *, 8);
+    if (temp_v0 == 0) {
+
+    } else {
+        sceSystemFileFree(temp_v0);
+    }
+    if (M2C_FIELD(arg0, s32 *, 4) >= 0) {
+        sceIoClose(M2C_FIELD(arg0, s32 *, 4));
+    }
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/common_util", func_00001D88);
 #endif
 
@@ -1224,11 +1289,35 @@ INCLUDE_ASM("nonmatchings/common_util", sceVshCommonUtil_9E7D761E);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/common_util", func_000024A0);
+void func_000024A0(void *arg0) {
+    s32 temp_v0;
+
+    temp_v0 = M2C_FIELD(arg0, s32 *, 8);
+    if (temp_v0 == 0) {
+
+    } else {
+        sceSystemFileFree(temp_v0);
+    }
+    if (M2C_FIELD(arg0, s32 *, 4) >= 0) {
+        sceIoClose(M2C_FIELD(arg0, s32 *, 4));
+    }
+}
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/common_util", func_00001B24);
+void func_00001B24(void *arg0) {
+    s32 temp_v0;
+
+    temp_v0 = M2C_FIELD(arg0, s32 *, 8);
+    if (temp_v0 == 0) {
+
+    } else if (sceSystemFileFree(temp_v0) != 0) {
+        sce_paf_private_printf(&D_0000ADD8);
+    }
+    if (M2C_FIELD(arg0, s32 *, 4) >= 0) {
+        sceIoClose(M2C_FIELD(arg0, s32 *, 4));
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
