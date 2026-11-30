@@ -727,12 +727,41 @@ void func_00013450(struct Unk_func_00013450_0 *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION < 250 || FW_VERSION >= 282
+#if (FW_VERSION >= 102 && FW_VERSION < 250) || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00013458);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+void func_00013458(void *arg0, s32 arg1, s32 arg2) {
+    if (M2C_FIELD(arg0, s32 *, 8) & 0x19) {
+        M2C_FIELD(arg0, s32 *, 0x10) = arg1;
+        M2C_FIELD(arg0, s32 *, 0x14) = -1;
+        if ((arg2 & 0xFF) != 1) {
+
+        } else {
+            _ZN14Class_000251605ResetEv(arg0);
+        }
+    } else {
+        M2C_FIELD(arg0, s32 *, 0x14) = arg1;
+        func_0000BA5C(arg0);
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000B9D8);
+#endif
+
+#if FW_VERSION == 100
+s32 func_0000B9D8(void *arg0, s32 arg1) {
+    s32 var_v1;
+
+    var_v1 = 1;
+    if (!(M2C_FIELD(arg0, s32 *, 8) & 0x18) || (arg1 != M2C_FIELD(arg0, s32 *, 0x10))) {
+        var_v1 = 0;
+    }
+    return var_v1;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
