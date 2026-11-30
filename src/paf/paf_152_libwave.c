@@ -68,10 +68,6 @@ int sceKernelDeleteThread(int thid);
 int sceKernelExitThread(int status);
 static int func_0011F664(unsigned int args, void *argp);
 
-
-
-
-
 static __inline__ void wclr(void *dst, int n)
 {
 	char *p = dst;
@@ -136,11 +132,6 @@ typedef int (*SceWaveCallback)(int ch, void *buf, int size, int arg);
 
 extern const signed char D_00122B84[2][5];
 
-
-
-
-
-
 int func_00165520(void)
 {
 	if (D_00173514 != 0)
@@ -177,6 +168,8 @@ int func_00165520(void)
 INCLUDE_ASM("nonmatchings/paf_152_libwave", func_0011E914);
 
 INCLUDE_ASM("nonmatchings/paf_152_libwave", func_0010C2B4);
+
+INCLUDE_ASM("nonmatchings/paf_152_libwave", func_0010CD4C);
 
 int func_0010C400(unsigned int ch, int *left, int *right)
 {
@@ -739,5 +732,4 @@ INCLUDE_ASM("nonmatchings/paf_152_libwave", sceRegGetKeysNum);
 INCLUDE_ASM("nonmatchings/paf_152_libwave", sceRegGetKeys);
 
 INCLUDE_ASM("nonmatchings/paf_152_libwave", sceRegRemoveCategory);
-
 #endif
