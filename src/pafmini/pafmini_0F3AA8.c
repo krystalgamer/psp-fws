@@ -1,5 +1,5 @@
 /* compiler[100]: 1.5.1 */
-/* cflags[100]: -O2 */
+/* cflags[100]: -O2 -fno-merge-constants */
 /* SDK libgu (libgu.o, psp-gcc 1.5.1.internal -O2), after psp-compiler-ground decomp_src/sampler/sampler/libgu.c */
 #include "common.h"
 
@@ -539,7 +539,40 @@ INCLUDE_RODATA("nonmatchings/pafmini_0F3AA8", D_0010D57C);
 
 INCLUDE_RODATA("nonmatchings/pafmini_0F3AA8", D_0010D5D4);
 
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", sceGuStart);
+void sceGuStart(int type, void *list, int size)
+{
+	GuContext *context = &_ctx[type];
+	GuDrawBuffer *fb = &FBuf;
+	unsigned int *local_list = (unsigned int *)(((unsigned int)list) | 0x40000000);
+
+	context->parent_context = __aw_list_mode;
+	pList = context;
+	context->current = local_list;
+	context->start = local_list;
+	__aw_list_mode = type;
+	if (!type) {
+		D_0012B34C.index = 0;
+		queid[0] = sceGeListEnQueue(local_list, local_list, intrCode, 0);
+	}
+	if (!gu_init) {
+		GuDitherInit dither_matrix = D_000E0340;
+
+		sceGuSetDither(dither_matrix.m);
+		sceGuPatchDivide(16, 16);
+		sceGuColorMaterial(7);
+		sceGuSpecular(1.0f);
+		sceGuTexScale(1.0f, 1.0f);
+		gu_init = 1;
+	}
+	if (!__aw_list_mode) {
+		int width = fb->frame_width;
+
+		if (width) {
+			send_commandi(156, ((unsigned int)fb->frame_buffer) & 0xffffff);
+			send_commandi(157, ((((unsigned int)fb->frame_buffer) & 0xff000000) >> 8) | width);
+		}
+	}
+}
 
 void sceGuSetDither(const int *matrix)
 {
@@ -1086,7 +1119,16 @@ void sceGuTexWrap(int u, int v)
 	send_commandi(199, ((v << 8) | u));
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", sceGuTexLevelMode);
+void sceGuTexLevelMode(unsigned int mode, float bias)
+{
+	int offset = (int)(bias * 16.0f);
+
+	if (offset >= 128)
+		offset = 127;
+	else if (offset < -128)
+		offset = -128;
+	send_commandi(200, (((unsigned int)offset) << 16) | mode);
+}
 
 void sceGuTexMapMode(int mode, unsigned int a1, unsigned int a2)
 {
@@ -1156,7 +1198,17 @@ void sceGuClutLoad(int num_blocks, const void *cbp)
 	send_commandi(196, num_blocks);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", sceGuFog);
+void sceGuFog(float near, float far, unsigned int color)
+{
+	float range = far - near;
+	float distance = 0.0f;
+
+	if (range != 0.0f)
+		distance = 1.0f / range;
+	send_commandi(207, color & 0xffffff);
+	send_commandf(205, far);
+	send_commandf(206, distance);
+}
 
 void sceGuColorFunc(int func, unsigned int color, unsigned int mask)
 {
