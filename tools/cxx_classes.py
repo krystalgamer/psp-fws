@@ -888,6 +888,23 @@ def main():
                     txt = re.sub(rf"\b{o}\b", nn, txt)
                 out.append(FM.Entry(frozenset(vs), e.kind, e.name, txt))
         f.write_text(FM.emit(FM.dedupe(out), fv))
+    # versions whose operator delete is paf's export (no _ZdlPv): the D0s cc1plus emits must call it; the
+    # asm label only takes before any other declaration of operator delete (paf.h): ahead of the #includes
+    pafdel = []
+    for v in vers:
+        sa = (ROOT / f"config/{v}/symbol_addrs.{mod}.txt").read_text()
+        if not re.search(r"^_ZdlPv\s*=", sa, re.M) and re.search(r"^scePaf_6261C0A5\s*=", sa, re.M):
+            pafdel.append(fwnum(v))
+    if pafdel:
+        cond = " || ".join(f"FW_VERSION == {n}" for n in sorted(set(pafdel)))
+        for f in files:
+            t = f.read_text()
+            if "/* lang: c++ */" not in t or 'scePaf_6261C0A5");' in t or not re.search(r"^\w+::~\w+\(\)", t, re.M):
+                continue
+            i = t.find("#include")
+            if i >= 0:
+                f.write_text(t[:i] + f'#if {cond}\nvoid operator delete(void *) throw() __asm__("scePaf_6261C0A5");\n#endif\n'
+                             + t[i:])
     for f in {t["where"][0] for p in ok for t in p["todo"].values() if len(t["names"]) == 2 and not t.get("asm")}:
         mark_function_sections(f)
     for m in renames.values():
