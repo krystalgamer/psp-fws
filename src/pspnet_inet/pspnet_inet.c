@@ -32,7 +32,36 @@ INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigGetIfaddr);
 
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigSetIfaddr);
 
+#if FW_VERSION < 201
+s32 sceNetConfigDelIfaddr(const char *name) {
+    struct {
+        char name[16];
+        u32 data[4];
+    } ifr;
+    s32 s;
+    s32 ret;
+    s32 err;
+
+    s = sceNetInetSocket(2, 2, 0);
+    if (s < 0) {
+        return 0x80410280;
+    }
+    memset_i(&ifr, 0, sizeof(ifr));
+    func_0002CB94(ifr.name, name, sizeof(ifr.name));
+    ret = _sce_pspnet_ioctl_wait(s, 0x80206919, &ifr);
+    if (ret < 0) {
+        if (sceNetInetGetErrno() == 0x80410183) {
+            ret = 0;
+        } else {
+            ret = 0x80410206;
+        }
+    }
+    sceNetInetClose(s);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigDelIfaddr);
+#endif
 
 #if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigGetIfaddr);
@@ -1098,12 +1127,10 @@ void sbappend(struct sockbuf *sb, struct mbuf *m) {
 }
 #else
 INCLUDE_ASM("nonmatchings/pspnet_inet", sbappend);
-
-#if FW_VERSION < 271
-
-INCLUDE_ASM("nonmatchings/pspnet_inet", sbappendrecord);
-
 #endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/pspnet_inet", sbappendrecord);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282

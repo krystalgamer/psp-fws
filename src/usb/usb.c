@@ -2384,7 +2384,18 @@ s32 func_00008318_v300(void) {
 }
 #endif
 
-#if FW_VERSION < 300
+#if FW_VERSION < 282
+s32 func_00008A40(void) {
+    s32 ret = 0;
+    if (g_usbbdRegistered != NULL) {
+        Kprintf("usbbd ERROR : registered protocol driver exist\n");
+        ret = -1;
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/usb", func_00008A40);
 #endif
 

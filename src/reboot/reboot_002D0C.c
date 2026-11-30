@@ -260,7 +260,6 @@ void sprintf_putc(char **pp, s32 c) {
 INCLUDE_ASM("nonmatchings/reboot_002D0C", func_00003A3C);
 
 INCLUDE_ASM("nonmatchings/reboot_002D0C", func_00003A7C);
-#endif
 
 INCLUDE_ASM("nonmatchings/reboot_002D0C", func_00003ABC);
 
@@ -292,23 +291,7 @@ INCLUDE_ASM("nonmatchings/reboot_002D0C", func_00004090);
 
 INCLUDE_ASM("nonmatchings/reboot_002D0C", func_000040C4);
 
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/reboot_002D0C", func_000030F0);
-#endif
-
 INCLUDE_ASM("nonmatchings/reboot_002D0C", func_000040CC);
-
-#if FW_VERSION == 100
-s32 func_0000326C(s32 baud) {
-    volatile u32 *uart = (volatile u32 *)0xBE4C0000;
-    u32 div = 96000000 / baud;
-    s32 intr = func_00002C2C();
-    uart[9] = div >> 6;
-    uart[10] = (div + 32) & 0x3F;
-    func_00002C58(intr);
-    return 0;
-}
-#endif
 
 s32 func_00004244(s8 c) {
     if (*(volatile u32 *)0xBE4C0018 & 0x20) {
@@ -318,68 +301,19 @@ s32 func_00004244(s8 c) {
     return 0;
 }
 
-#if FW_VERSION == 100
-s32 func_000032F8(s8 arg0) {
-    do {
-
-    } while (func_00004244((s32) arg0) < 0);
-    return 0;
-}
-
-INCLUDE_ASM("nonmatchings/reboot_002D0C", func_00004298);
-
-s32 func_000033C4(void) {
-    if (*(volatile u32 *)0xBE4C0018 & 0x10) {
-        return -1;
-    }
-    return *(volatile u32 *)0xBE4C0000 & 0xFF;
-}
-
-s32 func_000033EC(void) {
-    s32 c;
-
-    do {
-        c = func_000033C4();
-    } while (c < 0);
-    return c;
-}
-#else
 INCLUDE_ASM("nonmatchings/reboot_002D0C", func_00004270);
 
 INCLUDE_ASM("nonmatchings/reboot_002D0C", func_00004298);
 
 INCLUDE_ASM("nonmatchings/reboot_002D0C", func_0000433C);
-#endif
 
-#if FW_VERSION == 100
-s32 func_0000436C(u8 *buf, s32 n) {
-    s32 i;
-    s32 c;
-
-    for (i = 0; i < n; i++) {
-        c = func_000033EC();
-        if (c < 0) {
-            break;
-        }
-        *buf++ = c;
-    }
-    return i;
-}
-#else
 INCLUDE_ASM("nonmatchings/reboot_002D0C", func_0000436C);
-#endif
 
 void func_000043B8(void) {
     func_000040CC();
 }
 
-#if FW_VERSION == 100
-void func_0000348C(s8 arg0) {
-    func_000032F8(arg0);
-}
-#else
 INCLUDE_ASM("nonmatchings/reboot_002D0C", func_000043D4);
-#endif
 
 s32 func_000043FC(s32 unused, s32 a1, s32 a2) {
     return func_00004298(a1, a2);
@@ -397,9 +331,7 @@ s32 func_00004444(void) {
     return 0;
 }
 
-#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/reboot_002D0C", func_0000444C);
-#endif
 
 INCLUDE_ASM("nonmatchings/reboot_002D0C", func_000044D0);
 
@@ -407,71 +339,21 @@ INCLUDE_ASM("nonmatchings/reboot_002D0C", func_00004558);
 
 INCLUDE_ASM("nonmatchings/reboot_002D0C", func_00004670);
 
-#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/reboot_002D0C", func_000046C0);
-#endif
 
 INCLUDE_ASM("nonmatchings/reboot_002D0C", func_0000477C);
-
-#if FW_VERSION == 100
-s32 func_00003AC8(s32 arg0) {
-    D_00014EE4 = arg0;
-    return 0;
-}
-#endif
 
 INCLUDE_RODATA("nonmatchings/reboot_002D0C", D_00014E18);
 
 INCLUDE_RODATA("nonmatchings/reboot_002D0C", D_00014EA8);
 
-#if FW_VERSION >= 150
 INCLUDE_RODATA("nonmatchings/reboot_002D0C", D_00014EAC);
-#endif
 
 INCLUDE_ASM("nonmatchings/reboot_002D0C", func_00004B70);
 
-#if FW_VERSION == 100
-void func_00003B50(SceLoadCoreExecFileInfo *execInfo, s32 ret) {
-    if (ret == 0) {
-        execInfo->isDecrypted = 1;
-        return;
-    }
-    execInfo->isDecrypted = 0;
-}
-
-s32 func_00003B68(s32 arg0, SceLoadCoreExecFileInfo *arg1) {
-    s32 temp_v0;
-    s32 var_v0;
-
-    var_v0 = 0x8002013A;
-    if (D_00014EE4 != NULL) {
-        temp_v0 = D_00014EE4(arg0, arg1->execSize);
-        func_00003B50(arg1, temp_v0);
-        var_v0 = temp_v0;
-    }
-    return var_v0;
-}
-
-INCLUDE_ASM("nonmatchings/reboot_002D0C", func_00003BC4_v100);
-
-s32 func_00003DD8(SceHeader *hdr) {
-    s32 size;
-
-    size = 0;
-    if (hdr->magic == 0x4543537E) {
-        size = hdr->size;
-    }
-    return size;
-}
-
-INCLUDE_ASM("nonmatchings/reboot_002D0C", func_00003DFC);
-
-INCLUDE_ASM("nonmatchings/reboot_002D0C", func_0000402C);
-#else
 INCLUDE_ASM("nonmatchings/reboot_002D0C", func_00004BE8);
 
 INCLUDE_ASM("nonmatchings/reboot_002D0C", func_00004E18);
-#endif
 
 INCLUDE_RODATA("nonmatchings/reboot_002D0C", D_00014FF4);
 
@@ -481,77 +363,16 @@ INCLUDE_RODATA("nonmatchings/reboot_002D0C", D_0001500C);
 
 INCLUDE_RODATA("nonmatchings/reboot_002D0C", D_00015050);
 
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/reboot_002D0C", func_000041DC);
-#else
 INCLUDE_ASM("nonmatchings/reboot_002D0C", func_00004FC4);
-#endif
 
 INCLUDE_RODATA("nonmatchings/reboot_002D0C", D_000150A4);
 
 INCLUDE_RODATA("nonmatchings/reboot_002D0C", D_000150C4);
 
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/reboot_002D0C", func_0000447C);
-#else
 INCLUDE_ASM("nonmatchings/reboot_002D0C", func_0000526C);
-#endif
 
 INCLUDE_RODATA("nonmatchings/reboot_002D0C", D_00015164);
 
-#if FW_VERSION == 100
-extern char D_00015164[];
-
-s32 sceKernelLoadExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
-    if (func_00003DD8((SceHeader *)buf) != 0) {
-        buf += 0x40;
-    }
-    switch (execInfo->elfType) {
-    case -1:
-    case 0:
-        break;
-    case 1:
-    case 2:
-        func_00004680(buf, execInfo);
-        return 0;
-    }
-    Kprintf(D_00015164, "sceKernelLoadExecutableObject");
-    return -1;
-}
-
-INCLUDE_ASM("nonmatchings/reboot_002D0C", func_00004680);
-
-INCLUDE_ASM("nonmatchings/reboot_002D0C", func_00004984);
-
-INCLUDE_ASM("nonmatchings/reboot_002D0C", func_00004DA0);
-
-INCLUDE_ASM("nonmatchings/reboot_002D0C", func_00004FDC);
-
-void func_00005210(u32 *src, u32 *dst, u32 size) {
-    u32 *end;
-    u32 *p;
-
-    if (dst == src)
-        return;
-    if (dst < src) {
-        end = src + (size >> 2);
-        while (src < end)
-            *dst++ = *src++;
-    } else {
-        p = src + (size >> 2);
-        dst += size >> 2;
-        while (src < p)
-            *--dst = *--p;
-    }
-}
-
-void func_00005290(u32 *p, s32 n) {
-    while (n > 0) {
-        n--;
-        *p++ = 0;
-    }
-}
-#else
 INCLUDE_ASM("nonmatchings/reboot_002D0C", func_00005518);
 
 INCLUDE_ASM("nonmatchings/reboot_002D0C", func_000059A8);

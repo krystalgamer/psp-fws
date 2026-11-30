@@ -1,0 +1,143 @@
+/* 1.00: this object was built by psp-0.10.4 (.comment); cc1 1.3.1 also emits movz/movn */
+/* compiler[100]: 1.3.1 */
+/* cflags[100]: -O2 */
+#include "common.h"
+#include "reboot_decls.h"
+
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/reboot_nand", func_00003ABC);
+
+INCLUDE_ASM("nonmatchings/reboot_nand", func_00003B3C);
+
+INCLUDE_ASM("nonmatchings/reboot_nand", func_00003B48);
+
+INCLUDE_ASM("nonmatchings/reboot_nand", func_00003B78);
+
+INCLUDE_ASM("nonmatchings/reboot_nand", func_00003BC4);
+
+INCLUDE_ASM("nonmatchings/reboot_nand", func_00003CA8);
+
+INCLUDE_ASM("nonmatchings/reboot_nand", func_00003D8C);
+
+INCLUDE_ASM("nonmatchings/reboot_nand", func_00003E7C);
+
+INCLUDE_ASM("nonmatchings/reboot_nand", func_00003ED8);
+
+INCLUDE_ASM("nonmatchings/reboot_nand", func_00003F0C);
+
+INCLUDE_ASM("nonmatchings/reboot_nand", func_00003F18);
+
+INCLUDE_ASM("nonmatchings/reboot_nand", func_00003F58);
+
+INCLUDE_ASM("nonmatchings/reboot_nand", func_00004034);
+
+INCLUDE_ASM("nonmatchings/reboot_nand", func_00004090);
+
+INCLUDE_ASM("nonmatchings/reboot_nand", func_000040C4);
+
+INCLUDE_ASM("nonmatchings/reboot_nand", func_000030F0);
+
+INCLUDE_ASM("nonmatchings/reboot_nand", func_000040CC);
+
+s32 func_0000326C(s32 baud) {
+    volatile u32 *uart = (volatile u32 *)0xBE4C0000;
+    u32 div = 96000000 / baud;
+    s32 intr = func_00002C2C();
+    uart[9] = div >> 6;
+    uart[10] = (div + 32) & 0x3F;
+    func_00002C58(intr);
+    return 0;
+}
+
+s32 func_00004244(s8 c) {
+    if (*(volatile u32 *)0xBE4C0018 & 0x20) {
+        return -1;
+    }
+    *(volatile u32 *)0xBE4C0000 = c;
+    return 0;
+}
+
+s32 func_000032F8(s8 arg0) {
+    do {
+
+    } while (func_00004244((s32) arg0) < 0);
+    return 0;
+}
+
+INCLUDE_ASM("nonmatchings/reboot_nand", func_00004298);
+
+s32 func_000033C4(void) {
+    if (*(volatile u32 *)0xBE4C0018 & 0x10) {
+        return -1;
+    }
+    return *(volatile u32 *)0xBE4C0000 & 0xFF;
+}
+
+s32 func_000033EC(void) {
+    s32 c;
+
+    do {
+        c = func_000033C4();
+    } while (c < 0);
+    return c;
+}
+
+s32 func_0000436C(u8 *buf, s32 n) {
+    s32 i;
+    s32 c;
+
+    for (i = 0; i < n; i++) {
+        c = func_000033EC();
+        if (c < 0) {
+            break;
+        }
+        *buf++ = c;
+    }
+    return i;
+}
+
+void func_000043B8(void) {
+    func_000040CC();
+}
+
+void func_0000348C(s8 arg0) {
+    func_000032F8(arg0);
+}
+
+s32 func_000043FC(s32 unused, s32 a1, s32 a2) {
+    return func_00004298(a1, a2);
+}
+
+s32 func_0000441C(s32 unused, s32 a1, s32 a2) {
+    return func_0000436C(a1, a2);
+}
+
+s32 func_0000443C(void) {
+    return 0;
+}
+
+s32 func_00004444(void) {
+    return 0;
+}
+
+INCLUDE_ASM("nonmatchings/reboot_nand", func_000044D0);
+
+INCLUDE_ASM("nonmatchings/reboot_nand", func_00004558);
+
+s32 func_00004670(u32 *req, s32 arg1) {
+    s32 ret = -1;
+
+    req[0] = 5;
+    req[3] = 0x42;
+    req[4] = arg1;
+    req[1] = 0;
+    req[2] = 0;
+    D_00014D00 = req;
+    if (func_00004558(req, req, 7) == 0) {
+        ret = 0;
+    }
+    return ret;
+}
+
+INCLUDE_ASM("nonmatchings/reboot_nand", func_0000477C);
+#endif

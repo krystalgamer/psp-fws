@@ -2932,21 +2932,15 @@ void sppp_pap_scr(struct sppp *sp) {
 void func_0002A50C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x254) = (s32) (M2C_FIELD(arg0, s32 *, 0x254) | 8);
 }
-
-void func_0002A548(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0x18C) != 2) {
-        sppp_cp_change_state(&chap, arg0, STATE_CLOSED);
-    }
-    _sce_pspnet_callout_stop(arg0 + 0x220);
-    M2C_FIELD(arg0, s32 *, 0x254) = (s32) (M2C_FIELD(arg0, s32 *, 0x254) & ~8);
-}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 void func_0002A538(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x254) = (s32) (M2C_FIELD(arg0, s32 *, 0x254) | 8);
 }
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 282
 void func_0002A548(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x18C) != 2) {
         sppp_cp_change_state(&chap, arg0, STATE_CLOSED);
@@ -3204,7 +3198,26 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", sceNetInet_lib_2595064C);
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", sceNetInetInetNtop);
 
+#if FW_VERSION < 201
+s32 sceNetInetInetPton(s32 af, const char *src, void *dst) {
+    struct SceNetInetWaiter *w;
+    s32 ret;
+
+    w = _sce_pspnet_thread_enter();
+    if (w == NULL) {
+        return -1;
+    }
+    if (af == 2) {
+        ret = func_0002C4CC((s32)src, (s32)dst, 1);
+        _sce_pspnet_thread_leave(w, w->error);
+        return ret;
+    }
+    _sce_pspnet_thread_leave(w, 0x6A);
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", sceNetInetInetPton);
+#endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 282
 s32 sceNetInetInetAddr(s32 arg0) {
@@ -3431,7 +3444,6 @@ void *func_0002C94C(void *p, s32 c, s32 n) {
     return p;
 }
 
-#if FW_VERSION <= 152
 s32 func_0002C978(const void *a, const void *b, u32 _p2)
 {
 	int n = (int)_p2;
@@ -3446,9 +3458,6 @@ s32 func_0002C978(const void *a, const void *b, u32 _p2)
 	}
 	return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_0002C978);
-#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282

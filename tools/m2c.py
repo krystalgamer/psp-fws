@@ -34,7 +34,7 @@ def main():
     from srcdir import src_dir
     src = src_dir(args.version, args.module)
     ctx = subprocess.run(
-        ["cpp", "-P", "-undef", "-nostdinc", "-DM2CTX", f"-I{ROOT / 'include'}", f"-I{src}", "-"],
+        ["cpp", "-P", "-undef", "-nostdinc", "-DM2CTX", "-D__builtin_va_arg(a,t)=(*(t *)0)", "-D__builtin_va_start(a,b)=0", "-D__builtin_va_end(a)=0", f"-I{ROOT / 'include'}", f"-I{src}", "-"],
         input="".join(p.read_text() for p in sorted(src.glob("*.c"))),
         capture_output=True, text=True, check=True,
     ).stdout

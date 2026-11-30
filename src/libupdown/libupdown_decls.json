@@ -2,7 +2,7 @@
  "funcs": {
   "func_00000550": "M2C_UNK func_00000550(s32);",
   "func_00000564": "M2C_UNK func_00000564(s32);",
-  "func_00000D70": "M2C_UNK func_00000D70();",
+  "func_00000D70": "s32 func_00000D70(const char *url);",
   "func_000017D0": "s32 func_000017D0(void);",
   "func_00001888": "M2C_UNK func_00001888(s32);",
   "func_0000191C": "M2C_UNK func_0000191C(s32);",
@@ -19,7 +19,7 @@
   "sceUpdateDownloadAbort": "s32 sceUpdateDownloadAbort(void);",
   "sceUpdateDownloadSetDestCode": "s32 sceUpdateDownloadSetDestCode(s32 arg0);",
   "sceUpdateDownloadSetServerRegion": "void sceUpdateDownloadSetServerRegion(s32 arg0);",
-  "sceUpdateDownloadSetUrl": "void sceUpdateDownloadSetUrl(void);",
+  "sceUpdateDownloadSetUrl": "void sceUpdateDownloadSetUrl(const char *url);",
   "sceUpdateDownloadSetVersion": "s32 sceUpdateDownloadSetVersion(s32);"
  },
  "vars": {

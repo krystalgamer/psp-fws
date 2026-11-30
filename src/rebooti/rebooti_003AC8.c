@@ -1,0 +1,132 @@
+/* compiler[100]: 1.5.1 */
+/* cflags[100]: -O2 -mno-split-addresses */
+#include "common.h"
+#include "rebooti_decls.h"
+
+s32 func_00003AC8(s32 arg0) {
+    D_00015464 = arg0;
+    return 0;
+}
+
+INCLUDE_RODATA("nonmatchings/rebooti_003AC8", D_00012F58);
+
+INCLUDE_RODATA("nonmatchings/rebooti_003AC8", D_00012FE8);
+
+INCLUDE_RODATA("nonmatchings/rebooti_003AC8", D_00012FEC);
+
+INCLUDE_ASM("nonmatchings/rebooti_003AC8", func_00003AD8);
+
+void func_00003BB4(SceLoadCoreExecFileInfo *execInfo, s32 ret) {
+    if (ret == 0) {
+        execInfo->isDecrypted = 1;
+        return;
+    }
+    execInfo->isDecrypted = 0;
+}
+
+s32 func_00003BCC(s32 arg0, SceLoadCoreExecFileInfo *arg1, s32 *arg2) {
+    s32 temp_v0;
+    s32 var_v0;
+
+    var_v0 = 0x8002013A;
+    if (D_00015464 != NULL) {
+        temp_v0 = D_00015464(arg0, arg1->execSize);
+        if (temp_v0 >= 0) {
+
+        } else {
+            Kprintf(&D_00012FEC, "PspUncompress", arg0);
+            Kprintf("../loadcore/loadelf.c:%s:size 0x%x and 0x%x, res %d[0x%08x]\n", "PspUncompress", arg1->execSize, *arg2, temp_v0, temp_v0);
+        }
+        func_00003BB4(arg1, temp_v0);
+        var_v0 = temp_v0;
+    }
+    return var_v0;
+}
+
+INCLUDE_ASM("nonmatchings/rebooti_003AC8", func_00003C8C);
+
+s32 func_00003ED8(SceHeader *hdr) {
+    s32 size;
+
+    size = 0;
+    if (hdr->magic == 0x4543537E) {
+        size = hdr->size;
+    }
+    return size;
+}
+
+INCLUDE_ASM("nonmatchings/rebooti_003AC8", func_00003EFC);
+
+INCLUDE_ASM("nonmatchings/rebooti_003AC8", func_0000412C);
+
+INCLUDE_RODATA("nonmatchings/rebooti_003AC8", D_000131A8);
+
+INCLUDE_RODATA("nonmatchings/rebooti_003AC8", D_000131B4);
+
+INCLUDE_RODATA("nonmatchings/rebooti_003AC8", D_000131C0);
+
+INCLUDE_RODATA("nonmatchings/rebooti_003AC8", D_00013204);
+
+INCLUDE_ASM("nonmatchings/rebooti_003AC8", func_000042DC);
+
+INCLUDE_RODATA("nonmatchings/rebooti_003AC8", D_0001331C);
+
+INCLUDE_RODATA("nonmatchings/rebooti_003AC8", D_0001333C);
+
+INCLUDE_ASM("nonmatchings/rebooti_003AC8", func_00004608);
+
+INCLUDE_RODATA("nonmatchings/rebooti_003AC8", D_00013430);
+
+s32 sceKernelLoadExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
+    if (func_00003ED8((SceHeader *)buf) != 0) {
+        buf += 0x40;
+    }
+    switch (execInfo->elfType) {
+    case -1:
+    case 0:
+        break;
+    case 1:
+    case 2:
+        func_0000482C(buf, execInfo);
+        return 0;
+    }
+    Kprintf(D_00013430, "sceKernelLoadExecutableObject");
+    return -1;
+}
+
+INCLUDE_ASM("nonmatchings/rebooti_003AC8", func_0000482C);
+
+INCLUDE_ASM("nonmatchings/rebooti_003AC8", func_00004B30);
+
+INCLUDE_ASM("nonmatchings/rebooti_003AC8", func_00004F4C);
+
+INCLUDE_RODATA("nonmatchings/rebooti_003AC8", D_00013508);
+
+INCLUDE_RODATA("nonmatchings/rebooti_003AC8", D_00013548);
+
+INCLUDE_ASM("nonmatchings/rebooti_003AC8", func_000051D4);
+
+void func_0000546C(u32 *src, u32 *dst, u32 size) {
+    u32 *end;
+    u32 *p;
+
+    if (dst == src)
+        return;
+    if (dst < src) {
+        end = src + (size >> 2);
+        while (src < end)
+            *dst++ = *src++;
+    } else {
+        p = src + (size >> 2);
+        dst += size >> 2;
+        while (src < p)
+            *--dst = *--p;
+    }
+}
+
+void func_000054EC(u32 *p, s32 n) {
+    while (n > 0) {
+        n--;
+        *p++ = 0;
+    }
+}
