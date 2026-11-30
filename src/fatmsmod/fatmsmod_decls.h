@@ -701,6 +701,7 @@ s32 func_00008708(s32 arg0);
 s32 func_000088F8(s32 arg0);
 s8 func_00008900(s8 arg0);
 s32 func_00008954(u32 cl, u32 value); /* set FAT entry */
+s32 func_00009018(u32 sector);
 s32 func_000090A8(u32 cl, u32 *newcl); /* allocate a free cluster after cl */
 s32 func_0000931C(void);
 s32 func_00009BF0(void);
@@ -740,7 +741,7 @@ s32 func_0000B71C(const char *cwd, char *path);
 s32 func_0000B738(s32, s32, s32, s32);
 s32 func_0000B7E4(void *arg0);
 s32 func_0000B818(char *path); /* normalise a path in place */
-s32 func_0000B978(s32, s32);
+s32 func_0000B978(s32 arg0, s32 arg1);
 void func_0000BA20(void *arg0);
 void func_0000BA44(char *end);
 s32 func_0000BA78(void);
@@ -810,6 +811,7 @@ void func_000137DC(void *arg0);
 s32 func_00013A44(s32, s32);
 void func_00013B38(s32 arg0, s32 arg1);
 void func_00013E3C(void);
+s32 func_00014220(u8 attr);
 void *func_0001443C(SceUID heapid, SceSize size);
 char *func_0001444C(char *d, const char *s);
 SceUID func_00014458(const char *file, s32 flags, SceMode mode);

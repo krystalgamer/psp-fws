@@ -564,11 +564,36 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00008878);
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00008954);
 
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00008EFC);
+#endif
 
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00009018);
+#if FW_VERSION < 201
+s32 func_00009018(u32 sector) {
+    s8 drive = D_00019E0C;
+    PfFile *cur = (PfFile *)D_00027800;
+    PfFile *f = D_0001BEFC;
+    u16 i;
+
+    for (i = 0; i < 10; i++, f++) {
+        if (f->flags >= 0)
+            continue;
+        if (f->drive != drive)
+            continue;
+        if (f == cur)
+            continue;
+        if (f->unk40 == 0)
+            continue;
+        if (sector < (u32)f->unk40)
+            continue;
+        if (sector < f->unk40 + D_0002790C.unk18)
+            return 0;
+    }
+    return 1;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00009018);
+
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000FDA0);
 #endif
 
@@ -1296,7 +1321,25 @@ s32 func_0000B818(char *path) {
 }
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION < 271
+s32 func_0000B978(s32 arg0, s32 arg1) {
+    const u8 *start = (const u8 *)arg0;
+    const u8 *p = (const u8 *)arg1;
+
+    for (;;) {
+        p--;
+        if ((s8)*p == '\\' && func_0000BB3C(p, start) == 1)
+            break;
+        if ((s8)*p == '/')
+            break;
+        if ((s8)*p == ':' || p <= start)
+            break;
+    }
+    return (s32)p;
+}
+#endif
+
+#if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000B978);
 #endif
 
@@ -3063,7 +3106,18 @@ INCLUDE_RODATA("nonmatchings/fatmsmod_prfile", D_0001AFEC);
 #if FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00013EE0);
 
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00014220);
+s32 func_00014220(u8 attr) {
+    D_00027934.de.attr = attr;
+    if (func_00007814(&D_00027934) == -1)
+        return -1;
+    if (D_00027DD0[D_00019E0C - 'A'] == 1) {
+        if (func_00009DC0() == -1) {
+            D_00019E08 = D_00019E04;
+            return -1;
+        }
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
