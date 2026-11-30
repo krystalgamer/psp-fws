@@ -731,11 +731,21 @@ s32 func_0000A698(s32 a0, s32 a1, s32 a2) {
 }
 #endif
 
-#if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000A714);
+#if FW_VERSION < 271
+s32 func_0000A714(s32 a0, s32 a1, s32 n) {
+    s32 ret = 0;
+
+    for (;;) {
+        if (n != 0)
+            ret = func_0000A698(a0, a1, n);
+        return ret;
+    }
+}
 #endif
 
 #if FW_VERSION == 271
+INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000A714);
+
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00011518);
 
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_000115AC);
