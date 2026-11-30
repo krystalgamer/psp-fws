@@ -8,6 +8,8 @@ INCLUDE_ASM("nonmatchings/video_plugin_260_fpcmp_parts_df", func_0004DF5C);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_260_fpcmp_parts_df", D_00045158);
 
+__asm__(".globl _ZTV16Class_00045158_5\n_ZTV16Class_00045158_5 = D_00045158 - 8\n");
+
 INCLUDE_RODATA("nonmatchings/video_plugin_260_fpcmp_parts_df", D_000451CC);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_260_fpcmp_parts_df", D_000451D8);
@@ -19,6 +21,8 @@ INCLUDE_RODATA("nonmatchings/video_plugin_260_fpcmp_parts_df", D_000451F4);
 INCLUDE_RODATA("nonmatchings/video_plugin_260_fpcmp_parts_df", D_00045204);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_260_fpcmp_parts_df", D_00045218);
+
+__asm__(".globl _ZTV16Class_00045218_4\n_ZTV16Class_00045218_4 = D_00045218 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/video_plugin_260_fpcmp_parts_df", D_00045248);
 
