@@ -1345,6 +1345,23 @@ static __inline s32 tcp_reass_lock_try(struct tcpcb *tp) {
     return 1;
 }
 #define TCP_REASS_LOCK_TRY(tp) tcp_reass_lock_try(tp)
+/* getsock() (pspnet_inet.c) as inlined into falloc */
+extern struct soqhead so_list;
+static __inline struct socket *getsock_inline(s32 s) {
+    struct socket *so;
+    s32 x;
+    if ((u32)(s - 1) >= 0xFF) {
+        return NULL;
+    }
+    x = _sce_pspnet_spllock();
+    for (so = so_list.tqh_first; so != NULL; so = so->so_list.tqe_next) {
+        if (so->so_fd == s) {
+            break;
+        }
+    }
+    _sce_pspnet_splunlock(x);
+    return so;
+}
 #define TCP_REASS_UNLOCK(tp) do { s32 _s = _sce_pspnet_spllock(); (tp)->t_flags &= ~0x4000; _sce_pspnet_splunlock(_s); } while (0)
 #define TCPT_RANGESET(tv, value, tvmin, tvmax) { (tv) = (value); if ((tv) < (tvmin)) (tv) = (tvmin); else if ((tv) > (tvmax)) (tv) = (tvmax); }
 #define roundup(x, y) ((((x) + ((y) - 1)) / (y)) * (y))

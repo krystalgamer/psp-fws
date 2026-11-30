@@ -1275,7 +1275,24 @@ struct mbuf *sbcreatecontrol(void *p, s32 size, s32 type, s32 level) {
 }
 #endif
 
+#if FW_VERSION < 282
+s32 falloc(void)
+{
+    s32 fd;
+
+    fd = (D_0002EB54 == 255) ? 1 : D_0002EB54 + 1;
+    while (fd != D_0002EB54) {
+        if (getsock_inline(fd) == NULL) {
+            D_0002EB54 = fd;
+            return fd;
+        }
+        fd = (fd == 255) ? 1 : fd + 1;
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet", falloc);
+#endif
 
 struct socket *getsock(s32 s) {
     struct socket *so;
