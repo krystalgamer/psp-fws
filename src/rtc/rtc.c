@@ -588,9 +588,54 @@ INCLUDE_ASM("nonmatchings/rtc", sceRtcSetTick);
 
 INCLUDE_ASM("nonmatchings/rtc", sceRtcGetTick);
 
-INCLUDE_ASM("nonmatchings/rtc", sceRtcTickAddMonths);
+#if FW_VERSION < 270
+s32 sceRtcTickAddMonths(u64 *destTick, const u64 *srcTick, s32 numMonths) {
+    pspTime date;
+    s32 days;
+    s32 months;
+    u32 oldK1 = shiftK1();
 
+    if ((k1IsUserMode() && IS_USER_ADDR(destTick) == 0) || (k1IsUserMode() && IS_USER_ADDR(srcTick) == 0)) {
+        setK1(oldK1);
+        return 0x80000023;
+    }
+    sceRtcSetTick(&date, srcTick);
+    months = date.year * 12 + date.month + numMonths - 1;
+    date.year = months / 12;
+    date.month = months % 12 + 1;
+    days = sceRtcGetDaysInMonth(date.year, date.month);
+    if (days < date.day)
+        date.day = days;
+    sceRtcGetTick(&date, destTick);
+    setK1(oldK1);
+    return 0;
+}
+#else
+INCLUDE_ASM("nonmatchings/rtc", sceRtcTickAddMonths);
+#endif
+
+#if FW_VERSION < 270
+s32 sceRtcTickAddYears(u64 *destTick, const u64 *srcTick, s32 numYears) {
+    pspTime date;
+    s32 days;
+    u32 oldK1 = shiftK1();
+
+    if ((k1IsUserMode() && IS_USER_ADDR(destTick) == 0) || (k1IsUserMode() && IS_USER_ADDR(srcTick) == 0)) {
+        setK1(oldK1);
+        return 0x80000023;
+    }
+    sceRtcSetTick(&date, srcTick);
+    date.year += numYears;
+    days = sceRtcGetDaysInMonth(date.year, date.month);
+    if (days < date.day)
+        date.day = days;
+    sceRtcGetTick(&date, destTick);
+    setK1(oldK1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/rtc", sceRtcTickAddYears);
+#endif
 
 u32 sceRtcGetTickResolution(void) {
     return 0xF4240U;
