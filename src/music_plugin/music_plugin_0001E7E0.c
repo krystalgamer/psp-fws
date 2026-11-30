@@ -343,6 +343,10 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_00021820);
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0002185C);
 #endif
 
+#if FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_000218CC);
+#endif
+
 #if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_00019244);
 #endif
@@ -433,7 +437,13 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_00021E34);
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_00021E7C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_00021F3C);
+#endif
 
+#if FW_VERSION < 152
+INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_00022028);
+#endif
+
+#if FW_VERSION < 260
 s32 func_00022050(u8 arg0) {
     return D_000620A8[arg0].unk0;
 }
@@ -509,15 +519,33 @@ INCLUDE_RODATA("nonmatchings/music_plugin_0001E7E0", D_0005D564);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_00022B40);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_00022DF8);
+INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_00022C84);
 
+INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_00022DF8);
+#endif
+
+#if FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_00022EC0);
+
+INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_00022F24);
+
+INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_00023030);
+#endif
+
+#if FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0002310C);
+
+INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_000231CC);
+
+INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_00023290);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_00023430);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_000234A4);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_00023518);
+
+INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0002363C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_000236D4);
 
@@ -578,6 +606,8 @@ void func_00023FA4(void *arg0, void *arg1) {
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_00023FC8);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_00024044);
+
+INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_000240C4);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_000240CC);
 #endif
