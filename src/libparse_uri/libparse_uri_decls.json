@@ -50,7 +50,8 @@
   "0_libsym_strcmp": "#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152 || FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260\n#define LIBSYM_strcmp __asm__(\"strcmp\")\n#else\n#define LIBSYM_strcmp\n#endif",
   "0_libsym_strcpy": "#if FW_VERSION == 151 || FW_VERSION == 152 || FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260 || FW_VERSION == 271\n#define LIBSYM_strcpy __asm__(\"strcpy\")\n#else\n#define LIBSYM_strcpy\n#endif",
   "0_libsym_strlen": "#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152 || FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260\n#define LIBSYM_strlen __asm__(\"strlen\")\n#else\n#define LIBSYM_strlen\n#endif",
-  "0_libsym_strrchr": "#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152 || FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260\n#define LIBSYM_strrchr __asm__(\"strrchr\")\n#else\n#define LIBSYM_strrchr\n#endif"
+  "0_libsym_strrchr": "#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152 || FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260\n#define LIBSYM_strrchr __asm__(\"strrchr\")\n#else\n#define LIBSYM_strrchr\n#endif",
+  "hand_uri_decoded_len": "#define URI_ISHEX(c) ((unsigned)((c) - '0') < 10 || (unsigned)((c) - 'A') < 6 || (unsigned)((c) - 'a') < 6)"
  },
  "vars": {
   "D_00002A14": "extern const char *D_00002A14; /* hex digits */",

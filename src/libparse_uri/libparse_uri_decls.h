@@ -94,6 +94,8 @@ typedef struct SceUriElement SceUriElement;
 #define LIBSYM_strrchr
 #endif
 
+#define URI_ISHEX(c) ((unsigned)((c) - '0') < 10 || (unsigned)((c) - 'A') < 6 || (unsigned)((c) - 'a') < 6)
+
 extern const char *D_00002A14; /* hex digits */
 extern M2C_UNK D_00002A19;
 extern M2C_UNK D_00002E11;
