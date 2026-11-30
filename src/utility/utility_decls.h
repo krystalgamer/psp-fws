@@ -352,10 +352,26 @@ s32 sceUtilityNetconfShutdownStart(void);
 s32 sceUtilityOskGetStatus(void);
 s32 sceUtilityOskInitStart(void *param);
 s32 sceUtilityOskShutdownStart(void);
+#if FW_VERSION < 250
+s32 sceUtilitySavedataErrGetStatus(void);
+#else
 void sceUtilitySavedataErrGetStatus(void);
+#endif
+#if FW_VERSION < 250
+s32 sceUtilitySavedataErrInitStart(void *param);
+#else
 void sceUtilitySavedataErrInitStart(void);
+#endif
+#if FW_VERSION < 250
+s32 sceUtilitySavedataErrShutdownStart(void);
+#else
 void sceUtilitySavedataErrShutdownStart(void);
+#endif
+#if FW_VERSION < 250
+s32 sceUtilitySavedataErrUpdate(s32 speed);
+#else
 void sceUtilitySavedataErrUpdate(void);
+#endif
 s32 sceUtilitySavedataGetStatus(void);
 s32 sceUtilitySavedataInitStart(void *param);
 s32 sceUtilitySavedataShutdownStart(void);

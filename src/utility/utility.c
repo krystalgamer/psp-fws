@@ -2513,13 +2513,49 @@ s32 sceUtilitySavedataGetStatus(void) {
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/utility", sceUtilitySavedataErrInitStart);
+s32 sceUtilitySavedataErrInitStart(void *param)
+{
+    u32 k1;
+    s32 ret;
 
-INCLUDE_ASM("nonmatchings/utility", sceUtilitySavedataErrShutdownStart);
+    k1 = func_00001AD0();
+    ret = func_00000458(2, param);
+    func_00001AFC(k1);
+    return ret;
+}
 
-INCLUDE_ASM("nonmatchings/utility", sceUtilitySavedataErrUpdate);
+s32 sceUtilitySavedataErrShutdownStart(void)
+{
+    u32 k1;
+    s32 ret;
 
-INCLUDE_ASM("nonmatchings/utility", sceUtilitySavedataErrGetStatus);
+    k1 = func_00001AD0();
+    ret = func_00000A78(2);
+    func_00001AFC(k1);
+    return ret;
+}
+
+s32 sceUtilitySavedataErrUpdate(s32 speed)
+{
+    u32 k1;
+    s32 ret;
+
+    k1 = func_00001AD0();
+    ret = func_00000C08(2, speed);
+    func_00001AFC(k1);
+    return ret;
+}
+
+s32 sceUtilitySavedataErrGetStatus(void)
+{
+    u32 k1;
+    s32 ret;
+
+    k1 = func_00001AD0();
+    ret = func_00000D08(2);
+    func_00001AFC(k1);
+    return ret;
+}
 
 s32 sceUtilityMsgDialogInitStart(void *param)
 {
