@@ -42,9 +42,36 @@ extern s32 D_00002DB0;
 extern s32 D_00002DD0;
 extern s32 D_00002E00;
 extern s32 D_00002E10;
+#if FW_VERSION == 100
+extern M2C_UNK D_00003430;
+#endif
 extern s32 D_00003460;
 
+#if FW_VERSION == 100
+M2C_UNK D_00002AB0();
+#endif
+#if FW_VERSION == 100
+M2C_UNK D_00002ADC();
+#endif
+#if FW_VERSION == 100
+M2C_UNK D_00002B08();
+#endif
+#if FW_VERSION == 100
+M2C_UNK D_00002B38();
+#endif
+#if FW_VERSION == 100
+M2C_UNK D_00002B68();
+#endif
+#if FW_VERSION == 100
+M2C_UNK D_00002BA4();
+#endif
+#if FW_VERSION == 100
+M2C_UNK D_00002BC8();
+#endif
 M2C_UNK Kprintf(M2C_UNK *, M2C_UNK *);
+#if FW_VERSION == 100
+s32 func_00000700(void);
+#endif
 M2C_UNK func_000026C0(M2C_UNK *, M2C_UNK *);
 s32 func_00002770(M2C_UNK *);
 s32 func_00002778(M2C_UNK *);
@@ -53,7 +80,25 @@ s32 func_00004380(void);
 M2C_UNK memset(M2C_UNK *, M2C_UNK, M2C_UNK);
 s32 module_start(void);
 s32 module_stop(void);
+#if FW_VERSION == 100
+s32 sceIoClose(s32);
+#endif
+#if FW_VERSION == 100
+s32 sceIoDevctl(void *, s32, void *, u32, void *, u32);
+#endif
+#if FW_VERSION == 100
+s32 sceKernelDeleteEventFlag(s32);
+#endif
+#if FW_VERSION == 100
+s32 sceKernelDeleteFpl(s32);
+#endif
+#if FW_VERSION == 100
+s32 sceKernelDeleteSema(s32);
+#endif
 s32 sceKernelPowerUnlock(s32);
+#if FW_VERSION == 100
+s32 sceKernelTerminateDeleteThread(s32);
+#endif
 M2C_UNK sceRegCloseCategory(s32);
 M2C_UNK sceRegCloseRegistry(s32);
 s32 sceUsbstor_internal_2CAFEFF1(M2C_UNK *);

@@ -117,7 +117,27 @@ INCLUDE_RODATA("nonmatchings/usbstorboot", D_00001BB4);
 
 INCLUDE_RODATA("nonmatchings/usbstorboot", D_00001BD8);
 
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/usbstorboot", func_000007B0);
+#else
+s32 func_000007B0(void) {
+    static const char str1[] = "%serror - cannot delete thread\n";
+    static const char str2[] = "%serror - cannot delete event flag\n";
+    static const char str3[] = "%serror - cannot delete fpl\n";
+    if (sceKernelTerminateDeleteThread(M2C_VFIELD(&D_00001F20, s32, 0x38)) < 0) {
+        Kprintf((s32 *) str1, &D_00001B60);
+    }
+    if (sceKernelDeleteEventFlag(D_00001F20.evf) < 0) {
+        Kprintf((s32 *) str2, &D_00001B60);
+    }
+    if (sceKernelDeleteFpl((s32) D_00001F20.unk30) >= 0) {
+
+    } else {
+        Kprintf((s32 *) str3, &D_00001B60);
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/usbstorboot", sceUsbstorBootSetCapacity);
 

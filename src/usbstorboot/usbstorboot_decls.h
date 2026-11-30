@@ -29,10 +29,22 @@ extern M2C_UNK D_00003D50;
 extern M2C_UNK D_00003D90;
 #endif
 
+#if FW_VERSION == 100
+M2C_UNK D_00001BF0();
+#endif
+#if FW_VERSION == 100
+M2C_UNK D_00001C10();
+#endif
+#if FW_VERSION == 100
+M2C_UNK D_00001C34();
+#endif
 M2C_UNK Kprintf(M2C_UNK *, M2C_UNK *);
 s32 func_0000005C(void);
 #if FW_VERSION == 352
 void func_000000B4(s32 a, s32 b);
+#endif
+#if FW_VERSION == 100
+s32 func_000007B0(void);
 #endif
 void func_00002474(void);
 s32 func_00002490(void);
@@ -55,7 +67,16 @@ M2C_UNK memset(M2C_UNK *, M2C_UNK, M2C_UNK);
 s32 module_start(void);
 s32 module_stop(void);
 s32 sceKernelClearEventFlag(SceUID evf, u32 bits);
+#if FW_VERSION == 100
+s32 sceKernelDeleteEventFlag(s32);
+#endif
+#if FW_VERSION == 100
+s32 sceKernelDeleteFpl(s32);
+#endif
 s32 sceKernelSetEventFlag(SceUID evf, u32 bits);
+#if FW_VERSION == 100
+s32 sceKernelTerminateDeleteThread(s32);
+#endif
 #if FW_VERSION == 352
 s32 sceNpDrmDecActivation(s32, s32);
 #endif
