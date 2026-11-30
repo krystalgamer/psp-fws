@@ -1410,7 +1410,53 @@ struct radix_node *rn_newpair(void *v, s32 b, struct radix_node nodes[2]) {
     return t;
 }
 
+#if FW_VERSION < 201
+s32 rn_inithead(void **head, s32 off) {
+    struct radix_node_head *rnh;
+    struct radix_node *t, *tt, *ttt;
+
+    if (*head)
+        return 1;
+    rnh = sceNetMallocInternal(sizeof(*rnh));
+    if (rnh == 0)
+        return 0;
+    func_0002C94C(rnh, 0, sizeof(*rnh));
+    *head = rnh;
+    /* inlined rn_newpair(rn_zeros, off, rnh->rnh_nodes) */
+    {
+        void *v = rn_zeros;
+        s32 b = off;
+        struct radix_node *nodes = rnh->rnh_nodes;
+        struct radix_node *ntt = nodes, *nt = ntt + 1;
+        nt->rn_b = b;
+        nt->rn_bmask = 0x80 >> (b & 7);
+        nt->rn_l = ntt;
+        nt->rn_off = b >> 3;
+        ntt->rn_b = -1;
+        ntt->rn_key = v;
+        ntt->rn_p = nt;
+        ntt->rn_flags = nt->rn_flags = RNF_ACTIVE;
+        t = nt;
+    }
+    ttt = rnh->rnh_nodes + 2;
+    t->rn_r = ttt;
+    t->rn_p = t;
+    tt = t->rn_l;
+    tt->rn_flags = t->rn_flags = RNF_ROOT | RNF_ACTIVE;
+    tt->rn_b = -1 - off;
+    *ttt = *tt;
+    ttt->rn_key = rn_ones;
+    rnh->rnh_addaddr = func_0000A804;
+    rnh->rnh_deladdr = func_0000AE9C;
+    rnh->rnh_matchaddr = func_0000A144;
+    rnh->rnh_lookup = rn_lookup;
+    rnh->rnh_walktree = rn_walktree;
+    rnh->rnh_treetop = t;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", rn_inithead);
+#endif
 
 #if FW_VERSION < 201
 void rn_init(void) {
