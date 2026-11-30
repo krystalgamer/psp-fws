@@ -15,7 +15,19 @@ void sce_paf_private_qsort(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 INCLUDE_ASM("nonmatchings/paf_100_14ED3C", sce_paf_private_bsearch);
 
+#if FW_VERSION == 100
+extern "C" int func_0014F078(char c);
+int func_0014F078(char c)
+{
+    if (sce_paf_private_look_ctype_table(c) & 4)
+        return c - '0';
+    if (!(sce_paf_private_look_ctype_table(c) & 3))
+        return 9999999;
+    return sce_paf_private_tolower(c) - 0x57;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_100_14ED3C", func_0014F078);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_100_14ED3C", sce_paf_private_strcat);
 
