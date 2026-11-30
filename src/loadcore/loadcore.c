@@ -214,6 +214,12 @@ INCLUDE_ASM("nonmatchings/loadcore", func_00000368);
 INCLUDE_ASM("nonmatchings/loadcore", func_00000480);
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 260
+INCLUDE_ASM("nonmatchings/loadcore", func_00000604);
+
+INCLUDE_ASM("nonmatchings/loadcore", func_00000650);
+#endif
+
 #if FW_VERSION < 282
 s32 func_00000340(void) {
     Kprintf("systable.c:%s: is called.\n", "UndefSyscall");
@@ -402,6 +408,10 @@ INCLUDE_ASM("nonmatchings/loadcore", func_000006AC);
 
 #if FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/loadcore", func_000008D0);
+#endif
+
+#if FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/loadcore", func_00000A3C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
@@ -687,6 +697,10 @@ INCLUDE_ASM("nonmatchings/loadcore", func_00001770);
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/loadcore", sceKernelSetBootCallbackLevel);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/loadcore", func_00002070);
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
@@ -2164,6 +2178,18 @@ s32 func_00005338(const char *s1, const char *s2) {
 INCLUDE_ASM("nonmatchings/loadcore", func_00005338);
 #endif
 
+#if FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/loadcore", func_000053B8);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/loadcore", func_00005668);
+#endif
+
+#if FW_VERSION == 151
+INCLUDE_ASM("nonmatchings/loadcore", func_0000572C);
+#endif
+
 #if FW_VERSION >= 152 && FW_VERSION < 282
 u8 *func_000057D0(u8 *arg0, u8 *arg1) {
     u8 *var_a1;
@@ -2306,6 +2332,14 @@ s32 func_00005858(s32 arg0) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/loadcore", func_00005B10);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/loadcore", func_00005B44);
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 260
+INCLUDE_ASM("nonmatchings/loadcore", func_00005C04);
 #endif
 
 #if FW_VERSION < 151
