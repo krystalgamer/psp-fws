@@ -8,9 +8,51 @@
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00000000);
 #endif
 
-INCLUDE_ASM("nonmatchings/savedata_utility", func_00000024);
+#if FW_VERSION <= 152
+extern "C" {
+typedef void (*crt_func_t)(void);
+extern unsigned char D_00025AF0;
+extern crt_func_t *D_00025704;
+extern char D_00024274[];
+extern char D_00025AF4[];
+extern void *D_00024270[];
+extern void __deregister_frame_info(const void *) __attribute__((weak));
+extern void __register_frame_info(const void *, void *) __attribute__((weak));
+extern void _Jv_RegisterClasses(void *) __attribute__((weak));
+void func_00000024(void);
+void func_000000AC(void);
+}
+void func_00000024(void)
+{
+    crt_func_t f;
 
+    if (D_00025AF0)
+        return;
+    while ((f = *D_00025704)) {
+        D_00025704++;
+        f();
+    }
+    if (__deregister_frame_info)
+        __deregister_frame_info(D_00024274);
+    D_00025AF0 = 1;
+}
+#else
+INCLUDE_ASM("nonmatchings/savedata_utility", func_00000024);
+#endif
+
+#if FW_VERSION <= 152
+void func_000000AC(void)
+{
+    if (__register_frame_info)
+        __register_frame_info(D_00024274, D_00025AF4);
+    if (D_00024270[0]) {
+        if (_Jv_RegisterClasses)
+            _Jv_RegisterClasses(D_00024270);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility", func_000000AC);
+#endif
 
 s32 module_start(s32 arg0, s32 *arg1) {
     func_00000000();

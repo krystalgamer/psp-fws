@@ -6,9 +6,51 @@
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000000);
 #endif
 
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000024);
+#if FW_VERSION <= 152
+extern "C" {
+typedef void (*crt_func_t)(void);
+extern unsigned char D_00020000;
+extern crt_func_t *D_0001F644;
+extern char D_0001B0EC[];
+extern char D_00020004[];
+extern void *D_0001B0E8[];
+extern void __deregister_frame_info(const void *) __attribute__((weak));
+extern void __register_frame_info(const void *, void *) __attribute__((weak));
+extern void _Jv_RegisterClasses(void *) __attribute__((weak));
+void func_00000024(void);
+void func_000000AC(void);
+}
+void func_00000024(void)
+{
+    crt_func_t f;
 
+    if (D_00020000)
+        return;
+    while ((f = *D_0001F644)) {
+        D_0001F644++;
+        f();
+    }
+    if (__deregister_frame_info)
+        __deregister_frame_info(D_0001B0EC);
+    D_00020000 = 1;
+}
+#else
+INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000024);
+#endif
+
+#if FW_VERSION <= 152
+void func_000000AC(void)
+{
+    if (__register_frame_info)
+        __register_frame_info(D_0001B0EC, D_00020004);
+    if (D_0001B0E8[0]) {
+        if (_Jv_RegisterClasses)
+            _Jv_RegisterClasses(D_0001B0E8);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000000AC);
+#endif
 
 s32 module_start(s32 arg0, s32 *arg1) {
     func_00000000();

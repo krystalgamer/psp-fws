@@ -6,9 +6,51 @@
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00000000);
 #endif
 
-INCLUDE_ASM("nonmatchings/osk_plugin", func_00000024);
+#if FW_VERSION <= 152
+extern "C" {
+typedef void (*crt_func_t)(void);
+extern unsigned char D_0000F080;
+extern crt_func_t *D_0000D374;
+extern char D_00011574[];
+extern char D_0001D564[];
+extern void *D_00011570[];
+extern void __deregister_frame_info(const void *) __attribute__((weak));
+extern void __register_frame_info(const void *, void *) __attribute__((weak));
+extern void _Jv_RegisterClasses(void *) __attribute__((weak));
+void func_00000024(void);
+void func_000000AC(void);
+}
+void func_00000024(void)
+{
+    crt_func_t f;
 
+    if (D_0000F080)
+        return;
+    while ((f = *D_0000D374)) {
+        D_0000D374++;
+        f();
+    }
+    if (__deregister_frame_info)
+        __deregister_frame_info(D_00011574);
+    D_0000F080 = 1;
+}
+#else
+INCLUDE_ASM("nonmatchings/osk_plugin", func_00000024);
+#endif
+
+#if FW_VERSION <= 152
+void func_000000AC(void)
+{
+    if (__register_frame_info)
+        __register_frame_info(D_00011574, D_0001D564);
+    if (D_00011570[0]) {
+        if (_Jv_RegisterClasses)
+            _Jv_RegisterClasses(D_00011570);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000000AC);
+#endif
 
 s32 module_start(s32 arg0, s32 *arg1) {
     func_00000000();
