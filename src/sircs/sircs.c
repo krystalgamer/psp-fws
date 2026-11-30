@@ -697,9 +697,54 @@ s32 func_00001D5C(void) {
 INCLUDE_ASM("nonmatchings/sircs", func_00001D5C);
 #endif
 
-INCLUDE_ASM("nonmatchings/sircs", func_00001DDC);
+#if FW_VERSION < 271
+s32 func_00001DDC(u8 *out, u32 size) {
+    u32 n = 0;
+    s32 intr;
 
+    if (D_00002720.inited == 0)
+        return 0x80020323;
+    if (out == NULL)
+        return 0x80020324;
+    intr = sceKernelCpuSuspendIntr();
+    while (*(volatile s32 *)&D_00002720.unk24 != 0 && n < size) {
+        out[n++] = ((u8 *)D_00002720.buf2)[*(volatile s32 *)&D_00002720.unk28];
+        *(volatile s32 *)&D_00002720.unk28 = (*(volatile s32 *)&D_00002720.unk28 + 1) % D_00002720.unk38;
+        (*(volatile s32 *)&D_00002720.unk24)--;
+    }
+    sceKernelClearEventFlag(D_00002720.evfId, ~0x10);
+    sceKernelCpuResumeIntr(intr);
+    return n;
+}
+#else
+INCLUDE_ASM("nonmatchings/sircs", func_00001DDC);
+#endif
+
+#if FW_VERSION < 271
+s32 func_00001EEC(const u8 *in, u32 len) {
+    u32 n = 0;
+    s32 intr;
+
+    if (D_00002720.inited == 0)
+        return 0x80020323;
+    if (in == NULL)
+        return 0x80020324;
+    func_0000193C();
+    intr = sceKernelCpuSuspendIntr();
+    sceKernelClearEventFlag(D_00002720.evfId, ~0x20);
+    while (*(volatile s32 *)&D_00002720.unk18 < D_00002720.unk34 && n < len) {
+        ((u8 *)D_00002720.buf1)[*(volatile s32 *)&D_00002720.unk20] = *in++;
+        n++;
+        *(volatile s32 *)&D_00002720.unk20 = (*(volatile s32 *)&D_00002720.unk20 + 1) % D_00002720.unk34;
+        (*(volatile s32 *)&D_00002720.unk18)++;
+    }
+    func_000011F8(&D_00002720);
+    sceKernelCpuResumeIntr(intr);
+    return n;
+}
+#else
 INCLUDE_ASM("nonmatchings/sircs", func_00001EEC);
+#endif
 
 s32 func_00002018(s32 unused, s32 arg) {
     volatile u32 *hw = (volatile u32 *)0xBE540000;
