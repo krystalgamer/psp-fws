@@ -3145,7 +3145,27 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_000298B8);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_0002B24C);
+s32 func_0002B24C(struct ifnet *outgoing_if, u32 session, const u8 *dest) {
+    struct pppoe_ether_header *eh;
+    struct sockaddr dst;
+    struct mbuf *m0;
+    u8 *p;
+
+    m0 = func_0002A570(6);
+    if (!m0)
+        return 5;
+    p = mtod(m0, u8 *);
+    PPPOE_ADD_HEADER(p, 0xA7, session, 0);
+
+    memset_i(&dst, 0, sizeof dst);
+    dst.sa_family = 0;
+    eh = (struct pppoe_ether_header *)&dst.sa_data;
+    eh->ether_type = htons(0x8863);
+    memcpy_i(&eh->ether_dhost, dest, 6);
+
+    m0->m_flags &= ~(0x100 | 0x200);
+    return outgoing_if->if_output(outgoing_if, m0, &dst, NULL);
+}
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_0002B350);
 #endif

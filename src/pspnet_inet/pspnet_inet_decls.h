@@ -2105,6 +2105,21 @@ struct inpcb *in_pcblookup_port(struct inpcbtable *table, struct in_addr laddr, 
 
 struct in_multi *func_00012108(struct in_addr *ap, struct ifnet *ifp);
 
+#define PPPOE_ADD_16(PTR, VAL)			\
+		*(PTR)++ = (VAL) / 256;		\
+		*(PTR)++ = (VAL) % 256
+#define PPPOE_ADD_HEADER(PTR, CODE, SESS, LEN)	\
+		*(PTR)++ = 0x11;	\
+		*(PTR)++ = (CODE);		\
+		PPPOE_ADD_16(PTR, SESS);	\
+		PPPOE_ADD_16(PTR, LEN)
+struct pppoe_ether_header {
+    u8 ether_dhost[6];
+    u8 ether_shost[6];
+    u16 ether_type;
+} __attribute__((__packed__));
+struct mbuf *func_0002A570(u32 len);
+
 extern struct sockaddr_in D_0002CA48 __attribute__((aligned(4)));
 
 extern char D_0002CC88[18] __attribute__((aligned(4)));
@@ -2601,7 +2616,7 @@ void func_0002A62C(void);
 void func_0002A67C(void);
 s32 func_0002AA4C(s32, s32, s32);
 void func_0002AF14(void);
-s32 func_0002B24C(struct ifnet *ifp, u16 session, const u8 *dest);
+s32 func_0002B24C(struct ifnet *outgoing_if, u32 session, const u8 *dest);
 void func_0002BDB4(void *arg0);
 s32 func_0002BE00(struct pppoe_softc *sc);
 s32 func_0002C4CC(s32, s32, s32);
