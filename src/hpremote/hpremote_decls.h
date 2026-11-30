@@ -19,7 +19,14 @@ struct D_00002080_s {
         };
         /* 1.00-1.03 layout */
         struct {
-            u8 padv0[0x118];
+            s32 txCount;        /* 0x000: bytes queued for the UART */
+            s32 txHead;         /* 0x004 */
+            s32 txTail;         /* 0x008 */
+            s32 rxCount;        /* 0x00C: bytes received */
+            s32 rxHead;         /* 0x010 */
+            s32 rxTail;         /* 0x014 */
+            u8 txBuf[0x80];     /* 0x018 */
+            u8 rxBuf[0x80];     /* 0x098 */
             s32 evf;            /* 0x118 */
             s32 thread;         /* 0x11C */
             u8 pad120[4];

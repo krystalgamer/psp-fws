@@ -537,7 +537,35 @@ s32 sceAudioSetVolumeOffset(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION != 103
+#if FW_VERSION < 103
+s32 audioIntrHandler(void) {
+    s32 hw = HW(0xBE00001C);
+    s32 oldIntr = sceKernelCpuSuspendIntr();
+    s32 v = hw & (s8)g_audio.flags;
+
+    hw = v & 7;
+
+    if (hw != 0) {
+        if ((v & 2) != 0) {
+            s32 *p1 = (s32 *)__builtin_allegrex_ins(0xA0000000, (u32)&g_audio.dmaLink[4], 0, 29);
+            p1[10] = 0;
+            p1[2] = 0;
+        }
+        if ((v & 4) != 0) {
+            s32 *p2 = (s32 *)__builtin_allegrex_ins(0xA0000000, (u32)&g_audio.dmaLink[8], 0, 29);
+            p2[10] = 0;
+            p2[2] = 0;
+        }
+        g_audio.flags &= ~hw;
+    }
+    HW(0xBE000024) = (s8)g_audio.flags;
+    HW(0xBE000020) = hw;
+    sceKernelCpuResumeIntrWithSync(oldIntr);
+    return -1;
+}
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/audio", audioIntrHandler);
 #endif
 
@@ -589,13 +617,62 @@ void audioHwInit(void) {
     }
     HW(0xBE000040) = 1;
 }
+
+s32 audioEventHandler(s32 ev_id, char *ev_name, void *param, s32 *result) {
+    s32 i; /* also holds the saved flags */
+
+    switch (ev_id) {
+    case 0x1000:
+        for (i = 0; i < 3; i++) {
+            sceKernelDmaOpQuit(g_audio.dmaPtr[i]);
+            sceKernelDmaOpDeQueue(g_audio.dmaPtr[i]);
+        }
+        HW(0xBE000004) = 0;
+        pspSync();
+        sceSysregAudioIoDisable(0);
+        sceSysregAudioClkoutIoDisable();
+        break;
+    case 0x100002:
+        audioHwInit();
+        i = (s8)g_audio.flags;
+        g_audio.flags = 0;
+        if ((i & 1) != 0)
+            updateAudioBuf(0);
+        if ((i & 2) != 0) {
+            s32 *p = (s32 *)__builtin_allegrex_ins(0xA0000000, (u32)&g_audio.dmaLink[4], 0, 29);
+            p[10] = 0;
+            p[2] = 0;
+            g_audio.flags &= ~2;
+            sceKernelSetEventFlag(g_audio.evFlagId[1], 1);
+        }
+        break;
+    }
+    return 0;
+}
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION >= 150
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/audio", audioEventHandler);
 #endif
 
+#if FW_VERSION < 201
+s32 audioSRCOutputDmaCb(s32 arg0, s32 arg1) {
+    s32 shift;
+
+    if (arg1 != 0) {
+        dmaUpdate(1);
+        return -1;
+    }
+    shift = (*(u32 *)(arg0 + 40) + 0x80000000 - (u32)&g_audio.dmaLink[5] < 32) ? 8 : 0;
+    *(s32 *)__builtin_allegrex_ins(0xA0000000, (u32)((u32 *)&g_audio.dmaLink[4].next + shift), 0, 29) = 0;
+    if (*(u32 *)(arg0 + 40) == 0)
+        *(s32 *)__builtin_allegrex_ins(0xA0000000, (u32)&g_audio.dmaLink[6].next, 0, 29) = 0;
+    sceKernelSetEventFlag(g_audio.evFlagId[1], 1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/audio", audioSRCOutputDmaCb);
+#endif
 
 INCLUDE_ASM("nonmatchings/audio", sceAudioSRCChReserve);
 
@@ -775,12 +852,109 @@ INCLUDE_ASM("nonmatchings/audio", sceAudioWaitInputEnd);
 INCLUDE_ASM("nonmatchings/audio", audioInputSetup);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION >= 150
+#if FW_VERSION == 100
+s32 audioInput(s32 sampleCount, s32 freq, void *buf) {
+    u32 oldK1;
+    s32 oldIntr;
+    u32 size;
+
+    if (sampleCount <= 0 || (sampleCount & 0x3F) != 0)
+        return 0x80260006;
+    if (freq != 44100 && freq != 22050 && freq != 11025)
+        return 0x8026000A;
+    oldK1 = pspShiftK1();
+    oldIntr = sceKernelCpuSuspendIntr();
+    if (g_audio.inputCurSampleCnt != 0) {
+        sceKernelCpuResumeIntr(oldIntr);
+        setK1(oldK1);
+        return 0x80260010;
+    }
+    size = sampleCount * 2;
+    if (k1IsUserMode() && (s32)((u32)buf | size | ((u32)buf + size)) < 0) {
+        sceKernelCpuResumeIntr(oldIntr);
+        setK1(oldK1);
+        return 0x80260004;
+    }
+    if (buf == NULL) {
+        sceCodecInputDisable();
+        sceKernelCpuResumeIntr(oldIntr);
+    } else {
+        g_audio.inputBuf = buf;
+        g_audio.inputOrigSampleCnt = sampleCount;
+        g_audio.inputCurSampleCnt = sampleCount;
+        g_audio.inputHwFreq = (44100 / freq) * 2;
+        if ((g_audio.flags & 4) == 0) {
+            audioInputSetup();
+            sceKernelCpuResumeIntr(oldIntr);
+            sceCodecInputEnable();
+        } else
+            sceKernelCpuResumeIntr(oldIntr);
+    }
+    setK1(oldK1);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/audio", audioInput);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/audio", audioInputSetup);
+s32 audioInputSetup(void) {
+    s32 ret;
+    s32 i;
+    u32 *p;
+
+    g_audio.flags |= 4;
+    sceKernelDmaOpQuit(g_audio.dmaPtr[2]);
+    ret = sceKernelDmaOpAssign(g_audio.dmaPtr[2], 0xFF, 0xFF, 0xD00F, 0);
+    if (ret != 0)
+        return ret;
+    ret = sceKernelDmaOpSetCallback(g_audio.dmaPtr[2], audioInputDmaCb, 0);
+    if (ret != 0)
+        return ret;
+    i = 0;
+    p = &g_audio.dmaLink[8].next;
+    for (; i < 3; i++) {
+        u32 *q = (u32 *)((i << 4) + (u32)p);
+        *(u32 *)__builtin_allegrex_ins(0xA0000000, (u32)q, 0, 29) = __builtin_allegrex_ext((u32)&g_audio.dmaLink[9 + i], 0, 29);
+    }
+    *(u32 *)__builtin_allegrex_ins(0xA0000000, (u32)(p + 12), 0, 29) = 0;
+    ret = sceKernelDmaOpSetupLink(g_audio.dmaPtr[2], 0xD00F, p - 2);
+    if (ret != 0)
+        return ret;
+loop:
+    if (HW(0xBE000088) != 0x333) {
+        HW(0xBE000080);
+        goto loop;
+    }
+    HW(0xBE000024) = (s8)g_audio.flags ^ 4;
+    while ((HW(0xBE00000C) & 4) != 0)
+        ;
+    HW(0xBE00002C) = 4;
+    HW(0xBE000020) = 4;
+    pspSync();
+    ret = sceKernelDmaOpEnQueue(g_audio.dmaPtr[2]);
+    HW(0xBE000004) = (s8)g_audio.flags;
+    HW(0xBE000024) = (s8)g_audio.flags;
+    pspSync();
+    return ret;
+}
 #endif
 
+#if FW_VERSION < 201
+s32 audioInputDmaCb(s32 arg0, s32 arg1) {
+    s32 shift;
+
+    if (arg1 != 0) {
+        dmaUpdate(2);
+        return -1;
+    }
+    shift = (*(u32 *)(arg0 + 40) + 0x80000000 - (u32)&g_audio.dmaLink[9] < 32) ? 8 : 0;
+    *(s32 *)__builtin_allegrex_ins(0xA0000000, (u32)((u32 *)&g_audio.dmaLink[8].next + shift), 0, 29) = 0;
+    sceKernelSetEventFlag(g_audio.evFlagId[2], 1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/audio", audioInputDmaCb);
+#endif
