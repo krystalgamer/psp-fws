@@ -2341,7 +2341,65 @@ struct mbuf *sppp_dequeue(struct sppp *sp) {
     return m;
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_000253FC);
+s32 func_000253FC(struct ifnet *ifp, u32 cmd, void *data) {
+    struct ifreq_int *ifr = data;
+    struct sppp *sp = (struct sppp *)ifp;
+    s32 s, error = 0, going_up, going_down;
+
+    s = _sce_pspnet_spllock();
+    switch (cmd) {
+    case 0x8040691A:
+    case 0x8020690E:
+        break;
+
+    case 0x8020690C:
+        _sce_pspnet_if_up(ifp);
+        /* fall through... */
+
+    case 0x80206910:
+        going_up = (ifp->if_flags & (IFF_UP | 0x40)) == IFF_UP;
+        going_down = (ifp->if_flags & (IFF_UP | 0x40)) == 0x40;
+        if (going_up | going_down)
+            lcp.Close(sp);
+        if (going_up) {
+            ifp->if_flags |= 0x40;
+            lcp.Open(sp);
+        } else if (going_down) {
+            sppp_flush(sp);
+            ifp->if_flags &= ~0x40;
+        }
+        break;
+
+    case 0x8020697F:
+        if (ifr->ifr_int < 128 || ifr->ifr_int > sp->lcp_their_mru)
+            error = 0x16;
+        else
+            ifp->if_mtu = ifr->ifr_int;
+        break;
+
+    case 0xC020697E:
+        ifr->ifr_int = ifp->if_mtu;
+        break;
+
+    case 0x80206931:
+    case 0x80206932:
+        break;
+
+    case 0x8020697A:
+    case 0x8014697C:
+    case 0xC014697B:
+    case 0xC014697D:
+    case 0xC0246978:
+    case 0x81186979:
+        error = func_000273BC(sp, cmd, data);
+        break;
+
+    default:
+        error = 0x19;
+    }
+    _sce_pspnet_splunlock(s);
+    return error;
+}
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00025638);
 

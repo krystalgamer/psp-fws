@@ -2144,6 +2144,11 @@ struct inpcb *in_pcblookup_port(struct inpcbtable *table, struct in_addr laddr, 
 
 struct in_multi *func_00012108(struct in_addr *ap, struct ifnet *ifp);
 
+struct ifreq_int {
+    char ifr_name[16];
+    s32 ifr_int;
+};
+
 extern void (*const D_0002DFB4)(struct sppp *sp);
 
 struct ppp_header {
@@ -2467,6 +2472,7 @@ void _sce_pspnet_if_attach(struct ifnet *ifp);
 void _sce_pspnet_if_detach(struct ifnet *ifp);
 void _sce_pspnet_if_down(struct ifnet *ifp);
 s32 _sce_pspnet_if_nulloutput();
+void _sce_pspnet_if_up(struct ifnet *ifp);
 void _sce_pspnet_ifafree(struct ifaddr *ifa);
 s32 _sce_pspnet_ifioctl(struct socket *so, u32 cmd, void *data, s32 p);
 void _sce_pspnet_inet_sabort(struct socket *so);
@@ -2655,6 +2661,7 @@ void func_000244B0(void);
 void func_00025638(struct sppp *sp, u16 proto, u8 type, u8 ident, u16 len, void *data);
 void func_00026930(void);
 void func_00026FF4(const struct cp *cp, struct sppp *sp, u32 type, u32 id, ...);
+s32 func_000273BC(struct sppp *sp, u32 cmd, void *data);
 s32 func_0002766C(const u8 *s, s32 max);
 void func_000276A4(struct ifnet *ifp);
 void func_000277E0(struct sppp *sp);
