@@ -4304,9 +4304,33 @@ out:
 INCLUDE_ASM("nonmatchings/utility", func_00003794);
 
 INCLUDE_ASM("nonmatchings/utility", func_00003D1C);
+#endif
 
+#if FW_VERSION < 201
+s32 func_00003E14(s32 src, s32 dst)
+{
+    s32 ret = 0;
+    s32 i = 0;
+    char buf[0x80];
+
+    for (; i < 0x12; i++) {
+        ret = func_0000355C(src, i, 0x80, buf);
+        if (ret < 0)
+            goto out;
+        ret = func_000036CC(dst, i, buf);
+        if (ret < 0)
+            goto out;
+    }
+out:
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/utility", func_00003E14);
+#endif
 
+#if FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/utility", func_00003ED0);
 #endif
 
@@ -4325,7 +4349,32 @@ s32 func_00004034(s32 arg0, s32 arg1, s32 arg2)
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/utility", func_00004088);
+s32 func_00004088(void)
+{
+    s32 ret = 0;
+    s32 h;
+    struct {
+        u32 regtype;
+        char name[256];
+        u32 namelen;
+        u32 unk2;
+        u32 unk3;
+    } param;
+
+    memset(&param, 0, sizeof(param));
+    param.regtype = 1;
+    strncpy(param.name, "flash2/registry/system", 256);
+    param.namelen = 0x16;
+    param.unk2 = 1;
+    param.unk3 = 1;
+    ret = sceRegOpenRegistry(&param, 2, &h);
+    if (ret < 0)
+        goto out;
+    memcpy(&D_00005138, &h, 4);
+    D_00005134 = 1;
+out:
+    return ret;
+}
 
 s32 func_00004158(void) {
     if (D_00005134 > 0) {
