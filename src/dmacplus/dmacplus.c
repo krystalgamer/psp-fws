@@ -279,7 +279,29 @@ s32 sceDmacplusResume(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/dmacplus", func_000005D0);
+s32 func_000005D0(s32 ev) {
+    switch (ev) {
+    case 0x402:
+        return sceDmacplusQuerySuspend();
+    case 0x4004:
+        sceDmacplusLcdcSuspend();
+        sceDmacplusAvcSuspend();
+        sceDmacplusSc2MeSuspend();
+        sceDmacplusMe2ScSuspend();
+        sceDmacplusSc128Suspend();
+        sceSysregDmacplusBusClockDisable();
+        return 0;
+    case 0x10004:
+        sceSysregDmacplusBusClockEnable();
+        sceDmacplusLcdcResume();
+        sceDmacplusAvcResume();
+        sceDmacplusSc2MeResume();
+        sceDmacplusMe2ScResume();
+        sceDmacplusSc128Resume();
+        return 0;
+    }
+    return 0;
+}
 
 #if FW_VERSION < 260
 s32 func_00000694(s32 arg0, s32 arg1) {
