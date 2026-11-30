@@ -118,11 +118,7 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf10PhProgress11ChangeValueEffi)
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf10PhProgress18RequestChangeValueEffi);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pafmini_065F80", func_0007E18C);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 282
 s32 func_0007E18C(void *arg0, float fparg0) {
     s32 var_v0;
 
@@ -322,9 +318,7 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf8PhScroll8SetValueEf);
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_000679A4);
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067A64);
-#else
+#if FW_VERSION < 282
 s32 func_00067A64(void *arg0, float fparg0) {
     s32 var_v0;
 
@@ -335,6 +329,8 @@ s32 func_00067A64(void *arg0, float fparg0) {
     }
     return var_v0;
 }
+#else
+INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067A64);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282

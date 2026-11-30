@@ -2068,13 +2068,9 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A854);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A8AC);
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A954);
-#else
 float func_0008A954(void *arg0, void *arg1) {
     return (M2C_FIELD(arg0, float *, 0) * M2C_FIELD(arg1, float *, 0)) + (M2C_FIELD(arg0, float *, 4) * M2C_FIELD(arg1, float *, 4)) + (M2C_FIELD(arg0, float *, 8) * M2C_FIELD(arg1, float *, 8)) + (M2C_FIELD(arg0, float *, 0xC) * M2C_FIELD(arg1, float *, 0xC));
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A994);
 

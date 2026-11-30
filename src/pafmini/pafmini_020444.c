@@ -6,9 +6,6 @@ INCLUDE_ASM("nonmatchings/pafmini_020444", func_00020444);
 
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_0002053C);
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/pafmini_020444", func_000205F4);
-#else
 s32 func_000205F4(s32 arg0, void *arg1, float *arg2) {
     if (((arg0 != 0) & (arg1 != NULL)) && (M2C_FIELD(arg1, s32 *, 8) & 1) && (arg2 != NULL)) {
         *arg2 = M2C_FIELD(arg1, float *, 0x28);
@@ -16,7 +13,6 @@ s32 func_000205F4(s32 arg0, void *arg1, float *arg2) {
     }
     return 0;
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_00020634);
 

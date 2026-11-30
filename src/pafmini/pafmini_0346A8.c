@@ -4323,15 +4323,11 @@ void _ZN3paf8PhCamera16SetVirtualScreenEfff(void *arg0, float fparg0, float fpar
 }
 #endif
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00056D1C);
-#else
 void func_00056D1C(void *arg0, float *arg1, float *arg2, float *arg3) {
     *arg1 = M2C_FIELD(arg0, float *, 0x330);
     *arg2 = M2C_FIELD(arg0, float *, 0x334);
     *arg3 = M2C_FIELD(arg0, float *, 0x338);
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00056D38);
 
