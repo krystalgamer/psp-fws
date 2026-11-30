@@ -109,9 +109,7 @@ invalid:
 }
 #else
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlInit);
-#endif
 
-#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlJoin);
 #endif
 
@@ -130,7 +128,30 @@ static __inline__ __attribute__((always_inline)) int check_group_name(const stru
 }
 #endif
 
+#if FW_VERSION < 150
+int sceNetAdhocctlCreateEnterGameMode(const struct SceNetAdhocctlGroupName *group_name, int game_type, int num, const struct SceNetEtherAddr *macs, int timeout, int flags)
+{
+	int ret;
+
+	ret = ERR_NOT_INITIALIZED;
+	if (D_000062B0 != 0) {
+		if (group_name == NULL || game_type >= 2 || game_type < 1 || num < 2 || num > 16 || macs == NULL) {
+			ret = ERR_INVALID_ARG;
+			goto end;
+		}
+		if ((ret = check_group_name(group_name)) >= 0) {
+			if (D_00006144[game_type].max < num)
+				ret = ERR_INVALID_ARG;
+			else
+				ret = func_00002D28(group_name, num, macs, &D_00006144[game_type], timeout, flags);
+		}
+	}
+end:
+	return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlCreateEnterGameMode);
+#endif
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlJoinEnterGameMode);
