@@ -1,5 +1,5 @@
 /* compiler[151]: 1.6.1 */
-/* cflags[151]: -O2 */
+/* cflags[151]: -O2 -fno-merge-constants */
 /* SDK gmo_motion.o (cc1 1.6.1), after psp-compiler-ground decomp_src/umdt/graphics_model/gmo_motion.c */
 #include "common.h"
 
@@ -22,7 +22,35 @@ int func_00158C0C( SceGmoChunk *chunk, float frame, float *output );
 float func_00158F78( float f0, float f1, float f2, float f3, float f );
 quat *func_001591AC( quat *dst, const quat *src1, const quat *src2, float rate );
 
-INCLUDE_ASM("nonmatchings/paf_151_gmo_motion", func_00158404);
+SceGmoMotion *func_00158404( SceGmoChunk *chunk )
+{
+ SceGmoMotion *motion = (SceGmoMotion *)func_00151DB4( sizeof( SceGmoMotion ) ) ;
+ if ( motion == 0 ) {
+  ;
+  return 0 ;
+ }
+ func_0015A0E4( &( motion->m_base ) ) ;
+ motion->m_chunk = 0 ;
+ motion->m_reference = 1 ;
+ motion->m_flags = 0 ;
+
+ motion->m_anims = 0 ;
+ motion->m_fcurves = 0 ;
+ motion->m_n_anims = 0 ;
+ motion->m_n_fcurves = 0 ;
+
+ motion->m_frame_loop[ 0 ] = -1000000.0f ;
+ motion->m_frame_loop[ 1 ] = 1000000.0f ;
+ motion->m_frame_rate = 60.0f ;
+ motion->m_frame = 0.0f ;
+ motion->m_weight = 0.0f ;
+
+ if ( chunk != 0 && !func_0015862C( motion, chunk ) ) {
+  func_001584C8( motion ) ;
+  return 0 ;
+ }
+ return motion ;
+}
 
 void func_001584C8( SceGmoMotion *motion )
 {
@@ -248,9 +276,75 @@ SceGmoChunk *func_00158BDC( SceGmoMotion *motion, int index )
 
 INCLUDE_ASM("nonmatchings/paf_151_gmo_motion", func_00158C0C);
 
-INCLUDE_ASM("nonmatchings/paf_151_gmo_motion", func_00158F78);
+float func_00158F78( float f0, float f1, float f2, float f3, float f )
+{
+ float E = ( f3 - f0 ) * 0.01f ;
+ if ( E < 0.0001f ) E = 0.0001f ;
+ float t0 = 0.0f ;
+ float t3 = 1.0f ;
+ { int i ; for ( i = 0 ; i < 8 ; i ++ ) {
+  float d = f3 - f0 ;
+  if ( d > -E && d < E ) break ;
+  float r = ( f2 - f1 ) / d - ( 1.0f / 3.0f ) ;
+  if ( r > -0.01f && r < 0.01f ) break ;
+  float fc = ( f0 + f1 * 3.0f + f2 * 3.0f + f3 ) / 8.0f ;
+  if ( f < fc ) {
+   f3 = fc ;
+   f2 = ( f1 + f2 ) * 0.5f ;
+   f1 = ( f0 + f1 ) * 0.5f ;
+   f2 = ( f1 + f2 ) * 0.5f ;
+   t3 = ( t0 + t3 ) * 0.5f ;
+  } else {
+   f0 = fc ;
+   f1 = ( f1 + f2 ) * 0.5f ;
+   f2 = ( f2 + f3 ) * 0.5f ;
+   f1 = ( f1 + f2 ) * 0.5f ;
+   t0 = ( t0 + t3 ) * 0.5f ;
+  }
+ } }
+ float c = f0 - f ;
+ float b = 3.0f * ( f1 - f0 ) ;
+ float a = f3 - f0 - b ;
+ float x ;
+ if ( a == 0.0f ) {
+  x = ( b == 0.0f ) ? 0.5f : -c / b ;
+ } else {
+  float D2 = b * b - 4.0f * a * c ;
+  if ( D2 < 0.0f ) D2 = 0.0f ;
+  D2 = sqrtf( D2 ) ;
+  if ( a + b < 0.0f ) D2 = -D2 ;
+  x = ( -b + D2 ) / ( 2.0f * a ) ;
+ }
+ return ( t3 - t0 ) * x + t0 ;
+}
 
-INCLUDE_ASM("nonmatchings/paf_151_gmo_motion", func_001591AC);
+quat *func_001591AC( quat *dst, const quat *src1, const quat *src2, float rate )
+{
+ if ( rate >= 1.0f ) return (quat *)memcpy( dst, src2, sizeof( quat ) ) ;
+ if ( rate <= 0.0f ) return (quat *)memcpy( dst, src1, sizeof( quat ) ) ;
+ float c = src1->x * src2->x + src1->y * src2->y + src1->z * src2->z + src1->w * src2->w ;
+ int reverse = 0 ;
+ if ( c < 0.0f ) {
+  c = - c ;
+  reverse = 1 ;
+ }
+ if ( c < 1.0f ) {
+  float angle = acosf( c ) ;
+  float s = sinf( angle ) ;
+  if ( s != 0.0f ) {
+   float r1 = sinf( ( 1 - rate ) * angle ) / s ;
+   float r2 = sinf( rate * angle ) / s ;
+   if ( reverse ) r2 = - r2 ;
+   dst->x = src1->x * r1 + src2->x * r2 ;
+   dst->y = src1->y * r1 + src2->y * r2 ;
+   dst->z = src1->z * r1 + src2->z * r2 ;
+   dst->w = src1->w * r1 + src2->w * r2 ;
+   return dst ;
+  }
+ }
+ *dst = *src2 ;
+ return dst ;
+}
 
 INCLUDE_RODATA("nonmatchings/paf_151_gmo_motion", D_001221FC);
 
