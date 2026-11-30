@@ -94,6 +94,14 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV19Class_00055D18_v282 is data (vptr = label - 8 + 8) */
+class Class_00055D18_v282 : public Class_00055DE8_v282 {
+public:
+    virtual ~Class_00055D18_v282();
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_00056170 is data (vptr = label - 8 + 8) */
 class Class_00056170 {
 public:
@@ -103,7 +111,15 @@ public:
 
 #ifdef __cplusplus
 /* dtor still asm/m2c (not trivial) */
-class Class_00056230 {
+class Class_00056190 {
+public:
+    virtual ~Class_00056190();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00056230 is data (vptr = label - 8 + 8) */
+class Class_00056230 : public Class_00056190 {
 public:
     Class_00056230();
     virtual ~Class_00056230();
@@ -160,6 +176,14 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV14Class_000563B0 is data (vptr = label - 8 + 8) */
+class Class_000563B0 : public Class_00056480 {
+public:
+    virtual ~Class_000563B0();
+};
+#endif
+
+#ifdef __cplusplus
 /* dtor still asm/m2c (not trivial) */
 class Class_00056628 {
 public:
@@ -187,6 +211,14 @@ public:
     s32 unkB8;
     Class_00056460();
     virtual ~Class_00056460();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00056690 is data (vptr = label - 8 + 8) */
+class Class_00056690 {
+public:
+    virtual ~Class_00056690();
 };
 #endif
 
@@ -266,6 +298,14 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* dtor still asm/m2c (not trivial) */
+class Class_00056B30 {
+public:
+    virtual ~Class_00056B30();
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_00056B90 is data (vptr = label - 8 + 8) */
 class Class_00056B90 : public Class_00056AD0 {
 public:
@@ -320,6 +360,14 @@ class Class_00056BD8 : public Class_00056BF0 {
 public:
     Class_00056BD8(s32 arg1, s32 arg2, s32 arg3);
     virtual ~Class_00056BD8();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00056CE0 is data (vptr = label - 8 + 8) */
+class Class_00056CE0 : public Class_00056B30 {
+public:
+    virtual ~Class_00056CE0();
 };
 #endif
 
@@ -1333,17 +1381,21 @@ typedef struct Class_000556E8 Class_000556E8;
 typedef struct Class_00055728 Class_00055728;
 typedef struct Class_00055750 Class_00055750;
 typedef struct Class_00055780 Class_00055780;
+typedef struct Class_00055D18_v282 Class_00055D18_v282;
 typedef struct Class_00055DE8_v282 Class_00055DE8_v282;
 typedef struct Class_00056170 Class_00056170;
+typedef struct Class_00056190 Class_00056190;
 typedef struct Class_000561B8 Class_000561B8;
 typedef struct Class_000561E0 Class_000561E0;
 typedef struct Class_00056208 Class_00056208;
 typedef struct Class_00056230 Class_00056230;
 typedef struct Class_000562E0 Class_000562E0;
 typedef struct Class_00056340 Class_00056340;
+typedef struct Class_000563B0 Class_000563B0;
 typedef struct Class_00056460 Class_00056460;
 typedef struct Class_00056480 Class_00056480;
 typedef struct Class_00056628 Class_00056628;
+typedef struct Class_00056690 Class_00056690;
 typedef struct Class_00056890 Class_00056890;
 typedef struct Class_000568B0 Class_000568B0;
 typedef struct Class_000568F0 Class_000568F0;
@@ -1351,11 +1403,13 @@ typedef struct Class_00056AA0 Class_00056AA0;
 typedef struct Class_00056AD0 Class_00056AD0;
 typedef struct Class_00056AF0 Class_00056AF0;
 typedef struct Class_00056B10 Class_00056B10;
+typedef struct Class_00056B30 Class_00056B30;
 typedef struct Class_00056B90 Class_00056B90;
 typedef struct Class_00056BA8 Class_00056BA8;
 typedef struct Class_00056BC0 Class_00056BC0;
 typedef struct Class_00056BD8 Class_00056BD8;
 typedef struct Class_00056BF0 Class_00056BF0;
+typedef struct Class_00056CE0 Class_00056CE0;
 typedef struct Class_00056D48 Class_00056D48;
 typedef struct Class_00056DF0 Class_00056DF0;
 typedef struct Class_00056E00 Class_00056E00;
@@ -1405,10 +1459,16 @@ struct Class_00055750 {
 struct Class_00055780 {
     void *vptr;
 };
+struct Class_00055D18_v282 {
+    void *vptr;
+};
 struct Class_00055DE8_v282 {
     void *vptr;
 };
 struct Class_00056170 {
+    void *vptr;
+};
+struct Class_00056190 {
     void *vptr;
 };
 struct Class_000561B8 {
@@ -1437,6 +1497,9 @@ struct Class_000562E0 {
 struct Class_00056340 {
     void *vptr;
 };
+struct Class_000563B0 {
+    void *vptr;
+};
 struct Class_00056460 {
     void *vptr;
     u8 pad4[0xA8];
@@ -1449,6 +1512,9 @@ struct Class_00056480 {
     void *vptr;
 };
 struct Class_00056628 {
+    void *vptr;
+};
+struct Class_00056690 {
     void *vptr;
 };
 struct Class_00056890 {
@@ -1475,6 +1541,9 @@ struct Class_00056AF0 {
 struct Class_00056B10 {
     void *vptr;
 };
+struct Class_00056B30 {
+    void *vptr;
+};
 struct Class_00056B90 {
     void *vptr;
     s8 unk4;
@@ -1494,6 +1563,9 @@ struct Class_00056BD8 {
     void *vptr;
 };
 struct Class_00056BF0 {
+    void *vptr;
+};
+struct Class_00056CE0 {
     void *vptr;
 };
 struct Class_00056D48 {

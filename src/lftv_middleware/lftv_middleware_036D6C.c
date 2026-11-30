@@ -26,6 +26,10 @@ INCLUDE_ASM("nonmatchings/lftv_middleware_036D6C", func_00036F40);
 INCLUDE_RODATA("nonmatchings/lftv_middleware_036D6C", D_000563B0);
 #endif
 
+#if FW_VERSION >= 303 && FW_VERSION < 352
+__asm__(".globl _ZTV14Class_000563B0\n_ZTV14Class_000563B0 = D_000563B0 - 8\n");
+#endif
+
 #if FW_VERSION < 271 || FW_VERSION >= 303
 INCLUDE_RODATA("nonmatchings/lftv_middleware_036D6C", D_000563D0);
 #endif
