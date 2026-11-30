@@ -248,24 +248,24 @@ void func_00000A7C(u32 *src, u32 *dst, s32 n) {
         dst[i] = src[i];
 }
 
-void func_00000AAC(struct Unk_func_00000AAC_0 *arg0, struct Unk_func_00000AAC_1 *arg1) {
-    func_00005BF8(arg0->unk4, arg1->unk4);
+void func_00000AAC(SceResidentLibrary *a, SceResidentLibrary *b) {
+    func_00005BF8(a->libName, b->libName);
 }
 
-s32 func_00000ACC(struct Unk_func_00000ACC_0 *arg0, struct Unk_func_00000ACC_1 *arg1) {
-    return arg0->unk8 - arg1->unk8;
+s32 func_00000ACC(SceResidentLibrary *a, SceResidentLibrary *b) {
+    return a->version - b->version;
 }
 
-s32 func_00000ADC(struct Unk_func_00000ADC_0 *arg0, struct Unk_func_00000ADC_1 *arg1) {
-    return arg0->unk8 - arg1->unkC;
+s32 func_00000ADC(SceResidentLibrary *lib, SceStubLibrary *stub) {
+    return lib->version - stub->version;
 }
 
-void func_00000AEC(struct Unk_func_00000AEC_0 *arg0, struct Unk_func_00000AEC_1 *arg1) {
-    func_00005BF8(arg1->unk8, arg0->unk4);
+s32 func_00000AEC(SceResidentLibrary *lib, SceStubLibrary *stub) {
+    return func_00005BF8(stub->libName, lib->libName);
 }
 
-s32 func_00000B10(struct Unk_func_00000B10_0 *arg0, struct Unk_func_00000B10_1 *arg1) {
-    return ((u16) arg0->unk8 >> 8) - ((u16) arg1->unkC >> 8);
+s32 func_00000B10(SceResidentLibrary *lib, SceStubLibrary *stub) {
+    return (lib->version >> 8) - (stub->version >> 8);
 }
 
 s32 func_00000B28(SceStubLibrary *list, SceStubLibrary *stub) {
@@ -388,7 +388,36 @@ s32 func_0000132C(SceResidentLibrary *lib, SceStubLibrary *stub) {
     return 0x80020001;
 }
 
-INCLUDE_ASM("nonmatchings/loadcorei", func_000013AC);
+s32 func_000013AC(SceStubLibrary *stub) {
+    SceResidentLibrary *lib;
+
+    for (lib = g_loadCore.registeredLibs; lib != NULL; lib = lib->next) {
+        if (lib->attribute & 1)
+            continue;
+        if (func_00000AEC(lib, stub) != 0)
+            continue;
+        if (func_00000ADC(lib, stub) < 0)
+            continue;
+        if (lib->unk20 != 0) {
+            if (stub->unk28 == 0)
+                continue;
+        } else if (stub->unk28 != 0) {
+            if ((lib->attribute & 0x4000) == 0)
+                continue;
+        }
+        if (func_00000B28(lib->stubs, stub)) {
+            Kprintf("loadcore.c:%s:Warning: add libstub 0x%p twice\n", "aLinkLibEntries", stub);
+            return 0;
+        }
+        func_00001138(stub, lib);
+        stub->next = lib->stubs;
+        lib->stubs = stub;
+        sceKernelIcacheClearAll();
+        sceKernelDcacheWBinvAll();
+        return 0;
+    }
+    return 0x80020001;
+}
 
 s32 func_000014B0(SceResidentLibrary *a, SceResidentLibrary *b) {
     s32 ret;
@@ -499,8 +528,8 @@ s32 sceKernelUnLinkLibraryEntries(u32 arg0, u32 arg1) {
     return 0;
 }
 
-M2C_UNK *sceKernelQueryLoadCoreCB(void) {
-    return (M2C_UNK *)&g_loadCore;
+void *sceKernelQueryLoadCoreCB(void) {
+    return &g_loadCore;
 }
 
 s32 func_00001ECC(void) {
@@ -747,29 +776,26 @@ void func_000053F4(void) {
 
 INCLUDE_ASM("nonmatchings/loadcorei", func_00005478);
 
-void *sceKernelModuleFromUID(s32 arg0) {
-    void *sp0;
-    s32 temp_s3;
-    s32 temp_v0;
-    void *temp_v0_2;
-    void *var_s1;
+SceModule *sceKernelModuleFromUID(SceUID uid) {
+    SceSysmemUidCB *cb;
+    SceModule *mod;
+    s32 intr;
+    s32 ret;
 
-    temp_s3 = func_000061CC();
-    temp_v0 = sceKernelGetUIDcontrolBlockWithType(arg0, g_ModuleType, &sp0);
-    if (temp_v0 >= 0) {
-        var_s1 = sp0 + (M2C_FIELD(g_ModuleType, u8 *, 0x15) * 4);
+    intr = func_000061CC();
+    ret = sceKernelGetUIDcontrolBlockWithType(uid, g_ModuleType, &cb);
+    if (ret < 0) {
+        mod = sceKernelFindModuleByUID(uid);
+        if (mod == NULL)
+            Kprintf("module.c:%s:failed: uid[0x%08x] ret=0x%08x\n", "sceKernelModuleFromUID", uid, ret);
     } else {
-        temp_v0_2 = sceKernelFindModuleByUID(arg0);
-        var_s1 = temp_v0_2;
-        if (temp_v0_2 == NULL) {
-            Kprintf("module.c:%s:failed: uid[0x%08x] ret=0x%08x\n", "sceKernelModuleFromUID", arg0, temp_v0);
-        }
+        mod = (SceModule *)((u8 *)cb + g_ModuleType->size * 4);
     }
-    func_000061F8(temp_s3);
-    return var_s1;
+    func_000061F8(intr);
+    return mod;
 }
 
-void * sceKernelCreateModule(void) {
+SceModule *sceKernelCreateModule(void) {
     SceSysmemUidCB *cb;
     SceModule *mod;
 
@@ -790,8 +816,8 @@ void * sceKernelCreateModule(void) {
     return mod;
 }
 
-void sceKernelDeleteModule(struct Unk_LoadCoreForKernel_6B2371C2_0 *arg0) {
-    sceKernelDeleteUID(arg0->unk2C);
+void sceKernelDeleteModule(SceModule *mod) {
+    sceKernelDeleteUID(mod->modId);
 }
 
 void func_00005660(SceModule *mod) {
@@ -803,21 +829,18 @@ void func_00005660(SceModule *mod) {
 
 INCLUDE_ASM("nonmatchings/loadcorei", sceKernelModuleAssign);
 
-void *sceKernelAllocModule(s32 arg0) {
-    void *temp_v0;
-    void *var_v0;
+SceModule *sceKernelAllocModule(SceLoadCoreExecFileInfo *execInfo) {
+    SceModule *mod;
 
-    temp_v0 = sceKernelCreateModule();
-    var_v0 = NULL;
-    if (temp_v0 != NULL) {
-        sceKernelModuleAssign((s32) temp_v0, arg0);
-        var_v0 = temp_v0;
-    }
-    return var_v0;
+    mod = sceKernelCreateModule();
+    if (mod == NULL)
+        return NULL;
+    sceKernelModuleAssign(mod, execInfo);
+    return mod;
 }
 
-void sceKernelFreeModule(struct Unk_LoadCoreForKernel_6B2371C2_0 *arg0) {
-    sceKernelDeleteModule(arg0);
+void sceKernelFreeModule(SceModule *mod) {
+    sceKernelDeleteModule(mod);
 }
 
 s32 sceKernelRegisterModule(SceModule *mod) {
@@ -850,14 +873,14 @@ s32 sceKernelReleaseModule(SceModule *mod) {
     return 0x80020001;
 }
 
-s32 sceKernelFindModuleByName(s32 arg0) {
-    s32 temp_s0;
-    s32 temp_s1;
+SceModule *sceKernelFindModuleByName(const char *name) {
+    s32 intr;
+    SceModule *mod;
 
-    temp_s1 = func_000061CC();
-    temp_s0 = func_00005478(arg0);
-    func_000061F8(temp_s1);
-    return temp_s0;
+    intr = func_000061CC();
+    mod = func_00005478(name);
+    func_000061F8(intr);
+    return mod;
 }
 
 SceModule *sceKernelFindModuleByAddress(u32 addr) {
