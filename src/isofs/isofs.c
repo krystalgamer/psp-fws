@@ -1717,7 +1717,31 @@ s32 func_00004D70(void) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/isofs", func_00004E3C);
+s32 func_00004E3C(void) {
+    static const char s[] = "USER_L1.IMG;1";
+    char name[0x20];
+    u8 *rec;
+    u32 off = 0;
+    u32 len;
+    s32 ret;
+
+    for (;;) {
+        rec = (u8 *)D_00009B40 + off;
+        ret = 0x80010002;
+        if (rec[0] == 0)
+            break;
+        memcpy(name, rec + 0x21, rec[0x20]);
+        len = rec[0x20];
+        name[len] = '\0';
+        if (strncmp(name, s, len) == 0) {
+            D_00009BC0 = rec[2] | (rec[3] << 8) | (rec[4] << 16) | (rec[5] << 24);
+            ret = 0;
+            break;
+        }
+        off += rec[0];
+    }
+    return ret;
+}
 
 s32 func_00004F08(void) {
     s32 ret;
