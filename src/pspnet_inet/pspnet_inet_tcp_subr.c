@@ -3174,7 +3174,17 @@ void func_0002884C(void) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", sppp_pap_TO);
+void sppp_pap_TO(void *arg) {
+    struct sppp *sp = arg;
+
+    if (--sp->rst_counter[IDX_PAP] < 0) {
+        pap.tld(sp);
+        sppp_cp_change_state(&pap, sp, STATE_CLOSED);
+    } else {
+        _sce_pspnet_callout_reset((u8 *)sp + 0x1FC, sp->unk394, sppp_pap_TO, sp);
+        pap.scr(sp);
+    }
+}
 
 #if FW_VERSION < 282
 void func_000288E4(void) {
@@ -3259,7 +3269,6 @@ void func_00028A18(void) {
 }
 #endif
 
-#if FW_VERSION < 103
 void func_00028A20(void *cookie) {
     struct sppp *sp = cookie;
     u8 ctx[0x60];
@@ -3267,24 +3276,25 @@ void func_00028A20(void *cookie) {
     u8 dsize;
 
     if (--sp->rst_counter[IDX_CHAP] < 0) {
-        D_0002DFB4(sp);
+        chap.tld(sp);
+#if FW_VERSION < 103
         sppp_cp_change_state(&pap, sp, STATE_CLOSED);
+#else
+        sppp_cp_change_state(&chap, sp, STATE_CLOSED);
+#endif
         return;
     }
     sceKernelUtilsMd5BlockInit(ctx);
-    sceKernelUtilsMd5BlockUpdate(ctx, (u8 *)sp + 0x39C, 1);
+    sceKernelUtilsMd5BlockUpdate(ctx, &sp->chap_ident, 1);
     sceKernelUtilsMd5BlockUpdate(ctx, sp->myauth_secret, sp->myauth_secret_len);
-    sceKernelUtilsMd5BlockUpdate(ctx, (u8 *)sp + 0x39D, *(s32 *)((u8 *)sp + 0x49C));
+    sceKernelUtilsMd5BlockUpdate(ctx, sp->chap_value, sp->chap_value_len);
     sceKernelUtilsMd5BlockResult(ctx, digest);
     dsize = sizeof digest;
-    func_00026FF4(&chap, sp, 2, *((u8 *)sp + 0x39C),
+    func_00026FF4(&chap, sp, 2, sp->chap_ident,
                   sizeof dsize, &dsize, sizeof digest, digest,
                   (u32)sp->myauth_name_len, sp->myauth_name, 0);
     _sce_pspnet_callout_reset(sp->ch[IDX_CHAP], sp->unk394, func_00028A20, sp);
 }
-#else
-INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00028A20);
-#endif
 
 #if FW_VERSION < 282
 void func_0002A62C(void) {
