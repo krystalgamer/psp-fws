@@ -116,14 +116,30 @@ void paf::PhLabelText::ReleaseSurface() {
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000DE0F8);
 #endif
 
-#if FW_VERSION < 280
+#if FW_VERSION >= 150 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008A8E8);
+#endif
 
+#if FW_VERSION == 100
+float func_0008A8E8(void *arg0) {
+    return M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1E8), void **, 0x1C), float *, 0x154);
+}
+#endif
+
+#if FW_VERSION < 280
 void _ZN3paf11PhLabelText15SetColumnOffsetEf(struct Unk_scePaf_BFFAEE83_0 *arg0) {
     _ZN3paf7PhSText15SetColumnOffsetEf(M2C_FIELD(arg0->unk1E8, s32 *, (0x1C + LAYOUT_280_P4)));
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/paf_0E4304", _ZNK3paf11PhLabelText12GetTextWidthEv);
+#endif
+
+#if FW_VERSION == 100
+float _ZNK3paf11PhLabelText12GetTextWidthEv(void *arg0) {
+    return M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1E8), void **, 0x1C), float *, 0x130);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 280
@@ -456,8 +472,22 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008BABC);
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E5558);
 #endif
 
-#if FW_VERSION < 250 || FW_VERSION == 282
+#if (FW_VERSION >= 150 && FW_VERSION < 250) || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E55A4);
+#endif
+
+#if FW_VERSION == 100
+s32 func_000E55A4(void *arg0, s32 arg1, float *arg2) {
+    s32 var_a5;
+
+    var_a5 = 0;
+    if (arg1 != 0x30) {
+        var_a5 = _ZN3paf8PhWidget8GetStyleEiRf(arg0, arg1, arg2);
+    } else {
+        *arg2 = M2C_FIELD(arg0, float *, 0x334);
+    }
+    return var_a5;
+}
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282

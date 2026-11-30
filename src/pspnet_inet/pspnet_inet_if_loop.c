@@ -107,7 +107,109 @@ void func_0000FA70(struct ifnet *ifp, struct in_addr *sip, struct in_addr *tip, 
 INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_0000FA70);
 #endif
 
+#if FW_VERSION < 151
+s32 func_0000FBD0(struct ifnet *ifp, struct rtentry *rt, struct mbuf *m, struct sockaddr *dst, u8 *desten) {
+    struct llinfo_arp *la;
+    struct sockaddr_dl *sdl;
+    struct mbuf *mold;
+    s32 s;
+
+    if (rt)
+        la = (struct llinfo_arp *)rt->rt_llinfo;
+    else {
+        if ((la = func_0001044C(&((struct sockaddr_in *)dst)->sin_addr, 1, 0)) != NULL)
+            rt = la->la_rt;
+    }
+    if ((la == 0) | (rt == 0)) {
+        sceNetMFreem(m);
+        return 0;
+    }
+    sdl = (struct sockaddr_dl *)rt->rt_gateway;
+    if ((rt->rt_rmx.rmx_expire == 0 || rt->rt_rmx.rmx_expire > sceNetGetSystemClockSec()) &&
+        sdl->sdl_family == 0x12 && sdl->sdl_alen != 0) {
+        func_0002C9B8(LLADDR(sdl), desten, min(sdl->sdl_alen, ifp->if_data.ifi_addrlen));
+        return 1;
+    }
+
+    s = _sce_pspnet_spllock();
+    mold = la->la_hold;
+    la->la_hold = m;
+    _sce_pspnet_splunlock(s);
+
+    if (mold)
+        sceNetMFreem(mold);
+
+    if (rt->rt_rmx.rmx_expire) {
+        rt->rt_flags &= ~0x8;
+        if (la->la_asked == 0 || rt->rt_rmx.rmx_expire != sceNetGetSystemClockSec()) {
+            rt->rt_rmx.rmx_expire = sceNetGetSystemClockSec();
+            if (la->la_asked++ < D_0002E560)
+                func_0000FA70(ifp, &((struct sockaddr_in *)rt->rt_ifa->ifa_addr)->sin_addr,
+                              &((struct sockaddr_in *)dst)->sin_addr, LLADDR(ifp->if_sadl));
+            else {
+                rt->rt_flags |= 0x8;
+                rt->rt_rmx.rmx_expire += D_0002E548;
+                la->la_asked = 0;
+            }
+        }
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 201
+s32 func_0000FBD0(struct ifnet *ifp, struct rtentry *rt, struct mbuf *m, struct sockaddr *dst, u8 *desten) {
+    struct llinfo_arp *la;
+    struct sockaddr_dl *sdl;
+    struct mbuf *mold;
+    s32 s;
+
+    if (rt)
+        la = (struct llinfo_arp *)rt->rt_llinfo;
+    else {
+        if ((la = func_0001044C(&((struct sockaddr_in *)dst)->sin_addr, 1, 0)) != NULL)
+            rt = la->la_rt;
+    }
+    if ((la == 0) | (rt == 0)) {
+        sceNetMFreem(m);
+        return 0;
+    }
+    sdl = (struct sockaddr_dl *)rt->rt_gateway;
+    if ((rt->rt_rmx.rmx_expire == 0 || rt->rt_rmx.rmx_expire > sceNetGetSystemClockSec()) &&
+        sdl->sdl_family == 0x12 && sdl->sdl_alen != 0) {
+        func_0002C9B8(LLADDR(sdl), desten, min(sdl->sdl_alen, ifp->if_data.ifi_addrlen));
+        return 1;
+    }
+
+    s = _sce_pspnet_spllock();
+    mold = la->la_hold;
+    la->la_hold = m;
+    _sce_pspnet_splunlock(s);
+
+    if (mold)
+        sceNetMFreem(mold);
+
+    if (rt->rt_rmx.rmx_expire) {
+        rt->rt_flags &= ~0x8;
+        if (la->la_asked == 0 || rt->rt_rmx.rmx_expire != sceNetGetSystemClockSec()) {
+            rt->rt_rmx.rmx_expire = sceNetGetSystemClockSec();
+            if (la->la_asked++ < D_0002C760)
+                func_0000FA70(ifp, &((struct sockaddr_in *)rt->rt_ifa->ifa_addr)->sin_addr,
+                              &((struct sockaddr_in *)dst)->sin_addr, LLADDR(ifp->if_sadl));
+            else {
+                rt->rt_flags |= 0x8;
+                rt->rt_rmx.rmx_expire += D_0002C748;
+                la->la_asked = 0;
+            }
+        }
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_0000FBD0);
+#endif
 
 #if FW_VERSION < 250
 void func_0000FDC0(void) {
@@ -204,7 +306,53 @@ void *func_0001044C(struct in_addr *addr, s32 create, s32 proxy) {
 INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_0001044C);
 #endif
 
+#if FW_VERSION < 201
+void func_00010528(struct mbuf *m) {
+    struct arphdr *ar;
+
+    ar = mtod(m, struct arphdr *);
+    switch (ntohs(ar->ar_op)) {
+    case 1:
+    case 2:
+        func_0000FED8(m);
+        return;
+    case 4:
+        break;
+    case 3:
+    default:
+        goto out;
+    }
+    /* inlined in_revarpinput(m) */
+    {
+        struct arphdr *ah = mtod(m, struct arphdr *);
+        struct ifnet *ifp;
+        u8 *tha;
+
+        if (!D_0002EB90)
+            goto iout;
+        ifp = m->m_pkthdr.rcvif;
+        if (ifp != (struct ifnet *)D_0002EB94)
+            goto iout;
+        if (D_0002EB8C)
+            goto wake;
+        tha = (u8 *)(ah + 1) + ah->ar_hln + ah->ar_pln;
+        if (func_0002C978(tha, LLADDR(ifp->if_sadl), ifp->if_sadl->sdl_alen))
+            goto iout;
+        func_0002C9B8((u8 *)(ah + 1) + ah->ar_hln, D_0002EBAC, sizeof(struct in_addr));
+        func_0002C9B8((u8 *)(ah + 1) + 2 * ah->ar_hln + ah->ar_pln, D_0002EBA8, sizeof(struct in_addr));
+        D_0002EB8C = 1;
+    wake:
+        _sce_pspnet_wakeup(D_0002EBA8);
+    iout:
+        sceNetMFreem(m);
+        return;
+    }
+out:
+    sceNetMFreem(m);
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_00010528);
+#endif
 
 void arp_drain(void) {
     struct llinfo_arp *la, *nla;
@@ -290,7 +438,30 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_000107F8);
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_00010930);
 
+#if FW_VERSION < 271
+void func_00010A28(void *arg) {
+    s32 s;
+    struct llinfo_arp *la, *nla;
+
+    s = _sce_pspnet_spllock();
+    if (arp_lock_try() == 0) {
+        _sce_pspnet_splunlock(s);
+        return;
+    }
+    _sce_pspnet_callout_reset(D_0002F514, D_0002E540 * 100, func_00010A28, NULL);
+    for (la = llinfo_arp_head.lh_first; la != 0; la = nla) {
+        struct rtentry *rt = la->la_rt;
+
+        nla = la->la_list.le_next;
+        if (rt->rt_rmx.rmx_expire && rt->rt_rmx.rmx_expire <= sceNetGetSystemClockSec())
+            arptfree(la);
+    }
+    arp_unlock();
+    _sce_pspnet_splunlock(s);
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_00010A28);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_00010CCC);

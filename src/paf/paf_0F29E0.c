@@ -360,9 +360,63 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F5FF4);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F6050);
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F60AC);
+#else
+void *func_000F60AC(void *arg0, void *arg1) {
+    void *temp_a1;
+    void *temp_v0;
 
+    temp_v0 = M2C_FIELD(arg1, void **, 0x1E8);
+    if (temp_v0 == NULL) {
+        M2C_FIELD(arg0, s32 *, 0) = 0;
+        goto block_8;
+    }
+    temp_a1 = M2C_FIELD(temp_v0, void **, 0x280);
+    if (temp_a1 == NULL) {
+        M2C_FIELD(arg0, s32 *, 0) = 0;
+block_8:
+        M2C_FIELD(arg0, s32 *, 4) = 0;
+        M2C_FIELD(arg0, s32 *, 8) = 0;
+        M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    } else {
+        M2C_FIELD(arg0, s32 *, 0) = (s32) M2C_FIELD(temp_a1, s32 *, 0x20);
+        M2C_FIELD(arg0, s32 *, 4) = (s32) M2C_FIELD(temp_a1, s32 *, 0x24);
+        M2C_FIELD(arg0, s32 *, 8) = (s32) M2C_FIELD(temp_a1, s32 *, 0x28);
+        M2C_FIELD(arg0, s32 *, 0xC) = (s32) M2C_FIELD(temp_a1, s32 *, 0x2C);
+    }
+    return arg0;
+}
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F60FC);
+#else
+void *func_000F60FC(void *arg0, void *arg1) {
+    void *temp_a1;
+    void *temp_v0;
+
+    temp_v0 = M2C_FIELD(arg1, void **, 0x1E8);
+    if (temp_v0 == NULL) {
+        M2C_FIELD(arg0, s32 *, 0) = 0;
+        goto block_8;
+    }
+    temp_a1 = M2C_FIELD(temp_v0, void **, 0x284);
+    if (temp_a1 == NULL) {
+        M2C_FIELD(arg0, s32 *, 0) = 0;
+block_8:
+        M2C_FIELD(arg0, s32 *, 4) = 0;
+        M2C_FIELD(arg0, s32 *, 8) = 0;
+        M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    } else {
+        M2C_FIELD(arg0, s32 *, 0) = (s32) M2C_FIELD(temp_a1, s32 *, 0x20);
+        M2C_FIELD(arg0, s32 *, 4) = (s32) M2C_FIELD(temp_a1, s32 *, 0x24);
+        M2C_FIELD(arg0, s32 *, 8) = (s32) M2C_FIELD(temp_a1, s32 *, 0x28);
+        M2C_FIELD(arg0, s32 *, 0xC) = (s32) M2C_FIELD(temp_a1, s32 *, 0x2C);
+    }
+    return arg0;
+}
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 s32 func_0009CD24(void *arg0, s32 arg1) {

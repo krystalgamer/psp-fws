@@ -515,7 +515,29 @@ void func_0010FA74(struct Unk_func_0010FA74_0 *arg0, struct Unk_func_0010FA74_1 
     arg0->unk14FC = (s32) arg1->unkC;
 }
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0010FA98);
+#else
+void func_0010FA98(void *arg0, s32 arg1) {
+    s32 var_a0;
+
+    switch (arg1) {                                 /* irregular */
+    case 4:
+        var_a0 = M2C_FIELD(arg0, s32 *, 0x280);
+block_7:
+        if (var_a0 != 0) {
+            _ZN3paf7PhSText15SetColumnOffsetEf(var_a0);
+        }
+        break;
+    case 6:
+        var_a0 = M2C_FIELD(arg0, s32 *, 0x288);
+        goto block_7;
+    case 5:
+        var_a0 = M2C_FIELD(arg0, s32 *, 0x284);
+        goto block_7;
+    }
+}
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_000B5D0C);
@@ -696,8 +718,47 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_00113DE4);
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0010C720);
 #endif
 
-#if FW_VERSION < 200
+#if FW_VERSION >= 150 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_000B6220);
+#endif
+
+#if FW_VERSION == 100
+s32 func_000B6220(void *arg0, s32 arg1, void *arg2) {
+    s32 var_v0;
+
+    switch (arg1) {                                 /* irregular */
+    case 0x46:
+        M2C_FIELD(arg0, s32 *, 0xB60) = (s32) M2C_FIELD(arg2, s32 *, 0);
+        M2C_FIELD(arg0, s32 *, 0xB64) = (s32) M2C_FIELD(arg2, s32 *, 4);
+        M2C_FIELD(arg0, s32 *, 0xB68) = (s32) M2C_FIELD(arg2, s32 *, 8);
+        M2C_FIELD(arg0, s32 *, 0xB6C) = (s32) M2C_FIELD(arg2, s32 *, 0xC);
+block_8:
+        var_v0 = 0;
+        break;
+    default:
+        var_v0 = M2C_FIELD(M2C_FIELD(arg0, void **, 0), s32 (**)(), 0x18)();
+        break;
+    case 0x48:
+        M2C_FIELD(arg0, s32 *, 0xB80) = (s32) M2C_FIELD(arg2, s32 *, 0);
+        M2C_FIELD(arg0, s32 *, 0xB84) = (s32) M2C_FIELD(arg2, s32 *, 4);
+        M2C_FIELD(arg0, s32 *, 0xB88) = (s32) M2C_FIELD(arg2, s32 *, 8);
+        M2C_FIELD(arg0, s32 *, 0xB8C) = (s32) M2C_FIELD(arg2, s32 *, 0xC);
+        goto block_8;
+    case 0x49:
+        M2C_FIELD(arg0, s32 *, 0xBA0) = (s32) M2C_FIELD(arg2, s32 *, 0);
+        M2C_FIELD(arg0, s32 *, 0xBA4) = (s32) M2C_FIELD(arg2, s32 *, 4);
+        M2C_FIELD(arg0, s32 *, 0xBA8) = (s32) M2C_FIELD(arg2, s32 *, 8);
+        M2C_FIELD(arg0, s32 *, 0xBAC) = (s32) M2C_FIELD(arg2, s32 *, 0xC);
+        goto block_8;
+    case 0x47:
+        M2C_FIELD(arg0, s32 *, 0xB70) = (s32) M2C_FIELD(arg2, s32 *, 0);
+        M2C_FIELD(arg0, s32 *, 0xB74) = (s32) M2C_FIELD(arg2, s32 *, 4);
+        M2C_FIELD(arg0, s32 *, 0xB78) = (s32) M2C_FIELD(arg2, s32 *, 8);
+        M2C_FIELD(arg0, s32 *, 0xB7C) = (s32) M2C_FIELD(arg2, s32 *, 0xC);
+        goto block_8;
+    }
+    return var_v0;
+}
 #endif
 
 #if FW_VERSION == 282
