@@ -904,7 +904,32 @@ INCLUDE_ASM("nonmatchings/mediaman", sceUmdActivate);
 INCLUDE_ASM("nonmatchings/mediaman", sceUmdDeactivate);
 #endif
 
-#if FW_VERSION < 150 || FW_VERSION >= 282
+#if FW_VERSION < 150
+s32 sceUmdWaitDriveStatWithTimer(s32 stat, u32 timeout) {
+    u32 oldK1;
+    s32 evf;
+    s32 ret;
+    u32 bits;
+    u32 t;
+
+    oldK1 = shiftK1Noreorder();
+    evf = sceUmdGetUserEventFlagId();
+    if ((stat & 0x3B) == 0) {
+        setK1(oldK1);
+        return 0x80010016;
+    }
+    t = timeout;
+    if (timeout == 0)
+        ret = sceKernelWaitEventFlag(evf, stat, 1, &bits, NULL);
+    else
+        ret = sceKernelWaitEventFlag(evf, stat, 1, &bits, &t);
+    sceKernelClearEventFlag(evf, ~stat);
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/mediaman", sceUmdWaitDriveStatWithTimer);
 #endif
 
@@ -912,7 +937,32 @@ INCLUDE_ASM("nonmatchings/mediaman", sceUmdWaitDriveStatWithTimer);
 INCLUDE_ASM("nonmatchings/mediaman", func_00002014);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION >= 282
+#if FW_VERSION == 100
+s32 sceUmdWaitDriveStatCB(s32 stat, u32 timeout) {
+    u32 oldK1;
+    s32 evf;
+    s32 ret;
+    u32 bits;
+    u32 t;
+
+    oldK1 = shiftK1Noreorder();
+    evf = sceUmdGetUserEventFlagId();
+    if ((stat & 0x3B) == 0) {
+        setK1(oldK1);
+        return 0x80010016;
+    }
+    t = timeout;
+    if (timeout == 0)
+        ret = sceKernelWaitEventFlag(evf, stat, 1, &bits, NULL);
+    else
+        ret = sceKernelWaitEventFlag(evf, stat, 1, &bits, &t);
+    sceKernelClearEventFlag(evf, ~stat);
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/mediaman", sceUmdWaitDriveStatCB);
 #endif
 
