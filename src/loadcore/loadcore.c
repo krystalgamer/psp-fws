@@ -411,7 +411,18 @@ INCLUDE_ASM("nonmatchings/loadcore", func_000008D0);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/loadcore", func_00000A3C);
+s32 func_00000A3C(void) {
+    u32 f;
+    s32 ret;
+
+    ret = 0;
+    if (g_loadCore.unk24 != NULL) {
+        f = ((u32 *)g_loadCore.unk24)[2];
+        if (f != 0)
+            ret = ((s32 (*)(void))f)();
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
