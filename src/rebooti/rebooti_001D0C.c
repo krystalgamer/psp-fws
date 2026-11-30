@@ -87,7 +87,18 @@ s32 memcmp(const void *a, const void *b, s32 n) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/rebooti_001D0C", func_00001F84);
+s32 func_00001F84(const char *a, const char *b) {
+    if (a == NULL || b == NULL) {
+        if (a == b)
+            return 0;
+        return (a == NULL) ? -1 : 1;
+    }
+    while (*a == *b++) {
+        if (*a++ == 0)
+            return 0;
+    }
+    return *a - *(b - 1);
+}
 
 INCLUDE_ASM("nonmatchings/rebooti_001D0C", func_00002004);
 
@@ -117,11 +128,51 @@ char *strchr(const char *s, s32 c) {
     return NULL;
 }
 
-INCLUDE_ASM("nonmatchings/rebooti_001D0C", func_00002144);
+s32 func_00002144(const char *s1, const char *s2, s32 n) {
+    if (s1 == NULL || s2 == NULL) {
+        if (s1 == s2)
+            return 0;
+        return (s1 == NULL) ? -1 : 1;
+    }
+    n--;
+    while (n >= 0 && *s1 == *s2++) {
+        if (*s1++ == 0)
+            return 0;
+        n--;
+    }
+    return (n < 0) ? 0 : *s1 - *(s2 - 1);
+}
 
-INCLUDE_ASM("nonmatchings/rebooti_001D0C", func_000021DC);
+char *func_000021DC(char *dst, const char *src, s32 n) {
+    char *d = dst;
+    s32 i;
 
-INCLUDE_ASM("nonmatchings/rebooti_001D0C", func_00002258);
+    if (dst == NULL || src == NULL)
+        return NULL;
+    for (i = 0; i < n; i++) {
+        if ((*d++ = *src++) == '\0') {
+            for (i++; i < n; i++)
+                *d++ = '\0';
+            return dst;
+        }
+    }
+    return dst;
+}
+
+char *func_00002258(const char *s, char c) {
+    const char *p = s;
+
+    if (s == NULL)
+        return NULL;
+    while (*p++ != '\0')
+        ;
+    p--;
+    do {
+        if (*p == c)
+            return (char *)p;
+    } while (s < p--);
+    return NULL;
+}
 
 INCLUDE_ASM("nonmatchings/rebooti_001D0C", prnt);
 
@@ -380,7 +431,23 @@ INCLUDE_RODATA("nonmatchings/rebooti_001D0C", D_00013548);
 
 INCLUDE_ASM("nonmatchings/rebooti_001D0C", func_000051D4);
 
-INCLUDE_ASM("nonmatchings/rebooti_001D0C", func_0000546C);
+void func_0000546C(u32 *src, u32 *dst, u32 size) {
+    u32 *end;
+    u32 *p;
+
+    if (dst == src)
+        return;
+    if (dst < src) {
+        end = src + (size >> 2);
+        while (src < end)
+            *dst++ = *src++;
+    } else {
+        p = src + (size >> 2);
+        dst += size >> 2;
+        while (src < p)
+            *--dst = *--p;
+    }
+}
 
 void func_000054EC(u32 *p, s32 n) {
     while (n > 0) {
