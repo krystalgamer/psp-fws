@@ -427,7 +427,7 @@ s32 sceUtility_private_17CB4D96(void) {
 }
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION == 102 || FW_VERSION == 150
 s32 sceUtility_private_17CB4D96(void) {
     s32 sp0;
 
@@ -449,7 +449,7 @@ s32 sceUtility_private_EE7AC503(void) {
 }
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION == 102 || FW_VERSION == 150
 s32 sceUtility_private_EE7AC503(void) {
     s32 sp0;
 
@@ -471,7 +471,7 @@ s32 sceUtility_private_EE7AC503(void) {
 }
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION == 102 || FW_VERSION == 150
 s32 sceUtility_private_5FF96ED3(void) {
     s32 sp0;
 
@@ -502,7 +502,7 @@ s32 sceUtility_private_9C9DD5BC(void) {
 }
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION == 102 || FW_VERSION == 150
 s32 sceUtility_private_9C9DD5BC(void) {
     s32 sp0;
 
@@ -524,7 +524,7 @@ s32 sceUtility_private_4405BA38(void) {
 }
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION == 102 || FW_VERSION == 150
 s32 sceUtility_private_4405BA38(void) {
     s32 sp0;
 
@@ -546,32 +546,12 @@ s32 sceUtility_private_1DFA62EF(void) {
 }
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION == 102 || FW_VERSION == 150
 s32 sceUtility_private_1DFA62EF(void) {
     s32 sp0;
 
     sp0 = func_000011D4();
     sceKernelSetEventFlag(D_00005138_v150, 0x20U);
-    func_00001200(sp0);
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 150
-s32 sceUtility_private_17CB4D96(void) {
-    s32 sp0;
-
-    sp0 = func_000011D4();
-    sceKernelWaitEventFlag(D_00005138_v150, 1U, 0x20, NULL, NULL);
-    func_00001200(sp0);
-    return 0;
-}
-
-s32 sceUtility_private_EE7AC503(void) {
-    s32 sp0;
-
-    sp0 = func_000011D4();
-    sceKernelSetEventFlag(D_00005138_v150, 2U);
     func_00001200(sp0);
     return 0;
 }
@@ -586,20 +566,7 @@ s32 sceUtility_private_5FF96ED3(void) {
     func_00001200(sp0);
     return 0;
 }
-#endif
 
-#if FW_VERSION == 150
-s32 sceUtility_private_5FF96ED3(void) {
-    s32 sp0;
-
-    sp0 = func_000011D4();
-    sceKernelWaitEventFlag(D_00005138_v150, 4U, 0x20, NULL, NULL);
-    func_00001200(sp0);
-    return 0;
-}
-#endif
-
-#if FW_VERSION >= 152 && FW_VERSION < 250
 s32 sceUtility_private_9C9DD5BC(void) {
     s32 sp0;
 
@@ -608,20 +575,7 @@ s32 sceUtility_private_9C9DD5BC(void) {
     func_00001200(sp0);
     return 0;
 }
-#endif
 
-#if FW_VERSION == 150
-s32 sceUtility_private_9C9DD5BC(void) {
-    s32 sp0;
-
-    sp0 = func_000011D4();
-    sceKernelSetEventFlag(D_00005138_v150, 8U);
-    func_00001200(sp0);
-    return 0;
-}
-#endif
-
-#if FW_VERSION >= 152 && FW_VERSION < 250
 s32 sceUtility_private_4405BA38(void) {
     s32 sp0;
 
@@ -630,36 +584,12 @@ s32 sceUtility_private_4405BA38(void) {
     func_00001200(sp0);
     return 0;
 }
-#endif
 
-#if FW_VERSION == 150
-s32 sceUtility_private_4405BA38(void) {
-    s32 sp0;
-
-    sp0 = func_000011D4();
-    sceKernelWaitEventFlag(D_00005138_v150, 0x10U, 0x20, NULL, NULL);
-    func_00001200(sp0);
-    return 0;
-}
-#endif
-
-#if FW_VERSION >= 152 && FW_VERSION < 250
 s32 sceUtility_private_1DFA62EF(void) {
     s32 sp0;
 
     sp0 = func_000011D4();
     sceKernelSetEventFlag(D_00005138_v152, 0x20U);
-    func_00001200(sp0);
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 150
-s32 sceUtility_private_1DFA62EF(void) {
-    s32 sp0;
-
-    sp0 = func_000011D4();
-    sceKernelSetEventFlag(D_00005138_v150, 0x20U);
     func_00001200(sp0);
     return 0;
 }
@@ -774,9 +704,18 @@ INCLUDE_ASM("nonmatchings/utility", func_000013BC);
 #endif
 
 #if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/utility", func_000011D4);
+u32 func_000011D4(void)
+{
+    u32 oldK1;
 
-INCLUDE_ASM("nonmatchings/utility", func_00001200);
+    __asm__ __volatile__("move %0, $27\n\tsrl $27, $27, 16" : "=r"(oldK1));
+    return oldK1;
+}
+
+void func_00001200(u32 k1)
+{
+    __asm__ __volatile__("move $27, %0" : : "r"(k1));
+}
 
 INCLUDE_ASM("nonmatchings/utility", func_00001A48);
 
@@ -1283,17 +1222,35 @@ INCLUDE_ASM("nonmatchings/utility", func_0000111C);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/utility", func_000011D4);
+u32 func_000011D4(void)
+{
+    u32 oldK1;
 
-INCLUDE_ASM("nonmatchings/utility", func_00001200);
+    __asm__ __volatile__("move %0, $27\n\tsrl $27, $27, 16" : "=r"(oldK1));
+    return oldK1;
+}
+
+void func_00001200(u32 k1)
+{
+    __asm__ __volatile__("move $27, %0" : : "r"(k1));
+}
 #endif
 
 #if FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/utility", func_00001228);
 
-INCLUDE_ASM("nonmatchings/utility", func_00001298);
+s32 func_00001298(s32 addr)
+{
+    return ((u32)addr >> 31) ^ 1;
+}
 
-INCLUDE_ASM("nonmatchings/utility", func_000012C4);
+s32 func_000012C4(void)
+{
+    s32 ret;
+
+    __asm__ __volatile__("andi %0, $27, 0x18" : "=r"(ret));
+    return ret != 0;
+}
 
 INCLUDE_ASM("nonmatchings/utility", sceUtilityGameSharingInitStart);
 #endif
@@ -2798,9 +2755,18 @@ void sceUtilitySavedataErrGetStatus(void) {
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/utility", func_00001AD0);
+u32 func_00001AD0(void)
+{
+    u32 oldK1;
 
-INCLUDE_ASM("nonmatchings/utility", func_00001AFC);
+    __asm__ __volatile__("move %0, $27\n\tsrl $27, $27, 16" : "=r"(oldK1));
+    return oldK1;
+}
+
+void func_00001AFC(u32 k1)
+{
+    __asm__ __volatile__("move $27, %0" : : "r"(k1));
+}
 #endif
 
 #if FW_VERSION >= 282
@@ -3113,15 +3079,33 @@ INCLUDE_ASM("nonmatchings/utility", func_000020C0);
 
 INCLUDE_ASM("nonmatchings/utility", func_00002320);
 
-INCLUDE_ASM("nonmatchings/utility", func_00002468);
+u32 func_00002468(void)
+{
+    u32 oldK1;
 
-INCLUDE_ASM("nonmatchings/utility", func_00002494);
+    __asm__ __volatile__("move %0, $27\n\tsrl $27, $27, 16" : "=r"(oldK1));
+    return oldK1;
+}
+
+void func_00002494(u32 k1)
+{
+    __asm__ __volatile__("move $27, %0" : : "r"(k1));
+}
 
 INCLUDE_ASM("nonmatchings/utility", func_000024BC);
 
-INCLUDE_ASM("nonmatchings/utility", func_0000252C);
+s32 func_0000252C(s32 addr)
+{
+    return ((u32)addr >> 31) ^ 1;
+}
 
-INCLUDE_ASM("nonmatchings/utility", func_00002558);
+s32 func_00002558(void)
+{
+    s32 ret;
+
+    __asm__ __volatile__("andi %0, $27, 0x18" : "=r"(ret));
+    return ret != 0;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -3324,9 +3308,18 @@ INCLUDE_ASM("nonmatchings/utility", func_00004988);
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/utility", func_000031B8);
+u32 func_000031B8(void)
+{
+    u32 oldK1;
 
-INCLUDE_ASM("nonmatchings/utility", func_000031E4);
+    __asm__ __volatile__("move %0, $27\n\tsrl $27, $27, 16" : "=r"(oldK1));
+    return oldK1;
+}
+
+void func_000031E4(u32 k1)
+{
+    __asm__ __volatile__("move $27, %0" : : "r"(k1));
+}
 #endif
 
 #if FW_VERSION == 201
