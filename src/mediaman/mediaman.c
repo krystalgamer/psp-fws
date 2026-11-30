@@ -205,7 +205,37 @@ s32 func_00000138(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/mediaman", sceUmdCallBackInit);
+void sceUmdCallBackInit(void) {
+    s32 i;
+
+    for (i = 0; i < 8; i++) {
+        D_00002980.slot[2][i] = 0;
+        D_00002980.slotArg[0][i] = 0;
+        D_00002980.slotFunc[0][i] = 0;
+        D_00002980.slot[0][i] = 0x80;
+        D_00002980.slot[3][i] = 0;
+        D_00002980.slotFunc[1][i] = 0;
+        D_00002980.slotArg[1][i] = 0;
+        D_00002980.slot[1][i] = 0x80;
+    }
+    D_00002980.insertCount = 0;
+    D_00002980.infoGp = 0;
+    D_00002980.powerOnOffGp = 0;
+    D_00002980.infoFunc = NULL;
+    D_00002980.powerOnOffFunc = NULL;
+    D_00002980.infoArg = NULL;
+    D_00002980.powerOnOffArg = NULL;
+    D_00002980.getPowerGp = 0;
+    D_00002980.getPowerArg = NULL;
+    D_00002980.getPowerFunc = NULL;
+    D_00002980.f6acGp = 0;
+    D_00002980.activateGp = 0;
+    D_00002980.f6acArg = NULL;
+    D_00002980.activateArg = NULL;
+    D_00002980.f6acFunc = NULL;
+    D_00002980.activateFunc = NULL;
+    D_00002980.suspendCount = 0;
+}
 
 void func_00000248(void) {
     s32 i;
@@ -1450,7 +1480,13 @@ s32 func_0000221C(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/mediaman", func_00002248);
+s32 func_00002248(void) {
+    s32 ret = sceKernelReleaseSubIntrHandler(4, 26);
+
+    if (ret != 0)
+        return ret;
+    return 0;
+}
 
 s32 sceUmdEnableUMDDetectIntr(void) {
     s32 temp_s0;
@@ -1527,9 +1563,35 @@ void sceUmdUseUMDDetectIntr(void) {
 void sceUmdUnuseUMDDetectIntr(void) {
     sceGpioSetPortMode(0x1A, 2);
 }
+#endif
 
+#if FW_VERSION == 100
+s32 func_0000235C(void) {
+    s32 ret;
+    s32 id;
+    s32 intr;
+
+    ret = sceGpioSetPortMode(0x1A, 1);
+    if (ret >= 0)
+        ret = sceGpioSetIntrMode(0x1A, 4);
+    id = ret;
+    if (ret != 0)
+        return id;
+    id = sceKernelRegisterSubIntrHandler(4, 0x1A, func_0000098C, 0);
+    if (id < 0)
+        return id;
+    intr = sceKernelCpuSuspendIntr();
+    sceKernelDisableSubIntr(4, 0x1A);
+    sceKernelCpuResumeIntr(intr);
+    return id;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/mediaman", func_0000235C);
-#else
+#endif
+
+#if FW_VERSION >= 150
 s32 sceUmdCancelWaitDriveStat(void) {
     u32 oldK1;
     s32 evf;

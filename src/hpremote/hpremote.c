@@ -7,6 +7,14 @@
 #include "k1.h"
 #include "hpremote_decls.h"
 
+/* gp switch whose callee loads must stay after it (memory clobber) */
+static inline u32 hprmSetGpMem(u32 gp) {
+    u32 old;
+    asm volatile("move %0, $gp" : "=r"(old));
+    asm volatile("move $gp, %0" : : "r"(gp) : "memory");
+    return old;
+}
+
 #if FW_VERSION >= 350
 INCLUDE_RODATA("nonmatchings/hpremote", D_00002104);
 
@@ -86,9 +94,53 @@ void func_000001B8(void) {
 INCLUDE_ASM("nonmatchings/hpremote", func_00000368);
 
 INCLUDE_ASM("nonmatchings/hpremote", func_000003D4);
-#else
-INCLUDE_ASM("nonmatchings/hpremote", func_000001FC);
+#endif
 
+#if FW_VERSION < 310
+void func_000001FC(s32 connected) {
+    D_00002080.unk1A6 = connected;
+    if (connected != 0) {
+        sceKernelSetEventFlag(D_00002080.evf, 1);
+        sceKernelClearEventFlag(D_00002080.evf, ~2);
+        D_00002080.connect[1] = -1;
+        D_00002080.connect[0] = 1;
+        D_00002080.connect[2] = -1;
+    } else {
+        sceKernelSetEventFlag(D_00002080.evf, 2);
+        sceKernelClearEventFlag(D_00002080.evf, ~1);
+        D_00002080.connect[0] = 0;
+        D_00002080.connect[1] = 0;
+        D_00002080.connect[2] = 0;
+    }
+    D_00002080.connectPending = 1;
+}
+#endif
+
+#if FW_VERSION >= 310 && FW_VERSION < 350
+INCLUDE_ASM("nonmatchings/hpremote", func_000001FC);
+#endif
+
+#if FW_VERSION < 310
+s32 func_00000290(void) {
+    struct D_00002080_s *p;
+    u32 oldGp;
+
+    func_0000030C();
+    p = &D_00002080;
+    if (p->connectPending != 0) {
+        p->connectPending = 0;
+        if (p->connectFunc != NULL) {
+            oldGp = hprmSetGpMem(p->connectGp);
+            ((void (*)(s32, s32, s32, void *))p->connectFunc)(p->connect[0], p->connect[1], p->connect[2], p->connectArg);
+            pspSetGp(oldGp);
+        }
+        func_00000B40();
+    }
+    return -1;
+}
+#endif
+
+#if FW_VERSION >= 310 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/hpremote", func_00000290);
 #endif
 
@@ -290,9 +342,78 @@ s32 sceHprmPeekCurrentKey(u32 *key) {
 INCLUDE_ASM("nonmatchings/hpremote", sceHprmPeekCurrentKey);
 #endif
 
-INCLUDE_ASM("nonmatchings/hpremote", sceHprmPeekLatch);
+#if FW_VERSION < 271
+s32 sceHprmPeekLatch(u32 *latch) {
+    u32 oldK1;
+    s32 intr;
+    s32 ret;
 
+    oldK1 = shiftK1Noreorder();
+    intr = sceKernelCpuSuspendIntr();
+    if (k1IsUserMode() && (s32)latch < 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x80000023;
+    }
+    if (k1IsUserMode()) {
+        u32 c = D_00002080.latch[2], e = D_00002080.latch[3], a = D_00002080.latch[0], b = D_00002080.latch[1];
+        latch[2] = c & 0xBD;
+        latch[3] = e & 0xBD;
+        latch[0] = a & 0xBD;
+        latch[1] = b & 0xBD;
+    } else {
+        latch[0] = *(volatile u32 *)&D_00002080.latch[0];
+        latch[1] = *(volatile u32 *)&D_00002080.latch[1];
+        latch[2] = *(volatile u32 *)&D_00002080.latch[2];
+        latch[3] = *(volatile u32 *)&D_00002080.latch[3];
+    }
+    ret = D_00002080.latchCount;
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return ret;
+}
+#else
+INCLUDE_ASM("nonmatchings/hpremote", sceHprmPeekLatch);
+#endif
+
+#if FW_VERSION < 271
+s32 sceHprmReadLatch(u32 *latch) {
+    u32 oldK1;
+    s32 intr;
+    s32 ret;
+
+    oldK1 = shiftK1Noreorder();
+    intr = sceKernelCpuSuspendIntr();
+    if (k1IsUserMode() && (s32)latch < 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x80000023;
+    }
+    if (k1IsUserMode()) {
+        u32 c = D_00002080.latch[2], e = D_00002080.latch[3], a = D_00002080.latch[0], b = D_00002080.latch[1];
+        latch[2] = c & 0xBD;
+        latch[3] = e & 0xBD;
+        latch[0] = a & 0xBD;
+        latch[1] = b & 0xBD;
+    } else {
+        latch[0] = *(volatile u32 *)&D_00002080.latch[0];
+        latch[1] = *(volatile u32 *)&D_00002080.latch[1];
+        latch[2] = *(volatile u32 *)&D_00002080.latch[2];
+        latch[3] = *(volatile u32 *)&D_00002080.latch[3];
+    }
+    *(volatile u32 *)&D_00002080.latch[0] = 0;
+    *(volatile u32 *)&D_00002080.latch[1] = 0;
+    *(volatile u32 *)&D_00002080.latch[2] = 0;
+    *(volatile u32 *)&D_00002080.latch[3] = 0;
+    ret = D_00002080.latchCount;
+    D_00002080.latchCount = 0;
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/hpremote", sceHprmReadLatch);
+#endif
 
 s32 module_start(void) {
     sceHprmInit();
@@ -570,7 +691,36 @@ INCLUDE_ASM("nonmatchings/hpremote", func_00001418);
 
 INCLUDE_ASM("nonmatchings/hpremote", func_00001658);
 
+#if FW_VERSION < 271
+s32 func_0000181C(u8 c) {
+    s32 intr;
+    s32 ret;
+    s32 tail;
+    s32 next;
+
+    intr = sceKernelCpuSuspendIntr();
+    ret = 0x80000021;
+    if (*(volatile s32 *)&D_00002080.txCount != 0 && (*(volatile u32 *)0xBE500018 & 0x20) == 0)
+        func_0000030C();
+    if (*(volatile s32 *)&D_00002080.txCount == 0 && (*(volatile u32 *)0xBE500018 & 0x20) == 0) {
+        *(volatile u32 *)0xBE500000 = c;
+        sceKernelCpuResumeIntr(intr);
+        return 0;
+    }
+    if (*(volatile s32 *)&D_00002080.txCount < 0x80) {
+        ret = 0;
+        tail = *(volatile s32 *)&D_00002080.txTail;
+        next = *(volatile s32 *)&D_00002080.txTail + 1;
+        D_00002080.txBuf[tail] = c;
+        *(volatile s32 *)&D_00002080.txTail = next % 0x80;
+        (*(volatile s32 *)&D_00002080.txCount)++;
+    }
+    sceKernelCpuResumeIntr(intr);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/hpremote", func_0000181C);
+#endif
 
 s32 func_00001924(void) {
     s32 temp_a4;

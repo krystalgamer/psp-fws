@@ -211,7 +211,7 @@ typedef struct {
     u32 unk4;
     u32 unk8;
     u32 unkC;
-    u32 unk10;
+    struct SceStubLibrary *unLinkedStubLibs; /* 0x10: uOFW name */
     SceModule *registeredMods; /* 0x14 */
     u32 regModCount; /* 0x18 */
     u32 secModId; /* 0x1C */
