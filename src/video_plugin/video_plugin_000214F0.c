@@ -4406,9 +4406,51 @@ void func_000290E8(s32 arg0) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000290E8);
 #endif
 
-#if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000291A0);
+#if FW_VERSION == 100
+void func_000291A0(s32 arg0) {
+    s32 **temp_s1;
+    s32 **temp_s2;
+    s32 temp_a1;
+    s32 temp_a1_2;
+    s32 var_a1;
+    s32 var_a1_2;
+    s32 var_s0;
+    s32 var_s0_2;
 
+    temp_s2 = arg0 + 0x2F8;
+    var_s0 = M2C_FIELD(temp_s2, s32 *, 4) - 1;
+    if (var_s0 >= 0) {
+        var_a1 = var_s0;
+        do {
+            _ZdlPv(func_00026750(temp_s2, var_a1));
+            temp_a1 = var_s0;
+            var_s0 -= 1;
+            func_0002A66C(temp_s2, temp_a1);
+            var_a1 = var_s0;
+        } while (var_s0 >= 0);
+    }
+    temp_s1 = arg0 + 0x304;
+    var_s0_2 = M2C_FIELD(temp_s1, s32 *, 4) - 1;
+    var_a1_2 = var_s0_2;
+    if (var_s0_2 >= 0) {
+        do {
+            _ZdlPv(func_00025404(temp_s1, var_a1_2));
+            temp_a1_2 = var_s0_2;
+            var_s0_2 -= 1;
+            func_000252B0(temp_s1, temp_a1_2);
+            var_a1_2 = var_s0_2;
+        } while (var_s0_2 >= 0);
+    }
+    func_00024F10(temp_s1);
+    func_0002A65C(temp_s2);
+}
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000291A0);
+#endif
+
+#if FW_VERSION < 150
 void func_00029258(s32 arg0, s32 arg1) {
     void *sp0;
     sce_paf_private_memcpy(&sp0, arg1, 4);

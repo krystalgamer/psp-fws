@@ -467,7 +467,19 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00000F6C);
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/video_plugin", func_00000FA4);
+s32 func_00000FA4(s32 arg0) {
+    s32 temp_v0;
+    s32 var_v0;
+
+    var_v0 = D_00045A48;
+    if (var_v0 == 0) {
+        temp_v0 = _Znwj(0x40);
+        func_00001094(temp_v0, arg0);
+        D_00045A48 = temp_v0;
+        var_v0 = temp_v0;
+    }
+    return var_v0;
+}
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 250
