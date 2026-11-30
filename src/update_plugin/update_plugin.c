@@ -6,7 +6,7 @@
 INCLUDE_ASM("nonmatchings/update_plugin", func_00000000);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 extern "C" {
 typedef void (*crt_func_t)(void);
 extern unsigned char D_00007E90;
@@ -20,6 +20,7 @@ extern void _Jv_RegisterClasses(void *) __attribute__((weak));
 void func_00000024(void);
 void func_000000AC(void);
 }
+
 void func_00000024(void)
 {
     crt_func_t f;
@@ -38,7 +39,7 @@ void func_00000024(void)
 INCLUDE_ASM("nonmatchings/update_plugin", func_00000024);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 void func_000000AC(void)
 {
     if (__register_frame_info)
@@ -1579,7 +1580,18 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00002BFC);
 
 INCLUDE_ASM("nonmatchings/update_plugin", func_00002D84);
 
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+void func_00002F68(s32 arg0, void *arg1) {
+    if (M2C_FIELD(arg1, u16 *, 4) == 0x401) {
+        if (M2C_FIELD(arg1, s32 *, 0xC) == 0) {
+            sceUpdateDownloadAbort();
+            func_000019CC(&D_00007A34, 0, 0);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/update_plugin", func_00002F68);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
 void func_00001DE0(s32 arg0, void *arg1) {

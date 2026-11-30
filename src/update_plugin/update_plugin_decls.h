@@ -124,6 +124,8 @@ struct Unk_vt_func_0000086C_temp_v0 {
     M2C_UNK (*unk70)(void **, M2C_UNK, M2C_UNK);
 };
 
+typedef float f32;
+
 typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
@@ -156,6 +158,7 @@ extern u8 D_000076C9;
 extern s32 D_000076CC;
 extern s32 D_000076DC;
 extern M2C_UNK D_00007788;
+extern M2C_UNK D_00007A34;
 extern s32 D_00007DF8;
 extern s32 D_00007EBC;
 extern s32 D_00007EC0;
@@ -198,6 +201,7 @@ extern M2C_UNK func_00002870;
 M2C_UNK InputDevice_PspPad_Lock(...);
 M2C_UNK InputDevice_PspPad_Unlock(...);
 M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *);
+M2C_UNK _ZN3paf8PhWidget8HideFadeEfbi(f32, M2C_UNK, M2C_UNK, M2C_UNK);
 M2C_UNK func_00000000(...);
 void func_0000015C(s32 arg0);
 s32 func_00000180(void);
@@ -219,6 +223,7 @@ s32 func_0000142C(s32, s32);
 void func_00001714(void);
 void func_000017B4(s32 arg0);
 void func_000018C0(s32 arg0);
+M2C_UNK func_000019CC(M2C_UNK *, M2C_UNK, M2C_UNK);
 s32 func_00001A40(s32, s32);
 void func_00001C20(void);
 void func_00001C64(s32 arg0);
@@ -266,6 +271,7 @@ void func_00002960(s32 arg0);
 void func_000029A0(void);
 void *func_00002C28(void **arg0);
 s32 func_00002D84(void);
+void func_00002F68(s32 arg0, void *arg1);
 void func_00002FE4(s32 arg0, struct Unk_func_00002FE4_1 *arg1);
 void func_00003084(s32 arg0);
 void func_00003358(s32 arg0);
