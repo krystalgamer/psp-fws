@@ -8,7 +8,7 @@
 #include "ifhandle_decls.h"
 #include "ifhandle_tony.h"
 
-#if FW_VERSION < 104
+#if FW_VERSION < 104 || FW_VERSION == 150
 void sceNetIfhandleTerm(void)
 {
 	struct mbuf *m;
@@ -92,7 +92,7 @@ INCLUDE_RODATA("nonmatchings/ifhandle", D_000033E4);
 INCLUDE_RODATA("nonmatchings/ifhandle", D_0000340C);
 #endif
 
-#if FW_VERSION < 104
+#if FW_VERSION < 104 || FW_VERSION == 150
 int sceNetCreateIfhandleEther(SceNetIfHandle *h)
 {
 	struct ifinternal *ifp;
@@ -170,7 +170,7 @@ INCLUDE_ASM("nonmatchings/ifhandle", sceNetCreateIfhandleEther);
 #endif
 #endif
 
-#if FW_VERSION < 104
+#if FW_VERSION < 104 || FW_VERSION == 150
 int sceNetAttachIfhandleEther(SceNetIfHandle *h, const char *mac, const char *name)
 {
 	struct ifinternal *ifp;
@@ -252,7 +252,7 @@ INCLUDE_ASM("nonmatchings/ifhandle", sceNetAttachIfhandleEther);
 #endif
 #endif
 
-#if FW_VERSION < 104
+#if FW_VERSION < 104 || FW_VERSION == 150
 int sceNetDetachIfhandleEther(SceNetIfHandle *h)
 {
 	struct ifinternal *ifp;
@@ -388,7 +388,7 @@ INCLUDE_ASM("nonmatchings/ifhandle", sceNetDetachIfhandleEther);
 #endif
 #endif
 
-#if FW_VERSION < 104
+#if FW_VERSION < 104 || FW_VERSION == 150
 void sceNetFlagIfEvent(SceNetIfHandle *h, int a, int b)
 {
 	struct ifinternal *ifp;
@@ -450,7 +450,7 @@ INCLUDE_ASM("nonmatchings/ifhandle", sceNetIfDequeue);
 
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetIfEnqueue);
 
-#if FW_VERSION < 104
+#if FW_VERSION < 104 || FW_VERSION == 150
 int sceNetIfhandleInit(int evf)
 {
 	int i;
@@ -504,7 +504,7 @@ INCLUDE_ASM("nonmatchings/ifhandle", sceNetIfhandleInit);
 #endif
 #endif
 
-#if FW_VERSION < 104
+#if FW_VERSION < 104 || FW_VERSION == 150
 int sceNetIfhandleGetAttachEther(struct ifinternal **pifp, int *psema)
 {
 	int ret;
@@ -558,7 +558,7 @@ INCLUDE_ASM("nonmatchings/ifhandle", sceNetIfhandleGetAttachEther);
 #endif
 #endif
 
-#if FW_VERSION < 104
+#if FW_VERSION < 104 || FW_VERSION == 150
 int sceNetIfhandleGetDetachEther(struct ifinternal **pifp, int *psema)
 {
 	int ret;
@@ -612,7 +612,7 @@ INCLUDE_ASM("nonmatchings/ifhandle", sceNetIfhandleGetDetachEther);
 #endif
 #endif
 
-#if FW_VERSION < 104
+#if FW_VERSION < 104 || FW_VERSION == 150
 void sceNetIfhandleIfUp(struct ifinternal *ifp)
 {
 	SceNetIfHandle *h;
@@ -660,7 +660,7 @@ INCLUDE_ASM("nonmatchings/ifhandle", sceNetIfhandleIfUp);
 #endif
 #endif
 
-#if FW_VERSION < 104
+#if FW_VERSION < 104 || FW_VERSION == 150
 void sceNetIfhandleIfDown(struct ifinternal *ifp)
 {
 	SceNetIfHandle *h;
@@ -708,7 +708,7 @@ INCLUDE_ASM("nonmatchings/ifhandle", sceNetIfhandleIfDown);
 #endif
 #endif
 
-#if FW_VERSION < 104
+#if FW_VERSION < 104 || FW_VERSION == 150
 void sceNetIfhandleIfIoctl(struct ifinternal *ifp, int cmd, void *data)
 {
 	SceNetIfHandle *h;
@@ -760,7 +760,7 @@ INCLUDE_ASM("nonmatchings/ifhandle", sceNetIfhandleIfIoctl);
 #endif
 #endif
 
-#if FW_VERSION < 104
+#if FW_VERSION < 104 || FW_VERSION == 150
 struct mbuf *sceNetIfhandleIfDequeue(void)
 {
 	struct mbuf *m;
@@ -795,7 +795,7 @@ INCLUDE_ASM("nonmatchings/ifhandle", sceNetIfhandleIfDequeue);
 #endif
 
 #if FW_VERSION < 282
-#if FW_VERSION < 104
+#if FW_VERSION < 104 || FW_VERSION == 150
 int sceNetIfhandleSignalSema(int id, int n)
 {
 	int ret;
@@ -810,7 +810,7 @@ int sceNetIfhandleSignalSema(int id, int n)
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetIfhandleSignalSema);
 #endif
 
-#if FW_VERSION < 104
+#if FW_VERSION < 104 || FW_VERSION == 150
 int sceNetIfhandleWaitSema(int id, int n, unsigned int *timeout)
 {
 	int ret;
@@ -838,7 +838,7 @@ s32 sceNetIfhandlePollSema(void) {
 }
 #endif
 
-#if FW_VERSION < 104
+#if FW_VERSION < 104 || FW_VERSION == 150
 int sceNetDestroyIfhandleEther(SceNetIfHandle *h)
 {
 	struct ifinternal *ifp;
@@ -990,7 +990,7 @@ s32 sceNetIfhandle_driver_0542835F(s32 arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION < 104
+#if FW_VERSION < 104 || FW_VERSION == 150
 int sceNetIfhandle_driver_773FC77C(void)
 {
 	int s;
@@ -1007,7 +1007,7 @@ int sceNetIfhandle_driver_773FC77C(void)
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetIfhandle_driver_773FC77C);
 #endif
 
-#if FW_VERSION < 104
+#if FW_VERSION < 104 || FW_VERSION == 150
 SceNetIfHandle *sceNetIfhandle_driver_9CBA24D4(const char *name)
 {
 	int i;
@@ -1023,7 +1023,7 @@ SceNetIfHandle *sceNetIfhandle_driver_9CBA24D4(const char *name)
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetIfhandle_driver_9CBA24D4);
 #endif
 
-#if FW_VERSION < 104
+#if FW_VERSION < 104 || FW_VERSION == 150
 int sceNetIfhandle_driver_C5623112(SceNetIfHandle *h, char *mac)
 {
 	int i;
@@ -1040,7 +1040,7 @@ int sceNetIfhandle_driver_C5623112(SceNetIfHandle *h, char *mac)
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetIfhandle_driver_C5623112);
 #endif
 
-#if FW_VERSION < 104
+#if FW_VERSION < 104 || FW_VERSION == 150
 int sceNetGetDropRate(int *rate, int *duration)
 {
 	int ret;
@@ -1062,7 +1062,7 @@ end:
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetGetDropRate);
 #endif
 
-#if FW_VERSION < 104
+#if FW_VERSION < 104 || FW_VERSION == 150
 int sceNetSetDropRate(unsigned int rate, int duration)
 {
 	int ret;
@@ -1091,7 +1091,7 @@ INCLUDE_ASM("nonmatchings/ifhandle", sceNetSetDropRate);
 #endif
 
 #if FW_VERSION < 201
-#if FW_VERSION < 104
+#if FW_VERSION < 104 || FW_VERSION == 150
 void func_000012BC(unsigned int seed)
 {
 	int i, j;
@@ -1117,7 +1117,7 @@ void func_000012BC(unsigned int seed)
 INCLUDE_ASM("nonmatchings/ifhandle", func_000012BC);
 #endif
 
-#if FW_VERSION < 104
+#if FW_VERSION < 104 || FW_VERSION == 150
 int func_00001478(void)
 {
 	int drop = 0;
@@ -1177,7 +1177,7 @@ s32 sceNetIfhandle_driver_0C391E9F(s32 arg0, u32 arg1) {
 #endif
 
 #if (FW_VERSION >= 201 && FW_VERSION < 282) || FW_VERSION >= 300
-#if FW_VERSION < 104
+#if FW_VERSION < 104 || FW_VERSION == 150
 int sceNetIfhandle_driver_0C391E9F(unsigned int size)
 {
 	int ret;
@@ -1241,7 +1241,7 @@ s32 sceNetIfhandle_driver_29ED84C5(void) {
 }
 #endif
 
-#if FW_VERSION < 104
+#if FW_VERSION < 104 || FW_VERSION == 150
 int sceNetGetMallocStatInternal(int *stat)
 {
 	int ret;
@@ -1273,7 +1273,7 @@ INCLUDE_ASM("nonmatchings/ifhandle", sceNetGetMallocStatInternal);
 
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetMallocInternal);
 
-#if FW_VERSION < 104
+#if FW_VERSION < 104 || FW_VERSION == 150
 void sceNetFreeInternal(void *p)
 {
 	int ret;
@@ -1304,7 +1304,7 @@ s32 func_00001330(void) {
 }
 #endif
 
-#if FW_VERSION < 104
+#if FW_VERSION < 104 || FW_VERSION == 150
 struct mbuf *sceNetMGetclr(int nowait, int type)
 {
 	struct mbuf *m;
@@ -1329,7 +1329,7 @@ struct mbuf *sceNetMGetclr(int nowait, int type)
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetMGetclr);
 #endif
 
-#if FW_VERSION < 104
+#if FW_VERSION < 104 || FW_VERSION == 150
 struct mbuf *sceNetMFree(struct mbuf *m)
 {
 	struct mbuf *n;
@@ -1368,7 +1368,7 @@ INCLUDE_ASM("nonmatchings/ifhandle", sceNetMFree);
 
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetMFreem);
 
-#if FW_VERSION < 104
+#if FW_VERSION < 104 || FW_VERSION == 150
 struct mbuf *sceNetMPrepend(struct mbuf *m, int len, int how)
 {
 	struct mbuf *mn;
@@ -1401,7 +1401,7 @@ fail:
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetMPrepend);
 #endif
 
-#if FW_VERSION < 104
+#if FW_VERSION < 104 || FW_VERSION == 150
 struct mbuf *sceNetMCopypacket(struct mbuf *m, int how)
 {
 	struct mbuf *top, *n, *o;
@@ -1472,7 +1472,7 @@ INCLUDE_ASM("nonmatchings/ifhandle", sceNetMCopydata);
 
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetMAdj);
 
-#if FW_VERSION < 104
+#if FW_VERSION < 104 || FW_VERSION == 150
 struct mbuf *sceNetMPullup(struct mbuf *n, int len)
 {
 	struct mbuf *m;
@@ -1535,7 +1535,7 @@ fail:
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetMPullup);
 #endif
 
-#if FW_VERSION < 104
+#if FW_VERSION < 104 || FW_VERSION == 150
 struct mbuf *func_00001E90(struct mbuf *m0, int len0, int wait)
 {
 	struct mbuf *m, *n;
@@ -1625,7 +1625,7 @@ void sceNetIfhandle_driver_0FB8AE0D(void) {
 }
 #endif
 
-#if FW_VERSION < 104
+#if FW_VERSION < 104 || FW_VERSION == 150
 struct mbuf *sceNetMGet(int nowait, int type)
 {
 	struct mbuf *m;
@@ -1647,7 +1647,7 @@ struct mbuf *sceNetMGet(int nowait, int type)
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetMGet);
 #endif
 
-#if FW_VERSION < 104
+#if FW_VERSION < 104 || FW_VERSION == 150
 struct mbuf *sceNetMGethdr(int nowait, int type)
 {
 	struct mbuf *m;
@@ -1670,7 +1670,7 @@ struct mbuf *sceNetMGethdr(int nowait, int type)
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetMGethdr);
 #endif
 
-#if FW_VERSION < 104
+#if FW_VERSION < 104 || FW_VERSION == 150
 struct mbuf *sceNetMCopym(struct mbuf *m, int off, int len, int wait)
 {
 	struct mbuf *n;
@@ -1689,7 +1689,7 @@ struct mbuf *sceNetMCopym(struct mbuf *m, int off, int len, int wait)
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetMCopym);
 #endif
 
-#if FW_VERSION < 104
+#if FW_VERSION < 104 || FW_VERSION == 150
 struct mbuf *sceNetMDup(struct mbuf *m, int off, int len, int wait)
 {
 	struct mbuf *n;
@@ -1710,7 +1710,7 @@ INCLUDE_ASM("nonmatchings/ifhandle", sceNetMDup);
 
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetMCat);
 
-#if FW_VERSION < 104
+#if FW_VERSION < 104 || FW_VERSION == 150
 int sceNetIfhandle_driver_5FB31C72(int *a, int *b, int *c, int *d)
 {
 	unsigned int oldk1;
