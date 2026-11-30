@@ -58,7 +58,50 @@ s32 sceNetInetGetErrno(void) {
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigGetIfaddr);
 #endif
 
+#if FW_VERSION < 201
+s32 sceNetConfigSetIfaddr(const char *name, struct in_addr *addr, struct in_addr *broad, struct in_addr *mask)
+{
+    struct {
+        char ifra_name[16];
+        struct sockaddr ifra_addr;
+        struct sockaddr ifra_broadaddr;
+        struct sockaddr ifra_mask;
+    } ifra;
+    struct sockaddr_in *sin;
+    s32 s;
+    s32 ret = 0;
+
+    sceNetConfigDelIfaddr(name);
+    s = sceNetInetSocket(2, 2, 0);
+    if (s < 0)
+        return 0x80410280;
+    memset_i(&ifra, 0, sizeof(ifra));
+    func_0002CB94(ifra.ifra_name, name, sizeof(ifra.ifra_name));
+    if (addr != NULL) {
+        sin = (struct sockaddr_in *)&ifra.ifra_addr;
+        sin->sin_len = sizeof(struct sockaddr_in);
+        sin->sin_family = 2;
+        sin->sin_addr.s_addr = addr->s_addr;
+    }
+    if (mask != NULL) {
+        sin = (struct sockaddr_in *)&ifra.ifra_mask;
+        sin->sin_len = sizeof(struct sockaddr_in);
+        sin->sin_addr.s_addr = mask->s_addr;
+    }
+    if (broad != NULL) {
+        sin = (struct sockaddr_in *)&ifra.ifra_broadaddr;
+        sin->sin_len = sizeof(struct sockaddr_in);
+        sin->sin_family = 2;
+        sin->sin_addr.s_addr = broad->s_addr;
+    }
+    if (_sce_pspnet_ioctl_wait(s, 0x8040691A, &ifra) < 0)
+        ret = 0x80410205;
+    sceNetInetClose(s);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetConfigSetIfaddr);
+#endif
 
 #if FW_VERSION < 201
 s32 sceNetConfigDelIfaddr(const char *name) {

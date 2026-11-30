@@ -3088,7 +3088,7 @@ s32 sceNetConfigGetDNS(SceNetBytes4 *primary, SceNetBytes4 *secondary);
 s32 sceNetConfigGetDefaultRoute(struct in_addr *gw);
 s32 sceNetConfigGetRouteInfo(s32 *len, void *buf);
 s32 sceNetConfigSetDNS(SceNetBytes4 *primary, SceNetBytes4 *secondary);
-s32 sceNetConfigSetIfaddr(const char *name, struct in_addr *addr, s32 flags, struct in_addr *mask);
+s32 sceNetConfigSetIfaddr(const char *name, struct in_addr *addr, struct in_addr *broad, struct in_addr *mask);
 void sceNetFreeInternal(void *p);
 s32 sceNetGetSystemClockSec(void);
 s32 sceNetIfhandle_lib_5FB31C72(s32 *max_linkhdr, s32 *a1, s32 *a2, s32 *a3);
