@@ -134,7 +134,20 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002F33C);
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002F390);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002F3E4);
+#else
+void func_0002F3E4(void *arg0) {
+    s32 temp_v1;
+
+    temp_v1 = M2C_FIELD(arg0, s32 *, 0x14);
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001704C0;
+    if (temp_v1 != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(temp_v1);
+    }
+    func_00013BB0((s32) (arg0 + 8));
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002F434);
 
@@ -192,7 +205,20 @@ INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_001704F0);
 
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002F7FC);
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002FAB8);
+#else
+void func_0002FAB8(void *arg0) {
+    s32 temp_v1;
+
+    temp_v1 = M2C_FIELD(arg0, s32 *, 0x14);
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001704C0;
+    if (temp_v1 != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(temp_v1);
+    }
+    func_00013BB0((s32) (arg0 + 8));
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002FB08);
 
@@ -455,9 +481,21 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002F9B4);
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00032048);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_02E9DC", _Z11PSJS_Mallocj);
+#else
+s32 _Z11PSJS_Mallocj(u32 arg0) {
+    return func_00027D60((s32) arg0);
+}
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_02E9DC", _Z9PSJS_FreePv);
+#else
+s32 _Z9PSJS_FreePv(void *arg0) {
+    return _ZN8PSJSHeap12private_freeEPv(arg0);
+}
+#endif
 
 void func_00032A0C(s32 arg0) {
     func_000331AC();

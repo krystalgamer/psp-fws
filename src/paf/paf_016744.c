@@ -370,9 +370,95 @@ void func_000198D4(void *arg0) {
 }
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_016744", func_00019974);
+#else
+void func_00019974(void *arg0) {
+    s32 temp_v1;
 
+    temp_v1 = M2C_FIELD(arg0, s32 *, 0x28);
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0016F610;
+    if (temp_v1 == 0) {
+
+    } else {
+        _ZN13PSJSValueImpl6DecRefEv(temp_v1);
+    }
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0016F6B8;
+    if (M2C_FIELD(arg0, s32 *, 0x24) == 0) {
+
+    } else {
+        _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x24));
+    }
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001704C0;
+    if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x14));
+    }
+    func_00013BB0((s32) (arg0 + 8));
+    _ZN10PSJSObjectdlEPv(arg0);
+}
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_016744", func_00019A1C);
+#else
+void func_00019A1C(void *arg0) {
+    s32 temp_a0;
+
+    temp_a0 = M2C_FIELD(arg0, s32 *, 0x44);
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0016F5D8;
+    if (temp_a0 == 0) {
+
+    } else {
+        _ZN13PSJSValueImpl6DecRefEv(temp_a0);
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x40) == 0) {
+
+    } else {
+        _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x40));
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x3C) == 0) {
+
+    } else {
+        _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x3C));
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x38) == 0) {
+
+    } else {
+        _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x38));
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x34) == 0) {
+
+    } else {
+        _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x34));
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x30) == 0) {
+
+    } else {
+        _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x30));
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x2C) == 0) {
+
+    } else {
+        _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x2C));
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x28) == 0) {
+
+    } else {
+        _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x28));
+    }
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0016F6B8;
+    if (M2C_FIELD(arg0, s32 *, 0x24) == 0) {
+
+    } else {
+        _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x24));
+    }
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001704C0;
+    if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x14));
+    }
+    func_00013BB0((s32) (arg0 + 8));
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_016744", func_00019B74);
 
