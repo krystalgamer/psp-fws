@@ -4,6 +4,7 @@
   "InputDevice_PspPad_Unlock": "M2C_UNK InputDevice_PspPad_Unlock();",
   "Job_Start": "M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *);",
   "_ZN3paf8PhWidget8HideFadeEfbi": "M2C_UNK _ZN3paf8PhWidget8HideFadeEfbi(f32, M2C_UNK, M2C_UNK, M2C_UNK);",
+  "_ZdlPv": "#if FW_VERSION == 100\nM2C_UNK _ZdlPv(s32);\n#endif",
   "func_00000000": "M2C_UNK func_00000000();",
   "func_0000015C": "void func_0000015C(s32 arg0);",
   "func_00000180": "s32 func_00000180(void);",
@@ -87,6 +88,7 @@
   "func_00003838": "s32 func_00003838(void);",
   "func_000038C8": "M2C_UNK func_000038C8();",
   "func_00003C04": "void func_00003C04(void);",
+  "func_00003C64": "#if FW_VERSION == 100\ns32 func_00003C64(void);\n#endif",
   "func_00003F14": "void func_00003F14(void *arg0);",
   "func_00003F30": "s32 func_00003F30(void *arg0);",
   "func_00004010": "s32 func_00004010(void);",
@@ -172,6 +174,7 @@
  "vars": {
   "D_00005224": "extern M2C_UNK D_00005224;",
   "D_000059F8": "extern M2C_UNK D_000059F8;",
+  "D_00005AD0": "#if FW_VERSION == 100\nextern s32 D_00005AD0;\n#endif",
   "D_00005BB0": "extern M2C_UNK D_00005BB0;",
   "D_00006114": "extern M2C_UNK D_00006114;",
   "D_000061F4": "extern s32 D_000061F4;",
