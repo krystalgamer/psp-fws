@@ -358,9 +358,48 @@ void func_000005B0(void) {
 void func_000005B8(void) {
 
 }
+#endif
 
+#if FW_VERSION == 100
+// symbol: func_000005C0
+
+void func_000005C0(void) {
+    s32 old = D_00001EB8;
+
+    if (--D_00001EB8 < 0) {
+        D_00001EB8 = 0;
+        return;
+    }
+    D_00001ED0[old]->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.0f));
+    D_00001ED0[D_00001EB8]->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    D_00001ED0[D_00001EB8]->SetFocus(0, false);
+    D_00001EC0[D_00001EB8]->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.0f));
+    D_00001EC0[old]->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/auth_plugin_main", func_000005C0);
+#endif
 
+#if FW_VERSION == 100
+// symbol: func_00000758
+void func_00000758(void) {
+    s32 old = D_00001EB8;
+
+    if (++D_00001EB8 >= 4) {
+        D_00001EB8 = 3;
+        return;
+    }
+    D_00001ED0[old]->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.0f));
+    D_00001ED0[D_00001EB8]->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    D_00001ED0[D_00001EB8]->SetFocus(0, false);
+    D_00001EC0[D_00001EB8]->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.0f));
+    D_00001EC0[old]->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/auth_plugin_main", func_00000758);
 #endif
 
@@ -489,6 +528,7 @@ INCLUDE_ASM("nonmatchings/auth_plugin_main", func_00001170);
 
 #if FW_VERSION == 100
 // symbol: func_00001DF4
+
 void func_00001DF4(s32 id, void (*cb)(s32 result, void *arg), void *arg, s32 unused) {
     D_00001E98 = D_00002AEC;
     D_00001EA4 = D_00002AEC;

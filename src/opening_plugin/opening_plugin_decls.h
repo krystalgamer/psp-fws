@@ -91,10 +91,6 @@ public:
 class PhCamera : public PhWidget {
 public:
     int SetVirtualScreen(float w, float h, float z);
-    void SetPos(vec4 const &v) {
-        SetPos_ontimer(v, 0);
-        ((PhHandler *) this)->KillTimerCB(0x1000001);
-    }
 };
 class PhScene : public PhWidget {
 public:
@@ -119,23 +115,6 @@ public:
     int Enable(int a, bool b);
     int SetMovie(MiconRCPtr<MovieResource> const &movie);
     int Play();
-    /* immediate setters: the _ontimer/virtual setter, then cancel that property's running animation */
-    void SetPos(vec4 const &v) {
-        SetPos_ontimer(v, 0);
-        ((PhHandler *) this)->KillTimerCB(0x1000001);
-    }
-    void SetScale(vec4 const &v) {
-        SetScale_ontimer(v);
-        ((PhHandler *) this)->KillTimerCB(0x1000005);
-    }
-    void SetSize(vec4 const &v) {
-        vfunc58(v);
-        ((PhHandler *) this)->KillTimerCB(0x1000004);
-    }
-    void SetColor(vec4 const &v) {
-        vfunc50(v);
-        ((PhHandler *) this)->KillTimerCB(0x1000002);
-    }
 
     u8 unk4[0x330 - 4];
 };

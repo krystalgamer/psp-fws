@@ -109,6 +109,27 @@ public:
     s32 IsInherit(char const*) const;
     s32 WidgetType();
     void SetScale_ontimer(vec4 const&);
+    /* paf::PhHandler::KillTimerCB (PhHandler is PhWidget's base at offset 0; not declared here because
+       module decls declare their own paf::PhHandler) */
+    int KillTimerCB(int id) __asm__("_ZN3paf9PhHandler11KillTimerCBEi");
+    /* immediate setters (inline in the original headers): the animated setter, then cancel that
+       property's running animation */
+    void SetPos(vec4 const &v) {
+        SetPos_ontimer(v, 0);
+        KillTimerCB(0x1000001);
+    }
+    void SetColor(vec4 const &v) {
+        vfunc50(v);
+        KillTimerCB(0x1000002);
+    }
+    void SetSize(vec4 const &v) {
+        vfunc58(v);
+        KillTimerCB(0x1000004);
+    }
+    void SetScale(vec4 const &v) {
+        SetScale_ontimer(v);
+        KillTimerCB(0x1000005);
+    }
     s32 HandleFocusSwitchEvent(paf::PhEvent*);
     void UpdateCameras();
     void * FindChild(char const*, int);

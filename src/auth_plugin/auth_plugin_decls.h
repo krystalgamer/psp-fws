@@ -41,6 +41,14 @@ typedef struct AuthSysIface {
 } AuthSysIface;
 
 #ifdef __cplusplus
+/* a 3-float position (12 bytes) */
+class AuthVec3 {
+public:
+    float x, y, z;
+};
+#endif
+
+#ifdef __cplusplus
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
 class Str_00001858 {
 public:
@@ -91,11 +99,15 @@ public:
 typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
+typedef struct AuthVec3 AuthVec3;
 typedef struct PhHandler PhHandler;
 typedef struct Str_00001858 Str_00001858;
 typedef struct Str_000021CC Str_000021CC;
 typedef struct VStr VStr;
 typedef struct VWStr VWStr;
+struct AuthVec3 {
+    void *vptr;
+};
 struct PhHandler {
     void *vptr;
 };
@@ -126,7 +138,9 @@ extern VStr D_00001E98;
 extern VStr D_00001EA4;
 extern void (*D_00001EB0)(s32 result, void *arg); /* the caller's completion callback */
 extern void *D_00001EB4;
-extern s32 D_00001EB8;
+extern s32 D_00001EB8; /* the focused password digit (0..3) */
+extern paf::PhWidget *D_00001EC0[4];
+extern paf::PhWidget *D_00001ED0[4];
 extern func_ptr D_00002A70[];
 extern void *D_00002A80[]; /* __JCR_LIST__ */
 extern char D_00002A84[]; /* __EH_FRAME_BEGIN__ */
@@ -151,11 +165,14 @@ void func_00000024(void);
 void func_000000AC(void);
 void func_0000015C(s32 result);
 void func_00000238(void);
+void func_0000045C(const AuthVec3 *base);
 s32 func_000004B0(s32);
 void func_00000574(void);
 void func_000005B0(void);
 void func_000005B8(void);
+void func_000005C0(void);
 void func_00000670(void);
+void func_00000758(void);
 void func_0000098C(void);
 void func_00001034(void);
 void func_00001168(void);
