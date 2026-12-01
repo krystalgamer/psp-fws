@@ -1310,7 +1310,31 @@ end:
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/umd9660", func_000038F0);
+s32 func_000038F0(SceUmd9660Drive *drive, u32 len) {
+    SceUmdDrive *umd;
+    s32 ret;
+
+    ret = 0x80010016;
+    if (drive == NULL || len == 0) {
+        goto end;
+    }
+    if (len >= 120) {
+        len = 100;
+    }
+    umd = drive->umdDrive;
+    ret = 0;
+    if (!(sceKernelDipswAll() & 0x10000)) {
+        for (;;) {
+            ret = sceUmdExecSetLockLengthCmd(umd, len);
+            if (ret == 0) {
+                break;
+            }
+            sceUmdExecReqSenseCmd(umd, umd->sense, 0x12);
+        }
+    }
+end:
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 103
