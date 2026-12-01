@@ -549,7 +549,11 @@ INCLUDE_ASM("nonmatchings/paf_124B74", func_000CEAC4);
 
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000CEAE8);
 
+INCLUDE_ASM("nonmatchings/paf_124B74", func_000CEB5C);
+
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000CEBB0);
+
+INCLUDE_ASM("nonmatchings/paf_124B74", func_000CEC08);
 
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000CEC94);
 
@@ -699,7 +703,11 @@ void func_00125DF4(s32 arg0, M2C_UNK arg1) {
 
 INCLUDE_ASM("nonmatchings/paf_124B74", func_00125E18);
 
+INCLUDE_ASM("nonmatchings/paf_124B74", func_00125E8C);
+
 INCLUDE_ASM("nonmatchings/paf_124B74", func_00125EE0);
+
+INCLUDE_ASM("nonmatchings/paf_124B74", func_00125F38);
 
 INCLUDE_ASM("nonmatchings/paf_124B74", func_00125FC4);
 
@@ -777,6 +785,8 @@ INCLUDE_ASM("nonmatchings/paf_124B74", func_000D01F0);
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000D0238);
 
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000D02A8);
+
+INCLUDE_ASM("nonmatchings/paf_124B74", func_000D0348);
 
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000D0550);
 
@@ -917,6 +927,8 @@ INCLUDE_ASM("nonmatchings/paf_124B74", func_00127520);
 INCLUDE_ASM("nonmatchings/paf_124B74", func_00127568);
 
 INCLUDE_ASM("nonmatchings/paf_124B74", func_001275D8);
+
+INCLUDE_ASM("nonmatchings/paf_124B74", func_00127678);
 
 INCLUDE_ASM("nonmatchings/paf_124B74", func_00127880);
 

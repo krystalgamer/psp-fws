@@ -221,6 +221,10 @@ INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_malloc2);
 
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_memalign2);
 
+#if FW_VERSION >= 150 && FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/paf_14A044", func_000F4D44);
+#endif
+
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/paf_14A044", func_00107CE8);
 
@@ -242,6 +246,12 @@ INCLUDE_ASM("nonmatchings/paf_14A044", func_0014B428);
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_free2);
 
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_mtrim2);
+
+#if FW_VERSION >= 150
+INCLUDE_ASM("nonmatchings/paf_14A044", func_000F4EDC_h);
+#else
+INCLUDE_ASM("nonmatchings/paf_14A044", func_00107E80);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 void func_000F4EE8(s32 arg0, s32 arg1) {
@@ -366,6 +376,12 @@ INCLUDE_ASM("nonmatchings/paf_14A044", func_0014C920);
 
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014CB80);
 
+#if FW_VERSION >= 151 && FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_14A044", func_000F48A8);
+
+INCLUDE_ASM("nonmatchings/paf_14A044", func_000F4964);
+#endif
+
 #if FW_VERSION < 151
 INCLUDE_ASM("nonmatchings/paf_14A044", func_001096C0);
 
@@ -377,6 +393,12 @@ INCLUDE_ASM("nonmatchings/paf_14A044", func_0014CDBC);
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014CDE8);
 
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014CE08);
+
+#if FW_VERSION >= 151 && FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_14A044", func_000F4BFC);
+
+INCLUDE_ASM("nonmatchings/paf_14A044", func_000F4C54);
+#endif
 
 #if FW_VERSION < 151
 INCLUDE_ASM("nonmatchings/paf_14A044", func_00109A14);
@@ -681,6 +703,14 @@ INCLUDE_RODATA("nonmatchings/paf_14A044", D_001A19D0);
 #endif
 
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_fopen);
+
+#if FW_VERSION >= 151 && FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_14A044", func_000F6190);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/paf_14A044", func_000F7FDC);
+#endif
 
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0010AF3C);
@@ -1014,6 +1044,10 @@ INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_strncat);
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_strncmp);
 #endif
 
+#if FW_VERSION >= 151 && FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_14A044", func_000F6EE0);
+#endif
+
 #if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_strncasecmp);
 #endif
@@ -1078,6 +1112,10 @@ INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_strtok_r);
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_strtol);
 #endif
 
+#if FW_VERSION >= 151 && FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_14A044", func_000F7410);
+#endif
+
 #if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_strtoul);
 #endif
@@ -1100,6 +1138,10 @@ INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_wcschr);
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_wcscmp);
 #endif
 
+#if FW_VERSION >= 151 && FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_14A044", func_000F7710);
+#endif
+
 #if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_wcscasecmp);
 #endif
@@ -1114,6 +1156,8 @@ INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_wcslen);
 INCLUDE_ASM("nonmatchings/paf_14A044", func_00150030);
 
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_wcsncmp);
+
+INCLUDE_ASM("nonmatchings/paf_14A044", func_000F799C);
 
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_wcsncpy);
 
@@ -1216,6 +1260,10 @@ INCLUDE_ASM("nonmatchings/paf_14A044", func_001512CC);
 INCLUDE_ASM("nonmatchings/paf_14A044", func_00151B54);
 
 INCLUDE_ASM("nonmatchings/paf_14A044", func_00151B8C);
+
+INCLUDE_ASM("nonmatchings/paf_14A044", func_000F9440);
+
+INCLUDE_ASM("nonmatchings/paf_14A044", func_000F94B4);
 
 INCLUDE_ASM("nonmatchings/paf_14A044", func_00151CC0);
 #endif

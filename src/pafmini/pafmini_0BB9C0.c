@@ -243,7 +243,9 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_free2);
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_mtrim2);
 
-#if FW_VERSION >= 150
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000ED3D0);
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000DA21C);
 #endif
 

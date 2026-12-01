@@ -82,6 +82,8 @@ INCLUDE_ASM("nonmatchings/paf_lib3_gim_private", sceGuCallMode);
 
 INCLUDE_ASM("nonmatchings/paf_lib3_gim_private", func_00107368);
 
+INCLUDE_ASM("nonmatchings/paf_lib3_gim_private", func_0015D010);
+
 INCLUDE_ASM("nonmatchings/paf_lib3_gim_private", func_0015E5D8);
 
 INCLUDE_ASM("nonmatchings/paf_lib3_gim_private", sceGuCallList);

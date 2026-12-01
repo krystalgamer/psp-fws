@@ -35,6 +35,10 @@ INCLUDE_RODATA("nonmatchings/paf_0B8224", D_00198784);
 
 INCLUDE_ASM("nonmatchings/paf_0B8224", _ZN3paf8DateTime6FormatEPwjPKw);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_0B8224", func_00068E08);
+#endif
+
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/paf_0B8224", func_00067DE0);
 #endif
@@ -467,7 +471,15 @@ INCLUDE_ASM("nonmatchings/paf_0B8224", func_000B462C);
 INCLUDE_ASM("nonmatchings/paf_0B8224", func_000B464C);
 
 INCLUDE_ASM("nonmatchings/paf_0B8224", func_000B49A8);
+#endif
 
+#if FW_VERSION >= 200 && FW_VERSION < 270
+INCLUDE_ASM("nonmatchings/paf_0B8224", func_000B4C88);
+
+INCLUDE_ASM("nonmatchings/paf_0B8224", func_000B4CB4);
+#endif
+
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0B8224", func_000B4D9C);
 
 INCLUDE_ASM("nonmatchings/paf_0B8224", sceFontOpenUserFile);

@@ -141,6 +141,14 @@ INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011C7C0);
 INCLUDE_ASM("nonmatchings/paf_11BFC0", _ZN3paf7SurfaceC1Eii9ImageMode10ImageOrderbiPvi);
 #endif
 
+#if FW_VERSION >= 151 && FW_VERSION < 270
+INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C5AC4);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C782C_h);
+#endif
+
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C324C);
 #endif
@@ -410,6 +418,14 @@ INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011DF60);
 
 #if FW_VERSION < 270 || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011DFF8);
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 270
+INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C717C_h);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C8ED0);
 #endif
 
 #if FW_VERSION == 100

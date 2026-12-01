@@ -64,6 +64,8 @@ INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000C6F80);
 
 #if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", sceCccDecodeSJIS);
+
+INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_00118638);
 #endif
 
 #if FW_VERSION >= 270 && FW_VERSION < 282
@@ -72,6 +74,10 @@ INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_0011FB10);
 
 #if FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000C7064);
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000C9A84);
 #endif
 
 #if FW_VERSION < 151
@@ -132,13 +138,17 @@ INCLUDE_ASM("nonmatchings/paf_000C6CDC", sceCccUTF16toUTF8);
 
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", scePaf_B9383A25);
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 150
+INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000CC488);
+#else
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000C7E44);
 #endif
 
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", scePaf_F93D4E1F);
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 150
+INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000CC554);
+#else
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000C7EE0);
 #endif
 
