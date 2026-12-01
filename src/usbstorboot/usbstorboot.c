@@ -339,7 +339,29 @@ INCLUDE_ASM("nonmatchings/usbstorboot", func_00000CC8);
 INCLUDE_ASM("nonmatchings/usbstorboot", func_00000CF0);
 #endif
 
-INCLUDE_ASM("nonmatchings/usbstorboot", func_00001068);
+s32 func_00001068(u8 *cdb, u8 *sense) {
+    SceUsbstorBoot *sb = &D_00001F20;
+    u32 len = (cdb[7] << 8) | cdb[8];
+    void *buf = (void *)sb->unk18[0];
+
+    if (!(sb->flags & 6)) {
+        sense[1] = 9;
+        sense[2] = 0x83;
+        sense[3] = 0;
+        return -1;
+    }
+    if ((sb->flags & 6) && len != 0x20) {
+        sense[1] = 5;
+        sense[2] = 0x24;
+        sense[3] = 0;
+        return -1;
+    }
+    if (sceUsbstorSendData(buf, len, 1000000) < 0)
+        return -1;
+    if (sb->flags & 4)
+        sb->flags |= 8;
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/usbstorboot", func_00001128);
 
