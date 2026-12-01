@@ -4821,7 +4821,19 @@ INCLUDE_ASM("nonmatchings/threadman", func_0000A7CC);
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/threadman", func_0000A818);
+void func_0000A818(SceFpl *fpl, s32 block) {
+    void **node = (void **)(fpl->unkC + block * 4);
+
+    fpl->freeBlocks++;
+    if (fpl->freeList == NULL) {
+        fpl->freeList = node;
+        *node = node;
+        return;
+    }
+    *node = *fpl->freeList;
+    *fpl->freeList = node;
+    fpl->freeList = node;
+}
 #endif
 
 #if FW_VERSION >= 282
