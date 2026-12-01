@@ -1596,7 +1596,15 @@ void func_00003C3C(void) {
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00003C58);
 #endif
 
-INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00003D24);
+void VStr::Assign(const char *s) {
+    s32 n;
+
+    n = 0;
+    if (s != NULL) {
+        n = sce_paf_private_strlen((s32) s);
+    }
+    Assign(s, n);
+}
 
 VStr &VStr::operator=(const VStr &o) {
     if (this->buf != &PRX_ZERO) {
