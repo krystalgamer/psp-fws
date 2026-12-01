@@ -1592,6 +1592,8 @@ INCLUDE_ASM("nonmatchings/paf_13BBE8", func_00101730);
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_0010173C);
 
+INCLUDE_ASM("nonmatchings/paf_13BBE8", func_00101748);
+
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_0010181C);
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_00101838);
