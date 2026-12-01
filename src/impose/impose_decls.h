@@ -12,6 +12,9 @@ typedef struct {
     s32 stride;
     s32 unk14;
     s32 unk18;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    s32 unk1C_150_0;
+#endif
     s32 unk1C;
     s32 unk20;
     s32 unk24;
@@ -21,12 +24,19 @@ typedef struct {
     s32 unk34;
     s32 unk38;
     s32 unk3C;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    s32 unk40_150_0;
+#endif
     s32 unk40;
     s32 unk44;
     s32 unk48;
     s32 unk4C;
     s32 unk50;
     s32 unk54;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    s32 unk58_150_0; /* 0x60 (1.50): flags, bit 0 = home popup */
+    s32 unk58_150_1;
+#endif
 #if FW_VERSION >= 102 && FW_VERSION < 150
     s32 unk58_102;
 #endif
@@ -40,6 +50,9 @@ typedef struct {
 #if FW_VERSION >= 102 && FW_VERSION < 150
     s32 unk74_102;
 #endif
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    s32 unk74_150_0;
+#endif
     s32 unk74;
     s32 unk78;
     s32 unk7C;
@@ -49,9 +62,17 @@ typedef struct {
     s32 unk88_102;
 #endif
     s32 unk88;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    s32 unk8C_150_0;
+#endif
     s32 unk8C;
     s32 unk90;
     s32 unk94;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    s32 unk98_150_0;
+    s32 unk98_150_1;
+    s32 unk98_150_2;
+#endif
     s32 unk98;
     s32 unk9C;
     s32 unkA0;
@@ -73,15 +94,18 @@ typedef struct {
 #if FW_VERSION >= 102 && FW_VERSION < 150
     s32 unkE0_102;
 #endif
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    s32 unkE0_150_0;
+#endif
     s32 unkE0;
     s32 unkE4;
     s32 unkE8;
-#if FW_VERSION >= 150
-    u8 pad150[0x28]; /* 1.50 layout not yet mapped */
+#if FW_VERSION >= 201
+    u8 pad150[0x28]; /* not mapped for 2.01+ */
 #endif
     u16 *vram;
     s32 unkF0[2];
-} SceImposeState; /* layout 1.00, 1.02/1.03 (inserts marked _102) */
+} SceImposeState; /* layout 1.00; inserts _102 (1.02/1.03), _150 (1.50-1.52) */
 #define G_IMPOSE ((SceImposeState *)D_00018648)
 
 #if FW_VERSION == 100
@@ -124,6 +148,7 @@ s32 func_000001FC(s32);
 #endif
 s32 func_000004C4(void);
 s32 func_0000070C(void);
+s32 func_00000DFC(s32 arg0);
 s32 func_000012B8(void);
 void func_000012E4(void);
 s32 func_00001324(s32, s32, s32, s32);
@@ -146,7 +171,7 @@ void func_000035EC(s32 arg0);
 void func_00003658(s32 arg0);
 void func_0000367C(s32 arg0, s32 arg1);
 void func_000036A8(s32 arg0, s32 arg1);
-s32 func_000043F8(s32, s32);
+void func_000043F8(s32 set, u32 mask);
 s32 func_000044B8(s32);
 s32 func_0000478C(s32);
 s32 func_000047EC(s32, s32);
