@@ -122,6 +122,8 @@ public:
     void SetPos_ontimer(vec4 const&, paf::PhWidget*);
     vec4 GetPos(paf::PhWidget*, vec4 const&);
     void ShowFade(float, bool, int);
+    int SetStyle(int, int, float);
+    int GetStyle(int, int, float&);
 };
 
 class View {

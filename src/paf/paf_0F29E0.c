@@ -1121,7 +1121,9 @@ void paf::PhXmList::FocusLocal(float t) {
     func_000F9F74(this, t);
 }
 
-void _ZN3paf8PhXmList9SelectOutEf(void* arg0, float arg1) {
+void paf::PhXmList::SelectOut(float cxxp1) {
+    void* arg0 = (void*) this;
+    float arg1 = (float) cxxp1;
     ((paf::PhXmList *) (arg0))->paf::PhXmList::FocusIn((float) (arg1));
 }
 

@@ -143,7 +143,8 @@ void paf::PhText::ReleaseSurface() {
 }
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void _ZN3paf6PhText21SetPrivateSurfacePoolEPNS_11SurfacePoolE(struct Unk_scePaf_F639E5E1_0 *arg0) {
+void paf::PhText::SetPrivateSurfacePool(paf::SurfacePool* cxxp1) {
+    struct Unk_scePaf_F639E5E1_0 *arg0 = (struct Unk_scePaf_F639E5E1_0 *) this;
     s32 temp_v0;
 
     temp_v0 = arg0->unk1E8;
@@ -156,7 +157,8 @@ void _ZN3paf6PhText21SetPrivateSurfacePoolEPNS_11SurfacePoolE(struct Unk_scePaf_
 #endif
 
 #if FW_VERSION == 282
-void _ZN3paf6PhText21SetPrivateSurfacePoolEPNS_11SurfacePoolE(struct Unk_scePaf_F639E5E1_0 *arg0) {
+void paf::PhText::SetPrivateSurfacePool(paf::SurfacePool* cxxp1) {
+    struct Unk_scePaf_F639E5E1_0 *arg0 = (struct Unk_scePaf_F639E5E1_0 *) this;
     s32 temp_v0;
 
     temp_v0 = arg0->unk1E8;
@@ -862,7 +864,9 @@ void paf::PhXmList::FocusLocal(float t) {
     func_0006FB54(this, t);
 }
 
-void _ZN3paf8PhXmList9SelectOutEf(void* arg0, float arg1) {
+void paf::PhXmList::SelectOut(float cxxp1) {
+    void* arg0 = (void*) this;
+    float arg1 = (float) cxxp1;
     ((paf::PhXmList *) (arg0))->paf::PhXmList::FocusIn((float) (arg1));
 }
 

@@ -117,7 +117,8 @@ INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZN3paf8PhAppear18SetShadowBlendModeEi);
 #endif
 
 #if FW_VERSION == 282
-s32 _ZN3paf8PhAppear18SetShadowBlendModeEi(s32 arg0) {
+s32 paf::PhAppear::SetShadowBlendMode(int cxxp1) {
+    s32 arg0 = (s32) cxxp1;
     s32 temp_v0;
 
     temp_v0 = D_001A3ED0;

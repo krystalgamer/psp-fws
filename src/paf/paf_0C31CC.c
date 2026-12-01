@@ -158,7 +158,8 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", _ZN3paf13PhApplication25SetRootSurfaceCle
 #endif
 
 #if FW_VERSION == 282
-void _ZN3paf13PhApplication25SetRootSurfaceClearPolicyEi(s32 arg0) {
+void paf::PhApplication::SetRootSurfaceClearPolicy(int cxxp1) {
+    s32 arg0 = (s32) cxxp1;
     D_001A45D8 = arg0;
 }
 #endif
@@ -251,7 +252,8 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", _ZN3paf13PhApplication25SetInitialShadowB
 #endif
 
 #if FW_VERSION == 282
-s32 _ZN3paf13PhApplication25SetInitialShadowBlendModeEi(s32 arg0) {
+s32 paf::PhApplication::SetInitialShadowBlendMode(int cxxp1) {
+    s32 arg0 = (s32) cxxp1;
     s32 temp_v0;
 
     temp_v0 = D_001A45DC;

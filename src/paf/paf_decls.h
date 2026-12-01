@@ -660,6 +660,7 @@ public:
     s32 Resize(paf::ImageExtent const&, paf::OpResizeType);
     s32 SetCancelFunc(bool (*)(void*), void*);
     int UnLoad();
+    static void OpenGIM(void*, unsigned int);
 };
 }
 namespace paf {
@@ -675,6 +676,7 @@ namespace paf {
 class PhAppear {
 public:
     M2C_UNK * ShadowRender();
+    static s32 SetShadowBlendMode(int);
 };
 }
 namespace paf {
@@ -683,6 +685,8 @@ public:
     void StartDispList();
     void FinishDispList();
     M2C_UNK * GetRootSurface();
+    static void SetRootSurfaceClearPolicy(int);
+    static s32 SetInitialShadowBlendMode(int);
 };
 }
 namespace paf {
@@ -777,6 +781,11 @@ public:
     void SetVolume(float);
     void SetLoop(float, float);
     void Enable(int, bool);
+    void SetBGColor(vec4 const&);
+    void IsPlaying(int) const;
+    void SetChannels(int);
+    void SetRepeat(int);
+    void IsEnabled(int) const;
 };
 }
 namespace paf {
@@ -791,6 +800,8 @@ public:
     void SetFrame(float);
     void SetFrameRate(float);
     void SetFrameLoop(float, float);
+    void SetFrameRepeat(int);
+    void SetPatchDivide(int);
 };
 }
 namespace paf {
@@ -839,6 +850,7 @@ namespace paf {
 class PhScroll {
 public:
     s32 WidgetType();
+    void SetShadowRender(paf::PhSRender*);
 };
 }
 namespace paf {
@@ -847,6 +859,7 @@ public:
     s32 WidgetType();
     int SetSelected(int);
     int SetMaxSelected(int);
+    s32 SetAnimTime(float);
 };
 }
 namespace paf {
@@ -870,6 +883,12 @@ public:
     s32 RemoveAttr(paf::PhTextAttrType, unsigned int, unsigned int);
     void SetFirstLine(float);
     void EnsureVisible();
+    s32 SetCurrentPos(unsigned int);
+    s32 CharLeft(unsigned int);
+    s32 CharRight(unsigned int);
+    s32 LineUp(unsigned int);
+    s32 LineDown(unsigned int);
+    void SetPrivateSurfacePool(paf::SurfacePool*);
 };
 }
 namespace paf {
@@ -1021,6 +1040,26 @@ namespace paf {
 class SyncCall {
 public:
     s32 Call(int (*)(void*), void*);
+};
+}
+namespace paf {
+class DateTime {
+public:
+    static void SetDateFormat(wchar_t const*);
+    static void SetTimeFormat(wchar_t const*);
+    static void SetDateTimeFormat(wchar_t const*);
+};
+}
+namespace paf {
+class PhAppearXmItem {
+public:
+    void SetDefaultLabelColor(vec4 const&);
+};
+}
+namespace paf {
+class PhCamera {
+public:
+    void SetVirtualScreen(float, float, float);
 };
 }
 #endif
@@ -5565,6 +5604,7 @@ typedef struct Class_0019D328 Class_0019D328;
 typedef struct Class_0019D390 Class_0019D390;
 typedef struct Cond Cond;
 typedef struct CriticalSection CriticalSection;
+typedef struct DateTime DateTime;
 typedef struct Framework Framework;
 typedef struct Image Image;
 typedef struct MiconPointee MiconPointee;
@@ -5580,8 +5620,10 @@ typedef struct PSJSValueArray PSJSValueArray;
 typedef struct PSJSValueImpl PSJSValueImpl;
 typedef struct PSJSValueList PSJSValueList;
 typedef struct PhAppear PhAppear;
+typedef struct PhAppearXmItem PhAppearXmItem;
 typedef struct PhApplication PhApplication;
 typedef struct PhButton PhButton;
+typedef struct PhCamera PhCamera;
 typedef struct PhClock PhClock;
 typedef struct PhEvent PhEvent;
 typedef struct PhHandler PhHandler;
@@ -5887,6 +5929,9 @@ struct Cond {
 struct CriticalSection {
     void *vptr;
 };
+struct DateTime {
+    void *vptr;
+};
 struct Framework {
     void *vptr;
 };
@@ -5940,10 +5985,16 @@ struct PSJSValueList {
 struct PhAppear {
     void *vptr;
 };
+struct PhAppearXmItem {
+    void *vptr;
+};
 struct PhApplication {
     void *vptr;
 };
 struct PhButton {
+    void *vptr;
+};
+struct PhCamera {
     void *vptr;
 };
 struct PhClock {

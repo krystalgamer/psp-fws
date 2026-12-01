@@ -141,7 +141,8 @@ void paf::PhText::ReleaseSurface() {
 }
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void _ZN3paf6PhText21SetPrivateSurfacePoolEPNS_11SurfacePoolE(struct Unk_scePaf_F639E5E1_0 *arg0) {
+void paf::PhText::SetPrivateSurfacePool(paf::SurfacePool* cxxp1) {
+    struct Unk_scePaf_F639E5E1_0 *arg0 = (struct Unk_scePaf_F639E5E1_0 *) this;
     s32 temp_v0;
 
     temp_v0 = arg0->unk1E8;
@@ -154,7 +155,8 @@ void _ZN3paf6PhText21SetPrivateSurfacePoolEPNS_11SurfacePoolE(struct Unk_scePaf_
 #endif
 
 #if FW_VERSION == 282
-void _ZN3paf6PhText21SetPrivateSurfacePoolEPNS_11SurfacePoolE(struct Unk_scePaf_F639E5E1_0 *arg0) {
+void paf::PhText::SetPrivateSurfacePool(paf::SurfacePool* cxxp1) {
+    struct Unk_scePaf_F639E5E1_0 *arg0 = (struct Unk_scePaf_F639E5E1_0 *) this;
     s32 temp_v0;
 
     temp_v0 = arg0->unk1E8;
