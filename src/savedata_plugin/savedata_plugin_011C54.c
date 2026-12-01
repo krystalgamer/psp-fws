@@ -1,5 +1,6 @@
 /* lang: c++ */
-/* cflags: -Os */
+/* cflags: -Os -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "savedata_plugin_decls.h"
 
@@ -394,7 +395,13 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00011D6C);
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00012F84);
 #endif
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_0001300C);
+VList::VList() : count(0) {
+    VListNode *node = (VListNode *) sce_paf_private_malloc2(sizeof(VListNode));
+
+    this->head = node;
+    node->next = node;
+    this->head->prev = this->head;
+}
 
 #if FW_VERSION < 282
 void func_00010BE0(void **arg0) {

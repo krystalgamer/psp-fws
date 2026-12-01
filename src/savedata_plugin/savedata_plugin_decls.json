@@ -790,6 +790,8 @@
   "Unk_func_00018FA4_0": "struct Unk_func_00018FA4_0 {\n    u8 pad0[0x8];\n    s32 unk8;\n};",
   "Unk_func_0001906C_0": "struct Unk_func_0001906C_0 {\n    s32 unk0;\n    s32 unk4;\n    s32 unk8;\n};",
   "Unk_vt_func_00010664_arg1": "struct Unk_vt_func_00010664_arg1 {\n    u8 pad0[0xAC];\n    M2C_UNK (*unkAC)(void **, s32 *, s32);\n};",
+  "VList": "#ifdef __cplusplus\n/* a circular doubly linked list with a heap sentinel node (std::list-like), real name unknown */\nclass VList {\npublic:\n    VListNode *head;\n    s32 count;\n    VList();\n};\n#endif",
+  "VListNode": "#ifdef __cplusplus\nstruct VListNode {\n    VListNode *next;\n    VListNode *prev;\n    void *value;\n};\n#endif",
   "VStr": "#ifdef __cplusplus\n/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */\nclass VStr {\npublic:\n    char *buf;\n    s32 len;\n    VStr &operator=(const VStr &o);\n};\n#endif",
   "VWStr": "#ifdef __cplusplus\n/* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */\nclass VWStr {\npublic:\n    u16 *buf;\n    s32 len;\n    VWStr &operator=(const VWStr &o);\n    VWStr &Append(const u16 *s, s32 n);\n};\n#endif",
   "hand_func_00008448": "typedef float f32;",
