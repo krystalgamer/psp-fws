@@ -662,6 +662,7 @@
   "sce_paf_private_memcpy": "void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);",
   "sce_paf_private_strcmp": "s32 sce_paf_private_strcmp(s32 *, M2C_UNK *);",
   "sce_paf_private_strcpy": "M2C_UNK sce_paf_private_strcpy(s32);",
+  "sce_paf_private_strlen": "s32 sce_paf_private_strlen(s32);",
   "sce_paf_private_wcscmp": "M2C_UNK sce_paf_private_wcscmp(s32, s32);",
   "sce_paf_private_wcslen": "s32 sce_paf_private_wcslen(s32);",
   "vsh_34DA1B67": "struct Unk_ret_vsh_34DA1B67 *vsh_34DA1B67();"
@@ -818,7 +819,7 @@
   "Unk_vt_func_0001D0D8_temp_v0": "struct Unk_vt_func_0001D0D8_temp_v0 {\n    u8 pad0[0xBC];\n    M2C_UNK (*unkBC)(void **, M2C_UNK, M2C_UNK);\n};",
   "Unk_vt_func_00024C4C_arg1": "struct Unk_vt_func_00024C4C_arg1 {\n    u8 pad0[0x10];\n    s32 (*unk10)(void **);\n};",
   "Unk_vt_func_0002550C_arg1": "struct Unk_vt_func_0002550C_arg1 {\n    u8 pad0[0x10];\n    s32 (*unk10)(void **);\n};",
-  "VStr": "#ifdef __cplusplus\n/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */\nclass VStr {\npublic:\n    char *buf;\n    s32 len;\n    VStr &operator=(const VStr &o);\n    VStr &Append(const char *s, s32 n);\n    VStr &Assign(const char *s, s32 n);\n};\n#endif",
+  "VStr": "#ifdef __cplusplus\n/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */\nclass VStr {\npublic:\n    char *buf;\n    s32 len;\n    VStr &operator=(const VStr &o);\n    VStr &Append(const char *s, s32 n);\n    VStr &Assign(const char *s, s32 n);\n    void Assign(const char *s);\n};\n#endif",
   "VWStr": "#ifdef __cplusplus\n/* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */\nclass VWStr {\npublic:\n    u16 *buf;\n    s32 len;\n    VWStr &operator=(const VWStr &o);\n    VWStr &Append(const u16 *s, s32 n);\n    VWStr &Assign(const u16 *s, s32 n);\n    void Assign(const u16 *s);\n};\n#endif",
   "hand_func_00000724": "typedef float f32;",
   "hand_func_0002D1F0": "typedef void (*func_ptr)(void);"

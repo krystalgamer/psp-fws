@@ -1148,7 +1148,15 @@ void VWStr::Assign(const u16 *s) {
 INCLUDE_ASM("nonmatchings/photo_plugin", func_0000394C);
 #endif
 
-INCLUDE_ASM("nonmatchings/photo_plugin", func_000039A8);
+void VStr::Assign(const char *s) {
+    s32 n;
+
+    n = 0;
+    if (s != NULL) {
+        n = sce_paf_private_strlen((s32) s);
+    }
+    Assign(s, n);
+}
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/photo_plugin", func_000039F8);
