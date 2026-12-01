@@ -559,7 +559,11 @@ s32 func_00001BCC(u32 bit);
 s32 func_00001C08(void);
 void func_00001C14(s32 arg0);
 s32 func_00001C64(s32 arg0);
+#if FW_VERSION >= 150
+s32 func_00001C74(s32 a0, s32 a1, s32 a2);
+#else
 s32 func_00001C74(void);
+#endif
 s32 func_00001CA4(s32 (*arg0)(void));
 s32 func_00001CB4(void);
 s32 func_00001CC0(s32 arg0);
