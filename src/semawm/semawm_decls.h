@@ -15,8 +15,11 @@
 #define HPERM_OP(a, t, n, m) ((t) = ((((a) << (16 - (n))) ^ (a)) & (m)), (a) = (a) ^ (t) ^ ((t) >> (16 - (n))))
 
 extern u8 D_00005730[];
+extern u8 D_00005738[];
+extern u8 D_00005740[];
 extern u8 D_00005748[];
 extern u8 *D_00005760;
+extern u8 *D_00005764;
 extern u32 D_00005768;
 extern u8 D_0000576C[];
 extern u32 D_0000577C[];
