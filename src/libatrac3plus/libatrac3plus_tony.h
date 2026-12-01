@@ -26,6 +26,8 @@ typedef struct {
 	unsigned int unk54;
 } AtracInfo;
 
+unsigned int func_00002CE0(AtracInfo *info);
+
 typedef struct {
 	int codec;
 	unsigned int sampleSize;

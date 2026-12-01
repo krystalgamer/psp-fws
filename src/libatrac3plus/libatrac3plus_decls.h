@@ -20,7 +20,6 @@ s32 func_00002348(void *arg0);
 s32 func_000028A8(s32, s32, s32);
 u32 func_000028B4(s32 arg0, u32 arg1, u32 arg2);
 void func_000029CC(void *arg0);
-s32 func_00002CE0(s32 arg0);
 u32 func_00002D4C(void *arg0);
 s32 func_00002D84(s32 arg0);
 s32 func_00002E3C(s32);
