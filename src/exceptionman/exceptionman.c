@@ -21,11 +21,35 @@ INCLUDE_ASM("nonmatchings/exceptionman", sceKernelReleaseExceptionHandler);
 INCLUDE_ASM("nonmatchings/exceptionman", sceKernelReleaseDefaultExceptionHandler);
 
 INCLUDE_ASM("nonmatchings/exceptionman", func_00000414);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+SceExceptionHandler *func_000004F0(void)
+{
+    SceExceptionHandler *ex = ExcepManCB.curPool;
+    if (ex != NULL)
+        ExcepManCB.curPool = ex->next;
+    return ex;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/exceptionman", func_000004F0);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_00000514(SceExceptionHandler *ex)
+{
+    ex->next = ExcepManCB.curPool;
+    ExcepManCB.curPool = ex;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/exceptionman", func_00000514);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/exceptionman", func_0000052C);
 #endif
 
