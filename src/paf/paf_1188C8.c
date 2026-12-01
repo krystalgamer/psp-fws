@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* cflags: -O2 -fno-merge-constants */
 #include "common.h"
 #include "paf_decls.h"
 
@@ -150,9 +151,13 @@ D_001A7CEC_s *func_001189E8(void) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/paf_1188C8", _ZplRK4vec4S1_);
+vec4 operator+(vec4 const &a, vec4 const &b) {
+    return vec4(a.x + b.x, a.y + b.y, a.z + b.z, a.w + b.w);
+}
 
-INCLUDE_ASM("nonmatchings/paf_1188C8", _ZmiRK4vec4S1_);
+vec4 operator-(vec4 const &a, vec4 const &b) {
+    return vec4(a.x - b.x, a.y - b.y, a.z - b.z, a.w - b.w);
+}
 
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118A84);
 
@@ -162,7 +167,9 @@ INCLUDE_ASM("nonmatchings/paf_1188C8", _ZmlRK4vec4S1_);
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_000BF5DC);
 #endif
 
-INCLUDE_ASM("nonmatchings/paf_1188C8", _ZmlRK4vec4f);
+vec4 operator*(vec4 const &v, float f) {
+    return vec4(v.x * f, v.y * f, v.z * f, v.w * f);
+}
 
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118B3C);
 
@@ -172,7 +179,13 @@ INCLUDE_RODATA("nonmatchings/paf_1188C8", D_0019D238);
 __asm__(".globl _ZTV14Class_0019D238\n_ZTV14Class_0019D238 = D_0019D238 - 8\n");
 #endif
 
-INCLUDE_ASM("nonmatchings/paf_1188C8", _ZdvRK4vec4f);
+vec4 operator/(vec4 const &v, float f) {
+    if (f == 0.0f) {
+        return v;
+    }
+    f = 1.0f / f;
+    return vec4(v.x * f, v.y * f, v.z * f, v.w * f);
+}
 
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118BEC);
 

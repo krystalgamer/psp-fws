@@ -578,6 +578,19 @@ public:
     T &operator[](int i) { return data[i]; }
     T const &operator[](int i) const { return data[i]; }
 };
+/* paf's doubly linked list (sentinel node: prev, next, value); its iterator is advanced through a
+   reference, so it lives on the stack */
+template <class T> struct PafListNode {
+    PafListNode *prev;
+    PafListNode *next;
+    T value;
+};
+template <class T> inline void PafListAdvance(PafListNode<T> *&it, int n) {
+    while (n > 0) {
+        it = it->next;
+        n--;
+    }
+}
 }
 class vec4;
 namespace paf { class SurfacePool; }
@@ -849,6 +862,8 @@ public:
     void IconSize(int, int, vec4 const&, float, float);
     void AnimIconPlay(int, int, float);
     void AnimIconStop(int, int);
+    void HideLabel(int, float, float);
+    void ShowLabel(int, float, float);
 };
 }
 namespace paf {
@@ -863,6 +878,8 @@ public:
     int SetTextAlpha(float, float, float);
     int SetLabelAlpha(float, float, float);
     int IconSize(vec4 const&, float, float);
+    void PlayerStart(float, float);
+    void PlayerEnd(float, float);
 };
 }
 namespace paf {
@@ -888,6 +905,13 @@ public:
     void AnimIconStop(int);
     void FocusLocal(float);
     void SetLabelAlpha(float, float, float);
+    void PlayerStart(float);
+    void PlayerEnd(float);
+    void InfoEnter(float, float);
+    void InfoExit(float, float);
+    void BlinkEnd(float);
+    void BlinkStart(float);
+    void FocusGlobal(float);
 };
 }
 namespace paf {
@@ -8287,6 +8311,8 @@ s32 func_000F4F08(void);
 s32 func_000F52F4(void* arg0, void* arg1);
 void func_000F53A4(void);
 void func_000F53AC(void);
+void func_000F5FF4(void *, float, float);
+void func_000F6050(void *, float, float);
 #if FW_VERSION == 100
 void *func_000F60AC(void *arg0, void *arg1);
 #endif

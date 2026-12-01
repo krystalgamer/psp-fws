@@ -209,9 +209,19 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf7PhXmBar16SetTopLabelAlphaEfff);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf7PhXmBar16SetOtherTopAlphaEfff);
 
-INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf7PhXmBar9ShowLabelEiff);
+void paf::PhXmBar::ShowLabel(int i, float a, float b) {
+    if (i < 0 || *(s32 *) ((u8 *) this + 0x334) - 1 < i) {
+        return;
+    }
+    (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->SetLabelAlpha(1.0f, a, b);
+}
 
-INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf7PhXmBar9HideLabelEiff);
+void paf::PhXmBar::HideLabel(int i, float a, float b) {
+    if (i < 0 || *(s32 *) ((u8 *) this + 0x334) - 1 < i) {
+        return;
+    }
+    (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->SetLabelAlpha(0.0f, a, b);
+}
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000980A4);
 
@@ -907,7 +917,15 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList8FocusOutEf);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList8SelectInEfff);
 
+#if FW_VERSION == 100
+void paf::PhXmList::FocusGlobal(float t) {
+    *(float *) ((u8 *) this + 0x3AC) = -*(float *) ((u8 *) this + 0x34C);
+    SetLabelAlpha(0.0f, t, 0.0f);
+    func_000F9F74(this, t);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList11FocusGlobalEf);
+#endif
 
 #if FW_VERSION == 100
 void paf::PhXmList::FocusLocal(float t) {
@@ -985,25 +1003,81 @@ int paf::PhXmList::ArrowMove(vec4 const &v, float a, float b) {
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList9ArrowMoveERK4vec4ff);
 #endif
 
-INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList10BlinkStartEf);
+#if FW_VERSION == 100
+void paf::PhXmList::BlinkStart(float t) {
+    if (*(s32 *) ((u8 *) this + 0x334) != 0 && *((u8 *) this + 0x3A9) != 0) {
+        PafListNode<paf::PhXmItem *> *it = (*(PafListNode<paf::PhXmItem *> **) ((u8 *) this + 0x390))->next;
 
-INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList8BlinkEndEf);
-
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList11PlayerStartEffRK4vec4);
+        PafListAdvance(it, *(s32 *) ((u8 *) this + 0x338));
+        it->value->BlinkStart(t);
+    }
+}
 #else
-INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList11PlayerStartEf);
+INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList10BlinkStartEf);
 #endif
 
+#if FW_VERSION == 100
+void paf::PhXmList::BlinkEnd(float t) {
+    if (*(s32 *) ((u8 *) this + 0x334) != 0) {
+        PafListNode<paf::PhXmItem *> *it = (*(PafListNode<paf::PhXmItem *> **) ((u8 *) this + 0x390))->next;
+
+        PafListAdvance(it, *(s32 *) ((u8 *) this + 0x338));
+        it->value->BlinkEnd(t);
+    }
+}
+#else
+INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList8BlinkEndEf);
+
+INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList11PlayerStartEffRK4vec4);
+#endif
+
+#if FW_VERSION == 100
+void paf::PhXmList::PlayerStart(float t) {
+    PafListNode<paf::PhXmItem *> *it = (*(PafListNode<paf::PhXmItem *> **) ((u8 *) this + 0x390))->next;
+
+    PafListAdvance(it, *(s32 *) ((u8 *) this + 0x338));
+    it->value->PlayerStart(t, 0.0f);
+}
+
+void paf::PhXmList::PlayerEnd(float t) {
+    PafListNode<paf::PhXmItem *> *it = (*(PafListNode<paf::PhXmItem *> **) ((u8 *) this + 0x390))->next;
+
+    PafListAdvance(it, *(s32 *) ((u8 *) this + 0x338));
+    it->value->PlayerEnd(t, 0.0f);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList9PlayerEndEf);
+#endif
 
 #if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList9InfoEnterEffb);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList8InfoExitEffb);
-#else
-INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList9InfoEnterEff);
+#endif
 
+#if FW_VERSION == 100
+void paf::PhXmList::InfoEnter(float a, float b) {
+    PafListNode<paf::PhXmItem *> *it = (*(PafListNode<paf::PhXmItem *> **) ((u8 *) this + 0x390))->next;
+
+    PafListAdvance(it, *(s32 *) ((u8 *) this + 0x338));
+    func_000F5FF4(it->value, a, b);
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList9InfoEnterEff);
+#endif
+
+#if FW_VERSION == 100
+void paf::PhXmList::InfoExit(float a, float b) {
+    PafListNode<paf::PhXmItem *> *it = (*(PafListNode<paf::PhXmItem *> **) ((u8 *) this + 0x390))->next;
+
+    PafListAdvance(it, *(s32 *) ((u8 *) this + 0x338));
+    func_000F6050(it->value, a, b);
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList8InfoExitEff);
 #endif
 
