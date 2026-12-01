@@ -115,7 +115,8 @@
   "scePaf_BB3CBD19": "s32 scePaf_BB3CBD19(s32, M2C_UNK *, M2C_UNK);",
   "sce_paf_private_free": "M2C_UNK sce_paf_private_free(s32);",
   "sce_paf_private_free2": "M2C_UNK sce_paf_private_free2(void *);",
-  "sce_paf_private_memcpy": "s32 sce_paf_private_memcpy(s32, s32, s32);",
+  "sce_paf_private_malloc2": "void *sce_paf_private_malloc2(unsigned int size);",
+  "sce_paf_private_memcpy": "void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);",
   "sce_paf_private_strlen": "s32 sce_paf_private_strlen(s32);",
   "sce_paf_private_wcslen": "s32 sce_paf_private_wcslen(s32);"
  },
@@ -137,6 +138,7 @@
   "Unk_func_00001F5C_0": "struct Unk_func_00001F5C_0 {\n    u8 pad0[0x4];\n    s32 unk4;\n};",
   "Unk_func_000032C0_0": "struct Unk_func_000032C0_0 {\n    u8 pad0[0x4];\n    s32 unk4;\n    u8 pad8[0x14];\n    s32 unk1C;\n};",
   "Unk_func_00003514_0": "struct Unk_func_00003514_0 {\n    s32 unk0;\n    s32 unk4;\n    s32 unk8;\n};",
+  "VStr": "#ifdef __cplusplus\n/* a string-like buffer (empty = the PRX_ZERO sentinel), real name unknown */\nclass VStr {\npublic:\n    char *buf;\n    s32 len;\n    VStr &Assign(const char *s, s32 n);\n};\n#endif",
   "hand_func_00003A00": "typedef void (*func_ptr)(void);"
  },
  "vars": {
