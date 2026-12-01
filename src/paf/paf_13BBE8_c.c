@@ -105,7 +105,15 @@ void func_0010410C(s32 arg0, s32 arg1, s32 arg2) {
     func_0010434C(arg0, arg1, 8, arg2);
 }
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00104150);
+s32 func_00104150(void *arg0) {
+    s32 sp4;
+    if (arg0 == NULL) {
+        sp4 = -1;
+    } else {
+        sp4 = M2C_AT(arg0, PafFnII, 0xC)(M2C_AT(arg0, s32, 0x0), 1);
+    }
+    return sp4;
+}
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_001041B0);
 

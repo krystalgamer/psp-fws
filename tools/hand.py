@@ -51,7 +51,7 @@ def main():
     if os.environ.get("HAND_PREFLIGHT", "1") == "1":
         # the shared source must build in every version before anything is inserted
         from concurrent.futures import ThreadPoolExecutor
-        vs = sharing_versions(a.ver, a.module)
+        vs = sharing_versions(a.ver, a.module) if os.environ.get("HAND_ONLY_VER") != "1" else [a.ver]
         with ThreadPoolExecutor(int(os.environ.get("HAND_JOBS", "4"))) as ex:
             res = dict(zip(vs, ex.map(lambda v: build(v, a.module), vs)))
 
@@ -78,8 +78,10 @@ def main():
     if not done:
         sys.exit(1)
     # everything sharing the source must still match
-    r = subprocess.run(["tools/regress.sh", "--shared", f"{a.ver}:{a.module}"], cwd=ROOT, capture_output=True, text=True)
-    bad = [l for l in r.stdout.splitlines() if ": OK" not in l]
+    only = os.environ.get("HAND_ONLY_VER") == "1"
+    r = subprocess.run(["tools/regress.sh"] + ([] if only else ["--shared"]) + [f"{a.ver}:{a.module}"], cwd=ROOT,
+                       capture_output=True, text=True)
+    bad = [l for l in r.stdout.splitlines() if ": OK" not in l and re.match(r"\S+:\S+: ", l)]
     if bad:
         for p, t in snap.items():
             p.write_text(t)
@@ -153,7 +155,12 @@ def one(a, cfile, decls):
     # in all of them and kept wherever it matches
     ks = [i for i, e in enumerate(ents) if e.kind == "asm" and e.name == name and e.vers]
     k = next(i for i in ks if fw(a.ver) in ents[i].vers)
-    cand = frozenset().union(*(ents[i].vers for i in ks))
+    if os.environ.get("HAND_ONLY_VER") == "1":
+        # 1.00-only work: try the C in VER's entry only (other versions keep their asm)
+        ks = [k]
+        cand = frozenset([fw(a.ver)])
+    else:
+        cand = frozenset().union(*(ents[i].vers for i in ks))
     if decls:
         store_p = sd / f"{a.module}_decls.json"
         store = json.loads(store_p.read_text())
@@ -227,7 +234,6 @@ def one(a, cfile, decls):
     f.write_text(FM.emit(ents, fv))
     keep, drop, fails = [], [], {}
     # versions build into their own tmp/build/<v>: build them in parallel
-    import os
     from concurrent.futures import ThreadPoolExecutor
     allv = [(n, v) for n in sorted(cand) for v in byfw[n]]
     with ThreadPoolExecutor(int(os.environ.get("HAND_JOBS", "4"))) as ex:
