@@ -45,6 +45,22 @@ template <class T> struct PafAt<T, 0> { T f; };
 #endif
 
 
+/* unaligned little-endian fields (byte loads at -O0) */
+struct PackedU16 { u16 v; } __attribute__((packed));
+struct PackedU32At4 { u8 pad[4]; u32 v; } __attribute__((packed));
+struct Unk68F4 { u8 *a; s32 b; };
+#ifdef __cplusplus
+extern "C++" {
+template <int N> struct PafLE32 { u8 pad[N]; u32 v; } __attribute__((packed));
+template <> struct PafLE32<0> { u32 v; } __attribute__((packed));
+template <int N> struct PafLE16 { u8 pad[N]; u16 v; } __attribute__((packed));
+template <> struct PafLE16<0> { u16 v; } __attribute__((packed));
+}
+#define LE32(p, N) (((PafLE32<N> *) (p))->v)
+#define LE16(p, N) (((PafLE16<N> *) (p))->v)
+#endif
+
+
 struct Unk_sceVshCommonUtil_98E57F6D_0 {
     u8 unk0;
     u8 pad1[0x3];
@@ -127,8 +143,12 @@ void func_00001DD8(void *arg0);
 void func_00001F44(struct Unk_sceVshCommonUtil_98E57F6D_0 *arg0);
 s32 func_00001FB8(s32 arg0);
 void func_000024A0(void *arg0);
+void func_00002790(s32 arg0, s32 arg1, s32 arg2);
 void func_00005278(u16 *arg0, s32 arg1, s32 arg2);
 u32 func_000052C0(void *arg0, s32 arg1, u32 arg2);
+s32 func_00006450(void *arg0, void *arg1);
+void func_000067B4(s32 arg0, void *arg1);
+void func_000068F4(void *arg0, void *arg1);
 char *func_000074EC(char *arg0, s32 *arg1);
 s32 func_000075BC(char *arg0, s32 *arg1);
 s32 func_00007914(s32);

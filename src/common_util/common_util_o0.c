@@ -23,7 +23,22 @@ INCLUDE_ASM("nonmatchings/common_util_o0", func_00001FB8);
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00001FFC);
 
 INCLUDE_ASM("nonmatchings/common_util_o0", func_000024F8);
+#endif
 
+#if FW_VERSION == 100
+void func_00002790(s32 arg0, s32 arg1, s32 arg2) {
+    s32 spC;
+    s32 sp10;
+    spC = arg2 - 1;
+    while (spC > 0) {
+        sp10 = ((struct PackedU16 *) ((spC * 0x10) + arg1))->v;
+        func_00007CD0((char *) ((spC << 5) + arg0), (char *) (arg0 + sp10));
+        spC -= 1;
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00002790);
 #endif
 
@@ -134,7 +149,27 @@ INCLUDE_ASM("nonmatchings/common_util_o0", sceSystemFileSaveToMemW);
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00006148);
 
 INCLUDE_ASM("nonmatchings/common_util_o0", sceSystemFileCalcSizeW);
+#endif
 
+#if FW_VERSION == 100
+s32 func_00006450(void *arg0, void *arg1) {
+    s32 sp8;
+    s32 spC;
+    s32 sp10;
+    sp8 = LE32(arg0, 0x4);
+    spC = LE32(arg1, 0x4);
+    if (sp8 == 0) {
+        sp10 = 1;
+    } else if (spC == 0) {
+        sp10 = -1;
+    } else {
+        sp10 = func_00007DA4(sp8, spC);
+    }
+    return sp10;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00006450);
 #endif
 
@@ -146,7 +181,17 @@ INCLUDE_ASM("nonmatchings/common_util_o0", func_0000493C);
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00006520);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+void func_000067B4(s32 arg0, void *arg1) {
+    s32 sp8;
+    void *spC;
+    sp8 = arg0;
+    spC = arg1;
+    func_00007DA4((u8 *) sp8, (u8 *) ((struct PackedU32At4 *) spC)->v);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_000067B4);
 #endif
 
@@ -158,7 +203,17 @@ INCLUDE_ASM("nonmatchings/common_util_o0", func_00004B5C);
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00006828);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+void func_000068F4(void *arg0, void *arg1) {
+    struct Unk68F4 *sp8;
+    void *spC;
+    sp8 = (struct Unk68F4 *) arg0;
+    spC = arg1;
+    func_00007DA4(sp8->a, (u8 *) (sp8->b + ((struct PackedU16 *) spC)->v));
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_000068F4);
 #endif
 
