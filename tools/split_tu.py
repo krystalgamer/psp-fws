@@ -48,6 +48,15 @@ def main():
         for lab in re.findall(r"^\s*(\.L[0-9A-Fa-f_]+):", text, re.M):
             label_owner[lab] = s.stem
         branches[s.stem] = set(re.findall(r"^\s*/\*[^*]*\*/\s+(?:b\w*|j)\s+[^\n]*?(\.L[0-9A-Fa-f_]+)\s*$", text, re.M))
+    # a function whose ELF symbol is an asm alias (`T f(...) __asm__("x");`, or a macro expanding to one)
+    for spec in specs:
+        name = spec.partition(":")[0]
+        if name not in addr:
+            text = "".join(f.read_text() for f in sorted(src_dir.glob("*.[ch]")))
+            m = re.search(rf"\b{name}\([^;{{]*\)\s*(?:__asm__\(\"(\w+)\"\)|(\w+))\s*;", text)
+            alias = m and (m[1] or next(iter(re.findall(rf"#\s*define\s+{m[2]}\s+__asm__\(\"(\w+)\"\)", text)), None))
+            if alias in addr:
+                addr[name] = addr[alias]
     cut_addrs = sorted(addr[spec.partition(":")[0]] for spec in specs)
 
     def piece(a):
@@ -127,7 +136,8 @@ def main():
         header = lines[:first]
         starts = []
         for name, cflags in cut_list:
-            idx = next(i for i, l in enumerate(lines) if f", {name});" in l or re.match(rf"^[^;]*\b{name}\([^;{{]*\)\s*\{{$", l))
+            # definitions start at column 0 (an indented `... f(...) {` is a call in a loop/if header)
+            idx = next(i for i, l in enumerate(lines) if f", {name});" in l or re.match(rf"^\w[^;]*\b{name}\([^;{{]*\)\s*\{{$", l))
             starts.append((idx, name, cflags))
         starts.sort()
         pieces = []

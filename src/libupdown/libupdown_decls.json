@@ -20,6 +20,7 @@
   "func_000028A0": "int func_000028A0(const char *s) LIBSYM_strlen;",
   "func_00002B14": "char *func_00002B14(const char *s, int c) LIBSYM_strchr;",
   "func_00002B44": "u8 *func_00002B44(u8 *arg0, u8 *arg1) LIBSYM_strcpy;",
+  "lu_toupper": "int lu_toupper(int c) __asm__(\"func_0000253C\");",
   "module_start": "s32 module_start(void);",
   "module_stop": "s32 module_stop(void);",
   "sceKernelGetSystemTimeLow": "M2C_UNK sceKernelGetSystemTimeLow();",

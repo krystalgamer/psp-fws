@@ -671,7 +671,19 @@ s32 func_00002700(const char *s1, const char *s2) {
     return *s1 - *(s2 - 1);
 }
 
-INCLUDE_ASM("nonmatchings/libupdown", func_00002780);
+int func_00002780(const char *s1, const char *s2)
+{
+	if (s1 == NULL || s2 == NULL) {
+		if (s1 == s2)
+			return 0;
+		return (s1 == NULL) ? -1 : 1;
+	}
+	while (lu_toupper(*s1) == lu_toupper(*s2++)) {
+		if (*s1++ == '\0')
+			return 0;
+	}
+	return lu_toupper(*s1) - lu_toupper(*(s2 - 1));
+}
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
@@ -809,7 +821,19 @@ char *func_00002EDC(char *dst, const char *src, int n)
 #endif
 
 #if FW_VERSION < 151
-INCLUDE_ASM("nonmatchings/libupdown", func_000029D4);
+int func_000029D4(const char *s1, const char *s2, int n)
+{
+	if (s1 == NULL || s2 == NULL) {
+		if (s1 == s2)
+			return 0;
+		return (s1 == NULL) ? -1 : 1;
+	}
+	while (--n >= 0 && lu_toupper(*s1) == lu_toupper(*s2++)) {
+		if (*s1++ == '\0')
+			return 0;
+	}
+	return (n < 0) ? 0 : lu_toupper(*s1) - lu_toupper(*(s2 - 1));
+}
 
 char *func_00002A98(char *dst, const char *src, int n)
 {

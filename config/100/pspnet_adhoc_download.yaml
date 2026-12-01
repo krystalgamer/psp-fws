@@ -15,6 +15,7 @@ options:
   cache_path: tmp/build/100/.splat_cache.pspnet_adhoc_download
   symbol_addrs_path:
     - config/100/symbol_addrs.pspnet_adhoc_download.txt
+    - config/100/func_starts.pspnet_adhoc_download.txt
     - tmp/build/100/prx_syms.pspnet_adhoc_download.txt
   reloc_addrs_path: [tmp/build/100/reloc_addrs.pspnet_adhoc_download.txt]
   asset_path: tmp/assets/100/pspnet_adhoc_download
@@ -53,6 +54,7 @@ segments:
     vram: 0x0
     subsegments:
       - [0x80, c, pspnet_adhoc_download]
+      - [0x1DA8, c, pspnet_adhoc_download_libc]
       - { start: 0x1F80, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x2088, type: prxpad, order: .text }
       - { start: 0x2090, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
