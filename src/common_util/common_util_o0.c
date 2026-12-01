@@ -3,9 +3,23 @@
 #include "common.h"
 #include "common_util_decls.h"
 
-#if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", func_00001FB8);
+#if FW_VERSION == 100
+s32 func_00001FB8(s32 arg0) {
+    s32 sp4;
+    if (arg0 != 0x101) {
+        sp4 = -1;
+    } else {
+        sp4 = 0;
+    }
+    return sp4;
+}
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/common_util_o0", func_00001FB8);
+#endif
+
+#if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00001FFC);
 
 INCLUDE_ASM("nonmatchings/common_util_o0", func_000024F8);
@@ -73,11 +87,44 @@ INCLUDE_ASM("nonmatchings/common_util_o0", func_000038BC);
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00004C88);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+void func_00005278(u16 *arg0, s32 arg1, s32 arg2) {
+    sceIoWrite(*arg0, arg1, arg2);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00005278);
+#endif
 
+#if FW_VERSION == 100
+u32 func_000052C0(void *arg0, s32 arg1, u32 arg2) {
+    void *spC;
+    u32 sp10;
+    u32 sp14;
+    spC = arg0;
+    if (M2C_AT(spC, s32, 0x8) == 0) {
+        sp14 = -1U;
+    } else {
+        if ((u32) M2C_AT(spC, u32, 0x8) < arg2) {
+            sp10 = M2C_AT(spC, u32, 0x8);
+        } else {
+            sp10 = arg2;
+        }
+        func_00007AF4(M2C_AT(spC, s32, 0x0) + M2C_AT(spC, s32, 0x4), arg1, sp10);
+        M2C_AT(spC, u32, 0x8) = (u32) (M2C_AT(spC, u32, 0x8) - sp10);
+        M2C_AT(spC, s32, 0x4) = (s32) (M2C_AT(spC, s32, 0x4) + sp10);
+        sp14 = sp10;
+    }
+    return sp14;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_000052C0);
+#endif
 
+#if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_000053A4);
 
 INCLUDE_ASM("nonmatchings/common_util_o0", func_000054FC);
@@ -215,11 +262,53 @@ INCLUDE_ASM("nonmatchings/common_util_o0", func_00009D78);
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00007914);
+#endif
 
+#if FW_VERSION == 100
+void func_00007968(s32 arg0) {
+    if (arg0 > 0) {
+        sceKernelDeleteVpl(arg0);
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00007968);
+#endif
 
+#if FW_VERSION == 100
+void *func_000079A4(s32 arg0) {
+    s32 sp4;
+    s32 sp8;
+    s32 spC;
+    void *sp10;
+    void *sp14;
+    void *sp18;
+    spC = arg0 + 0x20;
+    sp4 = func_00007914(spC);
+    if (sp4 < 0) {
+        sp18 = NULL;
+    } else {
+        sp8 = sceKernelTryAllocateVpl(sp4, spC, &sp10);
+        if (sp8 < 0) {
+            sp10 = NULL;
+        } else {
+            sp14 = sp10;
+            func_00007CD0(sp14, &D_00008B70);
+            M2C_AT(sp14, s32, 0x4) = sp4;
+            sp10 += 0x20;
+        }
+        sp18 = sp10;
+    }
+    return sp18;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_000079A4);
+#endif
 
+#if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00007A60);
 
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00007AF4);
@@ -229,11 +318,52 @@ INCLUDE_ASM("nonmatchings/common_util_o0", func_00007B88);
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00007C00);
 
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00007CD0);
+#endif
 
+#if FW_VERSION == 100
+s32 func_00007D44(char *arg0) {
+    s32 sp4;
+
+    sp4 = 0;
+    while (*arg0++ != 0) {
+        sp4 += 1;
+    }
+    return sp4;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00007D44);
+#endif
 
+#if FW_VERSION == 100
+s32 func_00007DA4(u8 *arg0, u8 *arg1) {
+    u8 *sp8;
+    u8 *spC;
+    s32 sp10;
+    s32 sp14;
+    sp8 = arg0;
+    spC = arg1;
+loop_1:
+    sp10 = *sp8 - *spC;
+    if (sp10 != 0) {
+        sp14 = sp10;
+    } else if (*sp8 == 0) {
+        sp14 = 0;
+    } else {
+        sp8 += 1;
+        spC += 1;
+        goto loop_1;
+    }
+    return sp14;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00007DA4);
+#endif
 
+#if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00007E40);
 
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00007F30);

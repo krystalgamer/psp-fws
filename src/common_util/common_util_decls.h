@@ -21,6 +21,16 @@ public:
 }
 #endif
 
+#ifdef __cplusplus
+/* a field at a byte offset, addressed like a struct member (-O0 code folds the offset into the load) */
+extern "C++" {
+template <class T, int N> struct PafAt { u8 pad[N]; T f; };
+template <class T> struct PafAt<T, 0> { T f; };
+}
+#define M2C_AT(expr, T, N) (((PafAt<T, N> *) (expr))->f)
+#endif
+
+
 struct Unk_sceVshCommonUtil_98E57F6D_0 {
     u8 unk0;
     u8 pad1[0x3];
@@ -44,6 +54,7 @@ struct RebootLock {
 extern s32 D_000080C0;
 extern s32 D_000080C4;
 extern func_ptr D_000088E8[];
+extern M2C_UNK D_00008B70;
 extern s32 D_00008BF0;
 extern s32 D_00008BF4;
 extern s32 D_00008BF8;
@@ -96,20 +107,34 @@ void func_00001D08(void);
 void func_00001D88(void *arg0);
 void func_00001DD8(void *arg0);
 void func_00001F44(struct Unk_sceVshCommonUtil_98E57F6D_0 *arg0);
+s32 func_00001FB8(s32 arg0);
 void func_000024A0(void *arg0);
+void func_00005278(u16 *arg0, s32 arg1, s32 arg2);
+u32 func_000052C0(void *arg0, s32 arg1, u32 arg2);
+s32 func_00007914(s32);
+void func_00007968(s32 arg0);
+void *func_000079A4(s32 arg0);
+M2C_UNK func_00007AF4(s32, s32, u32);
+M2C_UNK func_00007CD0(void *, M2C_UNK *);
+s32 func_00007D44(char *arg0);
+s32 func_00007DA4(u8 *arg0, u8 *arg1);
 void func_00008378(void);
 M2C_UNK func_000083D0(...);
 M2C_UNK func_00009F60(...);
 s32 module_start(void);
 s32 module_stop(void);
 s32 sceIoClose(s32);
+M2C_UNK sceIoWrite(u16, s32, s32);
 s32 sceKernelClearEventFlag(s32, u32);
 s32 sceKernelCreateEventFlag(void *, u32, u32, void *);
 s32 sceKernelDeleteEventFlag(s32);
+M2C_UNK sceKernelDeleteVpl(s32);
+s32 sceKernelFreeVpl(s32, s32);
 s32 sceKernelPowerLock(s32);
 s32 sceKernelPowerUnlock(s32);
 s32 sceKernelResumeDispatchThread(s32);
 s32 sceKernelSuspendDispatchThread(void);
+s32 sceKernelTryAllocateVpl(s32, s32, void **);
 s32 sceKernelWaitEventFlag(s32, u32, s32, void *, void *);
 M2C_UNK scePowerCancelRequest(...);
 M2C_UNK sceRegCloseCategory(s32);
