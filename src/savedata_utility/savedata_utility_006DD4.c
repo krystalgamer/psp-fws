@@ -1041,7 +1041,19 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", _ZN3paf12SurfaceRCPtrINS_7Su
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00000AF0);
+#if FW_VERSION == 250 || FW_VERSION == 260 || FW_VERSION == 271
+INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", _ZN4VStr6AssignEPKc);
+#else
+void VStr::Assign(const char *s) {
+    s32 n;
+
+    n = 0;
+    if (s != NULL) {
+        n = sce_paf_private_strlen((s32) s);
+    }
+    Assign(s, n);
+}
+#endif
 #endif
 
 #if FW_VERSION >= 282

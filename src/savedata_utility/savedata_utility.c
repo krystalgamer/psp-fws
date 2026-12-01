@@ -474,7 +474,19 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_000008EC);
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility", func_00000AF0);
+#if FW_VERSION == 250 || FW_VERSION == 260 || FW_VERSION == 271
+INCLUDE_ASM("nonmatchings/savedata_utility", _ZN4VStr6AssignEPKc);
+#else
+void VStr::Assign(const char *s) {
+    s32 n;
+
+    n = 0;
+    if (s != NULL) {
+        n = sce_paf_private_strlen((s32) s);
+    }
+    Assign(s, n);
+}
+#endif
 
 VStr &VStr::Assign(const char *s, s32 n) {
     if (this->buf != &PRX_ZERO) {
