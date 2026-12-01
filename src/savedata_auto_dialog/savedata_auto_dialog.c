@@ -3847,7 +3847,20 @@ void func_0000E3E0(s32 *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000E400);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000E478);
+VWStr &VWStr::Append(const u16 *s, s32 n) {
+    u16 *p = (u16 *) sce_paf_private_malloc2((this->len + n + 1) << 1);
+    s32 newLen = this->len + n;
+
+    sce_paf_private_memcpy(p, (void *) this->buf, this->len << 1);
+    sce_paf_private_memcpy(p + this->len, (void *) s, n << 1);
+    p[this->len + n] = 0;
+    if (this->buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    this->buf = p;
+    this->len = newLen;
+    return *this;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000E544);
 

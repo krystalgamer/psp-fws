@@ -316,3 +316,4 @@ _ZN14Class_00020138D0Ev = 0x0001084C; // type:func
 _ZN12Str_0000053CD1Ev = 0x0000053C; // type:func
 _ZN12Str_00003AACD1Ev = 0x00003AAC; // type:func
 _ZN4VStraSERKS_ = 0x00009FD0; // type:func
+_ZN5VWStr6AppendEPKti = 0x0000E478; // type:func

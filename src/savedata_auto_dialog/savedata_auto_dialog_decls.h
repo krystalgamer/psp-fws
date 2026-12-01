@@ -449,6 +449,16 @@ public:
 };
 #endif
 
+#ifdef __cplusplus
+/* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */
+class VWStr {
+public:
+    u16 *buf;
+    s32 len;
+    VWStr &Append(const u16 *s, s32 n);
+};
+#endif
+
 typedef float f32;
 
 #ifndef __cplusplus
@@ -484,6 +494,7 @@ typedef struct PhHandler PhHandler;
 typedef struct Str_0000053C Str_0000053C;
 typedef struct Str_00003AAC Str_00003AAC;
 typedef struct VStr VStr;
+typedef struct VWStr VWStr;
 struct Class_0001F5F8 {
     void *vptr;
 };
@@ -592,6 +603,9 @@ struct Str_00003AAC {
     void *vptr;
 };
 struct VStr {
+    void *vptr;
+};
+struct VWStr {
     void *vptr;
 };
 #endif
