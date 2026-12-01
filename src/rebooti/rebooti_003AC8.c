@@ -64,7 +64,83 @@ s32 func_00003BCC(s32 arg0, SceLoadCoreExecFileInfo *arg1, s32 *arg2) {
     return var_v0;
 }
 
-INCLUDE_ASM("nonmatchings/rebooti_003AC8", func_00003C8C);
+typedef struct {
+    u32 magic;
+    u16 modAttribute;
+    u16 compAttribute;
+    u8 pad8[0x1F];
+    s8 nSegments;
+    u32 elfSize;
+    u32 pspSize;
+    u32 bootEntry;
+    s32 modInfoOffset;
+    u32 bssSize;
+    s16 segAlign[4];
+    u32 segAddr[4];
+    u32 segSize[4];
+} RbPspHeader;
+
+static __inline__ void rbCalcCodeSize(RbPspHeader *hdr, SceLoadCoreExecFileInfo *execInfo) {
+    s32 i;
+
+    execInfo->elfType = 1;
+    execInfo->modCodeSize = 0;
+    for (i = 0; i < hdr->nSegments; i++)
+        execInfo->modCodeSize = execInfo->modCodeSize + hdr->segSize[i] + hdr->segAlign[i];
+}
+
+s32 func_00003C8C(RbPspHeader *hdr, SceLoadCoreExecFileInfo *execInfo) {
+    u32 newSize;
+    s32 ret;
+
+    execInfo->isDecrypted = 0;
+    if ((u32)hdr & 0x3F) {
+        Kprintf("../loadcore/loadelf.c:%s:no align\n", "CheckPspCompress");
+        return 0;
+    }
+    if (hdr->magic == 0x5053507E) {
+        execInfo->execSize = hdr->pspSize;
+        execInfo->modInfoAttribute = hdr->modAttribute;
+        execInfo->decSize = hdr->elfSize;
+        execInfo->execSize = hdr->pspSize;
+        execInfo->execAttribute = hdr->compAttribute;
+        execInfo->entryAddr = hdr->bootEntry;
+        if (hdr->modInfoOffset < 0) {
+            execInfo->isKernelMod = 0;
+            execInfo->moduleInfoOffset = hdr->modInfoOffset & 0x7FFFFFFF;
+        } else {
+            execInfo->isKernelMod = 1;
+            execInfo->moduleInfoOffset = hdr->modInfoOffset;
+        }
+        execInfo->bssSize = hdr->bssSize;
+        if (execInfo->modeAttribute & 1) {
+            rbCalcCodeSize(hdr, execInfo);
+        } else if ((execInfo->execAttribute & 1) && execInfo->topAddr == NULL) {
+            rbCalcCodeSize(hdr, execInfo);
+        } else {
+            ret = ((s32 (*)(RbPspHeader *, SceLoadCoreExecFileInfo *, u32 *))func_00003BCC)(hdr, execInfo, &newSize);
+            if (ret < 0) {
+                Kprintf("../loadcore/loadelf.c:%s:PspUncompress failed: 0x%08x\n", "CheckPspCompress", ret);
+                return ret;
+            }
+            if (ret == 0x8002013A) {
+                if (D_00015464 != NULL) {
+                    ret = ((s32 (*)(RbPspHeader *, u32, u32 *))D_00015464)(hdr, execInfo->execSize, &newSize);
+                    func_00003BB4(execInfo, ret);
+                    return ret;
+                }
+                Kprintf("../loadcore/loadelf.c:%s:Cannot Get Length\n", "CheckPspCompress");
+                return 0;
+            }
+            if (ret == 0)
+                return 0;
+            return ret;
+        }
+    } else {
+        execInfo->execSize = 0;
+    }
+    return 0;
+}
 
 s32 func_00003ED8(SceHeader *hdr) {
     s32 size;
