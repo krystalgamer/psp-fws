@@ -2051,7 +2051,7 @@ s32 df_rename(SceIoIob *iob, const char *name, const char *newName, s32 arg) {
 }
 
 #if FW_VERSION < 282
-s32 func_00001F98(void) {
+s32 func_00001F98() { /* no prototype: 1.50 func_00003908 passes arguments */
     return 0x80020325;
 }
 
@@ -2331,7 +2331,11 @@ INCLUDE_ASM("nonmatchings/fatmsmod", func_000038A0);
 
 INCLUDE_ASM("nonmatchings/fatmsmod", func_000038D4);
 
-INCLUDE_ASM("nonmatchings/fatmsmod", func_00003908);
+s32 func_00003908(s32 arg0, s32 arg1) {
+    u8 buf[16];
+
+    return func_00001F98(arg0, arg1, buf);
+}
 
 void func_00003924(s32 arg0) {
     func_00001FA4(arg0);

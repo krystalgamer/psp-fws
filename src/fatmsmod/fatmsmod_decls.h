@@ -629,7 +629,7 @@ char *func_00001A18(char *s);
 s32 func_00001CD0_v151(u32 attr);
 s32 func_00001CD8(u32 attr);
 s32 func_00001DCC(FatmsPrivate *priv, SceIoDirent *dirent);
-s32 func_00001F98(void);
+s32 func_00001F98();
 s32 func_00001FA4(s32);
 s32 func_000026FC(void);
 M2C_UNK func_00002708();
