@@ -97,7 +97,7 @@ INCLUDE_ASM("nonmatchings/hpremote", func_000003D4);
 #endif
 
 #if FW_VERSION < 310
-void func_000001FC(s32 connected) {
+void func_000001FC(s32 connected, s32 arg1) {
     D_00002080.unk1A6 = connected;
     if (connected != 0) {
         sceKernelSetEventFlag(D_00002080.evf, 1);
@@ -496,7 +496,25 @@ s32 sceHprmResume(void) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 350
+#if FW_VERSION >= 103 && FW_VERSION < 330
+s32 sceHprmResume(void) {
+    s32 power;
+
+    sceSysregUartClkEnable(4);
+    func_000001B8();
+    sceKernelSetEventFlag(D_00002080.evf, 8);
+    power = sceSysconGetHRPowerStatus();
+    D_00002080.unk1A7 = power;
+    if (power != 0)
+        sceKernelSetEventFlag(D_00002080.evf, 4);
+    else
+        sceKernelClearEventFlag(D_00002080.evf, ~4);
+    func_000001FC(sceSysconGetHPConnect(), 0);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 330 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/hpremote", sceHprmResume);
 #endif
 
