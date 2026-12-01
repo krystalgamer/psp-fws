@@ -20,7 +20,7 @@ Class_000B3DE0::~Class_000B3DE0() {
     }
 }
 /* back from the D0 thunk's .gnu.linkonce.t section */
-__asm__(".previous");
+__asm__(".previous\n");
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_0577F8", func_000579C8);
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_0577F8", func_00057A24);

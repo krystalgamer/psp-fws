@@ -3537,7 +3537,7 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_044E48", func_00056C68);
 Class_000B3D80::~Class_000B3D80() {
 }
 /* back from the D0 thunk's .gnu.linkonce.t section */
-__asm__(".previous");
+__asm__(".previous\n");
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_044E48", func_00056D64);
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_044E48", func_00056DC0);

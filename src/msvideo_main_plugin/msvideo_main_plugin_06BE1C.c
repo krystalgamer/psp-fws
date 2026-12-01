@@ -41,7 +41,7 @@ Class_000B4698::~Class_000B4698() {
     this->unk200 = 0;
 }
 /* back from the D0 thunk's .gnu.linkonce.t section */
-__asm__(".previous");
+__asm__(".previous\n");
 #endif
 
 #if FW_VERSION == 352

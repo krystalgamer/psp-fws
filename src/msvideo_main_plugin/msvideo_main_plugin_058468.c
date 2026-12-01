@@ -2705,7 +2705,7 @@ Class_000B4618::~Class_000B4618() {
 }
 
 /* cc1plus left the D0 thunk's .gnu.linkonce.t section current: the next asm functions go back to D0's */
-__asm__(".previous");
+__asm__(".previous\n");
 
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_058468", D_000B45B8);
 

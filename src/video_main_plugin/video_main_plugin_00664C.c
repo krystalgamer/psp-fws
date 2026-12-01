@@ -4058,7 +4058,7 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_00664C", func_00013228);
 Class_00052C68::~Class_00052C68() {
 }
 /* back from the D0 thunk's .gnu.linkonce.t section */
-__asm__(".previous");
+__asm__(".previous\n");
 INCLUDE_ASM("nonmatchings/video_main_plugin_00664C", func_00013300);
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_00664C", func_000133AC);
