@@ -1,5 +1,6 @@
 /* lang: c++ */
-/* cflags: -O2 */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "dialogmain_decls.h"
 
@@ -519,7 +520,11 @@ void func_0000130C(void) {
     sce_paf_private_bsearch();
 }
 #else
-INCLUDE_ASM("nonmatchings/dialogmain", func_000010D4);
+Str_000010D4::~Str_000010D4() {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -1867,7 +1872,11 @@ void func_00005A40(s32 *arg0, s32 *arg1) {
 #endif
 
 #if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/dialogmain", func_000059C0);
+Str_000059C0::~Str_000059C0() {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/dialogmain", func_000059F0);
 #endif
