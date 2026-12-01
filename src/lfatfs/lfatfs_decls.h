@@ -277,7 +277,24 @@ s32 sceKernelWaitSema(SceUID semaid, s32 signal, u32 *timeout);
 s32 sceKernelSignalSema(SceUID semaid, s32 signal);
 s32 sceKernelPowerLock(s32);
 s32 sceKernelPowerUnlock(s32);
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
+/* 1.02/1.03: power lock taken only after a successful wait */
+static inline s32 wait_sema(SceUID sema) {
+    s32 ret = sceKernelWaitSema(sema, 1, NULL);
+
+    if (ret != 0) {
+        Kprintf(D_0000CF5C, D_0000CF6C, ret);
+    } else {
+        sceKernelPowerLock(0);
+    }
+    return ret;
+}
+
+static inline void signal_sema(SceUID sema) {
+    sceKernelSignalSema(sema, 1);
+    sceKernelPowerUnlock(0);
+}
+#elif FW_VERSION < 150
 static inline s32 wait_sema(SceUID sema) {
     s32 ret = sceKernelWaitSema(sema, 1, NULL);
 
@@ -419,9 +436,11 @@ extern s32 D_0000D72C;
 extern char D_0000D874[];
 extern char D_0000D8C0[];
 extern M2C_UNK D_0000D8C0_v102;
+extern SceUID D_0000D904;
 extern volatile SceUID D_0000D910;
 extern s32 D_0000D980;
 extern s32 D_0000D984;
+extern SceUID D_0000D9C4;
 extern M2C_UNK D_0000DA50;
 extern char D_0000DA98[];
 extern char D_0000DB20[];
