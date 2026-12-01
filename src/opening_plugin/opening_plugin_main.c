@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* cflags[100]: -O2 -fno-merge-constants -ffunction-sections */
 /* cflags: -Os -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -69,9 +70,20 @@ INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_00003ECC);
 INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_000013E0);
 
 INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_000013E4);
+#else
+// symbol: func_00000258
+
+void func_00000258(paf::PhModel *model) {
+    char name[0x40];
+
+    sce_paf_private_snprintf(name, sizeof(name), "mdl_%02d", ++D_000017E0);
+    func_000001D0(model, name);
+}
 #endif
 
+#if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000258);
+#endif
 
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_000002AC);
 
@@ -81,7 +93,35 @@ INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_00003F04);
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_000005A0);
 #endif
 
+#if FW_VERSION == 100
+// symbol: func_00000570
+void func_00000570(void) {
+    s32 flags;
+    s32 cur;
+    s32 req;
+
+    flags = D_00001780;
+    cur = flags;
+    if (flags == 0 || flags == 0x80) {
+        req = D_000017F8;
+        if (req & 0x78) {
+            if (D_0000177C != 0) {
+                ((void (*)(s32)) D_0000177C)(0);
+                D_0000177C = 0;
+                cur = D_00001780;
+            }
+            if (cur == 0) {
+                paf::View::Unload(D_000017DC, NULL);
+            }
+        } else if (req & 0x4) {
+            D_00001780 = flags | 0x20;
+            func_000002AC(D_00001434, D_00001420);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000570);
+#endif
 
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000630);
 
@@ -95,7 +135,21 @@ INCLUDE_ASM("nonmatchings/opening_plugin_main", func_000006D0);
 
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_000006F8);
 
+#if FW_VERSION == 100
+// symbol: func_00000720
+
+void func_00000720(void) {
+    D_00001780 = (D_00001780 & ~0x20) | 0x100;
+    D_00001774->DestroyWidget();
+    D_00001774 = NULL;
+    if (D_0000177C != 0) {
+        ((void (*)(s32)) D_0000177C)(1);
+        D_0000177C = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000720);
+#endif
 
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000888);
@@ -160,14 +214,14 @@ void func_0000076C(void) {
 
 #if FW_VERSION == 100
 void func_0000076C(void) {
-    s32 temp_v0;
-    void *temp_v0_2;
+    paf::View *topmenu;
+    TopMenuIface *iface;
 
-    temp_v0 = ((s32) paf::View::Find((char const*) ("topmenu_plugin")));
-    if (temp_v0 != 0) {
-        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
-        if (temp_v0_2 != NULL) {
-            M2C_FIELD(temp_v0_2, M2C_UNK (**)(M2C_UNK), 0x18)(0xA);
+    topmenu = (paf::View *) paf::View::Find("topmenu_plugin");
+    if (topmenu != NULL) {
+        iface = (TopMenuIface *) topmenu->GetInterface(1);
+        if (iface != NULL) {
+            iface->unk18(0xA);
         }
     }
 }
@@ -192,9 +246,44 @@ void func_00000790(void) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/opening_plugin_main", func_000007D8);
+#if FW_VERSION == 100
+// symbol: func_000007D8
 
+void func_000007D8(void) {
+    paf::View *view;
+    OpeningIface *iface;
+
+    view = (paf::View *) paf::View::Find(D_00001468);
+    if (view != NULL) {
+        iface = (OpeningIface *) view->GetInterface(1);
+        if (iface != NULL) {
+            iface->unk24(1, 0.0f);
+            iface->unk30(0, 0.0f);
+        }
+    }
+}
+#else
+INCLUDE_ASM("nonmatchings/opening_plugin_main", func_000007D8);
+#endif
+
+#if FW_VERSION < 201
+// symbol: func_00000840
+
+void func_00000840(void) {
+    paf::View *view;
+    OpeningIface *iface;
+
+    view = (paf::View *) paf::View::Find(D_00001468);
+    if (view != NULL) {
+        iface = (OpeningIface *) view->GetInterface(1);
+        if (iface != NULL) {
+            iface->unk28(1, 0.0f);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000840);
+#endif
 
 INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_00001468);
 
@@ -314,13 +403,81 @@ INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_0000169C);
 
 INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_000016A0);
 
+#if FW_VERSION == 100
+// symbol: func_0000088C
+
+void func_0000088C(void) {
+    paf::View *view;
+    OpeningIface *iface;
+
+    view = (paf::View *) paf::View::Find(D_00001468);
+    if (view != NULL) {
+        iface = (OpeningIface *) view->GetInterface(1);
+        if (iface != NULL) {
+            iface->unk24(0, 500.0f);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_0000088C);
+#endif
 
+#if FW_VERSION == 100
+// symbol: func_000008F0
+
+void func_000008F0(void) {
+    paf::View *view;
+    OpeningIface *iface;
+
+    view = (paf::View *) paf::View::Find(D_00001468);
+    if (view != NULL) {
+        iface = (OpeningIface *) view->GetInterface(1);
+        if (iface != NULL) {
+            iface->unk28(0, 500.0f);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_000008F0);
+#endif
 
+#if FW_VERSION < 201
+// symbol: func_0000093C
+
+void func_0000093C(void) {
+    paf::View *view;
+    OpeningIface *iface;
+
+    view = (paf::View *) paf::View::Find(D_00001468);
+    if (view != NULL) {
+        iface = (OpeningIface *) view->GetInterface(1);
+        if (iface != NULL) {
+            iface->unk34(1, 0.0f);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_0000093C);
+#endif
 
+#if FW_VERSION < 201
+// symbol: func_00000988
+
+void func_00000988(void) {
+    paf::View *view;
+    OpeningIface *iface;
+
+    view = (paf::View *) paf::View::Find(D_00001468);
+    if (view != NULL) {
+        iface = (OpeningIface *) view->GetInterface(1);
+        if (iface != NULL) {
+            iface->unk34(0, 0.0f);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000988);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_000009B0);
@@ -464,25 +621,11 @@ Str_00000EA8::~Str_00000EA8() {
     }
 }
 
-#if FW_VERSION < 282
 template <> paf::MiconRCPtr<Mp_00000F48>::MiconRCPtr(Mp_00000F48 *p) : ptr(p) {
     AddRef();
 }
 
-void func_00000E08(s32 arg0, s32 arg1) {
-    s32 var_v0;
-
-    var_v0 = 0;
-    if (arg1 != 0) {
-        var_v0 = sce_paf_private_strlen(arg1);
-    }
-    ((VStr *) arg0)->Assign((const char *) arg1, var_v0);
-}
-#else
-template <> paf::MiconRCPtr<Mp_00000F48>::MiconRCPtr(Mp_00000F48 *p) : ptr(p) {
-    AddRef();
-}
-
+#if FW_VERSION >= 282
 void func_00000EF8(s32 arg0, s32 arg1) {
     s32 var_v0;
 
