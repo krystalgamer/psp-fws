@@ -328,7 +328,22 @@ s32 sceAudioGetChannelRestLen(u32 chanId) {
         return 0x80260003;
     return g_audio.chans[chanId].curSampleCnt + g_audio.chans[chanId].unk10 * g_audio.chans[chanId].sampleCount;
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 260
+s32 sceAudioGetChannelRestLen(u32 chanId) {
+    s32 len;
+
+    if (chanId >= 9)
+        return 0x80260003;
+    len = g_audio.chans[chanId].curSampleCnt;
+    if (g_audio.chans[chanId].unk10 != 0)
+        len += g_audio.chans[chanId].sampleCount;
+    return len;
+}
+#endif
+
+#if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/audio", sceAudioGetChannelRestLen);
 #endif
 
