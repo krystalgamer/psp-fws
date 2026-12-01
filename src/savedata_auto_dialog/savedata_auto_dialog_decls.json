@@ -244,11 +244,6 @@
   "func_00008D1C": "void func_00008D1C(M2C_UNK **arg0);",
   "func_00008D2C": "void func_00008D2C(s32 **arg0);",
   "func_00008E48": "#if FW_VERSION == 100\ns32 func_00008E48(void *arg0, u32 arg1);\n#endif",
-  "func_0000912C": "void func_0000912C(M2C_UNK **arg0);",
-  "func_00009154": "void func_00009154(M2C_UNK **arg0);",
-  "func_0000917C": "void func_0000917C(M2C_UNK **arg0);",
-  "func_000091A4": "void func_000091A4(M2C_UNK **arg0);",
-  "func_000091CC": "void func_000091CC(s32 **arg0);",
   "func_00009204": "s32 func_00009204(s32);",
   "func_00009220": "s32 func_00009220(s32 arg0);",
   "func_0000927C": "s32 func_0000927C(s32);",
@@ -280,7 +275,6 @@
   "func_00009F18": "s32 func_00009F18(s32, s32, s32, s32);",
   "func_00009F64": "void func_00009F64(s32 arg0, s32 arg1);",
   "func_00009F80": "void func_00009F80(s32 arg0, s32 arg1);",
-  "func_00009FF0": "void func_00009FF0(M2C_UNK **arg0);",
   "func_0000A064": "void func_0000A064(M2C_UNK **arg0);",
   "func_0000A074": "void func_0000A074(s32 **arg0);",
   "func_0000A174": "s32 func_0000A174();",
@@ -694,6 +688,7 @@
   "sce_paf_private_qsort": "M2C_UNK sce_paf_private_qsort();"
  },
  "types": {
+  "Class_0001FDF8": "#ifdef __cplusplus\n/* vtable _ZTV14Class_0001FDF8 is data (vptr = label - 8 + 8) */\nclass Class_0001FDF8 {\npublic:\n    Class_0001FDF8();\n    virtual ~Class_0001FDF8();\n    void Init() __asm__(\"func_00009204\");\n    void Clear() __asm__(\"func_00009220\");\n};\n#endif",
   "0_cxx_calls": "#ifdef __cplusplus\nnamespace paf {\nclass PhHandler {\npublic:\n    int KillTimerCB(int);\n    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);\n};\n}\nnamespace vsh {\nclass MessageDialog {\npublic:\n    int HideDelete();\n};\n}\nenum Locale {};\nextern \"C++\" {\nnamespace vsh {\n    int GetString_Back(Locale);\n    int GetString_Enter(Locale);\n    int GetString_Option(Locale);\n}\n}\nextern \"C++\" {\nnamespace vsh {\n    RetByValue SetButtonNavigationString_Back(wchar_t const*);\n    RetByValue SetButtonNavigationString_Enter(wchar_t const*);\n    RetByValue SetButtonNavigationString_Option(wchar_t const*);\n}\n}\n#endif",
   "Class_0001F5F8": "#ifdef __cplusplus\n/* vtable _ZTV14Class_0001F5F8 is data (vptr = label - 8 + 8) */\nclass Class_0001F5F8 : public Class_00020010 {\npublic:\n    virtual ~Class_0001F5F8();\n};\n#endif",
   "Class_0001F5F8_2": "#ifdef __cplusplus\n/* vtable _ZTV16Class_0001F5F8_2 is data (vptr = label - 8 + 8) */\nclass Class_0001F5F8_2 {\npublic:\n    virtual ~Class_0001F5F8_2();\n};\n#endif",

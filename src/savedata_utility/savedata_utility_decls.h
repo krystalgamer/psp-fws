@@ -13,6 +13,36 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
+/* member objects (non-virtual dtors, called as D1 on this+offset); methods keep their func_ names */
+class SuMem_00012980 {
+public:
+    ~SuMem_00012980();
+    void Clear() __asm__("func_00012AF0");
+    u8 pad[0x10];
+};
+class SuMem_00012A0C {
+public:
+    ~SuMem_00012A0C();
+    u8 pad[0x10];
+};
+class SuMem_00012A5C {
+public:
+    ~SuMem_00012A5C();
+    void Clear() __asm__("func_00012A9C");
+};
+class SuMem_00011F6C {
+public:
+    ~SuMem_00011F6C();
+    void Clear() __asm__("func_00011FAC");
+};
+class SuMem_00000464 {
+public:
+    ~SuMem_00000464();
+    u8 pad[0xC];
+};
+#endif
+
+#ifdef __cplusplus
 class SuObj {
 public:
     virtual ~SuObj();
@@ -82,6 +112,11 @@ public:
     virtual void vfunc08();
 #endif
     virtual ~Class_000119A0();
+#if FW_VERSION < 271
+    SuMem_00012A0C unk4;
+    u8 pad14[0x10];
+    SuMem_00011F6C unk24;
+#endif
 };
 #endif
 
@@ -89,7 +124,8 @@ public:
 /* vtable _ZTV14Class_0001FD00 is data (vptr = label - 8 + 8) */
 class Class_0001FD00 {
 public:
-    u8 pad4[0x10];
+    SuMem_00000464 unk4;
+    s32 unk10;
     SuObj *unk14;
     SuObj *unk18;
     SuObj *unk1C;
@@ -100,6 +136,7 @@ public:
     SuObj *unk30;
     Class_0001FD00();
     virtual ~Class_0001FD00();
+    void Release() __asm__("func_00010A8C");
 };
 #endif
 
@@ -107,7 +144,21 @@ public:
 /* vtable _ZTV14Class_000202C8 is data (vptr = label - 8 + 8) */
 class Class_000202C8 {
 public:
+    Class_000202C8();
     virtual ~Class_000202C8();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0001FC98 is data (vptr = label - 8 + 8) */
+class Class_0001FC98 : public Class_000202C8 {
+public:
+    Class_0001FC98();
+    virtual ~Class_0001FC98();
+
+    u8 pad4[0x2C];
+    s32 unk30;
+    s8 unk34;
 };
 #endif
 
@@ -222,7 +273,10 @@ public:
 /* dtor still asm/m2c (not trivial) */
 class Class_000250E0 {
 public:
+    Class_000250E0();
     virtual ~Class_000250E0();
+    void Init() __asm__("func_00008E24");
+    void Clear() __asm__("func_00008E40");
 };
 #endif
 
@@ -255,6 +309,10 @@ public:
 class Class_00025138 {
 public:
     virtual ~Class_00025138();
+    s32 unk4;
+    SuMem_00012980 unk8;
+    SuMem_00012A0C unk18;
+    SuMem_00012A5C unk28;
 };
 #endif
 
@@ -295,7 +353,7 @@ public:
             delete unk1C;
             unk1C = 0;
         }
-#if FW_VERSION >= 150
+#if FW_VERSION >= 102
         tex = 0;
 #endif
     }
@@ -386,6 +444,8 @@ public:
 class Class_000252B8 {
 public:
     virtual ~Class_000252B8();
+    void Clear() __asm__("func_0000E454");
+    SuMem_00000464 unk4;
 };
 #endif
 
@@ -1248,6 +1308,11 @@ typedef struct Class_000279C8 Class_000279C8;
 typedef struct MessageDialog MessageDialog;
 typedef struct PhHandler PhHandler;
 typedef struct PhXmList PhXmList;
+typedef struct SuMem_00000464 SuMem_00000464;
+typedef struct SuMem_00011F6C SuMem_00011F6C;
+typedef struct SuMem_00012980 SuMem_00012980;
+typedef struct SuMem_00012A0C SuMem_00012A0C;
+typedef struct SuMem_00012A5C SuMem_00012A5C;
 typedef struct SuObj SuObj;
 typedef struct UnkPolyObj UnkPolyObj;
 struct Class_000119A0 {
@@ -1275,7 +1340,8 @@ struct Class_0001FC80 {
 };
 struct Class_0001FD00 {
     void *vptr;
-    u8 pad4[0x10];
+    u8 pad4[0xC];
+    s32 unk10;
     SuObj *unk14;
     SuObj *unk18;
     SuObj *unk1C;
@@ -1316,7 +1382,8 @@ struct Class_00024390 {
 };
 struct Class_000243B0 {
     void *vptr;
-    u8 pad4[0x10];
+    u8 pad4[0xC];
+    s32 unk10;
     SuObj *unk14;
     SuObj *unk18;
     SuObj *unk1C;
@@ -1399,6 +1466,7 @@ struct Class_00025100 {
 };
 struct Class_00025138 {
     void *vptr;
+    s32 unk4;
 };
 struct Class_00025148 {
     void *vptr;
@@ -1476,6 +1544,21 @@ struct PhHandler {
     void *vptr;
 };
 struct PhXmList {
+    void *vptr;
+};
+struct SuMem_00000464 {
+    void *vptr;
+};
+struct SuMem_00011F6C {
+    void *vptr;
+};
+struct SuMem_00012980 {
+    void *vptr;
+};
+struct SuMem_00012A0C {
+    void *vptr;
+};
+struct SuMem_00012A5C {
     void *vptr;
 };
 struct SuObj {
@@ -1593,7 +1676,6 @@ M2C_UNK D_0001F2D4(...);
 M2C_UNK Job_Cancel(M2C_UNK, s32);
 s32 Job_Start(M2C_UNK, M2C_UNK *, void *, M2C_UNK, M2C_UNK, M2C_UNK *);
 s32 Job_isCanceled(s32);
-void _ZN14Class_000119A0D2Ev(M2C_UNK **arg0);
 void _ZN14Class_0001F6D0C1Ei(s32 arg0, s32 arg1);
 void _ZN14Class_0001F6D0D0Ev(M2C_UNK **arg0);
 void _ZN14Class_0001F6D0D1Ev(M2C_UNK **arg0);
@@ -1620,7 +1702,6 @@ void _ZN14Class_00024FC8C1Eii(M2C_UNK **arg0, s32 arg1, s32 arg2);
 void _ZN14Class_00024FC8C2Eii(M2C_UNK **arg0, s32 arg1, s32 arg2);
 void _ZN14Class_000250E0D0Ev(M2C_UNK **arg0);
 void _ZN14Class_000250E0D1Ev(M2C_UNK **arg0);
-void _ZN14Class_000250E0D2Ev(M2C_UNK **arg0);
 void _ZN14Class_000250F0D0Ev(s32 **arg0);
 void _ZN14Class_000250F0D1Ev(M2C_UNK **arg0);
 M2C_UNK _ZN14Class_000250F0D2Ev(M2C_UNK);
@@ -1696,7 +1777,6 @@ u8 func_000001D8(void);
 void func_000003B8(s32 arg0);
 void func_000003D8(void);
 void func_00000440(s32 arg0);
-s32 func_00000464(s32);
 void func_00000494(void *arg0);
 void func_000004D8(void *arg0);
 s32 func_000008A4(void *arg0);
@@ -1893,9 +1973,6 @@ s32 func_00008754(void *arg0, s32 arg1);
 #if FW_VERSION == 100
 s32 func_00008A68(void *arg0, u32 arg1);
 #endif
-void func_00008D4C(s32 **arg0);
-void func_00008D74(M2C_UNK **arg0);
-void func_00008D9C(M2C_UNK **arg0);
 s32 func_00008E24(s32);
 s32 func_00008E40(s32 arg0);
 s32 func_00008E9C(s32, s32, s32);
@@ -1916,11 +1993,8 @@ s32 func_00009910(void);
 s32 func_0000998C(s32 arg0);
 s32 func_000099E8(s32 arg0);
 s32 func_00009AEC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_00009B04(s32 **arg0);
 void func_00009C84(M2C_UNK **arg0);
 void func_00009C94(M2C_UNK **arg0);
-void func_00009E50(M2C_UNK **arg0);
-void func_00009EA4(M2C_UNK **arg0);
 void func_00009EFC(void *arg0, s32 arg1);
 void func_0000A108(s32 arg0);
 s32 func_0000A114(void);
@@ -1931,7 +2005,6 @@ s32 func_0000A290(s32 arg0);
 void func_0000A2E0(void *arg0);
 s32 func_0000A378(void *arg0, u32 arg1);
 void func_0000A428(void *arg0);
-void func_0000A610(s32 **arg0);
 void func_0000A8E8(void *arg0);
 void func_0000A930(void);
 void func_0000A938(void);
@@ -2033,8 +2106,6 @@ u32 func_0000F9CC(void *arg0, u32 arg1);
 M2C_UNK func_0000FAF4(...);
 void func_0000FBB4(void **arg0);
 void ***func_0000FC68(void ***arg0, void *arg1, void **arg2);
-void func_0000FCD0(void *arg0);
-void func_0000FD0C(void *arg0);
 void func_0000FD48(M2C_UNK **arg0);
 void func_0000FD70(M2C_UNK **arg0);
 s32 func_0000FE18(void *arg0);
@@ -2081,12 +2152,9 @@ void func_00011150(s32 arg0);
 void func_000112D4(M2C_UNK **arg0);
 void func_000112FC(M2C_UNK **arg0);
 s32 func_00011324(s32);
-void func_0001134C(s32 **arg0);
-void func_00011374(s32 **arg0);
 M2C_UNK func_000113AC(s32);
 M2C_UNK func_000113C4(s32);
 s32 func_00011584(s32, s32, s32, s32, s32);
-void func_000116F0(M2C_UNK **arg0);
 s32 func_000117A8(s32);
 void func_00011968(M2C_UNK **arg0);
 void func_00011978(M2C_UNK **arg0);
@@ -2097,7 +2165,6 @@ void func_00011D68(M2C_UNK **arg0);
 void func_00011DD4(s32 arg0, s32 arg1, s32 *arg2);
 s32 func_00011EB8(s32 arg0, u32 arg1);
 void func_00011F5C(struct Unk_func_00011F5C_0 *arg0);
-M2C_UNK func_00011F6C(void *);
 M2C_UNK func_00011FAC(void *);
 void func_000120A4(struct Unk_func_000120A4_0 *arg0);
 s32 func_000120E8(s32, s32);
@@ -2115,7 +2182,6 @@ s32 func_00012848(s32, s32, s32, s32, s32);
 void func_00012928(struct Unk_func_00012928_0 *arg0);
 void func_00012970(struct Unk_func_00012970_0 *arg0);
 void func_000129FC(struct Unk_func_000129FC_0 *arg0);
-M2C_UNK func_00012A0C(void *);
 void func_00012A4C(struct Unk_func_00012A4C_0 *arg0);
 void func_00012BB4(void **arg0);
 void func_00012C0C(struct Unk_func_00012C0C_0 *arg0);
@@ -2180,7 +2246,6 @@ M2C_UNK func_000156E0(...);
 s32 func_00015770(s32);
 void func_000157FC(s32 arg0);
 M2C_UNK func_00015834(s32);
-void func_000159B0(...);
 void func_00015A68(struct Unk_func_00015A68_0 *arg0);
 M2C_UNK func_00015AAC(...);
 void func_00015B24(void *arg0);

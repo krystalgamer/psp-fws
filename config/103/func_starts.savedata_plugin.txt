@@ -52,6 +52,6 @@ func_00003108 = 0x00003108; // type:func
 func_000031F8 = 0x000031F8; // type:func
 func_00006B9C = 0x00006B9C; // type:func
 func_00006BAC = 0x00006BAC; // type:func
-func_0000AA2C = 0x0000AA2C; // type:func
+_ZN14Class_000224F8C2Ev = 0x0000AA2C; // type:func
 func_000150D4 = 0x000150D4; // type:func
 func_00015780 = 0x00015780; // type:func

@@ -62,6 +62,17 @@ namespace vsh {
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV14Class_000224F8 is data (vptr = label - 8 + 8) */
+class Class_000224F8 {
+public:
+    Class_000224F8();
+    virtual ~Class_000224F8();
+    void Init() __asm__("func_00009EC0");
+    void Clear() __asm__("func_0000D214");
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_00021038 is data (vptr = label - 8 + 8) */
 class Class_00021038 {
 public:

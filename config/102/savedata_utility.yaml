@@ -58,6 +58,7 @@ segments:
       - [0x5228, c, savedata_utility_006DD4]
       - [0xAC0C, c, savedata_utility_010FEC]
       - [0xF198, c, savedata_utility_015C1C]
+      - [0xFD6C, c, savedata_utility_0F298]
       - [0x1070C, c, savedata_utility_017068]
       - [0x1EC90, c, savedata_utility_crtend]
       - [0x1ECE8, c, savedata_utility_divdi3]
@@ -82,6 +83,7 @@ segments:
       - [0x201BC, .rodata, savedata_utility_006DD4]
       - [0x20510, .rodata, savedata_utility_010FEC]
       - [0x206C0, .rodata, savedata_utility_015C1C]
+      - [0x20720, .rodata, savedata_utility_0F298]
       - [0x20788, .rodata, savedata_utility_017068]
       - [0x20D50, .rodata, savedata_utility_divdi3]
       - { start: 0x20E58, type: prxpad, order: .rodata }

@@ -238,7 +238,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000A940);
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00005DC0);
+INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", _ZN3paf12SurfaceRCPtrINS_7SurfaceEEaSEPS1_);
 #endif
 
 #if FW_VERSION < 282
@@ -997,15 +997,13 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000827C);
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00009104);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00005DC0);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00008724);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 103 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", _ZN3paf12SurfaceRCPtrINS_7SurfaceEEaSEPS1_);
 #endif
 
@@ -1651,73 +1649,13 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00009744);
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00008BE8);
 #endif
 
-#if FW_VERSION < 103
-void func_00008D4C(s32 **arg0) {
-    *arg0 = &D_000250E0;
-    func_00008E24((s32) arg0);
-}
-#endif
-
-#if FW_VERSION == 103
-void func_00009B04(s32 **arg0) {
-    *arg0 = &D_000250E0;
-    func_00008E24((s32) arg0);
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 250
-void func_0000A610(s32 **arg0) {
-    *arg0 = &D_000250E0;
-    func_00008E24((s32) arg0);
-}
-#endif
-
-#if FW_VERSION >= 250 && FW_VERSION < 282
-void func_000116F0(M2C_UNK **arg0) {
-    *arg0 = &D_000250E0;
-    func_00008E24((s32) arg0);
-}
-#endif
-
 #if FW_VERSION < 282
-void func_00008D74(M2C_UNK **arg0) {
-    *arg0 = &D_000250E0;
-    func_00008E24((s32) arg0);
-}
-#endif
-
-#if FW_VERSION < 250
-void func_00008D9C(M2C_UNK **arg0) {
-    *arg0 = &D_000250E0;
-    func_00008E40((s32) arg0);
-}
-#endif
-
-#if FW_VERSION >= 250 && FW_VERSION < 282
-void _ZN14Class_000250E0D2Ev(M2C_UNK **arg0) {
-    *arg0 = &D_000250E0;
-    func_00008E40((s32) arg0);
+Class_000250E0::Class_000250E0() {
+    Init();
 }
 
-INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", _ZN14Class_000250E0D1Ev);
-#endif
-
-#if FW_VERSION < 250
-void func_0001134C(s32 **arg0) {
-    *arg0 = &D_000250E0;
-    func_00008E40((s32) arg0);
-}
-#endif
-
-#if FW_VERSION >= 250 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", _ZN14Class_000250E0D0Ev);
-#endif
-
-#if FW_VERSION < 250
-void func_00011374(s32 **arg0) {
-    *arg0 = &D_000250E0;
-    func_00008E40((s32) arg0);
-    operator delete((void *) (arg0));
+Class_000250E0::~Class_000250E0() {
+    Clear();
 }
 #endif
 
@@ -1914,52 +1852,17 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00011A0C);
 #if FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00009D5C);
 
-void _ZN14Class_000119A0D2Ev(M2C_UNK **arg0) {
-    void *temp_s1;
-
-    *arg0 = &D_0001F9F8;
-    temp_s1 = ((char *)arg0 + 0x24);
-    func_00011FAC(temp_s1);
-    func_00011F6C(temp_s1);
-    func_00012A0C(((char *)arg0 + 4));
+Class_000119A0::~Class_000119A0() {
+    unk24.Clear();
 }
 #endif
 
 #if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", _ZN14Class_000119A0D2Ev);
-#endif
 
-#if FW_VERSION < 271
-void func_00009E50(M2C_UNK **arg0) {
-    void *temp_s1;
+INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", _ZN14Class_000119A0D1Ev);
 
-    *arg0 = &D_0001F9F8;
-    temp_s1 = ((char *)arg0 + 0x24);
-    func_00011FAC(temp_s1);
-    func_00011F6C(temp_s1);
-    func_00012A0C(((char *)arg0 + 4));
-}
-#endif
-
-#if FW_VERSION == 271
-INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00009E50);
-#endif
-
-#if FW_VERSION < 271
-void func_00009EA4(M2C_UNK **arg0) {
-    void *temp_s0;
-
-    *arg0 = &D_0001F9F8;
-    temp_s0 = ((char *)arg0 + 0x24);
-    func_00011FAC(temp_s0);
-    func_00011F6C(temp_s0);
-    func_00012A0C(((char *)arg0 + 4));
-    operator delete((void *) (arg0));
-}
-#endif
-
-#if FW_VERSION == 271
-INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00009EA4);
+INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", _ZN14Class_000119A0D0Ev);
 #endif
 
 #if FW_VERSION < 282

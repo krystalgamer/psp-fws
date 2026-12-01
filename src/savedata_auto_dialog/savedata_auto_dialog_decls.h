@@ -43,6 +43,17 @@ namespace vsh {
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV14Class_0001FDF8 is data (vptr = label - 8 + 8) */
+class Class_0001FDF8 {
+public:
+    Class_0001FDF8();
+    virtual ~Class_0001FDF8();
+    void Init() __asm__("func_00009204");
+    void Clear() __asm__("func_00009220");
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV16Class_0001F5F8_2 is data (vptr = label - 8 + 8) */
 class Class_0001F5F8_2 {
 public:
@@ -910,11 +921,6 @@ void func_00008D2C(s32 **arg0);
 #if FW_VERSION == 100
 s32 func_00008E48(void *arg0, u32 arg1);
 #endif
-void func_0000912C(M2C_UNK **arg0);
-void func_00009154(M2C_UNK **arg0);
-void func_0000917C(M2C_UNK **arg0);
-void func_000091A4(M2C_UNK **arg0);
-void func_000091CC(s32 **arg0);
 s32 func_00009204(s32);
 s32 func_00009220(s32 arg0);
 s32 func_0000927C(s32);
@@ -946,7 +952,6 @@ s32 func_00009ECC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_00009F18(s32, s32, s32, s32);
 void func_00009F64(s32 arg0, s32 arg1);
 void func_00009F80(s32 arg0, s32 arg1);
-void func_00009FF0(M2C_UNK **arg0);
 void func_0000A064(M2C_UNK **arg0);
 void func_0000A074(s32 **arg0);
 s32 func_0000A174(...);
