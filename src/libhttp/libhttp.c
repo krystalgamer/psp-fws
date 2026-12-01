@@ -5451,7 +5451,27 @@ INCLUDE_ASM("nonmatchings/libhttp", func_0000E064);
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/libhttp", func_00007C58);
 
-INCLUDE_ASM("nonmatchings/libhttp", func_00007D38);
+void func_00007D38(void *arg0) {
+    s32 temp_a0;
+    s32 var_s1;
+
+    var_s1 = 0;
+    if (arg0 != NULL) {
+        temp_a0 = func_0000CD48();
+        if ((M2C_FIELD(arg0, s32 *, 4) == 0) && (M2C_FIELD(arg0, s32 *, 0x2C) != 1)) {
+            M2C_FIELD(arg0, s32 *, 0x2C) = 1;
+            var_s1 = 1;
+        }
+        func_0000CD64(temp_a0);
+        if (var_s1 == 1) {
+            func_00006388(M2C_FIELD(arg0, void **, 0x24));
+            M2C_FIELD(arg0, void **, 0x24) = NULL;
+            if (M2C_FIELD(arg0, s32 *, 0x2C) == var_s1) {
+                M2C_FIELD(arg0, s32 *, 0x2C) = 0;
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/libhttp", func_00007DC4);
 
@@ -6251,7 +6271,68 @@ INCLUDE_ASM("nonmatchings/libhttp", func_0000B5DC);
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpEndCache);
 
-INCLUDE_ASM("nonmatchings/libhttp", func_0000B710);
+void func_00007DC4(const char *key, SceHttpMd5Entry **out);
+void func_0000B710(SceHttpReq *req) {
+    SceHttpCacheEntry *entry = req->cache_entry;
+    SceHttpCacheEntry *p;
+    SceHttpCacheEntry *old;
+    SceHttpMd5Entry *m;
+    int intr;
+
+    if (entry == NULL) {
+        return;
+    }
+    if (req->cache_key == NULL) {
+        func_0000B874(entry);
+        req->cache_entry = NULL;
+        return;
+    }
+    intr = func_0000CD48();
+    p = HTTP_G_CACHE.cache_list;
+    if (p == NULL) {
+        goto empty;
+    }
+    while (p->next != NULL) {
+        p = p->next;
+    }
+    p->next = entry;
+    entry->prev = p;
+back:
+    req->cache_entry = NULL;
+    func_0000CD64(intr);
+    func_00007DC4(req->cache_key, &m);
+    if (m == NULL) {
+        func_00003E34(req->cache_key, &m);
+        if (m == NULL) {
+            func_0000B874(entry);
+            return;
+        }
+        m->cache = entry;
+        func_00007F88(m);
+        return;
+    }
+    intr = func_0000CD48();
+    if (m->cache == NULL) {
+        old = NULL;
+        m->cache = entry;
+    } else if (m->cache->reference_counter > 0 || m->cache->status == 1) {
+        old = entry;
+        entry->status = 1;
+    } else {
+        m->cache->status = 1;
+        old = m->cache;
+    }
+    func_0000CD64(intr);
+    if (old != NULL) {
+        func_0000B874(old);
+    }
+    return;
+empty: /* asm barriers keep the block out of line */
+    __asm__ volatile("");
+    HTTP_G_CACHE.cache_list = entry;
+    __asm__ volatile("");
+    goto back;
+}
 
 int func_0000B874(SceHttpCacheEntry *entry) {
     int ret = 0;
