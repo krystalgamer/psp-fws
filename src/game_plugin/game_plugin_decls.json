@@ -242,6 +242,7 @@
   "Class_00011F38": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00011F38 is data (vptr = label - 8 + 8) */\nclass Class_00011F38 {\npublic:\n    virtual ~Class_00011F38();\n};\n#endif",
   "Class_00012158": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00012158 is data (D_00012158 - 8); D2 not in the binary */\nclass Class_00012158 : public PageManager {\npublic:\n    u8 pad4[0x2C];\n    s32 unk30;\n    Class_00012158(s32 arg1);\n    virtual ~Class_00012158();\n};\n#endif",
   "Class_00019308": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00019308 is data (vptr = label - 8 + 8) */\nclass Class_00019308 {\npublic:\n    virtual ~Class_00019308();\n};\n#endif",
+  "Rc_00000A58": "#ifdef __cplusplus\n/* a reference-counted object held by paf::SurfaceRCPtr (real class unknown; AddRef func_00000A58) */\nclass Rc_00000A58 {\npublic:\n    virtual ~Rc_00000A58();\n    s32 refCount;\n};\n#endif",
   "Str_00000E88": "#ifdef __cplusplus\n/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */\nclass Str_00000E88 {\npublic:\n    char *buf;\n    ~Str_00000E88();\n};\n#endif",
   "Str_00000EA0": "#ifdef __cplusplus\n/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */\nclass Str_00000EA0 {\npublic:\n    char *buf;\n    ~Str_00000EA0();\n};\n#endif",
   "Unk_func_00005C88_temp_v0_2": "struct Unk_func_00005C88_temp_v0_2 {\n    u8 pad0[0xC];\n    M2C_UNK (*unkC)(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK);\n};",

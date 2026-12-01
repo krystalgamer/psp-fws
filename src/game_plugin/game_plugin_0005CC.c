@@ -4,6 +4,10 @@
 #include "common.h"
 #include "game_plugin_decls.h"
 
+/* the module's instance of the paf smart pointer for Rc_00000A58 (explicit specializations, defined below) */
+template <> void paf::SurfaceRCPtr<Rc_00000A58>::AddRef();
+template <> paf::SurfaceRCPtr<Rc_00000A58>::SurfaceRCPtr(Rc_00000A58 *p);
+
 #if FW_VERSION >= 282
 void func_000005CC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     D_000125F0 = arg0;
@@ -130,9 +134,8 @@ Str_00000EA0::~Str_00000EA0() {
 #endif
 
 #if FW_VERSION >= 282
-void func_00000978(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
-    func_00000A58();
+template <> paf::SurfaceRCPtr<Rc_00000A58>::SurfaceRCPtr(Rc_00000A58 *p) : ptr(p) {
+    AddRef();
 }
 
 void func_00000998(s32 *arg0, s32 arg1) {
@@ -147,7 +150,11 @@ void func_000009B8(s32 *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_000009D8);
 
-INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000A58);
+template <> void paf::SurfaceRCPtr<Rc_00000A58>::AddRef() {
+    if (this->ptr != 0) {
+        this->ptr->refCount++;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000A78);
 
@@ -515,9 +522,8 @@ Str_00000EA0::~Str_00000EA0() {
 #endif
 
 #if FW_VERSION < 271
-void func_00000D3C(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
-    func_00000A58();
+template <> paf::SurfaceRCPtr<Rc_00000A58>::SurfaceRCPtr(Rc_00000A58 *p) : ptr(p) {
+    AddRef();
 }
 
 void func_00000D5C(s32 *arg0, s32 arg1) {
@@ -548,7 +554,11 @@ Str_00000E88::~Str_00000E88() {
 #endif
 
 #if FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000A58);
+template <> void paf::SurfaceRCPtr<Rc_00000A58>::AddRef() {
+    if (this->ptr != 0) {
+        this->ptr->refCount++;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000A78);
 
