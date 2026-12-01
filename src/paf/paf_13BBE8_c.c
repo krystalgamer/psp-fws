@@ -145,7 +145,21 @@ s32 func_00104414(s32 arg0, s32 arg1, s32 arg2) {
     return spC;
 }
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00104460);
+s32 *func_00104460(void *arg0, s32 arg1) {
+    s32 *sp8;
+    s32 *spC;
+    sp8 = (s32 *) ((u8 *) arg0 + 0x207C);
+    if (arg1 != *sp8) {
+        if (func_0010434C(arg0, arg1, 0xC, sp8 + 1) == 0) {
+            spC = NULL;
+            goto end;
+        }
+        *sp8 = arg1;
+    }
+    spC = sp8 + 1;
+end:
+    return spC;
+}
 
 s32 func_001044F4(s32 arg0, s32 arg1, s32 arg2) {
     s32 spC;
