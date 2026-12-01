@@ -1019,7 +1019,136 @@ s32 func_00000458(s32 type, void *param)
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_00000458(s32 type, void *param)
+{
+    s32 thid;
+    u32 *p;
+    s32 ver;
+
+    p = param;
+    if (D_00005104 != 0)
+        return 0x80110001;
+    if (func_00001228(p, 0x30) == 0)
+        return 0x80110002;
+    switch (type) {
+    case 3: {
+        struct { u32 size; u8 pad[0x40]; void *a; void *b; } *q;
+        if (p[0] == 0x54) {
+            ver = 0x96;
+            q = p;
+            if (func_00001228(q, 0x54) == 0)
+                return 0x80110002;
+            if (func_00001228(q->a, 1) == 0)
+                return 0x80110002;
+            if (func_00001228(q->b, 4) == 0)
+                return 0x80110002;
+        } else if (p[0] == 0x50) {
+            ver = 0x67;
+            q = p;
+            if (func_00001228(q, 0x54) == 0)
+                return 0x80110002;
+            if (func_00001228(q->a, 1) == 0)
+                return 0x80110002;
+            if (func_00001228(q->b, 4) == 0)
+                return 0x80110002;
+        } else {
+            return 0x80110004;
+        }
+        break;
+    }
+    case 4: {
+        u32 *q;
+        if (p[0] != 0x38)
+            return 0x80110004;
+        ver = 0x67;
+        q = p;
+        if (func_00001228(q, 0x38) == 0)
+            return 0x80110002;
+        break;
+    }
+    case 1: {
+        u32 *q;
+        if (p[0] == 0x5DC) {
+            ver = 0x96;
+            q = p;
+            if (func_00001228(q, 0x5DC) == 0)
+                return 0x80110002;
+        } else if (p[0] == 0x5C8) {
+            ver = 0x67;
+            q = p;
+            if (func_00001228(q, 0x5C8) == 0)
+                return 0x80110002;
+        } else {
+            return 0x80110004;
+        }
+        break;
+    }
+    case 2: {
+        u32 *q;
+        if (p[0] != 0x38)
+            return 0x80110004;
+        ver = 0x67;
+        q = p;
+        if (func_00001228(q, 0x38) == 0)
+            return 0x80110002;
+        break;
+    }
+    case 5: {
+        u32 *q;
+        if (p[0] == 0x244) {
+            ver = 0x96;
+            q = p;
+            if (func_00001228(q, 0x244) == 0)
+                return 0x80110002;
+        } else if (p[0] == 0x23C) {
+            ver = 0x67;
+            q = p;
+            if (func_00001228(q, 0x23C) == 0)
+                return 0x80110002;
+        } else {
+            return 0x80110004;
+        }
+        break;
+    }
+    case 6: {
+        u32 *q;
+        if (p[0] != 0x40)
+            return 0x80110004;
+        ver = 0x67;
+        q = p;
+        if (func_00001228(q, 0x40) == 0)
+            return 0x80110002;
+        break;
+    }
+    default:
+        return 0x80110003;
+    }
+    D_00005100 = type;
+    D_0000510C = (s32)p;
+    D_0000514C = ver;
+    D_00005104 = 1;
+    D_0000516C = sceKernelCreateThread("SceUtilityInit", func_00000364,
+        ((struct { u8 pad[0x10]; s32 prio; } *)D_0000510C)->prio, 0x800, 0, NULL);
+    if (D_0000516C <= 0) {
+        thid = D_0000516C;
+        D_0000516C = 0;
+        return thid;
+    }
+    {
+        s32 ret = sceKernelStartThread(D_0000516C, 0, NULL);
+        if (ret != 0) {
+            s32 r = ret;
+            sceKernelDeleteThread(D_0000516C);
+            D_0000516C = 0;
+            return ret;
+        }
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/utility", func_00000458);
 #endif
 
@@ -4308,7 +4437,50 @@ s32 sceUtilityGetSystemParamInt(s32 id, s32 *value)
     func_00002494(k1);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 250
+s32 sceUtilityGetSystemParamInt(s32 id, s32 *value)
+{
+    s32 ret;
+    u32 k1;
+
+    k1 = func_00002468();
+    switch (id) {
+    case 2:
+        ret = func_00001EA4(D_00004C74, D_00004C8C, value);
+        break;
+    case 3:
+        ret = func_00001EA4(D_0000782C, D_00007848, value);
+        break;
+    case 4:
+        ret = func_00001EA4("/CONFIG/DATE", "date_format", value);
+        break;
+    case 5:
+        ret = func_00001EA4("/CONFIG/DATE", "time_format", value);
+        break;
+    case 6:
+        ret = func_00001EA4("/CONFIG/DATE", "time_zone_offset", value);
+        break;
+    case 7:
+        ret = func_00001EA4("/CONFIG/DATE", "summer_time", value);
+        break;
+    case 8:
+        ret = func_00001EA4("/CONFIG/SYSTEM/XMB", "language", value);
+        break;
+    case 9:
+        ret = func_00001EA4("/CONFIG/SYSTEM/XMB", "button_assign", value);
+        break;
+    default:
+        ret = 0x80110103;
+        break;
+    }
+    func_00002494(k1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/utility", sceUtilityGetSystemParamInt);
 #endif
 
@@ -4399,7 +4571,67 @@ s32 func_00001EA4(const char *path, const char *name, s32 *value)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/utility", func_00001EA4);
+s32 func_00001EA4(const char *path, const char *name, s32 *value)
+{
+    s32 ret;
+    struct {
+        u32 regtype;
+        char name[256];
+        u32 namelen;
+        u32 unk2;
+        u32 unk3;
+    } param;
+    s32 h;
+    s32 hc;
+    u32 keyhd;
+    s32 type;
+    s32 size;
+
+    memset(&param, 0, sizeof(param));
+    param.regtype = 1;
+    param.unk2 = 1;
+    param.unk3 = 1;
+    ret = sceRegOpenRegistry(&param, 2, &h);
+    if (ret != 0) {
+        ((void (*)(const char *, ...))Kprintf)(D_00007914, ret);
+        return ret;
+    }
+    ret = sceRegOpenCategory(h, path, 2, &hc);
+    if (ret != 0) {
+        sceRegCloseRegistry(h);
+        return ret;
+    }
+    ret = sceRegGetKeyInfo(hc, name, &keyhd, &type, &size);
+    if (ret != 0) {
+        sceRegCloseCategory(hc);
+        sceRegCloseRegistry(h);
+        return ret;
+    }
+    if (type != 2) {
+        sceRegCloseCategory(hc);
+        sceRegCloseRegistry(h);
+        return 0x80110101;
+    }
+    if (size != 4) {
+        sceRegCloseCategory(hc);
+        sceRegCloseRegistry(h);
+        return 0x80110102;
+    }
+    if (func_000024BC(value, 4) == 0) {
+        sceRegCloseCategory(hc);
+        sceRegCloseRegistry(h);
+        return 0x80110002;
+    }
+    ret = sceRegGetKeyValue(hc, keyhd, value, 4);
+    if (ret != 0) {
+        sceRegCloseCategory(hc);
+        sceRegCloseRegistry(h);
+        return ret;
+    }
+    sceRegCloseCategory(hc);
+    sceRegCloseRegistry(h);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 282
@@ -4507,7 +4739,71 @@ s32 func_000020C0(const char *path, const char *name, char *buf, u32 size)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/utility", func_000020C0);
+s32 func_000020C0(const char *path, const char *name, char *buf, u32 size)
+{
+    s32 ret;
+    struct {
+        u32 regtype;
+        char name[256];
+        u32 namelen;
+        u32 unk2;
+        u32 unk3;
+    } param;
+    s32 h;
+    s32 hc;
+    u32 keyhd;
+    s32 type;
+    u32 ksize;
+
+    memset(&param, 0, sizeof(param));
+    param.regtype = 1;
+    param.unk2 = 1;
+    param.unk3 = 1;
+    ret = sceRegOpenRegistry(&param, 2, &h);
+    if (ret != 0) {
+        ((void (*)(const char *, ...))Kprintf)(D_00007914, ret);
+        return ret;
+    }
+    ret = sceRegOpenCategory(h, path, 2, &hc);
+    if (ret != 0) {
+        sceRegCloseRegistry(h);
+        return ret;
+    }
+    ret = sceRegGetKeyInfo(hc, name, &keyhd, &type, &ksize);
+    if (ret != 0) {
+        sceRegCloseCategory(hc);
+        sceRegCloseRegistry(h);
+        return ret;
+    }
+    if (type != 3) {
+        sceRegCloseCategory(hc);
+        sceRegCloseRegistry(h);
+        return 0x80110101;
+    }
+    if (ksize > size) {
+        sceRegCloseCategory(hc);
+        sceRegCloseRegistry(h);
+        return 0x80110102;
+    }
+    if (func_000024BC(buf, size) == 0) {
+        sceRegCloseCategory(hc);
+        sceRegCloseRegistry(h);
+        return 0x80110002;
+    }
+    ret = sceRegGetKeyValue(hc, keyhd, buf, size);
+    if (ret != 0) {
+        sceRegCloseCategory(hc);
+        sceRegCloseRegistry(h);
+        return ret;
+    }
+    if (buf[ksize - 1] != '\0') {
+        ((void (*)(const char *, ...))Kprintf)("registry entry is not terminated correctly.\n");
+        buf[ksize - 1] = '\0';
+    }
+    sceRegCloseCategory(hc);
+    sceRegCloseRegistry(h);
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 250
