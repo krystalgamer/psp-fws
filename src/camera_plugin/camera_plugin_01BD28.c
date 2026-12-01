@@ -10,9 +10,15 @@ INCLUDE_ASM("nonmatchings/camera_plugin_01BD28", func_0001BD30);
 #if FW_VERSION == 352
 INCLUDE_RODATA("nonmatchings/camera_plugin_01BD28", D_000240B0);
 
+__asm__(".globl _ZTV14Class_000240B0\n_ZTV14Class_000240B0 = D_000240B0 - 8\n");
+
 INCLUDE_RODATA("nonmatchings/camera_plugin_01BD28", D_00024148);
 
+__asm__(".globl _ZTV14Class_00024148\n_ZTV14Class_00024148 = D_00024148 - 8\n");
+
 INCLUDE_RODATA("nonmatchings/camera_plugin_01BD28", D_000241E0);
+
+__asm__(".globl _ZTV14Class_00022C20\n_ZTV14Class_00022C20 = D_000241E0 - 8\n");
 #endif
 
 INCLUDE_RODATA("nonmatchings/camera_plugin_01BD28", D_00024200);

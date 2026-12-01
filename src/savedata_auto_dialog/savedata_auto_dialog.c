@@ -1944,10 +1944,12 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN16Class_0001F9F8_2D2Ev);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000047BC);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN14Class_0001F9F8D2Ev);
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN14Class_0001F9F8D1Ev);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000487C);
 #endif
 
@@ -1955,7 +1957,11 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000487C);
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN16Class_0001F9F8_2D1Ev);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN14Class_0001F9F8D0Ev);
+#endif
+
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000493C);
 #endif
 
@@ -2083,6 +2089,10 @@ void func_00005E74(s32 arg0, void *arg1) {
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001F9E0);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001F9F8);
+#endif
+
+#if FW_VERSION == 100
+__asm__(".globl _ZTV14Class_0001F9F8\n_ZTV14Class_0001F9F8 = D_0001F9F8 - 8\n");
 #endif
 
 #if FW_VERSION == 103
@@ -2754,9 +2764,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00009C2C);
 
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00008FC8);
-#endif
 
-#if FW_VERSION < 150
 Class_0001FDF8::Class_0001FDF8() {
     Init();
 }
@@ -3037,11 +3045,11 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000AA84);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000AAFC);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000AB74);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN14Class_0001FE50D2Ev);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000ABE4);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN14Class_0001FE50D1Ev);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000AC54);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN14Class_0001FE50D0Ev);
 
 void func_0000ACC8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
@@ -3106,6 +3114,8 @@ __asm__(".globl _ZTV14Class_0001FE30\n_ZTV14Class_0001FE30 = D_0001FE30 - 8\n");
 
 #if FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001FE50);
+
+__asm__(".globl _ZTV14Class_0001FE50\n_ZTV14Class_0001FE50 = D_0001FE50 - 8\n");
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000B2D0);
 
@@ -4051,33 +4061,13 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000F2E4);
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000F340);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000F3B8);
-#endif
 
-#if FW_VERSION < 103
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000F430);
-#endif
-
-#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN14Class_00020098D2Ev);
-#endif
 
-#if FW_VERSION < 103
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000F4F0);
-#endif
-
-#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN14Class_00020098D1Ev);
-#endif
 
-#if FW_VERSION < 103
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000F5B0);
-#endif
-
-#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN14Class_00020098D0Ev);
-#endif
 
-#if FW_VERSION < 150
 void func_0000F678(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x38) = arg1;
     M2C_FIELD(arg0, s32 *, 0x3C) = arg2;
@@ -4411,6 +4401,8 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00010C5C);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_00020098);
 
+__asm__(".globl _ZTV14Class_00020098\n_ZTV14Class_00020098 = D_00020098 - 8\n");
+
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_000200B8);
 #endif
 
@@ -4428,6 +4420,8 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_000200D0);
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_00020128);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_00020138);
+
+__asm__(".globl _ZTV14Class_00020138\n_ZTV14Class_00020138 = D_00020138 - 8\n");
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00010CCC);
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Move the tail of a shared module source, from one function to the end, into its own TU.
 
-    tools/split_shared_tail.py VER MODULE FUNC STEM [CFLAGS] [--no-check] [--versions=all|V1,V2,...]
+    tools/split_shared_tail.py VER MODULE FUNC STEM [CFLAGS] [--no-check] [--versions=all|V1,V2,...] [--at=V:FUNC2,...]
 
 --no-check: no builds before or after (current builds of every version must
 match; verify after a batch of cuts, which don't move anything).
@@ -13,7 +13,8 @@ shared source of VER. Every version whose source has FUNC gets a `c` (and
 --config-only); the tail entries (with their version conditions) move to that
 file, whose header is the original's (with `/* cflags: CFLAGS */` only, if
 given). Only the versions whose source has FUNC are cut (--versions=all: also
-the others, at their first function after FUNC; or an explicit list); the
+the others, at their first function after FUNC, printed for checking; or an explicit list; --at=V:FUNC2
+cuts version V at its own entry FUNC2 instead); the
 versions not cut keep their tail entries in the original file. Every
 version sharing the source is rebuilt; on any mismatch everything is restored.
 """
@@ -41,7 +42,8 @@ def run(*cmd):
 def main():
     nocheck = "--no-check" in sys.argv
     only = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--versions=")), None)
-    argv = [a for a in sys.argv if a != "--no-check" and not a.startswith("--versions=")]
+    at = dict(x.split(":", 1) for a in sys.argv if a.startswith("--at=") for x in a[5:].split(","))
+    argv = [a for a in sys.argv if a != "--no-check" and not a.startswith(("--versions=", "--at="))]
     ver, mod, func, stem = argv[1:5]
     cflags = argv[5] if len(argv) > 5 else ""
     sd = src_dir(ver, mod)
@@ -53,24 +55,36 @@ def main():
         sys.exit(f"{func}: not in {sd}")
     ents = FM.parse(owner.read_text(), fv)
     k = next(i for i, e in enumerate(ents) if e.name == func and fw(ver) in e.vers)
-    tail = ents[k:]
+    # --at=V:FUNC2,...: version V's tail starts at its own entry FUNC2 instead (its copy of the code sits elsewhere)
+    start = {}
+    for v, fn in at.items():
+        kv = next((i for i, e in enumerate(ents) if e.name == fn and fw(v) in e.vers), None)
+        if kv is None:
+            sys.exit(f"--at {v}:{fn}: no such entry for {v} in {owner.name}")
+        start[fw(v)] = kv
+    k0 = min([k] + list(start.values()))
+    tail = ents[k0:]
     if (sd / f"{stem}.c").exists():
         sys.exit(f"{stem}.c exists")
     # per version: the first function of the tail it has (none: the version keeps nothing there)
     first = {}
     for v in vers:
-        first[v] = next((e.name for e in tail if fw(v) in e.vers and e.kind in ("asm", "cfunc")), None)
+        first[v] = next((e.name for e in ents[start.get(fw(v), k):] if fw(v) in e.vers and e.kind in ("asm", "cfunc")), None)
         if first[v] is None and any(fw(v) in e.vers and e.kind not in ("other",) for e in tail):
             print(f"{v}: the tail has data but no function for it: it stays in {owner.name}")
     # by default only the versions whose source has FUNC itself are cut (the others would be cut at whatever
     # function follows): --versions=all for every version with a tail function, or an explicit list
     if only == "all":
         targets = [v for v in vers if first[v]]
+        for v in targets:
+            if fw(v) not in start and not any(e.name == func and fw(v) in e.vers for e in tail):
+                print(f"{v}: no {func}, cut at {first[v]} (the first function after it in the source; check, "
+                      f"or give --at={v}:FUNC)")
     elif only:
         targets = [v for v in only.split(",") if v in vers and first.get(v)]
     else:
-        targets = [v for v in vers if first[v] and any(e.name == func and fw(v) in e.vers and e.kind in ("asm", "cfunc")
-                                                       for e in tail)]
+        targets = [v for v in vers if first[v] and (fw(v) in start or any(
+            e.name == func and fw(v) in e.vers and e.kind in ("asm", "cfunc") for e in tail))]
     skipped = [v for v in vers if first[v] and v not in targets]
     if skipped:
         print(f"not cut (FUNC absent or not listed): {skipped}")
@@ -117,20 +131,26 @@ def main():
     text = saved[owner]
     first = re.search(r"^(INCLUDE_ASM|INCLUDE_RODATA|#if|\w[\w \*]*\b\w+\(.*\)\s*\{$)", text, re.M)
     header = text[:first.start()]
+    # a prelude ahead of the #includes (e.g. the 3.50 `operator delete` asm label in an #if): up to the last #include
+    code = re.search(r"^(INCLUDE_ASM|INCLUDE_RODATA|\w[\w \*]*\b\w+\(.*\)\s*\{$)", text, re.M)
+    incs = list(re.finditer(r"^#include .*\n", text[:code.start()] if code else text, re.M))
+    if incs and incs[-1].end() > len(header):
+        header = text[:incs[-1].end()] + "\n"
     if cflags:
         header = re.sub(r"^/\* cflags(\[[^\]]*\])?: [^*]*\*/\n", "", header, flags=re.M)
         header = f"/* cflags: {cflags} */\n" + header
     # the tail moves for the cut versions only; the others keep their entries (also in #else arms) in the owner
     import copy
     moved, kept = [], []
-    for e in tail:
+    for i, e in enumerate(tail, k0):
         m2, k2 = copy.copy(e), copy.copy(e)
-        m2.vers, k2.vers = e.vers & tv, e.vers - tv
+        mv = frozenset(n for n in e.vers & tv if i >= start.get(n, k))
+        m2.vers, k2.vers = mv, e.vers - mv
         moved.append(m2)
         kept.append(k2)
     body = FM.emit(moved, fv).replace(f'nonmatchings/{owner.stem}"', f'nonmatchings/{stem}"')
     (sd / f"{stem}.c").write_text(header + body.lstrip("\n"))
-    owner.write_text(FM.emit(ents[:k] + kept, fv).rstrip("\n") + "\n")
+    owner.write_text(FM.emit(ents[:k0] + kept, fv).rstrip("\n") + "\n")
     if nocheck:
         print(f"{mod}: {func} -> {stem}.c (unverified) for {targets}")
         return

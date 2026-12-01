@@ -103,7 +103,7 @@ INCLUDE_ASM("nonmatchings/ctrl", sceCtrlGetSamplingMode);
 
 INCLUDE_ASM("nonmatchings/ctrl", sceCtrlSetSamplingCycle);
 
-#if FW_VERSION < 103 || FW_VERSION == 260
+#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 271)
 s32 sceCtrlPeekLatch(u32 *latch) {
     u32 oldK1;
     s32 intr;
@@ -137,7 +137,7 @@ s32 sceCtrlPeekLatch(u32 *latch) {
 INCLUDE_ASM("nonmatchings/ctrl", sceCtrlPeekLatch);
 #endif
 
-#if FW_VERSION < 103 || FW_VERSION == 260
+#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 271)
 s32 sceCtrlReadLatch(u32 *latch) {
     u32 oldK1;
     s32 intr;
@@ -241,7 +241,7 @@ INCLUDE_ASM("nonmatchings/ctrl", sceCtrlSetIdleCancelThreshold);
 INCLUDE_ASM("nonmatchings/ctrl", sceCtrlGetIdleCancelThreshold);
 #endif
 
-#if FW_VERSION < 103 || (FW_VERSION >= 260 && FW_VERSION < 350)
+#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 350)
 u32 sceCtrlSetButtonIntercept(u32 buttons, u32 mode) {
     s32 intr;
     s32 prev;
@@ -275,7 +275,7 @@ u32 sceCtrlSetButtonIntercept(u32 buttons, u32 mode) {
 INCLUDE_ASM("nonmatchings/ctrl", sceCtrlSetButtonIntercept);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 103 || FW_VERSION == 150
 s32 sceCtrlGetButtonIntercept(u32 mask) {
     s32 intr;
     s32 ret = 0;
@@ -428,22 +428,12 @@ INCLUDE_ASM("nonmatchings/ctrl", sceCtrlGetSuspendingExtraSamples);
 INCLUDE_ASM("nonmatchings/ctrl", func_000011B0);
 #endif
 
-#if FW_VERSION >= 260 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 282
 s32 sceCtrlSetIdleCancelKey(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     D_00001D70.unkA40 = arg3;
     D_00001D70.unkA34 = arg0;
     D_00001D70.unkA38 = arg1;
     D_00001D70.unkA3C = arg2;
-    return 0;
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 260
-s32 sceCtrlSetIdleCancelKey(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_VFIELD(&D_00001D70, s32, 0xA44) = arg3;
-    D_00001D70.unkA38 = arg0;
-    D_00001D70.unkA3C = arg1;
-    D_00001D70.unkA40 = arg2;
     return 0;
 }
 #endif
@@ -582,7 +572,27 @@ s32 sceCtrlSetSpecialButtonCallback(u32 slot, u32 mask, void *func, void *arg) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if (FW_VERSION >= 150 && FW_VERSION < 260) || FW_VERSION >= 350
+s32 sceCtrlSetSpecialButtonCallback(u32 slot, u32 mask, void *func, void *arg) {
+    s32 intr;
+    u8 *p;
+    u32 gp;
+
+    if (slot >= 4)
+        return 0x80000102;
+    intr = sceKernelCpuSuspendIntr();
+    p = (u8 *)&D_00001D70 + slot * 16;
+    M2C_FIELD(p, u32 *, 0xA50) = mask;
+    M2C_FIELD(p, void **, 0xA54) = func;
+    asm volatile("move %0, $gp" : "=r"(gp));
+    M2C_FIELD(p, u32 *, 0xA58) = gp;
+    M2C_FIELD(p, void **, 0xA5C) = arg;
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 260 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/ctrl", sceCtrlSetSpecialButtonCallback);
 #endif
 
@@ -593,7 +603,7 @@ s32 sceCtrl_driver_CC70B61E(void) {
 }
 #endif
 
-#if FW_VERSION < 103 || (FW_VERSION >= 260 && FW_VERSION < 350)
+#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201) || (FW_VERSION >= 250 && FW_VERSION < 350)
 s32 sceCtrlClearRapidFire(u32 slot) {
     if (slot >= 16) {
         return 0x80000102;
@@ -603,7 +613,7 @@ s32 sceCtrlClearRapidFire(u32 slot) {
 }
 #endif
 
-#if (FW_VERSION >= 103 && FW_VERSION < 201) || FW_VERSION == 250 || FW_VERSION >= 350
+#if FW_VERSION == 103 || FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/ctrl", sceCtrlClearRapidFire);
 #endif
 
@@ -613,7 +623,7 @@ s32 sceCtrlClearRapidFire(u32 slot) {
 
     var_v0 = 0x80000102;
     if (slot < 0x10U) {
-        D_00001D70.rapidFire[slot].uiTrigger = 0;
+        D_00001D70.rapidFire[slot].uiMask = 0;
         var_v0 = 0;
     }
     return var_v0;
@@ -696,16 +706,16 @@ s32 func_00001220(void) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/ctrl", func_00001270);
-#endif
-
-#if FW_VERSION < 103
+#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
 s32 func_00001270(void) {
     D_00001D70.unk14 &= ~2;
     D_00001D70.unk10 = D_00001D70.unk8A;
     return 0;
 }
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/ctrl", func_00001270);
 #endif
 
 #if FW_VERSION < 282

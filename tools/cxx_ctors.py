@@ -420,9 +420,11 @@ def main():
             if q.exists() and q not in keepcfg:
                 keepcfg[q] = q.read_text()
         st, ft = sa.read_text(), (fs.read_text() if fs.exists() else "")
-        for (addr, old), mn in zip(funcs, new):
+        pairs = list(zip(funcs, new))
+        for (addr, old), mn in pairs:  # all removals first: an old name can be another clone's new one
             st = re.sub(rf"^(?:{old}|{mn})\s*=.*\n", "", st, flags=re.M)  # renamed once already (as a base)
             ft = re.sub(rf"^{old}\s*=.*\n", "", ft, flags=re.M)
+        for (addr, old), mn in pairs:
             st = st.rstrip("\n") + f"\n{mn} = 0x{addr:08X}; // type:func\n"
         sa.write_text(st)
         if fs.exists():
@@ -536,8 +538,9 @@ def main():
                 groups.setdefault(tuple(sorted(renames.get(n, {}).items())), set()).add(n)
             for key, vs in groups.items():
                 txt = e.text
-                for o, nn in key:
-                    txt = re.sub(rf"\b{o}\b", nn, txt)
+                if key:  # one pass: a name can be both renamed and another clone's new name
+                    mp = dict(key)
+                    txt = re.sub(r"\b(" + "|".join(re.escape(o) for o, _ in key) + r")\b", lambda m_: mp[m_[1]], txt)
                 out.append(FM.Entry(frozenset(vs), e.kind, e.name, txt))
         f.write_text(FM.emit(FM.dedupe(out), fv))
     for f in single_units:

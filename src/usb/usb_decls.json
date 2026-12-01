@@ -116,6 +116,7 @@
   "sceSysregUsbClkDisable": "M2C_UNK sceSysregUsbClkDisable(M2C_UNK);",
   "sceSysregUsbClkEnable": "M2C_UNK sceSysregUsbClkEnable(M2C_UNK);",
   "sceSysregUsbIoDisable": "M2C_UNK sceSysregUsbIoDisable();",
+  "sceSysregUsbResetEnable": "s32 sceSysregUsbResetEnable(void);",
   "sceUsbActivate": "s32 sceUsbActivate(u32 arg0);",
   "sceUsbBus_driver_48CCE3C1": "s32 sceUsbBus_driver_48CCE3C1(void);",
   "sceUsbBus_driver_7B87815D": "void sceUsbBus_driver_7B87815D(void);",

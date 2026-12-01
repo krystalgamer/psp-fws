@@ -2252,7 +2252,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin", _ZN16Class_000245B8_2D2Ev);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00003898);
+INCLUDE_ASM("nonmatchings/photo_plugin", _ZN14Class_000245B8D2Ev);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -2262,9 +2262,9 @@ INCLUDE_ASM("nonmatchings/photo_plugin", _ZN16Class_000245B8_2D0Ev);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00003ADC);
+INCLUDE_ASM("nonmatchings/photo_plugin", _ZN14Class_000245B8D1Ev);
 
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00003B3C);
+INCLUDE_ASM("nonmatchings/photo_plugin", _ZN14Class_000245B8D0Ev);
 
 void func_00003BA4(s32 arg0, s32 arg1) {
     ((paf::View *) (D_00031B30))->paf::View::PageOpen((char const*) (&D_000301C4), 0, 0);

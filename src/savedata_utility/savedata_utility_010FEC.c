@@ -199,7 +199,17 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00011EDC);
 #if FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_000129FC);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", _ZN14SuMem_00012A0CD1Ev);
+SuMem_00012A0C::~SuMem_00012A0C() {
+    void *data = this->unk0;
+
+    if (data != NULL) {
+        s32 i;
+
+        for (i = this->unk4 - 1; i >= 0; i--) {
+        }
+        sce_paf_private_free2(data);
+    }
+}
 #endif
 
 #if FW_VERSION < 282
@@ -216,7 +226,17 @@ void func_00011F5C(struct Unk_func_00011F5C_0 *arg0) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", _ZN14SuMem_00011F6CD1Ev);
+SuMem_00011F6C::~SuMem_00011F6C() {
+    void *data = this->unk0;
+
+    if (data != NULL) {
+        s32 i;
+
+        for (i = this->unk4 - 1; i >= 0; i--) {
+        }
+        sce_paf_private_free2(data);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00011FAC);
 
@@ -440,7 +460,17 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", _ZN14SuMem_00012980D1Ev);
 #if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_000129FC);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", _ZN14SuMem_00012A0CD1Ev);
+SuMem_00012A0C::~SuMem_00012A0C() {
+    void *data = this->unk0;
+
+    if (data != NULL) {
+        s32 i;
+
+        for (i = this->unk4 - 1; i >= 0; i--) {
+        }
+        sce_paf_private_free2(data);
+    }
+}
 #endif
 
 #if FW_VERSION < 282
@@ -452,7 +482,17 @@ void func_000129FC(struct Unk_func_000129FC_0 *arg0) {
     arg0->unk8 = 0;
 }
 
-INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", _ZN14SuMem_00012A0CD1Ev);
+SuMem_00012A0C::~SuMem_00012A0C() {
+    void *data = this->unk0;
+
+    if (data != NULL) {
+        s32 i;
+
+        for (i = this->unk4 - 1; i >= 0; i--) {
+        }
+        sce_paf_private_free2(data);
+    }
+}
 
 void func_00012A4C(struct Unk_func_00012A4C_0 *arg0) {
     arg0->unk0 = 0;
@@ -461,7 +501,17 @@ void func_00012A4C(struct Unk_func_00012A4C_0 *arg0) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", _ZN14SuMem_00012A5CD1Ev);
+SuMem_00012A5C::~SuMem_00012A5C() {
+    void *data = this->unk0;
+
+    if (data != NULL) {
+        s32 i;
+
+        for (i = this->unk4 - 1; i >= 0; i--) {
+        }
+        sce_paf_private_free2(data);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00012A9C);
 

@@ -150,9 +150,9 @@ INCLUDE_ASM("nonmatchings/photo_plugin_012A1C", func_000134E4);
 Class_0002FE68::~Class_0002FE68() {
 }
 
-void func_0001353C(M2C_UNK **arg0) {
-    *arg0 = &D_0002FE68;
-    operator delete((void *) ((s32) arg0));
+Class_0002FE68_2::Class_0002FE68_2() {
+    operator delete((void *) ((s32) this));
+
 }
 
 Class_0002FE68_2::~Class_0002FE68_2() {

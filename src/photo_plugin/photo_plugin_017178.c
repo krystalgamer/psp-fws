@@ -2465,9 +2465,9 @@ void func_00011520(void **arg0) {
 Class_00024550::~Class_00024550() {
 }
 
-void func_00011578(M2C_UNK **arg0) {
-    *arg0 = &D_00024550;
-    operator delete((void *) ((s32) arg0));
+Class_00024550_2::Class_00024550_2() {
+    operator delete((void *) ((s32) this));
+
 }
 
 Class_00024550_2::~Class_00024550_2() {
@@ -2569,6 +2569,10 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00024588);
 INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00024598);
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000245B8);
+#endif
+
+#if FW_VERSION == 100
+__asm__(".globl _ZTV14Class_000245B8\n_ZTV14Class_000245B8 = D_000245B8 - 8\n");
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201

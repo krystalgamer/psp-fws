@@ -23,22 +23,29 @@ public:
 class SuMem_00012A0C {
 public:
     ~SuMem_00012A0C();
-    u8 pad[0x10];
+    void *unk0;
+    s32 unk4;
+    u8 pad8[0x8];
 };
 class SuMem_00012A5C {
 public:
     ~SuMem_00012A5C();
+    void *unk0;
+    s32 unk4;
     void Clear() __asm__("func_00012A9C");
 };
 class SuMem_00011F6C {
 public:
     ~SuMem_00011F6C();
+    void *unk0;
+    s32 unk4;
     void Clear() __asm__("func_00011FAC");
 };
 class SuMem_00000464 {
 public:
     ~SuMem_00000464();
-    u8 pad[0xC];
+    char *unk0;
+    u8 pad4[0x8];
 };
 #endif
 
@@ -1600,19 +1607,7 @@ struct PhHandler {
 struct PhXmList {
     void *vptr;
 };
-struct SuMem_00000464 {
-    void *vptr;
-};
-struct SuMem_00011F6C {
-    void *vptr;
-};
 struct SuMem_00012980 {
-    void *vptr;
-};
-struct SuMem_00012A0C {
-    void *vptr;
-};
-struct SuMem_00012A5C {
     void *vptr;
 };
 struct SuObj {
@@ -1709,6 +1704,7 @@ extern s32 D_00027518;
 extern s32 D_00028268;
 extern M2C_UNK D_00028288;
 extern s32 D_00028394;
+extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
 extern M2C_UNK func_00001438;
 extern M2C_UNK func_00001DE0;
 extern M2C_UNK func_00001F04;

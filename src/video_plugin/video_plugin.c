@@ -182,7 +182,7 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_000004A8);
 #if FW_VERSION < 250
 Class_00040F88::~Class_00040F88() {
     D_00045A44 = 0;
-    func_00001A30((s32) ((u8 *) this + 0x24));
+    ((Str_00001A30 *) ((s32) ((u8 *) this + 0x24)))->~Str_00001A30();
 }
 #endif
 
@@ -1211,7 +1211,11 @@ void func_000011A4(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_00001254);
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_00001834);
+Str_00001834::~Str_00001834() {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
@@ -1850,7 +1854,11 @@ void func_00001814(void) {
 #endif
 
 #if FW_VERSION != 271
-INCLUDE_ASM("nonmatchings/video_plugin", func_00001834);
+Str_00001834::~Str_00001834() {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+}
 #endif
 
 #if FW_VERSION >= 282
@@ -1873,7 +1881,11 @@ void func_0000194C(s32 arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000199C);
 #endif
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_00001A30);
+Str_00001A30::~Str_00001A30() {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_00001A60);
 
