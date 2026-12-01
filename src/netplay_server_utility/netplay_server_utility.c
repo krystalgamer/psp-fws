@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* cflags[100]: -O2 -ffunction-sections */
 /* cflags: -Os -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -810,7 +811,10 @@ Str_000017D0::~Str_000017D0() {
     }
 }
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+/* 1.00: -Os library code inside the -O2 unit (a separate object in the original): asm until split */
+INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001528);
+#elif FW_VERSION < 282
 void func_00001528(s32 arg0, s32 arg1) {
     s32 var_v0;
 
@@ -1157,7 +1161,10 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00002A38);
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00002B78);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+/* 1.00: -Os library code inside the -O2 unit (a separate object in the original): asm until split */
+INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00002C18);
+#elif FW_VERSION < 201
 void func_00002C18(s32 arg0, s32 arg1, s32 arg2) {
     if (arg1 != 0) {
         sce_paf_private_memcpy((s32) &D_00003E30, arg1, 6);
@@ -1173,11 +1180,16 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00002C88);
 
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00002DB4);
 
+#if FW_VERSION == 100
+/* 1.00: -Os library code inside the -O2 unit (a separate object in the original): asm until split */
+INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00002E64);
+#else
 void func_00002E64(s32 arg0, s32 arg1) {
     if (arg1 != 0) {
         sce_paf_private_free(arg1);
     }
 }
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000028AC);
@@ -1262,6 +1274,10 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000035E0);
 
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00003674);
 
+#if FW_VERSION == 100
+/* 1.00: -Os library code inside the -O2 unit (a separate object in the original): asm until split */
+INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000036E8);
+#else
 void func_000036E8(s32 arg0, s32 arg1) {
     s32 var_v0;
 
@@ -1271,6 +1287,7 @@ void func_000036E8(s32 arg0, s32 arg1) {
     }
     ((VStr *) arg0)->Assign((const char *) arg1, var_v0);
 }
+#endif
 
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00003738);
 
