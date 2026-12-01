@@ -128,6 +128,54 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* a message of the CMsgQue ring buffer ("CMsgQue : Queue Full") */
+typedef struct CMsg {
+    s32 type;
+    s32 arg0;
+    s32 arg1;
+    s32 arg2;
+} CMsg;
+
+class CMsgQue {
+public:
+    s32 Push(CMsg *msg) __asm__("func_0002B164");
+    u8 unk0[0x30];
+};
+
+/* owners of a CMsgQue: post-a-message methods (classes not identified yet) */
+class VidQueOwner_14 {
+public:
+    s32 Post_000271B0() __asm__("func_000271B0");
+    s32 Post_0002722C(s32 a1) __asm__("func_0002722C");
+    s32 Post_00027268(s32 a1) __asm__("func_00027268");
+    s32 Post_00027FC4(s32 a1, s32 a2, s32 a3) __asm__("func_00027FC4");
+    s32 Post_00028000(s32 a1) __asm__("func_00028000");
+    s32 Post_00028C9C() __asm__("func_00028C9C");
+    s32 Post_00028F68(s32 a1) __asm__("func_00028F68");
+    s32 Post_00028FA4(s32 a1) __asm__("func_00028FA4");
+    s32 Post_000359F8(s32 a1, s32 a2, s32 a3) __asm__("func_000359F8");
+    s32 Post_00035A34(s32 a1) __asm__("func_00035A34");
+    s32 Post_000366B8() __asm__("func_000366B8");
+    s32 Post_00036758() __asm__("func_00036758");
+    u8 unk0[0x14];
+    CMsgQue que;
+};
+
+class VidQueOwner_68 {
+public:
+    s32 Post_0003AA4C(s32 a1, s32 a2) __asm__("func_0003AA4C");
+    s32 Post_0003AF34(s32 a1, s32 a2) __asm__("func_0003AF34");
+    s32 Post_0003AF70(s32 a1, s32 a2) __asm__("func_0003AF70");
+    s32 Post_0003AFAC(s32 a1, s32 a2) __asm__("func_0003AFAC");
+    s32 Post_0003B00C() __asm__("func_0003B00C");
+    s32 Post_0003B044() __asm__("func_0003B044");
+    s32 Post_0003B878() __asm__("func_0003B878");
+    u8 unk0[0x68];
+    CMsgQue que;
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_00041598 is data (vptr = label - 8 + 8) */
 class Class_00041598 : public paf::PhWidget {
 public:
@@ -1178,6 +1226,7 @@ typedef void (*func_ptr)(void);
 typedef struct Alloc_0001CB40 Alloc_0001CB40;
 typedef struct Arr_00005A44 Arr_00005A44;
 typedef struct Arr_00017468 Arr_00017468;
+typedef struct CMsgQue CMsgQue;
 typedef struct Class_00040E98 Class_00040E98;
 typedef struct Class_00040EB8 Class_00040EB8;
 typedef struct Class_00040F88 Class_00040F88;
@@ -1278,6 +1327,8 @@ typedef struct Str_00001A30 Str_00001A30;
 typedef struct VMap VMap;
 typedef struct VStr VStr;
 typedef struct VWStr VWStr;
+typedef struct VidQueOwner_14 VidQueOwner_14;
+typedef struct VidQueOwner_68 VidQueOwner_68;
 struct Alloc_0001CB40 {
     void *vptr;
 };
