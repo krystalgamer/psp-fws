@@ -487,8 +487,16 @@ s32 func_00007AE4(u32 mode, u32 maskA, u32 maskB, u32 *val);
 s32 func_00007F4C(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
 s32 func_00008160(void);
 s32 func_00008284(void);
+#if FW_VERSION < 150
 s32 func_0000832C(void);
+#else
+s32 func_0000832C(s32 type);
+#endif
+#if FW_VERSION < 150
 s32 func_000083B8(void);
+#else
+s32 func_000083B8(s32 type);
+#endif
 s32 func_00009498(void);
 s32 func_00009554(void);
 s32 func_00009610(void *arg0);
@@ -599,7 +607,7 @@ void sceKernelMemoryCloseSize(s32 arg0);
 void sceKernelMemoryExtendSize(void);
 void sceKernelMemoryShrinkSize(void);
 s32 sceKernelPowerLock(s32 arg0);
-s32 sceKernelPowerTick(s32 arg0);
+s32 sceKernelPowerTick(s32 type);
 s32 sceKernelPowerUnlock(s32 arg0);
 u32 sceKernelQueryBlockSize(void *addr);
 s32 sceKernelQueryMemoryBlockInfo(SceUID id, SceSysmemMemoryBlockInfo *info);
