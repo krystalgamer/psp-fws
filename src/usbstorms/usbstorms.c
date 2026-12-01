@@ -561,7 +561,43 @@ s32 func_00002030(u32 ev, s32 arg)
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/usbstorms", func_00002084);
+#if FW_VERSION == 100
+#define UMS_MEDIUM_BIT 1
+#else
+#define UMS_MEDIUM_BIT 2
+#endif
+#if FW_VERSION == 102 || FW_VERSION == 103
+/* the sceKernelDelayThread stub is unnamed in 1.02/1.03 */
+s32 func_000026D0(u32 usec);
+#define UMS_DELAY func_000026D0
+#else
+#define UMS_DELAY sceKernelDelayThread
+#endif
+
+static __inline__ s32 umsMediumState(void) {
+    s32 stat;
+    s32 ret;
+
+    ret = sceIoDevctl(&D_00003430, 0x02025806, NULL, 0, &stat, 4);
+    if (ret < 0)
+        return ret;
+    return stat == 1;
+}
+
+s32 func_00002084(void) {
+    s32 i;
+
+    if (!(D_00002D20.flags & UMS_MEDIUM_BIT))
+        return 0;
+    for (i = 0; i < 5; i++) {
+        UMS_DELAY(10000);
+        if (umsMediumState() == 0) {
+            D_00002D20.flags &= ~UMS_MEDIUM_BIT;
+            return 0;
+        }
+    }
+    return 1;
+}
 #endif
 
 #if FW_VERSION == 100
