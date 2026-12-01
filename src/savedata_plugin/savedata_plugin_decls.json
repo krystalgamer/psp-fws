@@ -691,6 +691,7 @@
   "LAYOUT_271_M4": "/* class layouts: fields moved by -4 bytes from FW 271 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 271\n#define LAYOUT_271_M4 (-4)\n#else\n#define LAYOUT_271_M4 0\n#endif",
   "LAYOUT_271_P4": "/* class layouts: fields moved by 4 bytes from FW 271 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 271\n#define LAYOUT_271_P4 (4)\n#else\n#define LAYOUT_271_P4 0\n#endif",
   "LAYOUT_271_P72": "/* class layouts: fields moved by 72 bytes from FW 271 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 271\n#define LAYOUT_271_P72 (72)\n#else\n#define LAYOUT_271_P72 0\n#endif",
+  "Rc_00011718": "#ifdef __cplusplus\n/* a reference-counted object held by paf::SurfaceRCPtr (real class unknown; AddRef func_00011718) */\nclass Rc_00011718 {\npublic:\n    virtual ~Rc_00011718();\n    s32 refCount;\n};\n#endif",
   "Str_000020C4": "#ifdef __cplusplus\n/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */\nclass Str_000020C4 {\npublic:\n    char *buf;\n    ~Str_000020C4();\n};\n#endif",
   "Str_00011150": "#ifdef __cplusplus\n/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */\nclass Str_00011150 {\npublic:\n    char *buf;\n    ~Str_00011150();\n};\n#endif",
   "Unk_D_00022EE0": "struct Unk_D_00022EE0 {\n    u8 pad0[0x58];\n    void *unk58;\n};",
