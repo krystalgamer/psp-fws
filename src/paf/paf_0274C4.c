@@ -762,7 +762,20 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002851C);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/paf_0274C4", func_00027C3C);
+void func_00027C3C(s32 arg0) {
+    s32 temp_v0;
+
+    temp_v0 = D_00138F4C - 1;
+    D_00138F4C = temp_v0;
+    if (temp_v0 == 0) {
+        if (D_001A4E48 == 0) {
+            Heap_Free(D_001A4E44, 0, D_00138F5C);
+        }
+        Heap_Destroy(D_001A4E44);
+        sce_paf_private_free(D_001A4E3C);
+        D_001A4E3C = 0;
+    }
+}
 #else
 INCLUDE_ASM("nonmatchings/paf_0274C4", _ZN8PSJSHeapC1EPvj);
 #endif
@@ -1032,7 +1045,12 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002CA24);
 INCLUDE_ASM("nonmatchings/paf_0274C4", _ZN13psjsname_impl6DecRefEv);
 
 #if FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002A4E4);
+void func_0002A4E4(s32 arg0, s32 *arg1, s32 arg2) {
+    s32 temp_s0;
+
+    temp_s0 = *arg1;
+    func_0002CD9C(arg0, temp_s0 + (0x64 + LAYOUT_200_P8), arg2, func_00031DB0(arg2));
+}
 #endif
 
 #if FW_VERSION < 282

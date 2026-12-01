@@ -130,7 +130,20 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_000A50F0);
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00101F40);
 
-INCLUDE_ASM("nonmatchings/paf_101AC0", func_000A52F8);
+void func_000A52F8(struct Unk_func_00102094_0 *arg0) {
+    s32 temp_v0;
+    s32 temp_v0_2;
+
+    temp_v0 = arg0->unkC;
+    if (temp_v0 > 0) {
+        sceKernelDeleteSema(temp_v0);
+    }
+    temp_v0_2 = arg0->unk10;
+    if (temp_v0_2 > 0) {
+        sceKernelDeleteSema(temp_v0_2);
+    }
+    sce_paf_private_free(arg0->unk14);
+}
 
 void func_00102094(struct Unk_func_00102094_0 *arg0) {
     s32 temp_v0;

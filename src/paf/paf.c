@@ -3065,7 +3065,13 @@ PSJSAttrMap::~PSJSAttrMap() {
     func_00013BCC(this);
 }
 
+#if FW_VERSION < 260
+s32 func_00013BCC(u32 arg0) {
+    return func_00013BF8((s32) arg0);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00013BCC);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf", func_00013BF8);
 

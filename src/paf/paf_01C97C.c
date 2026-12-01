@@ -87,7 +87,9 @@ INCLUDE_ASM("nonmatchings/paf_01C97C", func_0001F524);
 #endif
 
 #if FW_VERSION < 151
-INCLUDE_ASM("nonmatchings/paf_01C97C", func_0001F8C4);
+void func_0001F8C4(void) {
+    sceKernelWaitSema(*D_001A4E30, 1, NULL);
+}
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282

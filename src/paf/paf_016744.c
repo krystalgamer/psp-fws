@@ -385,7 +385,22 @@ void func_0001B1FC(s32 **arg0, s32 **arg1) {
 
 INCLUDE_ASM("nonmatchings/paf_016744", func_0001B21C);
 
-INCLUDE_ASM("nonmatchings/paf_016744", func_0001B2A4);
+void func_0001B2A4(s32 **arg0) {
+    s32 *temp_s0;
+    s32 temp_v0;
+
+    temp_s0 = *arg0;
+    if (temp_s0 != NULL) {
+        temp_v0 = *temp_s0 - 1;
+        *temp_s0 = temp_v0;
+        if (temp_v0 > 0) {
+
+        } else {
+            func_0001B198(temp_s0);
+            operator delete((void *) (temp_s0));
+        }
+    }
+}
 
 void func_0001B2F8(s32 **arg0) {
     s32 *temp_s0;
