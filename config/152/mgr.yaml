@@ -55,6 +55,8 @@ segments:
     subsegments:
       - [0x80, c, mgr]
       - [0x24B8, c, mgr_seed]
+      - [0x6CC0, c, mgr_ms]
+      - [0x766C, c, mgr_seed2]
       - { start: 0x8E40, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x8FA0, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
       - { start: 0x8FA4, type: rodata, name: lib_ent, linker_section: .lib.ent }
@@ -68,6 +70,7 @@ segments:
       - { start: 0x9454, type: prxpad, order: .rodata }
       - [0x9458, .rodata, mgr]
       - [0x94F0, .rodata, mgr_seed]
+      - [0x9538, .rodata, mgr_seed2]
   - name: mgr_seg1
     type: code
     start: 0x9550
