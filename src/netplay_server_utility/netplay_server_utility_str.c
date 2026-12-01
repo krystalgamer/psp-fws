@@ -1,6 +1,7 @@
 /* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
+#define NSU_CLASS_00004490_2_DTOR 1
 #include "common.h"
 #include "netplay_server_utility_decls.h"
 
@@ -21,5 +22,4 @@ VStr &VStr::Assign(const char *s, s32 n) {
 }
 
 Class_00004490_2::~Class_00004490_2() {
-    func_000005FC((s32) ((u8 *) this + 0x20));
 }

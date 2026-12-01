@@ -35,22 +35,6 @@ namespace vsh {
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_00004490 is data (vptr = label - 8 + 8) */
-class Class_00004490 {
-public:
-    virtual ~Class_00004490();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV16Class_00004490_2 is data (vptr = label - 8 + 8) */
-class Class_00004490_2 {
-public:
-    virtual ~Class_00004490_2();
-};
-#endif
-
-#ifdef __cplusplus
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
 class Str_000005CC {
 public:
@@ -152,6 +136,35 @@ public:
     s32 count;
     s32 capacity;
     Arr_00003514();
+    ~Arr_00003514();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtables are data: _ZTV16Class_00004490_2 = D_00004490 - 8, _ZTV14Class_00004490 = D_000043B8 - 8 */
+class Class_00004490_2 {
+public:
+    Class_00004490_2(int n);
+    /* inline (inlined into ~Class_00004490); its out-of-line D1/D0 are emitted in netplay_server_utility_str.c */
+#ifdef NSU_CLASS_00004490_2_DTOR
+    virtual ~Class_00004490_2();
+#else
+    virtual ~Class_00004490_2() {}
+#endif
+
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    Arr_00003514 arr; /* 0x20 */
+};
+class Class_00004490 : public Class_00004490_2 {
+public:
+    Class_00004490(int n);
+    virtual ~Class_00004490();
 };
 #endif
 
@@ -179,9 +192,23 @@ struct Arr_00003514 {
 };
 struct Class_00004490 {
     void *vptr;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
 };
 struct Class_00004490_2 {
     void *vptr;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
 };
 struct Str_000005CC {
     void *vptr;
@@ -250,7 +277,6 @@ M2C_UNK func_00000500(M2C_UNK, M2C_UNK);
 void func_0000058C(void);
 void func_000005AC(void);
 s32 func_000005F4(s32);
-s32 func_000005FC(s32);
 s32 func_00000634(s32);
 void func_00000678(s32 arg0, s32 arg1);
 M2C_UNK func_000006D4(M2C_UNK);
@@ -297,8 +323,6 @@ void func_00001A78(s32 arg0);
 void func_00001A98(void *arg0, s32 arg1);
 void func_00001AB4(void *arg0, s32 arg1);
 void func_00001AD0(void *arg0, s32 arg1);
-void func_00001DD4(M2C_UNK **arg0);
-void func_00001E04(M2C_UNK **arg0);
 void func_00001E34(void);
 void func_00001E50(void *p);
 s32 func_00001EC8(struct Unk_func_00001EC8_0 *arg0);
@@ -326,7 +350,6 @@ s32 func_00002A38(void);
 void func_00002C18(s32 arg0, s32 arg1, s32 arg2);
 void func_00002E64(s32 arg0, s32 arg1);
 M2C_UNK func_00002F64(...);
-M2C_UNK func_0000312C(...);
 M2C_UNK func_0000320C(...);
 void func_000032A0(void *p);
 void func_000032C0(struct Unk_func_000032C0_0 *arg0);
