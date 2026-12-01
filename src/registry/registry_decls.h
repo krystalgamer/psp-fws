@@ -146,6 +146,7 @@ s32 func_00002630(s32 index, SceRegIregHeader *hdr, s32 parentIdx, s32 idx, cons
 s32 func_0000263C(SceRegIndexEntry *cat);
 s32 func_00002884(SceRegIregHeader *hdr, s32 *index);
 s32 func_00002948(s32 index, SceRegIregHeader *hdr, s32 parentIdx, s32 idx, const char *name, SceRegIndexEntry **cat, SceRegIndexEntry **parentCat);
+s32 func_00002B18(SceRegIregHeader *hdr, s32 *block);
 s32 func_00002C3C(const char *path, char *parent, char *name);
 s32 func_00002F10(s32 created, SceRegHive *h, SceRegIndexEntry *cat);
 s32 func_000046A8(SceRegIndexEntry *cat, const char *name);

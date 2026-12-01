@@ -14,6 +14,7 @@
   "func_0000263C": "s32 func_0000263C(SceRegIndexEntry *cat);",
   "func_00002884": "s32 func_00002884(SceRegIregHeader *hdr, s32 *index);",
   "func_00002948": "s32 func_00002948(s32 index, SceRegIregHeader *hdr, s32 parentIdx, s32 idx, const char *name, SceRegIndexEntry **cat, SceRegIndexEntry **parentCat);",
+  "func_00002B18": "s32 func_00002B18(SceRegIregHeader *hdr, s32 *block);",
   "func_00002C3C": "s32 func_00002C3C(const char *path, char *parent, char *name);",
   "func_00002F10": "s32 func_00002F10(s32 created, SceRegHive *h, SceRegIndexEntry *cat);",
   "func_000046A8": "s32 func_000046A8(SceRegIndexEntry *cat, const char *name);",

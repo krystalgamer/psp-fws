@@ -1152,7 +1152,38 @@ INCLUDE_ASM("nonmatchings/registry", func_00002A64);
 INCLUDE_ASM("nonmatchings/registry", func_00002B44);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 103
+s32 func_00002B18(SceRegIregHeader *hdr, s32 *block)
+{
+    s8 *bitmap;
+    u32 i, j;
+    s32 b;
+    s32 v;
+
+    if (hdr->unk14 != 0) {
+        bitmap = (s8 *)hdr + hdr->headerSize;
+        for (i = 0; i < hdr->bitmapSize; i++) {
+            b = bitmap[i];
+            if (b == -1)
+                continue;
+            v = b;
+            for (j = 0; j < 8; j++) {
+                if ((v & 1) == 0) {
+                    bitmap[i] = b | (1 << j);
+                    hdr->unk14--;
+                    *block = i * 8 + j;
+                    return 0;
+                }
+                v = (v >> 1) & 0x7F;
+            }
+        }
+    }
+    *block = -1;
+    return 0x80082717;
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/registry", func_00002B18);
 #endif
 
