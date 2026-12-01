@@ -9238,7 +9238,15 @@ s32 func_0000AC10(void) {
     return temp_v0;
 }
 
-INCLUDE_ASM("nonmatchings/umdman", sceUmdManRegisterInsertEjectUMDCallBack);
+s32 sceUmdManRegisterInsertEjectUMDCallBack(s32 cb, s32 arg) {
+    s32 intr = sceKernelCpuSuspendIntr();
+
+    ((UmdCbSlot *)&D_00019AB0)->unk0 = pspGetGp();
+    ((UmdCbSlot *)&D_00019AB0)->unk4 = arg;
+    ((UmdCbSlot *)&D_00019AB0)->unk8 = cb;
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
 
 s32 sceUmdManUnRegisterInsertEjectUMDCallBack(void) {
     s32 intr = sceKernelCpuSuspendIntr();
