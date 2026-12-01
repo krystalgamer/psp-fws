@@ -468,8 +468,8 @@ typedef struct SceHttpConn {
     unsigned char *hostname; /* 0x30 (1.03: 0x2C) */
     s32 unk34;
     s32 resolved;           /* 0x38 (1.00) cleared by sceHttpSetProxy */
-    u8 unk3C[(FW_VERSION == 103) ? 0xA4 - 0x38 : 0xA4 - 0x3C];
-    SceHttpTmpl tmpl;       /* 0xA4 */
+    u8 unk3C[(FW_VERSION == 103) ? 0xA4 - 0x38 : (FW_VERSION >= 150) ? 0xAC - 0x3C : 0xA4 - 0x3C];
+    SceHttpTmpl tmpl;       /* 0xA4 (1.50: 0xAC) */
     struct SceNetInetSockaddrIn sin; /* 0x128 */
     struct _SceHttpRecvBuf recv_buf; /* 0x138 (devkit layout) */
     struct SceHttpConn *redirect_list; /* 0x14C */
@@ -478,7 +478,9 @@ typedef struct SceHttpConn {
     u16 port;               /* 0x158 */
     u8 unk15A[0x164 - 0x15A];
 } SceHttpConn;
+#if FW_VERSION < 150
 typedef char chk_SceHttpConn[(sizeof(SceHttpConn) == 0x164) ? 1 : -1];
+#endif
 
 /* 0x40-byte entry keyed by the MD5 of a string (func_00003E34); purpose unknown */
 typedef struct SceHttpMd5Entry {
@@ -515,6 +517,9 @@ typedef struct SceHttpReq {
     s32 pipeline_next;      /* 0x20 */
     s32 unk24;              /* 0x24 */
     s32 unk28;
+#if FW_VERSION >= 150
+    u8 unk2C_v150[8];      /* 1.50: 8 more bytes before status (0x34) */
+#endif
     s32 status;             /* 0x2C */
     u8 unk30[0x34 - 0x30];
     u32 res_header_size;    /* 0x34 */
@@ -547,7 +552,9 @@ typedef struct SceHttpReq {
     struct SceHttpReq *pre;  /* 0x17C (1.02: 0x194) */
     u8 unk180[HTTP_REQ_V(0x188, 0x1A0, 0x1A0) - HTTP_REQ_V(0x180, 0x198, 0x198)];
 } SceHttpReq;
+#if FW_VERSION < 150
 typedef char chk_SceHttpReq[(sizeof(SceHttpReq) == HTTP_REQ_V(0x188, 0x1A0, 0x1A0)) ? 1 : -1];
+#endif
 
 typedef void *(*SceHttpMallocFunction100)(SceSize size);
 typedef void (*SceHttpFreeFunction100)(void *ptr);

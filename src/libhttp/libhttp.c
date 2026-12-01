@@ -10,12 +10,20 @@
 #include "common.h"
 #include "libhttp_decls.h"
 
+/* library initialised: 1.00-1.03 read the global, 1.50+ call an accessor */
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_00008510(void);
+#define HTTP_INITED() (func_00008510() == 1)
+#else
+#define HTTP_INITED() (D_0000DCCC.inited == 1)
+#endif
+
 #if FW_VERSION == 100
 int sceHttpInit(SceSize pool_size) {
     int ret = 0x80431020;
     int i;
 
-    if (D_0000DCCC.inited == 1) {
+    if (HTTP_INITED()) {
         goto fail;
     }
     if (pool_size != 0) {
@@ -50,7 +58,7 @@ int sceHttpInit(SceSize pool_size) {
     int ret = 0x80431020;
     int i;
 
-    if (D_0000DCCC.inited == 1) {
+    if (HTTP_INITED()) {
         goto fail;
     }
     if (pool_size != 0) {
@@ -85,7 +93,7 @@ int sceHttpInit(SceSize pool_size) {
     int ret = 0x80431020;
     int i;
 
-    if (D_0000DCCC.inited == 1) {
+    if (HTTP_INITED()) {
         goto fail;
     }
     if (pool_size != 0) {
@@ -192,7 +200,7 @@ s32 sceHttpEnd(void) {
     s32 var_a0;
 
     var_a0 = 0x80431001;
-    if (D_0000DCCC.inited == 1) {
+    if (HTTP_INITED()) {
         func_00009A38();
         func_000042D4();
         if (D_0000DCCC.vpl != 0) {
@@ -339,7 +347,7 @@ int sceHttpDeleteTemplate(int tmpl_id) {
     int ret = 0x80431001;
     int intr;
 
-    if (D_0000DCCC.inited == 1) {
+    if (HTTP_INITED()) {
         ret = 0x80431100;
         if (tmpl_id != 0) {
             intr = sceKernelSuspendDispatchThread();
@@ -378,7 +386,7 @@ int sceHttpCreateConnection(int template_id, const unsigned char *server_name, u
     unsigned char *name;
     SceSize len;
 
-    if (D_0000DCCC.inited == 1) {
+    if (HTTP_INITED()) {
         ret = 0x804311FE;
         if (server_name != NULL) {
             len = func_0000BE38((const char *)server_name) + 1;
@@ -620,7 +628,7 @@ int sceHttpDeleteConnection(int connection_id) {
     int ret = 0x80431001;
     int intr;
 
-    if (D_0000DCCC.inited == 1) {
+    if (HTTP_INITED()) {
         ret = 0x80431100;
         if (connection_id != 0x1000000) {
             intr = sceKernelSuspendDispatchThread();
@@ -714,7 +722,7 @@ int sceHttpSetResolveTimeOut(int id, unsigned int usec) {
     SceHttpTmpl *tmpl = NULL;
     int ret = 0x80431001;
 
-    if (D_0000DCCC.inited == 1) {
+    if (HTTP_INITED()) {
         ret = GetHttpTmpl(id, &tmpl);
         if (ret >= 0) {
             tmpl->resolver_timeo = usec;
@@ -729,7 +737,7 @@ int sceHttpSetConnectTimeOut(int id, unsigned int usec) {
     SceHttpConn *con = NULL;
     int ret = 0x80431001;
 
-    if (D_0000DCCC.inited == 1) {
+    if (HTTP_INITED()) {
         ret = HttpWhichId(id);
         if (ret >= 0) {
             if (ret == 0) {
@@ -757,7 +765,7 @@ int sceHttpSetSendTimeOut(int id, unsigned int usec) {
     SceHttpConn *con = NULL;
     int ret = 0x80431001;
 
-    if (D_0000DCCC.inited == 1) {
+    if (HTTP_INITED()) {
         ret = HttpWhichId(id);
         if (ret >= 0) {
             if (ret == 0) {
@@ -785,7 +793,7 @@ int sceHttpSetRecvTimeOut(int id, unsigned int usec) {
     SceHttpConn *con = NULL;
     int ret = 0x80431001;
 
-    if (D_0000DCCC.inited == 1) {
+    if (HTTP_INITED()) {
         ret = HttpWhichId(id);
         if (ret >= 0) {
             if (ret == 0) {
@@ -813,7 +821,7 @@ int sceHttpEnableKeepAlive(int id) {
     SceHttpConn *con = NULL;
     int ret = 0x80431001;
 
-    if (D_0000DCCC.inited == 1) {
+    if (HTTP_INITED()) {
         ret = HttpWhichId(id);
         if (ret >= 0) {
             if (ret == 0) {
@@ -841,7 +849,7 @@ int sceHttpDisableKeepAlive(int id) {
     SceHttpConn *con = NULL;
     int ret = 0x80431001;
 
-    if (D_0000DCCC.inited == 1) {
+    if (HTTP_INITED()) {
         ret = HttpWhichId(id);
         if (ret >= 0) {
             if (ret == 0) {
@@ -871,7 +879,7 @@ int sceHttpEnableCookie(int id) {
     int ret = 0x80431001;
     int intr;
 
-    if (D_0000DCCC.inited == 1) {
+    if (HTTP_INITED()) {
         ret = HttpWhichId(id);
         if (ret >= 0) {
             intr = sceKernelSuspendDispatchThread();
@@ -916,7 +924,7 @@ int sceHttpDisableCookie(int id) {
     int ret = 0x80431001;
     int intr;
 
-    if (D_0000DCCC.inited == 1) {
+    if (HTTP_INITED()) {
         ret = HttpWhichId(id);
         if (ret >= 0) {
             intr = sceKernelSuspendDispatchThread();
@@ -961,7 +969,7 @@ int sceHttpEnableAuth(int id) {
     int ret = 0x80431001;
     int intr;
 
-    if (D_0000DCCC.inited == 1) {
+    if (HTTP_INITED()) {
         ret = HttpWhichId(id);
         if (ret >= 0) {
             intr = sceKernelSuspendDispatchThread();
@@ -1006,7 +1014,7 @@ int sceHttpDisableAuth(int id) {
     int ret = 0x80431001;
     int intr;
 
-    if (D_0000DCCC.inited == 1) {
+    if (HTTP_INITED()) {
         ret = HttpWhichId(id);
         if (ret >= 0) {
             intr = sceKernelSuspendDispatchThread();
@@ -1049,7 +1057,7 @@ int sceHttpEnableRedirect(int id) {
     SceHttpConn *con = NULL;
     int ret = 0x80431001;
 
-    if (D_0000DCCC.inited == 1) {
+    if (HTTP_INITED()) {
         ret = HttpWhichId(id);
         if (ret >= 0) {
             if (ret == 0) {
@@ -1077,7 +1085,7 @@ int sceHttpDisableRedirect(int id) {
     SceHttpConn *con = NULL;
     int ret = 0x80431001;
 
-    if (D_0000DCCC.inited == 1) {
+    if (HTTP_INITED()) {
         ret = HttpWhichId(id);
         if (ret >= 0) {
             if (ret == 0) {
@@ -1300,7 +1308,7 @@ int sceHttpGetNetworkErrno(int request_id, int *err_num) {
     SceHttpReq *req = NULL;
     int ret = 0x80431001;
 
-    if (D_0000DCCC.inited == 1) {
+    if (HTTP_INITED()) {
         ret = GetHttpReq(request_id, &req);
         if (ret >= 0) {
             ret = 0;
@@ -1319,7 +1327,7 @@ int sceHttpGetAllHeader(int request_id, SceUChar8 **header, SceUInt32 *header_si
     SceHttpReq *req = NULL;
     int ret = 0x80431001;
 
-    if (D_0000DCCC.inited == 1) {
+    if (HTTP_INITED()) {
         ret = GetHttpReq(request_id, &req);
         if (ret >= 0) {
             if (req->status == 0) {
@@ -1368,7 +1376,7 @@ int sceHttpSetAuthInfoCB(int id, void *cbfunc) {
     int ret = 0x80431001;
     int intr;
 
-    if (D_0000DCCC.inited == 1) {
+    if (HTTP_INITED()) {
         ret = HttpWhichId(id);
         if (ret >= 0) {
             intr = sceKernelSuspendDispatchThread();
@@ -1504,7 +1512,7 @@ int sceHttpDeleteHeader(int id, const SceUChar8 *name) {
     int found = 0;
     int intr;
 
-    if (D_0000DCCC.inited == 1) {
+    if (HTTP_INITED()) {
         ret = 0x80431025;
         if (name != NULL) {
             ret = HttpWhichId(id);
@@ -2465,7 +2473,7 @@ s32 sceHttpDeleteConnection(s32 arg0) {
 int sceHttpCreateRequest(int connection_id, int method, const unsigned char *path, SceULong64 content_length) {
     int ret = 0x80431001;
 
-    if (D_0000DCCC.inited == 1) {
+    if (HTTP_INITED()) {
         ret = CreateRequest(connection_id, method, path, NULL, NULL, content_length, NULL, NULL, NULL);
     }
     return ret;
