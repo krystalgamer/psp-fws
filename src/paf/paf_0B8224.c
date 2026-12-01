@@ -471,7 +471,13 @@ INCLUDE_ASM("nonmatchings/paf_0B8224", func_000B462C);
 INCLUDE_ASM("nonmatchings/paf_0B8224", func_000B464C);
 
 INCLUDE_ASM("nonmatchings/paf_0B8224", func_000B49A8);
+#endif
 
+#if FW_VERSION >= 200 && FW_VERSION < 270
+INCLUDE_ASM("nonmatchings/paf_0B8224", func_000B4C88);
+#endif
+
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0B8224", func_000B4D9C);
 
 INCLUDE_ASM("nonmatchings/paf_0B8224", sceFontOpenUserFile);

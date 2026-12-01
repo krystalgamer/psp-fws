@@ -716,6 +716,10 @@ INCLUDE_ASM("nonmatchings/paf_0A99B4", func_00065F10);
 INCLUDE_ASM("nonmatchings/paf_0A99B4", func_00065F50);
 #endif
 
+#if FW_VERSION >= 151 && FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_0A99B4", func_0006514C);
+#endif
+
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0A99B4", func_000AFE2C);
 #endif
@@ -947,6 +951,10 @@ INCLUDE_ASM("nonmatchings/paf_0A99B4", func_000AF2FC);
 
 #if FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_0A99B4", func_00066118);
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_0A99B4", func_000659B8);
 #endif
 
 #if FW_VERSION < 151

@@ -2221,6 +2221,8 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", PAF_Resource_ResolveRefString);
 
 #if FW_VERSION >= 151 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_000343B8);
+
+INCLUDE_ASM("nonmatchings/paf_02E9DC", func_000344AC);
 #endif
 
 #if FW_VERSION == 150

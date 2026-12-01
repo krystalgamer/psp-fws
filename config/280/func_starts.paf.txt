@@ -882,3 +882,5 @@ func_00035B10 = 0x00041E24; // type:func
 func_00033CA4 = 0x0003F9AC; // type:func
 func_00035884 = 0x00041B98; // type:func
 func_00057678 = 0x000A1224; // type:func
+func_0011D828 = 0x0011EC04; // type:func
+func_000F9440 = 0x00151908; // type:func

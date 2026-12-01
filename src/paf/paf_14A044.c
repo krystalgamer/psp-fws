@@ -376,6 +376,10 @@ INCLUDE_ASM("nonmatchings/paf_14A044", func_0014C920);
 
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014CB80);
 
+#if FW_VERSION >= 151 && FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_14A044", func_000F48A8);
+#endif
+
 #if FW_VERSION < 151
 INCLUDE_ASM("nonmatchings/paf_14A044", func_001096C0);
 
@@ -387,6 +391,10 @@ INCLUDE_ASM("nonmatchings/paf_14A044", func_0014CDBC);
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014CDE8);
 
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014CE08);
+
+#if FW_VERSION >= 151 && FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_14A044", func_000F4BFC);
+#endif
 
 #if FW_VERSION < 151
 INCLUDE_ASM("nonmatchings/paf_14A044", func_00109A14);
@@ -691,6 +699,10 @@ INCLUDE_RODATA("nonmatchings/paf_14A044", D_001A19D0);
 #endif
 
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_fopen);
+
+#if FW_VERSION >= 151 && FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_14A044", func_000F6190);
+#endif
 
 #if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/paf_14A044", func_000F7FDC);
@@ -1028,6 +1040,10 @@ INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_strncat);
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_strncmp);
 #endif
 
+#if FW_VERSION >= 151 && FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_14A044", func_000F6EE0);
+#endif
+
 #if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_strncasecmp);
 #endif
@@ -1090,6 +1106,10 @@ INCLUDE_ASM("nonmatchings/paf_14A044", func_0010BFA8);
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_strtok_r);
 
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_strtol);
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_14A044", func_000F7410);
 #endif
 
 #if FW_VERSION >= 250
@@ -1230,6 +1250,8 @@ INCLUDE_ASM("nonmatchings/paf_14A044", func_001512CC);
 INCLUDE_ASM("nonmatchings/paf_14A044", func_00151B54);
 
 INCLUDE_ASM("nonmatchings/paf_14A044", func_00151B8C);
+
+INCLUDE_ASM("nonmatchings/paf_14A044", func_000F9440);
 
 INCLUDE_ASM("nonmatchings/paf_14A044", func_00151CC0);
 #endif

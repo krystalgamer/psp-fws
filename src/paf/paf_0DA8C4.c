@@ -353,6 +353,10 @@ INCLUDE_RODATA("nonmatchings/paf_0DA8C4", D_00199FBC);
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf7PhClock9SetFormatEii);
 #endif
 
+#if FW_VERSION >= 151 && FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00084510);
+#endif
+
 #if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_0008620C);
 #endif
@@ -461,6 +465,8 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000866F8);
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00086700);
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00086708);
+
+INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00086748);
 #endif
 
 #if FW_VERSION == 100
