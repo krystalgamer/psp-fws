@@ -185,7 +185,7 @@ def main():
     ap.add_argument("src_ver")
     ap.add_argument("dst_ver")
     ap.add_argument("funcs", nargs="+")
-    ap.add_argument("--sub", action="append", default=[], help="OLD=NEW (or OLD=>NEW) text substitution applied first; the separator is the first = not part of ==/!=/<=/>=; word boundaries only where OLD starts/ends with a word character")
+    ap.add_argument("--sub", action="append", default=[], help="OLD=NEW (or OLD=>NEW) text substitution applied first; the separator is the first = not part of ==/!=/<=/>=; word boundaries only where OLD starts/ends with a word character (none at all with OLD=>NEW)")
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--transform", type=Path,
                     help="FILE.py with transform(text, dst_ver) -> [candidate bodies], or VARIANTS = [axis, ...] where "
@@ -221,8 +221,9 @@ def main():
             body = re.sub(rf"\b{name}\b(?=\s*\()", dname, body, count=1)
             for s in a.sub:
                 o, n = split_sub(s)
-                lb = r"\b" if re.match(r"\w", o) else ""
-                rb = r"\b" if re.search(r"\w$", o) else ""
+                lit = "=>" in s  # OLD=>NEW: plain text, no word boundaries (prefixes like `g.cache=>h.cache`)
+                lb = r"\b" if re.match(r"\w", o) and not lit else ""
+                rb = r"\b" if re.search(r"\w$", o) and not lit else ""
                 body = re.sub(rf"{lb}{re.escape(o)}{rb}", lambda m: n, body)
             cands += expand(body, a.dst_ver, xform) if xform else [body]
         cands = list(dict.fromkeys(cands))
