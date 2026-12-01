@@ -126,5 +126,7 @@ int sceUriEscape(unsigned char *out, SceSize *require, SceSize prepare, const un
 int sceUriUnescape(unsigned char *out, SceSize *require, SceSize prepare, const unsigned char *in);
 int uri_decoded_len(const unsigned char *s);
 int uri_encoded_lenN(const unsigned char *s, unsigned int n);
+/* called through the ELF name: the C func_00001B58 is earlier in the TU */
+char uri_tolower_ext(char c) __asm__("func_00001B58");
 
 #endif

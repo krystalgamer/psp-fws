@@ -685,7 +685,21 @@ s32 func_00001D24(const char *s1, const char *s2) {
     return *s1 - *(s2 - 1);
 }
 
-INCLUDE_ASM("nonmatchings/libparse_uri", func_00001DA4);
+/* same source as libparse_http strcasecmp (uOFW PR #125, MIT) */
+
+int func_00001DA4(const char *s1, const char *s2)
+{
+	if (s1 == NULL || s2 == NULL) {
+		if (s1 == s2)
+			return 0;
+		return (s1 == NULL) ? -1 : 1;
+	}
+	while (uri_tolower_ext(*s1) == uri_tolower_ext(*s2++)) {
+		if (*s1++ == '\0')
+			return 0;
+	}
+	return uri_tolower_ext(*s1) - uri_tolower_ext(*(s2 - 1));
+}
 
 #if FW_VERSION >= 151
 char *func_00001ADC(const char *s, int c) {
@@ -820,7 +834,20 @@ char *func_00001D54(char *dst, const char *src, int n)
 #endif
 
 #if FW_VERSION < 151
-INCLUDE_ASM("nonmatchings/libparse_uri", func_00001C74);
+/* same source as libparse_http strcasecmp (uOFW PR #125, MIT) */
+int func_00001C74(const char *s1, const char *s2, int n)
+{
+	if (s1 == NULL || s2 == NULL) {
+		if (s1 == s2)
+			return 0;
+		return (s1 == NULL) ? -1 : 1;
+	}
+	while (--n >= 0 && uri_tolower_ext(*s1) == uri_tolower_ext(*s2++)) {
+		if (*s1++ == '\0')
+			return 0;
+	}
+	return (n < 0) ? 0 : uri_tolower_ext(*s1) - uri_tolower_ext(*(s2 - 1));
+}
 
 char *func_00001D38(char *dst, const char *src, int n)
 {
