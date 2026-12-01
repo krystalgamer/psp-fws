@@ -552,13 +552,16 @@ typedef s32 (*SceThreadmanLogHandler)(s32 id, void *ra, s32 nargs, ...);
 
 /* the thread manager state (1.00: 0x6F4 bytes at 0x15518) */
 /* block of UIDs to delete later (cleaner thread), 0x28 bytes */
-/* kernel TLS slot, 0x14 bytes */
+/* kernel TLS slot, 0x14 bytes (0x18 from 1.50) */
 typedef struct SceKTLSSlot {
     s32 used;
     s32 count; /* 0x04: threads holding a block */
     s32 size; /* 0x08 */
     void (*destructor)(void *block, void *arg); /* 0x0C */
     void *arg; /* 0x10 */
+#if FW_VERSION >= 150
+    u32 unk14;
+#endif
 } SceKTLSSlot;
 
 typedef struct SceDeferredDelete {
@@ -648,13 +651,12 @@ typedef struct SceThreadmanInfo {
     SceUID unk440; /* 0x440: the alarm whose handler is running */
     SceKTLSSlot ktls[16]; /* 0x444 */
 #if FW_VERSION < 201
-    u8 unk584[0x5C4 - 0x584];
     SceThread *idleThread; /* 0x5C4 */
     SceThread *cleanerThread; /* 0x5C8 */
     s32 unk58C; /* 0x5CC */
     SceDeferredDelete deferredDelete; /* 0x5D0 */
 #else
-    u8 unk584[0x5F8 - 0x584];
+    u8 unkKtlsEnd[0x5F8 - 0x5C4];
 #endif
     s32 unk5B8; /* 0x5F8 (0x5B8 in 1.00) */
     SceThreadQueue timers; /* 0x5FC */
@@ -792,8 +794,6 @@ extern s32 D_00015BE4;
 extern s32 D_00015BE8;
 extern s32 D_00015BEC;
 extern s32 D_00015BF0;
-extern SceSysmemUidLookupFunc D_00015CB0[];
-extern SceSysmemUidLookupFunc D_00015CC8[];
 extern s32 D_00015CD4;
 extern SceSysmemUidLookupFunc D_00015CF8[];
 extern SceSysmemUidLookupFunc D_00015D10[];
@@ -842,6 +842,8 @@ extern s32 D_00017AFC;
 extern s32 D_00017B08;
 extern s32 D_00017DC8;
 extern M2C_UNK func_00015B40;
+extern SceSysmemUidLookupFunc g_callbackUidFuncs[];
+extern SceSysmemUidLookupFunc g_threadEventHandlerUidFuncs[];
 extern SceThreadmanInfo g_threadmanInfo;
 
 s32 Kprintf(const char *fmt, ...);
