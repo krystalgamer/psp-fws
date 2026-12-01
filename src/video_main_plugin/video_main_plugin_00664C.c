@@ -1977,6 +1977,8 @@ __asm__(".globl _ZTV14Class_00055220\n_ZTV14Class_00055220 = D_00055220 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/video_main_plugin_00664C", D_00051D68);
 
+__asm__(".globl _ZTV14Class_00051D68\n_ZTV14Class_00051D68 = D_00051D68 - 8\n");
+
 INCLUDE_RODATA("nonmatchings/video_main_plugin_00664C", D_00051D88);
 
 void func_0001A2E4(void) {

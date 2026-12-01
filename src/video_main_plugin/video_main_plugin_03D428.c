@@ -1957,19 +1957,19 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_00047488);
 #endif
 
 #if FW_VERSION >= 310
-INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_00047640);
+INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", _ZN16Class_00055E70_2D2Ev);
 #else
 INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", _ZN14Class_00055E70D2Ev);
 #endif
 
 #if FW_VERSION >= 310
-INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_00047ABC);
+INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", _ZN16Class_00055E70_2D1Ev);
 #else
 INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", _ZN14Class_00055E70D1Ev);
 #endif
 
 #if FW_VERSION >= 310
-INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_00047F38);
+INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", _ZN16Class_00055E70_2D0Ev);
 #else
 INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", _ZN14Class_00055E70D0Ev);
 #endif
@@ -2324,7 +2324,9 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_03D428", func_0004A7E0);
 
 INCLUDE_RODATA("nonmatchings/video_main_plugin_03D428", D_00055E70);
 
-#if FW_VERSION < 310
+#if FW_VERSION >= 310
+__asm__(".globl _ZTV16Class_00055E70_2\n_ZTV16Class_00055E70_2 = D_00055E70 - 8\n");
+#else
 __asm__(".globl _ZTV14Class_00055E70\n_ZTV14Class_00055E70 = D_00055E70 - 8\n");
 #endif
 
