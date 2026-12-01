@@ -24,6 +24,8 @@ INCLUDE_ASM("nonmatchings/pafmini_020444", func_00020634);
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_00040B90);
 
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_00040BD4);
+
+INCLUDE_ASM("nonmatchings/pafmini_020444", func_00040C40);
 #endif
 
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_0002074C);
@@ -36,6 +38,8 @@ INCLUDE_ASM("nonmatchings/pafmini_020444", png_get_IHDR);
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_00040E70);
 
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_00040ED4);
+
+INCLUDE_ASM("nonmatchings/pafmini_020444", func_00040F80);
 #endif
 
 INCLUDE_ASM("nonmatchings/pafmini_020444", png_get_PLTE);
@@ -1356,6 +1360,8 @@ INCLUDE_ASM("nonmatchings/pafmini_020444", func_00051BF4);
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_00051CFC);
 
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_00051D80);
+
+INCLUDE_ASM("nonmatchings/pafmini_020444", func_00051ED4);
 #endif
 
 #if FW_VERSION < 282

@@ -1189,3 +1189,7 @@ func_000E19A8 = 0x000E19A8; // type:func
 func_000E19B8 = 0x000E19B8; // type:func
 func_000E19C8 = 0x000E19C8; // type:func
 func_000E19D8 = 0x000E19D8; // type:func
+func_00040C40 = 0x00041A8C; // type:func
+func_00040F80 = 0x00041DCC; // type:func
+func_00051ED4 = 0x00052D20; // type:func
+func_000A02F0 = 0x000A3FD8; // type:func

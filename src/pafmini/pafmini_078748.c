@@ -1230,6 +1230,8 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A016C);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A0198);
 
+INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A02F0);
+
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000373B0);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0003743C);
@@ -1793,6 +1795,10 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A8A24);
 
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A4810);
+
+INCLUDE_RODATA("nonmatchings/pafmini_078748", D_00108008);
+
+INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A48A8);
 
 Class_000DAFE8::~Class_000DAFE8() {
     sceKernelDeleteThread(this->unk4);
