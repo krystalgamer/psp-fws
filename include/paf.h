@@ -124,6 +124,7 @@ public:
     void ShowFade(float, bool, int);
     int SetStyle(int, int, float);
     int GetStyle(int, int, float&);
+    int GetTexture(paf::SurfaceRCPtr<paf::Surface>&, int) const;
 };
 
 class View {

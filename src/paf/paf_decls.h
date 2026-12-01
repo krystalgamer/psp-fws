@@ -566,6 +566,8 @@ public:
 #endif
 
 #ifdef __cplusplus
+enum PSJSValueType {};
+class psjsvector;
 enum Locale {};
 namespace paf { enum OpResizeType {}; }
 namespace paf { class ImageExtent; }
@@ -802,6 +804,10 @@ public:
     void SetFrameLoop(float, float);
     void SetFrameRepeat(int);
     void SetPatchDivide(int);
+    void SetTextureImage(paf::SurfaceRCPtr<paf::Surface> const&, int);
+    void GetTextureImage(paf::SurfaceRCPtr<paf::Surface>&, int) const;
+    void SetTexturePalette(paf::SurfaceRCPtr<paf::Surface> const&, int, float);
+    void GetTexturePalette(paf::SurfaceRCPtr<paf::Surface>&, int) const;
 };
 }
 namespace paf {
@@ -1086,6 +1092,9 @@ public:
     s32 unkC;
     static PSJSValueImpl *NewFromPool(PSJSContext const&, float);
     static PSJSValueImpl *NewFromPool(PSJSContext const&, bool);
+    static s32 NewFromPool(PSJSContext const&, PSJSValueType);
+    static s32 NewFromPool(PSJSContext const&, int);
+    static s32 NewFromPool(PSJSContext const&, psjsvector const&);
 };
 /* a reference to a PSJSValueImpl (released by the inline destructor) */
 class PSJSValue {

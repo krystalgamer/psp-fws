@@ -3304,6 +3304,10 @@ public:
     void SetFrame(float);
     void SetFrameRate(float);
     void GetCurrentMotion() const;
+    void SetTextureImage(paf::SurfaceRCPtr<paf::Surface> const&, int);
+    void SetTexturePalette(paf::SurfaceRCPtr<paf::Surface> const&, int, float);
+    void GetTextureImage(paf::SurfaceRCPtr<paf::Surface>&, int) const;
+    void GetTexturePalette(paf::SurfaceRCPtr<paf::Surface>&, int) const;
 };
 }
 namespace paf {

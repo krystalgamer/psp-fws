@@ -72,19 +72,19 @@ void paf::PhModel::GetCurrentMotion() const {
 
 }
 
-void _ZN3paf7PhModel15SetTextureImageERKNS_12SurfaceRCPtrINS_7SurfaceEEEi(void) {
+void paf::PhModel::SetTextureImage(paf::SurfaceRCPtr<paf::Surface> const& cxxp1, int cxxp2) {
 
 }
 
-void _ZN3paf7PhModel17SetTexturePaletteERKNS_12SurfaceRCPtrINS_7SurfaceEEEif(void) {
+void paf::PhModel::SetTexturePalette(paf::SurfaceRCPtr<paf::Surface> const& cxxp1, int cxxp2, float cxxp3) {
 
 }
 
-void _ZNK3paf7PhModel15GetTextureImageERNS_12SurfaceRCPtrINS_7SurfaceEEEi(void) {
+void paf::PhModel::GetTextureImage(paf::SurfaceRCPtr<paf::Surface>& cxxp1, int cxxp2) const {
 
 }
 
-void _ZNK3paf7PhModel17GetTexturePaletteERNS_12SurfaceRCPtrINS_7SurfaceEEEi(void) {
+void paf::PhModel::GetTexturePalette(paf::SurfaceRCPtr<paf::Surface>& cxxp1, int cxxp2) const {
 
 }
 
@@ -534,16 +534,16 @@ void paf::PhModel::SetFrameRate(float cxxp1) {
 void paf::PhModel::GetCurrentMotion() const {
 }
 
-void _ZN3paf7PhModel15SetTextureImageERKNS_12SurfaceRCPtrINS_7SurfaceEEEi(void) {
+void paf::PhModel::SetTextureImage(paf::SurfaceRCPtr<paf::Surface> const& cxxp1, int cxxp2) {
 }
 
-void _ZN3paf7PhModel17SetTexturePaletteERKNS_12SurfaceRCPtrINS_7SurfaceEEEif(void) {
+void paf::PhModel::SetTexturePalette(paf::SurfaceRCPtr<paf::Surface> const& cxxp1, int cxxp2, float cxxp3) {
 }
 
-void _ZNK3paf7PhModel15GetTextureImageERNS_12SurfaceRCPtrINS_7SurfaceEEEi(void) {
+void paf::PhModel::GetTextureImage(paf::SurfaceRCPtr<paf::Surface>& cxxp1, int cxxp2) const {
 }
 
-void _ZNK3paf7PhModel17GetTexturePaletteERNS_12SurfaceRCPtrINS_7SurfaceEEEi(void) {
+void paf::PhModel::GetTexturePalette(paf::SurfaceRCPtr<paf::Surface>& cxxp1, int cxxp2) const {
 }
 
 void paf::PhXmBar::SetListNum(int cxxp1) {
@@ -1410,7 +1410,9 @@ void paf::View::Unload(paf::View *view, void (*cb)(char const *)) {
     func_0000102C(D_000E15A8, view, cb);
 }
 #else
-void _ZN3paf4View6UnloadEPS0_PFvPKcE(s32 arg0, s32 arg1) {
+void paf::View::Unload(paf::View* cxxp1, void (*cxxp2)(char const*)) {
+    s32 arg0 = (s32) cxxp1;
+    s32 arg1 = (s32) cxxp2;
     func_000015AC(D_000E15A8, arg0, 0, arg1);
 }
 

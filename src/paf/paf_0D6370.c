@@ -497,7 +497,8 @@ int paf::PhWidget::SetTexture(paf::SurfaceRCPtr<paf::Surface> const &tex, int id
     return r;
 }
 
-s32 _ZNK3paf8PhWidget10GetTextureERNS_12SurfaceRCPtrINS_7SurfaceEEEi(struct Unk_scePaf_4EA868E6_0 *arg0) {
+int paf::PhWidget::GetTexture(paf::SurfaceRCPtr<paf::Surface>& cxxp1, int cxxp2) const {
+    struct Unk_scePaf_4EA868E6_0 *arg0 = (struct Unk_scePaf_4EA868E6_0 *) this;
     s32 var_v0;
     struct Unk_vt_scePaf_4EA868E6_temp_v1 **temp_v1;
 

@@ -101,6 +101,8 @@ def param_ok(t, namespaces, enums=None):
         return out
     if "(" in t:
         return None
+    if re.search(r"\bpaf::SurfaceRCPtr<paf::Surface(?:CLUT)?>", t):
+        return [] if ("&" in t or "*" in t) else None  # paf.h's template
     words = re.findall(r"[A-Za-z_][\w:]*", t)
     indirect = "*" in t or "&" in t
     classes = [w for w in words if w not in BUILTIN]
@@ -110,6 +112,9 @@ def param_ok(t, namespaces, enums=None):
         return None
     c = classes[0]
     parts = c.split("::")
+    if len(parts) == 3 and not indirect and parts[0] in namespaces and enums is not None \
+            and re.search(rf"\benum {parts[2]}\b", "\n".join(p.read_text() for p in SHARED)):
+        return []  # a nested enum declared in paf.h/vsh.h (paf::Surface::PageMode)
     if len(parts) > 2 or (len(parts) == 2 and parts[0] not in namespaces):
         return None
     if not indirect:
@@ -211,6 +216,10 @@ def main():
                 continue
             cps = [] if hm["params"].strip() in ("", "void") else [x.strip() for x in hm["params"].split(",")]
             static = hm["name"] in statics
+            for tx in shared_text.values():
+                se = class_block(tx, qual)
+                if se and re.search(rf"^\s*static\b[^;(]*\b{name}\s*\(", tx[se[0]:se[1]], re.M):
+                    static = True
             nsfunc = qual in namespaces  # vsh::BusyIcon_Inc(): a function in a namespace
             if nsfunc:
                 if len(cps) > len(params):
@@ -230,7 +239,8 @@ def main():
                 this, rest = cps[0], cps[1:]
             elif not cps:
                 this, rest = None, []
-            elif not static and len(cps) == len(params) and not nsfunc and "*" not in cps[0] \
+            elif not static and len(cps) == len(params) and not nsfunc \
+                    and not re.match(r"^(?:struct Unk_\w+|Class_\w+)\s*\*", cps[0]) \
                     and not next((p for p, tx in shared_text.items() if class_block(tx, qual)), None) \
                     and not re.search(rf"->\s*(?:[\w:]+::)?{name}\s*\(", all_src):
                 # a member of a module class that uses no `this` and is never called through an object: static

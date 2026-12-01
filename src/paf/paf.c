@@ -529,7 +529,9 @@ INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View6UnloadEPS0_PFvPKcE);
 #endif
 
 #if FW_VERSION == 282
-void _ZN3paf4View6UnloadEPS0_PFvPKcE(s32 arg0, s32 arg1) {
+void paf::View::Unload(paf::View* cxxp1, void (*cxxp2)(char const*)) {
+    s32 arg0 = (s32) cxxp1;
+    s32 arg1 = (s32) cxxp2;
     func_00001174(D_001A4E1C, arg0, 0, arg1);
 }
 #endif
