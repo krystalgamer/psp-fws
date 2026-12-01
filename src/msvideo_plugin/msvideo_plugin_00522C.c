@@ -429,7 +429,19 @@ Str_00006A14::~Str_00006A14() {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", _ZN12Str_00006A14D1Ev);
 #endif
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00006A44);
+#if FW_VERSION == 280 || FW_VERSION == 281 || FW_VERSION == 282
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", _ZN5VWStr6AssignEPKt);
+#else
+void VWStr::Assign(const u16 *s) {
+    s32 n;
+
+    n = 0;
+    if (s != NULL) {
+        n = sce_paf_private_wcslen((s32) s);
+    }
+    Assign(s, n);
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00006A94);
 #endif
