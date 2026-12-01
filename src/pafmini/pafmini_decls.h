@@ -3057,6 +3057,9 @@ public:
     s32 unk18;
     s32 unk1C;
     s32 unk20;
+#if FW_VERSION >= 150
+    s32 unk24_150;              /* field added in 1.50 */
+#endif
     void *unk24;
     s32 unk28;
     s32 unk2C;
@@ -3304,6 +3307,10 @@ public:
         s32 unk3C;
         s32 unk40;
         s32 unk44;
+#if FW_VERSION >= 150
+        s32 unk48;
+        s32 unk4C;
+#endif
     };
     s32 Instance();
     int Begin(int);

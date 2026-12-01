@@ -131,7 +131,7 @@ INCLUDE_ASM("nonmatchings/paf", func_000002CC);
 INCLUDE_ASM("nonmatchings/paf", func_00000358);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 paf::Framework::InitParam::InitParam() {
     unk0 = 1;
     unk4 = 0x10000;
@@ -145,12 +145,20 @@ paf::Framework::InitParam::InitParam() {
     unk24 = 0;
     unk28 = 0;
     unk2C = 0;
+#if FW_VERSION >= 150
+    unk30 = 0x60000;
+#else
     unk30 = 0x40000;
+#endif
     unk34 = 0;
     unk38 = 2;
     unk3C = 0x4000;
     unk40 = 0x42;
     unk44 = 0x10;
+#if FW_VERSION >= 150
+    unk48 = 0;
+    unk4C = 0;
+#endif
 }
 #else
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf9Framework9InitParamC1Ev);
@@ -530,7 +538,9 @@ INCLUDE_ASM("nonmatchings/paf", func_00002820);
 
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/paf", func_00002714);
+#endif
 
+#if FW_VERSION < 200
 paf::View::InitParam::InitParam() {
     PafLess cmp;
 
@@ -541,6 +551,9 @@ paf::View::InitParam::InitParam() {
     unk18 = 0;
     unk1C = 0;
     unk20 = 0;
+#if FW_VERSION >= 150
+    unk24_150 = 0;
+#endif
     unk24 = &D_001ABCF0;
     unk28 = 0;
     unk30 = 0;
