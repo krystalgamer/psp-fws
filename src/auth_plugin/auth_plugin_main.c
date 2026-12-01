@@ -342,7 +342,15 @@ INCLUDE_ASM("nonmatchings/auth_plugin_main", func_000005C0);
 INCLUDE_ASM("nonmatchings/auth_plugin_main", func_00000758);
 #endif
 
+#if FW_VERSION < 260
+// symbol: func_00001034
+
+void func_00001034(void) {
+    ((paf::View *) D_00001E90)->PlaySound(D_00001C88);
+}
+#else
 INCLUDE_ASM("nonmatchings/auth_plugin_main", func_00001034);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/auth_plugin_main", func_0000140C);
@@ -458,7 +466,28 @@ void func_0000127C(void) {
 }
 #endif
 
+#if FW_VERSION == 100
+// symbol: func_00001EBC
+void func_00001EBC(paf::View *view) {
+    s32 sys;
+    AuthSysIface *iface;
+
+    D_00001E8C = (s32) view;
+    sys = paf::View::Find(D_00001DD0);
+    D_00001E90 = sys;
+    if (sys != 0) {
+        iface = (AuthSysIface *) ((paf::View *) sys)->GetInterface(1);
+        if (iface != NULL) {
+            iface->unk1C(view);
+            iface->unk20(view);
+        }
+    }
+    view->SetEventHandler(D_00001E1C);
+    view->SetInterface(1, D_00001E58);
+}
+#else
 INCLUDE_ASM("nonmatchings/auth_plugin_main", func_00001EBC);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/auth_plugin_main", func_000025F4);
@@ -474,7 +503,14 @@ void func_00001340(void) {
 }
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION == 100
+void func_00001348(void) {
+    D_00001E8C = 0;
+    D_00001E90 = 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/auth_plugin_main", func_00001348);
 #endif
 

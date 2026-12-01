@@ -10,6 +10,13 @@
 extern "C" {
 #endif
 
+/* interface 1 of the system plugin view (function table) */
+typedef struct AuthSysIface {
+    void *unk0[7];
+    void (*unk1C)(paf::View *view);
+    void (*unk20)(paf::View *view);
+} AuthSysIface;
+
 #ifdef __cplusplus
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
 class Str_00001858 {
@@ -76,11 +83,18 @@ struct VWStr {
 };
 #endif
 
+extern const char D_00001C88[];
 extern M2C_UNK D_00001D38;
+extern const char D_00001DD0[];
+extern s32 D_00001E18;
+extern const paf::EventFunctionEntry D_00001E1C[];
+extern u8 D_00001E58[];
 extern s32 D_00001E8C;
 extern s32 D_00001E90;
 extern M2C_UNK D_00001E98;
 extern M2C_UNK D_00001EA4;
+extern s32 D_00001EB0;
+extern s32 D_00001EB4;
 extern func_ptr D_00002A70[];
 extern void *D_00002A80[]; /* __JCR_LIST__ */
 extern char D_00002A84[]; /* __EH_FRAME_BEGIN__ */
@@ -111,9 +125,11 @@ void func_000005B0(void);
 void func_000005B8(void);
 void func_00000670(void);
 void func_0000098C(void);
+void func_00001034(void);
 void func_00001168(void);
 void func_0000127C(void);
 void func_00001340(void);
+void func_00001348(void);
 void func_00001454(void);
 void func_00001474(void);
 void func_00001494(s32 arg0, s32 arg1);
@@ -124,6 +140,7 @@ void func_00001D7C(void);
 void func_00001DB8(void);
 void func_00001DE8(void);
 s32 func_00001DF4(s32, s32, s32, s32);
+void func_00001EBC(paf::View *view);
 void func_00002058(s32 arg0);
 M2C_UNK func_0000207C(M2C_UNK, M2C_UNK);
 void func_0000218C(void);
