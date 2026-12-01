@@ -85,25 +85,25 @@ sceKernelTryAllocateVpl = 0x00002FEC; // type:func rom:0x306C
 sceKernelFreeVpl = 0x00002FF4; // type:func rom:0x3074
 sceKernelGetSystemTimeLow = 0x00002FFC; // type:func rom:0x307C
 sceHttpDeleteTemplate = 0x0000300C; // type:func rom:0x308C
-func_00002FD4 = 0x00003014; // type:func rom:0x3094
+sceHttpCreateConnectionWithURL = 0x00003014; // type:func rom:0x3094
 sceHttpDeleteConnection = 0x0000301C; // type:func rom:0x309C
-func_00002FE4 = 0x00003024; // type:func rom:0x30A4
+sceHttpCreateRequestWithURL = 0x00003024; // type:func rom:0x30A4
 sceHttpDeleteRequest = 0x0000302C; // type:func rom:0x30AC
-func_00002FFC = 0x0000303C; // type:func rom:0x30BC
-func_00003014 = 0x00003054; // type:func rom:0x30D4
+sceHttpSetConnectTimeOut = 0x0000303C; // type:func rom:0x30BC
+sceHttpSendRequest = 0x00003054; // type:func rom:0x30D4
 sceHttpAbortRequest = 0x0000305C; // type:func rom:0x30DC
-func_00003024 = 0x00003064; // type:func rom:0x30E4
-func_0000302C = 0x0000306C; // type:func rom:0x30EC
-func_0000303C = 0x0000307C; // type:func rom:0x30FC
-func_00003044 = 0x00003084; // type:func rom:0x3104
-func_00003054 = 0x00003094; // type:func rom:0x3114
+sceHttpGetContentLength = 0x00003064; // type:func rom:0x30E4
+sceHttpGetStatusCode = 0x0000306C; // type:func rom:0x30EC
+sceHttpReadData = 0x0000307C; // type:func rom:0x30FC
+sceHttpDeleteHeader = 0x00003084; // type:func rom:0x3104
+sceHttpGetNetworkErrno = 0x00003094; // type:func rom:0x3114
 sceNetApctlGetInfo = 0x0000309C; // type:func rom:0x311C
 sceNetApctlAddHandler = 0x000030A4; // type:func rom:0x3124
 sceNetApctlDelHandler = 0x000030AC; // type:func rom:0x312C
 D_000030C4_v103 = 0x000030C4; // rom:0x3144
 D_000032D0_v103 = 0x000032D0; // rom:0x3350
 D_000032E0_v103 = 0x000032E0; // rom:0x3360
-func_00003044_v103 = 0x00003044; // type:func rom:0x30C4
+sceHttpSetSendTimeOut = 0x00003044; // type:func rom:0x30C4
 // shared names (tools/add_version.py) end
 
 // NID-derived names
