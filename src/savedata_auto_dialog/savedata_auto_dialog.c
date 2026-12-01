@@ -1298,7 +1298,15 @@ void func_0000187C(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000189C);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00001AA0);
+void VStr::Assign(const char *s) {
+    s32 n;
+
+    n = 0;
+    if (s != NULL) {
+        n = sce_paf_private_strlen((s32) s);
+    }
+    Assign(s, n);
+}
 
 VStr &VStr::Assign(const char *s, s32 n) {
     if (this->buf != &PRX_ZERO) {
