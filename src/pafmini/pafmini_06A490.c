@@ -294,8 +294,8 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmItem12SetTextAlphaEfff);
 #endif
 
 #if FW_VERSION != 201
-int paf::PhXmItem::SetLabelAlpha(float alpha, float a, float b) {
-    return SetAnim(0x1000010, a, b, 4, vec4(1.0f, 1.0f, 1.0f, alpha));
+void paf::PhXmItem::SetLabelAlpha(float alpha, float a, float b) {
+    SetAnim(0x1000010, a, b, 4, vec4(1.0f, 1.0f, 1.0f, alpha));
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmItem13SetLabelAlphaEfff);

@@ -22,15 +22,31 @@ Class_0019AE48_2::~Class_0019AE48_2() {
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EE3F0);
 #endif
 
+#if FW_VERSION < 280
+int paf::PhProgress::SetMaxValue(float max) {
+    if (max <= 0.0f) {
+        return -1;
+    }
+    *(float *) ((u8 *) this + 0x334) = max;
+    if (max < *(float *) ((u8 *) this + 0x340)) {
+        ((paf::PhHandler *) this)->KillTimerCB(0x1000009);
+        *(float *) ((u8 *) this + 0x330) = max;
+        *(float *) ((u8 *) this + 0x340) = max;
+    }
+    func_00104C54(*(void **) ((u8 *) this + 0x1E8), *(float *) ((u8 *) this + 0x330) / *(float *) ((u8 *) this + 0x334));
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", _ZN3paf10PhProgress11SetMaxValueEf);
 
-#if FW_VERSION >= 280
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", scePaf_4E62343D);
 
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", scePaf_3CEDE012);
 
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", _ZN3paf10PhProgress8GetValueEi);
-#else
+#endif
+
+#if FW_VERSION < 280
 int paf::PhProgress::SetValue(float v) {
     if (v < 0.0f) {
         v = 0.0f;

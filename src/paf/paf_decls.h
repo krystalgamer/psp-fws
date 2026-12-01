@@ -585,6 +585,17 @@ template <class T> struct PafListNode {
     PafListNode *next;
     T value;
 };
+template <class T> struct PafListIter {
+    PafListNode<T> *node;
+    PafListIter() {}
+    PafListIter(PafListIter const &o) : node(o.node) {}
+    PafListIter operator++(int) {
+        PafListIter old = *this;
+        node = node->next;
+        return old;
+    }
+    T &operator*() const { return node->value; }
+};
 template <class T> inline void PafListAdvance(PafListNode<T> *&it, int n) {
     while (n > 0) {
         it = it->next;
@@ -795,6 +806,7 @@ public:
     s32 WidgetType();
     void SetShadowRender(paf::PhSRender*);
     int SetValue(float);
+    int SetMaxValue(float);
 };
 }
 namespace paf {
@@ -874,6 +886,7 @@ public:
     void ShowLabel(int, float, float);
     int GetFocusedItemIndex(int);
     void SetFocusIndex(int, int);
+    void SetTopLabelAlpha(float, float, float);
 };
 }
 namespace paf {
@@ -886,12 +899,13 @@ public:
     int LabelScrollLoop(vec4 const&, float);
     int LabelScrollSet(vec4 const&, float, float);
     int SetTextAlpha(float, float, float);
-    int SetLabelAlpha(float, float, float);
+    void SetLabelAlpha(float, float, float);
     int IconSize(vec4 const&, float, float);
     void PlayerStart(float, float);
     void PlayerEnd(float, float);
     int AnimIconMove(vec4 const&, float, float);
     void PlayerStart(float, float, vec4 const&);
+    void AnimIconPlay(float);
 };
 }
 namespace paf {
@@ -931,10 +945,12 @@ public:
     void FocusGlobal(float);
     paf::PhXmItem *GetItemWidget(int);
     /* layout checked for 1.00-1.52 only; the fields from 0x350 on moved by 0x10 in 1.50 */
-    u8 unk4[0x334 - 4];
+    u8 unk4[0x330 - 4];
+    s32 unk330;
     s32 itemCount;                              /* 0x334 */
     s32 focusIndex;                             /* 0x338 */
-    u8 unk33C[0x34C - 0x33C];
+    s32 unk33C;
+    u8 unk340[0x34C - 0x340];
     float unk34C;
     u8 unk350[0x390 - 0x350 + PAF_XMLIST_P10];
     PafListNode<paf::PhXmItem *> *items;        /* 0x390 (1.00): list sentinel */
@@ -943,6 +959,7 @@ public:
     u8 unk3AA[0x3AC - 0x3AA];
     float labelOffset;                          /* 0x3AC (1.00) */
     void PlayerStart(float, float, vec4 const&);
+    int ItemIndex(int i) const { i -= unk33C - focusIndex; return (i < 0 || i >= itemCount) ? -1 : i; }
 };
 }
 namespace paf {
@@ -5973,7 +5990,11 @@ struct PhXmItem {
 };
 struct PhXmList {
     void *vptr;
-    u8 pad4[0x3A5];
+    u8 pad4[0x32C];
+    s32 unk330;
+    u8 pad334[0x8];
+    s32 unk33C;
+    u8 pad340[0x69];
     u8 unk3A9;
 };
 struct SurfaceBase {
@@ -7708,6 +7729,7 @@ void func_00096A24(void);
 M2C_UNK func_000988A4(...);
 void func_000988F4(struct Unk_func_000988F4_0 *arg0);
 s32 func_00098C90(void);
+void func_00099794(void *);
 void func_0009984C(s32 arg0);
 void func_00099F18(struct Unk_func_00099F18_0 *arg0, s32 *arg1, s32 arg2, s32 arg3, s32 arg4);
 void func_0009A120(void);
@@ -8428,6 +8450,7 @@ s32 func_000F66A0(s32 arg0);
 void func_000F9F74(void *, float);
 void func_000FA414(s32 arg0);
 void func_000FABDC(void *, float, float, float);
+void func_000FB278(void *, float, float, float);
 void func_000FC010(void);
 s32 func_000FC018(struct Unk_func_000FC018_0 *arg0, s32 arg1, float arg2, float arg3, s32 arg4, void* arg5);
 void ***func_000FC294(void ***arg0, struct Unk_func_000FC294_1 *arg1, void **arg2);

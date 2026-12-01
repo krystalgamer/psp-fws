@@ -2987,6 +2987,17 @@ template <class T> struct PafListNode {
     PafListNode *next;
     T value;
 };
+template <class T> struct PafListIter {
+    PafListNode<T> *node;
+    PafListIter() {}
+    PafListIter(PafListIter const &o) : node(o.node) {}
+    PafListIter operator++(int) {
+        PafListIter old = *this;
+        node = node->next;
+        return old;
+    }
+    T &operator*() const { return node->value; }
+};
 template <class T> inline void PafListAdvance(PafListNode<T> *&it, int n) {
     while (n > 0) {
         it = it->next;
@@ -3402,7 +3413,7 @@ public:
     int LabelScrollLoop(vec4 const&, float);
     int LabelScrollSet(vec4 const&, float, float);
     int SetTextAlpha(float, float, float);
-    int SetLabelAlpha(float, float, float);
+    void SetLabelAlpha(float, float, float);
     int IconSize(vec4 const&, float, float);
     void PlayerStart(float, float);
     void PlayerEnd(float, float);
@@ -3437,10 +3448,12 @@ public:
     void BlinkStart(float);
     void FocusGlobal(float);
     /* layout checked for 1.00-1.52 only; the fields from 0x350 on moved by 0x10 in 1.50 */
-    u8 unk4[0x334 - 4];
+    u8 unk4[0x330 - 4];
+    s32 unk330;
     s32 itemCount;                              /* 0x334 */
     s32 focusIndex;                             /* 0x338 */
-    u8 unk33C[0x34C - 0x33C];
+    s32 unk33C;
+    u8 unk340[0x34C - 0x340];
     float unk34C;
     u8 unk350[0x390 - 0x350 + PAF_XMLIST_P10];
     PafListNode<paf::PhXmItem *> *items;        /* 0x390 (1.00): list sentinel */
@@ -3450,6 +3463,7 @@ public:
     float labelOffset;                          /* 0x3AC (1.00) */
     paf::PhXmItem *GetItemWidget(int);
     void PlayerStart(float, float, vec4 const&);
+    int ItemIndex(int i) const { i -= unk33C - focusIndex; return (i < 0 || i >= itemCount) ? -1 : i; }
 };
 }
 namespace paf {
@@ -4160,7 +4174,11 @@ struct PhXmItem {
 };
 struct PhXmList {
     void *vptr;
-    u8 pad4[0x3A5];
+    u8 pad4[0x32C];
+    s32 unk330;
+    u8 pad334[0x8];
+    s32 unk33C;
+    u8 pad340[0x69];
     u8 unk3A9;
 };
 struct SurfaceBase {
