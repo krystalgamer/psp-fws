@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "savedata_plugin_decls.h"
 
@@ -643,12 +645,6 @@ s32 func_0000AA28(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-void func_0000B9AC(M2C_UNK **arg0) {
-    *arg0 = &D_00022518;
-}
-#endif
-
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000AA48);
 
@@ -679,14 +675,10 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000D718);
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000ABAC);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_000114C0);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000AD20);
 #endif
 
 #if FW_VERSION < 282
-void func_0000AD30(M2C_UNK **arg0) {
-    *arg0 = &D_00022518;
-    operator delete((void *) (arg0));
+Class_00022518::~Class_00022518() {
 }
 #endif
 
@@ -705,18 +697,12 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", _ZN14Class_00021038C1Ev);
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000D754);
 
-void func_0000D7B8(M2C_UNK **arg0) {
-    *arg0 = &D_00022518;
+Class_00022518::~Class_00022518() {
 }
 
-void func_0000D7C8(M2C_UNK **arg0) {
-    *arg0 = &D_00022518;
-    operator delete((void *) (arg0));
-}
+INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", _ZN14Class_000224F0C2Ev);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000D7F0);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000D86C);
+INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", _ZN14Class_000224F0C1Ev);
 #endif
 
 #if FW_VERSION < 271
@@ -729,11 +715,11 @@ Class_00021038::~Class_00021038() {
     func_0000E84C((s32) (((char *)this + 4)));
 }
 #else
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000D8E8);
+INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", _ZN14Class_000224F0D2Ev);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000D924);
+INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", _ZN14Class_000224F0D1Ev);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000D960);
+INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", _ZN14Class_000224F0D0Ev);
 #endif
 
 void func_0000D9B0(void *arg0, s32 arg1) {
@@ -759,6 +745,8 @@ __asm__(".globl _ZTV14Class_00022508\n_ZTV14Class_00022508 = D_00022508 - 8\n");
 #endif
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_00022518);
+
+__asm__(".globl _ZTV14Class_00022518\n_ZTV14Class_00022518 = D_00022518 - 8\n");
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000DA2C);
 
@@ -1336,13 +1324,21 @@ void func_0000F184(void) {
 }
 #endif
 
-#if FW_VERSION >= 102
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000F1A0);
-#else
+#if FW_VERSION != 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", _ZN14Class_00022578C2Ei);
+#else
+INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000F1A0);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION != 201
+void _ZN14Class_00022578C1Ei(struct Unk_func_000040AC_0 *arg0, s32 arg1) {
+    arg0->unk0 = &D_00022578;
+    func_0000F280((Class_00022578*) arg0);
+    arg0->unk4 = arg1;
+    arg0->unk10 = -1;
+    arg0->unk14 = -1;
+}
+#else
 void func_0000C900(struct Unk_func_000040AC_0 *arg0, s32 arg1) {
     arg0->unk0 = &D_00022578;
     func_0000F280((Class_00022578*) arg0);
@@ -1352,17 +1348,6 @@ void func_0000C900(struct Unk_func_000040AC_0 *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 100
-void _ZN14Class_00022578C1Ei(struct Unk_func_000040AC_0 *arg0, s32 arg1) {
-    arg0->unk0 = &D_00022578;
-    func_0000F280((Class_00022578*) arg0);
-    arg0->unk4 = arg1;
-    arg0->unk10 = -1;
-    arg0->unk14 = -1;
-}
-#endif
-
-#if FW_VERSION < 282
 Class_00022578::~Class_00022578() {
 }
 
@@ -1371,26 +1356,11 @@ void func_0000F280(Class_00022578 *arg0) {
     arg0->unkC = 0;
 }
 
+#if FW_VERSION < 282
 void func_0000C9A4(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 8) = arg1;
 }
 #else
-void func_0000F1EC(struct Unk_func_000040AC_0 *arg0, s32 arg1) {
-    arg0->unk0 = &D_00022578;
-    func_0000F280((Class_00022578*) arg0);
-    arg0->unk4 = arg1;
-    arg0->unk10 = -1;
-    arg0->unk14 = -1;
-}
-
-Class_00022578::~Class_00022578() {
-}
-
-void func_0000F280(Class_00022578 *arg0) {
-    arg0->unk8 = 1;
-    arg0->unkC = 0;
-}
-
 void func_0000F290(struct Unk_func_0000F290_0 *arg0, s32 arg1) {
     arg0->unk8 = arg1;
 }
