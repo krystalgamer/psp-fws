@@ -223,11 +223,11 @@ INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004C7EC);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004C824);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004C85C);
+INCLUDE_ASM("nonmatchings/music_plugin_0004B204", _ZN14Class_00060938D2Ev);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004C8A8);
+INCLUDE_ASM("nonmatchings/music_plugin_0004B204", _ZN14Class_00060938D1Ev);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004C8F4);
+INCLUDE_ASM("nonmatchings/music_plugin_0004B204", _ZN14Class_00060938D0Ev);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004C948);
 

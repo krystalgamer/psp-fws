@@ -775,7 +775,13 @@ Class_0005FD60::~Class_0005FD60() {
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION == 100
+Class_0005FD60::~Class_0005FD60() {
+    ((Class_000610E0 *) ((s32) ((u8 *) this + 4)))->Class_000610E0::~Class_000610E0();
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 152
 Class_0005FD60::~Class_0005FD60() {
     func_00055FF4((s32) ((u8 *) this + 4));
 }
