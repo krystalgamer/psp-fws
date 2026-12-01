@@ -1129,9 +1129,23 @@ INCLUDE_ASM("nonmatchings/impose", func_00001CB8);
 INCLUDE_ASM("nonmatchings/impose", func_00001CD8);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/impose", func_00001DAC);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_00001DAC(void) {
+    if (G_IMPOSE->unkE0 != 0 && !(G_IMPOSE->unk58 & 2)) {
+        sceCtrlSetButtonIntercept(0x10000, 0);
+        sceCtrlSetButtonIntercept(0xFFFF, 0);
+        sceCtrlSetButtonIntercept(G_IMPOSE->unkE4, 1);
+        sceCtrlSetButtonIntercept(G_IMPOSE->unkE8, 2);
+        G_IMPOSE->unkE0 = 0;
+    }
+}
+#endif
 
+#if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/impose", func_00001DAC);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/impose", func_00001E30);
 #endif
 
