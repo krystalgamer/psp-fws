@@ -116,7 +116,42 @@ s32 func_000018D8(SceMSstorDev *dev, s32 readAddr, s32 readSize, s32 writeAddr, 
 }
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00001550);
+s32 func_00001550(SceMSstorDev *dev, s32 tpc, s32 size) {
+    switch (tpc) {
+    case 2:
+    case 13:
+        size = 0x200;
+        break;
+    case 4:
+    case 11:
+    case 19:
+    case 28:
+        size &= 0x3FF;
+        break;
+    case 8:
+        size = 4;
+        break;
+    case 7:
+    case 14:
+        size = 1;
+        break;
+    case 25:
+        size = 7;
+        break;
+    case 1:
+        size = 2;
+        break;
+    case 3:
+        size = 0x18;
+        break;
+    case 12:
+        size = 0x1A;
+        break;
+    default:
+        return -1;
+    }
+    return func_000077C4(sceMScmSendTPC(dev->hc, tpc, size, -1));
+}
 #endif
 
 #if FW_VERSION == 100

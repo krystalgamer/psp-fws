@@ -27,7 +27,29 @@ s32 regCreateFile(const char *name) {
 fail:
     return -1;
 }
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 regCreateFile(const char *name) {
+    char *path;
+    s32 fd;
+
+    path = regAlloc(0x108);
+    if (path == NULL)
+        return 0;
+    sprintf(path, D_000066DC, D_00006F8C, name);
+    fd = sceIoOpen(path, 0x203, 0xFFF);
+    regFree(path);
+    sceIoDevctl(D_00006F8C, 0x5802, NULL, 0, NULL, 0);
+    if (fd < 0)
+        goto fail;
+    return fd;
+fail:
+    return -1;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/regio", regCreateFile);
 #endif
 
@@ -107,7 +129,16 @@ INCLUDE_ASM("nonmatchings/regio", func_000066D0);
 #endif
 
 #if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/regio", regWriteFile);
+s32 regWriteFile(void *buf, s32 size, s32 count, s32 fd, s32 *nwritten) {
+    s32 len = size * count;
+    s32 n = sceIoWrite(fd, buf, len);
+
+    *nwritten = n;
+    if (n < len)
+        return -6;
+    n = sceIoIoctl(fd, 0x5001, NULL, 0, NULL, 0);
+    return __builtin_allegrex_min(n, 0);
+}
 #else
 s32 regWriteFile(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
     s32 temp_v0;
@@ -120,9 +151,24 @@ s32 regWriteFile(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION == 150
+s32 regReadFile(void *buf, s32 size, s32 count, s32 fd, s32 *nread) {
+    s32 len = size * count;
+    s32 n = sceIoRead(fd, buf, len);
+    s32 ret = 0;
+
+    *nread = n;
+    if (n < len)
+        ret = (n == 0) ? 1 : -8;
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 152
 INCLUDE_ASM("nonmatchings/regio", regReadFile);
-#else
+#endif
+
+#if FW_VERSION < 150
 s32 regReadFile(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
     s32 temp_v0;
     u32 temp_lo;

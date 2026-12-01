@@ -182,7 +182,21 @@ INCLUDE_ASM("nonmatchings/ctrl", sceCtrlReadLatch);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/ctrl", func_00000CC4);
+s32 func_00000CC4(s32 *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
+    if (arg0 != NULL) {
+        *arg0 = D_000023D4;
+    }
+    if (arg1 != NULL) {
+        *arg1 = D_000023D8;
+    }
+    if (arg2 != NULL) {
+        *arg2 = D_000023DC;
+    }
+    if (arg3 != NULL) {
+        *arg3 = D_000023E0;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -390,7 +404,17 @@ s32 sceCtrlReadBufferNegative(void *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 103
+s32 func_00001190(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_VFIELD(&D_00001D70, s32, 0xA44) = arg3;
+    D_00001D70.unkA38 = arg0;
+    D_00001D70.unkA3C = arg1;
+    D_00001D70.unkA40 = arg2;
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/ctrl", func_00001190);
 #endif
 
@@ -656,16 +680,12 @@ s32 func_000015C0(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 s32 func_00001220(void) {
     func_00000804(M2C_VFIELD(&D_00001D70, s32, 0xA20) & 0xFFFF0C06, (s32) D_00001D70.pad0[0xA2C], (s32) D_00001D70.pad0[0xA2D]);
     sceKernelSetEventFlag(M2C_VFIELD(&D_00001D70, s32, 4), 1U);
     return 0;
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/ctrl", func_00001220);
 #endif
 
 #if FW_VERSION < 103

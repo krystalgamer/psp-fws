@@ -529,7 +529,25 @@ void func_00001758(SceIoDeviceList *list) {
 /* Warning: struct SceIoStat is not defined (only forward-declared) */
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_00001794(SceIoDeviceList *list) {
+    s32 intr;
+    SceIoDeviceList *prev;
+
+    intr = sceKernelCpuSuspendIntr();
+    for (prev = (SceIoDeviceList *)&g_devList; prev->next != NULL; prev = prev->next) {
+        if (prev->next == list) {
+            prev->next = prev->next->next;
+            sceKernelCpuResumeIntr(intr);
+            return 0;
+        }
+    }
+    sceKernelCpuResumeIntr(intr);
+    return -1;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/iofilemgr", func_00001794);
 #endif
 
@@ -558,12 +576,26 @@ void func_00001874(SceIoAlias *alias) {
     s32 temp_a0;
 
     temp_a0 = sceKernelCpuSuspendIntr();
-    alias->next = D_00004E44;
-    D_00004E44 = alias;
+    alias->next = g_aliasList;
+    g_aliasList = alias;
     sceKernelCpuResumeIntr(temp_a0);
 }
 
-INCLUDE_ASM("nonmatchings/iofilemgr", func_000018B0);
+s32 func_000018B0(SceIoAlias *alias) {
+    s32 intr;
+    SceIoAlias *prev;
+
+    intr = sceKernelCpuSuspendIntr();
+    for (prev = (SceIoAlias *)&g_aliasList; prev->next != NULL; prev = prev->next) {
+        if (prev->next == alias) {
+            prev->next = prev->next->next;
+            sceKernelCpuResumeIntr(intr);
+            return 0;
+        }
+    }
+    sceKernelCpuResumeIntr(intr);
+    return -1;
+}
 
 void *func_0000191C(void) {
     void *temp_v0;

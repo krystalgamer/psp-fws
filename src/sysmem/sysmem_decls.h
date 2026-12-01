@@ -261,12 +261,15 @@ extern M2C_UNK D_0000D484;
 #if FW_VERSION == 152 || FW_VERSION == 151 || FW_VERSION == 150
 extern M2C_UNK D_0000D4D4;
 #endif
+extern char D_0000DA30[];
+extern char D_0000DCCC[];
 extern char D_0000E5E0[];
 extern char D_0000E620[];
 extern char D_0000EABC[];
 extern char D_0000EAF8[];
 extern char D_0000EB1C[];
 extern char D_0000ECFC[];
+extern SceSysmemUidLookupFunc D_0000F340[];
 extern SceSysmemUidLookupFunc D_0000F390[];
 extern SceSysmemUidLookupFunc D_0000F3A0[];
 extern SceSysmemUidLookupFunc D_0000F3C0[];
