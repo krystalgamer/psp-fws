@@ -83,11 +83,33 @@ void func_000021C4(void *arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_download_tag", func_000020E4);
+u8 *func_000020E4(u8 tag, u8 *data, int len, u8 *buf)
+{
+    u16 l;
+    u8 *p = buf + 3;
+    u8 *end = p + len;
+
+    l = ntohs16(len);
+    buf[0] = tag;
+    __builtin_memcpy(buf + 1, &l, 2);
+    func_00001E14(p, data, len);
+    return end;
+}
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_download_tag", func_00001CC8_v100);
+u8 *func_00001CC8_v100(u8 tag, u8 *data, int len, u8 *buf)
+{
+    u16 l;
+    u8 *p = buf + 3;
+    u8 *end = p + len;
+
+    l = ntohs16(len);
+    buf[0] = tag;
+    __builtin_memcpy(buf + 1, &l, 2);
+    func_00001E14(p, data, len);
+    return end;
+}
 #endif
 
 #if FW_VERSION < 201
