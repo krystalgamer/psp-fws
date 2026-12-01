@@ -692,6 +692,9 @@
  },
  "types": {
   "0_cxx_calls": "#ifdef __cplusplus\nnamespace paf {\nclass PhHandler {\npublic:\n    int KillTimerCB(int);\n    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);\n};\n}\nnamespace vsh {\nclass MessageDialog {\npublic:\n    int HideDelete();\n};\n}\nenum Locale {};\nextern \"C++\" {\nnamespace vsh {\n    int GetString_Back(Locale);\n    int GetString_Enter(Locale);\n    int GetString_Option(Locale);\n}\n}\nextern \"C++\" {\nnamespace vsh {\n    RetByValue SetButtonNavigationString_Back(wchar_t const*);\n    RetByValue SetButtonNavigationString_Enter(wchar_t const*);\n    RetByValue SetButtonNavigationString_Option(wchar_t const*);\n}\n}\n#endif",
+  "Arr_00004210": "#ifdef __cplusplus\n/* an array of VArrElem (template instance; real class unknown) */\nclass Arr_00004210 {\npublic:\n    VArrElem *data;\n    s32 count;\n    s32 capacity;\n    void Clear();\n};\n#endif",
+  "Arr_0000B438": "#ifdef __cplusplus\n/* an array of VArrElem (template instance; real class unknown) */\nclass Arr_0000B438 {\npublic:\n    VArrElem *data;\n    s32 count;\n    s32 capacity;\n    ~Arr_0000B438();\n};\n#endif",
+  "Arr_0000B478": "#ifdef __cplusplus\n/* an array of VArrElem (template instance; real class unknown) */\nclass Arr_0000B478 {\npublic:\n    VArrElem *data;\n    s32 count;\n    s32 capacity;\n    void Clear();\n};\n#endif",
   "Class_0001F5F8": "#ifdef __cplusplus\n/* vtable _ZTV14Class_0001F5F8 is data (vptr = label - 8 + 8) */\nclass Class_0001F5F8 : public Class_00020010 {\npublic:\n    virtual ~Class_0001F5F8();\n};\n#endif",
   "Class_0001F5F8_2": "#ifdef __cplusplus\n/* vtable _ZTV16Class_0001F5F8_2 is data (vptr = label - 8 + 8) */\nclass Class_0001F5F8_2 {\npublic:\n    virtual ~Class_0001F5F8_2();\n};\n#endif",
   "Class_0001F790": "#ifdef __cplusplus\n/* vtable _ZTV14Class_0001F790 is data (vptr = label - 8 + 8) */\nclass Class_0001F790 : public Class_0001FFC8 {\npublic:\n    u8 pad8[0x8];\n    s8 unk10;\n    Class_0001F790(s32 arg1);\n    virtual ~Class_0001F790();\n};\n#endif",
@@ -745,6 +748,7 @@
   "Unk_func_000181AC_0": "struct Unk_func_000181AC_0 {\n    s32 unk0;\n    s32 unk4;\n    s32 unk8;\n};",
   "Unk_func_000181D4_0": "struct Unk_func_000181D4_0 {\n    s32 unk0;\n    s32 unk4;\n    s32 unk8;\n};",
   "Unk_func_00018204_0": "struct Unk_func_00018204_0 {\n    s32 unk0;\n    s32 unk4;\n    s32 unk8;\n};",
+  "VArrElem": "#ifdef __cplusplus\n/* an array element type with a trivial (inlined, empty) destructor; real type unknown */\nstruct VArrElem {\n    s32 v;\n    ~VArrElem() {}\n};\n#endif",
   "VList": "#ifdef __cplusplus\n/* a circular doubly linked list with a heap sentinel node (std::list-like), real name unknown */\nclass VList {\npublic:\n    VListNode *head;\n    s32 count;\n    VList();\n};\n#endif",
   "VListNode": "#ifdef __cplusplus\nstruct VListNode {\n    VListNode *next;\n    VListNode *prev;\n    void *value;\n};\n#endif",
   "VStr": "#ifdef __cplusplus\n/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */\nclass VStr {\npublic:\n    char *buf;\n    s32 len;\n    s32 unk8;\n    VStr &operator=(const VStr &o);\n    VStr &Assign(const char *s, s32 n);\n    void Assign(const char *s);\n};\n#endif",

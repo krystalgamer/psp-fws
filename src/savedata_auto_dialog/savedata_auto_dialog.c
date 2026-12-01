@@ -1954,7 +1954,19 @@ __asm__(".globl _ZTV14Class_0001F790\n_ZTV14Class_0001F790 = D_0001F790 - 8\n");
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00003DE0);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00004210);
+void Arr_00004210::Clear() {
+    VArrElem *p = this->data;
+
+    if (p != NULL) {
+        for (s32 i = 0; i < this->count; i++) {
+            p[i].~VArrElem();
+        }
+        sce_paf_private_free2(p);
+        this->data = NULL;
+        this->count = 0;
+        this->capacity = 0;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00004264);
 #endif
@@ -3243,9 +3255,30 @@ void func_0000B428(void *arg0) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000B438);
+Arr_0000B438::~Arr_0000B438() {
+    VArrElem *p = this->data;
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000B478);
+    if (p != NULL) {
+        for (s32 i = this->count - 1; i >= 0; i--) {
+            p[i].~VArrElem();
+        }
+        sce_paf_private_free2(p);
+    }
+}
+
+void Arr_0000B478::Clear() {
+    VArrElem *p = this->data;
+
+    if (p != NULL) {
+        for (s32 i = 0; i < this->count; i++) {
+            p[i].~VArrElem();
+        }
+        sce_paf_private_free2(p);
+        this->data = NULL;
+        this->count = 0;
+        this->capacity = 0;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000B4CC);
 

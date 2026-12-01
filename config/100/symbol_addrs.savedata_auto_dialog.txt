@@ -327,3 +327,6 @@ _ZN5VWStr6AssignEPKt = 0x00003ADC; // type:func
 _ZN4VStr6AssignEPKc = 0x00001AA0; // type:func
 _ZN3paf12SurfaceRCPtrI11Rc_00003B4CEaSEPS1_ = 0x00005C70; // type:func
 _ZN3paf12SurfaceRCPtrI11Rc_0000E65CEaSEPS1_ = 0x0000E400; // type:func
+_ZN12Arr_0000B438D1Ev = 0x0000B438; // type:func
+_ZN12Arr_000042105ClearEv = 0x00004210; // type:func
+_ZN12Arr_0000B4785ClearEv = 0x0000B478; // type:func
