@@ -28,6 +28,11 @@ public:
     static void GetBlock(Block, void*, unsigned int);
 };
 }
+extern "C++" {
+namespace vsh {
+void FormatFileSizeString(wchar_t*, int, unsigned int);
+}
+}
 #endif
 
 #ifdef __cplusplus
@@ -124,11 +129,15 @@ s32 func_00001FB8(s32 arg0);
 void func_000024A0(void *arg0);
 void func_00005278(u16 *arg0, s32 arg1, s32 arg2);
 u32 func_000052C0(void *arg0, s32 arg1, u32 arg2);
+char *func_000074EC(char *arg0, s32 *arg1);
+s32 func_000075BC(char *arg0, s32 *arg1);
 s32 func_00007914(s32);
 void func_00007968(s32 arg0);
 void *func_000079A4(s32 arg0);
-M2C_UNK func_00007AF4(s32, s32, u32);
-M2C_UNK func_00007CD0(void *, M2C_UNK *);
+u8 *func_00007AF4(u8 *arg0, u8 *arg1, s32 arg2);
+u8 *func_00007B88(u8 *arg0, s32 arg1, s32 arg2);
+s32 func_00007C00(s8 *arg0, s8 *arg1, s32 arg2);
+char *func_00007CD0(char *arg0, char *arg1);
 s32 func_00007D44(char *arg0);
 s32 func_00007DA4(u8 *arg0, u8 *arg1);
 void func_00008378(void);
