@@ -276,6 +276,15 @@ extern s32 D_00019B38;
 extern s32 D_00019B3C;
 extern s32 D_00019B40;
 extern s32 D_00019B44;
+#if FW_VERSION == 150
+extern s32 D_00019B48;
+#endif
+#if FW_VERSION == 150
+extern s32 D_00019B4C;
+#endif
+#if FW_VERSION == 150
+extern s32 D_00019B50;
+#endif
 #if FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
 extern s32 D_00019B54;
 #endif
@@ -290,11 +299,17 @@ extern s32 D_00019C54;
 #if FW_VERSION == 150 || FW_VERSION == 151
 extern s32 D_00019C58;
 #endif
+#if FW_VERSION == 150
+extern s32 D_00019C5C;
+#endif
 #if FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
 extern s32 D_00019C60;
 #endif
 extern s32 D_00019C64;
 extern s32 D_00019C6C;
+#if FW_VERSION == 150
+extern s32 D_00019C70;
+#endif
 extern s32 D_00019C74;
 #if FW_VERSION == 152
 extern s32 D_0001A45C;
@@ -638,6 +653,11 @@ void func_0000FD4C(s32 arg0);
 s32 func_0000FD80(void);
 s32 memcmp(const void *a, const void *b, u32 n);
 s32 module_reboot_before(void);
+static inline u32 pspGetGp(void) {
+    u32 gp;
+    asm volatile("move %0, $gp" : "=r"(gp));
+    return gp;
+}
 s32 sceAtaAccessDataPort(SceAtaDrive *drive, u32 timeout, s32 mode, u32 size);
 s32 sceAtaAhbEnableIntr(u32 mask);
 s32 sceAtaCheckPacketCmdComplete(SceAtaDrive *drive, s32 a1);
