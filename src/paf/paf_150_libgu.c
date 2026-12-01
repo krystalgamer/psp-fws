@@ -597,6 +597,12 @@ INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107450);
 
 INCLUDE_ASM("nonmatchings/paf_150_libgu", func_0011A588);
 
+INCLUDE_ASM("nonmatchings/paf_150_libgu", func_0010760C);
+
+INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107624);
+
+INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107630);
+
 INCLUDE_ASM("nonmatchings/paf_150_libgu", sceGuEnable);
 
 INCLUDE_ASM("nonmatchings/paf_150_libgu", sceGuDisable);
@@ -607,6 +613,8 @@ unsigned int func_0015EEC8(void)
 }
 
 INCLUDE_ASM("nonmatchings/paf_150_libgu", func_0015EED4);
+
+INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107C7C);
 
 void sceGuSetMatrix(int type, const ScePspFMatrix4 *matrix)
 {
@@ -1285,6 +1293,8 @@ void sceGuMorphWeight(int index, float weight)
 }
 
 INCLUDE_ASM("nonmatchings/paf_150_libgu", func_0011CF38);
+
+INCLUDE_ASM("nonmatchings/paf_150_libgu", func_0010A774);
 
 void *sceGuSetCallback(int signal, void (*callback)(int))
 {

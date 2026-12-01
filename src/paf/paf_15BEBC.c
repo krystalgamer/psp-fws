@@ -220,6 +220,8 @@ void func_0015D88C( void *clut, int format, int width )
 
 INCLUDE_ASM("nonmatchings/paf_15BEBC", func_0015D924);
 
+INCLUDE_ASM("nonmatchings/paf_15BEBC", func_0015D978);
+
 INCLUDE_ASM("nonmatchings/paf_15BEBC", func_0015D9B0);
 
 s32 func_0015D9E8(struct Unk_func_0015D9E8_0 *arg0, s32 arg1) {
@@ -342,6 +344,8 @@ s32 func_0015EEC8(void) {
 }
 
 INCLUDE_ASM("nonmatchings/paf_15BEBC", func_0015EED4);
+
+INCLUDE_ASM("nonmatchings/paf_15BEBC", func_0015EF04);
 
 INCLUDE_ASM("nonmatchings/paf_15BEBC", sceGuSetMatrix);
 

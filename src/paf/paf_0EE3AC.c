@@ -109,6 +109,8 @@ INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EE994);
 
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", _ZN3paf7PhSceneC1EPNS_8PhWidgetEPNS_8PhAppearE);
 
+INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_00092A18);
+
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EED10);
 
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EED6C);
@@ -217,6 +219,14 @@ INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EF504);
 
 #if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", _ZN3paf8PhScrollC1EPNS_8PhWidgetEPNS_8PhAppearE);
-#else
+#endif
+
+#if FW_VERSION >= 200 && FW_VERSION < 280
+INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000E88B0);
+#endif
+
+#if FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_0009331C);
+
+INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000933C8);
 #endif

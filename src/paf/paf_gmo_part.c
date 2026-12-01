@@ -217,6 +217,8 @@ SceGmoMesh *func_00155B34( SceGmoChunk *chunk )
 
 INCLUDE_ASM("nonmatchings/paf_gmo_part", func_00155BC0);
 
+INCLUDE_ASM("nonmatchings/paf_gmo_part", func_00112324);
+
 INCLUDE_ASM("nonmatchings/paf_gmo_part", func_00155C2C);
 
 INCLUDE_ASM("nonmatchings/paf_gmo_part", func_00155D04);

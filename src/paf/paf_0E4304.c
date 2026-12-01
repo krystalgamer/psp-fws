@@ -86,7 +86,13 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008A628);
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0E4304", _ZN3paf11PhLabelTextC1EPNS_8PhWidgetEPNS_8PhAppearE);
+#endif
 
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008A810);
+#endif
+
+#if FW_VERSION < 282
 Class_0012EA98::~Class_0012EA98() {
 }
 #endif
@@ -137,7 +143,8 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", _ZNK3paf11PhLabelText12GetTextWidthEv);
 #endif
 
 #if FW_VERSION == 100
-float _ZNK3paf11PhLabelText12GetTextWidthEv(void *arg0) {
+float paf::PhLabelText::GetTextWidth() const {
+    void *arg0 = (void *) this;
     return M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1E8), void **, 0x1C), float *, 0x130);
 }
 #endif
@@ -482,7 +489,7 @@ s32 func_000E55A4(void *arg0, s32 arg1, float *arg2) {
 
     var_a5 = 0;
     if (arg1 != 0x30) {
-        var_a5 = _ZN3paf8PhWidget8GetStyleEiRf(arg0, arg1, arg2);
+        var_a5 = ((M2C_UNK) ((paf::PhWidget *) (arg0))->paf::PhWidget::GetStyle((int) (arg1), *(float *) (arg2)));
     } else {
         *arg2 = M2C_FIELD(arg0, float *, 0x334);
     }
@@ -558,6 +565,10 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", _ZN3paf6PhList12PushBackItemEi);
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0E4304", _ZN3paf6PhList10SetItemNumEi);
+#endif
+
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008D5B8);
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
@@ -849,3 +860,5 @@ void func_000E9100(struct Unk_func_000E9100_0 *arg0, s32 arg1, s32 arg2) {
 }
 
 INCLUDE_ASM("nonmatchings/paf_0E4304", _ZN3paf7PhMiconC1EPNS_8PhWidgetEPNS_8PhAppearE);
+
+INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008E3F8);

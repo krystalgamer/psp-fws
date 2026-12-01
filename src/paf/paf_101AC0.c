@@ -126,7 +126,11 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_00101D94);
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00101DF8);
 
+INCLUDE_ASM("nonmatchings/paf_101AC0", func_000A50F0);
+
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00101F40);
+
+INCLUDE_ASM("nonmatchings/paf_101AC0", func_000A52F8);
 
 void func_00102094(struct Unk_func_00102094_0 *arg0) {
     s32 temp_v0;
@@ -255,6 +259,8 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_00102510);
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_0010256C);
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_0010259C);
+
+INCLUDE_ASM("nonmatchings/paf_101AC0", func_000A5880);
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001026B4);
 
@@ -452,6 +458,10 @@ INCLUDE_RODATA("nonmatchings/paf_101AC0", D_0019BEE8);
 INCLUDE_RODATA("nonmatchings/paf_101AC0", D_0019BF88);
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103DE4);
+
+#if FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_101AC0", func_000A6FE0);
+#endif
 
 #if FW_VERSION == 280
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103D18);

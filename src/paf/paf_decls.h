@@ -684,6 +684,7 @@ class PhLabelText {
 public:
     void ReleaseSurface();
     void SetPrivateSurfacePool(paf::SurfacePool*);
+    float GetTextWidth() const;
 };
 }
 namespace paf {
@@ -824,6 +825,11 @@ class psjsstring_impl {
 public:
     void DecRef();
 };
+extern "C++" {
+namespace paf {
+    void Sleep(int);
+}
+}
 #endif
 
 #ifdef __cplusplus

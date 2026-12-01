@@ -5,23 +5,29 @@
 
 #if FW_VERSION == 152 || (FW_VERSION >= 201 && FW_VERSION < 270)
 #include "paf_gmo_private.h"
+#endif
+
 #if FW_VERSION == 152
 extern char D_001271EC_v152[];
 #define Elements D_001271EC_v152
 #endif
+
 #if FW_VERSION == 201
 extern char D_0019912C[];
 #define Elements D_0019912C
 #endif
+
 #if FW_VERSION == 250
 extern char D_0019D22C[];
 #define Elements D_0019D22C
 #endif
+
 #if FW_VERSION == 260
 extern char D_0019ED4C[];
 #define Elements D_0019ED4C
 #endif
 
+#if FW_VERSION == 152 || (FW_VERSION >= 201 && FW_VERSION < 270)
 int func_00158C0C( SceGmoChunk *chunk, float frame, float *output ) ;
 float func_00158F78( float f0, float f1, float f2, float f3, float frame ) ;
 quat *func_001591AC( quat *dst, const quat *src1, const quat *src2, float rate ) ;
@@ -359,29 +365,28 @@ quat *func_001591AC( quat *dst, const quat *src1, const quat *src2, float rate )
  *dst = *src2 ;
  return dst ;
 }
+#endif
 
 #if FW_VERSION == 152
-
 INCLUDE_RODATA("nonmatchings/paf_lib_gmo_motion", D_001249FC);
-
 #endif
+
 #if FW_VERSION == 201
-
 INCLUDE_RODATA("nonmatchings/paf_lib_gmo_motion", D_0019642C);
-
 #endif
+
 #if FW_VERSION == 250
-
 INCLUDE_RODATA("nonmatchings/paf_lib_gmo_motion", D_0019A4EC);
-
 #endif
+
 #if FW_VERSION == 260
-
 INCLUDE_RODATA("nonmatchings/paf_lib_gmo_motion", D_0019C02C);
-
 #endif
 
+#if FW_VERSION == 152 || (FW_VERSION >= 201 && FW_VERSION < 270)
 INCLUDE_ASM("nonmatchings/paf_lib_gmo_motion", func_00159390);
+
+INCLUDE_ASM("nonmatchings/paf_lib_gmo_motion", func_00100CDC);
 
 INCLUDE_ASM("nonmatchings/paf_lib_gmo_motion", func_0015941C);
 #endif

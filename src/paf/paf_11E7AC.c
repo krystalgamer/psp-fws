@@ -165,12 +165,6 @@ static inline int _waveThreadStart(int prio)
 
 typedef int (*SceWaveCallback)(int ch, void *buf, int size, int arg);
 
-
-
-
-
-
-
 int func_00165520(void)
 {
 	if (D_00173514 != 0)
@@ -206,6 +200,10 @@ int func_00165520(void)
 
 INCLUDE_ASM("nonmatchings/paf_11E7AC", func_0011E914);
 
+INCLUDE_ASM("nonmatchings/paf_11E7AC", func_0011EA6C);
+
+INCLUDE_ASM("nonmatchings/paf_11E7AC", func_0011EB5C);
+
 int func_0011EBC8(unsigned int ch)
 {
 	if (ch >= 8)
@@ -214,6 +212,8 @@ int func_0011EBC8(unsigned int ch)
 }
 
 INCLUDE_ASM("nonmatchings/paf_11E7AC", func_0011EBFC);
+
+INCLUDE_ASM("nonmatchings/paf_11E7AC", func_0011ED68);
 
 INCLUDE_ASM("nonmatchings/paf_11E7AC", func_0011EE60);
 
@@ -301,6 +301,8 @@ int func_0011F22C_v100(unsigned int ch, int mode)
 }
 
 INCLUDE_ASM("nonmatchings/paf_11E7AC", func_0011F28C);
+
+INCLUDE_ASM("nonmatchings/paf_11E7AC", func_0011F318);
 
 int func_0011F378(unsigned int ch)
 {
@@ -739,5 +741,4 @@ INCLUDE_ASM("nonmatchings/paf_11E7AC", sceRegGetKeysNum);
 INCLUDE_ASM("nonmatchings/paf_11E7AC", sceRegGetKeys);
 
 INCLUDE_ASM("nonmatchings/paf_11E7AC", sceRegRemoveCategory);
-
 #endif

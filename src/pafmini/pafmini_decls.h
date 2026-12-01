@@ -681,6 +681,7 @@ class PhLabelText {
 public:
     void ReleaseSurface();
     void SetPrivateSurfacePool(paf::SurfacePool*);
+    float GetTextWidth() const;
 };
 }
 namespace paf {
@@ -858,6 +859,8 @@ public:
     void DecRef();
     void compare(psjsstring_impl const*) const;
 };
+class vec4;
+namespace paf { class PhEvent; }
 #endif
 
 struct Unk_D_000E15A8 {

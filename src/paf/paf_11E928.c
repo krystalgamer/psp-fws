@@ -331,10 +331,24 @@ void func_000C5508(void) {
 INCLUDE_ASM("nonmatchings/paf_11E928", func_0011E950);
 
 INCLUDE_ASM("nonmatchings/paf_11E928", _ZN3paf11SurfacePoolC1EPviPKc);
+#endif
 
+#if FW_VERSION < 260
+INCLUDE_ASM("nonmatchings/paf_11E928", func_000C6408);
+
+INCLUDE_ASM("nonmatchings/paf_11E928", func_000C64C0);
+
+INCLUDE_ASM("nonmatchings/paf_11E928", func_000C6578);
+#endif
+
+#if FW_VERSION < 270 || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_11E928", func_0011ED98);
 
 INCLUDE_ASM("nonmatchings/paf_11E928", func_0011EE50);
+#endif
+
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/paf_11E928", func_000C6764);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 270

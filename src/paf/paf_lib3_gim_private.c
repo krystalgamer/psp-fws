@@ -104,6 +104,8 @@ INCLUDE_ASM("nonmatchings/paf_lib3_gim_private", func_0015EEC8);
 
 INCLUDE_ASM("nonmatchings/paf_lib3_gim_private", func_0015EED4);
 
+INCLUDE_ASM("nonmatchings/paf_lib3_gim_private", func_0015D95C);
+
 INCLUDE_ASM("nonmatchings/paf_lib3_gim_private", sceGuSetMatrix);
 
 INCLUDE_ASM("nonmatchings/paf_lib3_gim_private", sceGuDrawArray);
