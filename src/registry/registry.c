@@ -882,9 +882,27 @@ void regGetFileNames(s32 type, const char **ireg, const char **dreg) {
 INCLUDE_ASM("nonmatchings/registry", func_00001A74);
 #endif
 
-INCLUDE_ASM("nonmatchings/registry", regGetBlockRuns);
+void regGetBlockRuns(SceRegBlockRuns *runs, u16 *blocks)
+{
+    s32 i;
+    s32 start = 0;
+    s32 n = 1;
+    s32 len;
 
-void regAddBlockRun(SceRegBlockRuns *runs, u16 start, u16 num) {
+    for (i = 0; i < 4; i++) {
+        if (blocks[i + 1] == blocks[i] + 1) {
+            n++;
+            continue;
+        }
+        len = n;
+        if (blocks[start] != 0xFFFF)
+            regAddBlockRun(runs, blocks[start], len);
+        start += len;
+        n = 1;
+    }
+}
+
+void regAddBlockRun(SceRegBlockRuns *runs, s32 start, s32 num) {
     runs->runs[runs->count].start = start;
     runs->runs[runs->count].num = num;
     runs->count++;

@@ -38,7 +38,7 @@
   "memset": "void *memset(void *, s32, u32);",
   "module_reboot_before": "s32 module_reboot_before(void);",
   "module_reboot_phase": "s32 module_reboot_phase(s32 arg0);",
-  "regAddBlockRun": "void regAddBlockRun(SceRegBlockRuns *runs, u16 start, u16 num);",
+  "regAddBlockRun": "void regAddBlockRun(SceRegBlockRuns *runs, s32 start, s32 num);",
   "regAddHive": "s32 regAddHive(SceRegHive *h);",
   "regAddOpenCategory": "void regAddOpenCategory(s32 hive, SceRegIndexEntry *cat);",
   "regAlloc": "void *regAlloc(s32 size);",

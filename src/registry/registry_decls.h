@@ -170,7 +170,7 @@ void *memcpy(void *, const void *, u32);
 void *memset(void *, s32, u32);
 s32 module_reboot_before(void);
 s32 module_reboot_phase(s32 arg0);
-void regAddBlockRun(SceRegBlockRuns *runs, u16 start, u16 num);
+void regAddBlockRun(SceRegBlockRuns *runs, s32 start, s32 num);
 s32 regAddHive(SceRegHive *h);
 void regAddOpenCategory(s32 hive, SceRegIndexEntry *cat);
 void *regAlloc(s32 size);
