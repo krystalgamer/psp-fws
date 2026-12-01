@@ -1294,7 +1294,32 @@ s32 func_00003B9C(SceUmd9660Drive *drive, u32 len) {
 
 INCLUDE_ASM("nonmatchings/umd9660", func_00003C88);
 
-INCLUDE_ASM("nonmatchings/umd9660", func_00003DC0);
+s32 func_00003DC0(SceUmd9660Drive *drive, u32 lbn) {
+    SceUmdDrive *umd;
+    s32 ret;
+    s32 alarm;
+
+    if (drive == NULL) {
+        return 0x80010016;
+    }
+    umd = drive->umdDrive;
+    alarm = sceUmdManSetAlarm(10000000);
+    sceUmdMan_driver_43AA300A();
+    for (;;) {
+        ret = 0x8001006E;
+        if (sceUmdManGetCommandTimerFlag() == 1) {
+            break;
+        }
+        ret = sceUmdExecSeekCmd(umd, lbn, 0);
+        if (ret == 0) {
+            break;
+        }
+        sceUmdExecReqSenseCmd(umd, umd->sense, 0x12);
+    }
+    sceUmdManCancelAlarm(alarm);
+    sceUmdMan_driver_10089E13();
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
