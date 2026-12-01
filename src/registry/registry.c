@@ -622,7 +622,25 @@ fail:
 INCLUDE_ASM("nonmatchings/registry", func_00000BC8);
 #endif
 
+#if FW_VERSION < 201
+s32 regOpenHive(SceRegParam *param, const char *ireg, const char *dreg, s32 *index) {
+    SceRegHive *h;
+    s32 ret;
+
+    if (regFindHive(param, &h, index) != 0) {
+        if ((ret = regLoadHive(param, ireg, dreg, &h)) != 0)
+            goto end;
+        *index = regAddHive(h);
+    } else {
+        regHiveAddRef(h);
+    }
+    return 0;
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/registry", regOpenHive);
+#endif
 
 #if FW_VERSION < 282
 s32 regFindHive(SceRegParam *param, SceRegHive **hive, s32 *index) {
