@@ -5,20 +5,42 @@
 #include "m2c_macros.h"
 
 typedef struct {
+    u32 time;
+    char name[28];
+} SceProfEntry;
+
+typedef struct {
+    u32 count;
+    u32 wrapped;
+    SceProfEntry *start;
+    SceProfEntry *cur;
+    SceProfEntry *end;
+} SceProfTrace;
+
+typedef struct {
     void *unk00[7];
     u32 (*getGPI)(void);
     void (*setGPO)(u32 mask, u32 val);
 } SceSm1Ops;
 
+typedef struct {
+    s32 num;
+    void *handler;
+} SceSyscallEntry;
+
 extern char D_00003DE0[];
 extern char D_00003DF0[];
 extern s32 D_000046C0;
 extern s32 D_000046C4;
+extern SceSyscallEntry D_000046C8[10];
 extern s32 D_00004700;
 extern s32 D_00004704;
+extern SceSyscallEntry D_00004708[10];
+extern SceProfTrace *D_00004720;
 extern s32 D_00004724;
 extern s32 D_00004728;
 extern s32 D_0000472C;
+extern SceProfTrace *D_00004760;
 extern s32 D_00004764;
 extern s32 D_00004768;
 extern s32 D_0000476C;
@@ -38,6 +60,7 @@ void func_00000AFC(void *addr, u32 size);
 void func_00000BE4(void *addr, u32 size);
 s32 func_000010E0(void);
 s32 func_000026B4(void);
+int printf(const char *fmt, ...);
 void sceKernelAssert(s32 test, s32 lvl);
 s32 sceKernelGzipGetComment(s32 arg0);
 s32 sceKernelGzipGetCompressedData(s32 arg0);
@@ -47,8 +70,10 @@ s32 sceKernelRegisterLibcRtcFunc(s32 arg0, s32 arg1, s32 arg2);
 s32 sceKernelReleaseLibcRtcFunc(void);
 void sceKernelSetGPIMask(s32 arg0, s32 arg1);
 void sceKernelSetGPOMask(s32 arg0, s32 arg1);
+s32 sceKernelSetPrimarySyscallHandler(s32 num, void *handler);
 SceSm1Ops *sceKernelSm1ReferOperations(void);
 void sceUtilsKernelDcacheWBinvRange(void *addr, u32 size);
+char *strncpy(char *dst, const char *src, u32 n);
 void *u_memcpy(void *d, const void *s, u32 n) __asm__("memcpy");
 
 #endif

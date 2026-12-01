@@ -422,19 +422,113 @@ void func_00000F84(void)
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/utils", func_00000F98);
 
-INCLUDE_ASM("nonmatchings/utils", func_000014EC);
+void func_000014EC(SceProfTrace *t, u32 size)
+{
+    t->end = (SceProfEntry *)((u8 *)t + size);
+    D_00004760 = t;
+    t->wrapped = 0;
+    t->start = (SceProfEntry *)(t + 1);
+    t->cur = (SceProfEntry *)(t + 1);
+    t->count = 0;
+}
 
-INCLUDE_ASM("nonmatchings/utils", func_00001514);
-#endif
+static __inline__ u32 profGetCount(void)
+{
+    u32 v;
 
-#if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/utils", func_000015AC);
+    __asm__ __volatile__("mfc0 %0, $9" : "=r"(v));
+    return v;
+}
+
+void func_00001514(const char *name)
+{
+    if (D_00004760 == NULL)
+        return;
+    if (D_00004760->end < D_00004760->cur) {
+        D_00004760->wrapped = 1;
+        D_00004760->cur = D_00004760->start;
+    }
+    D_00004760->cur->time = profGetCount();
+    strncpy(D_00004760->cur->name, name, 27);
+    D_00004760->cur->name[27] = 0;
+    D_00004760->cur++;
+    if (!D_00004760->wrapped)
+        D_00004760->count++;
+}
+
+void func_000015AC(void)
+{
+    SceProfEntry *e;
+    u32 i;
+
+    if (D_00004760 == NULL)
+        return;
+    if (D_00004760->wrapped)
+        e = D_00004760->cur;
+    else
+        e = D_00004760->start;
+    for (i = 0; i < D_00004760->count; i++) {
+        printf("%4d: 0x%08lx: %-28s\n", i, e->time, e->name);
+        e++;
+        if (D_00004760->end < e)
+            e = D_00004760->start;
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/utils", func_00001520);
+void func_000015AC(void)
+{
+    SceProfEntry *e;
+    u32 i;
 
-INCLUDE_ASM("nonmatchings/utils", func_00001548);
+    if (D_00004720 == NULL)
+        return;
+    if (D_00004720->wrapped)
+        e = D_00004720->cur;
+    else
+        e = D_00004720->start;
+    for (i = 0; i < D_00004720->count; i++) {
+        printf("%4d: 0x%08lx: %-28s\n", i, e->time, e->name);
+        e++;
+        if (D_00004720->end < e)
+            e = D_00004720->start;
+    }
+}
+
+void func_00001520(SceProfTrace *t, u32 size)
+{
+    t->end = (SceProfEntry *)((u8 *)t + size);
+    D_00004720 = t;
+    t->wrapped = 0;
+    t->start = (SceProfEntry *)(t + 1);
+    t->cur = (SceProfEntry *)(t + 1);
+    t->count = 0;
+}
+
+static __inline__ u32 profGetCount(void)
+{
+    u32 v;
+
+    __asm__ __volatile__("mfc0 %0, $9" : "=r"(v));
+    return v;
+}
+
+void func_00001548(const char *name)
+{
+    if (D_00004720 == NULL)
+        return;
+    if (D_00004720->end < D_00004720->cur) {
+        D_00004720->wrapped = 1;
+        D_00004720->cur = D_00004720->start;
+    }
+    D_00004720->cur->time = profGetCount();
+    strncpy(D_00004720->cur->name, name, 27);
+    D_00004720->cur->name[27] = 0;
+    D_00004720->cur++;
+    if (!D_00004720->wrapped)
+        D_00004720->count++;
+}
 #endif
 
 #if FW_VERSION >= 201
@@ -539,7 +633,14 @@ u32 sceKernelGetGPI(void)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/utils", sceKernelGetGPI);
+u32 sceKernelGetGPI(void)
+{
+    SceSm1Ops *ops = sceKernelSm1ReferOperations();
+
+    if (ops == NULL)
+        return 0;
+    return ops->getGPI() & (u8)D_000046C4;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -553,7 +654,13 @@ void sceKernelSetGPO(u8 val)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/utils", sceKernelSetGPO);
+void sceKernelSetGPO(u8 val)
+{
+    SceSm1Ops *ops = sceKernelSm1ReferOperations();
+
+    if (ops != NULL)
+        ops->setGPO(D_000046C0, val & D_000046C0);
+}
 #endif
 
 #if FW_VERSION >= 201
@@ -809,9 +916,35 @@ s32 sceKernelGzipGetCompressedData(s32 arg0) {
     }
     return var_v1;
 }
+
+s32 module_bootstart(void)
+{
+    s32 i;
+
+    D_00004708[7].handler = (void *)__builtin_allegrex_ins(0xA0000000, (u32)D_00004708[7].handler, 0, 29);
+    D_00004708[9].handler = (void *)__builtin_allegrex_ins(0xA0000000, (u32)D_00004708[9].handler, 0, 29);
+    for (i = 0; i < 10; i++)
+        sceKernelSetPrimarySyscallHandler(D_00004708[i].num, D_00004708[i].handler);
+    return func_000026B4();
+}
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 module_bootstart(void)
+{
+    s32 i;
+
+    D_000046C8[7].handler = (void *)__builtin_allegrex_ins(0xA0000000, (u32)D_000046C8[7].handler, 0, 29);
+    D_000046C8[9].handler = (void *)__builtin_allegrex_ins(0xA0000000, (u32)D_000046C8[9].handler, 0, 29);
+    for (i = 0; i < 10; i++)
+        sceKernelSetPrimarySyscallHandler(D_000046C8[i].num, D_000046C8[i].handler);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/utils", module_bootstart);
+#endif
 
 #if FW_VERSION == 250
 s32 func_000010E0(void) {
