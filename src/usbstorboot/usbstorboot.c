@@ -363,7 +363,83 @@ s32 func_00001068(u8 *cdb, u8 *sense) {
     return 0;
 }
 
+#if FW_VERSION == 100
+s32 func_00001128(u8 *cdb, u8 *sense) {
+    SceUsbstorBoot *sb = &D_00001F20;
+    u32 size;
+    s32 intr;
+
+    if (!(sb->flags & 8)) {
+        sense[1] = 9;
+        sense[2] = 0x81;
+        sense[3] = 0;
+        return -1;
+    }
+    __builtin_memcpy(&size, &cdb[8], 4);
+    size = __builtin_allegrex_wsbw(size);
+    if (size & 0x1FF) {
+        sense[1] = 5;
+        sense[2] = 0x24;
+        sense[3] = 0;
+        return -1;
+    }
+    if (sb->unk0[2] < size) {
+        sense[1] = 9;
+        sense[2] = 0x82;
+        sense[3] = 0;
+        return -1;
+    }
+    sb->unk0[3] = size;
+    sb->unk0[4] = 0;
+    intr = sceKernelCpuSuspendIntr();
+    if (sb->notifyEvf > 0 && (s32)sb->unk0[0] > 0)
+        sceKernelSetEventFlag(sb->notifyEvf, 1);
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
+#elif FW_VERSION < 282
+s32 func_00001128(u8 *cdb, u8 *sense) {
+    SceUsbstorBoot *sb = &D_00001F20;
+    u32 size;
+    s32 intr;
+
+    if (!(sb->flags & 8)) {
+        sense[1] = 9;
+        sense[2] = 0x81;
+        sense[3] = 0;
+        return -1;
+    }
+    if (sb->flags & 0x10) {
+        sense[1] = 9;
+        sense[2] = 0x83;
+        sense[3] = 0;
+        return -1;
+    }
+    __builtin_memcpy(&size, &cdb[8], 4);
+    size = __builtin_allegrex_wsbw(size);
+    if (size & 0x1FF) {
+        sense[1] = 5;
+        sense[2] = 0x24;
+        sense[3] = 0;
+        return -1;
+    }
+    if (sb->unk0[2] < size) {
+        sense[1] = 9;
+        sense[2] = 0x82;
+        sense[3] = 0;
+        return -1;
+    }
+    sb->unk0[3] = size;
+    sb->unk0[4] = 0;
+    intr = sceKernelCpuSuspendIntr();
+    if (sb->notifyEvf > 0 && (s32)sb->unk0[0] > 0)
+        sceKernelSetEventFlag(sb->notifyEvf, 1);
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstorboot", func_00001128);
+#endif
 
 INCLUDE_ASM("nonmatchings/usbstorboot", func_00001234);
 
