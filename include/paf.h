@@ -53,6 +53,7 @@ public:
     enum PageMode {};
     s32 GetActivePage(paf::Surface::PageMode) const;
     int AttachCLUT(paf::SurfaceRCPtr<paf::SurfaceCLUT> const&);
+    int Lock();
 };
 
 /* intrusive smart pointer; the destructor releases inline, the constructor,
@@ -174,6 +175,9 @@ public:
     s32 drawPriority;               /* 0x1CC (1.00), 0x1D0 (1.50) */
     static void Unload(paf::View*, void (*)(char const*));
     void PlayAnimSequence(paf::PhWidget*, char const*);
+    void SetVirtualScreenSize(void*, int, int);
+    void SetVirtualScreenSize(char const*, int, int);
+    int GetBottomPage() const;
 };
 
 class SurfacePool {
@@ -186,6 +190,7 @@ public:
     ~Module();
     int SetInterface(int, void*);
     Module(char const*, char const*, int);
+    void *GetInterface(int) const;
 };
 
 class MessageBox {

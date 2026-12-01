@@ -747,7 +747,7 @@ void PSJSPageTable::PageCloseAll(paf::View* cxxp1) {
 PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1) {
 }
 
-void PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1, PSJSObject* cxxp2) {
+PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1, PSJSObject* cxxp2) {
 }
 
 void PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1, psjsstring const& cxxp2) {
@@ -765,7 +765,7 @@ PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1, int cxxp2) {
 int PSJSValueImpl::DecRef() {
 }
 
-void PSJSExec::RegistFinalExecWithClearSync(void (*cxxp1)(void*, void*, void*, bool), void* cxxp2, void* cxxp3, void* cxxp4) {
+int PSJSExec::RegistFinalExecWithClearSync(void (*cxxp1)(void*, void*, void*, bool), void* cxxp2, void* cxxp3, void* cxxp4) {
 }
 
 void _ZN8psjsnameC1ERK11PSJSContextPKti(void) {
@@ -798,7 +798,7 @@ void *PSJSContext::GetUserData() const {
 void PSJSValue::ToBool() const {
 }
 
-void PSJSValue::GetAttr(PSJSContext const& cxxp1, psjsname const& cxxp2, PSJSValue* cxxp3) const {
+int PSJSValue::GetAttr(PSJSContext const& cxxp1, psjsname const& cxxp2, PSJSValue* cxxp3) const {
 }
 
 int PSJSValue::IsClass(unsigned short const* cxxp1) const {
@@ -834,7 +834,7 @@ void PSJSContext::SetHeapIsEmptyCallback(void (*cxxp1)(void*), void* cxxp2) {
 int PSJSExec::RegistExec(void (*cxxp1)(void*, void*, void*, bool), void* cxxp2, void* cxxp3, void* cxxp4, bool cxxp5) {
 }
 
-void PSJSExec::FinalizeExecSync() {
+int PSJSExec::FinalizeExecSync() {
 }
 
 int PSJSExec::RegistExecTopPriority(void (*cxxp1)(void*, void*, void*, bool), void* cxxp2, void* cxxp3, void* cxxp4, bool cxxp5) {
@@ -852,7 +852,7 @@ void PSJSValue::Assign(PSJSContext const& cxxp1, PSJSValueImpl* cxxp2) {
 void _ZN9PSJSValuedaEPv(s32 arg0) {
 }
 
-void PSJSPage::IsOpen() const {
+int PSJSPage::IsOpen() const {
 }
 
 void PSJSValue::ToString() const {
@@ -1729,7 +1729,21 @@ INCLUDE_ASM("nonmatchings/pafmini", _ZNK3paf4View8PageRootEPKc);
 
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View20SetVirtualScreenSizeEPvii);
 
+#if FW_VERSION < 201
+void paf::View::SetVirtualScreenSize(char const *name, int w, int h) {
+    s32 node;
+
+    if (resource == 0) {
+        return;
+    }
+    if (PAF_Resource_GetPageNodeByID(resource, (s32) name, (s32) &node) != 0) {
+        return;
+    }
+    SetVirtualScreenSize((void *) node, w, h);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View20SetVirtualScreenSizeEPKcii);
+#endif
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini", func_000052B0);
@@ -2088,9 +2102,31 @@ s32 func_0000B0CC(s32 arg0, s32 arg1) {
 }
 
 INCLUDE_ASM("nonmatchings/pafmini", func_0000B0EC);
+
+void *paf::View::FindWidget(char const *name) const {
+    s32 table;
+    PafFindWidgetCtx *ctx;
+    void *w;
+
+    if (PAF_Resource_DOMGetNodeTable(resource, 0x800, &table) != 0) {
+        return 0;
+    }
+    ctx = new PafFindWidgetCtx;
+    ctx->resource = resource;
+    ctx->name = name;
+    ctx->widget = 0;
+    w = 0;
+    if (func_000090CC(this, table, (void *) func_0000B0EC, ctx) == 0) {
+        w = ctx->widget;
+    }
+    delete ctx;
+    return w;
+}
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini", _ZNK3paf4View10FindWidgetEPKc);
+#endif
 
 #if FW_VERSION < 201
 void paf::View::SetDrawPriority(int prio) {
@@ -2103,9 +2139,26 @@ INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View15SetDrawPriorityEi);
 
 INCLUDE_ASM("nonmatchings/pafmini", _ZNK3paf4View10GetTopPageEv);
 
+#if FW_VERSION < 201
+int paf::View::GetBottomPage() const {
+    s32 table;
+    s32 node;
+
+    if (PAF_Resource_DOMGetNodeTable(resource, 0x800, &table) == 0) {
+        PAF_Resource_DOMGetNodeFirstChild(table, (s32) &node);
+        while (node != 0) {
+            if (*func_0000ED54(node) != 0) {
+                return node;
+            }
+            PAF_Resource_DOMGetNodeNext(node, &node);
+        }
+    }
+    sce_paf_private_printf(D_000D18CC);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", _ZNK3paf4View13GetBottomPageEv);
 
-#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View11ForEachPageEPFbPS0_PvS2_ES2_);
 #endif
 
@@ -2113,7 +2166,22 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000A25C);
 
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View15SetEventHandlerEPKNS_18EventFunctionEntryE);
 
+#if FW_VERSION < 201
+void *paf::View::GetInterface(int id) const {
+    PafMapRef it(0);
+    PafMapRef tmp;
+
+    func_0000ADB8((s32 *) &tmp, (s32) interfaces, (s32) &id);
+    it = tmp;
+    if (it.node != 0) {
+        return (void *) it.node[4];
+    }
+    sce_paf_private_printf(D_000D18F0, id);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", _ZNK3paf4View12GetInterfaceEi);
+#endif
 
 #if FW_VERSION < 201
 int paf::View::SetInterface(int id, void *p) {
