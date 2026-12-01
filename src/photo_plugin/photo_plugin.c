@@ -1134,7 +1134,15 @@ Str_000038CC::~Str_000038CC() {
     }
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin", func_000038FC);
+void VWStr::Assign(const u16 *s) {
+    s32 n;
+
+    n = 0;
+    if (s != NULL) {
+        n = sce_paf_private_wcslen((s32) s);
+    }
+    Assign(s, n);
+}
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/photo_plugin", func_0000394C);

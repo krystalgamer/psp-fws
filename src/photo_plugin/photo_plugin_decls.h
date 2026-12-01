@@ -1079,6 +1079,7 @@ public:
     VWStr &operator=(const VWStr &o);
     VWStr &Append(const u16 *s, s32 n);
     VWStr &Assign(const u16 *s, s32 n);
+    void Assign(const u16 *s);
 };
 #endif
 
@@ -2109,6 +2110,7 @@ void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 s32 sce_paf_private_strcmp(s32 *, M2C_UNK *);
 M2C_UNK sce_paf_private_strcpy(s32);
 M2C_UNK sce_paf_private_wcscmp(s32, s32);
+s32 sce_paf_private_wcslen(s32);
 struct Unk_ret_vsh_34DA1B67 *vsh_34DA1B67(...);
 
 #ifdef __cplusplus
