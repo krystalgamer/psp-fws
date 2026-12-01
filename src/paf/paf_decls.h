@@ -981,6 +981,8 @@ public:
     void ItemScale(int, vec4 const&, float, float);
     void SelectOut(float);
     void SelectIn(float, float, float);
+    void SetOtherLabelAlpha(float, float, float);
+    void FocusOut(float);
 };
 }
 namespace paf {
@@ -8458,7 +8460,9 @@ s32 func_000F52F4(void* arg0, void* arg1);
 void func_000F53A4(void);
 void func_000F53AC(void);
 void func_000F55E0(void *);
+void func_000F5838(void *, vec4 const &, float, float);
 void func_000F5868(void *, vec4 const &, float, float);
+void func_000F58C8(void *, vec4 const &, float, float);
 void func_000F5998(void *, float, float, float);
 void func_000F59E4(void *, float, float, float);
 void func_000F5FF4(void *, float, float);
@@ -8479,6 +8483,7 @@ void func_000F65AC(void *arg0);
 s32 func_000F66A0(s32 arg0);
 void func_000F9F74(void *, float);
 void func_000FA414(s32 arg0);
+void func_000FA970(void *, vec4 const &, float, float);
 void func_000FA9A0(void *, vec4 const &, float, float);
 void func_000FABDC(void *, float, float, float);
 void func_000FB22C(void *, float, float, float);
