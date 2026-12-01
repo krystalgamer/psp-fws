@@ -1320,7 +1320,20 @@ class VStr {
 public:
     char *buf;
     s32 len;
+    s32 unk8;
     VStr &operator=(const VStr &o);
+};
+#endif
+
+#ifdef __cplusplus
+/* a growable array of VStr (vector-like), real name unknown */
+class VStrArray {
+public:
+    VStr *data;
+    s32 count;
+    s32 capacity;
+    void Reserve(s32 n) __asm__("func_000160CC");
+    void PushBack(const VStr &s);
 };
 #endif
 
@@ -1409,6 +1422,7 @@ typedef struct SuObj SuObj;
 typedef struct UnkPolyObj UnkPolyObj;
 typedef struct VList VList;
 typedef struct VStr VStr;
+typedef struct VStrArray VStrArray;
 typedef struct VWStr VWStr;
 struct Class_000119A0 {
     void *vptr;
@@ -1675,6 +1689,11 @@ struct VList {
     void *vptr;
 };
 struct VStr {
+    void *vptr;
+    u8 pad4[0x4];
+    s32 unk8;
+};
+struct VStrArray {
     void *vptr;
 };
 struct VWStr {
