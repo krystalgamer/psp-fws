@@ -92,6 +92,7 @@ s32 audioOutputDmaCb(s32 unused, s32 arg1);
 s32 audioSRCOutput(s32 vol, void *buf);
 s32 audioSRCOutputDmaCb(s32 arg0, s32 arg1);
 s32 dmaUpdate(s32 arg);
+s32 func_00002704(s32 arg0, s32 arg1, void *arg2);
 M2C_UNK func_00002A38(s32);
 s32 sceAudioChRelease(u32 channel);
 s32 sceAudioChReserve(s32 channel, s32 sampleCount, s32 format);

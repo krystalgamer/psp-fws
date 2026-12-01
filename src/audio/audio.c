@@ -799,11 +799,55 @@ INCLUDE_ASM("nonmatchings/audio", audioSRCOutput);
 INCLUDE_ASM("nonmatchings/audio", func_000020A4);
 
 INCLUDE_ASM("nonmatchings/audio", func_000022E8);
+#endif
 
+#if FW_VERSION == 103
+s32 func_000023C8(s32 arg0, s32 arg1, void *arg2) {
+    s32 intr;
+
+    if (arg2 == NULL) {
+        intr = sceKernelCpuSuspendIntr();
+        g_audio.inputIsWaiting = 0;
+        sceKernelCpuResumeIntr(intr);
+        return 0;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    g_audio.inputIsWaiting = 1;
+    sceKernelCpuResumeIntr(intr);
+    return func_00002704(arg0, arg1, arg2);
+}
+#endif
+
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/audio", func_000023C8);
+#endif
 
+#if FW_VERSION == 103
+s32 func_00002450(s32 unk0, s32 gain, s32 unk2) {
+    u32 oldK1;
+    s32 intr;
+
+    oldK1 = pspShiftK1();
+    intr = sceKernelCpuSuspendIntr();
+    g_audio.unkInput2 = unk2;
+    g_audio.flags &= ~4;
+    g_audio.unkInput0 = unk0;
+    g_audio.inputGain = gain;
+    g_audio.inputOrigSampleCnt = 0;
+    g_audio.inputCurSampleCnt = 0;
+    g_audio.inputBuf = NULL;
+    g_audio.inputIsWaiting = 0;
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/audio", func_00002450);
-#else
+#endif
+
+#if FW_VERSION == 100 || FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/audio", audioInputThread);
 #endif
 
