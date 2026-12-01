@@ -1167,7 +1167,7 @@ s32 func_00002884(SceRegIregHeader *hdr, s32 *index)
 
     do {
         SceRegIndexEntry *e = &entries[i];
-        if ((u16)e->unk6 == 0xFFFF) {
+        if (e->unk6 == 0xFFFF) {
             *index = i;
             return 0;
         }
@@ -1337,6 +1337,7 @@ void regInitIndexEntry(SceRegIndexEntry *e) {
     e->hive = NULL;
     e->unk4 = 0;
     e->unk6 = -1;
+    e->index = -1;
     memset(e->name, 0, sizeof(e->name));
     memset(e->blocks, 0xFFFF, sizeof(e->blocks));
     e->opened = NULL;

@@ -51,7 +51,8 @@ typedef struct __attribute__((packed)) SceRegHive {
 typedef struct __attribute__((packed)) SceRegIndexEntry {
     struct SceRegHive *hive; /* 0x00: runtime only */
     u16 unk4;               /* 0x04 */
-    u32 unk6;               /* 0x06 */
+    u16 unk6;               /* 0x06: 0xFFFF = free slot */
+    u16 index;              /* 0x08: own index */
     u16 numKeys;            /* 0x0A: copy of the data's numKeys */
     u16 unkC;               /* 0x0C */
     char name[0x1B];        /* 0x0E */
@@ -95,6 +96,10 @@ typedef struct __attribute__((packed)) SceRegKeyEntry {
 typedef struct {
     char s[26];
 } SceRegName26;
+
+typedef struct {
+    char s[27];
+} SceRegName27;
 
 /* runtime state of an open category (pointed to by its index entry), unaligned */
 typedef struct __attribute__((packed)) SceRegOpenCat {
@@ -153,6 +158,7 @@ s32 func_00002884(SceRegIregHeader *hdr, s32 *index);
 s32 func_00002948(s32 index, SceRegIregHeader *hdr, s32 parentIdx, s32 idx, const char *name, SceRegIndexEntry **cat, SceRegIndexEntry **parentCat);
 s32 func_00002B18(SceRegIregHeader *hdr, s32 *block);
 s32 func_00002C3C(const char *path, char *parent, char *name);
+s32 func_00002C78(SceRegIregHeader *hdr, s32 unk4, s32 start, const char *name, s32 block, SceRegIndexEntry **out);
 s32 func_00002F10(s32 created, SceRegHive *h, SceRegIndexEntry *cat);
 s32 func_00003070(s32 numBlocks, SceRegOpenCat **out);
 s32 func_000046A8(SceRegIndexEntry *cat, const char *name);
