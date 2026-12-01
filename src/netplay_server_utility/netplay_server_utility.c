@@ -1276,9 +1276,10 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000023E0);
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00003028);
 #endif
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility", _ZN16Class_00004490_2C2Ei);
-
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_0000319C);
+Class_00004490_2::Class_00004490_2(int n)
+    : unk4(0), unk8(0), unkC(0), unk10(0), unk14(0), unk18(0), unk1C(0) {
+    arr.Reserve(n);
+}
 
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_0000320C);
 
@@ -1326,7 +1327,7 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00002838);
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_0000297C);
 #endif
 
-Arr_00003514::Arr_00003514() : data(NULL), count(0), capacity(0) {
+Arr_00003514::Arr_00003514(const VAlloc &a) : data(NULL), count(0), capacity(0) {
 }
 
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00003524);

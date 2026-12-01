@@ -135,13 +135,17 @@ struct VArrElem {
 #endif
 
 #ifdef __cplusplus
+/* the (empty) allocator the array ctor takes */
+class VAlloc {
+};
 /* an array of VArrElem (template instance; real class unknown) */
 class Arr_00003514 {
 public:
     VArrElem *data;
     s32 count;
     s32 capacity;
-    Arr_00003514();
+    Arr_00003514(const VAlloc &a = VAlloc());
+    void Reserve(int n) __asm__("func_00003524");
     ~Arr_00003514();
 };
 #endif
@@ -198,6 +202,7 @@ typedef struct Class_00004490 Class_00004490;
 typedef struct Class_00004490_2 Class_00004490_2;
 typedef struct Str_000005CC Str_000005CC;
 typedef struct Str_000017D0 Str_000017D0;
+typedef struct VAlloc VAlloc;
 typedef struct VStr VStr;
 struct Arr_00003514 {
     void *vptr;
@@ -226,6 +231,9 @@ struct Str_000005CC {
     void *vptr;
 };
 struct Str_000017D0 {
+    void *vptr;
+};
+struct VAlloc {
     void *vptr;
 };
 struct VStr {
