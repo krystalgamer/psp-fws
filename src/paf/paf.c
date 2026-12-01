@@ -2504,7 +2504,15 @@ int PSJSExec::RegistExec(void (*cb)(void*, void*, void*, bool), void *a, void *b
 }
 
 #if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf", _ZN8PSJSExec21RegistExecTopPriorityEPFvPvS0_S0_bES0_S0_S0_b);
+int PSJSExec::RegistExecTopPriority(void (*cb)(void*, void*, void*, bool), void *a, void *b, void *c, bool sync) {
+    int r = -1;
+    void *p = *(void **) this;
+
+    if (p != 0) {
+        r = func_00011014(p, cb, a, b, c, 1, sync);
+    }
+    return r;
+}
 #else
 INCLUDE_ASM("nonmatchings/paf", func_00010420);
 #endif

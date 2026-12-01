@@ -890,6 +890,8 @@ public:
     int IconSize(vec4 const&, float, float);
     void PlayerStart(float, float);
     void PlayerEnd(float, float);
+    int AnimIconMove(vec4 const&, float, float);
+    void PlayerStart(float, float, vec4 const&);
 };
 }
 namespace paf {
@@ -940,6 +942,7 @@ public:
     u8 unk3A9;
     u8 unk3AA[0x3AC - 0x3AA];
     float labelOffset;                          /* 0x3AC (1.00) */
+    void PlayerStart(float, float, vec4 const&);
 };
 }
 namespace paf {
