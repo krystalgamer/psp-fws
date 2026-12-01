@@ -441,7 +441,55 @@ s32 func_0000366C(SceMSstorDev *dev, s32 block, s32 page, u8 *extra) {
 
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_000036F8);
 
-INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00003A60);
+s32 func_00003A60(SceMSstorDev *dev) {
+    u8 extra[4];
+    u8 st;
+    u8 flags;
+    s32 blk = 0;
+    s32 ret;
+    u8 *boot = dev->boot;
+
+    dev->unk8 = -1;
+    dev->unkC = -1;
+    do {
+        ret = func_000008F0(dev, blk, 0, 0x20, NULL, 0);
+        if (ret != 0)
+            return ret;
+        ret = func_000008B8(dev, 0xAA, 5);
+        if (ret != 0) {
+            if (ret != -6)
+                return ret;
+            ret = func_0000083C(dev, 3, 1, &st);
+            if (ret != 0)
+                return ret;
+            if (st & 0x15)
+                goto bad;
+        }
+        ret = func_0000083C(dev, 0x16, 4, extra);
+        if (ret != 0)
+            return ret;
+        flags = extra[1];
+        if ((s8)extra[0] >= 0 || (flags & 4)) {
+bad:
+            ret = func_000026A8(dev);
+            if (ret != 0)
+                return ret;
+            continue;
+        }
+        ret = func_000047C8(dev, boot);
+        if (ret != 0)
+            return ret;
+        if (boot[0] == 0 && boot[1] == 1) {
+            if (dev->unk8 == -1)
+                dev->unk8 = blk;
+            else {
+                dev->unkC = blk;
+                return 0;
+            }
+        }
+    } while (blk++ < 11);
+    return (dev->unk8 != -1) - 1;
+}
 
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00003BD4);
 
