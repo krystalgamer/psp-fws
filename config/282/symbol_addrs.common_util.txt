@@ -82,3 +82,4 @@ sceRegGetKeyInfoByName = 0x0000851C; // type:func
 sceRegCloseRegistry = 0x00008524; // type:func
 sceKernelPowerUnlock = 0x0000852C; // type:func
 sceKernelPowerLock = 0x00008534; // type:func
+_ZN5VWStr6AppendEPKti = 0x000004BC; // type:func
