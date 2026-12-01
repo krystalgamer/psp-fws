@@ -1,7 +1,7 @@
 {
  "funcs": {
   "fdgetc": "s32 fdgetc(s32 fd);",
-  "fdgets": "s32 fdgets(s32, s32);",
+  "fdgets": "char *fdgets(char *s, s32 fd);",
   "fdputc": "s32 fdputc(s32, s32);",
   "fdputs": "s32 fdputs(const char *s, s32 fd);",
   "func_00000000": "void func_00000000(void *arg, s32 c);",

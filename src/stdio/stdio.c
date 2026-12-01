@@ -133,7 +133,6 @@ INCLUDE_ASM("nonmatchings/stdio", func_000001A4);
 INCLUDE_ASM("nonmatchings/stdio", func_000001E8);
 #endif
 
-#if FW_VERSION < 330
 #if FW_VERSION < 150
 s32 fdputc(s32 c, s32 fd) {
     char ch = c;
@@ -164,9 +163,10 @@ s32 fdputc(s32 c, s32 fd) {
     }
     return c;
 }
-#else
-INCLUDE_ASM("nonmatchings/stdio", fdputc);
 #endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 330
+INCLUDE_ASM("nonmatchings/stdio", fdputc);
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 330
@@ -327,13 +327,65 @@ INCLUDE_RODATA("nonmatchings/stdio", D_00001518);
 INCLUDE_RODATA("nonmatchings/stdio", D_0000152C);
 #endif
 
-
 #if FW_VERSION == 150
 INCLUDE_RODATA("nonmatchings/stdio", D_00000F8C);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/stdio", fdgets);
+char *fdgets(char *s, s32 fd) {
+    char *p = s;
+    s32 c;
+
+    for (;;) {
+        c = (s8)fdgetc(fd);
+        switch (c) {
+        case -1:
+            if (s == p) {
+                *p = '\0';
+                return NULL;
+            }
+            /* fall through */
+        case '\n':
+        case '\r':
+            if (sceKernelDebugEcho())
+                fdputc('\n', fd != 0 ? fd : 1);
+            *p = '\0';
+            return s;
+        case '\b':
+        case 0x7F:
+            if (s < p) {
+                p--;
+                if (sceKernelDebugEcho()) {
+                    fdputc('\b', fd != 0 ? fd : 1);
+                    fdputc(' ', fd != 0 ? fd : 1);
+                    fdputc('\b', fd != 0 ? fd : 1);
+                }
+            }
+            break;
+        case 0x16:
+            c = (s8)fdgetc(fd);
+            if (p >= s + 0x7D)
+                goto bell;
+            goto store;
+        case '\t':
+            c = ' ';
+            /* fall through */
+        default:
+            if ((look_ctype_table(c) & 0x97) && p < s + 0x7D) {
+                Kprintf("putc.c:%s:c 0x%x\n", __FUNCTION__, c);
+            store:
+                *p++ = c;
+                if (sceKernelDebugEcho())
+                    fdputc(c, fd != 0 ? fd : 1);
+            } else {
+            bell:
+                if (sceKernelDebugEcho())
+                    fdputc(7, fd != 0 ? fd : 1);
+            }
+            break;
+        }
+    }
+}
 #endif
 
 #if FW_VERSION < 201

@@ -30,7 +30,7 @@ extern s32 D_00001564;
 extern s32 D_00001568;
 
 s32 fdgetc(s32 fd);
-s32 fdgets(s32, s32);
+char *fdgets(char *s, s32 fd);
 s32 fdputc(s32, s32);
 s32 fdputs(const char *s, s32 fd);
 void func_00000000(void *arg, s32 c);
