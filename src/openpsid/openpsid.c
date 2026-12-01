@@ -74,8 +74,7 @@ int module_start(SceSize args, void *argp) {
     return g_openPsidSema < 1;
 }
 
-#ifdef NON_MATCHING
-/* Register allocation and the WaitSema success-path layout differ. */
+#if FW_VERSION < 152
 int sceOpenPSIDGetOpenPSID(u8 *psid) {
     u32 oldK1;
     int ret;
@@ -83,26 +82,26 @@ int sceOpenPSIDGetOpenPSID(u8 *psid) {
     u32 j;
 
     oldK1 = shiftK1();
-    if (k1IsUserMode() && (s32)((u32)psid | (u32)(psid + 0x10)) < 0) {
+    ret = k1IsUserMode() && (s32)((u32)psid | (u32)(psid + 0x10)) < 0;
+    if (ret) {
         ret = 0x80000023;
-    } else {
-        ret = 0x80000041;
-        if (sceKernelWaitSema(g_openPsidSema, 1, NULL) == 0) {
-            ret = func_00000000(g_openPsidCert);
-            if (ret == 0) {
-                for (i = 0; i < 0x10; i++) {
-                    psid[i] = g_openPsidCert[i];
-                }
-                ret = 0;
-            }
-            for (j = 0; j < sizeof(g_openPsidCert); j++) {
-                g_openPsidCert[j] = 0;
-            }
-            if (sceKernelSignalSema(g_openPsidSema, 1) != 0) {
-                ret = 0x80000041;
-            }
-        }
+        goto end;
     }
+    ret = 0x80000041;
+    if (sceKernelWaitSema(g_openPsidSema, 1, NULL) != 0)
+        goto clear;
+    ret = func_00000000(g_openPsidCert);
+    if (ret != 0)
+        goto clear;
+    for (i = 0; i < 0x10; i++)
+        psid[i] = g_openPsidCert[i];
+    ret = 0;
+clear:
+    for (j = 0; j < sizeof(g_openPsidCert); j++)
+        g_openPsidCert[j] = 0;
+    if (sceKernelSignalSema(g_openPsidSema, 1) != 0)
+        ret = 0x80000041;
+end:
     setK1(oldK1);
     return ret;
 }
