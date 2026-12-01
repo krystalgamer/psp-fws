@@ -642,7 +642,25 @@ void func_00002204(u32 arg0, u32 arg1, M2C_UNK arg2) {
 
 INCLUDE_ASM("nonmatchings/loadcorei", func_00002284);
 
-INCLUDE_ASM("nonmatchings/loadcorei", sceKernelSetBootCallbackLevel);
+s32 sceKernelSetBootCallbackLevel(s32 (*bootCBFunc)(void *, s32, void *), u32 flag, s32 *status) {
+    u32 *cb = g_loadCore.bootCallBacks;
+    s32 result;
+    s32 ret;
+
+    result = (cb != NULL);
+    if (!result) {
+        result = bootCBFunc((void *)1, 0, NULL);
+        ret = 0;
+        if (status != NULL)
+            *status = result;
+    } else {
+        g_loadCore.bootCallBacks = cb + 2;
+        cb[0] = (u32)bootCBFunc + (flag & 3);
+        cb[2] = 0;
+        ret = 1;
+    }
+    return ret;
+}
 
 s32 func_000029D8(s32 arg0) {
     D_00007FF0 = arg0;
