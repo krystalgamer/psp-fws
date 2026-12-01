@@ -132,7 +132,25 @@ void func_00000244(paf::View *view) {
 INCLUDE_ASM("nonmatchings/msgdialog_plugin_main", func_00000244);
 #endif
 
+#if FW_VERSION == 100
+// symbol: func_000002E8
+void func_000002E8(paf::View *view) {
+    s32 param;
+
+    param = MsgViewGetArg(view, "common_dialog_param");
+    D_00001310 = (MsgDialogParam *) param;
+    if (param == 0) {
+        D_00001A68 = 0;
+        ((paf::View *) D_00001A5C)->PageOpen(D_000012F0, 0, 0);
+        ((paf::View *) D_00001A5C)->PageActivate(D_000012F0);
+    } else {
+        D_00001A68 = 1;
+        func_0000015C();
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msgdialog_plugin_main", func_000002E8);
+#endif
 
 #if FW_VERSION < 282
 void func_00000384(void) {

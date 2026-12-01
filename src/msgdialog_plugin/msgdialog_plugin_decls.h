@@ -65,6 +65,18 @@ public:
     ~Str_00000414();
 };
 #endif
+#ifdef __cplusplus
+/* paf::View::Argument as returned by GetArg (type, value, string form); paf.h's Argument lacks the string member */
+class MsgArg {
+public:
+    s32 type;
+    s32 value;
+    Str_00000414 str;
+    u8 unkC[0x14];
+    operator int() const __asm__("_ZNK3paf4View8ArgumentcviEv");
+};
+MsgArg MsgViewGetArg(const paf::View *view, const char *name) __asm__("_ZNK3paf4View6GetArgEPKc");
+#endif
 
 #ifdef __cplusplus
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
@@ -98,9 +110,15 @@ public:
 typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
+typedef struct MsgArg MsgArg;
 typedef struct Str_00000414 Str_00000414;
 typedef struct Str_00000E88 Str_00000E88;
 typedef struct VWStr VWStr;
+struct MsgArg {
+    void *vptr;
+    u8 pad4[0x8];
+    u8 unkC[0x14];
+};
 struct Str_00000414 {
     void *vptr;
 };
@@ -117,7 +135,7 @@ extern const paf::EventFunctionEntry D_000012A8_v100[];
 extern void *D_000012B4[]; /* __JCR_LIST__ */
 extern char D_000012B8[]; /* __EH_FRAME_BEGIN__ */
 extern u8 D_000012CC[];
-extern s32 D_000012F0;
+extern const char D_000012F0[];
 extern MsgDialogParam *D_00001310;
 extern s32 D_00001314;
 extern const MsgErrCodes D_00001324;
@@ -143,6 +161,7 @@ void func_000001AC(void);
 s32 func_000001E4(void);
 u8 func_00000238(void);
 void func_00000244(paf::View *view);
+void func_000002E8(paf::View *view);
 void func_00000384(void);
 void func_000003C8(void);
 void func_000003F0(s32 arg0);
