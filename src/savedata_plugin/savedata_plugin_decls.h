@@ -62,17 +62,6 @@ namespace vsh {
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_000224F8 is data (vptr = label - 8 + 8) */
-class Class_000224F8 {
-public:
-    Class_000224F8();
-    virtual ~Class_000224F8();
-    void Init() __asm__("func_00009EC0");
-    void Clear() __asm__("func_0000D214");
-};
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV14Class_00021038 is data (vptr = label - 8 + 8) */
 class Class_00021038 {
 public:
@@ -179,6 +168,17 @@ class Class_00022070_b2 : public Class_000224F0 {
 public:
     Class_00022070_b2();
     virtual ~Class_00022070_b2();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000224F8 is data (vptr = label - 8 + 8) */
+class Class_000224F8 {
+public:
+    Class_000224F8();
+    virtual ~Class_000224F8();
+    void Init() __asm__("func_00009EC0");
+    void Clear() __asm__("func_0000D214");
 };
 #endif
 
@@ -1008,6 +1008,7 @@ typedef struct Class_00022070_b2 Class_00022070_b2;
 typedef struct Class_00022488 Class_00022488;
 typedef struct Class_000224C8 Class_000224C8;
 typedef struct Class_000224F0 Class_000224F0;
+typedef struct Class_000224F8 Class_000224F8;
 typedef struct Class_00022508 Class_00022508;
 typedef struct Class_00022518 Class_00022518;
 typedef struct Class_00022560 Class_00022560;
@@ -1094,6 +1095,9 @@ struct Class_000224C8 {
     void *vptr;
 };
 struct Class_000224F0 {
+    void *vptr;
+};
+struct Class_000224F8 {
     void *vptr;
 };
 struct Class_00022508 {

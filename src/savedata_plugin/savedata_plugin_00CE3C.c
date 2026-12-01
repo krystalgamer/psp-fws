@@ -369,8 +369,7 @@ Class_000224F8::~Class_000224F8() {
 }
 #endif
 
-#if FW_VERSION < 282
-#if FW_VERSION >= 201
+#if FW_VERSION >= 201 && FW_VERSION < 282
 void func_00009E10(M2C_UNK **arg0) {
     *arg0 = &D_000224F8;
     func_00009EC0((s32) arg0);
@@ -393,6 +392,7 @@ void func_0000D1C4(s32 **arg0) {
 }
 #endif
 
+#if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00009EC0);
 #else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000CEB8);
