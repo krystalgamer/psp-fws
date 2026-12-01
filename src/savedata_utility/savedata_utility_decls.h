@@ -71,6 +71,31 @@ namespace vsh {
 #endif
 
 #ifdef __cplusplus
+/* member objects (non-virtual dtors, called as D1 on this+offset); methods keep their func_ names */
+class SuMem_00012980 {
+public:
+    ~SuMem_00012980();
+    void Clear() __asm__("func_00012AF0");
+    u8 pad[0x10];
+};
+class SuMem_00012A0C {
+public:
+    ~SuMem_00012A0C();
+    u8 pad[0x10];
+};
+class SuMem_00012A5C {
+public:
+    ~SuMem_00012A5C();
+    void Clear() __asm__("func_00012A9C");
+};
+class SuMem_00011F6C {
+public:
+    ~SuMem_00011F6C();
+    void Clear() __asm__("func_00011FAC");
+};
+#endif
+
+#ifdef __cplusplus
 /* base class of Class_00024F10: ctor/dtor are single out-of-line copies (C2/D2 only:
    header inlines too big to inline, or another TU's linkonce); fields not typed yet */
 class Class_000119A0 {
@@ -82,6 +107,11 @@ public:
     virtual void vfunc08();
 #endif
     virtual ~Class_000119A0();
+#if FW_VERSION < 271
+    SuMem_00012A0C unk4;
+    u8 pad14[0x10];
+    SuMem_00011F6C unk24;
+#endif
 };
 #endif
 
@@ -255,6 +285,10 @@ public:
 class Class_00025138 {
 public:
     virtual ~Class_00025138();
+    s32 unk4;
+    SuMem_00012980 unk8;
+    SuMem_00012A0C unk18;
+    SuMem_00012A5C unk28;
 };
 #endif
 
@@ -1593,7 +1627,6 @@ M2C_UNK D_0001F2D4(...);
 M2C_UNK Job_Cancel(M2C_UNK, s32);
 s32 Job_Start(M2C_UNK, M2C_UNK *, void *, M2C_UNK, M2C_UNK, M2C_UNK *);
 s32 Job_isCanceled(s32);
-void _ZN14Class_000119A0D2Ev(M2C_UNK **arg0);
 void _ZN14Class_0001F6D0C1Ei(s32 arg0, s32 arg1);
 void _ZN14Class_0001F6D0D0Ev(M2C_UNK **arg0);
 void _ZN14Class_0001F6D0D1Ev(M2C_UNK **arg0);
@@ -1919,8 +1952,6 @@ s32 func_00009AEC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_00009B04(s32 **arg0);
 void func_00009C84(M2C_UNK **arg0);
 void func_00009C94(M2C_UNK **arg0);
-void func_00009E50(M2C_UNK **arg0);
-void func_00009EA4(M2C_UNK **arg0);
 void func_00009EFC(void *arg0, s32 arg1);
 void func_0000A108(s32 arg0);
 s32 func_0000A114(void);
@@ -2097,7 +2128,6 @@ void func_00011D68(M2C_UNK **arg0);
 void func_00011DD4(s32 arg0, s32 arg1, s32 *arg2);
 s32 func_00011EB8(s32 arg0, u32 arg1);
 void func_00011F5C(struct Unk_func_00011F5C_0 *arg0);
-M2C_UNK func_00011F6C(void *);
 M2C_UNK func_00011FAC(void *);
 void func_000120A4(struct Unk_func_000120A4_0 *arg0);
 s32 func_000120E8(s32, s32);
@@ -2115,7 +2145,6 @@ s32 func_00012848(s32, s32, s32, s32, s32);
 void func_00012928(struct Unk_func_00012928_0 *arg0);
 void func_00012970(struct Unk_func_00012970_0 *arg0);
 void func_000129FC(struct Unk_func_000129FC_0 *arg0);
-M2C_UNK func_00012A0C(void *);
 void func_00012A4C(struct Unk_func_00012A4C_0 *arg0);
 void func_00012BB4(void **arg0);
 void func_00012C0C(struct Unk_func_00012C0C_0 *arg0);
