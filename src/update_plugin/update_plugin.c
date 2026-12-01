@@ -1058,7 +1058,17 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_0000175C);
 INCLUDE_ASM("nonmatchings/update_plugin", func_00001940);
 #endif
 
+#if FW_VERSION < 201
+s32 func_00001B1C(void) {
+    paf::View *view = func_00005364()->unk0;
+
+    view->PageOpen(D_0000743C, 0, 0);
+    view->PageActivate(D_0000743C);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/update_plugin", func_00001B1C);
+#endif
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/update_plugin", func_00001398);
@@ -1689,7 +1699,14 @@ void func_00002FE4(s32 arg0, struct Unk_func_00002FE4_1 *arg1) {
 }
 #endif
 
+#if FW_VERSION < 300
+void func_0000301C(paf::View *view) {
+    view->PageOpen(D_0000743C, 0, 0);
+    view->PageActivate(D_0000743C);
+}
+#else
 INCLUDE_ASM("nonmatchings/update_plugin", func_0000301C);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/update_plugin", func_00002154);
