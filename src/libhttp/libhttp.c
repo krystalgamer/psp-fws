@@ -1593,7 +1593,35 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
+#if FW_VERSION >= 150 && FW_VERSION < 201
+int func_00000DDC(SceUChar8 **out, SceHttpReq *request) {
+    int ret = 0;
+    int old;
+    SceSize header_size;
+    SceUChar8 *header;
+
+    old = func_0000CD48();
+    header_size = func_0000C26C(request, NULL, 1);
+    header = func_00006320(header_size);
+    if (header == NULL) {
+        ret = 0x80431022;
+    } else {
+        func_0000BBCC(header, 0, header_size);
+        func_0000C26C(request, (char *)header, 0);
+    }
+    func_0000CD64(old);
+    if (ret < 0) {
+        if (header != NULL) {
+            func_00006388(header);
+        }
+    } else {
+        *out = header;
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/libhttp", func_00000DDC);
 #endif
 
@@ -5424,13 +5452,26 @@ void func_00007F88(SceHttpMd5Entry *entry) {
 INCLUDE_ASM("nonmatchings/libhttp", func_0000804C);
 
 INCLUDE_ASM("nonmatchings/libhttp", func_0000813C);
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/libhttp", func_00008304);
+s32 func_00008304(void *arg0) {
+    s32 temp_a0;
+    s32 var_s1;
+
+    var_s1 = 0;
+    temp_a0 = func_0000CD48();
+    if (M2C_FIELD(arg0, s32 *, 0x2C) == 1) {
+        var_s1 = -1;
+    } else {
+        M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) + 1);
+    }
+    func_0000CD64(temp_a0);
+    return var_s1;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/libhttp", func_00008304);
+
 INCLUDE_ASM("nonmatchings/libhttp", func_0000E10C);
 
 INCLUDE_ASM("nonmatchings/libhttp", func_0000E154);
@@ -6348,13 +6389,76 @@ INCLUDE_ASM("nonmatchings/libhttp", func_00014044);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/libhttp", func_0000C26C);
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/libhttp", func_0000C828);
+int func_0000C828(_SceHttpReqHeaderList **out, const _SceHttpReqHeaderList *src) {
+    _SceHttpReqHeaderList *head;
+    _SceHttpReqHeaderList *dst;
+    unsigned char *p;
+    _SceHttpReqHeaderList *n;
+    int ret = 0;
+    int intr;
+
+    if (src == NULL) {
+        *out = NULL;
+        return 0;
+    }
+    head = func_00006320(sizeof(_SceHttpReqHeaderList));
+    if (head == NULL) {
+        return 0x80431022;
+    }
+    head->field_name = NULL;
+    head->field_value = NULL;
+    head->next = NULL;
+    dst = head;
+    intr = func_0000CD48();
+    do {
+        if (src->field_name != NULL) {
+            p = func_00006320(func_0000BE38((const char *)src->field_name) + 1);
+            dst->field_name = p;
+            if (p == NULL) {
+                goto nomem;
+            }
+            func_0000C0DC((char *)p, (const char *)src->field_name);
+        }
+        if (src->field_value != NULL) {
+            p = func_00006320(func_0000BE38((const char *)src->field_value) + 1);
+            dst->field_value = p;
+            if (p == NULL) {
+                goto nomem;
+            }
+            func_0000C0DC((char *)p, (const char *)src->field_value);
+        }
+        if (src->next != NULL) {
+            n = func_00006320(sizeof(_SceHttpReqHeaderList));
+            dst->next = n;
+            if (n == NULL) {
+                goto nomem;
+            }
+            n->field_name = NULL;
+            n->field_value = NULL;
+            n->next = NULL;
+        }
+        src = src->next;
+        dst = dst->next;
+    } while (src != NULL);
+    goto end;
+nomem:
+    ret = 0x80431022;
+end:
+    func_0000CD64(intr);
+    if (ret < 0) {
+        FreeHttpHederList(head);
+    } else {
+        *out = head;
+        return ret;
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/libhttp", func_0000C828);
+
 INCLUDE_RODATA("nonmatchings/libhttp", D_00017360);
 
 INCLUDE_RODATA("nonmatchings/libhttp", D_00017368);

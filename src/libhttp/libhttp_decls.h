@@ -845,6 +845,7 @@ char *func_0000C0AC(const char *s, int c) LIBSYM_strchr;
 char *func_0000C0DC(char *dst, const char *src) LIBSYM_strcpy;
 s32 func_0000C114(s32, s32, s32);
 void func_0000C1F0(_SceHttpReqHeaderList *list);
+SceSize func_0000C26C(SceHttpReq *req, char *header, unsigned short calc_only);
 int func_0000C2F0(int c);
 int func_0000C9A0(SceHttpReq *request);
 s32 func_0000CD48(void); /* 1.50: sceKernelCpuSuspendIntr wrapper */
