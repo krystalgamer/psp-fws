@@ -137,7 +137,7 @@ def fix_ld_script(ld_path: Path, config_path: Path):
     text = re.sub(r"^(\s*\S+\.c\.o)\(\.text\);", r"\1(.text .text.* .gnu.linkonce.t.*);", text, flags=re.M)
     # units built with -ffunction-sections (/* cflags: ... -ffunction-sections */): gcc 3.3 emits every
     # ctor/dtor clone; the original's linker dropped the unused ones (--gc-sections). A clone whose
-    # sibling (D1 / C1) is in the config but itself isn't is discarded.
+    # sibling (D1 / C1) is in the config but itself isn't is discarded; so are D2 and D1 of a D0 named alone.
     names = set()
     for f in (config_path.parent / f"symbol_addrs.{cfg_module(cfg)}.txt", config_path.parent / f"func_starts.{cfg_module(cfg)}.txt"):
         if f.exists():
@@ -154,6 +154,11 @@ def fix_ld_script(ld_path: Path, config_path: Path):
             sib = n[:i] + {"D": "D2", "C": "C2"}[n[i]] + n[i + 2:]
             if sib not in names:
                 drop.add(sib)
+        elif n[i:i + 3] == "D0E":
+            # a deleting dtor kept alone (objects only destroyed through `delete`): drop D2 and D1
+            sibs = [n[:i] + d + n[i + 2:] for d in ("D2", "D1")]
+            if not any(s in names for s in sibs):
+                drop.update(sibs)
     if drop:
         text = text.replace("SECTIONS\n{\n", "SECTIONS\n{\n    /DISCARD/ :\n    {\n"
                             + "".join(f"        *(.text.{d});\n" for d in sorted(drop)) + "    }\n", 1)
