@@ -206,15 +206,69 @@ INCLUDE_ASM("nonmatchings/atacmd", func_000026D0);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/atacmd", func_000028F0);
+s32 func_000028F0(SceAtaDrive *drive) {
+    SceAtaCmd c;
+    s32 ret;
+    s32 i;
+    s32 id;
+    drive->protocol = 1;
+    id = drive->driveId;
+    c.tf.select = id << 4;
+    c.tf.features = 0;
+    ret = func_000020F8(drive, &c, NULL);
+    if (ret == 0) {
+        for (i = 0; i < 20; i++) {
+            ret = func_000026D0(drive, 8, drive->protocol, NULL);
+            if (ret == 0) {
+                break;
+            }
+        }
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/atacmd", func_00002970);
+s32 func_00002970(SceAtaDrive *drive, u8 features) {
+    SceAtaCmd c;
+    s32 ret;
+    s32 i;
+    s32 id;
+    drive->protocol = 1;
+    c.tf.features = features;
+    id = drive->driveId;
+    c.tf.select = id << 4;
+    ret = func_000020F8(drive, &c, NULL);
+    if (ret == 0) {
+        for (i = 0; i < 20; i++) {
+            ret = func_000026D0(drive, 0xF0, drive->protocol, NULL);
+            if (ret == 0) {
+                break;
+            }
+        }
+    }
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/atacmd", func_000029F4);
 
-INCLUDE_ASM("nonmatchings/atacmd", func_00002A98);
+s32 func_00002A98(SceAtaDrive *drive, u32 lba, s8 dev) {
+    SceAtaCmd c;
+    s32 ret;
+    s32 i;
+    c.tf.lcyl = lba >> 8;
+    c.tf.hcyl = lba >> 16;
+    c.tf.select = ((lba >> 24) & 8) | (dev << 4);
+    c.tf.sector = lba;
+    func_000020F8(drive, &c, NULL);
+    for (i = 0; i < 20; i++) {
+        ret = func_000026D0(drive, 0x70, 1, NULL);
+        if (ret == 0) {
+            break;
+        }
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -726,7 +780,6 @@ s32 func_00003378(SceAtaDrive *drive, u8 a1, u16 count, u8 a3, u8 a4, u32 a5, u3
     sceKernelSignalSema(drive->semaId, 1);
     return ret;
 }
-
 
 /* zero padding after the function name string */
 const char D_00005144[4] = "";
