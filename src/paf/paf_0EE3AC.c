@@ -30,7 +30,24 @@ INCLUDE_ASM("nonmatchings/paf_0EE3AC", scePaf_4E62343D);
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", scePaf_3CEDE012);
 
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", _ZN3paf10PhProgress8GetValueEi);
-#else
+#endif
+
+#if FW_VERSION == 100
+int paf::PhProgress::SetValue(float v) {
+    if (v < 0.0f) {
+        v = 0.0f;
+    } else if (*(float *) ((u8 *) this + 0x334) < v) {
+        v = *(float *) ((u8 *) this + 0x334);
+    }
+    ((paf::PhHandler *) this)->KillTimerCB(0x1000009);
+    *(float *) ((u8 *) this + 0x330) = v;
+    *(float *) ((u8 *) this + 0x340) = v;
+    func_00104C54(*(void **) ((u8 *) this + 0x1E8), v / *(float *) ((u8 *) this + 0x334));
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", _ZN3paf10PhProgress8SetValueEf);
 #endif
 

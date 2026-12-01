@@ -712,6 +712,7 @@ namespace paf {
 class PhInfoList {
 public:
     s32 WidgetType();
+    int SetItemNum(int);
 };
 }
 namespace paf {
@@ -793,6 +794,7 @@ class PhProgress {
 public:
     s32 WidgetType();
     void SetShadowRender(paf::PhSRender*);
+    int SetValue(float);
 };
 }
 namespace paf {
@@ -826,6 +828,7 @@ class PhSpin {
 public:
     s32 WidgetType();
     int SetSelected(int);
+    int SetMaxSelected(int);
 };
 }
 namespace paf {
@@ -924,6 +927,7 @@ public:
     void BlinkEnd(float);
     void BlinkStart(float);
     void FocusGlobal(float);
+    paf::PhXmItem *GetItemWidget(int);
     /* layout checked for 1.00-1.52 only; the fields from 0x350 on moved by 0x10 in 1.50 */
     u8 unk4[0x334 - 4];
     s32 itemCount;                              /* 0x334 */
@@ -8154,6 +8158,8 @@ void func_000DE780(M2C_UNK **arg0);
 s32 func_000DF5E0(s32, s32, s32, s32);
 s32 func_000DF8B4(s32, s32, s32);
 s32 func_000DFB88(s32, s32, s32, s32);
+void func_000E0308(void *, int);
+void func_000E0650(void *, int);
 void func_000E0D78(void);
 void func_000E0EEC(void);
 s32 func_000E0F68(void);
@@ -8352,6 +8358,7 @@ M2C_UNK func_000F0E94(...);
 M2C_UNK func_000F0F30(...);
 s32 func_000F12EC(void *arg0);
 s32 func_000F18C8(struct Unk_func_000F18C8_0 *arg0, s32 arg1);
+void func_000F1B14(void *, int);
 M2C_UNK func_000F1BF4(M2C_UNK, M2C_UNK);
 void func_000F1C54(void);
 s32 func_000F1C74(s32 arg0, s32 arg1);
@@ -8536,9 +8543,7 @@ void func_00103960(s32 arg0, M2C_UNK arg1);
 void func_001039D4(s32 arg0, s32 arg1, s32 arg2);
 s32 func_00103AE4(struct Unk_func_00103AE4_0 *arg0, s32 arg1);
 void func_00103CE8(s32 arg0, M2C_UNK arg1);
-#if FW_VERSION == 100
 void func_00104C54(void *arg0, float fparg0);
-#endif
 #if FW_VERSION == 100
 s32 func_00104D9C(s32);
 #endif

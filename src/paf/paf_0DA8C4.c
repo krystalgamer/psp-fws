@@ -722,11 +722,32 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DFB68);
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf10PhInfoList6CreateEif);
 #else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00086270);
+
+int paf::PhInfoList::SetItemNum(int n) {
+    s32 cur;
+
+    if (*((u8 *) this + 0x330) == 0) {
+        return -1;
+    }
+    if (n <= 0) {
+        return -1;
+    }
+    cur = *(s32 *) ((u8 *) this + 0x374);
+    if (cur < n) {
+        func_000E0308(this, n - cur);
+        return 0;
+    }
+    if (n < cur) {
+        func_000E0650(this, cur - n);
+        return 0;
+    }
+    return 0;
+}
 #endif
 
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf10PhInfoList10SetItemNumEi);
-
-#if FW_VERSION < 200
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00086428);
 #endif
 
