@@ -10,6 +10,21 @@
 extern "C" {
 #endif
 
+#ifdef __cplusplus
+extern "C++" {
+namespace vsh {
+    int ShowButtonNavigation_Back(bool);
+    int ShowButtonNavigation_Enter(bool);
+}
+namespace paf {
+class PhHandler {
+public:
+    int KillTimerCB(int id);
+};
+}
+}
+#endif
+
 /* interface 1 of the system plugin view (function table) */
 typedef struct AuthSysIface {
     void *unk0[7];
@@ -67,10 +82,14 @@ public:
 typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
+typedef struct PhHandler PhHandler;
 typedef struct Str_00001858 Str_00001858;
 typedef struct Str_000021CC Str_000021CC;
 typedef struct VStr VStr;
 typedef struct VWStr VWStr;
+struct PhHandler {
+    void *vptr;
+};
 struct Str_00001858 {
     void *vptr;
 };
@@ -93,15 +112,17 @@ extern const paf::EventFunctionEntry D_00001E1C[];
 extern u8 D_00001E58[];
 extern paf::View *D_00001E8C;
 extern paf::View *D_00001E90; /* the system plugin view */
+extern s32 D_00001E94;
 extern VStr D_00001E98;
 extern VStr D_00001EA4;
-extern s32 D_00001EB0;
-extern s32 D_00001EB4;
+extern void (*D_00001EB0)(s32 result, void *arg); /* the caller's completion callback */
+extern void *D_00001EB4;
+extern s32 D_00001EB8;
 extern func_ptr D_00002A70[];
 extern void *D_00002A80[]; /* __JCR_LIST__ */
 extern char D_00002A84[]; /* __EH_FRAME_BEGIN__ */
-extern s32 D_00002AE0;
-extern M2C_UNK D_00002AEC;
+extern const char D_00002AE0[]; /* "auth_dialog" */
+extern const char D_00002AEC[]; /* "" */
 extern func_ptr *D_00002C34; /* crtstuff p = __DTOR_LIST__ + 1 */
 extern M2C_UNK D_00002C4C;
 extern u8 D_00002C60; /* crtstuff completed */
@@ -119,7 +140,7 @@ extern void __register_frame_info(const void *begin, void *object) __attribute__
 M2C_UNK func_00000000(...);
 void func_00000024(void);
 void func_000000AC(void);
-s32 func_0000015C(s32);
+void func_0000015C(s32 result);
 void func_00000238(void);
 s32 func_000004B0(s32);
 void func_00000574(void);
@@ -129,6 +150,7 @@ void func_00000670(void);
 void func_0000098C(void);
 void func_00001034(void);
 void func_00001168(void);
+void func_00001170(paf::PhWidget *w);
 void func_0000127C(void);
 void func_00001340(void);
 void func_00001348(void);
@@ -139,7 +161,7 @@ void func_00001CFC(void);
 void func_00001D7C(void);
 void func_00001DB8(void);
 void func_00001DE8(void);
-s32 func_00001DF4(s32, s32, s32, s32);
+void func_00001DF4(s32 id, void (*cb)(s32 result, void *arg), void *arg, s32 unused);
 void func_00001EBC(paf::View *view);
 void func_00002058(s32 arg0);
 M2C_UNK func_0000207C(M2C_UNK, M2C_UNK);

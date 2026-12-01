@@ -42,7 +42,29 @@ INCLUDE_ASM("nonmatchings/auth_plugin_main", func_0000015C_v250);
 INCLUDE_ASM("nonmatchings/auth_plugin_main", func_0000015C_v201);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+// symbol: func_0000015C
+
+void func_0000015C(s32 result) {
+    vsh::ShowButtonNavigation_Enter(false);
+    vsh::ShowButtonNavigation_Back(false);
+    D_00001E8C->PageClose(D_00002AE0);
+    if (D_00001EB0 != 0) {
+        D_00001EB0(result, D_00001EB4);
+    }
+    paf::View::Unload(D_00001E8C, 0);
+    D_00001E18 = -1;
+    D_00001E8C = 0;
+    D_00001E94 = 0;
+    D_00001E98 = D_00002AEC;
+    D_00001EA4 = D_00002AEC;
+    D_00001EB0 = 0;
+    D_00001EB4 = 0;
+    D_00001EB8 = 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/auth_plugin_main", func_0000015C);
 #endif
 
@@ -450,11 +472,35 @@ INCLUDE_ASM("nonmatchings/auth_plugin_main", func_00001168);
 void func_00001168(void) {
 
 }
+#endif
 
+#if FW_VERSION == 100
+// symbol: func_00001170
+
+void func_00001170(paf::PhWidget *w) {
+    w->vfunc50(vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    ((paf::PhHandler *) w)->KillTimerCB(0x1000002);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/auth_plugin_main", func_00001170);
 #endif
 
+#if FW_VERSION == 100
+// symbol: func_00001DF4
+void func_00001DF4(s32 id, void (*cb)(s32 result, void *arg), void *arg, s32 unused) {
+    D_00001E98 = D_00002AEC;
+    D_00001EA4 = D_00002AEC;
+    D_00001E18 = id;
+    D_00001EB0 = cb;
+    D_00001EB4 = arg;
+    D_00001E8C->PageOpen(D_00002AE0, 0, 0);
+    D_00001E8C->PageActivate(D_00002AE0);
+}
+#else
 INCLUDE_ASM("nonmatchings/auth_plugin_main", func_00001DF4);
+#endif
 
 #if FW_VERSION == 260
 INCLUDE_RODATA("nonmatchings/auth_plugin_main", D_00002B5C);
@@ -468,6 +514,7 @@ void func_0000127C(void) {
 
 #if FW_VERSION == 100
 // symbol: func_00001EBC
+
 void func_00001EBC(paf::View *view) {
     s32 sys;
     AuthSysIface *iface;
