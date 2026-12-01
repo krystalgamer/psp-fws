@@ -717,7 +717,17 @@ out:
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000DA8C);
+void func_0000DA8C(void)
+{
+    s32 ret = func_0000DC9C(0);
+
+    if (ret < 0) {
+        Kprintf(D_00015C64, "test_close", ret);
+        Kprintf(D_00015B34, D_00015B54, "test_close", 0xA4A);
+        for (;;)
+            ;
+    }
+}
 #endif
 
 #if FW_VERSION == 100
