@@ -4,9 +4,9 @@
 #include "common.h"
 #include "opening_plugin_decls.h"
 
-/* the module's instance of the paf smart pointer for Mp_00000F48 (explicit specializations, defined below) */
-template <> void paf::MiconRCPtr<Mp_00000F48>::AddRef();
-template <> paf::MiconRCPtr<Mp_00000F48>::MiconRCPtr(Mp_00000F48 *p);
+/* the module's instance of the paf smart pointer for paf::MovieResource (explicit specializations, defined below) */
+template <> void paf::MiconRCPtr<paf::MovieResource>::AddRef();
+template <> paf::MiconRCPtr<paf::MovieResource>::MiconRCPtr(paf::MovieResource *p);
 
 #if FW_VERSION < 282
 void func_00000E08(s32 arg0, s32 arg1) {

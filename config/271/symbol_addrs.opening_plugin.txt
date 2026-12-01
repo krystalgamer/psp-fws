@@ -57,6 +57,6 @@ func_0000076C = 0x00000790; // type:func rom:0x830
 func_000009E8 = 0x000009D4; // type:func rom:0xA74
 func_000009C0 = 0x00000A24; // type:func rom:0xAC4
 func_00000E44 = 0x00000E28; // type:func rom:0xEC8
-_ZN3paf10MiconRCPtrI11Mp_00000F48EC1EPS1_ = 0x00000ED8; // type:func rom:0xF78
+_ZN3paf10MiconRCPtrINS_13MovieResourceEEC1EPS1_ = 0x00000ED8; // type:func rom:0xF78
 func_00000E08 = 0x00000EF8; // type:func rom:0xF98
 // shared names (tools/add_version.py) end
