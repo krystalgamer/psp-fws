@@ -149,7 +149,18 @@ SceUmdDrive *sceUmdManGetUmdDrive(s32 id) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION == 150
+SceUmdDrive *sceUmdManGetUmdDrive(s32 id) {
+    if (id != 0)
+        return NULL;
+    D_000187CC.ataDrive = sceAtaGetAtaDrive(id);
+    if (D_000187CC.ataDrive == NULL)
+        return NULL;
+    return &D_000187CC;
+}
+#endif
+
+#if FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManGetUmdDrive);
 #endif
 
@@ -8842,7 +8853,20 @@ INCLUDE_RODATA("nonmatchings/umdman", D_00010514);
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/umdman", func_00009D60);
 
-INCLUDE_ASM("nonmatchings/umdman", func_00009E54);
+s32 func_00009E54(void) {
+    s32 ret;
+
+    ret = func_0000A4CC();
+    if (ret != 0)
+        return ret;
+    ret = func_0000A3DC();
+    if (ret != 0)
+        return ret;
+    ret = func_0000A5BC();
+    if (ret != 0)
+        return ret;
+    return 0;
+}
 
 INCLUDE_RODATA("nonmatchings/umdman", D_0000FDB0);
 
@@ -9808,12 +9832,10 @@ INCLUDE_ASM("nonmatchings/umdman", func_0000B500);
 
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManMediaPresent);
 
-void func_0000B620(void) {
-    if (sceAtaIsDvdDrive() != 0) {
-        func_0000C478();
-    } else {
-        func_0000D2E8();
-    }
+s32 func_0000B620(void) {
+    if (sceAtaIsDvdDrive() != 0)
+        return func_0000C478();
+    return func_0000D2E8();
 }
 
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManGetDiscInfo);
@@ -9822,9 +9844,25 @@ INCLUDE_ASM("nonmatchings/umdman", sceUmdManGetDiscInfo4VSH);
 
 INCLUDE_ASM("nonmatchings/umdman", func_0000B714);
 
-INCLUDE_ASM("nonmatchings/umdman", func_0000B904);
+s32 func_0000B904(s32 arg) {
+    s32 ret = 0;
 
-INCLUDE_ASM("nonmatchings/umdman", func_0000B954);
+    if (arg != 0)
+        return 0x80010016;
+    if (sceAtaIsDvdDrive() == 0)
+        ret = func_0000CAAC(0);
+    return ret;
+}
+
+s32 func_0000B954(s32 arg) {
+    s32 ret = 0;
+
+    if (arg != 0)
+        return 0x80010016;
+    if (sceAtaIsDvdDrive() == 0)
+        ret = func_0000CD98(0);
+    return ret;
+}
 
 s32 func_0000B9A4(s32 cmd, s32 arg) {
     s32 ret;

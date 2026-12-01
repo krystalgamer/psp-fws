@@ -262,6 +262,9 @@ extern M2C_UNK D_0001874C;
 extern s32 D_0001878C;
 extern s32 D_000187C0;
 extern s32 D_000187C8;
+#if FW_VERSION == 150
+extern SceUmdDrive D_000187CC;
+#endif
 extern s32 D_000188D0;
 extern M2C_UNK D_00018940;
 extern M2C_UNK D_00019940;
@@ -566,7 +569,7 @@ s32 func_0000B344(void);
 s32 func_0000B378(s32, s32, s32);
 s32 func_0000B3F4(void *arg0, void *arg1);
 s32 func_0000B5A4(const SceUmdBlock256 *src);
-void func_0000B620(void);
+s32 func_0000B620(void);
 M2C_UNK *func_0000B634(void);
 void func_0000BA08(s32 arg0);
 s32 func_0000BA3C(void);
