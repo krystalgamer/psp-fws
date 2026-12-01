@@ -4,7 +4,7 @@
 #include "videocodec_decls.h"
 #include "videocodec_tony.h"
 
-#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103
+#if FW_VERSION < 150
 int sceVideocodecGetEDRAM(VideocodecCtx *ctx)
 {
 	int ret;
@@ -75,9 +75,57 @@ s32 sceVideocodecReleaseEDRAM(u32 *buf) {
 INCLUDE_ASM("nonmatchings/videocodec", sceVideocodecReleaseEDRAM);
 #endif
 
-INCLUDE_ASM("nonmatchings/videocodec", sceVideocodecOpen);
+#if FW_VERSION == 100
+int sceVideocodecOpen(VideocodecCtx *ctx, unsigned int type)
+{
+	int ret;
+	unsigned int oldk1;
+	unsigned int size;
 
-#if FW_VERSION < 250
+	K1_SAVE(oldk1);
+	ret = func_00000BB0(ctx, type);
+	if (ret != 0)
+		goto end;
+	ret = 0x806201FE;
+	if (type >= 3)
+		goto end;
+	ctx->unk0 = 0x04090701;
+	size = 0;
+	if (type == 0)
+		size = 0x28;
+	else if (type < 3)
+		size = 0x100;
+	if (size)
+		sceKernelDcacheWritebackInvalidateRange((void *)ctx->unk10, size);
+	ret = sceMeWrapper_driver_B655AD4E(type, ctx);
+	switch (ret) {
+	case 0:
+		ret = 0;
+		break;
+	case -1:
+		ret = 0x806201FE;
+		break;
+	case -2:
+		ret = 0x80620002;
+		break;
+	case -3:
+		ret = 0x80628001;
+		break;
+	case -4:
+		ret = 0x80628002;
+		break;
+	default:
+		ret = 0x80628002;
+		break;
+	}
+end:
+	K1_RESTORE(oldk1);
+	return ret;
+}
+#else
+INCLUDE_ASM("nonmatchings/videocodec", sceVideocodecOpen);
+#endif
+
 #if FW_VERSION == 100
 int sceVideocodecInit(VideocodecCtx *ctx, unsigned int type)
 {
@@ -127,7 +175,9 @@ end:
 	K1_RESTORE(oldk1);
 	return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/videocodec", sceVideocodecInit);
 #endif
 
@@ -188,7 +238,9 @@ end:
 	K1_RESTORE(oldk1);
 	return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/videocodec", sceVideocodecDecode);
 #endif
 
@@ -241,7 +293,9 @@ end:
 	K1_RESTORE(oldk1);
 	return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/videocodec", sceVideocodecStop);
 #endif
 
@@ -291,9 +345,10 @@ end:
 	K1_RESTORE(oldk1);
 	return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/videocodec", sceVideocodecDelete);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/videocodec", sceVideocodecDelete);
 #endif
 
 #if FW_VERSION == 100
@@ -473,7 +528,7 @@ INCLUDE_ASM("nonmatchings/videocodec", sceVideocodecStop);
 INCLUDE_ASM("nonmatchings/videocodec", sceVideocodecDelete);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 int func_00000BB0(VideocodecCtx *ctx, unsigned int type)
 {
 	unsigned int size;
@@ -499,7 +554,7 @@ int func_00000BB0(VideocodecCtx *ctx, unsigned int type)
 INCLUDE_ASM("nonmatchings/videocodec", func_00000BB0);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 int func_00000C18(VideocodecCtx *ctx, unsigned int type)
 {
 	int ret;
@@ -530,7 +585,7 @@ INCLUDE_ASM("nonmatchings/videocodec", func_00000C18);
 INCLUDE_ASM("nonmatchings/videocodec", func_0000094C);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 int func_00000CE8(VideocodecCtx *ctx, unsigned int type)
 {
 	unsigned int size;
@@ -641,8 +696,9 @@ void func_00000EB4(struct Unk_func_00000EB4_0 *arg0, s32 arg1) {
 INCLUDE_RODATA("nonmatchings/videocodec", D_00001090);
 
 INCLUDE_RODATA("nonmatchings/videocodec", D_000010A8);
-#else
-#if FW_VERSION <= 152
+#endif
+
+#if FW_VERSION < 201
 int func_00000F4C(VideocodecCtx *ctx, unsigned int type)
 {
 	unsigned int size;
@@ -676,7 +732,8 @@ int func_00000F4C(VideocodecCtx *ctx, unsigned int type)
 		return 0x806201FE;
 	}
 }
-#else
-INCLUDE_ASM("nonmatchings/videocodec", func_00000F4C);
 #endif
+
+#if FW_VERSION == 201
+INCLUDE_ASM("nonmatchings/videocodec", func_00000F4C);
 #endif
