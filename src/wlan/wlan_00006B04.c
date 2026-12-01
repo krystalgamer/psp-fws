@@ -9,7 +9,7 @@
 #include "k1.h"
 #include "wlan_decls.h"
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 func_000071F8(SceSize args, void *argp);
 s32 func_00006D74(SceWlanMac *mac);
 s32 func_0000B268(SceWlanMac *mac);
@@ -46,6 +46,9 @@ static __inline__ s32 wlanMsifStart(SceWlanMac *mac) {
     return ret;
 }
 
+#endif
+
+#if FW_VERSION < 150
 static __inline__ s32 wlanThreadStart(SceWlanMac *mac, s32 prio, s32 stack) {
     sceKernelCancelEventFlag(mac->evfB8, 0, NULL);
     if (mac->thread == 0)
@@ -91,7 +94,37 @@ fail:
     return -1;
 }
 #else
-INCLUDE_ASM("nonmatchings/wlan_00006B04", func_00006B04);
+s32 func_00006B94(SceWlanMac *mac, s32 prio, s32 stack);
+
+s32 func_00006B04(SceWlanMac *mac) {
+    u32 bits = 0;
+
+    sceSysregMsifResetEnable(1);
+    sceSysregMsifIoDisable(1);
+    sceSysregMsifClkDisable(1);
+    sceSysregMsifBusClockDisable(1);
+    sceSysregMsifClkSelect(1, 0);
+    sceSysregMsifResetDisable(1);
+    if (mac->status & 1) {
+        sceSysconResetDevice(4, 1);
+        sceKernelDelayThread(100000);
+        sceSysconResetDevice(4, 0);
+        func_000067D4(mac);
+    } else {
+        sceSysconCtrlWlanPower(1);
+        mac->status |= 1;
+        sceKernelDelayThread(20000);
+    }
+    if (wlanMsifStart(mac) < 0 || func_00006B94(mac, 0x27, 0x800) < 0)
+        goto fail;
+    sceKernelWaitEventFlag(mac->evfB8, 3, 0x11, &bits, 0);
+    if (bits & 2)
+        goto fail;
+    return 0;
+fail:
+    func_00006D74(mac);
+    return -1;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -299,7 +332,9 @@ s32 func_000080E0(SceWlanMac *mac, s32 prio, s32 stack) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/wlan_00006B04", func_000080E0);
+s32 func_000080E0(SceWlanMac *mac) {
+    return wlanMsifStart(mac);
+}
 #endif
 
 #if FW_VERSION < 150
