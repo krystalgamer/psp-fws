@@ -31,6 +31,8 @@ public:
 extern "C++" {
 namespace vsh {
 void FormatFileSizeString(wchar_t*, int, unsigned int);
+int GetMsInfo(unsigned int*, unsigned int*, unsigned int*, unsigned int*);
+void SetDateTimeDisplayType(int, int);
 }
 }
 #endif
@@ -70,6 +72,14 @@ struct Unk_sceVshCommonUtil_98E57F6D_0 {
     u8 unk10;
 };
 
+/* a registry category handle (1.00 layout) */
+typedef struct RegCat100 { s32 h; s32 cat; s32 err; u8 flush; } RegCat100;
+
+typedef struct SceIoStat { u8 pad[0x58]; } SceIoStat;
+
+/* an open system file and its index (1.00 layout) */
+typedef struct SysFile100 { u8 ok; s32 fd; s32 index; s32 unkC; } SysFile100;
+
 typedef void (*func_ptr)(void);
 
 typedef struct SceRegParam { u32 regtype; char name[256]; u32 namelen; u32 unk2; u32 unk3; } SceRegParam;
@@ -88,6 +98,8 @@ struct RebootSafeMemory {
 extern s32 D_000080C0;
 extern s32 D_000080C4;
 extern func_ptr D_000088E8[];
+extern char D_00008A5C[];
+extern char D_00008A7C[];
 extern M2C_UNK D_00008B70;
 extern s32 D_00008BF0;
 extern s32 D_00008BF4;
@@ -104,7 +116,12 @@ extern char D_0000ABBC[];
 extern char D_0000ABD8[];
 extern char D_0000ABF4[];
 extern char D_0000AC14[];
-extern M2C_UNK D_0000ADD8;
+extern char D_0000AC68[];
+extern char D_0000ACB0[];
+extern char D_0000AD90[];
+extern char D_0000ADA0[];
+extern char D_0000ADB4[];
+extern char D_0000ADD8[];
 extern M2C_UNK D_0000DBFC;
 extern s32 D_0000DC2C;
 extern s32 D_0000DC30;
@@ -124,7 +141,12 @@ void _ZN3vsh9PowerLock10SetHandlerEPFiiES2_(s32 arg0, s32 arg1);
 void _ZN3vsh9PowerLockC1Ev(void);
 void _ZN3vsh9PowerLockD1Ev(s32 *arg0);
 M2C_UNK func_00000000(...);
+s32 func_00000168(const char *path, char *dir, char *name);
+int func_00000920(void *value);
 void func_00000978(void);
+int func_00000CFC(void *value);
+int func_00000E84(void *value);
+int func_00000FBC(void *value);
 void func_00001140(void *arg0);
 void func_000011A8(void);
 s32 func_000011B8(s32);
@@ -132,8 +154,11 @@ s32 func_00001248(void);
 s32 func_00001250(s32, s32, s32);
 void func_000012C0(void);
 void func_000012F8(void);
+void func_000013B0(RegCat100 *arg0, const char *path);
 void func_0000148C(s32 arg0, s32 arg1);
 void func_00001550(struct Unk_sceVshCommonUtil_98E57F6D_0 *arg0);
+s32 func_00001830(RegCat100 *arg0, const char *name, const char *str);
+void func_00001974(SysFile100 *arg0, const char *path);
 void func_00001ACC(s32 *arg0);
 void func_00001B24(void *arg0);
 void func_00001CD0(void);
@@ -181,6 +206,9 @@ M2C_UNK func_00009F60(...);
 s32 module_start(void);
 s32 module_stop(void);
 s32 sceIoClose(s32);
+int sceIoDevctl(const char *, unsigned int, void *, int, void *, int);
+int sceIoGetstat(const char *, SceIoStat *);
+s32 sceIoOpen(const char *, int, int);
 M2C_UNK sceIoWrite(u16, s32, s32);
 s32 sceKernelClearEventFlag(s32, u32);
 s32 sceKernelCreateEventFlag(void *, u32, u32, void *);
@@ -199,19 +227,26 @@ M2C_UNK sceRegCloseCategory(s32);
 M2C_UNK sceRegCloseRegistry(s32);
 M2C_UNK sceRegFlushCategory(s32);
 M2C_UNK sceRegFlushRegistry(s32);
+int sceRegGetKeyInfoByName(u32, const char *, u32 *, u32 *);
+int sceRegGetKeyValueByName(u32, const char *, void *, u32);
+int sceRegOpenCategory(u32, const char *, int, u32 *);
 int sceRegOpenRegistry(SceRegParam *, int, u32 *);
+int sceRegSetKeyValue(u32, const char *, const void *, u32);
 s32 sceSystemFileFree(s32 arg0);
 s32 sceSystemFileGetIndexInfo(void *arg0, void *arg1, s32 *arg2, s32 *arg3, s32 *arg4);
 s32 sceSystemFileGetValuePtr(void *arg0, void *arg1, s32 *arg2);
+s32 sceSystemFileLoadIndex(s32, s32 *);
 void sceSystemFileSaveToMemW(s32 arg0, s32 arg1, s32 arg2);
 void sceVshCommonUtil_0587F20C(void);
 void sceVshCommonUtil_0F553311(void *arg0);
 void sceVshCommonUtil_107EDCD9(void);
 void sceVshCommonUtil_1EBD43EA(void);
 void sceVshCommonUtil_21EF453A(s32 arg0);
+void sceVshCommonUtil_2ACAD845(RegCat100 *arg0, const char *path);
 void sceVshCommonUtil_2EC7AF24(void);
 void sceVshCommonUtil_50B05438(s32 arg0, s32 arg1);
 void sceVshCommonUtil_622815DD(void);
+s32 sceVshCommonUtil_63FFE887(RegCat100 *arg0, const char *name, void *value);
 void sceVshCommonUtil_8584376D(s32 arg0);
 void sceVshCommonUtil_8BC15F89(void);
 void sceVshCommonUtil_92DFBA5B(void);
@@ -219,6 +254,7 @@ void sceVshCommonUtil_9480072F(void);
 void sceVshCommonUtil_951BC384(void);
 void sceVshCommonUtil_98E57F6D(struct Unk_sceVshCommonUtil_98E57F6D_0 *arg0);
 void sceVshCommonUtil_9E42444E(s32 arg0, s32 arg1, s32 arg2);
+void sceVshCommonUtil_9E7D761E(SysFile100 *arg0, const char *path);
 void sceVshCommonUtil_A2A69900(void);
 M2C_UNK *sceVshCommonUtil_B55DCA45(void);
 void sceVshCommonUtil_B9B916C5(void *arg0);
@@ -232,9 +268,11 @@ void sceVshCommonUtil_F25CBB92(void);
 void sceVshCommonUtil_F6567B66(void);
 void *sce_paf_private_memcpy(void *, void const *, int);
 void *sce_paf_private_memset(void *, int, int);
-M2C_UNK sce_paf_private_printf(M2C_UNK *);
+int sce_paf_private_printf(const char *, ...);
 char *sce_paf_private_strcpy(char *, char const *);
 int sce_paf_private_strlen(char const *);
+char *sce_paf_private_strncpy(char *, char const *, int);
+char *sce_paf_private_strrchr(char const *, int);
 int vshRegSysconfCloseRegistry(u32 h, int flush);
 int vshRegSysconfGetAuthPassword(void *value);
 int vshRegSysconfGetDateTimeFormat(void *date, void *time);

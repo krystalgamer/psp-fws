@@ -69,7 +69,25 @@ void sceVshCommonUtil_107EDCD9(void) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+s32 func_00000168(const char *path, char *dir, char *name) {
+    char buf[0x101];
+    char *p;
+
+    sce_paf_private_memset(buf, 0, 0x101);
+    sce_paf_private_strncpy(buf, path, 0x101);
+    p = sce_paf_private_strrchr(buf, '/');
+    if (p == NULL) {
+        return 0x80108401;
+    }
+    *p = 0;
+    sce_paf_private_strcpy(name, p + 1);
+    sce_paf_private_strcpy(dir, buf);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/common_util", func_00000168);
 #endif
 
@@ -474,7 +492,27 @@ INCLUDE_RODATA("nonmatchings/common_util", D_0000AB7C);
 INCLUDE_RODATA("nonmatchings/common_util", D_0000B820);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+int func_00000920(void *value) {
+    SceRegParam reg;
+    u32 h;
+    int r;
+
+    r = vshRegSysconfOpenRegistry(&reg, &h);
+    if (r != 0) {
+        return r;
+    }
+    r = vshRegSysconfSetRegistry(h, D_0000AB7C, 4, value);
+    if (r != 0) {
+        vshRegSysconfCloseRegistry(h, 0);
+        return r;
+    }
+    vshRegSysconfCloseRegistry(h, 1);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/common_util", func_00000920);
 #endif
 
@@ -580,7 +618,29 @@ INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfGetTimezoneArea);
 
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfSetTimezoneArea);
+#endif
 
+#if FW_VERSION == 100
+int func_00000CFC(void *value) {
+    SceRegParam reg;
+    u32 h;
+    int r;
+
+    r = vshRegSysconfOpenRegistry(&reg, &h);
+    if (r != 0) {
+        return r;
+    }
+    r = vshRegSysconfGetRegistry(h, D_0000ABF4, 2, 4, value);
+    if (r != 0) {
+        vshRegSysconfCloseRegistry(h, 0);
+        return r;
+    }
+    vshRegSysconfCloseRegistry(h, 0);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/common_util", func_00000CFC);
 #endif
 
@@ -672,7 +732,27 @@ INCLUDE_RODATA("nonmatchings/common_util", D_0000AC14);
 INCLUDE_RODATA("nonmatchings/common_util", D_0000B8B8);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION == 100
+int func_00000E84(void *value) {
+    SceRegParam reg;
+    u32 h;
+    int r;
+
+    r = vshRegSysconfOpenRegistry(&reg, &h);
+    if (r != 0) {
+        return r;
+    }
+    r = vshRegSysconfSetRegistry(h, D_0000AC14, 4, value);
+    if (r != 0) {
+        vshRegSysconfCloseRegistry(h, 0);
+        return r;
+    }
+    vshRegSysconfCloseRegistry(h, 1);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/common_util", func_00000E84);
 #endif
 
@@ -705,7 +785,27 @@ int vshRegSysconfGetDateTimeFormat(void *date, void *time) {
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfGetDateTimeFormat);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+int func_00000FBC(void *value) {
+    SceRegParam reg;
+    u32 h;
+    int r;
+
+    r = vshRegSysconfOpenRegistry(&reg, &h);
+    if (r != 0) {
+        return r;
+    }
+    r = vshRegSysconfGetRegistry(h, "/CONFIG/SYSTEM/XMB/theme_type", 2, 4, value);
+    if (r != 0) {
+        vshRegSysconfCloseRegistry(h, 0);
+        return r;
+    }
+    vshRegSysconfCloseRegistry(h, 0);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/common_util", func_00000FBC);
 #endif
 
@@ -966,11 +1066,37 @@ INCLUDE_RODATA("nonmatchings/common_util", D_0000B98C);
 INCLUDE_RODATA("nonmatchings/common_util", D_0000B99C);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
-INCLUDE_ASM("nonmatchings/common_util", _ZN3vsh9GetMsInfoEPjS0_S0_S0_);
+#if FW_VERSION == 100
+int vsh::GetMsInfo(unsigned int *maxClusters, unsigned int *sectorSize, unsigned int *freeClusters, unsigned int *maxSectors) {
+    unsigned int info[5];
+    unsigned int *p;
+    int r;
+
+    sce_paf_private_memset(info, 0, sizeof(info));
+    p = info;
+    r = sceIoDevctl("ms0:", 0x2425818, &p, 4, 0, 0);
+    if (r < 0) {
+        return r;
+    }
+    if (maxClusters != 0) {
+        *maxClusters = info[4];
+    }
+    if (freeClusters != 0) {
+        *freeClusters = info[1];
+    }
+    if (sectorSize != 0) {
+        *sectorSize = info[3];
+    }
+    if (maxSectors != 0) {
+        *maxSectors = info[0];
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/common_util", _ZN3vsh9GetMsInfoEPjS0_S0_S0_);
+
 INCLUDE_ASM("nonmatchings/common_util", func_00001A44);
 
 INCLUDE_ASM("nonmatchings/common_util", _ZN3vsh9PowerLockC1Ei);
@@ -1093,11 +1219,40 @@ void vsh::RebootSafeMemory::SetBlock(vsh::RebootSafeMemory::Block b, void *src, 
 }
 
 INCLUDE_ASM("nonmatchings/common_util", _ZN3vsh16RebootSafeMemory8GetBlockENS0_5BlockEPvj);
+
+void func_000013B0(RegCat100 *arg0, const char *path) {
+    SceRegParam reg;
+    s32 r;
+
+    arg0->h = 0;
+    arg0->cat = 0;
+    arg0->err = 0;
+    arg0->flush = 0;
+    sce_paf_private_memset(&reg, 0, sizeof(reg));
+    reg.regtype = 1;
+    reg.unk2 = 1;
+    reg.unk3 = 1;
+    r = sceRegOpenRegistry(&reg, 2, (u32 *) &arg0->h);
+    if (r != 0) {
+        sce_paf_private_printf(D_00008A5C, r);
+        arg0->h = 0;
+        arg0->err = r;
+        return;
+    }
+    r = sceRegOpenCategory(arg0->h, path, 2, (u32 *) &arg0->cat);
+    if (r != 0) {
+        sce_paf_private_printf(D_00008A7C, r);
+        arg0->cat = 0;
+        arg0->err = r;
+    }
+}
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util", func_000013B0);
-#else
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_RODATA("nonmatchings/common_util", D_00008A3C);
 #endif
 
@@ -1215,7 +1370,38 @@ void sceVshCommonUtil_E8297686(void *arg0) {
 }
 
 INCLUDE_ASM("nonmatchings/common_util", sceVshCommonUtil_D1CEB56C);
-#else
+#endif
+
+#if FW_VERSION == 100
+void sceVshCommonUtil_2ACAD845(RegCat100 *arg0, const char *path) {
+    SceRegParam reg;
+    s32 r;
+
+    arg0->h = 0;
+    arg0->cat = 0;
+    arg0->err = 0;
+    arg0->flush = 0;
+    sce_paf_private_memset(&reg, 0, sizeof(reg));
+    reg.regtype = 1;
+    reg.unk2 = 1;
+    reg.unk3 = 1;
+    r = sceRegOpenRegistry(&reg, 2, (u32 *) &arg0->h);
+    if (r != 0) {
+        sce_paf_private_printf(D_00008A5C, r);
+        arg0->h = 0;
+        arg0->err = r;
+        return;
+    }
+    r = sceRegOpenCategory(arg0->h, path, 2, (u32 *) &arg0->cat);
+    if (r != 0) {
+        sce_paf_private_printf(D_00008A7C, r);
+        arg0->cat = 0;
+        arg0->err = r;
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/common_util", sceVshCommonUtil_2ACAD845);
 #endif
 
@@ -1365,7 +1551,34 @@ void sceVshCommonUtil_F6567B66(void) {
 INCLUDE_ASM("nonmatchings/common_util", sceVshCommonUtil_71DB8B88);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 250)
+#if FW_VERSION == 100
+s32 sceVshCommonUtil_63FFE887(RegCat100 *arg0, const char *name, void *value) {
+    u32 type;
+    u32 size;
+    s32 r;
+
+    if (arg0->err != 0) {
+        return arg0->err;
+    }
+    r = sceRegGetKeyInfoByName(arg0->cat, name, &type, &size);
+    if (r != 0) {
+        return r;
+    }
+    if (type != 2) {
+        return 1;
+    }
+    if (size != 4) {
+        return 2;
+    }
+    r = sceRegGetKeyValueByName(arg0->cat, name, value, 4);
+    if (r != 0) {
+        return r;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/common_util", sceVshCommonUtil_63FFE887);
 #endif
 
@@ -1389,11 +1602,25 @@ INCLUDE_ASM("nonmatchings/common_util", sceVshCommonUtil_28B6AD3B);
 INCLUDE_ASM("nonmatchings/common_util", func_00002224);
 #endif
 
-#if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/common_util", func_00001830);
+#if FW_VERSION == 100
+s32 func_00001830(RegCat100 *arg0, const char *name, const char *str) {
+    s32 r;
+
+    if (arg0->err != 0) {
+        return arg0->err;
+    }
+    r = sceRegSetKeyValue(arg0->cat, name, str, sce_paf_private_strlen(str) + 1);
+    if (r != 0) {
+        return r;
+    }
+    arg0->flush = 1;
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/common_util", func_00001830);
+
 INCLUDE_ASM("nonmatchings/common_util", func_00001B90);
 
 INCLUDE_ASM("nonmatchings/common_util", func_00001C50);
@@ -1462,7 +1689,34 @@ INCLUDE_ASM("nonmatchings/common_util", func_00002368);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/common_util", func_00001974);
+void func_00001974(SysFile100 *arg0, const char *path) {
+    SceIoStat st;
+    s32 r;
+    s32 fd;
+
+    arg0->fd = -1;
+    arg0->ok = 0;
+    arg0->index = 0;
+    arg0->unkC = 0;
+    r = sceIoGetstat(path, &st);
+    if (r != 0) {
+        sce_paf_private_printf(D_0000AD90);
+        return;
+    }
+    fd = sceIoOpen(path, 1, 0x1FF);
+    arg0->fd = fd;
+    if (fd < 0) {
+        sce_paf_private_printf(D_0000ADA0, fd);
+        return;
+    }
+    r = sceSystemFileLoadIndex(fd, &arg0->index);
+    if (r != 0) {
+        sce_paf_private_printf(D_0000ADB4, r);
+        sceIoClose(arg0->fd);
+        return;
+    }
+    arg0->ok = 1;
+}
 #endif
 
 #if FW_VERSION >= 300 && FW_VERSION < 350
@@ -1585,11 +1839,40 @@ INCLUDE_RODATA("nonmatchings/common_util", D_00008B2C);
 INCLUDE_ASM("nonmatchings/common_util", func_000012C0);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
-INCLUDE_ASM("nonmatchings/common_util", sceVshCommonUtil_9E7D761E);
+#if FW_VERSION == 100
+void sceVshCommonUtil_9E7D761E(SysFile100 *arg0, const char *path) {
+    SceIoStat st;
+    s32 r;
+    s32 fd;
+
+    arg0->fd = -1;
+    arg0->ok = 0;
+    arg0->index = 0;
+    arg0->unkC = 0;
+    r = sceIoGetstat(path, &st);
+    if (r != 0) {
+        sce_paf_private_printf(D_0000AD90);
+        return;
+    }
+    fd = sceIoOpen(path, 1, 0x1FF);
+    arg0->fd = fd;
+    if (fd < 0) {
+        sce_paf_private_printf(D_0000ADA0, fd);
+        return;
+    }
+    r = sceSystemFileLoadIndex(fd, &arg0->index);
+    if (r != 0) {
+        sce_paf_private_printf(D_0000ADB4, r);
+        sceIoClose(arg0->fd);
+        return;
+    }
+    arg0->ok = 1;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/common_util", sceVshCommonUtil_9E7D761E);
+
 void func_000024A0(void *arg0) {
     s32 temp_v0;
 
@@ -1613,7 +1896,7 @@ void func_00001B24(void *arg0) {
     if (temp_v0 == 0) {
 
     } else if (sceSystemFileFree(temp_v0) != 0) {
-        sce_paf_private_printf(&D_0000ADD8);
+        sce_paf_private_printf(D_0000ADD8);
     }
     if (M2C_FIELD(arg0, s32 *, 4) >= 0) {
         sceIoClose(M2C_FIELD(arg0, s32 *, 4));
@@ -1645,7 +1928,7 @@ void sceVshCommonUtil_0F553311(void *arg0) {
     if (temp_v0 == 0) {
 
     } else if (sceSystemFileFree(temp_v0) != 0) {
-        sce_paf_private_printf(&D_0000ADD8);
+        sce_paf_private_printf(D_0000ADD8);
     }
     if (M2C_FIELD(arg0, s32 *, 4) >= 0) {
         sceIoClose(M2C_FIELD(arg0, s32 *, 4));
