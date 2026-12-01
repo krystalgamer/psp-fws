@@ -86,7 +86,9 @@ class Module:
             # a C++ module's C units (separate library TUs) use their own headers' types
             if f.exists() and not (cxxmod and "/* lang: c++ */" not in f.read_text()):
                 for m in re.finditer(r"^((?!static\b)(?!(?:if|while|for|switch|return|else|do)\b)(?=[A-Za-z_])[\w \*]+?\b(\w+)\([^;{]*\))\s*\{", f.read_text(), re.M):
-                    if m[2] not in self.store["funcs"] and not m[2].startswith("__"):
+                    # C++ free functions (references, qualified/template types) keep their C++ declaration
+                    if m[2] not in self.store["funcs"] and not m[2].startswith("__") \
+                            and not re.search(r"[&<>]|::", m[1]):
                         self.store["funcs"][m[2]] = m[1].strip() + ";"
                         self.ctx_only.add(m[2])
 
@@ -434,7 +436,15 @@ def run_m2c(mod, name, ctx, target="mips-gcc-c"):
     asm = re.sub(r"\$(\d+)\b", lambda m: "$" + names[int(m[1])] if int(m[1]) < 32 else m[0], asm)
     if "$k1" in asm:
         asm = k1_as_global(asm)
+    if re.search(r"\baddu\s+\$fp,\s*\$sp,\s*\$zero\b", asm):
+        # -O0 frame pointer (fp = sp for the whole body): m2c can't follow it, so drop the fp setup and
+        # restore and address the frame through sp
+        asm = re.sub(r"^.*\baddu\s+\$(?:fp,\s*\$sp|sp,\s*\$fp),\s*\$zero\b.*$", "", asm, flags=re.M)
+        asm = re.sub(r"^.*\b(?:sw|lw)\s+\$fp,\s*-?(?:0x)?[0-9A-Fa-f]+\(\$sp\).*$", "", asm, flags=re.M)
+        asm = asm.replace("($fp)", "($sp)")
     cxx_ctx = "/* lang: c++ */" in ctx
+    # C++-only class names (declared under #ifdef __cplusplus) used in C prototypes
+    cxx_classes = set(re.findall(r"^\s*(?:class|struct) (\w+)\b", ctx, re.M)) if cxx_ctx else set()
     ctx = subprocess.run(["cpp", "-P", "-undef", "-nostdinc", "-DM2CTX", "-D__builtin_va_arg(a,t)=(*(t *)0)",
                           "-D__builtin_va_start(a,b)=0", "-D__builtin_va_end(a)=0", f"-I{ROOT/'include'}", "-"],
                          input=ctx, capture_output=True, text=True).stdout
@@ -446,10 +456,14 @@ def run_m2c(mod, name, ctx, target="mips-gcc-c"):
         tags = set(re.findall(r"\bstruct (\w+) \{", ctx))
         tds = set(re.findall(r"\btypedef\b[^;{]*?\b(\w+);", ctx)) | set(re.findall(r"\}\s*(\w+);", ctx))
         ctx = "".join(f"typedef struct {t} {t};\n" for t in sorted(tags - tds)) + ctx
+        used = {t for t in cxx_classes - tags - tds if re.search(rf"\b{t}\b", ctx)}
+        ctx = "".join(f"typedef struct {t} {t};\n" for t in sorted(used)) + ctx
     if cxx_ctx:
         # hand-written C++ prototypes: `paf::View *v`, `const SurfaceRCPtr<Surface> &t` -> void *
         ctx = re.sub(r"(?:\bconst\s+)?\b(?:\w+::)+\w+(?:<[^<>;]*>)?\s*[*&]", "void *", ctx)
         ctx = re.sub(r"(?:\bconst\s+)?\b\w+<[^<>;]*>\s*[*&]", "void *", ctx)
+        # references with a trailing const (`PSJSContext const &ctx`) and plain references
+        ctx = re.sub(r"(?:\bconst\s+)?\b\w+(?:\s+const)?\s*&(?!&)", "void *", ctx)
     if re.search(r"\bbool\b", ctx) and not re.search(r"typedef[^;]*\bbool;", ctx):
         ctx = "typedef unsigned char bool;\n" + ctx  # demangled prototypes (cxx_proto) use C++'s bool
     # the context lives at a path keyed by its content, so m2c's typemap cache
@@ -1155,6 +1169,10 @@ def main():
         fail_path.parent.mkdir(exist_ok=True)
         fail_path.write_text(json.dumps(sorted(failed)))
     print(f"matched {matched}/{len(names)}")
+    if os.environ.get("AD_WHY"):
+        for n in names:
+            if n in WHY:
+                print(f"  {n}: {WHY[n]}")
     stats_path = ROOT / "tmp/auto_stats" / f"{args.version}_{args.module}.json"
     stats_path.parent.mkdir(exist_ok=True)
     stats = {"compiler": mod.setting, "tried": len(names), "matched": matched, "funcs": mod.stats, "scores": mod.scores,
