@@ -4290,7 +4290,14 @@ const char D_00014E5C[] = "WaitQ";
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/threadman", func_000089F0);
+const char D_00014EEC[] = "WaitQ";
+
+s32 func_000089F0(void) {
+    s32 ok = sceKernelCreateUIDtypeInherit(D_00014EEC, "MsgPipe", 0x30, (void *)&D_00015490, NULL, &g_threadmanInfo.uidMsgPipeType) == 0;
+
+    thmpipeAssert(ok, D_00014E18, "initMsgPipe", 0x4C5);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100
