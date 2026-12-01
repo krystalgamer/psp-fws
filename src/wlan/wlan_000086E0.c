@@ -1210,7 +1210,25 @@ s32 func_00012070(SceWlanMac *m, u8 *f) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/wlan_000086E0", func_00012070);
+s32 func_00012070(SceWlanMac *m, u8 *f) {
+    SceWlanMlmeMsg *msg = func_0000840C(m->sc, sizeof(SceWlanMlmeMsg));
+    s32 hi;
+
+    memset(msg, 0, sizeof(SceWlanMlmeMsg));
+    if (((f[9] << 8) | f[8]) == 1)
+        msg->cmd = 0x20B;
+    else
+        msg->cmd = 0x20A;
+    hi = (f[0xB] << 8) | f[0xA];
+    msg->arg16 = hi;
+    msg->arg2 = ((struct { u32 v; } __attribute__((packed)) *)(f + 0xC))->v;
+    if (((f[7] << 8) | f[6]) != 0)
+        msg->status = -1;
+    else
+        msg->status = 0;
+    sceKernelSendMbx(m->mbx, msg);
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 152
@@ -1238,7 +1256,25 @@ s32 func_00012138(SceWlanMac *m, u8 *f) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/wlan_000086E0", func_00012138);
+s32 func_00012138(SceWlanMac *m, u8 *f) {
+    SceWlanMlmeMsg *msg = func_0000840C(m->sc, sizeof(SceWlanMlmeMsg));
+    s32 hi;
+
+    memset(msg, 0, sizeof(SceWlanMlmeMsg));
+    if (((f[9] << 8) | f[8]) == 1)
+        msg->cmd = 0x20D;
+    else
+        msg->cmd = 0x20C;
+    hi = (f[0xB] << 8) | f[0xA];
+    msg->arg16 = hi;
+    msg->arg2 = ((struct { u32 v; } __attribute__((packed)) *)(f + 0xC))->v;
+    if (((f[7] << 8) | f[6]) != 0)
+        msg->status = -1;
+    else
+        msg->status = 0;
+    sceKernelSendMbx(m->mbx, msg);
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 152
@@ -1265,7 +1301,24 @@ s32 func_00012200(SceWlanMac *m, u8 *f) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/wlan_000086E0", func_00012200);
+s32 func_00012200(SceWlanMac *m, u8 *f) {
+    SceWlanMlmeMsg *msg = func_0000840C(m->sc, sizeof(SceWlanMlmeMsg));
+    s32 hi;
+
+    if (((f[9] << 8) | f[8]) == 1)
+        msg->cmd = 0x20F;
+    else
+        msg->cmd = 0x20E;
+    hi = (f[0xB] << 8) | f[0xA];
+    msg->arg16 = hi;
+    msg->arg2 = ((struct { u32 v; } __attribute__((packed)) *)(f + 0xC))->v;
+    if (((f[7] << 8) | f[6]) != 0)
+        msg->status = -1;
+    else
+        msg->status = 0;
+    sceKernelSendMbx(m->mbx, msg);
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201
