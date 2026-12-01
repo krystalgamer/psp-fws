@@ -385,6 +385,11 @@ extern char D_0000C5B4[];
 extern char D_0000C990[]; /* "lfatfs.c:%s:sceKernelWaitSema failed 0x%08x\n" */
 extern char D_0000C9C0[]; /* "LockSema" */
 #endif
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern char D_0000CBC8[]; /* "CancelSema" */
+extern char D_0000CBD4[]; /* "lfatfs.c:%s:()\n" */
+extern char D_0000CBE4[]; /* "lfatfs.c:%s:numThreads %d\n" */
+#endif
 extern char D_0000CD6C[];
 extern char D_0000CD94[];
 extern char D_0000CDB4[];
@@ -521,7 +526,7 @@ void func_00002F10(void *arg0);
 void func_00002F38(void *arg0);
 s32 func_000031DC(void);
 s32 func_00003214(s32, s32, s32, s32);
-s32 func_0000362C(s32);
+s32 func_0000362C(SceIoIob *iob);
 s32 func_0000372C_v100(s32, s32, s32);
 void func_00003AA0(struct Unk_func_00003AA0_0 *arg0);
 void func_00003ACC(s32 arg0);

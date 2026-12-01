@@ -2832,7 +2832,30 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_0000379C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/lfatfs", func_000035AC);
+s32 func_000035AC(SceIoIob *iob, s32 arg1, s32 cmd) {
+    s32 n;
+    s32 ret;
+
+    switch (cmd) {
+    case 0x100:
+    case 0x5802:
+        ret = func_000005EC();
+        if (ret < 0)
+            return ret;
+        func_00009150();
+        return 0;
+    case 0xB803:
+        n = 0;
+        Kprintf(D_0000CBD4, D_0000CBC8);
+        func_00008E38();
+        sceKernelCancelSema(D_0000E094, 1, &n);
+        Kprintf(D_0000CBE4, D_0000CBC8, n);
+        if (n > 0)
+            sceKernelPowerUnlock(0);
+        return 0;
+    }
+    return 0x80010016;
+}
 #endif
 
 #if FW_VERSION < 282
@@ -3174,7 +3197,57 @@ INCLUDE_RODATA("nonmatchings/lfatfs", D_0000D358);
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", func_00003214);
+#endif
 
+#if FW_VERSION < 201
+s32 func_0000362C(SceIoIob *iob) {
+    void *node = iob->i_private;
+    void **prev;
+    void **prev2;
+    void *next;
+    void *owner;
+    UFatUnit *u;
+    u32 buf[2];
+    s32 ret;
+
+    if (M2C_FIELD(node, s32 *, 0x50) != 0) {
+        u = M2C_FIELD(node, UFatUnit **, 8);
+        ret = func_00005DC0(u);
+        if (ret < 0)
+            return ret;
+        if (M2C_FIELD(u, s32 *, 0x58) != 0) {
+            buf[0] = M2C_FIELD(u, u32 *, 0x5C);
+            buf[1] = M2C_FIELD(u, u32 *, 0x60);
+            func_000031E8(u, (M2C_FIELD(u, s32 *, 0x58) << M2C_FIELD(u, s32 *, 0x24)) + 0x1E8, buf, 8);
+        }
+        ret = func_00007274(node, -1);
+        if (ret < 0)
+            return ret;
+    }
+    if (node != NULL) {
+        owner = M2C_FIELD(node, void **, 8);
+        next = M2C_FIELD(node, void **, 0);
+        prev = M2C_FIELD(node, void ***, 4);
+        M2C_FIELD(owner, s32 *, 8) = (s32) (M2C_FIELD(owner, s32 *, 8) - 1);
+        if (next != NULL) {
+            M2C_FIELD(next, void ***, 4) = prev;
+        } else {
+            D_0000D610 = prev;
+        }
+        prev2 = M2C_FIELD(node, void ***, 4);
+        if (prev2 != NULL) {
+            *prev2 = next;
+        } else {
+            D_0000D60C = next;
+        }
+        M2C_FIELD(node, void **, 0) = (void *) D_0000D614;
+        D_0000D614 = node;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", func_0000362C);
 #endif
 
