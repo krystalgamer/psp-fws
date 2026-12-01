@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* cflags[100]: -O2 -ffunction-sections */
 /* cflags: -Os -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -61,7 +62,13 @@ s32 func_000001E4(void) {
 }
 #endif
 
+#if FW_VERSION == 100
+u8 func_00000238(void) {
+    return D_00001A68;
+}
+#else
 INCLUDE_ASM("nonmatchings/msgdialog_plugin_main", func_00000238);
+#endif
 
 #if FW_VERSION >= 350
 INCLUDE_RODATA("nonmatchings/msgdialog_plugin_main", D_000011B8);
@@ -142,7 +149,19 @@ Str_00000414::~Str_00000414() {
 
 INCLUDE_ASM("nonmatchings/msgdialog_plugin_main", func_00000444);
 
+#if FW_VERSION == 100
+s32 func_000004C4(s32 a, s32 b) {
+    s32 ret;
+
+    ret = 0;
+    if (func_000009E0(a, b) != 0) {
+        ret = func_000005F4(a, b);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msgdialog_plugin_main", func_000004C4);
+#endif
 
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/msgdialog_plugin_main", func_00000530);
@@ -437,13 +456,22 @@ INCLUDE_RODATA("nonmatchings/msgdialog_plugin_main", D_000019AC_v271);
 
 INCLUDE_RODATA("nonmatchings/msgdialog_plugin_main", D_000019E0);
 
-INCLUDE_ASM("nonmatchings/msgdialog_plugin_main", func_00000B98);
+s32 func_00000B98(s32 w) {
+    return ((paf::PhWidget *) w)->SetTimeout(0, 200.0f, func_00000BC8, (void *) w);
+}
 
-void func_00000BC8(void) {
+void func_00000BC8(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
     func_00000BE4();
 }
 
+#if FW_VERSION < 350
+void func_00000BE4(void) {
+    ((paf::View *) D_00001A5C)->PageCloseAll();
+    D_00001A68 = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msgdialog_plugin_main", func_00000BE4);
+#endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
 void func_00000998(void) {
@@ -483,17 +511,7 @@ Str_00000E88::~Str_00000E88() {
     }
 }
 
-#if FW_VERSION < 282
-void func_00000B68(s32 arg0, s32 arg1) {
-    s32 var_v0;
-
-    var_v0 = 0;
-    if (arg1 != 0) {
-        var_v0 = sce_paf_private_wcslen(arg1);
-    }
-    ((VWStr *) arg0)->Assign((const u16 *) arg1, var_v0);
-}
-#else
+#if FW_VERSION >= 282
 void func_00000EB8(s32 arg0, s32 arg1) {
     s32 var_v0;
 
