@@ -1136,7 +1136,9 @@ INCLUDE_ASM("nonmatchings/impose", func_00001E30);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/impose", func_00001EA8);
+u32 func_00001EA8(u32 *p) {
+    return *p & ~3;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -1196,16 +1198,47 @@ s32 sceImposeSetHomePopup(s32 arg0) {
     func_000043F8(arg0 ^ 1, 1);
     return 0;
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceImposeGetHomePopup(void) {
+    u32 oldK1 = shiftK1Noreorder();
+    s32 intr;
+    s32 ret;
+
+    intr = sceKernelCpuSuspendIntr();
+    ret = (G_IMPOSE->unk58_150_0 ^ 1) & 1;
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/impose", sceImposeGetHomePopup);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 282
 s32 sceImposeSetUMDPopup(s32 arg0) {
     func_000043F8(arg0 ^ 1, 2);
     return 0;
 }
 
 INCLUDE_ASM("nonmatchings/impose", sceImposeGetUMDPopup);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void sceImposeHomeButton(s32 arg0) {
+    u32 oldK1 = shiftK1();
+
+    if (!(G_IMPOSE->unk58_150_0 & 1)) {
+        func_00000DFC(arg0);
+    }
+    setK1(oldK1);
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/impose", sceImposeHomeButton);
 #endif
 
@@ -2517,7 +2550,7 @@ INCLUDE_ASM("nonmatchings/impose", func_000043F8);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_0000447C(s32 arg0, s32 arg1) {
-    if (!(G_IMPOSE->unk50 & 2)) {
+    if (!(G_IMPOSE->unk58_150_0 & 2)) {
         func_00000DFC(1);
     }
 }

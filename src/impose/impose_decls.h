@@ -31,12 +31,12 @@ typedef struct {
     s32 unk44;
     s32 unk48;
     s32 unk4C;
-#if FW_VERSION >= 150 && FW_VERSION < 201
-    s32 unk50_150_0;
-    s32 unk50_150_1;
-#endif
     s32 unk50;
     s32 unk54;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    s32 unk58_150_0; /* 0x60 (1.50): flags, bit 0 = home popup */
+    s32 unk58_150_1;
+#endif
 #if FW_VERSION >= 102 && FW_VERSION < 150
     s32 unk58_102;
 #endif
