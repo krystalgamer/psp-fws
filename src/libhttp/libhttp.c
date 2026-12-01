@@ -2474,7 +2474,34 @@ void func_00006380(SceHttpConn *con) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/libhttp", func_00006380);
+void func_00006380(SceHttpConn *con) {
+    SceHttpReq *req;
+    int intr;
+
+    intr = sceKernelSuspendDispatchThread();
+    con->status = 6;
+    if (con->pipeline_counter >= 2) {
+        GetHttpReq(con->pipeline_current_id, &req);
+        while (req != NULL) {
+            req->unk24 = 0;
+            req->reference_counter--;
+            req->status = 7;
+            GetHttpReq(req->pipeline_next, &req);
+        }
+    }
+    sceKernelResumeDispatchThread(intr);
+    if (con->protocol == 1) {
+        func_000097A4(con);
+    }
+    sceNetInetClose(con->sock_id);
+    memset(con->recv_buf.byte_array, 0, con->recv_buf.size);
+    con->recv_buf.current = 0;
+    con->recv_buf.data_tail = 0;
+    con->recv_buf.exhaust = 0;
+    con->pipeline_counter = 0;
+    *(s32 *)&con->unk3C[4] = 0;
+    con->status = 0;
+}
 #endif
 
 #if FW_VERSION < 150
