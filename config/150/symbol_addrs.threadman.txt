@@ -288,3 +288,5 @@ setAlarm = 0x0000E094; // type:func
 deleteUIDDeferred = 0x0000F0DC; // type:func
 timerUpdate = 0x0000B304; // type:func
 sysClockDivMod = 0x0000DEC0; // type:func
+g_threadEventHandlerUidFuncs = 0x00015CB0;
+g_callbackUidFuncs = 0x00015CC8;

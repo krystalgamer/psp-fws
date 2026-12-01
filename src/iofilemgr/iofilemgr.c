@@ -3,7 +3,7 @@
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
 /* cflags[100,102,103]: -O2 -fno-builtin */
-/* cflags: -O2 -frename-registers */
+/* cflags: -O2 -frename-registers -fno-builtin */
 #include "common.h"
 #include "k1.h"
 #include "iofilemgr_decls.h"
@@ -479,11 +479,39 @@ INCLUDE_ASM("nonmatchings/iofilemgr", sceIoAddDrv);
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/iofilemgr", sceIoDelDrv);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+SceIoDeviceList *func_000016D4(const char *drive) {
+    s32 intr;
+    SceIoDeviceList *cur;
+
+    intr = sceKernelCpuSuspendIntr();
+    for (cur = g_devList; cur != NULL; cur = cur->next) {
+        if (func_0000221C(drive, cur->arg.d_dp->dt_string) == 0) {
+            sceKernelCpuResumeIntr(intr);
+            return cur;
+        }
+    }
+    sceKernelCpuResumeIntr(intr);
+    return NULL;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/iofilemgr", func_000016D4);
 #endif
 
-#if (FW_VERSION >= 150 && FW_VERSION < 270) || FW_VERSION == 271
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_00001758(SceIoDeviceList *list) {
+    s32 intr = sceKernelCpuSuspendIntr();
+    list->next = g_devList;
+    g_devList = list;
+    sceKernelCpuResumeIntr(intr);
+}
+#endif
+
+#if (FW_VERSION >= 201 && FW_VERSION < 270) || FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/iofilemgr", func_00001758);
 #endif
 
@@ -503,9 +531,25 @@ void func_00001758(SceIoDeviceList *list) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/iofilemgr", func_00001794);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 260
+SceIoDeviceList *func_00001800(void) {
+    SceIoDeviceList *list;
+
+    list = sceKernelAllocHeapMemory(g_heap, sizeof(SceIoDeviceList));
+    if (list != NULL) {
+        memset(list, 0, sizeof(SceIoDeviceList));
+    }
+    return list;
+}
+#endif
+
+#if FW_VERSION >= 260 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/iofilemgr", func_00001800);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 282
 void func_0000184C(s32 arg0) {
     sceKernelFreeHeapMemory(g_heap, arg0);
 }
@@ -625,7 +669,39 @@ INCLUDE_ASM("nonmatchings/iofilemgr", func_00002008);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/iofilemgr", func_00001D20);
+char *func_00001D20(const char *path, SceIoDeviceEntry **dev, s32 *unit) {
+    char buf[32];
+    char *colon;
+    char *end;
+    SceIoDeviceList *list;
+    s32 len;
+
+    while (*path == ' ') {
+        path++;
+    }
+    colon = strchr(path, ':');
+    if (colon == NULL) {
+        return NULL;
+    }
+    *unit = 0;
+    len = colon - path;
+    strncpy(buf, path, len);
+    end = &buf[len];
+    *end = '\0';
+    if (look_ctype_table(end[-1]) & 4) {
+        while (look_ctype_table(end[-1]) & 4) {
+            end--;
+        }
+        *unit = strtol(end, NULL, 10);
+    }
+    *end = '\0';
+    list = func_000016D4(buf);
+    if (list == NULL) {
+        return NULL;
+    }
+    *dev = &list->arg;
+    return colon + 1;
+}
 
 INCLUDE_ASM("nonmatchings/iofilemgr", func_00001E20);
 #endif
@@ -634,9 +710,43 @@ INCLUDE_ASM("nonmatchings/iofilemgr", func_00001E20);
 INCLUDE_ASM("nonmatchings/iofilemgr", func_00001F10);
 
 INCLUDE_ASM("nonmatchings/iofilemgr", func_0000221C);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+char *func_000022B8(void) {
+    s32 intr;
+    char *path;
+
+    intr = sceKernelCpuSuspendIntr();
+    if (g_pathbufCount > 0) {
+        path = g_pathbufBuf[--g_pathbufCount];
+    } else {
+        path = sceKernelAllocHeapMemory(g_heap, 1024);
+    }
+    sceKernelCpuResumeIntr(intr);
+    return path;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/iofilemgr", func_000022B8);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_00002330(char *ptr) {
+    s32 intr;
+
+    intr = sceKernelCpuSuspendIntr();
+    if (g_pathbufCount < 2) {
+        g_pathbufBuf[g_pathbufCount++] = ptr;
+    } else {
+        sceKernelFreeHeapMemory(g_heap, ptr);
+    }
+    sceKernelCpuResumeIntr(intr);
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/iofilemgr", func_00002330);
 #endif
 
@@ -2044,9 +2154,77 @@ SceUID do_open(const char *path, s32 flags, SceMode mode, s32 async) {
 INCLUDE_ASM("nonmatchings/iofilemgr", do_open);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/iofilemgr", do_read);
+#if FW_VERSION >= 150 && FW_VERSION < 270
+s32 do_read(SceUID fd, void *data, SceSize size, s32 async) {
+    SceIoIob *iob;
+    u32 oldK1;
+    s32 ret;
 
+    oldK1 = shiftK1();
+    if (!k1BufOk(data, size)) {
+        Kprintf(D_00004780, "do_read", data, size);
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    ret = func_00001990(fd, 1, 4, 0, &iob);
+    if (ret < 0) {
+        setK1(oldK1);
+        return ret;
+    }
+    if (iob->i_de->d_dp->dt_func->df_read == NULL) {
+        setK1(oldK1);
+        return 0x80020325;
+    }
+    if (!async) {
+        ret = iob->i_de->d_dp->dt_func->df_read(iob, data, size);
+    } else {
+        iob->asyncArgs[0] = (s32)data;
+        iob->asyncArgs[1] = size;
+        ret = func_0000396C(iob, 3);
+    }
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 270 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/iofilemgr", do_read);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 270
+s32 do_write(SceUID fd, const void *data, SceSize size, s32 async) {
+    SceIoIob *iob;
+    u32 oldK1;
+    s32 ret;
+
+    oldK1 = shiftK1();
+    if (!k1BufOk(data, size)) {
+        Kprintf(D_00004780, "do_write", data, size);
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    ret = func_00001990(fd, 2, 2, 0, &iob);
+    if (ret < 0) {
+        setK1(oldK1);
+        return ret;
+    }
+    if (iob->i_de->d_dp->dt_func->df_write == NULL) {
+        setK1(oldK1);
+        return 0x80020325;
+    }
+    if (!async) {
+        ret = iob->i_de->d_dp->dt_func->df_write(iob, data, size);
+    } else {
+        iob->asyncArgs[0] = (s32)data;
+        iob->asyncArgs[1] = size;
+        ret = func_0000396C(iob, 4);
+    }
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 270 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/iofilemgr", do_write);
 #endif
 

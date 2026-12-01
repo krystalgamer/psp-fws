@@ -149,7 +149,11 @@ void func_000010B8(SceRegParam *param, SceRegIregHeader *hdr);
 s32 func_000012B0(const char *name, SceRegIregHeader *hdr);
 s32 func_00001560(const char *name, SceRegIregHeader *hdr);
 s32 func_00001608(s32 fd, u32 size, s32 a, s32 b);
+#if FW_VERSION < 150
 u32 func_00001E2C(const char *name, u32 size);
+#else
+u32 func_00001E2C(const char *name, u32 size, s32 *hash);
+#endif
 s32 func_00002350(SceRegIndexEntry *cat);
 s32 func_0000236C(SceRegIndexEntry *cat, s32 size);
 s32 func_00002630(s32 index, SceRegIregHeader *hdr, s32 parentIdx, s32 idx, const char *name, SceRegIndexEntry **cat);
@@ -190,6 +194,7 @@ void *memcpy(void *, const void *, u32);
 void *memset(void *, s32, u32);
 s32 module_reboot_before(void);
 s32 module_reboot_phase(s32 arg0);
+int printf(const char *fmt, ...);
 void regAddBlockRun(SceRegBlockRuns *runs, s32 start, s32 num);
 s32 regAddHive(SceRegHive *h);
 void regAddOpenCategory(s32 hive, SceRegIndexEntry *cat);
@@ -197,7 +202,11 @@ void *regAlloc(s32 size);
 void regCatAddRef(SceRegIndexEntry *cat);
 u16 regCatRelease(SceRegIndexEntry *cat);
 s32 regCheckCatDirty(SceRegIndexEntry *cat);
+#if FW_VERSION < 150
 s32 regCheckFiles(SceRegParam *param, const char *ireg, const char *dreg);
+#else
+s32 regCheckFiles(const char *ireg, const char *dreg);
+#endif
 s32 regCheckHiveDirty(s32 index);
 s32 regClearCatDirty(SceRegIndexEntry *cat);
 s32 regClearHiveDirty(s32 index);

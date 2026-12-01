@@ -552,13 +552,16 @@ typedef s32 (*SceThreadmanLogHandler)(s32 id, void *ra, s32 nargs, ...);
 
 /* the thread manager state (1.00: 0x6F4 bytes at 0x15518) */
 /* block of UIDs to delete later (cleaner thread), 0x28 bytes */
-/* kernel TLS slot, 0x14 bytes */
+/* kernel TLS slot, 0x14 bytes (0x18 from 1.50) */
 typedef struct SceKTLSSlot {
     s32 used;
     s32 count; /* 0x04: threads holding a block */
     s32 size; /* 0x08 */
     void (*destructor)(void *block, void *arg); /* 0x0C */
     void *arg; /* 0x10 */
+#if FW_VERSION >= 150
+    u32 unk14;
+#endif
 } SceKTLSSlot;
 
 typedef struct SceDeferredDelete {
@@ -646,12 +649,28 @@ typedef struct SceThreadmanInfo {
     u32 unk438; /* 0x438 */
     u8 unk43C[0x440 - 0x43C];
     SceUID unk440; /* 0x440: the alarm whose handler is running */
-    u8 unk444[0x5F8 - 0x444];
+    SceKTLSSlot ktls[16]; /* 0x444 */
+#if FW_VERSION < 201
+    SceThread *idleThread; /* 0x5C4 */
+    SceThread *cleanerThread; /* 0x5C8 */
+    s32 unk58C; /* 0x5CC */
+    SceDeferredDelete deferredDelete; /* 0x5D0 */
+#else
+    u8 unkKtlsEnd[0x5F8 - 0x5C4];
+#endif
     s32 unk5B8; /* 0x5F8 (0x5B8 in 1.00) */
     SceThreadQueue timers; /* 0x5FC */
     SceThreadQueue unk5C4; /* 0x604 */
     SceThreadQueue unk5CC; /* 0x60C */
+#if FW_VERSION < 201
+    SceThreadQueue sleepingThreads; /* 0x614 */
+    u8 unk61C[0x624 - 0x61C];
+    SceThreadQueue dormantThreads; /* 0x624 */
+    SceThreadQueue suspendedThreads; /* 0x62C */
+    u8 unk634[THREADMAN_UID_OFF - 0x634];
+#else
     u8 unk614[THREADMAN_UID_OFF - 0x614];
+#endif
 #else
     u8 unk41C[THREADMAN_UID_OFF - 0x41C];
 #endif
@@ -672,7 +691,18 @@ typedef struct SceThreadmanInfo {
     SceSysmemUidCB *uidDelayType;
     SceSysmemUidCB *uidAlarmType;
     SceSysmemUidCB *uidVTimerType;
-    u8 unkUidEnd[0x2C];
+    s32 heapId;
+#if FW_VERSION < 201
+    s32 systemStatusFlag;
+    s32 threadSwitchCount;
+    u8 unkUidEnd0[4];
+    s32 vfpuSwitchCount;
+    u8 unkUidEnd1[4];
+    u32 timerMargin;
+    u8 unkUidEnd2[0x10];
+#else
+    u8 unkUidEnd[0x28];
+#endif
     union {
         u32 size;
         SceKernelSemaInfo sema;
@@ -812,6 +842,8 @@ extern s32 D_00017AFC;
 extern s32 D_00017B08;
 extern s32 D_00017DC8;
 extern M2C_UNK func_00015B40;
+extern SceSysmemUidLookupFunc g_callbackUidFuncs[];
+extern SceSysmemUidLookupFunc g_threadEventHandlerUidFuncs[];
 extern SceThreadmanInfo g_threadmanInfo;
 
 s32 Kprintf(const char *fmt, ...);
@@ -820,6 +852,7 @@ s32 _sceKernelReturnFromCallback(void);
 s32 _sceKernelReturnFromTimerHandler(void);
 void func_00000000(SceThreadQueue *queue, s32 waitType);
 s32 func_000000B0(SceSysmemUidCB *cb, s32 waitType, u32 attr, void *clock, s32 *timeout);
+void func_0000017C(SceThreadQueue *queue, s32 waitType);
 void func_000001B4(SceThread *thread, SceSysmemUidCB *cb);
 void func_000001D0(SceThread *thread);
 s32 func_0000022C(s32);

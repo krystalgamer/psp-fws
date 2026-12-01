@@ -226,6 +226,7 @@ void func_00001CB8(s32 arg0);
 #if FW_VERSION == 270
 s32 func_00001CD0(void *arg0);
 #endif
+s32 func_0000221C(const char *s1, const char *s2);
 #if FW_VERSION == 270
 u32 func_00002BAC(s32 arg0, void *arg1, u32 arg2);
 #endif

@@ -51,6 +51,7 @@
   "func_00001C80": "#if FW_VERSION == 270\ns32 func_00001C80(void *arg0);\n#endif",
   "func_00001CB8": "void func_00001CB8(s32 arg0);",
   "func_00001CD0": "#if FW_VERSION == 270\ns32 func_00001CD0(void *arg0);\n#endif",
+  "func_0000221C": "s32 func_0000221C(const char *s1, const char *s2);",
   "func_00002BAC": "#if FW_VERSION == 270\nu32 func_00002BAC(s32 arg0, void *arg1, u32 arg2);\n#endif",
   "func_00002C48": "s32 func_00002C48(void);",
   "func_00002E18": "s32 func_00002E18(SceIoDeviceEntry *dev);",

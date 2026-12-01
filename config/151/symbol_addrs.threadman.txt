@@ -334,3 +334,5 @@ func_000007F4 = 0x00000A38; // type:func
 func_000000B0 = 0x00000000; // type:func
 func_00000524 = 0x000005F4; // type:func
 wakeFirstWaitThread = 0x00000480; // type:func
+g_threadEventHandlerUidFuncs = 0x00015C20;
+g_callbackUidFuncs = 0x00015C38;

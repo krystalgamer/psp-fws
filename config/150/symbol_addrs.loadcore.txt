@@ -109,3 +109,7 @@ D_00006E0C_v150 = 0x00006E0C; // rom:0x6E8C
 g_FreeLibEnt = 0x000075A0;
 g_LoadCoreLibEntries = 0x000075BC;
 g_FreeLibStub = 0x000075A4;
+g_loadCore = 0x00008C40; // size:0x30
+g_LoadCoreLibStubs = 0x000079F4; // size:0xF78
+g_ModuleType = 0x000075B8;
+initialSysEntTable = 0x0000896C; // size:0x2D0
