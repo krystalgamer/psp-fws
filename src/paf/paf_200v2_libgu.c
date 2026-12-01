@@ -568,6 +568,8 @@ void sceGuCallMode(int mode)
 
 INCLUDE_ASM("nonmatchings/paf_200v2_libgu", func_00107368);
 
+INCLUDE_ASM("nonmatchings/paf_200v2_libgu", func_00155DEC);
+
 void func_0015E5D8(void)
 {
 	sceGeContinue();
@@ -691,6 +693,8 @@ void sceGuDrawBezier(int vtype, int ucount, int vcount, const void *indices, con
 }
 
 INCLUDE_ASM("nonmatchings/paf_200v2_libgu", func_0015F644);
+
+INCLUDE_ASM("nonmatchings/paf_200v2_libgu", func_00156FE8);
 
 INCLUDE_ASM("nonmatchings/paf_200v2_libgu", sceGuEndObject);
 
@@ -877,6 +881,8 @@ void sceGuSpecular(float power)
 }
 
 INCLUDE_ASM("nonmatchings/paf_200v2_libgu", sceGuFrontFace);
+
+INCLUDE_ASM("nonmatchings/paf_200v2_libgu", func_00158294);
 
 void sceGuShadeModel(int mode)
 {

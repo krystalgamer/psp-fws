@@ -302,6 +302,8 @@ void sceGuCallMode(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/paf_15BEBC", func_0015E50C);
 
+INCLUDE_ASM("nonmatchings/paf_15BEBC", func_0015E5B8);
+
 void func_0015E5D8(void) {
     sceGeContinue();
 }

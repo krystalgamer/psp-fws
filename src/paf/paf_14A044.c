@@ -221,6 +221,10 @@ INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_malloc2);
 
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_memalign2);
 
+#if FW_VERSION >= 150 && FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/paf_14A044", func_000F4D44);
+#endif
+
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/paf_14A044", func_00107CE8);
 
@@ -243,7 +247,9 @@ INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_free2);
 
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_mtrim2);
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 150
+INCLUDE_ASM("nonmatchings/paf_14A044", func_000F4EDC_h);
+#else
 INCLUDE_ASM("nonmatchings/paf_14A044", func_00107E80);
 #endif
 
@@ -685,6 +691,10 @@ INCLUDE_RODATA("nonmatchings/paf_14A044", D_001A19D0);
 #endif
 
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_fopen);
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/paf_14A044", func_000F7FDC);
+#endif
 
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0010AF3C);

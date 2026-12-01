@@ -1118,6 +1118,8 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", scePaf_6840D208);
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000747AC);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000747B4);
+
+INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000747C4);
 #endif
 
 #if FW_VERSION == 100
@@ -1559,6 +1561,8 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CE8C4);
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000770DC);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000770EC);
+
+INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000770FC);
 #endif
 
 #if FW_VERSION == 100

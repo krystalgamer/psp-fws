@@ -586,7 +586,11 @@ void func_00106F64(const int *matrix)
 
 INCLUDE_ASM("nonmatchings/paf_150_libgu", func_0011A204);
 
+INCLUDE_ASM("nonmatchings/paf_150_libgu", func_0010721C);
+
 INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107368);
+
+INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107414);
 
 void func_0015E5D8(void)
 {
@@ -594,6 +598,8 @@ void func_0015E5D8(void)
 }
 
 INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107450);
+
+INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107540);
 
 INCLUDE_ASM("nonmatchings/paf_150_libgu", func_0011A588);
 
@@ -605,7 +611,11 @@ INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107630);
 
 INCLUDE_ASM("nonmatchings/paf_150_libgu", sceGuEnable);
 
+INCLUDE_ASM("nonmatchings/paf_150_libgu", func_0010772C);
+
 INCLUDE_ASM("nonmatchings/paf_150_libgu", sceGuDisable);
+
+INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00107A08);
 
 unsigned int func_0015EEC8(void)
 {
@@ -709,6 +719,8 @@ void func_0011AF64(int vtype, int ucount, int vcount, const void *indices, const
 }
 
 INCLUDE_ASM("nonmatchings/paf_150_libgu", func_0015F644);
+
+INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00108508);
 
 void sceGuEndObject(void)
 {
@@ -1057,6 +1069,8 @@ void sceGuSpecular(float power)
 }
 
 INCLUDE_ASM("nonmatchings/paf_150_libgu", func_0010975C);
+
+INCLUDE_ASM("nonmatchings/paf_150_libgu", func_0010979C);
 
 void sceGuShadeModel(int mode)
 {
