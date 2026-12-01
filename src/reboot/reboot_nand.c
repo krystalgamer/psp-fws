@@ -64,7 +64,21 @@ s32 func_000032F8(s8 arg0) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/reboot_nand", func_00004298);
+s32 func_00004298(u8 *buf, s32 n)
+{
+    s32 i;
+
+    for (i = 0; i < n; i++) {
+        if (*buf == '\n') {
+            if (func_000032F8('\r') < 0)
+                return -1;
+        }
+        if (func_000032F8(*buf) < 0)
+            return -1;
+        buf++;
+    }
+    return 0;
+}
 
 s32 func_000033C4(void) {
     if (*(volatile u32 *)0xBE4C0018 & 0x10) {
@@ -120,7 +134,26 @@ s32 func_00004444(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/reboot_nand", func_000044D0);
+void func_000044D0(void *p, s32 c)
+{
+    struct { s16 fd; s16 cnt; u8 data[0x100]; } *b = p;
+
+    if (c == 0x200) {
+        b->cnt = 0;
+        return;
+    }
+    if (c == 0x201) {
+        if (b->cnt > 0)
+            func_000043FC(b->fd, (s32)b->data, b->cnt);
+        return;
+    }
+    b->cnt++;
+    b->data[b->cnt - 1] = c;
+    if (b->cnt == 0xFF) {
+        b->cnt = 0;
+        func_000043FC(b->fd, (s32)b->data, 0xFF);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/reboot_nand", func_00004558);
 

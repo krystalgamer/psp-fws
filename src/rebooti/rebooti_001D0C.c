@@ -49,9 +49,43 @@ void *memchr(const void *s, s32 c, s32 n) {
     return NULL;
 }
 
-INCLUDE_ASM("nonmatchings/rebooti_001D0C", memcpy);
+void *memcpy(void *dst, const void *src, s32 n) {
+    u8 *d;
+    const u8 *s;
+    s32 i;
 
-INCLUDE_ASM("nonmatchings/rebooti_001D0C", memset);
+    if (dst == NULL)
+        return NULL;
+    if ((((u32)dst | (u32)src | n) & 3) == 0)
+        return func_00002004(dst, src, n);
+    d = dst;
+    s = src;
+    i = n;
+    while (i > 0) {
+        i--;
+        *d++ = *s++;
+    }
+    return dst;
+}
+
+void *memset(void *p, s32 c, s32 n) {
+    u8 *d;
+    u8 ch;
+    s32 i;
+
+    if (p != NULL) {
+        if (c == 0 && (((u32)p | n) & 3) == 0)
+            return func_00002080(p, c, n);
+        d = p;
+        ch = c;
+        i = n;
+        while (i > 0) {
+            i--;
+            *d++ = ch;
+        }
+    }
+    return p;
+}
 
 void *memmove(void *dst, const void *src, s32 n) {
     u8 *d = dst;

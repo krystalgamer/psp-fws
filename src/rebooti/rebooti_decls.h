@@ -71,6 +71,21 @@ struct LFlashDevInfo {
     u8 pad24[0x20];
 };
 
+typedef struct {
+    u8 blockFmt;    
+    u8 blockStat;   
+    u16 lbn;        
+    u32 id;         
+    u8 spareEcc[2]; 
+    u8 reserved[2]; 
+} SceNandSpareExtra;
+
+typedef struct {
+    u8 userEcc[3];  
+    u8 reserved0;   
+    SceNandSpareExtra extra; 
+} SceNandSpare;
+
 typedef struct UFatBuf UFatBuf;
 /* sector buffer cache entry (buf_lookup), size unknown */
 struct UFatBuf {
@@ -405,6 +420,11 @@ extern LFlashFreeBlock *D_000165E8;
 extern s32 D_000165EC;
 extern u32 D_000165F0;
 extern u8 D_000165F8[];
+extern u32 D_000166B0[7];
+extern u8 D_000166CC[0x200];
+extern SceNandSpareExtra D_000168CC;
+extern u8 D_000168D8[0x200];
+extern SceNandSpareExtra D_00016AD8;
 extern u8 D_00016AE4[];
 extern u8 D_00016CE4[];
 extern SceNandInfo D_00016CF4;
@@ -466,6 +486,8 @@ s32 func_00001CB8(s32 arg0);
 s32 func_00001D2C(s32 arg0);
 s32 func_00001D68(s32 arg0);
 s32 func_00001F84(const char *a, const char *b) LIBSYM_strcmp;
+void *func_00002004(void *dst, const void *src, s32 n);
+void *func_00002080(void *s, s32 c, s32 n);
 s32 func_00002144(const char *s1, const char *s2, s32 n) LIBSYM_strncmp;
 char *func_000021DC(char *dst, const char *src, s32 n) LIBSYM_strncpy;
 char *func_00002258(const char *s, char c) LIBSYM_strrchr;
@@ -549,7 +571,7 @@ s32 func_0000CF74(void);
 s32 func_0000CFD8(void *arg);
 s64 func_0000D02C(SceOff off, s32 whence);
 s32 func_0000D090(s32 a0, s32 a1);
-s32 func_0000D0E0(void);
+s32 func_0000D0E0(const void *buf, s32 size);
 s32 func_0000D0EC(s32);
 s32 func_0000D5B4(void);
 s32 func_0000E190(s32);
@@ -570,6 +592,7 @@ s32 func_000106E8(void);
 s32 func_000106F0(void);
 s32 func_000107AC(s32 a0);
 s32 func_000107E4(void);
+s32 func_00011034(u32 ppn, void *user, void *spare);
 s32 func_0001192C(void);
 s32 func_00011938(void);
 s32 func_00011944(void);
@@ -616,7 +639,7 @@ void *memchr(const void *s, s32 c, s32 n);
 s32 memcmp(const void *a, const void *b, s32 n);
 void *memcpy(void *dst, const void *src, s32 n);
 void *memmove(void *dst, const void *src, s32 n);
-void *memset(void *s, s32 c, s32 n);
+void *memset(void *p, s32 c, s32 n);
 s32 module_bootstart(void);
 s32 prnt(void (*put)(char **, s32), char **arg, const char *fmt, void *ap);
 void sceBzero(void *s, u32 n) __asm__("bzero");
