@@ -494,6 +494,7 @@ s32 sceUmdManUMDDrivePreStart(void);
 s32 sceUmdManUMDDriveStart(void);
 s32 sceUmdManValidateUMD(s32, s32);
 M2C_UNK sceUmdManWaitSema();
+s32 sceUmdMan_driver_65D0DEC6(void);
 void sceUmdMan_driver_77E6C03A(void *cb, s32 arg);
 s32 sceUmdMan_driver_85AEA6C5();
 void sceUmdMan_driver_A869CAB3(void);

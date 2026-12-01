@@ -198,6 +198,7 @@
   "sceUmdManUMDDriveStart": "s32 sceUmdManUMDDriveStart(void);",
   "sceUmdManValidateUMD": "s32 sceUmdManValidateUMD(s32, s32);",
   "sceUmdManWaitSema": "M2C_UNK sceUmdManWaitSema();",
+  "sceUmdMan_driver_65D0DEC6": "s32 sceUmdMan_driver_65D0DEC6(void);",
   "sceUmdMan_driver_77E6C03A": "void sceUmdMan_driver_77E6C03A(void *cb, s32 arg);",
   "sceUmdMan_driver_85AEA6C5": "s32 sceUmdMan_driver_85AEA6C5();",
   "sceUmdMan_driver_A869CAB3": "void sceUmdMan_driver_A869CAB3(void);",
