@@ -4,6 +4,10 @@
 #include "common.h"
 #include "opening_plugin_decls.h"
 
+/* the module's instance of the paf smart pointer for Mp_00000F48 (explicit specializations, defined below) */
+template <> void paf::MiconRCPtr<Mp_00000F48>::AddRef();
+template <> paf::MiconRCPtr<Mp_00000F48>::MiconRCPtr(Mp_00000F48 *p);
+
 s32 module_start(s32 arg0, s32 *arg1) {
     func_00000000();
     func_00000E84(*arg1);
@@ -461,9 +465,8 @@ Str_00000EA8::~Str_00000EA8() {
 }
 
 #if FW_VERSION < 282
-void func_00000DE8(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
-    func_00000F48();
+template <> paf::MiconRCPtr<Mp_00000F48>::MiconRCPtr(Mp_00000F48 *p) : ptr(p) {
+    AddRef();
 }
 
 void func_00000E08(s32 arg0, s32 arg1) {
@@ -476,9 +479,8 @@ void func_00000E08(s32 arg0, s32 arg1) {
     ((VStr *) arg0)->Assign((const char *) arg1, var_v0);
 }
 #else
-void func_00000ED8(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
-    func_00000F48();
+template <> paf::MiconRCPtr<Mp_00000F48>::MiconRCPtr(Mp_00000F48 *p) : ptr(p) {
+    AddRef();
 }
 
 void func_00000EF8(s32 arg0, s32 arg1) {

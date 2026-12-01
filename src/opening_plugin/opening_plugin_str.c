@@ -4,7 +4,15 @@
 #include "common.h"
 #include "opening_plugin_decls.h"
 
-INCLUDE_ASM("nonmatchings/opening_plugin_str", func_00000F48);
+/* the module's instance of the paf smart pointer for Mp_00000F48 (explicit specializations, defined below) */
+template <> void paf::MiconRCPtr<Mp_00000F48>::AddRef();
+template <> paf::MiconRCPtr<Mp_00000F48>::MiconRCPtr(Mp_00000F48 *p);
+
+template <> void paf::MiconRCPtr<Mp_00000F48>::AddRef() {
+    if (this->ptr != 0) {
+        this->ptr->AddRef();
+    }
+}
 
 VStr &VStr::Assign(const char *s, s32 n) {
     if (this->buf != &PRX_ZERO) {
