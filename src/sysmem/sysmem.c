@@ -172,8 +172,22 @@ void func_000007B0(void) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysmem", func_000007B0);
+#if FW_VERSION == 151
+void func_000007B0(void) {
+    if (sceKernelCreateUIDtype("SceSysmemHeap", sizeof(SceSysmemHeap), D_0000F300, NULL, &g_HeapType) != 0) {
+        Kprintf(D_0000AB40, D_0000DA30, "HeapInit", 77);
+        sceKernelAssert(0, 0);
+    }
+}
+#endif
+
+#if FW_VERSION == 152
+void func_000007B0(void) {
+    if (sceKernelCreateUIDtype("SceSysmemHeap", sizeof(SceSysmemHeap), D_0000F360, NULL, &g_HeapType) != 0) {
+        Kprintf(D_0000AB40, D_0000DA30, "HeapInit", 77);
+        sceKernelAssert(0, 0);
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -708,23 +722,14 @@ void PartitionServiceInit(void) {
 }
 #endif
 
-#if FW_VERSION == 150
-/* 1.50: the partition UID function table (g_PartFuncs in 1.00-1.03) */
-extern SceSysmemUidLookupFunc D_0000F370[];
-
+#if FW_VERSION >= 150 && FW_VERSION < 201
 void PartitionServiceInit(void) {
-    if (sceKernelCreateUIDtype("SceSysmemMemoryPartition", sizeof(SceSysmemMemoryPartition), D_0000F370, NULL, &g_PartType) != 0) {
+    if (sceKernelCreateUIDtype("SceSysmemMemoryPartition", sizeof(SceSysmemMemoryPartition), g_PartFuncs, NULL, &g_PartType) != 0) {
         Kprintf(D_0000AEE4, D_0000AED8, "PartitionServiceInit", 152);
         sceKernelAssert(0, 0);
     }
 }
-#endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysmem", PartitionServiceInit);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysmem", func_00001244);
 
 INCLUDE_RODATA("nonmatchings/sysmem", D_0000DE5C);
@@ -1281,8 +1286,22 @@ void func_000033E4(void) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysmem", func_000033E4);
+#if FW_VERSION == 151
+void func_000033E4(void) {
+    if (sceKernelCreateUIDtype("SceSysMemMemoryBlock", sizeof(SceSysmemMemoryBlock), D_0000F360, NULL, &g_MemBlockType) != 0) {
+        Kprintf(D_0000B174, D_0000B194, "MemoryBlockServiceInit", 74);
+        sceKernelAssert(0, 0);
+    }
+}
+#endif
+
+#if FW_VERSION == 152
+void func_000033E4(void) {
+    if (sceKernelCreateUIDtype("SceSysMemMemoryBlock", sizeof(SceSysmemMemoryBlock), D_0000F3C0, NULL, &g_MemBlockType) != 0) {
+        Kprintf(D_0000B174, D_0000B194, "MemoryBlockServiceInit", 74);
+        sceKernelAssert(0, 0);
+    }
+}
 #endif
 
 #if FW_VERSION < 150
@@ -1993,7 +2012,17 @@ INCLUDE_ASM("nonmatchings/sysmem", sceKernelMemset32);
 
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelMemmove);
 
-INCLUDE_ASM("nonmatchings/sysmem", func_0000541C);
+void *func_0000541C(void *dst, s32 c, u32 n) {
+    u8 *p;
+
+    if (dst != NULL) {
+        u8 v = c;
+
+        for (p = dst; n != 0; n--)
+            *p++ = v;
+    }
+    return dst;
+}
 
 u32 *func_00005448(u32 *dst, u32 val, u32 n) {
     u32 *p;
@@ -3833,7 +3862,23 @@ s32 sceKernelPowerLock(s32 arg0) {
     }
     return var_v0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_0000832C(s32 type) {
+    s32 var_v0;
+
+    var_v0 = 0;
+    if (D_0000F87C == 0) {
+
+    } else {
+        var_v0 = M2C_FIELD(D_0000F87C, s32 (**)(s32), 0x10)(type);
+    }
+    return var_v0;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/sysmem", func_0000832C);
 #endif
 
@@ -3897,7 +3942,23 @@ s32 sceKernelPowerUnlock(s32 arg0) {
     }
     return var_v0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_000083B8(s32 type) {
+    s32 var_v0;
+
+    var_v0 = 0;
+    if (D_0000F87C == 0) {
+
+    } else {
+        var_v0 = M2C_FIELD(D_0000F87C, s32 (**)(s32), 0x14)(type);
+    }
+    return var_v0;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/sysmem", func_000083B8);
 #endif
 
@@ -3913,7 +3974,23 @@ s32 func_000083B8(void) {
     }
     return var_v0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceKernelPowerTick(s32 type) {
+    s32 var_v0;
+
+    var_v0 = 0;
+    if (D_0000F87C == 0) {
+
+    } else {
+        var_v0 = M2C_FIELD(D_0000F87C, s32 (**)(s32), 4)(type);
+    }
+    return var_v0;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelPowerTick);
 #endif
 
@@ -3929,15 +4006,59 @@ s32 sceKernelPowerTick(s32 arg0) {
     }
     return var_v0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceKernelVolatileMemLock(s32 unk, void **ptr, s32 *size) {
+    if (D_0000F87C == 0)
+        return -1;
+    return M2C_FIELD(D_0000F87C, s32 (**)(s32, void **, s32 *), 0x1C)(unk, ptr, size);
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelVolatileMemLock);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceKernelVolatileMemTryLock(s32 unk, void **ptr, s32 *size) {
+    if (D_0000F87C == 0)
+        return -1;
+    return M2C_FIELD(D_0000F87C, s32 (**)(s32, void **, s32 *), 0x20)(unk, ptr, size);
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelVolatileMemTryLock);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceKernelVolatileMemUnlock(s32 unk) {
+    if (D_0000F87C == 0)
+        return -1;
+    return M2C_FIELD(D_0000F87C, s32 (**)(s32), 0x24)(unk);
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelVolatileMemUnlock);
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceKernelPowerRebootStart(s32 arg0) {
+    s32 var_v0;
+
+    var_v0 = 0;
+    if (D_0000F87C == 0) {
+
+    } else {
+        var_v0 = M2C_FIELD(D_0000F87C, s32 (**)(s32), 0x18)(arg0);
+    }
+    return var_v0;
+}
+#endif
+
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelPowerRebootStart);
 #endif
 

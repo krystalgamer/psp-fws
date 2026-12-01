@@ -326,7 +326,34 @@ INCLUDE_ASM("nonmatchings/iofilemgr", sceIoDread);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/iofilemgr", sceIoDclose);
+extern SceIoDeviceEntry D_00004DC0;
+
+s32 sceIoDclose(SceUID fd) {
+    SceIoIob *iob;
+    u32 oldK1;
+    s32 ret;
+
+    oldK1 = shiftK1();
+    ret = func_00001990(fd, 8, 4, 2, &iob);
+    if (ret >= 0) {
+        ret = 0x80020325;
+        if (iob->i_de != &D_00004DC0) {
+            if (iob->i_de->d_dp->dt_func->df_dclose != NULL) {
+                ret = iob->i_de->d_dp->dt_func->df_dclose(iob);
+                if (ret >= 0) {
+                    goto free;
+                }
+            }
+        } else {
+free:
+            func_00001BF0(iob);
+            setK1(oldK1);
+            return 0;
+        }
+    }
+    setK1(oldK1);
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/iofilemgr", sceIoRemove);
 
@@ -656,11 +683,33 @@ s32 func_00001B1C(SceIoIob **outIob) {
 INCLUDE_ASM("nonmatchings/iofilemgr", func_00001B1C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/iofilemgr", func_00001BF0);
+#if FW_VERSION >= 150 && FW_VERSION < 260
+extern SceIoDeviceEntry D_00004DC0;
+
+s32 func_00001BF0(SceIoIob *iob) {
+    s32 intr;
+
+    func_00001CD0(iob);
+    intr = sceKernelCpuSuspendIntr();
+    if (iob->asyncThread != 0) {
+        sceKernelTerminateDeleteThread(iob->asyncThread);
+        sceKernelDeleteSema(iob->asyncSema);
+        sceKernelDeleteEventFlag(iob->asyncEvFlag);
+        iob->asyncEvFlag = 0;
+        iob->asyncSema = 0;
+        iob->asyncThread = 0;
+    }
+    iob->fd = -1;
+    iob->i_de = &D_00004DC0;
+    iob->i_flgs = 0;
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/iofilemgr", func_00001BF0);
+
 INCLUDE_ASM("nonmatchings/iofilemgr", func_00001F7C);
 #endif
 
@@ -1024,7 +1073,30 @@ s32 sceIoCloseAll(void) {
     setK1(oldK1);
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
+extern SceIoDeviceEntry D_00004DC0;
+s32 sceIoCloseAll(void) {
+    SceIoIob *iob;
+    s32 fd;
+    u32 oldK1 = shiftK1();
+
+    for (fd = 0; fd < 64; fd++) {
+        if (func_00001990(fd, 0, 4, 0xE, &iob) < 0)
+            continue;
+        if ((iob->i_flgs & 8) != 0)
+            continue;
+        if (iob->i_de != &D_00004DC0 && iob->i_de->d_dp->dt_func->df_close != NULL)
+            iob->i_de->d_dp->dt_func->df_close(iob);
+        func_00001BF0(iob);
+    }
+    setK1(oldK1);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/iofilemgr", sceIoCloseAll);
 #endif
 
@@ -2296,9 +2368,60 @@ SceOff do_lseek(SceUID fd, SceOff offset, s32 whence, s32 async) {
 INCLUDE_ASM("nonmatchings/iofilemgr", do_lseek);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/iofilemgr", do_ioctl);
+#if FW_VERSION >= 150 && FW_VERSION < 270
+extern char D_000046AC[];
+extern char D_00004670[];
 
+s32 do_ioctl(SceUID fd, s32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen, s32 async) {
+    SceIoIob *iob;
+    u32 oldK1;
+    s32 ret;
+
+    oldK1 = shiftK1();
+    if (k1IsUserMode() && (s32)((u32)indata | inlen | ((u32)indata + inlen)) < 0) {
+        Kprintf("iofilemgr.c:%s:Overrange pointer and size, argp: 0x%x %d\n", "do_ioctl", indata, inlen);
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (k1IsUserMode() && (s32)((u32)outdata | outlen | ((u32)outdata + outlen)) < 0) {
+        Kprintf(D_00004670, "do_ioctl", outdata, outlen);
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (k1IsUserMode() && __builtin_allegrex_ext(cmd, 15, 1)) {
+        Kprintf(D_000046AC, "do_ioctl");
+        setK1(oldK1);
+        return 0x800200D1;
+    }
+    ret = func_00001990(fd, 0, 2, 0, &iob);
+    if (ret < 0) {
+        setK1(oldK1);
+        return ret;
+    }
+    if (iob->i_de->d_dp->dt_func->df_ioctl == NULL) {
+        setK1(oldK1);
+        return 0x80020325;
+    }
+    if (!async) {
+        ret = iob->i_de->d_dp->dt_func->df_ioctl(iob, cmd, indata, inlen, outdata, outlen);
+    } else {
+        iob->asyncArgs[0] = cmd;
+        iob->asyncArgs[1] = (s32)indata;
+        iob->asyncArgs[2] = inlen;
+        iob->asyncArgs[3] = (s32)outdata;
+        iob->asyncArgs[4] = outlen;
+        ret = func_0000396C(iob, 6);
+    }
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 270 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/iofilemgr", do_ioctl);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/iofilemgr", xx_dir);
 
 INCLUDE_ASM("nonmatchings/iofilemgr", xx_stat);

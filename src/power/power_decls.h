@@ -197,17 +197,19 @@ typedef struct {
 typedef struct {
     ScePowerCallbackCB powerCallbackCBs[32]; /* 0x0 */
     u32 curPowerStateForCallbackArg; /* 0x100 */
-#if FW_VERSION == 201
-    /* 2.01 (0x110 bytes); byte names after uOFW's order, uses: 0x104 func_00000174, 0x105/0x107 scePowerWlan(De)Activate, 0x108 scePowerGetBacklightMaximum */
+#if FW_VERSION >= 150 && FW_VERSION <= 201
+    /* 1.50-2.01 (0x10C/0x110 bytes); byte names after uOFW's order, uses: 0x104 func_00000174, 0x105/0x107 scePowerWlan(De)Activate, 0x108 scePowerGetBacklightMaximum */
     u8 isLowBattery; /* 0x104 */
     u8 wlanActivity; /* 0x105 */
     u8 watchDog; /* 0x106 */
     u8 isWlanSuppressChargingEnabled; /* 0x107 */
     u8 backlightMaximumWlanActive; /* 0x108 */
     u8 ledOffTiming; /* 0x109 */
+#if FW_VERSION == 201
     s16 cpuClockInitialFrequency; /* 0x10A: set again by module_reboot_before */
     s16 busClockInitialFrequency; /* 0x10C */
     s16 pllClockInitialFrequency; /* 0x10E */
+#endif
 #elif FW_VERSION == 102 || FW_VERSION == 103
     u8 wlanActivity; /* 0x104 */
     u8 isWlanSuppressChargingEnabled; /* 0x105, IdStorage key 4 byte 0x19 */

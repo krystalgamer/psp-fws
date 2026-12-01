@@ -112,7 +112,7 @@ INCLUDE_ASM("nonmatchings/power", func_00000A3C);
 INCLUDE_ASM("nonmatchings/power", scePowerGetBacklightMaximum);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 250
 s32 module_start(void) {
     s32 i;
     ScePowerCallbackCB *cb;
@@ -128,11 +128,11 @@ s32 module_start(void) {
 }
 #else
 INCLUDE_ASM("nonmatchings/power", module_start);
+
+INCLUDE_ASM("nonmatchings/power", module_reboot_before);
 #endif
 
-#if FW_VERSION >= 250
-INCLUDE_ASM("nonmatchings/power", module_reboot_before);
-#else
+#if FW_VERSION < 250
 s32 module_reboot_before(void) {
 #if FW_VERSION >= 201
     scePowerSetClockFrequency(g_Power.pllClockInitialFrequency, g_Power.cpuClockInitialFrequency,
@@ -209,7 +209,7 @@ s32 scePowerCheckWlanCondition(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 250
 s32 scePowerWlanActivate(void) {
     g_Power.wlanActivity = 1;
     if (g_Power.isWlanSuppressChargingEnabled != 0) {
@@ -219,7 +219,7 @@ s32 scePowerWlanActivate(void) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/power", scePowerWlanActivate);
 #endif
 
@@ -234,7 +234,7 @@ s32 scePowerWlanActivate(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 250
 s32 scePowerWlanDeactivate(void) {
     g_Power.wlanActivity = 0;
     if (g_Power.isWlanSuppressChargingEnabled != 0) {
@@ -244,7 +244,7 @@ s32 scePowerWlanDeactivate(void) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/power", scePowerWlanDeactivate);
 #endif
 
@@ -314,7 +314,14 @@ void _scePowerAcSupplyCallback(s32 enable, void *argp) {
 #endif
 
 #if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/power", _scePowerAcSupplyCallback);
+void _scePowerAcSupplyCallback(s32 enable, void *argp) {
+    if (enable != 0) {
+        _scePowerNotifyCallback(0, 0x1000, 0);
+    } else {
+        _scePowerNotifyCallback(0x1000, 0, 0);
+    }
+    scePowerBatteryUpdateInfo();
+}
 #endif
 
 #if FW_VERSION >= 350
@@ -2287,7 +2294,13 @@ s32 scePowerIsBatteryExist(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 151
-INCLUDE_ASM("nonmatchings/power", scePowerIsBatteryCharging);
+s32 scePowerIsBatteryCharging(void) {
+    s32 status = scePowerGetBatteryChargingStatus();
+
+    if (status == 2)
+        status = 0;
+    return status;
+}
 #endif
 
 #if FW_VERSION >= 151

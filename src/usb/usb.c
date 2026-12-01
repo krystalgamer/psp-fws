@@ -1125,7 +1125,20 @@ INCLUDE_RODATA("nonmatchings/usb", D_00009D20);
 INCLUDE_ASM("nonmatchings/usb", func_00003490);
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/usb", func_000034D8);
+void func_000034D8(void) {
+    if (g_usbbdHw.alarm > 0) {
+        sceKernelCancelAlarm(g_usbbdHw.alarm);
+        g_usbbdHw.alarm = -1;
+    }
+    sceKernelDisableIntr(0x1A);
+    sceKernelDisableIntr(0x39);
+    sceKernelDisableIntr(0x38);
+    if (g_usbbd.cableState == 0x20) {
+        *(volatile u32 *)0xBD800404 |= 0x400;
+    }
+    sceSysreg_driver_A46E9CA8();
+    sceSysregUsbResetEnable();
+}
 #endif
 
 #if FW_VERSION >= 282
@@ -1985,7 +1998,40 @@ s32 func_0000760C(void)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 102 && FW_VERSION < 201
+s32 func_0000760C(void)
+{
+    SceUsbdDriver *drv;
+    s32 i;
+
+    if (g_usbbd.unkE4 == 0x20)
+        return 0;
+    g_usbbd.unkE4 = 0x20;
+    if (g_usbbd.actState == 0x200 && g_usbbd.cableState == 0x20)
+        func_000034D8();
+    if (g_usbbd.connState == 2) {
+        for (drv = g_usbbd.drivers; drv != NULL; drv = drv->link) {
+            if (drv->detach != NULL)
+                drv->detach();
+        }
+        for (i = 0; i < g_usbbd.numEndpoints; i++)
+            func_000026E8(i);
+        g_usbbd.connState = 1;
+    }
+    if (g_usbbd.unkFC != NULL)
+        g_usbbd.speed = 2;
+    sceKernelDisableIntr(0x3B);
+    sceKernelDisableIntr(0x3A);
+    sceSysregUsbIoDisable();
+    sceSysregUsbBusClockDisable();
+    sceSysregUsbClkDisable(9);
+    g_usbbd.cableState = 0x10;
+    func_00000688();
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/usb", func_0000760C);
 #endif
 
@@ -2060,7 +2106,35 @@ s32 func_000076B4(void) {
     }
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_000076B4(void) {
+    if (g_usbbd.unkE4 != 0x10) {
+        *(volatile u32 *)0xBC000050 |= 0x20000;
+        sceSysregUsbAcquireIntr(sceSysregUsbQueryIntr());
+        __asm__ __volatile__("sync");
+        sceSysregUsbIoEnable();
+        g_usbbd.unkE4 = 0x10;
+        if (sceSysregUsbGetConnectStatus() != 0) {
+            g_usbbd.cableState = 0x20;
+        }
+        func_00000688();
+        sceKernelEnableIntr(0x3A);
+        sceKernelEnableIntr(0x3B);
+        if (g_usbbd.actState == 0x200) {
+            sceSysregUsbClkEnable(9);
+            sceSysregUsbBusClockEnable();
+            if (g_usbbd.cableState == 0x20) {
+                func_00005B1C();
+            }
+        }
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/usb", func_000076B4);
 #endif
 

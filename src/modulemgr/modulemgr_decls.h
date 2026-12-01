@@ -87,7 +87,6 @@ typedef struct SceModule {
     u16 padding;
     SceUID secId;
     SceUID modId;
-#if FW_VERSION < 150
     SceUID userModThid;
     SceUID memId;
     SceUID mpIdText;
@@ -100,6 +99,9 @@ typedef struct SceModule {
     void *moduleStop;
     void *moduleBootstart;
     s32 (*moduleRebootBefore)(void *arg);
+#if FW_VERSION >= 150
+    s32 moduleRebootPhase;
+#endif
     u32 entryAddr;
     u32 gpValue;
     u32 textAddr;
@@ -119,7 +121,6 @@ typedef struct SceModule {
     s32 moduleRebootBeforeThreadPriority;
     SceSize moduleRebootBeforeThreadStacksize;
     u32 moduleRebootBeforeThreadAttr;
-#endif
 } SceModule;
 
 typedef struct SceModuleLink {
@@ -223,6 +224,7 @@ void func_000004B0(void *arg0, void *arg1);
 
 extern char D_00004C90[];
 extern char D_00004CF0[];
+extern char D_00004D48[];
 extern char D_00005018[];
 extern char D_0000504C[];
 extern char D_0000505C[];
@@ -242,6 +244,9 @@ extern char D_00006060[];
 extern char D_000060A8[];
 extern char D_000060C8[];
 extern char D_00006100[];
+extern char D_000062F4[];
+extern SceModuleManagerCB D_00006510;
+extern SceModuleManagerCB D_00006550;
 extern char D_00006D34[];
 extern char D_00006D64[];
 extern s32 D_00006DA0;
@@ -261,6 +266,7 @@ s32 SelfStopUnloadModule(u32 ra, SceSize argSize, void *argp, s32 *pStatus, SceK
 s32 StartModule(SceModuleMgrParam *modParams, SceModule *mod, SceSize argSize, void *argp, s32 *pStatus);
 u32 ThreadManForKernel_DD55A192(void);
 s32 exe_thread(SceSize argSize, void *argp);
+s32 func_000000B8(SceSize argSize, void *argp);
 SceModule *func_00000108(void);
 SceModule *func_00000148(s32 arg0);
 s32 func_00000190(SceModule *mod);
@@ -294,6 +300,7 @@ s32 func_00003210(SceModuleMgrParam *modParams);
 s32 func_0000340C(SceUID fd, s32 apiType);
 s32 func_000036B0(u32 ra, SceSize argSize, void *argp, s32 *pStatus, SceKernelSMOption *option);
 s32 func_00003C5C(u32 ra, SceSize argSize, void *argp, s32 *pStatus, SceKernelSMOption *option);
+s32 func_000041DC(SceModule *mod);
 s32 func_000045A4(SceUID fd);
 SceUID func_000045AC(const char *file, s32 flags, s32 mode);
 s32 func_000045B4(SceUID fd, void *data, SceSize size);
@@ -371,6 +378,8 @@ SceUID sceKernelLoadModuleBufferWithApitype(void *buf, s32 flags, s32 apiType, S
 s32 sceKernelLoadModuleByIDBootInitConfig(void);
 SceUID sceKernelLoadModuleWithApitype(const char *path, s32 flags, s32 apiType, SceKernelLMOption *option);
 s32 sceKernelLockMutex(s32, s32, void *);
+void *sceKernelMemset(void *buf, s32 c, SceSize size);
+void *sceKernelMemset32(void *buf, s32 c, SceSize size);
 s32 sceKernelModuleCount(void);
 SceModule *sceKernelModuleFromUID(SceUID modId);
 s32 sceKernelModuleMgrMode(void);
