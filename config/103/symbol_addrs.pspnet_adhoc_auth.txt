@@ -97,3 +97,4 @@ sceAdhocBBAuth4 = 0x00003AE0; // type:func
 sceAdhocBBAuth5 = 0x00003AE8; // type:func
 sceNetIfhandle_driver_9CBA24D4 = 0x00003B50; // type:func
 sceNetIfhandle_driver_C5623112 = 0x00003B58; // type:func
+D_00003FF8 = 0x00003EE8; // size:0xEC
