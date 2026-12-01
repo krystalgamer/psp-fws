@@ -1012,7 +1012,22 @@ s32 func_0000F73C(const char *s, s32 *unit, s32 *part, s32 *single) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000F7E4);
+s32 func_0000F7E4(SceIoIob *iob, u32 *page)
+{
+    LFlashPart *part = iob->i_private;
+    LFlashDev *dev = &D_0001B9B8;
+
+    if (part == NULL)
+        return 0x80010013;
+    if (part->unk0 == 0 || !(dev->state & 1))
+        return 0x80010013;
+    if (dev->state & 2)
+        return 0x80010005;
+    if (dev->state & 8)
+        return 0x80010016;
+    *page = part->unk8 + (u32)(iob->i_fpos >> dev->pageShift);
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000F890);
 
