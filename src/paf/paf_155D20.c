@@ -505,6 +505,8 @@ INCLUDE_ASM("nonmatchings/paf_155D20", func_0015A8AC);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015AB20);
 
+INCLUDE_ASM("nonmatchings/paf_155D20", func_0015AC20);
+
 s32 sceGimPictureGetImage(struct Unk_func_0015AC44_0 *arg0) {
     s32 var_v0;
 
@@ -669,7 +671,11 @@ INCLUDE_ASM("nonmatchings/paf_155D20", func_0015B4D4);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015B508);
 
+INCLUDE_ASM("nonmatchings/paf_155D20", func_0015B5F4);
+
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015B608);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015B688);
+
+INCLUDE_ASM("nonmatchings/paf_155D20", func_0015B70C);
 #endif

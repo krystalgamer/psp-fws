@@ -167,6 +167,8 @@ _Bool func_0015A8AC( SceGimPicture *picture, const SceGimChunk *chunk )
 
 INCLUDE_ASM("nonmatchings/paf_200v2_gim_picture", func_0015AB20);
 
+INCLUDE_ASM("nonmatchings/paf_200v2_gim_picture", func_00152430);
+
 int func_001025B0( SceGimPicture *picture )
 {
  if ( picture == 0 ) return 0 ;
@@ -513,6 +515,8 @@ SceGimSequenceHeader *func_00102E40( SceGimPicture *picture, int idx )
 
 INCLUDE_ASM("nonmatchings/paf_200v2_gim_picture", func_00102E74);
 
+INCLUDE_ASM("nonmatchings/paf_200v2_gim_picture", func_00152E04);
+
 int func_00102F74( SceGimPicture *picture )
 {
 	if ( picture == 0 ) return 0 ;
@@ -530,6 +534,8 @@ int func_00102F74( SceGimPicture *picture )
 }
 
 INCLUDE_ASM("nonmatchings/paf_200v2_gim_picture", func_00102FF4);
+
+INCLUDE_ASM("nonmatchings/paf_200v2_gim_picture", func_00152F1C);
 
 void func_00152F30( SceGimPicture *picture, int shift, int mask, int offs )
 {

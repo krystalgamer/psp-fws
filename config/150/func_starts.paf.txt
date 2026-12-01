@@ -1089,3 +1089,6 @@ func_000747F4 = 0x000747F4; // type:func
 func_00086748 = 0x00086748; // type:func
 func_00107AA4 = 0x00107AA4; // type:func
 func_00107810 = 0x00107810; // type:func
+func_00074810 = 0x00074810; // type:func
+func_00107AB4 = 0x00107AB4; // type:func
+func_00107820 = 0x00107820; // type:func

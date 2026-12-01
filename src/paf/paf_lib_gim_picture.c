@@ -17,31 +17,25 @@ void sceGimPictureSetCurrentSequence( SceGimPicture *picture, int idx );
 int sceGimPictureGetCurrentSequence( SceGimPicture *picture );
 void func_00102FF4( SceGimPicture *picture, int plane );
 int sceGimPictureGetImagePlane( SceGimPicture *picture );
-
-
-
-
-
-
-
-
-
-
+#endif
 
 #if FW_VERSION == 152
 extern const signed char D_00127214[] ;
 #endif
-#if FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260
+
+#if FW_VERSION >= 201 && FW_VERSION < 270
 extern const signed char D_00198814[] ;
 #endif
 
 #if FW_VERSION == 152
 extern const signed char D_0012721C[] ;
 #endif
-#if FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260
+
+#if FW_VERSION >= 201 && FW_VERSION < 270
 extern const signed char D_0019881C[] ;
 #endif
 
+#if FW_VERSION == 152 || (FW_VERSION >= 201 && FW_VERSION < 270)
 SceGimPicture *func_0015A4BC( const SceGimChunk *chunk )
 {
 	SceGimPicture *picture = (SceGimPicture *)func_0015A404( sizeof( SceGimPicture ) ) ;
@@ -228,6 +222,8 @@ _Bool func_0015A8AC( SceGimPicture *picture, const SceGimChunk *chunk )
 }
 
 INCLUDE_ASM("nonmatchings/paf_lib_gim_picture", func_0015AB20);
+
+INCLUDE_ASM("nonmatchings/paf_lib_gim_picture", func_0010258C);
 
 int func_001025B0( SceGimPicture *picture )
 {
@@ -595,6 +591,8 @@ SceGimSequenceHeader *func_00102E40( SceGimPicture *picture, int idx )
 
 INCLUDE_ASM("nonmatchings/paf_lib_gim_picture", func_00102E74);
 
+INCLUDE_ASM("nonmatchings/paf_lib_gim_picture", func_00102F60);
+
 int func_00102F74( SceGimPicture *picture )
 {
 	if ( picture == 0 ) return 0 ;
@@ -613,12 +611,18 @@ int func_00102F74( SceGimPicture *picture )
 
 INCLUDE_ASM("nonmatchings/paf_lib_gim_picture", func_00102FF4);
 
+INCLUDE_ASM("nonmatchings/paf_lib_gim_picture", func_00103078);
+#endif
+
 #if FW_VERSION == 152
 void func_0010308C_v152( SceGimPicture *picture, int shift, int mask, int offs )
 #endif
-#if FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260
+
+#if FW_VERSION >= 201 && FW_VERSION < 270
 void func_00152F30( SceGimPicture *picture, int shift, int mask, int offs )
 #endif
+
+#if FW_VERSION == 152 || (FW_VERSION >= 201 && FW_VERSION < 270)
 {
  if ( picture == 0 ) return ;
  picture->m_palette_offset[ 0 ] = shift ;
@@ -682,13 +686,17 @@ const int *func_00103130( SceGimPicture *picture )
  if ( picture == 0 ) return 0 ;
  return picture->m_wrap ;
 }
+#endif
 
 #if FW_VERSION == 152
 static void func_0010313C_v152( SceGimPicture *picture )
 #endif
-#if FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260
+
+#if FW_VERSION >= 201 && FW_VERSION < 270
 static void func_00152FE0( SceGimPicture *picture )
 #endif
+
+#if FW_VERSION == 152 || (FW_VERSION >= 201 && FW_VERSION < 270)
 {
 	picture->m_flags = 0 ;
 
