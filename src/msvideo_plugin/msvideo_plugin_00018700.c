@@ -921,9 +921,38 @@ void func_00019404(void *arg0) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00019414);
+#if FW_VERSION == 250 || FW_VERSION == 260 || FW_VERSION == 271
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", _ZN12Arr_00019414D1Ev);
+#else
+Arr_00019414::~Arr_00019414() {
+    VArrElem *p = this->data;
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00019454);
+    if (p != NULL) {
+        for (s32 i = this->count - 1; i >= 0; i--) {
+            p[i].~VArrElem();
+        }
+        sce_paf_private_free2(p);
+    }
+}
+#endif
+
+#if FW_VERSION == 250 || FW_VERSION == 260 || FW_VERSION == 271
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", _ZN12Arr_000194545ClearEv);
+#else
+void Arr_00019454::Clear() {
+    VArrElem *p = this->data;
+
+    if (p != NULL) {
+        for (s32 i = 0; i < this->count; i++) {
+            p[i].~VArrElem();
+        }
+        sce_paf_private_free2(p);
+        this->data = NULL;
+        this->count = 0;
+        this->capacity = 0;
+    }
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_000194A8);
 
