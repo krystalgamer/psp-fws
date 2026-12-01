@@ -2274,7 +2274,22 @@ INCLUDE_ASM("nonmatchings/registry", func_00005340);
 INCLUDE_ASM("nonmatchings/registry", func_00005A88);
 #endif
 
-INCLUDE_ASM("nonmatchings/registry", func_00005F74);
+s32 func_00005F74(SceRegKeyEntry *k, void *buf, s32 unused, const void *data, u32 size) {
+    switch (k->type) {
+    case 2:
+        k->value = *(const u32 *)data;
+        break;
+    case 3:
+    case 4:
+        memcpy(buf, data, size);
+        break;
+    default:
+        goto err;
+    }
+    return 0;
+err:
+    return 0x8008271C;
+}
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/registry", func_000058D8);
