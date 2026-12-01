@@ -884,7 +884,7 @@ s32 func_00004990(void) {
         func_00007D38_v102(D_00008934.thread);
     }
     if (D_00008934.evf > 0) {
-        func_00007CF0(D_00008934.evf);
+        sceKernelDeleteEventFlag(D_00008934.evf);
     }
     D_00008934.sema = -1;
     return 0;

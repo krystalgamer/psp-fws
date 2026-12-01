@@ -332,7 +332,7 @@ s32 func_00001328(void)
     ret = sceKernelFillFreeBlock(2, 0);
     if (ret < 0)
         Kprintf("init.c:%s:sceKernelFillFreeBlock(0x%x) failed 0x%08x\n", "ClearFreeBlock", 2, ret);
-    func_00001BB4((void *)0x80010000, 0, 0x4000);
+    memset((void *)0x80010000, 0, 0x4000);
     return ret;
 }
 #endif

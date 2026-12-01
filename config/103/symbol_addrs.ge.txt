@@ -63,10 +63,10 @@ sceSysregAwResetEnable = 0x00002B9C; // type:func rom:0x2C1C
 sceSysregAwResetDisable = 0x00002BA4; // type:func rom:0x2C24
 sceSysregAwRegABusClockEnable = 0x00002BAC; // type:func rom:0x2C2C
 sceSysregAwRegABusClockDisable = 0x00002BB4; // type:func rom:0x2C34
-func_00002958 = 0x00002BBC; // type:func rom:0x2C3C
-func_00002960 = 0x00002BC4; // type:func rom:0x2C44
-func_00002968 = 0x00002BCC; // type:func rom:0x2C4C
-func_00002970 = 0x00002BD4; // type:func rom:0x2C54
+sceSysregAwRegBBusClockEnable = 0x00002BBC; // type:func rom:0x2C3C
+sceSysregAwRegBBusClockDisable = 0x00002BC4; // type:func rom:0x2C44
+sceSysregAwEdramBusClockEnable = 0x00002BCC; // type:func rom:0x2C4C
+sceSysregAwEdramBusClockDisable = 0x00002BD4; // type:func rom:0x2C54
 // shared names (tools/add_version.py) end
 
 // NID-derived names

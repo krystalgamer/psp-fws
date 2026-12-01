@@ -3078,7 +3078,7 @@ s32 regCreateFile(const char *name) {
     path = regAlloc(0x108);
     if (path == NULL)
         return 0;
-    func_00006500(path, D_00006888, D_00006890, name);
+    sprintf(path, D_00006888, D_00006890, name);
     fd = sceIoOpen(path, 0x203, 0xFFF);
     regFree(path);
     if (fd < 0)
@@ -3112,7 +3112,7 @@ s32 regOpenFile(const char *name) {
     path = regAlloc(0x108);
     if (path == NULL)
         return 0x80082712;
-    func_00006500(path, D_00006888, D_00006890, name);
+    sprintf(path, D_00006888, D_00006890, name);
     fd = sceIoOpen(path, 3, 0);
     regFree(path);
     return fd;
@@ -3154,7 +3154,7 @@ s32 regRemoveFile(const char *name) {
     path = regAlloc(0x108);
     ret = -11;
     if (path != NULL) {
-        func_00006500(path, D_00006888, D_00006890, name);
+        sprintf(path, D_00006888, D_00006890, name);
         ret = (sceIoRemove(path) < 0) ? -5 : 0;
     }
     if (path != NULL)
@@ -3224,7 +3224,7 @@ s32 regStatFile(const char *name, u32 *size) {
     ret = -11;
     if (path != NULL) {
         ret = -10;
-        func_00006500(path, D_00006888, D_00006890, name);
+        sprintf(path, D_00006888, D_00006890, name);
         if (sceIoGetstat(path, &st) >= 0) {
             size[0] = st.st_size; size[1] = 0;
             ret = 0;
@@ -3273,7 +3273,7 @@ void func_000063C4(void) {
 #if FW_VERSION == 103
 void func_000063C4(void) {
     if (g_vplId >= 0) {
-        func_00006530(g_vplId);
+        sceKernelDeleteVpl(g_vplId);
         g_vplId = -1;
     }
 }
@@ -3303,10 +3303,10 @@ void *regAlloc(s32 size) {
     SceRegVplInfo info;
     s32 used;
 
-    if (func_00006538(g_vplId, size, &ptr) < 0)
+    if (sceKernelTryAllocateVpl(g_vplId, size, &ptr) < 0)
         return NULL;
     info.size = sizeof(info);
-    if (func_00006548(g_vplId, &info) == 0) {
+    if (sceKernelReferVplStatus(g_vplId, &info) == 0) {
         used = info.poolSize - info.freeSize;
         if (g_vplMaxUsed < used)
             g_vplMaxUsed = used;
@@ -3323,7 +3323,7 @@ void regFree(void *ptr) {
 
 #if FW_VERSION == 103
 void regFree(void *ptr) {
-    func_00006540(g_vplId, ptr);
+    sceKernelFreeVpl(g_vplId, ptr);
 }
 #endif
 

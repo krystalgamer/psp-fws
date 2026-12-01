@@ -1270,7 +1270,7 @@ s32 func_00001728(void) {
 #if FW_VERSION == 103
 s32 func_00001728(void) {
     sceSysregApbTimerClkDisable(1);
-    func_00001CD0(0x1E);
+    sceKernelDisableIntr(0x1E);
     return 0;
 }
 #endif

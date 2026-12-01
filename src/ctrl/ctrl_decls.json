@@ -40,6 +40,7 @@
   "sceKernelDisableSubIntr": "s32 sceKernelDisableSubIntr(s32, s32);",
   "sceKernelEnableSubIntr": "#if FW_VERSION == 201\ns32 sceKernelEnableSubIntr(s32, s32);\n#endif",
   "sceKernelSetEventFlag": "s32 sceKernelSetEventFlag(s32, u32);",
+  "sceSTimerAlloc": "s32 sceSTimerAlloc(void);",
   "sceSTimerSetHandler": "#if FW_VERSION == 201\ns32 sceSTimerSetHandler(s32, s32, s32, void *);\n#endif",
   "sceSTimerStartCount": "#if FW_VERSION == 201\ns32 sceSTimerStartCount(s32);\n#endif",
   "sceSTimerStopCount": "s32 sceSTimerStopCount(s32);"

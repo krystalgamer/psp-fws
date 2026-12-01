@@ -489,7 +489,7 @@ s32 sceAudioSetVolumeOffset(s32 arg0) {
     if (arg0 >= 0) {
         var_a0 = arg0 * 6;
     }
-    func_00002A38(var_a0);
+    sceCodecSetVolumeOffset(var_a0);
     g_audio.volumeOffset = arg0 + 8;
     return 0;
 }

@@ -139,6 +139,7 @@ s32 sceKernelDisableSubIntr(s32, s32);
 s32 sceKernelEnableSubIntr(s32, s32);
 #endif
 s32 sceKernelSetEventFlag(s32, u32);
+s32 sceSTimerAlloc(void);
 #if FW_VERSION == 201
 s32 sceSTimerSetHandler(s32, s32, s32, void *);
 #endif
