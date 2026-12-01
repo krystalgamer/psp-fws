@@ -426,16 +426,16 @@ INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_0003B340);
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_00038C04);
 
-void func_00038C7C(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x20) = 0;
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18) = 1;
+void func_00038C7C(MusicCmd *cmd) {
+    cmd->unk20 = 0;
+    cmd->unk0 = 0;
+    cmd->unk4 = 0;
+    cmd->unk8 = 0;
+    cmd->unkC = 0;
+    cmd->unk10 = 0;
+    cmd->unk14 = 0;
+    cmd->unk1C = 0;
+    cmd->unk18 = 1;
 }
 #endif
 
