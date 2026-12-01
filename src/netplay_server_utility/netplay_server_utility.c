@@ -259,7 +259,11 @@ void func_000005AC(void) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000005CC);
+Str_000005CC::~Str_000005CC() {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000005FC);
 
@@ -638,7 +642,7 @@ void func_00001790(s32 arg0) {
     void *sp0;
     D_00004160 = 4;
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Cancel()))));
-    func_000017D0(&sp0);
+    ((Str_000017D0 *) (&sp0))->~Str_000017D0();
     vsh::ShowButtonNavigation_Enter((bool) 0);
     Job_Start(0, &func_00000E6C, arg0, -1, -1, &func_00000FD8);
 }
@@ -649,7 +653,7 @@ void func_00001790(s32 arg0) {
     void *sp0;
     D_00004160 = 4;
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (scePaf_BB3CBD19(((s32) paf::View::Find((char const*) (&D_000037C0))), &D_000037E4, -1))));
-    func_000017D0(&sp0);
+    ((Str_000017D0 *) (&sp0))->~Str_000017D0();
     vsh::ShowButtonNavigation_Enter((bool) 0);
     Job_Start(0, &func_00000E6C, arg0, -1, -1, &func_00000FD8);
 }
@@ -792,7 +796,7 @@ void func_0000172C(s32 arg0) {
     void *sp0;
     D_000045E4 = 4;
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Cancel()))));
-    func_000017D0(&sp0);
+    ((Str_000017D0 *) (&sp0))->~Str_000017D0();
     vsh::ShowButtonNavigation_Enter((bool) 0);
     Job_Start(0, &func_00000E38, arg0, -1, -1, &func_00000F58);
 }
@@ -800,7 +804,11 @@ void func_0000172C(s32 arg0) {
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_0000179C);
 #endif
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000017D0);
+Str_000017D0::~Str_000017D0() {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+}
 
 #if FW_VERSION < 282
 void func_00001528(s32 arg0, s32 arg1) {

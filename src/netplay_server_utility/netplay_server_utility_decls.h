@@ -50,6 +50,24 @@ public:
 };
 #endif
 
+#ifdef __cplusplus
+/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
+class Str_000005CC {
+public:
+    char *buf;
+    ~Str_000005CC();
+};
+#endif
+
+#ifdef __cplusplus
+/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
+class Str_000017D0 {
+public:
+    char *buf;
+    ~Str_000017D0();
+};
+#endif
+
 struct Unk_func_00001EC8_0 {
     u8 pad0[0x4];
     s32 unk4;
@@ -118,10 +136,18 @@ typedef void (*func_ptr)(void);
 #ifndef __cplusplus
 typedef struct Class_00004490 Class_00004490;
 typedef struct Class_00004490_2 Class_00004490_2;
+typedef struct Str_000005CC Str_000005CC;
+typedef struct Str_000017D0 Str_000017D0;
 struct Class_00004490 {
     void *vptr;
 };
 struct Class_00004490_2 {
+    void *vptr;
+};
+struct Str_000005CC {
+    void *vptr;
+};
+struct Str_000017D0 {
     void *vptr;
 };
 #endif
@@ -153,6 +179,7 @@ extern s8 D_000045D4;
 extern s32 D_000045E4;
 extern s32 D_000045F0;
 extern s32 D_00004608;
+extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
 extern M2C_UNK func_00000E38;
 extern s32 func_00000E6C;
 extern M2C_UNK func_00000F58;
@@ -269,6 +296,7 @@ s32 module_stop(void);
 s32 sceNetAdhocDownloadAbortReplySession(...);
 s32 scePaf_BB3CBD19(s32, M2C_UNK *, M2C_UNK);
 M2C_UNK sce_paf_private_free(s32);
+M2C_UNK sce_paf_private_free2(void *);
 s32 sce_paf_private_memcpy(s32, s32, s32);
 s32 sce_paf_private_strlen(s32);
 s32 sce_paf_private_wcslen(s32);
