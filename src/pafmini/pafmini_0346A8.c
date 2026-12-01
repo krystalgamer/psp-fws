@@ -3118,7 +3118,9 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004D4D0);
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00066348);
 #else
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000645FC);
+void func_000645FC(void) {
+    func_0004D604();
+}
 #endif
 
 void func_0004D5E8(void) {

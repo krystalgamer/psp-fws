@@ -49,7 +49,18 @@ INCLUDE_ASM("nonmatchings/pafmini_100_0C056C", sce_paf_private_strcpy);
 
 INCLUDE_ASM("nonmatchings/pafmini_100_0C056C", func_000C0BD8);
 
-INCLUDE_ASM("nonmatchings/pafmini_100_0C056C", func_000F109C);
+char *func_000F109C(const char *s, int c) {
+    c = (char)c;
+    if (s == NULL) {
+        return NULL;
+    }
+    do {
+        if (*s == c) {
+            return (char *)s;
+        }
+    } while (*s++ != '\0');
+    return NULL;
+}
 
 char *func_000C0C74(const char *s, char c) {
     const char *p = s;
@@ -204,7 +215,9 @@ INCLUDE_ASM("nonmatchings/pafmini_100_0C056C", func_000F37AC);
 
 INCLUDE_ASM("nonmatchings/pafmini_100_0C056C", func_000C34F0);
 
-INCLUDE_ASM("nonmatchings/pafmini_100_0C056C", func_000F388C);
+void func_000F388C(u32 *arg0) {
+    *arg0 = sceIoOpen(&D_0010CD84, 3, 0);
+}
 
 void func_000F38C4(u32 *arg0) {
     *arg0 = sceIoOpen(&D_0010CD84, 3, 0);

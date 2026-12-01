@@ -1008,7 +1008,15 @@ __asm__(".globl _ZTV14Class_000D1FB0\n_ZTV14Class_000D1FB0 = D_000D1FB0 - 8\n");
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001E0BC);
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003E9F0);
+void func_0003E9F0(struct Unk_func_0001E1C8_0 *arg0) {
+    struct Unk_func_0001E1C8_temp_v1 *temp_v1;
+
+    temp_v1 = (Unk_func_0001E1C8_temp_v1*) &arg0->unk14;
+    arg0->unk14 = 0;
+    temp_v1->unk4 = 0;
+    temp_v1->unk8 = 0;
+    func_0001E0BC((s32) arg0);
+}
 #endif
 
 void func_0001E1C8(struct Unk_func_0001E1C8_0 *arg0) {
@@ -1034,7 +1042,19 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003EC08);
 
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003EC68);
 
-INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003ECC8);
+void func_0003ECC8(struct Unk_func_0001E4F0_0 *arg0) {
+    s32 temp_v0;
+
+    if (arg0->unk0 == 0) {
+        temp_v0 = arg0->unk20;
+        if (temp_v0 == 0) {
+
+        } else {
+            sce_paf_private_fclose(temp_v0);
+        }
+        png_destroy_read_struct(&arg0->pad1[3], &arg0->pad1[7], &arg0->pad1[0xB]);
+    }
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
