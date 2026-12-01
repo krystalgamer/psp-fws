@@ -1676,7 +1676,21 @@ INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00002DA0);
 #endif
 
 #if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00004574);
+VStr &VStr::Assign(const char *s, s32 n) {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (s != NULL && *s != 0) {
+        this->buf = (char *) sce_paf_private_malloc2(n + 1);
+        this->len = n;
+        sce_paf_private_memcpy(this->buf, (void *) s, n);
+        this->buf[n] = 0;
+        return *this;
+    }
+    this->buf = &PRX_ZERO;
+    this->len = 0;
+    return *this;
+}
 #else
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00003FB8);
 #endif
@@ -1705,7 +1719,21 @@ INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00004338);
 
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00004364);
 
-INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00004574);
+VStr &VStr::Assign(const char *s, s32 n) {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (s != NULL && *s != 0) {
+        this->buf = (char *) sce_paf_private_malloc2(n + 1);
+        this->len = n;
+        sce_paf_private_memcpy(this->buf, (void *) s, n);
+        this->buf[n] = 0;
+        return *this;
+    }
+    this->buf = &PRX_ZERO;
+    this->len = 0;
+    return *this;
+}
 #endif
 
 VWStr &VWStr::Assign(const u16 *s, s32 n) {
