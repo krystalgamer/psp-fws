@@ -445,7 +445,36 @@ INCLUDE_ASM("nonmatchings/usbstorboot", func_00001434);
 
 INCLUDE_ASM("nonmatchings/usbstorboot", func_0000150C);
 #else
-INCLUDE_ASM("nonmatchings/usbstorboot", func_000013F0);
+s32 func_000013F0(u8 *cdb, u8 *sense) {
+    u8 *buf = (u8 *)D_00001F20.unk18[1];
+    u32 pc = cdb[2] >> 6;
+    u32 page = cdb[2] & 0x3F;
+    u32 len = (cdb[7] << 8) | cdb[8];
+    s32 ret;
+    u32 size;
+
+    buf[0] = 0;
+    buf[1] = 6;
+    buf[2] = 0;
+    buf[3] = 0;
+    buf[4] = 0;
+    buf[5] = 0;
+    buf[6] = 0;
+    if (len < 8)
+        size = len;
+    else
+        size = 8;
+    ret = sceUsbstorSendData(buf, size, 1000000);
+    if (ret < 0)
+        return -1;
+    if ((pc != 0 && pc != 2) || page != 0x3F) {
+        sense[1] = 5;
+        sense[2] = 0x24;
+        sense[3] = 0;
+        return -1;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/usbstorboot", func_000014CC);
 #endif
@@ -471,7 +500,9 @@ s32 func_00001754(void) {
         }
     }
 }
-#elif FW_VERSION < 282
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 s32 func_00001754(void) {
     SceUsbstorBoot *sb = &D_00001F20;
     u32 bits;
@@ -489,7 +520,9 @@ s32 func_00001754(void) {
         }
     }
 }
-#else
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/usbstorboot", func_00001754);
 #endif
 
