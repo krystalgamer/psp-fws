@@ -532,8 +532,54 @@ INCLUDE_RODATA("nonmatchings/atacmd", D_000050EC);
 INCLUDE_RODATA("nonmatchings/atacmd", D_0000510C);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 103
+s32 func_00003570(SceAtaDrive *drive, u32 cmd, s32 protocol, u32 *args);
+
+s32 func_00003378(SceAtaDrive *drive, u8 a1, u16 count, u8 a3, u8 a4, u32 a5, u32 a6) {
+    SceAtaCmd c;
+    u32 args[3];
+    SceAtaCallBack *cb;
+    s32 ret;
+    u32 gp;
+
+    cb = sceAtaGetAtaCallBack();
+    atacmdAssert103(drive != NULL, D_000050CC, "sceAtaExecPacketCmdIE", 0x570);
+    atacmdAssert103(cb->execPacketCmd != NULL, D_000050CC, "sceAtaExecPacketCmdIE", 0x571);
+    if (drive == NULL || (u8)drive->driveId >= 2 || cb->execPacketCmd == NULL) {
+        return 0x80010016;
+    }
+    sceKernelWaitSema(drive->semaId, 1, NULL);
+    args[0] = 0;
+    args[1] = 0;
+    args[2] = 0;
+    drive->byteLimit = sceAtaGetByteLimitCount(count);
+    func_000029DC(a1, drive->byteLimit, a3, drive->driveId, a4, drive->protocol, &c);
+    c.buf = args;
+    drive->cmd = &c;
+    gp = pspSetGp((u32)cb->execPacketCmdGp);
+    ret = cb->execPacketCmd(drive, a5, a6);
+    if (ret != 0) {
+        pspSetGp(gp);
+    } else {
+        pspSetGp(gp);
+        ret = func_00003570(drive, 0xA0, 0x80, &a5);
+    }
+    sceKernelSignalSema(drive->semaId, 1);
+    return ret;
+}
+
+
+/* zero padding after the function name string */
+const char D_000050F4[4] = "";
+const char D_000050F8[4] = "";
+const char D_000050FC[4] = "";
+#endif
+
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/atacmd", func_00003378);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 
 INCLUDE_ASM("nonmatchings/atacmd", func_00003570);
 
