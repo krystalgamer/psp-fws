@@ -65,7 +65,28 @@ int paf::PhProgress::SetValue(float v) {
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", _ZN3paf10PhProgress15RequestSetValueEf);
 #endif
 
+#if FW_VERSION < 280
+int paf::PhProgress::ChangeValue(float v, float t, int n) {
+    if (t < 0.0f) {
+        return -1;
+    }
+    if (v < 0.0f) {
+        v = 0.0f;
+    } else if (*(float *) ((u8 *) this + 0x334) < v) {
+        v = *(float *) ((u8 *) this + 0x334);
+    }
+    if (t == 0.0f) {
+        t = *(float *) ((u8 *) this + 0x344);
+    }
+    *(float *) ((u8 *) this + 0x338) = *(float *) ((u8 *) this + 0x330);
+    *(float *) ((u8 *) this + 0x33C) = v;
+    *(float *) ((u8 *) this + 0x340) = v;
+    scePaf_DDA68BE8(this, 0x1000009, t, 0.0f, n, (void *) func_000EE8DC, 0);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", _ZN3paf10PhProgress11ChangeValueEffi);
+#endif
 
 #if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", _ZN3paf10PhProgress18RequestChangeValueEffi);

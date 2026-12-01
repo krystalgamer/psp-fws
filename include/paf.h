@@ -20,6 +20,7 @@ inline void *operator new(unsigned int, void *p) { return p; }  /* no throw(): n
 
 /* forward declarations (tools/cxx_methods.py) */
 namespace paf { class PhEvent; }
+namespace paf { class PhTimer; }
 class vec4 {
 public:
     vec4() {}
@@ -129,6 +130,9 @@ public:
     void PauseAnim(bool);
     void StartAnim(bool);
     void HideFade(float, bool, int);
+    int RemoveChild(int);
+    int SetTimeout(int, float, void (*)(paf::PhWidget*, paf::PhTimer*, int, void*), void*);
+    int SetInterval(int, float, void (*)(paf::PhWidget*, paf::PhTimer*, int, void*), void*);
 };
 
 class View {
@@ -144,6 +148,7 @@ public:
             float f;
         } value;
     };
+    class InitParam;    /* defined in the module decls */
     SurfaceRCPtr<Surface> GetTexture(const char *name) const;
     void PageOpen(char const*, int, int);
     void PageClose(char const*);
