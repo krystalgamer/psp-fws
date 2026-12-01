@@ -303,6 +303,9 @@ extern char D_00008700[];
 extern char D_00008750[];
 extern char D_0000885C[];
 extern s32 D_00008A90;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern u8 D_00008E78[]; /* SceIoDrv "umd" */
+#endif
 extern s32 D_00009AC0;
 extern s32 D_00009B00;
 extern s32 D_00009B40;
@@ -325,6 +328,9 @@ extern IsofsUnit *g_isofsUnits;
 
 s32 Kprintf(const char *fmt, ...);
 s32 SysMemForKernel_7B749390(SceUID heapId, void *p);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_00000000();
+#endif
 s32 func_000001B8(void);
 s32 func_00000250(s32 arg0);
 s32 func_000003C8(IsofsUnit *unit, u32 lbn);
