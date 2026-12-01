@@ -1104,7 +1104,23 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000021C0);
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00002448);
 #endif
 
+#if FW_VERSION < 201
+s32 func_00002534(s32 a, s32 b, s32 c) {
+    s32 ret;
+
+    if (D_00004600 < 0) {
+        return D_00004600;
+    }
+    ret = sceNetAdhocDownloadCreateServer(b, a, c, func_00002C18, 0);
+    if (ret >= 0) {
+        ret = sceNetAdhocDownloadStartServer(0x40, 0x1000, 0x40, 0x1000);
+        ret = (ret < 0) ? ret : 0;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00002534);
+#endif
 
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000025AC);
 
@@ -1266,9 +1282,53 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000022D4);
 
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000022E8);
+#endif
 
+#if FW_VERSION == 100
+s32 func_00002370(void) {
+    s32 flags;
+
+    for (;;) {
+        flags = D_00003ED0;
+        if (flags & 2) {
+            break;
+        }
+        if (flags & 1) {
+            D_00003ED0 = flags & ~1;
+            break;
+        }
+        sceKernelDelayThread(1000000);
+    }
+    D_00003ED0 &= ~2;
+    return D_00004600;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00002370);
+#endif
 
+#if FW_VERSION == 100
+s32 func_000023E0(void) {
+    s32 flags;
+
+    for (;;) {
+        flags = D_00003ED0;
+        if (flags & 4) {
+            break;
+        }
+        if (flags & 1) {
+            D_00003ED0 = flags & ~1;
+            break;
+        }
+        sceKernelDelayThread(1000000);
+    }
+    D_00003ED0 &= ~4;
+    return D_00004600;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000023E0);
 #endif
 
@@ -1332,6 +1392,7 @@ Arr_00003514::Arr_00003514(const VAlloc &a) : data(NULL), count(0), capacity(0) 
 
 #if FW_VERSION == 100
 // symbol: func_00003524
+
 void Arr_00003514::Reserve(int n) {
     if (capacity < n) {
         Grow(n);
