@@ -3343,7 +3343,20 @@ void func_00011680(void) {
     func_00011594(1, 0xFFFF);
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000F1CC);
+VWStr &VWStr::operator=(const VWStr &o) {
+    if (this->buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (o.len == 0) {
+        this->buf = (u16 *) &PRX_ZERO;
+        this->len = 0;
+    } else {
+        this->buf = (u16 *) sce_paf_private_malloc2((o.len + 1) << 1);
+        this->len = o.len;
+        sce_paf_private_memcpy(this->buf, o.buf, (this->len + 1) * sizeof(u16));
+    }
+    return *this;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 280
