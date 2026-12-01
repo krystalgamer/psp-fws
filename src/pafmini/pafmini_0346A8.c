@@ -2855,19 +2855,11 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004B354);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004B43C);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 int paf::PhSText::SetColumnOffset(float off) {
-    if (*(float *) ((u8 *) this + 0x148) != off) {
-        *(float *) ((u8 *) this + 0x148) = off;
-        func_000494B8(this, (*((u8 *) this + 0x7C) != 0 || *((u8 *) this + 0x7D) != 0) ? 1 : 2);
-    }
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-int paf::PhSText::SetColumnOffset(float off) {
-    if (*(float *) ((u8 *) this + 0x14C) != off) {
-        *(float *) ((u8 *) this + 0x14C) = off;
+    /* typed fields change the code (one lhu for both flags, other scheduling): offsets as in the asm */
+    if (*(float *) ((u8 *) this + 0x148 + PAF_P4_150) != off) {
+        *(float *) ((u8 *) this + 0x148 + PAF_P4_150) = off;
         func_000494B8(this, (*((u8 *) this + 0x7C) != 0 || *((u8 *) this + 0x7D) != 0) ? 1 : 2);
     }
 }

@@ -22,6 +22,13 @@ inline void *operator new(unsigned int, void *p) { return p; }  /* no throw(): n
 namespace paf { class PhEvent; }
 class vec4;
 
+/* fields that moved by 4 bytes in 1.50 (View, PhSText) */
+#if FW_VERSION >= 150
+#define PAF_P4_150 4
+#else
+#define PAF_P4_150 0
+#endif
+
 /* placeholder virtual slot: keeps later virtuals at their vtable offset */
 #define PAF_VSLOT(n) virtual void vslot_##n()
 
@@ -117,6 +124,11 @@ public:
     int ForEachPage(bool (*)(paf::View*, void*, void*), void*);
     s32 PageRoot(void*) const;
     void SetDrawPriority(int);
+
+    /* layout checked for 1.00-1.52 only */
+    u8 unk0[0x38 + PAF_P4_150];
+    u8 interfaces[0x1CC - 0x38];    /* map<int, void *> (paf.prx func_0000CA4C = operator[] in 1.00) */
+    s32 drawPriority;               /* 0x1CC (1.00), 0x1D0 (1.50) */
 };
 
 class SurfacePool {

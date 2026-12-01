@@ -2029,16 +2029,9 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000B0EC);
 
 INCLUDE_ASM("nonmatchings/pafmini", _ZNK3paf4View10FindWidgetEPKc);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void paf::View::SetDrawPriority(int prio) {
-    *(s32 *) ((u8 *) this + 0x1CC) = prio;
-    func_00001A4C(D_000E15A8, this, prio);
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void paf::View::SetDrawPriority(int prio) {
-    *(s32 *) ((u8 *) this + 0x1D0) = prio;
+    drawPriority = prio;
     func_00001A4C(D_000E15A8, this, prio);
 }
 #endif
@@ -2061,15 +2054,9 @@ INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View15SetEventHandlerEPKNS_18EventFu
 
 INCLUDE_ASM("nonmatchings/pafmini", _ZNK3paf4View12GetInterfaceEi);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 int paf::View::SetInterface(int id, void *p) {
-    *func_0000ADF0((u8 *) this + 0x38, &id) = p;
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-int paf::View::SetInterface(int id, void *p) {
-    *func_0000ADF0((u8 *) this + 0x3C, &id) = p;
+    *func_0000ADF0(interfaces, &id) = p;
 }
 #endif
 
