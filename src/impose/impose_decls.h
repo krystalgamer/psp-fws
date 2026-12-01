@@ -10,33 +10,44 @@ typedef struct {
     s32 fplId;
     void *fplMem;
     s32 stride;
-    u8 pad14[0x4];
+    s32 unk14;
     s32 unk18;
     s32 unk1C;
     s32 unk20;
-    u8 pad24[0x4];
+    s32 unk24;
     s32 unk28;
     s32 unk2C;
     s32 brightness;
-    u8 pad34[0x4];
+    s32 unk34;
     s32 unk38;
     s32 unk3C;
     s32 unk40;
     s32 unk44;
-    u8 pad48[0x8];
+    s32 unk48;
+    s32 unk4C;
     s32 unk50;
     s32 unk54;
+#if FW_VERSION >= 102 && FW_VERSION < 150
+    s32 unk58_102;
+#endif
     s32 unk58;
     s32 unk5C;
     s32 unk60;
-    u8 pad64[0x4];
+    s32 unk64;
     s32 brightLevel;
     s32 unk6C;
     s32 unk70;
-    u8 pad74[0x4];
+#if FW_VERSION >= 102 && FW_VERSION < 150
+    s32 unk74_102;
+#endif
+    s32 unk74;
     s32 unk78;
-    u8 pad7C[0x8];
+    s32 unk7C;
+    s32 unk80;
     s32 unk84;
+#if FW_VERSION >= 102 && FW_VERSION < 150
+    s32 unk88_102;
+#endif
     s32 unk88;
     s32 unk8C;
     s32 unk90;
@@ -48,20 +59,29 @@ typedef struct {
     s32 unkA8;
     s32 unkAC;
     s32 unkB0;
-    u8 padB4[0x10];
+    s32 unkB4;
+    s32 unkB8;
+    s32 unkBC;
+    s32 unkC0;
     s32 unkC4;
-#if FW_VERSION == 100
-    u8 padC8[0x24];
-    u16 *vram;
-    s32 unkF0;
-#elif FW_VERSION < 150
-    u8 padC8[0x34];
-    u16 *vram; /* 0xFC */
-#elif FW_VERSION < 201
-    u8 padC8[0x4C];
-    u16 *vram; /* 0x114 */
+    s32 unkC8;
+    s32 unkCC;
+    s32 unkD0;
+    s32 unkD4;
+    s32 unkD8;
+    s32 unkDC;
+#if FW_VERSION >= 102 && FW_VERSION < 150
+    s32 unkE0_102;
 #endif
-} SceImposeState; /* 1.00 layout (pointer D_00018648), partial */
+    s32 unkE0;
+    s32 unkE4;
+    s32 unkE8;
+#if FW_VERSION >= 150
+    u8 pad150[0x28]; /* 1.50 layout not yet mapped */
+#endif
+    u16 *vram;
+    s32 unkF0[2];
+} SceImposeState; /* layout 1.00, 1.02/1.03 (inserts marked _102) */
 #define G_IMPOSE ((SceImposeState *)D_00018648)
 
 #if FW_VERSION == 100
@@ -98,6 +118,7 @@ extern M2C_UNK D_0001864C; /* SceSysEventHandler */
 
 void func_00000000(u32 arg0);
 s32 func_00000028(s32 arg0);
+s32 func_00000120(s32 arg0);
 #if FW_VERSION == 352
 s32 func_000001FC(s32);
 #endif
@@ -113,6 +134,7 @@ void func_00001EC0(u32 flags, s32 reset);
 #if FW_VERSION == 352
 void func_00001F2C(void);
 #endif
+void func_00002208(u32 flags, s32 reset);
 s32 func_000025F0(s32);
 void func_00002B54(s32 arg0);
 void func_00002BB4(s32 arg0);

@@ -49,15 +49,18 @@ INCLUDE_ASM("nonmatchings/pafmini_033B18", _ZN3paf8DateTime3UTCEv);
 
 INCLUDE_ASM("nonmatchings/pafmini_033B18", _ZN3paf8DateTime3NowEv);
 
-void _ZN3paf8DateTime13SetDateFormatEPKw(s32 arg0) {
+void paf::DateTime::SetDateFormat(wchar_t const* cxxp1) {
+    s32 arg0 = (s32) cxxp1;
     func_000340C4((s32) &D_000E15CC, arg0);
 }
 
-void _ZN3paf8DateTime13SetTimeFormatEPKw(s32 arg0) {
+void paf::DateTime::SetTimeFormat(wchar_t const* cxxp1) {
+    s32 arg0 = (s32) cxxp1;
     func_000340C4((s32) &D_000E15D8, arg0);
 }
 
-void _ZN3paf8DateTime17SetDateTimeFormatEPKw(s32 arg0) {
+void paf::DateTime::SetDateTimeFormat(wchar_t const* cxxp1) {
+    s32 arg0 = (s32) cxxp1;
     func_000340C4((s32) &D_000E15E4, arg0);
 }
 

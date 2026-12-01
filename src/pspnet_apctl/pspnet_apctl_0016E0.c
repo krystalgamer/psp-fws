@@ -244,7 +244,36 @@ wait:
 end:
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION == 103 || FW_VERSION >= 271
+s32 func_00002480(SceNetApctlCtx *ctx) {
+    u32 bits;
+    s32 type;
+    s32 arg;
+    s32 ret;
+
+wait:
+    ret = sceKernelWaitEventFlag(ctx->evf, 0x20, 0x21, &bits, NULL);
+    if (ret < 0) {
+        goto end;
+    }
+    do {
+        ret = sceNetConfigGetIfEvent(ctx, &type, &arg);
+        if (ret == 0x80410184) {
+            goto wait;
+        }
+        if (ret < 0) {
+            goto end;
+        }
+    } while (type != 8);
+    ctx->linkUp = 0;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00002480);
 #endif
 
@@ -2722,7 +2751,21 @@ s32 func_00003978(void) {
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00003914);
+s32 func_00003914(SceNetDhcpCtx *dc)
+{
+    s32 ret;
+
+    ret = func_00004424(dc->ifname);
+    if (ret < 0)
+        return ret;
+    func_0000643C(dc);
+    ((SceNetBootp *)dc->tx.bootp)->secs = 0;
+    dc->tx.udp->sum = 0;
+    dc->tx.udp->sum = func_00005E00(&dc->tx.ph, dc->tx.udp, (u16)__builtin_allegrex_wsbh(dc->tx.ph.len));
+    if (sceNetBpfWrite(dc->bpf, dc->pkt, dc->pktLen) < dc->pktLen)
+        return 0x80410582;
+    return 1;
+}
 #endif
 
 #if FW_VERSION < 151

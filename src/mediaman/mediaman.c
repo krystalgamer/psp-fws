@@ -505,11 +505,11 @@ void func_0000198C(s32 arg0) {
 }
 
 void func_00001998(void) {
-    func_00002630(D_00002D70);
-    func_00002680(D_00002B70);
-    func_00002650(D_00002B50);
-    func_00002650(D_00002B90);
-    func_00002650(D_00002B60);
+    sceKernelDeleteSema(D_00002D70);
+    sceKernelDeleteThread(D_00002B70);
+    sceKernelDeleteEventFlag(D_00002B50);
+    sceKernelDeleteEventFlag(D_00002B90);
+    sceKernelDeleteEventFlag(D_00002B60);
 }
 #endif
 
@@ -594,7 +594,7 @@ void func_00001B2C(s32 arg0) {
 
 #if FW_VERSION == 103
 void func_00001B2C(s32 arg0) {
-    func_00002690(D_00002B70, arg0);
+    sceKernelChangeThreadPriority(D_00002B70, arg0);
 }
 #endif
 
@@ -637,7 +637,7 @@ s32 func_00001C24(void) {
 
 #if FW_VERSION == 103
 s32 func_00001C24(void) {
-    func_000026A8(0x02000000);
+    sceGpioPortSet(0x02000000);
     s32 cmp_tmp = sceGpioPortRead() & 0x02000000;
     return cmp_tmp == 0;
 }
@@ -1303,9 +1303,9 @@ s32 sceUmdWaitDriveStatCB(s32 stat, u32 timeout) {
     }
     t = timeout;
     if (timeout == 0)
-        ret = func_00002670(evf, stat, 1, &bits, NULL);
+        ret = sceKernelWaitEventFlagCB(evf, stat, 1, &bits, NULL);
     else
-        ret = func_00002670(evf, stat, 1, &bits, &t);
+        ret = sceKernelWaitEventFlagCB(evf, stat, 1, &bits, &t);
     sceKernelClearEventFlag(evf, ~stat);
     setK1(oldK1);
     return ret;
@@ -1569,7 +1569,7 @@ s32 func_00002480(void) {
     temp_v0 = sceGpioSetPortMode(0x1A, 1);
     var_s0 = temp_v0;
     if (temp_v0 >= 0) {
-        temp_v0_2 = func_000026C0(0x1A, 4);
+        temp_v0_2 = sceGpioSetIntrMode(0x1A, 4);
         var_s0 = temp_v0_2;
         if (temp_v0_2 >= 0) {
             sceKernelCpuResumeIntr(temp_s1);

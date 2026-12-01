@@ -4401,7 +4401,9 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN3paf5Image7OpenGIMEPvj);
 #endif
 
 #if FW_VERSION < 201
-void _ZN3paf5Image7OpenGIMEPvj(s32 arg0, s32 arg1) {
+void paf::Image::OpenGIM(void* cxxp1, unsigned int cxxp2) {
+    s32 arg0 = (s32) cxxp1;
+    s32 arg1 = (s32) cxxp2;
     void *temp_v0;
 
     temp_v0 = new Class_000FF7B0(arg0, arg1);
@@ -4410,7 +4412,9 @@ void _ZN3paf5Image7OpenGIMEPvj(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 282
-void _ZN3paf5Image7OpenGIMEPvj(s32 arg0, s32 arg1) {
+void paf::Image::OpenGIM(void* cxxp1, unsigned int cxxp2) {
+    s32 arg0 = (s32) cxxp1;
+    s32 arg1 = (s32) cxxp2;
     void *temp_v0;
 
     temp_v0 = ((s32) operator new((unsigned int) (0x10)));

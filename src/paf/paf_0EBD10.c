@@ -7,19 +7,23 @@
 Class_0019AB08::~Class_0019AB08() {
 }
 
-void _ZN3paf7PhModel15SetTextureImageERKNS_12SurfaceRCPtrINS_7SurfaceEEEi(struct Unk_scePaf_22B0D7D8_0 *arg0) {
+void paf::PhModel::SetTextureImage(paf::SurfaceRCPtr<paf::Surface> const& cxxp1, int cxxp2) {
+    struct Unk_scePaf_22B0D7D8_0 *arg0 = (struct Unk_scePaf_22B0D7D8_0 *) this;
     func_00102B50(arg0->unk1E8);
 }
 
-void _ZNK3paf7PhModel15GetTextureImageERNS_12SurfaceRCPtrINS_7SurfaceEEEi(struct Unk_scePaf_FCABD0E7_0 *arg0) {
+void paf::PhModel::GetTextureImage(paf::SurfaceRCPtr<paf::Surface>& cxxp1, int cxxp2) const {
+    struct Unk_scePaf_FCABD0E7_0 *arg0 = (struct Unk_scePaf_FCABD0E7_0 *) this;
     func_00102CFC(arg0->unk1E8);
 }
 
-void _ZN3paf7PhModel17SetTexturePaletteERKNS_12SurfaceRCPtrINS_7SurfaceEEEif(struct Unk_scePaf_CA8CDF32_0 *arg0) {
+void paf::PhModel::SetTexturePalette(paf::SurfaceRCPtr<paf::Surface> const& cxxp1, int cxxp2, float cxxp3) {
+    struct Unk_scePaf_CA8CDF32_0 *arg0 = (struct Unk_scePaf_CA8CDF32_0 *) this;
     func_00102D38(arg0->unk1E8);
 }
 
-void _ZNK3paf7PhModel17GetTexturePaletteERNS_12SurfaceRCPtrINS_7SurfaceEEEi(struct Unk_scePaf_EE10AEF1_0 *arg0) {
+void paf::PhModel::GetTexturePalette(paf::SurfaceRCPtr<paf::Surface>& cxxp1, int cxxp2) const {
+    struct Unk_scePaf_EE10AEF1_0 *arg0 = (struct Unk_scePaf_EE10AEF1_0 *) this;
     func_00102FCC(arg0->unk1E8);
 }
 
@@ -75,7 +79,8 @@ void func_000EBED0(struct Unk_func_000EBED0_0 *arg0) {
     func_001031AC(arg0->unk1E8);
 }
 
-void _ZN3paf7PhModel14SetFrameRepeatEi(struct Unk_scePaf_6CF44237_0 *arg0) {
+void paf::PhModel::SetFrameRepeat(int cxxp1) {
+    struct Unk_scePaf_6CF44237_0 *arg0 = (struct Unk_scePaf_6CF44237_0 *) this;
     func_001031C8(arg0->unk1E8);
 }
 
@@ -87,7 +92,8 @@ void func_000EBF24(struct Unk_func_000EBF24_0 *arg0) {
     func_00103200(arg0->unk1E8);
 }
 
-void _ZN3paf7PhModel14SetPatchDivideEi(struct Unk_scePaf_6B678D44_0 *arg0) {
+void paf::PhModel::SetPatchDivide(int cxxp1) {
+    struct Unk_scePaf_6B678D44_0 *arg0 = (struct Unk_scePaf_6B678D44_0 *) this;
     func_00103208(arg0->unk1E8);
 }
 

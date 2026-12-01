@@ -4130,7 +4130,32 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00029C28);
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00029F28);
+void func_00029F28(struct sppp *sp)
+{
+    struct pppoe_softc *sc = (struct pppoe_softc *)sp;
+
+    if (sc->sc_state != 0)
+        return;
+    /* pppoe_connect(sc), inlined */
+    {
+        struct pppoe_softc *psc = sc;
+        s32 x;
+        s32 err;
+        s32 n;
+
+        x = _sce_pspnet_spllock();
+        psc->sc_state = 1;
+        if (psc->unk504 > 0)
+            n = psc->unk504;
+        else
+            n = 1;
+        psc->unk504 = n;
+        psc->sc_padr_retried = 0;
+        err = func_0002BE00(psc);
+        _sce_pspnet_callout_reset(psc->sc_timeout, 500, func_00029280, psc);
+        _sce_pspnet_splunlock(x);
+    }
+}
 #endif
 
 #if FW_VERSION < 151

@@ -244,3 +244,5 @@ sceKernelPowerLock = 0x0000BC04; // type:func
 sceKernelPowerUnlock = 0x0000BC0C; // type:func
 sceKernelRegisterSysEventHandler = 0x0000BC14; // type:func
 sceKernelUnregisterSysEventHandler = 0x0000BC1C; // type:func
+sceIoIoctl = 0x0000BA8C; // type:func
+sceNandReadExtraOnly = 0x0000BBC4; // type:func

@@ -43,7 +43,8 @@ INCLUDE_ASM("nonmatchings/paf_0EF6AC", _ZN3paf8PhScroll15SetShadowRenderEPNS_9Ph
 #endif
 
 #if FW_VERSION == 282
-void _ZN3paf8PhScroll15SetShadowRenderEPNS_9PhSRenderE(struct Unk_scePaf_C07B7162_0 *arg0) {
+void paf::PhScroll::SetShadowRender(paf::PhSRender* cxxp1) {
+    struct Unk_scePaf_C07B7162_0 *arg0 = (struct Unk_scePaf_C07B7162_0 *) this;
     func_00106250(arg0->unk1E8);
 }
 #endif
@@ -335,7 +336,9 @@ INCLUDE_ASM("nonmatchings/paf_0EF6AC", _ZN3paf6PhSpin14ChangeSelectedEii);
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", _ZN3paf6PhSpin11SetAnimTimeEf);
 #else
-s32 _ZN3paf6PhSpin11SetAnimTimeEf(void *arg0, float fparg0) {
+s32 paf::PhSpin::SetAnimTime(float cxxp1) {
+    void *arg0 = (void *) this;
+    float fparg0 = (float) cxxp1;
     s32 var_v0;
 
     var_v0 = -1;

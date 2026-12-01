@@ -96,3 +96,5 @@ func_00002F9C = 0x00003004; // type:func rom:0x3084
 D_0000340C_v150 = 0x0000340C; // rom:0x348C
 // shared names (tools/add_version.py) end
 _sce_pspnet_pmp_malloc_init = 0x00002794; // type:func
+_sce_pspnet_pmp_lockinit = 0x000025B8; // type:func
+_sce_pspnet_pmp_lock = 0x00002648; // type:func

@@ -793,16 +793,45 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhAppear18SetShadowBlendModeE
 #endif
 
 #if FW_VERSION == 282
-s32 _ZN3paf8PhAppear18SetShadowBlendModeEi(s32 arg0) {
+s32 paf::PhAppear::SetShadowBlendMode(int cxxp1) {
+    s32 arg0 = (s32) cxxp1;
     s32 temp_v0;
 
     temp_v0 = D_000E093C;
     D_000E093C = arg0;
     return temp_v0;
 }
+#else
+int paf::PhSRender::SetStyle(int id, int v) {
+    u32 *p8 = (u32 *) ((u8 *) this + 8);
+    u32 *pC = (u32 *) ((u8 *) this + 0xC);
+
+    int r = -1;
+
+    if (id < 12) {
+        switch (id) {
+        case 6:
+            *p8 = (*p8 & 0xFFFF0000) | v;
+            break;
+        case 7:
+            *pC = (*pC & ~0xFF) | v;
+            break;
+        case 8:
+            *pC = (*pC & 0xFFFF00FF) | (v << 8);
+            break;
+        case 9:
+            *pC = (*pC & 0xFFFF) | (v << 16);
+            break;
+        }
+        r = 0;
+    }
+    return r;
+}
 #endif
 
+#if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf9PhSRender8SetStyleEii);
+#endif
 
 s32 paf::PhSRender::SetStyle(int cxxp1, bool cxxp2) {
     return -1;
@@ -816,7 +845,28 @@ s32 paf::PhSRender::SetStyle(int cxxp1, vec4 const& cxxp2) {
     return -1;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZNK3paf9PhSRender8GetStyleEiRi);
+int paf::PhSRender::GetStyle(int id, int &v) const {
+    int r = -1;
+
+    if (id < 12) {
+        switch (id) {
+        case 6:
+            v = *(u16 *) ((u8 *) this + 8);
+            break;
+        case 7:
+            v = *((u8 *) this + 0xC);
+            break;
+        case 8:
+            v = *((u8 *) this + 0xD);
+            break;
+        case 9:
+            v = *(u16 *) ((u8 *) this + 0xE);
+            break;
+        }
+        r = 0;
+    }
+    return r;
+}
 
 s32 paf::PhSRender::GetStyle(int cxxp1, bool& cxxp2) const {
     return -1;
@@ -1100,7 +1150,8 @@ M2C_UNK * paf::PhApplication::GetRootSurface() {
     return &D_000E17B4;
 }
 
-void _ZN3paf13PhApplication25SetRootSurfaceClearPolicyEi(s32 arg0) {
+void paf::PhApplication::SetRootSurfaceClearPolicy(int cxxp1) {
+    s32 arg0 = (s32) cxxp1;
     D_000E1044 = arg0;
 }
 #endif
@@ -1195,7 +1246,8 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf13PhApplication25SetInitialSha
 #if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003F674);
 
-s32 _ZN3paf13PhApplication25SetInitialShadowBlendModeEi(s32 arg0) {
+s32 paf::PhApplication::SetInitialShadowBlendMode(int cxxp1) {
+    s32 arg0 = (s32) cxxp1;
     s32 temp_v0;
 
     temp_v0 = D_000E1048;
@@ -4199,7 +4251,11 @@ int paf::PhWidget::SetStyle(int cxxp1, int cxxp2, int cxxp3) {
     return r;
 }
 
-M2C_UNK _ZN3paf8PhWidget8SetStyleEiif(void * self, s32 a1, s32 a2, float a3) {
+int paf::PhWidget::SetStyle(int cxxp1, int cxxp2, float cxxp3) {
+    void * self = (void *) this;
+    s32 a1 = (s32) cxxp1;
+    s32 a2 = (s32) cxxp2;
+    float a3 = (float) cxxp3;
     s32 r = 0;
     s32 p = M2C_FIELD(self, s32 *, 0x1E8);
 
@@ -4249,7 +4305,10 @@ int paf::PhWidget::GetStyle(int cxxp1, int& cxxp2) {
     return r;
 }
 
-M2C_UNK _ZN3paf8PhWidget8GetStyleEiRf(void * self, s32 a1, float * a2) {
+int paf::PhWidget::GetStyle(int cxxp1, float& cxxp2) {
+    void * self = (void *) this;
+    s32 a1 = (s32) cxxp1;
+    float * a2 = (float *) &cxxp2;
     s32 r = 0;
     s32 p = M2C_FIELD(self, s32 *, 0x1E8);
 
@@ -4300,7 +4359,11 @@ int paf::PhWidget::GetStyle(int cxxp1, int cxxp2, int& cxxp3) {
     return r;
 }
 
-M2C_UNK _ZN3paf8PhWidget8GetStyleEiiRf(void * self, s32 a1, s32 a2, float * a3) {
+int paf::PhWidget::GetStyle(int cxxp1, int cxxp2, float& cxxp3) {
+    void * self = (void *) this;
+    s32 a1 = (s32) cxxp1;
+    s32 a2 = (s32) cxxp2;
+    float * a3 = (float *) &cxxp3;
     s32 r = 0;
     s32 p = M2C_FIELD(self, s32 *, 0x1E8);
 
@@ -4335,7 +4398,8 @@ int paf::PhWidget::SetTexture(paf::SurfaceRCPtr<paf::Surface> const &tex, int id
     return r;
 }
 
-s32 _ZNK3paf8PhWidget10GetTextureERNS_12SurfaceRCPtrINS_7SurfaceEEEi(Class_000D8898 *arg0) {
+int paf::PhWidget::GetTexture(paf::SurfaceRCPtr<paf::Surface>& cxxp1, int cxxp2) const {
+    Class_000D8898 *arg0 = (Class_000D8898 *) this;
     s32 var_v0;
     struct Unk_vt_scePaf_4EA868E6_temp_v1 **temp_v1;
 
@@ -4552,7 +4616,22 @@ done:
     return 0;
 }
 
+#if FW_VERSION < 201
+int paf::PhButton::HandleFocusOutEvent(paf::PhEvent *e) {
+    s8 state = *(s8 *) ((u8 *) this + 0x330);
+
+    if (state == 1) {
+        ((paf::PhHandler *) this)->DoCallBack(0x80005, e);
+    } else if (state == 2) {
+        ((paf::PhHandler *) this)->DoCallBack(0x80006, e);
+    }
+    ((paf::PhWidget *) this)->SetStyle(2, 0xD, false);
+    ((paf::PhHandler *) this)->KillTimerCB(0x1000009);
+    return ((paf::PhHandler *) this)->paf::PhHandler::HandleFocusOutEvent(e);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhButton19HandleFocusOutEventEPNS_7PhEventE);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhButton8SetFocusEPNS_7PhEventEb);
 
@@ -4619,7 +4698,11 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00056C88);
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhCamera16SetVirtualScreenEfff);
 #else
-void _ZN3paf8PhCamera16SetVirtualScreenEfff(void *arg0, float fparg0, float fparg1, float fparg2) {
+void paf::PhCamera::SetVirtualScreen(float cxxp1, float cxxp2, float cxxp3) {
+    void *arg0 = (void *) this;
+    float fparg0 = (float) cxxp1;
+    float fparg1 = (float) cxxp2;
+    float fparg2 = (float) cxxp3;
     M2C_FIELD(arg0, float *, 0x330) = fparg0;
     M2C_FIELD(arg0, float *, 0x334) = fparg1;
     if (fparg2 > 0.0f) {
@@ -5435,7 +5518,23 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005B294);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhIPAddr8SetValueEPh);
 
+#if FW_VERSION < 282
+int paf::PhIPAddr::GetValue(unsigned char *buf, int size) {
+    char str[16];
+    int len;
+
+    func_00074754(this);
+    len = sce_paf_private_sprintf(str, "%u.%u.%u.%u", *(s32 *) ((u8 *) this + 0x338), *(s32 *) ((u8 *) this + 0x33C),
+                                  *(s32 *) ((u8 *) this + 0x340), *(s32 *) ((u8 *) this + 0x344));
+    if (len <= 0 || len >= size) {
+        return -1;
+    }
+    sce_paf_private_strcpy((char *) buf, str);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhIPAddr8GetValueEPhi);
+#endif
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhIPAddr15SetShadowRenderEPNS_9PhSRenderE);
@@ -6626,7 +6725,8 @@ void paf::PhMicon::GetBGColor() const {
     func_00074EA4(arg0->unk1E8);
 }
 
-void _ZNK3paf7PhMicon9IsPlayingEi(struct Unk_scePaf_5A8D4BDB_0 *arg0) {
+void paf::PhMicon::IsPlaying(int cxxp1) const {
+    struct Unk_scePaf_5A8D4BDB_0 *arg0 = (struct Unk_scePaf_5A8D4BDB_0 *) this;
     func_00074ED8(arg0->unk1E8);
 }
 
@@ -6678,7 +6778,8 @@ void paf::PhMicon::Enable(int id, bool on) {
     func_00074F34(*(void **) ((u8 *) this + 0x1E8), id, on);
 }
 
-void _ZNK3paf7PhMicon9IsEnabledEi(struct Unk_scePaf_8A51BA1E_0 *arg0) {
+void paf::PhMicon::IsEnabled(int cxxp1) const {
+    struct Unk_scePaf_8A51BA1E_0 *arg0 = (struct Unk_scePaf_8A51BA1E_0 *) this;
     func_00074F3C(arg0->unk1E8);
 }
 

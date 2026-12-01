@@ -567,7 +567,9 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", _ZN13PSJSValueImpl11NewFromPoolERK11PSJSC
 #endif
 
 #if FW_VERSION == 282
-s32 _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext13PSJSValueType(s32 *arg0, s32 arg1) {
+s32 PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1, PSJSValueType cxxp2) {
+    s32 *arg0 = (s32 *) &cxxp1;
+    s32 arg1 = (s32) cxxp2;
     s32 temp_v0;
     s32 temp_v0_2;
     s32 var_v1;
@@ -623,7 +625,9 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", _ZN13PSJSValueImpl11NewFromPoolERK11PSJSC
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_02E9DC", _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti);
 #else
-s32 _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti(s32 *arg0, s32 arg1) {
+s32 PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1, int cxxp2) {
+    s32 *arg0 = (s32 *) &cxxp1;
+    s32 arg1 = (s32) cxxp2;
     s32 temp_v0;
     s32 temp_v0_2;
     s32 var_v1;
@@ -667,7 +671,9 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", _ZN13PSJSValueImpl11NewFromPoolERK11PSJSC
 #endif
 
 #if FW_VERSION == 282
-s32 _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextRK10psjsvector(s32 *arg0, M2C_UNK arg1) {
+s32 PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1, psjsvector const& cxxp2) {
+    s32 *arg0 = (s32 *) &cxxp1;
+    M2C_UNK arg1 = (M2C_UNK) &cxxp2;
     s32 temp_v0;
     s32 temp_v0_2;
     s32 temp_v0_3;

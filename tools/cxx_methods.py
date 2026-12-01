@@ -69,8 +69,8 @@ def split_top(s):
 
 def parse_demangled(dm):
     """'paf::PhWidget::Set(int, paf::PhEvent*) const' -> (qual, name, [params], const) or None."""
-    if "<" in dm or "operator" in dm:
-        return None
+    if "operator" in dm or "<" in re.sub(r"paf::SurfaceRCPtr<paf::Surface(?:CLUT)?>", "", dm):
+        return None  # templates: only paf.h's SurfaceRCPtr
     m = re.match(r"^((?:\w+::)*\w+)::(\w+)\((.*)\)( const)?$", dm)
     if not m:
         return None
@@ -101,6 +101,8 @@ def param_ok(t, namespaces, enums=None):
         return out
     if "(" in t:
         return None
+    if re.search(r"\bpaf::SurfaceRCPtr<paf::Surface(?:CLUT)?>", t):
+        return [] if ("&" in t or "*" in t) else None  # paf.h's template
     words = re.findall(r"[A-Za-z_][\w:]*", t)
     indirect = "*" in t or "&" in t
     classes = [w for w in words if w not in BUILTIN]
@@ -110,6 +112,9 @@ def param_ok(t, namespaces, enums=None):
         return None
     c = classes[0]
     parts = c.split("::")
+    if len(parts) == 3 and not indirect and parts[0] in namespaces and enums is not None \
+            and re.search(rf"\benum {parts[2]}\b", "\n".join(p.read_text() for p in SHARED)):
+        return []  # a nested enum declared in paf.h/vsh.h (paf::Surface::PageMode)
     if len(parts) > 2 or (len(parts) == 2 and parts[0] not in namespaces):
         return None
     if not indirect:
@@ -177,6 +182,7 @@ def main():
     exclude = set(a.exclude.split(",")) - {""}
 
     plans, why = [], {}
+    all_src = "\n".join(pp.read_text() for pp in ROOT.glob("src/*/*.c"))
     sigs = {}  # mangled name -> member declaration (one per name across versions)
     for f, es in ents.items():
         for k, e in enumerate(es):
@@ -188,10 +194,12 @@ def main():
             pd = parse_demangled(structify._demangle(hm["name"]))
             if not pd:
                 why["demangled form"] = why.get("demangled form", 0) + 1
+                if os.environ.get("CM_WHY"): print("skip", "demangled form", hm["name"], repr(hm["params"]))
                 continue
             qual, name, params, const = pd
             if qual.count("::") > 1 or ("::" in qual and qual.split("::")[0] not in namespaces):
                 why["nested class"] = why.get("nested class", 0) + 1
+                if os.environ.get("CM_WHY"): print("skip", "nested class", hm["name"], repr(hm["params"]))
                 continue
             fwd = []
             pen = set()
@@ -204,13 +212,19 @@ def main():
                 r = 0
             if r is None:
                 why["parameter types"] = why.get("parameter types", 0) + 1
+                if os.environ.get("CM_WHY"): print("skip", "parameter types", hm["name"], repr(hm["params"]))
                 continue
             cps = [] if hm["params"].strip() in ("", "void") else [x.strip() for x in hm["params"].split(",")]
             static = hm["name"] in statics
+            for tx in shared_text.values():
+                se = class_block(tx, qual)
+                if se and re.search(rf"^\s*static\b[^;(]*\b{name}\s*\(", tx[se[0]:se[1]], re.M):
+                    static = True
             nsfunc = qual in namespaces  # vsh::BusyIcon_Inc(): a function in a namespace
             if nsfunc:
                 if len(cps) > len(params):
                     why["parameter count"] = why.get("parameter count", 0) + 1
+                    if os.environ.get("CM_WHY"): print("skip", "parameter count", hm["name"], repr(hm["params"]))
                     continue
                 this, rest = None, cps
             elif cps and not static and (len(cps) == len(params) + 1 or (
@@ -219,17 +233,30 @@ def main():
                 # m2c drops unused trailing parameters; one missing non-float parameter could also be a
                 # static member (Unload(View*, cb) = (arg0, arg1)): not guessed
                 this, rest = cps[0], cps[1:]
+            elif cps and not static and len(cps) <= len(params) and re.search(r"\barg0$", cps[0]) \
+                    and re.match(r"^(?:struct Unk_\w+|Class_\w+)\s*\*", cps[0]):
+                # an m2c struct pointer (`arg0->unk1E8`) as the first C parameter: `this` (m2c dropped the rest)
+                this, rest = cps[0], cps[1:]
             elif not cps:
                 this, rest = None, []
+            elif not static and len(cps) == len(params) and not nsfunc \
+                    and not re.match(r"^(?:struct Unk_\w+|Class_\w+)\s*\*", cps[0]) \
+                    and not next((p for p, tx in shared_text.items() if class_block(tx, qual)), None) \
+                    and not re.search(rf"->\s*(?:[\w:]+::)?{name}\s*\(", all_src):
+                # a member of a module class that uses no `this` and is never called through an object: static
+                static = True
+                this, rest = None, cps
             elif static and len(cps) <= len(params):
                 this, rest = None, cps
             else:
                 why["parameter count"] = why.get("parameter count", 0) + 1
+                if os.environ.get("CM_WHY"): print("skip", "parameter count", hm["name"], repr(hm["params"]))
                 continue
             ret = hm["ret"].strip()
             in_shared = None if nsfunc else next((p for p, t in shared_text.items() if class_block(t, qual)), None)
             if in_shared and not re.match(r"^(?:void|s8|u8|s16|u16|s32|u32|f32|int|M2C_UNK)$", ret):
                 why["return type"] = why.get("return type", 0) + 1
+                if os.environ.get("CM_WHY"): print("skip", "return type", hm["name"], repr(hm["params"]))
                 continue
             pro = []
             if this:
@@ -242,13 +269,15 @@ def main():
                     bad = True
                     break
                 t = params[i]
-                if ("float" in t and not FNPTR.match(t)) != (mm[1] == "f32") or (mm[2].startswith("arg") and mm[2] != f"arg{i + (1 if this else 0)}"):
+                byval_float = "float" in t and not FNPTR.match(t) and "*" not in t and "&" not in t
+                if byval_float != (mm[1] in ("f32", "float")) or (mm[2].startswith("arg") and mm[2] != f"arg{i + (1 if this else 0)}"):
                     bad = True
                     break
                 amp = "&" if "&" in t else ""
                 pro.append(f"    {c} = ({mm[1]}) {amp}cxxp{i + 1};")
             if bad:
                 why["parameter types"] = why.get("parameter types", 0) + 1
+                if os.environ.get("CM_WHY"): print("skip", "parameter types", hm["name"], repr(hm["params"]))
                 continue
             cq = " const" if const else ""
             decl_params = ", ".join(decl_param(t, f"cxxp{i + 1}") for i, t in enumerate(params))
@@ -258,6 +287,7 @@ def main():
             member = f"    {'static ' if static and not this and not nsfunc else ''}{ret} {name}({', '.join(params)}){cq};"
             if sigs.setdefault(hm["name"], member) != member:
                 why["differs between versions"] = why.get("differs between versions", 0) + 1
+                if os.environ.get("CM_WHY"): print("skip", "differs between versions", hm["name"], repr(hm["params"]))
                 continue
             plans.append((f, e, new, qual, member, fwd + [f"enum:{x}" for x in sorted(pen)], in_shared, hm["name"]))
     # a member already declared in its class with another return type (e.g. `int` vs m2c's `s32`)

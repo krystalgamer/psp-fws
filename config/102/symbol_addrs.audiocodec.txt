@@ -23,3 +23,4 @@ sceMeAudio_driver_FEE0A97D = 0x00000B00; // type:func
 sceMeAudio_driver_BAC7C2BE = 0x00000B08; // type:func
 sceMeAudio_driver_39F06790 = 0x00000B10; // type:func
 sceMeMalloc = 0x00000B18; // type:func
+sceKernelDcacheWritebackInvalidateRange = 0x00000AF0; // type:func

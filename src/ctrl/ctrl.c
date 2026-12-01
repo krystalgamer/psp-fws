@@ -103,7 +103,7 @@ INCLUDE_ASM("nonmatchings/ctrl", sceCtrlGetSamplingMode);
 
 INCLUDE_ASM("nonmatchings/ctrl", sceCtrlSetSamplingCycle);
 
-#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 271)
+#if FW_VERSION < 271
 s32 sceCtrlPeekLatch(u32 *latch) {
     u32 oldK1;
     s32 intr;
@@ -137,7 +137,7 @@ s32 sceCtrlPeekLatch(u32 *latch) {
 INCLUDE_ASM("nonmatchings/ctrl", sceCtrlPeekLatch);
 #endif
 
-#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 271)
+#if FW_VERSION < 271
 s32 sceCtrlReadLatch(u32 *latch) {
     u32 oldK1;
     s32 intr;
@@ -241,7 +241,7 @@ INCLUDE_ASM("nonmatchings/ctrl", sceCtrlSetIdleCancelThreshold);
 INCLUDE_ASM("nonmatchings/ctrl", sceCtrlGetIdleCancelThreshold);
 #endif
 
-#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 350)
+#if FW_VERSION < 350
 u32 sceCtrlSetButtonIntercept(u32 buttons, u32 mode) {
     s32 intr;
     s32 prev;
@@ -275,7 +275,7 @@ u32 sceCtrlSetButtonIntercept(u32 buttons, u32 mode) {
 INCLUDE_ASM("nonmatchings/ctrl", sceCtrlSetButtonIntercept);
 #endif
 
-#if FW_VERSION < 103 || FW_VERSION == 150
+#if FW_VERSION < 152
 s32 sceCtrlGetButtonIntercept(u32 mask) {
     s32 intr;
     s32 ret = 0;
@@ -406,10 +406,10 @@ s32 sceCtrlReadBufferNegative(void *arg0, s32 arg1) {
 
 #if FW_VERSION == 103
 s32 func_00001190(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_VFIELD(&D_00001D70, s32, 0xA44) = arg3;
-    D_00001D70.unkA38 = arg0;
-    D_00001D70.unkA3C = arg1;
-    D_00001D70.unkA40 = arg2;
+    D_00001D70.unkA40 = arg3;
+    D_00001D70.unkA34 = arg0;
+    D_00001D70.unkA38 = arg1;
+    D_00001D70.unkA3C = arg2;
     return 0;
 }
 #endif
@@ -419,9 +419,17 @@ INCLUDE_ASM("nonmatchings/ctrl", func_00001190);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/ctrl", sceCtrlSetSuspendingExtraSamples);
+s32 sceCtrlSetSuspendingExtraSamples(u32 arg0) {
+    if (arg0 >= 0x12DU) {
+        return 0x800001FE;
+    }
+    D_00001D70.unk1C_v150 = arg0;
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/ctrl", sceCtrlGetSuspendingExtraSamples);
+s32 sceCtrlGetSuspendingExtraSamples(void) {
+    return D_00001D70.unk1C_v150;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -603,7 +611,7 @@ s32 sceCtrl_driver_CC70B61E(void) {
 }
 #endif
 
-#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201) || (FW_VERSION >= 250 && FW_VERSION < 350)
+#if FW_VERSION < 201 || (FW_VERSION >= 250 && FW_VERSION < 350)
 s32 sceCtrlClearRapidFire(u32 slot) {
     if (slot >= 16) {
         return 0x80000102;
@@ -613,7 +621,7 @@ s32 sceCtrlClearRapidFire(u32 slot) {
 }
 #endif
 
-#if FW_VERSION == 103 || FW_VERSION >= 350
+#if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/ctrl", sceCtrlClearRapidFire);
 #endif
 
@@ -706,16 +714,12 @@ s32 func_00001220(void) {
 }
 #endif
 
-#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 s32 func_00001270(void) {
     D_00001D70.unk14 &= ~2;
     D_00001D70.unk10 = D_00001D70.unk8A;
     return 0;
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/ctrl", func_00001270);
 #endif
 
 #if FW_VERSION < 282
