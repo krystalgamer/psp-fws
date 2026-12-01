@@ -121,3 +121,4 @@ D_00003CF0_v350 = 0x00003CF0; // rom:0x3D90
 D_00003F38_v350 = 0x00003F38; // rom:0x3FD8
 D_00004098_v350 = 0x00004098; // rom:0x4138
 // shared names (tools/add_version.py) end
+_ZN14Class_00003CC0D0Ev = 0x00001490; // type:func

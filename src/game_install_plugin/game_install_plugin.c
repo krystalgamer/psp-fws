@@ -1,5 +1,6 @@
 /* lang: c++ */
-/* cflags: -Os */
+/* cflags: -Os -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "game_install_plugin_decls.h"
 
@@ -208,9 +209,7 @@ INCLUDE_ASM("nonmatchings/game_install_plugin", func_00001330);
 
 INCLUDE_ASM("nonmatchings/game_install_plugin", func_000013CC);
 
-void func_00001490(M2C_UNK **arg0) {
-    *arg0 = &D_00003CC0;
-    operator delete((void *) (arg0));
+Class_00003CC0::~Class_00003CC0() {
 }
 
 INCLUDE_ASM("nonmatchings/game_install_plugin", func_000014B8);
@@ -252,6 +251,8 @@ INCLUDE_ASM("nonmatchings/game_install_plugin", func_000016A4);
 INCLUDE_ASM("nonmatchings/game_install_plugin", func_00001710);
 
 INCLUDE_RODATA("nonmatchings/game_install_plugin", D_00003CC0);
+
+__asm__(".globl _ZTV14Class_00003CC0\n_ZTV14Class_00003CC0 = D_00003CC0 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/game_install_plugin", D_00003CC8);
 
