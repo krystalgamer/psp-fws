@@ -87,6 +87,13 @@ public:
     u8 unk0[0x30];
 };
 
+class CMutex {
+public:
+    void Lock() __asm__("func_000250D4");
+    void Unlock() __asm__("func_000250F0");
+    u8 unk0[0x20];
+};
+
 /* owners of a CMsgQue: post-a-message methods (classes not identified yet) */
 class MsvQueOwner_18700 {
 public:
@@ -102,8 +109,11 @@ public:
     s32 Post_000251DC(s32 a1) __asm__("func_000251DC");
     s32 Post_000234B0(s32 a1, s32 a2, s32 a3) __asm__("func_000234B0");
     s32 Post_000242AC(s32 a1, s32 a2, s32 a3) __asm__("func_000242AC");
+    s32 Post_00021ED0() __asm__("func_00021ED0");
     u8 unk0[0x14];
     CMsgQue que;
+    CMutex mutex;
+    s32 unk64;
 };
 
 class MsvQueOwner_30680 {
@@ -3743,6 +3753,7 @@ typedef struct Arr_00019414 Arr_00019414;
 typedef struct Arr_00019454 Arr_00019454;
 typedef struct Arr_000208C0 Arr_000208C0;
 typedef struct CMsgQue CMsgQue;
+typedef struct CMutex CMutex;
 typedef struct Class_00047050 Class_00047050;
 typedef struct Class_00047120 Class_00047120;
 typedef struct Class_00047548 Class_00047548;

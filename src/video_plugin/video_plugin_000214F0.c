@@ -8438,9 +8438,30 @@ s32 VidQueOwner_14::Post_000366B8() {
     que.Push(&msg);
     return 0;
 }
+#endif
 
+#if FW_VERSION == 100
+// symbol: func_000366F0
+s32 VidQueOwner_14::Post_000366F0() {
+    CMsg msg;
+
+    mutex.Lock();
+    unk64 = 0;
+    msg.type = 9;
+    msg.arg0 = 0;
+    msg.arg1 = 0;
+    msg.arg2 = 0;
+    que.Push(&msg);
+    mutex.Unlock();
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000366F0);
+#endif
 
+#if FW_VERSION < 201
 // symbol: func_00036758
 
 s32 VidQueOwner_14::Post_00036758() {
@@ -9911,6 +9932,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0003B394);
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0003B624);
 
 // symbol: func_0003B878
+
 s32 VidQueOwner_68::Post_0003B878() {
     CMsg msg;
 
