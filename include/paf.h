@@ -47,6 +47,8 @@ public:
     s32 refCount;
     int Lock(int);
     int Unlock();
+    enum PageMode {};
+    s32 GetActivePage(paf::Surface::PageMode) const;
 };
 
 /* intrusive smart pointer; the destructor releases inline, the constructor,
@@ -106,6 +108,7 @@ public:
     void RegistChild(paf::PhWidget*);
     int HandleFocusInEvent(paf::PhEvent*);
     void DrawThis();
+    void SetSize_ontimer(vec4 const&);
 };
 
 class View {

@@ -185,7 +185,15 @@ void paf::PhWidget::SetScale_ontimer(vec4 const& cxxp1) {
     func_000D89B0((s32) arg0, 1);
 }
 
-INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget15SetSize_ontimerERK4vec4);
+void paf::PhWidget::SetSize_ontimer(vec4 const &size) {
+    s32 p;
+
+    *(vec4 *) ((u8 *) this + 0x320) = size;
+    p = *(s32 *) ((u8 *) this + 0x1E8);
+    if (p != 0) {
+        M2C_FIELD(*(void **) p, void (**)(s32, vec4 const &), 0x6C)(p, size);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget14SetRot_ontimerERK4vec4PS0_i);
 
@@ -426,7 +434,16 @@ M2C_UNK _ZN3paf8PhWidget8GetStyleEiiR4vec4(void * self, s32 a1, s32 a2, void * a
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget10SetTextureERKNS_12SurfaceRCPtrINS_7SurfaceEEEi);
+int paf::PhWidget::SetTexture(paf::SurfaceRCPtr<paf::Surface> const &tex, int id) {
+    int r = 0;
+    s32 p = *(s32 *) ((u8 *) this + 0x1E8);
+
+    if (p != 0) {
+        r = M2C_FIELD(*(void **) p, int (**)(s32, paf::SurfaceRCPtr<paf::Surface> const &, int), 0x70)(p, tex, id);
+        func_000D76C8(this);
+    }
+    return r;
+}
 
 s32 _ZNK3paf8PhWidget10GetTextureERNS_12SurfaceRCPtrINS_7SurfaceEEEi(struct Unk_scePaf_4EA868E6_0 *arg0) {
     s32 var_v0;

@@ -101,7 +101,18 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf7PhXmBar10SetListNumEi);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F3100);
 
-INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf7PhXmBar19GetFocusedItemIndexEi);
+int paf::PhXmBar::GetFocusedItemIndex(int i) {
+    paf::PhXmList *list;
+
+    if (i < -1 || *(s32 *) ((u8 *) this + 0x334) - 1 < i) {
+        return -1;
+    }
+    if (i == -1) {
+        i = *(s32 *) ((u8 *) this + 0x338);
+    }
+    list = (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i];
+    return (*(s32 *) ((u8 *) list + 0x330) != 0) ? *(s32 *) ((u8 *) list + 0x33C) : -1;
+}
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F3180);
 
@@ -133,7 +144,23 @@ void paf::PhXmBar::InsertItem(int i, int j) {
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf7PhXmBar10InsertItemEii);
 #endif
 
-INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf7PhXmBar13SetFocusIndexEii);
+void paf::PhXmBar::SetFocusIndex(int i, int j) {
+    paf::PhXmList *list;
+
+    if (i < 0) {
+        i = 0;
+    } else {
+        s32 last = *(s32 *) ((u8 *) this + 0x334) - 1;
+        i = (last < i) ? last : i;
+    }
+    if (j < 0) {
+        return;
+    }
+    list = (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i];
+    if (j < *(s32 *) ((u8 *) list + 0x330)) {
+        list->Redraw(j);
+    }
+}
 
 void paf::PhXmBar::ScrollUp(float t, paf::PhEvent *e) {
     (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[*(s32 *) ((u8 *) this + 0x338)]->ScrollUp(t, e);

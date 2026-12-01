@@ -92,7 +92,25 @@ void func_000DA8C4(M2C_UNK **arg0) {
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf8PhButton18HandleKeycodeEventEPNS_7PhEventE);
 
-INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf8PhButton22HandleFocusSwitchEventEPNS_7PhEventE);
+s32 paf::PhButton::HandleFocusSwitchEvent(paf::PhEvent *e) {
+    u8 dir = *((u8 *) e + 8);
+
+    if (dir != 0) {
+        if (dir < 3) {
+            goto one;
+        }
+        if (dir < 5) {
+            *((u8 *) this + 0x330) = 2;
+        }
+    }
+    goto done;
+one:
+    *((u8 *) this + 0x330) = 1;
+done:
+    ((paf::PhWidget *) this)->paf::PhWidget::HandleFocusSwitchEvent(e);
+    *((u8 *) this + 0x330) = 0;
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf8PhButton19HandleFocusOutEventEPNS_7PhEventE);
 

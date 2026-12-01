@@ -290,7 +290,12 @@ __asm__(".globl _ZTV14Class_0019D390\n_ZTV14Class_0019D390 = D_0019D390 - 8\n");
 #endif
 
 #if FW_VERSION < 270
-INCLUDE_ASM("nonmatchings/paf_11BFC0", _ZNK3paf7Surface13GetActivePageENS0_8PageModeE);
+s32 paf::Surface::GetActivePage(paf::Surface::PageMode mode) const {
+    if (mode == 1) {
+        return *(s32 *) ((u8 *) this + 0x50);
+    }
+    return *(s32 *) ((u8 *) this + 0x4C);
+}
 #endif
 
 #if FW_VERSION == 282

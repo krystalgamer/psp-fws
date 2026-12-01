@@ -103,9 +103,18 @@ void paf::PhApplication::StartDispList() {
 }
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION < 200
+void paf::PhApplication::FinishDispList() {
+    func_0011A204();
+    func_0011A588(0, 0);
+}
+#endif
+
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0C31CC", _ZN3paf13PhApplication14FinishDispListEv);
-#else
+#endif
+
+#if FW_VERSION == 282
 void paf::PhApplication::FinishDispList() {
     sceGuFinish();
     sceGuSync(0, 0);
@@ -384,4 +393,3 @@ paf::PhEvent::PhEvent() {
     this->unk8 = 0;
     this->unk1C = 0;
 }
-
