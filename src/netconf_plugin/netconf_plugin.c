@@ -911,8 +911,8 @@ void func_0000222C(void) {
             func_000022B4();
         }
         func_00003680((s32) &D_00025DC0, 0);
-        func_0000331C((s32) &D_00025DC4, (s32) &D_0001EE70);
-        func_0000331C((s32) &D_00025DD0, (s32) &D_0001EE70);
+        ((VWStr *) (s32) &D_00025DC4)->Assign((const u16 *) (s32) &D_0001EE70);
+        ((VWStr *) (s32) &D_00025DD0)->Assign((const u16 *) (s32) &D_0001EE70);
     }
 }
 #endif
@@ -926,8 +926,8 @@ void func_0000222C(void) {
             func_000022B4();
         }
         func_00003680((s32) &D_00024850, 0);
-        func_0000331C((s32) &D_00024854, (s32) &D_0001EE70);
-        func_0000331C((s32) &D_00024860, (s32) &D_0001EE70);
+        ((VWStr *) (s32) &D_00024854)->Assign((const u16 *) (s32) &D_0001EE70);
+        ((VWStr *) (s32) &D_00024860)->Assign((const u16 *) (s32) &D_0001EE70);
     }
 }
 #endif
@@ -1195,7 +1195,19 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00003680);
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000336C);
 
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000331C);
+#if FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260 || FW_VERSION == 271 || FW_VERSION == 282 || FW_VERSION == 300 || FW_VERSION == 301 || FW_VERSION == 302 || FW_VERSION == 303 || FW_VERSION == 310 || FW_VERSION == 311 || FW_VERSION == 330 || FW_VERSION == 340 || FW_VERSION == 350 || FW_VERSION == 351 || FW_VERSION == 352
+INCLUDE_ASM("nonmatchings/netconf_plugin", _ZN5VWStr6AssignEPKt);
+#else
+void VWStr::Assign(const u16 *s) {
+    s32 n;
+
+    n = 0;
+    if (s != NULL) {
+        n = sce_paf_private_wcslen((s32) s);
+    }
+    Assign(s, n);
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000037E4);
 
@@ -2818,7 +2830,19 @@ Str_000032EC::~Str_000032EC() {
     }
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000331C);
+#if FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260 || FW_VERSION == 271 || FW_VERSION == 282 || FW_VERSION == 300 || FW_VERSION == 301 || FW_VERSION == 302 || FW_VERSION == 303 || FW_VERSION == 310 || FW_VERSION == 311 || FW_VERSION == 330 || FW_VERSION == 340 || FW_VERSION == 350 || FW_VERSION == 351 || FW_VERSION == 352
+INCLUDE_ASM("nonmatchings/netconf_plugin", _ZN5VWStr6AssignEPKt);
+#else
+void VWStr::Assign(const u16 *s) {
+    s32 n;
+
+    n = 0;
+    if (s != NULL) {
+        n = sce_paf_private_wcslen((s32) s);
+    }
+    Assign(s, n);
+}
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -4475,8 +4499,8 @@ void func_00002F20(void) {
             func_00005A9C();
         }
         func_000067E0((s32) &D_0002065C, 0);
-        func_0000331C((s32) &D_00020660, (s32) &D_0001CF8C);
-        func_0000331C((s32) &D_0002066C, (s32) &D_0001CF8C);
+        ((VWStr *) (s32) &D_00020660)->Assign((const u16 *) (s32) &D_0001CF8C);
+        ((VWStr *) (s32) &D_0002066C)->Assign((const u16 *) (s32) &D_0001CF8C);
     }
 }
 #endif
@@ -4494,8 +4518,8 @@ void func_00002F20(void) {
             func_00005A9C();
         }
         func_000067E0((s32) &D_0002065C, 0);
-        func_0000331C((s32) &D_00020660, (s32) &D_0001CF8C);
-        func_0000331C((s32) &D_0002066C, (s32) &D_0001CF8C);
+        ((VWStr *) (s32) &D_00020660)->Assign((const u16 *) (s32) &D_0001CF8C);
+        ((VWStr *) (s32) &D_0002066C)->Assign((const u16 *) (s32) &D_0001CF8C);
     }
 }
 #endif
@@ -4509,8 +4533,8 @@ void func_00002F20(void) {
             func_00005A9C();
         }
         func_000067E0((s32) &D_0002065C, 0);
-        func_0000331C((s32) &D_00020660, (s32) &D_0001CF8C);
-        func_0000331C((s32) &D_0002066C, (s32) &D_0001CF8C);
+        ((VWStr *) (s32) &D_00020660)->Assign((const u16 *) (s32) &D_0001CF8C);
+        ((VWStr *) (s32) &D_0002066C)->Assign((const u16 *) (s32) &D_0001CF8C);
     }
 }
 #endif
@@ -4524,8 +4548,8 @@ void func_00005A14(void) {
             func_00005A9C();
         }
         func_000067E0((s32) &D_0002065C, 0);
-        func_0000331C((s32) &D_00020660, (s32) &D_0001CF8C);
-        func_0000331C((s32) &D_0002066C, (s32) &D_0001CF8C);
+        ((VWStr *) (s32) &D_00020660)->Assign((const u16 *) (s32) &D_0001CF8C);
+        ((VWStr *) (s32) &D_0002066C)->Assign((const u16 *) (s32) &D_0001CF8C);
     }
 }
 #endif
@@ -4838,7 +4862,19 @@ VWStr &VWStr::operator=(const VWStr &o) {
     return *this;
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000331C);
+#if FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260 || FW_VERSION == 271 || FW_VERSION == 282 || FW_VERSION == 300 || FW_VERSION == 301 || FW_VERSION == 302 || FW_VERSION == 303 || FW_VERSION == 310 || FW_VERSION == 311 || FW_VERSION == 330 || FW_VERSION == 340 || FW_VERSION == 350 || FW_VERSION == 351 || FW_VERSION == 352
+INCLUDE_ASM("nonmatchings/netconf_plugin", _ZN5VWStr6AssignEPKt);
+#else
+void VWStr::Assign(const u16 *s) {
+    s32 n;
+
+    n = 0;
+    if (s != NULL) {
+        n = sce_paf_private_wcslen((s32) s);
+    }
+    Assign(s, n);
+}
+#endif
 #endif
 
 #if FW_VERSION < 282
