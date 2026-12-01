@@ -731,7 +731,66 @@ void PartitionServiceInit(void) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/sysmem", func_00001244);
+extern char D_0000DE5C[];
+extern char D_0000DE6C[];
+s32 func_00001BCC(SceSysmemMemoryPartition *part, u32 arg1, u32 arg2, u32 arg3);
+
+/* PartitionInit (func_00001630), also inlined into func_00001244 */
+static inline __attribute__((always_inline)) void partitionInit(SceSysmemMemoryPartition *part) {
+    SceSysmemCtlBlk *ctl;
+    s32 i;
+    if (part->size == 0) {
+        return;
+    }
+    {
+        s32 ok = (part != NULL);
+        if (!ok) {
+            Kprintf(D_0000AEE4, D_0000AED8, D_0000DE5C, 339);
+            sceKernelAssert(ok, 0);
+        }
+    }
+    ctl = part->firstCtlBlk;
+    ctl->next = NULL;
+    for (i = 0; i < 20; i++) {
+        ctl->segs[i].next = &ctl->segs[i + 1];
+        ctl->segs[i].word4 = 0;
+        ctl->segs[i].word8 = 0;
+    }
+    ctl->segs[19].next = NULL;
+    {
+        /* bitfield update with the Allegrex builtin: 1.50 is not built -mext */
+        u32 w = ctl->segs[0].word8;
+
+        w = __builtin_allegrex_ins(w, part->size >> 8, 2, 30);
+        ctl->segs[0].word8 = w;
+    }
+    part->ctlBlkCount = 1;
+}
+
+SceUID func_00001244(const char *name, u32 arg1, u32 arg2, u32 arg3) {
+    SceSysmemUidCB *uid;
+    SceSysmemMemoryPartition *part;
+    s32 oldIntr;
+    s32 ret;
+
+    oldIntr = suspendIntr();
+    ret = sceKernelCreateUID(g_PartType, name, k1IsUserMode() ? 0xFF : 0, &uid);
+    if (ret != 0) {
+        resumeIntr(oldIntr);
+        return ret;
+    }
+    part = UID_CB_TO_DATA(uid, g_PartType, SceSysmemMemoryPartition);
+    if (func_00001BCC(part, arg1, arg2, arg3) != 0) {
+        Kprintf(D_0000DE6C, "sceKernelCreateMemoryPartition");
+        sceKernelDeleteUID(uid->uid);
+        resumeIntr(oldIntr);
+        return 0x800200D5;
+    }
+    if (arg3 != 0)
+        partitionInit(part);
+    resumeIntr(oldIntr);
+    return uid->uid;
+}
 
 INCLUDE_RODATA("nonmatchings/sysmem", D_0000DE5C);
 
@@ -843,36 +902,8 @@ INCLUDE_ASM("nonmatchings/sysmem", PartitionQueryMaxFreeMemSize);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-extern char D_0000DE5C[];
 void func_00001630(SceSysmemMemoryPartition *part) {
-    SceSysmemCtlBlk *ctl;
-    s32 i;
-    if (part->size == 0) {
-        return;
-    }
-    {
-        s32 ok = (part != NULL);
-        if (!ok) {
-            Kprintf(D_0000AEE4, D_0000AED8, D_0000DE5C, 339);
-            sceKernelAssert(ok, 0);
-        }
-    }
-    ctl = part->firstCtlBlk;
-    ctl->next = NULL;
-    for (i = 0; i < 20; i++) {
-        ctl->segs[i].next = &ctl->segs[i + 1];
-        ctl->segs[i].word4 = 0;
-        ctl->segs[i].word8 = 0;
-    }
-    ctl->segs[19].next = NULL;
-    {
-        /* bitfield update with the Allegrex builtin: 1.50 is not built -mext */
-        u32 w = ctl->segs[0].word8;
-
-        w = __builtin_allegrex_ins(w, part->size >> 8, 2, 30);
-        ctl->segs[0].word8 = w;
-    }
-    part->ctlBlkCount = 1;
+    partitionInit(part);
 }
 #endif
 
