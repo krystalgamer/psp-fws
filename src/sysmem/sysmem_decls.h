@@ -261,11 +261,14 @@ extern M2C_UNK D_0000D484;
 #if FW_VERSION == 152 || FW_VERSION == 151 || FW_VERSION == 150
 extern M2C_UNK D_0000D4D4;
 #endif
+extern char D_0000E5E0[];
+extern char D_0000E620[];
 extern char D_0000EABC[];
 extern char D_0000EAF8[];
 extern char D_0000EB1C[];
 extern char D_0000ECFC[];
 extern SceSysmemUidLookupFunc D_0000F390[];
+extern SceSysmemUidLookupFunc D_0000F3A0[];
 extern SceSysmemUidLookupFunc D_0000F3C0[];
 extern M2C_UNK D_0000F3F0;
 extern SceSysmemUidLookupFunc D_0000F448[];
@@ -437,8 +440,10 @@ SceUID func_00001DC8(u32 addr);
 void *func_00001EAC(SceSysmemMemoryPartition *part, s32 type, u32 size, u32 addr);
 void func_00002EC4(s32 arg0, s32 arg1);
 void *func_000031E4(SceSysmemMemoryPartition *part, s32 type, u32 size, u32 addr);
+void func_000032A0(SceSysmemMemoryPartition *part);
 void func_0000373C(void);
 void func_00003BC4(SceSysmemMemoryPartition *part);
+s32 func_00003D28(SceSysmemMemoryPartition *part, void *addr);
 s32 func_00003D50(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
 s32 func_00003ED4(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
 s32 func_00003F14(SceUID id);

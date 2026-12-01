@@ -1221,7 +1221,18 @@ INCLUDE_ASM("nonmatchings/sysmem", SysMemForKernel_2F3B7611);
 INCLUDE_ASM("nonmatchings/sysmem", func_00002D28);
 
 INCLUDE_ASM("nonmatchings/sysmem", func_000032A0);
+#endif
 
+#if FW_VERSION == 150
+void func_000033E4(void) {
+    if (sceKernelCreateUIDtype("SceSysMemMemoryBlock", sizeof(SceSysmemMemoryBlock), D_0000F3A0, NULL, &g_MemBlockType) != 0) {
+        Kprintf(D_0000B174, D_0000B194, "MemoryBlockServiceInit", 74);
+        sceKernelAssert(0, 0);
+    }
+}
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysmem", func_000033E4);
 #endif
 
@@ -1247,7 +1258,24 @@ void *func_00001EAC(SceSysmemMemoryPartition *part, s32 type, u32 size, u32 addr
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysmem", func_00001EAC);
+void *func_00001EAC(SceSysmemMemoryPartition *part, s32 type, u32 size, u32 addr) {
+    void *ret;
+
+    if (type == 2 && (addr & 0xFF) != 0) {
+        u32 start = (addr >> 8) << 8;
+        u32 end = ((addr + size + 0xFF) >> 8) << 8;
+
+        size = end - start;
+        addr = start;
+        memoryAssert((addr & 0xFF) == 0, D_0000B194, D_0000B19C, 165);
+        memoryAssert((size & 0xFF) == 0, D_0000B194, D_0000B19C, 166);
+    }
+    ret = func_00002D28(part, type, size, addr);
+    if (ret == NULL)
+        return NULL;
+    func_000032A0(part);
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 201
@@ -1445,9 +1473,35 @@ s32 _FreePartitionMemory(void *addr) {
     }
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/sysmem", _FreePartitionMemory);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 _FreePartitionMemory(void *addr) {
+    SceSysmemMemoryPartition *kpart = MpidToCB(1);
+    SceSysmemMemoryPartition *part = AddrToCB((u32)addr);
+    SceSysmemCtlBlk *ctl;
+    s32 ret;
+    if (part == kpart) {
+        for (ctl = part->firstCtlBlk; ctl != NULL; ctl = ctl->next) {
+            if (addr == ctl) {
+                Kprintf(D_0000E5E0, D_0000E620, 543, addr);
+                return 0x80020001;
+            }
+        }
+    }
+    ret = func_00003D28(part, addr);
+    if (ret == 0) {
+        func_000032A0(part);
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/sysmem", _FreePartitionMemory);
+#endif
+
+#if FW_VERSION >= 150
 s32 sceKernelFreePartitionMemory(SceUID id) {
     SceSysmemUidCB *uid;
     s32 oldIntr = suspendIntr();
@@ -1460,9 +1514,7 @@ s32 sceKernelFreePartitionMemory(SceUID id) {
     resumeIntr(oldIntr);
     return ret;
 }
-#endif
-
-#if FW_VERSION < 150
+#else
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelFreePartitionMemory);
 #endif
 
