@@ -385,7 +385,26 @@ s32 func_00004444(void) {
 
 INCLUDE_ASM("nonmatchings/reboot_002D0C", func_0000444C);
 
-INCLUDE_ASM("nonmatchings/reboot_002D0C", func_000044D0);
+void func_000044D0(void *p, s32 c)
+{
+    struct { s16 fd; s16 cnt; u8 data[0x100]; } *b = p;
+
+    if (c == 0x200) {
+        b->cnt = 0;
+        return;
+    }
+    if (c == 0x201) {
+        if (b->cnt > 0)
+            func_000043FC(b->fd, (s32)b->data, b->cnt);
+        return;
+    }
+    b->cnt++;
+    b->data[b->cnt - 1] = c;
+    if (b->cnt == 0xFF) {
+        b->cnt = 0;
+        func_000043FC(b->fd, (s32)b->data, 0xFF);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/reboot_002D0C", func_00004558);
 

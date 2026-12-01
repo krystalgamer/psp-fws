@@ -1653,7 +1653,23 @@ s32 func_000128FC(u32 ppn)
 #else
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_000128FC);
 
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_000128D4);
+s32 func_000128D4(void) {
+    s32 i;
+    s32 count = 0;
+    s32 ret;
+
+    for (i = 0; i < (s32)D_00018BCC.totalBlocks; i++) {
+        ret = sceNandEraseBlockWithRetry(i * D_00018BCC.pagesPerBlock);
+        if (ret < 0) {
+            count++;
+        }
+        if (ret == 0x80230007) {
+            count = 0x80230007;
+            break;
+        }
+    }
+    return count;
+}
 #endif
 
 #if FW_VERSION == 100
