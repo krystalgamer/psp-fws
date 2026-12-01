@@ -344,7 +344,19 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000573C);
 #endif
 
 #if FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00005B6C);
+void Arr_00005B6C::Clear() {
+    VArrElem *p = this->data;
+
+    if (p != NULL) {
+        for (s32 i = 0; i < this->count; i++) {
+            p[i].~VArrElem();
+        }
+        sce_paf_private_free2(p);
+        this->data = NULL;
+        this->count = 0;
+        this->capacity = 0;
+    }
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
