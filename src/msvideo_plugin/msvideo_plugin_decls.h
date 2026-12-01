@@ -1557,6 +1557,24 @@ struct D_00065E24_s {
 #endif
 
 #ifdef __cplusplus
+/* a reference-counted object held by paf::SurfaceRCPtr (real class unknown; AddRef func_00002888) */
+class Rc_00002888 {
+public:
+    virtual ~Rc_00002888();
+    s32 refCount;
+};
+#endif
+
+#ifdef __cplusplus
+/* a reference-counted object held by paf::SurfaceRCPtr (real class unknown; AddRef func_000202B8) */
+class Rc_000202B8 {
+public:
+    virtual ~Rc_000202B8();
+    s32 refCount;
+};
+#endif
+
+#ifdef __cplusplus
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
 class Str_000069E4 {
 public:
@@ -3761,6 +3779,8 @@ typedef struct PhApplication PhApplication;
 typedef struct PhButton PhButton;
 typedef struct PhHandler PhHandler;
 typedef struct PhSRender PhSRender;
+typedef struct Rc_00002888 Rc_00002888;
+typedef struct Rc_000202B8 Rc_000202B8;
 typedef struct Str_000069E4 Str_000069E4;
 typedef struct Str_00006A14 Str_00006A14;
 typedef struct VStr VStr;
@@ -4368,6 +4388,12 @@ struct PhHandler {
     void *vptr;
 };
 struct PhSRender {
+    void *vptr;
+};
+struct Rc_00002888 {
+    void *vptr;
+};
+struct Rc_000202B8 {
     void *vptr;
 };
 struct Str_000069E4 {
