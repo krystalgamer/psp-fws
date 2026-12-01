@@ -29,7 +29,18 @@ s32 sceUmdManLPNNegateWakeup(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/umdman_lpn", func_00008D94);
+s32 func_00008D94(SceUmdDrive *drive) {
+    u8 buf[0x38];
+    s32 ret;
+
+    if (drive == NULL)
+        return 0x80010016;
+    ret = sceUmdManGetInquiry(drive, 0x38, buf);
+    if (ret != 0)
+        return ret;
+    D_00019940 = *(UmdInquiryId *)(buf + 0x24);
+    return ret;
+}
 
 M2C_UNK *func_00008E58(void) {
     return &D_00019940;
@@ -126,9 +137,38 @@ INCLUDE_RODATA("nonmatchings/umdman_lpn", D_0000FE00);
 
 INCLUDE_RODATA("nonmatchings/umdman_lpn", D_0000FE28);
 
-INCLUDE_ASM("nonmatchings/umdman_lpn", func_00009EA4);
+s32 func_00009EA4(void) {
+    static const char fmt[] = "%sERROR: %s: sceKernelRegisterSubIntrHandler(%x)\n";
+    s32 ret;
 
-INCLUDE_ASM("nonmatchings/umdman_lpn", func_00009F58);
+    ret = sceKernelRegisterSubIntrHandler(4, 0x18, func_0000ADBC, NULL);
+    if (ret < 0) {
+        Kprintf(fmt, &D_0000FDB0, "_sceUmdManGpioIntrInit", ret);
+        return ret;
+    }
+    ret = sceKernelRegisterSubIntrHandler(4, 0x1A, func_0000A024, NULL);
+    if (ret < 0) {
+        Kprintf(fmt, &D_0000FDB0, "_sceUmdManGpioIntrInit", ret);
+        return ret;
+    }
+    func_0000A364_v150();
+    return ret;
+}
+
+s32 func_00009F58(void) {
+    s32 ret;
+
+    ret = func_0000A484();
+    if (ret < 0)
+        Kprintf("%sERROR: %s: _sceUmdManUnuseUMDDetectIntr(%x)\n", &D_0000FDB0, "_sceUmdManGpioSetupTerm", ret);
+    ret = func_0000A604();
+    if (ret < 0)
+        Kprintf("%sERROR: %s: _sceUmdManUnuseLeptonWakeupIntr(%x)\n", &D_0000FDB0, "_sceUmdManGpioSetupTerm", ret);
+    ret = func_0000A574();
+    if (ret < 0)
+        Kprintf("%sERROR: %s: _sceUmdManUnuseLeptonAliveIntr(%x)\n", &D_0000FDB0, "_sceUmdManGpioSetupTerm", ret);
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/umdman_lpn", func_0000A024);
 
@@ -166,7 +206,23 @@ s32 func_0000A364_v150(void) {
 
 INCLUDE_RODATA("nonmatchings/umdman_lpn", D_0000FFE8);
 
-INCLUDE_ASM("nonmatchings/umdman_lpn", func_0000A3DC);
+s32 func_0000A3DC(void) {
+    s32 intr;
+    s32 ret;
+
+    intr = sceKernelCpuSuspendIntr();
+    ret = sceGpioSetPortMode(0x1A, 1);
+    if (ret < 0) {
+        Kprintf(&D_0000FFE8, &D_0000FDB0, "_sceUmdManUseUMDDetectIntr", ret);
+    } else {
+        ret = sceGpioSetIntrMode(0x1A, 4);
+        if (ret < 0) {
+            Kprintf(&D_0001002C, &D_0000FDB0, "_sceUmdManUseUMDDetectIntr", ret);
+        }
+    }
+    sceKernelCpuResumeIntr(intr);
+    return ret;
+}
 
 s32 func_0000A484(void) {
     s32 temp_s0;
@@ -180,7 +236,23 @@ s32 func_0000A484(void) {
 
 INCLUDE_RODATA("nonmatchings/umdman_lpn", D_0001002C);
 
-INCLUDE_ASM("nonmatchings/umdman_lpn", func_0000A4CC);
+s32 func_0000A4CC(void) {
+    s32 intr;
+    s32 ret;
+
+    intr = sceKernelCpuSuspendIntr();
+    ret = sceGpioSetPortMode(0x18, 1);
+    if (ret < 0) {
+        Kprintf(&D_0000FFE8, &D_0000FDB0, "_sceUmdManUseLeptonAliveIntr", ret);
+    } else {
+        ret = sceGpioSetIntrMode(0x18, 4);
+        if (ret < 0) {
+            Kprintf(&D_0001002C, &D_0000FDB0, "_sceUmdManUseLeptonAliveIntr", ret);
+        }
+    }
+    sceKernelCpuResumeIntr(intr);
+    return ret;
+}
 
 s32 func_0000A574(void) {
     s32 temp_s0;
@@ -285,9 +357,39 @@ INCLUDE_RODATA("nonmatchings/umdman_lpn", D_000100BC);
 
 INCLUDE_RODATA("nonmatchings/umdman_lpn", D_000100DC);
 
-INCLUDE_ASM("nonmatchings/umdman_lpn", func_0000A938);
+s32 func_0000A938(void) {
+    s32 intr;
+    s32 ret;
 
-INCLUDE_ASM("nonmatchings/umdman_lpn", func_0000A9F0);
+    intr = sceKernelCpuSuspendIntr();
+    ret = sceKernelDisableSubIntr(4, 0x18);
+    if (ret < 0) {
+        Kprintf(&D_0000FF9C, &D_0000FDB0, "_sceUmdManGpioIntrStop", ret);
+    }
+    ret = sceKernelDisableSubIntr(4, 0x1A);
+    if (ret < 0) {
+        Kprintf(&D_0000FF9C, &D_0000FDB0, "_sceUmdManGpioIntrStop", ret);
+    }
+    sceKernelCpuResumeIntr(intr);
+    return ret;
+}
+
+s32 func_0000A9F0(void) {
+    s32 intr;
+    s32 ret;
+
+    intr = sceKernelCpuSuspendIntr();
+    ret = sceKernelReleaseSubIntrHandler(4, 0x18);
+    if (ret < 0) {
+        Kprintf(&D_00010140, &D_0000FDB0, &D_00010128, ret);
+    }
+    ret = sceKernelReleaseSubIntrHandler(4, 0x1A);
+    if (ret < 0) {
+        Kprintf(&D_00010140, &D_0000FDB0, &D_00010128, ret);
+    }
+    sceKernelCpuResumeIntr(intr);
+    return ret;
+}
 
 void func_0000AAA8(s32 arg0) {
     func_00007AF0(~arg0 & 0xFFFF);
@@ -412,7 +514,30 @@ INCLUDE_ASM("nonmatchings/umdman_lpn", module_reboot_before);
 
 INCLUDE_ASM("nonmatchings/umdman_lpn", func_0000B39C);
 
-INCLUDE_ASM("nonmatchings/umdman_lpn", func_0000B500);
+s32 func_0000B500(s32 arg) {
+    func_0000BA08(0);
+    if (func_00009CAC() == 1) {
+        if (arg == 0) {
+            sceUmdClearDriveStatus(0x34);
+            func_000002AC(8);
+            func_0000DBC0(0x200, -1);
+        } else {
+            sceUmdClearDriveStatus(0x20);
+            if (sceUmdManGetReadyFlag() == 1)
+                func_000002AC(0x12);
+            else
+                func_000002AC(8);
+        }
+    } else if (arg == 1) {
+        sceUmdClearDriveStatus(0x30);
+        func_000002AC(8);
+        func_0000DBC0(0x100, -1);
+    } else {
+        sceUmdClearDriveStatus(0x30);
+        func_000002AC(8);
+    }
+    return 0;
+}
 
 s32 sceUmdManMediaPresent(s32 unused) {
     if (sceUmdManGetIntrStateFlag() & 0xD)
@@ -526,7 +651,21 @@ s32 func_0000BCF4(void) {
     return D_00019B40;
 }
 
-INCLUDE_ASM("nonmatchings/umdman_lpn", func_0000BD00);
+s32 func_0000BD00(void) {
+    s32 thid;
+
+    D_00019B58 = 0xD;
+    if (sceAtaIsDvdDrive() == 0)
+        return 0;
+    thid = sceKernelCreateThread("SceUmdManDvd", func_0000C000, D_00019B58, 0x800, 0x200001, NULL);
+    if (thid < 0) {
+        Kprintf(&D_00010294, &D_00010288, &D_000102C8, thid);
+        return thid;
+    }
+    D_00019B54 = thid;
+    sceKernelStartThread(thid, 0, NULL);
+    return 0;
+}
 
 s32 func_0000BDB8(s32 *info) {
     if (info == NULL)
@@ -553,7 +692,20 @@ s32 func_0000BE14(s32 *info) {
 
 INCLUDE_ASM("nonmatchings/umdman_lpn", func_0000BE7C);
 
-INCLUDE_ASM("nonmatchings/umdman_lpn", sceUmdMan_driver_77E6C03A);
+s32 sceUmdMan_driver_77E6C03A(s32 cb, s32 arg) {
+    s32 intr;
+
+    if (cb == 0)
+        return 0x80010016;
+    intr = sceKernelCpuSuspendIntr();
+    D_00019B5C = pspGetGp();
+    D_00019B60 = arg;
+    D_00019B44 = cb;
+    sceKernelCpuResumeIntr(intr);
+    if (sceAtaIsDvdDrive() != 0)
+        sceKernelSetEventFlag(func_00001B54(), 0x10);
+    return 0;
+}
 
 INCLUDE_RODATA("nonmatchings/umdman_lpn", D_00010288);
 
@@ -563,7 +715,23 @@ INCLUDE_RODATA("nonmatchings/umdman_lpn", D_000102C8);
 
 INCLUDE_ASM("nonmatchings/umdman_lpn", func_0000C000);
 
-INCLUDE_ASM("nonmatchings/umdman_lpn", func_0000C0F8);
+s32 func_0000C0F8(s32 arg) {
+    SceUmdDrive *drive;
+    s32 ret;
+
+    if (func_00002714() == 0) {
+        drive = (SceUmdDrive *)sceUmdManStart(arg);
+        if (drive == NULL)
+            return 0x80010016;
+        sceAtaScanDevice(drive->ataDrive);
+        sceAtaSelectDevice(drive->ataDrive->driveId);
+        func_00001BD8(1);
+    }
+    sceAta_driver_C144826E(func_00001CAC);
+    ret = func_0000B714(arg);
+    func_00001BD8(1);
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/umdman_lpn", func_0000C184);
 

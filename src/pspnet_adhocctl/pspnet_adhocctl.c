@@ -529,7 +529,22 @@ end:
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetThreadExitDeleteEventFlag);
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 150 && FW_VERSION < 201
+int sceNetAdhocctlAddInternalHandler(sceNetAdhocctlHandler handler, void *arg)
+{
+	int ret;
+
+	ret = ERR_NOT_INITIALIZED;
+	if (D_000062B0 != 0) {
+		ret = ERR_INVALID_ARG;
+		if (handler != NULL)
+			ret = func_000024FC(handler, arg);
+	}
+	return ret;
+}
+#endif
+
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", sceNetAdhocctlAddInternalHandler);
 #endif
 
@@ -737,7 +752,23 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00001BBC);
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00001DA4);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_00001558(struct adhocctl_ctx *p)
+{
+	int unk;
+
+	_sce_pspnet_adhoc_prp_stop();
+	sceNetConfigSetIfEventFlag(&D_0000610C, 0, 0);
+	unk = 0;
+	sceNetConfig80211LeaveRequest(&D_0000610C, &unk);
+	sceNetConfigDownInterface(&D_0000610C);
+	sceWlanDevDetach();
+	p->unk24 = 0;
+	p->state = 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00001558);
 #endif
 
@@ -754,7 +785,30 @@ INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_0000610C);
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00001BD4);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 102 && FW_VERSION < 201
+int func_00001498(s32 arg0, s32 arg1, int *channel)
+{
+	int val;
+	int ret;
+
+	func_00004A64((void *)arg1, 0, 0x21);
+	ret = sceUtilityGetSystemParamInt(2, &val);
+	if (ret < 0)
+		return ret;
+	if (val == 11 || val == 6) {
+		*channel = val;
+	} else if (val == 1) {
+		*channel = val;
+	} else {
+		*channel = 11;
+	}
+	if ((u32)(*channel - 1) >= 14)
+		return 0x80410B81;
+	return func_000015AC(arg0, arg1, 0x4C, arg0 + 0x28);
+}
+#endif
+
+#if FW_VERSION == 100 || (FW_VERSION >= 201 && FW_VERSION < 282)
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00001498);
 #endif
 
@@ -915,11 +969,33 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000018F8);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_000018F8(void)
+{
+	struct adhocctl_ctx *p = (struct adhocctl_ctx *)&D_00005BE4;
+
+	if (p->unk28_150 != 0)
+		return 0x80410B10;
+	p->unk28_150 = 1;
+	sceKernelSetEventFlag(p->evf, 0x200);
+	sceKernelWaitThreadEnd(p->thid, NULL);
+	sceNetFreeThreadinfo(p->thid);
+	sceKernelTerminateThread(p->thid);
+	sceKernelDeleteThread(p->thid);
+	if (p->evf >= 0) {
+		sceKernelDeleteEventFlag(p->evf);
+		p->evf = -1;
+	}
+	func_00004E78();
+	sceNetAdhocAuthTerm();
+	p->unk28_150 = 0;
+	return 0;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000018F8);
+
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00002320);
 #endif
 
@@ -1100,7 +1176,36 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00002BDC);
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00002C70);
 #endif
 
-#if FW_VERSION < 201 || FW_VERSION >= 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+int func_00002D28(const struct SceNetAdhocctlGroupName *group_name, int num, const struct SceNetEtherAddr *macs, const struct gm_param *param, int timeout, int flags)
+{
+	struct adhocctl_ctx *p = (struct adhocctl_ctx *)&D_00005BE4;
+	struct gm_request *gm = &D_00006AD8;
+	int ret;
+
+	ret = ERR_BUSY;
+	if (p->busy != 0)
+		goto end;
+	p->busy = 1;
+	if (group_name != NULL)
+		p->group_name = *group_name;
+	else
+		__builtin_memset(&p->group_name, 0, sizeof(p->group_name));
+	gm->num = num;
+	func_00004A30(gm->macs, macs, num * sizeof(struct SceNetEtherAddr));
+	gm->param = *param;
+	*(u16 *)&gm->param.data[0x2E] = 0x10;
+	sceNetAdhocAuth_lib_312BD812(&gm->param.data[0x30]);
+	gm->timeout = timeout;
+	gm->flags = flags;
+	sceKernelSetEventFlag(p->evf, 0x10);
+	ret = 0;
+end:
+	return ret;
+}
+#endif
+
+#if FW_VERSION < 150 || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00002D28);
 #endif
 
@@ -1638,7 +1743,20 @@ int func_000025E0(int event, int error)
 	return 0;
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00002650);
+s32 func_00002650(void *arg0)
+{
+	struct gm_request *gm = &D_00006AD8;
+	int ret;
+
+	ret = 0;
+	if (D_00006400 != 3) {
+		ret = ERR_NOT_ENTER_GAMEMODE;
+		goto end;
+	}
+	*(struct gm_param *)arg0 = gm->param;
+end:
+	return ret;
+}
 
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000026FC);
 #endif
@@ -1871,11 +1989,33 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000042E4);
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00004730);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000047F4);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_000047F4(struct adhocctl_ctx *p, u8 *info)
+{
+	int unk;
+
+	unk = 0;
+	sceNetConfig80211LeaveRequest(D_00006284, &unk);
+	sceNetAdhocAuth_lib_72AAC6D3(0, 0);
+	_sce_pspnet_adhoc_prp_stop();
+	sceNetConfigSetIfEventFlag(D_00006284, 0, 0);
+	unk = 0;
+	sceNetConfig80211LeaveRequest(D_00006284, &unk);
+	if (*(u32 *)(info + 0xB8) & 2) {
+		sceWlanDrv_lib_5BAA1FE5(0);
+		if (D_000063D4 >= 0)
+			func_000042E4(D_000063D4);
+	}
+	sceNetConfigDownInterface(D_00006284);
+	sceWlanDevDetach();
+	p->unk24 = 0;
+	p->state = 0;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000047F4);
+
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00004A10);
 #else
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000052A8);
@@ -1923,7 +2063,17 @@ INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_00006144);
 
 INCLUDE_RODATA("nonmatchings/pspnet_adhocctl", D_00006284);
 
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00004E24);
+int func_00004E24(void)
+{
+	int ret;
+
+	ret = sceKernelCreateSema("SceNetAdhocctl", 0, 1, 1, NULL);
+	D_00005B50 = ret;
+	if (ret < 0)
+		return ret;
+	D_00005B54 = -1;
+	return 0;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282

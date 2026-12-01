@@ -80,6 +80,7 @@
  },
  "vars": {
   "D_00005960": "extern s32 D_00005960;",
+  "D_000059E8": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern char D_000059E8[]; /* \"wlan\" (1.50) */\n#endif",
   "D_00005B50": "extern s32 D_00005B50;",
   "D_00005B54": "extern s32 D_00005B54;",
   "D_00005BE4": "extern M2C_UNK D_00005BE4;",
@@ -90,6 +91,7 @@
   "D_000062B0": "extern s32 D_000062B0;",
   "D_000062BC": "extern s32 D_000062BC;",
   "D_00006361": "extern M2C_UNK D_00006361;",
+  "D_000063D4": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern int D_000063D4; /* 1.50 name of D_00006BD0 */\n#endif",
   "D_000063F4": "extern M2C_UNK D_000063F4;",
   "D_00006400": "extern s32 D_00006400;",
   "D_00006BD0": "extern int D_00006BD0; /* saved 80211 conf byte (func_000042E4) */"

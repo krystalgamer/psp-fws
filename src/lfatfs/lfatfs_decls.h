@@ -381,6 +381,15 @@ struct SceIoDeviceTable {
 
 extern char D_0000C56C[];
 extern char D_0000C5B4[];
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern char D_0000C990[]; /* "lfatfs.c:%s:sceKernelWaitSema failed 0x%08x\n" */
+extern char D_0000C9C0[]; /* "LockSema" */
+#endif
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern char D_0000CBC8[]; /* "CancelSema" */
+extern char D_0000CBD4[]; /* "lfatfs.c:%s:()\n" */
+extern char D_0000CBE4[]; /* "lfatfs.c:%s:numThreads %d\n" */
+#endif
 extern char D_0000CD6C[];
 extern char D_0000CD94[];
 extern char D_0000CDB4[];
@@ -392,9 +401,17 @@ extern char D_0000D03C[];
 extern char D_0000D084[];
 extern char D_0000D13C[];
 extern char D_0000D22C[];
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern char D_0000D23C[];
+extern char D_0000D264[];
+#endif
 extern SceUID D_0000D354;
 extern volatile SceUID D_0000D360;
 extern u8 D_0000D464[256];
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern s32 D_0000D604; /* unit count */
+extern UFatUnit *D_0000D608; /* unit array */
+#endif
 extern void *D_0000D60C;
 extern void **D_0000D610;
 extern void *D_0000D614;
@@ -509,7 +526,7 @@ void func_00002F10(void *arg0);
 void func_00002F38(void *arg0);
 s32 func_000031DC(void);
 s32 func_00003214(s32, s32, s32, s32);
-s32 func_0000362C(s32);
+s32 func_0000362C(SceIoIob *iob);
 s32 func_0000372C_v100(s32, s32, s32);
 void func_00003AA0(struct Unk_func_00003AA0_0 *arg0);
 void func_00003ACC(s32 arg0);
@@ -671,7 +688,7 @@ s32 sceNandIsBadBlock(u32 ppn);
 s32 sceNandLock(s32 writeFlag);
 s32 sceNandReadStatus(void);
 s32 sceNandSetWriteProtect(s32 protectFlag);
-void sceNandUnlock(void);
+s32 sceNandUnlock(void);
 s32 sceRtcGetCurrentClock(ScePspDateTime *time, s32 tz);
 s32 strcmp(const char *a, const char *b);
 SceSize strlen(const char *s);

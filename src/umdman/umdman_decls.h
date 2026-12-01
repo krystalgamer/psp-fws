@@ -107,6 +107,11 @@ typedef struct {
     s32 unk8;
 } UmdCbSlot;
 
+/* 0x14-byte vendor/product id from the INQUIRY data (1.50: D_00019940) */
+typedef struct {
+    u8 id[0x14];
+} UmdInquiryId;
+
 typedef struct UmdQItem {
     s32 unk0;
     s32 unk4;
@@ -206,6 +211,10 @@ extern M2C_UNK D_0000EC20;
 extern M2C_UNK D_0000EC30;
 extern s32 D_0000EC40;
 extern u8 D_0000EC80[];
+#if FW_VERSION == 150
+extern char D_0000FB10[]; /* "%sERROR: %s: cmd=%x\n" */
+extern char D_0000FB28[]; /* "umdman: " */
+#endif
 extern u32 D_0000FC80[5];
 extern SceUmdBlock256 D_0000FCC0;
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -218,10 +227,22 @@ extern s32 D_0000FE10;
 extern s32 D_0000FF50;
 extern s32 D_0000FF9C;
 #if FW_VERSION >= 150 && FW_VERSION < 201
+extern s32 D_0000FFE8; /* "%sERROR: %s: sceGpioSetPortMode(%x)\n" */
+extern s32 D_0001002C; /* "%sERROR: %s: sceGpioSetIntrMode(%x)\n" */
+#endif
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern char D_000100BC[]; /* "_sceUmdManEnableLeptonAliveIntr" */
+#endif
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern s32 D_000100DC;
 #endif
 extern s32 D_00010128;
 extern s32 D_00010140;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern s32 D_00010288; /* "umdman: " */
+extern s32 D_00010294; /* "%sERROR: %s: cannot create thread for DVD: 0x%x\n" */
+extern s32 D_000102C8; /* function name */
+#endif
 extern s32 D_000109C0;
 extern s32 D_00010AC0;
 extern s32 D_00010B80;
@@ -270,7 +291,11 @@ extern SceUmdDrive D_000187CC;
 #endif
 extern s32 D_000188D0;
 extern M2C_UNK D_00018940;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern UmdInquiryId D_00019940;
+#else
 extern M2C_UNK D_00019940;
+#endif
 extern s32 D_00019A78;
 extern M2C_UNK D_00019AB0;
 extern s32 D_00019ABC;
@@ -365,6 +390,9 @@ void func_00001BD8(s32 arg0);
 void func_00001BE4(s32 arg0);
 void func_00001C40(s32 arg0);
 s32 func_00001C64(void);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_00001CAC(void);
+#endif
 void func_00001CF8(s32 arg0);
 s32 func_00001D7C(void);
 void func_00001D94(s32 arg0);
@@ -409,7 +437,11 @@ s32 func_00002774(void);
 void func_0000279C(void);
 s32 func_000027F4(void);
 s32 func_00002800(SceUmdDrive *drive, u16 *param);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_00002848(void);
+#else
 void func_00002848(void);
+#endif
 s32 func_000028D8(SceUmdDrive *drive, u16 *param);
 s32 func_000029AC(SceUmdDrive *drive, SceUmdModeParam *param);
 s32 func_00002AC4(s32 op, SceUmdDrive *drive);
@@ -528,6 +560,9 @@ s32 func_00009F58(void);
 s32 func_00009FC4(void);
 s32 func_00009FE8(void);
 s32 func_00009FF4(s32 type, u32 a, u32 b, u32 c, u32 d, u8 *out);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_0000A024();
+#endif
 s32 func_0000A084(void);
 s32 func_0000A0B4(u32 addr0, u32 len0, u32 addr1, u32 len1, u32 addr2, u32 len2, u32 addr3, u32 len3);
 s32 func_0000A190(s32 arg0, s32 arg1, s32 arg2);
@@ -604,6 +639,9 @@ void func_0000BFD0(s32 arg0);
 s32 func_0000BFF0(u32 flag);
 #else
 s32 func_0000BFF0(void);
+#endif
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_0000C000();
 #endif
 s32 func_0000C004(void);
 void func_0000C010(s32 arg0);

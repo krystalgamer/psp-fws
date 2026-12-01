@@ -183,7 +183,24 @@ INCLUDE_RODATA("nonmatchings/lfatfs", D_0000CA28);
 INCLUDE_RODATA("nonmatchings/lfatfs", D_0000CB3C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 152
+s32 func_000005EC(void) {
+    s32 i;
+
+    for (i = 0; i < D_0000D604; i++) {
+        UFatUnit *u = &D_0000D608[i];
+
+        if (u->flags & 1) {
+            if (func_00005DC0(u) < 0)
+                Kprintf("lfatfs.c:%s:fatbuf sync error\n", "sync_all_unit");
+        }
+    }
+    func_00009150();
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", func_000005EC);
 #endif
 
@@ -536,7 +553,35 @@ INCLUDE_ASM("nonmatchings/lfatfs", module_reboot_before);
 INCLUDE_RODATA("nonmatchings/lfatfs", D_0000C990);
 
 INCLUDE_RODATA("nonmatchings/lfatfs", D_0000C9C0);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 module_reboot_phase(s32 phase) {
+    s32 ret;
+
+    switch (phase) {
+    case 2:
+        ret = sceKernelWaitSema(D_0000E094, 1, NULL);
+        if (ret < 0) {
+            Kprintf(D_0000C990, D_0000C9C0, ret);
+            Kprintf("lfatfs.c:%s:LockSema failed 0x%08x\n", "_sceLfatfsRebootPhase", ret);
+        }
+        break;
+    case 1:
+        ret = sceKernelSignalSema(D_0000E094, 1);
+        if (ret < 0) {
+            Kprintf("lfatfs.c:%s:sceKernelSignalSema failed 0x%08x\n", "UnlockSema", ret);
+            Kprintf("lfatfs.c:%s:LockSema failed 0x%08x\n", "_sceLfatfsRebootPhase", ret);
+        }
+        break;
+    case 0:
+        break;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", module_reboot_phase);
 #endif
 
@@ -2787,7 +2832,30 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_0000379C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/lfatfs", func_000035AC);
+s32 func_000035AC(SceIoIob *iob, s32 arg1, s32 cmd) {
+    s32 n;
+    s32 ret;
+
+    switch (cmd) {
+    case 0x100:
+    case 0x5802:
+        ret = func_000005EC();
+        if (ret < 0)
+            return ret;
+        func_00009150();
+        return 0;
+    case 0xB803:
+        n = 0;
+        Kprintf(D_0000CBD4, D_0000CBC8);
+        func_00008E38();
+        sceKernelCancelSema(D_0000E094, 1, &n);
+        Kprintf(D_0000CBE4, D_0000CBC8, n);
+        if (n > 0)
+            sceKernelPowerUnlock(0);
+        return 0;
+    }
+    return 0x80010016;
+}
 #endif
 
 #if FW_VERSION < 282
@@ -3129,7 +3197,57 @@ INCLUDE_RODATA("nonmatchings/lfatfs", D_0000D358);
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", func_00003214);
+#endif
 
+#if FW_VERSION < 201
+s32 func_0000362C(SceIoIob *iob) {
+    void *node = iob->i_private;
+    void **prev;
+    void **prev2;
+    void *next;
+    void *owner;
+    UFatUnit *u;
+    u32 buf[2];
+    s32 ret;
+
+    if (M2C_FIELD(node, s32 *, 0x50) != 0) {
+        u = M2C_FIELD(node, UFatUnit **, 8);
+        ret = func_00005DC0(u);
+        if (ret < 0)
+            return ret;
+        if (M2C_FIELD(u, s32 *, 0x58) != 0) {
+            buf[0] = M2C_FIELD(u, u32 *, 0x5C);
+            buf[1] = M2C_FIELD(u, u32 *, 0x60);
+            func_000031E8(u, (M2C_FIELD(u, s32 *, 0x58) << M2C_FIELD(u, s32 *, 0x24)) + 0x1E8, buf, 8);
+        }
+        ret = func_00007274(node, -1);
+        if (ret < 0)
+            return ret;
+    }
+    if (node != NULL) {
+        owner = M2C_FIELD(node, void **, 8);
+        next = M2C_FIELD(node, void **, 0);
+        prev = M2C_FIELD(node, void ***, 4);
+        M2C_FIELD(owner, s32 *, 8) = (s32) (M2C_FIELD(owner, s32 *, 8) - 1);
+        if (next != NULL) {
+            M2C_FIELD(next, void ***, 4) = prev;
+        } else {
+            D_0000D610 = prev;
+        }
+        prev2 = M2C_FIELD(node, void ***, 4);
+        if (prev2 != NULL) {
+            *prev2 = next;
+        } else {
+            D_0000D60C = next;
+        }
+        M2C_FIELD(node, void **, 0) = (void *) D_0000D614;
+        D_0000D614 = node;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", func_0000362C);
 #endif
 
@@ -4070,9 +4188,29 @@ s32 func_000085E8(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/lfatfs", func_00008E38);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_00008E38(void) {
+    static const char name[] = "LFlashCancelSema";
+    s32 n = 0;
+    s32 ret;
 
+    Kprintf(D_0000D22C, name);
+    ret = sceNandUnlock();
+    if (ret < 0)
+        Kprintf(D_0000D23C, name, ret);
+    if (&D_0000EED0 != NULL) {
+        sceKernelCancelSema(M2C_FIELD(&D_0000EED0, SceUID *, 0x1D0), 1, &n);
+        Kprintf(D_0000D264, name, n);
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/lfatfs", func_00008E38);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/lfatfs", D_0000D22C);
 
 INCLUDE_RODATA("nonmatchings/lfatfs", D_0000D23C);
@@ -4409,13 +4547,22 @@ INCLUDE_RODATA("nonmatchings/lfatfs", D_0000DD0C);
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_RODATA("nonmatchings/lfatfs", D_0000D360);
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/lfatfs", func_00009150);
+s32 func_00009150(void) {
+    s32 ret = 0;
+
+    if ((&D_0000EED0 != NULL) && (M2C_FIELD(&D_0000EED0, s32 *, 0x1B4) != 0)) {
+        ret = func_00008C9C((s32) &D_0000EED0);
+        if (ret < 0)
+            Kprintf((const char *)&D_0000D360, "LFlashSync", ret);
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/lfatfs", func_00009150);
+
 s32 func_000091C0(void) {
     sceIoAddDrv(&D_0000D72C);
     return 0;
