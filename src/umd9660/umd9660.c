@@ -2704,7 +2704,11 @@ INCLUDE_ASM("nonmatchings/umd9660", func_00005420);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/umd9660", func_00005498);
+s32 func_00005498(void) {
+    SceUmdLbnParam param;
+
+    return sceUmd9660ReadPvd4DVD("umd0:", &param);
+}
 #endif
 
 #if FW_VERSION == 271
