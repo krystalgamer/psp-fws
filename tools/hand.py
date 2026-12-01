@@ -70,25 +70,56 @@ def main():
                 print(f"pre-flight: {v}: {first_err(res[v][1])[:300]}")
             sys.exit(f"pre-flight: {a.module} does not build in {bad} before any change — fix that first "
                      f"(HAND_PREFLIGHT=0 to skip)")
+    def shared_regress():
+        r = subprocess.run(["tools/regress.sh", "--shared", f"{a.ver}:{a.module}"], cwd=ROOT, capture_output=True,
+                           text=True)
+        return [l for l in r.stdout.splitlines() if ": OK" not in l]
+
+    def restore(s):
+        for p, t in s.items():
+            p.write_text(t)
+        # tmp/asm was split from the broken state: rebuild every sharing version from the restored sources
+        shared_regress()
+
     done = []
     for i, cf in enumerate(a.cfiles):
         r = one(a, cf, a.decls)
         if r:
-            done.append(r)
+            done.append((cf, r))
     if not done:
         sys.exit(1)
     # everything sharing the source must still match
-    r = subprocess.run(["tools/regress.sh", "--shared", f"{a.ver}:{a.module}"], cwd=ROOT, capture_output=True, text=True)
-    bad = [l for l in r.stdout.splitlines() if ": OK" not in l]
+    bad = shared_regress()
     if bad:
-        for p, t in snap.items():
-            p.write_text(t)
-        # tmp/asm was split from the broken state: rebuild every sharing version from the restored sources
-        subprocess.run(["tools/regress.sh", "--shared", f"{a.ver}:{a.module}"], cwd=ROOT, capture_output=True, text=True)
-        print(f"shared regress failed, all of {[n for n, _, _ in done]} restored "
-              f"(retry them one per call to find the culprit): {bad[:3]}")
-        sys.exit(1)
-    for name, keep, drop in done:
+        # usually one function breaks a version outside the ones it was built for (a changed prototype, a C
+        # caller in another version): restore, then insert the functions one at a time and keep the good ones
+        restore(snap)
+        print(f"shared regress failed for the batch ({bad[:3]}); retrying one function per regress", flush=True)
+        kept = []
+        for cf, (name, _, _) in done:
+            s1 = {p: p.read_text() for p in list(sd.glob("*.c")) + list(sd.glob("*_decls.*"))}
+            r = None
+            excl = frozenset()
+            for keep_proto in (False, True, True):
+                r = one(a, cf, a.decls, keep_proto=keep_proto, exclude=excl)
+                if not r:
+                    break
+                bad = shared_regress()
+                if not bad:
+                    break
+                restore(s1)
+                print(f"{name}: shared regress failed{' (old prototype kept)' if keep_proto else ''}: {bad[:3]}",
+                      flush=True)
+                # versions that got the C and fail: keep the asm there (last try)
+                failv = {l.split(":")[0] for l in bad}
+                excl = excl | frozenset(v for v in failv if fw(v) in r[1])
+                r = None
+            if r:
+                kept.append((cf, r))
+        done = kept
+        if not done:
+            sys.exit(1)
+    for _, (name, keep, drop) in done:
         print(f"{name}: C for {keep}" + (f", asm kept for {drop}" if drop else ""))
     if len(done) < len(a.cfiles):
         sys.exit(1)
@@ -115,8 +146,10 @@ def propose_calls(a, name, cfile, vers_s):
         match_funcs.propose(src, a.ver, a.module, [(tgt, mine)])
 
 
-def one(a, cfile, decls):
-    """Insert one function; returns (name, keep, drop), or None (sources restored)."""
+def one(a, cfile, decls, keep_proto=False, exclude=frozenset()):
+    """Insert one function; returns (name, keep, drop), or None (sources restored).
+    keep_proto: don't replace an existing prototype by the definition's (other versions' C may need it).
+    exclude: versions that keep the asm whatever their build says (they failed the shared regress)."""
     body = Path(cfile).read_text().strip("\n") + "\n"
     m = re.search(r"^(?!static\b)(?!(?:if|while|for|switch|return|else|do)\b)(?=[A-Za-z_])[^\n;#]*?\b(\w+|operator\s*(?:[^\s(\w][^\s(]*|\w+))\s*\([^;{}]*\)(?:\s*const)?\s*\{", body, re.M)
     if not m:
@@ -214,7 +247,8 @@ def one(a, cfile, decls):
         import structify
         structify.SRC[a.module] = sd
         structify.write_decls(a.module, store)
-    elif sig and name in store["funcs"] and old_p != " ".join(sig[1].split()) + ";" and not unproto and not given:
+    elif sig and name in store["funcs"] and old_p != " ".join(sig[1].split()) + ";" and not unproto and not given \
+            and not keep_proto:
         print(f"{name}: prototype `{old_p}` replaced by `{' '.join(sig[1].split())};` (from the definition)")
         store["funcs"][name] = " ".join(sig[1].split()) + ";"
         import structify
@@ -231,7 +265,8 @@ def one(a, cfile, decls):
     from concurrent.futures import ThreadPoolExecutor
     allv = [(n, v) for n in sorted(cand) for v in byfw[n]]
     with ThreadPoolExecutor(int(os.environ.get("HAND_JOBS", "4"))) as ex:
-        res = dict(zip(allv, ex.map(lambda nv: build(nv[1], a.module), allv)))
+        res = dict(zip(allv, ex.map(lambda nv: (False, "excluded (shared regress)") if nv[1] in exclude
+                                    else build(nv[1], a.module), allv)))
     for n in sorted(cand):
         bad = [res[(n, v)][1] for v in byfw[n] if not res[(n, v)][0]]
         if bad:
