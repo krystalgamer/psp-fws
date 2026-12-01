@@ -614,5 +614,4 @@ __asm__(".globl _ZTV14Class_0005E098\n_ZTV14Class_0005E098 = D_00065270 - 8\n");
 
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_0516C8", func_00054E84);
-
 #endif

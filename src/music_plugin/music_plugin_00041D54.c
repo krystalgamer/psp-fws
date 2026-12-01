@@ -371,10 +371,6 @@ Class_0005FB00::~Class_0005FB00() {
 }
 #endif
 
-
-
-
-
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_00041D54", func_0004392C);
 
@@ -423,10 +419,6 @@ s32 func_00043F38(void *arg0) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_00041D54", func_00043F6C);
 #endif
-
-
-
-
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_RODATA("nonmatchings/music_plugin_00041D54", D_0005FB70);

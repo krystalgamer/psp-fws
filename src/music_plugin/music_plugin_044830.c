@@ -289,5 +289,4 @@ s32 func_000472B4(void *arg0, s32 arg1) {
     func_000475BC(M2C_FIELD(arg0, s32 *, 0x68));
     return temp_s1;
 }
-
 #endif

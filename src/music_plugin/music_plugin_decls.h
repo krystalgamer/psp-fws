@@ -12,6 +12,15 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
+/* member buffer (freed unless it is the shared empty one): non-virtual dtor, called as D1 */
+class MuBuf_00001290 {
+public:
+    ~MuBuf_00001290();
+    void *buf;
+};
+#endif
+
+#ifdef __cplusplus
 extern "C++" {
 namespace vsh {
     int BusyIcon_Dec();
@@ -31,15 +40,6 @@ public:
     int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
 };
 }
-#endif
-
-#ifdef __cplusplus
-/* member buffer (freed unless it is the shared empty one): non-virtual dtor, called as D1 */
-class MuBuf_00001290 {
-public:
-    ~MuBuf_00001290();
-    void *buf;
-};
 #endif
 
 #ifdef __cplusplus
@@ -2377,7 +2377,6 @@ typedef struct Class_00060B08_b2 Class_00060B08_b2;
 typedef struct Class_00060B08_b2_b2 Class_00060B08_b2_b2;
 typedef struct Class_00060B08_b2_b2_b2 Class_00060B08_b2_b2_b2;
 typedef struct Class_00060B30 Class_00060B30;
-typedef struct Class_00060B50 Class_00060B50;
 typedef struct Class_00060C38 Class_00060C38;
 typedef struct Class_00060C48 Class_00060C48;
 typedef struct Class_00060CE8_2 Class_00060CE8_2;
@@ -2541,6 +2540,7 @@ typedef struct Class_00091740 Class_00091740;
 typedef struct Class_00092A08 Class_00092A08;
 typedef struct Class_00093028 Class_00093028;
 typedef struct FixedAlloc FixedAlloc;
+typedef struct MuBuf_00001290 MuBuf_00001290;
 typedef struct PhHandler PhHandler;
 struct Class_0005CDA0 {
     void *vptr;
@@ -2812,9 +2812,15 @@ struct Class_0005FAC0 {
 };
 struct Class_0005FB00 {
     void *vptr;
+    u8 pad4[0x54];
+    Class_00060D70 *unk58;
+    Class_00060D70 *unk5C;
 };
 struct Class_0005FB00_2 {
     void *vptr;
+    u8 pad4[0x54];
+    Class_00060D70 *unk58;
+    Class_00060D70 *unk5C;
 };
 struct Class_0005FC48 {
     void *vptr;
@@ -2824,6 +2830,9 @@ struct Class_0005FC88 {
 };
 struct Class_0005FCC0 {
     void *vptr;
+    u8 pad4[0x64];
+    Class_00060D70 *unk68;
+    Class_00060D70 *unk6C;
 };
 struct Class_0005FCC0_b2 {
     void *vptr;
@@ -2923,9 +2932,6 @@ struct Class_00060B08_b2_b2_b2 {
 struct Class_00060B30 {
     void *vptr;
 };
-struct Class_00060B50 {
-    void *vptr;
-};
 struct Class_00060C38 {
     void *vptr;
 };
@@ -2958,6 +2964,8 @@ struct Class_00060EB8_2_b2 {
 };
 struct Class_00060EF0 {
     void *vptr;
+    u8 pad4[0x40];
+    s32 unk44;
 };
 struct Class_00060EF0_2 {
     void *vptr;
@@ -2970,12 +2978,16 @@ struct Class_00060EF0_b2 {
 };
 struct Class_00060FB8 {
     void *vptr;
+    u8 pad4[0x40];
+    s32 unk44;
 };
 struct Class_00060FB8_b2 {
     void *vptr;
 };
 struct Class_00061028 {
     void *vptr;
+    u8 pad4[0x40];
+    s32 unk44;
 };
 struct Class_00061028_b2 {
     void *vptr;
@@ -3437,6 +3449,9 @@ struct Class_00093028 {
     void *vptr;
 };
 struct FixedAlloc {
+    void *vptr;
+};
+struct MuBuf_00001290 {
     void *vptr;
 };
 struct PhHandler {
