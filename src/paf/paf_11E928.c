@@ -335,6 +335,8 @@ INCLUDE_ASM("nonmatchings/paf_11E928", _ZN3paf11SurfacePoolC1EPviPKc);
 
 #if FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/paf_11E928", func_000C6408);
+
+INCLUDE_ASM("nonmatchings/paf_11E928", func_000C64C0);
 #endif
 
 #if FW_VERSION < 270 || FW_VERSION == 282

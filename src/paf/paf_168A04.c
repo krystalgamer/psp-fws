@@ -103,6 +103,8 @@ INCLUDE_ASM("nonmatchings/paf_168A04", func_00121674);
 INCLUDE_ASM("nonmatchings/paf_168A04", func_0012172C);
 
 INCLUDE_ASM("nonmatchings/paf_168A04", func_0012176C);
+
+INCLUDE_ASM("nonmatchings/paf_168A04", func_001217FC);
 #endif
 
 #if FW_VERSION == 282

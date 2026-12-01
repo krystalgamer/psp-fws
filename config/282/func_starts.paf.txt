@@ -5066,3 +5066,5 @@ func_000A50F0 = 0x00101E3C; // type:func
 func_000A52F8 = 0x00102044; // type:func
 func_000A5880 = 0x001025CC; // type:func
 func_0011E550 = 0x0011E550; // type:func
+func_0011E5F4 = 0x0011E5F4; // type:func
+func_0010AB00 = 0x0014E230; // type:func
