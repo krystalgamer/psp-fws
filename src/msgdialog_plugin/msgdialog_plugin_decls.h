@@ -33,6 +33,19 @@ namespace vsh {
 }
 #endif
 
+/* the caller's message dialog parameters (D_00001310) */
+typedef struct MsgDialogParam {
+    u8 unk0[0x30];
+    s32 result;
+    s32 mode;
+    s32 errorValue;
+    char msg[512];
+} MsgDialogParam;
+typedef struct MsgDialogPlugin {
+    u8 unk0[0x1D0];
+    s32 unk1D0;
+} MsgDialogPlugin;
+
 #ifdef __cplusplus
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
 class Str_00000414 {
@@ -44,9 +57,12 @@ public:
 
 #ifdef __cplusplus
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
+extern char PRX_ZERO;
 class Str_00000E88 {
 public:
     char *buf;
+    s32 len;
+    Str_00000E88() : buf((char *) &PRX_ZERO), len(0) {}
     ~Str_00000E88();
 };
 #endif
@@ -91,7 +107,9 @@ extern void *D_000012B4[]; /* __JCR_LIST__ */
 extern char D_000012B8[]; /* __EH_FRAME_BEGIN__ */
 extern u8 D_000012CC[];
 extern s32 D_000012F0;
+extern MsgDialogParam *D_00001310;
 extern s32 D_00001314;
+extern const u16 D_000019E0[];
 extern func_ptr *D_000019F4; /* crtstuff p = __DTOR_LIST__ + 1 */
 extern M2C_UNK D_00001A2C;
 extern u8 D_00001A40; /* crtstuff completed */
@@ -99,7 +117,6 @@ extern char D_00001A44[]; /* crtstuff frame_dummy object */
 extern s32 D_00001A5C;
 extern s8 D_00001A68;
 extern s32 D_00001A6C;
-extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
 extern void _Jv_RegisterClasses(void *) __attribute__((weak));
 extern void __deregister_frame_info(const void *begin) __attribute__((weak));
 extern void __register_frame_info(const void *begin, void *object) __attribute__((weak));
@@ -121,11 +138,12 @@ s32 func_000005F4(s32 a, s32 b);
 void func_00000998(void);
 s32 func_000009E0(s32 a, s32 b);
 void func_00000ADC(s32 arg0, s32 arg1);
-void func_00000B68(s32 arg0, s32 arg1);
+s32 func_00000B68(s32 arg0, s32 arg1);
 s32 func_00000B98(s32 w);
 void func_00000BC8(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 void func_00000BE4(void);
 void func_00000C0C(void);
+void func_00000C58(MsgDialogPlugin *self);
 M2C_UNK func_00000CC4(...);
 s32 func_00000E88(s32);
 void func_00000EB8(s32 arg0, s32 arg1);
@@ -136,9 +154,13 @@ s32 module_start(s32 arg0, s32 *arg1);
 s32 module_stop(void);
 u32 sceCccDecodeUTF8(const char **str);
 void sceCccEncodeUTF16(u16 **dst, u32 code);
+s32 scePaf_BB3CBD19(s32 view, char *buf, s32 n);
+s32 sceVshCommonGui_1A6F3382(s32 a, Str_00000E88 *str, s32 b, void (*cb)(s32, s32), s32 c, s32 d, MsgDialogPlugin *self);
+s32 sceVshCommonUtil_7EEFA381(Str_00000E88 *str, s32 err);
 M2C_UNK sce_paf_private_free2(void *);
 void *sce_paf_private_malloc2(unsigned int size);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
+u32 sce_paf_private_strlen(const char *s);
 s32 sce_paf_private_wcslen(s32);
 
 #ifdef __cplusplus
