@@ -123,6 +123,7 @@
   "sceKernelLockMutex": "s32 sceKernelLockMutex(s32, s32, void *);",
   "sceKernelMemset": "void *sceKernelMemset(void *buf, s32 c, SceSize size);",
   "sceKernelMemset32": "void *sceKernelMemset32(void *buf, s32 c, SceSize size);",
+  "sceKernelModuleAssign": "SceUID sceKernelModuleAssign(const char *name, u32 attr, u32 initPattern, void *option);",
   "sceKernelModuleCount": "s32 sceKernelModuleCount(void);",
   "sceKernelModuleFromUID": "SceModule *sceKernelModuleFromUID(SceUID modId);",
   "sceKernelModuleMgrMode": "s32 sceKernelModuleMgrMode(void);",
