@@ -840,9 +840,28 @@ s32 sceAudioGetInputLength(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/audio", func_00002548);
+#if FW_VERSION == 103
+s32 func_00002548(void) {
+    s32 ret;
+    u32 oldK1;
+    s32 oldIntr;
+    if (g_audio.inputOrigSampleCnt == 0)
+        return 0x80260001;
+    oldK1 = pspShiftK1();
+    ret = sceKernelWaitEventFlag(g_audio.evFlagId[2], 2, 0x20, 0, 0);
+    oldIntr = sceKernelCpuSuspendIntr();
+    g_audio.inputIsWaiting = 0;
+    sceKernelCpuResumeIntr(oldIntr);
+    setK1(oldK1);
+    return ret;
+}
+#endif
 
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/audio", func_00002548);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/audio", func_000025C8);
 
 INCLUDE_ASM("nonmatchings/audio", func_00002704);
