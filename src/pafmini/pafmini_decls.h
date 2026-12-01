@@ -3224,6 +3224,7 @@ namespace paf {
 class PhIPAddr {
 public:
     s32 WidgetType();
+    int GetValue(unsigned char*, int);
 };
 }
 namespace paf {
@@ -6129,7 +6130,7 @@ s32 func_00073454(s32);
 #endif
 void func_00073494(void *arg0);
 M2C_UNK func_00073A14(s32, M2C_UNK);
-void func_00074754(void *arg0);
+void func_00074754(void *);
 s32 func_000747C0(s32, s32);
 void func_00074830(struct Unk_func_00074830_0 *arg0);
 M2C_UNK func_0007499C(s32);
@@ -7195,10 +7196,11 @@ void sce_paf_private_mtrim(void);
 void sce_paf_private_qsort(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 M2C_UNK sce_paf_private_rand(...);
 M2C_UNK sce_paf_private_sinf(...);
+int sce_paf_private_sprintf(char *, const char *, ...);
 M2C_UNK sce_paf_private_sqrtf(...);
 void sce_paf_private_srand(s32 arg0);
 char *sce_paf_private_strchr(const char *s, int c);
-M2C_UNK sce_paf_private_strcpy(...);
+char *sce_paf_private_strcpy(char *, const char *);
 M2C_UNK sce_paf_private_strlen(...);
 M2C_UNK sce_paf_private_strncpy(...);
 char *sce_paf_private_strrchr(const char *s, char c);
@@ -7209,7 +7211,7 @@ s32 send_commandf(void);
 s32 send_commandi(s32, s32);
 void sinf(void);
 void sqrtf(void);
-void strcpy(void);
+char *strcpy(char *, const char *);
 void strlen(void);
 void strncpy(void);
 s32 zlibCompileFlags(void);

@@ -844,7 +844,28 @@ s32 paf::PhSRender::SetStyle(int cxxp1, vec4 const& cxxp2) {
     return -1;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZNK3paf9PhSRender8GetStyleEiRi);
+int paf::PhSRender::GetStyle(int id, int &v) const {
+    int r = -1;
+
+    if (id < 12) {
+        switch (id) {
+        case 6:
+            v = *(u16 *) ((u8 *) this + 8);
+            break;
+        case 7:
+            v = *((u8 *) this + 0xC);
+            break;
+        case 8:
+            v = *((u8 *) this + 0xD);
+            break;
+        case 9:
+            v = *(u16 *) ((u8 *) this + 0xE);
+            break;
+        }
+        r = 0;
+    }
+    return r;
+}
 
 s32 paf::PhSRender::GetStyle(int cxxp1, bool& cxxp2) const {
     return -1;
@@ -5478,7 +5499,23 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005B294);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhIPAddr8SetValueEPh);
 
+#if FW_VERSION < 282
+int paf::PhIPAddr::GetValue(unsigned char *buf, int size) {
+    char str[16];
+    int len;
+
+    func_00074754(this);
+    len = sce_paf_private_sprintf(str, "%u.%u.%u.%u", *(s32 *) ((u8 *) this + 0x338), *(s32 *) ((u8 *) this + 0x33C),
+                                  *(s32 *) ((u8 *) this + 0x340), *(s32 *) ((u8 *) this + 0x344));
+    if (len <= 0 || len >= size) {
+        return -1;
+    }
+    sce_paf_private_strcpy((char *) buf, str);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhIPAddr8GetValueEPhi);
+#endif
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhIPAddr15SetShadowRenderEPNS_9PhSRenderE);
