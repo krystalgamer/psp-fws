@@ -30,11 +30,15 @@ public:
 class SuMem_00012A5C {
 public:
     ~SuMem_00012A5C();
+    void *unk0;
+    s32 unk4;
     void Clear() __asm__("func_00012A9C");
 };
 class SuMem_00011F6C {
 public:
     ~SuMem_00011F6C();
+    void *unk0;
+    s32 unk4;
     void Clear() __asm__("func_00011FAC");
 };
 class SuMem_00000464 {
@@ -1603,13 +1607,7 @@ struct PhHandler {
 struct PhXmList {
     void *vptr;
 };
-struct SuMem_00011F6C {
-    void *vptr;
-};
 struct SuMem_00012980 {
-    void *vptr;
-};
-struct SuMem_00012A5C {
     void *vptr;
 };
 struct SuObj {
