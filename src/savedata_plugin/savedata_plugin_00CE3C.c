@@ -1033,7 +1033,8 @@ void func_0000BFC8(void) {
 #endif
 
 #if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E7B0);
+Arr_0000E7B0::Arr_0000E7B0() : data(NULL), count(0), capacity(0) {
+}
 #else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E688);
 
@@ -1041,10 +1042,7 @@ void func_0000E768(struct Unk_func_0000E768_0 *arg0) {
     arg0->unk38 = Job_Start(0, &func_0000E2F8, arg0, -1, -1, &func_0000E34C);
 }
 
-void func_0000E7B0(struct Unk_func_0000E7B0_0 *arg0) {
-    arg0->unk0 = 0;
-    arg0->unk4 = 0;
-    arg0->unk8 = 0;
+Arr_0000E7B0::Arr_0000E7B0() : data(NULL), count(0), capacity(0) {
 }
 #endif
 
@@ -1057,7 +1055,8 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E84C);
 #endif
 
 #if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E88C);
+Arr_0000E88C::Arr_0000E88C() : data(NULL), count(0), capacity(0) {
+}
 #else
 void func_0000E83C(struct Unk_func_0000E83C_0 *arg0) {
     arg0->unk0 = 0;
@@ -1067,10 +1066,7 @@ void func_0000E83C(struct Unk_func_0000E83C_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E84C);
 
-void func_0000E88C(struct Unk_func_0000E88C_0 *arg0) {
-    arg0->unk0 = 0;
-    arg0->unk4 = 0;
-    arg0->unk8 = 0;
+Arr_0000E88C::Arr_0000E88C() : data(NULL), count(0), capacity(0) {
 }
 #endif
 
@@ -2156,7 +2152,8 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000FA34_v201);
 #endif
 
 #if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00011180);
+Arr_00011180::Arr_00011180() : data(NULL), count(0), capacity(0) {
+}
 #else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00010D2C);
 
@@ -2168,10 +2165,7 @@ Str_00011150::~Str_00011150() {
     }
 }
 
-void func_00011180(struct Unk_func_00011180_0 *arg0) {
-    arg0->unk0 = 0;
-    arg0->unk4 = 0;
-    arg0->unk8 = 0;
+Arr_00011180::Arr_00011180() : data(NULL), count(0), capacity(0) {
 }
 #endif
 

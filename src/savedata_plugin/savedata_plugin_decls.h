@@ -1111,6 +1111,28 @@ public:
 
 #ifdef __cplusplus
 /* an array of VArrElem (template instance; real class unknown) */
+class Arr_0000E7B0 {
+public:
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    Arr_0000E7B0();
+};
+#endif
+
+#ifdef __cplusplus
+/* an array of VArrElem (template instance; real class unknown) */
+class Arr_0000E88C {
+public:
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    Arr_0000E88C();
+};
+#endif
+
+#ifdef __cplusplus
+/* an array of VArrElem (template instance; real class unknown) */
 class Arr_0000E89C {
 public:
     VArrElem *data;
@@ -1128,6 +1150,17 @@ public:
     s32 count;
     s32 capacity;
     void Clear();
+};
+#endif
+
+#ifdef __cplusplus
+/* an array of VArrElem (template instance; real class unknown) */
+class Arr_00011180 {
+public:
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    Arr_00011180();
 };
 #endif
 
@@ -1191,8 +1224,11 @@ typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
 typedef struct Arr_0000DDFC Arr_0000DDFC;
+typedef struct Arr_0000E7B0 Arr_0000E7B0;
+typedef struct Arr_0000E88C Arr_0000E88C;
 typedef struct Arr_0000E89C Arr_0000E89C;
 typedef struct Arr_0000E8DC Arr_0000E8DC;
+typedef struct Arr_00011180 Arr_00011180;
 typedef struct Class_00020768 Class_00020768;
 typedef struct Class_00020A08 Class_00020A08;
 typedef struct Class_00020CB8 Class_00020CB8;
@@ -1247,10 +1283,19 @@ typedef struct VWStr VWStr;
 struct Arr_0000DDFC {
     void *vptr;
 };
+struct Arr_0000E7B0 {
+    void *vptr;
+};
+struct Arr_0000E88C {
+    void *vptr;
+};
 struct Arr_0000E89C {
     void *vptr;
 };
 struct Arr_0000E8DC {
+    void *vptr;
+};
+struct Arr_00011180 {
     void *vptr;
 };
 struct Class_00020768 {
@@ -1938,11 +1983,9 @@ M2C_UNK func_0000E28C(s32, M2C_UNK);
 void func_0000E2DC(s32 arg0);
 void func_0000E6A0(s32 arg0, void **arg1, s32 arg2);
 void func_0000E768(struct Unk_func_0000E768_0 *arg0);
-void func_0000E7B0(struct Unk_func_0000E7B0_0 *arg0);
 void func_0000E83C(struct Unk_func_0000E83C_0 *arg0);
 void func_0000E840(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 s32 func_0000E84C(s32);
-void func_0000E88C(struct Unk_func_0000E88C_0 *arg0);
 void func_0000E8B8(s32 arg0, void **arg1, s32 arg2);
 void func_0000E924(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 void func_0000E9F4(void **arg0);
@@ -2008,7 +2051,6 @@ s32 func_00011024(void);
 void func_00011110(void *arg0);
 s32 func_00011150(s32);
 void func_00011160(void *arg0, s32 arg1, s32 arg2);
-void func_00011180(struct Unk_func_00011180_0 *arg0);
 M2C_UNK func_00011190(void *);
 void func_000111A4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 void func_000111EC(s32 arg0);
