@@ -66,6 +66,8 @@ segments:
       - [0x4F68C, c, music_plugin_0004F60C]
       - [0x4F6C4, c, music_plugin_0004F644]
       - [0x51748, c, music_plugin_0516C8]
+      - [0x551A8, c, music_plugin_055128]
+      - [0x55DE4, c, music_plugin_055D64]
       - [0x57FAC, c, music_plugin_057F2C]
       - [0x5807C, c, music_plugin_crtend]
       - [0x58110, c, music_plugin_divdi3]
@@ -109,6 +111,8 @@ segments:
       - [0x60970, .rodata, music_plugin_04DA94]
       - [0x60A40, .rodata, music_plugin_0004F644]
       - [0x60CB8, .rodata, music_plugin_0516C8]
+      - [0x60F70, .rodata, music_plugin_055128]
+      - [0x61038, .rodata, music_plugin_055D64]
       - [0x611C8, .rodata, music_plugin___pack_f]
       - { start: 0x613D0, type: prxpad, order: .rodata }
   - name: music_plugin_seg1
