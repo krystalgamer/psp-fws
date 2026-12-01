@@ -1549,6 +1549,18 @@ struct D_00065E24_s {
 #endif
 
 #ifdef __cplusplus
+/* an array of 4-byte values (template instance; real class unknown) */
+class PArr_0000F20C {
+public:
+    s32 *data;
+    s32 count;
+    s32 capacity;
+    void Reserve(s32 n) __asm__("func_0000F36C");
+    void PushBack(const s32 &v);
+};
+#endif
+
+#ifdef __cplusplus
 /* a reference-counted object held by paf::SurfaceRCPtr (real class unknown; AddRef func_00002888) */
 class Rc_00002888 {
 public:
@@ -3837,6 +3849,7 @@ typedef struct Class_000A5430 Class_000A5430;
 typedef struct Class_000A5820 Class_000A5820;
 typedef struct Class_000A5848 Class_000A5848;
 typedef struct MessageDialog MessageDialog;
+typedef struct PArr_0000F20C PArr_0000F20C;
 typedef struct PhApplication PhApplication;
 typedef struct PhButton PhButton;
 typedef struct PhHandler PhHandler;
@@ -4450,6 +4463,9 @@ struct Class_000A5848 {
     void *vptr;
 };
 struct MessageDialog {
+    void *vptr;
+};
+struct PArr_0000F20C {
     void *vptr;
 };
 struct PhApplication {

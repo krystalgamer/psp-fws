@@ -2913,7 +2913,20 @@ void func_0000F1FC(struct Unk_func_0000F1FC_0 *arg0) {
     arg0->unk8 = 0;
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000F20C);
+void PArr_0000F20C::PushBack(const s32 &v) {
+    s32 *p;
+    s32 n;
+
+    if (this->capacity < this->count + 1) {
+        Reserve(this->capacity + 10);
+    }
+    n = this->count;
+    p = &this->data[n];
+    if (p != NULL) {
+        *p = v;
+    }
+    this->count = n + 1;
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000F280);
 
