@@ -198,8 +198,9 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00000B80);
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 271)
 INCLUDE_RODATA("nonmatchings/mpeg_vsh", D_00007A30);
+#endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
 const char D_00007A68[] = "SceMpegLibmpeg";
 const char D_00007A78[] = "SceMpegDmacpDemuxCh";
 const char D_00007A8C[] = "SceMpegAvc";
@@ -216,9 +217,10 @@ s32 sceMpegInit(void)
 	func_0000572C();
 	return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegInit);
 #endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegInit);
 #endif
 
 #if FW_VERSION < 201
@@ -1334,7 +1336,22 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", func_000050D8);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/mpeg_vsh", func_000051E4);
+extern s32 D_00009C58[];
+
+s32 func_000051E4(SceMpeg *mp, s32 val, u32 idx) {
+    MpegSys *sys = mp->sys;
+    s32 lim;
+
+    if (idx >= 7)
+        return 0x80618007;
+    if (sys->mode == 3)
+        lim = D_00009C58[idx + 7];
+    else
+        lim = D_00009C58[idx];
+    if (lim < val)
+        return 0x80618007;
+    return 0;
+}
 
 unsigned char *sceMpegMallocAvcEsBuf(SceMpeg *mp)
 {
