@@ -6320,3 +6320,15 @@ void func_0006BDD4(s32 arg0) {
     _ZN14Class_000B4618D0Ev(arg0 - 0x3C);
 }
 #endif
+
+#if FW_VERSION < 310 || FW_VERSION == 352
+INCLUDE_ASM("nonmatchings/msvideo_main_plugin_044E48", func_0006BD68);
+
+void func_0006BDB8(s32 arg0) {
+    ((Class_000B4618 *) (arg0 - 0x3C))->Class_000B4618::~Class_000B4618();
+}
+
+void func_0006BDD4(s32 arg0) {
+    _ZN14Class_000B4618D0Ev(arg0 - 0x3C);
+}
+#endif

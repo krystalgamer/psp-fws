@@ -68,7 +68,7 @@ segments:
       - [0x2FAA8, c, msvideo_main_plugin_02FA08]
       - [0x44604, c, msvideo_main_plugin_044564]
       - [0x44EE8, c, msvideo_main_plugin_044E48]
-      - [0x6BE08, c, msvideo_main_plugin_06BE1C]
+      - [0x6BE90, c, msvideo_main_plugin_06BE1C]
       - [0x6EE10, c, msvideo_main_plugin_06ED70]
       - [0x6F05C, c, msvideo_main_plugin_06EFBC]
       - [0x749FC, c, msvideo_main_plugin_07495C]
