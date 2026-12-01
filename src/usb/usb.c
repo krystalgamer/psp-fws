@@ -1912,7 +1912,42 @@ s32 func_000075BC(s32 arg0) {
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION == 100
+s32 func_0000760C(void)
+{
+    SceUsbdDriver *drv;
+    s32 i;
+
+    if (g_usbbd.unkE4 == 0x20)
+        return 0;
+    if (g_usbbd.actState == 0x200 && g_usbbd.cableState == 0x20)
+        func_00005914();
+    if (g_usbbd.connState == 2) {
+        for (drv = g_usbbd.drivers; drv != NULL; drv = drv->link) {
+            if (drv->detach != NULL)
+                drv->detach();
+        }
+        for (i = 0; i < g_usbbd.numEndpoints; i++)
+            func_000026E8(i);
+        g_usbbd.connState = 1;
+    }
+    if (g_usbbd.unkFC != NULL)
+        g_usbbd.speed = 2;
+    sceKernelDisableIntr(0x3B);
+    sceKernelDisableIntr(0x3A);
+    sceSysregUsbIoDisable();
+    sceSysregUsbBusClockDisable();
+    sceSysregUsbClkDisable(1);
+    g_usbbd.unkE4 = 0x20;
+    g_usbbd.cableState = 0x10;
+    func_00000688();
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/usb", func_0000760C);
 #endif
 
