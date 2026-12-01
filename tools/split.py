@@ -135,6 +135,15 @@ def fix_ld_script(ld_path: Path, config_path: Path):
     # C++ template instances and vtables are COMDAT (.gnu.linkonce.*) sections, which gcc 3.3 emits after
     # the object's own section; take them with it (the default /DISCARD/ would silently drop them).
     text = re.sub(r"^(\s*\S+\.c\.o)\(\.text\);", r"\1(.text .text.* .gnu.linkonce.t.*);", text, flags=re.M)
+
+    # a unit marked `/* linkonce: last */` (a -ffunction-sections unit ending with C++ non-virtual thunks): its
+    # .gnu.linkonce.t sections (thunks) go after all its functions, as in SCE's objects, not after each target
+    def linkonce_last(m):
+        src = Path(re.sub(r"^tmp/build/[^/]+/", "", m[2]))
+        if src.suffix == ".o" and src.with_suffix("").exists() and "/* linkonce: last */" in src.with_suffix("").read_text():
+            return f"{m[1]}{m[2]}(.text .text.*);\n{m[1]}{m[2]}(.gnu.linkonce.t.*);"
+        return m[0]
+    text = re.sub(r"^(\s*)(\S+\.c\.o)\(\.text \.text\.\* \.gnu\.linkonce\.t\.\*\);", linkonce_last, text, flags=re.M)
     # units built with -ffunction-sections (/* cflags: ... -ffunction-sections */): gcc 3.3 emits every
     # ctor/dtor clone; the original's linker dropped the unused ones (--gc-sections). A clone whose
     # sibling (D1 / C1) is in the config but itself isn't is discarded; so are D2 and D1 of a D0 named alone.
