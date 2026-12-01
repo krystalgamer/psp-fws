@@ -13,7 +13,7 @@
   "func_00000360": "s32 func_00000360(void);",
   "func_0000036C": "s32 func_0000036C(void);",
   "sceKernelCpuResumeIntr": "void sceKernelCpuResumeIntr(s32 intr);",
-  "sceKernelCpuResumeIntrWithSync": "void sceKernelCpuResumeIntrWithSync(s32);",
+  "sceKernelCpuResumeIntrWithSync": "s32 sceKernelCpuResumeIntrWithSync(s32 intr);",
   "sceKernelCpuSuspendIntr": "s32 sceKernelCpuSuspendIntr(void);",
   "sceKernelSm1RegisterOperations": "s32 sceKernelSm1RegisterOperations(const SceSm1Operations *ops);"
  },
