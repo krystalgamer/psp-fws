@@ -4042,7 +4042,6 @@ s32 func_00002558(void)
 }
 #endif
 
-#if FW_VERSION < 150
 #if FW_VERSION < 103
 const char D_00004DB4[] = "couldn't open registry - 0x%x\n";
 const char D_00004DD4[] = "/CONFIG/DATE";
@@ -4109,11 +4108,13 @@ s32 func_00002584(void)
     ret = sceRtcSetConf(datefmt, timefmt, tz, summer);
     return ret;
 }
+#endif
 
-#else
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/utility", func_00002584);
 #endif
 
+#if FW_VERSION < 150
 s32 func_0000277C(s32 hd, const char *name, s32 *out)
 {
     s32 ret;
@@ -5025,9 +5026,24 @@ INCLUDE_ASM("nonmatchings/utility", func_0000335C);
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/utility", func_0000355C);
+s32 func_0000355C(s32 hd, s32 id, s32 size, void *buf)
+{
+    return func_00004220(hd, D_00004FC8[id].name, D_00004FC0[id].val, D_00004FC4[id].val, size, buf);
+}
 
-INCLUDE_ASM("nonmatchings/utility", func_0000360C);
+s32 func_0000360C(s32 hd, s32 id, const void *data)
+{
+    s32 ret = 0;
+    s32 type;
+
+    type = D_00004FC4[id].val;
+    ret = func_0000335C(id, type, data);
+    if (ret < 0)
+        goto out;
+    ret = func_00004318(hd, D_00004FC8[id].name, type, (void *)data);
+out:
+    return ret;
+}
 
 s32 func_000036CC(s32 arg0, s32 arg1, s32 arg2)
 {
@@ -5056,9 +5072,75 @@ s32 func_0000370C(s32 id)
 out:
     return ret;
 }
+#endif
 
+#if FW_VERSION < 201
+s32 func_00003794(s32 hd)
+{
+    s32 ret = 0;
+
+    ret = func_0000436C(hd, D_00005088, D_00005080, D_00005084, 4, &D_000050E8);
+    if (ret < 0)
+        goto out;
+    ret = func_0000436C(hd, D_00005094, D_0000508C, D_00005090, 4, &D_000050EC);
+    if (ret < 0)
+        goto out;
+    ret = func_0000436C(hd, D_00004FC8[0].name, D_00004FC0[0].val, D_00004FC4[0].val, strlen(D_00005098) + 1, D_00005098);
+    if (ret < 0)
+        goto out;
+    ret = func_0000436C(hd, D_00004FD4, D_00004FCC, D_00004FD0, strlen(D_0000509C) + 1, D_0000509C);
+    if (ret < 0)
+        goto out;
+    ret = func_0000436C(hd, D_00004FE0, D_00004FD8, D_00004FDC, 4, &D_000050A0);
+    if (ret < 0)
+        goto out;
+    ret = func_0000436C(hd, D_00004FEC, D_00004FE4, D_00004FE8, D_000050B4, D_000050A4);
+    if (ret < 0)
+        goto out;
+    ret = func_0000436C(hd, D_00004FF8, D_00004FF0, D_00004FF4, 4, &D_000050B8);
+    if (ret < 0)
+        goto out;
+    ret = func_0000436C(hd, D_00005004, D_00004FFC, D_00005000, strlen(D_000050BC) + 1, D_000050BC);
+    if (ret < 0)
+        goto out;
+    ret = func_0000436C(hd, D_00005010, D_00005008, D_0000500C, strlen(D_000050C0) + 1, D_000050C0);
+    if (ret < 0)
+        goto out;
+    ret = func_0000436C(hd, D_0000501C, D_00005014, D_00005018, strlen(D_000050C4) + 1, D_000050C4);
+    if (ret < 0)
+        goto out;
+    ret = func_0000436C(hd, D_00005028, D_00005020, D_00005024, 4, &D_000050C8);
+    if (ret < 0)
+        goto out;
+    ret = func_0000436C(hd, D_00005034, D_0000502C, D_00005030, strlen(D_000050CC) + 1, D_000050CC);
+    if (ret < 0)
+        goto out;
+    ret = func_0000436C(hd, D_00005040, D_00005038, D_0000503C, strlen(D_000050D0) + 1, D_000050D0);
+    if (ret < 0)
+        goto out;
+    ret = func_0000436C(hd, D_0000504C, D_00005044, D_00005048, strlen(D_000050D4) + 1, D_000050D4);
+    if (ret < 0)
+        goto out;
+    ret = func_0000436C(hd, D_00005058, D_00005050, D_00005054, strlen(D_000050D8) + 1, D_000050D8);
+    if (ret < 0)
+        goto out;
+    ret = func_0000436C(hd, D_00005064, D_0000505C, D_00005060, 4, &D_000050DC);
+    if (ret < 0)
+        goto out;
+    ret = func_0000436C(hd, D_00005070, D_00005068, D_0000506C, strlen(D_000050E0) + 1, D_000050E0);
+    if (ret < 0)
+        goto out;
+    ret = func_0000436C(hd, D_0000507C, D_00005074, D_00005078, 4, &D_000050E4);
+out:
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/utility", func_00003794);
+#endif
 
+#if FW_VERSION < 250
 s32 func_00003D1C(s32 id)
 {
     s32 hd;
@@ -5112,7 +5194,28 @@ INCLUDE_ASM("nonmatchings/utility", func_00003E14);
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/utility", func_00003ED0);
+s32 func_00003ED0(s32 id)
+{
+    char name[0x2A];
+    s32 hd;
+    s32 ret = 0;
+
+    ret = func_0000320C(id, name, sizeof(name));
+    if (ret < 0)
+        goto out;
+    ret = sceRegOpenCategory(D_00005138, name, 2, &hd);
+    if (ret == 0) {
+        ret = 1;
+        sceRegCloseCategory(hd);
+    }
+    if (ret == 0x80082718) {
+        ret = 0;
+        goto out;
+    }
+    __asm__ __volatile__(""); /* stands in for a no-code statement that keeps the jump */
+out:
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 201
@@ -5120,7 +5223,21 @@ INCLUDE_ASM("nonmatchings/utility", func_00006338);
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/utility", func_00003F88);
+s32 func_00003F88(s32 category, s32 *hd, s32 write, s32 num)
+{
+    s32 ret = 0;
+    s32 mode;
+
+    mode = (write > 0) ? 1 : 2;
+    ret = sceRegOpenCategory(category, hd, mode, num);
+    if (write == 0 && ret == 0x80082718) {
+        ret = 0x80110601;
+        goto out;
+    }
+    __asm__ __volatile__(""); /* stands in for a no-code statement that keeps the jump */
+out:
+    return ret;
+}
 
 s32 func_00004034(s32 arg0, s32 arg1, s32 arg2)
 {
