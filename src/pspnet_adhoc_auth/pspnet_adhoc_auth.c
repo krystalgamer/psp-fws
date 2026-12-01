@@ -1224,7 +1224,26 @@ s32 func_00003B58(struct Unk_func_00003B58_0 *arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+void func_00003BB0(AuthCtx *ctx, Peer *peer)
+{
+	if (peer == NULL)
+		return;
+	cancelAlarm(&peer->alarm[2]);
+	cancelAlarm(&peer->alarm[0]);
+	cancelAlarm(&peer->alarm[1]);
+	cancelAlarm((int *)&peer->unk4E0);
+	if (peer->next != NULL)
+		peer->next->prev = peer->prev;
+	else
+		ctx->last = peer->prev;
+	*peer->prev = peer->next;
+	ctx->npeers--;
+	sceNetFreeInternal(peer);
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00003BB0);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00003664);

@@ -5919,15 +5919,10 @@ s32 func_0000B720(SceIoIob *iob, u32 *page)
     LFlashPart *part = iob->i_private;
     LFlashDev *dev = &D_0000EED0;
 
-//V{
     if (part == NULL)
         return 0x80010013;
     if (part->unk0 == 0 || !(dev->state & 1))
         return 0x80010013;
-//V|
-    if (part == NULL || part->unk0 == 0 || !(dev->state & 1))
-        return 0x80010013;
-//V}
     if (dev->state & 2)
         return 0x80010005;
     if (dev->state & 8)

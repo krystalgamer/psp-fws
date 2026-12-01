@@ -426,7 +426,7 @@
   "sceUmdManSPKInitConfiguration": "void sceUmdManSPKInitConfiguration(void);",
   "sceUmdManSPKRestart": "s32 sceUmdManSPKRestart(s32);",
   "sceUmdManSPKSetupCmd": "s32 sceUmdManSPKSetupCmd(s32 n, s32 size, void *buf);",
-  "sceUmdManSPKStartCmd": "s32 sceUmdManSPKStartCmd(s32 n);",
+  "sceUmdManSPKStartCmd": "s32 sceUmdManSPKStartCmd(s32 cmd);",
   "sceUmdManSPKStartStep0": "s32 sceUmdManSPKStartStep0(void);",
   "sceUmdManSPKStartStep1": "s32 sceUmdManSPKStartStep1(void);",
   "sceUmdManSPKStartStep2": "s32 sceUmdManSPKStartStep2(void);",

@@ -349,7 +349,35 @@ s32 sceWlanDevGetMacAddr(SceWlanEtherAddr *addr) {
 INCLUDE_ASM("nonmatchings/wlan", sceWlanDevGetMacAddr);
 #endif
 
+#if FW_VERSION < 271
+static __inline__ s32 wlanK1RangeOk(const void *p, u32 size)
+{
+    if (!k1IsUserMode())
+        return 1;
+    return (((u32)p | size | ((u32)p + size)) >> 31) ^ 1;
+}
+
+s32 sceWlanGetEtherAddr(u8 *mac)
+{
+    u8 buf[8];
+    u32 k1 = shiftK1Noreorder();
+    s32 ret;
+
+    if (wlanK1RangeOk(mac, 8)) {
+        ret = sceIdStorageLookup(0x44, 0, buf, 6);
+        if (ret == 0)
+            __builtin_memcpy(mac, buf, 6);
+        else
+            __builtin_memset(mac, 0, 6);
+    } else {
+        ret = 0x80410D13;
+    }
+    setK1(k1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/wlan", sceWlanGetEtherAddr);
+#endif
 
 #if FW_VERSION >= 310
 INCLUDE_ASM("nonmatchings/wlan", func_000009D0);

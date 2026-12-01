@@ -54,9 +54,9 @@ typedef struct LFlashFreeBlock {
 typedef struct LFlashPart LFlashPart;
 
 struct LFlashPart {
-    u8 pad0[0x4];
+    u32 unk0; /* 0x0 */
     u32 unk4; 
-    u8 pad8[0x4];
+    u32 unk8; /* 0x8 */
     u32 unkC; 
 };
 typedef struct LFlashDevInfo LFlashDevInfo;
@@ -172,7 +172,8 @@ struct LFlashSegment {
 typedef struct LFlashDev LFlashDev;
 /* lflash device state (D_0000EED0), reboot 1.00: at least 0x1D4 bytes (lfatfs 1.00: 0x1C8) */
 struct LFlashDev {
-    u8 pad0[0x18C];
+    u32 state; /* 0x0: bit 0 = mounted, 1 = busy, 3 = error */
+    u8 pad4[0x188];
     u32 pageSize; /* 0x18C */
     s32 pageShift; /* 0x190 */
     u32 pagesPerBlock; /* 0x194 */

@@ -13,6 +13,22 @@ static inline void utilsAssert(s32 ok, const char *file, const char *func, s32 l
     }
 }
 
+/* k1 user-pointer check */
+
+static __inline__ s32 utilsK1PtrOk(const void *p)
+{
+    if (!k1IsUserMode())
+        return 1;
+    return ((u32)p >> 31) ^ 1;
+}
+
+static __inline__ s32 utilsK1RangeOk(const void *p, u32 size)
+{
+    if (!k1IsUserMode())
+        return 1;
+    return (((u32)p | size | ((u32)p + size)) >> 31) ^ 1;
+}
+
 #if FW_VERSION < 201
 s32 sceKernelDcacheInvalidateRange(const void *p, u32 size)
 {
@@ -567,22 +583,145 @@ INCLUDE_ASM("nonmatchings/utils", sceKernelUtilsMd5BlockUpdate);
 INCLUDE_ASM("nonmatchings/utils", sceKernelUtilsMd5BlockResult);
 #endif
 
-#if FW_VERSION < 150 || FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/utils", sceKernelUtilsMd5Digest);
+#if FW_VERSION < 150
+s32 sceKernelUtilsMd5Digest(u8 *data, u32 size, u8 *digest)
+{
+    SceKernelUtilsMd5Context ctx;
+    u32 k1 = shiftK1Noreorder();
 
-INCLUDE_ASM("nonmatchings/utils", sceKernelUtilsMd5BlockInit);
+    if (!utilsK1RangeOk(data, size) || (k1IsUserMode() && (s32)digest < 0)) {
+        setK1(k1);
+        return 0x800200D3;
+    }
+    sceKernelUtilsMd5BlockInit(&ctx);
+    sceKernelUtilsMd5BlockUpdate(&ctx, data, size);
+    sceKernelUtilsMd5BlockResult(&ctx, digest);
+    setK1(k1);
+    return 0;
+}
 #endif
 
-#if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/utils", sceKernelUtilsMd5BlockUpdate);
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/utils", sceKernelUtilsMd5Digest);
+#endif
 
-INCLUDE_ASM("nonmatchings/utils", sceKernelUtilsMd5BlockResult);
+#if FW_VERSION < 150
+s32 sceKernelUtilsMd5BlockInit(SceKernelUtilsMd5Context *ctx)
+{
+    u32 k1 = shiftK1Noreorder();
+
+    if (!utilsK1PtrOk(ctx) || ctx == NULL) {
+        setK1(k1);
+        return 0x800200D3;
+    }
+    ctx->h[0] = 0x67452301;
+    ctx->ullTotalLen = 0;
+    ctx->h[1] = 0xEFCDAB89;
+    ctx->h[2] = 0x98BADCFE;
+    ctx->h[3] = 0x10325476;
+    ctx->usComputed = 0;
+    ctx->usRemains = 0;
+    setK1(k1);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/utils", sceKernelUtilsMd5BlockInit);
+#else
+s32 sceKernelUtilsMd5BlockUpdate(SceKernelUtilsMd5Context *ctx, u8 *data, u32 size)
+{
+    u32 k1 = shiftK1Noreorder();
+    u32 total;
+    u32 n;
+    u32 len;
+
+    if (!utilsK1PtrOk(ctx) || !utilsK1RangeOk(data, size) || ctx == NULL || data == NULL) {
+        setK1(k1);
+        return 0x800200D3;
+    }
+    if (ctx->usComputed != 0) {
+        setK1(k1);
+        return -1;
+    }
+    ctx->ullTotalLen += size;
+    total = ctx->usRemains + size;
+    while (total >= 64) {
+        n = ctx->usRemains;
+        if (n != 0) {
+            len = 64 - n;
+            u_memcpy(ctx->buf + n, data, len);
+            data += len;
+            ctx->usRemains = 0;
+        } else {
+            u_memcpy(ctx->buf, data, 64);
+            data += 64;
+        }
+        func_00001830(ctx, ctx->buf);
+        total -= 64;
+    }
+    if (total != 0)
+        u_memcpy(ctx->buf + ctx->usRemains, data, total - ctx->usRemains);
+    ctx->usRemains = total;
+    setK1(k1);
+    return 0;
+}
+
+s32 sceKernelUtilsMd5BlockResult(SceKernelUtilsMd5Context *ctx, u8 *digest)
+{
+    u8 buf[64];
+    u32 k1 = shiftK1Noreorder();
+    u32 n;
+    u64 bits;
+    s32 i;
+
+    if (!utilsK1PtrOk(ctx) || !utilsK1PtrOk(digest) || ctx == NULL || digest == NULL) {
+        setK1(k1);
+        return 0x800200D3;
+    }
+    if (ctx->usComputed == 0) {
+        n = ctx->usRemains;
+        u_memset(buf, 0, 64);
+        u_memcpy(buf, ctx->buf, n);
+        buf[n] = 0x80;
+        if (n >= 0x38) {
+            func_00001830(ctx, buf);
+            u_memset(buf, 0, 64);
+        }
+        bits = ctx->ullTotalLen << 3;
+        for (i = 0; i < 8; i++)
+            buf[0x38 + i] = bits >> (i * 8);
+        func_00001830(ctx, buf);
+        ctx->usComputed = 1;
+        u_memset(ctx->buf, 0, 64);
+    }
+    u_memcpy(digest, ctx->h, 16);
+    setK1(k1);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/utils", sceKernelUtilsMd5Digest);
 
-INCLUDE_ASM("nonmatchings/utils", sceKernelUtilsMd5BlockInit);
+s32 sceKernelUtilsMd5BlockInit(SceKernelUtilsMd5Context *ctx)
+{
+    u32 k1 = shiftK1Noreorder();
+
+    if (!utilsK1PtrOk(ctx) || ctx == NULL) {
+        setK1(k1);
+        return 0x800200D3;
+    }
+    ctx->h[0] = 0x67452301;
+    ctx->ullTotalLen = 0;
+    ctx->h[1] = 0xEFCDAB89;
+    ctx->h[2] = 0x98BADCFE;
+    ctx->h[3] = 0x10325476;
+    ctx->usComputed = 0;
+    ctx->usRemains = 0;
+    setK1(k1);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 201
@@ -591,22 +730,88 @@ INCLUDE_ASM("nonmatchings/utils", sceKernelUtilsSha1BlockUpdate);
 INCLUDE_ASM("nonmatchings/utils", sceKernelUtilsSha1BlockResult);
 #endif
 
-#if FW_VERSION < 150 || FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/utils", sceKernelUtilsSha1Digest);
+#if FW_VERSION < 150
+s32 sceKernelUtilsSha1Digest(u8 *data, u32 size, u8 *digest)
+{
+    u32 k1 = shiftK1Noreorder();
 
-INCLUDE_ASM("nonmatchings/utils", sceKernelUtilsSha1BlockInit);
+    if (!utilsK1RangeOk(data, size) || (k1IsUserMode() && (s32)digest < 0)) {
+        setK1(k1);
+        return 0x800200D3;
+    }
+    func_00001B70(data, size, digest);
+    setK1(k1);
+    return 0;
+}
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/utils", sceKernelUtilsSha1Digest);
+#endif
+
+#if FW_VERSION < 150
+s32 sceKernelUtilsSha1BlockInit(SceKernelUtilsSha1Context *ctx)
+{
+    u32 k1 = shiftK1Noreorder();
+
+    if (!utilsK1PtrOk(ctx) || ctx == NULL) {
+        setK1(k1);
+        return 0x800200D3;
+    }
+    ctx->h[0] = 0x67452301;
+    ctx->ullTotalLen = 0;
+    ctx->h[1] = 0xEFCDAB89;
+    ctx->h[2] = 0x98BADCFE;
+    ctx->h[3] = 0x10325476;
+    ctx->h[4] = 0xC3D2E1F0;
+    ctx->usComputed = 0;
+    ctx->usRemains = 0;
+    setK1(k1);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/utils", sceKernelUtilsSha1BlockInit);
+#else
 INCLUDE_ASM("nonmatchings/utils", sceKernelUtilsSha1BlockUpdate);
 
 INCLUDE_ASM("nonmatchings/utils", sceKernelUtilsSha1BlockResult);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/utils", sceKernelUtilsSha1Digest);
+s32 sceKernelUtilsSha1Digest(u8 *data, u32 size, u8 *digest)
+{
+    u32 k1 = shiftK1Noreorder();
 
-INCLUDE_ASM("nonmatchings/utils", sceKernelUtilsSha1BlockInit);
+    if (!utilsK1RangeOk(data, size) || (k1IsUserMode() && (s32)digest < 0)) {
+        setK1(k1);
+        return 0x800200D3;
+    }
+    func_00001B70(data, size, digest);
+    setK1(k1);
+    return 0;
+}
+
+s32 sceKernelUtilsSha1BlockInit(SceKernelUtilsSha1Context *ctx)
+{
+    u32 k1 = shiftK1Noreorder();
+
+    if (!utilsK1PtrOk(ctx) || ctx == NULL) {
+        setK1(k1);
+        return 0x800200D3;
+    }
+    ctx->h[0] = 0x67452301;
+    ctx->ullTotalLen = 0;
+    ctx->h[1] = 0xEFCDAB89;
+    ctx->h[2] = 0x98BADCFE;
+    ctx->h[3] = 0x10325476;
+    ctx->h[4] = 0xC3D2E1F0;
+    ctx->usComputed = 0;
+    ctx->usRemains = 0;
+    setK1(k1);
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -775,11 +980,73 @@ s32 sceKernelLibcClock(void)
 INCLUDE_ASM("nonmatchings/utils", sceKernelLibcClock);
 #endif
 
+#if FW_VERSION < 150
+s32 sceKernelLibcTime(s32 *t)
+{
+    s32 ret = 0;
+
+    if (D_00004768 != 0) {
+        u32 k1 = shiftK1Noreorder();
+        if (utilsK1PtrOk(t))
+            ret = ((s32 (*)(s32 *))D_00004768)(t);
+        setK1(k1);
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceKernelLibcTime(s32 *t)
+{
+    s32 ret = 0;
+
+    if (D_00004728 != 0) {
+        u32 k1 = shiftK1Noreorder();
+        if (utilsK1PtrOk(t))
+            ret = ((s32 (*)(s32 *))D_00004728)(t);
+        setK1(k1);
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/utils", sceKernelLibcTime);
+#endif
 
+#if FW_VERSION < 150
+s32 sceKernelLibcGettimeofday(void *tp, void *tzp)
+{
+    s32 ret = 1;
+
+    if (D_0000476C != 0) {
+        u32 k1 = shiftK1Noreorder();
+        if (utilsK1PtrOk(tp) && utilsK1PtrOk(tzp))
+            ret = ((s32 (*)(void *, void *))D_0000476C)(tp, tzp);
+        setK1(k1);
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceKernelLibcGettimeofday(void *tp, void *tzp)
+{
+    s32 ret = 1;
+
+    if (D_0000472C != 0) {
+        u32 k1 = shiftK1Noreorder();
+        if (utilsK1PtrOk(tp) && utilsK1PtrOk(tzp))
+            ret = ((s32 (*)(void *, void *))D_0000472C)(tp, tzp);
+        setK1(k1);
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/utils", sceKernelLibcGettimeofday);
-
-#if FW_VERSION < 201
+#else
 s32 sceKernelGzipDecompress(void *dst, s32 dstSize, u8 *src, u32 *outCrc) {
     u32 trailer[2];
     void *next;
@@ -801,7 +1068,9 @@ s32 sceKernelGzipDecompress(void *dst, s32 dstSize, u8 *src, u32 *outCrc) {
         *outCrc = trailer[0];
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/utils", sceKernelGzipDecompress);
 
 INCLUDE_ASM("nonmatchings/utils", sceKernelGzipGetInfo);

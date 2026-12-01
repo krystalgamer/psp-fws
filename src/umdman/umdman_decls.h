@@ -738,7 +738,7 @@ s32 *sceUmdManSPKGetMKI(void);
 void sceUmdManSPKInitConfiguration(void);
 s32 sceUmdManSPKRestart(s32);
 s32 sceUmdManSPKSetupCmd(s32 n, s32 size, void *buf);
-s32 sceUmdManSPKStartCmd(s32 n);
+s32 sceUmdManSPKStartCmd(s32 cmd);
 s32 sceUmdManSPKStartStep0(void);
 s32 sceUmdManSPKStartStep1(void);
 s32 sceUmdManSPKStartStep2(void);
