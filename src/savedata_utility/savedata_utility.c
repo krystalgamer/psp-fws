@@ -274,27 +274,27 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_0000088C);
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/savedata_utility", _ZN14Class_000212F8D2Ev);
+#endif
+
+#if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/savedata_utility", _ZN23Class_000212F8_b2_b2_b2D2Ev);
 #endif
 
-#if FW_VERSION == 271
-INCLUDE_ASM("nonmatchings/savedata_utility", _ZN26Class_000212F8_b2_b2_b2_b2D2Ev);
+#if FW_VERSION >= 250 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/savedata_utility", _ZN14Class_000212F8D1Ev);
 #endif
 
-#if FW_VERSION >= 250 && FW_VERSION < 271
+#if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/savedata_utility", _ZN23Class_000212F8_b2_b2_b2D1Ev);
 #endif
 
-#if FW_VERSION == 271
-INCLUDE_ASM("nonmatchings/savedata_utility", _ZN26Class_000212F8_b2_b2_b2_b2D1Ev);
-#endif
-
 #if FW_VERSION >= 250 && FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/savedata_utility", _ZN23Class_000212F8_b2_b2_b2D0Ev);
+INCLUDE_ASM("nonmatchings/savedata_utility", _ZN14Class_000212F8D0Ev);
 #endif
 
 #if FW_VERSION == 271
-INCLUDE_ASM("nonmatchings/savedata_utility", _ZN26Class_000212F8_b2_b2_b2_b2D0Ev);
+INCLUDE_ASM("nonmatchings/savedata_utility", _ZN23Class_000212F8_b2_b2_b2D0Ev);
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -483,14 +483,6 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00000BEC);
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00000C00);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility", D_000212F8);
-#endif
-
-#if FW_VERSION == 271
-__asm__(".globl _ZTV26Class_000212F8_b2_b2_b2_b2\n_ZTV26Class_000212F8_b2_b2_b2_b2 = D_000212F8 - 8\n");
-#endif
-
-#if FW_VERSION >= 250 && FW_VERSION < 271
-__asm__(".globl _ZTV23Class_000212F8_b2_b2_b2\n_ZTV23Class_000212F8_b2_b2_b2 = D_000212F8 - 8\n");
 #endif
 
 #if FW_VERSION == 271

@@ -19,12 +19,10 @@ Class_00024D50::~Class_00024D50() {
 }
 
 /* D_00024CE8's D0 (its D1 is the first clone of Class_00024D50_3) */
-
 Class_00024D50_9::~Class_00024D50_9() {
 }
 
 /* D_00024C80's D1/D0 */
-
 Class_00024D50_3::~Class_00024D50_3() {
 }
 #endif
@@ -48,10 +46,11 @@ void func_00006BB0(struct Unk_func_00006BB0_0 *arg0) {
 
 #if FW_VERSION >= 282
 /* D_00024BB0's D0 (its D1 is the first clone of Class_00024D50_2) */
-
 Class_00024D50_10::~Class_00024D50_10() {
 }
+#endif
 
+#if FW_VERSION >= 282
 Class_00024D50_2::~Class_00024D50_2() {
 }
 #endif
@@ -71,11 +70,11 @@ Class_00024D50_5::~Class_00024D50_5() {
 void func_00006C90(struct Unk_func_00006C90_0 *arg0) {
     func_000075F4(arg0->unk4);
 }
+
 #endif
 
 #if FW_VERSION >= 282
 /* D_00024A78's D0 (its D1 is func_00006CD4) */
-
 Class_00024D50_11::~Class_00024D50_11() {
 }
 #endif
@@ -108,7 +107,9 @@ void func_00006D40(struct Unk_func_00006D40_0 *arg0) {
 #if FW_VERSION >= 282
 Class_00024D50_7::~Class_00024D50_7() {
 }
+#endif
 
+#if FW_VERSION >= 282
 Class_00024D50_8::~Class_00024D50_8() {
 }
 #endif
