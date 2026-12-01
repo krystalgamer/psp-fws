@@ -318,3 +318,6 @@ _ZN12Str_00003AACD1Ev = 0x00003AAC; // type:func
 _ZN4VStraSERKS_ = 0x00009FD0; // type:func
 _ZN5VWStr6AppendEPKti = 0x0000E478; // type:func
 _ZN5VListC1Ev = 0x0000FF58; // type:func
+_ZN9VStrArray8PushBackERK4VStr = 0x00011200; // type:func
+_ZN3paf12SurfaceRCPtrI11Rc_00003B4CE6AddRefEv = 0x00003B4C; // type:func
+_ZN3paf12SurfaceRCPtrI11Rc_0000E65CE6AddRefEv = 0x0000E65C; // type:func

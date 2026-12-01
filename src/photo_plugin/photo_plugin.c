@@ -4,6 +4,9 @@
 #include "common.h"
 #include "photo_plugin_decls.h"
 
+/* the module's instance of the paf smart pointer for Rc_00003814 (explicit specializations, defined below) */
+template <> void paf::SurfaceRCPtr<Rc_00003814>::AddRef();
+
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00000000);
 #endif
@@ -1121,7 +1124,7 @@ Str_0000389C::~Str_0000389C() {
 #if FW_VERSION == 100
 void func_00020E98(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
-    func_00003814((s32) arg0);
+    ((paf::SurfaceRCPtr<Rc_00003814> *) arg0)->AddRef();
 }
 #endif
 
@@ -1180,7 +1183,11 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_0000372C);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00003814);
+template <> void paf::SurfaceRCPtr<Rc_00003814>::AddRef() {
+    if (this->ptr != 0) {
+        this->ptr->refCount++;
+    }
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00003C34);

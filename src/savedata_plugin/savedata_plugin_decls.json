@@ -691,6 +691,7 @@
   "LAYOUT_271_M4": "/* class layouts: fields moved by -4 bytes from FW 271 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 271\n#define LAYOUT_271_M4 (-4)\n#else\n#define LAYOUT_271_M4 0\n#endif",
   "LAYOUT_271_P4": "/* class layouts: fields moved by 4 bytes from FW 271 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 271\n#define LAYOUT_271_P4 (4)\n#else\n#define LAYOUT_271_P4 0\n#endif",
   "LAYOUT_271_P72": "/* class layouts: fields moved by 72 bytes from FW 271 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 271\n#define LAYOUT_271_P72 (72)\n#else\n#define LAYOUT_271_P72 0\n#endif",
+  "Rc_00011718": "#ifdef __cplusplus\n/* a reference-counted object held by paf::SurfaceRCPtr (real class unknown; AddRef func_00011718) */\nclass Rc_00011718 {\npublic:\n    virtual ~Rc_00011718();\n    s32 refCount;\n};\n#endif",
   "Str_000020C4": "#ifdef __cplusplus\n/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */\nclass Str_000020C4 {\npublic:\n    char *buf;\n    ~Str_000020C4();\n};\n#endif",
   "Str_00011150": "#ifdef __cplusplus\n/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */\nclass Str_00011150 {\npublic:\n    char *buf;\n    ~Str_00011150();\n};\n#endif",
   "Unk_D_00022EE0": "struct Unk_D_00022EE0 {\n    u8 pad0[0x58];\n    void *unk58;\n};",
@@ -792,7 +793,8 @@
   "Unk_vt_func_00010664_arg1": "struct Unk_vt_func_00010664_arg1 {\n    u8 pad0[0xAC];\n    M2C_UNK (*unkAC)(void **, s32 *, s32);\n};",
   "VList": "#ifdef __cplusplus\n/* a circular doubly linked list with a heap sentinel node (std::list-like), real name unknown */\nclass VList {\npublic:\n    VListNode *head;\n    s32 count;\n    VList();\n};\n#endif",
   "VListNode": "#ifdef __cplusplus\nstruct VListNode {\n    VListNode *next;\n    VListNode *prev;\n    void *value;\n};\n#endif",
-  "VStr": "#ifdef __cplusplus\n/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */\nclass VStr {\npublic:\n    char *buf;\n    s32 len;\n    VStr &operator=(const VStr &o);\n};\n#endif",
+  "VStr": "#ifdef __cplusplus\n/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */\nclass VStr {\npublic:\n    char *buf;\n    s32 len;\n    s32 unk8;\n    VStr &operator=(const VStr &o);\n};\n#endif",
+  "VStrArray": "#ifdef __cplusplus\n/* a growable array of VStr (vector-like), real name unknown */\nclass VStrArray {\npublic:\n    VStr *data;\n    s32 count;\n    s32 capacity;\n    void Reserve(s32 n) __asm__(\"func_000190E0\");\n    void PushBack(const VStr &s);\n};\n#endif",
   "VWStr": "#ifdef __cplusplus\n/* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */\nclass VWStr {\npublic:\n    u16 *buf;\n    s32 len;\n    VWStr &operator=(const VWStr &o);\n    VWStr &Append(const u16 *s, s32 n);\n};\n#endif",
   "hand_func_00008448": "typedef float f32;",
   "hand_func_00020510": "typedef void (*func_ptr)(void);"

@@ -4,6 +4,10 @@
 #include "common.h"
 #include "game_plugin_decls.h"
 
+/* the module's instance of the paf smart pointer for Rc_00000A58 (explicit specializations, defined below) */
+template <> void paf::SurfaceRCPtr<Rc_00000A58>::AddRef();
+template <> paf::SurfaceRCPtr<Rc_00000A58>::SurfaceRCPtr(Rc_00000A58 *p);
+
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/game_plugin", func_00000000);
 #endif
@@ -192,9 +196,8 @@ void func_00000958(void) {
     func_0000088C(0, 0xFFFF);
 }
 
-void func_00000D3C(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
-    func_00000A58();
+template <> paf::SurfaceRCPtr<Rc_00000A58>::SurfaceRCPtr(Rc_00000A58 *p) : ptr(p) {
+    AddRef();
 }
 
 void func_00000998(s32 *arg0, s32 arg1) {
@@ -209,7 +212,11 @@ void func_000009B8(s32 *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/game_plugin", func_000009D8);
 
-INCLUDE_ASM("nonmatchings/game_plugin", func_00000A58);
+template <> void paf::SurfaceRCPtr<Rc_00000A58>::AddRef() {
+    if (this->ptr != 0) {
+        this->ptr->refCount++;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/game_plugin", func_00000A78);
 

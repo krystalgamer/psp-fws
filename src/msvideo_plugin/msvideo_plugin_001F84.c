@@ -5,6 +5,9 @@
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
+/* the module's instance of the paf smart pointer for Rc_00002888 (explicit specializations, defined below) */
+template <> void paf::SurfaceRCPtr<Rc_00002888>::AddRef();
+
 #if FW_VERSION >= 260 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00001F84);
 #endif
@@ -60,10 +63,14 @@ void func_00002844(s32 arg0) {
 
 void func_00002868(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
-    func_00002888();
+    ((paf::SurfaceRCPtr<Rc_00002888> *) arg0)->AddRef();
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00002888);
+template <> void paf::SurfaceRCPtr<Rc_00002888>::AddRef() {
+    if (this->ptr != 0) {
+        this->ptr->refCount++;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_000028A8);
 #endif

@@ -10,6 +10,10 @@ void operator delete(void *) throw() __asm__("scePaf_6261C0A5");
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
+/* the module's instance of the paf smart pointer for Rc_000202B8 (explicit specializations, defined below) */
+template <> void paf::SurfaceRCPtr<Rc_000202B8>::AddRef();
+template <> paf::SurfaceRCPtr<Rc_000202B8>::SurfaceRCPtr(Rc_000202B8 *p);
+
 #if FW_VERSION >= 201 && FW_VERSION < 271
 void func_00018700(s32 arg0) {
     func_000186F8(arg0 - 0x3C);
@@ -1320,14 +1324,17 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00020200);
 #endif
 
 #if FW_VERSION < 250
-void func_00020220(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
-    func_000202B8();
+template <> paf::SurfaceRCPtr<Rc_000202B8>::SurfaceRCPtr(Rc_000202B8 *p) : ptr(p) {
+    AddRef();
 }
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00020240);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_000202B8);
+template <> void paf::SurfaceRCPtr<Rc_000202B8>::AddRef() {
+    if (this->ptr != 0) {
+        this->ptr->refCount++;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_000202D8);
 

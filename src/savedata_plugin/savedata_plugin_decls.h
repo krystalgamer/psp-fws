@@ -469,6 +469,15 @@ struct D_00023028_s {
 #endif
 
 #ifdef __cplusplus
+/* a reference-counted object held by paf::SurfaceRCPtr (real class unknown; AddRef func_00011718) */
+class Rc_00011718 {
+public:
+    virtual ~Rc_00011718();
+    s32 refCount;
+};
+#endif
+
+#ifdef __cplusplus
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
 class Str_000020C4 {
 public:
@@ -1074,7 +1083,20 @@ class VStr {
 public:
     char *buf;
     s32 len;
+    s32 unk8;
     VStr &operator=(const VStr &o);
+};
+#endif
+
+#ifdef __cplusplus
+/* a growable array of VStr (vector-like), real name unknown */
+class VStrArray {
+public:
+    VStr *data;
+    s32 count;
+    s32 capacity;
+    void Reserve(s32 n) __asm__("func_000190E0");
+    void PushBack(const VStr &s);
 };
 #endif
 
@@ -1135,10 +1157,12 @@ typedef struct MessageDialog MessageDialog;
 typedef struct PhAppear PhAppear;
 typedef struct PhHandler PhHandler;
 typedef struct PhSRender PhSRender;
+typedef struct Rc_00011718 Rc_00011718;
 typedef struct Str_000020C4 Str_000020C4;
 typedef struct Str_00011150 Str_00011150;
 typedef struct VList VList;
 typedef struct VStr VStr;
+typedef struct VStrArray VStrArray;
 typedef struct VWStr VWStr;
 struct Class_00020768 {
     void *vptr;
@@ -1291,6 +1315,9 @@ struct PhHandler {
 struct PhSRender {
     void *vptr;
 };
+struct Rc_00011718 {
+    void *vptr;
+};
 struct Str_000020C4 {
     void *vptr;
 };
@@ -1301,6 +1328,11 @@ struct VList {
     void *vptr;
 };
 struct VStr {
+    void *vptr;
+    u8 pad4[0x4];
+    s32 unk8;
+};
+struct VStrArray {
     void *vptr;
 };
 struct VWStr {

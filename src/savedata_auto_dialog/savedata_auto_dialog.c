@@ -4,6 +4,12 @@
 #include "common.h"
 #include "savedata_auto_dialog_decls.h"
 
+/* the module's instance of the paf smart pointer for Rc_0000E65C (explicit specializations, defined below) */
+template <> void paf::SurfaceRCPtr<Rc_0000E65C>::AddRef();
+
+/* the module's instance of the paf smart pointer for Rc_00003B4C (explicit specializations, defined below) */
+template <> void paf::SurfaceRCPtr<Rc_00003B4C>::AddRef();
+
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000000);
 #endif
@@ -1823,7 +1829,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000042A8);
 #if FW_VERSION < 150
 void _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
-    func_00003B4C((s32) arg0);
+    ((paf::SurfaceRCPtr<Rc_00003B4C> *) arg0)->AddRef();
 }
 #endif
 
@@ -1832,7 +1838,11 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00003B6C);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00003B4C);
+template <> void paf::SurfaceRCPtr<Rc_00003B4C>::AddRef() {
+    if (this->ptr != 0) {
+        this->ptr->refCount++;
+    }
+}
 #endif
 
 #if FW_VERSION == 103
@@ -2063,7 +2073,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00005B90);
 
 void func_00005C50(s32 *arg0, s32 *arg1) {
     *arg0 = *arg1;
-    func_00003B4C((s32) arg0);
+    ((paf::SurfaceRCPtr<Rc_00003B4C> *) arg0)->AddRef();
 }
 #endif
 
@@ -3842,7 +3852,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000E348);
 
 void func_0000E3E0(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
-    func_0000E65C((s32) arg0);
+    ((paf::SurfaceRCPtr<Rc_0000E65C> *) arg0)->AddRef();
 }
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000E400);
@@ -3864,7 +3874,11 @@ VWStr &VWStr::Append(const u16 *s, s32 n) {
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000E544);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000E65C);
+template <> void paf::SurfaceRCPtr<Rc_0000E65C>::AddRef() {
+    if (this->ptr != 0) {
+        this->ptr->refCount++;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000E67C);
 
@@ -4505,7 +4519,20 @@ void func_000111CC(void *arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00011200);
+void VStrArray::PushBack(const VStr &s) {
+    VStr *p;
+
+    if (this->capacity < this->count + 1) {
+        Reserve(this->capacity + 10);
+    }
+    p = &this->data[this->count];
+    if (p != NULL) {
+        p->buf = &PRX_ZERO;
+        p->len = 0;
+        *p = s;
+    }
+    this->count++;
+}
 
 void func_00011294(void *arg0) {
     s32 temp_v0;

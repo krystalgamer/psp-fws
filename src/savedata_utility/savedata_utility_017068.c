@@ -2061,7 +2061,20 @@ void func_00015F90(void *arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00015FC4);
+void VStrArray::PushBack(const VStr &s) {
+    VStr *p;
+
+    if (this->capacity < this->count + 1) {
+        Reserve(this->capacity + 10);
+    }
+    p = &this->data[this->count];
+    if (p != NULL) {
+        p->buf = &PRX_ZERO;
+        p->len = 0;
+        *p = s;
+    }
+    this->count++;
+}
 
 void func_00016058(void *arg0) {
     s32 temp_v0;

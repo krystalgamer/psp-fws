@@ -216,6 +216,15 @@ struct D_00030398_s {
 #endif
 
 #ifdef __cplusplus
+/* a reference-counted object held by paf::SurfaceRCPtr (real class unknown; AddRef func_0000F510) */
+class Rc_0000F510 {
+public:
+    virtual ~Rc_0000F510();
+    s32 refCount;
+};
+#endif
+
+#ifdef __cplusplus
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
 class Str_00003E3C {
 public:
@@ -585,8 +594,21 @@ class VStr {
 public:
     char *buf;
     s32 len;
+    s32 unk8;
     VStr &operator=(const VStr &o);
     VStr &Append(const char *s, s32 n);
+};
+#endif
+
+#ifdef __cplusplus
+/* a growable array of VStr (vector-like), real name unknown */
+class VStrArray {
+public:
+    VStr *data;
+    s32 count;
+    s32 capacity;
+    void Reserve(s32 n) __asm__("func_00023CB8");
+    void PushBack(const VStr &s);
 };
 #endif
 
@@ -616,10 +638,12 @@ typedef struct PageManager PageManager;
 typedef struct PhHandler PhHandler;
 typedef struct PhList PhList;
 typedef struct PhXmBar PhXmBar;
+typedef struct Rc_0000F510 Rc_0000F510;
 typedef struct Str_00003E3C Str_00003E3C;
 typedef struct Str_0000F020 Str_0000F020;
 typedef struct VList VList;
 typedef struct VStr VStr;
+typedef struct VStrArray VStrArray;
 typedef struct VWStr VWStr;
 struct Class_0002A540 {
     void *vptr;
@@ -651,6 +675,9 @@ struct PhList {
 struct PhXmBar {
     void *vptr;
 };
+struct Rc_0000F510 {
+    void *vptr;
+};
 struct Str_00003E3C {
     void *vptr;
 };
@@ -661,6 +688,11 @@ struct VList {
     void *vptr;
 };
 struct VStr {
+    void *vptr;
+    u8 pad4[0x4];
+    s32 unk8;
+};
+struct VStrArray {
     void *vptr;
 };
 struct VWStr {

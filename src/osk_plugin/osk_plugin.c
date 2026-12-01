@@ -4,6 +4,9 @@
 #include "common.h"
 #include "osk_plugin_decls.h"
 
+/* the module's instance of the paf smart pointer for Rc_00005664 (explicit specializations, defined below) */
+template <> void paf::SurfaceRCPtr<Rc_00005664>::AddRef();
+
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00000000);
 #endif
@@ -2758,21 +2761,21 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_0000540C);
 #if FW_VERSION >= 102 && FW_VERSION < 260
 void func_0000547C(s32 *arg0, s32 *arg1) {
     *arg0 = *arg1;
-    func_00005664((s32) arg0);
+    ((paf::SurfaceRCPtr<Rc_00005664> *) arg0)->AddRef();
 }
 #endif
 
 #if FW_VERSION < 260
 void func_0000545C(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
-    func_00005664((s32) arg0);
+    ((paf::SurfaceRCPtr<Rc_00005664> *) arg0)->AddRef();
 }
 #endif
 
 #if FW_VERSION == 100
 void func_0000547C(s32 *arg0, s32 *arg1) {
     *arg0 = *arg1;
-    func_00005664((s32) arg0);
+    ((paf::SurfaceRCPtr<Rc_00005664> *) arg0)->AddRef();
 }
 #endif
 
@@ -2796,7 +2799,11 @@ VWStr &VWStr::operator=(const VWStr &o) {
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000055B0);
 
-INCLUDE_ASM("nonmatchings/osk_plugin", func_00005664);
+template <> void paf::SurfaceRCPtr<Rc_00005664>::AddRef() {
+    if (this->ptr != 0) {
+        this->ptr->refCount++;
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 260
