@@ -317,44 +317,7 @@ INCLUDE_ASM("nonmatchings/umdman", sceUmdManGetDiscInfo);
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/umdman", func_00001144);
-#endif
 
-#if FW_VERSION == 102
-s32 func_0000124C(SceSize args, void *argp)
-{
-    s32 ret;
-
-    if (sceKernelDipswAll() & 0x10000) {
-        ret = sceUmdManInit(0xC0);
-        if (ret != 0) {
-            Kprintf("ERROR: UmdMan Initialize Error [%x]!!\n", ret);
-            return 1;
-        }
-    } else {
-        ret = sceUmdManInit(0xB0);
-        if (ret != 0) {
-            Kprintf("ERROR: UmdMan Initialize Error [%x]!!\n", ret);
-            return 1;
-        }
-        sceUmdEnableUMDDetectIntr();
-    }
-    sceAta_driver_4222D6F3();
-    if (func_00001CF0() != 0) {
-        func_00001A44();
-        sceUmdManGpioIntrStop();
-        func_0000C2C8();
-        func_00007B94();
-        sceUmdManPowerOnOff(0, 0);
-        sceUmdManDeleteStateManThread();
-        D_0000E950 = 0;
-        return 1;
-    }
-    D_0000E940 = 0;
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 103
 s32 func_0000124C(SceSize args, void *argp)
 {
     s32 ret;
@@ -7530,15 +7493,7 @@ void sceUmdManSPKInitConfiguration(void) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/umdman", func_0000B128);
-#endif
 
-#if FW_VERSION == 102
-s32 func_0000B2C4(void) {
-    return __builtin_allegrex_min(sceKernelAllocateFpl(D_00013390, &D_0000EC80, NULL), 0);
-}
-#endif
-
-#if FW_VERSION == 103
 s32 func_0000B2C4(void) {
     return __builtin_allegrex_min(sceKernelAllocateFpl(D_00013390, &D_0000EC80, NULL), 0);
 }
@@ -9073,7 +9028,23 @@ INCLUDE_RODATA("nonmatchings/umdman", D_0000FE00);
 
 INCLUDE_RODATA("nonmatchings/umdman", D_0000FE28);
 
-INCLUDE_ASM("nonmatchings/umdman", func_00009EA4);
+s32 func_00009EA4(void) {
+    static const char fmt[] = "%sERROR: %s: sceKernelRegisterSubIntrHandler(%x)\n";
+    s32 ret;
+
+    ret = sceKernelRegisterSubIntrHandler(4, 0x18, func_0000ADBC, NULL);
+    if (ret < 0) {
+        Kprintf(fmt, &D_0000FDB0, "_sceUmdManGpioIntrInit", ret);
+        return ret;
+    }
+    ret = sceKernelRegisterSubIntrHandler(4, 0x1A, func_0000A024, NULL);
+    if (ret < 0) {
+        Kprintf(fmt, &D_0000FDB0, "_sceUmdManGpioIntrInit", ret);
+        return ret;
+    }
+    func_0000A344();
+    return ret;
+}
 
 s32 func_00009F58(void) {
     s32 ret;
