@@ -58,6 +58,14 @@ typedef struct TopMenuIface {
     void *unk0[6];
     void (*unk18)(s32 arg);
 } TopMenuIface;
+/* interface 1 of the D_00001468 view (function table) */
+typedef struct OpeningIface {
+    void *unk0[9];
+    void (*unk24)(s32 a, float t);
+    void (*unk28)(s32 a, float t);
+    void *unk2C[2];
+    void (*unk34)(s32 a, float t);
+} OpeningIface;
 
 struct Unk_func_00000790_temp_v0_2 {
     u8 pad0[0x10];
@@ -102,6 +110,7 @@ struct VStr {
 extern func_ptr D_000013D4[];
 extern void *D_000013E0[]; /* __JCR_LIST__ */
 extern char D_000013E4[]; /* __EH_FRAME_BEGIN__ */
+extern const char D_00001468[];
 extern M2C_UNK D_00001648;
 extern func_ptr *D_000016C4; /* crtstuff p = __DTOR_LIST__ + 1 */
 extern s32 D_0000177C;
@@ -109,6 +118,7 @@ extern s32 D_00001780;
 extern M2C_UNK D_000017A8;
 extern u8 D_000017C0; /* crtstuff completed */
 extern char D_000017C4[]; /* crtstuff frame_dummy object */
+extern s32 D_000017F8;
 extern s32 D_000017FC;
 extern s32 D_00001804;
 extern M2C_UNK D_00003F04;
@@ -126,6 +136,11 @@ void func_000000AC(void);
 s32 func_00000570(void);
 void func_0000076C(void);
 void func_00000790(void);
+void func_00000840(void);
+void func_0000088C(void);
+void func_000008F0(void);
+void func_0000093C(void);
+void func_00000988(void);
 void func_000009C0(s32 arg0);
 void func_00000A24(s32 arg0);
 void func_00000D8C(void);

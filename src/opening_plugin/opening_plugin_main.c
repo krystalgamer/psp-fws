@@ -1,5 +1,5 @@
 /* lang: c++ */
-/* cflags[100]: -O2 -ffunction-sections */
+/* cflags[100]: -O2 -fno-merge-constants -ffunction-sections */
 /* cflags: -Os -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -195,7 +195,24 @@ void func_00000790(void) {
 
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_000007D8);
 
+#if FW_VERSION < 201
+// symbol: func_00000840
+
+void func_00000840(void) {
+    paf::View *view;
+    OpeningIface *iface;
+
+    view = (paf::View *) paf::View::Find(D_00001468);
+    if (view != NULL) {
+        iface = (OpeningIface *) view->GetInterface(1);
+        if (iface != NULL) {
+            iface->unk28(1, 0.0f);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000840);
+#endif
 
 INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_00001468);
 
@@ -315,13 +332,80 @@ INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_0000169C);
 
 INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_000016A0);
 
+#if FW_VERSION == 100
+// symbol: func_0000088C
+
+void func_0000088C(void) {
+    paf::View *view;
+    OpeningIface *iface;
+
+    view = (paf::View *) paf::View::Find(D_00001468);
+    if (view != NULL) {
+        iface = (OpeningIface *) view->GetInterface(1);
+        if (iface != NULL) {
+            iface->unk24(0, 500.0f);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_0000088C);
+#endif
 
+#if FW_VERSION == 100
+// symbol: func_000008F0
+
+void func_000008F0(void) {
+    paf::View *view;
+    OpeningIface *iface;
+
+    view = (paf::View *) paf::View::Find(D_00001468);
+    if (view != NULL) {
+        iface = (OpeningIface *) view->GetInterface(1);
+        if (iface != NULL) {
+            iface->unk28(0, 500.0f);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_000008F0);
+#endif
 
+#if FW_VERSION < 201
+// symbol: func_0000093C
+
+void func_0000093C(void) {
+    paf::View *view;
+    OpeningIface *iface;
+
+    view = (paf::View *) paf::View::Find(D_00001468);
+    if (view != NULL) {
+        iface = (OpeningIface *) view->GetInterface(1);
+        if (iface != NULL) {
+            iface->unk34(1, 0.0f);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_0000093C);
+#endif
 
+#if FW_VERSION < 201
+// symbol: func_00000988
+void func_00000988(void) {
+    paf::View *view;
+    OpeningIface *iface;
+
+    view = (paf::View *) paf::View::Find(D_00001468);
+    if (view != NULL) {
+        iface = (OpeningIface *) view->GetInterface(1);
+        if (iface != NULL) {
+            iface->unk34(0, 0.0f);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000988);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_000009B0);
