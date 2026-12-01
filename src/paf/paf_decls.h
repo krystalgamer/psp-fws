@@ -890,6 +890,8 @@ public:
     int GetFocusedItemIndex(int);
     void SetFocusIndex(int, int);
     void SetTopLabelAlpha(float, float, float);
+    void SetAlpha(float, float, float);
+    void SetTopAlpha(float, float, float);
 };
 }
 namespace paf {
@@ -965,6 +967,10 @@ public:
     int ItemIndex(int i) const { i -= unk33C - focusIndex; return (i < 0 || i >= itemCount) ? -1 : i; }
     void UpdateItems();
     void UpdateItem(int);
+    s32 GetExtendedItemPtr(int);
+    void SetTextAlpha(int, float, float, float);
+    void SetInfoImageAlpha(float, float, float);
+    void SetItemAlpha(float, float, float);
 };
 }
 namespace paf {
@@ -8439,6 +8445,8 @@ s32 func_000F4F08(void);
 s32 func_000F52F4(void* arg0, void* arg1);
 void func_000F53A4(void);
 void func_000F53AC(void);
+void func_000F55E0(void *);
+void func_000F59E4(void *, float, float, float);
 void func_000F5FF4(void *, float, float);
 void func_000F6050(void *, float, float);
 #if FW_VERSION == 100
