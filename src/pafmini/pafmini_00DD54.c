@@ -2299,7 +2299,9 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00026A44);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00027358);
 
-INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00027400);
+s32 func_00027400(s32 arg0, s32 arg1) {
+    return arg1 == (s32) &D_000FEAF0;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00027414);
 

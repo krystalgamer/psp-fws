@@ -1056,7 +1056,9 @@ void paf::PhApplication::FinishDispList() {
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003EC3C);
 
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00056F9C);
+M2C_UNK *func_00056F9C(void) {
+    return &D_000E17B0;
+}
 
 #if FW_VERSION == 250
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf13PhApplication14GetRootSurfaceEv);
@@ -4615,11 +4617,19 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf7PhClock9SetFormatEii);
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00070328);
+s32 func_00070328(void *arg0, s32 *arg1, s32 *arg2) {
+    *arg1 = M2C_FIELD(arg0, s32 *, 0x354);
+    *arg2 = M2C_FIELD(arg0, s32 *, 0x358);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00071FA8);
+s32 func_00071FA8(void *arg0, s32 *arg1, s32 *arg2) {
+    *arg1 = M2C_FIELD(arg0, s32 *, 0x354);
+    *arg2 = M2C_FIELD(arg0, s32 *, 0x358);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 250
