@@ -213,7 +213,20 @@ s32 module_start(void) {
 }
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/syscon", func_00000FF4);
+s32 func_00000FF4(void) {
+    D_00004600.unk30 = 1;
+    if (sceSysconCmdSync(0, 1) != 0) {
+        Kprintf("Syscon Cmd remained\n");
+        while (sceSysconCmdSync(0, 1) != 0)
+            sceKernelDelayThread(1000);
+    }
+    while (D_00004600.unk0 != 0)
+        sceKernelDelayThread(100000);
+    sceKernelUnregisterSysEventHandler(&D_000045C0);
+    sceKernelDisableSubIntr(4, 4);
+    sceKernelReleaseSubIntrHandler(4, 4);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 350)
