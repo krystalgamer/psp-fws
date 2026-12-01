@@ -288,6 +288,9 @@ extern s32 D_00019B50;
 #if FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
 extern s32 D_00019B54;
 #endif
+#if FW_VERSION == 150
+extern s32 D_00019B58;
+#endif
 extern s32 D_00019B5C;
 extern s32 D_00019B60;
 extern s32 D_00019B64;
@@ -790,7 +793,11 @@ void sceUmdManLPNAssertWakeup(void);
 #endif
 s32 sceUmdManLPNCreateCmd(s32 cmd, SceUmdDrive *drive, void *param);
 u32 *sceUmdManLPNGetVersion(void);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceUmdManLPNNegateWakeup(void);
+#else
 void sceUmdManLPNNegateWakeup(void);
+#endif
 s32 sceUmdManLPNReadAlive(void);
 s32 sceUmdManLeptonAliveOnOff(void);
 s32 sceUmdManLeptonReset(void);

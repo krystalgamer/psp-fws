@@ -8563,7 +8563,20 @@ s32 func_00008EC4(void) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceUmdManLPNNegateWakeup(void) {
+    s32 intr = sceKernelCpuSuspendIntr();
+
+    if (func_00002720() == 0) {
+        while (sceGpioPortRead() & 0x2000000)
+            sceGpioPortClear(0x2000000);
+    }
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManLPNNegateWakeup);
 #endif
 
@@ -9975,7 +9988,18 @@ s32 func_0000BDB8(s32 *info) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/umdman", func_0000BE14);
+s32 func_0000BE14(s32 *info) {
+    if (info == NULL)
+        return 0x80010016;
+    if (sceUmdManMediaPresent(0) == 0) {
+        info[2] = -1;
+        info[1] = 0;
+    } else {
+        info[1] = sceUmdManGetUmdDiscInfo()[0x6C / 4];
+        info[2] = 0xF;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/umdman", func_0000BE7C);
 
@@ -10020,9 +10044,26 @@ void func_0000CA2C(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/umdman", func_0000C410);
+#if FW_VERSION == 150
+s32 func_0000C410(s32 prio) {
+    s32 old = D_00019B58;
+    s32 ret;
 
+    if (sceAtaIsDvdDrive() != 0) {
+        ret = sceKernelChangeThreadPriority(D_00019B54, prio);
+        if (ret < 0)
+            return ret;
+        D_00019B58 = prio;
+    }
+    return old;
+}
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/umdman", func_0000C410);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_0000C478(void) {
     return D_0001878C;
 }
@@ -10077,9 +10118,34 @@ INCLUDE_ASM("nonmatchings/umdman", sceUmdManUnRegisterImposeCallBack);
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/umdman", func_0000C5D4);
 
-INCLUDE_ASM("nonmatchings/umdman", func_0000C79C);
+s32 func_0000C79C(s32 *info) {
+    if (info == NULL) {
+        info[1] = 0; /* sic: writes through NULL */
+        return 0x80010016;
+    }
+    if (sceUmdManMediaPresent(0) == 0) {
+        info[1] = 0;
+    } else {
+        info[1] = func_0000A30C() & 0xFFFF0;
+    }
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/umdman", func_0000C808);
+s32 func_0000C808(s32 *info) {
+    u32 v;
+
+    if (info == NULL)
+        return 0x80010016;
+    if (sceUmdManMediaPresent(0) == 0) {
+        info[2] = -1;
+        info[1] = 0;
+    } else {
+        v = func_0000A30C();
+        info[1] = v & 0xFFFF0;
+        info[2] = v & 0xF;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/umdman", func_0000C878);
 
