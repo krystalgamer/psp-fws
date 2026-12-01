@@ -485,6 +485,18 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* an array of 4-byte values (template instance; real class unknown) */
+class PArr_00018B30 {
+public:
+    s32 *data;
+    s32 count;
+    s32 capacity;
+    void Reserve(s32 n) __asm__("func_00009C34");
+    void PushBack(const s32 &v);
+};
+#endif
+
+#ifdef __cplusplus
 /* a reference-counted object held by paf::SurfaceRCPtr (real class unknown; AddRef func_00003814) */
 class Rc_00003814 {
 public:
@@ -1261,6 +1273,7 @@ typedef struct Class_000316C0_3 Class_000316C0_3;
 typedef struct Class_00032180 Class_00032180;
 typedef struct FixedAlloc FixedAlloc;
 typedef struct Image Image;
+typedef struct PArr_00018B30 PArr_00018B30;
 typedef struct PhAppear PhAppear;
 typedef struct PhHandler PhHandler;
 typedef struct PhSRender PhSRender;
@@ -1452,6 +1465,9 @@ struct FixedAlloc {
     void *vptr;
 };
 struct Image {
+    void *vptr;
+};
+struct PArr_00018B30 {
     void *vptr;
 };
 struct PhAppear {

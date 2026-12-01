@@ -3790,7 +3790,20 @@ void func_00018AE0(void *arg0) {
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00009658);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00018B30);
+void PArr_00018B30::PushBack(const s32 &v) {
+    s32 *p;
+    s32 n;
+
+    if (this->capacity < this->count + 1) {
+        Reserve(this->capacity + 10);
+    }
+    n = this->count;
+    p = &this->data[n];
+    if (p != NULL) {
+        *p = v;
+    }
+    this->count = n + 1;
+}
 #endif
 
 void func_00026324(struct Unk_func_00026324_0 *arg0) {
