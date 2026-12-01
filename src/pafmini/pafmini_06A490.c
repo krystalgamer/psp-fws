@@ -351,7 +351,7 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00082E04);
 #endif
 
 #if FW_VERSION < 282
-void func_00082EBC(void) {
+void func_00082EBC(s32 arg0, float a, float b, float c) {
 
 }
 #else
@@ -687,7 +687,20 @@ void paf::PhXmList::IconSize(int i, vec4 const &v, float a, float b) {
     it->value->IconSize(v, a, b);
 }
 
+#if FW_VERSION != 201
+void paf::PhXmList::ItemScale(int i, vec4 const &v, float a, float b) {
+    PafListNode<paf::PhXmItem *> *it;
+
+    if (i < 0 || unk330 - 1 < i) {
+        return;
+    }
+    it = items->next;
+    PafListAdvance(it, ItemIndex(i));
+    it->value->SetAnim(0x1000005, a, b, 4, v);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList9ItemScaleEiRK4vec4ff);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList10DeleteItemEif);
 
@@ -757,7 +770,22 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006FB54);
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList6RedrawEi);
 
+#if FW_VERSION < 250
+void paf::PhXmList::UpdateItem(int i) {
+    PafListNode<paf::PhXmItem *> *it;
+    int idx = ItemIndex(i);
+
+    if (idx < 0) {
+        return;
+    }
+    it = items->next;
+    PafListAdvance(it, idx);
+    scePaf_F577BC82((s32) it->value);
+    func_000719FC(this, 0x80004, i, 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList10UpdateItemEi);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList11UpdateItemsEv);
 
@@ -866,7 +894,16 @@ void paf::PhXmList::SetLabelAlpha(float a, float b, float c) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList18SetValueLabelAlphaEfff);
+void paf::PhXmList::SetValueLabelAlpha(float alpha, float a, float b) {
+    PafListIter<paf::PhXmItem *> it;
+    int i;
+
+    it.node = items->next;
+    for (i = 0; i < itemCount; i++) {
+        func_0006B578(*it, alpha, a, b);
+        it++;
+    }
+}
 
 void paf::PhXmList::SetInfoImageAlpha(float alpha, float a, float b) {
     PafListIter<paf::PhXmItem *> it;
@@ -883,7 +920,20 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00070BE0);
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList18SetOtherLabelAlphaEfff);
 
+#if FW_VERSION == 100 || FW_VERSION == 282
+void paf::PhXmList::SetOtherItemAlpha(float alpha, float a, float b) {
+    PafListIter<paf::PhXmItem *> it;
+    int i;
+
+    it.node = items->next;
+    for (i = 0; i < itemCount; i++) {
+        func_0006B448(*it, vec4(1.0f, 1.0f, 1.0f, alpha), a, b);
+        it++;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList17SetOtherItemAlphaEfff);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00070E0C);
 
@@ -1035,7 +1085,16 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList16UpdateLabelColorEv)
 #endif
 
 #if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList15ProgressLineSetEifff);
+void paf::PhXmList::ProgressLineSet(int i, float a, float b, float c) {
+    PafListNode<paf::PhXmItem *> *it;
+
+    if (i < 0 || unk330 - 1 < i) {
+        return;
+    }
+    it = items->next;
+    PafListAdvance(it, ItemIndex(i));
+    func_00082EBC((s32) it->value, a, b, c);
+}
 #else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList15ProgressLineSetEif);
 #endif

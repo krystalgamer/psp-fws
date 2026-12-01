@@ -3478,6 +3478,11 @@ public:
     void SetTextAlpha(int, float, float, float);
     void SetInfoImageAlpha(float, float, float);
     void CloseOff(int, float, float);
+    void ProgressLineSet(int, float, float, float);
+    void SetValueLabelAlpha(float, float, float);
+    void UpdateItem(int);
+    void ItemScale(int, vec4 const&, float, float);
+    void SetOtherItemAlpha(float, float, float);
 };
 }
 namespace paf {
@@ -6033,6 +6038,8 @@ s32 func_0006AED4(void* arg0, void* arg1);
 void func_0006AF84(void);
 void func_0006AF8C(void);
 void func_0006B1C0(void *);
+void func_0006B448(void *, vec4 const &, float, float);
+void func_0006B578(void *, float, float, float);
 void func_0006B5C4(void *, float, float, float);
 void func_0006BBD4(void *, float, float);
 void func_0006BC30(void *, float, float);
@@ -6094,6 +6101,7 @@ void func_00070C04(s32 arg0, s32 arg1, s32 arg2);
 s32 func_00070C30(s32 arg0, s32 arg1);
 s32 func_00070C5C(void);
 s32 func_0007136C(void *arg0, s32 arg1, s32 arg2);
+void func_000719FC(void *, int, int, int);
 void func_00071BF0(void);
 s32 func_00071BF8(struct Unk_func_00071BF8_0 *arg0, s32 arg1, float arg2, float arg3, s32 arg4, void* arg5);
 void ***func_00071E74(void ***arg0, struct Unk_func_00071E74_1 *arg1, void **arg2);
@@ -6252,7 +6260,7 @@ void func_00082BE8(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 void func_00082D88(void *arg0, void *arg1, s32 arg2, void *arg3);
 #endif
 void func_00082E04(void *);
-void func_00082EBC(void);
+void func_00082EBC(s32 arg0, float a, float b, float c);
 #if FW_VERSION == 100
 void func_00083510(void *arg0, void *arg1, s32 arg2, void *arg3);
 #endif
