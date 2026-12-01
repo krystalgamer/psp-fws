@@ -169,13 +169,23 @@ def hand_try(mod, ver, cfile, decls):
     return subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True).stdout
 
 
+def split_sub(s):
+    """--sub OLD=>NEW, or OLD=NEW split at the first `=` that is not part of ==, !=, <=, >=."""
+    if "=>" in s:
+        return tuple(s.split("=>", 1))
+    for i, ch in enumerate(s):
+        if ch == "=" and (i == 0 or s[i - 1] not in "=!<>") and (i + 1 >= len(s) or s[i + 1] != "="):
+            return s[:i], s[i + 1:]
+    raise SystemExit(f"--sub {s!r}: no OLD=NEW separator")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("module")
     ap.add_argument("src_ver")
     ap.add_argument("dst_ver")
     ap.add_argument("funcs", nargs="+")
-    ap.add_argument("--sub", action="append", default=[], help="OLD=NEW text substitution applied first")
+    ap.add_argument("--sub", action="append", default=[], help="OLD=NEW (or OLD=>NEW) text substitution applied first; the separator is the first = not part of ==/!=/<=/>=; word boundaries only where OLD starts/ends with a word character")
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--transform", type=Path,
                     help="FILE.py with transform(text, dst_ver) -> [candidate bodies], or VARIANTS = [axis, ...] where "
@@ -210,8 +220,10 @@ def main():
         for body in ([rawb] if rawb != body and re.search(r"^\s*#\s*if.*FW_VERSION", rawb, re.M) else []) + [body]:
             body = re.sub(rf"\b{name}\b(?=\s*\()", dname, body, count=1)
             for s in a.sub:
-                o, n = s.split("=", 1)
-                body = re.sub(rf"\b{re.escape(o)}\b", n, body)
+                o, n = split_sub(s)
+                lb = r"\b" if re.match(r"\w", o) else ""
+                rb = r"\b" if re.search(r"\w$", o) else ""
+                body = re.sub(rf"{lb}{re.escape(o)}{rb}", lambda m: n, body)
             cands += expand(body, a.dst_ver, xform) if xform else [body]
         cands = list(dict.fromkeys(cands))
         if xform and len(cands) > 1:
