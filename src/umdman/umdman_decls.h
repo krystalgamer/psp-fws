@@ -222,6 +222,10 @@ extern s32 D_0000FE10;
 extern s32 D_0000FF50;
 extern s32 D_0000FF9C;
 #if FW_VERSION >= 150 && FW_VERSION < 201
+extern s32 D_0000FFE8; /* "%sERROR: %s: sceGpioSetPortMode(%x)\n" */
+extern s32 D_0001002C; /* "%sERROR: %s: sceGpioSetIntrMode(%x)\n" */
+#endif
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern char D_000100BC[]; /* "_sceUmdManEnableLeptonAliveIntr" */
 #endif
 extern s32 D_00010128;
