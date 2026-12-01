@@ -6810,11 +6810,35 @@ INCLUDE_ASM("nonmatchings/umdman", func_000067F8);
 INCLUDE_ASM("nonmatchings/umdman", func_00006A84);
 
 INCLUDE_ASM("nonmatchings/umdman", func_00006B08);
+#endif
 
-INCLUDE_ASM("nonmatchings/umdman", func_00006BB8);
+#if FW_VERSION >= 150 && FW_VERSION < 152
+s32 func_00006BB8(void) {
+    u8 buf[0x20];
+    u8 reply[0x10];
+    s32 ret;
+
+    sceSysregAtaBusClockEnable();
+    sceUmdManGetUmdDrive(0);
+    if (sceUmdManGetIntrStateFlag() & 4)
+        return 0x80211017;
+    func_0000763C(0xF0003);
+    ret = func_00008410(5, buf);
+    if (ret != 0)
+        return ret;
+    ret = func_0000625C(5, 0x10, buf);
+    if (ret != 0)
+        return ret;
+    ret = func_00005CE4(5);
+    if (ret != 0)
+        return ret;
+    return func_00005EAC(5, reply, 0);
+}
 #endif
 
 #if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/umdman", func_00006BB8);
+
 INCLUDE_ASM("nonmatchings/umdman", func_00006F84);
 #endif
 
@@ -8949,8 +8973,8 @@ void func_0000A6E4(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/umdman", func_0000A6F0);
 
-void sceUmdManGetIntrStateFlag(void) {
-    sceAtaGetIntrStateFlag();
+u32 sceUmdManGetIntrStateFlag(void) {
+    return sceAtaGetIntrStateFlag();
 }
 #endif
 
@@ -9418,8 +9442,8 @@ void func_0000AC20(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/umdman", func_0000AC2C);
 
-void sceUmdManGetIntrStateFlag(void) {
-    sceAtaGetIntrStateFlag();
+u32 sceUmdManGetIntrStateFlag(void) {
+    return sceAtaGetIntrStateFlag();
 }
 
 void func_0000AD5C(void) {

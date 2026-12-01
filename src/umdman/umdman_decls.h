@@ -612,7 +612,7 @@ s32 sceAtaExecPacketCmd(SceAtaDrive *drive, s32 a1, u32 byteLimit, s32 a3, s32 a
 SceAtaDrive *sceAtaGetAtaDrive(s32 id);
 u32 sceAtaGetByteLimitCount(u32 size);
 s32 sceAtaGetIntrFlag(void);
-M2C_UNK sceAtaGetIntrStateFlag();
+u32 sceAtaGetIntrStateFlag(void);
 s32 sceAtaIsDvdDrive();
 s32 sceAtaIsNormalDriveStat(s32 id);
 M2C_UNK sceAtaIsUmdDrive();
@@ -708,7 +708,7 @@ s32 sceUmdManGetDriveMode(void);
 s32 sceUmdManGetErrorStatus(void);
 s32 sceUmdManGetFmtVersion(void);
 s32 sceUmdManGetInquiry(SceUmdDrive *drive, u8 len, void *buf);
-void sceUmdManGetIntrStateFlag(void);
+u32 sceUmdManGetIntrStateFlag(void);
 void sceUmdManGetMediaFormat(void);
 s32 sceUmdManGetPower(); /* 1.03 module_reboot_before passes 0 */
 s32 sceUmdManGetPowerOnOffStat(void);
