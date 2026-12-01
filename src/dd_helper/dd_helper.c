@@ -2095,11 +2095,11 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_000074B4);
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_00007568);
 
-INCLUDE_ASM("nonmatchings/dd_helper", func_000075A4);
+INCLUDE_ASM("nonmatchings/dd_helper", _ZN19Class_0000B4D0_v280D2Ev);
 
-INCLUDE_ASM("nonmatchings/dd_helper", func_000075CC);
+INCLUDE_ASM("nonmatchings/dd_helper", _ZN19Class_0000B4D0_v280D1Ev);
 
-INCLUDE_ASM("nonmatchings/dd_helper", func_000075F4);
+INCLUDE_ASM("nonmatchings/dd_helper", _ZN19Class_0000B4D0_v280D0Ev);
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_00007630);
 
@@ -2450,7 +2450,7 @@ INCLUDE_ASM("nonmatchings/dd_helper", _ZN14Class_0000B4C0D2Ev);
 #endif
 
 #if FW_VERSION == 282
-INCLUDE_ASM("nonmatchings/dd_helper", func_000075A0);
+INCLUDE_ASM("nonmatchings/dd_helper", _ZN19Class_0000B4D0_v280D2Ev);
 #endif
 
 #if FW_VERSION >= 300
@@ -2458,7 +2458,7 @@ INCLUDE_ASM("nonmatchings/dd_helper", _ZN14Class_0000B4C0D1Ev);
 #endif
 
 #if FW_VERSION == 282
-INCLUDE_ASM("nonmatchings/dd_helper", func_000075C8);
+INCLUDE_ASM("nonmatchings/dd_helper", _ZN19Class_0000B4D0_v280D1Ev);
 #endif
 
 #if FW_VERSION >= 300
@@ -2466,7 +2466,7 @@ INCLUDE_ASM("nonmatchings/dd_helper", _ZN14Class_0000B4C0D0Ev);
 #endif
 
 #if FW_VERSION == 282
-INCLUDE_ASM("nonmatchings/dd_helper", func_000075F0);
+INCLUDE_ASM("nonmatchings/dd_helper", _ZN19Class_0000B4D0_v280D0Ev);
 #endif
 
 #if FW_VERSION >= 282
@@ -2590,7 +2590,7 @@ Class_0002B698::~Class_0002B698() {
     func_000007FC((s32) ((u8 *) this + 0xC8));
     func_000007FC((s32) ((u8 *) this + 0xBC));
     func_000007FC((s32) ((u8 *) this + 0xB0));
-    func_00011D6C((s32) ((u8 *) this + 0x7C));
+    ((Class_0002B748 *) ((s32) ((u8 *) this + 0x7C)))->Class_0002B748::~Class_0002B748();
 }
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_0000EE30);
@@ -2761,11 +2761,11 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_000108F4);
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_00011CD8);
 
-INCLUDE_ASM("nonmatchings/dd_helper", func_00011D2C);
+INCLUDE_ASM("nonmatchings/dd_helper", _ZN14Class_0002B748D2Ev);
 
-INCLUDE_ASM("nonmatchings/dd_helper", func_00011D6C);
+INCLUDE_ASM("nonmatchings/dd_helper", _ZN14Class_0002B748D1Ev);
 
-INCLUDE_ASM("nonmatchings/dd_helper", func_00011DAC);
+INCLUDE_ASM("nonmatchings/dd_helper", _ZN14Class_0002B748D0Ev);
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_00011DF0);
 
@@ -2844,6 +2844,8 @@ INCLUDE_RODATA("nonmatchings/dd_helper", D_0002B70C);
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002B71C);
 
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002B748);
+
+__asm__(".globl _ZTV14Class_0002B748\n_ZTV14Class_0002B748 = D_0002B748 - 8\n");
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_00012818);
 
@@ -3558,11 +3560,11 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_000176A4);
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_000176DC);
 
-INCLUDE_ASM("nonmatchings/dd_helper", func_00017714);
+INCLUDE_ASM("nonmatchings/dd_helper", _ZN14Class_0002BC50D2Ev);
 
-INCLUDE_ASM("nonmatchings/dd_helper", func_00017750);
+INCLUDE_ASM("nonmatchings/dd_helper", _ZN14Class_0002BC50D1Ev);
 
-INCLUDE_ASM("nonmatchings/dd_helper", func_0001778C);
+INCLUDE_ASM("nonmatchings/dd_helper", _ZN14Class_0002BC50D0Ev);
 
 s32 func_000177CC(void *arg0, s32 arg1, s32 arg2) {
     s32 temp_v0;
@@ -3610,6 +3612,8 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_00017A04);
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002BC40);
 
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002BC50);
+
+__asm__(".globl _ZTV14Class_0002BC50\n_ZTV14Class_0002BC50 = D_0002BC50 - 8\n");
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_00017A9C);
 #endif
@@ -4223,11 +4227,11 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_0001A6B4);
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_0001A76C);
 
-INCLUDE_ASM("nonmatchings/dd_helper", func_0001A7DC);
+INCLUDE_ASM("nonmatchings/dd_helper", _ZN14Class_0002BE50D2Ev);
 
-INCLUDE_ASM("nonmatchings/dd_helper", func_0001A83C);
+INCLUDE_ASM("nonmatchings/dd_helper", _ZN14Class_0002BE50D1Ev);
 
-INCLUDE_ASM("nonmatchings/dd_helper", func_0001A89C);
+INCLUDE_ASM("nonmatchings/dd_helper", _ZN14Class_0002BE50D0Ev);
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_0001A900);
 
@@ -4312,6 +4316,8 @@ __asm__(".globl _ZTV14Class_0002BE40\n_ZTV14Class_0002BE40 = D_0002BE40 - 8\n");
 
 #if FW_VERSION >= 330
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002BE50);
+
+__asm__(".globl _ZTV14Class_0002BE50\n_ZTV14Class_0002BE50 = D_0002BE50 - 8\n");
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_0001B130);
 
@@ -5105,6 +5111,8 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_00007FE4);
 
 #if FW_VERSION >= 330
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002C198);
+
+__asm__(".globl _ZTV14Class_0002C198\n_ZTV14Class_0002C198 = D_0002C198 - 8\n");
 #endif
 
 #if FW_VERSION == 280
@@ -5121,6 +5129,8 @@ INCLUDE_RODATA("nonmatchings/dd_helper", D_0000B47C);
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0000B4A4);
 
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0000B4D0_v280);
+
+__asm__(".globl _ZTV19Class_0000B4D0_v280\n_ZTV19Class_0000B4D0_v280 = D_0000B4D0_v280 - 8\n");
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 330
@@ -5137,6 +5147,10 @@ INCLUDE_RODATA("nonmatchings/dd_helper", D_0000B46C);
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0000B494);
 
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0000B4C0);
+#endif
+
+#if FW_VERSION == 282
+__asm__(".globl _ZTV19Class_0000B4D0_v280\n_ZTV19Class_0000B4D0_v280 = D_0000B4C0 - 8\n");
 #endif
 
 #if FW_VERSION >= 300 && FW_VERSION < 330
@@ -5303,11 +5317,11 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_000098A0);
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_00009914);
 
-INCLUDE_ASM("nonmatchings/dd_helper", func_00009988);
+INCLUDE_ASM("nonmatchings/dd_helper", _ZN14Class_0000B570D2Ev);
 
-INCLUDE_ASM("nonmatchings/dd_helper", func_000099C8);
+INCLUDE_ASM("nonmatchings/dd_helper", _ZN14Class_0000B570D1Ev);
 
-INCLUDE_ASM("nonmatchings/dd_helper", func_00009A08);
+INCLUDE_ASM("nonmatchings/dd_helper", _ZN14Class_0000B570D0Ev);
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_00009A4C);
 #endif
@@ -5319,11 +5333,11 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_0000989C);
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_00009910);
 
-INCLUDE_ASM("nonmatchings/dd_helper", func_00009984);
+INCLUDE_ASM("nonmatchings/dd_helper", _ZN14Class_0000B570D2Ev);
 
-INCLUDE_ASM("nonmatchings/dd_helper", func_000099C4);
+INCLUDE_ASM("nonmatchings/dd_helper", _ZN14Class_0000B570D1Ev);
 
-INCLUDE_ASM("nonmatchings/dd_helper", func_00009A04);
+INCLUDE_ASM("nonmatchings/dd_helper", _ZN14Class_0000B570D0Ev);
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_00009A48);
 #endif
@@ -5360,6 +5374,8 @@ INCLUDE_RODATA("nonmatchings/dd_helper", D_0000B554);
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0000B560);
 
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0000B570);
+
+__asm__(".globl _ZTV14Class_0000B570\n_ZTV14Class_0000B570 = D_0000B570 - 8\n");
 #endif
 
 #if FW_VERSION >= 282
@@ -5368,6 +5384,8 @@ INCLUDE_RODATA("nonmatchings/dd_helper", D_0000B544);
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0000B550);
 
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0000B560);
+
+__asm__(".globl _ZTV14Class_0000B570\n_ZTV14Class_0000B570 = D_0000B560 - 8\n");
 #endif
 
 #if FW_VERSION >= 300
@@ -6108,11 +6126,11 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_00025058);
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_00025190);
 
-INCLUDE_ASM("nonmatchings/dd_helper", func_000251FC);
+INCLUDE_ASM("nonmatchings/dd_helper", _ZN14Class_0002D0C0D2Ev);
 
-INCLUDE_ASM("nonmatchings/dd_helper", func_00025224);
+INCLUDE_ASM("nonmatchings/dd_helper", _ZN14Class_0002D0C0D1Ev);
 
-INCLUDE_ASM("nonmatchings/dd_helper", func_0002524C);
+INCLUDE_ASM("nonmatchings/dd_helper", _ZN14Class_0002D0C0D0Ev);
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_00025288);
 
@@ -6289,6 +6307,8 @@ INCLUDE_RODATA("nonmatchings/dd_helper", D_0002CFD8);
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002D0B4);
 
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002D0C0);
+
+__asm__(".globl _ZTV14Class_0002D0C0\n_ZTV14Class_0002D0C0 = D_0002D0C0 - 8\n");
 #endif
 
 #if FW_VERSION >= 300
