@@ -207,7 +207,10 @@ s32 vsh::MessageDialog::GetBasePlane() {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/common_gui_0008C8", func_00005F5C);
+void func_00005F5C(struct Unk_sceVshCommonGui_88F5E3A8_0 *arg0, s32 arg1, s32 arg2) {
+    arg0->unk14 = arg2;
+    arg0->unkC = arg1;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 350

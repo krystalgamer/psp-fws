@@ -238,7 +238,9 @@ s32 vsh::OptionMenu::IsOpen() {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/common_gui_0016E8", func_00006DB8);
+s32 *func_00006DB8(void) {
+    return &D_000082A0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282

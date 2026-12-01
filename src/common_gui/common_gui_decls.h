@@ -162,6 +162,7 @@ extern s32 D_00004390;
 extern s32 D_00004394;
 extern M2C_UNK D_00008148;
 extern s32 D_0000826C;
+extern s32 D_000082A0;
 
 void _ZN14Class_000037F0D0Ev(M2C_UNK **arg0);
 void _ZN14Class_000037F0D1Ev(M2C_UNK **arg0);
@@ -214,6 +215,8 @@ s32 func_00003588(s32);
 s32 func_000035B8(s32);
 void func_00003878(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_00003894(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+void func_00005F5C(struct Unk_sceVshCommonGui_88F5E3A8_0 *arg0, s32 arg1, s32 arg2);
+s32 *func_00006DB8(void);
 void func_000071EC(void);
 void func_000071F0(void);
 void func_0000720C(M2C_UNK **arg0);
