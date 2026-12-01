@@ -68,6 +68,9 @@ public:
         }
     }
     SurfaceRCPtr &operator=(T *p);
+    SurfaceRCPtr &operator=(const SurfaceRCPtr &o) {
+        return *this = o.ptr;
+    }
     void AddRef();
 
     T *ptr;
@@ -86,12 +89,12 @@ public:
     PAF_VSLOT(08); PAF_VSLOT(09); PAF_VSLOT(0A); PAF_VSLOT(0B); PAF_VSLOT(0C); PAF_VSLOT(0D);
     PAF_VSLOT(0E); PAF_VSLOT(0F); PAF_VSLOT(10); PAF_VSLOT(11); PAF_VSLOT(12); PAF_VSLOT(13);
     virtual int vfunc50(vec4 const &v);                    /* +0x50 (1.00; opening: rotation?) */
-    PAF_VSLOT(15);
+    virtual int vfunc54(int a, float f);                   /* +0x54 (1.00; auth: plane, id 0x1000003) */
     virtual int vfunc58(vec4 const &v);                    /* +0x58 (1.00; impose: position) */
     PAF_VSLOT(17); PAF_VSLOT(18); PAF_VSLOT(19);
     PAF_VSLOT(1A);
     virtual int vfunc6C(int a, int b);                     /* +0x6C (1.00) */
-    PAF_VSLOT(1C);
+    virtual int vfunc70(int id, float f);                  /* +0x70 (1.00; auth: label style 0x1B) */
     virtual int vfunc74(int id, vec4 const &v);            /* +0x74 (1.00; impose: style 0x17) */
     virtual int SetStyle(int, int, bool);                  /* +0x78 */
     virtual int SetStyle(int id, int style, int value);    /* +0x7C (name guessed) */
@@ -101,7 +104,9 @@ public:
     PAF_VSLOT(29b);
 #endif
     virtual int SetTexture(const SurfaceRCPtr<Surface> &tex, int id); /* +0xA8 (1.00), +0xAC (2.50+) */
-    PAF_VSLOT(2B); PAF_VSLOT(2C); PAF_VSLOT(2D);                       /* GetTexture, 2 exports */
+    PAF_VSLOT(2B);
+    virtual int vfuncB0(const void *text, int a);          /* +0xB0 (1.00; auth: label text, a module wide string) */
+    PAF_VSLOT(2D);                      /* GetTexture, 2 exports */
     virtual int SetFocus(paf::PhEvent *, bool);                          /* +0xB8 (1.00) */
     virtual int ReleaseFocus(bool);
     virtual int SetDispatch();
@@ -112,6 +117,8 @@ public:
     /* paf::PhHandler::KillTimerCB (PhHandler is PhWidget's base at offset 0; not declared here because
        module decls declare their own paf::PhHandler) */
     int KillTimerCB(int id) __asm__("_ZN3paf9PhHandler11KillTimerCBEi");
+    int SetCallBack(int id, void (*cb)(paf::PhWidget *, paf::PhEvent *, void *), void *arg)
+        __asm__("_ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_");
     /* immediate setters (inline in the original headers): the animated setter, then cancel that
        property's running animation */
     void SetPos(vec4 const &v) {
@@ -125,6 +132,10 @@ public:
     void SetSize(vec4 const &v) {
         vfunc58(v);
         KillTimerCB(0x1000004);
+    }
+    void SetVisible(int a, float f) {   /* name guessed */
+        vfunc54(a, f);
+        KillTimerCB(0x1000003);
     }
     void SetScale(vec4 const &v) {
         SetScale_ontimer(v);

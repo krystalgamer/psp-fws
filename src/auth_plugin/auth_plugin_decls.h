@@ -81,6 +81,7 @@ extern char PRX_ZERO;
 /* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */
 class VWStr {
 public:
+    VWStr() : buf((u16 *) &PRX_ZERO), len(0) {}
     VWStr(const u16 *s) : buf((u16 *) &PRX_ZERO), len(0) {
         *this = s;
     }
@@ -97,9 +98,16 @@ enum Locale {};
 extern "C++" {
 namespace vsh {
     const wchar_t *GetString_Back(Locale locale);
+    const wchar_t *GetString_Enter(Locale locale);
     VWStr SetButtonNavigationString_Back(const wchar_t *s);
+    VWStr SetButtonNavigationString_Enter(const wchar_t *s);
+class MessageDialog {
+public:
+    paf::PhWidget *GetBasePlane();
+};
 }
 namespace paf {
+class PhSText;
 /* a digit spinner (password entry) */
 class PhNumSpin : public PhWidget {
 public:
@@ -107,7 +115,29 @@ public:
 
     u8 unk4[0x344 - 4];
     s32 value; /* 0x344 (1.00) */
+    u8 unk348[0x710 - 0x348];
+    int Create(int a, int b, bool c, int d, PhSText **texts, const int *values);
 };
+class PhLabelText : public PhWidget {
+public:
+    PhLabelText(PhWidget *parent, PhAppear *appear);
+
+    u8 unk4[0x330 - 4];
+};
+class PhScene : public PhWidget {
+public:
+    static const char *WidgetType();
+
+    u8 unk4[0x1D0 - 4];
+    s32 unk1D0; /* 0x1D0 (1.00): handed to the dialog */
+};
+/* checked downcast of a widget (NULL if it is not a T) */
+template <class T> inline T *WidgetCast(PhWidget *w) {
+    if (w != 0 && w->vIsInherit(T::WidgetType())) {
+        return (T *) w;
+    }
+    return 0;
+}
 }
 }
 #endif
@@ -116,18 +146,32 @@ typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
 typedef struct AuthVec3 AuthVec3;
+typedef struct MessageDialog MessageDialog;
 typedef struct PhHandler PhHandler;
+typedef struct PhLabelText PhLabelText;
 typedef struct PhNumSpin PhNumSpin;
+typedef struct PhScene PhScene;
 typedef struct VStr VStr;
 typedef struct VWStr VWStr;
 struct AuthVec3 {
     void *vptr;
 };
+struct MessageDialog {
+    void *vptr;
+};
 struct PhHandler {
+    void *vptr;
+};
+struct PhLabelText {
     void *vptr;
 };
 struct PhNumSpin {
     void *vptr;
+};
+struct PhScene {
+    void *vptr;
+    u8 pad4[0x1CC];
+    s32 unk1D0;
 };
 struct VStr {
     void *vptr;
@@ -145,13 +189,14 @@ extern const paf::EventFunctionEntry D_00001E1C[];
 extern u8 D_00001E58[];
 extern paf::View *D_00001E8C;
 extern paf::View *D_00001E90; /* the system plugin view */
-extern s32 D_00001E94;
+extern paf::PhScene *D_00001E94;
 extern VStr D_00001E98;
 extern VStr D_00001EA4;
 extern void (*D_00001EB0)(s32 result, void *arg); /* the caller's completion callback */
 extern void *D_00001EB4;
 extern s32 D_00001EB8; /* the focused password digit (0..3) */
-extern paf::PhWidget *D_00001EC0[4];
+extern vsh::MessageDialog *D_00001EBC;
+extern paf::PhLabelText *D_00001EC0[4];
 extern paf::PhNumSpin *D_00001ED0[4];
 extern func_ptr D_00002A70[];
 extern void *D_00002A80[]; /* __JCR_LIST__ */
@@ -180,14 +225,15 @@ void func_00000238(void);
 void func_0000045C(AuthVec3 base);
 s32 func_000004B0(s32);
 void func_00000574(void);
-void func_000005B0(void);
-void func_000005B8(void);
-void func_000005C0(void);
+void func_000005B0(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+void func_000005B8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+void func_000005C0(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00000670(void);
-void func_00000758(void);
+void func_00000758(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+void func_00000924(paf::PhScene *scene);
 void func_0000098C(void);
 void func_000009BC(s32 cancel, s32 plane);
-void func_00001034(void);
+void func_00001034(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00001168(void);
 void func_00001170(paf::PhWidget *w);
 void func_0000127C(void);
@@ -221,13 +267,16 @@ s32 module_start(s32 arg0, s32 *arg1);
 s32 module_stop(void);
 const u16 *scePaf_BB3CBD19(paf::View *view, const char *name, s32 arg2);
 s32 sceVshCommonGui_1A6F3382(s32 plane, VWStr *msg, s32 type, void (*cb)(void), s32 arg4, s32 arg5, s32 arg6);
+vsh::MessageDialog *sceVshCommonGui_A06734FF(s32 plane, VWStr *msg, s32 type, void (*cb)(s32, s32), s32 a4, s32 a5, void (*draw)(AuthVec3), s32 a7, float f);
 M2C_UNK sce_paf_private_free2(void *);
 void *sce_paf_private_malloc2(unsigned int size);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
+void *sce_paf_private_memset(void *p, s32 c, u32 n);
 s32 sce_paf_private_snprintf(char *buf, u32 n, const char *fmt, ...);
 s32 sce_paf_private_strcmp(const char *a, const char *b);
 s32 sce_paf_private_strlen(const char *s);
 s32 sce_paf_private_wcslen(const u16 *s);
+s32 vshRegSysconfGetAuthPassword(char *pw);
 
 #ifdef __cplusplus
 }

@@ -368,11 +368,11 @@ INCLUDE_ASM("nonmatchings/auth_plugin_main", func_0000045C);
 #endif
 
 #if FW_VERSION < 201
-void func_000005B0(void) {
+void func_000005B0(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
 
 }
 
-void func_000005B8(void) {
+void func_000005B8(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
 
 }
 #endif
@@ -380,7 +380,7 @@ void func_000005B8(void) {
 #if FW_VERSION == 100
 // symbol: func_000005C0
 
-void func_000005C0(void) {
+void func_000005C0(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
     s32 old = D_00001EB8;
 
     if (--D_00001EB8 < 0) {
@@ -402,7 +402,7 @@ INCLUDE_ASM("nonmatchings/auth_plugin_main", func_000005C0);
 #if FW_VERSION == 100
 // symbol: func_00000758
 
-void func_00000758(void) {
+void func_00000758(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
     s32 old = D_00001EB8;
 
     if (++D_00001EB8 >= 4) {
@@ -424,7 +424,7 @@ INCLUDE_ASM("nonmatchings/auth_plugin_main", func_00000758);
 #if FW_VERSION < 260
 // symbol: func_00001034
 
-void func_00001034(void) {
+void func_00001034(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
     D_00001E90->PlaySound(D_00001C88);
 }
 #else
