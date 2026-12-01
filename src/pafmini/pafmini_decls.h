@@ -3370,6 +3370,14 @@ namespace paf {
 class PhXmItem : public PhWidget {
 public:
     s32 WidgetType();
+    int FocusIn(float, float);
+    int BlinkStart(float);
+    int BlinkEnd(float);
+    int LabelScrollLoop(vec4 const&, float);
+    int LabelScrollSet(vec4 const&, float, float);
+    int SetTextAlpha(float, float, float);
+    int SetLabelAlpha(float, float, float);
+    int IconSize(vec4 const&, float, float);
 };
 }
 namespace paf {
@@ -3380,6 +3388,12 @@ public:
     s32 SetKeyMask(int);
     int FocusIn(float);
     int Redraw(int);
+    int SetArrowAlpha(float, float, float);
+    int ArrowMove(vec4 const&, float, float);
+    void ShowItems(float, float);
+    void HideItems(float, float);
+    void FocusLocal(float);
+    void SetLabelAlpha(float, float, float);
 };
 }
 namespace paf {
@@ -5926,6 +5940,7 @@ void func_0006BE14(struct Unk_func_0006BE14_0 *arg0);
 void func_0006BEA0(struct Unk_func_0006BEA0_0 *arg0);
 s32 func_0006BED0(s32 arg0, s32 arg1);
 s32 func_0006BEFC(void);
+void func_0006FB54(void *, float);
 void func_0006FFF4(void* arg0);
 s32 func_0007003C(void *arg0, s32 *arg1, s32 *arg2);
 void func_00070054(void *arg0);
@@ -5934,6 +5949,7 @@ s32 func_0007028C(s32);
 s32 func_00070328(void *arg0, s32 *arg1, s32 *arg2);
 s32 func_000705E0(void *arg0);
 s32 func_000706E4(s32, s32);
+void func_000707BC(void *, float, float, float);
 #if FW_VERSION == 100
 s32 func_000708DC(s32, s32);
 #endif
