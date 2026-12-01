@@ -195,6 +195,7 @@ extern s32 D_000052FC;
 extern s32 D_00005300;
 extern s32 D_00005304;
 extern s32 D_00005308;
+extern s32 D_00005318;
 extern s32 D_00006980;
 extern s32 D_00006C20;
 extern s32 D_00006C28;

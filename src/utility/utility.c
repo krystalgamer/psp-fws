@@ -742,7 +742,219 @@ s32 func_00000458(s32 type, void *param)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION == 102
+s32 func_00000458(s32 type, void *param)
+{
+    s32 thid;
+    u32 *p;
+
+    p = param;
+    if (D_00005104 != 0) {
+        return 0x80110001;
+    }
+    if (func_00001228(p, 0x30) == 0) {
+        return 0x80110002;
+    }
+    switch (type) {
+    case 3: {
+        struct { u32 size; u8 pad[0x40]; void *a; void *b; } *q;
+        if (p[0] < 0x50)
+            return 0x80110004;
+        q = p;
+        if (func_00001228(q, 0x50) == 0) {
+                return 0x80110002;
+        }
+        if (func_00001228(q->a, 1) == 0) {
+                return 0x80110002;
+        }
+        if (func_00001228(q->b, 4) == 0) {
+                return 0x80110002;
+        }
+        break;
+    }
+    case 4: {
+        u32 *q;
+        if (p[0] < 0x38)
+            return 0x80110004;
+        q = p;
+        if (func_00001228(q, 0x38) == 0) {
+                return 0x80110002;
+        }
+        break;
+    }
+    case 1: {
+        u32 *q;
+        if (p[0] < 0x5C8)
+            return 0x80110004;
+        q = p;
+        if (func_00001228(q, 0x5C8) == 0) {
+                return 0x80110002;
+        }
+        break;
+    }
+    case 2: {
+        u32 *q;
+        if (p[0] < 0x38)
+            return 0x80110004;
+        q = p;
+        if (func_00001228(q, 0x38) == 0) {
+                return 0x80110002;
+        }
+        break;
+    }
+    case 5: {
+        u32 *q;
+        if (p[0] < 0x23C)
+            return 0x80110004;
+        q = p;
+        if (func_00001228(q, 0x23C) == 0) {
+                return 0x80110002;
+        }
+        break;
+    }
+    case 6: {
+        u32 *q;
+        if (p[0] < 0x40)
+            return 0x80110004;
+        q = p;
+        if (func_00001228(q, 0x40) == 0) {
+                return 0x80110002;
+        }
+        break;
+    }
+    default:
+        return 0x80110003;
+    }
+    D_00005100 = type;
+    D_0000510C = (s32)p;
+    D_00005104 = 1;
+    D_00005308 = sceKernelCreateThread("SceUtilityInit", func_00000364,
+        ((struct { u8 pad[0x10]; s32 prio; } *)D_0000510C)->prio, 0x800, 0, NULL);
+    if (D_00005308 <= 0) {
+        thid = D_00005308;
+        D_00005308 = 0;
+        return thid;
+    }
+    {
+        s32 ret = sceKernelStartThread(D_00005308, 0, NULL);
+        if (ret != 0) {
+            s32 r = ret;
+            sceKernelDeleteThread(D_00005308);
+            D_00005308 = 0;
+            return ret;
+        }
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 103
+s32 func_00000458(s32 type, void *param)
+{
+    s32 thid;
+    u32 *p;
+
+    p = param;
+    if (D_00005104 != 0) {
+        return 0x80110001;
+    }
+    if (func_00001228(p, 0x30) == 0) {
+        return 0x80110002;
+    }
+    switch (type) {
+    case 3: {
+        struct { u32 size; u8 pad[0x40]; void *a; void *b; } *q;
+        if (p[0] < 0x50)
+            return 0x80110004;
+        q = p;
+        if (func_00001228(q, 0x50) == 0) {
+                return 0x80110002;
+        }
+        if (func_00001228(q->a, 1) == 0) {
+                return 0x80110002;
+        }
+        if (func_00001228(q->b, 4) == 0) {
+                return 0x80110002;
+        }
+        break;
+    }
+    case 4: {
+        u32 *q;
+        if (p[0] < 0x38)
+            return 0x80110004;
+        q = p;
+        if (func_00001228(q, 0x38) == 0) {
+                return 0x80110002;
+        }
+        break;
+    }
+    case 1: {
+        u32 *q;
+        if (p[0] < 0x5C8)
+            return 0x80110004;
+        q = p;
+        if (func_00001228(q, 0x5C8) == 0) {
+                return 0x80110002;
+        }
+        break;
+    }
+    case 2: {
+        u32 *q;
+        if (p[0] < 0x38)
+            return 0x80110004;
+        q = p;
+        if (func_00001228(q, 0x38) == 0) {
+                return 0x80110002;
+        }
+        break;
+    }
+    case 5: {
+        u32 *q;
+        if (p[0] < 0x23C)
+            return 0x80110004;
+        q = p;
+        if (func_00001228(q, 0x23C) == 0) {
+                return 0x80110002;
+        }
+        break;
+    }
+    case 6: {
+        u32 *q;
+        if (p[0] < 0x40)
+            return 0x80110004;
+        q = p;
+        if (func_00001228(q, 0x40) == 0) {
+                return 0x80110002;
+        }
+        break;
+    }
+    default:
+        return 0x80110003;
+    }
+    D_00005100 = type;
+    D_0000510C = (s32)p;
+    D_00005104 = 1;
+    D_00005318 = sceKernelCreateThread("SceUtilityInit", func_00000364,
+        ((struct { u8 pad[0x10]; s32 prio; } *)D_0000510C)->prio, 0x800, 0, NULL);
+    if (D_00005318 <= 0) {
+        thid = D_00005318;
+        D_00005318 = 0;
+        return thid;
+    }
+    {
+        s32 ret = sceKernelStartThread(D_00005318, 0, NULL);
+        if (ret != 0) {
+            s32 r = ret;
+            sceKernelDeleteThread(D_00005318);
+            D_00005318 = 0;
+            return ret;
+        }
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/utility", func_00000458);
 #endif
 
@@ -852,7 +1064,33 @@ s32 func_00000A78(s32 mode)
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 250
+#if FW_VERSION == 103
+s32 func_00000A78(s32 mode)
+{
+    s32 ret;
+
+    if (D_00005100 != mode)
+        return 0x80110005;
+    if (D_00005104 != 3)
+        return 0x80110001;
+    D_00005318 = sceKernelCreateThread("SceUtilityShutdown", func_00000988, ((struct { u8 pad[0x10]; s32 prio; } *)D_0000510C)->prio, 0x800, 0, NULL);
+    if (D_00005318 <= 0) {
+        ret = D_00005318;
+        D_00005318 = 0;
+        return ret;
+    }
+    ret = sceKernelStartThread(D_00005318, 0, NULL);
+    if (ret != 0) {
+        sceKernelDeleteThread(D_00005318);
+        D_00005318 = 0;
+        return ret;
+    }
+    D_00005104 = 4;
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/utility", func_00000A78);
 #endif
 
@@ -4292,6 +4530,7 @@ s32 func_00002558(void)
 }
 #endif
 
+#if FW_VERSION <= 103
 #if FW_VERSION < 103
 const char D_00004DB4[] = "couldn't open registry - 0x%x\n";
 const char D_00004DD4[] = "/CONFIG/DATE";
@@ -4299,6 +4538,20 @@ const char D_00004DE4[] = "time_format";
 const char D_00004DF0[] = "date_format";
 const char D_00004DFC[] = "summer_time";
 const char D_00004E08[] = "time_zone_offset";
+#else
+const char D_00004F98[] = "couldn't open registry - 0x%x\n";
+const char D_00004FB8[] = "/CONFIG/DATE";
+const char D_00004FC8_v103[] = "time_format";
+const char D_00004FD4_v103[] = "date_format";
+const char D_00004FE0_v103[] = "summer_time";
+const char D_00004FEC_v103[] = "time_zone_offset";
+#define D_00004DB4 D_00004F98
+#define D_00004DD4 D_00004FB8
+#define D_00004DE4 D_00004FC8_v103
+#define D_00004DF0 D_00004FD4_v103
+#define D_00004DFC D_00004FE0_v103
+#define D_00004E08 D_00004FEC_v103
+#endif
 
 s32 func_0000277C(s32 hd, const char *name, s32 *out);
 
@@ -4355,13 +4608,21 @@ s32 func_00002584(void)
     }
     sceRegCloseCategory(hc);
     sceRegCloseRegistry(h);
+#if FW_VERSION < 103
     ret = sceRtcSetConf(datefmt, timefmt, tz, summer);
+#else
+    ret = sceRtcSetConf(datefmt, timefmt, tz, summer * 60);
+#endif
     return ret;
 }
-#endif
-
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/utility", func_00002584);
+#undef D_00004DB4
+#undef D_00004DD4
+#undef D_00004DE4
+#undef D_00004DF0
+#undef D_00004DFC
+#undef D_00004E08
+#endif
 #endif
 
 #if FW_VERSION < 150
