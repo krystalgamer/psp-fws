@@ -1246,7 +1246,16 @@ void func_0000612C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
 
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_0000613C);
+Arr_0000613C::~Arr_0000613C() {
+    VArrElem *p = this->data;
+
+    if (p != NULL) {
+        for (s32 i = this->count - 1; i >= 0; i--) {
+            p[i].~VArrElem();
+        }
+        sce_paf_private_free2(p);
+    }
+}
 #endif
 
 #if FW_VERSION == 282

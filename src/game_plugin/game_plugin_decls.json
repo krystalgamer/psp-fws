@@ -237,6 +237,7 @@
  },
  "types": {
   "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int ShowButtonNavigation_Back(bool);\n    int ShowButtonNavigation_Enter(bool);\n}\n}\nnamespace paf {\nclass PhHandler {\npublic:\n    int KillTimerCB(int);\n};\n}\nclass PageManager {\npublic:\n    PageManager();\n    /* polymorphic (derived classes share its vptr), destructor trivial (none called) */\n    PAF_VSLOT(00);\n    PageManager(int);\n    int ReturnTopmenu(int);\n    static int Clear();\n    static int Exit();\n};\n#endif",
+  "Arr_0000613C": "#ifdef __cplusplus\n/* an array of VArrElem (template instance; real class unknown) */\nclass Arr_0000613C {\npublic:\n    VArrElem *data;\n    s32 count;\n    s32 capacity;\n    ~Arr_0000613C();\n};\n#endif",
   "Class_00011860": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00011860 is data (vptr = label - 8 + 8) */\nclass Class_00011860 {\npublic:\n    virtual ~Class_00011860();\n};\n#endif",
   "Class_00011890": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00011890 is data (vptr = label - 8 + 8) */\nclass Class_00011890 {\npublic:\n    virtual ~Class_00011890();\n};\n#endif",
   "Class_00011AE8": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00011AE8 is data (vptr = label - 8 + 8) */\nclass Class_00011AE8 {\npublic:\n    virtual ~Class_00011AE8();\n};\n#endif",
@@ -274,6 +275,7 @@
   "Unk_func_000084B4_0": "struct Unk_func_000084B4_0 {\n    u8 pad0[0x4];\n    s32 unk4;\n};",
   "Unk_func_000084D0_0": "struct Unk_func_000084D0_0 {\n    u8 pad0[0x4];\n    s32 unk4;\n};",
   "Unk_func_000084EC_0": "struct Unk_func_000084EC_0 {\n    u8 pad0[0x4];\n    s32 unk4;\n};",
+  "VArrElem": "#ifdef __cplusplus\n/* an array element type with a trivial (inlined, empty) destructor; real type unknown */\nstruct VArrElem {\n    s32 v;\n    ~VArrElem() {}\n};\n#endif",
   "VList": "#ifdef __cplusplus\n/* a circular doubly linked list with a heap sentinel node (std::list-like), real name unknown */\nclass VList {\npublic:\n    VListNode *head;\n    s32 count;\n    VList();\n};\n#endif",
   "VListNode": "#ifdef __cplusplus\nstruct VListNode {\n    VListNode *next;\n    VListNode *prev;\n    void *value;\n};\n#endif",
   "VStr": "#ifdef __cplusplus\n/* a string-like buffer (empty = the PRX_ZERO sentinel), real name unknown */\nclass VStr {\npublic:\n    char *buf;\n    s32 len;\n    VStr &Assign(const char *s, s32 n);\n};\n#endif",
