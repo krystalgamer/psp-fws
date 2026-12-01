@@ -2305,6 +2305,32 @@ typedef struct MusicCmd {
     s32 unk20;
 } MusicCmd;
 
+/* the music engine's state (D_00063070) */
+typedef struct MusicEngineState {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
+    s32 unk28;
+    s32 unk2C;
+    s32 unk30;
+    s32 unk34;
+    s32 unk38;
+    s32 unk3C;
+    s32 unk40;
+    s32 unk44;
+    s32 unk48;
+    s32 unk4C;
+    s32 unk50;
+    s32 unk54;
+} MusicEngineState;
+
 /* creation parameters of the OS-layer event flags / semaphores */
 typedef struct MusicOsParam {
     s32 size;
@@ -4035,7 +4061,7 @@ extern M2C_UNK D_00062F20;
 #if FW_VERSION == 100
 extern void *D_0006306C;
 #endif
-extern M2C_UNK D_00063070;
+extern MusicEngineState D_00063070;
 extern s32 D_000630C8;
 extern s32 D_000630D0;
 extern M2C_UNK D_000630E4;
