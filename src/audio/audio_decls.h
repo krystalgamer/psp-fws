@@ -63,6 +63,16 @@ typedef struct {
     s8 unkCodecArg;
 } SceAudio;
 
+/* sceAudioInputInitEx parameter (uOFW SceAudioInputParams) */
+typedef struct {
+    s32 unk0;
+    s32 gain;
+    s32 unk8;
+    s32 unk12;
+    s32 unk16;
+    s32 unk20;
+} SceAudioInputParams;
+
 typedef struct SceSysEventHandler {
     s32 size;
     char *name;
