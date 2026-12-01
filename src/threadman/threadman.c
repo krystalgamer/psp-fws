@@ -7236,7 +7236,66 @@ INCLUDE_ASM("nonmatchings/threadman", sceKernelReferSystemStatus);
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/threadman", sceKernelGetThreadmanIdList);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 270
+s32 sceKernelGetThreadmanIdType(SceUID uid_)
+{
+    SceSysmemUidCB *cb;
+    SceSysmemUidCB *uid;
+    s32 intr;
+    s32 ret;
+    s32 err;
+    void *ra = getRa();
+    u32 oldK1;
+
+    oldK1 = shiftK1Noreorder();
+    intr = sceKernelCpuSuspendIntr();
+    err = 0x800200D2; /* permuter */
+    if (sceKernelGetUIDcontrolBlock(uid_, &uid) != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800200D2;
+    }
+    cb = uid;
+    if (k1IsUserMode() && (u8)cb->attr == 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return err;
+    }
+    if (g_threadmanInfo.logHandler != NULL)
+        g_threadmanInfo.logHandler(0x8B, ra, 1, uid_);
+    if (sceKernelIsKindOf(uid, g_threadmanInfo.uidThreadType))
+        ret = 1;
+    else if (sceKernelIsKindOf(uid, g_threadmanInfo.uidSemaType))
+        ret = 2;
+    else if (sceKernelIsKindOf(uid, g_threadmanInfo.uidEventFlagType))
+        ret = 3;
+    else if (sceKernelIsKindOf(uid, g_threadmanInfo.uidMbxType))
+        ret = 4;
+    else if (sceKernelIsKindOf(uid, g_threadmanInfo.uidVplType))
+        ret = 5;
+    else if (sceKernelIsKindOf(uid, g_threadmanInfo.uidFplType))
+        ret = 6;
+    else if (sceKernelIsKindOf(uid, g_threadmanInfo.uidMsgPipeType))
+        ret = 7;
+    else if (sceKernelIsKindOf(uid, g_threadmanInfo.uidCallbackType))
+        ret = 8;
+    else if (sceKernelIsKindOf(uid, g_threadmanInfo.uidThreadEventHandlerType))
+        ret = 9;
+    else if (sceKernelIsKindOf(uid, g_threadmanInfo.uidAlarmType))
+        ret = 10;
+    else if (sceKernelIsKindOf(uid, g_threadmanInfo.uidVTimerType))
+        ret = 11;
+    else
+        ret = err;
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 270 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/threadman", sceKernelGetThreadmanIdType);
 #endif
 
@@ -8604,7 +8663,60 @@ s32 sceKernelReferSystemStatus(SceKernelSystemStatus *status) {
 
 INCLUDE_ASM("nonmatchings/threadman", sceKernelGetThreadmanIdList);
 
-INCLUDE_ASM("nonmatchings/threadman", sceKernelGetThreadmanIdType);
+s32 sceKernelGetThreadmanIdType(SceUID uid_)
+{
+    SceSysmemUidCB *cb;
+    SceSysmemUidCB *uid;
+    s32 intr;
+    s32 ret;
+    s32 err;
+    void *ra = getRa();
+    u32 oldK1;
+
+    oldK1 = shiftK1Noreorder();
+    intr = sceKernelCpuSuspendIntr();
+    err = 0x800200D2; /* permuter */
+    if (sceKernelGetUIDcontrolBlock(uid_, &uid) != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800200D2;
+    }
+    cb = uid;
+    if (k1IsUserMode() && (u8)cb->attr == 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return err;
+    }
+    if (g_threadmanInfo.logHandler != NULL)
+        g_threadmanInfo.logHandler(0x8B, ra, 1, uid_);
+    if (sceKernelIsKindOf(uid, g_threadmanInfo.uidThreadType))
+        ret = 1;
+    else if (sceKernelIsKindOf(uid, g_threadmanInfo.uidSemaType))
+        ret = 2;
+    else if (sceKernelIsKindOf(uid, g_threadmanInfo.uidEventFlagType))
+        ret = 3;
+    else if (sceKernelIsKindOf(uid, g_threadmanInfo.uidMbxType))
+        ret = 4;
+    else if (sceKernelIsKindOf(uid, g_threadmanInfo.uidVplType))
+        ret = 5;
+    else if (sceKernelIsKindOf(uid, g_threadmanInfo.uidFplType))
+        ret = 6;
+    else if (sceKernelIsKindOf(uid, g_threadmanInfo.uidMsgPipeType))
+        ret = 7;
+    else if (sceKernelIsKindOf(uid, g_threadmanInfo.uidCallbackType))
+        ret = 8;
+    else if (sceKernelIsKindOf(uid, g_threadmanInfo.uidThreadEventHandlerType))
+        ret = 9;
+    else if (sceKernelIsKindOf(uid, g_threadmanInfo.uidAlarmType))
+        ret = 10;
+    else if (sceKernelIsKindOf(uid, g_threadmanInfo.uidVTimerType))
+        ret = 11;
+    else
+        ret = err;
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/threadman", sceKernelReferThreadProfiler);
 
