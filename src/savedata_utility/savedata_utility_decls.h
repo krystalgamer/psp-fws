@@ -469,6 +469,14 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV20Class_000212F8_b2_b2 is data (vptr = label - 8 + 8) */
+class Class_000212F8_b2_b2 : public Class_00025388 {
+public:
+    virtual ~Class_000212F8_b2_b2();
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_00027328 is data (vptr = label - 8 + 8) */
 class Class_00027328 {
 public:
@@ -1197,6 +1205,7 @@ typedef struct Class_00020438 Class_00020438;
 typedef struct Class_00020470 Class_00020470;
 typedef struct Class_000212F8 Class_000212F8;
 typedef struct Class_000212F8_b2 Class_000212F8_b2;
+typedef struct Class_000212F8_b2_b2 Class_000212F8_b2_b2;
 typedef struct Class_00024390 Class_00024390;
 typedef struct Class_000243B0 Class_000243B0;
 typedef struct Class_00024D50 Class_00024D50;
@@ -1297,6 +1306,9 @@ struct Class_000212F8 {
     void *vptr;
 };
 struct Class_000212F8_b2 {
+    void *vptr;
+};
+struct Class_000212F8_b2_b2 {
     void *vptr;
 };
 struct Class_00024390 {

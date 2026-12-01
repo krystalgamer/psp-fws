@@ -719,6 +719,7 @@
   "Class_00020470": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00020470 is data (vptr = label - 8 + 8) */\nclass Class_00020470 : public Class_00025148 {\npublic:\n    virtual ~Class_00020470();\n};\n#endif",
   "Class_000212F8": "#ifdef __cplusplus\n/* vtable _ZTV14Class_000212F8 is data (vptr = label - 8 + 8) */\nclass Class_000212F8 : public Class_000279C8 {\npublic:\n    virtual ~Class_000212F8();\n};\n#endif",
   "Class_000212F8_b2": "#ifdef __cplusplus\n/* vtable _ZTV17Class_000212F8_b2 is data (vptr = label - 8 + 8) */\nclass Class_000212F8_b2 : public Class_00025388 {\npublic:\n    virtual ~Class_000212F8_b2();\n};\n#endif",
+  "Class_000212F8_b2_b2": "#ifdef __cplusplus\n/* vtable _ZTV20Class_000212F8_b2_b2 is data (vptr = label - 8 + 8) */\nclass Class_000212F8_b2_b2 : public Class_00025388 {\npublic:\n    virtual ~Class_000212F8_b2_b2();\n};\n#endif",
   "Class_00024390": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00024390 is data (vptr = label - 8 + 8) */\nclass Class_00024390 : public Class_00025348_3 {\npublic:\n    virtual ~Class_00024390();\n};\n#endif",
   "Class_000243B0": "#ifdef __cplusplus\n/* vtable _ZTV14Class_000243B0 is data (vptr = label - 8 + 8) */\nclass Class_000243B0 : public Class_0001FD00 {\npublic:\n    u8 pad34[0x24];\n    s32 unk58;\n    Class_000243B0();\n    virtual ~Class_000243B0();\n};\n#endif",
   "Class_00024D50": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00024D50 is data (vptr = label - 8 + 8) */\nclass Class_00024D50 {\npublic:\n    virtual ~Class_00024D50();\n};\n#endif",
