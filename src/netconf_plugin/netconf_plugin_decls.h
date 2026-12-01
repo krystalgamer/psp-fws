@@ -237,7 +237,20 @@ class VStr {
 public:
     char *buf;
     s32 len;
+    s32 unk8;
     VStr &operator=(const VStr &o);
+};
+#endif
+
+#ifdef __cplusplus
+/* a growable array of VStr (vector-like), real name unknown */
+class VStrArray {
+public:
+    VStr *data;
+    s32 count;
+    s32 capacity;
+    void Reserve(s32 n) __asm__("func_0000E0BC");
+    void PushBack(const VStr &s);
 };
 #endif
 
@@ -261,6 +274,7 @@ typedef struct PhHandler PhHandler;
 typedef struct Str_000032BC Str_000032BC;
 typedef struct Str_000032EC Str_000032EC;
 typedef struct VStr VStr;
+typedef struct VStrArray VStrArray;
 typedef struct VWStr VWStr;
 struct Framework {
     void *vptr;
@@ -275,6 +289,11 @@ struct Str_000032EC {
     void *vptr;
 };
 struct VStr {
+    void *vptr;
+    u8 pad4[0x4];
+    s32 unk8;
+};
+struct VStrArray {
     void *vptr;
 };
 struct VWStr {

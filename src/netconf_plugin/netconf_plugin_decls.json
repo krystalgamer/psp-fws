@@ -750,7 +750,8 @@
   "Unk_func_0001905C_0": "struct Unk_func_0001905C_0 {\n    u8 pad0[0x4];\n    s32 unk4;\n};",
   "Unk_func_000193E4_0": "struct Unk_func_000193E4_0 {\n    u8 pad0[0x8];\n    s32 unk8;\n};",
   "Unk_func_00019D48_0": "struct Unk_func_00019D48_0 {\n    u8 pad0[0x8];\n    s32 unk8;\n};",
-  "VStr": "#ifdef __cplusplus\n/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */\nclass VStr {\npublic:\n    char *buf;\n    s32 len;\n    VStr &operator=(const VStr &o);\n};\n#endif",
+  "VStr": "#ifdef __cplusplus\n/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */\nclass VStr {\npublic:\n    char *buf;\n    s32 len;\n    s32 unk8;\n    VStr &operator=(const VStr &o);\n};\n#endif",
+  "VStrArray": "#ifdef __cplusplus\n/* a growable array of VStr (vector-like), real name unknown */\nclass VStrArray {\npublic:\n    VStr *data;\n    s32 count;\n    s32 capacity;\n    void Reserve(s32 n) __asm__(\"func_0000E0BC\");\n    void PushBack(const VStr &s);\n};\n#endif",
   "VWStr": "#ifdef __cplusplus\n/* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */\nclass VWStr {\npublic:\n    u16 *buf;\n    s32 len;\n    VWStr &operator=(const VWStr &o);\n};\n#endif",
   "hand_func_0000128C": "typedef float f32;",
   "hand_func_0001A008": "typedef void (*func_ptr)(void);"

@@ -11239,7 +11239,20 @@ void func_0000DFB4(void *arg0) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000E028);
+void VStrArray::PushBack(const VStr &s) {
+    VStr *p;
+
+    if (this->capacity < this->count + 1) {
+        Reserve(this->capacity + 10);
+    }
+    p = &this->data[this->count];
+    if (p != NULL) {
+        p->buf = &PRX_ZERO;
+        p->len = 0;
+        *p = s;
+    }
+    this->count++;
+}
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000E0BC);
 
