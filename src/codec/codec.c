@@ -168,7 +168,20 @@ s32 sceCodecAudioClkoutClkDisable(void) {
 }
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 271) || FW_VERSION >= 282
+#if FW_VERSION == 100
+s32 sceCodecInitEntry(void) {
+    D_00001280.sema = sceKernelCreateSema(D_0000108C, 1, 1, 1, NULL);
+    if (D_00001280.sema <= 0)
+        return 1;
+    sceKernelRegisterSysEventHandler(&D_00001234);
+    D_00001280.flags5E = 0x1FF;
+    if (func_00000CF8() != 0)
+        D_00001280.flags5E ^= 2;
+    return 0;
+}
+#endif
+
+#if (FW_VERSION >= 150 && FW_VERSION < 271) || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/codec", sceCodecInitEntry);
 #endif
 
@@ -309,7 +322,7 @@ INCLUDE_ASM("nonmatchings/codec", sceCodec_driver_4515AE04);
 INCLUDE_ASM("nonmatchings/codec", sceCodecSelectVolumeTable);
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 s32 sceCodecStopEntry(void)
 {
     s32 ret = func_00000924(-1, -1, -1, -1);
@@ -376,14 +389,13 @@ INCLUDE_ASM("nonmatchings/codec", func_00000EC4);
 #endif
 
 #if FW_VERSION == 100
-#if FW_VERSION <= 152
 s32 func_00000C50(s32 ev)
 {
     switch (ev) {
     case 0x4003:
         sceGpioSetPortMode(1, 2);
         sceGpioSetPortMode(5, 2);
-        D_00001280.unk4[0x56] = 0;
+        D_00001280.unk5A = 0;
         break;
     case 0x401:
         return func_00000E60();
@@ -396,9 +408,6 @@ s32 func_00000C50(s32 ev)
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/codec", func_00000C50);
-#endif
 #endif
 
 #if FW_VERSION < 260

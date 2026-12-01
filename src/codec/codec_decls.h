@@ -5,13 +5,15 @@
 #include "m2c_macros.h"
 
 typedef struct {
-    SceUID sema;
-    u8 unk4[0x57];
+    SceUID sema; /* 0x0 */
+    s16 regs[43]; /* 0x4: WM8750 register shadow */
+    s8 unk5A;
     s8 unk5B;
     s8 unk5C;
     s8 unk5D;
-    u8 unk5E[2];
+    u16 flags5E; /* 0x5E */
 } SceCodec;
+typedef char chk_SceCodec[(sizeof(SceCodec) == 0x60) ? 1 : -1];
 
 typedef struct {
     s32 unk0[4];
@@ -20,6 +22,7 @@ typedef struct {
     s32 (*unk18)(void);
 } KDebugUnkIf;
 
+extern char D_0000108C[];
 extern s8 D_000011F0[];
 extern u8 D_00001230[];
 extern s32 D_00001234;
