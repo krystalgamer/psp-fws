@@ -282,7 +282,17 @@ INCLUDE_ASM("nonmatchings/interruptman", sceKernelReleaseDebuggerIntrHandler);
 
 INCLUDE_ASM("nonmatchings/interruptman", sceKernelCallSubIntrHandler);
 
-INCLUDE_ASM("nonmatchings/interruptman", sceKernelGetUserIntrStack);
+s32 sceKernelGetUserIntrStack(void) {
+    u32 v;
+    s32 size;
+
+    if (g_intrInfo.unk1B4 == 0) {
+        size = g_intrInfo.userIntrStackSize;
+        return g_intrInfo.userIntrStack + size;
+    }
+    __asm__ __volatile__("cfc0 %0, $14" : "=r"(v));
+    return *(s32 *)(v + 0x74);
+}
 
 INCLUDE_ASM("nonmatchings/interruptman", sceKernelCallUserIntrHandler);
 
@@ -594,7 +604,28 @@ INCLUDE_ASM("nonmatchings/interruptman", sceKernelIsInterruptOccurred);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/interruptman", sceKernelEnableIntr);
+s32 sceKernelEnableIntr(u32 intrNum) {
+    s32 ret = 0;
+    s32 oldIntr;
+    Interrupt *intr;
+    u32 bits;
+
+    if (intrNum >= 67)
+        return 0x80020065;
+    oldIntr = sceKernelCpuSuspendIntr();
+    intr = &g_intrInfo.intr[intrNum];
+    if (intr->handler == 0) {
+        ret = 0x80020068;
+    } else if ((s32)intrNum < 64) {
+        IntrEnableLevels(intrNum);
+        IntrUpdateMask();
+    } else {
+        bits = func_00000000(intrNum) & 0xFF00;
+        setCop0Status(getCop0Status() | bits);
+    }
+    sceKernelCpuResumeIntr(oldIntr);
+    return ret;
+}
 
 s32 sceKernelSuspendIntr(u32 intrNum, s32 *state) {
     s32 ret = 0;
@@ -722,7 +753,17 @@ INCLUDE_ASM("nonmatchings/interruptman", sceKernelReleaseDebuggerIntrHandler);
 
 INCLUDE_ASM("nonmatchings/interruptman", sceKernelCallSubIntrHandler);
 
-INCLUDE_ASM("nonmatchings/interruptman", sceKernelGetUserIntrStack);
+s32 sceKernelGetUserIntrStack(void) {
+    u32 v;
+    s32 size;
+
+    if (g_intrInfo.unk1B4 == 0) {
+        size = g_intrInfo.userIntrStackSize;
+        return g_intrInfo.userIntrStack + size;
+    }
+    __asm__ __volatile__("cfc0 %0, $14" : "=r"(v));
+    return *(s32 *)(v + 0x74);
+}
 
 INCLUDE_ASM("nonmatchings/interruptman", sceKernelCallUserIntrHandler);
 

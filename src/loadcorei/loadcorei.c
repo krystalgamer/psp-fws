@@ -276,7 +276,31 @@ s32 func_00000B28(SceStubLibrary *list, SceStubLibrary *stub) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/loadcorei", func_00000B58);
+void func_00000B58(SceResidentLibrary *lib, SceResidentLibraryEntryTable *ent) {
+    u32 *entryTable;
+    const char *libName;
+    u16 version, attribute, stubCount;
+    u8 len, vStubCount;
+    s32 once = 0;
+
+    lib->libEntryTable = ent;
+    entryTable = ent->entryTable;
+    libName = ent->libName;
+    version = ent->version;
+    attribute = ent->attribute;
+    len = ent->len;
+    vStubCount = ent->vStubCount;
+    do {
+        stubCount = ent->stubCount;
+        lib->entryTable = entryTable;
+        lib->libName = libName;
+        lib->version = version;
+        lib->attribute = attribute;
+        lib->len = len;
+    } while (once);
+    lib->vStubCount = vStubCount;
+    lib->stubCount = stubCount;
+}
 
 INCLUDE_ASM("nonmatchings/loadcorei", func_00000B98);
 
@@ -618,7 +642,25 @@ void func_00002204(u32 arg0, u32 arg1, M2C_UNK arg2) {
 
 INCLUDE_ASM("nonmatchings/loadcorei", func_00002284);
 
-INCLUDE_ASM("nonmatchings/loadcorei", sceKernelSetBootCallbackLevel);
+s32 sceKernelSetBootCallbackLevel(s32 (*bootCBFunc)(void *, s32, void *), u32 flag, s32 *status) {
+    u32 *cb = g_loadCore.bootCallBacks;
+    s32 result;
+    s32 ret;
+
+    result = (cb != NULL);
+    if (!result) {
+        result = bootCBFunc((void *)1, 0, NULL);
+        ret = 0;
+        if (status != NULL)
+            *status = result;
+    } else {
+        g_loadCore.bootCallBacks = cb + 2;
+        cb[0] = (u32)bootCBFunc + (flag & 3);
+        cb[2] = 0;
+        ret = 1;
+    }
+    return ret;
+}
 
 s32 func_000029D8(s32 arg0) {
     D_00007FF0 = arg0;
@@ -910,7 +952,20 @@ s32 sceKernelModuleCount(void) {
     return D_00009694;
 }
 
-INCLUDE_ASM("nonmatchings/loadcorei", sceKernelGetModuleList);
+s32 sceKernelGetModuleList(u32 size, SceUID *list) {
+    SceModule *mod;
+
+    if (size < g_loadCore.regModCount) {
+        Kprintf("module.c:%s:size 0x%x < 0x%x\n", "sceKernelGetModuleList", size, g_loadCore.regModCount);
+        return 0x80020145;
+    }
+    for (mod = g_loadCore.registeredMods; mod != NULL; mod = mod->next)
+        *list++ = mod->modId;
+    return 0;
+}
+
+/* zero words after module.c's strings (start of the next object's .rodata?) */
+const u32 g_rodataPad[12] = { 0 };
 
 INCLUDE_ASM("nonmatchings/loadcorei", sceKernelDcacheWBinvAll);
 
