@@ -135,3 +135,5 @@ D_00007180_v151 = 0x00007180; // rom:0x7200
 g_loadCore = 0x00008D00; // size:0x30
 g_LoadCoreLibStubs = 0x00007AB4; // size:0xF78
 initialSysEntTable = 0x00008A2C; // size:0x2D0
+g_freeSysEnt = 0x00007668;
+g_pSysEntControl = 0x0000766C;

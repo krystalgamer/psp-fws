@@ -1431,9 +1431,23 @@ INCLUDE_ASM("nonmatchings/umd9660", func_000036D8);
 INCLUDE_ASM("nonmatchings/umd9660", func_00004048);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/umd9660", func_00004250);
+#if FW_VERSION >= 150 && FW_VERSION < 271
+s32 func_00004250(SceUmdDiscInfo *info) {
+    if (sceAtaIsUmdDrive())
+        return sceUmdManGetDiscInfo(info);
+    if (sceAtaIsDvdDrive()) {
+        info->type = func_000053B4();
+        return 0;
+    }
+    return -1;
+}
+#endif
 
+#if FW_VERSION == 271
+INCLUDE_ASM("nonmatchings/umd9660", func_00004250);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/umd9660", func_00003F40);
 #endif
 
@@ -2209,7 +2223,32 @@ s32 func_000043DC(void) {
 }
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 201) || FW_VERSION >= 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_000043DC(void) {
+    s32 ret;
+    ret = sceKernelCreateHeap(1, 0x4000, 1, "SceUmd9660Dvd");
+    if (ret < 0) {
+        return ret;
+    }
+    D_000088D0 = ret;
+    g_umd9660DvdSectorBuf = sceKernelAllocHeapMemory(D_000088D0, 0x800);
+    if (g_umd9660DvdSectorBuf == NULL) {
+        g_umd9660DvdSectorBuf = NULL;
+        return 0x8001000C;
+    }
+    g_umd9660DvdDirBuf = sceKernelAllocHeapMemory(D_000088D0, 0x800);
+    if (g_umd9660DvdDirBuf == NULL) {
+        g_umd9660DvdSectorBuf = NULL;
+        g_umd9660DvdDirBuf = NULL;
+        sceKernelFreeHeapMemory(D_000088D0, g_umd9660DvdDirBuf);
+        return 0x8001000C;
+    }
+    sceUmdMan_driver_77E6C03A(func_00005988, 0);
+    return 0;
+}
+#endif
+
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/umd9660", func_000043DC);
 #endif
 
@@ -2482,7 +2521,27 @@ s32 func_00004FE4(void) {
 }
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 201) || FW_VERSION >= 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_00004FE4(void) {
+    s32 ret;
+
+    sceUmdMan_driver_A869CAB3();
+    if (g_umd9660DvdSectorBuf != NULL) {
+        sceKernelFreeHeapMemory(D_000088D0, g_umd9660DvdSectorBuf);
+        g_umd9660DvdSectorBuf = NULL;
+    }
+    if (g_umd9660DvdDirBuf != NULL) {
+        ret = sceKernelFreeHeapMemory(D_000088D0, g_umd9660DvdDirBuf);
+        if (ret < 0) {
+            return ret;
+        }
+        g_umd9660DvdDirBuf = NULL;
+    }
+    return sceKernelDeleteHeap(D_000088D0);
+}
+#endif
+
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/umd9660", func_00004FE4);
 #endif
 

@@ -1283,7 +1283,20 @@ s32 sceKernelQuerySystemCall(void *func) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/interruptman", func_000021D4);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_00002224(void)
+{
+    InterruptInfo *info = &g_intrInfo;
+    func_00003980(*(u64 *)info->intcState);
+    __asm__ __volatile__("mtc0 %0, $11" : : "r"(info->compare));
+    __asm__ __volatile__("mtc0 %0, $9" : : "r"(info->count));
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/interruptman", func_00002224);
 #endif
 
