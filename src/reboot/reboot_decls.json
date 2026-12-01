@@ -281,6 +281,8 @@
   "D_00015D8C": "extern char D_00015D8C[];",
   "D_00015D9C": "extern char D_00015D9C[];",
   "D_00015DBC": "extern char D_00015DBC[];",
+  "D_00016564": "extern u8 D_00016564[];",
+  "D_00016764": "extern u8 D_00016764[];",
   "D_00016C14": "extern const SceNandChipEntry D_00016C14[17];",
   "D_00016DE4": "extern s32 (*D_00016DE4)(); /* (void *arg, const char *fmt, va_list ap[, 0 in 1.50]) */",
   "D_00016DE8": "extern void *D_00016DE8;",

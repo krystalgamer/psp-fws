@@ -720,7 +720,19 @@ INCLUDE_RODATA("nonmatchings/reboot_008F5C", D_00015D9C);
 
 INCLUDE_RODATA("nonmatchings/reboot_008F5C", D_00015DBC);
 
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000DEF4);
+LFlashFreeBlock *func_0000DEF4(void)
+{
+    LFlashFreeBlock *ret = D_000184B8;
+
+    if (ret != NULL) {
+        D_000184B8 = ret->next;
+        D_000184BC--;
+        ret->next = NULL;
+        return ret;
+    }
+    Kprintf(D_00015D64, D_00015D8C);
+    return NULL;
+}
 
 LFlashFreeBlock *func_0000CB2C(LFlashFreeBlock *b)
 {
@@ -1402,11 +1414,31 @@ s32 func_00011358(void)
     return n;
 }
 
+#if FW_VERSION == 100
+s32 func_000128FC(u32 ppn)
+{
+    s32 bad = 0;
+    u8 *spare = D_00016764;
+    s32 ret;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        ret = sceNandReadPagesRawAll(ppn, D_00016564, D_00016764, 1);
+        if (ret >= 0) {
+            if (spare[5] != 0xFF)
+                bad = 1;
+            return bad != 0;
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_000128FC);
 
-#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_000128D4);
-#else
+#endif
+
+#if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00011488);
 #endif
 

@@ -633,7 +633,19 @@ INCLUDE_RODATA("nonmatchings/rebooti_00550C", D_000140A4);
 
 INCLUDE_RODATA("nonmatchings/rebooti_00550C", D_000140C4);
 
-INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000CD24);
+LFlashFreeBlock *func_0000CD24(void)
+{
+    LFlashFreeBlock *ret = D_000165E8;
+
+    if (ret != NULL) {
+        D_000165E8 = ret->next;
+        D_000165EC--;
+        ret->next = NULL;
+        return ret;
+    }
+    Kprintf(D_0001406C, D_00014094);
+    return NULL;
+}
 
 LFlashFreeBlock *func_0000CD88(LFlashFreeBlock *b)
 {
@@ -1193,7 +1205,23 @@ s32 func_000115B4(void)
     return n;
 }
 
-INCLUDE_ASM("nonmatchings/rebooti_00550C", func_00011648);
+s32 func_00011648(u32 ppn)
+{
+    s32 bad = 0;
+    u8 *spare = D_00016CE4;
+    s32 ret;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        ret = sceNandReadPagesRawAll(ppn, D_00016AE4, D_00016CE4, 1);
+        if (ret >= 0) {
+            if (spare[5] != 0xFF)
+                bad = 1;
+            return bad != 0;
+        }
+    }
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_000116E4);
 
