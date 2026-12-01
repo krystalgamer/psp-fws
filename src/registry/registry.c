@@ -918,7 +918,19 @@ INCLUDE_ASM("nonmatchings/registry", func_00001CC4);
 INCLUDE_ASM("nonmatchings/registry", func_00001D7C);
 #endif
 
+#if FW_VERSION < 150
+u32 func_00001E2C(const char *name, u32 size)
+{
+    s32 len = strlen(name);
+    s32 h = 0;
+    s32 i;
+    for (i = 0; i < len; i += 2)
+        h = (h + name[0] * 100 + name[i + 1]) % 19937;
+    return (u32)h % size;
+}
+#else
 INCLUDE_ASM("nonmatchings/registry", func_00001E2C);
+#endif
 
 INCLUDE_ASM("nonmatchings/registry", sceRegOpenCategory);
 
