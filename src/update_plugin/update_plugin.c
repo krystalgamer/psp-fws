@@ -1928,7 +1928,15 @@ VWStr &VWStr::operator=(const VWStr &o) {
     return *this;
 }
 
-INCLUDE_ASM("nonmatchings/update_plugin", func_000037B8);
+void VWStr::Assign(const u16 *s) {
+    s32 n;
+
+    n = 0;
+    if (s != NULL) {
+        n = sce_paf_private_wcslen((s32) s);
+    }
+    Assign(s, n);
+}
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/update_plugin", func_00003778);
@@ -1991,7 +1999,21 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_000028FC);
 #endif
 
 #if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/update_plugin", func_00003BB0);
+VWStr &VWStr::Assign(const u16 *s, s32 n) {
+    if (this->buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (s != NULL && *s != 0) {
+        this->buf = (u16 *) sce_paf_private_malloc2((n + 1) << 1);
+        this->len = n;
+        sce_paf_private_memcpy(this->buf, (void *) s, n << 1);
+        this->buf[n] = 0;
+        return *this;
+    }
+    this->buf = (u16 *) &PRX_ZERO;
+    this->len = 0;
+    return *this;
+}
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
@@ -2021,7 +2043,21 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_000038F4);
 #endif
 
 #if FW_VERSION < 250 || FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/update_plugin", func_00003B04);
+VStr &VStr::Assign(const char *s, s32 n) {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (s != NULL && *s != 0) {
+        this->buf = (char *) sce_paf_private_malloc2(n + 1);
+        this->len = n;
+        sce_paf_private_memcpy(this->buf, (void *) s, n);
+        this->buf[n] = 0;
+        return *this;
+    }
+    this->buf = &PRX_ZERO;
+    this->len = 0;
+    return *this;
+}
 #endif
 
 #if FW_VERSION < 260
@@ -2087,7 +2123,21 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00004120);
 #endif
 
 #if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/update_plugin", func_00003BB0);
+VWStr &VWStr::Assign(const u16 *s, s32 n) {
+    if (this->buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (s != NULL && *s != 0) {
+        this->buf = (u16 *) sce_paf_private_malloc2((n + 1) << 1);
+        this->len = n;
+        sce_paf_private_memcpy(this->buf, (void *) s, n << 1);
+        this->buf[n] = 0;
+        return *this;
+    }
+    this->buf = (u16 *) &PRX_ZERO;
+    this->len = 0;
+    return *this;
+}
 
 INCLUDE_ASM("nonmatchings/update_plugin", func_00003C64);
 

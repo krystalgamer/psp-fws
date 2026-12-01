@@ -69,7 +69,8 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_00106F04);
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00106F18);
 
-void _ZN3paf14PhAppearXmItem20SetDefaultLabelColorERK4vec4(struct Unk_scePaf_D4C6CC7A_0 *arg0) {
+void paf::PhAppearXmItem::SetDefaultLabelColor(vec4 const& cxxp1) {
+    struct Unk_scePaf_D4C6CC7A_0 *arg0 = (struct Unk_scePaf_D4C6CC7A_0 *) this;
     D_001A7CC0.unk0 = (s32) arg0->unk0;
     D_001A7CC0.unk4 = (s32) arg0->unk4;
     D_001A7CC0.unk8 = (s32) arg0->unk8;

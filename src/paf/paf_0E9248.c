@@ -23,7 +23,8 @@ void _ZNK3paf7PhMicon8GetMusicERNS_10MiconRCPtrINS_13MusicResourceEEE(struct Unk
     func_000FFA54(arg0->unk1E8);
 }
 
-void _ZN3paf7PhMicon10SetBGColorERK4vec4(struct Unk_scePaf_D153385E_0 *arg0) {
+void paf::PhMicon::SetBGColor(vec4 const& cxxp1) {
+    struct Unk_scePaf_D153385E_0 *arg0 = (struct Unk_scePaf_D153385E_0 *) this;
     func_000FFA7C(arg0->unk1E8);
 }
 
@@ -32,7 +33,8 @@ void paf::PhMicon::GetBGColor() const {
     func_000FFAA0(arg0->unk1E8);
 }
 
-void _ZNK3paf7PhMicon9IsPlayingEi(struct Unk_scePaf_5A8D4BDB_0 *arg0) {
+void paf::PhMicon::IsPlaying(int cxxp1) const {
+    struct Unk_scePaf_5A8D4BDB_0 *arg0 = (struct Unk_scePaf_5A8D4BDB_0 *) this;
     func_000FFAA8(arg0->unk1E8);
 }
 
@@ -46,7 +48,8 @@ void paf::PhMicon::Stop() {
     func_000FFB44(arg0->unk1E8);
 }
 
-void _ZN3paf7PhMicon11SetChannelsEi(struct Unk_scePaf_5CE11C03_0 *arg0) {
+void paf::PhMicon::SetChannels(int cxxp1) {
+    struct Unk_scePaf_5CE11C03_0 *arg0 = (struct Unk_scePaf_5CE11C03_0 *) this;
     func_000FFB80(arg0->unk1E8);
 }
 
@@ -55,7 +58,8 @@ void paf::PhMicon::GetChannels() const {
     func_000FFB88(arg0->unk1E8);
 }
 
-void _ZN3paf7PhMicon9SetRepeatEi(struct Unk_scePaf_A4B48F00_0 *arg0) {
+void paf::PhMicon::SetRepeat(int cxxp1) {
+    struct Unk_scePaf_A4B48F00_0 *arg0 = (struct Unk_scePaf_A4B48F00_0 *) this;
     func_000FFB90(arg0->unk1E8);
 }
 
@@ -91,7 +95,8 @@ void paf::PhMicon::Enable(int cxxp1, bool cxxp2) {
     func_000FFCB0(arg0->unk1E8, arg1, arg2 & 0xFF);
 }
 
-void _ZNK3paf7PhMicon9IsEnabledEi(struct Unk_scePaf_8A51BA1E_0 *arg0) {
+void paf::PhMicon::IsEnabled(int cxxp1) const {
+    struct Unk_scePaf_8A51BA1E_0 *arg0 = (struct Unk_scePaf_8A51BA1E_0 *) this;
     func_000FFCD8(arg0->unk1E8);
 }
 

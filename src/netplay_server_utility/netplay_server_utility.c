@@ -1282,15 +1282,9 @@ void func_000036E8(s32 arg0, s32 arg1) {
     if (arg1 != 0) {
         var_v0 = sce_paf_private_strlen(arg1);
     }
-    func_000038F0(arg0, arg1, var_v0);
+    ((VStr *) arg0)->Assign((const char *) arg1, var_v0);
 }
 
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00003738);
 
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_0000385C);
-
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000038F0);
-
-Class_00004490_2::~Class_00004490_2() {
-    func_000005FC((s32) ((u8 *) this + 0x20));
-}

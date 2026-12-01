@@ -566,6 +566,8 @@ public:
 #endif
 
 #ifdef __cplusplus
+enum PSJSValueType {};
+class psjsvector;
 enum Locale {};
 namespace paf { enum OpResizeType {}; }
 namespace paf { class ImageExtent; }
@@ -660,6 +662,7 @@ public:
     s32 Resize(paf::ImageExtent const&, paf::OpResizeType);
     s32 SetCancelFunc(bool (*)(void*), void*);
     int UnLoad();
+    static void OpenGIM(void*, unsigned int);
 };
 }
 namespace paf {
@@ -675,6 +678,7 @@ namespace paf {
 class PhAppear {
 public:
     M2C_UNK * ShadowRender();
+    static s32 SetShadowBlendMode(int);
 };
 }
 namespace paf {
@@ -683,6 +687,8 @@ public:
     void StartDispList();
     void FinishDispList();
     M2C_UNK * GetRootSurface();
+    static void SetRootSurfaceClearPolicy(int);
+    static s32 SetInitialShadowBlendMode(int);
 };
 }
 namespace paf {
@@ -691,6 +697,7 @@ public:
     s32 IsInherit(char const*) const;
     s32 WidgetType();
     s32 HandleFocusSwitchEvent(paf::PhEvent*);
+    int HandleFocusOutEvent(paf::PhEvent*);
 };
 }
 namespace paf {
@@ -714,12 +721,14 @@ public:
     int KillTimerCB(int);
     int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
     void SetDeleteCB(void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
+    int HandleFocusOutEvent(paf::PhEvent*);
 };
 }
 namespace paf {
 class PhIPAddr {
 public:
     s32 WidgetType();
+    int GetValue(unsigned char*, int);
 };
 }
 namespace paf {
@@ -774,6 +783,11 @@ public:
     void SetVolume(float);
     void SetLoop(float, float);
     void Enable(int, bool);
+    void SetBGColor(vec4 const&);
+    void IsPlaying(int) const;
+    void SetChannels(int);
+    void SetRepeat(int);
+    void IsEnabled(int) const;
 };
 }
 namespace paf {
@@ -788,6 +802,12 @@ public:
     void SetFrame(float);
     void SetFrameRate(float);
     void SetFrameLoop(float, float);
+    void SetFrameRepeat(int);
+    void SetPatchDivide(int);
+    void SetTextureImage(paf::SurfaceRCPtr<paf::Surface> const&, int);
+    void GetTextureImage(paf::SurfaceRCPtr<paf::Surface>&, int) const;
+    void SetTexturePalette(paf::SurfaceRCPtr<paf::Surface> const&, int, float);
+    void GetTexturePalette(paf::SurfaceRCPtr<paf::Surface>&, int) const;
 };
 }
 namespace paf {
@@ -836,6 +856,7 @@ namespace paf {
 class PhScroll {
 public:
     s32 WidgetType();
+    void SetShadowRender(paf::PhSRender*);
 };
 }
 namespace paf {
@@ -844,6 +865,7 @@ public:
     s32 WidgetType();
     int SetSelected(int);
     int SetMaxSelected(int);
+    s32 SetAnimTime(float);
 };
 }
 namespace paf {
@@ -867,6 +889,12 @@ public:
     s32 RemoveAttr(paf::PhTextAttrType, unsigned int, unsigned int);
     void SetFirstLine(float);
     void EnsureVisible();
+    s32 SetCurrentPos(unsigned int);
+    s32 CharLeft(unsigned int);
+    s32 CharRight(unsigned int);
+    s32 LineUp(unsigned int);
+    s32 LineDown(unsigned int);
+    void SetPrivateSurfacePool(paf::SurfacePool*);
 };
 }
 namespace paf {
@@ -892,6 +920,10 @@ public:
     void SetTopLabelAlpha(float, float, float);
     void SetAlpha(float, float, float);
     void SetTopAlpha(float, float, float);
+    void SetOtherTopAlpha(float, float, float);
+    void UpdateItems(int);
+    void SelectOut(float);
+    void SelectIn(float, float, float);
 };
 }
 namespace paf {
@@ -955,7 +987,9 @@ public:
     s32 itemCount;                              /* 0x334 */
     s32 focusIndex;                             /* 0x338 */
     s32 unk33C;
-    u8 unk340[0x34C - 0x340];
+    s32 unk340;
+    s32 unk344;
+    s32 unk348;
     float unk34C;
     u8 unk350[0x390 - 0x350 + PAF_XMLIST_P10];
     PafListNode<paf::PhXmItem *> *items;        /* 0x390 (1.00): list sentinel */
@@ -963,6 +997,7 @@ public:
     u8 unk3A9;
     u8 unk3AA[0x3AC - 0x3AA];
     float labelOffset;                          /* 0x3AC (1.00) */
+    s32 unk3B0;
     void PlayerStart(float, float, vec4 const&);
     int ItemIndex(int i) const { i -= unk33C - focusIndex; return (i < 0 || i >= itemCount) ? -1 : i; }
     void UpdateItems();
@@ -971,6 +1006,13 @@ public:
     void SetTextAlpha(int, float, float, float);
     void SetInfoImageAlpha(float, float, float);
     void SetItemAlpha(float, float, float);
+    void ProgressLineSet(int, float, float, float);
+    void SetValueLabelAlpha(float, float, float);
+    void ItemScale(int, vec4 const&, float, float);
+    void SelectOut(float);
+    void SelectIn(float, float, float);
+    void SetOtherLabelAlpha(float, float, float);
+    void FocusOut(float);
 };
 }
 namespace paf {
@@ -1006,6 +1048,26 @@ public:
     s32 Call(int (*)(void*), void*);
 };
 }
+namespace paf {
+class DateTime {
+public:
+    static void SetDateFormat(wchar_t const*);
+    static void SetTimeFormat(wchar_t const*);
+    static void SetDateTimeFormat(wchar_t const*);
+};
+}
+namespace paf {
+class PhAppearXmItem {
+public:
+    void SetDefaultLabelColor(vec4 const&);
+};
+}
+namespace paf {
+class PhCamera {
+public:
+    void SetVirtualScreen(float, float, float);
+};
+}
 #endif
 
 #ifdef __cplusplus
@@ -1030,6 +1092,9 @@ public:
     s32 unkC;
     static PSJSValueImpl *NewFromPool(PSJSContext const&, float);
     static PSJSValueImpl *NewFromPool(PSJSContext const&, bool);
+    static s32 NewFromPool(PSJSContext const&, PSJSValueType);
+    static s32 NewFromPool(PSJSContext const&, int);
+    static s32 NewFromPool(PSJSContext const&, psjsvector const&);
 };
 /* a reference to a PSJSValueImpl (released by the inline destructor) */
 class PSJSValue {
@@ -5548,6 +5613,7 @@ typedef struct Class_0019D328 Class_0019D328;
 typedef struct Class_0019D390 Class_0019D390;
 typedef struct Cond Cond;
 typedef struct CriticalSection CriticalSection;
+typedef struct DateTime DateTime;
 typedef struct Framework Framework;
 typedef struct Image Image;
 typedef struct MiconPointee MiconPointee;
@@ -5563,8 +5629,10 @@ typedef struct PSJSValueArray PSJSValueArray;
 typedef struct PSJSValueImpl PSJSValueImpl;
 typedef struct PSJSValueList PSJSValueList;
 typedef struct PhAppear PhAppear;
+typedef struct PhAppearXmItem PhAppearXmItem;
 typedef struct PhApplication PhApplication;
 typedef struct PhButton PhButton;
+typedef struct PhCamera PhCamera;
 typedef struct PhClock PhClock;
 typedef struct PhEvent PhEvent;
 typedef struct PhHandler PhHandler;
@@ -5870,6 +5938,9 @@ struct Cond {
 struct CriticalSection {
     void *vptr;
 };
+struct DateTime {
+    void *vptr;
+};
 struct Framework {
     void *vptr;
 };
@@ -5923,10 +5994,16 @@ struct PSJSValueList {
 struct PhAppear {
     void *vptr;
 };
+struct PhAppearXmItem {
+    void *vptr;
+};
 struct PhApplication {
     void *vptr;
 };
 struct PhButton {
+    void *vptr;
+};
+struct PhCamera {
     void *vptr;
 };
 struct PhClock {
@@ -6005,8 +6082,13 @@ struct PhXmList {
     s32 unk330;
     u8 pad334[0x8];
     s32 unk33C;
-    u8 pad340[0x69];
+    s32 unk340;
+    s32 unk344;
+    s32 unk348;
+    u8 pad34C[0x5D];
     u8 unk3A9;
+    u8 pad3AA[0x6];
+    s32 unk3B0;
 };
 struct SurfaceBase {
     void *vptr;
@@ -6450,6 +6532,7 @@ void InputDevice_PspPad_SetAnalogHandler(s32 arg0);
 void InputDevice_PspPad_SetDigitalHandler(s32 arg0);
 void InputDevice_PspPad_Unlock(void);
 s32 Job_isCanceled(struct Unk_scePaf_75062BCF_0 *arg0);
+int PAF_Resource_DOMGetNodeChildByID(s32, s32, char const *, s32 *);
 M2C_UNK PAF_Resource_DOMGetNodeFirstChild(s32, s32);
 int PAF_Resource_DOMGetNodeNext(s32, s32 *);
 int PAF_Resource_DOMGetNodeTable(s32, s32, s32 *);
@@ -7685,7 +7768,7 @@ s32 func_0008620C(void *arg0, s32 *arg1, s32 *arg2);
 s32 func_00086FB8(s32);
 s32 func_00087510(s32);
 void func_00087550(void *arg0);
-void func_00088810(void *arg0);
+void func_00088810(void *);
 s32 func_0008887C(s32, s32);
 s32 func_000890E8(s32, s32);
 void func_00089198(void);
@@ -7742,9 +7825,10 @@ M2C_UNK func_000988A4(...);
 void func_000988F4(struct Unk_func_000988F4_0 *arg0);
 s32 func_00098C90(void);
 void func_00099794(void *);
-void func_0009984C(s32 arg0);
+void func_0009984C(s32 arg0, float a, float b, float c);
 void func_00099F18(struct Unk_func_00099F18_0 *arg0, s32 *arg1, s32 arg2, s32 arg3, s32 arg4);
 void func_0009A120(void);
+void func_0009C628(void *, vec4 const &, float, float);
 s32 func_0009CD24(void *arg0, s32 arg1);
 s32 func_0009CE3C(s32, s32, s32);
 void func_0009CE84(void *arg0);
@@ -8446,6 +8530,11 @@ s32 func_000F52F4(void* arg0, void* arg1);
 void func_000F53A4(void);
 void func_000F53AC(void);
 void func_000F55E0(void *);
+void func_000F5838(void *, vec4 const &, float, float);
+void func_000F5868(void *, vec4 const &, float, float);
+void func_000F5898(void *, vec4 const &, float, float);
+void func_000F58C8(void *, vec4 const &, float, float);
+void func_000F5998(void *, float, float, float);
 void func_000F59E4(void *, float, float, float);
 void func_000F5FF4(void *, float, float);
 void func_000F6050(void *, float, float);
@@ -8465,8 +8554,12 @@ void func_000F65AC(void *arg0);
 s32 func_000F66A0(s32 arg0);
 void func_000F9F74(void *, float);
 void func_000FA414(s32 arg0);
+void func_000FA970(void *, vec4 const &, float, float);
+void func_000FA9A0(void *, vec4 const &, float, float);
 void func_000FABDC(void *, float, float, float);
+void func_000FB22C(void *, float, float, float);
 void func_000FB278(void *, float, float, float);
+void func_000FBE1C(void *, int, int, int);
 void func_000FC010(void);
 s32 func_000FC018(struct Unk_func_000FC018_0 *arg0, s32 arg1, float arg2, float arg3, s32 arg4, void* arg5);
 void ***func_000FC294(void ***arg0, struct Unk_func_000FC294_1 *arg1, void **arg2);
@@ -9470,16 +9563,18 @@ M2C_UNK sce_paf_private_memcpy(...);
 M2C_UNK sce_paf_private_memmove(M2C_UNK, s32);
 M2C_UNK sce_paf_private_memset(...);
 void sce_paf_private_mtrim(void);
+int sce_paf_private_printf(const char *, ...);
 void sce_paf_private_qsort(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 M2C_UNK sce_paf_private_rand(...);
 M2C_UNK sce_paf_private_realloc(...);
 s32 sce_paf_private_setjmp(s32);
 M2C_UNK sce_paf_private_sinf(...);
+int sce_paf_private_sprintf(char *, const char *, ...);
 M2C_UNK sce_paf_private_sqrtf(...);
 void sce_paf_private_srand(s32 arg0);
 char *sce_paf_private_strchr(const char *s, int c);
 M2C_UNK sce_paf_private_strcmp(s32, s32);
-M2C_UNK sce_paf_private_strcpy(...);
+char *sce_paf_private_strcpy(char *, const char *);
 M2C_UNK sce_paf_private_strlen(...);
 M2C_UNK sce_paf_private_strncpy(...);
 char *sce_paf_private_strrchr(const char *s, char c);
@@ -9491,7 +9586,7 @@ void sinf(void);
 void sqrtf(void);
 void start_pass_downsample(void);
 void std_huff_tables(s32 arg0);
-void strcpy(void);
+char *strcpy(char *, const char *);
 void strlen(void);
 void strncpy(void);
 void tr_static_init(void);

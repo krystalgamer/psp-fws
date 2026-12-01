@@ -131,6 +131,16 @@ struct Unk_func_00003514_0 {
     s32 unk8;
 };
 
+#ifdef __cplusplus
+/* a string-like buffer (empty = the PRX_ZERO sentinel), real name unknown */
+class VStr {
+public:
+    char *buf;
+    s32 len;
+    VStr &Assign(const char *s, s32 n);
+};
+#endif
+
 typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
@@ -138,6 +148,7 @@ typedef struct Class_00004490 Class_00004490;
 typedef struct Class_00004490_2 Class_00004490_2;
 typedef struct Str_000005CC Str_000005CC;
 typedef struct Str_000017D0 Str_000017D0;
+typedef struct VStr VStr;
 struct Class_00004490 {
     void *vptr;
 };
@@ -148,6 +159,9 @@ struct Str_000005CC {
     void *vptr;
 };
 struct Str_000017D0 {
+    void *vptr;
+};
+struct VStr {
     void *vptr;
 };
 #endif
@@ -297,7 +311,8 @@ s32 sceNetAdhocDownloadAbortReplySession(...);
 s32 scePaf_BB3CBD19(s32, M2C_UNK *, M2C_UNK);
 M2C_UNK sce_paf_private_free(s32);
 M2C_UNK sce_paf_private_free2(void *);
-s32 sce_paf_private_memcpy(s32, s32, s32);
+void *sce_paf_private_malloc2(unsigned int size);
+void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 s32 sce_paf_private_strlen(s32);
 s32 sce_paf_private_wcslen(s32);
 

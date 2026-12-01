@@ -59,8 +59,8 @@ func_0000207C = 0x00001380; // type:func rom:0x1400
 _ZN12Str_000021CCD1Ev = 0x000014E4; // type:func rom:0x1564
 func_000021FC = 0x00001640; // type:func rom:0x16C0
 func_00002460 = 0x00001660; // type:func rom:0x16E0
-func_000024D8 = 0x000016D8; // type:func rom:0x1758
-func_00002584 = 0x00001784; // type:func rom:0x1804
+_ZN4VStr6AssignEPKci = 0x000016D8; // type:func rom:0x1758
+_ZN5VWStr6AssignEPKti = 0x00001784; // type:func rom:0x1804
 func_00002638 = 0x00001838; // type:func rom:0x18B8
 func_00002658 = 0x00001888; // type:func rom:0x1908
 // shared names (tools/add_version.py) end

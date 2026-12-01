@@ -72,19 +72,19 @@ void paf::PhModel::GetCurrentMotion() const {
 
 }
 
-void _ZN3paf7PhModel15SetTextureImageERKNS_12SurfaceRCPtrINS_7SurfaceEEEi(void) {
+void paf::PhModel::SetTextureImage(paf::SurfaceRCPtr<paf::Surface> const& cxxp1, int cxxp2) {
 
 }
 
-void _ZN3paf7PhModel17SetTexturePaletteERKNS_12SurfaceRCPtrINS_7SurfaceEEEif(void) {
+void paf::PhModel::SetTexturePalette(paf::SurfaceRCPtr<paf::Surface> const& cxxp1, int cxxp2, float cxxp3) {
 
 }
 
-void _ZNK3paf7PhModel15GetTextureImageERNS_12SurfaceRCPtrINS_7SurfaceEEEi(void) {
+void paf::PhModel::GetTextureImage(paf::SurfaceRCPtr<paf::Surface>& cxxp1, int cxxp2) const {
 
 }
 
-void _ZNK3paf7PhModel17GetTexturePaletteERNS_12SurfaceRCPtrINS_7SurfaceEEEi(void) {
+void paf::PhModel::GetTexturePalette(paf::SurfaceRCPtr<paf::Surface>& cxxp1, int cxxp2) const {
 
 }
 
@@ -534,16 +534,16 @@ void paf::PhModel::SetFrameRate(float cxxp1) {
 void paf::PhModel::GetCurrentMotion() const {
 }
 
-void _ZN3paf7PhModel15SetTextureImageERKNS_12SurfaceRCPtrINS_7SurfaceEEEi(void) {
+void paf::PhModel::SetTextureImage(paf::SurfaceRCPtr<paf::Surface> const& cxxp1, int cxxp2) {
 }
 
-void _ZN3paf7PhModel17SetTexturePaletteERKNS_12SurfaceRCPtrINS_7SurfaceEEEif(void) {
+void paf::PhModel::SetTexturePalette(paf::SurfaceRCPtr<paf::Surface> const& cxxp1, int cxxp2, float cxxp3) {
 }
 
-void _ZNK3paf7PhModel15GetTextureImageERNS_12SurfaceRCPtrINS_7SurfaceEEEi(void) {
+void paf::PhModel::GetTextureImage(paf::SurfaceRCPtr<paf::Surface>& cxxp1, int cxxp2) const {
 }
 
-void _ZNK3paf7PhModel17GetTexturePaletteERNS_12SurfaceRCPtrINS_7SurfaceEEEi(void) {
+void paf::PhModel::GetTexturePalette(paf::SurfaceRCPtr<paf::Surface>& cxxp1, int cxxp2) const {
 }
 
 void paf::PhXmBar::SetListNum(int cxxp1) {
@@ -681,43 +681,43 @@ void _ZN10PSJSObjectnwEj(s32 arg0) {
 void _ZN9PSJSValuenaEj(s32 arg0) {
 }
 
-void _Z11PSJS_Mallocj(void) {
+void * PSJS_Malloc(unsigned int cxxp1) {
 }
 
 void _ZN9PSJSValuenwEjPv(void) {
 }
 
-void _Z9PSJS_FreePv(void) {
+void PSJS_Free(void* cxxp1) {
 }
 
-void _Z13PSJS_ExecFuncRK11PSJSContextRK9PSJSValueRS2_iPS2_S6_(void) {
+void PSJS_ExecFunc(PSJSContext const& cxxp1, PSJSValue const& cxxp2, PSJSValue& cxxp3, int cxxp4, PSJSValue* cxxp5, PSJSValue* cxxp6) {
 }
 
-void _Z20PSJS_ClassType_Arrayv(void) {
+unsigned short const * PSJS_ClassType_Array() {
 }
 
-void _Z21PSJS_InternalExecFuncRK11PSJSContextRK9PSJSValueRS2_iPS2_S6_(void) {
+void PSJS_InternalExecFunc(PSJSContext const& cxxp1, PSJSValue const& cxxp2, PSJSValue& cxxp3, int cxxp4, PSJSValue* cxxp5, PSJSValue* cxxp6) {
 }
 
-void _Z25PSJS_BuildValueImpl_ArrayRK11PSJSContextiP9PSJSValue(void) {
+void PSJS_BuildValueImpl_Array(PSJSContext const& cxxp1, int cxxp2, PSJSValue* cxxp3) {
 }
 
-void _Z25PSJS_BuildValueImpl_ErrorRK11PSJSContext19PSJS_EXCEPTION_TYPEPKc(void) {
+void PSJS_BuildValueImpl_Error(PSJSContext const& cxxp1, PSJS_EXCEPTION_TYPE cxxp2, char const* cxxp3) {
 }
 
-void _Z25PSJS_ClassType_NativeFuncv(void) {
+unsigned short const * PSJS_ClassType_NativeFunc() {
 }
 
-void _Z25PSJS_ClassType_ScriptFuncv(void) {
+unsigned short const * PSJS_ClassType_ScriptFunc() {
 }
 
-void _Z26PSJS_BuildValueImpl_ObjectRK11PSJSContext(void) {
+void PSJS_BuildValueImpl_Object(PSJSContext const& cxxp1) {
 }
 
-void _Z31PSJS_BuildValue_TemporaryObjectRK11PSJSContext(void) {
+void PSJS_BuildValue_TemporaryObject(PSJSContext const& cxxp1) {
 }
 
-void _Z33PSJS_RecycleValue_TemporaryObjectRK11PSJSContextR9PSJSValue(void) {
+void PSJS_RecycleValue_TemporaryObject(PSJSContext const& cxxp1, PSJSValue& cxxp2) {
 }
 
 int PSJSObject::DelAttr(psjsname const& cxxp1) {
@@ -783,7 +783,7 @@ void _ZN9PSJSValueaSERKS_(void) {
 int PSJSObject::IsSubClass(unsigned short const* cxxp1) const {
 }
 
-void _ZNK10PSJSObject11ToPrimitiveE15ToPrimitiveHint(void) {
+int PSJSObject::ToPrimitive(ToPrimitiveHint cxxp1) const {
 }
 
 int PSJSObject::GetAttr(psjsname const& cxxp1, PSJSValue* cxxp2) const {
@@ -831,7 +831,7 @@ void _ZN10PSJSObjectdlEPv(s32 arg0) {
 void PSJSContext::SetHeapIsEmptyCallback(void (*cxxp1)(void*), void* cxxp2) {
 }
 
-void _ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b(void) {
+int PSJSExec::RegistExec(void (*cxxp1)(void*, void*, void*, bool), void* cxxp2, void* cxxp3, void* cxxp4, bool cxxp5) {
 }
 
 void PSJSExec::FinalizeExecSync() {
@@ -840,7 +840,7 @@ void PSJSExec::FinalizeExecSync() {
 int PSJSExec::RegistExecTopPriority(void (*cxxp1)(void*, void*, void*, bool), void* cxxp2, void* cxxp3, void* cxxp4, bool cxxp5) {
 }
 
-void _ZN8PSJSExec6ResumeEPFvPvS0_S0_bES0_S0_S0_(void) {
+int PSJSExec::Resume(void (*cxxp1)(void*, void*, void*, bool), void* cxxp2, void* cxxp3, void* cxxp4) {
 }
 
 int PSJSExec::Suspend(void (*cxxp1)(void*, void*, void*, bool), void* cxxp2, void* cxxp3, void* cxxp4) {
@@ -873,10 +873,10 @@ void PSJSContext::Load(PSJSFile const* cxxp1) {
 void PSJSContext::RegistStandard() {
 }
 
-void _Z9PSJS_ExecRK11PSJSContext(void) {
+void PSJS_Exec(PSJSContext const& cxxp1) {
 }
 
-void _Z9PSJS_ExecRK11PSJSContextP9PSJSValue(void) {
+void PSJS_Exec(PSJSContext const& cxxp1, PSJSValue* cxxp2) {
 }
 
 void _ZN11PSJSContextD1Ev(void) {
@@ -888,7 +888,7 @@ void _ZN11PSJSContextC1Ev(void) {
 void _ZN11PSJSContextaSERKS_(void) {
 }
 
-void _Z30PSJS_BuildValueImpl_NativeFuncRK11PSJSContextPFbS1_R9PSJSValue12PSJSCallTypeiPS2_S5_Eh(void) {
+void PSJS_BuildValueImpl_NativeFunc(PSJSContext const& cxxp1, bool (*cxxp2)(PSJSContext const&, PSJSValue&, PSJSCallType, int, PSJSValue*, PSJSValue*), unsigned char cxxp3) {
 }
 
 void PSJSContext::SetStdOutCallback(void (*cxxp1)(unsigned short const*, int, void*), void* cxxp2) {
@@ -1029,8 +1029,8 @@ INCLUDE_ASM("nonmatchings/pafmini", strcpy);
 #endif
 
 #if FW_VERSION == 282
-void strcpy(void) {
-    sce_paf_private_strcpy();
+char *strcpy(char *dst, const char *src) {
+    return sce_paf_private_strcpy(dst, src);
 }
 #endif
 
@@ -1410,7 +1410,9 @@ void paf::View::Unload(paf::View *view, void (*cb)(char const *)) {
     func_0000102C(D_000E15A8, view, cb);
 }
 #else
-void _ZN3paf4View6UnloadEPS0_PFvPKcE(s32 arg0, s32 arg1) {
+void paf::View::Unload(paf::View* cxxp1, void (*cxxp2)(char const*)) {
+    s32 arg0 = (s32) cxxp1;
+    s32 arg1 = (s32) cxxp2;
     func_000015AC(D_000E15A8, arg0, 0, arg1);
 }
 
@@ -1691,7 +1693,25 @@ void func_00005E10(s32 arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
+#if FW_VERSION < 201
+void paf::View::PlayAnimSequence(paf::PhWidget *widget, char const *name) {
+    s32 table;
+    s32 node;
+    s32 res = resource;
+
+    if (res == 0) {
+        return;
+    }
+    if (PAF_Resource_DOMGetNodeTable(res, 0x900, &table) != 0
+        || PAF_Resource_DOMGetNodeChildByID(resource, table, name, &node) != 0) {
+        sce_paf_private_printf("Error: unknown anim element - %s \n", name);
+        return;
+    }
+    func_00005D80((s32) this, (s32) widget, node);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View16PlayAnimSequenceEPNS_8PhWidgetEPKc);
+#endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View16StopAnimSequenceEPNS_8PhWidgetE);

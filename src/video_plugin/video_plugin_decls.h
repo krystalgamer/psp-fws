@@ -1078,6 +1078,7 @@ public:
     char *buf;
     s32 len;
     VStr &operator=(const VStr &o);
+    VStr &Assign(const char *s, s32 n);
 };
 #endif
 
@@ -1088,6 +1089,7 @@ public:
     u16 *buf;
     s32 len;
     VWStr &operator=(const VWStr &o);
+    VWStr &Assign(const u16 *s, s32 n);
 };
 #endif
 

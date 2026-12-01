@@ -4,6 +4,14 @@
 #include "common.h"
 #include "savedata_plugin_decls.h"
 
+/* the module's instance of the paf smart pointer for Mp_00005BC4 (explicit specializations, defined below) */
+template <> void paf::MiconRCPtr<Mp_00005BC4>::AddRef();
+template <> paf::MiconRCPtr<Mp_00005BC4>::MiconRCPtr(Mp_00005BC4 *p);
+
+/* the module's instance of the paf smart pointer for Mp_00005B94 (explicit specializations, defined below) */
+template <> void paf::MiconRCPtr<Mp_00005B94>::AddRef();
+template <> paf::MiconRCPtr<Mp_00005B94>::MiconRCPtr(Mp_00005B94 *p);
+
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000000);
 #endif
@@ -913,7 +921,21 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_000020F4);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00002144);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin", func_00002164);
+VWStr &VWStr::Assign(const u16 *s, s32 n) {
+    if (this->buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (s != NULL && *s != 0) {
+        this->buf = (u16 *) sce_paf_private_malloc2((n + 1) << 1);
+        this->len = n;
+        sce_paf_private_memcpy(this->buf, (void *) s, n << 1);
+        this->buf[n] = 0;
+        return *this;
+    }
+    this->buf = (u16 *) &PRX_ZERO;
+    this->len = 0;
+    return *this;
+}
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00002130);
@@ -1632,14 +1654,12 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00005954);
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00005A04);
 #endif
 
-void func_00005A24(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
-    func_00005B94();
+template <> paf::MiconRCPtr<Mp_00005B94>::MiconRCPtr(Mp_00005B94 *p) : ptr(p) {
+    AddRef();
 }
 
-void func_00005A44(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
-    func_00005BC4();
+template <> paf::MiconRCPtr<Mp_00005BC4>::MiconRCPtr(Mp_00005BC4 *p) : ptr(p) {
+    AddRef();
 }
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00005A64);
@@ -1648,9 +1668,17 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00005ADC);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00005B38);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin", func_00005B94);
+template <> void paf::MiconRCPtr<Mp_00005B94>::AddRef() {
+    if (this->ptr != 0) {
+        this->ptr->AddRef();
+    }
+}
 
-INCLUDE_ASM("nonmatchings/savedata_plugin", func_00005BC4);
+template <> void paf::MiconRCPtr<Mp_00005BC4>::AddRef() {
+    if (this->ptr != 0) {
+        this->ptr->AddRef();
+    }
+}
 
 #if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00003CE8);

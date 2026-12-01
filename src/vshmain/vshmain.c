@@ -4,6 +4,14 @@
 #include "common.h"
 #include "vshmain_decls.h"
 
+/* the module's instance of the paf smart pointer for Mp_00009514 (explicit specializations, defined below) */
+template <> void paf::MiconRCPtr<Mp_00009514>::AddRef();
+template <> paf::MiconRCPtr<Mp_00009514>::MiconRCPtr(Mp_00009514 *p);
+
+/* the module's instance of the paf smart pointer for Mp_000094E4 (explicit specializations, defined below) */
+template <> void paf::MiconRCPtr<Mp_000094E4>::AddRef();
+template <> paf::MiconRCPtr<Mp_000094E4>::MiconRCPtr(Mp_000094E4 *p);
+
 /* the module's instance of the paf smart pointer for Rc_0000F510 (explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<Rc_0000F510>::AddRef();
 template <> paf::SurfaceRCPtr<Rc_0000F510>::SurfaceRCPtr(Rc_0000F510 *p);
@@ -2249,21 +2257,27 @@ void func_00009464(s32 *arg0, s32 arg1) {
     func_000094C4();
 }
 
-void func_00009484(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
-    func_000094E4();
+template <> paf::MiconRCPtr<Mp_000094E4>::MiconRCPtr(Mp_000094E4 *p) : ptr(p) {
+    AddRef();
 }
 
-void func_000094A4(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
-    func_00009514();
+template <> paf::MiconRCPtr<Mp_00009514>::MiconRCPtr(Mp_00009514 *p) : ptr(p) {
+    AddRef();
 }
 
 INCLUDE_ASM("nonmatchings/vshmain", func_000094C4);
 
-INCLUDE_ASM("nonmatchings/vshmain", func_000094E4);
+template <> void paf::MiconRCPtr<Mp_000094E4>::AddRef() {
+    if (this->ptr != 0) {
+        this->ptr->AddRef();
+    }
+}
 
-INCLUDE_ASM("nonmatchings/vshmain", func_00009514);
+template <> void paf::MiconRCPtr<Mp_00009514>::AddRef() {
+    if (this->ptr != 0) {
+        this->ptr->AddRef();
+    }
+}
 
 INCLUDE_ASM("nonmatchings/vshmain", func_00009544);
 #endif
@@ -7165,7 +7179,21 @@ VWStr &VWStr::operator=(const VWStr &o) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/vshmain", func_0001454C);
+VWStr &VWStr::Assign(const u16 *s, s32 n) {
+    if (this->buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (s != NULL && *s != 0) {
+        this->buf = (u16 *) sce_paf_private_malloc2((n + 1) << 1);
+        this->len = n;
+        sce_paf_private_memcpy(this->buf, (void *) s, n << 1);
+        this->buf[n] = 0;
+        return *this;
+    }
+    this->buf = (u16 *) &PRX_ZERO;
+    this->len = 0;
+    return *this;
+}
 
 #if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/vshmain", func_0000A9F8);
@@ -9296,12 +9324,12 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00013388);
 #if FW_VERSION == 100
 void func_0000EFE0(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
-    func_000094E4();
+    ((paf::MiconRCPtr<Mp_000094E4> *) arg0)->AddRef();
 }
 
 void func_0000F000(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
-    func_00009514();
+    ((paf::MiconRCPtr<Mp_00009514> *) arg0)->AddRef();
 }
 
 Str_0000F020::~Str_0000F020() {
@@ -9538,9 +9566,8 @@ void func_0000F360(s32 *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-void func_00010F10(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
-    func_00009514();
+template <> paf::MiconRCPtr<Mp_00009514>::MiconRCPtr(Mp_00009514 *p) : ptr(p) {
+    AddRef();
 }
 
 VWStr &VWStr::operator=(const VWStr &o) {
@@ -9560,9 +9587,8 @@ VWStr &VWStr::operator=(const VWStr &o) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00013874(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
-    func_00009514();
+template <> paf::MiconRCPtr<Mp_00009514>::MiconRCPtr(Mp_00009514 *p) : ptr(p) {
+    AddRef();
 }
 
 void func_00013894(s32 *arg0, s32 *arg1) {
@@ -9642,11 +9668,19 @@ void func_00013BE8(void **arg0) {
 #if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/vshmain", func_0001D9BC);
 #else
-INCLUDE_ASM("nonmatchings/vshmain", func_000094E4);
+template <> void paf::MiconRCPtr<Mp_000094E4>::AddRef() {
+    if (this->ptr != 0) {
+        this->ptr->AddRef();
+    }
+}
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain", func_00009514);
+template <> void paf::MiconRCPtr<Mp_00009514>::AddRef() {
+    if (this->ptr != 0) {
+        this->ptr->AddRef();
+    }
+}
 #endif
 
 #if FW_VERSION == 100

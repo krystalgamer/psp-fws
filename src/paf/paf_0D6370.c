@@ -350,7 +350,11 @@ int paf::PhWidget::SetStyle(int cxxp1, int cxxp2, int cxxp3) {
     return r;
 }
 
-M2C_UNK _ZN3paf8PhWidget8SetStyleEiif(void * self, s32 a1, s32 a2, float a3) {
+int paf::PhWidget::SetStyle(int cxxp1, int cxxp2, float cxxp3) {
+    void * self = (void *) this;
+    s32 a1 = (s32) cxxp1;
+    s32 a2 = (s32) cxxp2;
+    float a3 = (float) cxxp3;
     s32 r = 0;
     s32 p = M2C_FIELD(self, s32 *, 0x1E8);
 
@@ -400,7 +404,10 @@ int paf::PhWidget::GetStyle(int cxxp1, int& cxxp2) {
     return r;
 }
 
-M2C_UNK _ZN3paf8PhWidget8GetStyleEiRf(void * self, s32 a1, float * a2) {
+int paf::PhWidget::GetStyle(int cxxp1, float& cxxp2) {
+    void * self = (void *) this;
+    s32 a1 = (s32) cxxp1;
+    float * a2 = (float *) &cxxp2;
     s32 r = 0;
     s32 p = M2C_FIELD(self, s32 *, 0x1E8);
 
@@ -451,7 +458,11 @@ int paf::PhWidget::GetStyle(int cxxp1, int cxxp2, int& cxxp3) {
     return r;
 }
 
-M2C_UNK _ZN3paf8PhWidget8GetStyleEiiRf(void * self, s32 a1, s32 a2, float * a3) {
+int paf::PhWidget::GetStyle(int cxxp1, int cxxp2, float& cxxp3) {
+    void * self = (void *) this;
+    s32 a1 = (s32) cxxp1;
+    s32 a2 = (s32) cxxp2;
+    float * a3 = (float *) &cxxp3;
     s32 r = 0;
     s32 p = M2C_FIELD(self, s32 *, 0x1E8);
 
@@ -486,7 +497,8 @@ int paf::PhWidget::SetTexture(paf::SurfaceRCPtr<paf::Surface> const &tex, int id
     return r;
 }
 
-s32 _ZNK3paf8PhWidget10GetTextureERNS_12SurfaceRCPtrINS_7SurfaceEEEi(struct Unk_scePaf_4EA868E6_0 *arg0) {
+int paf::PhWidget::GetTexture(paf::SurfaceRCPtr<paf::Surface>& cxxp1, int cxxp2) const {
+    struct Unk_scePaf_4EA868E6_0 *arg0 = (struct Unk_scePaf_4EA868E6_0 *) this;
     s32 var_v0;
     struct Unk_vt_scePaf_4EA868E6_temp_v1 **temp_v1;
 

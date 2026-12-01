@@ -26,6 +26,6 @@ func_00000C0C = 0x00000C0C; // type:func
 func_00000C58 = 0x00000C58; // type:func
 _ZN12Str_00000E88D1Ev = 0x00000E88; // type:func
 func_00000EB8 = 0x00000EB8; // type:func
-func_00000F08 = 0x00000F08; // type:func
+_ZN5VWStr6AssignEPKti = 0x00000F08; // type:func
 func_00000FBC = 0x00000FBC; // type:func
 func_00001014 = 0x00001014; // type:func

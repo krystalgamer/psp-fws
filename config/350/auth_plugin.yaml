@@ -55,6 +55,7 @@ segments:
     subsegments:
       - [0xA0, c, auth_plugin]
       - [0x1DC, c, auth_plugin_main]
+      - [0x2500, c, auth_plugin_str]
       - [0x26F8, c, auth_plugin_crtend]
       - { start: 0x276C, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x28DC, type: prxpad, order: .text }

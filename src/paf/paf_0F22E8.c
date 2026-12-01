@@ -3,7 +3,8 @@
 #include "common.h"
 #include "paf_decls.h"
 
-s32 _ZN3paf6PhText13SetCurrentPosEj(struct Unk_scePaf_79F4AE65_0 *arg0) {
+s32 paf::PhText::SetCurrentPos(unsigned int cxxp1) {
+    struct Unk_scePaf_79F4AE65_0 *arg0 = (struct Unk_scePaf_79F4AE65_0 *) this;
     s32 temp_v0;
     s32 var_v1;
 
@@ -15,7 +16,8 @@ s32 _ZN3paf6PhText13SetCurrentPosEj(struct Unk_scePaf_79F4AE65_0 *arg0) {
     return var_v1;
 }
 
-s32 _ZN3paf6PhText8CharLeftEj(struct Unk_scePaf_B6F52424_0 *arg0) {
+s32 paf::PhText::CharLeft(unsigned int cxxp1) {
+    struct Unk_scePaf_B6F52424_0 *arg0 = (struct Unk_scePaf_B6F52424_0 *) this;
     s32 temp_v0;
     s32 var_v1;
 
@@ -27,7 +29,8 @@ s32 _ZN3paf6PhText8CharLeftEj(struct Unk_scePaf_B6F52424_0 *arg0) {
     return var_v1;
 }
 
-s32 _ZN3paf6PhText9CharRightEj(struct Unk_scePaf_BA6B8B02_0 *arg0) {
+s32 paf::PhText::CharRight(unsigned int cxxp1) {
+    struct Unk_scePaf_BA6B8B02_0 *arg0 = (struct Unk_scePaf_BA6B8B02_0 *) this;
     s32 temp_v0;
     s32 var_v1;
 
@@ -39,7 +42,8 @@ s32 _ZN3paf6PhText9CharRightEj(struct Unk_scePaf_BA6B8B02_0 *arg0) {
     return var_v1;
 }
 
-s32 _ZN3paf6PhText6LineUpEj(struct Unk_scePaf_4D810FDC_0 *arg0) {
+s32 paf::PhText::LineUp(unsigned int cxxp1) {
+    struct Unk_scePaf_4D810FDC_0 *arg0 = (struct Unk_scePaf_4D810FDC_0 *) this;
     s32 temp_v0;
     s32 var_v1;
 
@@ -51,7 +55,8 @@ s32 _ZN3paf6PhText6LineUpEj(struct Unk_scePaf_4D810FDC_0 *arg0) {
     return var_v1;
 }
 
-s32 _ZN3paf6PhText8LineDownEj(struct Unk_scePaf_ABCBC1C5_0 *arg0) {
+s32 paf::PhText::LineDown(unsigned int cxxp1) {
+    struct Unk_scePaf_ABCBC1C5_0 *arg0 = (struct Unk_scePaf_ABCBC1C5_0 *) this;
     s32 temp_v0;
     s32 var_v1;
 

@@ -133,7 +133,7 @@ func_00003674 = 0x00002B80; // type:func rom:0x2C00
 func_000036E8 = 0x00002BF4; // type:func rom:0x2C74
 func_00003738 = 0x00002C44; // type:func rom:0x2CC4
 func_0000385C = 0x00002D68; // type:func rom:0x2DE8
-func_000038F0 = 0x00002DFC; // type:func rom:0x2E7C
+_ZN4VStr6AssignEPKci = 0x00002DFC; // type:func rom:0x2E7C
 func_00003A00 = 0x00002F0C; // type:func rom:0x2F8C
 func_00000678_v100 = 0x00000678; // type:func rom:0x6F8
 // shared names (tools/add_version.py) end
