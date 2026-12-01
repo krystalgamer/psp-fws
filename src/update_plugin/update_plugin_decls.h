@@ -219,11 +219,14 @@ struct VWStr {
 #endif
 
 extern M2C_UNK D_00005224;
+extern M2C_UNK D_00005294;
 extern M2C_UNK D_000059F8;
 #if FW_VERSION == 100
 extern s32 D_00005AD0;
 #endif
 extern M2C_UNK D_00005BB0;
+extern M2C_UNK D_00005C24;
+extern s32 D_00005DA8;
 extern M2C_UNK D_00006114;
 extern s32 D_000061F4;
 extern s32 D_00006298;
@@ -327,6 +330,7 @@ void func_0000217C(void);
 s32 func_00002188(void);
 s32 func_00002204(s32, s32);
 void func_0000226C(void);
+s32 func_00002288(void);
 void func_0000228C(void);
 void func_000022C0(void);
 void func_00002360(s32 arg0);
@@ -374,6 +378,7 @@ s32 func_00003C64(void);
 void func_00003F14(void *arg0);
 s32 func_00003F30(void *arg0);
 s32 func_00004010(void);
+s32 func_000042E4(void);
 void func_000043A0(void *arg0);
 s32 func_000043D4(s32, s32);
 s32 func_00004490(s32);

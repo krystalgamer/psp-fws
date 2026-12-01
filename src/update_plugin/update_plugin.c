@@ -69,7 +69,9 @@ s32 module_stop(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/update_plugin", func_0000015C);
+void func_0000015C(s32 arg0) {
+    ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) (&D_00005DA8));
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -1627,7 +1629,20 @@ void func_00002F68(s32 arg0, void *arg1) {
         }
     }
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+void func_00002F68(s32 arg0, void *arg1) {
+    if (M2C_FIELD(arg1, u16 *, 4) == 0x401) {
+        if (M2C_FIELD(arg1, s32 *, 0xC) == 0) {
+            sceUpdateDownloadAbort();
+            func_000019CC(&D_00005294, 0, 0);
+        }
+    }
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/update_plugin", func_00002F68);
 #endif
 
@@ -1670,7 +1685,21 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_0000301C);
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/update_plugin", func_00002154);
 
-INCLUDE_ASM("nonmatchings/update_plugin", func_00002288);
+s32 func_00002288(void) {
+    s32 sp0;
+    s32 temp_v0;
+    s32 var_a1;
+
+    temp_v0 = sceIoDevctl(&D_00005C24, 0x02125802, NULL, 0U, &sp0, 4U);
+    var_a1 = temp_v0;
+    if (temp_v0 == 0) {
+        var_a1 = 1;
+        if (sp0 != 0x11) {
+            var_a1 = ((s32) sp0 == 0x41) * 2;
+        }
+    }
+    return var_a1;
+}
 
 INCLUDE_ASM("nonmatchings/update_plugin", func_000022E8);
 
@@ -1888,10 +1917,11 @@ void func_00003520(void) {
 INCLUDE_ASM("nonmatchings/update_plugin", func_0000353C);
 #endif
 
-#if FW_VERSION >= 250
-#if FW_VERSION == 250 || FW_VERSION == 260 || FW_VERSION == 271
+#if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/update_plugin", _ZN4VStr6AssignEPKc);
-#else
+#endif
+
+#if FW_VERSION >= 282
 void VStr::Assign(const char *s) {
     s32 n;
 
@@ -1903,6 +1933,7 @@ void VStr::Assign(const char *s) {
 }
 #endif
 
+#if FW_VERSION >= 250
 VStr &VStr::operator=(const VStr &o) {
     if (this->buf != &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
@@ -1967,9 +1998,6 @@ void func_000023F8(void) {
 
 INCLUDE_ASM("nonmatchings/update_plugin", func_00002414);
 
-#if FW_VERSION == 250 || FW_VERSION == 260 || FW_VERSION == 271
-INCLUDE_ASM("nonmatchings/update_plugin", _ZN4VStr6AssignEPKc);
-#else
 void VStr::Assign(const char *s) {
     s32 n;
 
@@ -1979,7 +2007,6 @@ void VStr::Assign(const char *s) {
     }
     Assign(s, n);
 }
-#endif
 
 VStr &VStr::operator=(const VStr &o) {
     if (this->buf != &PRX_ZERO) {
@@ -1997,10 +2024,11 @@ VStr &VStr::operator=(const VStr &o) {
 }
 #endif
 
-#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 250) || FW_VERSION >= 282
-#if FW_VERSION == 150 || FW_VERSION == 152 || FW_VERSION == 201 || FW_VERSION == 282 || FW_VERSION == 300 || FW_VERSION == 301 || FW_VERSION == 302 || FW_VERSION == 303 || FW_VERSION == 310 || FW_VERSION == 311 || FW_VERSION == 330 || FW_VERSION == 340 || FW_VERSION == 350 || FW_VERSION == 351 || FW_VERSION == 352
+#if (FW_VERSION >= 150 && FW_VERSION < 250) || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/update_plugin", _ZN5VWStr6AppendEPKti);
-#else
+#endif
+
+#if FW_VERSION < 103
 VWStr &VWStr::Append(const u16 *s, s32 n) {
     u16 *p = (u16 *) sce_paf_private_malloc2((this->len + n + 1) << 1);
     s32 newLen = this->len + n;
@@ -2015,7 +2043,6 @@ VWStr &VWStr::Append(const u16 *s, s32 n) {
     this->len = newLen;
     return *this;
 }
-#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -2325,18 +2352,16 @@ void func_00003C04(void) {
 }
 #endif
 
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/update_plugin", func_00003C64);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 func_00003C64(void) {
     return 1;
 }
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/update_plugin", func_000042E4);
+s32 func_000042E4(void) {
+    return 1;
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
