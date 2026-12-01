@@ -1,5 +1,6 @@
 /* lang: c++ */
-/* cflags: -Os */
+/* cflags: -Os -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "auth_plugin_decls.h"
 
@@ -503,7 +504,11 @@ void func_00001474(void) {
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/auth_plugin_main", func_00001858);
+Str_00001858::~Str_00001858() {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -531,7 +536,11 @@ void func_000021AC(void) {
 #endif
 
 #if FW_VERSION < 250 || FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/auth_plugin_main", func_000021CC);
+Str_000021CC::~Str_000021CC() {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+}
 #endif
 
 #if FW_VERSION >= 310
@@ -624,5 +633,9 @@ INCLUDE_ASM("nonmatchings/auth_plugin_main", func_00002638);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/auth_plugin_main", func_00001858);
+Str_00001858::~Str_00001858() {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+}
 #endif
