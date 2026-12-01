@@ -81,3 +81,7 @@ sceSystemFileLoadAll2 = 0x00003E84; // type:func
 sceVshCommonUtil_7EEFA381 = 0x00003E8C; // type:func
 sceSystemFileFree = 0x00003E94; // type:func
 sceWlanGetSwitchState = 0x00003E9C; // type:func
+_ZN14Class_00004750D1Ev = 0x00002638; // type:func
+_ZN14Class_00004750D0Ev = 0x00002660; // type:func
+_ZN16Class_00004750_2D1Ev = 0x00003B4C; // type:func
+_ZN16Class_00004750_2D0Ev = 0x00003B74; // type:func
