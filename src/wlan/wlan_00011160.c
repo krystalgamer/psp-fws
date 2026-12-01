@@ -68,7 +68,25 @@ INCLUDE_ASM("nonmatchings/wlan_00011160", func_00015B48);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/wlan_00011160", func_000116BC);
+void func_000116BC(SceWlanMac *mac) {
+    u8 *p = M2C_FIELD(mac, u8 **, 0xB8);
+
+    if (p == NULL)
+        return;
+    sceKernelDeleteEventFlag(M2C_FIELD(p, SceUID *, 0x38));
+    sceKernelDeleteEventFlag(M2C_FIELD(p, SceUID *, 0x34));
+    sceKernelDeleteSema(*M2C_FIELD(p, SceUID **, 0x40));
+    sceKernelDeleteSema(M2C_FIELD(p, SceUID *, 0x3C));
+    if (M2C_FIELD(p, void **, 0x40) != NULL)
+        func_000067B8(M2C_FIELD(mac, void **, 0xFC), M2C_FIELD(p, void **, 0x40));
+    if (M2C_FIELD(p, void **, 0x50) != NULL)
+        func_000067B8(M2C_FIELD(mac, void **, 0xFC), M2C_FIELD(p, void **, 0x50));
+    if (M2C_FIELD(p, void **, 0x54) != NULL)
+        func_000067B8(M2C_FIELD(mac, void **, 0xFC), M2C_FIELD(p, void **, 0x54));
+    if (M2C_FIELD(p, void **, 0x7C) != NULL)
+        func_000067B8(M2C_FIELD(mac, void **, 0xFC), M2C_FIELD(p, void **, 0x7C));
+    func_000067B8(M2C_FIELD(mac, void **, 0xFC), p);
+}
 #endif
 
 #if FW_VERSION < 150

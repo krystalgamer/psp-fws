@@ -790,6 +790,12 @@ extern u16 D_0002A0C0;
 extern u8 D_0002A0C2;
 extern SceWlanMsg D_0002A820;
 extern SceWlanMsg D_0002A83C;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern SceWlanMsg D_0002A858;
+#endif
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern u16 D_0002A880;
+#endif
 extern SceWlanMsg D_0002D740;
 extern SceWlanMsg D_0002D75C;
 extern s32 D_0002D7A8;
@@ -831,12 +837,16 @@ void func_00003448(void *arg0);
 void func_000034CC(void *arg0);
 s32 func_000035F4(void *arg0);
 void func_00003664(void *arg0);
-s32 func_000036EC(s32);
+s32 func_000036EC(s32 arg);
 s32 func_000037A4(s32 *arg0);
 s32 func_00003CE0(struct Unk_func_00003CE0_0 *arg0);
 s32 func_00004A04(s32);
 s32 func_00004B20(s32 *arg0);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_00006338(SceWlanSoftc *sc, s32 arg0, void *buf, u32 size, s32 *out);
+#else
 s32 func_00006338(void *arg0, s32 arg1, s32 arg2, u32 arg3, s32 arg4);
+#endif
 s32 func_00006458(void *arg0, void *arg1);
 s32 func_00006574(void *arg0, void *arg1);
 s32 func_000065D4(SceWlanQueue *q);

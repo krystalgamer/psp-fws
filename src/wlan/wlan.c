@@ -1719,7 +1719,22 @@ INCLUDE_RODATA("nonmatchings/wlan", D_000175D0);
 INCLUDE_ASM("nonmatchings/wlan", func_00003C10);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION == 150
+s32 func_00002C50(SceSize args, void *argp) {
+    SceWlanSoftc *sc = *(SceWlanSoftc **)argp;
+    SceWlanMac *mac;
+    s32 ret = 0;
+
+    sc->flags &= 0x6000;
+    mac = sc->mac;
+    if (func_00006B04(mac) < 0 || mac->reset(mac) < 0 || func_00000E7C(sc) < 0 || func_00000F1C(sc) < 0)
+        ret = -1;
+    sceKernelExitThread(ret);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/wlan", func_00002C50);
 #endif
 
@@ -1903,9 +1918,33 @@ s32 func_0000368C(SceWlanSoftc *sc) {
 INCLUDE_ASM("nonmatchings/wlan", func_00003678);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/wlan", func_000036EC);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_000036EC(s32 arg) {
+    SceWlanSoftc *sc = D_000191B0;
+    s32 intr;
+    SceWlanMsg *msg;
 
+    sc->flags |= 0x2000;
+    if ((sc->flags & 0x4000) == 0 && sc->thread264 > 0)
+        sceKernelTerminateThread(sc->thread264);
+    intr = sceKernelCpuSuspendIntr();
+    msg = &D_0002A858;
+    msg->cmd = 0x8000000E;
+    if ((msg->state & 1) == 0) {
+        msg->state = 3;
+        msg->arg = arg;
+        sceKernelSendMbx(sc->mbx, msg);
+    }
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/wlan", func_000036EC);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 s32 func_000037A4(s32 *arg0) {
     func_000036EC(*arg0);
     return 0;
@@ -2203,7 +2242,22 @@ s32 func_00006278(SceWlanSoftc *sc, s32 arg0, void *buf, u32 size) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/wlan", func_00006338);
+s32 func_00006338(SceWlanSoftc *sc, s32 arg0, void *buf, u32 size, s32 *out) {
+    SceWlanMac *mac = sc->mac;
+    s32 ret = 0;
+
+    func_000022C0(sc);
+    if ((sc->flags & 0x800) == 0) {
+        ret = 0x80410D14;
+    } else if (mac->nAddrs < arg0 || mac->txLen < size) {
+        ret = 0x80410D13;
+    } else {
+        if (mac->gpRecv != NULL)
+            mac->gpRecv(mac, arg0, buf, size, out);
+    }
+    func_000022E4(sc);
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 150
