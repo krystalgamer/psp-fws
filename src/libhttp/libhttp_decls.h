@@ -788,7 +788,7 @@ int func_00007918(SceHttpAuth100 *auth, unsigned char *value, SceSize len);
 s32 func_00007C58(void);
 void func_00008360(void *arg0);
 s32 func_00008510(void);
-void func_00008AB8(void *arg0, void *arg1, u32 arg2, s32 arg3);
+s32 func_00008AB8(void *arg0, void *arg1, u32 arg2, s32 arg3);
 void func_00008CB0(int val, char *out);
 int func_00008D10(u8 *data, u32 size, char *out);
 int func_00008DA4(char *buf, SceSize cap, SceSize *needed, const char *name, const char *value, int write);
@@ -801,11 +801,14 @@ int func_000092D4(unsigned char *buf, u32 size, unsigned char *hostname, unsigne
 s32 func_00009300(s32);
 int func_00009638(int target_id, SceHttpReq **dst);
 void func_000097A4(SceHttpConn *con);
-s32 func_000098F0(void);
+void func_000098F0(void);
 int func_0000992C(int connection_id, int method, const unsigned char *path, SceULong64 content_length);
 void func_00009A38(void);
 s32 func_00009ADC(void);
 void func_00009DA0(void *arg0);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_00009E08(); /* CreateConnection core: (tmpl, host, scheme, 0, 0, port, keepalive, 0, 0) */
+#endif
 void func_00009E68(SceHttpsUnkGroup *g);
 s32 func_0000A02C(s32);
 void func_0000A08C(s32 arg0);
@@ -813,14 +816,14 @@ s32 func_0000A0C0();
 s32 func_0000A370(s32);
 s32 func_0000A4B4(s32);
 int func_0000A584(int target_id, SceHttpConn **dst);
-s32 func_0000A73C(void);
+void func_0000A73C(void);
 s32 func_0000A774(s32, s32, s32);
 s32 func_0000A9B0(s32);
 M2C_UNK func_0000AA9C(s32);
 void func_0000AAAC(void *arg0);
 int func_0000AB3C(int target_id, SceHttpTmpl **dst);
 s32 func_0000AE54(s32);
-s32 func_0000AF34(void);
+void func_0000AF34(void);
 s32 func_0000B2C0(s32);
 int func_0000B2D4(SceHttpConn *con, int sock_id);
 s32 func_0000B484(s32, s32, s32);
