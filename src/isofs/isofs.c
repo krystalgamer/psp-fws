@@ -2271,14 +2271,14 @@ s32 isofs_release_blkdev(char *blkDev, s32 unitNum) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 152
+#if FW_VERSION >= 150 && FW_VERSION <= 152
 s32 isofs_release_blkdev(char *blkDev, s32 unitNum) {
     s32 n = g_isofsMgr.maxUnits;
     s32 ret;
     s32 i;
     IsofsUnit *unit;
-    isofsAssert(unitNum >= 0, D_00006200, "isofs_release_blkdev", 0x21E);
-    isofsAssert(blkDev != NULL, D_00006200, "isofs_release_blkdev", 0x21F);
+    isofsAssert(unitNum >= 0, D_00006200, "isofs_release_blkdev", ISOFS_V(0x21E, 0x21E, 0x21C));
+    isofsAssert(blkDev != NULL, D_00006200, "isofs_release_blkdev", ISOFS_V(0x21F, 0x21F, 0x21D));
     if (blkDev == NULL || unitNum < 0) {
         return 0x80010016;
     }
@@ -2313,10 +2313,6 @@ s32 isofs_release_blkdev(char *blkDev, s32 unitNum) {
     }
     return 0x80010010;
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/isofs", isofs_release_blkdev);
 #endif
 
 #if FW_VERSION < 201
