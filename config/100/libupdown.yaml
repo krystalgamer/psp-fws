@@ -54,6 +54,7 @@ segments:
     vram: 0x0
     subsegments:
       - [0x80, c, libupdown]
+      - [0x2438, c, libupdown_mt]
       - [0x2580, c, libupdown_libc]
       - { start: 0x2BFC, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x2CBC, type: prxpad, order: .text }
@@ -67,6 +68,7 @@ segments:
       - { start: 0x2D60, type: rodata, name: resident, linker_section: .rodata.sceResident }
       - { start: 0x2E0C, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - [0x2E6C, .rodata, libupdown]
+      - [0x3818, .rodata, libupdown_mt]
   - name: libupdown_seg1
     type: code
     start: 0x3830
