@@ -454,7 +454,11 @@ void func_000011B4(void) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000EA8);
+Str_00000EA8::~Str_00000EA8() {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+}
 
 #if FW_VERSION < 282
 void func_00000DE8(s32 *arg0, s32 arg1) {

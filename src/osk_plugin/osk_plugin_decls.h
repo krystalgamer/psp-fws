@@ -104,6 +104,24 @@ public:
 #define LAYOUT_250_P8 0
 #endif
 
+#ifdef __cplusplus
+/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
+class Str_000053AC {
+public:
+    char *buf;
+    ~Str_000053AC();
+};
+#endif
+
+#ifdef __cplusplus
+/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
+class Str_000053DC {
+public:
+    char *buf;
+    ~Str_000053DC();
+};
+#endif
+
 struct Unk_D_0001D580 {
     u8 pad0[0x10];
     s32 unk10;
@@ -221,6 +239,8 @@ typedef struct PhAppear PhAppear;
 typedef struct PhHandler PhHandler;
 typedef struct PhSRender PhSRender;
 typedef struct PhText PhText;
+typedef struct Str_000053AC Str_000053AC;
+typedef struct Str_000053DC Str_000053DC;
 struct Class_00010920 {
     void *vptr;
 };
@@ -240,6 +260,12 @@ struct PhSRender {
     void *vptr;
 };
 struct PhText {
+    void *vptr;
+};
+struct Str_000053AC {
+    void *vptr;
+};
+struct Str_000053DC {
     void *vptr;
 };
 #endif
@@ -373,6 +399,7 @@ extern s32 D_0001D76C;
 extern s32 D_0001D77C;
 extern s32 D_0001D78C;
 extern s32 D_0001E390;
+extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
 extern M2C_UNK func_0000085C;
 
 M2C_UNK RebootLock_Lock(...);
@@ -630,6 +657,7 @@ M2C_UNK sceUtilityDialogPowerLock(M2C_UNK);
 M2C_UNK sceUtilityDialogPowerUnlock(M2C_UNK);
 void *sce_paf_private_bsearch(s32, M2C_UNK *, M2C_UNK, M2C_UNK, void (*)());
 M2C_UNK sce_paf_private_free(s32);
+M2C_UNK sce_paf_private_free2(void *);
 M2C_UNK sce_paf_private_malloc(s32);
 M2C_UNK sce_paf_private_memcpy(s32, s32, s32);
 M2C_UNK sce_paf_private_memset(s32, s32, s32);

@@ -124,7 +124,7 @@ void paf::PhXmBar::AnimIconStop(int cxxp1, int cxxp2) {
 
 }
 
-void paf::PhXmBar::GetFocusedItemIndex(int cxxp1) {
+int paf::PhXmBar::GetFocusedItemIndex(int cxxp1) {
 
 }
 #endif
@@ -573,7 +573,7 @@ void paf::PhXmBar::AnimIconPlay(int cxxp1, int cxxp2, float cxxp3) {
 void paf::PhXmBar::AnimIconStop(int cxxp1, int cxxp2) {
 }
 
-void paf::PhXmBar::GetFocusedItemIndex(int cxxp1) {
+int paf::PhXmBar::GetFocusedItemIndex(int cxxp1) {
 }
 
 void paf::PhXmBar::CloseUp(int cxxp1, int cxxp2, bool cxxp3, bool cxxp4, float cxxp5, float cxxp6) {
@@ -753,16 +753,16 @@ void PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1, PSJSObject* cxxp2) {
 void PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1, psjsstring const& cxxp2) {
 }
 
-void PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1, bool cxxp2) {
+PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1, bool cxxp2) {
 }
 
-void PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1, float cxxp2) {
+PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1, float cxxp2) {
 }
 
-void PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1, int cxxp2) {
+PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1, int cxxp2) {
 }
 
-void PSJSValueImpl::DecRef() {
+int PSJSValueImpl::DecRef() {
 }
 
 void PSJSExec::RegistFinalExecWithClearSync(void (*cxxp1)(void*, void*, void*, bool), void* cxxp2, void* cxxp3, void* cxxp4) {
@@ -837,13 +837,13 @@ void _ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b(void) {
 void PSJSExec::FinalizeExecSync() {
 }
 
-void PSJSExec::RegistExecTopPriority(void (*cxxp1)(void*, void*, void*, bool), void* cxxp2, void* cxxp3, void* cxxp4, bool cxxp5) {
+int PSJSExec::RegistExecTopPriority(void (*cxxp1)(void*, void*, void*, bool), void* cxxp2, void* cxxp3, void* cxxp4, bool cxxp5) {
 }
 
 void _ZN8PSJSExec6ResumeEPFvPvS0_S0_bES0_S0_S0_(void) {
 }
 
-void PSJSExec::Suspend(void (*cxxp1)(void*, void*, void*, bool), void* cxxp2, void* cxxp3, void* cxxp4) {
+int PSJSExec::Suspend(void (*cxxp1)(void*, void*, void*, bool), void* cxxp2, void* cxxp3, void* cxxp4) {
 }
 
 void PSJSValue::Assign(PSJSContext const& cxxp1, PSJSValueImpl* cxxp2) {
@@ -1362,9 +1362,29 @@ s32 func_000030C8(void) {
     return 1;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini", _ZNK3paf4View8ArgumentcviEv);
+paf::View::Argument::operator int() const {
+    switch (type) {
+    case 0:
+        return value.i;
+    case 1:
+        return (int) value.f;
+    case 2:
+        return 0;
+    }
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/pafmini", _ZNK3paf4View8ArgumentcvfEv);
+paf::View::Argument::operator float() const {
+    switch (type) {
+    case 0:
+        return (float) value.i;
+    case 1:
+        return value.f;
+    case 2:
+        return 0.0f;
+    }
+    return 0.0f;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini", scePaf_8860B0FD);
 
@@ -1383,7 +1403,12 @@ void _ZN3paf4View4LoadERKNS0_9InitParamEPFvPS0_E(s32 arg0, s32 arg1) {
 }
 
 #if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View6UnloadEPS0_PFvPKcE);
+void paf::View::Unload(paf::View *view, void (*cb)(char const *)) {
+#if FW_VERSION < 150
+    view->PageCloseAll();
+#endif
+    func_0000102C(D_000E15A8, view, cb);
+}
 #else
 void _ZN3paf4View6UnloadEPS0_PFvPKcE(s32 arg0, s32 arg1) {
     func_000015AC(D_000E15A8, arg0, 0, arg1);
@@ -1558,7 +1583,23 @@ void paf::View::PageClose(char const* cxxp1) {
 }
 #endif
 
+#if FW_VERSION < 201
+void paf::View::PageCloseAll() {
+    s32 table;
+    s32 node;
+    s32 res = resource;
+
+    if (res != 0 && PAF_Resource_DOMGetNodeTable(res, 0x800, &table) == 0) {
+        PAF_Resource_DOMGetNodeFirstChild(table, &node);
+        while (node != 0) {
+            PageClose((void *) node);
+            PAF_Resource_DOMGetNodeNext(node, &node);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View12PageCloseAllEv);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View12PageActivateEPv);
 
@@ -2014,7 +2055,9 @@ INCLUDE_ASM("nonmatchings/pafmini", func_00009F74);
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View12StopSoundAllEv);
 
-s32 _ZNK3paf4View9GetWidgetEPv(s32 arg0, s32 arg1) {
+int paf::View::GetWidget(void* cxxp1) const {
+    s32 arg0 = (s32) this;
+    s32 arg1 = (s32) cxxp1;
     return *func_0000ED54(arg1);
 }
 #else
@@ -2034,9 +2077,7 @@ void paf::View::SetDrawPriority(int prio) {
     drawPriority = prio;
     func_00001A4C(D_000E15A8, this, prio);
 }
-#endif
-
-#if FW_VERSION >= 201
+#else
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View15SetDrawPriorityEi);
 #endif
 
@@ -2058,9 +2099,7 @@ INCLUDE_ASM("nonmatchings/pafmini", _ZNK3paf4View12GetInterfaceEi);
 int paf::View::SetInterface(int id, void *p) {
     *func_0000ADF0(interfaces, &id) = p;
 }
-#endif
-
-#if FW_VERSION >= 201
+#else
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View12SetInterfaceEiPv);
 #endif
 

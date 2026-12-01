@@ -66,6 +66,24 @@ struct D_000207F0_s {
 #define LAYOUT_201_P4 0
 #endif
 
+#ifdef __cplusplus
+/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
+class Str_000032BC {
+public:
+    char *buf;
+    ~Str_000032BC();
+};
+#endif
+
+#ifdef __cplusplus
+/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
+class Str_000032EC {
+public:
+    char *buf;
+    ~Str_000032EC();
+};
+#endif
+
 struct Unk_D_000203F4 {
     u8 pad0[0x34];
     void *unk34;
@@ -220,10 +238,18 @@ typedef void (*func_ptr)(void);
 #ifndef __cplusplus
 typedef struct Framework Framework;
 typedef struct PhHandler PhHandler;
+typedef struct Str_000032BC Str_000032BC;
+typedef struct Str_000032EC Str_000032EC;
 struct Framework {
     void *vptr;
 };
 struct PhHandler {
+    void *vptr;
+};
+struct Str_000032BC {
+    void *vptr;
+};
+struct Str_000032EC {
     void *vptr;
 };
 #endif
@@ -502,6 +528,7 @@ extern s32 D_000264D8;
 extern s32 D_00026524;
 extern s32 D_00026570;
 extern s32 D_000266D4;
+extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
 extern M2C_UNK func_00001B98;
 extern M2C_UNK func_00001D9C;
 extern M2C_UNK func_00005F00;
@@ -1281,6 +1308,7 @@ M2C_UNK sceVshCommonUtil_0587F20C(M2C_UNK *, s32, s32);
 M2C_UNK sceVshCommonUtil_622815DD(M2C_UNK *, s32 (*)(s32, s32));
 M2C_UNK sceVshCommonUtil_8584376D(M2C_UNK *, s32);
 M2C_UNK sce_paf_private_free(...);
+M2C_UNK sce_paf_private_free2(void *);
 M2C_UNK sce_paf_private_malloc(...);
 M2C_UNK sce_paf_private_memset(M2C_UNK *, M2C_UNK, M2C_UNK);
 M2C_UNK sce_paf_private_sprintf(void *, M2C_UNK *, s32);

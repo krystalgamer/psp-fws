@@ -159,6 +159,9 @@ def fix_ld_script(ld_path: Path, config_path: Path):
             while n[j].isdigit():
                 j += 1
             i = j + int(n[i:j])
+        if n[i:i + 1] == "I" and n.startswith("_ZN"):  # a class template instance: after its E-terminated args
+            m = re.match(r"(_ZN.*?E)(?=[CD][012]E)", n)
+            i = len(m[1]) if m else i
         if n[i:i + 3] in ("D1E", "C1E"):
             sib = n[:i] + {"D": "D2", "C": "C2"}[n[i]] + n[i + 2:]
             if sib not in names:

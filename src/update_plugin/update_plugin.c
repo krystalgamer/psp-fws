@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "update_plugin_decls.h"
 
@@ -407,9 +409,9 @@ void func_00000320(s32 arg0) {
     func_00005364()->unk84 = 0;
     func_00000F5C();
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter()))));
-    func_000036EC(&sp0);
+    ((Str_000036EC *) (&sp0))->~Str_000036EC();
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Cancel()))));
-    func_000036EC(&sp0);
+    ((Str_000036EC *) (&sp0))->~Str_000036EC();
     vsh::ShowButtonNavigation_Back((bool) 1);
     vsh::BusyIcon_Inc();
     ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00001DE0), (void*) (0));
@@ -464,9 +466,9 @@ void func_0000086C(s32 arg0) {
     func_00005364()->unk84 = 0;
     func_00001714();
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter()))));
-    func_000036EC(&sp0);
+    ((Str_000036EC *) (&sp0))->~Str_000036EC();
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Cancel()))));
-    func_000036EC(&sp0);
+    ((Str_000036EC *) (&sp0))->~Str_000036EC();
     vsh::ShowButtonNavigation_Back((bool) 1);
     vsh::BusyIcon_Inc();
     ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00002FE4), (void*) (0));
@@ -483,9 +485,9 @@ void func_0000086C(s32 arg0) {
     func_00005364()->unk84 = 0;
     func_00001714();
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter()))));
-    func_000036EC(&sp0);
+    ((Str_000036EC *) (&sp0))->~Str_000036EC();
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Cancel()))));
-    func_000036EC(&sp0);
+    ((Str_000036EC *) (&sp0))->~Str_000036EC();
     vsh::ShowButtonNavigation_Back((bool) 1);
     vsh::BusyIcon_Inc();
     ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00002FE4), (void*) (0));
@@ -1864,7 +1866,11 @@ void func_000034D0(void) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/update_plugin", func_000034F0);
+Str_000034F0::~Str_000034F0() {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+}
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 void func_000023F8(void) {
@@ -1888,7 +1894,11 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00003608);
 INCLUDE_ASM("nonmatchings/update_plugin", func_00003658);
 #endif
 
-INCLUDE_ASM("nonmatchings/update_plugin", func_000036EC);
+Str_000036EC::~Str_000036EC() {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/update_plugin", func_0000371C);
 
@@ -2118,7 +2128,7 @@ void func_00004F5C(struct Unk_func_00004F5C_0 *arg0) {
     s32 temp_v0;
     s32 temp_v1;
 
-    func_000034F0((arg0->unk0 + (arg0->unk4 * 0xC)) - 0xC);
+    ((Str_000034F0 *) ((arg0->unk0 + (arg0->unk4 * 0xC)) - 0xC))->~Str_000034F0();
     temp_v1 = arg0->unk4 - 1;
     temp_v0 = arg0->unk8;
     arg0->unk4 = temp_v1;
@@ -2163,8 +2173,8 @@ void func_00003C04(void) {
     if (temp_s0 == 0) {
         D_00005AD0 = 0;
     } else {
-        func_000034F0(temp_s0 + 0x50);
-        func_000034F0(temp_s0 + 0x14);
+        ((Str_000034F0 *) (temp_s0 + 0x50))->~Str_000034F0();
+        ((Str_000034F0 *) (temp_s0 + 0x14))->~Str_000034F0();
         func_00006170(temp_s0 + 4);
         operator delete((void *) (temp_s0));
         D_00005AD0 = 0;
@@ -2194,8 +2204,8 @@ void func_00003C04(void) {
     if (temp_s0 == 0) {
         D_000076DC = 0;
     } else {
-        func_000034F0(temp_s0 + 0x64);
-        func_000034F0(temp_s0 + 0x14);
+        ((Str_000034F0 *) (temp_s0 + 0x64))->~Str_000034F0();
+        ((Str_000034F0 *) (temp_s0 + 0x14))->~Str_000034F0();
         func_00006170(temp_s0 + 4);
         operator delete((void *) (temp_s0));
         D_000076DC = 0;
@@ -2211,8 +2221,8 @@ void func_00003C04(void) {
     if (temp_s0 == 0) {
         D_00007538 = 0;
     } else {
-        func_000034F0(temp_s0 + 0x68);
-        func_000034F0(temp_s0 + 0x14);
+        ((Str_000034F0 *) (temp_s0 + 0x68))->~Str_000034F0();
+        ((Str_000034F0 *) (temp_s0 + 0x14))->~Str_000034F0();
         func_00006170(temp_s0 + 4);
         operator delete((void *) (temp_s0));
         D_00007538 = 0;
@@ -2272,8 +2282,8 @@ void func_000053BC(void) {
     if (temp_s0 == 0) {
         D_00008570 = 0;
     } else {
-        func_000034F0(temp_s0 + 0x64);
-        func_000034F0(temp_s0 + 0x14);
+        ((Str_000034F0 *) (temp_s0 + 0x64))->~Str_000034F0();
+        ((Str_000034F0 *) (temp_s0 + 0x14))->~Str_000034F0();
         func_00006170(temp_s0 + 4);
         operator delete((void *) (temp_s0));
         D_00008570 = 0;
@@ -2289,8 +2299,8 @@ void func_000053BC(void) {
     if (temp_s0 == 0) {
         D_00007EDC = 0;
     } else {
-        func_000034F0(temp_s0 + 0x64);
-        func_000034F0(temp_s0 + 0x14);
+        ((Str_000034F0 *) (temp_s0 + 0x64))->~Str_000034F0();
+        ((Str_000034F0 *) (temp_s0 + 0x14))->~Str_000034F0();
         func_00006170(temp_s0 + 4);
         operator delete((void *) (temp_s0));
         D_00007EDC = 0;

@@ -95,6 +95,10 @@ struct SceIoIob {
     s32 asyncCmd; /* 0x5C, 0 = close (deleted dev), 1 = open, 2 = close, 3 = read, 4 = write, 5 = lseek, 6 = ioctl */
     s64 asyncRet; /* 0x60 */
     s32 asyncArgs[6]; /* 0x68 */
+#if FW_VERSION == 152
+    s32 userLevel; /* 0x80: 1.52 (0x88-byte iob) */
+    s32 unk84;
+#endif
 };
 
 /* Driver function table (22 entries in 1.00, e.g. _nullcon_function). */
@@ -144,7 +148,6 @@ extern s32 D_00004D50;
 #if FW_VERSION == 270
 extern SceIoDeviceList *D_00004E40;
 #endif
-extern SceIoIob D_00004E48_v151[64];
 extern char D_00005118[];
 extern char D_00005130[];
 extern char D_0000563C[];
@@ -269,7 +272,7 @@ s32 sceIoDelDrv(const char *drv);
 s32 sceIoDevctl(const char *dev, u32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen);
 s32 sceIoDread(SceUID fd, SceIoDirent *dir);
 s32 sceIoGetAsyncStat(SceUID fd, s32 poll, s64 *res);
-s32 sceIoGetDevType(s32 arg0);
+s32 sceIoGetDevType(SceUID fd);
 s32 sceIoGetIobUserLevel(struct Unk_IoFileMgrForKernel_BD17474F_0 *arg0);
 s32 sceIoGetThreadCwd(SceUID thid, char *dir, SceSize len);
 s32 sceIoGetstat(const char *file, SceIoStat *stat);
@@ -305,6 +308,7 @@ s32 sceKernelFreeHeapMemory(SceUID heapId, void *block);
 void *sceKernelGetKTLS(SceUID id);
 void *sceKernelGetThreadKTLS(SceUID id, SceUID thid, s32 mode);
 s32 sceKernelGetUIDcontrolBlock(SceUID uid, SceSysmemUidCB **block);
+s32 sceKernelGetUserLevel(void);
 #if FW_VERSION == 270
 s32 sceKernelPowerLock(s32);
 #endif

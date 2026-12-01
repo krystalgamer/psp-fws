@@ -1036,7 +1036,7 @@ s32 func_0001DC68(void *arg0) {
     temp_a1 = M2C_FIELD(arg0, void ***, 0x4C);
     M2C_FIELD(*temp_a1, M2C_UNK (**)(void *, void **), 8)(&sp0, temp_a1);
     temp_s0 = func_0001A5EC((s32) arg0, &sp0);
-    func_0000389C(&sp0);
+    ((Str_0000389C *) (&sp0))->~Str_0000389C();
     return temp_s0;
 }
 
@@ -1086,7 +1086,7 @@ s32 func_0001C054(void *arg0) {
     temp_a1 = M2C_FIELD(arg0, void ***, (0x54 + LAYOUT_103_M4));
     M2C_FIELD(*temp_a1, M2C_UNK (**)(void *, void **), 8)(&sp0, temp_a1);
     temp_s0 = func_0001A5EC((s32) arg0, &sp0);
-    func_0000389C(&sp0);
+    ((Str_0000389C *) (&sp0))->~Str_0000389C();
     return temp_s0;
 }
 
@@ -1102,7 +1102,7 @@ s32 func_0001C3E0(void **arg0) {
 
     M2C_FIELD(*arg0, M2C_UNK (**)(void *, void **), 8)(&sp0, arg0);
     temp_s0 = _ZN3paf5Image4OpenEPKcPvNS_11ImageFormatEjj(sp0, 0, 0, 0, 0);
-    func_0000389C(&sp0);
+    ((Str_0000389C *) (&sp0))->~Str_0000389C();
     return temp_s0;
 }
 #endif
@@ -1163,7 +1163,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001E518);
 
 #if FW_VERSION < 150
 Class_00024EC8::~Class_00024EC8() {
-    func_0000389C((s32) ((u8 *) this + 4));
+    ((Str_0000389C *) ((s32) ((u8 *) this + 4)))->~Str_0000389C();
 }
 #endif
 
@@ -1175,7 +1175,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001E5D8);
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C9E8);
 
 Class_00025008::~Class_00025008() {
-    func_0000389C((s32) ((u8 *) this + 4));
+    ((Str_0000389C *) ((s32) ((u8 *) this + 4)))->~Str_0000389C();
 }
 #endif
 
@@ -1861,7 +1861,7 @@ Class_00025020_3::~Class_00025020_3() {
 #if FW_VERSION < 150
 void func_00021E00(s32 **arg0) {
     *arg0 = &D_00024EC8;
-    func_0000389C((s32) ((u8 *) arg0 + 4));
+    ((Str_0000389C *) ((s32) ((u8 *) arg0 + 4)))->~Str_0000389C();
     operator delete((void *) ((s32) arg0));
 }
 #endif
@@ -1877,7 +1877,7 @@ void func_00021E00(s32 **arg0) {
 #if FW_VERSION < 150
 void func_00021E38(s32 **arg0) {
     *arg0 = &D_00024EC8;
-    func_0000389C((s32) ((u8 *) arg0 + 4));
+    ((Str_0000389C *) ((s32) ((u8 *) arg0 + 4)))->~Str_0000389C();
 }
 #endif
 

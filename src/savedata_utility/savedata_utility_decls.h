@@ -738,6 +738,15 @@ struct D_00025C48_s {
 #define LAYOUT_271_P4 0
 #endif
 
+#ifdef __cplusplus
+/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
+class Str_000015CC {
+public:
+    char *buf;
+    ~Str_000015CC();
+};
+#endif
+
 struct Unk_Unk_func_00000B08_0_50 {
     u8 pad0[0x30];
     s32 unk30;
@@ -1351,6 +1360,7 @@ typedef struct Class_000279C8 Class_000279C8;
 typedef struct MessageDialog MessageDialog;
 typedef struct PhHandler PhHandler;
 typedef struct PhXmList PhXmList;
+typedef struct Str_000015CC Str_000015CC;
 typedef struct SuMem_00000464 SuMem_00000464;
 typedef struct SuMem_00011F6C SuMem_00011F6C;
 typedef struct SuMem_00012980 SuMem_00012980;
@@ -1605,6 +1615,9 @@ struct PhHandler {
     void *vptr;
 };
 struct PhXmList {
+    void *vptr;
+};
+struct Str_000015CC {
     void *vptr;
 };
 struct SuMem_00012980 {

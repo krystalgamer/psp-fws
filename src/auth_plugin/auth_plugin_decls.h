@@ -10,6 +10,24 @@
 extern "C" {
 #endif
 
+#ifdef __cplusplus
+/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
+class Str_00001858 {
+public:
+    char *buf;
+    ~Str_00001858();
+};
+#endif
+
+#ifdef __cplusplus
+/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
+class Str_000021CC {
+public:
+    char *buf;
+    ~Str_000021CC();
+};
+#endif
+
 struct Unk_D_00002D50 {
     u8 pad0[0x1C];
     s32 unk1C;
@@ -18,6 +36,17 @@ struct Unk_D_00002D50 {
 };
 
 typedef void (*func_ptr)(void);
+
+#ifndef __cplusplus
+typedef struct Str_00001858 Str_00001858;
+typedef struct Str_000021CC Str_000021CC;
+struct Str_00001858 {
+    void *vptr;
+};
+struct Str_000021CC {
+    void *vptr;
+};
+#endif
 
 extern M2C_UNK D_00001D38;
 extern s32 D_00001E8C;
@@ -38,6 +67,7 @@ extern M2C_UNK D_00002C88;
 extern M2C_UNK D_00002C94;
 extern struct Unk_D_00002D50 *D_00002D50;
 extern void *D_000032D8;
+extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
 extern void _Jv_RegisterClasses(void *) __attribute__((weak));
 extern void __deregister_frame_info(const void *begin) __attribute__((weak));
 extern void __register_frame_info(const void *begin, void *object) __attribute__((weak));
@@ -83,6 +113,7 @@ void func_00002658(void);
 M2C_UNK func_000026B0(...);
 s32 module_start(s32 arg0, s32 *arg1);
 s32 module_stop(void);
+M2C_UNK sce_paf_private_free2(void *);
 s32 sce_paf_private_strlen(s32);
 s32 sce_paf_private_wcslen(s32);
 

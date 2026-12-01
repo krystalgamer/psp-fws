@@ -175,6 +175,7 @@
   "sce_paf_private_cosf": "M2C_UNK sce_paf_private_cosf();",
   "sce_paf_private_floorf": "M2C_UNK sce_paf_private_floorf();",
   "sce_paf_private_free": "M2C_UNK sce_paf_private_free(s32);",
+  "sce_paf_private_free2": "M2C_UNK sce_paf_private_free2(void *);",
   "sce_paf_private_malloc": "M2C_UNK sce_paf_private_malloc();",
   "sce_paf_private_memalign": "M2C_UNK sce_paf_private_memalign();",
   "sce_paf_private_memcmp": "M2C_UNK sce_paf_private_memcmp();",
@@ -191,6 +192,9 @@
  },
  "types": {
   "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int DeallocateCccBuffer();\n}\n}\nnamespace vsh {\nclass RebootLock {\npublic:\n    static int Exit();\n    static int Reboot();\n};\n}\n#endif",
+  "Rc_00005B74": "#ifdef __cplusplus\n/* a reference-counted object held by paf::SurfaceRCPtr (real class unknown; AddRef func_00005B74) */\nclass Rc_00005B74 {\npublic:\n    virtual ~Rc_00005B74();\n    s32 refCount;\n};\n#endif",
+  "Str_000010D4": "#ifdef __cplusplus\n/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */\nclass Str_000010D4 {\npublic:\n    char *buf;\n    ~Str_000010D4();\n};\n#endif",
+  "Str_000059C0": "#ifdef __cplusplus\n/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */\nclass Str_000059C0 {\npublic:\n    char *buf;\n    ~Str_000059C0();\n};\n#endif",
   "Unk_func_00003660_0": "struct Unk_func_00003660_0 {\n    u8 pad0[0x98];\n    s32 unk98;\n    s32 unk9C;\n    s32 unkA0;\n    s32 unkA4;\n    s32 unkA8;\n    s32 unkAC;\n    s32 unkB0;\n    s32 unkB4;\n    s32 unkB8;\n    s32 unkBC;\n    s32 unkC0;\n    s32 unkC4;\n    s32 unkC8;\n    s32 unkCC;\n    s32 unkD0;\n    s32 unkD4;\n    s32 unkD8;\n    s32 unkDC;\n    s32 unkE0;\n    s32 unkE4;\n    s32 unkE8;\n    s32 unkEC;\n};",
   "Unk_vt_func_00001950_temp_v0": "struct Unk_vt_func_00001950_temp_v0 {\n    u8 pad0[0x70];\n    M2C_UNK (*unk70)(void **, M2C_UNK, M2C_UNK);\n};",
   "Unk_vt_func_00003FD4_temp_v0": "struct Unk_vt_func_00003FD4_temp_v0 {\n    u8 pad0[0xB0];\n    M2C_UNK (*unkB0)(void **, s32 *, M2C_UNK);\n};",
@@ -329,6 +333,7 @@
   "D_0000A3D0": "extern s32 D_0000A3D0;",
   "D_0000A3D4": "extern s32 D_0000A3D4;",
   "D_0000A3D8": "extern s32 D_0000A3D8;",
+  "PRX_ZERO": "extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */",
   "func_0000292C": "extern M2C_UNK func_0000292C;"
  }
 }

@@ -3,6 +3,7 @@
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
 /* cflags[100,102,103]: -O2 -fno-builtin */
+/* cflags[152]: -O2 -frename-registers -fno-builtin -mext */
 /* cflags: -O2 -frename-registers -fno-builtin */
 #include "common.h"
 #include "k1.h"
@@ -658,7 +659,7 @@ s32 func_00001B1C(SceIoIob **outIob) {
     s32 i;
 
     intr = sceKernelCpuSuspendIntr();
-    iob = D_00004E48_v151;
+    iob = g_iob;
     for (i = 0; i < 64; i++) {
         if (iob->fd < 0) {
             memset(iob, 0, sizeof(SceIoIob));
@@ -679,7 +680,36 @@ s32 func_00001B1C(SceIoIob **outIob) {
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 260
+#if FW_VERSION == 152
+s32 func_00001B1C(SceIoIob **outIob) {
+    s32 intr;
+    SceIoIob *iob;
+    s32 i;
+
+    intr = sceKernelCpuSuspendIntr();
+    iob = g_iob;
+    for (i = 0; i < 64; i++) {
+        if (iob->fd < 0) {
+            memset(iob, 0, sizeof(SceIoIob));
+            *outIob = iob;
+            iob->fd = i;
+            iob->asyncPrio = D_00004D50;
+            iob->curThread = sceKernelGetThreadId();
+            iob->userMode = k1IsUserMode() != 0;
+            iob->powerLocked = 0;
+            iob->userLevel = sceKernelGetUserLevel();
+            sceKernelCpuResumeIntr(intr);
+            return i;
+        }
+        iob++;
+    }
+    sceKernelCpuResumeIntr(intr);
+    Kprintf("iofilemgr.c:%s:SCE_KERNEL_ERROR_MFILE\n", "alloc_iob");
+    return 0x80020320;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/iofilemgr", func_00001B1C);
 #endif
 
@@ -1077,6 +1107,7 @@ s32 sceIoCloseAll(void) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 extern SceIoDeviceEntry D_00004DC0;
+
 s32 sceIoCloseAll(void) {
     SceIoIob *iob;
     s32 fd;
@@ -1601,7 +1632,24 @@ s32 sceIoGetDevType(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 260
+#if FW_VERSION == 152
+s32 sceIoGetDevType(SceUID fd) {
+    SceIoIob *iob;
+    u32 oldK1;
+    s32 ret;
+
+    oldK1 = shiftK1();
+    ret = func_00001990(fd, 0, 1, 0, &iob);
+    if (ret < 0) {
+        setK1(oldK1);
+        return ret;
+    }
+    setK1(oldK1);
+    return iob->d_type & 0x0FFFFFFF;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/iofilemgr", sceIoGetDevType);
 #endif
 

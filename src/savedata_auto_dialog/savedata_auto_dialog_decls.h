@@ -316,6 +316,24 @@ struct D_00047E40_s {
 #define LAYOUT_102_P4 0
 #endif
 
+#ifdef __cplusplus
+/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
+class Str_0000053C {
+public:
+    char *buf;
+    ~Str_0000053C();
+};
+#endif
+
+#ifdef __cplusplus
+/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
+class Str_00003AAC {
+public:
+    char *buf;
+    ~Str_00003AAC();
+};
+#endif
+
 struct Unk_func_000040A8_0 {
     u8 pad0[0x14];
     s32 unk14;
@@ -453,6 +471,8 @@ typedef struct Class_000201C8_2 Class_000201C8_2;
 typedef struct Class_000201C8_v102 Class_000201C8_v102;
 typedef struct MessageDialog MessageDialog;
 typedef struct PhHandler PhHandler;
+typedef struct Str_0000053C Str_0000053C;
+typedef struct Str_00003AAC Str_00003AAC;
 struct Class_0001F5F8 {
     void *vptr;
 };
@@ -552,6 +572,12 @@ struct MessageDialog {
     void *vptr;
 };
 struct PhHandler {
+    void *vptr;
+};
+struct Str_0000053C {
+    void *vptr;
+};
+struct Str_00003AAC {
     void *vptr;
 };
 #endif
@@ -689,6 +715,7 @@ extern s32 D_0007AA88;
 extern s32 D_0007AA98;
 extern M2C_UNK D_00082BA0;
 extern s32 D_00082CAC;
+extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
 extern M2C_UNK func_00000474;
 extern M2C_UNK func_000005D0;
 extern M2C_UNK func_000005E8;

@@ -39,6 +39,9 @@ public:
 
 namespace paf {
 
+class SurfaceCLUT;
+template <class T> class SurfaceRCPtr;
+
 /* reference-counted surface (texture image): refCount at +4, virtual dtor */
 class Surface {
 public:
@@ -47,6 +50,9 @@ public:
     s32 refCount;
     int Lock(int);
     int Unlock();
+    enum PageMode {};
+    s32 GetActivePage(paf::Surface::PageMode) const;
+    int AttachCLUT(paf::SurfaceRCPtr<paf::SurfaceCLUT> const&);
 };
 
 /* intrusive smart pointer; the destructor releases inline, the constructor,
@@ -106,10 +112,30 @@ public:
     void RegistChild(paf::PhWidget*);
     int HandleFocusInEvent(paf::PhEvent*);
     void DrawThis();
+    void SetSize_ontimer(vec4 const&);
+    int SetStyle(int, int, vec4 const&);
+    int GetStyle(int, bool&);
+    int GetStyle(int, vec4&);
+    int GetStyle(int, int, bool&);
+    int GetStyle(int, int, int&);
+    int GetStyle(int, int, vec4&);
+    void SetPos_ontimer(vec4 const&, paf::PhWidget*);
+    vec4 GetPos(paf::PhWidget*, vec4 const&);
 };
 
 class View {
 public:
+    /* an argument of a page event handler */
+    class Argument {
+    public:
+        operator int() const;
+        operator float() const;
+        s32 type;                   /* 0: int, 1: float, 2: string */
+        union {
+            s32 i;
+            float f;
+        } value;
+    };
     SurfaceRCPtr<Surface> GetTexture(const char *name) const;
     void PageOpen(char const*, int, int);
     void PageClose(char const*);
@@ -125,7 +151,7 @@ public:
     int PageRoot(char const*) const;
     static int Find(char const*);
     void * GetInterface(int) const;
-    int PageCloseAll();
+    void PageCloseAll();
     int GetString(char const*) const;
     int GetWidget(void*) const;
     int PageInactivate(void*);
@@ -138,8 +164,11 @@ public:
 
     /* layout checked for 1.00-1.52 only */
     u8 unk0[0x38 + PAF_P4_150];
-    u8 interfaces[0x1CC - 0x38];    /* map<int, void *> (paf.prx func_0000CA4C = operator[] in 1.00) */
+    u8 interfaces[0x50 - 0x38];     /* map<int, void *> (paf.prx func_0000CA4C = operator[] in 1.00) */
+    s32 resource;                   /* 0x50 (1.00): PAF_Resource handle */
+    u8 unk54[0x1CC - 0x54];
     s32 drawPriority;               /* 0x1CC (1.00), 0x1D0 (1.50) */
+    static void Unload(paf::View*, void (*)(char const*));
 };
 
 class SurfacePool {
@@ -157,6 +186,7 @@ public:
 class MessageBox {
 public:
     int HideDelete();
+    void SetColor(float, float, float, float);
 };
 
 class PhSPrim {

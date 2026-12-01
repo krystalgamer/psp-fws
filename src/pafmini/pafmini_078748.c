@@ -2094,7 +2094,9 @@ vec4 operator-(vec4 const &a, vec4 const &b) {
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A400);
 
 #if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/pafmini_078748", _ZmlRK4vec4S1_);
+vec4 operator*(vec4 const &a, vec4 const &b) {
+    return vec4(a.x * b.x, a.y * b.y, a.z * b.z, a.w * b.w);
+}
 #else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A4B28);
 #endif
@@ -2126,7 +2128,13 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A5B0);
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A5F8);
 
 #if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/pafmini_078748", _ZmLR4vec4f);
+vec4 &operator*=(vec4 &v, float f) {
+    v.x *= f;
+    v.y *= f;
+    v.z *= f;
+    v.w *= f;
+    return v;
+}
 #else
 void *func_000A4D30(void *arg0, float fparg0) {
     M2C_FIELD(arg0, float *, 0) = (float) (M2C_FIELD(arg0, float *, 0) * fparg0);
@@ -2559,7 +2567,12 @@ INCLUDE_RODATA("nonmatchings/pafmini_078748", D_000DB140);
 
 __asm__(".globl _ZTV14Class_000DB140\n_ZTV14Class_000DB140 = D_000DB140 - 8\n");
 
-INCLUDE_ASM("nonmatchings/pafmini_078748", _ZNK3paf7Surface13GetActivePageENS0_8PageModeE);
+s32 paf::Surface::GetActivePage(paf::Surface::PageMode mode) const {
+    if (mode == 1) {
+        return *(s32 *) ((u8 *) this + 0x50);
+    }
+    return *(s32 *) ((u8 *) this + 0x4C);
+}
 #else
 s16 _ZNK3paf7Surface13GetActivePageENS0_8PageModeE(struct Unk_scePaf_0598FFD6_0 *arg0, s32 arg1) {
     if (arg1 != 1) {
@@ -2581,9 +2594,20 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008ED90);
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A91E4);
-#endif
 
+int paf::Surface::AttachCLUT(paf::SurfaceRCPtr<paf::SurfaceCLUT> const &clut) {
+    int r = 0x66;
+    paf::SurfaceCLUT *p = clut.ptr;
+
+    if (p) {
+        func_0000ACD8((s32) ((u8 *) this + 0x70), (M2C_UNK) p);
+        r = 0;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", _ZN3paf7Surface10AttachCLUTERKNS_12SurfaceRCPtrINS_11SurfaceCLUTEEE);
+#endif
 
 void func_0008EE64(s32 arg0) {
     func_0000ACD8(arg0 + (0x70 + LAYOUT_282_M16), 0);
