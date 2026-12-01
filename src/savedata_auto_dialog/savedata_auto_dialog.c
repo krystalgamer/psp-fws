@@ -2890,7 +2890,20 @@ s32 func_00009ECC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00009EF0);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00009FD0);
+VStr &VStr::operator=(const VStr &o) {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (o.len == 0) {
+        this->buf = &PRX_ZERO;
+        this->len = 0;
+    } else {
+        this->buf = (char *) sce_paf_private_malloc2(o.len + 1);
+        this->len = o.len;
+        sce_paf_private_memcpy(this->buf, o.buf, this->len + 1);
+    }
+    return *this;
+}
 
 Class_0001FE18::~Class_0001FE18() {
 }

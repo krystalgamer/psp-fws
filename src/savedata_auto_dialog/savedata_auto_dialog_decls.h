@@ -439,6 +439,16 @@ struct Unk_func_00018204_0 {
     s32 unk8;
 };
 
+#ifdef __cplusplus
+/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
+class VStr {
+public:
+    char *buf;
+    s32 len;
+    VStr &operator=(const VStr &o);
+};
+#endif
+
 typedef float f32;
 
 #ifndef __cplusplus
@@ -473,6 +483,7 @@ typedef struct MessageDialog MessageDialog;
 typedef struct PhHandler PhHandler;
 typedef struct Str_0000053C Str_0000053C;
 typedef struct Str_00003AAC Str_00003AAC;
+typedef struct VStr VStr;
 struct Class_0001F5F8 {
     void *vptr;
 };
@@ -578,6 +589,9 @@ struct Str_0000053C {
     void *vptr;
 };
 struct Str_00003AAC {
+    void *vptr;
+};
+struct VStr {
     void *vptr;
 };
 #endif
@@ -1423,8 +1437,9 @@ s32 sceVshCommonGui_1A6F3382(s32, s32, s32, s32, s32, s32, s32);
 M2C_UNK sce_paf_private_free(...);
 M2C_UNK sce_paf_private_free2(void *);
 M2C_UNK sce_paf_private_malloc(...);
+void *sce_paf_private_malloc2(unsigned int size);
 M2C_UNK sce_paf_private_memalign(...);
-M2C_UNK sce_paf_private_memcpy(M2C_UNK *, s32, M2C_UNK);
+void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 M2C_UNK sce_paf_private_memset(M2C_UNK *, M2C_UNK, M2C_UNK);
 M2C_UNK sce_paf_private_printf(M2C_UNK *);
 M2C_UNK sce_paf_private_qsort(...);
