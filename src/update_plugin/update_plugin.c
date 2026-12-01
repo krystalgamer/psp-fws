@@ -93,7 +93,9 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_0000019C);
 
 INCLUDE_ASM("nonmatchings/update_plugin", func_0000023C);
 
-INCLUDE_ASM("nonmatchings/update_plugin", func_00000260);
+void func_00000260(s32 arg0, s32 arg1, s32 arg2, const char *page) {
+    func_00005364()->unk0->PageActivate(page);
+}
 
 INCLUDE_ASM("nonmatchings/update_plugin", func_00000290);
 #endif
@@ -2838,7 +2840,17 @@ s32 func_00005DD4(void) {
 
 INCLUDE_ASM("nonmatchings/update_plugin", func_00005E1C);
 
-#if FW_VERSION < 250
+#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
+void func_00004184(void) {
+    paf::View *view = (paf::View *) paf::View::Find(func_00005364()->unk0->unk10);
+
+    if (view != 0) {
+        view->PageActivate(view->unk1C8);
+    }
+}
+#endif
+
+#if FW_VERSION == 103 || FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/update_plugin", func_00004184);
 #endif
 

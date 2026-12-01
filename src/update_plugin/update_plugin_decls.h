@@ -61,7 +61,8 @@ public:
 #endif
 
 struct Unk_func_000002A4_temp_v0 {
-    u8 pad0[0x40];
+    paf::View *unk0;
+    u8 pad4[0x3C];
     u8 unk40;
     u8 pad41[0x3];
     s32 unk44;
@@ -355,6 +356,7 @@ void func_00000210(void);
 void func_00000214_v250(void);
 void func_00000258(void);
 void func_0000025C(void);
+void func_00000260(s32 arg0, s32 arg1, s32 arg2, const char *page);
 void func_000002A4(void);
 void func_00000314(void);
 void func_00000320(s32 arg0);
@@ -439,6 +441,7 @@ s32 func_00003C64(void);
 void func_00003F14(void *arg0);
 s32 func_00003F30(void *arg0);
 s32 func_00004010(void);
+void func_00004184(void);
 s32 func_000042E4(void);
 void func_000043A0(void *arg0);
 s32 func_000043D4(s32, s32);

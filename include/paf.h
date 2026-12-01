@@ -224,7 +224,8 @@ public:
     u8 unk14[0x38 + PAF_P4_150 - 0x14];
     u8 interfaces[0x50 - 0x38];     /* map<int, void *> (paf.prx func_0000CA4C = operator[] in 1.00) */
     s32 resource;                   /* 0x50 (1.00): PAF_Resource handle */
-    u8 unk54[0x1CC - 0x54];
+    u8 unk54[0x1C8 - 0x54];
+    void *unk1C8;                   /* 0x1C8 (1.00): the page handle activated on return (update_plugin) */
     s32 drawPriority;               /* 0x1CC (1.00), 0x1D0 (1.50) */
     static void Unload(paf::View*, void (*)(char const*));
     void PlayAnimSequence(paf::PhWidget*, char const*);
