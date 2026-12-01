@@ -104,7 +104,30 @@ INCLUDE_RODATA("nonmatchings/usbstorboot", D_00003560);
 
 INCLUDE_ASM("nonmatchings/usbstorboot", func_00000180);
 
+#if FW_VERSION < 282
+s32 func_00000530(u32 ev)
+{
+    switch (ev) {
+    case 1:
+        D_00001F20.unk0[0] = 1;
+        D_00001F20.status = 2;
+        D_00001F20.flags = 0;
+        D_00001F20.unk0[4] = 0;
+        D_00001F20.unk0[3] = 0;
+        break;
+    case 2:
+        if (D_00001F20.flags & 0x10)
+            sceKernelSetEventFlag(D_00001F20.evf, 4);
+        D_00001F20.unk0[0] = 0;
+        break;
+    case 3:
+        break;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstorboot", func_00000530);
+#endif
 
 INCLUDE_ASM("nonmatchings/usbstorboot", func_000005B8);
 
@@ -183,7 +206,27 @@ INCLUDE_ASM("nonmatchings/usbstorboot", sceUsbstorBootGetDataSize);
 
 INCLUDE_ASM("nonmatchings/usbstorboot", sceUsbstorBootSetStatus);
 
-INCLUDE_ASM("nonmatchings/usbstorboot", sceUsbstorBootRegisterNotify);
+s32 sceUsbstorBootRegisterNotify(SceUID evf)
+{
+    u32 k1 = shiftK1();
+    s32 ret;
+
+    if (evf == 0) {
+        Kprintf("%serror - cannot register event flag: invalid ID %d\n", D_00001B60, 0);
+        ret = 0x80243103;
+    } else if (D_00001F20.notifyEvf == evf) {
+        Kprintf("%serror - cannot register event flag: same event flag\n", D_00001B60);
+        ret = 0x80243102;
+    } else if (D_00001F20.notifyEvf > 0) {
+        Kprintf("%serror - cannot register event flag: already registered\n", D_00001B60);
+        ret = 0x80243104;
+    } else {
+        D_00001F20.notifyEvf = evf;
+        ret = 0;
+    }
+    setK1(k1);
+    return ret;
+}
 
 s32 sceUsbstorBootUnregisterNotify(SceUID evf)
 {

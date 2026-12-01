@@ -18,7 +18,8 @@ typedef struct {
     SceUID evf;         /* 0x34 */
     SceUID thread;      /* 0x38 */
     SceUID notifyEvf;   /* 0x3C */
-    u8 unk40[0xC0];
+    s32 status;         /* 0x40 */
+    u8 unk44[0xBC];
 } SceUsbstorBoot;
 
 extern char D_00001B60[];
