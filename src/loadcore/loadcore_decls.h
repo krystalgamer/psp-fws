@@ -183,6 +183,9 @@ typedef struct SceModule {
     u32 moduleStop; /* 0x54 */
     u32 moduleBootstart; /* 0x58 */
     u32 moduleRebootBefore; /* 0x5C */
+#if FW_VERSION >= 150
+    u32 moduleRebootPhase; /* 0x60 (1.50+) */
+#endif
     u32 entryAddr; /* 0x60 */
     u32 gpValue; /* 0x64 */
     u32 textAddr; /* 0x68 */
@@ -203,7 +206,7 @@ typedef struct SceModule {
     SceSize moduleRebootBeforeThreadStacksize; /* 0xB8 */
     u32 moduleRebootBeforeThreadAttr; /* 0xBC */
 } SceModule;
-typedef char chk_SceModule[(sizeof(SceModule) == 0xC0) ? 1 : -1];
+typedef char chk_SceModule[(sizeof(SceModule) == (FW_VERSION >= 150 ? 0xC4 : 0xC0)) ? 1 : -1];
 
 /* loadcore's control block (sceKernelQueryLoadCoreCB), 1.00 layout */
 typedef struct {
@@ -254,6 +257,7 @@ extern M2C_UNK D_000073A0;
 extern u8 D_000073C4[];
 extern s32 D_000074B4;
 extern s32 D_000074B8;
+extern u8 D_00007584[];
 extern SceSysCallEntryTable *D_000075A8;
 extern s32 D_000075B4;
 extern s32 D_000075B8;
