@@ -118,7 +118,7 @@ def propose_calls(a, name, cfile, vers_s):
 def one(a, cfile, decls):
     """Insert one function; returns (name, keep, drop), or None (sources restored)."""
     body = Path(cfile).read_text().strip("\n") + "\n"
-    m = re.search(r"^(?!static\b)(?!(?:if|while|for|switch|return|else|do)\b)(?=[A-Za-z_])[^\n;#]*?\b(\w+)\([^;{}]*\)\s*\{", body, re.M)
+    m = re.search(r"^(?!static\b)(?!(?:if|while|for|switch|return|else|do)\b)(?=[A-Za-z_])[^\n;#]*?\b(\w+)\([^;{}]*\)(?:\s*const)?\s*\{", body, re.M)
     if not m:
         print("no function definition in " + cfile)
         return None
@@ -126,6 +126,19 @@ def one(a, cfile, decls):
     sd = src_dir(a.ver, a.module)
     vers_s = sharing_versions(a.ver, a.module)
     fv = sorted({fw(v) for v in vers_s})
+    qm = re.search(r"^[^\n;#(]*?\b((?:\w+::)*)(\w+)::(~?)(\w+)\s*\(", body, re.M)
+    plain_asm = any(e.kind == "asm" and e.name == name and fw(a.ver) in e.vers
+                    for p in sd.glob("*.c") for e in FM.parse(p.read_text(), fv))
+    if (qm and not (qm[2] == qm[4])) or re.search(r"(?://|/\*)\s*symbol:", body) or not plain_asm:
+        # a C++ member (not a ctor/dtor): the INCLUDE_ASM entry is its mangled (or `// symbol:`) name
+        import hand_try
+        asm_names = {e.name for p in sd.glob("*.c") for e in FM.parse(p.read_text(), fv)
+                     if e.kind == "asm" and fw(a.ver) in e.vers}
+        sym, desc = hand_try.member_symbol(body, sorted(asm_names))
+        if not sym:
+            print(f"{cfile}: {desc}")
+            return None
+        name = sym
     byfw = {}
     for v in vers_s:
         byfw.setdefault(fw(v), []).append(v)

@@ -224,9 +224,15 @@ INCLUDE_ASM("nonmatchings/paf", func_00000E94);
 
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf9Framework3RunEi);
 
-INCLUDE_ASM("nonmatchings/paf", _ZN3paf9Framework5BeginEi);
+int paf::Framework::Begin(int t) {
+    func_000CCE8C((float) t);
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/paf", _ZN3paf9Framework3EndEi);
+int paf::Framework::End(int t) {
+    func_000CCEEC((float) t);
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/paf", func_000010AC);
 
@@ -1174,7 +1180,23 @@ INCLUDE_ASM("nonmatchings/paf", func_0000B7D0);
 
 INCLUDE_ASM("nonmatchings/paf", _ZNK3paf4View10FindWidgetEPKc);
 
+#if FW_VERSION == 100
+void paf::View::SetDrawPriority(int prio) {
+    *(s32 *) ((u8 *) this + 0x1CC) = prio;
+    func_00001614(D_001A4E1C, this, prio);
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void paf::View::SetDrawPriority(int prio) {
+    *(s32 *) ((u8 *) this + 0x1D0) = prio;
+    func_00001614(D_001A4E1C, this, prio);
+}
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View15SetDrawPriorityEi);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf", _ZNK3paf4View10GetTopPageEv);
 
@@ -1190,7 +1212,21 @@ INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View15SetEventHandlerEPKNS_18EventFuncti
 
 INCLUDE_ASM("nonmatchings/paf", _ZNK3paf4View12GetInterfaceEi);
 
+#if FW_VERSION == 100
+int paf::View::SetInterface(int id, void *p) {
+    *func_0000CA4C((u8 *) this + 0x38, &id) = p;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 200
+int paf::View::SetInterface(int id, void *p) {
+    *func_0000CA4C((u8 *) this + 0x3C, &id) = p;
+}
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View12SetInterfaceEiPv);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf", func_0000BEC8);
@@ -2194,7 +2230,9 @@ s32 scePaf_78219D10(s32 arg0) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/paf", _ZN3paf6Module12SetInterfaceEiPv);
+int paf::Module::SetInterface(int id, void *p) {
+    *func_0000CA4C(*(u8 **) this + 0x10, &id) = p;
+}
 
 INCLUDE_RODATA("nonmatchings/paf", D_0016EF1C);
 
@@ -2468,7 +2506,15 @@ M2C_UNK *func_000103D4(s32 arg0) {
 INCLUDE_ASM("nonmatchings/paf", func_000107BC);
 #endif
 
-INCLUDE_ASM("nonmatchings/paf", _ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b);
+int PSJSExec::RegistExec(void (*cb)(void*, void*, void*, bool), void *a, void *b, void *c, bool top) {
+    int r = -1;
+    void *p = *(void **) this;
+
+    if (p != 0) {
+        r = func_00011014(p, cb, a, b, c, 0, top);
+    }
+    return r;
+}
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf", _ZN8PSJSExec21RegistExecTopPriorityEPFvPvS0_S0_bES0_S0_S0_b);
@@ -2494,7 +2540,19 @@ s32 _ZN8PSJSExec7SuspendEPFvPvS0_S0_bES0_S0_S0_(s32 *arg0) {
     return var_v1;
 }
 
+#if FW_VERSION < 200
+int PSJSExec::Resume(void (*cb)(void*, void*, void*, bool), void *a, void *b, void *c) {
+    int r = 0;
+    s32 p = *(s32 *) this;
+
+    if (p != 0) {
+        r = func_000113EC(p, cb, a, b, c);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", _ZN8PSJSExec6ResumeEPFvPvS0_S0_bES0_S0_S0_);
+#endif
 
 #if FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf", func_00010608);

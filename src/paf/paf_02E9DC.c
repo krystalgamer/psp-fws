@@ -366,7 +366,12 @@ void func_0003191C(struct Unk_func_0003191C_0 *arg0) {
 }
 
 #if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_02E9DC", _ZN15psjsstring_impl6DecRefEv);
+void psjsstring_impl::DecRef() {
+    if (--refCount <= 0) {
+        func_0003191C((struct Unk_func_0003191C_0 *) this);
+        func_00031CDC((s32 *) this);
+    }
+}
 #endif
 
 #if FW_VERSION < 200
@@ -543,7 +548,19 @@ void func_00032A0C(s32 arg0) {
     func_000331AC();
 }
 
+#if FW_VERSION < 200
+PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const &ctx) {
+    PSJSValueImpl *r = 0;
+    u8 *pool = *(u8 **) &ctx;
+
+    if (pool != 0) {
+        r = (PSJSValueImpl *) func_000331AC(pool + 8);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext);
+#endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_02E9DC", _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext13PSJSValueType);
@@ -1019,11 +1036,20 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00034EC4);
 
 #if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_02E9DC", _ZN9PSJSValue12SetPrototypeERKS_);
+#else
+int PSJSValue::IsClass(unsigned short const *cls) const {
+    PSJSValueImpl *v = impl;
+
+    if (v != 0 && v->type == 9) {
+        return v->obj->IsClass(cls);
+    }
+    return 0;
+}
 #endif
 
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_02E9DC", _ZNK9PSJSValue7IsClassEPKt);
 
-#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_02E9DC", _ZNK9PSJSValue10IsSubClassEPKt);
 #else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_000324B4);

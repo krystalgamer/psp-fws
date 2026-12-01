@@ -228,6 +228,79 @@ def undeclared_before(mod, name, ver):
     return auto - seen - {name}
 
 
+def member_symbol(body, names):
+    """The symbol a C++ member definition `T ns::Cls::Meth(params) [const] {` emits, among NAMES: a
+    `// symbol: NAME` comment in the body, else the mangled name whose demangling has the same qualified
+    name, parameter types and constness. Returns (symbol or None, description)."""
+    import structify
+    sm = re.search(r"(?://|/\*)\s*symbol:\s*(\w+)", body)
+    if sm:
+        return sm[1], "symbol comment"
+    m = re.search(r"^[^\n;#(]*?\b((?:\w+::)+~?\w+)\s*\(", body, re.M) or \
+        re.search(r"^(?!static\b)(?!(?:if|while|for|switch|return|else|do)\b)(?=[A-Za-z_])[^\n;#(]*?\b(\w+)\s*\(", body, re.M)
+    if not m:
+        return None, "C++ member definition not understood"
+    depth, i = 1, m.end()
+    while i < len(body) and depth:
+        depth += (body[i] == "(") - (body[i] == ")")
+        i += 1
+    rest = re.match(r"\s*(const)?\s*\{", body[i:])
+    if not rest:
+        return None, "C++ member definition not understood"
+    qual, const = m[1], bool(rest[1])
+    plist, depth, cur = [], 0, ""
+    for ch in body[m.end():i - 1]:
+        if ch == "," and depth == 0:
+            plist.append(cur); cur = ""
+            continue
+        depth += (ch in "(<") - (ch in ")>")
+        cur += ch
+    if cur.strip():
+        plist.append(cur)
+    kw = {"const", "int", "char", "short", "long", "float", "double", "bool", "unsigned", "signed", "void"}
+    alias = {"s32": "int", "u32": "unsigned int", "s16": "short", "u16": "unsigned short", "s8": "signed char",
+             "u8": "unsigned char", "f32": "float"}
+
+    def norm(p):
+        fp = re.match(r"^(.*?)\(\s*\*\s*\w*\s*\)\s*\((.*)\)\s*$", p.strip())
+        if fp:  # function pointer `R (*name)(args)`
+            return (norm(fp[1]) or "void") + "(*)(" + ",".join(norm(x) for x in fp[2].split(",")) + ")"
+        toks = re.findall(r"[A-Za-z_]\w*|::|[&*<>]", p)
+        if len(toks) > 1 and re.match(r"[A-Za-z_]", toks[-1]) and toks[-1] not in kw and toks[-2] != "::":
+            toks = toks[:-1]  # the parameter name
+        if toks == ["void"]:
+            return ""
+        out = ""
+        for t in toks:
+            t = alias.get(t, t)
+            out += (" " if out and re.match(r"\w", t) and re.search(r"\w$", out) else "") + t
+        return out.replace(" ", "")
+
+    want = ",".join(norm(p) for p in plist)
+    hits = []
+    for n in names:
+        if not n.startswith("_Z"):
+            continue
+        dm = structify._demangle(n) or ""
+        dm_m = re.match(r"^(.*?)\((.*)\)( const)?$", dm)
+        if not dm_m or dm_m[1] != qual or bool(dm_m[3]) != const:
+            continue
+        if dm_m[2].replace(" ", "") in (want, "void" if not want else want):
+            hits.append(n)
+    desc = f"{qual}({want}){' const' if const else ''}"
+    if len(hits) != 1:
+        return None, f"{desc}: {len(hits)} mangled functions match ({', '.join(hits)}); add `// symbol: NAME`"
+    return hits[0], desc
+
+
+def cxx_member_name(mod, body):
+    sym, desc = member_symbol(body, list(mod.funcs))
+    if not sym:
+        sys.exit(f"{mod.mod} {mod.ver}: {desc}")
+    print(f"{desc}: scored as {sym}")
+    return sym
+
+
 def cxx_name(mod, cls, dtor):
     """A C++ ctor/dtor definition emits several functions (ctor C2, C1; dtor D2, D1 and, if virtual, D0) back
     to back: register them as one pseudo function 'X::X' / 'X::~X' covering the original's variants."""
@@ -512,21 +585,25 @@ def main():
                     help="compile in the real file's text before the function (verbatim, the file's own includes) "
                          "instead of the decls header + reconstructed context")
     ap.add_argument("--perm", action="store_true", help="write tmp/perm/MODULE/FUNC for decomp-permuter (own setting)")
+    ap.add_argument("--name", help="the symbol the definition emits (C++ member with an __asm__ label, ...)")
     a = ap.parse_args()
     mod = AD.Module(a.ver, a.module)
     # module-local headers (#include "x.h" next to the sources), as make's -Isrc and the file's own dir
     os.environ["AD_CPP_INC"] = f"{mod.srcdir}:{ROOT / 'src'}"
     body = Path(a.cfile).read_text()
-    defm = re.search(r"^(?!static\b)(?!(?:if|while|for|switch|return|else|do)\b)(?=[A-Za-z_])[^\n;#]*?\b(\w+)\([^;{}]*\)\s*\{", body, re.M)
+    defm = re.search(r"^(?!static\b)(?!(?:if|while|for|switch|return|else|do)\b)(?=[A-Za-z_])[^\n;#]*?\b(\w+)\([^;{}]*\)(?:\s*const)?\s*\{", body, re.M)
     if not defm:
         sys.exit(f"{a.cfile}: no function definition starting at column 0")
     name = defm[1]
     cxx_def = re.search(r"^(\w+)::(~?)(\w+)\s*\(\s*(void)?\s*\)\s*(?::[^{;]*)?\{", body, re.M)
     if cxx_def and cxx_def[1] == cxx_def[3]:
         name = cxx_name(mod, cxx_def[1], bool(cxx_def[2]))
-    elif re.search(r"^\w+::~?\w+\s*\(", body, re.M):
-        sys.exit("C++ definitions: only parameterless constructors/destructors (X::X(), X::~X()) can be scored; "
-                 "for other members score the mangled C wrapper or use the asm name")
+    elif a.name:
+        name = a.name
+    elif re.search(r"^[^\n;#(]*?\b(?:\w+::)+~?\w+\s*\(", body, re.M) or re.search(r"(?://|/\*)\s*symbol:", body):
+        name = cxx_member_name(mod, body)
+    elif name not in mod.funcs and mod.c_range(name) is None and member_symbol(body, list(mod.funcs))[0]:
+        name = cxx_member_name(mod, body)  # a C++ free function: its mangled name
     extra = Path(a.decls).read_text() if a.decls else ""
     # the real file sees the decls' prototypes plus what it defines/declares before the function: a function
     # defined later (or in another file) without a decls prototype is an implicit `int f()` there

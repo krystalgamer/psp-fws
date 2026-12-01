@@ -149,16 +149,16 @@ M2C_UNK *func_0001C934(void) {
     return &D_001705A0;
 }
 
-M2C_UNK *_Z20PSJS_ClassType_Arrayv(void) {
-    return &D_00170F78;
+unsigned short const *PSJS_ClassType_Array() {
+    return (unsigned short const *) &D_00170F78;
 }
 
-M2C_UNK *_Z25PSJS_ClassType_NativeFuncv(void) {
-    return &D_001702B8;
+unsigned short const *PSJS_ClassType_NativeFunc() {
+    return (unsigned short const *) &D_001702B8;
 }
 
-M2C_UNK *_Z25PSJS_ClassType_ScriptFuncv(void) {
-    return &D_001704F0;
+unsigned short const *PSJS_ClassType_ScriptFunc() {
+    return (unsigned short const *) &D_001704F0;
 }
 
 M2C_UNK *func_0001C964(void) {

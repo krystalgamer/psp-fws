@@ -86,6 +86,8 @@ public:
     int SetStyle(int, float);
     int SetStyle(int, bool);
     int GetStyle(int, float&);
+    int SetStyle(int, int, bool);
+    void RegistChild(paf::PhWidget*);
 };
 
 class View {
@@ -114,6 +116,7 @@ public:
     int GetTopPage() const;
     int ForEachPage(bool (*)(paf::View*, void*, void*), void*);
     s32 PageRoot(void*) const;
+    void SetDrawPriority(int);
 };
 
 class SurfacePool {

@@ -113,19 +113,35 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_00096C98);
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F32B0);
 #endif
 
-INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf7PhXmBar10DeleteItemEiif);
+void paf::PhXmBar::DeleteItem(int i, int j, float t) {
+    if (i < *(s32 *) ((u8 *) this + 0x334)) {
+        (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->DeleteItem(j, t);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_00096D6C);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F339C);
 
+#if FW_VERSION < 250
+void paf::PhXmBar::InsertItem(int i, int j) {
+    if (i < *(s32 *) ((u8 *) this + 0x334)) {
+        (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->InsertItem(j);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf7PhXmBar10InsertItemEii);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf7PhXmBar13SetFocusIndexEii);
 
-INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf7PhXmBar8ScrollUpEfPNS_7PhEventE);
+void paf::PhXmBar::ScrollUp(float t, paf::PhEvent *e) {
+    (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[*(s32 *) ((u8 *) this + 0x338)]->ScrollUp(t, e);
+}
 
-INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf7PhXmBar10ScrollDownEfPNS_7PhEventE);
+void paf::PhXmBar::ScrollDown(float t, paf::PhEvent *e) {
+    (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[*(s32 *) ((u8 *) this + 0x338)]->ScrollDown(t, e);
+}
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf7PhXmBar10ScrollLeftEfPNS_7PhEventE);
 
@@ -171,7 +187,12 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf7PhXmBar7CloseUpEiibbff);
 INCLUDE_ASM("nonmatchings/paf_0F29E0", scePaf_78192717);
 #endif
 
-INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf7PhXmBar8CloseOffEiiff);
+void paf::PhXmBar::CloseOff(int i, int j, float a, float b) {
+    if (*(s32 *) ((u8 *) this + 0x334) - 1 < i || i < 0) {
+        return;
+    }
+    (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->CloseOff(j, a, b);
+}
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf7PhXmBar8IconMoveERK4vec4ffb);
 

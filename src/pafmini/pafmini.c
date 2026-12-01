@@ -639,13 +639,13 @@ void _ZN3paf7PhXmBar8IconMoveERK4vec4ffb(void) {
 void paf::PhXmBar::IconSize(int cxxp1, int cxxp2, vec4 const& cxxp3, float cxxp4, float cxxp5) {
 }
 
-void paf::PhItemSpin::WidgetType() {
+s32 paf::PhItemSpin::WidgetType() {
 }
 
 void scePaf_16033F84(void) {
 }
 
-void paf::PhClock::WidgetType() {
+s32 paf::PhClock::WidgetType() {
 }
 
 void paf::PhClock::SetFormat(int cxxp1, int cxxp2) {
@@ -720,22 +720,22 @@ void _Z31PSJS_BuildValue_TemporaryObjectRK11PSJSContext(void) {
 void _Z33PSJS_RecycleValue_TemporaryObjectRK11PSJSContextR9PSJSValue(void) {
 }
 
-void PSJSObject::DelAttr(psjsname const& cxxp1) {
+int PSJSObject::DelAttr(psjsname const& cxxp1) {
 }
 
-void PSJSObject::DelAttr(int cxxp1) {
+int PSJSObject::DelAttr(int cxxp1) {
 }
 
-void PSJSObject::SetAttr(psjsname const& cxxp1, PSJSValue const& cxxp2) {
+int PSJSObject::SetAttr(psjsname const& cxxp1, PSJSValue const& cxxp2) {
 }
 
-void PSJSObject::SetAttr(int cxxp1, PSJSValue const& cxxp2) {
+int PSJSObject::SetAttr(int cxxp1, PSJSValue const& cxxp2) {
 }
 
 void _ZN10PSJSObjectC2ERK11PSJSContext(void) {
 }
 
-void PSJSContext::SetUserData(void* cxxp1) {
+void *PSJSContext::SetUserData(void* cxxp1) {
 }
 
 void PSJSContext::RegistGlobal(char const* cxxp1, PSJSValueImpl* cxxp2) {
@@ -744,7 +744,7 @@ void PSJSContext::RegistGlobal(char const* cxxp1, PSJSValueImpl* cxxp2) {
 void PSJSPageTable::PageCloseAll(paf::View* cxxp1) {
 }
 
-void PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1) {
+PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1) {
 }
 
 void PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1, PSJSObject* cxxp2) {
@@ -780,19 +780,19 @@ void _ZN9PSJSValueaSEP13PSJSValueImpl(void) {
 void _ZN9PSJSValueaSERKS_(void) {
 }
 
-void PSJSObject::IsSubClass(unsigned short const* cxxp1) const {
+int PSJSObject::IsSubClass(unsigned short const* cxxp1) const {
 }
 
 void _ZNK10PSJSObject11ToPrimitiveE15ToPrimitiveHint(void) {
 }
 
-void PSJSObject::GetAttr(psjsname const& cxxp1, PSJSValue* cxxp2) const {
+int PSJSObject::GetAttr(psjsname const& cxxp1, PSJSValue* cxxp2) const {
 }
 
-void PSJSObject::GetAttr(int cxxp1, PSJSValue* cxxp2) const {
+int PSJSObject::GetAttr(int cxxp1, PSJSValue* cxxp2) const {
 }
 
-void PSJSContext::GetUserData() const {
+void *PSJSContext::GetUserData() const {
 }
 
 void PSJSValue::ToBool() const {
@@ -801,7 +801,7 @@ void PSJSValue::ToBool() const {
 void PSJSValue::GetAttr(PSJSContext const& cxxp1, psjsname const& cxxp2, PSJSValue* cxxp3) const {
 }
 
-void PSJSValue::IsClass(unsigned short const* cxxp1) const {
+int PSJSValue::IsClass(unsigned short const* cxxp1) const {
 }
 
 void PSJSValue::ToFloat() const {
@@ -1149,9 +1149,15 @@ INCLUDE_ASM("nonmatchings/pafmini", func_000012CC);
 
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf9Framework3RunEi);
 
-INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf9Framework5BeginEi);
+int paf::Framework::Begin(int t) {
+    func_0004874C((float) t);
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf9Framework3EndEi);
+int paf::Framework::End(int t) {
+    func_000487AC((float) t);
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini", func_000014E4);
 
@@ -2021,7 +2027,23 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000B0EC);
 
 INCLUDE_ASM("nonmatchings/pafmini", _ZNK3paf4View10FindWidgetEPKc);
 
+#if FW_VERSION == 100
+void paf::View::SetDrawPriority(int prio) {
+    *(s32 *) ((u8 *) this + 0x1CC) = prio;
+    func_00001A4C(D_000E15A8, this, prio);
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void paf::View::SetDrawPriority(int prio) {
+    *(s32 *) ((u8 *) this + 0x1D0) = prio;
+    func_00001A4C(D_000E15A8, this, prio);
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View15SetDrawPriorityEi);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini", _ZNK3paf4View10GetTopPageEv);
 
@@ -2037,7 +2059,21 @@ INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View15SetEventHandlerEPKNS_18EventFu
 
 INCLUDE_ASM("nonmatchings/pafmini", _ZNK3paf4View12GetInterfaceEi);
 
+#if FW_VERSION == 100
+int paf::View::SetInterface(int id, void *p) {
+    *func_0000ADF0((u8 *) this + 0x38, &id) = p;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+int paf::View::SetInterface(int id, void *p) {
+    *func_0000ADF0((u8 *) this + 0x3C, &id) = p;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View12SetInterfaceEiPv);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini", func_0000B7E4);

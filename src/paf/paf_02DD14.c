@@ -13,14 +13,14 @@ INCLUDE_ASM("nonmatchings/paf_02DD14", _ZN10PSJSObject7DelAttrERK8psjsname);
 #endif
 
 #if FW_VERSION < 200
-s32 _ZN10PSJSObject7DelAttrERK8psjsname(s32 arg0) {
-    return func_0002EAC8(arg0 + 8);
+int PSJSObject::DelAttr(psjsname const &name) {
+    return func_0002EAC8(&attrs, name);
 }
 #endif
 
 #if FW_VERSION == 282
-s32 _ZN10PSJSObject7DelAttrERK8psjsname(s32 arg0) {
-    func_0002EAC8(arg0 + 8);
+int PSJSObject::DelAttr(psjsname const &name) {
+    func_0002EAC8(&attrs, name);
     return 1;
 }
 #endif
