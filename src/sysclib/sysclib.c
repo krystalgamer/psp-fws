@@ -1,4 +1,4 @@
-/* cflags[100,102,103]: -O2 */
+/* cflags[100,102,103]: -O2 -mno-split-addresses */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "sysclib_decls.h"
@@ -31,11 +31,16 @@ s32 tolower(s32 arg0) {
     }
     return var_v0;
 }
+
+int look_ctype_table(int c) {
+    __asm__(""); /* keeps gcc from marking it pure and merging the calls in func_000007A8 */
+    return D_000022C1[c];
+}
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/sysclib", look_ctype_table);
 
-#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/sysclib", get_ctype_table);
 #else
 M2C_UNK *get_ctype_table(void) {
@@ -67,7 +72,24 @@ int func_000007A8(int c) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/sysclib", strcat);
+char *strcat(char *dst, const char *src) {
+    char *d = dst;
+    char *ret;
+
+    if (dst == NULL || src == NULL) {
+        ret = NULL;
+    } else if (dst + strlen(dst) != src + strlen(src)) {
+        while (*d++ != '\0')
+            ;
+        d--;
+        while ((*d++ = *src++) != '\0')
+            ;
+        ret = dst;
+    } else {
+        ret = NULL;
+    }
+    return ret;
+}
 
 u32 strcspn(const char *s, const char *set) {
     const char *p = s;
@@ -119,7 +141,23 @@ u32 strnlen(const char *s, u32 max) {
     return i;
 }
 
-INCLUDE_ASM("nonmatchings/sysclib", strpbrk);
+char *strpbrk(const char *s, const char *accept) {
+    const char *a;
+    s32 again;
+
+    while (*s != '\0') {
+        again = 0; /* loop form needed for the scheduling */
+        do {
+            for (a = accept; *a != '\0'; a++) {
+                if (*a == *s) {
+                    return (char *)s;
+                }
+            }
+            s++;
+        } while (again);
+    }
+    return NULL;
+}
 
 u32 strspn(const char *s, const char *set) {
     const char *p = s;
@@ -138,7 +176,16 @@ u32 strspn(const char *s, const char *set) {
 
 INCLUDE_ASM("nonmatchings/sysclib", strstr);
 
+#if FW_VERSION < 150
+extern char *D_00002350;
+char *strtok_r(char *s, const char *delim, char **last);
+
+char *strtok(char *s, const char *delim) {
+    return strtok_r(s, delim, &D_00002350);
+}
+#else
 INCLUDE_ASM("nonmatchings/sysclib", strtok);
+#endif
 
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/sysclib", strtok_r);
@@ -146,7 +193,14 @@ INCLUDE_ASM("nonmatchings/sysclib", strtok_r);
 INCLUDE_ASM("nonmatchings/sysclib", strtol);
 #endif
 
-INCLUDE_ASM("nonmatchings/sysclib", atob);
+s32 strtol(const char *s, char **end, s32 base);
+
+char *atob(char *s, s32 *out) {
+    char *end;
+
+    *out = strtol(s, &end, 10);
+    return end;
+}
 
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/sysclib", strtoul);
@@ -317,9 +371,47 @@ s32 memcmp(const void *a, const void *b, s32 n) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/sysclib", memcpy);
+void *func_00001DC0(void *dst, const void *src, s32 n);
 
-INCLUDE_ASM("nonmatchings/sysclib", memset);
+void *memcpy(void *dst, const void *src, s32 n) {
+    u8 *d;
+    const u8 *s;
+    s32 i;
+
+    if (dst == NULL) {
+        return NULL;
+    }
+    if ((((u32)dst | (u32)src | n) & 3) == 0) {
+        return func_00001DC0(dst, src, n);
+    }
+    d = dst;
+    s = src;
+    for (i = n; i > 0; i--) {
+        *d++ = *s++;
+    }
+    return dst;
+}
+
+void *wmemset(void *dst, u32 c, u32 n);
+
+void *memset(void *dst, s32 c, s32 n) {
+    u8 *d;
+    s32 i;
+    u8 ch;
+
+    if (dst != NULL) {
+        if (c == 0 && (((u32)dst | n) & 3) == 0) {
+            return wmemset(dst, c, n);
+        }
+        i = n;
+        ch = c;
+        d = dst;
+        for (; i > 0; i--) {
+            *d++ = ch;
+        }
+    }
+    return dst;
+}
 
 INCLUDE_ASM("nonmatchings/sysclib", memmove);
 
@@ -351,11 +443,30 @@ void func_00001ABC(char **pp, s32 c) {
         **pp = 0;
     }
 }
+
+typedef __builtin_va_list va_list;
+s32 prnt(void (*cb)(char **, s32), char **ctx, const char *fmt, va_list ap);
+
+s32 sprintf(char *buf, const char *fmt, ...) {
+    va_list ap;
+    char *p = buf;
+
+    __builtin_va_start(ap, fmt);
+    return prnt(func_00001ABC, &p, fmt, ap);
+}
+#else
+INCLUDE_ASM("nonmatchings/sysclib", sprintf);
 #endif
 
-INCLUDE_ASM("nonmatchings/sysclib", sprintf);
+#if FW_VERSION < 150
+s32 func_00001CE4(char *buf, const char *fmt, va_list ap) {
+    char *p = buf;
 
+    return prnt(func_00001ABC, &p, fmt, ap);
+}
+#else
 INCLUDE_ASM("nonmatchings/sysclib", func_00001CE4);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00001B30(char **pp, s32 c) {
