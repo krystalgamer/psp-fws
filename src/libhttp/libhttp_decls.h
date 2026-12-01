@@ -860,6 +860,7 @@ void func_00015524(void);
 void func_00015540(void);
 void func_00015A10(s32 arg0);
 void func_00015A40(void);
+int lh_toupper(int c) __asm__("func_0000BAD4");
 s32 module_start(void);
 s32 module_stop(void);
 int sceHttpAddExtraHeader(int id, const SceUChar8 *name, const SceUChar8 *value, int mode);

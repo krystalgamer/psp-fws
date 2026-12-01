@@ -5627,7 +5627,19 @@ s32 func_0000BC98(const char *s1, const char *s2) {
     return *s1 - *(s2 - 1);
 }
 
-INCLUDE_ASM("nonmatchings/libhttp", func_0000BD18);
+int func_0000BD18(const char *s1, const char *s2)
+{
+	if (s1 == NULL || s2 == NULL) {
+		if (s1 == s2)
+			return 0;
+		return (s1 == NULL) ? -1 : 1;
+	}
+	while (lh_toupper(*s1) == lh_toupper(*s2++)) {
+		if (*s1++ == '\0')
+			return 0;
+	}
+	return lh_toupper(*s1) - lh_toupper(*(s2 - 1));
+}
 #endif
 
 #if FW_VERSION < 151
