@@ -64,9 +64,14 @@ extern func_ptr D_00001364[];
 extern void *D_00001370[]; /* __JCR_LIST__ */
 extern char D_00001374[]; /* __EH_FRAME_BEGIN__ */
 extern const char D_00001378[];
+extern const char D_00001380[];
+extern const char D_0000138C[];
 extern const char D_00001398[];
 extern s32 D_000013A4;
+extern const char D_000013B4[];
 extern const char D_000013C0[];
+extern const char D_000013C8[];
+extern const char D_000013DC[];
 extern const char D_000013EC[];
 extern const char D_00001404[];
 extern const char D_00001414[];

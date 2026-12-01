@@ -234,7 +234,63 @@ void func_000003BC_v150(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+// symbol: func_000003BC
+void func_000003BC(void) {
+    s32 p8;
+    s32 p10;
+    ImposeWidget *w1378;
+    ImposeWidget *w13B4;
+    ImposeWidget *w1380;
+    ImposeWidget *w138C;
+    ImposeWidget *w13C0;
+    ImposeWidget *w1398;
+
+    p8 = vshImposeGetParam(8);
+    p10 = vshImposeGetParam(0x10);
+    w1378 = (ImposeWidget *) D_000014CC->FindWidget(D_00001378);
+    w13B4 = (ImposeWidget *) D_000014CC->FindWidget(D_000013B4);
+    w1380 = (ImposeWidget *) D_000014CC->FindWidget(D_00001380);
+    w138C = (ImposeWidget *) D_000014CC->FindWidget(D_0000138C);
+    w13C0 = (ImposeWidget *) D_000014CC->FindWidget(D_000013C0);
+    w1398 = (ImposeWidget *) D_000014CC->FindWidget(D_00001398);
+    if (p8 != 0) {
+        w13B4->SetTexture(D_000014CC->GetTexture(D_000013C8), 0);
+        w1380->unk1FE = 0;
+        w1380->unk1FF = 0;
+        w1380->UpdateCameras();
+        w138C->unk1FE = 0;
+        w138C->unk1FF = 0;
+        w138C->UpdateCameras();
+        w13C0->unk1FE = 0;
+        w13C0->unk1FF = 0;
+        w13C0->UpdateCameras();
+    } else {
+        w13B4->SetTexture(D_000014CC->GetTexture(D_000013DC), 0);
+        w1380->unk1FE = 1;
+        w1380->unk1FF = 1;
+        w1380->UpdateCameras();
+        w138C->unk1FE = 1;
+        w138C->unk1FF = 1;
+        w138C->UpdateCameras();
+        if (p10 != 0) {
+            w13C0->unk1FE = 1;
+            w13C0->unk1FF = 1;
+            w13C0->UpdateCameras();
+        }
+    }
+    w1378->unk1FE = 1;
+    w1378->unk1FF = 1;
+    w1378->UpdateCameras();
+    w1378->SetTimeout(100, 2000.0f, (ImposeTimerCB) func_0000015C, NULL);
+    w1398->unk1FE = 0;
+    w1398->unk1FF = 0;
+    w1398->UpdateCameras();
+    ((paf::PhHandler *) w1398)->KillTimerCB(100);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_000003BC);
 #endif
 
@@ -298,6 +354,7 @@ INCLUDE_ASM("nonmatchings/impose_plugin_main", func_0000082C);
 
 #if FW_VERSION == 100 || (FW_VERSION >= 201 && FW_VERSION < 271)
 /* the flags word is an import resolved by the loader (relocation to address 0, like PRX_ZERO) */
+
 void func_000008DC(void) {
     if (vshImposeGetParam(0x40000000) == 0) {
         *(u32 *) &PRX_ZERO &= ~0x1000;
