@@ -261,7 +261,9 @@ extern u8 D_00007584[];
 extern SceSysCallEntryTable *D_000075A8;
 extern s32 D_000075B4;
 extern s32 D_000075B8;
+extern u8 D_00007644[];
 extern SceSysCallEntryTable *D_00007668;
+extern u8 D_000076C0[];
 extern SceSysCallEntryTable *D_000076E8;
 extern M2C_UNK D_000077C4;
 extern s32 D_000079C0;
@@ -269,6 +271,7 @@ extern s32 D_000079C8;
 extern s32 D_00007F08;
 extern s32 D_00008914;
 extern s32 D_00008C40;
+extern SceSysCallEntryTable D_00008EE4[60];
 extern M2C_UNK D_000097AC;
 extern SceResidentLibrary *g_FreeLibEnt; /* g_FreeLibEnt */
 extern SceStubLibrary *g_FreeLibStub; /* g_FreeLibStub */

@@ -172,8 +172,22 @@ void func_000007B0(void) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysmem", func_000007B0);
+#if FW_VERSION == 151
+void func_000007B0(void) {
+    if (sceKernelCreateUIDtype("SceSysmemHeap", sizeof(SceSysmemHeap), D_0000F300, NULL, &g_HeapType) != 0) {
+        Kprintf(D_0000AB40, D_0000DA30, "HeapInit", 77);
+        sceKernelAssert(0, 0);
+    }
+}
+#endif
+
+#if FW_VERSION == 152
+void func_000007B0(void) {
+    if (sceKernelCreateUIDtype("SceSysmemHeap", sizeof(SceSysmemHeap), D_0000F360, NULL, &g_HeapType) != 0) {
+        Kprintf(D_0000AB40, D_0000DA30, "HeapInit", 77);
+        sceKernelAssert(0, 0);
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -1281,8 +1295,22 @@ void func_000033E4(void) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysmem", func_000033E4);
+#if FW_VERSION == 151
+void func_000033E4(void) {
+    if (sceKernelCreateUIDtype("SceSysMemMemoryBlock", sizeof(SceSysmemMemoryBlock), D_0000F360, NULL, &g_MemBlockType) != 0) {
+        Kprintf(D_0000B174, D_0000B194, "MemoryBlockServiceInit", 74);
+        sceKernelAssert(0, 0);
+    }
+}
+#endif
+
+#if FW_VERSION == 152
+void func_000033E4(void) {
+    if (sceKernelCreateUIDtype("SceSysMemMemoryBlock", sizeof(SceSysmemMemoryBlock), D_0000F3C0, NULL, &g_MemBlockType) != 0) {
+        Kprintf(D_0000B174, D_0000B194, "MemoryBlockServiceInit", 74);
+        sceKernelAssert(0, 0);
+    }
+}
 #endif
 
 #if FW_VERSION < 150
