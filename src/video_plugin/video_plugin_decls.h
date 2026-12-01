@@ -142,6 +142,13 @@ public:
     u8 unk0[0x30];
 };
 
+class CMutex {
+public:
+    void Lock() __asm__("func_0002C600");
+    void Unlock() __asm__("func_0002C61C");
+    u8 unk0[0x20];
+};
+
 /* owners of a CMsgQue: post-a-message methods (classes not identified yet) */
 class VidQueOwner_14 {
 public:
@@ -157,8 +164,11 @@ public:
     s32 Post_00035A34(s32 a1) __asm__("func_00035A34");
     s32 Post_000366B8() __asm__("func_000366B8");
     s32 Post_00036758() __asm__("func_00036758");
+    s32 Post_000366F0() __asm__("func_000366F0");
     u8 unk0[0x14];
     CMsgQue que;
+    CMutex mutex;
+    s32 unk64;
 };
 
 class VidQueOwner_68 {
@@ -1227,6 +1237,7 @@ typedef struct Alloc_0001CB40 Alloc_0001CB40;
 typedef struct Arr_00005A44 Arr_00005A44;
 typedef struct Arr_00017468 Arr_00017468;
 typedef struct CMsgQue CMsgQue;
+typedef struct CMutex CMutex;
 typedef struct Class_00040E98 Class_00040E98;
 typedef struct Class_00040EB8 Class_00040EB8;
 typedef struct Class_00040F88 Class_00040F88;
