@@ -10,6 +10,18 @@
 #include "common.h"
 #include "codec_decls.h"
 
+/* WM8750 register write through the shadow copy (I2C address 0x34) */
+static inline s32 codecWriteReg(s32 reg, s32 val) {
+    u8 buf[2];
+
+    if (D_00001280.regs[reg] == val)
+        return 0;
+    D_00001280.regs[reg] = val;
+    buf[0] = (reg << 1) | (val >> 8);
+    buf[1] = val;
+    return sceI2cMasterTransmit(0x34, buf, 2);
+}
+
 #if FW_VERSION == 102 || FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/codec", func_00000000);
 #endif
@@ -134,7 +146,26 @@ INCLUDE_ASM("nonmatchings/codec", sceCodecInputEnable);
 INCLUDE_ASM("nonmatchings/codec", sceCodec_driver_3064C53D);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION < 150
+s32 sceCodec_driver_56494D70(u32 a, u32 b, u32 c) {
+    s32 ret;
+    s32 v;
+
+    if (b >= 2 || c >= 16)
+        return 0x80000102;
+    v = 0xF;
+    if (a < 2)
+        v = (a << 7) + ((b & 1) << 6) + c;
+    ret = sceKernelWaitSema(D_00001280.sema, 1, NULL);
+    if (ret < 0)
+        return ret;
+    ret = codecWriteReg(12, v);
+    sceKernelSignalSema(D_00001280.sema, 1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/codec", sceCodec_driver_56494D70);
 #endif
 

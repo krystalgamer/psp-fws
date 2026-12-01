@@ -45,7 +45,7 @@ void sceCodecOutputEnable(s32 arg0, s32 arg1);
 s32 sceCodecSetHeadphoneVolume(s32);
 s32 sceCodecSetSpeakerVolume(s32);
 s32 sceCodec_driver_4515AE04(u32 arg0);
-s32 sceCodec_driver_56494D70(s32, s32, s32);
+s32 sceCodec_driver_56494D70(u32 a, u32 b, u32 c);
 M2C_UNK sceGpioPortClear(M2C_UNK);
 M2C_UNK sceGpioPortSet(M2C_UNK);
 M2C_UNK sceGpioSetPortMode(M2C_UNK, M2C_UNK);
