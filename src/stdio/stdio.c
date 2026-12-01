@@ -310,7 +310,18 @@ void gets(s32 s) {
 
 INCLUDE_ASM("nonmatchings/stdio", func_000006A0);
 
-INCLUDE_ASM("nonmatchings/stdio", sceKernelStdioRead);
+s32 sceKernelStdioRead(s32 fd, void *buf, s32 size) {
+    Kprintf("sysservice.c:%s:(%d, buf, size %d)\n", __FUNCTION__, fd, size);
+    switch (fd) {
+    case 0:
+        return sceKernelUart4ReceiveBytesFix(0, buf, size);
+    case 1:
+    case 2:
+        return -1;
+    default:
+        return sceIoRead(fd - 3, buf, size);
+    }
+}
 #endif
 
 #if FW_VERSION < 150
@@ -337,7 +348,22 @@ void sceKernelStdioSendChar(s32 c) {
     sceKernelUart4SendCharFix(c);
 }
 
-INCLUDE_ASM("nonmatchings/stdio", sceKernelStdioWrite);
+s32 sceKernelStdioWrite(s32 fd, const void *buf, s32 size) {
+    s32 ret;
+
+    switch (fd) {
+    case 0:
+        return -1;
+    case 1:
+    case 2:
+        return sceKernelUart4SendBytesFix(fd, buf, size);
+    default:
+        Kprintf("%s: %d, buf 0x%x, size %d)\n", __FUNCTION__, fd, buf, size);
+        ret = sceIoWrite(fd - 3, buf, size);
+        Kprintf("sysservice.c:%s:rsize=%d\n", __FUNCTION__, ret);
+        return ret;
+    }
+}
 #endif
 
 #if FW_VERSION < 150
