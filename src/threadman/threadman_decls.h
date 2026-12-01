@@ -259,8 +259,10 @@ typedef struct SceVTimer {
     s32 active; /* 0x00 */
     SceKernelSysClock base; /* 0x04: system time when started */
     SceKernelSysClock schedule; /* 0x0C: handler time, relative to base */
-    u32 unk14;
+    u32 unk14; /* 0x14: user-mode handler */
     void *handler; /* 0x18 */
+    void *common; /* 0x1C */
+    u32 gp; /* 0x20 */
 } SceVTimer;
 
 enum SceThreadStatus {
@@ -365,6 +367,40 @@ typedef struct {
 
 typedef struct {
     SceSize size;
+    s32 status; /* 0x04 */
+    s32 currentPriority; /* 0x08 */
+    s32 waitType; /* 0x0C */
+    SceUID waitId; /* 0x10 */
+    s32 wakeupCount; /* 0x14 */
+    SceKernelSysClock runClocks; /* 0x18 */
+    u32 intrPreemptCount; /* 0x20 */
+    u32 threadPreemptCount; /* 0x24 */
+    u32 releaseCount; /* 0x28 */
+} SceKernelThreadRunStatus;
+
+typedef struct {
+    SceSize size;
+    char name[32]; /* 0x04 */
+    u32 attr; /* 0x24 */
+    s32 status; /* 0x28 */
+    void *entry; /* 0x2C */
+    void *stack; /* 0x30 */
+    s32 stackSize; /* 0x34 */
+    void *gpReg; /* 0x38 */
+    s32 initPriority; /* 0x3C */
+    s32 currentPriority; /* 0x40 */
+    s32 waitType; /* 0x44 */
+    SceUID waitId; /* 0x48 */
+    s32 wakeupCount; /* 0x4C */
+    s32 exitStatus; /* 0x50 */
+    SceKernelSysClock runClocks; /* 0x54 */
+    u32 intrPreemptCount; /* 0x5C */
+    u32 threadPreemptCount; /* 0x60 */
+    u32 releaseCount; /* 0x64 */
+} SceKernelThreadInfo;
+
+typedef struct {
+    SceSize size;
     char name[32];
     u32 attr;
     s32 bufSize;
@@ -407,7 +443,14 @@ typedef struct SceMbx {
     void **lastMessage; /* 0x08: messages form a ring; lastMessage[0] is the first */
 } SceMbx;
 
-struct SceThreadContext;
+/* saved register context (partial) */
+typedef struct SceThreadContext {
+    s32 type; /* 0x000 */
+    u32 gpr[31]; /* 0x004: $1-$31 */
+    u8 unk80[0x10C - 0x80];
+    u32 status; /* 0x10C: COP0 Status */
+    u32 epc; /* 0x110 */
+} SceThreadContext;
 /* saved state of the syscall the thread is in (partial) */
 typedef struct SceThreadSyscallFrame {
     u8 unk0[0x8];
@@ -448,15 +491,18 @@ typedef struct SceThread {
     void *entry; /* 0x6C */
     void *stack; /* 0x70 */
     s32 stackSize; /* 0x74 */
-    u8 unk78[0x7C - 0x78];
+    u32 stackTop; /* 0x78: initial $sp */
     void *kStack; /* 0x7C */
     s32 kStackSize; /* 0x80 */
     u8 unk84[0x88 - 0x84];
     void *gpReg; /* 0x88 */
-    u8 unk8C[0x90 - 0x8C];
+    u32 unk8C; /* 0x8C: initial $k0 */
     void *ktls[16]; /* 0x90: kernel TLS blocks */
     u32 attr; /* 0xD0 */
-    u8 unkD4[0xE4 - 0xD4];
+    u8 unkD4[0xD8 - 0xD4];
+    s32 argSize; /* 0xD8 */
+    void *argp; /* 0xDC */
+    u8 unkE0[0xE4 - 0xE0];
     s32 *preemptCount; /* 0xE4: &intrPreemptCount or &threadPreemptCount */
     s32 intrPreemptCount; /* 0xE8 */
     s32 threadPreemptCount; /* 0xEC */
@@ -582,6 +628,8 @@ typedef struct SceThreadmanInfo {
         SceKernelMbxInfo mbx;
         SceKernelCallbackInfo callback;
         SceKernelAlarmInfo alarm;
+        SceKernelThreadRunStatus threadRunStatus;
+        SceKernelThreadInfo thread;
         SceKernelMppInfo msgPipe;
         u8 buf[0x84];
     } tmpInfo; /* 0x660: refer-status scratch buffer */
@@ -634,6 +682,8 @@ typedef struct SceThreadmanInfo {
         SceKernelMbxInfo mbx;
         SceKernelCallbackInfo callback;
         SceKernelAlarmInfo alarm;
+        SceKernelThreadRunStatus threadRunStatus;
+        SceKernelThreadInfo thread;
         SceKernelMppInfo msgPipe;
         u8 buf[0x84];
     } tmpInfo; /* refer-status scratch buffer (0x660 in 1.00) */

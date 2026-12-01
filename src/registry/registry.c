@@ -1044,7 +1044,71 @@ INCLUDE_ASM("nonmatchings/registry", func_00001E2C);
 
 INCLUDE_ASM("nonmatchings/registry", sceRegOpenCategory);
 
+#if FW_VERSION < 103
+s32 sceRegRemoveCategory(s32 hive, const char *path)
+{
+    char parent[0x101];
+    char name[0x1B];
+    SceRegIndexEntry *cat;
+    SceRegIndexEntry *pcat;
+    SceRegHive *h;
+    SceRegIregHeader *hdr;
+    u32 parentIdx;
+    s32 ret;
+    u32 oldK1 = shiftK1();
+
+    ret = 0x80082738;
+    if (path == NULL)
+        goto end;
+    cat = NULL;
+    memset(parent, 0, sizeof(parent));
+    memset(name, 0, sizeof(name));
+    h = regGetHive(hive);
+    ret = 0x80082715;
+    if (h == NULL)
+        goto end;
+    hdr = h->ireg;
+    ret = func_00002C3C(path, parent, name);
+    if (ret != 0)
+        goto end;
+    parentIdx = func_00001E2C(parent, hdr->blockCount);
+    ret = func_00002630(hive, hdr, parentIdx, func_00001E2C(path, hdr->blockCount), name, &cat);
+    if (ret != 0) {
+        ret = 0x80082718;
+        goto end;
+    }
+    ret = func_00002F10(0, h, cat);
+    if (ret != 0)
+        goto end;
+    regAddOpenCategory(hive, cat);
+    ret = func_000034E4(cat);
+    if (ret != 0)
+        goto end;
+    if (parentIdx == 0)
+        goto remove;
+    pcat = (SceRegIndexEntry *)((u8 *)hdr + hdr->entriesOffset) + parentIdx;
+    regAddOpenCategory(hive, pcat);
+    ret = func_00002F10(0, h, pcat);
+    if (ret != 0)
+        goto end;
+    func_000046A8(pcat, name);
+    regSetCatDirty(pcat);
+    regSetHiveDirty(hive);
+    regCloseCategory(pcat);
+remove:
+    func_00003594(hive, cat, hdr);
+    regSetHiveDirty(hive);
+    if (g_openMode == 0)
+        regFlushHive(hive);
+    regRemoveOpenCategory(cat);
+    ret = 0;
+end:
+    setK1(oldK1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/registry", sceRegRemoveCategory);
+#endif
 
 #if FW_VERSION < 152
 s32 sceRegCloseCategory(s32 hd) {
@@ -1372,7 +1436,7 @@ INCLUDE_ASM("nonmatchings/registry", func_00003318);
 #if FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/registry", func_000034E4);
 
-void func_00003594(s32 unused, SceRegIndexEntry *cat, SceRegIregHeader *hdr)
+void func_00003594(s32 hive, SceRegIndexEntry *cat, SceRegIregHeader *hdr)
 {
     s32 i;
 

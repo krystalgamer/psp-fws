@@ -20,6 +20,8 @@
   "func_00002F10": "s32 func_00002F10(s32 created, SceRegHive *h, SceRegIndexEntry *cat);",
   "func_00003070": "s32 func_00003070(s32 numBlocks, SceRegOpenCat **out);",
   "func_00003340": "s32 func_00003340(SceRegIregHeader *hdr, s32 block);",
+  "func_000034E4": "s32 func_000034E4(SceRegIndexEntry *cat);",
+  "func_00003594": "void func_00003594(s32 hive, SceRegIndexEntry *cat, SceRegIregHeader *hdr);",
   "func_0000377C": "void func_0000377C(SceRegIndexEntry *cat, s32 block);",
   "func_000046A8": "s32 func_000046A8(SceRegIndexEntry *cat, const char *name);",
   "func_00004778": "s32 func_00004778(SceRegIndexEntry *cat, const char *name);",
