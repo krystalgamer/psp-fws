@@ -156,3 +156,4 @@ func_00003A6C = 0x00003B4C; // type:func rom:0x3BCC
 func_00003BE8 = 0x00003CC4; // type:func rom:0x3D44
 D_00004E44_v152 = 0x00004E44; // rom:0x4EC4
 // shared names (tools/add_version.py) end
+g_iob = 0x00004F48; // size:0x2200

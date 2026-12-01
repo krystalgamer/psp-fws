@@ -110,7 +110,7 @@ _nulldev_offt = 0x00003960; // type:func rom:0x39E0
 // shared names (tools/add_version.py) end
 g_ktls = 0x00004E50;
 g_ioOverrangeFmt = 0x00004554;
-D_00004E48_v151 = 0x00004E58;
+g_iob = 0x00004E58; // size:0x2000
 g_heap = 0x00004E4C;
 g_devList = 0x00004E40;
 g_pathbufCount = 0x00004E48;
