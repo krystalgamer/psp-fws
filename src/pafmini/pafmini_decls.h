@@ -3071,6 +3071,29 @@ public:
     s32 unk4C;
 };
 }
+/* a widget's default appearance: `new PhAppearX(widget)` with an unnamed constructor */
+extern "C++" {
+template <unsigned int size, void (*ctor)(void *, paf::PhWidget *)>
+inline paf::PhAppear *PafNewAppear(paf::PhWidget *w) {
+    void *p = operator new(size);
+    ctor(p, w);
+    return (paf::PhAppear *) p;
+}
+}
+namespace paf {
+/* timer parameters (vtable _ZTVN3paf7PhTimerE is data: D_000D7F58 - 8 in 1.00; its destructor is
+   inline, the key function is the third virtual, its key function) */
+class PhTimer {
+public:
+    PhTimer() : unk1C(0) {}
+    virtual ~PhTimer() {}
+    virtual void vf08();
+    virtual void vf0C();
+    u8 unk4[0x1C - 4];
+    s32 unk1C;
+    u8 unk20[0x30 - 0x20];
+};
+}
 /* scoped dispatch-thread suspension (inline ctor/dtor): the saved state stays on the stack */
 class PafDispatchLock {
 public:
@@ -4084,6 +4107,7 @@ typedef struct PhScene PhScene;
 typedef struct PhScroll PhScroll;
 typedef struct PhSpin PhSpin;
 typedef struct PhText PhText;
+typedef struct PhTimer PhTimer;
 typedef struct PhXmBar PhXmBar;
 typedef struct PhXmItem PhXmItem;
 typedef struct PhXmList PhXmList;
@@ -4473,6 +4497,11 @@ struct PhSpin {
 };
 struct PhText {
     void *vptr;
+};
+struct PhTimer {
+    void *vptr;
+    u8 pad4[0x18];
+    s32 unk1C;
 };
 struct PhXmBar {
     void *vptr;
@@ -5984,6 +6013,7 @@ s32 func_00042BA0(void);
 void func_00042E4C(struct Unk_vt_func_00042E4C_arg0 **arg0);
 M2C_UNK func_00043008(...);
 int func_00043550(void *, int, void *, void *);
+int func_00043DB4(void *, int, paf::PhTimer *, void *, void *);
 void func_000442D8(void *arg0);
 void func_000442F8(void *arg0);
 M2C_UNK func_000443B8(M2C_UNK, M2C_UNK);
@@ -6096,6 +6126,7 @@ void func_000515BC(float fparg0);
 #if FW_VERSION == 100
 float func_000515C8(void);
 #endif
+void func_000515D4(paf::PhTimer *, int, float, float);
 void func_00051C20(M2C_UNK **arg0);
 void func_00051C30(M2C_UNK **arg0);
 void func_00051C58(void);

@@ -20,6 +20,7 @@ inline void *operator new(unsigned int, void *p) { return p; }  /* no throw(): n
 
 /* forward declarations (tools/cxx_methods.py) */
 namespace paf { class PhEvent; }
+namespace paf { class PhTimer; }
 class vec4 {
 public:
     vec4() {}
@@ -130,6 +131,8 @@ public:
     void StartAnim(bool);
     void HideFade(float, bool, int);
     int RemoveChild(int);
+    int SetTimeout(int, float, void (*)(paf::PhWidget*, paf::PhTimer*, int, void*), void*);
+    int SetInterval(int, float, void (*)(paf::PhWidget*, paf::PhTimer*, int, void*), void*);
 };
 
 class View {

@@ -342,14 +342,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_0019B398 is data (vptr = label - 8 + 8) */
-class Class_0019B398 : public paf::PhWidget {
-public:
-    virtual ~Class_0019B398();
-};
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV14Class_0019B548 is data (vptr = label - 8 + 8) */
 class Class_0019B548 : public paf::PhWidget {
 public:
@@ -699,6 +691,29 @@ public:
     s32 unk3C;
     u8 map[0xC];
     s32 unk4C;
+};
+}
+/* a widget's default appearance: `new PhAppearX(widget)` with an unnamed constructor */
+extern "C++" {
+template <unsigned int size, void (*ctor)(void *, paf::PhWidget *)>
+inline paf::PhAppear *PafNewAppear(paf::PhWidget *w) {
+    void *p = operator new(size);
+    ctor(p, w);
+    return (paf::PhAppear *) p;
+}
+}
+namespace paf {
+/* timer parameters (vtable _ZTVN3paf7PhTimerE is data: D_00199AF8 - 8 in 1.00; its destructor is
+   inline, the key function is the third virtual, func_000D5F18 in 1.00) */
+class PhTimer {
+public:
+    PhTimer() : unk1C(0) {}
+    virtual ~PhTimer() {}
+    virtual void vf08();
+    virtual void vf0C();
+    u8 unk4[0x1C - 4];
+    s32 unk1C;
+    u8 unk20[0x30 - 0x20];
 };
 }
 /* scoped dispatch-thread suspension (inline ctor/dtor): the saved state stays on the stack */
@@ -1074,8 +1089,11 @@ public:
 };
 }
 namespace paf {
-class PhText {
+/* vtable _ZTVN3paf6PhTextE is data (D_0019B398 - 8 in 1.00) */
+class PhText : public paf::PhWidget {
 public:
+    PhText(paf::PhWidget*, paf::PhAppear*);
+    virtual ~PhText();
     s32 WidgetType();
     void GetFirstLine() const;
     s32 GetTextLength() const;
@@ -1100,6 +1118,7 @@ public:
     s32 LineUp(unsigned int);
     s32 LineDown(unsigned int);
     void SetPrivateSurfacePool(paf::SurfacePool*);
+    void SetSize(float, float, float);
 };
 }
 namespace paf {
@@ -5840,7 +5859,6 @@ typedef struct Class_0019AE48 Class_0019AE48;
 typedef struct Class_0019AE48_2 Class_0019AE48_2;
 typedef struct Class_0019B058 Class_0019B058;
 typedef struct Class_0019B2A8 Class_0019B2A8;
-typedef struct Class_0019B398 Class_0019B398;
 typedef struct Class_0019B548 Class_0019B548;
 typedef struct Class_0019D238 Class_0019D238;
 typedef struct Class_0019D328 Class_0019D328;
@@ -5891,6 +5909,7 @@ typedef struct PhScene PhScene;
 typedef struct PhScroll PhScroll;
 typedef struct PhSpin PhSpin;
 typedef struct PhText PhText;
+typedef struct PhTimer PhTimer;
 typedef struct PhXmBar PhXmBar;
 typedef struct PhXmItem PhXmItem;
 typedef struct PhXmList PhXmList;
@@ -6157,9 +6176,6 @@ struct Class_0019B058 {
 struct Class_0019B2A8 {
     void *vptr;
 };
-struct Class_0019B398 {
-    void *vptr;
-};
 struct Class_0019B548 {
     void *vptr;
 };
@@ -6321,6 +6337,11 @@ struct PhSpin {
 };
 struct PhText {
     void *vptr;
+};
+struct PhTimer {
+    void *vptr;
+    u8 pad4[0x18];
+    s32 unk1C;
 };
 struct PhXmBar {
     void *vptr;
@@ -6893,8 +6914,6 @@ void _ZN14Class_0019AE48D1Ev(M2C_UNK **arg0);
 void _ZN14Class_0019B058D0Ev(M2C_UNK **arg0);
 void _ZN14Class_0019B058D1Ev(M2C_UNK **arg0);
 s32 _ZN14Class_0019B2A8D2Ev(s32);
-void _ZN14Class_0019B398D0Ev(M2C_UNK **arg0);
-void _ZN14Class_0019B398D1Ev(M2C_UNK **arg0);
 void _ZN14Class_0019B548D0Ev(M2C_UNK **arg0);
 void _ZN14Class_0019B548D1Ev(M2C_UNK **arg0);
 void _ZN14Class_0019D238D0Ev(struct Unk_func_001188C8_0 *arg0);
@@ -8337,6 +8356,7 @@ M2C_UNK func_000C7708(...);
 int func_000C7C50(void *, int, void *, void *);
 s32 func_000C7E44(struct Unk_func_00121C68_0 *arg0);
 s32 func_000C82C8(s32, s32, s32);
+int func_000C84B4(void *, int, paf::PhTimer *, void *, void *);
 M2C_UNK func_000C8AB8(M2C_UNK, M2C_UNK);
 s32 func_000C8AD0(void);
 void func_000C8B50(void);
@@ -8465,6 +8485,7 @@ void func_000D5CFC(float fparg0);
 #if FW_VERSION == 100
 float func_000D5D08(void);
 #endif
+void func_000D5D14(paf::PhTimer *, int, float, float);
 void func_000D60F4(s32 arg0);
 void func_000D6360(M2C_UNK **arg0);
 void func_000D6370(M2C_UNK **arg0);
