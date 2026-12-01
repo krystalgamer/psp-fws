@@ -123,7 +123,7 @@ s32 sceUtilityEnd(void) {
 }
 #endif
 
-#if FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150
+#if FW_VERSION >= 102 && FW_VERSION < 152
 s32 sceUtilityEnd(void) {
     sceKernelUnregisterSysEventHandler(&D_00004FC0_v150);
     return 0;
@@ -339,7 +339,7 @@ s32 func_000001B8(const char *path, s32 mpid)
 }
 #endif
 
-#if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 250)
+#if FW_VERSION >= 102 && FW_VERSION < 250
 s32 func_000001B8(const char *path, s32 mpid)
 {
     s32 ret;
@@ -364,10 +364,6 @@ s32 func_000001B8(const char *path, s32 mpid)
         return modid;
     return modid;
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/utility", func_000001B8);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -409,9 +405,52 @@ s32 func_0000027C(const char *path, s32 mpid)
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/utility", func_000001E4);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_000001E4(SceUID modid)
+{
+    s32 ret;
+    struct {
+        u32 size;
+        u32 mpidstack;
+        u32 stacksize;
+        s32 priority;
+        u32 attribute;
+    } sopt;
+    s32 status;
 
+    sopt.size = 0x14;
+    sopt.mpidstack = 5;
+    sopt.stacksize = 0x1000;
+    sopt.priority = ((struct { u8 pad[0x10]; s32 prio; } *)D_0000510C)->prio;
+    sopt.attribute = 0;
+    ret = sceKernelStartModule(modid, 0, NULL, &status, &sopt);
+    if (ret < 0)
+        return ret;
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 201
+INCLUDE_ASM("nonmatchings/utility", func_000001E4);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_00000280(const char *path, s32 mpid)
+{
+    SceUID modid;
+    s32 ret;
+
+    modid = func_000001B8(path, mpid);
+    if (modid < 0)
+        return modid;
+    ret = func_000001E4(modid);
+    if (ret < 0)
+        return ret;
+    return modid;
+}
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/utility", func_00000280);
 #endif
 
@@ -745,7 +784,7 @@ s32 func_00000C08(s32 mode, s32 speed)
 }
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 func_00000C08(s32 mode, s32 speed)
 {
     D_00005110 = speed;
@@ -759,8 +798,32 @@ s32 func_00000C08(s32 mode, s32 speed)
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/utility", func_00000C08);
+#if FW_VERSION == 150
+s32 func_00000C08(s32 mode, s32 speed)
+{
+    D_00005150 = speed;
+    if (D_00005100 != mode)
+        return 0x80110005;
+    if (D_00005104 != 2)
+        return 0x80110001;
+    sceKernelSetEventFlag(D_00005138_v150, 0x10);
+    sceKernelWaitEventFlag(D_00005138_v150, 0x20, 0x20, NULL, NULL);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 250
+s32 func_00000C08(s32 mode, s32 speed)
+{
+    D_00005150 = speed;
+    if (D_00005100 != mode)
+        return 0x80110005;
+    if (D_00005104 != 2)
+        return 0x80110001;
+    sceKernelSetEventFlag(D_00005138_v152, 0x10);
+    sceKernelWaitEventFlag(D_00005138_v152, 0x20, 0x20, NULL, NULL);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -805,18 +868,7 @@ s32 sceUtility_private_17CB4D96(void) {
 }
 #endif
 
-#if FW_VERSION == 103
-s32 sceUtility_private_17CB4D96(void) {
-    s32 sp0;
-
-    sp0 = func_000011D4();
-    sceKernelWaitEventFlag(D_00005138_v150, 1U, 0x20, NULL, NULL);
-    func_00001200(sp0);
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 102 || FW_VERSION == 150
+#if FW_VERSION >= 102 && FW_VERSION < 152
 s32 sceUtility_private_17CB4D96(void) {
     s32 sp0;
 
@@ -838,7 +890,7 @@ s32 sceUtility_private_EE7AC503(void) {
 }
 #endif
 
-#if FW_VERSION == 102 || FW_VERSION == 150
+#if FW_VERSION >= 102 && FW_VERSION < 152
 s32 sceUtility_private_EE7AC503(void) {
     s32 sp0;
 
@@ -847,31 +899,7 @@ s32 sceUtility_private_EE7AC503(void) {
     func_00001200(sp0);
     return 0;
 }
-#endif
 
-#if FW_VERSION == 103
-s32 sceUtility_private_EE7AC503(void) {
-    s32 sp0;
-
-    sp0 = func_000011D4();
-    sceKernelSetEventFlag(D_00005138_v150, 2U);
-    func_00001200(sp0);
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 102 || FW_VERSION == 150
-s32 sceUtility_private_5FF96ED3(void) {
-    s32 sp0;
-
-    sp0 = func_000011D4();
-    sceKernelWaitEventFlag(D_00005138_v150, 4U, 0x20, NULL, NULL);
-    func_00001200(sp0);
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 103
 s32 sceUtility_private_5FF96ED3(void) {
     s32 sp0;
 
@@ -889,20 +917,7 @@ s32 sceUtility_private_9C9DD5BC(void) {
     func_00001200(sp0);
     return 0;
 }
-#endif
 
-#if FW_VERSION == 102 || FW_VERSION == 150
-s32 sceUtility_private_9C9DD5BC(void) {
-    s32 sp0;
-
-    sp0 = func_000011D4();
-    sceKernelSetEventFlag(D_00005138_v150, 8U);
-    func_00001200(sp0);
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 103
 s32 sceUtility_private_4405BA38(void) {
     s32 sp0;
 
@@ -911,31 +926,7 @@ s32 sceUtility_private_4405BA38(void) {
     func_00001200(sp0);
     return 0;
 }
-#endif
 
-#if FW_VERSION == 102 || FW_VERSION == 150
-s32 sceUtility_private_4405BA38(void) {
-    s32 sp0;
-
-    sp0 = func_000011D4();
-    sceKernelWaitEventFlag(D_00005138_v150, 0x10U, 0x20, NULL, NULL);
-    func_00001200(sp0);
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 103
-s32 sceUtility_private_1DFA62EF(void) {
-    s32 sp0;
-
-    sp0 = func_000011D4();
-    sceKernelSetEventFlag(D_00005138_v150, 0x20U);
-    func_00001200(sp0);
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 102 || FW_VERSION == 150
 s32 sceUtility_private_1DFA62EF(void) {
     s32 sp0;
 
@@ -1056,49 +1047,7 @@ s32 sceUtilityDialogSetThreadId(s32 thid)
 }
 #endif
 
-#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
-s32 sceUtilityDialogLoadModule(const char *name, s32 flags, void *opt)
-{
-    u32 k1;
-    const char *path;
-    s32 ret;
-
-    k1 = func_000011D4();
-    path = 0;
-    switch (name[0]) {
-    case 'o':
-        if (strcmp(name, "osk_plugin") == 0)
-            path = "flash0:/vsh/module/osk_plugin.prx";
-        break;
-    case 's':
-        if (strcmp(name, "system_plugin") == 0)
-            path = "flash0:/vsh/module/system_plugin.prx";
-        else if (strcmp(name, "savedata_utility") == 0)
-            path = "flash0:/vsh/module/savedata_utility.prx";
-        else if (strcmp(name, "savedata_auto_dialog") == 0)
-            path = "flash0:/vsh/module/savedata_auto_dialog.prx";
-        break;
-    case 'n':
-        if (strcmp(name, "netconf_plugin") == 0)
-            path = "flash0:/vsh/module/netconf_plugin.prx";
-        else if (strcmp(name, "netplay_server_utility") == 0)
-            path = "flash0:/vsh/module/netplay_server_utility.prx";
-        break;
-    case 'm':
-        if (strcmp(name, "msgdialog_plugin") == 0)
-            path = "flash0:/vsh/module/msgdialog_plugin.prx";
-        break;
-    }
-    if (path != 0)
-        ret = sceKernelLoadModule(path, flags, opt);
-    else
-        ret = 0x80010002;
-    func_00001200(k1);
-    return ret;
-}
-#endif
-
-#if FW_VERSION == 103
+#if FW_VERSION < 201
 s32 sceUtilityDialogLoadModule(const char *name, s32 flags, void *opt)
 {
     u32 k1;
@@ -1193,9 +1142,27 @@ INCLUDE_ASM("nonmatchings/utility", sceUtilityDialogLoadModule);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/utility", sceUtilityDialogPowerLock);
+s32 sceUtilityDialogPowerLock(s32 type)
+{
+    u32 k1;
+    s32 ret;
 
-INCLUDE_ASM("nonmatchings/utility", sceUtilityDialogPowerUnlock);
+    k1 = func_000011D4();
+    ret = sceKernelPowerLock(type);
+    func_00001200(k1);
+    return ret;
+}
+
+s32 sceUtilityDialogPowerUnlock(s32 type)
+{
+    u32 k1;
+    s32 ret;
+
+    k1 = func_000011D4();
+    ret = sceKernelPowerUnlock(type);
+    func_00001200(k1);
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/utility", func_000013BC);
 #endif
@@ -2733,13 +2700,49 @@ s32 sceUtilityGameSharingGetStatus(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/utility", sceNetplayDialogInitStart);
+s32 sceNetplayDialogInitStart(void *param)
+{
+    u32 k1;
+    s32 ret;
 
-INCLUDE_ASM("nonmatchings/utility", sceNetplayDialogShutdownStart);
+    k1 = func_00001AD0();
+    ret = func_00000458(3, param);
+    func_00001AFC(k1);
+    return ret;
+}
 
-INCLUDE_ASM("nonmatchings/utility", sceNetplayDialogUpdate);
+s32 sceNetplayDialogShutdownStart(void)
+{
+    u32 k1;
+    s32 ret;
 
-INCLUDE_ASM("nonmatchings/utility", sceNetplayDialogGetStatus);
+    k1 = func_00001AD0();
+    ret = func_00000A78(3);
+    func_00001AFC(k1);
+    return ret;
+}
+
+s32 sceNetplayDialogUpdate(s32 speed)
+{
+    u32 k1;
+    s32 ret;
+
+    k1 = func_00001AD0();
+    ret = func_00000C08(3, speed);
+    func_00001AFC(k1);
+    return ret;
+}
+
+s32 sceNetplayDialogGetStatus(void)
+{
+    u32 k1;
+    s32 ret;
+
+    k1 = func_00001AD0();
+    ret = func_00000D08(3);
+    func_00001AFC(k1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 150

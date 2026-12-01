@@ -383,10 +383,26 @@ M2C_UNK sceKernelUnregisterSysEventHandler(M2C_UNK *);
 s32 sceKernelWaitEventFlag(s32, u32, s32, void *, void *);
 s32 sceKernelWaitSema(s32, s32, void *);
 s32 sceKernelWaitThreadEnd(s32, void *);
+#if FW_VERSION < 250
+s32 sceNetplayDialogGetStatus(void);
+#else
 void sceNetplayDialogGetStatus(void);
+#endif
+#if FW_VERSION < 250
+s32 sceNetplayDialogInitStart(void *param);
+#else
 void sceNetplayDialogInitStart(void);
+#endif
+#if FW_VERSION < 250
+s32 sceNetplayDialogShutdownStart(void);
+#else
 void sceNetplayDialogShutdownStart(void);
+#endif
+#if FW_VERSION < 250
+s32 sceNetplayDialogUpdate(s32 speed);
+#else
 void sceNetplayDialogUpdate(void);
+#endif
 #if FW_VERSION == 352
 s32 sceRegCloseCategory(u32);
 #endif
