@@ -22,7 +22,20 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000013A8);
 
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000011EC);
 
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_0000123C);
+VStr &VStr::operator=(const VStr &o) {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (o.len == 0) {
+        this->buf = &PRX_ZERO;
+        this->len = 0;
+    } else {
+        this->buf = (char *) sce_paf_private_malloc2(o.len + 1);
+        this->len = o.len;
+        sce_paf_private_memcpy(this->buf, o.buf, this->len + 1);
+    }
+    return *this;
+}
 
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00001544);
 
