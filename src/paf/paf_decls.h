@@ -762,6 +762,28 @@ public:
 namespace paf {
 class Framework {
 public:
+    class InitParam {
+    public:
+        InitParam();
+        s32 unk0;
+        s32 unk4;
+        s32 unk8;
+        s32 unkC;
+        s32 unk10;
+        s32 unk14;
+        s32 unk18;
+        s32 unk1C;
+        s32 unk20;
+        s32 unk24;
+        s32 unk28;
+        s32 unk2C;
+        s32 unk30;
+        s32 unk34;
+        s32 unk38;
+        s32 unk3C;
+        s32 unk40;
+        s32 unk44;
+    };
     s32 Instance();
     int Begin(int);
     int End(int);
@@ -6102,9 +6124,6 @@ struct CriticalSection {
 struct DateTime {
     void *vptr;
 };
-struct Framework {
-    void *vptr;
-};
 struct Image {
     void *vptr;
 };
@@ -7355,6 +7374,7 @@ void func_000274C4(struct Unk_func_000274C4_0 *arg0, s32 arg1);
 void func_00027584(struct Unk_func_00027584_0 *arg0, s32 arg1);
 void func_00027644(struct Unk_func_00027644_0 *arg0, s32 arg1);
 void func_0002770C(struct Unk_func_0002770C_0 *arg0, s32 arg1);
+void func_000277C8(void *, void *);
 M2C_UNK func_000278D0(void *, s32);
 void func_00027A24(struct Unk_func_00027A24_0 *arg0);
 M2C_UNK func_00027AE4(...);
@@ -7410,6 +7430,7 @@ void func_0002D4B8(s32 arg0, s32 *arg1, s32 **arg2);
 s32 func_0002D524(s32 arg0, s32 arg1);
 s32 func_0002D538(s32 arg0, s32 arg1);
 M2C_UNK *func_0002D56C(void);
+void func_0002DC70(void *, PSJSContext const *);
 s32 func_0002DCE0(s32 arg0, s32 arg1);
 M2C_UNK *func_0002DD08(void);
 void func_0002E200(struct Unk_func_0002E200_0 *arg0);

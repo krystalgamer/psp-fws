@@ -1666,7 +1666,14 @@ void PSJSContext::SetHeapIsEmptyCallback(void (*cb)(void *), void *arg) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_00DD54", _Z26PSJS_BuildValueImpl_ObjectRK11PSJSContext);
+// symbol: _Z26PSJS_BuildValueImpl_ObjectRK11PSJSContext
+
+PSJSValueImpl *PSJS_BuildValueImpl_Object(PSJSContext const &ctx) {
+    void *obj = PSJSObject::operator new(0x1C);
+
+    func_0002B024(obj, &ctx);
+    return PSJSValueImpl::NewFromPool(ctx, (PSJSObject *) obj);
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", _Z25PSJS_BuildValueImpl_ArrayRK11PSJSContextiP9PSJSValue);
 
@@ -1696,7 +1703,30 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001B4D0);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", _Z31PSJS_BuildValue_TemporaryObjectRK11PSJSContext);
 
-INCLUDE_ASM("nonmatchings/pafmini_00DD54", _Z33PSJS_RecycleValue_TemporaryObjectRK11PSJSContextR9PSJSValue);
+// symbol: _Z33PSJS_RecycleValue_TemporaryObjectRK11PSJSContextR9PSJSValue
+void PSJS_RecycleValue_TemporaryObject(PSJSContext const &ctx, PSJSValue &v) {
+    u8 *c = *(u8 **) &ctx;
+    u8 *pool;
+    PSJSValueImpl *impl;
+
+    if (c == 0) {
+        return;
+    }
+    pool = c + 0x94;
+    if (*(u32 *) (pool + 4) >= 5) {
+        return;
+    }
+    impl = v.impl;
+    if (impl != 0) {
+        if (impl->refCount != 1) {
+            return;
+        }
+        func_0002B5E0(impl->type == 9 ? (s32) impl->obj : 0);
+    } else {
+        func_0002B5E0(0);
+    }
+    func_00021250(pool, &v);
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001B6A8);
 #endif

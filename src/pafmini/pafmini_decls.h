@@ -3181,6 +3181,7 @@ public:
     PSJSAttrMap attrs;
     PSJSValue proto;
     PSJSContext const *context;
+    static void *operator new(unsigned int);
 };
 class PSJSPage {
 public:
@@ -3234,6 +3235,28 @@ public:
 namespace paf {
 class Framework {
 public:
+    class InitParam {
+    public:
+        InitParam();
+        s32 unk0;
+        s32 unk4;
+        s32 unk8;
+        s32 unkC;
+        s32 unk10;
+        s32 unk14;
+        s32 unk18;
+        s32 unk1C;
+        s32 unk20;
+        s32 unk24;
+        s32 unk28;
+        s32 unk2C;
+        s32 unk30;
+        s32 unk34;
+        s32 unk38;
+        s32 unk3C;
+        s32 unk40;
+        s32 unk44;
+    };
     s32 Instance();
     int Begin(int);
     int End(int);
@@ -3688,7 +3711,7 @@ void PSJS_ExecFunc(PSJSContext const&, PSJSValue const&, PSJSValue&, int, PSJSVa
 void PSJS_InternalExecFunc(PSJSContext const&, PSJSValue const&, PSJSValue&, int, PSJSValue*, PSJSValue*);
 void PSJS_BuildValueImpl_Array(PSJSContext const&, int, PSJSValue*);
 void PSJS_BuildValueImpl_Error(PSJSContext const&, PSJS_EXCEPTION_TYPE, char const*);
-void PSJS_BuildValueImpl_Object(PSJSContext const&);
+PSJSValueImpl *PSJS_BuildValueImpl_Object(PSJSContext const&);
 void PSJS_BuildValue_TemporaryObject(PSJSContext const&);
 void PSJS_RecycleValue_TemporaryObject(PSJSContext const&, PSJSValue&);
 void PSJS_Exec(PSJSContext const&);
@@ -4257,9 +4280,6 @@ struct CriticalSection {
     void *vptr;
 };
 struct DateTime {
-    void *vptr;
-};
-struct Framework {
     void *vptr;
 };
 struct Image {
@@ -5641,6 +5661,7 @@ s32 func_00021064(struct Unk_func_00021064_0 *arg0);
 s32 func_00021090(s32, s32, s32, s32, s32, s32, s32);
 void func_000210CC(void *arg0, s32 arg1);
 void func_00021194(void *arg0, s32 arg1);
+void func_00021250(void *, void *);
 void func_000214B0(void *arg0);
 void func_00021570(void *arg0);
 s32 func_00021580(void);
@@ -5709,6 +5730,7 @@ s32 func_0002A0C0(s32, s32, s32, s32);
 s32 func_0002A298(s32, s32);
 s32 func_0002A8E0(s32 arg0, s32 arg1);
 s32 *func_0002A928(void);
+void func_0002B024(void *, PSJSContext const *);
 s32 func_0002B094(s32 arg0, s32 arg1);
 s32 *func_0002B0BC(void);
 void func_0002B5E0(s32 arg0);

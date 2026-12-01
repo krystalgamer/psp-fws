@@ -1,5 +1,5 @@
 /* lang: c++ */
-/* cflags: -Os */
+/* cflags: -O2 */
 #include "common.h"
 #include "pafmini_decls.h"
 
@@ -121,7 +121,22 @@ INCLUDE_RODATA("nonmatchings/pafmini_00CC38", D_000D1A0C);
 INCLUDE_RODATA("nonmatchings/pafmini_00CC38", D_000D1A24);
 #endif
 
+#if FW_VERSION < 250
+void *paf::Module::GetInterface(int id) const {
+    PafMapRef it(0);
+    PafMapRef tmp;
+
+    func_0000C528((s32 *) &tmp, (s32) (*(u8 **) this + 0x10), (s32) &id);
+    it = tmp;
+    if (it.node != 0) {
+        return (void *) it.node[4];
+    }
+    sce_paf_private_printf("Error: interface version %d not found.\n", id);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00CC38", _ZNK3paf6Module12GetInterfaceEi);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00CC38", func_0000DC68);
 

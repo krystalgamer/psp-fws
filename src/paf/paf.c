@@ -131,7 +131,30 @@ INCLUDE_ASM("nonmatchings/paf", func_000002CC);
 INCLUDE_ASM("nonmatchings/paf", func_00000358);
 #endif
 
+#if FW_VERSION == 100
+paf::Framework::InitParam::InitParam() {
+    unk0 = 1;
+    unk4 = 0x10000;
+    unk8 = 0x400000;
+    unkC = 0x80000;
+    unk10 = 0;
+    unk14 = 0x32;
+    unk18 = 0x4000000;
+    unk1C = 0x200000;
+    unk20 = 0;
+    unk24 = 0;
+    unk28 = 0;
+    unk2C = 0;
+    unk30 = 0x40000;
+    unk34 = 0;
+    unk38 = 2;
+    unk3C = 0x4000;
+    unk40 = 0x42;
+    unk44 = 0x10;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf9Framework9InitParamC1Ev);
+#endif
 
 void func_00000480(struct Unk_func_00000480_0 *arg0) {
     arg0->unk0 = 0;

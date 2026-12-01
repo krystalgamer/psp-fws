@@ -1,19 +1,15 @@
 /* lang: c++ */
-/* cflags: -O1 */
+/* cflags: -O2 */
 #include "common.h"
 #include "paf_decls.h"
 
 #if FW_VERSION < 282
-void PSJSContext::SetHeapIsEmptyCallback(void (*cxxp1)(void*), void* cxxp2) {
-    void **arg0 = (void **) this;
-    s32 arg1 = (s32) cxxp1;
-    s32 arg2 = (s32) cxxp2;
-    void *temp_a0;
+void PSJSContext::SetHeapIsEmptyCallback(void (*cb)(void*), void* arg) {
+    u8 *impl = *(u8 **) this;
 
-    temp_a0 = *arg0;
-    if (temp_a0 != NULL) {
-        M2C_FIELD(temp_a0, s32 *, (0xAC + LAYOUT_200_P8)) = arg2;
-        M2C_FIELD(temp_a0, s32 *, (0xA8 + LAYOUT_200_P8)) = arg1;
+    if (impl != NULL) {
+        *(void (**)(void*)) (impl + 0xA8 + LAYOUT_200_P8) = cb;
+        *(void **) (impl + 0xAC + LAYOUT_200_P8) = arg;
     }
 }
 #endif
@@ -33,8 +29,8 @@ void PSJSContext::SetHeapIsEmptyCallback(void (*cxxp1)(void*), void* cxxp2) {
 
     temp_a0 = *arg0;
     if (temp_a0 != NULL) {
-        temp_a0->unkB4 = arg2;
         temp_a0->unkB0 = arg1;
+        temp_a0->unkB4 = arg2;
     }
 }
 
@@ -46,8 +42,8 @@ void PSJSContext::SetStdOutCallback(void (*cxxp1)(unsigned short const*, int, vo
 
     temp_a0 = *arg0;
     if (temp_a0 != NULL) {
-        temp_a0->unkBC = arg2;
         temp_a0->unkB8 = arg1;
+        temp_a0->unkBC = arg2;
     }
 }
 
@@ -59,8 +55,8 @@ void PSJSContext::SetStdErrCallback(void (*cxxp1)(unsigned short const*, int, vo
 
     temp_a0 = *arg0;
     if (temp_a0 != NULL) {
-        temp_a0->unkC4 = arg2;
         temp_a0->unkC0 = arg1;
+        temp_a0->unkC4 = arg2;
     }
 }
 #endif
@@ -79,9 +75,9 @@ void PSJSContext::SetExecMonitorCallback(unsigned int cxxp1, bool (*cxxp2)(bool,
 
     temp_a0 = *arg0;
     if (temp_a0 != NULL) {
-        temp_a0->unkCC = arg3;
         temp_a0->unkD0 = arg1;
         temp_a0->unkC8 = arg2;
+        temp_a0->unkCC = arg3;
     }
 }
 #endif
@@ -90,7 +86,14 @@ void PSJSContext::SetExecMonitorCallback(unsigned int cxxp1, bool (*cxxp2)(bool,
 INCLUDE_ASM("nonmatchings/paf_01C19C", _ZN11PSJSContext12SetExceptionERK9PSJSValue);
 #endif
 
-INCLUDE_ASM("nonmatchings/paf_01C19C", _Z26PSJS_BuildValueImpl_ObjectRK11PSJSContext);
+// symbol: _Z26PSJS_BuildValueImpl_ObjectRK11PSJSContext
+
+PSJSValueImpl *PSJS_BuildValueImpl_Object(PSJSContext const &ctx) {
+    void *obj = PSJSObject::operator new(0x1C);
+
+    func_0002DC70(obj, &ctx);
+    return PSJSValueImpl::NewFromPool(ctx, (PSJSObject *) obj);
+}
 
 INCLUDE_ASM("nonmatchings/paf_01C19C", _Z25PSJS_BuildValueImpl_ArrayRK11PSJSContextiP9PSJSValue);
 
@@ -152,7 +155,34 @@ INCLUDE_ASM("nonmatchings/paf_01C19C", func_0001BBB4);
 
 INCLUDE_ASM("nonmatchings/paf_01C19C", _Z31PSJS_BuildValue_TemporaryObjectRK11PSJSContext);
 
+#if FW_VERSION < 200
+// symbol: _Z33PSJS_RecycleValue_TemporaryObjectRK11PSJSContextR9PSJSValue
+void PSJS_RecycleValue_TemporaryObject(PSJSContext const &ctx, PSJSValue &v) {
+    u8 *c = *(u8 **) &ctx;
+    u8 *pool;
+    PSJSValueImpl *impl;
+
+    if (c == 0) {
+        return;
+    }
+    pool = c + 0x94;
+    if (*(u32 *) (pool + 4) >= 5) {
+        return;
+    }
+    impl = v.impl;
+    if (impl != 0) {
+        if (impl->refCount != 1) {
+            return;
+        }
+        func_0002E248(impl->type == 9 ? (s32) impl->obj : 0);
+    } else {
+        func_0002E248(0);
+    }
+    func_000277C8(pool, &v);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_01C19C", _Z33PSJS_RecycleValue_TemporaryObjectRK11PSJSContextR9PSJSValue);
+#endif
 
 #if FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_01C19C", func_0001BD8C);
