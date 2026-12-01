@@ -5,9 +5,26 @@
 #include "m2c_macros.h"
 
 typedef struct {
+    u32 h[4];
+    u32 pad;
+    u16 usRemains;
+    u16 usComputed;
+    u64 ullTotalLen;
+    u8 buf[64];
+} SceKernelUtilsMd5Context;
+
+typedef struct {
     u32 count;
     u32 state[624];
 } SceKernelUtilsMt19937Context;
+
+typedef struct {
+    u32 h[5];
+    u16 usRemains;
+    u16 usComputed;
+    u64 ullTotalLen;
+    u8 buf[64];
+} SceKernelUtilsSha1Context;
 
 typedef struct {
     u32 time;
@@ -64,6 +81,8 @@ void func_000008F0(void *addr, u32 size);
 void func_00000AFC(void *addr, u32 size);
 void func_00000BE4(void *addr, u32 size);
 s32 func_000010E0(void);
+void func_00001830(SceKernelUtilsMd5Context *ctx, u8 *block);
+void func_00001B70(u8 *data, u32 size, u8 *digest);
 s32 func_000026B4(void);
 int printf(const char *fmt, ...);
 void sceKernelAssert(s32 test, s32 lvl);
@@ -77,9 +96,13 @@ void sceKernelSetGPIMask(s32 arg0, s32 arg1);
 void sceKernelSetGPOMask(s32 arg0, s32 arg1);
 s32 sceKernelSetPrimarySyscallHandler(s32 num, void *handler);
 SceSm1Ops *sceKernelSm1ReferOperations(void);
+s32 sceKernelUtilsMd5BlockInit(SceKernelUtilsMd5Context *ctx);
+s32 sceKernelUtilsMd5BlockResult(SceKernelUtilsMd5Context *ctx, u8 *digest);
+s32 sceKernelUtilsMd5BlockUpdate(SceKernelUtilsMd5Context *ctx, u8 *data, u32 size);
 u32 sceKernelUtilsMt19937UInt(void *ctx);
 void sceUtilsKernelDcacheWBinvRange(void *addr, u32 size);
 char *strncpy(char *dst, const char *src, u32 n);
 void *u_memcpy(void *d, const void *s, u32 n) __asm__("memcpy");
+void *u_memset(void *d, int c, u32 n) __asm__("memset");
 
 #endif
