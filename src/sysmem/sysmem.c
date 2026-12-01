@@ -614,9 +614,35 @@ SceSysmemMemoryPartition *MpidToCB(s32 mpid) {
 }
 #endif
 
-#if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysmem", AddrToCB);
+#if FW_VERSION < 150
+SceSysmemMemoryPartition *AddrToCB(u32 addr)
+{
+    SceSysmemMemoryPartition *part;
+    u32 a;
 
+    partitionAssert(addr != 0, D_0000AED8, "AddrToCB", 126);
+    part = g_MemInfo_partList;
+    a = addr & 0x1FFFFFFF;
+    while (1) {
+        if (part == NULL) {
+            Kprintf(D_0000AF04, "AddrToCB", 132, addr);
+            partitionAssert(0, D_0000AED8, "AddrToCB", 133);
+            return NULL;
+        }
+        if (a >= (part->addr & 0x1FFFFFFF) && a < ((part->addr + part->size) & 0x1FFFFFFF))
+            break;
+        part = part->next;
+    }
+    partitionAssert(part != NULL, D_0000AED8, "AddrToCB", 140);
+    return part;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/sysmem", AddrToCB);
+#endif
+
+#if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/sysmem", D_0000AED8);
 
 INCLUDE_RODATA("nonmatchings/sysmem", D_0000AEE4);
