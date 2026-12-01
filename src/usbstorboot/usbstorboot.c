@@ -372,7 +372,9 @@ s32 func_000012B4(u8 *sense) {
     sceKernelCpuResumeIntr(intr);
     return 0;
 }
-#elif FW_VERSION < 282
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 s32 func_000012B4(u8 *sense) {
     SceUsbstorBoot *sb = &D_00001F20;
     s32 intr;
@@ -401,11 +403,11 @@ s32 func_000012B4(u8 *sense) {
     sceKernelCpuResumeIntr(intr);
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/usbstorboot", func_000012B4);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 282
+INCLUDE_ASM("nonmatchings/usbstorboot", func_000012B4);
+#else
 s32 func_0000137C(u8 *sense) {
     SceUsbstorBoot *sb = &D_00001F20;
     s32 intr;
@@ -432,7 +434,9 @@ s32 func_0000137C(u8 *sense) {
     sceKernelCpuResumeIntr(intr);
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/usbstorboot", func_0000137C);
 #endif
 
@@ -446,7 +450,48 @@ INCLUDE_ASM("nonmatchings/usbstorboot", func_000013F0);
 INCLUDE_ASM("nonmatchings/usbstorboot", func_000014CC);
 #endif
 
+#if FW_VERSION == 100
+s32 func_00001754(void) {
+    SceUsbstorBoot *sb = &D_00001F20;
+    u32 bits;
+
+    while (1) {
+        if (sceKernelWaitEventFlag(sb->evf, 5, 1, &bits, NULL) < 0)
+            return 1;
+        if (bits & 1) {
+            sb->state = sceSemawm_6FEA0A45(sb->unk44, sb->arg0, sb->arg1);
+            sceKernelClearEventFlag(sb->evf, ~1);
+            sceKernelSetEventFlag(sb->evf, 2);
+        } else if (bits & 4) {
+            if (sb->notifyEvf > 0)
+                sceKernelSetEventFlag(sb->notifyEvf, 4);
+            func_0000005C();
+            sb->flags &= ~0x10;
+            sceKernelClearEventFlag(sb->evf, ~4);
+        }
+    }
+}
+#elif FW_VERSION < 282
+s32 func_00001754(void) {
+    SceUsbstorBoot *sb = &D_00001F20;
+    u32 bits;
+
+    while (1) {
+        if (sceKernelWaitEventFlag(sb->evf, 5, 0x21, &bits, NULL) < 0)
+            return 1;
+        if (bits & 1) {
+            sb->state = sceSemawm_6FEA0A45(sb->unk44, sb->arg0, sb->arg1);
+            sceKernelSetEventFlag(sb->evf, 2);
+        } else if (bits & 4) {
+            if (sb->notifyEvf > 0)
+                sceKernelSetEventFlag(sb->notifyEvf, 4);
+            sb->flags &= ~0x10;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstorboot", func_00001754);
+#endif
 
 #if FW_VERSION >= 302
 INCLUDE_ASM("nonmatchings/usbstorboot", func_00001834);
