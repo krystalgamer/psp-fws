@@ -104,6 +104,8 @@ typedef struct SceIoStat { u8 pad[0x58]; } SceIoStat;
 /* an open system file and its index (1.00 layout) */
 typedef struct SysFile100 { u8 ok; s32 fd; s32 index; s32 unkC; } SysFile100;
 
+typedef struct SysIndexEntry { u8 raw[0x10]; } SysIndexEntry;
+
 /* an output callback: fn(ctx, buf, n) returns the bytes written */
 typedef struct SysWriter { s32 (*fn)(s32, s32, s32); s32 ctx; } SysWriter;
 
@@ -226,7 +228,7 @@ void func_000024A0(void *arg0);
 void func_000024F8(void *arg0);
 void func_00002790(s32 arg0, s32 arg1, s32 arg2);
 s32 func_00004514(void *arg0, void *arg1, s32 arg2, u32 arg3);
-s32 func_00004C88(void *, s32 *);
+void func_00004C88(void *arg0, s32 *arg1);
 void func_00005278(u16 *arg0, s32 arg1, s32 arg2);
 u32 func_000052C0(void *arg0, s32 arg1, u32 arg2);
 s32 func_000053A4(SysWriter *arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -244,7 +246,7 @@ s32 func_00006F48(void *arg0);
 s32 func_0000719C(void *arg0, void *arg1, u32 arg2);
 char *func_000074EC(char *arg0, s32 *arg1);
 s32 func_000075BC(char *arg0, s32 *arg1);
-void *func_000076C4(void *, s32, s32, s32, s32);
+void *func_000076C4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 func_00007914(s32 arg0);
 void func_00007968(s32 arg0);
 void *func_000079A4(s32 arg0);
@@ -260,7 +262,7 @@ void func_00007F30(s32 arg0, s32 arg1, u32 arg2);
 void func_00008034(s32 arg0, u32 arg1, s32 arg2, s32 (*arg3)(s32, s32));
 s32 func_00008128(void *arg0, s32 arg1);
 void func_000081A4(s32 arg0, u32 arg1, s32 arg2, s32 (*arg3)(s32, s32));
-M2C_UNK func_00008218(s32, s32);
+void func_00008218(s32 arg0, s32 arg1);
 void func_00008378(void);
 M2C_UNK func_000083D0(...);
 s32 func_00008714(void *arg0);
