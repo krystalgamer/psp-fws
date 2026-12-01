@@ -15,8 +15,8 @@ void sce_paf_private_qsort(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 INCLUDE_ASM("nonmatchings/paf_100_14ED3C", sce_paf_private_bsearch);
 
-#if FW_VERSION == 100
 extern "C" int func_0014F078(char c);
+
 int func_0014F078(char c)
 {
     if (sce_paf_private_look_ctype_table(c) & 4)
@@ -25,9 +25,6 @@ int func_0014F078(char c)
         return 9999999;
     return sce_paf_private_tolower(c) - 0x57;
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_100_14ED3C", func_0014F078);
-#endif
 
 INCLUDE_ASM("nonmatchings/paf_100_14ED3C", sce_paf_private_strcat);
 
@@ -51,6 +48,8 @@ INCLUDE_ASM("nonmatchings/paf_100_14ED3C", sce_paf_private_strcasecmp);
 INCLUDE_ASM("nonmatchings/paf_100_14ED3C", sce_paf_private_strcpy);
 
 INCLUDE_ASM("nonmatchings/paf_100_14ED3C", func_0014F3A8);
+
+INCLUDE_ASM("nonmatchings/paf_100_14ED3C", func_0010BB4C);
 
 char *func_0014F444(const char *s, char c) {
     const char *p = s;
@@ -119,6 +118,8 @@ INCLUDE_ASM("nonmatchings/paf_100_14ED3C", func_0010C25C);
 
 INCLUDE_ASM("nonmatchings/paf_100_14ED3C", func_0014FD1C);
 
+INCLUDE_ASM("nonmatchings/paf_100_14ED3C", func_0010C3D4);
+
 INCLUDE_ASM("nonmatchings/paf_100_14ED3C", sce_paf_private_wcschr);
 
 INCLUDE_ASM("nonmatchings/paf_100_14ED3C", sce_paf_private_wcscmp);
@@ -140,6 +141,8 @@ INCLUDE_ASM("nonmatchings/paf_100_14ED3C", func_00150278);
 INCLUDE_ASM("nonmatchings/paf_100_14ED3C", func_0010C948);
 
 INCLUDE_ASM("nonmatchings/paf_100_14ED3C", func_00150318);
+
+INCLUDE_ASM("nonmatchings/paf_100_14ED3C", func_0010CA00);
 
 INCLUDE_ASM("nonmatchings/paf_100_14ED3C", func_001503EC);
 
