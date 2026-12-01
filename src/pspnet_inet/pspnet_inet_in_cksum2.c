@@ -846,7 +846,25 @@ void ip_freef(struct Unk_func_00015654_0 *arg0) {
 #if FW_VERSION >= 151 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00015278);
 
-INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", ip_rtaddr);
+struct in_ifaddr *ip_rtaddr(struct in_addr dst) {
+    struct sockaddr_in *sin;
+
+    sin = (struct sockaddr_in *)&D_0002FF98.ro_dst;
+    if (D_0002FF98.ro_rt == 0 || dst.s_addr != sin->sin_addr.s_addr) {
+        if (D_0002FF98.ro_rt) {
+            RTFREE(D_0002FF98.ro_rt);
+            D_0002FF98.ro_rt = 0;
+        }
+        sin->sin_family = AF_INET;
+        sin->sin_len = sizeof(*sin);
+        sin->sin_addr = dst;
+        rtalloc(&D_0002FF98);
+    }
+    if (D_0002FF98.ro_rt == 0) {
+        return NULL;
+    }
+    return (struct in_ifaddr *)D_0002FF98.ro_rt->rt_ifa;
+}
 #endif
 
 #if FW_VERSION < 151
