@@ -79,7 +79,52 @@ INCLUDE_ASM("nonmatchings/semawm", sceSemawm_4C268535);
 
 INCLUDE_ASM("nonmatchings/semawm", sceSemawm_5B6C204D);
 
-INCLUDE_ASM("nonmatchings/semawm", sceSemawm_6FEA0A45);
+s32 sceSemawm_6FEA0A45(u8 *hdr0, u8 *data0, s32 size)
+{
+    s32 ret;
+    u8 *data;
+    u8 *hdr;
+    u8 *body;
+    u8 key[16];
+    s32 nblk;
+    u8 iv[8];
+    ret = -1;
+    data = data0;
+    hdr = hdr0;
+    body = NULL;
+    nblk = 0;
+    if (hdr0 == NULL || data0 == NULL)
+        return -1;
+    if (size & 0xF) {
+        ret = -1;
+        goto end;
+    }
+    nblk = size / 8;
+    func_00004FC0(hdr, D_00005748, key, 1);
+    {
+        s32 k;
+        u8 *p = iv;
+        for (k = 0; k < 8; k++)
+            p[k] = 0;
+    }
+    if (func_00005390(data, key, data, iv, nblk) < 0) {
+        ret = -1;
+        goto end;
+    }
+    func_00004F1C(key, D_00005748, hdr, 1);
+    {
+        s32 k;
+        u8 *p;
+        p = iv;
+        for (k = 0; k < 8; k++)
+            p[k] = 0;
+    }
+    body = hdr + 8;
+    func_00005064(body, D_00005748, body, iv, 7);
+    ret = 0;
+end:
+    return ret;
+}
 
 s32 func_0000124C(u8 *buf)
 {
@@ -102,9 +147,79 @@ u32 func_0000130C(void)
     return (hi | lo) & 0x7FFFFFFF;
 }
 
-INCLUDE_ASM("nonmatchings/semawm", func_0000139C);
+void func_0000139C(u64 in, u64 *out, u8 *ks)
+{
+    u32 l;
+    u32 r;
+    u32 u;
+    u32 t;
+    l = in >> 32;
+    r = in;
+    DES_PERM_OP(l, r, u, 4, 0x0F0F0F0F);
+    DES_PERM_OP(l, r, u, 16, 0xFFFF);
+    DES_PERM_OP(r, l, u, 2, 0x33333333);
+    DES_PERM_OP(r, l, u, 8, 0x00FF00FF);
+    DES_PERM_OP(l, r, u, 1, 0x55555555);
+    D_ENCRYPT(l, r, 0);
+    D_ENCRYPT(r, l, 1);
+    D_ENCRYPT(l, r, 2);
+    D_ENCRYPT(r, l, 3);
+    D_ENCRYPT(l, r, 4);
+    D_ENCRYPT(r, l, 5);
+    D_ENCRYPT(l, r, 6);
+    D_ENCRYPT(r, l, 7);
+    D_ENCRYPT(l, r, 8);
+    D_ENCRYPT(r, l, 9);
+    D_ENCRYPT(l, r, 10);
+    D_ENCRYPT(r, l, 11);
+    D_ENCRYPT(l, r, 12);
+    D_ENCRYPT(r, l, 13);
+    D_ENCRYPT(l, r, 14);
+    D_ENCRYPT(r, l, 15);
+    DES_PERM_OP(r, l, u, 1, 0x55555555);
+    DES_PERM_OP(l, r, u, 8, 0x00FF00FF);
+    DES_PERM_OP(l, r, u, 2, 0x33333333);
+    DES_PERM_OP(r, l, u, 16, 0xFFFF);
+    DES_PERM_OP(r, l, u, 4, 0x0F0F0F0F);
+    *out = l | ((u64)r << 32);
+}
 
-INCLUDE_ASM("nonmatchings/semawm", func_00002CE0);
+void func_00002CE0(u64 in, u64 *out, u8 *ks)
+{
+    u32 l;
+    u32 r;
+    u32 u;
+    u32 t;
+    l = in >> 32;
+    r = in;
+    DES_PERM_OP(l, r, u, 4, 0x0F0F0F0F);
+    DES_PERM_OP(l, r, u, 16, 0xFFFF);
+    DES_PERM_OP(r, l, u, 2, 0x33333333);
+    DES_PERM_OP(r, l, u, 8, 0x00FF00FF);
+    DES_PERM_OP(l, r, u, 1, 0x55555555);
+    D_ENCRYPT(l, r, 15);
+    D_ENCRYPT(r, l, 14);
+    D_ENCRYPT(l, r, 13);
+    D_ENCRYPT(r, l, 12);
+    D_ENCRYPT(l, r, 11);
+    D_ENCRYPT(r, l, 10);
+    D_ENCRYPT(l, r, 9);
+    D_ENCRYPT(r, l, 8);
+    D_ENCRYPT(l, r, 7);
+    D_ENCRYPT(r, l, 6);
+    D_ENCRYPT(l, r, 5);
+    D_ENCRYPT(r, l, 4);
+    D_ENCRYPT(l, r, 3);
+    D_ENCRYPT(r, l, 2);
+    D_ENCRYPT(l, r, 1);
+    D_ENCRYPT(r, l, 0);
+    DES_PERM_OP(r, l, u, 1, 0x55555555);
+    DES_PERM_OP(l, r, u, 8, 0x00FF00FF);
+    DES_PERM_OP(l, r, u, 2, 0x33333333);
+    DES_PERM_OP(r, l, u, 16, 0xFFFF);
+    DES_PERM_OP(r, l, u, 4, 0x0F0F0F0F);
+    *out = l | ((u64)r << 32);
+}
 
 u32 func_00004624(u32 a, s32 n)
 {
@@ -113,7 +228,37 @@ u32 func_00004624(u32 a, s32 n)
     return (a >> 26) | (a << 2);
 }
 
-INCLUDE_ASM("nonmatchings/semawm", func_00004690);
+void func_00004690(u64 key, u8 *ks)
+{
+    s32 i;
+    u32 c;
+    u32 d;
+    u32 s;
+    u32 t;
+    c = key >> 32;
+    d = key;
+    DES_PERM_OP(d, c, s, 4, 0x0F0F0F0F);
+    HPERM_OP(c, s, -2, 0xCCCC0000);
+    HPERM_OP(d, s, -2, 0xCCCC0000);
+    DES_PERM_OP(d, c, s, 1, 0x55555555);
+    DES_PERM_OP(c, d, s, 8, 0x00FF00FF);
+    DES_PERM_OP(d, c, s, 1, 0x55555555);
+    HPERM_OP(c, s, 12, 0xF0F0F0F0);
+    HPERM_OP(d, s, 12, 0xF0F0F0F0);
+    d = ((d & 0x00FFFFFF) << 4) | ((c & 0x0F000000) >> 24);
+    c = ((c & 0xFF) << 20) | ((c & 0xFF00) << 4) | ((c & 0xFF0000) >> 12) | ((c & 0xF0000000) >> 28);
+    for (i = 0; i < 16; i++) {
+        c = func_00004624(c, D_0000576C[i]);
+        d = func_00004624(d, D_0000576C[i]);
+        s = D_00005F7C[(c >> 22) & 0x3F] | D_0000607C[((c >> 16) & 0x30) | ((c >> 15) & 0xF)] |
+            D_0000617C[((c >> 9) & 0x3C) | ((c >> 8) & 0x3)] |
+            D_0000627C[((c >> 2) & 0x20) | ((c >> 1) & 0x18) | (c & 0x7)];
+        t = D_0000637C[(d >> 22) & 0x3F] | D_0000647C[((d >> 15) & 0x30) | ((d >> 14) & 0xF)] |
+            D_0000657C[(d >> 7) & 0x3F] | D_0000667C[((d >> 1) & 0x3C) | (d & 0x3)];
+        ((u64 *)ks)[i] = (((u64)s << 32) & 0xFFFF000000000000ULL) | (((u64)t << 16) & 0x0000FFFF00000000ULL) |
+                         (((u64)s << 16) & 0xFFFF0000ULL) | ((u64)t & 0xFFFF);
+    }
+}
 
 void func_00004BEC(u8 *key, u8 *ks)
 {
