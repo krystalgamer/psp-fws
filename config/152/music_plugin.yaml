@@ -57,6 +57,7 @@ segments:
       - [0xA4, c, music_plugin_crtbegin]
       - [0x18C, c, music_plugin]
       - [0x1FCFC, c, music_plugin_0001E7E0]
+      - [0x22630, c, music_plugin_021094]
       - [0x257A4, c, music_plugin_00024250]
       - [0x2A664, c, music_plugin_00029198]
       - [0x38A24, c, music_plugin_000363AC]
@@ -104,7 +105,7 @@ segments:
       - { start: 0x5EE60, type: rodata, name: jcr, linker_section: .jcr }
       - { start: 0x5EE64, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - [0x5EE98, .rodata, music_plugin]
-      - [0x61324, .rodata, music_plugin_0001E7E0]
+      - [0x61324, .rodata, music_plugin_021094]
       - [0x61808, .rodata, music_plugin_00024250]
       - [0x61C80, .rodata, music_plugin_00029198]
       - [0x62A24, .rodata, music_plugin_000363AC]
