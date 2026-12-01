@@ -639,7 +639,27 @@ SceSysmemMemoryPartition *AddrToCB(u32 addr)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysmem", AddrToCB);
+SceSysmemMemoryPartition *AddrToCB(u32 addr)
+{
+    SceSysmemMemoryPartition *part;
+    u32 a;
+
+    partitionAssert(addr != 0, D_0000AED8, "AddrToCB", 129);
+    part = g_MemInfo_partList;
+    a = __builtin_allegrex_ext(addr, 0, 29);
+    while (1) {
+        if (part == NULL) {
+            Kprintf(D_0000AF04, "AddrToCB", 135, addr);
+            partitionAssert(0, D_0000AED8, "AddrToCB", 136);
+            return NULL;
+        }
+        if (a >= (part->addr & 0x1FFFFFFF) && a < ((part->addr + part->size) & 0x1FFFFFFF))
+            break;
+        part = part->next;
+    }
+    partitionAssert(part != NULL, D_0000AED8, "AddrToCB", 143);
+    return part;
+}
 #endif
 
 #if FW_VERSION < 201
