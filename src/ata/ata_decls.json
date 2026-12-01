@@ -42,6 +42,7 @@
   "func_00002AE8": "s32 func_00002AE8(u32 cmd, SceAtaDrive *drive, u32 *args);",
   "func_00002C84": "s32 func_00002C84(u32 id);",
   "func_00002E58": "s32 func_00002E58(u32 cmd, u32 id);",
+  "func_00002F1C": "s32 func_00002F1C(SceAtaDrive *drive, u32 cmd, s32 protocol, u32 *args);",
   "func_00003264": "s32 func_00003264(void);",
   "func_000032C8": "s32 func_000032C8(void);",
   "func_000033D4": "s32 func_000033D4(void);",

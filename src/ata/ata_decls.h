@@ -226,6 +226,7 @@ void func_000029DC(u8 a0, u16 count, u8 a2, s8 dev, u8 a4, s32 mode, SceAtaCmd *
 s32 func_00002AE8(u32 cmd, SceAtaDrive *drive, u32 *args);
 s32 func_00002C84(u32 id);
 s32 func_00002E58(u32 cmd, u32 id);
+s32 func_00002F1C(SceAtaDrive *drive, u32 cmd, s32 protocol, u32 *args);
 s32 func_00003264(void);
 s32 func_000032C8(void);
 s32 func_000033D4(void);
