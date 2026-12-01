@@ -1045,7 +1045,7 @@ void func_00002114(void *arg0, s32 arg1) {
     void **temp_a0_2;
 
     temp_a0 = M2C_FIELD(M2C_FIELD(arg0, void ***, 4), void ***, 0x10);
-    func_000068E4(arg1, scePaf_BB3CBD19(M2C_FIELD(*temp_a0, s32 (**)(void **), 0x20)(temp_a0), &D_00026BC4, -1));
+    ((VWStr *) arg1)->Assign((const u16 *) scePaf_BB3CBD19(M2C_FIELD(*temp_a0, s32 (**)(void **), 0x20)(temp_a0), &D_00026BC4, -1));
     temp_a0_2 = M2C_FIELD(arg0, void ***, 4);
     func_00003F08(M2C_FIELD(*temp_a0_2, s32 (**)(void **), 0x10)(temp_a0_2));
     func_0001D04C(0x20000);
@@ -1054,7 +1054,7 @@ void func_00002114(void *arg0, s32 arg1) {
 
 #if FW_VERSION == 271
 void func_00002198(void *arg0, s32 arg1) {
-    func_000068E4(arg1, ((s32) ((paf::View *) (M2C_FIELD(M2C_FIELD(arg0, void **, 4), s32 *, 4)))->paf::View::GetString((char const*) (&D_00026BDC))));
+    ((VWStr *) arg1)->Assign((const u16 *) ((s32) ((paf::View *) (M2C_FIELD(M2C_FIELD(arg0, void **, 4), s32 *, 4)))->paf::View::GetString((char const*) (&D_00026BDC))));
 }
 #endif
 
@@ -1063,7 +1063,7 @@ void func_00002198(void *arg0, s32 arg1) {
     void **temp_a0;
 
     temp_a0 = M2C_FIELD(M2C_FIELD(arg0, void **, 4), void ***, 0x10);
-    func_000068E4(arg1, ((s32) ((paf::View *) (M2C_FIELD(*temp_a0, s32 (**)(void **), 0x20)(temp_a0)))->paf::View::GetString((char const*) (&D_00026BDC))));
+    ((VWStr *) arg1)->Assign((const u16 *) ((s32) ((paf::View *) (M2C_FIELD(*temp_a0, s32 (**)(void **), 0x20)(temp_a0)))->paf::View::GetString((char const*) (&D_00026BDC))));
 }
 #endif
 
@@ -1072,7 +1072,7 @@ void func_00002198(void *arg0, s32 arg1) {
     void **temp_a0;
 
     temp_a0 = M2C_FIELD(M2C_FIELD(arg0, void **, 4), void ***, 0x10);
-    func_000068E4(arg1, scePaf_BB3CBD19(M2C_FIELD(*temp_a0, s32 (**)(void **), 0x20)(temp_a0), &D_00026BDC, -1));
+    ((VWStr *) arg1)->Assign((const u16 *) scePaf_BB3CBD19(M2C_FIELD(*temp_a0, s32 (**)(void **), 0x20)(temp_a0), &D_00026BDC, -1));
 }
 #endif
 
@@ -1179,7 +1179,7 @@ void func_000031E8(void *arg0, s32 arg1) {
     void **temp_a0_2;
 
     temp_a0 = M2C_FIELD(M2C_FIELD(arg0, void ***, 4), void ***, 0x10);
-    func_000068E4(arg1, scePaf_BB3CBD19(M2C_FIELD(*temp_a0, s32 (**)(void **), 0x20)(temp_a0), &D_00026D04, -1));
+    ((VWStr *) arg1)->Assign((const u16 *) scePaf_BB3CBD19(M2C_FIELD(*temp_a0, s32 (**)(void **), 0x20)(temp_a0), &D_00026D04, -1));
     temp_a0_2 = M2C_FIELD(arg0, void ***, 4);
     func_00003F08(M2C_FIELD(*temp_a0_2, s32 (**)(void **), 0x10)(temp_a0_2));
     func_0001D04C(0x20000);
@@ -1188,7 +1188,7 @@ void func_000031E8(void *arg0, s32 arg1) {
 
 #if FW_VERSION == 271
 void func_0000326C(void *arg0, s32 arg1) {
-    func_000068E4(arg1, ((s32) ((paf::View *) (M2C_FIELD(M2C_FIELD(arg0, void **, 4), s32 *, 4)))->paf::View::GetString((char const*) (&D_00026D1C))));
+    ((VWStr *) arg1)->Assign((const u16 *) ((s32) ((paf::View *) (M2C_FIELD(M2C_FIELD(arg0, void **, 4), s32 *, 4)))->paf::View::GetString((char const*) (&D_00026D1C))));
 }
 #endif
 
@@ -1197,7 +1197,7 @@ void func_0000326C(void *arg0, s32 arg1) {
     void **temp_a0;
 
     temp_a0 = M2C_FIELD(M2C_FIELD(arg0, void **, 4), void ***, 0x10);
-    func_000068E4(arg1, ((s32) ((paf::View *) (M2C_FIELD(*temp_a0, s32 (**)(void **), 0x20)(temp_a0)))->paf::View::GetString((char const*) (&D_00026D1C))));
+    ((VWStr *) arg1)->Assign((const u16 *) ((s32) ((paf::View *) (M2C_FIELD(*temp_a0, s32 (**)(void **), 0x20)(temp_a0)))->paf::View::GetString((char const*) (&D_00026D1C))));
 }
 #endif
 
@@ -1206,7 +1206,7 @@ void func_0000326C(void *arg0, s32 arg1) {
     void **temp_a0;
 
     temp_a0 = M2C_FIELD(M2C_FIELD(arg0, void **, 4), void ***, 0x10);
-    func_000068E4(arg1, scePaf_BB3CBD19(M2C_FIELD(*temp_a0, s32 (**)(void **), 0x20)(temp_a0), &D_00026D1C, -1));
+    ((VWStr *) arg1)->Assign((const u16 *) scePaf_BB3CBD19(M2C_FIELD(*temp_a0, s32 (**)(void **), 0x20)(temp_a0), &D_00026D1C, -1));
 }
 #endif
 
@@ -1372,7 +1372,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00005728);
 
 #if FW_VERSION == 271
 void func_000057D8(void *arg0, s32 arg1) {
-    func_000068E4(arg1, ((s32) ((paf::View *) (M2C_FIELD(M2C_FIELD(arg0, void **, 4), s32 *, 4)))->paf::View::GetString((char const*) (&D_00026E70))));
+    ((VWStr *) arg1)->Assign((const u16 *) ((s32) ((paf::View *) (M2C_FIELD(M2C_FIELD(arg0, void **, 4), s32 *, 4)))->paf::View::GetString((char const*) (&D_00026E70))));
 }
 #endif
 
@@ -1381,7 +1381,7 @@ void func_000057D8(void *arg0, s32 arg1) {
     void **temp_a0;
 
     temp_a0 = M2C_FIELD(M2C_FIELD(arg0, void **, 4), void ***, 0x10);
-    func_000068E4(arg1, ((s32) ((paf::View *) (M2C_FIELD(*temp_a0, s32 (**)(void **), 0x20)(temp_a0)))->paf::View::GetString((char const*) (&D_00026E70))));
+    ((VWStr *) arg1)->Assign((const u16 *) ((s32) ((paf::View *) (M2C_FIELD(*temp_a0, s32 (**)(void **), 0x20)(temp_a0)))->paf::View::GetString((char const*) (&D_00026E70))));
 }
 #endif
 
@@ -1390,7 +1390,7 @@ void func_000057D8(void *arg0, s32 arg1) {
     void **temp_a0;
 
     temp_a0 = M2C_FIELD(M2C_FIELD(arg0, void **, 4), void ***, 0x10);
-    func_000068E4(arg1, scePaf_BB3CBD19(M2C_FIELD(*temp_a0, s32 (**)(void **), 0x20)(temp_a0), &D_00026E70, -1));
+    ((VWStr *) arg1)->Assign((const u16 *) scePaf_BB3CBD19(M2C_FIELD(*temp_a0, s32 (**)(void **), 0x20)(temp_a0), &D_00026E70, -1));
 }
 #endif
 
@@ -1609,7 +1609,19 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00006BE4);
 
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00006CE4);
 
-INCLUDE_ASM("nonmatchings/savedata_utility", func_000068E4);
+#if FW_VERSION == 282 || FW_VERSION == 300 || FW_VERSION == 301 || FW_VERSION == 302 || FW_VERSION == 303 || FW_VERSION == 310 || FW_VERSION == 311 || FW_VERSION == 330 || FW_VERSION == 340 || FW_VERSION == 350 || FW_VERSION == 351 || FW_VERSION == 352
+INCLUDE_ASM("nonmatchings/savedata_utility", _ZN5VWStr6AssignEPKt);
+#else
+void VWStr::Assign(const u16 *s) {
+    s32 n;
+
+    n = 0;
+    if (s != NULL) {
+        n = sce_paf_private_wcslen((s32) s);
+    }
+    Assign(s, n);
+}
+#endif
 #endif
 
 #if FW_VERSION == 100
@@ -1629,7 +1641,19 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00006DC8);
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility", func_000068E4);
+#if FW_VERSION == 282 || FW_VERSION == 300 || FW_VERSION == 301 || FW_VERSION == 302 || FW_VERSION == 303 || FW_VERSION == 310 || FW_VERSION == 311 || FW_VERSION == 330 || FW_VERSION == 340 || FW_VERSION == 350 || FW_VERSION == 351 || FW_VERSION == 352
+INCLUDE_ASM("nonmatchings/savedata_utility", _ZN5VWStr6AssignEPKt);
+#else
+void VWStr::Assign(const u16 *s) {
+    s32 n;
+
+    n = 0;
+    if (s != NULL) {
+        n = sce_paf_private_wcslen((s32) s);
+    }
+    Assign(s, n);
+}
+#endif
 #endif
 
 #if FW_VERSION < 282
@@ -2532,7 +2556,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00001EB4);
 void func_00002084(struct Unk_func_00002084_0 *arg0, s32 arg1) {
     void **temp_a0;
 
-    func_000068E4(arg1, ((s32) ((paf::View *) (M2C_FIELD(arg0->unk4, s32 *, 4)))->paf::View::GetString((char const*) (&D_000245CC))));
+    ((VWStr *) arg1)->Assign((const u16 *) ((s32) ((paf::View *) (M2C_FIELD(arg0->unk4, s32 *, 4)))->paf::View::GetString((char const*) (&D_000245CC))));
     temp_a0 = arg0->unk4;
     func_000082A4(M2C_FIELD(*temp_a0, s32 (**)(void **), 0x10)(temp_a0));
     func_0001A860(0x20000);
@@ -2543,7 +2567,7 @@ void func_00002084(struct Unk_func_00002084_0 *arg0, s32 arg1) {
 void func_00002084(struct Unk_func_00002084_0 *arg0, s32 arg1) {
     struct Unk_vt_func_00002084_temp_a0 **temp_a0;
 
-    func_000068E4(arg1, ((s32) ((paf::View *) (M2C_FIELD(arg0->unk4, s32 *, 4)))->paf::View::GetString((char const*) (&D_000245CC))));
+    ((VWStr *) arg1)->Assign((const u16 *) ((s32) ((paf::View *) (M2C_FIELD(arg0->unk4, s32 *, 4)))->paf::View::GetString((char const*) (&D_000245CC))));
     temp_a0 = arg0->unk4;
     func_000082A4((*temp_a0)->unk10(temp_a0));
     func_0001A860(0x20000);
@@ -2552,7 +2576,7 @@ void func_00002084(struct Unk_func_00002084_0 *arg0, s32 arg1) {
 
 #if FW_VERSION >= 282
 void func_000020F4(struct Unk_func_000020F4_0 *arg0, s32 arg1) {
-    func_000068E4(arg1, ((s32) ((paf::View *) (arg0->unk4->unk4))->paf::View::GetString((char const*) (&D_000245E4))));
+    ((VWStr *) arg1)->Assign((const u16 *) ((s32) ((paf::View *) (arg0->unk4->unk4))->paf::View::GetString((char const*) (&D_000245E4))));
 }
 
 void func_00002134(struct Unk_func_00001DF0_0 *arg0, s32 arg1) {
@@ -2623,7 +2647,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00002E28);
 void func_000030D4(struct Unk_func_000030D4_0 *arg0, s32 arg1) {
     void **temp_a0;
 
-    func_000068E4(arg1, ((s32) ((paf::View *) (M2C_FIELD(arg0->unk4, s32 *, 4)))->paf::View::GetString((char const*) (&D_00024734))));
+    ((VWStr *) arg1)->Assign((const u16 *) ((s32) ((paf::View *) (M2C_FIELD(arg0->unk4, s32 *, 4)))->paf::View::GetString((char const*) (&D_00024734))));
     temp_a0 = arg0->unk4;
     func_000082A4(M2C_FIELD(*temp_a0, s32 (**)(void **), 0x10)(temp_a0));
     func_0001A860(0x20000);
@@ -2634,7 +2658,7 @@ void func_000030D4(struct Unk_func_000030D4_0 *arg0, s32 arg1) {
 void func_000030D4(struct Unk_func_000030D4_0 *arg0, s32 arg1) {
     struct Unk_vt_func_000030D4_temp_a0 **temp_a0;
 
-    func_000068E4(arg1, ((s32) ((paf::View *) (M2C_FIELD(arg0->unk4, s32 *, 4)))->paf::View::GetString((char const*) (&D_00024734))));
+    ((VWStr *) arg1)->Assign((const u16 *) ((s32) ((paf::View *) (M2C_FIELD(arg0->unk4, s32 *, 4)))->paf::View::GetString((char const*) (&D_00024734))));
     temp_a0 = arg0->unk4;
     func_000082A4((*temp_a0)->unk10(temp_a0));
     func_0001A860(0x20000);
@@ -2643,7 +2667,7 @@ void func_000030D4(struct Unk_func_000030D4_0 *arg0, s32 arg1) {
 
 #if FW_VERSION >= 282
 void func_00003144(struct Unk_func_00003144_0 *arg0, s32 arg1) {
-    func_000068E4(arg1, ((s32) ((paf::View *) (arg0->unk4->unk4))->paf::View::GetString((char const*) (&D_0002474C))));
+    ((VWStr *) arg1)->Assign((const u16 *) ((s32) ((paf::View *) (arg0->unk4->unk4))->paf::View::GetString((char const*) (&D_0002474C))));
 }
 
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00003184);
@@ -2766,7 +2790,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_0000517C);
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00005474);
 
 void func_00005510(struct Unk_func_00005510_0 *arg0, s32 arg1) {
-    func_000068E4(arg1, ((s32) ((paf::View *) (arg0->unk4->unk4))->paf::View::GetString((char const*) (&D_000248A0))));
+    ((VWStr *) arg1)->Assign((const u16 *) ((s32) ((paf::View *) (arg0->unk4->unk4))->paf::View::GetString((char const*) (&D_000248A0))));
 }
 
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00005550);
