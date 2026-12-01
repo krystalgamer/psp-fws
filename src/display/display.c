@@ -433,7 +433,63 @@ s32 func_0000092C(s32 mode, s32 width, s32 height, s32 bufferWidth, s32 pixelFor
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/display", func_00000C44);
+s32 func_00000C44(s32 mode, s32 width, s32 height)
+{
+    s32 idx;
+    u32 oldK1;
+    s32 intr;
+    s32 ret;
+
+    if (mode == 0) {
+        idx = 0;
+    } else {
+        if (g_display.sm1Ops == NULL) {
+            return 0x80000107;
+        }
+        switch (mode) {
+        case 0xD2:
+            idx = 1;
+            break;
+        case 0x1A:
+            idx = 2;
+            break;
+        case 0x60:
+            idx = 3;
+            break;
+        default:
+            return 0x80000107;
+        }
+    }
+    oldK1 = shiftK1();
+    ret = sceLcdcCheckMode(idx, width, height, 0);
+    if (ret < 0) {
+        setK1(oldK1);
+        return ret;
+    }
+    if ((width & 7) != 0) {
+        setK1(oldK1);
+        return 0x80000104;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    g_display.width = width;
+    g_display.height = height;
+    g_display.modeIdx = idx;
+    if (g_display.curModeIdx != idx) {
+        g_display.sm1Ops->unk24(1);
+        g_display.fb[2].changed = 1;
+        g_display.modeChangeWait = 10;
+    }
+    do {
+        sceKernelCpuResumeIntr(intr);
+        func_00001B00();
+        intr = sceKernelCpuSuspendIntr();
+        func_00002AC8();
+    } while (g_display.fb[2].changed != 0);
+    g_display.mode = mode;
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 271
@@ -693,11 +749,7 @@ s32 sceDisplaySetHoldMode(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/display", func_00001378);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 102 && FW_VERSION < 282
 s32 sceDisplaySetResumeMode(s32 arg0) {
     g_display.resumeMode = arg0;
     return 0;
@@ -803,7 +855,61 @@ s32 func_0000118C(void) {
 }
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || (FW_VERSION >= 201 && FW_VERSION < 282)
+#if FW_VERSION == 102
+extern s32 D_000024DC;
+
+s32 func_0000118C(void) {
+    s32 i;
+    SceUID id;
+
+    g_Vblank.vcount = 0;
+    g_Vblank.subIntrMask = 0;
+    g_Vblank.unk8 = 0;
+    g_Vblank.hcountPerFrame = 0;
+    g_Vblank.vblankStart = 0;
+    g_Vblank.evflg = 0;
+    id = sceKernelCreateEventFlag("SceDisplayVblank", 0x201, 0, NULL);
+    g_Vblank.evflg = id;
+    if (id < 0)
+        Kprintf("vblank.c:%s:g_Vblank.evflg failed 0x%08x\n", "_sceDisplayVblankInit", id);
+    sceSysregVblankIRQPolar(1);
+    func_000023B8();
+    sceKernelRegisterIntrHandler(0x1E, 1, func_00001254, NULL, &D_000024DC);
+    for (i = 0; i < 16; i++)
+        sceKernelSetUserModeIntrHanlerAcceptable(0x1E, i, 1);
+    sceKernelEnableIntr(0x1E);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 103
+extern s32 D_0000250C;
+
+s32 func_0000118C(void) {
+    s32 i;
+    SceUID id;
+
+    g_Vblank.vcount = 0;
+    g_Vblank.subIntrMask = 0;
+    g_Vblank.unk8 = 0;
+    g_Vblank.hcountPerFrame = 0;
+    g_Vblank.vblankStart = 0;
+    g_Vblank.evflg = 0;
+    id = sceKernelCreateEventFlag("SceDisplayVblank", 0x201, 0, NULL);
+    g_Vblank.evflg = id;
+    if (id < 0)
+        Kprintf("vblank.c:%s:g_Vblank.evflg failed 0x%08x\n", "_sceDisplayVblankInit", id);
+    sceSysregVblankIRQPolar(1);
+    func_000023B8();
+    sceKernelRegisterIntrHandler(0x1E, 1, func_00001254, NULL, &D_0000250C);
+    for (i = 0; i < 16; i++)
+        sceKernelSetUserModeIntrHanlerAcceptable(0x1E, i, 1);
+    sceKernelEnableIntr(0x1E);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/display", func_0000118C);
 #endif
 
@@ -1053,7 +1159,7 @@ void func_000023B8(void)
     sceKernelCpuResumeIntrWithSync(intr);
 }
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 /* the strings of the C func_0000118C end unaligned; the asm table followed an aligned .s block */
 __asm__(".section .rodata\n.align 2\n.section .text");
 #endif
