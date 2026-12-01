@@ -1073,7 +1073,30 @@ s32 sceIoCloseAll(void) {
     setK1(oldK1);
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
+extern SceIoDeviceEntry D_00004DC0;
+s32 sceIoCloseAll(void) {
+    SceIoIob *iob;
+    s32 fd;
+    u32 oldK1 = shiftK1();
+
+    for (fd = 0; fd < 64; fd++) {
+        if (func_00001990(fd, 0, 4, 0xE, &iob) < 0)
+            continue;
+        if ((iob->i_flgs & 8) != 0)
+            continue;
+        if (iob->i_de != &D_00004DC0 && iob->i_de->d_dp->dt_func->df_close != NULL)
+            iob->i_de->d_dp->dt_func->df_close(iob);
+        func_00001BF0(iob);
+    }
+    setK1(oldK1);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/iofilemgr", sceIoCloseAll);
 #endif
 
@@ -2348,6 +2371,7 @@ INCLUDE_ASM("nonmatchings/iofilemgr", do_lseek);
 #if FW_VERSION >= 150 && FW_VERSION < 270
 extern char D_000046AC[];
 extern char D_00004670[];
+
 s32 do_ioctl(SceUID fd, s32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen, s32 async) {
     SceIoIob *iob;
     u32 oldK1;

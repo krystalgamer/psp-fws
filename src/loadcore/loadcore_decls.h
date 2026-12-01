@@ -258,13 +258,10 @@ extern u8 D_000073C4[];
 extern s32 D_000074B4;
 extern s32 D_000074B8;
 extern u8 D_00007584[];
-extern SceSysCallEntryTable *D_000075A8;
 extern s32 D_000075B4;
 extern s32 D_000075B8;
 extern u8 D_00007644[];
-extern SceSysCallEntryTable *D_00007668;
 extern u8 D_000076C0[];
-extern SceSysCallEntryTable *D_000076E8;
 extern M2C_UNK D_000077C4;
 extern s32 D_000079C0;
 extern s32 D_000079C8;
@@ -278,6 +275,7 @@ extern SceStubLibrary *g_FreeLibStub; /* g_FreeLibStub */
 extern SceResidentLibrary g_LoadCoreLibEntries[30]; /* g_LoadCoreLibEntries */
 extern SceStubLibrary g_LoadCoreLibStubs[90]; /* g_LoadCoreLibStubs */
 extern SceSysmemUidCB *g_ModuleType; /* g_ModuleType */
+extern SceSysCallEntryTable *g_freeSysEnt;
 extern SceLoadCore g_loadCore; /* g_loadCore */
 extern SceSysCallEntryTable *g_pSysEntControl; /* g_pSysEntControl */
 extern SceSysCallEntryTable initialSysEntTable[60]; /* initialSysEntTable */
@@ -357,6 +355,7 @@ s32 func_0000326C(void *arg0);
 s32 func_000039F4(s32 arg0);
 void func_00003AA4(u8 *buf, SceLoadCoreExecFileInfo *execInfo);
 void func_00003E78(u8 *buf, SceLoadCoreExecFileInfo *execInfo);
+void func_00003F4C(u8 *buf, SceLoadCoreExecFileInfo *execInfo);
 s32 func_00004404(void);
 s32 func_000046C4(s32 arg0);
 void func_00004A00(u32 *src, u32 *dst, u32 size);

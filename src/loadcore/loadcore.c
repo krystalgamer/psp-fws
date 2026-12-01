@@ -229,25 +229,39 @@ INCLUDE_ASM("nonmatchings/loadcore", func_00000214);
 #endif
 
 #if FW_VERSION == 150
-extern SceSysCallEntryTable *D_000075AC;
-
 static inline SceSysCallEntryTable *allocSysEnt(void) {
     SceSysCallEntryTable *ent;
 
-    if (D_000075A8 != NULL) {
-        ent = D_000075A8;
-        D_000075A8 = ent->next;
+    if (g_freeSysEnt != NULL) {
+        ent = g_freeSysEnt;
+        g_freeSysEnt = ent->next;
     } else {
         ent = sceKernelAllocHeapMemory(func_000020A0(), sizeof(SceSysCallEntryTable));
     }
     return ent;
 }
+#endif
 
+#if FW_VERSION == 151
+static inline SceSysCallEntryTable *allocSysEnt(void) {
+    SceSysCallEntryTable *ent;
+
+    if (g_freeSysEnt != NULL) {
+        ent = g_freeSysEnt;
+        g_freeSysEnt = ent->next;
+    } else {
+        ent = sceKernelAllocHeapMemory(func_000020A0(), sizeof(SceSysCallEntryTable));
+    }
+    return ent;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 152
 s32 func_00000368(s32 numEntries) {
     SceSysCallEntryTable *cur;
     SceSysCallEntryTable *ent;
 
-    for (cur = D_000075AC; cur != NULL; cur = cur->next) {
+    for (cur = g_pSysEntControl; cur != NULL; cur = cur->next) {
         if ((cur->inUse & 1) == 0) {
             if (cur->numEntries == numEntries) {
                 cur->inUse |= 1;
@@ -271,7 +285,47 @@ s32 func_00000368(s32 numEntries) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION == 152
+static inline SceSysCallEntryTable *allocSysEnt(void) {
+    SceSysCallEntryTable *ent;
+
+    if (g_freeSysEnt != NULL) {
+        ent = g_freeSysEnt;
+        g_freeSysEnt = ent->next;
+    } else {
+        ent = sceKernelAllocHeapMemory(func_00000B4C(), sizeof(SceSysCallEntryTable));
+    }
+    return ent;
+}
+s32 func_00000368(s32 numEntries) {
+    SceSysCallEntryTable *cur;
+    SceSysCallEntryTable *ent;
+
+    for (cur = g_pSysEntControl; cur != NULL; cur = cur->next) {
+        if ((cur->inUse & 1) == 0) {
+            if (cur->numEntries == numEntries) {
+                cur->inUse |= 1;
+                return cur->startAddr;
+            }
+            if (cur->numEntries > numEntries) {
+                ent = allocSysEnt();
+                ent->inUse = 0;
+                ent->startAddr = cur->startAddr + (u16)numEntries;
+                ent->next = cur->next;
+                ent->numEntries = cur->numEntries - numEntries;
+                cur->inUse |= 1;
+                cur->numEntries = numEntries;
+                cur->next = ent;
+                return cur->startAddr;
+            }
+        }
+    }
+    Kprintf("systable.c:%s:Automatic SyscallTable grow needed\n", "AllocSysTable");
+    return 0x80020001;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/loadcore", func_00000368);
 #endif
 
@@ -279,27 +333,13 @@ INCLUDE_ASM("nonmatchings/loadcore", func_00000368);
 INCLUDE_ASM("nonmatchings/loadcore", func_00000480);
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 152
 SceSysCallEntryTable *func_00000604(void) {
     SceSysCallEntryTable *ent;
 
-    if (D_000075A8 != NULL) {
-        ent = D_000075A8;
-        D_000075A8 = ent->next;
-    } else {
-        ent = sceKernelAllocHeapMemory(func_000020A0(), sizeof(SceSysCallEntryTable));
-    }
-    return ent;
-}
-#endif
-
-#if FW_VERSION == 151
-SceSysCallEntryTable *func_00000604(void) {
-    SceSysCallEntryTable *ent;
-
-    if (D_00007668 != NULL) {
-        ent = D_00007668;
-        D_00007668 = ent->next;
+    if (g_freeSysEnt != NULL) {
+        ent = g_freeSysEnt;
+        g_freeSysEnt = ent->next;
     } else {
         ent = sceKernelAllocHeapMemory(func_000020A0(), sizeof(SceSysCallEntryTable));
     }
@@ -311,9 +351,9 @@ SceSysCallEntryTable *func_00000604(void) {
 SceSysCallEntryTable *func_00000604(void) {
     SceSysCallEntryTable *ent;
 
-    if (D_000076E8 != NULL) {
-        ent = D_000076E8;
-        D_000076E8 = ent->next;
+    if (g_freeSysEnt != NULL) {
+        ent = g_freeSysEnt;
+        g_freeSysEnt = ent->next;
     } else {
         ent = sceKernelAllocHeapMemory(func_00000B4C(), sizeof(SceSysCallEntryTable));
     }
@@ -325,39 +365,27 @@ SceSysCallEntryTable *func_00000604(void) {
 INCLUDE_ASM("nonmatchings/loadcore", func_00000604);
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 152
 SceSysCallEntryTable *func_00000650(SceSysCallEntryTable *p) {
     if (p >= &initialSysEntTable[0] && p < &initialSysEntTable[60]) {
-        p->next = D_000075A8;
-        D_000075A8 = p;
+        p->next = g_freeSysEnt;
+        g_freeSysEnt = p;
         return p;
     }
     sceKernelFreeHeapMemory(func_000020A0(), p);
-    return D_000075A8;
-}
-#endif
-
-#if FW_VERSION == 151
-SceSysCallEntryTable *func_00000650(SceSysCallEntryTable *p) {
-    if (p >= &initialSysEntTable[0] && p < &initialSysEntTable[60]) {
-        p->next = D_00007668;
-        D_00007668 = p;
-        return p;
-    }
-    sceKernelFreeHeapMemory(func_000020A0(), p);
-    return D_00007668;
+    return g_freeSysEnt;
 }
 #endif
 
 #if FW_VERSION == 152
 SceSysCallEntryTable *func_00000650(SceSysCallEntryTable *p) {
     if (p >= &D_00008EE4[0] && p < &D_00008EE4[60]) {
-        p->next = D_000076E8;
-        D_000076E8 = p;
+        p->next = g_freeSysEnt;
+        g_freeSysEnt = p;
         return p;
     }
     sceKernelFreeHeapMemory(func_00000B4C(), p);
-    return D_000076E8;
+    return g_freeSysEnt;
 }
 #endif
 
@@ -2082,7 +2110,30 @@ s32 sceKernelLoadExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
 #endif
 
 #if FW_VERSION == 151
-INCLUDE_ASM("nonmatchings/loadcore", sceKernelLoadExecutableObject);
+static inline s32 getTagFromHeader(void *buf) {
+    if (((s32 *)buf)[0] == 0x4543537E)
+        return ((s32 *)buf)[1];
+    return 0;
+}
+
+s32 sceKernelLoadExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
+    if (getTagFromHeader(buf) != 0)
+        buf += 0x40;
+    switch (execInfo->elfType) {
+    case 3:
+        func_00003AA4(buf, execInfo);
+        return 0;
+    case 1:
+    case 2:
+        func_00003F4C(buf, execInfo);
+        return 0;
+    case 0:
+    case -1:
+    default:
+        Kprintf(D_00006E0C, "sceKernelLoadExecutableObject");
+        return -1;
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152

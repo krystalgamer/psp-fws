@@ -1755,9 +1755,33 @@ void func_00003594(s32 hive, SceRegIndexEntry *cat, SceRegIregHeader *hdr)
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/registry", func_00003594);
+#if FW_VERSION == 152
+void func_00003594(s32 hive, SceRegIndexEntry *cat, SceRegIregHeader *hdr)
+{
+    s32 i;
 
+    for (i = 0; i < cat->unkC; i++) {
+        func_00003340(hdr, cat->blocks[i]);
+        func_000034D0(cat, cat->blocks[i]);
+    }
+    memset(cat->opened->buf, 0, cat->unkC << 9);
+    regFree(cat->opened->buf);
+    regFree(cat->opened);
+    memset(cat, 0, sizeof(SceRegIndexEntry));
+    cat->unk6 = 0xFFFF;
+    cat->blocks[0] = 0xFFFF;
+    cat->blocks[1] = 0xFFFF;
+    cat->blocks[2] = 0xFFFF;
+    cat->blocks[3] = 0xFFFF;
+    cat->unk34 = 0xFFFF;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/registry", func_00003594);
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/registry", func_000034D0);
 #endif
 
@@ -2826,9 +2850,24 @@ INCLUDE_ASM("nonmatchings/registry", func_000052C0);
 
 #if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/registry", func_00004AF4);
+
+s32 func_00004BB8(SceRegIndexEntry *cat, SceRegCatData *d, const char *name)
+{
+    SceRegKeyEntry *e = (SceRegKeyEntry *)((u8 *)d + d->numEntries * 32);
+
+    memset(e, 0, 0x20);
+    e->type = 1;
+    *(SceRegName26 *)e->name = *(const SceRegName26 *)name;
+    d->bitmap[d->numEntries / 8] |= 1 << (7 - d->numEntries % 8);
+    d->unk6--;
+    d->numEntries++;
+    d->numKeys++;
+    cat->numKeys++;
+    return 0;
+}
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/registry", func_00004BB8);
 #endif
 
