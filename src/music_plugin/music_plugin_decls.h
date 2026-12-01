@@ -477,6 +477,11 @@ public:
 /* vtable _ZTV14Class_0005F800 is data (vptr = label - 8 + 8) */
 class Class_0005F800 : public Class_0005E718 {
 public:
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
+    s32 unk28;
     Class_0005F800();
     virtual ~Class_0005F800();
 };
@@ -2834,6 +2839,11 @@ struct Class_0005F7C8 {
     s32 unkC;
     s32 unk10;
     s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
+    s32 unk28;
 };
 struct Class_0005F800 {
     void *vptr;
@@ -2843,6 +2853,11 @@ struct Class_0005F800 {
     s32 unkC;
     s32 unk10;
     s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
+    s32 unk28;
 };
 struct Class_0005F848 {
     void *vptr;
@@ -3285,6 +3300,11 @@ struct Class_0008B640 {
     s32 unkC;
     s32 unk10;
     s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
+    s32 unk28;
 };
 struct Class_0008B6F8 {
     void *vptr;
