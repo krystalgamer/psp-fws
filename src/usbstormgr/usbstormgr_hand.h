@@ -34,4 +34,8 @@ void func_00003610(void);
 s32 sceMgrMSReadPoolPage(s32 ms, s32 pool, s32 n);
 extern u8 *D_00004B44;
 s32 sceMgrGetLeafID(void *leaf);
+s32 sceMgrMSGetMediaID(s32 ms, void *id);
+s32 sceMgrMSAuth(void *s);
+s32 sceMgrMSGetMediaType(s32 ms);
+s32 func_00003D88(s32 ms, s32 page, s32 pool, void *s);
 #endif

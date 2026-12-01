@@ -47,7 +47,53 @@ s32 func_000001CC(struct Unk_func_000001CC_0 *arg0, struct Unk_func_000001CC_1 *
     return var_v1;
 }
 
+#if FW_VERSION < 152
+s32 func_00000204(void *arg)
+{
+    UsbstormgrState *s;
+    u8 id[16];
+    s32 ret;
+
+    if (((UsbstormgrState *)&D_00004B00)->ms >= 0) {
+        ret = sceMgrMSGetMediaID(((UsbstormgrState *)&D_00004B00)->ms, id);
+        if (ret < 0) {
+            if (ret != 0x80505002)
+                goto fail;
+            ret = func_000002F8(arg, 0);
+            if (ret < 0)
+                goto out;
+        }
+    }
+    s = (UsbstormgrState *)&D_00004B00;
+    ret = 0;
+    if (s->ms >= 0)
+        goto out;
+    ret = sceMgrMSAuth(s);
+    if (ret < 0)
+        goto fail;
+    s->ms = ret;
+    ret = sceMgrMSGetMediaType(ret);
+    if (ret < 0)
+        goto fail;
+    s->mode = ret;
+    if (!(ret & 8))
+        goto ok;
+    if (ret & 4)
+        goto ok;
+    ret = func_00003D88(s->ms, s->page, s->pool, s);
+    if (ret >= 0)
+        goto ok;
+fail:
+    ret = func_00000000(ret, (s32)arg);
+    goto out;
+ok:
+    ret = 0;
+out:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00000204);
+#endif
 
 #if FW_VERSION == 100
 s32 func_000002F8(void *buf, s32 n)
