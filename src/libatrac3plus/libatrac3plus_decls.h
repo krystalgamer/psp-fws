@@ -36,7 +36,7 @@ s32 sceAtracSetAA3DataAndGetID(void *arg0, u32 arg1, u32 arg2, void *arg3);
 s32 sceAtracSetAA3HalfwayBufferAndGetID(void *, u32, u32, u32, void *);
 s32 sceAtracSetData(s32 arg0, void *arg1, u32 arg2);
 s32 sceAtracSetDataAndGetID(void *arg0, u32 arg1);
-s32 sceAtracSetHalfwayBuffer(s32, void *, u32, u32);
+int sceAtracSetHalfwayBuffer(unsigned int id, unsigned char *buf, unsigned int readSize, unsigned int bufSize);
 s32 sceAtracSetHalfwayBufferAndGetID(void *, u32, u32);
 
 #endif

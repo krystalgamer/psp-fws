@@ -51,7 +51,7 @@ int sceAtracGetAtracID(int codec)
 INCLUDE_ASM("nonmatchings/libatrac3plus", sceAtracGetAtracID);
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 250
 int sceAtracReleaseAtracID(unsigned int id)
 {
 	int ret;
@@ -70,15 +70,30 @@ int sceAtracReleaseAtracID(unsigned int id)
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/libatrac3plus", sceAtracReleaseAtracID);
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/libatrac3plus", sceAtracSetData);
 #endif
 
+#if FW_VERSION < 150
+int sceAtracSetHalfwayBuffer(unsigned int id, unsigned char *buf, unsigned int readSize, unsigned int bufSize)
+{
+	WaveFmt fmt;
+	int ret = 0x80630005;
+
+	if (id < 4 && D_000039A0[id].inUse) {
+		ret = 0x80630013;
+		if (bufSize < readSize)
+			goto end;
+		ret = func_00002390(&D_000039A0[id].info, buf, readSize, bufSize, &fmt);
+		if (ret >= 0)
+			ret = func_00000D30(&D_000039A0[id], &fmt);
+	}
+end:
+	return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/libatrac3plus", sceAtracSetHalfwayBuffer);
+#endif
 
 #if FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/libatrac3plus", sceAtracSetDataAndGetID);
