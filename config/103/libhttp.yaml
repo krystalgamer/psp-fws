@@ -54,6 +54,7 @@ segments:
     vram: 0x0
     subsegments:
       - [0x80, c, libhttp]
+      - [0xC53C, c, libhttp_libc]
       - [0xCBA8, c, libhttp_strtol]
       - [0xCE0C, c, libhttp_udivdi3]
       - [0xD35C, c, libhttp_umoddi3]

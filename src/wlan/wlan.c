@@ -3975,11 +3975,35 @@ s32 func_0000A580(void *ctx)
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/wlan", func_0000AB0C);
+s32 func_0000AB0C(void *ctx)
+{
+    struct {
+        u8 cmd;
+        u8 pad[7];
+    } req;
+
+    *(u32 *)&req = 0;
+    *((u32 *)&req + 1) = 0;
+    req.cmd = 0x25;
+    func_00008AF8((u8 *)ctx + 0xC, &req, 1000);
+    return 4;
+}
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/wlan", func_0000AC44);
+s32 func_0000AC44(void *ctx)
+{
+    struct {
+        u8 cmd;
+        u8 pad[7];
+    } req;
+
+    *(u32 *)&req = 0;
+    *((u32 *)&req + 1) = 0;
+    req.cmd = 0x25;
+    func_00008AF8((u8 *)ctx + 0xC, &req, 1000);
+    return 4;
+}
 #endif
 
 #if FW_VERSION >= 282
