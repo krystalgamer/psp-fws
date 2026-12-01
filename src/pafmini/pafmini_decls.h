@@ -3314,6 +3314,7 @@ public:
     s32 WidgetType();
     void SetShadowRender(paf::PhSRender*);
     int SetValue(float);
+    int SetMaxValue(float);
 };
 }
 namespace paf {
@@ -3419,6 +3420,7 @@ public:
     void PlayerEnd(float, float);
     int AnimIconMove(vec4 const&, float, float);
     void PlayerStart(float, float, vec4 const&);
+    void AnimIconPlay(float);
 };
 }
 namespace paf {
@@ -3464,6 +3466,9 @@ public:
     paf::PhXmItem *GetItemWidget(int);
     void PlayerStart(float, float, vec4 const&);
     int ItemIndex(int i) const { i -= unk33C - focusIndex; return (i < 0 || i >= itemCount) ? -1 : i; }
+    void AnimIconPlay(int, float);
+    void AnimIconStop(int);
+    void IconSize(int, vec4 const&, float, float);
 };
 }
 namespace paf {
@@ -4553,6 +4558,8 @@ void InputDevice_PspPad_SetDigitalHandler(s32 arg0);
 void InputDevice_PspPad_Unlock(void);
 s32 Job_isCanceled(struct Unk_scePaf_75062BCF_0 *arg0);
 M2C_UNK PAF_Resource_DOMGetNodeFirstChild(s32, s32);
+int PAF_Resource_DOMGetNodeNext(s32, s32 *);
+int PAF_Resource_DOMGetNodeTable(s32, s32, s32 *);
 s32 PAF_Resource_DOMGetNodeType(struct Unk_scePaf_D6CD39AF_0 *arg0);
 s32 PAF_Resource_GetPageNodeByID(s32, s32, s32);
 s32 PAF_Resource_GetWidgetNodeByID(s32 arg0, s32 arg1, s32 *arg2);
@@ -6226,6 +6233,7 @@ void func_00082BE8(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 #if FW_VERSION == 100
 void func_00082D88(void *arg0, void *arg1, s32 arg2, void *arg3);
 #endif
+void func_00082E04(void *);
 void func_00082EBC(void);
 #if FW_VERSION == 100
 void func_00083510(void *arg0, void *arg1, s32 arg2, void *arg3);

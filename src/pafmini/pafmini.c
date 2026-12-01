@@ -1558,7 +1558,23 @@ void paf::View::PageClose(char const* cxxp1) {
 }
 #endif
 
+#if FW_VERSION < 201
+int paf::View::PageCloseAll() {
+    s32 table;
+    s32 node;
+    s32 res = resource;
+
+    if (res != 0 && PAF_Resource_DOMGetNodeTable(res, 0x800, &table) == 0) {
+        PAF_Resource_DOMGetNodeFirstChild(table, &node);
+        while (node != 0) {
+            PageClose((void *) node);
+            PAF_Resource_DOMGetNodeNext(node, &node);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View12PageCloseAllEv);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View12PageActivateEPv);
 

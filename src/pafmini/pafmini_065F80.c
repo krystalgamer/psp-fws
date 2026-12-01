@@ -98,11 +98,25 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00068120);
 
 #if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00066494);
+#else
+int paf::PhProgress::SetMaxValue(float max) {
+    if (max <= 0.0f) {
+        return -1;
+    }
+    *(float *) ((u8 *) this + 0x334) = max;
+    if (max < *(float *) ((u8 *) this + 0x340)) {
+        ((paf::PhHandler *) this)->KillTimerCB(0x1000009);
+        *(float *) ((u8 *) this + 0x330) = max;
+        *(float *) ((u8 *) this + 0x340) = max;
+    }
+    func_0008CFC0(*(void **) ((u8 *) this + 0x1E8), *(float *) ((u8 *) this + 0x330) / *(float *) ((u8 *) this + 0x334));
+    return 0;
+}
 #endif
 
+#if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf10PhProgress11SetMaxValueEf);
-
-#if FW_VERSION < 282
+#else
 int paf::PhProgress::SetValue(float v) {
     if (v < 0.0f) {
         v = 0.0f;

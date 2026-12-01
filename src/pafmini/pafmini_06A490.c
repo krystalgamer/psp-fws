@@ -662,7 +662,17 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006C834);
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList11SetItemTypeEii);
 
-INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList8IconSizeEiRK4vec4ff);
+void paf::PhXmList::IconSize(int i, vec4 const &v, float a, float b) {
+    PafListNode<paf::PhXmItem *> *it;
+    int idx;
+
+    if (i < 0 || unk330 - 1 < i) {
+        return;
+    }
+    it = items->next;
+    PafListAdvance(it, ItemIndex(i));
+    it->value->IconSize(v, a, b);
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList9ItemScaleEiRK4vec4ff);
 
@@ -808,7 +818,15 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList8IconMoveEiRK4vec4ffb
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList12SetTextAlphaEifff);
 
-INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList13SetLabelAlphaEfff);
+void paf::PhXmList::SetLabelAlpha(float a, float b, float c) {
+    PafListIter<paf::PhXmItem *> it;
+    int i;
+
+    it.node = items->next;
+    for (i = 0; i < itemCount; i++) {
+        (*it++)->SetLabelAlpha(a, b, c);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList18SetValueLabelAlphaEfff);
 
@@ -907,11 +925,33 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList18GetExtendedItemPtrE
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", scePaf_98A6C193);
 
-INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList12AnimIconPlayEif);
+void paf::PhXmList::AnimIconPlay(int i, float t) {
+    PafListNode<paf::PhXmItem *> *it;
+    int idx;
 
+    if (i < 0 || unk330 - 1 < i) {
+        return;
+    }
+    it = items->next;
+    PafListAdvance(it, ItemIndex(i));
+    it->value->AnimIconPlay(t);
+}
+
+#if FW_VERSION == 100
+void paf::PhXmList::AnimIconStop(int i) {
+    PafListNode<paf::PhXmItem *> *it;
+    int idx;
+
+    if (i < 0 || unk330 - 1 < i) {
+        return;
+    }
+    it = items->next;
+    PafListAdvance(it, ItemIndex(i));
+    func_00082E04(it->value);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList12AnimIconStopEi);
 
-#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList12AnimIconMoveEiRK4vec4ff);
 
 s32 paf::PhXmList::SetKeyMask(int cxxp1) {
