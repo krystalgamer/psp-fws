@@ -513,3 +513,4 @@ D_00012E5C_v260 = 0x00012E5C; // rom:0x12EDC
 D_00019A18_v260 = 0x00019A18; // rom:0x19A98
 func_00006B78_v260 = 0x00006B78; // type:func rom:0x6BF8
 // shared names (tools/add_version.py) end
+_ZN16Class_00010920_2D0Ev = 0x00006D10; // type:func

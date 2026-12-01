@@ -403,7 +403,7 @@ def main():
     for ci, c in enumerate(clusters):
         g0 = next(iter(c["by"].values()))
         sizes = tuple(g0["sizes"])
-        k3 = 3 - len(sizes)  # 1: D1/D0 only (D2 dropped by gc; the unit gets -ffunction-sections)
+        k3 = 3 - len(sizes)  # 1: D1/D0 only, 2: D0 only (D2/D1 dropped by gc; the unit gets -ffunction-sections)
         nt = k3 > 0 or sizes not in TRIVIAL  # D1/D0 pairs: from their C (no template comparison)
         if nt and not a.nontrivial:
             reasons["not trivial"] += 1
@@ -455,8 +455,9 @@ def main():
                 cl = g.get("calls") or []
                 nbr = [sum(1 for w in sh if (w >> 26) in (1, 4, 5, 6, 7, 20, 21, 22, 23)) for sh in g["shapes"]]
                 d0x = [c for c in cl[-1] if c in g["delete"]] if cl else []
-                if len(cl) != len(names) or len(d0x) != 1 or sorted(cl[-1]) != sorted(cl[0] + d0x) \
-                        or nbr[-1] != nbr[0] or g["sizes"][-1] - g["sizes"][0] > 0x30:
+                if len(cl) != len(names) or len(d0x) != 1 or (len(names) > 1 and (
+                        sorted(cl[-1]) != sorted(cl[0] + d0x) or nbr[-1] != nbr[0]
+                        or g["sizes"][-1] - g["sizes"][0] > 0x30)):
                     why["not a D2/D1/D0 triple"] += 1
                     vwhy[v] = "not a D2/D1/D0 triple"
                     continue
@@ -911,7 +912,7 @@ def main():
             if i >= 0:
                 f.write_text(t[:i] + f'#if {cond}\nvoid operator delete(void *) throw() __asm__("scePaf_6261C0A5");\n#endif\n'
                              + t[i:])
-    for f in {t["where"][0] for p in ok for t in p["todo"].values() if len(t["names"]) == 2 and not t.get("asm")}:
+    for f in {t["where"][0] for p in ok for t in p["todo"].values() if len(t["names"]) < 3 and not t.get("asm")}:
         mark_function_sections(f)
     for m in renames.values():
         for o, nn in m.items():
