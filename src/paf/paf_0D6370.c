@@ -209,7 +209,13 @@ s32 paf::PhWidget::HandleFocusSwitchEvent(paf::PhEvent* cxxp1) {
     return 1;
 }
 
+#if FW_VERSION < 200 || FW_VERSION >= 250
+int paf::PhWidget::HandleFocusInEvent(paf::PhEvent *e) {
+    return SetFocus(e, false);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget18HandleFocusInEventEPNS_7PhEventE);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget11SetDispatchEv);
 

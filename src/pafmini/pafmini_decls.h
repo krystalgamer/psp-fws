@@ -3367,13 +3367,13 @@ public:
 };
 }
 namespace paf {
-class PhXmItem {
+class PhXmItem : public PhWidget {
 public:
     s32 WidgetType();
 };
 }
 namespace paf {
-class PhXmList {
+class PhXmList : public PhWidget {
 public:
     s32 WidgetType();
     s32 SetItemNum(int);

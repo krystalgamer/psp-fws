@@ -842,16 +842,31 @@ public:
     void ScrollUp(float, paf::PhEvent*);
     void ScrollDown(float, paf::PhEvent*);
     void CloseOff(int, int, float, float);
+    void ShowFade(float, float);
+    void HideFade(float, float);
+    void SetFade(float, float, float);
+    void SetOtherItemAlpha(float, float, float);
+    void IconSize(int, int, vec4 const&, float, float);
+    void AnimIconPlay(int, int, float);
+    void AnimIconStop(int, int);
 };
 }
 namespace paf {
-class PhXmItem {
+class PhXmItem : public PhWidget {
 public:
     s32 WidgetType();
+    int FocusIn(float, float);
+    int BlinkStart(float);
+    int BlinkEnd(float);
+    int LabelScrollLoop(vec4 const&, float);
+    int LabelScrollSet(vec4 const&, float, float);
+    int SetTextAlpha(float, float, float);
+    int SetLabelAlpha(float, float, float);
+    int IconSize(vec4 const&, float, float);
 };
 }
 namespace paf {
-class PhXmList {
+class PhXmList : public PhWidget {
 public:
     s32 WidgetType();
     s32 SetItemNum(int);
@@ -863,6 +878,16 @@ public:
     void ScrollUp(float, paf::PhEvent*);
     void ScrollDown(float, paf::PhEvent*);
     void CloseOff(int, float, float);
+    int SetArrowAlpha(float, float, float);
+    int ArrowMove(vec4 const&, float, float);
+    void ShowItems(float, float);
+    void HideItems(float, float);
+    void SetOtherItemAlpha(float, float, float);
+    void IconSize(int, vec4 const&, float, float);
+    void AnimIconPlay(int, float);
+    void AnimIconStop(int);
+    void FocusLocal(float);
+    void SetLabelAlpha(float, float, float);
 };
 }
 namespace paf {
@@ -8276,7 +8301,9 @@ s32 func_000F62F0(s32 arg0, s32 arg1);
 s32 func_000F631C(void);
 void func_000F65AC(void *arg0);
 s32 func_000F66A0(s32 arg0);
+void func_000F9F74(void *, float);
 void func_000FA414(s32 arg0);
+void func_000FABDC(void *, float, float, float);
 void func_000FC010(void);
 s32 func_000FC018(struct Unk_func_000FC018_0 *arg0, s32 arg1, float arg2, float arg3, s32 arg4, void* arg5);
 void ***func_000FC294(void ***arg0, struct Unk_func_000FC294_1 *arg1, void **arg2);
