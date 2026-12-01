@@ -825,7 +825,6 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00002A50);
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000019B8);
 #endif
 
-#if FW_VERSION < 150
 #if FW_VERSION == 100
 int func_000023D8(SceSize args, void *argp);
 
@@ -877,10 +876,13 @@ err1:
 err0:
 	return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00001720);
 #endif
 
+#if FW_VERSION < 150
 s32 func_000018F8(void)
 {
 	struct adhocctl_ctx *p = &D_000063F4;
@@ -1414,7 +1416,30 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_000022D4(void *arg0)
+{
+	struct adhocctl_ctx *p = (struct adhocctl_ctx *)&D_00005BE4;
+	struct SceNetAdhocctlParameter *param = arg0;
+	struct bss_desc desc;
+	int ret;
+
+	ret = 0x80410B09;
+	if (p->state == 0)
+		goto end;
+	ret = sceNetConfig80211GetBssDesc("wlan", &desc);
+	if (ret < 0)
+		goto end;
+	param->bssid = desc.bssid;
+	param->channel = p->channel;
+	param->group_name = p->group_name;
+	ret = sceUtilityGetSystemParamString(1, (char *)&param->nickname, 0x80);
+end:
+	return ret;
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000022D4);
 #endif
 
@@ -1732,7 +1757,30 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00004EC0);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00004D94);
+char *func_00004D94(u_int8_t tag0, void *buf, int buflen, int *datalen)
+{
+	u_int8_t *p = buf;
+	u_int8_t *end = p + buflen;
+	u_int8_t tag;
+	u_int16_t len;
+
+	while (p < end) {
+		tag = *p++;
+		if ((unsigned int)(end - p) < 2)
+			return 0;
+		__builtin_memcpy(&len, p, 2);
+		p += 2;
+		len = ntohs16(len);
+		if (end - p < len)
+			return 0;
+		if (tag == tag0) {
+			*datalen = len;
+			return (char *)p;
+		}
+		p += len;
+	}
+	return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
