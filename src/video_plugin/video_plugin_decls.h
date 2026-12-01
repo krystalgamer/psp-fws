@@ -1118,6 +1118,37 @@ public:
 #endif
 
 #ifdef __cplusplus
+struct VMapNode;
+struct VMapPair;
+#endif
+
+#ifdef __cplusplus
+struct VMapIter {
+    VMapNode *node;
+    VMapIter(VMapNode *n) : node(n) {}
+    VMapIter(const VMapIter &o) : node(o.node) {}
+};
+/* pair<iterator, inserted> */
+struct VMapInsertResult {
+    VMapIter it;
+    bool inserted;
+    VMapInsertResult(const VMapIter &i, const bool &b) : it(i), inserted(b) {}
+    VMapInsertResult(const VMapInsertResult &o) : it(o.it), inserted(o.inserted) {}
+};
+#endif
+
+#ifdef __cplusplus
+/* a string-keyed binary-tree map (template instance; real name unknown) */
+class VMap {
+public:
+    VMapNode *root;
+    s32 count;
+    VMapNode *InsertNode(const VMapPair &kv, bool *inserted) __asm__("func_00005430");
+    VMapInsertResult Insert(const VMapPair &kv);
+};
+#endif
+
+#ifdef __cplusplus
 /* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
 class VStr {
 public:
@@ -1244,6 +1275,7 @@ typedef struct Rc_0000504C Rc_0000504C;
 typedef struct Rc_00005294 Rc_00005294;
 typedef struct Str_00001834 Str_00001834;
 typedef struct Str_00001A30 Str_00001A30;
+typedef struct VMap VMap;
 typedef struct VStr VStr;
 typedef struct VWStr VWStr;
 struct Alloc_0001CB40 {
@@ -1606,6 +1638,9 @@ struct Str_00001834 {
     void *vptr;
 };
 struct Str_00001A30 {
+    void *vptr;
+};
+struct VMap {
     void *vptr;
 };
 struct VStr {

@@ -2087,7 +2087,12 @@ s32 *func_00005218(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     return arg0;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_00005250);
+VMapInsertResult VMap::Insert(const VMapPair &kv) {
+    bool inserted;
+    VMapIter it = InsertNode(kv, &inserted);
+
+    return VMapInsertResult(it, inserted);
+}
 #endif
 
 #if FW_VERSION < 271
