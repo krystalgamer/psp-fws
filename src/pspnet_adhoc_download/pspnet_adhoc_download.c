@@ -3,10 +3,9 @@
 /* cflags[271]: -O2 -frename-registers -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
-/* cflags[152]: -Os -frename-registers */
-/* cflags[150]: -Os -frename-registers */
-/* cflags[103]: -Os -frename-registers */
-/* cflags[100,102]: -O2 -frename-registers */
+/* cflags[152]: -O2 -frename-registers */
+/* cflags[150]: -O2 -frename-registers */
+/* cflags[100,102,103]: -O2 -frename-registers */
 #include "common.h"
 #include "pspnet_adhoc_download_decls.h"
 
@@ -24,19 +23,16 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_000006F0);
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00000A58);
 
 M2C_UNK *func_00000A74(void *arg0) {
-    M2C_UNK *temp_a1;
-    M2C_UNK *temp_v1;
+    M2C_UNK *p;
 
-    temp_v1 = M2C_FIELD(arg0, M2C_UNK **, 0xA8);
-    if (temp_v1 != NULL) {
-        temp_a1 = *temp_v1;
-        M2C_FIELD(arg0, M2C_UNK **, 0xA8) = temp_a1;
-        if (temp_a1 == NULL) {
+    p = M2C_FIELD(arg0, M2C_UNK **, 0xA8);
+    if (p != NULL) {
+        M2C_FIELD(arg0, M2C_UNK **, 0xA8) = (M2C_UNK *)*p;
+        if (M2C_FIELD(arg0, M2C_UNK **, 0xA8) == NULL)
             M2C_FIELD(arg0, s32 *, 0xAC) = 0;
-        }
-        *temp_v1 = NULL;
+        *p = 0;
     }
-    return temp_v1;
+    return p;
 }
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00000A9C);
@@ -114,37 +110,31 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00000A9C);
 
 #if FW_VERSION == 152
 s32 *func_00000A9C(void *arg0) {
-    s32 *temp_a1;
-    s32 *temp_v1;
+    s32 *p;
 
-    temp_v1 = M2C_FIELD(arg0, s32 **, 0xA8);
-    if (temp_v1 != NULL) {
-        temp_a1 = *temp_v1;
-        M2C_FIELD(arg0, s32 **, 0xA8) = temp_a1;
-        if (temp_a1 == NULL) {
+    p = M2C_FIELD(arg0, s32 **, 0xA8);
+    if (p != NULL) {
+        M2C_FIELD(arg0, s32 **, 0xA8) = (s32 *)*p;
+        if (M2C_FIELD(arg0, s32 **, 0xA8) == NULL)
             M2C_FIELD(arg0, s32 *, 0xAC) = 0;
-        }
-        *temp_v1 = NULL;
+        *p = 0;
     }
-    return temp_v1;
+    return p;
 }
 #endif
 
 #if FW_VERSION == 150
 M2C_UNK *func_00000A9C(void *arg0) {
-    M2C_UNK *temp_a1;
-    M2C_UNK *temp_v1;
+    M2C_UNK *p;
 
-    temp_v1 = M2C_FIELD(arg0, M2C_UNK **, 0xA8);
-    if (temp_v1 != NULL) {
-        temp_a1 = *temp_v1;
-        M2C_FIELD(arg0, M2C_UNK **, 0xA8) = temp_a1;
-        if (temp_a1 == NULL) {
+    p = M2C_FIELD(arg0, M2C_UNK **, 0xA8);
+    if (p != NULL) {
+        M2C_FIELD(arg0, M2C_UNK **, 0xA8) = (M2C_UNK *)*p;
+        if (M2C_FIELD(arg0, M2C_UNK **, 0xA8) == NULL)
             M2C_FIELD(arg0, s32 *, 0xAC) = 0;
-        }
-        *temp_v1 = NULL;
+        *p = 0;
     }
-    return temp_v1;
+    return p;
 }
 #endif
 
