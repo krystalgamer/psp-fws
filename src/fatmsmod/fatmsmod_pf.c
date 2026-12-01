@@ -794,7 +794,7 @@ static inline s32 ms_is_inserted(void) {
 
 static inline SceUID ms_open(void) {
     if (ms_is_inserted()) {
-        return func_00014458(D_000241C8, 1, 0);
+        return sceIoOpen(D_000241C8, 1, 0);
     }
     return -1;
 }
@@ -985,7 +985,7 @@ s32 func_00006694(s32 drive, s32 stat) {
 #if FW_VERSION == 103
 s32 func_00006694(s32 drive, s32 stat) {
     if (drive != 0) {
-        func_000144A8("ms_drv/ms_drv.c:%s:Now, driver 0 only\n", "ms_driver_set_card_stat");
+        Kprintf("ms_drv/ms_drv.c:%s:Now, driver 0 only\n", "ms_driver_set_card_stat");
         return -1;
     }
     if (stat == 0x10) {
@@ -1188,7 +1188,7 @@ s32 func_00006918(void) {
     s32 temp_v0;
     s32 var_v0;
 
-    temp_v0 = func_000144A4("SceMsStub", 0x100U, NULL);
+    temp_v0 = sceKernelCreateMbx("SceMsStub", 0x100U, NULL);
     g_msStubMbx = temp_v0;
     var_v0 = 0;
     if (temp_v0 <= 0) {
@@ -1206,7 +1206,7 @@ s32 func_00006918(void) {
     s32 temp_v0;
     s32 var_v0;
 
-    temp_v0 = func_00014528("SceMsStub", 0x100U, NULL);
+    temp_v0 = sceKernelCreateMbx("SceMsStub", 0x100U, NULL);
     g_msStubMbx = temp_v0;
     var_v0 = 0;
     if (temp_v0 <= 0) {

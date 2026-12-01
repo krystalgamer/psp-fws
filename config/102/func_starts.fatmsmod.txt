@@ -2,17 +2,5 @@
 func_0000022C = 0x0000022C; // type:func
 func_00002C18 = 0x00002C18; // type:func
 func_0000BA78 = 0x0000BB84; // type:func
-func_0001443C = 0x0001443C; // type:func
-func_00014444 = 0x00014444; // type:func
-func_0001444C = 0x0001444C; // type:func
-func_00014454 = 0x00014454; // type:func
-func_0001446C = 0x0001446C; // type:func
-func_0001447C = 0x0001447C; // type:func
-func_00014484 = 0x00014484; // type:func
-func_0001449C = 0x0001449C; // type:func
-func_000144A4 = 0x000144A4; // type:func
-func_000144B4 = 0x000144B4; // type:func
-func_000144C4 = 0x000144C4; // type:func
-func_000144D4 = 0x000144D4; // type:func
 func_000041D0 = 0x00004290; // type:func
 func_0000C03C = 0x0000C148; // type:func
