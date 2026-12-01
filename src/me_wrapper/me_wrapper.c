@@ -170,7 +170,12 @@ INCLUDE_ASM("nonmatchings/me_wrapper", func_000010C8);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/me_wrapper", func_00000CF0);
+s32 func_00000CF0(u32 *arg0, s32 error) {
+    if (error == (s32)0x80000003)
+        return -1;
+    arg0[2] = error;
+    return (error == -8) ? -4 : -3;
+}
 
 INCLUDE_ASM("nonmatchings/me_wrapper", func_00000D1C);
 
