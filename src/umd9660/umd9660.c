@@ -1216,7 +1216,35 @@ INCLUDE_ASM("nonmatchings/umd9660", func_000037EC);
 
 INCLUDE_ASM("nonmatchings/umd9660", func_000039E8);
 
-INCLUDE_ASM("nonmatchings/umd9660", func_00003B9C);
+s32 func_00003B9C(SceUmd9660Drive *drive, u32 len) {
+    SceUmdDrive *umd;
+    s32 ret;
+    s32 alarm;
+
+    if (drive == NULL || len == 0) {
+        return 0x80010016;
+    }
+    umd = drive->umdDrive;
+    if (sceKernelDipswAll() & 0x10000) {
+        return 0;
+    }
+    alarm = sceUmdManSetAlarm(10000000);
+    sceUmdMan_driver_43AA300A();
+    for (;;) {
+        ret = 0x8001006E;
+        if (sceUmdManGetCommandTimerFlag() == 1) {
+            break;
+        }
+        ret = sceUmdExecSetLockLengthCmd(umd, len);
+        if (ret == 0) {
+            break;
+        }
+        sceUmdExecReqSenseCmd(umd, umd->sense, 0x12);
+    }
+    sceUmdManCancelAlarm(alarm);
+    sceUmdMan_driver_10089E13();
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/umd9660", func_00003C88);
 
