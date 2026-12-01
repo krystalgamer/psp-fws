@@ -12598,7 +12598,11 @@ void _ZN11PageManager4ExitEv(void *arg0) {
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain", _ZN11PageManager5ClearEv);
+void PageManager::Clear() {
+    this->view->PageCloseAll();
+    this->unk1C = 0;
+    func_00023B28(&this->unk20);
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 350

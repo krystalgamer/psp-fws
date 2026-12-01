@@ -258,11 +258,14 @@ public:
     virtual void vfunc2();
     virtual void vfunc3();
     virtual void vfunc4();
-    s32 unk4;
+    paf::View *view;
     s32 unk8;
     s32 unkC;
     s32 unk10;
     PmCallbacks *callbacks;
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
     int ReturnTopmenu(int a);
     void Clear();
 };
@@ -840,10 +843,14 @@ struct Mp_00009514 {
 };
 struct PageManager {
     void *vptr;
-    s32 unk4;
+    u8 pad4[0x4];
     s32 unk8;
     s32 unkC;
     s32 unk10;
+    u8 pad14[0x4];
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
 };
 struct PhHandler {
     void *vptr;
