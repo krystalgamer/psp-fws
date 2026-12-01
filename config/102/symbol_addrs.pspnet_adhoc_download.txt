@@ -84,3 +84,4 @@ sceNetAdhocPtpRecv = 0x00001FD0; // type:func
 sceNetAdhocPtpFlush = 0x00001FD8; // type:func
 sceNetAdhocPtpClose = 0x00001FE0; // type:func
 sceNetAdhocMatchingCancelTarget = 0x00002010; // type:func
+sceNetAdhocMatchingSelectTarget = 0x00002008; // type:func
