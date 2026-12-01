@@ -799,9 +799,7 @@ INCLUDE_ASM("nonmatchings/audio", audioSRCOutput);
 INCLUDE_ASM("nonmatchings/audio", func_000020A4);
 
 INCLUDE_ASM("nonmatchings/audio", func_000022E8);
-#endif
 
-#if FW_VERSION == 103
 s32 func_000023C8(s32 arg0, s32 arg1, void *arg2) {
     s32 intr;
 
@@ -816,13 +814,7 @@ s32 func_000023C8(s32 arg0, s32 arg1, void *arg2) {
     sceKernelCpuResumeIntr(intr);
     return func_00002704(arg0, arg1, arg2);
 }
-#endif
 
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/audio", func_000023C8);
-#endif
-
-#if FW_VERSION == 103
 s32 func_00002450(s32 unk0, s32 gain, s32 unk2) {
     u32 oldK1;
     s32 intr;
@@ -841,13 +833,7 @@ s32 func_00002450(s32 unk0, s32 gain, s32 unk2) {
     setK1(oldK1);
     return 0;
 }
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/audio", func_00002450);
-#endif
-
-#if FW_VERSION == 100 || FW_VERSION >= 150
+#else
 INCLUDE_ASM("nonmatchings/audio", audioInputThread);
 #endif
 
@@ -962,7 +948,7 @@ s32 sceAudioGetInputLength(void) {
 }
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 func_00002548(void) {
     s32 ret;
     u32 oldK1;
@@ -977,13 +963,7 @@ s32 func_00002548(void) {
     setK1(oldK1);
     return ret;
 }
-#endif
 
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/audio", func_00002548);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/audio", func_000025C8);
 
 INCLUDE_ASM("nonmatchings/audio", func_00002704);
