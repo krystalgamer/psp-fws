@@ -802,6 +802,9 @@ public:
 class Class_0005FB00 : public Class_00060C48 {
 public:
     virtual ~Class_0005FB00();
+    u8 pad8[0x50];
+    Class_00060D70 *unk58;
+    Class_00060D70 *unk5C;
 };
 #endif
 
@@ -810,6 +813,9 @@ public:
 class Class_0005FB00_2 : public Class_00060C48 {
 public:
     virtual ~Class_0005FB00_2();
+    u8 pad8[0x50];
+    Class_00060D70 *unk58;
+    Class_00060D70 *unk5C;
 };
 #endif
 
