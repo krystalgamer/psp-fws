@@ -806,7 +806,29 @@ INCLUDE_ASM("nonmatchings/audio", sceAudioInputInitEx);
 INCLUDE_ASM("nonmatchings/audio", sceAudioInputBlocking);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceAudioInput(s32 arg0, s32 arg1, void *arg2) {
+    s32 ret;
+    s32 intr;
+
+    if (arg2 == NULL) {
+        intr = sceKernelCpuSuspendIntr();
+        g_audio.inputIsWaiting = 0;
+        sceKernelCpuResumeIntr(intr);
+        return 0;
+    }
+    ret = audioInput(arg0, arg1, arg2);
+    if (ret < 0) {
+        return ret;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    g_audio.inputIsWaiting = 1;
+    sceKernelCpuResumeIntr(intr);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/audio", sceAudioInput);
 #endif
 
