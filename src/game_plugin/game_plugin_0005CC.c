@@ -321,17 +321,11 @@ INCLUDE_RODATA("nonmatchings/game_plugin_0005CC", D_00011730);
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_000005B0);
-#endif
 
-#if FW_VERSION == 102
 void func_000005E4(void) {
     sce_paf_private_snprintf(&D_00011CF8, 0x80, "disc0:/PSP_GAME/SYSDIR/UPDATE/EBOOT.BIN");
     func_00006BA0(1);
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_000005E4);
 #endif
 
 #if FW_VERSION == 102
@@ -355,7 +349,14 @@ void func_00000678(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000678);
 
-INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000648);
+void func_00000648(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    sce_paf_private_snprintf(&D_00011CF8, 0x80, "usb:");
+    D_00011D78 = arg0;
+    D_00011D7C = arg1;
+    D_00011D90 = arg2;
+    D_00011D94 = arg3;
+    func_000075F4(&D_0001157C);
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150

@@ -479,6 +479,7 @@ void func_00000610(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_00000618(s32 arg0, s32 arg1, s32 arg2);
 void func_00000620(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_00000638(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+void func_00000648(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_00000664_v300(s32 arg0);
 void func_00000678(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_000006B8(void);
