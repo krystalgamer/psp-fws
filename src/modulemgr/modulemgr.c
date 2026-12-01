@@ -533,12 +533,12 @@ s32 func_000003B0(void *libEntry) {
     return sceKernelRegisterLibraryForUser(libEntry);
 }
 
-void func_000003CC(void) {
-    sceKernelLinkLibraryEntries();
+s32 func_000003CC(void *libStubTable, SceSize size) {
+    return sceKernelLinkLibraryEntries(libStubTable, size);
 }
 
-void func_000003E8(void) {
-    sceKernelLinkLibraryEntriesForUser();
+s32 func_000003E8(void *libStubTable, SceSize size) {
+    return sceKernelLinkLibraryEntriesForUser(libStubTable, size);
 }
 
 void func_00000404(void *libStubTable, SceSize size) {
@@ -1021,8 +1021,130 @@ INCLUDE_RODATA("nonmatchings/modulemgr", D_00006E78);
 INCLUDE_RODATA("nonmatchings/modulemgr", D_00004E70);
 
 INCLUDE_RODATA("nonmatchings/modulemgr", D_00004EA4);
+#endif
 
-INCLUDE_ASM("nonmatchings/modulemgr", func_00000984);
+#if FW_VERSION == 100 || FW_VERSION == 103
+s32 func_00000984(SceModule *mod, SceResidentLibraryEntryTable *ent) {
+    u32 i;
+    u32 j;
+    u32 *param;
+    u32 nid;
+
+    for (i = 0; i < ent->stubCount; i++) {
+        nid = ((u32 *)ent->entryTable)[i];
+        switch (nid) {
+        case 0xD632ACDB:
+            mod->moduleStart = (void *)((u32 *)ent->entryTable)[ent->stubCount + ent->vStubCount + i];
+            break;
+        case 0xCEE8593C:
+            mod->moduleStop = (void *)((u32 *)ent->entryTable)[ent->stubCount + ent->vStubCount + i];
+            break;
+        case 0xD3744BE0:
+            mod->moduleBootstart = (void *)((u32 *)ent->entryTable)[ent->stubCount + ent->vStubCount + i];
+            break;
+        case 0x2F064FA6:
+            mod->moduleRebootBefore = (void *)((u32 *)ent->entryTable)[ent->stubCount + ent->vStubCount + i];
+            break;
+        case 0x900DADE1:
+        case 0x592743D8:
+            break;
+        default:
+            Kprintf("modulemgr.c:%s:Unknown NID 0x%08x\n", "ProcessModuleExportEnt", nid);
+            break;
+        }
+    }
+    for (j = 0; j < ent->vStubCount; j++) {
+        nid = ((u32 *)ent->entryTable)[ent->stubCount + j];
+        switch (nid) {
+        case 0x0F7C276C:
+            param = (u32 *)((u32 *)ent->entryTable)[ent->stubCount + ent->vStubCount + ent->stubCount + j];
+            mod->moduleStartThreadPriority = param[1];
+            mod->moduleStartThreadStacksize = param[2];
+            mod->moduleStartThreadAttr = param[3];
+            break;
+        case 0xCF0CC697:
+            param = (u32 *)((u32 *)ent->entryTable)[ent->stubCount + ent->vStubCount + ent->stubCount + j];
+            mod->moduleStopThreadPriority = param[1];
+            mod->moduleStopThreadStacksize = param[2];
+            mod->moduleStopThreadAttr = param[3];
+            break;
+        case 0xF4F4299D:
+            param = (u32 *)((u32 *)ent->entryTable)[ent->stubCount + ent->vStubCount + ent->stubCount + j];
+            mod->moduleRebootBeforeThreadPriority = param[1];
+            mod->moduleRebootBeforeThreadStacksize = param[2];
+            mod->moduleRebootBeforeThreadAttr = param[3];
+            break;
+        case 0xF01D73A7:
+            break;
+        default:
+            Kprintf("modulemgr.c:%s:Unknown NID 0x%08x\n", "ProcessModuleExportEnt", nid);
+            break;
+        }
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 102
+s32 func_00000984(SceModule *mod, SceResidentLibraryEntryTable *ent) {
+    u32 i;
+    u32 j;
+    u32 *param;
+    u32 nid;
+
+    for (i = 0; i < ent->stubCount; i++) {
+        nid = ((u32 *)ent->entryTable)[i];
+        switch (nid) {
+        case 0xD632ACDB:
+            mod->moduleStart = (void *)((u32 *)ent->entryTable)[ent->stubCount + ent->vStubCount + i];
+            break;
+        case 0xCEE8593C:
+            mod->moduleStop = (void *)((u32 *)ent->entryTable)[ent->stubCount + ent->vStubCount + i];
+            break;
+        case 0xD3744BE0:
+            mod->moduleBootstart = (void *)((u32 *)ent->entryTable)[ent->stubCount + ent->vStubCount + i];
+            break;
+        case 0x2F064FA6:
+            mod->moduleRebootBefore = (void *)((u32 *)ent->entryTable)[ent->stubCount + ent->vStubCount + i];
+            break;
+        case 0x900DADE1:
+        case 0x592743D8:
+            break;
+        default:
+            func_000045D4("modulemgr.c:%s:Unknown NID 0x%08x\n", "ProcessModuleExportEnt", nid);
+            break;
+        }
+    }
+    for (j = 0; j < ent->vStubCount; j++) {
+        nid = ((u32 *)ent->entryTable)[ent->stubCount + j];
+        switch (nid) {
+        case 0x0F7C276C:
+            param = (u32 *)((u32 *)ent->entryTable)[ent->stubCount + ent->vStubCount + ent->stubCount + j];
+            mod->moduleStartThreadPriority = param[1];
+            mod->moduleStartThreadStacksize = param[2];
+            mod->moduleStartThreadAttr = param[3];
+            break;
+        case 0xCF0CC697:
+            param = (u32 *)((u32 *)ent->entryTable)[ent->stubCount + ent->vStubCount + ent->stubCount + j];
+            mod->moduleStopThreadPriority = param[1];
+            mod->moduleStopThreadStacksize = param[2];
+            mod->moduleStopThreadAttr = param[3];
+            break;
+        case 0xF4F4299D:
+            param = (u32 *)((u32 *)ent->entryTable)[ent->stubCount + ent->vStubCount + ent->stubCount + j];
+            mod->moduleRebootBeforeThreadPriority = param[1];
+            mod->moduleRebootBeforeThreadStacksize = param[2];
+            mod->moduleRebootBeforeThreadAttr = param[3];
+            break;
+        case 0xF01D73A7:
+            break;
+        default:
+            func_000045D4("modulemgr.c:%s:Unknown NID 0x%08x\n", "ProcessModuleExportEnt", nid);
+            break;
+        }
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -4118,7 +4240,68 @@ INCLUDE_ASM("nonmatchings/modulemgr", func_00005834);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/modulemgr", func_0000428C);
+s32 func_0000428C(SceModule *mod, SceResidentLibraryEntryTable *ent) {
+    u32 i;
+    u32 j;
+    u32 *param;
+    u32 nid;
+
+    for (i = 0; i < ent->stubCount; i++) {
+        nid = ((u32 *)ent->entryTable)[i];
+        switch (nid) {
+        case 0xD632ACDB:
+            mod->moduleStart = (void *)((u32 *)ent->entryTable)[ent->stubCount + ent->vStubCount + i];
+            break;
+        case 0xCEE8593C:
+            mod->moduleStop = (void *)((u32 *)ent->entryTable)[ent->stubCount + ent->vStubCount + i];
+            break;
+        case 0xD3744BE0:
+            mod->moduleBootstart = (void *)((u32 *)ent->entryTable)[ent->stubCount + ent->vStubCount + i];
+            break;
+        case 0x2F064FA6:
+            mod->moduleRebootBefore = (void *)((u32 *)ent->entryTable)[ent->stubCount + ent->vStubCount + i];
+            break;
+        case 0xADF12745:
+            mod->moduleRebootPhase = ((u32 *)ent->entryTable)[ent->stubCount + ent->vStubCount + i];
+            break;
+        case 0x900DADE1:
+        case 0x592743D8:
+            break;
+        default:
+            Kprintf("modulemgr.c:%s:Unknown NID 0x%08x\n", "ProcessModuleExportEnt", nid);
+            break;
+        }
+    }
+    for (j = 0; j < ent->vStubCount; j++) {
+        nid = ((u32 *)ent->entryTable)[ent->stubCount + j];
+        switch (nid) {
+        case 0x0F7C276C:
+            param = (u32 *)((u32 *)ent->entryTable)[ent->stubCount + ent->vStubCount + ent->stubCount + j];
+            mod->moduleStartThreadPriority = param[1];
+            mod->moduleStartThreadStacksize = param[2];
+            mod->moduleStartThreadAttr = param[3];
+            break;
+        case 0xCF0CC697:
+            param = (u32 *)((u32 *)ent->entryTable)[ent->stubCount + ent->vStubCount + ent->stubCount + j];
+            mod->moduleStopThreadPriority = param[1];
+            mod->moduleStopThreadStacksize = param[2];
+            mod->moduleStopThreadAttr = param[3];
+            break;
+        case 0xF4F4299D:
+            param = (u32 *)((u32 *)ent->entryTable)[ent->stubCount + ent->vStubCount + ent->stubCount + j];
+            mod->moduleRebootBeforeThreadPriority = param[1];
+            mod->moduleRebootBeforeThreadStacksize = param[2];
+            mod->moduleRebootBeforeThreadAttr = param[3];
+            break;
+        case 0xF01D73A7:
+            break;
+        default:
+            Kprintf("modulemgr.c:%s:Unknown NID 0x%08x\n", "ProcessModuleExportEnt", nid);
+            break;
+        }
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100
