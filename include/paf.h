@@ -114,6 +114,7 @@ public:
     int GetTopPage() const;
     int ForEachPage(bool (*)(paf::View*, void*, void*), void*);
     s32 PageRoot(void*) const;
+    void SetDrawPriority(int);
 };
 
 class SurfacePool {

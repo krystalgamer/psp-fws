@@ -109,7 +109,9 @@ s32 scePaf_78219D10(s32 arg0) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/pafmini_00CC38", _ZN3paf6Module12SetInterfaceEiPv);
+int paf::Module::SetInterface(int id, void *p) {
+    *func_0000ADF0(*(u8 **) this + 0x10, &id) = p;
+}
 
 INCLUDE_RODATA("nonmatchings/pafmini_00CC38", D_000D19F4);
 

@@ -1149,9 +1149,15 @@ INCLUDE_ASM("nonmatchings/pafmini", func_000012CC);
 
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf9Framework3RunEi);
 
-INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf9Framework5BeginEi);
+int paf::Framework::Begin(int t) {
+    func_0004874C((float) t);
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf9Framework3EndEi);
+int paf::Framework::End(int t) {
+    func_000487AC((float) t);
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini", func_000014E4);
 
@@ -2021,7 +2027,14 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000B0EC);
 
 INCLUDE_ASM("nonmatchings/pafmini", _ZNK3paf4View10FindWidgetEPKc);
 
+#if FW_VERSION == 100
+void paf::View::SetDrawPriority(int prio) {
+    *(s32 *) ((u8 *) this + 0x1CC) = prio;
+    func_00001A4C(D_000E15A8, this, prio);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View15SetDrawPriorityEi);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini", _ZNK3paf4View10GetTopPageEv);
 
@@ -2037,7 +2050,13 @@ INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View15SetEventHandlerEPKNS_18EventFu
 
 INCLUDE_ASM("nonmatchings/pafmini", _ZNK3paf4View12GetInterfaceEi);
 
+#if FW_VERSION == 100
+int paf::View::SetInterface(int id, void *p) {
+    *func_0000ADF0((u8 *) this + 0x38, &id) = p;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View12SetInterfaceEiPv);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini", func_0000B7E4);

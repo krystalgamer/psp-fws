@@ -2529,7 +2529,7 @@ INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D77C4);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004851C);
 
-void func_0004874C(void) {
+void func_0004874C(float arg0) {
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00048754);

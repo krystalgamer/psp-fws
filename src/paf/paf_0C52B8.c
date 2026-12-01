@@ -1258,7 +1258,7 @@ INCLUDE_RODATA("nonmatchings/paf_0C52B8", D_00199364);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CCC1C);
 
-void func_000CCE8C(void) {
+void func_000CCE8C(float arg0) {
 }
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CCE94);
@@ -1617,11 +1617,20 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CFA94);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CFB7C);
 
+#if FW_VERSION == 100
+int paf::PhSText::SetColumnOffset(float off) {
+    if (*(float *) ((u8 *) this + 0x148) != off) {
+        *(float *) ((u8 *) this + 0x148) = off;
+        func_000CDBF8(this, (*((u8 *) this + 0x7C) != 0 || *((u8 *) this + 0x7D) != 0) ? 1 : 2);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", _ZN3paf7PhSText15SetColumnOffsetEf);
 
-#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CFC48);
-#else
+#endif
+
+#if FW_VERSION == 100
 s32 func_000CFC48(void *arg0, u32 arg1) {
     s32 var_a2;
 

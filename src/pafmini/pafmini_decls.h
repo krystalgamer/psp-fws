@@ -3082,6 +3082,8 @@ namespace paf {
 class Framework {
 public:
     s32 Instance();
+    int Begin(int);
+    int End(int);
 };
 }
 namespace paf {
@@ -4839,6 +4841,7 @@ s32 func_000015AC(s32, s32, s32, s32);
 s32 func_00001600(s32, s32);
 M2C_UNK func_000016C0(s32, s32);
 s32 func_00001790(s32, s32);
+void func_00001A4C(struct Unk_D_000E15A8 *, void *, int);
 void func_00001CE0(void *arg0, void *arg1);
 void func_000021EC(void **arg0, void *arg1);
 void func_0000221C(struct Unk_func_0000221C_0 *arg0);
@@ -4891,6 +4894,7 @@ void func_0000AC40(s32 *arg0, s32 arg1);
 M2C_UNK func_0000AC60(s32, s32);
 M2C_UNK func_0000ACD8(s32, M2C_UNK);
 s32 *func_0000ADB8(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2);
+void **func_0000ADF0(void *, int *);
 M2C_UNK func_0000AE20(...);
 M2C_UNK func_0000AE78(...);
 M2C_UNK func_0000AED0(...);
@@ -5515,7 +5519,8 @@ void ***func_00048060(void ***arg0, struct Unk_func_00048060_1 *arg1, void **arg
 M2C_UNK func_000481B0(s32);
 void func_000484E0(s32 arg0);
 void func_00048500(void);
-void func_0004874C(void);
+void func_0004874C(float);
+void func_000487AC(float);
 void func_000488EC(void);
 s32 func_00048B34(s32, s32);
 void func_00048DE8(struct Unk_func_00048DE8_0 *arg0);

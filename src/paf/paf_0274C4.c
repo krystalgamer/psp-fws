@@ -1042,7 +1042,16 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002A3BC);
 
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002CA24);
 
+#if FW_VERSION < 200
+void psjsname_impl::DecRef() {
+    if (--refCount <= 0) {
+        func_0002CA24(this);
+        func_0002CCC8(this);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", _ZN13psjsname_impl6DecRefEv);
+#endif
 
 #if FW_VERSION < 200
 void func_0002A4E4(s32 arg0, s32 *arg1, s32 arg2) {
