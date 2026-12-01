@@ -1219,7 +1219,39 @@ INCLUDE_ASM("nonmatchings/registry", func_00002D14);
 INCLUDE_ASM("nonmatchings/registry", func_0000358C);
 #endif
 
-#if FW_VERSION < 103 || FW_VERSION == 150
+#if FW_VERSION < 103
+s32 func_00002F10(s32 created, SceRegHive *h, SceRegIndexEntry *cat)
+{
+    SceRegOpenCat *oc = NULL;
+    s32 ret;
+
+    if (cat->opened == NULL) {
+        ret = 0x8008271A;
+        if (cat->unkC == 0)
+            goto fail;
+        if (created != 0)
+            ret = func_00003070(cat->unkC, &oc);
+        else
+            ret = func_000031D4(cat, h->dregFd, &oc);
+        if (ret != 0)
+            goto fail;
+        cat->opened = oc;
+    }
+    regCatAddRef(cat);
+    return 0;
+
+fail:
+    if (oc != NULL) {
+        if (oc->buf != NULL)
+            regFree(oc->buf);
+        regFree(oc);
+    }
+    cat->opened = NULL;
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/registry", func_00002F10);
 #endif
 
