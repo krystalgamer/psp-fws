@@ -5591,7 +5591,34 @@ s32 func_0000AC4C(SceIoIob *iob, s32 cmd, void *indata, SceSize inlen, void *out
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 250
+#if FW_VERSION == 152
+s32 func_0000AC4C(SceIoIob *iob, s32 cmd, void *indata, SceSize inlen, void *outdata, SceSize outlen) {
+    LFlashPart *part = iob->i_private;
+    LFlashDev *dev = &D_0000EED0;
+    LFlashDevInfo *info = outdata;
+
+    if (k1IsUserMode()) {
+        if (sceIoGetIobUserLevel(iob) < 4) {
+            Kprintf(D_0000DB20, "df_ioctl");
+            return 0x8001000D;
+        }
+    }
+    if (cmd != 0x3D001)
+        return 0x80010016;
+    if (outlen < sizeof(LFlashDevInfo))
+        return 0x80010016;
+    if (info == NULL)
+        return 0x80010016;
+    sceBzero(info, sizeof(LFlashDevInfo));
+    info->unk10 = part->unk4;
+    info->unk14 = part->unkC;
+    info->unk18 = dev->pageSize;
+    info->unk1C = dev->pageShift;
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/lfatfs", func_0000AC4C);
 #endif
 

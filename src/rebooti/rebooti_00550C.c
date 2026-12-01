@@ -1124,7 +1124,25 @@ INCLUDE_ASM("nonmatchings/rebooti_00550C", func_00010488);
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0001056C);
 
-INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0001064C);
+s32 func_0001064C(void)
+{
+    D_000166B0[1] = 0;
+    D_000166B0[2] = 0;
+    D_000166B0[3] = 0;
+    D_000166B0[4] = 0;
+    D_000166B0[5] = 0;
+    D_000166B0[6] = 0;
+    D_000166B0[0] = 0;
+    func_00012208();
+    func_0001233C();
+    *(volatile u32 *)0xBD101038 = 0x303;
+    *(volatile u32 *)0xBD101004 &= ~0x80;
+    if (*(volatile u32 *)0xBD101004 & 1) {
+        func_0000FFDC(0);
+        func_00010F6C();
+    }
+    return 0;
+}
 
 s32 func_000106E8(void) {
     return 0;

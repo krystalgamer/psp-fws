@@ -1307,13 +1307,35 @@ INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00011788);
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00011864);
 
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00011944);
-
-#if FW_VERSION >= 150
-s32 func_00011924(void) {
+#if FW_VERSION == 100
+s32 func_00011944(void)
+{
+    D_00018580[1] = 0;
+    D_00018580[2] = 0;
+    D_00018580[3] = 0;
+    D_00018580[4] = 0;
+    D_00018580[5] = 0;
+    D_00018580[6] = 0;
+    D_00018580[0] = 0;
+    func_000134BC();
+    func_000135F0();
+    *(volatile u32 *)0xBD101038 = 0x303;
+    *(volatile u32 *)0xBD101004 &= ~0x80;
+    if (*(volatile u32 *)0xBD101004 & 1) {
+        func_000112F8(0);
+        sceNandDetectChip();
+    }
     return 0;
 }
 #else
+INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00011944);
+
+s32 func_00011924(void) {
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 100
 s32 func_0001048C(void) {
     return 0;
 }

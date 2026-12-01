@@ -467,6 +467,7 @@ extern LFlashFreeBlock *D_000184B8;
 extern s32 D_000184BC;
 extern u32 D_000184C0;
 extern u8 D_000184C8[];
+extern u32 D_00018580[7];
 extern SceNandInfo D_00018BCC;
 extern u32 D_00018BD0;
 extern u32 D_00018BD4;
