@@ -60,6 +60,31 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* PageManager's callback table (real name unknown) */
+struct PmCallbacks {
+    void (*onReturnTop)(int a);
+};
+#endif
+
+#ifdef __cplusplus
+/* the page stack of the VSH dialog/settings UI (real vtable order unknown: slot 4 is called on ReturnTopmenu) */
+class PageManager {
+public:
+    virtual void vfunc0();
+    virtual void vfunc1();
+    virtual void vfunc2();
+    virtual void vfunc3();
+    virtual void vfunc4();
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    PmCallbacks *callbacks;
+    int ReturnTopmenu(int a);
+};
+#endif
+
+#ifdef __cplusplus
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
 class Str_00000480 {
 public:
@@ -194,6 +219,7 @@ typedef void (*func_ptr)(void);
 #ifndef __cplusplus
 typedef struct Class_0000E6C0 Class_0000E6C0;
 typedef struct Class_0000E6C0_2 Class_0000E6C0_2;
+typedef struct PageManager PageManager;
 typedef struct PhHandler PhHandler;
 typedef struct Str_00000480 Str_00000480;
 typedef struct Str_00003E08 Str_00003E08;
@@ -204,6 +230,13 @@ struct Class_0000E6C0 {
 };
 struct Class_0000E6C0_2 {
     void *vptr;
+};
+struct PageManager {
+    void *vptr;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
 };
 struct PhHandler {
     void *vptr;

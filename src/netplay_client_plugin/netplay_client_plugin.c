@@ -2494,7 +2494,11 @@ void func_00006AA0(struct Unk_func_00006AA0_0 *arg0) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00006AD8);
+int PageManager::ReturnTopmenu(int a) {
+    vfunc4();
+    this->callbacks->onReturnTop(a);
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00006B24);
 
