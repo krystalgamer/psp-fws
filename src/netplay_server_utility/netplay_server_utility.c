@@ -875,7 +875,9 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001A20);
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001A78);
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_0000192C);
+void func_0000192C(void) {
+    func_00001A78(0);
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -917,8 +919,8 @@ void func_000019A8(void) {
     func_0000320C();
 }
 
-void func_000019C4(void) {
-    func_000032A0();
+void func_000019C4(void *p) {
+    func_000032A0(p);
 }
 #endif
 
@@ -933,8 +935,8 @@ void func_00001E34(void) {
     func_0000320C();
 }
 
-void func_00001E50(void) {
-    func_000032A0();
+void func_00001E50(void *p) {
+    func_000032A0(p);
 }
 #endif
 
@@ -1257,13 +1259,8 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00002838);
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_0000297C);
 #endif
 
-#if FW_VERSION < 282
 Arr_00003514::Arr_00003514() : data(NULL), count(0), capacity(0) {
 }
-#else
-Arr_00003514::Arr_00003514() : data(NULL), count(0), capacity(0) {
-}
-#endif
 
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00003524);
 
