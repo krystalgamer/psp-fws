@@ -6835,7 +6835,27 @@ INCLUDE_ASM("nonmatchings/umdman", func_000092A4);
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/umdman", func_000067F8);
+#endif
 
+#if FW_VERSION == 151
+s32 func_00006A84(void) {
+    u8 reply[0x10];
+    s32 ret;
+
+    sceSysregAtaBusClockEnable();
+    sceUmdManGetUmdDrive(0);
+    if (sceUmdManGetIntrStateFlag() & 4)
+        return 0x80211017;
+    func_0000763C(0xF0003);
+    func_00005E08();
+    ret = func_00005CE4(3);
+    if (ret != 0)
+        return ret;
+    return func_00005EAC(3, reply, 0);
+}
+#endif
+
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/umdman", func_00006A84);
 #endif
 
@@ -6899,9 +6919,27 @@ INCLUDE_ASM("nonmatchings/umdman", func_00006F84);
 
 #if FW_VERSION == 151
 INCLUDE_ASM("nonmatchings/umdman", func_00006C68);
+
+s32 func_00006E30(void) {
+    u8 buf[0x30];
+    u8 reply[0x10];
+    s32 ret;
+
+    sceSysregAtaBusClockEnable();
+    func_0000763C(0xF0003);
+    if (sceUmdManGetIntrStateFlag() & 4)
+        return 0x80211017;
+    ret = func_0000625C(9, 0, buf);
+    if (ret != 0)
+        return ret;
+    ret = func_00005CE4(9);
+    if (ret != 0)
+        return ret;
+    return func_00005EAC(9, reply, 0);
+}
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/umdman", func_00006E30);
 #endif
 
@@ -10107,11 +10145,31 @@ INCLUDE_RODATA("nonmatchings/umdman", D_00010294);
 INCLUDE_RODATA("nonmatchings/umdman", D_000102C8);
 
 INCLUDE_ASM("nonmatchings/umdman", func_0000C000);
+#endif
 
-INCLUDE_ASM("nonmatchings/umdman", func_0000C0F8);
+#if FW_VERSION == 151
+s32 func_0000C0F8(s32 arg) {
+    SceUmdDrive *drive;
+    s32 ret;
+
+    if (func_00002714() == 0) {
+        drive = (SceUmdDrive *)sceUmdManStart(arg);
+        if (drive == NULL)
+            return 0x80010016;
+        sceAtaScanDevice(drive->ataDrive);
+        sceAtaSelectDevice(drive->ataDrive->driveId);
+        func_00001BD8(1);
+    }
+    sceAta_driver_C144826E(func_00001CAC);
+    ret = func_0000B714(arg);
+    func_00001BD8(1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/umdman", func_0000C0F8);
+
 INCLUDE_ASM("nonmatchings/umdman", func_0000C66C);
 #endif
 

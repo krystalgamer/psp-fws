@@ -369,6 +369,9 @@ void func_00001BD8(s32 arg0);
 void func_00001BE4(s32 arg0);
 void func_00001C40(s32 arg0);
 s32 func_00001C64(void);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_00001CAC(void);
+#endif
 void func_00001CF8(s32 arg0);
 s32 func_00001D7C(void);
 void func_00001D94(s32 arg0);

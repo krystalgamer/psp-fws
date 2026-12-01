@@ -15,6 +15,7 @@
   "func_00001BE4": "void func_00001BE4(s32 arg0);",
   "func_00001C40": "void func_00001C40(s32 arg0);",
   "func_00001C64": "s32 func_00001C64(void);",
+  "func_00001CAC": "#if FW_VERSION >= 150 && FW_VERSION < 201\nvoid func_00001CAC(void);\n#endif",
   "func_00001CF8": "void func_00001CF8(s32 arg0);",
   "func_00001D7C": "s32 func_00001D7C(void);",
   "func_00001D94": "void func_00001D94(s32 arg0);",

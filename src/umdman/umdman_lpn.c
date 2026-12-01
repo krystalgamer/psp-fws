@@ -563,7 +563,23 @@ INCLUDE_RODATA("nonmatchings/umdman_lpn", D_000102C8);
 
 INCLUDE_ASM("nonmatchings/umdman_lpn", func_0000C000);
 
-INCLUDE_ASM("nonmatchings/umdman_lpn", func_0000C0F8);
+s32 func_0000C0F8(s32 arg) {
+    SceUmdDrive *drive;
+    s32 ret;
+
+    if (func_00002714() == 0) {
+        drive = (SceUmdDrive *)sceUmdManStart(arg);
+        if (drive == NULL)
+            return 0x80010016;
+        sceAtaScanDevice(drive->ataDrive);
+        sceAtaSelectDevice(drive->ataDrive->driveId);
+        func_00001BD8(1);
+    }
+    sceAta_driver_C144826E(func_00001CAC);
+    ret = func_0000B714(arg);
+    func_00001BD8(1);
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/umdman_lpn", func_0000C184);
 
