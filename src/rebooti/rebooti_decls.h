@@ -71,6 +71,21 @@ struct LFlashDevInfo {
     u8 pad24[0x20];
 };
 
+typedef struct {
+    u8 blockFmt;    
+    u8 blockStat;   
+    u16 lbn;        
+    u32 id;         
+    u8 spareEcc[2]; 
+    u8 reserved[2]; 
+} SceNandSpareExtra;
+
+typedef struct {
+    u8 userEcc[3];  
+    u8 reserved0;   
+    SceNandSpareExtra extra; 
+} SceNandSpare;
+
 typedef struct UFatBuf UFatBuf;
 /* sector buffer cache entry (buf_lookup), size unknown */
 struct UFatBuf {
@@ -406,6 +421,10 @@ extern s32 D_000165EC;
 extern u32 D_000165F0;
 extern u8 D_000165F8[];
 extern u32 D_000166B0[7];
+extern u8 D_000166CC[0x200];
+extern SceNandSpareExtra D_000168CC;
+extern u8 D_000168D8[0x200];
+extern SceNandSpareExtra D_00016AD8;
 extern u8 D_00016AE4[];
 extern u8 D_00016CE4[];
 extern SceNandInfo D_00016CF4;
@@ -571,6 +590,7 @@ s32 func_000106E8(void);
 s32 func_000106F0(void);
 s32 func_000107AC(s32 a0);
 s32 func_000107E4(void);
+s32 func_00011034(u32 ppn, void *user, void *spare);
 s32 func_0001192C(void);
 s32 func_00011938(void);
 s32 func_00011944(void);

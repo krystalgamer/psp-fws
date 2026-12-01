@@ -357,6 +357,22 @@ typedef struct LFlashFreeBlock {
     s32 unk8;
 } LFlashFreeBlock;
 
+typedef struct {
+    u8 blockFmt;    
+    u8 blockStat;   
+    u16 lbn;        
+    u32 id;         
+    u8 spareEcc[2]; 
+    u8 reserved[2]; 
+} SceNandSpareExtra;
+
+typedef struct {
+    u8 userEcc[3];  
+    u8 reserved0;   
+    SceNandSpareExtra extra; 
+} SceNandSpare;
+typedef char chk_SceNandSpare[(sizeof(SceNandSpare) == 0x10) ? 1 : -1];
+
 /* 1.00: 8 bytes (no d_userfd_count yet). */
 struct SceIoDeviceEntry {
     SceIoDeviceTable *d_dp; /* 0x0 */
@@ -468,6 +484,10 @@ extern s32 D_000184BC;
 extern u32 D_000184C0;
 extern u8 D_000184C8[];
 extern u32 D_00018580[7];
+extern u8 D_000185A4[0x200];
+extern SceNandSpareExtra D_000187A4;
+extern u8 D_000187B0[0x200];
+extern SceNandSpareExtra D_000189B0;
 extern SceNandInfo D_00018BCC;
 extern u32 D_00018BD0;
 extern u32 D_00018BD4;
@@ -734,6 +754,7 @@ s32 sceNandSetWriteProtect(s32 protect);
 s32 sceNandVerifyBlockWithRetry(u32 ppn, void *user, void *spare);
 s32 sceNandVerifyEcc(s32 a0, s32 a1);
 s32 sceNandWriteBlock(u32 ppn, void *user, void *spare);
+s32 sceNandWriteBlockWithVerify(u32 ppn, void *user, void *spare);
 s32 sceNandWritePages(u32 ppn, void *user, void *spare, u32 len);
 s32 sceNandWritePagesRawAll(u32 ppn, void *user, void *spare, u32 len);
 s32 sceNandWritePagesRawExtra(u32 ppn, void *user, void *spare, u32 len);
