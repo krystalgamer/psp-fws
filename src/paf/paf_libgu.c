@@ -602,17 +602,25 @@ INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A474);
 
 INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A504);
 
+INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A570_h);
+
 INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A588);
 
 INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A5D0);
+
+INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A5E8);
 
 INCLUDE_ASM("nonmatchings/paf_libgu", sceGuEnable);
 
 INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A70C);
 
+INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A714);
+
 INCLUDE_ASM("nonmatchings/paf_libgu", sceGuDisable);
 
 INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A8D4);
+
+INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A8DC);
 
 unsigned int func_0015EEC8(void)
 {
@@ -714,6 +722,8 @@ void func_0011AF64(int vtype, int ucount, int vcount, const void *indices, const
 INCLUDE_ASM("nonmatchings/paf_libgu", func_0015F644);
 
 INCLUDE_ASM("nonmatchings/paf_libgu", func_0011B12C);
+
+INCLUDE_ASM("nonmatchings/paf_libgu", func_0011B234);
 
 void sceGuDrawSprite(int x, int y, int z, int u, int v, int flip, int rotate)
 {
@@ -1104,6 +1114,8 @@ void func_0011C50C(int light, const ScePspFVector3 *direction, float exponent, f
 INCLUDE_ASM("nonmatchings/paf_libgu", sceGuLightColor);
 
 INCLUDE_ASM("nonmatchings/paf_libgu", func_0011C5FC);
+
+INCLUDE_ASM("nonmatchings/paf_libgu", func_0011C614_h);
 
 void sceGuTexMode(int tpsm, int maxmips, int a2, int swizzle)
 {

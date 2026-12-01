@@ -605,6 +605,8 @@ INCLUDE_ASM("nonmatchings/paf_152_libgu", func_0011A588);
 
 INCLUDE_ASM("nonmatchings/paf_152_libgu", func_00106228);
 
+INCLUDE_ASM("nonmatchings/paf_152_libgu", func_00106240);
+
 INCLUDE_ASM("nonmatchings/paf_152_libgu", sceGuEnable);
 
 INCLUDE_ASM("nonmatchings/paf_152_libgu", sceGuDisable);
