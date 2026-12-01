@@ -3026,6 +3026,74 @@ public:
     s32 h;
 };
 }
+namespace paf {
+/* colour lookup table surface (layout checked for 1.00 only) */
+class SurfaceCLUT {
+public:
+    int Copy(void*);
+    u8 unk0[0xC];
+    s32 bitsPerEntry;   /* 0x0C: log2 */
+    u8 unk10[0x18 - 0x10];
+    s32 count;          /* 0x18 */
+    s32 unk1C;
+    void *data;         /* 0x20 */
+};
+}
+/* the comparator object passed to paf's map constructors */
+struct PafLess {
+    PafLess() {}
+    PafLess(PafLess const &) {}
+};
+namespace paf {
+class View::InitParam {
+public:
+    InitParam();
+    void *unk0;
+    s32 unk4;
+    s32 unk8;
+    void *unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+#if FW_VERSION >= 150
+    s32 unk24_150;              /* field added in 1.50 */
+#endif
+    void *unk24;
+    s32 unk28;
+    s32 unk2C;
+    s32 unk30;
+    s32 unk34;
+    s32 unk38;
+    s32 unk3C;
+    u8 map[0xC];
+    s32 unk4C;
+};
+}
+/* a widget's default appearance: `new PhAppearX(widget)` with an unnamed constructor */
+extern "C++" {
+template <unsigned int size, void (*ctor)(void *, paf::PhWidget *)>
+inline paf::PhAppear *PafNewAppear(paf::PhWidget *w) {
+    void *p = operator new(size);
+    ctor(p, w);
+    return (paf::PhAppear *) p;
+}
+}
+namespace paf {
+/* timer parameters (vtable _ZTVN3paf7PhTimerE is data: D_000D7F58 - 8 in 1.00; its destructor is
+   inline, the key function is the third virtual, its key function) */
+class PhTimer {
+public:
+    PhTimer() : unk1C(0) {}
+    virtual ~PhTimer() {}
+    virtual void vf08();
+    virtual void vf0C();
+    u8 unk4[0x1C - 4];
+    s32 unk1C;
+    u8 unk20[0x30 - 0x20];
+};
+}
 /* scoped dispatch-thread suspension (inline ctor/dtor): the saved state stays on the stack */
 class PafDispatchLock {
 public:
@@ -3084,6 +3152,7 @@ template <class T> struct PafPtrIter {
     }
     bool operator!=(PafPtrIter const &o) const { return p != o.p; }
     T &operator*() const { return *p; }
+    PafPtrIter operator+(int n) const { return PafPtrIter(p + n); }
 };
 }
 /* PhList item group (an array of item widgets) */
@@ -3140,7 +3209,7 @@ public:
 class PSJSHeap {
 public:
     void private_malloc(unsigned int);
-    void private_free(void*);
+    static void private_free(void*);
 };
 class PSJSValue {
 public:
@@ -3161,6 +3230,9 @@ public:
     void TypeToPsjsstring(PSJSValueType);
     void operator=(PSJSValueImpl*);
     void operator=(PSJSValue const&);
+    PSJSValue() {}
+    inline PSJSValue(PSJSValueImpl *p);
+    inline PSJSValue(PSJSValue const &o);
 };
 class PSJSObject {
 public:
@@ -3171,16 +3243,17 @@ public:
     PAF_VSLOT(10);                                              /* func_0002B0BC in 1.00 */
     virtual int ToPrimitive(ToPrimitiveHint) const;
     virtual int GetAttr(psjsname const&, PSJSValue*) const;
-    virtual int SetAttr(psjsname const&, PSJSValue const&);
+    virtual void SetAttr(psjsname const&, PSJSValue const&);
     virtual int DelAttr(psjsname const&);
     virtual int GetAttr(int, PSJSValue*) const;
-    virtual int SetAttr(int, PSJSValue const&);
+    virtual void SetAttr(int, PSJSValue const&);
     virtual int DelAttr(int);
     static void operator delete(void *);
     s32 unk4;
     PSJSAttrMap attrs;
     PSJSValue proto;
     PSJSContext const *context;
+    static void *operator new(unsigned int);
 };
 class PSJSPage {
 public:
@@ -3197,13 +3270,14 @@ public:
     s32 type;           /* 2: bool, 4: number, 9: object */
     union {
         PSJSObject *obj;
+        psjsstring *str;
         float f;
         bool b;
         s32 i;
     };
     s32 unkC;
     static PSJSValueImpl *NewFromPool(PSJSContext const&, PSJSObject*);
-    void NewFromPool(PSJSContext const&, psjsstring const&);
+    static PSJSValueImpl *NewFromPool(PSJSContext const&, psjsstring const&);
     static PSJSValueImpl *NewFromPool(PSJSContext const&, float);
     static PSJSValueImpl *NewFromPool(PSJSContext const&, int);
     int DecRef();
@@ -3211,6 +3285,8 @@ public:
     static PSJSValueImpl *NewFromPool(PSJSContext const&, bool);
     void NewFromPool(PSJSContext const&, PSJSValueType);
 };
+inline PSJSValue::PSJSValue(PSJSValueImpl *p) : impl(p) { if (p) p->refCount++; }
+inline PSJSValue::PSJSValue(PSJSValue const &o) : impl(o.impl) { if (impl) impl->refCount++; }
 extern "C++" {
 namespace paf {
     void Sleep(int);
@@ -3234,6 +3310,32 @@ public:
 namespace paf {
 class Framework {
 public:
+    class InitParam {
+    public:
+        InitParam();
+        s32 unk0;
+        s32 unk4;
+        s32 unk8;
+        s32 unkC;
+        s32 unk10;
+        s32 unk14;
+        s32 unk18;
+        s32 unk1C;
+        s32 unk20;
+        s32 unk24;
+        s32 unk28;
+        s32 unk2C;
+        s32 unk30;
+        s32 unk34;
+        s32 unk38;
+        s32 unk3C;
+        s32 unk40;
+        s32 unk44;
+#if FW_VERSION >= 150
+        s32 unk48;
+        s32 unk4C;
+#endif
+    };
     s32 Instance();
     int Begin(int);
     int End(int);
@@ -3424,6 +3526,7 @@ public:
     void SetShadowRender(paf::PhSRender*);
     int SetValue(float);
     int SetMaxValue(float);
+    int ChangeValue(float, float, int);
 };
 }
 namespace paf {
@@ -3630,6 +3733,31 @@ public:
     void DecRef();
     void compare(psjsstring_impl const*) const;
     s32 refCount;
+    s32 unk4;
+    unsigned short const *str;  /* 0x08 */
+};
+extern "C" {
+void func_00031524(psjsstring *, int);
+void func_00029E58(s32 arg0, s32 *arg1, s32 arg2);
+extern unsigned short D_000FF198[];
+}
+/* reference-counted string / property name handles (inline destructors release) */
+class psjsstring {
+public:
+    psjsstring() {}
+    psjsstring(int i) { func_00031524(this, i); }
+    psjsstring(unsigned short const *s);
+    psjsstring(psjsstring const &o) : impl(o.impl) { if (impl) impl->refCount++; }
+    unsigned short const *c_str() const { return impl != 0 ? impl->str : D_000FF198; }
+    ~psjsstring() { if (impl) impl->DecRef(); }
+    psjsstring_impl *impl;
+};
+class psjsname {
+public:
+    psjsname() {}
+    psjsname(PSJSContext const *ctx, unsigned short const *s) { func_00029E58((s32) this, (s32 *) ctx, (s32) s); }
+    ~psjsname() { if (impl) impl->DecRef(); }
+    psjsname_impl *impl;
 };
 class vec4;
 namespace paf { class PhEvent; }
@@ -3686,9 +3814,9 @@ class vec4;
 extern "C++" {
 void PSJS_ExecFunc(PSJSContext const&, PSJSValue const&, PSJSValue&, int, PSJSValue*, PSJSValue*);
 void PSJS_InternalExecFunc(PSJSContext const&, PSJSValue const&, PSJSValue&, int, PSJSValue*, PSJSValue*);
-void PSJS_BuildValueImpl_Array(PSJSContext const&, int, PSJSValue*);
+PSJSValueImpl *PSJS_BuildValueImpl_Array(PSJSContext const&, int, PSJSValue*);
 void PSJS_BuildValueImpl_Error(PSJSContext const&, PSJS_EXCEPTION_TYPE, char const*);
-void PSJS_BuildValueImpl_Object(PSJSContext const&);
+PSJSValueImpl *PSJS_BuildValueImpl_Object(PSJSContext const&);
 void PSJS_BuildValue_TemporaryObject(PSJSContext const&);
 void PSJS_RecycleValue_TemporaryObject(PSJSContext const&, PSJSValue&);
 void PSJS_Exec(PSJSContext const&);
@@ -4005,13 +4133,17 @@ typedef struct PhScene PhScene;
 typedef struct PhScroll PhScroll;
 typedef struct PhSpin PhSpin;
 typedef struct PhText PhText;
+typedef struct PhTimer PhTimer;
 typedef struct PhXmBar PhXmBar;
 typedef struct PhXmItem PhXmItem;
 typedef struct PhXmList PhXmList;
 typedef struct SurfaceBase SurfaceBase;
+typedef struct SurfaceCLUT SurfaceCLUT;
 typedef struct SyncCall SyncCall;
 typedef struct Thread Thread;
+typedef struct psjsname psjsname;
 typedef struct psjsname_impl psjsname_impl;
+typedef struct psjsstring psjsstring;
 typedef struct psjsstring_impl psjsstring_impl;
 struct Class_000D0798 {
     void *vptr;
@@ -4259,9 +4391,6 @@ struct CriticalSection {
 struct DateTime {
     void *vptr;
 };
-struct Framework {
-    void *vptr;
-};
 struct Image {
     void *vptr;
 };
@@ -4397,6 +4526,11 @@ struct PhSpin {
 struct PhText {
     void *vptr;
 };
+struct PhTimer {
+    void *vptr;
+    u8 pad4[0x18];
+    s32 unk1C;
+};
 struct PhXmBar {
     void *vptr;
 };
@@ -4426,7 +4560,13 @@ struct SyncCall {
 struct Thread {
     void *vptr;
 };
+struct psjsname {
+    void *vptr;
+};
 struct psjsname_impl {
+    void *vptr;
+};
+struct psjsstring {
     void *vptr;
 };
 struct psjsstring_impl {
@@ -4551,6 +4691,8 @@ extern s32 D_000E1514;
 extern s32 D_000E1518;
 extern s32 D_000E1554;
 extern struct Unk_D_000E15A8 *D_000E15A8;
+extern s32 D_000E15AC;
+extern s32 D_000E15B8;
 extern s32 D_000E15C8;
 extern M2C_UNK D_000E15CC;
 extern M2C_UNK D_000E15D8;
@@ -5276,7 +5418,7 @@ void func_00009554(void);
 void func_00009A44(void *arg0, s32 arg1);
 M2C_UNK func_00009D9C(void *, s32);
 void func_0000A6D0(struct Unk_func_0000A6D0_0 *arg0);
-void func_0000A708(void);
+void func_0000A708(void *, PafLess);
 void func_0000A724(void);
 void func_0000A740(void);
 void func_0000A75C(void);
@@ -5341,6 +5483,7 @@ void *func_0000D140(void **arg0);
 void *func_0000D178(void **arg0);
 void *func_0000D1B0(void **arg0);
 void func_0000D2D0(s32 arg0, s32 arg1, s32 arg2, void *arg3);
+void func_0000D644(void *);
 void func_0000DC60(M2C_UNK **arg0, M2C_UNK *arg1);
 M2C_UNK func_0000DC68(M2C_UNK, M2C_UNK);
 void func_0000DCA0(M2C_UNK **arg0, M2C_UNK *arg1);
@@ -5641,6 +5784,7 @@ s32 func_00021064(struct Unk_func_00021064_0 *arg0);
 s32 func_00021090(s32, s32, s32, s32, s32, s32, s32);
 void func_000210CC(void *arg0, s32 arg1);
 void func_00021194(void *arg0, s32 arg1);
+void func_00021250(void *, void *);
 void func_000214B0(void *arg0);
 void func_00021570(void *arg0);
 s32 func_00021580(void);
@@ -5653,8 +5797,10 @@ s32 func_000218DC(s32, s32);
 s32 func_000219F4(s32, s32);
 s32 func_00021D20(s32 arg0, s32 arg1);
 s32 *func_00021D68(void);
+void func_00022324(void *, PSJSContext const *);
 s32 func_00022380(s32 arg0, s32 arg1);
 s32 *func_000223C8(void);
+void func_000228CC(void *, PSJSValue const *);
 void func_00022B5C(struct Unk_func_00022B5C_0 *arg0, s32 arg1);
 M2C_UNK func_00022DF8(...);
 s32 func_00023060(s32 arg0);
@@ -5709,12 +5855,14 @@ s32 func_0002A0C0(s32, s32, s32, s32);
 s32 func_0002A298(s32, s32);
 s32 func_0002A8E0(s32 arg0, s32 arg1);
 s32 *func_0002A928(void);
+void func_0002B024(void *, PSJSContext const *);
 s32 func_0002B094(s32 arg0, s32 arg1);
 s32 *func_0002B0BC(void);
 void func_0002B5E0(s32 arg0);
 void func_0002BC40(s32 arg0);
 void func_0002BC5C(s32 arg0);
 s32 *func_0002BC94(s32 *, s32, s32);
+PSJSValue *func_0002BCCC(void *, psjsname const *);
 int func_0002BD94(void *, psjsname const &);
 void func_0002BEAC(s32 arg0, void *arg1);
 void func_0002C5D0(M2C_UNK **arg0, M2C_UNK *arg1);
@@ -5732,13 +5880,14 @@ void func_0002EAC4(void *arg0, s8 arg1, s32 arg2);
 void func_0002EADC(struct Unk_func_0002EADC_0 *arg0, s32 arg1, s32 arg2);
 void func_0002EAE8(struct Unk_func_0002EAE8_0 *arg0);
 void func_0002EAF8(struct Unk_func_0002EAF8_0 *arg0);
+void func_0002EB18(void *, unsigned short const *, s32);
 M2C_UNK func_0002EBB8(s32);
 void func_0002EBBC(void *);
-void func_0002EF48(s32 arg0);
+void *func_0002EF48(s32 arg0);
 void func_0002EF64(s32 arg0);
 void func_0002EF80(s32 arg0);
 void func_0002EF9C(s32 arg0);
-void func_0002EFB8(s32 arg0);
+void *func_0002EFB8(s32 arg0);
 void func_0002EFD4(s32 arg0);
 void func_0002EFF0(s32 arg0);
 void func_0002F00C(s32 arg0);
@@ -5746,6 +5895,7 @@ s32 func_0002F028(s32 arg0, s32 arg1);
 s32 func_0002F030(s32 arg0, s32 arg1);
 s32 func_0002F038(s32);
 s32 func_0002FC50(s32 *arg0, s32 arg1);
+PSJSValueImpl *func_0002FEB4(PSJSContext const *, PSJSValueImpl *);
 void func_00030044(PSJSValueImpl *);
 s32 func_0003032C(s32);
 void func_000303B0(s32, PSJSValueImpl *);
@@ -5901,6 +6051,7 @@ s32 func_00042BA0(void);
 void func_00042E4C(struct Unk_vt_func_00042E4C_arg0 **arg0);
 M2C_UNK func_00043008(...);
 int func_00043550(void *, int, void *, void *);
+int func_00043DB4(void *, int, paf::PhTimer *, void *, void *);
 void func_000442D8(void *arg0);
 void func_000442F8(void *arg0);
 M2C_UNK func_000443B8(M2C_UNK, M2C_UNK);
@@ -6013,6 +6164,7 @@ void func_000515BC(float fparg0);
 #if FW_VERSION == 100
 float func_000515C8(void);
 #endif
+void func_000515D4(paf::PhTimer *, int, float, float);
 void func_00051C20(M2C_UNK **arg0);
 void func_00051C30(M2C_UNK **arg0);
 void func_00051C58(void);
@@ -6213,6 +6365,7 @@ s32 func_000661DC(s32 arg0, s32 arg1);
 s32 func_00066208(void);
 void func_00066414(struct Unk_func_00066414_0 *arg0);
 void func_00066450(struct Unk_func_00066450_0 *arg0);
+void func_00066980(...);
 s32 func_000669F4(s32 arg0, s32 arg1);
 s32 func_00066A20(void);
 void func_00066E74(struct Unk_vt_func_00066E74_arg0 **arg0);
@@ -7358,6 +7511,7 @@ s32 scePaf_C2E4423A(Class_000D8898 *arg0);
 void scePaf_C8E7B03F(s32 arg0);
 s32 scePaf_D1EE972C(struct Unk_scePaf_D1EE972C_0 *arg0, s32 arg1, s32 arg2, s32 arg3);
 M2C_UNK scePaf_DB230BE1(...);
+void scePaf_DDA68BE8(void *, int, float, float, int, void *, void *);
 void scePaf_F577BC82(s32 arg0);
 void scePaf_F89014B3(struct Unk_scePaf_F89014B3_0 *arg0, s32 arg1);
 void sceRegCloseCategory(void);

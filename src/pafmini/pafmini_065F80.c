@@ -141,9 +141,30 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", scePaf_4E62343D);
 INCLUDE_ASM("nonmatchings/pafmini_065F80", scePaf_3CEDE012);
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf10PhProgress8GetValueEi);
+#else
+int paf::PhProgress::ChangeValue(float v, float t, int n) {
+    if (t < 0.0f) {
+        return -1;
+    }
+    if (v < 0.0f) {
+        v = 0.0f;
+    } else if (*(float *) ((u8 *) this + 0x334) < v) {
+        v = *(float *) ((u8 *) this + 0x334);
+    }
+    if (t == 0.0f) {
+        t = *(float *) ((u8 *) this + 0x344);
+    }
+    *(float *) ((u8 *) this + 0x338) = *(float *) ((u8 *) this + 0x330);
+    *(float *) ((u8 *) this + 0x33C) = v;
+    *(float *) ((u8 *) this + 0x340) = v;
+    scePaf_DDA68BE8(this, 0x1000009, t, 0.0f, n, (void *) func_00066980, 0);
+    return 0;
+}
 #endif
 
+#if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf10PhProgress11ChangeValueEffi);
+#endif
 
 #if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf10PhProgress18RequestChangeValueEffi);

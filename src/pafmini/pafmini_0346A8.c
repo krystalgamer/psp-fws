@@ -4018,6 +4018,7 @@ s32 paf::PhWidget::WidgetType() {
 INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D7F58);
 
 __asm__(".globl _ZTV14Class_000D7F58\n_ZTV14Class_000D7F58 = D_000D7F58 - 8\n");
+__asm__(".globl _ZTVN3paf7PhTimerE\n_ZTVN3paf7PhTimerE = D_000D7F58 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D7F68);
 
@@ -4268,9 +4269,19 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhWidget8HideFadeEfbi);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhWidget7SetAnimEiffiRK4vec4);
 
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhWidget11SetIntervalEifPFvPS0_PNS_7PhTimerEiPvES4_);
+int paf::PhWidget::SetInterval(int id, float t, void (*cb)(paf::PhWidget*, paf::PhTimer*, int, void*), void *data) {
+    paf::PhTimer timer;
 
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhWidget10SetTimeoutEifPFvPS0_PNS_7PhTimerEiPvES4_);
+    func_000515D4(&timer, 0x100, t, 0.0f);
+    return func_00043DB4(this, id, &timer, cb, data);
+}
+
+int paf::PhWidget::SetTimeout(int id, float t, void (*cb)(paf::PhWidget*, paf::PhTimer*, int, void*), void *data) {
+    paf::PhTimer timer;
+
+    func_000515D4(&timer, 0, t, 0.0f);
+    return func_00043DB4(this, id, &timer, cb, data);
+}
 
 int paf::PhWidget::SetStyle(int id, bool v) {
     int r = 0;

@@ -699,7 +699,7 @@ unsigned short const * PSJS_ClassType_Array() {
 void PSJS_InternalExecFunc(PSJSContext const& cxxp1, PSJSValue const& cxxp2, PSJSValue& cxxp3, int cxxp4, PSJSValue* cxxp5, PSJSValue* cxxp6) {
 }
 
-void PSJS_BuildValueImpl_Array(PSJSContext const& cxxp1, int cxxp2, PSJSValue* cxxp3) {
+PSJSValueImpl *PSJS_BuildValueImpl_Array(PSJSContext const& cxxp1, int cxxp2, PSJSValue* cxxp3) {
 }
 
 void PSJS_BuildValueImpl_Error(PSJSContext const& cxxp1, PSJS_EXCEPTION_TYPE cxxp2, char const* cxxp3) {
@@ -711,7 +711,7 @@ unsigned short const * PSJS_ClassType_NativeFunc() {
 unsigned short const * PSJS_ClassType_ScriptFunc() {
 }
 
-void PSJS_BuildValueImpl_Object(PSJSContext const& cxxp1) {
+PSJSValueImpl *PSJS_BuildValueImpl_Object(PSJSContext const& cxxp1) {
 }
 
 void PSJS_BuildValue_TemporaryObject(PSJSContext const& cxxp1) {
@@ -726,10 +726,10 @@ int PSJSObject::DelAttr(psjsname const& cxxp1) {
 int PSJSObject::DelAttr(int cxxp1) {
 }
 
-int PSJSObject::SetAttr(psjsname const& cxxp1, PSJSValue const& cxxp2) {
+void PSJSObject::SetAttr(psjsname const& cxxp1, PSJSValue const& cxxp2) {
 }
 
-int PSJSObject::SetAttr(int cxxp1, PSJSValue const& cxxp2) {
+void PSJSObject::SetAttr(int cxxp1, PSJSValue const& cxxp2) {
 }
 
 void _ZN10PSJSObjectC2ERK11PSJSContext(void) {
@@ -750,7 +750,7 @@ PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1) {
 PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1, PSJSObject* cxxp2) {
 }
 
-void PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1, psjsstring const& cxxp2) {
+PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1, psjsstring const& cxxp2) {
 }
 
 PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1, bool cxxp2) {
@@ -1060,7 +1060,34 @@ INCLUDE_ASM("nonmatchings/pafmini", func_00000444);
 INCLUDE_ASM("nonmatchings/pafmini", func_00000820);
 #endif
 
+#if FW_VERSION < 200
+paf::Framework::InitParam::InitParam() {
+    unk0 = 1;
+    unk4 = 0x10000;
+    unk8 = 0x400000;
+    unkC = 0x80000;
+    unk10 = 0;
+    unk14 = 0x32;
+    unk18 = 0x4000000;
+    unk1C = 0x200000;
+    unk20 = 0;
+    unk24 = 0;
+    unk28 = 0;
+    unk2C = 0;
+    unk30 = 0x40000;
+    unk34 = 0;
+    unk38 = 2;
+    unk3C = 0x4000;
+    unk40 = 0x42;
+    unk44 = 0x10;
+#if FW_VERSION >= 150
+    unk48 = 0;
+    unk4C = 0;
+#endif
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf9Framework9InitParamC1Ev);
+#endif
 
 void func_00000950(struct Unk_func_00000950_0 *arg0) {
     arg0->unk0 = 0;
@@ -1396,7 +1423,32 @@ INCLUDE_ASM("nonmatchings/pafmini", func_00002920);
 INCLUDE_ASM("nonmatchings/pafmini", func_00002814);
 #endif
 
+#if FW_VERSION < 200
+paf::View::InitParam::InitParam() {
+    PafLess cmp;
+
+    unk0 = &D_000E6030;
+    unk4 = 0;
+    unkC = &D_000E6030;
+    unk10 = 0;
+    unk18 = 0;
+    unk1C = 0;
+    unk20 = 0;
+#if FW_VERSION >= 150
+    unk24_150 = 0;
+#endif
+    unk24 = &D_000E6030;
+    unk28 = 0;
+    unk30 = 0;
+    unk34 = 100;
+    unk38 = 0;
+    unk3C = 0;
+    func_0000A708(map, cmp);
+    unk4C = 12;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View9InitParamC1Ev);
+#endif
 
 void _ZN3paf4View4LoadERKNS0_9InitParamEPFvPS0_E(s32 arg0, s32 arg1) {
     func_000014E4(D_000E15A8, arg0, arg1);
@@ -2251,7 +2303,7 @@ void func_0000A6D0(struct Unk_func_0000A6D0_0 *arg0) {
 INCLUDE_ASM("nonmatchings/pafmini", func_00002464);
 #endif
 
-void func_0000A708(void) {
+void func_0000A708(void *arg0, PafLess arg1) {
     func_0000AE20();
 }
 

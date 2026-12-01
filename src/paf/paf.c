@@ -131,7 +131,38 @@ INCLUDE_ASM("nonmatchings/paf", func_000002CC);
 INCLUDE_ASM("nonmatchings/paf", func_00000358);
 #endif
 
+#if FW_VERSION < 200
+paf::Framework::InitParam::InitParam() {
+    unk0 = 1;
+    unk4 = 0x10000;
+    unk8 = 0x400000;
+    unkC = 0x80000;
+    unk10 = 0;
+    unk14 = 0x32;
+    unk18 = 0x4000000;
+    unk1C = 0x200000;
+    unk20 = 0;
+    unk24 = 0;
+    unk28 = 0;
+    unk2C = 0;
+#if FW_VERSION >= 150
+    unk30 = 0x60000;
+#else
+    unk30 = 0x40000;
+#endif
+    unk34 = 0;
+    unk38 = 2;
+    unk3C = 0x4000;
+    unk40 = 0x42;
+    unk44 = 0x10;
+#if FW_VERSION >= 150
+    unk48 = 0;
+    unk4C = 0;
+#endif
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf9Framework9InitParamC1Ev);
+#endif
 
 void func_00000480(struct Unk_func_00000480_0 *arg0) {
     arg0->unk0 = 0;
@@ -509,7 +540,32 @@ INCLUDE_ASM("nonmatchings/paf", func_00002820);
 INCLUDE_ASM("nonmatchings/paf", func_00002714);
 #endif
 
+#if FW_VERSION < 200
+paf::View::InitParam::InitParam() {
+    PafLess cmp;
+
+    unk0 = &D_001ABCF0;
+    unk4 = 0;
+    unkC = &D_001ABCF0;
+    unk10 = 0;
+    unk18 = 0;
+    unk1C = 0;
+    unk20 = 0;
+#if FW_VERSION >= 150
+    unk24_150 = 0;
+#endif
+    unk24 = &D_001ABCF0;
+    unk28 = 0;
+    unk30 = 0;
+    unk34 = 100;
+    unk38 = 0;
+    unk3C = 0;
+    func_0000C280(map, cmp);
+    unk4C = 12;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View9InitParamC1Ev);
+#endif
 
 void _ZN3paf4View4LoadERKNS0_9InitParamEPFvPS0_E(s32 arg0, s32 arg1) {
     func_000010AC(D_001A4E1C, arg0, arg1);
@@ -1456,7 +1512,7 @@ void func_0000C248(struct Unk_func_0000C248_0 *arg0) {
 INCLUDE_ASM("nonmatchings/paf", func_0000202C);
 #endif
 
-void func_0000C280(s32 arg0) {
+void func_0000C280(void *arg0, PafLess arg1) {
     func_0000CA7C();
 }
 
@@ -2338,7 +2394,21 @@ INCLUDE_ASM("nonmatchings/paf", _ZN3paf6ModuleC1EPKcS2_i);
 INCLUDE_ASM("nonmatchings/paf", func_0000F5D8);
 #endif
 
-INCLUDE_ASM("nonmatchings/paf", _ZN3paf6ModuleD1Ev);
+paf::Module::~Module() {
+    sceKernelWaitSema(D_001A4E2C, 1, 0);
+    u8 *impl = *(u8 **) this;
+    if (--*(s32 *) (impl + 0x1C) == 0) {
+        func_0000FD60((s32) &D_001A4E20, (s32) impl);
+        sceKernelSignalSema(D_001A4E2C, 1);
+        s32 p = *(s32 *) this;
+        if (p != 0) {
+            func_0000F5B0((void *) p);
+            operator delete((void *) p);
+        }
+    } else {
+        sceKernelSignalSema(D_001A4E2C, 1);
+    }
+}
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf", scePaf_78219D10);

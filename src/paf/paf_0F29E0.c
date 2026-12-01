@@ -4,7 +4,7 @@
 #include "common.h"
 #include "paf_decls.h"
 
-Class_0019B398::~Class_0019B398() {
+paf::PhText::~PhText() {
 }
 
 s32 func_000F2A18(s32 arg0, s32 arg1) {
@@ -29,7 +29,7 @@ INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0019B384);
 
 INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0019B398);
 
-__asm__(".globl _ZTV14Class_0019B398\n_ZTV14Class_0019B398 = D_0019B398 - 8\n");
+__asm__(".globl _ZTVN3paf6PhTextE\n_ZTVN3paf6PhTextE = D_0019B398 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0019B468);
 
