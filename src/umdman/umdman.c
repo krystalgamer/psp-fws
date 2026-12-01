@@ -6466,7 +6466,34 @@ ok:
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
+#if FW_VERSION == 151
+s32 func_000087C4(u32 *out)
+{
+    u32 v;
+
+    if (out == NULL)
+        return 0x80010016;
+    __asm__ volatile("sync");
+    v = *(volatile u32 *)0xBDF00030;
+    *out = v;
+    __asm__ volatile("sync");
+    if (v == 0)
+        goto ok;
+    if (v == 1)
+        return 0x80211023;
+    if (v - 2 < 7 || v == 10)
+        return 0x80211021;
+    if (v == 9 || v == 11)
+        return 0xC021A006;
+    if (v - 12 < 2)
+        return 0x80211022;
+    Kprintf("ErrStat %x\n", v);
+ok:
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/umdman", func_000087C4);
 #endif
 
