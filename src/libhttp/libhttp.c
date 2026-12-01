@@ -1253,7 +1253,50 @@ int sceHttpGetContentLength(int request_id, SceULong64 *content_length) {
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpGetContentLength);
 
-INCLUDE_ASM("nonmatchings/libhttp", sceHttpGetStatusCode);
+int sceHttpGetStatusCode(int request_id, int *status_code) {
+    SceHttpReq *req;
+    SceHttpConn *conn;
+    int ret;
+
+    if (HTTP_STATE() != 1) {
+        ret = 0x80431001;
+    } else {
+        ret = GetHttpReq(request_id, &req);
+        if (ret >= 0) {
+            if (req->redirect_con != NULL) {
+                conn = req->redirect_con;
+            } else {
+                conn = req->connection;
+            }
+            ret = 0x80431065;
+            if (req->status != 0) {
+                ret = 0x80431063;
+                if (req->status != 6) {
+                    ret = 0x8043106C;
+                    if (req->status != 7) {
+                        if (req->status == 2) {
+                            ret = 0x8043106E;
+                            if (conn->pipeline_current_id != req->id) {
+                                goto out;
+                            }
+                            ret = func_00004A6C(req);
+                            if (ret < 0) {
+                                goto out;
+                            }
+                        }
+                        ret = 0;
+                        *status_code = req->response_code;
+                    }
+                }
+            }
+        }
+    }
+out:
+    if (req != NULL) {
+        req->reference_counter--;
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -1344,7 +1387,57 @@ end:
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/libhttp", sceHttpGetAllHeader);
+int sceHttpGetAllHeader(int request_id, SceUChar8 **header, SceUInt32 *header_size) {
+    SceHttpReq *req = NULL;
+    SceHttpConn *conn;
+    int ret = 0x80431001;
+
+    if (HTTP_INITED()) {
+        ret = GetHttpReq(request_id, &req);
+        if (ret >= 0) {
+            if (req->redirect_con != NULL) {
+                conn = req->redirect_con;
+            } else {
+                conn = req->connection;
+            }
+            if (req->status == 0) {
+                ret = 0x80431065;
+                goto end;
+            }
+            if (req->status == 6) {
+                ret = 0x80431063;
+                goto end;
+            }
+            if (req->status == 7) {
+                ret = 0x8043106C;
+                goto end;
+            }
+            if (req->status == 2) {
+                ret = 0x8043106E;
+                if (conn->pipeline_current_id != req->id) {
+                    goto end;
+                }
+                ret = func_00004A6C(req);
+                if (ret < 0) {
+                    goto end;
+                }
+            }
+            if (req->header_clone_buf == NULL) {
+                ret = CloneHeader(req);
+                if (ret < 0) {
+                    goto end;
+                }
+            }
+            *header = req->header_clone_buf;
+            *header_size = req->res_header_size + 1;
+        }
+    }
+end:
+    if (req != NULL) {
+        req->reference_counter--;
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 282
@@ -6446,9 +6539,60 @@ void func_0000BAF8(void *arg0) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpGetContentLength);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+int sceHttpGetStatusCode(int request_id, int *status_code) {
+    SceHttpReq *req;
+    SceHttpConn *conn;
+    int ret;
+
+    if (HTTP_STATE() != 1) {
+        ret = 0x80431001;
+    } else {
+        ret = func_00009638(request_id, &req);
+        if (ret >= 0) {
+            if (req->redirect_con != NULL) {
+                conn = req->redirect_con;
+            } else {
+                conn = req->connection;
+            }
+            ret = 0x80431065;
+            if (req->status != 0) {
+                ret = 0x80431063;
+                if (req->status != 6) {
+                    ret = 0x8043106C;
+                    if (req->status != 7) {
+                        if (req->status == 2) {
+                            ret = 0x8043106E;
+                            if (conn->pipeline_current_id != req->id) {
+                                goto out;
+                            }
+                            ret = func_0000C9A0(req);
+                            if (ret < 0) {
+                                goto out;
+                            }
+                        }
+                        ret = 0;
+                        *status_code = req->response_code;
+                    }
+                }
+            }
+        }
+    }
+out:
+    if (req != NULL) {
+        req->reference_counter--;
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpGetStatusCode);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpGetNetworkErrno);
 #endif
 
