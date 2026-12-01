@@ -121,6 +121,7 @@ public:
     int GetStyle(int, int, vec4&);
     void SetPos_ontimer(vec4 const&, paf::PhWidget*);
     vec4 GetPos(paf::PhWidget*, vec4 const&);
+    void ShowFade(float, bool, int);
 };
 
 class View {
@@ -169,6 +170,7 @@ public:
     u8 unk54[0x1CC - 0x54];
     s32 drawPriority;               /* 0x1CC (1.00), 0x1D0 (1.50) */
     static void Unload(paf::View*, void (*)(char const*));
+    void PlayAnimSequence(paf::PhWidget*, char const*);
 };
 
 class SurfacePool {
