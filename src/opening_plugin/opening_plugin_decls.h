@@ -129,6 +129,8 @@ struct VStr {
 extern func_ptr D_000013D4[];
 extern void *D_000013E0[]; /* __JCR_LIST__ */
 extern char D_000013E4[]; /* __EH_FRAME_BEGIN__ */
+extern const char D_00001420[];
+extern const char D_00001434[];
 extern const char D_00001468[];
 extern M2C_UNK D_00001648;
 extern const paf::EventFunctionEntry D_00001658_v100[];
@@ -160,7 +162,8 @@ void func_00000024(void);
 void func_000000AC(void);
 void func_000001D0(paf::PhModel *model, const char *name);
 void func_00000258(paf::PhModel *model);
-s32 func_00000570(void);
+void func_000002AC(const char *a, const char *b);
+void func_00000570(void);
 void func_00000720(void);
 void func_0000076C(void);
 void func_00000790(void);
