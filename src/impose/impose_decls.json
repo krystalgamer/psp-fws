@@ -11,6 +11,7 @@
   "func_00001D04": "void func_00001D04(s32 arg0);",
   "func_00001E08": "void func_00001E08(s32 arg0);",
   "func_00001E78": "void func_00001E78(s32 arg0);",
+  "func_00001EC0": "void func_00001EC0(u32 flags, s32 reset);",
   "func_00001F2C": "#if FW_VERSION == 352\nvoid func_00001F2C(void);\n#endif",
   "func_000025F0": "s32 func_000025F0(s32);",
   "func_00002B54": "void func_00002B54(s32 arg0);",
@@ -47,7 +48,7 @@
   "sceImposeGetStatus": "s32 sceImposeGetStatus(void);",
   "sceImposeReadSpecialButton": "s32 sceImposeReadSpecialButton(void);",
   "sceImposeSetHomePopup": "s32 sceImposeSetHomePopup(s32 arg0);",
-  "sceImposeSetStatus": "s32 sceImposeSetStatus(s32);",
+  "sceImposeSetStatus": "s32 sceImposeSetStatus(s32 status);",
   "sceImposeSetUMDPopup": "s32 sceImposeSetUMDPopup(s32 arg0);",
   "sceImposeSetVideoOutMode": "void sceImposeSetVideoOutMode(s32 arg0, s32 arg1, s32 arg2);",
   "sceKernelDelayThread": "s32 sceKernelDelayThread(u32);",
@@ -60,13 +61,24 @@
   "scePowerIsPowerOnline": "s32 scePowerIsPowerOnline(void);",
   "scePowerRequestSuspend": "s32 scePowerRequestSuspend(void);"
  },
- "types": {},
+ "types": {
+  "SceImposeState": "typedef struct {\n    s32 evfId;\n    s32 thid;\n    s32 fplId;\n    void *fplMem;\n    s32 stride;\n    u8 pad14[0x4];\n    s32 unk18;\n    s32 unk1C;\n    s32 unk20;\n    u8 pad24[0x4];\n    s32 unk28;\n    s32 unk2C;\n    s32 brightness;\n    u8 pad34[0x4];\n    s32 unk38;\n    s32 unk3C;\n    s32 unk40;\n    s32 unk44;\n    u8 pad48[0x8];\n    s32 unk50;\n    s32 unk54;\n    s32 unk58;\n    s32 unk5C;\n    s32 unk60;\n    u8 pad64[0x4];\n    s32 brightLevel;\n    s32 unk6C;\n    s32 unk70;\n    u8 pad74[0x4];\n    s32 unk78;\n    u8 pad7C[0x8];\n    s32 unk84;\n    s32 unk88;\n    s32 unk8C;\n    s32 unk90;\n    s32 unk94;\n    s32 unk98;\n    s32 unk9C;\n    s32 unkA0;\n    s32 unkA4;\n    s32 unkA8;\n    s32 unkAC;\n    s32 unkB0;\n    u8 padB4[0x10];\n    s32 unkC4;\n#if FW_VERSION == 100\n    u8 padC8[0x24];\n    u16 *vram;\n    s32 unkF0;\n#elif FW_VERSION < 150\n    u8 padC8[0x34];\n    u16 *vram; /* 0xFC */\n#elif FW_VERSION < 201\n    u8 padC8[0x4C];\n    u16 *vram; /* 0x114 */\n#endif\n} SceImposeState; /* 1.00 layout (pointer D_00018648), partial */\n#define G_IMPOSE ((SceImposeState *)D_00018648)",
+  "impFill": "#if FW_VERSION == 100\n/* inlined VRAM fill (1.00 colour) */\nextern u32 *D_00018648;\nstatic inline void impFill(s32 x, s32 y, s32 width, s32 height)\n{\n    u64 *dst = (u64 *)&G_IMPOSE->vram[G_IMPOSE->stride * y + x];\n    s32 i;\n    s32 j;\n    u64 fill = 0xEDC6EDC6EDC6EDC6ULL;\n    for (j = 0; j < height; j++) {\n        for (i = 0; i < width / 4; i++)\n            *dst++ = fill;\n        dst += (G_IMPOSE->stride - width) / 4;\n    }\n}\n#endif"
+ },
  "vars": {
+  "D_00005D80": "extern u8 D_00005D80[];",
   "D_0000F334": "extern s32 D_0000F334;",
+  "D_0000F394": "extern char D_0000F394[];",
+  "D_0000F3AC": "extern char D_0000F3AC[];",
+  "D_0000F3B8": "extern char D_0000F3B8[];",
+  "D_0000F3C8": "extern char D_0000F3C8[];",
+  "D_0000F3D8": "extern char D_0000F3D8[];",
+  "D_0000F3E8": "extern char D_0000F3E8[];",
   "D_0000F510": "extern u32 *D_0000F510;",
   "D_0000F514": "extern M2C_UNK D_0000F514;",
   "D_000102A4": "extern s32 D_000102A4;",
   "D_00012884": "extern s32 D_00012884;",
-  "D_00018648": "extern u32 *D_00018648;"
+  "D_00018648": "extern u32 *D_00018648;",
+  "D_0001864C": "extern M2C_UNK D_0001864C; /* SceSysEventHandler */"
  }
 }
