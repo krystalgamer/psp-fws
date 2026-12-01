@@ -2559,7 +2559,12 @@ INCLUDE_RODATA("nonmatchings/pafmini_078748", D_000DB140);
 
 __asm__(".globl _ZTV14Class_000DB140\n_ZTV14Class_000DB140 = D_000DB140 - 8\n");
 
-INCLUDE_ASM("nonmatchings/pafmini_078748", _ZNK3paf7Surface13GetActivePageENS0_8PageModeE);
+s32 paf::Surface::GetActivePage(paf::Surface::PageMode mode) const {
+    if (mode == 1) {
+        return *(s32 *) ((u8 *) this + 0x50);
+    }
+    return *(s32 *) ((u8 *) this + 0x4C);
+}
 #else
 s16 _ZNK3paf7Surface13GetActivePageENS0_8PageModeE(struct Unk_scePaf_0598FFD6_0 *arg0, s32 arg1) {
     if (arg1 != 1) {

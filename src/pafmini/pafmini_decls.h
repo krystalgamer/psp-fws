@@ -3171,6 +3171,7 @@ class PhButton {
 public:
     s32 IsInherit(char const*) const;
     s32 WidgetType();
+    s32 HandleFocusSwitchEvent(paf::PhEvent*);
 };
 }
 namespace paf {
@@ -3278,6 +3279,7 @@ namespace paf {
 class PhNumSpin {
 public:
     s32 WidgetType();
+    int SetDigitMaxTbl(int const*);
 };
 }
 namespace paf {
@@ -3355,7 +3357,7 @@ public:
     void UpdateItems(int);
     void AnimIconPlay(int, int, float);
     void AnimIconStop(int, int);
-    void GetFocusedItemIndex(int);
+    int GetFocusedItemIndex(int);
     void CloseOff(int, int, float, float);
     void SelectOut(float);
     void ScrollDown(float, paf::PhEvent*);
@@ -5732,6 +5734,7 @@ s32 func_00051C8C(void);
 s32 func_00052610(void);
 void func_00052638(s32 arg0, s32 arg1, s32 arg2);
 void func_00052658(s32 arg0, s32 arg1);
+void func_00052F88(void *);
 s32 func_00054270(s32, s32);
 M2C_UNK func_00054964(void *, M2C_UNK, u8);
 s32 func_000550F4(s32, s32);
@@ -6897,6 +6900,8 @@ s32 func_000F39EC(s32, s32);
 void func_000F3A68(void);
 void func_000F3A88(void);
 void func_000F4130(void);
+void func_000F4428(void);
+void func_000F47AC(int, int);
 s32 func_000F4FCC(s32, s32, s32, s32, s32);
 s32 func_000F5188(s32, s32, s32, s32, s32);
 s32 func_000F6390(s32);

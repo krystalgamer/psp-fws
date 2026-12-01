@@ -1045,9 +1045,18 @@ void paf::PhApplication::StartDispList() {
 }
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION < 201
+void paf::PhApplication::FinishDispList() {
+    func_000F4428();
+    func_000F47AC(0, 0);
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf13PhApplication14FinishDispListEv);
-#else
+#endif
+
+#if FW_VERSION == 282
 void paf::PhApplication::FinishDispList() {
     sceGuFinish();
     sceGuSync(0, 0);
@@ -3982,7 +3991,15 @@ void paf::PhWidget::SetScale_ontimer(vec4 const& cxxp1) {
     func_00054270((s32) arg0, 1);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhWidget15SetSize_ontimerERK4vec4);
+void paf::PhWidget::SetSize_ontimer(vec4 const &size) {
+    s32 p;
+
+    *(vec4 *) ((u8 *) this + 0x320) = size;
+    p = *(s32 *) ((u8 *) this + 0x1E8);
+    if (p != 0) {
+        M2C_FIELD(*(void **) p, void (**)(s32, vec4 const &), 0x6C)(p, size);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhWidget14SetRot_ontimerERK4vec4PS0_i);
 
@@ -4223,7 +4240,16 @@ M2C_UNK _ZN3paf8PhWidget8GetStyleEiiR4vec4(void * self, s32 a1, s32 a2, void * a
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhWidget10SetTextureERKNS_12SurfaceRCPtrINS_7SurfaceEEEi);
+int paf::PhWidget::SetTexture(paf::SurfaceRCPtr<paf::Surface> const &tex, int id) {
+    int r = 0;
+    s32 p = *(s32 *) ((u8 *) this + 0x1E8);
+
+    if (p != 0) {
+        r = M2C_FIELD(*(void **) p, int (**)(s32, paf::SurfaceRCPtr<paf::Surface> const &, int), 0x70)(p, tex, id);
+        func_00052F88(this);
+    }
+    return r;
+}
 
 s32 _ZNK3paf8PhWidget10GetTextureERNS_12SurfaceRCPtrINS_7SurfaceEEEi(Class_000D8898 *arg0) {
     s32 var_v0;
@@ -4422,7 +4448,25 @@ Class_000D8188::~Class_000D8188() {
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhButton18HandleKeycodeEventEPNS_7PhEventE);
 
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhButton22HandleFocusSwitchEventEPNS_7PhEventE);
+s32 paf::PhButton::HandleFocusSwitchEvent(paf::PhEvent *e) {
+    u8 dir = *((u8 *) e + 8);
+
+    if (dir != 0) {
+        if (dir < 3) {
+            goto one;
+        }
+        if (dir < 5) {
+            *((u8 *) this + 0x330) = 2;
+        }
+    }
+    goto done;
+one:
+    *((u8 *) this + 0x330) = 1;
+done:
+    ((paf::PhWidget *) this)->paf::PhWidget::HandleFocusSwitchEvent(e);
+    *((u8 *) this + 0x330) = 0;
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhButton19HandleFocusOutEventEPNS_7PhEventE);
 
@@ -7155,7 +7199,22 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0007D0C8);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf9PhNumSpin6CreateEiibiPPNS_7PhSTextEPKi);
 
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf9PhNumSpin14SetDigitMaxTblEPKi);
+int paf::PhNumSpin::SetDigitMaxTbl(int const *tbl) {
+    int r = -1;
+    u32 i;
+
+    if (*((u8 *) this + 0x332) != 0) {
+        if (tbl != 0) {
+            PafArray<u8> *digits = (PafArray<u8> *) ((u8 *) this + 0x6C4);
+
+            for (i = 0; i < (u32) digits->count; i++) {
+                (*(PafArray<u8> *) ((u8 *) this + 0x6C4))[i] = *tbl++;
+            }
+            r = 0;
+        }
+    }
+    return r;
+}
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf9PhNumSpin15SetVisibleDigitEi);

@@ -124,7 +124,7 @@ void paf::PhXmBar::AnimIconStop(int cxxp1, int cxxp2) {
 
 }
 
-void paf::PhXmBar::GetFocusedItemIndex(int cxxp1) {
+int paf::PhXmBar::GetFocusedItemIndex(int cxxp1) {
 
 }
 #endif
@@ -573,7 +573,7 @@ void paf::PhXmBar::AnimIconPlay(int cxxp1, int cxxp2, float cxxp3) {
 void paf::PhXmBar::AnimIconStop(int cxxp1, int cxxp2) {
 }
 
-void paf::PhXmBar::GetFocusedItemIndex(int cxxp1) {
+int paf::PhXmBar::GetFocusedItemIndex(int cxxp1) {
 }
 
 void paf::PhXmBar::CloseUp(int cxxp1, int cxxp2, bool cxxp3, bool cxxp4, float cxxp5, float cxxp6) {
