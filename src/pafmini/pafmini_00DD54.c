@@ -234,7 +234,15 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN8PSJSExec28RegistFinalExecWithClea
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN8PSJSExec16FinalizeExecSyncEv);
 
-INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN8PSJSExec7SuspendEPFvPvS0_S0_bES0_S0_S0_);
+int PSJSExec::Suspend(void (*cb)(void*, void*, void*, bool), void *a, void *b, void *c) {
+    int r = 0;
+    s32 p = *(s32 *) this;
+
+    if (p != 0) {
+        r = func_00010664(p, cb, a, b, c);
+    }
+    return r;
+}
 
 int PSJSExec::Resume(void (*cb)(void*, void*, void*, bool), void *a, void *b, void *c) {
     int r = 0;
@@ -3587,7 +3595,19 @@ PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const &ctx, bool b) {
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti);
+PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const &ctx, int i) {
+    PSJSValueImpl *r = 0;
+    s32 pool = *(s32 *) &ctx;
+
+    if (pool != 0) {
+        r = (PSJSValueImpl *) func_0003032C(pool + 8);
+        if (r != 0) {
+            r->type = 3;
+            r->i = i;
+        }
+    }
+    return r;
+}
 
 PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const &ctx, float f) {
     PSJSValueImpl *r = 0;

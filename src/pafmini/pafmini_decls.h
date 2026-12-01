@@ -3048,7 +3048,7 @@ public:
     int Resume(void (*)(void*, void*, void*, bool), void*, void*, void*);
     void RegistFinalExecWithClearSync(void (*)(void*, void*, void*, bool), void*, void*, void*);
     int RegistExecTopPriority(void (*)(void*, void*, void*, bool), void*, void*, void*, bool);
-    void Suspend(void (*)(void*, void*, void*, bool), void*, void*, void*);
+    int Suspend(void (*)(void*, void*, void*, bool), void*, void*, void*);
 };
 class PSJSHeap {
 public:
@@ -3118,7 +3118,7 @@ public:
     void NewFromPool(PSJSContext const&, PSJSObject*);
     void NewFromPool(PSJSContext const&, psjsstring const&);
     static PSJSValueImpl *NewFromPool(PSJSContext const&, float);
-    void NewFromPool(PSJSContext const&, int);
+    static PSJSValueImpl *NewFromPool(PSJSContext const&, int);
     int DecRef();
     void NewFromPool(PSJSContext const&, psjsvector const&);
     static PSJSValueImpl *NewFromPool(PSJSContext const&, bool);
@@ -3369,6 +3369,8 @@ public:
     void RemoveAllAttrs();
     s32 AddAttr(paf::PhTextAttrType, unsigned int, unsigned int);
     s32 RemoveAttr(paf::PhTextAttrType, unsigned int, unsigned int);
+    void SetFirstLine(float);
+    void EnsureVisible();
 };
 }
 namespace paf {
@@ -5141,6 +5143,7 @@ s32 func_0000FCB8(void *arg0);
 s32 *func_0000FCF0(void);
 s32 func_0000FF30(s32, s32, s32, s32, s32);
 int func_000103DC(void *, void (*)(void*, void*, void*, bool), void *, void *, void *, int, bool);
+int func_00010664(s32, void (*)(void*, void*, void*, bool), void *, void *, void *);
 s32 func_000106C8(s32, s32, s32, s32, s32);
 int func_0001075C(s32, void (*)(void*, void*, void*, bool), void *, void *, void *);
 s32 func_00010E38(struct Unk_func_00010E38_0 *arg0);
@@ -6186,8 +6189,8 @@ s32 func_00078334(struct Unk_func_00078334_0 *arg0);
 s32 func_00078368(struct Unk_func_00078368_0 *arg0);
 void func_0007838C(s32 arg0, s32 arg1, s32 arg2);
 s32 func_0007839C(struct Unk_func_0007839C_0 *arg0);
-void func_00078408(struct Unk_func_00078408_0 *arg0);
-M2C_UNK func_00078438(s32);
+void func_00078408(struct Unk_func_00078408_0 *arg0, float farg0);
+float func_00078438(s32);
 void func_00078450(struct Unk_func_00078450_0 *arg0, float farg0);
 s32 func_00078498(s32 arg0);
 s32 func_000784B0(s32 arg0);
@@ -6223,6 +6226,7 @@ s32 func_0007E18C(void *arg0, float fparg0);
 s32 func_0007E9F8(s32);
 s32 func_0007EA14(s32);
 M2C_UNK func_0007EE24(s32);
+void func_0007F134(s32, float);
 s32 func_000805DC(void *arg0, s32 arg1);
 void func_00080CD4(void);
 void func_000813F0(struct Unk_func_000813F0_0 *arg0, struct Unk_func_000813F0_1 *arg1);

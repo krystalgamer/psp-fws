@@ -759,7 +759,7 @@ PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1, bool cxxp2) 
 PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1, float cxxp2) {
 }
 
-void PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1, int cxxp2) {
+PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1, int cxxp2) {
 }
 
 int PSJSValueImpl::DecRef() {
@@ -843,7 +843,7 @@ int PSJSExec::RegistExecTopPriority(void (*cxxp1)(void*, void*, void*, bool), vo
 void _ZN8PSJSExec6ResumeEPFvPvS0_S0_bES0_S0_S0_(void) {
 }
 
-void PSJSExec::Suspend(void (*cxxp1)(void*, void*, void*, bool), void* cxxp2, void* cxxp3, void* cxxp4) {
+int PSJSExec::Suspend(void (*cxxp1)(void*, void*, void*, bool), void* cxxp2, void* cxxp3, void* cxxp4) {
 }
 
 void PSJSValue::Assign(PSJSContext const& cxxp1, PSJSValueImpl* cxxp2) {

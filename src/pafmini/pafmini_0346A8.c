@@ -3983,7 +3983,20 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00052F88);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhWidget11UpdateStateEv);
 
+#if FW_VERSION < 201
+void paf::PhWidget::DrawThis() {
+    if (*((u8 *) this + 0x1FE) != 0) {
+        s32 p = *(s32 *) ((u8 *) this + 0x1E8);
+
+        if (p != 0) {
+            M2C_FIELD(*(void **) p, void (**)(s32), 0x8C)(p);
+            *(s32 *) ((u8 *) this + 0x204) &= ~4;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhWidget8DrawThisEv);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00053194);
 
