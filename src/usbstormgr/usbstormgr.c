@@ -266,7 +266,33 @@ s32 func_00000F68(struct Unk_func_0000019C_0 *arg0, struct Unk_func_0000019C_1 *
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00000F68);
 #endif
 
+#if FW_VERSION < 152
+void func_00000FD4(void *arg0, void *arg1)
+{
+    u8 *buf = D_00004B44;
+    u8 leaf[16];
+    s32 ret;
+
+    if (func_00000170(arg0, arg1, 0xBF) < 0)
+        return;
+    if (func_000001CC(arg0, arg1, 0xC) < 0)
+        return;
+    buf[0] = 0;
+    buf[1] = 0xA;
+    buf[2] = 0;
+    buf[3] = 0;
+    ret = sceMgrGetLeafID(leaf);
+    if (ret < 0) {
+        func_00000000(ret, (s32)arg1);
+        return;
+    }
+    *(u16 *)&leaf[8] = 0;
+    __builtin_memcpy(buf + 4, &leaf[8], 8);
+    func_000004E0((s32)buf, 0xC);
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00000FD4);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 340
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00001088);

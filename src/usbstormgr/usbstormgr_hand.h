@@ -32,4 +32,6 @@ s32 sceMgrFreeKeyReg(s32 reg);
 s32 sceMgrMSDeauth(s32 ms);
 void func_00003610(void);
 s32 sceMgrMSReadPoolPage(s32 ms, s32 pool, s32 n);
+extern u8 *D_00004B44;
+s32 sceMgrGetLeafID(void *leaf);
 #endif
