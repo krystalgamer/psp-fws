@@ -4,6 +4,8 @@
 #include "common.h"
 #include "savedata_plugin_decls.h"
 
+template <> paf::SurfaceRCPtr<Rc_00011718> &paf::SurfaceRCPtr<Rc_00011718>::operator=(Rc_00011718 *p);
+
 /* the module's instance of the paf smart pointer for Rc_00011718 (explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<Rc_00011718>::AddRef();
 template <> paf::SurfaceRCPtr<Rc_00011718>::SurfaceRCPtr(Rc_00011718 *p);
@@ -2159,7 +2161,16 @@ template <> paf::SurfaceRCPtr<Rc_00011718>::SurfaceRCPtr(Rc_00011718 *p) : ptr(p
     AddRef();
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000F04C);
+template <> paf::SurfaceRCPtr<Rc_00011718> &paf::SurfaceRCPtr<Rc_00011718>::operator=(Rc_00011718 *p) {
+    if (this->ptr != p) {
+        if (this->ptr != 0 && --this->ptr->refCount <= 0) {
+            delete this->ptr;
+        }
+        this->ptr = p;
+        AddRef();
+    }
+    return *this;
+}
 #endif
 
 #if FW_VERSION < 201 || FW_VERSION >= 282
