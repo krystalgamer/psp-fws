@@ -66,7 +66,7 @@ INCLUDE_ASM("nonmatchings/auth_plugin_str", func_00002638);
 #endif
 
 #if FW_VERSION < 201
-Str_00001858::~Str_00001858() {
+VStr::~VStr() {
     if (this->buf != &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
     }

@@ -17,8 +17,8 @@ VStr &VStr::operator=(const char *s) {
 #endif
 
 #if FW_VERSION < 250
-Str_000021CC::~Str_000021CC() {
-    if (this->buf != &PRX_ZERO) {
+VWStr::~VWStr() {
+    if (this->buf != (u16 *) &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
     }
 }

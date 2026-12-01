@@ -628,7 +628,7 @@ void func_00001474(void) {
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-Str_00001858::~Str_00001858() {
+VStr::~VStr() {
     if (this->buf != &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
     }
@@ -648,8 +648,8 @@ void func_000021AC(void) {
     func_0000207C(0, 0xFFFF);
 }
 
-Str_000021CC::~Str_000021CC() {
-    if (this->buf != &PRX_ZERO) {
+VWStr::~VWStr() {
+    if (this->buf != (u16 *) &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
     }
 }

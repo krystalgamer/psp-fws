@@ -48,24 +48,6 @@ public:
 };
 #endif
 
-#ifdef __cplusplus
-/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
-class Str_00001858 {
-public:
-    char *buf;
-    ~Str_00001858();
-};
-#endif
-
-#ifdef __cplusplus
-/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
-class Str_000021CC {
-public:
-    char *buf;
-    ~Str_000021CC();
-};
-#endif
-
 struct Unk_D_00002D50 {
     u8 pad0[0x1C];
     s32 unk1C;
@@ -77,6 +59,7 @@ struct Unk_D_00002D50 {
 /* a string-like buffer (empty = the PRX_ZERO sentinel), real name unknown */
 class VStr {
 public:
+    ~VStr();
     char *buf;
     s32 len;
     VStr &operator=(const char *s);
@@ -86,9 +69,16 @@ public:
 #endif
 
 #ifdef __cplusplus
+extern "C" {
+extern char PRX_ZERO;
+}
 /* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */
 class VWStr {
 public:
+    VWStr(const u16 *s) : buf((u16 *) &PRX_ZERO), len(0) {
+        *this = s;
+    }
+    ~VWStr();
     u16 *buf;
     s32 len;
     VWStr &operator=(const u16 *s);
@@ -101,20 +91,12 @@ typedef void (*func_ptr)(void);
 #ifndef __cplusplus
 typedef struct AuthVec3 AuthVec3;
 typedef struct PhHandler PhHandler;
-typedef struct Str_00001858 Str_00001858;
-typedef struct Str_000021CC Str_000021CC;
 typedef struct VStr VStr;
 typedef struct VWStr VWStr;
 struct AuthVec3 {
     void *vptr;
 };
 struct PhHandler {
-    void *vptr;
-};
-struct Str_00001858 {
-    void *vptr;
-};
-struct Str_000021CC {
     void *vptr;
 };
 struct VStr {
