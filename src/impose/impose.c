@@ -160,7 +160,29 @@ void func_00000298(u32 flags)
 INCLUDE_ASM("nonmatchings/impose", func_00000298);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 270
+#if FW_VERSION >= 151 && FW_VERSION < 201
+s32 func_00000594(void)
+{
+    u32 fl;
+    s32 idx = -1;
+
+    if (G_IMPOSE->unkA0 != 0)
+        return -1;
+    fl = G_IMPOSE->unk58;
+    if (!(fl & 2))
+        return 0x80000105;
+    if (fl & 0x10)
+        idx = 0;
+    else if (fl & 0x40)
+        idx = 1;
+    if (idx == -1)
+        return -1;
+    ((void (*)(void))G_IMPOSE->unkF0[idx])();
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/impose", func_00000594);
 #endif
 
