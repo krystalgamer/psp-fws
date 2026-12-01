@@ -404,7 +404,7 @@ s32 sceCtrlReadBufferNegative(void *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 func_00001190(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     D_00001D70.unkA40 = arg3;
     D_00001D70.unkA34 = arg0;
@@ -412,10 +412,6 @@ s32 func_00001190(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     D_00001D70.unkA3C = arg2;
     return 0;
 }
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/ctrl", func_00001190);
 #endif
 
 #if FW_VERSION == 103
@@ -432,8 +428,24 @@ s32 sceCtrlGetSuspendingExtraSamples(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/ctrl", func_000011B0);
+#if FW_VERSION == 102
+s32 sceCtrlSetSpecialButtonCallback(u32 slot, u32 mask, void *func, void *arg) {
+    s32 intr;
+    u8 *p;
+    u32 gp;
+
+    if (slot >= 4)
+        return 0x80000102;
+    intr = sceKernelCpuSuspendIntr();
+    p = (u8 *)&D_00001D70 + slot * 16;
+    M2C_FIELD(p, u32 *, 0xA44) = mask;
+    M2C_FIELD(p, void **, 0xA48) = func;
+    asm volatile("move %0, $gp" : "=r"(gp));
+    M2C_FIELD(p, u32 *, 0xA4C) = gp;
+    M2C_FIELD(p, void **, 0xA50) = arg;
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -595,6 +607,26 @@ s32 sceCtrlSetSpecialButtonCallback(u32 slot, u32 mask, void *func, void *arg) {
     asm volatile("move %0, $gp" : "=r"(gp));
     M2C_FIELD(p, u32 *, 0xA58) = gp;
     M2C_FIELD(p, void **, 0xA5C) = arg;
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 103
+s32 sceCtrlSetSpecialButtonCallback(u32 slot, u32 mask, void *func, void *arg) {
+    s32 intr;
+    u8 *p;
+    u32 gp;
+
+    if (slot >= 4)
+        return 0x80000102;
+    intr = sceKernelCpuSuspendIntr();
+    p = (u8 *)&D_00001D70 + slot * 16;
+    M2C_FIELD(p, u32 *, 0xA48) = mask;
+    M2C_FIELD(p, void **, 0xA4C) = func;
+    asm volatile("move %0, $gp" : "=r"(gp));
+    M2C_FIELD(p, u32 *, 0xA50) = gp;
+    M2C_FIELD(p, void **, 0xA54) = arg;
     sceKernelCpuResumeIntr(intr);
     return 0;
 }
