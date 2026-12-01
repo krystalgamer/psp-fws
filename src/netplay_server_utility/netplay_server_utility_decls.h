@@ -68,6 +68,11 @@ public:
 };
 #endif
 
+struct Unk_D_00003D0C {
+    u8 pad0[0x1C];
+    s32 unk1C;
+};
+
 struct Unk_func_00001EC8_0 {
     u8 pad0[0x4];
     s32 unk4;
@@ -193,13 +198,15 @@ extern s8 D_0000375C;
 extern s8 D_00003770;
 extern M2C_UNK D_000037C0;
 extern M2C_UNK D_000037E4;
-extern s32 D_00003D10;
-extern s8 D_00003D14;
+extern struct Unk_D_00003D0C *D_00003D0C;
+extern paf::View *D_00003D10;
+extern u8 D_00003D14;
 extern M2C_UNK D_00003D24;
 extern s32 D_00003D28;
 extern s32 D_00003E2C;
 extern M2C_UNK D_00003E30;
 extern M2C_UNK D_00003E38;
+extern s32 D_00003ED0;
 extern func_ptr D_00004068[];
 extern M2C_UNK D_00004094_v103;
 extern s8 D_0000409C;
@@ -211,10 +218,12 @@ extern M2C_UNK D_000043B8;
 extern s32 D_00004490;
 extern M2C_UNK D_00004570;
 extern M2C_UNK D_00004588;
+extern u8 D_0000459C[];
 extern s32 D_000045D0;
 extern s8 D_000045D4;
 extern s32 D_000045E4;
 extern s32 D_000045F0;
+extern s32 D_00004600;
 extern s32 D_00004608;
 extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
 extern M2C_UNK func_00000E38;
@@ -274,8 +283,9 @@ void func_00001800(s32 arg0, s32 arg1);
 s32 func_0000186C(s32);
 void func_000018CC(void);
 M2C_UNK func_000018EC(s32, s32, s32);
+void func_0000192C(void);
 void func_000019A8(void);
-void func_000019C4(void);
+void func_000019C4(void *p);
 s32 func_00001A3C(void *arg0);
 s32 func_00001A44(void *arg0);
 s32 func_00001A4C(void *arg0);
@@ -283,13 +293,14 @@ s32 func_00001A54(void *arg0);
 s32 func_00001A5C(void *arg0);
 s32 func_00001A64(void *arg0);
 s32 func_00001A6C(void *arg0);
+void func_00001A78(s32 arg0);
 void func_00001A98(void *arg0, s32 arg1);
 void func_00001AB4(void *arg0, s32 arg1);
 void func_00001AD0(void *arg0, s32 arg1);
 void func_00001DD4(M2C_UNK **arg0);
 void func_00001E04(M2C_UNK **arg0);
 void func_00001E34(void);
-void func_00001E50(void);
+void func_00001E50(void *p);
 s32 func_00001EC8(struct Unk_func_00001EC8_0 *arg0);
 s32 func_00001ED0(struct Unk_func_00001ED0_0 *arg0);
 s32 func_00001ED8(struct Unk_func_00001ED8_0 *arg0);
@@ -317,7 +328,7 @@ void func_00002E64(s32 arg0, s32 arg1);
 M2C_UNK func_00002F64(...);
 M2C_UNK func_0000312C(...);
 M2C_UNK func_0000320C(...);
-M2C_UNK func_000032A0(...);
+void func_000032A0(void *p);
 void func_000032C0(struct Unk_func_000032C0_0 *arg0);
 M2C_UNK func_00003520(...);
 M2C_UNK func_00003558(void *);

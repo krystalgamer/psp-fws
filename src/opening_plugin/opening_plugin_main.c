@@ -1,13 +1,17 @@
 /* lang: c++ */
-/* cflags[100]: -O2 -fno-merge-constants -ffunction-sections */
+/* cflags[100]: -O2 -ffunction-sections */
 /* cflags: -Os -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "opening_plugin_decls.h"
 
-/* the module's instance of the paf smart pointer for Mp_00000F48 (explicit specializations, defined below) */
-template <> void paf::MiconRCPtr<Mp_00000F48>::AddRef();
-template <> paf::MiconRCPtr<Mp_00000F48>::MiconRCPtr(Mp_00000F48 *p);
+#if FW_VERSION == 100
+__asm__(".section .rodata.cst4,\"a\",@progbits\n.previous");
+#endif
+
+/* the module's instance of the paf smart pointer for paf::MovieResource (explicit specializations, defined below) */
+template <> void paf::MiconRCPtr<paf::MovieResource>::AddRef();
+template <> paf::MiconRCPtr<paf::MovieResource>::MiconRCPtr(paf::MovieResource *p);
 
 s32 module_start(s32 arg0, s32 *arg1) {
     func_00000000();
@@ -20,11 +24,32 @@ s32 module_stop(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/opening_plugin_main", func_0000015C);
+#if FW_VERSION < 350
+void func_0000015C(paf::PhWidget *widget) {
+    paf::PhModel *model = paf::WidgetCast<paf::PhModel>(widget);
 
+    if (model != 0) {
+        model->SetPatchDivide(4);
+        model->SetFrameRepeat(0);
+    }
+    D_000017E0 = 0;
+}
+#else
+INCLUDE_ASM("nonmatchings/opening_plugin_main", func_0000015C);
+#endif
+
+#if FW_VERSION < 350
+void func_000001D0(paf::PhModel *widget, const char *name) {
+    paf::PhModel *model = paf::WidgetCast<paf::PhModel>(widget);
+
+    if (model != 0) {
+        model->SetModel((void *) D_000017DC->GetModel(name), 0);
+        model->SetFrameRepeat(0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_000001D0);
 
-#if FW_VERSION >= 350
 INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_00003CB8);
 
 INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_00003CBC);
@@ -70,7 +95,9 @@ INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_00003ECC);
 INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_000013E0);
 
 INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_000013E4);
-#else
+#endif
+
+#if FW_VERSION < 350
 // symbol: func_00000258
 
 void func_00000258(paf::PhModel *model) {
@@ -79,13 +106,33 @@ void func_00000258(paf::PhModel *model) {
     sce_paf_private_snprintf(name, sizeof(name), "mdl_%02d", ++D_000017E0);
     func_000001D0(model, name);
 }
-#endif
-
-#if FW_VERSION >= 350
+#else
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000258);
 #endif
 
+#if FW_VERSION == 100
+void func_000002AC(const char *moviePath, const char *anim) {
+    paf::PhWidget *root;
+
+    D_000017DC->SetDrawPriority(0xFF);
+    D_000017DC->PageOpen("page_movie", 0, 0);
+    D_000017DC->PageOpen("page_psp_logo", 0, 0);
+    root = (paf::PhWidget *) D_000017DC->PageRoot("page_movie");
+    paf::MiconRCPtr<paf::MovieResource> movie(new paf::MovieResource(VStr(moviePath).buf));
+    D_00001774 = new paf::PhMicon(root, 0);
+    vec4 v; /* unused, but it has a stack slot (0x30) in the original */
+    D_00001774->SetPos(vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    D_00001774->SetScale(vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    D_00001774->SetSize(vec4(480.0f, 272.0f, 1.0f, 1.0f));
+    D_00001774->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    D_00001774->Enable(1, true);
+    D_00001774->SetMovie(movie);
+    D_00001774->Play();
+    D_000017DC->PlayAnimSequence(root, anim);
+}
+#else
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_000002AC);
+#endif
 
 #if FW_VERSION >= 350
 INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_00003F04);
@@ -394,6 +441,8 @@ INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_000015D8);
 INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_000019E4);
 #endif
 
+/* 1.00: func_00000AE0's strings (its C emits them) */
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_000015E4);
 
 INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_000015EC);
@@ -434,17 +483,16 @@ INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_00001674);
 
 INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_0000167C);
 
-#if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_000015F4);
+INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_0000168C);
 #endif
 
-INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_0000168C);
-
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_00001698);
 
 INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_0000169C);
 
 INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_000016A0);
+#endif
 
 #if FW_VERSION == 100
 // symbol: func_0000088C
@@ -599,7 +647,61 @@ INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000A30);
 
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000A90);
 
+#if FW_VERSION == 100
+void func_00000AE0(void) {
+    const char *name = D_000017DC->unk10;
+    int type = OpViewGetArg(D_000017DC, "type");
+
+    if (name[0] == '_' && sce_paf_private_strcmp(name, "__main__") == 0 && type == 0) {
+        paf::PhScene *scene;
+        paf::PhWidget *logo;
+        paf::PhWidget *model;
+        paf::PhWidget *glow;
+        int width = 480;
+        int height = 272;
+
+        D_000017DC->PageOpen("page_bg", 0, 0);
+        D_000017DC->PageOpen("page_3d", 0, 0);
+        D_000017DC->PageOpen("page_logo", 0, 0);
+        scene = (paf::PhScene *) D_000017DC->PageRoot("page_3d");
+        D_0000176C = scene->GetCamera(0);
+        D_0000176C->SetPos(vec4(0.0f, 0.0f, 236.0f, 1.0f));
+        D_0000176C->SetVirtualScreen(width, height, 236.0f);
+
+        logo = (paf::PhWidget *) D_000017DC->FindWidget("logo");
+        D_00001780 |= 0x2;
+        D_00001768 = logo;
+        D_000017DC->PlayAnimSequence(logo, "anim_logo");
+
+        model = (paf::PhWidget *) D_000017DC->FindWidget("model");
+        D_00001780 |= 0x1;
+        D_00001764 = model;
+        D_000017DC->PlayAnimSequence(model, "anim_model");
+
+        D_000017F0 = (paf::PhWidget *) D_000017DC->FindWidget("camera_target");
+        D_00001780 |= 0x4;
+        D_000017DC->PlayAnimSequence(D_0000176C, "anim_camera");
+        D_00001780 |= 0x8;
+        D_000017DC->PlayAnimSequence(D_000017F0, "anim_camera_target");
+        D_0000176C->SetInterval(100, 33.3333f, func_00000A90, D_000017F0);
+
+        glow = (paf::PhWidget *) D_000017DC->FindWidget("glow");
+        paf::DateTime now = paf::DateTime::Now();
+        char anim[0x20];
+        sce_paf_private_snprintf(anim, sizeof(anim), "anim_month_%02d", now.month);
+        D_00001780 |= 0x40;
+        D_000017DC->PlayAnimSequence(glow, anim);
+        D_000017DC->PlaySound("snd_opening");
+        D_00001780 |= 0x80;
+        D_000017DC->PlayAnimSequence(scene, "anim_sound");
+        return;
+    }
+    D_00001780 |= 0x20;
+    func_000002AC(D_00001434, D_00001420);
+}
+#else
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000AE0);
+#endif
 
 #if FW_VERSION == 103
 void func_00000DD0(void) {
@@ -661,25 +763,25 @@ void func_000011B4(void) {
 }
 #endif
 
-Str_00000EA8::~Str_00000EA8() {
+VStr::~VStr() {
     if (this->buf != &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
     }
 }
 
-template <> paf::MiconRCPtr<Mp_00000F48>::MiconRCPtr(Mp_00000F48 *p) : ptr(p) {
+template <> paf::MiconRCPtr<paf::MovieResource>::MiconRCPtr(paf::MovieResource *p) : ptr(p) {
     AddRef();
 }
 
 #if FW_VERSION >= 282
-void func_00000EF8(s32 arg0, s32 arg1) {
-    s32 var_v0;
+VStr &VStr::operator=(const char *s) {
+    s32 n;
 
-    var_v0 = 0;
-    if (arg1 != 0) {
-        var_v0 = sce_paf_private_strlen(arg1);
+    n = 0;
+    if (s != 0) {
+        n = sce_paf_private_strlen(s);
     }
-    ((VStr *) arg0)->Assign((const char *) arg1, var_v0);
+    return Assign(s, n);
 }
 #endif
 

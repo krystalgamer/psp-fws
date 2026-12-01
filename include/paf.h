@@ -77,11 +77,16 @@ class View;
 
 class PhWidget {
 public:
-    virtual ~PhWidget();
-    PAF_VSLOT(02); PAF_VSLOT(03); PAF_VSLOT(04); PAF_VSLOT(05); PAF_VSLOT(06); PAF_VSLOT(07);
+    /* +0x00: the virtual IsInherit (1.00; slot 0 of video_plugin's widget vtables). Named apart because
+       paf/pafmini define PhWidget::IsInherit, which would make it the key function there */
+    virtual int vIsInherit(char const*) const;
+    PAF_VSLOT(01);
+    virtual ~PhWidget();                                    /* +0x08 D1, +0x0C D0 */
+    PAF_VSLOT(04); PAF_VSLOT(05); PAF_VSLOT(06); PAF_VSLOT(07);
     PAF_VSLOT(08); PAF_VSLOT(09); PAF_VSLOT(0A); PAF_VSLOT(0B); PAF_VSLOT(0C); PAF_VSLOT(0D);
     PAF_VSLOT(0E); PAF_VSLOT(0F); PAF_VSLOT(10); PAF_VSLOT(11); PAF_VSLOT(12); PAF_VSLOT(13);
-    PAF_VSLOT(14); PAF_VSLOT(15);
+    virtual int vfunc50(vec4 const &v);                    /* +0x50 (1.00; opening: rotation?) */
+    PAF_VSLOT(15);
     virtual int vfunc58(vec4 const &v);                    /* +0x58 (1.00; impose: position) */
     PAF_VSLOT(17); PAF_VSLOT(18); PAF_VSLOT(19);
     PAF_VSLOT(1A);
@@ -104,6 +109,27 @@ public:
     s32 IsInherit(char const*) const;
     s32 WidgetType();
     void SetScale_ontimer(vec4 const&);
+    /* paf::PhHandler::KillTimerCB (PhHandler is PhWidget's base at offset 0; not declared here because
+       module decls declare their own paf::PhHandler) */
+    int KillTimerCB(int id) __asm__("_ZN3paf9PhHandler11KillTimerCBEi");
+    /* immediate setters (inline in the original headers): the animated setter, then cancel that
+       property's running animation */
+    void SetPos(vec4 const &v) {
+        SetPos_ontimer(v, 0);
+        KillTimerCB(0x1000001);
+    }
+    void SetColor(vec4 const &v) {
+        vfunc50(v);
+        KillTimerCB(0x1000002);
+    }
+    void SetSize(vec4 const &v) {
+        vfunc58(v);
+        KillTimerCB(0x1000004);
+    }
+    void SetScale(vec4 const &v) {
+        SetScale_ontimer(v);
+        KillTimerCB(0x1000005);
+    }
     s32 HandleFocusSwitchEvent(paf::PhEvent*);
     void UpdateCameras();
     void * FindChild(char const*, int);
@@ -182,7 +208,9 @@ public:
     void SetDrawPriority(int);
 
     /* layout checked for 1.00-1.52 only */
-    u8 unk0[0x38 + PAF_P4_150];
+    u8 unk0[0x10];
+    const char *unk10;              /* 0x10 (1.00): the name of the current page/event? (opening: "__main__") */
+    u8 unk14[0x38 + PAF_P4_150 - 0x14];
     u8 interfaces[0x50 - 0x38];     /* map<int, void *> (paf.prx func_0000CA4C = operator[] in 1.00) */
     s32 resource;                   /* 0x50 (1.00): PAF_Resource handle */
     u8 unk54[0x1CC - 0x54];

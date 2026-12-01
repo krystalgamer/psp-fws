@@ -4,11 +4,11 @@
 #include "common.h"
 #include "opening_plugin_decls.h"
 
-/* the module's instance of the paf smart pointer for Mp_00000F48 (explicit specializations, defined below) */
-template <> void paf::MiconRCPtr<Mp_00000F48>::AddRef();
-template <> paf::MiconRCPtr<Mp_00000F48>::MiconRCPtr(Mp_00000F48 *p);
+/* the module's instance of the paf smart pointer for paf::MovieResource (explicit specializations, defined below) */
+template <> void paf::MiconRCPtr<paf::MovieResource>::AddRef();
+template <> paf::MiconRCPtr<paf::MovieResource>::MiconRCPtr(paf::MovieResource *p);
 
-template <> void paf::MiconRCPtr<Mp_00000F48>::AddRef() {
+template <> void paf::MiconRCPtr<paf::MovieResource>::AddRef() {
     if (this->ptr != 0) {
         this->ptr->AddRef();
     }
@@ -31,11 +31,10 @@ VStr &VStr::Assign(const char *s, s32 n) {
 }
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/opening_plugin_str", func_00000F34);
-
-INCLUDE_ASM("nonmatchings/opening_plugin_str", func_00000F8C);
-
-Class_00001648::~Class_00001648() {
+paf::MovieResource::~MovieResource() {
+    if (data != 0) {
+        Heap_Free(heap, 0, data);
+    }
 }
 #endif
 
