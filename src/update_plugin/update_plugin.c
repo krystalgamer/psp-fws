@@ -1928,7 +1928,15 @@ VWStr &VWStr::operator=(const VWStr &o) {
     return *this;
 }
 
-INCLUDE_ASM("nonmatchings/update_plugin", func_000037B8);
+void VWStr::Assign(const u16 *s) {
+    s32 n;
+
+    n = 0;
+    if (s != NULL) {
+        n = sce_paf_private_wcslen((s32) s);
+    }
+    Assign(s, n);
+}
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/update_plugin", func_00003778);
