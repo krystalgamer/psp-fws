@@ -23,6 +23,14 @@ public:
 };
 }
 }
+#if FW_VERSION == 100
+/* the module's instances of paf::SurfaceRCPtr<paf::Surface> (explicit specializations) */
+extern "C++" {
+template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
+template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p);
+template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
+}
+#endif
 #endif
 
 /* interface 1 of the system plugin view (function table) */

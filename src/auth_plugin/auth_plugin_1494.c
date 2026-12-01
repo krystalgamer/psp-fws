@@ -44,7 +44,11 @@ INCLUDE_ASM("nonmatchings/auth_plugin_1494", func_00001550);
 INCLUDE_ASM("nonmatchings/auth_plugin_1494", func_00001564);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p) : ptr(p) {
+    AddRef();
+}
+#elif FW_VERSION < 282
 void func_000021FC(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
     func_00002638();

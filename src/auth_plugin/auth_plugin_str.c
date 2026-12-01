@@ -4,7 +4,20 @@
 #include "common.h"
 #include "auth_plugin_decls.h"
 
+#if FW_VERSION == 100
+template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p) {
+    if (ptr != p) {
+        if (ptr != 0 && --ptr->refCount <= 0) {
+            delete ptr;
+        }
+        ptr = p;
+        AddRef();
+    }
+    return *this;
+}
+#else
 INCLUDE_ASM("nonmatchings/auth_plugin_str", func_00002460);
+#endif
 
 #if FW_VERSION >= 310
 INCLUDE_ASM("nonmatchings/auth_plugin_str", func_00002638);
@@ -42,7 +55,13 @@ VWStr &VWStr::Assign(const u16 *s, s32 n) {
     return *this;
 }
 
-#if FW_VERSION < 310
+#if FW_VERSION == 100
+template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef() {
+    if (ptr != 0) {
+        ptr->refCount++;
+    }
+}
+#elif FW_VERSION < 310
 INCLUDE_ASM("nonmatchings/auth_plugin_str", func_00002638);
 #endif
 
