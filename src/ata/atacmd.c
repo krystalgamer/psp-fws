@@ -15,6 +15,18 @@ static inline void atacmdAssert(s32 ok, const char *file, const char *func, s32 
     }
 }
 
+#if FW_VERSION == 103
+/* 1.03: file name and format are shared rodata of earlier atacmd.c functions */
+extern char D_000050CC[];
+extern char D_000050EC[];
+static inline void atacmdAssert103(s32 ok, const char *file, const char *func, s32 line) {
+    if (!ok) {
+        Kprintf(D_000050EC, file, func, line);
+        sceKernelAssert(ok, 0);
+    }
+}
+#endif
+
 u32 sceAtaGetByteLimitCount(u32 count) {
     if (count < 0x800)
         return 0x800;
@@ -408,7 +420,44 @@ s32 sceAtaExecPacketCmd(SceAtaDrive *drive, u8 a1, u16 count, u8 a3, u8 a4, u32 
 
 /* zero padding after the assert format string */
 const char D_0000412C[4] = "";
-#else
+#endif
+
+#if FW_VERSION == 103
+s32 sceAtaExecPacketCmd(SceAtaDrive *drive, u8 a1, u16 count, u8 a3, u8 a4, u32 a5, u32 a6) {
+    SceAtaCmd c;
+    u32 args[3];
+    SceAtaCallBack *cb;
+    s32 ret;
+    u32 gp;
+
+    cb = sceAtaGetAtaCallBack();
+    atacmdAssert103(drive != NULL, D_000050CC, "sceAtaExecPacketCmd", 0x503);
+    atacmdAssert103(cb->execPacketCmd != NULL, D_000050CC, "sceAtaExecPacketCmd", 0x504);
+    if (drive == NULL || (u8)drive->driveId >= 2 || cb->execPacketCmd == NULL) {
+        return 0x80010016;
+    }
+    sceKernelWaitSema(drive->semaId, 1, NULL);
+    args[0] = 0;
+    args[1] = 0;
+    args[2] = 0;
+    drive->byteLimit = sceAtaGetByteLimitCount(count);
+    func_000029DC(a1, drive->byteLimit, a3, drive->driveId, a4, drive->protocol, &c);
+    c.buf = args;
+    drive->cmd = &c;
+    gp = pspSetGp((u32)cb->execPacketCmdGp);
+    ret = cb->execPacketCmd(drive, a5, a6);
+    if (ret != 0) {
+        pspSetGp(gp);
+    } else {
+        pspSetGp(gp);
+        ret = sceAtaExecCmd(drive, 0xA0, 0x80, &a5);
+    }
+    sceKernelSignalSema(drive->semaId, 1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 102 || FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/atacmd", sceAtaExecPacketCmd);
 #endif
 
