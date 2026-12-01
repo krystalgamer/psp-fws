@@ -16,7 +16,7 @@ extern "C" {
 class MuBuf_00001290 {
 public:
     ~MuBuf_00001290();
-    void *buf;
+    char *buf;
 };
 #endif
 
@@ -3898,6 +3898,7 @@ extern M2C_UNK D_00091740;
 extern M2C_UNK D_00092A08;
 extern M2C_UNK D_00093028;
 extern s32 D_00096040;
+extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
 extern M2C_UNK func_00000FC8;
 extern M2C_UNK func_00000FF8;
 extern M2C_UNK func_00005894;
