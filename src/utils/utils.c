@@ -775,9 +775,64 @@ s32 sceKernelLibcClock(void)
 INCLUDE_ASM("nonmatchings/utils", sceKernelLibcClock);
 #endif
 
-INCLUDE_ASM("nonmatchings/utils", sceKernelLibcTime);
+/* k1 user-pointer check */
+static __inline__ s32 utilsK1PtrOk(const void *p)
+{
+    if (!k1IsUserMode())
+        return 1;
+    return ((u32)p >> 31) ^ 1;
+}
 
+#if FW_VERSION < 150
+s32 sceKernelLibcTime(s32 *t)
+{
+    s32 ret = 0;
+
+    if (D_00004768 != 0) {
+        u32 k1 = shiftK1Noreorder();
+        if (utilsK1PtrOk(t))
+            ret = ((s32 (*)(s32 *))D_00004768)(t);
+        setK1(k1);
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceKernelLibcTime(s32 *t)
+{
+    s32 ret = 0;
+
+    if (D_00004728 != 0) {
+        u32 k1 = shiftK1Noreorder();
+        if (utilsK1PtrOk(t))
+            ret = ((s32 (*)(s32 *))D_00004728)(t);
+        setK1(k1);
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/utils", sceKernelLibcTime);
+#endif
+
+#if FW_VERSION < 150
+s32 sceKernelLibcGettimeofday(void *tp, void *tzp)
+{
+    s32 ret = 1;
+
+    if (D_0000476C != 0) {
+        u32 k1 = shiftK1Noreorder();
+        if (utilsK1PtrOk(tp) && utilsK1PtrOk(tzp))
+            ret = ((s32 (*)(void *, void *))D_0000476C)(tp, tzp);
+        setK1(k1);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/utils", sceKernelLibcGettimeofday);
+#endif
 
 #if FW_VERSION < 201
 s32 sceKernelGzipDecompress(void *dst, s32 dstSize, u8 *src, u32 *outCrc) {
