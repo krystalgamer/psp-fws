@@ -566,6 +566,9 @@ public:
 #endif
 
 #ifdef __cplusplus
+enum Locale {};
+namespace paf { enum OpResizeType {}; }
+namespace paf { class ImageExtent; }
 /* paf's array container (data, count); its inline operator[] puts the base first in the address add */
 extern "C++" {
 template <class T> class PafArray {
@@ -575,6 +578,19 @@ public:
     T &operator[](int i) { return data[i]; }
     T const &operator[](int i) const { return data[i]; }
 };
+/* paf's doubly linked list (sentinel node: prev, next, value); its iterator is advanced through a
+   reference, so it lives on the stack */
+template <class T> struct PafListNode {
+    PafListNode *prev;
+    PafListNode *next;
+    T value;
+};
+template <class T> inline void PafListAdvance(PafListNode<T> *&it, int n) {
+    while (n > 0) {
+        it = it->next;
+        n--;
+    }
+}
 }
 class vec4;
 namespace paf { class SurfacePool; }
@@ -585,6 +601,10 @@ class PSJSContext {
 public:
     s32 GetUserData() const;
     s32 SetUserData(void*);
+    void SetHeapIsEmptyCallback(void (*)(void*), void*);
+    void SetStdOutCallback(void (*)(unsigned short const*, int, void*), void*);
+    void SetStdErrCallback(void (*)(unsigned short const*, int, void*), void*);
+    void SetExecMonitorCallback(unsigned int, bool (*)(bool, void*), void*);
 };
 class PSJSError {
 public:
@@ -615,6 +635,7 @@ public:
     s32 Instance();
     int Begin(int);
     int End(int);
+    void SetLocale(Locale);
 };
 }
 namespace paf {
@@ -625,6 +646,8 @@ public:
     s32 GetErrorType();
     s32 CopyWithEdge();
     s32 Mirror();
+    s32 Resize(paf::ImageExtent const&, paf::OpResizeType);
+    s32 SetCancelFunc(bool (*)(void*), void*);
 };
 }
 namespace paf {
@@ -674,6 +697,7 @@ public:
     int HandleSystemEvent(paf::PhEvent*);
     int KillTimerCB(int);
     int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
+    void SetDeleteCB(void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
 };
 }
 namespace paf {
@@ -700,6 +724,7 @@ public:
     void ReleaseSurface();
     void SetPrivateSurfacePool(paf::SurfacePool*);
     float GetTextWidth() const;
+    void SetColumnOffset(float);
 };
 }
 namespace paf {
@@ -729,6 +754,9 @@ public:
     void GetWidth() const;
     void GetHeight() const;
     void GetTime() const;
+    void SetVolume(float);
+    void SetLoop(float, float);
+    void Enable(int, bool);
 };
 }
 namespace paf {
@@ -738,6 +766,11 @@ public:
     void GetMotionCount() const;
     void GetCurrentMotion() const;
     void GetFrame() const;
+    void SetModel(void*, int);
+    void SetCurrentMotion(int, float);
+    void SetFrame(float);
+    void SetFrameRate(float);
+    void SetFrameLoop(float, float);
 };
 }
 namespace paf {
@@ -769,6 +802,7 @@ public:
     s32 GetStyle(int, vec4&) const;
     int GetStyle(int, int&) const;
     int SetStyle(int, int);
+    s32 SetStyle(int, bool);
 };
 }
 namespace paf {
@@ -808,6 +842,10 @@ public:
     void RemoveAllAttrs();
     int SetFontStyle(paf::PhFontStyle const&);
     void SetSize(vec4 const&);
+    s32 AddAttr(paf::PhTextAttrType, unsigned int, unsigned int);
+    s32 RemoveAttr(paf::PhTextAttrType, unsigned int, unsigned int);
+    void SetFirstLine(float);
+    void EnsureVisible();
 };
 }
 namespace paf {
@@ -819,16 +857,40 @@ public:
     void ScrollUp(float, paf::PhEvent*);
     void ScrollDown(float, paf::PhEvent*);
     void CloseOff(int, int, float, float);
+    void ShowFade(float, float);
+    void HideFade(float, float);
+    void SetFade(float, float, float);
+    void SetOtherItemAlpha(float, float, float);
+    void IconSize(int, int, vec4 const&, float, float);
+    void AnimIconPlay(int, int, float);
+    void AnimIconStop(int, int);
+    void HideLabel(int, float, float);
+    void ShowLabel(int, float, float);
 };
 }
 namespace paf {
-class PhXmItem {
+class PhXmItem : public PhWidget {
 public:
     s32 WidgetType();
+    int FocusIn(float, float);
+    int BlinkStart(float);
+    int BlinkEnd(float);
+    int LabelScrollLoop(vec4 const&, float);
+    int LabelScrollSet(vec4 const&, float, float);
+    int SetTextAlpha(float, float, float);
+    int SetLabelAlpha(float, float, float);
+    int IconSize(vec4 const&, float, float);
+    void PlayerStart(float, float);
+    void PlayerEnd(float, float);
 };
 }
 namespace paf {
-class PhXmList {
+#if FW_VERSION >= 150
+#define PAF_XMLIST_P10 0x10
+#else
+#define PAF_XMLIST_P10 0
+#endif
+class PhXmList : public PhWidget {
 public:
     s32 WidgetType();
     s32 SetItemNum(int);
@@ -840,6 +902,35 @@ public:
     void ScrollUp(float, paf::PhEvent*);
     void ScrollDown(float, paf::PhEvent*);
     void CloseOff(int, float, float);
+    int SetArrowAlpha(float, float, float);
+    int ArrowMove(vec4 const&, float, float);
+    void ShowItems(float, float);
+    void HideItems(float, float);
+    void SetOtherItemAlpha(float, float, float);
+    void IconSize(int, vec4 const&, float, float);
+    void AnimIconPlay(int, float);
+    void AnimIconStop(int);
+    void FocusLocal(float);
+    void SetLabelAlpha(float, float, float);
+    void PlayerStart(float);
+    void PlayerEnd(float);
+    void InfoEnter(float, float);
+    void InfoExit(float, float);
+    void BlinkEnd(float);
+    void BlinkStart(float);
+    void FocusGlobal(float);
+    /* layout checked for 1.00-1.52 only; the fields from 0x350 on moved by 0x10 in 1.50 */
+    u8 unk4[0x334 - 4];
+    s32 itemCount;                              /* 0x334 */
+    s32 focusIndex;                             /* 0x338 */
+    u8 unk33C[0x34C - 0x33C];
+    float unk34C;
+    u8 unk350[0x390 - 0x350 + PAF_XMLIST_P10];
+    PafListNode<paf::PhXmItem *> *items;        /* 0x390 (1.00): list sentinel */
+    u8 unk394[0x3A9 - 0x394];
+    u8 unk3A9;
+    u8 unk3AA[0x3AC - 0x3AA];
+    float labelOffset;                          /* 0x3AC (1.00) */
 };
 }
 namespace paf {
@@ -869,6 +960,12 @@ public:
     s32 refCount;
     void DecRef();
 };
+namespace paf {
+class SyncCall {
+public:
+    s32 Call(int (*)(void*), void*);
+};
+}
 #endif
 
 #ifdef __cplusplus
@@ -959,6 +1056,7 @@ public:
     int RegistExec(void (*)(void*, void*, void*, bool), void*, void*, void*, bool);
     int RegistExecTopPriority(void (*)(void*, void*, void*, bool), void*, void*, void*, bool);
     int Resume(void (*)(void*, void*, void*, bool), void*, void*, void*);
+    s32 Suspend(void (*)(void*, void*, void*, bool), void*, void*, void*);
 };
 #endif
 
@@ -5440,6 +5538,7 @@ typedef struct PhXmBar PhXmBar;
 typedef struct PhXmItem PhXmItem;
 typedef struct PhXmList PhXmList;
 typedef struct SurfaceBase SurfaceBase;
+typedef struct SyncCall SyncCall;
 typedef struct Thread Thread;
 typedef struct psjsname_impl psjsname_impl;
 typedef struct psjsstring_impl psjsstring_impl;
@@ -5806,8 +5905,13 @@ struct PhXmItem {
 };
 struct PhXmList {
     void *vptr;
+    u8 pad4[0x3A5];
+    u8 unk3A9;
 };
 struct SurfaceBase {
+    void *vptr;
+};
+struct SyncCall {
     void *vptr;
 };
 struct Thread {
@@ -7516,6 +7620,7 @@ s32 func_00092630(void *arg0, float fparg0);
 #endif
 s32 func_00092C78(s32);
 s32 func_00092E9C(s32);
+void func_000935D8(s32, float);
 s32 func_00093BBC(s32, s32, s32);
 s32 func_00093D0C(s32);
 void *func_000941F8(void *arg0, s32 arg1);
@@ -8228,6 +8333,8 @@ s32 func_000F4F08(void);
 s32 func_000F52F4(void* arg0, void* arg1);
 void func_000F53A4(void);
 void func_000F53AC(void);
+void func_000F5FF4(void *, float, float);
+void func_000F6050(void *, float, float);
 #if FW_VERSION == 100
 void *func_000F60AC(void *arg0, void *arg1);
 #endif
@@ -8242,7 +8349,9 @@ s32 func_000F62F0(s32 arg0, s32 arg1);
 s32 func_000F631C(void);
 void func_000F65AC(void *arg0);
 s32 func_000F66A0(s32 arg0);
+void func_000F9F74(void *, float);
 void func_000FA414(s32 arg0);
+void func_000FABDC(void *, float, float, float);
 void func_000FC010(void);
 s32 func_000FC018(struct Unk_func_000FC018_0 *arg0, s32 arg1, float arg2, float arg3, s32 arg4, void* arg5);
 void ***func_000FC294(void ***arg0, struct Unk_func_000FC294_1 *arg1, void **arg2);
@@ -8390,8 +8499,8 @@ s32 func_00106984(struct Unk_func_00106984_0 *arg0);
 s32 func_001069B8(struct Unk_func_001069B8_0 *arg0);
 s32 func_001069EC(struct Unk_func_001069EC_0 *arg0);
 s32 func_00106A20(struct Unk_func_00106A20_0 *arg0);
-void func_00106A8C(struct Unk_func_00106A8C_0 *arg0);
-M2C_UNK func_00106ABC(s32);
+void func_00106A8C(struct Unk_func_00106A8C_0 *arg0, float farg0);
+float func_00106ABC(s32);
 void func_00106AD4(struct Unk_func_00106AD4_0 *arg0, float farg0);
 s32 func_00106B1C(s32 arg0);
 s32 func_00106B34(s32 arg0);

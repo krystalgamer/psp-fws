@@ -20,7 +20,19 @@ inline void *operator new(unsigned int, void *p) { return p; }  /* no throw(): n
 
 /* forward declarations (tools/cxx_methods.py) */
 namespace paf { class PhEvent; }
-class vec4;
+class vec4 {
+public:
+    vec4() {}
+    vec4(float x_, float y_, float z_, float w_) : x(x_), y(y_), z(z_), w(w_) {}
+    float x, y, z, w;
+};
+
+/* fields that moved by 4 bytes in 1.50 (View, PhSText) */
+#if FW_VERSION >= 150
+#define PAF_P4_150 4
+#else
+#define PAF_P4_150 0
+#endif
 
 /* placeholder virtual slot: keeps later virtuals at their vtable offset */
 #define PAF_VSLOT(n) virtual void vslot_##n()
@@ -70,6 +82,11 @@ public:
     PAF_VSLOT(29b);
 #endif
     virtual int SetTexture(const SurfaceRCPtr<Surface> &tex, int id); /* +0xA8 (1.00), +0xAC (2.50+) */
+    PAF_VSLOT(2B); PAF_VSLOT(2C); PAF_VSLOT(2D);                       /* GetTexture, 2 exports */
+    virtual int SetFocus(paf::PhEvent *, bool);                          /* +0xB8 (1.00) */
+    virtual int ReleaseFocus(bool);
+    virtual int SetDispatch();
+    virtual int SetAnim(int, float, float, int, vec4 const&);           /* +0xC4 (1.00) */
     s32 IsInherit(char const*) const;
     s32 WidgetType();
     void SetScale_ontimer(vec4 const&);
@@ -80,7 +97,6 @@ public:
     int GetChild(int) const;
     int DestroyWidget();
     int GetStyle(int, int&);
-    int SetAnim(int, float, float, int, vec4 const&);
     int SetStyle(int, int);
     int SetStyle(int, vec4 const&);
     int SetStyle(int, float);
@@ -88,6 +104,8 @@ public:
     int GetStyle(int, float&);
     int SetStyle(int, int, bool);
     void RegistChild(paf::PhWidget*);
+    int HandleFocusInEvent(paf::PhEvent*);
+    void DrawThis();
 };
 
 class View {
@@ -117,6 +135,11 @@ public:
     int ForEachPage(bool (*)(paf::View*, void*, void*), void*);
     s32 PageRoot(void*) const;
     void SetDrawPriority(int);
+
+    /* layout checked for 1.00-1.52 only */
+    u8 unk0[0x38 + PAF_P4_150];
+    u8 interfaces[0x1CC - 0x38];    /* map<int, void *> (paf.prx func_0000CA4C = operator[] in 1.00) */
+    s32 drawPriority;               /* 0x1CC (1.00), 0x1D0 (1.50) */
 };
 
 class SurfacePool {

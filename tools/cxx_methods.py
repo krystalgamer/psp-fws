@@ -13,10 +13,12 @@ A C entry `s32 _ZN3paf8PhWidget13UpdateCamerasEv(struct Unk_X_0 *arg0) {...}` be
 so cc1plus emits the same symbol from the real class/method name and the body keeps m2c's types
 (the copies are free: same registers, same alias sets). Parameters get their demangled types
 (`cxxpN`) and are copied into m2c's `argN` the same way (references by address). Qualifies when
-- the demangled signature has only int/unsigned/long/float by value (a bool/char/short parameter
-  would be extended in the callee: not m2c's s32 code) and pointers/references to builtins or to
-  classes at namespace scope (forward-declared), no templates or function pointers;
-- the C parameters are `this` + the demangled ones (m2c drops trailing unused ones), or none
+- the demangled signature has builtins by value (bool/char/short too: the callee's own extension
+  usually equals m2c's explicit masking; the build decides), enums at namespace scope by value
+  (declared `enum X {};` if unknown), pointers/references to builtins or to classes at namespace
+  scope (forward-declared) and function pointers built from those; no templates;
+- the C parameters are `this` + the demangled ones or a prefix of them (m2c drops trailing unused
+  ones), or none
   (a static member or a member not using this; static if the store says so), and float-ness agrees;
 - the return type is builtin (for classes declared in include/paf.h or vsh.h, which are shared).
 The member is declared in its class: in include/paf.h / vsh.h if the class is there, else in the
@@ -70,7 +72,7 @@ def parse_demangled(dm):
     if "<" in dm or "operator" in dm:
         return None
     m = re.match(r"^((?:\w+::)*\w+)::(\w+)\((.*)\)( const)?$", dm)
-    if not m or "(" in m[3]:
+    if not m:
         return None
     qual, name = m[1], m[2]
     if name == qual.split("::")[-1]:
@@ -79,23 +81,50 @@ def parse_demangled(dm):
     return qual, name, params, bool(m[4])
 
 
-def param_ok(t, namespaces):
-    """builtins (by value or pointer/reference), or pointers/references to namespace-scope classes."""
+FNPTR = re.compile(r"^(.*?)\s*\(\*\)\s*\((.*)\)$")
+
+
+def param_ok(t, namespaces, enums=None):
+    """builtins (by value or pointer/reference), enums at namespace scope by value, pointers/references to
+    namespace-scope classes, function pointers made of those. Returns the classes to forward-declare
+    (enums collected in ENUMS) or None."""
+    fp = FNPTR.match(t)
+    if fp:
+        out = []
+        for x in [fp[1]] + split_top(fp[2]):
+            if x in ("", "void"):
+                continue
+            r = param_ok(x, namespaces, enums)
+            if r is None:
+                return None
+            out += r
+        return out
+    if "(" in t:
+        return None
     words = re.findall(r"[A-Za-z_][\w:]*", t)
     indirect = "*" in t or "&" in t
     classes = [w for w in words if w not in BUILTIN]
     if not classes:
-        # by value only full-word types: a bool/char/short parameter gets extended in the callee
-        if not indirect and t.replace("unsigned ", "").strip() not in ("int", "long", "float"):
-            return None
         return []
-    if not indirect or len(classes) != 1:
+    if len(classes) != 1:
         return None
     c = classes[0]
     parts = c.split("::")
     if len(parts) > 2 or (len(parts) == 2 and parts[0] not in namespaces):
         return None
-    return [c]
+    if not indirect:
+        # by value: only an enum (a class by value is not m2c's register code)
+        if enums is None or c in ("wchar_t",):
+            return None
+        enums.add(c)
+        return []
+    return [] if c == "wchar_t" else [c]
+
+
+def decl_param(t, name):
+    """`void (*)(int)` + n -> `void (*n)(int)`; `int` + n -> `int n`."""
+    fp = FNPTR.match(t)
+    return f"{fp[1]} (*{name})({fp[2]})" if fp else f"{t} {name}"
 
 
 def class_block(text, qual):
@@ -165,8 +194,9 @@ def main():
                 why["nested class"] = why.get("nested class", 0) + 1
                 continue
             fwd = []
+            pen = set()
             for t in params:
-                r = param_ok(t, namespaces)
+                r = param_ok(t, namespaces, pen)
                 if r is None:
                     break
                 fwd += r
@@ -183,7 +213,11 @@ def main():
                     why["parameter count"] = why.get("parameter count", 0) + 1
                     continue
                 this, rest = None, cps
-            elif cps and len(cps) == len(params) + 1 and not static:
+            elif cps and not static and (len(cps) == len(params) + 1 or (
+                    len(cps) <= len(params) and re.search(r"\barg0$", cps[0])
+                    and (len(cps) < len(params) or all("float" in x for x in params[len(cps) - 1:])))):
+                # m2c drops unused trailing parameters; one missing non-float parameter could also be a
+                # static member (Unload(View*, cb) = (arg0, arg1)): not guessed
                 this, rest = cps[0], cps[1:]
             elif not cps:
                 this, rest = None, []
@@ -208,7 +242,7 @@ def main():
                     bad = True
                     break
                 t = params[i]
-                if ("float" in t) != (mm[1] == "f32"):
+                if ("float" in t and not FNPTR.match(t)) != (mm[1] == "f32") or mm[2] != f"arg{i + (1 if this else 0)}":
                     bad = True
                     break
                 amp = "&" if "&" in t else ""
@@ -217,7 +251,7 @@ def main():
                 why["parameter types"] = why.get("parameter types", 0) + 1
                 continue
             cq = " const" if const else ""
-            decl_params = ", ".join(f"{t} cxxp{i + 1}" for i, t in enumerate(params))
+            decl_params = ", ".join(decl_param(t, f"cxxp{i + 1}") for i, t in enumerate(params))
             head = f"{ret} {qual}::{name}({decl_params}){cq} {{\n"
             body = e.text[hm.end():]
             new = head + "".join(p + "\n" for p in pro) + body
@@ -225,7 +259,7 @@ def main():
             if sigs.setdefault(hm["name"], member) != member:
                 why["differs between versions"] = why.get("differs between versions", 0) + 1
                 continue
-            plans.append((f, e, new, qual, member, fwd, in_shared, hm["name"]))
+            plans.append((f, e, new, qual, member, fwd + [f"enum:{x}" for x in sorted(pen)], in_shared, hm["name"]))
     # a member already declared in its class with another return type (e.g. `int` vs m2c's `s32`)
     def declared_as(qual, member):
         nm = re.sub(r"^\s*(?:static\s+)?[\w:<>\s\*&]+?\s(\**\w+\()", r"\1", member.strip()).lstrip("*")
@@ -268,11 +302,16 @@ def main():
             shared_fwd.setdefault(in_shared, set()).update(fwd)
     for sh, cs in shared_fwd.items():
         t = sh.read_text()
-        cs = sorted(c for c in cs if not class_block(t, c) and not re.search(
-            rf"\bclass {c.split('::')[-1]};", t))
+        cs = sorted(c for c in cs if not class_block(t, c.replace("enum:", "")) and not re.search(
+            rf"\b(?:class|enum) {c.split('::')[-1].replace('enum:', '')}\b", t))
         if cs:
-            fl = "".join(f"namespace {c.rsplit('::', 1)[0]} {{ class {c.split('::')[-1]}; }}\n" if "::" in c
-                         else f"class {c};\n" for c in cs)
+            def fl1(c):
+                kind = "enum" if c.startswith("enum:") else "class"
+                c = c.replace("enum:", "")
+                body = " {}" if kind == "enum" else ""
+                return (f"namespace {c.rsplit('::', 1)[0]} {{ {kind} {c.split('::')[-1]}{body}; }}\n" if "::" in c
+                        else f"{kind} {c}{body};\n")
+            fl = "".join(fl1(c) for c in cs)
             t = t.replace("#ifdef __cplusplus\n", "#ifdef __cplusplus\n\n/* forward declarations (tools/cxx_methods.py) */\n"
                           + fl, 1)
             sh.write_text(t)
@@ -305,14 +344,30 @@ def main():
                 continue
             cls = f"class {cn} {{\npublic:\n{block}}};\n"
             gen.append(f"namespace {ns} {{\n{cls}}}\n" if ns else cls)
+    # forward declarations and enums go to the top of the block: existing classes (above `gen`) use them too
+    known = "\n".join([p.read_text() for p in SHARED] + list(types.values()))
+    head = []
+    enums_needed = {c[5:] for c in fwds if c.startswith("enum:")}
+    fwds = {c for c in fwds if not c.startswith("enum:")}
+    for c in sorted(enums_needed):
+        ns, _, cn = c.rpartition("::")
+        if re.search(rf"\benum {cn}\b", known):
+            continue
+        head.append(f"namespace {ns} {{ enum {cn} {{}}; }}\n" if ns else f"enum {cn} {{}};\n")
     for c in sorted(fwds):
         if any(class_block(t, c) for t in shared_text.values()):
             continue
         ns, _, cn = c.rpartition("::")
-        gen.insert(0, f"namespace {ns} {{ class {cn}; }}\n" if ns else f"class {cn};\n")
-    if gen:
+        line = f"namespace {ns} {{ class {cn}; }}\n" if ns else f"class {cn};\n"
+        if line not in known:
+            head.append(line)
+    if gen or head:
         # keep the block of earlier runs (its classes may have got members above)
         prev = types.get("0_cxx_methods", "")
+        if head and prev.startswith("#ifdef __cplusplus\n"):
+            prev = "#ifdef __cplusplus\n" + "".join(head) + prev[len("#ifdef __cplusplus\n"):]
+        elif head:
+            gen = head + gen
         if prev.rstrip().endswith("#endif"):
             types["0_cxx_methods"] = prev[:prev.rstrip().rindex("#endif")] + "".join(gen) + "#endif"
         else:

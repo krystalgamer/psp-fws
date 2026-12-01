@@ -237,7 +237,7 @@ def member_symbol(body, names):
     if sm:
         return sm[1], "symbol comment"
     m = re.search(r"^[^\n;#(]*?\b((?:\w+::)+~?\w+)\s*\(", body, re.M) or \
-        re.search(r"^(?!static\b)(?!(?:if|while|for|switch|return|else|do)\b)(?=[A-Za-z_])[^\n;#(]*?\b(\w+)\s*\(", body, re.M)
+        re.search(r"^(?!static\b)(?!(?:if|while|for|switch|return|else|do)\b)(?=[A-Za-z_])[^\n;#(]*?\b(\w+|operator\s*[^\s(\w][^\s(]*)\s*\(", body, re.M)
     if not m:
         return None, "C++ member definition not understood"
     depth, i = 1, m.end()
@@ -591,7 +591,7 @@ def main():
     # module-local headers (#include "x.h" next to the sources), as make's -Isrc and the file's own dir
     os.environ["AD_CPP_INC"] = f"{mod.srcdir}:{ROOT / 'src'}"
     body = Path(a.cfile).read_text()
-    defm = re.search(r"^(?!static\b)(?!(?:if|while|for|switch|return|else|do)\b)(?=[A-Za-z_])[^\n;#]*?\b(\w+)\([^;{}]*\)(?:\s*const)?\s*\{", body, re.M)
+    defm = re.search(r"^(?!static\b)(?!(?:if|while|for|switch|return|else|do)\b)(?=[A-Za-z_])[^\n;#]*?\b(\w+|operator\s*[^\s(\w][^\s(]*)\s*\([^;{}]*\)(?:\s*const)?\s*\{", body, re.M)
     if not defm:
         sys.exit(f"{a.cfile}: no function definition starting at column 0")
     name = defm[1]
