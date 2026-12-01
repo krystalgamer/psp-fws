@@ -767,7 +767,7 @@ void func_00005798(SceHttpTmpl *tmpl);
 s32 func_000057E4(s32);
 int func_000057F8(SceHttpReq *req);
 s32 func_0000584C(s32);
-s32 func_00005CAC(s32);
+s32 func_00005CAC(SceHttpReq *req);
 void func_00005CD0(void *arg0, void *arg1);
 s32 func_00005D20(s32);
 u32 func_00005DE0(u32 size);
@@ -777,7 +777,7 @@ void *func_00006320(SceSize size);
 void func_00006380(SceHttpConn *con);
 void func_00006388(void *ptr);
 void func_0000646C(void *arg0, void *arg1, u32 arg2, s32 arg3);
-s32 func_0000649C(s32);
+s32 func_0000649C(SceSize pool_size);
 void func_000064A8(void *arg0, void *arg1, u32 arg2, s32 arg3);
 void func_00006558(void);
 int func_00006658(SceHttpReq *req);
@@ -844,6 +844,9 @@ u8 *func_0000BB98(u8 *dst, u8 *src, s32 n) LIBSYM_memcpy;
 void *func_0000BBCC(void *s, int c, int n) LIBSYM_memset;
 char *func_0000BBF8(char *dst, const char *src);
 s32 func_0000BC98(const char *s1, const char *s2) LIBSYM_strcmp;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_0000BD18(const char *s1, const char *s2); /* strcasecmp */
+#endif
 char *func_0000BDF0(const char *s, int c);
 int func_0000BE38(const char *s) LIBSYM_strlen;
 char *func_0000C030(char *dst, const char *src, s32 n) LIBSYM_strncpy;
