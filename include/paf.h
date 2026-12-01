@@ -77,8 +77,12 @@ class View;
 
 class PhWidget {
 public:
-    virtual ~PhWidget();
-    PAF_VSLOT(02); PAF_VSLOT(03); PAF_VSLOT(04); PAF_VSLOT(05); PAF_VSLOT(06); PAF_VSLOT(07);
+    /* +0x00: the virtual IsInherit (1.00; slot 0 of video_plugin's widget vtables). Named apart because
+       paf/pafmini define PhWidget::IsInherit, which would make it the key function there */
+    virtual int vIsInherit(char const*) const;
+    PAF_VSLOT(01);
+    virtual ~PhWidget();                                    /* +0x08 D1, +0x0C D0 */
+    PAF_VSLOT(04); PAF_VSLOT(05); PAF_VSLOT(06); PAF_VSLOT(07);
     PAF_VSLOT(08); PAF_VSLOT(09); PAF_VSLOT(0A); PAF_VSLOT(0B); PAF_VSLOT(0C); PAF_VSLOT(0D);
     PAF_VSLOT(0E); PAF_VSLOT(0F); PAF_VSLOT(10); PAF_VSLOT(11); PAF_VSLOT(12); PAF_VSLOT(13);
     PAF_VSLOT(14); PAF_VSLOT(15);

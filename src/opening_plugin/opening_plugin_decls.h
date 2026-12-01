@@ -16,11 +16,18 @@ extern "C++" {
 namespace paf {
 class PhModel : public PhWidget {
 public:
-    static int WidgetType();
+    static const char *WidgetType();
     int SetModel(void *model, int a);
     int SetFrameRepeat(int n);
     int SetPatchDivide(int n);
 };
+/* checked downcast of a widget (NULL if it is not a T) */
+template <class T> inline T *WidgetCast(PhWidget *w) {
+    if (w != 0 && w->vIsInherit(T::WidgetType())) {
+        return (T *) w;
+    }
+    return 0;
+}
 }
 }
 #endif
@@ -117,6 +124,151 @@ public:
 
 typedef void (*func_ptr)(void);
 
+#ifndef OPENING_PLUGIN_DECLS_H
+#define OPENING_PLUGIN_DECLS_H
+
+#include "common.h"
+#include "m2c_macros.h"
+
+#ifdef __cplusplus
+#include "paf.h"
+#include "vsh.h"
+#pragma interface
+extern "C" {
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
+class PhModel : public PhWidget {
+public:
+};
+
+template <class T> inline T *WidgetCast(PhWidget *w) {
+    if (w != 0 && w->vIsInherit(T::WidgetType())) {
+        return (T *) w;
+    }
+    return 0;
+}
+}
+}
+#endif
+
+#ifdef __cplusplus
+extern "C" {
+}
+extern "C++" {
+namespace paf {
+
+class MiconPointee {
+public:
+    MiconPointee() : refCount(0) {}
+#ifdef OPENING_MICONPOINTEE_DTOR
+    virtual ~MiconPointee();
+#else
+    virtual ~MiconPointee() {}
+#endif
+
+    s32 refCount;
+};
+
+class MovieResource : public MiconPointee {
+public:
+    MovieResource(const char *path) : data(0), heap(0), size(0) {
+        data = File_AllocLoad(path, 0, 0, &size, 0);
+        if (data == 0) {
+            heap = 0;
+            size = 0;
+        }
+    }
+    virtual ~MovieResource();
+
+    void *data;
+    void *heap;
+    s32 size;
+};
+
+template <class T> class MiconRCPtr {
+public:
+    MiconRCPtr(T *p = 0);
+
+    T *ptr;
+};
+}
+}
+#endif
+
+
+typedef struct TopMenuIface {
+    void *unk0[6];
+    void (*unk18)(s32 arg);
+} TopMenuIface;
+
+typedef struct OpeningIface {
+    void *unk0[9];
+    void (*unk24)(s32 a, float t);
+    void (*unk28)(s32 a, float t);
+    void *unk2C;
+    void (*unk30)(s32 a, float t);
+    void (*unk34)(s32 a, float t);
+} OpeningIface;
+
+struct Unk_func_00000790_temp_v0_2 {
+    u8 pad0[0x10];
+    M2C_UNK (*unk10)(M2C_UNK);
+};
+
+#ifdef __cplusplus
+extern "C" {
+}
+
+class VStr {
+public:
+    VStr() : buf(&PRX_ZERO), len(0) {}
+    VStr(const char *s) : buf(&PRX_ZERO), len(0) {
+        *this = s;
+    }
+    ~VStr();
+    VStr &operator=(const char *s);
+    VStr &Assign(const char *s, s32 n);
+
+    char *buf;
+    s32 len;
+};
+#endif
+
+typedef void (*func_ptr)(void);
+
+#ifndef __cplusplus
+typedef struct MiconPointee MiconPointee;
+typedef struct MovieResource MovieResource;
+typedef struct PhModel PhModel;
+typedef struct VStr VStr;
+struct MiconPointee {
+    void *vptr;
+};
+struct MovieResource {
+    void *vptr;
+};
+struct PhModel {
+    void *vptr;
+};
+struct VStr {
+    void *vptr;
+};
+#endif
+
+extern void _Jv_RegisterClasses(void *) __attribute__((weak));
+extern void __deregister_frame_info(const void *begin) __attribute__((weak));
+extern void __register_frame_info(const void *begin, void *object) __attribute__((weak));
+
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif
+
 #ifndef __cplusplus
 typedef struct MiconPointee MiconPointee;
 typedef struct MovieResource MovieResource;
@@ -137,21 +289,21 @@ struct VStr {
 #endif
 
 extern func_ptr D_000013D4[];
-extern void *D_000013E0[]; /* __JCR_LIST__ */
-extern char D_000013E4[]; /* __EH_FRAME_BEGIN__ */
+extern void *D_000013E0[];
+extern char D_000013E4[];
 extern const char D_00001420[];
 extern const char D_00001434[];
 extern const char D_00001468[];
 extern M2C_UNK D_00001648;
 extern const paf::EventFunctionEntry D_00001658_v100[];
-extern func_ptr *D_000016C4; /* crtstuff p = __DTOR_LIST__ + 1 */
+extern func_ptr *D_000016C4;
 extern u8 D_00001724[];
 extern paf::PhWidget *D_00001774;
 extern s32 D_0000177C;
 extern s32 D_00001780;
 extern M2C_UNK D_000017A8;
-extern u8 D_000017C0; /* crtstuff completed */
-extern char D_000017C4[]; /* crtstuff frame_dummy object */
+extern u8 D_000017C0;
+extern char D_000017C4[];
 extern paf::View *D_000017DC;
 extern s32 D_000017E0;
 extern paf::PhWidget *D_000017F0;
@@ -161,15 +313,24 @@ extern s32 D_00001804;
 extern M2C_UNK D_00003F04;
 extern s32 D_0001045C;
 extern s8 D_00010480;
-extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
+extern char PRX_ZERO;
 extern void _Jv_RegisterClasses(void *) __attribute__((weak));
 extern void __deregister_frame_info(const void *begin) __attribute__((weak));
 extern void __register_frame_info(const void *begin, void *object) __attribute__((weak));
 
+void AddRef(...);
+void *File_AllocLoad(const char *path, s32 arg1, s32 arg2, s32 *size, s32 arg4);
+s32 Heap_Free(void *heap, s32 arg1, void *p);
+void Release(...);
+int SetFrameRepeat(int n);
+int SetModel(void *model, int a);
+int SetPatchDivide(int n);
+static const char *WidgetType(...);
 M2C_UNK func_00000000(...);
 void func_00000024(void);
 void func_000000AC(void);
-void func_000001D0(paf::PhModel *model, const char *name);
+void func_0000015C(paf::PhWidget *widget);
+void func_000001D0(paf::PhModel *widget, const char *name);
 void func_00000258(paf::PhModel *model);
 void func_000002AC(const char *a, const char *b);
 void func_00000570(void);

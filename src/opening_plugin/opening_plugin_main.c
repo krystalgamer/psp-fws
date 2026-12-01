@@ -20,11 +20,32 @@ s32 module_stop(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/opening_plugin_main", func_0000015C);
+#if FW_VERSION < 350
+void func_0000015C(paf::PhWidget *widget) {
+    paf::PhModel *model = paf::WidgetCast<paf::PhModel>(widget);
 
+    if (model != 0) {
+        model->SetPatchDivide(4);
+        model->SetFrameRepeat(0);
+    }
+    D_000017E0 = 0;
+}
+#else
+INCLUDE_ASM("nonmatchings/opening_plugin_main", func_0000015C);
+#endif
+
+#if FW_VERSION < 350
+void func_000001D0(paf::PhModel *widget, const char *name) {
+    paf::PhModel *model = paf::WidgetCast<paf::PhModel>(widget);
+
+    if (model != 0) {
+        model->SetModel((void *) D_000017DC->GetModel(name), 0);
+        model->SetFrameRepeat(0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_000001D0);
 
-#if FW_VERSION >= 350
 INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_00003CB8);
 
 INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_00003CBC);
@@ -70,7 +91,9 @@ INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_00003ECC);
 INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_000013E0);
 
 INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_000013E4);
-#else
+#endif
+
+#if FW_VERSION < 350
 // symbol: func_00000258
 
 void func_00000258(paf::PhModel *model) {
@@ -79,9 +102,7 @@ void func_00000258(paf::PhModel *model) {
     sce_paf_private_snprintf(name, sizeof(name), "mdl_%02d", ++D_000017E0);
     func_000001D0(model, name);
 }
-#endif
-
-#if FW_VERSION >= 350
+#else
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000258);
 #endif
 
