@@ -580,6 +580,17 @@ def main():
         _lone[(v, b)] = out
         return out
 
+    def call_this(b):
+        """`b(this)` as C++ can call it (from b's prototype), or None."""
+        m = re.match(rf"^.*\b{b}\((.*)\);\s*$", store0.get("funcs", {}).get(b, ""), re.S)
+        if not m:
+            return None
+        ps = [x.strip() for x in m[1].split(",") if x.strip()]
+        if not ps or ps == ["void"]:
+            return f"{b}()"  # m2c dropped the pass-through `this`: $a0 is it already
+        ty = re.sub(r"\s*\b\w+$", "", ps[0]) if len(ps) == 1 else ""
+        return f"{b}(({ty}) this)" if ty else None
+
     def resolve(p, depth=0):
         if id(p) in state:
             return state[id(p)]
@@ -639,6 +650,11 @@ def main():
                 # no vptr store: not a base destructor but the body's last call (e.g. a cleanup returning 0)
                 t["body"] = (t["body"] + "\n" if t["body"].strip() else "") + t["base_line"]
                 t["base"], t["base_line"] = None, None
+                bases.add("")
+            elif b and b.startswith("func_") and not p["nt"] and lone_d2(v, b) is None \
+                    and not (v, b) in group_of and not (v, b) in d2_of and call_this(b):
+                # a trivial-shaped dtor whose one call is no base destructor: a cleanup method on this
+                t["body"], t["base"] = f"    {call_this(b)};", None
                 bases.add("")
             elif t.get("asm"):
                 bases.add("")  # an asm dtor whose last call is no known base dtor: declared without a base
