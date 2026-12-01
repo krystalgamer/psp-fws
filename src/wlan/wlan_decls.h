@@ -756,6 +756,9 @@ extern const char D_0001387C[];
 extern u8 D_00013CEC[]; /* 1.50: D_0001373C */
 #endif
 extern u32 D_00013D3C[];
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern SceWlanChipOps D_00013D4C;
+#endif
 extern const u32 D_00018A00[15];
 extern const u16 D_00018A3C[6];
 extern const u8 D_00018A48[][14];
