@@ -2172,7 +2172,20 @@ void func_00018FA4(struct Unk_func_00018FA4_0 *arg0, s32 arg1) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00018FD8);
+void VStrArray::PushBack(const VStr &s) {
+    VStr *p;
+
+    if (this->capacity < this->count + 1) {
+        Reserve(this->capacity + 10);
+    }
+    p = &this->data[this->count];
+    if (p != NULL) {
+        p->buf = &PRX_ZERO;
+        p->len = 0;
+        *p = s;
+    }
+    this->count++;
+}
 
 void func_0001906C(struct Unk_func_0001906C_0 *arg0) {
     s32 temp_v0;
