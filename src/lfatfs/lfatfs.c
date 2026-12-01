@@ -4070,9 +4070,29 @@ s32 func_000085E8(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/lfatfs", func_00008E38);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_00008E38(void) {
+    static const char name[] = "LFlashCancelSema";
+    s32 n = 0;
+    s32 ret;
 
+    Kprintf(D_0000D22C, name);
+    ret = sceNandUnlock();
+    if (ret < 0)
+        Kprintf(D_0000D23C, name, ret);
+    if (&D_0000EED0 != NULL) {
+        sceKernelCancelSema(M2C_FIELD(&D_0000EED0, SceUID *, 0x1D0), 1, &n);
+        Kprintf(D_0000D264, name, n);
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/lfatfs", func_00008E38);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/lfatfs", D_0000D22C);
 
 INCLUDE_RODATA("nonmatchings/lfatfs", D_0000D23C);
@@ -4409,13 +4429,22 @@ INCLUDE_RODATA("nonmatchings/lfatfs", D_0000DD0C);
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_RODATA("nonmatchings/lfatfs", D_0000D360);
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/lfatfs", func_00009150);
+s32 func_00009150(void) {
+    s32 ret = 0;
+
+    if ((&D_0000EED0 != NULL) && (M2C_FIELD(&D_0000EED0, s32 *, 0x1B4) != 0)) {
+        ret = func_00008C9C((s32) &D_0000EED0);
+        if (ret < 0)
+            Kprintf((const char *)&D_0000D360, "LFlashSync", ret);
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/lfatfs", func_00009150);
+
 s32 func_000091C0(void) {
     sceIoAddDrv(&D_0000D72C);
     return 0;

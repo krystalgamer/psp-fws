@@ -392,6 +392,10 @@ extern char D_0000D03C[];
 extern char D_0000D084[];
 extern char D_0000D13C[];
 extern char D_0000D22C[];
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern char D_0000D23C[];
+extern char D_0000D264[];
+#endif
 extern SceUID D_0000D354;
 extern volatile SceUID D_0000D360;
 extern u8 D_0000D464[256];
@@ -671,7 +675,7 @@ s32 sceNandIsBadBlock(u32 ppn);
 s32 sceNandLock(s32 writeFlag);
 s32 sceNandReadStatus(void);
 s32 sceNandSetWriteProtect(s32 protectFlag);
-void sceNandUnlock(void);
+s32 sceNandUnlock(void);
 s32 sceRtcGetCurrentClock(ScePspDateTime *time, s32 tz);
 s32 strcmp(const char *a, const char *b);
 SceSize strlen(const char *s);
