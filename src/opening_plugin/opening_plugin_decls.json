@@ -42,12 +42,15 @@
   "scePaf_CD216C47": "s32 scePaf_CD216C47(s32, M2C_UNK *);",
   "scePowerCancelRequest": "M2C_UNK scePowerCancelRequest();",
   "sce_paf_private_free2": "M2C_UNK sce_paf_private_free2(void *);",
+  "sce_paf_private_malloc2": "void *sce_paf_private_malloc2(unsigned int size);",
+  "sce_paf_private_memcpy": "void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);",
   "sce_paf_private_strlen": "s32 sce_paf_private_strlen(s32);"
  },
  "types": {
   "Class_00001648": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00001648 is data (vptr = label - 8 + 8) */\nclass Class_00001648 {\npublic:\n    virtual ~Class_00001648();\n};\n#endif",
   "Str_00000EA8": "#ifdef __cplusplus\n/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */\nclass Str_00000EA8 {\npublic:\n    char *buf;\n    ~Str_00000EA8();\n};\n#endif",
   "Unk_func_00000790_temp_v0_2": "struct Unk_func_00000790_temp_v0_2 {\n    u8 pad0[0x10];\n    M2C_UNK (*unk10)(M2C_UNK);\n};",
+  "VStr": "#ifdef __cplusplus\n/* a string-like buffer (empty = the PRX_ZERO sentinel), real name unknown */\nclass VStr {\npublic:\n    char *buf;\n    s32 len;\n    VStr &Assign(const char *s, s32 n);\n};\n#endif",
   "hand_func_00001024": "typedef void (*func_ptr)(void);"
  },
  "vars": {

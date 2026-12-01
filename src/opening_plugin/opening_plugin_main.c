@@ -473,7 +473,7 @@ void func_00000E08(s32 arg0, s32 arg1) {
     if (arg1 != 0) {
         var_v0 = sce_paf_private_strlen(arg1);
     }
-    func_00000F78(arg0, arg1, var_v0);
+    ((VStr *) arg0)->Assign((const char *) arg1, var_v0);
 }
 #else
 void func_00000ED8(s32 *arg0, s32 arg1) {
@@ -488,7 +488,7 @@ void func_00000EF8(s32 arg0, s32 arg1) {
     if (arg1 != 0) {
         var_v0 = sce_paf_private_strlen(arg1);
     }
-    func_00000F78(arg0, arg1, var_v0);
+    ((VStr *) arg0)->Assign((const char *) arg1, var_v0);
 }
 #endif
 

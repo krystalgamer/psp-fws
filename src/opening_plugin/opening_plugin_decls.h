@@ -33,15 +33,29 @@ struct Unk_func_00000790_temp_v0_2 {
     M2C_UNK (*unk10)(M2C_UNK);
 };
 
+#ifdef __cplusplus
+/* a string-like buffer (empty = the PRX_ZERO sentinel), real name unknown */
+class VStr {
+public:
+    char *buf;
+    s32 len;
+    VStr &Assign(const char *s, s32 n);
+};
+#endif
+
 typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
 typedef struct Class_00001648 Class_00001648;
 typedef struct Str_00000EA8 Str_00000EA8;
+typedef struct VStr VStr;
 struct Class_00001648 {
     void *vptr;
 };
 struct Str_00000EA8 {
+    void *vptr;
+};
+struct VStr {
     void *vptr;
 };
 #endif
@@ -105,6 +119,8 @@ M2C_UNK scePaf_39E62C88(s32, M2C_UNK *, M2C_UNK, M2C_UNK);
 s32 scePaf_CD216C47(s32, M2C_UNK *);
 M2C_UNK scePowerCancelRequest(...);
 M2C_UNK sce_paf_private_free2(void *);
+void *sce_paf_private_malloc2(unsigned int size);
+void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 s32 sce_paf_private_strlen(s32);
 
 #ifdef __cplusplus

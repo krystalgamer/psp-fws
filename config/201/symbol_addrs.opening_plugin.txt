@@ -129,7 +129,7 @@ _ZN12Str_00000EA8D1Ev = 0x00000E80; // type:func rom:0xF00
 func_00000DE8 = 0x00000EB0; // type:func rom:0xF30
 func_00000E08 = 0x00000ED0; // type:func rom:0xF50
 func_00000F48 = 0x00000F20; // type:func rom:0xFA0
-func_00000F78 = 0x00000F50; // type:func rom:0xFD0
+_ZN4VStr6AssignEPKci = 0x00000F50; // type:func rom:0xFD0
 func_00001024 = 0x000010EC; // type:func rom:0x116C
 func_0000107C = 0x00001144; // type:func rom:0x11C4
 // shared names (tools/add_version.py) end
