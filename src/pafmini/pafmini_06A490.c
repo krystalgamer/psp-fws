@@ -321,9 +321,19 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmItem12AnimIconPlayEf);
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmItem12AnimIconStopEv);
+#endif
 
+#if (FW_VERSION >= 150 && FW_VERSION < 201) || FW_VERSION >= 250
+int paf::PhXmItem::AnimIconMove(vec4 const &v, float a, float b) {
+    return SetAnim(0x1000019, a, b, 4, v);
+}
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmItem12AnimIconMoveERK4vec4ff);
-#else
+#endif
+
+#if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00082E04);
 #endif
 
@@ -849,7 +859,12 @@ void paf::PhXmList::BlinkEnd(float t) {
 }
 
 #if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList11PlayerStartEffRK4vec4);
+void paf::PhXmList::PlayerStart(float a, float b, vec4 const &v) {
+    PafListNode<paf::PhXmItem *> *it = items->next;
+
+    PafListAdvance(it, focusIndex);
+    it->value->PlayerStart(a, b, v);
+}
 #else
 void paf::PhXmList::PlayerStart(float t) {
     PafListNode<paf::PhXmItem *> *it = items->next;

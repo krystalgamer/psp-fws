@@ -3036,7 +3036,7 @@ public:
     int RegistExec(void (*)(void*, void*, void*, bool), void*, void*, void*, bool);
     int Resume(void (*)(void*, void*, void*, bool), void*, void*, void*);
     void RegistFinalExecWithClearSync(void (*)(void*, void*, void*, bool), void*, void*, void*);
-    void RegistExecTopPriority(void (*)(void*, void*, void*, bool), void*, void*, void*, bool);
+    int RegistExecTopPriority(void (*)(void*, void*, void*, bool), void*, void*, void*, bool);
     void Suspend(void (*)(void*, void*, void*, bool), void*, void*, void*);
 };
 class PSJSHeap {
@@ -3406,6 +3406,8 @@ public:
     int IconSize(vec4 const&, float, float);
     void PlayerStart(float, float);
     void PlayerEnd(float, float);
+    int AnimIconMove(vec4 const&, float, float);
+    void PlayerStart(float, float, vec4 const&);
 };
 }
 namespace paf {
@@ -3447,6 +3449,7 @@ public:
     u8 unk3AA[0x3AC - 0x3AA];
     float labelOffset;                          /* 0x3AC (1.00) */
     paf::PhXmItem *GetItemWidget(int);
+    void PlayerStart(float, float, vec4 const&);
 };
 }
 namespace paf {

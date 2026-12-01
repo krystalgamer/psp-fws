@@ -2094,7 +2094,9 @@ vec4 operator-(vec4 const &a, vec4 const &b) {
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A400);
 
 #if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/pafmini_078748", _ZmlRK4vec4S1_);
+vec4 operator*(vec4 const &a, vec4 const &b) {
+    return vec4(a.x * b.x, a.y * b.y, a.z * b.z, a.w * b.w);
+}
 #else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A4B28);
 #endif
@@ -2126,7 +2128,13 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A5B0);
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A5F8);
 
 #if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/pafmini_078748", _ZmLR4vec4f);
+vec4 &operator*=(vec4 &v, float f) {
+    v.x *= f;
+    v.y *= f;
+    v.z *= f;
+    v.w *= f;
+    return v;
+}
 #else
 void *func_000A4D30(void *arg0, float fparg0) {
     M2C_FIELD(arg0, float *, 0) = (float) (M2C_FIELD(arg0, float *, 0) * fparg0);

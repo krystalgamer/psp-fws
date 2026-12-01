@@ -837,7 +837,7 @@ void _ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b(void) {
 void PSJSExec::FinalizeExecSync() {
 }
 
-void PSJSExec::RegistExecTopPriority(void (*cxxp1)(void*, void*, void*, bool), void* cxxp2, void* cxxp3, void* cxxp4, bool cxxp5) {
+int PSJSExec::RegistExecTopPriority(void (*cxxp1)(void*, void*, void*, bool), void* cxxp2, void* cxxp3, void* cxxp4, bool cxxp5) {
 }
 
 void _ZN8PSJSExec6ResumeEPFvPvS0_S0_bES0_S0_S0_(void) {
