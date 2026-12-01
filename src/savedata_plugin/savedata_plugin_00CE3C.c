@@ -816,7 +816,19 @@ void func_0000DDAC(struct Unk_func_0000DDAC_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000DDBC);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000DDFC);
+void Arr_0000DDFC::Clear() {
+    VArrElem *p = this->data;
+
+    if (p != NULL) {
+        for (s32 i = 0; i < this->count; i++) {
+            p[i].~VArrElem();
+        }
+        sce_paf_private_free2(p);
+        this->data = NULL;
+        this->count = 0;
+        this->capacity = 0;
+    }
+}
 
 #if FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000B420);
@@ -1062,9 +1074,30 @@ void func_0000E88C(struct Unk_func_0000E88C_0 *arg0) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E89C);
+Arr_0000E89C::~Arr_0000E89C() {
+    VArrElem *p = this->data;
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E8DC);
+    if (p != NULL) {
+        for (s32 i = this->count - 1; i >= 0; i--) {
+            p[i].~VArrElem();
+        }
+        sce_paf_private_free2(p);
+    }
+}
+
+void Arr_0000E8DC::Clear() {
+    VArrElem *p = this->data;
+
+    if (p != NULL) {
+        for (s32 i = 0; i < this->count; i++) {
+            p[i].~VArrElem();
+        }
+        sce_paf_private_free2(p);
+        this->data = NULL;
+        this->count = 0;
+        this->capacity = 0;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E930);
 
