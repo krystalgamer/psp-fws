@@ -12587,7 +12587,11 @@ void PageManager::Clear() {
 #endif
 
 #if FW_VERSION < 350
-INCLUDE_ASM("nonmatchings/vshmain", _ZN11PageManager13ReturnTopmenuEi);
+int PageManager::ReturnTopmenu(int a) {
+    vfunc4();
+    this->callbacks->onReturnTop(a);
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/vshmain", _ZN11PageManager4PushEPKc);
 
