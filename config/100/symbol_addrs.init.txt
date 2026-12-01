@@ -45,3 +45,4 @@ D_00001E44 = 0x00001F64; // rom:0x1FE4
 D_00002248 = 0x000024B8;
 D_00002248_v100 = 0x00002248; // rom:0x22C8
 // shared names (tools/add_version.py) end
+g_vshParam = 0x0000274C; // size:0x44

@@ -175,31 +175,47 @@ s32 sceKernelApplicationType(void) {
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/init", func_0000013C);
-#endif
+s32 func_0000013C(u32 arg)
+{
+    SceInitVshArgs *p;
+    s32 id;
+    g_vshParam.size = 0x24;
+    id = sceKernelGetChunk(0);
+    if (id > 0) {
+        p = (SceInitVshArgs *)sceKernelGetBlockHeadAddr(id);
+    } else {
+        p = &g_vshParam.defArgs;
+        p->size = p->unk4 = 0x20;
+        p->unk8 = 0;
+        p->unkC = 0;
+    }
+    p->unk14 = arg;
+    g_vshParam.args = p->size;
+    g_vshParam.argp = p;
+    g_vshParam.key = NULL;
+    g_vshParam.vshmainArgsSize = p->size;
+    g_vshParam.vshmainArgs = p;
+    g_vshParam.configFile = "/kd/pspbtcnf.txt";
+    g_vshParam.unk4 = 0;
+    sceKernelExitVSHVSH(&g_vshParam);
+    return 0;
+}
 
-#if FW_VERSION == 100
 s32 func_000001F0(void)
 {
     s32 id = sceKernelGetChunk(0);
-    s32 *blk;
+    SceInitVshArgs *blk;
 
     if (id > 0) {
-        blk = sceKernelGetBlockHeadAddr(id);
-        if (blk[4] != 0) {
-            Kprintf("init.c:%s:ExitCheck failed 0x%08x\n", "ExitCheck", blk[4]);
-            func_0000013C(blk[4]);
+        blk = (SceInitVshArgs *)sceKernelGetBlockHeadAddr(id);
+        if (blk->unk10 != 0) {
+            Kprintf("init.c:%s:ExitCheck failed 0x%08x\n", "ExitCheck", blk->unk10);
+            func_0000013C(blk->unk10);
         }
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/init", func_000001F0);
-#endif
-
-#if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/init", func_00000260);
 
 INCLUDE_ASM("nonmatchings/init", func_00000358);
@@ -283,9 +299,45 @@ s32 func_000012D0(InitModInfo *mod) {
     sceKernelQueryMemoryPartitionInfo(6, &info);
     return ((mod->unk4 + mod->unk8) & 0x1FFFFFFF) >= info.startAddr;
 }
+#endif
 
-INCLUDE_ASM("nonmatchings/init", func_00001328);
+#if FW_VERSION < 103
+s32 func_00001328(void)
+{
+    s32 ret;
+    ret = sceKernelFillFreeBlock(1, 0);
+    if (ret < 0)
+        Kprintf("init.c:%s:sceKernelFillFreeBlock(0x%x) failed 0x%08x\n", "ClearFreeBlock", 1, ret);
+    ret = sceKernelFillFreeBlock(5, 0);
+    if (ret < 0)
+        Kprintf("init.c:%s:sceKernelFillFreeBlock(0x%x) failed 0x%08x\n", "ClearFreeBlock", 5, ret);
+    ret = sceKernelFillFreeBlock(2, 0);
+    if (ret < 0)
+        Kprintf("init.c:%s:sceKernelFillFreeBlock(0x%x) failed 0x%08x\n", "ClearFreeBlock", 2, ret);
+    memset((void *)0x80010000, 0, 0x4000);
+    return ret;
+}
+#endif
 
+#if FW_VERSION == 103
+s32 func_00001328(void)
+{
+    s32 ret;
+    ret = sceKernelFillFreeBlock(1, 0);
+    if (ret < 0)
+        Kprintf("init.c:%s:sceKernelFillFreeBlock(0x%x) failed 0x%08x\n", "ClearFreeBlock", 1, ret);
+    ret = sceKernelFillFreeBlock(5, 0);
+    if (ret < 0)
+        Kprintf("init.c:%s:sceKernelFillFreeBlock(0x%x) failed 0x%08x\n", "ClearFreeBlock", 5, ret);
+    ret = sceKernelFillFreeBlock(2, 0);
+    if (ret < 0)
+        Kprintf("init.c:%s:sceKernelFillFreeBlock(0x%x) failed 0x%08x\n", "ClearFreeBlock", 2, ret);
+    func_00001BB4((void *)0x80010000, 0, 0x4000);
+    return ret;
+}
+#endif
+
+#if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/init", func_00001404);
 #endif
 

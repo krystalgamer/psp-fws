@@ -12,6 +12,38 @@ typedef struct {
 
 typedef struct {
     u32 size;
+    u32 unk4;
+    u32 unk8;
+#if FW_VERSION == 102 || FW_VERSION == 103
+    u32 unk8b;
+#endif
+    u32 unkC;
+    u32 unk10;
+    u32 unk14;
+    u32 unk18;
+#if FW_VERSION == 100
+    u32 unk1C;
+#endif
+} SceInitVshArgs;
+
+typedef struct {
+    u32 size; /* SceKernelLoadExecVSHParam */
+    u32 args;
+    void *argp;
+    const char *key;
+    u32 vshmainArgsSize;
+    void *vshmainArgs;
+    char *configFile;
+    u32 unk4;
+    u32 flags;
+    SceInitVshArgs defArgs;
+} SceInitVshParam;
+#if FW_VERSION < 150
+typedef char chk_SceInitVshParam[(sizeof(SceInitVshParam) == 0x44) ? 1 : -1];
+#endif
+
+typedef struct {
+    u32 size;
     u32 startAddr;
     u32 memSize;
     u32 attr;
@@ -26,11 +58,13 @@ extern s32 D_00002450;
 extern s32 D_00002520;
 extern s32 D_00002620;
 extern s32 D_00002644;
+extern SceInitVshParam g_vshParam;
 
 M2C_UNK Kprintf(const char *, ...);
 s32 func_00001208(void);
 s32 func_00001284(void);
 s32 func_000012D0(InitModInfo *mod);
+M2C_UNK func_00001BB4(M2C_UNK, M2C_UNK, M2C_UNK);
 M2C_UNK memset(M2C_UNK, M2C_UNK, M2C_UNK);
 s32 module_reboot_before(void);
 s32 sceKernelApplicationType(void);

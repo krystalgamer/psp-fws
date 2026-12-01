@@ -25,3 +25,4 @@ sceKernelReleaseNmiHandler = 0x0000083C; // type:func rom:0x8BC
 func_00000C80 = 0x000008B8; // type:func rom:0x938
 func_00000CB0 = 0x000008E8; // type:func rom:0x968
 // shared names (tools/add_version.py) end
+ExcepManCB = 0x00001F40; // size:0x208

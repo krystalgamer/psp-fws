@@ -32,3 +32,4 @@ func_00000B20 = 0x00000ACC; // type:func rom:0xB4C
 func_00000C80 = 0x00000C2C; // type:func rom:0xCAC
 func_00000CB0 = 0x00000C5C; // type:func rom:0xCDC
 // shared names (tools/add_version.py) end
+ExcepManCB = 0x00002300; // size:0x208

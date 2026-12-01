@@ -2,8 +2,12 @@
  "funcs": {
   "func_000000F4": "s32 func_000000F4(void);",
   "func_0000011C": "void func_0000011C(void);",
+  "func_00000470": "void func_00000470(void);",
+  "func_000004AC": "SceExceptionHandler *func_000004AC(void);",
+  "func_000004E8": "void func_000004E8(void);",
   "func_0000051C": "s32 func_0000051C(void);",
   "func_00000544": "void func_00000544(void);",
+  "func_00000570": "void func_00000570(SceExceptionHandler *ex);",
   "func_00000744": "s32 func_00000744(s32 arg0);",
   "func_00000A80": "s32 func_00000A80(void);",
   "func_00000AAC": "void func_00000AAC(s32 intr);",
@@ -13,9 +17,15 @@
   "sceKernelRegisterExceptionHandler": "void sceKernelRegisterExceptionHandler(s32 arg0, s32 arg1);",
   "sceKernelRegisterPriorityExceptionHandler": "s32 sceKernelRegisterPriorityExceptionHandler(s32, s32, s32);"
  },
+ "types": {
+  "SceExceptionHandler": "typedef struct SceExceptionHandler {\n    struct SceExceptionHandler *next;\n    u32 cb;\n} SceExceptionHandler;",
+  "SceExceptions": "typedef struct {\n    SceExceptionHandler *hdlr1[32];\n    SceExceptionHandler *hdlr2[32];\n    SceExceptionHandler *defaultHdlr;\n    SceExceptionHandler *curPool;\n    SceExceptionHandler pool[32];\n} SceExceptions;\ntypedef char chk_SceExceptions[(sizeof(SceExceptions) == 0x208) ? 1 : -1];"
+ },
  "vars": {
   "D_00002148": "extern void *D_00002148[]; /* NMI handlers */",
   "D_00002400": "extern s32 D_00002400;",
+  "ExcepManCB": "extern SceExceptions ExcepManCB;",
+  "func_000006F8": "extern char func_000006F8[];",
   "func_00000A28": "extern M2C_UNK func_00000A28;"
  }
 }
