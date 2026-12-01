@@ -64,6 +64,7 @@ void alarmCallback(s32 arg0, void *arg1);
 u32 clockHandler(void);
 char *formatDigits2(char *buf, s32 n);
 char *formatDigits4(char *buf, s32 n);
+s32 func_00001E10(pspTime *date, s64 time);
 s32 getTimeOfDayHandler(SceKernelTimeval *tv, SceKernelTimezone *tz);
 void *memset(void *s, s32 c, u32 n);
 s32 module_reboot_before(void);
