@@ -43,17 +43,6 @@ namespace vsh {
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_0001FDF8 is data (vptr = label - 8 + 8) */
-class Class_0001FDF8 {
-public:
-    Class_0001FDF8();
-    virtual ~Class_0001FDF8();
-    void Init() __asm__("func_00009204");
-    void Clear() __asm__("func_00009220");
-};
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV16Class_0001F5F8_2 is data (vptr = label - 8 + 8) */
 class Class_0001F5F8_2 {
 public:
@@ -66,6 +55,25 @@ public:
 class Class_0001F988_2 {
 public:
     virtual ~Class_0001F988_2();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0001F9F8 is data (vptr = label - 8 + 8) */
+class Class_0001F9F8 {
+public:
+    virtual ~Class_0001F9F8();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0001FDF8 is data (vptr = label - 8 + 8) */
+class Class_0001FDF8 {
+public:
+    Class_0001FDF8();
+    virtual ~Class_0001FDF8();
+    void Init() __asm__("func_00009204");
+    void Clear() __asm__("func_00009220");
 };
 #endif
 
@@ -98,6 +106,14 @@ public:
 class Class_0001F988 : public Class_0001FE30 {
 public:
     virtual ~Class_0001F988();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0001FE50 is data (vptr = label - 8 + 8) */
+class Class_0001FE50 {
+public:
+    virtual ~Class_0001FE50();
 };
 #endif
 
@@ -177,7 +193,7 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* dtor still asm/m2c (not trivial) */
+/* vtable _ZTV14Class_00020098 is data (vptr = label - 8 + 8) */
 class Class_00020098 {
 public:
     virtual ~Class_00020098();
@@ -235,7 +251,7 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* dtor still asm/m2c (not trivial) */
+/* vtable _ZTV14Class_00020138 is data (vptr = label - 8 + 8) */
 class Class_00020138 {
 public:
     Class_00020138();
@@ -413,13 +429,16 @@ typedef struct Class_0001F5F8_2 Class_0001F5F8_2;
 typedef struct Class_0001F790 Class_0001F790;
 typedef struct Class_0001F988 Class_0001F988;
 typedef struct Class_0001F988_2 Class_0001F988_2;
+typedef struct Class_0001F9F8 Class_0001F9F8;
 typedef struct Class_0001F9F8_2 Class_0001F9F8_2;
 typedef struct Class_0001FA18 Class_0001FA18;
 typedef struct Class_0001FA18_2 Class_0001FA18_2;
 typedef struct Class_0001FDE0 Class_0001FDE0;
+typedef struct Class_0001FDF8 Class_0001FDF8;
 typedef struct Class_0001FE08 Class_0001FE08;
 typedef struct Class_0001FE18 Class_0001FE18;
 typedef struct Class_0001FE30 Class_0001FE30;
+typedef struct Class_0001FE50 Class_0001FE50;
 typedef struct Class_0001FE90 Class_0001FE90;
 typedef struct Class_0001FEA0 Class_0001FEA0;
 typedef struct Class_0001FFC8 Class_0001FFC8;
@@ -452,6 +471,9 @@ struct Class_0001F988 {
 struct Class_0001F988_2 {
     void *vptr;
 };
+struct Class_0001F9F8 {
+    void *vptr;
+};
 struct Class_0001F9F8_2 {
     void *vptr;
 };
@@ -468,6 +490,9 @@ struct Class_0001FA18_2 {
 struct Class_0001FDE0 {
     void *vptr;
 };
+struct Class_0001FDF8 {
+    void *vptr;
+};
 struct Class_0001FE08 {
     void *vptr;
 };
@@ -475,6 +500,9 @@ struct Class_0001FE18 {
     void *vptr;
 };
 struct Class_0001FE30 {
+    void *vptr;
+};
+struct Class_0001FE50 {
     void *vptr;
 };
 struct Class_0001FE90 {

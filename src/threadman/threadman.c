@@ -416,11 +416,37 @@ void func_000004CC(struct Unk_func_000004CC_0 *arg0) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/threadman", func_00000544_v152);
+void func_00000544_v152(SceThread *thread) {
+    s32 ok;
+
+    thread->unk54 = 0;
+    if (thread->unk38 != 0) {
+        ok = func_0000BEBC(thread->unk38, thread->unk3C) == 0;
+        thutilsAssert(ok, D_0001524C, D_00014948, 0xCD);
+        thread->unk38 = 0;
+        thread->unk3C = NULL;
+    }
+    if (thread->waitObj != NULL) {
+        sceKernelCallUIDObjFunction(thread->waitObj, 0x5BD49380);
+    }
+}
 #endif
 
 #if FW_VERSION == 151
-INCLUDE_ASM("nonmatchings/threadman", func_00000544_v151);
+void func_00000544_v151(SceThread *thread) {
+    s32 ok;
+
+    thread->unk54 = 0;
+    if (thread->unk38 != 0) {
+        ok = func_0000BEBC(thread->unk38, thread->unk3C) == 0;
+        thutilsAssert(ok, D_0001524C, D_00014948, 0xCD);
+        thread->unk38 = 0;
+        thread->unk3C = NULL;
+    }
+    if (thread->waitObj != NULL) {
+        sceKernelCallUIDObjFunction(thread->waitObj, 0x5BD49380);
+    }
+}
 #endif
 
 #if FW_VERSION == 150
@@ -6585,7 +6611,19 @@ s32 func_0000DBF8(void) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/threadman", func_0000DBF8);
+s32 func_0000DBF8(void) {
+    s32 ok;
+
+    ok = sceKernelCreateUIDtype("Timer", 0x14, D_00015ED0, NULL, &g_threadmanInfo.uidTimerType) == 0;
+    thtimerAssert(ok, D_00014F2C, "initAlarm", 0x780);
+    ok = sceKernelCreateUIDtypeInherit("Timer", "Delay", 0x30, D_00015E88, NULL, &g_threadmanInfo.uidDelayType) == 0;
+    thtimerAssert(ok, D_00014F2C, "initAlarm", 0x782);
+    ok = sceKernelCreateUIDtypeInherit("Timer", "Alarm", 0x30, D_00015EA0, NULL, &g_threadmanInfo.uidAlarmType) == 0;
+    thtimerAssert(ok, D_00014F2C, "initAlarm", 0x783);
+    ok = sceKernelCreateUIDtypeInherit("Timer", "VTimer", 0x30, D_00015EB8, NULL, &g_threadmanInfo.uidVTimerType) == 0;
+    thtimerAssert(ok, D_00014F2C, "initAlarm", 0x784);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282

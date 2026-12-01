@@ -233,7 +233,11 @@ void func_00000440(s32 arg0) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/savedata_utility", _ZN14SuMem_00000464D1Ev);
+SuMem_00000464::~SuMem_00000464() {
+    if (this->unk0 != &PRX_ZERO) {
+        sce_paf_private_free2(this->unk0);
+    }
+}
 
 #if FW_VERSION == 100
 Class_000243B0::Class_000243B0() : unk58(0) {

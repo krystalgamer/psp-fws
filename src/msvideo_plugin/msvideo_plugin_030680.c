@@ -1,6 +1,11 @@
 /* lang: c++ */
 /* compiler[280-352]: 1.9.2 */
 /* cflags[100,103]: -Os */
+
+#if FW_VERSION >= 350
+void operator delete(void *) throw() __asm__("scePaf_6261C0A5");
+#endif
+
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
@@ -302,10 +307,22 @@ s32 func_00026E18(s32 *arg0) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_00026E38);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_00027118);
+#endif
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_000273F8);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", _ZN16Class_00049058_2D2Ev);
+#endif
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_000275CC);
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", _ZN14Class_00049058D2Ev);
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", _ZN16Class_00049058_2D1Ev);
+#endif
+
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", _ZN14Class_00049058D1Ev);
 #endif
 
 #if FW_VERSION == 201
@@ -322,7 +339,15 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_00031718);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_00031978);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", _ZN14Class_00049058D0Ev);
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", _ZN16Class_00049058_2D0Ev);
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_00031BD8);
 #endif
 
@@ -341,6 +366,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_00031EE8);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_00031F9C);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_030680", D_00065000);
+
+__asm__(".globl _ZTV14Class_00065000\n_ZTV14Class_00065000 = D_00065000 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_030680", D_00065040);
 

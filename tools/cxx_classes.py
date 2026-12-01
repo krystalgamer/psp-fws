@@ -809,9 +809,11 @@ def main():
                     keepcfg[q] = q.read_text()
             sa, fs = ROOT / f"config/{v}/symbol_addrs.{mod}.txt", ROOT / f"config/{v}/func_starts.{mod}.txt"
             st, ft = sa.read_text(), (fs.read_text() if fs.exists() else "")
-            for (addr, old), mn in zip(g["funcs"], new):
+            pairs = list(zip(g["funcs"], new))
+            for (addr, old), mn in pairs:  # all removals first: an old name can be another clone's new one
                 st = re.sub(rf"^{old}\s*=.*\n", "", st, flags=re.M)
                 ft = re.sub(rf"^{old}\s*=.*\n", "", ft, flags=re.M)
+            for (addr, old), mn in pairs:
                 st = st.rstrip("\n") + f"\n{mn} = 0x{addr:08X}; // type:func\n"
             sa.write_text(st)
             if fs.exists():
@@ -897,9 +899,11 @@ def main():
                     keepcfg[q] = q.read_text()
             sa, fs = ROOT / f"config/{v}/symbol_addrs.{mod}.txt", ROOT / f"config/{v}/func_starts.{mod}.txt"
             st, ft = sa.read_text(), (fs.read_text() if fs.exists() else "")
-            for (addr, old), mn in zip(t["funcs"], new):
+            pairs = list(zip(t["funcs"], new))
+            for (addr, old), mn in pairs:  # all removals first: an old name can be another clone's new one
                 st = re.sub(rf"^{old}\s*=.*\n", "", st, flags=re.M)
                 ft = re.sub(rf"^{old}\s*=.*\n", "", ft, flags=re.M)
+            for (addr, old), mn in pairs:
                 st = st.rstrip("\n") + f"\n{mn} = 0x{addr:08X}; // type:func\n"
             sa.write_text(st)
             if fs.exists():
@@ -918,8 +922,9 @@ def main():
                 groups.setdefault(key, set()).add(n)
             for key, vs in groups.items():
                 txt = e.text
-                for o, nn in key:
-                    txt = re.sub(rf"\b{o}\b", nn, txt)
+                if key:  # one pass: a name can be both renamed and another clone's new name
+                    mp = dict(key)
+                    txt = re.sub(r"\b(" + "|".join(re.escape(o) for o, _ in key) + r")\b", lambda m_: mp[m_[1]], txt)
                 out.append(FM.Entry(frozenset(vs), e.kind, e.name, txt))
         f.write_text(FM.emit(FM.dedupe(out), fv))
     # versions whose operator delete is paf's export (no _ZdlPv): the D0s cc1plus emits must call it; the

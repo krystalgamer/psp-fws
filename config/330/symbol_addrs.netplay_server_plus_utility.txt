@@ -151,3 +151,7 @@ D_0000462C_v330 = 0x0000462C; // rom:0x46CC
 D_00004630_v330 = 0x00004630; // rom:0x46D0
 D_000048A8_v330 = 0x000048A8;
 // shared names (tools/add_version.py) end
+_ZN14Class_00004750D1Ev = 0x00002638; // type:func
+_ZN14Class_00004750D0Ev = 0x00002660; // type:func
+_ZN16Class_00004750_2D1Ev = 0x00003B4C; // type:func
+_ZN16Class_00004750_2D0Ev = 0x00003B74; // type:func

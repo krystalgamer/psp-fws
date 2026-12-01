@@ -186,3 +186,5 @@ D_000048A4_v260 = 0x000048A4;
 // shared names (tools/add_version.py) end
 _ZN16Class_00004750_2D1Ev = 0x00003B40; // type:func
 _ZN16Class_00004750_2D0Ev = 0x00003B68; // type:func
+_ZN14Class_00004750D1Ev = 0x00002638; // type:func
+_ZN14Class_00004750D0Ev = 0x00002660; // type:func

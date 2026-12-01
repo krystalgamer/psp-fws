@@ -7448,7 +7448,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00033FB4);
 
 #if FW_VERSION < 271
 Class_00044AA8::~Class_00044AA8() {
-    func_00001A30((s32) ((u8 *) this + 0x334));
+    ((Str_00001A30 *) ((s32) ((u8 *) this + 0x334)))->~Str_00001A30();
 }
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00034040);
@@ -7824,9 +7824,9 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00034E4C);
 void func_00034E9C(void) {
     void *sp0;
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter((Locale) (-1))))));
-    func_00001A30(&sp0);
+    ((Str_00001A30 *) (&sp0))->~Str_00001A30();
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back((Locale) (-1))))));
-    func_00001A30(&sp0);
+    ((Str_00001A30 *) (&sp0))->~Str_00001A30();
 }
 #endif
 
@@ -7834,9 +7834,9 @@ void func_00034E9C(void) {
 void func_00034E9C(void) {
     void *sp0;
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter()))));
-    func_00001A30(&sp0);
+    ((Str_00001A30 *) (&sp0))->~Str_00001A30();
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back()))));
-    func_00001A30(&sp0);
+    ((Str_00001A30 *) (&sp0))->~Str_00001A30();
 }
 #endif
 

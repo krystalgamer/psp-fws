@@ -16,7 +16,7 @@ extern "C" {
 class MuBuf_00001290 {
 public:
     ~MuBuf_00001290();
-    void *buf;
+    char *buf;
 };
 #endif
 
@@ -328,6 +328,10 @@ public:
 /* vtable _ZTV14Class_0005E798 is data (vptr = label - 8 + 8) */
 class Class_0005E798 : public Class_0005E718 {
 public:
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
     Class_0005E798();
     virtual ~Class_0005E798();
 };
@@ -346,7 +350,6 @@ public:
 /* vtable _ZTV14Class_0005E768 is data (vptr = label - 8 + 8) */
 class Class_0005E768 : public Class_0005E798 {
 public:
-    u8 pad18[0x10];
     s32 unk28;
     s32 unk2C;
     Class_0005E768();
@@ -474,6 +477,11 @@ public:
 /* vtable _ZTV14Class_0005F800 is data (vptr = label - 8 + 8) */
 class Class_0005F800 : public Class_0005E718 {
 public:
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
+    s32 unk28;
     Class_0005F800();
     virtual ~Class_0005F800();
 };
@@ -2292,6 +2300,15 @@ public:
 #define LAYOUT_201_P4 0
 #endif
 
+#ifdef __cplusplus
+/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
+class Str_000012C0 {
+public:
+    char *buf;
+    ~Str_000012C0();
+};
+#endif
+
 struct Unk_func_00000F3C_temp_v0 {
     u8 pad0[0x4];
     M2C_UNK (*unk4)(M2C_UNK *, M2C_UNK);
@@ -2562,6 +2579,7 @@ typedef struct Class_00093028 Class_00093028;
 typedef struct FixedAlloc FixedAlloc;
 typedef struct MuBuf_00001290 MuBuf_00001290;
 typedef struct PhHandler PhHandler;
+typedef struct Str_000012C0 Str_000012C0;
 struct Class_0005CDA0 {
     void *vptr;
 };
@@ -2716,6 +2734,10 @@ struct Class_0005E738 {
     s32 unkC;
     s32 unk10;
     s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
 };
 struct Class_0005E768 {
     void *vptr;
@@ -2725,7 +2747,10 @@ struct Class_0005E768 {
     s32 unkC;
     s32 unk10;
     s32 unk14;
-    u8 pad18[0x10];
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
     s32 unk28;
     s32 unk2C;
 };
@@ -2737,6 +2762,10 @@ struct Class_0005E798 {
     s32 unkC;
     s32 unk10;
     s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
 };
 struct Class_0005E7C8 {
     void *vptr;
@@ -2746,6 +2775,10 @@ struct Class_0005E7C8 {
     s32 unkC;
     s32 unk10;
     s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
 };
 struct Class_0005E7F8 {
     void *vptr;
@@ -2816,6 +2849,11 @@ struct Class_0005F7C8 {
     s32 unkC;
     s32 unk10;
     s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
+    s32 unk28;
 };
 struct Class_0005F800 {
     void *vptr;
@@ -2825,6 +2863,11 @@ struct Class_0005F800 {
     s32 unkC;
     s32 unk10;
     s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
+    s32 unk28;
 };
 struct Class_0005F848 {
     void *vptr;
@@ -3267,6 +3310,11 @@ struct Class_0008B640 {
     s32 unkC;
     s32 unk10;
     s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
+    s32 unk28;
 };
 struct Class_0008B6F8 {
     void *vptr;
@@ -3488,6 +3536,9 @@ struct MuBuf_00001290 {
     void *vptr;
 };
 struct PhHandler {
+    void *vptr;
+};
+struct Str_000012C0 {
     void *vptr;
 };
 #endif
@@ -3860,6 +3911,7 @@ extern M2C_UNK D_00091740;
 extern M2C_UNK D_00092A08;
 extern M2C_UNK D_00093028;
 extern s32 D_00096040;
+extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
 extern M2C_UNK func_00000FC8;
 extern M2C_UNK func_00000FF8;
 extern M2C_UNK func_00005894;

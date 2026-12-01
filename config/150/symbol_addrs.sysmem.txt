@@ -216,3 +216,4 @@ _QueryMemoryInfo = 0x000044A4; // type:func
 g_MemInfo_partList = 0x0000FDB4;
 g_MemInfo_memSize = 0x0000FDB0;
 sceKernelFillBlock64 = 0x00005628; // type:func
+g_PartFuncs = 0x0000F370;

@@ -34,6 +34,9 @@ struct D_00001D70_s {
             s32 unk10;
             u32 unk14;
             s32 unk18;
+#if FW_VERSION >= 150 && FW_VERSION < 260
+            s32 unk1C_v150; /* 1.50-2.50: the fields below are 4 bytes later */
+#endif
             u8 sysconPacket[0xC];
             u8 unk28;
             u8 unk29;

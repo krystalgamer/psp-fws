@@ -1,6 +1,6 @@
 /* lang: c++ */
 /* compiler[280-352]: 1.9.2 */
-/* cflags[150]: -O2 */
+/* cflags[150,152]: -O2 */
 /* cflags[100,103]: -O2 */
 /* cflags: -O1 */
 #include "common.h"
@@ -15,11 +15,11 @@ void func_0002F100(struct Unk_func_0002F100_0 *arg0) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", func_0002F10C);
 
 void func_0002F1FC(s32 arg0) {
-    func_0002E3EC(arg0 - 0x3C);
+    ((Class_00064E08 *) (arg0 - 0x3C))->Class_00064E08::~Class_00064E08();
 }
 
 void func_0002F218(s32 arg0) {
-    func_0002E508(arg0 - 0x3C);
+    _ZN14Class_00064E08D0Ev(arg0 - 0x3C);
 }
 #endif
 
@@ -30,23 +30,16 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", func_0002F27C);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", _ZN14Class_00048EF0D2Ev);
+Class_00048EF0::~Class_00048EF0() {
+}
 #endif
 
 #if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", _ZN17Class_00048EF0_b2D2Ev);
 #endif
 
-#if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", _ZN14Class_00048EF0D1Ev);
-#endif
-
 #if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", _ZN17Class_00048EF0_b2D1Ev);
-#endif
-
-#if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", _ZN14Class_00048EF0D0Ev);
 #endif
 
 #if FW_VERSION == 201
@@ -61,6 +54,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", func_000260C0);
 
 #if FW_VERSION == 201
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_02F100", D_00064E08);
+
+__asm__(".globl _ZTV14Class_00064E08\n_ZTV14Class_00064E08 = D_00064E08 - 8\n");
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", func_0002F364);
 
@@ -87,13 +82,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", func_0002F954);
 #endif
 
 #if FW_VERSION < 201
-void func_00026348(s32 arg0) {
-    ((Class_00048EF0 *) (arg0 - PAF_BASE_SIZE))->Class_00048EF0::~Class_00048EF0();
-}
-
-void func_00026364(s32 arg0) {
-    _ZN14Class_00048EF0D0Ev(arg0 - PAF_BASE_SIZE);
-}
+/* the thunks _ZThn56_ (1.00) / _ZThn60_N14Class_00048EF0D1Ev/D0Ev (linkonce, after the unit's functions) */
 #endif
 
 #if FW_VERSION == 201
@@ -109,11 +98,11 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", func_0002F9CC);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", func_0002FA90);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", func_0002FB54);
+INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", _ZN14Class_00065000D2Ev);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", func_0002FC30);
+INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", _ZN14Class_00065000D1Ev);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", func_0002FD0C);
+INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", _ZN14Class_00065000D0Ev);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", func_0002FDF0);
 
@@ -132,10 +121,10 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", func_00030534);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", func_000305F0);
 
 void func_00030648(s32 arg0) {
-    func_0002FC30(arg0 - 0x3C);
+    ((Class_00065000 *) (arg0 - 0x3C))->Class_00065000::~Class_00065000();
 }
 
 void func_00030664(s32 arg0) {
-    func_0002FD0C(arg0 - 0x3C);
+    _ZN14Class_00065000D0Ev(arg0 - 0x3C);
 }
 #endif

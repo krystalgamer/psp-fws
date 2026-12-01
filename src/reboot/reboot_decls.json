@@ -304,7 +304,7 @@
   "D_00017140": "extern u32 D_00017140;",
   "D_00017144": "extern s32 D_00017144;",
   "D_00017148": "extern s32 D_00017148;",
-  "D_00017334": "#if FW_VERSION == 151\nextern s32 D_00017334;\n#endif",
+  "D_00017334": "#if FW_VERSION == 150 || FW_VERSION == 151\nextern s32 D_00017334;\n#endif",
   "D_00017344": "extern void *D_00017344;",
   "D_00017348": "extern void **D_00017348;",
   "D_0001734C": "extern void *D_0001734C;",

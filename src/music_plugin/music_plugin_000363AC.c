@@ -1511,9 +1511,8 @@ void func_0003ECC4(void **arg0, M2C_UNK arg1, M2C_UNK arg2) {
     M2C_FIELD(*arg0, s32 (**)(void *, s32, s32, s32), 0x28)(arg0, 0x120, arg1, arg2);
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_000363AC", _ZN14Class_0005F800C2Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_000363AC", _ZN14Class_0005F800C1Ev);
+Class_0005F800::Class_0005F800() : unk18(0), unk1C(0), unk20(0), unk24(1), unk28(1) {
+}
 
 Class_0005F800::~Class_0005F800() {
 }
