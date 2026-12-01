@@ -2012,7 +2012,17 @@ INCLUDE_ASM("nonmatchings/sysmem", sceKernelMemset32);
 
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelMemmove);
 
-INCLUDE_ASM("nonmatchings/sysmem", func_0000541C);
+void *func_0000541C(void *dst, s32 c, u32 n) {
+    u8 *p;
+
+    if (dst != NULL) {
+        u8 v = c;
+
+        for (p = dst; n != 0; n--)
+            *p++ = v;
+    }
+    return dst;
+}
 
 u32 *func_00005448(u32 *dst, u32 val, u32 n) {
     u32 *p;
