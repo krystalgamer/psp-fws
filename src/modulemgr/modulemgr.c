@@ -2600,7 +2600,66 @@ INCLUDE_RODATA("nonmatchings/modulemgr", D_00005C3C);
 INCLUDE_RODATA("nonmatchings/modulemgr", D_00005C64);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 102
+SceUID func_0000308C(const char *path, s32 flags, SceKernelLMOption *option) {
+    SceModuleMgrParam modParams;
+    s32 oldK1;
+    SceUID fd;
+    s32 ret;
+
+    memset(&modParams, 0, sizeof(modParams));
+    oldK1 = shiftK1Noreorder();
+    if (path == NULL) {
+        return 0x800200D3;
+    }
+    if (k1IsUserMode() && (s32)path < 0) {
+        goto bad;
+    }
+    if (option != NULL && k1IsUserMode() && (s32)((u32)option | ((u32)option + sizeof(*option))) < 0) {
+        Kprintf(D_00005B90, "sceKernelLoadModuleVSH");
+        goto bad;
+    }
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    if (k1IsUserMode() && sceKernelGetUserLevel() != 4) {
+        Kprintf(D_00005D7C, "sceKernelLoadModuleVSH", sceKernelGetUserLevel());
+        setK1(oldK1);
+        return 0x80020149;
+    }
+    fd = sceIoOpen(path, 1, 0x1FF);
+    if (fd < 0) {
+        Kprintf(D_00005CB0, "sceKernelLoadModuleVSH", path, fd);
+        return fd;
+    }
+    ret = sceIoIoctl(fd, 0x8003, NULL, 0, NULL, 0);
+    if (ret < 0) {
+        Kprintf(D_00005BBC, "sceKernelLoadModuleVSH", ret);
+        sceIoClose(fd);
+        setK1(oldK1);
+        return 0x80020146;
+    }
+    memset(&modParams, 0, sizeof(modParams));
+    modParams.apiType = 0x20;
+    modParams.modeStart = CMD_LOAD_MODULE;
+    modParams.modeFinish = CMD_RELOCATE_MODULE;
+    modParams.fileBase = NULL;
+    modParams.fd = fd;
+    ret = func_000026F8(&modParams, option);
+    sceIoClose(fd);
+    if (ret < 0) {
+        Kprintf(D_00005C64, "sceKernelLoadModuleVSH", ret);
+    }
+    setK1(oldK1);
+    return ret;
+bad:
+    setK1(oldK1);
+    return 0x800200D3;
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/modulemgr", func_0000308C);
 #endif
 
