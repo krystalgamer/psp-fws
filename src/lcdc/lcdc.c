@@ -58,7 +58,57 @@ found:
 INCLUDE_ASM("nonmatchings/lcdc", sceLcdcCheckMode);
 #endif
 
+#if FW_VERSION < 271
+s32 sceLcdcSetMode(s32 mode, s32 width, s32 height, s32 pixelFormat) {
+    const SceLcdcMode *e;
+    const SceLcdcMode *p;
+    s32 i;
+    s32 ret;
+    s32 intr;
+
+    ret = sceLcdcCheckMode(mode, width, height, pixelFormat);
+    if (ret < 0)
+        return ret;
+    for (i = 0; i < 4; i++) {
+        p = &D_00000B90[i];
+        if (D_00000B90[i].mode == mode) {
+            e = p;
+            goto found;
+        }
+    }
+    e = NULL;
+found:
+    intr = sceKernelCpuSuspendIntr();
+    D_00000C70.unk4 = mode;
+    D_00000C70.unk8 = width;
+    D_00000C70.unkC = height;
+    D_00000C70.unk10 = pixelFormat;
+    if (D_00000C70.cur.clkSel != e->clkSel) {
+        sceSysregLcdcClkDisable();
+        sceSysregLcdcClkSelect(e->clkA, e->clkB);
+        sceSysregLcdcClkEnable();
+    }
+    D_00000C70.cur = *e;
+    *(volatile u32 *)0xBE140004 = D_00000C70.cur.unk6;
+    *(volatile u32 *)0xBE140008 = D_00000C70.unk10;
+    *(volatile u32 *)0xBE140010 = D_00000C70.cur.hTiming[1];
+    *(volatile u32 *)0xBE140014 = D_00000C70.cur.hTiming[0];
+    *(volatile u32 *)0xBE140018 = D_00000C70.cur.hTiming[2];
+    *(volatile u32 *)0xBE14001C = D_00000C70.cur.width;
+    *(volatile u32 *)0xBE140020 = D_00000C70.cur.vTiming[1];
+    *(volatile u32 *)0xBE140024 = D_00000C70.cur.vTiming[0];
+    *(volatile u32 *)0xBE140028 = D_00000C70.cur.vTiming[2];
+    *(volatile u32 *)0xBE14002C = D_00000C70.cur.height;
+    *(volatile u32 *)0xBE140040 = (s32)(D_00000C70.cur.height - D_00000C70.unkC) / 2;
+    *(volatile u32 *)0xBE140044 = (s32)(D_00000C70.cur.width - D_00000C70.unk8) / 2;
+    *(volatile u32 *)0xBE140048 = D_00000C70.unk8;
+    *(volatile u32 *)0xBE14004C = D_00000C70.unkC;
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/lcdc", sceLcdcSetMode);
+#endif
 
 #if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/lcdc", sceLcdcGetLcdcClockFreq);
