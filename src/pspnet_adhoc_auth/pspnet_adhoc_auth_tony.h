@@ -222,9 +222,13 @@ typedef struct Peer {
 	int state;
 	struct sa sa;
 	AuthKey key;
+#if FW_VERSION == 100
+	unsigned char unk_v100[0x294 - 0xC - sizeof(struct sa) - sizeof(AuthKey)]; /* 1.00: arg[] at 0x294, alarm[] at 0x2DC */
+#else
 	AuthBuf unk15C;
 	AuthBuf3 unk27C;
 	AuthBuf2 unk38C;
+#endif
 	struct alarmarg arg[3];
 	int alarm[3];
 	unsigned int unk4E0;
