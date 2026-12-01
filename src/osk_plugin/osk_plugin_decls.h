@@ -373,6 +373,7 @@ extern s32 D_0001D76C;
 extern s32 D_0001D77C;
 extern s32 D_0001D78C;
 extern s32 D_0001E390;
+extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
 extern M2C_UNK func_0000085C;
 
 M2C_UNK RebootLock_Lock(...);

@@ -375,6 +375,7 @@
   "D_0001D77C": "extern s32 D_0001D77C;",
   "D_0001D78C": "extern s32 D_0001D78C;",
   "D_0001E390": "extern s32 D_0001E390;",
+  "PRX_ZERO": "extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */",
   "func_0000085C": "extern M2C_UNK func_0000085C;"
  }
 }
