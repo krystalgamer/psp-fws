@@ -4,6 +4,10 @@
 #include "common.h"
 #include "opening_plugin_decls.h"
 
+/* the module's instance of the paf smart pointer for Mp_00000F48 (explicit specializations, defined below) */
+template <> void paf::MiconRCPtr<Mp_00000F48>::AddRef();
+template <> paf::MiconRCPtr<Mp_00000F48>::MiconRCPtr(Mp_00000F48 *p);
+
 s32 module_start(s32 arg0, s32 *arg1) {
     func_00000000();
     func_00000E84(*arg1);
@@ -461,9 +465,8 @@ Str_00000EA8::~Str_00000EA8() {
 }
 
 #if FW_VERSION < 282
-void func_00000DE8(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
-    func_00000F48();
+template <> paf::MiconRCPtr<Mp_00000F48>::MiconRCPtr(Mp_00000F48 *p) : ptr(p) {
+    AddRef();
 }
 
 void func_00000E08(s32 arg0, s32 arg1) {
@@ -473,12 +476,11 @@ void func_00000E08(s32 arg0, s32 arg1) {
     if (arg1 != 0) {
         var_v0 = sce_paf_private_strlen(arg1);
     }
-    func_00000F78(arg0, arg1, var_v0);
+    ((VStr *) arg0)->Assign((const char *) arg1, var_v0);
 }
 #else
-void func_00000ED8(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
-    func_00000F48();
+template <> paf::MiconRCPtr<Mp_00000F48>::MiconRCPtr(Mp_00000F48 *p) : ptr(p) {
+    AddRef();
 }
 
 void func_00000EF8(s32 arg0, s32 arg1) {
@@ -488,7 +490,7 @@ void func_00000EF8(s32 arg0, s32 arg1) {
     if (arg1 != 0) {
         var_v0 = sce_paf_private_strlen(arg1);
     }
-    func_00000F78(arg0, arg1, var_v0);
+    ((VStr *) arg0)->Assign((const char *) arg1, var_v0);
 }
 #endif
 
@@ -509,62 +511,4 @@ void func_000012EC(void **arg0) {
         M2C_FIELD(temp_a0, s32 *, 4) = (s32) (M2C_FIELD(temp_a0, s32 *, 4) + 1);
     }
 }
-#endif
-
-INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000F48);
-
-INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000F78);
-
-#if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000F34);
-
-INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000F8C);
-
-Class_00001648::~Class_00001648() {
-}
-#endif
-
-#if FW_VERSION >= 300 && FW_VERSION < 303
-INCLUDE_ASM("nonmatchings/opening_plugin_main", func_000013E8);
-#endif
-
-#if FW_VERSION >= 303
-void func_000013E8(void **arg0, void *arg1) {
-    *arg0 = arg1;
-    func_000012EC(arg0);
-}
-#endif
-
-#if FW_VERSION >= 350
-INCLUDE_ASM("nonmatchings/opening_plugin_main", func_000015C0);
-
-INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00001630);
-
-INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00001678);
-
-INCLUDE_ASM("nonmatchings/opening_plugin_main", func_000016DC);
-
-INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00001798);
-
-INCLUDE_ASM("nonmatchings/opening_plugin_main", func_000018C0);
-
-void func_00001AB8(s32 *arg0) {
-    s32 temp_v0;
-
-    temp_v0 = *arg0;
-    if (temp_v0 >= 0) {
-        sceAtracReleaseAtracID(temp_v0);
-    }
-}
-
-INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00001AE0);
-
-void func_00001B58(s32 *arg0) {
-    void *sp0;
-    sceAtracGetNextDecodePosition(*arg0, &sp0);
-}
-
-INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00001B78);
-
-INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00001EE0);
 #endif

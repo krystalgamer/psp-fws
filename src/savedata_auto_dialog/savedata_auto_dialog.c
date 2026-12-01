@@ -1300,7 +1300,21 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000189C);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00001AA0);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00001AF0);
+VStr &VStr::Assign(const char *s, s32 n) {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (s != NULL && *s != 0) {
+        this->buf = (char *) sce_paf_private_malloc2(n + 1);
+        this->len = n;
+        sce_paf_private_memcpy(this->buf, (void *) s, n);
+        this->buf[n] = 0;
+        return *this;
+    }
+    this->buf = &PRX_ZERO;
+    this->len = 0;
+    return *this;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -1834,7 +1848,21 @@ void _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_(s32 *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00003B6C);
+VWStr &VWStr::Assign(const u16 *s, s32 n) {
+    if (this->buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (s != NULL && *s != 0) {
+        this->buf = (u16 *) sce_paf_private_malloc2((n + 1) << 1);
+        this->len = n;
+        sce_paf_private_memcpy(this->buf, (void *) s, n << 1);
+        this->buf[n] = 0;
+        return *this;
+    }
+    this->buf = (u16 *) &PRX_ZERO;
+    this->len = 0;
+    return *this;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -1850,7 +1878,21 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000447C);
 #endif
 
 #if FW_VERSION < 103
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00003B6C);
+VWStr &VWStr::Assign(const u16 *s, s32 n) {
+    if (this->buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (s != NULL && *s != 0) {
+        this->buf = (u16 *) sce_paf_private_malloc2((n + 1) << 1);
+        this->len = n;
+        sce_paf_private_memcpy(this->buf, (void *) s, n << 1);
+        this->buf[n] = 0;
+        return *this;
+    }
+    this->buf = (u16 *) &PRX_ZERO;
+    this->len = 0;
+    return *this;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00003C20);
 #endif

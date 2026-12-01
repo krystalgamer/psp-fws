@@ -51,15 +51,29 @@ public:
 };
 #endif
 
+#ifdef __cplusplus
+/* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */
+class VWStr {
+public:
+    u16 *buf;
+    s32 len;
+    VWStr &Assign(const u16 *s, s32 n);
+};
+#endif
+
 typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
 typedef struct Str_00000414 Str_00000414;
 typedef struct Str_00000E88 Str_00000E88;
+typedef struct VWStr VWStr;
 struct Str_00000414 {
     void *vptr;
 };
 struct Str_00000E88 {
+    void *vptr;
+};
+struct VWStr {
     void *vptr;
 };
 #endif
@@ -105,6 +119,8 @@ M2C_UNK func_00001014(...);
 s32 module_start(s32 arg0, s32 *arg1);
 s32 module_stop(void);
 M2C_UNK sce_paf_private_free2(void *);
+void *sce_paf_private_malloc2(unsigned int size);
+void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 s32 sce_paf_private_wcslen(s32);
 
 #ifdef __cplusplus

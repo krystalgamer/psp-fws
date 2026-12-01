@@ -55,6 +55,7 @@ segments:
     subsegments:
       - [0xA0, c, opening_plugin]
       - [0x1AC, c, opening_plugin_main]
+      - [0x1564, c, opening_plugin_str]
       - [0x20CC, c, opening_plugin_libwave]
       - [0x367C, c, opening_plugin_351_tail]
       - [0x3990, c, opening_plugin_crtend]

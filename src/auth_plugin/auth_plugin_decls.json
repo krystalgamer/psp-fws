@@ -42,6 +42,8 @@
   "module_start": "s32 module_start(s32 arg0, s32 *arg1);",
   "module_stop": "s32 module_stop(void);",
   "sce_paf_private_free2": "M2C_UNK sce_paf_private_free2(void *);",
+  "sce_paf_private_malloc2": "void *sce_paf_private_malloc2(unsigned int size);",
+  "sce_paf_private_memcpy": "void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);",
   "sce_paf_private_strlen": "s32 sce_paf_private_strlen(s32);",
   "sce_paf_private_wcslen": "s32 sce_paf_private_wcslen(s32);"
  },
@@ -49,6 +51,8 @@
   "Str_00001858": "#ifdef __cplusplus\n/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */\nclass Str_00001858 {\npublic:\n    char *buf;\n    ~Str_00001858();\n};\n#endif",
   "Str_000021CC": "#ifdef __cplusplus\n/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */\nclass Str_000021CC {\npublic:\n    char *buf;\n    ~Str_000021CC();\n};\n#endif",
   "Unk_D_00002D50": "struct Unk_D_00002D50 {\n    u8 pad0[0x1C];\n    s32 unk1C;\n    u8 pad20[0x10];\n    s32 unk30;\n};",
+  "VStr": "#ifdef __cplusplus\n/* a string-like buffer (empty = the PRX_ZERO sentinel), real name unknown */\nclass VStr {\npublic:\n    char *buf;\n    s32 len;\n    VStr &Assign(const char *s, s32 n);\n};\n#endif",
+  "VWStr": "#ifdef __cplusplus\n/* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */\nclass VWStr {\npublic:\n    u16 *buf;\n    s32 len;\n    VWStr &Assign(const u16 *s, s32 n);\n};\n#endif",
   "hand_func_00002658": "typedef void (*func_ptr)(void);"
  },
  "vars": {

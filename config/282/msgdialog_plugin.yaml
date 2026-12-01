@@ -56,6 +56,7 @@ segments:
       - { start: 0xA0, type: asm, name: init, linker_section: .init }
       - [0xC4, c, msgdialog_plugin]
       - [0x1DC, c, msgdialog_plugin_main]
+      - [0xFA8, c, msgdialog_plugin_str]
       - [0x105C, c, msgdialog_plugin_crtend]
       - { start: 0x10B4, type: asm, name: fini, linker_section: .fini }
       - { start: 0x10D0, type: asm, name: sceStub, linker_section: .sceStub.text }

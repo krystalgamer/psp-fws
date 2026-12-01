@@ -25,12 +25,15 @@
   "module_start": "s32 module_start(s32 arg0, s32 *arg1);",
   "module_stop": "s32 module_stop(void);",
   "sce_paf_private_free2": "M2C_UNK sce_paf_private_free2(void *);",
+  "sce_paf_private_malloc2": "void *sce_paf_private_malloc2(unsigned int size);",
+  "sce_paf_private_memcpy": "void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);",
   "sce_paf_private_wcslen": "s32 sce_paf_private_wcslen(s32);"
  },
  "types": {
   "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int GetString_Back();\n    int GetString_Enter();\n    int ShowButtonNavigation_Back(bool);\n}\n}\nenum Locale {};\nextern \"C++\" {\nnamespace vsh {\n    int GetString_Back(Locale);\n    int GetString_Enter(Locale);\n}\n}\nextern \"C++\" {\nnamespace vsh {\n    RetByValue SetButtonNavigationString_Back(wchar_t const*);\n    RetByValue SetButtonNavigationString_Enter(wchar_t const*);\n}\n}\n#endif",
   "Str_00000414": "#ifdef __cplusplus\n/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */\nclass Str_00000414 {\npublic:\n    char *buf;\n    ~Str_00000414();\n};\n#endif",
   "Str_00000E88": "#ifdef __cplusplus\n/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */\nclass Str_00000E88 {\npublic:\n    char *buf;\n    ~Str_00000E88();\n};\n#endif",
+  "VWStr": "#ifdef __cplusplus\n/* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */\nclass VWStr {\npublic:\n    u16 *buf;\n    s32 len;\n    VWStr &Assign(const u16 *s, s32 n);\n};\n#endif",
   "hand_func_00000FBC": "typedef void (*func_ptr)(void);"
  },
  "vars": {

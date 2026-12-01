@@ -277,6 +277,16 @@ public:
 };
 #endif
 
+#ifdef __cplusplus
+/* a string-like buffer (empty = the PRX_ZERO sentinel), real name unknown */
+class VStr {
+public:
+    char *buf;
+    s32 len;
+    VStr &Assign(const char *s, s32 n);
+};
+#endif
+
 typedef float f32;
 
 typedef void (*func_ptr)(void);
@@ -295,6 +305,7 @@ typedef struct Rc_00000A58 Rc_00000A58;
 typedef struct Str_00000E88 Str_00000E88;
 typedef struct Str_00000EA0 Str_00000EA0;
 typedef struct VList VList;
+typedef struct VStr VStr;
 struct Class_00011860 {
     void *vptr;
 };
@@ -334,6 +345,9 @@ struct Str_00000EA0 {
     void *vptr;
 };
 struct VList {
+    void *vptr;
+};
+struct VStr {
     void *vptr;
 };
 #endif
@@ -660,6 +674,7 @@ M2C_UNK sceVshCommonUtil_8584376D(M2C_UNK *, s32);
 M2C_UNK sce_paf_private_free(...);
 M2C_UNK sce_paf_private_free2(void *);
 void *sce_paf_private_malloc2(unsigned int size);
+void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 M2C_UNK sce_paf_private_snprintf(M2C_UNK *, M2C_UNK, const char *);
 s32 sce_paf_private_strlen(s32);
 M2C_UNK sce_paf_private_strncpy(M2C_UNK *, s32, M2C_UNK);

@@ -227,6 +227,7 @@
   "sce_paf_private_free": "M2C_UNK sce_paf_private_free();",
   "sce_paf_private_free2": "M2C_UNK sce_paf_private_free2(void *);",
   "sce_paf_private_malloc2": "void *sce_paf_private_malloc2(unsigned int size);",
+  "sce_paf_private_memcpy": "void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);",
   "sce_paf_private_snprintf": "M2C_UNK sce_paf_private_snprintf(M2C_UNK *, M2C_UNK, const char *);",
   "sce_paf_private_strlen": "s32 sce_paf_private_strlen(s32);",
   "sce_paf_private_strncpy": "M2C_UNK sce_paf_private_strncpy(M2C_UNK *, s32, M2C_UNK);",
@@ -274,6 +275,7 @@
   "Unk_func_000084EC_0": "struct Unk_func_000084EC_0 {\n    u8 pad0[0x4];\n    s32 unk4;\n};",
   "VList": "#ifdef __cplusplus\n/* a circular doubly linked list with a heap sentinel node (std::list-like), real name unknown */\nclass VList {\npublic:\n    VListNode *head;\n    s32 count;\n    VList();\n};\n#endif",
   "VListNode": "#ifdef __cplusplus\nstruct VListNode {\n    VListNode *next;\n    VListNode *prev;\n    void *value;\n};\n#endif",
+  "VStr": "#ifdef __cplusplus\n/* a string-like buffer (empty = the PRX_ZERO sentinel), real name unknown */\nclass VStr {\npublic:\n    char *buf;\n    s32 len;\n    VStr &Assign(const char *s, s32 n);\n};\n#endif",
   "hand_func_00000458": "typedef float f32;",
   "hand_func_0001040C": "typedef void (*func_ptr)(void);"
  },

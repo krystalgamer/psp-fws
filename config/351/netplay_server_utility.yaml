@@ -54,6 +54,7 @@ segments:
     vram: 0x0
     subsegments:
       - [0xA0, c, netplay_server_utility]
+      - [0x3990, c, netplay_server_utility_str]
       - [0x3AA0, c, netplay_server_utility_crtend]
       - { start: 0x3B14, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x3D7C, type: prxpad, order: .text }
