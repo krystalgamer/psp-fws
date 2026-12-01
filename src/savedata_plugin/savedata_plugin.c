@@ -903,7 +903,11 @@ void _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_(s32 *arg0, s32 arg1) {
     func_00002144();
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin", func_000020C4);
+Str_000020C4::~Str_000020C4() {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000020F4);
 
@@ -2925,7 +2929,7 @@ void func_00007984(void *arg0, void *arg1) {
     temp_a0 = M2C_FIELD(arg1, void ***, 0x1C);
     _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(&sp10, scePaf_BB3CBD19(M2C_FIELD(*temp_a0, s32 (**)(void **), 0x24)(temp_a0), &D_00022270, -1), 0, 0, 0, 0, 0, 0, 0, 0, 0);
     func_0000D7B0(M2C_FIELD(arg1, s32 *, 0x2C), M2C_FIELD(arg0, s32 *, 0x1D0), (s32) &sp10, 5, (s32) &func_00007C24, 5, 0, (s32) arg1);
-    func_000020C4((s32) &sp10);
+    ((Str_000020C4 *) ((s32) &sp10))->~Str_000020C4();
 }
 #endif
 
@@ -2941,7 +2945,7 @@ void func_00008D14(struct Unk_func_00008D14_0 *arg0, struct Unk_func_00008D14_1 
     func_0000767C(3);
     _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(&sp10, ((s32) ((paf::View *) (arg1->unk4))->paf::View::GetString((char const*) (&D_00022270))), 0, 0, 0, 0, 0, 0, 0, 0, 0);
     func_00010184((struct Unk_func_00010184_0 *) arg1->unk1C, arg0->unk1D0, (s32) &sp10, 5, (s32) &func_00008F6C, 5, 0, (s32) arg1);
-    func_000020C4((s32) &sp10);
+    ((Str_000020C4 *) ((s32) &sp10))->~Str_000020C4();
 }
 #endif
 
@@ -2953,7 +2957,7 @@ void func_00008D14(struct Unk_func_00008D14_0 *arg0, struct Unk_func_00008D14_1 
     func_0000767C(3);
     _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(&sp10, ((s32) ((paf::View *) (arg1->unk4))->paf::View::GetString((char const*) (&D_00022270))), 0, 0, 0, 0, 0, 0, 0, 0, 0);
     func_00010184(arg1->unk1C, arg0->unk1D0, (s32) &sp10, 5, (s32) &func_00008F6C, 5, 0, (s32) arg1);
-    func_000020C4((s32) &sp10);
+    ((Str_000020C4 *) ((s32) &sp10))->~Str_000020C4();
 }
 #endif
 
@@ -3059,7 +3063,11 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_000097D4);
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00009868);
 
 #if FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/savedata_plugin", func_00011150);
+Str_00011150::~Str_00011150() {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260

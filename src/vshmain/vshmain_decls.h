@@ -215,6 +215,24 @@ struct D_00030398_s {
 #define LAYOUT_330_P4 0
 #endif
 
+#ifdef __cplusplus
+/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
+class Str_00003E3C {
+public:
+    char *buf;
+    ~Str_00003E3C();
+};
+#endif
+
+#ifdef __cplusplus
+/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
+class Str_0000F020 {
+public:
+    char *buf;
+    ~Str_0000F020();
+};
+#endif
+
 struct Unk_D_0003089C {
     u8 pad0[0x84];
     s32 unk84;
@@ -543,6 +561,16 @@ struct Unk_vt_func_0002129C_temp_v0 {
     M2C_UNK (*unkB0)(void **, s32 *, M2C_UNK);
 };
 
+#ifdef __cplusplus
+/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
+class VStr {
+public:
+    char *buf;
+    s32 len;
+    VStr &operator=(const VStr &o);
+};
+#endif
+
 typedef float f32;
 
 typedef void (*func_ptr)(void);
@@ -558,6 +586,9 @@ typedef struct PageManager PageManager;
 typedef struct PhHandler PhHandler;
 typedef struct PhList PhList;
 typedef struct PhXmBar PhXmBar;
+typedef struct Str_00003E3C Str_00003E3C;
+typedef struct Str_0000F020 Str_0000F020;
+typedef struct VStr VStr;
 struct Class_0002A540 {
     void *vptr;
 };
@@ -586,6 +617,15 @@ struct PhList {
     void *vptr;
 };
 struct PhXmBar {
+    void *vptr;
+};
+struct Str_00003E3C {
+    void *vptr;
+};
+struct Str_0000F020 {
+    void *vptr;
+};
+struct VStr {
     void *vptr;
 };
 #endif
@@ -917,6 +957,7 @@ extern s32 D_0003CF00;
 extern s32 D_0003CF04;
 extern s32 D_0003CF4C;
 extern void *D_0003CF70;
+extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
 extern M2C_UNK func_0000155C;
 extern M2C_UNK func_0000436C;
 extern s32 func_00007E94;

@@ -1,7 +1,11 @@
 /* lang: c++ */
-/* cflags: -O2 */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "dialogmain_decls.h"
+
+/* the module's instance of the paf smart pointer for Rc_00005B74 (explicit specializations, defined below) */
+template <> void paf::SurfaceRCPtr<Rc_00005B74>::AddRef();
 
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/dialogmain", func_00000000);
@@ -519,7 +523,11 @@ void func_0000130C(void) {
     sce_paf_private_bsearch();
 }
 #else
-INCLUDE_ASM("nonmatchings/dialogmain", func_000010D4);
+Str_000010D4::~Str_000010D4() {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -1826,7 +1834,7 @@ void func_00004D34(void) {
 
 void func_0000585C(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
-    func_00005B74((s32) arg0);
+    ((paf::SurfaceRCPtr<Rc_00005B74> *) arg0)->AddRef();
 }
 #endif
 
@@ -1855,19 +1863,23 @@ void func_00005980(void) {
 
 void func_000059A0(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
-    func_00005B74((s32) arg0);
+    ((paf::SurfaceRCPtr<Rc_00005B74> *) arg0)->AddRef();
 }
 #endif
 
 #if FW_VERSION >= 310
 void func_00005A40(s32 *arg0, s32 *arg1) {
     *arg0 = *arg1;
-    func_00005B74((s32) arg0);
+    ((paf::SurfaceRCPtr<Rc_00005B74> *) arg0)->AddRef();
 }
 #endif
 
 #if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/dialogmain", func_000059C0);
+Str_000059C0::~Str_000059C0() {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/dialogmain", func_000059F0);
 #endif
@@ -1879,7 +1891,7 @@ INCLUDE_ASM("nonmatchings/dialogmain", func_00004DD4);
 #if FW_VERSION >= 282 && FW_VERSION < 310
 void func_00005A40(s32 *arg0, s32 *arg1) {
     *arg0 = *arg1;
-    func_00005B74((s32) arg0);
+    ((paf::SurfaceRCPtr<Rc_00005B74> *) arg0)->AddRef();
 }
 #endif
 
@@ -1888,7 +1900,11 @@ INCLUDE_ASM("nonmatchings/dialogmain", func_00005A60);
 
 INCLUDE_ASM("nonmatchings/dialogmain", func_00005AD8);
 
-INCLUDE_ASM("nonmatchings/dialogmain", func_00005B74);
+template <> void paf::SurfaceRCPtr<Rc_00005B74>::AddRef() {
+    if (this->ptr != 0) {
+        this->ptr->refCount++;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/dialogmain", func_00005B94);
 #endif

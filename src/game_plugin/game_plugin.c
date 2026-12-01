@@ -1,5 +1,6 @@
 /* lang: c++ */
-/* cflags: -Os */
+/* cflags: -Os -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "game_plugin_decls.h"
 
@@ -228,7 +229,11 @@ INCLUDE_ASM("nonmatchings/game_plugin", func_00000E68);
 
 INCLUDE_ASM("nonmatchings/game_plugin", func_00000E78);
 
-INCLUDE_ASM("nonmatchings/game_plugin", func_00000EA0);
+Str_00000EA0::~Str_00000EA0() {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+}
 
 s32 func_00000ED0(s32 arg0, u32 arg1) {
     return (((s32) (arg0 + 1) / (s32) (arg1 >> 5)) + 1) * arg1;

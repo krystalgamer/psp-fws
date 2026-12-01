@@ -468,6 +468,24 @@ struct D_00023028_s {
 #define LAYOUT_271_P72 0
 #endif
 
+#ifdef __cplusplus
+/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
+class Str_000020C4 {
+public:
+    char *buf;
+    ~Str_000020C4();
+};
+#endif
+
+#ifdef __cplusplus
+/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
+class Str_00011150 {
+public:
+    char *buf;
+    ~Str_00011150();
+};
+#endif
+
 struct Unk_D_00022EE0 {
     u8 pad0[0x58];
     void *unk58;
@@ -1078,6 +1096,8 @@ typedef struct MessageDialog MessageDialog;
 typedef struct PhAppear PhAppear;
 typedef struct PhHandler PhHandler;
 typedef struct PhSRender PhSRender;
+typedef struct Str_000020C4 Str_000020C4;
+typedef struct Str_00011150 Str_00011150;
 struct Class_00020768 {
     void *vptr;
 };
@@ -1229,6 +1249,12 @@ struct PhHandler {
 struct PhSRender {
     void *vptr;
 };
+struct Str_000020C4 {
+    void *vptr;
+};
+struct Str_00011150 {
+    void *vptr;
+};
 #endif
 
 extern M2C_UNK D_00020768;
@@ -1291,6 +1317,7 @@ extern M2C_UNK D_00022F1C;
 extern struct D_00023028_s D_00023028;
 extern M2C_UNK D_00023078;
 extern M2C_UNK D_00023634;
+extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
 extern M2C_UNK func_000010A0;
 extern M2C_UNK func_000011A8;
 extern M2C_UNK func_00004980;

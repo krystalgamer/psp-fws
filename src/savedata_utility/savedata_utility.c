@@ -1591,7 +1591,11 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00001518);
 #endif
 
 #if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/savedata_utility", func_000015CC);
+Str_000015CC::~Str_000015CC() {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282

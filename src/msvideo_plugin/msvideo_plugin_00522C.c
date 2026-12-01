@@ -409,9 +409,25 @@ s32 func_00006988(void) {
 #endif
 
 #if FW_VERSION < 280
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000069E4);
+#if FW_VERSION == 100 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 152 || FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260 || FW_VERSION == 271
+Str_000069E4::~Str_000069E4() {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+}
+#else
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", _ZN12Str_000069E4D1Ev);
+#endif
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00006A14);
+#if FW_VERSION == 100 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 152 || FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260 || FW_VERSION == 271
+Str_00006A14::~Str_00006A14() {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+}
+#else
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", _ZN12Str_00006A14D1Ev);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00006A44);
 
@@ -421,7 +437,20 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00006A94);
 #if FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00006AE4);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00006BA4);
+VStr &VStr::operator=(const VStr &o) {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (o.len == 0) {
+        this->buf = &PRX_ZERO;
+        this->len = 0;
+    } else {
+        this->buf = (char *) sce_paf_private_malloc2(o.len + 1);
+        this->len = o.len;
+        sce_paf_private_memcpy(this->buf, o.buf, this->len + 1);
+    }
+    return *this;
+}
 #endif
 
 #if FW_VERSION < 280
@@ -688,7 +717,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000070BC);
 void func_000075F4(void) {
     void *sp0;
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back((Locale) (-1))))));
-    func_00006A14(&sp0);
+    ((Str_00006A14 *) (&sp0))->~Str_00006A14();
     vsh::ShowButtonNavigation_Back((bool) 1);
 }
 #endif
@@ -3357,7 +3386,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", _ZN14Class_00062998D0Ev);
 
 #if FW_VERSION < 250
 Class_00062998::~Class_00062998() {
-    func_00006A14((s32) ((u8 *) this + 0x334));
+    ((Str_00006A14 *) ((s32) ((u8 *) this + 0x334)))->~Str_00006A14();
 }
 #endif
 

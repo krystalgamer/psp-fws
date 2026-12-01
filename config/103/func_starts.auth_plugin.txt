@@ -20,5 +20,5 @@ func_00001474 = 0x00001474; // type:func
 func_00001494 = 0x00001494; // type:func
 func_00001514 = 0x00001514; // type:func
 func_00001564 = 0x00001564; // type:func
-func_00001858 = 0x00001858; // type:func
+_ZN12Str_00001858D1Ev = 0x00001858; // type:func
 func_000018E0 = 0x000018E0; // type:func

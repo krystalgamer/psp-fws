@@ -42,6 +42,24 @@ namespace vsh {
 }
 #endif
 
+#ifdef __cplusplus
+/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
+class Str_000034F0 {
+public:
+    char *buf;
+    ~Str_000034F0();
+};
+#endif
+
+#ifdef __cplusplus
+/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
+class Str_000036EC {
+public:
+    char *buf;
+    ~Str_000036EC();
+};
+#endif
+
 struct Unk_func_000002A4_temp_v0 {
     u8 pad0[0x40];
     u8 unk40;
@@ -131,10 +149,18 @@ typedef void (*func_ptr)(void);
 #ifndef __cplusplus
 typedef struct MessageDialog MessageDialog;
 typedef struct PhHandler PhHandler;
+typedef struct Str_000034F0 Str_000034F0;
+typedef struct Str_000036EC Str_000036EC;
 struct MessageDialog {
     void *vptr;
 };
 struct PhHandler {
+    void *vptr;
+};
+struct Str_000034F0 {
+    void *vptr;
+};
+struct Str_000036EC {
     void *vptr;
 };
 #endif
@@ -183,6 +209,7 @@ extern s8 D_00008564;
 extern s32 D_00008570;
 extern s8 D_00008584;
 extern s8 D_00008586;
+extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
 extern M2C_UNK func_00000D8C;
 extern s32 func_00000F94;
 extern s32 func_00001040;
@@ -349,6 +376,7 @@ M2C_UNK sceUpdateDownloadEnd(...);
 M2C_UNK sceVshCommonUtil_0587F20C(M2C_UNK *, M2C_UNK, M2C_UNK);
 M2C_UNK sceVshCommonUtil_8584376D(M2C_UNK *, s32);
 M2C_UNK sce_paf_private_free(...);
+M2C_UNK sce_paf_private_free2(void *);
 M2C_UNK sce_paf_private_malloc(...);
 M2C_UNK sce_paf_private_printf(const char *);
 M2C_UNK vsh_388428D3(s32);

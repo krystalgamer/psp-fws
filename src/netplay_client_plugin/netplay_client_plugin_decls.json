@@ -188,12 +188,15 @@
   "sceNetAdhocctlTerm": "M2C_UNK sceNetAdhocctlTerm();",
   "sceNetTerm": "M2C_UNK sceNetTerm();",
   "scePaf_BB3CBD19": "s32 scePaf_BB3CBD19(s32, M2C_UNK *, M2C_UNK);",
+  "sce_paf_private_free2": "M2C_UNK sce_paf_private_free2(void *);",
   "sce_paf_private_printf": "M2C_UNK sce_paf_private_printf(M2C_UNK *);"
  },
  "types": {
   "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int ShowButtonNavigation_Back(bool);\n    int ShowButtonNavigation_Enter(bool);\n}\n}\nextern \"C++\" {\nnamespace vsh {\n    int BusyIcon_Inc();\n    int GetString_Back();\n}\n}\nenum Locale {};\nextern \"C++\" {\nnamespace vsh {\n    int GetString_Back(Locale);\n}\n}\nnamespace paf {\nclass PhHandler {\npublic:\n    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);\n};\n}\nextern \"C++\" {\nnamespace vsh {\n    RetByValue SetButtonNavigationString_Back(wchar_t const*);\n}\n}\n#endif",
   "Class_0000E6C0": "#ifdef __cplusplus\n/* vtable _ZTV14Class_0000E6C0 is data (vptr = label - 8 + 8) */\nclass Class_0000E6C0 {\npublic:\n    virtual ~Class_0000E6C0();\n};\n#endif",
   "Class_0000E6C0_2": "#ifdef __cplusplus\n/* vtable _ZTV16Class_0000E6C0_2 is data (vptr = label - 8 + 8) */\nclass Class_0000E6C0_2 {\npublic:\n    virtual ~Class_0000E6C0_2();\n};\n#endif",
+  "Str_00000480": "#ifdef __cplusplus\n/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */\nclass Str_00000480 {\npublic:\n    char *buf;\n    ~Str_00000480();\n};\n#endif",
+  "Str_00003E08": "#ifdef __cplusplus\n/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */\nclass Str_00003E08 {\npublic:\n    char *buf;\n    ~Str_00003E08();\n};\n#endif",
   "Unk_func_00004BA8_0": "struct Unk_func_00004BA8_0 {\n    s32 unk0;\n    s32 unk4;\n    s32 unk8;\n};",
   "Unk_func_00004BB8_0": "struct Unk_func_00004BB8_0 {\n    s32 unk0;\n    s32 unk4;\n    s32 unk8;\n};",
   "Unk_func_000051AC_0": "struct Unk_func_000051AC_0 {\n    u8 pad0[0x4];\n    s32 unk4;\n};",
@@ -269,6 +272,7 @@
   "D_0000EB00": "extern s32 D_0000EB00;",
   "D_0000EB04": "extern s32 D_0000EB04;",
   "D_0000EB08": "extern s32 D_0000EB08;",
+  "PRX_ZERO": "extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */",
   "func_00001210": "extern s32 func_00001210;",
   "func_000012BC": "extern s32 func_000012BC;",
   "func_00001374": "extern s32 func_00001374;",
