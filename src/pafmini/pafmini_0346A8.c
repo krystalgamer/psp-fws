@@ -2354,7 +2354,20 @@ void func_00047124(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", scePaf_6741C662);
 
+#if FW_VERSION < 201
+void paf::MessageBox::SetColor(float r, float g, float b, float a) {
+    s32 p = *(s32 *) ((u8 *) this + 0x88);
+
+    if (p != 0) {
+        vec4 color(r, g, b, a);
+
+        M2C_FIELD(*(void **) p, void (**)(s32, vec4 const &), 0x50)(p, color);
+        ((paf::PhHandler *) p)->KillTimerCB(0x1000002);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf10MessageBox8SetColorEffff);
+#endif
 
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005E584);

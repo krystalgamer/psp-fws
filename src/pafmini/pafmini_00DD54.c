@@ -3565,11 +3565,35 @@ s32 func_0002FC50(s32 *arg0, s32 arg1) {
     return var_v1;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextb);
+PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const &ctx, bool b) {
+    PSJSValueImpl *r = 0;
+    s32 pool = *(s32 *) &ctx;
+
+    if (pool != 0) {
+        r = (PSJSValueImpl *) func_0003032C(pool + 8);
+        if (r != 0) {
+            r->type = 2;
+            r->b = b;
+        }
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti);
 
-INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf);
+PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const &ctx, float f) {
+    PSJSValueImpl *r = 0;
+    s32 pool = *(s32 *) &ctx;
+
+    if (pool != 0) {
+        r = (PSJSValueImpl *) func_0003032C(pool + 8);
+        if (r != 0) {
+            r->type = 4;
+            r->f = f;
+        }
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextRK10psjsstring);
 
@@ -3623,9 +3647,29 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00030EB4);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00030F10);
 
-INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN9PSJSValueaSERKS_);
+void PSJSValue::operator=(PSJSValue const &o) {
+    if (impl != o.impl) {
+        if (impl != 0) {
+            impl->DecRef();
+        }
+        impl = o.impl;
+        if (impl != 0) {
+            impl->refCount++;
+        }
+    }
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN9PSJSValueaSEP13PSJSValueImpl);
+void PSJSValue::operator=(PSJSValueImpl *v) {
+    if (impl != v) {
+        if (impl != 0) {
+            impl->DecRef();
+        }
+        impl = v;
+        if (v != 0) {
+            v->refCount++;
+        }
+    }
+}
 #endif
 
 #if FW_VERSION == 100
@@ -3679,7 +3723,16 @@ INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FF418);
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00030044);
 
-INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN13PSJSValueImpl6DecRefEv);
+int PSJSValueImpl::DecRef() {
+    if (--refCount <= 0) {
+        if (unkC != 0) {
+            func_000303B0(unkC, this);
+        } else {
+            func_00030044(this);
+            operator delete(this);
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00030144);
 
@@ -3693,9 +3746,29 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00030474);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000304D0);
 
-INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN9PSJSValueaSERKS_);
+void PSJSValue::operator=(PSJSValue const &o) {
+    if (impl != o.impl) {
+        if (impl != 0) {
+            impl->DecRef();
+        }
+        impl = o.impl;
+        if (impl != 0) {
+            impl->refCount++;
+        }
+    }
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN9PSJSValueaSEP13PSJSValueImpl);
+void PSJSValue::operator=(PSJSValueImpl *v) {
+    if (impl != v) {
+        if (impl != 0) {
+            impl->DecRef();
+        }
+        impl = v;
+        if (v != 0) {
+            v->refCount++;
+        }
+    }
+}
 #endif
 
 #if FW_VERSION < 201

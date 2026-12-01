@@ -3061,6 +3061,8 @@ public:
     void IsSubClass(unsigned short const*) const;
     void ToNumber(PSJSContext const&) const;
     void TypeToPsjsstring(PSJSValueType);
+    void operator=(PSJSValueImpl*);
+    void operator=(PSJSValue const&);
 };
 class PSJSObject {
 public:
@@ -3094,15 +3096,21 @@ class PSJSValueImpl {
 public:
     static PSJSValueImpl *NewFromPool(PSJSContext const&);
     s32 refCount;
-    s32 type;           /* 9: object */
-    PSJSObject *obj;
+    s32 type;           /* 2: bool, 4: number, 9: object */
+    union {
+        PSJSObject *obj;
+        float f;
+        bool b;
+        s32 i;
+    };
+    s32 unkC;
     void NewFromPool(PSJSContext const&, PSJSObject*);
     void NewFromPool(PSJSContext const&, psjsstring const&);
-    void NewFromPool(PSJSContext const&, float);
+    static PSJSValueImpl *NewFromPool(PSJSContext const&, float);
     void NewFromPool(PSJSContext const&, int);
-    void DecRef();
+    int DecRef();
     void NewFromPool(PSJSContext const&, psjsvector const&);
-    void NewFromPool(PSJSContext const&, bool);
+    static PSJSValueImpl *NewFromPool(PSJSContext const&, bool);
     void NewFromPool(PSJSContext const&, PSJSValueType);
 };
 extern "C++" {
@@ -5465,7 +5473,9 @@ s32 func_0002F028(s32 arg0, s32 arg1);
 s32 func_0002F030(s32 arg0, s32 arg1);
 s32 func_0002F038(s32);
 s32 func_0002FC50(s32 *arg0, s32 arg1);
+void func_00030044(PSJSValueImpl *);
 s32 func_0003032C(s32);
+void func_000303B0(s32, PSJSValueImpl *);
 s32 func_00031854(void);
 s32 func_00031884(void);
 s32 func_000328BC(void);
