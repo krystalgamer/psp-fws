@@ -4,6 +4,7 @@
   "func_00001208": "s32 func_00001208(void);",
   "func_00001284": "s32 func_00001284(void);",
   "func_000012D0": "s32 func_000012D0(InitModInfo *mod);",
+  "func_00001BB4": "M2C_UNK func_00001BB4(M2C_UNK, M2C_UNK, M2C_UNK);",
   "memset": "M2C_UNK memset(M2C_UNK, M2C_UNK, M2C_UNK);",
   "module_reboot_before": "s32 module_reboot_before(void);",
   "sceKernelApplicationType": "s32 sceKernelApplicationType(void);",
@@ -21,8 +22,8 @@
  },
  "types": {
   "InitModInfo": "typedef struct {\n    u32 unk0;\n    u32 unk4; /* base address */\n    u32 unk8; /* size */\n} InitModInfo; /* partial */",
-  "SceInitVshArgs": "typedef struct {\n    u32 size;\n    u32 unk4;\n    u32 unk8;\n    u32 unkC;\n    u32 unk10;\n    u32 unk14;\n    u32 unk18;\n    u32 unk1C;\n} SceInitVshArgs;",
-  "SceInitVshParam": "typedef struct {\n    u32 size; /* SceKernelLoadExecVSHParam */\n    u32 args;\n    void *argp;\n    const char *key;\n    u32 vshmainArgsSize;\n    void *vshmainArgs;\n    char *configFile;\n    u32 unk4;\n    u32 flags;\n    SceInitVshArgs defArgs;\n} SceInitVshParam;\ntypedef char chk_SceInitVshParam[(sizeof(SceInitVshParam) == 0x44) ? 1 : -1];",
+  "SceInitVshArgs": "typedef struct {\n    u32 size;\n    u32 unk4;\n    u32 unk8;\n#if FW_VERSION == 102 || FW_VERSION == 103\n    u32 unk8b;\n#endif\n    u32 unkC;\n    u32 unk10;\n    u32 unk14;\n    u32 unk18;\n#if FW_VERSION == 100\n    u32 unk1C;\n#endif\n} SceInitVshArgs;",
+  "SceInitVshParam": "typedef struct {\n    u32 size; /* SceKernelLoadExecVSHParam */\n    u32 args;\n    void *argp;\n    const char *key;\n    u32 vshmainArgsSize;\n    void *vshmainArgs;\n    char *configFile;\n    u32 unk4;\n    u32 flags;\n    SceInitVshArgs defArgs;\n} SceInitVshParam;\n#if FW_VERSION < 150\ntypedef char chk_SceInitVshParam[(sizeof(SceInitVshParam) == 0x44) ? 1 : -1];\n#endif",
   "SceSysmemPartitionInfo": "typedef struct {\n    u32 size;\n    u32 startAddr;\n    u32 memSize;\n    u32 attr;\n} SceSysmemPartitionInfo;"
  },
  "vars": {
