@@ -2,9 +2,49 @@
 #include "common.h"
 #include "semawm_decls.h"
 
-INCLUDE_ASM("nonmatchings/semawm", func_00000000);
+s32 func_00000000(u8 *p, u8 a, u8 b)
+{
+    s32 ret;
+    u8 *q;
+    s32 i;
+    u8 *z;
+    ret = -1;
+    q = p;
+    z = p;
+    for (i = 0; i < 8; i++)
+        z[i] = 0;
+    *q = 0x10;
+    q++;
+    *q = a;
+    q++;
+    *q = b;
+    q++;
+    ret = 8;
+    return ret;
+}
 
-INCLUDE_ASM("nonmatchings/semawm", func_000000D8);
+s32 func_000000D8(u8 *p, u8 c)
+{
+    s32 ret;
+    u8 *q;
+    ret = -1;
+    q = p;
+    if (*q != 0x10)
+        ret = -1;
+    else {
+        q++;
+        if (*q != c)
+            ret = -1;
+        else {
+            q++;
+            if (*q != 0)
+                ret = -1;
+            else
+                ret = 0;
+        }
+    }
+    return ret;
+}
 
 s32 sceSemawm_77C42467(void)
 {
@@ -87,9 +127,39 @@ void func_00004BEC(u8 *key, u8 *ks)
     func_00004690(k, ks);
 }
 
-INCLUDE_ASM("nonmatchings/semawm", func_00004CB4);
+void func_00004CB4(u8 *in, u8 *ks, u8 *out)
+{
+    s32 i;
+    u64 k;
+    u64 res;
+    k = 0;
+    for (i = 0; i < 8; i++) {
+        k <<= 8;
+        k |= in[i];
+    }
+    func_0000139C(k, &res, ks);
+    for (i = 0; i < 8; i++) {
+        out[7 - i] = res;
+        res >>= 8;
+    }
+}
 
-INCLUDE_ASM("nonmatchings/semawm", func_00004DE8);
+void func_00004DE8(u8 *in, u8 *ks, u8 *out)
+{
+    s32 i;
+    u64 k;
+    u64 res;
+    k = 0;
+    for (i = 0; i < 8; i++) {
+        k <<= 8;
+        k |= in[i];
+    }
+    func_00002CE0(k, &res, ks);
+    for (i = 0; i < 8; i++) {
+        out[7 - i] = res;
+        res >>= 8;
+    }
+}
 
 s32 func_00004F1C(u8 *out, u8 *key, u8 *in, u32 n)
 {
@@ -111,11 +181,64 @@ s32 func_00004FC0(u8 *out, u8 *key, u8 *in, u32 n)
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/semawm", func_00005064);
+s32 func_00005064(u8 *in, u8 *key, u8 *out, u8 *iv, u32 n)
+{
+    u32 j;
+    u32 i;
+    u8 blk[8];
+    u8 ks[0x80];
+    func_00004BEC(key, ks);
+    for (i = 0; i < 8; i++)
+        blk[i] = in[i] ^ iv[i];
+    func_00004CB4(blk, ks, out);
+    for (j = 1; j < n; j++) {
+        for (i = 0; i < 8; i++)
+            blk[i] = in[j * 8 + i] ^ out[j * 8 + i - 8];
+        func_00004CB4(blk, ks, out + j * 8);
+    }
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/semawm", func_000051F8);
+s32 func_000051F8(u8 *in, u8 *key, u8 *out, u8 *iv, u32 n)
+{
+    u32 j;
+    u8 blk[8];
+    u8 ks[0x80];
+    u32 i;
+    func_00004BEC(key, ks);
+    func_00004DE8(in, ks, blk);
+    for (i = 0; i < 8; i++)
+        out[i] = blk[i] ^ iv[i];
+    for (j = 1; j < n; j++) {
+        func_00004DE8(in + j * 8, ks, blk);
+        for (i = 0; i < 8; i++)
+            out[j * 8 + i] = blk[i] ^ in[j * 8 + i - 8];
+    }
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/semawm", func_00005390);
+s32 func_00005390(u8 *in, u8 *key, u8 *out, u8 *iv, u32 n)
+{
+    u32 j;
+    u32 i;
+    u8 blk[8];
+    u8 ks[0x80];
+    u8 save[2][8];
+    func_00004BEC(key, ks);
+    func_00004DE8(in, ks, blk);
+    for (i = 0; i < 8; i++)
+        save[0][i] = in[i];
+    for (i = 0; i < 8; i++)
+        out[i] = blk[i] ^ iv[i];
+    for (j = 1; j < n; j++) {
+        func_00004DE8(in + j * 8, ks, blk);
+        for (i = 0; i < 8; i++)
+            save[j & 1][i] = in[j * 8 + i];
+        for (i = 0; i < 8; i++)
+            out[j * 8 + i] = blk[i] ^ save[(j + 1) & 1][i];
+    }
+    return 0;
+}
 
 s32 module_start(SceSize args, void *argp)
 {
