@@ -910,7 +910,20 @@ s32 sceKernelModuleCount(void) {
     return D_00009694;
 }
 
-INCLUDE_ASM("nonmatchings/loadcorei", sceKernelGetModuleList);
+s32 sceKernelGetModuleList(u32 size, SceUID *list) {
+    SceModule *mod;
+
+    if (size < g_loadCore.regModCount) {
+        Kprintf("module.c:%s:size 0x%x < 0x%x\n", "sceKernelGetModuleList", size, g_loadCore.regModCount);
+        return 0x80020145;
+    }
+    for (mod = g_loadCore.registeredMods; mod != NULL; mod = mod->next)
+        *list++ = mod->modId;
+    return 0;
+}
+
+/* zero words after module.c's strings (start of the next object's .rodata?) */
+const u32 g_rodataPad[12] = { 0 };
 
 INCLUDE_ASM("nonmatchings/loadcorei", sceKernelDcacheWBinvAll);
 
