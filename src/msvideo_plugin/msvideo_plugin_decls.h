@@ -73,6 +73,65 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* a message of the CMsgQue ring buffer ("CMsgQue : Queue Full") */
+typedef struct CMsg {
+    s32 type;
+    s32 arg0;
+    s32 arg1;
+    s32 arg2;
+} CMsg;
+
+class CMsgQue {
+public:
+    s32 Push(CMsg *msg) __asm__("func_00023ED0");
+    u8 unk0[0x30];
+};
+
+/* owners of a CMsgQue: post-a-message methods (classes not identified yet) */
+class MsvQueOwner_18700 {
+public:
+    s32 Post_00021E98() __asm__("func_00021E98");
+    s32 Post_00021F38() __asm__("func_00021F38");
+    s32 Post_0002281C() __asm__("func_0002281C");
+    s32 Post_00025124() __asm__("func_00025124");
+    s32 Post_00022AE8(s32 a1) __asm__("func_00022AE8");
+    s32 Post_00022B24(s32 a1) __asm__("func_00022B24");
+    s32 Post_000234EC(s32 a1) __asm__("func_000234EC");
+    s32 Post_000242E8(s32 a1) __asm__("func_000242E8");
+    s32 Post_000251A0(s32 a1) __asm__("func_000251A0");
+    s32 Post_000251DC(s32 a1) __asm__("func_000251DC");
+    s32 Post_000234B0(s32 a1, s32 a2, s32 a3) __asm__("func_000234B0");
+    s32 Post_000242AC(s32 a1, s32 a2, s32 a3) __asm__("func_000242AC");
+    u8 unk0[0x14];
+    CMsgQue que;
+};
+
+class MsvQueOwner_30680 {
+public:
+    s32 Post_00030974(s32 a1) __asm__("func_00030974");
+    s32 Post_000309A8(s32 a1) __asm__("func_000309A8");
+    u8 unk0[0x14];
+    CMsgQue que;
+};
+
+class MsvQueOwner_32F68 {
+public:
+    s32 Post_000285D4(s32 a1) __asm__("func_000285D4");
+    s32 Post_00032F9C(s32 a1, s32 a2, s32 a3) __asm__("func_00032F9C");
+    s32 Post_00032FEC(s32 a1) __asm__("func_00032FEC");
+    s32 Post_00033090() __asm__("func_00033090");
+    s32 Post_000330CC(s32 a1, s32 a2) __asm__("func_000330CC");
+    s32 Post_00033114(s32 a1) __asm__("func_00033114");
+    s32 Post_000339D8(s32 a1, s32 a2) __asm__("func_000339D8");
+    s32 Post_00033A10(s32 a1) __asm__("func_00033A10");
+    u8 unk0[0x68];
+    CMsgQue que;
+    u8 unk98[0x36C - 0x98];
+    s32 enabled;
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_00047050 is data (vptr = label - 8 + 8) */
 class Class_00047050 : public paf::PhWidget {
 public:
@@ -3683,6 +3742,7 @@ typedef struct Arr_0000F1BC Arr_0000F1BC;
 typedef struct Arr_00019414 Arr_00019414;
 typedef struct Arr_00019454 Arr_00019454;
 typedef struct Arr_000208C0 Arr_000208C0;
+typedef struct CMsgQue CMsgQue;
 typedef struct Class_00047050 Class_00047050;
 typedef struct Class_00047120 Class_00047120;
 typedef struct Class_00047548 Class_00047548;
@@ -3849,6 +3909,9 @@ typedef struct Class_000A5430 Class_000A5430;
 typedef struct Class_000A5820 Class_000A5820;
 typedef struct Class_000A5848 Class_000A5848;
 typedef struct MessageDialog MessageDialog;
+typedef struct MsvQueOwner_18700 MsvQueOwner_18700;
+typedef struct MsvQueOwner_30680 MsvQueOwner_30680;
+typedef struct MsvQueOwner_32F68 MsvQueOwner_32F68;
 typedef struct PArr_0000F20C PArr_0000F20C;
 typedef struct PhApplication PhApplication;
 typedef struct PhButton PhButton;

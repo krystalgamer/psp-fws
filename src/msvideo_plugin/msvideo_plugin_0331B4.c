@@ -133,9 +133,37 @@ s32 func_0003398C(struct Unk_func_0003398C_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_000339D8);
+#if FW_VERSION < 201
+// symbol: func_000339D8
 
+s32 MsvQueOwner_32F68::Post_000339D8(s32 a1, s32 a2) {
+    CMsg msg;
+
+    msg.type = 9;
+    msg.arg0 = a1;
+    msg.arg1 = a2;
+    que.Push(&msg);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_000339D8);
+#endif
+
+#if FW_VERSION < 201
+// symbol: func_00033A10
+s32 MsvQueOwner_32F68::Post_00033A10(s32 a1) {
+    CMsg msg;
+
+    msg.type = 10;
+    msg.arg0 = a1;
+    que.Push(&msg);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00033A10);
 #endif
 

@@ -82,9 +82,26 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_00030818);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_000308F0);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_00030974);
+// symbol: func_00030974
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_000309A8);
+s32 MsvQueOwner_30680::Post_00030974(s32 a1) {
+    CMsg msg;
+
+    msg.type = 1;
+    msg.arg0 = a1;
+    que.Push(&msg);
+    return 0;
+}
+
+// symbol: func_000309A8
+s32 MsvQueOwner_30680::Post_000309A8(s32 a1) {
+    CMsg msg;
+
+    msg.type = 2;
+    msg.arg0 = a1;
+    que.Push(&msg);
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201
