@@ -658,6 +658,12 @@ static inline u32 pspGetGp(void) {
     asm volatile("move %0, $gp" : "=r"(gp));
     return gp;
 }
+static inline u32 pspSetGp(u32 gp) {
+    u32 old;
+    asm volatile("move %0, $gp" : "=r"(old));
+    asm volatile("move $gp, %0" : : "r"(gp));
+    return old;
+}
 s32 sceAtaAccessDataPort(SceAtaDrive *drive, u32 timeout, s32 mode, u32 size);
 s32 sceAtaAhbEnableIntr(u32 mask);
 s32 sceAtaCheckPacketCmdComplete(SceAtaDrive *drive, s32 a1);
@@ -777,7 +783,11 @@ s32 sceUmdManGpioIntrStart(void);
 void sceUmdManGpioIntrStop(void);
 void sceUmdManIsDvdDrive(void);
 void sceUmdManIsUmdDrive(void);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceUmdManLPNAssertWakeup(void);
+#else
 void sceUmdManLPNAssertWakeup(void);
+#endif
 s32 sceUmdManLPNCreateCmd(s32 cmd, SceUmdDrive *drive, void *param);
 u32 *sceUmdManLPNGetVersion(void);
 void sceUmdManLPNNegateWakeup(void);

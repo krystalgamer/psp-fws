@@ -8518,9 +8518,22 @@ s32 func_00008D8C(struct Unk_func_00008D8C_0 *arg0, struct Unk_func_00008D8C_1 *
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceUmdManLPNAssertWakeup(void) {
+    s32 intr = sceKernelCpuSuspendIntr();
+
+    while ((sceGpioPortRead() & 0x2000000) == 0)
+        sceGpioPortSet(0x2000000);
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManLPNAssertWakeup);
-#else
+#endif
+
+#if FW_VERSION < 150
 void sceUmdManLPNAssertWakeup(void) {
     sceUmdAssertLeptonWakeup();
 }
@@ -9844,9 +9857,25 @@ s32 func_0000B620(void) {
     return func_0000D2E8();
 }
 
-INCLUDE_ASM("nonmatchings/umdman", sceUmdManGetDiscInfo);
+s32 sceUmdManGetDiscInfo(void *info) {
+    s32 ret = 0;
 
-INCLUDE_ASM("nonmatchings/umdman", sceUmdManGetDiscInfo4VSH);
+    if (info == NULL)
+        return 0x80010016;
+    if (sceAtaIsDvdDrive() == 0)
+        ret = func_0000C79C(info);
+    return ret;
+}
+
+s32 sceUmdManGetDiscInfo4VSH(void *info) {
+    s32 ret = 0;
+
+    if (info == NULL)
+        return 0x80010016;
+    if (sceAtaIsDvdDrive() == 0)
+        ret = func_0000C808(info);
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/umdman", func_0000B714);
 
@@ -10027,9 +10056,25 @@ s32 sceUmdManRegisterImposeCallBack(s32 cb, s32 arg) {
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManRegisterImposeCallBack);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/umdman", sceUmdManUnRegisterImposeCallBack);
+#if FW_VERSION == 150
+s32 sceUmdManUnRegisterImposeCallBack(void) {
+    s32 intr;
 
+    Kprintf("%s:%s()\n", "fordvd.c", "sceUmdManUnRegisterImposeCallBack");
+    intr = sceKernelCpuSuspendIntr();
+    D_00019B48 = 0;
+    D_00019B4C = 0;
+    D_00019B50 = 0;
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/umdman", sceUmdManUnRegisterImposeCallBack);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/umdman", func_0000C5D4);
 
 INCLUDE_ASM("nonmatchings/umdman", func_0000C79C);
