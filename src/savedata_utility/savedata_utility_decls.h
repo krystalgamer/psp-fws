@@ -211,14 +211,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_00024FA8 is data (vptr = label - 8 + 8) */
-class Class_00024FA8 {
-public:
-    virtual ~Class_00024FA8();
-};
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV16Class_00024FA8_2 is data (vptr = label - 8 + 8) */
 class Class_00024FA8_2 {
 public:
@@ -418,6 +410,21 @@ public:
 class Class_00025348 {
 public:
     virtual ~Class_00025348();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00024FA8 is data (vptr = label - 8 + 8) */
+class Class_00024FA8 : public Class_00025348 {
+public:
+    u8 pad4[0x4C];
+    UnkPolyObj *unk50;
+    s32 unk54;
+    UnkPolyObj *unk58;
+    UnkPolyObj *unk5C;
+    char *unk60;
+    s32 unk64;
+    virtual ~Class_00024FA8();
 };
 #endif
 
@@ -1338,6 +1345,13 @@ struct Class_00024F10 {
 };
 struct Class_00024FA8 {
     void *vptr;
+    u8 pad4[0x4C];
+    UnkPolyObj *unk50;
+    s32 unk54;
+    UnkPolyObj *unk58;
+    UnkPolyObj *unk5C;
+    char *unk60;
+    s32 unk64;
 };
 struct Class_00024FA8_2 {
     void *vptr;
