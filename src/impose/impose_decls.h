@@ -148,6 +148,7 @@ s32 func_000001FC(s32);
 #endif
 s32 func_000004C4(void);
 s32 func_0000070C(void);
+s32 func_00000DFC(s32 arg0);
 s32 func_000012B8(void);
 void func_000012E4(void);
 s32 func_00001324(s32, s32, s32, s32);

@@ -2513,9 +2513,21 @@ INCLUDE_ASM("nonmatchings/impose", func_000042F0);
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/impose", func_000043F8);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_0000447C(s32 arg0, s32 arg1) {
+    if (!(G_IMPOSE->unk50 & 2)) {
+        func_00000DFC(1);
+    }
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/impose", func_0000447C);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/impose", func_000044B8);
 #endif
 

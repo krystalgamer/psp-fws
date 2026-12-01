@@ -6,6 +6,7 @@
   "func_000001FC": "#if FW_VERSION == 352\ns32 func_000001FC(s32);\n#endif",
   "func_000004C4": "s32 func_000004C4(void);",
   "func_0000070C": "s32 func_0000070C(void);",
+  "func_00000DFC": "s32 func_00000DFC(s32 arg0);",
   "func_000012B8": "s32 func_000012B8(void);",
   "func_000012E4": "void func_000012E4(void);",
   "func_00001324": "s32 func_00001324(s32, s32, s32, s32);",
