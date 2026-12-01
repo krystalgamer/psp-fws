@@ -404,7 +404,25 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", _ZNK15psjsstring_impl7compareEPKS_);
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00031A20);
 #endif
 
-INCLUDE_ASM("nonmatchings/paf_02E9DC", _ZN10psjsstringC1EPKt);
+psjsstring::psjsstring(unsigned short const *s) {
+    s32 len = 0;
+
+    if (s != 0) {
+        len = func_00031DB0((s32) s);
+    } else {
+        s = D_00170848;
+    }
+    psjsstring_impl *p = (psjsstring_impl *) func_00031CC0(0xC);
+    func_00031878(p, s, len);
+    impl = p;
+    if (p != 0) {
+        p->refCount++;
+        if (p->str == 0) {
+            p->DecRef();
+            impl = 0;
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002F470);
 
@@ -414,8 +432,8 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00031C1C);
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002F5B8);
 #endif
 
-void func_00031CC0(u32 arg0) {
-    ::PSJS_Malloc((unsigned int) (arg0));
+void *func_00031CC0(u32 arg0) {
+    return (void *) ::PSJS_Malloc((unsigned int) (arg0));
 }
 
 s32 func_00031CDC(s32 *arg0) {
@@ -430,8 +448,8 @@ void func_00031D14(void* arg0) {
     ::PSJS_Free((void*) (arg0));
 }
 
-void func_00031D30(u32 arg0) {
-    ::PSJS_Malloc((unsigned int) (arg0));
+void *func_00031D30(u32 arg0) {
+    return (void *) ::PSJS_Malloc((unsigned int) (arg0));
 }
 
 void func_00031D4C(void* arg0) {
@@ -664,7 +682,23 @@ PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const &ctx, float f) {
 INCLUDE_ASM("nonmatchings/paf_02E9DC", _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf);
 #endif
 
+#if FW_VERSION < 200
+PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const &ctx, psjsstring const &s) {
+    PSJSValueImpl *v = 0;
+    s32 c = *(s32 *) &ctx;
+
+    if (c != 0) {
+        v = (PSJSValueImpl *) func_000331AC(c + 8);
+        if (v != 0) {
+            v->str = new (func_00031D30(4)) psjsstring(s);
+            v->type = 8;
+        }
+    }
+    return v;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextRK10psjsstring);
+#endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_02E9DC", _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextRK10psjsvector);

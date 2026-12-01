@@ -322,3 +322,4 @@ func_00055C64 = 0x00055C64; // type:func
 func_00055CD8_h = 0x00055CD8; // type:func
 func_00055D54 = 0x00055D54; // type:func
 func_0005268C = 0x0005268C; // type:func
+_Z13func_0003E844i = 0x00042458; // type:func

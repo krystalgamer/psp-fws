@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* cflags: -O2 -fno-merge-constants */
 #include "common.h"
 #include "paf_decls.h"
 
@@ -31,6 +32,8 @@ s32 paf::PhWidget::WidgetType() {
 }
 
 INCLUDE_RODATA("nonmatchings/paf_0D6370", D_00199AF8);
+
+__asm__(".globl _ZTVN3paf7PhTimerE\n_ZTVN3paf7PhTimerE = D_00199AF8 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/paf_0D6370", D_00199B08);
 
@@ -295,15 +298,40 @@ INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D94E0);
 
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D9580);
 
+#if FW_VERSION == 100
+void paf::PhWidget::ShowFade(float t, bool b, int n) {
+    *((u8 *) this + 0x1FE) = 1;
+    if (b) {
+        *((u8 *) this + 0x1FF) = 1;
+    }
+    UpdateCameras();
+    PhWidgetFade *fade = (PhWidgetFade *) ((u8 *) this + 0x90);
+    fade->start = *(float *) ((u8 *) this + 0x208);
+    fade->flag = b;
+    fade->target = 1.0f;
+    scePaf_DDA68BE8(this, 0x1000003, t, 0.0f, n, (void *) func_000D9498, fade);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget8ShowFadeEfbi);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget8HideFadeEfbi);
 
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget7SetAnimEiffiRK4vec4);
 
-INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget11SetIntervalEifPFvPS0_PNS_7PhTimerEiPvES4_);
+int paf::PhWidget::SetInterval(int id, float t, void (*cb)(paf::PhWidget*, paf::PhTimer*, int, void*), void *data) {
+    paf::PhTimer timer;
 
-INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget10SetTimeoutEifPFvPS0_PNS_7PhTimerEiPvES4_);
+    func_000D5D14(&timer, 0x100, t, 0.0f);
+    return func_000C84B4(this, id, &timer, cb, data);
+}
+
+int paf::PhWidget::SetTimeout(int id, float t, void (*cb)(paf::PhWidget*, paf::PhTimer*, int, void*), void *data) {
+    paf::PhTimer timer;
+
+    func_000D5D14(&timer, 0, t, 0.0f);
+    return func_000C84B4(this, id, &timer, cb, data);
+}
 
 int paf::PhWidget::SetStyle(int id, bool v) {
     int r = 0;

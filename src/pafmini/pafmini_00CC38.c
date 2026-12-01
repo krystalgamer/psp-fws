@@ -1,5 +1,6 @@
 /* lang: c++ */
-/* cflags: -Os */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "pafmini_decls.h"
 
@@ -95,7 +96,21 @@ INCLUDE_ASM("nonmatchings/pafmini_00CC38", _ZN3paf6ModuleC1EPKcS2_i);
 INCLUDE_ASM("nonmatchings/pafmini_00CC38", func_0000EEF4);
 #endif
 
-INCLUDE_ASM("nonmatchings/pafmini_00CC38", _ZN3paf6ModuleD1Ev);
+paf::Module::~Module() {
+    sceKernelWaitSema(D_000E15B8, 1, 0);
+    u8 *impl = *(u8 **) this;
+    if (--*(s32 *) (impl + 0x1C) == 0) {
+        func_0000DDF4((s32) &D_000E15AC, (s32) impl);
+        sceKernelSignalSema(D_000E15B8, 1);
+        s32 p = *(s32 *) this;
+        if (p != 0) {
+            func_0000D644((void *) p);
+            operator delete((void *) p);
+        }
+    } else {
+        sceKernelSignalSema(D_000E15B8, 1);
+    }
+}
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_00CC38", scePaf_78219D10);
@@ -121,7 +136,22 @@ INCLUDE_RODATA("nonmatchings/pafmini_00CC38", D_000D1A0C);
 INCLUDE_RODATA("nonmatchings/pafmini_00CC38", D_000D1A24);
 #endif
 
+#if FW_VERSION < 250
+void *paf::Module::GetInterface(int id) const {
+    PafMapRef it(0);
+    PafMapRef tmp;
+
+    func_0000C528((s32 *) &tmp, (s32) (*(u8 **) this + 0x10), (s32) &id);
+    it = tmp;
+    if (it.node != 0) {
+        return (void *) it.node[4];
+    }
+    sce_paf_private_printf("Error: interface version %d not found.\n", id);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00CC38", _ZNK3paf6Module12GetInterfaceEi);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00CC38", func_0000DC68);
 
