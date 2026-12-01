@@ -25,6 +25,8 @@ INCLUDE_ASM("nonmatchings/paf_152_tail", func_00167DF8);
 
 INCLUDE_ASM("nonmatchings/paf_152_tail", func_0010EF1C);
 
+INCLUDE_ASM("nonmatchings/paf_152_tail", func_0010EF6C);
+
 INCLUDE_ASM("nonmatchings/paf_152_tail", func_00120F20);
 
 INCLUDE_ASM("nonmatchings/paf_152_tail", func_00120F78);

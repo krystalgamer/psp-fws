@@ -59,6 +59,8 @@ s32 func_00156A94(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_00156AE4);
 
+INCLUDE_ASM("nonmatchings/paf_155D20", func_00156D34);
+
 s32 func_00156D54(struct Unk_func_00156D54_0 *arg0) {
     s32 var_v0;
 
@@ -358,6 +360,8 @@ INCLUDE_ASM("nonmatchings/paf_155D20", func_001591AC);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_00159390);
 
+INCLUDE_ASM("nonmatchings/paf_155D20", func_001593E4);
+
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015941C);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_00159454);
@@ -390,6 +394,8 @@ INCLUDE_ASM("nonmatchings/paf_155D20", func_00159A00);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_00159A6C);
 
+INCLUDE_ASM("nonmatchings/paf_155D20", func_00159AA8);
+
 INCLUDE_ASM("nonmatchings/paf_155D20", func_00159B20);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_00159B90);
@@ -409,6 +415,8 @@ INCLUDE_ASM("nonmatchings/paf_155D20", func_0015A0E4);
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015A118);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015A150);
+
+INCLUDE_ASM("nonmatchings/paf_155D20", func_0015A1A8);
 
 INCLUDE_ASM("nonmatchings/paf_155D20", func_0015A1C8);
 

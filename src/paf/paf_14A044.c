@@ -223,6 +223,8 @@ INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_memalign2);
 
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/paf_14A044", func_00107CE8);
+
+INCLUDE_ASM("nonmatchings/paf_14A044", func_00107D7C);
 #endif
 
 #if FW_VERSION >= 250
@@ -1470,6 +1472,8 @@ INCLUDE_ASM("nonmatchings/paf_14A044", func_0015406C);
 INCLUDE_ASM("nonmatchings/paf_14A044", func_001541D4);
 
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0015432C);
+
+INCLUDE_ASM("nonmatchings/paf_14A044", func_00154564);
 
 s32 func_00154584(struct Unk_func_00154584_0 *arg0) {
     s32 var_v0;

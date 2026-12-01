@@ -136,6 +136,8 @@ void func_00159A00( int mask, int bits )
 
 INCLUDE_ASM("nonmatchings/paf_lib3_gmo_context", func_00159A6C);
 
+INCLUDE_ASM("nonmatchings/paf_lib3_gmo_context", func_001584A0);
+
 void func_00159B20( const rect *offs )
 {
  SceGmoContext *c = &D_001D77B0 ;

@@ -100,6 +100,8 @@ INCLUDE_ASM("nonmatchings/paf_280_gmo_material", func_00156A94);
 
 INCLUDE_ASM("nonmatchings/paf_280_gmo_material", func_00156AE4);
 
+INCLUDE_ASM("nonmatchings/paf_280_gmo_material", func_00156A68);
+
 INCLUDE_ASM("nonmatchings/paf_280_gmo_material", func_00156D54);
 
 INCLUDE_ASM("nonmatchings/paf_280_gmo_material", func_00156D68);

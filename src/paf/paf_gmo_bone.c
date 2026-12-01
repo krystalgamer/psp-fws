@@ -186,9 +186,13 @@ void func_001541D4( SceGmoBone *bone, SceGmoModel *model, const int *indices, in
 
 INCLUDE_ASM("nonmatchings/paf_gmo_bone", func_0015432C);
 
+INCLUDE_ASM("nonmatchings/paf_gmo_bone", func_00110C60);
+
 INCLUDE_ASM("nonmatchings/paf_gmo_bone", func_00154584);
 
 INCLUDE_ASM("nonmatchings/paf_gmo_bone", func_00154598);
+
+INCLUDE_ASM("nonmatchings/paf_gmo_bone", func_00110D5C);
 
 INCLUDE_ASM("nonmatchings/paf_gmo_bone", func_00154718);
 

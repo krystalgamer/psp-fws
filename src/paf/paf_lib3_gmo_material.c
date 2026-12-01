@@ -136,6 +136,8 @@ INCLUDE_ASM("nonmatchings/paf_lib3_gmo_material", func_00156A94);
 
 INCLUDE_ASM("nonmatchings/paf_lib3_gmo_material", func_00156AE4);
 
+INCLUDE_ASM("nonmatchings/paf_lib3_gmo_material", func_001556E4);
+
 INCLUDE_ASM("nonmatchings/paf_lib3_gmo_material", func_00156D54);
 
 INCLUDE_ASM("nonmatchings/paf_lib3_gmo_material", func_00156D68);
@@ -304,42 +306,37 @@ INCLUDE_RODATA("nonmatchings/paf_lib3_gmo_material", D_001A1FD8);
 INCLUDE_RODATA("nonmatchings/paf_lib3_gmo_material", D_001A1FDC);
 
 INCLUDE_RODATA("nonmatchings/paf_lib3_gmo_material", D_001A1FE0);
+#endif
 
 #if FW_VERSION == 270
-
 INCLUDE_RODATA("nonmatchings/paf_lib3_gmo_material", D_0019FAA0);
-
 #endif
-#if FW_VERSION == 271
 
+#if FW_VERSION == 271
 INCLUDE_RODATA("nonmatchings/paf_lib3_gmo_material", D_001A0A70);
-
 #endif
 
 #if FW_VERSION == 270
-
 INCLUDE_RODATA("nonmatchings/paf_lib3_gmo_material", D_0019FABC);
-
 #endif
+
 #if FW_VERSION == 271
-
 INCLUDE_RODATA("nonmatchings/paf_lib3_gmo_material", D_001A0A8C);
-
 #endif
 
+#if FW_VERSION >= 270 && FW_VERSION < 280
 INCLUDE_RODATA("nonmatchings/paf_lib3_gmo_material", D_001A2030);
+#endif
 
 #if FW_VERSION == 270
-
 INCLUDE_RODATA("nonmatchings/paf_lib3_gmo_material", D_0019FAF0);
-
 #endif
+
 #if FW_VERSION == 271
-
 INCLUDE_RODATA("nonmatchings/paf_lib3_gmo_material", D_001A0AC0);
-
 #endif
 
+#if FW_VERSION >= 270 && FW_VERSION < 280
 INCLUDE_RODATA("nonmatchings/paf_lib3_gmo_material", D_001A209C);
 
 INCLUDE_ASM("nonmatchings/paf_lib3_gmo_material", func_00157950);

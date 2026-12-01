@@ -585,6 +585,8 @@ void func_0011A0B8(const int *matrix)
 
 INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A204);
 
+INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A2D8);
+
 INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A3BC);
 
 void func_0015E5D8(void)
