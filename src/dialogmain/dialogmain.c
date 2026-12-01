@@ -499,7 +499,9 @@ void func_00001238(void) {
     sce_paf_private_acosf();
 }
 
-INCLUDE_ASM("nonmatchings/dialogmain", func_00001254);
+s32 func_00001254(s32 a, ...) {
+    return 0;
+}
 
 void func_00001280(void) {
     sce_paf_private_strcpy();

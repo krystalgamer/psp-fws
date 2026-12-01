@@ -359,6 +359,7 @@ s32 func_000011EC(s32, s32);
 void func_00001200(void);
 void func_0000121C(void);
 void func_00001238(void);
+s32 func_00001254(s32 a, ...);
 void func_00001280(void);
 void func_0000129C(void);
 void func_000012B8(void);

@@ -141,7 +141,9 @@ s32 func_0004BD10(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004BD18);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004BF34);
+void func_0004BF34(s32 *arg0) {
+    *arg0 = 0;
+}
 
 void func_0004BF3C(s32 *arg0) {
     *arg0 = 0;

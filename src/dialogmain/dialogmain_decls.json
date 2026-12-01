@@ -36,6 +36,7 @@
   "func_00001200": "void func_00001200(void);",
   "func_0000121C": "void func_0000121C(void);",
   "func_00001238": "void func_00001238(void);",
+  "func_00001254": "s32 func_00001254(s32 a, ...);",
   "func_00001280": "void func_00001280(void);",
   "func_0000129C": "void func_0000129C(void);",
   "func_000012B8": "void func_000012B8(void);",
