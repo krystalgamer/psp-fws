@@ -9,7 +9,44 @@
 #include "common.h"
 #include "exceptionman_decls.h"
 
+#if FW_VERSION < 150
+/* the vector-code end label: same address as the default handler, a distinct symbol in the original */
+extern char excVecEnd[] __asm__("func_000006F8");
+
+s32 module_bootstart(void) {
+    s32 intr = func_00000A80();
+    s32 i;
+    u32 *src;
+    u32 *end;
+    u32 *dst;
+    s32 v;
+
+    for (i = 0; i < 32; i++)
+        ExcepManCB.hdlr2[i] = NULL;
+    ExcepManCB.defaultHdlr = NULL;
+    func_000004E8();
+    asm volatile("ctc0 $0, $25");
+    func_000005C0(&ExcepManCB);
+    dst = (u32 *)0xBFC00000;
+    asm volatile("mfc0 %0, $22" : "=r"(v));
+    if (v == 1) {
+        dst = (u32 *)((u8 *)dst + ((u32)excVecEnd - (u32)func_000006B8));
+        src = (u32 *)func_000006C8;
+        end = (u32 *)func_000006D8;
+    } else {
+        src = (u32 *)func_000006B8;
+        end = (u32 *)excVecEnd;
+    }
+    for (; src < end; src++, dst++)
+        *dst = *src;
+    sceKernelRegisterDefaultExceptionHandler((SceExceptionHandler *)func_000006F8);
+    func_00000B20();
+    func_00000AAC(intr);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/exceptionman", module_bootstart);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/exceptionman", sceKernelRegisterPriorityExceptionHandler);
