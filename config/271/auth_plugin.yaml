@@ -56,6 +56,7 @@ segments:
       - { start: 0xA0, type: asm, name: init, linker_section: .init }
       - [0xC4, c, auth_plugin]
       - [0x1DC, c, auth_plugin_main]
+      - [0x22CC, c, auth_plugin_1494]
       - [0x2500, c, auth_plugin_str]
       - [0x26F8, c, auth_plugin_crtend]
       - { start: 0x2750, type: asm, name: fini, linker_section: .fini }
