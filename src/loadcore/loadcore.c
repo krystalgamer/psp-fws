@@ -226,9 +226,56 @@ INCLUDE_ASM("nonmatchings/loadcore", func_000002CC);
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/loadcore", func_00000214);
+#endif
 
+#if FW_VERSION == 150
+extern SceSysCallEntryTable *D_000075AC;
+
+static inline SceSysCallEntryTable *allocSysEnt(void) {
+    SceSysCallEntryTable *ent;
+
+    if (D_000075A8 != NULL) {
+        ent = D_000075A8;
+        D_000075A8 = ent->next;
+    } else {
+        ent = sceKernelAllocHeapMemory(func_000020A0(), sizeof(SceSysCallEntryTable));
+    }
+    return ent;
+}
+
+s32 func_00000368(s32 numEntries) {
+    SceSysCallEntryTable *cur;
+    SceSysCallEntryTable *ent;
+
+    for (cur = D_000075AC; cur != NULL; cur = cur->next) {
+        if ((cur->inUse & 1) == 0) {
+            if (cur->numEntries == numEntries) {
+                cur->inUse |= 1;
+                return cur->startAddr;
+            }
+            if (cur->numEntries > numEntries) {
+                ent = allocSysEnt();
+                ent->inUse = 0;
+                ent->startAddr = cur->startAddr + (u16)numEntries;
+                ent->next = cur->next;
+                ent->numEntries = cur->numEntries - numEntries;
+                cur->inUse |= 1;
+                cur->numEntries = numEntries;
+                cur->next = ent;
+                return cur->startAddr;
+            }
+        }
+    }
+    Kprintf("systable.c:%s:Automatic SyscallTable grow needed\n", "AllocSysTable");
+    return 0x80020001;
+}
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/loadcore", func_00000368);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/loadcore", func_00000480);
 #endif
 
@@ -1266,7 +1313,56 @@ INCLUDE_ASM("nonmatchings/loadcore", func_00002E18);
 INCLUDE_ASM("nonmatchings/loadcore", func_00002260);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 152
+static inline s32 libNameCmp(SceResidentLibrary *lib, SceStubLibrary *stub) {
+    return func_00005338(stub->libName, lib->libName);
+}
+
+static inline s32 libVersionCmp(SceResidentLibrary *lib, SceStubLibrary *stub) {
+    return lib->version - stub->version;
+}
+
+static inline s32 stubListHas(SceStubLibrary *list, SceStubLibrary *stub) {
+    for (; list != NULL; list = list->next) {
+        if (list->unk20 == stub->unk20)
+            return 1;
+    }
+    return 0;
+}
+
+s32 func_00002410(SceStubLibrary *stub) {
+    SceResidentLibrary *lib;
+
+    for (lib = g_loadCore.registeredLibs; lib != NULL; lib = lib->next) {
+        if (lib->attribute & 1)
+            continue;
+        if (libNameCmp(lib, stub) != 0)
+            continue;
+        if (libVersionCmp(lib, stub) < 0)
+            continue;
+        if (lib->unk20 != 0) {
+            if (stub->unk28 == 0)
+                continue;
+        } else if (stub->unk28 != 0) {
+            if ((lib->attribute & 0x4000) == 0)
+                continue;
+        }
+        if (stubListHas(lib->stubs, stub)) {
+            Kprintf("loadcore.c:%s:Warning: add libstub 0x%p twice\n", "aLinkLibEntries", stub);
+            return 0;
+        }
+        func_00002260(stub, lib);
+        stub->next = lib->stubs;
+        lib->stubs = stub;
+        sceKernelIcacheClearAll();
+        sceKernelDcacheWBinvAll();
+        return 0;
+    }
+    return 0x80020001;
+}
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/loadcore", func_00002410);
 #endif
 
@@ -2002,9 +2098,61 @@ INCLUDE_RODATA("nonmatchings/loadcore", D_00007DD8);
 INCLUDE_ASM("nonmatchings/loadcore", sceKernelReleaseModule);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/loadcore", sceKernelGetModuleListWithAlloc);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+SceUID sceKernelGetModuleListWithAlloc(u32 *modCount) {
+    SceModule *mod;
+    SceUID *list;
+    SceUID blkId;
+    s32 intr;
+    u32 count;
 
+    if (modCount == NULL)
+        return 0x8002006A;
+    intr = func_0000665C();
+    count = g_loadCore.regModCount;
+    *modCount = count;
+    blkId = sceKernelAllocPartitionMemory(1, "SceModmgrModuleList", 1, count * sizeof(SceUID), 0);
+    if (blkId > 0) {
+        list = sceKernelGetBlockHeadAddr(blkId);
+        for (mod = g_loadCore.registeredMods; mod != NULL; mod = mod->next)
+            *list++ = mod->modId;
+    }
+    func_00006688(intr);
+    return blkId;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/loadcore", sceKernelGetModuleListWithAlloc);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceKernelGetModuleIdListForKernel(SceUID *list, u32 size, u32 *count, u32 userModsOnly) {
+    SceModule *mod;
+    u32 n = 0;
+    s32 intr;
+
+    if (list == NULL)
+        return 0x8002006A;
+    if (count == NULL)
+        return 0x8002006A;
+    intr = func_0000665C();
+    for (mod = g_loadCore.registeredMods; mod != NULL; mod = mod->next) {
+        if ((userModsOnly & 1) && !(mod->status & 0x100)) {
+            Kprintf("module.c:%s:skip kernel module\n", "sceKernelGetModuleIdListForKernel");
+            continue;
+        }
+        if (n * 4 < size)
+            *list++ = mod->modId;
+        n++;
+    }
+    *count = n;
+    func_00006688(intr);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/loadcore", sceKernelGetModuleIdListForKernel);
 #endif
 
@@ -2047,10 +2195,60 @@ INCLUDE_RODATA("nonmatchings/loadcore", D_000073F8);
 INCLUDE_RODATA("nonmatchings/loadcore", D_00007418);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/loadcore", sceKernelGetModuleFromUID);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern char D_000073F8[];
+extern char D_00007418[];
 
-INCLUDE_ASM("nonmatchings/loadcore", sceKernelDeleteModule);
+static inline SceModule *findModuleByUIDLocked(SceUID uid) {
+    SceModule *mod;
+    s32 intr;
+
+    intr = func_0000665C();
+    for (mod = g_loadCore.registeredMods; mod != NULL; mod = mod->next) {
+        if (mod->modId == uid || mod->secId == uid) {
+            func_00006688(intr);
+            return mod;
+        }
+    }
+    func_00006688(intr);
+    Kprintf(D_000073F8, D_00007418, uid);
+    return NULL;
+}
+
+SceModule *sceKernelGetModuleFromUID(SceUID uid) {
+    SceSysmemUidCB *cb;
+    SceModule *mod;
+    s32 intr;
+    s32 ret;
+
+    intr = func_0000665C();
+    ret = sceKernelGetUIDcontrolBlockWithType(uid, g_ModuleType, &cb);
+    if (ret < 0) {
+        mod = findModuleByUIDLocked(uid);
+        if (mod == NULL)
+            Kprintf("module.c:%s:failed: uid[0x%08x] ret=0x%08x\n", "sceKernelGetModuleFromUID", uid, ret);
+    } else {
+        mod = (SceModule *)((u8 *)cb + g_ModuleType->size * 4);
+    }
+    func_00006688(intr);
+    return mod;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/loadcore", sceKernelGetModuleFromUID);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
+s32 sceKernelDeleteModule(SceModule *mod) {
+    s32 intr;
+    s32 ret;
+
+    intr = func_0000665C();
+    ret = sceKernelDeleteUID(mod->modId);
+    func_00006688(intr);
+    return ret;
+}
 
 void *sceKernelCreateAssignModule(void *arg0) {
     SceModule *temp_v0;
@@ -2094,7 +2292,37 @@ INCLUDE_ASM("nonmatchings/loadcore", sceKernelRegisterModule);
 INCLUDE_ASM("nonmatchings/loadcore", sceKernelReleaseModule);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+static inline SceModule *findModuleByName(const char *name) {
+    SceModule *mod;
+    SceModule *found = NULL;
+    SceUID maxId = 0;
+    SceUID prev;
+
+    /* permuter: the self-copy makes maxId start as a copy of found's zero register */
+    prev = maxId;
+    maxId = prev;
+    for (mod = g_loadCore.registeredMods; mod != NULL; mod = mod->next) {
+        if (func_00005338(name, mod->modName) == 0 && maxId < mod->modId) {
+            maxId = mod->modId;
+            found = mod;
+        }
+    }
+    return found;
+}
+
+SceModule *sceKernelFindModuleByName(const char *name) {
+    s32 intr;
+    SceModule *mod;
+
+    intr = func_0000665C();
+    mod = findModuleByName(name);
+    func_00006688(intr);
+    return mod;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/loadcore", sceKernelFindModuleByName);
 #endif
 
@@ -2518,7 +2746,15 @@ void sceKernelDeleteModule(SceModule *mod) {
 #endif
 
 #if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/loadcore", sceKernelDeleteModule);
+s32 sceKernelDeleteModule(SceModule *mod) {
+    s32 intr;
+    s32 ret;
+
+    intr = func_0000665C();
+    ret = sceKernelDeleteUID(mod->modId);
+    func_00006688(intr);
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 150

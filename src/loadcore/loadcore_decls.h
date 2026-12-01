@@ -400,7 +400,11 @@ s32 sceKernelCreateUIDtype(const char *name, s32 size, void *funcTable, void *pa
 s32 sceKernelDcacheWBinvAll(void);
 void sceKernelDcacheWritebackInvalidateAll(void);
 s32 sceKernelDcacheWritebackInvalidateRange(void *, u32);
+#if FW_VERSION < 150
 void sceKernelDeleteModule(SceModule *mod);
+#else
+s32 sceKernelDeleteModule(SceModule *mod);
+#endif
 M2C_UNK sceKernelDeleteUID(s32);
 SceModule *sceKernelFindModuleByAddress(u32 addr);
 SceModule *sceKernelFindModuleByName(const char *name);

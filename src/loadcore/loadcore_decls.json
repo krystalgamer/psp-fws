@@ -118,7 +118,7 @@
   "sceKernelDcacheWBinvAll": "s32 sceKernelDcacheWBinvAll(void);",
   "sceKernelDcacheWritebackInvalidateAll": "void sceKernelDcacheWritebackInvalidateAll(void);",
   "sceKernelDcacheWritebackInvalidateRange": "s32 sceKernelDcacheWritebackInvalidateRange(void *, u32);",
-  "sceKernelDeleteModule": "void sceKernelDeleteModule(SceModule *mod);",
+  "sceKernelDeleteModule": "#if FW_VERSION < 150\nvoid sceKernelDeleteModule(SceModule *mod);\n#else\ns32 sceKernelDeleteModule(SceModule *mod);\n#endif",
   "sceKernelDeleteUID": "M2C_UNK sceKernelDeleteUID(s32);",
   "sceKernelFindModuleByAddress": "SceModule *sceKernelFindModuleByAddress(u32 addr);",
   "sceKernelFindModuleByName": "SceModule *sceKernelFindModuleByName(const char *name);",
