@@ -2,6 +2,7 @@
 /* cflags[271]: -O2 -frename-registers -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
+/* cflags[152]: -O2 -frename-registers -mext */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "k1.h"
@@ -1235,7 +1236,33 @@ s32 scePowerSetCpuClockFrequency(s32 freq) {
     setK1(oldK1);
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION == 152
+s32 scePowerSetCpuClockFrequency(s32 freq) {
+    s32 intr;
+    u32 oldK1;
+
+    if (freq <= 0 || freq > g_PowerFreq.pllClockFrequencyInt) {
+        return 0x800001FE;
+    }
+    oldK1 = shiftK1Noreorder();
+    intr = sceKernelCpuSuspendIntr();
+    if (freq < g_PowerFreq.scCpuClockLowerLimit) {
+        freq = g_PowerFreq.scCpuClockLowerLimit;
+    } else if (freq > g_PowerFreq.scCpuClockUpperLimit) {
+        freq = g_PowerFreq.scCpuClockUpperLimit;
+    }
+    sceClkcSetCpuFrequency(freq);
+    g_PowerFreq.cpuClockFrequencyFloat = sceClkcGetCpuFrequency();
+    g_PowerFreq.cpuClockFrequencyInt = g_PowerFreq.cpuClockFrequencyFloat;
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/power", scePowerSetCpuClockFrequency);
 #endif
 
@@ -1644,13 +1671,17 @@ s32 scePowerGetCpuClockFrequencyInt(void) {
     return D_00009450;
 }
 
-INCLUDE_ASM("nonmatchings/power", scePowerGetCpuClockFrequencyFloat);
+float scePowerGetCpuClockFrequencyFloat(void) {
+    return g_PowerFreq.cpuClockFrequencyFloat;
+}
 
 s32 scePowerGetBusClockFrequencyInt(void) {
     return D_0000B35C;
 }
 
-INCLUDE_ASM("nonmatchings/power", scePowerGetBusClockFrequencyFloat);
+float scePowerGetBusClockFrequencyFloat(void) {
+    return g_PowerFreq.busClockFrequencyFloat;
+}
 
 INCLUDE_RODATA("nonmatchings/power", D_000040A0);
 
@@ -1676,21 +1707,49 @@ s32 scePowerGetCpuClockFrequencyInt(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/power", scePowerGetCpuClockFrequencyFloat);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+float scePowerGetCpuClockFrequencyFloat(void) {
+    return g_PowerFreq.cpuClockFrequencyFloat;
+}
+#endif
 
+#if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/power", scePowerGetCpuClockFrequencyFloat);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 s32 scePowerGetBusClockFrequencyInt(void) {
     return D_0000B35C;
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+float scePowerGetBusClockFrequencyFloat(void) {
+    return g_PowerFreq.busClockFrequencyFloat;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/power", scePowerGetBusClockFrequencyFloat);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 282
 s32 scePowerGetPllClockFrequencyInt(void) {
     return D_0000A1CC;
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+float scePowerGetPllClockFrequencyFloat(void) {
+    return g_PowerFreq.pllClockFrequencyFloat;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/power", scePowerGetPllClockFrequencyFloat);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/power", func_00003140);
 #endif
 
