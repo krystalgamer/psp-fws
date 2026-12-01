@@ -115,3 +115,4 @@ g_heap = 0x00004E4C;
 g_devList = 0x00004E40;
 g_pathbufCount = 0x00004E48;
 g_pathbufBuf = 0x00006E58;
+g_aliasList = 0x00004E44;

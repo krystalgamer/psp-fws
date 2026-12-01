@@ -144,7 +144,6 @@ extern s32 D_00004D50;
 #if FW_VERSION == 270
 extern SceIoDeviceList *D_00004E40;
 #endif
-extern SceIoAlias *D_00004E44;
 extern SceIoIob D_00004E48_v151[64];
 extern char D_00005118[];
 extern char D_00005130[];
