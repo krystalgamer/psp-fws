@@ -7,6 +7,7 @@
 #ifdef __cplusplus
 #include "paf.h"
 #include "vsh.h"
+#pragma interface
 extern "C" {
 #endif
 
@@ -48,6 +49,22 @@ public:
     int RemoveAttr(paf::PhTextAttrType, unsigned int, unsigned int);
 };
 }
+enum Locale {};
+extern "C++" {
+namespace vsh {
+    RetByValue SetButtonNavigationString_Back(wchar_t const*);
+    int GetString_Back(Locale);
+    int ShowButtonNavigation_Back(bool);
+}
+}
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00010920 is data (vptr = label - 8 + 8) */
+class Class_00010920 {
+public:
+    virtual ~Class_00010920();
+};
 #endif
 
 /* class layouts: fields moved by 4 bytes from FW 102 on (per-function offsets; classes not identified) */
@@ -181,10 +198,14 @@ struct Unk_func_0000D85C_0 {
 typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
+typedef struct Class_00010920 Class_00010920;
 typedef struct PhAppear PhAppear;
 typedef struct PhHandler PhHandler;
 typedef struct PhSRender PhSRender;
 typedef struct PhText PhText;
+struct Class_00010920 {
+    void *vptr;
+};
 struct PhAppear {
     void *vptr;
 };
@@ -332,40 +353,9 @@ extern M2C_UNK func_0000085C;
 
 M2C_UNK RebootLock_Lock(...);
 M2C_UNK RebootLock_Unlock(...);
-#if FW_VERSION == 100
-M2C_UNK _ZN3paf4View12PageActivateEPKc(s32, M2C_UNK *);
-#endif
+void _ZN14Class_00010920D0Ev(M2C_UNK **arg0);
+void _ZN14Class_00010920D1Ev(M2C_UNK **arg0);
 M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(void *, M2C_UNK);
-#if FW_VERSION == 100
-M2C_UNK _ZN3paf4View8PageOpenEPKcii(s32, M2C_UNK *, M2C_UNK, M2C_UNK);
-#endif
-#if FW_VERSION == 100
-M2C_UNK _ZN3paf4View9PlaySoundEPKc(s32, M2C_UNK *);
-#endif
-#if FW_VERSION == 100
-s32 _ZN3paf8PhAppear12ShadowRenderEv();
-#endif
-#if FW_VERSION == 100
-M2C_UNK _ZN3paf8PhWidget13UpdateCamerasEv(void *);
-#endif
-#if FW_VERSION == 100
-M2C_UNK _ZN3paf9PhSRender8SetStyleEii(s32, M2C_UNK, s32);
-#endif
-#if FW_VERSION == 100
-s32 _ZN3vsh14GetString_BackE6Locale(M2C_UNK);
-#endif
-#if FW_VERSION == 100
-M2C_UNK _ZN3vsh25ShowButtonNavigation_BackEb(M2C_UNK);
-#endif
-#if FW_VERSION == 100
-M2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);
-#endif
-#if FW_VERSION == 100
-void *_ZNK3paf4View10FindWidgetEPKc(s32, M2C_UNK *);
-#endif
-#if FW_VERSION == 100
-M2C_UNK _ZdlPv(s32);
-#endif
 M2C_UNK func_00000000(...);
 void func_00000330(void);
 s32 func_00000338(void *arg0, s32 arg1);

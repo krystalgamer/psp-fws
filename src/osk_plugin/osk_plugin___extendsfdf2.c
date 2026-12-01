@@ -425,7 +425,8 @@ func_0000FC30 (SFtype arg_a)
                     ((UDItype) in.fraction.ll) << (52+8-(23+7)));
 }
 # 6 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/fp-bit/func_0000FC30.c" 2
-#else
+#endif
+
 #if FW_VERSION < 152
 /* upstream: libgcc fp-bit.c (_sf_to_df.o), tree: 1.6.1 */
 # 1 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/fp-bit/func_0000FC30.c"
@@ -846,7 +847,8 @@ func_0000FC30 (SFtype arg_a)
                     ((UDItype) in.fraction.ll) << (52+8-(23+7)));
 }
 # 6 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/fp-bit/func_0000FC30.c" 2
-#else
-INCLUDE_ASM("nonmatchings/osk_plugin___extendsfdf2", func_0000FC30);
 #endif
+
+#if FW_VERSION >= 271
+INCLUDE_ASM("nonmatchings/osk_plugin___extendsfdf2", func_0000FC30);
 #endif

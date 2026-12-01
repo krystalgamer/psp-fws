@@ -510,3 +510,5 @@ D_00015F80_v201 = 0x00015F80; // rom:0x16000
 D_0001617C_v201 = 0x0001617C; // rom:0x161FC
 func_00009F7C_v201 = 0x00009F7C; // type:func rom:0x9FFC
 // shared names (tools/add_version.py) end
+_ZN14Class_00010920D1Ev = 0x0000772C; // type:func
+_ZN14Class_00010920D0Ev = 0x0000773C; // type:func

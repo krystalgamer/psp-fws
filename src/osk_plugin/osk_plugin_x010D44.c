@@ -4,7 +4,7 @@
 /* libgcc fp-bit _pack_sf.o for 1.00-1.52 (psp-compiler-ground UCJS90007 unit) */
 #include "include_asm.h"
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 /* upstream: libgcc fp-bit.c (_pack_sf.o), tree: 1.6.1 */
 /* cflags: -O2 */
 

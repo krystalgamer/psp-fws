@@ -434,7 +434,8 @@ func_000106C4 (fp_class_type class, unsigned int sign, int exp, UDItype frac)
   return func_00010864 (&in);
 }
 # 6 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/dp-bit/func_000106C4.c" 2
-#else
+#endif
+
 #if FW_VERSION < 152
 /* upstream: libgcc dp-bit.c (_make_df.o), tree: 1.6.1 */
 # 1 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/dp-bit/func_000106C4.c"
@@ -864,7 +865,8 @@ func_000106C4 (fp_class_type class, unsigned int sign, int exp, UDItype frac)
   return func_00010864 (&in);
 }
 # 6 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/dp-bit/func_000106C4.c" 2
-#else
-INCLUDE_ASM("nonmatchings/osk_plugin___make_dp", func_000106C4);
 #endif
+
+#if FW_VERSION >= 271
+INCLUDE_ASM("nonmatchings/osk_plugin___make_dp", func_000106C4);
 #endif

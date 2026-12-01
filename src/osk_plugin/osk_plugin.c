@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "osk_plugin_decls.h"
 
@@ -2317,53 +2319,53 @@ void func_000017EC(void) {
     void *temp_v0_7;
     void *temp_v0_8;
 
-    temp_v0 = _ZNK3paf4View10FindWidgetEPKc(D_0000F140, &D_0000C08C);
+    temp_v0 = ((M2C_UNK) ((paf::View *) (D_0000F140))->paf::View::FindWidget((char const*) (&D_0000C08C)));
     if (temp_v0 != NULL) {
         M2C_FIELD(temp_v0, s8 *, 0x1FE) = 0;
         M2C_FIELD(temp_v0, s8 *, 0x1FF) = 0;
-        _ZN3paf8PhWidget13UpdateCamerasEv(temp_v0);
+        ((paf::PhWidget *) (temp_v0))->paf::PhWidget::UpdateCameras();
     }
-    temp_v0_2 = _ZNK3paf4View10FindWidgetEPKc(D_0000F140, &D_0000C138);
+    temp_v0_2 = ((M2C_UNK) ((paf::View *) (D_0000F140))->paf::View::FindWidget((char const*) (&D_0000C138)));
     if (temp_v0_2 != NULL) {
         M2C_FIELD(temp_v0_2, s8 *, 0x1FE) = 0;
         M2C_FIELD(temp_v0_2, s8 *, 0x1FF) = 0;
-        _ZN3paf8PhWidget13UpdateCamerasEv(temp_v0_2);
+        ((paf::PhWidget *) (temp_v0_2))->paf::PhWidget::UpdateCameras();
     }
-    temp_v0_3 = _ZNK3paf4View10FindWidgetEPKc(D_0000F140, &D_0000C148);
+    temp_v0_3 = ((M2C_UNK) ((paf::View *) (D_0000F140))->paf::View::FindWidget((char const*) (&D_0000C148)));
     if (temp_v0_3 != NULL) {
         M2C_FIELD(temp_v0_3, s8 *, 0x1FE) = 0;
         M2C_FIELD(temp_v0_3, s8 *, 0x1FF) = 0;
-        _ZN3paf8PhWidget13UpdateCamerasEv(temp_v0_3);
+        ((paf::PhWidget *) (temp_v0_3))->paf::PhWidget::UpdateCameras();
     }
-    temp_v0_4 = _ZNK3paf4View10FindWidgetEPKc(D_0000F140, &D_0000C15C);
+    temp_v0_4 = ((M2C_UNK) ((paf::View *) (D_0000F140))->paf::View::FindWidget((char const*) (&D_0000C15C)));
     if (temp_v0_4 != NULL) {
         M2C_FIELD(temp_v0_4, s8 *, 0x1FE) = 0;
         M2C_FIELD(temp_v0_4, s8 *, 0x1FF) = 0;
-        _ZN3paf8PhWidget13UpdateCamerasEv(temp_v0_4);
+        ((paf::PhWidget *) (temp_v0_4))->paf::PhWidget::UpdateCameras();
     }
-    temp_v0_5 = _ZNK3paf4View10FindWidgetEPKc(D_0000F140, &D_0000C170);
+    temp_v0_5 = ((M2C_UNK) ((paf::View *) (D_0000F140))->paf::View::FindWidget((char const*) (&D_0000C170)));
     if (temp_v0_5 != NULL) {
         M2C_FIELD(temp_v0_5, s8 *, 0x1FE) = 0;
         M2C_FIELD(temp_v0_5, s8 *, 0x1FF) = 0;
-        _ZN3paf8PhWidget13UpdateCamerasEv(temp_v0_5);
+        ((paf::PhWidget *) (temp_v0_5))->paf::PhWidget::UpdateCameras();
     }
-    temp_v0_6 = _ZNK3paf4View10FindWidgetEPKc(D_0000F140, &D_0000C188);
+    temp_v0_6 = ((M2C_UNK) ((paf::View *) (D_0000F140))->paf::View::FindWidget((char const*) (&D_0000C188)));
     if (temp_v0_6 != NULL) {
         M2C_FIELD(temp_v0_6, s8 *, 0x1FE) = 0;
         M2C_FIELD(temp_v0_6, s8 *, 0x1FF) = 0;
-        _ZN3paf8PhWidget13UpdateCamerasEv(temp_v0_6);
+        ((paf::PhWidget *) (temp_v0_6))->paf::PhWidget::UpdateCameras();
     }
-    temp_v0_7 = _ZNK3paf4View10FindWidgetEPKc(D_0000F140, &D_0000C09C);
+    temp_v0_7 = ((M2C_UNK) ((paf::View *) (D_0000F140))->paf::View::FindWidget((char const*) (&D_0000C09C)));
     if (temp_v0_7 != NULL) {
         M2C_FIELD(temp_v0_7, s8 *, 0x1FE) = 0;
         M2C_FIELD(temp_v0_7, s8 *, 0x1FF) = 0;
-        _ZN3paf8PhWidget13UpdateCamerasEv(temp_v0_7);
+        ((paf::PhWidget *) (temp_v0_7))->paf::PhWidget::UpdateCameras();
     }
-    temp_v0_8 = _ZNK3paf4View10FindWidgetEPKc(D_0000F140, &D_0000C1A0);
+    temp_v0_8 = ((M2C_UNK) ((paf::View *) (D_0000F140))->paf::View::FindWidget((char const*) (&D_0000C1A0)));
     if (temp_v0_8 != NULL) {
         M2C_FIELD(temp_v0_8, s8 *, 0x1FE) = 0;
         M2C_FIELD(temp_v0_8, s8 *, 0x1FF) = 0;
-        _ZN3paf8PhWidget13UpdateCamerasEv(temp_v0_8);
+        ((paf::PhWidget *) (temp_v0_8))->paf::PhWidget::UpdateCameras();
     }
 }
 #endif
@@ -2481,37 +2483,37 @@ void func_0000338C(void) {
     void *temp_v0_4;
 
     func_00001194();
-    temp_v0 = _ZNK3paf4View10FindWidgetEPKc(D_0000F140, &D_000118F4);
+    temp_v0 = ((M2C_UNK) ((paf::View *) (D_0000F140))->paf::View::FindWidget((char const*) (&D_000118F4)));
     if (temp_v0 != NULL) {
         M2C_FIELD(temp_v0, s8 *, 0x1FE) = 0;
         M2C_FIELD(temp_v0, s8 *, 0x1FF) = 0;
-        _ZN3paf8PhWidget13UpdateCamerasEv(temp_v0);
+        ((paf::PhWidget *) (temp_v0))->paf::PhWidget::UpdateCameras();
     }
-    temp_v0_2 = _ZNK3paf4View10FindWidgetEPKc(D_0000F140, &D_00011908);
+    temp_v0_2 = ((M2C_UNK) ((paf::View *) (D_0000F140))->paf::View::FindWidget((char const*) (&D_00011908)));
     if (temp_v0_2 != NULL) {
         M2C_FIELD(temp_v0_2, s8 *, 0x1FE) = 0;
         M2C_FIELD(temp_v0_2, s8 *, 0x1FF) = 0;
-        _ZN3paf8PhWidget13UpdateCamerasEv(temp_v0_2);
+        ((paf::PhWidget *) (temp_v0_2))->paf::PhWidget::UpdateCameras();
     }
-    temp_v0_3 = _ZNK3paf4View10FindWidgetEPKc(D_0000F140, &D_00011914);
+    temp_v0_3 = ((M2C_UNK) ((paf::View *) (D_0000F140))->paf::View::FindWidget((char const*) (&D_00011914)));
     if (temp_v0_3 != NULL) {
         M2C_FIELD(temp_v0_3, s8 *, 0x1FE) = 0;
         M2C_FIELD(temp_v0_3, s8 *, 0x1FF) = 0;
-        _ZN3paf8PhWidget13UpdateCamerasEv(temp_v0_3);
+        ((paf::PhWidget *) (temp_v0_3))->paf::PhWidget::UpdateCameras();
     }
-    temp_v0_4 = _ZNK3paf4View10FindWidgetEPKc(D_0000F140, &D_00011920);
+    temp_v0_4 = ((M2C_UNK) ((paf::View *) (D_0000F140))->paf::View::FindWidget((char const*) (&D_00011920)));
     if (temp_v0_4 != NULL) {
         M2C_FIELD(temp_v0_4, s8 *, 0x1FE) = 0;
         M2C_FIELD(temp_v0_4, s8 *, 0x1FF) = 0;
-        _ZN3paf8PhWidget13UpdateCamerasEv(temp_v0_4);
+        ((paf::PhWidget *) (temp_v0_4))->paf::PhWidget::UpdateCameras();
     }
-    _ZN3paf4View8PageOpenEPKcii(D_0000F140, &D_00011F64, 0, 1);
-    _ZN3paf4View12PageActivateEPKc(D_0000F140, &D_00011F64);
-    _ZN3paf4View9PlaySoundEPKc(D_0000F140, &D_000118C0);
-    _ZN3vsh30SetButtonNavigationString_BackEPKw(&sp0, _ZN3vsh14GetString_BackE6Locale(-1));
+    ((paf::View *) (D_0000F140))->paf::View::PageOpen((char const*) (&D_00011F64), 0, 1);
+    ((paf::View *) (D_0000F140))->paf::View::PageActivate((char const*) (&D_00011F64));
+    ((paf::View *) (D_0000F140))->paf::View::PlaySound((char const*) (&D_000118C0));
+    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((M2C_UNK) vsh::GetString_Back((Locale) (-1))))));
     func_000053DC(&sp0);
-    _ZN3vsh25ShowButtonNavigation_BackEb(1);
-    _ZN3paf9PhSRender8SetStyleEii(_ZN3paf8PhAppear12ShadowRenderEv(), 6, D_0000F2AC);
+    vsh::ShowButtonNavigation_Back((bool) 1);
+    ((paf::PhSRender *) (((M2C_UNK) paf::PhAppear::ShadowRender())))->paf::PhSRender::SetStyle(6, (int) (D_0000F2AC));
 }
 #endif
 
@@ -2798,13 +2800,7 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00006A74);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
-void func_0000772C(M2C_UNK **arg0) {
-    *arg0 = &D_00010920;
-}
-
-void func_0000773C(M2C_UNK **arg0) {
-    *arg0 = &D_00010920;
-    operator delete((void *) (arg0));
+Class_00010920::~Class_00010920() {
 }
 #endif
 
@@ -2830,6 +2826,10 @@ void func_00005874(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_00010920);
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
+__asm__(".globl _ZTV14Class_00010920\n_ZTV14Class_00010920 = D_00010920 - 8\n");
 #endif
 
 #if FW_VERSION >= 282
@@ -3092,7 +3092,7 @@ void func_000063F0(void *arg0) {
 
     temp_v0 = M2C_FIELD(arg0, s32 *, 8);
     if (temp_v0 != 0) {
-        _ZdlPv(temp_v0);
+        operator delete((void *) (temp_v0));
     }
     func_0000967C();
     scePaf_F93D4E1F(M2C_FIELD(arg0, s32 *, 0x420));

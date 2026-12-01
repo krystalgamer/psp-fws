@@ -415,7 +415,6 @@ func_0001063C (FLO_type arg_a, FLO_type arg_b)
 extern SFtype __make_fp (fp_class_type, unsigned int, int, USItype);
 # 6 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/tony_libs/pspnet_adhocctl/ge_df.c" 2
 #else
-#if FW_VERSION >= 152 && FW_VERSION < 271
 /* upstream: libgcc dp-bit.c (_ge_df.o), tree: 1.5.1 */
 # 1 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/tony_libs/pspnet_adhocctl/ge_df.c"
 # 1 "<built-in>"
@@ -824,7 +823,4 @@ func_0001063C (FLO_type arg_a, FLO_type arg_b)
 # 1500 "/home/billy/psp-fws/tmp/toolchains/cg-head/tmp/gccbuild/1.5.1-head/gcc-bin/gcc/dp-bit.c"
 extern SFtype __make_fp (fp_class_type, unsigned int, int, USItype);
 # 6 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/tony_libs/pspnet_adhocctl/ge_df.c" 2
-#else
-INCLUDE_ASM("nonmatchings/osk_plugin_x010BE4", func_0001063C);
-#endif
 #endif

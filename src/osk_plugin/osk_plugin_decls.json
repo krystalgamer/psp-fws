@@ -1,19 +1,13 @@
 {
+ "cxx_prelude": [
+  "#pragma interface"
+ ],
  "funcs": {
   "RebootLock_Lock": "M2C_UNK RebootLock_Lock();",
   "RebootLock_Unlock": "M2C_UNK RebootLock_Unlock();",
-  "_ZN3paf4View12PageActivateEPKc": "#if FW_VERSION == 100\nM2C_UNK _ZN3paf4View12PageActivateEPKc(s32, M2C_UNK *);\n#endif",
+  "_ZN14Class_00010920D0Ev": "void _ZN14Class_00010920D0Ev(M2C_UNK **arg0);",
+  "_ZN14Class_00010920D1Ev": "void _ZN14Class_00010920D1Ev(M2C_UNK **arg0);",
   "_ZN3paf4View6UnloadEPS0_PFvPKcE": "M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(void *, M2C_UNK);",
-  "_ZN3paf4View8PageOpenEPKcii": "#if FW_VERSION == 100\nM2C_UNK _ZN3paf4View8PageOpenEPKcii(s32, M2C_UNK *, M2C_UNK, M2C_UNK);\n#endif",
-  "_ZN3paf4View9PlaySoundEPKc": "#if FW_VERSION == 100\nM2C_UNK _ZN3paf4View9PlaySoundEPKc(s32, M2C_UNK *);\n#endif",
-  "_ZN3paf8PhAppear12ShadowRenderEv": "#if FW_VERSION == 100\ns32 _ZN3paf8PhAppear12ShadowRenderEv();\n#endif",
-  "_ZN3paf8PhWidget13UpdateCamerasEv": "#if FW_VERSION == 100\nM2C_UNK _ZN3paf8PhWidget13UpdateCamerasEv(void *);\n#endif",
-  "_ZN3paf9PhSRender8SetStyleEii": "#if FW_VERSION == 100\nM2C_UNK _ZN3paf9PhSRender8SetStyleEii(s32, M2C_UNK, s32);\n#endif",
-  "_ZN3vsh14GetString_BackE6Locale": "#if FW_VERSION == 100\ns32 _ZN3vsh14GetString_BackE6Locale(M2C_UNK);\n#endif",
-  "_ZN3vsh25ShowButtonNavigation_BackEb": "#if FW_VERSION == 100\nM2C_UNK _ZN3vsh25ShowButtonNavigation_BackEb(M2C_UNK);\n#endif",
-  "_ZN3vsh30SetButtonNavigationString_BackEPKw": "#if FW_VERSION == 100\nM2C_UNK _ZN3vsh30SetButtonNavigationString_BackEPKw(void *, s32);\n#endif",
-  "_ZNK3paf4View10FindWidgetEPKc": "#if FW_VERSION == 100\nvoid *_ZNK3paf4View10FindWidgetEPKc(s32, M2C_UNK *);\n#endif",
-  "_ZdlPv": "#if FW_VERSION == 100\nM2C_UNK _ZdlPv(s32);\n#endif",
   "func_00000000": "M2C_UNK func_00000000();",
   "func_00000330": "void func_00000330(void);",
   "func_00000338": "s32 func_00000338(void *arg0, s32 arg1);",
@@ -254,7 +248,8 @@
   "sce_paf_private_strcmp": "M2C_UNK sce_paf_private_strcmp();"
  },
  "types": {
-  "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int ShowButtonNavigation_Back(bool);\n    int ShowButtonNavigation_Enter(bool);\n    int ShowButtonNavigation_Option(bool);\n}\n}\nnamespace paf {\nclass PhSRender {\npublic:\n    int SetStyle(int, int);\n};\n}\nnamespace paf {\nclass PhAppear {\npublic:\n    static int ShadowRender();\n};\n}\nnamespace paf {\nclass PhHandler {\npublic:\n    int KillTimerCB(int);\n    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);\n};\n}\nnamespace paf {\nclass PhText {\npublic:\n    int EnsureVisible();\n    int EraseText(unsigned int, unsigned int);\n    int GetCurrentPos() const;\n    int GetTextLength() const;\n    int SetCurrentPos(unsigned int);\n    int RemoveAttr(paf::PhTextAttrType, unsigned int, unsigned int);\n};\n}\n#endif",
+  "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int ShowButtonNavigation_Back(bool);\n    int ShowButtonNavigation_Enter(bool);\n    int ShowButtonNavigation_Option(bool);\n}\n}\nnamespace paf {\nclass PhSRender {\npublic:\n    int SetStyle(int, int);\n};\n}\nnamespace paf {\nclass PhAppear {\npublic:\n    static int ShadowRender();\n};\n}\nnamespace paf {\nclass PhHandler {\npublic:\n    int KillTimerCB(int);\n    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);\n};\n}\nnamespace paf {\nclass PhText {\npublic:\n    int EnsureVisible();\n    int EraseText(unsigned int, unsigned int);\n    int GetCurrentPos() const;\n    int GetTextLength() const;\n    int SetCurrentPos(unsigned int);\n    int RemoveAttr(paf::PhTextAttrType, unsigned int, unsigned int);\n};\n}\nenum Locale {};\nextern \"C++\" {\nnamespace vsh {\n    RetByValue SetButtonNavigationString_Back(wchar_t const*);\n    int GetString_Back(Locale);\n    int ShowButtonNavigation_Back(bool);\n}\n}\n#endif",
+  "Class_00010920": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00010920 is data (vptr = label - 8 + 8) */\nclass Class_00010920 {\npublic:\n    virtual ~Class_00010920();\n};\n#endif",
   "LAYOUT_102_P4": "/* class layouts: fields moved by 4 bytes from FW 102 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 102\n#define LAYOUT_102_P4 (4)\n#else\n#define LAYOUT_102_P4 0\n#endif",
   "LAYOUT_103_P4": "/* class layouts: fields moved by 4 bytes from FW 103 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 103\n#define LAYOUT_103_P4 (4)\n#else\n#define LAYOUT_103_P4 0\n#endif",
   "LAYOUT_250_P8": "/* class layouts: fields moved by 8 bytes from FW 250 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 250\n#define LAYOUT_250_P8 (8)\n#else\n#define LAYOUT_250_P8 0\n#endif",

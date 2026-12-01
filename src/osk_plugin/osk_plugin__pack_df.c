@@ -523,7 +523,8 @@ func_00010864 ( fp_number_type * src)
 # 1500 "/home/billy/psp-fws/tmp/toolchains/cg-head/tmp/gccbuild/1.5.1-head/gcc-bin/gcc/dp-bit.c"
 extern SFtype __make_fp (fp_class_type, unsigned int, int, USItype);
 # 6 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/tony_libs/pspnet_adhocctl/pack_df.c" 2
-#else
+#endif
+
 #if FW_VERSION < 152
 /* upstream: libgcc dp-bit.c (_pack_df.o), tree: 1.5.1 */
 # 1 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/tony_libs/pspnet_adhocctl/pack_df.c"
@@ -1042,7 +1043,8 @@ func_00010864 ( fp_number_type * src)
 # 1500 "/home/billy/psp-fws/tmp/toolchains/cg-head/tmp/gccbuild/1.5.1-head/gcc-bin/gcc/dp-bit.c"
 extern SFtype __make_fp (fp_class_type, unsigned int, int, USItype);
 # 6 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/tony_libs/pspnet_adhocctl/pack_df.c" 2
-#else
-INCLUDE_ASM("nonmatchings/osk_plugin__pack_df", func_00010864);
 #endif
+
+#if FW_VERSION >= 271
+INCLUDE_ASM("nonmatchings/osk_plugin__pack_df", func_00010864);
 #endif

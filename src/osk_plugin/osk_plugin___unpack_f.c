@@ -488,7 +488,8 @@ func_00010770 (FLO_union_type * src, fp_number_type * dst)
     }
 }
 # 6 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/fp-bit/func_00010770.c" 2
-#else
+#endif
+
 #if FW_VERSION < 152
 /* upstream: libgcc fp-bit.c (_unpack_sf.o), tree: 1.6.1 */
 # 1 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/fp-bit/func_00010770.c"
@@ -972,7 +973,8 @@ func_00010770 (FLO_union_type * src, fp_number_type * dst)
     }
 }
 # 6 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/fp-bit/func_00010770.c" 2
-#else
-INCLUDE_ASM("nonmatchings/osk_plugin___unpack_f", func_00010770);
 #endif
+
+#if FW_VERSION >= 271
+INCLUDE_ASM("nonmatchings/osk_plugin___unpack_f", func_00010770);
 #endif

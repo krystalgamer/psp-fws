@@ -444,7 +444,8 @@ func_000106F8 (DFtype arg_a)
   return func_00010834 (in.class, in.sign, in.normal_exp, sffrac);
 }
 # 6 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/dp-bit/func_000106F8.c" 2
-#else
+#endif
+
 #if FW_VERSION < 152
 /* upstream: libgcc dp-bit.c (_df_to_sf.o), tree: 1.6.1 */
 # 1 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/dp-bit/func_000106F8.c"
@@ -884,7 +885,8 @@ func_000106F8 (DFtype arg_a)
   return func_00010834 (in.class, in.sign, in.normal_exp, sffrac);
 }
 # 6 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/dp-bit/func_000106F8.c" 2
-#else
-INCLUDE_ASM("nonmatchings/osk_plugin___truncdfsf2", func_000106F8);
 #endif
+
+#if FW_VERSION >= 271
+INCLUDE_ASM("nonmatchings/osk_plugin___truncdfsf2", func_000106F8);
 #endif

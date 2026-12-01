@@ -6,7 +6,7 @@
 /* cflags: -O2 */
 #include "common.h"
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 /* upstream: libgcc fp-bit.c (_make_sf.o), tree: 1.6.1 */
 # 1 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/fp-bit/func_00010834.c"
 # 1 "<built-in>"
@@ -415,6 +415,7 @@ flip_sign ( fp_number_type * x)
 extern FLO_type func_00010D44 ( fp_number_type * );
 # 1443 "/home/billy/psp-fws/tmp/toolchains/cg-head/tmp/gccbuild/1.6.1-head/gcc-bin/gcc/fp-bit.c"
 SFtype
+
 func_00010834(fp_class_type class,
              unsigned int sign,
              int exp,
@@ -428,6 +429,7 @@ func_00010834(fp_class_type class,
   in.fraction.ll = frac;
   return func_00010D44 (&in);
 }
+
 # 6 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/fp-bit/func_00010834.c" 2
 #else
 INCLUDE_ASM("nonmatchings/osk_plugin___make_fp", func_00010834);
