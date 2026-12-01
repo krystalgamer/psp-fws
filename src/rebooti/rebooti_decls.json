@@ -254,6 +254,7 @@
   "Unk_func_00003BB4_0": "struct Unk_func_00003BB4_0 {\n    u8 pad0[0x48];\n    s32 unk48;\n};",
   "Unk_func_00003ED8_0": "struct Unk_func_00003ED8_0 {\n    s32 unk0;\n    s32 unk4;\n};",
   "Unk_func_00007EF0_0": "struct Unk_func_00007EF0_0 {\n    u8 pad0[0x10];\n    s32 unk10;\n};",
+  "hand_func_000089A4": "static inline s32 rb_imin(s32 a, s32 b) { return (a < b) ? a : b; }",
   "hand_func_0000CCCC": "typedef struct LFlashFreeBlock {\n    s32 unk0;\n    struct LFlashFreeBlock *next;\n    s32 unk8;\n} LFlashFreeBlock;",
   "hand_func_0000E95C": "typedef struct LFlashPart LFlashPart;\n\nstruct LFlashPart {\n    u8 pad0[0x4];\n    u32 unk4; \n    u8 pad8[0x4];\n    u32 unkC; \n};\ntypedef struct LFlashDevInfo LFlashDevInfo;\n\nstruct LFlashDevInfo {\n    u8 pad0[0x10];\n    u32 unk10; \n    u32 unk14; \n    u32 unk18; \n    u32 unk1C; \n    u32 flags; \n    u8 pad24[0x20];\n};",
   "x_lfatfs_16_UFatBuf": "typedef struct UFatBuf UFatBuf;\n/* sector buffer cache entry (buf_lookup), size unknown */\nstruct UFatBuf {\n    u8 pad0[0x14];\n    u8 *data; /* 0x14 */\n};",

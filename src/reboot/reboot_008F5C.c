@@ -379,7 +379,28 @@ INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000983C);
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_000099D0);
 
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00009AD4);
+s32 func_00009AD4(UFatUnit *unit, s32 sector, s32 offset, u8 *buf, s32 size) {
+    s32 n, ret;
+
+    if (unit->bytesPerSector != 0x200) {
+        return buf_read(unit, (sector << unit->sectorShift) + offset, buf, size);
+    }
+    sector += offset >> 9;
+    offset &= 0x1FF;
+    while (size > 0) {
+        n = rb_imin(size, 0x200 - offset);
+        ret = func_0000BF8C(unit, sector);
+        if (ret < 0) {
+            return ret;
+        }
+        bcopy(unit->sectorBuf + offset, buf, n);
+        sector++;
+        offset = 0;
+        buf += n;
+        size -= n;
+    }
+    return size;
+}
 
 #if FW_VERSION == 100
 s32 func_00009BC8(UFatUnit *unit, u32 cluster) {

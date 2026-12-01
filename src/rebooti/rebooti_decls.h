@@ -43,6 +43,8 @@ struct Unk_func_00007EF0_0 {
     s32 unk10;
 };
 
+static inline s32 rb_imin(s32 a, s32 b) { return (a < b) ? a : b; }
+
 typedef struct LFlashFreeBlock {
     s32 unk0;
     struct LFlashFreeBlock *next;

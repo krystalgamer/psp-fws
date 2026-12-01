@@ -271,6 +271,7 @@
   "Unk_func_000091C4_temp_a3": "struct Unk_func_000091C4_temp_a3 {\n    u8 pad0[0x8];\n    s32 unk8;\n};",
   "Unk_func_0000D694_0": "struct Unk_func_0000D694_0 {\n    u8 pad0[0x2];\n    u8 unk2;\n    u8 unk3;\n};",
   "hand_func_00007148": "typedef struct {\n    void *unk0;\n    void *unk4;\n    void *unk8;\n    void *unkC;\n} SceRebootFsDesc;",
+  "hand_func_00009AD4": "static inline s32 rb_imin(s32 a, s32 b) { return (a < b) ? a : b; }",
   "hand_func_0000C734": "typedef struct LFlashFreeBlock {\n    s32 unk0;\n    struct LFlashFreeBlock *next;\n    s32 unk8;\n} LFlashFreeBlock;"
  },
  "vars": {

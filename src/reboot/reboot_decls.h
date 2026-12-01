@@ -349,6 +349,8 @@ typedef struct {
     void *unkC;
 } SceRebootFsDesc;
 
+static inline s32 rb_imin(s32 a, s32 b) { return (a < b) ? a : b; }
+
 typedef struct LFlashFreeBlock {
     s32 unk0;
     struct LFlashFreeBlock *next;
