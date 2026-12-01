@@ -1479,11 +1479,186 @@ s32 sceAudioRoutingGetVolumeMode(void) {
 }
 #endif
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/impose", D_0000F36C);
+#endif
 
+#if FW_VERSION == 100
+s32 func_00002378(u32 id)
+{
+    struct {
+        u32 regtype;
+        char name[256];
+        u32 namelen;
+        u32 unk2;
+        u32 unk3;
+    } param;
+    s32 h;
+    s32 hc;
+    u32 keyhd;
+    s32 type;
+    s32 size;
+    s32 value = 0;
+    const char *dir = NULL;
+    const char *key = NULL;
+
+    switch (id) {
+    case 0:
+        value = 0x200;
+        break;
+    case 1:
+        value = 0x110;
+        break;
+    case 2:
+        dir = "/CONFIG/SYSTEM/XMB";
+        key = "language";
+        break;
+    case 3:
+        dir = "/CONFIG/SYSTEM/SOUND";
+        key = "main_volume";
+        break;
+    case 4:
+        dir = "/CONFIG/SYSTEM/SOUND";
+        key = "mute";
+        break;
+    case 5:
+        dir = "/CONFIG/SYSTEM/SOUND";
+        key = "avls";
+        break;
+    case 6:
+        dir = "/CONFIG/SYSTEM/SOUND";
+        key = "equalizer_mode";
+        break;
+    case 7:
+        dir = "/CONFIG/SYSTEM";
+        key = "backlight_brightness";
+        break;
+    case 8:
+        dir = "/CONFIG/DATE";
+        key = "time_format";
+        break;
+    case 9:
+        dir = "/CONFIG/DATE";
+        key = "date_format";
+        break;
+    case 10:
+        dir = "/CONFIG/DATE";
+        key = "summer_time";
+        break;
+    case 11:
+        dir = "/CONFIG/DATE";
+        key = "time_zone_offset";
+        break;
+    case 12:
+        dir = "/CONFIG/SYSTEM/POWER_SAVING";
+        key = "suspend_interval";
+        break;
+    case 13:
+        dir = "/CONFIG/SYSTEM/POWER_SAVING";
+        key = "backlight_off_interval";
+        break;
+    default:
+        value = -1;
+        break;
+    }
+    if (value == 0) {
+        memset(&param, 0, sizeof(param));
+        param.regtype = 1;
+        strcpy(param.name, "/system");
+        param.namelen = 7;
+        param.unk2 = 1;
+        param.unk3 = 1;
+        if (sceRegOpenRegistry(&param, 2, &h) != 0)
+            return -1;
+        if (sceRegOpenCategory(h, dir, 2, &hc) != 0) {
+            sceRegCloseRegistry(h);
+            return -1;
+        }
+        if (sceRegGetKeyInfo(hc, key, &keyhd, &type, &size) != 0) {
+            sceRegCloseCategory(hc);
+            sceRegCloseRegistry(h);
+            return -1;
+        }
+        if (sceRegGetKeyValue(hc, keyhd, &value, 4) != 0) {
+            sceRegCloseCategory(hc);
+            sceRegCloseRegistry(h);
+            return -1;
+        }
+        sceRegFlushCategory(hc);
+        sceRegCloseCategory(hc);
+        sceRegFlushRegistry(h);
+        sceRegCloseRegistry(h);
+    }
+    return value;
+}
+#else
 INCLUDE_ASM("nonmatchings/impose", func_00002378);
+#endif
 
-#if FW_VERSION < 330
+#if FW_VERSION == 100
+s32 func_000025F0(s32 type)
+{
+    struct {
+        u32 regtype;
+        char name[256];
+        u32 namelen;
+        u32 unk2;
+        u32 unk3;
+    } param;
+    s32 h;
+    s32 hc;
+    s32 value = -1;
+    const char *dir = NULL;
+    const char *key = NULL;
+
+    switch (type) {
+    case 3:
+        dir = "/CONFIG/SYSTEM/SOUND";
+        key = "main_volume";
+        value = G_IMPOSE->unk1C;
+        break;
+    case 4:
+        dir = "/CONFIG/SYSTEM/SOUND";
+        key = "mute";
+        value = G_IMPOSE->unk20;
+        break;
+    case 6:
+        dir = "/CONFIG/SYSTEM/SOUND";
+        key = "equalizer_mode";
+        value = G_IMPOSE->unk2C;
+        break;
+    case 7:
+        dir = "/CONFIG/SYSTEM";
+        key = "backlight_brightness";
+        value = G_IMPOSE->brightLevel;
+        break;
+    }
+    if (value != -1) {
+        memset(&param, 0, sizeof(param));
+        param.regtype = 1;
+        strcpy(param.name, "/system");
+        param.namelen = 7;
+        param.unk2 = 1;
+        param.unk3 = 1;
+        if (sceRegOpenRegistry(&param, 2, &h) != 0)
+            return -1;
+        if (sceRegOpenCategory(h, dir, 2, &hc) != 0) {
+            sceRegCloseRegistry(h);
+            return -1;
+        }
+        if (sceRegSetKeyValue(hc, key, &value, 4) != 0) {
+            sceRegCloseCategory(hc);
+            sceRegCloseRegistry(h);
+            return -1;
+        }
+        sceRegFlushCategory(hc);
+        sceRegCloseCategory(hc);
+        sceRegFlushRegistry(h);
+        sceRegCloseRegistry(h);
+    }
+    return 0;
+}
+#elif FW_VERSION < 330
 INCLUDE_ASM("nonmatchings/impose", func_000025F0);
 #endif
 
@@ -1843,6 +2018,7 @@ INCLUDE_ASM("nonmatchings/impose", func_00003BE8);
 INCLUDE_ASM("nonmatchings/impose", func_000040DC);
 #endif
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/impose", D_0000F394);
 
 INCLUDE_RODATA("nonmatchings/impose", D_0000F3AC);
@@ -1872,6 +2048,7 @@ INCLUDE_RODATA("nonmatchings/impose", D_0000F448);
 INCLUDE_RODATA("nonmatchings/impose", D_0000F464);
 
 INCLUDE_RODATA("nonmatchings/impose", D_0000F478);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/impose", D_000054D0);
@@ -1909,9 +2086,6 @@ INCLUDE_RODATA("nonmatchings/impose", D_00006174);
 INCLUDE_RODATA("nonmatchings/impose", D_000061D4);
 #endif
 
-#if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/impose", D_00004E4C);
-#endif
 
 #if FW_VERSION >= 282
 INCLUDE_RODATA("nonmatchings/impose", D_0000F490);

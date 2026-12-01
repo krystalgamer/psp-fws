@@ -365,7 +365,14 @@ void *QueryInterruptManCB(void) {
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/interruptman", func_000001E0);
 
-INCLUDE_ASM("nonmatchings/interruptman", func_00000230);
+s32 func_00000230(void)
+{
+    InterruptInfo *info = &g_intrInfo;
+    func_00003980(*(u64 *)info->intcState);
+    __asm__ __volatile__("mtc0 %0, $11" : : "r"(info->compare));
+    __asm__ __volatile__("mtc0 %0, $9" : : "r"(info->count));
+    return 0;
+}
 
 s32 func_00000274(void) {
     s32 temp_v0;

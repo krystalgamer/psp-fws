@@ -32,10 +32,17 @@ typedef struct SceSysmemUidCB {
 typedef struct SceMsgPipe {
     s32 unk0;
     s32 unk4; /* 0x04: who waits: 1 = senders, 2 = receivers, 0 = nobody */
-    u8 unk8[0x14 - 0x8];
+    u8 *buf; /* 0x08 */
+    u8 *writePtr; /* 0x0C */
+    u8 *readPtr; /* 0x10 */
     s32 bufSize; /* 0x14 */
     s32 usedSize; /* 0x18 */
 } SceMsgPipe;
+
+typedef struct SceMbxMsgPacket {
+    struct SceMbxMsgPacket *next;
+    u8 msgPriority; /* 0x04 */
+} SceMbxMsgPacket;
 
 struct Unk_func_00000448_temp_s0 {
     struct Unk_func_00000448_temp_s0 *unk0;
@@ -371,6 +378,7 @@ typedef struct SceAlarm {
     u32 unk0;
     void *handler; /* 0x04 */
     void *common; /* 0x08 */
+    void *gp; /* 0x0C */
 } SceAlarm;
 
 /* "Fpl" uid type data (partial) */
@@ -399,9 +407,11 @@ typedef struct SceMbx {
     void **lastMessage; /* 0x08: messages form a ring; lastMessage[0] is the first */
 } SceMbx;
 
+struct SceThreadContext;
 /* saved state of the syscall the thread is in (partial) */
 typedef struct SceThreadSyscallFrame {
-    u8 unk0[0xC];
+    u8 unk0[0x8];
+    u8 *sp; /* 0x08: user stack pointer */
     void *ra; /* 0x0C: user return address */
     u8 unk10[0x18 - 0x10];
     s32 unk18; /* 0x18 */
@@ -420,7 +430,9 @@ typedef struct SceThread {
     SceSysmemUidCB *waitObj; /* 0x20 */
     s32 waitArg0; /* 0x24: e.g. the count a sema waiter needs */
     s32 waitArg1; /* 0x28: e.g. the size a Vpl waiter needs */
-    u8 unk2C[0x38 - 0x2C];
+    s32 waitArg2; /* 0x2C: e.g. the full size a MsgPipe waiter asked for */
+    s32 *waitResult; /* 0x30: where the transferred size is written */
+    s32 waitMode; /* 0x34: e.g. MsgPipe wait mode (0 = all, 1 = asap) */
     s32 unk38; /* 0x38 */
     s32 *unk3C; /* 0x3C: where the remaining timeout is written back */
     s32 waitRet; /* 0x40 */
@@ -441,16 +453,17 @@ typedef struct SceThread {
     s32 kStackSize; /* 0x80 */
     u8 unk84[0x88 - 0x84];
     void *gpReg; /* 0x88 */
-    u8 unk8C[0xD0 - 0x8C];
+    u8 unk8C[0x90 - 0x8C];
+    void *ktls[16]; /* 0x90: kernel TLS blocks */
     u32 attr; /* 0xD0 */
     u8 unkD4[0xE4 - 0xD4];
     s32 *preemptCount; /* 0xE4: &intrPreemptCount or &threadPreemptCount */
     s32 intrPreemptCount; /* 0xE8 */
     s32 threadPreemptCount; /* 0xEC */
     s32 releaseCount; /* 0xF0 */
-    u8 unkF4[0xF8 - 0xF4];
+    struct SceThreadContext *context; /* 0xF4: saved register context */
     void *callbackContext; /* 0xF8: saved context to return to after a callback */
-    u8 unkFC[0x100 - 0xFC];
+    void *vfpuContext; /* 0xFC */
     SceThreadSyscallFrame *unk100; /* 0x100 */
     u8 unk104[0x10C - 0x104];
 } SceThread;
@@ -492,6 +505,22 @@ typedef s32 (*SceThreadmanLogHandler)(s32 id, void *ra, s32 nargs, ...);
 #endif
 
 /* the thread manager state (1.00: 0x6F4 bytes at 0x15518) */
+/* block of UIDs to delete later (cleaner thread), 0x28 bytes */
+/* kernel TLS slot, 0x14 bytes */
+typedef struct SceKTLSSlot {
+    s32 used;
+    s32 count; /* 0x04: threads holding a block */
+    s32 size; /* 0x08 */
+    void (*destructor)(void *block, void *arg); /* 0x0C */
+    void *arg; /* 0x10 */
+} SceKTLSSlot;
+
+typedef struct SceDeferredDelete {
+    struct SceDeferredDelete *next;
+    SceUID uids[8]; /* 0x04 */
+    s32 count; /* 0x24 */
+} SceDeferredDelete;
+
 typedef struct SceThreadmanInfo {
     SceThread *currentThread; /* 0x000 */
     SceThread *nextThread; /* 0x004 */
@@ -499,22 +528,27 @@ typedef struct SceThreadmanInfo {
     SceThreadQueue readyQueue[128]; /* 0x018 */
     s32 dispatchDisabled; /* 0x418 */
 #if FW_VERSION < 150
-    u8 unk41C[0x428 - 0x41C];
+    void *vfpuContext; /* 0x41C: context loaded in the VFPU */
+    s32 vfpuKernelMode; /* 0x420 */
+    u8 unk424[0x428 - 0x424];
     SceKernelSysClock lastSwitchTime; /* 0x428: when the current thread started running */
     u32 unk430; /* 0x430: system time low word at last update */
     u32 unk434; /* 0x434: system time high word */
     u32 unk438; /* 0x438: next timer event (low word) */
-    u8 unk43C[0x440 - 0x43C];
+    u32 unk43C; /* 0x43C: next timer event (high word) */
     SceUID unk440; /* 0x440: the alarm whose handler is running */
-    u8 unk444[0x584 - 0x444];
+    SceKTLSSlot ktls[16]; /* 0x444 */
     SceThread *idleThread; /* 0x584 */
-    u8 unk588[0x5B8 - 0x588];
+    SceThread *cleanerThread; /* 0x588 */
+    s32 unk58C; /* 0x58C: cleaner thread has work */
+    SceDeferredDelete deferredDelete; /* 0x590: UIDs the cleaner thread deletes */
     s32 unk5B8; /* 0x5B8: number of free Delay uids in unk5C4 */
     SceThreadQueue timers; /* 0x5BC: active SceTimers, by time */
     SceThreadQueue unk5C4; /* 0x5C4: free Delay uids */
     SceThreadQueue unk5CC; /* 0x5CC: thread event handlers */
     SceThreadQueue sleepingThreads; /* 0x5D4 */
-    u8 unk5DC[0x5EC - 0x5DC];
+    u8 unk5DC[0x5E4 - 0x5DC];
+    SceThreadQueue dormantThreads; /* 0x5E4 */
     SceThreadQueue suspendedThreads; /* 0x5EC */
     u8 unk5F4[0x5FC - 0x5F4];
     SceSysmemUidCB *uidWaitQType; /* 0x5FC */
@@ -536,7 +570,9 @@ typedef struct SceThreadmanInfo {
     s32 threadSwitchCount; /* 0x63C */
     u8 unk640[0x644 - 0x640];
     s32 vfpuSwitchCount; /* 0x644 */
-    u8 unk648[0x660 - 0x648];
+    u8 unk648[0x64C - 0x648];
+    u32 timerMargin; /* 0x64C: minimum timer distance */
+    u8 unk650[0x660 - 0x650];
     union {
         u32 size;
         SceKernelSemaInfo sema;
