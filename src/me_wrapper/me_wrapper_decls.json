@@ -8,7 +8,7 @@
   "sceKernelUnregisterSysEventHandler": "M2C_UNK sceKernelUnregisterSysEventHandler(M2C_UNK *);",
   "sceKernelWaitSema": "s32 sceKernelWaitSema(s32, s32, void *);",
   "sceMeCore_driver_04AFF68E": "void sceMeCore_driver_04AFF68E(void);",
-  "sceMeCore_driver_3D5F109C": "M2C_UNK sceMeCore_driver_3D5F109C(M2C_UNK, s32);",
+  "sceMeCore_driver_3D5F109C": "s32 sceMeCore_driver_3D5F109C(s32 cmd, ...);",
   "sceMeCore_driver_B97B15D7": "void sceMeCore_driver_B97B15D7(void);",
   "sceMeEnableFunctions": "void sceMeEnableFunctions(s32 arg0);",
   "sceMeMemory_driver_5AD660FA": "void sceMeMemory_driver_5AD660FA(s32 arg0);",
