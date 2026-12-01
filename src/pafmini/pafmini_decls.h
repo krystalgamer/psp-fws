@@ -3019,6 +3019,13 @@ struct PafRtcTime {
     u16 second;
     u32 microsecond;
 };
+namespace paf {
+class ImageExtent {
+public:
+    s32 w;
+    s32 h;
+};
+}
 /* scoped dispatch-thread suspension (inline ctor/dtor): the saved state stays on the stack */
 class PafDispatchLock {
 public:
@@ -3065,6 +3072,19 @@ template <class T> inline void PafListAdvance(PafListNode<T> *&it, int n) {
         n--;
     }
 }
+/* iterator over a PafArray (copy ctor keeps it on the stack) */
+template <class T> struct PafPtrIter {
+    T *p;
+    PafPtrIter(T *q) : p(q) {}
+    PafPtrIter(PafPtrIter const &o) : p(o.p) {}
+    PafPtrIter operator++(int) {
+        PafPtrIter old = *this;
+        p++;
+        return old;
+    }
+    bool operator!=(PafPtrIter const &o) const { return p != o.p; }
+    T &operator*() const { return *p; }
+};
 }
 /* PhList item group (an array of item widgets) */
 struct PhListGroup {
@@ -3230,6 +3250,9 @@ public:
     s32 Mirror();
     s32 SetCancelFunc(bool (*)(void*), void*);
     static void OpenGIM(void*, unsigned int);
+    paf::ImageExtent GetOriginalExtent() const;
+    u8 unk0[0x34];
+    paf::ImageExtent originalExtent;
 };
 }
 namespace paf {
@@ -3941,6 +3964,7 @@ typedef struct CriticalSection CriticalSection;
 typedef struct DateTime DateTime;
 typedef struct Framework Framework;
 typedef struct Image Image;
+typedef struct ImageExtent ImageExtent;
 typedef struct MiconPointee MiconPointee;
 typedef struct PSJSAttrMap PSJSAttrMap;
 typedef struct PSJSContext PSJSContext;
@@ -4239,6 +4263,9 @@ struct Framework {
     void *vptr;
 };
 struct Image {
+    void *vptr;
+};
+struct ImageExtent {
     void *vptr;
 };
 struct MiconPointee {

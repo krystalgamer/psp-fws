@@ -645,6 +645,17 @@ struct PafRtcTime {
     u16 second;
     u32 microsecond;
 };
+/* PhWidget fade animation state (at +0x90 in 1.00) */
+struct PhWidgetFade {
+    float start;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    float target;
+    s32 unk14;
+    s32 unk18;
+    u8 flag;
+};
 /* scoped dispatch-thread suspension (inline ctor/dtor): the saved state stays on the stack */
 class PafDispatchLock {
 public:
@@ -691,6 +702,19 @@ template <class T> inline void PafListAdvance(PafListNode<T> *&it, int n) {
         n--;
     }
 }
+/* iterator over a PafArray (copy ctor keeps it on the stack) */
+template <class T> struct PafPtrIter {
+    T *p;
+    PafPtrIter(T *q) : p(q) {}
+    PafPtrIter(PafPtrIter const &o) : p(o.p) {}
+    PafPtrIter operator++(int) {
+        PafPtrIter old = *this;
+        p++;
+        return old;
+    }
+    bool operator!=(PafPtrIter const &o) const { return p != o.p; }
+    T &operator*() const { return *p; }
+};
 }
 /* PhList item group (an array of item widgets) */
 struct PhListGroup {
@@ -1284,9 +1308,11 @@ public:
     PSJSAttrMap attrs;           /* 0x08 */
     PSJSValue proto;             /* 0x14 */
     PSJSContext const *context;  /* 0x18 */
+    static void *operator new(unsigned int);
 };
 extern "C++" {
 int PSJS_Exec(PSJSContext const&);
+PSJSValueImpl *PSJS_BuildValueImpl_Object(PSJSContext const&);
 void PSJS_RecycleValue_TemporaryObject(PSJSContext const&, PSJSValue&);
 int PSJS_Free(void*);
 int PSJS_Malloc(unsigned int);
@@ -8368,6 +8394,7 @@ void func_000D8D08(s16 arg0, s16 arg1, s16 arg2);
 void func_000D8D44(s16 arg0, s16 arg1, s16 arg2);
 s32 func_000D8D88(s32, s32, s32, s32);
 M2C_UNK func_000D90A4(void *, M2C_UNK, u8);
+void func_000D9498(...);
 s32 func_000DA1CC(struct Unk_func_000DA1CC_0 *arg0);
 s32 func_000DA228(struct Unk_func_000DA228_0 *arg0, s32 arg1);
 void func_000DA234(struct Unk_func_000DA234_0 *arg0);
@@ -9672,6 +9699,7 @@ s32 scePaf_C2E4423A(struct Unk_scePaf_C2E4423A_0 *arg0);
 void scePaf_C8E7B03F(s32 arg0);
 s32 scePaf_D1EE972C(struct Unk_scePaf_D1EE972C_0 *arg0, s32 arg1, s32 arg2, s32 arg3);
 M2C_UNK scePaf_DB230BE1(...);
+void scePaf_DDA68BE8(void *, int, float, float, int, void *, void *);
 void scePaf_F577BC82(s32 arg0);
 void scePaf_F89014B3(struct Unk_scePaf_F89014B3_0 *arg0, s32 arg1);
 void sceRegCloseCategory(s32 arg0);

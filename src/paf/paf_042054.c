@@ -157,7 +157,9 @@ s32 func_00042F74(s32 arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/paf_042054", _ZN3paf5Image9SetExtentERKNS_11ImageExtentENS_12OpResizeTypeE);
 
-INCLUDE_ASM("nonmatchings/paf_042054", _ZNK3paf5Image17GetOriginalExtentEv);
+paf::ImageExtent paf::Image::GetOriginalExtent() const {
+    return originalExtent;
+}
 
 s32 func_0004303C(struct Unk_func_0004303C_0 *arg0, s32 arg1) {
     s32 var_v1;

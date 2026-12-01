@@ -4126,9 +4126,33 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0006BE50);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00053224);
 #endif
 
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhWidget9PauseAnimEb);
+void paf::PhWidget::PauseAnim(bool recurse) {
+#if FW_VERSION == 100
+    func_0005BD9C(this);
+#else
+    ((paf::PhHandler *) this)->PauseTimerAll();
+#endif
+    if (recurse) {
+        PafArray<paf::PhWidget *> &children = *(PafArray<paf::PhWidget *> *) ((u8 *) this + 0x1D8);
+        for (PafPtrIter<paf::PhWidget *> it(children.data); it != PafPtrIter<paf::PhWidget *>(*(paf::PhWidget ***) ((u8 *) this + 0x1D8) + children.count); it++) {
+            (*it)->PauseAnim(true);
+        }
+    }
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhWidget9StartAnimEb);
+void paf::PhWidget::StartAnim(bool recurse) {
+#if FW_VERSION == 100
+    func_0005BDC8(this);
+#else
+    ((paf::PhHandler *) this)->StartTimerAll();
+#endif
+    if (recurse) {
+        PafArray<paf::PhWidget *> &children = *(PafArray<paf::PhWidget *> *) ((u8 *) this + 0x1D8);
+        for (PafPtrIter<paf::PhWidget *> it(children.data); it != PafPtrIter<paf::PhWidget *>(*(paf::PhWidget ***) ((u8 *) this + 0x1D8) + children.count); it++) {
+            (*it)->StartAnim(true);
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhWidget20SetMetaAlpha_ontimerEfb);
 

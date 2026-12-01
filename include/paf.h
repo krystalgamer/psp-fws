@@ -126,6 +126,9 @@ public:
     int SetStyle(int, int, float);
     int GetStyle(int, int, float&);
     int GetTexture(paf::SurfaceRCPtr<paf::Surface>&, int) const;
+    void PauseAnim(bool);
+    void StartAnim(bool);
+    void HideFade(float, bool, int);
 };
 
 class View {
