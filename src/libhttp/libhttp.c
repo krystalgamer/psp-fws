@@ -14,10 +14,15 @@
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_00008510(void);
-#define HTTP_INITED() (func_00008510() == 1)
+s32 func_0000BA58(void);
+#define HTTP_STATE() func_00008510()
+#define HTTP_CACHE_STATE() func_0000BA58()
 #else
-#define HTTP_INITED() (D_0000DCCC.inited == 1)
+#define HTTP_STATE() D_0000DCCC.inited
+#define HTTP_CACHE_STATE() D_0000DCCC.cache_inited
 #endif
+
+#define HTTP_INITED() (HTTP_STATE() == 1)
 
 #if FW_VERSION == 100
 int sceHttpInit(SceSize pool_size) {
@@ -246,7 +251,7 @@ int sceHttpCreateTemplate(const unsigned char *user_agent, int http_ver, int net
     SceHttpTmpl *tmpl;
     int ret = 0x80431001;
 
-    if (D_0000DCCC.inited != 1) {
+    if (HTTP_STATE() != 1) {
         goto out;
     }
     ret = 0x80431022;
@@ -424,7 +429,7 @@ int sceHttpSetProxy(int id, int activate_flag, int mode, const unsigned char *ne
     char *copy = NULL;
     int ret = 0x80431001;
 
-    if (D_0000DCCC.inited != 1) {
+    if (HTTP_STATE() != 1) {
         goto end;
     }
     ret = HttpWhichId(id);
@@ -685,7 +690,7 @@ int sceHttpCreateRequestWithURL(int connection_id, int method, const unsigned ch
     void *buf;
     int ret = 0x80431001;
 
-    if (D_0000DCCC.inited != 1) {
+    if (HTTP_STATE() != 1) {
         goto end;
     }
     ret = sceUriParse(NULL, url, NULL, &size, 0);
@@ -1114,7 +1119,7 @@ int sceHttpEndCache(void) {
     SceHttpCacheEntry *next;
     int ret = 0;
 
-    if (D_0000DCCC.cache_inited != 1) {
+    if (HTTP_CACHE_STATE() != 1) {
         ret = 0x80431001;
     } else {
         p = D_0000DCCC.cache_list;
@@ -1139,7 +1144,7 @@ int sceHttpEnableCache(int id) {
     int ret;
     int intr;
 
-    if (D_0000DCCC.inited != 1 || D_0000DCCC.cache_inited != 1) {
+    if (HTTP_STATE() != 1 || HTTP_CACHE_STATE() != 1) {
         ret = 0x80431001;
     } else {
         ret = HttpWhichId(id);
@@ -1186,7 +1191,7 @@ int sceHttpDisableCache(int id) {
     int ret;
     int intr;
 
-    if (D_0000DCCC.inited != 1 || D_0000DCCC.cache_inited != 1) {
+    if (HTTP_STATE() != 1 || HTTP_CACHE_STATE() != 1) {
         ret = 0x80431001;
     } else {
         ret = HttpWhichId(id);
@@ -1240,7 +1245,7 @@ int sceHttpGetContentLength(int request_id, SceULong64 *content_length) {
     SceHttpReq *req;
     int ret;
 
-    if (D_0000DCCC.inited != 1) {
+    if (HTTP_STATE() != 1) {
         ret = 0x80431001;
     } else {
         ret = GetHttpReq(request_id, &req);
@@ -1279,7 +1284,7 @@ int sceHttpGetStatusCode(int request_id, int *status_code) {
     SceHttpReq *req;
     int ret;
 
-    if (D_0000DCCC.inited != 1) {
+    if (HTTP_STATE() != 1) {
         ret = 0x80431001;
     } else {
         ret = GetHttpReq(request_id, &req);
@@ -1429,7 +1434,7 @@ int sceHttpAddExtraHeader(int id, const SceUChar8 *name, const SceUChar8 *value,
     int ret = 0x80431001;
     int intr;
 
-    if (D_0000DCCC.inited != 1) {
+    if (HTTP_STATE() != 1) {
         goto end;
     }
     if (mode == 0) {
@@ -2530,7 +2535,7 @@ s32 sceHttpInitCache(u32 arg0) {
     s32 var_v0;
 
     var_v0 = 0x80431020;
-    if (D_0000DCCC.cache_inited != 1) {
+    if (HTTP_CACHE_STATE() != 1) {
         D_0000DCCC.cache_inited = 1;
         D_0000DCCC.cache_size = arg0;
         var_v0 = 0;
@@ -4383,11 +4388,120 @@ int sceHttpSetResolveTimeOut(int id, unsigned int usec) {
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpSetResolveTimeOut);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+int sceHttpSetConnectTimeOut(int id, unsigned int usec) {
+    SceHttpTmpl *tmpl = NULL;
+    SceHttpConn *con = NULL;
+    int ret;
+
+    if (HTTP_STATE() != 1) {
+        ret = 0x80431001;
+        goto end;
+    }
+    {
+        ret = HttpWhichId(id);
+        if (ret >= 0) {
+            if (ret == 0) {
+                ret = func_0000AB3C(id, &tmpl);
+                if (ret >= 0) {
+                    tmpl->connect_timeo = usec;
+                    tmpl->reference_counter--;
+                }
+            } else if (ret == 0x1000000) {
+                ret = func_0000A584(id, &con);
+                if (ret >= 0) {
+                    con->tmpl.connect_timeo = usec;
+                    con->reference_counter--;
+                }
+            } else {
+                ret = 0x80431100;
+            }
+        }
+    }
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpSetConnectTimeOut);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+int sceHttpSetSendTimeOut(int id, unsigned int usec) {
+    SceHttpTmpl *tmpl = NULL;
+    SceHttpConn *con = NULL;
+    int ret;
+
+    if (HTTP_STATE() != 1) {
+        ret = 0x80431001;
+        goto end;
+    }
+    {
+        ret = HttpWhichId(id);
+        if (ret >= 0) {
+            if (ret == 0) {
+                ret = func_0000AB3C(id, &tmpl);
+                if (ret >= 0) {
+                    tmpl->send_timeo = usec;
+                    tmpl->reference_counter--;
+                }
+            } else if (ret == 0x1000000) {
+                ret = func_0000A584(id, &con);
+                if (ret >= 0) {
+                    con->tmpl.send_timeo = usec;
+                    con->reference_counter--;
+                }
+            } else {
+                ret = 0x80431100;
+            }
+        }
+    }
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpSetSendTimeOut);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+int sceHttpSetRecvTimeOut(int id, unsigned int usec) {
+    SceHttpTmpl *tmpl = NULL;
+    SceHttpConn *con = NULL;
+    int ret;
+
+    if (HTTP_STATE() != 1) {
+        ret = 0x80431001;
+        goto end;
+    }
+    {
+        ret = HttpWhichId(id);
+        if (ret >= 0) {
+            if (ret == 0) {
+                ret = func_0000AB3C(id, &tmpl);
+                if (ret >= 0) {
+                    tmpl->receive_timeo = usec;
+                    tmpl->reference_counter--;
+                }
+            } else if (ret == 0x1000000) {
+                ret = func_0000A584(id, &con);
+                if (ret >= 0) {
+                    con->tmpl.receive_timeo = usec;
+                    con->reference_counter--;
+                }
+            } else {
+                ret = 0x80431100;
+            }
+        }
+    }
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpSetRecvTimeOut);
 #endif
 
@@ -4401,9 +4515,81 @@ INCLUDE_ASM("nonmatchings/libhttp", sceHttpSetRecvBlockSize);
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpSetCacheContentLengthMaxSize);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/libhttp", sceHttpEnableKeepAlive);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+int sceHttpEnableKeepAlive(int id) {
+    SceHttpTmpl *tmpl = NULL;
+    SceHttpConn *con = NULL;
+    int ret;
 
+    if (HTTP_STATE() != 1) {
+        ret = 0x80431001;
+        goto end;
+    }
+    {
+        ret = HttpWhichId(id);
+        if (ret >= 0) {
+            if (ret == 0) {
+                ret = func_0000AB3C(id, &tmpl);
+                if (ret >= 0) {
+                    tmpl->keep_alive = 1;
+                    tmpl->reference_counter--;
+                }
+            } else if (ret == 0x1000000) {
+                ret = func_0000A584(id, &con);
+                if (ret >= 0) {
+                    con->tmpl.keep_alive = 1;
+                    con->reference_counter--;
+                }
+            } else {
+                ret = 0x80431100;
+            }
+        }
+    }
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/libhttp", sceHttpEnableKeepAlive);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+int sceHttpDisableKeepAlive(int id) {
+    SceHttpTmpl *tmpl = NULL;
+    SceHttpConn *con = NULL;
+    int ret;
+
+    if (HTTP_STATE() != 1) {
+        ret = 0x80431001;
+        goto end;
+    }
+    {
+        ret = HttpWhichId(id);
+        if (ret >= 0) {
+            if (ret == 0) {
+                ret = func_0000AB3C(id, &tmpl);
+                if (ret >= 0) {
+                    tmpl->keep_alive = 0;
+                    tmpl->reference_counter--;
+                }
+            } else if (ret == 0x1000000) {
+                ret = func_0000A584(id, &con);
+                if (ret >= 0) {
+                    con->tmpl.keep_alive = 0;
+                    con->reference_counter--;
+                }
+            } else {
+                ret = 0x80431100;
+            }
+        }
+    }
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpDisableKeepAlive);
 #endif
 
@@ -4611,9 +4797,81 @@ int sceHttpDisableAuth(int id) {
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpDisableAuth);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/libhttp", sceHttpEnableRedirect);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+int sceHttpEnableRedirect(int id) {
+    SceHttpTmpl *tmpl = NULL;
+    SceHttpConn *con = NULL;
+    int ret;
 
+    if (HTTP_STATE() != 1) {
+        ret = 0x80431001;
+        goto end;
+    }
+    {
+        ret = HttpWhichId(id);
+        if (ret >= 0) {
+            if (ret == 0) {
+                ret = func_0000AB3C(id, &tmpl);
+                if (ret >= 0) {
+                    tmpl->redirect = 1;
+                    tmpl->reference_counter--;
+                }
+            } else if (ret == 0x1000000) {
+                ret = func_0000A584(id, &con);
+                if (ret >= 0) {
+                    con->tmpl.redirect = 1;
+                    con->reference_counter--;
+                }
+            } else {
+                ret = 0x80431100;
+            }
+        }
+    }
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/libhttp", sceHttpEnableRedirect);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+int sceHttpDisableRedirect(int id) {
+    SceHttpTmpl *tmpl = NULL;
+    SceHttpConn *con = NULL;
+    int ret;
+
+    if (HTTP_STATE() != 1) {
+        ret = 0x80431001;
+        goto end;
+    }
+    {
+        ret = HttpWhichId(id);
+        if (ret >= 0) {
+            if (ret == 0) {
+                ret = func_0000AB3C(id, &tmpl);
+                if (ret >= 0) {
+                    tmpl->redirect = 0;
+                    tmpl->reference_counter--;
+                }
+            } else if (ret == 0x1000000) {
+                ret = func_0000A584(id, &con);
+                if (ret >= 0) {
+                    con->tmpl.redirect = 0;
+                    con->reference_counter--;
+                }
+            } else {
+                ret = 0x80431100;
+            }
+        }
+    }
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpDisableRedirect);
 #endif
 
@@ -4622,16 +4880,159 @@ INCLUDE_ASM("nonmatchings/libhttp", sceHttpChangeHttpVersion);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/libhttp", sceHttpEnableCache);
-#endif
+int sceHttpEnableCache(int id) {
+    SceHttpTmpl *tmpl = NULL;
+    SceHttpConn *con = NULL;
+    SceHttpReq *req;
+    int ret;
+    int intr;
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/libhttp", sceHttpDisableCache);
+    if (HTTP_STATE() != 1 || HTTP_CACHE_STATE() != 1) {
+        ret = 0x80431001;
+    } else {
+        ret = HttpWhichId(id);
+        if (ret >= 0) {
+            intr = func_0000CD48();
+            switch (ret) {
+            case 0:
+                ret = func_0000AB3C(id, &tmpl);
+                if (tmpl != NULL) {
+                    tmpl->cache = 1;
+                    ret = 0;
+                    tmpl->reference_counter--;
+                }
+                break;
+            case 0x1000000:
+                ret = func_0000A584(id, &con);
+                if (con != NULL) {
+                    con->tmpl.cache = 1;
+                    ret = 0;
+                    con->reference_counter--;
+                }
+                break;
+            case 0x2000000:
+                ret = func_00009638(id, &req);
+                if (req != NULL) {
+                    req->tmpl.cache = 1;
+                    req->reference_counter--;
+                }
+                break;
+            default:
+                ret = 0x80431100;
+                break;
+            }
+            func_0000CD64(intr);
+        }
+    }
+    return ret;
+}
 
-INCLUDE_ASM("nonmatchings/libhttp", sceHttpSetAuthInfoCB);
+int sceHttpDisableCache(int id) {
+    SceHttpTmpl *tmpl = NULL;
+    SceHttpConn *con = NULL;
+    SceHttpReq *req;
+    int ret;
+    int intr;
+
+    if (HTTP_STATE() != 1 || HTTP_CACHE_STATE() != 1) {
+        ret = 0x80431001;
+    } else {
+        ret = HttpWhichId(id);
+        if (ret >= 0) {
+            intr = func_0000CD48();
+            switch (ret) {
+            case 0:
+                ret = func_0000AB3C(id, &tmpl);
+                if (tmpl != NULL) {
+                    tmpl->cache = 0;
+                    ret = 0;
+                    tmpl->reference_counter--;
+                }
+                break;
+            case 0x1000000:
+                ret = func_0000A584(id, &con);
+                if (con != NULL) {
+                    con->tmpl.cache = 0;
+                    ret = 0;
+                    con->reference_counter--;
+                }
+                break;
+            case 0x2000000:
+                ret = func_00009638(id, &req);
+                if (req != NULL) {
+                    req->tmpl.cache = 0;
+                    req->reference_counter--;
+                }
+                break;
+            default:
+                ret = 0x80431100;
+                break;
+            }
+            func_0000CD64(intr);
+        }
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/libhttp", sceHttpDisableCache);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+int sceHttpSetAuthInfoCB(int id, void *cbfunc) {
+    SceHttpTmpl *tmpl;
+    SceHttpConn *con;
+    SceHttpReq *req;
+    int ret = 0x80431001;
+    int intr;
+
+    if (HTTP_INITED()) {
+        ret = HttpWhichId(id);
+        if (ret >= 0) {
+            intr = func_0000CD48();
+            switch (ret) {
+            case 0:
+                func_0000AB3C(id, &tmpl);
+                ret = 0x80431100;
+                if (tmpl != NULL) {
+                    tmpl->password_cb = cbfunc;
+                    ret = 0;
+                    tmpl->reference_counter--;
+                }
+                break;
+            case 0x1000000:
+                func_0000A584(id, &con);
+                ret = 0x80431100;
+                if (con != NULL) {
+                    con->tmpl.password_cb = cbfunc;
+                    ret = 0;
+                    con->reference_counter--;
+                }
+                break;
+            case 0x2000000:
+                ret = func_00009638(id, &req);
+                if (req == NULL) {
+                    ret = 0x80431100;
+                } else {
+                    req->tmpl.password_cb = cbfunc;
+                    req->reference_counter--;
+                }
+                break;
+            default:
+                ret = 0x80431100;
+                break;
+            }
+            func_0000CD64(intr);
+        }
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/libhttp", sceHttpSetAuthInfoCB);
+
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpSetAuthInfoCallback);
 
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpSetRedirectCallback);
@@ -4654,7 +5055,91 @@ INCLUDE_ASM("nonmatchings/libhttp", func_0000D040);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/libhttp", sceHttpAddExtraHeader);
+int sceHttpAddExtraHeader(int id, const SceUChar8 *name, const SceUChar8 *value, int mode) {
+    _SceHttpReqHeaderList *h;
+    SceHttpTmpl *tmpl = NULL;
+    SceHttpConn *con = NULL;
+    SceHttpReq *req = NULL;
+    _SceHttpReqHeaderList *p;
+    _SceHttpReqHeaderList *last;
+    int ret = 0x80431001;
+    int intr;
+
+    if (HTTP_STATE() != 1) {
+        goto end;
+    }
+    if (mode == 0) {
+        sceHttpDeleteHeader(id, name);
+    }
+    ret = CreateHttpExtraHeader(&h, name, value);
+    if (ret < 0) {
+        goto end;
+    }
+    ret = HttpWhichId(id);
+    if (ret < 0) {
+        goto end;
+    }
+    if (ret == 0) {
+        ret = func_0000AB3C(id, &tmpl);
+        if (ret < 0) {
+            goto end;
+        }
+    } else if (ret == 0x1000000) {
+        ret = func_0000A584(id, &con);
+        if (ret < 0) {
+            goto end;
+        }
+        tmpl = &con->tmpl;
+    } else if (ret == 0x2000000) {
+        ret = func_00009638(id, &req);
+        if (ret < 0) {
+            goto end;
+        }
+        tmpl = &req->tmpl;
+    } else {
+        ret = 0x80431100;
+        goto end;
+    }
+    intr = func_0000CD48();
+    if (tmpl->header_lock == 1) {
+        ret = 0x80431067;
+    } else {
+        tmpl->header_lock = 1;
+    }
+    func_0000CD64(intr);
+    if (ret < 0) {
+        goto end;
+    }
+    last = NULL;
+    for (p = tmpl->header_list; p != NULL; p = p->next) {
+        last = p;
+    }
+    if (last == NULL) {
+        tmpl->header_list = h;
+    } else {
+        last->next = h;
+    }
+    tmpl->header_lock = 0;
+    if (req != NULL) {
+        req->reference_counter--;
+    } else if (con != NULL) {
+        con->reference_counter--;
+    } else {
+        tmpl->reference_counter--;
+    }
+    return ret;
+
+end:
+    if (req != NULL) {
+        req->reference_counter--;
+    } else if (con != NULL) {
+        con->reference_counter--;
+    } else if (tmpl != NULL) {
+        tmpl->reference_counter--;
+    }
+    FreeHttpHederList(h);
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 271
@@ -4666,12 +5151,161 @@ INCLUDE_ASM("nonmatchings/libhttp", func_0000D350);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/libhttp", sceHttpDeleteHeader);
+int sceHttpDeleteHeader(int id, const SceUChar8 *name) {
+    SceHttpTmpl *tmpl = NULL;
+    SceHttpConn *con = NULL;
+    SceHttpReq *req = NULL;
+    int ret = 0x80431001;
+    int found = 0;
+    int intr;
+
+    if (HTTP_INITED()) {
+        ret = 0x80431025;
+        if (name != NULL) {
+            ret = HttpWhichId(id);
+            if (ret < 0) {
+                goto end;
+            }
+            if (ret == 0) {
+                ret = func_0000AB3C(id, &tmpl);
+                if (ret < 0) {
+                    goto end;
+                }
+            } else if (ret == 0x1000000) {
+                ret = func_0000A584(id, &con);
+                if (ret < 0) {
+                    goto end;
+                }
+                tmpl = &con->tmpl;
+            } else if (ret == 0x2000000) {
+                ret = func_00009638(id, &req);
+                if (ret < 0) {
+                    goto end;
+                }
+                tmpl = &req->tmpl;
+            } else {
+                ret = 0x80431100;
+                goto end;
+            }
+            intr = func_0000CD48();
+            if (tmpl->header_lock == 1) {
+                ret = 0x80431067;
+            } else {
+                tmpl->header_lock = 1;
+            }
+            func_0000CD64(intr);
+            if (ret >= 0) {
+                do {
+                    ret = func_0000761C(&tmpl->header_list, name);
+                    if (ret > 0) {
+                        found = 1;
+                    }
+                } while (ret >= 0);
+                if (found == 1) {
+                    ret = 0;
+                }
+                if (tmpl != NULL) {
+                    tmpl->header_lock = 0;
+                }
+            }
+        }
+    }
+end:
+    if (req != NULL) {
+        req->reference_counter--;
+    } else if (con != NULL) {
+        con->reference_counter--;
+    } else if (tmpl != NULL) {
+        tmpl->reference_counter--;
+    }
+    return ret;
+}
+
+int sceHttpSetProxy(int id, int activate_flag, int mode, const unsigned char *new_proxy_host, unsigned short new_proxy_port) {
+    SceHttpTmpl *tmpl = NULL;
+    SceHttpConn *con = NULL;
+    char *copy = NULL;
+    int ret = 0x80431001;
+
+    if (HTTP_STATE() != 1) {
+        goto end;
+    }
+    ret = HttpWhichId(id);
+    if (ret < 0) {
+        goto end;
+    }
+    if (ret == 0) {
+        ret = func_0000AB3C(id, &tmpl);
+        if (ret < 0) {
+            goto end;
+        }
+    } else if (ret == 0x1000000) {
+        ret = func_0000A584(id, &con);
+        if (ret < 0) {
+            goto end;
+        }
+        tmpl = &con->tmpl;
+        con->resolved = 0;
+    } else {
+        ret = 0x80431100;
+        goto end;
+    }
+    if (activate_flag == 0) {
+        tmpl->use_netcnf = 0;
+        tmpl->proxy_status = 0;
+    } else if (mode == 0) {
+        ret = GetProxyInfoFromSystem(tmpl);
+        if (ret < 0) {
+            goto end;
+        }
+    } else if (mode == 1) {
+        if (new_proxy_host == NULL) {
+            ret = 0x804311FE;
+            goto end;
+        }
+        if ((SceSize)(func_0000BE38((const char *)new_proxy_host) + 1) > 0x80) {
+            ret = 0x80431104;
+            goto end;
+        }
+        copy = func_00006320(func_0000BE38((const char *)new_proxy_host) + 1);
+        if (copy == NULL) {
+            ret = 0x80431022;
+            goto end;
+        }
+        func_0000C0DC(copy, (const char *)new_proxy_host);
+        if (tmpl->proxy_host != NULL) {
+            func_00006388(tmpl->proxy_host);
+        }
+        tmpl->proxy_host = copy;
+        tmpl->proxy_port = new_proxy_port;
+        tmpl->proxy_status = mode;
+        tmpl->use_netcnf = 0;
+    }
+    if (con != NULL) {
+        con->reference_counter--;
+    } else {
+        tmpl->reference_counter--;
+    }
+    return ret;
+
+end:
+    if (con != NULL) {
+        con->reference_counter--;
+    } else {
+        tmpl->reference_counter--;
+    }
+    if (copy != NULL) {
+        func_00006388(copy);
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/libhttp", sceHttpSetProxy);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/libhttp", sceHttpSetProxy);
-
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpGetProxy);
 #endif
 

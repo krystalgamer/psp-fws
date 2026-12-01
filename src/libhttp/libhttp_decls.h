@@ -467,8 +467,11 @@ typedef struct SceHttpConn {
     s32 status;             /* 0x2C (1.03: 0x28) */
     unsigned char *hostname; /* 0x30 (1.03: 0x2C) */
     s32 unk34;
-    s32 resolved;           /* 0x38 (1.00) cleared by sceHttpSetProxy */
-    u8 unk3C[(FW_VERSION == 103) ? 0xA4 - 0x38 : (FW_VERSION >= 150) ? 0xAC - 0x3C : 0xA4 - 0x3C];
+#if FW_VERSION >= 150
+    s32 unk38_v150;
+#endif
+    s32 resolved;           /* 0x38 (1.00; 1.50: 0x3C) cleared by sceHttpSetProxy */
+    u8 unk3C[(FW_VERSION == 103) ? 0xA4 - 0x38 : (FW_VERSION >= 150) ? 0xAC - 0x40 : 0xA4 - 0x3C];
     SceHttpTmpl tmpl;       /* 0xA4 (1.50: 0xAC) */
     struct SceNetInetSockaddrIn sin; /* 0x128 */
     struct _SceHttpRecvBuf recv_buf; /* 0x138 (devkit layout) */
@@ -773,6 +776,7 @@ void func_000064A8(void *arg0, void *arg1, u32 arg2, s32 arg3);
 void func_00006558(void);
 int func_00006658(SceHttpReq *req);
 void func_000073F4(SceHttpMd5Entry *entry, const char *value);
+int func_0000761C(_SceHttpReqHeaderList **header_list, const SceUChar8 *name);
 int func_0000786C(SceHttpAuth100 *auth, unsigned char *header, SceSize size);
 int func_00007918(SceHttpAuth100 *auth, unsigned char *value, SceSize len);
 s32 func_00007C58(void);
