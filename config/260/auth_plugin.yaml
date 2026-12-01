@@ -56,6 +56,7 @@ segments:
       - { start: 0x80, type: asm, name: init, linker_section: .init }
       - [0xA4, c, auth_plugin]
       - [0x1BC, c, auth_plugin_main]
+      - [0x2460, c, auth_plugin_str]
       - [0x2658, c, auth_plugin_crtend]
       - { start: 0x26B0, type: asm, name: fini, linker_section: .fini }
       - { start: 0x26CC, type: asm, name: sceStub, linker_section: .sceStub.text }

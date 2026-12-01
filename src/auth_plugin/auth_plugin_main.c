@@ -617,25 +617,3 @@ void func_000023A4(s32 *arg0, s32 arg1) {
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/auth_plugin_main", func_000023C4);
 #endif
-
-INCLUDE_ASM("nonmatchings/auth_plugin_main", func_00002460);
-
-#if FW_VERSION >= 310
-INCLUDE_ASM("nonmatchings/auth_plugin_main", func_00002638);
-#endif
-
-INCLUDE_ASM("nonmatchings/auth_plugin_main", func_000024D8);
-
-INCLUDE_ASM("nonmatchings/auth_plugin_main", func_00002584);
-
-#if FW_VERSION < 310
-INCLUDE_ASM("nonmatchings/auth_plugin_main", func_00002638);
-#endif
-
-#if FW_VERSION < 201
-Str_00001858::~Str_00001858() {
-    if (this->buf != &PRX_ZERO) {
-        sce_paf_private_free2(this->buf);
-    }
-}
-#endif
