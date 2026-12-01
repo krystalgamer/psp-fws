@@ -203,7 +203,7 @@
   "sceKernelAllocHeapMemory": "void *sceKernelAllocHeapMemory(SceUID heapid, SceSize size);",
   "sceKernelAssert": "void sceKernelAssert(s32 test, s32 lvl);",
   "sceKernelCheckThreadKernelStack": "s32 sceKernelCheckThreadKernelStack(void);",
-  "sceKernelCpuResumeIntr": "void sceKernelCpuResumeIntr(s32 flags);",
+  "sceKernelCpuResumeIntr": "s32 sceKernelCpuResumeIntr(s32 flags);",
   "sceKernelCpuSuspendIntr": "s32 sceKernelCpuSuspendIntr(void);",
   "sceKernelCreateHeap": "SceUID sceKernelCreateHeap(SceUID partitionid, SceSize size, s32 unk, const char *name);",
   "sceKernelCreateSema": "SceUID sceKernelCreateSema(const char *name, u32 attr, s32 initVal, s32 maxVal, void *option);",

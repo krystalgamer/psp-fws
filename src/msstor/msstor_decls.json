@@ -143,7 +143,7 @@
   "sceIoAddDrv": "s32 sceIoAddDrv(SceIoDeviceTable *drv);",
   "sceIoDelDrv": "s32 sceIoDelDrv(const char *name);",
   "sceKernelAssert": "void sceKernelAssert(s32 ok, s32 lvl);",
-  "sceKernelCpuResumeIntr": "void sceKernelCpuResumeIntr(s32 intr);",
+  "sceKernelCpuResumeIntr": "s32 sceKernelCpuResumeIntr(s32 intr);",
   "sceKernelCpuSuspendIntr": "s32 sceKernelCpuSuspendIntr(void);",
   "sceKernelCreateEventFlag": "SceUID sceKernelCreateEventFlag(const char *name, u32 attr, u32 bits, void *opt);",
   "sceKernelCreateFpl": "SceUID sceKernelCreateFpl(const char *name, s32 part, s32 attr, SceSize size, s32 count, void *opt);",

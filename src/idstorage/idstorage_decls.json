@@ -14,7 +14,7 @@
   "sceIdStorageResume": "s32 sceIdStorageResume(void);",
   "sceIdStorageSuspend": "s32 sceIdStorageSuspend(void);",
   "sceIdStorageWriteLeaf": "s32 sceIdStorageWriteLeaf(u16 key, void *buf);",
-  "sceKernelCpuResumeIntr": "void sceKernelCpuResumeIntr(s32);",
+  "sceKernelCpuResumeIntr": "s32 sceKernelCpuResumeIntr(s32);",
   "sceKernelCpuSuspendIntr": "s32 sceKernelCpuSuspendIntr(void);",
   "sceKernelDeleteFpl": "s32 sceKernelDeleteFpl(s32);",
   "sceKernelDeleteSema": "s32 sceKernelDeleteSema(s32);",

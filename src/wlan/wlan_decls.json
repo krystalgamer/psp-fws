@@ -121,7 +121,7 @@
   "sceKernelCancelAlarm": "s32 sceKernelCancelAlarm(s32);",
   "sceKernelCancelCallback": "s32 sceKernelCancelCallback(s32);",
   "sceKernelClearEventFlag": "s32 sceKernelClearEventFlag(s32, u32);",
-  "sceKernelCpuResumeIntr": "void sceKernelCpuResumeIntr(s32);",
+  "sceKernelCpuResumeIntr": "s32 sceKernelCpuResumeIntr(s32);",
   "sceKernelCpuSuspendIntr": "s32 sceKernelCpuSuspendIntr(void);",
   "sceKernelCreateVpl": "s32 sceKernelCreateVpl(void *, s32, u32, u32, void *);",
   "sceKernelDcacheWritebackInvalidateRange": "void sceKernelDcacheWritebackInvalidateRange(const void *p, u32 size);",

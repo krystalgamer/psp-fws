@@ -169,7 +169,7 @@ M2C_UNK sceKernelChangeThreadPriority(s32, s32);
 #if FW_VERSION == 103
 s32 sceKernelClearEventFlag(s32, u32);
 #endif
-void sceKernelCpuResumeIntr(s32);
+s32 sceKernelCpuResumeIntr(s32);
 s32 sceKernelCpuSuspendIntr(void);
 s32 sceKernelDisableSubIntr(M2C_UNK, M2C_UNK);
 s32 sceKernelEnableSubIntr(M2C_UNK, M2C_UNK);

@@ -138,7 +138,7 @@
   "sceIoDevctl": "s32 sceIoDevctl(const char *name, s32 cmd, void *indata, SceSize inlen, void *outdata, SceSize outlen);",
   "sceKernelAllocHeapMemory": "void *sceKernelAllocHeapMemory(SceUID heap, SceSize size);",
   "sceKernelAssert": "void sceKernelAssert(s32 ok, s32 lvl);",
-  "sceKernelCpuResumeIntr": "void sceKernelCpuResumeIntr(s32);",
+  "sceKernelCpuResumeIntr": "s32 sceKernelCpuResumeIntr(s32);",
   "sceKernelCpuSuspendIntr": "s32 sceKernelCpuSuspendIntr(void);",
   "sceKernelCreateHeap": "SceUID sceKernelCreateHeap(SceUID part, SceSize size, s32 attr, const char *name);",
   "sceKernelCreateSema": "SceUID sceKernelCreateSema(const char *name, u32 attr, s32 init, s32 max, void *opt);",

@@ -455,7 +455,7 @@ s32 sceIsofsReadFile(const char *blockDev, IsofsFile *file, void *buf, SceSize s
 void sceIsofsSbTerm(IsofsFd *fd);
 void *sceKernelAllocHeapMemory(SceUID heapId, SceSize size);
 void sceKernelAssert(s32 ok, s32 lvl);
-void sceKernelCpuResumeIntr(s32);
+s32 sceKernelCpuResumeIntr(s32);
 s32 sceKernelCpuSuspendIntr(void);
 SceUID sceKernelCreateFpl(const char *name, s32 part, s32 attr, SceSize size, SceSize blocks, void *opt);
 SceUID sceKernelCreateHeap(s32 partId, SceSize size, s32 attr, const char *name);

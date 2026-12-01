@@ -460,7 +460,7 @@ M2C_UNK sceIoAddDrv(M2C_UNK *);
 s32 sceIoDevctl(const char *name, s32 cmd, void *indata, SceSize inlen, void *outdata, SceSize outlen);
 void *sceKernelAllocHeapMemory(SceUID heap, SceSize size);
 void sceKernelAssert(s32 ok, s32 lvl);
-void sceKernelCpuResumeIntr(s32);
+s32 sceKernelCpuResumeIntr(s32);
 s32 sceKernelCpuSuspendIntr(void);
 SceUID sceKernelCreateHeap(SceUID part, SceSize size, s32 attr, const char *name);
 SceUID sceKernelCreateSema(const char *name, u32 attr, s32 init, s32 max, void *opt);

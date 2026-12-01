@@ -70,7 +70,7 @@ extern s32 D_00000F3C;
 
 s32 module_reboot_before(void);
 s32 module_start(void);
-void sceKernelCpuResumeIntr(s32);
+s32 sceKernelCpuResumeIntr(s32);
 s32 sceKernelCpuSuspendIntr(void);
 M2C_UNK sceKernelUnregisterSysEventHandler(M2C_UNK *);
 s32 sceLcdcDisable(void);

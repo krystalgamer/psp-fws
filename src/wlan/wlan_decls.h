@@ -953,7 +953,7 @@ M2C_UNK sceKernelCallSubIntrHandler(s32, M2C_UNK, s32, M2C_UNK);
 s32 sceKernelCancelAlarm(s32);
 s32 sceKernelCancelCallback(s32);
 s32 sceKernelClearEventFlag(s32, u32);
-void sceKernelCpuResumeIntr(s32);
+s32 sceKernelCpuResumeIntr(s32);
 s32 sceKernelCpuSuspendIntr(void);
 s32 sceKernelCreateVpl(void *, s32, u32, u32, void *);
 void sceKernelDcacheWritebackInvalidateRange(const void *p, u32 size);

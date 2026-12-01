@@ -144,7 +144,7 @@ s32 nandIntrHandler(void);
 s32 nandIsReady(void);
 s32 nandSysEventHandler(s32 ev);
 s32 nandWaitReady(void);
-void sceKernelCpuResumeIntrWithSync(s32 intr);
+s32 sceKernelCpuResumeIntrWithSync(s32 intr);
 s32 sceKernelCpuSuspendIntr(void);
 SceUID sceKernelCreateEventFlag(const char *name, u32 attr, u32 bits, void *opt);
 SceUID sceKernelCreateSema(const char *name, u32 attr, s32 initVal, s32 maxVal, void *option);

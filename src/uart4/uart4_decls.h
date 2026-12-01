@@ -22,7 +22,7 @@ s32 func_00000458(void);
 s32 func_00000480(void);
 void func_00000504(void);
 s32 module_bootstart(void);
-void sceKernelCpuResumeIntr(s32);
+s32 sceKernelCpuResumeIntr(s32);
 s32 sceKernelCpuSuspendIntr(void);
 M2C_UNK sceKernelDebugEchoSet(M2C_UNK);
 M2C_UNK sceKernelRegisterDebugPutchar(M2C_UNK *);

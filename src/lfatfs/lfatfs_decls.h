@@ -671,7 +671,7 @@ s32 sceIoWrite(SceUID fd, const void *data, SceSize size);
 void *sceKernelAllocHeapMemory(SceUID heapid, SceSize size);
 void sceKernelAssert(s32 test, s32 lvl);
 s32 sceKernelCheckThreadKernelStack(void);
-void sceKernelCpuResumeIntr(s32 flags);
+s32 sceKernelCpuResumeIntr(s32 flags);
 s32 sceKernelCpuSuspendIntr(void);
 SceUID sceKernelCreateHeap(SceUID partitionid, SceSize size, s32 unk, const char *name);
 SceUID sceKernelCreateSema(const char *name, u32 attr, s32 initVal, s32 maxVal, void *option);

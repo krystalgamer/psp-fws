@@ -52,7 +52,7 @@
   "sceClkcSetBusFrequency": "s32 sceClkcSetBusFrequency(float freq);",
   "sceClkcSetCpuFrequency": "s32 sceClkcSetCpuFrequency(float freq);",
   "sceKernelClearEventFlag": "s32 sceKernelClearEventFlag(s32, u32);",
-  "sceKernelCpuResumeIntr": "void sceKernelCpuResumeIntr(s32);",
+  "sceKernelCpuResumeIntr": "s32 sceKernelCpuResumeIntr(s32);",
   "sceKernelCpuSuspendIntr": "s32 sceKernelCpuSuspendIntr(void);",
   "sceKernelCreateEventFlag": "s32 sceKernelCreateEventFlag(void *, u32, u32, void *);",
   "sceKernelCreateThread": "s32 sceKernelCreateThread(void *, s32, s32, u32, u32, void *);",

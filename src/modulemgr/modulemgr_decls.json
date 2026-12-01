@@ -91,7 +91,7 @@
   "sceKernelCanReleaseLibrary": "s32 sceKernelCanReleaseLibrary(void *libEntry);",
   "sceKernelChangeThreadPriority": "s32 sceKernelChangeThreadPriority(SceUID thid, s32 priority);",
   "sceKernelCheckExecFile": "M2C_UNK sceKernelCheckExecFile();",
-  "sceKernelCpuResumeIntr": "void sceKernelCpuResumeIntr(s32);",
+  "sceKernelCpuResumeIntr": "s32 sceKernelCpuResumeIntr(s32);",
   "sceKernelCpuSuspendIntr": "s32 sceKernelCpuSuspendIntr(void);",
   "sceKernelCreateEventFlag": "SceUID sceKernelCreateEventFlag(const char *name, u32 attr, u32 initPattern, void *option);",
   "sceKernelCreateModule": "SceModule *sceKernelCreateModule(void);",

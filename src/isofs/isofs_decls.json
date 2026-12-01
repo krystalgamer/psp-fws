@@ -117,7 +117,7 @@
   "sceIsofsSbTerm": "void sceIsofsSbTerm(IsofsFd *fd);",
   "sceKernelAllocHeapMemory": "void *sceKernelAllocHeapMemory(SceUID heapId, SceSize size);",
   "sceKernelAssert": "void sceKernelAssert(s32 ok, s32 lvl);",
-  "sceKernelCpuResumeIntr": "void sceKernelCpuResumeIntr(s32);",
+  "sceKernelCpuResumeIntr": "s32 sceKernelCpuResumeIntr(s32);",
   "sceKernelCpuSuspendIntr": "s32 sceKernelCpuSuspendIntr(void);",
   "sceKernelCreateFpl": "SceUID sceKernelCreateFpl(const char *name, s32 part, s32 attr, SceSize size, SceSize blocks, void *opt);",
   "sceKernelCreateHeap": "SceUID sceKernelCreateHeap(s32 partId, SceSize size, s32 attr, const char *name);",

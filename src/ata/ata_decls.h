@@ -328,7 +328,7 @@ s32 sceAta_driver_C144826E(SceAtaIntrFunc func);
 s32 sceAta_driver_E3E1EED7(s32 on);
 void sceAta_driver_F61EAFC0(void);
 s32 sceKernelCancelAlarm(s32);
-void sceKernelCpuResumeIntr(s32);
+s32 sceKernelCpuResumeIntr(s32);
 s32 sceKernelCpuSuspendIntr(void);
 SceUID sceKernelCreateEventFlag(const char *name, s32 attr, s32 bits, void *opt);
 s32 sceKernelDelayThread(u32 usec);

@@ -103,7 +103,7 @@ s32 sceHprmReset(void);
 s32 sceHprmResume(void);
 s32 sceHprmSetIdleCancelKey(s32 arg0);
 s32 sceHprmSuspend(void);
-void sceKernelCpuResumeIntr(s32);
+s32 sceKernelCpuResumeIntr(s32);
 s32 sceKernelCpuSuspendIntr(void);
 s32 sceKernelSetEventFlag(s32, u32);
 M2C_UNK sceSysregUartClkEnable(M2C_UNK);

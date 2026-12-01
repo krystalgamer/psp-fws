@@ -19,7 +19,7 @@ s32 sceDdrInit(void);
 u32 sceDdrReadDllDelay(void);
 s32 sceDdrResume(void);
 s32 sceDdrSuspend(void);
-void sceKernelCpuResumeIntrWithSync(s32 intr);
+s32 sceKernelCpuResumeIntrWithSync(s32 intr);
 s32 sceKernelCpuSuspendIntr(void);
 void sceKernelDcacheWritebackAll(void);
 s32 sceKernelDmaRegisterDdrFlush(s32 (*func)(s32));

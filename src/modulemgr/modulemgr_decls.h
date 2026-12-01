@@ -353,7 +353,7 @@ void sceKernelAssert(s32 test, s32 lvl);
 s32 sceKernelCanReleaseLibrary(void *libEntry);
 s32 sceKernelChangeThreadPriority(SceUID thid, s32 priority);
 M2C_UNK sceKernelCheckExecFile();
-void sceKernelCpuResumeIntr(s32);
+s32 sceKernelCpuResumeIntr(s32);
 s32 sceKernelCpuSuspendIntr(void);
 SceUID sceKernelCreateEventFlag(const char *name, u32 attr, u32 initPattern, void *option);
 SceModule *sceKernelCreateModule(void);

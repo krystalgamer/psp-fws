@@ -139,7 +139,7 @@
   "sceAta_driver_E3E1EED7": "s32 sceAta_driver_E3E1EED7(s32 on);",
   "sceAta_driver_F61EAFC0": "void sceAta_driver_F61EAFC0(void);",
   "sceKernelCancelAlarm": "s32 sceKernelCancelAlarm(s32);",
-  "sceKernelCpuResumeIntr": "void sceKernelCpuResumeIntr(s32);",
+  "sceKernelCpuResumeIntr": "s32 sceKernelCpuResumeIntr(s32);",
   "sceKernelCpuSuspendIntr": "s32 sceKernelCpuSuspendIntr(void);",
   "sceKernelCreateEventFlag": "SceUID sceKernelCreateEventFlag(const char *name, s32 attr, s32 bits, void *opt);",
   "sceKernelDelayThread": "s32 sceKernelDelayThread(u32 usec);",

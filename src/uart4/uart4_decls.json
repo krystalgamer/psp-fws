@@ -10,7 +10,7 @@
   "func_00000480": "s32 func_00000480(void);",
   "func_00000504": "void func_00000504(void);",
   "module_bootstart": "s32 module_bootstart(void);",
-  "sceKernelCpuResumeIntr": "void sceKernelCpuResumeIntr(s32);",
+  "sceKernelCpuResumeIntr": "s32 sceKernelCpuResumeIntr(s32);",
   "sceKernelCpuSuspendIntr": "s32 sceKernelCpuSuspendIntr(void);",
   "sceKernelDebugEchoSet": "M2C_UNK sceKernelDebugEchoSet(M2C_UNK);",
   "sceKernelRegisterDebugPutchar": "M2C_UNK sceKernelRegisterDebugPutchar(M2C_UNK *);",

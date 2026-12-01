@@ -11,7 +11,7 @@
   "sceDdrReadDllDelay": "u32 sceDdrReadDllDelay(void);",
   "sceDdrResume": "s32 sceDdrResume(void);",
   "sceDdrSuspend": "s32 sceDdrSuspend(void);",
-  "sceKernelCpuResumeIntrWithSync": "void sceKernelCpuResumeIntrWithSync(s32 intr);",
+  "sceKernelCpuResumeIntrWithSync": "s32 sceKernelCpuResumeIntrWithSync(s32 intr);",
   "sceKernelCpuSuspendIntr": "s32 sceKernelCpuSuspendIntr(void);",
   "sceKernelDcacheWritebackAll": "void sceKernelDcacheWritebackAll(void);",
   "sceKernelDmaRegisterDdrFlush": "s32 sceKernelDmaRegisterDdrFlush(s32 (*func)(s32));",

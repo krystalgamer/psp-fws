@@ -47,7 +47,7 @@ s32 sceIdStorageReadLeaf(u16 key, void *buf);
 s32 sceIdStorageResume(void);
 s32 sceIdStorageSuspend(void);
 s32 sceIdStorageWriteLeaf(u16 key, void *buf);
-void sceKernelCpuResumeIntr(s32);
+s32 sceKernelCpuResumeIntr(s32);
 s32 sceKernelCpuSuspendIntr(void);
 s32 sceKernelDeleteFpl(s32);
 s32 sceKernelDeleteSema(s32);

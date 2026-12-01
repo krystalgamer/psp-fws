@@ -360,7 +360,7 @@ float sceClkcGetCpuFrequency(void);
 s32 sceClkcSetBusFrequency(float freq);
 s32 sceClkcSetCpuFrequency(float freq);
 s32 sceKernelClearEventFlag(s32, u32);
-void sceKernelCpuResumeIntr(s32);
+s32 sceKernelCpuResumeIntr(s32);
 s32 sceKernelCpuSuspendIntr(void);
 s32 sceKernelCreateEventFlag(void *, u32, u32, void *);
 s32 sceKernelCreateThread(void *, s32, s32, u32, u32, void *);

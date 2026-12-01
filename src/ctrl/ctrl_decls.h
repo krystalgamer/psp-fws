@@ -132,7 +132,7 @@ s32 sceCtrlSetIdleCancelKey(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 sceCtrlSetPollingMode(s8 arg0);
 s32 sceCtrlSetSuspendingExtraSamples(u32 arg0);
 s32 sceCtrl_driver_CC70B61E(void);
-void sceKernelCpuResumeIntr(s32);
+s32 sceKernelCpuResumeIntr(s32);
 s32 sceKernelCpuSuspendIntr(void);
 s32 sceKernelDisableSubIntr(s32, s32);
 #if FW_VERSION == 201

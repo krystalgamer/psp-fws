@@ -976,7 +976,7 @@ s32 sceIoIoctl(SceUID fd, u32 cmd, void *indata, s32 inlen, void *outdata, s32 o
 SceUID sceIoOpen(const char *file, s32 flags, SceMode mode);
 void *sceKernelAllocHeapMemory(SceUID heapid, SceSize size);
 s32 sceKernelChangeThreadPriority(SceUID thid, s32 prio);
-void sceKernelCpuResumeIntr(s32 intr);
+s32 sceKernelCpuResumeIntr(s32 intr);
 s32 sceKernelCpuSuspendIntr(void);
 SceUID sceKernelCreateEventFlag(const char *name, s32 attr, s32 bits, void *opt);
 SceUID sceKernelCreateHeap(SceUID partitionid, SceSize size, s32 unk, const char *name);

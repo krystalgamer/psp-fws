@@ -72,7 +72,7 @@ s32 module_start(void);
 s32 parseDigits2(const char *s);
 s32 parseDigits4(const char *s);
 s32 registerFunctions(void);
-void sceKernelCpuResumeIntr(s32 intr);
+s32 sceKernelCpuResumeIntr(s32 intr);
 s32 sceKernelCpuSuspendIntr(void);
 u32 sceKernelDipswCpTime(void);
 s64 sceKernelGetSystemTimeWide(void);

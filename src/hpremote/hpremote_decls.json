@@ -21,7 +21,7 @@
   "sceHprmResume": "s32 sceHprmResume(void);",
   "sceHprmSetIdleCancelKey": "s32 sceHprmSetIdleCancelKey(s32 arg0);",
   "sceHprmSuspend": "s32 sceHprmSuspend(void);",
-  "sceKernelCpuResumeIntr": "void sceKernelCpuResumeIntr(s32);",
+  "sceKernelCpuResumeIntr": "s32 sceKernelCpuResumeIntr(s32);",
   "sceKernelCpuSuspendIntr": "s32 sceKernelCpuSuspendIntr(void);",
   "sceKernelSetEventFlag": "s32 sceKernelSetEventFlag(s32, u32);",
   "sceSysregUartClkEnable": "M2C_UNK sceSysregUartClkEnable(M2C_UNK);",

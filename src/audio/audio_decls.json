@@ -32,7 +32,7 @@
   "sceAudioSetVolumeOffset": "s32 sceAudioSetVolumeOffset(s32 arg0);",
   "sceAudioWaitInputEnd": "s32 sceAudioWaitInputEnd(void);",
   "sceCodecSetVolumeOffset": "M2C_UNK sceCodecSetVolumeOffset(s32);",
-  "sceKernelCpuResumeIntr": "void sceKernelCpuResumeIntr(s32);",
+  "sceKernelCpuResumeIntr": "s32 sceKernelCpuResumeIntr(s32);",
   "sceKernelCpuSuspendIntr": "s32 sceKernelCpuSuspendIntr(void);",
   "sceKernelDeleteEventFlag": "s32 sceKernelDeleteEventFlag(SceUID id);",
   "sceKernelDmaOpAssign": "s32 sceKernelDmaOpAssign(void *op, s32 a1, s32 a2, s32 a3, s32 a4);",

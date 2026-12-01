@@ -34,7 +34,7 @@
   "sceGpioSetPortMode": "s32 sceGpioSetPortMode(M2C_UNK, M2C_UNK);",
   "sceKernelChangeThreadPriority": "M2C_UNK sceKernelChangeThreadPriority(s32, s32);",
   "sceKernelClearEventFlag": "#if FW_VERSION == 103\ns32 sceKernelClearEventFlag(s32, u32);\n#endif",
-  "sceKernelCpuResumeIntr": "void sceKernelCpuResumeIntr(s32);",
+  "sceKernelCpuResumeIntr": "s32 sceKernelCpuResumeIntr(s32);",
   "sceKernelCpuSuspendIntr": "s32 sceKernelCpuSuspendIntr(void);",
   "sceKernelDisableSubIntr": "s32 sceKernelDisableSubIntr(M2C_UNK, M2C_UNK);",
   "sceKernelEnableSubIntr": "s32 sceKernelEnableSubIntr(M2C_UNK, M2C_UNK);",

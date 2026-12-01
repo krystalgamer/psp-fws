@@ -230,7 +230,7 @@ s32 module_start(void);
 s32 module_stop(void);
 s32 pmp_keepalive_handler(void *arg0);
 s32 sceKernelCancelAlarm(u32);
-void sceKernelCpuResumeIntr(s32);
+s32 sceKernelCpuResumeIntr(s32);
 s32 sceKernelCpuSuspendIntr(void);
 s32 sceKernelCreateVpl(void *, s32, u32, u32, void *);
 s32 sceKernelDeleteMbx(u32);

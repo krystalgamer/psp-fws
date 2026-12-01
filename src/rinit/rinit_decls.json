@@ -95,7 +95,7 @@
   "sceIoRemove": "int sceIoRemove(const char *file);",
   "sceIoWrite": "int sceIoWrite(SceUID fd, const void *data, SceSize size);",
   "sceKernelAllocPartitionMemory": "SceUID sceKernelAllocPartitionMemory(SceUID partitionid, const char *name, int type, SceSize size, void *addr);",
-  "sceKernelCpuResumeIntr": "void sceKernelCpuResumeIntr(int intr);",
+  "sceKernelCpuResumeIntr": "s32 sceKernelCpuResumeIntr(int intr);",
   "sceKernelCpuSuspendIntr": "int sceKernelCpuSuspendIntr(void);",
   "sceKernelExitThread": "int sceKernelExitThread(int status);",
   "sceKernelFreePartitionMemory": "int sceKernelFreePartitionMemory(SceUID blockid);",

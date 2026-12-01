@@ -41,7 +41,7 @@ s32 _sceSTimerGetCount(SceSTimerInfo *timer);
 void _sceSTimerStopCount(SceSTimerInfo *timer);
 void func_00000128(SceSTimerInfo *timer);
 s32 resumeSTimer(void);
-void sceKernelCpuResumeIntr(s32);
+s32 sceKernelCpuResumeIntr(s32);
 s32 sceKernelCpuSuspendIntr(void);
 s32 sceKernelDisableIntr(s32);
 s32 sceKernelEnableIntr(s32);

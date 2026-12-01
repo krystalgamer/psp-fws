@@ -540,7 +540,7 @@ s32 module_reboot_before(void);
 s32 sceIoAddDrv(SceIoDeviceTable *drv);
 s32 sceIoDelDrv(const char *name);
 void sceKernelAssert(s32 ok, s32 lvl);
-void sceKernelCpuResumeIntr(s32 intr);
+s32 sceKernelCpuResumeIntr(s32 intr);
 s32 sceKernelCpuSuspendIntr(void);
 SceUID sceKernelCreateEventFlag(const char *name, u32 attr, u32 bits, void *opt);
 SceUID sceKernelCreateFpl(const char *name, s32 part, s32 attr, SceSize size, s32 count, void *opt);

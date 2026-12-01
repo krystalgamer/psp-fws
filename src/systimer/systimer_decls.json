@@ -4,7 +4,7 @@
   "_sceSTimerStopCount": "void _sceSTimerStopCount(SceSTimerInfo *timer);",
   "func_00000128": "void func_00000128(SceSTimerInfo *timer);",
   "resumeSTimer": "s32 resumeSTimer(void);",
-  "sceKernelCpuResumeIntr": "void sceKernelCpuResumeIntr(s32);",
+  "sceKernelCpuResumeIntr": "s32 sceKernelCpuResumeIntr(s32);",
   "sceKernelCpuSuspendIntr": "s32 sceKernelCpuSuspendIntr(void);",
   "sceKernelDisableIntr": "s32 sceKernelDisableIntr(s32);",
   "sceKernelEnableIntr": "s32 sceKernelEnableIntr(s32);",

@@ -383,7 +383,7 @@ int sceIoRead(SceUID fd, void *data, SceSize size);
 int sceIoRemove(const char *file);
 int sceIoWrite(SceUID fd, const void *data, SceSize size);
 SceUID sceKernelAllocPartitionMemory(SceUID partitionid, const char *name, int type, SceSize size, void *addr);
-void sceKernelCpuResumeIntr(int intr);
+s32 sceKernelCpuResumeIntr(int intr);
 int sceKernelCpuSuspendIntr(void);
 int sceKernelExitThread(int status);
 int sceKernelFreePartitionMemory(SceUID blockid);

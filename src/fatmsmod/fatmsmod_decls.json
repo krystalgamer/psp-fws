@@ -351,7 +351,7 @@
   "sceIoOpen": "SceUID sceIoOpen(const char *file, s32 flags, SceMode mode);",
   "sceKernelAllocHeapMemory": "void *sceKernelAllocHeapMemory(SceUID heapid, SceSize size);",
   "sceKernelChangeThreadPriority": "s32 sceKernelChangeThreadPriority(SceUID thid, s32 prio);",
-  "sceKernelCpuResumeIntr": "void sceKernelCpuResumeIntr(s32 intr);",
+  "sceKernelCpuResumeIntr": "s32 sceKernelCpuResumeIntr(s32 intr);",
   "sceKernelCpuSuspendIntr": "s32 sceKernelCpuSuspendIntr(void);",
   "sceKernelCreateEventFlag": "SceUID sceKernelCreateEventFlag(const char *name, s32 attr, s32 bits, void *opt);",
   "sceKernelCreateHeap": "SceUID sceKernelCreateHeap(SceUID partitionid, SceSize size, s32 unk, const char *name);",

@@ -12,7 +12,7 @@
   "parseDigits2": "s32 parseDigits2(const char *s);",
   "parseDigits4": "s32 parseDigits4(const char *s);",
   "registerFunctions": "s32 registerFunctions(void);",
-  "sceKernelCpuResumeIntr": "void sceKernelCpuResumeIntr(s32 intr);",
+  "sceKernelCpuResumeIntr": "s32 sceKernelCpuResumeIntr(s32 intr);",
   "sceKernelCpuSuspendIntr": "s32 sceKernelCpuSuspendIntr(void);",
   "sceKernelDipswCpTime": "u32 sceKernelDipswCpTime(void);",
   "sceKernelGetSystemTimeWide": "s64 sceKernelGetSystemTimeWide(void);",

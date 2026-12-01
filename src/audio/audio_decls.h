@@ -125,7 +125,7 @@ s32 sceAudioSetChannelDataLen(u32 chanId, s32 sampleCount);
 s32 sceAudioSetVolumeOffset(s32 arg0);
 s32 sceAudioWaitInputEnd(void);
 M2C_UNK sceCodecSetVolumeOffset(s32);
-void sceKernelCpuResumeIntr(s32);
+s32 sceKernelCpuResumeIntr(s32);
 s32 sceKernelCpuSuspendIntr(void);
 s32 sceKernelDeleteEventFlag(SceUID id);
 s32 sceKernelDmaOpAssign(void *op, s32 a1, s32 a2, s32 a3, s32 a4);
