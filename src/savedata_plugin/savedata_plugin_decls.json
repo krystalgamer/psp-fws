@@ -638,6 +638,7 @@
   "sce_paf_private_printf": "M2C_UNK sce_paf_private_printf(M2C_UNK *);",
   "sce_paf_private_qsort": "M2C_UNK sce_paf_private_qsort();",
   "sce_paf_private_strcmp": "s32 sce_paf_private_strcmp(s32, M2C_UNK *);",
+  "sce_paf_private_wcslen": "s32 sce_paf_private_wcslen(s32);",
   "vsh_DE027583": "M2C_UNK vsh_DE027583(s32, s32, M2C_UNK, M2C_UNK, s32);",
   "vsh_FA1DE461": "M2C_UNK vsh_FA1DE461(s32, M2C_UNK *, void *);"
  },
@@ -798,7 +799,7 @@
   "VListNode": "#ifdef __cplusplus\nstruct VListNode {\n    VListNode *next;\n    VListNode *prev;\n    void *value;\n};\n#endif",
   "VStr": "#ifdef __cplusplus\n/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */\nclass VStr {\npublic:\n    char *buf;\n    s32 len;\n    s32 unk8;\n    VStr &operator=(const VStr &o);\n};\n#endif",
   "VStrArray": "#ifdef __cplusplus\n/* a growable array of VStr (vector-like), real name unknown */\nclass VStrArray {\npublic:\n    VStr *data;\n    s32 count;\n    s32 capacity;\n    void Reserve(s32 n) __asm__(\"func_000190E0\");\n    void PushBack(const VStr &s);\n};\n#endif",
-  "VWStr": "#ifdef __cplusplus\n/* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */\nclass VWStr {\npublic:\n    u16 *buf;\n    s32 len;\n    VWStr &operator=(const VWStr &o);\n    VWStr &Append(const u16 *s, s32 n);\n    VWStr &Assign(const u16 *s, s32 n);\n};\n#endif",
+  "VWStr": "#ifdef __cplusplus\n/* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */\nclass VWStr {\npublic:\n    u16 *buf;\n    s32 len;\n    VWStr &operator=(const VWStr &o);\n    VWStr &Append(const u16 *s, s32 n);\n    VWStr &Assign(const u16 *s, s32 n);\n    void Assign(const u16 *s);\n};\n#endif",
   "hand_func_00008448": "typedef float f32;",
   "hand_func_00020510": "typedef void (*func_ptr)(void);"
  },
