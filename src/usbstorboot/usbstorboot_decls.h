@@ -17,10 +17,11 @@ typedef struct {
     SceUID fpl;         /* 0x30 */
     SceUID evf;         /* 0x34 */
     SceUID thread;      /* 0x38 */
-    u8 unk3C[0xC4];
+    SceUID notifyEvf;   /* 0x3C */
+    u8 unk40[0xC0];
 } SceUsbstorBoot;
 
-extern s32 D_00001B60;
+extern char D_00001B60[];
 extern s32 D_00001F00;
 extern SceUsbstorBoot D_00001F20;
 #if FW_VERSION == 352
@@ -42,7 +43,7 @@ M2C_UNK D_00001C10();
 #if FW_VERSION == 100
 M2C_UNK D_00001C34();
 #endif
-M2C_UNK Kprintf(M2C_UNK *, M2C_UNK *);
+s32 Kprintf(const char *fmt, ...);
 s32 func_0000005C(void);
 #if FW_VERSION == 352
 void func_000000B4(s32 a, s32 b);

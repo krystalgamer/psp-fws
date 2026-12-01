@@ -140,17 +140,69 @@ s32 func_000007B0(void) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/usbstorboot", sceUsbstorBootSetCapacity);
+s32 sceUsbstorBootSetCapacity(u32 size)
+{
+    u32 k1 = shiftK1();
+
+    if (size == 0)
+        Kprintf("%serror - cannot set capacity: invalid capacity %d\n", D_00001B60, 0);
+    else if (size & 0x1FF)
+        Kprintf("%serror - cannot set capacity: not aligned to %d bytes boundary\n", D_00001B60, 0x200);
+    else
+        D_00001F20.unk0[2] = size;
+    setK1(k1);
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/usbstorboot", sceUsbstorBootSetLoadAddr);
 
+#if FW_VERSION < 302
+s32 sceUsbstorBootGetDataSize(u32 *size)
+{
+    u32 k1 = shiftK1();
+    s32 ret;
+
+    if (size == NULL || (k1IsUserMode() && (s32)size < 0)) {
+        ret = 0x80243103;
+    } else if (D_00001F20.unk0[0] == 0) {
+        Kprintf("%serror - cannot get data size: no connection\n", D_00001B60);
+        ret = 0x8024310C;
+    } else if (D_00001F20.unk0[3] == 0) {
+        Kprintf("%serror - cannot get data size: not received\n", D_00001B60);
+        ret = 0x8024310C;
+    } else {
+        *size = D_00001F20.unk0[3];
+        ret = 0;
+    }
+    setK1(k1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstorboot", sceUsbstorBootGetDataSize);
+#endif
 
 INCLUDE_ASM("nonmatchings/usbstorboot", sceUsbstorBootSetStatus);
 
 INCLUDE_ASM("nonmatchings/usbstorboot", sceUsbstorBootRegisterNotify);
 
-INCLUDE_ASM("nonmatchings/usbstorboot", sceUsbstorBootUnregisterNotify);
+s32 sceUsbstorBootUnregisterNotify(SceUID evf)
+{
+    u32 k1 = shiftK1();
+    s32 ret;
+
+    if (evf == 0) {
+        Kprintf("%serror - cannot unregister event flag: ivalid ID %d\n", D_00001B60, 0);
+        ret = 0x80243103;
+    } else if (D_00001F20.notifyEvf != evf) {
+        Kprintf("%serror - cannot unregister event flag: unknown event flag\n", D_00001B60);
+        ret = 0x80243105;
+    } else {
+        D_00001F20.notifyEvf = 0;
+        ret = 0;
+    }
+    setK1(k1);
+    return ret;
+}
 
 #if FW_VERSION == 100
 s32 func_00000BD8(u32 *out)
