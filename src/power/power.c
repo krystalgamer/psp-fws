@@ -8,6 +8,13 @@
 #include "k1.h"
 #include "power_decls.h"
 
+/* pspK1PtrOk as a bool: user-mode callers get (p >> 31) ^ 1 */
+static inline s32 powerK1PtrOk(const void *p) {
+    if (!k1IsUserMode())
+        return 1;
+    return ((u32)p >> 31) ^ 1;
+}
+
 /* The request/resume-count readers access the switch state as volatile (base
    address kept in a register); its initialisation stores plainly. */
 #define g_PowerSwitchV (*(volatile ScePowerSwitch *)&g_PowerSwitch)
@@ -407,9 +414,67 @@ INCLUDE_RODATA("nonmatchings/power", D_00006060);
 INCLUDE_RODATA("nonmatchings/power", D_000060EC);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/power", scePowerVolatileMemLock);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 scePowerVolatileMemLock(s32 mode, void **ppAddr, SceSize *pSize) {
+    s32 intr;
+    u32 oldK1;
+    s32 status;
 
+    oldK1 = shiftK1();
+    if (!powerK1PtrOk(ppAddr) || !powerK1PtrOk(pSize)) {
+        setK1(oldK1);
+        return 0x80000023;
+    }
+    status = sceKernelWaitSema(g_PowerSwitch.volatileMemorySemaId, 1, NULL);
+    if (ppAddr != NULL)
+        *ppAddr = sceKernelGetMEeDramSaveAddr();
+    if (pSize != NULL)
+        *pSize = 0x400000;
+    intr = sceKernelCpuSuspendIntr();
+    sceKernelSetDdrMemoryProtection(sceKernelGetMEeDramSaveAddr(), 0x200000, 0xF);
+    sceKernelSetDdrMemoryProtection(sceKernelGetAWeDramSaveAddr(), 0x200000, 0xF);
+    g_PowerSwitch.unk1C = 1;
+    sceKernelCpuResumeIntrWithSync(intr);
+    setK1(oldK1);
+    return status;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/power", scePowerVolatileMemLock);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 scePowerVolatileMemTryLock(s32 mode, void **ppAddr, SceSize *pSize) {
+    s32 intr;
+    u32 oldK1;
+    s32 status;
+
+    oldK1 = shiftK1();
+    if (!powerK1PtrOk(ppAddr) || !powerK1PtrOk(pSize)) {
+        setK1(oldK1);
+        return 0x80000023;
+    }
+    status = sceKernelPollSema(g_PowerSwitch.volatileMemorySemaId, 1);
+    if (status == 0) {
+        if (ppAddr != NULL)
+            *ppAddr = sceKernelGetMEeDramSaveAddr();
+        if (pSize != NULL)
+            *pSize = 0x400000;
+        intr = sceKernelCpuSuspendIntr();
+        sceKernelSetDdrMemoryProtection(sceKernelGetMEeDramSaveAddr(), 0x200000, 0xF);
+        sceKernelSetDdrMemoryProtection(sceKernelGetAWeDramSaveAddr(), 0x200000, 0xF);
+        g_PowerSwitch.unk1C = 1;
+        sceKernelCpuResumeIntrWithSync(intr);
+    } else if (status == 0x800201AD) {
+        status = 0x802B0200;
+    }
+    setK1(oldK1);
+    return status;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/power", scePowerVolatileMemTryLock);
 #endif
 
@@ -667,7 +732,27 @@ s32 scePowerGetPowerSwMode(void) {
 INCLUDE_ASM("nonmatchings/power", scePowerRebootStart);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 scePowerVolatileMemUnlock(void) {
+    s32 ret;
+    s32 intr;
+    u32 oldK1;
+
+    oldK1 = shiftK1Noreorder();
+    sceKernelDcacheWritebackInvalidateRange(sceKernelGetMEeDramSaveAddr(), 0x200000);
+    sceKernelDcacheWritebackInvalidateRange(sceKernelGetAWeDramSaveAddr(), 0x200000);
+    intr = sceKernelCpuSuspendIntr();
+    sceKernelSetDdrMemoryProtection(sceKernelGetMEeDramSaveAddr(), 0x200000, 0);
+    sceKernelSetDdrMemoryProtection(sceKernelGetAWeDramSaveAddr(), 0x200000, 0);
+    ret = sceKernelSignalSema(g_PowerSwitch.volatileMemorySemaId, 1);
+    g_PowerSwitch.unk1C = 0;
+    sceKernelCpuResumeIntrWithSync(intr);
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/power", scePowerVolatileMemUnlock);
 #endif
 
