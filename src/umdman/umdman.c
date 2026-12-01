@@ -9,6 +9,12 @@
 #include "common.h"
 #include "umdman_decls.h"
 
+#if FW_VERSION == 152
+#define UMD_ERR_INTR 0x1017 /* 1.52 drops the error prefix */
+#else
+#define UMD_ERR_INTR 0x80211017
+#endif
+
 #if FW_VERSION < 150
 s32 sceUmdManGpioSetup(void)
 {
@@ -6825,9 +6831,7 @@ INCLUDE_ASM("nonmatchings/umdman", func_000092A4);
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/umdman", func_000067F8);
-#endif
 
-#if FW_VERSION == 151
 s32 func_00006A84(void) {
     u8 reply[0x10];
     s32 ret;
@@ -6835,7 +6839,7 @@ s32 func_00006A84(void) {
     sceSysregAtaBusClockEnable();
     sceUmdManGetUmdDrive(0);
     if (sceUmdManGetIntrStateFlag() & 4)
-        return 0x80211017;
+        return UMD_ERR_INTR;
     func_0000763C(0xF0003);
     func_00005E08();
     ret = func_00005CE4(3);
@@ -6843,13 +6847,7 @@ s32 func_00006A84(void) {
         return ret;
     return func_00005EAC(3, reply, 0);
 }
-#endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/umdman", func_00006A84);
-#endif
-
-#if FW_VERSION == 151
 s32 func_00006B08(void) {
     u8 buf[0x20];
     u8 reply[0x10];
@@ -6858,7 +6856,7 @@ s32 func_00006B08(void) {
     sceSysregAtaBusClockEnable();
     sceUmdManGetUmdDrive(0);
     if (sceUmdManGetIntrStateFlag() & 4)
-        return 0x80211017;
+        return UMD_ERR_INTR;
     func_0000763C(0xF0003);
     ret = func_00008410(4, buf);
     if (ret != 0)
@@ -6873,10 +6871,6 @@ s32 func_00006B08(void) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/umdman", func_00006B08);
-#endif
-
 #if FW_VERSION == 151
 s32 func_00006BB8(void) {
     u8 buf[0x20];
@@ -6886,7 +6880,7 @@ s32 func_00006BB8(void) {
     sceSysregAtaBusClockEnable();
     sceUmdManGetUmdDrive(0);
     if (sceUmdManGetIntrStateFlag() & 4)
-        return 0x80211017;
+        return UMD_ERR_INTR;
     func_0000763C(0xF0003);
     ret = func_00008410(5, buf);
     if (ret != 0)
@@ -6909,7 +6903,9 @@ INCLUDE_ASM("nonmatchings/umdman", func_00006F84);
 
 #if FW_VERSION == 151
 INCLUDE_ASM("nonmatchings/umdman", func_00006C68);
+#endif
 
+#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 func_00006E30(void) {
     u8 buf[0x30];
     u8 reply[0x10];
@@ -6918,7 +6914,7 @@ s32 func_00006E30(void) {
     sceSysregAtaBusClockEnable();
     func_0000763C(0xF0003);
     if (sceUmdManGetIntrStateFlag() & 4)
-        return 0x80211017;
+        return UMD_ERR_INTR;
     ret = func_0000625C(9, 0, buf);
     if (ret != 0)
         return ret;
@@ -6927,10 +6923,6 @@ s32 func_00006E30(void) {
         return ret;
     return func_00005EAC(9, reply, 0);
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/umdman", func_00006E30);
 #endif
 
 #if FW_VERSION < 150
