@@ -1,16 +1,16 @@
 {
  "funcs": {
-  "func_00000550": "M2C_UNK func_00000550(s32);",
+  "func_00000550": "s32 func_00000550(u8 x);",
   "func_00000564": "M2C_UNK func_00000564(s32);",
   "func_00000D70": "s32 func_00000D70(const char *url);",
   "func_000017D0": "s32 func_000017D0(void);",
-  "func_00001888": "M2C_UNK func_00001888(s32);",
+  "func_00001888": "s32 func_00001888();",
   "func_0000191C": "M2C_UNK func_0000191C(s32);",
   "func_000020A0": "void func_000020A0(s32 arg0);",
   "func_000021D0": "s32 func_000021D0(s32);",
   "func_0000257C": "s32 *func_0000257C(void);",
   "func_00002588": "void *func_00002588(const void *s, int c, int n) LIBSYM_memchr;",
-  "func_0000258C": "void func_0000258C(void);",
+  "func_0000258C": "u32 func_0000258C(void);",
   "func_000025C0": "int func_000025C0(const void *s1, const void *s2, int n) LIBSYM_memcmp;",
   "func_00002600": "u8 *func_00002600(u8 *arg0, u8 *arg1, s32 arg2) LIBSYM_memcpy;",
   "func_00002634": "void *func_00002634(void *s, int c, int n) LIBSYM_memset;",
@@ -39,12 +39,17 @@
   "0_libsym_strcmp": "#if FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152\n#define LIBSYM_strcmp __asm__(\"strcmp\")\n#else\n#define LIBSYM_strcmp\n#endif",
   "0_libsym_strcpy": "#if FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152\n#define LIBSYM_strcpy __asm__(\"strcpy\")\n#else\n#define LIBSYM_strcpy\n#endif",
   "0_libsym_strlen": "#if FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152\n#define LIBSYM_strlen __asm__(\"strlen\")\n#else\n#define LIBSYM_strlen\n#endif",
-  "0_libsym_strrchr": "#if FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152\n#define LIBSYM_strrchr __asm__(\"strrchr\")\n#else\n#define LIBSYM_strrchr\n#endif"
+  "0_libsym_strrchr": "#if FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152\n#define LIBSYM_strrchr __asm__(\"strrchr\")\n#else\n#define LIBSYM_strrchr\n#endif",
+  "UpdMt": "typedef struct { s32 idx; u32 state[624]; } UpdMt;"
  },
  "vars": {
-  "D_000030D4": "extern M2C_UNK D_000030D4;",
+  "D_000030D4": "extern UpdMt D_000030D4;",
+  "D_000037B8": "extern u8 D_000037B8;",
   "D_000037C1": "extern s32 D_000037C1;",
+  "D_00003854": "extern s32 D_00003854;",
   "D_00003A98": "extern M2C_UNK D_00003A98;",
-  "D_00003AC0": "extern s32 D_00003AC0;"
+  "D_00003AC0": "extern s32 D_00003AC0;",
+  "D_00004278": "extern s32 D_00004278;",
+  "D_00004718": "extern s32 D_00004718;"
  }
 }

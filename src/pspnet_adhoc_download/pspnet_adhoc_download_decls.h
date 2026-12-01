@@ -29,6 +29,7 @@
 #endif
 
 extern s32 D_00002390;
+extern s32 D_000023FC;
 extern s32 D_00003D90;
 
 #if FW_VERSION == 100
@@ -42,7 +43,7 @@ u8 *func_00001E14(u8 *arg0, u8 *arg1, s32 arg2) LIBSYM_memcpy;
 void *func_00001E48(void *s, int c, int n) LIBSYM_memset;
 void func_00001EB4(const void *src, void *dst, s32 n);
 void func_00001ED8(void *p, s32 n);
-s32 func_000020D4(s32);
+s32 func_000020D4(s32 arg0);
 void func_00002118(void);
 void func_000021C4(void *arg0);
 s32 module_start(void);

@@ -2,7 +2,7 @@
 #define LIBUPDOWN_HAND_H
 /* 1.00 globals used by the hand-written functions */
 extern s32 D_00003094;
-extern u8 D_00003090;
+extern volatile u8 D_00003090;
 extern s32 D_00003098;
 s32 sceNetApctlDelHandler(s32 id);
 s32 sceNetApctlGetInfo(s32 code, void *info);
@@ -21,10 +21,9 @@ s32 sceKernelFreeVpl(s32 vpl, void *p);
 s32 sceKernelTryAllocateVpl(s32 vpl, u32 size, void **p);
 extern s32 D_0000386C;
 extern void *D_000030D0;
-s32 func_00001534(s32 n);
+s32 func_00001534();
 int func_000028A0(const char *s);
 void func_000026F0(void *mt);
 void func_00000DF4(void);
 s32 sceKernelDeleteVpl(s32 vpl);
-typedef struct { s32 idx; u32 state[624]; } UpdMt;
 #endif

@@ -110,3 +110,4 @@ sceHttpDeleteHeader = 0x00003044; // type:func
 sceHttpAddExtraHeader = 0x0000304C; // type:func
 sceHttpGetNetworkErrno = 0x00003054; // type:func
 sceParseHttpResponseHeader = 0x00003074; // type:func
+D_00004278 = 0x000046E0;

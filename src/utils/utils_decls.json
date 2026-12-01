@@ -1,7 +1,7 @@
 {
  "funcs": {
   "Kprintf": "s32 Kprintf(const char *fmt, ...);",
-  "func_0000005C": "#if FW_VERSION == 100\ns32 func_0000005C(s32);\n#endif",
+  "func_0000005C": "s32 func_0000005C(u32 addr);",
   "func_000001CC": "void func_000001CC(void *addr, u32 size);",
   "func_000001E8": "void func_000001E8(void *addr, u32 size);",
   "func_000002D0": "void func_000002D0(void *addr, u32 size);",
@@ -15,6 +15,7 @@
   "func_00000BE4": "void func_00000BE4(void *addr, u32 size);",
   "func_000010E0": "s32 func_000010E0(void);",
   "func_000026B4": "s32 func_000026B4(void);",
+  "printf": "int printf(const char *fmt, ...);",
   "sceKernelAssert": "void sceKernelAssert(s32 test, s32 lvl);",
   "sceKernelGzipGetComment": "s32 sceKernelGzipGetComment(s32 arg0);",
   "sceKernelGzipGetCompressedData": "s32 sceKernelGzipGetCompressedData(s32 arg0);",
@@ -24,20 +25,34 @@
   "sceKernelReleaseLibcRtcFunc": "s32 sceKernelReleaseLibcRtcFunc(void);",
   "sceKernelSetGPIMask": "void sceKernelSetGPIMask(s32 arg0, s32 arg1);",
   "sceKernelSetGPOMask": "void sceKernelSetGPOMask(s32 arg0, s32 arg1);",
+  "sceKernelSetPrimarySyscallHandler": "s32 sceKernelSetPrimarySyscallHandler(s32 num, void *handler);",
+  "sceKernelSm1ReferOperations": "SceSm1Ops *sceKernelSm1ReferOperations(void);",
+  "sceKernelUtilsMt19937UInt": "u32 sceKernelUtilsMt19937UInt(void *ctx);",
   "sceUtilsKernelDcacheWBinvRange": "void sceUtilsKernelDcacheWBinvRange(void *addr, u32 size);",
+  "strncpy": "char *strncpy(char *dst, const char *src, u32 n);",
   "u_memcpy": "void *u_memcpy(void *d, const void *s, u32 n) __asm__(\"memcpy\");"
  },
- "types": {},
+ "types": {
+  "SceKernelUtilsMt19937Context": "typedef struct {\n    u32 count;\n    u32 state[624];\n} SceKernelUtilsMt19937Context;",
+  "SceProfEntry": "typedef struct {\n    u32 time;\n    char name[28];\n} SceProfEntry;",
+  "SceProfTrace": "typedef struct {\n    u32 count;\n    u32 wrapped;\n    SceProfEntry *start;\n    SceProfEntry *cur;\n    SceProfEntry *end;\n} SceProfTrace;",
+  "SceSm1Ops": "typedef struct {\n    void *unk00[7];\n    u32 (*getGPI)(void);\n    void (*setGPO)(u32 mask, u32 val);\n} SceSm1Ops;",
+  "SceSyscallEntry": "typedef struct {\n    s32 num;\n    void *handler;\n} SceSyscallEntry;"
+ },
  "vars": {
   "D_00003DE0": "extern char D_00003DE0[];",
   "D_00003DF0": "extern char D_00003DF0[];",
   "D_000046C0": "extern s32 D_000046C0;",
   "D_000046C4": "extern s32 D_000046C4;",
+  "D_000046C8": "extern SceSyscallEntry D_000046C8[10];",
   "D_00004700": "extern s32 D_00004700;",
   "D_00004704": "extern s32 D_00004704;",
+  "D_00004708": "extern SceSyscallEntry D_00004708[10];",
+  "D_00004720": "extern SceProfTrace *D_00004720;",
   "D_00004724": "extern s32 D_00004724;",
   "D_00004728": "extern s32 D_00004728;",
   "D_0000472C": "extern s32 D_0000472C;",
+  "D_00004760": "extern SceProfTrace *D_00004760;",
   "D_00004764": "extern s32 D_00004764;",
   "D_00004768": "extern s32 D_00004768;",
   "D_0000476C": "extern s32 D_0000476C;"

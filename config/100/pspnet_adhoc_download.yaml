@@ -54,6 +54,7 @@ segments:
     vram: 0x0
     subsegments:
       - [0x80, c, pspnet_adhoc_download]
+      - [0x1B9C, c, pspnet_adhoc_download_tag]
       - [0x1DA8, c, pspnet_adhoc_download_libc]
       - { start: 0x1F80, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x2088, type: prxpad, order: .text }

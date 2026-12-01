@@ -72,7 +72,26 @@ void func_000001EC(UpdNode *n)
 INCLUDE_ASM("nonmatchings/libupdown", func_000001EC);
 #endif
 
+#if FW_VERSION < 201
+s32 func_00000250(s32 a, s32 b, s32 c)
+{
+    u8 buf[0x40];
+    void *x = NULL;
+    s32 ret;
+
+    func_00002634(buf, 0, sizeof(buf));
+    ret = func_00000574(a, b, &x);
+    if (ret >= 0) {
+        ret = func_000007B4(x, buf);
+        if (ret >= 0)
+            ret = func_00000A24(c, buf);
+        func_0000016C(x);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/libupdown", func_00000250);
+#endif
 
 #if FW_VERSION >= 350
 INCLUDE_RODATA("nonmatchings/libupdown", D_000029A8);
@@ -137,7 +156,15 @@ s32 func_000004F8(const u8 *s, u32 n)
 INCLUDE_ASM("nonmatchings/libupdown", func_000004F8);
 #endif
 
+#if FW_VERSION < 271
+s32 func_00000550(u8 x)
+{
+    D_00003090 = x;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/libupdown", func_00000550);
+#endif
 
 #if FW_VERSION < 201
 M2C_UNK func_00000564(s32 v)
@@ -168,7 +195,21 @@ INCLUDE_ASM("nonmatchings/libupdown", func_00000B44);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/libupdown", func_00000C0C);
+int func_00000C0C(char c)
+{
+    const unsigned char *ctype = (const unsigned char *)&D_000037C1;
+    int f = ctype[(int)c];
+
+    if (f & 4)
+        return c - '0';
+    if (f & 3) {
+        int ch = c;
+        if (f & 1)
+            ch = ch + 0x20;
+        return ch - 'a' + 10;
+    }
+    return 9999999;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -268,8 +309,23 @@ void func_000018E0(void)
 INCLUDE_ASM("nonmatchings/libupdown", func_000018E0);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/libupdown", func_00001888);
+#endif
+
+#if FW_VERSION < 201
+/* K&R: sceUpdateDownloadSetServerRegion calls it with one argument */
+s32 func_00001888(a, b)
+    s32 a;
+    s32 b;
+{
+    D_000037B8 = a;
+    if (b == 1)
+        D_00003854 = 1;
+    else
+        D_00003854 = 0;
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -356,7 +412,18 @@ void func_000020A0(s32 arg0) {
 }
 #endif
 
+#if FW_VERSION < 271
+u32 func_000020D8(u32 n)
+{
+    u32 d;
+
+    func_000026F0(&D_000030D4);
+    d = 0xFFFFFFFF / (n + 1);
+    return D_000030D4.state[D_000030D4.idx] / (d + 1);
+}
+#else
 INCLUDE_ASM("nonmatchings/libupdown", func_000020D8);
+#endif
 
 #if FW_VERSION < 201
 void *func_0000214C(u32 size)
@@ -391,18 +458,111 @@ s32 func_000021D0(s32 p)
 INCLUDE_ASM("nonmatchings/libupdown", func_000021D0);
 #endif
 
+#if FW_VERSION < 271
+s32 sceUpdateDownloadInitEx(void *(*alloc)(u32 size), void (*free)(void *p))
+{
+    s32 ret;
+
+    ret = 0x805F000D;
+    if (D_00003AC0 == 1)
+        goto end;
+    ret = 0x805F000B;
+    if (alloc == NULL || free == NULL)
+        goto end;
+    D_00003AC8.free = free;
+    D_00003AC8.mode = 1;
+    D_00003AC8.alloc = alloc;
+    func_000020A0(func_0000258C());
+    func_00000D1C();
+    D_00003AC0 = 1;
+    return 0;
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/libupdown", sceUpdateDownloadInitEx);
+#endif
 
+#if FW_VERSION < 201
+s32 sceUpdateDownloadInit(void)
+{
+    s32 ret;
+
+    ret = 0x805F000D;
+    if (D_00003AC0 == 1)
+        goto end;
+    ret = sceKernelCreateVpl("libupdown pool", 2, 0, 100000, NULL);
+    if (ret == (s32)0x80020190) {
+        ret = 0x805F0001;
+        goto end;
+    }
+    if (ret < 0)
+        goto end;
+    D_00004278 = ret;
+    func_000020A0(func_0000258C());
+    func_00000D1C();
+    D_00003AC0 = 1;
+    return 0;
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/libupdown", sceUpdateDownloadInit);
+#endif
 
+#if FW_VERSION < 271
+s32 sceUpdateDownloadEnd(void)
+{
+    s32 ret = 0;
+
+    if (D_00003AC0 != 1) {
+        ret = 0x805F0002;
+        goto end;
+    }
+    func_00000DF4();
+    if (D_00003AC8.mode == 1) {
+        D_00003AC8.mode = 0;
+    } else {
+        sceKernelDeleteVpl(D_00003AC8.vpl);
+        D_00003AC8.vpl = 0;
+    }
+    func_000018E0();
+    D_00003AC0 = 0;
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/libupdown", sceUpdateDownloadEnd);
+#endif
 
 INCLUDE_ASM("nonmatchings/libupdown", sceUpdateDownloadConnectServer);
 
-INCLUDE_ASM("nonmatchings/libupdown", sceUpdateDownloadReadData);
+#if FW_VERSION < 201
+s32 sceUpdateDownloadReadData(void *buf, u32 size, s32 *read)
+{
+    s32 ret;
 
-void func_0000258C(void) {
-    sceKernelGetSystemTimeLow();
+    if (D_00003AC0 != 1)
+        ret = 0x805F0002;
+    else
+        ret = func_00001534(buf, size, read);
+    if (ret == (s32)0x805F0007 || ret == (s32)0x805F0008) {
+        if (func_000018A0() == 1)
+            ret = 0x805F0006;
+    }
+#if FW_VERSION >= 103
+    if (D_00004718 == 1 && ret == (s32)0x805F000F)
+        ret = 0x805F000E;
+    D_00004718 = 0;
+#endif
+    return ret;
+}
+#else
+INCLUDE_ASM("nonmatchings/libupdown", sceUpdateDownloadReadData);
+#endif
+
+u32 func_0000258C(void) {
+    return sceKernelGetSystemTimeLow();
 }
 
 s32 sceUpdateDownloadSetDestCode(s32 arg0) {
@@ -441,6 +601,11 @@ s32 sceUpdateDownloadAbort(void) {
 }
 #else
 INCLUDE_ASM("nonmatchings/libupdown", sceUpdateDownloadAbort);
+#endif
+
+#if FW_VERSION < 201
+/* libmt19937 object ident (not NUL-terminated), first in its rodata */
+const char D_00003798[24] = "Lib-PSP libmt19937  ....";
 #endif
 
 #if FW_VERSION == 100

@@ -13,34 +13,136 @@ static inline void utilsAssert(s32 ok, const char *file, const char *func, s32 l
     }
 }
 
-INCLUDE_ASM("nonmatchings/utils", sceKernelDcacheInvalidateRange);
-
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/utils", sceKernelIcacheInvalidateRange);
-#endif
-
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/utils", func_0000005C);
+s32 sceKernelDcacheInvalidateRange(const void *p, u32 size)
+{
+    u32 k1 = shiftK1();
+    s32 ret;
+
+    if (k1IsUserMode() && (s32)((u32)p | size | ((u32)p + size)) < 0) {
+        setK1(k1);
+        return 0x800200D3;
+    }
+    ret = func_000013B4(p, size);
+    setK1(k1);
+    return ret;
+}
+#else
+INCLUDE_ASM("nonmatchings/utils", sceKernelDcacheInvalidateRange);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/utils", func_000000CC);
+s32 sceKernelIcacheInvalidateRange(const void *p, u32 size)
+{
+    u32 k1 = shiftK1();
+    s32 ret;
 
-INCLUDE_ASM("nonmatchings/utils", func_0000011C);
+    if (k1IsUserMode() && (s32)((u32)p | size | ((u32)p + size)) < 0) {
+        setK1(k1);
+        return 0x800200D3;
+    }
+    ret = func_00002B3C(p, size);
+    setK1(k1);
+    return ret;
+}
+#endif
 
-INCLUDE_ASM("nonmatchings/utils", func_00000148);
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/utils", sceKernelIcacheInvalidateRange);
+#else
+s32 func_0000005C(u32 addr)
+{
+    return (addr & 0x80000000) && (addr != 0xFFFFFFFF);
+}
+#endif
 
-INCLUDE_ASM("nonmatchings/utils", func_00000198);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+/* 1.50 callers inline the check */
+
+static __inline__ __attribute__((always_inline)) s32 isKernelAddr(u32 addr)
+{
+    return (addr & 0x80000000) && (addr != 0xFFFFFFFF);
+}
+
+#define func_0000005C isKernelAddr
+
+s32 func_000000CC(u32 *src, u32 *dst)
+{
+    if (!func_0000005C((u32)src))
+        return 0x80020001;
+    if (!func_0000005C((u32)dst))
+        return 0x80020001;
+    *dst = *src;
+    return 0;
+}
+
+s32 func_0000011C(s32 *dst, s32 val)
+{
+    if (!func_0000005C((u32)dst))
+        return 0x80020001;
+    *dst = val;
+    return 0;
+}
+
+s32 func_00000148(s32 *p)
+{
+    volatile s32 v;
+
+    if (!func_0000005C((u32)p))
+        return 0x80020001;
+    __asm__ __volatile__("1:\n\tll %0, 0(%2)\n\taddi %0, %0, 1\n\tsc %0, 0(%2)\n\tbeqz %0, 1b" : "=&r"(v) : "r"(v), "r"(p));
+    return 0;
+}
+
+s32 func_00000198(s32 *p)
+{
+    volatile s32 v;
+
+    if (!func_0000005C((u32)p))
+        return 0x80020001;
+    __asm__ __volatile__("1:\n\tll %0, 0(%2)\n\taddi %0, %0, -1\n\tsc %0, 0(%2)\n\tbeqz %0, 1b" : "=&r"(v) : "r"(v), "r"(p));
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/utils", func_00000070);
+s32 func_00000070(u32 *src, u32 *dst)
+{
+    if (!func_0000005C((u32)src))
+        return 0x80020001;
+    if (!func_0000005C((u32)dst))
+        return 0x80020001;
+    *dst = *src;
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/utils", func_000000D4);
+s32 func_000000D4(s32 *dst, s32 val)
+{
+    if (!func_0000005C((u32)dst))
+        return 0x80020001;
+    *dst = val;
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/utils", func_0000011C);
+s32 func_0000011C(s32 *p)
+{
+    volatile s32 v;
 
-INCLUDE_ASM("nonmatchings/utils", func_00000174);
+    if (!func_0000005C((u32)p))
+        return 0x80020001;
+    __asm__ __volatile__("1:\n\tll %0, 0(%2)\n\taddi %0, %0, 1\n\tsc %0, 0(%2)\n\tbeqz %0, 1b" : "=&r"(v) : "r"(v), "r"(p));
+    return 0;
+}
+
+s32 func_00000174(s32 *p)
+{
+    volatile s32 v;
+
+    if (!func_0000005C((u32)p))
+        return 0x80020001;
+    __asm__ __volatile__("1:\n\tll %0, 0(%2)\n\taddi %0, %0, -1\n\tsc %0, 0(%2)\n\tbeqz %0, 1b" : "=&r"(v) : "r"(v), "r"(p));
+    return 0;
+}
 
 void func_000001CC(void *addr, u32 size) {
     u32 p;
@@ -162,61 +264,301 @@ void func_00000BE4(void *addr, u32 size) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/utils", func_00000CE8);
+s32 func_00000CE8(u8 *src, u8 *dst)
+{
+    if (!func_0000005C((u32)src))
+        return 0x80020001;
+    if (!func_0000005C((u32)dst))
+        return 0x80020001;
+    *dst = *src;
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/utils", func_00000D38);
+s32 func_00000D38(u16 *src, u16 *dst)
+{
+    if (!func_0000005C((u32)src))
+        return 0x80020001;
+    if (!func_0000005C((u32)dst))
+        return 0x80020001;
+    *dst = *src;
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/utils", func_00000D88);
+s32 func_00000D88(u32 *src, u32 *dst)
+{
+    if (!func_0000005C((u32)src))
+        return 0x80020001;
+    if (!func_0000005C((u32)dst))
+        return 0x80020001;
+    *dst = *src;
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/utils", func_00000DD8);
+s32 func_00000DD8(u8 *dst, u8 val)
+{
+    if (!func_0000005C((u32)dst))
+        return 0x80020001;
+    *dst = val;
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/utils", func_00000E08);
+s32 func_00000E08(u16 *dst, u16 val)
+{
+    if (!func_0000005C((u32)dst))
+        return 0x80020001;
+    *dst = val;
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/utils", func_00000E38);
+s32 func_00000E38(u32 *dst, u32 val)
+{
+    if (!func_0000005C((u32)dst))
+        return 0x80020001;
+    *dst = val;
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/utils", func_00000E64);
 
-INCLUDE_ASM("nonmatchings/utils", func_000013B4_h);
+void func_000013B4_h(void)
+{
+    volatile u32 *prof = (volatile u32 *)0xBC400000;
+
+    puts("****< Profile clear >****\n");
+    prof[1] = 0;
+    prof[2] = 0;
+    prof[3] = 0;
+    prof[4] = 0;
+    prof[5] = 0;
+    prof[6] = 0;
+    prof[7] = 0;
+    prof[8] = 0;
+    prof[9] = 0;
+    prof[10] = 0;
+    prof[11] = 0;
+    prof[12] = 0;
+    prof[13] = 0;
+    prof[14] = 0;
+    prof[15] = 0;
+    prof[16] = 0;
+    prof[17] = 0;
+    prof[18] = 0;
+    prof[19] = 0;
+    prof[20] = 0;
+    __asm__ __volatile__("sync");
+}
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/utils", func_00000CCC);
+s32 func_00000CCC(u8 *src, u8 *dst)
+{
+    if (!func_0000005C((u32)src))
+        return 0x80020001;
+    if (!func_0000005C((u32)dst))
+        return 0x80020001;
+    *dst = *src;
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/utils", func_00000D30);
+s32 func_00000D30(u16 *src, u16 *dst)
+{
+    if (!func_0000005C((u32)src))
+        return 0x80020001;
+    if (!func_0000005C((u32)dst))
+        return 0x80020001;
+    *dst = *src;
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/utils", func_00000D94);
+s32 func_00000D94(u32 *src, u32 *dst)
+{
+    if (!func_0000005C((u32)src))
+        return 0x80020001;
+    if (!func_0000005C((u32)dst))
+        return 0x80020001;
+    *dst = *src;
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/utils", func_00000DF8);
+s32 func_00000DF8(u8 *dst, u8 val)
+{
+    if (!func_0000005C((u32)dst))
+        return 0x80020001;
+    *dst = val;
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/utils", func_00000E40);
+s32 func_00000E40(u16 *dst, u16 val)
+{
+    if (!func_0000005C((u32)dst))
+        return 0x80020001;
+    *dst = val;
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/utils", func_00000E88);
+s32 func_00000E88(u32 *dst, u32 val)
+{
+    if (!func_0000005C((u32)dst))
+        return 0x80020001;
+    *dst = val;
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/utils", func_00000ED0);
+void func_00000ED0(void)
+{
+    volatile u32 *prof = (volatile u32 *)0xBC400000;
+
+    puts("****< Profile clear >****\n");
+    prof[1] = 0;
+    prof[2] = 0;
+    prof[3] = 0;
+    prof[4] = 0;
+    prof[5] = 0;
+    prof[6] = 0;
+    prof[7] = 0;
+    prof[8] = 0;
+    prof[9] = 0;
+    prof[10] = 0;
+    prof[11] = 0;
+    prof[12] = 0;
+    prof[13] = 0;
+    prof[14] = 0;
+    prof[15] = 0;
+    prof[16] = 0;
+    prof[17] = 0;
+    prof[18] = 0;
+    prof[19] = 0;
+    prof[20] = 0;
+    __asm__ __volatile__("sync");
+}
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/utils", func_00000F50);
+void func_00000F50(void)
+{
+    puts("****< Profile ON >****\n");
+    __asm__ __volatile__("sync");
+    *(volatile u32 *)0xBC400000 = 1;
+    __asm__ __volatile__("sync");
+}
 
-INCLUDE_ASM("nonmatchings/utils", func_00000F84);
+void func_00000F84(void)
+{
+    *(volatile u32 *)0xBC400000 = 0;
+    __asm__ __volatile__("sync");
+}
 #endif
 
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/utils", func_00000F98);
 
-INCLUDE_ASM("nonmatchings/utils", func_000014EC);
+void func_000014EC(SceProfTrace *t, u32 size)
+{
+    t->end = (SceProfEntry *)((u8 *)t + size);
+    D_00004760 = t;
+    t->wrapped = 0;
+    t->start = (SceProfEntry *)(t + 1);
+    t->cur = (SceProfEntry *)(t + 1);
+    t->count = 0;
+}
 
-INCLUDE_ASM("nonmatchings/utils", func_00001514);
-#endif
+static __inline__ u32 profGetCount(void)
+{
+    u32 v;
 
-#if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/utils", func_000015AC);
+    __asm__ __volatile__("mfc0 %0, $9" : "=r"(v));
+    return v;
+}
+
+void func_00001514(const char *name)
+{
+    if (D_00004760 == NULL)
+        return;
+    if (D_00004760->end < D_00004760->cur) {
+        D_00004760->wrapped = 1;
+        D_00004760->cur = D_00004760->start;
+    }
+    D_00004760->cur->time = profGetCount();
+    strncpy(D_00004760->cur->name, name, 27);
+    D_00004760->cur->name[27] = 0;
+    D_00004760->cur++;
+    if (!D_00004760->wrapped)
+        D_00004760->count++;
+}
+
+void func_000015AC(void)
+{
+    SceProfEntry *e;
+    u32 i;
+
+    if (D_00004760 == NULL)
+        return;
+    if (D_00004760->wrapped)
+        e = D_00004760->cur;
+    else
+        e = D_00004760->start;
+    for (i = 0; i < D_00004760->count; i++) {
+        printf("%4d: 0x%08lx: %-28s\n", i, e->time, e->name);
+        e++;
+        if (D_00004760->end < e)
+            e = D_00004760->start;
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/utils", func_00001520);
+void func_000015AC(void)
+{
+    SceProfEntry *e;
+    u32 i;
 
-INCLUDE_ASM("nonmatchings/utils", func_00001548);
+    if (D_00004720 == NULL)
+        return;
+    if (D_00004720->wrapped)
+        e = D_00004720->cur;
+    else
+        e = D_00004720->start;
+    for (i = 0; i < D_00004720->count; i++) {
+        printf("%4d: 0x%08lx: %-28s\n", i, e->time, e->name);
+        e++;
+        if (D_00004720->end < e)
+            e = D_00004720->start;
+    }
+}
+
+void func_00001520(SceProfTrace *t, u32 size)
+{
+    t->end = (SceProfEntry *)((u8 *)t + size);
+    D_00004720 = t;
+    t->wrapped = 0;
+    t->start = (SceProfEntry *)(t + 1);
+    t->cur = (SceProfEntry *)(t + 1);
+    t->count = 0;
+}
+
+static __inline__ u32 profGetCount(void)
+{
+    u32 v;
+
+    __asm__ __volatile__("mfc0 %0, $9" : "=r"(v));
+    return v;
+}
+
+void func_00001548(const char *name)
+{
+    if (D_00004720 == NULL)
+        return;
+    if (D_00004720->end < D_00004720->cur) {
+        D_00004720->wrapped = 1;
+        D_00004720->cur = D_00004720->start;
+    }
+    D_00004720->cur->time = profGetCount();
+    strncpy(D_00004720->cur->name, name, 27);
+    D_00004720->cur->name[27] = 0;
+    D_00004720->cur++;
+    if (!D_00004720->wrapped)
+        D_00004720->count++;
+}
 #endif
 
 #if FW_VERSION >= 201
@@ -267,7 +609,31 @@ INCLUDE_ASM("nonmatchings/utils", sceKernelUtilsSha1Digest);
 INCLUDE_ASM("nonmatchings/utils", sceKernelUtilsSha1BlockInit);
 #endif
 
+#if FW_VERSION < 201
+s32 sceKernelUtilsMt19937Init(SceKernelUtilsMt19937Context *ctx, u32 seed)
+{
+    u32 k1 = shiftK1();
+    s32 i;
+
+    if (k1IsUserMode() && (s32)ctx < 0) {
+        setK1(k1);
+        return 0x800200D3;
+    }
+    ctx->state[0] = seed;
+    {
+        u32 *p = &ctx->state[1];
+        for (i = 1; i < 624; i++, p++)
+            *p = (p[-1] ^ (p[-1] >> 30)) * 0x6C078965 + i;
+    }
+    ctx->count = 0;
+    for (i = 0; i < 624; i++)
+        sceKernelUtilsMt19937UInt(ctx);
+    setK1(k1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/utils", sceKernelUtilsMt19937Init);
+#endif
 
 #if FW_VERSION < 201
 u32 sceKernelUtilsMt19937UInt(void *ctx)
@@ -309,13 +675,49 @@ void sceKernelSetGPOMask(s32 arg0, s32 arg1) {
 void sceKernelSetGPOMask(s32 arg0, s32 arg1) {
     D_00004700 = (D_00004700 & ~arg0) | arg1;
 }
+
+u32 sceKernelGetGPI(void)
+{
+    SceSm1Ops *ops = sceKernelSm1ReferOperations();
+
+    if (ops == NULL)
+        return 0;
+    return ops->getGPI() & (u8)D_00004704;
+}
 #endif
 
-#if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/utils", sceKernelGetGPI);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+u32 sceKernelGetGPI(void)
+{
+    SceSm1Ops *ops = sceKernelSm1ReferOperations();
 
-INCLUDE_ASM("nonmatchings/utils", sceKernelSetGPO);
-#else
+    if (ops == NULL)
+        return 0;
+    return ops->getGPI() & (u8)D_000046C4;
+}
+#endif
+
+#if FW_VERSION < 150
+void sceKernelSetGPO(u8 val)
+{
+    SceSm1Ops *ops = sceKernelSm1ReferOperations();
+
+    if (ops != NULL)
+        ops->setGPO(D_00004700, val & D_00004700);
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void sceKernelSetGPO(u8 val)
+{
+    SceSm1Ops *ops = sceKernelSm1ReferOperations();
+
+    if (ops != NULL)
+        ops->setGPO(D_000046C0, val & D_000046C0);
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/utils", sceKernelRegisterLibcRtcFunc);
 #endif
 
@@ -568,9 +970,35 @@ s32 sceKernelGzipGetCompressedData(s32 arg0) {
     }
     return var_v1;
 }
+
+s32 module_bootstart(void)
+{
+    s32 i;
+
+    D_00004708[7].handler = (void *)__builtin_allegrex_ins(0xA0000000, (u32)D_00004708[7].handler, 0, 29);
+    D_00004708[9].handler = (void *)__builtin_allegrex_ins(0xA0000000, (u32)D_00004708[9].handler, 0, 29);
+    for (i = 0; i < 10; i++)
+        sceKernelSetPrimarySyscallHandler(D_00004708[i].num, D_00004708[i].handler);
+    return func_000026B4();
+}
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 module_bootstart(void)
+{
+    s32 i;
+
+    D_000046C8[7].handler = (void *)__builtin_allegrex_ins(0xA0000000, (u32)D_000046C8[7].handler, 0, 29);
+    D_000046C8[9].handler = (void *)__builtin_allegrex_ins(0xA0000000, (u32)D_000046C8[9].handler, 0, 29);
+    for (i = 0; i < 10; i++)
+        sceKernelSetPrimarySyscallHandler(D_000046C8[i].num, D_000046C8[i].handler);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/utils", module_bootstart);
+#endif
 
 #if FW_VERSION == 250
 s32 func_000010E0(void) {

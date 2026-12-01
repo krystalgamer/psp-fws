@@ -58,22 +58,28 @@
 #define LIBSYM_strrchr
 #endif
 
-extern M2C_UNK D_000030D4;
+typedef struct { s32 idx; u32 state[624]; } UpdMt;
+
+extern UpdMt D_000030D4;
+extern u8 D_000037B8;
 extern s32 D_000037C1;
+extern s32 D_00003854;
 extern M2C_UNK D_00003A98;
 extern s32 D_00003AC0;
+extern s32 D_00004278;
+extern s32 D_00004718;
 
-M2C_UNK func_00000550(s32);
+s32 func_00000550(u8 x);
 M2C_UNK func_00000564(s32);
 s32 func_00000D70(const char *url);
 s32 func_000017D0(void);
-M2C_UNK func_00001888(s32);
+s32 func_00001888();
 M2C_UNK func_0000191C(s32);
 void func_000020A0(s32 arg0);
 s32 func_000021D0(s32);
 s32 *func_0000257C(void);
 void *func_00002588(const void *s, int c, int n) LIBSYM_memchr;
-void func_0000258C(void);
+u32 func_0000258C(void);
 int func_000025C0(const void *s1, const void *s2, int n) LIBSYM_memcmp;
 u8 *func_00002600(u8 *arg0, u8 *arg1, s32 arg2) LIBSYM_memcpy;
 void *func_00002634(void *s, int c, int n) LIBSYM_memset;

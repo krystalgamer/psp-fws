@@ -75,7 +75,29 @@ s32 func_000002F8(void *buf, s32 n)
 INCLUDE_ASM("nonmatchings/usbstormgr", func_000002F8);
 #endif
 
-#if FW_VERSION < 340
+#if FW_VERSION == 100
+s32 func_000003C8(s32 arg)
+{
+    s32 retry = 0;
+    s32 ret;
+
+    if ((((UsbstormgrState *)&D_00004B00)->mode & 3) && (((UsbstormgrState *)&D_00004B00)->flags & 4))
+        retry = 1;
+    ret = sceMgrMSReadPoolPage(((UsbstormgrState *)&D_00004B00)->ms, ((UsbstormgrState *)&D_00004B00)->pool, retry);
+    if (ret < 0) {
+        if (retry) {
+            ret = func_00000000(ret, arg);
+        } else {
+            ret = sceMgrMSReadPoolPage(((UsbstormgrState *)&D_00004B00)->ms, ((UsbstormgrState *)&D_00004B00)->pool, 1);
+            if (ret < 0)
+                ret = func_00000000(ret, arg);
+        }
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 340
 INCLUDE_ASM("nonmatchings/usbstormgr", func_000003C8);
 #endif
 

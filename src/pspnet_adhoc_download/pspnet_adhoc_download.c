@@ -273,44 +273,21 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadTermClient)
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_0000200C);
 #endif
 
-#if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00001B1C);
-#endif
-
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00002008);
 #endif
 
-#if FW_VERSION >= 102
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_000020D4);
-#else
-s32 func_000020D4(s32 arg0) {
-    s32 temp_v0;
-    s32 temp_v0_2;
-
-    temp_v0_2 = sceKernelCreateVpl("SceNetAdhocDownloadMemoryPool", 2, 0U, (u32) arg0, NULL);
-    temp_v0 = __builtin_allegrex_min(temp_v0_2, 0);
-    D_00003D90 = temp_v0_2;
-    return temp_v0;
-}
-#endif
-
 #if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_000020D4);
+
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00002118);
-#else
-void func_00002118(void) {
-    if (D_00003D90 > 0) {
-        sceKernelDeleteVpl(D_00003D90);
-        D_00003D90 = 0;
-    }
-}
-#endif
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00002150);
 
 void func_000021C4(void *arg0) {
     sceKernelFreeVpl(D_00003D90, arg0);
 }
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_000021F0);
@@ -346,24 +323,6 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00002FDC);
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00003298);
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00003310);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_000020E4);
-#endif
-
-#if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00001CC8_v100);
-#endif
-
-#if FW_VERSION < 201
-s32 module_start(void) {
-    return 0;
-}
-
-s32 module_stop(void) {
-    return 0;
-}
 #endif
 
 #if FW_VERSION >= 282

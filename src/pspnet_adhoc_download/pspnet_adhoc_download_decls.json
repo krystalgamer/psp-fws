@@ -9,7 +9,7 @@
   "func_00001E48": "void *func_00001E48(void *s, int c, int n) LIBSYM_memset;",
   "func_00001EB4": "void func_00001EB4(const void *src, void *dst, s32 n);",
   "func_00001ED8": "void func_00001ED8(void *p, s32 n);",
-  "func_000020D4": "s32 func_000020D4(s32);",
+  "func_000020D4": "s32 func_000020D4(s32 arg0);",
   "func_00002118": "void func_00002118(void);",
   "func_000021C4": "void func_000021C4(void *arg0);",
   "module_start": "s32 module_start(void);",
@@ -27,6 +27,7 @@
  },
  "vars": {
   "D_00002390": "extern s32 D_00002390;",
+  "D_000023FC": "extern s32 D_000023FC;",
   "D_00003D90": "extern s32 D_00003D90;"
  }
 }

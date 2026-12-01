@@ -54,6 +54,7 @@ segments:
     vram: 0x0
     subsegments:
       - [0x80, c, pspnet_adhoc_download]
+      - [0x1FD0, c, pspnet_adhoc_download_tag]
       - [0x21DC, c, pspnet_adhoc_download_libc]
       - { start: 0x23B4, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x24BC, type: prxpad, order: .text }
@@ -67,6 +68,7 @@ segments:
       - { start: 0x259C, type: rodata, name: resident, linker_section: .rodata.sceResident }
       - { start: 0x26E0, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - [0x2764, .rodata, pspnet_adhoc_download]
+      - [0x281C, .rodata, pspnet_adhoc_download_tag]
       - { start: 0x283C, type: prxpad, order: .rodata }
   - name: pspnet_adhoc_download_seg1
     type: code

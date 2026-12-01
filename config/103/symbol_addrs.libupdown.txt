@@ -117,3 +117,4 @@ sceHttpSetRecvTimeOut = 0x0000304C; // type:func
 sceHttpGetAllHeader = 0x00003074; // type:func
 sceHttpAddExtraHeader = 0x0000308C; // type:func
 sceParseHttpResponseHeader = 0x000030B4; // type:func
+D_00004278 = 0x00004724;
