@@ -41,7 +41,6 @@ func_0000CACC = 0x0000CACC; // type:func
 func_0000CB48 = 0x0000CB48; // type:func
 func_0000CBB8 = 0x0000CBB8; // type:func
 func_0000CBE8 = 0x0000CBE8; // type:func
-func_0000CCA4 = 0x0000CCA4; // type:func
 func_0000CD08 = 0x0000CD08; // type:func
 func_0000CE04 = 0x0000CE04; // type:func
 func_0000D05C = 0x0000D05C; // type:func

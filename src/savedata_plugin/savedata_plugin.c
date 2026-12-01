@@ -1976,11 +1976,11 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00006A9C);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00006AFC);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin", func_00006B5C);
+INCLUDE_ASM("nonmatchings/savedata_plugin", _ZN14Class_00020CB8D2Ev);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin", func_00005CEC);
+INCLUDE_ASM("nonmatchings/savedata_plugin", _ZN14Class_00020CB8D1Ev);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin", func_00005D68);
+INCLUDE_ASM("nonmatchings/savedata_plugin", _ZN14Class_00020CB8D0Ev);
 
 void func_00006CD8(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_v0;
@@ -2145,11 +2145,11 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00006B14);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00006B74);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin", func_00006BD4);
+INCLUDE_ASM("nonmatchings/savedata_plugin", _ZN14Class_00020CB8D2Ev);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin", func_00006C50);
+INCLUDE_ASM("nonmatchings/savedata_plugin", _ZN14Class_00020CB8D1Ev);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin", func_00006CCC);
+INCLUDE_ASM("nonmatchings/savedata_plugin", _ZN14Class_00020CB8D0Ev);
 
 void func_00006D50(struct Unk_func_00006D50_0 *arg0, M2C_UNK arg1) {
     s32 temp_v0;
@@ -2414,6 +2414,10 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_000061EC);
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00020CB8);
 #endif
 
+#if FW_VERSION == 271
+__asm__(".globl _ZTV14Class_00020CB8\n_ZTV14Class_00020CB8 = D_00020CB8 - 8\n");
+#endif
+
 #if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000625C);
 #endif
@@ -2516,6 +2520,8 @@ void func_00007114(void *arg0) {
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00007164);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_000220B0);
+
+__asm__(".globl _ZTV14Class_00020CB8\n_ZTV14Class_00020CB8 = D_000220B0 - 8\n");
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00007290);
 #endif
@@ -3654,11 +3660,7 @@ s32 func_0000C420(void) {
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000C450);
 
-void func_0000C50C(struct Unk_func_0000C50C_0 *arg0, s32 arg1) {
-    arg0->unk0 = &D_000224C8;
-    arg0->unk8 = arg1;
-    arg0->unk4 = 0;
-    arg0->unkC = 0;
+Class_000224C8::Class_000224C8(s32 arg1) : unk4(0), unk8(arg1), unkC(0) {
 }
 
 Class_000224C8::~Class_000224C8() {

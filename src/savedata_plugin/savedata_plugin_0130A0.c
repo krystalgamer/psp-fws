@@ -447,6 +447,8 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00012738);
 
 #if FW_VERSION == 271
 INCLUDE_RODATA("nonmatchings/savedata_plugin_0130A0", D_00022778);
+
+__asm__(".globl _ZTV14Class_00022778\n_ZTV14Class_00022778 = D_00022778 - 8\n");
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -505,6 +507,8 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00012C64);
 #if FW_VERSION >= 282
 INCLUDE_RODATA("nonmatchings/savedata_plugin_0130A0", D_000226F8);
 
+__asm__(".globl _ZTV19Class_000226B8_v271\n_ZTV19Class_000226B8_v271 = D_000226F8 - 8\n");
+
 INCLUDE_RODATA("nonmatchings/savedata_plugin_0130A0", D_00022718);
 
 __asm__(".globl _ZTV16Class_000212C0_2\n_ZTV16Class_000212C0_2 = D_00022718 - 8\n");
@@ -551,6 +555,8 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00012958);
 
 #if FW_VERSION == 260
 INCLUDE_RODATA("nonmatchings/savedata_plugin_0130A0", D_00021340);
+
+__asm__(".globl _ZTV16Class_00021340_2\n_ZTV16Class_00021340_2 = D_00021340 - 8\n");
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -650,7 +656,13 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00011AD4);
 INCLUDE_RODATA("nonmatchings/savedata_plugin_0130A0", D_000227B8);
 #endif
 
+#if FW_VERSION >= 282
+__asm__(".globl _ZTV16Class_000227B8_3\n_ZTV16Class_000227B8_3 = D_000227B8 - 8\n");
+#endif
+
 #if FW_VERSION < 201
+__asm__(".globl _ZTV14Class_000227B8\n_ZTV14Class_000227B8 = D_000227B8 - 8\n");
+
 INCLUDE_RODATA("nonmatchings/savedata_plugin_0130A0", D_000212C0);
 #endif
 
@@ -672,7 +684,13 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_0130A0", D_00021330);
 INCLUDE_RODATA("nonmatchings/savedata_plugin_0130A0", D_00021340);
 #endif
 
+#if FW_VERSION >= 201 && FW_VERSION < 260
+__asm__(".globl _ZTV16Class_00021340_2\n_ZTV16Class_00021340_2 = D_00021340 - 8\n");
+#endif
+
 #if FW_VERSION < 201
+__asm__(".globl _ZTV14Class_00021340\n_ZTV14Class_00021340 = D_00021340 - 8\n");
+
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00011C78);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00011D08);
