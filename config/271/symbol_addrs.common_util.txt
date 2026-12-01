@@ -142,3 +142,4 @@ func_00008BE0 = 0x0000706C; // type:func rom:0x710C
 func_00009D78 = 0x000078A0; // type:func rom:0x7940
 func_00009F60 = 0x000083D0; // type:func rom:0x8470
 // shared names (tools/add_version.py) end
+_ZN5VWStr6AppendEPKti = 0x000004BC; // type:func

@@ -38,6 +38,27 @@ void SetDateTimeDisplayType(int, int);
 #endif
 
 #ifdef __cplusplus
+namespace paf {
+class DateTime {
+public:
+    static void SetDateFormat(wchar_t const*);
+    static void SetTimeFormat(wchar_t const*);
+    static void SetDateTimeFormat(wchar_t const*);
+};
+}
+#endif
+
+#ifdef __cplusplus
+/* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */
+class VWStr {
+public:
+    u16 *buf;
+    s32 len;
+    VWStr &Append(const u16 *s, s32 n);
+};
+#endif
+
+#ifdef __cplusplus
 /* a field at a byte offset, addressed like a struct member (-O0 code folds the offset into the load) */
 extern "C++" {
 template <class T, int N> struct PafAt { u8 pad[N]; T f; };
@@ -72,6 +93,9 @@ struct Unk_sceVshCommonUtil_98E57F6D_0 {
     u8 unk10;
 };
 
+/* D_0000DFFC (1.00): the current date/time display types */
+typedef struct DateTimeDisplayType { s32 time; s32 date; } DateTimeDisplayType;
+
 /* a registry category handle (1.00 layout) */
 typedef struct RegCat100 { s32 h; s32 cat; s32 err; u8 flush; } RegCat100;
 
@@ -85,12 +109,20 @@ typedef void (*func_ptr)(void);
 typedef struct SceRegParam { u32 regtype; char name[256]; u32 namelen; u32 unk2; u32 unk3; } SceRegParam;
 
 #ifndef __cplusplus
+typedef struct DateTime DateTime;
 typedef struct RebootLock RebootLock;
 typedef struct RebootSafeMemory RebootSafeMemory;
+typedef struct VWStr VWStr;
+struct DateTime {
+    void *vptr;
+};
 struct RebootLock {
     void *vptr;
 };
 struct RebootSafeMemory {
+    void *vptr;
+};
+struct VWStr {
     void *vptr;
 };
 #endif
@@ -98,8 +130,16 @@ struct RebootSafeMemory {
 extern s32 D_000080C0;
 extern s32 D_000080C4;
 extern func_ptr D_000088E8[];
+extern u16 D_00008A14[];
 extern char D_00008A5C[];
 extern char D_00008A7C[];
+extern wchar_t D_00008AD0[];
+extern wchar_t D_00008AD4[];
+extern wchar_t D_00008AE8[];
+extern wchar_t D_00008AF4[];
+extern wchar_t D_00008B08[];
+extern wchar_t D_00008B18[];
+extern wchar_t D_00008B2C[];
 extern M2C_UNK D_00008B70;
 extern s32 D_00008BF0;
 extern s32 D_00008BF4;
@@ -125,10 +165,12 @@ extern char D_0000ADD8[];
 extern M2C_UNK D_0000DBFC;
 extern s32 D_0000DC2C;
 extern s32 D_0000DC30;
+extern DateTimeDisplayType D_0000DFFC;
 extern s32 D_0000E79C;
 extern s32 D_0000E7A0;
 extern s32 D_0000E7A4;
 extern s32 D_0000E7A8;
+extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
 
 M2C_UNK RebootLock_Lock(...);
 M2C_UNK RebootLock_Unlock(...);
@@ -157,6 +199,7 @@ void func_000012F8(void);
 void func_000013B0(RegCat100 *arg0, const char *path);
 void func_0000148C(s32 arg0, s32 arg1);
 void func_00001550(struct Unk_sceVshCommonUtil_98E57F6D_0 *arg0);
+s32 func_000016F4(RegCat100 *arg0, const char *name, char *buf, s32 size);
 s32 func_00001830(RegCat100 *arg0, const char *name, const char *str);
 void func_00001974(SysFile100 *arg0, const char *path);
 void func_00001ACC(s32 *arg0);
@@ -242,11 +285,13 @@ void sceVshCommonUtil_0F553311(void *arg0);
 void sceVshCommonUtil_107EDCD9(void);
 void sceVshCommonUtil_1EBD43EA(void);
 void sceVshCommonUtil_21EF453A(s32 arg0);
+s32 sceVshCommonUtil_28B6AD3B(RegCat100 *arg0, const char *name, s32 value);
 void sceVshCommonUtil_2ACAD845(RegCat100 *arg0, const char *path);
 void sceVshCommonUtil_2EC7AF24(void);
 void sceVshCommonUtil_50B05438(s32 arg0, s32 arg1);
 void sceVshCommonUtil_622815DD(void);
 s32 sceVshCommonUtil_63FFE887(RegCat100 *arg0, const char *name, void *value);
+VWStr *sceVshCommonUtil_7EEFA381(VWStr *str, u32 value);
 void sceVshCommonUtil_8584376D(s32 arg0);
 void sceVshCommonUtil_8BC15F89(void);
 void sceVshCommonUtil_92DFBA5B(void);
@@ -266,6 +311,8 @@ void sceVshCommonUtil_E85C45FF(void *arg0);
 s32 sceVshCommonUtil_EA163CDB(void);
 void sceVshCommonUtil_F25CBB92(void);
 void sceVshCommonUtil_F6567B66(void);
+void sce_paf_private_free2(void *);
+void *sce_paf_private_malloc2(unsigned int);
 void *sce_paf_private_memcpy(void *, void const *, int);
 void *sce_paf_private_memset(void *, int, int);
 int sce_paf_private_printf(const char *, ...);
@@ -273,6 +320,8 @@ char *sce_paf_private_strcpy(char *, char const *);
 int sce_paf_private_strlen(char const *);
 char *sce_paf_private_strncpy(char *, char const *, int);
 char *sce_paf_private_strrchr(char const *, int);
+int sce_paf_private_swprintf(u16 *, int, const u16 *, ...);
+int sce_paf_private_wcslen(const u16 *);
 int vshRegSysconfCloseRegistry(u32 h, int flush);
 int vshRegSysconfGetAuthPassword(void *value);
 int vshRegSysconfGetDateTimeFormat(void *date, void *time);
@@ -285,7 +334,7 @@ int vshRegSysconfGetUserName(void *value);
 int vshRegSysconfOpenRegistry(SceRegParam *, u32 *);
 int vshRegSysconfSetAuthPassword(void *value);
 int vshRegSysconfSetDisplayLanguage(void *value);
-int vshRegSysconfSetRegistry(u32, char *, int, void *);
+int vshRegSysconfSetRegistry(u32 h, char *path, int size, void *value);
 int vshRegSysconfSetTimezoneOffset(void *value);
 
 #ifdef __cplusplus

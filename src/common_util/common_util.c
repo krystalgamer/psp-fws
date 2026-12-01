@@ -122,9 +122,45 @@ INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfOpenRegistry);
 
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfGetRegistry);
+#endif
 
+#if FW_VERSION == 100
+int vshRegSysconfSetRegistry(u32 h, char *path, int size, void *value) {
+    char dir[0x101];
+    char name[0x101];
+    u32 cat;
+    int r;
+
+    if (path == NULL) {
+        return 0;
+    }
+    sce_paf_private_memset(dir, 0, 0x101);
+    sce_paf_private_memset(name, 0, 0x101);
+    r = func_00000168(path, dir, name);
+    if (r != 0) {
+        return r;
+    }
+    r = sceRegOpenCategory(h, dir, 2, &cat);
+    if (r != 0) {
+        return r;
+    }
+    r = sceRegSetKeyValue(cat, name, value, size);
+    if (r != 0) {
+        sceRegCloseCategory(cat);
+        return r;
+    }
+    sceRegFlushCategory(cat);
+    sceRegCloseCategory(cat);
+    sceRegFlushRegistry(h);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfSetRegistry);
+#endif
 
+#if FW_VERSION < 150
 int vshRegSysconfCloseRegistry(u32 h, int flush) {
     if (flush == 0) {
         sceRegCloseRegistry(h);
@@ -888,11 +924,47 @@ INCLUDE_ASM("nonmatchings/common_util", _ZN3vsh19DeallocateCccBufferEv);
 INCLUDE_ASM("nonmatchings/common_util", sceVshCommonUtil_68EB85B4);
 #endif
 
-#if FW_VERSION < 350
+#if FW_VERSION == 100
+VWStr *sceVshCommonUtil_7EEFA381(VWStr *str, u32 value) {
+    u16 buf[0x14];
+    s32 i;
+
+    sce_paf_private_swprintf(buf, 0x14, D_00008A14, value);
+    for (i = 0; buf[i] != 0; i++) {
+        if ((u16) (buf[i] - 'a') < 6) {
+            buf[i] -= 0x20;
+        }
+    }
+    return &str->Append(buf, sce_paf_private_wcslen(buf));
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/common_util", sceVshCommonUtil_7EEFA381);
 #endif
 
-INCLUDE_ASM("nonmatchings/common_util", func_000004BC);
+#if FW_VERSION == 100
+// symbol: _ZN5VWStr6AppendEPKti
+
+VWStr &VWStr::Append(const u16 *s, s32 n) {
+    u16 *p;
+    s32 len;
+
+    p = (u16 *) sce_paf_private_malloc2((this->len + n + 1) << 1);
+    len = this->len + n;
+    sce_paf_private_memcpy(p, this->buf, this->len << 1);
+    sce_paf_private_memcpy(p + this->len, s, n << 1);
+    p[this->len + n] = 0;
+    if (this->buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    this->buf = p;
+    this->len = len;
+    return *this;
+}
+#else
+INCLUDE_ASM("nonmatchings/common_util", _ZN5VWStr6AppendEPKti);
+#endif
 
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/common_util", sceVshCommonUtil_51084913);
@@ -1591,10 +1663,51 @@ INCLUDE_ASM("nonmatchings/common_util", func_000020E8);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/common_util", func_000016F4);
+s32 func_000016F4(RegCat100 *arg0, const char *name, char *buf, s32 size) {
+    u32 type;
+    s32 ksize;
+    s32 r;
+
+    if (arg0->err != 0) {
+        return arg0->err;
+    }
+    r = sceRegGetKeyInfoByName(arg0->cat, name, &type, (u32 *) &ksize);
+    if (r != 0) {
+        return r;
+    }
+    if (type != 3) {
+        return 1;
+    }
+    if (size < ksize) {
+        return 2;
+    }
+    r = sceRegGetKeyValueByName(arg0->cat, name, buf, size);
+    if (r != 0) {
+        return r;
+    }
+    if (buf[ksize - 1] != 0) {
+        sce_paf_private_printf("registry entry is not terminated correctly.\n");
+        buf[ksize - 1] = 0;
+    }
+    return 0;
+}
+
+s32 sceVshCommonUtil_28B6AD3B(RegCat100 *arg0, const char *name, s32 value) {
+    s32 r;
+
+    if (arg0->err != 0) {
+        return arg0->err;
+    }
+    r = sceRegSetKeyValue(arg0->cat, name, &value, 4);
+    if (r != 0) {
+        return r;
+    }
+    arg0->flush = 1;
+    return 0;
+}
 #endif
 
-#if FW_VERSION < 350
+#if FW_VERSION >= 102 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/common_util", sceVshCommonUtil_28B6AD3B);
 #endif
 
@@ -1680,7 +1793,41 @@ INCLUDE_ASM("nonmatchings/common_util", sceVshCommonUtil_799DFDC5);
 INCLUDE_ASM("nonmatchings/common_util", sceVshCommonUtil_394CBE00);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 350)
+#if FW_VERSION == 100
+void vsh::SetDateTimeDisplayType(int date, int time) {
+    const wchar_t *df;
+    const wchar_t *tf;
+
+    df = D_00008AD0;
+    tf = D_00008AD0;
+    D_0000DFFC.date = date;
+    D_0000DFFC.time = time;
+    switch (date) {
+    case 0:
+        df = D_00008B18;
+        break;
+    case 1:
+        df = D_00008B2C;
+        break;
+    case 2:
+        df = D_00008AD4;
+        break;
+    }
+    switch (D_0000DFFC.time) {
+    case 0:
+        tf = D_00008AE8;
+        break;
+    case 1:
+        tf = D_00008AF4;
+        break;
+    }
+    paf::DateTime::SetDateFormat(df);
+    paf::DateTime::SetTimeFormat(tf);
+    paf::DateTime::SetDateTimeFormat(D_00008B08);
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/common_util", _ZN3vsh22SetDateTimeDisplayTypeEii);
 #endif
 
