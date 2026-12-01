@@ -16,7 +16,23 @@ INCLUDE_RODATA("nonmatchings/reboot_nand_tail", D_00014E18);
 
 INCLUDE_RODATA("nonmatchings/reboot_nand_tail", D_00014EA8);
 
-INCLUDE_ASM("nonmatchings/reboot_nand_tail", func_00004B70);
+s32 func_00004B70(u32 *hdr, s32 arg1) {
+    s32 ret = 0;
+    s32 res;
+
+    if (*hdr != 0x5053507E) {
+        if (getCop0Reg22() == 0)
+            Kprintf("Cannot handle plain psp configuration file.\n");
+        res = -1;
+        ret = res;
+    } else if (D_00014EE4 == NULL) {
+        res = 0x8002013A;
+    } else {
+        ((s32 (*)(u32 *, s32, s32 *))D_00014EE4)(hdr, arg1, &ret);
+        res = ret;
+    }
+    return res;
+}
 
 void func_00003B50(SceLoadCoreExecFileInfo *execInfo, s32 ret) {
     if (ret == 0) {
