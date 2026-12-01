@@ -1059,6 +1059,124 @@ struct Unk_vt_func_0002550C_arg1 {
 };
 
 #ifdef __cplusplus
+/* an array element type with a trivial (inlined, empty) destructor; real type unknown */
+struct VArrElem {
+    s32 v;
+    ~VArrElem() {}
+};
+#endif
+
+#ifdef __cplusplus
+/* an array of VArrElem (template instance; real class unknown) */
+class Arr_0000970C {
+public:
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    void Clear();
+};
+#endif
+
+#ifdef __cplusplus
+/* an array of VArrElem (template instance; real class unknown) */
+class Arr_0001362C {
+public:
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    ~Arr_0001362C();
+};
+#endif
+
+#ifdef __cplusplus
+/* an array of VArrElem (template instance; real class unknown) */
+class Arr_0001E1E4 {
+public:
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    ~Arr_0001E1E4();
+};
+#endif
+
+#ifdef __cplusplus
+/* an array of VArrElem (template instance; real class unknown) */
+class Arr_0001E224 {
+public:
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    void Clear();
+};
+#endif
+
+#ifdef __cplusplus
+/* an array of VArrElem (template instance; real class unknown) */
+class Arr_0001E364 {
+public:
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    void Clear();
+};
+#endif
+
+#ifdef __cplusplus
+/* an array of VArrElem (template instance; real class unknown) */
+class Arr_0001F8C4 {
+public:
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    ~Arr_0001F8C4();
+};
+#endif
+
+#ifdef __cplusplus
+/* an array of VArrElem (template instance; real class unknown) */
+class Arr_0001F994 {
+public:
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    ~Arr_0001F994();
+};
+#endif
+
+#ifdef __cplusplus
+/* an array of VArrElem (template instance; real class unknown) */
+class Arr_0001FA64 {
+public:
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    ~Arr_0001FA64();
+};
+#endif
+
+#ifdef __cplusplus
+/* an array of VArrElem (template instance; real class unknown) */
+class Arr_0001FAA4 {
+public:
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    ~Arr_0001FAA4();
+};
+#endif
+
+#ifdef __cplusplus
+/* an array of VArrElem (template instance; real class unknown) */
+class Arr_0001FAE4 {
+public:
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    void Clear();
+};
+#endif
+
+#ifdef __cplusplus
 /* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
 class VStr {
 public:
@@ -1089,6 +1207,16 @@ typedef float f32;
 typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
+typedef struct Arr_0000970C Arr_0000970C;
+typedef struct Arr_0001362C Arr_0001362C;
+typedef struct Arr_0001E1E4 Arr_0001E1E4;
+typedef struct Arr_0001E224 Arr_0001E224;
+typedef struct Arr_0001E364 Arr_0001E364;
+typedef struct Arr_0001F8C4 Arr_0001F8C4;
+typedef struct Arr_0001F994 Arr_0001F994;
+typedef struct Arr_0001FA64 Arr_0001FA64;
+typedef struct Arr_0001FAA4 Arr_0001FAA4;
+typedef struct Arr_0001FAE4 Arr_0001FAE4;
 typedef struct Class_ Class_;
 typedef struct Class_00023FE0_v100 Class_00023FE0_v100;
 typedef struct Class_00023FE0_v100_b2 Class_00023FE0_v100_b2;
@@ -1142,6 +1270,36 @@ typedef struct Str_0000389C Str_0000389C;
 typedef struct Str_000038CC Str_000038CC;
 typedef struct VStr VStr;
 typedef struct VWStr VWStr;
+struct Arr_0000970C {
+    void *vptr;
+};
+struct Arr_0001362C {
+    void *vptr;
+};
+struct Arr_0001E1E4 {
+    void *vptr;
+};
+struct Arr_0001E224 {
+    void *vptr;
+};
+struct Arr_0001E364 {
+    void *vptr;
+};
+struct Arr_0001F8C4 {
+    void *vptr;
+};
+struct Arr_0001F994 {
+    void *vptr;
+};
+struct Arr_0001FA64 {
+    void *vptr;
+};
+struct Arr_0001FAA4 {
+    void *vptr;
+};
+struct Arr_0001FAE4 {
+    void *vptr;
+};
 struct Class_ {
     void *vptr;
 };

@@ -2789,7 +2789,16 @@ void func_0001361C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001362C);
+Arr_0001362C::~Arr_0001362C() {
+    VArrElem *p = this->data;
+
+    if (p != NULL) {
+        for (s32 i = this->count - 1; i >= 0; i--) {
+            p[i].~VArrElem();
+        }
+        sce_paf_private_free2(p);
+    }
+}
 
 void func_0001366C(s32 arg0) {
     func_00013688(arg0);
@@ -3809,7 +3818,19 @@ s32 func_00025950(void *arg0) {
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000970C);
+void Arr_0000970C::Clear() {
+    VArrElem *p = this->data;
+
+    if (p != NULL) {
+        for (s32 i = 0; i < this->count; i++) {
+            p[i].~VArrElem();
+        }
+        sce_paf_private_free2(p);
+        this->data = NULL;
+        this->count = 0;
+        this->capacity = 0;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00009C34);
 

@@ -1146,13 +1146,46 @@ void func_0001E1D4(void *arg0) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001E1E4);
+Arr_0001E1E4::~Arr_0001E1E4() {
+    VArrElem *p = this->data;
 
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001E224);
+    if (p != NULL) {
+        for (s32 i = this->count - 1; i >= 0; i--) {
+            p[i].~VArrElem();
+        }
+        sce_paf_private_free2(p);
+    }
+}
+
+void Arr_0001E224::Clear() {
+    VArrElem *p = this->data;
+
+    if (p != NULL) {
+        for (s32 i = 0; i < this->count; i++) {
+            p[i].~VArrElem();
+        }
+        sce_paf_private_free2(p);
+        this->data = NULL;
+        this->count = 0;
+        this->capacity = 0;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001E278);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001E364);
+void Arr_0001E364::Clear() {
+    VArrElem *p = this->data;
+
+    if (p != NULL) {
+        for (s32 i = 0; i < this->count; i++) {
+            p[i].~VArrElem();
+        }
+        sce_paf_private_free2(p);
+        this->data = NULL;
+        this->count = 0;
+        this->capacity = 0;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001E3B8);
 
@@ -1538,19 +1571,67 @@ void func_0001F814(void) {
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001F834);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001F8C4);
+Arr_0001F8C4::~Arr_0001F8C4() {
+    VArrElem *p = this->data;
+
+    if (p != NULL) {
+        for (s32 i = this->count - 1; i >= 0; i--) {
+            p[i].~VArrElem();
+        }
+        sce_paf_private_free2(p);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001F904);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001F994);
+Arr_0001F994::~Arr_0001F994() {
+    VArrElem *p = this->data;
+
+    if (p != NULL) {
+        for (s32 i = this->count - 1; i >= 0; i--) {
+            p[i].~VArrElem();
+        }
+        sce_paf_private_free2(p);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001F9D4);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001FA64);
+Arr_0001FA64::~Arr_0001FA64() {
+    VArrElem *p = this->data;
 
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001FAA4);
+    if (p != NULL) {
+        for (s32 i = this->count - 1; i >= 0; i--) {
+            p[i].~VArrElem();
+        }
+        sce_paf_private_free2(p);
+    }
+}
 
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001FAE4);
+Arr_0001FAA4::~Arr_0001FAA4() {
+    VArrElem *p = this->data;
+
+    if (p != NULL) {
+        for (s32 i = this->count - 1; i >= 0; i--) {
+            p[i].~VArrElem();
+        }
+        sce_paf_private_free2(p);
+    }
+}
+
+void Arr_0001FAE4::Clear() {
+    VArrElem *p = this->data;
+
+    if (p != NULL) {
+        for (s32 i = 0; i < this->count; i++) {
+            p[i].~VArrElem();
+        }
+        sce_paf_private_free2(p);
+        this->data = NULL;
+        this->count = 0;
+        this->capacity = 0;
+    }
+}
 #endif
 
 #if FW_VERSION == 103
