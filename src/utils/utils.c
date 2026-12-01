@@ -976,7 +976,23 @@ s32 sceKernelLibcClock(void)
     }
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceKernelLibcClock(void)
+{
+    s32 ret = 0;
+
+    if (D_00004724 != 0) {
+        u32 k1 = shiftK1Noreorder();
+        ret = ((s32 (*)(void))D_00004724)();
+        setK1(k1);
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/utils", sceKernelLibcClock);
 #endif
 
