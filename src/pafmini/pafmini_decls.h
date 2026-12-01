@@ -2980,6 +2980,19 @@ public:
     T &operator[](int i) { return data[i]; }
     T const &operator[](int i) const { return data[i]; }
 };
+/* paf's doubly linked list (sentinel node: prev, next, value); its iterator is advanced through a
+   reference, so it lives on the stack */
+template <class T> struct PafListNode {
+    PafListNode *prev;
+    PafListNode *next;
+    T value;
+};
+template <class T> inline void PafListAdvance(PafListNode<T> *&it, int n) {
+    while (n > 0) {
+        it = it->next;
+        n--;
+    }
+}
 }
 class vec4;
 class psjsvector;
@@ -3378,6 +3391,8 @@ public:
     int SetTextAlpha(float, float, float);
     int SetLabelAlpha(float, float, float);
     int IconSize(vec4 const&, float, float);
+    void PlayerStart(float, float);
+    void PlayerEnd(float, float);
 };
 }
 namespace paf {
@@ -3394,6 +3409,13 @@ public:
     void HideItems(float, float);
     void FocusLocal(float);
     void SetLabelAlpha(float, float, float);
+    void PlayerStart(float);
+    void PlayerEnd(float);
+    void InfoEnter(float, float);
+    void InfoExit(float, float);
+    void BlinkEnd(float);
+    void BlinkStart(float);
+    void FocusGlobal(float);
 };
 }
 namespace paf {
@@ -5928,6 +5950,8 @@ s32 func_0006AAE8(void);
 s32 func_0006AED4(void* arg0, void* arg1);
 void func_0006AF84(void);
 void func_0006AF8C(void);
+void func_0006BBD4(void *, float, float);
+void func_0006BC30(void *, float, float);
 #if FW_VERSION == 100
 void *func_0006BC8C(void *arg0, void *arg1);
 #endif

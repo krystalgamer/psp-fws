@@ -1,5 +1,5 @@
 /* lang: c++ */
-/* cflags: -O2 -ffunction-sections */
+/* cflags: -O2 -ffunction-sections -fno-merge-constants */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "pafmini_decls.h"
@@ -2083,9 +2083,13 @@ D_000E202C_s *func_0008A364(void) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/pafmini_078748", _ZplRK4vec4S1_);
+vec4 operator+(vec4 const &a, vec4 const &b) {
+    return vec4(a.x + b.x, a.y + b.y, a.z + b.z, a.w + b.w);
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_078748", _ZmiRK4vec4S1_);
+vec4 operator-(vec4 const &a, vec4 const &b) {
+    return vec4(a.x - b.x, a.y - b.y, a.z - b.z, a.w - b.w);
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A400);
 
@@ -2095,7 +2099,9 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", _ZmlRK4vec4S1_);
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A4B28);
 #endif
 
-INCLUDE_ASM("nonmatchings/pafmini_078748", _ZmlRK4vec4f);
+vec4 operator*(vec4 const &v, float f) {
+    return vec4(v.x * f, v.y * f, v.z * f, v.w * f);
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A4B8);
 
@@ -2105,7 +2111,13 @@ INCLUDE_RODATA("nonmatchings/pafmini_078748", D_000DAFE8);
 __asm__(".globl _ZTV14Class_000DAFE8\n_ZTV14Class_000DAFE8 = D_000DAFE8 - 8\n");
 #endif
 
-INCLUDE_ASM("nonmatchings/pafmini_078748", _ZdvRK4vec4f);
+vec4 operator/(vec4 const &v, float f) {
+    if (f == 0.0f) {
+        return v;
+    }
+    f = 1.0f / f;
+    return vec4(v.x * f, v.y * f, v.z * f, v.w * f);
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A568);
 
