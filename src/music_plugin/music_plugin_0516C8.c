@@ -1201,16 +1201,4 @@ void func_00057EF4(s32 arg0) {
 void func_00057F10(s32 arg0) {
     _ZN14Class_00061198D0Ev(arg0 - 4);
 }
-
-Class_00061208::Class_00061208() {
-}
-
-Class_00061208::~Class_00061208() {
-}
-
-Class_00061220::Class_00061220() {
-}
-
-Class_00061220::~Class_00061220() {
-}
 #endif

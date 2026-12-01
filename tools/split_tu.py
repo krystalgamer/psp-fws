@@ -48,6 +48,13 @@ def main():
         for lab in re.findall(r"^\s*(\.L[0-9A-Fa-f_]+):", text, re.M):
             label_owner[lab] = s.stem
         branches[s.stem] = set(re.findall(r"^\s*/\*[^*]*\*/\s+(?:b\w*|j)\s+[^\n]*?(\.L[0-9A-Fa-f_]+)\s*$", text, re.M))
+    # a C++ class entry (`X::X() {}` / `X::~X() {}`) is named X in the source: its first clone's address
+    for spec in specs:
+        nm = spec.partition(":")[0]
+        if nm not in addr:
+            cl = [a for n, a in addr.items() if re.match(rf"_ZN{len(nm)}{re.escape(nm)}[CD][0-2]E", n)]
+            if cl:
+                addr[nm] = min(cl)
     cut_addrs = sorted(addr[spec.partition(":")[0]] for spec in specs)
 
     def piece(a):
