@@ -2260,7 +2260,11 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00003F20);
 INCLUDE_ASM("nonmatchings/update_plugin", func_00004308);
 #endif
 
-INCLUDE_ASM("nonmatchings/update_plugin", func_0000439C);
+void func_0000439C(UpdItem *p, s32 a) {
+    p->unk0 = a;
+    func_00004E0C(&p->unk4, 0x10);
+    func_00004E40(&p->unk4);
+}
 
 INCLUDE_ASM("nonmatchings/update_plugin", func_000043D4);
 

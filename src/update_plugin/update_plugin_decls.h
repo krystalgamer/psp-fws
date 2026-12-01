@@ -214,9 +214,11 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* an animated item driven by func_00004740 (label text at 0x14) */
+/* an animated item driven by func_00004740 */
 struct UpdItem {
-    u8 pad0[0x14];
+    s32 unk0;
+    struct Unk_func_00004E0C_0 unk4; /* a growable array (capacity at +8) */
+    s32 unk10;
     VStr unk14;
 };
 #endif
@@ -455,6 +457,7 @@ s32 func_00003F30(void *arg0);
 s32 func_00004010(void);
 void func_00004184(void);
 s32 func_000042E4(void);
+void func_0000439C(UpdItem *p, s32 a);
 void func_000043A0(void *arg0);
 s32 func_000043D4(s32, s32);
 s32 func_00004490(s32);
@@ -471,6 +474,7 @@ void func_00004CC4(UpdItem *p, vec4 v, float f);
 void func_00004D0C(s32 arg0);
 M2C_UNK func_00004D40(...);
 void func_00004E0C(struct Unk_func_00004E0C_0 *arg0, s32 arg1);
+void func_00004E40(struct Unk_func_00004E0C_0 *arr);
 s32 func_00004EC0(s32, s32);
 void func_00004F5C(struct Unk_func_00004F5C_0 *arg0);
 M2C_UNK func_00004FD0(s32, M2C_UNK);
