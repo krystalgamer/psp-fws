@@ -255,11 +255,49 @@ char *func_00006A18(const char *s, int c) {
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 271
+#if FW_VERSION == 152
+s32 func_0000753C(const char *s1, const char *s2)
+{
+    if (s1 == NULL || s2 == NULL) {
+        if (s1 == s2)
+            return 0;
+        return (s1 == NULL) ? -1 : 1;
+    }
+    while (func_0000736C(*s1) == func_0000736C(*s2++)) {
+        if (*s1++ == '\0')
+            return 0;
+    }
+    return func_0000736C(*s1) - func_0000736C(*(s2 - 1));
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_0000753C);
+#endif
 
+#if FW_VERSION == 152
+s32 func_000075E8(const char *s, const char *rej)
+{
+    const char *p;
+    const char *r;
+
+    for (p = s; *p != '\0'; p++) {
+        for (r = rej; *r != '\0'; r++) {
+            if (*r == *p)
+                break;
+        }
+        if (*r != '\0')
+            break;
+    }
+    return p - s;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_000075E8);
+#endif
 
+#if FW_VERSION >= 152 && FW_VERSION < 271
 char *func_00007654(const char *s, int c) {
     c = (char)c;
     if (s == NULL) {
@@ -387,7 +425,23 @@ char *func_00006C88(char *dst, const char *src, s32 n) {
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 271
+#if FW_VERSION == 152
+int func_00007804(const char *s1, const char *s2, int n)
+{
+	if (s1 == NULL || s2 == NULL) {
+		if (s1 == s2)
+			return 0;
+		return (s1 == NULL) ? -1 : 1;
+	}
+	while (--n >= 0 && func_0000736C(*s1) == func_0000736C(*s2++)) {
+		if (*s1++ == '\0')
+			return 0;
+	}
+	return (n < 0) ? 0 : func_0000736C(*s1) - func_0000736C(*(s2 - 1));
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00007804);
 #endif
 
