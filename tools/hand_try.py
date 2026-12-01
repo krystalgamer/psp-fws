@@ -689,7 +689,7 @@ def main():
                     if not own_proto_done and re.search(rf"\b{re.escape(name)}\b", e.text):
                         # its header prototype was dropped (the new definition decides): declare it from the body
                         bsig = re.match(r"([^{]*\))\s*\{", body[defm.start():])
-                        if bsig:
+                        if bsig and "::" not in bsig[1].split("(")[0]:  # members are declared in their class
                             parts.append((dang_own or "") + " ".join(bsig[1].split()) + ";\n")
                         own_proto_done = True
                     parts.append(dang + e.text)
