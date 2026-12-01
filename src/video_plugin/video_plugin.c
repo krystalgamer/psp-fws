@@ -6174,7 +6174,16 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0001729C);
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_0001735C);
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_00017468);
+Arr_00017468::~Arr_00017468() {
+    VArrElem *p = this->data;
+
+    if (p != NULL) {
+        for (s32 i = this->count - 1; i >= 0; i--) {
+            p[i].~VArrElem();
+        }
+        sce_paf_private_free2(p);
+    }
+}
 
 void func_000174A8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;

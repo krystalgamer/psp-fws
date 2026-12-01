@@ -1072,6 +1072,25 @@ struct Unk_func_00000B84_temp_v0 {
 };
 
 #ifdef __cplusplus
+/* an array element type with a trivial (inlined, empty) destructor; real type unknown */
+struct VArrElem {
+    s32 v;
+    ~VArrElem() {}
+};
+#endif
+
+#ifdef __cplusplus
+/* an array of VArrElem (template instance; real class unknown) */
+class Arr_00017468 {
+public:
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    ~Arr_00017468();
+};
+#endif
+
+#ifdef __cplusplus
 /* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
 class VStr {
 public:
@@ -1099,6 +1118,7 @@ typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
 typedef struct Alloc_0001CB40 Alloc_0001CB40;
+typedef struct Arr_00017468 Arr_00017468;
 typedef struct Class_00040E98 Class_00040E98;
 typedef struct Class_00040EB8 Class_00040EB8;
 typedef struct Class_00040F88 Class_00040F88;
@@ -1198,6 +1218,9 @@ typedef struct Str_00001A30 Str_00001A30;
 typedef struct VStr VStr;
 typedef struct VWStr VWStr;
 struct Alloc_0001CB40 {
+    void *vptr;
+};
+struct Arr_00017468 {
     void *vptr;
 };
 struct Class_00040E98 {
