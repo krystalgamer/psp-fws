@@ -158,7 +158,37 @@ INCLUDE_ASM("nonmatchings/audiocodec", func_00000C20);
 INCLUDE_RODATA("nonmatchings/audiocodec", D_00000E74);
 
 INCLUDE_RODATA("nonmatchings/audiocodec", D_00000E94);
-#else
+#endif
+
+#if FW_VERSION == 100
+s32 func_000007D4(u32 *buf, s32 type) {
+    s32 ret;
+
+    switch (type) {
+    case 0x1000:
+        if (buf[12] != 0)
+            return 0x100A;
+        return buf[16] + 2;
+    case 0x1001:
+        return buf[12] * 2 + 1;
+    case 0x1002:
+        if (buf[14] == 9999) {
+            ret = sceAudiocodecGetInfo(buf, 0x1002);
+            if (ret < 0)
+                return ret;
+        }
+        return func_00000970(buf[14], buf[15], buf[17], buf[18], &buf[10]);
+    case 0x1003:
+        return 0x600;
+    case 0x1004:
+        return func_00000970(buf[12], buf[13], buf[15], buf[16], &buf[10]);
+    default:
+        return 0x807F0001;
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/audiocodec", func_000007D4);
 #endif
 
