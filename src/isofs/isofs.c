@@ -1667,7 +1667,51 @@ void *func_00002DDC(IsofsUnit *unit, s32 *outRet)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/isofs", func_00002DDC);
+void *func_00002DDC(IsofsUnit *unit, s32 *outRet)
+{
+    IsofsMgr *mgr;
+    void *buf;
+    u32 n;
+    u32 args[9];
+
+    lookupAssert(unit != NULL, D_000060FC, "sceIsofsGetRootDirectoryRecord", 0x43B);
+    if (unit == NULL)
+        return NULL;
+    n = (unit->rootDirSize > 0x800 && !(unit->rootDirSize & 0x7FF)) ? unit->rootDirSize >> 11
+        : (unit->rootDirSize > 0x800 && (unit->rootDirSize & 0x7FF)) ? (unit->rootDirSize >> 11) + 1 : 1;
+    buf = func_00000A28(unit->blockDev, unit->rootDirLbn, n);
+    if (buf != NULL) {
+        func_00000DB4(unit->blockDev, unit->rootDirLbn, n);
+        *outRet = 0;
+        return buf;
+    }
+    mgr = isofsGetMgr();
+    args[8] = 0;
+    buf = sceKernelAllocHeapMemory(mgr->fplId, n << 11);
+    if (buf == NULL) {
+        *outRet = 0x8001000C;
+        return NULL;
+    }
+    args[3] = n;
+    args[4] = n << 11;
+    args[5] = n << 11;
+    args[6] = 0;
+    args[7] = 0;
+    args[0] = 0;
+    args[1] = 0;
+    if (mgr->driveType == 2)
+        args[2] = func_0000506C(unit->rootDirLbn);
+    else
+        args[2] = unit->rootDirLbn;
+    *outRet = sceIoDevctl(unit->blockDev, 0x1E380C0, args, 0x24, buf, args[4]);
+    if (*outRet >= 0) {
+        *outRet = func_000005B0(unit->blockDev, 1, unit->rootDirLbn, buf, n);
+        if (*outRet == 0)
+            return buf;
+    }
+    SysMemForKernel_7B749390(mgr->fplId, buf);
+    return NULL;
+}
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
@@ -1712,7 +1756,25 @@ s32 func_00003A24(IsofsUnit *unit, u32 lbn, void *buf) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/isofs", func_00003A24);
+s32 func_00003A24(IsofsUnit *unit, u32 lbn, void *buf) {
+    IsofsMgr *mgr = isofsGetMgr();
+    u32 args[9];
+
+    args[1] = (FW_VERSION == 100) ? 1 : 3;
+    args[4] = 0x1000;
+    args[5] = 0x1000;
+    args[0] = 0;
+    args[3] = 2;
+    args[6] = 0;
+    args[7] = 0;
+    args[8] = 0;
+    if (mgr->driveType == 2) {
+        args[2] = func_0000506C(lbn);
+    } else {
+        args[2] = lbn;
+    }
+    return sceIoDevctl(unit->blockDev, 0x1E380C0, args, 0x24, buf, args[4]);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1881,7 +1943,29 @@ s32 func_000026E4(SceIoIob *iob, IsofsUnit *unit, SceSize size, void *buf) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 280
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_000026E4(SceIoIob *iob, IsofsUnit *unit, SceSize size, void *buf) {
+    u32 args[9];
+    IsofsFile *file;
+    s32 ret;
+
+    args[8] = 0;
+    if (iob == NULL || unit == NULL || buf == NULL)
+        return 0x80010016;
+    file = iob->i_private;
+    args[1] = 1;
+    args[0] = 0;
+    ret = sceIsofsReadFile(unit->blockDev, file, buf, size, args);
+    if (ret < 0)
+        return ret;
+    file->fpos += ret;
+    if ((u64)file->size < (u64)file->fpos)
+        file->fpos = file->size;
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/isofs", func_000026E4);
 #endif
 

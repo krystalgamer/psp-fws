@@ -966,7 +966,9 @@ INCLUDE_ASM("nonmatchings/umdman", func_00002DC0);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/umdman", func_0000272C);
+void func_0000272C(s32 v) {
+    D_0000EB80 = v;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -6536,9 +6538,41 @@ s32 sceUmdManSPKEndCmd(s32 n, void *reply, s32 a2) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/umdman", func_00005CE4);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 152
+s32 func_00005E08(void) {
+    u32 busy;
+    u32 stat;
+    u32 en;
+
+    sceSysregAtaBusClockEnable();
+    __asm__ volatile("sync");
+    busy = *(volatile u32 *)0xBDF00014;
+    en = *(volatile u32 *)0xBDF0001C;
+    stat = *(volatile u32 *)0xBDF00010;
+    if (!(en & 1) || !(stat & 0xA))
+        return 0;
+    if (busy != 0)
+        return 0x80211016;
+    while (1) {
+        *(volatile u32 *)0xBDF00014 |= 1;
+        busy = *(volatile u32 *)0xBDF00014;
+        if (busy == 0)
+            break;
+        sceKernelDelayThread(100);
+    }
+    sceAta_driver_E3E1EED7(0);
+    __asm__ volatile("sync");
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/umdman", func_00005E08);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/umdman", func_00005EAC);
 #endif
 
@@ -7191,7 +7225,11 @@ s32 func_000073D4(s32 unused, s32 *arg) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/umdman", func_0000763C);
+void func_0000763C(u32 mask) {
+    __asm__ volatile("sync");
+    *(volatile u32 *)0xBDF00028 |= mask;
+    __asm__ volatile("sync");
+}
 
 s32 func_00007660(void) {
     u8 buf[0x10];
@@ -8464,7 +8502,12 @@ s32 func_0000B5A4(const SceUmdBlock256 *src) {
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/umdman", func_0000B5A4);
+s32 func_0000B5A4(const SceUmdBlock256 *src) {
+    if (src == NULL)
+        return 0x80010016;
+    D_0000FCC0 = *src;
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201

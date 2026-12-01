@@ -48,7 +48,20 @@ u32 func_00002AC4(const char *s, u32 max) {
     return i;
 }
 
-INCLUDE_ASM("nonmatchings/reboot_002A4C", func_00002B0C);
+void *func_00002B0C(const void *s, s32 c, u32 n) {
+    const u8 *p = s;
+    u8 ch = c;
+    if (p != NULL) {
+        while (n != 0) {
+            if (*p == ch) {
+                return (void *)p;
+            }
+            p++;
+            n--;
+        }
+    }
+    return NULL;
+}
 
 INCLUDE_ASM("nonmatchings/reboot_002A4C", func_00002B44);
 #endif

@@ -548,6 +548,9 @@ extern s8 D_00027DD0[1]; /* per drive: 1 = flush after each operation */
 extern s8 D_00027DD1;
 extern s32 D_00027DD4;
 extern s32 (*D_00029730)(s32, s32, s32);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern u32 D_00029D08[1]; /* 1.50: D_00027CC4 */
+#endif
 extern s32 D_0002B084;
 extern FatmsHeapEnt D_0002B088[128];
 extern s32 D_0002B310;

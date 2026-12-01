@@ -489,6 +489,8 @@ extern u8 D_000185A4[0x200];
 extern SceNandSpareExtra D_000187A4;
 extern u8 D_000187B0[0x200];
 extern SceNandSpareExtra D_000189B0;
+extern u8 D_000189BC[];
+extern u8 D_00018BBC[];
 extern SceNandInfo D_00018BCC;
 extern u32 D_00018BD0;
 extern u32 D_00018BD4;

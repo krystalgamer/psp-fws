@@ -321,6 +321,8 @@
   "D_000187A4": "extern SceNandSpareExtra D_000187A4;",
   "D_000187B0": "extern u8 D_000187B0[0x200];",
   "D_000189B0": "extern SceNandSpareExtra D_000189B0;",
+  "D_000189BC": "extern u8 D_000189BC[];",
+  "D_00018BBC": "extern u8 D_00018BBC[];",
   "D_00018BCC": "extern SceNandInfo D_00018BCC;",
   "D_00018BD0": "extern u32 D_00018BD0;",
   "D_00018BD4": "extern u32 D_00018BD4;",

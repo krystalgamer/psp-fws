@@ -460,16 +460,19 @@ typedef struct SceHttpConn {
     u8 unk14[0x1C - 0x14];
     s32 resolver_id;        /* 0x1C */
     s32 network_errno;      /* 0x20 */
+#if FW_VERSION >= 150
+    u8 unk24_v150[8];       /* 1.50: 8 more bytes; sock_id at 0x2C */
+#endif
     s32 sock_id;            /* 0x24 */
-#if FW_VERSION != 103
+#if FW_VERSION < 103
     s32 unk28;
 #endif
     s32 status;             /* 0x2C (1.03: 0x28) */
     unsigned char *hostname; /* 0x30 (1.03: 0x2C) */
     s32 unk34;
-    s32 resolved;           /* 0x38 (1.00) cleared by sceHttpSetProxy */
-    u8 unk3C[(FW_VERSION == 103) ? 0xA4 - 0x38 : 0xA4 - 0x3C];
-    SceHttpTmpl tmpl;       /* 0xA4 */
+    s32 resolved;           /* 0x38 (1.00; 1.50: 0x3C) cleared by sceHttpSetProxy */
+    u8 unk3C[(FW_VERSION == 103) ? 0xA4 - 0x38 : (FW_VERSION >= 150) ? 0xAC - 0x40 : 0xA4 - 0x3C];
+    SceHttpTmpl tmpl;       /* 0xA4 (1.50: 0xAC) */
     struct SceNetInetSockaddrIn sin; /* 0x128 */
     struct _SceHttpRecvBuf recv_buf; /* 0x138 (devkit layout) */
     struct SceHttpConn *redirect_list; /* 0x14C */
@@ -478,7 +481,9 @@ typedef struct SceHttpConn {
     u16 port;               /* 0x158 */
     u8 unk15A[0x164 - 0x15A];
 } SceHttpConn;
+#if FW_VERSION < 150
 typedef char chk_SceHttpConn[(sizeof(SceHttpConn) == 0x164) ? 1 : -1];
+#endif
 
 /* 0x40-byte entry keyed by the MD5 of a string (func_00003E34); purpose unknown */
 typedef struct SceHttpMd5Entry {
@@ -515,6 +520,9 @@ typedef struct SceHttpReq {
     s32 pipeline_next;      /* 0x20 */
     s32 unk24;              /* 0x24 */
     s32 unk28;
+#if FW_VERSION >= 150
+    u8 unk2C_v150[8];      /* 1.50: 8 more bytes before status (0x34) */
+#endif
     s32 status;             /* 0x2C */
     u8 unk30[0x34 - 0x30];
     u32 res_header_size;    /* 0x34 */
@@ -547,7 +555,9 @@ typedef struct SceHttpReq {
     struct SceHttpReq *pre;  /* 0x17C (1.02: 0x194) */
     u8 unk180[HTTP_REQ_V(0x188, 0x1A0, 0x1A0) - HTTP_REQ_V(0x180, 0x198, 0x198)];
 } SceHttpReq;
+#if FW_VERSION < 150
 typedef char chk_SceHttpReq[(sizeof(SceHttpReq) == HTTP_REQ_V(0x188, 0x1A0, 0x1A0)) ? 1 : -1];
+#endif
 
 typedef void *(*SceHttpMallocFunction100)(SceSize size);
 typedef void (*SceHttpFreeFunction100)(void *ptr);
@@ -656,7 +666,16 @@ extern s32 D_0000F104;
 extern s32 D_0000F194;
 extern s32 D_0000F198;
 extern void **D_0000F19C;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern SceHttpMallocFuncs D_0000F1A8; /* 1.50: D_0000DCC0 */
+#endif
 extern s32 D_0000F1B4;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern s32 D_0000F1B8; /* 1.50: D_0000DD28 */
+#endif
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern struct SceHttpMd5Entry *D_0000F1BC[16]; /* 1.50: D_0000DCCC.md5_table */
+#endif
 extern s32 D_0000F1FC;
 extern s32 D_0000F590;
 extern s32 D_0001A194;
@@ -743,7 +762,7 @@ s32 func_00005748(s32);
 s32 func_00005778(s32 arg0);
 void func_00005798(SceHttpTmpl *tmpl);
 s32 func_000057E4(s32);
-s32 func_000057F8(s32);
+int func_000057F8(SceHttpReq *req);
 s32 func_0000584C(s32);
 s32 func_00005CAC(s32);
 void func_00005CD0(void *arg0, void *arg1);
@@ -753,13 +772,14 @@ s32 func_00005EF4(s32);
 int func_000060F8(SceHttpReq *req, void *buf, SceSize len, int flags);
 void *func_00006320(SceSize size);
 void func_00006380(SceHttpConn *con);
-s32 func_00006388(s32);
+void func_00006388(void *ptr);
 void func_0000646C(void *arg0, void *arg1, u32 arg2, s32 arg3);
 s32 func_0000649C(s32);
 void func_000064A8(void *arg0, void *arg1, u32 arg2, s32 arg3);
 void func_00006558(void);
 int func_00006658(SceHttpReq *req);
 void func_000073F4(SceHttpMd5Entry *entry, const char *value);
+int func_0000761C(_SceHttpReqHeaderList **header_list, const SceUChar8 *name);
 int func_0000786C(SceHttpAuth100 *auth, unsigned char *header, SceSize size);
 int func_00007918(SceHttpAuth100 *auth, unsigned char *value, SceSize len);
 s32 func_00007C58(void);
@@ -776,6 +796,7 @@ int func_0000907C(char *buf, void *list, unsigned char *path, SceSize *size, Sce
 int func_000091B0(int connection_id, int method, const unsigned char *url, SceULong64 content_length);
 int func_000092D4(unsigned char *buf, u32 size, unsigned char *hostname, unsigned char *path);
 s32 func_00009300(s32);
+int func_00009638(int target_id, SceHttpReq **dst);
 void func_000097A4(SceHttpConn *con);
 s32 func_000098F0(void);
 int func_0000992C(int connection_id, int method, const unsigned char *path, SceULong64 content_length);
@@ -788,11 +809,13 @@ void func_0000A08C(s32 arg0);
 s32 func_0000A0C0();
 s32 func_0000A370(s32);
 s32 func_0000A4B4(s32);
+int func_0000A584(int target_id, SceHttpConn **dst);
 s32 func_0000A73C(void);
 s32 func_0000A774(s32, s32, s32);
 s32 func_0000A9B0(s32);
 M2C_UNK func_0000AA9C(s32);
 void func_0000AAAC(void *arg0);
+int func_0000AB3C(int target_id, SceHttpTmpl **dst);
 s32 func_0000AE54(s32);
 s32 func_0000AF34(void);
 s32 func_0000B2C0(s32);
@@ -822,9 +845,11 @@ char *func_0000C0AC(const char *s, int c) LIBSYM_strchr;
 char *func_0000C0DC(char *dst, const char *src) LIBSYM_strcpy;
 s32 func_0000C114(s32, s32, s32);
 void func_0000C1F0(_SceHttpReqHeaderList *list);
+SceSize func_0000C26C(SceHttpReq *req, char *header, unsigned short calc_only);
 int func_0000C2F0(int c);
-void func_0000CD48(void);
-void func_0000CD64(void);
+int func_0000C9A0(SceHttpReq *request);
+s32 func_0000CD48(void); /* 1.50: sceKernelCpuSuspendIntr wrapper */
+void func_0000CD64(s32 intr); /* 1.50: sceKernelCpuResumeIntr wrapper */
 void func_0000CD80(void);
 void func_0000CD9C(void);
 void func_0000CDB8(void);
