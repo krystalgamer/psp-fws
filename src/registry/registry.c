@@ -2196,7 +2196,7 @@ s32 func_00005608(SceRegCatData *d, const char *name)
     memset(e, 0, 0x20);
     e->type = 2;
     memcpy(e->name, name, strlen(name));
-    ((u8 *)d)[0xE + d->numEntries / 8] |= 1 << (7 - d->numEntries % 8);
+    d->bitmap[d->numEntries / 8] |= 1 << (7 - d->numEntries % 8);
     d->unk6--;
     d->numEntries++;
     return 0;
@@ -2247,7 +2247,7 @@ void *func_000059A0(SceRegCatData *d, s32 size, s32 *pos, s32 *num)
         for (j = 0; j < n; j++) {
             k = d->unkA - j;
             bit = 7 - k % 8;
-            ((u8 *)d)[0xE + k / 8] |= 1 << bit;
+            d->bitmap[k / 8] |= 1 << bit;
         }
         d->unkA -= n;
         *pos = k;

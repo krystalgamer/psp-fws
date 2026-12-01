@@ -12,18 +12,18 @@ typedef struct {
     } runs[4];
 } SceRegBlockRuns;
 
-/* header of a category's data (system.dreg), key entries follow at 0x20 */
+/* header of a category's data (system.dreg), 0x20 bytes, the 0x20-byte key entries follow
+   (entry 0 is this header) */
 typedef struct __attribute__((packed)) SceRegCatData {
-    u8 unk0[6];
-    u16 unk6;           /* 0x06: free key slots? (checked when the category has unkC == 4) */
+    u16 lastEntry;      /* 0x00: numBlocks * 16 - 1 */
+    u16 numBlocks;      /* 0x02: 512-byte blocks */
+    u16 size;           /* 0x04: numBlocks * 32 */
+    u16 unk6;           /* 0x06: free key slots */
     u16 numEntries;     /* 0x08 */
-    u16 unkA;           /* 0x0A */
+    u16 unkA;           /* 0x0A: last free entry (allocated downwards) */
     u16 numKeys;        /* 0x0C */
-    u16 unkE;           /* 0x0E */
-    u32 unk10;          /* 0x10 */
-    u32 freeBlocks;     /* 0x14 */
-    u32 unk18;          /* 0x18 */
-    u32 bitmapOffset;   /* 0x1C */
+    u8 bitmap[8];       /* 0x0E: used entries, MSB first */
+    u8 unk16[10];       /* 0x16 */
 } SceRegCatData;
 
 /* open-category list node */
@@ -149,6 +149,7 @@ s32 func_00002948(s32 index, SceRegIregHeader *hdr, s32 parentIdx, s32 idx, cons
 s32 func_00002B18(SceRegIregHeader *hdr, s32 *block);
 s32 func_00002C3C(const char *path, char *parent, char *name);
 s32 func_00002F10(s32 created, SceRegHive *h, SceRegIndexEntry *cat);
+s32 func_00003070(s32 numBlocks, SceRegOpenCat **out);
 s32 func_000046A8(SceRegIndexEntry *cat, const char *name);
 s32 func_00004778(SceRegIndexEntry *cat, const char *name);
 s32 func_00004AF0(SceRegIndexEntry *cat, const char *name);
