@@ -273,7 +273,10 @@ public:
 /* dtor still asm/m2c (not trivial) */
 class Class_000250E0 {
 public:
+    Class_000250E0();
     virtual ~Class_000250E0();
+    void Init() __asm__("func_00008E24");
+    void Clear() __asm__("func_00008E40");
 };
 #endif
 
@@ -1699,7 +1702,6 @@ void _ZN14Class_00024FC8C1Eii(M2C_UNK **arg0, s32 arg1, s32 arg2);
 void _ZN14Class_00024FC8C2Eii(M2C_UNK **arg0, s32 arg1, s32 arg2);
 void _ZN14Class_000250E0D0Ev(M2C_UNK **arg0);
 void _ZN14Class_000250E0D1Ev(M2C_UNK **arg0);
-void _ZN14Class_000250E0D2Ev(M2C_UNK **arg0);
 void _ZN14Class_000250F0D0Ev(s32 **arg0);
 void _ZN14Class_000250F0D1Ev(M2C_UNK **arg0);
 M2C_UNK _ZN14Class_000250F0D2Ev(M2C_UNK);
@@ -1971,9 +1973,6 @@ s32 func_00008754(void *arg0, s32 arg1);
 #if FW_VERSION == 100
 s32 func_00008A68(void *arg0, u32 arg1);
 #endif
-void func_00008D4C(s32 **arg0);
-void func_00008D74(M2C_UNK **arg0);
-void func_00008D9C(M2C_UNK **arg0);
 s32 func_00008E24(s32);
 s32 func_00008E40(s32 arg0);
 s32 func_00008E9C(s32, s32, s32);
@@ -1994,7 +1993,6 @@ s32 func_00009910(void);
 s32 func_0000998C(s32 arg0);
 s32 func_000099E8(s32 arg0);
 s32 func_00009AEC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_00009B04(s32 **arg0);
 void func_00009C84(M2C_UNK **arg0);
 void func_00009C94(M2C_UNK **arg0);
 void func_00009EFC(void *arg0, s32 arg1);
@@ -2007,7 +2005,6 @@ s32 func_0000A290(s32 arg0);
 void func_0000A2E0(void *arg0);
 s32 func_0000A378(void *arg0, u32 arg1);
 void func_0000A428(void *arg0);
-void func_0000A610(s32 **arg0);
 void func_0000A8E8(void *arg0);
 void func_0000A930(void);
 void func_0000A938(void);
@@ -2155,12 +2152,9 @@ void func_00011150(s32 arg0);
 void func_000112D4(M2C_UNK **arg0);
 void func_000112FC(M2C_UNK **arg0);
 s32 func_00011324(s32);
-void func_0001134C(s32 **arg0);
-void func_00011374(s32 **arg0);
 M2C_UNK func_000113AC(s32);
 M2C_UNK func_000113C4(s32);
 s32 func_00011584(s32, s32, s32, s32, s32);
-void func_000116F0(M2C_UNK **arg0);
 s32 func_000117A8(s32);
 void func_00011968(M2C_UNK **arg0);
 void func_00011978(M2C_UNK **arg0);
