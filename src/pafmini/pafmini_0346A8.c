@@ -800,9 +800,37 @@ s32 _ZN3paf8PhAppear18SetShadowBlendModeEi(s32 arg0) {
     D_000E093C = arg0;
     return temp_v0;
 }
+#else
+int paf::PhSRender::SetStyle(int id, int v) {
+    u32 *p8 = (u32 *) ((u8 *) this + 8);
+    u32 *pC = (u32 *) ((u8 *) this + 0xC);
+
+    int r = -1;
+
+    if (id < 12) {
+        switch (id) {
+        case 6:
+            *p8 = (*p8 & 0xFFFF0000) | v;
+            break;
+        case 7:
+            *pC = (*pC & ~0xFF) | v;
+            break;
+        case 8:
+            *pC = (*pC & 0xFFFF00FF) | (v << 8);
+            break;
+        case 9:
+            *pC = (*pC & 0xFFFF) | (v << 16);
+            break;
+        }
+        r = 0;
+    }
+    return r;
+}
 #endif
 
+#if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf9PhSRender8SetStyleEii);
+#endif
 
 s32 paf::PhSRender::SetStyle(int cxxp1, bool cxxp2) {
     return -1;
