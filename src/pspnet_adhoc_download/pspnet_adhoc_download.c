@@ -308,7 +308,22 @@ void *func_00001CC8(const u8 *mac)
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00001CC8);
 #endif
 
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00001D24);
+typedef struct DlNode {
+    struct DlNode *next;
+} DlNode;
+
+void func_00001D24(DlNode *n) {
+    DlNode *p;
+
+    if (D_00003D64 == NULL) {
+        D_00003D64 = n;
+    } else {
+        for (p = D_00003D64; p->next != NULL; p = p->next)
+            ;
+        p->next = n;
+    }
+    n->next = NULL;
+}
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00001D68);
 
