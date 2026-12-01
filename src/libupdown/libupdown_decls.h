@@ -66,6 +66,7 @@ extern s32 D_000037C1;
 extern s32 D_00003854;
 extern M2C_UNK D_00003A98;
 extern s32 D_00003AC0;
+extern s32 D_00004718;
 
 s32 func_00000550(u8 x);
 M2C_UNK func_00000564(s32);

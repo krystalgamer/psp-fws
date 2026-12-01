@@ -512,7 +512,7 @@ INCLUDE_ASM("nonmatchings/libupdown", sceUpdateDownloadEnd);
 
 INCLUDE_ASM("nonmatchings/libupdown", sceUpdateDownloadConnectServer);
 
-#if FW_VERSION < 103
+#if FW_VERSION < 201
 s32 sceUpdateDownloadReadData(void *buf, u32 size, s32 *read)
 {
     s32 ret;
@@ -525,6 +525,11 @@ s32 sceUpdateDownloadReadData(void *buf, u32 size, s32 *read)
         if (func_000018A0() == 1)
             ret = 0x805F0006;
     }
+#if FW_VERSION >= 103
+    if (D_00004718 == 1 && ret == (s32)0x805F000F)
+        ret = 0x805F000E;
+    D_00004718 = 0;
+#endif
     return ret;
 }
 #else
