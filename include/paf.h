@@ -39,6 +39,9 @@ public:
 
 namespace paf {
 
+class SurfaceCLUT;
+template <class T> class SurfaceRCPtr;
+
 /* reference-counted surface (texture image): refCount at +4, virtual dtor */
 class Surface {
 public:
@@ -49,6 +52,7 @@ public:
     int Unlock();
     enum PageMode {};
     s32 GetActivePage(paf::Surface::PageMode) const;
+    int AttachCLUT(paf::SurfaceRCPtr<paf::SurfaceCLUT> const&);
 };
 
 /* intrusive smart pointer; the destructor releases inline, the constructor,
@@ -147,7 +151,9 @@ public:
 
     /* layout checked for 1.00-1.52 only */
     u8 unk0[0x38 + PAF_P4_150];
-    u8 interfaces[0x1CC - 0x38];    /* map<int, void *> (paf.prx func_0000CA4C = operator[] in 1.00) */
+    u8 interfaces[0x50 - 0x38];     /* map<int, void *> (paf.prx func_0000CA4C = operator[] in 1.00) */
+    s32 resource;                   /* 0x50 (1.00): PAF_Resource handle */
+    u8 unk54[0x1CC - 0x54];
     s32 drawPriority;               /* 0x1CC (1.00), 0x1D0 (1.50) */
 };
 

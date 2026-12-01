@@ -321,11 +321,24 @@ INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011D414);
 
 #if FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C3C98);
+
+int paf::Surface::AttachCLUT(paf::SurfaceRCPtr<paf::SurfaceCLUT> const &clut) {
+    int r = 0x66;
+    paf::SurfaceCLUT *p = clut.ptr;
+
+    if (p) {
+        func_0000C934((s32) ((u8 *) this + 0x70), (M2C_UNK) p);
+        r = 0;
+    }
+    return r;
+}
+#endif
+
+#if FW_VERSION == 282
+INCLUDE_ASM("nonmatchings/paf_11BFC0", _ZN3paf7Surface10AttachCLUTERKNS_12SurfaceRCPtrINS_11SurfaceCLUTEEE);
 #endif
 
 #if FW_VERSION < 270 || FW_VERSION == 282
-INCLUDE_ASM("nonmatchings/paf_11BFC0", _ZN3paf7Surface10AttachCLUTERKNS_12SurfaceRCPtrINS_11SurfaceCLUTEEE);
-
 void func_0011D4E8(s32 arg0) {
     func_0000C934(arg0 + (0x70 + LAYOUT_282_M16), 0);
 }
