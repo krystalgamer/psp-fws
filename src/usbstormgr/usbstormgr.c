@@ -250,7 +250,38 @@ INCLUDE_ASM("nonmatchings/usbstormgr", func_00000A78);
 
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00000C30);
 
+#if FW_VERSION < 152
+s32 func_00000E74(void *arg0, u8 *sense)
+{
+    UsbstormgrState *s = (UsbstormgrState *)&D_00004B00;
+    u8 *buf = *(u8 **)&s->unk3C[8];
+    s32 ret;
+
+    ret = func_00000170(arg0, (void *)sense, 0xBF);
+    if (ret < 0)
+        return ret;
+    ret = func_000001CC(arg0, (void *)sense, 8);
+    if (ret < 0)
+        return ret;
+    if (s->flags & 1) {
+        sense[1] = 5;
+        sense[2] = 0x55;
+        sense[3] = 0;
+        return -1;
+    }
+    s->flags |= 1;
+    buf[0] = 0;
+    buf[1] = 6;
+    memset(buf + 2, 0, 5);
+    buf[7] = (u8)s->unk5C << 6;
+    ret = func_000004E0((s32)buf, 8);
+    if (ret < 0)
+        return ret;
+    return func_00000204(sense);
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00000E74);
+#endif
 
 #if FW_VERSION < 152
 s32 func_00000F68(struct Unk_func_0000019C_0 *arg0, struct Unk_func_0000019C_1 *arg1)
