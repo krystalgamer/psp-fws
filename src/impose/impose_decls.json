@@ -27,7 +27,7 @@
   "func_00003658": "void func_00003658(s32 arg0);",
   "func_0000367C": "void func_0000367C(s32 arg0, s32 arg1);",
   "func_000036A8": "void func_000036A8(s32 arg0, s32 arg1);",
-  "func_000043F8": "s32 func_000043F8(s32, s32);",
+  "func_000043F8": "void func_000043F8(s32 set, u32 mask);",
   "func_000044B8": "s32 func_000044B8(s32);",
   "func_0000478C": "s32 func_0000478C(s32);",
   "func_000047EC": "s32 func_000047EC(s32, s32);",

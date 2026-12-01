@@ -1223,7 +1223,23 @@ s32 sceImposeSetUMDPopup(s32 arg0) {
     func_000043F8(arg0 ^ 1, 2);
     return 0;
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceImposeGetUMDPopup(void) {
+    u32 oldK1 = shiftK1Noreorder();
+    s32 intr;
+    s32 ret;
+
+    intr = sceKernelCpuSuspendIntr();
+    ret = (((u32)G_IMPOSE->unk58_150_0 >> 1) ^ 1) & 1;
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/impose", sceImposeGetUMDPopup);
 #endif
 
@@ -2544,7 +2560,23 @@ INCLUDE_RODATA("nonmatchings/impose", D_0000F4BC);
 INCLUDE_ASM("nonmatchings/impose", func_000042F0);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_000043F8(s32 set, u32 mask) {
+    u32 oldK1 = shiftK1Noreorder();
+    s32 intr;
+
+    intr = sceKernelCpuSuspendIntr();
+    if (set == 0) {
+        G_IMPOSE->unk58_150_0 &= ~mask;
+    } else {
+        G_IMPOSE->unk58_150_0 |= mask;
+    }
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/impose", func_000043F8);
 #endif
 

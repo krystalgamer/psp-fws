@@ -171,7 +171,7 @@ void func_000035EC(s32 arg0);
 void func_00003658(s32 arg0);
 void func_0000367C(s32 arg0, s32 arg1);
 void func_000036A8(s32 arg0, s32 arg1);
-s32 func_000043F8(s32, s32);
+void func_000043F8(s32 set, u32 mask);
 s32 func_000044B8(s32);
 s32 func_0000478C(s32);
 s32 func_000047EC(s32, s32);
