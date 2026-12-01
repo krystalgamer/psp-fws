@@ -467,14 +467,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_00063FA0 is data (vptr = label - 8 + 8) */
-class Class_00063FA0 : public paf::PhWidget {
-public:
-    virtual ~Class_00063FA0();
-};
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV14Class_00064118 is data (vptr = label - 8 + 8) */
 class Class_00064118 {
 public:
@@ -3625,6 +3617,27 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* an array of VArrElem (template instance; real class unknown) */
+class Arr_000208C0 {
+public:
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    ~Arr_000208C0();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00063FA0 is data (vptr = label - 8 + 8) */
+class Class_00063FA0 : public paf::PhWidget {
+public:
+    u8 pad4[0x32C];
+    Arr_000208C0 unk330;
+    virtual ~Class_00063FA0();
+};
+#endif
+
+#ifdef __cplusplus
 /* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
 class VStr {
 public:
@@ -3657,6 +3670,7 @@ typedef void (*func_ptr)(void);
 typedef struct Arr_0000F1BC Arr_0000F1BC;
 typedef struct Arr_00019414 Arr_00019414;
 typedef struct Arr_00019454 Arr_00019454;
+typedef struct Arr_000208C0 Arr_000208C0;
 typedef struct Class_00047050 Class_00047050;
 typedef struct Class_00047120 Class_00047120;
 typedef struct Class_00047548 Class_00047548;
@@ -3840,6 +3854,9 @@ struct Arr_00019414 {
     void *vptr;
 };
 struct Arr_00019454 {
+    void *vptr;
+};
+struct Arr_000208C0 {
     void *vptr;
 };
 struct Class_00047050 {
@@ -5689,7 +5706,6 @@ s32 func_00020700(struct Unk_func_00008CB4_0 *arg0);
 void func_00020808(s32 **arg0);
 void func_00020844(s32 **arg0);
 s32 func_000208B4(void);
-s32 func_000208C0(s32);
 void func_0002098C(struct Unk_func_0002098C_0 *arg0, s32 arg1);
 void func_000209B4(s32 arg0, s32 arg1, s32 arg2);
 void func_000209D0(s32 arg0, s32 arg1, float farg0);

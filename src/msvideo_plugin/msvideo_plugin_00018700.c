@@ -1411,7 +1411,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0002064C);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00020740);
 
 Class_00063FA0::~Class_00063FA0() {
-    func_000208C0((s32) ((u8 *) this + 0x330));
 }
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00020888);
@@ -1430,7 +1429,16 @@ s32 func_000208B4(void) {
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_000208C0);
+Arr_000208C0::~Arr_000208C0() {
+    VArrElem *p = this->data;
+
+    if (p != NULL) {
+        for (s32 i = this->count - 1; i >= 0; i--) {
+            p[i].~VArrElem();
+        }
+        sce_paf_private_free2(p);
+    }
+}
 #endif
 
 #if FW_VERSION < 201
