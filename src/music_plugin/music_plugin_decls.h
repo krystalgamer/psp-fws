@@ -2292,6 +2292,20 @@ public:
 #define LAYOUT_201_P4 0
 #endif
 
+/* reply of a music RPC request handler (cleared, filled by the handler, sent back by func_0001F4A4) */
+typedef struct MusicRpcRes {
+    u8 unk0[0x8];
+    s32 unk8;
+    u8 unkC[0x14];
+    s32 unk20;
+    u8 unk24[0x8];
+    s32 unk2C;
+    s32 unk30;
+    s32 unk34;
+    u8 unk38[0x10];
+} MusicRpcRes;
+typedef char chk_MusicRpcRes[(sizeof(MusicRpcRes) == 0x48) ? 1 : -1];
+
 #ifdef __cplusplus
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
 class Str_000012C0 {
@@ -4846,27 +4860,49 @@ void func_0001F390(void);
 s32 func_0001F400(s32, s32);
 void func_0001F480(void);
 void func_0001F4A0(void);
+void func_0001F4A4(MusicRpcRes *res, s32 code);
 void func_0001F508(M2C_UNK **arg0);
 void func_0001F5C4(void);
 s32 func_0001F5CC(s32, s32);
+void func_0001F5FC(void);
 void func_0001F5FC_v152(void);
 s32 func_0001F654(s32 arg0);
 s32 func_0001F680(s32 arg0);
 s32 func_0001F6AC(s32 arg0);
+void func_0001F6D8(void);
+void func_0001F71C(s32 msg);
+void func_0001F754(s32 msg);
 void func_0001F820(void *arg0);
 void func_0001F840(void);
 void func_0001F848(void);
 s32 func_0001F85C(s32);
+void func_0001F8B4(s32 msg);
 s32 func_0001F910(void *arg0);
 s32 func_0001F918(void *arg0);
 void func_0001F960(void *arg0);
 void func_0001F988(void);
 s32 func_0001F99C(s32);
+void func_0001F9F8(s32 msg);
+void func_0001FA30(s32 msg);
+void func_0001FA68(s32 msg);
+void func_0001FB6C(s32 msg);
+void func_0001FBC0(s32 msg);
+void func_0001FBF8(s32 msg);
+void func_0001FC30(s32 msg);
+void func_0001FC68(s32 msg);
 s32 func_0001FCBC(s32 arg0);
+void func_0001FD60(s32 msg);
+void func_0001FDF4(s32 msg);
+void func_0001FE6C(s32 msg);
+void func_0001FEA4(s32 msg);
+void func_0001FEF8(void);
 void func_0001FF0C(void);
+s32 func_0001FF14(s32 msg);
+void func_0001FF84(s32 msg);
 s32 func_000200D0(void);
 s32 func_000200D8(void);
 void func_000201D0(s32 arg0);
+s32 func_000201EC(s32 usec);
 s32 func_00020400(s32 *arg0);
 M2C_UNK func_0002088C(s32);
 M2C_UNK func_000208E8(s32, M2C_UNK);
@@ -5079,6 +5115,29 @@ M2C_UNK func_0002DDA8(s32, void *, void *, void *);
 s32 func_0002DDE0(void);
 void func_0002DDE8(void);
 s32 func_0002DE04(s32 arg0);
+void func_0002DE20(MusicRpcRes *res);
+void func_0002DE58(MusicRpcRes *res);
+void func_0002DE90(MusicRpcRes *);
+void func_0002DEC8(s32, s32, s32, MusicRpcRes *);
+void func_0002DF30(s32, s32, s32, MusicRpcRes *);
+void func_0002DF9C(s32, s32, MusicRpcRes *);
+void func_0002E038(MusicRpcRes *);
+void func_0002E078(MusicRpcRes *);
+void func_0002E0B8(s32, s32, MusicRpcRes *);
+void func_0002E128(s32, MusicRpcRes *);
+void func_0002E170(s32, MusicRpcRes *);
+void func_0002E1B8(MusicRpcRes *);
+void func_0002E1F0(MusicRpcRes *);
+void func_0002E228(MusicRpcRes *);
+void func_0002E260(s32, MusicRpcRes *);
+void func_0002E2A8(s32, MusicRpcRes *);
+void func_0002E2F4(s32, s32, s32, MusicRpcRes *);
+void func_0002E360(s32, s32, MusicRpcRes *);
+s32 func_0002E3BC(s32, MusicRpcRes *);
+void func_0002E404(MusicRpcRes *res);
+void func_0002E494(MusicRpcRes *);
+void func_0002E4CC(MusicRpcRes *);
+void func_0002E504(s32, MusicRpcRes *);
 s32 func_0002E54C(void);
 s32 func_0002E558(s32 arg0);
 s32 func_0002E5EC(s32, s32);
