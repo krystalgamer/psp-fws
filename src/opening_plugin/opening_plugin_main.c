@@ -95,6 +95,7 @@ INCLUDE_ASM("nonmatchings/opening_plugin_main", func_000005A0);
 
 #if FW_VERSION == 100
 // symbol: func_00000570
+
 void func_00000570(void) {
     s32 flags;
     s32 cur;
@@ -123,17 +124,59 @@ void func_00000570(void) {
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000570);
 #endif
 
+#if FW_VERSION < 271
+void func_00000630(void) {
+    D_00001780 &= ~1;
+    func_00000570();
+}
+#else
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000630);
+#endif
 
+#if FW_VERSION < 271
+void func_00000658(void) {
+    D_00001780 &= ~0x80;
+    func_00000570();
+}
+#else
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000658);
+#endif
 
+#if FW_VERSION < 271
+void func_00000680(void) {
+    D_00001780 &= ~0x2;
+    func_00000570();
+}
+#else
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000680);
+#endif
 
+#if FW_VERSION < 271
+void func_000006A8(void) {
+    D_00001780 &= ~0x4;
+    func_00000570();
+}
+#else
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_000006A8);
+#endif
 
+#if FW_VERSION < 271
+void func_000006D0(void) {
+    D_00001780 &= ~0x8;
+    func_00000570();
+}
+#else
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_000006D0);
+#endif
 
+#if FW_VERSION < 271
+void func_000006F8(void) {
+    D_00001780 &= ~0x40;
+    func_00000570();
+}
+#else
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_000006F8);
+#endif
 
 #if FW_VERSION == 100
 // symbol: func_00000720
@@ -533,7 +576,10 @@ INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000A8C);
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000B60);
 #endif
 
-INCLUDE_ASM("nonmatchings/opening_plugin_main", func_000009FC);
+void func_000009FC(s32 arg0) {
+    D_000017F8 |= arg0;
+    func_00000570();
+}
 
 #if FW_VERSION < 282
 void func_000009C0(s32 arg0) {
