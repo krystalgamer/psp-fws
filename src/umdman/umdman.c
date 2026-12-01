@@ -6298,7 +6298,7 @@ s32 func_00004EFC(s32 id, s32 stat) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 152
+#if FW_VERSION == 151
 s32 sceUmdExecSetCDSpeedCmd(SceUmdDrive *drive, void *param) {
     volatile SceAtaCmdState state;
     s32 stat;
@@ -6341,7 +6341,7 @@ end:
 INCLUDE_ASM("nonmatchings/umdman", sceUmdExecSetCDSpeedCmd);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/umdman", sceUmdExecSetStreamingCmd);
 
 s32 sceUmdExecAdjustDataCmd(s32 cmd, SceUmdDrive *drive, u16 *param, void *buf) {
@@ -6421,6 +6421,7 @@ INCLUDE_ASM("nonmatchings/umdman", func_0000551C);
 INCLUDE_ASM("nonmatchings/umdman", func_0000567C);
 #endif
 
+#if FW_VERSION != 150
 INCLUDE_ASM("nonmatchings/umdman", func_000053F0);
 
 INCLUDE_ASM("nonmatchings/umdman", func_000055F4);
@@ -6437,6 +6438,7 @@ s32 func_000058D8(void) {
     }
     return 0;
 }
+#endif
 
 #if FW_VERSION < 150
 s32 func_000087C4(u32 *out)
@@ -6464,7 +6466,7 @@ ok:
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/umdman", func_000087C4);
 #endif
 
@@ -6615,11 +6617,11 @@ s32 sceUmdManSPKEndCmd(s32 n, void *reply, s32 a2) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/umdman", func_00005CE4);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 152
+#if FW_VERSION == 151
 s32 func_00005E08(void) {
     u32 busy;
     u32 stat;
@@ -6651,7 +6653,7 @@ s32 func_00005E08(void) {
 INCLUDE_ASM("nonmatchings/umdman", func_00005E08);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/umdman", func_00005EAC);
 #endif
 
@@ -6665,6 +6667,7 @@ INCLUDE_ASM("nonmatchings/umdman", func_00005AC0);
 INCLUDE_ASM("nonmatchings/umdman", func_00005B6C);
 #endif
 
+#if FW_VERSION != 150
 u32 func_00005BD0(void) {
     u32 v;
 
@@ -6687,12 +6690,13 @@ void func_00005F0C(u32 *out) {
     *out = *(volatile u32 *)0xBDF00020;
     __asm__ volatile("sync");
 }
+#endif
 
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManSPKSetupCmd);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/umdman", func_0000625C);
 #endif
 
@@ -6702,7 +6706,7 @@ INCLUDE_ASM("nonmatchings/umdman", func_00006598);
 INCLUDE_ASM("nonmatchings/umdman", func_000066A8);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 150 || FW_VERSION == 151
 INCLUDE_ASM("nonmatchings/umdman", func_00008F0C);
 
 s32 func_00009018(u32 a0, SceUmdSpkParam *param) {
@@ -6743,10 +6747,12 @@ INCLUDE_ASM("nonmatchings/umdman", func_0000606C);
 INCLUDE_ASM("nonmatchings/umdman", func_0000617C);
 #endif
 
+#if FW_VERSION != 150
 s32 func_00006250(s32 *p) {
     func_00005CBC(p[0], p[6], p[1], p[7], p[2], p[8], p[3], p[9], p[4], p[10], p[5], p[11]);
     return 0;
 }
+#endif
 
 #if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/umdman", func_000067DC);
@@ -6756,7 +6762,7 @@ INCLUDE_ASM("nonmatchings/umdman", func_000068B0);
 INCLUDE_ASM("nonmatchings/umdman", func_00006968);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 150 || FW_VERSION == 151
 s32 func_00009138(u32 a0, SceUmdSpkParam *param) {
     u32 addr0 = (u32)param->addr[0];
     u32 len0 = param->len[0];
@@ -6815,7 +6821,7 @@ s32 func_000091F8(SceUmdSpkParam *param) {
 INCLUDE_ASM("nonmatchings/umdman", func_000092A4);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/umdman", func_000067F8);
 
 INCLUDE_ASM("nonmatchings/umdman", func_00006A84);
@@ -6823,7 +6829,7 @@ INCLUDE_ASM("nonmatchings/umdman", func_00006A84);
 INCLUDE_ASM("nonmatchings/umdman", func_00006B08);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 152
+#if FW_VERSION == 151
 s32 func_00006BB8(void) {
     u8 buf[0x20];
     u8 reply[0x10];
@@ -6853,11 +6859,11 @@ INCLUDE_ASM("nonmatchings/umdman", func_00006BB8);
 INCLUDE_ASM("nonmatchings/umdman", func_00006F84);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 152
+#if FW_VERSION == 151
 INCLUDE_ASM("nonmatchings/umdman", func_00006C68);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/umdman", func_00006E30);
 #endif
 
@@ -7046,7 +7052,7 @@ s32 func_00006CE0(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 func_00006CE0(void) {
     u8 reply[0x10];
     s32 ret;
@@ -7094,7 +7100,9 @@ s32 func_00006D58(void) {
 M2C_UNK *func_00006D60(void) {
     return &D_00012C80;
 }
-#else
+#endif
+
+#if FW_VERSION < 150 || (FW_VERSION >= 151 && FW_VERSION < 201)
 M2C_UNK *func_00006D6C(void) {
     return &D_00012CC0;
 }
@@ -7102,7 +7110,9 @@ M2C_UNK *func_00006D6C(void) {
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/umdman", func_00006D6C);
-#else
+#endif
+
+#if FW_VERSION < 150 || (FW_VERSION >= 151 && FW_VERSION < 201)
 M2C_UNK *func_0000995C(void) {
     return &D_0000EBF0;
 }
@@ -7142,7 +7152,7 @@ void func_0000AD58(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/umdman", func_00006F58);
 
 void func_00007328(s32 arg0) {
@@ -7176,9 +7186,11 @@ void func_00007148(s32 arg0) {
 }
 #endif
 
+#if FW_VERSION != 150
 INCLUDE_ASM("nonmatchings/umdman", func_00007184);
+#endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 150 || (FW_VERSION >= 151 && FW_VERSION < 201)
 s32 func_00009D24(void) {
     s32 var_v0;
 
@@ -7291,7 +7303,7 @@ s32 func_000073D4(s32 unused, s32 *arg) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 func_000073D4(s32 unused, s32 *arg) {
     void *sp0;
     u32 sp4;
@@ -7327,7 +7339,7 @@ s32 func_000073D4(s32 unused, s32 *arg) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 void func_0000763C(u32 mask) {
     __asm__ volatile("sync");
     *(volatile u32 *)0xBDF00028 |= mask;
@@ -7374,7 +7386,7 @@ s32 func_00007BE8(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 152
+#if FW_VERSION == 151
 INCLUDE_ASM("nonmatchings/umdman", func_000076F8);
 
 s32 func_00007894(void) {
@@ -7462,7 +7474,9 @@ void func_000074F4(void) {
 }
 
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManSPKRestart);
-#else
+#endif
+
+#if FW_VERSION < 150 || (FW_VERSION >= 151 && FW_VERSION < 201)
 s32 func_000076B4(void) {
     return 0;
 }
@@ -7500,6 +7514,7 @@ s32 func_000079A4(void) {
 }
 #endif
 
+#if FW_VERSION != 150
 s32 *sceUmdManSPKGetMKI(void) {
     return &D_00012D00;
 }
@@ -7532,8 +7547,9 @@ u32 func_00007A1C(void) {
     __asm__ volatile("sync");
     return *(volatile u32 *)0xBDF00004;
 }
+#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/umdman", func_00007954);
 #endif
 
@@ -7552,7 +7568,7 @@ s32 func_0000A084(void) {
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 150 || FW_VERSION == 151
 s32 func_0000A0B4(u32 addr0, u32 len0, u32 addr1, u32 len1, u32 addr2, u32 len2, u32 addr3, u32 len3) {
     __asm__ volatile("sync");
     *(volatile u32 *)0xBDF00040 = __builtin_allegrex_ext(addr0, 0, 29);
@@ -7577,6 +7593,7 @@ INCLUDE_ASM("nonmatchings/umdman", func_00007A30);
 INCLUDE_ASM("nonmatchings/umdman", func_00007A58);
 #endif
 
+#if FW_VERSION != 150
 void func_00007AF0(u32 v) {
     __asm__ volatile("sync");
     *(volatile u32 *)0xBDF00028 = v & 0xFFFF;
@@ -7598,8 +7615,9 @@ s32 func_00007B48(void) {
     __asm__ volatile("sync");
     return *(volatile s32 *)0xBDF000B8;
 }
+#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 func_00007A74(void) {
     s32 ret = func_000057C0();
 
@@ -7658,6 +7676,7 @@ s32 func_00007B5C(void) {
 }
 #endif
 
+#if FW_VERSION != 150
 s32 func_00007B94(void) {
     s32 temp_s0;
 
@@ -7665,28 +7684,34 @@ s32 func_00007B94(void) {
     sceKernelDeleteSema(D_00012C10);
     return temp_s0;
 }
+#endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 150 || (FW_VERSION >= 151 && FW_VERSION < 201)
 void func_00007BC8(u32 *src, u32 size) {
     u32 i;
 
     for (i = 0; i < size / 4; i++)
         D_00012CC0[i] = src[i];
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/umdman", func_00007BC8);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 150 || (FW_VERSION >= 151 && FW_VERSION < 201)
 void func_0000A2B8(s32 arg0, s32 arg1) {
     func_00007F24(arg0, arg1);
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 void func_00007C08(s32 arg0, s32 arg1) {
     func_00007F24(arg0, arg1);
 }
 #endif
 
+#if FW_VERSION != 150
 M2C_UNK *func_00007C24(void) {
     return &D_00012C20;
 }
@@ -7700,6 +7725,7 @@ void func_00007C3C(u32 v) {
     *(volatile u32 *)0xBDF00094 = v & 1;
     __asm__ volatile("sync");
 }
+#endif
 
 #if FW_VERSION == 152
 s32 func_00007ED4(void) {
@@ -7707,13 +7733,13 @@ s32 func_00007ED4(void) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 150 || (FW_VERSION >= 151 && FW_VERSION < 201)
 s32 func_0000A30C(void) {
     return D_0000EC40;
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 void func_00007B80(u32 mask) {
     __asm__ volatile("sync");
     *(volatile u32 *)0xBDF0002C |= mask;
@@ -7729,7 +7755,7 @@ void sceUmdManSPKDisableIntr(u32 mask) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 150 || (FW_VERSION >= 151 && FW_VERSION < 201)
 void func_0000A33C(void) {
     sceKernelWaitSema(D_00012C10, 1, NULL);
 }
@@ -7737,7 +7763,9 @@ void func_0000A33C(void) {
 void func_0000A364(void) {
     sceKernelSignalSema(D_00012C10, 1);
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 void func_00007C5C(void) {
     func_00006D6C();
 }
@@ -7761,11 +7789,11 @@ void func_00007CD0(void) {
 }
 #endif
 
+#if FW_VERSION != 150
 INCLUDE_ASM("nonmatchings/umdman", func_00007CF4);
 
 INCLUDE_ASM("nonmatchings/umdman", func_00007DC0);
 
-#if FW_VERSION != 150
 s32 func_00007E38(s32 a, s32 b)
 {
     s32 *p = &D_00012D00;
@@ -7775,8 +7803,6 @@ s32 func_00007E38(s32 a, s32 b)
         r = 0;
     return r;
 }
-#else
-INCLUDE_ASM("nonmatchings/umdman", func_00007E38);
 #endif
 
 #if FW_VERSION == 152
@@ -7826,7 +7852,9 @@ s32 func_00007F24(u32 *stat, u32 *out) {
     }
     return 0x80211006;
 }
-#else
+#endif
+
+#if FW_VERSION >= 152
 INCLUDE_ASM("nonmatchings/umdman", func_00007F24);
 #endif
 
@@ -7834,7 +7862,7 @@ INCLUDE_ASM("nonmatchings/umdman", func_00007F24);
 INCLUDE_ASM("nonmatchings/umdman", func_0000A630);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/umdman", func_00007E18);
 #endif
 
@@ -7860,7 +7888,7 @@ s32 func_000081EC(void *buf) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 func_000081EC(void *buf) {
     u8 reply[0x10];
     s32 ret;
@@ -7896,10 +7924,6 @@ s32 func_000081EC(void *buf) {
 }
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/umdman", func_000080B8);
-#endif
-
 #if FW_VERSION >= 151 && FW_VERSION < 201
 s32 func_000080B8(s32 arg0) {
     return (arg0 != 0) ? 0 : 0x80010016;
@@ -7918,74 +7942,88 @@ s32 func_00008274(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 151
 s32 func_00008284(void) {
     sceKernelSetEventFlag(D_00012C00, 0x10U);
     return 0;
 }
 #endif
 
+#if FW_VERSION != 150
 s32 func_000082AC(void) {
     sceKernelSetEventFlag(D_00012C00, 0x20U);
     return 0;
 }
+#endif
 
-#if FW_VERSION >= 102
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 151
 s32 func_000082D4(void) {
     sceKernelSetEventFlag(D_00012C00, 0x40U);
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION == 100
 s32 func_000082D4(void) {
     return __builtin_allegrex_min(sceKernelSetEventFlag(D_00012C00, 0x40U), 0);
 }
 #endif
 
-#if FW_VERSION >= 102
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 151
 s32 func_000082FC(void) {
     sceKernelSetEventFlag(D_00012C00, 0x80U);
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION == 100
 s32 func_000082FC(void) {
     return __builtin_allegrex_min(sceKernelSetEventFlag(D_00012C00, 0x80U), 0);
 }
 #endif
 
-#if FW_VERSION >= 102
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 151
 s32 func_00008324(void) {
     sceKernelSetEventFlag(D_00012C00, 0x100U);
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION == 100
 s32 func_00008324(void) {
     return __builtin_allegrex_min(sceKernelSetEventFlag(D_00012C00, 0x100U), 0);
 }
 #endif
 
-#if FW_VERSION >= 102
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 151
 s32 func_0000834C(void) {
     sceKernelSetEventFlag(D_00012C00, 0x200U);
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION == 100
 s32 func_0000834C(void) {
     return __builtin_allegrex_min(sceKernelSetEventFlag(D_00012C00, 0x200U), 0);
 }
 #endif
 
+#if FW_VERSION != 150
 INCLUDE_ASM("nonmatchings/umdman", func_00008374);
 
 INCLUDE_ASM("nonmatchings/umdman", func_00008410);
+#endif
 
-#if FW_VERSION >= 102
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 151
 s32 func_000084A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg1 >= 0) {
         return 0;
     }
     return (arg2 | arg3) == arg0;
 }
-#else
+#endif
+
+#if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/umdman", func_000084A0);
 #endif
 
@@ -8021,7 +8059,7 @@ INCLUDE_ASM("nonmatchings/umdman", func_00008840);
 INCLUDE_ASM("nonmatchings/umdman", func_000088B8);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/umdman", D_0000FC98);
 
 INCLUDE_RODATA("nonmatchings/umdman", D_0000FCB0);
@@ -8037,7 +8075,7 @@ INCLUDE_RODATA("nonmatchings/umdman", D_00010FB4);
 INCLUDE_ASM("nonmatchings/umdman", func_000084C0);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION < 150 || (FW_VERSION >= 151 && FW_VERSION < 271)
 s32 func_000085D8(s32 op, SceUmdDrive *drive, u32 *param)
 {
     s32 ret = 0x80010016;
@@ -8104,7 +8142,7 @@ s32 func_0000879C(SceUmdDrive *drive, u16 *param)
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 func_0000AF24(void *arg0, u8 *arg1) {
     s32 var_a4;
     s8 *temp_v1;
@@ -8168,7 +8206,7 @@ s32 func_0000AF24(void *arg0, u8 *arg1) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 func_0000AFF0(void *arg0, void *arg1) {
     s32 var_a3;
     s8 *temp_v1;
@@ -8294,7 +8332,7 @@ s32 func_00008958(struct Unk_func_00008958_0 *arg0, struct Unk_func_00008958_1 *
 }
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION < 150 || (FW_VERSION >= 151 && FW_VERSION < 271)
 s32 func_00008A3C(SceUmdDrive *drive, u32 *param)
 {
     s32 ret = 0x80010016;
@@ -8318,7 +8356,7 @@ s32 func_00008A3C(SceUmdDrive *drive, u32 *param)
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/umdman", func_0000896C);
 #endif
 
@@ -8326,7 +8364,7 @@ INCLUDE_ASM("nonmatchings/umdman", func_0000896C);
 INCLUDE_ASM("nonmatchings/umdman", func_0000B1C0);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 func_0000B308(void *arg0, void *arg1) {
     s32 var_a3;
     s8 *temp_v1;
@@ -8390,7 +8428,7 @@ s32 func_0000B308(void *arg0, void *arg1) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 func_0000B3F4(void *arg0, void *arg1) {
     s32 var_a3;
     s8 *temp_v1;
@@ -8518,7 +8556,7 @@ s32 func_00008D8C(struct Unk_func_00008D8C_0 *arg0, struct Unk_func_00008D8C_1 *
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 sceUmdManLPNAssertWakeup(void) {
     s32 intr = sceKernelCpuSuspendIntr();
 
@@ -8539,7 +8577,7 @@ void sceUmdManLPNAssertWakeup(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 func_00008D08(void) {
     return (sceGpioPortRead() >> 0x18) & 1;
 }
@@ -8563,7 +8601,7 @@ s32 func_00008EC4(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 sceUmdManLPNNegateWakeup(void) {
     s32 intr = sceKernelCpuSuspendIntr();
 
@@ -8580,7 +8618,7 @@ s32 sceUmdManLPNNegateWakeup(void) {
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManLPNNegateWakeup);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/umdman", func_00008D94);
 #endif
 
@@ -8590,13 +8628,11 @@ void sceUmdManLPNNegateWakeup(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 M2C_UNK *func_00008E58(void) {
     return &D_00019940;
 }
-#endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/umdman", func_00008E28);
 #endif
 
@@ -8630,16 +8666,7 @@ s32 func_0000B5A4(const SceUmdBlock256 *src) {
 }
 #endif
 
-#if FW_VERSION == 150
-s32 func_0000B5A4(const SceUmdBlock256 *src) {
-    if (src == NULL)
-        return 0x80010016;
-    D_0000FCC0 = *src;
-    return 0;
-}
-#endif
-
-#if FW_VERSION < 201
+#if FW_VERSION < 150 || (FW_VERSION >= 151 && FW_VERSION < 201)
 M2C_UNK *func_0000B634(void) {
     return &D_0000FCC0;
 }
@@ -8661,7 +8688,7 @@ INCLUDE_ASM("nonmatchings/umdman", func_0000D118);
 INCLUDE_ASM("nonmatchings/umdman", func_0000D2E8);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/umdman", func_00008F04);
 #endif
 
@@ -8681,13 +8708,13 @@ M2C_UNK *func_000090AC(void) {
 INCLUDE_ASM("nonmatchings/umdman", func_000090B8);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION >= 150
+#if FW_VERSION == 100 || FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManGetPowerStat);
 
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManChangePowerMode);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/umdman", func_00009628);
 
 INCLUDE_ASM("nonmatchings/umdman", func_00009840);
@@ -8705,11 +8732,11 @@ INCLUDE_ASM("nonmatchings/umdman", func_00009814);
 INCLUDE_ASM("nonmatchings/umdman", func_00009A68);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION >= 150
+#if FW_VERSION == 100 || FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/umdman", sceUmdMan_driver_F4AFF62D);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 void func_00009C78(s32 arg0) {
     s32 temp_a0;
 
@@ -8784,6 +8811,7 @@ s32 func_00009FE8(void) {
 }
 #endif
 
+#if FW_VERSION != 150
 s32 func_00009FF4(s32 type, u32 a, u32 b, u32 c, u32 d, u8 *out) {
     out[0xB] = 2;
     out[0xC] = a >> 24;
@@ -8808,6 +8836,7 @@ s32 func_00009FF4(s32 type, u32 a, u32 b, u32 c, u32 d, u8 *out) {
         return 0x80010016;
     return 0;
 }
+#endif
 
 #if FW_VERSION >= 250
 INCLUDE_RODATA("nonmatchings/umdman", D_000119A8);
@@ -8862,7 +8891,7 @@ void func_00009CA8(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/umdman", D_0000FD50);
 
 INCLUDE_RODATA("nonmatchings/umdman", D_0000FD5C);
@@ -8876,7 +8905,7 @@ INCLUDE_RODATA("nonmatchings/umdman", D_000104F4);
 INCLUDE_RODATA("nonmatchings/umdman", D_00010514);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/umdman", func_00009D60);
 
 s32 func_00009E54(void) {
@@ -8928,9 +8957,7 @@ s32 func_0000A2EC(void) {
 }
 
 INCLUDE_RODATA("nonmatchings/umdman", D_0000FF9C);
-#endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 func_0000A344(void) {
     s32 temp_s1;
     s32 temp_v0;
@@ -8943,24 +8970,7 @@ s32 func_0000A344(void) {
     sceKernelCpuResumeIntr(temp_s1);
     return temp_v0;
 }
-#endif
 
-#if FW_VERSION == 150
-s32 func_0000A364_v150(void) {
-    s32 temp_s1;
-    s32 temp_v0;
-
-    temp_s1 = sceKernelCpuSuspendIntr();
-    temp_v0 = sceKernelDisableSubIntr(4, 0x1A);
-    if (temp_v0 < 0) {
-        Kprintf(&D_0000FF9C, &D_0000FDB0, "_sceUmdManDisableUMDDetectIntr", temp_v0);
-    }
-    sceKernelCpuResumeIntr(temp_s1);
-    return temp_v0;
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/umdman", D_0000FFE8);
 
 INCLUDE_ASM("nonmatchings/umdman", func_0000A3DC);
@@ -9020,22 +9030,9 @@ INCLUDE_ASM("nonmatchings/umdman", func_0000A664);
 void func_0000A6E4(s32 arg0) {
     D_00019ABC = arg0;
 }
-#endif
 
-#if FW_VERSION == 150
-void func_0000A6F0(void *key) {
-    if (memcmp(key, D_0000FD5C, 0x20) == 0)
-        func_0000A6E4(1);
-    else
-        func_0000A6E4(0);
-}
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/umdman", func_0000A6F0);
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 u32 sceUmdManGetIntrStateFlag(void) {
     return sceAtaGetIntrStateFlag();
 }
@@ -9062,7 +9059,7 @@ s32 func_0000BF5C(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 func_0000BFF0(u32 flag) {
     return sceAtaSetIntrStateFlag(flag);
 }
@@ -9074,7 +9071,7 @@ s32 func_0000BFF0(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 void func_0000A760(void) {
     sceAtaClearIntrStateFlag();
 }
@@ -9114,7 +9111,7 @@ s32 sceUmdManGpioIntrStart(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 void sceUmdManCancelAlarm(s32 arg0) {
     s32 temp_a0;
 
@@ -9132,14 +9129,14 @@ void sceUmdManCancelAlarm(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 150 || (FW_VERSION >= 151 && FW_VERSION < 201)
 void func_0000C118(s32 arg0) {
     D_0001BE68 = 0;
     sceKernelCancelAlarm(arg0);
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 sceUmdManSetAlarm(u32 arg0) {
     s32 temp_a0;
 
@@ -9157,14 +9154,14 @@ s32 sceUmdManSetAlarm(u32 arg0) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 150 || (FW_VERSION >= 151 && FW_VERSION < 201)
 s32 func_0000C174(u32 arg0) {
     D_0001BE68 = 0;
     return sceKernelSetAlarm(arg0, (s32) &func_0000B330, NULL);
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 func_0000A920(void) {
     return D_0001BE68;
 }
@@ -9176,13 +9173,13 @@ s32 sceUmdMan_driver_0BDD5754(void) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 150 || (FW_VERSION >= 151 && FW_VERSION < 201)
 s32 sceUmdManGetCommandTimerFlag(void) {
     return D_0000FE10;
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/umdman", D_000100BC);
 
 INCLUDE_RODATA("nonmatchings/umdman", D_000100DC);
@@ -9269,7 +9266,7 @@ s32 func_0000C1B8(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 func_0000AD24(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_v0;
 
@@ -9830,7 +9827,7 @@ u32 func_0000B2FC(void *common) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 u32 func_0000B2FC(void *common) {
     s32 temp_a0;
 
@@ -9841,12 +9838,14 @@ u32 func_0000B2FC(void *common) {
 }
 #endif
 
+#if FW_VERSION != 150
 u32 func_0000B330(void *common) {
     D_0001BE68 = 1;
     return 0;
 }
+#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 func_0000ADBC(void) {
     s32 temp_s0;
 
@@ -9969,11 +9968,11 @@ INCLUDE_ASM("nonmatchings/umdman", func_0000BA94);
 INCLUDE_ASM("nonmatchings/umdman", func_0000C040);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 152
+#if FW_VERSION == 151
 INCLUDE_ASM("nonmatchings/umdman", func_0000BB74);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/umdman", func_0000BBC8);
 
 void func_0000BCE8(s32 arg0) {
@@ -10028,11 +10027,11 @@ INCLUDE_ASM("nonmatchings/umdman", func_0000C0F8);
 INCLUDE_ASM("nonmatchings/umdman", func_0000C66C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/umdman", func_0000C184);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 152
+#if FW_VERSION == 151
 void func_0000C3DC(void) {
     if (sceAtaIsDvdDrive() == 0) {
 
@@ -10052,26 +10051,9 @@ void func_0000CA2C(void) {
 }
 #endif
 
-#if FW_VERSION == 150
-s32 func_0000C410(s32 prio) {
-    s32 old = D_00019B58;
-    s32 ret;
-
-    if (sceAtaIsDvdDrive() != 0) {
-        ret = sceKernelChangeThreadPriority(D_00019B54, prio);
-        if (ret < 0)
-            return ret;
-        D_00019B58 = prio;
-    }
-    return old;
-}
-#endif
-
 #if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/umdman", func_0000C410);
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_0000C478(void) {
     return D_0001878C;
 }
@@ -10087,43 +10069,11 @@ void sceUmdMan_driver_A869CAB3(void) {
 }
 
 INCLUDE_ASM("nonmatchings/umdman", func_0000C4C0);
-#endif
 
-#if FW_VERSION == 150
-s32 sceUmdManRegisterImposeCallBack(s32 cb, s32 arg) {
-    s32 intr = sceKernelCpuSuspendIntr();
-
-    D_00019B48 = pspGetGp();
-    D_00019B4C = arg;
-    D_00019B50 = cb;
-    sceKernelCpuResumeIntr(intr);
-    return 0;
-}
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManRegisterImposeCallBack);
-#endif
 
-#if FW_VERSION == 150
-s32 sceUmdManUnRegisterImposeCallBack(void) {
-    s32 intr;
-
-    Kprintf("%s:%s()\n", "fordvd.c", "sceUmdManUnRegisterImposeCallBack");
-    intr = sceKernelCpuSuspendIntr();
-    D_00019B48 = 0;
-    D_00019B4C = 0;
-    D_00019B50 = 0;
-    sceKernelCpuResumeIntr(intr);
-    return 0;
-}
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManUnRegisterImposeCallBack);
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/umdman", func_0000C5D4);
 
 s32 func_0000C79C(s32 *info) {
@@ -10214,7 +10164,7 @@ s32 func_0000E2D4(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 152
+#if FW_VERSION == 151
 s32 func_0000E2D4(void) {
     sceKernelTerminateDeleteThread(D_00019C58);
     sceKernelTerminateDeleteThread(D_00019C54);
@@ -10224,7 +10174,7 @@ s32 func_0000E2D4(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 void sceUmdManWaitSema(void) {
     sceKernelWaitSema(D_00019C64, 1, NULL);
 }
@@ -10254,26 +10204,9 @@ s32 sceUmdManTaskIsInQueue(s32 arg0) {
 s32 sceUmdManGetQueueingTask(void) {
     return D_00019C50;
 }
-#endif
 
-#if FW_VERSION == 150
-s32 func_0000E3CC(s32 prio) {
-    s32 old = D_00019C5C;
-    s32 ret;
-
-    ret = sceKernelChangeThreadPriority(D_00019C54, prio);
-    if (ret < 0)
-        return ret;
-    D_00019C5C = prio;
-    return old;
-}
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/umdman", func_0000E3CC);
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 void func_0000E428(void) {
 
 }
@@ -10737,30 +10670,17 @@ s32 func_0000FB38(void) {
     func_0000C06C(1);
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 151
 INCLUDE_ASM("nonmatchings/umdman", func_0000FB38);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 void func_0000EAA0(void) {
     sceKernelTerminateThread(D_00019C6C);
 }
-#endif
 
-#if FW_VERSION == 150
-s32 func_0000EAC4(s32 prio) {
-    s32 old = D_00019C70;
-    s32 ret;
-
-    ret = sceKernelChangeThreadPriority(D_00019C6C, prio);
-    if (ret < 0)
-        return ret;
-    D_00019C70 = prio;
-    return old;
-}
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/umdman", func_0000EAC4);
 #endif
 
