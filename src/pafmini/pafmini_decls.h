@@ -3467,6 +3467,7 @@ public:
     u8 unk3A9;
     u8 unk3AA[0x3AC - 0x3AA];
     float labelOffset;                          /* 0x3AC (1.00) */
+    s32 unk3B0;
     paf::PhXmItem *GetItemWidget(int);
     void PlayerStart(float, float, vec4 const&);
     int ItemIndex(int i) const { i -= unk33C - focusIndex; return (i < 0 || i >= itemCount) ? -1 : i; }
@@ -4193,6 +4194,8 @@ struct PhXmList {
     s32 unk33C;
     u8 pad340[0x69];
     u8 unk3A9;
+    u8 pad3AA[0x6];
+    s32 unk3B0;
 };
 struct SurfaceBase {
     void *vptr;

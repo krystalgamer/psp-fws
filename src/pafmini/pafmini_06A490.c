@@ -803,7 +803,6 @@ void _ZN3paf8PhXmList9SelectOutEf(void* arg0, float arg1) {
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_000703E0);
 
-#if FW_VERSION == 100
 void paf::PhXmList::CloseOff(int i, float a, float b) {
     PafListNode<paf::PhXmItem *> *it;
     int idx;
@@ -818,12 +817,9 @@ void paf::PhXmList::CloseOff(int i, float a, float b) {
     it = items->next;
     PafListAdvance(it, idx);
     func_0006B1C0(it->value);
-    *(s32 *) ((u8 *) this + 0x3B0) = 0;
+    unk3B0 = 0;
     func_0006FB54(this, 200.0f);
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList8CloseOffEiff);
-#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00070550);
 
