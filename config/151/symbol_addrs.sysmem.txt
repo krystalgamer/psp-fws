@@ -297,3 +297,4 @@ g_MemPartScUser = 0x0000FD94;
 g_MemPartMeUser = 0x0000FD98;
 g_MemInfo_partList = 0x0000FD74;
 g_MemInfo_memSize = 0x0000FD70;
+g_PartFuncs = 0x0000F330;

@@ -722,21 +722,15 @@ void PartitionServiceInit(void) {
 }
 #endif
 
-#if FW_VERSION == 150
-/* 1.50: the partition UID function table (g_PartFuncs in 1.00-1.03) */
-extern SceSysmemUidLookupFunc D_0000F370[];
-
+#if FW_VERSION >= 150 && FW_VERSION < 201
 void PartitionServiceInit(void) {
-    if (sceKernelCreateUIDtype("SceSysmemMemoryPartition", sizeof(SceSysmemMemoryPartition), D_0000F370, NULL, &g_PartType) != 0) {
+    if (sceKernelCreateUIDtype("SceSysmemMemoryPartition", sizeof(SceSysmemMemoryPartition), g_PartFuncs, NULL, &g_PartType) != 0) {
         Kprintf(D_0000AEE4, D_0000AED8, "PartitionServiceInit", 152);
         sceKernelAssert(0, 0);
     }
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysmem", PartitionServiceInit);
-#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysmem", func_00001244);
