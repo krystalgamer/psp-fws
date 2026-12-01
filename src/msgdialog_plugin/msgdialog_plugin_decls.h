@@ -53,6 +53,9 @@ typedef struct MsgErrCodes {
 typedef struct MsgErrMsgs {
     const char *msg[14];
 } MsgErrMsgs;
+typedef struct MsgNetErrMsgs {
+    const char *msg[7];
+} MsgNetErrMsgs;
 
 #ifdef __cplusplus
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
@@ -119,6 +122,7 @@ extern MsgDialogParam *D_00001310;
 extern s32 D_00001314;
 extern const MsgErrCodes D_00001324;
 extern const MsgErrMsgs D_000017B4;
+extern const MsgNetErrMsgs D_000019AC;
 extern const u16 D_000019E0[];
 extern func_ptr *D_000019F4; /* crtstuff p = __DTOR_LIST__ + 1 */
 extern M2C_UNK D_00001A2C;
@@ -144,7 +148,7 @@ void func_000003C8(void);
 void func_000003F0(s32 arg0);
 s32 func_00000444(s32 src, s32 unused, u16 *dst, s32 size);
 s32 func_000004C4(s32 a, s32 b);
-s32 func_000005F4(s32 a, s32 b);
+s32 func_000005F4(s32 code, s32 out);
 void func_00000998(void);
 s32 func_000009E0(s32 code, s32 out);
 void func_00000ADC(s32 arg0, s32 arg1);

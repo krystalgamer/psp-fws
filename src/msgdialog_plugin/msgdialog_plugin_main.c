@@ -241,7 +241,53 @@ s32 func_000009E0(s32 code, s32 out) {
 INCLUDE_ASM("nonmatchings/msgdialog_plugin_main", func_000009E0);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+s32 func_000005F4(s32 code, s32 out) {
+    MsgNetErrMsgs msgs = D_000019AC;
+
+    if (code == (s32) 0x80410304) {
+        sce_paf_private_strncpy((char *) out, msgs.msg[4], 0x100);
+        return 0;
+    }
+    if ((u32) (code - 0x80410309) < 2) {
+        sce_paf_private_strncpy((char *) out, msgs.msg[1], 0x100);
+        return 0;
+    }
+    if (code == (s32) 0x80410501 || code == (s32) 0x80410504 || code == (s32) 0x80410505) {
+        sce_paf_private_strncpy((char *) out, msgs.msg[2], 0x100);
+        return 0;
+    }
+    if (code == (s32) 0x80410502) {
+        sce_paf_private_strncpy((char *) out, msgs.msg[3], 0x100);
+        return 0;
+    }
+    if (code == (s32) 0x80410A06 || code == (s32) 0x80410B03 || code == (s32) 0x80410D0C) {
+        sce_paf_private_strncpy((char *) out, msgs.msg[5], 0x100);
+        return 0;
+    }
+    if ((u32) (code - 0x80410A07) < 2) {
+        sce_paf_private_strncpy((char *) out, msgs.msg[6], 0x100);
+        return 0;
+    }
+    if ((u32) (code - 0x80410106) < 2 || code == (s32) 0x80410301 || code == (s32) 0x80410302 ||
+        code == (s32) 0x80410303 || code == (s32) 0x80410305 || code == (s32) 0x80410306 ||
+        code == (s32) 0x80410307 || code == (s32) 0x80410308 || code == (s32) 0x80410503 ||
+        code == (s32) 0x80410A05) {
+        return -1;
+    }
+    if ((u32) (code - 0x80020000) < 0x10000 || (u32) (code - 0x80410000) < 0x100 ||
+        (u32) (code - 0x80410100) < 0x100 || (u32) (code - 0x80410280) < 0x80 ||
+        (u32) (code - 0x80410300) < 0x100 || (u32) (code - 0x80410500) < 0x100 ||
+        (u32) (code - 0x80410A00) < 0x100 || (u32) (code - 0x80410B00) < 0x100 ||
+        (u32) (code - 0x80410D00) < 0x100) {
+        sce_paf_private_strncpy((char *) out, msgs.msg[0], 0x100);
+        return 0;
+    }
+    return -1;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/msgdialog_plugin_main", func_000005F4);
 #endif
 
