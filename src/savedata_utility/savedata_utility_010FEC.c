@@ -4,6 +4,8 @@
 #include "common.h"
 #include "savedata_utility_decls.h"
 
+template <> paf::SurfaceRCPtr<Rc_000156E0> &paf::SurfaceRCPtr<Rc_000156E0>::operator=(Rc_000156E0 *p);
+
 /* the module's instance of the paf smart pointer for Rc_000156E0 (explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<Rc_000156E0>::AddRef();
 template <> paf::SurfaceRCPtr<Rc_000156E0>::SurfaceRCPtr(Rc_000156E0 *p);
@@ -1501,7 +1503,16 @@ template <> paf::SurfaceRCPtr<Rc_000156E0>::SurfaceRCPtr(Rc_000156E0 *p) : ptr(p
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_000154BC);
+template <> paf::SurfaceRCPtr<Rc_000156E0> &paf::SurfaceRCPtr<Rc_000156E0>::operator=(Rc_000156E0 *p) {
+    if (this->ptr != p) {
+        if (this->ptr != 0 && --this->ptr->refCount <= 0) {
+            delete this->ptr;
+        }
+        this->ptr = p;
+        AddRef();
+    }
+    return *this;
+}
 
 #if FW_VERSION >= 250
 VStr &VStr::operator=(const VStr &o) {
