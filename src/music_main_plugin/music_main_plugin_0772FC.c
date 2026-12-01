@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "music_main_plugin_decls.h"
 
@@ -1667,7 +1669,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_0772FC", func_00074300);
 INCLUDE_ASM("nonmatchings/music_main_plugin_0772FC", func_00081D90);
 #endif
 
-#if FW_VERSION >= 282 && FW_VERSION < 330
+#if FW_VERSION >= 282
 Class_000A1EF8::Class_000A1EF8() : unk4(0), unk8(0xFF) {
 }
 #endif
@@ -1689,17 +1691,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_0772FC", func_000743B4);
 INCLUDE_ASM("nonmatchings/music_main_plugin_0772FC", func_00074474);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_0772FC", func_000744F0);
-#endif
 
-#if FW_VERSION >= 330
-void func_00081DAC(struct Unk_func_00081DAC_0 *arg0) {
-    arg0->unk8 = 0xFF;
-    arg0->unk0 = &D_000A1EF8;
-    arg0->unk4 = 0;
-}
-#endif
-
-#if FW_VERSION == 260
 Class_000A1F70::~Class_000A1F70() {
 }
 #endif
@@ -1754,9 +1746,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_0772FC", func_00074884);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_0772FC", func_00074A14);
 
-void func_00074B04(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000A1EF8;
-    M2C_FIELD(arg0, s32 *, 4) = 0xFF;
+Class_000A1EF8::Class_000A1EF8() : unk4(0xFF) {
 }
 #endif
 
@@ -1774,10 +1764,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_0772FC", func_00081E50);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_0772FC", func_00081F70);
 
-void func_0008209C(struct Unk_func_0008209C_0 *arg0) {
-    arg0->unk0 = &D_000A1F08;
-    arg0->unk4 = 0;
-    arg0->unk8 = 0;
+Class_000A1F08::Class_000A1F08() : unk4(0), unk8(0) {
 }
 
 Class_000A1F08::Class_000A1F08(s32 arg1, s32 arg2) {
@@ -1792,11 +1779,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_0772FC", func_0008212C);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_0772FC", func_0008234C);
 
-void func_0008249C(struct Unk_func_0008249C_0 *arg0) {
-    arg0->unk0 = &D_000A1F18;
-    arg0->unk10 = -1;
-    arg0->unk14 = 0;
-    arg0->unk18 = 0;
+Class_000A1F18::Class_000A1F18() : unk10(-1), unk14(0), unk18(0) {
 }
 
 Class_000A1F18::Class_000A1F18(s32 arg1, s32 arg2) {
@@ -1868,11 +1851,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_0772FC", func_00082DA0);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_0772FC", func_00082F4C);
 
-void func_000830C0(struct Unk_func_000830C0_0 *arg0) {
-    arg0->unk0 = &D_000A1F60;
-    arg0->unk4 = 0;
-    arg0->unk8 = 0;
-    arg0->unkC = 0;
+Class_000A1F60_2::Class_000A1F60_2() : unk4(0), unk8(0), unkC(0) {
 }
 
 Class_000A1F60_2::Class_000A1F60_2(s32 arg1, s32 arg2, s32 arg3) {

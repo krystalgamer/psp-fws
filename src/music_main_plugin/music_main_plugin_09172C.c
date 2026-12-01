@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "music_main_plugin_decls.h"
 
@@ -20,27 +22,27 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_09172C", func_00080F54);
 
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/music_main_plugin_09172C", func_0009173C);
+#else
+Class_000A2948::Class_000A2948() : unk4(0), unk8(0) {
+}
 #endif
 
-void func_000918C8(struct Unk_func_000918C8_0 *arg0) {
-    arg0->unk0 = &D_000A2948;
-    arg0->unk4 = 0;
-    arg0->unk8 = 0;
+#if FW_VERSION >= 282
+Class_00097B88::Class_00097B88() : unk4(0), unk8(0) {
 }
-
-#if FW_VERSION < 282
+#else
 Class_000A2948::Class_000A2948(s32 arg1, s32 arg2) {
     this->unk4 = arg1;
     this->unk8 = arg2;
 }
-#else
+#endif
+
+#if FW_VERSION >= 282
 Class_00097B88::Class_00097B88(s32 arg1, s32 arg2) {
     this->unk4 = arg1;
     this->unk8 = arg2;
 }
-#endif
-
-#if FW_VERSION < 282
+#else
 Class_000A2948::~Class_000A2948() {
 }
 
@@ -48,11 +50,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_09172C", func_00081140);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_09172C", func_00081394);
 
-void func_00081514(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00097B40;
-    M2C_FIELD(arg0, s32 *, 0x10) = -1;
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+Class_00097B40::Class_00097B40() : unk10(-1), unk14(0), unk18(0) {
 }
 
 Class_00097B40::Class_00097B40(s32 arg1, s32 arg2) {
@@ -124,11 +122,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_09172C", func_00081ED0);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_09172C", func_000820BC);
 
-void func_00082268(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00097B88;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+Class_00097B88::Class_00097B88() : unk4(0), unk8(0), unkC(0) {
 }
 
 Class_00097B88::Class_00097B88(s32 arg1, s32 arg2, s32 arg3) {
@@ -299,10 +293,7 @@ void func_00083424(void) {
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_09172C", func_0008342C);
 
-void func_000835F4(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00097BD0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+Class_00097BD0::Class_00097BD0() : unk4(0), unk8(0) {
 }
 
 Class_00097BD0::Class_00097BD0(s32 arg1, s32 arg2) {
@@ -333,11 +324,7 @@ __asm__(".globl _ZTV14Class_00097BD0\n_ZTV14Class_00097BD0 = D_00097BD0 - 8\n");
 #endif
 
 #if FW_VERSION != 271
-void func_00091B58(struct Unk_func_00091B58_0 *arg0) {
-    arg0->unk0 = &D_000A2968;
-    arg0->unk4 = 0;
-    arg0->unk8 = 0;
-    arg0->unkC = 0;
+Class_000A2968::Class_000A2968() : unk4(0), unk8(0), unkC(0) {
 }
 
 Class_000A2968::Class_000A2968(s32 arg1, s32 arg2, s32 arg3) {

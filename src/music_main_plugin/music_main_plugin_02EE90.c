@@ -11269,15 +11269,9 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_0006A994);
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_0006AB24);
 #endif
 
-void func_0006AC48(struct Unk_func_0006AC48_0 *arg0) {
-    arg0->unk0 = &D_000A08F0;
-    arg0->unk4 = 0;
-    arg0->unk8 = 0;
-    arg0->unkC = 0;
-    arg0->unk10 = 0;
-    arg0->unk14 = 0;
-    arg0->unk18 = 0;
-    sce_paf_private_memset((s32) ((u8 *)arg0 + 0x1C), 0, 6);
+Class_000A08F0::Class_000A08F0() : unk4(0), unk8(0), unkC(0), unk10(0), unk14(0), unk18(0) {
+    sce_paf_private_memset((s32) ((u8 *)this + 0x1C), 0, 6);
+
 }
 
 Class_000A08F0::~Class_000A08F0() {
