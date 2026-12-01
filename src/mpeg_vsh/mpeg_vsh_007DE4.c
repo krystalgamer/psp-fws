@@ -5,7 +5,8 @@
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "mpeg_vsh_decls.h"
-#if FW_VERSION <= 152
+
+#if FW_VERSION < 201
 #include "mpeg_vsh_tony.h"
 #endif
 
@@ -180,7 +181,12 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh_007DE4", func_00007924);
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/mpeg_vsh_007DE4", func_000063E8);
+s32 func_000063E8(void)
+{
+    D_00007E40 = D_00007E80;
+    memset(D_00007E80, 0, 0x6C);
+    return 0;
+}
 
 void func_00006420(void) {
 
@@ -213,8 +219,9 @@ s32 func_00006518(s32 arg0) {
     }
     return var_v0;
 }
+#endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 int module_start(void)
 {
 	if (func_00005FC8() < 0)
@@ -223,10 +230,13 @@ int module_start(void)
 		return 1;
 	return 0;
 }
-#else
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/mpeg_vsh_007DE4", module_start);
 #endif
 
+#if FW_VERSION < 250
 s32 module_stop(void) {
     func_00006048();
     func_00006420();

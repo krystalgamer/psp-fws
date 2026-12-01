@@ -1367,9 +1367,34 @@ s32 sceMpegFreeAvcEsBuf(void * _p0, s32 _p1)
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegFreeAvcEsBuf);
 #endif
 
-#if FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegQueryAtracEsSize);
+#if FW_VERSION < 201
+s32 sceMpegQueryAtracEsSize(void *_p0, void *_p1, void *_p2)
+{
+	SceMpeg *mp = (SceMpeg *)_p0;
+	s32 *esSize = (s32 *)_p1;
+	s32 *outSize = (s32 *)_p2;
+	MpegSys *sys = mp->sys;
+	int ret;
 
+	ret = func_00001FC8((s32 *)mp);
+	if (ret != 0)
+		return ret;
+	if (sys->mode == 3) {
+		*esSize = 0x1040;
+		*outSize = 0x8000;
+	} else {
+		*esSize = 0x840;
+		*outSize = 0x2000;
+	}
+	return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegQueryAtracEsSize);
+#endif
+
+#if FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpeg_988E9E12);
 #endif
 

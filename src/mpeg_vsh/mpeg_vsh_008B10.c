@@ -190,14 +190,44 @@ char *func_00006854(const char *s, int c) {
 }
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION < 201
+s32 func_00006884(const char *s1, const char *s2)
+{
+    if (s1 == NULL || s2 == NULL) {
+        if (s1 == s2)
+            return 0;
+        return (s1 == NULL) ? -1 : 1;
+    }
+    while (*s1 == *s2++) {
+        if (*s1++ == '\0')
+            return 0;
+    }
+    return *s1 - *(s2 - 1);
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00006884);
 #endif
 
 #if FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00006904);
 
-INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_000069AC);
+s32 func_000069AC(const char *s, const char *rej)
+{
+    const char *p;
+    const char *r;
+
+    for (p = s; *p != '\0'; p++) {
+        for (r = rej; *r != '\0'; r++) {
+            if (*r == *p)
+                break;
+        }
+        if (*r != '\0')
+            break;
+    }
+    return p - s;
+}
 
 char *func_00006A18(const char *s, int c) {
     c = (char)c;
@@ -399,9 +429,31 @@ char *func_00006D5C(const char *s, int c) {
     } while (s < p--);
     return NULL;
 }
+#endif
 
+#if FW_VERSION < 201
+s32 func_00006DA4(const char *s, const char *rej)
+{
+    const char *p;
+    const char *r;
+
+    for (p = s; *p != '\0'; p++) {
+        for (r = rej; *r != '\0'; r++) {
+            if (*r == *p)
+                break;
+        }
+        if (*r == '\0')
+            break;
+    }
+    return p - s;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00006DA4);
+#endif
 
+#if FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00006E10);
 #endif
 
