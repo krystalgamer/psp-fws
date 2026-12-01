@@ -118,3 +118,4 @@ strcpy = 0x00002FD0; // type:func rom:0x3050
 D_00003310_v152 = 0x00003310; // rom:0x3390
 D_00003854_v152 = 0x00003854; // rom:0x38D4
 // shared names (tools/add_version.py) end
+D_00004278 = 0x00004754;

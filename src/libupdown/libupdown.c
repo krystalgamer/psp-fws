@@ -483,7 +483,32 @@ end:
 INCLUDE_ASM("nonmatchings/libupdown", sceUpdateDownloadInitEx);
 #endif
 
+#if FW_VERSION < 201
+s32 sceUpdateDownloadInit(void)
+{
+    s32 ret;
+
+    ret = 0x805F000D;
+    if (D_00003AC0 == 1)
+        goto end;
+    ret = sceKernelCreateVpl("libupdown pool", 2, 0, 100000, NULL);
+    if (ret == (s32)0x80020190) {
+        ret = 0x805F0001;
+        goto end;
+    }
+    if (ret < 0)
+        goto end;
+    D_00004278 = ret;
+    func_000020A0(func_0000258C());
+    func_00000D1C();
+    D_00003AC0 = 1;
+    return 0;
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/libupdown", sceUpdateDownloadInit);
+#endif
 
 #if FW_VERSION < 271
 s32 sceUpdateDownloadEnd(void)
@@ -576,6 +601,11 @@ s32 sceUpdateDownloadAbort(void) {
 }
 #else
 INCLUDE_ASM("nonmatchings/libupdown", sceUpdateDownloadAbort);
+#endif
+
+#if FW_VERSION < 201
+/* libmt19937 object ident (not NUL-terminated), first in its rodata */
+const char D_00003798[24] = "Lib-PSP libmt19937  ....";
 #endif
 
 #if FW_VERSION == 100
