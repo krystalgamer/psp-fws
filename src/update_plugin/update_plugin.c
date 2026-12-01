@@ -1891,7 +1891,20 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_0000353C);
 #if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/update_plugin", func_00003608);
 
-INCLUDE_ASM("nonmatchings/update_plugin", func_00003658);
+VStr &VStr::operator=(const VStr &o) {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (o.len == 0) {
+        this->buf = &PRX_ZERO;
+        this->len = 0;
+    } else {
+        this->buf = (char *) sce_paf_private_malloc2(o.len + 1);
+        this->len = o.len;
+        sce_paf_private_memcpy(this->buf, o.buf, this->len + 1);
+    }
+    return *this;
+}
 #endif
 
 Str_000036EC::~Str_000036EC() {
@@ -1923,7 +1936,20 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00002414);
 
 INCLUDE_ASM("nonmatchings/update_plugin", func_00003608);
 
-INCLUDE_ASM("nonmatchings/update_plugin", func_00003658);
+VStr &VStr::operator=(const VStr &o) {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (o.len == 0) {
+        this->buf = &PRX_ZERO;
+        this->len = 0;
+    } else {
+        this->buf = (char *) sce_paf_private_malloc2(o.len + 1);
+        this->len = o.len;
+        sce_paf_private_memcpy(this->buf, o.buf, this->len + 1);
+    }
+    return *this;
+}
 #endif
 
 #if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 250) || FW_VERSION >= 282

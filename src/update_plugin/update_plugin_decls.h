@@ -142,6 +142,16 @@ struct Unk_vt_func_0000086C_temp_v0 {
     M2C_UNK (*unk70)(void **, M2C_UNK, M2C_UNK);
 };
 
+#ifdef __cplusplus
+/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
+class VStr {
+public:
+    char *buf;
+    s32 len;
+    VStr &operator=(const VStr &o);
+};
+#endif
+
 typedef float f32;
 
 typedef void (*func_ptr)(void);
@@ -151,6 +161,7 @@ typedef struct MessageDialog MessageDialog;
 typedef struct PhHandler PhHandler;
 typedef struct Str_000034F0 Str_000034F0;
 typedef struct Str_000036EC Str_000036EC;
+typedef struct VStr VStr;
 struct MessageDialog {
     void *vptr;
 };
@@ -161,6 +172,9 @@ struct Str_000034F0 {
     void *vptr;
 };
 struct Str_000036EC {
+    void *vptr;
+};
+struct VStr {
     void *vptr;
 };
 #endif
@@ -378,6 +392,8 @@ M2C_UNK sceVshCommonUtil_8584376D(M2C_UNK *, s32);
 M2C_UNK sce_paf_private_free(...);
 M2C_UNK sce_paf_private_free2(void *);
 M2C_UNK sce_paf_private_malloc(...);
+void *sce_paf_private_malloc2(unsigned int size);
+void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 M2C_UNK sce_paf_private_printf(const char *);
 M2C_UNK vsh_388428D3(s32);
 M2C_UNK vsh_475ABD41(s32);
