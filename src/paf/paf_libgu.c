@@ -620,6 +620,8 @@ INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A714);
 
 INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A77C);
 
+INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A784);
+
 INCLUDE_ASM("nonmatchings/paf_libgu", sceGuDisable);
 
 INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A8D4);
@@ -627,6 +629,8 @@ INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A8D4);
 INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A8DC);
 
 INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A930);
+
+INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A938);
 
 unsigned int func_0015EEC8(void)
 {
@@ -1124,6 +1128,8 @@ INCLUDE_ASM("nonmatchings/paf_libgu", func_0011C5FC);
 INCLUDE_ASM("nonmatchings/paf_libgu", func_0011C614_h);
 
 INCLUDE_ASM("nonmatchings/paf_libgu", func_0011C638);
+
+INCLUDE_ASM("nonmatchings/paf_libgu", func_0011C650);
 
 void sceGuTexMode(int tpsm, int maxmips, int a2, int swizzle)
 {
