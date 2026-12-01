@@ -7581,7 +7581,46 @@ INCLUDE_ASM("nonmatchings/threadman", sceKernelStartThread);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/threadman", func_000106E4);
+void func_000106E4(s32 deleteThread, s32 exitStatus)
+{
+    SceSysmemUidCB *cb;
+    SceThread *thread;
+    SceThread *queue;
+    s32 intr = sceKernelCpuSuspendIntr();
+    thread = g_threadmanInfo.currentThread;
+    cb = (SceSysmemUidCB *)((u8 *)thread - g_threadmanInfo.uidThreadType->size * 4);
+
+    if (g_threadmanInfo.dispatchDisabled != 0) {
+        g_threadmanInfo.dispatchDisabled = 0;
+        Kprintf("doExitDeleteThread: Thread dispatch is disabled!\n");
+    }
+    if (deleteThread)
+        thread->unk44 |= 8;
+    func_00001220(4, thread, intr);
+    func_0000E524(thread);
+    func_000003F0(cb, exitStatus);
+    func_000022E4(thread);
+    if (thread->unk44 & 8)
+        deleteThread = 1;
+    if (!deleteThread) {
+        queue = (SceThread *)&g_threadmanInfo.dormantThreads;
+        thread->status = 0x10;
+        thread->prev = queue->prev;
+        thread->next = queue;
+        queue->prev = thread;
+        thread->prev->next = thread;
+    } else {
+        func_00001220(8, thread, intr);
+        thread->status = 0;
+        deleteUIDDeferred(thread->uid);
+    }
+    while (1) {
+        g_threadmanInfo.nextThread = NULL;
+        func_000007F4(1, 1);
+        Kprintf("panic ! Thread DORMANT !\n");
+        __asm__ __volatile__(".word 0x0000004D");
+    }
+}
 #endif
 
 #if FW_VERSION >= 282
