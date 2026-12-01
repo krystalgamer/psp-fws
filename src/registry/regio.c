@@ -3,7 +3,8 @@
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303]: -O2 -fno-thread-jumps -mext */
 /* cflags[310,311,330,340,350,351,352]: -O2 -fno-thread-jumps -mext */
-/* cflags[100-303]: -O2 -fno-thread-jumps */
+/* cflags[152]: -O2 -fno-thread-jumps -mext */
+/* cflags[100-151,201-303]: -O2 -fno-thread-jumps */
 #include "common.h"
 #include "k1.h"
 #include "registry_decls.h"
@@ -151,20 +152,17 @@ s32 regWriteFile(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
 }
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 regReadFile(void *buf, s32 size, s32 count, s32 fd, s32 *nread) {
     s32 len = size * count;
     s32 n = sceIoRead(fd, buf, len);
-    s32 ret = 0;
 
     *nread = n;
-    if (n < len)
-        ret = (n == 0) ? 1 : -8;
-    return ret;
+    return (n < len) ? ((n == 0) ? 1 : -8) : 0;
 }
 #endif
 
-#if FW_VERSION >= 152
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/regio", regReadFile);
 #endif
 
