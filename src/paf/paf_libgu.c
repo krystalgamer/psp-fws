@@ -700,6 +700,8 @@ INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A9B8);
 
 INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A9C0);
 
+INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A9F0);
+
 unsigned int func_0015EEC8(void)
 {
 	return D_001D7A68;
