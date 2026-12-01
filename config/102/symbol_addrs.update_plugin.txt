@@ -224,8 +224,8 @@ _ZN3vsh14GetString_BackE6Locale = 0x00005008; // type:func rom:0x5088
 _ZN3vsh25ShowButtonNavigation_BackEb = 0x00005018; // type:func rom:0x5098
 _ZN3vsh26ShowButtonNavigation_EnterEb = 0x00005020; // type:func rom:0x50A0
 _ZN3vsh30SetButtonNavigationString_BackEPKw = 0x00005028; // type:func rom:0x50A8
-func_00004D40_v102 = 0x00004D40; // type:func rom:0x4DC0
-func_00004E40_v102 = 0x00004E40; // type:func rom:0x4EC0
+sceIoIoctl = 0x00004D40; // type:func rom:0x4DC0
+sce_paf_private_strcpy = 0x00004E40; // type:func rom:0x4EC0
 // shared names (tools/add_version.py) end
 
 // NID-derived names
