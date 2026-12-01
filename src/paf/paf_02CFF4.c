@@ -84,8 +84,8 @@ s32 func_0002DCE0(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_001703B0;
 }
 
-s32 _ZNK10PSJSObject10IsSubClassEPKt(s32 arg0, s32 arg1) {
-    return arg1 == (s32) &D_001703B0;
+int PSJSObject::IsSubClass(unsigned short const *cls) const {
+    return cls == (unsigned short const *) &D_001703B0;
 }
 
 M2C_UNK *func_0002DD08(void) {

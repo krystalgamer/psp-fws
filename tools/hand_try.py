@@ -236,7 +236,8 @@ def member_symbol(body, names):
     sm = re.search(r"(?://|/\*)\s*symbol:\s*(\w+)", body)
     if sm:
         return sm[1], "symbol comment"
-    m = re.search(r"^[^\n;#(]*?\b((?:\w+::)+~?\w+)\s*\(", body, re.M)
+    m = re.search(r"^[^\n;#(]*?\b((?:\w+::)+~?\w+)\s*\(", body, re.M) or \
+        re.search(r"^(?!static\b)(?!(?:if|while|for|switch|return|else|do)\b)(?=[A-Za-z_])[^\n;#(]*?\b(\w+)\s*\(", body, re.M)
     if not m:
         return None, "C++ member definition not understood"
     depth, i = 1, m.end()
@@ -601,6 +602,8 @@ def main():
         name = a.name
     elif re.search(r"^[^\n;#(]*?\b(?:\w+::)+~?\w+\s*\(", body, re.M) or re.search(r"(?://|/\*)\s*symbol:", body):
         name = cxx_member_name(mod, body)
+    elif name not in mod.funcs and mod.c_range(name) is None and member_symbol(body, list(mod.funcs))[0]:
+        name = cxx_member_name(mod, body)  # a C++ free function: its mangled name
     extra = Path(a.decls).read_text() if a.decls else ""
     # the real file sees the decls' prototypes plus what it defines/declares before the function: a function
     # defined later (or in another file) without a decls prototype is an implicit `int f()` there

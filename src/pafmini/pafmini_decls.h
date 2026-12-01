@@ -15,7 +15,10 @@ extern "C" {
 class vec4;
 extern "C++" {
 void PSJS_Free(void*);
-void PSJS_Malloc(unsigned int);
+void *PSJS_Malloc(unsigned int);
+unsigned short const *PSJS_ClassType_Array();
+unsigned short const *PSJS_ClassType_NativeFunc();
+unsigned short const *PSJS_ClassType_ScriptFunc();
 }
 #endif
 
@@ -2993,9 +2996,9 @@ class PSJSContext;
 class PSJSAPIEntry;
 class PSJSContext {
 public:
-    void SetUserData(void*);
+    void *SetUserData(void*);
     void RegistGlobal(char const*, PSJSValueImpl*);
-    void GetUserData() const;
+    void *GetUserData() const;
     void Load(PSJSFile const*);
     void RegistStandard();
     void RegistMethodToObj(PSJSValue&, PSJSAPIEntry const*);
@@ -3003,6 +3006,7 @@ public:
     void FindGlobal(char const*) const;
     void SetException(PSJSValue const&);
     void RegistGlobal(char const*, int);
+    void SetHeapIsEmptyCallback(void (*)(void*), void*);
 };
 class PSJSError {
 public:
@@ -3146,7 +3150,7 @@ public:
 namespace paf {
 class PhClock {
 public:
-    void WidgetType();
+    s32 WidgetType();
     void SetFormat(int, int);
     void SetShadowRender(paf::PhSRender*);
 };
@@ -3180,7 +3184,7 @@ public:
 namespace paf {
 class PhItemSpin {
 public:
-    void WidgetType();
+    s32 WidgetType();
 };
 }
 namespace paf {
@@ -3216,6 +3220,14 @@ public:
     void GetWidth() const;
     void GetHeight() const;
     void GetTime() const;
+    void Play();
+    void Stop();
+    void SetBGColor(vec4 const&);
+    void SetChannels(int);
+    void SetRepeat(int);
+    void SetVolume(float);
+    void SetLoop(float, float);
+    void Enable(int, bool);
 };
 }
 namespace paf {
@@ -5301,6 +5313,7 @@ M2C_UNK *func_00027448(void);
 void func_00027558(void);
 void func_000275D4(void);
 u8 func_00027650(void);
+void *func_0002767C(unsigned int);
 void func_0002772C(s32 arg0, s32 arg1);
 s32 func_0002963C(s32 arg0, Unk_func_00029694_0 *arg1);
 s32 func_00029694(struct Unk_func_00029694_0 *arg0);
@@ -5334,6 +5347,7 @@ s32 *func_0002B0BC(void);
 void func_0002B5E0(s32 arg0);
 void func_0002BC40(s32 arg0);
 void func_0002BC5C(s32 arg0);
+int func_0002BD94(void *, psjsname const &);
 void func_0002BEAC(s32 arg0, void *arg1);
 void func_0002C5D0(M2C_UNK **arg0, M2C_UNK *arg1);
 void func_0002C610(M2C_UNK **arg0, M2C_UNK *arg1);
@@ -5961,20 +5975,20 @@ s32 func_00074E7C(s32 arg0);
 s32 func_00074E84(s32 arg0);
 s32 func_00074E8C(s32 arg0);
 s32 func_00074E94(s32 arg0);
-void func_00074E9C(void);
+void func_00074E9C(void *arg0, vec4 const &arg1);
 s32 func_00074EA4(s32 arg0);
 s32 func_00074ED8(s32 arg0);
-void func_00074EE0(void);
-void func_00074EE8(void);
-void func_00074EF0(void);
+void func_00074EE0(void *arg0);
+void func_00074EE8(void *arg0);
+void func_00074EF0(void *arg0, int arg1);
 s32 func_00074EF8(s32 arg0);
-void func_00074F00(void);
+void func_00074F00(void *arg0, int arg1);
 s32 func_00074F08(s32 arg0);
-void func_00074F10(void);
+void func_00074F10(void *arg0, float arg1);
 M2C_UNK func_00074F18(s32);
-void func_00074F24(void);
+void func_00074F24(void *arg0, float arg1, float arg2);
 s32 func_00074F2C(s32 arg0);
-void func_00074F34(void);
+void func_00074F34(void *arg0, int arg1, bool arg2);
 s32 func_00074F3C(s32 arg0);
 s32 func_00074F44(s32 arg0);
 s32 func_00074F4C(s32 arg0);

@@ -639,13 +639,13 @@ void _ZN3paf7PhXmBar8IconMoveERK4vec4ffb(void) {
 void paf::PhXmBar::IconSize(int cxxp1, int cxxp2, vec4 const& cxxp3, float cxxp4, float cxxp5) {
 }
 
-void paf::PhItemSpin::WidgetType() {
+s32 paf::PhItemSpin::WidgetType() {
 }
 
 void scePaf_16033F84(void) {
 }
 
-void paf::PhClock::WidgetType() {
+s32 paf::PhClock::WidgetType() {
 }
 
 void paf::PhClock::SetFormat(int cxxp1, int cxxp2) {
@@ -735,7 +735,7 @@ int PSJSObject::SetAttr(int cxxp1, PSJSValue const& cxxp2) {
 void _ZN10PSJSObjectC2ERK11PSJSContext(void) {
 }
 
-void PSJSContext::SetUserData(void* cxxp1) {
+void *PSJSContext::SetUserData(void* cxxp1) {
 }
 
 void PSJSContext::RegistGlobal(char const* cxxp1, PSJSValueImpl* cxxp2) {
@@ -792,7 +792,7 @@ int PSJSObject::GetAttr(psjsname const& cxxp1, PSJSValue* cxxp2) const {
 int PSJSObject::GetAttr(int cxxp1, PSJSValue* cxxp2) const {
 }
 
-void PSJSContext::GetUserData() const {
+void *PSJSContext::GetUserData() const {
 }
 
 void PSJSValue::ToBool() const {

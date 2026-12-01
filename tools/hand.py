@@ -127,7 +127,9 @@ def one(a, cfile, decls):
     vers_s = sharing_versions(a.ver, a.module)
     fv = sorted({fw(v) for v in vers_s})
     qm = re.search(r"^[^\n;#(]*?\b((?:\w+::)*)(\w+)::(~?)(\w+)\s*\(", body, re.M)
-    if (qm and not (qm[2] == qm[4])) or re.search(r"(?://|/\*)\s*symbol:", body):
+    plain_asm = any(e.kind == "asm" and e.name == name and fw(a.ver) in e.vers
+                    for p in sd.glob("*.c") for e in FM.parse(p.read_text(), fv))
+    if (qm and not (qm[2] == qm[4])) or re.search(r"(?://|/\*)\s*symbol:", body) or not plain_asm:
         # a C++ member (not a ctor/dtor): the INCLUDE_ASM entry is its mangled (or `// symbol:`) name
         import hand_try
         asm_names = {e.name for p in sd.glob("*.c") for e in FM.parse(p.read_text(), fv)

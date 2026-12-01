@@ -1586,11 +1586,35 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001ADF8);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", scePaf_DBD69B7B);
 
-INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZNK11PSJSContext11GetUserDataEv);
+void *PSJSContext::GetUserData() const {
+    void *r = 0;
+    u8 *p = *(u8 **) this;
 
-INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN11PSJSContext11SetUserDataEPv);
+    if (p != 0) {
+        r = *(void **) (p + 0x10C);
+    }
+    return r;
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN11PSJSContext22SetHeapIsEmptyCallbackEPFvPvES0_);
+void *PSJSContext::SetUserData(void *data) {
+    void *r = 0;
+    u8 *p = *(u8 **) this;
+
+    if (p != 0) {
+        r = *(void **) (p + 0x10C);
+        *(void **) (p + 0x10C) = data;
+    }
+    return r;
+}
+
+void PSJSContext::SetHeapIsEmptyCallback(void (*cb)(void *), void *arg) {
+    u8 *p = *(u8 **) this;
+
+    if (p != 0) {
+        *(void (**)(void *)) (p + 0xA8) = cb;
+        *(void **) (p + 0xAC) = arg;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", _Z26PSJS_BuildValueImpl_ObjectRK11PSJSContext);
 
@@ -1664,11 +1688,17 @@ M2C_UNK *func_0001B6CC(void) {
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_00DD54", _Z20PSJS_ClassType_Arrayv);
+unsigned short const *PSJS_ClassType_Array() {
+    return (unsigned short const *) &D_000FE768;
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_00DD54", _Z25PSJS_ClassType_NativeFuncv);
+unsigned short const *PSJS_ClassType_NativeFunc() {
+    return (unsigned short const *) &D_000FEDB8;
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_00DD54", _Z25PSJS_ClassType_ScriptFuncv);
+unsigned short const *PSJS_ClassType_ScriptFunc() {
+    return (unsigned short const *) &D_000FEF60;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -2844,7 +2874,9 @@ s32 func_0002B094(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_000FEE80;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZNK10PSJSObject10IsSubClassEPKt);
+int PSJSObject::IsSubClass(unsigned short const *cls) const {
+    return cls == (unsigned short const *) &D_000FEE80;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -2918,7 +2950,9 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZNK10PSJSObject7GetAttrERK8psjsnameP
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN10PSJSObject7SetAttrERK8psjsnameRK9PSJSValue);
 
-INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN10PSJSObject7DelAttrERK8psjsname);
+int PSJSObject::DelAttr(psjsname const &name) {
+    return func_0002BD94(&attrs, name);
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZNK10PSJSObject7GetAttrEiP9PSJSValue);
 
@@ -3476,7 +3510,9 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002F2D0);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_00DD54", _Z11PSJS_Mallocj);
+void *PSJS_Malloc(unsigned int size) {
+    return func_0002767C(size);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

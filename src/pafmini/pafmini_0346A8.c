@@ -4552,7 +4552,9 @@ s32 func_000579A4(void) {
 }
 
 #if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf7PhClock10WidgetTypeEv);
+s32 paf::PhClock::WidgetType() {
+    return D_000E122C;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0006E704);
 
@@ -5541,7 +5543,9 @@ s32 func_00075128(void) {
     return D_0010EF18;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf10PhItemSpin10WidgetTypeEv);
+s32 paf::PhItemSpin::WidgetType() {
+    return D_0010EF18;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00075140);
 
@@ -6452,7 +6456,9 @@ void _ZNK3paf7PhMicon8GetMusicERNS_10MiconRCPtrINS_13MusicResourceEEE(struct Unk
     func_00074E94(arg0->unk1E8);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf7PhMicon10SetBGColorERK4vec4);
+void paf::PhMicon::SetBGColor(vec4 const &c) {
+    func_00074E9C(*(void **) ((u8 *) this + 0x1E8), c);
+}
 
 void paf::PhMicon::GetBGColor() const {
     struct Unk_scePaf_86A5AE7D_0 *arg0 = (struct Unk_scePaf_86A5AE7D_0 *) this;
@@ -6463,39 +6469,53 @@ void _ZNK3paf7PhMicon9IsPlayingEi(struct Unk_scePaf_5A8D4BDB_0 *arg0) {
     func_00074ED8(arg0->unk1E8);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf7PhMicon4PlayEv);
+void paf::PhMicon::Play() {
+    func_00074EE0(*(void **) ((u8 *) this + 0x1E8));
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf7PhMicon4StopEv);
+void paf::PhMicon::Stop() {
+    func_00074EE8(*(void **) ((u8 *) this + 0x1E8));
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf7PhMicon11SetChannelsEi);
+void paf::PhMicon::SetChannels(int n) {
+    func_00074EF0(*(void **) ((u8 *) this + 0x1E8), n);
+}
 
 void paf::PhMicon::GetChannels() const {
     struct Unk_scePaf_05073826_0 *arg0 = (struct Unk_scePaf_05073826_0 *) this;
     func_00074EF8(arg0->unk1E8);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf7PhMicon9SetRepeatEi);
+void paf::PhMicon::SetRepeat(int n) {
+    func_00074F00(*(void **) ((u8 *) this + 0x1E8), n);
+}
 
 void paf::PhMicon::GetRepeat() const {
     struct Unk_scePaf_224C33F0_0 *arg0 = (struct Unk_scePaf_224C33F0_0 *) this;
     func_00074F08(arg0->unk1E8);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf7PhMicon9SetVolumeEf);
+void paf::PhMicon::SetVolume(float v) {
+    func_00074F10(*(void **) ((u8 *) this + 0x1E8), v);
+}
 
 void paf::PhMicon::GetVolume() const {
     struct Unk_scePaf_FA78AF39_0 *arg0 = (struct Unk_scePaf_FA78AF39_0 *) this;
     func_00074F18(arg0->unk1E8);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf7PhMicon7SetLoopEff);
+void paf::PhMicon::SetLoop(float a, float b) {
+    func_00074F24(*(void **) ((u8 *) this + 0x1E8), a, b);
+}
 
 void paf::PhMicon::GetLoop() const {
     struct Unk_scePaf_DE75C2BA_0 *arg0 = (struct Unk_scePaf_DE75C2BA_0 *) this;
     func_00074F2C(arg0->unk1E8);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf7PhMicon6EnableEib);
+void paf::PhMicon::Enable(int id, bool on) {
+    func_00074F34(*(void **) ((u8 *) this + 0x1E8), id, on);
+}
 
 void _ZNK3paf7PhMicon9IsEnabledEi(struct Unk_scePaf_8A51BA1E_0 *arg0) {
     func_00074F3C(arg0->unk1E8);

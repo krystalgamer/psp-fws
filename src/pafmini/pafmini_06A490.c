@@ -1420,7 +1420,7 @@ s32 func_00074E94(s32 arg0) {
     return 0;
 }
 
-void func_00074E9C(void) {
+void func_00074E9C(void *arg0, vec4 const &arg1) {
 }
 
 #if FW_VERSION >= 150
@@ -1436,39 +1436,39 @@ s32 func_00074ED8(s32 arg0) {
     return 0;
 }
 
-void func_00074EE0(void) {
+void func_00074EE0(void *arg0) {
 }
 
-void func_00074EE8(void) {
+void func_00074EE8(void *arg0) {
 }
 
-void func_00074EF0(void) {
+void func_00074EF0(void *arg0, int arg1) {
 }
 
 s32 func_00074EF8(s32 arg0) {
     return 0;
 }
 
-void func_00074F00(void) {
+void func_00074F00(void *arg0, int arg1) {
 }
 
 s32 func_00074F08(s32 arg0) {
     return 0;
 }
 
-void func_00074F10(void) {
+void func_00074F10(void *arg0, float arg1) {
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00074F18);
 
-void func_00074F24(void) {
+void func_00074F24(void *arg0, float arg1, float arg2) {
 }
 
 s32 func_00074F2C(s32 arg0) {
     return 0;
 }
 
-void func_00074F34(void) {
+void func_00074F34(void *arg0, int arg1, bool arg2) {
 }
 
 s32 func_00074F3C(s32 arg0) {

@@ -950,6 +950,9 @@ extern "C++" {
 int PSJS_Exec(PSJSContext const&);
 int PSJS_Free(void*);
 int PSJS_Malloc(unsigned int);
+unsigned short const *PSJS_ClassType_Array();
+unsigned short const *PSJS_ClassType_NativeFunc();
+unsigned short const *PSJS_ClassType_ScriptFunc();
 }
 class PSJSExec {
 public:
@@ -6272,12 +6275,8 @@ void _TIFFsetNString(s32 arg0, s32 arg1, s32 arg2);
 void _TIFFsetShortArray(s32 arg0, s32 arg1, s32 arg2);
 void _TIFFsetString(s32 arg0, M2C_UNK arg1);
 M2C_UNK _Z11PSJS_Mallocj(u32 arg0);
-M2C_UNK *_Z20PSJS_ClassType_Arrayv(void);
-M2C_UNK *_Z25PSJS_ClassType_NativeFuncv(void);
-M2C_UNK *_Z25PSJS_ClassType_ScriptFuncv(void);
 s32 _Z9PSJS_ExecRK11PSJSContext(s32);
 M2C_UNK _Z9PSJS_FreePv(void *arg0);
-s32 _ZN10PSJSObject7DelAttrERK8psjsname(s32 arg0);
 #if FW_VERSION == 100
 s32 _ZN10PSJSObjectC2ERK11PSJSContext(s32, s32);
 #endif
@@ -6568,7 +6567,6 @@ M2C_UNK _ZN9PSJSValue6AssignERK11PSJSContextP13PSJSValueImpl(s32, s32, s32);
 s32 _ZN9PSJSValueaSERKS_(s32, s32);
 void _ZN9PSJSValuedaEPv(void* arg0);
 void _ZN9PSJSValuenaEj(u32 arg0);
-s32 _ZNK10PSJSObject10IsSubClassEPKt(s32 arg0, s32 arg1);
 s32 _ZNK11PSJSContext11GetUserDataEv(void **arg0);
 #if FW_VERSION == 100
 float _ZNK3paf11PhLabelText12GetTextWidthEv(void *arg0);
@@ -6948,7 +6946,7 @@ void func_0002E988(u32 arg0);
 void func_0002E9A4(void* arg0);
 void func_0002E9C0(void);
 s32 *func_0002E9DC(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2);
-M2C_UNK func_0002EAC8(s32);
+int func_0002EAC8(PSJSAttrMap *, psjsname const &);
 M2C_UNK func_0002EB0C(...);
 s32 func_0002EB64(M2C_UNK, M2C_UNK);
 void func_0002F270(struct Unk_func_0003191C_0 *arg0);
