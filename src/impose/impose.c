@@ -171,7 +171,7 @@ INCLUDE_ASM("nonmatchings/impose", func_00000590);
 #if FW_VERSION == 100
 s32 func_00000444(void)
 {
-    u32 fl = D_00018648[0x58 / 4];
+    u32 fl = ((u32)G_IMPOSE->unk58);
     s32 idx = -1;
 
     if (!(fl & 2))
@@ -182,7 +182,7 @@ s32 func_00000444(void)
         idx = 1;
     if (idx == -1)
         return -1;
-    ((void (*)(void))D_00018648[idx + 0xF0 / 4])();
+    ((void (*)(void))G_IMPOSE->unkF0[idx])();
     return 0;
 }
 #endif
@@ -980,25 +980,25 @@ INCLUDE_ASM("nonmatchings/impose", func_00000FD8);
 
 #if FW_VERSION >= 270 && FW_VERSION < 282
 s32 sceImposeGetStatus(void) {
-    return M2C_FIELD(D_00018648, s32 *, 0x78);
+    return G_IMPOSE->unk78;
 }
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 270
 s32 sceImposeGetStatus(void) {
-    return M2C_FIELD(D_00018648, s32 *, 0x6C);
+    return G_IMPOSE->unk6C;
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 s32 sceImposeGetStatus(void) {
-    return M2C_FIELD(D_00018648, s32 *, 0x68);
+    return G_IMPOSE->brightLevel;
 }
 #endif
 
 #if FW_VERSION == 100
 s32 sceImposeGetStatus(void) {
-    return M2C_FIELD(D_00018648, s32 *, 0x58);
+    return G_IMPOSE->unk58;
 }
 #endif
 
@@ -1006,8 +1006,8 @@ s32 sceImposeGetStatus(void) {
 s32 sceImposeChanges(void) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(D_00018648, s32 *, 0x90);
-    M2C_FIELD(D_00018648, s32 *, 0x90) = 0;
+    temp_v0 = G_IMPOSE->unk90;
+    G_IMPOSE->unk90 = 0;
     return temp_v0;
 }
 #endif
@@ -1016,8 +1016,8 @@ s32 sceImposeChanges(void) {
 s32 sceImposeChanges(void) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(D_00018648, s32 *, 0x84);
-    M2C_FIELD(D_00018648, s32 *, 0x84) = 0;
+    temp_v0 = G_IMPOSE->unk84;
+    G_IMPOSE->unk84 = 0;
     return temp_v0;
 }
 #endif
@@ -1026,8 +1026,8 @@ s32 sceImposeChanges(void) {
 s32 sceImposeChanges(void) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(D_00018648, s32 *, 0x80);
-    M2C_FIELD(D_00018648, s32 *, 0x80) = 0;
+    temp_v0 = G_IMPOSE->unk80;
+    G_IMPOSE->unk80 = 0;
     return temp_v0;
 }
 #endif
@@ -1036,8 +1036,8 @@ s32 sceImposeChanges(void) {
 s32 sceImposeChanges(void) {
     s32 temp_v0;
 
-    temp_v0 = M2C_FIELD(D_00018648, s32 *, 0x70);
-    M2C_FIELD(D_00018648, s32 *, 0x70) = 0;
+    temp_v0 = G_IMPOSE->unk70;
+    G_IMPOSE->unk70 = 0;
     return temp_v0;
 }
 #endif
@@ -1064,10 +1064,10 @@ INCLUDE_ASM("nonmatchings/impose", sceImposeHomeButton);
 s32 sceImposeEnd(void) {
     func_0000070C();
     sceKernelUnregisterSysEventHandler(&D_0000F334);
-    sceKernelSetEventFlag(M2C_FIELD(D_00018648, u32 *, 0), 0x80000000U);
-    sceKernelWaitThreadEnd(M2C_FIELD(D_00018648, s32 *, 4), NULL);
-    sceKernelDeleteThread(M2C_FIELD(D_00018648, s32 *, 4));
-    sceKernelDeleteEventFlag((s32) M2C_FIELD(D_00018648, u32 *, 0));
+    sceKernelSetEventFlag(G_IMPOSE->evfId, 0x80000000U);
+    sceKernelWaitThreadEnd(G_IMPOSE->thid, NULL);
+    sceKernelDeleteThread(G_IMPOSE->thid);
+    sceKernelDeleteEventFlag(G_IMPOSE->evfId);
     sceKernelReleaseSubIntrHandler(0x1E, 0x14);
     return 0;
 }
@@ -1076,15 +1076,15 @@ s32 module_reboot_phase(s32 arg0) {
     if (arg0 != 2) {
 
     } else {
-        if (M2C_FIELD(D_00018648, s32 *, 0x78) < 0) {
+        if (G_IMPOSE->unk78 < 0) {
             sceDisplaySetHoldMode(arg0);
         }
         func_0000070C();
         sceKernelUnregisterSysEventHandler(&D_0000F334);
-        sceKernelSetEventFlag(M2C_FIELD(D_00018648, u32 *, 0), 0x80000000U);
-        sceKernelWaitThreadEnd(M2C_FIELD(D_00018648, s32 *, 4), NULL);
-        sceKernelDeleteThread(M2C_FIELD(D_00018648, s32 *, 4));
-        sceKernelDeleteEventFlag((s32) M2C_FIELD(D_00018648, u32 *, 0));
+        sceKernelSetEventFlag(G_IMPOSE->evfId, 0x80000000U);
+        sceKernelWaitThreadEnd(G_IMPOSE->thid, NULL);
+        sceKernelDeleteThread(G_IMPOSE->thid);
+        sceKernelDeleteEventFlag(G_IMPOSE->evfId);
         sceKernelReleaseSubIntrHandler(0x1E, 0x14);
     }
     return 0;
@@ -1096,7 +1096,7 @@ s32 module_reboot_phase(s32 arg0) {
     if (arg0 != 2) {
 
     } else {
-        if (M2C_FIELD(D_00018648, s32 *, 0x6C) < 0) {
+        if (G_IMPOSE->unk6C < 0) {
             sceDisplaySetHoldMode(1);
         }
         sceImposeEnd();
@@ -1107,7 +1107,7 @@ s32 module_reboot_phase(s32 arg0) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 s32 module_reboot_before(void) {
-    if (M2C_FIELD(D_00018648, s32 *, 0x68) < 0) {
+    if (G_IMPOSE->brightLevel < 0) {
         sceDisplaySetHoldMode(1);
     }
     sceImposeEnd();
@@ -1207,13 +1207,13 @@ s32 module_reboot_phase(s32 arg0) {
 #if FW_VERSION == 100
 s32 sceImposeSuspend(void)
 {
-    if (D_00018648[0x90 / 4] == 0) {
-        D_00018648[0x8C / 4] = 1;
+    if (((u32)G_IMPOSE->unk90) == 0) {
+        G_IMPOSE->unk8C = 1;
         func_00000000(8);
     }
-    if (D_00018648[0x94 / 4] != 0) {
+    if (((u32)G_IMPOSE->unk94) != 0) {
         sceDisplayEnable();
-        D_00018648[0x94 / 4] = 0;
+        G_IMPOSE->unk94 = 0;
     }
     sceKernelDisableSubIntr(0x1E, 0x14);
     return 0;
@@ -1407,15 +1407,15 @@ s32 sceImposeResume(void)
 {
     u32 pad[4];
 
-    D_00018648[0x90 / 4] = 0;
+    G_IMPOSE->unk90 = 0;
     sceCtrlPeekBufferPositive(pad, 1);
     if (pad[1] & 0x80000)
-        D_00018648[0x40 / 4] = 1;
+        G_IMPOSE->unk40 = 1;
     else
-        D_00018648[0x40 / 4] = 0;
-    D_00018648[0x98 / 4] = 100;
-    D_00018648[0x9C / 4] = 5;
-    D_00018648[0xB0 / 4] = 0;
+        G_IMPOSE->unk40 = 0;
+    G_IMPOSE->unk98 = 100;
+    G_IMPOSE->unk9C = 5;
+    G_IMPOSE->unkB0 = 0;
     sceKernelEnableSubIntr(0x1E, 0x14);
     return 0;
 }
@@ -1433,7 +1433,7 @@ s32 sceAudioRoutingSetMode(s32 arg0) {
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 s32 sceAudioRoutingGetMode(void) {
-    return M2C_FIELD(D_00018648, s32 *, 0x4C);
+    return G_IMPOSE->unk4C;
 }
 #endif
 
@@ -1443,13 +1443,13 @@ s32 sceAudioRoutingSetVolumeMode(s32 arg0) {
 }
 
 s32 sceAudioRoutingGetVolumeMode(void) {
-    return M2C_FIELD(D_00018648, s32 *, 0x6C);
+    return G_IMPOSE->unk6C;
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 s32 sceAudioRoutingGetMode(void) {
-    return M2C_FIELD(D_00018648, s32 *, 0x48);
+    return G_IMPOSE->unk48;
 }
 #endif
 
@@ -1698,45 +1698,45 @@ INCLUDE_ASM("nonmatchings/impose", func_00002A08);
 
 #if FW_VERSION >= 270 && FW_VERSION < 282
 void func_00002D30(s32 arg0) {
-    if ((M2C_FIELD(D_00018648, s32 *, 0x78) != 0) && !(arg0 & 0x20000) && (M2C_FIELD(D_00018648, s32 *, 0x6C) == 0)) {
+    if ((G_IMPOSE->unk78 != 0) && !(arg0 & 0x20000) && (G_IMPOSE->unk6C == 0)) {
         if (arg0 & 0x100000) {
-            M2C_FIELD(D_00018648, s32 *, 0x98) = (s32) (M2C_FIELD(D_00018648, s32 *, 0x98) | 0x100000);
+            G_IMPOSE->unk98 = (s32) (G_IMPOSE->unk98 | 0x100000);
         }
         if (arg0 & 0x200000) {
-            M2C_FIELD(D_00018648, s32 *, 0xA0) = 0;
-            M2C_FIELD(D_00018648, s32 *, 0x98) = (s32) (M2C_FIELD(D_00018648, s32 *, 0x98) | 0x200000);
+            G_IMPOSE->unkA0 = 0;
+            G_IMPOSE->unk98 = (s32) (G_IMPOSE->unk98 | 0x200000);
         }
-        M2C_FIELD(D_00018648, s32 *, 0xE8) = 0;
+        G_IMPOSE->unkE8 = 0;
     }
 }
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 270
 void func_00002B54(s32 arg0) {
-    if ((M2C_FIELD(D_00018648, s32 *, 0x6C) != 0) && !(arg0 & 0x20000)) {
+    if ((G_IMPOSE->unk6C != 0) && !(arg0 & 0x20000)) {
         if (arg0 & 0x100000) {
-            M2C_FIELD(D_00018648, s32 *, 0x8C) = (s32) (M2C_FIELD(D_00018648, s32 *, 0x8C) | 0x100000);
+            G_IMPOSE->unk8C = (s32) (G_IMPOSE->unk8C | 0x100000);
         }
         if (arg0 & 0x200000) {
-            M2C_FIELD(D_00018648, s32 *, 0x94) = 0;
-            M2C_FIELD(D_00018648, s32 *, 0x8C) = (s32) (M2C_FIELD(D_00018648, s32 *, 0x8C) | 0x200000);
+            G_IMPOSE->unk94 = 0;
+            G_IMPOSE->unk8C = (s32) (G_IMPOSE->unk8C | 0x200000);
         }
-        M2C_FIELD(D_00018648, s32 *, 0xDC) = 0;
+        G_IMPOSE->unkDC = 0;
     }
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00002B54(s32 arg0) {
-    if ((M2C_FIELD(D_00018648, s32 *, 0x68) != 0) && !(arg0 & 0x20000)) {
+    if ((G_IMPOSE->brightLevel != 0) && !(arg0 & 0x20000)) {
         if (arg0 & 0x100000) {
-            M2C_FIELD(D_00018648, s32 *, 0x88) = (s32) (M2C_FIELD(D_00018648, s32 *, 0x88) | 0x100000);
+            G_IMPOSE->unk88 = (s32) (G_IMPOSE->unk88 | 0x100000);
         }
         if (arg0 & 0x200000) {
-            M2C_FIELD(D_00018648, s32 *, 0x90) = 0;
-            M2C_FIELD(D_00018648, s32 *, 0x88) = (s32) (M2C_FIELD(D_00018648, s32 *, 0x88) | 0x200000);
+            G_IMPOSE->unk90 = 0;
+            G_IMPOSE->unk88 = (s32) (G_IMPOSE->unk88 | 0x200000);
         }
-        M2C_FIELD(D_00018648, s32 *, 0xD8) = 0;
+        G_IMPOSE->unkD8 = 0;
     }
 }
 #endif
@@ -1744,11 +1744,11 @@ void func_00002B54(s32 arg0) {
 #if FW_VERSION >= 270 && FW_VERSION < 282
 void func_00002BB4(s32 arg0) {
     if (arg0 & 0x80000) {
-        M2C_FIELD(D_00018648, s32 *, 0x48) = 1;
+        G_IMPOSE->unk48 = 1;
     } else {
-        M2C_FIELD(D_00018648, s32 *, 0x48) = 0;
+        G_IMPOSE->unk48 = 0;
     }
-    if (M2C_FIELD(D_00018648, s32 *, 0x94) != 0) {
+    if (G_IMPOSE->unk94 != 0) {
 
     } else {
         func_00000000(0x20U);
@@ -1759,11 +1759,11 @@ void func_00002BB4(s32 arg0) {
 #if FW_VERSION >= 201 && FW_VERSION < 270
 void func_00002BB4(s32 arg0) {
     if (arg0 & 0x80000) {
-        M2C_FIELD(D_00018648, s32 *, 0x48) = 1;
+        G_IMPOSE->unk48 = 1;
     } else {
-        M2C_FIELD(D_00018648, s32 *, 0x48) = 0;
+        G_IMPOSE->unk48 = 0;
     }
-    if (M2C_FIELD(D_00018648, s32 *, 0x88) != 0) {
+    if (G_IMPOSE->unk88 != 0) {
 
     } else {
         func_00000000(0x20U);
@@ -1774,11 +1774,11 @@ void func_00002BB4(s32 arg0) {
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00002BB4(s32 arg0) {
     if (arg0 & 0x80000) {
-        M2C_FIELD(D_00018648, s32 *, 0x44) = 1;
+        G_IMPOSE->unk44 = 1;
     } else {
-        M2C_FIELD(D_00018648, s32 *, 0x44) = 0;
+        G_IMPOSE->unk44 = 0;
     }
-    if (M2C_FIELD(D_00018648, s32 *, 0x84) != 0) {
+    if (G_IMPOSE->unk84 != 0) {
 
     } else {
         func_00000000(0x20U);
@@ -1807,9 +1807,9 @@ void func_00001D04(s32 arg0) {
     s32 temp_v1;
     s32 var_a0;
 
-    if ((arg0 & 0xC10000) && (temp_v1 = M2C_FIELD(D_00018648, s32 *, 0x58), (temp_v1 != 0)) && !(arg0 & 0x20000)) {
+    if ((arg0 & 0xC10000) && (temp_v1 = G_IMPOSE->unk58, (temp_v1 != 0)) && !(arg0 & 0x20000)) {
         if ((arg0 & 0x10000) && !(temp_v1 & 4)) {
-            if (!(M2C_FIELD(D_00018648, s32 *, 0x60) & 0x10000)) {
+            if (!(G_IMPOSE->unk60 & 0x10000)) {
                 var_a0 = 1;
                 if (!(temp_v1 & 0x10)) {
                     var_a0 = 0xA012;
@@ -1817,29 +1817,29 @@ void func_00001D04(s32 arg0) {
                 sceImposeSetStatus(var_a0);
             }
         }
-        if ((arg0 & 0x400000) && !(M2C_FIELD(D_00018648, s32 *, 0x60) & 0x400000)) {
-            M2C_FIELD(D_00018648, s32 *, 0xB8) = 0;
-            M2C_FIELD(D_00018648, s32 *, 0x74) = (s32) (M2C_FIELD(D_00018648, s32 *, 0x74) | 0x400000);
+        if ((arg0 & 0x400000) && !(G_IMPOSE->unk60 & 0x400000)) {
+            G_IMPOSE->unkB8 = 0;
+            G_IMPOSE->unk74 = (s32) (G_IMPOSE->unk74 | 0x400000);
         }
         if (arg0 & 0x800000) {
-            if (!(M2C_FIELD(D_00018648, s32 *, 0x60) & 0x800000)) {
-                M2C_FIELD(D_00018648, s32 *, 0xBC) = 0;
-                M2C_FIELD(D_00018648, s32 *, 0x74) = (s32) (M2C_FIELD(D_00018648, s32 *, 0x74) | 0x800000);
+            if (!(G_IMPOSE->unk60 & 0x800000)) {
+                G_IMPOSE->unkBC = 0;
+                G_IMPOSE->unk74 = (s32) (G_IMPOSE->unk74 | 0x800000);
             }
         }
     }
 }
 
 void func_00001E08(s32 arg0) {
-    if ((arg0 & 0x300000) && (M2C_FIELD(D_00018648, s32 *, 0x58) != 0) && !(arg0 & 0x20000)) {
+    if ((arg0 & 0x300000) && (G_IMPOSE->unk58 != 0) && !(arg0 & 0x20000)) {
         if (arg0 & 0x100000) {
-            M2C_FIELD(D_00018648, s32 *, 0x74) = (s32) (M2C_FIELD(D_00018648, s32 *, 0x74) | 0x100000);
+            G_IMPOSE->unk74 = (s32) (G_IMPOSE->unk74 | 0x100000);
         }
         if (arg0 & 0x200000) {
-            M2C_FIELD(D_00018648, s32 *, 0x7C) = 0;
-            M2C_FIELD(D_00018648, s32 *, 0x74) = (s32) (M2C_FIELD(D_00018648, s32 *, 0x74) | 0x200000);
+            G_IMPOSE->unk7C = 0;
+            G_IMPOSE->unk74 = (s32) (G_IMPOSE->unk74 | 0x200000);
         }
-        M2C_FIELD(D_00018648, s32 *, 0xB4) = 0;
+        G_IMPOSE->unkB4 = 0;
     }
 }
 #endif
@@ -1847,9 +1847,9 @@ void func_00001E08(s32 arg0) {
 #if FW_VERSION < 103
 void func_00001E78(s32 arg0) {
     if (arg0 & 0x80000) {
-        M2C_FIELD(D_00018648, s32 *, 0x40) = 1;
+        G_IMPOSE->unk40 = 1;
     } else {
-        M2C_FIELD(D_00018648, s32 *, 0x40) = 0;
+        G_IMPOSE->unk40 = 0;
     }
     func_00000000(0x20U);
 }
@@ -2328,7 +2328,7 @@ void func_0000367C(s32 arg0, s32 arg1) {
 void func_000036A8(s32 arg0, s32 arg1) {
     if (arg1 != 0) {
         func_00000028(2);
-        M2C_FIELD(D_00018648, s32 *, 0x70) = (s32) (M2C_FIELD(D_00018648, s32 *, 0x70) | 0x40000000);
+        G_IMPOSE->unk70 = (s32) (G_IMPOSE->unk70 | 0x40000000);
     }
 }
 
