@@ -3959,7 +3959,19 @@ INCLUDE_ASM("nonmatchings/wlan", func_0000A294);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/wlan", func_0000A580);
+s32 func_0000A580(void *ctx)
+{
+    struct {
+        u8 cmd;
+        u8 pad[7];
+    } req;
+
+    *(u32 *)&req = 0;
+    *((u32 *)&req + 1) = 0;
+    req.cmd = 0x25;
+    func_00008AF8((u8 *)ctx + 0xC, &req, 1000);
+    return 4;
+}
 #endif
 
 #if FW_VERSION == 152
@@ -4357,9 +4369,30 @@ INCLUDE_ASM("nonmatchings/wlan", func_0000DFCC);
 INCLUDE_ASM("nonmatchings/wlan", func_0000E074);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION < 201
+s32 func_0000C488(void *dev, s32 arg1, s32 val)
+{
+    u16 tmp;
+
+    if (*(u32 *)((u8 *)dev + 8) & 0x20)
+        return -1;
+    tmp = val;
+    if (func_0000AF9C(dev, 0x44, &tmp) < 0)
+        return -1;
+    func_000068B4(dev, 1);
+    if (func_00015E14(dev, 200) != 0)
+        func_0000AF9C(dev, 0x44, &tmp);
+    func_0000A294(dev, 0x100, tmp, arg1);
+    func_000068B4(dev, 3);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/wlan", func_0000C488);
-#else
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/wlan", func_0000F008);
 
 INCLUDE_ASM("nonmatchings/wlan", func_0000F190);
