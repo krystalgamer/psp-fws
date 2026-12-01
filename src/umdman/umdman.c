@@ -149,7 +149,7 @@ SceUmdDrive *sceUmdManGetUmdDrive(s32 id) {
 }
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 SceUmdDrive *sceUmdManGetUmdDrive(s32 id) {
     if (id != 0)
         return NULL;
@@ -160,7 +160,7 @@ SceUmdDrive *sceUmdManGetUmdDrive(s32 id) {
 }
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManGetUmdDrive);
 #endif
 
@@ -9094,9 +9094,22 @@ INCLUDE_ASM("nonmatchings/umdman", func_0000A664);
 void func_0000A6E4(s32 arg0) {
     D_00019ABC = arg0;
 }
+#endif
 
+#if FW_VERSION == 151
+void func_0000A6F0(void *key) {
+    if (memcmp(key, D_0000FD5C, 0x20) == 0)
+        func_0000A6E4(1);
+    else
+        func_0000A6E4(0);
+}
+#endif
+
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/umdman", func_0000A6F0);
+#endif
 
+#if FW_VERSION >= 151 && FW_VERSION < 201
 u32 sceUmdManGetIntrStateFlag(void) {
     return sceAtaGetIntrStateFlag();
 }
@@ -9284,7 +9297,18 @@ INCLUDE_RODATA("nonmatchings/umdman", D_00010128);
 
 INCLUDE_RODATA("nonmatchings/umdman", D_00010140);
 
-INCLUDE_ASM("nonmatchings/umdman", func_0000AB98);
+s32 func_0000AB98(void) {
+    s32 intr;
+    s32 ret;
+
+    intr = sceKernelCpuSuspendIntr();
+    ret = sceKernelEnableSubIntr(4, 0x18);
+    if (ret < 0) {
+        Kprintf(&D_0000FF50, &D_0000FDB0, D_000100BC, ret);
+    }
+    sceKernelCpuResumeIntr(intr);
+    return ret;
+}
 
 s32 func_0000AC10(void) {
     s32 temp_s1;
@@ -10116,7 +10140,18 @@ void func_0000CA2C(void) {
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/umdman", func_0000C410);
+s32 func_0000C410(s32 prio) {
+    s32 old = D_00019B58;
+    s32 ret;
+
+    if (sceAtaIsDvdDrive() != 0) {
+        ret = sceKernelChangeThreadPriority(D_00019B54, prio);
+        if (ret < 0)
+            return ret;
+        D_00019B58 = prio;
+    }
+    return old;
+}
 
 s32 func_0000C478(void) {
     return D_0001878C;
@@ -10134,9 +10169,27 @@ void sceUmdMan_driver_A869CAB3(void) {
 
 INCLUDE_ASM("nonmatchings/umdman", func_0000C4C0);
 
-INCLUDE_ASM("nonmatchings/umdman", sceUmdManRegisterImposeCallBack);
+s32 sceUmdManRegisterImposeCallBack(s32 cb, s32 arg) {
+    s32 intr = sceKernelCpuSuspendIntr();
 
-INCLUDE_ASM("nonmatchings/umdman", sceUmdManUnRegisterImposeCallBack);
+    D_00019B48 = pspGetGp();
+    D_00019B4C = arg;
+    D_00019B50 = cb;
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
+
+s32 sceUmdManUnRegisterImposeCallBack(void) {
+    s32 intr;
+
+    Kprintf("%s:%s()\n", "fordvd.c", "sceUmdManUnRegisterImposeCallBack");
+    intr = sceKernelCpuSuspendIntr();
+    D_00019B48 = 0;
+    D_00019B4C = 0;
+    D_00019B50 = 0;
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/umdman", func_0000C5D4);
 
@@ -10269,7 +10322,16 @@ s32 sceUmdManGetQueueingTask(void) {
     return D_00019C50;
 }
 
-INCLUDE_ASM("nonmatchings/umdman", func_0000E3CC);
+s32 func_0000E3CC(s32 prio) {
+    s32 old = D_00019C5C;
+    s32 ret;
+
+    ret = sceKernelChangeThreadPriority(D_00019C54, prio);
+    if (ret < 0)
+        return ret;
+    D_00019C5C = prio;
+    return old;
+}
 
 void func_0000E428(void) {
 
@@ -10745,7 +10807,16 @@ void func_0000EAA0(void) {
     sceKernelTerminateThread(D_00019C6C);
 }
 
-INCLUDE_ASM("nonmatchings/umdman", func_0000EAC4);
+s32 func_0000EAC4(s32 prio) {
+    s32 old = D_00019C70;
+    s32 ret;
+
+    ret = sceKernelChangeThreadPriority(D_00019C6C, prio);
+    if (ret < 0)
+        return ret;
+    D_00019C70 = prio;
+    return old;
+}
 #endif
 
 #if FW_VERSION < 150

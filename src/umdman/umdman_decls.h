@@ -208,7 +208,7 @@ extern s32 D_0000EC40;
 extern u8 D_0000EC80[];
 extern u32 D_0000FC80[5];
 extern SceUmdBlock256 D_0000FCC0;
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern u8 D_0000FD5C[];
 #endif
 extern s32 D_0000FDB0;
@@ -217,7 +217,7 @@ extern s32 D_0000FE00;
 extern s32 D_0000FE10;
 extern s32 D_0000FF50;
 extern s32 D_0000FF9C;
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern char D_000100BC[]; /* "_sceUmdManEnableLeptonAliveIntr" */
 #endif
 extern s32 D_00010128;
@@ -265,7 +265,7 @@ extern M2C_UNK D_0001874C;
 extern s32 D_0001878C;
 extern s32 D_000187C0;
 extern s32 D_000187C8;
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern SceUmdDrive D_000187CC;
 #endif
 extern s32 D_000188D0;
@@ -279,19 +279,19 @@ extern s32 D_00019B38;
 extern s32 D_00019B3C;
 extern s32 D_00019B40;
 extern s32 D_00019B44;
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern s32 D_00019B48;
 #endif
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern s32 D_00019B4C;
 #endif
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern s32 D_00019B50;
 #endif
 #if FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
 extern s32 D_00019B54;
 #endif
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern s32 D_00019B58;
 #endif
 extern s32 D_00019B5C;
@@ -305,7 +305,7 @@ extern s32 D_00019C54;
 #if FW_VERSION == 150 || FW_VERSION == 151
 extern s32 D_00019C58;
 #endif
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern s32 D_00019C5C;
 #endif
 #if FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
@@ -313,7 +313,7 @@ extern s32 D_00019C60;
 #endif
 extern s32 D_00019C64;
 extern s32 D_00019C6C;
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern s32 D_00019C70;
 #endif
 extern s32 D_00019C74;
