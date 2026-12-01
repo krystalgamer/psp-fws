@@ -233,7 +233,7 @@ void func_00000440(s32 arg0) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/savedata_utility", func_00000464);
+INCLUDE_ASM("nonmatchings/savedata_utility", _ZN14SuMem_00000464D1Ev);
 
 #if FW_VERSION == 100
 Class_000243B0::Class_000243B0() : unk58(0) {

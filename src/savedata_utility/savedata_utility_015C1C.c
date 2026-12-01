@@ -109,6 +109,9 @@ Class_0001FC80::~Class_0001FC80() {
 }
 #else
 INCLUDE_RODATA("nonmatchings/savedata_utility_015C1C", D_000252B8);
+#if FW_VERSION < 271
+__asm__(".globl _ZTV14Class_000252B8\n_ZTV14Class_000252B8 = D_000252B8 - 8\n");
+#endif
 #endif
 
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_0001FC8011LoadTextureEv);

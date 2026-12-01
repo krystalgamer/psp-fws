@@ -93,6 +93,11 @@ public:
     ~SuMem_00011F6C();
     void Clear() __asm__("func_00011FAC");
 };
+class SuMem_00000464 {
+public:
+    ~SuMem_00000464();
+    u8 pad[0xC];
+};
 #endif
 
 #ifdef __cplusplus
@@ -119,7 +124,8 @@ public:
 /* vtable _ZTV14Class_0001FD00 is data (vptr = label - 8 + 8) */
 class Class_0001FD00 {
 public:
-    u8 pad4[0x10];
+    SuMem_00000464 unk4;
+    s32 unk10;
     SuObj *unk14;
     SuObj *unk18;
     SuObj *unk1C;
@@ -130,6 +136,7 @@ public:
     SuObj *unk30;
     Class_0001FD00();
     virtual ~Class_0001FD00();
+    void Release() __asm__("func_00010A8C");
 };
 #endif
 
@@ -420,6 +427,8 @@ public:
 class Class_000252B8 {
 public:
     virtual ~Class_000252B8();
+    void Clear() __asm__("func_0000E454");
+    SuMem_00000464 unk4;
 };
 #endif
 
@@ -1729,7 +1738,6 @@ u8 func_000001D8(void);
 void func_000003B8(s32 arg0);
 void func_000003D8(void);
 void func_00000440(s32 arg0);
-s32 func_00000464(s32);
 void func_00000494(void *arg0);
 void func_000004D8(void *arg0);
 s32 func_000008A4(void *arg0);

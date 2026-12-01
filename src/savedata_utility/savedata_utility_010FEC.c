@@ -1470,33 +1470,14 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00015700);
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00015738);
 
 #if FW_VERSION < 271
-s32 _ZN14Class_000252B8D2Ev(s32 arg0) {
-    (*(void **)(arg0)) = &D_000252B8;
-    func_0000E454((void *) arg0);
-    return func_00000464(arg0 + 4);
+Class_000252B8::~Class_000252B8() {
+    Clear();
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", _ZN14Class_000252B8D2Ev);
-#endif
 
-#if FW_VERSION < 271
-void _ZN14Class_000252B8D1Ev(M2C_UNK **arg0) {
-    *arg0 = &D_000252B8;
-    func_0000E454(arg0);
-    func_00000464((s32) ((u8 *) arg0 + 4));
-}
-#else
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", _ZN14Class_000252B8D1Ev);
-#endif
 
-#if FW_VERSION < 271
-void _ZN14Class_000252B8D0Ev(M2C_UNK **arg0) {
-    *arg0 = &D_000252B8;
-    func_0000E454(arg0);
-    func_00000464((s32) ((u8 *) arg0 + 4));
-    operator delete((void *) (arg0));
-}
-#else
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", _ZN14Class_000252B8D0Ev);
 
 void func_000157FC(s32 arg0) {
