@@ -4481,7 +4481,6 @@ void *func_0002C864(void *dst, const void *src, s32 n) {
     if (dst == NULL) {
         return NULL;
     }
-    //V{
     if (d >= s) {
         for (n--; n >= 0; n--) {
             d[n] = s[n];
@@ -4493,31 +4492,6 @@ void *func_0002C864(void *dst, const void *src, s32 n) {
         }
     }
     return dst;
-    //V|
-    if (d < s) {
-        while (n > 0) {
-            n--;
-            *d++ = *s++;
-        }
-        return dst;
-    }
-    for (n--; n >= 0; n--) {
-        d[n] = s[n];
-    }
-    return dst;
-    //V|
-    if (d >= s) {
-        for (n--; n >= 0; n--) {
-            d[n] = s[n];
-        }
-        return dst;
-    }
-    while (n > 0) {
-        n--;
-        *d++ = *s++;
-    }
-    return dst;
-    //V}
 }
 #endif
 
