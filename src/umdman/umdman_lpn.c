@@ -321,7 +321,18 @@ INCLUDE_RODATA("nonmatchings/umdman_lpn", D_00010128);
 
 INCLUDE_RODATA("nonmatchings/umdman_lpn", D_00010140);
 
-INCLUDE_ASM("nonmatchings/umdman_lpn", func_0000AB98);
+s32 func_0000AB98(void) {
+    s32 intr;
+    s32 ret;
+
+    intr = sceKernelCpuSuspendIntr();
+    ret = sceKernelEnableSubIntr(4, 0x18);
+    if (ret < 0) {
+        Kprintf(&D_0000FF50, &D_0000FDB0, D_000100BC, ret);
+    }
+    sceKernelCpuResumeIntr(intr);
+    return ret;
+}
 
 s32 func_0000AC10(void) {
     s32 temp_s1;

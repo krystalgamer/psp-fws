@@ -528,6 +528,7 @@
   "D_0000FE10": "extern s32 D_0000FE10;",
   "D_0000FF50": "extern s32 D_0000FF50;",
   "D_0000FF9C": "extern s32 D_0000FF9C;",
+  "D_000100BC": "#if FW_VERSION == 150\nextern char D_000100BC[]; /* \"_sceUmdManEnableLeptonAliveIntr\" */\n#endif",
   "D_00010128": "extern s32 D_00010128;",
   "D_00010140": "extern s32 D_00010140;",
   "D_000109C0": "extern s32 D_000109C0;",

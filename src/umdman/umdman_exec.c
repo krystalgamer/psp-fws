@@ -167,7 +167,19 @@ s32 func_00005E08(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/umdman_exec", func_00005EAC);
+s32 func_00005EAC(s32 n, void *reply, s32 a2) {
+    s32 ret;
+
+    *(u32 *)reply = 0;
+    ret = func_00007E18(n, a2);
+    if (ret != 0) {
+        sceAtaAhbEnableIntr(0x1330000);
+        return ret;
+    }
+    func_000087C4(reply);
+    sceAtaAhbEnableIntr(0x1330000);
+    return 0;
+}
 
 u32 func_00005BD0(void) {
     u32 v;
@@ -291,7 +303,27 @@ INCLUDE_ASM("nonmatchings/umdman_exec", func_000067F8);
 
 INCLUDE_ASM("nonmatchings/umdman_exec", func_00006A84);
 
-INCLUDE_ASM("nonmatchings/umdman_exec", func_00006B08);
+s32 func_00006B08(void) {
+    u8 buf[0x20];
+    u8 reply[0x10];
+    s32 ret;
+
+    sceSysregAtaBusClockEnable();
+    sceUmdManGetUmdDrive(0);
+    if (sceUmdManGetIntrStateFlag() & 4)
+        return 0x80211017;
+    func_0000763C(0xF0003);
+    ret = func_00008410(4, buf);
+    if (ret != 0)
+        return ret;
+    ret = func_0000625C(4, 8, buf);
+    if (ret != 0)
+        return ret;
+    ret = func_00005CE4(4);
+    if (ret != 0)
+        return ret;
+    return func_00005EAC(4, reply, 0);
+}
 
 s32 func_00006BB8(void) {
     u8 buf[0x20];
@@ -599,7 +631,16 @@ void func_0000A364(void) {
 
 INCLUDE_ASM("nonmatchings/umdman_exec", func_00007CF4);
 
-INCLUDE_ASM("nonmatchings/umdman_exec", func_00007DC0);
+s32 func_00007DC0(void) {
+    func_000058D8();
+    func_00006CE0();
+    func_000058D8();
+    func_000076D4();
+    func_00007CF4(0xB0);
+    func_00005DCC(1, 1, 1, 1, 1, 1, 1, 1, 1, 1);
+    func_00007660();
+    return 0;
+}
 
 s32 func_00007E38(s32 a, s32 b)
 {

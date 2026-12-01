@@ -217,6 +217,9 @@ extern s32 D_0000FE00;
 extern s32 D_0000FE10;
 extern s32 D_0000FF50;
 extern s32 D_0000FF9C;
+#if FW_VERSION == 150
+extern char D_000100BC[]; /* "_sceUmdManEnableLeptonAliveIntr" */
+#endif
 extern s32 D_00010128;
 extern s32 D_00010140;
 extern s32 D_000109C0;
