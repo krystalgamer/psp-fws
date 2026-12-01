@@ -561,6 +561,16 @@ struct Unk_vt_func_0002129C_temp_v0 {
     M2C_UNK (*unkB0)(void **, s32 *, M2C_UNK);
 };
 
+#ifdef __cplusplus
+/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
+class VStr {
+public:
+    char *buf;
+    s32 len;
+    VStr &operator=(const VStr &o);
+};
+#endif
+
 typedef float f32;
 
 typedef void (*func_ptr)(void);
@@ -578,6 +588,7 @@ typedef struct PhList PhList;
 typedef struct PhXmBar PhXmBar;
 typedef struct Str_00003E3C Str_00003E3C;
 typedef struct Str_0000F020 Str_0000F020;
+typedef struct VStr VStr;
 struct Class_0002A540 {
     void *vptr;
 };
@@ -612,6 +623,9 @@ struct Str_00003E3C {
     void *vptr;
 };
 struct Str_0000F020 {
+    void *vptr;
+};
+struct VStr {
     void *vptr;
 };
 #endif
