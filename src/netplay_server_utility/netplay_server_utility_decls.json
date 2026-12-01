@@ -100,7 +100,6 @@
   "func_0000320C": "M2C_UNK func_0000320C();",
   "func_000032A0": "M2C_UNK func_000032A0();",
   "func_000032C0": "void func_000032C0(struct Unk_func_000032C0_0 *arg0);",
-  "func_00003514": "void func_00003514(struct Unk_func_00003514_0 *arg0);",
   "func_00003520": "M2C_UNK func_00003520();",
   "func_00003558": "M2C_UNK func_00003558(void *);",
   "func_000036E8": "void func_000036E8(s32 arg0, s32 arg1);",
@@ -122,6 +121,7 @@
  },
  "types": {
   "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int ShowButtonNavigation_Enter(bool);\n}\n}\nextern \"C++\" {\nnamespace vsh {\n    int GetString_Cancel();\n}\n}\nextern \"C++\" {\nnamespace paf {\n    int Sleep(int);\n}\n}\nextern \"C++\" {\nnamespace vsh {\n    RetByValue SetButtonNavigationString_Back(wchar_t const*);\n}\n}\n#endif",
+  "Arr_00003514": "#ifdef __cplusplus\n/* an array of VArrElem (template instance; real class unknown) */\nclass Arr_00003514 {\npublic:\n    VArrElem *data;\n    s32 count;\n    s32 capacity;\n    Arr_00003514();\n};\n#endif",
   "Class_00004490": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00004490 is data (vptr = label - 8 + 8) */\nclass Class_00004490 {\npublic:\n    virtual ~Class_00004490();\n};\n#endif",
   "Class_00004490_2": "#ifdef __cplusplus\n/* vtable _ZTV16Class_00004490_2 is data (vptr = label - 8 + 8) */\nclass Class_00004490_2 {\npublic:\n    virtual ~Class_00004490_2();\n};\n#endif",
   "Str_000005CC": "#ifdef __cplusplus\n/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */\nclass Str_000005CC {\npublic:\n    char *buf;\n    ~Str_000005CC();\n};\n#endif",
@@ -138,6 +138,7 @@
   "Unk_func_00001F5C_0": "struct Unk_func_00001F5C_0 {\n    u8 pad0[0x4];\n    s32 unk4;\n};",
   "Unk_func_000032C0_0": "struct Unk_func_000032C0_0 {\n    u8 pad0[0x4];\n    s32 unk4;\n    u8 pad8[0x14];\n    s32 unk1C;\n};",
   "Unk_func_00003514_0": "struct Unk_func_00003514_0 {\n    s32 unk0;\n    s32 unk4;\n    s32 unk8;\n};",
+  "VArrElem": "#ifdef __cplusplus\n/* an array element type with a trivial (inlined, empty) destructor; real type unknown */\nstruct VArrElem {\n    s32 v;\n    ~VArrElem() {}\n};\n#endif",
   "VStr": "#ifdef __cplusplus\n/* a string-like buffer (empty = the PRX_ZERO sentinel), real name unknown */\nclass VStr {\npublic:\n    char *buf;\n    s32 len;\n    VStr &Assign(const char *s, s32 n);\n};\n#endif",
   "hand_func_00003A00": "typedef void (*func_ptr)(void);"
  },

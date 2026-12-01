@@ -1258,12 +1258,10 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_0000297C);
 #endif
 
 #if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00003514);
+Arr_00003514::Arr_00003514() : data(NULL), count(0), capacity(0) {
+}
 #else
-void func_00003514(struct Unk_func_00003514_0 *arg0) {
-    arg0->unk0 = 0;
-    arg0->unk4 = 0;
-    arg0->unk8 = 0;
+Arr_00003514::Arr_00003514() : data(NULL), count(0), capacity(0) {
 }
 #endif
 

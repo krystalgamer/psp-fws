@@ -132,6 +132,25 @@ struct Unk_func_00003514_0 {
 };
 
 #ifdef __cplusplus
+/* an array element type with a trivial (inlined, empty) destructor; real type unknown */
+struct VArrElem {
+    s32 v;
+    ~VArrElem() {}
+};
+#endif
+
+#ifdef __cplusplus
+/* an array of VArrElem (template instance; real class unknown) */
+class Arr_00003514 {
+public:
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    Arr_00003514();
+};
+#endif
+
+#ifdef __cplusplus
 /* a string-like buffer (empty = the PRX_ZERO sentinel), real name unknown */
 class VStr {
 public:
@@ -144,11 +163,15 @@ public:
 typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
+typedef struct Arr_00003514 Arr_00003514;
 typedef struct Class_00004490 Class_00004490;
 typedef struct Class_00004490_2 Class_00004490_2;
 typedef struct Str_000005CC Str_000005CC;
 typedef struct Str_000017D0 Str_000017D0;
 typedef struct VStr VStr;
+struct Arr_00003514 {
+    void *vptr;
+};
 struct Class_00004490 {
     void *vptr;
 };
@@ -296,7 +319,6 @@ M2C_UNK func_0000312C(...);
 M2C_UNK func_0000320C(...);
 M2C_UNK func_000032A0(...);
 void func_000032C0(struct Unk_func_000032C0_0 *arg0);
-void func_00003514(struct Unk_func_00003514_0 *arg0);
 M2C_UNK func_00003520(...);
 M2C_UNK func_00003558(void *);
 void func_000036E8(s32 arg0, s32 arg1);
