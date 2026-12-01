@@ -14,7 +14,29 @@ INCLUDE_ASM("nonmatchings/clockgen", sceClockgenSetup);
 #else
 INCLUDE_RODATA("nonmatchings/clockgen", D_000007A8);
 
-INCLUDE_ASM("nonmatchings/clockgen", sceClockgenInit);
+s32 sceClockgenInit(void) {
+    u8 recv[16];
+    u8 trsm[1];
+    s32 ret;
+    s32 i;
+
+    sceI2cSetClock(4, 4);
+    ret = sceKernelCreateSema("SceClockgen", 1, 1, 1, NULL);
+    if (ret < 0)
+        return ret;
+    D_00000930.mutex = ret;
+    sceKernelRegisterSysEventHandler(&D_0000093C);
+    trsm[0] = 0;
+    ret = sceI2cMasterTransmitReceive(0xD2, trsm, 1, 0xD2, recv, 16);
+    if (ret < 0) {
+        sceKernelDeleteSema(D_00000930.mutex);
+        D_00000930.mutex = -1;
+        return ret;
+    }
+    for (i = 0; i < recv[0] && i < 3; i++)
+        ((volatile ClockgenContext *)&D_00000930)->curReg[i] = recv[i + 1];
+    return 0;
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/clockgen", sceClockgenSetSpectrumSpreading);
