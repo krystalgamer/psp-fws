@@ -23,7 +23,9 @@ public:
 class SuMem_00012A0C {
 public:
     ~SuMem_00012A0C();
-    u8 pad[0x10];
+    void *unk0;
+    s32 unk4;
+    u8 pad8[0x8];
 };
 class SuMem_00012A5C {
 public:
@@ -1605,9 +1607,6 @@ struct SuMem_00011F6C {
     void *vptr;
 };
 struct SuMem_00012980 {
-    void *vptr;
-};
-struct SuMem_00012A0C {
     void *vptr;
 };
 struct SuMem_00012A5C {
