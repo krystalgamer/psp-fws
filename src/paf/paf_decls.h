@@ -8402,12 +8402,8 @@ s32 func_00106BCC(s32);
 s32 func_00106C00(s32);
 s32 func_00106C34(s32);
 void func_00106C68(struct Unk_func_00106C68_0 *arg0);
-#if FW_VERSION == 100
 float func_00106C98(void *arg0);
-#endif
-#if FW_VERSION == 100
 float func_00106CB0(void *arg0);
-#endif
 s32 func_00106CC8(struct Unk_func_00106CC8_0 *arg0, s32 arg1, s32 arg2);
 s32 func_00106D30(struct Unk_func_00106D30_0 *arg0, s32 arg1);
 s32 func_00106D64(struct Unk_func_00106D64_0 *arg0, s32 arg1);
@@ -8417,9 +8413,7 @@ s32 func_00106DE4(s32);
 s32 func_00106E1C(s32);
 void func_00106E54(struct Unk_func_00106E54_0 *arg0);
 s32 func_00106E84(struct Unk_func_00106E84_0 *arg0);
-#if FW_VERSION == 100
 float func_00106EBC(void *arg0);
-#endif
 s32 func_00106ED4(s32 arg0);
 M2C_UNK func_00106F04(s32);
 void func_00107AF8(s32 arg0, s32 arg1);

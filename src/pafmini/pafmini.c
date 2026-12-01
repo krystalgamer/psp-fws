@@ -2032,7 +2032,16 @@ void paf::View::SetDrawPriority(int prio) {
     *(s32 *) ((u8 *) this + 0x1CC) = prio;
     func_00001A4C(D_000E15A8, this, prio);
 }
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void paf::View::SetDrawPriority(int prio) {
+    *(s32 *) ((u8 *) this + 0x1D0) = prio;
+    func_00001A4C(D_000E15A8, this, prio);
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View15SetDrawPriorityEi);
 #endif
 
@@ -2054,7 +2063,15 @@ INCLUDE_ASM("nonmatchings/pafmini", _ZNK3paf4View12GetInterfaceEi);
 int paf::View::SetInterface(int id, void *p) {
     *func_0000ADF0((u8 *) this + 0x38, &id) = p;
 }
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+int paf::View::SetInterface(int id, void *p) {
+    *func_0000ADF0((u8 *) this + 0x3C, &id) = p;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View12SetInterfaceEiPv);
 #endif
 

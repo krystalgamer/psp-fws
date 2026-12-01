@@ -2859,13 +2859,24 @@ int paf::PhSText::SetColumnOffset(float off) {
         func_000494B8(this, (*((u8 *) this + 0x7C) != 0 || *((u8 *) this + 0x7D) != 0) ? 1 : 2);
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf7PhSText15SetColumnOffsetEf);
-
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004B508);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 150 && FW_VERSION < 201
+int paf::PhSText::SetColumnOffset(float off) {
+    if (*(float *) ((u8 *) this + 0x14C) != off) {
+        *(float *) ((u8 *) this + 0x14C) = off;
+        func_000494B8(this, (*((u8 *) this + 0x7C) != 0 || *((u8 *) this + 0x7D) != 0) ? 1 : 2);
+    }
+}
+#endif
+
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf7PhSText15SetColumnOffsetEf);
+#endif
+
+#if FW_VERSION >= 150
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004B508);
+#else
 s32 func_0004B508(void *arg0, u32 arg1) {
     s32 var_a2;
 

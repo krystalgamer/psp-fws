@@ -105,7 +105,6 @@ void paf::PhText::RemoveAllAttrs() {
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00081D2C);
 
-#if FW_VERSION == 100
 float paf::PhText::GetTextWidth() const {
     float r = 0.0f;
     void *p = *(void **) ((u8 *) this + 0x1E8);
@@ -115,9 +114,6 @@ float paf::PhText::GetTextWidth() const {
     }
     return r;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZNK3paf6PhText12GetTextWidthEv);
-#endif
 
 void paf::PhText::ReleaseSurface() {
     struct Unk_scePaf_A574DB92_0 *arg0 = (struct Unk_scePaf_A574DB92_0 *) this;

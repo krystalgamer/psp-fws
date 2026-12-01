@@ -564,7 +564,6 @@ s32 paf::PhText::GetCurrentPos() const {
     return var_v1;
 }
 
-#if FW_VERSION == 100
 float paf::PhText::GetVisibleLines() const {
     float r = 0.0f;
     void *p = *(void **) ((u8 *) this + 0x1E8);
@@ -574,11 +573,7 @@ float paf::PhText::GetVisibleLines() const {
     }
     return r;
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_0EF6AC", _ZNK3paf6PhText15GetVisibleLinesEv);
-#endif
 
-#if FW_VERSION == 100
 float paf::PhText::GetLineHeight() const {
     float r = 0.0f;
     void *p = *(void **) ((u8 *) this + 0x1E8);
@@ -588,6 +583,3 @@ float paf::PhText::GetLineHeight() const {
     }
     return r;
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_0EF6AC", _ZNK3paf6PhText13GetLineHeightEv);
-#endif
