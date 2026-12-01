@@ -306,8 +306,76 @@ INCLUDE_ASM("nonmatchings/umdman", sceUmdManGetDiscInfo);
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/umdman", func_00001144);
+#endif
 
-INCLUDE_ASM("nonmatchings/umdman", func_0000124C);
+#if FW_VERSION == 102
+s32 func_0000124C(SceSize args, void *argp)
+{
+    s32 ret;
+
+    if (sceKernelDipswAll() & 0x10000) {
+        ret = sceUmdManInit(0xC0);
+        if (ret != 0) {
+            Kprintf("ERROR: UmdMan Initialize Error [%x]!!\n", ret);
+            return 1;
+        }
+    } else {
+        ret = sceUmdManInit(0xB0);
+        if (ret != 0) {
+            Kprintf("ERROR: UmdMan Initialize Error [%x]!!\n", ret);
+            return 1;
+        }
+        sceUmdEnableUMDDetectIntr();
+    }
+    sceAta_driver_4222D6F3();
+    if (func_00001CF0() != 0) {
+        func_00001A44();
+        sceUmdManGpioIntrStop();
+        func_0000C2C8();
+        func_00007B94();
+        sceUmdManPowerOnOff(0, 0);
+        sceUmdManDeleteStateManThread();
+        D_0000E950 = 0;
+        return 1;
+    }
+    D_0000E940 = 0;
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 103
+s32 func_0000124C(SceSize args, void *argp)
+{
+    s32 ret;
+
+    if (sceKernelDipswAll() & 0x10000) {
+        ret = sceUmdManInit(0xC0);
+        if (ret != 0) {
+            Kprintf("ERROR: UmdMan Initialize Error [%x]!!\n", ret);
+            return 1;
+        }
+    } else {
+        ret = sceUmdManInit(0xB0);
+        if (ret != 0) {
+            Kprintf("ERROR: UmdMan Initialize Error [%x]!!\n", ret);
+            return 1;
+        }
+        func_0000E160();
+    }
+    func_0000E008();
+    if (func_00001CF0() != 0) {
+        func_00001A44();
+        sceUmdManGpioIntrStop();
+        func_0000C2C8();
+        func_00007B94();
+        sceUmdManPowerOnOff(0, 0);
+        sceUmdManDeleteStateManThread();
+        D_0000E950 = 0;
+        return 1;
+    }
+    D_0000E940 = 0;
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 350
