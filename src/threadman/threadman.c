@@ -8252,11 +8252,7 @@ INCLUDE_ASM("nonmatchings/threadman", func_00013B38);
 INCLUDE_ASM("nonmatchings/threadman", func_0001415C);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/threadman", func_0000F50C);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_0000F50C(void *arg0, s32 arg1, s32 arg2) {
     s32 var_a2;
     s32 var_a3;
@@ -8269,11 +8265,9 @@ void func_0000F50C(void *arg0, s32 arg1, s32 arg2) {
         var_a3 = M2C_FIELD(arg0, s32 *, 0x74);
     }
     Kprintf("\nThread (thid=0x%x) stack overflow\n Stack = 0x%x, Stack size = 0x%x, SP = 0x%x\n", M2C_FIELD(arg0, s32 *, 8), var_a2, var_a3, arg2);
-    func_0000F378(arg0 - (M2C_FIELD(D_00015B18, u8 *, 0x15) * 4));
+    func_0000F378(arg0 - (g_threadmanInfo.uidThreadType->size * 4));
 }
-#endif
 
-#if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/threadman", func_0000F570);
 
 INCLUDE_ASM("nonmatchings/threadman", func_0000F880);
