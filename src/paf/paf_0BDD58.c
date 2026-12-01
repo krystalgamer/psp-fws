@@ -168,7 +168,28 @@ s32 paf::PhSRender::SetStyle(int cxxp1, vec4 const& cxxp2) {
     return -1;
 }
 
-INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZNK3paf9PhSRender8GetStyleEiRi);
+int paf::PhSRender::GetStyle(int id, int &v) const {
+    int r = -1;
+
+    if (id < 12) {
+        switch (id) {
+        case 6:
+            v = *(u16 *) ((u8 *) this + 8);
+            break;
+        case 7:
+            v = *((u8 *) this + 0xC);
+            break;
+        case 8:
+            v = *((u8 *) this + 0xD);
+            break;
+        case 9:
+            v = *(u16 *) ((u8 *) this + 0xE);
+            break;
+        }
+        r = 0;
+    }
+    return r;
+}
 
 s32 paf::PhSRender::GetStyle(int cxxp1, bool& cxxp2) const {
     return -1;

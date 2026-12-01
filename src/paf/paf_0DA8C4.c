@@ -973,7 +973,23 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E1E30);
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf8PhIPAddr8SetValueEPh);
 
+#if FW_VERSION < 270
+int paf::PhIPAddr::GetValue(unsigned char *buf, int size) {
+    char str[16];
+    int len;
+
+    func_00088810(this);
+    len = sce_paf_private_sprintf(str, "%u.%u.%u.%u", *(s32 *) ((u8 *) this + 0x338), *(s32 *) ((u8 *) this + 0x33C),
+                                  *(s32 *) ((u8 *) this + 0x340), *(s32 *) ((u8 *) this + 0x344));
+    if (len <= 0 || len >= size) {
+        return -1;
+    }
+    sce_paf_private_strcpy((char *) buf, str);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf8PhIPAddr8GetValueEPhi);
+#endif
 
 #if FW_VERSION >= 271 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf8PhIPAddr15SetShadowRenderEPNS_9PhSRenderE);

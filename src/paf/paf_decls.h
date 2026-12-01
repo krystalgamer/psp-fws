@@ -722,6 +722,7 @@ namespace paf {
 class PhIPAddr {
 public:
     s32 WidgetType();
+    int GetValue(unsigned char*, int);
 };
 }
 namespace paf {
@@ -7706,7 +7707,7 @@ s32 func_0008620C(void *arg0, s32 *arg1, s32 *arg2);
 s32 func_00086FB8(s32);
 s32 func_00087510(s32);
 void func_00087550(void *arg0);
-void func_00088810(void *arg0);
+void func_00088810(void *);
 s32 func_0008887C(s32, s32);
 s32 func_000890E8(s32, s32);
 void func_00089198(void);
@@ -9506,11 +9507,12 @@ M2C_UNK sce_paf_private_rand(...);
 M2C_UNK sce_paf_private_realloc(...);
 s32 sce_paf_private_setjmp(s32);
 M2C_UNK sce_paf_private_sinf(...);
+int sce_paf_private_sprintf(char *, const char *, ...);
 M2C_UNK sce_paf_private_sqrtf(...);
 void sce_paf_private_srand(s32 arg0);
 char *sce_paf_private_strchr(const char *s, int c);
 M2C_UNK sce_paf_private_strcmp(s32, s32);
-M2C_UNK sce_paf_private_strcpy(...);
+char *sce_paf_private_strcpy(char *, const char *);
 M2C_UNK sce_paf_private_strlen(...);
 M2C_UNK sce_paf_private_strncpy(...);
 char *sce_paf_private_strrchr(const char *s, char c);
@@ -9522,7 +9524,7 @@ void sinf(void);
 void sqrtf(void);
 void start_pass_downsample(void);
 void std_huff_tables(s32 arg0);
-void strcpy(void);
+char *strcpy(char *, const char *);
 void strlen(void);
 void strncpy(void);
 void tr_static_init(void);

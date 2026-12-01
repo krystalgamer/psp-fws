@@ -94,8 +94,8 @@ INCLUDE_ASM("nonmatchings/paf", strcpy);
 #endif
 
 #if FW_VERSION == 282
-void strcpy(void) {
-    sce_paf_private_strcpy();
+char *strcpy(char *dst, const char *src) {
+    return sce_paf_private_strcpy(dst, src);
 }
 #endif
 
