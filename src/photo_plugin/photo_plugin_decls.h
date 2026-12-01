@@ -1049,6 +1049,16 @@ struct Unk_vt_func_0002550C_arg1 {
     s32 (*unk10)(void **);
 };
 
+#ifdef __cplusplus
+/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
+class VStr {
+public:
+    char *buf;
+    s32 len;
+    VStr &operator=(const VStr &o);
+};
+#endif
+
 typedef float f32;
 
 typedef void (*func_ptr)(void);
@@ -1104,6 +1114,7 @@ typedef struct PhSRender PhSRender;
 typedef struct PhXmList PhXmList;
 typedef struct Str_0000389C Str_0000389C;
 typedef struct Str_000038CC Str_000038CC;
+typedef struct VStr VStr;
 struct Class_ {
     void *vptr;
 };
@@ -1274,6 +1285,9 @@ struct Str_0000389C {
     void *vptr;
 };
 struct Str_000038CC {
+    void *vptr;
+};
+struct VStr {
     void *vptr;
 };
 #endif
@@ -2059,6 +2073,8 @@ s32 sceNetAdhocctlInit(M2C_UNK, M2C_UNK, M2C_UNK *);
 s32 sceNetInit(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 s32 scePaf_BB3CBD19(s32, s32, M2C_UNK);
 M2C_UNK sce_paf_private_free2(void *);
+void *sce_paf_private_malloc2(unsigned int size);
+void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 s32 sce_paf_private_strcmp(s32 *, M2C_UNK *);
 M2C_UNK sce_paf_private_strcpy(s32);
 M2C_UNK sce_paf_private_wcscmp(s32, s32);
