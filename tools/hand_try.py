@@ -244,7 +244,7 @@ def member_symbol(body, names):
     while i < len(body) and depth:
         depth += (body[i] == "(") - (body[i] == ")")
         i += 1
-    rest = re.match(r"\s*(const)?\s*\{", body[i:])
+    rest = re.match(r"\s*(const)?\s*(?::[^{;]*)?\{", body[i:])  # a ctor's member initializers too
     if not rest:
         return None, "C++ member definition not understood"
     qual, const = m[1], bool(rest[1])

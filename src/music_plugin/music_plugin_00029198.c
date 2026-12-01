@@ -4547,9 +4547,8 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00036174);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_000361BC);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", _ZN14Class_0005E798C2Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", _ZN14Class_0005E798C1Ev);
+Class_0005E798::Class_0005E798() : unk18(0), unk1C(0), unk20(0), unk24(0) {
+}
 
 Class_0005E798::~Class_0005E798() {
 }
