@@ -2061,7 +2061,25 @@ INCLUDE_ASM("nonmatchings/registry", func_00004BB8);
 #endif
 
 #if FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/registry", func_00004AF0);
+s32 func_00004AF0(SceRegIndexEntry *cat, const char *name)
+{
+    SceRegCatData *data = (SceRegCatData *)cat->opened->buf;
+    s32 ret;
+
+    ret = func_0000236C(cat, 0x20);
+    if (ret == 0) {
+        ret = func_000058D8(cat, data);
+        if (ret != 0)
+            return ret;
+        cat->numKeys = data->numKeys;
+    } else if (ret != 0x80082720) {
+        return ret;
+    }
+    ret = func_00004BE8(cat, data, name);
+    if (ret != 0)
+        ret = 0x8008271E;
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/registry", func_00004BE8);
 #endif
