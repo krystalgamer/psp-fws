@@ -269,7 +269,32 @@ void func_00000770(void) {
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000770);
 #endif
 
+#if FW_VERSION == 100
+// symbol: func_0000082C
+
+void func_0000082C(void) {
+    s32 n;
+    ImposeWidget *off;
+    ImposeWidget *on;
+    char name[0x20];
+
+    n = vshImposeGetParam(4);
+    off = (ImposeWidget *) D_000014CC->FindWidget(D_00001378);
+    on = (ImposeWidget *) D_000014CC->FindWidget(D_00001398);
+    sce_paf_private_snprintf(name, sizeof(name), D_00001414, n);
+    on->SetTexture(D_000014CC->GetTexture(name), 0);
+    on->unk1FE = 1;
+    on->unk1FF = 1;
+    on->UpdateCameras();
+    on->SetTimeout(100, 2000.0f, (ImposeTimerCB) func_00000180, NULL);
+    off->unk1FE = 0;
+    off->unk1FF = 0;
+    off->UpdateCameras();
+    ((paf::PhHandler *) off)->KillTimerCB(100);
+}
+#else
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_0000082C);
+#endif
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_000008DC);
@@ -411,6 +436,7 @@ INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000C04);
 
 #if FW_VERSION == 100
 // symbol: func_00000C70
+
 void func_00000C70(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
     u32 pad[4];
     void (*fn)(paf::View *) = (void (*)(paf::View *)) arg;
@@ -440,7 +466,27 @@ void func_00000CDC(void) {
 }
 #endif
 
+#if FW_VERSION == 100
+// symbol: func_00000D14
+void func_00000D14(s32 mode, void *arg) {
+    switch (mode) {
+    case 0:
+        D_000014CC->PageClose(D_00001444);
+        D_000014CC->PageOpen(D_00001450, 0, 0);
+        ((paf::PhWidget *) D_000014CC->PageRoot(D_00001450))->SetInterval(100, 33.3333f, func_00000C04, arg);
+        break;
+    case 1:
+        D_000014CC->PageClose(D_00001450);
+        D_000014CC->PageOpen(D_00001444, 0, 0);
+        break;
+    default:
+        return;
+    }
+    func_00000CDC();
+}
+#else
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000D14);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000CE0);

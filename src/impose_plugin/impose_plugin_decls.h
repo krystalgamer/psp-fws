@@ -64,11 +64,16 @@ extern func_ptr D_00001364[];
 extern void *D_00001370[]; /* __JCR_LIST__ */
 extern char D_00001374[]; /* __EH_FRAME_BEGIN__ */
 extern const char D_00001378[];
+extern const char D_00001398[];
 extern s32 D_000013A4;
 extern const char D_000013C0[];
 extern const char D_000013EC[];
 extern const char D_00001404[];
+extern const char D_00001414[];
 extern s32 D_00001434;
+extern const char D_00001444[];
+extern const char D_00001450[];
+extern const char D_0000145C[];
 extern func_ptr *D_00001494; /* crtstuff p = __DTOR_LIST__ + 1 */
 extern M2C_UNK D_000014A0;
 extern u8 D_000014B0; /* crtstuff completed */
@@ -106,6 +111,7 @@ void func_00000BAC(s32 arg0);
 void func_00000C04(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 void func_00000C70(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 void func_00000CDC(void);
+void func_00000D14(s32 mode, void *arg);
 void func_00000D64(void);
 M2C_UNK func_00000DE8(...);
 void func_00000E6C(paf::View *view);
@@ -118,6 +124,7 @@ s32 module_stop(void);
 s32 sceCtrlReadBufferPositive(void *pad, s32 count);
 M2C_UNK scePaf_3DEE8DB4(...);
 M2C_UNK scePaf_499FF48D(...);
+s32 sce_paf_private_snprintf(char *buf, u32 n, const char *fmt, ...);
 u32 vshImposeChanges(void);
 s32 vshImposeGetParam(M2C_UNK);
 M2C_UNK vsh_6D4C06F7(M2C_UNK);
