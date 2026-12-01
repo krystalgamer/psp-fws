@@ -2394,7 +2394,21 @@ INCLUDE_ASM("nonmatchings/paf", _ZN3paf6ModuleC1EPKcS2_i);
 INCLUDE_ASM("nonmatchings/paf", func_0000F5D8);
 #endif
 
-INCLUDE_ASM("nonmatchings/paf", _ZN3paf6ModuleD1Ev);
+paf::Module::~Module() {
+    sceKernelWaitSema(D_001A4E2C, 1, 0);
+    u8 *impl = *(u8 **) this;
+    if (--*(s32 *) (impl + 0x1C) == 0) {
+        func_0000FD60((s32) &D_001A4E20, (s32) impl);
+        sceKernelSignalSema(D_001A4E2C, 1);
+        s32 p = *(s32 *) this;
+        if (p != 0) {
+            func_0000F5B0((void *) p);
+            operator delete((void *) p);
+        }
+    } else {
+        sceKernelSignalSema(D_001A4E2C, 1);
+    }
+}
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf", scePaf_78219D10);
