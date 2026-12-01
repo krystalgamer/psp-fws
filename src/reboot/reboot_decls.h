@@ -342,6 +342,13 @@ struct Unk_func_0000D694_0 {
     u8 unk3;
 };
 
+typedef struct {
+    void *unk0;
+    void *unk4;
+    void *unk8;
+    void *unkC;
+} SceRebootFsDesc;
+
 typedef struct LFlashFreeBlock {
     s32 unk0;
     struct LFlashFreeBlock *next;
@@ -420,6 +427,8 @@ struct SceIoDeviceTable {
 
 extern void *D_00014D00;
 extern s32 (*D_00014EE4)(s32, u32);
+extern const SceRebootFsDesc D_00015528;
+extern const SceRebootFsDesc D_00015558;
 extern char D_00015B34[];
 extern char D_00015B54[];
 extern char D_00015C64[];
@@ -571,6 +580,7 @@ s32 func_00005E10(s32 arg0);
 #if FW_VERSION == 100 || FW_VERSION == 150 || FW_VERSION == 151
 s32 func_00005F60(void);
 #endif
+s32 func_00006B24(s32 type, SceRebootFsDesc *desc);
 s32 func_00007140(void);
 s32 func_000071F0(void);
 s32 func_000071F8(void);
@@ -705,6 +715,7 @@ void *memmove(void *dst, const void *src, s32 n);
 void *memset(void *s, s32 c, s32 n);
 s32 module_bootstart(void);
 s32 prnt(void (*put)(char **, s32), char **arg, const char *fmt, void *ap);
+void sceBzero(void *s, u32 n) __asm__("bzero");
 s32 sceKernelLoadExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo);
 void sceKernelRegisterAssertHandler(void (*arg0)(s32));
 void sceKernelRegisterKprintfHandler(s32 arg0, s32 arg1);

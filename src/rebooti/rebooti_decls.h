@@ -49,6 +49,26 @@ typedef struct LFlashFreeBlock {
     s32 unk8;
 } LFlashFreeBlock;
 
+typedef struct LFlashPart LFlashPart;
+
+struct LFlashPart {
+    u8 pad0[0x4];
+    u32 unk4; 
+    u8 pad8[0x4];
+    u32 unkC; 
+};
+typedef struct LFlashDevInfo LFlashDevInfo;
+
+struct LFlashDevInfo {
+    u8 pad0[0x10];
+    u32 unk10; 
+    u32 unk14; 
+    u32 unk18; 
+    u32 unk1C; 
+    u32 flags; 
+    u8 pad24[0x20];
+};
+
 typedef struct UFatBuf UFatBuf;
 /* sector buffer cache entry (buf_lookup), size unknown */
 struct UFatBuf {
@@ -269,6 +289,13 @@ struct Unk_func_0000D694_0 {
     u8 unk3;
 };
 
+typedef struct {
+    void *unk0;
+    void *unk4;
+    void *unk8;
+    void *unkC;
+} SceRebootFsDesc;
+
 /* 1.00: 8 bytes (no d_userfd_count yet). */
 struct SceIoDeviceEntry {
     SceIoDeviceTable *d_dp; /* 0x0 */
@@ -341,6 +368,8 @@ struct SceIoDeviceTable {
 
 extern s8 D_00012FEC;
 extern char D_00013430[];
+extern const SceRebootFsDesc D_0001388C;
+extern const SceRebootFsDesc D_000138BC;
 extern char D_00013E68[];
 extern char D_00013E88[];
 extern char D_00013F98[];
@@ -457,6 +486,7 @@ void func_00003BB4(SceLoadCoreExecFileInfo *execInfo, s32 ret);
 s32 func_00003BCC(s32 arg0, SceLoadCoreExecFileInfo *arg1, s32 *arg2);
 s32 func_00003ED8(SceHeader *hdr);
 void func_000054EC(u32 *p, s32 n);
+s32 func_00005AF8(s32 type, SceRebootFsDesc *desc);
 s32 func_00006114(void);
 s32 func_000061BC(void);
 s32 func_000061C4(void);
@@ -587,6 +617,7 @@ void *memmove(void *dst, const void *src, s32 n);
 void *memset(void *s, s32 c, s32 n);
 s32 module_bootstart(void);
 s32 prnt(void (*put)(char **, s32), char **arg, const char *fmt, void *ap);
+void sceBzero(void *s, u32 n) __asm__("bzero");
 void sceKernelAssert(s32 test, u32 lvl);
 s32 sceKernelLoadExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo);
 void sceKernelRegisterAssertHandler(void (*arg0)(s32));

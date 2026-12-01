@@ -12,7 +12,22 @@ INCLUDE_RODATA("nonmatchings/reboot_008F5C", D_000152D0);
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00006B24);
 
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00006F0C);
+s32 func_00006F0C(void)
+{
+    SceRebootFsDesc desc = D_00015528;
+    s32 ret;
+
+    if (D_00017364 & 1)
+        return 0;
+    ret = func_0000E128();
+    if (ret != 0)
+        return ret;
+    ret = func_00006B24(4, &desc);
+    if (ret != 0)
+        return ret;
+    D_00017364 |= 1;
+    return 0;
+}
 
 INCLUDE_RODATA("nonmatchings/reboot_008F5C", D_00015500);
 
@@ -36,7 +51,23 @@ INCLUDE_RODATA("nonmatchings/reboot_008F5C", D_00015550);
 
 INCLUDE_RODATA("nonmatchings/reboot_008F5C", D_00015558);
 
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00007148);
+s32 func_00007148(void)
+{
+    SceRebootFsDesc desc = D_00015558;
+    s32 ret;
+
+    ret = func_0000E098();
+    if (ret < 0) {
+        Kprintf("lfatfs.c:%s:register failed\n", "sceLfatfsEntry");
+        return ret;
+    }
+    ret = func_00006B24(2, &desc);
+    if (ret < 0) {
+        Kprintf("fatfs failed\n");
+        return ret;
+    }
+    return ret;
+}
 
 s32 func_00005F60(void) {
     return 0;
@@ -954,7 +985,25 @@ INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000FAE0);
 INCLUDE_RODATA("nonmatchings/reboot_008F5C", D_000142F0);
 #endif
 
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000FBBC);
+s32 func_0000FBBC(SceIoIob *iob, u32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen)
+{
+    LFlashPart *part = iob->i_private;
+    LFlashDev *dev = &D_0001D890;
+    LFlashDevInfo *info = outdata;
+
+    if (cmd != 0x3D001)
+        return 0x80010016;
+    if ((u32)outlen < 0x44)
+        return 0x80010016;
+    if (info == NULL)
+        return 0x80010016;
+    sceBzero(info, 0x44);
+    info->unk10 = part->unk4;
+    info->unk14 = part->unkC;
+    info->unk18 = dev->pageSize;
+    info->unk1C = dev->pageShift;
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000FC60);
 
