@@ -277,7 +277,6 @@ extern s32 D_000079C8;
 extern s32 D_00007F08;
 extern s32 D_00008914;
 extern s32 D_00008C40;
-extern SceSysCallEntryTable D_00008EE4[60];
 extern M2C_UNK D_000097AC;
 extern SceResidentLibrary *g_FreeLibEnt; /* g_FreeLibEnt */
 extern SceStubLibrary *g_FreeLibStub; /* g_FreeLibStub */
@@ -298,7 +297,7 @@ SceResidentLibrary *func_00000098(SceResidentLibrary *lib);
 s32 func_0000010C(void);
 SceStubLibrary *func_0000019C(void);
 SceStubLibrary *func_000001A0(SceStubLibrary *stub);
-s32 func_00000214(void);
+s32 func_00000214();
 SceSysCallEntryTable *func_00000280(void);
 SceSysCallEntryTable *func_000002CC(SceSysCallEntryTable *p);
 s32 func_00000340(void);

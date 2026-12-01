@@ -119,6 +119,7 @@ func_0000606C = 0x0000648C; // type:func rom:0x650C
 D_0000687C_v152 = 0x0000687C; // rom:0x68FC
 // shared names (tools/add_version.py) end
 g_loadCore = 0x000091B8; // size:0x30
+initialSysEntTable = 0x00008EE4; // size:0x2D0
 g_freeSysEnt = 0x000076E8;
 g_pSysEntControl = 0x000076EC;
 g_FreeLibEnt = 0x000076E0;

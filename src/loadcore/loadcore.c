@@ -281,7 +281,7 @@ SceStubLibrary *func_000001A0(SceStubLibrary *stub) {
 INCLUDE_ASM("nonmatchings/loadcore", func_000002CC);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/loadcore", func_00000214);
 #endif
 
@@ -328,6 +328,43 @@ static inline SceSysCallEntryTable *allocSysEnt(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 152
+#define SYSTABLE_HEAP() func_00000B4C()
+#else
+#define SYSTABLE_HEAP() func_000020A0()
+#endif
+
+s32 func_00000214(u32 seed, SceSyscallTable **syscallTable) {
+    s32 i;
+    s32 status;
+    SceSyscallTable *tbl;
+
+    tbl = sceKernelAllocHeapMemory(SYSTABLE_HEAP(), sizeof(SceSyscallTable));
+    if (tbl == NULL) {
+        Kprintf("systable.c:%s:No Heap Memory\n", "SyscallTableInit");
+        return 0x80020001;
+    }
+    tbl->next = NULL;
+    tbl->seed = seed << 2;
+    tbl->funcTableSize = (seed << 2) + 0x3FFC;
+    tbl->tableSize = sizeof(SceSyscallTable);
+    for (i = 0; i < 4096; i++)
+        tbl->syscalls[i] = (void (*)())func_00000340;
+    g_pSysEntControl = allocSysEnt();
+    g_pSysEntControl->inUse = 0;
+    g_pSysEntControl->numEntries = 0x1000;
+    g_pSysEntControl->startAddr = 0;
+    g_pSysEntControl->next = NULL;
+    status = sceKernelRegisterSystemCallTable(tbl);
+    if (status != 0) {
+        Kprintf("systable.c:%s:sceKernelRegisterSystemCallTable failed: 0x%X\n", "SyscallTableInit", status);
+        sceKernelFreeHeapMemory(SYSTABLE_HEAP(), tbl);
+        return status;
+    }
+    *syscallTable = tbl;
+    return 0;
+}
+
 s32 func_00000368(s32 numEntries) {
     SceSysCallEntryTable *cur;
     SceSysCallEntryTable *ent;
@@ -360,7 +397,53 @@ s32 func_00000368(s32 numEntries) {
 INCLUDE_ASM("nonmatchings/loadcore", func_00000368);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+static inline void freeSysEnt(SceSysCallEntryTable *p) {
+    if (p >= &initialSysEntTable[0] && p < &initialSysEntTable[60]) {
+        p->next = g_freeSysEnt;
+        g_freeSysEnt = p;
+        return;
+    }
+    sceKernelFreeHeapMemory(SYSTABLE_HEAP(), p);
+}
+
+SceSysCallEntryTable *func_00000480(u32 addr) {
+    SceSysCallEntryTable *cur;
+    SceSysCallEntryTable *prev;
+    SceSysCallEntryTable *next;
+
+    prev = NULL;
+    for (cur = g_pSysEntControl; cur != NULL; cur = cur->next) {
+        if (cur->startAddr == addr)
+            break;
+        prev = cur;
+    }
+    if (cur == NULL) {
+        Kprintf("systable.c:%s:Cannot found index %d\n", "FreeSysTable", addr);
+        return NULL;
+    }
+    if ((cur->inUse & 1) == 0) {
+        Kprintf("systable.c:%s:try to Release unused table: %d\n", "FreeSysTable", addr);
+        return NULL;
+    }
+    cur->inUse &= ~1;
+    if (prev != NULL && prev->inUse == 0) {
+        prev->numEntries += cur->numEntries;
+        prev->next = cur->next;
+        freeSysEnt(cur);
+        cur = prev;
+    }
+    next = cur->next;
+    if (next == NULL || next->inUse != 0)
+        return cur;
+    cur->numEntries += next->numEntries;
+    cur->next = next->next;
+    freeSysEnt(next);
+    return cur;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/loadcore", func_00000480);
 #endif
 
@@ -410,7 +493,7 @@ SceSysCallEntryTable *func_00000650(SceSysCallEntryTable *p) {
 
 #if FW_VERSION == 152
 SceSysCallEntryTable *func_00000650(SceSysCallEntryTable *p) {
-    if (p >= &D_00008EE4[0] && p < &D_00008EE4[60]) {
+    if (p >= &initialSysEntTable[0] && p < &initialSysEntTable[60]) {
         p->next = g_freeSysEnt;
         g_freeSysEnt = p;
         return p;
