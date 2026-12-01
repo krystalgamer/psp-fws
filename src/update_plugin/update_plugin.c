@@ -1991,7 +1991,21 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_000028FC);
 #endif
 
 #if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/update_plugin", func_00003BB0);
+VWStr &VWStr::Assign(const u16 *s, s32 n) {
+    if (this->buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (s != NULL && *s != 0) {
+        this->buf = (u16 *) sce_paf_private_malloc2((n + 1) << 1);
+        this->len = n;
+        sce_paf_private_memcpy(this->buf, (void *) s, n << 1);
+        this->buf[n] = 0;
+        return *this;
+    }
+    this->buf = (u16 *) &PRX_ZERO;
+    this->len = 0;
+    return *this;
+}
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
@@ -2087,7 +2101,21 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00004120);
 #endif
 
 #if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/update_plugin", func_00003BB0);
+VWStr &VWStr::Assign(const u16 *s, s32 n) {
+    if (this->buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (s != NULL && *s != 0) {
+        this->buf = (u16 *) sce_paf_private_malloc2((n + 1) << 1);
+        this->len = n;
+        sce_paf_private_memcpy(this->buf, (void *) s, n << 1);
+        this->buf[n] = 0;
+        return *this;
+    }
+    this->buf = (u16 *) &PRX_ZERO;
+    this->len = 0;
+    return *this;
+}
 
 INCLUDE_ASM("nonmatchings/update_plugin", func_00003C64);
 
