@@ -1763,6 +1763,7 @@
   "vshMSAudioGetICVInfo": "s32 vshMSAudioGetICVInfo();"
  },
  "types": {
+  "Class_0005F7B8": "#ifdef __cplusplus\n/* vtable _ZTV14Class_0005F7B8 is data (vptr = label - 8 + 8) */\nclass Class_0005F7B8 {\npublic:\n    Class_0005F7B8();\n    virtual ~Class_0005F7B8();\n    void Clear() __asm__(\"func_0003EAF4\");\n\n    s32 unk4;\n    s32 unk8;\n    s32 unkC;\n    s32 unk10;\n    s32 unk14;\n    s32 unk18;\n};\n#endif",
   "0_MuBuf": "#ifdef __cplusplus\n/* member buffer (freed unless it is the shared empty one): non-virtual dtor, called as D1 */\nclass MuBuf_00001290 {\npublic:\n    ~MuBuf_00001290();\n    void *buf;\n};\n#endif",
   "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int BusyIcon_Dec();\n}\n}\nnamespace vsh {\nclass FixedAlloc {\npublic:\n    int Lock(char const*);\n    int Unlock(char const*);\n    static int Instance();\n};\n}\nnamespace paf {\nclass PhHandler {\npublic:\n    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);\n};\n}\n#endif",
   "Class_0005CDA0": "#ifdef __cplusplus\n/* vtable _ZTV14Class_0005CDA0 (vptr D_0005CDA0) */\nclass Class_0005CDA0 : public paf::PhWidget {\npublic:\n    virtual ~Class_0005CDA0();\n};\n#endif",

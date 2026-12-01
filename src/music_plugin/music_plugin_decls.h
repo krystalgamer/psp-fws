@@ -43,6 +43,23 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV14Class_0005F7B8 is data (vptr = label - 8 + 8) */
+class Class_0005F7B8 {
+public:
+    Class_0005F7B8();
+    virtual ~Class_0005F7B8();
+    void Clear() __asm__("func_0003EAF4");
+
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_0005CDA0 (vptr D_0005CDA0) */
 class Class_0005CDA0 : public paf::PhWidget {
 public:
