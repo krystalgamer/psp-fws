@@ -371,9 +371,9 @@ s32 func_0000124C(SceSize args, void *argp)
             Kprintf("ERROR: UmdMan Initialize Error [%x]!!\n", ret);
             return 1;
         }
-        func_0000E160();
+        sceUmdEnableUMDDetectIntr();
     }
-    func_0000E008();
+    sceAta_driver_4222D6F3();
     if (func_00001CF0() != 0) {
         func_00001A44();
         sceUmdManGpioIntrStop();
@@ -7540,7 +7540,7 @@ s32 func_0000B2C4(void) {
 
 #if FW_VERSION == 103
 s32 func_0000B2C4(void) {
-    return __builtin_allegrex_min(func_0000DEF8(D_00013390, &D_0000EC80, NULL), 0);
+    return __builtin_allegrex_min(sceKernelAllocateFpl(D_00013390, &D_0000EC80, NULL), 0);
 }
 #endif
 
