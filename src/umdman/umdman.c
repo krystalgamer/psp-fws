@@ -10,7 +10,25 @@
 #include "umdman_decls.h"
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/umdman", sceUmdManGpioSetup);
+s32 sceUmdManGpioSetup(void)
+{
+    s32 ret;
+
+    ret = ((s32 (*)(void))func_0000C370)();
+    if (ret < 0)
+        return ret;
+    ret = ((s32 (*)(void))func_0000C31C)();
+    if (ret < 0)
+        return ret;
+    if (func_0000222C() != 0) {
+        while (((s32 (*)(void))sceUmdManLPNAssertWakeup)() != 0)
+            ;
+    } else {
+        while (((s32 (*)(void))sceUmdManLPNNegateWakeup)() != 0)
+            ;
+    }
+    return 0;
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManInit);
@@ -6308,7 +6326,33 @@ s32 func_000058D8(void) {
     return 0;
 }
 
-#if FW_VERSION < 201
+#if FW_VERSION < 150
+s32 func_000087C4(u32 *out)
+{
+    u32 v;
+
+    if (out == NULL)
+        return 0x80010016;
+    __asm__ volatile("sync");
+    v = *(volatile u32 *)0xBDF00030;
+    *out = v;
+    __asm__ volatile("sync");
+    if (v == 0)
+        goto ok;
+    if (v == 1)
+        return 0x80211023;
+    if (v - 2 < 7 || v == 10)
+        return 0x80211021;
+    if (v == 9 || v == 11)
+        return 0xC021A006;
+    if (v - 12 < 2)
+        return 0x80211022;
+ok:
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/umdman", func_000087C4);
 #endif
 
@@ -7447,7 +7491,19 @@ INCLUDE_ASM("nonmatchings/umdman", func_00007CF4);
 
 INCLUDE_ASM("nonmatchings/umdman", func_00007DC0);
 
+#if FW_VERSION != 150
+s32 func_00007E38(s32 a, s32 b)
+{
+    s32 *p = &D_00012D00;
+    s32 n = p[3];
+    s32 r = func_00008374(&p[6], n, a, b);
+    if (r != 1)
+        r = 0;
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/umdman", func_00007E38);
+#endif
 
 #if FW_VERSION == 152
 s32 sceUmdManSPKCheckAuth(void) {
@@ -8185,7 +8241,23 @@ INCLUDE_ASM("nonmatchings/umdman", func_00008E28);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/umdman", sceUmdManLPNSetVersion);
+s32 sceUmdManLPNSetVersion(SceUmdDrive *drive)
+{
+    u8 buf[0x38];
+    s32 ret;
+
+    if (drive == NULL)
+        return 0x80010016;
+    ret = sceUmdManGetInquiry(drive, 0x38, buf);
+    if (ret != 0)
+        return ret;
+    D_0000FC80[0] = *(u32 *)&buf[0x24];
+    D_0000FC80[1] = *(u32 *)&buf[0x28];
+    D_0000FC80[2] = *(u32 *)&buf[0x2C];
+    D_0000FC80[3] = *(u32 *)&buf[0x30];
+    D_0000FC80[4] = *(u32 *)&buf[0x34];
+    return 0;
+}
 
 u32 *sceUmdManLPNGetVersion(void) {
     return D_0000FC80;

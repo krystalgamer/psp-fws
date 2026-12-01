@@ -74,9 +74,96 @@ struct Unk_func_00005054_0 {
     s32 unk4;
 };
 
+typedef struct UtilRegEntry {
+    s32 val;
+    s32 unk4;
+    s32 unk8;
+} UtilRegEntry;
+
+typedef struct UtilRegEntryName {
+    char *name;
+    s32 unk4;
+    s32 unk8;
+} UtilRegEntryName;
+
+extern char D_00004C74[];
+extern char D_00004C8C[];
 extern s32 D_00004F80;
+extern UtilRegEntry D_00004FC0[];
 extern s32 D_00004FC0_v150;
 extern s32 D_00004FC0_v152;
+extern UtilRegEntry D_00004FC4[];
+extern UtilRegEntryName D_00004FC8[];
+extern s32 D_00004FCC;
+extern s32 D_00004FD0;
+extern char *D_00004FD4;
+extern s32 D_00004FD8;
+extern s32 D_00004FDC;
+extern char *D_00004FE0;
+extern s32 D_00004FE4;
+extern s32 D_00004FE8;
+extern char *D_00004FEC;
+extern s32 D_00004FF0;
+extern s32 D_00004FF4;
+extern char *D_00004FF8;
+extern s32 D_00004FFC;
+extern s32 D_00005000;
+extern char *D_00005004;
+extern s32 D_00005008;
+extern s32 D_0000500C;
+extern char *D_00005010;
+extern s32 D_00005014;
+extern s32 D_00005018;
+extern char *D_0000501C;
+extern s32 D_00005020;
+extern s32 D_00005024;
+extern char *D_00005028;
+extern s32 D_0000502C;
+extern s32 D_00005030;
+extern char *D_00005034;
+extern s32 D_00005038;
+extern s32 D_0000503C;
+extern char *D_00005040;
+extern s32 D_00005044;
+extern s32 D_00005048;
+extern char *D_0000504C;
+extern s32 D_00005050;
+extern s32 D_00005054;
+extern char *D_00005058;
+extern s32 D_0000505C;
+extern s32 D_00005060;
+extern char *D_00005064;
+extern s32 D_00005068;
+extern s32 D_0000506C;
+extern char *D_00005070;
+extern s32 D_00005074;
+extern s32 D_00005078;
+extern char *D_0000507C;
+extern s32 D_00005080;
+extern s32 D_00005084;
+extern char *D_00005088;
+extern s32 D_0000508C;
+extern s32 D_00005090;
+extern char *D_00005094;
+extern char *D_00005098;
+extern char *D_0000509C;
+extern s32 D_000050A0;
+extern u8 D_000050A4[];
+extern s32 D_000050B4;
+extern s32 D_000050B8;
+extern char *D_000050BC;
+extern char *D_000050C0;
+extern char *D_000050C4;
+extern s32 D_000050C8;
+extern char *D_000050CC;
+extern char *D_000050D0;
+extern char *D_000050D4;
+extern char *D_000050D8;
+extern s32 D_000050DC;
+extern char *D_000050E0;
+extern s32 D_000050E4;
+extern s32 D_000050E8;
+extern s32 D_000050EC;
 extern s32 D_000050F0;
 extern s32 D_000050F4;
 extern s32 D_000050F8;
@@ -92,6 +179,7 @@ extern s32 D_0000511C;
 extern s32 D_00005120;
 extern s32 D_00005124;
 extern s32 D_00005128;
+extern s32 D_0000512C;
 extern s32 D_00005134;
 extern s32 D_00005138;
 extern s32 D_00005138_v150;
@@ -120,6 +208,9 @@ extern s32 D_00006D6C;
 extern s32 D_00006D70;
 extern s32 D_00006D74;
 extern s32 D_00007008;
+extern char D_0000782C[];
+extern char D_00007848[];
+extern char D_00007914[];
 extern M2C_UNK D_00007980;
 extern M2C_UNK D_000079A0;
 extern M2C_UNK D_00007BF0;
@@ -182,7 +273,7 @@ extern s32 D_00009F3C;
 M2C_UNK Kprintf(M2C_UNK *, s32, s32, s32);
 s32 func_000000B4(s32, s32);
 s32 func_000000C4(s32, s32);
-s32 func_000002AC(s32);
+s32 func_000002AC(SceUID modid);
 s32 func_000004D4(s32);
 s32 func_00000550(s32);
 s32 func_000008F8(s32);
@@ -192,8 +283,8 @@ s32 func_00000A74(s32);
 s32 func_00000AC4(s32);
 s32 func_00000B0C(s32);
 s32 func_000011C4(s32, s32);
-s32 func_000011D4(void);
-s32 func_00001200(s32);
+u32 func_000011D4(void);
+void func_00001200(u32 k1);
 s32 func_0000135C(s32);
 s32 func_000014FC(s32, s32);
 s32 func_000015AC(void);
@@ -209,12 +300,16 @@ s32 func_00001CB8(s32 arg0, s32 arg1, void *arg2);
 s32 func_00001D3C(s32 arg0, s32 arg1, void *arg2);
 s32 func_00001DC8(void);
 s32 func_0000207C(void);
+s32 func_00002870(void *arg0);
+s32 func_000029D8(void *arg0);
+s32 func_00002B08(void *arg0);
 #if FW_VERSION == 201
 s32 func_00002B60(void);
 #endif
 #if FW_VERSION == 201
 s32 func_00002B8C(s32);
 #endif
+s32 func_00002C38(void *arg0);
 s32 func_00002E88(void *arg0);
 s32 func_00002FA0(void *arg0);
 s32 func_000034B0(void);
@@ -274,7 +369,11 @@ s32 func_00006350(void);
 void func_0000864C(void);
 #endif
 M2C_UNK memset(s32 *, M2C_UNK, M2C_UNK);
+#if FW_VERSION < 250
+s32 module_start(SceSize args, void *argp);
+#else
 s32 module_start(void);
+#endif
 s32 sceKernelDeleteEventFlag(s32);
 s32 sceKernelDeleteSema(s32);
 s32 sceKernelExitDeleteThread(s32);
@@ -326,14 +425,14 @@ s32 sceUtilityDialogGetParam(void);
 s32 sceUtilityDialogGetSpeed(void);
 s32 sceUtilityDialogGetStructVersion(void);
 s32 sceUtilityDialogGetType(void);
-s32 sceUtilityDialogSetStatus(s32 arg0);
-s32 sceUtilityDialogSetThreadId(s32 arg0);
+s32 sceUtilityDialogSetStatus(s32 status);
+s32 sceUtilityDialogSetThreadId(s32 thid);
 s32 sceUtilityEnd(void);
 s32 sceUtilityGameSharingGetStatus(void);
-s32 sceUtilityGameSharingInitStart(void *arg0);
+s32 sceUtilityGameSharingInitStart(void *param);
 s32 sceUtilityGameSharingShutdownStart(void);
 void sceUtilityGetNetParamLatestID(s32 arg0);
-s32 sceUtilityGetSystemParamString(s32 arg0, void *arg1, u32 arg2);
+s32 sceUtilityGetSystemParamString(s32 id, void *str, u32 len);
 s32 sceUtilityHtmlViewerGetStatus(void);
 s32 sceUtilityHtmlViewerInitStart(void *arg0);
 s32 sceUtilityHtmlViewerShutdownStart(void);
@@ -344,20 +443,36 @@ void sceUtilityInstallShutdownStart(void);
 s32 sceUtilityLoadUsbModule(s32 arg0);
 s32 sceUtilityMsgDialogAbort(void);
 s32 sceUtilityMsgDialogGetStatus(void);
-s32 sceUtilityMsgDialogInitStart(void *arg0);
+s32 sceUtilityMsgDialogInitStart(void *param);
 s32 sceUtilityMsgDialogShutdownStart(void);
 s32 sceUtilityNetconfGetStatus(void);
-s32 sceUtilityNetconfInitStart(void *arg0);
+s32 sceUtilityNetconfInitStart(void *param);
 s32 sceUtilityNetconfShutdownStart(void);
 s32 sceUtilityOskGetStatus(void);
-s32 sceUtilityOskInitStart(void *arg0);
+s32 sceUtilityOskInitStart(void *param);
 s32 sceUtilityOskShutdownStart(void);
+#if FW_VERSION < 250
+s32 sceUtilitySavedataErrGetStatus(void);
+#else
 void sceUtilitySavedataErrGetStatus(void);
+#endif
+#if FW_VERSION < 250
+s32 sceUtilitySavedataErrInitStart(void *param);
+#else
 void sceUtilitySavedataErrInitStart(void);
+#endif
+#if FW_VERSION < 250
+s32 sceUtilitySavedataErrShutdownStart(void);
+#else
 void sceUtilitySavedataErrShutdownStart(void);
+#endif
+#if FW_VERSION < 250
+s32 sceUtilitySavedataErrUpdate(s32 speed);
+#else
 void sceUtilitySavedataErrUpdate(void);
+#endif
 s32 sceUtilitySavedataGetStatus(void);
-s32 sceUtilitySavedataInitStart(void *arg0);
+s32 sceUtilitySavedataInitStart(void *param);
 s32 sceUtilitySavedataShutdownStart(void);
 void sceUtilitySetNetParamLatestID(s32 arg0);
 s32 sceUtilityUnloadUsbModule(s32 arg0);

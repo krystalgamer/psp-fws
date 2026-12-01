@@ -18,6 +18,9 @@ extern s32 D_00004768;
 extern s32 D_0000476C;
 
 s32 Kprintf(const char *fmt, ...);
+#if FW_VERSION == 100
+s32 func_0000005C(s32);
+#endif
 void func_000001CC(void *addr, u32 size);
 void func_000001E8(void *addr, u32 size);
 void func_000002D0(void *addr, u32 size);
