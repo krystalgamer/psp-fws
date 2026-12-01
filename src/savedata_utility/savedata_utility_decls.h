@@ -1325,6 +1325,50 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* an array of VArrElem (template instance; real class unknown) */
+class Arr_00012970 {
+public:
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    Arr_00012970();
+};
+#endif
+
+#ifdef __cplusplus
+/* an array of VArrElem (template instance; real class unknown) */
+class Arr_000129FC {
+public:
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    Arr_000129FC();
+};
+#endif
+
+#ifdef __cplusplus
+/* an array of VArrElem (template instance; real class unknown) */
+class Arr_00012A4C {
+public:
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    Arr_00012A4C();
+};
+#endif
+
+#ifdef __cplusplus
+/* an array of VArrElem (template instance; real class unknown) */
+class Arr_00015310 {
+public:
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    Arr_00015310();
+};
+#endif
+
+#ifdef __cplusplus
 struct VListNode {
     VListNode *next;
     VListNode *prev;
@@ -1384,6 +1428,10 @@ typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
 typedef struct Arr_00005B6C Arr_00005B6C;
+typedef struct Arr_00012970 Arr_00012970;
+typedef struct Arr_000129FC Arr_000129FC;
+typedef struct Arr_00012A4C Arr_00012A4C;
+typedef struct Arr_00015310 Arr_00015310;
 typedef struct Class_000119A0 Class_000119A0;
 typedef struct Class_0001F6D0 Class_0001F6D0;
 typedef struct Class_0001F908 Class_0001F908;
@@ -1457,6 +1505,18 @@ typedef struct VStr VStr;
 typedef struct VStrArray VStrArray;
 typedef struct VWStr VWStr;
 struct Arr_00005B6C {
+    void *vptr;
+};
+struct Arr_00012970 {
+    void *vptr;
+};
+struct Arr_000129FC {
+    void *vptr;
+};
+struct Arr_00012A4C {
+    void *vptr;
+};
+struct Arr_00015310 {
     void *vptr;
 };
 struct Class_000119A0 {
@@ -2352,9 +2412,6 @@ s32 func_000124E0(s32, s32);
 void func_00012504(void *arg0, s8 arg1);
 s32 func_00012848(s32, s32, s32, s32, s32);
 void func_00012928(struct Unk_func_00012928_0 *arg0);
-void func_00012970(struct Unk_func_00012970_0 *arg0);
-void func_000129FC(struct Unk_func_000129FC_0 *arg0);
-void func_00012A4C(struct Unk_func_00012A4C_0 *arg0);
 void func_00012BB4(void **arg0);
 void func_00012C0C(struct Unk_func_00012C0C_0 *arg0);
 #if FW_VERSION == 100
@@ -2409,7 +2466,6 @@ void func_00014420(struct Unk_func_00014420_0 *arg0);
 void func_000145FC(void *arg0);
 void func_00014824(paf::View *view, paf::PhWidget *widget, s32 idx);
 s32 func_0001492C(void *arg0);
-void func_00015310(struct Unk_func_00015310_0 *arg0);
 M2C_UNK func_00015320(void *);
 void func_00015374(s32 arg0, s8 arg1);
 M2C_UNK func_00015388(void *);

@@ -203,7 +203,8 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00011E5C);
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00011EDC);
 
 #if FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_000129FC);
+Arr_000129FC::Arr_000129FC() : data(NULL), count(0), capacity(0) {
+}
 
 SuMem_00012A0C::~SuMem_00012A0C() {
     void *data = this->unk0;
@@ -446,7 +447,8 @@ void func_0000AF9C(void) {
 #endif
 
 #if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00012970);
+Arr_00012970::Arr_00012970() : data(NULL), count(0), capacity(0) {
+}
 #else
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00012848);
 
@@ -454,17 +456,15 @@ void func_00012928(struct Unk_func_00012928_0 *arg0) {
     arg0->unk38 = Job_Start(0, &func_000124B8, arg0, -1, -1, &func_0001250C);
 }
 
-void func_00012970(struct Unk_func_00012970_0 *arg0) {
-    arg0->unk0 = 0;
-    arg0->unk4 = 0;
-    arg0->unk8 = 0;
+Arr_00012970::Arr_00012970() : data(NULL), count(0), capacity(0) {
 }
 #endif
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", _ZN14SuMem_00012980D1Ev);
 
 #if FW_VERSION == 271
-INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_000129FC);
+Arr_000129FC::Arr_000129FC() : data(NULL), count(0), capacity(0) {
+}
 
 SuMem_00012A0C::~SuMem_00012A0C() {
     void *data = this->unk0;
@@ -480,12 +480,10 @@ SuMem_00012A0C::~SuMem_00012A0C() {
 #endif
 
 #if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00012A4C);
+Arr_00012A4C::Arr_00012A4C() : data(NULL), count(0), capacity(0) {
+}
 #else
-void func_000129FC(struct Unk_func_000129FC_0 *arg0) {
-    arg0->unk0 = 0;
-    arg0->unk4 = 0;
-    arg0->unk8 = 0;
+Arr_000129FC::Arr_000129FC() : data(NULL), count(0), capacity(0) {
 }
 
 SuMem_00012A0C::~SuMem_00012A0C() {
@@ -500,10 +498,7 @@ SuMem_00012A0C::~SuMem_00012A0C() {
     }
 }
 
-void func_00012A4C(struct Unk_func_00012A4C_0 *arg0) {
-    arg0->unk0 = 0;
-    arg0->unk4 = 0;
-    arg0->unk8 = 0;
+Arr_00012A4C::Arr_00012A4C() : data(NULL), count(0), capacity(0) {
 }
 #endif
 
@@ -1474,16 +1469,14 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00015E74);
 #endif
 
 #if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00015310);
+Arr_00015310::Arr_00015310() : data(NULL), count(0), capacity(0) {
+}
 #else
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00014EEC);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00014FA8);
 
-void func_00015310(struct Unk_func_00015310_0 *arg0) {
-    arg0->unk0 = 0;
-    arg0->unk4 = 0;
-    arg0->unk8 = 0;
+Arr_00015310::Arr_00015310() : data(NULL), count(0), capacity(0) {
 }
 #endif
 
