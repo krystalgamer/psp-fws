@@ -2382,7 +2382,21 @@ void func_00003530(s32 arg0) {
 INCLUDE_ASM("nonmatchings/fatmsmod", func_00004A84);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_0000354C(SceIoIob *iob, s32 arg1, s32 cmd, s32 *indata, s32 arg4, s32 arg5, s32 arg6) {
+    FatmsDrvArg drv = D_0001B100[0];
+
+    if (cmd == 0x2405852)
+        return 0x80010016;
+    if (cmd == 0x2405853) {
+        *indata = drv.unk0;
+        return 0;
+    }
+    return func_00002874(iob, arg1, cmd, indata, arg4, arg5, arg6, &drv);
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod", func_0000354C);
 #endif
 
@@ -2393,9 +2407,21 @@ s32 func_000035B8(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/fatmsmod", func_000035D4);
+s32 func_000035D4(void) {
+    if (D_000193E0 != 0x1001) {
+        Kprintf("prfile_mod.c:%s:Not Initialize\n", "df_init_oem");
+        return 0x80020001;
+    }
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/fatmsmod", func_00003624);
+s32 func_00003624(void) {
+    if (D_000193E0 != 0x1000) {
+        Kprintf("prfile_mod.c:%s:Not Exit\n", "df_exit_oem");
+        return 0x80020001;
+    }
+    return 0;
+}
 
 s32 func_00003674(SceIoIob *iob, s32 arg1, s32 arg2, s32 arg3) {
     FatmsDrvArg drv = D_0001B100[1];
