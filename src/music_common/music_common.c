@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "music_common_decls.h"
 
@@ -227,7 +229,11 @@ INCLUDE_ASM("nonmatchings/music_common", music_common_C65931C4);
 #if FW_VERSION == 271
 INCLUDE_RODATA("nonmatchings/music_common", D_0001C528);
 
+__asm__(".globl _ZTV14Class_0001C528\n_ZTV14Class_0001C528 = D_0001C528 - 8\n");
+
 INCLUDE_RODATA("nonmatchings/music_common", D_0001C538);
+
+__asm__(".globl _ZTV14Class_0001C538\n_ZTV14Class_0001C538 = D_0001C538 - 8\n");
 
 INCLUDE_ASM("nonmatchings/music_common", music_common_6D7F04FA);
 
@@ -235,11 +241,11 @@ INCLUDE_ASM("nonmatchings/music_common", func_00000D6C);
 
 INCLUDE_ASM("nonmatchings/music_common", func_00000DA8);
 
-INCLUDE_ASM("nonmatchings/music_common", func_00000DE4);
+INCLUDE_ASM("nonmatchings/music_common", _ZN14Class_0001C528D2Ev);
 
-INCLUDE_ASM("nonmatchings/music_common", music_common_9BB2F2B5);
+INCLUDE_ASM("nonmatchings/music_common", _ZN14Class_0001C528D1Ev);
 
-INCLUDE_ASM("nonmatchings/music_common", func_00000E5C);
+INCLUDE_ASM("nonmatchings/music_common", _ZN14Class_0001C528D0Ev);
 
 s32 func_00000EA0(s32 arg0, s32 arg1) {
     func_00001094(arg0);
@@ -261,11 +267,7 @@ INCLUDE_ASM("nonmatchings/music_common", func_00000F3C);
 
 INCLUDE_ASM("nonmatchings/music_common", func_00001094);
 
-INCLUDE_ASM("nonmatchings/music_common", func_00001168);
-
-void func_00001178(M2C_UNK **arg0) {
-    *arg0 = &D_0001C538;
-    operator delete((void *) (arg0));
+Class_0001C538::~Class_0001C538() {
 }
 #endif
 

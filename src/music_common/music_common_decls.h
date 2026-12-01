@@ -12,6 +12,46 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV14Class_00016890 is data (vptr = label - 8 + 8) */
+class Class_00016890 {
+public:
+    virtual ~Class_00016890();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000168A0 is data (vptr = label - 8 + 8) */
+class Class_000168A0 {
+public:
+    virtual ~Class_000168A0();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0001C528 is data (vptr = label - 8 + 8) */
+class Class_0001C528 {
+public:
+    virtual ~Class_0001C528();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0001C538 is data (vptr = label - 8 + 8) */
+class Class_0001C538 {
+public:
+    virtual ~Class_0001C538();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0001CB30 is data (vptr = label - 8 + 8) */
+class Class_0001CB30 {
+public:
+    virtual ~Class_0001CB30();
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_0001D098 is data (vptr = label - 8 + 8) */
 class Class_0001D098 {
 public:
@@ -79,6 +119,22 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV14Class_0001F8C8 is data (vptr = label - 8 + 8) */
+class Class_0001F8C8 {
+public:
+    virtual ~Class_0001F8C8();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_0001F8C8_2 is data (vptr = label - 8 + 8) */
+class Class_0001F8C8_2 {
+public:
+    virtual ~Class_0001F8C8_2();
+};
+#endif
+
+#ifdef __cplusplus
 /* destructor inline (only resets the vptr in derived dtors); vtable _ZTV14Class_0001F8D8 is data */
 class Class_0001F8D8 {
 public:
@@ -95,6 +151,14 @@ public:
     u8 pad1D8[0x14];
     s32 unk1EC;
     virtual ~Class_0001F980();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0001FA58 is data (vptr = label - 8 + 8) */
+class Class_0001FA58 {
+public:
+    virtual ~Class_0001FA58();
 };
 #endif
 
@@ -140,6 +204,22 @@ public:
 class Class_000202D8 {
 public:
     virtual ~Class_000202D8();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00021ED0 is data (vptr = label - 8 + 8) */
+class Class_00021ED0 : public paf::PhWidget {
+public:
+    virtual ~Class_00021ED0();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00021FB0 is data (vptr = label - 8 + 8) */
+class Class_00021FB0 {
+public:
+    virtual ~Class_00021FB0();
 };
 #endif
 
@@ -624,6 +704,11 @@ struct Unk_vt_music_common_3B03E04A_temp_v0 {
 };
 
 #ifndef __cplusplus
+typedef struct Class_00016890 Class_00016890;
+typedef struct Class_000168A0 Class_000168A0;
+typedef struct Class_0001C528 Class_0001C528;
+typedef struct Class_0001C538 Class_0001C538;
+typedef struct Class_0001CB30 Class_0001CB30;
 typedef struct Class_0001D098 Class_0001D098;
 typedef struct Class_0001EF10 Class_0001EF10;
 typedef struct Class_0001EF20 Class_0001EF20;
@@ -632,15 +717,35 @@ typedef struct Class_0001F2A8 Class_0001F2A8;
 typedef struct Class_0001F2B8 Class_0001F2B8;
 typedef struct Class_0001F2B8_2 Class_0001F2B8_2;
 typedef struct Class_0001F2C8 Class_0001F2C8;
+typedef struct Class_0001F8C8 Class_0001F8C8;
+typedef struct Class_0001F8C8_2 Class_0001F8C8_2;
 typedef struct Class_0001F8D8 Class_0001F8D8;
 typedef struct Class_0001F980 Class_0001F980;
+typedef struct Class_0001FA58 Class_0001FA58;
 typedef struct Class_0001FA68 Class_0001FA68;
 typedef struct Class_0001FE40 Class_0001FE40;
 typedef struct Class_0001FE78 Class_0001FE78;
 typedef struct Class_000202B0 Class_000202B0;
 typedef struct Class_000202D8 Class_000202D8;
+typedef struct Class_00021ED0 Class_00021ED0;
+typedef struct Class_00021FB0 Class_00021FB0;
 typedef struct Class_00022470 Class_00022470;
 typedef struct Class_00025320 Class_00025320;
+struct Class_00016890 {
+    void *vptr;
+};
+struct Class_000168A0 {
+    void *vptr;
+};
+struct Class_0001C528 {
+    void *vptr;
+};
+struct Class_0001C538 {
+    void *vptr;
+};
+struct Class_0001CB30 {
+    void *vptr;
+};
 struct Class_0001D098 {
     void *vptr;
 };
@@ -666,6 +771,12 @@ struct Class_0001F2B8_2 {
 struct Class_0001F2C8 {
     void *vptr;
 };
+struct Class_0001F8C8 {
+    void *vptr;
+};
+struct Class_0001F8C8_2 {
+    void *vptr;
+};
 struct Class_0001F8D8 {
     void *vptr;
 };
@@ -675,6 +786,9 @@ struct Class_0001F980 {
     s32 unk1D4;
     u8 pad1D8[0x14];
     s32 unk1EC;
+};
+struct Class_0001FA58 {
+    void *vptr;
 };
 struct Class_0001FA68 {
     void *vptr;
@@ -692,6 +806,12 @@ struct Class_000202B0 {
     void *vptr;
 };
 struct Class_000202D8 {
+    void *vptr;
+};
+struct Class_00021ED0 {
+    void *vptr;
+};
+struct Class_00021FB0 {
     void *vptr;
 };
 struct Class_00022470 {
@@ -734,6 +854,9 @@ extern s32 D_00022A00;
 extern s32 D_00025320;
 extern s32 D_00025B94;
 
+void _ZN14Class_000168A0D0Ev(M2C_UNK **arg0);
+void _ZN14Class_0001C538D0Ev(M2C_UNK **arg0);
+void _ZN14Class_0001CB30D0Ev(M2C_UNK **arg0);
 void _ZN14Class_0001D098D0Ev(void *arg0);
 void _ZN14Class_0001D098D1Ev(void *arg0);
 void _ZN14Class_0001D098D2Ev(void *arg0);
@@ -752,9 +875,13 @@ void _ZN14Class_0001F2A8D0Ev(M2C_UNK **arg0);
 void _ZN14Class_0001F2A8D2Ev(M2C_UNK **arg0);
 void _ZN14Class_0001F2C8D0Ev(M2C_UNK **arg0);
 void _ZN14Class_0001F2C8D2Ev(M2C_UNK **arg0);
+void _ZN14Class_0001F8C8D0Ev(M2C_UNK **arg0);
+void _ZN14Class_0001F8C8D1Ev(M2C_UNK **arg0);
 void _ZN14Class_0001F980D0Ev(M2C_UNK **arg0);
 void _ZN14Class_0001F980D1Ev(M2C_UNK **arg0);
 void _ZN14Class_0001F980D2Ev(M2C_UNK **arg0);
+void _ZN14Class_0001FA58D0Ev(M2C_UNK **arg0);
+void _ZN14Class_0001FA58D1Ev(M2C_UNK **arg0);
 void _ZN14Class_0001FA68C1Ev(M2C_UNK **arg0);
 void _ZN14Class_0001FA68C2Ev(M2C_UNK **arg0);
 void _ZN14Class_0001FA68D0Ev(M2C_UNK **arg0);
@@ -774,10 +901,12 @@ void _ZN14Class_000202B0D2Ev(M2C_UNK **arg0);
 void _ZN14Class_000202D8D0Ev(M2C_UNK **arg0);
 void _ZN14Class_000202D8D1Ev(M2C_UNK **arg0);
 void _ZN14Class_000202D8D2Ev(M2C_UNK **arg0);
+void _ZN14Class_00021FB0D0Ev(M2C_UNK **arg0);
 s32 _ZN14Class_00022470D1Ev(s32);
 void _ZN14Class_00025320D0Ev(s32 **arg0);
 void _ZN14Class_00025320D1Ev(s32 **arg0);
 void _ZN14Class_00025320D2Ev(s32 **arg0);
+void _ZN16Class_0001F8C8_2D0Ev(M2C_UNK **arg0);
 M2C_UNK _ZN3paf8PhWidgetD2Ev(void *self);
 M2C_UNK func_00000000(...);
 s32 func_00000164(s32 arg0, s32 arg1);
