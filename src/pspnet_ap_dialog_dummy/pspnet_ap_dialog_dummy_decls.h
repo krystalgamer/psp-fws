@@ -122,6 +122,7 @@ char *func_00000700(char *dst, const char *src, s32 n);
 char *func_0000077C(const char *s, char c);
 u8 *func_000007AC(u8 *arg0, u8 *arg1);
 s32 func_000007E4(const char *s);
+void *memcpy(void *dst, const void *src, u32 n);
 s32 module_start(void);
 s32 module_stop(void);
 int sceNetApDialogDummyTerm(void);

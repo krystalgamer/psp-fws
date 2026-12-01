@@ -33,7 +33,7 @@ s32 func_000002D0(s32 arg);
 s32 func_00000360(void);
 s32 func_0000036C(void);
 void sceKernelCpuResumeIntr(s32 intr);
-void sceKernelCpuResumeIntrWithSync(s32);
+s32 sceKernelCpuResumeIntrWithSync(s32 intr);
 s32 sceKernelCpuSuspendIntr(void);
 s32 sceKernelSm1RegisterOperations(const SceSm1Operations *ops);
 

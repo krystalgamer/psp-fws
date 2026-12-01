@@ -111,7 +111,20 @@ s32 func_00000184(void) {
     return g_sm1.unk30;
 }
 
-INCLUDE_ASM("nonmatchings/sm1", func_00000190);
+u32 func_00000190(void) {
+    u32 val = *(volatile u32 *)0xBC100040;
+    u32 ret;
+    s32 intr;
+
+    if ((val & 0xC) != 0)
+        return ~*(volatile u32 *)0xB0000010;
+    intr = sceKernelCpuSuspendIntr();
+    ret = ~*(volatile u32 *)0xB0000010;
+    *(volatile u32 *)0xBC100040 = (val & ~0xC) | 8;
+    *(volatile u32 *)0xBC100040 = val;
+    sceKernelCpuResumeIntrWithSync(intr);
+    return ret;
+}
 
 void func_00000214(u32 mask, u32 val) {
     u32 bus = *(volatile u32 *)0xBC100040;

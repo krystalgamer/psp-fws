@@ -166,11 +166,132 @@ void func_00000228(s32 oldState, s32 newState, s32 event, s32 error) {
 
 #if FW_VERSION >= 250
 INCLUDE_RODATA("nonmatchings/pspnet_ap_dialog_dummy", D_000007BC);
+#else
+s32 func_00000294(struct SceNetApDialogDummyParam *param) {
+    union SceNetCnfAPCnfEntry e;
+    s32 ret;
+    u32 v;
+
+    sceUtilityDeleteNetParam(0);
+    ret = sceUtilityCreateNetParam(0);
+    if (ret < 0)
+        goto out;
+    memcpy(e.ssid, param->ssid, sizeof(param->ssid));
+    e.ssid[32] = '\0';
+    ret = sceUtilitySetNetParam(1, &e);
+    if (ret < 0)
+        goto out;
+
+    v = param->auth_proto;
+    switch (v) {
+    case 1:
+        memcpy(e.wep_key, param->wep_key, 5);
+        ret = sceUtilitySetNetParam(3, &e);
+        if (ret < 0)
+            goto out;
+        e.auth_proto = v;
+        break;
+    case 2:
+        memcpy(e.wep_key, param->wep_key, 13);
+        ret = sceUtilitySetNetParam(3, &e);
+        if (ret < 0)
+            goto out;
+        e.auth_proto = v;
+        break;
+    case 0:
+    default:
+        e.auth_proto = 0;
+        break;
+    }
+    ret = sceUtilitySetNetParam(2, &e);
+    if (ret < 0)
+        goto out;
+
+    v = param->how_to_set_ip;
+    switch (v) {
+    case 1:
+        func_00000700(e.ip_address, param->ip_opt.static_ip.ip_address, 16);
+        ret = sceUtilitySetNetParam(5, &e);
+        if (ret < 0)
+            goto out;
+        func_00000700(e.netmask, param->ip_opt.static_ip.netmask, 16);
+        ret = sceUtilitySetNetParam(6, &e);
+        if (ret < 0)
+            goto out;
+        func_00000700(e.default_route, param->ip_opt.static_ip.default_route, 16);
+        ret = sceUtilitySetNetParam(7, &e);
+        if (ret < 0)
+            goto out;
+        e.how_to_set_ip = v;
+        break;
+    case 2:
+        func_00000700(e.auth_name, param->ip_opt.pppoe.auth_name, 128);
+        ret = sceUtilitySetNetParam(11, &e);
+        if (ret < 0)
+            goto out;
+        func_00000700(e.auth_key, param->ip_opt.pppoe.auth_key, 128);
+        ret = sceUtilitySetNetParam(12, &e);
+        if (ret < 0)
+            goto out;
+        e.how_to_set_ip = v;
+        break;
+    case 0:
+    default:
+        e.how_to_set_ip = 0;
+        break;
+    }
+    ret = sceUtilitySetNetParam(4, &e);
+    if (ret < 0)
+        goto out;
+
+    switch (param->dns_flag) {
+    case 1:
+        e.dns_flag = param->dns_flag;
+        break;
+    case 0:
+    default:
+        e.dns_flag = 0;
+        break;
+    }
+    ret = sceUtilitySetNetParam(8, &e);
+    if (ret < 0)
+        goto out;
+    func_00000700(e.primary_dns, param->primary_dns, 16);
+    ret = sceUtilitySetNetParam(9, &e);
+    if (ret < 0)
+        goto out;
+    func_00000700(e.secondary_dns, param->secondary_dns, 16);
+    ret = sceUtilitySetNetParam(10, &e);
+    if (ret < 0)
+        goto out;
+
+    v = param->http_proxy_flag;
+    switch (v) {
+    case 1:
+        func_00000700(e.http_proxy_server, param->http_proxy_server, 128);
+        ret = sceUtilitySetNetParam(14, &e);
+        if (ret < 0)
+            goto out;
+        e.http_proxy_port = param->http_proxy_port;
+        ret = sceUtilitySetNetParam(15, &e);
+        if (ret < 0)
+            goto out;
+        e.http_proxy_flag = v;
+        break;
+    case 0:
+    default:
+        e.http_proxy_flag = 0;
+        break;
+    }
+    ret = sceUtilitySetNetParam(13, &e);
+out:
+    return ret;
+}
 #endif
 
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/pspnet_ap_dialog_dummy", func_00000294);
-
-#if FW_VERSION < 250
+#else
 s32 module_start(void) {
     return 0;
 }

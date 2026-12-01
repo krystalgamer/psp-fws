@@ -40,10 +40,16 @@ extern SceSTimerCB g_timerCB;
 s32 _sceSTimerGetCount(SceSTimerInfo *timer);
 void _sceSTimerStopCount(SceSTimerInfo *timer);
 void func_00000128(SceSTimerInfo *timer);
+s32 resumeSTimer(void);
 void sceKernelCpuResumeIntr(s32);
 s32 sceKernelCpuSuspendIntr(void);
 s32 sceKernelDisableIntr(s32);
 s32 sceKernelEnableIntr(s32);
 s32 sceKernelIsIntrContext(void);
+s32 sceKernelRegisterIntrHandler(s32 intno, s32 no, void *handler, void *arg, void *opt);
+s32 sceKernelRegisterResumeHandler(s32 no, void *func, s32 num);
+s32 sceKernelRegisterSuspendHandler(s32 no, void *func, s32 num);
+s32 suspendSTimer(void);
+s32 systimerhandler(s32 arg0, SceSTimerInfo *timer, s32 arg2);
 
 #endif

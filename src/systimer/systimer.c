@@ -64,7 +64,27 @@ s32 _sceSTimerGetCount(SceSTimerInfo *timer) {
 INCLUDE_ASM("nonmatchings/systimer", _sceSTimerGetCount);
 #endif
 
+#if FW_VERSION < 150
+s32 module_bootstart(void) {
+    s32 oldIntr;
+    s32 i;
+    SceSTimerInfo *timer;
+
+    oldIntr = sceKernelCpuSuspendIntr();
+    for (i = 0; i < 4; i++) {
+        timer = &g_timerCB.SYSTMR[i];
+        func_00000128(timer);
+        timer->timid = -1;
+        sceKernelRegisterIntrHandler(timer->intrcode, 1, systimerhandler, timer, NULL);
+    }
+    sceKernelRegisterSuspendHandler(10, suspendSTimer, 0);
+    sceKernelRegisterResumeHandler(10, resumeSTimer, 0);
+    sceKernelCpuResumeIntr(oldIntr);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/systimer", module_bootstart);
+#endif
 
 s32 module_reboot_before(void) {
     s32 oldIntr = sceKernelCpuSuspendIntr();

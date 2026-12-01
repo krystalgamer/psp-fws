@@ -26,7 +26,22 @@ INCLUDE_RODATA("nonmatchings/gpio", D_00000E18);
 
 INCLUDE_ASM("nonmatchings/gpio", sceGpioSetIntrMode);
 
-INCLUDE_ASM("nonmatchings/gpio", sceGpioGetIntrMode);
+s32 sceGpioGetIntrMode(u32 port) {
+    u32 m0 = (D_00000E80.intrMode0 >> port) & 1;
+    u32 m1 = (D_00000E80.intrMode1 >> port) & 1;
+    u32 m2 = (D_00000E80.intrMode2 >> port) & 1;
+
+    if (m0) {
+        if (m1)
+            return 0;
+        return 1;
+    }
+    if (m1 && m2)
+        return 4;
+    if (m1)
+        return 2;
+    return 3;
+}
 
 #if FW_VERSION < 150
 s32 module_start(void) {
@@ -163,7 +178,21 @@ s32 sceGpioQueryIntr(u32 port) {
     return (*(volatile u32 *)0xBE240020 >> port) & 1;
 }
 
-INCLUDE_ASM("nonmatchings/gpio", sceGpioAcquireIntr);
+s32 sceGpioAcquireIntr(u32 port) {
+    s32 intr;
+    s32 ret;
+
+    ret = 0x80000102;
+    if (port >= 32)
+        goto end;
+    intr = sceKernelCpuSuspendIntr();
+    ret = *(volatile u32 *)0xBE240020 >> port;
+    ret &= 1;
+    *(volatile u32 *)0xBE240024 = ret << port;
+    sceKernelCpuResumeIntrWithSync(intr);
+end:
+    return ret;
+}
 
 #if FW_VERSION < 282
 s32 sceGpioGetCapturePort(u32 arg0) {

@@ -1,14 +1,25 @@
 {
  "funcs": {
-  "sceKernelDmaRegisterDdrFlush": "M2C_UNK sceKernelDmaRegisterDdrFlush(M2C_UNK);",
+  "func_000002A0": "void func_000002A0(void);",
+  "memcpy": "void *memcpy(void *dst, const void *src, u32 n);",
   "module_reboot_before": "s32 module_reboot_before(void);",
   "module_start": "s32 module_start(void);",
+  "sceDdrChangePllClock": "s32 sceDdrChangePllClock(s32 mode);",
   "sceDdrEnd": "s32 sceDdrEnd(void);",
+  "sceDdrFlush": "s32 sceDdrFlush(s32 mask);",
   "sceDdrInit": "s32 sceDdrInit(void);",
+  "sceDdrReadDllDelay": "u32 sceDdrReadDllDelay(void);",
   "sceDdrResume": "s32 sceDdrResume(void);",
-  "sceDdrSuspend": "s32 sceDdrSuspend(void);"
+  "sceDdrSuspend": "s32 sceDdrSuspend(void);",
+  "sceKernelCpuResumeIntrWithSync": "void sceKernelCpuResumeIntrWithSync(s32 intr);",
+  "sceKernelCpuSuspendIntr": "s32 sceKernelCpuSuspendIntr(void);",
+  "sceKernelDcacheWritebackAll": "void sceKernelDcacheWritebackAll(void);",
+  "sceKernelDmaRegisterDdrFlush": "s32 sceKernelDmaRegisterDdrFlush(s32 (*func)(s32));",
+  "sceSysregPllUpdateFrequency": "s32 sceSysregPllUpdateFrequency(void);"
  },
  "vars": {
-  "sceDdrFlush": "extern M2C_UNK sceDdrFlush;"
+  "D_00000900": "extern u32 D_00000900[16];",
+  "D_00000900_v100": "extern s32 D_00000900_v100;",
+  "D_00000904": "extern u32 D_00000904[];"
  }
 }
