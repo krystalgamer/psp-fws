@@ -6536,9 +6536,41 @@ s32 sceUmdManSPKEndCmd(s32 n, void *reply, s32 a2) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/umdman", func_00005CE4);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 152
+s32 func_00005E08(void) {
+    u32 busy;
+    u32 stat;
+    u32 en;
+
+    sceSysregAtaBusClockEnable();
+    __asm__ volatile("sync");
+    busy = *(volatile u32 *)0xBDF00014;
+    en = *(volatile u32 *)0xBDF0001C;
+    stat = *(volatile u32 *)0xBDF00010;
+    if (!(en & 1) || !(stat & 0xA))
+        return 0;
+    if (busy != 0)
+        return 0x80211016;
+    while (1) {
+        *(volatile u32 *)0xBDF00014 |= 1;
+        busy = *(volatile u32 *)0xBDF00014;
+        if (busy == 0)
+            break;
+        sceKernelDelayThread(100);
+    }
+    sceAta_driver_E3E1EED7(0);
+    __asm__ volatile("sync");
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/umdman", func_00005E08);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/umdman", func_00005EAC);
 #endif
 

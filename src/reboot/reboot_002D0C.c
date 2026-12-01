@@ -383,7 +383,35 @@ s32 func_00004444(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/reboot_002D0C", func_0000444C);
+void func_0000444C(s32 mode) {
+    volatile u32 *hw = (volatile u32 *)0xBE4C0000;
+    s32 v;
+
+    if (mode == 0) {
+        hw[11] = hw[11] & ~0x10;
+        return;
+    }
+    hw[11] = hw[11] | 0x10;
+    switch (mode) {
+    case 8:
+        v = 9;
+        break;
+    case 16:
+        v = 0x12;
+        break;
+    case 24:
+        v = 0x1B;
+        break;
+    case 28:
+        v = 0x24;
+        break;
+    case 4:
+    default:
+        hw[13] = 0;
+        return;
+    }
+    hw[13] = v;
+}
 
 void func_000044D0(void *p, s32 c)
 {
@@ -419,9 +447,33 @@ INCLUDE_RODATA("nonmatchings/reboot_002D0C", D_00014E18);
 INCLUDE_RODATA("nonmatchings/reboot_002D0C", D_00014EA8);
 
 INCLUDE_RODATA("nonmatchings/reboot_002D0C", D_00014EAC);
+#endif
 
+#if FW_VERSION == 151
+s32 func_00004B70(u32 *hdr, s32 arg1) {
+    s32 ret = 0;
+    s32 res;
+
+    if (*hdr != 0x5053507E) {
+        if (getCop0Reg22() == 0)
+            Kprintf("Cannot handle plain psp configuration file.\n");
+        res = -1;
+        ret = res;
+    } else if (D_00017334 == NULL) {
+        res = 0x8002013A;
+    } else {
+        ((s32 (*)(u32 *, s32, s32 *))D_00017334)(hdr, arg1, &ret);
+        res = ret;
+    }
+    return res;
+}
+#endif
+
+#if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/reboot_002D0C", func_00004B70);
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/reboot_002D0C", func_00004BE8);
 
 INCLUDE_ASM("nonmatchings/reboot_002D0C", func_00004E18);
