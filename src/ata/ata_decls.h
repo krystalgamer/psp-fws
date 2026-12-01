@@ -196,7 +196,11 @@ s32 func_000019F0(void);
 void func_00001ED8(s32 mode);
 void func_00001F14(s32 mode);
 void func_00001F5C(s32 mode);
+#if FW_VERSION < 150
 s32 func_00002074(SceAtaDrive *drive, u8 features, s8 dev, s32 a3, u32 a4, SceAtaCmd *cmd, s32 a6);
+#else
+s32 func_00002074(SceAtaDrive *drive, s32 features, s32 dev, s32 a3, u32 a4, SceAtaCmd *cmd, s32 a6);
+#endif
 s32 func_000020F8(SceAtaDrive *drive, SceAtaCmd *cmd, void *buf);
 s32 func_00002120(void);
 s32 func_00002124(SceAtaTaskFile *tf);
@@ -227,7 +231,11 @@ s32 func_00003440(u32 no, SceAtaIntrFunc func, void *arg);
 s32 func_000034CC(void);
 s32 func_0000356C(s32 a0, s32 a1, s32 a2);
 s32 func_0000358C(s32 a0, s32 a1);
+#if FW_VERSION < 150
 s32 func_00003680(SceAtaDrive *drive, u8 type, s8 dev, s32 a3, SceAtaCmd *cmd, s32 a5);
+#else
+s32 func_00003680(SceAtaDrive *drive, s32 type, s32 dev, s32 a3, SceAtaCmd *cmd, s32 a5);
+#endif
 s32 func_000036FC(void);
 s32 func_00003704(void);
 s32 func_0000370C(void);

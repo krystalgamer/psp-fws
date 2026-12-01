@@ -70,7 +70,22 @@ s32 func_00002074(SceAtaDrive *drive, u8 features, s8 dev, s32 a3, u32 a4, SceAt
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/atacmd", func_00002074);
+s32 func_00002074(SceAtaDrive *drive, s32 features, s32 dev, s32 a3, u32 a4, SceAtaCmd *cmd, s32 a6) {
+    s32 ret;
+    if (drive == NULL || cmd == NULL) {
+        return 0x800001FF;
+    }
+    drive->protocol = 1;
+    cmd->unk8 = a4;
+    *(u32 *)&cmd->buf = 0;
+    cmd->tf.features = features;
+    ret = func_00003680(drive, features, dev, a3, cmd, a6);
+    if (ret != 0) {
+        return ret;
+    }
+    cmd->tf.command = 0xEF;
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 271
@@ -375,7 +390,25 @@ const char D_0000412C[4] = "";
 INCLUDE_ASM("nonmatchings/atacmd", sceAtaExecPacketCmd);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_00002CE8(s32 a0, s32 count, s32 a2, s32 dev, s32 a4, s32 mode, SceAtaCmd *cmd) {
+    cmd->tf.devctl = (a0 << 1) | 8;
+    cmd->unk8 = 0;
+    if (mode == 8 || mode == 0x10 || mode == 0x100) {
+        cmd->tf.features = (a2 << 1) | 1;
+    } else {
+        cmd->tf.features = a2 << 1;
+    }
+    cmd->tf.sector = 0;
+    cmd->tf.lcyl = count;
+    cmd->tf.nsector = a4 << 3;
+    cmd->tf.hcyl = count >> 8;
+    cmd->tf.select = dev << 4;
+    cmd->tf.command = 0xA0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/atacmd", func_00002CE8);
 #endif
 
@@ -469,7 +502,23 @@ s32 func_00003680(SceAtaDrive *drive, u8 type, s8 dev, s32 a3, SceAtaCmd *cmd, s
     return 0;
 }
 #else
-INCLUDE_ASM("nonmatchings/atacmd", func_00003680);
+s32 func_00003680(SceAtaDrive *drive, s32 type, s32 dev, s32 a3, SceAtaCmd *cmd, s32 a5) {
+    u8 n;
+    s32 ret;
+    if (type != 3) {
+        return 0x8021101D;
+    }
+    ret = func_000039AC(drive, a3, &n);
+    if (ret != 0) {
+        return ret;
+    }
+    cmd->tf.select = dev << 4;
+    cmd->tf.sector = 0;
+    cmd->tf.lcyl = 0;
+    cmd->tf.hcyl = 0;
+    cmd->tf.nsector = n;
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
