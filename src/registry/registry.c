@@ -1493,7 +1493,33 @@ void regAddOpenCategory(s32 hive, SceRegIndexEntry *cat) {
     g_catCount++;
 }
 
-#if FW_VERSION >= 152 && FW_VERSION < 282
+#if FW_VERSION == 152
+void func_00003604(SceRegIndexEntry *cat) {
+    SceRegCatNode *prev = NULL;
+    SceRegCatNode *n = g_catHead;
+    s32 i;
+
+    for (i = 0; i < g_catCount; i++) {
+        if (n->cat == cat)
+            break;
+        prev = n;
+        n = n->next;
+    }
+    if (n == NULL)
+        return;
+    if (n == g_catHead) {
+        g_catHead = n->next;
+    } else {
+        prev->next = n->next;
+        if (n == g_catTail)
+            g_catTail = prev;
+    }
+    regFree(n);
+    g_catCount--;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/registry", func_00003604);
 #endif
 
