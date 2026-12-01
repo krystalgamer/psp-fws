@@ -816,7 +816,25 @@ void func_00005B88(s32 arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
+#if FW_VERSION < 200
+void paf::View::PlayAnimSequence(paf::PhWidget *widget, char const *name) {
+    s32 table;
+    s32 node;
+    s32 res = resource;
+
+    if (res == 0) {
+        return;
+    }
+    if (PAF_Resource_DOMGetNodeTable(res, 0x900, &table) != 0
+        || PAF_Resource_DOMGetNodeChildByID(resource, table, name, &node) != 0) {
+        sce_paf_private_printf("Error: unknown anim element - %s \n", name);
+        return;
+    }
+    func_00005AF8((s32) this, (s32) widget, node);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View16PlayAnimSequenceEPNS_8PhWidgetEPKc);
+#endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View16StopAnimSequenceEPNS_8PhWidgetE);
