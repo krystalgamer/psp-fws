@@ -42,7 +42,7 @@ extern s32 D_00002DB0;
 extern s32 D_00002DD0;
 extern s32 D_00002E00;
 extern s32 D_00002E10;
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern M2C_UNK D_00003430;
 #endif
 extern s32 D_00003460;

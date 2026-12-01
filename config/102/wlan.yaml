@@ -54,6 +54,8 @@ segments:
     vram: 0x0
     subsegments:
       - [0x80, c, wlan]
+      - [0x6BB4, c, wlan_00006B04]
+      - [0x8790, c, wlan_000086E0]
       - [0x11214, c, wlan_00011160]
       - [0x1183C, c, wlan_00011788]
       - { start: 0x12B00, type: asm, name: sceStub, linker_section: .sceStub.text }
@@ -68,6 +70,8 @@ segments:
       - { start: 0x12F44, type: rodata, name: resident, linker_section: .rodata.sceResident }
       - { start: 0x13208, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - [0x1336C, .rodata, wlan]
+      - [0x13648, .rodata, wlan_00006B04]
+      - [0x1367C, .rodata, wlan_000086E0]
   - name: wlan_seg1
     type: code
     start: 0x13860

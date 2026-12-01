@@ -4157,7 +4157,29 @@ INCLUDE_ASM("nonmatchings/libhttp", func_000097A4);
 INCLUDE_ASM("nonmatchings/libhttp", func_00009B1C);
 #endif
 
+#if FW_VERSION < 271
+void func_00009CA4(void *name) {
+    u8 *oid;
+    s32 oidlen;
+    u8 *val;
+    s32 type;
+    s32 len;
+    s32 n;
+    s32 i;
+    s32 j;
+
+    n = SSLCERT_NAME_get_entry_count(name);
+    for (i = 0; i < n; i++) {
+        if (SSLCERT_NAME_ENTRY_get_info(SSLCERT_NAME_get_entry(name, i), 0, &oid, &oidlen, &val, &type, &len) != 0) {
+            SSLCERT_OID_to_string(oid, oidlen, 0);
+            for (j = 0; j < len; j++)
+                ;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/libhttp", func_00009CA4);
+#endif
 
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/libhttp", func_0000A02C);

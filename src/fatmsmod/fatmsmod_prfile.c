@@ -907,11 +907,34 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00011454);
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00009FF4);
 
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000A128);
+#endif
 
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000A3AC);
+#if FW_VERSION < 201
+s32 func_0000A3AC(PfDirCursor *cur) {
+    u32 unk34;
+    s8 index;
+    s32 unk38;
+
+    func_000072F0(cur);
+    index = cur->index;
+    unk38 = cur->unk38;
+    unk34 = *(u32 *)((u8 *)cur + 0x34);
+    while (func_00006414(cur, D_00027B98, 1, 0) != -1) {
+        if (func_0000A99C(cur) == -1)
+            return -1;
+    }
+    if (D_00019E04 != 0)
+        return -1;
+    cur->index = index;
+    cur->unk38 = unk38;
+    *(u32 *)((u8 *)cur + 0x34) = unk34;
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000A3AC);
+
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00011318);
 #endif
 
@@ -1770,11 +1793,38 @@ s32 func_0000BB3C(const u8 *end, const u8 *p) {
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000BB3C);
 #endif
 
-#if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000BBAC);
+#if FW_VERSION < 201
+s32 func_0000BBAC(const char *a, const char *b) {
+    s32 ret = -1;
+    s32 i;
+
+    for (i = 0; i < 0x103; i++, a++, b++) {
+        if (*a == '\0' && *b == '\0') {
+            ret = 0;
+            break;
+        }
+        if (*a != '\0' && *b == '\0') {
+            ret = -1;
+            break;
+        }
+        if (*a == '\0' && *b != '\0') {
+            ret = 1;
+            break;
+        }
+        if (*a != *b) {
+            if ((*a == '\\' || *b == '/') && (*a == '/' || *b == '\\'))
+                continue;
+            ret = -1;
+            break;
+        }
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000BBAC);
+
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00013A44);
 #endif
 

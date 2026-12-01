@@ -15,6 +15,7 @@ options:
   cache_path: tmp/build/100/.splat_cache.usbstormgr
   symbol_addrs_path:
     - config/100/symbol_addrs.usbstormgr.txt
+    - config/100/func_starts.usbstormgr.txt
     - tmp/build/100/prx_syms.usbstormgr.txt
   reloc_addrs_path: [tmp/build/100/reloc_addrs.usbstormgr.txt]
   asset_path: tmp/assets/100/usbstormgr
@@ -53,6 +54,8 @@ segments:
     vram: 0x0
     subsegments:
       - [0x80, c, usbstormgr]
+      - [0x36BC, c, usbstormgr_00003B84]
+      - [0x3850, c, usbstormgr_00003D14]
       - { start: 0x462C, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x47BC, type: prxpad, order: .text }
       - { start: 0x47C0, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
@@ -62,6 +65,8 @@ segments:
       - { start: 0x486C, type: rodata, name: resident, linker_section: .rodata.sceResident }
       - { start: 0x48F8, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - [0x49C0, .rodata, usbstormgr]
+      - [0x4B38, .rodata, usbstormgr_00003B84]
+      - [0x4B48, .rodata, usbstormgr_00003D14]
   - name: usbstormgr_seg1
     type: code
     start: 0x4B60

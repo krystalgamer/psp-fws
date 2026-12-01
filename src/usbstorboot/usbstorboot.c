@@ -339,27 +339,308 @@ INCLUDE_ASM("nonmatchings/usbstorboot", func_00000CC8);
 INCLUDE_ASM("nonmatchings/usbstorboot", func_00000CF0);
 #endif
 
-INCLUDE_ASM("nonmatchings/usbstorboot", func_00001068);
+s32 func_00001068(u8 *cdb, u8 *sense) {
+    SceUsbstorBoot *sb = &D_00001F20;
+    u32 len = (cdb[7] << 8) | cdb[8];
+    void *buf = (void *)sb->unk18[0];
 
+    if (!(sb->flags & 6)) {
+        sense[1] = 9;
+        sense[2] = 0x83;
+        sense[3] = 0;
+        return -1;
+    }
+    if ((sb->flags & 6) && len != 0x20) {
+        sense[1] = 5;
+        sense[2] = 0x24;
+        sense[3] = 0;
+        return -1;
+    }
+    if (sceUsbstorSendData(buf, len, 1000000) < 0)
+        return -1;
+    if (sb->flags & 4)
+        sb->flags |= 8;
+    return 0;
+}
+
+#if FW_VERSION == 100
+s32 func_00001128(u8 *cdb, u8 *sense) {
+    SceUsbstorBoot *sb = &D_00001F20;
+    u32 size;
+    s32 intr;
+
+    if (!(sb->flags & 8)) {
+        sense[1] = 9;
+        sense[2] = 0x81;
+        sense[3] = 0;
+        return -1;
+    }
+    __builtin_memcpy(&size, &cdb[8], 4);
+    size = __builtin_allegrex_wsbw(size);
+    if (size & 0x1FF) {
+        sense[1] = 5;
+        sense[2] = 0x24;
+        sense[3] = 0;
+        return -1;
+    }
+    if (sb->unk0[2] < size) {
+        sense[1] = 9;
+        sense[2] = 0x82;
+        sense[3] = 0;
+        return -1;
+    }
+    sb->unk0[3] = size;
+    sb->unk0[4] = 0;
+    intr = sceKernelCpuSuspendIntr();
+    if (sb->notifyEvf > 0 && (s32)sb->unk0[0] > 0)
+        sceKernelSetEventFlag(sb->notifyEvf, 1);
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
+s32 func_00001128(u8 *cdb, u8 *sense) {
+    SceUsbstorBoot *sb = &D_00001F20;
+    u32 size;
+    s32 intr;
+
+    if (!(sb->flags & 8)) {
+        sense[1] = 9;
+        sense[2] = 0x81;
+        sense[3] = 0;
+        return -1;
+    }
+    if (sb->flags & 0x10) {
+        sense[1] = 9;
+        sense[2] = 0x83;
+        sense[3] = 0;
+        return -1;
+    }
+    __builtin_memcpy(&size, &cdb[8], 4);
+    size = __builtin_allegrex_wsbw(size);
+    if (size & 0x1FF) {
+        sense[1] = 5;
+        sense[2] = 0x24;
+        sense[3] = 0;
+        return -1;
+    }
+    if (sb->unk0[2] < size) {
+        sense[1] = 9;
+        sense[2] = 0x82;
+        sense[3] = 0;
+        return -1;
+    }
+    sb->unk0[3] = size;
+    sb->unk0[4] = 0;
+    intr = sceKernelCpuSuspendIntr();
+    if (sb->notifyEvf > 0 && (s32)sb->unk0[0] > 0)
+        sceKernelSetEventFlag(sb->notifyEvf, 1);
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/usbstorboot", func_00001128);
+#endif
 
-INCLUDE_ASM("nonmatchings/usbstorboot", func_00001234);
+s32 func_00001234(u8 *cdb, u8 *sense) {
+    SceUsbstorBoot *sb = &D_00001F20;
+    u32 *buf = (u32 *)sb->unk18[1];
+    if (!(sb->flags & 8)) {
+        sense[1] = 9;
+        sense[2] = 0x81;
+        sense[3] = 0;
+        return -1;
+    }
+    buf[0] = __builtin_allegrex_wsbw(sb->status);
+    buf[1] = 0;
+    if (sceUsbstorSendData(buf, 8, 1000000) < 0)
+        return -1;
+    return 0;
+}
 
+#if FW_VERSION == 100
+s32 func_000012B4(u8 *sense) {
+    SceUsbstorBoot *sb = &D_00001F20;
+    s32 intr;
+
+    if (!(sb->flags & 8)) {
+        sense[1] = 9;
+        sense[2] = 0x81;
+        sense[3] = 0;
+        return -1;
+    }
+    if (!(sb->flags & 0x10)) {
+        sense[1] = 9;
+        sense[2] = 0x83;
+        sense[3] = 0;
+        return -1;
+    }
+    sb->status = 2;
+    sb->flags = 0;
+    sb->unk0[3] = 0;
+    sb->unk0[4] = 0;
+    intr = sceKernelCpuSuspendIntr();
+    if (sb->notifyEvf > 0 && (s32)sb->unk0[0] > 0)
+        sceKernelSetEventFlag(sb->notifyEvf, 8);
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
+s32 func_000012B4(u8 *sense) {
+    SceUsbstorBoot *sb = &D_00001F20;
+    s32 intr;
+
+    if (!(sb->flags & 8)) {
+        sense[1] = 9;
+        sense[2] = 0x81;
+        sense[3] = 0;
+        return -1;
+    }
+    if (!(sb->flags & 0x10)) {
+        sense[1] = 9;
+        sense[2] = 0x83;
+        sense[3] = 0;
+        return -1;
+    }
+    func_00000108();
+    func_0000005C();
+    sb->status = 2;
+    sb->flags = 0;
+    sb->unk0[3] = 0;
+    sb->unk0[4] = 0;
+    intr = sceKernelCpuSuspendIntr();
+    if (sb->notifyEvf > 0 && (s32)sb->unk0[0] > 0)
+        sceKernelSetEventFlag(sb->notifyEvf, 8);
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/usbstorboot", func_000012B4);
+#else
+s32 func_0000137C(u8 *sense) {
+    SceUsbstorBoot *sb = &D_00001F20;
+    s32 intr;
 
+    if (!(sb->flags & 8)) {
+        sense[1] = 9;
+        sense[2] = 0x81;
+        sense[3] = 0;
+        return -1;
+    }
+    if (!(sb->flags & 0x20)) {
+        sense[1] = 9;
+        sense[2] = 0x83;
+        sense[3] = 0;
+        return -1;
+    }
+    sb->status = 2;
+    sb->flags = 0;
+    sb->unk0[3] = 0;
+    sb->unk0[4] = 0;
+    intr = sceKernelCpuSuspendIntr();
+    if (sb->notifyEvf > 0 && (s32)sb->unk0[0] > 0)
+        sceKernelSetEventFlag(sb->notifyEvf, 0x10);
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/usbstorboot", func_0000137C);
+#endif
 
 #if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/usbstorboot", func_00001434);
 
 INCLUDE_ASM("nonmatchings/usbstorboot", func_0000150C);
 #else
-INCLUDE_ASM("nonmatchings/usbstorboot", func_000013F0);
+s32 func_000013F0(u8 *cdb, u8 *sense) {
+    u8 *buf = (u8 *)D_00001F20.unk18[1];
+    u32 pc = cdb[2] >> 6;
+    u32 page = cdb[2] & 0x3F;
+    u32 len = (cdb[7] << 8) | cdb[8];
+    s32 ret;
+    u32 size;
+
+    buf[0] = 0;
+    buf[1] = 6;
+    buf[2] = 0;
+    buf[3] = 0;
+    buf[4] = 0;
+    buf[5] = 0;
+    buf[6] = 0;
+    if (len < 8)
+        size = len;
+    else
+        size = 8;
+    ret = sceUsbstorSendData(buf, size, 1000000);
+    if (ret < 0)
+        return -1;
+    if ((pc != 0 && pc != 2) || page != 0x3F) {
+        sense[1] = 5;
+        sense[2] = 0x24;
+        sense[3] = 0;
+        return -1;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/usbstorboot", func_000014CC);
 #endif
 
+#if FW_VERSION == 100
+s32 func_00001754(void) {
+    SceUsbstorBoot *sb = &D_00001F20;
+    u32 bits;
+
+    while (1) {
+        if (sceKernelWaitEventFlag(sb->evf, 5, 1, &bits, NULL) < 0)
+            return 1;
+        if (bits & 1) {
+            sb->state = sceSemawm_6FEA0A45(sb->unk44, sb->arg0, sb->arg1);
+            sceKernelClearEventFlag(sb->evf, ~1);
+            sceKernelSetEventFlag(sb->evf, 2);
+        } else if (bits & 4) {
+            if (sb->notifyEvf > 0)
+                sceKernelSetEventFlag(sb->notifyEvf, 4);
+            func_0000005C();
+            sb->flags &= ~0x10;
+            sceKernelClearEventFlag(sb->evf, ~4);
+        }
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
+s32 func_00001754(void) {
+    SceUsbstorBoot *sb = &D_00001F20;
+    u32 bits;
+
+    while (1) {
+        if (sceKernelWaitEventFlag(sb->evf, 5, 0x21, &bits, NULL) < 0)
+            return 1;
+        if (bits & 1) {
+            sb->state = sceSemawm_6FEA0A45(sb->unk44, sb->arg0, sb->arg1);
+            sceKernelSetEventFlag(sb->evf, 2);
+        } else if (bits & 4) {
+            if (sb->notifyEvf > 0)
+                sceKernelSetEventFlag(sb->notifyEvf, 4);
+            sb->flags &= ~0x10;
+        }
+    }
+}
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/usbstorboot", func_00001754);
+#endif
 
 #if FW_VERSION >= 302
 INCLUDE_ASM("nonmatchings/usbstorboot", func_00001834);
