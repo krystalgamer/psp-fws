@@ -769,7 +769,35 @@ INCLUDE_ASM("nonmatchings/registry", func_00001978);
 INCLUDE_ASM("nonmatchings/registry", func_00001A0C);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION == 100
+s32 func_00001608(s32 fd, u32 size, s32 a, s32 b)
+{
+    s32 written;
+    s32 ret;
+    void *buf;
+
+    if (a != 0) {
+        ret = regWriteFile((void *)a, 1, b, fd, &written);
+        if (ret != 0)
+            return ret;
+        return 0;
+    }
+    buf = regAlloc(0x4000);
+    if (buf == NULL)
+        return 0x80082712;
+    memset(buf, 0, 0x4000);
+    while (size != 0) {
+        ret = regWriteFile(buf, 1, (size > 0x4000) ? 0x4000 : size, fd, &written);
+        if (ret != 0)
+            return ret;
+        size -= written;
+    }
+    regFree(buf);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/registry", func_00001608);
 #endif
 
