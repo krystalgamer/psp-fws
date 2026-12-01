@@ -232,6 +232,45 @@ struct Unk_func_00019D48_0 {
 };
 
 #ifdef __cplusplus
+/* the map's value (real type unknown; holds a string at +8) */
+struct VMapVal {
+    s32 unk0;
+    s32 unk4;
+    Str_000032BC str;
+    s32 unkC[2];
+};
+#endif
+
+#ifdef __cplusplus
+/* key/value pair of VMap (destroyed inline: value, then key) */
+struct VMapPair {
+    Str_000032BC key;
+    s32 keyRest[2];
+    VMapVal val;
+};
+#endif
+
+#ifdef __cplusplus
+struct VMapNode {
+    VMapNode *parent;
+    VMapNode *left;
+    VMapNode *right;
+    VMapPair kv;
+};
+#endif
+
+#ifdef __cplusplus
+/* a string-keyed binary-tree map (template instance; real name unknown) */
+class VMap {
+public:
+    VMapNode *root;
+    s32 count;
+    VMapNode *First() __asm__("func_00002A24");
+    void Clear();
+};
+#endif
+
+#ifdef __cplusplus
 /* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
 class VStr {
 public:
@@ -275,6 +314,7 @@ typedef struct Framework Framework;
 typedef struct PhHandler PhHandler;
 typedef struct Str_000032BC Str_000032BC;
 typedef struct Str_000032EC Str_000032EC;
+typedef struct VMap VMap;
 typedef struct VStr VStr;
 typedef struct VStrArray VStrArray;
 typedef struct VWStr VWStr;
@@ -288,6 +328,9 @@ struct Str_000032BC {
     void *vptr;
 };
 struct Str_000032EC {
+    void *vptr;
+};
+struct VMap {
     void *vptr;
 };
 struct VStr {
