@@ -842,7 +842,7 @@ D_00021C24_v102 = 0x00021C24; // rom:0x21CA4
 D_00021C54_v102 = 0x00021C54; // rom:0x21CD4
 D_00021DA8_v102 = 0x00021DA8; // rom:0x21E28
 D_00021DC0_v102 = 0x00021DC0; // rom:0x21E40
-func_0002033C_v102 = 0x0002033C; // type:func rom:0x203BC
+_ZN3paf4View12SetInterfaceEiPv = 0x0002033C; // type:func rom:0x203BC
 // shared names (tools/add_version.py) end
 _ZN14Class_00022578D2Ev = 0x0000CFEC; // type:func
 _ZN14Class_00022578D1Ev = 0x0000CFFC; // type:func
