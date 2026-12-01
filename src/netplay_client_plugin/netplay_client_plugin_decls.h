@@ -189,6 +189,25 @@ struct Unk_func_00006E54_0 {
 };
 
 #ifdef __cplusplus
+/* an array element type with a trivial (inlined, empty) destructor; real type unknown */
+struct VArrElem {
+    s32 v;
+    ~VArrElem() {}
+};
+#endif
+
+#ifdef __cplusplus
+/* an array of VArrElem (template instance; real class unknown) */
+class Arr_00006CF4 {
+public:
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    Arr_00006CF4();
+};
+#endif
+
+#ifdef __cplusplus
 /* the map's value (real type unknown; holds a string at +8) */
 struct VMapVal {
     s32 unk0;
@@ -256,6 +275,7 @@ typedef float f32;
 typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
+typedef struct Arr_00006CF4 Arr_00006CF4;
 typedef struct Class_0000E6C0 Class_0000E6C0;
 typedef struct Class_0000E6C0_2 Class_0000E6C0_2;
 typedef struct PageManager PageManager;
@@ -265,6 +285,9 @@ typedef struct Str_00003E08 Str_00003E08;
 typedef struct VMap VMap;
 typedef struct VStr VStr;
 typedef struct VWStr VWStr;
+struct Arr_00006CF4 {
+    void *vptr;
+};
 struct Class_0000E6C0 {
     void *vptr;
 };
@@ -523,7 +546,6 @@ s32 func_000068C0(s32 arg0);
 M2C_UNK func_000069EC(...);
 M2C_UNK func_00006A80(...);
 void func_00006AA0(struct Unk_func_00006AA0_0 *arg0);
-void func_00006CF4(struct Unk_func_00006CF4_0 *arg0);
 void func_00006D04(struct Unk_func_00006D04_0 *arg0, s32 arg1);
 M2C_UNK func_00006D38(void *);
 void func_00006E54(struct Unk_func_00006E54_0 *arg0);
