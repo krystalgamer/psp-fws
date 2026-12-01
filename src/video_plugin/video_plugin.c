@@ -6198,7 +6198,24 @@ void func_000174A8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_000174B8);
+#if FW_VERSION == 260
+INCLUDE_ASM("nonmatchings/video_plugin", _ZN13PArr_000174B88PushBackERKi);
+#else
+void PArr_000174B8::PushBack(const s32 &v) {
+    s32 *p;
+    s32 n;
+
+    if (this->capacity < this->count + 1) {
+        Reserve(this->capacity + 10);
+    }
+    n = this->count;
+    p = &this->data[n];
+    if (p != NULL) {
+        *p = v;
+    }
+    this->count = n + 1;
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_0001752C);
 

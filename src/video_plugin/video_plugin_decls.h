@@ -1018,6 +1018,18 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* an array of 4-byte values (template instance; real class unknown) */
+class PArr_000174B8 {
+public:
+    s32 *data;
+    s32 count;
+    s32 capacity;
+    void Reserve(s32 n) __asm__("func_00017618");
+    void PushBack(const s32 &v);
+};
+#endif
+
+#ifdef __cplusplus
 /* a reference-counted object held by paf::SurfaceRCPtr (real class unknown; AddRef func_0000504C) */
 class Rc_0000504C {
 public:
@@ -1219,6 +1231,7 @@ typedef struct Class_0004F510 Class_0004F510;
 typedef struct Class_0004F560 Class_0004F560;
 typedef struct FixedAlloc FixedAlloc;
 typedef struct MessageDialog MessageDialog;
+typedef struct PArr_000174B8 PArr_000174B8;
 typedef struct PSJSExec PSJSExec;
 typedef struct PSJSHeap PSJSHeap;
 typedef struct PhAppear PhAppear;
@@ -1554,6 +1567,9 @@ struct FixedAlloc {
     void *vptr;
 };
 struct MessageDialog {
+    void *vptr;
+};
+struct PArr_000174B8 {
     void *vptr;
 };
 struct PSJSExec {
