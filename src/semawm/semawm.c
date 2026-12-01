@@ -75,7 +75,130 @@ INCLUDE_RODATA("nonmatchings/semawm", D_00005740);
 
 INCLUDE_RODATA("nonmatchings/semawm", D_00005748);
 
-INCLUDE_ASM("nonmatchings/semawm", sceSemawm_4C268535);
+s32 sceSemawm_4C268535(u8 *out, u8 *in, u8 *hdr)
+{
+    s32 ret;
+    u8 *src;
+    u8 *dst;
+    u8 *h;
+    u8 *q;
+    u8 tmp[16];
+    u8 iv[16];
+    u8 rnd[32];
+    ret = -1;
+    src = in;
+    dst = out;
+    h = hdr;
+    q = NULL;
+    if (out == NULL || in == NULL || hdr == NULL)
+        return -1;
+    if (func_000000D8(src, 0) < 0) {
+        ret = -1;
+        goto end;
+    }
+    src += 8;
+    {
+        s32 k;
+        u8 *p = h;
+        for (k = 0; k < 0x20; k++)
+            p[k] = 0;
+    }
+    if (func_0000124C(rnd) < 0) {
+        ret = -1;
+        goto end;
+    }
+    {
+        s32 k;
+        u8 *d = tmp;
+        u8 *s = rnd;
+        for (k = 0; k < 4; k++)
+            d[k] = s[k];
+    }
+    if (func_00000000(h, 0x10, 0) < 0) {
+        ret = -1;
+        goto end;
+    }
+    h += 8;
+    {
+        s32 k;
+        u8 *d = h;
+        u8 *s = tmp;
+        for (k = 0; k < 4; k++)
+            d[k] = s[k];
+    }
+    h += 4;
+    {
+        s32 k;
+        u8 *d = h;
+        u8 *s = src;
+        for (k = 0; k < 4; k++)
+            d[k] = s[k];
+    }
+    h += 4;
+    {
+        s32 k;
+        u8 *d = h;
+        u8 *s = D_00005760;
+        for (k = 0; k < 8; k++)
+            d[k] = s[k];
+    }
+    q = h + 8;
+    {
+        s32 k;
+        u8 *p = q;
+        for (k = 0; k < 8; k++)
+            p[k] = (u32)((float)func_0000130C() / 2147483648.0f * 256.0f);
+    }
+    {
+        s32 k;
+        u8 *p = iv;
+        for (k = 0; k < 8; k++)
+            p[k] = 0;
+    }
+    h -= 8;
+    func_00005064(h, D_00005730, h, iv, 2);
+    {
+        s32 k;
+        u8 *d = dst;
+        u8 *s = tmp;
+        for (k = 0; k < 4; k++)
+            d[k] = s[k];
+    }
+    q = dst + 4;
+    {
+        s32 k;
+        u8 *d = q;
+        u8 *s = src;
+        for (k = 0; k < 4; k++)
+            d[k] = s[k];
+    }
+    func_00004F1C(dst, D_00005748, dst, 1);
+    {
+        s32 k;
+        u8 *p = iv;
+        for (k = 0; k < 8; k++)
+            p[k] = 0;
+    }
+    q = dst + 8;
+    func_00005064(q, D_00005748, q, iv, 7);
+    ret = 0;
+end:
+    if (ret < 0) {
+        {
+            s32 k;
+            u8 *p = out;
+            for (k = 0; k < 0x40; k++)
+                p[k] = (u32)((float)func_0000130C() / 2147483648.0f * 256.0f);
+        }
+        {
+            s32 k;
+            u8 *p = hdr;
+            for (k = 0; k < 0x20; k++)
+                p[k] = (u32)((float)func_0000130C() / 2147483648.0f * 256.0f);
+        }
+    }
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/semawm", sceSemawm_5B6C204D);
 
@@ -137,7 +260,7 @@ s32 func_0000124C(u8 *buf)
     return 0;
 }
 
-u32 func_0000130C(void)
+s32 func_0000130C(void)
 {
     u32 hi;
     u32 lo;

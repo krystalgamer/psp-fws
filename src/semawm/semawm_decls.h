@@ -14,7 +14,9 @@
          D_00005D7C[u & 0x3F] | D_00005E7C[t & 0x3F]
 #define HPERM_OP(a, t, n, m) ((t) = ((((a) << (16 - (n))) ^ (a)) & (m)), (a) = (a) ^ (t) ^ ((t) >> (16 - (n))))
 
+extern u8 D_00005730[];
 extern u8 D_00005748[];
+extern u8 *D_00005760;
 extern u32 D_00005768;
 extern u8 D_0000576C[];
 extern u32 D_0000577C[];
@@ -36,6 +38,7 @@ extern u32 D_0000667C[];
 extern u8 D_00006780[];
 
 s32 func_0000124C(u8 *buf);
+s32 func_0000130C(void);
 void func_0000139C(u64 in, u64 *out, u8 *ks);
 void func_00002CE0(u64 in, u64 *out, u8 *ks);
 void func_00004690(u64 key, u8 *ks);
