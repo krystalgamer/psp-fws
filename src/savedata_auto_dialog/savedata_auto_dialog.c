@@ -4175,7 +4175,13 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00010D5C);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000FF58);
+VList::VList() : count(0) {
+    VListNode *node = (VListNode *) sce_paf_private_malloc2(sizeof(VListNode));
+
+    this->head = node;
+    node->next = node;
+    this->head->prev = this->head;
+}
 #endif
 
 #if FW_VERSION == 103
