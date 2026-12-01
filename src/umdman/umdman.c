@@ -6389,7 +6389,33 @@ INCLUDE_ASM("nonmatchings/umdman", func_000087C4);
 
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManSPKStartCmd);
+#endif
 
+#if FW_VERSION < 103
+s32 sceUmdManSPKStopCmd(void) {
+    u32 busy;
+    u32 stat;
+    u32 en;
+
+    __asm__ volatile("sync");
+    busy = *(volatile u32 *)0xBDF00014;
+    en = *(volatile u32 *)0xBDF0001C;
+    stat = *(volatile u32 *)0xBDF00010;
+    if (!(en & 1) || !(stat & 0xA))
+        return 0;
+    if (busy != 0)
+        return 0x80211016;
+    do {
+        *(volatile u32 *)0xBDF00014 |= 1;
+        busy = *(volatile u32 *)0xBDF00014;
+    } while (busy != 0);
+    sceAta_driver_E3E1EED7(0);
+    __asm__ volatile("sync");
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManSPKStopCmd);
 #endif
 
