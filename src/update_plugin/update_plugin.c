@@ -2269,7 +2269,19 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00004490);
 INCLUDE_ASM("nonmatchings/update_plugin", func_0000454C);
 
 #if FW_VERSION < 103
-INCLUDE_ASM("nonmatchings/update_plugin", func_0000309C);
+s32 func_0000309C(struct Unk_func_000002A4_temp_v0 *app) {
+    paf::View *top;
+
+    if (app->unk0 == 0) {
+        return -1;
+    }
+    app->unk0->PageCloseAll();
+    top = (paf::View *) paf::View::Find("topmenu_plugin");
+    if (top != 0) {
+        top->PageActivate(top->unk1C8);
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -2310,12 +2322,14 @@ void func_00004BF0(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
 
 INCLUDE_ASM("nonmatchings/update_plugin", func_00004C24);
 
-void func_00004C94(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    func_00004490(arg3);
-    func_0000493C(arg3);
+void func_00004C94(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
+    func_00004490((s32) arg3);
+    func_0000493C((s32) arg3);
 }
 
-INCLUDE_ASM("nonmatchings/update_plugin", func_00004CC4);
+void func_00004CC4(UpdItem *p, vec4 v, float f) {
+    func_00004740(p, func_00004C94, v, p, f);
+}
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 void func_00004BFC(s32 arg0) {

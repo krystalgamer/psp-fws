@@ -214,6 +214,14 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* an animated item driven by func_00004740 (label text at 0x14) */
+struct UpdItem {
+    u8 pad0[0x14];
+    VStr unk14;
+};
+#endif
+
+#ifdef __cplusplus
 /* a growable array of VStr (vector-like), real name unknown */
 class VStrArray {
 public:
@@ -427,6 +435,7 @@ void func_00002F68(s32 arg0, void *arg1);
 void func_00002FE4(s32 arg0, struct Unk_func_00002FE4_1 *arg1);
 void func_0000301C(paf::View *view);
 void func_00003084(s32 arg0);
+s32 func_0000309C(struct Unk_func_000002A4_temp_v0 *app);
 void func_00003358(s32 arg0);
 void func_000033B8(s32 arg0);
 M2C_UNK func_00003408(M2C_UNK, M2C_UNK);
@@ -449,13 +458,16 @@ s32 func_000042E4(void);
 void func_000043A0(void *arg0);
 s32 func_000043D4(s32, s32);
 s32 func_00004490(s32);
+void func_00004740(UpdItem *p, void (*cb)(s32, s32, s32, void *), vec4 v, void *arg, float f);
 s32 func_0000493C(s32);
 M2C_UNK func_0000495C(...);
 s32 func_00004A80(s32 arg0, paf::PhWidget *w);
 s32 func_00004B3C(s32, s32);
 void func_00004BF0(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 void func_00004BFC(s32 arg0);
-void func_00004C94(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+void func_00004C24(UpdItem *p, const char *s, vec4 v, float f);
+void func_00004C94(s32 arg0, s32 arg1, s32 arg2, void *arg3);
+void func_00004CC4(UpdItem *p, vec4 v, float f);
 void func_00004D0C(s32 arg0);
 M2C_UNK func_00004D40(...);
 void func_00004E0C(struct Unk_func_00004E0C_0 *arg0, s32 arg1);
