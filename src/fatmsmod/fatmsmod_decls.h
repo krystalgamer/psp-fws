@@ -559,6 +559,7 @@ extern s32 D_00027DCC; /* short-name tail position */
 extern s8 D_00027DD0[1]; /* per drive: 1 = flush after each operation */
 extern s8 D_00027DD1;
 extern s32 D_00027DD4;
+extern u32 D_00027E44[1];
 extern s32 (*D_000295B0)(s32, s32, s32);
 extern s32 (*D_00029730)(s32, s32, s32);
 #if FW_VERSION >= 150 && FW_VERSION < 201
