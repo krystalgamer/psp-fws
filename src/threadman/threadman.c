@@ -3746,7 +3746,67 @@ INCLUDE_ASM("nonmatchings/threadman", sceKernelReceiveMsgPipe);
 INCLUDE_ASM("nonmatchings/threadman", sceKernelReceiveMsgPipeCB);
 
 INCLUDE_ASM("nonmatchings/threadman", sceKernelTryReceiveMsgPipe);
+#endif
 
+#if FW_VERSION < 270
+s32 sceKernelCancelMsgPipe(SceUID uid_, s32 *psend, s32 *precv)
+{
+    SceSysmemUidCB *cb;
+    SceSysmemUidCB *uid;
+    SceMsgPipe *mpp;
+    s32 ret;
+    s32 mode;
+    s32 send;
+    s32 recv;
+    void *ra = getRa();
+    u32 oldK1 = shiftK1Noreorder();
+    s32 intr = sceKernelCpuSuspendIntr();
+
+    sceKernelIsIntrContext();
+    ret = (k1IsUserMode() && IS_USER_ADDR((u32)psend | ((u32)psend + 4)) == 0)
+        || (k1IsUserMode() && ((u32)precv | ((u32)precv + 4)) >> 31);
+    if (ret) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (sceKernelGetUIDcontrolBlockWithType(uid_, g_threadmanInfo.uidMsgPipeType, &uid) != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x8002019E;
+    }
+    cb = uid;
+    if (k1IsUserMode() && !(cb->attr & 8)) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800200D1;
+    }
+    mpp = UID_CB_TO_DATA(cb, g_threadmanInfo.uidMsgPipeType, SceMsgPipe);
+    if (g_threadmanInfo.logHandler != NULL)
+        g_threadmanInfo.logHandler(0x57, ra, 3, uid_, psend, precv);
+    mode = mpp->unk4;
+    ret = sceKernelCallUIDObjFunction(uid, 0x86D94883);
+    recv = 0;
+    send = 0;
+    if (mode == 1)
+        send = ret;
+    else if (mode == 2)
+        recv = ret;
+    if (psend != NULL)
+        *psend = send;
+    if (precv != NULL)
+        *precv = recv;
+    mpp->unk4 = 0;
+    mpp->readPtr = mpp->buf;
+    mpp->writePtr = mpp->buf;
+    mpp->usedSize = 0;
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 270 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/threadman", sceKernelCancelMsgPipe);
 #endif
 
