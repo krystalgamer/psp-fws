@@ -770,7 +770,34 @@ s32 sceIsofsFileInit(IsofsFd *fd, s32 filesCount) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/isofs", sceIsofsFileInit);
+s32 sceIsofsFileInit(IsofsFd *fd, s32 filesCount) {
+    IsofsMgr *mgr = isofsGetMgr();
+    s32 i;
+
+    fileAssert(fd != NULL, D_00006070, "sceIsofsFileInit", 0x37);
+    fileAssert(filesCount > 0, D_00006070, "sceIsofsFileInit", 0x38);
+    fd->heapId = mgr->heapId;
+    fd->files = sceKernelAllocHeapMemory(fd->heapId, filesCount * sizeof(IsofsFile));
+    if (fd->files == NULL) {
+        return 0x8001000C;
+    }
+    for (i = 0; i < filesCount; i++) {
+        fd->files[i].openFlags = 0;
+        fd->files[i].flags = 0;
+        fd->files[i].usedFlag = 0;
+        fd->files[i].unk7 = 0;
+        fd->files[i].size = 0;
+        fd->files[i].fpos = 0;
+        fd->files[i].unk8 = 0;
+        fd->files[i].readFlags = 0;
+        fd->files[i].lbn = 0;
+        fd->files[i].unk10 = 0;
+        fd->files[i].unk14 = 0;
+        fd->files[i].iob = NULL;
+        fd->files[i].fd = fd;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -947,7 +974,37 @@ IsofsFile *isofs_init_vfd(IsofsFile *file, SceIoIob *iob, u32 lbn, u32 size, s32
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/isofs", isofs_init_vfd);
+IsofsFile *isofs_init_vfd(IsofsFile *file, SceIoIob *iob, u32 lbn, u32 size, s32 *outRet) {
+    fileAssert(file != NULL, D_00006070, "isofs_init_vfd", 0x16A);
+    fileAssert(iob != NULL, D_00006070, "isofs_init_vfd", 0x16B);
+    *outRet = 0;
+    if (iob == NULL || file == NULL) {
+        *outRet = 0x80010016;
+        return NULL;
+    }
+    file->usedFlag = 1;
+    file->iob = iob;
+    file->fpos = 0;
+    file->flags = 1;
+    file->openFlags = 3;
+    file->lbn = lbn;
+    file->dateTime2.year = 0;
+    file->dateTime.year = 0;
+    file->size = size;
+    file->dateTime2.month = 0;
+    file->dateTime.month = 0;
+    file->dateTime2.day = 0;
+    file->dateTime.day = 0;
+    file->dateTime2.hour = 0;
+    file->dateTime.hour = 0;
+    file->dateTime2.minute = 0;
+    file->dateTime.minute = 0;
+    file->dateTime2.second = 0;
+    file->dateTime.second = 0;
+    file->dateTime2.microsecond = 0;
+    file->dateTime.microsecond = 0;
+    return file;
+}
 #endif
 
 #if FW_VERSION >= 201
@@ -3695,7 +3752,13 @@ s32 func_00007FC0(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/isofs", func_00007FC0);
+s32 func_00007FC0(s32 arg0) {
+    s32 ret = __builtin_allegrex_min(((s32 (*)(void *, s32))sceUmdManRegisterInsertEjectUMDCallBack)(func_000074FC, arg0), 0);
+
+    if (ret != 0)
+        return ret;
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -3713,7 +3776,15 @@ s32 func_00007FF0(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/isofs", func_00007FF0);
+extern s32 D_00009CC0;
+extern s32 D_00009CB0;
+s32 func_0000813C(s32 arg0);
+
+s32 func_00007FF0(void) {
+    sceUmdUnRegisterInsertEjectUMDCallBack(D_00009CC0);
+    func_0000813C(D_00009CB0);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100
