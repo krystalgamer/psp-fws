@@ -61,8 +61,31 @@ typedef struct {
 } SceImposeState; /* 1.00 layout (pointer D_00018648), partial */
 #define G_IMPOSE ((SceImposeState *)D_00018648)
 
+#if FW_VERSION == 100
+/* inlined VRAM fill (1.00 colour) */
+extern u32 *D_00018648;
+static inline void impFill(s32 x, s32 y, s32 width, s32 height)
+{
+    u64 *dst = (u64 *)&G_IMPOSE->vram[G_IMPOSE->stride * y + x];
+    s32 i;
+    s32 j;
+    u64 fill = 0xEDC6EDC6EDC6EDC6ULL;
+    for (j = 0; j < height; j++) {
+        for (i = 0; i < width / 4; i++)
+            *dst++ = fill;
+        dst += (G_IMPOSE->stride - width) / 4;
+    }
+}
+#endif
+
 extern u8 D_00005D80[];
 extern s32 D_0000F334;
+extern char D_0000F394[];
+extern char D_0000F3AC[];
+extern char D_0000F3B8[];
+extern char D_0000F3C8[];
+extern char D_0000F3D8[];
+extern char D_0000F3E8[];
 extern u32 *D_0000F510;
 extern M2C_UNK D_0000F514;
 extern s32 D_000102A4;

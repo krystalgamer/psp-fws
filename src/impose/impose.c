@@ -139,9 +139,24 @@ s32 func_000001B8(u32 pressed, u32 buttons, u32 prev)
         sceImposeSetStatus(1);
     return 0;
 }
+
+void func_00000298(u32 flags)
+{
+    if (flags & 1)
+        impFill(250, 5, 228, 17);
+    if (flags & 2) {
+        func_00003B40(118, 111, 248, 53);
+        func_00003B40(80, 96, 328, 9);
+        func_00003B40(80, 175, 328, 9);
+    }
+    if (flags & 4)
+        func_00003B40(28, 222, 446, 25);
+    if (flags & 8)
+        impFill(184, 254, 140, 18);
+}
 #endif
 
-#if FW_VERSION < 270
+#if FW_VERSION >= 102 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/impose", func_00000298);
 #endif
 
