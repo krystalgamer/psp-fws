@@ -734,6 +734,30 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV14Class_0005BA30 is data (vptr = label - 8 + 8) */
+class Class_0005BA30 {
+public:
+    virtual ~Class_0005BA30();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0005BA50 is data (vptr = label - 8 + 8) */
+class Class_0005BA50 {
+public:
+    virtual ~Class_0005BA50();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0005BCB0 is data (vptr = label - 8 + 8) */
+class Class_0005BCB0 {
+public:
+    virtual ~Class_0005BCB0();
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_0005BCC0 is data (vptr = label - 8 + 8) */
 class Class_0005BCC0 {
 public:
@@ -756,6 +780,54 @@ public:
     u8 pad4[0x20];
     s32 unk24;
     virtual ~Class_0005BD70();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0005BF30 is data (vptr = label - 8 + 8) */
+class Class_0005BF30 {
+public:
+    virtual ~Class_0005BF30();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_0005BF30_2 is data (vptr = label - 8 + 8) */
+class Class_0005BF30_2 {
+public:
+    virtual ~Class_0005BF30_2();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0005BF98 is data (vptr = label - 8 + 8) */
+class Class_0005BF98 {
+public:
+    virtual ~Class_0005BF98();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_0005BF98_2 is data (vptr = label - 8 + 8) */
+class Class_0005BF98_2 {
+public:
+    virtual ~Class_0005BF98_2();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0005BFB0 is data (vptr = label - 8 + 8) */
+class Class_0005BFB0 {
+public:
+    virtual ~Class_0005BFB0();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_0005BFB0_2 is data (vptr = label - 8 + 8) */
+class Class_0005BFB0_2 {
+public:
+    virtual ~Class_0005BFB0_2();
 };
 #endif
 
@@ -796,6 +868,14 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV14Class_0005D014 is data (vptr = label - 8 + 8) */
+class Class_0005D014 {
+public:
+    virtual ~Class_0005D014();
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_0005D164 is data (vptr = label - 8 + 8) */
 class Class_0005D164 {
 public:
@@ -804,10 +884,42 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV14Class_0005D2D0 is data (vptr = label - 8 + 8) */
+class Class_0005D2D0 {
+public:
+    virtual ~Class_0005D2D0();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_0005D2D0_2 is data (vptr = label - 8 + 8) */
+class Class_0005D2D0_2 {
+public:
+    virtual ~Class_0005D2D0_2();
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_0005D2F0 is data (vptr = label - 8 + 8) */
 class Class_0005D2F0 {
 public:
     virtual ~Class_0005D2F0();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_0005D2F0_2 is data (vptr = label - 8 + 8) */
+class Class_0005D2F0_2 {
+public:
+    virtual ~Class_0005D2F0_2();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_0005D2F0_3 is data (vptr = label - 8 + 8) */
+class Class_0005D2F0_3 {
+public:
+    virtual ~Class_0005D2F0_3();
 };
 #endif
 
@@ -882,6 +994,22 @@ class Class_0005DA78 : public Class_0005D5C8 {
 public:
     Class_0005DA78(int a1, int a2) : Class_0005D5C8(a1, a2) {}
     virtual ~Class_0005DA78();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0005D698 is data (vptr = label - 8 + 8) */
+class Class_0005D698 {
+public:
+    virtual ~Class_0005D698();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0005D6C8 is data (vptr = label - 8 + 8) */
+class Class_0005D6C8 {
+public:
+    virtual ~Class_0005D6C8();
 };
 #endif
 
@@ -2501,20 +2629,36 @@ typedef struct Class_0005B608 Class_0005B608;
 typedef struct Class_0005B860 Class_0005B860;
 typedef struct Class_0005B8C0 Class_0005B8C0;
 typedef struct Class_0005B8C0_2 Class_0005B8C0_2;
+typedef struct Class_0005BA30 Class_0005BA30;
+typedef struct Class_0005BA50 Class_0005BA50;
+typedef struct Class_0005BCB0 Class_0005BCB0;
 typedef struct Class_0005BCC0 Class_0005BCC0;
 typedef struct Class_0005BCC0_b2 Class_0005BCC0_b2;
 typedef struct Class_0005BD70 Class_0005BD70;
+typedef struct Class_0005BF30 Class_0005BF30;
+typedef struct Class_0005BF30_2 Class_0005BF30_2;
+typedef struct Class_0005BF98 Class_0005BF98;
+typedef struct Class_0005BF98_2 Class_0005BF98_2;
+typedef struct Class_0005BFB0 Class_0005BFB0;
+typedef struct Class_0005BFB0_2 Class_0005BFB0_2;
 typedef struct Class_0005C018 Class_0005C018;
 typedef struct Class_0005C0F0 Class_0005C0F0;
 typedef struct Class_0005C300 Class_0005C300;
 typedef struct Class_0005C300_2 Class_0005C300_2;
+typedef struct Class_0005D014 Class_0005D014;
 typedef struct Class_0005D164 Class_0005D164;
+typedef struct Class_0005D2D0 Class_0005D2D0;
+typedef struct Class_0005D2D0_2 Class_0005D2D0_2;
 typedef struct Class_0005D2F0 Class_0005D2F0;
+typedef struct Class_0005D2F0_2 Class_0005D2F0_2;
+typedef struct Class_0005D2F0_3 Class_0005D2F0_3;
 typedef struct Class_0005D3B0 Class_0005D3B0;
 typedef struct Class_0005D3B0_2 Class_0005D3B0_2;
 typedef struct Class_0005D450 Class_0005D450;
 typedef struct Class_0005D4E8 Class_0005D4E8;
 typedef struct Class_0005D5C8 Class_0005D5C8;
+typedef struct Class_0005D698 Class_0005D698;
+typedef struct Class_0005D6C8 Class_0005D6C8;
 typedef struct Class_0005D700 Class_0005D700;
 typedef struct Class_0005D738 Class_0005D738;
 typedef struct Class_0005D758 Class_0005D758;
@@ -2930,6 +3074,15 @@ struct Class_0005B8C0_2 {
     s32 unk4;
     s32 unk8;
 };
+struct Class_0005BA30 {
+    void *vptr;
+};
+struct Class_0005BA50 {
+    void *vptr;
+};
+struct Class_0005BCB0 {
+    void *vptr;
+};
 struct Class_0005BCC0 {
     void *vptr;
 };
@@ -2940,6 +3093,24 @@ struct Class_0005BD70 {
     void *vptr;
     u8 pad4[0x20];
     s32 unk24;
+};
+struct Class_0005BF30 {
+    void *vptr;
+};
+struct Class_0005BF30_2 {
+    void *vptr;
+};
+struct Class_0005BF98 {
+    void *vptr;
+};
+struct Class_0005BF98_2 {
+    void *vptr;
+};
+struct Class_0005BFB0 {
+    void *vptr;
+};
+struct Class_0005BFB0_2 {
+    void *vptr;
 };
 struct Class_0005C018 {
     void *vptr;
@@ -2957,10 +3128,25 @@ struct Class_0005C300 {
 struct Class_0005C300_2 {
     void *vptr;
 };
+struct Class_0005D014 {
+    void *vptr;
+};
 struct Class_0005D164 {
     void *vptr;
 };
+struct Class_0005D2D0 {
+    void *vptr;
+};
+struct Class_0005D2D0_2 {
+    void *vptr;
+};
 struct Class_0005D2F0 {
+    void *vptr;
+};
+struct Class_0005D2F0_2 {
+    void *vptr;
+};
+struct Class_0005D2F0_3 {
     void *vptr;
 };
 struct Class_0005D3B0 {
@@ -2981,6 +3167,12 @@ struct Class_0005D5C8 {
     void *vptr;
     s32 unk4;
     s32 unk8;
+};
+struct Class_0005D698 {
+    void *vptr;
+};
+struct Class_0005D6C8 {
+    void *vptr;
 };
 struct Class_0005D700 {
     void *vptr;
@@ -3490,6 +3682,7 @@ void _ZN14Class_0005BCC0D2Ev(M2C_UNK **arg0);
 void _ZN14Class_0005BD70D0Ev(struct Unk_func_00034A00_0 *arg0);
 void _ZN14Class_0005BD70D1Ev(struct Unk_func_000349D8_0 *arg0);
 void _ZN14Class_0005BD70D2Ev(struct Unk_func_000349B0_0 *arg0);
+s32 _ZN14Class_0005BF30D1Ev(s32);
 void _ZN14Class_0005C0F0D0Ev(M2C_UNK **arg0);
 void _ZN14Class_0005C0F0D1Ev(M2C_UNK **arg0);
 void _ZN14Class_0005C300D0Ev(s32 **arg0);

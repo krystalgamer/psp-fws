@@ -1928,6 +1928,8 @@ __asm__(".globl _ZTV14Class_00055220\n_ZTV14Class_00055220 = D_00055220 - 8\n");
 #if FW_VERSION >= 282
 INCLUDE_RODATA("nonmatchings/video_main_plugin_0286EC", D_00055230);
 
+__asm__(".globl _ZTV14Class_00051D68\n_ZTV14Class_00051D68 = D_00055230 - 8\n");
+
 INCLUDE_RODATA("nonmatchings/video_main_plugin_0286EC", D_00055250);
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_0286EC", func_0003824C);

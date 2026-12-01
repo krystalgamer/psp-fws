@@ -419,6 +419,10 @@ def main():
             names = [n for _, n in g["funcs"]]
             if all(MANGLED.match(n) for n in names) and (not nt or any(
                     e.kind == "cfunc" and re.search(r"(\w+)::~\1\(\)", e.text) and e.name == MANGLED.match(names[0])[2]
+                    for lst in comp[v].values() for _, e in lst)) and (not a.asm_dtors or any(
+                    fwnum(v) in e.vers and f".globl {vtable_name(MANGLED.match(names[0])[2])}\\n" in e.text
+                    for es_ in ents.values() for e in es_) or any(
+                    e.kind == "cfunc" and re.search(r"(\w+)::~\1\(\)", e.text) and e.name == MANGLED.match(names[0])[2]
                     for lst in comp[v].values() for _, e in lst)):
                 continue  # done (a non-trivial base with mangled names may still be asm)
             if any(n.startswith("_Z") and not MANGLED.match(n) for n in names):
@@ -628,6 +632,8 @@ def main():
                 t["body"] = (t["body"] + "\n" if t["body"].strip() else "") + t["base_line"]
                 t["base"], t["base_line"] = None, None
                 bases.add("")
+            elif t.get("asm"):
+                bases.add("")  # an asm dtor whose last call is no known base dtor: declared without a base
             else:
                 bases.add(None)
         if len(bases) == 2 and None not in bases and "" not in bases:
@@ -817,9 +823,9 @@ def main():
             old_t = types.get(cls, "")
             types[cls] = (f"#ifdef __cplusplus\n/* vtable {vtable_name(cls)} is data (vptr = label - 8 + 8) */\n"
                           f"class {cls}{inh} {{\npublic:\n    virtual ~{cls}();\n}};\n#endif")
-            ctor = re.search(rf"^    {cls}\(\);$", old_t, re.M)
-            if ctor:
-                types[cls] = types[cls].replace("public:\n", f"public:\n    {cls}();\n", 1)
+            ctors = re.findall(rf"^    {cls}\(.*\);$", old_t, re.M)  # declared ctors (any parameters) stay
+            if ctors:
+                types[cls] = types[cls].replace("public:\n", "public:\n" + "\n".join(ctors) + "\n", 1)
         if p["fields"] or have:
             allf = dict(have)
             for o, f in p["fields"].items():

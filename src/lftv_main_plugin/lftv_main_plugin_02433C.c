@@ -2401,11 +2401,11 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_000305AC);
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_0003066C);
 
-INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_000306DC);
+INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", _ZN14Class_0005BA50D2Ev);
 
-INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_000307A0);
+INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", _ZN14Class_0005BA50D1Ev);
 
-INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_00030864);
+INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", _ZN14Class_0005BA50D0Ev);
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_00030930);
 
@@ -2419,11 +2419,11 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_00030E78);
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_00030FC4);
 
-INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_00031028);
+INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", _ZN14Class_0005BA30D2Ev);
 
-INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_00031098);
+INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", _ZN14Class_0005BA30D1Ev);
 
-INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_00031108);
+INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", _ZN14Class_0005BA30D0Ev);
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_00031180);
 
@@ -2603,11 +2603,11 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_000337A8);
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_000337E0);
 
-INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_00033818);
+INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", _ZN14Class_0005BCB0D2Ev);
 
-INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_00033840);
+INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", _ZN14Class_0005BCB0D1Ev);
 
-INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_00033868);
+INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", _ZN14Class_0005BCB0D0Ev);
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_000338A4);
 
@@ -2687,7 +2687,11 @@ INCLUDE_RODATA("nonmatchings/lftv_main_plugin_02433C", D_0005BA1C);
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_02433C", D_0005BA30);
 
+__asm__(".globl _ZTV14Class_0005BA30\n_ZTV14Class_0005BA30 = D_0005BA30 - 8\n");
+
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_02433C", D_0005BA50);
+
+__asm__(".globl _ZTV14Class_0005BA50\n_ZTV14Class_0005BA50 = D_0005BA50 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_02433C", D_0005BA60);
 
@@ -2701,11 +2705,11 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_000340AC);
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_000343D8);
 
-INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_00034414);
+INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", _ZN14Class_0005BCC0D2Ev);
 
-INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_000344C0);
+INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", _ZN14Class_0005BCC0D1Ev);
 
-INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_0003456C);
+INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", _ZN14Class_0005BCC0D0Ev);
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_00034620);
 
@@ -2747,7 +2751,7 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_00034938);
 #endif
 
 #if FW_VERSION >= 300
-INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_000349B0);
+INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", _ZN14Class_0005BD70D2Ev);
 #endif
 
 #if FW_VERSION == 282
@@ -2757,9 +2761,9 @@ Class_0005BD70::~Class_0005BD70() {
 #endif
 
 #if FW_VERSION >= 300
-INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_000349D8);
+INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", _ZN14Class_0005BD70D1Ev);
 
-INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_00034A00);
+INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", _ZN14Class_0005BD70D0Ev);
 #endif
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_02433C", D_0005BB40);
@@ -2830,7 +2834,9 @@ INCLUDE_RODATA("nonmatchings/lftv_main_plugin_02433C", D_0005BC60);
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_02433C", D_0005BCB0);
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 282
+__asm__(".globl _ZTV14Class_0005BCB0\n_ZTV14Class_0005BCB0 = D_0005BCB0 - 8\n");
+#else
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_02433C", D_00044678);
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_02433C", D_00044684);
@@ -3018,6 +3024,10 @@ INCLUDE_RODATA("nonmatchings/lftv_main_plugin_02433C", D_000447F4);
 
 #if FW_VERSION == 250 || FW_VERSION >= 282
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_02433C", D_0005BCC0);
+#endif
+
+#if FW_VERSION >= 282
+__asm__(".globl _ZTV14Class_0005BCC0\n_ZTV14Class_0005BCC0 = D_0005BCC0 - 8\n");
 #endif
 
 #if FW_VERSION == 250
@@ -3216,25 +3226,39 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_000365D8);
 #endif
 
 #if FW_VERSION >= 300
-INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_0003724C);
+INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", _ZN16Class_0005BF30_2D2Ev);
 
-INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_000372DC);
+INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", _ZN16Class_0005BF30_2D1Ev);
 
-INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_0003736C);
-#else
+INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", _ZN16Class_0005BF30_2D0Ev);
+#endif
+
+#if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_00036674);
+#endif
+
+#if FW_VERSION == 282
+INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", _ZN14Class_0005BF30D2Ev);
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", _ZN14Class_00044838D2Ev);
 #endif
 
-#if FW_VERSION == 250 || FW_VERSION == 282
+#if FW_VERSION == 282
+INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", _ZN14Class_0005BF30D1Ev);
+#endif
+
+#if FW_VERSION == 250
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_000366E8);
 #endif
 
-#if FW_VERSION < 300
+#if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", func_0003675C);
+#endif
+
+#if FW_VERSION == 282
+INCLUDE_ASM("nonmatchings/lftv_main_plugin_02433C", _ZN14Class_0005BF30D0Ev);
 #endif
 
 #if FW_VERSION < 282

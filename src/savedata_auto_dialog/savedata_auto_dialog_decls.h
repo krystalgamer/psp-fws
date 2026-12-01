@@ -75,7 +75,7 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* dtor still asm/m2c (not trivial) */
+/* vtable _ZTV14Class_0001FE30 is data (vptr = label - 8 + 8) */
 class Class_0001FE30 {
 public:
     virtual ~Class_0001FE30();
@@ -104,8 +104,18 @@ public:
 /* vtable _ZTV14Class_0001FE90 is data (vptr = label - 8 + 8) */
 class Class_0001FE90 : public Class_0001FEA0 {
 public:
+    Class_0001FE90();
     Class_0001FE90(s32 arg1);
     virtual ~Class_0001FE90();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0001FDE0 is data (vptr = label - 8 + 8) */
+class Class_0001FDE0 : public Class_0001FE90 {
+public:
+    Class_0001FDE0(s32 arg1);
+    virtual ~Class_0001FDE0();
 };
 #endif
 
@@ -113,6 +123,7 @@ public:
 /* vtable _ZTV14Class_0001FFC8 is data (vptr = label - 8 + 8) */
 class Class_0001FFC8 {
 public:
+    s32 unk4;
     Class_0001FFC8();
     Class_0001FFC8(s32 arg1);
     virtual ~Class_0001FFC8();
@@ -123,6 +134,8 @@ public:
 /* vtable _ZTV14Class_0001F790 is data (vptr = label - 8 + 8) */
 class Class_0001F790 : public Class_0001FFC8 {
 public:
+    u8 pad8[0x8];
+    s8 unk10;
     Class_0001F790(s32 arg1);
     virtual ~Class_0001F790();
 };
@@ -188,9 +201,33 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV16Class_000200B8_2 is data (vptr = label - 8 + 8) */
+class Class_000200B8_2 : public Class_0001FEA0 {
+public:
+    u8 pad4[0x18];
+    s32 unk1C;
+    u8 pad20[0x8];
+    s32 unk28;
+    Class_000200B8_2(s32 arg1, s32 arg2);
+    Class_000200B8_2();
+    virtual ~Class_000200B8_2();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0001FA18 is data (vptr = label - 8 + 8) */
+class Class_0001FA18 : public Class_000200B8_2 {
+public:
+    Class_0001FA18(s32 arg1, s32 arg2);
+    virtual ~Class_0001FA18();
+};
+#endif
+
+#ifdef __cplusplus
 /* dtor still asm/m2c (not trivial) */
 class Class_00020138 {
 public:
+    Class_00020138();
     virtual ~Class_00020138();
 };
 #endif
@@ -215,6 +252,9 @@ public:
 /* vtable _ZTV19Class_000201C8_v102 is data (vptr = label - 8 + 8) */
 class Class_000201C8_v102 : public Class_00020138 {
 public:
+    u8 pad4[0x54];
+    s32 unk58;
+    Class_000201C8_v102();
     virtual ~Class_000201C8_v102();
 };
 #endif
@@ -363,7 +403,9 @@ typedef struct Class_0001F790 Class_0001F790;
 typedef struct Class_0001F988 Class_0001F988;
 typedef struct Class_0001F988_2 Class_0001F988_2;
 typedef struct Class_0001F9F8_2 Class_0001F9F8_2;
+typedef struct Class_0001FA18 Class_0001FA18;
 typedef struct Class_0001FA18_2 Class_0001FA18_2;
+typedef struct Class_0001FDE0 Class_0001FDE0;
 typedef struct Class_0001FE08 Class_0001FE08;
 typedef struct Class_0001FE18 Class_0001FE18;
 typedef struct Class_0001FE30 Class_0001FE30;
@@ -374,6 +416,7 @@ typedef struct Class_0001FFD8 Class_0001FFD8;
 typedef struct Class_00020010 Class_00020010;
 typedef struct Class_00020098 Class_00020098;
 typedef struct Class_000200B8 Class_000200B8;
+typedef struct Class_000200B8_2 Class_000200B8_2;
 typedef struct Class_00020138 Class_00020138;
 typedef struct Class_000201C8 Class_000201C8;
 typedef struct Class_000201C8_2 Class_000201C8_2;
@@ -388,6 +431,9 @@ struct Class_0001F5F8_2 {
 };
 struct Class_0001F790 {
     void *vptr;
+    s32 unk4;
+    u8 pad8[0x8];
+    s8 unk10;
 };
 struct Class_0001F988 {
     void *vptr;
@@ -398,7 +444,17 @@ struct Class_0001F988_2 {
 struct Class_0001F9F8_2 {
     void *vptr;
 };
+struct Class_0001FA18 {
+    void *vptr;
+    u8 pad4[0x18];
+    s32 unk1C;
+    u8 pad20[0x8];
+    s32 unk28;
+};
 struct Class_0001FA18_2 {
+    void *vptr;
+};
+struct Class_0001FDE0 {
     void *vptr;
 };
 struct Class_0001FE08 {
@@ -418,6 +474,7 @@ struct Class_0001FEA0 {
 };
 struct Class_0001FFC8 {
     void *vptr;
+    s32 unk4;
 };
 struct Class_0001FFD8 {
     void *vptr;
@@ -431,6 +488,13 @@ struct Class_00020098 {
 struct Class_000200B8 {
     void *vptr;
 };
+struct Class_000200B8_2 {
+    void *vptr;
+    u8 pad4[0x18];
+    s32 unk1C;
+    u8 pad20[0x8];
+    s32 unk28;
+};
 struct Class_00020138 {
     void *vptr;
 };
@@ -442,6 +506,8 @@ struct Class_000201C8_2 {
 };
 struct Class_000201C8_v102 {
     void *vptr;
+    u8 pad4[0x54];
+    s32 unk58;
 };
 struct MessageDialog {
     void *vptr;
@@ -609,12 +675,20 @@ void _ZN14Class_0001F790D2Ev(M2C_UNK **arg0);
 void _ZN14Class_0001F988D0Ev(s32 **arg0);
 void _ZN14Class_0001F988D1Ev(M2C_UNK **arg0);
 void _ZN14Class_0001F988D2Ev(M2C_UNK **arg0);
+void _ZN14Class_0001FA18C1Eii(M2C_UNK **arg0, s32 arg1, s32 arg2);
+void _ZN14Class_0001FA18C2Eii(M2C_UNK **arg0, s32 arg1, s32 arg2);
+void _ZN14Class_0001FDE0C1Ei(s32 **arg0, s32 arg1);
+void _ZN14Class_0001FDE0C2Ei(s32 **arg0, s32 arg1);
+void _ZN14Class_0001FDE0D0Ev(s32 **arg0);
+void _ZN14Class_0001FDE0D1Ev(M2C_UNK **arg0);
+void _ZN14Class_0001FDE0D2Ev(M2C_UNK **arg0);
 void _ZN14Class_0001FE08D0Ev(s32 **arg0);
 void _ZN14Class_0001FE08D1Ev(M2C_UNK **arg0);
 void _ZN14Class_0001FE08D2Ev(M2C_UNK **arg0);
 void _ZN14Class_0001FE18D0Ev(s32 **arg0);
 void _ZN14Class_0001FE18D1Ev(M2C_UNK **arg0);
 s32 _ZN14Class_0001FE30D0Ev(s32 arg0);
+void _ZN14Class_0001FE30D1Ev(M2C_UNK **arg0);
 s32 _ZN14Class_0001FE30D2Ev(s32 arg0);
 void _ZN14Class_0001FE90C1Ei(s32 **arg0, s32 arg1);
 void _ZN14Class_0001FE90C2Ei(s32 **arg0, s32 arg1);
@@ -639,6 +713,7 @@ void _ZN14Class_00020010D1Ev(M2C_UNK **arg0);
 s32 _ZN14Class_00020010D2Ev(s32 arg0);
 void _ZN14Class_000200B8C1Eii(void *arg0, s32 arg1, s32 arg2);
 void _ZN14Class_000200B8C2Eii(void *arg0, s32 arg1, s32 arg2);
+void _ZN14Class_00020138C2Ev(void *self);
 void _ZN14Class_000201C8D0Ev(s32 **arg0);
 void _ZN14Class_000201C8D1Ev(M2C_UNK **arg0);
 void _ZN14Class_000201C8D2Ev(M2C_UNK **arg0);
@@ -648,8 +723,12 @@ void _ZN16Class_0001F988_2D0Ev(s32 **arg0);
 void _ZN16Class_0001F988_2D1Ev(M2C_UNK **arg0);
 void _ZN16Class_0001FA18_2C1Eii(M2C_UNK **arg0, s32 arg1, s32 arg2);
 void _ZN16Class_0001FA18_2C2Eii(M2C_UNK **arg0, s32 arg1, s32 arg2);
+void _ZN16Class_000200B8_2C1Eii(void *arg0, s32 arg1, s32 arg2);
+void _ZN16Class_000200B8_2C2Eii(void *arg0, s32 arg1, s32 arg2);
 void _ZN16Class_000201C8_2D0Ev(s32 **arg0);
 void _ZN16Class_000201C8_2D1Ev(s32 **arg0);
+void _ZN19Class_000201C8_v102C1Ev(void *arg0);
+void _ZN19Class_000201C8_v102C2Ev(void *arg0);
 void _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_(s32 *arg0, s32 arg1);
 s32 _ZN3paf8PhWidget11SetIntervalEifPFvPS0_PNS_7PhTimerEiPvES4_(f32, s32, M2C_UNK, M2C_UNK *, s32);
 M2C_UNK _ZNK3paf4View10GetTextureEPKc(s32 *, s32, M2C_UNK *);

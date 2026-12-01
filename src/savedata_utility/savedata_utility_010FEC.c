@@ -115,6 +115,8 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_010FEC", D_00025158);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_010FEC", D_00025138);
 
+__asm__(".globl _ZTV14Class_00025138\n_ZTV14Class_00025138 = D_00025138 - 8\n");
+
 INCLUDE_RODATA("nonmatchings/savedata_utility_010FEC", D_00025148);
 
 __asm__(".globl _ZTV14Class_00025148\n_ZTV14Class_00025148 = D_00025148 - 8\n");
@@ -130,6 +132,8 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_010FEC", D_000251B0);
 INCLUDE_RODATA("nonmatchings/savedata_utility_010FEC", D_0001F9F8);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_010FEC", D_00025138);
+
+__asm__(".globl _ZTV14Class_00025138\n_ZTV14Class_00025138 = D_00025138 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_010FEC", D_00025148);
 
@@ -274,11 +278,11 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000A6A4);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00012268);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_000122E0);
+INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", _ZN14Class_00025138D2Ev);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00012350);
+INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", _ZN14Class_00025138D1Ev);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_000123C0);
+INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", _ZN14Class_00025138D0Ev);
 
 #if FW_VERSION < 250
 void func_0000A8E8(void *arg0) {
@@ -396,6 +400,8 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000ADC4);
 INCLUDE_RODATA("nonmatchings/savedata_utility_010FEC", D_0001F9F8);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_010FEC", D_00025138);
+
+__asm__(".globl _ZTV14Class_00025138\n_ZTV14Class_00025138 = D_00025138 - 8\n");
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000AEF0);
 
@@ -1341,6 +1347,8 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_000144AC);
 INCLUDE_RODATA("nonmatchings/savedata_utility_010FEC", D_00025118);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_010FEC", D_00025138);
+
+__asm__(".globl _ZTV14Class_00025138\n_ZTV14Class_00025138 = D_00025138 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_010FEC", D_00025148);
 

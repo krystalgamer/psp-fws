@@ -77,7 +77,7 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* dtor still asm/m2c (not trivial) */
+/* vtable _ZTV14Class_0001FD00 is data (vptr = label - 8 + 8) */
 class Class_0001FD00 {
 public:
     Class_0001FD00();
@@ -98,6 +98,14 @@ public:
 class Class_000202C8_2 {
 public:
     virtual ~Class_000202C8_2();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00020438 is data (vptr = label - 8 + 8) */
+class Class_00020438 {
+public:
+    virtual ~Class_00020438();
 };
 #endif
 
@@ -185,6 +193,22 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV14Class_00024FA8 is data (vptr = label - 8 + 8) */
+class Class_00024FA8 {
+public:
+    virtual ~Class_00024FA8();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_00024FA8_2 is data (vptr = label - 8 + 8) */
+class Class_00024FA8_2 {
+public:
+    virtual ~Class_00024FA8_2();
+};
+#endif
+
+#ifdef __cplusplus
 /* dtor still asm/m2c (not trivial) */
 class Class_000250E0 {
 public:
@@ -213,6 +237,14 @@ public:
 class Class_00025100 {
 public:
     virtual ~Class_00025100();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00025138 is data (vptr = label - 8 + 8) */
+class Class_00025138 {
+public:
+    virtual ~Class_00025138();
 };
 #endif
 
@@ -356,7 +388,31 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* dtor still asm/m2c (not trivial) */
+/* vtable _ZTV14Class_00025320 is data (vptr = label - 8 + 8) */
+class Class_00025320 {
+public:
+    virtual ~Class_00025320();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00025348 is data (vptr = label - 8 + 8) */
+class Class_00025348 {
+public:
+    virtual ~Class_00025348();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_00025348_2 is data (vptr = label - 8 + 8) */
+class Class_00025348_2 {
+public:
+    virtual ~Class_00025348_2();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_00025348_3 is data (vptr = label - 8 + 8) */
 class Class_00025348_3 {
 public:
     virtual ~Class_00025348_3();
@@ -368,6 +424,22 @@ public:
 class Class_00024390 : public Class_00025348_3 {
 public:
     virtual ~Class_00024390();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00025388 is data (vptr = label - 8 + 8) */
+class Class_00025388 {
+public:
+    virtual ~Class_00025388();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV17Class_000212F8_b2 is data (vptr = label - 8 + 8) */
+class Class_000212F8_b2 : public Class_00025388 {
+public:
+    virtual ~Class_000212F8_b2();
 };
 #endif
 
@@ -433,6 +505,30 @@ public:
 class Class_00027400 : public Class_000250E0 {
 public:
     virtual ~Class_00027400();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00027578 is data (vptr = label - 8 + 8) */
+class Class_00027578 {
+public:
+    virtual ~Class_00027578();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000279C8 is data (vptr = label - 8 + 8) */
+class Class_000279C8 {
+public:
+    virtual ~Class_000279C8();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000212F8 is data (vptr = label - 8 + 8) */
+class Class_000212F8 : public Class_000279C8 {
+public:
+    virtual ~Class_000212F8();
 };
 #endif
 
@@ -1072,7 +1168,10 @@ typedef struct Class_0001FC80 Class_0001FC80;
 typedef struct Class_0001FD00 Class_0001FD00;
 typedef struct Class_000202C8 Class_000202C8;
 typedef struct Class_000202C8_2 Class_000202C8_2;
+typedef struct Class_00020438 Class_00020438;
 typedef struct Class_00020470 Class_00020470;
+typedef struct Class_000212F8 Class_000212F8;
+typedef struct Class_000212F8_b2 Class_000212F8_b2;
 typedef struct Class_00024390 Class_00024390;
 typedef struct Class_000243B0 Class_000243B0;
 typedef struct Class_00024D50 Class_00024D50;
@@ -1084,17 +1183,24 @@ typedef struct Class_00024D50_7 Class_00024D50_7;
 typedef struct Class_00024D50_8 Class_00024D50_8;
 typedef struct Class_00024E28 Class_00024E28;
 typedef struct Class_00024F10 Class_00024F10;
+typedef struct Class_00024FA8 Class_00024FA8;
+typedef struct Class_00024FA8_2 Class_00024FA8_2;
 typedef struct Class_00024FC8 Class_00024FC8;
 typedef struct Class_00024FE8 Class_00024FE8;
 typedef struct Class_000250E0 Class_000250E0;
 typedef struct Class_000250F0 Class_000250F0;
 typedef struct Class_00025100 Class_00025100;
+typedef struct Class_00025138 Class_00025138;
 typedef struct Class_00025148 Class_00025148;
 typedef struct Class_00025160 Class_00025160;
 typedef struct Class_00025288 Class_00025288;
 typedef struct Class_000252A0 Class_000252A0;
 typedef struct Class_000252B8 Class_000252B8;
+typedef struct Class_00025320 Class_00025320;
+typedef struct Class_00025348 Class_00025348;
+typedef struct Class_00025348_2 Class_00025348_2;
 typedef struct Class_00025348_3 Class_00025348_3;
+typedef struct Class_00025388 Class_00025388;
 typedef struct Class_00027328 Class_00027328;
 typedef struct Class_00027328_2 Class_00027328_2;
 typedef struct Class_00027328_4 Class_00027328_4;
@@ -1103,6 +1209,8 @@ typedef struct Class_00027328_6 Class_00027328_6;
 typedef struct Class_00027328_7 Class_00027328_7;
 typedef struct Class_00027328_8 Class_00027328_8;
 typedef struct Class_00027400 Class_00027400;
+typedef struct Class_00027578 Class_00027578;
+typedef struct Class_000279C8 Class_000279C8;
 typedef struct MessageDialog MessageDialog;
 typedef struct PhHandler PhHandler;
 typedef struct PhXmList PhXmList;
@@ -1139,6 +1247,9 @@ struct Class_000202C8 {
 struct Class_000202C8_2 {
     void *vptr;
 };
+struct Class_00020438 {
+    void *vptr;
+};
 struct Class_00020470 {
     void *vptr;
     u8 pad4[0xC];
@@ -1146,6 +1257,12 @@ struct Class_00020470 {
     s32 unk14;
     s32 unk18;
     s32 unk1C;
+};
+struct Class_000212F8 {
+    void *vptr;
+};
+struct Class_000212F8_b2 {
+    void *vptr;
 };
 struct Class_00024390 {
     void *vptr;
@@ -1182,6 +1299,12 @@ struct Class_00024E28 {
 struct Class_00024F10 {
     void *vptr;
 };
+struct Class_00024FA8 {
+    void *vptr;
+};
+struct Class_00024FA8_2 {
+    void *vptr;
+};
 struct Class_00024FC8 {
     void *vptr;
     u8 pad4[0xC];
@@ -1211,6 +1334,9 @@ struct Class_000250F0 {
 struct Class_00025100 {
     void *vptr;
 };
+struct Class_00025138 {
+    void *vptr;
+};
 struct Class_00025148 {
     void *vptr;
     u8 pad4[0xC];
@@ -1235,7 +1361,19 @@ struct Class_000252A0 {
 struct Class_000252B8 {
     void *vptr;
 };
+struct Class_00025320 {
+    void *vptr;
+};
+struct Class_00025348 {
+    void *vptr;
+};
+struct Class_00025348_2 {
+    void *vptr;
+};
 struct Class_00025348_3 {
+    void *vptr;
+};
+struct Class_00025388 {
     void *vptr;
 };
 struct Class_00027328 {
@@ -1260,6 +1398,12 @@ struct Class_00027328_8 {
     void *vptr;
 };
 struct Class_00027400 {
+    void *vptr;
+};
+struct Class_00027578 {
+    void *vptr;
+};
+struct Class_000279C8 {
     void *vptr;
 };
 struct MessageDialog {

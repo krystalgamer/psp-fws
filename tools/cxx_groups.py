@@ -42,6 +42,14 @@ def load(ver, mod):
                     names.setdefault(a, m[1])
                     if "type:func" in m[3]:
                         starts.setdefault(a, m[1])
+    # functions splat named itself (func_XXXXXXXX in no symbol file): from the last build
+    be = ROOT / f"tmp/build/{ver}/{mod}.elf"
+    if be.exists():
+        st = ELFFile(open(be, "rb")).get_section_by_name(".symtab")
+        for sy in st.iter_symbols() if st else []:
+            if sy["st_info"]["type"] == "STT_FUNC" and re.fullmatch(r"func_[0-9A-F]{8}", sy.name):
+                names.setdefault(sy["st_value"], sy.name)
+                starts.setdefault(sy["st_value"], sy.name)
     prx = ROOT / f"tmp/baserom/{ver}/{mod}.prx"
     elf = ELFFile(open(prx, "rb"))
     raw = prx.read_bytes()

@@ -787,35 +787,21 @@ void _ZN14Class_000536F0D1Ev(struct Unk_func_00024D90_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", _ZN14Class_000536F0D0Ev);
 
-void func_00024E54(struct Unk_func_00024E54_0 *arg0) {
-    arg0->unk0 = &D_00053708;
-    func_00025418((s32) (&arg0->unk4));
-    func_000254D4(arg0->unk4, 0);
+Class_00053708::Class_00053708() {
+    func_00025418((s32) (&this->unk4));
+    func_000254D4(this->unk4, 0);
 }
 
-void func_00024E94(struct Unk_func_00024E94_0 *arg0) {
-    arg0->unk0 = &D_00053708;
-    func_00025418((s32) (&arg0->unk4));
-    func_000254D4(arg0->unk4, 0);
+Class_00053708::Class_00053708(s32 arg1) {
+    func_00025464(&this->unk4, arg1);
+    func_000254D4(this->unk4, 0);
 }
 
-void func_00024ED4(struct Unk_func_00024ED4_0 *arg0, s32 arg1) {
-    arg0->unk0 = &D_00053708;
-    func_00025464(&arg0->unk4, arg1);
-    func_000254D4(arg0->unk4, 0);
-}
+INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", _ZN14Class_00053708D2Ev);
 
-void func_00024F14(struct Unk_func_00024F14_0 *arg0, s32 arg1) {
-    arg0->unk0 = &D_00053708;
-    func_00025464(&arg0->unk4, arg1);
-    func_000254D4(arg0->unk4, 0);
-}
+INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", _ZN14Class_00053708D1Ev);
 
-INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_00024F54);
-
-INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_00024F7C);
-
-INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_00024FA4);
+INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", _ZN14Class_00053708D0Ev);
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_00024FE0);
 
@@ -871,6 +857,8 @@ void func_00025234(void) {
 INCLUDE_RODATA("nonmatchings/video_main_plugin_021A6C", D_000536F0);
 
 INCLUDE_RODATA("nonmatchings/video_main_plugin_021A6C", D_00053708);
+
+__asm__(".globl _ZTV14Class_00053708\n_ZTV14Class_00053708 = D_00053708 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/video_main_plugin_021A6C", D_00053718);
 
