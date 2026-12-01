@@ -1827,7 +1827,19 @@ void func_00006920(s32 *arg0, s32 *arg1) {
     func_00006AA4((s32) arg0);
 }
 
-INCLUDE_ASM("nonmatchings/osk_plugin", func_0000540C);
+#if FW_VERSION == 260 || FW_VERSION == 271
+INCLUDE_ASM("nonmatchings/osk_plugin", _ZN5VWStr6AssignEPKt);
+#else
+void VWStr::Assign(const u16 *s) {
+    s32 n;
+
+    n = 0;
+    if (s != NULL) {
+        n = sce_paf_private_wcslen((s32) s);
+    }
+    Assign(s, n);
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00006990);
 
@@ -2755,7 +2767,19 @@ Str_000053DC::~Str_000053DC() {
     }
 }
 
-INCLUDE_ASM("nonmatchings/osk_plugin", func_0000540C);
+#if FW_VERSION == 260 || FW_VERSION == 271
+INCLUDE_ASM("nonmatchings/osk_plugin", _ZN5VWStr6AssignEPKt);
+#else
+void VWStr::Assign(const u16 *s) {
+    s32 n;
+
+    n = 0;
+    if (s != NULL) {
+        n = sce_paf_private_wcslen((s32) s);
+    }
+    Assign(s, n);
+}
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 260
