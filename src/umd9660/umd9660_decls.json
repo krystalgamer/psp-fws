@@ -185,6 +185,7 @@
   "sceUmdManGetPowerStat": "s32 sceUmdManGetPowerStat(s32 driveId);",
   "sceUmdManGetUmdDrive": "SceUmdDrive *sceUmdManGetUmdDrive(s32 driveId);",
   "sceUmdManIsDvdDrive": "s32 sceUmdManIsDvdDrive();",
+  "sceUmdManSPKGetMKI": "void *sceUmdManSPKGetMKI(void);",
   "sceUmdManSetAlarm": "SceUID sceUmdManSetAlarm(u32 usec);",
   "sceUmdManSetCachedRead": "s32 sceUmdManSetCachedRead();",
   "sceUmdManSetDisableReadAhead": "s32 sceUmdManSetDisableReadAhead();",

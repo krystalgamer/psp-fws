@@ -1535,7 +1535,25 @@ s32 func_00004250(SceUmdDiscInfo *info) {
 INCLUDE_ASM("nonmatchings/umd9660", func_00004250);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 271
+s32 func_00003F40(SceUmdDiscInfo *info) {
+    if (sceAtaIsUmdDrive()) {
+        return sceUmdManGetDiscInfo4VSH(info);
+    }
+    if (!sceAtaIsDvdDrive()) {
+        return -1;
+    }
+    info->type = func_000053B4();
+    if (info->type == 0) {
+        info->unk8 = -1;
+    } else {
+        info->unk8 = 0xF;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/umd9660", func_00003F40);
 #endif
 
@@ -2134,7 +2152,15 @@ INCLUDE_ASM("nonmatchings/umd9660", func_00004A60);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/umd9660", func_00004954);
+s32 func_00004954(void *dst, SceSize size) {
+    void *mki = sceUmdManSPKGetMKI();
+
+    if (dst == NULL || mki == NULL) {
+        return 0x80010016;
+    }
+    memcpy(dst, mki, size);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 282
@@ -2760,7 +2786,22 @@ s32 sceUmd9660_driver_3C150E0D(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_00005988(s32 unit) {
+    SceUmdLbnParam param;
+    s32 ret;
+    const char *name = "umd0:";
+
+    param.unk20 = 1;
+    ret = sceUmd9660ReadPvd4DVD(name, &param);
+    if (ret < 0) {
+        return ret;
+    }
+    return sceUmd9660ReadRootDir4DVD(name, &param);
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/umd9660", func_00005988);
 #endif
 

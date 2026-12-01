@@ -481,6 +481,7 @@ s32 sceUmdManGetIntrStateFlag();
 s32 sceUmdManGetPowerStat(s32 driveId);
 SceUmdDrive *sceUmdManGetUmdDrive(s32 driveId);
 s32 sceUmdManIsDvdDrive();
+void *sceUmdManSPKGetMKI(void);
 SceUID sceUmdManSetAlarm(u32 usec);
 s32 sceUmdManSetCachedRead();
 s32 sceUmdManSetDisableReadAhead();
