@@ -4,7 +4,7 @@
 
 INCLUDE_ASM("nonmatchings/paf_106A54", func_00106A54);
 
-void func_00106A8C(struct Unk_func_00106A8C_0 *arg0) {
+void func_00106A8C(struct Unk_func_00106A8C_0 *arg0, float farg0) {
     s32 temp_v0;
 
     temp_v0 = arg0->unk1C;

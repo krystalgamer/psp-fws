@@ -2,7 +2,20 @@
 #include "common.h"
 #include "paf_decls.h"
 
+#if FW_VERSION < 270
+void paf::PhText::EnsureVisible() {
+    s32 p = *(s32 *) ((u8 *) this + 0x1E8);
+
+    if (p != 0) {
+        func_00106C68((struct Unk_func_00106C68_0 *) p);
+        if (*(s32 *) ((u8 *) this + 0x330) != 0) {
+            func_000935D8(*(s32 *) ((u8 *) this + 0x330), func_00106ABC(*(s32 *) ((u8 *) this + 0x1E8)));
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F23EC", _ZN3paf6PhText13EnsureVisibleEv);
+#endif
 
 s32 scePaf_1232B7A3(struct Unk_scePaf_1232B7A3_0 *arg0, s32 arg1, s32 arg2) {
     s32 var_a3;

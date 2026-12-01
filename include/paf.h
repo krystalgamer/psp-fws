@@ -105,6 +105,7 @@ public:
     int SetStyle(int, int, bool);
     void RegistChild(paf::PhWidget*);
     int HandleFocusInEvent(paf::PhEvent*);
+    void DrawThis();
 };
 
 class View {

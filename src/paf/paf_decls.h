@@ -844,6 +844,8 @@ public:
     void SetSize(vec4 const&);
     s32 AddAttr(paf::PhTextAttrType, unsigned int, unsigned int);
     s32 RemoveAttr(paf::PhTextAttrType, unsigned int, unsigned int);
+    void SetFirstLine(float);
+    void EnsureVisible();
 };
 }
 namespace paf {
@@ -7618,6 +7620,7 @@ s32 func_00092630(void *arg0, float fparg0);
 #endif
 s32 func_00092C78(s32);
 s32 func_00092E9C(s32);
+void func_000935D8(s32, float);
 s32 func_00093BBC(s32, s32, s32);
 s32 func_00093D0C(s32);
 void *func_000941F8(void *arg0, s32 arg1);
@@ -8496,8 +8499,8 @@ s32 func_00106984(struct Unk_func_00106984_0 *arg0);
 s32 func_001069B8(struct Unk_func_001069B8_0 *arg0);
 s32 func_001069EC(struct Unk_func_001069EC_0 *arg0);
 s32 func_00106A20(struct Unk_func_00106A20_0 *arg0);
-void func_00106A8C(struct Unk_func_00106A8C_0 *arg0);
-M2C_UNK func_00106ABC(s32);
+void func_00106A8C(struct Unk_func_00106A8C_0 *arg0, float farg0);
+float func_00106ABC(s32);
 void func_00106AD4(struct Unk_func_00106AD4_0 *arg0, float farg0);
 s32 func_00106B1C(s32 arg0);
 s32 func_00106B34(s32 arg0);
