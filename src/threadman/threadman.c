@@ -8017,7 +8017,40 @@ INCLUDE_ASM("nonmatchings/threadman", sceKernelTerminateThread);
 
 INCLUDE_ASM("nonmatchings/threadman", sceKernelTerminateDeleteThread);
 
-INCLUDE_ASM("nonmatchings/threadman", func_000110A0);
+void func_000110A0(void)
+{
+    SceThread *thread = g_threadmanInfo.currentThread;
+    SceThreadContext *ctx;
+
+    func_00001220(2, thread, sceKernelCpuSuspendIntr());
+    func_00010CFC(thread->context);
+    ctx = thread->context;
+    ctx->type = 4;
+    ctx->gpr[4 - 1] = thread->argSize;
+    ctx->gpr[5 - 1] = (u32)thread->argp;
+    ctx->gpr[26 - 1] = thread->unk8C;
+    ctx->gpr[30 - 1] = ctx->gpr[29 - 1] = thread->stackTop;
+    if ((s32)thread->attr < 0)
+        ctx->gpr[31 - 1] = thread->stackTop;
+    else
+        ctx->gpr[31 - 1] = (u32)threadReturnStub;
+    ctx->gpr[28 - 1] = (u32)thread->gpReg;
+    if ((s32)thread->attr < 0)
+        ctx->status = 0x20000013;
+    else
+        ctx->status = 0x20000003;
+    ctx->epc = (u32)thread->entry;
+    if (thread->vfpuContext != NULL) {
+        func_000102C8(thread->vfpuContext);
+        if (g_threadmanInfo.vfpuContext == thread->vfpuContext)
+            g_threadmanInfo.vfpuContext = NULL;
+    }
+    if (thread->attr & 0x4000) {
+        thread->context->status |= 0x40000000;
+        func_0000F880(thread);
+    }
+    ReturnToThread(thread->context);
+}
 
 s32 sceKernelSuspendDispatchThread(void) {
     s32 intr;

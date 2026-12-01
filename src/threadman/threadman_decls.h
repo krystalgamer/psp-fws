@@ -407,7 +407,14 @@ typedef struct SceMbx {
     void **lastMessage; /* 0x08: messages form a ring; lastMessage[0] is the first */
 } SceMbx;
 
-struct SceThreadContext;
+/* saved register context (partial) */
+typedef struct SceThreadContext {
+    s32 type; /* 0x000 */
+    u32 gpr[31]; /* 0x004: $1-$31 */
+    u8 unk80[0x10C - 0x80];
+    u32 status; /* 0x10C: COP0 Status */
+    u32 epc; /* 0x110 */
+} SceThreadContext;
 /* saved state of the syscall the thread is in (partial) */
 typedef struct SceThreadSyscallFrame {
     u8 unk0[0x8];
@@ -448,15 +455,18 @@ typedef struct SceThread {
     void *entry; /* 0x6C */
     void *stack; /* 0x70 */
     s32 stackSize; /* 0x74 */
-    u8 unk78[0x7C - 0x78];
+    u32 stackTop; /* 0x78: initial $sp */
     void *kStack; /* 0x7C */
     s32 kStackSize; /* 0x80 */
     u8 unk84[0x88 - 0x84];
     void *gpReg; /* 0x88 */
-    u8 unk8C[0x90 - 0x8C];
+    u32 unk8C; /* 0x8C: initial $k0 */
     void *ktls[16]; /* 0x90: kernel TLS blocks */
     u32 attr; /* 0xD0 */
-    u8 unkD4[0xE4 - 0xD4];
+    u8 unkD4[0xD8 - 0xD4];
+    s32 argSize; /* 0xD8 */
+    void *argp; /* 0xDC */
+    u8 unkE0[0xE4 - 0xE0];
     s32 *preemptCount; /* 0xE4: &intrPreemptCount or &threadPreemptCount */
     s32 intrPreemptCount; /* 0xE8 */
     s32 threadPreemptCount; /* 0xEC */
