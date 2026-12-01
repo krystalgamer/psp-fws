@@ -189,6 +189,18 @@ typedef struct {
     u8 unkB; /* 0xB */
 } SceUmdPrefetchCmd;
 
+/* sceUmdExecReadUMDStructureCmd parameter (1.50+) */
+typedef struct {
+    u64 unk0; /* 0x0 */
+    u16 len; /* 0x8 */
+    u8 unkA; /* 0xA */
+    u8 unkB; /* 0xB */
+    u8 unkC; /* 0xC */
+    u8 unkD; /* 0xD */
+    u8 unkE; /* 0xE */
+    u8 unkF; /* 0xF */
+} SceUmdReadStructureCmd;
+
 /* sceUmdExecReportCacheCmd parameter */
 typedef struct {
     u16 unk0; /* 0x0 */
@@ -463,6 +475,7 @@ s32 sceUmd9660_driver_F42C0AEE(void);
 s32 sceUmdExecClearCacheInfoCmd(SceUmdDrive *umd, SceUmdClearCacheCmd *cmd);
 s32 sceUmdExecMechaStatCmd(SceUmdDrive *umd, SceSize size, void *buf);
 s32 sceUmdExecPrefetch10Cmd(SceUmdDrive *umd, SceUmdPrefetchCmd *cmd);
+s32 sceUmdExecReadUMDStructureCmd(SceUmdDrive *umd, SceUmdReadStructureCmd *cmd, void *buf);
 s32 sceUmdExecReportCacheCmd(SceUmdDrive *umd, SceUmdReportCacheCmd *cmd, void *buf);
 s32 sceUmdExecReqSenseCmd(SceUmdDrive *umd, void *buf, SceSize size);
 s32 sceUmdExecSeekCmd(SceUmdDrive *umd, u32 lbn, s32 arg2);

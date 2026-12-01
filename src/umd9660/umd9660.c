@@ -1689,7 +1689,42 @@ SceUmd9660File *func_00004450(void) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/umd9660", func_00004038);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_00004218(SceUmd9660Drive *drive, void *buf) {
+    SceUmdDrive *umd;
+    s32 ret;
+    s32 alarm;
+
+    if (drive == NULL) {
+        goto bad;
+    }
+    umd = drive->umdDrive;
+    if (umd == NULL || buf == NULL) {
+bad:
+        return 0x80010016;
+    }
+    alarm = sceUmdManSetAlarm(10000000);
+    for (;;) {
+        if (sceUmdManGetCommandTimerFlag() == 1) {
+            break;
+        }
+        ret = sceUmdExecMechaStatCmd(umd, 0x10, buf);
+        if (ret == 0) {
+            break;
+        }
+        if (ret == 0x80211020) {
+            break;
+        }
+        sceUmdExecReqSenseCmd(umd, umd->sense, 0x12);
+    }
+    sceUmdManCancelAlarm(alarm);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/umd9660", func_00004218);
 #endif
 
