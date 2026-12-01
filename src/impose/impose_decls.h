@@ -17,9 +17,12 @@ typedef struct {
     s32 unk28;
     s32 unk2C;
     s32 brightness;
-    u8 pad34[0x10];
+    u8 pad34[0xC];
+    s32 unk40;
     s32 unk44;
-    u8 pad48[0x10];
+    u8 pad48[0x8];
+    s32 unk50;
+    s32 unk54;
     s32 unk58;
     s32 unk5C;
     s32 unk60;
@@ -32,14 +35,17 @@ typedef struct {
     u8 pad7C[0x8];
     s32 unk84;
     s32 unk88;
-    u8 pad8C[0x8];
+    s32 unk8C;
+    s32 unk90;
     s32 unk94;
-    u8 pad98[0x8];
+    s32 unk98;
+    s32 unk9C;
     s32 unkA0;
     s32 unkA4;
-    u8 padA8[0x4];
+    s32 unkA8;
     s32 unkAC;
-    u8 padB0[0x14];
+    s32 unkB0;
+    u8 padB4[0x10];
     s32 unkC4;
 #if FW_VERSION == 100
     u8 padC8[0x24];
@@ -52,9 +58,10 @@ typedef struct {
     u8 padC8[0x4C];
     u16 *vram; /* 0x114 */
 #endif
-} SceImposeState; /* pointer D_00018648; offsets checked in 1.00, evf..fplMem/stride/vram also 1.02-1.52 */
+} SceImposeState; /* 1.00 layout (pointer D_00018648), partial */
 #define G_IMPOSE ((SceImposeState *)D_00018648)
 
+extern u8 D_00005D80[];
 extern s32 D_0000F334;
 extern u32 *D_0000F510;
 extern M2C_UNK D_0000F514;
@@ -76,6 +83,7 @@ s32 func_00001324(s32, s32, s32, s32);
 void func_00001D04(s32 arg0);
 void func_00001E08(s32 arg0);
 void func_00001E78(s32 arg0);
+void func_00001EC0(u32 flags, s32 reset);
 #if FW_VERSION == 352
 void func_00001F2C(void);
 #endif

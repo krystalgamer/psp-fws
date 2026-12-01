@@ -1559,7 +1559,25 @@ INCLUDE_ASM("nonmatchings/impose", func_00002890);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/impose", func_00001EC0);
+void func_00001EC0(u32 flags, s32 reset)
+{
+    if (flags & 1) {
+        if (reset)
+            scePowerSetIdleCallback(0, 0, 0, 0, 0);
+        if (G_IMPOSE->unk50 != 0)
+            scePowerSetIdleCallback(0, 0, G_IMPOSE->unk50 * 1000000, func_00004A08, 0);
+    }
+    if (flags & 2) {
+        if (reset) {
+            scePowerSetIdleCallback(1, 0, 0, 0, 0);
+            scePowerSetIdleCallback(2, 0, 0, 0, 0);
+        }
+        if (G_IMPOSE->unk54 != 0) {
+            scePowerSetIdleCallback(1, 0x100, 60000000, func_0000367C, 0);
+            scePowerSetIdleCallback(2, 0x100, G_IMPOSE->unk54 * 1000000, func_000036A8, 0);
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/impose", func_00002008);
 
