@@ -1380,7 +1380,29 @@ void module_reboot_before(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION == 150
+s32 module_bootstart(SceSize argSize, void *argp) {
+    SceModuleLink *list;
+    SceUID evid;
+
+    D_00006550.threadId = sceKernelCreateThread("SceKernelModmgrWorker", func_000000B8, 0x20, 0x4000, 0, NULL);
+    D_00006550.semaId = sceKernelCreateSema("SceKernelModmgr", 0, 1, 1, NULL);
+    if (D_00006550.semaId < 0) {
+        Kprintf("modulemgr.c:%s:modMgrCB.semid 0x%x\n", "ModuleMgrInit", D_00006550.semaId);
+        Kprintf(D_00006D34, D_00004D48, "ModuleMgrInit", 0x111);
+        sceKernelAssert(0, 0);
+    }
+    evid = sceKernelCreateEventFlag("SceKernelModmgr", 0, 0, NULL);
+    D_00006550.userThreadId = -1;
+    D_00006550.eventId = evid;
+    list = &D_00006550.list;
+    list->next = list;
+    list->prev = list;
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/modulemgr", module_bootstart);
 #endif
 
@@ -3681,13 +3703,43 @@ INCLUDE_ASM("nonmatchings/modulemgr", func_000036B0);
 INCLUDE_ASM("nonmatchings/modulemgr", func_000037C8);
 
 INCLUDE_ASM("nonmatchings/modulemgr", func_00003B34);
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/modulemgr", func_00003DBC);
+s32 func_00003DBC(SceModule *mod) {
+    SceResidentLibraryEntryTable *ent;
+    SceSize size;
+    s32 ret;
+
+    ret = 0;
+    if (mod->entSize != 0) {
+        ent = mod->entTop;
+        size = mod->entSize;
+        do {
+            if (ent->attribute >= 0) {
+                ret = sceKernelCanReleaseLibrary(ent);
+                if (ret != 0) {
+                    Kprintf("modulemgr.c:%s:sceKernelCanReleaseLibrary failed 0x%x\n", "EpilogueModule", ret);
+                    goto end;
+                }
+            }
+            size -= sizeof(*ent);
+            ent++;
+        } while (size != 0);
+    }
+    if ((s32)mod->stubTop != -1) {
+        sceKernelUnLinkLibraryEntries(mod->stubTop, mod->stubSize);
+    }
+    func_000041DC(mod);
+end:
+    if (ret < 0) {
+        Kprintf("modulemgr.c:%s:finish with error: 0x%08x\n", "EpilogueModule", ret);
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/modulemgr", func_00003DBC);
+
 INCLUDE_ASM("nonmatchings/modulemgr", func_00004708);
 #endif
 
@@ -3698,7 +3750,28 @@ INCLUDE_ASM("nonmatchings/modulemgr", func_00003E9C);
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/modulemgr", func_00004058);
 
-INCLUDE_ASM("nonmatchings/modulemgr", func_000041DC);
+s32 func_000041DC(SceModule *mod) {
+    u32 *cur;
+    u32 *end;
+    SceResidentLibraryEntryTable *ent;
+    s32 ret;
+
+    if (mod->entSize != 0) {
+        cur = mod->entTop;
+        end = cur + mod->entSize / 4;
+        while (cur < end) {
+            ent = (SceResidentLibraryEntryTable *)cur;
+            if (ent->attribute >= 0) {
+                ret = sceKernelReleaseLibrary(ent);
+                if (ret != 0) {
+                    Kprintf("modulemgr.c:%s:sceKernelReleaseLibrary failed 0x%x\n", "ModuleReleaseLibraries", ret);
+                }
+            }
+            cur += ent->len;
+        }
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 282
