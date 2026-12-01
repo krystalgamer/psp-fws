@@ -188,7 +188,30 @@ s32 func_000010EC(s32 *state) {
 }
 #endif
 
+#if FW_VERSION < 150
+s32 func_000023BC(SceNetApctlCtx *ctx, u32 mask, u32 *bits, s32 wait)
+{
+    s32 ret;
+
+again:
+    if (wait > 0)
+        ret = sceKernelWaitEventFlag(ctx->evf, mask, 0x11, bits, NULL);
+    else
+        ret = sceKernelPollEventFlag(ctx->evf, mask, 0x11, bits);
+    if (ret == 0 && (*bits & 0x20)) {
+        ret = func_00001250(ctx, bits);
+        if (ret < 0)
+            goto end;
+    }
+    ret = 0;
+    if (*bits == 0 && wait > 0)
+        goto again;
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_000023BC);
+#endif
 
 #if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
 s32 func_00002480(SceNetApctlCtx *ctx) {
