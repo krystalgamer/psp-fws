@@ -336,11 +336,20 @@ end:
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00001054);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00000D58);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_00000D58(void *arg0, s32 *arg1) {
+    sceKernelDeleteMbx(M2C_FIELD(arg0, u32 *, 0x3C));
+    func_000026A4(*arg1);
+    sceKernelWaitThreadEnd(M2C_FIELD(arg0, u32 *, 0x38), NULL);
+    *arg1 = _sce_pspnet_pmp_lock();
+    sceNetFreeThreadinfo(M2C_FIELD(arg0, u32 *, 0x38));
+    sceKernelDeleteThread(M2C_FIELD(arg0, u32 *, 0x38));
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00000D58);
+
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00000FB4);
 #endif
 
@@ -711,7 +720,18 @@ end:
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002700);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_00001E50(void *arg0, s32 *arg1) {
+    sceNetAdhocSetSocketAlert(M2C_FIELD(arg0, s32 *, 0x34), 0x20);
+    func_000026A4(*arg1);
+    sceKernelWaitThreadEnd(M2C_FIELD(arg0, u32 *, 0x40), NULL);
+    *arg1 = _sce_pspnet_pmp_lock();
+    sceNetFreeThreadinfo(M2C_FIELD(arg0, u32 *, 0x40));
+    sceKernelDeleteThread(M2C_FIELD(arg0, u32 *, 0x40));
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00001E50);
 #endif
 
