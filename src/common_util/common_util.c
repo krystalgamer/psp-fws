@@ -1088,7 +1088,9 @@ M2C_UNK *sceVshCommonUtil_B55DCA45(void) {
     return &D_0000DBFC;
 }
 
-INCLUDE_ASM("nonmatchings/common_util", _ZN3vsh16RebootSafeMemory8SetBlockENS0_5BlockEPvj);
+void vsh::RebootSafeMemory::SetBlock(vsh::RebootSafeMemory::Block b, void *src, unsigned int size) {
+    sce_paf_private_memcpy((u8 *) &D_0000DBFC + b * 0x40, src, size);
+}
 
 INCLUDE_ASM("nonmatchings/common_util", _ZN3vsh16RebootSafeMemory8GetBlockENS0_5BlockEPvj);
 #endif

@@ -90,6 +90,7 @@
   "sceVshCommonUtil_EA163CDB": "s32 sceVshCommonUtil_EA163CDB(void);",
   "sceVshCommonUtil_F25CBB92": "void sceVshCommonUtil_F25CBB92(void);",
   "sceVshCommonUtil_F6567B66": "void sceVshCommonUtil_F6567B66(void);",
+  "sce_paf_private_memcpy": "void *sce_paf_private_memcpy(void *, void const *, int);",
   "sce_paf_private_memset": "void *sce_paf_private_memset(void *, int, int);",
   "sce_paf_private_printf": "M2C_UNK sce_paf_private_printf(M2C_UNK *);",
   "sce_paf_private_strcpy": "char *sce_paf_private_strcpy(char *, char const *);",
@@ -110,7 +111,7 @@
   "vshRegSysconfSetTimezoneOffset": "int vshRegSysconfSetTimezoneOffset(void *value);"
  },
  "types": {
-  "0_cxx_methods": "#ifdef __cplusplus\nnamespace vsh {\nclass RebootLock {\npublic:\n    void Init();\n    void Exit();\n    void Reboot();\n};\n}\n#endif",
+  "0_cxx_methods": "#ifdef __cplusplus\nnamespace vsh {\nclass RebootLock {\npublic:\n    void Init();\n    void Exit();\n    void Reboot();\n};\n}\nnamespace vsh {\n/* blocks of 0x40 bytes kept across a VSH reboot (D_0000DBFC in 1.00) */\nclass RebootSafeMemory {\npublic:\n    enum Block {};\n    static void SetBlock(Block, void*, unsigned int);\n    static void GetBlock(Block, void*, unsigned int);\n};\n}\n#endif",
   "0_o0_at": "#ifdef __cplusplus\n/* a field at a byte offset, addressed like a struct member (-O0 code folds the offset into the load) */\nextern \"C++\" {\ntemplate <class T, int N> struct PafAt { u8 pad[N]; T f; };\ntemplate <class T> struct PafAt<T, 0> { T f; };\n}\n#define M2C_AT(expr, T, N) (((PafAt<T, N> *) (expr))->f)\n#endif\n",
   "Unk_sceVshCommonUtil_98E57F6D_0": "struct Unk_sceVshCommonUtil_98E57F6D_0 {\n    u8 unk0;\n    u8 pad1[0x3];\n    s32 unk4;\n    s32 unk8;\n    u8 padC[0x4];\n    u8 unk10;\n};",
   "hand_func_00008378": "typedef void (*func_ptr)(void);",

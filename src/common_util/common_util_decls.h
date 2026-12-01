@@ -19,6 +19,15 @@ public:
     void Reboot();
 };
 }
+namespace vsh {
+/* blocks of 0x40 bytes kept across a VSH reboot (D_0000DBFC in 1.00) */
+class RebootSafeMemory {
+public:
+    enum Block {};
+    static void SetBlock(Block, void*, unsigned int);
+    static void GetBlock(Block, void*, unsigned int);
+};
+}
 #endif
 
 #ifdef __cplusplus
@@ -46,7 +55,11 @@ typedef struct SceRegParam { u32 regtype; char name[256]; u32 namelen; u32 unk2;
 
 #ifndef __cplusplus
 typedef struct RebootLock RebootLock;
+typedef struct RebootSafeMemory RebootSafeMemory;
 struct RebootLock {
+    void *vptr;
+};
+struct RebootSafeMemory {
     void *vptr;
 };
 #endif
@@ -169,6 +182,7 @@ void sceVshCommonUtil_E85C45FF(void *arg0);
 s32 sceVshCommonUtil_EA163CDB(void);
 void sceVshCommonUtil_F25CBB92(void);
 void sceVshCommonUtil_F6567B66(void);
+void *sce_paf_private_memcpy(void *, void const *, int);
 void *sce_paf_private_memset(void *, int, int);
 M2C_UNK sce_paf_private_printf(M2C_UNK *);
 char *sce_paf_private_strcpy(char *, char const *);
