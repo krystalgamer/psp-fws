@@ -26,6 +26,15 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* a reference-counted object held by paf::SurfaceRCPtr (real class unknown; AddRef func_00005B74) */
+class Rc_00005B74 {
+public:
+    virtual ~Rc_00005B74();
+    s32 refCount;
+};
+#endif
+
+#ifdef __cplusplus
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
 class Str_000010D4 {
 public:
@@ -84,9 +93,13 @@ typedef void (*func_ptr)(void);
 typedef float f32;
 
 #ifndef __cplusplus
+typedef struct Rc_00005B74 Rc_00005B74;
 typedef struct RebootLock RebootLock;
 typedef struct Str_000010D4 Str_000010D4;
 typedef struct Str_000059C0 Str_000059C0;
+struct Rc_00005B74 {
+    void *vptr;
+};
 struct RebootLock {
     void *vptr;
 };
