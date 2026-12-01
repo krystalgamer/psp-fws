@@ -40,7 +40,6 @@ void func_000000B4(s32 a, s32 b) {
     sceKernelSetEventFlag(D_00001F20.evf, 1);
 }
 
-#if FW_VERSION == 100
 s32 func_00000108(void)
 {
     if (D_00001F20.state > 0) {
@@ -52,9 +51,6 @@ s32 func_00000108(void)
     D_00001F20.state = 0;
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/usbstorboot", func_00000108);
-#endif
 
 #if FW_VERSION == 352
 INCLUDE_RODATA("nonmatchings/usbstorboot", D_00003380);
