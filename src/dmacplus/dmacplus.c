@@ -1137,7 +1137,11 @@ s32 sceDmacplusSc128TryMemcpy(SceUID fd, const void *data, SceSize size) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 300
-INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusSc128TryMemcpy);
+s32 sceDmacplusSc128TryMemcpy(SceUID fd, const void *data, SceSize size) {
+    if (sceKernelIsIntrContext())
+        return 0x80020064;
+    return func_00002528(fd, data, size, 1);
+}
 #endif
 
 #if FW_VERSION < 300
