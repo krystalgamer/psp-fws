@@ -881,7 +881,30 @@ void func_00002A6C(void *ctx, void *peer)
     sceKernelCpuResumeIntr(s);
     *(s32 *)(p + 0x50) = sceKernelSetAlarm(t, (s32)pmp_keepalive_handler, peer);
 }
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_00002A6C(void *ctx, void *peer)
+{
+    char *c = ctx, *p = peer;
+    u32 t;
+    s32 s;
+
+    if (*(s32 *)(c + 0xC) == 2)
+        t = *(u32 *)(p + 0x14);
+    else
+        t = *(u32 *)(c + 0x24);
+    s = sceKernelCpuSuspendIntr();
+    if (*(s32 *)(p + 0x50) > 0) {
+        sceKernelCancelAlarm(*(s32 *)(p + 0x50));
+        *(s32 *)(p + 0x50) = 0;
+    }
+    sceKernelCpuResumeIntr(s);
+    *(s32 *)(p + 0x50) = sceKernelSetAlarm(t, (s32)func_00002300, peer);
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002A6C);
 #endif
 
@@ -1434,11 +1457,22 @@ void func_00002528(void *ctx, void *m, s32 state)
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", _sce_pspnet_pmp_lockinit);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 _sce_pspnet_pmp_lockinit(void)
+{
+    s32 ret;
+
+    D_00003454 = sceKernelCreateSema("SceNetAdhocMatchingLock", 0, 1, 1, NULL);
+    if (D_00003454 < 0)
+        return D_00003454;
+    D_00003458 = -1;
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", _sce_pspnet_pmp_lockinit);
+
 void func_0000260C(void) {
     if (D_00003A44 >= 0) {
         sceKernelDeleteSema(D_00003A44);
@@ -1454,13 +1488,25 @@ void func_0000260C(void) {
     }
     D_00003454 = -1;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", _sce_pspnet_pmp_lock);
+s32 _sce_pspnet_pmp_lock(void) {
+    s32 temp_v0;
+    s32 var_v1;
+
+    temp_v0 = sceKernelGetThreadId();
+    var_v1 = 0;
+    if (temp_v0 != D_00003458) {
+        sceKernelWaitSema(D_00003454, 1, NULL);
+        D_00003458 = temp_v0;
+        var_v1 = 1;
+    }
+    return var_v1;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", _sce_pspnet_pmp_lock);
+
 void func_000026A4(s32 arg0) {
     if (arg0 > 0) {
         D_00003A48 = -1;
