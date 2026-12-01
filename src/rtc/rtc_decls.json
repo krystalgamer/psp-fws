@@ -4,6 +4,7 @@
   "clockHandler": "u32 clockHandler(void);",
   "formatDigits2": "char *formatDigits2(char *buf, s32 n);",
   "formatDigits4": "char *formatDigits4(char *buf, s32 n);",
+  "func_00001E10": "s32 func_00001E10(pspTime *date, s64 time);",
   "getTimeOfDayHandler": "s32 getTimeOfDayHandler(SceKernelTimeval *tv, SceKernelTimezone *tz);",
   "memset": "void *memset(void *s, s32 c, u32 n);",
   "module_reboot_before": "s32 module_reboot_before(void);",

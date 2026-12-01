@@ -663,7 +663,19 @@ INCLUDE_ASM("nonmatchings/rtc", sceRtcSetTime64_t);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/rtc", func_00001E10);
+s32 func_00001E10(pspTime *date, s64 time) {
+    u64 tick;
+    u32 oldK1 = shiftK1();
+
+    if (k1IsUserMode() && (s32)date < 0) {
+        setK1(oldK1);
+        return 0x80000023;
+    }
+    tick = time * 1000000 + 62135596800000000ULL;
+    sceRtcSetTick(date, &tick);
+    setK1(oldK1);
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 152
@@ -680,7 +692,15 @@ s32 sceRtcSetTime_t(pspTime *date, u32 time) {
     setK1(oldK1);
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION == 152
+s32 sceRtcSetTime_t(pspTime *date, u32 time) {
+    return func_00001E10(date, time);
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/rtc", sceRtcSetTime_t);
 #endif
 

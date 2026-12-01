@@ -7977,7 +7977,13 @@ s32 sceUmdMan_driver_65D0DEC6(void) {
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 260
+#if FW_VERSION == 152
+s32 sceUmdManGetFmtVersion(void) {
+    return ((u32)func_00007BC8_v152() >> 16) & 1;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManGetFmtVersion);
 #endif
 

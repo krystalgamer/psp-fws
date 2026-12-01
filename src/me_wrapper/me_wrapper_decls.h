@@ -17,7 +17,7 @@ s32 sceKernelSignalSema(s32, s32);
 M2C_UNK sceKernelUnregisterSysEventHandler(M2C_UNK *);
 s32 sceKernelWaitSema(s32, s32, void *);
 void sceMeCore_driver_04AFF68E(void);
-M2C_UNK sceMeCore_driver_3D5F109C(M2C_UNK, s32);
+s32 sceMeCore_driver_3D5F109C(s32 cmd, ...);
 void sceMeCore_driver_B97B15D7(void);
 void sceMeEnableFunctions(s32 arg0);
 void sceMeMemory_driver_5AD660FA(s32 arg0);
