@@ -1911,8 +1911,8 @@ Str_000034F0::~Str_000034F0() {
 }
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
-void func_000023F8(void) {
-    func_00003838();
+void func_000023F8(VMap *m) {
+    func_00003838(m);
 }
 
 INCLUDE_ASM("nonmatchings/update_plugin", func_00002414);
@@ -2001,8 +2001,8 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00003A58);
 #endif
 
 #if FW_VERSION < 250
-void func_000023F8(void) {
-    func_00002730();
+void func_000023F8(VMap *m) {
+    func_00002730(m);
 }
 
 INCLUDE_ASM("nonmatchings/update_plugin", func_00002414);
@@ -2087,7 +2087,9 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00003DF0);
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/update_plugin", func_00002730);
+void func_00002730(VMap *m) {
+    m->Clear();
+}
 #endif
 
 #if FW_VERSION < 250 || FW_VERSION >= 282
