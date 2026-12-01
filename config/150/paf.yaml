@@ -127,6 +127,7 @@ segments:
       - [0xCD92C, c, paf_124B74]
       - [0xE243C, c, paf_13A4D4]
       - [0xE42A8, c, paf_13BBE8]
+      - [0xF3FE0, c, paf_13BBE8_d]
       - [0xF4830, c, paf_14A044]
       - [0xF8534, c, paf_150_stdlib]
       - [0xF85C0, c, paf_150_14ED3C]

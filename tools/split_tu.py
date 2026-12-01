@@ -119,6 +119,21 @@ def main():
         have = {n for _, n in lines_}
         lines_ = sorted(set(lines_) | {(int(a, 16), n) for n, a in re.findall(
             r"^(\w+) = 0x([0-9A-Fa-f]+);", starts_file.read_text(), re.M) if n not in have and n not in known})
+    # one name per address: symbol_addrs names and earlier pins win over other ELF names at the same address
+    # (e.g. a library TU's own symbol at an auto-named pinned start)
+    taken = {int(a, 16) for a in re.findall(r"^\s*\w+\s*=\s*0x([0-9A-Fa-f]+)",
+                                            (ROOT / "config" / ver / f"symbol_addrs.{mod}.txt").read_text(), re.M)}
+    old_pins = dict(re.findall(r"^(\w+) = 0x([0-9A-Fa-f]+);", starts_file.read_text(), re.M)) if starts_file.exists() else {}
+    old_at = {int(a, 16): n for n, a in old_pins.items()}
+    by_addr = {}
+    for a, n in lines_:
+        if a in taken:
+            continue
+        if a in old_at:
+            by_addr[a] = old_at[a]
+        else:
+            by_addr.setdefault(a, n)
+    lines_ = sorted(by_addr.items())
     starts_file.write_text("// function starts pinned by tools/split_tu.py\n" + "".join(
         f"{n} = 0x{a:08X}; // type:func\n" for a, n in lines_))
     rel = f"config/{ver}/func_starts.{mod}.txt"
