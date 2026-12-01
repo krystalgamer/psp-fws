@@ -204,6 +204,8 @@ INCLUDE_RODATA("nonmatchings/paf_280_gmo_motion", D_001A1D0C);
 
 INCLUDE_ASM("nonmatchings/paf_280_gmo_motion", func_00159390);
 
+INCLUDE_ASM("nonmatchings/paf_280_gmo_motion", func_00159118);
+
 INCLUDE_ASM("nonmatchings/paf_280_gmo_motion", func_0015941C);
 
 INCLUDE_ASM("nonmatchings/paf_280_gmo_motion", func_00159454);

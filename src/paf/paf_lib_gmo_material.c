@@ -170,6 +170,8 @@ INCLUDE_ASM("nonmatchings/paf_lib_gmo_material", func_00156A94);
 
 INCLUDE_ASM("nonmatchings/paf_lib_gmo_material", func_00156AE4);
 
+INCLUDE_ASM("nonmatchings/paf_lib_gmo_material", func_000FE5F8);
+
 INCLUDE_ASM("nonmatchings/paf_lib_gmo_material", func_00156D54);
 
 INCLUDE_ASM("nonmatchings/paf_lib_gmo_material", func_00156D68);
@@ -403,72 +405,61 @@ INCLUDE_RODATA("nonmatchings/paf_lib_gmo_material", D_001A1FD8);
 INCLUDE_RODATA("nonmatchings/paf_lib_gmo_material", D_001A1FDC);
 
 INCLUDE_RODATA("nonmatchings/paf_lib_gmo_material", D_001A1FE0);
+#endif
 
 #if FW_VERSION == 152
-
 INCLUDE_RODATA("nonmatchings/paf_lib_gmo_material", D_001248F0);
-
 #endif
-#if FW_VERSION == 201
 
+#if FW_VERSION == 201
 INCLUDE_RODATA("nonmatchings/paf_lib_gmo_material", D_00196320);
-
 #endif
-#if FW_VERSION == 250
 
+#if FW_VERSION == 250
 INCLUDE_RODATA("nonmatchings/paf_lib_gmo_material", D_0019A3E0);
-
 #endif
-#if FW_VERSION == 260
 
+#if FW_VERSION == 260
 INCLUDE_RODATA("nonmatchings/paf_lib_gmo_material", D_0019BF20);
-
 #endif
 
 #if FW_VERSION == 152
-
 INCLUDE_RODATA("nonmatchings/paf_lib_gmo_material", D_0012490C);
-
 #endif
+
 #if FW_VERSION == 201
-
 INCLUDE_RODATA("nonmatchings/paf_lib_gmo_material", D_0019633C);
-
 #endif
+
 #if FW_VERSION == 250
-
 INCLUDE_RODATA("nonmatchings/paf_lib_gmo_material", D_0019A3FC);
-
 #endif
+
 #if FW_VERSION == 260
-
 INCLUDE_RODATA("nonmatchings/paf_lib_gmo_material", D_0019BF3C);
-
 #endif
 
+#if FW_VERSION == 152 || (FW_VERSION >= 201 && FW_VERSION < 270)
 INCLUDE_RODATA("nonmatchings/paf_lib_gmo_material", D_001A2030);
+#endif
 
 #if FW_VERSION == 152
-
 INCLUDE_RODATA("nonmatchings/paf_lib_gmo_material", D_00124940);
-
 #endif
+
 #if FW_VERSION == 201
-
 INCLUDE_RODATA("nonmatchings/paf_lib_gmo_material", D_00196370);
-
 #endif
+
 #if FW_VERSION == 250
-
 INCLUDE_RODATA("nonmatchings/paf_lib_gmo_material", D_0019A430);
-
 #endif
+
 #if FW_VERSION == 260
-
 INCLUDE_RODATA("nonmatchings/paf_lib_gmo_material", D_0019BF70);
-
 #endif
 
+#if FW_VERSION == 152 || (FW_VERSION >= 201 && FW_VERSION < 270)
 INCLUDE_RODATA("nonmatchings/paf_lib_gmo_material", D_001A209C);
 
 _Bool func_00157950( SceGmoLayer *layer )

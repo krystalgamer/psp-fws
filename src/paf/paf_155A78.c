@@ -47,6 +47,8 @@ INCLUDE_ASM("nonmatchings/paf_155A78", func_00155B34);
 
 INCLUDE_ASM("nonmatchings/paf_155A78", func_00155BC0);
 
+INCLUDE_ASM("nonmatchings/paf_155A78", func_00112324);
+
 INCLUDE_ASM("nonmatchings/paf_155A78", func_00155C2C);
 
 void func_00155D04(struct Unk_func_00155D04_0 *arg0) {

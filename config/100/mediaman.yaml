@@ -54,6 +54,7 @@ segments:
     vram: 0x0
     subsegments:
       - [0x80, c, mediaman]
+      - [0x1C68, c, mediaman_1BE8]
       - { start: 0x2470, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x2570, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
       - { start: 0x2574, type: rodata, name: lib_ent, linker_section: .lib.ent }

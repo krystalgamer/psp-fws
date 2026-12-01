@@ -24,6 +24,8 @@ INCLUDE_ASM("nonmatchings/paf_09DF4C", func_0009E13C);
 INCLUDE_ASM("nonmatchings/paf_09DF4C", func_00054BCC);
 
 INCLUDE_ASM("nonmatchings/paf_09DF4C", func_00054C10);
+
+INCLUDE_ASM("nonmatchings/paf_09DF4C", func_00054C7C);
 #endif
 
 INCLUDE_ASM("nonmatchings/paf_09DF4C", func_0009E254);
@@ -521,6 +523,10 @@ INCLUDE_ASM("nonmatchings/paf_09DF4C", func_000A1608);
 
 INCLUDE_ASM("nonmatchings/paf_09DF4C", func_000A1654);
 
+#if FW_VERSION < 151
+INCLUDE_ASM("nonmatchings/paf_09DF4C", func_000584B8_h);
+#endif
+
 INCLUDE_ASM("nonmatchings/paf_09DF4C", func_000A1784);
 
 #if FW_VERSION < 282
@@ -734,6 +740,10 @@ INCLUDE_ASM("nonmatchings/paf_09DF4C", png_do_gray_to_rgb);
 #endif
 
 INCLUDE_ASM("nonmatchings/paf_09DF4C", func_000A3C40);
+
+#if FW_VERSION < 151
+INCLUDE_ASM("nonmatchings/paf_09DF4C", func_0005B104);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_09DF4C", func_000A44E4);
 

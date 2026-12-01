@@ -221,5 +221,7 @@ void func_0015D88C( void *clut, int format, int width )
 
 INCLUDE_ASM("nonmatchings/paf_150_load_tm2", func_0015D924);
 
+INCLUDE_ASM("nonmatchings/paf_150_load_tm2", func_001066C8);
+
 INCLUDE_ASM("nonmatchings/paf_150_load_tm2", func_0015D9B0);
 #endif

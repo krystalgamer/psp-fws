@@ -86,6 +86,8 @@ s32 _ZN3paf6PhText10RemoveAttrENS_14PhTextAttrTypeEjj(struct Unk_scePaf_AEEF2A7C
 
 INCLUDE_ASM("nonmatchings/paf_0F23EC", _ZN3paf6PhText14RemoveAllAttrsEv);
 
+INCLUDE_ASM("nonmatchings/paf_0F23EC", func_000961D0);
+
 INCLUDE_ASM("nonmatchings/paf_0F23EC", _ZNK3paf6PhText12GetTextWidthEv);
 
 void paf::PhText::ReleaseSurface() {

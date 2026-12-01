@@ -85,6 +85,7 @@ public:
     int SetStyle(int, vec4 const&);
     int SetStyle(int, float);
     int SetStyle(int, bool);
+    int GetStyle(int, float&);
 };
 
 class View {
@@ -112,6 +113,7 @@ public:
     int SetInterface(int, void*);
     int GetTopPage() const;
     int ForEachPage(bool (*)(paf::View*, void*, void*), void*);
+    s32 PageRoot(void*) const;
 };
 
 class SurfacePool {

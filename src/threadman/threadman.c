@@ -4821,7 +4821,19 @@ INCLUDE_ASM("nonmatchings/threadman", func_0000A7CC);
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/threadman", func_0000A818);
+void func_0000A818(SceFpl *fpl, s32 block) {
+    void **node = (void **)(fpl->unkC + block * 4);
+
+    fpl->freeBlocks++;
+    if (fpl->freeList == NULL) {
+        fpl->freeList = node;
+        *node = node;
+        return;
+    }
+    *node = *fpl->freeList;
+    *fpl->freeList = node;
+    fpl->freeList = node;
+}
 #endif
 
 #if FW_VERSION >= 282
@@ -7309,11 +7321,45 @@ INCLUDE_ASM("nonmatchings/threadman", sceKernelCreateThread);
 
 INCLUDE_ASM("nonmatchings/threadman", sceKernelDeleteThread);
 
-INCLUDE_ASM("nonmatchings/threadman", func_00010CFC);
+void func_00010CFC(u32 *ctx) {
+    s32 i;
+
+    for (i = 0; i < 32; i++)
+        ctx[i] = 0xDEADBEEF;
+    ctx[26] = 0;
+    ctx[27] = 0;
+    for (i = 0; i < 32; i++)
+        ctx[32 + i] = 0x7F800001;
+    ctx[64] = 0xE00;
+    ctx[65] = 0xDEADBEEF;
+    ctx[66] = 0xDEADBEEF;
+    ctx[67] = 0;
+    ctx[68] = 0;
+    ctx[69] = 0;
+    ctx[70] = 0;
+}
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/threadman", func_000102C8);
+void func_000102C8(u32 *ctx) {
+    s32 i;
+
+    for (i = 0; i < 128; i++)
+        ctx[i] = 0x7F800001;
+    ctx[0x80] = 0xE4;
+    ctx[0x81] = 0xE4;
+    ctx[0x82] = 0;
+    ctx[0x83] = 0x3F;
+    ctx[0x84] = 0;
+    ctx[0x88] = 0x3F800001;
+    ctx[0x89] = 0x3F800002;
+    ctx[0x8A] = 0x3F800004;
+    ctx[0x8B] = 0x3F800008;
+    ctx[0x8C] = 0x3F800000;
+    ctx[0x8D] = 0x3F800000;
+    ctx[0x8E] = 0x3F800000;
+    ctx[0x8F] = 0x3F800000;
+}
 #endif
 
 #if FW_VERSION < 150 || FW_VERSION >= 282

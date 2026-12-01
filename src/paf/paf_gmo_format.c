@@ -13,5 +13,7 @@ SceGmoChunk *sceGmoModelGetChunk( const void *buf, int size, int index );
 
 INCLUDE_ASM("nonmatchings/paf_gmo_format", func_00159390);
 
+INCLUDE_ASM("nonmatchings/paf_gmo_format", func_00115B60);
+
 INCLUDE_ASM("nonmatchings/paf_gmo_format", func_0015941C);
 #endif

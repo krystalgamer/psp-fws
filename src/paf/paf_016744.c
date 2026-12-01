@@ -93,6 +93,7 @@ INCLUDE_RODATA("nonmatchings/paf_016744", D_0016F358);
 INCLUDE_RODATA("nonmatchings/paf_016744", D_0016F380);
 
 INCLUDE_RODATA("nonmatchings/paf_016744", D_0016F3B8);
+
 #if FW_VERSION == 100
 __asm__(".globl _ZTV14Class_0016F3B8\n_ZTV14Class_0016F3B8 = D_0016F3B8 - 8\n");
 #endif
@@ -208,11 +209,11 @@ void func_00019564(void *arg0) {
     if (temp_v1 == 0) {
 
     } else {
-        _ZN13PSJSValueImpl6DecRefEv(temp_v1);
+        ((PSJSValueImpl *) (temp_v1))->PSJSValueImpl::DecRef();
     }
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001704C0;
     if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
-        _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x14));
+        ((PSJSValueImpl *) (M2C_FIELD(arg0, s32 *, 0x14)))->PSJSValueImpl::DecRef();
     }
     ((PSJSAttrMap *) ((u8 *) arg0 + 8))->PSJSAttrMap::~PSJSAttrMap();
 }
@@ -229,11 +230,11 @@ void func_000195DC(void *arg0) {
     if (temp_v1 == 0) {
 
     } else {
-        _ZN13PSJSValueImpl6DecRefEv(temp_v1);
+        ((PSJSValueImpl *) (temp_v1))->PSJSValueImpl::DecRef();
     }
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001704C0;
     if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
-        _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x14));
+        ((PSJSValueImpl *) (M2C_FIELD(arg0, s32 *, 0x14)))->PSJSValueImpl::DecRef();
     }
     ((PSJSAttrMap *) ((u8 *) arg0 + 8))->PSJSAttrMap::~PSJSAttrMap();
     _ZN10PSJSObjectdlEPv(arg0);
@@ -249,9 +250,7 @@ Class_0016F680::~Class_0016F680() {
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_016744", func_00019718);
-#endif
 
-#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_016744", func_000197DC);
 #else
 Class_0016F648::~Class_0016F648() {
@@ -260,9 +259,7 @@ Class_0016F648::~Class_0016F648() {
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_016744", func_00019854);
-#endif
 
-#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_016744", func_000198D4);
 #else
 Class_0016F610::~Class_0016F610() {
@@ -271,16 +268,14 @@ Class_0016F610::~Class_0016F610() {
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_016744", func_00019974);
-#endif
 
-#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_016744", func_00019A1C);
 #else
 Class_0016F5D8::~Class_0016F5D8() {
 }
 #endif
 
-#if FW_VERSION != 100
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_016744", func_00019B74);
 #endif
 

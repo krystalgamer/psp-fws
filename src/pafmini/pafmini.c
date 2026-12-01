@@ -24,19 +24,19 @@ void paf_fini(void) {
 }
 
 #if FW_VERSION < 282
-void _ZN3paf7PhModel10WidgetTypeEv(void) {
+void paf::PhModel::WidgetType() {
 
 }
 
-void _ZN3paf7PhModel14SetPatchDivideEi(void) {
+void paf::PhModel::SetPatchDivide(int cxxp1) {
 
 }
 
-void _ZN3paf7PhModel8SetModelEPvi(void) {
+void paf::PhModel::SetModel(void* cxxp1, int cxxp2) {
 
 }
 
-void _ZN3paf7PhModel16SetCurrentMotionEif(void) {
+void paf::PhModel::SetCurrentMotion(int cxxp1, float cxxp2) {
 
 }
 
@@ -44,31 +44,31 @@ void _ZN3paf7PhModelC1EPNS_8PhWidgetEPNS_8PhAppearE(void) {
 
 }
 
-void _ZNK3paf7PhModel14GetMotionCountEv(void) {
+void paf::PhModel::GetMotionCount() const {
 
 }
 
-void _ZNK3paf7PhModel8GetFrameEv(void) {
+void paf::PhModel::GetFrame() const {
 
 }
 
-void _ZN3paf7PhModel12SetFrameLoopEff(void) {
+void paf::PhModel::SetFrameLoop(float cxxp1, float cxxp2) {
 
 }
 
-void _ZN3paf7PhModel14SetFrameRepeatEi(void) {
+void paf::PhModel::SetFrameRepeat(int cxxp1) {
 
 }
 
-void _ZN3paf7PhModel8SetFrameEf(void) {
+void paf::PhModel::SetFrame(float cxxp1) {
 
 }
 
-void _ZN3paf7PhModel12SetFrameRateEf(void) {
+void paf::PhModel::SetFrameRate(float cxxp1) {
 
 }
 
-void _ZNK3paf7PhModel16GetCurrentMotionEv(void) {
+void paf::PhModel::GetCurrentMotion() const {
 
 }
 
@@ -88,23 +88,23 @@ void _ZNK3paf7PhModel17GetTexturePaletteERNS_12SurfaceRCPtrINS_7SurfaceEEEi(void
 
 }
 
-void _ZN3paf7PhXmBar10SetListNumEi(void) {
+void paf::PhXmBar::SetListNum(int cxxp1) {
 
 }
 
-void _ZN3paf7PhXmBar13SetFocusIndexEii(void) {
+void paf::PhXmBar::SetFocusIndex(int cxxp1, int cxxp2) {
 
 }
 
-void _ZN3paf7PhXmBar6RedrawEii(void) {
+void paf::PhXmBar::Redraw(int cxxp1, int cxxp2) {
 
 }
 
-void _ZN3paf7PhXmBar10DeleteItemEiif(void) {
+void paf::PhXmBar::DeleteItem(int cxxp1, int cxxp2, float cxxp3) {
 
 }
 
-void _ZN3paf7PhXmBar10InsertItemEii(void) {
+void paf::PhXmBar::InsertItem(int cxxp1, int cxxp2) {
 
 }
 
@@ -112,19 +112,19 @@ void scePaf_04EF78CD(void) {
 
 }
 
-void _ZN3paf7PhXmBar11UpdateItemsEi(void) {
+void paf::PhXmBar::UpdateItems(int cxxp1) {
 
 }
 
-void _ZN3paf7PhXmBar12AnimIconPlayEiif(void) {
+void paf::PhXmBar::AnimIconPlay(int cxxp1, int cxxp2, float cxxp3) {
 
 }
 
-void _ZN3paf7PhXmBar12AnimIconStopEii(void) {
+void paf::PhXmBar::AnimIconStop(int cxxp1, int cxxp2) {
 
 }
 
-void _ZN3paf7PhXmBar19GetFocusedItemIndexEi(void) {
+void paf::PhXmBar::GetFocusedItemIndex(int cxxp1) {
 
 }
 #endif
@@ -134,75 +134,75 @@ void _ZN3paf7PhXmBar7CloseUpEiibbff(void) {
 
 }
 
-void _ZN3paf7PhXmBar8CloseOffEiiff(void) {
+void paf::PhXmBar::CloseOff(int cxxp1, int cxxp2, float cxxp3, float cxxp4) {
 
 }
 
-void _ZN3paf7PhXmBar9SelectOutEf(void) {
+void paf::PhXmBar::SelectOut(float cxxp1) {
 
 }
 
-void _ZN3paf7PhXmBar10ScrollDownEfPNS_7PhEventE(void) {
+void paf::PhXmBar::ScrollDown(float cxxp1, paf::PhEvent* cxxp2) {
 
 }
 
-void _ZN3paf7PhXmBar10ScrollLeftEfPNS_7PhEventE(void) {
+void paf::PhXmBar::ScrollLeft(float cxxp1, paf::PhEvent* cxxp2) {
 
 }
 
-void _ZN3paf7PhXmBar11ScrollRightEfPNS_7PhEventE(void) {
+void paf::PhXmBar::ScrollRight(float cxxp1, paf::PhEvent* cxxp2) {
 
 }
 
-void _ZN3paf7PhXmBar8ScrollUpEfPNS_7PhEventE(void) {
+void paf::PhXmBar::ScrollUp(float cxxp1, paf::PhEvent* cxxp2) {
 
 }
 
-void _ZN3paf7PhXmBar10WidgetTypeEv(void) {
+void paf::PhXmBar::WidgetType() {
 
 }
 
-void _ZN3paf7PhXmBar8SelectInEfff(void) {
+void paf::PhXmBar::SelectIn(float cxxp1, float cxxp2, float cxxp3) {
 
 }
 
-void _ZN3paf7PhXmBar17SetOtherItemAlphaEfff(void) {
+void paf::PhXmBar::SetOtherItemAlpha(float cxxp1, float cxxp2, float cxxp3) {
 
 }
 
-void _ZN3paf7PhXmBar11SetTopAlphaEfff(void) {
+void paf::PhXmBar::SetTopAlpha(float cxxp1, float cxxp2, float cxxp3) {
 
 }
 
-void _ZN3paf7PhXmBar16SetTopLabelAlphaEfff(void) {
+void paf::PhXmBar::SetTopLabelAlpha(float cxxp1, float cxxp2, float cxxp3) {
 
 }
 
-void _ZN3paf7PhXmBar16SetOtherTopAlphaEfff(void) {
+void paf::PhXmBar::SetOtherTopAlpha(float cxxp1, float cxxp2, float cxxp3) {
 
 }
 
-void _ZN3paf7PhXmBar8HideFadeEff(void) {
+void paf::PhXmBar::HideFade(float cxxp1, float cxxp2) {
 
 }
 
-void _ZN3paf7PhXmBar7SetFadeEfff(void) {
+void paf::PhXmBar::SetFade(float cxxp1, float cxxp2, float cxxp3) {
 
 }
 
-void _ZN3paf7PhXmBar8SetAlphaEfff(void) {
+void paf::PhXmBar::SetAlpha(float cxxp1, float cxxp2, float cxxp3) {
 
 }
 
-void _ZN3paf7PhXmBar8ShowFadeEff(void) {
+void paf::PhXmBar::ShowFade(float cxxp1, float cxxp2) {
 
 }
 
-void _ZN3paf7PhXmBar9HideLabelEiff(void) {
+void paf::PhXmBar::HideLabel(int cxxp1, float cxxp2, float cxxp3) {
 
 }
 
-void _ZN3paf7PhXmBar9ShowLabelEiff(void) {
+void paf::PhXmBar::ShowLabel(int cxxp1, float cxxp2, float cxxp3) {
 
 }
 
@@ -210,7 +210,7 @@ void _ZN3paf7PhXmBar8IconMoveERK4vec4ffb(void) {
 
 }
 
-void _ZN3paf7PhXmBar8IconSizeEiiRK4vec4ff(void) {
+void paf::PhXmBar::IconSize(int cxxp1, int cxxp2, vec4 const& cxxp3, float cxxp4, float cxxp5) {
 
 }
 #endif
@@ -416,75 +416,75 @@ void scePaf_78192717(void) {
 
 }
 
-void _ZN3paf7PhXmBar8CloseOffEiiff(void) {
+void paf::PhXmBar::CloseOff(int cxxp1, int cxxp2, float cxxp3, float cxxp4) {
 
 }
 
-void _ZN3paf7PhXmBar9SelectOutEf(void) {
+void paf::PhXmBar::SelectOut(float cxxp1) {
 
 }
 
-void _ZN3paf7PhXmBar10ScrollDownEfPNS_7PhEventE(void) {
+void paf::PhXmBar::ScrollDown(float cxxp1, paf::PhEvent* cxxp2) {
 
 }
 
-void _ZN3paf7PhXmBar10ScrollLeftEfPNS_7PhEventE(void) {
+void paf::PhXmBar::ScrollLeft(float cxxp1, paf::PhEvent* cxxp2) {
 
 }
 
-void _ZN3paf7PhXmBar11ScrollRightEfPNS_7PhEventE(void) {
+void paf::PhXmBar::ScrollRight(float cxxp1, paf::PhEvent* cxxp2) {
 
 }
 
-void _ZN3paf7PhXmBar8ScrollUpEfPNS_7PhEventE(void) {
+void paf::PhXmBar::ScrollUp(float cxxp1, paf::PhEvent* cxxp2) {
 
 }
 
-void _ZN3paf7PhXmBar10WidgetTypeEv(void) {
+void paf::PhXmBar::WidgetType() {
 
 }
 
-void _ZN3paf7PhXmBar8SelectInEfff(void) {
+void paf::PhXmBar::SelectIn(float cxxp1, float cxxp2, float cxxp3) {
 
 }
 
-void _ZN3paf7PhXmBar17SetOtherItemAlphaEfff(void) {
+void paf::PhXmBar::SetOtherItemAlpha(float cxxp1, float cxxp2, float cxxp3) {
 
 }
 
-void _ZN3paf7PhXmBar11SetTopAlphaEfff(void) {
+void paf::PhXmBar::SetTopAlpha(float cxxp1, float cxxp2, float cxxp3) {
 
 }
 
-void _ZN3paf7PhXmBar16SetTopLabelAlphaEfff(void) {
+void paf::PhXmBar::SetTopLabelAlpha(float cxxp1, float cxxp2, float cxxp3) {
 
 }
 
-void _ZN3paf7PhXmBar16SetOtherTopAlphaEfff(void) {
+void paf::PhXmBar::SetOtherTopAlpha(float cxxp1, float cxxp2, float cxxp3) {
 
 }
 
-void _ZN3paf7PhXmBar8HideFadeEff(void) {
+void paf::PhXmBar::HideFade(float cxxp1, float cxxp2) {
 
 }
 
-void _ZN3paf7PhXmBar7SetFadeEfff(void) {
+void paf::PhXmBar::SetFade(float cxxp1, float cxxp2, float cxxp3) {
 
 }
 
-void _ZN3paf7PhXmBar8SetAlphaEfff(void) {
+void paf::PhXmBar::SetAlpha(float cxxp1, float cxxp2, float cxxp3) {
 
 }
 
-void _ZN3paf7PhXmBar8ShowFadeEff(void) {
+void paf::PhXmBar::ShowFade(float cxxp1, float cxxp2) {
 
 }
 
-void _ZN3paf7PhXmBar9HideLabelEiff(void) {
+void paf::PhXmBar::HideLabel(int cxxp1, float cxxp2, float cxxp3) {
 
 }
 
-void _ZN3paf7PhXmBar9ShowLabelEiff(void) {
+void paf::PhXmBar::ShowLabel(int cxxp1, float cxxp2, float cxxp3) {
 
 }
 
@@ -492,7 +492,7 @@ void _ZN3paf7PhXmBar8IconMoveERK4vec4ffb(void) {
 
 }
 
-void _ZN3paf7PhXmBar8IconSizeEiiRK4vec4ff(void) {
+void paf::PhXmBar::IconSize(int cxxp1, int cxxp2, vec4 const& cxxp3, float cxxp4, float cxxp5) {
 
 }
 #endif
@@ -1650,7 +1650,9 @@ INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View16StopAnimSequenceEPNS_8PhWidget
 INCLUDE_ASM("nonmatchings/pafmini", func_000050EC);
 #endif
 
-s32 _ZNK3paf4View8PageRootEPv(s32 arg0, s32 arg1) {
+s32 paf::View::PageRoot(void* cxxp1) const {
+    s32 arg0 = (s32) this;
+    s32 arg1 = (s32) cxxp1;
     return *func_0000ED54(arg1);
 }
 

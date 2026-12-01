@@ -87,6 +87,10 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F2A5C);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F2B94);
 
+#if FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_0F29E0", func_0009668C);
+#endif
+
 Class_0019B548::~Class_0019B548() {
     func_000F4D30((s32) ((u8 *) this + 0x360));
 }
@@ -110,6 +114,8 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F32B0);
 #endif
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf7PhXmBar10DeleteItemEiif);
+
+INCLUDE_ASM("nonmatchings/paf_0F29E0", func_00096D6C);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F339C);
 
@@ -181,6 +187,8 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf7PhXmBar9ShowLabelEiff);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf7PhXmBar9HideLabelEiff);
 
+INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000980A4);
+
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf7PhXmBar8ShowFadeEff);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf7PhXmBar8HideFadeEff);
@@ -196,6 +204,10 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", scePaf_04EF78CD);
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf7PhXmBar12AnimIconPlayEiif);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf7PhXmBar12AnimIconStopEii);
+
+INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000983B8);
+
+INCLUDE_ASM("nonmatchings/paf_0F29E0", func_00098404);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F4A98);
 
@@ -254,6 +266,10 @@ s32 paf::PhXmItem::WidgetType() {
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F4F20);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmItemC1EPNS_8PhWidgetEPNS_8PhAppearE);
+
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/paf_0F29E0", func_00098A60);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F5144);
 
@@ -675,6 +691,10 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F6334);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F64EC);
 
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/paf_0F29E0", func_00099E58);
+#endif
+
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F67B8);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F68CC);
@@ -901,7 +921,9 @@ s32 paf::PhXmList::SetKeyMask(int cxxp1) {
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FB8C8);
 
-#if FW_VERSION >= 150
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/paf_0F29E0", func_0009EC18);
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList16UpdateLabelColorEv);
 #endif
 
@@ -920,6 +942,10 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FBC30);
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FBD10);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FBE1C);
+
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/paf_0F29E0", func_0009F12C);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000A27FC);

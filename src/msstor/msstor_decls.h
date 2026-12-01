@@ -104,6 +104,16 @@ typedef struct {
     u32 unk1C;
 } SceMScmCLD;
 
+/* boot-sector format table (D_0000988C, 4 entries; D_00009890/98B8/98CC are the bootOff fields) */
+typedef struct {
+    u32 unk0;
+    s32 bootOff;
+    u32 unk8;
+    u32 unkC;
+    u8 enabled;
+    u8 pad11[3];
+} SceMSstorBootFmt;
+
 /* SDK 1.50 msstor.h SceMSstorMediaTypeTuple */
 typedef struct {
     u8 type;        /* 0x0: MS register #04 */
@@ -350,6 +360,7 @@ extern SceMSstorOps *D_00009888;
 #else
 extern struct Unk_D_00009888 *D_00009888;
 #endif
+extern SceMSstorBootFmt D_0000988C[];
 extern M2C_UNK D_000098DC;
 extern struct D_000099D4_s D_000099D4;
 extern SceMScmCLDMInfo D_00009A28;
@@ -400,6 +411,8 @@ s32 func_000008B8(SceMSstorDev *dev, u8 cmd, s32 timeout);
 s32 func_000008F0(SceMSstorDev *dev, u32 block, s32 page, s32 cmdParam, u8 *extra, s32 withExtra);
 s32 func_00000978(SceMSstorDev *dev, s32 addr, s32 size, u8 *buf);
 s32 func_00000A84(SceMSstorDev *dev);
+s32 func_00000D20(SceMSstorDev *dev);
+s32 func_00000DD4(SceMSstorDev *dev);
 s32 func_000010B0(SceMSstorDev *dev);
 s32 func_000013E0(SceMSstorDev *dev, u8 *buf);
 s32 func_00001400(SceMSstorDev *dev);
@@ -440,7 +453,7 @@ void func_00001B88(s32 *arg0, s32 arg1, s32 arg2);
 void func_00001BBC(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2);
 s32 func_0000263C(SceMSstorDev *dev, u32 block);
 s32 func_000026A8(SceMSstorDev *dev);
-s32 func_0000299C(SceMSstorDev *dev, s32 arg1, void *arg2);
+s32 func_0000299C(SceMSstorDev *dev, s32 block, void *arg2);
 u32 func_00003130(SceMSstorDev *dev);
 s32 func_000031EC(SceMSstorDev *dev, s32 *blk, s32 seg);
 u32 func_00003298(SceMSstorDev *dev);
@@ -452,7 +465,7 @@ s32 func_00003C4C(SceMSstorDev *dev);
 s32 func_00003E20(SceMSstorDev *dev);
 void func_00003E88(s32 arg0);
 void func_00003EA8(s32 arg0);
-s32 func_0000413C(SceMSstorDev *dev, s32 a1, s32 a2, s32 a3);
+s32 func_0000413C(SceMSstorDev *dev, s32 block, s32 page, u8 *extra);
 void func_00004300(u8 *p, u8 c, s32 n);
 void func_0000432C(u8 *dst, const u8 *src, s32 n);
 s32 func_00004514(void);

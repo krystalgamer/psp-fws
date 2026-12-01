@@ -72,47 +72,25 @@ mat4 *func_001551DC( mat4 *dst, const quat *src );
 quat *func_0015529C( quat *dst, const vec3 *src );
 quat *func_001553B0( quat *dst, const vec3 *src );
 quat *func_001554C0( quat *dst, const quat *src1, const quat *src2, float rate );
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+#endif
 
 #if FW_VERSION == 152
-
 INCLUDE_RODATA("nonmatchings/paf_lib_gmo_bone", D_00124824);
-
 #endif
+
 #if FW_VERSION == 201
-
 INCLUDE_RODATA("nonmatchings/paf_lib_gmo_bone", D_00196254);
-
 #endif
+
 #if FW_VERSION == 250
-
 INCLUDE_RODATA("nonmatchings/paf_lib_gmo_bone", D_0019A314);
-
 #endif
+
 #if FW_VERSION == 260
-
 INCLUDE_RODATA("nonmatchings/paf_lib_gmo_bone", D_0019BE54);
-
 #endif
 
+#if FW_VERSION == 152 || (FW_VERSION >= 201 && FW_VERSION < 270)
 INCLUDE_ASM("nonmatchings/paf_lib_gmo_bone", func_001535F8);
 
 void func_0015383C( SceGmoBone *bone )
@@ -224,9 +202,15 @@ void func_001541D4( SceGmoBone *bone, SceGmoModel *model, const int *indices, in
 
 INCLUDE_ASM("nonmatchings/paf_lib_gmo_bone", func_0015432C);
 
+INCLUDE_ASM("nonmatchings/paf_lib_gmo_bone", func_000FBDDC);
+
 INCLUDE_ASM("nonmatchings/paf_lib_gmo_bone", func_00154584);
 
 INCLUDE_ASM("nonmatchings/paf_lib_gmo_bone", func_00154598);
+
+INCLUDE_ASM("nonmatchings/paf_lib_gmo_bone", func_000FBED8);
+
+INCLUDE_ASM("nonmatchings/paf_lib_gmo_bone", func_000FBF84);
 
 INCLUDE_ASM("nonmatchings/paf_lib_gmo_bone", func_00154718);
 

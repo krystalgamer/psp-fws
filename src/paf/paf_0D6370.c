@@ -96,7 +96,9 @@ INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D6C0C);
 
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget13DestroyWidgetEv);
 
-#if FW_VERSION >= 200
+#if FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_0D6370", func_0007D530);
+#else
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget13SetAppearanceEPNS_8PhAppearE);
 #endif
 
@@ -144,6 +146,10 @@ INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget20SetMetaAlpha_ontimerEfb
 
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D7C20);
 
+#if FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_0D6370", func_0007E404);
+#endif
+
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget14SetPos_ontimerERK4vec4PS0_);
 
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget6GetPosEPS0_RK4vec4);
@@ -167,6 +173,8 @@ INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D8138);
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget6GetRotEPS0_RK4vec4i);
 
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D82A0);
+
+INCLUDE_ASM("nonmatchings/paf_0D6370", func_0007EA04);
 
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget6LookAtEPS0_RK4vec4S1_S4_);
 

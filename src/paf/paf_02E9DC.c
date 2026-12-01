@@ -145,7 +145,7 @@ void func_0002F3E4(void *arg0) {
     temp_v1 = M2C_FIELD(arg0, s32 *, 0x14);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001704C0;
     if (temp_v1 != 0) {
-        _ZN13PSJSValueImpl6DecRefEv(temp_v1);
+        ((PSJSValueImpl *) (temp_v1))->PSJSValueImpl::DecRef();
     }
     ((PSJSAttrMap *) ((u8 *) arg0 + 8))->PSJSAttrMap::~PSJSAttrMap();
 }

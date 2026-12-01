@@ -10,6 +10,8 @@ INCLUDE_ASM("nonmatchings/paf_lib_gmo_base", func_0015A118);
 
 INCLUDE_ASM("nonmatchings/paf_lib_gmo_base", func_0015A150);
 
+INCLUDE_ASM("nonmatchings/paf_lib_gmo_base", func_00101B14);
+
 INCLUDE_ASM("nonmatchings/paf_lib_gmo_base", func_0015A1C8);
 
 INCLUDE_ASM("nonmatchings/paf_lib_gmo_base", func_0015A1E8);

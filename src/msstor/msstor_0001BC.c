@@ -153,25 +153,248 @@ s32 func_000008F0(SceMSstorDev *dev, u32 block, s32 page, s32 cmdParam, u8 *extr
     return func_00000978(dev, 0x11, n, buf);
 }
 
+#if FW_VERSION < 201
+s32 func_00000978(SceMSstorDev *dev, s32 addr, s32 size, u8 *buf) {
+    u8 busy;
+    s32 saved = 0;
+    s32 ret;
+
+    if ((u32)(size - 1) >= 0x100)
+        return -1;
+    ret = func_000018D8(dev, 2, 1, addr, size);
+    if (ret != 0)
+        return ret;
+    if (!(dev->mediaType2 & 0x40)) {
+        ret = func_0000181C(dev, 1, &busy);
+        if (ret != 0)
+            return ret;
+        busy &= 2;
+        if (busy)
+            saved = sceMScmHCSetBusyCount(dev->hc, 0);
+    }
+    ret = func_00001B88(dev, size, buf);
+    if (ret != 0)
+        return ret;
+    if (!(dev->mediaType2 & 0x40) && busy)
+        sceMScmHCSetBusyCount(dev->hc, (u16)saved);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msstor_0001BC", func_00000978);
+#endif
 
 INCLUDE_ASM("nonmatchings/msstor_0001BC", func_00000A84);
 
-INCLUDE_ASM("nonmatchings/msstor_0001BC", func_00000D20);
+s32 func_00000D20(SceMSstorDev *dev) {
+    u8 *b = &dev->boot[D_0000988C[0].bootOff];
+    u8 id;
 
-INCLUDE_ASM("nonmatchings/msstor_0001BC", func_00000DD4);
+    if (b[0] != 2)
+        return -1;
+    id = b[0x38];
+    dev->mediaType.deviceId = id;
+    dev->mediaType.parallel = b[0x33];
+    if (id != 0) {
+        if (id < 3)
+            return -1;
+        dev->mediaType2 = 0x41;
+        dev->writable = 0;
+    }
+    if (b[0x2E] & 0xC0)
+        return -1;
+    dev->unk4E60 = ((u32)(((b[0x2C] << 8) | b[0x2D]) * ((b[2] << 8) | b[3])) >> 9) * ((b[6] << 8) | b[7]);
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/msstor_0001BC", func_00000F0C);
+s32 func_00000DD4(SceMSstorDev *dev) {
+    SceMSstorBootFmt *fmt = D_0000988C;
+    u8 *buf = (u8 *)dev + 0x4660;
+    u8 *ref = &dev->boot[fmt[1].bootOff];
+    u32 n;
+    s32 ret;
 
-INCLUDE_ASM("nonmatchings/msstor_0001BC", func_00000FD0);
+    dev->partStart = 0;
+    dev->unk4E64 = 0;
+    ret = func_00007B38(dev, 0, 1, buf);
+    if (ret != 0)
+        return ret;
+    n = buf[0x1C6] | (buf[0x1C7] << 8) | (buf[0x1C8] << 16) | (buf[0x1C9] << 24);
+    if (n < 2)
+        return -15;
+    dev->partStart = n;
+    n = buf[0x1CA] | (buf[0x1CB] << 8) | (buf[0x1CC] << 16) | (buf[0x1CD] << 24);
+    if ((u32)func_00001558((void *)dev) < n + dev->partStart || dev->partStart >= n) {
+        dev->partStart = 0;
+        return -15;
+    }
+    ret = fmt[1].unk8;
+    dev->unk4E64 |= 1;
+    if (memcmp((u8 *)dev + 0x481E, ref, ret) == 0)
+        dev->unk4E64 |= 4;
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/msstor_0001BC", func_000010B0);
+s32 func_00000F0C(SceMSstorDev *dev) {
+    u8 *buf = (u8 *)dev + 0x4660;
+    u8 *ref = (u8 *)dev + D_0000988C[2].bootOff;
+    s32 ret;
 
+    ret = func_00007B38(dev, dev->partStart, 1, buf);
+    if (ret != 0)
+        return ret;
+    if (buf[0] != 0xEB && buf[0] != 0xE9)
+        return -14;
+    if (buf[0x1FE] != 0x55 || buf[0x1FF] != 0xAA)
+        return -14;
+    dev->unk4E64 |= 2;
+    if (memcmp((u8 *)dev + 0x466B, ref + 0x426B, 0x19) == 0)
+        dev->unk4E64 |= 8;
+    return 0;
+}
+
+s32 func_00000FD0(SceMSstorDev *dev) {
+    u8 *buf = (u8 *)dev + 0x4660;
+    u8 *ref = (u8 *)dev + D_0000988C[3].bootOff;
+    s32 ret;
+
+    ret = func_00007B38(dev, dev->partStart, 1, buf);
+    if (ret != 0)
+        return ret;
+    if (buf[0] != 0xEB && buf[0] != 0xE9)
+        return -14;
+    if (buf[0x1FE] != 0x55 || buf[0x1FF] != 0xAA)
+        return -14;
+    dev->unk4E64 |= 2;
+    if (memcmp((u8 *)dev + 0x466B, ref + 0x426B, 0x1D) == 0 && memcmp((u8 *)dev + 0x468C, ref + 0x428C, 8) == 0)
+        dev->unk4E64 |= 8;
+    return 0;
+}
+
+s32 func_000010B0(SceMSstorDev *dev) {
+    s32 ret;
+
+    dev->partStart = 0;
+    dev->unk4E64 = 0;
+    if (D_0000988C[0].enabled == 0 || func_00000D20(dev) != 0)
+        return -1;
+    if (D_0000988C[1].enabled == 0)
+        return -1;
+    ret = func_00000DD4(dev);
+    if (ret != 0)
+        return ret;
+    if (D_0000988C[2].enabled != 0)
+        return func_00000F0C(dev);
+    if (D_0000988C[3].enabled != 0)
+        return func_00000FD0(dev);
+    return -1;
+}
+
+#if FW_VERSION < 201
+s32 func_00001160(SceMSstorDev *dev, s32 lba, s32 count) {
+    u8 sys;
+    u8 intr;
+    u8 st;
+    u8 buf[0x20];
+    s32 timeout;
+    s32 ret;
+
+    if (count <= 0)
+        return -1;
+    sys = 0;
+    ret = func_00000978(dev, 0x17, 1, &sys);
+    if (ret != 0)
+        return ret;
+    ret = func_0000083C(dev, 2, 1, &st);
+    timeout = 1000;
+    if (ret != 0)
+        return ret;
+    if (st & 2)
+        timeout = 1500;
+    ret = func_0000172C(dev, 0x26, lba, (u16)count);
+    if (ret != 0)
+        return ret;
+    ret = func_00000784(dev, timeout, &intr);
+    if (ret != 0)
+        return ret;
+    while (intr & 0x20) {
+        ret = func_00001534(dev, 0x20, buf);
+        if (ret != 0)
+            return ret;
+        ret = func_00000784(dev, 1000, &intr);
+        if (ret != 0)
+            return ret;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msstor_0001BC", func_00001160);
+#endif
 
+#if FW_VERSION < 201
+s32 func_00001288(SceMSstorDev *dev, s32 count) {
+    u8 sys;
+    u8 intr;
+    u8 st;
+    u8 buf[0x20];
+    s32 timeout;
+    s32 ret;
+    s32 oldIntr;
+
+    sys = 0;
+    ret = func_00000978(dev, 0x17, 1, &sys);
+    if (ret != 0)
+        return ret;
+    ret = func_0000083C(dev, 2, 1, &st);
+    timeout = 3000;
+    if (ret != 0)
+        return ret;
+    if (st & 2)
+        timeout = 3500;
+    ret = func_0000172C(dev, 0x10, 0, (u16)count);
+    if (ret != 0)
+        return ret;
+    ret = func_00000784(dev, timeout, &intr);
+    if (ret != 0)
+        return ret;
+    while (intr & 0x20) {
+        ret = func_00001534(dev, 0x20, buf);
+        if (ret != 0)
+            return ret;
+        oldIntr = sceKernelCpuSuspendIntr();
+        dev->unk4E74 = (buf[0] << 24) | (buf[1] << 16) | (buf[2] << 8) | buf[3];
+        dev->unk4E70 = (buf[4] << 24) | (buf[5] << 16) | (buf[6] << 8) | buf[7];
+        sceKernelCpuResumeIntr(oldIntr);
+        ret = func_00000784(dev, 3000, &intr);
+        if (ret != 0)
+            return ret;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msstor_0001BC", func_00001288);
+#endif
 
+#if FW_VERSION < 201
+s32 func_00001400(SceMSstorDev *dev) {
+    s32 ret;
+
+    ret = func_00000654(dev, 1);
+    if (ret != 0)
+        return ret;
+    ret = func_0000149C(dev);
+    if (ret != 0)
+        return ret;
+    ret = func_00000A84(dev);
+    if (ret != 0)
+        return ret;
+    ret = func_000010B0(dev);
+    if ((u32)(ret + 15) < 2 || ret == 0)
+        return 0;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msstor_0001BC", func_00001400);
+#endif
 
 s32 func_00001474(SceMSstorDev *dev) {
     return func_000006DC(dev, 0x11, 0, 0, 1000);

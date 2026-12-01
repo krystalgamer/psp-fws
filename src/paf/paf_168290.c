@@ -43,7 +43,19 @@ s32 func_00168290(s32 *arg0) {
 
 INCLUDE_ASM("nonmatchings/paf_168290", func_001682E4);
 
+#if FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_168290", func_00121078);
+
+INCLUDE_ASM("nonmatchings/paf_168290", func_001210CC);
+#endif
+
 INCLUDE_ASM("nonmatchings/paf_168290", func_001683E0);
+
+#if FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_168290", func_00121174);
+
+INCLUDE_ASM("nonmatchings/paf_168290", func_001211C8);
+#endif
 
 #if FW_VERSION >= 270 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_168290", func_00166C10);

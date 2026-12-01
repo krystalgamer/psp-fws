@@ -124,6 +124,10 @@ void func_00159A00( int mask, int bits )
 
 INCLUDE_ASM("nonmatchings/paf_280_gmo_context", func_00159A6C);
 
+INCLUDE_ASM("nonmatchings/paf_280_gmo_context", func_001597DC);
+
+INCLUDE_ASM("nonmatchings/paf_280_gmo_context", func_00159818_h);
+
 INCLUDE_ASM("nonmatchings/paf_280_gmo_context", func_00159B20);
 
 INCLUDE_ASM("nonmatchings/paf_280_gmo_context", func_00159B90);
