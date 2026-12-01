@@ -1,6 +1,6 @@
 /* lang: c++ */
 /* compiler[280-352]: 1.9.2 */
-/* cflags[150]: -O2 */
+/* cflags[150,152]: -O2 */
 /* cflags[100,103]: -O2 */
 /* cflags: -O1 */
 #include "common.h"
@@ -30,23 +30,16 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", func_0002F27C);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", _ZN14Class_00048EF0D2Ev);
+Class_00048EF0::~Class_00048EF0() {
+}
 #endif
 
 #if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", _ZN17Class_00048EF0_b2D2Ev);
 #endif
 
-#if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", _ZN14Class_00048EF0D1Ev);
-#endif
-
 #if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", _ZN17Class_00048EF0_b2D1Ev);
-#endif
-
-#if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", _ZN14Class_00048EF0D0Ev);
 #endif
 
 #if FW_VERSION == 201
@@ -89,13 +82,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", func_0002F954);
 #endif
 
 #if FW_VERSION < 201
-void func_00026348(s32 arg0) {
-    ((Class_00048EF0 *) (arg0 - PAF_BASE_SIZE))->Class_00048EF0::~Class_00048EF0();
-}
-
-void func_00026364(s32 arg0) {
-    _ZN14Class_00048EF0D0Ev(arg0 - PAF_BASE_SIZE);
-}
+/* the thunks _ZThn56_ (1.00) / _ZThn60_N14Class_00048EF0D1Ev/D0Ev (linkonce, after the unit's functions) */
 #endif
 
 #if FW_VERSION == 201

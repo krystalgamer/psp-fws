@@ -529,6 +529,7 @@ public:
 class Class_00064420 {
 public:
     virtual ~Class_00064420();
+    virtual void vf2();
 };
 #endif
 
@@ -539,7 +540,9 @@ public:
     u8 pad4[0x4];
     s32 unk8;
     Class_000644C0();
+    virtual void vf0();
     virtual ~Class_000644C0();
+    virtual void vf3();
 };
 #endif
 
@@ -547,9 +550,15 @@ public:
 /* vtable _ZTV14Class_00064400 is data (vptr = label - 8 + 8) */
 class Class_00064400 : public Class_000644C0 {
 public:
+#if FW_VERSION == 100
+    u8 pad_[0x38 - sizeof(Class_000644C0)];
+#else
+    u8 pad_[0x3C - sizeof(Class_000644C0)];
+#endif
     Class_00064400();
     Class_00064400(s32 arg1, s32 arg2);
     virtual ~Class_00064400();
+    virtual void vf4();
 };
 #endif
 
@@ -697,9 +706,14 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00064CE0 is data (vptr = label - 8 + 8) */
-class Class_00064CE0 : public Class_00064400 {
+/* primary base at 0, secondary at PAF_BASE_SIZE (vptr label+0x2C: 9 primary slots) */
+class Class_00064CE0 : public Class_00064400, public Class_00064420 {
 public:
     virtual ~Class_00064CE0();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
 };
 #endif
 
@@ -3613,7 +3627,6 @@ typedef struct Class_00064B30_2 Class_00064B30_2;
 typedef struct Class_00064BB8 Class_00064BB8;
 typedef struct Class_00064BB8_2 Class_00064BB8_2;
 typedef struct Class_00064C40 Class_00064C40;
-typedef struct Class_00064CE0 Class_00064CE0;
 typedef struct Class_00064CE0_2 Class_00064CE0_2;
 typedef struct Class_00064D88 Class_00064D88;
 typedef struct Class_00064D88_2 Class_00064D88_2;
@@ -3750,8 +3763,6 @@ struct Class_00048EB0 {
 };
 struct Class_00048EF0 {
     void *vptr;
-    u8 pad4[0x4];
-    s32 unk8;
 };
 struct Class_00048EF0_b2 {
     void *vptr;
@@ -3986,11 +3997,6 @@ struct Class_00064BB8_2 {
 };
 struct Class_00064C40 {
     void *vptr;
-};
-struct Class_00064CE0 {
-    void *vptr;
-    u8 pad4[0x4];
-    s32 unk8;
 };
 struct Class_00064CE0_2 {
     void *vptr;
