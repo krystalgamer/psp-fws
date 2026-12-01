@@ -2316,7 +2316,19 @@ s32 scePowerBatteryForbidCharging(void) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/power", scePowerBatteryPermitCharging);
+s32 scePowerBatteryPermitCharging(void) {
+    s32 intr;
+
+    intr = sceKernelCpuSuspendIntr();
+    if ((s32)g_Battery.batteryForbidChargingNetCounter > 0) {
+        if (--g_Battery.batteryForbidChargingNetCounter == 0) {
+            sceKernelSetEventFlag(g_Battery.batteryEventFlagId, 0x200);
+            sceKernelClearEventFlag(g_Battery.batteryEventFlagId, ~0x100);
+        }
+    }
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100
