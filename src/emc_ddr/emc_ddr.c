@@ -9,7 +9,7 @@
 #if FW_VERSION >= 201
 s32 module_start(void) {
     sceDdrInit();
-    sceKernelDmaRegisterDdrFlush((s32) &sceDdrFlush);
+    sceKernelDmaRegisterDdrFlush(sceDdrFlush);
     return 0;
 }
 
@@ -70,7 +70,42 @@ INCLUDE_ASM("nonmatchings/emc_ddr", sceDdr_driver_6955346C);
 
 INCLUDE_ASM("nonmatchings/emc_ddr", func_00000480);
 
+#if FW_VERSION < 150
+s32 sceDdrChangePllClock(s32 mode) {
+    s32 intr;
+    s32 cur;
+    u32 dll;
+    u32 saved;
+    void (*func)(s32, s32, u32, s32, s32, void *);
+
+    if (mode < 0 || mode == 6 || mode == 7 || mode == 8 || mode >= 14)
+        return 0x800001FE;
+    intr = sceKernelCpuSuspendIntr();
+    cur = D_00000900_v100;
+    if (cur >= 0)
+        D_00000904[cur] = sceDdrReadDllDelay();
+    D_00000900_v100 = mode;
+    func = (void *)0xBFC00C00;
+    dll = D_00000904[mode];
+    sceKernelDcacheWritebackAll();
+    saved = *(volatile u32 *)0xBC000044;
+    *(volatile u32 *)0xBC000044 = saved & 0xFE00FFFF;
+    *(volatile u32 *)0xBC100068;
+    memcpy(func, func_000002A0, (u32)sceDdrChangePllClock - (u32)func_000002A0);
+    sceKernelDcacheWritebackAll();
+    if ((*(volatile u32 *)0xBC10004C & 4) == 0)
+        sceDdrFlush(0xF);
+    else
+        sceDdrFlush(5);
+    func(mode, 3, dll, 8, 10, D_00000900);
+    *(volatile u32 *)0xBC000044 = saved;
+    sceSysregPllUpdateFrequency();
+    sceKernelCpuResumeIntrWithSync(intr);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/emc_ddr", sceDdrChangePllClock);
+#endif
 
 INCLUDE_RODATA("nonmatchings/emc_ddr", D_000008C0);
 
