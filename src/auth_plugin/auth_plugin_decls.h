@@ -73,6 +73,7 @@ public:
     s32 len;
     VStr &operator=(const char *s);
     VStr &Assign(const char *s, s32 n);
+    VStr &Erase(u32 pos, u32 n) __asm__("func_00001564");
 };
 #endif
 

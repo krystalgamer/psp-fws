@@ -41,7 +41,27 @@ INCLUDE_ASM("nonmatchings/auth_plugin_1494", func_00001550);
 #endif
 
 #if FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/auth_plugin_1494", func_00001564);
+VStr &VStr::Erase(u32 pos, u32 n) {
+    u32 rest;
+    char *buf;
+    s32 newLen;
+
+    rest = this->len - pos;
+    if (rest < n) {
+        n = rest;
+    }
+    buf = (char *) sce_paf_private_malloc2(this->len - n + 1);
+    newLen = this->len - n;
+    sce_paf_private_memcpy(buf, this->buf, pos);
+    sce_paf_private_memcpy(buf + pos, this->buf + pos + n, rest - n);
+    buf[pos + (rest - n)] = 0;
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    this->buf = buf;
+    this->len = newLen;
+    return *this;
+}
 #endif
 
 #if FW_VERSION == 100
