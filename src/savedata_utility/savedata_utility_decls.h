@@ -295,7 +295,7 @@ public:
             delete unk1C;
             unk1C = 0;
         }
-#if FW_VERSION >= 150
+#if FW_VERSION >= 102
         tex = 0;
 #endif
     }
