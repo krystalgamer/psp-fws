@@ -2294,7 +2294,8 @@ public:
 
 /* creation parameters of the OS-layer event flags / semaphores */
 typedef struct MusicOsParam {
-    u8 unk0[0x24];
+    s32 size;
+    u8 unk4[0x20];
     s32 attr;
     s32 init;
     s32 unk2C;
@@ -2331,6 +2332,30 @@ typedef struct SceKernelEventFlagInfo {
     u32 currPattern;
     s32 numWaitThreads;
 } SceKernelEventFlagInfo;
+typedef struct MusicSemaStatus {
+    s32 unk0;
+    s32 unk4;
+    s32 count;
+    s32 max;
+} MusicSemaStatus;
+typedef struct SceKernelSemaInfo {
+    s32 size;
+    char name[32];
+    u32 attr;
+    s32 initCount;
+    s32 currentCount;
+    s32 maxCount;
+    s32 numWaitThreads;
+} SceKernelSemaInfo;
+typedef struct SceKernelSysClock {
+    u32 low;
+    u32 hi;
+} SceKernelSysClock;
+/* the OS layer's time: high word first */
+typedef struct MusicSysTime {
+    u32 hi;
+    u32 low;
+} MusicSysTime;
 
 typedef void (*MusicRpcHandler)(s32 msg);
 /* request id -> handler (terminated by id -1) */
@@ -5011,9 +5036,21 @@ s32 func_0002067C(s32 *bits, s32 evf, s32 pattern, s32 mode);
 s32 func_00020774(MusicEvfStatus *st, s32 evf);
 s32 func_000207C8(void *name, MusicOsParam *p);
 s32 func_00020830(s32 sema);
-M2C_UNK func_0002088C(s32);
-M2C_UNK func_000208E8(s32, M2C_UNK);
-s32 func_00020C08(MusicRpcMsg **msg, s32 mbx, s32 timeout);
+s32 func_0002088C(s32 sema);
+s32 func_000208E8(s32 sema, s32 timeout);
+s32 func_000209D0(s32 sema);
+s32 func_00020A98(MusicSemaStatus *st, s32 sema);
+s32 func_00020AF4(void *name, MusicOsParam *p);
+s32 func_00020B50(s32 mbx);
+s32 func_00020BAC(s32 mbx, MusicRpcMsg *msg);
+s32 func_00020C08(MusicRpcMsg **out, s32 mbx, s32 timeout);
+s32 func_00020CF8(MusicRpcMsg **out, s32 mbx);
+s32 func_00020DC8(void *name, MusicOsParam *p);
+s32 func_00020E3C(s32 vpl);
+s32 func_00020E98(s32 vpl, void *p);
+s32 func_00020F10(void *name, MusicOsParam *p);
+s32 func_00020F88(s32 fpl);
+s32 func_00020FE4(s32 fpl, void *p);
 s32 func_00021094(s32 *arg0, s32 arg1);
 s32 func_000210E0(s32 arg0);
 void func_00021104(void);
@@ -6137,23 +6174,38 @@ s32 sceIoRename(void *, void *);
 s32 sceKernelChangeThreadPriority(s32, s32);
 s32 sceKernelClearEventFlag(s32, u32);
 s32 sceKernelCreateEventFlag(void *, u32, u32, void *);
+s32 sceKernelCreateFpl(void *, s32, u32, u32, u32, void *);
+s32 sceKernelCreateMbx(void *, u32, void *);
 s32 sceKernelCreateSema(void *, u32, s32, s32, void *);
+s32 sceKernelCreateVpl(void *, s32, u32, u32, void *);
 s32 sceKernelDelayThread(u32);
 s32 sceKernelDeleteEventFlag(s32);
+s32 sceKernelDeleteFpl(s32);
 s32 sceKernelDeleteMbx(s32);
 s32 sceKernelDeleteSema(s32);
 s32 sceKernelDeleteThread(s32);
+s32 sceKernelDeleteVpl(s32);
 s32 sceKernelExitThread(s32);
+s32 sceKernelFreeFpl(s32, void *);
+s32 sceKernelFreeVpl(s32, void *);
+s32 sceKernelGetSystemTime(SceKernelSysClock *);
 s32 sceKernelGetThreadId(void);
 s32 sceKernelPollEventFlag(s32, u32, u32, u32 *);
+s32 sceKernelPollMbx(s32, void **);
+s32 sceKernelPollSema(s32, s32);
+s32 sceKernelReceiveMbx(s32, void **, u32 *);
 s32 sceKernelReferEventFlagStatus(s32, SceKernelEventFlagInfo *);
+s32 sceKernelReferSemaStatus(s32, SceKernelSemaInfo *);
 s32 sceKernelReferThreadStatus(s32, SceKernelThreadInfo *);
+s32 sceKernelSendMbx(s32, void *);
 s32 sceKernelSetEventFlag(s32, u32);
+s32 sceKernelSignalSema(s32, s32);
 s32 sceKernelSleepThread(void);
 s32 sceKernelStartThread(s32, s32, void *);
 s32 sceKernelTerminateDeleteThread(s32);
 s32 sceKernelTerminateThread(s32);
 s32 sceKernelWaitEventFlag(s32, u32, u32, u32 *, u32 *);
+s32 sceKernelWaitSema(s32, s32, u32 *);
 s32 sceKernelWakeupThread(s32);
 M2C_UNK sceVshCommonUtil_0587F20C(M2C_UNK *, M2C_UNK, s32);
 M2C_UNK sceVshCommonUtil_8584376D(M2C_UNK *, s32);
