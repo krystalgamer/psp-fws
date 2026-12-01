@@ -3396,6 +3396,11 @@ public:
 };
 }
 namespace paf {
+#if FW_VERSION >= 150
+#define PAF_XMLIST_P10 0x10
+#else
+#define PAF_XMLIST_P10 0
+#endif
 class PhXmList : public PhWidget {
 public:
     s32 WidgetType();
@@ -3416,6 +3421,18 @@ public:
     void BlinkEnd(float);
     void BlinkStart(float);
     void FocusGlobal(float);
+    /* layout checked for 1.00-1.52 only; the fields from 0x350 on moved by 0x10 in 1.50 */
+    u8 unk4[0x334 - 4];
+    s32 itemCount;                              /* 0x334 */
+    s32 focusIndex;                             /* 0x338 */
+    u8 unk33C[0x34C - 0x33C];
+    float unk34C;
+    u8 unk350[0x390 - 0x350 + PAF_XMLIST_P10];
+    PafListNode<paf::PhXmItem *> *items;        /* 0x390 (1.00): list sentinel */
+    u8 unk394[0x3A9 - 0x394];
+    u8 unk3A9;
+    u8 unk3AA[0x3AC - 0x3AA];
+    float labelOffset;                          /* 0x3AC (1.00) */
 };
 }
 namespace paf {
@@ -4126,6 +4143,8 @@ struct PhXmItem {
 };
 struct PhXmList {
     void *vptr;
+    u8 pad4[0x3A5];
+    u8 unk3A9;
 };
 struct SurfaceBase {
     void *vptr;
