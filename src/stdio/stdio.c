@@ -5,7 +5,7 @@
 /* cflags[282,300,301,302,303,310,311,330,340]: -Os -frename-registers -mext */
 /* cflags[152]: -O1 */
 /* cflags[150]: -O1 */
-/* cflags[100,102,103]: -O1 */
+/* cflags[100,102,103]: -O2 -mno-split-addresses */
 /* cflags: -Os -frename-registers */
 #include "common.h"
 #include "k1.h"
@@ -130,7 +130,7 @@ INCLUDE_ASM("nonmatchings/stdio", sceKernelStdioRead);
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 330
-s32 sceKernelStdioRead(void) {
+s32 sceKernelStdioRead(s32 fd, void *buf, s32 size) {
     return 0x80020001;
 }
 #endif
@@ -140,7 +140,7 @@ INCLUDE_ASM("nonmatchings/stdio", sceKernelStdioLseek);
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 330
-s32 sceKernelStdioLseek(void) {
+s32 sceKernelStdioLseek(s32 fd, s32 offset, s32 whence) {
     return 0x80020001;
 }
 #endif
@@ -209,25 +209,90 @@ INCLUDE_RODATA("nonmatchings/stdio", D_00000F8C);
 
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/stdio", fdgets);
+
+void gets(s32 s) {
+    static const char name[] = "gets";
+    static const char fmt[] = "putc.c:%s:gets(buf %p)\n";
+
+    Kprintf(fmt, name, s);
+    fdgets(s, 0);
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/stdio", gets);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/stdio", gets);
-
 INCLUDE_ASM("nonmatchings/stdio", func_000006A0);
 
 INCLUDE_ASM("nonmatchings/stdio", sceKernelStdioRead);
+#endif
 
+#if FW_VERSION < 150
+s64 sceIoLseek(s32 fd, s64 offset, s32 whence);
+
+s32 sceKernelStdioLseek(s32 fd, s32 offset, s32 whence) {
+    static const char fmt[] = "sysservice.c:%s:(%d, %d, %d)\n";
+    static const char name[] = "sceKernelStdioLseek";
+
+    Kprintf(fmt, name, fd, offset, whence);
+    if ((u32)fd < 3) {
+        return -1;
+    }
+    return sceIoLseek(fd - 3, offset, whence);
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/stdio", sceKernelStdioLseek);
+#endif
 
+#if FW_VERSION < 201
 void sceKernelStdioSendChar(s32 c) {
     sceKernelUart4SendCharFix(c);
 }
 
 INCLUDE_ASM("nonmatchings/stdio", sceKernelStdioWrite);
+#endif
 
+#if FW_VERSION < 150
+s32 sceIoClose(s32 fd);
+s32 Kprintf(const char *fmt, ...);
+
+s32 sceKernelStdioClose(s32 fd) {
+    static const char name[] = "sceKernelStdioClose";
+    static const char fmt[] = "%s(fd %d)\n";
+
+    Kprintf(fmt, name, fd);
+    return sceIoClose(fd - 3);
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/stdio", sceKernelStdioClose);
+#endif
 
+#if FW_VERSION < 150
+s32 sceIoOpen(const char *path, s32 flags, s32 mode);
+
+s32 sceKernelStdioOpen(const char *path, s32 flags, s32 mode) {
+    static const char fmt[] = "sysservice.c:%s:(pathname %s, flags 0x%x)\n";
+    static const char name[] = "sceKernelStdioOpen";
+    static const char fmt2[] = "%s: fd=%d\n";
+    s32 fd;
+
+    Kprintf(fmt, name, path, flags);
+    fd = sceIoOpen(path, flags, mode);
+    Kprintf(fmt2, name, fd);
+    if (fd < 0) {
+        return fd;
+    }
+    return fd + 3;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/stdio", sceKernelStdioOpen);
 #endif
 
@@ -245,15 +310,15 @@ void module_bootstart(void) {
 void sceKernelStdioSendChar(s32 c) {
 }
 
-s32 sceKernelStdioWrite(void) {
+s32 sceKernelStdioWrite(s32 fd, const void *buf, s32 size) {
     return 0x80020001;
 }
 
-s32 sceKernelStdioClose(void) {
+s32 sceKernelStdioClose(s32 fd) {
     return 0x80020001;
 }
 
-s32 sceKernelStdioOpen(void) {
+s32 sceKernelStdioOpen(const char *path, s32 flags, s32 mode) {
     return 0x80020001;
 }
 #endif
@@ -445,12 +510,37 @@ INCLUDE_ASM("nonmatchings/stdio", sceKernelStderr);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/stdio", func_00000C0C);
+s32 sceIoReopen(const char *file, s32 flags, s32 mode, s32 fd);
+s32 Kprintf(const char *fmt, ...);
+
+s32 func_00000C0C(const char *file, s32 flags, s32 mode, s32 id) {
+    s32 ret = 0x800203EB;
+
+    if (id != -1) {
+        ret = sceIoReopen(file, flags, mode, id);
+        Kprintf("stdio.c:%s:id=0x%08x\n", "stdoutReopen", ret);
+    }
+    return ret;
+}
+
+s32 func_00000C0C(const char *file, s32 flags, s32 mode, s32 id);
+
+s32 sceKernelStdoutReopen(const char *file, s32 flags, s32 mode) {
+    return func_00000C0C(file, flags, mode, D_00001564);
+}
 #endif
 
-#if FW_VERSION < 330
+#if FW_VERSION >= 150 && FW_VERSION < 330
 INCLUDE_ASM("nonmatchings/stdio", sceKernelStdoutReopen);
+#endif
 
+#if FW_VERSION < 150
+s32 sceKernelStderrReopen(const char *file, s32 flags, s32 mode) {
+    return func_00000C0C(file, flags, mode, D_00001568);
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 330
 INCLUDE_ASM("nonmatchings/stdio", sceKernelStderrReopen);
 #endif
 
