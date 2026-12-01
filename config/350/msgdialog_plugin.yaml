@@ -55,6 +55,7 @@ segments:
     subsegments:
       - [0xA0, c, msgdialog_plugin]
       - [0x1DC, c, msgdialog_plugin_main]
+      - [0xFB4, c, msgdialog_plugin_str]
       - [0x1068, c, msgdialog_plugin_crtend]
       - { start: 0x10DC, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x11BC, type: prxpad, order: .text }

@@ -504,5 +504,3 @@ void func_00000EB8(s32 arg0, s32 arg1) {
     func_00000F08(arg0, arg1, var_v0);
 }
 #endif
-
-INCLUDE_ASM("nonmatchings/msgdialog_plugin_main", func_00000F08);
