@@ -349,7 +349,15 @@ INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011D5AC);
 #endif
 
 #if FW_VERSION < 270
-INCLUDE_ASM("nonmatchings/paf_11BFC0", _ZN3paf7Surface4LockEv);
+int paf::Surface::Lock() {
+    PafSemaLock lock(&D_0013BA34);
+
+    if (*((u8 *) this + 0x54) == 0) {
+        *((u8 *) this + 0x54) = 1;
+        return func_0011DE74(this, 0);
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 282

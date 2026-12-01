@@ -854,7 +854,21 @@ INCLUDE_ASM("nonmatchings/paf", _ZNK3paf4View8PageRootEPKc);
 
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View20SetVirtualScreenSizeEPvii);
 
+#if FW_VERSION < 200
+void paf::View::SetVirtualScreenSize(char const *name, int w, int h) {
+    s32 node;
+
+    if (resource == 0) {
+        return;
+    }
+    if (PAF_Resource_GetPageNodeByID(resource, (s32) name, (s32) &node) != 0) {
+        return;
+    }
+    SetVirtualScreenSize((void *) node, w, h);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View20SetVirtualScreenSizeEPKcii);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf", func_00005624);
@@ -1247,9 +1261,31 @@ s32 func_0000B7B0(s32 arg0, s32 arg1) {
 }
 
 INCLUDE_ASM("nonmatchings/paf", func_0000B7D0);
+
+void *paf::View::FindWidget(char const *name) const {
+    s32 table;
+    PafFindWidgetCtx *ctx;
+    void *w;
+
+    if (PAF_Resource_DOMGetNodeTable(resource, 0x800, &table) != 0) {
+        return 0;
+    }
+    ctx = new PafFindWidgetCtx;
+    ctx->resource = resource;
+    ctx->name = name;
+    ctx->widget = 0;
+    w = 0;
+    if (func_0000A950(this, table, (void *) func_0000B7D0, ctx) == 0) {
+        w = ctx->widget;
+    }
+    delete ctx;
+    return w;
+}
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf", _ZNK3paf4View10FindWidgetEPKc);
+#endif
 
 #if FW_VERSION < 200
 void paf::View::SetDrawPriority(int prio) {
@@ -1262,9 +1298,26 @@ INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View15SetDrawPriorityEi);
 
 INCLUDE_ASM("nonmatchings/paf", _ZNK3paf4View10GetTopPageEv);
 
+#if FW_VERSION < 200
+int paf::View::GetBottomPage() const {
+    s32 table;
+    s32 node;
+
+    if (PAF_Resource_DOMGetNodeTable(resource, 0x800, &table) == 0) {
+        PAF_Resource_DOMGetNodeFirstChild(table, (s32) &node);
+        while (node != 0) {
+            if (*func_0003F340(node) != 0) {
+                return node;
+            }
+            PAF_Resource_DOMGetNodeNext(node, &node);
+        }
+    }
+    sce_paf_private_printf(D_0016EDF0);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", _ZNK3paf4View13GetBottomPageEv);
 
-#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View11ForEachPageEPFbPS0_PvS2_ES2_);
 #endif
 
@@ -1272,7 +1325,22 @@ INCLUDE_ASM("nonmatchings/paf", func_0000BDD4);
 
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View15SetEventHandlerEPKNS_18EventFunctionEntryE);
 
+#if FW_VERSION < 200
+void *paf::View::GetInterface(int id) const {
+    PafMapRef it(0);
+    PafMapRef tmp;
+
+    func_0000CA14((s32 *) &tmp, (s32) interfaces, (s32) &id);
+    it = tmp;
+    if (it.node != 0) {
+        return (void *) it.node[4];
+    }
+    sce_paf_private_printf(D_0016EE14, id);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", _ZNK3paf4View12GetInterfaceEi);
+#endif
 
 #if FW_VERSION < 200
 int paf::View::SetInterface(int id, void *p) {
@@ -2302,7 +2370,22 @@ INCLUDE_RODATA("nonmatchings/paf", D_0016EF34);
 INCLUDE_RODATA("nonmatchings/paf", D_0016EF4C);
 #endif
 
+#if FW_VERSION < 250
+void *paf::Module::GetInterface(int id) const {
+    PafMapRef it(0);
+    PafMapRef tmp;
+
+    func_0000CC0C((s32 *) &tmp, (s32) (*(u8 **) this + 0x10), (s32) &id);
+    it = tmp;
+    if (it.node != 0) {
+        return (void *) it.node[4];
+    }
+    sce_paf_private_printf("Error: interface version %d not found.\n", id);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", _ZNK3paf6Module12GetInterfaceEi);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf", func_0000FBD4);
 
@@ -2586,9 +2669,33 @@ INCLUDE_ASM("nonmatchings/paf", func_00010420);
 
 INCLUDE_ASM("nonmatchings/paf", func_00010904);
 
-INCLUDE_ASM("nonmatchings/paf", _ZN8PSJSExec28RegistFinalExecWithClearSyncEPFvPvS0_S0_bES0_S0_S0_);
+int PSJSExec::RegistFinalExecWithClearSync(void (*cb)(void*, void*, void*, bool), void *a, void *b, void *c) {
+    int r = -1;
+    void *p = *(void **) this;
 
-INCLUDE_ASM("nonmatchings/paf", _ZN8PSJSExec16FinalizeExecSyncEv);
+    if (p != 0) {
+        int res = func_00011178(p, cb, a, b, c, 1);
+
+        delete *(PSJSExecImpl **) this;
+        *(void **) this = 0;
+        r = res;
+    }
+    return r;
+}
+
+int PSJSExec::FinalizeExecSync() {
+    int r = -1;
+    void *p = *(void **) this;
+
+    if (p != 0) {
+        int res = func_00011178(p, 0, 0, 0, 0, 1);
+
+        delete *(PSJSExecImpl **) this;
+        *(void **) this = 0;
+        r = res;
+    }
+    return r;
+}
 
 s32 PSJSExec::Suspend(void (*cxxp1)(void*, void*, void*, bool), void* cxxp2, void* cxxp3, void* cxxp4) {
     s32 *arg0 = (s32 *) this;
@@ -2887,9 +2994,19 @@ INCLUDE_ASM("nonmatchings/paf", func_00012784);
 
 INCLUDE_ASM("nonmatchings/paf", func_000127C0);
 
-#if FW_VERSION == 100 || (FW_VERSION >= 200 && FW_VERSION < 282)
+#if FW_VERSION == 100
+int PSJSPage::IsOpen() const {
+    PafDispatchLock lock;
+
+    return *func_0003F340(*(s32 *) ((u8 *) this + 0x24)) != 0;
+}
+#endif
+
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf", _ZNK8PSJSPage6IsOpenEv);
-#else
+#endif
+
+#if (FW_VERSION >= 150 && FW_VERSION < 200) || FW_VERSION == 282
 s32 PSJSPage::IsOpen() const {
     struct Unk_scePaf_1A468B86_0 *arg0 = (struct Unk_scePaf_1A468B86_0 *) this;
     return *func_0003F340(arg0->unk24) != 0;

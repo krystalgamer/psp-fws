@@ -5500,8 +5500,16 @@ s32 sceKernelGetAWeDramSaveAddr(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysmem", func_0000A8CC);
+#if FW_VERSION == 102
+s32 sceKernelDevkitVersion(void) {
+    return 0x01000200;
+}
+#endif
+
+#if FW_VERSION == 103
+s32 sceKernelDevkitVersion(void) {
+    return 0x01000300;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

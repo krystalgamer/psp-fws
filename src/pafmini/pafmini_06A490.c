@@ -1112,7 +1112,17 @@ void paf::PhXmList::InfoExit(float a, float b) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList21CreateExtendedItemPtrEi);
+int paf::PhXmList::CreateExtendedItemPtr(int i) {
+    PafListNode<paf::PhXmItem *> *it;
+    int idx = ItemIndex(i);
+
+    if (idx < 0) {
+        return 0;
+    }
+    it = items->next;
+    PafListAdvance(it, idx);
+    return func_0006BE44(it->value);
+}
 
 s32 paf::PhXmList::GetExtendedItemPtr(int i) {
     PafListNode<paf::PhXmItem *> *it;

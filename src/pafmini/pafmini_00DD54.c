@@ -230,9 +230,33 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000FD3C);
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000FD7C);
 
-INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN8PSJSExec28RegistFinalExecWithClearSyncEPFvPvS0_S0_bES0_S0_S0_);
+int PSJSExec::RegistFinalExecWithClearSync(void (*cb)(void*, void*, void*, bool), void *a, void *b, void *c) {
+    int r = -1;
+    void *p = *(void **) this;
 
-INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN8PSJSExec16FinalizeExecSyncEv);
+    if (p != 0) {
+        int res = func_000104F8(p, cb, a, b, c, 1);
+
+        delete *(PSJSExecImpl **) this;
+        *(void **) this = 0;
+        r = res;
+    }
+    return r;
+}
+
+int PSJSExec::FinalizeExecSync() {
+    int r = -1;
+    void *p = *(void **) this;
+
+    if (p != 0) {
+        int res = func_000104F8(p, 0, 0, 0, 0, 1);
+
+        delete *(PSJSExecImpl **) this;
+        *(void **) this = 0;
+        r = res;
+    }
+    return r;
+}
 
 int PSJSExec::Suspend(void (*cb)(void*, void*, void*, bool), void *a, void *b, void *c) {
     int r = 0;
@@ -491,7 +515,17 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00011968);
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00011A14);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00011A4C);
+#endif
 
+#if FW_VERSION == 100
+int PSJSPage::IsOpen() const {
+    PafDispatchLock lock;
+
+    return *func_0000ED54(*(s32 *) ((u8 *) this + 0x24)) != 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZNK8PSJSPage6IsOpenEv);
 #endif
 
@@ -2962,7 +2996,20 @@ INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FEF60);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZNK10PSJSObject7GetAttrERK8psjsnameP9PSJSValue);
+int PSJSObject::GetAttr(psjsname const &name, PSJSValue *out) const {
+    PafMapRef it(0);
+    PafMapRef tmp;
+
+    func_0002BC94((s32 *) &tmp, (s32) &attrs, (s32) &name);
+    it = tmp;
+    if (it.node == 0) {
+        return proto.GetAttr(*context, name, out);
+    }
+    if (out != 0) {
+        *out = *(PSJSValue *) (it.node + 4);
+    }
+    return 1;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN10PSJSObject7SetAttrERK8psjsnameRK9PSJSValue);
 
@@ -3625,7 +3672,25 @@ PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const &ctx, float f) {
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextRK10psjsstring);
 
-INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextP10PSJSObject);
+PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const &ctx, PSJSObject *obj) {
+    PSJSValueImpl *r = 0;
+    s32 pool = *(s32 *) &ctx;
+
+    if (pool != 0) {
+        r = (PSJSValueImpl *) func_0003032C(pool + 8);
+        if (r != 0) {
+            r->obj = obj;
+            if (obj != 0) {
+                s32 n = obj->unk4;
+                r->type = 9;
+                obj->unk4 = n + 1;
+            }
+        }
+    } else if (obj != 0 && obj->unk4 <= 0) {
+        delete obj;
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002FEB4);
 
@@ -3871,7 +3936,17 @@ int PSJSValue::IsClass(unsigned short const *cls) const {
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00031DD0);
 
-INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZNK9PSJSValue7GetAttrERK11PSJSContextRK8psjsnamePS_);
+int PSJSValue::GetAttr(PSJSContext const &ctx, psjsname const &name, PSJSValue *out) const {
+    PSJSValueImpl *v = impl;
+
+    if (v != 0 && v->type == 9) {
+        return v->obj->GetAttr(name, out);
+    }
+    if (out != 0) {
+        *out = PSJSValueImpl::NewFromPool(ctx);
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN9PSJSValue7SetAttrERK8psjsnameRKS_);
 
@@ -4488,7 +4563,9 @@ s32 func_00012988(s32 arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN3paf5Image9SetExtentERKNS_11ImageExtentENS_12OpResizeTypeE);
 
-INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZNK3paf5Image17GetOriginalExtentEv);
+paf::ImageExtent paf::Image::GetOriginalExtent() const {
+    return originalExtent;
+}
 
 s32 func_00012A50(struct Unk_func_00012A50_0 *arg0, s32 arg1) {
     s32 var_v1;

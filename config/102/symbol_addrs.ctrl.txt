@@ -65,3 +65,4 @@ sceKernelSetAlarm = 0x000015A0; // type:func
 sceKernelPowerTick = 0x000015B0; // type:func
 sceKernelRegisterSysEventHandler = 0x000015B8; // type:func
 sceSysconCmdExecAsync = 0x000015C8; // type:func
+sceSTimerSetPrscl = 0x00001548; // type:func

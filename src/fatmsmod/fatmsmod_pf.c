@@ -18,7 +18,16 @@ s32 func_00004B88(s32 a0, s32 a1) {
 }
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00002C18);
+s32 func_00002C18(s32 a0) {
+    SceMsStubMsg msg;
+
+    msg.cmd = 0xb;
+    msg.p2 = a0;
+    if (FcpSendMsg(&msg) == -1) {
+        return -1;
+    }
+    return msg.ret;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -794,7 +803,7 @@ static inline s32 ms_is_inserted(void) {
 
 static inline SceUID ms_open(void) {
     if (ms_is_inserted()) {
-        return func_00014458(D_000241C8, 1, 0);
+        return sceIoOpen(D_000241C8, 1, 0);
     }
     return -1;
 }
@@ -985,7 +994,7 @@ s32 func_00006694(s32 drive, s32 stat) {
 #if FW_VERSION == 103
 s32 func_00006694(s32 drive, s32 stat) {
     if (drive != 0) {
-        func_000144A8("ms_drv/ms_drv.c:%s:Now, driver 0 only\n", "ms_driver_set_card_stat");
+        Kprintf("ms_drv/ms_drv.c:%s:Now, driver 0 only\n", "ms_driver_set_card_stat");
         return -1;
     }
     if (stat == 0x10) {
@@ -1183,30 +1192,12 @@ INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_000068C8);
 INCLUDE_ASM("nonmatchings/fatmsmod_pf", func_00006868);
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 func_00006918(void) {
     s32 temp_v0;
     s32 var_v0;
 
-    temp_v0 = func_000144A4("SceMsStub", 0x100U, NULL);
-    g_msStubMbx = temp_v0;
-    var_v0 = 0;
-    if (temp_v0 <= 0) {
-        var_v0 = 0x80020001;
-        if (temp_v0 != 0) {
-            var_v0 = temp_v0;
-        }
-    }
-    return var_v0;
-}
-#endif
-
-#if FW_VERSION == 103
-s32 func_00006918(void) {
-    s32 temp_v0;
-    s32 var_v0;
-
-    temp_v0 = func_00014528("SceMsStub", 0x100U, NULL);
+    temp_v0 = sceKernelCreateMbx("SceMsStub", 0x100U, NULL);
     g_msStubMbx = temp_v0;
     var_v0 = 0;
     if (temp_v0 <= 0) {

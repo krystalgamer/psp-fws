@@ -696,7 +696,29 @@ s32 PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1, psjsvector const& cxxp2
 }
 #endif
 
+#if FW_VERSION < 200
+PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const &ctx, PSJSObject *obj) {
+    PSJSValueImpl *r = 0;
+    s32 pool = *(s32 *) &ctx;
+
+    if (pool != 0) {
+        r = (PSJSValueImpl *) func_000331AC(pool + 8);
+        if (r != 0) {
+            r->obj = obj;
+            if (obj != 0) {
+                s32 n = obj->unk4;
+                r->type = 9;
+                obj->unk4 = n + 1;
+            }
+        }
+    } else if (obj != 0 && obj->unk4 <= 0) {
+        delete obj;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextP10PSJSObject);
+#endif
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00030598);
@@ -1122,9 +1144,23 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", _ZNK9PSJSValue7IsClassEPKt);
 INCLUDE_ASM("nonmatchings/paf_02E9DC", _ZNK9PSJSValue10IsSubClassEPKt);
 #else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_000324B4);
+
+int PSJSValue::GetAttr(PSJSContext const &ctx, psjsname const &name, PSJSValue *out) const {
+    PSJSValueImpl *v = impl;
+
+    if (v != 0 && v->type == 9) {
+        return v->obj->GetAttr(name, out);
+    }
+    if (out != 0) {
+        *out = PSJSValueImpl::NewFromPool(ctx);
+    }
+    return 0;
+}
 #endif
 
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_02E9DC", _ZNK9PSJSValue7GetAttrERK11PSJSContextRK8psjsnamePS_);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_02E9DC", _ZN9PSJSValue7SetAttrERK8psjsnameRKS_);
 

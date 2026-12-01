@@ -49,3 +49,4 @@ func_000012B4 = 0x00001278; // type:func rom:0x12F8
 func_0000137C = 0x00001334; // type:func rom:0x13B4
 func_00001754 = 0x00001740; // type:func rom:0x17C0
 // shared names (tools/add_version.py) end
+D_00001F20 = 0x00001F20; // size:0x100

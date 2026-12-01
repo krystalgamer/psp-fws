@@ -4,7 +4,24 @@
 
 INCLUDE_ASM("nonmatchings/paf_02DD14", _ZNK10PSJSObject11ToPrimitiveE15ToPrimitiveHint);
 
+#if FW_VERSION < 260
+int PSJSObject::GetAttr(psjsname const &name, PSJSValue *out) const {
+    PafMapRef it(0);
+    PafMapRef tmp;
+
+    func_0002E9DC((s32 *) &tmp, (s32) &attrs, (s32) &name);
+    it = tmp;
+    if (it.node == 0) {
+        return proto.GetAttr(*context, name, out);
+    }
+    if (out != 0) {
+        *out = *(PSJSValue *) (it.node + 4);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02DD14", _ZNK10PSJSObject7GetAttrERK8psjsnameP9PSJSValue);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_02DD14", _ZN10PSJSObject7SetAttrERK8psjsnameRK9PSJSValue);
 
