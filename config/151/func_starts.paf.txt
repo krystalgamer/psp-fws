@@ -383,3 +383,5 @@ func_00105CB0 = 0x00105CB0; // type:func
 func_00105A1C = 0x00105A1C; // type:func
 func_00105CC0 = 0x00105CC0; // type:func
 func_00105A2C = 0x00105A2C; // type:func
+func_00105CD0 = 0x00105CD0; // type:func
+func_00105A3C = 0x00105A3C; // type:func
