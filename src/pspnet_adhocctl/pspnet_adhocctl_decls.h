@@ -224,6 +224,9 @@ struct Unk_func_00002014_0 {
 };
 
 extern s32 D_00005960;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern char D_000059E8[]; /* "wlan" (1.50) */
+#endif
 extern s32 D_00005B50;
 extern s32 D_00005B54;
 extern M2C_UNK D_00005BE4;
@@ -234,6 +237,9 @@ extern s32 D_000062A4;
 extern s32 D_000062B0;
 extern s32 D_000062BC;
 extern M2C_UNK D_00006361;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern int D_000063D4; /* 1.50 name of D_00006BD0 */
+#endif
 extern M2C_UNK D_000063F4;
 extern s32 D_00006400;
 extern int D_00006BD0; /* saved 80211 conf byte (func_000042E4) */
