@@ -32,34 +32,24 @@ s32 func_0000005C(void) {
 INCLUDE_ASM("nonmatchings/usbstorboot", func_0000005C);
 #endif
 
-#if FW_VERSION == 100
 void func_000000B4(s32 a, s32 b) {
-    D_00001F20.unk24 = 1;
-    D_00001F20.unk28 = b;
-    D_00001F20.unk2C = a;
+    D_00001F20.state = 1;
+    D_00001F20.arg1 = b;
+    D_00001F20.arg0 = a;
     sceKernelClearEventFlag(D_00001F20.evf, ~2);
     sceKernelSetEventFlag(D_00001F20.evf, 1);
 }
-#else
-void func_000000B4(s32 a, s32 b) {
-    D_00001F20.unk18[2] = 1;
-    D_00001F20.unk24 = b;
-    D_00001F20.unk28 = a;
-    sceKernelClearEventFlag((s32) D_00001F20.unk30, -3U);
-    sceKernelSetEventFlag((s32) D_00001F20.unk30, 1U);
-}
-#endif
 
 #if FW_VERSION == 100
 s32 func_00000108(void)
 {
-    if (D_00001F20.unk24 > 0) {
+    if (D_00001F20.state > 0) {
         if (sceKernelWaitEventFlag(D_00001F20.evf, 2, 0x21, NULL, NULL) < 0)
             return 0x80243101;
-        if (D_00001F20.unk24 < 0)
+        if (D_00001F20.state < 0)
             return 0x80243101;
     }
-    D_00001F20.unk24 = 0;
+    D_00001F20.state = 0;
     return 0;
 }
 #else
@@ -139,13 +129,13 @@ s32 func_000007B0(void) {
     static const char str1[] = "%serror - cannot delete thread\n";
     static const char str2[] = "%serror - cannot delete event flag\n";
     static const char str3[] = "%serror - cannot delete fpl\n";
-    if (sceKernelTerminateDeleteThread(M2C_VFIELD(&D_00001F20, s32, 0x38)) < 0) {
+    if (sceKernelTerminateDeleteThread(D_00001F20.thread) < 0) {
         Kprintf((s32 *) str1, &D_00001B60);
     }
     if (sceKernelDeleteEventFlag(D_00001F20.evf) < 0) {
         Kprintf((s32 *) str2, &D_00001B60);
     }
-    if (sceKernelDeleteFpl((s32) D_00001F20.unk30) >= 0) {
+    if (sceKernelDeleteFpl(D_00001F20.fpl) >= 0) {
 
     } else {
         Kprintf((s32 *) str3, &D_00001B60);

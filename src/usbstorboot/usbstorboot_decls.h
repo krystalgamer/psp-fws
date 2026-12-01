@@ -6,14 +6,18 @@
 
 typedef struct {
     u32 unk0[5];
-    u32 flags;
-    u32 unk18[3];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    u32 unk30;
-    SceUID evf;
-    u8 unk38[0xC8];
+    u32 flags;          /* 0x14 */
+    u32 unk18[2];
+#if FW_VERSION == 100
+    u32 unk20_v100;
+#endif
+    s32 state;          /* 0x24 (1.02+: 0x20) */
+    s32 arg1;           /* 0x28 */
+    s32 arg0;           /* 0x2C */
+    SceUID fpl;         /* 0x30 */
+    SceUID evf;         /* 0x34 */
+    SceUID thread;      /* 0x38 */
+    u8 unk3C[0xC4];
 } SceUsbstorBoot;
 
 extern s32 D_00001B60;
