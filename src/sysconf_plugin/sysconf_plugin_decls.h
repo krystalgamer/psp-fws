@@ -272,6 +272,7 @@ struct VMap {
 #endif
 
 extern M2C_UNK D_000108D4;
+extern const char D_000110F4[];
 extern M2C_UNK D_00012708;
 extern s32 D_0001309C;
 extern M2C_UNK D_000130A0;
@@ -301,6 +302,8 @@ extern M2C_UNK D_0001AEE0;
 extern M2C_UNK D_0001AEFC;
 extern M2C_UNK D_0001B720;
 extern s32 D_0001B730;
+extern const char D_0001B938[];
+extern const char D_0001BB84[];
 extern s32 D_0001BEA0;
 extern s32 D_0001CC14;
 extern M2C_UNK D_0001CE90;
@@ -310,6 +313,7 @@ extern s32 D_0001EE04;
 extern M2C_UNK D_0001EF80;
 extern struct D_0001F31C_s D_0001F31C;
 extern void *D_0001F320;
+extern paf::View *D_0001F324;
 extern s32 D_0001F354;
 extern s32 D_0001F394;
 extern s32 D_0001F3DC;
@@ -505,6 +509,8 @@ void func_0000AA80(void);
 s32 func_0000ADCC(s32, s32);
 void func_0000AE48(void);
 void func_0000AE68(void);
+void func_0000B080(void);
+void func_0000B0A8(void);
 void func_0000B74C(void);
 void func_0000B79C(s32 arg0);
 s32 func_0000B82C(s32, s32);

@@ -729,7 +729,12 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_000114A8);
 #if FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_000116A8);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00011964);
+u32 func_00011964(u16 mode) {
+    if (mode & 0x10) {
+        return (mode & 0xE00) | 0x100;
+    }
+    return mode & 0xE00;
+}
 #endif
 
 #if FW_VERSION < 350
@@ -1355,9 +1360,13 @@ void func_0001A2E0(s32 *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION < 350
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0001A2FC);
+void func_0001A2FC(u8 *flags, u8 bits) {
+    *flags |= bits;
+}
 
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0001A30C);
+s32 func_0001A30C(s8 *flags, u8 bits) {
+    return (*flags & bits) != 0;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0001A320);
 #endif

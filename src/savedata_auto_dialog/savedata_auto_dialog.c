@@ -5035,7 +5035,12 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0001212C);
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0001232C);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000125E8);
+u32 func_000125E8(u16 mode) {
+    if (mode & 0x10) {
+        return (mode & 0xE00) | 0x100;
+    }
+    return mode & 0xE00;
+}
 #endif
 
 #if FW_VERSION < 350
@@ -5717,9 +5722,13 @@ void func_0000AC34(s32 *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION < 350
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000AC50);
+void func_0000AC50(u8 *flags, u8 bits) {
+    *flags |= bits;
+}
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000AC60);
+s32 func_0000AC60(s8 *flags, u8 bits) {
+    return (*flags & bits) != 0;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000AC74);
 #endif
@@ -9621,7 +9630,13 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000412DC);
 #endif
 
 #if FW_VERSION < 201 || (FW_VERSION >= 250 && FW_VERSION < 282)
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0001E584);
+void func_0001E584(void) {
+    func_ptr *p;
+
+    for (p = D_0001F564 - 1; *p != (func_ptr)-1; p--) {
+        (*p)();
+    }
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282

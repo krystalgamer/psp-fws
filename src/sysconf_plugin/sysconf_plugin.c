@@ -3976,9 +3976,21 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin", D_0001B9B0);
 INCLUDE_RODATA("nonmatchings/sysconf_plugin", D_0001B9CC);
 #endif
 
+#if FW_VERSION < 350
+void func_0000B080(void) {
+    D_0001F324->PlaySound("snd_decide");
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000B080);
+#endif
 
+#if FW_VERSION < 350
+void func_0000B0A8(void) {
+    D_0001F324->PlaySound("snd_cancel");
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000B0A8);
+#endif
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000B0D0);
 

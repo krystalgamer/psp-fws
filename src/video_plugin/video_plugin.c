@@ -1327,24 +1327,7 @@ void func_000014DC(s32 arg0, s32 arg1) {
     func_000018C8(arg0, arg1, var_v0);
 }
 
-#if FW_VERSION == 260 || FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/video_plugin", _ZN4VStraSERKS_);
-#else
-VStr &VStr::operator=(const VStr &o) {
-    if (this->buf != &PRX_ZERO) {
-        sce_paf_private_free2(this->buf);
-    }
-    if (o.len == 0) {
-        this->buf = &PRX_ZERO;
-        this->len = 0;
-    } else {
-        this->buf = (char *) sce_paf_private_malloc2(o.len + 1);
-        this->len = o.len;
-        sce_paf_private_memcpy(this->buf, o.buf, this->len + 1);
-    }
-    return *this;
-}
-#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 271
@@ -1910,7 +1893,7 @@ Str_00001A30::~Str_00001A30() {
     }
 }
 
-#if FW_VERSION == 260 || FW_VERSION == 271 || FW_VERSION == 282 || FW_VERSION == 300 || FW_VERSION == 301 || FW_VERSION == 302 || FW_VERSION == 303 || FW_VERSION == 310 || FW_VERSION == 311 || FW_VERSION == 330 || FW_VERSION == 340 || FW_VERSION == 350 || FW_VERSION == 351 || FW_VERSION == 352
+#if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/video_plugin", _ZN5VWStraSERKS_);
 #else
 VWStr &VWStr::operator=(const VWStr &o) {
@@ -1991,10 +1974,13 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00001AFC);
 
 #if FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin", func_00004DF0);
+#endif
 
-#if FW_VERSION == 260 || FW_VERSION == 271
+#if FW_VERSION == 260
 INCLUDE_ASM("nonmatchings/video_plugin", _ZN4VStraSERKS_);
-#else
+#endif
+
+#if FW_VERSION < 260
 VStr &VStr::operator=(const VStr &o) {
     if (this->buf != &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
@@ -2011,6 +1997,7 @@ VStr &VStr::operator=(const VStr &o) {
 }
 #endif
 
+#if FW_VERSION < 271
 void func_00004F3C(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
     ((paf::SurfaceRCPtr<Rc_00005294> *) arg0)->AddRef();
@@ -2033,10 +2020,11 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0000506C);
 INCLUDE_ASM("nonmatchings/video_plugin", func_00001B28);
 #endif
 
-#if FW_VERSION != 271
-#if FW_VERSION == 260 || FW_VERSION == 282 || FW_VERSION == 300 || FW_VERSION == 301 || FW_VERSION == 302 || FW_VERSION == 303 || FW_VERSION == 310 || FW_VERSION == 311 || FW_VERSION == 330 || FW_VERSION == 340 || FW_VERSION == 350 || FW_VERSION == 351 || FW_VERSION == 352
+#if FW_VERSION == 260 || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/video_plugin", _ZN4VStr6AssignEPKci);
-#else
+#endif
+
+#if FW_VERSION < 260
 VStr &VStr::Assign(const char *s, s32 n) {
     if (this->buf != &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
@@ -2052,7 +2040,6 @@ VStr &VStr::Assign(const char *s, s32 n) {
     this->len = 0;
     return *this;
 }
-#endif
 #endif
 
 #if FW_VERSION == 103
@@ -3214,7 +3201,9 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0000B58C);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin", func_0000B73C);
+void func_0000B73C(void) {
+
+}
 #endif
 
 #if FW_VERSION < 271
@@ -4095,7 +4084,9 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_000103BC);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/video_plugin", func_0000EDC0);
+u8 func_0000EDC0(void *arg0) {
+    return M2C_FIELD(arg0, u8 *, 0x34);
+}
 #endif
 
 #if FW_VERSION < 271
@@ -6202,10 +6193,13 @@ void func_000174A8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
+#endif
 
 #if FW_VERSION == 260
 INCLUDE_ASM("nonmatchings/video_plugin", _ZN13PArr_000174B88PushBackERKi);
-#else
+#endif
+
+#if FW_VERSION < 260
 void PArr_000174B8::PushBack(const s32 &v) {
     s32 *p;
     s32 n;
@@ -6222,6 +6216,7 @@ void PArr_000174B8::PushBack(const s32 &v) {
 }
 #endif
 
+#if FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin", func_0001752C);
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_00017618);
@@ -7473,7 +7468,9 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0002087C);
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/video_plugin", func_0001D748);
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_0001DB4C);
+void func_0001DB4C(s32 arg0) {
+    D_00045B88 = arg0;
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_0001DB58);
 #endif
@@ -8286,7 +8283,9 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0002087C);
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_0002091C);
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_00020A48);
+s32 func_00020A48(void) {
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 271

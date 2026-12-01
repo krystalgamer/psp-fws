@@ -555,6 +555,8 @@ public:
 
 typedef float f32;
 
+typedef void (*func_ptr)(void);
+
 #ifndef __cplusplus
 typedef struct Arr_00004210 Arr_00004210;
 typedef struct Arr_0000B438 Arr_0000B438;
@@ -757,6 +759,7 @@ extern s32 D_0001C284;
 extern s32 D_0001C288;
 extern s32 D_0001C670;
 extern s32 D_0001C6A4;
+extern func_ptr D_0001F564[];
 extern M2C_UNK D_0001F5F8;
 extern M2C_UNK D_0001F618;
 extern s32 D_0001F790;
@@ -780,6 +783,7 @@ extern s32 D_0001FF30;
 extern s32 D_0001FF44;
 extern s32 D_0001FFC8;
 extern M2C_UNK D_0001FFD8;
+extern M2C_UNK D_0001FFFC;
 extern s32 D_00020010;
 extern M2C_UNK D_000200B8;
 extern M2C_UNK D_000200D0;
@@ -1184,6 +1188,8 @@ s32 func_0000AAA4(void);
 s32 func_0000AAB0(void);
 void func_0000AC0C(s32 *arg0, s32 arg1, s32 arg2);
 void func_0000AC34(s32 *arg0, s32 arg1);
+void func_0000AC50(u8 *flags, u8 bits);
+s32 func_0000AC60(s8 *flags, u8 bits);
 void func_0000ACC8(void *arg0);
 void func_0000ACE0(void *arg0, s32 arg1, s32 arg2);
 void func_0000AD10(void);
@@ -1337,6 +1343,7 @@ void func_0001151C(s32 arg0);
 s32 func_00011710(void);
 void func_00011814(void);
 s32 func_00011AB8(s32, s32, s32, s32, s32);
+u32 func_000125E8(u16 mode);
 void func_000126B0(s32 *arg0);
 void func_0001270C(s32 arg0, s32 arg1);
 void func_00012720(void);
@@ -1461,6 +1468,7 @@ s32 func_0001D808(s32, s32);
 s32 func_0001D9B0(s32, s32);
 s32 func_0001D9F8(s32, s32);
 s32 func_0001DA40(s32, s32);
+void func_0001E584(void);
 M2C_UNK func_0001EB8C(...);
 s32 func_0001EF90(s32, s32);
 s32 func_00020138(s32, s32);
