@@ -6654,7 +6654,19 @@ INCLUDE_ASM("nonmatchings/umdman", func_00005E08);
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/umdman", func_00005EAC);
+s32 func_00005EAC(s32 n, void *reply, s32 a2) {
+    s32 ret;
+
+    *(u32 *)reply = 0;
+    ret = func_00007E18(n, a2);
+    if (ret != 0) {
+        sceAtaAhbEnableIntr(0x1330000);
+        return ret;
+    }
+    func_000087C4(reply);
+    sceAtaAhbEnableIntr(0x1330000);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 201
@@ -6825,7 +6837,33 @@ INCLUDE_ASM("nonmatchings/umdman", func_000092A4);
 INCLUDE_ASM("nonmatchings/umdman", func_000067F8);
 
 INCLUDE_ASM("nonmatchings/umdman", func_00006A84);
+#endif
 
+#if FW_VERSION == 151
+s32 func_00006B08(void) {
+    u8 buf[0x20];
+    u8 reply[0x10];
+    s32 ret;
+
+    sceSysregAtaBusClockEnable();
+    sceUmdManGetUmdDrive(0);
+    if (sceUmdManGetIntrStateFlag() & 4)
+        return 0x80211017;
+    func_0000763C(0xF0003);
+    ret = func_00008410(4, buf);
+    if (ret != 0)
+        return ret;
+    ret = func_0000625C(4, 8, buf);
+    if (ret != 0)
+        return ret;
+    ret = func_00005CE4(4);
+    if (ret != 0)
+        return ret;
+    return func_00005EAC(4, reply, 0);
+}
+#endif
+
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/umdman", func_00006B08);
 #endif
 
@@ -7800,9 +7838,26 @@ void func_00007CD0(void) {
 
 #if FW_VERSION != 150
 INCLUDE_ASM("nonmatchings/umdman", func_00007CF4);
+#endif
 
+#if FW_VERSION >= 151 && FW_VERSION < 201
+s32 func_00007DC0(void) {
+    func_000058D8();
+    func_00006CE0();
+    func_000058D8();
+    func_000076D4();
+    func_00007CF4(0xB0);
+    func_00005DCC(1, 1, 1, 1, 1, 1, 1, 1, 1, 1);
+    func_00007660();
+    return 0;
+}
+#endif
+
+#if FW_VERSION < 150 || FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/umdman", func_00007DC0);
+#endif
 
+#if FW_VERSION != 150
 s32 func_00007E38(s32 a, s32 b)
 {
     s32 *p = &D_00012D00;
