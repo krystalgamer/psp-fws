@@ -4,6 +4,10 @@
 #include "common.h"
 #include "vshmain_decls.h"
 
+/* the module's instance of the paf smart pointer for Rc_0000F510 (explicit specializations, defined below) */
+template <> void paf::SurfaceRCPtr<Rc_0000F510>::AddRef();
+template <> paf::SurfaceRCPtr<Rc_0000F510>::SurfaceRCPtr(Rc_0000F510 *p);
+
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/vshmain", func_00000000);
 #endif
@@ -9606,9 +9610,8 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00013AF4);
 #endif
 
 #if FW_VERSION < 201
-void func_0000F3F8(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
-    func_0000F510((s32) arg0);
+template <> paf::SurfaceRCPtr<Rc_0000F510>::SurfaceRCPtr(Rc_0000F510 *p) : ptr(p) {
+    AddRef();
 }
 
 INCLUDE_ASM("nonmatchings/vshmain", func_0000F418);
@@ -9651,7 +9654,11 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0001D9BC);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain", func_0000F510);
+template <> void paf::SurfaceRCPtr<Rc_0000F510>::AddRef() {
+    if (this->ptr != 0) {
+        this->ptr->refCount++;
+    }
+}
 #endif
 
 #if FW_VERSION >= 102

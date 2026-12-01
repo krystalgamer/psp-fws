@@ -216,6 +216,15 @@ struct D_00030398_s {
 #endif
 
 #ifdef __cplusplus
+/* a reference-counted object held by paf::SurfaceRCPtr (real class unknown; AddRef func_0000F510) */
+class Rc_0000F510 {
+public:
+    virtual ~Rc_0000F510();
+    s32 refCount;
+};
+#endif
+
+#ifdef __cplusplus
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
 class Str_00003E3C {
 public:
@@ -629,6 +638,7 @@ typedef struct PageManager PageManager;
 typedef struct PhHandler PhHandler;
 typedef struct PhList PhList;
 typedef struct PhXmBar PhXmBar;
+typedef struct Rc_0000F510 Rc_0000F510;
 typedef struct Str_00003E3C Str_00003E3C;
 typedef struct Str_0000F020 Str_0000F020;
 typedef struct VList VList;
@@ -663,6 +673,9 @@ struct PhList {
     void *vptr;
 };
 struct PhXmBar {
+    void *vptr;
+};
+struct Rc_0000F510 {
     void *vptr;
 };
 struct Str_00003E3C {
