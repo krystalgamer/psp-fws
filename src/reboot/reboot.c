@@ -292,7 +292,12 @@ s32 func_00001AE0(void) {
     return 0x80020001;
 }
 #else
-INCLUDE_ASM("nonmatchings/reboot", func_00001C34);
+s32 func_00001C34(s32 a0, s32 a1, s32 a2) {
+    if (D_00017138 != NULL) {
+        return ((s32 (*)(s32, s32, s32))D_00017138)(a0, a1, a2);
+    }
+    return 0x80020001;
+}
 #endif
 
 s32 func_00001C64(s32 arg0) {

@@ -30,9 +30,29 @@ s32 func_00001D68(s32 arg0) {
     return var_v0;
 }
 #else
-INCLUDE_ASM("nonmatchings/reboot_002D0C", func_00002D2C);
+static inline s32 ctype_of(s32 c) {
+    return D_00016DF1[c];
+}
 
-INCLUDE_ASM("nonmatchings/reboot_002D0C", func_00002D50);
+s32 func_00002D2C(s32 arg0) {
+    s32 var_v0;
+
+    var_v0 = arg0;
+    if (ctype_of(arg0) & 2) {
+        var_v0 = (arg0 & 0xFF) - 0x20;
+    }
+    return var_v0;
+}
+
+s32 func_00002D50(s32 arg0) {
+    s32 var_v0;
+
+    var_v0 = arg0;
+    if (ctype_of(arg0) & 1) {
+        var_v0 = (arg0 & 0xFF) + 0x20;
+    }
+    return var_v0;
+}
 #endif
 
 s32 look_ctype_table(s32 c) {
