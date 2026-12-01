@@ -10,6 +10,8 @@ void operator delete(void *) throw() __asm__("scePaf_6261C0A5");
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
+template <> paf::SurfaceRCPtr<Rc_000202B8> &paf::SurfaceRCPtr<Rc_000202B8>::operator=(Rc_000202B8 *p);
+
 /* the module's instance of the paf smart pointer for Rc_000202B8 (explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<Rc_000202B8>::AddRef();
 template <> paf::SurfaceRCPtr<Rc_000202B8>::SurfaceRCPtr(Rc_000202B8 *p);
@@ -1328,7 +1330,16 @@ template <> paf::SurfaceRCPtr<Rc_000202B8>::SurfaceRCPtr(Rc_000202B8 *p) : ptr(p
     AddRef();
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00020240);
+template <> paf::SurfaceRCPtr<Rc_000202B8> &paf::SurfaceRCPtr<Rc_000202B8>::operator=(Rc_000202B8 *p) {
+    if (this->ptr != p) {
+        if (this->ptr != 0 && --this->ptr->refCount <= 0) {
+            delete this->ptr;
+        }
+        this->ptr = p;
+        AddRef();
+    }
+    return *this;
+}
 
 template <> void paf::SurfaceRCPtr<Rc_000202B8>::AddRef() {
     if (this->ptr != 0) {
