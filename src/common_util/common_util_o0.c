@@ -21,7 +21,27 @@ INCLUDE_ASM("nonmatchings/common_util_o0", func_00001FB8);
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00001FFC);
+#endif
 
+#if FW_VERSION == 100
+void func_000024F8(void *arg0) {
+    u32 sp4;
+    u32 sp8;
+    void *spC;
+    u32 sp10;
+    for (sp4 = 0; sp4 < (u32) LE32(LE32(arg0, 0x4), 0x10); sp4 += 1) {
+        sp8 = (LE32(arg0, 0x8)) + (sp4 * 0x10);
+        if (!((LE32(arg0, 0x0)) & 2)) {
+            spC = arg0;
+            sp10 = (LE32(spC, 0x34)) + (sp4 * 0x10);
+            LE32(sp10, 0x4) = (LE32(spC, 0x38)) + (sp4 << 5);
+            LE32(sp10, 0x0) = sp8;
+        }
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_000024F8);
 #endif
 
@@ -86,7 +106,54 @@ INCLUDE_ASM("nonmatchings/common_util_o0", sceSystemFileLoadAll);
 INCLUDE_ASM("nonmatchings/common_util_o0", sceSystemFileLoadAll2);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+s32 func_00004514(void *arg0, void *arg1, s32 arg2, u32 arg3) {
+    void *sp10;
+    void *sp14;
+    void *sp18;
+    void *sp1C;
+    s32 sp20;
+    sp10 = arg0;
+    if (arg0 == NULL) {
+        sp20 = 0x80120000;
+        sp20 |= 0x3;
+    } else if (arg1 == NULL) {
+        sp20 = 0x80120000;
+        sp20 |= 0x3;
+    } else if (!((LE32(sp10, 0x0) & 1) == 0)) {
+        sp20 = 0x80120000;
+        sp20 |= 0x3;
+    } else {
+        if ((LE32(sp10, 0x0)) & 2) {
+            sp14 = sp10;
+            sp18 = arg1;
+            if ((u32) (LE32(sp18, 0x8)) < arg3) {
+                sp20 = 0x80120000;
+                sp20 |= 0x3;
+                goto end;
+            }
+            sp1C = (void *) ((LE32(sp14, 0x10)) + (LE32(sp18, 0xC)));
+            func_00007AF4((u8 *) sp1C, (u8 *) arg2, arg3);
+            LE32(sp18, 0x4) = arg3;
+        } else {
+            sp1C = arg1;
+            if ((u32) (LE32(LE32(sp1C, 0x0), 0x8)) < arg3) {
+                sp20 = 0x80120000;
+                sp20 |= 0x3;
+                goto end;
+            }
+            func_00007AF4((u8 *) (LE32(sp1C, 0x8)), (u8 *) arg2, arg3);
+            LE32(LE32(sp1C, 0x0), 0x4) = arg3;
+            LE32(sp1C, 0xC) |= 1;
+        }
+        sp20 = 0;
+    }
+end:
+    return sp20;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00004514);
 #endif
 
@@ -375,11 +442,45 @@ s32 func_00006964(void *arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00006964);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+s32 func_00006A68(void *arg0) {
+    u32 sp4;
+    s32 sp8;
+    if ((u32) LE32(arg0, 0x14) >= (u32) LE32(arg0, 0x10)) {
+        sp8 = LE32(arg0, 0x34);
+        for (sp4 = 0; (u32) LE32(arg0, 0x10) > sp4; sp4 += 1, sp8 += 0x10) {
+            if (LE32(sp8, 0x0) == 0) {
+                return sp8;
+            }
+        }
+        return 0;
+    }
+    return LE32(arg0, 0x34) + LE32(arg0, 0x14)++ * 16;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00006A68);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+s32 func_00006CE0(void *arg0) {
+    u32 sp4;
+    s32 sp8;
+    if ((u32) LE32(arg0, 0x18) >= (u32) LE32(arg0, 0x10)) {
+        sp8 = LE32(arg0, 0x8);
+        for (sp4 = 0; (u32) LE32(arg0, 0x10) > sp4; sp4 += 1, sp8 += 0x10) {
+            if (LE16(sp8, 0x0) == 0xFFFF) {
+                return sp8;
+            }
+        }
+        return 0;
+    }
+    return LE32(arg0, 0x8) + LE32(arg0, 0x18)++ * 16;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00006CE0);
 #endif
 
@@ -408,7 +509,37 @@ s32 func_00006F48(void *arg0) {
 INCLUDE_ASM("nonmatchings/common_util_o0", func_00006F48);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+s32 func_0000719C(void *arg0, void *arg1, u32 arg2) {
+    void *spC;
+    s32 sp10;
+    if (arg0 == NULL) {
+        sp10 = 0x80120000;
+        sp10 |= 0x3;
+    } else if (arg1 == NULL) {
+        sp10 = 0x80120000;
+        sp10 |= 0x3;
+    } else {
+        if ((LE32(arg0, 0x0)) & 2) {
+            spC = arg1;
+            LE32(spC, 0x4) = arg2;
+        } else {
+            spC = arg1;
+            if ((LE32(spC, 0x0)) == 0) {
+                sp10 = 0x80120000;
+                sp10 |= 0x3;
+                goto end;
+            }
+            LE32(LE32(spC, 0x0), 0x4) = arg2;
+        }
+        sp10 = 0;
+    }
+end:
+    return sp10;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_0000719C);
 #endif
 
