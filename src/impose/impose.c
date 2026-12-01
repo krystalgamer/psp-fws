@@ -165,7 +165,25 @@ INCLUDE_ASM("nonmatchings/impose", func_00000594);
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/impose", func_00000590);
+s32 func_00000590(void)
+{
+    u32 fl;
+    s32 idx = -1;
+
+    if (G_IMPOSE->unkA0 != 0)
+        return -1;
+    fl = G_IMPOSE->unk58;
+    if (!(fl & 2))
+        return 0x80000105;
+    if (fl & 0x10)
+        idx = 0;
+    else if (fl & 0x40)
+        idx = 1;
+    if (idx == -1)
+        return -1;
+    ((void (*)(void))G_IMPOSE->unkF0[idx])();
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -1115,13 +1133,7 @@ s32 sceImposeGetStatus(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-s32 sceImposeGetStatus(void) {
-    return G_IMPOSE->unk58;
-}
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 s32 sceImposeGetStatus(void) {
     return G_IMPOSE->unk58;
 }
@@ -1147,17 +1159,7 @@ s32 sceImposeChanges(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-s32 sceImposeChanges(void) {
-    s32 temp_v0;
-
-    temp_v0 = G_IMPOSE->unk70;
-    G_IMPOSE->unk70 = 0;
-    return temp_v0;
-}
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 s32 sceImposeChanges(void) {
     s32 temp_v0;
 
@@ -1606,7 +1608,9 @@ s32 sceAudioRoutingGetVolumeMode(void) {
 
 #if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/impose", D_0000F36C);
-#elif FW_VERSION >= 150
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_00002378(u32 id)
 {
     struct {
@@ -1722,7 +1726,9 @@ s32 func_00002378(u32 id)
     }
     return value;
 }
-#else
+#endif
+
+#if FW_VERSION < 150
 s32 func_00002378(u32 id)
 {
     struct {
@@ -2322,11 +2328,9 @@ INCLUDE_RODATA("nonmatchings/impose", D_0000F2D0);
 INCLUDE_RODATA("nonmatchings/impose", D_0000F0D0);
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_RODATA("nonmatchings/impose", D_000061B4);
 #endif
-
-
 
 #if FW_VERSION >= 282
 INCLUDE_RODATA("nonmatchings/impose", D_0000F490);
