@@ -34,7 +34,25 @@ INCLUDE_RODATA("nonmatchings/reboot", D_0001479C);
 #endif
 
 #if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/reboot", func_0000015C);
+/* FlashInitialize; its strings are the INCLUDE_RODATA blobs above */
+#if FW_VERSION == 150
+extern const char D_000146A4[];
+extern const char D_000146CC[];
+#else
+extern const char D_00014764[];
+extern const char D_0001478C[];
+#endif
+s32 func_0000015C(void) {
+    if (func_00006FA4(0) < 0) {
+#if FW_VERSION == 150
+        Kprintf(D_000146A4, D_000146CC);
+#else
+        Kprintf(D_00014764, D_0001478C);
+#endif
+        return 0x80020001;
+    }
+    return 0;
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/reboot", sceKernelReboot);
