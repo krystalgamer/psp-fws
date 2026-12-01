@@ -288,7 +288,8 @@ def one(a, cfile, decls, keep_proto=False, exclude=frozenset()):
         print("\n".join((errs or out.splitlines())[-15:]))
         propose_calls(a, name, cfile, vers_s)
         return None
-    if drop:
+    # HAND_ONLY_VER=1: the C only for the verified versions; the entry's other versions keep the asm
+    if drop or os.environ.get("HAND_ONLY_VER") == "1":
         ents = FM.parse(orig[f], fv)
         ks = [i for i, e in enumerate(ents) if e.kind == "asm" and e.name == name and e.vers]
         for i in reversed(ks):
