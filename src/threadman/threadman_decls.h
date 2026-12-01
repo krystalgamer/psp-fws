@@ -32,10 +32,17 @@ typedef struct SceSysmemUidCB {
 typedef struct SceMsgPipe {
     s32 unk0;
     s32 unk4; /* 0x04: who waits: 1 = senders, 2 = receivers, 0 = nobody */
-    u8 unk8[0x14 - 0x8];
+    u8 *buf; /* 0x08 */
+    u8 *writePtr; /* 0x0C */
+    u8 *readPtr; /* 0x10 */
     s32 bufSize; /* 0x14 */
     s32 usedSize; /* 0x18 */
 } SceMsgPipe;
+
+typedef struct SceMbxMsgPacket {
+    struct SceMbxMsgPacket *next;
+    u8 msgPriority; /* 0x04 */
+} SceMbxMsgPacket;
 
 struct Unk_func_00000448_temp_s0 {
     struct Unk_func_00000448_temp_s0 *unk0;
@@ -399,6 +406,7 @@ typedef struct SceMbx {
     void **lastMessage; /* 0x08: messages form a ring; lastMessage[0] is the first */
 } SceMbx;
 
+struct SceThreadContext;
 /* saved state of the syscall the thread is in (partial) */
 typedef struct SceThreadSyscallFrame {
     u8 unk0[0xC];
@@ -448,7 +456,7 @@ typedef struct SceThread {
     s32 intrPreemptCount; /* 0xE8 */
     s32 threadPreemptCount; /* 0xEC */
     s32 releaseCount; /* 0xF0 */
-    u8 unkF4[0xF8 - 0xF4];
+    struct SceThreadContext *context; /* 0xF4: saved register context */
     void *callbackContext; /* 0xF8: saved context to return to after a callback */
     u8 unkFC[0x100 - 0xFC];
     SceThreadSyscallFrame *unk100; /* 0x100 */
@@ -492,6 +500,13 @@ typedef s32 (*SceThreadmanLogHandler)(s32 id, void *ra, s32 nargs, ...);
 #endif
 
 /* the thread manager state (1.00: 0x6F4 bytes at 0x15518) */
+/* block of UIDs to delete later (cleaner thread), 0x28 bytes */
+typedef struct SceDeferredDelete {
+    struct SceDeferredDelete *next;
+    SceUID uids[8]; /* 0x04 */
+    s32 count; /* 0x24 */
+} SceDeferredDelete;
+
 typedef struct SceThreadmanInfo {
     SceThread *currentThread; /* 0x000 */
     SceThread *nextThread; /* 0x004 */
@@ -508,7 +523,8 @@ typedef struct SceThreadmanInfo {
     SceUID unk440; /* 0x440: the alarm whose handler is running */
     u8 unk444[0x584 - 0x444];
     SceThread *idleThread; /* 0x584 */
-    u8 unk588[0x5B8 - 0x588];
+    u8 unk588[0x590 - 0x588];
+    SceDeferredDelete deferredDelete; /* 0x590: UIDs the cleaner thread deletes */
     s32 unk5B8; /* 0x5B8: number of free Delay uids in unk5C4 */
     SceThreadQueue timers; /* 0x5BC: active SceTimers, by time */
     SceThreadQueue unk5C4; /* 0x5C4: free Delay uids */

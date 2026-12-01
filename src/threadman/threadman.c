@@ -7232,7 +7232,33 @@ INCLUDE_ASM("nonmatchings/threadman", func_0001335C);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/threadman", func_0000EE3C);
+void func_0000EE3C(void)
+{
+    SceDeferredDelete *node;
+    SceDeferredDelete *done;
+    s32 i;
+    s32 ret;
+
+    while (1) {
+        node = &g_threadmanInfo.deferredDelete;
+        do {
+            for (i = 0; i < node->count; i++) {
+                ret = sceKernelDeleteUID(node->uids[i]);
+                if (ret != 0)
+                    Kprintf("cleanerthread: UID 0x%x delete failure (error 0x%x)\n", node->uids[i], ret);
+            }
+            done = node;
+            done->count = 0;
+            node = node->next;
+            done->next = NULL;
+            if (done != &g_threadmanInfo.deferredDelete)
+                sceKernelFreeHeapMemory(g_threadmanInfo.heapId, done);
+        } while (node != NULL);
+        g_threadmanInfo.currentThread->status = 4;
+        g_threadmanInfo.nextThread = NULL;
+        func_000007F4(1, 1);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/threadman", deleteUIDDeferred);
 
