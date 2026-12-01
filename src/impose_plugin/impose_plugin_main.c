@@ -184,6 +184,7 @@ INCLUDE_RODATA("nonmatchings/impose_plugin_main", D_0000145C);
 
 #if FW_VERSION == 100
 // symbol: func_000001A4
+
 void func_000001A4(void) {
     s32 vol;
     s32 rest;
@@ -597,7 +598,30 @@ INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000CE0);
 
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000E6C);
 
+#if FW_VERSION == 100
+// symbol: func_00000ED0
+void func_00000ED0(void) {
+    paf::PhWidget *w1378;
+    paf::PhWidget *w1398;
+    paf::PhWidget *w1380;
+    paf::PhWidget *w138C;
+
+    vshImposeChanges();
+    D_000014CC->PageOpen(D_0000145C, 0, 0);
+    ((paf::PhWidget *) D_000014CC->PageRoot(D_0000145C))->SetInterval(100, 33.3333f, (ImposeTimerCB) func_00000924, NULL);
+    w1378 = (paf::PhWidget *) D_000014CC->FindWidget(D_00001378);
+    w1398 = (paf::PhWidget *) D_000014CC->FindWidget(D_00001398);
+    w1380 = (paf::PhWidget *) D_000014CC->FindWidget(D_00001380);
+    w138C = (paf::PhWidget *) D_000014CC->FindWidget(D_0000138C);
+    w1380->vfunc6C(8, 0x20);
+    w138C->vfunc6C(8, 0x20);
+    ((ImposeTimerCB) func_0000015C)(w1378, NULL, 0, NULL);
+    ((ImposeTimerCB) func_00000180)(w1398, NULL, 0, NULL);
+    func_000006B8();
+}
+#else
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000ED0);
+#endif
 
 #if FW_VERSION < 282
 void func_00000D64(void) {
