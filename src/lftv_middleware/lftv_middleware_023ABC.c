@@ -301,6 +301,8 @@ INCLUDE_RODATA("nonmatchings/lftv_middleware_023ABC", D_000555D0);
 
 INCLUDE_RODATA("nonmatchings/lftv_middleware_023ABC", D_000555E0);
 
+__asm__(".globl _ZTV14Class_000555E0\n_ZTV14Class_000555E0 = D_000555E0 - 8\n");
+
 INCLUDE_RODATA("nonmatchings/lftv_middleware_023ABC", D_00055600);
 
 INCLUDE_RODATA("nonmatchings/lftv_middleware_023ABC", D_00055604);
@@ -370,6 +372,8 @@ INCLUDE_RODATA("nonmatchings/lftv_middleware_023ABC", D_00055710);
 INCLUDE_RODATA("nonmatchings/lftv_middleware_023ABC", D_0005571C);
 
 INCLUDE_RODATA("nonmatchings/lftv_middleware_023ABC", D_00055728);
+
+__asm__(".globl _ZTV14Class_00055728\n_ZTV14Class_00055728 = D_00055728 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/lftv_middleware_023ABC", D_00055750);
 
@@ -551,9 +555,9 @@ Class_00055948::~Class_00055948() {
 }
 
 #if FW_VERSION < 352
-void func_00027CD0(s32 **arg0) {
-    *arg0 = &D_00055948;
-    operator delete((void *) (arg0));
+Class_00055948::Class_00055948() {
+    operator delete((void *) (this));
+
 }
 #else
 void func_00027CD0(s32 **arg0) {

@@ -148,6 +148,8 @@ s32 func_000340B0(void) {
 
 INCLUDE_RODATA("nonmatchings/lftv_middleware_033A00", D_000562B8);
 
+__asm__(".globl _ZTV14Class_000562B8\n_ZTV14Class_000562B8 = D_000562B8 - 8\n");
+
 INCLUDE_ASM("nonmatchings/lftv_middleware_033A00", func_000340D8);
 
 #if FW_VERSION != 303

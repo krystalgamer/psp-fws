@@ -1571,10 +1571,7 @@ void func_000467A8(s32 **arg0) {
     scePaf_6261C0A5(arg0);
 }
 #else
-void func_000467A8(s32 **arg0) {
-    *arg0 = &D_00056D30;
-    _ZN14Class_00056D48D2Ev(arg0);
-    operator delete((void *) (arg0));
+Class_00056D30::~Class_00056D30() {
 }
 #endif
 
@@ -1657,6 +1654,10 @@ INCLUDE_RODATA("nonmatchings/lftv_middleware_03D910", D_00056D00);
 #endif
 
 INCLUDE_RODATA("nonmatchings/lftv_middleware_03D910", D_00056D30);
+
+#if FW_VERSION < 352
+__asm__(".globl _ZTV14Class_00056D30\n_ZTV14Class_00056D30 = D_00056D30 - 8\n");
+#endif
 
 INCLUDE_RODATA("nonmatchings/lftv_middleware_03D910", D_00056D48);
 
