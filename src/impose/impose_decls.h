@@ -118,6 +118,7 @@ extern M2C_UNK D_0001864C; /* SceSysEventHandler */
 
 void func_00000000(u32 arg0);
 s32 func_00000028(s32 arg0);
+s32 func_00000120(s32 arg0);
 #if FW_VERSION == 352
 s32 func_000001FC(s32);
 #endif
@@ -133,6 +134,7 @@ void func_00001EC0(u32 flags, s32 reset);
 #if FW_VERSION == 352
 void func_00001F2C(void);
 #endif
+void func_00002208(u32 flags, s32 reset);
 s32 func_000025F0(s32);
 void func_00002B54(s32 arg0);
 void func_00002BB4(s32 arg0);
