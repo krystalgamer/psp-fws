@@ -4,6 +4,8 @@
 #include "common.h"
 #include "osk_plugin_decls.h"
 
+template <> paf::SurfaceRCPtr<Rc_00005664> &paf::SurfaceRCPtr<Rc_00005664>::operator=(Rc_00005664 *p);
+
 /* the module's instance of the paf smart pointer for Rc_00005664 (explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<Rc_00005664>::AddRef();
 
@@ -2804,7 +2806,16 @@ void func_0000547C(s32 *arg0, s32 *arg1) {
 #endif
 
 #if FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/osk_plugin", func_0000549C);
+template <> paf::SurfaceRCPtr<Rc_00005664> &paf::SurfaceRCPtr<Rc_00005664>::operator=(Rc_00005664 *p) {
+    if (this->ptr != p) {
+        if (this->ptr != 0 && --this->ptr->refCount <= 0) {
+            delete this->ptr;
+        }
+        this->ptr = p;
+        AddRef();
+    }
+    return *this;
+}
 
 VWStr &VWStr::operator=(const VWStr &o) {
     if (this->buf != (u16 *) &PRX_ZERO) {
