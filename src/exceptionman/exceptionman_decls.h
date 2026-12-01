@@ -18,7 +18,7 @@ typedef struct {
 } SceExceptions;
 typedef char chk_SceExceptions[(sizeof(SceExceptions) == 0x208) ? 1 : -1];
 
-extern void *D_00002148[]; /* NMI handlers */
+extern void *g_nmiHandlers[]; /* NMI handlers */
 extern s32 D_00002400;
 extern SceExceptions ExcepManCB;
 extern char func_000006F8[];

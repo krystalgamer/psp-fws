@@ -27,3 +27,4 @@ func_00000C80 = 0x000008B8; // type:func
 func_00000CB0 = 0x000008E8; // type:func
 // shared names (tools/add_version.py) end
 ExcepManCB = 0x00001F40; // size:0x208
+g_nmiHandlers = 0x00002148; // size:0x28

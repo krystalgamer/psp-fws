@@ -1301,6 +1301,17 @@ s32 func_00002AC8(void)
     g_Vblank.vblankStart = b;
     return 0;
 }
+#elif FW_VERSION < 201
+s32 func_00002AC8(void)
+{
+    s32 a, b, c;
+
+    sceLcdcInsertDisplay_default(&a, 0, &b, &c);
+    g_Vblank.unkC = a;
+    g_Vblank.hcountPerFrame = c;
+    g_Vblank.vblankStart = b;
+    return 0;
+}
 #else
 INCLUDE_ASM("nonmatchings/display", func_00002AC8);
 #endif
