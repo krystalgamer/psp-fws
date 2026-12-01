@@ -816,7 +816,7 @@
   "Unk_vt_func_0001D0D8_temp_v0": "struct Unk_vt_func_0001D0D8_temp_v0 {\n    u8 pad0[0xBC];\n    M2C_UNK (*unkBC)(void **, M2C_UNK, M2C_UNK);\n};",
   "Unk_vt_func_00024C4C_arg1": "struct Unk_vt_func_00024C4C_arg1 {\n    u8 pad0[0x10];\n    s32 (*unk10)(void **);\n};",
   "Unk_vt_func_0002550C_arg1": "struct Unk_vt_func_0002550C_arg1 {\n    u8 pad0[0x10];\n    s32 (*unk10)(void **);\n};",
-  "VStr": "#ifdef __cplusplus\n/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */\nclass VStr {\npublic:\n    char *buf;\n    s32 len;\n    VStr &operator=(const VStr &o);\n};\n#endif",
+  "VStr": "#ifdef __cplusplus\n/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */\nclass VStr {\npublic:\n    char *buf;\n    s32 len;\n    VStr &operator=(const VStr &o);\n    VStr &Append(const char *s, s32 n);\n};\n#endif",
   "VWStr": "#ifdef __cplusplus\n/* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */\nclass VWStr {\npublic:\n    u16 *buf;\n    s32 len;\n    VWStr &operator=(const VWStr &o);\n};\n#endif",
   "hand_func_00000724": "typedef float f32;",
   "hand_func_0002D1F0": "typedef void (*func_ptr)(void);"

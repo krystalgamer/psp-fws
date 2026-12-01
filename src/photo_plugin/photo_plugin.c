@@ -1158,7 +1158,20 @@ VStr &VStr::operator=(const VStr &o) {
     return *this;
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00003B74);
+VStr &VStr::Append(const char *s, s32 n) {
+    char *p = (char *) sce_paf_private_malloc2(this->len + n + 1);
+    s32 newLen = this->len + n;
+
+    sce_paf_private_memcpy(p, (void *) this->buf, this->len);
+    sce_paf_private_memcpy(p + this->len, (void *) s, n);
+    p[this->len + n] = 0;
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    this->buf = p;
+    this->len = newLen;
+    return *this;
+}
 
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/photo_plugin", func_0000394C);
