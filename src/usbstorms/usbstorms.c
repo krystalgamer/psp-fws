@@ -543,7 +543,21 @@ INCLUDE_ASM("nonmatchings/usbstorms", func_00001E38);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/usbstorms", func_00002030);
+s32 func_00002030(u32 ev, s32 arg)
+{
+    switch (ev) {
+    case 1:
+        D_00002D20.unk4 = arg;
+        func_00002138();
+        break;
+    case 2:
+        D_00002D20.unk4 = 0;
+        break;
+    case 3:
+        break;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201

@@ -390,13 +390,44 @@ INCLUDE_RODATA("nonmatchings/umdman", D_00010860);
 
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManGetDiscInfo4VSH);
+
+s32 module_start(SceSize args, void *argp)
+{
+    s32 ret;
+
+    if (sceKernelDipswAll() & 0x10000) {
+        ret = sceUmdManInit(0xC0);
+        if (ret != 0) {
+            Kprintf("ERROR: UmdMan Initialize Error [%x]!!\n", ret);
+            return 1;
+        }
+    } else {
+        ret = sceUmdManInit(0xB0);
+        if (ret != 0) {
+            Kprintf("ERROR: UmdMan Initialize Error [%x]!!\n", ret);
+            return 1;
+        }
+        sceUmdEnableUMDDetectIntr();
+    }
+    sceAta_driver_4222D6F3();
+    if (sceUmdManCreateStateManThread() != 0) {
+        func_00001A44();
+        sceUmdManGpioIntrStop();
+        func_0000C2C8();
+        func_00007B94();
+        sceUmdManPowerOnOff(0, 0);
+        sceUmdManDeleteStateManThread();
+        D_0000E950 = 0;
+        return 1;
+    }
+    D_0000E940 = 0;
+    return 0;
+}
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION >= 150
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/umdman", module_start);
-#endif
-
-#if FW_VERSION < 150
+#else
 INCLUDE_ASM("nonmatchings/umdman", func_000012D4);
 #endif
 

@@ -144,7 +144,9 @@ def main():
         starts = []
         for name, cflags in cut_list:
             # definitions start at column 0 (an indented `... f(...) {` is a call in a loop/if header)
-            idx = next(i for i, l in enumerate(lines) if f", {name});" in l or re.match(rf"^\w[^;]*\b{name}\([^;{{]*\)\s*\{{$", l))
+            # (`{` on the definition line or alone on the next one)
+            idx = next(i for i, l in enumerate(lines) if f", {name});" in l or re.match(rf"^\w[^;]*\b{name}\([^;{{]*\)\s*\{{$", l)
+                       or (re.match(rf"^\w[^;]*\b{name}\([^;{{]*\)\s*$", l) and i + 1 < len(lines) and lines[i + 1].startswith("{")))
             starts.append((idx, name, cflags))
         starts.sort()
         pieces = []

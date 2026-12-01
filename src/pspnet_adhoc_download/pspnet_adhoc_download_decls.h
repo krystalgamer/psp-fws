@@ -28,8 +28,26 @@
 #define LIBSYM_memset
 #endif
 
+typedef struct {
+    s32 state;        /* 0x00 */
+    s32 unk4;
+    void *buf;        /* 0x08 */
+    s32 unkC;
+    s32 unk10;
+    s32 matchingId;   /* 0x14 */
+    s32 unk18;
+    s32 sock;         /* 0x1C */
+    s32 unk20;
+    u16 unk24;
+} SceDlCtx;
+
 extern s32 D_00002390;
+extern SceDlCtx *D_00002394;
+extern s32 D_000023C0;
+extern SceDlCtx *D_000023C4;
+extern s32 D_000023C8;
 extern s32 D_000023FC;
+extern void *D_00003D64;
 extern s32 D_00003D90;
 
 #if FW_VERSION == 100
@@ -51,8 +69,11 @@ s32 module_stop(void);
 #if FW_VERSION == 100
 s32 sceKernelCreateVpl(void *, s32, u32, u32, void *);
 #endif
+s32 sceKernelDeleteSema(s32 id);
 s32 sceKernelDeleteVpl(s32);
 s32 sceKernelFreeVpl(s32, void *);
 s32 sceNetAdhocDownloadInitServer(s32 arg0);
+s32 sceNetAdhocMatchingDelete(s32 id);
+s32 sceNetAdhocSetSocketAlert(s32 id, s32 flag);
 
 #endif

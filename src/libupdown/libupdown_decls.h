@@ -62,6 +62,7 @@ typedef struct { s32 idx; u32 state[624]; } UpdMt;
 
 extern UpdMt D_000030D4;
 extern u8 D_000037B8;
+extern const char D_000037C0[];
 extern s32 D_000037C1;
 extern s32 D_00003854;
 extern M2C_UNK D_00003A98;

@@ -3,6 +3,7 @@
 /* cflags[152,250]: -O2 -frename-registers */
 /* cflags[100,102,103]: -O2 -frename-registers */
 #include "common.h"
+#include "k1.h"
 #include "usbstorboot_decls.h"
 
 s32 func_00000000(void) {
@@ -31,25 +32,25 @@ s32 func_0000005C(void) {
 INCLUDE_ASM("nonmatchings/usbstorboot", func_0000005C);
 #endif
 
-#if FW_VERSION == 100
 void func_000000B4(s32 a, s32 b) {
-    D_00001F20.unk24 = 1;
-    D_00001F20.unk28 = b;
-    D_00001F20.unk2C = a;
+    D_00001F20.state = 1;
+    D_00001F20.arg1 = b;
+    D_00001F20.arg0 = a;
     sceKernelClearEventFlag(D_00001F20.evf, ~2);
     sceKernelSetEventFlag(D_00001F20.evf, 1);
 }
-#else
-void func_000000B4(s32 a, s32 b) {
-    D_00001F20.unk18[2] = 1;
-    D_00001F20.unk24 = b;
-    D_00001F20.unk28 = a;
-    sceKernelClearEventFlag((s32) D_00001F20.unk30, -3U);
-    sceKernelSetEventFlag((s32) D_00001F20.unk30, 1U);
-}
-#endif
 
-INCLUDE_ASM("nonmatchings/usbstorboot", func_00000108);
+s32 func_00000108(void)
+{
+    if (D_00001F20.state > 0) {
+        if (sceKernelWaitEventFlag(D_00001F20.evf, 2, 0x21, NULL, NULL) < 0)
+            return 0x80243101;
+        if (D_00001F20.state < 0)
+            return 0x80243101;
+    }
+    D_00001F20.state = 0;
+    return 0;
+}
 
 #if FW_VERSION == 352
 INCLUDE_RODATA("nonmatchings/usbstorboot", D_00003380);
@@ -103,7 +104,30 @@ INCLUDE_RODATA("nonmatchings/usbstorboot", D_00003560);
 
 INCLUDE_ASM("nonmatchings/usbstorboot", func_00000180);
 
+#if FW_VERSION < 282
+s32 func_00000530(u32 ev)
+{
+    switch (ev) {
+    case 1:
+        D_00001F20.unk0[0] = 1;
+        D_00001F20.status = 2;
+        D_00001F20.flags = 0;
+        D_00001F20.unk0[4] = 0;
+        D_00001F20.unk0[3] = 0;
+        break;
+    case 2:
+        if (D_00001F20.flags & 0x10)
+            sceKernelSetEventFlag(D_00001F20.evf, 4);
+        D_00001F20.unk0[0] = 0;
+        break;
+    case 3:
+        break;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstorboot", func_00000530);
+#endif
 
 INCLUDE_ASM("nonmatchings/usbstorboot", func_000005B8);
 
@@ -124,13 +148,13 @@ s32 func_000007B0(void) {
     static const char str1[] = "%serror - cannot delete thread\n";
     static const char str2[] = "%serror - cannot delete event flag\n";
     static const char str3[] = "%serror - cannot delete fpl\n";
-    if (sceKernelTerminateDeleteThread(M2C_VFIELD(&D_00001F20, s32, 0x38)) < 0) {
+    if (sceKernelTerminateDeleteThread(D_00001F20.thread) < 0) {
         Kprintf((s32 *) str1, &D_00001B60);
     }
     if (sceKernelDeleteEventFlag(D_00001F20.evf) < 0) {
         Kprintf((s32 *) str2, &D_00001B60);
     }
-    if (sceKernelDeleteFpl((s32) D_00001F20.unk30) >= 0) {
+    if (sceKernelDeleteFpl(D_00001F20.fpl) >= 0) {
 
     } else {
         Kprintf((s32 *) str3, &D_00001B60);
@@ -139,20 +163,105 @@ s32 func_000007B0(void) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/usbstorboot", sceUsbstorBootSetCapacity);
+s32 sceUsbstorBootSetCapacity(u32 size)
+{
+    u32 k1 = shiftK1();
+
+    if (size == 0)
+        Kprintf("%serror - cannot set capacity: invalid capacity %d\n", D_00001B60, 0);
+    else if (size & 0x1FF)
+        Kprintf("%serror - cannot set capacity: not aligned to %d bytes boundary\n", D_00001B60, 0x200);
+    else
+        D_00001F20.unk0[2] = size;
+    setK1(k1);
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/usbstorboot", sceUsbstorBootSetLoadAddr);
 
+#if FW_VERSION < 302
+s32 sceUsbstorBootGetDataSize(u32 *size)
+{
+    u32 k1 = shiftK1();
+    s32 ret;
+
+    if (size == NULL || (k1IsUserMode() && (s32)size < 0)) {
+        ret = 0x80243103;
+    } else if (D_00001F20.unk0[0] == 0) {
+        Kprintf("%serror - cannot get data size: no connection\n", D_00001B60);
+        ret = 0x8024310C;
+    } else if (D_00001F20.unk0[3] == 0) {
+        Kprintf("%serror - cannot get data size: not received\n", D_00001B60);
+        ret = 0x8024310C;
+    } else {
+        *size = D_00001F20.unk0[3];
+        ret = 0;
+    }
+    setK1(k1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstorboot", sceUsbstorBootGetDataSize);
+#endif
 
 INCLUDE_ASM("nonmatchings/usbstorboot", sceUsbstorBootSetStatus);
 
-INCLUDE_ASM("nonmatchings/usbstorboot", sceUsbstorBootRegisterNotify);
+s32 sceUsbstorBootRegisterNotify(SceUID evf)
+{
+    u32 k1 = shiftK1();
+    s32 ret;
 
-INCLUDE_ASM("nonmatchings/usbstorboot", sceUsbstorBootUnregisterNotify);
+    if (evf == 0) {
+        Kprintf("%serror - cannot register event flag: invalid ID %d\n", D_00001B60, 0);
+        ret = 0x80243103;
+    } else if (D_00001F20.notifyEvf == evf) {
+        Kprintf("%serror - cannot register event flag: same event flag\n", D_00001B60);
+        ret = 0x80243102;
+    } else if (D_00001F20.notifyEvf > 0) {
+        Kprintf("%serror - cannot register event flag: already registered\n", D_00001B60);
+        ret = 0x80243104;
+    } else {
+        D_00001F20.notifyEvf = evf;
+        ret = 0;
+    }
+    setK1(k1);
+    return ret;
+}
+
+s32 sceUsbstorBootUnregisterNotify(SceUID evf)
+{
+    u32 k1 = shiftK1();
+    s32 ret;
+
+    if (evf == 0) {
+        Kprintf("%serror - cannot unregister event flag: ivalid ID %d\n", D_00001B60, 0);
+        ret = 0x80243103;
+    } else if (D_00001F20.notifyEvf != evf) {
+        Kprintf("%serror - cannot unregister event flag: unknown event flag\n", D_00001B60);
+        ret = 0x80243105;
+    } else {
+        D_00001F20.notifyEvf = 0;
+        ret = 0;
+    }
+    setK1(k1);
+    return ret;
+}
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/usbstorboot", func_00000BD8);
+s32 func_00000BD8(u32 *out)
+{
+    u32 k1 = shiftK1Noreorder();
+    s32 ret;
+
+    if (out == NULL || (k1IsUserMode() && (s32)out < 0)) {
+        ret = 0x80243103;
+    } else {
+        *out = D_00001F20.unk0[4];
+        ret = 0;
+    }
+    setK1(k1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282

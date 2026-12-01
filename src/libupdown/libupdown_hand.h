@@ -23,7 +23,7 @@ extern s32 D_0000386C;
 extern void *D_000030D0;
 s32 func_00001534();
 int func_000028A0(const char *s);
-void func_000026F0(void *mt);
+u32 func_000026F0(UpdMt *mt);
 void func_00000DF4(void);
 s32 sceKernelDeleteVpl(s32 vpl);
 #endif
