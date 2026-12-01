@@ -968,7 +968,29 @@ SceUmd9660Drive *sceUmd9660GetDrive(s32 unit) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/umd9660", func_00002764);
+s32 func_00002764(u32 unit) {
+    SceUmdDrive *umd;
+    s32 ret;
+    s32 alarm;
+
+    if (unit >= 2) {
+        return 0x80010013;
+    }
+    umd = g_umd9660Drives[unit].umdDrive;
+    alarm = sceUmdManSetAlarm(10000000);
+    for (;;) {
+        ret = 0x8001006E;
+        if (sceUmdManGetCommandTimerFlag() == 1) {
+            break;
+        }
+        ret = sceUmdManCheckDeviceReady(umd);
+        if (ret != 0) {
+            break;
+        }
+    }
+    sceUmdManCancelAlarm(alarm);
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -2236,7 +2258,15 @@ s32 func_000044C0(SceUmd9660Drive *arg0) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/umd9660", func_00004A60);
+s32 func_00004A60(void *dst, SceSize size) {
+    void *mki = sceUmdManSPKGetMKI();
+
+    if (dst == NULL || mki == NULL) {
+        return 0x80010016;
+    }
+    memcpy(dst, mki, size);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
