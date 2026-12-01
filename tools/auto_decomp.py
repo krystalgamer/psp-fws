@@ -441,7 +441,7 @@ def run_m2c(mod, name, ctx, target="mips-gcc-c"):
         # restore and address the frame through sp
         asm = re.sub(r"^.*\baddu\s+\$(?:fp,\s*\$sp|sp,\s*\$fp),\s*\$zero\b.*$", "", asm, flags=re.M)
         asm = re.sub(r"^.*\b(?:sw|lw)\s+\$fp,\s*-?(?:0x)?[0-9A-Fa-f]+\(\$sp\).*$", "", asm, flags=re.M)
-        asm = asm.replace("($fp)", "($sp)")
+        asm = re.sub(r"\$fp\b", "$sp", asm)
     cxx_ctx = "/* lang: c++ */" in ctx
     # C++-only class names (declared under #ifdef __cplusplus) used in C prototypes
     cxx_classes = set(re.findall(r"^\s*(?:class|struct) (\w+)\b", ctx, re.M)) if cxx_ctx else set()
