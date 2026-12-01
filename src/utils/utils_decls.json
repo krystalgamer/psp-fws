@@ -27,11 +27,13 @@
   "sceKernelSetGPOMask": "void sceKernelSetGPOMask(s32 arg0, s32 arg1);",
   "sceKernelSetPrimarySyscallHandler": "s32 sceKernelSetPrimarySyscallHandler(s32 num, void *handler);",
   "sceKernelSm1ReferOperations": "SceSm1Ops *sceKernelSm1ReferOperations(void);",
+  "sceKernelUtilsMt19937UInt": "u32 sceKernelUtilsMt19937UInt(void *ctx);",
   "sceUtilsKernelDcacheWBinvRange": "void sceUtilsKernelDcacheWBinvRange(void *addr, u32 size);",
   "strncpy": "char *strncpy(char *dst, const char *src, u32 n);",
   "u_memcpy": "void *u_memcpy(void *d, const void *s, u32 n) __asm__(\"memcpy\");"
  },
  "types": {
+  "SceKernelUtilsMt19937Context": "typedef struct {\n    u32 count;\n    u32 state[624];\n} SceKernelUtilsMt19937Context;",
   "SceProfEntry": "typedef struct {\n    u32 time;\n    char name[28];\n} SceProfEntry;",
   "SceProfTrace": "typedef struct {\n    u32 count;\n    u32 wrapped;\n    SceProfEntry *start;\n    SceProfEntry *cur;\n    SceProfEntry *end;\n} SceProfTrace;",
   "SceSm1Ops": "typedef struct {\n    void *unk00[7];\n    u32 (*getGPI)(void);\n    void (*setGPO)(u32 mask, u32 val);\n} SceSm1Ops;",

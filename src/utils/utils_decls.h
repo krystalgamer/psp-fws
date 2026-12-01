@@ -5,6 +5,11 @@
 #include "m2c_macros.h"
 
 typedef struct {
+    u32 count;
+    u32 state[624];
+} SceKernelUtilsMt19937Context;
+
+typedef struct {
     u32 time;
     char name[28];
 } SceProfEntry;
@@ -72,6 +77,7 @@ void sceKernelSetGPIMask(s32 arg0, s32 arg1);
 void sceKernelSetGPOMask(s32 arg0, s32 arg1);
 s32 sceKernelSetPrimarySyscallHandler(s32 num, void *handler);
 SceSm1Ops *sceKernelSm1ReferOperations(void);
+u32 sceKernelUtilsMt19937UInt(void *ctx);
 void sceUtilsKernelDcacheWBinvRange(void *addr, u32 size);
 char *strncpy(char *dst, const char *src, u32 n);
 void *u_memcpy(void *d, const void *s, u32 n) __asm__("memcpy");

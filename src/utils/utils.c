@@ -13,13 +13,43 @@ static inline void utilsAssert(s32 ok, const char *file, const char *func, s32 l
     }
 }
 
-INCLUDE_ASM("nonmatchings/utils", sceKernelDcacheInvalidateRange);
+#if FW_VERSION < 201
+s32 sceKernelDcacheInvalidateRange(const void *p, u32 size)
+{
+    u32 k1 = shiftK1();
+    s32 ret;
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/utils", sceKernelIcacheInvalidateRange);
+    if (k1IsUserMode() && (s32)((u32)p | size | ((u32)p + size)) < 0) {
+        setK1(k1);
+        return 0x800200D3;
+    }
+    ret = func_000013B4(p, size);
+    setK1(k1);
+    return ret;
+}
+#else
+INCLUDE_ASM("nonmatchings/utils", sceKernelDcacheInvalidateRange);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceKernelIcacheInvalidateRange(const void *p, u32 size)
+{
+    u32 k1 = shiftK1();
+    s32 ret;
+
+    if (k1IsUserMode() && (s32)((u32)p | size | ((u32)p + size)) < 0) {
+        setK1(k1);
+        return 0x800200D3;
+    }
+    ret = func_00002B3C(p, size);
+    setK1(k1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/utils", sceKernelIcacheInvalidateRange);
+#else
 s32 func_0000005C(u32 addr)
 {
     return (addr & 0x80000000) && (addr != 0xFFFFFFFF);
@@ -579,7 +609,31 @@ INCLUDE_ASM("nonmatchings/utils", sceKernelUtilsSha1Digest);
 INCLUDE_ASM("nonmatchings/utils", sceKernelUtilsSha1BlockInit);
 #endif
 
+#if FW_VERSION < 201
+s32 sceKernelUtilsMt19937Init(SceKernelUtilsMt19937Context *ctx, u32 seed)
+{
+    u32 k1 = shiftK1();
+    s32 i;
+
+    if (k1IsUserMode() && (s32)ctx < 0) {
+        setK1(k1);
+        return 0x800200D3;
+    }
+    ctx->state[0] = seed;
+    {
+        u32 *p = &ctx->state[1];
+        for (i = 1; i < 624; i++, p++)
+            *p = (p[-1] ^ (p[-1] >> 30)) * 0x6C078965 + i;
+    }
+    ctx->count = 0;
+    for (i = 0; i < 624; i++)
+        sceKernelUtilsMt19937UInt(ctx);
+    setK1(k1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/utils", sceKernelUtilsMt19937Init);
+#endif
 
 #if FW_VERSION < 201
 u32 sceKernelUtilsMt19937UInt(void *ctx)
