@@ -211,6 +211,7 @@ public:
 class Class_000535A0 {
 public:
     virtual ~Class_000535A0();
+    virtual void vf2();
 };
 #endif
 
@@ -228,7 +229,9 @@ public:
 /* dtor still asm/m2c (not trivial) */
 class Class_000536F0 {
 public:
+    virtual void vf0();
     virtual ~Class_000536F0();
+    virtual void vf3();
 };
 #endif
 
@@ -236,7 +239,9 @@ public:
 /* vtable _ZTV14Class_00053580 is data (vptr = label - 8 + 8) */
 class Class_00053580 : public Class_000536F0 {
 public:
+    u8 pad_[0x3C - sizeof(Class_000536F0)];
     virtual ~Class_00053580();
+    virtual void vf4();
 };
 #endif
 
@@ -335,9 +340,17 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00054800 is data (vptr = label - 8 + 8) */
-class Class_00054800 : public Class_00053668_2 {
+/* primary base at 0, secondary at 0x3C (12 primary slots) */
+class Class_00054800 : public Class_00053580, public Class_000535A0 {
 public:
     virtual ~Class_00054800();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
 };
 #endif
 
@@ -351,9 +364,20 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_000548A0 is data (vptr = label - 8 + 8) */
-class Class_000548A0 : public Class_00053668_2 {
+/* primary base at 0, secondary at 0x3C (15 primary slots) */
+class Class_000548A0 : public Class_00053580, public Class_000535A0 {
 public:
     virtual ~Class_000548A0();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
 };
 #endif
 
@@ -375,9 +399,17 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00054958 is data (vptr = label - 8 + 8) */
-class Class_00054958 : public Class_00053668_2 {
+/* primary base at 0, secondary at 0x3C (12 primary slots) */
+class Class_00054958 : public Class_00053580, public Class_000535A0 {
 public:
     virtual ~Class_00054958();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
 };
 #endif
 
@@ -2276,9 +2308,6 @@ typedef struct Class_00054620 Class_00054620;
 typedef struct Class_00054670 Class_00054670;
 typedef struct Class_000546F8 Class_000546F8;
 typedef struct Class_00054778 Class_00054778;
-typedef struct Class_00054800 Class_00054800;
-typedef struct Class_000548A0 Class_000548A0;
-typedef struct Class_00054958 Class_00054958;
 typedef struct Class_00054E90 Class_00054E90;
 typedef struct Class_00055220 Class_00055220;
 typedef struct Class_00055AD0 Class_00055AD0;
@@ -2319,8 +2348,6 @@ struct Class_00051158 {
 };
 struct Class_000512C8 {
     void *vptr;
-    s32 unk4;
-    struct Unk_func_00024330_var_v0 *unk8;
 };
 struct Class_00051960 {
     void *vptr;
@@ -2361,18 +2388,12 @@ struct Class_00052BC0 {
 };
 struct Class_00052C10 {
     void *vptr;
-    s32 unk4;
-    struct Unk_func_00024330_var_v0 *unk8;
 };
 struct Class_00052C68 {
     void *vptr;
-    s32 unk4;
-    struct Unk_func_00024330_var_v0 *unk8;
 };
 struct Class_00052CC0 {
     void *vptr;
-    s32 unk4;
-    struct Unk_func_00024330_var_v0 *unk8;
 };
 struct Class_00053078 {
     void *vptr;
@@ -2432,21 +2453,6 @@ struct Class_000546F8 {
 };
 struct Class_00054778 {
     void *vptr;
-};
-struct Class_00054800 {
-    void *vptr;
-    s32 unk4;
-    struct Unk_func_00024330_var_v0 *unk8;
-};
-struct Class_000548A0 {
-    void *vptr;
-    s32 unk4;
-    struct Unk_func_00024330_var_v0 *unk8;
-};
-struct Class_00054958 {
-    void *vptr;
-    s32 unk4;
-    struct Unk_func_00024330_var_v0 *unk8;
 };
 struct Class_00054E90 {
     void *vptr;

@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* linkonce: last */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 
@@ -4054,12 +4055,10 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_00664C", func_000131F0);
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_00664C", func_00013228);
 
-INCLUDE_ASM("nonmatchings/video_main_plugin_00664C", _ZN14Class_00052C68D2Ev);
-
-INCLUDE_ASM("nonmatchings/video_main_plugin_00664C", _ZN14Class_00052C68D1Ev);
-
-INCLUDE_ASM("nonmatchings/video_main_plugin_00664C", _ZN14Class_00052C68D0Ev);
-
+Class_00052C68::~Class_00052C68() {
+}
+/* back from the D0 thunk's .gnu.linkonce.t section */
+__asm__(".previous");
 INCLUDE_ASM("nonmatchings/video_main_plugin_00664C", func_00013300);
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_00664C", func_000133AC);
@@ -4076,11 +4075,5 @@ s32 func_000137A0(struct Unk_func_000137A0_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_00664C", func_000137CC);
 
-void func_00013880(s32 arg0) {
-    ((Class_00052C68 *) (arg0 - 0x3C))->Class_00052C68::~Class_00052C68();
-}
-
-void func_0001389C(s32 arg0) {
-    _ZN14Class_00052C68D0Ev(arg0 - 0x3C);
-}
+/* the thunks _ZThn60_N14Class_00052C68D1Ev/D0Ev (linkonce, at the unit end) */
 #endif
