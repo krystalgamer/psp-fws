@@ -5142,11 +5142,32 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00058FCC);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf10PhInfoList6CreateEif);
 #else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000721B4);
+
+int paf::PhInfoList::SetItemNum(int n) {
+    s32 cur;
+
+    if (*((u8 *) this + 0x330) == 0) {
+        return -1;
+    }
+    if (n <= 0) {
+        return -1;
+    }
+    cur = *(s32 *) ((u8 *) this + 0x374);
+    if (cur < n) {
+        func_0005976C(this, n - cur);
+        return 0;
+    }
+    if (n < cur) {
+        func_00059AB4(this, cur - n);
+        return 0;
+    }
+    return 0;
+}
 #endif
 
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf10PhInfoList10SetItemNumEi);
-
-#if FW_VERSION < 201
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0007236C);
 #endif
 

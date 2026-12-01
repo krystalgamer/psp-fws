@@ -728,7 +728,19 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList10UpdateItemEi);
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList11UpdateItemsEv);
 
-INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList13GetItemWidgetEi);
+paf::PhXmItem *paf::PhXmList::GetItemWidget(int i) {
+    PafListNode<paf::PhXmItem *> *it;
+    int idx;
+
+    i -= *(s32 *) ((u8 *) this + 0x33C) - focusIndex;
+    idx = (i < 0 || i >= itemCount) ? -1 : i;
+    if (idx < 0) {
+        return 0;
+    }
+    it = items->next;
+    PafListAdvance(it, idx);
+    return it->value;
+}
 
 void func_0006FFF4(void* arg0) {
     ((paf::PhWidget *) (arg0))->paf::PhWidget::UpdateState();
