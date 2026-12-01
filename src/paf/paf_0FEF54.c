@@ -369,5 +369,30 @@ void func_0010187C(struct Unk_func_0010187C_0 *arg0) {
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_0010189C);
 
 #if FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000A4CC0);
+void func_000A4CC0(struct Unk_func_00101AC0_0 *arg0, s32 arg1, s32 arg2) {
+    s32 temp_v0;
+    s32 temp_v0_3;
+    u32 temp_v0_2;
+
+    arg0->unk10 = (s32) (arg1 * arg2 * 4);
+    arg0->unk0 = 0;
+    arg0->unk4 = 0;
+    arg0->unk8 = 0U;
+    arg0->unkC = 0;
+    arg0->unk1C = 0;
+    arg0->unk20 = 0;
+    temp_v0 = sceKernelCreateSema(&D_0019BCFC, 0U, 3, 0xFF, NULL);
+    arg0->unk4 = temp_v0;
+    if (temp_v0 > 0) {
+        temp_v0_2 = sceKernelCreateSema(&D_0019BD0C, 0U, 0, 0xFF, NULL);
+        arg0->unk8 = temp_v0_2;
+        if ((s32) temp_v0_2 > 0) {
+            temp_v0_3 = sce_paf_private_memalign(0x40, arg0->unk10 * 4);
+            arg0->unkC = temp_v0_3;
+            if (temp_v0_3 != 0) {
+                arg0->unk0 = 1;
+            }
+        }
+    }
+}
 #endif

@@ -343,7 +343,16 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002F188);
 
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00031878);
 
-INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002F270);
+void func_0002F270(struct Unk_func_0003191C_0 *arg0) {
+    s32 temp_v0;
+
+    temp_v0 = arg0->unk8;
+    if (temp_v0 == 0) {
+
+    } else {
+        ::PSJS_Free((void*) (temp_v0));
+    }
+}
 
 void func_0003191C(struct Unk_func_0003191C_0 *arg0) {
     s32 temp_v0;

@@ -11,7 +11,21 @@ INCLUDE_ASM("nonmatchings/paf_058100", func_00043480);
 
 INCLUDE_ASM("nonmatchings/paf_058100", func_00043504);
 
-INCLUDE_ASM("nonmatchings/paf_058100", func_00043588);
+void func_00043588(struct Unk_func_00058420_0 *arg0) {
+    s32 temp_v0;
+
+    temp_v0 = arg0->unk58;
+    if (temp_v0 == 0) {
+
+    } else {
+        sce_paf_private_free(temp_v0);
+    }
+    if (arg0->unk10 == 0) {
+
+    } else {
+        sce_paf_private_fclose(arg0->unk10);
+    }
+}
 #endif
 
 void func_00058420(struct Unk_func_00058420_0 *arg0) {
