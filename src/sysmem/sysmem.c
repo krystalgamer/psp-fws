@@ -3855,6 +3855,36 @@ s32 sceKernelRegisterSysEventHandler(SceSysEventHandler *handler) {
     resumeIntr(oldIntr);
     return 0;
 }
+#elif FW_VERSION < 201
+/* sceKernelIsRegisterSysEventHandler, inlined from 1.50 on */
+static inline s32 isRegisterSysEventHandler(SceSysEventHandler *handler) {
+    s32 oldIntr = suspendIntr();
+    SceSysEventHandler *cur;
+    for (cur = g_sysEventHandlers; cur != NULL; cur = cur->next) {
+        if (cur == handler) {
+            break;
+        }
+    }
+    resumeIntr(oldIntr);
+    return cur != NULL;
+}
+
+s32 sceKernelRegisterSysEventHandler(SceSysEventHandler *handler) {
+    s32 oldIntr = suspendIntr();
+    s32 gp;
+    /* permuter: the hint puts the error path on the fall-through like the 1.50 code */
+    if (__builtin_expect(isRegisterSysEventHandler(handler), 1)) {
+        resumeIntr(oldIntr);
+        return 0x80020067;
+    }
+    handler->busy = 0;
+    __asm__ __volatile__("move %0, $gp" : "=r"(gp));
+    handler->gp = gp;
+    handler->next = g_sysEventHandlers;
+    g_sysEventHandlers = handler;
+    resumeIntr(oldIntr);
+    return 0;
+}
 #else
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelRegisterSysEventHandler);
 #endif
