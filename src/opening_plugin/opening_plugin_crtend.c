@@ -19,4 +19,6 @@ INCLUDE_ASM("nonmatchings/opening_plugin_crtend", func_0000107C);
 INCLUDE_RODATA("nonmatchings/opening_plugin_crtend", D_00001638);
 
 INCLUDE_RODATA("nonmatchings/opening_plugin_crtend", D_00001648);
+
+__asm__(".globl _ZTV14Class_00001648\n_ZTV14Class_00001648 = D_00001648 - 8\n");
 #endif
