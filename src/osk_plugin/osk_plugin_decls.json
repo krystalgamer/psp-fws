@@ -244,7 +244,6 @@
   "sceUtilityDialogPowerUnlock": "M2C_UNK sceUtilityDialogPowerUnlock(M2C_UNK);",
   "sce_paf_private_bsearch": "void *sce_paf_private_bsearch(s32, M2C_UNK *, M2C_UNK, M2C_UNK, void (*)());",
   "sce_paf_private_free": "M2C_UNK sce_paf_private_free(s32);",
-  "sce_paf_private_free2": "M2C_UNK sce_paf_private_free2(void *);",
   "sce_paf_private_malloc": "M2C_UNK sce_paf_private_malloc(s32);",
   "sce_paf_private_memcpy": "M2C_UNK sce_paf_private_memcpy(s32, s32, s32);",
   "sce_paf_private_memset": "M2C_UNK sce_paf_private_memset(s32, s32, s32);",
@@ -258,8 +257,6 @@
   "LAYOUT_102_P4": "/* class layouts: fields moved by 4 bytes from FW 102 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 102\n#define LAYOUT_102_P4 (4)\n#else\n#define LAYOUT_102_P4 0\n#endif",
   "LAYOUT_103_P4": "/* class layouts: fields moved by 4 bytes from FW 103 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 103\n#define LAYOUT_103_P4 (4)\n#else\n#define LAYOUT_103_P4 0\n#endif",
   "LAYOUT_250_P8": "/* class layouts: fields moved by 8 bytes from FW 250 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 250\n#define LAYOUT_250_P8 (8)\n#else\n#define LAYOUT_250_P8 0\n#endif",
-  "Str_000053AC": "#ifdef __cplusplus\n/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */\nclass Str_000053AC {\npublic:\n    char *buf;\n    ~Str_000053AC();\n};\n#endif",
-  "Str_000053DC": "#ifdef __cplusplus\n/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */\nclass Str_000053DC {\npublic:\n    char *buf;\n    ~Str_000053DC();\n};\n#endif",
   "Unk_D_0001D580": "struct Unk_D_0001D580 {\n    u8 pad0[0x10];\n    s32 unk10;\n};",
   "Unk_func_0000601C_0": "struct Unk_func_0000601C_0 {\n    s32 unk0;\n    u8 pad4[0x30];\n    s32 unk34;\n};",
   "Unk_func_00006344_temp_v0": "struct Unk_func_00006344_temp_v0 {\n    u8 pad0[0x1B8];\n    s32 unk1B8;\n};",
@@ -378,7 +375,6 @@
   "D_0001D77C": "extern s32 D_0001D77C;",
   "D_0001D78C": "extern s32 D_0001D78C;",
   "D_0001E390": "extern s32 D_0001E390;",
-  "PRX_ZERO": "extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */",
   "func_0000085C": "extern M2C_UNK func_0000085C;"
  }
 }
