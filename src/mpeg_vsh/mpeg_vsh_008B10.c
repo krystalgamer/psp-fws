@@ -355,7 +355,19 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00006B2C);
 #endif
 
 #if FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00006BC4);
+int func_00006BC4(const char *s1, const char *s2, int n)
+{
+	if (s1 == NULL || s2 == NULL) {
+		if (s1 == s2)
+			return 0;
+		return (s1 == NULL) ? -1 : 1;
+	}
+	while (--n >= 0 && func_0000736C(*s1) == func_0000736C(*s2++)) {
+		if (*s1++ == '\0')
+			return 0;
+	}
+	return (n < 0) ? 0 : func_0000736C(*s1) - func_0000736C(*(s2 - 1));
+}
 
 char *func_00006C88(char *dst, const char *src, s32 n) {
     char *d;
