@@ -136,7 +136,11 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003BD0);
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003D58);
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00000E88);
+Str_00000E88::~Str_00000E88() {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+}
 #endif
 
 #if FW_VERSION < 282

@@ -95,6 +95,24 @@ public:
 };
 #endif
 
+#ifdef __cplusplus
+/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
+class Str_00000E88 {
+public:
+    char *buf;
+    ~Str_00000E88();
+};
+#endif
+
+#ifdef __cplusplus
+/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
+class Str_00000EA0 {
+public:
+    char *buf;
+    ~Str_00000EA0();
+};
+#endif
+
 struct Unk_func_00005C88_temp_v0_2 {
     u8 pad0[0xC];
     M2C_UNK (*unkC)(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK);
@@ -246,6 +264,8 @@ typedef struct Class_00012158 Class_00012158;
 typedef struct Class_00019308 Class_00019308;
 typedef struct PageManager PageManager;
 typedef struct PhHandler PhHandler;
+typedef struct Str_00000E88 Str_00000E88;
+typedef struct Str_00000EA0 Str_00000EA0;
 struct Class_00011860 {
     void *vptr;
 };
@@ -273,6 +293,12 @@ struct PageManager {
     void *vptr;
 };
 struct PhHandler {
+    void *vptr;
+};
+struct Str_00000E88 {
+    void *vptr;
+};
+struct Str_00000EA0 {
     void *vptr;
 };
 #endif
@@ -352,6 +378,7 @@ extern void *D_0001A180;
 extern M2C_UNK D_0001A314;
 extern s32 D_0001A42C;
 extern s32 D_0001A5C4;
+extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
 extern M2C_UNK func_00000688;
 extern M2C_UNK func_00001260;
 extern M2C_UNK func_00002918;

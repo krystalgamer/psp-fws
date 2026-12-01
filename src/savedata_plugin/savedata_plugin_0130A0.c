@@ -2178,7 +2178,7 @@ void func_0001906C(struct Unk_func_0001906C_0 *arg0) {
     s32 temp_v0;
     s32 temp_v1;
 
-    func_00011150((arg0->unk0 + (arg0->unk4 * 0xC)) - 0xC);
+    ((Str_00011150 *) ((arg0->unk0 + (arg0->unk4 * 0xC)) - 0xC))->~Str_00011150();
     temp_v1 = arg0->unk4 - 1;
     temp_v0 = arg0->unk8;
     arg0->unk4 = temp_v1;

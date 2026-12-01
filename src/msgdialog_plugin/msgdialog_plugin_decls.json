@@ -24,10 +24,13 @@
   "func_00001014": "M2C_UNK func_00001014();",
   "module_start": "s32 module_start(s32 arg0, s32 *arg1);",
   "module_stop": "s32 module_stop(void);",
+  "sce_paf_private_free2": "M2C_UNK sce_paf_private_free2(void *);",
   "sce_paf_private_wcslen": "s32 sce_paf_private_wcslen(s32);"
  },
  "types": {
   "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int GetString_Back();\n    int GetString_Enter();\n    int ShowButtonNavigation_Back(bool);\n}\n}\nenum Locale {};\nextern \"C++\" {\nnamespace vsh {\n    int GetString_Back(Locale);\n    int GetString_Enter(Locale);\n}\n}\nextern \"C++\" {\nnamespace vsh {\n    RetByValue SetButtonNavigationString_Back(wchar_t const*);\n    RetByValue SetButtonNavigationString_Enter(wchar_t const*);\n}\n}\n#endif",
+  "Str_00000414": "#ifdef __cplusplus\n/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */\nclass Str_00000414 {\npublic:\n    char *buf;\n    ~Str_00000414();\n};\n#endif",
+  "Str_00000E88": "#ifdef __cplusplus\n/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */\nclass Str_00000E88 {\npublic:\n    char *buf;\n    ~Str_00000E88();\n};\n#endif",
   "hand_func_00000FBC": "typedef void (*func_ptr)(void);"
  },
  "vars": {
@@ -42,6 +45,7 @@
   "D_00001A5C": "extern s32 D_00001A5C;",
   "D_00001A68": "extern s8 D_00001A68;",
   "D_00001A6C": "extern s32 D_00001A6C;",
+  "PRX_ZERO": "extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */",
   "_Jv_RegisterClasses": "extern void _Jv_RegisterClasses(void *) __attribute__((weak));",
   "__deregister_frame_info": "extern void __deregister_frame_info(const void *begin) __attribute__((weak));",
   "__register_frame_info": "extern void __register_frame_info(const void *begin, void *object) __attribute__((weak));"

@@ -1,5 +1,7 @@
 /* lang: c++ */
-/* cflags[100,102,103,150,151,152]: -O2 -fno-merge-constants */
+/* cflags: -O2 -ffunction-sections */
+/* cflags[100,102,103,150,151,152]: -O2 -fno-merge-constants -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "netconf_plugin_decls.h"
 
@@ -839,11 +841,11 @@ void func_00001D64(void) {
     void *sp0;
     if ((D_00025DB8 & 0x80) == 0) {
         new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter()))));
-        func_000032EC(&sp0);
+        ((Str_000032EC *) (&sp0))->~Str_000032EC();
         new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back()))));
-        func_000032EC(&sp0);
+        ((Str_000032EC *) (&sp0))->~Str_000032EC();
         new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Option((wchar_t const*) (((s32) vsh::GetString_Option()))));
-        func_000032EC(&sp0);
+        ((Str_000032EC *) (&sp0))->~Str_000032EC();
         D_00024844 = 0;
         D_00025DB8 = 0;
         if (((s32) vsh::ShowButtonNavigation_Enter((bool) 0)) != 0) {
@@ -865,11 +867,11 @@ void func_00001D64(void) {
     void *sp0;
     if ((D_00024848 & 0x80) == 0) {
         new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter()))));
-        func_000032EC(&sp0);
+        ((Str_000032EC *) (&sp0))->~Str_000032EC();
         new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back()))));
-        func_000032EC(&sp0);
+        ((Str_000032EC *) (&sp0))->~Str_000032EC();
         new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Option((wchar_t const*) (((s32) vsh::GetString_Option()))));
-        func_000032EC(&sp0);
+        ((Str_000032EC *) (&sp0))->~Str_000032EC();
         D_00024844 = 0;
         D_00024848 = 0;
         if (((s32) vsh::ShowButtonNavigation_Enter((bool) 0)) != 0) {
@@ -1174,7 +1176,11 @@ void func_00003660(s32 *arg0, s32 *arg1) {
 #endif
 
 #if FW_VERSION >= 300
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_000032EC);
+Str_000032EC::~Str_000032EC() {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+}
 #endif
 
 #if FW_VERSION >= 300 && FW_VERSION < 310
@@ -1424,7 +1430,11 @@ void func_00004E8C(void) {
 #endif
 
 #if FW_VERSION >= 300
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_000032BC);
+Str_000032BC::~Str_000032BC() {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+}
 
 void func_00004EDC(void *arg0, s32 arg1) {
     if (M2C_FIELD(arg0, s32 *, 8) >= arg1) {
@@ -1440,7 +1450,7 @@ void func_00004F98(void *arg0) {
     s32 temp_v0;
     s32 temp_v1;
 
-    func_000032BC((M2C_FIELD(arg0, s32 *, 0) + (M2C_FIELD(arg0, s32 *, 4) * 0xC)) - 0xC);
+    ((Str_000032BC *) ((M2C_FIELD(arg0, s32 *, 0) + (M2C_FIELD(arg0, s32 *, 4) * 0xC)) - 0xC))->~Str_000032BC();
     temp_v1 = M2C_FIELD(arg0, s32 *, 4) - 1;
     temp_v0 = M2C_FIELD(arg0, s32 *, 8);
     M2C_FIELD(arg0, s32 *, 4) = temp_v1;
@@ -2775,7 +2785,11 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00008420);
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin", D_00020F80);
 #else
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_000032BC);
+Str_000032BC::~Str_000032BC() {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+}
 #endif
 
 #if FW_VERSION < 150
@@ -2783,7 +2797,11 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000B10);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 300
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_000032EC);
+Str_000032EC::~Str_000032EC() {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000331C);
 #endif
@@ -4231,11 +4249,11 @@ void func_00002BD0(void) {
     if ((D_00013DB0 & 0x80) == 0) {
         temp_s0 = M2C_FIELD(((void *) paf::Framework::Instance()), s32 *, 0x90);
         new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter((Locale) (temp_s0))))));
-        func_000032EC(&sp0);
+        ((Str_000032EC *) (&sp0))->~Str_000032EC();
         new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back((Locale) (temp_s0))))));
-        func_000032EC(&sp0);
+        ((Str_000032EC *) (&sp0))->~Str_000032EC();
         new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Option((wchar_t const*) (((s32) vsh::GetString_Option((Locale) (temp_s0))))));
-        func_000032EC(&sp0);
+        ((Str_000032EC *) (&sp0))->~Str_000032EC();
         D_00013DAC = 0;
         D_00013DB0 = 0;
         if (((s32) vsh::ShowButtonNavigation_Enter((bool) 0)) != 0) {
@@ -4263,11 +4281,11 @@ void func_00002BD0(void) {
 
     temp_s0 = M2C_FIELD(((void *) paf::Framework::Instance()), s32 *, 0x90);
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter((Locale) (temp_s0))))));
-    func_000032EC(&sp0);
+    ((Str_000032EC *) (&sp0))->~Str_000032EC();
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back((Locale) (temp_s0))))));
-    func_000032EC(&sp0);
+    ((Str_000032EC *) (&sp0))->~Str_000032EC();
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Option((wchar_t const*) (((s32) vsh::GetString_Option((Locale) (temp_s0))))));
-    func_000032EC(&sp0);
+    ((Str_000032EC *) (&sp0))->~Str_000032EC();
     vsh::ShowButtonNavigation_Enter((bool) 0);
     vsh::ShowButtonNavigation_Back((bool) 0);
     vsh::ShowButtonNavigation_Option((bool) 0);
@@ -4289,11 +4307,11 @@ void func_00002BD0(void) {
     if ((D_000142F0 & 0x80) == 0) {
         temp_s0 = M2C_FIELD(((void *) paf::Framework::Instance()), s32 *, 0x90);
         new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter((Locale) (temp_s0))))));
-        func_000032EC(&sp0);
+        ((Str_000032EC *) (&sp0))->~Str_000032EC();
         new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back((Locale) (temp_s0))))));
-        func_000032EC(&sp0);
+        ((Str_000032EC *) (&sp0))->~Str_000032EC();
         new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Option((wchar_t const*) (((s32) vsh::GetString_Option((Locale) (temp_s0))))));
-        func_000032EC(&sp0);
+        ((Str_000032EC *) (&sp0))->~Str_000032EC();
         D_000142EC = 0;
         D_000142F0 = 0;
         if (((s32) vsh::ShowButtonNavigation_Enter((bool) 0)) != 0) {
@@ -4345,11 +4363,11 @@ void func_0000554C(void) {
     void *sp0;
     if ((D_00020654 & 0x80) == 0) {
         new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter()))));
-        func_000032EC(&sp0);
+        ((Str_000032EC *) (&sp0))->~Str_000032EC();
         new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back()))));
-        func_000032EC(&sp0);
+        ((Str_000032EC *) (&sp0))->~Str_000032EC();
         new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Option((wchar_t const*) (((s32) vsh::GetString_Option()))));
-        func_000032EC(&sp0);
+        ((Str_000032EC *) (&sp0))->~Str_000032EC();
         D_00020650 = 0;
         D_00020654 = 0;
         if (((s32) vsh::ShowButtonNavigation_Enter((bool) 0)) != 0) {
@@ -4697,7 +4715,11 @@ void func_00003B44(void) {
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_000032EC);
+Str_000032EC::~Str_000032EC() {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+}
 #endif
 
 #if FW_VERSION < 282
@@ -7412,7 +7434,7 @@ void func_0000D78C(s32 arg0) {
     if (temp_v0 != NULL) {
         M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, s32 *, M2C_UNK), 0xB0)(temp_v0, &sp10, 0);
     }
-    func_000032EC((s32) &sp10);
+    ((Str_000032EC *) ((s32) &sp10))->~Str_000032EC();
 }
 #endif
 
@@ -7429,7 +7451,7 @@ void func_0000D78C(s32 arg0) {
     temp_v0 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) (&D_0001DE94), 0));
     M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), (0x6C + LAYOUT_201_P4))(temp_v0, 0xF, 0x20);
     M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, s32 *, M2C_UNK), (0xB0 + LAYOUT_201_P4))(temp_v0, &sp10, 0);
-    func_000032EC((s32) &sp10);
+    ((Str_000032EC *) ((s32) &sp10))->~Str_000032EC();
 }
 #endif
 
@@ -8977,7 +8999,7 @@ void func_000111AC(struct Unk_func_000111AC_0 *arg0) {
     s32 temp_v0;
     s32 temp_v1;
 
-    func_000032BC((arg0->unk0 + (arg0->unk4 * 0xC)) - 0xC);
+    ((Str_000032BC *) ((arg0->unk0 + (arg0->unk4 * 0xC)) - 0xC))->~Str_000032BC();
     temp_v1 = arg0->unk4 - 1;
     temp_v0 = arg0->unk8;
     arg0->unk4 = temp_v1;
@@ -11167,7 +11189,7 @@ void func_0000DFB4(void *arg0) {
     s32 temp_v0;
     s32 temp_v1;
 
-    func_000032BC((M2C_FIELD(arg0, s32 *, 0) + (M2C_FIELD(arg0, s32 *, 4) * 0xC)) - 0xC);
+    ((Str_000032BC *) ((M2C_FIELD(arg0, s32 *, 0) + (M2C_FIELD(arg0, s32 *, 4) * 0xC)) - 0xC))->~Str_000032BC();
     temp_v1 = M2C_FIELD(arg0, s32 *, 4) - 1;
     temp_v0 = M2C_FIELD(arg0, s32 *, 8);
     M2C_FIELD(arg0, s32 *, 4) = temp_v1;

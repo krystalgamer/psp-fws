@@ -261,7 +261,34 @@ s32 func_00008EEC(SceWlanBus *bus, s32 unused, u32 val) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/wlan_000086E0", func_00008EEC);
+s32 func_00008EEC(SceWlanBus *bus, s32 unused, u32 val) {
+    s32 intr;
+    u32 st;
+    u32 cmd;
+    s32 i;
+
+    intr = sceKernelCpuSuspendIntr();
+    *bus->reg |= 0xA00;
+    sceKernelCpuResumeIntrWithSync(intr);
+    for (i = 0; i < 100; i++) {
+        intr = sceKernelCpuSuspendIntr();
+        st = *bus->reg;
+        sceKernelCpuResumeIntrWithSync(intr);
+        if ((st & 0x200) == 0)
+            break;
+        sceKernelDelayThread(10000);
+    }
+    if (i == 100)
+        return -1;
+    intr = sceKernelCpuSuspendIntr();
+    cmd = val | 0x5000;
+    *bus->reg &= ~0x100;
+    sceKernelCpuResumeIntrWithSync(intr);
+    intr = sceKernelCpuSuspendIntr();
+    *bus->cmdReg = cmd;
+    sceKernelCpuResumeIntrWithSync(intr);
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -299,11 +326,69 @@ s32 func_000091C4(SceWlanBus *bus, s32 unused, u32 val) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/wlan_000086E0", func_000091C4);
+s32 func_000091C4(SceWlanBus *bus, s32 unused, u32 val) {
+    s32 intr;
+    u32 st;
+    u32 cmd;
+    s32 i;
 
-INCLUDE_ASM("nonmatchings/wlan_000086E0", func_00009678);
+    intr = sceKernelCpuSuspendIntr();
+    *bus->reg |= 0xA00;
+    sceKernelCpuResumeIntrWithSync(intr);
+    for (i = 0; i < 100; i++) {
+        intr = sceKernelCpuSuspendIntr();
+        st = *bus->reg;
+        sceKernelCpuResumeIntrWithSync(intr);
+        if ((st & 0x200) == 0)
+            break;
+        sceKernelDelayThread(10000);
+    }
+    if (i == 100)
+        return -1;
+    intr = sceKernelCpuSuspendIntr();
+    cmd = val | 0xA000;
+    *bus->reg |= 0x100;
+    sceKernelCpuResumeIntrWithSync(intr);
+    intr = sceKernelCpuSuspendIntr();
+    *bus->cmdReg = cmd;
+    sceKernelCpuResumeIntrWithSync(intr);
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/wlan_000086E0", func_0000970C);
+s32 func_00009678(SceWlanMac *mac, s32 flag) {
+    union {
+        u32 w[2];
+        u8 b[8];
+    } cmd;
+
+    if ((mac->status & 1) == 0)
+        return -1;
+    if (flag && M2C_FIELD(M2C_FIELD(mac, void **, 0xFC), s32 *, 0x2CC) == 0x10000)
+        sceKernelDelayThread(1000000);
+    cmd.w[0] = 0;
+    cmd.w[1] = 0;
+    cmd.b[0] = 0x11;
+    func_00008AF8(&mac->bus, (u32 *)&cmd, 1000);
+    mac->flags |= 0x20;
+    return 0;
+}
+
+s32 func_0000970C(SceWlanMac *mac) {
+    union {
+        u32 w[2];
+        u8 b[8];
+    } cmd;
+
+    cmd.w[0] = 0;
+    cmd.b[0] = 0x12;
+    cmd.w[1] = 0;
+    if ((mac->status & 1) == 0)
+        return -1;
+    func_00008AF8(&mac->bus, (u32 *)&cmd, 1000);
+    sceKernelDelayThread(500000);
+    mac->flags &= ~0x20;
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -1316,7 +1401,21 @@ u32 func_0000F550(SceWlanMac *mac, void *buf, u32 max) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/wlan_000086E0", func_0000F550);
+u32 func_0000F550(SceWlanMac *mac, void *buf, u32 max) {
+    u16 len;
+    u32 n;
+
+    if (mac->flags & 0x20)
+        return 0;
+    func_00008914(mac, 0x40, &len);
+    n = (len + 3) & 0xFFFC;
+    if (max < n) {
+        func_0000A620(mac, 0x102, n, buf);
+        return 0;
+    }
+    func_00009FA8(mac, 0x102, n, buf);
+    return len;
+}
 
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_0000FAA4);
 

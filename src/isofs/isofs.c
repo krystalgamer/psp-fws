@@ -2271,8 +2271,48 @@ s32 isofs_release_blkdev(char *blkDev, s32 unitNum) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/isofs", isofs_release_blkdev);
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+s32 isofs_release_blkdev(char *blkDev, s32 unitNum) {
+    s32 n = g_isofsMgr.maxUnits;
+    s32 ret;
+    s32 i;
+    IsofsUnit *unit;
+    isofsAssert(unitNum >= 0, D_00006200, "isofs_release_blkdev", ISOFS_V(0x21E, 0x21E, 0x21C));
+    isofsAssert(blkDev != NULL, D_00006200, "isofs_release_blkdev", ISOFS_V(0x21F, 0x21F, 0x21D));
+    if (blkDev == NULL || unitNum < 0) {
+        return 0x80010016;
+    }
+    for (i = 0; i < n; ) {
+        unit = sceIsofsGetFileSystem(i);
+        i++;
+        if (unit->unitNum == unitNum && (unit->mountFlags & 0x10) && strcmp(unit->blockDev, blkDev + 0x800) == 0) {
+            ret = func_00002374(unit);
+            if (ret != 0) {
+                return ret;
+            }
+            unit->unitNum = -1;
+            unit->mountFlags = 0;
+            unit->pathTableEntryCount = 0;
+            unit->pathTableSize = 0;
+            unit->rootDirLbn = 0;
+            unit->rootDirSize = 0;
+            unit->unkNextLbn = 0;
+            unit->lastLbn = 0;
+            unit->unkLbnTillEnd = 0;
+            unit->pathTableLbn = 0;
+            unit->totalSectors = 0;
+            unit->unkCurrentLbn = 0;
+            unit->paths = NULL;
+            unit->pathTable = NULL;
+            unit->blkDev = NULL;
+            unit->unk44 = 0;
+            unit->mountState = 0;
+            memset(unit->umdId, 0, sizeof(unit->umdId));
+            return 0;
+        }
+    }
+    return 0x80010010;
+}
 #endif
 
 #if FW_VERSION < 201

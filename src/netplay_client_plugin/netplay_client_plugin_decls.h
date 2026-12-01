@@ -59,6 +59,24 @@ public:
 };
 #endif
 
+#ifdef __cplusplus
+/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
+class Str_00000480 {
+public:
+    char *buf;
+    ~Str_00000480();
+};
+#endif
+
+#ifdef __cplusplus
+/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
+class Str_00003E08 {
+public:
+    char *buf;
+    ~Str_00003E08();
+};
+#endif
+
 struct Unk_func_00004BA8_0 {
     s32 unk0;
     s32 unk4;
@@ -153,6 +171,8 @@ typedef void (*func_ptr)(void);
 typedef struct Class_0000E6C0 Class_0000E6C0;
 typedef struct Class_0000E6C0_2 Class_0000E6C0_2;
 typedef struct PhHandler PhHandler;
+typedef struct Str_00000480 Str_00000480;
+typedef struct Str_00003E08 Str_00003E08;
 struct Class_0000E6C0 {
     void *vptr;
 };
@@ -160,6 +180,12 @@ struct Class_0000E6C0_2 {
     void *vptr;
 };
 struct PhHandler {
+    void *vptr;
+};
+struct Str_00000480 {
+    void *vptr;
+};
+struct Str_00003E08 {
     void *vptr;
 };
 #endif
@@ -219,6 +245,7 @@ extern s8 D_0000EAFC_v340;
 extern s32 D_0000EB00;
 extern s32 D_0000EB04;
 extern s32 D_0000EB08;
+extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
 extern s32 func_00001210;
 extern s32 func_000012BC;
 extern s32 func_00001374;
@@ -413,6 +440,7 @@ M2C_UNK sceNetAdhocctlDisconnect(...);
 M2C_UNK sceNetAdhocctlTerm(...);
 M2C_UNK sceNetTerm(...);
 s32 scePaf_BB3CBD19(s32, M2C_UNK *, M2C_UNK);
+M2C_UNK sce_paf_private_free2(void *);
 M2C_UNK sce_paf_private_printf(M2C_UNK *);
 
 #ifdef __cplusplus

@@ -266,7 +266,11 @@ void func_0000075C_v271(void) {
     func_00000610(0, 0xFFFF);
 }
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000077C);
+Str_0000077C::~Str_0000077C() {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000007EC);
 
@@ -377,7 +381,11 @@ void func_0000075C(void) {
     func_00000610(0, 0xFFFF);
 }
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000077C);
+Str_0000077C::~Str_0000077C() {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000007AC);
 
@@ -1020,7 +1028,11 @@ void func_000006A4(void) {
     func_000005D8(0, 0xFFFF);
 }
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000077C);
+Str_0000077C::~Str_0000077C() {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
@@ -1121,7 +1133,11 @@ void func_00000B24(s32 arg0) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00000B48);
+Str_00000B48::~Str_00000B48() {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+}
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00000B94);
@@ -2451,9 +2467,9 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000050D8);
 void func_00005464(void) {
     void *sp0;
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter()))));
-    func_00000B48(&sp0);
+    ((Str_00000B48 *) (&sp0))->~Str_00000B48();
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back()))));
-    func_00000B48(&sp0);
+    ((Str_00000B48 *) (&sp0))->~Str_00000B48();
     vsh::ShowButtonNavigation_Enter((bool) 1);
     vsh::ShowButtonNavigation_Back((bool) 1);
     InputDevice_PspPad_Unlock();
@@ -2858,9 +2874,9 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000052C4);
 void func_00005650(void) {
     void *sp0;
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter()))));
-    func_00000B48(&sp0);
+    ((Str_00000B48 *) (&sp0))->~Str_00000B48();
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back()))));
-    func_00000B48(&sp0);
+    ((Str_00000B48 *) (&sp0))->~Str_00000B48();
     vsh::ShowButtonNavigation_Enter((bool) 1);
     vsh::ShowButtonNavigation_Back((bool) 1);
     InputDevice_PspPad_Unlock();
@@ -5600,9 +5616,9 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000F2C0);
 void func_0000F64C(void) {
     void *sp0;
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter()))));
-    func_00000B48(&sp0);
+    ((Str_00000B48 *) (&sp0))->~Str_00000B48();
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back()))));
-    func_00000B48(&sp0);
+    ((Str_00000B48 *) (&sp0))->~Str_00000B48();
     vsh::ShowButtonNavigation_Enter((bool) 1);
     vsh::ShowButtonNavigation_Back((bool) 1);
     InputDevice_PspPad_Unlock();
@@ -5643,9 +5659,9 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000F56C);
 void func_0000F8F8(void) {
     void *sp0;
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter()))));
-    func_00000B48(&sp0);
+    ((Str_00000B48 *) (&sp0))->~Str_00000B48();
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back()))));
-    func_00000B48(&sp0);
+    ((Str_00000B48 *) (&sp0))->~Str_00000B48();
     vsh::ShowButtonNavigation_Enter((bool) 1);
     vsh::ShowButtonNavigation_Back((bool) 1);
     InputDevice_PspPad_Unlock();

@@ -4,6 +4,10 @@
 #include "common.h"
 #include "music_plugin_decls.h"
 
+/* this module's instance of the paf smart pointer (explicit specializations, defined below) */
+template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
+template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
+
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/music_plugin", func_00000000);
 #endif
@@ -2060,9 +2064,8 @@ Str_000012C0::~Str_000012C0() {
 #endif
 
 #if FW_VERSION < 201
-void func_00012E98(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
-    func_00013614((s32) arg0);
+template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p) : ptr(p) {
+    AddRef();
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin", func_00012EB8);
@@ -2095,7 +2098,7 @@ void func_000012F0(s32 arg0, s32 arg1) {
 #if FW_VERSION < 201
 void func_00012F80(s32 *arg0, s32 *arg1) {
     *arg0 = *arg1;
-    func_00013614((s32) arg0);
+    ((paf::SurfaceRCPtr<paf::Surface> *) arg0)->AddRef();
 }
 #endif
 
@@ -2300,7 +2303,11 @@ INCLUDE_ASM("nonmatchings/music_plugin", func_00013558);
 
 INCLUDE_ASM("nonmatchings/music_plugin", func_00013598);
 
-INCLUDE_ASM("nonmatchings/music_plugin", func_00013614);
+template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef() {
+    if (this->ptr != 0) {
+        this->ptr->refCount++;
+    }
+}
 #endif
 
 #if FW_VERSION >= 282

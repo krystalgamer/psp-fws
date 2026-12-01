@@ -1045,9 +1045,18 @@ void paf::PhApplication::StartDispList() {
 }
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION < 201
+void paf::PhApplication::FinishDispList() {
+    func_000F4428();
+    func_000F47AC(0, 0);
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf13PhApplication14FinishDispListEv);
-#else
+#endif
+
+#if FW_VERSION == 282
 void paf::PhApplication::FinishDispList() {
     sceGuFinish();
     sceGuSync(0, 0);
@@ -1920,7 +1929,9 @@ s32 paf::PhHandler::HandleCommandEvent(paf::PhEvent* cxxp1) {
     return 1;
 }
 
-s32 _ZN3paf9PhHandler17HandleSystemEventEPNS_7PhEventE(void *self, void *arg1) {
+int paf::PhHandler::HandleSystemEvent(paf::PhEvent* cxxp1) {
+    void *self = (void *) this;
+    void *arg1 = (void *) cxxp1;
     u32 temp_a0;
 
     _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE((s32) self, 0x20000, (s32) arg1);
@@ -2345,7 +2356,20 @@ void func_00047124(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", scePaf_6741C662);
 
+#if FW_VERSION < 201
+void paf::MessageBox::SetColor(float r, float g, float b, float a) {
+    s32 p = *(s32 *) ((u8 *) this + 0x88);
+
+    if (p != 0) {
+        vec4 color(r, g, b, a);
+
+        M2C_FIELD(*(void **) p, void (**)(s32, vec4 const &), 0x50)(p, color);
+        ((paf::PhHandler *) p)->KillTimerCB(0x1000002);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf10MessageBox8SetColorEffff);
+#endif
 
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005E584);
@@ -2370,7 +2394,22 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00047290);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000473D0);
 
+#if FW_VERSION < 201
+int paf::MessageBox::HideDelete() {
+    s32 p = *(s32 *) ((u8 *) this + 0x90);
+
+    if (p != 0) {
+        ((paf::PhHandler *) p)->SetCallBack(0x100001, 0, 0);
+        if (*(u32 *) (*(u8 **) ((u8 *) this + 0x80) + 0x14) & 0x80) {
+            (*(paf::PhWidget **) ((u8 *) this + 0x90))->SetFocus(0, true);
+        }
+    }
+    func_000473D0(this);
+    return func_000451D8(this, this);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf10MessageBox10HideDeleteEv);
+#endif
 
 void func_00047530(struct Unk_func_00047530_0 *arg0, s32 arg1) {
     arg0->unkD8 = arg1;
@@ -3944,7 +3983,20 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00052F88);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhWidget11UpdateStateEv);
 
+#if FW_VERSION < 201
+void paf::PhWidget::DrawThis() {
+    if (*((u8 *) this + 0x1FE) != 0) {
+        s32 p = *(s32 *) ((u8 *) this + 0x1E8);
+
+        if (p != 0) {
+            M2C_FIELD(*(void **) p, void (**)(s32), 0x8C)(p);
+            *(s32 *) ((u8 *) this + 0x204) &= ~4;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhWidget8DrawThisEv);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00053194);
 
@@ -3968,7 +4020,14 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000534E0);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0006A348);
 #endif
 
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhWidget14SetPos_ontimerERK4vec4PS0_);
+void paf::PhWidget::SetPos_ontimer(vec4 const &pos, paf::PhWidget *rel) {
+    if (rel != 0) {
+        *(vec4 *) ((u8 *) this + 0x220) = rel->GetPos(*(paf::PhWidget **) ((u8 *) this + 0x1CC), pos);
+    } else {
+        *(vec4 *) ((u8 *) this + 0x220) = pos;
+    }
+    func_00054270((s32) this, 1);
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhWidget6GetPosEPS0_RK4vec4);
 
@@ -3982,7 +4041,15 @@ void paf::PhWidget::SetScale_ontimer(vec4 const& cxxp1) {
     func_00054270((s32) arg0, 1);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhWidget15SetSize_ontimerERK4vec4);
+void paf::PhWidget::SetSize_ontimer(vec4 const &size) {
+    s32 p;
+
+    *(vec4 *) ((u8 *) this + 0x320) = size;
+    p = *(s32 *) ((u8 *) this + 0x1E8);
+    if (p != 0) {
+        M2C_FIELD(*(void **) p, void (**)(s32, vec4 const &), 0x6C)(p, size);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhWidget14SetRot_ontimerERK4vec4PS0_i);
 
@@ -4073,7 +4140,10 @@ int paf::PhWidget::SetStyle(int id, bool v) {
     return r;
 }
 
-M2C_UNK _ZN3paf8PhWidget8SetStyleEii(void * self, s32 a1, s32 a2) {
+int paf::PhWidget::SetStyle(int cxxp1, int cxxp2) {
+    void * self = (void *) this;
+    s32 a1 = (s32) cxxp1;
+    s32 a2 = (s32) cxxp2;
     s32 r = 0;
     s32 p = M2C_FIELD(self, s32 *, 0x1E8);
 
@@ -4083,7 +4153,8 @@ M2C_UNK _ZN3paf8PhWidget8SetStyleEii(void * self, s32 a1, s32 a2) {
     return r;
 }
 
-s32 _ZN3paf8PhWidget8SetStyleEif(s32 self) {
+int paf::PhWidget::SetStyle(int cxxp1, float cxxp2) {
+    s32 self = (s32) this;
     s32 r = 0;
     s32 p = M2C_FIELD(self, s32 *, 0x1E8);
 
@@ -4093,7 +4164,8 @@ s32 _ZN3paf8PhWidget8SetStyleEif(s32 self) {
     return r;
 }
 
-s32 _ZN3paf8PhWidget8SetStyleEiRK4vec4(s32 self) {
+int paf::PhWidget::SetStyle(int cxxp1, vec4 const& cxxp2) {
+    s32 self = (s32) this;
     s32 r = 0;
     s32 p = M2C_FIELD(self, s32 *, 0x1E8);
 
@@ -4113,7 +4185,11 @@ int paf::PhWidget::SetStyle(int id, int s, bool v) {
     return r;
 }
 
-M2C_UNK _ZN3paf8PhWidget8SetStyleEiii(void * self, s32 a1, s32 a2, s32 a3) {
+int paf::PhWidget::SetStyle(int cxxp1, int cxxp2, int cxxp3) {
+    void * self = (void *) this;
+    s32 a1 = (s32) cxxp1;
+    s32 a2 = (s32) cxxp2;
+    s32 a3 = (s32) cxxp3;
     s32 r = 0;
     s32 p = M2C_FIELD(self, s32 *, 0x1E8);
 
@@ -4133,7 +4209,11 @@ M2C_UNK _ZN3paf8PhWidget8SetStyleEiif(void * self, s32 a1, s32 a2, float a3) {
     return r;
 }
 
-M2C_UNK _ZN3paf8PhWidget8SetStyleEiiRK4vec4(void * self, s32 a1, s32 a2, void * a3) {
+int paf::PhWidget::SetStyle(int cxxp1, int cxxp2, vec4 const& cxxp3) {
+    void * self = (void *) this;
+    s32 a1 = (s32) cxxp1;
+    s32 a2 = (s32) cxxp2;
+    void * a3 = (void *) &cxxp3;
     s32 r = 0;
     s32 p = M2C_FIELD(self, s32 *, 0x1E8);
 
@@ -4143,7 +4223,10 @@ M2C_UNK _ZN3paf8PhWidget8SetStyleEiiRK4vec4(void * self, s32 a1, s32 a2, void * 
     return r;
 }
 
-M2C_UNK _ZN3paf8PhWidget8GetStyleEiRb(void * self, s32 a1, bool * a2) {
+int paf::PhWidget::GetStyle(int cxxp1, bool& cxxp2) {
+    void * self = (void *) this;
+    s32 a1 = (s32) cxxp1;
+    bool * a2 = (bool *) &cxxp2;
     s32 r = 0;
     s32 p = M2C_FIELD(self, s32 *, 0x1E8);
 
@@ -4153,7 +4236,10 @@ M2C_UNK _ZN3paf8PhWidget8GetStyleEiRb(void * self, s32 a1, bool * a2) {
     return r;
 }
 
-M2C_UNK _ZN3paf8PhWidget8GetStyleEiRi(void * self, s32 a1, s32 * a2) {
+int paf::PhWidget::GetStyle(int cxxp1, int& cxxp2) {
+    void * self = (void *) this;
+    s32 a1 = (s32) cxxp1;
+    s32 * a2 = (s32 *) &cxxp2;
     s32 r = 0;
     s32 p = M2C_FIELD(self, s32 *, 0x1E8);
 
@@ -4173,7 +4259,10 @@ M2C_UNK _ZN3paf8PhWidget8GetStyleEiRf(void * self, s32 a1, float * a2) {
     return r;
 }
 
-M2C_UNK _ZN3paf8PhWidget8GetStyleEiR4vec4(void * self, s32 a1, void * a2) {
+int paf::PhWidget::GetStyle(int cxxp1, vec4& cxxp2) {
+    void * self = (void *) this;
+    s32 a1 = (s32) cxxp1;
+    void * a2 = (void *) &cxxp2;
     s32 r = 0;
     s32 p = M2C_FIELD(self, s32 *, 0x1E8);
 
@@ -4183,7 +4272,11 @@ M2C_UNK _ZN3paf8PhWidget8GetStyleEiR4vec4(void * self, s32 a1, void * a2) {
     return r;
 }
 
-M2C_UNK _ZN3paf8PhWidget8GetStyleEiiRb(void * self, s32 a1, s32 a2, bool * a3) {
+int paf::PhWidget::GetStyle(int cxxp1, int cxxp2, bool& cxxp3) {
+    void * self = (void *) this;
+    s32 a1 = (s32) cxxp1;
+    s32 a2 = (s32) cxxp2;
+    bool * a3 = (bool *) &cxxp3;
     s32 r = 0;
     s32 p = M2C_FIELD(self, s32 *, 0x1E8);
 
@@ -4193,7 +4286,11 @@ M2C_UNK _ZN3paf8PhWidget8GetStyleEiiRb(void * self, s32 a1, s32 a2, bool * a3) {
     return r;
 }
 
-M2C_UNK _ZN3paf8PhWidget8GetStyleEiiRi(void * self, s32 a1, s32 a2, s32 * a3) {
+int paf::PhWidget::GetStyle(int cxxp1, int cxxp2, int& cxxp3) {
+    void * self = (void *) this;
+    s32 a1 = (s32) cxxp1;
+    s32 a2 = (s32) cxxp2;
+    s32 * a3 = (s32 *) &cxxp3;
     s32 r = 0;
     s32 p = M2C_FIELD(self, s32 *, 0x1E8);
 
@@ -4213,7 +4310,11 @@ M2C_UNK _ZN3paf8PhWidget8GetStyleEiiRf(void * self, s32 a1, s32 a2, float * a3) 
     return r;
 }
 
-M2C_UNK _ZN3paf8PhWidget8GetStyleEiiR4vec4(void * self, s32 a1, s32 a2, void * a3) {
+int paf::PhWidget::GetStyle(int cxxp1, int cxxp2, vec4& cxxp3) {
+    void * self = (void *) this;
+    s32 a1 = (s32) cxxp1;
+    s32 a2 = (s32) cxxp2;
+    void * a3 = (void *) &cxxp3;
     s32 r = 0;
     s32 p = M2C_FIELD(self, s32 *, 0x1E8);
 
@@ -4223,7 +4324,16 @@ M2C_UNK _ZN3paf8PhWidget8GetStyleEiiR4vec4(void * self, s32 a1, s32 a2, void * a
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhWidget10SetTextureERKNS_12SurfaceRCPtrINS_7SurfaceEEEi);
+int paf::PhWidget::SetTexture(paf::SurfaceRCPtr<paf::Surface> const &tex, int id) {
+    int r = 0;
+    s32 p = *(s32 *) ((u8 *) this + 0x1E8);
+
+    if (p != 0) {
+        r = M2C_FIELD(*(void **) p, int (**)(s32, paf::SurfaceRCPtr<paf::Surface> const &, int), 0x70)(p, tex, id);
+        func_00052F88(this);
+    }
+    return r;
+}
 
 s32 _ZNK3paf8PhWidget10GetTextureERNS_12SurfaceRCPtrINS_7SurfaceEEEi(Class_000D8898 *arg0) {
     s32 var_v0;
@@ -4422,7 +4532,25 @@ Class_000D8188::~Class_000D8188() {
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhButton18HandleKeycodeEventEPNS_7PhEventE);
 
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhButton22HandleFocusSwitchEventEPNS_7PhEventE);
+s32 paf::PhButton::HandleFocusSwitchEvent(paf::PhEvent *e) {
+    u8 dir = *((u8 *) e + 8);
+
+    if (dir != 0) {
+        if (dir < 3) {
+            goto one;
+        }
+        if (dir < 5) {
+            *((u8 *) this + 0x330) = 2;
+        }
+    }
+    goto done;
+one:
+    *((u8 *) this + 0x330) = 1;
+done:
+    ((paf::PhWidget *) this)->paf::PhWidget::HandleFocusSwitchEvent(e);
+    *((u8 *) this + 0x330) = 0;
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhButton19HandleFocusOutEventEPNS_7PhEventE);
 
@@ -5085,11 +5213,32 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00058FCC);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf10PhInfoList6CreateEif);
 #else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000721B4);
+
+int paf::PhInfoList::SetItemNum(int n) {
+    s32 cur;
+
+    if (*((u8 *) this + 0x330) == 0) {
+        return -1;
+    }
+    if (n <= 0) {
+        return -1;
+    }
+    cur = *(s32 *) ((u8 *) this + 0x374);
+    if (cur < n) {
+        func_0005976C(this, n - cur);
+        return 0;
+    }
+    if (n < cur) {
+        func_00059AB4(this, cur - n);
+        return 0;
+    }
+    return 0;
+}
 #endif
 
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf10PhInfoList10SetItemNumEi);
-
-#if FW_VERSION < 201
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0007236C);
 #endif
 
@@ -7155,7 +7304,22 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0007D0C8);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf9PhNumSpin6CreateEiibiPPNS_7PhSTextEPKi);
 
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf9PhNumSpin14SetDigitMaxTblEPKi);
+int paf::PhNumSpin::SetDigitMaxTbl(int const *tbl) {
+    int r = -1;
+    u32 i;
+
+    if (*((u8 *) this + 0x332) != 0) {
+        if (tbl != 0) {
+            PafArray<u8> *digits = (PafArray<u8> *) ((u8 *) this + 0x6C4);
+
+            for (i = 0; i < (u32) digits->count; i++) {
+                (*(PafArray<u8> *) ((u8 *) this + 0x6C4))[i] = *tbl++;
+            }
+            r = 0;
+        }
+    }
+    return r;
+}
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf9PhNumSpin15SetVisibleDigitEi);

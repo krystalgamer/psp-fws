@@ -35,13 +35,19 @@ INCLUDE_RODATA("nonmatchings/reboot", D_0001479C);
 
 #if FW_VERSION >= 150
 /* FlashInitialize; its strings are the INCLUDE_RODATA blobs above */
+#endif
+
 #if FW_VERSION == 150
 extern const char D_000146A4[];
 extern const char D_000146CC[];
-#else
+#endif
+
+#if FW_VERSION == 151
 extern const char D_00014764[];
 extern const char D_0001478C[];
 #endif
+
+#if FW_VERSION >= 150
 s32 func_0000015C(void) {
     if (func_00006FA4(0) < 0) {
 #if FW_VERSION == 150
@@ -204,7 +210,19 @@ INCLUDE_ASM("nonmatchings/reboot", func_000011B4);
 
 INCLUDE_ASM("nonmatchings/reboot", func_00001AAC);
 
-INCLUDE_ASM("nonmatchings/reboot", Kprintf);
+s32 Kprintf(const char *fmt, ...) {
+    __builtin_va_list ap;
+    s32 intr;
+    s32 ret = 0;
+
+    __builtin_va_start(ap, fmt);
+    intr = func_00002C2C();
+    if (D_00016DE4 != NULL) {
+        ret = D_00016DE4(D_00016DE8, fmt, ap, 0);
+    }
+    func_00002C58(intr);
+    return ret;
+}
 
 s32 func_00001C08(void) {
     return D_00017134;
@@ -274,7 +292,12 @@ s32 func_00001AE0(void) {
     return 0x80020001;
 }
 #else
-INCLUDE_ASM("nonmatchings/reboot", func_00001C34);
+s32 func_00001C34(s32 a0, s32 a1, s32 a2) {
+    if (D_00017138 != NULL) {
+        return ((s32 (*)(s32, s32, s32))D_00017138)(a0, a1, a2);
+    }
+    return 0x80020001;
+}
 #endif
 
 s32 func_00001C64(s32 arg0) {
@@ -291,7 +314,12 @@ s32 func_00001C74(void) {
     return 0x80020001;
 }
 #else
-INCLUDE_ASM("nonmatchings/reboot", func_00001C74);
+s32 func_00001C74(s32 a0, s32 a1, s32 a2) {
+    if (D_0001713C != NULL) {
+        return ((s32 (*)(s32, s32, s32))D_0001713C)(a0, a1, a2);
+    }
+    return 0x80020001;
+}
 #endif
 
 s32 func_00001CA4(s32 (*arg0)(void)) {

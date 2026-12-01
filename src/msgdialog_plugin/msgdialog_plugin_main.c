@@ -1,5 +1,6 @@
 /* lang: c++ */
-/* cflags: -Os */
+/* cflags: -Os -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "msgdialog_plugin_decls.h"
 
@@ -133,7 +134,11 @@ void func_000003F0(s32 arg0) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/msgdialog_plugin_main", func_00000414);
+Str_00000414::~Str_00000414() {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/msgdialog_plugin_main", func_00000444);
 
@@ -444,9 +449,9 @@ INCLUDE_ASM("nonmatchings/msgdialog_plugin_main", func_00000BE4);
 void func_00000998(void) {
     void *sp0;
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter()))));
-    func_00000E88(&sp0);
+    ((Str_00000E88 *) (&sp0))->~Str_00000E88();
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back()))));
-    func_00000E88(&sp0);
+    ((Str_00000E88 *) (&sp0))->~Str_00000E88();
 }
 #endif
 
@@ -454,9 +459,9 @@ void func_00000998(void) {
 void func_00000998(void) {
     void *sp0;
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter((Locale) (-1))))));
-    func_00000E88(&sp0);
+    ((Str_00000E88 *) (&sp0))->~Str_00000E88();
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back((Locale) (-1))))));
-    func_00000E88(&sp0);
+    ((Str_00000E88 *) (&sp0))->~Str_00000E88();
 }
 #endif
 
@@ -464,15 +469,19 @@ void func_00000998(void) {
 void func_00000C0C(void) {
     void *sp0;
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter()))));
-    func_00000E88(&sp0);
+    ((Str_00000E88 *) (&sp0))->~Str_00000E88();
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back()))));
-    func_00000E88(&sp0);
+    ((Str_00000E88 *) (&sp0))->~Str_00000E88();
 }
 #endif
 
 INCLUDE_ASM("nonmatchings/msgdialog_plugin_main", func_00000C58);
 
-INCLUDE_ASM("nonmatchings/msgdialog_plugin_main", func_00000E88);
+Str_00000E88::~Str_00000E88() {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+}
 
 #if FW_VERSION < 282
 void func_00000B68(s32 arg0, s32 arg1) {

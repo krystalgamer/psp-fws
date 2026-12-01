@@ -21,6 +21,12 @@ typedef struct {
     u32 size; /* 0x1C */
 } FatDirEnt;
 
+/* PrFILE drive argument passed by the 1.50+ driver wrappers (two copies in D_0001B100) */
+typedef struct {
+    s32 unk0;
+    s32 unk4;
+} FatmsDrvArg;
+
 /* prfile_mod.c heap bookkeeping (g_heapTbl, 128 entries). mem = -1 while being created. */
 typedef struct {
     SceUID heap; /* 0x0 */
@@ -503,6 +509,12 @@ extern u32 *D_0001A17C;
 extern u32 *D_0001A1FC;
 extern s32 D_0001B088;
 extern s32 D_0001B0C8;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern FatmsDrvArg D_0001B100[2];
+#endif
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern s32 D_0001B128; /* PrFILE code mode (1..5) */
+#endif
 extern s32 D_0001B248;
 extern FatmsHeapEnt D_0001B298[128];
 extern s32 D_0001B6A4;
@@ -547,6 +559,7 @@ extern s32 D_00027DCC; /* short-name tail position */
 extern s8 D_00027DD0[1]; /* per drive: 1 = flush after each operation */
 extern s8 D_00027DD1;
 extern s32 D_00027DD4;
+extern s32 (*D_000295B0)(s32, s32, s32);
 extern s32 (*D_00029730)(s32, s32, s32);
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern u32 D_00029D08[1]; /* 1.50: D_00027CC4 */
@@ -628,7 +641,7 @@ char *func_00001A18(char *s);
 s32 func_00001CD0_v151(u32 attr);
 s32 func_00001CD8(u32 attr);
 s32 func_00001DCC(FatmsPrivate *priv, SceIoDirent *dirent);
-s32 func_00001F98(void);
+s32 func_00001F98();
 s32 func_00001FA4(s32);
 s32 func_000026FC(void);
 M2C_UNK func_00002708();

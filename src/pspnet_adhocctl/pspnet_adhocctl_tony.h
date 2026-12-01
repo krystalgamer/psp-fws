@@ -117,6 +117,9 @@ struct SceNetAdhocctlScanInfo {
 	struct SceNetAdhocctlGroupName group_name;
 	struct SceNetEtherAddr bssid;
 	unsigned char padding[2];
+#if FW_VERSION >= 150
+	int mode;
+#endif
 };
 
 struct SceNetAdhocctlParameter {

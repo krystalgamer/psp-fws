@@ -475,9 +475,29 @@ s32 func_00002C90(void) {
     return 1;
 }
 
-INCLUDE_ASM("nonmatchings/paf", _ZNK3paf4View8ArgumentcviEv);
+paf::View::Argument::operator int() const {
+    switch (type) {
+    case 0:
+        return value.i;
+    case 1:
+        return (int) value.f;
+    case 2:
+        return 0;
+    }
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/paf", _ZNK3paf4View8ArgumentcvfEv);
+paf::View::Argument::operator float() const {
+    switch (type) {
+    case 0:
+        return (float) value.i;
+    case 1:
+        return value.f;
+    case 2:
+        return 0.0f;
+    }
+    return 0.0f;
+}
 
 INCLUDE_ASM("nonmatchings/paf", scePaf_8860B0FD);
 
@@ -495,9 +515,20 @@ void _ZN3paf4View4LoadERKNS0_9InitParamEPFvPS0_E(s32 arg0, s32 arg1) {
     func_000010AC(D_001A4E1C, arg0, arg1);
 }
 
-#if FW_VERSION < 282
+#if FW_VERSION < 260
+void paf::View::Unload(paf::View *view, void (*cb)(char const *)) {
+#if FW_VERSION < 150
+    view->PageCloseAll();
+#endif
+    func_00000F2C(D_001A4E1C, view, cb);
+}
+#endif
+
+#if FW_VERSION >= 260 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View6UnloadEPS0_PFvPKcE);
-#else
+#endif
+
+#if FW_VERSION == 282
 void _ZN3paf4View6UnloadEPS0_PFvPKcE(s32 arg0, s32 arg1) {
     func_00001174(D_001A4E1C, arg0, 0, arg1);
 }
@@ -677,7 +708,23 @@ void paf::View::PageClose(char const* cxxp1) {
 }
 #endif
 
+#if FW_VERSION < 200
+void paf::View::PageCloseAll() {
+    s32 table;
+    s32 node;
+    s32 res = resource;
+
+    if (res != 0 && PAF_Resource_DOMGetNodeTable(res, 0x800, &table) == 0) {
+        PAF_Resource_DOMGetNodeFirstChild(table, &node);
+        while (node != 0) {
+            PageClose((void *) node);
+            PAF_Resource_DOMGetNodeNext(node, &node);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View12PageCloseAllEv);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View12PageActivateEPv);
 
@@ -1167,7 +1214,9 @@ INCLUDE_ASM("nonmatchings/paf", func_0000BAEC);
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View12StopSoundAllEv);
 
-s32 _ZNK3paf4View9GetWidgetEPv(s32 arg0, s32 arg1) {
+int paf::View::GetWidget(void* cxxp1) const {
+    s32 arg0 = (s32) this;
+    s32 arg1 = (s32) cxxp1;
     return *func_0003F340(arg1);
 }
 #else
@@ -1187,9 +1236,7 @@ void paf::View::SetDrawPriority(int prio) {
     drawPriority = prio;
     func_00001614(D_001A4E1C, this, prio);
 }
-#endif
-
-#if FW_VERSION >= 200
+#else
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View15SetDrawPriorityEi);
 #endif
 
@@ -1211,9 +1258,7 @@ INCLUDE_ASM("nonmatchings/paf", _ZNK3paf4View12GetInterfaceEi);
 int paf::View::SetInterface(int id, void *p) {
     *func_0000CA4C(interfaces, &id) = p;
 }
-#endif
-
-#if FW_VERSION >= 200
+#else
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View12SetInterfaceEiPv);
 #endif
 
@@ -2506,7 +2551,15 @@ int PSJSExec::RegistExec(void (*cb)(void*, void*, void*, bool), void *a, void *b
 }
 
 #if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf", _ZN8PSJSExec21RegistExecTopPriorityEPFvPvS0_S0_bES0_S0_S0_b);
+int PSJSExec::RegistExecTopPriority(void (*cb)(void*, void*, void*, bool), void *a, void *b, void *c, bool sync) {
+    int r = -1;
+    void *p = *(void **) this;
+
+    if (p != 0) {
+        r = func_00011014(p, cb, a, b, c, 1, sync);
+    }
+    return r;
+}
 #else
 INCLUDE_ASM("nonmatchings/paf", func_00010420);
 #endif

@@ -445,7 +445,19 @@ INCLUDE_ASM("nonmatchings/wlan", func_000011AC);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/wlan", func_00000E7C);
+s32 func_00000E7C(SceWlanSoftc *sc) {
+    u16 buf[10];
+
+    ((u32 *)buf)[0] = 0;
+    ((u32 *)buf)[1] = 0;
+    ((u32 *)buf)[2] = 0;
+    ((u32 *)buf)[3] = 0;
+    ((u32 *)buf)[4] = 0;
+    func_0000B050(sc->mac, 0x201, buf);
+    *(SceWlanEtherAddr16 *)&sc->etherAddr = *(SceWlanEtherAddr16 *)&buf[3];
+    sc->unkA0 = func_0000310C();
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 282
@@ -1184,7 +1196,24 @@ s32 sceWlanGPSend(s32 arg0, void *buf, u32 size) {
     setK1(oldK1);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 271
+s32 sceWlanGPSend(s32 arg0, void *buf, u32 size) {
+    SceWlanSoftc *sc = D_000191B0;
+    s32 ret;
+    u32 oldK1 = shiftK1();
+
+    if (k1IsUserMode() && ((((u32)buf | size | ((u32)buf + size)) >> 31) ^ 1) == 0)
+        ret = 0x80410D13;
+    else
+        ret = func_00006278(sc, arg0, buf, size);
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/wlan", sceWlanGPSend);
 #endif
 
@@ -1201,7 +1230,24 @@ s32 sceWlanGPRecv(s32 arg0, void *buf, u32 size, s32 *out) {
     setK1(oldK1);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 271
+s32 sceWlanGPRecv(s32 arg0, void *buf, u32 size, s32 *out) {
+    SceWlanSoftc *sc = D_000191B0;
+    s32 ret;
+    u32 oldK1 = shiftK1();
+
+    if ((k1IsUserMode() && ((((u32)buf | size | ((u32)buf + size)) >> 31) ^ 1) == 0) || (k1IsUserMode() && (s32)out < 0))
+        ret = 0x80410D13;
+    else
+        ret = func_00006338(sc, arg0, buf, size, out);
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/wlan", sceWlanGPRecv);
 #endif
 
@@ -1414,8 +1460,6 @@ INCLUDE_ASM("nonmatchings/wlan", func_0000390C);
 #endif
 
 #if FW_VERSION < 150
-typedef struct { u16 h[3]; } SceWlanEtherAddr16;
-
 s32 func_00003A20(SceWlanSoftc *sc) {
     u16 buf[10];
 
@@ -1529,7 +1573,18 @@ s32 func_00002BC8(void *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 260
+#if FW_VERSION >= 150 && FW_VERSION < 260
+s32 sceWlanSetWakeUp(void) {
+    s32 ret;
+    u32 oldK1 = shiftK1();
+
+    ret = 0x80000003;
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/wlan", sceWlanSetWakeUp);
 #endif
 
@@ -1548,11 +1603,20 @@ s32 sceWlanDrv_driver_40B0AA4A(void) {
     return ret;
 }
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/wlan", sceWlanDrv_driver_8D5F551B);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceWlanDrv_driver_8D5F551B(u32 val) {
+    SceWlanSoftc *sc = D_000191B0;
+
+    if (val & 0xFF000000)
+        return 0x80410D81;
+    M2C_FIELD(sc, u32 *, 0x2CC) = val;
+    return 0;
+}
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/wlan", sceWlanDrv_driver_8D5F551B);
+#else
 void func_00002C5C(void *ifh) {
     SceWlanSoftc *sc = sceNetGetIfhandleOpt(ifh);
     SceWlanMsg *msg = func_00008440(sc, sizeof(SceWlanMsg));
@@ -1655,7 +1719,22 @@ INCLUDE_RODATA("nonmatchings/wlan", D_000175D0);
 INCLUDE_ASM("nonmatchings/wlan", func_00003C10);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION == 150
+s32 func_00002C50(SceSize args, void *argp) {
+    SceWlanSoftc *sc = *(SceWlanSoftc **)argp;
+    SceWlanMac *mac;
+    s32 ret = 0;
+
+    sc->flags &= 0x6000;
+    mac = sc->mac;
+    if (func_00006B04(mac) < 0 || mac->reset(mac) < 0 || func_00000E7C(sc) < 0 || func_00000F1C(sc) < 0)
+        ret = -1;
+    sceKernelExitThread(ret);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/wlan", func_00002C50);
 #endif
 
@@ -1839,9 +1918,33 @@ s32 func_0000368C(SceWlanSoftc *sc) {
 INCLUDE_ASM("nonmatchings/wlan", func_00003678);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/wlan", func_000036EC);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_000036EC(s32 arg) {
+    SceWlanSoftc *sc = D_000191B0;
+    s32 intr;
+    SceWlanMsg *msg;
 
+    sc->flags |= 0x2000;
+    if ((sc->flags & 0x4000) == 0 && sc->thread264 > 0)
+        sceKernelTerminateThread(sc->thread264);
+    intr = sceKernelCpuSuspendIntr();
+    msg = &D_0002A858;
+    msg->cmd = 0x8000000E;
+    if ((msg->state & 1) == 0) {
+        msg->state = 3;
+        msg->arg = arg;
+        sceKernelSendMbx(sc->mbx, msg);
+    }
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/wlan", func_000036EC);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 s32 func_000037A4(s32 *arg0) {
     func_000036EC(*arg0);
     return 0;
@@ -2122,9 +2225,39 @@ s32 func_00005FA8(SceWlanSoftc *sc, SceWlanKeyReq *in) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/wlan", func_00006278);
+s32 func_00006278(SceWlanSoftc *sc, s32 arg0, void *buf, u32 size) {
+    SceWlanMac *mac = sc->mac;
+    s32 ret = 0;
 
-INCLUDE_ASM("nonmatchings/wlan", func_00006338);
+    func_000022C0(sc);
+    if ((sc->flags & 0x800) == 0) {
+        ret = 0x80410D14;
+    } else if (mac->txLen < size) {
+        ret = 0x80410D13;
+    } else {
+        if (mac->gpSend != NULL)
+            mac->gpSend(mac, arg0, buf, size);
+    }
+    func_000022E4(sc);
+    return ret;
+}
+
+s32 func_00006338(SceWlanSoftc *sc, s32 arg0, void *buf, u32 size, s32 *out) {
+    SceWlanMac *mac = sc->mac;
+    s32 ret = 0;
+
+    func_000022C0(sc);
+    if ((sc->flags & 0x800) == 0) {
+        ret = 0x80410D14;
+    } else if (mac->nAddrs < arg0 || mac->txLen < size) {
+        ret = 0x80410D13;
+    } else {
+        if (mac->gpRecv != NULL)
+            mac->gpRecv(mac, arg0, buf, size, out);
+    }
+    func_000022E4(sc);
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -2445,7 +2578,19 @@ s32 func_00006640(SceWlanQueue *q, SceWlanQEnt *e) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/wlan", func_00006640);
+s32 func_00006640(SceWlanQueue *q, SceWlanQEnt *e) {
+    s32 intr = sceKernelCpuSuspendIntr();
+
+    e->next = q->head;
+    if (q->tail == NULL) {
+        q->head = e;
+        q->tail = e;
+    } else {
+        q->head = e;
+    }
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 282

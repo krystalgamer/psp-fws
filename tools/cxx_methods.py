@@ -214,7 +214,7 @@ def main():
                     continue
                 this, rest = None, cps
             elif cps and not static and (len(cps) == len(params) + 1 or (
-                    len(cps) <= len(params) and re.search(r"\barg0$", cps[0])
+                    len(cps) <= len(params) and re.search(r"\b(?:arg0|self)$", cps[0])
                     and (len(cps) < len(params) or all("float" in x for x in params[len(cps) - 1:])))):
                 # m2c drops unused trailing parameters; one missing non-float parameter could also be a
                 # static member (Unload(View*, cb) = (arg0, arg1)): not guessed
@@ -233,16 +233,16 @@ def main():
                 continue
             pro = []
             if this:
-                cty = re.sub(r"\barg0$", "", this).strip()
+                cty = re.sub(r"\b(?:arg0|self)$", "", this).strip()
                 pro.append(f"    {this} = ({cty}) this;")
             bad = False
             for i, c in enumerate(rest):
-                mm = re.match(r"^(.*?)\s*\b(arg\d+)$", c)
+                mm = re.match(r"^(.*?)\s*\b(\w+)$", c)
                 if not mm:
                     bad = True
                     break
                 t = params[i]
-                if ("float" in t and not FNPTR.match(t)) != (mm[1] == "f32") or mm[2] != f"arg{i + (1 if this else 0)}":
+                if ("float" in t and not FNPTR.match(t)) != (mm[1] == "f32") or (mm[2].startswith("arg") and mm[2] != f"arg{i + (1 if this else 0)}"):
                     bad = True
                     break
                 amp = "&" if "&" in t else ""
@@ -261,19 +261,35 @@ def main():
                 continue
             plans.append((f, e, new, qual, member, fwd + [f"enum:{x}" for x in sorted(pen)], in_shared, hm["name"]))
     # a member already declared in its class with another return type (e.g. `int` vs m2c's `s32`)
+    INTLIKE = {"int", "s32", "M2C_UNK", "u32", "unsigned int", "void"}
+
     def declared_as(qual, member):
         nm = re.sub(r"^\s*(?:static\s+)?[\w:<>\s\*&]+?\s(\**\w+\()", r"\1", member.strip()).lstrip("*")
         for t in list(shared_text.values()) + list(types.values()):
             se = class_block(t, qual)
             if se:
                 for l in t[se[0]:se[1]].split("\n"):
-                    if nm in l and l.strip() != member.strip():
-                        return True
-        return False
-    kept = [p for p in plans if not declared_as(p[3], p[4])]
+                    # parameter names in the class declaration (`int SetStyle(int id, int style, int value);`)
+                    ln = re.sub(r"(?<=[\w*&>])\s+(?!const\b)[A-Za-z_]\w*\s*(?=[,)])", "", l)
+                    if nm in ln and ln.strip() != member.strip():
+                        return l.strip()
+        return None
+
+    def retype(p):
+        """a member declared with another int-like return type (s32 vs int): the definition takes it"""
+        d = declared_as(p[3], p[4])
+        if d is None:
+            return p
+        dm = re.match(r"^(?:static\s+|virtual\s+)?(.*?)\s*\b\w+\(", d)
+        mm = re.match(r"^\s*(?:static\s+)?(.*?)\s*\b\w+\(", p[4])
+        if not dm or not mm or dm[1] not in INTLIKE or mm[1] not in INTLIKE or (dm[1] == "void") != (mm[1] == "void"):
+            return None
+        new = p[2].replace(mm[1] + " " + p[3] + "::", dm[1] + " " + p[3] + "::", 1)
+        return (p[0], p[1], new, p[3], d if d.startswith("    ") else "    " + d, *p[5:])
+    kept = [q for q in (retype(p) for p in plans) if q is not None]
     if len(kept) != len(plans):
         why["declared with another return type"] = len(plans) - len(kept)
-        plans = kept
+    plans = kept
     print(f"{mod}: {len(plans)} member functions to define; skipped: "
           + ", ".join(f"{k} {n}" for k, n in sorted(why.items())))
     if a.v:
