@@ -47,6 +47,7 @@ extern s32 D_000023C0;
 extern SceDlCtx *D_000023C4;
 extern s32 D_000023C8;
 extern s32 D_000023FC;
+extern s32 D_00002904;
 extern void *D_00003D64;
 extern s32 D_00003D90;
 
