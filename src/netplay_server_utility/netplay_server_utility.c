@@ -169,7 +169,10 @@ INCLUDE_RODATA("nonmatchings/netplay_server_utility", D_00003730);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_0000015C);
+void func_0000015C(void) {
+    D_00003D10->PageOpen("page_netplay_dialog", 0, 0);
+    D_00003D10->PageActivate("page_netplay_dialog");
+}
 
 void func_000001AC(void) {
     D_00003D10->PageCloseAll();
@@ -228,7 +231,7 @@ void func_00000388(void) {
 
 #if FW_VERSION == 100
 void func_000003CC(void) {
-    func_000019C4(D_0000459C);
+    func_000019C4(&D_0000459C);
     D_00003D0C = 0;
     D_00003D14 = 0;
 }
@@ -895,7 +898,19 @@ void func_000018CC(void) {
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001A20);
 #endif
 
+#if FW_VERSION == 100
+void func_00001A78(u8 ok) {
+    if (D_00003CF0 != 0) {
+        if (ok) {
+            D_00003CF0->unk18(10);
+        } else {
+            D_00003CF0->unk18(11);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001A78);
+#endif
 
 #if FW_VERSION == 100
 void func_0000192C(void) {
@@ -935,7 +950,7 @@ void func_000019A8(void) {
     func_0000320C();
 }
 
-void func_000019C4(void *p) {
+void func_000019C4(Class_00004490_2 *p) {
     func_000032A0(p);
 }
 #endif
@@ -951,7 +966,7 @@ void func_00001E34(void) {
     func_0000320C();
 }
 
-void func_00001E50(void *p) {
+void func_00001E50(Class_00004490_2 *p) {
     func_000032A0(p);
 }
 #endif
@@ -1267,7 +1282,15 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_0000319C);
 
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_0000320C);
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000032A0);
+void func_000032A0(Class_00004490_2 *p) {
+    p->unk4 = 0;
+    p->unk8 = 0;
+    p->unkC = 0;
+    p->unk10 = 0;
+    p->unk14 = 0;
+    p->unk18 = 0;
+    p->unk1C = 0;
+}
 
 #if FW_VERSION < 282
 void func_000025E4(void *arg0) {
@@ -1283,7 +1306,15 @@ void func_000032C0(struct Unk_func_000032C0_0 *arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+s32 func_000032F8(Class_00004490_2 *p, s32 arg) {
+    p->vfunc10();
+    p->unk14->unk0(arg);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000032F8);
+#endif
 
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00003344);
 
