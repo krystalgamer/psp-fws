@@ -656,7 +656,13 @@ extern s32 D_0000F104;
 extern s32 D_0000F194;
 extern s32 D_0000F198;
 extern void **D_0000F19C;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern SceHttpMallocFuncs D_0000F1A8; /* 1.50: D_0000DCC0 */
+#endif
 extern s32 D_0000F1B4;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern s32 D_0000F1B8; /* 1.50: D_0000DD28 */
+#endif
 extern s32 D_0000F1FC;
 extern s32 D_0000F590;
 extern s32 D_0001A194;
@@ -753,7 +759,7 @@ s32 func_00005EF4(s32);
 int func_000060F8(SceHttpReq *req, void *buf, SceSize len, int flags);
 void *func_00006320(SceSize size);
 void func_00006380(SceHttpConn *con);
-s32 func_00006388(s32);
+void func_00006388(void *ptr);
 void func_0000646C(void *arg0, void *arg1, u32 arg2, s32 arg3);
 s32 func_0000649C(s32);
 void func_000064A8(void *arg0, void *arg1, u32 arg2, s32 arg3);

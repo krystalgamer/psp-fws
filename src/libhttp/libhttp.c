@@ -4276,11 +4276,45 @@ INCLUDE_ASM("nonmatchings/libhttp", func_00006664);
 INCLUDE_ASM("nonmatchings/libhttp", func_00006734);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void *func_00006320(SceSize size) {
+    void *ptr;
+
+    if (D_0000F1A8.malloc_func == NULL) {
+        if (sceKernelTryAllocateVpl(D_0000F1B4, size, &ptr) < 0) {
+            ptr = NULL;
+        }
+    } else {
+        ptr = D_0000F1A8.malloc_func(size);
+    }
+    if (ptr != NULL) {
+        D_0000F1B8++;
+    }
+    return ptr;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/libhttp", func_00006320);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_00006388(void *ptr) {
+    if (ptr != NULL)
+        D_0000F1B8--;
+    if (D_0000F1A8.free_func == NULL) {
+        sceKernelFreeVpl(D_0000F1B4, ptr);
+    } else {
+        D_0000F1A8.free_func(ptr);
+    }
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/libhttp", func_00006388);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpSetMallocFunction);
 #endif
 
@@ -4291,7 +4325,14 @@ INCLUDE_ASM("nonmatchings/libhttp", func_0000B7D8);
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/libhttp", func_0000649C);
 
-INCLUDE_ASM("nonmatchings/libhttp", func_00006524);
+void *func_00006524(void *ptr, SceSize size) {
+    void *ret = NULL;
+
+    if (D_0000F1A8.realloc_func != NULL) {
+        ret = D_0000F1A8.realloc_func(ptr, size);
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
