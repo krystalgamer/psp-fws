@@ -99,7 +99,7 @@ s32 module_reboot_before(void) {
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000018F0);
 
 void func_00001A08(void) {
-    _ZN3paf4View9PageCloseEPKc(D_0000A288, &D_000088C4);
+    ((paf::View *) (D_0000A288))->paf::View::PageClose((char const*) (&D_000088C4));
 }
 #endif
 
