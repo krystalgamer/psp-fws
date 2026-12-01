@@ -878,7 +878,22 @@ s32 _sceKernelReturnFromCallback(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/threadman", func_00000B84);
+s32 func_00000B84(void)
+{
+    s32 ret;
+    asm volatile("move %0, $2" : "=r"(ret));
+    SceThread *thread;
+    void *ctx;
+
+    sceKernelCpuSuspendIntr();
+    thread = g_threadmanInfo.currentThread;
+    ctx = thread->callbackContext;
+    thread->waitRet = ret;
+    if (ctx == NULL)
+        return 0x80020064;
+    ReturnToThread(ctx);
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/threadman", func_00000BD8);
 #endif
@@ -5081,7 +5096,15 @@ INCLUDE_ASM("nonmatchings/threadman", sceKernelSysClock2USecWide);
 #endif
 
 #if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/threadman", func_0000B634);
+u64 func_0000B634(void)
+{
+    volatile SceThreadmanInfo *info = &g_threadmanInfo;
+    u32 hi = info->unk434;
+    u32 lo = *(volatile u32 *)0xBC600000;
+    if (lo < info->unk430)
+        hi++;
+    return ((u64)hi << 32) + lo;
+}
 #endif
 
 #if FW_VERSION < 150
