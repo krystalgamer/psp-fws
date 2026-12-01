@@ -374,7 +374,7 @@ s32 func_00004164(struct Unk_func_00004164_0 *arg0);
 s32 func_0000420C(void);
 s32 func_00004250(SceUmdDiscInfo *info);
 s32 func_00004264(s32 *arg0);
-SceUmd9660File *func_000042A0(s32 count, s32 *err);
+SceUmd9660File *func_000042A0(s32 num, s32 *err);
 s32 func_000042A8(SceUmdDiscInfo *info);
 s32 func_00004300(s32);
 s32 func_00004308(void);

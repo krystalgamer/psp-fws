@@ -2225,7 +2225,24 @@ void func_000046C4(void) {
 }
 #endif
 
+#if FW_VERSION < 201
+SceUmd9660File *func_000042A0(s32 num, s32 *err) {
+    s32 i;
+
+    if ((u32)(num - 1) >= 8) {
+        *err = 0x80010016;
+        return NULL;
+    }
+    for (i = 0; i < 8; i++) {
+        D_00007000[i].drive = g_umd9660Drives;
+        D_00007000[i].state = 1;
+        D_00007000[i].iob = NULL;
+    }
+    return D_00007000;
+}
+#else
 INCLUDE_ASM("nonmatchings/umd9660", func_000042A0);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/umd9660", func_00003D24);
