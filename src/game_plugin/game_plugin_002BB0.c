@@ -1328,7 +1328,13 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000074D0);
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006578);
 #endif
 
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00007548);
+VList::VList() : count(0) {
+    VListNode *node = (VListNode *) sce_paf_private_malloc2(sizeof(VListNode));
+
+    this->head = node;
+    node->next = node;
+    this->head->prev = this->head;
+}
 
 #if FW_VERSION < 282
 void func_0000664C(void **arg0) {
