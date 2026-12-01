@@ -41,4 +41,5 @@ s32 func_00003D88(s32 ms, s32 page, s32 pool, void *s);
 s32 sceMgrAllocKeyReg(s32 a);
 s32 sceMgrRandom(void *buf, s32 len);
 s32 sceMgrDecryptKicv(s32 kr, void *buf, s32 a);
+s32 sceMgrMSSetRd(s32 ms, void *rd);
 #endif
