@@ -656,6 +656,48 @@ struct PhWidgetFade {
     s32 unk18;
     u8 flag;
 };
+namespace paf {
+/* colour lookup table surface (layout checked for 1.00 only) */
+class SurfaceCLUT {
+public:
+    int Copy(void*);
+    u8 unk0[0xC];
+    s32 bitsPerEntry;   /* 0x0C: log2 */
+    u8 unk10[0x18 - 0x10];
+    s32 count;          /* 0x18 */
+    s32 unk1C;
+    void *data;         /* 0x20 */
+};
+}
+/* the comparator object passed to paf's map constructors */
+struct PafLess {
+    PafLess() {}
+    PafLess(PafLess const &) {}
+};
+namespace paf {
+class View::InitParam {
+public:
+    InitParam();
+    void *unk0;
+    s32 unk4;
+    s32 unk8;
+    void *unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    void *unk24;
+    s32 unk28;
+    s32 unk2C;
+    s32 unk30;
+    s32 unk34;
+    s32 unk38;
+    s32 unk3C;
+    u8 map[0xC];
+    s32 unk4C;
+};
+}
 /* scoped dispatch-thread suspension (inline ctor/dtor): the saved state stays on the stack */
 class PafDispatchLock {
 public:
@@ -714,6 +756,7 @@ template <class T> struct PafPtrIter {
     }
     bool operator!=(PafPtrIter const &o) const { return p != o.p; }
     T &operator*() const { return *p; }
+    PafPtrIter operator+(int n) const { return PafPtrIter(p + n); }
 };
 }
 /* PhList item group (an array of item widgets) */
@@ -984,6 +1027,7 @@ public:
     void SetShadowRender(paf::PhSRender*);
     int SetValue(float);
     int SetMaxValue(float);
+    int ChangeValue(float, float, int);
 };
 }
 namespace paf {
@@ -5844,6 +5888,7 @@ typedef struct PhXmBar PhXmBar;
 typedef struct PhXmItem PhXmItem;
 typedef struct PhXmList PhXmList;
 typedef struct SurfaceBase SurfaceBase;
+typedef struct SurfaceCLUT SurfaceCLUT;
 typedef struct SyncCall SyncCall;
 typedef struct Thread Thread;
 typedef struct psjsname_impl psjsname_impl;
@@ -7170,7 +7215,7 @@ void func_0000BEDC(s32 arg0);
 void func_0000C0A0(struct Unk_func_0000C0A0_0 *arg0);
 void func_0000C174(struct Unk_func_0000C174_0 *arg0);
 void func_0000C248(struct Unk_func_0000C248_0 *arg0);
-void func_0000C280(s32 arg0);
+void func_0000C280(void *, PafLess);
 void func_0000C29C(void);
 void func_0000C2B8(s32 arg0);
 void func_0000C2D4(s32 arg0);
@@ -8658,6 +8703,7 @@ s32 func_000EE138(s32 arg0, s32 arg1);
 s32 func_000EE164(void);
 void func_000EE370(struct Unk_func_000EE370_0 *arg0);
 void func_000EE3AC(struct Unk_func_000EE3AC_0 *arg0);
+void func_000EE8DC(...);
 s32 func_000EE950(s32 arg0, s32 arg1);
 s32 func_000EE97C(void);
 void func_000EEDD0(struct Unk_vt_func_000EEDD0_arg0 **arg0);

@@ -1417,9 +1417,29 @@ INCLUDE_ASM("nonmatchings/pafmini", func_00002920);
 
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/pafmini", func_00002814);
-#endif
 
+paf::View::InitParam::InitParam() {
+    PafLess cmp;
+
+    unk0 = &D_000E6030;
+    unk4 = 0;
+    unkC = &D_000E6030;
+    unk10 = 0;
+    unk18 = 0;
+    unk1C = 0;
+    unk20 = 0;
+    unk24 = &D_000E6030;
+    unk28 = 0;
+    unk30 = 0;
+    unk34 = 100;
+    unk38 = 0;
+    unk3C = 0;
+    func_0000A708(map, cmp);
+    unk4C = 12;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View9InitParamC1Ev);
+#endif
 
 void _ZN3paf4View4LoadERKNS0_9InitParamEPFvPS0_E(s32 arg0, s32 arg1) {
     func_000014E4(D_000E15A8, arg0, arg1);
@@ -2274,7 +2294,7 @@ void func_0000A6D0(struct Unk_func_0000A6D0_0 *arg0) {
 INCLUDE_ASM("nonmatchings/pafmini", func_00002464);
 #endif
 
-void func_0000A708(void) {
+void func_0000A708(void *arg0, PafLess arg1) {
     func_0000AE20();
 }
 

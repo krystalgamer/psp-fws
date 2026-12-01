@@ -129,6 +129,7 @@ public:
     void PauseAnim(bool);
     void StartAnim(bool);
     void HideFade(float, bool, int);
+    int RemoveChild(int);
 };
 
 class View {
@@ -144,6 +145,7 @@ public:
             float f;
         } value;
     };
+    class InitParam;    /* defined in the module decls */
     SurfaceRCPtr<Surface> GetTexture(const char *name) const;
     void PageOpen(char const*, int, int);
     void PageClose(char const*);

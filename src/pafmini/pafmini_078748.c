@@ -2758,7 +2758,17 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008FECC);
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008FF70);
 #endif
 
+#if FW_VERSION == 100
+int paf::SurfaceCLUT::Copy(void *src) {
+    if (data == 0) {
+        return 100;
+    }
+    sce_paf_private_memcpy(data, src, ((count << bitsPerEntry) + 7) >> 3);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", _ZN3paf11SurfaceCLUT4CopyEPv);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00090078);
 

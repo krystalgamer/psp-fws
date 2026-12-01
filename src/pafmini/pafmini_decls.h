@@ -3026,6 +3026,48 @@ public:
     s32 h;
 };
 }
+namespace paf {
+/* colour lookup table surface (layout checked for 1.00 only) */
+class SurfaceCLUT {
+public:
+    int Copy(void*);
+    u8 unk0[0xC];
+    s32 bitsPerEntry;   /* 0x0C: log2 */
+    u8 unk10[0x18 - 0x10];
+    s32 count;          /* 0x18 */
+    s32 unk1C;
+    void *data;         /* 0x20 */
+};
+}
+/* the comparator object passed to paf's map constructors */
+struct PafLess {
+    PafLess() {}
+    PafLess(PafLess const &) {}
+};
+namespace paf {
+class View::InitParam {
+public:
+    InitParam();
+    void *unk0;
+    s32 unk4;
+    s32 unk8;
+    void *unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    void *unk24;
+    s32 unk28;
+    s32 unk2C;
+    s32 unk30;
+    s32 unk34;
+    s32 unk38;
+    s32 unk3C;
+    u8 map[0xC];
+    s32 unk4C;
+};
+}
 /* scoped dispatch-thread suspension (inline ctor/dtor): the saved state stays on the stack */
 class PafDispatchLock {
 public:
@@ -3084,6 +3126,7 @@ template <class T> struct PafPtrIter {
     }
     bool operator!=(PafPtrIter const &o) const { return p != o.p; }
     T &operator*() const { return *p; }
+    PafPtrIter operator+(int n) const { return PafPtrIter(p + n); }
 };
 }
 /* PhList item group (an array of item widgets) */
@@ -3140,7 +3183,7 @@ public:
 class PSJSHeap {
 public:
     void private_malloc(unsigned int);
-    void private_free(void*);
+    static void private_free(void*);
 };
 class PSJSValue {
 public:
@@ -3452,6 +3495,7 @@ public:
     void SetShadowRender(paf::PhSRender*);
     int SetValue(float);
     int SetMaxValue(float);
+    int ChangeValue(float, float, int);
 };
 }
 namespace paf {
@@ -4037,6 +4081,7 @@ typedef struct PhXmBar PhXmBar;
 typedef struct PhXmItem PhXmItem;
 typedef struct PhXmList PhXmList;
 typedef struct SurfaceBase SurfaceBase;
+typedef struct SurfaceCLUT SurfaceCLUT;
 typedef struct SyncCall SyncCall;
 typedef struct Thread Thread;
 typedef struct psjsname_impl psjsname_impl;
@@ -5301,7 +5346,7 @@ void func_00009554(void);
 void func_00009A44(void *arg0, s32 arg1);
 M2C_UNK func_00009D9C(void *, s32);
 void func_0000A6D0(struct Unk_func_0000A6D0_0 *arg0);
-void func_0000A708(void);
+void func_0000A708(void *, PafLess);
 void func_0000A724(void);
 void func_0000A740(void);
 void func_0000A75C(void);
@@ -6244,6 +6289,7 @@ s32 func_000661DC(s32 arg0, s32 arg1);
 s32 func_00066208(void);
 void func_00066414(struct Unk_func_00066414_0 *arg0);
 void func_00066450(struct Unk_func_00066450_0 *arg0);
+void func_00066980(...);
 s32 func_000669F4(s32 arg0, s32 arg1);
 s32 func_00066A20(void);
 void func_00066E74(struct Unk_vt_func_00066E74_arg0 **arg0);
@@ -7389,6 +7435,7 @@ s32 scePaf_C2E4423A(Class_000D8898 *arg0);
 void scePaf_C8E7B03F(s32 arg0);
 s32 scePaf_D1EE972C(struct Unk_scePaf_D1EE972C_0 *arg0, s32 arg1, s32 arg2, s32 arg3);
 M2C_UNK scePaf_DB230BE1(...);
+void scePaf_DDA68BE8(void *, int, float, float, int, void *, void *);
 void scePaf_F577BC82(s32 arg0);
 void scePaf_F89014B3(struct Unk_scePaf_F89014B3_0 *arg0, s32 arg1);
 void sceRegCloseCategory(void);
