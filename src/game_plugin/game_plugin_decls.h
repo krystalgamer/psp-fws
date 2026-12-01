@@ -61,6 +61,22 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV16Class_00011AE8_2 is data (vptr = label - 8 + 8) */
+class Class_00011AE8_2 {
+public:
+    virtual ~Class_00011AE8_2();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00011F38 is data (vptr = label - 8 + 8) */
+class Class_00011F38 {
+public:
+    virtual ~Class_00011F38();
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_00012158 is data (D_00012158 - 8); D2 not in the binary */
 class Class_00012158 : public PageManager {
 public:
@@ -68,6 +84,14 @@ public:
     s32 unk30;
     Class_00012158(s32 arg1);
     virtual ~Class_00012158();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00019308 is data (vptr = label - 8 + 8) */
+class Class_00019308 {
+public:
+    virtual ~Class_00019308();
 };
 #endif
 
@@ -216,7 +240,10 @@ typedef void (*func_ptr)(void);
 typedef struct Class_00011860 Class_00011860;
 typedef struct Class_00011890 Class_00011890;
 typedef struct Class_00011AE8 Class_00011AE8;
+typedef struct Class_00011AE8_2 Class_00011AE8_2;
+typedef struct Class_00011F38 Class_00011F38;
 typedef struct Class_00012158 Class_00012158;
+typedef struct Class_00019308 Class_00019308;
 typedef struct PageManager PageManager;
 typedef struct PhHandler PhHandler;
 struct Class_00011860 {
@@ -228,10 +255,19 @@ struct Class_00011890 {
 struct Class_00011AE8 {
     void *vptr;
 };
+struct Class_00011AE8_2 {
+    void *vptr;
+};
+struct Class_00011F38 {
+    void *vptr;
+};
 struct Class_00012158 {
     void *vptr;
     u8 pad4[0x2C];
     s32 unk30;
+};
+struct Class_00019308 {
+    void *vptr;
 };
 struct PageManager {
     void *vptr;
@@ -343,6 +379,8 @@ void _ZN14Class_00011AE8D1Ev(M2C_UNK **arg0);
 #endif
 void _ZN14Class_00012158C1Ei(void *arg0, s32 arg1);
 void _ZN14Class_00012158C2Ei(void *arg0, s32 arg1);
+void _ZN14Class_00019308D0Ev(M2C_UNK **arg0);
+void _ZN16Class_00011AE8_2D0Ev(M2C_UNK **arg0);
 M2C_UNK _ZN3paf8PhWidget11SetIntervalEifPFvPS0_PNS_7PhTimerEiPvES4_(f32, s32, M2C_UNK, s32, s32);
 M2C_UNK _ZN3vsh26ShowButtonNavigation_EnterEb(M2C_UNK);
 M2C_UNK func_00000000(...);

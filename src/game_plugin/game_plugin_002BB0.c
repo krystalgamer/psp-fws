@@ -192,26 +192,19 @@ Class_00011AE8::~Class_00011AE8() {
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004104);
-
-void func_00003F18(M2C_UNK **arg0) {
-    *arg0 = &D_00011AE8;
-    operator delete((void *) (arg0));
-}
 #endif
 
 #if FW_VERSION >= 350
-void func_0000403C(M2C_UNK **arg0) {
-    *arg0 = &D_00019308;
-    operator delete((void *) (arg0));
+Class_00019308::~Class_00019308() {
 }
 #endif
 
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004064);
+#endif
 
-void func_0000412C(M2C_UNK **arg0) {
-    *arg0 = &D_00011AE8;
-    operator delete((void *) (arg0));
+#if FW_VERSION >= 250
+Class_00011AE8_2::~Class_00011AE8_2() {
 }
 #endif
 
@@ -233,6 +226,8 @@ __asm__(".globl _ZTV14Class_00011AE8\n_ZTV14Class_00011AE8 = D_00011AC8 - 8\n");
 
 #if FW_VERSION >= 350
 INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00019308);
+
+__asm__(".globl _ZTV14Class_00019308\n_ZTV14Class_00019308 = D_00019308 - 8\n");
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
@@ -243,7 +238,9 @@ __asm__(".globl _ZTV14Class_00011AE8\n_ZTV14Class_00011AE8 = D_00011AD8 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00011AE8);
 
-#if FW_VERSION < 250
+#if FW_VERSION >= 250
+__asm__(".globl _ZTV16Class_00011AE8_2\n_ZTV16Class_00011AE8_2 = D_00011AE8 - 8\n");
+#else
 __asm__(".globl _ZTV14Class_00011AE8\n_ZTV14Class_00011AE8 = D_00011AE8 - 8\n");
 #endif
 
@@ -1295,11 +1292,11 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000061D0);
 
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000071EC);
 
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_0000723C);
+INCLUDE_ASM("nonmatchings/game_plugin_002BB0", _ZN14Class_00011F38D2Ev);
 
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00007278);
+INCLUDE_ASM("nonmatchings/game_plugin_002BB0", _ZN14Class_00011F38D1Ev);
 
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000072B4);
+INCLUDE_ASM("nonmatchings/game_plugin_002BB0", _ZN14Class_00011F38D0Ev);
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006FDC);
