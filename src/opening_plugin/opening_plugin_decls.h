@@ -75,15 +75,6 @@ public:
 }
 #endif
 
-#ifdef __cplusplus
-/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
-class Str_00000EA8 {
-public:
-    char *buf;
-    ~Str_00000EA8();
-};
-#endif
-
 /* interface 1 of the "topmenu_plugin" view (function table) */
 typedef struct TopMenuIface {
     void *unk0[6];
@@ -105,12 +96,22 @@ struct Unk_func_00000790_temp_v0_2 {
 };
 
 #ifdef __cplusplus
+extern "C" {
+extern char PRX_ZERO;
+}
 /* a string-like buffer (empty = the PRX_ZERO sentinel), real name unknown */
 class VStr {
 public:
+    VStr() : buf(&PRX_ZERO), len(0) {}
+    VStr(const char *s) : buf(&PRX_ZERO), len(0) {
+        *this = s;
+    }
+    ~VStr();
+    VStr &operator=(const char *s);
+    VStr &Assign(const char *s, s32 n);
+
     char *buf;
     s32 len;
-    VStr &Assign(const char *s, s32 n);
 };
 #endif
 
@@ -120,7 +121,6 @@ typedef void (*func_ptr)(void);
 typedef struct MiconPointee MiconPointee;
 typedef struct MovieResource MovieResource;
 typedef struct PhModel PhModel;
-typedef struct Str_00000EA8 Str_00000EA8;
 typedef struct VStr VStr;
 struct MiconPointee {
     void *vptr;
@@ -129,9 +129,6 @@ struct MovieResource {
     void *vptr;
 };
 struct PhModel {
-    void *vptr;
-};
-struct Str_00000EA8 {
     void *vptr;
 };
 struct VStr {
@@ -200,10 +197,8 @@ void func_00000D8C(void);
 void func_00000DD0(void);
 void func_00000DE8(s32 *arg0, s32 arg1);
 void func_00000E00(void);
-void func_00000E08(s32 arg0, s32 arg1);
 void func_00000E84(s32 arg0);
 void func_00000ED8(s32 *arg0, s32 arg1);
-void func_00000EF8(s32 arg0, s32 arg1);
 M2C_UNK func_00000F48(...);
 M2C_UNK func_00000F78(s32, s32, s32);
 void func_00000FFC(M2C_UNK **arg0);
@@ -229,7 +224,7 @@ M2C_UNK sce_paf_private_free2(void *);
 void *sce_paf_private_malloc2(unsigned int size);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 s32 sce_paf_private_snprintf(char *buf, u32 n, const char *fmt, ...);
-s32 sce_paf_private_strlen(s32);
+s32 sce_paf_private_strlen(const char *s);
 
 #ifdef __cplusplus
 }
