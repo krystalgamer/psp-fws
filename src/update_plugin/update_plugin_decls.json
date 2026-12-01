@@ -4,7 +4,6 @@
   "InputDevice_PspPad_Unlock": "M2C_UNK InputDevice_PspPad_Unlock();",
   "Job_Start": "M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *);",
   "_ZN3paf8PhWidget8HideFadeEfbi": "M2C_UNK _ZN3paf8PhWidget8HideFadeEfbi(f32, M2C_UNK, M2C_UNK, M2C_UNK);",
-  "_ZdlPv": "#if FW_VERSION == 100\nM2C_UNK _ZdlPv(s32);\n#endif",
   "func_00000000": "M2C_UNK func_00000000();",
   "func_0000015C": "void func_0000015C(s32 arg0);",
   "func_00000180": "s32 func_00000180(void);",

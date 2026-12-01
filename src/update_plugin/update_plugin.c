@@ -2166,7 +2166,7 @@ void func_00003C04(void) {
         func_000034F0(temp_s0 + 0x50);
         func_000034F0(temp_s0 + 0x14);
         func_00006170(temp_s0 + 4);
-        _ZdlPv(temp_s0);
+        operator delete((void *) (temp_s0));
         D_00005AD0 = 0;
     }
 }
