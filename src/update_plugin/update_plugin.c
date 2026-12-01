@@ -2178,7 +2178,20 @@ void func_00004E0C(struct Unk_func_00004E0C_0 *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/update_plugin", func_00004E40);
 
-INCLUDE_ASM("nonmatchings/update_plugin", func_00004EC8);
+void VStrArray::PushBack(const VStr &s) {
+    VStr *p;
+
+    if (this->capacity < this->count + 1) {
+        Reserve(this->capacity + 10);
+    }
+    p = &this->data[this->count];
+    if (p != NULL) {
+        p->buf = &PRX_ZERO;
+        p->len = 0;
+        *p = s;
+    }
+    this->count++;
+}
 
 void func_00004F5C(struct Unk_func_00004F5C_0 *arg0) {
     s32 temp_v0;
