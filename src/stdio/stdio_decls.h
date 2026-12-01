@@ -24,6 +24,7 @@ typedef __builtin_va_list va_list;
 
 extern char D_00000F8C[];
 extern s32 D_00001190;
+extern s32 D_00001194;
 extern s32 D_00001560;
 extern s32 D_00001564;
 extern s32 D_00001568;

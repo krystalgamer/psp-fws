@@ -134,7 +134,39 @@ INCLUDE_ASM("nonmatchings/stdio", func_000001E8);
 #endif
 
 #if FW_VERSION < 330
+#if FW_VERSION < 150
+s32 fdputc(s32 c, s32 fd) {
+    char ch = c;
+
+    switch ((s8)c) {
+    case '\n':
+        if (sceKernelDipsw(15) == 1)
+            sceKernelDebugWrite(fd, "\r\n", 2);
+        else
+            sceIoWrite(fd, "\r\n", 2);
+        D_00001194 = 0;
+        break;
+    case '\t':
+        if (sceKernelDipsw(15) == 1)
+            sceKernelDebugWrite(fd, "        ", 8 - (D_00001194 & 7));
+        else
+            sceIoWrite(fd, "        ", 8 - (D_00001194 & 7));
+        D_00001194 = (D_00001194 & ~7) + 8;
+        break;
+    default:
+        if (look_ctype_table(c) & 0x97)
+            D_00001194++;
+        if (sceKernelDipsw(15) == 1)
+            sceKernelDebugWrite(fd, &ch, 1);
+        else
+            sceIoWrite(fd, &ch, 1);
+        break;
+    }
+    return c;
+}
+#else
 INCLUDE_ASM("nonmatchings/stdio", fdputc);
+#endif
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 330
@@ -156,7 +188,11 @@ s32 fdputs(const char *s, s32 fd) {
     s32 c;
 
     if (s == NULL)
+#if FW_VERSION < 150
+        s = "<NULL>";
+#else
         s = D_00000F8C;
+#endif
     while ((c = *s++) != '\0')
         fdputc(c, fd);
     return 0;
@@ -291,7 +327,8 @@ INCLUDE_RODATA("nonmatchings/stdio", D_00001518);
 INCLUDE_RODATA("nonmatchings/stdio", D_0000152C);
 #endif
 
-#if FW_VERSION < 152
+
+#if FW_VERSION == 150
 INCLUDE_RODATA("nonmatchings/stdio", D_00000F8C);
 #endif
 
