@@ -188,18 +188,26 @@ s32 func_000010EC(s32 *state) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 150
+#define APCTL_WAITMODE 0x21 /* OR | CLEARPAT */
+#define apctl_on_event func_00001440
+#else
+#define APCTL_WAITMODE 0x11 /* OR | CLEARALL */
+#define apctl_on_event func_00001250
+#endif
+
+#if FW_VERSION < 201
 s32 func_000023BC(SceNetApctlCtx *ctx, u32 mask, u32 *bits, s32 wait)
 {
     s32 ret;
 
 again:
     if (wait > 0)
-        ret = sceKernelWaitEventFlag(ctx->evf, mask, 0x11, bits, NULL);
+        ret = sceKernelWaitEventFlag(ctx->evf, mask, APCTL_WAITMODE, bits, NULL);
     else
-        ret = sceKernelPollEventFlag(ctx->evf, mask, 0x11, bits);
+        ret = sceKernelPollEventFlag(ctx->evf, mask, APCTL_WAITMODE, bits);
     if (ret == 0 && (*bits & 0x20)) {
-        ret = func_00001250(ctx, bits);
+        ret = apctl_on_event(ctx, bits);
         if (ret < 0)
             goto end;
     }
