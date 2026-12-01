@@ -1027,11 +1027,26 @@ s32 sceKernelLibcGettimeofday(void *tp, void *tzp)
     }
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/utils", sceKernelLibcGettimeofday);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceKernelLibcGettimeofday(void *tp, void *tzp)
+{
+    s32 ret = 1;
+
+    if (D_0000472C != 0) {
+        u32 k1 = shiftK1Noreorder();
+        if (utilsK1PtrOk(tp) && utilsK1PtrOk(tzp))
+            ret = ((s32 (*)(void *, void *))D_0000472C)(tp, tzp);
+        setK1(k1);
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/utils", sceKernelLibcGettimeofday);
+#else
 s32 sceKernelGzipDecompress(void *dst, s32 dstSize, u8 *src, u32 *outCrc) {
     u32 trailer[2];
     void *next;
@@ -1053,7 +1068,9 @@ s32 sceKernelGzipDecompress(void *dst, s32 dstSize, u8 *src, u32 *outCrc) {
         *outCrc = trailer[0];
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/utils", sceKernelGzipDecompress);
 
 INCLUDE_ASM("nonmatchings/utils", sceKernelGzipGetInfo);
