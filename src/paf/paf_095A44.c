@@ -725,12 +725,20 @@ void png_set_sig_bytes(struct Unk_scePaf_1A1F232F_0 *arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/paf_095A44", func_0009CE3C);
 #endif
 
+#if FW_VERSION >= 152 && FW_VERSION < 280
+INCLUDE_ASM("nonmatchings/paf_095A44", func_00052D74);
+#endif
+
 #if FW_VERSION >= 151 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/paf_095A44", D_001147F4);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/paf_095A44", func_0009CE3C);
+#endif
+
+#if FW_VERSION == 151
+INCLUDE_ASM("nonmatchings/paf_095A44", func_00052D74);
 #endif
 
 #if FW_VERSION == 150

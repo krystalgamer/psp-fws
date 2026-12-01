@@ -594,6 +594,8 @@ INCLUDE_ASM("nonmatchings/paf_152_libgu", func_0011A204);
 
 INCLUDE_ASM("nonmatchings/paf_152_libgu", func_00105E38);
 
+INCLUDE_ASM("nonmatchings/paf_152_libgu", func_00105F78);
+
 INCLUDE_ASM("nonmatchings/paf_152_libgu", func_00107368);
 
 INCLUDE_ASM("nonmatchings/paf_152_libgu", func_00106030);
@@ -607,6 +609,8 @@ INCLUDE_ASM("nonmatchings/paf_152_libgu", func_00107450);
 
 INCLUDE_ASM("nonmatchings/paf_152_libgu", func_0010615C);
 
+INCLUDE_ASM("nonmatchings/paf_152_libgu", func_001061C8);
+
 INCLUDE_ASM("nonmatchings/paf_152_libgu", func_0011A588);
 
 INCLUDE_ASM("nonmatchings/paf_152_libgu", func_00106228);
@@ -619,9 +623,13 @@ INCLUDE_ASM("nonmatchings/paf_152_libgu", sceGuEnable);
 
 INCLUDE_ASM("nonmatchings/paf_152_libgu", func_00106348);
 
+INCLUDE_ASM("nonmatchings/paf_152_libgu", func_00106358);
+
 INCLUDE_ASM("nonmatchings/paf_152_libgu", sceGuDisable);
 
 INCLUDE_ASM("nonmatchings/paf_152_libgu", func_00106624);
+
+INCLUDE_ASM("nonmatchings/paf_152_libgu", func_00106634);
 
 unsigned int func_0015EEC8(void)
 {
