@@ -539,7 +539,7 @@ typedef struct SceThreadmanInfo {
     SceUID unk440; /* 0x440: the alarm whose handler is running */
     SceKTLSSlot ktls[16]; /* 0x444 */
     SceThread *idleThread; /* 0x584 */
-    u8 unk588[0x58C - 0x588];
+    SceThread *cleanerThread; /* 0x588 */
     s32 unk58C; /* 0x58C: cleaner thread has work */
     SceDeferredDelete deferredDelete; /* 0x590: UIDs the cleaner thread deletes */
     s32 unk5B8; /* 0x5B8: number of free Delay uids in unk5C4 */
