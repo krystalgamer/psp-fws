@@ -823,9 +823,9 @@ def main():
             old_t = types.get(cls, "")
             types[cls] = (f"#ifdef __cplusplus\n/* vtable {vtable_name(cls)} is data (vptr = label - 8 + 8) */\n"
                           f"class {cls}{inh} {{\npublic:\n    virtual ~{cls}();\n}};\n#endif")
-            ctor = re.search(rf"^    {cls}\(\);$", old_t, re.M)
-            if ctor:
-                types[cls] = types[cls].replace("public:\n", f"public:\n    {cls}();\n", 1)
+            ctors = re.findall(rf"^    {cls}\(.*\);$", old_t, re.M)  # declared ctors (any parameters) stay
+            if ctors:
+                types[cls] = types[cls].replace("public:\n", "public:\n" + "\n".join(ctors) + "\n", 1)
         if p["fields"] or have:
             allf = dict(have)
             for o, f in p["fields"].items():
