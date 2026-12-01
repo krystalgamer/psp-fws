@@ -1621,7 +1621,15 @@ Str_00003E08::~Str_00003E08() {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00003E38);
+void VWStr::Assign(const u16 *s) {
+    s32 n;
+
+    n = 0;
+    if (s != NULL) {
+        n = sce_paf_private_wcslen((s32) s);
+    }
+    Assign(s, n);
+}
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00003AF4);

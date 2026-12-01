@@ -191,7 +191,8 @@
   "sce_paf_private_free2": "M2C_UNK sce_paf_private_free2(void *);",
   "sce_paf_private_malloc2": "void *sce_paf_private_malloc2(unsigned int size);",
   "sce_paf_private_memcpy": "void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);",
-  "sce_paf_private_printf": "M2C_UNK sce_paf_private_printf(M2C_UNK *);"
+  "sce_paf_private_printf": "M2C_UNK sce_paf_private_printf(M2C_UNK *);",
+  "sce_paf_private_wcslen": "s32 sce_paf_private_wcslen(s32);"
  },
  "types": {
   "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int ShowButtonNavigation_Back(bool);\n    int ShowButtonNavigation_Enter(bool);\n}\n}\nextern \"C++\" {\nnamespace vsh {\n    int BusyIcon_Inc();\n    int GetString_Back();\n}\n}\nenum Locale {};\nextern \"C++\" {\nnamespace vsh {\n    int GetString_Back(Locale);\n}\n}\nnamespace paf {\nclass PhHandler {\npublic:\n    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);\n};\n}\nextern \"C++\" {\nnamespace vsh {\n    RetByValue SetButtonNavigationString_Back(wchar_t const*);\n}\n}\n#endif",
@@ -216,7 +217,7 @@
   "Unk_func_00006D04_0": "struct Unk_func_00006D04_0 {\n    u8 pad0[0x8];\n    s32 unk8;\n};",
   "Unk_func_00006E54_0": "struct Unk_func_00006E54_0 {\n    s32 unk0;\n    s32 unk4;\n    s32 unk8;\n};",
   "VStr": "#ifdef __cplusplus\n/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */\nclass VStr {\npublic:\n    char *buf;\n    s32 len;\n    VStr &operator=(const VStr &o);\n    VStr &Assign(const char *s, s32 n);\n};\n#endif",
-  "VWStr": "#ifdef __cplusplus\n/* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */\nclass VWStr {\npublic:\n    u16 *buf;\n    s32 len;\n    VWStr &operator=(const VWStr &o);\n    VWStr &Assign(const u16 *s, s32 n);\n};\n#endif",
+  "VWStr": "#ifdef __cplusplus\n/* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */\nclass VWStr {\npublic:\n    u16 *buf;\n    s32 len;\n    VWStr &operator=(const VWStr &o);\n    VWStr &Assign(const u16 *s, s32 n);\n    void Assign(const u16 *s);\n};\n#endif",
   "hand_func_00002D68": "typedef float f32;",
   "hand_func_0000D310": "typedef void (*func_ptr)(void);"
  },
