@@ -20,6 +20,7 @@ public:
 #endif
 
 #ifdef __cplusplus
+typedef void (*ImposeTimerCB)(paf::PhWidget *, paf::PhTimer *, int, void *);
 /* the impose widgets' state bytes (1.00 offsets) */
 class ImposeWidget : public paf::PhWidget {
 public:
@@ -62,9 +63,11 @@ extern const paf::EventFunctionEntry D_00001144[];
 extern func_ptr D_00001364[];
 extern void *D_00001370[]; /* __JCR_LIST__ */
 extern char D_00001374[]; /* __EH_FRAME_BEGIN__ */
+extern const char D_00001378[];
 extern s32 D_000013A4;
 extern const char D_000013C0[];
 extern const char D_000013EC[];
+extern const char D_00001404[];
 extern s32 D_00001434;
 extern func_ptr *D_00001494; /* crtstuff p = __DTOR_LIST__ + 1 */
 extern M2C_UNK D_000014A0;
@@ -88,10 +91,16 @@ void func_00000024(void);
 void func_000000AC(void);
 void func_0000015C(struct Unk_func_0000015C_0 *arg0);
 void func_00000180(struct Unk_func_00000180_0 *arg0);
+void func_000001A4(void);
+void func_000003BC(void);
 void func_000003BC_v150(s32 arg0);
 void func_000003BC_v152(s32 arg0);
 void func_000006B8(void);
 void func_0000073C(paf::PhWidget *w);
+void func_00000770(void);
+void func_0000082C(void);
+void func_000008DC(void);
+void func_00000924(void);
 void func_00000964(void);
 void func_00000BAC(s32 arg0);
 void func_00000C04(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
@@ -109,6 +118,7 @@ s32 module_stop(void);
 s32 sceCtrlReadBufferPositive(void *pad, s32 count);
 M2C_UNK scePaf_3DEE8DB4(...);
 M2C_UNK scePaf_499FF48D(...);
+u32 vshImposeChanges(void);
 s32 vshImposeGetParam(M2C_UNK);
 M2C_UNK vsh_6D4C06F7(M2C_UNK);
 

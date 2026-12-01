@@ -251,7 +251,23 @@ void func_0000073C(paf::PhWidget *w) {
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_0000073C);
 #endif
 
+#if FW_VERSION == 100
+// symbol: func_00000770
+
+void func_00000770(void) {
+    paf::PhWidget *w;
+
+    if (D_000014D0 == 0) {
+        D_000014D0 = 1;
+        w = (paf::PhWidget *) D_000014CC->FindWidget(D_000013C0);
+        D_000014CC->PlayAnimSequence(w, D_00001404);
+        w->SetTimeout(100, 2000.0f, (ImposeTimerCB) func_0000073C, NULL);
+    }
+    ((paf::PhWidget *) D_000014CC->FindWidget(D_00001378))->SetTimeout(100, 4000.0f, (ImposeTimerCB) func_0000015C, NULL);
+}
+#else
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000770);
+#endif
 
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_0000082C);
 
@@ -268,7 +284,32 @@ INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000AC0);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000924);
+void func_00000924(void) {
+    u32 ch;
+
+    ch = vshImposeChanges();
+    if (ch == 0) {
+        return;
+    }
+    if (ch & 0x1) {
+        func_000001A4();
+    }
+    if (ch & 0x8) {
+        func_000003BC();
+    }
+    if (ch & 0x10) {
+        func_000006B8();
+    }
+    if (ch & 0x4) {
+        func_0000082C();
+    }
+    if (ch & 0x80000000) {
+        func_00000770();
+    }
+    if (ch & 0x40000000) {
+        func_000008DC();
+    }
+}
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 310
@@ -355,6 +396,7 @@ INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000B5C);
 
 #if FW_VERSION == 100
 // symbol: func_00000C04
+
 void func_00000C04(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
     u32 pad[4];
 
@@ -367,7 +409,23 @@ void func_00000C04(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000C04);
 #endif
 
+#if FW_VERSION == 100
+// symbol: func_00000C70
+void func_00000C70(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
+    u32 pad[4];
+    void (*fn)(paf::View *) = (void (*)(paf::View *)) arg;
+
+    sceCtrlReadBufferPositive(pad, 1);
+    if (pad[1] & 0x2000) {
+        ((paf::PhHandler *) w)->KillTimerCB(100);
+        if (fn != NULL) {
+            fn(D_000014CC);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000C70);
+#endif
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000CDC);
