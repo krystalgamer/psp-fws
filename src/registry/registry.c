@@ -2125,7 +2125,22 @@ s32 regKeyExists(SceRegCatData *d, const char *name) {
     return 0;
 }
 
+#if FW_VERSION < 103
+s32 func_00005608(SceRegCatData *d, const char *name)
+{
+    SceRegKeyEntry *e = (SceRegKeyEntry *)((u8 *)d + d->numEntries * 32);
+
+    memset(e, 0, 0x20);
+    e->type = 2;
+    memcpy(e->name, name, strlen(name));
+    ((u8 *)d)[0xE + d->numEntries / 8] |= 1 << (7 - d->numEntries % 8);
+    d->unk6--;
+    d->numEntries++;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/registry", func_00005608);
+#endif
 
 INCLUDE_ASM("nonmatchings/registry", func_00005718);
 
