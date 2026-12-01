@@ -127,6 +127,7 @@ typedef struct {
     u8 pad14[0xC];
 #else
     void *buf;          /* 0x0C: func_000020F8 */
+    u8 pad10[0x10];
 #endif
 } SceAtaCmd;
 #if FW_VERSION < 150
@@ -178,7 +179,8 @@ extern M2C_UNK func_00003D3C;
 extern SceAtaDrive g_ataDrive;
 
 s32 Kprintf(const char *fmt, ...);
-s32 func_00000000(s32);
+s32 func_00000000(s32 clk);
+s32 func_0000025C(void);
 s32 func_00000280(void);
 s32 func_00000E8C(SceAtaDrive *drive, s32 mode, s32 size);
 s32 func_00001134(u32 id);
@@ -218,6 +220,7 @@ u32 func_0000233C(void);
 void func_00002500(s32 mode);
 void func_00002570(s32 mode);
 void func_000025E4(s32 mode);
+s32 func_000026D0(SceAtaDrive *drive, u32 cmd, s32 protocol, u32 *args);
 s32 func_0000277C(struct Unk_func_0000277C_0 *arg0, struct Unk_func_0000277C_1 *arg1, s32 arg2);
 void func_000029DC(u8 a0, u16 count, u8 a2, s8 dev, u8 a4, s32 mode, SceAtaCmd *cmd);
 s32 func_00002AE8(u32 cmd, SceAtaDrive *drive, u32 *args);

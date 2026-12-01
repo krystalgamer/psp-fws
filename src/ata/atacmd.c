@@ -41,7 +41,29 @@ s32 sceAtaExecSetFeaturesCmd(SceAtaDrive *drive, u8 feature, s8 a2, s8 a3, s32 a
     }
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceAtaExecSetFeaturesCmd(SceAtaDrive *drive, u8 feature, s8 a2, s8 a3, s32 a4) {
+    SceAtaCmd c;
+    s32 ret;
+    s32 i;
+    ret = func_00002074(drive, feature, a3, a2, 0, &c, a4);
+    if (ret != 0) {
+        return ret;
+    }
+    func_000020F8(drive, &c, NULL);
+    for (i = 0; i < 20; i++) {
+        ret = func_000026D0(drive, 0xEF, 1, NULL);
+        if (ret == 0) {
+            return 0;
+        }
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/atacmd", sceAtaExecSetFeaturesCmd);
 #endif
 

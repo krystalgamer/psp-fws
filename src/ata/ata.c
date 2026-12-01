@@ -10,9 +10,36 @@
 INCLUDE_RODATA("nonmatchings/ata", D_00003F1C);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_00000000(s32 clk) {
+    SceAtaAhbBlock *b = func_00002160();
+    s32 ret;
+    ret = func_0000212C();
+    if (ret != 0) {
+        return ret;
+    }
+    sceSysregAtaResetDisable();
+    if (clk != 0) {
+        ret = sceSysregAtaClkSelect(clk);
+        if (ret < 0) {
+            return ret;
+        }
+    }
+    ret = func_0000025C();
+    if (ret != 0) {
+        return ret;
+    }
+    b->pioMode = clk;
+    D_000042E0 = 0;
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/ata", func_00000000);
-#else
+#endif
+
+#if FW_VERSION < 150
 s32 sceAtaInit(s32 clk) {
     SceAtaAhbBlock *b = sceAtaAhbGetAtaBlock();
     s32 ret;
@@ -54,9 +81,29 @@ SceAtaDrive *sceAtaStart(u32 id) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 282
+SceAtaDrive *sceAtaStart(u32 id) {
+    SceAtaDrive *drive;
+    if (D_000042E0 > 0) {
+        return NULL;
+    }
+    D_000042E0++;
+    if (sceAtaEnableClkIo(0x80) != 0) {
+        return NULL;
+    }
+    drive = sceAtaGetAtaDrive(id);
+    if (drive == NULL) {
+        return NULL;
+    }
+    return drive;
+}
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/ata", sceAtaStart);
-#else
+#endif
+
+#if FW_VERSION < 150
 s32 sceAtaStop(u32 flags) {
     s32 n;
     s32 ret;
@@ -872,7 +919,18 @@ INCLUDE_ASM("nonmatchings/ata", sceAtaAhbSetupBus);
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/ata", func_00001E28);
 
-INCLUDE_ASM("nonmatchings/ata", func_00001EC0);
+s32 func_00001EC0(s32 mode, s32 arg) {
+    if (mode == 1) {
+        func_00002570(arg);
+    } else if (mode == 0) {
+        func_000025E4(arg);
+    } else if (mode == 2) {
+        func_00002500(arg);
+    } else {
+        func_00002570(arg);
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/ata", func_00001F20);
 
@@ -1342,6 +1400,7 @@ void func_000025E4(s32 mode) {
     ATA_AHB_REG(0x14) = v;
     asm volatile("sync");
 }
+
 #if FW_VERSION < 150
 /* the 1.0x jump table is followed by a padding word */
 __asm__(".section .rodata\n.word 0\n.section .text");
