@@ -134,7 +134,20 @@ INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D76C8);
 
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget11UpdateStateEv);
 
+#if FW_VERSION < 200
+void paf::PhWidget::DrawThis() {
+    if (*((u8 *) this + 0x1FE) != 0) {
+        s32 p = *(s32 *) ((u8 *) this + 0x1E8);
+
+        if (p != 0) {
+            M2C_FIELD(*(void **) p, void (**)(s32), 0x8C)(p);
+            *(s32 *) ((u8 *) this + 0x204) &= ~4;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget8DrawThisEv);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D78D4);
 
@@ -209,7 +222,13 @@ s32 paf::PhWidget::HandleFocusSwitchEvent(paf::PhEvent* cxxp1) {
     return 1;
 }
 
+#if FW_VERSION < 200 || FW_VERSION >= 250
+int paf::PhWidget::HandleFocusInEvent(paf::PhEvent *e) {
+    return SetFocus(e, false);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget18HandleFocusInEventEPNS_7PhEventE);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget11SetDispatchEv);
 

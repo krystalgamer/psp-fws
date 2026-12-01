@@ -512,7 +512,19 @@ s32 scePaf_D1EE972C(struct Unk_scePaf_D1EE972C_0 *arg0, s32 arg1, s32 arg2, s32 
     return var_v1;
 }
 
+#if FW_VERSION < 270
+void paf::PhText::SetFirstLine(float line) {
+    s32 sb;
+
+    func_00106A8C(*(struct Unk_func_00106A8C_0 **) ((u8 *) this + 0x1E8), line);
+    sb = *(s32 *) ((u8 *) this + 0x330);
+    if (sb != 0) {
+        func_000935D8(sb, line);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", _ZN3paf6PhText12SetFirstLineEf);
+#endif
 
 void paf::PhText::GetFirstLine() const {
     struct Unk_scePaf_FA758B05_0 *arg0 = (struct Unk_scePaf_FA758B05_0 *) this;

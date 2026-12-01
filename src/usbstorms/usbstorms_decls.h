@@ -35,6 +35,17 @@ typedef struct {
 } UsbStorMsState;
 typedef char chk_UsbStorMsState[(sizeof(UsbStorMsState) == 0x60) ? 1 : -1];
 
+#if FW_VERSION == 100
+#endif
+#if FW_VERSION == 100
+#endif
+#if FW_VERSION == 100
+#endif
+#if FW_VERSION == 100
+#endif
+#if FW_VERSION == 100
+#endif
+
 extern s32 D_00002A14;
 extern s32 D_00002D00;
 extern UsbStorMsState D_00002D20;
@@ -72,7 +83,12 @@ M2C_UNK Kprintf(M2C_UNK *, M2C_UNK *);
 #if FW_VERSION == 100
 s32 func_00000700(void);
 #endif
+s32 func_00002688(s32);
 M2C_UNK func_000026C0(M2C_UNK *, M2C_UNK *);
+s32 func_000026E0(s32);
+s32 func_00002700(s32);
+s32 func_00002728(s32);
+s32 func_00002758(s32);
 s32 func_00002770(M2C_UNK *);
 s32 func_00002778(M2C_UNK *);
 s32 func_00003944(s32 arg0, s32 arg1);

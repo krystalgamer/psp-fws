@@ -61,7 +61,9 @@ $(BUILD)/%.bin.o: %.bin
 	@mkdir -p $(@D)
 	$(OBJCOPY) -I binary -O elf32-tradlittlemips -B mips:allegrex $< $@
 
-$(BUILD)/%.c.o: %.c
+.SECONDEXPANSION:
+# a decls/hand header edit rebuilds the module's objects
+$(BUILD)/%.c.o: %.c $$(wildcard $$(dir $$*)*.h)
 	@mkdir -p $(@D)
 	$(CPP) $(CPPFLAGS) $$(python3 tools/cc_of.py $< $(VERSION) --cpp) $< | $$(set -- $$(python3 tools/cc_of.py $< $(VERSION)); echo $(TOOLS)/$$1; shift; echo $$@) $(CFLAGS) -o $(BUILD)/$*.c.s
 	$(PSP_AS) $$(python3 tools/cc_of.py $< $(VERSION) --as) -EL -G0 -mulsw -Iinclude -Itmp/asm/$(VERSION)/$(MODULE) -o $@ $(BUILD)/$*.c.s

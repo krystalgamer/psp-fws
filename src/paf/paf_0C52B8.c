@@ -657,7 +657,10 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEve
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C8140);
 
-void _ZN3paf9PhHandler11SetDeleteCBEPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(s32 arg0, s32 arg1, s32 arg2) {
+void paf::PhHandler::SetDeleteCB(void (*cxxp1)(paf::PhWidget*, paf::PhEvent*, void*), void* cxxp2) {
+    s32 arg0 = (s32) this;
+    s32 arg1 = (s32) cxxp1;
+    s32 arg2 = (s32) cxxp2;
     ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x100000, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (arg1), (void*) (arg2));
 }
 
@@ -1617,19 +1620,11 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CFA94);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CFB7C);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 int paf::PhSText::SetColumnOffset(float off) {
-    if (*(float *) ((u8 *) this + 0x148) != off) {
-        *(float *) ((u8 *) this + 0x148) = off;
-        func_000CDBF8(this, (*((u8 *) this + 0x7C) != 0 || *((u8 *) this + 0x7D) != 0) ? 1 : 2);
-    }
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 200
-int paf::PhSText::SetColumnOffset(float off) {
-    if (*(float *) ((u8 *) this + 0x14C) != off) {
-        *(float *) ((u8 *) this + 0x14C) = off;
+    /* typed fields change the code (one lhu for both flags, other scheduling): offsets as in the asm */
+    if (*(float *) ((u8 *) this + 0x148 + PAF_P4_150) != off) {
+        *(float *) ((u8 *) this + 0x148 + PAF_P4_150) = off;
         func_000CDBF8(this, (*((u8 *) this + 0x7C) != 0 || *((u8 *) this + 0x7D) != 0) ? 1 : 2);
     }
 }

@@ -128,7 +128,7 @@ s32 _ZN3paf8PhAppear18SetShadowBlendModeEi(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZN3paf9PhSRender8SetStyleEii);
 
-s32 _ZN3paf9PhSRender8SetStyleEib(void) {
+s32 paf::PhSRender::SetStyle(int cxxp1, bool cxxp2) {
     return -1;
 }
 
@@ -280,7 +280,7 @@ void func_000C2F08(void* arg0, s32 arg1, float arg2) {
     ((paf::PhSPrim *) (arg0))->paf::PhSPrim::SetStyle((int) (arg1), (float) (arg2));
 }
 #else
-void func_000C2F08(void*arg0, s32 arg1, float arg2) {
+void func_000C2F08(void* arg0, s32 arg1, float arg2) {
     func_00069280((s32) arg0, arg1);
 }
 #endif
@@ -294,7 +294,7 @@ void func_000C2F40(void* arg0, s32 arg1, bool* arg2) {
     ((paf::PhSPrim *) (arg0))->paf::PhSPrim::GetStyle((int) (arg1), *(bool *) (arg2));
 }
 #else
-void func_000C2F40(void*arg0, s32 arg1, bool*arg2) {
+void func_000C2F40(void* arg0, s32 arg1, bool* arg2) {
     func_0006946C((s32) arg0, arg1);
 }
 #endif
@@ -304,7 +304,7 @@ void func_000C2F5C(void* arg0, s32 arg1, float* arg2) {
     ((paf::PhSPrim *) (arg0))->paf::PhSPrim::GetStyle((int) (arg1), *(float *) (arg2));
 }
 #else
-void func_000C2F5C(void*arg0, s32 arg1, float*arg2) {
+void func_000C2F5C(void* arg0, s32 arg1, float* arg2) {
     func_000694B4((s32) arg0, arg1);
 }
 #endif

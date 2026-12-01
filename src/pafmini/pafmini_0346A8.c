@@ -804,7 +804,7 @@ s32 _ZN3paf8PhAppear18SetShadowBlendModeEi(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf9PhSRender8SetStyleEii);
 
-s32 _ZN3paf9PhSRender8SetStyleEib(void) {
+s32 paf::PhSRender::SetStyle(int cxxp1, bool cxxp2) {
     return -1;
 }
 
@@ -1946,7 +1946,10 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf9PhHandler10DoCallBackEiPNS_7P
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00043A40);
 
-void _ZN3paf9PhHandler11SetDeleteCBEPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(s32 arg0, s32 arg1, s32 arg2) {
+void paf::PhHandler::SetDeleteCB(void (*cxxp1)(paf::PhWidget*, paf::PhEvent*, void*), void* cxxp2) {
+    s32 arg0 = (s32) this;
+    s32 arg1 = (s32) cxxp1;
+    s32 arg2 = (s32) cxxp2;
     ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x100000, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (arg1), (void*) (arg2));
 }
 
@@ -2852,25 +2855,15 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004B354);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004B43C);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 int paf::PhSText::SetColumnOffset(float off) {
-    if (*(float *) ((u8 *) this + 0x148) != off) {
-        *(float *) ((u8 *) this + 0x148) = off;
+    /* typed fields change the code (one lhu for both flags, other scheduling): offsets as in the asm */
+    if (*(float *) ((u8 *) this + 0x148 + PAF_P4_150) != off) {
+        *(float *) ((u8 *) this + 0x148 + PAF_P4_150) = off;
         func_000494B8(this, (*((u8 *) this + 0x7C) != 0 || *((u8 *) this + 0x7D) != 0) ? 1 : 2);
     }
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-int paf::PhSText::SetColumnOffset(float off) {
-    if (*(float *) ((u8 *) this + 0x14C) != off) {
-        *(float *) ((u8 *) this + 0x14C) = off;
-        func_000494B8(this, (*((u8 *) this + 0x7C) != 0 || *((u8 *) this + 0x7D) != 0) ? 1 : 2);
-    }
-}
-#endif
-
-#if FW_VERSION >= 201
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf7PhSText15SetColumnOffsetEf);
 #endif
 
@@ -4026,7 +4019,13 @@ s32 paf::PhWidget::HandleFocusSwitchEvent(paf::PhEvent* cxxp1) {
     return 1;
 }
 
+#if FW_VERSION != 201
+int paf::PhWidget::HandleFocusInEvent(paf::PhEvent *e) {
+    return SetFocus(e, false);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhWidget18HandleFocusInEventEPNS_7PhEventE);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhWidget11SetDispatchEv);
 
@@ -5720,7 +5719,8 @@ void func_0005C834(struct Unk_func_0005C834_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005C854);
 
-void _ZN3paf11PhLabelText15SetColumnOffsetEf(struct Unk_scePaf_BFFAEE83_0 *arg0) {
+void paf::PhLabelText::SetColumnOffset(float cxxp1) {
+    struct Unk_scePaf_BFFAEE83_0 *arg0 = (struct Unk_scePaf_BFFAEE83_0 *) this;
     _ZN3paf7PhSText15SetColumnOffsetEf(arg0->unk1E8->unk20);
 }
 
@@ -5806,7 +5806,8 @@ float func_0007682C(void *arg0) {
 #endif
 
 #if FW_VERSION < 282
-void _ZN3paf11PhLabelText15SetColumnOffsetEf(struct Unk_scePaf_BFFAEE83_0 *arg0) {
+void paf::PhLabelText::SetColumnOffset(float cxxp1) {
+    struct Unk_scePaf_BFFAEE83_0 *arg0 = (struct Unk_scePaf_BFFAEE83_0 *) this;
     _ZN3paf7PhSText15SetColumnOffsetEf(M2C_FIELD(arg0->unk1E8, s32 *, 0x1C));
 }
 #endif

@@ -262,6 +262,10 @@ struct handler {
 extern int D_000062B0;
 extern struct gm_request D_00006AD8;
 extern struct handler D_00006B94[2];
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern struct handler D_0000638C[2];	/* 1.50: D_00006B94 */
+extern struct handler D_000063A4;	/* 1.50: notify_handler (D_00007060) */
+#endif
 extern struct handler D_00007060;
 extern const struct gm_param D_00006144[];
 extern const char D_000066F0[];	

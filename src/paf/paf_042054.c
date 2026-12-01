@@ -204,7 +204,10 @@ INCLUDE_ASM("nonmatchings/paf_042054", func_00037C84);
 #endif
 
 #if FW_VERSION == 282
-s32 _ZN3paf5Image6ResizeERKNS_11ImageExtentENS_12OpResizeTypeE(s32 arg0, s32 arg1, s32 arg2) {
+s32 paf::Image::Resize(paf::ImageExtent const& cxxp1, paf::OpResizeType cxxp2) {
+    s32 arg0 = (s32) this;
+    s32 arg1 = (s32) &cxxp1;
+    s32 arg2 = (s32) cxxp2;
     s32 temp_v0;
     s32 var_v0;
 
