@@ -163,7 +163,21 @@ s32 sceGpioQueryIntr(u32 port) {
     return (*(volatile u32 *)0xBE240020 >> port) & 1;
 }
 
-INCLUDE_ASM("nonmatchings/gpio", sceGpioAcquireIntr);
+s32 sceGpioAcquireIntr(u32 port) {
+    s32 intr;
+    s32 ret;
+
+    ret = 0x80000102;
+    if (port >= 32)
+        goto end;
+    intr = sceKernelCpuSuspendIntr();
+    ret = *(volatile u32 *)0xBE240020 >> port;
+    ret &= 1;
+    *(volatile u32 *)0xBE240024 = ret << port;
+    sceKernelCpuResumeIntrWithSync(intr);
+end:
+    return ret;
+}
 
 #if FW_VERSION < 282
 s32 sceGpioGetCapturePort(u32 arg0) {
