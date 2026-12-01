@@ -110,7 +110,8 @@ struct LFlashSegment {
 typedef struct LFlashDev LFlashDev;
 /* lflash device state (D_0000EED0), 1.00: 0x1C8 bytes */
 struct LFlashDev {
-    u8 pad0[0x18C];
+    u32 state; /* 0x0: 1 = mounted, 2 = busy?, 8 = error? */
+    u8 pad4[0x188];
     u32 pageSize; /* 0x18C */
     s32 pageShift; /* 0x190 */
     u32 pagesPerBlock; /* 0x194 */
@@ -125,9 +126,9 @@ struct LFlashDev {
 typedef struct LFlashPart LFlashPart;
 /* lflash partition (iob->i_private of lflash0:), size unknown */
 struct LFlashPart {
-    u8 pad0[0x4];
+    u32 unk0; /* 0x0 */
     u32 unk4; /* 0x4 */
-    u8 pad8[0x4];
+    u32 unk8; /* 0x8 */
     u32 unkC; /* 0xC */
 };
 

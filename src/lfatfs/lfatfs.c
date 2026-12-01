@@ -4071,7 +4071,9 @@ INCLUDE_ASM("nonmatchings/lfatfs", df_open);
 #endif
 
 #if FW_VERSION < 103
-INCLUDE_ASM("nonmatchings/lfatfs", func_000087F8_h);
+void func_000087F8_h(void)
+{
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
@@ -5911,7 +5913,31 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_0000B5B0);
 INCLUDE_ASM("nonmatchings/lfatfs", func_0000B4E8);
 #endif
 
-#if FW_VERSION < 250 || FW_VERSION >= 282
+#if FW_VERSION < 250 || FW_VERSION == 282
+s32 func_0000B720(SceIoIob *iob, u32 *page)
+{
+    LFlashPart *part = iob->i_private;
+    LFlashDev *dev = &D_0000EED0;
+
+//V{
+    if (part == NULL)
+        return 0x80010013;
+    if (part->unk0 == 0 || !(dev->state & 1))
+        return 0x80010013;
+//V|
+    if (part == NULL || part->unk0 == 0 || !(dev->state & 1))
+        return 0x80010013;
+//V}
+    if (dev->state & 2)
+        return 0x80010005;
+    if (dev->state & 8)
+        return 0x80010016;
+    *page = part->unk8 + (u32)(iob->i_fpos >> dev->pageShift);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 300
 INCLUDE_ASM("nonmatchings/lfatfs", func_0000B720);
 #endif
 
