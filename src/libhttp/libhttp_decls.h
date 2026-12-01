@@ -460,16 +460,16 @@ typedef struct SceHttpConn {
     u8 unk14[0x1C - 0x14];
     s32 resolver_id;        /* 0x1C */
     s32 network_errno;      /* 0x20 */
+#if FW_VERSION >= 150
+    u8 unk24_v150[8];       /* 1.50: 8 more bytes; sock_id at 0x2C */
+#endif
     s32 sock_id;            /* 0x24 */
-#if FW_VERSION != 103
+#if FW_VERSION < 103
     s32 unk28;
 #endif
     s32 status;             /* 0x2C (1.03: 0x28) */
     unsigned char *hostname; /* 0x30 (1.03: 0x2C) */
     s32 unk34;
-#if FW_VERSION >= 150
-    s32 unk38_v150;
-#endif
     s32 resolved;           /* 0x38 (1.00; 1.50: 0x3C) cleared by sceHttpSetProxy */
     u8 unk3C[(FW_VERSION == 103) ? 0xA4 - 0x38 : (FW_VERSION >= 150) ? 0xAC - 0x40 : 0xA4 - 0x3C];
     SceHttpTmpl tmpl;       /* 0xA4 (1.50: 0xAC) */
@@ -673,6 +673,9 @@ extern s32 D_0000F1B4;
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern s32 D_0000F1B8; /* 1.50: D_0000DD28 */
 #endif
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern struct SceHttpMd5Entry *D_0000F1BC[16]; /* 1.50: D_0000DCCC.md5_table */
+#endif
 extern s32 D_0000F1FC;
 extern s32 D_0000F590;
 extern s32 D_0001A194;
@@ -759,7 +762,7 @@ s32 func_00005748(s32);
 s32 func_00005778(s32 arg0);
 void func_00005798(SceHttpTmpl *tmpl);
 s32 func_000057E4(s32);
-s32 func_000057F8(s32);
+int func_000057F8(SceHttpReq *req);
 s32 func_0000584C(s32);
 s32 func_00005CAC(s32);
 void func_00005CD0(void *arg0, void *arg1);
@@ -843,6 +846,7 @@ char *func_0000C0DC(char *dst, const char *src) LIBSYM_strcpy;
 s32 func_0000C114(s32, s32, s32);
 void func_0000C1F0(_SceHttpReqHeaderList *list);
 int func_0000C2F0(int c);
+int func_0000C9A0(SceHttpReq *request);
 s32 func_0000CD48(void); /* 1.50: sceKernelCpuSuspendIntr wrapper */
 void func_0000CD64(s32 intr); /* 1.50: sceKernelCpuResumeIntr wrapper */
 void func_0000CD80(void);

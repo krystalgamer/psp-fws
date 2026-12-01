@@ -24,6 +24,18 @@ s32 func_0000BA58(void);
 
 #define HTTP_INITED() (HTTP_STATE() == 1)
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+/* 1.50: the cache part of SceHttpGlobals lives at 0xF590, the md5 table at 0xF1BC */
+typedef struct {
+    s32 cache_inited;
+    s32 unk0C;
+    u32 cache_size;
+    s32 cache_used;
+    struct SceHttpCacheEntry *cache_list;
+} SceHttpCacheState;
+#define HTTP_G_CACHE (*(SceHttpCacheState *)&D_0000F590)
+#endif
+
 #if FW_VERSION == 100
 int sceHttpInit(SceSize pool_size) {
     int ret = 0x80431020;
@@ -4251,7 +4263,17 @@ s32 func_00005778(s32 arg0) {
     return var_s0;
 }
 
-INCLUDE_ASM("nonmatchings/libhttp", func_000057F8);
+int func_000057F8(SceHttpReq *req) {
+    int ret = 0;
+
+    if (req->status == 2) {
+        return 0;
+    }
+    if (req->response_code >= 100 && req->response_code < 103) {
+        ret = func_0000C9A0(req);
+    }
+    return ret;
+}
 
 INCLUDE_RODATA("nonmatchings/libhttp", D_0000ED38);
 #endif
@@ -5374,7 +5396,30 @@ void func_00003E34(const char *key, SceHttpMd5Entry **out) {
     *out = entry;
 }
 
-INCLUDE_ASM("nonmatchings/libhttp", func_00007F88);
+void func_00007F88(SceHttpMd5Entry *entry) {
+    SceHttpMd5Entry *prev = NULL;
+    SceHttpMd5Entry *p;
+    int idx;
+    int intr;
+
+    if (entry == NULL) {
+        return;
+    }
+    idx = entry->digest[0] >> 4;
+    intr = func_0000CD48();
+    p = D_0000F1BC[idx];
+    while (p != NULL && func_0000BB58(p->digest, entry->digest, 16) > 0) {
+        prev = p;
+        p = p->next;
+    }
+    if (prev != NULL) {
+        prev->next = entry;
+        entry->next = p;
+    } else {
+        D_0000F1BC[idx] = entry;
+    }
+    func_0000CD64(intr);
+}
 
 INCLUDE_ASM("nonmatchings/libhttp", func_0000804C);
 
@@ -5684,7 +5729,38 @@ INCLUDE_ASM("nonmatchings/libhttp", func_0000A584);
 INCLUDE_ASM("nonmatchings/libhttp", func_00010700);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_0000A64C(SceHttpConn *con) {
+    SceHttpReq *req;
+    int intr;
+
+    intr = func_0000CD48();
+    con->status = 6;
+    if (con->pipeline_counter >= 2) {
+        func_00009638(con->pipeline_current_id, &req);
+        while (req != NULL) {
+            req->unk24 = 0;
+            req->reference_counter--;
+            req->status = 7;
+            func_00009638(req->pipeline_next, &req);
+        }
+    }
+    func_0000CD64(intr);
+    if (con->protocol == 1) {
+        func_000097A4(con);
+    }
+    sceNetInetClose(con->sock_id);
+    memset(con->recv_buf.byte_array, 0, con->recv_buf.size);
+    con->recv_buf.current = 0;
+    con->recv_buf.data_tail = 0;
+    con->recv_buf.exhaust = 0;
+    con->pipeline_counter = 0;
+    *(s32 *)&con->unk3C[4] = 0;
+    con->status = 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/libhttp", func_0000A64C);
 #endif
 
@@ -5939,7 +6015,25 @@ INCLUDE_ASM("nonmatchings/libhttp", sceHttpEndCache);
 
 INCLUDE_ASM("nonmatchings/libhttp", func_0000B710);
 
-INCLUDE_ASM("nonmatchings/libhttp", func_0000B874);
+int func_0000B874(SceHttpCacheEntry *entry) {
+    int ret = 0;
+    int size;
+
+    if (entry != NULL) {
+        if (entry->prev != NULL) {
+            entry->prev->next = entry->next;
+        }
+        if (entry->next != NULL) {
+            entry->next->prev = entry->prev;
+        }
+        size = func_0000B98C(entry);
+        func_00006388(entry);
+        size += 0x40;
+        HTTP_G_CACHE.cache_used -= size;
+        ret = size;
+    }
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/libhttp", func_0000B8F8);
 
@@ -6308,7 +6402,22 @@ INCLUDE_ASM("nonmatchings/libhttp", func_0000C9A0);
 INCLUDE_ASM("nonmatchings/libhttp", func_0000D3BC);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+int func_0000CCD8(SceHttpReq *req) {
+    int ret = 0;
+
+    req->header_clone_buf = func_00006320(req->res_header_size + 1);
+    if (req->header_clone_buf == NULL) {
+        ret = 0x80431022;
+    } else {
+        func_0000BB98(req->header_clone_buf, req->res_header_buf, req->res_header_size);
+        req->header_clone_buf[req->res_header_size] = '\0';
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/libhttp", func_0000CCD8);
 #endif
 
