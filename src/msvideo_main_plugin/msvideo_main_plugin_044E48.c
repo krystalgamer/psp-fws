@@ -3534,12 +3534,10 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_044E48", func_00056C0C);
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_044E48", func_00056C68);
 
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin_044E48", _ZN14Class_000B3D80D2Ev);
-
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin_044E48", _ZN14Class_000B3D80D1Ev);
-
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin_044E48", _ZN14Class_000B3D80D0Ev);
-
+Class_000B3D80::~Class_000B3D80() {
+}
+/* back from the D0 thunk's .gnu.linkonce.t section */
+__asm__(".previous");
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_044E48", func_00056D64);
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_044E48", func_00056DC0);
@@ -3558,10 +3556,4 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_044E48", func_00057630);
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_044E48", func_000576B4);
 
-void func_000577C0(s32 arg0) {
-    ((Class_000B3D80 *) (arg0 - 0x3C))->Class_000B3D80::~Class_000B3D80();
-}
-
-void func_000577DC(s32 arg0) {
-    _ZN14Class_000B3D80D0Ev(arg0 - 0x3C);
-}
+/* the thunks _ZThn60_N14Class_000B3D80D1Ev/D0Ev (linkonce, at the unit end) */

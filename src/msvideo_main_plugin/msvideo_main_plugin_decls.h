@@ -794,9 +794,22 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_000B43E8 is data (vptr = label - 8 + 8) */
-class Class_000B43E8 : public Class_000B40B8_2 {
+/* primary base at 0, secondary at 0x3C (vptr label+0x4C: 17 primary slots) */
+class Class_000B43E8 : public Class_000B4080, public Class_000B40A0 {
 public:
     virtual ~Class_000B43E8();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
 };
 #endif
 
@@ -812,6 +825,8 @@ public:
 /* vtable _ZTV14Class_000B3DE0 is data (vptr = label - 8 + 8) */
 class Class_000B3DE0 : public Class_000B43E8 {
 public:
+    u8 pad40[0x574];
+    void *unk5B4;
     virtual ~Class_000B3DE0();
 };
 #endif
@@ -4277,7 +4292,6 @@ typedef struct Class_000B4250 Class_000B4250;
 typedef struct Class_000B42E0 Class_000B42E0;
 typedef struct Class_000B42E0_2 Class_000B42E0_2;
 typedef struct Class_000B4368 Class_000B4368;
-typedef struct Class_000B43E8 Class_000B43E8;
 typedef struct Class_000B45B8 Class_000B45B8;
 typedef struct Class_000B4618 Class_000B4618;
 typedef struct Class_000B4698 Class_000B4698;
@@ -4636,13 +4650,11 @@ struct Class_000B3D28 {
 };
 struct Class_000B3D80 {
     void *vptr;
-    s32 unk4;
-    struct Unk_func_000603B0_var_v0 *unk8;
 };
 struct Class_000B3DE0 {
     void *vptr;
-    s32 unk4;
-    struct Unk_func_000603B0_var_v0 *unk8;
+    u8 pad4[0x5B0];
+    void *unk5B4;
 };
 struct Class_000B3ED0 {
     void *vptr;
@@ -4686,11 +4698,6 @@ struct Class_000B42E0_2 {
     void *vptr;
 };
 struct Class_000B4368 {
-    void *vptr;
-    s32 unk4;
-    struct Unk_func_000603B0_var_v0 *unk8;
-};
-struct Class_000B43E8 {
     void *vptr;
     s32 unk4;
     struct Unk_func_000603B0_var_v0 *unk8;
