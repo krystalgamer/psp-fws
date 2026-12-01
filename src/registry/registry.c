@@ -783,7 +783,29 @@ fail:
 INCLUDE_ASM("nonmatchings/registry", regCreateHive);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION < 103
+void func_000010B8(SceRegParam *param, SceRegIregHeader *hdr)
+{
+    hdr->unk0 = 0;
+    hdr->magic[0] = 'I';
+    hdr->magic[1] = 'R';
+    hdr->magic[2] = 'F';
+    hdr->magic[3] = 'P';
+    hdr->unk5[0] = 0;
+    hdr->unk5[1] = 0;
+    hdr->unk5[2] = 0;
+    hdr->dregSize = param->unk2 << 17;
+    hdr->blockSize = param->unk3 << 9;
+    hdr->blockCount = hdr->dregSize / hdr->blockSize;
+    hdr->headerSize = 0x28;
+    hdr->unk14 = hdr->blockCount;
+    hdr->bitmapSize = hdr->blockCount / 8;
+    hdr->entriesSize = hdr->blockCount * sizeof(SceRegIndexEntry);
+    hdr->entriesOffset = hdr->bitmapSize + hdr->headerSize;
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/registry", func_000010B8);
 #endif
 
