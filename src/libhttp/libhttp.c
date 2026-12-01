@@ -5986,11 +5986,39 @@ INCLUDE_ASM("nonmatchings/libhttp", func_00010E90);
 INCLUDE_ASM("nonmatchings/libhttp", func_00010F4C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/libhttp", func_0000AC04);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+int func_0000AC04(SceHttpTmpl *new_template) {
+    SceHttpTmpl *p = &D_0000F50C;
+    SceHttpTmpl *q;
+    int ret;
+    int intr;
+
+    intr = func_0000CD48();
+    while (p->next != NULL) {
+        if (p->next->id != p->id + 1) {
+            break;
+        }
+        p = p->next;
+    }
+    ret = 0x80431060;
+    if (p->id <= 0xFFFFFF) {
+        ret = p->id + 1;
+        new_template->id = ret;
+        new_template->next = p->next;
+        new_template->pre = p;
+        if (p->next != NULL) {
+            p->next->pre = new_template;
+        }
+        p->next = new_template;
+    }
+    func_0000CD64(intr);
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/libhttp", func_0000AC04);
+
 INCLUDE_ASM("nonmatchings/libhttp", func_00010FF8);
 #endif
 

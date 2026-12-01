@@ -331,6 +331,7 @@
   "D_0000F1B8": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern s32 D_0000F1B8; /* 1.50: D_0000DD28 */\n#endif",
   "D_0000F1BC": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern struct SceHttpMd5Entry *D_0000F1BC[16]; /* 1.50: D_0000DCCC.md5_table */\n#endif",
   "D_0000F1FC": "extern s32 D_0000F1FC;",
+  "D_0000F50C": "extern SceHttpTmpl D_0000F50C;",
   "D_0000F590": "extern s32 D_0000F590;",
   "D_0001A194": "extern s32 D_0001A194;",
   "D_0001A198": "extern s32 D_0001A198;",
