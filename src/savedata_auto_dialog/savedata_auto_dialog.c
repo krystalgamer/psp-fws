@@ -4,6 +4,10 @@
 #include "common.h"
 #include "savedata_auto_dialog_decls.h"
 
+template <> paf::SurfaceRCPtr<Rc_0000E65C> &paf::SurfaceRCPtr<Rc_0000E65C>::operator=(Rc_0000E65C *p);
+
+template <> paf::SurfaceRCPtr<Rc_00003B4C> &paf::SurfaceRCPtr<Rc_00003B4C>::operator=(Rc_00003B4C *p);
+
 /* the module's instance of the paf smart pointer for Rc_0000E65C (explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<Rc_0000E65C>::AddRef();
 
@@ -2136,7 +2140,16 @@ void func_00005C50(s32 *arg0, s32 *arg1) {
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00005C70);
+template <> paf::SurfaceRCPtr<Rc_00003B4C> &paf::SurfaceRCPtr<Rc_00003B4C>::operator=(Rc_00003B4C *p) {
+    if (this->ptr != p) {
+        if (this->ptr != 0 && --this->ptr->refCount <= 0) {
+            delete this->ptr;
+        }
+        this->ptr = p;
+        AddRef();
+    }
+    return *this;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -3913,7 +3926,16 @@ void func_0000E3E0(s32 *arg0, s32 arg1) {
     ((paf::SurfaceRCPtr<Rc_0000E65C> *) arg0)->AddRef();
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000E400);
+template <> paf::SurfaceRCPtr<Rc_0000E65C> &paf::SurfaceRCPtr<Rc_0000E65C>::operator=(Rc_0000E65C *p) {
+    if (this->ptr != p) {
+        if (this->ptr != 0 && --this->ptr->refCount <= 0) {
+            delete this->ptr;
+        }
+        this->ptr = p;
+        AddRef();
+    }
+    return *this;
+}
 
 VWStr &VWStr::Append(const u16 *s, s32 n) {
     u16 *p = (u16 *) sce_paf_private_malloc2((this->len + n + 1) << 1);
