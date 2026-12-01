@@ -602,7 +602,31 @@ INCLUDE_ASM("nonmatchings/dialogmain", func_00001768);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/dialogmain", func_00001688);
+void VMap::Clear() {
+    VMapNode *n = First();
+
+    while (n != NULL) {
+        if (n->left != NULL) {
+            n = n->left;
+        } else if (n->right != NULL) {
+            n = n->right;
+        } else {
+            VMapNode *p = n->parent;
+            if (p != NULL) {
+                if (p->left == n) {
+                    p->left = NULL;
+                } else {
+                    p->right = NULL;
+                }
+            }
+            n->kv.~VMapPair();
+            sce_paf_private_free2(n);
+            n = p;
+        }
+    }
+    this->root = NULL;
+    this->count = 0;
+}
 #endif
 
 #if FW_VERSION == 250

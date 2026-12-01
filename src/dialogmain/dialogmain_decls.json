@@ -199,6 +199,10 @@
   "Unk_func_00003660_0": "struct Unk_func_00003660_0 {\n    u8 pad0[0x98];\n    s32 unk98;\n    s32 unk9C;\n    s32 unkA0;\n    s32 unkA4;\n    s32 unkA8;\n    s32 unkAC;\n    s32 unkB0;\n    s32 unkB4;\n    s32 unkB8;\n    s32 unkBC;\n    s32 unkC0;\n    s32 unkC4;\n    s32 unkC8;\n    s32 unkCC;\n    s32 unkD0;\n    s32 unkD4;\n    s32 unkD8;\n    s32 unkDC;\n    s32 unkE0;\n    s32 unkE4;\n    s32 unkE8;\n    s32 unkEC;\n};",
   "Unk_vt_func_00001950_temp_v0": "struct Unk_vt_func_00001950_temp_v0 {\n    u8 pad0[0x70];\n    M2C_UNK (*unk70)(void **, M2C_UNK, M2C_UNK);\n};",
   "Unk_vt_func_00003FD4_temp_v0": "struct Unk_vt_func_00003FD4_temp_v0 {\n    u8 pad0[0xB0];\n    M2C_UNK (*unkB0)(void **, s32 *, M2C_UNK);\n};",
+  "VMap": "#ifdef __cplusplus\n/* a string-keyed binary-tree map (template instance; real name unknown) */\nclass VMap {\npublic:\n    VMapNode *root;\n    s32 count;\n    VMapNode *First() __asm__(\"func_00001A3C\");\n    void Clear();\n};\n#endif",
+  "VMapNode": "#ifdef __cplusplus\nstruct VMapNode {\n    VMapNode *parent;\n    VMapNode *left;\n    VMapNode *right;\n    VMapPair kv;\n};\n#endif",
+  "VMapPair": "#ifdef __cplusplus\n/* key/value pair of VMap (destroyed inline: value, then key) */\nstruct VMapPair {\n    Str_000010D4 key;\n    s32 keyRest[2];\n    VMapVal val;\n};\n#endif",
+  "VMapVal": "#ifdef __cplusplus\n/* the map's value (real type unknown; holds a string at +8) */\nstruct VMapVal {\n    s32 unk0;\n    s32 unk4;\n    Str_000010D4 str;\n    s32 unkC[2];\n};\n#endif",
   "VStr": "#ifdef __cplusplus\n/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */\nclass VStr {\npublic:\n    char *buf;\n    s32 len;\n    VStr &operator=(const VStr &o);\n};\n#endif",
   "hand_func_000078E8": "typedef void (*func_ptr)(void);",
   "hand_module_start": "typedef float f32;"
