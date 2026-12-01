@@ -81,8 +81,13 @@ public:
     PAF_VSLOT(02); PAF_VSLOT(03); PAF_VSLOT(04); PAF_VSLOT(05); PAF_VSLOT(06); PAF_VSLOT(07);
     PAF_VSLOT(08); PAF_VSLOT(09); PAF_VSLOT(0A); PAF_VSLOT(0B); PAF_VSLOT(0C); PAF_VSLOT(0D);
     PAF_VSLOT(0E); PAF_VSLOT(0F); PAF_VSLOT(10); PAF_VSLOT(11); PAF_VSLOT(12); PAF_VSLOT(13);
-    PAF_VSLOT(14); PAF_VSLOT(15); PAF_VSLOT(16); PAF_VSLOT(17); PAF_VSLOT(18); PAF_VSLOT(19);
-    PAF_VSLOT(1A); PAF_VSLOT(1B); PAF_VSLOT(1C); PAF_VSLOT(1D);
+    PAF_VSLOT(14); PAF_VSLOT(15);
+    virtual int vfunc58(vec4 const &v);                    /* +0x58 (1.00; impose: position) */
+    PAF_VSLOT(17); PAF_VSLOT(18); PAF_VSLOT(19);
+    PAF_VSLOT(1A);
+    virtual int vfunc6C(int a, int b);                     /* +0x6C (1.00) */
+    PAF_VSLOT(1C);
+    virtual int vfunc74(int id, vec4 const &v);            /* +0x74 (1.00; impose: style 0x17) */
     virtual int SetStyle(int, int, bool);                  /* +0x78 */
     virtual int SetStyle(int id, int style, int value);    /* +0x7C (name guessed) */
     PAF_VSLOT(20); PAF_VSLOT(21); PAF_VSLOT(22); PAF_VSLOT(23); PAF_VSLOT(24); PAF_VSLOT(25);
@@ -105,6 +110,7 @@ public:
     int UpdateState();
     int GetChild(int) const;
     int DestroyWidget();
+    int LookAt(paf::PhWidget *target, vec4 const &offset, paf::PhWidget *up, vec4 const &upOffset);
     int GetStyle(int, int&);
     int SetStyle(int, int);
     int SetStyle(int, vec4 const&);
