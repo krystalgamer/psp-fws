@@ -490,7 +490,14 @@ u32 func_00007A1C(void) {
     return *(volatile u32 *)0xBDF00004;
 }
 
-INCLUDE_ASM("nonmatchings/umdman_exec", func_00007954);
+s32 func_00007954(void) {
+    u32 v;
+
+    __asm__ volatile("sync");
+    v = *(volatile u32 *)0xBDF00018 & 0x1FF;
+    __asm__ volatile("sync");
+    return (v == 0x111) ? 0xC0 : 0xB0;
+}
 
 s32 func_0000A0B4(u32 addr0, u32 len0, u32 addr1, u32 len1, u32 addr2, u32 len2, u32 addr3, u32 len3) {
     __asm__ volatile("sync");
@@ -594,9 +601,32 @@ INCLUDE_ASM("nonmatchings/umdman_exec", func_00007CF4);
 
 INCLUDE_ASM("nonmatchings/umdman_exec", func_00007DC0);
 
-INCLUDE_ASM("nonmatchings/umdman_exec", func_00007E38);
+s32 func_00007E38(s32 a, s32 b)
+{
+    s32 *p = &D_00012D00;
+    s32 n = p[3];
+    s32 r = func_00008374(&p[6], n, a, b);
+    if (r != 1)
+        r = 0;
+    return r;
+}
 
-INCLUDE_ASM("nonmatchings/umdman_exec", func_00007F24);
+s32 func_00007F24(u32 *stat, u32 *out) {
+    func_00005F0C(stat);
+    func_000087C4(out);
+    if (*stat & 0x80000) {
+        return 0x8021100A;
+    } else if (*stat & 0x40000) {
+        return 0x8021100B;
+    } else if (*stat & 0x10000) {
+        return 0x80211006;
+    } else if (*stat & 0x20000) {
+        return 0x8021100C;
+    } else if (*stat & 1) {
+        return 0;
+    }
+    return 0x80211006;
+}
 
 INCLUDE_ASM("nonmatchings/umdman_exec", func_00007E18);
 
@@ -616,7 +646,9 @@ s32 func_000081EC(void *buf) {
     return func_00005EAC(1, reply, 0);
 }
 
-INCLUDE_ASM("nonmatchings/umdman_exec", func_000080B8);
+s32 func_000080B8(s32 arg0) {
+    return (arg0 != 0) ? 0 : 0x80010016;
+}
 
 s32 func_00008284(void) {
     sceKernelSetEventFlag(D_00012C00, 0x10U);

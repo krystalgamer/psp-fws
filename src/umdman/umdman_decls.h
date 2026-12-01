@@ -453,7 +453,7 @@ s32 func_00007480(void);
 s32 func_00007660(void);
 s32 func_000076B4(void);
 void func_000076C0(s32 arg0);
-s32 func_00007954(s32, s32);
+s32 func_00007954(void);
 s32 func_000079A4(void);
 M2C_UNK *func_000079B8(void);
 void func_000079C4(u32 v);

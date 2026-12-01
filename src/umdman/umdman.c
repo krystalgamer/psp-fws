@@ -166,7 +166,7 @@ INCLUDE_ASM("nonmatchings/umdman", sceUmdManGetUmdDrive);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_000008D0(s32 arg0, s32 arg1) {
-    func_00007954(arg0, arg1);
+    func_00007954();
 }
 #endif
 
@@ -7549,11 +7549,20 @@ u32 func_00007A1C(void) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/umdman", func_00007954);
+#if FW_VERSION == 151
+s32 func_00007954(void) {
+    u32 v;
+
+    __asm__ volatile("sync");
+    v = *(volatile u32 *)0xBDF00018 & 0x1FF;
+    __asm__ volatile("sync");
+    return (v == 0x111) ? 0xC0 : 0xB0;
+}
 #endif
 
 #if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/umdman", func_00007954);
+
 INCLUDE_ASM("nonmatchings/umdman", func_00007CD0);
 #endif
 
