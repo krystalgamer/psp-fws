@@ -11,7 +11,37 @@
 #include "k1.h"
 #include "stdio_decls.h"
 
+#if FW_VERSION < 201
+void func_00000000(void *arg, s32 c) {
+    StdioPrintCtx *ctx = arg;
+
+    if (c == 0x200) {
+        ctx->len = 0;
+        return;
+    }
+    if (c == 0x201) {
+        if (ctx->len > 0) {
+            if (sceKernelDipsw(15) == 1)
+                sceKernelDebugWrite(ctx->fd, ctx->buf, ctx->len);
+            else
+                sceIoWrite(ctx->fd, ctx->buf, ctx->len);
+        }
+        return;
+    }
+    if (c == '\n')
+        func_00000000(ctx, '\r');
+    ctx->buf[++ctx->len - 1] = c;
+    if (ctx->len == 0x80) {
+        if (sceKernelDipsw(15) == 1)
+            sceKernelDebugWrite(ctx->fd, ctx->buf, ctx->len);
+        else
+            sceIoWrite(ctx->fd, ctx->buf, ctx->len);
+        ctx->len = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/stdio", func_00000000);
+#endif
 
 #if FW_VERSION >= 330
 INCLUDE_ASM("nonmatchings/stdio", func_00000190);
@@ -51,15 +81,47 @@ s32 func_00000718(void) {
 s32 func_00000724(void) {
     return 0x80020001;
 }
-#else
+#endif
+
+#if FW_VERSION < 201
+s32 fdprintf(s32 fd, const char *fmt, ...) {
+    StdioPrintCtx ctx;
+    va_list ap;
+
+    __builtin_va_start(ap, fmt);
+    ctx.fd = fd;
+    ctx.len = 0;
+    return prnt(func_00000000, &ctx, fmt, ap);
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 330
 INCLUDE_ASM("nonmatchings/stdio", fdprintf);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/stdio", func_0000014C);
+s32 func_0000014C(s32 fd, const char *fmt, va_list ap) {
+    StdioPrintCtx ctx;
+
+    ctx.fd = fd;
+    ctx.len = 0;
+    return prnt(func_00000000, &ctx, fmt, ap);
+}
 #endif
 
-#if FW_VERSION < 330
+#if FW_VERSION < 201
+s32 printf(const char *fmt, ...) {
+    StdioPrintCtx ctx;
+    va_list ap;
+
+    __builtin_va_start(ap, fmt);
+    ctx.fd = 1;
+    ctx.len = 0;
+    return prnt(func_00000000, &ctx, fmt, ap);
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 330
 INCLUDE_ASM("nonmatchings/stdio", printf);
 #endif
 
