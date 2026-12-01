@@ -1088,7 +1088,26 @@ void paf::PhXmList::FocusOut(float t) {
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList8FocusOutEf);
 #endif
 
-INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList8SelectInEfff);
+void paf::PhXmList::SelectIn(float a, float b, float c) {
+    SetArrowAlpha(1.0f, a, 0.0f);
+    ArrowMove(vec4(b, 0.0f, 0.0f, 1.0f), a, a / 5.0f);
+    SetOtherItemAlpha(0.5f, a, 0.0f);
+    if (unk330 > 0) {
+        PafListNode<paf::PhXmItem *> *it = items->next;
+
+        PafListAdvance(it, focusIndex);
+        if (unk3A9 != 0) {
+            it->value->BlinkEnd(10.0f);
+            labelOffset = c;
+        } else {
+            labelOffset = c;
+        }
+        unk3A9 = 0;
+        unk3B0 = 0;
+        func_000F9F74(this, a);
+        SetLabelAlpha(0.0f, a, 0.0f);
+    }
+}
 
 void paf::PhXmList::FocusGlobal(float t) {
     labelOffset = -unk34C;

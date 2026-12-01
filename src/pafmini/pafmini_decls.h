@@ -3459,7 +3459,9 @@ public:
     s32 itemCount;                              /* 0x334 */
     s32 focusIndex;                             /* 0x338 */
     s32 unk33C;
-    u8 unk340[0x34C - 0x340];
+    s32 unk340;
+    s32 unk344;
+    s32 unk348;
     float unk34C;
     u8 unk350[0x390 - 0x350 + PAF_XMLIST_P10];
     PafListNode<paf::PhXmItem *> *items;        /* 0x390 (1.00): list sentinel */
@@ -3486,6 +3488,7 @@ public:
     void SetOtherLabelAlpha(float, float, float);
     void FocusOut(float);
     void SetItemAlpha(float, float, float);
+    void SelectIn(float, float, float);
 };
 }
 namespace paf {
@@ -4200,7 +4203,10 @@ struct PhXmList {
     s32 unk330;
     u8 pad334[0x8];
     s32 unk33C;
-    u8 pad340[0x69];
+    s32 unk340;
+    s32 unk344;
+    s32 unk348;
+    u8 pad34C[0x5D];
     u8 unk3A9;
     u8 pad3AA[0x6];
     s32 unk3B0;
