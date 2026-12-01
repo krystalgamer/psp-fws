@@ -140,8 +140,13 @@ typedef struct SceResidentLibrary {
     struct SceStubLibrary *stubs; /* 0x18: stubs linked to this library */
     u32 unk1C;
     u32 unk20;
+#if FW_VERSION == 152
+    u32 unk24;
+    const char *nameCopy; /* 0x28: 1.52 heap copy of libName (unk2C bit 0: allocated) */
+    u32 unk2C;
+#endif
 } SceResidentLibrary;
-typedef char chk_SceResidentLibrary[(sizeof(SceResidentLibrary) == 0x24) ? 1 : -1];
+typedef char chk_SceResidentLibrary[(sizeof(SceResidentLibrary) == (FW_VERSION == 152 ? 0x30 : 0x24)) ? 1 : -1];
 typedef struct SceStubLibrary {
     struct SceStubLibrary *freeNext; /* 0x0, free-list link */
     struct SceStubLibrary *next; /* 0x4 */
@@ -157,8 +162,12 @@ typedef struct SceStubLibrary {
     u32 unk20; /* 0x20 */
     u32 status; /* 0x24 bit 1: linked (cleared when the stubs are reset to syscall 0x15) */
     u32 unk28; /* 0x28 */
+#if FW_VERSION == 152
+    const char *nameCopy; /* 0x2C: 1.52 heap copy of libName (unk30 bit 0: allocated) */
+    u32 unk30;
+#endif
 } SceStubLibrary;
-typedef char chk_SceStubLibrary[(sizeof(SceStubLibrary) == 0x2C) ? 1 : -1];
+typedef char chk_SceStubLibrary[(sizeof(SceStubLibrary) == (FW_VERSION == 152 ? 0x34 : 0x2C)) ? 1 : -1];
 
 /* module control block, 1.00 layout (0xC0; uOFW 6.60 is 0xE4) */
 typedef struct SceModule {
