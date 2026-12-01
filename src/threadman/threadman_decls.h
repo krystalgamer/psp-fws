@@ -259,8 +259,10 @@ typedef struct SceVTimer {
     s32 active; /* 0x00 */
     SceKernelSysClock base; /* 0x04: system time when started */
     SceKernelSysClock schedule; /* 0x0C: handler time, relative to base */
-    u32 unk14;
+    u32 unk14; /* 0x14: user-mode handler */
     void *handler; /* 0x18 */
+    void *common; /* 0x1C */
+    u32 gp; /* 0x20 */
 } SceVTimer;
 
 enum SceThreadStatus {
