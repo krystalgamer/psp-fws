@@ -7132,7 +7132,20 @@ INCLUDE_ASM("nonmatchings/vshmain", func_000144CC);
 INCLUDE_ASM("nonmatchings/vshmain", func_000144FC);
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/vshmain", func_00008FA0);
+VWStr &VWStr::operator=(const VWStr &o) {
+    if (this->buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (o.len == 0) {
+        this->buf = (u16 *) &PRX_ZERO;
+        this->len = 0;
+    } else {
+        this->buf = (u16 *) sce_paf_private_malloc2((o.len + 1) << 1);
+        this->len = o.len;
+        sce_paf_private_memcpy(this->buf, o.buf, (this->len + 1) * sizeof(u16));
+    }
+    return *this;
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/vshmain", func_0001454C);
@@ -9494,7 +9507,20 @@ void func_00010F10(s32 *arg0, s32 arg1) {
     func_00009514();
 }
 
-INCLUDE_ASM("nonmatchings/vshmain", func_00008FA0);
+VWStr &VWStr::operator=(const VWStr &o) {
+    if (this->buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (o.len == 0) {
+        this->buf = (u16 *) &PRX_ZERO;
+        this->len = 0;
+    } else {
+        this->buf = (u16 *) sce_paf_private_malloc2((o.len + 1) << 1);
+        this->len = o.len;
+        sce_paf_private_memcpy(this->buf, o.buf, (this->len + 1) * sizeof(u16));
+    }
+    return *this;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -9527,7 +9553,20 @@ INCLUDE_ASM("nonmatchings/vshmain", func_000110A0);
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/vshmain", func_0001392C);
 
-INCLUDE_ASM("nonmatchings/vshmain", func_00008FA0);
+VWStr &VWStr::operator=(const VWStr &o) {
+    if (this->buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (o.len == 0) {
+        this->buf = (u16 *) &PRX_ZERO;
+        this->len = 0;
+    } else {
+        this->buf = (u16 *) sce_paf_private_malloc2((o.len + 1) << 1);
+        this->len = o.len;
+        sce_paf_private_memcpy(this->buf, o.buf, (this->len + 1) * sizeof(u16));
+    }
+    return *this;
+}
 
 INCLUDE_ASM("nonmatchings/vshmain", func_00013A98);
 
