@@ -366,7 +366,20 @@ INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_00049E98);
 
 INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_0004A3A8);
 
-INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_0004A868);
+VStr &VStr::Append(const char *s, s32 n) {
+    char *p = (char *) sce_paf_private_malloc2(this->len + n + 1);
+    s32 newLen = this->len + n;
+
+    sce_paf_private_memcpy(p, (void *) this->buf, this->len);
+    sce_paf_private_memcpy(p + this->len, (void *) s, n);
+    p[this->len + n] = 0;
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    this->buf = p;
+    this->len = newLen;
+    return *this;
+}
 
 Class_00060588::Class_00060588() {
     M2C_FIELD(this, s32 *, 4) = 0;
