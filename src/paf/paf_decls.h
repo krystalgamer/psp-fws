@@ -892,6 +892,8 @@ public:
     void SetTopLabelAlpha(float, float, float);
     void SetAlpha(float, float, float);
     void SetTopAlpha(float, float, float);
+    void SetOtherTopAlpha(float, float, float);
+    void UpdateItems(int);
 };
 }
 namespace paf {
@@ -972,6 +974,8 @@ public:
     void SetTextAlpha(int, float, float, float);
     void SetInfoImageAlpha(float, float, float);
     void SetItemAlpha(float, float, float);
+    void ProgressLineSet(int, float, float, float);
+    void SetValueLabelAlpha(float, float, float);
 };
 }
 namespace paf {
@@ -7745,7 +7749,7 @@ M2C_UNK func_000988A4(...);
 void func_000988F4(struct Unk_func_000988F4_0 *arg0);
 s32 func_00098C90(void);
 void func_00099794(void *);
-void func_0009984C(s32 arg0);
+void func_0009984C(s32 arg0, float a, float b, float c);
 void func_00099F18(struct Unk_func_00099F18_0 *arg0, s32 *arg1, s32 arg2, s32 arg3, s32 arg4);
 void func_0009A120(void);
 s32 func_0009CD24(void *arg0, s32 arg1);
@@ -8449,6 +8453,7 @@ s32 func_000F52F4(void* arg0, void* arg1);
 void func_000F53A4(void);
 void func_000F53AC(void);
 void func_000F55E0(void *);
+void func_000F5998(void *, float, float, float);
 void func_000F59E4(void *, float, float, float);
 void func_000F5FF4(void *, float, float);
 void func_000F6050(void *, float, float);
@@ -8468,6 +8473,7 @@ void func_000F65AC(void *arg0);
 s32 func_000F66A0(s32 arg0);
 void func_000F9F74(void *, float);
 void func_000FA414(s32 arg0);
+void func_000FA9A0(void *, vec4 const &, float, float);
 void func_000FABDC(void *, float, float, float);
 void func_000FB278(void *, float, float, float);
 void func_000FC010(void);
