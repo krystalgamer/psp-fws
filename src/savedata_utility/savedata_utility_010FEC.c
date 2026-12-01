@@ -1070,11 +1070,11 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0001474C);
 void func_0000C69C(void) {
     void *sp0;
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter()))));
-    func_000015CC(&sp0);
+    ((Str_000015CC *) (&sp0))->~Str_000015CC();
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back()))));
-    func_000015CC(&sp0);
+    ((Str_000015CC *) (&sp0))->~Str_000015CC();
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Option((wchar_t const*) (((s32) vsh::GetString_Option()))));
-    func_000015CC(&sp0);
+    ((Str_000015CC *) (&sp0))->~Str_000015CC();
 }
 #endif
 
@@ -1082,11 +1082,11 @@ void func_0000C69C(void) {
 void func_0000C69C(void) {
     void *sp0;
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter((Locale) (-1))))));
-    func_000015CC(&sp0);
+    ((Str_000015CC *) (&sp0))->~Str_000015CC();
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back((Locale) (-1))))));
-    func_000015CC(&sp0);
+    ((Str_000015CC *) (&sp0))->~Str_000015CC();
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Option((wchar_t const*) (((s32) vsh::GetString_Option((Locale) (-1))))));
-    func_000015CC(&sp0);
+    ((Str_000015CC *) (&sp0))->~Str_000015CC();
 }
 #endif
 

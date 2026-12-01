@@ -759,6 +759,7 @@
   "LAYOUT_271_M32": "/* class layouts: fields moved by -32 bytes from FW 271 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 271\n#define LAYOUT_271_M32 (-32)\n#else\n#define LAYOUT_271_M32 0\n#endif",
   "LAYOUT_271_M4": "/* class layouts: fields moved by -4 bytes from FW 271 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 271\n#define LAYOUT_271_M4 (-4)\n#else\n#define LAYOUT_271_M4 0\n#endif",
   "LAYOUT_271_P4": "/* class layouts: fields moved by 4 bytes from FW 271 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 271\n#define LAYOUT_271_P4 (4)\n#else\n#define LAYOUT_271_P4 0\n#endif",
+  "Str_000015CC": "#ifdef __cplusplus\n/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */\nclass Str_000015CC {\npublic:\n    char *buf;\n    ~Str_000015CC();\n};\n#endif",
   "Unk_Unk_func_00000B08_0_50": "struct Unk_Unk_func_00000B08_0_50 {\n    u8 pad0[0x30];\n    s32 unk30;\n};",
   "Unk_Unk_func_00000B34_0_C": "struct Unk_Unk_func_00000B34_0_C {\n    u8 pad0[0x38];\n    s32 unk38;\n};",
   "Unk_Unk_func_000015EC_0_4": "struct Unk_Unk_func_000015EC_0_4 {\n    u8 pad0[0x50];\n    void *unk50;\n};",
