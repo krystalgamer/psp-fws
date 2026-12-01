@@ -77,7 +77,6 @@ D_00003AB4 = 0x00003A94; // rom:0x3B24
 D_00003AC8 = 0x00003AA8; // rom:0x3B38
 D_00003ACC = 0x00003AAC; // rom:0x3B3C
 D_00003AD0 = 0x00003AB0; // rom:0x3B40
-D_00003AE4 = 0x00003AC4; // rom:0x3B54
 D_0000498C = 0x0000496C; // rom:0x49FC
 mymemset = 0x000015A8; // type:func rom:0x1628
 IntrDisableLevels = 0x000015D8; // type:func rom:0x1658

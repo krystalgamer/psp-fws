@@ -3,7 +3,7 @@
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
 /* cflags[100,102,103]: -O2 */
-/* cflags[150-151]: -O2 -frename-registers -mext */
+/* cflags[150-152]: -O2 -frename-registers -mext */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "interruptman_decls.h"
@@ -102,7 +102,7 @@ INCLUDE_RODATA("nonmatchings/interruptman", D_00004130);
 INCLUDE_ASM("nonmatchings/interruptman", sceKernelRegisterIntrHandler);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 152
+#if (FW_VERSION >= 150 && FW_VERSION < 201) || FW_VERSION >= 271
 s32 sceKernelSetUserModeIntrHanlerAcceptable(u32 intrNum, s32 subIntrNum, s32 setBit) {
     s32 ret = 0;
     s32 oldIntr;
@@ -136,11 +136,11 @@ s32 sceKernelSetUserModeIntrHanlerAcceptable(u32 intrNum, s32 subIntrNum, s32 se
 }
 #endif
 
-#if FW_VERSION >= 152
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/interruptman", sceKernelSetUserModeIntrHanlerAcceptable);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 152
+#if (FW_VERSION >= 150 && FW_VERSION < 201) || FW_VERSION >= 271
 s32 sceKernelSetIntrLevel(u32 intrNum, s32 level) {
     s32 oldIntr;
     Interrupt *intr;
@@ -173,7 +173,7 @@ s32 sceKernelSetIntrLevel(u32 intrNum, s32 level) {
 }
 #endif
 
-#if FW_VERSION >= 152
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/interruptman", sceKernelSetIntrLevel);
 #endif
 
@@ -698,7 +698,7 @@ void RegisterContextHooks(s32 arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/interruptman", ReleaseContextHooks);
 #endif
 
-#if FW_VERSION < 152 || FW_VERSION == 271
+#if FW_VERSION < 201 || FW_VERSION == 271
 s32 UnSupportIntr(u32 intrNum) {
     s32 intr;
     Interrupt *p;
@@ -715,7 +715,7 @@ s32 UnSupportIntr(u32 intrNum) {
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/interruptman", UnSupportIntr);
 #endif
 
