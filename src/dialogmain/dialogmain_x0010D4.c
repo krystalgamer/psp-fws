@@ -43,7 +43,12 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00001544);
 
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000012D0);
 
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00001598);
+VMapInsertResult VMap::Insert(const VMapPair &kv) {
+    bool inserted;
+    VMapIter it = InsertNode(kv, &inserted);
+
+    return VMapInsertResult(it, inserted);
+}
 
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_0000150C);
 
