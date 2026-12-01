@@ -43,6 +43,12 @@ struct Unk_func_00007EF0_0 {
     s32 unk10;
 };
 
+typedef struct LFlashFreeBlock {
+    s32 unk0;
+    struct LFlashFreeBlock *next;
+    s32 unk8;
+} LFlashFreeBlock;
+
 typedef struct UFatBuf UFatBuf;
 /* sector buffer cache entry (buf_lookup), size unknown */
 struct UFatBuf {
@@ -335,6 +341,9 @@ struct SceIoDeviceTable {
 
 extern s8 D_00012FEC;
 extern char D_00013430[];
+extern char D_00013E68[];
+extern char D_00013E88[];
+extern char D_00013F98[];
 extern char D_00014C70[];
 extern char D_00014CB8[];
 extern s32 (*D_00014F14)(); /* (void *arg, const char *fmt, va_list ap[, 0 in 1.50]) */
@@ -357,6 +366,8 @@ extern u32 D_00015494;
 extern u8 D_00016598[];
 extern u8 D_000165C0[];
 extern s32 D_000165D0;
+extern LFlashFreeBlock *D_000165E8;
+extern s32 D_000165EC;
 extern u32 D_000165F0;
 extern u8 D_000165F8[];
 extern SceNandInfo D_00016CF4;
@@ -366,6 +377,7 @@ extern u8 D_000177B8[];
 extern LFlashDev D_0001B9B8;
 extern s32 D_0001BB80;
 extern u8 D_0001BB90[];
+extern LFlashFreeBlock D_0001BD10[0x1000];
 extern u8 D_00027D10[];
 extern M2C_UNK D_0002BD1C;
 extern u8 D_0002EB1C[];

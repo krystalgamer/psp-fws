@@ -594,7 +594,17 @@ INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000DAC0);
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000DA8C);
 #else
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000C734);
+void func_0000C734(void)
+{
+    s32 ret = func_0000DC9C(0);
+
+    if (ret < 0) {
+        Kprintf(D_00015C64, "test_close", ret);
+        Kprintf(D_00015B34, D_00015B54, "test_close", 0x928);
+        for (;;)
+            ;
+    }
+}
 #endif
 
 INCLUDE_RODATA("nonmatchings/reboot_008F5C", D_00015C64);
@@ -661,7 +671,17 @@ INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000DC9C);
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000DDA8);
 
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000CA70);
+void func_0000CA70(void)
+{
+    s32 i;
+
+    D_000184BC = 0;
+    D_0001DBE8[0].next = NULL;
+    for (i = 1; i < 0x1000; i++)
+        D_0001DBE8[i].next = &D_0001DBE8[i - 1];
+    D_000184BC = 0x1000 - 1;
+    D_000184B8 = &D_0001DBE8[0x1000 - 1];
+}
 
 #if FW_VERSION >= 150
 INCLUDE_RODATA("nonmatchings/reboot_008F5C", D_00015D38);

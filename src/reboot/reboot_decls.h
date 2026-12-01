@@ -342,6 +342,12 @@ struct Unk_func_0000D694_0 {
     u8 unk3;
 };
 
+typedef struct LFlashFreeBlock {
+    s32 unk0;
+    struct LFlashFreeBlock *next;
+    s32 unk8;
+} LFlashFreeBlock;
+
 /* 1.00: 8 bytes (no d_userfd_count yet). */
 struct SceIoDeviceEntry {
     SceIoDeviceTable *d_dp; /* 0x0 */
@@ -414,7 +420,12 @@ struct SceIoDeviceTable {
 
 extern void *D_00014D00;
 extern s32 (*D_00014EE4)(s32, u32);
+extern char D_00015B34[];
+extern char D_00015B54[];
+extern char D_00015C64[];
 extern char D_00015D38[];
+extern char D_00015D64[];
+extern char D_00015D8C[];
 extern const SceNandChipEntry D_00016C14[17];
 extern s32 (*D_00016DE4)(); /* (void *arg, const char *fmt, va_list ap[, 0 in 1.50]) */
 extern void *D_00016DE8;
@@ -437,6 +448,8 @@ extern u32 D_00017364;
 extern u8 D_00018468[];
 extern u8 D_00018490[];
 extern s32 D_000184A0;
+extern LFlashFreeBlock *D_000184B8;
+extern s32 D_000184BC;
 extern u32 D_000184C0;
 extern u8 D_000184C8[];
 extern SceNandInfo D_00018BCC;
@@ -454,6 +467,7 @@ extern s32 D_0001D998;
 extern s32 D_0001DA58;
 #endif
 extern u8 D_0001DA68[];
+extern LFlashFreeBlock D_0001DBE8[0x1000];
 extern u8 D_00029BE8[];
 extern M2C_UNK D_0002B79C;
 extern M2C_UNK D_0002DB34;

@@ -546,7 +546,17 @@ s32 func_0000C8B0(LFlashDev *dev) {
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000C900);
 
-INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000C990);
+void func_0000C990(void)
+{
+    s32 ret = func_0000CADC(0);
+
+    if (ret < 0) {
+        Kprintf(D_00013F98, "test_close", ret);
+        Kprintf(D_00013E68, D_00013E88, "test_close", 0x928);
+        for (;;)
+            ;
+    }
+}
 
 INCLUDE_RODATA("nonmatchings/rebooti_00550C", D_00013F98);
 
@@ -582,7 +592,17 @@ INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000CADC);
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000CBD8);
 
-INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000CCCC);
+void func_0000CCCC(void)
+{
+    s32 i;
+
+    D_000165EC = 0;
+    D_0001BD10[0].next = NULL;
+    for (i = 1; i < 0x1000; i++)
+        D_0001BD10[i].next = &D_0001BD10[i - 1];
+    D_000165EC = 0x1000 - 1;
+    D_000165E8 = &D_0001BD10[0x1000 - 1];
+}
 
 INCLUDE_RODATA("nonmatchings/rebooti_00550C", D_0001406C);
 
