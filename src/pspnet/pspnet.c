@@ -4258,7 +4258,37 @@ s32 func_000076B8(void) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/pspnet", func_000076D8);
+static __inline__ void pspnet_rnd521_refresh(void)
+{
+	int i;
+
+	for (i = 0; i < 32; i++)
+		D_0000B3E4[i] ^= D_0000B3E4[i + 489];
+	for (i = 32; i < 521; i++)
+		D_0000B3E4[i] ^= D_0000B3E4[i - 32];
+}
+
+void func_000076D8(unsigned int seed)
+{
+	int i, j;
+	unsigned int u;
+
+	u = 0;
+	for (i = 0; i <= 16; i++) {
+		for (j = 0; j < 32; j++) {
+			seed = seed * 1566083941UL + 1;
+			u = (u >> 1) | (seed & (1UL << 31));
+		}
+		D_0000B3E4[i] = u;
+	}
+	D_0000B3E4[16] = (D_0000B3E4[16] << 23) ^ (D_0000B3E4[0] >> 9) ^ D_0000B3E4[15];
+	for (i = 17; i <= 520; i++)
+		D_0000B3E4[i] = (D_0000B3E4[i - 17] << 23) ^ (D_0000B3E4[i - 16] >> 9) ^ D_0000B3E4[i - 1];
+	pspnet_rnd521_refresh();
+	pspnet_rnd521_refresh();
+	pspnet_rnd521_refresh();
+	D_0000BC08 = 520;
+}
 
 u32 sceNetRand(void) {
     s32 i;
