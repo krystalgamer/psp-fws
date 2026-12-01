@@ -3161,6 +3161,9 @@ public:
     void TypeToPsjsstring(PSJSValueType);
     void operator=(PSJSValueImpl*);
     void operator=(PSJSValue const&);
+    PSJSValue() {}
+    inline PSJSValue(PSJSValueImpl *p);
+    inline PSJSValue(PSJSValue const &o);
 };
 class PSJSObject {
 public:
@@ -3212,6 +3215,8 @@ public:
     static PSJSValueImpl *NewFromPool(PSJSContext const&, bool);
     void NewFromPool(PSJSContext const&, PSJSValueType);
 };
+inline PSJSValue::PSJSValue(PSJSValueImpl *p) : impl(p) { if (p) p->refCount++; }
+inline PSJSValue::PSJSValue(PSJSValue const &o) : impl(o.impl) { if (impl) impl->refCount++; }
 extern "C++" {
 namespace paf {
     void Sleep(int);
@@ -3709,7 +3714,7 @@ class vec4;
 extern "C++" {
 void PSJS_ExecFunc(PSJSContext const&, PSJSValue const&, PSJSValue&, int, PSJSValue*, PSJSValue*);
 void PSJS_InternalExecFunc(PSJSContext const&, PSJSValue const&, PSJSValue&, int, PSJSValue*, PSJSValue*);
-void PSJS_BuildValueImpl_Array(PSJSContext const&, int, PSJSValue*);
+PSJSValueImpl *PSJS_BuildValueImpl_Array(PSJSContext const&, int, PSJSValue*);
 void PSJS_BuildValueImpl_Error(PSJSContext const&, PSJS_EXCEPTION_TYPE, char const*);
 PSJSValueImpl *PSJS_BuildValueImpl_Object(PSJSContext const&);
 void PSJS_BuildValue_TemporaryObject(PSJSContext const&);
@@ -5674,8 +5679,10 @@ s32 func_000218DC(s32, s32);
 s32 func_000219F4(s32, s32);
 s32 func_00021D20(s32 arg0, s32 arg1);
 s32 *func_00021D68(void);
+void func_00022324(void *, PSJSContext const *);
 s32 func_00022380(s32 arg0, s32 arg1);
 s32 *func_000223C8(void);
+void func_000228CC(void *, PSJSValue const *);
 void func_00022B5C(struct Unk_func_00022B5C_0 *arg0, s32 arg1);
 M2C_UNK func_00022DF8(...);
 s32 func_00023060(s32 arg0);
@@ -5737,6 +5744,7 @@ void func_0002B5E0(s32 arg0);
 void func_0002BC40(s32 arg0);
 void func_0002BC5C(s32 arg0);
 s32 *func_0002BC94(s32 *, s32, s32);
+PSJSValue *func_0002BCCC(void *, psjsname const *);
 int func_0002BD94(void *, psjsname const &);
 void func_0002BEAC(s32 arg0, void *arg1);
 void func_0002C5D0(M2C_UNK **arg0, M2C_UNK *arg1);
@@ -5768,6 +5776,7 @@ s32 func_0002F028(s32 arg0, s32 arg1);
 s32 func_0002F030(s32 arg0, s32 arg1);
 s32 func_0002F038(s32);
 s32 func_0002FC50(s32 *arg0, s32 arg1);
+PSJSValueImpl *func_0002FEB4(PSJSContext const *, PSJSValueImpl *);
 void func_00030044(PSJSValueImpl *);
 s32 func_0003032C(s32);
 void func_000303B0(s32, PSJSValueImpl *);

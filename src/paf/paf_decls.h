@@ -1279,6 +1279,9 @@ public:
     void operator=(PSJSValueImpl*);
     void operator=(PSJSValue const&);
     int GetAttr(PSJSContext const&, psjsname const&, PSJSValue*) const;
+    PSJSValue() {}
+    PSJSValue(PSJSValueImpl *p) : impl(p) { if (p) p->refCount++; }
+    PSJSValue(PSJSValue const &o) : impl(o.impl) { if (impl) impl->refCount++; }
 };
 /* name -> value tree (nodes: parent, left, right, psjsname, PSJSValueImpl); name guessed */
 class PSJSAttrMap {
@@ -1335,6 +1338,8 @@ public:
 extern "C++" {
 int PSJS_Exec(PSJSContext const&);
 PSJSValueImpl *PSJS_BuildValueImpl_Object(PSJSContext const&);
+PSJSValueImpl *PSJS_BuildValueImpl_Array(PSJSContext const&, int, PSJSValue*);
+PSJSValue PSJS_BuildValue_TemporaryObject(PSJSContext const&);
 void PSJS_RecycleValue_TemporaryObject(PSJSContext const&, PSJSValue&);
 int PSJS_Free(void*);
 int PSJS_Malloc(unsigned int);
@@ -7375,6 +7380,7 @@ void func_00027584(struct Unk_func_00027584_0 *arg0, s32 arg1);
 void func_00027644(struct Unk_func_00027644_0 *arg0, s32 arg1);
 void func_0002770C(struct Unk_func_0002770C_0 *arg0, s32 arg1);
 void func_000277C8(void *, void *);
+void func_00027854(void *);
 M2C_UNK func_000278D0(void *, s32);
 void func_00027A24(struct Unk_func_00027A24_0 *arg0);
 M2C_UNK func_00027AE4(...);
@@ -7400,6 +7406,7 @@ M2C_UNK *func_000295EC(void);
 u8 func_0002A23C(void);
 void func_0002A318(s32 arg0, s32 arg1);
 void func_0002A4E4(s32 arg0, s32 *arg1, s32 arg2);
+PSJSValue *func_0002C3B0(void *, psjsname const *);
 s32 *func_0002C514(s32 *arg0, s32 arg1, s32 arg2);
 void func_0002CA24(void *);
 void func_0002CB34(s32 arg0, s32 *arg1, s32 arg2);
@@ -7456,6 +7463,7 @@ s32 func_0002FC40(s32 arg0, s32 arg1);
 s32 func_0002FC54(s32 arg0, s32 arg1);
 M2C_UNK *func_0002FC88(void);
 s32 func_00030334(s32 *arg0, s32 arg1);
+PSJSValueImpl *func_00030598(PSJSContext const *, PSJSValueImpl *);
 void func_00030728(PSJSValueImpl *);
 void func_00030A94(s32, PSJSValueImpl *);
 void func_0003191C(struct Unk_func_0003191C_0 *arg0);
@@ -7501,9 +7509,11 @@ void func_0003B03C(void* arg0);
 s32 func_0003B23C(s32 arg0, s32 arg1);
 M2C_UNK *func_0003B270(void);
 s32 func_0003B488(struct Unk_func_0003B488_0 *arg0, s32 arg1, s32 *arg2);
+void func_0003B844(void *, PSJSContext const *);
 s32 func_0003B8B4(s32 arg0, s32 arg1);
 M2C_UNK *func_0003B8E8(void);
 s32 func_0003BA60(struct Unk_func_0003BA60_0 *arg0, s32 arg1, s32 *arg2);
+void func_0003BDD8(void *, PSJSValue const *);
 s32 func_0003C0CC(s32, s32);
 void func_0003C504(s32 **arg0);
 void func_0003C52C(s32 **arg0);

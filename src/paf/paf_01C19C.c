@@ -95,7 +95,26 @@ PSJSValueImpl *PSJS_BuildValueImpl_Object(PSJSContext const &ctx) {
     return PSJSValueImpl::NewFromPool(ctx, (PSJSObject *) obj);
 }
 
-INCLUDE_ASM("nonmatchings/paf_01C19C", _Z25PSJS_BuildValueImpl_ArrayRK11PSJSContextiP9PSJSValue);
+// symbol: _Z25PSJS_BuildValueImpl_ArrayRK11PSJSContextiP9PSJSValue
+
+PSJSValueImpl *PSJS_BuildValueImpl_Array(PSJSContext const &ctx, int n, PSJSValue *vals) {
+    void *arr = PSJSObject::operator new(0x2C);
+
+    func_0003B844(arr, &ctx);
+    if (arr != 0) {
+        if (vals != 0) {
+            for (int i = 0; i < n; i++) {
+                func_0003BDD8(arr, &vals[i]);
+            }
+        } else {
+            for (int i = 0; i < n; i++) {
+                PSJSValue v(PSJSValueImpl::NewFromPool(ctx));
+                func_0003BDD8(arr, &v);
+            }
+        }
+    }
+    return PSJSValueImpl::NewFromPool(ctx, (PSJSObject *) arr);
+}
 
 INCLUDE_RODATA("nonmatchings/paf_01C19C", D_0016F5D8);
 
@@ -151,12 +170,31 @@ INCLUDE_ASM("nonmatchings/paf_01C19C", _Z25PSJS_BuildValueImpl_ErrorRK11PSJSCont
 INCLUDE_ASM("nonmatchings/paf_01C19C", _Z30PSJS_BuildValueImpl_NativeFuncRK11PSJSContextPFbS1_R9PSJSValue12PSJSCallTypeiPS2_S5_Eh);
 #else
 INCLUDE_ASM("nonmatchings/paf_01C19C", func_0001BBB4);
+
+// symbol: _Z31PSJS_BuildValue_TemporaryObjectRK11PSJSContext
+PSJSValue PSJS_BuildValue_TemporaryObject(PSJSContext const &ctx) {
+    u8 *c = *(u8 **) &ctx;
+
+    if (c == 0) {
+        return PSJSValue((PSJSValueImpl *) 0);
+    }
+    PafArray<PSJSValueImpl *> &pool = *(PafArray<PSJSValueImpl *> *) (c + 0x94);
+    if (pool.count == 0) {
+        void *obj = PSJSObject::operator new(0x1C);
+        func_0002DC70(obj, &ctx);
+        return PSJSValue(PSJSValueImpl::NewFromPool(ctx, (PSJSObject *) obj));
+    }
+    PSJSValue v((&pool[pool.count])[-1]);
+    func_00027854(&pool);
+    return v;
+}
 #endif
 
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_01C19C", _Z31PSJS_BuildValue_TemporaryObjectRK11PSJSContext);
-
-#if FW_VERSION < 200
+#else
 // symbol: _Z33PSJS_RecycleValue_TemporaryObjectRK11PSJSContextR9PSJSValue
+
 void PSJS_RecycleValue_TemporaryObject(PSJSContext const &ctx, PSJSValue &v) {
     u8 *c = *(u8 **) &ctx;
     u8 *pool;
@@ -180,11 +218,11 @@ void PSJS_RecycleValue_TemporaryObject(PSJSContext const &ctx, PSJSValue &v) {
     }
     func_000277C8(pool, &v);
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_01C19C", _Z33PSJS_RecycleValue_TemporaryObjectRK11PSJSContextR9PSJSValue);
 #endif
 
-#if FW_VERSION < 200
+#if FW_VERSION >= 200
+INCLUDE_ASM("nonmatchings/paf_01C19C", _Z33PSJS_RecycleValue_TemporaryObjectRK11PSJSContextR9PSJSValue);
+#else
 INCLUDE_ASM("nonmatchings/paf_01C19C", func_0001BD8C);
 #endif
 

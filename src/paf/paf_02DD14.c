@@ -23,7 +23,15 @@ int PSJSObject::GetAttr(psjsname const &name, PSJSValue *out) const {
 INCLUDE_ASM("nonmatchings/paf_02DD14", _ZNK10PSJSObject7GetAttrERK8psjsnameP9PSJSValue);
 #endif
 
+#if FW_VERSION < 200
+int PSJSObject::SetAttr(psjsname const &name, PSJSValue const &val) {
+    PSJSValue *slot = func_0002C3B0(&attrs, &name);
+
+    *slot = PSJSValue(func_00030598(context, val.impl));
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02DD14", _ZN10PSJSObject7SetAttrERK8psjsnameRK9PSJSValue);
+#endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_02DD14", _ZN10PSJSObject7DelAttrERK8psjsname);

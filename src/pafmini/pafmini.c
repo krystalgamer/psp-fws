@@ -699,7 +699,7 @@ unsigned short const * PSJS_ClassType_Array() {
 void PSJS_InternalExecFunc(PSJSContext const& cxxp1, PSJSValue const& cxxp2, PSJSValue& cxxp3, int cxxp4, PSJSValue* cxxp5, PSJSValue* cxxp6) {
 }
 
-void PSJS_BuildValueImpl_Array(PSJSContext const& cxxp1, int cxxp2, PSJSValue* cxxp3) {
+PSJSValueImpl *PSJS_BuildValueImpl_Array(PSJSContext const& cxxp1, int cxxp2, PSJSValue* cxxp3) {
 }
 
 void PSJS_BuildValueImpl_Error(PSJSContext const& cxxp1, PSJS_EXCEPTION_TYPE cxxp2, char const* cxxp3) {

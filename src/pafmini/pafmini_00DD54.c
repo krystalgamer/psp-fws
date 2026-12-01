@@ -1675,7 +1675,26 @@ PSJSValueImpl *PSJS_BuildValueImpl_Object(PSJSContext const &ctx) {
     return PSJSValueImpl::NewFromPool(ctx, (PSJSObject *) obj);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_00DD54", _Z25PSJS_BuildValueImpl_ArrayRK11PSJSContextiP9PSJSValue);
+// symbol: _Z25PSJS_BuildValueImpl_ArrayRK11PSJSContextiP9PSJSValue
+
+PSJSValueImpl *PSJS_BuildValueImpl_Array(PSJSContext const &ctx, int n, PSJSValue *vals) {
+    void *arr = PSJSObject::operator new(0x2C);
+
+    func_00022324(arr, &ctx);
+    if (arr != 0) {
+        if (vals != 0) {
+            for (int i = 0; i < n; i++) {
+                func_000228CC(arr, &vals[i]);
+            }
+        } else {
+            for (int i = 0; i < n; i++) {
+                PSJSValue v(PSJSValueImpl::NewFromPool(ctx));
+                func_000228CC(arr, &v);
+            }
+        }
+    }
+    return PSJSValueImpl::NewFromPool(ctx, (PSJSObject *) arr);
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001B190);
 
@@ -1704,6 +1723,7 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001B4D0);
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", _Z31PSJS_BuildValue_TemporaryObjectRK11PSJSContext);
 
 // symbol: _Z33PSJS_RecycleValue_TemporaryObjectRK11PSJSContextR9PSJSValue
+
 void PSJS_RecycleValue_TemporaryObject(PSJSContext const &ctx, PSJSValue &v) {
     u8 *c = *(u8 **) &ctx;
     u8 *pool;
@@ -3041,7 +3061,11 @@ int PSJSObject::GetAttr(psjsname const &name, PSJSValue *out) const {
     return 1;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN10PSJSObject7SetAttrERK8psjsnameRK9PSJSValue);
+int PSJSObject::SetAttr(psjsname const &name, PSJSValue const &val) {
+    PSJSValue *slot = func_0002BCCC(&attrs, &name);
+
+    *slot = PSJSValue(func_0002FEB4(context, val.impl));
+}
 
 int PSJSObject::DelAttr(psjsname const &name) {
     return func_0002BD94(&attrs, name);
