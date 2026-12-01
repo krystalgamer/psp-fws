@@ -1435,7 +1435,7 @@ void func_00002528(void *ctx, void *m, s32 state)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_000025B8);
+INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", _sce_pspnet_pmp_lockinit);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -1457,7 +1457,7 @@ void func_0000260C(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002648);
+INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", _sce_pspnet_pmp_lock);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
