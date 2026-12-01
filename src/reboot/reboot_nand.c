@@ -1,6 +1,6 @@
-/* 1.00: this object was built by psp-0.10.4 (.comment); cc1 1.3.1 also emits movz/movn */
+/* 1.00: UART/debug-port object, -mno-split-addresses; the psp-0.10.4 object (movz/movn) starts at 0x3580 (reboot_003580.c) */
 /* compiler[100]: 1.3.1 */
-/* cflags[100]: -O2 */
+/* cflags[100]: -O2 -mno-split-addresses */
 #include "common.h"
 #include "reboot_decls.h"
 
@@ -35,7 +35,35 @@ INCLUDE_ASM("nonmatchings/reboot_nand", func_00004090);
 
 INCLUDE_ASM("nonmatchings/reboot_nand", func_000040C4);
 
-INCLUDE_ASM("nonmatchings/reboot_nand", func_000030F0);
+void func_000030F0(s32 mode) {
+    volatile u32 *hw = (volatile u32 *)0xBE4C0000;
+    s32 v;
+
+    if (mode == 0) {
+        hw[11] = hw[11] & ~0x10;
+        return;
+    }
+    hw[11] = hw[11] | 0x10;
+    switch (mode) {
+    case 8:
+        v = 9;
+        break;
+    case 16:
+        v = 0x12;
+        break;
+    case 24:
+        v = 0x1B;
+        break;
+    case 28:
+        v = 0x24;
+        break;
+    case 4:
+    default:
+        hw[13] = 0;
+        return;
+    }
+    hw[13] = v;
+}
 
 INCLUDE_ASM("nonmatchings/reboot_nand", func_000040CC);
 
@@ -154,23 +182,4 @@ void func_000044D0(void *p, s32 c)
         func_000043FC(b->fd, (s32)b->data, 0xFF);
     }
 }
-
-INCLUDE_ASM("nonmatchings/reboot_nand", func_00004558);
-
-s32 func_00004670(u32 *req, s32 arg1) {
-    s32 ret = -1;
-
-    req[0] = 5;
-    req[3] = 0x42;
-    req[4] = arg1;
-    req[1] = 0;
-    req[2] = 0;
-    D_00014D00 = req;
-    if (func_00004558(req, req, 7) == 0) {
-        ret = 0;
-    }
-    return ret;
-}
-
-INCLUDE_ASM("nonmatchings/reboot_nand", func_0000477C);
 #endif
