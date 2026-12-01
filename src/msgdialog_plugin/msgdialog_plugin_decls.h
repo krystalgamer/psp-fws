@@ -51,6 +51,13 @@ public:
 };
 #endif
 
+/* interface 1 of the "system_plugin" view */
+typedef struct SysPluginIface {
+    void *unk0[7];
+    void (*unk1C)(paf::View *view);
+    void (*unk20)(paf::View *view);
+} SysPluginIface;
+
 #ifdef __cplusplus
 /* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */
 class VWStr {
@@ -79,9 +86,12 @@ struct VWStr {
 #endif
 
 extern func_ptr D_000012A8[];
+extern const paf::EventFunctionEntry D_000012A8_v100[];
 extern void *D_000012B4[]; /* __JCR_LIST__ */
 extern char D_000012B8[]; /* __EH_FRAME_BEGIN__ */
+extern u8 D_000012CC[];
 extern s32 D_000012F0;
+extern s32 D_00001314;
 extern func_ptr *D_000019F4; /* crtstuff p = __DTOR_LIST__ + 1 */
 extern M2C_UNK D_00001A2C;
 extern u8 D_00001A40; /* crtstuff completed */
@@ -101,9 +111,11 @@ void func_0000015C(void);
 void func_000001AC(void);
 s32 func_000001E4(void);
 u8 func_00000238(void);
+void func_00000244(paf::View *view);
 void func_00000384(void);
 void func_000003C8(void);
 void func_000003F0(s32 arg0);
+s32 func_00000444(s32 src, s32 unused, u16 *dst, s32 size);
 s32 func_000004C4(s32 a, s32 b);
 s32 func_000005F4(s32 a, s32 b);
 void func_00000998(void);
@@ -122,6 +134,8 @@ void func_00000FBC(void);
 M2C_UNK func_00001014(...);
 s32 module_start(s32 arg0, s32 *arg1);
 s32 module_stop(void);
+u32 sceCccDecodeUTF8(const char **str);
+void sceCccEncodeUTF16(u16 **dst, u32 code);
 M2C_UNK sce_paf_private_free2(void *);
 void *sce_paf_private_malloc2(unsigned int size);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);

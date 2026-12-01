@@ -108,7 +108,28 @@ INCLUDE_RODATA("nonmatchings/msgdialog_plugin_main", D_000012D4);
 
 INCLUDE_RODATA("nonmatchings/msgdialog_plugin_main", D_000012F0);
 
+#if FW_VERSION == 100
+// symbol: func_00000244
+void func_00000244(paf::View *view) {
+    paf::View *sys;
+    SysPluginIface *iface;
+
+    D_00001314 = view->resource;
+    D_00001A5C = (s32) view;
+    sys = (paf::View *) paf::View::Find("system_plugin");
+    if (sys != NULL) {
+        iface = (SysPluginIface *) sys->GetInterface(1);
+        if (iface != NULL) {
+            iface->unk1C(view);
+            iface->unk20(view);
+        }
+    }
+    view->SetEventHandler(D_000012A8_v100);
+    view->SetInterface(1, D_000012CC);
+}
+#else
 INCLUDE_ASM("nonmatchings/msgdialog_plugin_main", func_00000244);
+#endif
 
 INCLUDE_ASM("nonmatchings/msgdialog_plugin_main", func_000002E8);
 
@@ -147,7 +168,31 @@ Str_00000414::~Str_00000414() {
     }
 }
 
+#if FW_VERSION == 100
+s32 func_00000444(s32 src, s32 unused, u16 *dst, s32 size) {
+    u16 *d;
+    const char *s;
+    u32 n;
+    u32 c;
+    s32 ret;
+
+    d = dst;
+    s = (const char *) src;
+    n = 0;
+    ret = 0;
+    if (src != 0) {
+        while ((c = sceCccDecodeUTF8(&s)) != 0 && n < (u32) (size - 1)) {
+            sceCccEncodeUTF16(&d, c);
+            n++;
+        }
+        *d = 0;
+        ret = n + 1;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msgdialog_plugin_main", func_00000444);
+#endif
 
 #if FW_VERSION == 100
 s32 func_000004C4(s32 a, s32 b) {
