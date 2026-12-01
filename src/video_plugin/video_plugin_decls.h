@@ -128,14 +128,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_00040EB8 is data (vptr = label - 8 + 8) */
-class Class_00040EB8 : public paf::PhWidget {
-public:
-    virtual ~Class_00040EB8();
-};
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV14Class_00041598 is data (vptr = label - 8 + 8) */
 class Class_00041598 : public paf::PhWidget {
 public:
@@ -1081,12 +1073,35 @@ struct VArrElem {
 
 #ifdef __cplusplus
 /* an array of VArrElem (template instance; real class unknown) */
+class Arr_00005A44 {
+public:
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    ~Arr_00005A44();
+};
+#endif
+
+#ifdef __cplusplus
+/* an array of VArrElem (template instance; real class unknown) */
 class Arr_00017468 {
 public:
     VArrElem *data;
     s32 count;
     s32 capacity;
     ~Arr_00017468();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00040EB8 is data (vptr = label - 8 + 8) */
+class Class_00040EB8 : public paf::PhWidget {
+public:
+    u8 pad4[0x32C];
+    Arr_00005A44 unk330;
+    u8 pad33C[0x4];
+    Arr_00005A44 unk340;
+    virtual ~Class_00040EB8();
 };
 #endif
 
@@ -1118,6 +1133,7 @@ typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
 typedef struct Alloc_0001CB40 Alloc_0001CB40;
+typedef struct Arr_00005A44 Arr_00005A44;
 typedef struct Arr_00017468 Arr_00017468;
 typedef struct Class_00040E98 Class_00040E98;
 typedef struct Class_00040EB8 Class_00040EB8;
@@ -1218,6 +1234,9 @@ typedef struct Str_00001A30 Str_00001A30;
 typedef struct VStr VStr;
 typedef struct VWStr VWStr;
 struct Alloc_0001CB40 {
+    void *vptr;
+};
+struct Arr_00005A44 {
     void *vptr;
 };
 struct Arr_00017468 {
@@ -2026,7 +2045,6 @@ void func_00005974(void);
 void func_0000597C(s32 **arg0);
 void func_000059C0(s32 **arg0);
 s32 func_00005A38(void);
-s32 func_00005A44(s32);
 s32 func_00006128(s32, s32, s32);
 void func_00006BA8(void);
 void func_00006BB0(void);

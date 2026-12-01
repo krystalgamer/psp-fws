@@ -2199,8 +2199,6 @@ void func_00005974(void) {
 }
 
 Class_00040EB8::~Class_00040EB8() {
-    func_00005A44((s32) ((u8 *) this + 0x340));
-    func_00005A44((s32) ((u8 *) this + 0x330));
 }
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_00005A0C);
@@ -2217,7 +2215,16 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00005A38);
 #endif
 
 #if FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/video_plugin", func_00005A44);
+Arr_00005A44::~Arr_00005A44() {
+    VArrElem *p = this->data;
+
+    if (p != NULL) {
+        for (s32 i = this->count - 1; i >= 0; i--) {
+            p[i].~VArrElem();
+        }
+        sce_paf_private_free2(p);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_00005A84);
 
