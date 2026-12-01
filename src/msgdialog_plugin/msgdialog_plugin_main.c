@@ -491,7 +491,7 @@ void func_00000B68(s32 arg0, s32 arg1) {
     if (arg1 != 0) {
         var_v0 = sce_paf_private_wcslen(arg1);
     }
-    func_00000F08(arg0, arg1, var_v0);
+    ((VWStr *) arg0)->Assign((const u16 *) arg1, var_v0);
 }
 #else
 void func_00000EB8(s32 arg0, s32 arg1) {
@@ -501,6 +501,6 @@ void func_00000EB8(s32 arg0, s32 arg1) {
     if (arg1 != 0) {
         var_v0 = sce_paf_private_wcslen(arg1);
     }
-    func_00000F08(arg0, arg1, var_v0);
+    ((VWStr *) arg0)->Assign((const u16 *) arg1, var_v0);
 }
 #endif
