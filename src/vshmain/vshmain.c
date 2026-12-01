@@ -1878,7 +1878,11 @@ void func_00003E1C(void) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/vshmain", func_00003E3C);
+Str_00003E3C::~Str_00003E3C() {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+}
 
 #if FW_VERSION < 201
 void func_00001B44(s32 arg0) {
@@ -7097,7 +7101,11 @@ INCLUDE_ASM("nonmatchings/vshmain", func_000143F0);
 INCLUDE_ASM("nonmatchings/vshmain", func_00014488);
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain", func_0000F020);
+Str_0000F020::~Str_0000F020() {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+}
 #endif
 
 #if FW_VERSION == 100
@@ -9253,7 +9261,11 @@ void func_0000F000(s32 *arg0, s32 arg1) {
     func_00009514();
 }
 
-INCLUDE_ASM("nonmatchings/vshmain", func_0000F020);
+Str_0000F020::~Str_0000F020() {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+}
 #endif
 
 #if FW_VERSION >= 201
@@ -12364,7 +12376,7 @@ void func_00023C44(struct Unk_func_00023C44_0 *arg0) {
     s32 temp_v0;
     s32 temp_v1;
 
-    func_00003E3C((arg0->unk0 + (arg0->unk4 * 0xC)) - 0xC);
+    ((Str_00003E3C *) ((arg0->unk0 + (arg0->unk4 * 0xC)) - 0xC))->~Str_00003E3C();
     temp_v1 = arg0->unk4 - 1;
     temp_v0 = arg0->unk8;
     arg0->unk4 = temp_v1;
