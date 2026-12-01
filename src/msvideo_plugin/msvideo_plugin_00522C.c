@@ -467,7 +467,21 @@ VStr &VStr::operator=(const VStr &o) {
 #endif
 
 #if FW_VERSION < 280
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00006C38);
+VWStr &VWStr::Assign(const u16 *s, s32 n) {
+    if (this->buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (s != NULL && *s != 0) {
+        this->buf = (u16 *) sce_paf_private_malloc2((n + 1) << 1);
+        this->len = n;
+        sce_paf_private_memcpy(this->buf, (void *) s, n << 1);
+        this->buf[n] = 0;
+        return *this;
+    }
+    this->buf = (u16 *) &PRX_ZERO;
+    this->len = 0;
+    return *this;
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00006CEC);
 
