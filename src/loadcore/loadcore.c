@@ -471,7 +471,31 @@ s32 func_00000B28(SceStubLibrary *list, SceStubLibrary *stub) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/loadcore", func_00000B58);
+void func_00000B58(SceResidentLibrary *lib, SceResidentLibraryEntryTable *ent) {
+    u32 *entryTable;
+    const char *libName;
+    u16 version, attribute, stubCount;
+    u8 len, vStubCount;
+    s32 once = 0;
+
+    lib->libEntryTable = ent;
+    entryTable = ent->entryTable;
+    libName = ent->libName;
+    version = ent->version;
+    attribute = ent->attribute;
+    len = ent->len;
+    vStubCount = ent->vStubCount;
+    do {
+        stubCount = ent->stubCount;
+        lib->entryTable = entryTable;
+        lib->libName = libName;
+        lib->version = version;
+        lib->attribute = attribute;
+        lib->len = len;
+    } while (once);
+    lib->vStubCount = vStubCount;
+    lib->stubCount = stubCount;
+}
 
 INCLUDE_ASM("nonmatchings/loadcore", func_00000B98);
 #endif
@@ -1292,7 +1316,29 @@ INCLUDE_ASM("nonmatchings/loadcore", func_00001904);
 INCLUDE_ASM("nonmatchings/loadcore", func_00002050);
 #endif
 
-#if FW_VERSION < 150 || FW_VERSION >= 282
+#if FW_VERSION < 150
+s32 sceKernelSetBootCallbackLevel(s32 (*bootCBFunc)(void *, s32, void *), u32 flag, s32 *status) {
+    u32 *cb = g_loadCore.bootCallBacks;
+    s32 result;
+    s32 ret;
+
+    result = (cb != NULL);
+    if (!result) {
+        result = bootCBFunc((void *)1, 0, NULL);
+        ret = 0;
+        if (status != NULL)
+            *status = result;
+    } else {
+        g_loadCore.bootCallBacks = cb + 2;
+        cb[0] = (u32)bootCBFunc + (flag & 3);
+        cb[2] = 0;
+        ret = 1;
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/loadcore", sceKernelSetBootCallbackLevel);
 #endif
 
@@ -1963,7 +2009,26 @@ void func_00004B50(void) {
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/loadcore", func_00004BD4);
+SceModule *func_00004BD4(const char *name)
+{
+  SceModule *mod;
+  SceModule *found = NULL;
+  SceUID maxId = 0;
+  SceUID prev;
+
+  prev = maxId;
+  maxId = prev;
+  for (mod = g_loadCore.registeredMods; mod != NULL; mod = mod->next)
+  {
+    if ((func_00005338(name, mod->modName) == 0) && (maxId < mod->modId))
+    {
+      maxId = mod->modId;
+      found = mod;
+    }
+  }
+
+  return found;
+}
 #endif
 
 #if FW_VERSION == 102
