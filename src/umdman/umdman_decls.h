@@ -206,6 +206,10 @@ extern M2C_UNK D_0000EC20;
 extern M2C_UNK D_0000EC30;
 extern s32 D_0000EC40;
 extern u8 D_0000EC80[];
+#if FW_VERSION == 150
+extern char D_0000FB10[]; /* "%sERROR: %s: cmd=%x\n" */
+extern char D_0000FB28[]; /* "umdman: " */
+#endif
 extern u32 D_0000FC80[5];
 extern SceUmdBlock256 D_0000FCC0;
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -409,7 +413,11 @@ s32 func_00002774(void);
 void func_0000279C(void);
 s32 func_000027F4(void);
 s32 func_00002800(SceUmdDrive *drive, u16 *param);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_00002848(void);
+#else
 void func_00002848(void);
+#endif
 s32 func_000028D8(SceUmdDrive *drive, u16 *param);
 s32 func_000029AC(SceUmdDrive *drive, SceUmdModeParam *param);
 s32 func_00002AC4(s32 op, SceUmdDrive *drive);
