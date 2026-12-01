@@ -22,6 +22,8 @@ struct Unk_func_00000A40_0 {
 
 typedef __builtin_va_list va_list;
 
+extern char D_00000F8C[];
+extern s32 D_00001190;
 extern s32 D_00001560;
 extern s32 D_00001564;
 extern s32 D_00001568;
@@ -29,7 +31,7 @@ extern s32 D_00001568;
 s32 fdgetc(s32 fd);
 s32 fdgets(s32, s32);
 s32 fdputc(s32, s32);
-s32 fdputs(s32, s32);
+s32 fdputs(const char *s, s32 fd);
 void func_00000000(void *arg, s32 c);
 s32 func_00000428(s32, s32);
 void func_000006D0(s32 arg0);
