@@ -1112,7 +1112,11 @@ void func_0000387C(void) {
     func_00003764(0, 0xFFFF);
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin", func_0000389C);
+Str_0000389C::~Str_0000389C() {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+}
 
 #if FW_VERSION == 100
 void func_00020E98(s32 *arg0, s32 arg1) {
@@ -1121,7 +1125,11 @@ void func_00020E98(s32 *arg0, s32 arg1) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/photo_plugin", func_000038CC);
+Str_000038CC::~Str_000038CC() {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_000038FC);
 
