@@ -83,7 +83,9 @@ INCLUDE_ASM("nonmatchings/paf_01C97C", _Z13PSJS_ExecFuncRK11PSJSContextRK9PSJSVa
 INCLUDE_ASM("nonmatchings/paf_01C97C", _Z21PSJS_InternalExecFuncRK11PSJSContextRK9PSJSValueRS2_iPS2_S6_);
 
 #if FW_VERSION >= 151 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_01C97C", func_0001F524);
+void func_0001F524(void) {
+    sceKernelWaitSema(*D_001A4E30, 1, NULL);
+}
 #endif
 
 #if FW_VERSION < 151

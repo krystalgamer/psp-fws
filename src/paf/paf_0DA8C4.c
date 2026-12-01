@@ -354,11 +354,19 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf7PhClock9SetFormatEii);
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00084510);
+s32 func_00084510(void *arg0, s32 *arg1, s32 *arg2) {
+    *arg1 = M2C_FIELD(arg0, s32 *, 0x354);
+    *arg2 = M2C_FIELD(arg0, s32 *, 0x358);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_0008620C);
+s32 func_0008620C(void *arg0, s32 *arg1, s32 *arg2) {
+    *arg1 = M2C_FIELD(arg0, s32 *, 0x354);
+    *arg2 = M2C_FIELD(arg0, s32 *, 0x358);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 280

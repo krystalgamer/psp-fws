@@ -212,13 +212,9 @@ INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118ED8);
 
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118F30);
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118FD8);
-#else
 float func_00118FD8(void *arg0, void *arg1) {
     return (M2C_FIELD(arg0, float *, 0) * M2C_FIELD(arg1, float *, 0)) + (M2C_FIELD(arg0, float *, 4) * M2C_FIELD(arg1, float *, 4)) + (M2C_FIELD(arg0, float *, 8) * M2C_FIELD(arg1, float *, 8)) + (M2C_FIELD(arg0, float *, 0xC) * M2C_FIELD(arg1, float *, 0xC));
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00119018);
 
