@@ -10,9 +10,7 @@ INCLUDE_ASM("nonmatchings/msaudio", func_00000000);
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/msaudio", func_00000194);
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 340
 s32 func_00000234(s32 arg0, M2C_UNK arg1) {
     s32 temp_v0;
     s32 temp_v0_2;
@@ -50,7 +48,9 @@ s32 func_00000234(s32 arg0, M2C_UNK arg1) {
 INCLUDE_ASM("nonmatchings/msaudio", func_000002F8);
 
 INCLUDE_ASM("nonmatchings/msaudio", func_00000478);
+#endif
 
+#if FW_VERSION >= 201 && FW_VERSION < 340
 s32 func_00000570(struct Unk_func_00000570_0 *arg0, struct Unk_func_00000570_1 *arg1) {
     s32 temp_v1;
     s32 var_a2;
@@ -111,44 +111,6 @@ INCLUDE_RODATA("nonmatchings/msaudio", D_00006A68);
 #endif
 
 #if FW_VERSION >= 340
-s32 func_00000234(s32 arg0, M2C_UNK arg1) {
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 var_s0;
-    s32 var_s2;
-    s32 var_v0;
-
-    var_s2 = -1;
-    var_v0 = func_00000194(arg1);
-    if (var_v0 >= 0) {
-        temp_v0 = sceMgrAllocKeyReg(1);
-        var_s0 = temp_v0;
-        if (temp_v0 >= 0) {
-            var_s2 = temp_v0;
-            temp_v0_2 = sceMgrDecryptKc(temp_v0, arg0, var_v0);
-            var_s0 = temp_v0_2;
-            if (temp_v0_2 >= 0) {
-                sceMgrFreeKeyReg(var_v0);
-                return temp_v0;
-            }
-        }
-        if (var_v0 >= 0) {
-            sceMgrFreeKeyReg(var_v0);
-        }
-        if (var_s2 >= 0) {
-            sceMgrFreeKeyReg(var_s2);
-        }
-        var_v0 = func_00000000(var_s0);
-        /* Duplicate return node #9. Try simplifying control flow for better match */
-        return var_v0;
-    }
-    return var_v0;
-}
-
-INCLUDE_ASM("nonmatchings/msaudio", func_000002F8);
-
-INCLUDE_ASM("nonmatchings/msaudio", func_00000478);
-
 s32 func_00000570(struct Unk_func_00000570_0 *arg0, struct Unk_func_00000570_1 *arg1) {
     s32 temp_v1;
     s32 var_a2;
@@ -276,7 +238,7 @@ s32 func_00001908(struct Unk_func_00001908_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 s32 func_00001938(const char *name, s32 *sema, s32 init, s32 max)
 {
     s32 ret = 0;
@@ -381,7 +343,25 @@ INCLUDE_ASM("nonmatchings/msaudio", func_00001A58);
 
 INCLUDE_ASM("nonmatchings/msaudio", func_00001ACC);
 
+#if FW_VERSION < 201
+s32 sceMgrFreeKeyReg(s32 reg);
+
+s32 func_00001B78(s32 i)
+{
+    MsaudioState *st = &D_00003080;
+    MsaudioSlot *s = &st->slots[i];
+    s32 ret = 0;
+
+    if (s->keyreg >= 0) {
+        ret = sceMgrFreeKeyReg(s->keyreg);
+        s->keyreg = -1;
+    }
+    s->used = 0;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msaudio", func_00001B78);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 340
 INCLUDE_ASM("nonmatchings/msaudio", func_00001C18);
@@ -420,7 +400,7 @@ INCLUDE_RODATA("nonmatchings/msaudio", D_000069F0);
 
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioInit);
 
-#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 151
+#if FW_VERSION < 152
 M2C_UNK sceMSAudioEnd(void)
 {
     s32 ret = 0x8050800F;
@@ -611,9 +591,24 @@ INCLUDE_ASM("nonmatchings/msaudio", sceMSAudio_driver_2685C036);
 
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioClearMACEntry);
 
-#if FW_VERSION < 201
+#if FW_VERSION < 152
+s32 sceMSAudioCalculateICVn(void)
+{
+    s32 ret = 0x80508004;
+
+    if (D_00003080.state >= 3) {
+        ret = -((D_00003080.flags >> 2) & 1) & -10;
+        ret = 0x80508011 + ret;
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioCalculateICVn);
-#else
+#endif
+
+#if FW_VERSION >= 201
 s32 sceMSAudioCalculateICVn(void) {
     u32 temp_v0;
 
