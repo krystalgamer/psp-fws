@@ -12,9 +12,16 @@
 
 /* SCE assert helper (loadcore.c): the inlined __FILE__/__FUNCTION__ arguments end up in
    callee-saved registers loaded in the prologue. */
+#if FW_VERSION == 152
+extern char D_00006A40[];
+#define LC_ASSERT_FMT D_00006A40
+#else
+#define LC_ASSERT_FMT D_000065E4
+#endif
+
 static inline void loadcoreAssert(s32 ok, const char *file, const char *func, s32 line) {
     if (!ok) {
-        Kprintf(D_000065E4, file, func, line);
+        Kprintf(LC_ASSERT_FMT, file, func, line);
         sceKernelAssert(ok, 0);
     }
 }
@@ -1047,7 +1054,82 @@ void sceKernelLinkLibraryEntries(s32 arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/loadcore", func_00001AA0);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 270
+#if FW_VERSION >= 150 && FW_VERSION < 201
+static inline void resetStubs(SceStubLibrary *stub) {
+    u32 *ent;
+    u32 i;
+
+    i = stub->stubCount;
+    if (i != 0) {
+        u32 n = i;
+        ent = stub->stubTable;
+        do {
+            n--;
+            ent[0] = 0x03E00008;
+            ent[1] = 0;
+            ent += 2;
+        } while (n != 0);
+    }
+    func_000001A0(stub);
+}
+
+static inline s32 unlinkStub(SceResidentLibrary *lib, SceStubLibrary *stub) {
+    SceStubLibrary *p;
+    SceStubLibrary *cur;
+
+    SceStubLibrary *first = lib->stubs;
+    if (first == stub) {
+        lib->stubs = stub->next;
+        return 0;
+    }
+    p = first;
+    while (p->next != NULL) {
+        cur = p->next;
+        if (cur == stub) {
+            p->next = cur->next;
+            cur->next = NULL;
+            return 0;
+        }
+        p = cur;
+    }
+    Kprintf("loadcore.c:%s:illegal situation\n", "aUnLinkLibEntries");
+    return 0x80020001;
+}
+
+s32 func_00001560(s32 addr) {
+    SceResidentLibrary *lib;
+    SceStubLibrary *stub;
+    SceStubLibrary **pp;
+
+    for (lib = g_loadCore.registeredLibs; lib != NULL; lib = lib->next) {
+        for (stub = lib->stubs; stub != NULL; stub = stub->next) {
+            if (stub->unk20 == (u32)addr) {
+                if (unlinkStub(lib, stub) != 0) {
+                    Kprintf("loadcore.c:%s:aUnLinkLibEntries failed\n", "UnLinkLibraryEntry");
+                    return 0x80020001;
+                }
+                stub->status &= ~7;
+                resetStubs(stub);
+                return 0;
+            }
+        }
+    }
+    pp = &g_loadCore.unLinkedStubLibs;
+    while (*pp != NULL) {
+        stub = *pp;
+        if (stub->unk20 == (u32)addr) {
+            stub->status &= ~7;
+            *pp = stub->next;
+            resetStubs(stub);
+        } else {
+            pp = &stub->next;
+        }
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/loadcore", func_00001560);
 #endif
 
@@ -1289,7 +1371,39 @@ s32 sceKernelMaskLibraryEntries(void) {
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/loadcore", func_00001D1C);
+s32 func_00001D1C(s32 addr) {
+    SceResidentLibrary *lib;
+    SceStubLibrary *stub;
+    SceStubLibrary **pp;
+
+    for (lib = g_loadCore.registeredLibs; lib != NULL; lib = lib->next) {
+        for (stub = lib->stubs; stub != NULL; stub = stub->next) {
+            if (stub->unk20 == (u32)addr) {
+                if (func_0000132C(lib, stub) != 0) {
+                    Kprintf("loadcore.c:%s:aUnLinkLibEntries failed\n", "UnLinkLibraryEntry");
+                    return 0x80020001;
+                }
+                stub->status &= ~7;
+                func_00000CC0(stub);
+                func_000001A0(stub);
+                return 0;
+            }
+        }
+    }
+    pp = &g_loadCore.unLinkedStubLibs;
+    while (*pp != NULL && (*pp)->next != NULL) {
+        stub = *pp;
+        if (stub->unk20 == (u32)addr) {
+            stub->status &= ~7;
+            *pp = stub->next;
+            func_00000CC0(stub);
+            func_000001A0(stub);
+        } else {
+            pp = &stub->next;
+        }
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 282
@@ -1452,8 +1566,58 @@ INCLUDE_ASM("nonmatchings/loadcore", func_00002E18);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/loadcore", func_00002260);
+#if FW_VERSION == 152
+extern char D_00006A60[];
+#define LC_SRCFILE D_00006A60
+#define LC_LINK_LINE 0x268
+#else
+extern char D_000068A0[];
+#define LC_SRCFILE D_000068A0
+#define LC_LINK_LINE 0x232
 #endif
+
+s32 func_00002260(SceStubLibrary *stub, SceResidentLibrary *lib) {
+    s32 i;
+    s32 j;
+    u32 nid;
+    u32 *ent;
+
+    for (i = 0; i < stub->stubCount; i++) {
+        nid = stub->nidTable[i];
+        for (j = 0; j < lib->stubCount; j++) {
+            if (nid == lib->entryTable[j])
+                break;
+        }
+        if (j == lib->stubCount) {
+            #if FW_VERSION == 152
+            Kprintf("Cannot link function 0x%08x in [%s]\n", nid, lib->nameCopy);
+#else
+            Kprintf("Cannot link function 0x%08x in [%s]\n", nid, lib->libName);
+#endif
+            Kprintf("continue\n");
+            continue;
+        }
+        ent = &stub->stubTable[i * 2];
+        if (lib->attribute & 0x4000) {
+            ((volatile u32 *)ent)[1] = (((lib->unk1C + j) << 6) & 0x3FFFFC0) | 0xC;
+            ((volatile u32 *)ent)[0] = 0x03E00008;
+        } else {
+            s32 ok = ent[1] == 0;
+            ent[0] = 0x08000000 | __builtin_allegrex_ext(lib->entryTable[lib->stubCount + lib->vStubCount + j], 2, 26);
+            loadcoreAssert(ok, LC_SRCFILE, "aLinkClient", LC_LINK_LINE);
+        }
+    }
+    if ((lib->attribute & 0x4000) == 0)
+#if FW_VERSION == 152
+        func_00000764((s32)&lib->libName, (s32)&stub->libName, stub->unk28);
+#else
+        func_00000674((s32)&lib->libName, (s32)&stub->libName);
+#endif
+    stub->status = (stub->status & ~4) | 2;
+    return 0;
+}
+#endif
+
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
 static inline s32 libNameCmp(SceResidentLibrary *lib, SceStubLibrary *stub) {

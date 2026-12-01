@@ -533,7 +533,39 @@ void sceKernelLinkLibraryEntriesForUser(s32 arg0, s32 arg1) {
     func_00001B6C(arg0, arg1, 1);
 }
 
-INCLUDE_ASM("nonmatchings/loadcorei", func_00001D1C);
+s32 func_00001D1C(s32 addr) {
+    SceResidentLibrary *lib;
+    SceStubLibrary *stub;
+    SceStubLibrary **pp;
+
+    for (lib = g_loadCore.registeredLibs; lib != NULL; lib = lib->next) {
+        for (stub = lib->stubs; stub != NULL; stub = stub->next) {
+            if (stub->unk20 == (u32)addr) {
+                if (func_0000132C(lib, stub) != 0) {
+                    Kprintf("loadcore.c:%s:aUnLinkLibEntries failed\n", "UnLinkLibraryEntry");
+                    return 0x80020001;
+                }
+                stub->status &= ~7;
+                func_00000CC0(stub);
+                func_000001A0(stub);
+                return 0;
+            }
+        }
+    }
+    pp = &g_loadCore.unLinkedStubLibs;
+    while (*pp != NULL && (*pp)->next != NULL) {
+        stub = *pp;
+        if (stub->unk20 == (u32)addr) {
+            stub->status &= ~7;
+            *pp = stub->next;
+            func_00000CC0(stub);
+            func_000001A0(stub);
+        } else {
+            pp = &stub->next;
+        }
+    }
+    return 0;
+}
 
 s32 sceKernelUnLinkLibraryEntries(u32 arg0, u32 arg1) {
     u32 temp_s1;
