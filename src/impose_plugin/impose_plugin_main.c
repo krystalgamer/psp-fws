@@ -296,7 +296,18 @@ void func_0000082C(void) {
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_0000082C);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100 || (FW_VERSION >= 201 && FW_VERSION < 271)
+/* the flags word is an import resolved by the loader (relocation to address 0, like PRX_ZERO) */
+void func_000008DC(void) {
+    if (vshImposeGetParam(0x40000000) == 0) {
+        *(u32 *) &PRX_ZERO &= ~0x1000;
+    } else {
+        *(u32 *) &PRX_ZERO |= 0x1000;
+    }
+}
+#endif
+
+#if (FW_VERSION >= 102 && FW_VERSION < 201) || FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_000008DC);
 #endif
 
@@ -468,6 +479,7 @@ void func_00000CDC(void) {
 
 #if FW_VERSION == 100
 // symbol: func_00000D14
+
 void func_00000D14(s32 mode, void *arg) {
     switch (mode) {
     case 0:

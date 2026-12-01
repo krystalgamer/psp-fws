@@ -83,6 +83,7 @@ extern u8 D_000014D0;
 extern M2C_UNK D_000016F4;
 extern M2C_UNK D_00001734;
 extern s32 D_0000189C;
+extern char PRX_ZERO;
 extern void _Jv_RegisterClasses(void *) __attribute__((weak));
 extern void __deregister_frame_info(const void *begin) __attribute__((weak));
 extern void __register_frame_info(const void *begin, void *object) __attribute__((weak));

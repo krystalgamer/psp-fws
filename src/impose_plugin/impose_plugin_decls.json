@@ -75,6 +75,7 @@
   "D_000016F4": "extern M2C_UNK D_000016F4;",
   "D_00001734": "extern M2C_UNK D_00001734;",
   "D_0000189C": "extern s32 D_0000189C;",
+  "PRX_ZERO": "extern char PRX_ZERO;",
   "_Jv_RegisterClasses": "extern void _Jv_RegisterClasses(void *) __attribute__((weak));",
   "__deregister_frame_info": "extern void __deregister_frame_info(const void *begin) __attribute__((weak));",
   "__register_frame_info": "extern void __register_frame_info(const void *begin, void *object) __attribute__((weak));"
