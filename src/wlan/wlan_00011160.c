@@ -216,7 +216,17 @@ s32 func_00011A3C(void *dev, s32 arg)
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/wlan_00011160", func_00011B04);
+s32 func_00011B04(void *dev, s32 ms)
+{
+    u32 timeout = ms * 1000;
+    u32 outBits;
+    s32 *w = *(s32 **)((u8 *)dev + 0xB8);
+
+    if (sceKernelWaitEventFlag(w[0x34 / 4], 1, 1, &outBits, timeout != 0 ? &timeout : NULL) < 0)
+        return -1;
+    sceKernelClearEventFlag(w[0x34 / 4], ~1);
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 282

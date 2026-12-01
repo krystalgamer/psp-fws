@@ -1068,7 +1068,46 @@ s32 sceWlanDevEnd(void) {
     D_000191B0 = NULL;
     setK1(oldK1);
 }
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceWlanDevEnd(void) {
+    SceWlanSoftc *sc = D_000191B0;
+    u32 oldK1 = shiftK1();
+    SceWlanMsg msg;
+    SceUID vpl;
+    SceWlanMac *mac;
+
+    if (sc != NULL) {
+        vpl = sc->vpl;
+        sceKernelUnregisterSysEventHandler(D_00013CEC);
+        if (sc->thread > 0) {
+            msg.cmd = 0x80000005;
+            msg.state = 2;
+            sceKernelSendMbx(sc->mbx, &msg);
+            sceKernelWaitThreadEnd(sc->thread, NULL);
+        }
+        mac = sc->mac;
+        if (mac != NULL)
+            func_0000806C(mac);
+        func_000067B8(sc, sc->ring);
+        func_000067B8(sc, sc->unk2B8);
+        func_000065E4(&sc->q2A8);
+        func_000065E4(&sc->q2B0);
+        sceKernelDeleteSema(sc->poolSema);
+        func_000067B8(sc, sc->pool);
+        sceKernelDeleteSema(sc->lock264);
+        sceKernelDeleteSema(sc->lock268);
+        sceKernelDeleteMbx(sc->mbx);
+        sceKernelFreeVpl(vpl, sc);
+        func_00006738(vpl);
+    }
+    D_000191B0 = NULL;
+    setK1(oldK1);
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/wlan", sceWlanDevEnd);
 #endif
 
