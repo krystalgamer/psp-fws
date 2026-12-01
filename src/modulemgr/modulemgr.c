@@ -42,7 +42,25 @@ s32 func_00000050(SceSize argSize, void *argp) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/modulemgr", func_00000050);
+s32 func_00000050(SceSize argSize, void *argp) {
+    SceModuleLink *list;
+    SceUID evid;
+
+    modMgrCB.threadId = sceKernelCreateThread("SceKernelModmgrWorker", func_00002190, 0x20, 0x4000, 0, NULL);
+    modMgrCB.semaId = sceKernelCreateSema("SceKernelModmgr", 0, 1, 1, NULL);
+    if (modMgrCB.semaId < 0) {
+        Kprintf("modulemgr.c:%s:modMgrCB.semid 0x%x\n", "ModuleMgrInit", modMgrCB.semaId);
+        Kprintf(D_00006D34, D_00006D64, "ModuleMgrInit", 0xC8);
+        sceKernelAssert(0, 0);
+    }
+    evid = sceKernelCreateEventFlag("SceKernelModmgr", 0, 0, NULL);
+    modMgrCB.userThreadId = -1;
+    modMgrCB.eventId = evid;
+    list = &modMgrCB.list;
+    list->next = list;
+    list->prev = list;
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 271
@@ -741,7 +759,7 @@ INCLUDE_ASM("nonmatchings/modulemgr", sceKernelLoadModuleWithApitype);
 INCLUDE_RODATA("nonmatchings/modulemgr", D_00006DA0);
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION < 150
 s32 func_00000420(void *libEntry) {
     s32 ret;
 
@@ -751,25 +769,7 @@ s32 func_00000420(void *libEntry) {
     }
     return ret;
 }
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/modulemgr", func_00000420);
-#endif
-
-#if FW_VERSION == 100
-s32 func_00000420(void *libEntry) {
-    s32 ret;
-
-    ret = sceKernelCanReleaseLibrary(libEntry);
-    if (ret < 0) {
-        Kprintf(&D_00006DA0, "CanReleaseLibrary", ret);
-    }
-    return ret;
-}
-#endif
-
-#if FW_VERSION == 102
 s32 func_00000474(void *libEntry) {
     s32 ret;
 
@@ -781,23 +781,7 @@ s32 func_00000474(void *libEntry) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/modulemgr", func_00000474);
-#endif
-
-#if FW_VERSION == 100
-s32 func_00000474(void *libEntry) {
-    s32 ret;
-
-    ret = sceKernelReleaseLibrary(libEntry);
-    if (ret < 0) {
-        Kprintf(&D_00006DA0, "ReleaseLibrary", ret);
-    }
-    return ret;
-}
-#endif
-
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 func_00000518(SceLoadCoreExecFileInfo *execInfo) {
     s32 ret;
 
@@ -812,13 +796,7 @@ s32 func_00000518(SceLoadCoreExecFileInfo *execInfo) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/modulemgr", func_00000518);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 func_0000059C(u32 addr, SceSize size, u32 base, SceSize baseSize) {
     u32 end;
 
@@ -878,7 +856,7 @@ INCLUDE_ASM("nonmatchings/modulemgr", func_00004998);
 INCLUDE_RODATA("nonmatchings/modulemgr", D_00006DF4);
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 func_00000614(SceUID mpid) {
     SceSysmemPartitionInfo info;
     s32 ret;
@@ -896,10 +874,6 @@ s32 func_00000614(SceUID mpid) {
     Kprintf(D_00004C90, "IsKernelOnlyModulePartition", mpid);
     return ret;
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/modulemgr", func_00000614);
 #endif
 
 #if FW_VERSION >= 310
@@ -959,7 +933,7 @@ INCLUDE_RODATA("nonmatchings/modulemgr", D_00006E28);
 INCLUDE_RODATA("nonmatchings/modulemgr", D_00004C90);
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 func_000006BC(SceUID mpid) {
     SceSysmemPartitionInfo info;
     s32 ret;
@@ -976,10 +950,6 @@ s32 func_000006BC(SceUID mpid) {
     }
     return 0;
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/modulemgr", func_000006BC);
 #endif
 
 #if FW_VERSION == 100
@@ -1021,9 +991,7 @@ INCLUDE_RODATA("nonmatchings/modulemgr", D_00006E78);
 INCLUDE_RODATA("nonmatchings/modulemgr", D_00004E70);
 
 INCLUDE_RODATA("nonmatchings/modulemgr", D_00004EA4);
-#endif
 
-#if FW_VERSION == 100 || FW_VERSION == 103
 s32 func_00000984(SceModule *mod, SceResidentLibraryEntryTable *ent) {
     u32 i;
     u32 j;
@@ -1085,69 +1053,7 @@ s32 func_00000984(SceModule *mod, SceResidentLibraryEntryTable *ent) {
 }
 #endif
 
-#if FW_VERSION == 102
-s32 func_00000984(SceModule *mod, SceResidentLibraryEntryTable *ent) {
-    u32 i;
-    u32 j;
-    u32 *param;
-    u32 nid;
-
-    for (i = 0; i < ent->stubCount; i++) {
-        nid = ((u32 *)ent->entryTable)[i];
-        switch (nid) {
-        case 0xD632ACDB:
-            mod->moduleStart = (void *)((u32 *)ent->entryTable)[ent->stubCount + ent->vStubCount + i];
-            break;
-        case 0xCEE8593C:
-            mod->moduleStop = (void *)((u32 *)ent->entryTable)[ent->stubCount + ent->vStubCount + i];
-            break;
-        case 0xD3744BE0:
-            mod->moduleBootstart = (void *)((u32 *)ent->entryTable)[ent->stubCount + ent->vStubCount + i];
-            break;
-        case 0x2F064FA6:
-            mod->moduleRebootBefore = (void *)((u32 *)ent->entryTable)[ent->stubCount + ent->vStubCount + i];
-            break;
-        case 0x900DADE1:
-        case 0x592743D8:
-            break;
-        default:
-            Kprintf("modulemgr.c:%s:Unknown NID 0x%08x\n", "ProcessModuleExportEnt", nid);
-            break;
-        }
-    }
-    for (j = 0; j < ent->vStubCount; j++) {
-        nid = ((u32 *)ent->entryTable)[ent->stubCount + j];
-        switch (nid) {
-        case 0x0F7C276C:
-            param = (u32 *)((u32 *)ent->entryTable)[ent->stubCount + ent->vStubCount + ent->stubCount + j];
-            mod->moduleStartThreadPriority = param[1];
-            mod->moduleStartThreadStacksize = param[2];
-            mod->moduleStartThreadAttr = param[3];
-            break;
-        case 0xCF0CC697:
-            param = (u32 *)((u32 *)ent->entryTable)[ent->stubCount + ent->vStubCount + ent->stubCount + j];
-            mod->moduleStopThreadPriority = param[1];
-            mod->moduleStopThreadStacksize = param[2];
-            mod->moduleStopThreadAttr = param[3];
-            break;
-        case 0xF4F4299D:
-            param = (u32 *)((u32 *)ent->entryTable)[ent->stubCount + ent->vStubCount + ent->stubCount + j];
-            mod->moduleRebootBeforeThreadPriority = param[1];
-            mod->moduleRebootBeforeThreadStacksize = param[2];
-            mod->moduleRebootBeforeThreadAttr = param[3];
-            break;
-        case 0xF01D73A7:
-            break;
-        default:
-            Kprintf("modulemgr.c:%s:Unknown NID 0x%08x\n", "ProcessModuleExportEnt", nid);
-            break;
-        }
-    }
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 func_00000C4C(SceModule *mod) {
     u32 *cur;
     u32 *end;
@@ -1237,50 +1143,7 @@ s32 func_00000C4C(SceModule *mod) {
 }
 #endif
 
-#if FW_VERSION == 102
-s32 func_00000C4C(SceModule *mod) {
-    u32 *cur;
-    u32 *end;
-    u32 *cur2;
-    SceResidentLibraryEntryTable *ent;
-    SceResidentLibraryEntryTable *ent2;
-    s32 ret;
-
-    if (mod->entSize != 0) {
-        cur = mod->entTop;
-        end = cur + mod->entSize / 4;
-        while (cur < end) {
-            ent = (SceResidentLibraryEntryTable *)cur;
-            if (ent->attribute & 1) {
-                if (mod->status & 0x100) {
-                    ret = func_000003B0(ent);
-                } else {
-                    ret = func_00000394(ent);
-                }
-                if (ret != 0) {
-                    Kprintf("modulemgr.c:%s:sceKernelRegisterLibrary failed 0x%x\n", "ModuleRegisterLibraries", ret);
-                    cur2 = mod->entTop;
-                    while (cur2 < cur) {
-                        ent2 = (SceResidentLibraryEntryTable *)cur2;
-                        if (ent2->attribute & 1) {
-                            func_00000474(ent2);
-                        }
-                        cur2 += ent2->len;
-                    }
-                    Kprintf(&D_00006DA0, "ModuleRegisterLibraries", ret);
-                    return ret;
-                }
-            } else if (ent->attribute < 0) {
-                func_00000984(mod, ent);
-            } else {
-                Kprintf("modulemgr.c:%s:don't auto export library [%s]: 0x%x\n", "ModuleRegisterLibraries", ent->libName, (u16)ent->attribute);
-            }
-            cur += ent->len;
-        }
-    }
-    return 0;
-}
-
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 func_00000E1C(SceModule *mod) {
     u32 *cur;
     u32 *end;
@@ -1303,10 +1166,6 @@ s32 func_00000E1C(SceModule *mod) {
     }
     return 0;
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/modulemgr", func_00000E1C);
 #endif
 
 #if FW_VERSION == 100
@@ -1633,7 +1492,7 @@ INCLUDE_RODATA("nonmatchings/modulemgr", D_00005124);
 INCLUDE_RODATA("nonmatchings/modulemgr", D_0000515C);
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 func_00001158(SceModule *mod) {
     SceResidentLibraryEntryTable *ent;
     SceSize size;
@@ -1665,10 +1524,6 @@ end:
     }
     return ret;
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/modulemgr", func_00001158);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -1811,7 +1666,7 @@ s32 func_000011E8(SceUID fd) {
 }
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 u32 func_00001294(PBPHeader *header, SceSize *pSize) {
     s8 *magic = header->magic;
 
@@ -1828,13 +1683,7 @@ u32 func_00001294(PBPHeader *header, SceSize *pSize) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/modulemgr", func_00001294);
-#endif
-
-#if FW_VERSION == 102
 s32 func_00001334(SceUID fd, void *buf, SceSize size) {
     SceSize pbpSize;
     u32 off;
@@ -1870,10 +1719,6 @@ s32 func_00001334(SceUID fd, void *buf, SceSize size) {
     }
     return total;
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/modulemgr", func_00001334);
 #endif
 
 #if FW_VERSION == 100
@@ -2052,7 +1897,25 @@ s32 func_000020E0(SceModule *mod) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/modulemgr", func_000020E0);
+s32 func_000020E0(SceModule *mod) {
+    u32 status;
+
+    status = mod->status & 0xF;
+    switch (status) {
+    case 2:
+    case 3:
+    case 7:
+        break;
+    default:
+        Kprintf("modulemgr.c:%s:SCE_KERNEL_ERROR_NOT_REMOVABLE: status=0x%08x\n", "UnloadModule", status);
+        return 0x80020138;
+    }
+    wmemset((void *)mod->textAddr, 0x4D, mod->textSize);
+    memset((void *)(mod->textAddr + mod->textSize), -1, mod->dataSize + mod->bssSize);
+    func_00000594(mod);
+    func_000001D8(mod);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -2161,39 +2024,6 @@ s32 func_000027B4(SceUID fd, s32 flags, SceKernelLMOption *option) {
 }
 #endif
 
-#if FW_VERSION == 102
-SceUID sceKernelLoadModuleBufferWithApitype(void *buf, s32 flags, s32 apiType, SceKernelLMOption *option) {
-    SceModuleMgrParam modParams;
-    s32 oldK1;
-    s32 ret;
-
-    memset(&modParams, 0, sizeof(modParams));
-    oldK1 = shiftK1Noreorder();
-    if (k1IsUserMode()) {
-        Kprintf("modulemgr.c:%s:SCE_KERNEL_ERROR_ILLEGAL_PERM_CALL\n", "sceKernelLoadModuleBufferWithApitype");
-        setK1(oldK1);
-        return 0x80020149;
-    }
-    if (option != NULL && k1IsUserMode() && (s32)((u32)option | ((u32)option + sizeof(*option))) < 0) {
-        setK1(oldK1);
-        return 0x800200D3;
-    }
-    if (sceKernelIsIntrContext()) {
-        setK1(oldK1);
-        return 0x80020064;
-    }
-    memset(&modParams, 0, sizeof(modParams));
-    modParams.modeStart = CMD_RELOCATE_MODULE;
-    modParams.apiType = apiType;
-    modParams.modeFinish = CMD_RELOCATE_MODULE;
-    modParams.fileBase = buf;
-    modParams.fd = (SceUID)buf;
-    ret = func_000026F8(&modParams, option);
-    setK1(oldK1);
-    return ret;
-}
-#endif
-
 #if FW_VERSION == 100
 s32 func_00002764(SceUID fd, s32 flags, SceKernelLMOption *option) {
     SceModuleMgrParam modParams;
@@ -2207,7 +2037,7 @@ s32 func_00002764(SceUID fd, s32 flags, SceKernelLMOption *option) {
 }
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 103
+#if FW_VERSION < 150
 SceUID sceKernelLoadModuleBufferWithApitype(void *buf, s32 flags, s32 apiType, SceKernelLMOption *option) {
     SceModuleMgrParam modParams;
     s32 oldK1;
@@ -2326,7 +2156,7 @@ s32 func_0000293C(SceUID fd, s32 apiType) {
 INCLUDE_ASM("nonmatchings/modulemgr", func_0000293C);
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 SceUID func_00002BFC(SceUID fd, s32 flags, SceKernelLMOption *option) {
     SceModuleMgrParam modParams;
     s32 oldK1;
@@ -2364,13 +2194,7 @@ SceUID func_00002BFC(SceUID fd, s32 flags, SceKernelLMOption *option) {
     setK1(oldK1);
     return ret;
 }
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/modulemgr", func_00002BFC);
-#endif
-
-#if FW_VERSION == 102
 SceUID sceKernelLoadModuleWithApitype(const char *path, s32 flags, s32 apiType, SceKernelLMOption *option) {
     SceModuleMgrParam modParams;
     s32 oldK1;
@@ -2423,10 +2247,6 @@ bad:
     setK1(oldK1);
     return 0x800200D3;
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/modulemgr", sceKernelLoadModuleWithApitype);
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 282
@@ -2864,90 +2684,104 @@ bad:
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/modulemgr", func_000032AC);
-#endif
-
-#if FW_VERSION == 102
-SceUID func_000034B8(SceSize bufSize, void *buf, s32 flags, SceKernelLMOption *option) {
+SceUID func_000032AC(const char *path, s32 flags, SceKernelLMOption *option) {
     SceModuleMgrParam modParams;
     s32 oldK1;
+    SceUID fd;
     s32 ret;
 
     memset(&modParams, 0, sizeof(modParams));
     oldK1 = shiftK1Noreorder();
-    if (option != NULL && k1IsUserMode() && (s32)((u32)option | ((u32)option + sizeof(*option))) < 0) {
+    if (path == NULL) {
+        return 0x800200D3;
+    }
+    if (k1IsUserMode() && (s32)path < 0) {
         goto bad;
     }
-    if (k1IsUserMode() && (s32)((u32)buf | bufSize | ((u32)buf + bufSize)) < 0) {
+    if (option != NULL && k1IsUserMode() && (s32)((u32)option | ((u32)option + sizeof(*option))) < 0) {
+        Kprintf(D_00005B90, "sceKernelLoadModuleVSHPlain");
         goto bad;
     }
     if (sceKernelIsIntrContext()) {
         setK1(oldK1);
         return 0x80020064;
     }
-    if (k1IsUserMode() && sceKernelGetUserLevel() != 2) {
-        Kprintf("modulemgr.c:%s:This API for USBWLAN only\n", "sceKernelLoadModuleBufferUsbWlan");
+    if (k1IsUserMode() && sceKernelGetUserLevel() != 4) {
+        Kprintf("modulemgr.c:%s:This API for VSH Only\n", "sceKernelLoadModuleVSHPlain");
         setK1(oldK1);
         return 0x80020149;
     }
-    modParams.apiType = 0x30;
-    modParams.modeStart = CMD_RELOCATE_MODULE;
-    modParams.modeFinish = CMD_RELOCATE_MODULE;
-    modParams.fileBase = buf;
-    modParams.fd = (SceUID)buf;
-    ret = func_000026F8(&modParams, option);
-    setK1(oldK1);
-    return ret;
-bad:
-    Kprintf(D_00005B90, "sceKernelLoadModuleBufferUsbWlan");
-    setK1(oldK1);
-    return 0x800200D3;
-}
-#endif
-
-#if FW_VERSION == 103
-SceUID func_000034B8(SceSize bufSize, void *buf, s32 flags, SceKernelLMOption *option) {
-    SceModuleMgrParam modParams;
-    s32 oldK1;
-    s32 ret;
-
+    fd = sceIoOpen(path, 1, 0x1FF);
+    if (fd < 0) {
+        Kprintf(D_00005CB0, "sceKernelLoadModuleVSHPlain", path, fd);
+        return fd;
+    }
+    if (k1IsUserMode()) {
+        ret = sceIoIoctl(fd, 0x8003, NULL, 0, NULL, 0);
+        if (ret < 0) {
+            Kprintf("modulemgr.c:%s:SCE_IOCTL_PERMIT_LOADMODULE_VSH failed 0x%08x\n", "sceKernelLoadModuleVSHPlain", ret);
+            setK1(oldK1);
+            return 0x80020146;
+        }
+    }
     memset(&modParams, 0, sizeof(modParams));
-    oldK1 = shiftK1Noreorder();
-    if (option != NULL && k1IsUserMode() && (s32)((u32)option | ((u32)option + sizeof(*option))) < 0) {
-        goto bad;
-    }
-    if (k1IsUserMode() && (s32)((u32)buf | bufSize | ((u32)buf + bufSize)) < 0) {
-        goto bad;
-    }
-    if (sceKernelIsIntrContext()) {
-        setK1(oldK1);
-        return 0x80020064;
-    }
-    if (k1IsUserMode() && sceKernelGetUserLevel() != 2) {
-        Kprintf("modulemgr.c:%s:This API for USBWLAN only\n", "sceKernelLoadModuleBufferUsbWlan");
-        setK1(oldK1);
-        return 0x80020149;
-    }
-    modParams.apiType = 0x30;
-    modParams.modeStart = CMD_RELOCATE_MODULE;
+    modParams.apiType = 0;
+    modParams.modeStart = CMD_LOAD_MODULE;
     modParams.modeFinish = CMD_RELOCATE_MODULE;
-    modParams.fileBase = buf;
-    modParams.fd = (SceUID)buf;
+    modParams.fileBase = NULL;
+    modParams.fd = fd;
     ret = func_000026F8(&modParams, option);
-    setK1(oldK1);
+    sceIoClose(fd);
+    if (ret < 0) {
+        Kprintf(D_00005C64, "sceKernelLoadModuleVSHPlain", ret);
+        return ret;
+    }
     return ret;
 bad:
-    Kprintf(D_00005B90, "sceKernelLoadModuleBufferUsbWlan");
     setK1(oldK1);
     return 0x800200D3;
 }
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/modulemgr", func_000035F8);
-#endif
+SceUID func_000034B8(SceSize bufSize, void *buf, s32 flags, SceKernelLMOption *option) {
+    SceModuleMgrParam modParams;
+    s32 oldK1;
+    s32 ret;
 
-#if FW_VERSION == 102
+    memset(&modParams, 0, sizeof(modParams));
+    oldK1 = shiftK1Noreorder();
+    if (option != NULL && k1IsUserMode() && (s32)((u32)option | ((u32)option + sizeof(*option))) < 0) {
+        goto bad;
+    }
+    if (k1IsUserMode() && (s32)((u32)buf | bufSize | ((u32)buf + bufSize)) < 0) {
+        goto bad;
+    }
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    if (k1IsUserMode() && sceKernelGetUserLevel() != 2) {
+        Kprintf("modulemgr.c:%s:This API for USBWLAN only\n", "sceKernelLoadModuleBufferUsbWlan");
+        setK1(oldK1);
+        return 0x80020149;
+    }
+    modParams.apiType = 0x30;
+    modParams.modeStart = CMD_RELOCATE_MODULE;
+    modParams.modeFinish = CMD_RELOCATE_MODULE;
+    modParams.fileBase = buf;
+    modParams.fd = (SceUID)buf;
+    ret = func_000026F8(&modParams, option);
+    setK1(oldK1);
+    return ret;
+bad:
+    Kprintf(D_00005B90, "sceKernelLoadModuleBufferUsbWlan");
+    setK1(oldK1);
+    return 0x800200D3;
+}
+
+INCLUDE_ASM("nonmatchings/modulemgr", func_000035F8);
+
 s32 func_00003738(SceUID modId, SceSize argSize, void *argp, s32 *pStatus, SceKernelSMOption *option) {
     SceModuleMgrParam modParams;
     s32 oldK1;
@@ -2996,10 +2830,6 @@ s32 func_00003738(SceUID modId, SceSize argSize, void *argp, s32 *pStatus, SceKe
     setK1(oldK1);
     return ret;
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/modulemgr", func_00003738);
 #endif
 
 #if FW_VERSION == 100
@@ -3187,7 +3017,7 @@ s32 sceKernelStartModule(SceUID modId, SceSize argSize, void *argp, s32 *pStatus
 INCLUDE_RODATA("nonmatchings/modulemgr", D_00005DE0);
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 func_000038D0(SceUID modId, SceUID callerModId, SceSize argSize, void *argp, s32 *pStatus, SceKernelSMOption *option) {
     SceModuleMgrParam modParams;
     s32 status;
@@ -3224,48 +3054,7 @@ s32 func_000038D0(SceUID modId, SceUID callerModId, SceSize argSize, void *argp,
     }
     return start_exe_thread(&modParams);
 }
-#endif
 
-#if FW_VERSION == 103
-s32 func_000038D0(SceUID modId, SceUID callerModId, SceSize argSize, void *argp, s32 *pStatus, SceKernelSMOption *option) {
-    SceModuleMgrParam modParams;
-    s32 status;
-    SceModule *mod;
-
-    memset(&modParams, 0, sizeof(modParams));
-    mod = sceKernelModuleFromUID(modId);
-    modParams.pMod = mod;
-    if (mod != NULL && (mod->attribute & 1)) {
-        Kprintf(D_00005DE0, "StopModuleApiBody");
-        return 0x80020136;
-    }
-    modParams.modeStart = CMD_STOP_MODULE;
-    modParams.modeFinish = CMD_STOP_MODULE;
-    modParams.modId = modId;
-    modParams.callerModId = callerModId;
-    modParams.argSize = argSize;
-    modParams.argp = argp;
-    if (pStatus != NULL) {
-        modParams.pStatus = pStatus;
-    } else {
-        modParams.pStatus = &status;
-    }
-    if (option != NULL) {
-        modParams.threadMpIdStack = option->mpIdStack;
-        modParams.stackSize = option->stackSize;
-        modParams.threadPriority = option->priority;
-        modParams.threadAttr = option->attribute;
-    } else {
-        modParams.threadMpIdStack = 0;
-        modParams.stackSize = 0;
-        modParams.threadPriority = 0;
-        modParams.threadAttr = 0;
-    }
-    return start_exe_thread(&modParams);
-}
-#endif
-
-#if FW_VERSION == 102
 s32 func_000039E8(SceUID modId, SceSize argSize, void *argp, s32 *pStatus, SceKernelSMOption *option) {
     SceModuleMgrParam modParams;
     u32 ra = (u32)getRa();
@@ -3326,10 +3115,6 @@ s32 func_000039E8(SceUID modId, SceSize argSize, void *argp, s32 *pStatus, SceKe
     setK1(oldK1);
     return ret;
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/modulemgr", func_000039E8);
 #endif
 
 #if FW_VERSION == 100
@@ -3495,7 +3280,7 @@ s32 func_00003C5C(u32 ra, SceSize argSize, void *argp, s32 *pStatus, SceKernelSM
 INCLUDE_ASM("nonmatchings/modulemgr", func_00003C5C);
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 func_00003D58(s32 unk, SceSize argSize, void *argp) {
     u32 ra = (u32)getRa();
     s32 oldK1 = shiftK1Noreorder();
@@ -3519,13 +3304,7 @@ s32 func_00003D58(s32 unk, SceSize argSize, void *argp) {
     setK1(oldK1);
     return ret;
 }
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/modulemgr", func_00003D58);
-#endif
-
-#if FW_VERSION == 102
 s32 func_00003E58(SceSize argSize, void *argp, s32 *pStatus, SceKernelSMOption *option) {
     SceModuleMgrParam modParams;
     u32 ra = (u32)getRa();
@@ -3560,10 +3339,6 @@ s32 func_00003E58(SceSize argSize, void *argp, s32 *pStatus, SceKernelSMOption *
     setK1(oldK1);
     return ret;
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/modulemgr", func_00003E58);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
@@ -3898,7 +3673,7 @@ INCLUDE_RODATA("nonmatchings/modulemgr", D_000060C8);
 INCLUDE_RODATA("nonmatchings/modulemgr", D_00006100);
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 func_000043F8(void *arg) {
     s32 count;
     SceUID blk;
@@ -3936,10 +3711,6 @@ s32 func_000043F8(void *arg) {
     }
     return 0;
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/modulemgr", func_000043F8);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152

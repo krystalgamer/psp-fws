@@ -151,3 +151,4 @@ sceKernelGetUserLevel = 0x0000480C; // type:func
 ThreadManForKernel_DD55A192 = 0x00004814; // type:func
 sceKernelDcacheWritebackAll = 0x0000481C; // type:func
 sceKernelIcacheInvalidateAll = 0x00004824; // type:func
+modMgrCB = 0x000063E0; // size:0x18

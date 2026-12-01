@@ -239,6 +239,7 @@ extern char D_00005C3C[];
 extern char D_00005C64[];
 extern char D_00005CB0[];
 extern char D_00005DE0[];
+extern char D_00005F0C[];
 extern char D_0000602C[];
 extern char D_00006060[];
 extern char D_000060A8[];
