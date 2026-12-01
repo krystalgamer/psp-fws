@@ -342,6 +342,7 @@ public:
     char *buf;
     s32 len;
     VStr &Assign(const char *s, s32 n);
+    void Assign(const char *s);
 };
 #endif
 

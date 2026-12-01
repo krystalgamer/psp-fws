@@ -539,7 +539,15 @@ void func_00000D7C(s32 *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000D9C);
 
-INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000E1C);
+void VStr::Assign(const char *s) {
+    s32 n;
+
+    n = 0;
+    if (s != NULL) {
+        n = sce_paf_private_strlen((s32) s);
+    }
+    Assign(s, n);
+}
 #endif
 
 #if FW_VERSION == 100
