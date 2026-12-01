@@ -1929,7 +1929,9 @@ s32 paf::PhHandler::HandleCommandEvent(paf::PhEvent* cxxp1) {
     return 1;
 }
 
-s32 _ZN3paf9PhHandler17HandleSystemEventEPNS_7PhEventE(void *self, void *arg1) {
+int paf::PhHandler::HandleSystemEvent(paf::PhEvent* cxxp1) {
+    void *self = (void *) this;
+    void *arg1 = (void *) cxxp1;
     u32 temp_a0;
 
     _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE((s32) self, 0x20000, (s32) arg1);
@@ -4103,7 +4105,10 @@ int paf::PhWidget::SetStyle(int id, bool v) {
     return r;
 }
 
-M2C_UNK _ZN3paf8PhWidget8SetStyleEii(void * self, s32 a1, s32 a2) {
+int paf::PhWidget::SetStyle(int cxxp1, int cxxp2) {
+    void * self = (void *) this;
+    s32 a1 = (s32) cxxp1;
+    s32 a2 = (s32) cxxp2;
     s32 r = 0;
     s32 p = M2C_FIELD(self, s32 *, 0x1E8);
 
@@ -4113,7 +4118,8 @@ M2C_UNK _ZN3paf8PhWidget8SetStyleEii(void * self, s32 a1, s32 a2) {
     return r;
 }
 
-s32 _ZN3paf8PhWidget8SetStyleEif(s32 self) {
+int paf::PhWidget::SetStyle(int cxxp1, float cxxp2) {
+    s32 self = (s32) this;
     s32 r = 0;
     s32 p = M2C_FIELD(self, s32 *, 0x1E8);
 
@@ -4123,7 +4129,8 @@ s32 _ZN3paf8PhWidget8SetStyleEif(s32 self) {
     return r;
 }
 
-s32 _ZN3paf8PhWidget8SetStyleEiRK4vec4(s32 self) {
+int paf::PhWidget::SetStyle(int cxxp1, vec4 const& cxxp2) {
+    s32 self = (s32) this;
     s32 r = 0;
     s32 p = M2C_FIELD(self, s32 *, 0x1E8);
 
@@ -4143,7 +4150,11 @@ int paf::PhWidget::SetStyle(int id, int s, bool v) {
     return r;
 }
 
-M2C_UNK _ZN3paf8PhWidget8SetStyleEiii(void * self, s32 a1, s32 a2, s32 a3) {
+int paf::PhWidget::SetStyle(int cxxp1, int cxxp2, int cxxp3) {
+    void * self = (void *) this;
+    s32 a1 = (s32) cxxp1;
+    s32 a2 = (s32) cxxp2;
+    s32 a3 = (s32) cxxp3;
     s32 r = 0;
     s32 p = M2C_FIELD(self, s32 *, 0x1E8);
 
@@ -4163,7 +4174,11 @@ M2C_UNK _ZN3paf8PhWidget8SetStyleEiif(void * self, s32 a1, s32 a2, float a3) {
     return r;
 }
 
-M2C_UNK _ZN3paf8PhWidget8SetStyleEiiRK4vec4(void * self, s32 a1, s32 a2, void * a3) {
+int paf::PhWidget::SetStyle(int cxxp1, int cxxp2, vec4 const& cxxp3) {
+    void * self = (void *) this;
+    s32 a1 = (s32) cxxp1;
+    s32 a2 = (s32) cxxp2;
+    void * a3 = (void *) &cxxp3;
     s32 r = 0;
     s32 p = M2C_FIELD(self, s32 *, 0x1E8);
 
@@ -4173,7 +4188,10 @@ M2C_UNK _ZN3paf8PhWidget8SetStyleEiiRK4vec4(void * self, s32 a1, s32 a2, void * 
     return r;
 }
 
-M2C_UNK _ZN3paf8PhWidget8GetStyleEiRb(void * self, s32 a1, bool * a2) {
+int paf::PhWidget::GetStyle(int cxxp1, bool& cxxp2) {
+    void * self = (void *) this;
+    s32 a1 = (s32) cxxp1;
+    bool * a2 = (bool *) &cxxp2;
     s32 r = 0;
     s32 p = M2C_FIELD(self, s32 *, 0x1E8);
 
@@ -4183,7 +4201,10 @@ M2C_UNK _ZN3paf8PhWidget8GetStyleEiRb(void * self, s32 a1, bool * a2) {
     return r;
 }
 
-M2C_UNK _ZN3paf8PhWidget8GetStyleEiRi(void * self, s32 a1, s32 * a2) {
+int paf::PhWidget::GetStyle(int cxxp1, int& cxxp2) {
+    void * self = (void *) this;
+    s32 a1 = (s32) cxxp1;
+    s32 * a2 = (s32 *) &cxxp2;
     s32 r = 0;
     s32 p = M2C_FIELD(self, s32 *, 0x1E8);
 
@@ -4203,7 +4224,10 @@ M2C_UNK _ZN3paf8PhWidget8GetStyleEiRf(void * self, s32 a1, float * a2) {
     return r;
 }
 
-M2C_UNK _ZN3paf8PhWidget8GetStyleEiR4vec4(void * self, s32 a1, void * a2) {
+int paf::PhWidget::GetStyle(int cxxp1, vec4& cxxp2) {
+    void * self = (void *) this;
+    s32 a1 = (s32) cxxp1;
+    void * a2 = (void *) &cxxp2;
     s32 r = 0;
     s32 p = M2C_FIELD(self, s32 *, 0x1E8);
 
@@ -4213,7 +4237,11 @@ M2C_UNK _ZN3paf8PhWidget8GetStyleEiR4vec4(void * self, s32 a1, void * a2) {
     return r;
 }
 
-M2C_UNK _ZN3paf8PhWidget8GetStyleEiiRb(void * self, s32 a1, s32 a2, bool * a3) {
+int paf::PhWidget::GetStyle(int cxxp1, int cxxp2, bool& cxxp3) {
+    void * self = (void *) this;
+    s32 a1 = (s32) cxxp1;
+    s32 a2 = (s32) cxxp2;
+    bool * a3 = (bool *) &cxxp3;
     s32 r = 0;
     s32 p = M2C_FIELD(self, s32 *, 0x1E8);
 
@@ -4223,7 +4251,11 @@ M2C_UNK _ZN3paf8PhWidget8GetStyleEiiRb(void * self, s32 a1, s32 a2, bool * a3) {
     return r;
 }
 
-M2C_UNK _ZN3paf8PhWidget8GetStyleEiiRi(void * self, s32 a1, s32 a2, s32 * a3) {
+int paf::PhWidget::GetStyle(int cxxp1, int cxxp2, int& cxxp3) {
+    void * self = (void *) this;
+    s32 a1 = (s32) cxxp1;
+    s32 a2 = (s32) cxxp2;
+    s32 * a3 = (s32 *) &cxxp3;
     s32 r = 0;
     s32 p = M2C_FIELD(self, s32 *, 0x1E8);
 
@@ -4243,7 +4275,11 @@ M2C_UNK _ZN3paf8PhWidget8GetStyleEiiRf(void * self, s32 a1, s32 a2, float * a3) 
     return r;
 }
 
-M2C_UNK _ZN3paf8PhWidget8GetStyleEiiR4vec4(void * self, s32 a1, s32 a2, void * a3) {
+int paf::PhWidget::GetStyle(int cxxp1, int cxxp2, vec4& cxxp3) {
+    void * self = (void *) this;
+    s32 a1 = (s32) cxxp1;
+    s32 a2 = (s32) cxxp2;
+    void * a3 = (void *) &cxxp3;
     s32 r = 0;
     s32 p = M2C_FIELD(self, s32 *, 0x1E8);
 
