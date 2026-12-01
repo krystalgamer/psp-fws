@@ -2173,7 +2173,64 @@ INCLUDE_ASM("nonmatchings/threadman", sceKernelSuspendThread);
 
 INCLUDE_ASM("nonmatchings/threadman", sceKernelResumeThread);
 
+#if FW_VERSION == 100
+s32 sceKernelSuspendAllUserThreads(void)
+{
+    SceSysmemUidCB *type;
+    SceSysmemUidCB *cb;
+    SceThread *thread;
+    SceThread *queue;
+    s32 intr;
+    s32 ok;
+    void *ra = getRa();
+    u32 oldK1 = shiftK1Noreorder();
+
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    type = g_threadmanInfo.uidThreadType;
+    for (cb = type->PARENT0; cb != type; cb = cb->PARENT0) {
+        thread = UID_CB_TO_DATA(cb, type, SceThread);
+        if ((s32)thread->attr >= 0)
+            continue;
+        ok = thread != g_threadmanInfo.currentThread;
+        if (!ok) {
+            /* thsleep.c was its own object: its assert strings are not merged with this unit's */
+            static const char file[] = "thsleep.c";
+            static const char fmt[] = "Assertion failed at %s:%s:%04d\n";
+            Kprintf(fmt, file, "sceKernelSuspendAllUserThreads", 0x19C);
+            sceKernelAssert(ok, 0);
+        }
+        switch (thread->status) {
+        case 1:
+            break;
+        case 2:
+            func_0000F0E4(thread, thread->currentPriority);
+            queue = (SceThread *)&g_threadmanInfo.suspendedThreads;
+            thread->status = 8;
+            thread->prev = queue->prev;
+            thread->next = queue;
+            queue->prev = thread;
+            thread->prev->next = thread;
+            break;
+        case 4:
+            thread->status = 0xC;
+            break;
+        case 8:
+        case 0x10:
+        case 0x20:
+            break;
+        }
+    }
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/threadman", sceKernelSuspendAllUserThreads);
+#endif
 
 INCLUDE_ASM("nonmatchings/threadman", sceKernelWaitThreadEnd);
 
