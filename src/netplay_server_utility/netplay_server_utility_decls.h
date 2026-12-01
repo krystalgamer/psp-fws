@@ -34,21 +34,11 @@ namespace vsh {
 }
 #endif
 
-#ifdef __cplusplus
-/* vtable _ZTV14Class_00004490 is data (vptr = label - 8 + 8) */
-class Class_00004490 {
-public:
-    virtual ~Class_00004490();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV16Class_00004490_2 is data (vptr = label - 8 + 8) */
-class Class_00004490_2 {
-public:
-    virtual ~Class_00004490_2();
-};
-#endif
+/* callback table handed in by the caller (D_00003CF0) */
+typedef struct NsuCallbacks {
+    void *unk0[6];
+    void (*unk18)(s32 event);
+} NsuCallbacks;
 
 #ifdef __cplusplus
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
@@ -145,13 +135,54 @@ struct VArrElem {
 #endif
 
 #ifdef __cplusplus
+/* the (empty) allocator the array ctor takes */
+class VAlloc {
+};
 /* an array of VArrElem (template instance; real class unknown) */
 class Arr_00003514 {
 public:
     VArrElem *data;
     s32 count;
     s32 capacity;
-    Arr_00003514();
+    Arr_00003514(const VAlloc &a = VAlloc());
+    void Reserve(int n) __asm__("func_00003524");
+    void Grow(int n) __asm__("func_00003738");
+    void Clear() __asm__("func_00003558");
+    ~Arr_00003514();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtables are data: _ZTV16Class_00004490_2 = D_00004490 - 8, _ZTV14Class_00004490 = D_000043B8 - 8 */
+class Class_00004490_2 {
+public:
+    Class_00004490_2(int n);
+    /* inline (inlined into ~Class_00004490); its out-of-line D1/D0 are emitted in netplay_server_utility_str.c */
+#ifdef NSU_CLASS_00004490_2_DTOR
+    virtual ~Class_00004490_2();
+#else
+    virtual ~Class_00004490_2() {}
+#endif
+    virtual void vfunc08();                 /* func_0000320C */
+    virtual void vfunc0C();                 /* func_000032A0: clear */
+    virtual void vfunc10();                 /* func_000025E4: close */
+    virtual int vfunc14(int arg);           /* func_000032F8 */
+
+    paf::View *unk4;
+    s32 unk8;  /* the system_plugin view */
+    s32 unkC;  /* the topmenu_plugin view */
+    void *unk10;
+    struct NsuHandler {
+        void (*unk0)(s32 arg);
+    } *unk14;
+    s32 unk18;
+    s32 unk1C;
+    Arr_00003514 arr; /* 0x20 */
+};
+class Class_00004490 : public Class_00004490_2 {
+public:
+    Class_00004490(int n);
+    virtual ~Class_00004490();
 };
 #endif
 
@@ -173,20 +204,38 @@ typedef struct Class_00004490 Class_00004490;
 typedef struct Class_00004490_2 Class_00004490_2;
 typedef struct Str_000005CC Str_000005CC;
 typedef struct Str_000017D0 Str_000017D0;
+typedef struct VAlloc VAlloc;
 typedef struct VStr VStr;
 struct Arr_00003514 {
     void *vptr;
 };
 struct Class_00004490 {
     void *vptr;
+    paf::View *unk4;
+    s32 unk8;
+    s32 unkC;
+    void *unk10;
+    } *unk14;
+    s32 unk18;
+    s32 unk1C;
 };
 struct Class_00004490_2 {
     void *vptr;
+    paf::View *unk4;
+    s32 unk8;
+    s32 unkC;
+    void *unk10;
+    } *unk14;
+    s32 unk18;
+    s32 unk1C;
 };
 struct Str_000005CC {
     void *vptr;
 };
 struct Str_000017D0 {
+    void *vptr;
+};
+struct VAlloc {
     void *vptr;
 };
 struct VStr {
@@ -198,6 +247,7 @@ extern s8 D_0000375C;
 extern s8 D_00003770;
 extern M2C_UNK D_000037C0;
 extern M2C_UNK D_000037E4;
+extern NsuCallbacks *D_00003CF0;
 extern struct Unk_D_00003D0C *D_00003D0C;
 extern paf::View *D_00003D10;
 extern u8 D_00003D14;
@@ -205,7 +255,7 @@ extern M2C_UNK D_00003D24;
 extern s32 D_00003D28;
 extern s32 D_00003E2C;
 extern M2C_UNK D_00003E30;
-extern M2C_UNK D_00003E38;
+extern u8 D_00003E38[0x80];
 extern s32 D_00003ED0;
 extern func_ptr D_00004068[];
 extern M2C_UNK D_00004094_v103;
@@ -218,7 +268,7 @@ extern M2C_UNK D_000043B8;
 extern s32 D_00004490;
 extern M2C_UNK D_00004570;
 extern M2C_UNK D_00004588;
-extern u8 D_0000459C[];
+extern Class_00004490 D_0000459C;
 extern s32 D_000045D0;
 extern s8 D_000045D4;
 extern s32 D_000045E4;
@@ -237,10 +287,13 @@ void _ZN14Class_00004490D1Ev(M2C_UNK **arg0);
 void _ZN16Class_00004490_2D0Ev(s32 **arg0);
 void _ZN16Class_00004490_2D1Ev(M2C_UNK **arg0);
 M2C_UNK func_00000000(...);
-M2C_UNK func_0000015C(...);
+void func_0000015C(void);
+void func_000001AC(void);
+u8 func_000001E4(void);
 s32 func_000001F0(void);
 s32 func_000001FC(void);
 void func_00000388(void);
+void func_000003CC(void);
 void func_00000430(void);
 void func_000004AC(void);
 void func_000004CC(void);
@@ -250,7 +303,6 @@ M2C_UNK func_00000500(M2C_UNK, M2C_UNK);
 void func_0000058C(void);
 void func_000005AC(void);
 s32 func_000005F4(s32);
-s32 func_000005FC(s32);
 s32 func_00000634(s32);
 void func_00000678(s32 arg0, s32 arg1);
 M2C_UNK func_000006D4(M2C_UNK);
@@ -284,8 +336,8 @@ s32 func_0000186C(s32);
 void func_000018CC(void);
 M2C_UNK func_000018EC(s32, s32, s32);
 void func_0000192C(void);
-void func_000019A8(void);
-void func_000019C4(void *p);
+void func_000019A8(Class_00004490_2 *p, paf::View *view);
+void func_000019C4(Class_00004490_2 *p);
 s32 func_00001A3C(void *arg0);
 s32 func_00001A44(void *arg0);
 s32 func_00001A4C(void *arg0);
@@ -293,14 +345,12 @@ s32 func_00001A54(void *arg0);
 s32 func_00001A5C(void *arg0);
 s32 func_00001A64(void *arg0);
 s32 func_00001A6C(void *arg0);
-void func_00001A78(s32 arg0);
+void func_00001A78(u8 ok);
 void func_00001A98(void *arg0, s32 arg1);
 void func_00001AB4(void *arg0, s32 arg1);
 void func_00001AD0(void *arg0, s32 arg1);
-void func_00001DD4(M2C_UNK **arg0);
-void func_00001E04(M2C_UNK **arg0);
-void func_00001E34(void);
-void func_00001E50(void *p);
+void func_00001E34(Class_00004490_2 *p, paf::View *view);
+void func_00001E50(Class_00004490_2 *p);
 s32 func_00001EC8(struct Unk_func_00001EC8_0 *arg0);
 s32 func_00001ED0(struct Unk_func_00001ED0_0 *arg0);
 s32 func_00001ED8(struct Unk_func_00001ED8_0 *arg0);
@@ -316,9 +366,13 @@ void func_00001F5C(struct Unk_func_00001F5C_0 *arg0, s32 arg1);
 void func_00001F78(M2C_UNK **arg0);
 void func_00001FA0(M2C_UNK **arg0);
 s32 func_00001FB4(void);
+void func_000022D4(void);
+s32 func_00002370(void);
 s32 func_000023A8(void);
+s32 func_000023E0(void);
 s32 func_00002468(void);
-s32 func_000025AC(s32);
+s32 func_00002534(s32 a, s32 b, s32 c);
+s32 func_000025AC(u8 **out);
 void func_000025E4(void *arg0);
 s32 func_00002638(void);
 s32 func_000026F8(void);
@@ -326,10 +380,10 @@ s32 func_00002A38(void);
 void func_00002C18(s32 arg0, s32 arg1, s32 arg2);
 void func_00002E64(s32 arg0, s32 arg1);
 M2C_UNK func_00002F64(...);
-M2C_UNK func_0000312C(...);
-M2C_UNK func_0000320C(...);
-void func_000032A0(void *p);
+void func_0000320C(Class_00004490_2 *p, paf::View *view);
+void func_000032A0(Class_00004490_2 *p);
 void func_000032C0(struct Unk_func_000032C0_0 *arg0);
+s32 func_000032F8(Class_00004490_2 *p, s32 arg);
 M2C_UNK func_00003520(...);
 M2C_UNK func_00003558(void *);
 void func_000036E8(s32 arg0, s32 arg1);
@@ -340,7 +394,10 @@ void func_00003A00(void);
 M2C_UNK func_00003A58(...);
 s32 module_start(s32 arg0, s32 *arg1);
 s32 module_stop(void);
+s32 sceKernelDelayThread(u32 usec);
 s32 sceNetAdhocDownloadAbortReplySession(...);
+s32 sceNetAdhocDownloadCreateServer(s32 a, s32 b, s32 c, void (*cb)(s32, s32, s32), s32 e);
+s32 sceNetAdhocDownloadStartServer(s32 a, s32 b, s32 c, s32 d);
 s32 scePaf_BB3CBD19(s32, M2C_UNK *, M2C_UNK);
 M2C_UNK sce_paf_private_free(s32);
 M2C_UNK sce_paf_private_free2(void *);

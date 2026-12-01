@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* cflags[100]: -O2 -ffunction-sections */
 /* cflags: -Os -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -168,11 +169,20 @@ INCLUDE_RODATA("nonmatchings/netplay_server_utility", D_00003730);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_0000015C);
+void func_0000015C(void) {
+    D_00003D10->PageOpen("page_netplay_dialog", 0, 0);
+    D_00003D10->PageActivate("page_netplay_dialog");
+}
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000001AC);
+void func_000001AC(void) {
+    D_00003D10->PageCloseAll();
+    D_00003D0C->unk1C = 2;
+    D_00003D14 = 0;
+}
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000001E4);
+u8 func_000001E4(void) {
+    return D_00003D14;
+}
 
 s32 func_000001F0(void) {
     ((paf::View *) (D_00003D10))->paf::View::PageOpen((char const*) ((s32) &D_0000375C), 0, 0);
@@ -219,7 +229,15 @@ void func_00000388(void) {
 }
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION == 100
+void func_000003CC(void) {
+    func_000019C4(&D_0000459C);
+    D_00003D0C = 0;
+    D_00003D14 = 0;
+}
+#endif
+
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000003CC);
 #endif
 
@@ -265,7 +283,7 @@ Str_000005CC::~Str_000005CC() {
     }
 }
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000005FC);
+INCLUDE_ASM("nonmatchings/netplay_server_utility", _ZN12Arr_00003514D1Ev);
 
 #if FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00000678);
@@ -810,7 +828,13 @@ Str_000017D0::~Str_000017D0() {
     }
 }
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+/* 1.00: -Os library code inside the -O2 unit (a separate object in the original): asm until split */
+
+INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001528);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 void func_00001528(s32 arg0, s32 arg1) {
     s32 var_v0;
 
@@ -820,7 +844,9 @@ void func_00001528(s32 arg0, s32 arg1) {
     }
     func_000018EC(arg0, arg1, var_v0);
 }
-#else
+#endif
+
+#if FW_VERSION >= 282
 void func_00001800(s32 arg0, s32 arg1) {
     s32 var_v0;
 
@@ -872,7 +898,19 @@ void func_000018CC(void) {
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001A20);
 #endif
 
+#if FW_VERSION == 100
+void func_00001A78(u8 ok) {
+    if (D_00003CF0 != 0) {
+        if (ok) {
+            D_00003CF0->unk18(10);
+        } else {
+            D_00003CF0->unk18(11);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001A78);
+#endif
 
 #if FW_VERSION == 100
 void func_0000192C(void) {
@@ -904,22 +942,15 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001AD8);
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001D4C);
 #endif
 
-void func_00001DD4(M2C_UNK **arg0) {
-    func_0000312C();
-    *arg0 = &D_000043B8;
-}
-
-void func_00001E04(M2C_UNK **arg0) {
-    func_0000312C();
-    *arg0 = &D_000043B8;
+Class_00004490::Class_00004490(int n) : Class_00004490_2(n) {
 }
 
 #if FW_VERSION < 282
-void func_000019A8(void) {
-    func_0000320C();
+void func_000019A8(Class_00004490_2 *p, paf::View *view) {
+    func_0000320C(p, view);
 }
 
-void func_000019C4(void *p) {
+void func_000019C4(Class_00004490_2 *p) {
     func_000032A0(p);
 }
 #endif
@@ -931,11 +962,11 @@ INCLUDE_RODATA("nonmatchings/netplay_server_utility", D_00003A3C);
 #endif
 
 #if FW_VERSION >= 282
-void func_00001E34(void) {
-    func_0000320C();
+void func_00001E34(Class_00004490_2 *p, paf::View *view) {
+    func_0000320C(p, view);
 }
 
-void func_00001E50(void *p) {
+void func_00001E50(Class_00004490_2 *p) {
     func_000032A0(p);
 }
 #endif
@@ -1035,7 +1066,6 @@ void func_00001F5C(struct Unk_func_00001F5C_0 *arg0, s32 arg1) {
 #endif
 
 Class_00004490::~Class_00004490() {
-    func_000005FC((s32) ((u8 *) this + 0x20));
 }
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -1074,7 +1104,23 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000021C0);
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00002448);
 #endif
 
+#if FW_VERSION < 201
+s32 func_00002534(s32 a, s32 b, s32 c) {
+    s32 ret;
+
+    if (D_00004600 < 0) {
+        return D_00004600;
+    }
+    ret = sceNetAdhocDownloadCreateServer(b, a, c, func_00002C18, 0);
+    if (ret >= 0) {
+        ret = sceNetAdhocDownloadStartServer(0x40, 0x1000, 0x40, 0x1000);
+        ret = (ret < 0) ? ret : 0;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00002534);
+#endif
 
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000025AC);
 
@@ -1165,7 +1211,13 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00002A38);
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00002B78);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+/* 1.00: -Os library code inside the -O2 unit (a separate object in the original): asm until split */
+#endif
+
+#if FW_VERSION == 100 || FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00002C18);
+#else
 void func_00002C18(s32 arg0, s32 arg1, s32 arg2) {
     if (arg1 != 0) {
         sce_paf_private_memcpy((s32) &D_00003E30, arg1, 6);
@@ -1173,19 +1225,23 @@ void func_00002C18(s32 arg0, s32 arg1, s32 arg2) {
         D_00003E2C = 1;
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00002C18);
 #endif
 
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00002C88);
 
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00002DB4);
 
+#if FW_VERSION == 100
+/* 1.00: -Os library code inside the -O2 unit (a separate object in the original): asm until split */
+
+INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00002E64);
+#else
 void func_00002E64(s32 arg0, s32 arg1) {
     if (arg1 != 0) {
         sce_paf_private_free(arg1);
     }
 }
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000028AC);
@@ -1211,13 +1267,68 @@ INCLUDE_RODATA("nonmatchings/netplay_server_utility", D_000043B8);
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00002110);
 
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00002248);
+#endif
 
+#if FW_VERSION == 100
+void func_000022D4(void) {
+    D_00003ED0 = 0;
+    D_00004600 = 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000022D4);
+#endif
 
+#if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000022E8);
+#endif
 
+#if FW_VERSION == 100
+s32 func_00002370(void) {
+    s32 flags;
+
+    for (;;) {
+        flags = D_00003ED0;
+        if (flags & 2) {
+            break;
+        }
+        if (flags & 1) {
+            D_00003ED0 = flags & ~1;
+            break;
+        }
+        sceKernelDelayThread(1000000);
+    }
+    D_00003ED0 &= ~2;
+    return D_00004600;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00002370);
+#endif
 
+#if FW_VERSION == 100
+s32 func_000023E0(void) {
+    s32 flags;
+
+    for (;;) {
+        flags = D_00003ED0;
+        if (flags & 4) {
+            break;
+        }
+        if (flags & 1) {
+            D_00003ED0 = flags & ~1;
+            break;
+        }
+        sceKernelDelayThread(1000000);
+    }
+    D_00003ED0 &= ~4;
+    return D_00004600;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000023E0);
 #endif
 
@@ -1225,13 +1336,22 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000023E0);
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00003028);
 #endif
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_0000312C);
-
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_0000319C);
+Class_00004490_2::Class_00004490_2(int n)
+    : unk4(0), unk8(0), unkC(0), unk10(0), unk14(0), unk18(0), unk1C(0) {
+    arr.Reserve(n);
+}
 
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_0000320C);
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000032A0);
+void func_000032A0(Class_00004490_2 *p) {
+    p->unk4 = 0;
+    p->unk8 = 0;
+    p->unkC = 0;
+    p->unk10 = 0;
+    p->unk14 = 0;
+    p->unk18 = 0;
+    p->unk1C = 0;
+}
 
 #if FW_VERSION < 282
 void func_000025E4(void *arg0) {
@@ -1247,7 +1367,15 @@ void func_000032C0(struct Unk_func_000032C0_0 *arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+s32 func_000032F8(Class_00004490_2 *p, s32 arg) {
+    p->vfunc10();
+    p->unk14->unk0(arg);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000032F8);
+#endif
 
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00003344);
 
@@ -1259,10 +1387,20 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00002838);
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_0000297C);
 #endif
 
-Arr_00003514::Arr_00003514() : data(NULL), count(0), capacity(0) {
+Arr_00003514::Arr_00003514(const VAlloc &a) : data(NULL), count(0), capacity(0) {
 }
 
+#if FW_VERSION == 100
+// symbol: func_00003524
+
+void Arr_00003514::Reserve(int n) {
+    if (capacity < n) {
+        Grow(n);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00003524);
+#endif
 
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00003558);
 
@@ -1270,6 +1408,11 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000035E0);
 
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00003674);
 
+#if FW_VERSION == 100
+/* 1.00: -Os library code inside the -O2 unit (a separate object in the original): asm until split */
+
+INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000036E8);
+#else
 void func_000036E8(s32 arg0, s32 arg1) {
     s32 var_v0;
 
@@ -1279,7 +1422,11 @@ void func_000036E8(s32 arg0, s32 arg1) {
     }
     ((VStr *) arg0)->Assign((const char *) arg1, var_v0);
 }
+#endif
 
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00003738);
 
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_0000385C);
+
+/* Class_00004490's vtable is data (INCLUDE_RODATA D_000043B8 above) */
+__asm__(".globl _ZTV14Class_00004490\n_ZTV14Class_00004490 = D_000043B8 - 8\n");
