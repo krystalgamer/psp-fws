@@ -5155,7 +5155,9 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00005A04);
 INCLUDE_ASM("nonmatchings/vshmain", func_0000EB88);
 #endif
 
-INCLUDE_ASM("nonmatchings/vshmain", func_0000EBD8);
+void func_0000EBD8(void) {
+    D_0003087C = 0;
+}
 
 #if FW_VERSION >= 350
 void vsh_3B9060A8(s32 arg0) {
@@ -5216,7 +5218,9 @@ void func_00005B34(void) {
     sce_paf_private_acosf();
 }
 
-INCLUDE_ASM("nonmatchings/vshmain", func_00005B50);
+s32 func_00005B50(s32 a, ...) {
+    return 0;
+}
 
 void func_00005B7C(s32 arg0, s32 *arg1) {
     sce_paf_private_strcpy(arg0, arg1);
@@ -9648,11 +9652,13 @@ void func_0000F360(s32 *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 201
 template <> paf::MiconRCPtr<Mp_00009514>::MiconRCPtr(Mp_00009514 *p) : ptr(p) {
     AddRef();
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
 VWStr &VWStr::operator=(const VWStr &o) {
     if (this->buf != (u16 *) &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
@@ -9670,10 +9676,6 @@ VWStr &VWStr::operator=(const VWStr &o) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-template <> paf::MiconRCPtr<Mp_00009514>::MiconRCPtr(Mp_00009514 *p) : ptr(p) {
-    AddRef();
-}
-
 void func_00013894(s32 *arg0, s32 *arg1) {
     *arg0 = *arg1;
     func_00013BE8((s32) arg0);
@@ -10754,9 +10756,16 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0001F264);
 INCLUDE_ASM("nonmatchings/vshmain", func_0001F4F8);
 #endif
 
+#if FW_VERSION < 350
+// symbol: func_0001F5B0
+void func_0001F5B0(void) {
+    paf::DateTime now = paf::DateTime::Now();
+
+    D_000308F0 = now.month;
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain", func_0001F5B0);
 
-#if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/vshmain", func_00023488);
 #endif
 

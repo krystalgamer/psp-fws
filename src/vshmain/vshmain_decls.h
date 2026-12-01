@@ -55,6 +55,23 @@ public:
 };
 }
 #endif
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
+class DateTime {
+public:
+    static DateTime Now();
+    u16 year;
+    u16 month;
+    u16 day;
+    u16 hour;
+    u16 minute;
+    u16 second;
+    u32 microsecond;
+};
+}
+}
+#endif
 
 #ifdef __cplusplus
 extern "C++" {
@@ -793,6 +810,14 @@ public:
 };
 #endif
 
+typedef struct VshDims {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+} VshDims;
+
 typedef float f32;
 
 typedef void (*func_ptr)(void);
@@ -805,6 +830,7 @@ typedef struct Arr_00004A38 Arr_00004A38;
 typedef struct Class_0002A540 Class_0002A540;
 typedef struct Class_0002ABF0 Class_0002ABF0;
 typedef struct Class_0002B928 Class_0002B928;
+typedef struct DateTime DateTime;
 typedef struct FixedAlloc FixedAlloc;
 typedef struct Framework Framework;
 typedef struct MessageDialog MessageDialog;
@@ -842,6 +868,9 @@ struct Class_0002ABF0 {
     void *vptr;
 };
 struct Class_0002B928 {
+    void *vptr;
+};
+struct DateTime {
     void *vptr;
 };
 struct FixedAlloc {
@@ -1077,6 +1106,8 @@ extern const char D_0002B25C[];
 extern M2C_UNK D_0002B274;
 extern M2C_UNK D_0002B2B0;
 extern M2C_UNK D_0002B928;
+extern const paf::EventFunctionEntry D_000301E0[];
+extern const paf::EventFunctionEntry D_00030204[];
 extern s32 D_00030304;
 extern M2C_UNK D_0003031C;
 extern s32 D_0003034C;
@@ -1104,6 +1135,7 @@ extern u8 D_00030464;
 extern s32 D_00030468;
 extern M2C_UNK D_0003046C;
 extern s32 D_0003086C;
+extern u8 D_0003087C;
 extern s32 D_00030884;
 extern s32 D_00030894;
 extern struct Unk_D_0003089C *D_0003089C;
@@ -1120,6 +1152,7 @@ extern s32 D_000308E0;
 extern s32 D_000308E4;
 extern s32 D_000308E8;
 extern s32 D_000308EC;
+extern s32 D_000308F0;
 extern u8 D_000308F8;
 extern s32 D_00030990;
 extern s32 D_000309B8;
@@ -1381,6 +1414,7 @@ void func_00005AE0(void *arg0, void *arg1, s32 arg2);
 void func_00005AFC(s32 arg0, s32 arg1, s32 arg2);
 void func_00005B18(void);
 void func_00005B34(void);
+s32 func_00005B50(s32 a, ...);
 void func_00005B7C(s32 arg0, s32 *arg1);
 void func_00005B98(void);
 void func_00005BB4(s32 *arg0);
@@ -1503,7 +1537,7 @@ void func_0000E8B4(void *arg0);
 void func_0000E918(void);
 M2C_UNK func_0000EAB4(M2C_UNK, M2C_UNK);
 s32 func_0000EB4C(void);
-s32 func_0000EBD8(void);
+void func_0000EBD8(void);
 M2C_UNK func_0000EBE4(M2C_UNK, M2C_UNK);
 void func_0000EC64(void);
 void func_0000EC84(void);
@@ -1540,6 +1574,8 @@ void func_0000FDFC(void);
 s32 func_0000FF64(s32, s32);
 void func_0000FFCC(void);
 void func_0000FFEC(void);
+s32 func_00010088(VshDims *d, s32 *out);
+s32 func_000100BC(VshDims *d, s32 *out);
 #if FW_VERSION == 100
 void func_00010208(void);
 #endif
@@ -1698,7 +1734,7 @@ void func_0001EBF0(void);
 void func_0001ECA8(void);
 M2C_UNK func_0001F208(...);
 void func_0001F248(void);
-s32 func_0001F5B0(void);
+void func_0001F5B0(void);
 void func_0001F7A4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void func_0001F7D0(s32 *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4);
 s32 func_0001F828(s32);
@@ -1714,8 +1750,10 @@ void func_00020944(struct Unk_func_00020944_0 *arg0);
 M2C_UNK func_00020E2C(f32, M2C_UNK);
 u8 func_00021290(void);
 s32 *func_0002129C(s32 *arg0);
+void func_000220D0(paf::View *view);
 void func_00022140(void);
 void func_00022164(void);
+void func_0002216C(paf::View *view);
 void func_000226FC(void);
 void func_000229EC(void);
 M2C_UNK func_000229F4(M2C_UNK, M2C_UNK);
