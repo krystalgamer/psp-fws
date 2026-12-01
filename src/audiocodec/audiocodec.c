@@ -97,7 +97,40 @@ s32 sceAudiocodecGetEDRAM(u32 *buf, s32 type) {
 INCLUDE_ASM("nonmatchings/audiocodec", sceAudiocodecGetEDRAM);
 #endif
 
+#if FW_VERSION < 150
+s32 sceAudiocodecReleaseEDRAM(u32 *buf) {
+    s32 ret = 0;
+    u32 oldK1;
+    u32 addr;
+    u32 size;
+    s32 ok;
+
+    if (buf == NULL)
+        return 0x807F0001;
+    oldK1 = shiftK1();
+    if (k1IsUserMode() && (s32)((u32)buf | ((u32)buf + 0x6C)) < 0) {
+        ret = 0x80000023;
+    } else {
+        addr = buf[3];
+        size = buf[4];
+        if (k1IsUserMode() && (s32)(addr | size | (addr + size)) < 0) {
+            ret = 0x80000023;
+        } else {
+            ok = !(__builtin_allegrex_ext(buf[26], 0, 29) > 0x1FFFFF);
+            if (ok) {
+                sceMeWrapper_driver_5AD660FA(buf[26]);
+                buf[26] = 0;
+                buf[3] = 0;
+            } else
+                ret = 0x807F0004;
+        }
+    }
+    setK1(oldK1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/audiocodec", sceAudiocodecReleaseEDRAM);
+#endif
 
 #if FW_VERSION >= 250
 INCLUDE_RODATA("nonmatchings/audiocodec", D_00000E18);
