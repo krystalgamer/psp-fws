@@ -18,11 +18,15 @@ typedef struct {
 } SceExceptions;
 typedef char chk_SceExceptions[(sizeof(SceExceptions) == 0x208) ? 1 : -1];
 
-extern void *g_nmiHandlers[]; /* NMI handlers */
 extern s32 D_00002400;
 extern SceExceptions ExcepManCB;
+extern char func_000006B8[];
+extern char func_000006C8[];
+extern char func_000006D8[];
 extern char func_000006F8[];
 extern M2C_UNK func_00000A28;
+extern char func_00000CB0[];
+extern void *g_nmiHandlers[]; /* NMI handlers */
 
 s32 func_000000F4(void);
 void func_0000011C(void);
@@ -32,11 +36,13 @@ void func_000004E8(void);
 s32 func_0000051C(void);
 void func_00000544(void);
 void func_00000570(SceExceptionHandler *ex);
+void func_000005C0(SceExceptions *cb);
 s32 func_00000744(s32 arg0);
 s32 func_00000A80(void);
 void func_00000AAC(s32 intr);
 s32 func_00000B0C(s32 arg0);
-M2C_UNK module_bootstart();
+void func_00000C80(void);
+s32 module_bootstart(void);
 s32 sceKernelGetActiveDefaultExceptionHandler(void);
 void sceKernelRegisterExceptionHandler(s32 arg0, s32 arg1);
 s32 sceKernelRegisterPriorityExceptionHandler(s32, s32, s32);

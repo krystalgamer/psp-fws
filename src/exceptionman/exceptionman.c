@@ -251,7 +251,23 @@ s32 func_00000B0C(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/exceptionman", func_00000B14);
 
+#if FW_VERSION < 150 || FW_VERSION == 152
+s32 func_00000B20(void) {
+    s32 intr = func_00000A80();
+    s32 i;
+
+    asm volatile("ctc0 $0, $18");
+    for (i = 0; i < 10; i++)
+        g_nmiHandlers[i] = NULL;
+    func_00000C80();
+    asm volatile("ctc0 %0, $18" : : "r"(g_nmiHandlers));
+    sceKernelRegisterPriorityExceptionHandler(31, 1, (s32)func_00000CB0);
+    func_00000AAC(intr);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/exceptionman", func_00000B20);
+#endif
 
 #if FW_VERSION < 201
 s32 sceKernelRegisterNmiHandler(u32 no, void *func) {
