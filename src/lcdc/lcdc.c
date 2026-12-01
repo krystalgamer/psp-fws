@@ -27,7 +27,36 @@ INCLUDE_ASM("nonmatchings/lcdc", sceLcdcInit);
 
 INCLUDE_ASM("nonmatchings/lcdc", sceLcdcResume);
 
+#if FW_VERSION < 271
+s32 sceLcdcCheckMode(s32 mode, s32 width, s32 height, u32 pixelFormat) {
+    const SceLcdcMode *e;
+    s32 i;
+    const SceLcdcMode *p;
+
+    for (i = 0; i < 4; i++) {
+        p = &D_00000B90[i];
+        if (D_00000B90[i].mode == mode) {
+            e = p;
+            goto found;
+        }
+    }
+    e = NULL;
+found:
+    if (e == NULL)
+        return 0x80000107;
+    if (width < 480 || height < 272)
+        return 0x80000104;
+    if (e->width < width || e->height < height)
+        return 0x80000104;
+    if (width & 3)
+        return 0x80000104;
+    if (pixelFormat >= 4)
+        return 0x80000108;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/lcdc", sceLcdcCheckMode);
+#endif
 
 INCLUDE_ASM("nonmatchings/lcdc", sceLcdcSetMode);
 

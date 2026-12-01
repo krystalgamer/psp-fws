@@ -39,6 +39,16 @@ typedef struct {
 } SceLcdc;
 typedef char chk_SceLcdc[(sizeof(SceLcdc) == 0x2C) ? 1 : -1];
 
+typedef struct {
+    s32 mode; /* 0x0 */
+    u8 unk4[4]; /* 0x4 */
+    u16 hTiming[3]; /* 0x8 */
+    u16 width; /* 0xE */
+    u16 vTiming[3]; /* 0x10 */
+    u16 height; /* 0x16 */
+} SceLcdcMode;
+
+extern const SceLcdcMode D_00000B90[4];
 extern s32 D_00000C30;
 extern SceLcdc D_00000C70;
 extern s32 D_00000DA8;
