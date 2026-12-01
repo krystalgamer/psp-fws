@@ -347,7 +347,19 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001F144);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001F18C);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001F284);
+s32 func_0001F284(s32 id) {
+    s32 i;
+    s32 ret;
+
+    ret = 0xFF;
+    for (i = 0; ret != -1 && D_00061590[i].id != -1; i++) {
+        if (D_00061590[i].id == id) {
+            ret = D_00061590[i].val;
+            break;
+        }
+    }
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001F2E8);
 
@@ -355,18 +367,56 @@ void func_0001F390(void) {
     func_0002DE04((s32) &func_0001F18C);
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001F3B0);
+void func_0001F3B0(s32 msg) {
+    func_0001F468(*(u32 *)msg >> 18, D_0005D174)(msg);
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001F3EC);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001F468);
+MusicRpcHandler func_0001F468(s32 id, const MusicRpcEntry *e) {
+    while (e->id != -1 && e->id != id) {
+        e++;
+    }
+    return e->fn;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_00016CD8);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+s32 func_0001F4A4(MusicRpcRes res, s32 code) {
+    MusicRpcEvent ev;
+
+    if (D_00062098 != 0) {
+        ev.code = code;
+        ev.info.unk0 = res.info.unk0;
+        ev.info.unk4 = res.info.unk4;
+        ev.info.unk8 = res.info.unk8;
+        ev.info.unkC = res.info.unkC;
+        ev.info.unk10 = res.info.unk10;
+        ev.info.unk14 = res.info.unk14;
+        ev.info.unk18 = res.info.unk18;
+        ev.info.unk1C = res.info.unk1C;
+        ev.info.unk20 = res.info.unk20;
+        ev.info.unk24 = res.info.unk24;
+        ev.info.unk28 = res.info.unk28;
+        ((void (*)(MusicRpcEvent *))D_00062098)(&ev);
+    }
+    switch (func_0002E54C()) {
+    case 1:
+        func_000204EC(D_00062090, 1);
+        break;
+    case 2:
+        func_00020528(D_00062090, -2);
+        break;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001F4A4);
 #endif
 
@@ -384,7 +434,7 @@ void func_0001F5FC(void) {
     D_000620A4 = 0;
     sce_paf_private_memset(&res, 0, sizeof(res));
     func_0002DE20(&res);
-    func_0001F4A4(&res, 0);
+    func_0001F4A4(res, 0);
 }
 #endif
 
@@ -416,7 +466,7 @@ void func_0001F6D8(void) {
     sce_paf_private_memset(&res, 0, sizeof(res));
     func_0002DE58(&res);
     func_000201EC(1000000);
-    func_0001F4A4(&res, 1);
+    func_0001F4A4(res, 1);
 }
 #endif
 
@@ -430,7 +480,7 @@ void func_0001F71C(s32 msg) {
 
     sce_paf_private_memset(&res, 0, sizeof(res));
     func_0002DE90(&res);
-    func_0001F4A4(&res, 0x2);
+    func_0001F4A4(res, 0x2);
 }
 #endif
 
@@ -448,7 +498,7 @@ void func_0001F754(s32 msg) {
     v2 = func_0001F5CC(msg + 14, 4);
     sce_paf_private_memset(&res, 0, sizeof(res));
     func_0002DEC8(v0, v1, v2, &res);
-    func_0001F4A4(&res, 0x3);
+    func_0001F4A4(res, 0x3);
 }
 #endif
 
@@ -469,7 +519,7 @@ void func_0001F8B4(s32 msg) {
     v1 = func_0001F5CC(msg + 10, 4);
     sce_paf_private_memset(&res, 0, sizeof(res));
     func_0002DF9C(v0, v1, &res);
-    func_0001F4A4(&res, 0x5);
+    func_0001F4A4(res, 0x5);
 }
 #endif
 
@@ -487,7 +537,7 @@ void func_0001F9F8(s32 msg) {
 
     sce_paf_private_memset(&res, 0, sizeof(res));
     func_0002E038(&res);
-    func_0001F4A4(&res, 0x7);
+    func_0001F4A4(res, 0x7);
 }
 #endif
 
@@ -501,7 +551,7 @@ void func_0001FA30(s32 msg) {
 
     sce_paf_private_memset(&res, 0, sizeof(res));
     func_0002E078(&res);
-    func_0001F4A4(&res, 0x8);
+    func_0001F4A4(res, 0x8);
 }
 #endif
 
@@ -518,7 +568,7 @@ void func_0001FA68(s32 msg) {
     v1 = func_0001F5CC(msg + 10, 4);
     sce_paf_private_memset(&res, 0, sizeof(res));
     func_0002E0B8(v0, v1, &res);
-    func_0001F4A4(&res, 0x9);
+    func_0001F4A4(res, 0x9);
 }
 #endif
 
@@ -538,7 +588,7 @@ void func_0001FB6C(s32 msg) {
     v0 = func_0001F5CC(msg + 6, 4);
     sce_paf_private_memset(&res, 0, sizeof(res));
     func_0002E170(v0, &res);
-    func_0001F4A4(&res, 0xB);
+    func_0001F4A4(res, 0xB);
 }
 #endif
 
@@ -552,7 +602,7 @@ void func_0001FBC0(s32 msg) {
 
     sce_paf_private_memset(&res, 0, sizeof(res));
     func_0002E1B8(&res);
-    func_0001F4A4(&res, 0xC);
+    func_0001F4A4(res, 0xC);
 }
 #endif
 
@@ -566,7 +616,7 @@ void func_0001FBF8(s32 msg) {
 
     sce_paf_private_memset(&res, 0, sizeof(res));
     func_0002E1F0(&res);
-    func_0001F4A4(&res, 0xD);
+    func_0001F4A4(res, 0xD);
 }
 #endif
 
@@ -580,7 +630,7 @@ void func_0001FC30(s32 msg) {
 
     sce_paf_private_memset(&res, 0, sizeof(res));
     func_0002E228(&res);
-    func_0001F4A4(&res, 0xE);
+    func_0001F4A4(res, 0xE);
 }
 #endif
 
@@ -596,7 +646,7 @@ void func_0001FC68(s32 msg) {
     v0 = func_0001F5CC(msg + 6, 4);
     sce_paf_private_memset(&res, 0, sizeof(res));
     func_0002E260(v0, &res);
-    func_0001F4A4(&res, 0xF);
+    func_0001F4A4(res, 0xF);
 }
 #endif
 
@@ -623,7 +673,7 @@ void func_0001FD60(s32 msg) {
     v2 = func_0001F5CC(msg + 14, 4);
     sce_paf_private_memset(&res, 0, sizeof(res));
     func_0002E2F4(v0, v1, v2, &res);
-    func_0001F4A4(&res, 0x11);
+    func_0001F4A4(res, 0x11);
 }
 #endif
 
@@ -640,7 +690,7 @@ void func_0001FDF4(s32 msg) {
     v1 = func_0001F5CC(msg + 10, 4);
     sce_paf_private_memset(&res, 0, sizeof(res));
     func_0002E360(v0, v1, &res);
-    func_0001F4A4(&res, 0x12);
+    func_0001F4A4(res, 0x12);
 }
 #endif
 
@@ -654,7 +704,7 @@ void func_0001FE6C(s32 msg) {
 
     sce_paf_private_memset(&res, 0, sizeof(res));
     func_0002E4CC(&res);
-    func_0001F4A4(&res, 0x13);
+    func_0001F4A4(res, 0x13);
 }
 #endif
 
@@ -670,7 +720,7 @@ void func_0001FEA4(s32 msg) {
     v0 = func_0001F5CC(msg + 6, 4);
     sce_paf_private_memset(&res, 0, sizeof(res));
     func_0002E504(v0, &res);
-    func_0001F4A4(&res, 0x14);
+    func_0001F4A4(res, 0x14);
 }
 #endif
 
@@ -696,7 +746,7 @@ s32 func_0001FF14(s32 msg) {
     sce_paf_private_memset(&res, 0, sizeof(res));
     ret = func_0002E3BC(v0, &res);
     if (D_0006209C != 0) {
-        ret = ((s32 (*)(s32))D_0006209C)(res.unk8);
+        ret = ((s32 (*)(s32))D_0006209C)(res.info.unk8);
     }
     return ret;
 }
@@ -712,7 +762,7 @@ void func_0001FF84(s32 msg) {
 
     sce_paf_private_memset(&res, 0, sizeof(res));
     func_0002E494(&res);
-    func_0001F4A4(&res, 0x15);
+    func_0001F4A4(res, 0x15);
 }
 #endif
 
