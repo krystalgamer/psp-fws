@@ -3417,7 +3417,17 @@ INCLUDE_RODATA("nonmatchings/sysmem", D_0000F86C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysmem", func_00007C98);
+static const char D_0000BA94[] = "Basic";
+static const char D_0000BA9C[] = "MetaBasic";
+
+void func_00007C98(SceSysmemUidCB *root, char *rootName, SceSysmemUidCB *metaRoot, char *metaRootName, SceSysmemUidCB *basic, char *basicName, SceSysmemUidCB *metaBasic, char *metaBasicName) {
+    s32 oldIntr = suspendIntr();
+    func_00006C10(root, rootName, metaRoot, metaRootName);
+    func_000054E4((u8 *)basicName, (u8 *)D_0000BA94);
+    func_000054E4((u8 *)metaBasicName, (u8 *)D_0000BA9C);
+    func_00006D84(g_uidTypeList.root, basic, metaBasic, basicName, metaBasicName, 4, D_0000F448, NULL, &g_uidTypeList.basic);
+    resumeIntr(oldIntr);
+}
 #endif
 
 #if FW_VERSION >= 201
@@ -5023,7 +5033,20 @@ s32 sceKernelSetSystemStatus(s32 arg0) {
     return arg0;
 }
 
-INCLUDE_ASM("nonmatchings/sysmem", func_0000C778);
+s32 func_0000C778(void) {
+    D_0000FC50[0] = *(volatile u32 *)0xBC100040;
+    D_0000FC50[1] = *(volatile u32 *)0xBC000000;
+    D_0000FC50[2] = *(volatile u32 *)0xBC000004;
+    D_0000FC50[3] = *(volatile u32 *)0xBC000008;
+    D_0000FC50[4] = *(volatile u32 *)0xBC00000C;
+    D_0000FC50[5] = *(volatile u32 *)0xBC000030;
+    D_0000FC50[6] = *(volatile u32 *)0xBC000034;
+    D_0000FC50[7] = *(volatile u32 *)0xBC000038;
+    D_0000FC50[8] = *(volatile u32 *)0xBC00003C;
+    D_0000FC50[9] = *(volatile u32 *)0xBC000040;
+    D_0000FC50[10] = *(volatile u32 *)0xBC000044;
+    return 0;
+}
 
 s32 func_0000C834(void) {
     *(volatile u32 *)0xBC100040 = D_0000FC50[0];

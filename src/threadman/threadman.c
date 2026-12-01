@@ -1804,7 +1804,22 @@ INCLUDE_ASM("nonmatchings/threadman", func_00002828);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 270
-INCLUDE_ASM("nonmatchings/threadman", func_000029B8);
+s32 func_000029B8(void)
+{
+    s32 ret;
+    asm volatile("move %0, $2" : "=r"(ret));
+    SceThread *thread;
+    void *ctx;
+
+    sceKernelCpuSuspendIntr();
+    thread = g_threadmanInfo.currentThread;
+    ctx = thread->callbackContext;
+    thread->waitRet = ret;
+    if (ctx == NULL)
+        return 0x80020064;
+    ReturnToThread(ctx);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -7412,7 +7427,14 @@ s32 sceKernelSetThreadmanLogHandler(SceThreadmanLogHandler handler, SceThreadman
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/threadman", func_00012FD8);
+void func_00012FD8(s32 id, s32 nargs, s32 a0, s32 a1, s32 a2, s32 a3) {
+    s32 intr = sceKernelCpuSuspendIntr();
+
+    if (g_threadmanInfo.logHandler != NULL) {
+        g_threadmanInfo.logHandler(0, NULL, nargs + 1, id, a0, a1, a2, a3);
+    }
+    sceKernelCpuResumeIntr(intr);
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
