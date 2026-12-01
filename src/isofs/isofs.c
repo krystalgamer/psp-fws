@@ -2630,7 +2630,70 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 isofs_getstat(SceIoIob *iob, char *path, SceIoStat *stat) {
+    s32 ret = 0;
+    IsofsUnit *unit = sceIsofsGetFileSystem(iob->i_unit);
+    IsoDirectory *dir;
+    char *name;
+
+    isofsAssert(iob != NULL, D_00006200, "isofs_getstat", 0x4DF);
+    isofsAssert(stat != NULL, D_00006200, "isofs_getstat", 0x4E0);
+    isofsAssert(path != NULL, D_00006200, "isofs_getstat", 0x4E1);
+    ret = sceKernelWaitSema(unit->semaId, 1, NULL);
+    if (ret < 0) {
+        return ret;
+    }
+    if (iob == NULL || path == NULL || strlen(path) + 1 > 0x100 || iob->i_unit > g_isofsMgr.maxUnits) {
+        ret = 0x80010016;
+        goto end;
+    }
+    ret = func_00001B0C(path, 2);
+    if (ret != 0) {
+        goto end;
+    }
+    if (func_00001C5C(path) != 2) {
+        goto end;
+    }
+    name = strrchr(path, '/');
+    if (name == NULL) {
+        ret = 0x80010016;
+        goto end;
+    }
+    name++;
+    dir = isofsReadIsoDir(unit, path, name, 2, &ret);
+    if (dir == NULL) {
+        ret = 0x80010002;
+        goto end;
+    }
+    stat->st_private[0] = ((u8 *)dir)[2] | (((u8 *)dir)[3] << 8) | (((u8 *)dir)[4] << 16) | (((u8 *)dir)[5] << 24);
+    stat->st_private[1] = 0;
+    stat->st_private[2] = 0;
+    stat->st_private[3] = 0;
+    stat->st_private[4] = 0;
+    stat->st_private[5] = 0;
+    stat->st_size = (u32)(((u8 *)dir)[10] | (((u8 *)dir)[11] << 8) | (((u8 *)dir)[12] << 16) | (((u8 *)dir)[13] << 24));
+    stat->st_mode = 0x16D;
+    stat->st_ctime.year = stat->st_mtime.year = dir->dateTime.yearsSince1900 + 1900;
+    stat->st_ctime.month = stat->st_mtime.month = dir->dateTime.month;
+    stat->st_ctime.day = stat->st_mtime.day = dir->dateTime.day;
+    stat->st_ctime.hour = stat->st_mtime.hour = dir->dateTime.hour;
+    stat->st_ctime.minute = stat->st_mtime.minute = dir->dateTime.minute;
+    stat->st_ctime.second = stat->st_mtime.second = dir->dateTime.second;
+    stat->st_mtime.microsecond = 0;
+    stat->st_ctime.microsecond = 0;
+    if (dir->flags & 2) {
+        stat->st_mode |= 0x1000;
+    } else {
+        stat->st_mode |= 0x2000;
+    }
+end:
+    sceKernelSignalSema(unit->semaId, 1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/isofs", isofs_getstat);
 #endif
 

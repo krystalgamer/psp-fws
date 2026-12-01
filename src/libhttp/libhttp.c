@@ -71,42 +71,7 @@ fail:
 }
 #endif
 
-#if FW_VERSION == 102
-int sceHttpInit(SceSize pool_size) {
-    int ret = 0x80431020;
-    int i;
-
-    if (HTTP_INITED()) {
-        goto fail;
-    }
-    if (pool_size != 0) {
-        ret = sceKernelCreateVpl("libhttp_pool", 2, 0, pool_size, NULL);
-        if (ret < 0) {
-            goto fail;
-        }
-        D_0000DCCC.vpl = ret;
-        for (i = 0; i < 16; i++) {
-        }
-    }
-    func_0000BBCC(&D_0000DD2C, 0, sizeof(SceHttpTmpl));
-    func_0000BBCC(&D_0000DDB0, 0, sizeof(SceHttpConn));
-    func_0000BBCC(&D_0000E7D8, 0, sizeof(SceHttpReq));
-    D_0000DDB0.id = 0x1000000;
-    D_0000E7D8.id = 0x2000000;
-    D_0000DCCC.inited = 1;
-    D_0000DD2C.id = 0;
-    return 0;
-
-fail:
-    if (D_0000DCCC.vpl != 0) {
-        sceKernelDeleteVpl(D_0000DCCC.vpl);
-        D_0000DCCC.vpl = 0;
-    }
-    return ret;
-}
-#endif
-
-#if FW_VERSION == 103
+#if FW_VERSION >= 102 && FW_VERSION < 150
 int sceHttpInit(SceSize pool_size) {
     int ret = 0x80431020;
     int i;
@@ -1816,7 +1781,15 @@ int func_00003614(SceHttpReq *req) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/libhttp", func_00003614);
+int func_00003614(SceHttpReq *req) {
+    if (req->tmpl.cookie != 0) {
+        if (func_000092D4(req->res_header_buf, req->res_header_size, req->connection->hostname, req->path) == 0x80431022) {
+            func_00009A38();
+        }
+        func_00006658(req);
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -2826,9 +2799,7 @@ int _try_build_header(SceUChar8 **out, SceHttpReq *request) {
     }
     return ret;
 }
-#endif
 
-#if FW_VERSION < 103
 int _try_resolve_hostname(SceHttpConn *connection) {
     int ret;
     long resolver_id = 0;
@@ -2888,117 +2859,7 @@ end:
 }
 #endif
 
-#if FW_VERSION == 103
-int _try_resolve_hostname(SceHttpConn *connection) {
-    int ret;
-    long resolver_id = 0;
-    char *hostname;
-    void *resolver_buf = NULL;
-    u16 port;
-
-    if (connection->tmpl.use_netcnf == 1) {
-        ret = GetProxyInfoFromSystem(&connection->tmpl);
-        if (ret < 0) {
-            return ret;
-        }
-    }
-    if (connection->tmpl.proxy_status == 1) {
-        hostname = connection->tmpl.proxy_host;
-    } else {
-        hostname = (char *)connection->hostname;
-    }
-    ret = sceNetInetInetPton(2, hostname, &connection->sin.sin_addr);
-    if (ret != 1) {
-        resolver_buf = _sceHttpMallocInternal(5000);
-        if (resolver_buf == NULL) {
-            ret = 0x80431022;
-            goto end;
-        }
-        ret = sceNetResolverCreate((int *)&resolver_id, resolver_buf, 5000);
-        if (ret < 0) {
-            goto end;
-        }
-        connection->status = 1;
-        connection->resolver_id = resolver_id;
-        ret = sceNetResolverStartNtoA(resolver_id, hostname, &connection->sin.sin_addr,
-                                      connection->tmpl.resolver_timeo, connection->tmpl.resolver_retry);
-        connection->status = 2;
-        if (ret < 0) {
-            sceNetResolverDelete(resolver_id);
-            goto end;
-        }
-        ret = sceNetResolverDelete(resolver_id);
-        if (ret < 0) {
-            goto end;
-        }
-    }
-    connection->sin.sin_family = 2;
-    connection->resolved = 1;
-    if (connection->tmpl.proxy_status == 1) {
-        port = connection->tmpl.proxy_port;
-    } else {
-        port = connection->port;
-    }
-    connection->sin.sin_port = __builtin_allegrex_wsbh(port);
-end:
-    if (resolver_buf != NULL) {
-        _sceHttpFreeInternal(resolver_buf);
-    }
-    return ret;
-}
-#endif
-
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
-int func_0000786C(SceHttpAuth100 *auth, unsigned char *header, SceSize size) {
-    unsigned char *value = NULL;
-    SceSize len;
-    int proxy = 0;
-    int ret;
-
-    ret = sceParseHttpResponseHeader(header, size, (const unsigned char *)"WWW-Authenticate", &value, &len);
-    if (ret < 0) {
-        proxy = 1;
-        ret = sceParseHttpResponseHeader(header, size, (const unsigned char *)"Proxy-WWW-Authenticate", &value, &len);
-        if (ret < 0) {
-            ret = 0x80431025;
-            goto end;
-        }
-    }
-    ret = func_00007918(auth, value, len);
-    if (ret >= 0) {
-        auth->proxy = proxy;
-    }
-end:
-    return ret;
-}
-#endif
-
-#if FW_VERSION == 102
-int func_0000786C(SceHttpAuth100 *auth, unsigned char *header, SceSize size) {
-    unsigned char *value = NULL;
-    SceSize len;
-    int proxy = 0;
-    int ret;
-
-    ret = sceParseHttpResponseHeader(header, size, (const unsigned char *)"WWW-Authenticate", &value, &len);
-    if (ret < 0) {
-        proxy = 1;
-        ret = sceParseHttpResponseHeader(header, size, (const unsigned char *)"Proxy-WWW-Authenticate", &value, &len);
-        if (ret < 0) {
-            ret = 0x80431025;
-            goto end;
-        }
-    }
-    ret = func_00007918(auth, value, len);
-    if (ret >= 0) {
-        auth->proxy = proxy;
-    }
-end:
-    return ret;
-}
-#endif
-
-#if FW_VERSION == 103
+#if FW_VERSION < 201
 int func_0000786C(SceHttpAuth100 *auth, unsigned char *header, SceSize size) {
     unsigned char *value = NULL;
     SceSize len;

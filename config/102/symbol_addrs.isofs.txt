@@ -28,7 +28,7 @@ D_00009B40 = 0x00009B80;
 D_00009B80 = 0x00009BC0;
 D_00009BC0 = 0x00009C00;
 D_00009C00 = 0x00009C40;
-g_isofsMgr = 0x00009C80;
+g_isofsMgr = 0x00009C80; // size:0x30
 D_00009C81 = 0x00009CD1;
 D_00009C82 = 0x00009CD2;
 D_00009C83 = 0x00009CD3;
@@ -126,7 +126,6 @@ sceUmd9660_driver_C7CD9CE8 = 0x0000815C; // type:func rom:0x81DC
 sceUmd9660_driver_2C6C3F4C = 0x00008164; // type:func rom:0x81E4
 D_000084D8_v102 = 0x000084D8; // rom:0x8558
 D_000086B0_v102 = 0x000086B0; // rom:0x8730
-D_00009C8C_v102 = 0x00009C8C;
 // shared names (tools/add_version.py) end
 func_000003C8 = 0x000003C8; // type:func
 // import stubs named by NID (from 1.00/1.50)
