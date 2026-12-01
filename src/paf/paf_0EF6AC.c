@@ -224,6 +224,8 @@ INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F0F6C);
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00094CEC);
 
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00094D08);
+
+INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00094D20);
 #endif
 
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F1080);
@@ -232,6 +234,8 @@ INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F1080);
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00094E00);
 
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00094E1C);
+
+INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00094E34);
 #endif
 
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F1194);
@@ -240,6 +244,8 @@ INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F1194);
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00094F10);
 
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00094F28);
+
+INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00094F40);
 #endif
 
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F129C);
@@ -248,6 +254,8 @@ INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F129C);
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_0009501C);
 
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00095038);
+
+INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00095050);
 #endif
 
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F13B0);
@@ -256,6 +264,8 @@ INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F13B0);
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00095130);
 
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00095160);
+
+INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_0009517C);
 #endif
 
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F14FC);
