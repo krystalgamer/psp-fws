@@ -463,7 +463,6 @@
   "func_000011C4": "M2C_UNK func_000011C4(M2C_UNK, M2C_UNK);",
   "func_00001250": "void func_00001250(void);",
   "func_00001270": "void func_00001270(void);",
-  "func_00001290": "s32 func_00001290(s32);",
   "func_000012F0": "void func_000012F0(s32 arg0, s32 arg1);",
   "func_00001310": "void func_00001310(s32 arg0, s32 arg1);",
   "func_00001340": "void func_00001340(s32 arg0, s32 arg1);",
@@ -1764,6 +1763,7 @@
   "vshMSAudioGetICVInfo": "s32 vshMSAudioGetICVInfo();"
  },
  "types": {
+  "0_MuBuf": "#ifdef __cplusplus\n/* member buffer (freed unless it is the shared empty one): non-virtual dtor, called as D1 */\nclass MuBuf_00001290 {\npublic:\n    ~MuBuf_00001290();\n    void *buf;\n};\n#endif",
   "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int BusyIcon_Dec();\n}\n}\nnamespace vsh {\nclass FixedAlloc {\npublic:\n    int Lock(char const*);\n    int Unlock(char const*);\n    static int Instance();\n};\n}\nnamespace paf {\nclass PhHandler {\npublic:\n    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);\n};\n}\n#endif",
   "Class_0005CDA0": "#ifdef __cplusplus\n/* vtable _ZTV14Class_0005CDA0 (vptr D_0005CDA0) */\nclass Class_0005CDA0 : public paf::PhWidget {\npublic:\n    virtual ~Class_0005CDA0();\n};\n#endif",
   "Class_0005CE78": "#ifdef __cplusplus\n/* vtable _ZTV14Class_0005CE78 is data (vptr = label - 8 + 8) */\nclass Class_0005CE78 {\npublic:\n    virtual ~Class_0005CE78();\n};\n#endif",
@@ -1822,7 +1822,7 @@
   "Class_0005FB00_2": "#ifdef __cplusplus\n/* vtable _ZTV16Class_0005FB00_2 is data (vptr = label - 8 + 8) */\nclass Class_0005FB00_2 : public Class_00060C48 {\npublic:\n    virtual ~Class_0005FB00_2();\n    u8 pad8[0x50];\n    Class_00060D70 *unk58;\n    Class_00060D70 *unk5C;\n};\n#endif",
   "Class_0005FC48": "#ifdef __cplusplus\n/* vtable _ZTV14Class_0005FC48 is data (vptr = label - 8 + 8) */\nclass Class_0005FC48 : public Class_00060D88 {\npublic:\n    virtual ~Class_0005FC48();\n};\n#endif",
   "Class_0005FC88": "#ifdef __cplusplus\n/* vtable _ZTV14Class_0005FC88 is data (vptr = label - 8 + 8) */\nclass Class_0005FC88 {\npublic:\n    Class_0005FC88();\n    virtual ~Class_0005FC88();\n};\n#endif",
-  "Class_0005FCC0": "#ifdef __cplusplus\n/* vtable _ZTV14Class_0005FCC0 is data (vptr = label - 8 + 8) */\nclass Class_0005FCC0 : public Class_00060C48 {\npublic:\n    virtual ~Class_0005FCC0();\n};\n#endif",
+  "Class_0005FCC0": "#ifdef __cplusplus\n/* vtable _ZTV14Class_0005FCC0 is data (vptr = label - 8 + 8) */\nclass Class_0005FCC0 : public Class_00060C48 {\npublic:\n    virtual ~Class_0005FCC0();\n    u8 pad8[0x34];\n    MuBuf_00001290 unk3C;\n    u8 pad40[0x28];\n    Class_00060D70 *unk68;\n    Class_00060D70 *unk6C;\n};\n#endif",
   "Class_0005FCC0_b2": "#ifdef __cplusplus\n/* vtable _ZTV17Class_0005FCC0_b2 is data (vptr = label - 8 + 8) */\nclass Class_0005FCC0_b2 : public Class_00088758 {\npublic:\n    virtual ~Class_0005FCC0_b2();\n};\n#endif",
   "Class_0005FCC0_b2_b2": "#ifdef __cplusplus\n/* vtable _ZTV20Class_0005FCC0_b2_b2 is data (vptr = label - 8 + 8) */\nclass Class_0005FCC0_b2_b2 : public Class_00088758 {\npublic:\n    virtual ~Class_0005FCC0_b2_b2();\n};\n#endif",
   "Class_0005FCC0_b2_b2_b2": "#ifdef __cplusplus\n/* vtable _ZTV23Class_0005FCC0_b2_b2_b2 is data (vptr = label - 8 + 8) */\nclass Class_0005FCC0_b2_b2_b2 : public Class_00088758 {\npublic:\n    virtual ~Class_0005FCC0_b2_b2_b2();\n};\n#endif",
@@ -1841,7 +1841,7 @@
   "Class_00060900": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00060900 is data (vptr = label - 8 + 8) */\nclass Class_00060900 {\npublic:\n    Class_00060900();\n    virtual ~Class_00060900();\n};\n#endif",
   "Class_00060928": "#ifdef __cplusplus\n/* dtor still asm/m2c (not trivial) */\nclass Class_00060928 {\npublic:\n    virtual ~Class_00060928();\n};\n#endif",
   "Class_00060938": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00060938 is data (vptr = label - 8 + 8) */\nclass Class_00060938 {\npublic:\n    virtual ~Class_00060938();\n};\n#endif",
-  "Class_00060948": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00060948 is data (vptr = label - 8 + 8) */\nclass Class_00060948 {\npublic:\n    virtual ~Class_00060948();\n};\n#endif",
+  "Class_00060948": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00060948 is data (vptr = label - 8 + 8) */\nclass Class_00060948 {\npublic:\n    virtual ~Class_00060948();\n    u8 pad4[0x404C];\n    MuBuf_00001290 unk4050;\n};\n#endif",
   "Class_00060968": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00060968 is data (vptr = label - 8 + 8) */\nclass Class_00060968 : public Class_00061158 {\npublic:\n    virtual ~Class_00060968();\n};\n#endif",
   "Class_000609C0_2": "#ifdef __cplusplus\n/* vtable _ZTV16Class_000609C0_2 is data (vptr = label - 8 + 8) */\nclass Class_000609C0_2 : public Class_00060C38 {\npublic:\n    virtual ~Class_000609C0_2();\n};\n#endif",
   "Class_000609C0_3": "#ifdef __cplusplus\n/* vtable _ZTV16Class_000609C0_3 is data (vptr = label - 8 + 8) */\nclass Class_000609C0_3 : public Class_00060C38 {\npublic:\n    virtual ~Class_000609C0_3();\n};\n#endif",

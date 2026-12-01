@@ -2045,7 +2045,7 @@ void func_00001270(void) {
     func_000011C4(0, 0xFFFF);
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin", func_00001290);
+INCLUDE_ASM("nonmatchings/music_plugin", _ZN14MuBuf_00001290D1Ev);
 
 #if FW_VERSION == 100 || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/music_plugin", func_000012C0);

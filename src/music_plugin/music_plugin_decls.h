@@ -34,6 +34,15 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* member buffer (freed unless it is the shared empty one): non-virtual dtor, called as D1 */
+class MuBuf_00001290 {
+public:
+    ~MuBuf_00001290();
+    void *buf;
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_0005CDA0 (vptr D_0005CDA0) */
 class Class_0005CDA0 : public paf::PhWidget {
 public:
@@ -667,6 +676,8 @@ public:
 class Class_00060948 {
 public:
     virtual ~Class_00060948();
+    u8 pad4[0x404C];
+    MuBuf_00001290 unk4050;
 };
 #endif
 
@@ -824,6 +835,11 @@ public:
 class Class_0005FCC0 : public Class_00060C48 {
 public:
     virtual ~Class_0005FCC0();
+    u8 pad8[0x34];
+    MuBuf_00001290 unk3C;
+    u8 pad40[0x28];
+    Class_00060D70 *unk68;
+    Class_00060D70 *unk6C;
 };
 #endif
 
@@ -4312,7 +4328,6 @@ void func_000011A0(void);
 M2C_UNK func_000011C4(M2C_UNK, M2C_UNK);
 void func_00001250(void);
 void func_00001270(void);
-s32 func_00001290(s32);
 void func_000012F0(s32 arg0, s32 arg1);
 void func_00001310(s32 arg0, s32 arg1);
 void func_00001340(s32 arg0, s32 arg1);

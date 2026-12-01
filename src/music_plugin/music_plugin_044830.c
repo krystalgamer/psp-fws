@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* cflags[100,103,150,152]: -O2 */
 /* cflags: -O2 -fno-reorder-blocks */
 #include "common.h"
 #include "music_plugin_decls.h"
@@ -225,11 +226,16 @@ INCLUDE_ASM("nonmatchings/music_plugin_044830", func_00046384);
 
 INCLUDE_ASM("nonmatchings/music_plugin_044830", func_000463F8);
 
-INCLUDE_ASM("nonmatchings/music_plugin_044830", _ZN14Class_0005FCC0D2Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_044830", _ZN14Class_0005FCC0D1Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_044830", _ZN14Class_0005FCC0D0Ev);
+Class_0005FCC0::~Class_0005FCC0() {
+    if (unk68 != 0) {
+        delete unk68;
+        unk68 = 0;
+    }
+    if (unk6C != 0) {
+        delete unk6C;
+        unk68 = 0;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_044830", func_00046618);
 #endif
@@ -284,11 +290,4 @@ s32 func_000472B4(void *arg0, s32 arg1) {
     return temp_s1;
 }
 
-void func_00047304(s32 arg0) {
-    ((Class_0005FCC0 *) (arg0 - 4))->Class_0005FCC0::~Class_0005FCC0();
-}
-
-void func_00047320(s32 arg0) {
-    _ZN14Class_0005FCC0D0Ev(arg0 - 4);
-}
 #endif

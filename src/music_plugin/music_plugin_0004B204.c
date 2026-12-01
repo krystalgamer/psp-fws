@@ -258,7 +258,6 @@ INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004CDDC);
 INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004CE58);
 
 Class_00060948::~Class_00060948() {
-    func_00001290((s32) ((u8 *) this + 0x4050));
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004CF60);
