@@ -2394,7 +2394,22 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00047290);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000473D0);
 
+#if FW_VERSION < 201
+int paf::MessageBox::HideDelete() {
+    s32 p = *(s32 *) ((u8 *) this + 0x90);
+
+    if (p != 0) {
+        ((paf::PhHandler *) p)->SetCallBack(0x100001, 0, 0);
+        if (*(u32 *) (*(u8 **) ((u8 *) this + 0x80) + 0x14) & 0x80) {
+            (*(paf::PhWidget **) ((u8 *) this + 0x90))->SetFocus(0, true);
+        }
+    }
+    func_000473D0(this);
+    return func_000451D8(this, this);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf10MessageBox10HideDeleteEv);
+#endif
 
 void func_00047530(struct Unk_func_00047530_0 *arg0, s32 arg1) {
     arg0->unkD8 = arg1;
@@ -3992,7 +4007,14 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000534E0);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0006A348);
 #endif
 
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhWidget14SetPos_ontimerERK4vec4PS0_);
+void paf::PhWidget::SetPos_ontimer(vec4 const &pos, paf::PhWidget *rel) {
+    if (rel != 0) {
+        *(vec4 *) ((u8 *) this + 0x220) = rel->GetPos(*(paf::PhWidget **) ((u8 *) this + 0x1CC), pos);
+    } else {
+        *(vec4 *) ((u8 *) this + 0x220) = pos;
+    }
+    func_00054270((s32) this, 1);
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhWidget6GetPosEPS0_RK4vec4);
 
