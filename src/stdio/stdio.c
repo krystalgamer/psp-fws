@@ -11,7 +11,37 @@
 #include "k1.h"
 #include "stdio_decls.h"
 
+#if FW_VERSION < 201
+void func_00000000(void *arg, s32 c) {
+    StdioPrintCtx *ctx = arg;
+
+    if (c == 0x200) {
+        ctx->len = 0;
+        return;
+    }
+    if (c == 0x201) {
+        if (ctx->len > 0) {
+            if (sceKernelDipsw(15) == 1)
+                sceKernelDebugWrite(ctx->fd, ctx->buf, ctx->len);
+            else
+                sceIoWrite(ctx->fd, ctx->buf, ctx->len);
+        }
+        return;
+    }
+    if (c == '\n')
+        func_00000000(ctx, '\r');
+    ctx->buf[++ctx->len - 1] = c;
+    if (ctx->len == 0x80) {
+        if (sceKernelDipsw(15) == 1)
+            sceKernelDebugWrite(ctx->fd, ctx->buf, ctx->len);
+        else
+            sceIoWrite(ctx->fd, ctx->buf, ctx->len);
+        ctx->len = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/stdio", func_00000000);
+#endif
 
 #if FW_VERSION >= 330
 INCLUDE_ASM("nonmatchings/stdio", func_00000190);
@@ -51,15 +81,47 @@ s32 func_00000718(void) {
 s32 func_00000724(void) {
     return 0x80020001;
 }
-#else
+#endif
+
+#if FW_VERSION < 201
+s32 fdprintf(s32 fd, const char *fmt, ...) {
+    StdioPrintCtx ctx;
+    va_list ap;
+
+    __builtin_va_start(ap, fmt);
+    ctx.fd = fd;
+    ctx.len = 0;
+    return prnt(func_00000000, &ctx, fmt, ap);
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 330
 INCLUDE_ASM("nonmatchings/stdio", fdprintf);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/stdio", func_0000014C);
+s32 func_0000014C(s32 fd, const char *fmt, va_list ap) {
+    StdioPrintCtx ctx;
+
+    ctx.fd = fd;
+    ctx.len = 0;
+    return prnt(func_00000000, &ctx, fmt, ap);
+}
 #endif
 
-#if FW_VERSION < 330
+#if FW_VERSION < 201
+s32 printf(const char *fmt, ...) {
+    StdioPrintCtx ctx;
+    va_list ap;
+
+    __builtin_va_start(ap, fmt);
+    ctx.fd = 1;
+    ctx.len = 0;
+    return prnt(func_00000000, &ctx, fmt, ap);
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 330
 INCLUDE_ASM("nonmatchings/stdio", printf);
 #endif
 
@@ -71,7 +133,39 @@ INCLUDE_ASM("nonmatchings/stdio", func_000001A4);
 INCLUDE_ASM("nonmatchings/stdio", func_000001E8);
 #endif
 
-#if FW_VERSION < 330
+#if FW_VERSION < 150
+s32 fdputc(s32 c, s32 fd) {
+    char ch = c;
+
+    switch ((s8)c) {
+    case '\n':
+        if (sceKernelDipsw(15) == 1)
+            sceKernelDebugWrite(fd, "\r\n", 2);
+        else
+            sceIoWrite(fd, "\r\n", 2);
+        D_00001194 = 0;
+        break;
+    case '\t':
+        if (sceKernelDipsw(15) == 1)
+            sceKernelDebugWrite(fd, "        ", 8 - (D_00001194 & 7));
+        else
+            sceIoWrite(fd, "        ", 8 - (D_00001194 & 7));
+        D_00001194 = (D_00001194 & ~7) + 8;
+        break;
+    default:
+        if (look_ctype_table(c) & 0x97)
+            D_00001194++;
+        if (sceKernelDipsw(15) == 1)
+            sceKernelDebugWrite(fd, &ch, 1);
+        else
+            sceIoWrite(fd, &ch, 1);
+        break;
+    }
+    return c;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 330
 INCLUDE_ASM("nonmatchings/stdio", fdputc);
 #endif
 
@@ -87,7 +181,25 @@ INCLUDE_ASM("nonmatchings/stdio", fdgets);
 void putchar(s32 arg0) {
     fdputc(arg0, 1);
 }
+#endif
 
+#if FW_VERSION < 152
+s32 fdputs(const char *s, s32 fd) {
+    s32 c;
+
+    if (s == NULL)
+#if FW_VERSION < 150
+        s = "<NULL>";
+#else
+        s = D_00000F8C;
+#endif
+    while ((c = *s++) != '\0')
+        fdputc(c, fd);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 330
 INCLUDE_ASM("nonmatchings/stdio", fdputs);
 #endif
 
@@ -99,9 +211,21 @@ INCLUDE_ASM("nonmatchings/stdio", puts);
 void puts(s32 arg0) {
     fdputs(arg0, 1);
 }
+
+s32 fdgetc(s32 fd) {
+    u8 c;
+    s32 ret;
+
+    if (D_00001190 != 0) {
+        if (sceIoRead(D_00001560, &c, 1) != 1)
+            return -1;
+    } else if (sceKernelDebugRead(fd, &c, 1) != 1)
+        return -1;
+    return c;
+}
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/stdio", fdgetc);
 #endif
 
@@ -203,12 +327,65 @@ INCLUDE_RODATA("nonmatchings/stdio", D_00001518);
 INCLUDE_RODATA("nonmatchings/stdio", D_0000152C);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION == 150
 INCLUDE_RODATA("nonmatchings/stdio", D_00000F8C);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/stdio", fdgets);
+char *fdgets(char *s, s32 fd) {
+    char *p = s;
+    s32 c;
+
+    for (;;) {
+        c = (s8)fdgetc(fd);
+        switch (c) {
+        case -1:
+            if (s == p) {
+                *p = '\0';
+                return NULL;
+            }
+            /* fall through */
+        case '\n':
+        case '\r':
+            if (sceKernelDebugEcho())
+                fdputc('\n', fd != 0 ? fd : 1);
+            *p = '\0';
+            return s;
+        case '\b':
+        case 0x7F:
+            if (s < p) {
+                p--;
+                if (sceKernelDebugEcho()) {
+                    fdputc('\b', fd != 0 ? fd : 1);
+                    fdputc(' ', fd != 0 ? fd : 1);
+                    fdputc('\b', fd != 0 ? fd : 1);
+                }
+            }
+            break;
+        case 0x16:
+            c = (s8)fdgetc(fd);
+            if (p >= s + 0x7D)
+                goto bell;
+            goto store;
+        case '\t':
+            c = ' ';
+            /* fall through */
+        default:
+            if ((look_ctype_table(c) & 0x97) && p < s + 0x7D) {
+                Kprintf("putc.c:%s:c 0x%x\n", __FUNCTION__, c);
+            store:
+                *p++ = c;
+                if (sceKernelDebugEcho())
+                    fdputc(c, fd != 0 ? fd : 1);
+            } else {
+            bell:
+                if (sceKernelDebugEcho())
+                    fdputc(7, fd != 0 ? fd : 1);
+            }
+            break;
+        }
+    }
+}
 #endif
 
 #if FW_VERSION < 201
@@ -222,7 +399,18 @@ void gets(s32 s) {
 
 INCLUDE_ASM("nonmatchings/stdio", func_000006A0);
 
-INCLUDE_ASM("nonmatchings/stdio", sceKernelStdioRead);
+s32 sceKernelStdioRead(s32 fd, void *buf, s32 size) {
+    Kprintf("sysservice.c:%s:(%d, buf, size %d)\n", __FUNCTION__, fd, size);
+    switch (fd) {
+    case 0:
+        return sceKernelUart4ReceiveBytesFix(0, buf, size);
+    case 1:
+    case 2:
+        return -1;
+    default:
+        return sceIoRead(fd - 3, buf, size);
+    }
+}
 #endif
 
 #if FW_VERSION < 150
@@ -249,7 +437,22 @@ void sceKernelStdioSendChar(s32 c) {
     sceKernelUart4SendCharFix(c);
 }
 
-INCLUDE_ASM("nonmatchings/stdio", sceKernelStdioWrite);
+s32 sceKernelStdioWrite(s32 fd, const void *buf, s32 size) {
+    s32 ret;
+
+    switch (fd) {
+    case 0:
+        return -1;
+    case 1:
+    case 2:
+        return sceKernelUart4SendBytesFix(fd, buf, size);
+    default:
+        Kprintf("%s: %d, buf 0x%x, size %d)\n", __FUNCTION__, fd, buf, size);
+        ret = sceIoWrite(fd - 3, buf, size);
+        Kprintf("sysservice.c:%s:rsize=%d\n", __FUNCTION__, ret);
+        return ret;
+    }
+}
 #endif
 
 #if FW_VERSION < 150

@@ -103,7 +103,35 @@ s32 sceKernelGetActiveDefaultExceptionHandler(void) {
 }
 #endif
 
-#if FW_VERSION < 150 || FW_VERSION >= 282
+#if FW_VERSION < 150
+s32 sceKernelReleaseDefaultExceptionHandler(SceExceptionHandler *func) {
+    s32 intr = func_00000A80();
+    u8 *actual = (u8 *)func + 8;
+    SceExceptionHandler *ex;
+    s32 found;
+
+    if ((char *)func != func_000006F8) {
+        ex = (SceExceptionHandler *)&ExcepManCB.defaultHdlr;
+        if (ex->next != NULL) {
+            do {
+                found = (u8 *)ex->next == actual;
+                if (found) {
+                    ex->next = ((SceExceptionHandler *)(actual - 8))->next;
+                    ((SceExceptionHandler *)(actual - 8))->next = NULL;
+                    func_00000470();
+                    func_00000AAC(intr);
+                    return 0;
+                }
+                ex = (SceExceptionHandler *)((u8 *)ex->next - 8);
+            } while (ex->next != NULL);
+        }
+    }
+    func_00000AAC(intr);
+    return 0x80020033;
+}
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/exceptionman", sceKernelReleaseDefaultExceptionHandler);
 #endif
 
@@ -240,7 +268,24 @@ s32 sceKernelRegisterNmiHandler(u32 no, void *func) {
 INCLUDE_ASM("nonmatchings/exceptionman", sceKernelRegisterNmiHandler);
 #endif
 
+#if FW_VERSION < 150 || FW_VERSION == 152
+s32 sceKernelReleaseNmiHandler(u32 nmino) {
+    s32 ret = 0;
+    s32 intr;
+
+    if (nmino >= 10)
+        return 0x89999999;
+    intr = func_00000A80();
+    if (g_nmiHandlers[nmino] != NULL)
+        ret = 0x80020068;
+    else
+        g_nmiHandlers[nmino] = NULL;
+    func_00000AAC(intr);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/exceptionman", sceKernelReleaseNmiHandler);
+#endif
 
 INCLUDE_ASM("nonmatchings/exceptionman", func_00000C80);
 
