@@ -116,7 +116,7 @@
   "func_000053D8": "u8 func_000053D8(void);",
   "func_000053E4": "u8 func_000053E4(void);",
   "func_000053F0": "u8 func_000053F0(void);",
-  "func_00005420": "u32 func_00005420(s32 arg0);",
+  "func_00005420": "u32 func_00005420(u32 lbn);",
   "func_00005674": "s32 func_00005674(SceUmdDrive *umd, SceUmdCdSpeedCmd *cmd);",
   "func_00005988": "s32 func_00005988(s32 unit);",
   "func_00005B20": "void func_00005B20(s32 arg0);",

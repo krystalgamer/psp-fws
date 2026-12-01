@@ -412,7 +412,7 @@ u8 func_000053CC(void);
 u8 func_000053D8(void);
 u8 func_000053E4(void);
 u8 func_000053F0(void);
-u32 func_00005420(s32 arg0);
+u32 func_00005420(u32 lbn);
 s32 func_00005674(SceUmdDrive *umd, SceUmdCdSpeedCmd *cmd);
 s32 func_00005988(s32 unit);
 void func_00005B20(s32 arg0);

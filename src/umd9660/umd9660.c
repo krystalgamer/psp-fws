@@ -2700,7 +2700,15 @@ s32 sceUmd9660_driver_44EF600C(void) {
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/umd9660", func_00005420);
+u32 func_00005420(u32 lbn) {
+    s32 off;
+
+    if ((u32)D_000083AC < lbn) {
+        off = lbn - D_000083AC - 1;
+        return D_000083D0 + off;
+    }
+    return D_000083C0 + lbn;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
