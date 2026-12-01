@@ -149,6 +149,7 @@ public:
     char *buf;
     s32 len;
     VStr &operator=(const VStr &o);
+    VStr &Append(const char *s, s32 n);
 };
 #endif
 
