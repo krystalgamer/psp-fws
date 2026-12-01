@@ -2209,7 +2209,26 @@ s32 func_00004AF0(SceRegIndexEntry *cat, const char *name)
         ret = 0x8008271E;
     return ret;
 }
+#endif
 
+#if FW_VERSION < 103
+s32 func_00004BE8(SceRegIndexEntry *cat, SceRegCatData *d, const char *name)
+{
+    SceRegKeyEntry *e = (SceRegKeyEntry *)((u8 *)d + d->numEntries * 32);
+
+    memset(e, 0, 0x20);
+    e->type = 1;
+    *(SceRegName26 *)e->name = *(const SceRegName26 *)name;
+    d->bitmap[d->numEntries / 8] |= 1 << (7 - d->numEntries % 8);
+    d->unk6--;
+    d->numEntries++;
+    d->numKeys++;
+    cat->numKeys++;
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/registry", func_00004BE8);
 #endif
 

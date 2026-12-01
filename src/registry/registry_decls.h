@@ -91,6 +91,11 @@ typedef struct __attribute__((packed)) SceRegKeyEntry {
     u32 value;          /* 0x1C: int value, or size (bits 0-15), blocks of 32 bytes (16-23), data offset / 32 (24-31) */
 } SceRegKeyEntry;
 
+/* key name as copied by struct assignment (26 bytes) */
+typedef struct {
+    char s[26];
+} SceRegName26;
+
 /* runtime state of an open category (pointed to by its index entry), unaligned */
 typedef struct __attribute__((packed)) SceRegOpenCat {
     u16 refCount;   /* 0x00 */
