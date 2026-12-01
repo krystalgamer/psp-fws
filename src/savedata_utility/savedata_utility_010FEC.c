@@ -1519,7 +1519,20 @@ VStr &VStr::operator=(const VStr &o) {
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000E098);
+VWStr &VWStr::Append(const u16 *s, s32 n) {
+    u16 *p = (u16 *) sce_paf_private_malloc2((this->len + n + 1) << 1);
+    s32 newLen = this->len + n;
+
+    sce_paf_private_memcpy(p, (void *) this->buf, this->len << 1);
+    sce_paf_private_memcpy(p + this->len, (void *) s, n << 1);
+    p[this->len + n] = 0;
+    if (this->buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    this->buf = p;
+    this->len = newLen;
+    return *this;
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_000155C8);
