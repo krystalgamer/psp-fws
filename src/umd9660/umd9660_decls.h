@@ -102,6 +102,20 @@ typedef struct {
 } SceUmd9660File;
 typedef char chk_SceUmd9660File[(sizeof(SceUmd9660File) == 0x60) ? 1 : -1];
 
+/* func_00003370 result (0x24 bytes): UMD structure / media info / capacity */
+typedef struct {
+    u8 unk0; /* 0x00: structure byte 4 & 0xF */
+    u8 unk1; /* 0x01: structure byte 4 >> 4 */
+    u8 unk2; /* 0x02: (structure byte 6 >> 4) & 1 */
+    u8 unk3; /* 0x03: structure byte 7 */
+    u8 pad4[2];
+    u16 unk6; /* 0x06: media info */
+    u8 pad8[0x10];
+    u32 unk18; /* 0x18: structure word 0x10 */
+    u8 pad1C[4];
+    u32 unk20; /* 0x20: capacity */
+} SceUmd9660MediaInfo;
+
 /* g_umd9660Mgr */
 typedef struct {
     SceUID semaId; /* 0x00: "SceUmd9660Mgr" */
@@ -346,6 +360,7 @@ s32 func_00002CE4();
 s32 func_00002F24(void *buf, SceUmdLbnParam *param);
 s32 func_00002FCC(SceUmdLbnParam *param, void *buf);
 s32 func_00003120(SceUmdLbnParam *param, void *buf);
+s32 func_00003370(SceUmd9660Drive *drive, SceUmd9660MediaInfo *info, u32 size);
 s32 func_000036C4();
 s32 func_000036D0(s32 arg0);
 s32 func_000037AC(SceUmd9660Drive *drive);
@@ -473,8 +488,10 @@ s32 sceUmd9660_driver_CAAFFE8D(void);
 s32 sceUmd9660_driver_DB1AC979(SceUmd9660Drive *drive);
 s32 sceUmd9660_driver_F42C0AEE(void);
 s32 sceUmdExecClearCacheInfoCmd(SceUmdDrive *umd, SceUmdClearCacheCmd *cmd);
+s32 sceUmdExecGetMediaInfoCmd(SceUmdDrive *umd, s32 size, void *buf);
 s32 sceUmdExecMechaStatCmd(SceUmdDrive *umd, SceSize size, void *buf);
 s32 sceUmdExecPrefetch10Cmd(SceUmdDrive *umd, SceUmdPrefetchCmd *cmd);
+s32 sceUmdExecReadCapacityCmd(s32 cmd, SceUmdDrive *umd, u32 size, void *buf);
 s32 sceUmdExecReadUMDStructureCmd(SceUmdDrive *umd, SceUmdReadStructureCmd *cmd, void *buf);
 s32 sceUmdExecReportCacheCmd(SceUmdDrive *umd, SceUmdReportCacheCmd *cmd, void *buf);
 s32 sceUmdExecReqSenseCmd(SceUmdDrive *umd, void *buf, SceSize size);
