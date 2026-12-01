@@ -874,6 +874,9 @@ s32 func_00009810(void);
 s32 func_00009900(SceWlanMac *mac, u32 dst, u32 src, u32 ctrl, u32 attr, s32 len);
 s32 func_00009FA8(SceWlanMac *mac, s32 cmd, u16 len, void *buf);
 s32 func_0000A4C8(s32 arg0, void *arg1, s32 arg2);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_0000A620(SceWlanMac *mac, s32 cmd, u16 len, void *buf);
+#endif
 void func_0000AB18(struct Unk_func_00008470_1 *arg0);
 s32 func_0000ABB4(SceWlanMac *mac, u8 *frame, s32 a, s32 b);
 void func_0000AC3C(void);

@@ -2149,7 +2149,22 @@ s32 func_00005FA8(SceWlanSoftc *sc, SceWlanKeyReq *in) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/wlan", func_00006278);
+s32 func_00006278(SceWlanSoftc *sc, s32 arg0, void *buf, u32 size) {
+    SceWlanMac *mac = sc->mac;
+    s32 ret = 0;
+
+    func_000022C0(sc);
+    if ((sc->flags & 0x800) == 0) {
+        ret = 0x80410D14;
+    } else if (mac->txLen < size) {
+        ret = 0x80410D13;
+    } else {
+        if (mac->gpSend != NULL)
+            mac->gpSend(mac, arg0, buf, size);
+    }
+    func_000022E4(sc);
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/wlan", func_00006338);
 #endif
