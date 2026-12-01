@@ -240,3 +240,6 @@ func_00112324 = 0x00154D0C; // type:func
 func_00153070 = 0x001537F0; // type:func
 func_001584DC = 0x00158C5C; // type:func
 func_0015D95C = 0x0015E0DC; // type:func
+func_000CC488 = 0x00120744; // type:func
+func_000CC554 = 0x00120810; // type:func
+func_0002D56C_h = 0x00029FB0; // type:func

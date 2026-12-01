@@ -132,13 +132,17 @@ INCLUDE_ASM("nonmatchings/paf_000C6CDC", sceCccUTF16toUTF8);
 
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", scePaf_B9383A25);
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 150
+INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000CC488);
+#else
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000C7E44);
 #endif
 
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", scePaf_F93D4E1F);
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 150
+INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000CC554);
+#else
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000C7EE0);
 #endif
 

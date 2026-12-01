@@ -23,3 +23,7 @@ s32 paf::PhPlane::WidgetType() {
 INCLUDE_ASM("nonmatchings/paf_0EDEDC", func_000EDF20);
 
 INCLUDE_ASM("nonmatchings/paf_0EDEDC", _ZN3paf7PhPlaneC1EPNS_8PhWidgetEPNS_8PhAppearE);
+
+#if FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_0EDEDC", func_000921EC);
+#endif

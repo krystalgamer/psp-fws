@@ -49,6 +49,10 @@ INCLUDE_ASM("nonmatchings/paf_015F14", func_000161B0);
 
 INCLUDE_ASM("nonmatchings/paf_015F14", func_00016360);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_015F14", func_000164D4);
+#endif
+
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/paf_015F14", func_00015CAC);
 #endif
