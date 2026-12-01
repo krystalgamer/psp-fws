@@ -75,6 +75,25 @@ public:
 #endif
 
 #ifdef __cplusplus
+extern "C++" {
+namespace paf {
+class MiconPointee {
+public:
+    void AddRef();
+};
+/* paf's smart pointer for MiconPointee-derived resources (layout from its AddRef/ctor) */
+template <class T> class MiconRCPtr {
+public:
+    MiconRCPtr(T *p = 0);
+    void AddRef();
+
+    T *ptr;
+};
+}
+}
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_0002A540 is data (vptr = label - 8 + 8) */
 class Class_0002A540 {
 public:
@@ -213,6 +232,18 @@ struct D_00030398_s {
 #define LAYOUT_330_P4 (4)
 #else
 #define LAYOUT_330_P4 0
+#endif
+
+#ifdef __cplusplus
+/* a paf::MiconPointee-derived resource held by paf::MiconRCPtr (real class unknown; AddRef func_000094E4) */
+class Mp_000094E4 : public paf::MiconPointee {
+};
+#endif
+
+#ifdef __cplusplus
+/* a paf::MiconPointee-derived resource held by paf::MiconRCPtr (real class unknown; AddRef func_00009514) */
+class Mp_00009514 : public paf::MiconPointee {
+};
 #endif
 
 #ifdef __cplusplus
@@ -634,6 +665,9 @@ typedef struct Class_0002B928 Class_0002B928;
 typedef struct FixedAlloc FixedAlloc;
 typedef struct Framework Framework;
 typedef struct MessageDialog MessageDialog;
+typedef struct MiconPointee MiconPointee;
+typedef struct Mp_000094E4 Mp_000094E4;
+typedef struct Mp_00009514 Mp_00009514;
 typedef struct PageManager PageManager;
 typedef struct PhHandler PhHandler;
 typedef struct PhList PhList;
@@ -661,6 +695,15 @@ struct Framework {
     void *vptr;
 };
 struct MessageDialog {
+    void *vptr;
+};
+struct MiconPointee {
+    void *vptr;
+};
+struct Mp_000094E4 {
+    void *vptr;
+};
+struct Mp_00009514 {
     void *vptr;
 };
 struct PageManager {
