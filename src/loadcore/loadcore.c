@@ -471,7 +471,31 @@ s32 func_00000B28(SceStubLibrary *list, SceStubLibrary *stub) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/loadcore", func_00000B58);
+void func_00000B58(SceResidentLibrary *lib, SceResidentLibraryEntryTable *ent) {
+    u32 *entryTable;
+    const char *libName;
+    u16 version, attribute, stubCount;
+    u8 len, vStubCount;
+    s32 once = 0;
+
+    lib->libEntryTable = ent;
+    entryTable = ent->entryTable;
+    libName = ent->libName;
+    version = ent->version;
+    attribute = ent->attribute;
+    len = ent->len;
+    vStubCount = ent->vStubCount;
+    do {
+        stubCount = ent->stubCount;
+        lib->entryTable = entryTable;
+        lib->libName = libName;
+        lib->version = version;
+        lib->attribute = attribute;
+        lib->len = len;
+    } while (once);
+    lib->vStubCount = vStubCount;
+    lib->stubCount = stubCount;
+}
 
 INCLUDE_ASM("nonmatchings/loadcore", func_00000B98);
 #endif
