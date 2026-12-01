@@ -154,7 +154,17 @@ INCLUDE_ASM("nonmatchings/wlan_00011160", func_00011650);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/wlan_00011160", func_000116A8);
+s32 func_000116A8(void *dev, s32 ms)
+{
+    u32 timeout = ms * 1000;
+    u32 outBits;
+    s32 *w = *(s32 **)((u8 *)dev + 0x7C);
+
+    if (sceKernelWaitEventFlag(w[0x34 / 4], 1, 1, &outBits, timeout != 0 ? &timeout : NULL) < 0)
+        return -1;
+    sceKernelClearEventFlag(w[0x34 / 4], ~1);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 282

@@ -111,7 +111,47 @@ s32 sceUtilityInit(void)
     sceKernelRegisterSysEventHandler(&D_00004F80);
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 sceUtilityInit(void)
+{
+    D_00005138_v150 = sceKernelCreateEventFlag("SceUtilityWorktime", 0x200, 0, NULL);
+    if (D_00005138_v150 < 0)
+        return 0x80000042;
+    D_000052D4 = sceKernelCreateEventFlag("SceUtilitySuspend", 0x200, 3, NULL);
+    if (D_000052D4 < 0)
+        return 0x80000042;
+    D_00005100 = 0;
+    D_00005104 = 0;
+    D_00005108 = 0;
+    D_0000510C = 0;
+    func_00002584();
+    sceKernelRegisterSysEventHandler(&D_00004FC0_v150);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceUtilityInit(void)
+{
+    D_00005138_v150 = sceKernelCreateEventFlag("SceUtilityWorktime", 0x200, 0, NULL);
+    if (D_00005138_v150 < 0)
+        return 0x80000042;
+    D_00005134_v150 = sceKernelCreateEventFlag("SceUtilitySuspend", 0x200, 3, NULL);
+    if (D_00005134_v150 < 0)
+        return 0x80000042;
+    D_00005100 = 0;
+    D_00005104 = 0;
+    D_00005144 = 0;
+    D_0000510C = 0;
+    D_0000514C = 0;
+    sceKernelRegisterSysEventHandler(&D_00004FC0_v150);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/utility", sceUtilityInit);
 #endif
 
@@ -123,16 +163,9 @@ s32 sceUtilityEnd(void) {
 }
 #endif
 
-#if FW_VERSION == 102 || FW_VERSION == 150
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 sceUtilityEnd(void) {
     sceKernelUnregisterSysEventHandler(&D_00004FC0_v150);
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 103
-s32 sceUtilityEnd(void) {
-    func_000046A4(&D_00004FC0_v150);
     return 0;
 }
 #endif
@@ -160,13 +193,6 @@ INCLUDE_ASM("nonmatchings/utility", func_00000780);
 
 s32 module_start(void) {
     sceUtilityInit();
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 152
-s32 sceUtilityEnd(void) {
-    sceKernelUnregisterSysEventHandler(&D_00004FC0_v152);
     return 0;
 }
 #endif
@@ -347,18 +373,117 @@ s32 func_000001B8(const char *path, s32 mpid)
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/utility", func_000001B8);
+s32 func_000001B8(const char *path, s32 mpid)
+{
+    s32 ret;
+    SceUID modid;
+    struct {
+        u32 size;
+        u32 mpidtext;
+        u32 mpiddata;
+        u32 flags;
+        u8 position;
+        u8 access;
+        u8 creserved[2];
+    } lopt;
+
+    lopt.size = 0x14;
+    lopt.mpidtext = mpid;
+    lopt.mpiddata = mpid;
+    lopt.position = 0;
+    lopt.access = 1;
+    modid = sceKernelLoadModule(path, 0, &lopt);
+    if (modid < 0)
+        return modid;
+    return modid;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/utility", func_000001E0);
+s32 func_000001E0(SceUID modid)
+{
+    s32 ret;
+    struct {
+        u32 size;
+        u32 mpidstack;
+        u32 stacksize;
+        s32 priority;
+        u32 attribute;
+    } sopt;
+    s32 status;
 
-INCLUDE_ASM("nonmatchings/utility", func_0000027C);
+    sopt.size = 0x14;
+    sopt.mpidstack = 5;
+    sopt.stacksize = 0x1000;
+    sopt.priority = ((struct { u8 pad[0x10]; s32 prio; } *)D_0000510C)->prio;
+    sopt.attribute = 0;
+    ret = sceKernelStartModule(modid, 0, NULL, &status, &sopt);
+    if (ret < 0)
+        return ret;
+    return ret;
+}
+
+s32 func_0000027C(const char *path, s32 mpid)
+{
+    SceUID modid;
+    s32 ret;
+
+    modid = func_000001B8(path, mpid);
+    if (modid < 0)
+        return modid;
+    ret = func_000001E0(modid);
+    if (ret < 0)
+        return ret;
+    return modid;
+}
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/utility", func_000001E4);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_000001E4(SceUID modid)
+{
+    s32 ret;
+    struct {
+        u32 size;
+        u32 mpidstack;
+        u32 stacksize;
+        s32 priority;
+        u32 attribute;
+    } sopt;
+    s32 status;
 
+    sopt.size = 0x14;
+    sopt.mpidstack = 5;
+    sopt.stacksize = 0x1000;
+    sopt.priority = ((struct { u8 pad[0x10]; s32 prio; } *)D_0000510C)->prio;
+    sopt.attribute = 0;
+    ret = sceKernelStartModule(modid, 0, NULL, &status, &sopt);
+    if (ret < 0)
+        return ret;
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 201
+INCLUDE_ASM("nonmatchings/utility", func_000001E4);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_00000280(const char *path, s32 mpid)
+{
+    SceUID modid;
+    s32 ret;
+
+    modid = func_000001B8(path, mpid);
+    if (modid < 0)
+        return modid;
+    ret = func_000001E4(modid);
+    if (ret < 0)
+        return ret;
+    return modid;
+}
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/utility", func_00000280);
 #endif
 
@@ -390,7 +515,35 @@ s32 func_000002AC(SceUID modid)
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_000002AC(SceUID modid)
+{
+    s32 ret;
+    s32 status;
+    struct {
+        u32 size;
+        u32 mpidstack;
+        u32 stacksize;
+        s32 priority;
+        u32 attribute;
+    } opt;
+
+    opt.size = 0x14;
+    opt.mpidstack = 5;
+    opt.stacksize = 0x1000;
+    opt.priority = ((struct { u8 pad[0x10]; s32 prio; } *)D_0000510C)->prio;
+    opt.attribute = 0;
+    ret = sceKernelStopModule(modid, 0, NULL, &status, &opt);
+    if (ret < 0)
+        return ret;
+    ret = sceKernelUnloadModule(modid);
+    if (ret < 0)
+        return ret;
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/utility", func_000002AC);
 #endif
 
@@ -412,7 +565,56 @@ s32 func_00000364(SceSize args, void *argp)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 func_00000364(SceSize args, void *argp)
+{
+    s32 ret;
+    s32 mpid;
+
+    sceKernelWaitEventFlag(D_000052D4, 3, 0x20, NULL, NULL);
+    sceKernelSetEventFlag(D_000052D4, 1);
+    mpid = 5;
+    D_000052F0 = func_0000027C("flash0:/vsh/module/chnnlsv.prx", 1);
+    D_000052F4 = func_000001B8("flash0:/vsh/module/heaparea2.prx", mpid);
+    D_00005300 = func_000001B8("flash0:/vsh/module/pafmini.prx", mpid);
+    ret = func_000001E0(D_000052F4);
+    ret = func_000001E0(D_00005300);
+    D_000052F8 = func_0000027C("flash0:/vsh/module/common_gui.prx", mpid);
+    D_000052FC = func_0000027C("flash0:/vsh/module/common_util.prx", mpid);
+    D_00005304 = func_0000027C("flash0:/vsh/module/dialogmain.prx", mpid);
+    sceKernelSetEventFlag(D_00005138_v150, 1);
+    sceKernelWaitEventFlag(D_00005138_v150, 2, 0x20, NULL, NULL);
+    sceKernelExitDeleteThread(0);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_00000364(SceSize args, void *argp)
+{
+    s32 ret;
+    s32 mpid;
+
+    sceKernelWaitEventFlag(D_00005134_v150, 3, 0x20, NULL, NULL);
+    sceKernelSetEventFlag(D_00005134_v150, 1);
+    sceKernelVolatileMemLock(0, NULL, NULL);
+    mpid = 5;
+    D_00005154 = func_00000280("flash0:/vsh/module/chnnlsv.prx", 1);
+    D_00005158 = func_000001B8("flash0:/vsh/module/heaparea2.prx", mpid);
+    D_00005164 = func_000001B8("flash0:/vsh/module/pafmini.prx", mpid);
+    ret = func_000001E4(D_00005158);
+    ret = func_000001E4(D_00005164);
+    D_0000515C = func_00000280("flash0:/vsh/module/common_gui.prx", mpid);
+    D_00005160 = func_00000280("flash0:/vsh/module/common_util.prx", mpid);
+    D_00005168 = func_00000280("flash0:/vsh/module/dialogmain.prx", mpid);
+    sceKernelSetEventFlag(D_00005138_v150, 1);
+    sceKernelWaitEventFlag(D_00005138_v150, 2, 0x20, NULL, NULL);
+    sceKernelExitDeleteThread(0);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/utility", func_00000364);
 #endif
 
@@ -605,9 +807,402 @@ s32 func_00000458(s32 type, void *param)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/utility", func_00000458);
+#if FW_VERSION == 102
+s32 func_00000458(s32 type, void *param)
+{
+    s32 thid;
+    u32 *p;
 
+    p = param;
+    if (D_00005104 != 0) {
+        return 0x80110001;
+    }
+    if (func_00001228(p, 0x30) == 0) {
+        return 0x80110002;
+    }
+    switch (type) {
+    case 3: {
+        struct { u32 size; u8 pad[0x40]; void *a; void *b; } *q;
+        if (p[0] < 0x50)
+            return 0x80110004;
+        q = p;
+        if (func_00001228(q, 0x50) == 0) {
+                return 0x80110002;
+        }
+        if (func_00001228(q->a, 1) == 0) {
+                return 0x80110002;
+        }
+        if (func_00001228(q->b, 4) == 0) {
+                return 0x80110002;
+        }
+        break;
+    }
+    case 4: {
+        u32 *q;
+        if (p[0] < 0x38)
+            return 0x80110004;
+        q = p;
+        if (func_00001228(q, 0x38) == 0) {
+                return 0x80110002;
+        }
+        break;
+    }
+    case 1: {
+        u32 *q;
+        if (p[0] < 0x5C8)
+            return 0x80110004;
+        q = p;
+        if (func_00001228(q, 0x5C8) == 0) {
+                return 0x80110002;
+        }
+        break;
+    }
+    case 2: {
+        u32 *q;
+        if (p[0] < 0x38)
+            return 0x80110004;
+        q = p;
+        if (func_00001228(q, 0x38) == 0) {
+                return 0x80110002;
+        }
+        break;
+    }
+    case 5: {
+        u32 *q;
+        if (p[0] < 0x23C)
+            return 0x80110004;
+        q = p;
+        if (func_00001228(q, 0x23C) == 0) {
+                return 0x80110002;
+        }
+        break;
+    }
+    case 6: {
+        u32 *q;
+        if (p[0] < 0x40)
+            return 0x80110004;
+        q = p;
+        if (func_00001228(q, 0x40) == 0) {
+                return 0x80110002;
+        }
+        break;
+    }
+    default:
+        return 0x80110003;
+    }
+    D_00005100 = type;
+    D_0000510C = (s32)p;
+    D_00005104 = 1;
+    D_00005308 = sceKernelCreateThread("SceUtilityInit", func_00000364,
+        ((struct { u8 pad[0x10]; s32 prio; } *)D_0000510C)->prio, 0x800, 0, NULL);
+    if (D_00005308 <= 0) {
+        thid = D_00005308;
+        D_00005308 = 0;
+        return thid;
+    }
+    {
+        s32 ret = sceKernelStartThread(D_00005308, 0, NULL);
+        if (ret != 0) {
+            s32 r = ret;
+            sceKernelDeleteThread(D_00005308);
+            D_00005308 = 0;
+            return ret;
+        }
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 103
+s32 func_00000458(s32 type, void *param)
+{
+    s32 thid;
+    u32 *p;
+
+    p = param;
+    if (D_00005104 != 0) {
+        return 0x80110001;
+    }
+    if (func_00001228(p, 0x30) == 0) {
+        return 0x80110002;
+    }
+    switch (type) {
+    case 3: {
+        struct { u32 size; u8 pad[0x40]; void *a; void *b; } *q;
+        if (p[0] < 0x50)
+            return 0x80110004;
+        q = p;
+        if (func_00001228(q, 0x50) == 0) {
+                return 0x80110002;
+        }
+        if (func_00001228(q->a, 1) == 0) {
+                return 0x80110002;
+        }
+        if (func_00001228(q->b, 4) == 0) {
+                return 0x80110002;
+        }
+        break;
+    }
+    case 4: {
+        u32 *q;
+        if (p[0] < 0x38)
+            return 0x80110004;
+        q = p;
+        if (func_00001228(q, 0x38) == 0) {
+                return 0x80110002;
+        }
+        break;
+    }
+    case 1: {
+        u32 *q;
+        if (p[0] < 0x5C8)
+            return 0x80110004;
+        q = p;
+        if (func_00001228(q, 0x5C8) == 0) {
+                return 0x80110002;
+        }
+        break;
+    }
+    case 2: {
+        u32 *q;
+        if (p[0] < 0x38)
+            return 0x80110004;
+        q = p;
+        if (func_00001228(q, 0x38) == 0) {
+                return 0x80110002;
+        }
+        break;
+    }
+    case 5: {
+        u32 *q;
+        if (p[0] < 0x23C)
+            return 0x80110004;
+        q = p;
+        if (func_00001228(q, 0x23C) == 0) {
+                return 0x80110002;
+        }
+        break;
+    }
+    case 6: {
+        u32 *q;
+        if (p[0] < 0x40)
+            return 0x80110004;
+        q = p;
+        if (func_00001228(q, 0x40) == 0) {
+                return 0x80110002;
+        }
+        break;
+    }
+    default:
+        return 0x80110003;
+    }
+    D_00005100 = type;
+    D_0000510C = (s32)p;
+    D_00005104 = 1;
+    D_00005318 = sceKernelCreateThread("SceUtilityInit", func_00000364,
+        ((struct { u8 pad[0x10]; s32 prio; } *)D_0000510C)->prio, 0x800, 0, NULL);
+    if (D_00005318 <= 0) {
+        thid = D_00005318;
+        D_00005318 = 0;
+        return thid;
+    }
+    {
+        s32 ret = sceKernelStartThread(D_00005318, 0, NULL);
+        if (ret != 0) {
+            s32 r = ret;
+            sceKernelDeleteThread(D_00005318);
+            D_00005318 = 0;
+            return ret;
+        }
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_00000458(s32 type, void *param)
+{
+    s32 thid;
+    u32 *p;
+    s32 ver;
+
+    p = param;
+    if (D_00005104 != 0)
+        return 0x80110001;
+    if (func_00001228(p, 0x30) == 0)
+        return 0x80110002;
+    switch (type) {
+    case 3: {
+        struct { u32 size; u8 pad[0x40]; void *a; void *b; } *q;
+        if (p[0] == 0x54) {
+            ver = 0x96;
+            q = p;
+            if (func_00001228(q, 0x54) == 0)
+                return 0x80110002;
+            if (func_00001228(q->a, 1) == 0)
+                return 0x80110002;
+            if (func_00001228(q->b, 4) == 0)
+                return 0x80110002;
+        } else if (p[0] == 0x50) {
+            ver = 0x67;
+            q = p;
+            if (func_00001228(q, 0x54) == 0)
+                return 0x80110002;
+            if (func_00001228(q->a, 1) == 0)
+                return 0x80110002;
+            if (func_00001228(q->b, 4) == 0)
+                return 0x80110002;
+        } else {
+            return 0x80110004;
+        }
+        break;
+    }
+    case 4: {
+        u32 *q;
+        if (p[0] != 0x38)
+            return 0x80110004;
+        ver = 0x67;
+        q = p;
+        if (func_00001228(q, 0x38) == 0)
+            return 0x80110002;
+        break;
+    }
+    case 1: {
+        u32 *q;
+        if (p[0] == 0x5DC) {
+            ver = 0x96;
+            q = p;
+            if (func_00001228(q, 0x5DC) == 0)
+                return 0x80110002;
+        } else if (p[0] == 0x5C8) {
+            ver = 0x67;
+            q = p;
+            if (func_00001228(q, 0x5C8) == 0)
+                return 0x80110002;
+        } else {
+            return 0x80110004;
+        }
+        break;
+    }
+    case 2: {
+        u32 *q;
+        if (p[0] != 0x38)
+            return 0x80110004;
+        ver = 0x67;
+        q = p;
+        if (func_00001228(q, 0x38) == 0)
+            return 0x80110002;
+        break;
+    }
+    case 5: {
+        u32 *q;
+        if (p[0] == 0x244) {
+            ver = 0x96;
+            q = p;
+            if (func_00001228(q, 0x244) == 0)
+                return 0x80110002;
+        } else if (p[0] == 0x23C) {
+            ver = 0x67;
+            q = p;
+            if (func_00001228(q, 0x23C) == 0)
+                return 0x80110002;
+        } else {
+            return 0x80110004;
+        }
+        break;
+    }
+    case 6: {
+        u32 *q;
+        if (p[0] != 0x40)
+            return 0x80110004;
+        ver = 0x67;
+        q = p;
+        if (func_00001228(q, 0x40) == 0)
+            return 0x80110002;
+        break;
+    }
+    default:
+        return 0x80110003;
+    }
+    D_00005100 = type;
+    D_0000510C = (s32)p;
+    D_0000514C = ver;
+    D_00005104 = 1;
+    D_0000516C = sceKernelCreateThread("SceUtilityInit", func_00000364,
+        ((struct { u8 pad[0x10]; s32 prio; } *)D_0000510C)->prio, 0x800, 0, NULL);
+    if (D_0000516C <= 0) {
+        thid = D_0000516C;
+        D_0000516C = 0;
+        return thid;
+    }
+    {
+        s32 ret = sceKernelStartThread(D_0000516C, 0, NULL);
+        if (ret != 0) {
+            s32 r = ret;
+            sceKernelDeleteThread(D_0000516C);
+            D_0000516C = 0;
+            return ret;
+        }
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 201
+INCLUDE_ASM("nonmatchings/utility", func_00000458);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 func_00000988(s32 arg0, s32 arg1)
+{
+    s32 intr;
+
+    sceKernelSetEventFlag(D_00005138_v150, 4);
+    sceKernelWaitEventFlag(D_00005138_v150, 8, 0x20, NULL, NULL);
+    sceKernelWaitThreadEnd(D_000050FC, NULL);
+    func_000002AC(D_00005304);
+    func_000002AC(D_000052FC);
+    func_000002AC(D_000052F8);
+    func_000002AC(D_00005300);
+    func_000002AC(D_000052F4);
+    func_000002AC(D_000052F0);
+    intr = sceKernelSuspendDispatchThread();
+    D_0000510C = 0;
+    D_00005104 = 0;
+    sceKernelResumeDispatchThread(intr);
+    sceKernelSetEventFlag(D_000052D4, 2);
+    sceKernelExitDeleteThread(0);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_00000988(s32 arg0, s32 arg1)
+{
+    s32 intr;
+
+    sceKernelSetEventFlag(D_00005138_v150, 4);
+    sceKernelWaitEventFlag(D_00005138_v150, 8, 0x20, NULL, NULL);
+    sceKernelWaitThreadEnd(D_000050FC, NULL);
+    func_000002AC(D_00005168);
+    func_000002AC(D_00005160);
+    func_000002AC(D_0000515C);
+    func_000002AC(D_00005164);
+    func_000002AC(D_00005158);
+    func_000002AC(D_00005154);
+    intr = sceKernelSuspendDispatchThread();
+    D_0000510C = 0;
+    D_0000514C = 0;
+    D_00005104 = 0;
+    sceKernelResumeDispatchThread(intr);
+    sceKernelVolatileMemUnlock(0);
+    sceKernelSetEventFlag(D_00005134_v150, 2);
+    sceKernelExitDeleteThread(0);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/utility", func_00000988);
 #endif
 
@@ -663,7 +1258,85 @@ s32 func_00000A78(s32 mode)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION == 102
+s32 func_00000A78(s32 mode)
+{
+    s32 ret;
+
+    if (D_00005100 != mode)
+        return 0x80110005;
+    if (D_00005104 != 3)
+        return 0x80110001;
+    D_00005308 = sceKernelCreateThread("SceUtilityShutdown", func_00000988, ((struct { u8 pad[0x10]; s32 prio; } *)D_0000510C)->prio, 0x800, 0, NULL);
+    if (D_00005308 <= 0) {
+        ret = D_00005308;
+        D_00005308 = 0;
+        return ret;
+    }
+    ret = sceKernelStartThread(D_00005308, 0, NULL);
+    if (ret != 0) {
+        sceKernelDeleteThread(D_00005308);
+        D_00005308 = 0;
+        return ret;
+    }
+    D_00005104 = 4;
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 103
+s32 func_00000A78(s32 mode)
+{
+    s32 ret;
+
+    if (D_00005100 != mode)
+        return 0x80110005;
+    if (D_00005104 != 3)
+        return 0x80110001;
+    D_00005318 = sceKernelCreateThread("SceUtilityShutdown", func_00000988, ((struct { u8 pad[0x10]; s32 prio; } *)D_0000510C)->prio, 0x800, 0, NULL);
+    if (D_00005318 <= 0) {
+        ret = D_00005318;
+        D_00005318 = 0;
+        return ret;
+    }
+    ret = sceKernelStartThread(D_00005318, 0, NULL);
+    if (ret != 0) {
+        sceKernelDeleteThread(D_00005318);
+        D_00005318 = 0;
+        return ret;
+    }
+    D_00005104 = 4;
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_00000A78(s32 mode)
+{
+    s32 ret;
+
+    if (D_00005100 != mode)
+        return 0x80110005;
+    if (D_00005104 != 3)
+        return 0x80110001;
+    D_0000516C = sceKernelCreateThread("SceUtilityShutdown", func_00000988, ((struct { u8 pad[0x10]; s32 prio; } *)D_0000510C)->prio, 0x800, 0, NULL);
+    if (D_0000516C <= 0) {
+        ret = D_0000516C;
+        D_0000516C = 0;
+        return ret;
+    }
+    ret = sceKernelStartThread(D_0000516C, 0, NULL);
+    if (ret != 0) {
+        sceKernelDeleteThread(D_0000516C);
+        D_0000516C = 0;
+        return ret;
+    }
+    D_00005104 = 4;
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/utility", func_00000A78);
 #endif
 
@@ -692,8 +1365,32 @@ s32 func_00000C08(s32 mode, s32 speed)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/utility", func_00000C08);
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 func_00000C08(s32 mode, s32 speed)
+{
+    D_00005110 = speed;
+    if (D_00005100 != mode)
+        return 0x80110005;
+    if (D_00005104 != 2)
+        return 0x80110001;
+    sceKernelSetEventFlag(D_00005138_v150, 0x10);
+    sceKernelWaitEventFlag(D_00005138_v150, 0x20, 0x20, NULL, NULL);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 250
+s32 func_00000C08(s32 mode, s32 speed)
+{
+    D_00005150 = speed;
+    if (D_00005100 != mode)
+        return 0x80110005;
+    if (D_00005104 != 2)
+        return 0x80110001;
+    sceKernelSetEventFlag(D_00005138_v150, 0x10);
+    sceKernelWaitEventFlag(D_00005138_v150, 0x20, 0x20, NULL, NULL);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -714,33 +1411,20 @@ s32 func_00000D08(s32 mode)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION >= 102 && FW_VERSION < 201
+s32 func_00000D08(s32 mode)
+{
+    if (D_00005100 != mode)
+        return 0x80110005;
+    return D_00005104;
+}
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/utility", func_00000D08);
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 250
-s32 sceUtility_private_17CB4D96(void) {
-    s32 sp0;
-
-    sp0 = func_000011D4();
-    sceKernelWaitEventFlag(D_00005138_v152, 1U, 0x20, NULL, NULL);
-    func_00001200(sp0);
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 103
-s32 sceUtility_private_17CB4D96(void) {
-    s32 sp0;
-
-    sp0 = func_000011D4();
-    func_000045D4(D_00005138_v150, 1U, 0x20, NULL, NULL);
-    func_00001200(sp0);
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 102 || FW_VERSION == 150
+#if FW_VERSION >= 102 && FW_VERSION < 250
 s32 sceUtility_private_17CB4D96(void) {
     s32 sp0;
 
@@ -749,20 +1433,7 @@ s32 sceUtility_private_17CB4D96(void) {
     func_00001200(sp0);
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 250
-s32 sceUtility_private_EE7AC503(void) {
-    s32 sp0;
-
-    sp0 = func_000011D4();
-    sceKernelSetEventFlag(D_00005138_v152, 2U);
-    func_00001200(sp0);
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 102 || FW_VERSION == 150
 s32 sceUtility_private_EE7AC503(void) {
     s32 sp0;
 
@@ -771,20 +1442,7 @@ s32 sceUtility_private_EE7AC503(void) {
     func_00001200(sp0);
     return 0;
 }
-#endif
 
-#if FW_VERSION == 103
-s32 sceUtility_private_EE7AC503(void) {
-    s32 sp0;
-
-    sp0 = func_000011D4();
-    func_000045C4(D_00005138_v150, 2U);
-    func_00001200(sp0);
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 102 || FW_VERSION == 150
 s32 sceUtility_private_5FF96ED3(void) {
     s32 sp0;
 
@@ -793,29 +1451,7 @@ s32 sceUtility_private_5FF96ED3(void) {
     func_00001200(sp0);
     return 0;
 }
-#endif
 
-#if FW_VERSION == 103
-s32 sceUtility_private_5FF96ED3(void) {
-    s32 sp0;
-
-    sp0 = func_000011D4();
-    func_000045D4(D_00005138_v150, 4U, 0x20, NULL, NULL);
-    func_00001200(sp0);
-    return 0;
-}
-
-s32 sceUtility_private_9C9DD5BC(void) {
-    s32 sp0;
-
-    sp0 = func_000011D4();
-    func_000045C4(D_00005138_v150, 8U);
-    func_00001200(sp0);
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 102 || FW_VERSION == 150
 s32 sceUtility_private_9C9DD5BC(void) {
     s32 sp0;
 
@@ -824,20 +1460,7 @@ s32 sceUtility_private_9C9DD5BC(void) {
     func_00001200(sp0);
     return 0;
 }
-#endif
 
-#if FW_VERSION == 103
-s32 sceUtility_private_4405BA38(void) {
-    s32 sp0;
-
-    sp0 = func_000011D4();
-    func_000045D4(D_00005138_v150, 0x10U, 0x20, NULL, NULL);
-    func_00001200(sp0);
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 102 || FW_VERSION == 150
 s32 sceUtility_private_4405BA38(void) {
     s32 sp0;
 
@@ -846,63 +1469,12 @@ s32 sceUtility_private_4405BA38(void) {
     func_00001200(sp0);
     return 0;
 }
-#endif
 
-#if FW_VERSION == 103
-s32 sceUtility_private_1DFA62EF(void) {
-    s32 sp0;
-
-    sp0 = func_000011D4();
-    func_000045C4(D_00005138_v150, 0x20U);
-    func_00001200(sp0);
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 102 || FW_VERSION == 150
 s32 sceUtility_private_1DFA62EF(void) {
     s32 sp0;
 
     sp0 = func_000011D4();
     sceKernelSetEventFlag(D_00005138_v150, 0x20U);
-    func_00001200(sp0);
-    return 0;
-}
-#endif
-
-#if FW_VERSION >= 152 && FW_VERSION < 250
-s32 sceUtility_private_5FF96ED3(void) {
-    s32 sp0;
-
-    sp0 = func_000011D4();
-    sceKernelWaitEventFlag(D_00005138_v152, 4U, 0x20, NULL, NULL);
-    func_00001200(sp0);
-    return 0;
-}
-
-s32 sceUtility_private_9C9DD5BC(void) {
-    s32 sp0;
-
-    sp0 = func_000011D4();
-    sceKernelSetEventFlag(D_00005138_v152, 8U);
-    func_00001200(sp0);
-    return 0;
-}
-
-s32 sceUtility_private_4405BA38(void) {
-    s32 sp0;
-
-    sp0 = func_000011D4();
-    sceKernelWaitEventFlag(D_00005138_v152, 0x10U, 0x20, NULL, NULL);
-    func_00001200(sp0);
-    return 0;
-}
-
-s32 sceUtility_private_1DFA62EF(void) {
-    s32 sp0;
-
-    sp0 = func_000011D4();
-    sceKernelSetEventFlag(D_00005138_v152, 0x20U);
     func_00001200(sp0);
     return 0;
 }
@@ -980,7 +1552,7 @@ s32 sceUtilityDialogSetThreadId(s32 thid)
 }
 #endif
 
-#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 s32 sceUtilityDialogLoadModule(const char *name, s32 flags, void *opt)
 {
     u32 k1;
@@ -1022,16 +1594,48 @@ s32 sceUtilityDialogLoadModule(const char *name, s32 flags, void *opt)
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/utility", sceUtilityDialogLoadModule);
-#endif
-
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/utility", sceUtilityDialogPowerLock);
+s32 sceUtilityDialogPowerLock(s32 type)
+{
+    u32 k1;
+    s32 ret;
 
-INCLUDE_ASM("nonmatchings/utility", sceUtilityDialogPowerUnlock);
+    k1 = func_000011D4();
+    ret = sceKernelPowerLock(type);
+    func_00001200(k1);
+    return ret;
+}
 
-INCLUDE_ASM("nonmatchings/utility", func_000011E4);
+s32 sceUtilityDialogPowerUnlock(s32 type)
+{
+    u32 k1;
+    s32 ret;
+
+    k1 = func_000011D4();
+    ret = sceKernelPowerUnlock(type);
+    func_00001200(k1);
+    return ret;
+}
+
+s32 func_000011E4(s32 ev_id, char *ev_name, void *param, s32 *result)
+{
+    switch (ev_id) {
+    case 0x400:
+        sceKernelClearEventFlag(D_000052D4, ~1);
+        D_00005108 = 1;
+        break;
+    case 0x402:
+        if (sceKernelPollEventFlag(D_000052D4, 2, 0, NULL) != 0x800201AF) {
+            D_00005108 = 0;
+            return 0;
+        }
+        return -1;
+    case 0x100002:
+        sceKernelSetEventFlag(D_000052D4, 1);
+        break;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 201
@@ -1061,14 +1665,50 @@ INCLUDE_ASM("nonmatchings/utility", sceUtilityDialogLoadModule);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/utility", sceUtilityDialogPowerLock);
+s32 sceUtilityDialogPowerLock(s32 type)
+{
+    u32 k1;
+    s32 ret;
 
-INCLUDE_ASM("nonmatchings/utility", sceUtilityDialogPowerUnlock);
+    k1 = func_000011D4();
+    ret = sceKernelPowerLock(type);
+    func_00001200(k1);
+    return ret;
+}
 
-INCLUDE_ASM("nonmatchings/utility", func_000013BC);
+s32 sceUtilityDialogPowerUnlock(s32 type)
+{
+    u32 k1;
+    s32 ret;
+
+    k1 = func_000011D4();
+    ret = sceKernelPowerUnlock(type);
+    func_00001200(k1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_000013BC(s32 ev_id, char *ev_name, void *param, s32 *result)
+{
+    switch (ev_id) {
+    case 0x20F:
+        sceKernelClearEventFlag(D_00005134_v150, ~1);
+        D_00005144 = 1;
+        sceKernelWaitEventFlag(D_00005134_v150, 2, 0, NULL, NULL);
+        D_00005144 = 0;
+        break;
+    case 0x100002:
+        sceKernelSetEventFlag(D_00005134_v150, 1);
+        break;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 201
+INCLUDE_ASM("nonmatchings/utility", func_000013BC);
+
 u32 func_000011D4(void)
 {
     u32 oldK1;
@@ -2601,13 +3241,49 @@ s32 sceUtilityGameSharingGetStatus(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/utility", sceNetplayDialogInitStart);
+s32 sceNetplayDialogInitStart(void *param)
+{
+    u32 k1;
+    s32 ret;
 
-INCLUDE_ASM("nonmatchings/utility", sceNetplayDialogShutdownStart);
+    k1 = func_00001AD0();
+    ret = func_00000458(3, param);
+    func_00001AFC(k1);
+    return ret;
+}
 
-INCLUDE_ASM("nonmatchings/utility", sceNetplayDialogUpdate);
+s32 sceNetplayDialogShutdownStart(void)
+{
+    u32 k1;
+    s32 ret;
 
-INCLUDE_ASM("nonmatchings/utility", sceNetplayDialogGetStatus);
+    k1 = func_00001AD0();
+    ret = func_00000A78(3);
+    func_00001AFC(k1);
+    return ret;
+}
+
+s32 sceNetplayDialogUpdate(s32 speed)
+{
+    u32 k1;
+    s32 ret;
+
+    k1 = func_00001AD0();
+    ret = func_00000C08(3, speed);
+    func_00001AFC(k1);
+    return ret;
+}
+
+s32 sceNetplayDialogGetStatus(void)
+{
+    u32 k1;
+    s32 ret;
+
+    k1 = func_00001AD0();
+    ret = func_00000D08(3);
+    func_00001AFC(k1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -3761,7 +4437,50 @@ s32 sceUtilityGetSystemParamInt(s32 id, s32 *value)
     func_00002494(k1);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 250
+s32 sceUtilityGetSystemParamInt(s32 id, s32 *value)
+{
+    s32 ret;
+    u32 k1;
+
+    k1 = func_00002468();
+    switch (id) {
+    case 2:
+        ret = func_00001EA4(D_00004C74, D_00004C8C, value);
+        break;
+    case 3:
+        ret = func_00001EA4(D_0000782C, D_00007848, value);
+        break;
+    case 4:
+        ret = func_00001EA4("/CONFIG/DATE", "date_format", value);
+        break;
+    case 5:
+        ret = func_00001EA4("/CONFIG/DATE", "time_format", value);
+        break;
+    case 6:
+        ret = func_00001EA4("/CONFIG/DATE", "time_zone_offset", value);
+        break;
+    case 7:
+        ret = func_00001EA4("/CONFIG/DATE", "summer_time", value);
+        break;
+    case 8:
+        ret = func_00001EA4("/CONFIG/SYSTEM/XMB", "language", value);
+        break;
+    case 9:
+        ret = func_00001EA4("/CONFIG/SYSTEM/XMB", "button_assign", value);
+        break;
+    default:
+        ret = 0x80110103;
+        break;
+    }
+    func_00002494(k1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/utility", sceUtilityGetSystemParamInt);
 #endif
 
@@ -3852,7 +4571,67 @@ s32 func_00001EA4(const char *path, const char *name, s32 *value)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/utility", func_00001EA4);
+s32 func_00001EA4(const char *path, const char *name, s32 *value)
+{
+    s32 ret;
+    struct {
+        u32 regtype;
+        char name[256];
+        u32 namelen;
+        u32 unk2;
+        u32 unk3;
+    } param;
+    s32 h;
+    s32 hc;
+    u32 keyhd;
+    s32 type;
+    s32 size;
+
+    memset(&param, 0, sizeof(param));
+    param.regtype = 1;
+    param.unk2 = 1;
+    param.unk3 = 1;
+    ret = sceRegOpenRegistry(&param, 2, &h);
+    if (ret != 0) {
+        ((void (*)(const char *, ...))Kprintf)(D_00007914, ret);
+        return ret;
+    }
+    ret = sceRegOpenCategory(h, path, 2, &hc);
+    if (ret != 0) {
+        sceRegCloseRegistry(h);
+        return ret;
+    }
+    ret = sceRegGetKeyInfo(hc, name, &keyhd, &type, &size);
+    if (ret != 0) {
+        sceRegCloseCategory(hc);
+        sceRegCloseRegistry(h);
+        return ret;
+    }
+    if (type != 2) {
+        sceRegCloseCategory(hc);
+        sceRegCloseRegistry(h);
+        return 0x80110101;
+    }
+    if (size != 4) {
+        sceRegCloseCategory(hc);
+        sceRegCloseRegistry(h);
+        return 0x80110102;
+    }
+    if (func_000024BC(value, 4) == 0) {
+        sceRegCloseCategory(hc);
+        sceRegCloseRegistry(h);
+        return 0x80110002;
+    }
+    ret = sceRegGetKeyValue(hc, keyhd, value, 4);
+    if (ret != 0) {
+        sceRegCloseCategory(hc);
+        sceRegCloseRegistry(h);
+        return ret;
+    }
+    sceRegCloseCategory(hc);
+    sceRegCloseRegistry(h);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 282
@@ -3960,7 +4739,71 @@ s32 func_000020C0(const char *path, const char *name, char *buf, u32 size)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/utility", func_000020C0);
+s32 func_000020C0(const char *path, const char *name, char *buf, u32 size)
+{
+    s32 ret;
+    struct {
+        u32 regtype;
+        char name[256];
+        u32 namelen;
+        u32 unk2;
+        u32 unk3;
+    } param;
+    s32 h;
+    s32 hc;
+    u32 keyhd;
+    s32 type;
+    u32 ksize;
+
+    memset(&param, 0, sizeof(param));
+    param.regtype = 1;
+    param.unk2 = 1;
+    param.unk3 = 1;
+    ret = sceRegOpenRegistry(&param, 2, &h);
+    if (ret != 0) {
+        ((void (*)(const char *, ...))Kprintf)(D_00007914, ret);
+        return ret;
+    }
+    ret = sceRegOpenCategory(h, path, 2, &hc);
+    if (ret != 0) {
+        sceRegCloseRegistry(h);
+        return ret;
+    }
+    ret = sceRegGetKeyInfo(hc, name, &keyhd, &type, &ksize);
+    if (ret != 0) {
+        sceRegCloseCategory(hc);
+        sceRegCloseRegistry(h);
+        return ret;
+    }
+    if (type != 3) {
+        sceRegCloseCategory(hc);
+        sceRegCloseRegistry(h);
+        return 0x80110101;
+    }
+    if (ksize > size) {
+        sceRegCloseCategory(hc);
+        sceRegCloseRegistry(h);
+        return 0x80110102;
+    }
+    if (func_000024BC(buf, size) == 0) {
+        sceRegCloseCategory(hc);
+        sceRegCloseRegistry(h);
+        return 0x80110002;
+    }
+    ret = sceRegGetKeyValue(hc, keyhd, buf, size);
+    if (ret != 0) {
+        sceRegCloseCategory(hc);
+        sceRegCloseRegistry(h);
+        return ret;
+    }
+    if (buf[ksize - 1] != '\0') {
+        ((void (*)(const char *, ...))Kprintf)("registry entry is not terminated correctly.\n");
+        buf[ksize - 1] = '\0';
+    }
+    sceRegCloseCategory(hc);
+    sceRegCloseRegistry(h);
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 250
@@ -4049,7 +4892,24 @@ const char D_00004DE4[] = "time_format";
 const char D_00004DF0[] = "date_format";
 const char D_00004DFC[] = "summer_time";
 const char D_00004E08[] = "time_zone_offset";
+#endif
 
+#if FW_VERSION == 103
+const char D_00004F98[] = "couldn't open registry - 0x%x\n";
+const char D_00004FB8[] = "/CONFIG/DATE";
+const char D_00004FC8_v103[] = "time_format";
+const char D_00004FD4_v103[] = "date_format";
+const char D_00004FE0_v103[] = "summer_time";
+const char D_00004FEC_v103[] = "time_zone_offset";
+#define D_00004DB4 D_00004F98
+#define D_00004DD4 D_00004FB8
+#define D_00004DE4 D_00004FC8_v103
+#define D_00004DF0 D_00004FD4_v103
+#define D_00004DFC D_00004FE0_v103
+#define D_00004E08 D_00004FEC_v103
+#endif
+
+#if FW_VERSION < 150
 s32 func_0000277C(s32 hd, const char *name, s32 *out);
 
 s32 func_00002584(void)
@@ -4105,13 +4965,22 @@ s32 func_00002584(void)
     }
     sceRegCloseCategory(hc);
     sceRegCloseRegistry(h);
+#if FW_VERSION < 103
     ret = sceRtcSetConf(datefmt, timefmt, tz, summer);
+#else
+    ret = sceRtcSetConf(datefmt, timefmt, tz, summer * 60);
+#endif
     return ret;
 }
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/utility", func_00002584);
+#undef D_00004DB4
+#undef D_00004DD4
+#undef D_00004DE4
+#undef D_00004DF0
+#undef D_00004DFC
+#undef D_00004E08
 #endif
 
 #if FW_VERSION < 150

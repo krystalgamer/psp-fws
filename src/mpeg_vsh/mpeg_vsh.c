@@ -199,7 +199,26 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00000B80);
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 271)
 INCLUDE_RODATA("nonmatchings/mpeg_vsh", D_00007A30);
 
+#if FW_VERSION < 150
+const char D_00007A68[] = "SceMpegLibmpeg";
+const char D_00007A78[] = "SceMpegDmacpDemuxCh";
+const char D_00007A8C[] = "SceMpegAvc";
+const char D_00007A98[] = "SceMpegAtrac";
+
+s32 sceMpegInit(void)
+{
+	if (func_00005CC4(1, 1, (void *)D_00007A68, &D_00007F0C) != 0)
+		return 0x80618006;
+	if (func_00005CC4(1, 1, (void *)D_00007A8C, &D_00007F04) != 0)
+		return 0x80618006;
+	if (func_00005CC4(1, 1, (void *)D_00007A98, &D_00007F08) != 0)
+		return 0x80618006;
+	func_0000572C();
+	return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegInit);
+#endif
 #endif
 
 #if FW_VERSION < 201
@@ -1367,9 +1386,34 @@ s32 sceMpegFreeAvcEsBuf(void * _p0, s32 _p1)
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegFreeAvcEsBuf);
 #endif
 
-#if FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegQueryAtracEsSize);
+#if FW_VERSION < 201
+s32 sceMpegQueryAtracEsSize(void *_p0, void *_p1, void *_p2)
+{
+	SceMpeg *mp = (SceMpeg *)_p0;
+	s32 *esSize = (s32 *)_p1;
+	s32 *outSize = (s32 *)_p2;
+	MpegSys *sys = mp->sys;
+	int ret;
 
+	ret = func_00001FC8((s32 *)mp);
+	if (ret != 0)
+		return ret;
+	if (sys->mode == 3) {
+		*esSize = 0x1040;
+		*outSize = 0x8000;
+	} else {
+		*esSize = 0x840;
+		*outSize = 0x2000;
+	}
+	return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegQueryAtracEsSize);
+#endif
+
+#if FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpeg_988E9E12);
 #endif
 

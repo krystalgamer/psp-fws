@@ -256,7 +256,7 @@ func_00004220 = 0x0000421C; // type:func rom:0x429C
 func_00004318 = 0x00004314; // type:func rom:0x4394
 func_0000436C = 0x00004368; // type:func rom:0x43E8
 func_000043F4 = 0x000043F0; // type:func rom:0x4470
-D_00004FC0_v152 = 0x00004FC0; // rom:0x5040
-D_00005134_v152 = 0x00005134;
-D_00005138_v152 = 0x00005138;
+D_00004FC0_v150 = 0x00004FC0; // rom:0x5040
+D_00005134_v150 = 0x00005134;
+D_00005138_v150 = 0x00005138;
 // shared names (tools/add_version.py) end

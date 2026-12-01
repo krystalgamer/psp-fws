@@ -91,7 +91,6 @@ extern char D_00004C8C[];
 extern s32 D_00004F80;
 extern UtilRegEntry D_00004FC0[];
 extern s32 D_00004FC0_v150;
-extern s32 D_00004FC0_v152;
 extern UtilRegEntry D_00004FC4[];
 extern UtilRegEntryName D_00004FC8[];
 extern s32 D_00004FCC;
@@ -181,12 +180,28 @@ extern s32 D_00005124;
 extern s32 D_00005128;
 extern s32 D_0000512C;
 extern s32 D_00005134;
+extern s32 D_00005134_v150;
 extern s32 D_00005138;
 extern s32 D_00005138_v150;
-extern s32 D_00005138_v152;
 extern s32 D_00005144;
 extern s32 D_0000514C;
 extern s32 D_00005150;
+extern s32 D_00005154;
+extern s32 D_00005158;
+extern s32 D_0000515C;
+extern s32 D_00005160;
+extern s32 D_00005164;
+extern s32 D_00005168;
+extern s32 D_0000516C;
+extern s32 D_000052D4;
+extern s32 D_000052F0;
+extern s32 D_000052F4;
+extern s32 D_000052F8;
+extern s32 D_000052FC;
+extern s32 D_00005300;
+extern s32 D_00005304;
+extern s32 D_00005308;
+extern s32 D_00005318;
 extern s32 D_00006980;
 extern s32 D_00006C20;
 extern s32 D_00006C28;
@@ -326,9 +341,6 @@ s32 func_000041CC(void *arg0);
 s32 func_000041EC(void);
 s32 func_000043D8(s32, s32, s32);
 s32 func_000044D4(s32, s32, s32);
-s32 func_000045C4(s32, u32);
-s32 func_000045D4(s32, u32, s32, void *, void *);
-M2C_UNK func_000046A4(M2C_UNK *);
 s32 func_000046B8(s32);
 s32 func_0000470C(s32);
 s32 func_000048D4(s32, s32, s32);
@@ -383,13 +395,31 @@ s32 sceKernelSignalSema(s32, s32);
 s32 sceKernelStopModule(s32, u32, void *, void *, void *);
 s32 sceKernelUnloadModule(s32);
 M2C_UNK sceKernelUnregisterSysEventHandler(M2C_UNK *);
+s32 sceKernelVolatileMemLock(s32 unk, void **ptr, s32 *size);
+s32 sceKernelVolatileMemUnlock(s32 unk);
 s32 sceKernelWaitEventFlag(s32, u32, s32, void *, void *);
 s32 sceKernelWaitSema(s32, s32, void *);
 s32 sceKernelWaitThreadEnd(s32, void *);
+#if FW_VERSION < 250
+s32 sceNetplayDialogGetStatus(void);
+#else
 void sceNetplayDialogGetStatus(void);
+#endif
+#if FW_VERSION < 250
+s32 sceNetplayDialogInitStart(void *param);
+#else
 void sceNetplayDialogInitStart(void);
+#endif
+#if FW_VERSION < 250
+s32 sceNetplayDialogShutdownStart(void);
+#else
 void sceNetplayDialogShutdownStart(void);
+#endif
+#if FW_VERSION < 250
+s32 sceNetplayDialogUpdate(s32 speed);
+#else
 void sceNetplayDialogUpdate(void);
+#endif
 #if FW_VERSION == 352
 s32 sceRegCloseCategory(u32);
 #endif

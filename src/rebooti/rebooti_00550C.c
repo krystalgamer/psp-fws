@@ -10,7 +10,22 @@ INCLUDE_RODATA("nonmatchings/rebooti_00550C", D_00013634);
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_00005AF8);
 
-INCLUDE_ASM("nonmatchings/rebooti_00550C", func_00005EE0);
+s32 func_00005EE0(void)
+{
+    SceRebootFsDesc desc = D_0001388C;
+    s32 ret;
+
+    if (D_00015494 & 1)
+        return 0;
+    ret = func_0000CF24();
+    if (ret != 0)
+        return ret;
+    ret = func_00005AF8(4, &desc);
+    if (ret != 0)
+        return ret;
+    D_00015494 |= 1;
+    return 0;
+}
 
 INCLUDE_RODATA("nonmatchings/rebooti_00550C", D_00013864);
 
@@ -34,7 +49,23 @@ INCLUDE_RODATA("nonmatchings/rebooti_00550C", D_000138B4);
 
 INCLUDE_RODATA("nonmatchings/rebooti_00550C", D_000138BC);
 
-INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000611C);
+s32 func_0000611C(void)
+{
+    SceRebootFsDesc desc = D_000138BC;
+    s32 ret;
+
+    ret = func_0000CE94();
+    if (ret < 0) {
+        Kprintf("lfatfs.c:%s:register failed\n", "sceLfatfsEntry");
+        return ret;
+    }
+    ret = func_00005AF8(2, &desc);
+    if (ret < 0) {
+        Kprintf("fatfs failed\n");
+        return ret;
+    }
+    return ret;
+}
 
 s32 func_000061BC(void) {
     return 0;
@@ -79,7 +110,12 @@ s32 func_00006290(s32 a0, s32 a1) {
     return func_000069D4(D_000165D0, a0, a1, 0);
 }
 
-INCLUDE_ASM("nonmatchings/rebooti_00550C", func_000062D0);
+s64 func_000062D0(SceOff off, s32 whence)
+{
+    if (!(D_00015494 & 4))
+        return -1;
+    return func_0000734C(D_000165C0, (s32)off, whence);
+}
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_00006324);
 
@@ -321,7 +357,28 @@ INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000870C);
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_000088A0);
 
-INCLUDE_ASM("nonmatchings/rebooti_00550C", func_000089A4);
+s32 func_000089A4(UFatUnit *unit, s32 sector, s32 offset, u8 *buf, s32 size) {
+    s32 n, ret;
+
+    if (unit->bytesPerSector != 0x200) {
+        return buf_read(unit, (sector << unit->sectorShift) + offset, buf, size);
+    }
+    sector += offset >> 9;
+    offset &= 0x1FF;
+    while (size > 0) {
+        n = rb_imin(size, 0x200 - offset);
+        ret = func_0000ADC8(unit, sector);
+        if (ret < 0) {
+            return ret;
+        }
+        bcopy(unit->sectorBuf + offset, buf, n);
+        sector++;
+        offset = 0;
+        buf += n;
+        size -= n;
+    }
+    return size;
+}
 
 s32 func_00008A98(UFatUnit *unit, u32 cluster) {
     u32 next;
@@ -544,9 +601,35 @@ s32 func_0000C8B0(LFlashDev *dev) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000C900);
+s32 func_0000C900(void)
+{
+    s32 ret = func_0000CA8C(0, 0, 0, 0);
 
-INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000C990);
+    if (ret < 0) {
+        if (ret == 0x80010013)
+            goto out;
+        if (ret == 0x80010016)
+            goto out;
+        Kprintf("lflash.c:%s:failed: res = 0x%x\n", "test_open", ret);
+        Kprintf(D_00013E68, D_00013E88, "test_open", 0x919);
+        for (;;)
+            ;
+    }
+out:
+    return ret;
+}
+
+void func_0000C990(void)
+{
+    s32 ret = func_0000CADC(0);
+
+    if (ret < 0) {
+        Kprintf(D_00013F98, "test_close", ret);
+        Kprintf(D_00013E68, D_00013E88, "test_close", 0x928);
+        for (;;)
+            ;
+    }
+}
 
 INCLUDE_RODATA("nonmatchings/rebooti_00550C", D_00013F98);
 
@@ -582,7 +665,17 @@ INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000CADC);
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000CBD8);
 
-INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000CCCC);
+void func_0000CCCC(void)
+{
+    s32 i;
+
+    D_000165EC = 0;
+    D_0001BD10[0].next = NULL;
+    for (i = 1; i < 0x1000; i++)
+        D_0001BD10[i].next = &D_0001BD10[i - 1];
+    D_000165EC = 0x1000 - 1;
+    D_000165E8 = &D_0001BD10[0x1000 - 1];
+}
 
 INCLUDE_RODATA("nonmatchings/rebooti_00550C", D_0001406C);
 
@@ -592,9 +685,34 @@ INCLUDE_RODATA("nonmatchings/rebooti_00550C", D_000140A4);
 
 INCLUDE_RODATA("nonmatchings/rebooti_00550C", D_000140C4);
 
-INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000CD24);
+LFlashFreeBlock *func_0000CD24(void)
+{
+    LFlashFreeBlock *ret = D_000165E8;
 
-INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000CD88);
+    if (ret != NULL) {
+        D_000165E8 = ret->next;
+        D_000165EC--;
+        ret->next = NULL;
+        return ret;
+    }
+    Kprintf(D_0001406C, D_00014094);
+    return NULL;
+}
+
+LFlashFreeBlock *func_0000CD88(LFlashFreeBlock *b)
+{
+    LFlashFreeBlock *ret;
+
+    if (b >= &D_0001BD10[0] && b < &D_0001BD10[0x1000]) {
+        b->next = D_000165E8;
+        D_000165EC++;
+        ret = (D_000165E8 = b);
+    } else {
+        Kprintf(D_000140A4, D_000140C4);
+        ret = D_000165E8;
+    }
+    return ret;
+}
 
 s32 func_0000CE0C(s32 arg0) {
     static const char str1[] = "lflash.c:%s:(mode %d)\n";
@@ -756,7 +874,25 @@ INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000E748);
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000E880);
 
-INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000E95C);
+s32 func_0000E95C(SceIoIob *iob, u32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen)
+{
+    LFlashPart *part = iob->i_private;
+    LFlashDev *dev = &D_0001B9B8;
+    LFlashDevInfo *info = outdata;
+
+    if (cmd != 0x3D001)
+        return 0x80010016;
+    if ((u32)outlen < 0x44)
+        return 0x80010016;
+    if (info == NULL)
+        return 0x80010016;
+    sceBzero(info, 0x44);
+    info->unk10 = part->unk4;
+    info->unk14 = part->unkC;
+    info->unk18 = dev->pageSize;
+    info->unk1C = dev->pageShift;
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000EA00);
 
@@ -1123,9 +1259,39 @@ INCLUDE_ASM("nonmatchings/rebooti_00550C", func_000113BC);
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_000114C8);
 
-INCLUDE_ASM("nonmatchings/rebooti_00550C", func_000115B4);
+s32 func_000115B4(void)
+{
+    s32 n = 0;
+    s32 i;
+    s32 ret;
 
-INCLUDE_ASM("nonmatchings/rebooti_00550C", func_00011648);
+    for (i = 0; i < (s32)D_00016CF4.totalBlocks; i++) {
+        ret = func_00011648(i * D_00016CF4.pagesPerBlock);
+        if (ret == 1)
+            n++;
+        if (ret < 0)
+            return ret;
+    }
+    return n;
+}
+
+s32 func_00011648(u32 ppn)
+{
+    s32 bad = 0;
+    u8 *spare = D_00016CE4;
+    s32 ret;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        ret = sceNandReadPagesRawAll(ppn, D_00016AE4, D_00016CE4, 1);
+        if (ret >= 0) {
+            if (spare[5] != 0xFF)
+                bad = 1;
+            return bad != 0;
+        }
+    }
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_000116E4);
 

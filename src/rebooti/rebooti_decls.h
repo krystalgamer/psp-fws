@@ -43,6 +43,34 @@ struct Unk_func_00007EF0_0 {
     s32 unk10;
 };
 
+static inline s32 rb_imin(s32 a, s32 b) { return (a < b) ? a : b; }
+
+typedef struct LFlashFreeBlock {
+    s32 unk0;
+    struct LFlashFreeBlock *next;
+    s32 unk8;
+} LFlashFreeBlock;
+
+typedef struct LFlashPart LFlashPart;
+
+struct LFlashPart {
+    u8 pad0[0x4];
+    u32 unk4; 
+    u8 pad8[0x4];
+    u32 unkC; 
+};
+typedef struct LFlashDevInfo LFlashDevInfo;
+
+struct LFlashDevInfo {
+    u8 pad0[0x10];
+    u32 unk10; 
+    u32 unk14; 
+    u32 unk18; 
+    u32 unk1C; 
+    u32 flags; 
+    u8 pad24[0x20];
+};
+
 typedef struct UFatBuf UFatBuf;
 /* sector buffer cache entry (buf_lookup), size unknown */
 struct UFatBuf {
@@ -263,6 +291,13 @@ struct Unk_func_0000D694_0 {
     u8 unk3;
 };
 
+typedef struct {
+    void *unk0;
+    void *unk4;
+    void *unk8;
+    void *unkC;
+} SceRebootFsDesc;
+
 /* 1.00: 8 bytes (no d_userfd_count yet). */
 struct SceIoDeviceEntry {
     SceIoDeviceTable *d_dp; /* 0x0 */
@@ -335,6 +370,15 @@ struct SceIoDeviceTable {
 
 extern s8 D_00012FEC;
 extern char D_00013430[];
+extern const SceRebootFsDesc D_0001388C;
+extern const SceRebootFsDesc D_000138BC;
+extern char D_00013E68[];
+extern char D_00013E88[];
+extern char D_00013F98[];
+extern char D_0001406C[];
+extern char D_00014094[];
+extern char D_000140A4[];
+extern char D_000140C4[];
 extern char D_00014C70[];
 extern char D_00014CB8[];
 extern s32 (*D_00014F14)(); /* (void *arg, const char *fmt, va_list ap[, 0 in 1.50]) */
@@ -357,8 +401,12 @@ extern u32 D_00015494;
 extern u8 D_00016598[];
 extern u8 D_000165C0[];
 extern s32 D_000165D0;
+extern LFlashFreeBlock *D_000165E8;
+extern s32 D_000165EC;
 extern u32 D_000165F0;
 extern u8 D_000165F8[];
+extern u8 D_00016AE4[];
+extern u8 D_00016CE4[];
 extern SceNandInfo D_00016CF4;
 extern u32 D_00016CF8;
 extern u32 D_00016CFC;
@@ -366,6 +414,7 @@ extern u8 D_000177B8[];
 extern LFlashDev D_0001B9B8;
 extern s32 D_0001BB80;
 extern u8 D_0001BB90[];
+extern LFlashFreeBlock D_0001BD10[0x1000];
 extern u8 D_00027D10[];
 extern M2C_UNK D_0002BD1C;
 extern u8 D_0002EB1C[];
@@ -439,6 +488,7 @@ void func_00003BB4(SceLoadCoreExecFileInfo *execInfo, s32 ret);
 s32 func_00003BCC(s32 arg0, SceLoadCoreExecFileInfo *arg1, s32 *arg2);
 s32 func_00003ED8(SceHeader *hdr);
 void func_000054EC(u32 *p, s32 n);
+s32 func_00005AF8(s32 type, SceRebootFsDesc *desc);
 s32 func_00006114(void);
 s32 func_000061BC(void);
 s32 func_000061C4(void);
@@ -569,6 +619,7 @@ void *memmove(void *dst, const void *src, s32 n);
 void *memset(void *s, s32 c, s32 n);
 s32 module_bootstart(void);
 s32 prnt(void (*put)(char **, s32), char **arg, const char *fmt, void *ap);
+void sceBzero(void *s, u32 n) __asm__("bzero");
 void sceKernelAssert(s32 test, u32 lvl);
 s32 sceKernelLoadExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo);
 void sceKernelRegisterAssertHandler(void (*arg0)(s32));

@@ -342,6 +342,21 @@ struct Unk_func_0000D694_0 {
     u8 unk3;
 };
 
+typedef struct {
+    void *unk0;
+    void *unk4;
+    void *unk8;
+    void *unkC;
+} SceRebootFsDesc;
+
+static inline s32 rb_imin(s32 a, s32 b) { return (a < b) ? a : b; }
+
+typedef struct LFlashFreeBlock {
+    s32 unk0;
+    struct LFlashFreeBlock *next;
+    s32 unk8;
+} LFlashFreeBlock;
+
 /* 1.00: 8 bytes (no d_userfd_count yet). */
 struct SceIoDeviceEntry {
     SceIoDeviceTable *d_dp; /* 0x0 */
@@ -414,7 +429,18 @@ struct SceIoDeviceTable {
 
 extern void *D_00014D00;
 extern s32 (*D_00014EE4)(s32, u32);
+extern const SceRebootFsDesc D_00015528;
+extern const SceRebootFsDesc D_00015558;
+extern char D_00015B34[];
+extern char D_00015B54[];
+extern char D_00015C64[];
 extern char D_00015D38[];
+extern char D_00015D64[];
+extern char D_00015D8C[];
+extern char D_00015D9C[];
+extern char D_00015DBC[];
+extern u8 D_00016564[];
+extern u8 D_00016764[];
 extern const SceNandChipEntry D_00016C14[17];
 extern s32 (*D_00016DE4)(); /* (void *arg, const char *fmt, va_list ap[, 0 in 1.50]) */
 extern void *D_00016DE8;
@@ -437,6 +463,8 @@ extern u32 D_00017364;
 extern u8 D_00018468[];
 extern u8 D_00018490[];
 extern s32 D_000184A0;
+extern LFlashFreeBlock *D_000184B8;
+extern s32 D_000184BC;
 extern u32 D_000184C0;
 extern u8 D_000184C8[];
 extern SceNandInfo D_00018BCC;
@@ -454,6 +482,7 @@ extern s32 D_0001D998;
 extern s32 D_0001DA58;
 #endif
 extern u8 D_0001DA68[];
+extern LFlashFreeBlock D_0001DBE8[0x1000];
 extern u8 D_00029BE8[];
 extern M2C_UNK D_0002B79C;
 extern M2C_UNK D_0002DB34;
@@ -553,6 +582,7 @@ s32 func_00005E10(s32 arg0);
 #if FW_VERSION == 100 || FW_VERSION == 150 || FW_VERSION == 151
 s32 func_00005F60(void);
 #endif
+s32 func_00006B24(s32 type, SceRebootFsDesc *desc);
 s32 func_00007140(void);
 s32 func_000071F0(void);
 s32 func_000071F8(void);
@@ -687,6 +717,7 @@ void *memmove(void *dst, const void *src, s32 n);
 void *memset(void *s, s32 c, s32 n);
 s32 module_bootstart(void);
 s32 prnt(void (*put)(char **, s32), char **arg, const char *fmt, void *ap);
+void sceBzero(void *s, u32 n) __asm__("bzero");
 s32 sceKernelLoadExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo);
 void sceKernelRegisterAssertHandler(void (*arg0)(s32));
 void sceKernelRegisterKprintfHandler(s32 arg0, s32 arg1);
