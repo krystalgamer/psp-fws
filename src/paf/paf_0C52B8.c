@@ -584,7 +584,24 @@ void func_000C754C(struct Unk_vt_func_000C754C_arg0 **arg0) {
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", _ZN3paf9PhHandler11HandlerProcEPNS_7PhEventE);
 
+#if FW_VERSION < 200
+int paf::PhHandler::HandleFocusEvent(paf::PhEvent *e) {
+    switch ((u32) *(u16 *) ((u8 *) e + 4)) {
+    case 0x81:
+        M2C_FIELD(*(void **) this, int (**)(void *, paf::PhEvent *), 0x30)(this, e);
+        return 1;
+    case 0x82:
+        M2C_FIELD(*(void **) this, int (**)(void *, paf::PhEvent *), 0x2C)(this, e);
+        return 1;
+    case 0x83:
+        M2C_FIELD(*(void **) this, int (**)(void *, paf::PhEvent *), 0x28)(this, e);
+        return 1;
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", _ZN3paf9PhHandler16HandleFocusEventEPNS_7PhEventE);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C7708);
 
@@ -592,9 +609,43 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", _ZN3paf9PhHandler19HandleFocusOutEventEPN
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C786C);
 
+#if FW_VERSION < 270
+int paf::PhHandler::HandleKeycodeEvent(paf::PhEvent *e) {
+    switch (e->type & 0xFFFF) {
+    case 0x11:
+        DoCallBack(0x10001, e);
+        break;
+    case 0x12:
+        DoCallBack(0x10002, e);
+        break;
+    }
+    if ((e->type >> 16) & 1) {
+        e->type = (e->type & 0xFFF0FFFF) | 0x40000;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", _ZN3paf9PhHandler18HandleKeycodeEventEPNS_7PhEventE);
+#endif
 
+#if FW_VERSION < 270
+int paf::PhHandler::HandleAnalogEvent(paf::PhEvent *e) {
+    switch (e->type & 0xFFFF) {
+    case 0x21:
+        DoCallBack(0x10006, e);
+        break;
+    case 0x22:
+        DoCallBack(0x10007, e);
+        break;
+    }
+    if ((e->type >> 16) & 1) {
+        e->type = (e->type & 0xFFF0FFFF) | 0x40000;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", _ZN3paf9PhHandler17HandleAnalogEventEPNS_7PhEventE);
+#endif
 
 #if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0C52B8", _ZN3paf9PhHandler16HandlePointEventEPNS_7PhEventE);
@@ -651,7 +702,22 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", _ZN3paf9PhHandler17HandleSystemEventEPNS_
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C7C50);
 
-INCLUDE_ASM("nonmatchings/paf_0C52B8", _ZN3paf9PhHandler10IsCallBackEi);
+int paf::PhHandler::IsCallBack(int id) {
+    PafCallBackIter first;
+    PafCallBackIter last;
+
+    first.p = 0;
+    last.p = 0;
+    if (func_000C7C50(this, id, &first, &last) < 0) {
+        return 0;
+    }
+    for (; first != last; first++) {
+        if (first.p->id == id) {
+            return 1;
+        }
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_);
 

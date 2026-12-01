@@ -1934,7 +1934,24 @@ void func_00042E4C(struct Unk_vt_func_00042E4C_arg0 **arg0) {
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf9PhHandler11HandlerProcEPNS_7PhEventE);
 
+#if FW_VERSION < 201
+int paf::PhHandler::HandleFocusEvent(paf::PhEvent *e) {
+    switch ((u32) *(u16 *) ((u8 *) e + 4)) {
+    case 0x81:
+        M2C_FIELD(*(void **) this, int (**)(void *, paf::PhEvent *), 0x30)(this, e);
+        return 1;
+    case 0x82:
+        M2C_FIELD(*(void **) this, int (**)(void *, paf::PhEvent *), 0x2C)(this, e);
+        return 1;
+    case 0x83:
+        M2C_FIELD(*(void **) this, int (**)(void *, paf::PhEvent *), 0x28)(this, e);
+        return 1;
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf9PhHandler16HandleFocusEventEPNS_7PhEventE);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00043008);
 
@@ -1942,13 +1959,47 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf9PhHandler19HandleFocusOutEven
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004316C);
 
+#if FW_VERSION < 282
+int paf::PhHandler::HandleKeycodeEvent(paf::PhEvent *e) {
+    switch (e->type & 0xFFFF) {
+    case 0x11:
+        DoCallBack(0x10001, e);
+        break;
+    case 0x12:
+        DoCallBack(0x10002, e);
+        break;
+    }
+    if ((e->type >> 16) & 1) {
+        e->type = (e->type & 0xFFF0FFFF) | 0x40000;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf9PhHandler18HandleKeycodeEventEPNS_7PhEventE);
+#endif
 
+#if FW_VERSION < 282
+int paf::PhHandler::HandleAnalogEvent(paf::PhEvent *e) {
+    switch (e->type & 0xFFFF) {
+    case 0x21:
+        DoCallBack(0x10006, e);
+        break;
+    case 0x22:
+        DoCallBack(0x10007, e);
+        break;
+    }
+    if ((e->type >> 16) & 1) {
+        e->type = (e->type & 0xFFF0FFFF) | 0x40000;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf9PhHandler17HandleAnalogEventEPNS_7PhEventE);
 
-#if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf9PhHandler16HandlePointEventEPNS_7PhEventE);
-#else
+#endif
+
+#if FW_VERSION < 282
 s32 paf::PhHandler::HandlePointEvent(paf::PhEvent* cxxp1) {
     s32 arg0 = (s32) this;
     s32 arg1 = (s32) cxxp1;
@@ -2001,7 +2052,22 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf9PhHandler17HandleSystemEventE
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00043550);
 
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf9PhHandler10IsCallBackEi);
+int paf::PhHandler::IsCallBack(int id) {
+    PafCallBackIter first;
+    PafCallBackIter last;
+
+    first.p = 0;
+    last.p = 0;
+    if (func_00043550(this, id, &first, &last) < 0) {
+        return 0;
+    }
+    for (; first != last; first++) {
+        if (first.p->id == id) {
+            return 1;
+        }
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_);
 
@@ -4060,9 +4126,33 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0006BE50);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00053224);
 #endif
 
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhWidget9PauseAnimEb);
+void paf::PhWidget::PauseAnim(bool recurse) {
+#if FW_VERSION == 100
+    func_0005BD9C(this);
+#else
+    ((paf::PhHandler *) this)->PauseTimerAll();
+#endif
+    if (recurse) {
+        PafArray<paf::PhWidget *> &children = *(PafArray<paf::PhWidget *> *) ((u8 *) this + 0x1D8);
+        for (PafPtrIter<paf::PhWidget *> it(children.data); it != PafPtrIter<paf::PhWidget *>(*(paf::PhWidget ***) ((u8 *) this + 0x1D8) + children.count); it++) {
+            (*it)->PauseAnim(true);
+        }
+    }
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhWidget9StartAnimEb);
+void paf::PhWidget::StartAnim(bool recurse) {
+#if FW_VERSION == 100
+    func_0005BDC8(this);
+#else
+    ((paf::PhHandler *) this)->StartTimerAll();
+#endif
+    if (recurse) {
+        PafArray<paf::PhWidget *> &children = *(PafArray<paf::PhWidget *> *) ((u8 *) this + 0x1D8);
+        for (PafPtrIter<paf::PhWidget *> it(children.data); it != PafPtrIter<paf::PhWidget *>(*(paf::PhWidget ***) ((u8 *) this + 0x1D8) + children.count); it++) {
+            (*it)->StartAnim(true);
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhWidget20SetMetaAlpha_ontimerEfb);
 
@@ -6373,7 +6463,23 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005EC2C);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf6PhList12SetShowStateEii);
 
+#if FW_VERSION == 100
+int paf::PhList::GetShowState(int v) {
+    int idx = v & 0xFFFF;
+    int grp = ((u32) v >> 16) % (u32) (*(s32 *) ((u8 *) this + 0x33C) + 1);
+
+    if (idx >= 200 && grp < *(s32 *) ((u8 *) this + 0x6BC)) {
+        PhListGroup &g = (*(PafArray<PhListGroup> *) ((u8 *) this + 0x6B8))[grp];
+        idx -= 200;
+        if (idx < g.items.count) {
+            return *(s32 *) (g.items[idx] + 0x1EC);
+        }
+    }
+    return *(s32 *) ((u8 *) this + 0x1EC);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf6PhList12GetShowStateEi);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0007AF38);

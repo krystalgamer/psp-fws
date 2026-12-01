@@ -546,7 +546,23 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E67A0);
 
 INCLUDE_ASM("nonmatchings/paf_0E4304", _ZN3paf6PhList12SetShowStateEii);
 
+#if FW_VERSION == 100
+int paf::PhList::GetShowState(int v) {
+    int idx = v & 0xFFFF;
+    int grp = ((u32) v >> 16) % (u32) (*(s32 *) ((u8 *) this + 0x33C) + 1);
+
+    if (idx >= 200 && grp < *(s32 *) ((u8 *) this + 0x6BC)) {
+        PhListGroup &g = (*(PafArray<PhListGroup> *) ((u8 *) this + 0x6B8))[grp];
+        idx -= 200;
+        if (idx < g.items.count) {
+            return *(s32 *) (g.items[idx] + 0x1EC);
+        }
+    }
+    return *(s32 *) ((u8 *) this + 0x1EC);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0E4304", _ZN3paf6PhList12GetShowStateEi);
+#endif
 
 #if FW_VERSION >= 270 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E63C0);

@@ -47,7 +47,18 @@ INCLUDE_ASM("nonmatchings/paf_0B8224", func_00067DE0);
 INCLUDE_ASM("nonmatchings/paf_0B8224", _ZN3paf8DateTime3UTCEv);
 #endif
 
+#if FW_VERSION < 200
+paf::DateTime paf::DateTime::Now() {
+    PafRtcTime t;
+
+    sceRtcGetCurrentClockLocalTime(&t);
+    DateTime r(t.year, t.month, t.day, t.hour, t.minute, t.second);
+    r.microsecond = t.microsecond;
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B8224", _ZN3paf8DateTime3NowEv);
+#endif
 
 void paf::DateTime::SetDateFormat(wchar_t const* cxxp1) {
     s32 arg0 = (s32) cxxp1;

@@ -2619,7 +2619,15 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008EE84);
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008EF28);
 
 #if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pafmini_078748", _ZN3paf7Surface4LockEv);
+int paf::Surface::Lock() {
+    PafSemaLock lock(&D_0010FC44);
+
+    if (*((u8 *) this + 0x54) == 0) {
+        *((u8 *) this + 0x54) = 1;
+        return func_0008F7F0(this, 0);
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM("nonmatchings/pafmini_078748", _ZN3paf7Surface4LockEi);
 #endif
