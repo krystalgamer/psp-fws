@@ -1598,7 +1598,20 @@ INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00003C58);
 
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00003D24);
 
-INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00003D74);
+VStr &VStr::operator=(const VStr &o) {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (o.len == 0) {
+        this->buf = &PRX_ZERO;
+        this->len = 0;
+    } else {
+        this->buf = (char *) sce_paf_private_malloc2(o.len + 1);
+        this->len = o.len;
+        sce_paf_private_memcpy(this->buf, o.buf, this->len + 1);
+    }
+    return *this;
+}
 
 #if FW_VERSION == 100 || FW_VERSION >= 201
 Str_00003E08::~Str_00003E08() {
