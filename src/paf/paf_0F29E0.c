@@ -267,7 +267,9 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F4F20);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmItemC1EPNS_8PhWidgetEPNS_8PhAppearE);
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 150
+INCLUDE_ASM("nonmatchings/paf_0F29E0", func_0009BDD0);
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_00098A60);
 #endif
 

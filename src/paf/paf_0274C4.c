@@ -743,6 +743,8 @@ Class_0016FFC0::~Class_0016FFC0() {
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00029E44);
+
+INCLUDE_ASM("nonmatchings/paf_0274C4", func_000283DC);
 #else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00027B24);
 #endif

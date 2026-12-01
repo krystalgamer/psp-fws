@@ -88,6 +88,10 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008A628);
 INCLUDE_ASM("nonmatchings/paf_0E4304", _ZN3paf11PhLabelTextC1EPNS_8PhWidgetEPNS_8PhAppearE);
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 280
+INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008CA8C);
+#endif
+
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008A810);
 #endif
@@ -579,6 +583,8 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E0FB0);
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_0E4304", scePaf_86926BB9);
+
+INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008F734);
 #endif
 
 #if FW_VERSION == 282

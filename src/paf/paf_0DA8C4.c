@@ -264,6 +264,8 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf7PhClock7GetTimeERNS0_10datetime_t
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00085868);
 
+INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_0008593C);
+
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000859C0);
 #endif
 
@@ -277,6 +279,8 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00083920);
 
 #if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DCF7C);
+
+INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DD050);
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DD0D4);
 #endif
@@ -347,6 +351,10 @@ INCLUDE_RODATA("nonmatchings/paf_0DA8C4", D_00199FBC);
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf7PhClock9SetFormatEii);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_0008620C);
 #endif
 
 #if FW_VERSION == 280
@@ -444,6 +452,10 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DDC3C);
 #endif
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DDC7C);
+
+#if FW_VERSION >= 150 && FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00086694);
+#endif
 
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00084560);
