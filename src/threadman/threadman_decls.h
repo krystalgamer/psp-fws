@@ -365,6 +365,40 @@ typedef struct {
 
 typedef struct {
     SceSize size;
+    s32 status; /* 0x04 */
+    s32 currentPriority; /* 0x08 */
+    s32 waitType; /* 0x0C */
+    SceUID waitId; /* 0x10 */
+    s32 wakeupCount; /* 0x14 */
+    SceKernelSysClock runClocks; /* 0x18 */
+    u32 intrPreemptCount; /* 0x20 */
+    u32 threadPreemptCount; /* 0x24 */
+    u32 releaseCount; /* 0x28 */
+} SceKernelThreadRunStatus;
+
+typedef struct {
+    SceSize size;
+    char name[32]; /* 0x04 */
+    u32 attr; /* 0x24 */
+    s32 status; /* 0x28 */
+    void *entry; /* 0x2C */
+    void *stack; /* 0x30 */
+    s32 stackSize; /* 0x34 */
+    void *gpReg; /* 0x38 */
+    s32 initPriority; /* 0x3C */
+    s32 currentPriority; /* 0x40 */
+    s32 waitType; /* 0x44 */
+    SceUID waitId; /* 0x48 */
+    s32 wakeupCount; /* 0x4C */
+    s32 exitStatus; /* 0x50 */
+    SceKernelSysClock runClocks; /* 0x54 */
+    u32 intrPreemptCount; /* 0x5C */
+    u32 threadPreemptCount; /* 0x60 */
+    u32 releaseCount; /* 0x64 */
+} SceKernelThreadInfo;
+
+typedef struct {
+    SceSize size;
     char name[32];
     u32 attr;
     s32 bufSize;
@@ -592,6 +626,8 @@ typedef struct SceThreadmanInfo {
         SceKernelMbxInfo mbx;
         SceKernelCallbackInfo callback;
         SceKernelAlarmInfo alarm;
+        SceKernelThreadRunStatus threadRunStatus;
+        SceKernelThreadInfo thread;
         SceKernelMppInfo msgPipe;
         u8 buf[0x84];
     } tmpInfo; /* 0x660: refer-status scratch buffer */
@@ -644,6 +680,8 @@ typedef struct SceThreadmanInfo {
         SceKernelMbxInfo mbx;
         SceKernelCallbackInfo callback;
         SceKernelAlarmInfo alarm;
+        SceKernelThreadRunStatus threadRunStatus;
+        SceKernelThreadInfo thread;
         SceKernelMppInfo msgPipe;
         u8 buf[0x84];
     } tmpInfo; /* refer-status scratch buffer (0x660 in 1.00) */
