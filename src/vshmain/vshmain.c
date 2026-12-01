@@ -9337,7 +9337,13 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0001D29C);
 INCLUDE_ASM("nonmatchings/vshmain", func_0001D704);
 #endif
 
-INCLUDE_ASM("nonmatchings/vshmain", func_0001D350);
+VList::VList() : count(0) {
+    VListNode *node = (VListNode *) sce_paf_private_malloc2(sizeof(VListNode));
+
+    this->head = node;
+    node->next = node;
+    this->head->prev = this->head;
+}
 
 #if FW_VERSION < 201
 void func_0000F08C(void **arg0) {

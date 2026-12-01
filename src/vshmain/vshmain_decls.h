@@ -562,6 +562,24 @@ struct Unk_vt_func_0002129C_temp_v0 {
 };
 
 #ifdef __cplusplus
+struct VListNode {
+    VListNode *next;
+    VListNode *prev;
+    void *value;
+};
+#endif
+
+#ifdef __cplusplus
+/* a circular doubly linked list with a heap sentinel node (std::list-like), real name unknown */
+class VList {
+public:
+    VListNode *head;
+    s32 count;
+    VList();
+};
+#endif
+
+#ifdef __cplusplus
 /* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
 class VStr {
 public:
@@ -600,6 +618,7 @@ typedef struct PhList PhList;
 typedef struct PhXmBar PhXmBar;
 typedef struct Str_00003E3C Str_00003E3C;
 typedef struct Str_0000F020 Str_0000F020;
+typedef struct VList VList;
 typedef struct VStr VStr;
 typedef struct VWStr VWStr;
 struct Class_0002A540 {
@@ -636,6 +655,9 @@ struct Str_00003E3C {
     void *vptr;
 };
 struct Str_0000F020 {
+    void *vptr;
+};
+struct VList {
     void *vptr;
 };
 struct VStr {
