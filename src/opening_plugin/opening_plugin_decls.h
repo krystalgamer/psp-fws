@@ -74,9 +74,70 @@ public:
 template <class T> class MiconRCPtr {
 public:
     MiconRCPtr(T *p = 0);
+    ~MiconRCPtr() {
+        if (ptr != 0) {
+            ptr->Release();
+        }
+    }
     void AddRef();
 
     T *ptr;
+};
+class PhHandler {
+public:
+    int KillTimerCB(int id);
+};
+/* a scene camera */
+class PhCamera : public PhWidget {
+public:
+    int SetVirtualScreen(float w, float h, float z);
+    void SetPos(vec4 const &v) {
+        SetPos_ontimer(v, 0);
+        ((PhHandler *) this)->KillTimerCB(0x1000001);
+    }
+};
+class PhScene : public PhWidget {
+public:
+    PhCamera *GetCamera(int i) const;
+};
+class DateTime {
+public:
+    static DateTime Now();
+
+    u16 year;
+    u16 month;
+    u16 day;
+    u16 hour;
+    u16 minute;
+    u16 second;
+    u32 microsecond;
+};
+/* a movie widget (0x330 bytes in 1.00) */
+class PhMicon : public PhWidget {
+public:
+    PhMicon(PhWidget *parent, PhAppear *appear);
+    int Enable(int a, bool b);
+    int SetMovie(MiconRCPtr<MovieResource> const &movie);
+    int Play();
+    /* immediate setters: the _ontimer/virtual setter, then cancel that property's running animation */
+    void SetPos(vec4 const &v) {
+        SetPos_ontimer(v, 0);
+        ((PhHandler *) this)->KillTimerCB(0x1000001);
+    }
+    void SetScale(vec4 const &v) {
+        SetScale_ontimer(v);
+        ((PhHandler *) this)->KillTimerCB(0x1000005);
+    }
+    void SetSize(vec4 const &v) {
+        vfunc58(v);
+        ((PhHandler *) this)->KillTimerCB(0x1000004);
+    }
+    void SetColor(vec4 const &v) {
+        vfunc50(v);
+        ((PhHandler *) this)->KillTimerCB(0x1000002);
+    }
+
+    u8 unk4[0x330 - 4];
 };
 }
 }
@@ -122,165 +183,59 @@ public:
 };
 #endif
 
-typedef void (*func_ptr)(void);
-
-#ifndef OPENING_PLUGIN_DECLS_H
-#define OPENING_PLUGIN_DECLS_H
-
-#include "common.h"
-#include "m2c_macros.h"
-
 #ifdef __cplusplus
-#include "paf.h"
-#include "vsh.h"
-#pragma interface
-extern "C" {
-#endif
-
-#ifdef __cplusplus
-extern "C++" {
-namespace paf {
-class PhModel : public PhWidget {
+/* paf::View::Argument as returned by GetArg (type, value, string form); paf.h's Argument lacks the string member */
+class OpArg {
 public:
+    s32 type;
+    s32 value;
+    VStr str;
+    u8 unk10[0x10];
+    operator int() const __asm__("_ZNK3paf4View8ArgumentcviEv");
 };
-
-template <class T> inline T *WidgetCast(PhWidget *w) {
-    if (w != 0 && w->vIsInherit(T::WidgetType())) {
-        return (T *) w;
-    }
-    return 0;
-}
-}
-}
-#endif
-
-#ifdef __cplusplus
-extern "C" {
-}
-extern "C++" {
-namespace paf {
-
-class MiconPointee {
-public:
-    MiconPointee() : refCount(0) {}
-#ifdef OPENING_MICONPOINTEE_DTOR
-    virtual ~MiconPointee();
-#else
-    virtual ~MiconPointee() {}
-#endif
-
-    s32 refCount;
-};
-
-class MovieResource : public MiconPointee {
-public:
-    MovieResource(const char *path) : data(0), heap(0), size(0) {
-        data = File_AllocLoad(path, 0, 0, &size, 0);
-        if (data == 0) {
-            heap = 0;
-            size = 0;
-        }
-    }
-    virtual ~MovieResource();
-
-    void *data;
-    void *heap;
-    s32 size;
-};
-
-template <class T> class MiconRCPtr {
-public:
-    MiconRCPtr(T *p = 0);
-
-    T *ptr;
-};
-}
-}
-#endif
-
-
-typedef struct TopMenuIface {
-    void *unk0[6];
-    void (*unk18)(s32 arg);
-} TopMenuIface;
-
-typedef struct OpeningIface {
-    void *unk0[9];
-    void (*unk24)(s32 a, float t);
-    void (*unk28)(s32 a, float t);
-    void *unk2C;
-    void (*unk30)(s32 a, float t);
-    void (*unk34)(s32 a, float t);
-} OpeningIface;
-
-struct Unk_func_00000790_temp_v0_2 {
-    u8 pad0[0x10];
-    M2C_UNK (*unk10)(M2C_UNK);
-};
-
-#ifdef __cplusplus
-extern "C" {
-}
-
-class VStr {
-public:
-    VStr() : buf(&PRX_ZERO), len(0) {}
-    VStr(const char *s) : buf(&PRX_ZERO), len(0) {
-        *this = s;
-    }
-    ~VStr();
-    VStr &operator=(const char *s);
-    VStr &Assign(const char *s, s32 n);
-
-    char *buf;
-    s32 len;
-};
+OpArg OpViewGetArg(const paf::View *view, const char *name) __asm__("_ZNK3paf4View6GetArgEPKc");
 #endif
 
 typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
+typedef struct DateTime DateTime;
 typedef struct MiconPointee MiconPointee;
 typedef struct MovieResource MovieResource;
+typedef struct OpArg OpArg;
+typedef struct PhCamera PhCamera;
+typedef struct PhHandler PhHandler;
+typedef struct PhMicon PhMicon;
 typedef struct PhModel PhModel;
+typedef struct PhScene PhScene;
 typedef struct VStr VStr;
+struct DateTime {
+    void *vptr;
+};
 struct MiconPointee {
     void *vptr;
 };
 struct MovieResource {
     void *vptr;
 };
-struct PhModel {
+struct OpArg {
+    void *vptr;
+    u8 pad4[0xC];
+    u8 unk10[0x10];
+};
+struct PhCamera {
     void *vptr;
 };
-struct VStr {
+struct PhHandler {
     void *vptr;
 };
-#endif
-
-extern void _Jv_RegisterClasses(void *) __attribute__((weak));
-extern void __deregister_frame_info(const void *begin) __attribute__((weak));
-extern void __register_frame_info(const void *begin, void *object) __attribute__((weak));
-
-
-#ifdef __cplusplus
-}
-#endif
-
-#endif
-
-#ifndef __cplusplus
-typedef struct MiconPointee MiconPointee;
-typedef struct MovieResource MovieResource;
-typedef struct PhModel PhModel;
-typedef struct VStr VStr;
-struct MiconPointee {
-    void *vptr;
-};
-struct MovieResource {
+struct PhMicon {
     void *vptr;
 };
 struct PhModel {
+    void *vptr;
+};
+struct PhScene {
     void *vptr;
 };
 struct VStr {
@@ -298,7 +253,10 @@ extern M2C_UNK D_00001648;
 extern const paf::EventFunctionEntry D_00001658_v100[];
 extern func_ptr *D_000016C4;
 extern u8 D_00001724[];
-extern paf::PhWidget *D_00001774;
+extern paf::PhWidget *D_00001764;
+extern paf::PhWidget *D_00001768;
+extern paf::PhCamera *D_0000176C;
+extern paf::PhMicon *D_00001774;
 extern s32 D_0000177C;
 extern s32 D_00001780;
 extern M2C_UNK D_000017A8;
@@ -353,7 +311,8 @@ void func_000009C0(s32 arg0);
 void func_000009FC(s32 arg0);
 void func_00000A24(s32 arg0);
 void func_00000A30(paf::View *view);
-void func_00000A90(paf::PhWidget *w);
+void func_00000A90(paf::PhWidget *w, paf::PhTimer *timer, int id, void *arg);
+void func_00000AE0(void);
 void func_00000D8C(void);
 void func_00000DD0(void);
 void func_00000DE8(s32 *arg0, s32 arg1);
@@ -385,6 +344,7 @@ M2C_UNK sce_paf_private_free2(void *);
 void *sce_paf_private_malloc2(unsigned int size);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 s32 sce_paf_private_snprintf(char *buf, u32 n, const char *fmt, ...);
+s32 sce_paf_private_strcmp(const char *a, const char *b);
 s32 sce_paf_private_strlen(const char *s);
 
 #ifdef __cplusplus

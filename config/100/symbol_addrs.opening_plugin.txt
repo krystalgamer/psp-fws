@@ -124,3 +124,5 @@ D_00001658_v100 = 0x00001658;
 // shared names (tools/add_version.py) end
 _ZN3paf12MiconPointeeD1Ev = 0x00000FEC; // type:func
 _ZN3paf12MiconPointeeD0Ev = 0x00000FFC; // type:func
+_ZTVN3paf13MovieResourceE = 0x00001630; // size:0x10
+_ZTVN3paf12MiconPointeeE = 0x00001640; // size:0x10

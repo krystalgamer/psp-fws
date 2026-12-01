@@ -78,7 +78,7 @@ segments:
       - { start: 0x13F8, type: rodata, name: jcr, linker_section: .jcr }
       - { start: 0x13FC, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - [0x1400, .rodata, opening_plugin_main]
-      - [0x16B8, .rodata, opening_plugin_crtend]
+      - [0x16AC, .rodata, opening_plugin_crtend]
   - name: opening_plugin_seg1
     type: code
     start: 0x16D0

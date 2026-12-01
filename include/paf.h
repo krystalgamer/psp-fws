@@ -85,7 +85,8 @@ public:
     PAF_VSLOT(04); PAF_VSLOT(05); PAF_VSLOT(06); PAF_VSLOT(07);
     PAF_VSLOT(08); PAF_VSLOT(09); PAF_VSLOT(0A); PAF_VSLOT(0B); PAF_VSLOT(0C); PAF_VSLOT(0D);
     PAF_VSLOT(0E); PAF_VSLOT(0F); PAF_VSLOT(10); PAF_VSLOT(11); PAF_VSLOT(12); PAF_VSLOT(13);
-    PAF_VSLOT(14); PAF_VSLOT(15);
+    virtual int vfunc50(vec4 const &v);                    /* +0x50 (1.00; opening: rotation?) */
+    PAF_VSLOT(15);
     virtual int vfunc58(vec4 const &v);                    /* +0x58 (1.00; impose: position) */
     PAF_VSLOT(17); PAF_VSLOT(18); PAF_VSLOT(19);
     PAF_VSLOT(1A);
@@ -186,7 +187,9 @@ public:
     void SetDrawPriority(int);
 
     /* layout checked for 1.00-1.52 only */
-    u8 unk0[0x38 + PAF_P4_150];
+    u8 unk0[0x10];
+    const char *unk10;              /* 0x10 (1.00): the name of the current page/event? (opening: "__main__") */
+    u8 unk14[0x38 + PAF_P4_150 - 0x14];
     u8 interfaces[0x50 - 0x38];     /* map<int, void *> (paf.prx func_0000CA4C = operator[] in 1.00) */
     s32 resource;                   /* 0x50 (1.00): PAF_Resource handle */
     u8 unk54[0x1CC - 0x54];
