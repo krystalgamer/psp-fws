@@ -1562,6 +1562,8 @@ INCLUDE_RODATA("nonmatchings/paf_13BBE8", D_00135824);
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_0010168C);
 
+INCLUDE_ASM("nonmatchings/paf_13BBE8", func_00101694);
+
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_0010181C);
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_00101838);

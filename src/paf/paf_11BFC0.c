@@ -260,6 +260,8 @@ INCLUDE_ASM("nonmatchings/paf_11BFC0", _ZN3paf11SurfaceCLUTC1EPNS_11SurfacePoolE
 
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011CE04);
 
+INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011CEA8);
+
 INCLUDE_ASM("nonmatchings/paf_11BFC0", _ZN3paf11SurfaceCLUT4CopyEPv);
 
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011D054);
@@ -438,14 +440,20 @@ INCLUDE_ASM("nonmatchings/paf_11BFC0", _ZN3paf11SurfaceCLUTC1EPNS_11SurfacePoolE
 
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C4CD8);
+
+INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C4D7C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C9268);
+
+INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C930C);
 #endif
 
 #if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011E4AC);
+
+INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011E550);
 #endif
 
 #if FW_VERSION < 270 || FW_VERSION == 282
