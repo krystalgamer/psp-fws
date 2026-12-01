@@ -43,23 +43,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_0005F7B8 is data (vptr = label - 8 + 8) */
-class Class_0005F7B8 {
-public:
-    Class_0005F7B8();
-    virtual ~Class_0005F7B8();
-    void Clear() __asm__("func_0003EAF4");
-
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-};
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV14Class_0005CDA0 (vptr D_0005CDA0) */
 class Class_0005CDA0 : public paf::PhWidget {
 public:
@@ -467,6 +450,23 @@ public:
     s32 unk80;
     Class_0005F758();
     virtual ~Class_0005F758();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0005F7B8 is data (vptr = label - 8 + 8) */
+class Class_0005F7B8 {
+public:
+    Class_0005F7B8();
+    virtual ~Class_0005F7B8();
+    void Clear() __asm__("func_0003EAF4");
+
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
 };
 #endif
 
@@ -2357,6 +2357,7 @@ typedef struct Class_0005F658 Class_0005F658;
 typedef struct Class_0005F6E8 Class_0005F6E8;
 typedef struct Class_0005F6E8_2 Class_0005F6E8_2;
 typedef struct Class_0005F758 Class_0005F758;
+typedef struct Class_0005F7B8 Class_0005F7B8;
 typedef struct Class_0005F7C8 Class_0005F7C8;
 typedef struct Class_0005F800 Class_0005F800;
 typedef struct Class_0005F848 Class_0005F848;
@@ -2573,6 +2574,7 @@ struct Class_0005CE98 {
 struct Class_0005CF08 {
     void *vptr;
     s32 unk4;
+    s32 unk8;
 };
 struct Class_0005CF20 {
     void *vptr;
@@ -2610,10 +2612,13 @@ struct Class_0005DFA0 {
 };
 struct Class_0005DFF8 {
     void *vptr;
+    s32 unk4;
+    s32 unk8;
 };
 struct Class_0005E020 {
     void *vptr;
     s32 unk4;
+    s32 unk8;
 };
 struct Class_0005E038 {
     void *vptr;
@@ -2793,6 +2798,15 @@ struct Class_0005F758 {
     s32 unk58;
     u8 pad5C[0x24];
     s32 unk80;
+};
+struct Class_0005F7B8 {
+    void *vptr;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
 };
 struct Class_0005F7C8 {
     void *vptr;

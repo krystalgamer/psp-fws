@@ -1473,14 +1473,11 @@ Class_0005F7B8::~Class_0005F7B8() {
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_0003E9AC);
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_0003E9D4);
 #endif
 
 #if FW_VERSION < 201
-
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_0003EA34);
 
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_0003EAF4);
