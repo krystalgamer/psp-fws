@@ -1117,7 +1117,7 @@ s32 sceImposeGetStatus(void) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 s32 sceImposeGetStatus(void) {
-    return G_IMPOSE->brightLevel;
+    return G_IMPOSE->unk58;
 }
 #endif
 
@@ -1151,8 +1151,8 @@ s32 sceImposeChanges(void) {
 s32 sceImposeChanges(void) {
     s32 temp_v0;
 
-    temp_v0 = G_IMPOSE->unk80;
-    G_IMPOSE->unk80 = 0;
+    temp_v0 = G_IMPOSE->unk70;
+    G_IMPOSE->unk70 = 0;
     return temp_v0;
 }
 #endif
@@ -1232,7 +1232,7 @@ s32 module_reboot_phase(s32 arg0) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 s32 module_reboot_before(void) {
-    if (G_IMPOSE->brightLevel < 0) {
+    if (G_IMPOSE->unk58 < 0) {
         sceDisplaySetHoldMode(1);
     }
     sceImposeEnd();
@@ -1574,7 +1574,7 @@ s32 sceAudioRoutingGetVolumeMode(void) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 s32 sceAudioRoutingGetMode(void) {
-    return G_IMPOSE->unk48;
+    return G_IMPOSE->unk40;
 }
 #endif
 
@@ -1864,15 +1864,15 @@ void func_00002B54(s32 arg0) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00002B54(s32 arg0) {
-    if ((G_IMPOSE->brightLevel != 0) && !(arg0 & 0x20000)) {
+    if ((G_IMPOSE->unk58 != 0) && !(arg0 & 0x20000)) {
         if (arg0 & 0x100000) {
-            G_IMPOSE->unk88 = (s32) (G_IMPOSE->unk88 | 0x100000);
+            G_IMPOSE->unk74 = (s32) (G_IMPOSE->unk74 | 0x100000);
         }
         if (arg0 & 0x200000) {
-            G_IMPOSE->unk90 = 0;
-            G_IMPOSE->unk88 = (s32) (G_IMPOSE->unk88 | 0x200000);
+            G_IMPOSE->unk7C = 0;
+            G_IMPOSE->unk74 = (s32) (G_IMPOSE->unk74 | 0x200000);
         }
-        G_IMPOSE->unkD8 = 0;
+        G_IMPOSE->unkB4 = 0;
     }
 }
 #endif
@@ -1910,11 +1910,11 @@ void func_00002BB4(s32 arg0) {
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00002BB4(s32 arg0) {
     if (arg0 & 0x80000) {
-        G_IMPOSE->unk44 = 1;
+        G_IMPOSE->unk40_150_0 = 1;
     } else {
-        G_IMPOSE->unk44 = 0;
+        G_IMPOSE->unk40_150_0 = 0;
     }
-    if (G_IMPOSE->unk84 != 0) {
+    if (G_IMPOSE->unk74_150_0 != 0) {
 
     } else {
         func_00000000(0x20U);
