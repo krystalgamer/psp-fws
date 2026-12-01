@@ -471,7 +471,7 @@ s32 func_00000E00(void) {
     s32 ret = 0;
 
     if (D_0000D910 >= 0) {
-        ret = func_0000BB24(D_0000D910, NULL);
+        ret = sceKernelWaitThreadEnd(D_0000D910, NULL);
     }
     return ret;
 }
@@ -740,7 +740,7 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_000017FC);
 
 #if FW_VERSION == 103
 s32 func_00001954(void) {
-    func_0000BC14(&D_0000D8C0_v102);
+    sceKernelRegisterSysEventHandler(&D_0000D8C0_v102);
     return 0;
 }
 #endif
@@ -759,7 +759,7 @@ s32 func_00001978(void) {
 
 #if FW_VERSION == 103
 s32 func_00001978(void) {
-    func_0000BC1C(&D_0000D8C0_v102);
+    sceKernelUnregisterSysEventHandler(&D_0000D8C0_v102);
     return 0;
 }
 #endif
@@ -2999,11 +2999,11 @@ s32 disk_read(UFatUnit *unit, void *buf, s32 sector, s32 count) {
     if (sector < 0 || count < 1 || unit->devSectors < sector + count) {
         return 0x80010005;
     }
-    ret = func_0000BA84(unit->fd, (SceOff)sector << unit->devShift, 0);
+    ret = sceIoLseek(unit->fd, (SceOff)sector << unit->devShift, 0);
     if (ret < 0) {
         return ret;
     }
-    ret = func_0000BB24_v103(unit->fd, buf, count << unit->devShift);
+    ret = sceIoRead(unit->fd, buf, count << unit->devShift);
     if (ret < 0) {
         Kprintf("lfatfs.c:%s:r:0x%x\n", "disk_read", ret);
         return ret;
@@ -3353,11 +3353,11 @@ s32 func_00003DB8(UFatUnit *unit, const void *buf, s32 sector, s32 count) {
     if (unit->flags & 2) {
         return 0x8001001E;
     }
-    ret = func_0000BA84(unit->fd, (SceOff)sector << unit->devShift, 0);
+    ret = sceIoLseek(unit->fd, (SceOff)sector << unit->devShift, 0);
     if (ret < 0) {
         return ret;
     }
-    ret = func_0000BA7C(unit->fd, buf, count << unit->devShift);
+    ret = sceIoWrite(unit->fd, buf, count << unit->devShift);
     if (ret >= 0) {
         return 0;
     }
@@ -5474,7 +5474,7 @@ s32 func_0000A19C(LFlashDev *dev, s32 block) {
 
 #if FW_VERSION == 103
 s32 func_0000A19C(LFlashDev *dev, s32 block) {
-    s32 ret = func_0000BC3C();
+    s32 ret = sceKernelCheckThreadKernelStack();
 
     if (ret < 0) {
         Kprintf(D_0000CD6C, "IsBadBlock", ret, ret);
