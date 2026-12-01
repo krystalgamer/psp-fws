@@ -98,12 +98,37 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00068120);
 
 #if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00066494);
+#else
+int paf::PhProgress::SetMaxValue(float max) {
+    if (max <= 0.0f) {
+        return -1;
+    }
+    *(float *) ((u8 *) this + 0x334) = max;
+    if (max < *(float *) ((u8 *) this + 0x340)) {
+        ((paf::PhHandler *) this)->KillTimerCB(0x1000009);
+        *(float *) ((u8 *) this + 0x330) = max;
+        *(float *) ((u8 *) this + 0x340) = max;
+    }
+    func_0008CFC0(*(void **) ((u8 *) this + 0x1E8), *(float *) ((u8 *) this + 0x330) / *(float *) ((u8 *) this + 0x334));
+    return 0;
+}
 #endif
 
+#if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf10PhProgress11SetMaxValueEf);
-
-#if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf10PhProgress8SetValueEf);
+#else
+int paf::PhProgress::SetValue(float v) {
+    if (v < 0.0f) {
+        v = 0.0f;
+    } else if (*(float *) ((u8 *) this + 0x334) < v) {
+        v = *(float *) ((u8 *) this + 0x334);
+    }
+    ((paf::PhHandler *) this)->KillTimerCB(0x1000009);
+    *(float *) ((u8 *) this + 0x330) = v;
+    *(float *) ((u8 *) this + 0x340) = v;
+    func_0008CFC0(*(void **) ((u8 *) this + 0x1E8), v / *(float *) ((u8 *) this + 0x334));
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 250
@@ -599,7 +624,23 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_000695E8);
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00069648);
 
-INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf6PhSpin14SetMaxSelectedEi);
+int paf::PhSpin::SetMaxSelected(int n) {
+    int r = -1;
+
+    if (*((u8 *) this + 0x332) != 0) {
+        if (n < *(s32 *) ((u8 *) this + 0x338) || *(s32 *) ((u8 *) this + 0x33C) < n) {
+            return r;
+        }
+        *(s32 *) ((u8 *) this + 0x340) = n;
+        if (n < *(s32 *) ((u8 *) this + 0x344)) {
+            r = SetSelected(n);
+        } else {
+            func_00069BB8(this, n);
+            r = 0;
+        }
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf6PhSpin11SetSelectedEi);
 
@@ -781,7 +822,19 @@ s32 scePaf_D1EE972C(struct Unk_scePaf_D1EE972C_0 *arg0, s32 arg1, s32 arg2, s32 
     return var_v1;
 }
 
+#if FW_VERSION < 282
+void paf::PhText::SetFirstLine(float line) {
+    s32 sb;
+
+    func_00078408(*(struct Unk_func_00078408_0 **) ((u8 *) this + 0x1E8), line);
+    sb = *(s32 *) ((u8 *) this + 0x330);
+    if (sb != 0) {
+        func_0007F134(sb, line);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf6PhText12SetFirstLineEf);
+#endif
 
 void paf::PhText::GetFirstLine() const {
     struct Unk_scePaf_FA758B05_0 *arg0 = (struct Unk_scePaf_FA758B05_0 *) this;

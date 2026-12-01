@@ -633,7 +633,9 @@ s32 paf::PhHandler::HandleCommandEvent(paf::PhEvent* cxxp1) {
 #endif
 
 #if FW_VERSION < 270
-s32 _ZN3paf9PhHandler17HandleSystemEventEPNS_7PhEventE(void *self, void *arg1) {
+int paf::PhHandler::HandleSystemEvent(paf::PhEvent* cxxp1) {
+    void *self = (void *) this;
+    void *arg1 = (void *) cxxp1;
     u32 temp_a0;
 
     _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE((s32) self, 0x20000, (s32) arg1);
@@ -1074,7 +1076,20 @@ void func_000CB824(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", scePaf_6741C662);
 
+#if FW_VERSION < 200
+void paf::MessageBox::SetColor(float r, float g, float b, float a) {
+    s32 p = *(s32 *) ((u8 *) this + 0x88);
+
+    if (p != 0) {
+        vec4 color(r, g, b, a);
+
+        M2C_FIELD(*(void **) p, void (**)(s32, vec4 const &), 0x50)(p, color);
+        ((paf::PhHandler *) p)->KillTimerCB(0x1000002);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", _ZN3paf10MessageBox8SetColorEffff);
+#endif
 
 #if FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_00072600);
@@ -1099,7 +1114,22 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CB990);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CBAD0);
 
+#if FW_VERSION < 200
+int paf::MessageBox::HideDelete() {
+    s32 p = *(s32 *) ((u8 *) this + 0x90);
+
+    if (p != 0) {
+        ((paf::PhHandler *) p)->SetCallBack(0x100001, 0, 0);
+        if (*(u32 *) (*(u8 **) ((u8 *) this + 0x80) + 0x14) & 0x80) {
+            (*(paf::PhWidget **) ((u8 *) this + 0x90))->SetFocus(0, true);
+        }
+    }
+    func_000CBAD0(this);
+    return func_000C98D8(this, this);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", _ZN3paf10MessageBox10HideDeleteEv);
+#endif
 
 void func_000CBC30(struct Unk_func_000CBC30_0 *arg0, s32 arg1) {
     arg0->unkD8 = arg1;
@@ -1628,9 +1658,7 @@ int paf::PhSText::SetColumnOffset(float off) {
         func_000CDBF8(this, (*((u8 *) this + 0x7C) != 0 || *((u8 *) this + 0x7D) != 0) ? 1 : 2);
     }
 }
-#endif
-
-#if FW_VERSION >= 200
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", _ZN3paf7PhSText15SetColumnOffsetEf);
 #endif
 

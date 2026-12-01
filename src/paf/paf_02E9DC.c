@@ -602,9 +602,23 @@ s32 func_00030334(s32 *arg0, s32 arg1) {
     }
     return var_v1;
 }
-#endif
 
+PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const &ctx, bool b) {
+    PSJSValueImpl *r = 0;
+    s32 pool = *(s32 *) &ctx;
+
+    if (pool != 0) {
+        r = (PSJSValueImpl *) func_000331AC(pool + 8);
+        if (r != 0) {
+            r->type = 2;
+            r->b = b;
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextb);
+#endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_02E9DC", _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti);
@@ -628,7 +642,23 @@ s32 _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti(s32 *arg0, s32 arg1) {
 }
 #endif
 
+#if FW_VERSION < 200
+PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const &ctx, float f) {
+    PSJSValueImpl *r = 0;
+    s32 pool = *(s32 *) &ctx;
+
+    if (pool != 0) {
+        r = (PSJSValueImpl *) func_000331AC(pool + 8);
+        if (r != 0) {
+            r->type = 4;
+            r->f = f;
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextf);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_02E9DC", _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextRK10psjsstring);
 
@@ -780,7 +810,20 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00032D28);
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00032ECC);
 #endif
 
+#if FW_VERSION < 200
+int PSJSValueImpl::DecRef() {
+    if (--refCount <= 0) {
+        if (unkC != 0) {
+            func_00030A94(unkC, this);
+        } else {
+            func_00030728(this);
+            operator delete(this);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", _ZN13PSJSValueImpl6DecRefEv);
+#endif
 
 #if FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00030828);
@@ -806,9 +849,29 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00033230);
 
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00033348);
 
-INCLUDE_ASM("nonmatchings/paf_02E9DC", _ZN9PSJSValueaSERKS_);
+void PSJSValue::operator=(PSJSValue const &o) {
+    if (impl != o.impl) {
+        if (impl != 0) {
+            impl->DecRef();
+        }
+        impl = o.impl;
+        if (impl != 0) {
+            impl->refCount++;
+        }
+    }
+}
 
-INCLUDE_ASM("nonmatchings/paf_02E9DC", _ZN9PSJSValueaSEP13PSJSValueImpl);
+void PSJSValue::operator=(PSJSValueImpl *v) {
+    if (impl != v) {
+        if (impl != 0) {
+            impl->DecRef();
+        }
+        impl = v;
+        if (v != 0) {
+            v->refCount++;
+        }
+    }
+}
 
 #if FW_VERSION == 282
 INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_00170890);

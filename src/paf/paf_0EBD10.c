@@ -201,7 +201,22 @@ INCLUDE_ASM("nonmatchings/paf_0EBD10", func_0009156C);
 
 INCLUDE_ASM("nonmatchings/paf_0EBD10", _ZN3paf9PhNumSpin6CreateEiibiPPNS_7PhSTextEPKi);
 
-INCLUDE_ASM("nonmatchings/paf_0EBD10", _ZN3paf9PhNumSpin14SetDigitMaxTblEPKi);
+int paf::PhNumSpin::SetDigitMaxTbl(int const *tbl) {
+    int r = -1;
+    u32 i;
+
+    if (*((u8 *) this + 0x332) != 0) {
+        if (tbl != 0) {
+            PafArray<u8> *digits = (PafArray<u8> *) ((u8 *) this + 0x6C4);
+
+            for (i = 0; i < (u32) digits->count; i++) {
+                (*(PafArray<u8> *) ((u8 *) this + 0x6C4))[i] = *tbl++;
+            }
+            r = 0;
+        }
+    }
+    return r;
+}
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0EBD10", _ZN3paf9PhNumSpin15SetVisibleDigitEi);
