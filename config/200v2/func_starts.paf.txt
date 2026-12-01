@@ -1246,3 +1246,4 @@ func_000F7BF0 = 0x00147A78; // type:func
 func_000A50F0 = 0x000FAE70; // type:func
 func_000A52F8 = 0x000FB078; // type:func
 func_000A5880 = 0x000FB600; // type:func
+func_000C3C98 = 0x0011504C; // type:func

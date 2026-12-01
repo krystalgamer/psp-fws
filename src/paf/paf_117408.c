@@ -33,8 +33,16 @@ s32 func_0011744C(s32 arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/paf_117408", func_000B9A44);
 
 INCLUDE_ASM("nonmatchings/paf_117408", func_000B9D98);
+#endif
 
+#if FW_VERSION < 151
+INCLUDE_ASM("nonmatchings/paf_117408", func_000BA070);
+#endif
+
+#if FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_117408", func_000BA18C);
+
+INCLUDE_ASM("nonmatchings/paf_117408", func_000BA260);
 
 INCLUDE_ASM("nonmatchings/paf_117408", func_000BA300);
 
@@ -52,7 +60,11 @@ INCLUDE_ASM("nonmatchings/paf_117408", func_000BA850);
 
 INCLUDE_ASM("nonmatchings/paf_117408", func_000BA8C0);
 
+INCLUDE_ASM("nonmatchings/paf_117408", func_000BA998);
+
 INCLUDE_ASM("nonmatchings/paf_117408", func_000BA9C4);
+
+INCLUDE_ASM("nonmatchings/paf_117408", func_000BAA9C);
 
 INCLUDE_ASM("nonmatchings/paf_117408", func_000BBAAC);
 

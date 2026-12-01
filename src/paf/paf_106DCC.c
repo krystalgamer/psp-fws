@@ -676,6 +676,10 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_00112B60);
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_001130D8);
 
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/paf_106DCC", func_000B5A48);
+#endif
+
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00113820);
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_001139F0);

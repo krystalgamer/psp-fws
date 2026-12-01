@@ -165,12 +165,6 @@ static inline int _waveThreadStart(int prio)
 
 typedef int (*SceWaveCallback)(int ch, void *buf, int size, int arg);
 
-
-
-
-
-
-
 int func_00165520(void)
 {
 	if (D_00173514 != 0)
@@ -205,6 +199,8 @@ int func_00165520(void)
 }
 
 INCLUDE_ASM("nonmatchings/paf_11E7AC", func_0011E914);
+
+INCLUDE_ASM("nonmatchings/paf_11E7AC", func_0011EA6C);
 
 int func_0011EBC8(unsigned int ch)
 {
@@ -739,5 +735,4 @@ INCLUDE_ASM("nonmatchings/paf_11E7AC", sceRegGetKeysNum);
 INCLUDE_ASM("nonmatchings/paf_11E7AC", sceRegGetKeys);
 
 INCLUDE_ASM("nonmatchings/paf_11E7AC", sceRegRemoveCategory);
-
 #endif

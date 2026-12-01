@@ -139,7 +139,13 @@ INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011C6FC);
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011C7C0);
 
 INCLUDE_ASM("nonmatchings/paf_11BFC0", _ZN3paf7SurfaceC1Eii9ImageMode10ImageOrderbiPvi);
+#endif
 
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C324C);
+#endif
+
+#if FW_VERSION < 270 || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_11BFC0", _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi);
 #endif
 
@@ -294,7 +300,13 @@ s32 func_0011D398(void) {
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011D3A0);
 
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011D414);
+#endif
 
+#if FW_VERSION < 270
+INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C3C98);
+#endif
+
+#if FW_VERSION < 270 || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_11BFC0", _ZN3paf7Surface10AttachCLUTERKNS_12SurfaceRCPtrINS_11SurfaceCLUTEEE);
 
 void func_0011D4E8(s32 arg0) {
@@ -394,7 +406,13 @@ INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011DF60);
 
 #if FW_VERSION < 270 || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011DFF8);
+#endif
 
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C48D8);
+#endif
+
+#if FW_VERSION < 270 || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_11BFC0", _ZN3paf11SurfaceCLUTC1E9ImageModePvi);
 #endif
 
@@ -416,6 +434,10 @@ INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011E2C4);
 
 #if FW_VERSION < 270 || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_11BFC0", _ZN3paf11SurfaceCLUTC1EPNS_11SurfacePoolE9ImageModei);
+#endif
+
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C4CD8);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 270

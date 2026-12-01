@@ -1122,6 +1122,8 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_00072BB0);
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_00072BC0);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_00072BD0);
+
+INCLUDE_ASM("nonmatchings/paf_0C52B8", func_00072BF0);
 #endif
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CBF80);
@@ -1551,6 +1553,8 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000752E8);
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000752F8);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_00075308);
+
+INCLUDE_ASM("nonmatchings/paf_0C52B8", func_00075318);
 #endif
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CE9D0);
