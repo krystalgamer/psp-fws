@@ -8202,9 +8202,101 @@ void func_000126C4(SceThread *thread, SceKernelSysClock *out) {
     u64ToSysClock(out, clocks);
 }
 
-INCLUDE_ASM("nonmatchings/threadman", sceKernelGetThreadStackFreeSize);
+s32 sceKernelGetThreadStackFreeSize(SceUID thid)
+{
+    SceSysmemUidCB *cb;
+    SceSysmemUidCB *uid;
+    SceThread *thread;
+    s32 intr;
+    u32 size;
+    u32 *stack;
+    u32 i;
+    void *ra = getRa();
+    u32 oldK1 = shiftK1Noreorder();
 
-INCLUDE_ASM("nonmatchings/threadman", sceKernelGetThreadKernelStackFreeSize);
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    if (thid == 0)
+        thid = g_threadmanInfo.currentThread->uid;
+    if (sceKernelGetUIDcontrolBlockWithType(thid, g_threadmanInfo.uidThreadType, &uid) != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x80020198;
+    }
+    cb = uid;
+    if (k1IsUserMode() && !(cb->attr & 1)) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800200D1;
+    }
+    thread = UID_CB_TO_DATA(cb, g_threadmanInfo.uidThreadType, SceThread);
+    if (g_threadmanInfo.logHandler != NULL)
+        g_threadmanInfo.logHandler(0x21, ra, 1, thid);
+    size = thread->stackSize;
+    stack = thread->stack;
+    sceKernelCpuResumeIntr(intr);
+    size /= 4;
+    stack += 4;
+    for (i = 0; i < size; i++) {
+        if (stack[i] != 0xFFFFFFFF)
+            break;
+    }
+    setK1(oldK1);
+    return i * 4;
+}
+
+s32 sceKernelGetThreadKernelStackFreeSize(SceUID thid)
+{
+    SceSysmemUidCB *cb;
+    SceSysmemUidCB *uid;
+    SceThread *thread;
+    s32 intr;
+    u32 size;
+    u32 *stack;
+    u32 i;
+    void *ra = getRa();
+    u32 oldK1 = shiftK1Noreorder();
+
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    if (thid == 0)
+        thid = g_threadmanInfo.currentThread->uid;
+    if (sceKernelGetUIDcontrolBlockWithType(thid, g_threadmanInfo.uidThreadType, &uid) != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x80020198;
+    }
+    cb = uid;
+    if (k1IsUserMode() && !(cb->attr & 1)) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800200D1;
+    }
+    thread = UID_CB_TO_DATA(cb, g_threadmanInfo.uidThreadType, SceThread);
+    if (g_threadmanInfo.logHandler != NULL)
+        g_threadmanInfo.logHandler(0x2A, ra, 1, thid);
+    if ((s32)thread->attr < 0) {
+        size = thread->kStackSize;
+        stack = thread->kStack;
+    } else {
+        size = thread->stackSize;
+        stack = thread->stack;
+    }
+    sceKernelCpuResumeIntr(intr);
+    stack += 4;
+    for (i = 0; i < size / 4; i++) {
+        if (stack[i] != 0xFFFFFFFF)
+            break;
+    }
+    setK1(oldK1);
+    return i * 4;
+}
 
 INCLUDE_ASM("nonmatchings/threadman", sceKernelReferThreadStatus);
 
