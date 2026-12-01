@@ -215,6 +215,7 @@ s32 func_00003588(s32);
 s32 func_000035B8(s32);
 void func_00003878(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_00003894(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+void func_000044F8(void);
 void func_00005F5C(struct Unk_sceVshCommonGui_88F5E3A8_0 *arg0, s32 arg1, s32 arg2);
 s32 *func_00006DB8(void);
 void func_000071EC(void);

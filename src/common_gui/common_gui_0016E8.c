@@ -10,7 +10,9 @@ INCLUDE_ASM("nonmatchings/common_gui_0016E8", _ZN3vsh13MessageDialog20ResetDialo
 
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", func_0000173C);
 
-INCLUDE_ASM("nonmatchings/common_gui_0016E8", func_000044F8);
+void func_000044F8(void) {
+
+}
 
 void func_000017BC(void) {
 }
