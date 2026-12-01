@@ -3061,7 +3061,7 @@ int PSJSObject::GetAttr(psjsname const &name, PSJSValue *out) const {
     return 1;
 }
 
-int PSJSObject::SetAttr(psjsname const &name, PSJSValue const &val) {
+void PSJSObject::SetAttr(psjsname const &name, PSJSValue const &val) {
     PSJSValue *slot = func_0002BCCC(&attrs, &name);
 
     *slot = PSJSValue(func_0002FEB4(context, val.impl));
@@ -3071,9 +3071,21 @@ int PSJSObject::DelAttr(psjsname const &name) {
     return func_0002BD94(&attrs, name);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZNK10PSJSObject7GetAttrEiP9PSJSValue);
+int PSJSObject::GetAttr(int i, PSJSValue *out) const {
+    psjsstring s(i);
+    unsigned short const *str = s.c_str();
+    psjsname n(context, str);
 
-INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN10PSJSObject7SetAttrEiRK9PSJSValue);
+    return GetAttr(n, out);
+}
+
+void PSJSObject::SetAttr(int i, PSJSValue const &val) {
+    psjsstring s(i);
+    unsigned short const *str = s.c_str();
+    psjsname n(context, str);
+
+    SetAttr(n, val);
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN10PSJSObject7DelAttrEi);
 

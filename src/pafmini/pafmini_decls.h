@@ -3243,10 +3243,10 @@ public:
     PAF_VSLOT(10);                                              /* func_0002B0BC in 1.00 */
     virtual int ToPrimitive(ToPrimitiveHint) const;
     virtual int GetAttr(psjsname const&, PSJSValue*) const;
-    virtual int SetAttr(psjsname const&, PSJSValue const&);
+    virtual void SetAttr(psjsname const&, PSJSValue const&);
     virtual int DelAttr(psjsname const&);
     virtual int GetAttr(int, PSJSValue*) const;
-    virtual int SetAttr(int, PSJSValue const&);
+    virtual void SetAttr(int, PSJSValue const&);
     virtual int DelAttr(int);
     static void operator delete(void *);
     s32 unk4;
@@ -3732,6 +3732,29 @@ public:
     void DecRef();
     void compare(psjsstring_impl const*) const;
     s32 refCount;
+    s32 unk4;
+    unsigned short const *str;  /* 0x08 */
+};
+extern "C" {
+void func_00031524(psjsstring *, int);
+void func_00029E58(s32 arg0, s32 *arg1, s32 arg2);
+extern unsigned short D_000FF198[];
+}
+/* reference-counted string / property name handles (inline destructors release) */
+class psjsstring {
+public:
+    psjsstring() {}
+    psjsstring(int i) { func_00031524(this, i); }
+    unsigned short const *c_str() const { return impl != 0 ? impl->str : D_000FF198; }
+    ~psjsstring() { if (impl) impl->DecRef(); }
+    psjsstring_impl *impl;
+};
+class psjsname {
+public:
+    psjsname() {}
+    psjsname(PSJSContext const *ctx, unsigned short const *s) { func_00029E58((s32) this, (s32 *) ctx, (s32) s); }
+    ~psjsname() { if (impl) impl->DecRef(); }
+    psjsname_impl *impl;
 };
 class vec4;
 namespace paf { class PhEvent; }
@@ -4115,7 +4138,9 @@ typedef struct SurfaceBase SurfaceBase;
 typedef struct SurfaceCLUT SurfaceCLUT;
 typedef struct SyncCall SyncCall;
 typedef struct Thread Thread;
+typedef struct psjsname psjsname;
 typedef struct psjsname_impl psjsname_impl;
+typedef struct psjsstring psjsstring;
 typedef struct psjsstring_impl psjsstring_impl;
 struct Class_000D0798 {
     void *vptr;
@@ -4532,7 +4557,13 @@ struct SyncCall {
 struct Thread {
     void *vptr;
 };
+struct psjsname {
+    void *vptr;
+};
 struct psjsname_impl {
+    void *vptr;
+};
+struct psjsstring {
     void *vptr;
 };
 struct psjsstring_impl {

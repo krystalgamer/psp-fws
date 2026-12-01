@@ -1256,6 +1256,8 @@ class psjsstring_impl {
 public:
     void DecRef();
     s32 refCount;
+    s32 unk4;
+    unsigned short const *str;  /* 0x08 */
 };
 extern "C++" {
 namespace paf {
@@ -1266,6 +1268,29 @@ class psjsname_impl {
 public:
     s32 refCount;
     void DecRef();
+};
+class psjsstring;
+extern "C" {
+void func_00034394(psjsstring *, int);
+void func_0002CB34(s32 arg0, s32 *arg1, s32 arg2);
+extern unsigned short D_00170848[];
+}
+/* reference-counted string / property name handles (inline destructors release) */
+class psjsstring {
+public:
+    psjsstring() {}
+    psjsstring(int i) { func_00034394(this, i); }              /* func_00034394 in 1.00 */
+    unsigned short const *c_str() const { return impl != 0 ? impl->str : D_00170848; }
+    ~psjsstring() { if (impl) impl->DecRef(); }
+    psjsstring_impl *impl;
+};
+class psjsname {
+public:
+    psjsname() {}
+    psjsname(PSJSContext const&, unsigned short const*, int);
+    psjsname(PSJSContext const *ctx, unsigned short const *s) { func_0002CB34((s32) this, (s32 *) ctx, (s32) s); }
+    ~psjsname() { if (impl) impl->DecRef(); }
+    psjsname_impl *impl;
 };
 namespace paf {
 class SyncCall {
@@ -1393,11 +1418,11 @@ public:
     PAF_VSLOT(10);                                              /* func_0002DD08 in 1.00 */
     virtual int ToPrimitive(ToPrimitiveHint) const;
     virtual int GetAttr(psjsname const&, PSJSValue*) const;
-    virtual int SetAttr(psjsname const&, PSJSValue const&);
+    virtual void SetAttr(psjsname const&, PSJSValue const&);
     virtual int DelAttr(psjsname const&);
     virtual int GetAttr(int, PSJSValue*) const;
-    virtual int SetAttr(int, PSJSValue const&);
-    virtual int DelAttr(int);
+    virtual void SetAttr(int, PSJSValue const&);
+    virtual void DelAttr(int);
     static void operator delete(void *);
     s32 unk4;
     PSJSAttrMap attrs;           /* 0x08 */
@@ -5917,7 +5942,9 @@ typedef struct SurfaceBase SurfaceBase;
 typedef struct SurfaceCLUT SurfaceCLUT;
 typedef struct SyncCall SyncCall;
 typedef struct Thread Thread;
+typedef struct psjsname psjsname;
 typedef struct psjsname_impl psjsname_impl;
+typedef struct psjsstring psjsstring;
 typedef struct psjsstring_impl psjsstring_impl;
 struct Class_00126170 {
     void *vptr;
@@ -6372,11 +6399,19 @@ struct SyncCall {
 struct Thread {
     void *vptr;
 };
+struct psjsname {
+    void *vptr;
+};
 struct psjsname_impl {
     void *vptr;
 };
+struct psjsstring {
+    void *vptr;
+    s32 unk4;
+};
 struct psjsstring_impl {
     void *vptr;
+    s32 unk4;
 };
 #endif
 

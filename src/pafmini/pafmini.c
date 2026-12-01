@@ -726,10 +726,10 @@ int PSJSObject::DelAttr(psjsname const& cxxp1) {
 int PSJSObject::DelAttr(int cxxp1) {
 }
 
-int PSJSObject::SetAttr(psjsname const& cxxp1, PSJSValue const& cxxp2) {
+void PSJSObject::SetAttr(psjsname const& cxxp1, PSJSValue const& cxxp2) {
 }
 
-int PSJSObject::SetAttr(int cxxp1, PSJSValue const& cxxp2) {
+void PSJSObject::SetAttr(int cxxp1, PSJSValue const& cxxp2) {
 }
 
 void _ZN10PSJSObjectC2ERK11PSJSContext(void) {
