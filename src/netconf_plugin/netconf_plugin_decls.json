@@ -718,7 +718,8 @@
   "sce_paf_private_malloc2": "void *sce_paf_private_malloc2(unsigned int size);",
   "sce_paf_private_memcpy": "void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);",
   "sce_paf_private_memset": "M2C_UNK sce_paf_private_memset(M2C_UNK *, M2C_UNK, M2C_UNK);",
-  "sce_paf_private_sprintf": "M2C_UNK sce_paf_private_sprintf(void *, M2C_UNK *, s32);"
+  "sce_paf_private_sprintf": "M2C_UNK sce_paf_private_sprintf(void *, M2C_UNK *, s32);",
+  "sce_paf_private_strlen": "s32 sce_paf_private_strlen(s32);"
  },
  "types": {
   "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int BusyIcon_Inc();\n    int GetString_Back();\n    int GetString_Enter();\n    int GetString_Option();\n    int Infobar_Close();\n    int Infobar_Close(bool);\n    int Infobar_IsOpened();\n    int ShowButtonNavigation_Back(bool);\n    int ShowButtonNavigation_Enter(bool);\n    int ShowButtonNavigation_Option(bool);\n}\n}\nnamespace paf {\nclass Framework {\npublic:\n    static void * Instance();\n};\n}\nenum Locale {};\nextern \"C++\" {\nnamespace vsh {\n    int GetString_Back(Locale);\n    int GetString_Enter(Locale);\n    int GetString_Option(Locale);\n}\n}\nnamespace paf {\nclass PhHandler {\npublic:\n    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);\n};\n}\nextern \"C++\" {\nnamespace vsh {\n    RetByValue SetButtonNavigationString_Back(wchar_t const*);\n    RetByValue SetButtonNavigationString_Enter(wchar_t const*);\n    RetByValue SetButtonNavigationString_Option(wchar_t const*);\n}\n}\n#endif",
@@ -758,7 +759,7 @@
   "VMapNode": "#ifdef __cplusplus\nstruct VMapNode {\n    VMapNode *parent;\n    VMapNode *left;\n    VMapNode *right;\n    VMapPair kv;\n};\n#endif",
   "VMapPair": "#ifdef __cplusplus\n/* key/value pair of VMap (destroyed inline: value, then key) */\nstruct VMapPair {\n    Str_000032BC key;\n    s32 keyRest[2];\n    VMapVal val;\n};\n#endif",
   "VMapVal": "#ifdef __cplusplus\n/* the map's value (real type unknown; holds a string at +8) */\nstruct VMapVal {\n    s32 unk0;\n    s32 unk4;\n    Str_000032BC str;\n    s32 unkC[2];\n};\n#endif",
-  "VStr": "#ifdef __cplusplus\n/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */\nclass VStr {\npublic:\n    char *buf;\n    s32 len;\n    s32 unk8;\n    VStr &operator=(const VStr &o);\n    VStr &Assign(const char *s, s32 n);\n};\n#endif",
+  "VStr": "#ifdef __cplusplus\n/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */\nclass VStr {\npublic:\n    char *buf;\n    s32 len;\n    s32 unk8;\n    VStr &operator=(const VStr &o);\n    VStr &Assign(const char *s, s32 n);\n    void Assign(const char *s);\n};\n#endif",
   "VStrArray": "#ifdef __cplusplus\n/* a growable array of VStr (vector-like), real name unknown */\nclass VStrArray {\npublic:\n    VStr *data;\n    s32 count;\n    s32 capacity;\n    void Reserve(s32 n) __asm__(\"func_0000E0BC\");\n    void PushBack(const VStr &s);\n};\n#endif",
   "VWStr": "#ifdef __cplusplus\n/* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */\nclass VWStr {\npublic:\n    u16 *buf;\n    s32 len;\n    VWStr &operator=(const VWStr &o);\n    VWStr &Assign(const u16 *s, s32 n);\n};\n#endif",
   "hand_func_0000128C": "typedef float f32;",
