@@ -750,7 +750,7 @@ PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1) {
 PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1, PSJSObject* cxxp2) {
 }
 
-void PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1, psjsstring const& cxxp2) {
+PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1, psjsstring const& cxxp2) {
 }
 
 PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1, bool cxxp2) {

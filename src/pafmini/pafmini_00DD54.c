@@ -3549,7 +3549,25 @@ void psjsstring_impl::DecRef() {
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002EC34);
 
-INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN10psjsstringC1EPKt);
+psjsstring::psjsstring(unsigned short const *s) {
+    s32 len = 0;
+
+    if (s != 0) {
+        len = func_0002F038((s32) s);
+    } else {
+        s = D_000FF198;
+    }
+    psjsstring_impl *p = (psjsstring_impl *) func_0002EF48(0xC);
+    func_0002EB18(p, s, len);
+    impl = p;
+    if (p != 0) {
+        p->refCount++;
+        if (p->str == 0) {
+            p->DecRef();
+            impl = 0;
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002ED8C);
 
@@ -3557,8 +3575,8 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002EE30);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002EED4);
 
-void func_0002EF48(s32 arg0) {
-    ::PSJS_Malloc((unsigned int) (arg0));
+void *func_0002EF48(s32 arg0) {
+    return (void *) ::PSJS_Malloc((unsigned int) (arg0));
 }
 
 void func_0002EF64(s32 arg0) {
@@ -3573,8 +3591,8 @@ void func_0002EF9C(s32 arg0) {
     ::PSJS_Free((void*) (arg0));
 }
 
-void func_0002EFB8(s32 arg0) {
-    ::PSJS_Malloc((unsigned int) (arg0));
+void *func_0002EFB8(s32 arg0) {
+    return (void *) ::PSJS_Malloc((unsigned int) (arg0));
 }
 
 void func_0002EFD4(s32 arg0) {
@@ -3736,7 +3754,19 @@ PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const &ctx, float f) {
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextRK10psjsstring);
+PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const &ctx, psjsstring const &s) {
+    PSJSValueImpl *v = 0;
+    s32 c = *(s32 *) &ctx;
+
+    if (c != 0) {
+        v = (PSJSValueImpl *) func_0003032C(c + 8);
+        if (v != 0) {
+            v->str = new (func_0002EFB8(4)) psjsstring(s);
+            v->type = 8;
+        }
+    }
+    return v;
+}
 
 PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const &ctx, PSJSObject *obj) {
     PSJSValueImpl *r = 0;

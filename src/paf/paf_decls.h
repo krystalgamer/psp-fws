@@ -1280,6 +1280,8 @@ class psjsstring {
 public:
     psjsstring() {}
     psjsstring(int i) { func_00034394(this, i); }              /* func_00034394 in 1.00 */
+    psjsstring(unsigned short const *s);
+    psjsstring(psjsstring const &o) : impl(o.impl) { if (impl) impl->refCount++; }
     unsigned short const *c_str() const { return impl != 0 ? impl->str : D_00170848; }
     ~psjsstring() { if (impl) impl->DecRef(); }
     psjsstring_impl *impl;
@@ -1351,6 +1353,7 @@ public:
     s32 type;           /* 2: bool, 4: number, 9: object */
     union {
         PSJSObject *obj;
+        psjsstring *str;
         float f;
         bool b;
         s32 i;
@@ -1362,6 +1365,7 @@ public:
     static s32 NewFromPool(PSJSContext const&, int);
     static s32 NewFromPool(PSJSContext const&, psjsvector const&);
     static PSJSValueImpl *NewFromPool(PSJSContext const&, PSJSObject*);
+    static PSJSValueImpl *NewFromPool(PSJSContext const&, psjsstring const&);
 };
 /* a reference to a PSJSValueImpl (released by the inline destructor) */
 class PSJSValue {
@@ -1433,6 +1437,8 @@ public:
 extern "C++" {
 int PSJS_Exec(PSJSContext const&);
 PSJSValueImpl *PSJS_BuildValueImpl_Object(PSJSContext const&);
+enum PSJS_EXCEPTION_TYPE {};
+PSJSValueImpl *PSJS_BuildValueImpl_Error(PSJSContext const&, PSJS_EXCEPTION_TYPE, char const*);
 PSJSValueImpl *PSJS_BuildValueImpl_Array(PSJSContext const&, int, PSJSValue*);
 PSJSValue PSJS_BuildValue_TemporaryObject(PSJSContext const&);
 void PSJS_RecycleValue_TemporaryObject(PSJSContext const&, PSJSValue&);
@@ -7572,12 +7578,13 @@ s32 func_00030334(s32 *arg0, s32 arg1);
 PSJSValueImpl *func_00030598(PSJSContext const *, PSJSValueImpl *);
 void func_00030728(PSJSValueImpl *);
 void func_00030A94(s32, PSJSValueImpl *);
+void func_00031878(void *, unsigned short const *, s32);
 void func_0003191C(struct Unk_func_0003191C_0 *arg0);
-void func_00031CC0(u32 arg0);
+void *func_00031CC0(u32 arg0);
 s32 func_00031CDC(s32 *arg0);
 void func_00031CF8(u32 arg0);
 void func_00031D14(void* arg0);
-void func_00031D30(u32 arg0);
+void *func_00031D30(u32 arg0);
 void func_00031D4C(void* arg0);
 void func_00031D68(u32 arg0);
 void func_00031D84(void* arg0);

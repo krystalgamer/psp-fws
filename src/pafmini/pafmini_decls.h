@@ -3270,13 +3270,14 @@ public:
     s32 type;           /* 2: bool, 4: number, 9: object */
     union {
         PSJSObject *obj;
+        psjsstring *str;
         float f;
         bool b;
         s32 i;
     };
     s32 unkC;
     static PSJSValueImpl *NewFromPool(PSJSContext const&, PSJSObject*);
-    void NewFromPool(PSJSContext const&, psjsstring const&);
+    static PSJSValueImpl *NewFromPool(PSJSContext const&, psjsstring const&);
     static PSJSValueImpl *NewFromPool(PSJSContext const&, float);
     static PSJSValueImpl *NewFromPool(PSJSContext const&, int);
     int DecRef();
@@ -3745,6 +3746,8 @@ class psjsstring {
 public:
     psjsstring() {}
     psjsstring(int i) { func_00031524(this, i); }
+    psjsstring(unsigned short const *s);
+    psjsstring(psjsstring const &o) : impl(o.impl) { if (impl) impl->refCount++; }
     unsigned short const *c_str() const { return impl != 0 ? impl->str : D_000FF198; }
     ~psjsstring() { if (impl) impl->DecRef(); }
     psjsstring_impl *impl;
@@ -5874,13 +5877,14 @@ void func_0002EAC4(void *arg0, s8 arg1, s32 arg2);
 void func_0002EADC(struct Unk_func_0002EADC_0 *arg0, s32 arg1, s32 arg2);
 void func_0002EAE8(struct Unk_func_0002EAE8_0 *arg0);
 void func_0002EAF8(struct Unk_func_0002EAF8_0 *arg0);
+void func_0002EB18(void *, unsigned short const *, s32);
 M2C_UNK func_0002EBB8(s32);
 void func_0002EBBC(void *);
-void func_0002EF48(s32 arg0);
+void *func_0002EF48(s32 arg0);
 void func_0002EF64(s32 arg0);
 void func_0002EF80(s32 arg0);
 void func_0002EF9C(s32 arg0);
-void func_0002EFB8(s32 arg0);
+void *func_0002EFB8(s32 arg0);
 void func_0002EFD4(s32 arg0);
 void func_0002EFF0(s32 arg0);
 void func_0002F00C(s32 arg0);
