@@ -449,7 +449,8 @@ typedef struct SceThread {
     s32 kStackSize; /* 0x80 */
     u8 unk84[0x88 - 0x84];
     void *gpReg; /* 0x88 */
-    u8 unk8C[0xD0 - 0x8C];
+    u8 unk8C[0x90 - 0x8C];
+    void *ktls[16]; /* 0x90: kernel TLS blocks */
     u32 attr; /* 0xD0 */
     u8 unkD4[0xE4 - 0xD4];
     s32 *preemptCount; /* 0xE4: &intrPreemptCount or &threadPreemptCount */
@@ -458,7 +459,7 @@ typedef struct SceThread {
     s32 releaseCount; /* 0xF0 */
     struct SceThreadContext *context; /* 0xF4: saved register context */
     void *callbackContext; /* 0xF8: saved context to return to after a callback */
-    u8 unkFC[0x100 - 0xFC];
+    void *vfpuContext; /* 0xFC */
     SceThreadSyscallFrame *unk100; /* 0x100 */
     u8 unk104[0x10C - 0x104];
 } SceThread;
@@ -501,6 +502,15 @@ typedef s32 (*SceThreadmanLogHandler)(s32 id, void *ra, s32 nargs, ...);
 
 /* the thread manager state (1.00: 0x6F4 bytes at 0x15518) */
 /* block of UIDs to delete later (cleaner thread), 0x28 bytes */
+/* kernel TLS slot, 0x14 bytes */
+typedef struct SceKTLSSlot {
+    u32 unk0;
+    s32 count; /* 0x04: threads holding a block */
+    u32 unk8;
+    void (*destructor)(void *block, void *arg); /* 0x0C */
+    void *arg; /* 0x10 */
+} SceKTLSSlot;
+
 typedef struct SceDeferredDelete {
     struct SceDeferredDelete *next;
     SceUID uids[8]; /* 0x04 */
@@ -514,14 +524,16 @@ typedef struct SceThreadmanInfo {
     SceThreadQueue readyQueue[128]; /* 0x018 */
     s32 dispatchDisabled; /* 0x418 */
 #if FW_VERSION < 150
-    u8 unk41C[0x428 - 0x41C];
+    void *vfpuContext; /* 0x41C: context loaded in the VFPU */
+    s32 vfpuKernelMode; /* 0x420 */
+    u8 unk424[0x428 - 0x424];
     SceKernelSysClock lastSwitchTime; /* 0x428: when the current thread started running */
     u32 unk430; /* 0x430: system time low word at last update */
     u32 unk434; /* 0x434: system time high word */
     u32 unk438; /* 0x438: next timer event (low word) */
     u8 unk43C[0x440 - 0x43C];
     SceUID unk440; /* 0x440: the alarm whose handler is running */
-    u8 unk444[0x584 - 0x444];
+    SceKTLSSlot ktls[16]; /* 0x444 */
     SceThread *idleThread; /* 0x584 */
     u8 unk588[0x58C - 0x588];
     s32 unk58C; /* 0x58C: cleaner thread has work */

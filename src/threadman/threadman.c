@@ -6461,7 +6461,33 @@ void sceKernelGetKTLS(s32 arg0) {
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/threadman", func_0000E524);
+s32 func_0000E524(SceThread *thread)
+{
+    s32 pending = 0;
+    s32 i;
+    s32 intr;
+
+    for (i = 0; i < 16; i++) {
+        void *block = thread->ktls[i];
+        SceKTLSSlot *slot;
+        if (block == NULL)
+            continue;
+        slot = &g_threadmanInfo.ktls[i];
+        if (slot->destructor != NULL) {
+            if (thread != g_threadmanInfo.currentThread) {
+                pending = 1;
+                continue;
+            }
+            slot->destructor(block, slot->arg);
+        }
+        sceKernelFreeHeapMemory(g_threadmanInfo.heapId, block);
+        intr = sceKernelCpuSuspendIntr();
+        thread->ktls[i] = NULL;
+        slot->count--;
+        sceKernelCpuResumeIntr(intr);
+    }
+    return pending;
+}
 #endif
 
 #if FW_VERSION >= 282
