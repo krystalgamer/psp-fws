@@ -80,7 +80,7 @@ int sceHttpInit(SceSize pool_size) {
         goto fail;
     }
     if (pool_size != 0) {
-        ret = func_0000D6FC("libhttp_pool", 2, 0, pool_size, NULL);
+        ret = sceKernelCreateVpl("libhttp_pool", 2, 0, pool_size, NULL);
         if (ret < 0) {
             goto fail;
         }
@@ -115,7 +115,7 @@ int sceHttpInit(SceSize pool_size) {
         goto fail;
     }
     if (pool_size != 0) {
-        ret = func_0000D894("libhttp_pool", 2, 0, pool_size, NULL);
+        ret = sceKernelCreateVpl("libhttp_pool", 2, 0, pool_size, NULL);
         if (ret < 0) {
             goto fail;
         }
@@ -2907,27 +2907,27 @@ int _try_resolve_hostname(SceHttpConn *connection) {
     } else {
         hostname = (char *)connection->hostname;
     }
-    ret = func_0000D94C(2, hostname, &connection->sin.sin_addr);
+    ret = sceNetInetInetPton(2, hostname, &connection->sin.sin_addr);
     if (ret != 1) {
         resolver_buf = _sceHttpMallocInternal(5000);
         if (resolver_buf == NULL) {
             ret = 0x80431022;
             goto end;
         }
-        ret = func_0000D954((int *)&resolver_id, resolver_buf, 5000);
+        ret = sceNetResolverCreate((int *)&resolver_id, resolver_buf, 5000);
         if (ret < 0) {
             goto end;
         }
         connection->status = 1;
         connection->resolver_id = resolver_id;
-        ret = func_0000D964(resolver_id, hostname, &connection->sin.sin_addr,
+        ret = sceNetResolverStartNtoA(resolver_id, hostname, &connection->sin.sin_addr,
                                       connection->tmpl.resolver_timeo, connection->tmpl.resolver_retry);
         connection->status = 2;
         if (ret < 0) {
-            func_0000D95C(resolver_id);
+            sceNetResolverDelete(resolver_id);
             goto end;
         }
-        ret = func_0000D95C(resolver_id);
+        ret = sceNetResolverDelete(resolver_id);
         if (ret < 0) {
             goto end;
         }
@@ -2980,10 +2980,10 @@ int func_0000786C(SceHttpAuth100 *auth, unsigned char *header, SceSize size) {
     int proxy = 0;
     int ret;
 
-    ret = func_0000D7E4(header, size, (const unsigned char *)"WWW-Authenticate", &value, &len);
+    ret = sceParseHttpResponseHeader(header, size, (const unsigned char *)"WWW-Authenticate", &value, &len);
     if (ret < 0) {
         proxy = 1;
-        ret = func_0000D7E4(header, size, (const unsigned char *)"Proxy-WWW-Authenticate", &value, &len);
+        ret = sceParseHttpResponseHeader(header, size, (const unsigned char *)"Proxy-WWW-Authenticate", &value, &len);
         if (ret < 0) {
             ret = 0x80431025;
             goto end;
@@ -3005,10 +3005,10 @@ int func_0000786C(SceHttpAuth100 *auth, unsigned char *header, SceSize size) {
     int proxy = 0;
     int ret;
 
-    ret = func_0000D97C(header, size, (const unsigned char *)"WWW-Authenticate", &value, &len);
+    ret = sceParseHttpResponseHeader(header, size, (const unsigned char *)"WWW-Authenticate", &value, &len);
     if (ret < 0) {
         proxy = 1;
-        ret = func_0000D97C(header, size, (const unsigned char *)"Proxy-WWW-Authenticate", &value, &len);
+        ret = sceParseHttpResponseHeader(header, size, (const unsigned char *)"Proxy-WWW-Authenticate", &value, &len);
         if (ret < 0) {
             ret = 0x80431025;
             goto end;
