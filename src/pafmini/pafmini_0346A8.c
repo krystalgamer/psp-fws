@@ -2852,11 +2852,20 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004B354);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004B43C);
 
+#if FW_VERSION == 100
+int paf::PhSText::SetColumnOffset(float off) {
+    if (*(float *) ((u8 *) this + 0x148) != off) {
+        *(float *) ((u8 *) this + 0x148) = off;
+        func_000494B8(this, (*((u8 *) this + 0x7C) != 0 || *((u8 *) this + 0x7D) != 0) ? 1 : 2);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf7PhSText15SetColumnOffsetEf);
 
-#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004B508);
-#else
+#endif
+
+#if FW_VERSION == 100
 s32 func_0004B508(void *arg0, u32 arg1) {
     s32 var_a2;
 
@@ -3899,13 +3908,21 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00069474);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhWidget13SetAppearanceEPNS_8PhAppearE);
 #endif
 
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZNK3paf8PhWidget8GetChildEi);
+int paf::PhWidget::GetChild(int i) const {
+    if (i < *(s32 *) ((u8 *) this + 0x1DC)) {
+        return (*(PafArray<s32> const *) ((u8 *) this + 0x1D8))[i];
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhWidget11RemoveChildEi);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhWidget11RemoveChildEPKS0_);
 
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhWidget11RegistChildEPS0_);
+void paf::PhWidget::RegistChild(paf::PhWidget *child) {
+    func_00040A0C((u8 *) this + 0x1D8, &child);
+    UpdateCameras();
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhWidget9FindChildEPKci);
 
@@ -4036,7 +4053,15 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhWidget11SetIntervalEifPFvPS
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhWidget10SetTimeoutEifPFvPS0_PNS_7PhTimerEiPvES4_);
 
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhWidget8SetStyleEib);
+int paf::PhWidget::SetStyle(int id, bool v) {
+    int r = 0;
+    s32 p = *(s32 *) ((u8 *) this + 0x1E8);
+
+    if (p != 0) {
+        r = M2C_FIELD(*(void **) p, int (**)(s32, int, bool), 0x2C)(p, id, v);
+    }
+    return r;
+}
 
 M2C_UNK _ZN3paf8PhWidget8SetStyleEii(void * self, s32 a1, s32 a2) {
     s32 r = 0;
@@ -4068,7 +4093,15 @@ s32 _ZN3paf8PhWidget8SetStyleEiRK4vec4(s32 self) {
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhWidget8SetStyleEiib);
+int paf::PhWidget::SetStyle(int id, int s, bool v) {
+    int r = 0;
+    s32 p = *(s32 *) ((u8 *) this + 0x1E8);
+
+    if (p != 0) {
+        r = M2C_FIELD(*(void **) p, int (**)(s32, int, int, bool), 0x3C)(p, id, s, v);
+    }
+    return r;
+}
 
 M2C_UNK _ZN3paf8PhWidget8SetStyleEiii(void * self, s32 a1, s32 a2, s32 a3) {
     s32 r = 0;

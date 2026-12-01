@@ -720,16 +720,16 @@ void _Z31PSJS_BuildValue_TemporaryObjectRK11PSJSContext(void) {
 void _Z33PSJS_RecycleValue_TemporaryObjectRK11PSJSContextR9PSJSValue(void) {
 }
 
-void PSJSObject::DelAttr(psjsname const& cxxp1) {
+int PSJSObject::DelAttr(psjsname const& cxxp1) {
 }
 
-void PSJSObject::DelAttr(int cxxp1) {
+int PSJSObject::DelAttr(int cxxp1) {
 }
 
-void PSJSObject::SetAttr(psjsname const& cxxp1, PSJSValue const& cxxp2) {
+int PSJSObject::SetAttr(psjsname const& cxxp1, PSJSValue const& cxxp2) {
 }
 
-void PSJSObject::SetAttr(int cxxp1, PSJSValue const& cxxp2) {
+int PSJSObject::SetAttr(int cxxp1, PSJSValue const& cxxp2) {
 }
 
 void _ZN10PSJSObjectC2ERK11PSJSContext(void) {
@@ -744,7 +744,7 @@ void PSJSContext::RegistGlobal(char const* cxxp1, PSJSValueImpl* cxxp2) {
 void PSJSPageTable::PageCloseAll(paf::View* cxxp1) {
 }
 
-void PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1) {
+PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1) {
 }
 
 void PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1, PSJSObject* cxxp2) {
@@ -780,16 +780,16 @@ void _ZN9PSJSValueaSEP13PSJSValueImpl(void) {
 void _ZN9PSJSValueaSERKS_(void) {
 }
 
-void PSJSObject::IsSubClass(unsigned short const* cxxp1) const {
+int PSJSObject::IsSubClass(unsigned short const* cxxp1) const {
 }
 
 void _ZNK10PSJSObject11ToPrimitiveE15ToPrimitiveHint(void) {
 }
 
-void PSJSObject::GetAttr(psjsname const& cxxp1, PSJSValue* cxxp2) const {
+int PSJSObject::GetAttr(psjsname const& cxxp1, PSJSValue* cxxp2) const {
 }
 
-void PSJSObject::GetAttr(int cxxp1, PSJSValue* cxxp2) const {
+int PSJSObject::GetAttr(int cxxp1, PSJSValue* cxxp2) const {
 }
 
 void PSJSContext::GetUserData() const {
@@ -801,7 +801,7 @@ void PSJSValue::ToBool() const {
 void PSJSValue::GetAttr(PSJSContext const& cxxp1, psjsname const& cxxp2, PSJSValue* cxxp3) const {
 }
 
-void PSJSValue::IsClass(unsigned short const* cxxp1) const {
+int PSJSValue::IsClass(unsigned short const* cxxp1) const {
 }
 
 void PSJSValue::ToFloat() const {

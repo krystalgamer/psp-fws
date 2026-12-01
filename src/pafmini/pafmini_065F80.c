@@ -833,6 +833,30 @@ s32 paf::PhText::GetCurrentPos() const {
     return var_v1;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZNK3paf6PhText15GetVisibleLinesEv);
+#if FW_VERSION == 100
+float paf::PhText::GetVisibleLines() const {
+    float r = 0.0f;
+    void *p = *(void **) ((u8 *) this + 0x1E8);
 
+    if (p != 0) {
+        r = func_00078614(p);
+    }
+    return r;
+}
+#else
+INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZNK3paf6PhText15GetVisibleLinesEv);
+#endif
+
+#if FW_VERSION == 100
+float paf::PhText::GetLineHeight() const {
+    float r = 0.0f;
+    void *p = *(void **) ((u8 *) this + 0x1E8);
+
+    if (p != 0) {
+        r = func_0007862C(p);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZNK3paf6PhText13GetLineHeightEv);
+#endif

@@ -566,10 +566,21 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* paf's array container (data, count); its inline operator[] puts the base first in the address add */
+extern "C++" {
+template <class T> class PafArray {
+public:
+    T *data;
+    s32 count;
+    T &operator[](int i) { return data[i]; }
+    T const &operator[](int i) const { return data[i]; }
+};
+}
 class vec4;
 namespace paf { class SurfacePool; }
 namespace paf { class PhSRender; }
 namespace paf { class PhEvent; }
+namespace paf { class PhFontStyle; }
 class PSJSContext {
 public:
     s32 GetUserData() const;
@@ -647,6 +658,8 @@ namespace paf {
 class PhClock {
 public:
     s32 WidgetType();
+    struct datetime_t { s16 unk0; s16 unk2; s16 unk4; s16 unk6; };
+    int GetTime(paf::PhClock::datetime_t&);
 };
 }
 namespace paf {
@@ -762,6 +775,7 @@ namespace paf {
 class PhScene {
 public:
     s32 WidgetType();
+    int GetCamera(int) const;
 };
 }
 namespace paf {
@@ -787,12 +801,24 @@ public:
     s32 GetCurrentPos() const;
     s32 EraseText(int);
     void ReleaseSurface();
+    float GetVisibleLines() const;
+    float GetLineHeight() const;
+    float GetTextWidth() const;
+    int EraseText(unsigned int, unsigned int);
+    void RemoveAllAttrs();
+    int SetFontStyle(paf::PhFontStyle const&);
+    void SetSize(vec4 const&);
 };
 }
 namespace paf {
 class PhXmBar {
 public:
     s32 WidgetType();
+    void DeleteItem(int, int, float);
+    void InsertItem(int, int);
+    void ScrollUp(float, paf::PhEvent*);
+    void ScrollDown(float, paf::PhEvent*);
+    void CloseOff(int, int, float, float);
 };
 }
 namespace paf {
@@ -809,6 +835,11 @@ public:
     s32 SetKeyMask(int);
     int FocusIn(float);
     int Redraw(int);
+    void DeleteItem(int, float);
+    void InsertItem(int);
+    void ScrollUp(float, paf::PhEvent*);
+    void ScrollDown(float, paf::PhEvent*);
+    void CloseOff(int, float, float);
 };
 }
 namespace paf {
@@ -7694,6 +7725,7 @@ s32 func_000C46D4(void);
 s32 func_000C46E0(void);
 s32 func_000C4E70(struct Unk_func_000C4E70_0 *arg0);
 void func_000C4FCC(struct Unk_func_000C4FCC_0 *arg0);
+void func_000C5108(void *, void *);
 s32 func_000C517C(s32, s32);
 void func_000C523C(struct Unk_func_000C523C_0 *arg0);
 s32 func_000C5248(void);

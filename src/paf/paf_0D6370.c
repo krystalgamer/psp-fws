@@ -102,13 +102,21 @@ INCLUDE_ASM("nonmatchings/paf_0D6370", func_0007D530);
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget13SetAppearanceEPNS_8PhAppearE);
 #endif
 
-INCLUDE_ASM("nonmatchings/paf_0D6370", _ZNK3paf8PhWidget8GetChildEi);
+int paf::PhWidget::GetChild(int i) const {
+    if (i < *(s32 *) ((u8 *) this + 0x1DC)) {
+        return (*(PafArray<s32> const *) ((u8 *) this + 0x1D8))[i];
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget11RemoveChildEi);
 
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget11RemoveChildEPKS0_);
 
-INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget11RegistChildEPS0_);
+void paf::PhWidget::RegistChild(paf::PhWidget *child) {
+    func_000C5108((u8 *) this + 0x1D8, &child);
+    UpdateCameras();
+}
 
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget9FindChildEPKci);
 
@@ -239,7 +247,15 @@ INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget11SetIntervalEifPFvPS0_PN
 
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget10SetTimeoutEifPFvPS0_PNS_7PhTimerEiPvES4_);
 
-INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget8SetStyleEib);
+int paf::PhWidget::SetStyle(int id, bool v) {
+    int r = 0;
+    s32 p = *(s32 *) ((u8 *) this + 0x1E8);
+
+    if (p != 0) {
+        r = M2C_FIELD(*(void **) p, int (**)(s32, int, bool), 0x2C)(p, id, v);
+    }
+    return r;
+}
 
 M2C_UNK _ZN3paf8PhWidget8SetStyleEii(void * self, s32 a1, s32 a2) {
     s32 r = 0;
@@ -271,7 +287,15 @@ s32 _ZN3paf8PhWidget8SetStyleEiRK4vec4(s32 self) {
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget8SetStyleEiib);
+int paf::PhWidget::SetStyle(int id, int s, bool v) {
+    int r = 0;
+    s32 p = *(s32 *) ((u8 *) this + 0x1E8);
+
+    if (p != 0) {
+        r = M2C_FIELD(*(void **) p, int (**)(s32, int, int, bool), 0x3C)(p, id, s, v);
+    }
+    return r;
+}
 
 M2C_UNK _ZN3paf8PhWidget8SetStyleEiii(void * self, s32 a1, s32 a2, s32 a3) {
     s32 r = 0;

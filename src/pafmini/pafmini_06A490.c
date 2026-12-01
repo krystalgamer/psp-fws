@@ -21,7 +21,16 @@ s32 scePaf_1232B7A3(struct Unk_scePaf_1232B7A3_0 *arg0, s32 arg1, s32 arg2) {
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006A528);
 
-INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf6PhText9EraseTextEjj);
+int paf::PhText::EraseText(unsigned int pos, unsigned int len) {
+    int r = -1;
+    void *p = *(void **) ((u8 *) this + 0x1E8);
+
+    if (p != 0) {
+        *((u8 *) this + 0x334) = 1;
+        r = ((s32 (*)(void *, unsigned int, unsigned int)) func_000786AC)(p, pos, len);
+    }
+    return r;
+}
 
 s32 paf::PhText::EraseText(int cxxp1) {
     struct Unk_scePaf_B9BE69FD_0 *arg0 = (struct Unk_scePaf_B9BE69FD_0 *) this;
@@ -86,11 +95,29 @@ s32 _ZN3paf6PhText10RemoveAttrENS_14PhTextAttrTypeEjj(struct Unk_scePaf_AEEF2A7C
     return var_v1;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf6PhText14RemoveAllAttrsEv);
+void paf::PhText::RemoveAllAttrs() {
+    s32 p = *(s32 *) ((u8 *) this + 0x1E8);
+
+    if (p != 0) {
+        func_000787D0((struct Unk_func_000787D0_0 *) p);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00081D2C);
 
+#if FW_VERSION == 100
+float paf::PhText::GetTextWidth() const {
+    float r = 0.0f;
+    void *p = *(void **) ((u8 *) this + 0x1E8);
+
+    if (p != 0) {
+        r = func_00078838(p);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZNK3paf6PhText12GetTextWidthEv);
+#endif
 
 void paf::PhText::ReleaseSurface() {
     struct Unk_scePaf_A574DB92_0 *arg0 = (struct Unk_scePaf_A574DB92_0 *) this;
