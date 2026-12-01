@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* cflags[100]: -O2 */
 /* cflags[152]: -Os */
 /* cflags[150]: -Os */
 /* cflags[100,102,103]: -Os */
@@ -327,11 +328,11 @@ INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000C70);
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000CDC);
 #else
 void func_00000CDC(void) {
-    s32 temp_v0;
+    paf::View *view;
 
-    temp_v0 = ((s32) paf::View::Find((char const*) (&D_000013A4)));
-    if (temp_v0 != 0) {
-        ((paf::View *) (temp_v0))->paf::View::PlaySound((char const*) (&D_00001434));
+    view = (paf::View *) paf::View::Find((char const *) &D_000013A4);
+    if (view != NULL) {
+        view->PlaySound((char const *) &D_00001434);
     }
 }
 #endif
