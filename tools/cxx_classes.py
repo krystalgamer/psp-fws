@@ -128,7 +128,7 @@ def relayout(types):
         if not any(g in t for g in GENERATED):
             continue
         fs = struct_fields(t)
-        if not fs:
+        if not fs or any(f[0] is None for f in fs.values()):  # hand-typed (class) members: keep the layout
             continue
         pos = class_end(base) if base and base in declared else 4
         inherited, b = {}, base
