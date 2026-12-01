@@ -171,6 +171,21 @@ struct VMapNode {
 #endif
 
 #ifdef __cplusplus
+struct VMapIter {
+    VMapNode *node;
+    VMapIter(VMapNode *n) : node(n) {}
+    VMapIter(const VMapIter &o) : node(o.node) {}
+};
+/* pair<iterator, inserted> */
+struct VMapInsertResult {
+    VMapIter it;
+    bool inserted;
+    VMapInsertResult(const VMapIter &i, const bool &b) : it(i), inserted(b) {}
+    VMapInsertResult(const VMapInsertResult &o) : it(o.it), inserted(o.inserted) {}
+};
+#endif
+
+#ifdef __cplusplus
 /* a string-keyed binary-tree map (template instance; real name unknown) */
 class VMap {
 public:
@@ -178,6 +193,8 @@ public:
     s32 count;
     VMapNode *First() __asm__("func_00002C28");
     void Clear();
+    VMapNode *InsertNode(const VMapPair &kv, bool *inserted) __asm__("func_000029F0");
+    VMapInsertResult Insert(const VMapPair &kv);
 };
 #endif
 
