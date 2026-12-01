@@ -281,7 +281,7 @@ void func_00000B58(SceResidentLibrary *lib, SceResidentLibraryEntryTable *ent) {
     const char *libName;
     u16 version, attribute, stubCount;
     u8 len, vStubCount;
-    s32 once = 0;
+    s32 once = 0; /* permuter: the do/while(once) splits the load and store blocks */
 
     lib->libEntryTable = ent;
     entryTable = ent->entryTable;
@@ -647,7 +647,7 @@ s32 sceKernelSetBootCallbackLevel(s32 (*bootCBFunc)(void *, s32, void *), u32 fl
     s32 result;
     s32 ret;
 
-    result = (cb != NULL);
+    result = (cb != NULL); /* permuter: result doubles as the test so ret gets $a0 */
     if (!result) {
         result = bootCBFunc((void *)1, 0, NULL);
         ret = 0;
