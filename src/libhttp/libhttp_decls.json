@@ -198,6 +198,7 @@
   "func_00015540": "void func_00015540(void);",
   "func_00015A10": "void func_00015A10(s32 arg0);",
   "func_00015A40": "void func_00015A40(void);",
+  "lh_toupper": "int lh_toupper(int c) __asm__(\"func_0000BAD4\");",
   "module_start": "s32 module_start(void);",
   "module_stop": "s32 module_stop(void);",
   "sceHttpAddExtraHeader": "int sceHttpAddExtraHeader(int id, const SceUChar8 *name, const SceUChar8 *value, int mode);",

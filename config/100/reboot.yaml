@@ -58,6 +58,7 @@ segments:
       - [0x1CAC, c, reboot_002A4C]
       - [0x1D8C, c, reboot_002D0C]
       - [0x2B60, c, reboot_nand]
+      - [0x3600, c, reboot_003580]
       - [0x3B48, c, reboot_nand_tail]
       - [0x5330, c, reboot_008F5C]
       - [0x11774, c, reboot_012C04]

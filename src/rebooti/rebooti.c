@@ -136,9 +136,26 @@ INCLUDE_RODATA("nonmatchings/rebooti", D_00012AF4);
 
 INCLUDE_RODATA("nonmatchings/rebooti", D_00012AFC);
 
-INCLUDE_ASM("nonmatchings/rebooti", Kprintf);
+s32 Kprintf(const char *fmt, ...) {
+    __builtin_va_list ap;
+    s32 intr;
+    s32 ret = 0;
 
-INCLUDE_ASM("nonmatchings/rebooti", func_00001AE0);
+    intr = func_00001C2C();
+    __builtin_va_start(ap, fmt);
+    if (D_00014F14 != NULL) {
+        ret = D_00014F14(D_00014F18, fmt, ap);
+    }
+    func_00001C58(intr);
+    return ret;
+}
+
+s32 func_00001AE0(s32 fd, void *data, s32 len) {
+    if (D_00015268 == NULL) {
+        return 0x80020001;
+    }
+    return ((s32 (*)(s32, void *, s32))D_00015268)(fd, data, len);
+}
 
 s32 func_00001B10(s32 arg0) {
     D_00015268 = arg0;
