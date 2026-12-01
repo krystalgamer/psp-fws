@@ -124,7 +124,6 @@ func_00027C74 = 0x00027C74; // type:func
 func_00027D24 = 0x00027D24; // type:func
 func_00027D60 = 0x00027D60; // type:func
 func_00028930 = 0x00028930; // type:func
-func_000289B8 = 0x000289B8; // type:func
 func_00028C18 = 0x00028C18; // type:func
 func_00028CAC = 0x00028CAC; // type:func
 func_00028EAC = 0x00028EAC; // type:func
