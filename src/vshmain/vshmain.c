@@ -13455,7 +13455,14 @@ void *vsh_36C11185(void) {
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 350)
-INCLUDE_ASM("nonmatchings/vshmain", _ZN3vsh10FixedAlloc4LockEPKc);
+void *vsh::FixedAlloc::Lock(const char *who) {
+    if (this->owner != NULL) {
+        sce_paf_private_printf("FixedAlloc::Lock : %s already using.\n", (s32) this->owner);
+        return NULL;
+    }
+    this->owner = who;
+    return this->buffer;
+}
 #endif
 
 #if FW_VERSION < 350

@@ -65,7 +65,11 @@ namespace vsh {
 namespace vsh {
 class FixedAlloc {
 public:
+    void *buffer;
+    s32 unk4;
+    const char *owner;
     void * Instance();
+    void *Lock(const char *who);
 };
 }
 #endif
@@ -842,6 +846,7 @@ struct Class_0002B928 {
 };
 struct FixedAlloc {
     void *vptr;
+    s32 unk4;
 };
 struct Framework {
     void *vptr;
