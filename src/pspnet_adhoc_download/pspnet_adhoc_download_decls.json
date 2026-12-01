@@ -19,7 +19,8 @@
   "sceKernelDeleteVpl": "s32 sceKernelDeleteVpl(s32);",
   "sceKernelFreeVpl": "s32 sceKernelFreeVpl(s32, void *);",
   "sceNetAdhocDownloadInitServer": "s32 sceNetAdhocDownloadInitServer(s32 arg0);",
-  "sceNetAdhocMatchingDelete": "s32 sceNetAdhocMatchingDelete(s32 id);"
+  "sceNetAdhocMatchingDelete": "s32 sceNetAdhocMatchingDelete(s32 id);",
+  "sceNetAdhocSetSocketAlert": "s32 sceNetAdhocSetSocketAlert(s32 id, s32 flag);"
  },
  "types": {
   "0_libsym_memchr": "#if FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 152\n#define LIBSYM_memchr __asm__(\"memchr\")\n#else\n#define LIBSYM_memchr\n#endif",
@@ -35,6 +36,7 @@
   "D_000023C4": "extern SceDlCtx *D_000023C4;",
   "D_000023C8": "extern s32 D_000023C8;",
   "D_000023FC": "extern s32 D_000023FC;",
+  "D_00003D64": "extern void *D_00003D64;",
   "D_00003D90": "extern s32 D_00003D90;"
  }
 }

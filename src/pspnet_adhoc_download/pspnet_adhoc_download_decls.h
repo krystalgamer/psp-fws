@@ -47,6 +47,7 @@ extern s32 D_000023C0;
 extern SceDlCtx *D_000023C4;
 extern s32 D_000023C8;
 extern s32 D_000023FC;
+extern void *D_00003D64;
 extern s32 D_00003D90;
 
 #if FW_VERSION == 100
@@ -73,5 +74,6 @@ s32 sceKernelDeleteVpl(s32);
 s32 sceKernelFreeVpl(s32, void *);
 s32 sceNetAdhocDownloadInitServer(s32 arg0);
 s32 sceNetAdhocMatchingDelete(s32 id);
+s32 sceNetAdhocSetSocketAlert(s32 id, s32 flag);
 
 #endif

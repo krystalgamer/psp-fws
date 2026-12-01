@@ -3,9 +3,9 @@
 /* cflags[271]: -O2 -frename-registers -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
-/* cflags[152]: -O2 -frename-registers */
-/* cflags[150]: -O2 -frename-registers */
-/* cflags[100,102,103]: -O2 -frename-registers */
+/* cflags[152]: -O2 -frename-registers -fno-guess-branch-probability */
+/* cflags[150]: -O2 -frename-registers -fno-guess-branch-probability */
+/* cflags[100,102,103]: -O2 -frename-registers -fno-guess-branch-probability */
 #include "common.h"
 #include "pspnet_adhoc_download_decls.h"
 
@@ -176,7 +176,30 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadStartServer
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadAbortReplySession);
 
-#if FW_VERSION < 250
+#if FW_VERSION < 201
+s32 sceNetAdhocDownloadAbortSend(void)
+{
+    s32 ret;
+
+    ret = 0x80410C01;
+    if (D_00002390 == 0)
+        goto end;
+    ret = 0x80410C05;
+    if (D_00002394 == NULL)
+        goto end;
+    ret = 0x80410C07;
+    if (D_00002394->state != 4)
+        goto end;
+    if (D_00002394->sock <= 0)
+        goto end;
+    sceNetAdhocSetSocketAlert(D_00002394->sock, 0x3F0);
+    ret = 0;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadAbortSend);
 #endif
 
@@ -270,7 +293,20 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_0000158C);
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00001BD4);
 #endif
 
+#if FW_VERSION < 201
+void *func_00001CC8(const u8 *mac)
+{
+    u8 *node;
+
+    for (node = D_00003D64; node != NULL; node = *(u8 **)node) {
+        if (func_00001DD4(node + 0xC, mac, 6) == 0)
+            break;
+    }
+    return node;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00001CC8);
+#endif
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00001D24);
 
@@ -290,7 +326,30 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadStartClient
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadAbortRequestSession);
 
+#if FW_VERSION < 201
+s32 sceNetAdhocDownloadAbortRecv(void)
+{
+    s32 ret;
+
+    ret = 0x80410C01;
+    if (D_000023C0 == 0)
+        goto end;
+    ret = 0x80410C05;
+    if (D_000023C4 == NULL)
+        goto end;
+    ret = 0x80410C07;
+    if (D_000023C4->state != 3)
+        goto end;
+    if (D_000023C4->sock <= 0)
+        goto end;
+    sceNetAdhocSetSocketAlert(D_000023C4->sock, 0x3F0);
+    ret = 0;
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadAbortRecv);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadStopClient);
