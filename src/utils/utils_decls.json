@@ -18,13 +18,14 @@
   "sceKernelAssert": "void sceKernelAssert(s32 test, s32 lvl);",
   "sceKernelGzipGetComment": "s32 sceKernelGzipGetComment(s32 arg0);",
   "sceKernelGzipGetCompressedData": "s32 sceKernelGzipGetCompressedData(s32 arg0);",
-  "sceKernelGzipGetInfo": "s32 sceKernelGzipGetInfo(s32, s32, s32, s32, s32, s32);",
+  "sceKernelGzipGetInfo": "s32 sceKernelGzipGetInfo(u8 *src, u8 **extra, u8 **name, u8 **comment, u16 *crc, u8 **data);",
   "sceKernelGzipGetName": "s32 sceKernelGzipGetName(s32 arg0);",
   "sceKernelRegisterLibcRtcFunc": "s32 sceKernelRegisterLibcRtcFunc(s32 arg0, s32 arg1, s32 arg2);",
   "sceKernelReleaseLibcRtcFunc": "s32 sceKernelReleaseLibcRtcFunc(void);",
   "sceKernelSetGPIMask": "void sceKernelSetGPIMask(s32 arg0, s32 arg1);",
   "sceKernelSetGPOMask": "void sceKernelSetGPOMask(s32 arg0, s32 arg1);",
-  "sceUtilsKernelDcacheWBinvRange": "void sceUtilsKernelDcacheWBinvRange(void *addr, u32 size);"
+  "sceUtilsKernelDcacheWBinvRange": "void sceUtilsKernelDcacheWBinvRange(void *addr, u32 size);",
+  "u_memcpy": "void *u_memcpy(void *d, const void *s, u32 n) __asm__(\"memcpy\");"
  },
  "types": {},
  "vars": {

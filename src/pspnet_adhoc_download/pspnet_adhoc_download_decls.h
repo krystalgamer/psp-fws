@@ -36,11 +36,11 @@ M2C_UNK D_00003BEC();
 #endif
 s32 *func_00000A9C(void *arg0);
 void *func_00001D28(const void *s, int c, int n) LIBSYM_memchr;
-s32 func_00001D60(s32, s32);
+void *func_00001D60(void *dst, const void *src, s32 n);
 int func_00001DD4(const void *s1, const void *s2, int n) LIBSYM_memcmp;
 u8 *func_00001E14(u8 *arg0, u8 *arg1, s32 arg2) LIBSYM_memcpy;
 void *func_00001E48(void *s, int c, int n) LIBSYM_memset;
-void func_00001EB4(s32 arg0, s32 arg1);
+void func_00001EB4(const void *src, void *dst, s32 n);
 void func_00001ED8(void *p, s32 n);
 s32 func_000020D4(s32);
 void func_00002118(void);

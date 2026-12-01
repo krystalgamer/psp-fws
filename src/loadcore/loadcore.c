@@ -476,7 +476,7 @@ void func_00000B58(SceResidentLibrary *lib, SceResidentLibraryEntryTable *ent) {
     const char *libName;
     u16 version, attribute, stubCount;
     u8 len, vStubCount;
-    s32 once = 0;
+    s32 once = 0; /* permuter: the do/while(once) splits the load and store blocks */
 
     lib->libEntryTable = ent;
     entryTable = ent->entryTable;
@@ -1322,7 +1322,7 @@ s32 sceKernelSetBootCallbackLevel(s32 (*bootCBFunc)(void *, s32, void *), u32 fl
     s32 result;
     s32 ret;
 
-    result = (cb != NULL);
+    result = (cb != NULL); /* permuter: result doubles as the test so ret gets $a0 */
     if (!result) {
         result = bootCBFunc((void *)1, 0, NULL);
         ret = 0;
@@ -1638,7 +1638,24 @@ INCLUDE_RODATA("nonmatchings/loadcore", D_00006E0C);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/loadcore", func_00003B18);
+s32 func_00003B18(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
+    if (func_0000326C(buf) != 0)
+        buf += 0x40;
+    switch (execInfo->elfType) {
+    case 3:
+        func_00003B40(buf, execInfo);
+        return 0;
+    case 1:
+    case 2:
+        func_00003E60(buf, execInfo);
+        return 0;
+    case 0:
+    case -1:
+    default:
+        Kprintf(D_00006E0C, "sceKernelLoadExecutableObject");
+        return -1;
+    }
+}
 #endif
 
 #if FW_VERSION == 100
@@ -2009,25 +2026,22 @@ void func_00004B50(void) {
 #endif
 
 #if FW_VERSION < 150
-SceModule *func_00004BD4(const char *name)
-{
-  SceModule *mod;
-  SceModule *found = NULL;
-  SceUID maxId = 0;
-  SceUID prev;
+SceModule *func_00004BD4(const char *name) {
+    SceModule *mod;
+    SceModule *found = NULL;
+    SceUID maxId = 0;
+    SceUID prev;
 
-  prev = maxId;
-  maxId = prev;
-  for (mod = g_loadCore.registeredMods; mod != NULL; mod = mod->next)
-  {
-    if ((func_00005338(name, mod->modName) == 0) && (maxId < mod->modId))
-    {
-      maxId = mod->modId;
-      found = mod;
+    /* permuter: the self-copy makes maxId start as a copy of found's zero register */
+    prev = maxId;
+    maxId = prev;
+    for (mod = g_loadCore.registeredMods; mod != NULL; mod = mod->next) {
+        if (func_00005338(name, mod->modName) == 0 && maxId < mod->modId) {
+            maxId = mod->modId;
+            found = mod;
+        }
     }
-  }
-
-  return found;
+    return found;
 }
 #endif
 
