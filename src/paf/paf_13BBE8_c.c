@@ -14,7 +14,21 @@ INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00102058);
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_0010219C_v100);
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_001021DC);
+s32 func_001021DC(void *arg0, u32 arg1) {
+    s32 sp8;
+    if (arg0 == NULL) {
+        sp8 = 0;
+    } else if (arg1 < 0x19U) {
+        sp8 = 0;
+    } else {
+        func_00105860(arg0, 0, arg1);
+        M2C_AT(arg0, u32, 0x0) = arg1;
+        M2C_AT(arg0, s32, 0x4) = 0xC;
+        M2C_AT(arg0, s32, 0x8) = 0;
+        sp8 = 1;
+    }
+    return sp8;
+}
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00102270);
 
@@ -34,7 +48,14 @@ INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00103434);
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_001036EC);
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00103A08);
+void func_00103A08(void *arg0) {
+    if (M2C_AT(arg0, s32, 0x4) != -1) {
+        func_001041B0(arg0);
+        M2C_AT(arg0, s32, 0x4) = -1;
+        return;
+    }
+    func_00105860(arg0, 0, 0x208C);
+}
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00103A6C);
 
@@ -54,7 +75,9 @@ s32 func_0010407C(s32 arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_001040B4);
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_0010410C);
+void func_0010410C(s32 arg0, s32 arg1, s32 arg2) {
+    func_0010434C(arg0, arg1, 8, arg2);
+}
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00104150);
 
@@ -96,9 +119,15 @@ INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00104BEC);
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00104DA8);
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00104F6C);
+void func_00104F6C(void *arg0, s32 arg1) {
+    M2C_AT(arg0, s32, 0x1F80) = 0;
+    func_00104DA8(arg0, arg1, M2C_AT(arg0, s32, 0x1F80));
+}
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00104FB4);
+void func_00104FB4(void *arg0, s32 arg1) {
+    M2C_AT(arg0, s32, 0x1F80) = (s32) (M2C_AT(arg0, s32, 0x1F80) + 1);
+    func_00104DA8(arg0, arg1, M2C_AT(arg0, s32, 0x1F80));
+}
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00105008);
 
@@ -128,7 +157,15 @@ s32 func_00105A28(s32 arg0, s32 arg1, u8 arg2, u8 arg3, s32 arg4) {
     return sp10;
 }
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00105AA8);
+s32 func_00105AA8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 sp10;
+    if (arg1 >= 4) {
+        sp10 = func_00105C48(arg0, arg1, arg2, arg3);
+    } else {
+        sp10 = 0;
+    }
+    return sp10;
+}
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00105B10_v100);
 

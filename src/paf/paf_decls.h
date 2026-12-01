@@ -716,6 +716,12 @@ public:
     u8 unk20[0x30 - 0x20];
 };
 }
+/* a field at a byte offset, addressed like a struct member (-O0 code folds the offset into the load) */
+extern "C++" {
+template <class T, int N> struct PafAt { u8 pad[N]; T f; };
+template <class T> struct PafAt<T, 0> { T f; };
+}
+#define M2C_AT(expr, T, N) (((PafAt<T, N> *) (expr))->f)
 /* scoped dispatch-thread suspension (inline ctor/dtor): the saved state stays on the stack */
 class PafDispatchLock {
 public:
@@ -9014,6 +9020,7 @@ s32 func_000F5210(s16 arg0);
 s32 func_000F52F4(void* arg0, void* arg1);
 void func_000F53A4(void);
 void func_000F53AC(void);
+s32 func_000F5420(u8 arg0);
 s32 func_000F548C(u8 arg0);
 s32 func_000F54E4(s16 arg0);
 void func_000F55E0(void *);
@@ -9165,6 +9172,7 @@ void func_001020E4(struct Unk_func_00102094_0 *arg0);
 void func_00102168(s32 arg0);
 u8 func_0010219C(u8 *arg0);
 s32 func_001021B0(struct Unk_func_001021B0_0 *arg0);
+s32 func_001021DC(void *arg0, u32 arg1);
 void func_00102234(struct Unk_func_00102234_0 *arg0);
 M2C_UNK func_00102278(s32);
 M2C_UNK func_001023A8(M2C_UNK, M2C_UNK);
@@ -9214,16 +9222,24 @@ s32 func_00103820_v152(void);
 void func_00103828(void);
 void func_00103960(s32 arg0, M2C_UNK arg1);
 void func_001039D4(s32 arg0, s32 arg1, s32 arg2);
+void func_00103A08(void *arg0);
 s32 func_00103AE4(struct Unk_func_00103AE4_0 *arg0, s32 arg1);
 void func_00103CE8(s32 arg0, M2C_UNK arg1);
 s32 func_0010407C(s32 arg0, s32 arg1);
+void func_0010410C(s32 arg0, s32 arg1, s32 arg2);
+M2C_UNK func_001041B0(void *);
 s32 func_00104200(s32, s32, s32, s32);
 s32 func_0010434C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_00104C54(void *arg0, float fparg0);
 #if FW_VERSION == 100
 s32 func_00104D9C(s32);
 #endif
+M2C_UNK func_00104DA8(void *, s32, s32);
+void func_00104F6C(void *arg0, s32 arg1);
+void func_00104FB4(void *arg0, s32 arg1);
+M2C_UNK func_00105860(void *, M2C_UNK, M2C_UNK);
 s32 func_00105A28(s32 arg0, s32 arg1, u8 arg2, u8 arg3, s32 arg4);
+s32 func_00105AA8(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_00105B10_v100(s32, s32, u8, u8, s32);
 s32 func_00105C48(s32 arg0, s32 arg1, u8 *arg2, s32 arg3);
 s32 func_00105CF0(s32, s32, u8 *, s32, s32);

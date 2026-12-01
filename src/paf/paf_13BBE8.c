@@ -1099,7 +1099,15 @@ INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F52F0);
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F5380);
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F5420);
+s32 func_000F5420(u8 arg0) {
+    s32 sp4;
+    if ((arg0 >= 0xB6U) && (arg0 < 0xC5U)) {
+        sp4 = 1;
+    } else {
+        sp4 = func_000F548C(arg0);
+    }
+    return sp4;
+}
 
 s32 func_000F548C(u8 arg0) {
     s32 sp4;
