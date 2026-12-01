@@ -81,7 +81,12 @@ s32 func_000072BC(s32 a0, s32 a1) {
     return func_000079E4(D_000184A0, a0, a1, 0);
 }
 
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_000072FC);
+s64 func_000072FC(SceOff off, s32 whence)
+{
+    if (!(D_00017364 & 4))
+        return -1;
+    return func_00008368(D_00018490, (s32)off, whence);
+}
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00007350);
 
@@ -589,11 +594,31 @@ s32 func_0000DA70(LFlashDev *dev) {
     return 0;
 }
 
+#if FW_VERSION == 100
+s32 func_0000DAC0(void)
+{
+    s32 ret = func_0000DC4C(0, 0, 0, 0);
+
+    if (ret < 0) {
+        if (ret == 0x80010013)
+            goto out;
+        if (ret == 0x80010016)
+            goto out;
+        Kprintf("lflash.c:%s:failed: res = 0x%x\n", "test_open", ret);
+        Kprintf(D_00015B34, D_00015B54, "test_open", 0x919);
+        for (;;)
+            ;
+    }
+out:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000DAC0);
 
-#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000DA8C);
-#else
+#endif
+
+#if FW_VERSION == 100
 void func_0000C734(void)
 {
     s32 ret = func_0000DC9C(0);
@@ -697,7 +722,20 @@ INCLUDE_RODATA("nonmatchings/reboot_008F5C", D_00015DBC);
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000DEF4);
 
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000CB2C);
+LFlashFreeBlock *func_0000CB2C(LFlashFreeBlock *b)
+{
+    LFlashFreeBlock *ret;
+
+    if (b >= &D_0001DBE8[0] && b < &D_0001DBE8[0x1000]) {
+        b->next = D_000184B8;
+        D_000184BC++;
+        ret = (D_000184B8 = b);
+    } else {
+        Kprintf(D_00015D9C, D_00015DBC);
+        ret = D_000184B8;
+    }
+    return ret;
+}
 
 #if FW_VERSION == 151
 s32 func_0000CBB0(s32 arg0) {
@@ -1348,7 +1386,21 @@ INCLUDE_ASM("nonmatchings/reboot_008F5C", sceNandDoMarkAsBadBlock);
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0001277C);
 
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00011358);
+s32 func_00011358(void)
+{
+    s32 n = 0;
+    s32 i;
+    s32 ret;
+
+    for (i = 0; i < (s32)D_00018BCC.totalBlocks; i++) {
+        ret = func_000128FC(i * D_00018BCC.pagesPerBlock);
+        if (ret == 1)
+            n++;
+        if (ret < 0)
+            return ret;
+    }
+    return n;
+}
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_000128FC);
 

@@ -344,6 +344,8 @@ extern char D_00013430[];
 extern char D_00013E68[];
 extern char D_00013E88[];
 extern char D_00013F98[];
+extern char D_000140A4[];
+extern char D_000140C4[];
 extern char D_00014C70[];
 extern char D_00014CB8[];
 extern s32 (*D_00014F14)(); /* (void *arg, const char *fmt, va_list ap[, 0 in 1.50]) */

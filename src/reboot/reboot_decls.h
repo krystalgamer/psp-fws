@@ -426,6 +426,8 @@ extern char D_00015C64[];
 extern char D_00015D38[];
 extern char D_00015D64[];
 extern char D_00015D8C[];
+extern char D_00015D9C[];
+extern char D_00015DBC[];
 extern const SceNandChipEntry D_00016C14[17];
 extern s32 (*D_00016DE4)(); /* (void *arg, const char *fmt, va_list ap[, 0 in 1.50]) */
 extern void *D_00016DE8;

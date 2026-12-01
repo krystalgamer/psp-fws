@@ -79,7 +79,12 @@ s32 func_00006290(s32 a0, s32 a1) {
     return func_000069D4(D_000165D0, a0, a1, 0);
 }
 
-INCLUDE_ASM("nonmatchings/rebooti_00550C", func_000062D0);
+s64 func_000062D0(SceOff off, s32 whence)
+{
+    if (!(D_00015494 & 4))
+        return -1;
+    return func_0000734C(D_000165C0, (s32)off, whence);
+}
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_00006324);
 
@@ -544,7 +549,23 @@ s32 func_0000C8B0(LFlashDev *dev) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000C900);
+s32 func_0000C900(void)
+{
+    s32 ret = func_0000CA8C(0, 0, 0, 0);
+
+    if (ret < 0) {
+        if (ret == 0x80010013)
+            goto out;
+        if (ret == 0x80010016)
+            goto out;
+        Kprintf("lflash.c:%s:failed: res = 0x%x\n", "test_open", ret);
+        Kprintf(D_00013E68, D_00013E88, "test_open", 0x919);
+        for (;;)
+            ;
+    }
+out:
+    return ret;
+}
 
 void func_0000C990(void)
 {
@@ -614,7 +635,20 @@ INCLUDE_RODATA("nonmatchings/rebooti_00550C", D_000140C4);
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000CD24);
 
-INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000CD88);
+LFlashFreeBlock *func_0000CD88(LFlashFreeBlock *b)
+{
+    LFlashFreeBlock *ret;
+
+    if (b >= &D_0001BD10[0] && b < &D_0001BD10[0x1000]) {
+        b->next = D_000165E8;
+        D_000165EC++;
+        ret = (D_000165E8 = b);
+    } else {
+        Kprintf(D_000140A4, D_000140C4);
+        ret = D_000165E8;
+    }
+    return ret;
+}
 
 s32 func_0000CE0C(s32 arg0) {
     static const char str1[] = "lflash.c:%s:(mode %d)\n";
@@ -1143,7 +1177,21 @@ INCLUDE_ASM("nonmatchings/rebooti_00550C", func_000113BC);
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_000114C8);
 
-INCLUDE_ASM("nonmatchings/rebooti_00550C", func_000115B4);
+s32 func_000115B4(void)
+{
+    s32 n = 0;
+    s32 i;
+    s32 ret;
+
+    for (i = 0; i < (s32)D_00016CF4.totalBlocks; i++) {
+        ret = func_00011648(i * D_00016CF4.pagesPerBlock);
+        if (ret == 1)
+            n++;
+        if (ret < 0)
+            return ret;
+    }
+    return n;
+}
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_00011648);
 
