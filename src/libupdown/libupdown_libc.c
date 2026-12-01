@@ -337,7 +337,19 @@ s32 func_0000293C(const char *s1, const char *s2, s32 n) {
     return (n < 0) ? 0 : *s1 - *(s2 - 1);
 }
 
-INCLUDE_ASM("nonmatchings/libupdown_libc", func_00002E14);
+int func_00002E14(const char *s1, const char *s2, int n)
+{
+	if (s1 == NULL || s2 == NULL) {
+		if (s1 == s2)
+			return 0;
+		return (s1 == NULL) ? -1 : 1;
+	}
+	while (--n >= 0 && lu_toupper(*s1) == lu_toupper(*s2++)) {
+		if (*s1++ == '\0')
+			return 0;
+	}
+	return (n < 0) ? 0 : lu_toupper(*s1) - lu_toupper(*(s2 - 1));
+}
 
 char *func_00002EDC(char *dst, const char *src, int n)
 {
