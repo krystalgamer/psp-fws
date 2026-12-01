@@ -1970,9 +1970,55 @@ s32 func_00004574(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, 
 }
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysmem", func_00004434);
+/* func_00001CC0 (1.00), inlined from 1.50 on */
+static inline u32 blockHeadAddr(SceUID id) {
+    SceSysmemUidCB *uid;
+    SceSysmemMemoryBlock *blk;
+    if (sceKernelGetUIDcontrolBlockWithType(id, g_MemBlockType, &uid) != 0) {
+        return 0;
+    }
+    blk = UID_CB_TO_DATA(uid, g_MemBlockType, SceSysmemMemoryBlock);
+    return (u32)blk->addr;
+}
 
-INCLUDE_ASM("nonmatchings/sysmem", _QueryMemoryInfo);
+s32 func_00004434(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+    void **out;
+    u32 addr;
+    s32 ret;
+    out = __builtin_va_arg(ap, void **);
+    addr = blockHeadAddr(uid->uid);
+    ret = uid->uid;
+    *out = (void *)addr;
+    return ret;
+}
+
+/* func_00001D60 / func_00001DC8 (1.00), inlined from 1.50 on */
+static inline SceUID addrToBlockId(u32 addr) {
+    SceSysmemUidCB *cur;
+    for (cur = g_MemBlockType->PARENT0; cur != g_MemBlockType; cur = cur->PARENT0) {
+        SceSysmemMemoryBlock *blk = UID_CB_TO_DATA(cur, g_MemBlockType, SceSysmemMemoryBlock);
+        if (addr >= (u32)blk->addr && addr < (u32)blk->addr + blk->size) {
+            return cur->uid;
+        }
+    }
+    return -1;
+}
+
+static inline SceUID addrToPartId(u32 addr) {
+    SceSysmemMemoryPartition *part = AddrToCB(addr);
+    SceSysmemUidCB *cur;
+    for (cur = g_PartType->PARENT0; cur != g_PartType; cur = cur->PARENT0) {
+        if (UID_CB_TO_DATA(cur, g_PartType, SceSysmemMemoryPartition) == part) {
+            return cur->uid;
+        }
+    }
+    return -1;
+}
+
+void _QueryMemoryInfo(u32 addr, SceUID *partId, SceUID *blockId) {
+    *partId = addrToPartId(addr);
+    *blockId = addrToBlockId(addr);
+}
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
