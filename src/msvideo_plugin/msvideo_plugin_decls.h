@@ -3592,6 +3592,7 @@ public:
     VStr &operator=(const VStr &o);
     VStr &Append(const char *s, s32 n);
     VStr &Assign(const char *s, s32 n);
+    void Assign(const char *s);
 };
 #endif
 

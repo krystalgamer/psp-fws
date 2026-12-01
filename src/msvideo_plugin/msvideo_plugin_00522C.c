@@ -443,7 +443,15 @@ void VWStr::Assign(const u16 *s) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00006A94);
+void VStr::Assign(const char *s) {
+    s32 n;
+
+    n = 0;
+    if (s != NULL) {
+        n = sce_paf_private_strlen((s32) s);
+    }
+    Assign(s, n);
+}
 #endif
 
 #if FW_VERSION < 250
