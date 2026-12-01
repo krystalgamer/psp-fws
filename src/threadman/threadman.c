@@ -6651,7 +6651,23 @@ INCLUDE_ASM("nonmatchings/threadman", sceKernelCreateThread);
 
 INCLUDE_ASM("nonmatchings/threadman", sceKernelDeleteThread);
 
-INCLUDE_ASM("nonmatchings/threadman", func_0000FFA4);
+void func_0000FFA4(u32 *ctx) {
+    s32 i;
+
+    for (i = 0; i < 32; i++)
+        ctx[i] = 0xDEADBEEF;
+    ctx[26] = 0;
+    ctx[27] = 0;
+    for (i = 0; i < 32; i++)
+        ctx[32 + i] = 0x7F800001;
+    ctx[64] = 0xE00;
+    ctx[65] = 0xDEADBEEF;
+    ctx[66] = 0xDEADBEEF;
+    ctx[67] = 0;
+    ctx[68] = 0;
+    ctx[69] = 0;
+    ctx[70] = 0;
+}
 
 INCLUDE_ASM("nonmatchings/threadman", sceKernelStartThread);
 #endif
