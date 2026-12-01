@@ -299,7 +299,11 @@ void *sceKernelAllocHeapMemory(SceUID heapId, SceSize size);
 SceUID sceKernelAllocateKTLS(s32 size, void *cb, void *arg);
 void sceKernelAssert(s32 test, s32 lvl);
 M2C_UNK sceKernelCallUIDObjCommonFunction();
+#if FW_VERSION < 150
+s32 sceKernelCpuResumeIntr(s32 intr);
+#else
 void sceKernelCpuResumeIntr(s32 intr);
+#endif
 s32 sceKernelCpuSuspendIntr(void);
 SceUID sceKernelCreateHeap(SceUID partitionid, SceSize size, s32 unk, const char *name);
 s32 sceKernelDebugWrite(s32, void *, u32);

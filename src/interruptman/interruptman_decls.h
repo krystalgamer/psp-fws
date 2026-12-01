@@ -141,7 +141,11 @@ void func_00003980(u64 mask);
 extern inline u32 intrCop0Mask(s32 intrNum);
 void *mymemset(void *dst, u8 c, s32 n);
 void *sceKernelAllocHeapMemory(s32 heapId, s32 size);
+#if FW_VERSION < 150
+s32 sceKernelCpuResumeIntr(s32);
+#else
 void sceKernelCpuResumeIntr(s32);
+#endif
 s32 sceKernelCpuSuspendIntr(void);
 s32 sceKernelCreateHeap(s32 partitionId, s32 size, s32 attr, const char *name);
 void sceKernelDisableIntr(s32 arg0);

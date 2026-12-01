@@ -120,7 +120,7 @@
   "sceKernelAllocateKTLS": "SceUID sceKernelAllocateKTLS(s32 size, void *cb, void *arg);",
   "sceKernelAssert": "void sceKernelAssert(s32 test, s32 lvl);",
   "sceKernelCallUIDObjCommonFunction": "M2C_UNK sceKernelCallUIDObjCommonFunction();",
-  "sceKernelCpuResumeIntr": "void sceKernelCpuResumeIntr(s32 intr);",
+  "sceKernelCpuResumeIntr": "#if FW_VERSION < 150\ns32 sceKernelCpuResumeIntr(s32 intr);\n#else\nvoid sceKernelCpuResumeIntr(s32 intr);\n#endif",
   "sceKernelCpuSuspendIntr": "s32 sceKernelCpuSuspendIntr(void);",
   "sceKernelCreateHeap": "SceUID sceKernelCreateHeap(SceUID partitionid, SceSize size, s32 unk, const char *name);",
   "sceKernelDebugWrite": "s32 sceKernelDebugWrite(s32, void *, u32);",

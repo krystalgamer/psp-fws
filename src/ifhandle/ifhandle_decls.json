@@ -4,7 +4,7 @@
   "func_000018BC": "s32 func_000018BC(void);",
   "module_start": "s32 module_start(void);",
   "module_stop": "s32 module_stop(void);",
-  "sceKernelCpuResumeIntr": "void sceKernelCpuResumeIntr(s32);",
+  "sceKernelCpuResumeIntr": "#if FW_VERSION < 150\ns32 sceKernelCpuResumeIntr(s32);\n#else\nvoid sceKernelCpuResumeIntr(s32);\n#endif",
   "sceKernelCpuSuspendIntr": "s32 sceKernelCpuSuspendIntr(void);",
   "sceKernelCreateVpl": "s32 sceKernelCreateVpl(void *, s32, u32, u32, void *);",
   "sceKernelDeleteVpl": "s32 sceKernelDeleteVpl(s32);",

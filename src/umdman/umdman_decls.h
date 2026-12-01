@@ -738,7 +738,11 @@ s32 sceKernelCancelAlarm(s32);
 s32 sceKernelCancelMutex(s32, s32, void *);
 s32 sceKernelChangeThreadPriority(SceUID thid, s32 prio);
 s32 sceKernelClearEventFlag(s32, u32);
+#if FW_VERSION < 150
+s32 sceKernelCpuResumeIntr(s32);
+#else
 void sceKernelCpuResumeIntr(s32);
+#endif
 s32 sceKernelCpuSuspendIntr(void);
 void sceKernelDcacheWritebackRange(const void *p, u32 size);
 s32 sceKernelDelayThread(u32);

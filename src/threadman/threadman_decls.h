@@ -1014,7 +1014,11 @@ s32 sceKernelCancelWakeupThread(SceUID thid);
 s32 sceKernelCheckCallback(void);
 s32 sceKernelCheckThreadKernelStack(void);
 s32 sceKernelClearEventFlag(SceUID evid, u32 bits);
+#if FW_VERSION < 150
+s32 sceKernelCpuResumeIntr(s32);
+#else
 void sceKernelCpuResumeIntr(s32);
+#endif
 s32 sceKernelCpuSuspendIntr(void);
 s32 sceKernelCreateUIDtype(const char *name, s32 size, SceSysmemUidLookupFunc *funcTable, SceSysmemUidLookupFunc *metaFuncTable, SceSysmemUidCB **uidTypeOut);
 s32 sceKernelCreateUIDtypeInherit(const char *parentName, const char *name, s32 size, SceSysmemUidLookupFunc *funcTable, SceSysmemUidLookupFunc *metaFuncTable, SceSysmemUidCB **uidTypeOut);

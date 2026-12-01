@@ -47,7 +47,11 @@ s32 func_00001330(void);
 s32 func_000018BC(void);
 s32 module_start(void);
 s32 module_stop(void);
+#if FW_VERSION < 150
+s32 sceKernelCpuResumeIntr(s32);
+#else
 void sceKernelCpuResumeIntr(s32);
+#endif
 s32 sceKernelCpuSuspendIntr(void);
 s32 sceKernelCreateVpl(void *, s32, u32, u32, void *);
 s32 sceKernelDeleteVpl(s32);

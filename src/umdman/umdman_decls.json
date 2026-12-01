@@ -324,7 +324,7 @@
   "sceKernelCancelMutex": "s32 sceKernelCancelMutex(s32, s32, void *);",
   "sceKernelChangeThreadPriority": "s32 sceKernelChangeThreadPriority(SceUID thid, s32 prio);",
   "sceKernelClearEventFlag": "s32 sceKernelClearEventFlag(s32, u32);",
-  "sceKernelCpuResumeIntr": "void sceKernelCpuResumeIntr(s32);",
+  "sceKernelCpuResumeIntr": "#if FW_VERSION < 150\ns32 sceKernelCpuResumeIntr(s32);\n#else\nvoid sceKernelCpuResumeIntr(s32);\n#endif",
   "sceKernelCpuSuspendIntr": "s32 sceKernelCpuSuspendIntr(void);",
   "sceKernelDcacheWritebackRange": "void sceKernelDcacheWritebackRange(const void *p, u32 size);",
   "sceKernelDelayThread": "s32 sceKernelDelayThread(u32);",
