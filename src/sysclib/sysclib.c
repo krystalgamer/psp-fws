@@ -371,9 +371,47 @@ s32 memcmp(const void *a, const void *b, s32 n) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/sysclib", memcpy);
+void *func_00001DC0(void *dst, const void *src, s32 n);
 
-INCLUDE_ASM("nonmatchings/sysclib", memset);
+void *memcpy(void *dst, const void *src, s32 n) {
+    u8 *d;
+    const u8 *s;
+    s32 i;
+
+    if (dst == NULL) {
+        return NULL;
+    }
+    if ((((u32)dst | (u32)src | n) & 3) == 0) {
+        return func_00001DC0(dst, src, n);
+    }
+    d = dst;
+    s = src;
+    for (i = n; i > 0; i--) {
+        *d++ = *s++;
+    }
+    return dst;
+}
+
+void *wmemset(void *dst, u32 c, u32 n);
+
+void *memset(void *dst, s32 c, s32 n) {
+    u8 *d;
+    s32 i;
+    u8 ch;
+
+    if (dst != NULL) {
+        if (c == 0 && (((u32)dst | n) & 3) == 0) {
+            return wmemset(dst, c, n);
+        }
+        i = n;
+        ch = c;
+        d = dst;
+        for (; i > 0; i--) {
+            *d++ = ch;
+        }
+    }
+    return dst;
+}
 
 INCLUDE_ASM("nonmatchings/sysclib", memmove);
 

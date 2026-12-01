@@ -3,8 +3,8 @@
 /* cflags[270,271]: -Os -frename-registers -mext */
 /* compiler[282,300,301,302,303,310,311,330,340]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340]: -Os -frename-registers -mext */
-/* cflags[152]: -O1 */
-/* cflags[150]: -O1 */
+/* cflags[152]: -O2 -mno-split-addresses */
+/* cflags[150]: -O2 -mno-split-addresses */
 /* cflags[100,102,103]: -O2 -mno-split-addresses */
 /* cflags: -Os -frename-registers */
 #include "common.h"
@@ -209,7 +209,9 @@ INCLUDE_RODATA("nonmatchings/stdio", D_00000F8C);
 
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/stdio", fdgets);
+#endif
 
+#if FW_VERSION < 201
 void gets(s32 s) {
     static const char name[] = "gets";
     static const char fmt[] = "putc.c:%s:gets(buf %p)\n";
@@ -217,13 +219,7 @@ void gets(s32 s) {
     Kprintf(fmt, name, s);
     fdgets(s, 0);
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/stdio", gets);
-#endif
-
-#if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/stdio", func_000006A0);
 
 INCLUDE_ASM("nonmatchings/stdio", sceKernelStdioRead);
@@ -275,7 +271,13 @@ INCLUDE_ASM("nonmatchings/stdio", sceKernelStdioClose);
 
 #if FW_VERSION < 150
 s32 sceIoOpen(const char *path, s32 flags, s32 mode);
+#endif
 
+#if FW_VERSION == 150
+s32 sceIoOpen(const char *path, s32 flags, s32 mode);
+#endif
+
+#if FW_VERSION < 152
 s32 sceKernelStdioOpen(const char *path, s32 flags, s32 mode) {
     static const char fmt[] = "sysservice.c:%s:(pathname %s, flags 0x%x)\n";
     static const char name[] = "sceKernelStdioOpen";
@@ -292,7 +294,7 @@ s32 sceKernelStdioOpen(const char *path, s32 flags, s32 mode) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/stdio", sceKernelStdioOpen);
 #endif
 
