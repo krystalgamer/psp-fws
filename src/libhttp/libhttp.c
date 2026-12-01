@@ -5811,7 +5811,37 @@ INCLUDE_ASM("nonmatchings/libhttp", func_00009638);
 INCLUDE_ASM("nonmatchings/libhttp", func_0000F7AC);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 150 && FW_VERSION < 201
+int func_00009700(SceHttpReq *new_request) {
+    SceHttpReq *p = &D_0000F200;
+    SceHttpReq *q;
+    int ret;
+    int intr;
+
+    intr = func_0000CD48();
+    while (p->next != NULL) {
+        if (p->next->id != p->id + 1) {
+            break;
+        }
+        p = p->next;
+    }
+    ret = 0x80431060;
+    if (p->id <= 0x2FFFFFF) {
+        ret = p->id + 1;
+        new_request->id = ret;
+        new_request->next = p->next;
+        new_request->pre = p;
+        if (p->next != NULL) {
+            p->next->pre = new_request;
+        }
+        p->next = new_request;
+    }
+    func_0000CD64(intr);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/libhttp", func_00009700);
 #endif
 
@@ -5867,7 +5897,37 @@ INCLUDE_ASM("nonmatchings/libhttp", func_0000A370);
 INCLUDE_ASM("nonmatchings/libhttp", func_0001057C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 150 && FW_VERSION < 201
+int func_0000A4C0(SceHttpConn *new_connection) {
+    SceHttpConn *p = &D_0000F3A8;
+    SceHttpConn *q;
+    int ret;
+    int intr;
+
+    intr = func_0000CD48();
+    while (p->next != NULL) {
+        if (p->next->id != p->id + 1) {
+            break;
+        }
+        p = p->next;
+    }
+    ret = 0x80431060;
+    if (p->id <= 0x1FFFFFF) {
+        ret = p->id + 1;
+        new_connection->id = ret;
+        new_connection->next = p->next;
+        new_connection->pre = p;
+        if (p->next != NULL) {
+            p->next->pre = new_connection;
+        }
+        p->next = new_connection;
+    }
+    func_0000CD64(intr);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/libhttp", func_0000A4C0);
 #endif
 

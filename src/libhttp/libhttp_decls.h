@@ -677,6 +677,8 @@ extern s32 D_0000F1B8; /* 1.50: D_0000DD28 */
 extern struct SceHttpMd5Entry *D_0000F1BC[16]; /* 1.50: D_0000DCCC.md5_table */
 #endif
 extern s32 D_0000F1FC;
+extern SceHttpReq D_0000F200;
+extern SceHttpConn D_0000F3A8;
 extern SceHttpTmpl D_0000F50C;
 extern s32 D_0000F590;
 extern s32 D_0001A194;
