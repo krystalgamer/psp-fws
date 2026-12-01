@@ -377,6 +377,8 @@ SceUID sceKernelLoadModuleBufferWithApitype(void *buf, s32 flags, s32 apiType, S
 s32 sceKernelLoadModuleByIDBootInitConfig(void);
 SceUID sceKernelLoadModuleWithApitype(const char *path, s32 flags, s32 apiType, SceKernelLMOption *option);
 s32 sceKernelLockMutex(s32, s32, void *);
+void *sceKernelMemset(void *buf, s32 c, SceSize size);
+void *sceKernelMemset32(void *buf, s32 c, SceSize size);
 s32 sceKernelModuleCount(void);
 SceModule *sceKernelModuleFromUID(SceUID modId);
 s32 sceKernelModuleMgrMode(void);

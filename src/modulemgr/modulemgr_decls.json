@@ -118,6 +118,8 @@
   "sceKernelLoadModuleByIDBootInitConfig": "s32 sceKernelLoadModuleByIDBootInitConfig(void);",
   "sceKernelLoadModuleWithApitype": "SceUID sceKernelLoadModuleWithApitype(const char *path, s32 flags, s32 apiType, SceKernelLMOption *option);",
   "sceKernelLockMutex": "s32 sceKernelLockMutex(s32, s32, void *);",
+  "sceKernelMemset": "void *sceKernelMemset(void *buf, s32 c, SceSize size);",
+  "sceKernelMemset32": "void *sceKernelMemset32(void *buf, s32 c, SceSize size);",
   "sceKernelModuleCount": "s32 sceKernelModuleCount(void);",
   "sceKernelModuleFromUID": "SceModule *sceKernelModuleFromUID(SceUID modId);",
   "sceKernelModuleMgrMode": "s32 sceKernelModuleMgrMode(void);",

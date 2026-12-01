@@ -61,7 +61,30 @@ INCLUDE_ASM("nonmatchings/modulemgr", func_00000000_v250);
 INCLUDE_ASM("nonmatchings/modulemgr", func_00000000_v201);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 152
+s32 func_00000000(SceModule *mod) {
+    u32 status;
+
+    status = mod->status & 0xF;
+    switch (status) {
+    case 2:
+    case 3:
+    case 7:
+        break;
+    default:
+        Kprintf("modulemgr.c:%s:SCE_KERNEL_ERROR_NOT_REMOVABLE: status=0x%08x\n", "UnloadModule", status);
+        return 0x80020138;
+    }
+    sceKernelMemset32((void *)mod->textAddr, 0x4D, mod->textSize);
+    sceKernelMemset((void *)(mod->textAddr + mod->textSize), -1, mod->dataSize + mod->bssSize);
+    sceKernelReleaseModule(mod);
+    sceKernelFreePartitionMemory(mod->memId);
+    sceKernelDeleteModule(mod);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 152
 INCLUDE_ASM("nonmatchings/modulemgr", func_00000000);
 #endif
 
@@ -1284,7 +1307,42 @@ s32 sceKernelSelfStopUnloadModule(s32 unk, SceSize argSize, void *argp) {
 INCLUDE_ASM("nonmatchings/modulemgr", sceKernelSelfStopUnloadModule);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 150 && FW_VERSION < 152
+s32 sceKernelStopUnloadSelfModule(SceSize argSize, void *argp, s32 *pStatus, SceKernelSMOption *option) {
+    u32 ra = (u32)getRa();
+    s32 oldK1;
+    s32 ret;
+
+    oldK1 = shiftK1Noreorder();
+    if (argp != NULL && k1IsUserMode() && (s32)((u32)argp | argSize | ((u32)argp + argSize)) < 0) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (pStatus != NULL && k1IsUserMode() && (s32)((u32)pStatus | ((u32)pStatus + sizeof(*pStatus))) < 0) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (option != NULL && k1IsUserMode() && (s32)((u32)option | ((u32)option + sizeof(option))) < 0) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    if (k1IsUserMode()) {
+        ra = ThreadManForKernel_DD55A192();
+    }
+    ret = func_000036B0(ra, argSize, argp, pStatus, option);
+    if (ret < 0) {
+        Kprintf("modulemgr.c:%s:SelfStopUnloadModule failed: 0x%08x\n", "sceKernelStopUnloadSelfModule", ret);
+    }
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/modulemgr", sceKernelStopUnloadSelfModule);
 #endif
 
@@ -3395,7 +3453,26 @@ s32 sceKernelStopUnloadSelfModule(SceSize argSize, void *argp, s32 *pStatus, Sce
 INCLUDE_ASM("nonmatchings/modulemgr", sceKernelStopUnloadSelfModule);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 271
+SceUID sceKernelSearchModuleByName(const char *name) {
+    SceModule *mod;
+    s32 oldK1 = shiftK1Noreorder();
+
+    if (k1IsUserMode() && (s32)name < 0) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    mod = sceKernelFindModuleByName(name);
+    if (mod == NULL) {
+        setK1(oldK1);
+        return 0x8002012E;
+    }
+    setK1(oldK1);
+    return mod->modId;
+}
+#endif
+
+#if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/modulemgr", sceKernelSearchModuleByName);
 #endif
 
@@ -3698,7 +3775,40 @@ INCLUDE_ASM("nonmatchings/modulemgr", func_00003210);
 
 INCLUDE_ASM("nonmatchings/modulemgr", func_0000340C);
 
-INCLUDE_ASM("nonmatchings/modulemgr", func_000036B0);
+extern char D_000050D0[];
+
+s32 func_000036B0(u32 ra, SceSize argSize, void *argp, s32 *pStatus, SceKernelSMOption *option) {
+    SceModuleMgrParam modParams;
+    s32 status;
+    SceModule *mod;
+    s32 ret;
+
+    mod = sceKernelFindModuleByAddress(ra);
+    if (mod == NULL) {
+        Kprintf("modulemgr.c:%s:call from unknown Module !!!\n", "SelfStopUnloadModule");
+        Kprintf(D_000050D0, "SelfStopUnloadModule");
+        return 0x80020136;
+    }
+    memset(&modParams, 0, sizeof(modParams));
+    modParams.modeStart = CMD_STOP_MODULE;
+    modParams.modeFinish = CMD_UNLOAD_MODULE;
+    modParams.modId = mod->modId;
+    modParams.callerModId = mod->modId;
+    modParams.argSize = argSize;
+    modParams.argp = argp;
+    if (pStatus != NULL) {
+        modParams.pStatus = pStatus;
+    } else {
+        modParams.pStatus = &status;
+    }
+    ret = func_00003210(&modParams);
+    if (ret < 0) {
+        Kprintf("modulemgr.c:%s:Cannot stop/unload module 0x%08x\n", "SelfStopUnloadModule", ret);
+        return ret;
+    }
+    sceKernelExitDeleteThread(ret);
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/modulemgr", func_000037C8);
 
