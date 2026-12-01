@@ -56,6 +56,14 @@ __asm__(".globl _ZTV16Class_00024D50_4\n_ZTV16Class_00024D50_4 = D_00024D50 - 8\
 __asm__(".globl _ZTV16Class_00024D50_2\n_ZTV16Class_00024D50_2 = D_00024D50 - 8\n");
 
 __asm__(".globl _ZTV14Class_00024D50\n_ZTV14Class_00024D50 = D_00024D50 - 8\n");
+
+__asm__(".globl _ZTV16Class_00024D50_3\n_ZTV16Class_00024D50_3 = D_00024D50 - 8\n");
+
+__asm__(".globl _ZTV16Class_00024D50_9\n_ZTV16Class_00024D50_9 = D_00024D50 - 8\n");
+
+__asm__(".globl _ZTV17Class_00024D50_10\n_ZTV17Class_00024D50_10 = D_00024D50 - 8\n");
+
+__asm__(".globl _ZTV17Class_00024D50_11\n_ZTV17Class_00024D50_11 = D_00024D50 - 8\n");
 #endif
 
 #if FW_VERSION != 103

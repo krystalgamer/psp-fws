@@ -130,7 +130,8 @@ func_00000DE8 = 0x00000EB0; // type:func rom:0xF30
 func_00000E08 = 0x00000ED0; // type:func rom:0xF50
 func_00000F48 = 0x00000F20; // type:func rom:0xFA0
 func_00000F78 = 0x00000F50; // type:func rom:0xFD0
-func_00000FFC = 0x000010C4; // type:func rom:0x1144
 func_00001024 = 0x000010EC; // type:func rom:0x116C
 func_0000107C = 0x00001144; // type:func rom:0x11C4
 // shared names (tools/add_version.py) end
+_ZN14Class_00001648D1Ev = 0x000010B4; // type:func
+_ZN14Class_00001648D0Ev = 0x000010C4; // type:func

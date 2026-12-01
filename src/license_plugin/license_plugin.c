@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "license_plugin_decls.h"
 
@@ -91,9 +93,7 @@ INCLUDE_ASM("nonmatchings/license_plugin", func_0000091C);
 
 INCLUDE_ASM("nonmatchings/license_plugin", func_0000099C);
 
-void func_000009F8(M2C_UNK **arg0) {
-    *arg0 = &D_0000F498;
-    operator delete((void *) (arg0));
+Class_0000F498::~Class_0000F498() {
 }
 
 INCLUDE_ASM("nonmatchings/license_plugin", func_00000A20);
@@ -116,6 +116,8 @@ s32 func_00000BB0(void) {
 INCLUDE_RODATA("nonmatchings/license_plugin", D_0000F490);
 
 INCLUDE_RODATA("nonmatchings/license_plugin", D_0000F498);
+
+__asm__(".globl _ZTV14Class_0000F498\n_ZTV14Class_0000F498 = D_0000F498 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/license_plugin", D_0000F4A0);
 
@@ -387,9 +389,7 @@ INCLUDE_ASM("nonmatchings/license_plugin", func_00004830);
 
 INCLUDE_ASM("nonmatchings/license_plugin", func_00004850);
 
-void func_00004914(M2C_UNK **arg0) {
-    *arg0 = &D_0000F890;
-    operator delete((void *) (arg0));
+Class_0000F890::~Class_0000F890() {
 }
 
 INCLUDE_ASM("nonmatchings/license_plugin", func_0000493C);
@@ -399,6 +399,8 @@ INCLUDE_ASM("nonmatchings/license_plugin", func_0000499C);
 INCLUDE_ASM("nonmatchings/license_plugin", func_00004A30);
 
 INCLUDE_RODATA("nonmatchings/license_plugin", D_0000F890);
+
+__asm__(".globl _ZTV14Class_0000F890\n_ZTV14Class_0000F890 = D_0000F890 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/license_plugin", D_0000F898);
 
@@ -528,11 +530,11 @@ INCLUDE_ASM("nonmatchings/license_plugin", func_00006388);
 
 INCLUDE_ASM("nonmatchings/license_plugin", func_0000642C);
 
-INCLUDE_ASM("nonmatchings/license_plugin", func_0000647C);
+INCLUDE_ASM("nonmatchings/license_plugin", _ZN14Class_0000FB18D2Ev);
 
-INCLUDE_ASM("nonmatchings/license_plugin", func_000064B8);
+INCLUDE_ASM("nonmatchings/license_plugin", _ZN14Class_0000FB18D1Ev);
 
-INCLUDE_ASM("nonmatchings/license_plugin", func_000064F4);
+INCLUDE_ASM("nonmatchings/license_plugin", _ZN14Class_0000FB18D0Ev);
 
 INCLUDE_ASM("nonmatchings/license_plugin", func_00006534);
 
@@ -605,6 +607,8 @@ void func_000068F8(void) {
 }
 
 INCLUDE_RODATA("nonmatchings/license_plugin", D_0000FB18);
+
+__asm__(".globl _ZTV14Class_0000FB18\n_ZTV14Class_0000FB18 = D_0000FB18 - 8\n");
 
 INCLUDE_ASM("nonmatchings/license_plugin", func_00006914);
 

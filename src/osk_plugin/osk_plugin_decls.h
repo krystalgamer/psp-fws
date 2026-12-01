@@ -67,6 +67,22 @@ public:
 };
 #endif
 
+#ifdef __cplusplus
+/* vtable _ZTV16Class_00010920_2 is data (vptr = label - 8 + 8) */
+class Class_00010920_2 {
+public:
+    virtual ~Class_00010920_2();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00012220 is data (vptr = label - 8 + 8) */
+class Class_00012220 {
+public:
+    virtual ~Class_00012220();
+};
+#endif
+
 /* class layouts: fields moved by 4 bytes from FW 102 on (per-function offsets; classes not identified) */
 #if FW_VERSION >= 102
 #define LAYOUT_102_P4 (4)
@@ -199,11 +215,19 @@ typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
 typedef struct Class_00010920 Class_00010920;
+typedef struct Class_00010920_2 Class_00010920_2;
+typedef struct Class_00012220 Class_00012220;
 typedef struct PhAppear PhAppear;
 typedef struct PhHandler PhHandler;
 typedef struct PhSRender PhSRender;
 typedef struct PhText PhText;
 struct Class_00010920 {
+    void *vptr;
+};
+struct Class_00010920_2 {
+    void *vptr;
+};
+struct Class_00012220 {
     void *vptr;
 };
 struct PhAppear {
@@ -355,6 +379,8 @@ M2C_UNK RebootLock_Lock(...);
 M2C_UNK RebootLock_Unlock(...);
 void _ZN14Class_00010920D0Ev(M2C_UNK **arg0);
 void _ZN14Class_00010920D1Ev(M2C_UNK **arg0);
+void _ZN14Class_00012220D0Ev(M2C_UNK **arg0);
+void _ZN16Class_00010920_2D0Ev(M2C_UNK **arg0);
 M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(void *, M2C_UNK);
 M2C_UNK func_00000000(...);
 void func_00000330(void);

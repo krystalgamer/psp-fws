@@ -832,11 +832,7 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_0286EC", func_00030088);
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_0286EC", func_000300E4);
 
-void func_000305D4(struct Unk_func_000305D4_0 *arg0, s32 arg1, s32 arg2) {
-    arg0->unkC = arg2;
-    arg0->unk0 = &D_00054620;
-    arg0->unk8 = arg1;
-    arg0->unk4 = 0;
+Class_00054620::Class_00054620(s32 arg1, s32 arg2) : unk4(0), unk8(arg1), unkC(arg2) {
 }
 
 Class_00054620::~Class_00054620() {
@@ -852,7 +848,7 @@ void *func_0003064C(s32 arg0, s32 arg1) {
     var_v0 = D_00081D84;
     if (var_v0 == 0) {
         temp_v0 = scePaf_61A8E8EC(0x10);
-        func_000305D4(temp_v0, arg0, arg1);
+        new ((void *) (temp_v0)) Class_00054620((int) (arg0), (int) (arg1));
         D_00081D84 = (s32) temp_v0;
         var_v0 = (s32) temp_v0;
     }
@@ -868,7 +864,7 @@ void *func_0003064C(s32 arg0, s32 arg1) {
     var_v0 = D_00081D84;
     if (var_v0 == 0) {
         temp_v0 = ((void *) operator new((unsigned int) (0x10)));
-        func_000305D4(temp_v0, arg0, arg1);
+        new ((void *) (temp_v0)) Class_00054620((int) (arg0), (int) (arg1));
         D_00081D84 = (s32) temp_v0;
         var_v0 = (s32) temp_v0;
     }

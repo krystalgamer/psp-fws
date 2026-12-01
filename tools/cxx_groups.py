@@ -156,6 +156,25 @@ def groups(ver, mod):
                 "base": names.get(base[0], f"func_{base[0]:08X}") if base else None,
             })
             i += 2
+        elif z - a > 8 and len([c for c in calls(w1) if c in dele]) == 1 and vptr(w1) is not None \
+                and word(raw, segs, vptr(w1) + 4) == a and (z - a) <= 0x60:
+            # a D0 whose D2 and D1 were dropped (or linked elsewhere): the vtable's deleting-dtor slot
+            vp = vptr(w1)
+            base = [c for c in calls(w1) if c not in dele]
+            out.append({
+                "kind": "dtor",
+                "funcs": [(a, starts[a])],
+                "sizes": [z - a],
+                "shape": shape(w1),
+                "shapes": [shape(w1)],
+                "calls": [calls(w1)],
+                "delete": sorted(dele),
+                "vptr": vp,
+                "vptr_label": names.get(vp),
+                "vtable_zero": word(raw, segs, vp - 8) == 0 and word(raw, segs, vp - 4) == 0,
+                "base": names.get(base[0], f"func_{base[0]:08X}") if base else None,
+            })
+            i += 1
         else:
             i += 1
     # a vptr stored as a small absolute constant (no relocation: the unit's own COMDAT vtable copy was

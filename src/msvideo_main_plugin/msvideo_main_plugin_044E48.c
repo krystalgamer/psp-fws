@@ -5255,10 +5255,7 @@ __asm__(".globl _ZTV14Class_000B4118\n_ZTV14Class_000B4118 = D_000B4118 - 8\n");
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_044E48", func_00061EF4);
 
-void func_00061F3C(struct Unk_func_00061F3C_0 *arg0) {
-    arg0->unk0 = &D_000B4118;
-    arg0->unk4 = 0;
-    arg0->unk8 = 0;
+Class_000B4118::Class_000B4118() : unk4(0), unk8(0) {
 }
 
 Class_000B4118::~Class_000B4118() {

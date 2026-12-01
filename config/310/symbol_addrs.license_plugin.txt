@@ -130,3 +130,8 @@ _ZN11PageManager4ExitEv = 0x0000EF44; // type:func
 _ZN11PageManager5ClearEv = 0x0000EF4C; // type:func
 // shared names (tools/add_version.py) begin
 // shared names (tools/add_version.py) end
+_ZN14Class_0000F498D0Ev = 0x000009F8; // type:func
+_ZN14Class_0000F890D0Ev = 0x00004914; // type:func
+_ZN14Class_0000FB18D2Ev = 0x0000647C; // type:func
+_ZN14Class_0000FB18D1Ev = 0x000064B8; // type:func
+_ZN14Class_0000FB18D0Ev = 0x000064F4; // type:func

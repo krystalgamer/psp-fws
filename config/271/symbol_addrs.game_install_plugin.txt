@@ -169,3 +169,4 @@ func_00002D78 = 0x00002CD4; // type:func rom:0x2D74
 func_0000334C = 0x000032A8; // type:func rom:0x3348
 D_00003934_v271 = 0x00003934; // rom:0x39D4
 // shared names (tools/add_version.py) end
+_ZN14Class_00003CC0D0Ev = 0x00001490; // type:func

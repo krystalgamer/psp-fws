@@ -82,3 +82,4 @@ _ZN3vsh9PowerLockD1Ev = 0x000035D0; // type:func
 sceSystemFileGetValue = 0x000035D8; // type:func
 _ZN3vsh9PowerLockC1Ei = 0x000035E0; // type:func
 _ZN3vsh23FormatFileSizeString_KBEPwij = 0x000035E8; // type:func
+_ZN14Class_00003CC0D0Ev = 0x00001490; // type:func

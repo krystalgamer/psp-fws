@@ -128,7 +128,7 @@ def relayout(types):
         if not any(g in t for g in GENERATED):
             continue
         fs = struct_fields(t)
-        if not fs:
+        if not fs or any(f[0] is None for f in fs.values()):  # hand-typed (class) members: keep the layout
             continue
         pos = class_end(base) if base and base in declared else 4
         inherited, b = {}, base
@@ -403,7 +403,7 @@ def main():
     for ci, c in enumerate(clusters):
         g0 = next(iter(c["by"].values()))
         sizes = tuple(g0["sizes"])
-        k3 = 3 - len(sizes)  # 1: D1/D0 only (D2 dropped by gc; the unit gets -ffunction-sections)
+        k3 = 3 - len(sizes)  # 1: D1/D0 only, 2: D0 only (D2/D1 dropped by gc; the unit gets -ffunction-sections)
         nt = k3 > 0 or sizes not in TRIVIAL  # D1/D0 pairs: from their C (no template comparison)
         if nt and not a.nontrivial:
             reasons["not trivial"] += 1
@@ -455,8 +455,9 @@ def main():
                 cl = g.get("calls") or []
                 nbr = [sum(1 for w in sh if (w >> 26) in (1, 4, 5, 6, 7, 20, 21, 22, 23)) for sh in g["shapes"]]
                 d0x = [c for c in cl[-1] if c in g["delete"]] if cl else []
-                if len(cl) != len(names) or len(d0x) != 1 or sorted(cl[-1]) != sorted(cl[0] + d0x) \
-                        or nbr[-1] != nbr[0] or g["sizes"][-1] - g["sizes"][0] > 0x30:
+                if len(cl) != len(names) or len(d0x) != 1 or (len(names) > 1 and (
+                        sorted(cl[-1]) != sorted(cl[0] + d0x) or nbr[-1] != nbr[0]
+                        or g["sizes"][-1] - g["sizes"][0] > 0x30)):
                     why["not a D2/D1/D0 triple"] += 1
                     vwhy[v] = "not a D2/D1/D0 triple"
                     continue
@@ -524,6 +525,13 @@ def main():
         if not re.fullmatch(r"\w*[A-Za-z0-9]_?\w*", cls) or cls == "Class_":
             reasons["no class name (vtable label)"] += 1
             continue
+        if re.search(rf"~{re.escape(cls)}\(\) \{{", store0.get("types", {}).get(cls, "")):
+            # declared with an inline dtor (inlined into derived dtors): its out-of-line clones can't be emitted
+            reasons["inline dtor (declared)"] += 1
+            for t in todo.values():
+                for n in t["names"]:
+                    NAME_WHY[n] = "inline dtor (declared)"
+            continue
         plans.append({"cls": cls, "sizes": sizes, "todo": todo, "done": [v for v in c["by"] if v not in todo],
                       "nt": nt, "fields": fields})
     # unique class names; bases
@@ -571,6 +579,17 @@ def main():
                 out = (bc, {"funcs": [(addr, b)], "vptr_label": lbl, "vtable_zero": True}, bc not in taken)
         _lone[(v, b)] = out
         return out
+
+    def call_this(b):
+        """`b(this)` as C++ can call it (from b's prototype), or None."""
+        m = re.match(rf"^.*\b{b}\((.*)\);\s*$", store0.get("funcs", {}).get(b, ""), re.S)
+        if not m:
+            return None
+        ps = [x.strip() for x in m[1].split(",") if x.strip()]
+        if not ps or ps == ["void"]:
+            return f"{b}()"  # m2c dropped the pass-through `this`: $a0 is it already
+        ty = re.sub(r"\s*\b\w+$", "", ps[0]) if len(ps) == 1 else ""
+        return f"{b}(({ty}) this)" if ty else None
 
     def resolve(p, depth=0):
         if id(p) in state:
@@ -632,6 +651,11 @@ def main():
                 t["body"] = (t["body"] + "\n" if t["body"].strip() else "") + t["base_line"]
                 t["base"], t["base_line"] = None, None
                 bases.add("")
+            elif b and b.startswith("func_") and not p["nt"] and lone_d2(v, b) is None \
+                    and not (v, b) in group_of and not (v, b) in d2_of and call_this(b):
+                # a trivial-shaped dtor whose one call is no base destructor: a cleanup method on this
+                t["body"], t["base"] = f"    {call_this(b)};", None
+                bases.add("")
             elif t.get("asm"):
                 bases.add("")  # an asm dtor whose last call is no known base dtor: declared without a base
             else:
@@ -687,6 +711,8 @@ def main():
                     del state[id(p)]
                     return resolve(p, depth)
         if len(bases) != 1 or None in bases:
+            if os.environ.get("CXX_DEBUG"):
+                print("DBG base", p["cls"], bases, {v: (t["base"], bool(t.get("base_line")), lone_d2(v, t["base"]) if t["base"] and t["base"].startswith("func_") else None, (v, t["base"]) in group_of, (v, t["base"]) in d2_of) for v, t in p["todo"].items()})
             state[id(p)] = False
             return False
         p["base_cls"] = bases.pop() or None
@@ -701,6 +727,8 @@ def main():
                 placeholders.add(m[1])
     for p in plans:
         if not resolve(p):
+            if os.environ.get("CXX_DEBUG"):
+                print("DBG nobase", p["cls"], {v: (t["base"], bool(t.get("base_line")), bool(t.get("asm"))) for v, t in p["todo"].items()})
             reasons["base not a class"] += 1
             for t in p["todo"].values():
                 for n in t["names"]:
@@ -911,7 +939,7 @@ def main():
             if i >= 0:
                 f.write_text(t[:i] + f'#if {cond}\nvoid operator delete(void *) throw() __asm__("scePaf_6261C0A5");\n#endif\n'
                              + t[i:])
-    for f in {t["where"][0] for p in ok for t in p["todo"].values() if len(t["names"]) == 2 and not t.get("asm")}:
+    for f in {t["where"][0] for p in ok for t in p["todo"].values() if len(t["names"]) < 3 and not t.get("asm")}:
         mark_function_sections(f)
     for m in renames.values():
         for o, nn in m.items():
@@ -925,11 +953,29 @@ def main():
     if bad:
         for q, txt in list(keep.items()) + list(keepcfg.items()):
             q.write_text(txt)
-        raise SystemExit(f"fields overlap the base's in {', '.join(bad)}; restored")
+        print(f"fields overlap the base's in {', '.join(bad)}; restored, rerunning without them")
+        argv, ex, k = [], set(bad), 1
+        while k < len(sys.argv):  # merge into an existing --exclude
+            if sys.argv[k] == "--exclude" and k + 1 < len(sys.argv):
+                ex |= set(sys.argv[k + 1].split(",")) - {""}
+                k += 2
+                continue
+            if sys.argv[k].startswith("--exclude="):
+                ex |= set(sys.argv[k].split("=", 1)[1].split(",")) - {""}
+            else:
+                argv.append(sys.argv[k])
+            k += 1
+        if set(bad) <= set(a.exclude.split(",")):
+            raise SystemExit("excluded classes still overlap")
+        sys.stdout.flush()
+        os.execv(sys.executable, [sys.executable, sys.argv[0]] + argv + ["--exclude", ",".join(sorted(ex))])
     structify.SRC[mod] = sd
     structify.write_decls(mod, store)
     print(f"converted {len(ok)} classes in {len({n for n in renames})} versions")
     # m2c C calling the renamed functions may lack pass-through arguments etc.: to_cxx's fixers
+    if os.environ.get("CXX_DEBUG"):
+        for f in files:
+            (ROOT / "tmp/scratch" / ("dbg_" + f.name)).write_text(f.read_text())
     r = subprocess.run([sys.executable, str(ROOT / "tools/to_cxx.py"), mod, "--ver", ver, "--keep", "--no-build"],
                        cwd=ROOT, capture_output=True, text=True)
     if r.returncode:

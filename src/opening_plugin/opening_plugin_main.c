@@ -1,5 +1,6 @@
 /* lang: c++ */
-/* cflags: -Os */
+/* cflags: -Os -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "opening_plugin_decls.h"
 
@@ -515,7 +516,8 @@ INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000F34);
 
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000F8C);
 
-INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000FEC);
+Class_00001648::~Class_00001648() {
+}
 #endif
 
 #if FW_VERSION >= 300 && FW_VERSION < 303
@@ -561,11 +563,4 @@ void func_00001B58(s32 *arg0) {
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00001B78);
 
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00001EE0);
-#endif
-
-#if FW_VERSION < 250
-void func_00000FFC(M2C_UNK **arg0) {
-    *arg0 = &D_00001648;
-    operator delete((void *) (arg0));
-}
 #endif

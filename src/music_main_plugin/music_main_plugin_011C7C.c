@@ -411,9 +411,7 @@ Class_0009B510::~Class_0009B510() {
 #endif
 
 #if FW_VERSION >= 271 && FW_VERSION < 330
-void func_00016520(M2C_UNK **arg0) {
-    *arg0 = &D_0009B510;
-    operator delete((void *) (arg0));
+Class_0009B510_2::~Class_0009B510_2() {
 }
 #endif
 
@@ -476,6 +474,10 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_011C7C", func_00016B64);
 INCLUDE_RODATA("nonmatchings/music_main_plugin_011C7C", D_0009B500);
 
 INCLUDE_RODATA("nonmatchings/music_main_plugin_011C7C", D_0009B510);
+#endif
+
+#if FW_VERSION >= 271 && FW_VERSION < 330
+__asm__(".globl _ZTV16Class_0009B510_2\n_ZTV16Class_0009B510_2 = D_0009B510 - 8\n");
 #endif
 
 #if FW_VERSION == 260

@@ -63,6 +63,9 @@ def mangle_params(params):
 def ctor_body(text, label, structs):
     """m2c C of a C2/C1 -> (params, mangled params, body, base C2 name or None, fields) or None.
     The base ctor call (first statement, `B(arg0);`) and the vptr store go: the compiler emits them."""
+    # m2c keeps the vptr value of the last store in $v0: `s32 f(...) { ...; return (s32) &label; }`
+    text = re.sub(rf"^(?:s32|M2C_UNK \*|void \*|s32 \*) (\w+\()(.*)\n    return (?:\([^()]*\) )?&{label};\n\}}",
+                  r"void \1\2\n}", text, count=1, flags=re.S)
     m = re.match(r"^void \w+\((?:struct (\w+) \*|(?:const )?\w+ \*+ ?|s32 )arg0((?:, [^)]*)?)\) \{\n(.*)\n\}\n*$",
                  text, re.S)
     if not m:
@@ -167,10 +170,11 @@ def _why(reasons, k, g):
 
 def c1_only(v, mod, gs, comp, cls_of, declared, structs, pair_by_c2):
     """C functions that are a class's complete ctor alone (C2 dropped by gc: no derived class): they
-    call the base C2 first and then store the class's vptr. -> single-function `pair` groups."""
+    call the base C2 first (if the class has a base) and then store the class's vptr.
+    -> single-function `pair` groups."""
     import bisect
     grouped = {x for g in gs for _, x in g["funcs"]}
-    names, starts, _, _ = CG.load(v, mod)
+    names, starts, raws, segs = CG.load(v, mod)
     addr_of = {nm: a for a, nm in starts.items()}
     lab_addr = {nm: a for a, nm in names.items()}
     sa = sorted(starts)
@@ -185,11 +189,16 @@ def c1_only(v, mod, gs, comp, cls_of, declared, structs, pair_by_c2):
                 continue
             cls = cls_of[lab_addr[lm[1]]]
             bc = declared.get(cls, (None, None))[1]
-            nt = ctor_body(e.text, lm[1], structs) if bc else None
-            if not nt or not nt[3] or not (nt[3].startswith(f"_ZN{CC.mangle_cls(bc)}C2E") or nt[3] in pair_by_c2):
-                continue
+            nt = ctor_body(e.text, lm[1], structs)
             a0 = addr_of.get(e.name)
-            if a0 is None:
+            if a0 is None or not nt:
+                continue
+            if not bc:
+                # base-less: member stores and the vptr; not the class's D1 (a lone vptr store) or D0
+                if nt[3] or not nt[2].strip() or CG.word(raws, segs, lab_addr[lm[1]]) == a0 \
+                        or CG.word(raws, segs, lab_addr[lm[1]] + 4) == a0:
+                    continue
+            elif not nt[3] or not (nt[3].startswith(f"_ZN{CC.mangle_cls(bc)}C2E") or nt[3] in pair_by_c2):
                 continue
             i = bisect.bisect_right(sa, a0)
             size = (sa[i] if i < len(sa) else a0 + 4) - a0

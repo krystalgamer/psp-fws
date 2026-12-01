@@ -7,7 +7,16 @@
 #ifdef __cplusplus
 #include "paf.h"
 #include "vsh.h"
+#pragma interface
 extern "C" {
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00001648 is data (vptr = label - 8 + 8) */
+class Class_00001648 {
+public:
+    virtual ~Class_00001648();
+};
 #endif
 
 struct Unk_func_00000790_temp_v0_2 {
@@ -16,6 +25,13 @@ struct Unk_func_00000790_temp_v0_2 {
 };
 
 typedef void (*func_ptr)(void);
+
+#ifndef __cplusplus
+typedef struct Class_00001648 Class_00001648;
+struct Class_00001648 {
+    void *vptr;
+};
+#endif
 
 extern func_ptr D_000013D4[];
 extern void *D_000013E0[]; /* __JCR_LIST__ */
@@ -36,6 +52,7 @@ extern void _Jv_RegisterClasses(void *) __attribute__((weak));
 extern void __deregister_frame_info(const void *begin) __attribute__((weak));
 extern void __register_frame_info(const void *begin, void *object) __attribute__((weak));
 
+void _ZN14Class_00001648D0Ev(M2C_UNK **arg0);
 M2C_UNK func_00000000(...);
 void func_00000024(void);
 void func_000000AC(void);

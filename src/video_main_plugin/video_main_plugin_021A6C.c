@@ -1092,10 +1092,7 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_00025DFC);
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_00025ECC);
 
-void func_00025F14(struct Unk_func_00025F14_0 *arg0) {
-    arg0->unk0 = &D_000538B8;
-    arg0->unk4 = 0;
-    arg0->unk8 = 0;
+Class_000538B8::Class_000538B8() : unk4(0), unk8(0) {
 }
 
 Class_000538B8::~Class_000538B8() {
@@ -1159,19 +1156,8 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_00026884);
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_00026954);
 
-#if FW_VERSION >= 300
-void func_00025F14(struct Unk_func_00025F14_0 *arg0) {
-    arg0->unk0 = &D_00053B58;
-    arg0->unk4 = 0;
-    arg0->unk8 = 0;
+Class_00053B58::Class_00053B58() : unk4(0), unk8(0) {
 }
-#else
-void func_0002699C(struct Unk_func_0002699C_0 *arg0) {
-    arg0->unk0 = &D_00053B58;
-    arg0->unk4 = 0;
-    arg0->unk8 = 0;
-}
-#endif
 
 Class_00053B58::~Class_00053B58() {
 }

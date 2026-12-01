@@ -1199,6 +1199,8 @@ INCLUDE_RODATA("nonmatchings/music_main_plugin_092074", D_0009F270);
 
 INCLUDE_RODATA("nonmatchings/music_main_plugin_092074", D_0009F2B8);
 
+__asm__(".globl _ZTV14Class_000A26A0\n_ZTV14Class_000A26A0 = D_0009F2B8 - 8\n");
+
 INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_0008CBD0);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_0008CBEC);
@@ -1221,11 +1223,11 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_0008CD70);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_0008EDB4);
 
-INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_0008CE78);
+INCLUDE_ASM("nonmatchings/music_main_plugin_092074", _ZN14Class_000A26A0D2Ev);
 
-INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_0008CF14);
+INCLUDE_ASM("nonmatchings/music_main_plugin_092074", _ZN14Class_000A26A0D1Ev);
 
-INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_0008CFB0);
+INCLUDE_ASM("nonmatchings/music_main_plugin_092074", _ZN14Class_000A26A0D0Ev);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_0008D054);
 
@@ -1242,7 +1244,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_0008D538);
 INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_0008D554);
 
 void func_0008D570(s32 arg0) {
-    func_0008CFB0(arg0 - 4);
+    _ZN14Class_000A26A0D0Ev(arg0 - 4);
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_0008D58C);
@@ -1319,7 +1321,11 @@ INCLUDE_RODATA("nonmatchings/music_main_plugin_092074", D_0009F510);
 
 INCLUDE_RODATA("nonmatchings/music_main_plugin_092074", D_0009F538);
 
+__asm__(".globl _ZTV14Class_000A2920\n_ZTV14Class_000A2920 = D_0009F538 - 8\n");
+
 INCLUDE_RODATA("nonmatchings/music_main_plugin_092074", D_0009F548);
+
+__asm__(".globl _ZTV14Class_000A2930\n_ZTV14Class_000A2930 = D_0009F548 - 8\n");
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_0008E050);
 
@@ -1401,11 +1407,11 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_0008EBD4);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_00090C90);
 
-INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_0008ED5C);
+INCLUDE_ASM("nonmatchings/music_main_plugin_092074", _ZN14Class_000A2920D2Ev);
 
-INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_00090DB4);
+INCLUDE_ASM("nonmatchings/music_main_plugin_092074", _ZN14Class_000A2920D1Ev);
 
-INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_0008EE1C);
+INCLUDE_ASM("nonmatchings/music_main_plugin_092074", _ZN14Class_000A2920D0Ev);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_00090E78);
 
@@ -1427,11 +1433,11 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_0008F688);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_0008F6BC);
 
-INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_0008F6F0);
+INCLUDE_ASM("nonmatchings/music_main_plugin_092074", _ZN14Class_000A2930D2Ev);
 
-INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_0008F718);
+INCLUDE_ASM("nonmatchings/music_main_plugin_092074", _ZN14Class_000A2930D1Ev);
 
-INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_0008F740);
+INCLUDE_ASM("nonmatchings/music_main_plugin_092074", _ZN14Class_000A2930D0Ev);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_092074", func_0008F77C);
 

@@ -122,3 +122,5 @@ D_0000161C_v100 = 0x0000161C; // rom:0x169C
 D_00001628_v100 = 0x00001628;
 D_00001658_v100 = 0x00001658;
 // shared names (tools/add_version.py) end
+_ZN14Class_00001648D1Ev = 0x00000FEC; // type:func
+_ZN14Class_00001648D0Ev = 0x00000FFC; // type:func

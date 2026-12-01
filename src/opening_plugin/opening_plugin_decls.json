@@ -1,5 +1,9 @@
 {
+ "cxx_prelude": [
+  "#pragma interface"
+ ],
  "funcs": {
+  "_ZN14Class_00001648D0Ev": "void _ZN14Class_00001648D0Ev(M2C_UNK **arg0);",
   "func_00000000": "M2C_UNK func_00000000();",
   "func_00000024": "void func_00000024(void);",
   "func_000000AC": "void func_000000AC(void);",
@@ -40,6 +44,7 @@
   "sce_paf_private_strlen": "s32 sce_paf_private_strlen(s32);"
  },
  "types": {
+  "Class_00001648": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00001648 is data (vptr = label - 8 + 8) */\nclass Class_00001648 {\npublic:\n    virtual ~Class_00001648();\n};\n#endif",
   "Unk_func_00000790_temp_v0_2": "struct Unk_func_00000790_temp_v0_2 {\n    u8 pad0[0x10];\n    M2C_UNK (*unk10)(M2C_UNK);\n};",
   "hand_func_00001024": "typedef void (*func_ptr)(void);"
  },

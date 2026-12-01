@@ -336,8 +336,6 @@ INCLUDE_ASM("nonmatchings/common_gui_0016E8", func_00002EDC);
 
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", func_00002F50);
 
-void func_00002D38(M2C_UNK **arg0) {
-    *arg0 = &D_000037F0;
-    operator delete((void *) (arg0));
+Class_000037F0_2::~Class_000037F0_2() {
 }
 #endif

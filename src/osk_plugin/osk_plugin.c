@@ -1842,9 +1842,7 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00006B78_v260);
 #if FW_VERSION >= 260 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00006C44);
 
-void func_00006D10(M2C_UNK **arg0) {
-    *arg0 = &D_00010920;
-    operator delete((void *) (arg0));
+Class_00010920_2::~Class_00010920_2() {
 }
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00006B78);
@@ -2098,9 +2096,7 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00007030);
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000070FC);
 
-void func_000071C8(M2C_UNK **arg0) {
-    *arg0 = &D_00012220;
-    operator delete((void *) (arg0));
+Class_00012220::~Class_00012220() {
 }
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000071F0);
@@ -2828,6 +2824,10 @@ void func_00005874(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_00010920);
 #endif
 
+#if FW_VERSION >= 260 && FW_VERSION < 282
+__asm__(".globl _ZTV16Class_00010920_2\n_ZTV16Class_00010920_2 = D_00010920 - 8\n");
+#endif
+
 #if FW_VERSION >= 201 && FW_VERSION < 260
 __asm__(".globl _ZTV14Class_00010920\n_ZTV14Class_00010920 = D_00010920 - 8\n");
 #endif
@@ -2842,6 +2842,8 @@ INCLUDE_RODATA("nonmatchings/osk_plugin", D_00012210);
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_00012214);
 
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_00012220);
+
+__asm__(".globl _ZTV14Class_00012220\n_ZTV14Class_00012220 = D_00012220 - 8\n");
 #endif
 
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_00012228);
