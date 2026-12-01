@@ -3150,7 +3150,15 @@ void func_00008CB0(int val, char *out) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/libhttp", func_00008CB0);
+void func_00008CB0(int val, char *out) {
+    SceKernelUtilsMd5Context ctx;
+    u8 digest[16];
+
+    func_0000CD9C(&ctx);
+    func_0000CDB8(&ctx, (u8 *)&val, 4);
+    func_0000CDD4(&ctx, digest);
+    func_00008EBC(digest, out);
+}
 #endif
 
 #if FW_VERSION < 150
@@ -3169,7 +3177,23 @@ int func_00008D10(u8 *data, u32 size, char *out) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 271
+int func_00008D10(u8 *data, u32 size, char *out) {
+    SceKernelUtilsMd5Context ctx;
+    u8 digest[16];
+
+    if (data == NULL || out == NULL) {
+        return 0x804311FE;
+    }
+    func_0000CD9C(&ctx);
+    func_0000CDB8(&ctx, data, size);
+    func_0000CDD4(&ctx, digest);
+    func_00008EBC(digest, out);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/libhttp", func_00008D10);
 #endif
 
@@ -5615,9 +5639,67 @@ void func_00008AB8(void *arg0, void *arg1, u32 arg2, s32 arg3) {
         func_00005004((s32) arg0, (s32) arg1, (s32) arg2);
     }
 }
+
+int func_00008AF4(SceHttpConn *connection) {
+    int ret;
+    long resolver_id = 0;
+    char *hostname;
+    void *resolver_buf = NULL;
+    u16 port;
+
+    if (connection->tmpl.use_netcnf == 1) {
+        ret = GetProxyInfoFromSystem(&connection->tmpl);
+        if (ret < 0) {
+            return ret;
+        }
+    }
+    if (connection->tmpl.proxy_status == 1) {
+        hostname = connection->tmpl.proxy_host;
+    } else {
+        hostname = (char *)connection->hostname;
+    }
+    ret = func_0000CDF0(2, hostname, &connection->sin.sin_addr);
+    if (ret != 1) {
+        resolver_buf = func_00006320(5000);
+        if (resolver_buf == NULL) {
+            ret = 0x80431022;
+            goto end;
+        }
+        ret = sceNetResolverCreate((int *)&resolver_id, resolver_buf, 5000);
+        if (ret < 0) {
+            goto end;
+        }
+        connection->status = 1;
+        connection->resolver_id = resolver_id;
+        ret = sceNetResolverStartNtoA(resolver_id, hostname, &connection->sin.sin_addr,
+                                      connection->tmpl.resolver_timeo, connection->tmpl.resolver_retry);
+        connection->status = 2;
+        if (ret < 0) {
+            sceNetResolverDelete(resolver_id);
+            goto end;
+        }
+        ret = sceNetResolverDelete(resolver_id);
+        if (ret < 0) {
+            goto end;
+        }
+    }
+    connection->sin.sin_family = 2;
+    connection->resolved = 1;
+    if (connection->tmpl.proxy_status == 1) {
+        port = connection->tmpl.proxy_port;
+    } else {
+        port = connection->port;
+    }
+    connection->sin.sin_port = __builtin_allegrex_wsbh(port);
+end:
+    if (resolver_buf != NULL) {
+        func_00006388(resolver_buf);
+    }
+    return ret;
+}
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/libhttp", func_00008AF4);
 #endif
 
