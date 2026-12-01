@@ -1150,8 +1150,17 @@ INCLUDE_ASM("nonmatchings/syscon", sceSysconSendSetParam);
 INCLUDE_ASM("nonmatchings/syscon", sceSysconReceiveSetParam);
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/syscon", sceSysconCtrlTachyonWDT);
+#elif FW_VERSION >= 151
+s32 sceSysconCtrlTachyonWDT(u32 arg0) {
+    s32 v = 0;
+    if (arg0 >= 0x80)
+        return 0x800001FE;
+    if (arg0 != 0)
+        v = arg0 | 0x80;
+    return func_0000193C(v, 0x31, 3);
+}
 #else
 s32 sceSysconCtrlTachyonWDT(u32 arg0) {
     s32 var_v0;
