@@ -1,7 +1,5 @@
 /* lang: c++ */
-/* cflags: -O2 -ffunction-sections */
 /* compiler[280-352]: 1.9.2 */
-#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "premo_plugin_decls.h"
 
@@ -199,10 +197,6 @@ void func_00009CA4(s32 arg0) {
 
 INCLUDE_RODATA("nonmatchings/premo_plugin_009598", D_0002A060);
 
-#if FW_VERSION >= 350
-__asm__(".globl _ZTV16Class_0002A060_2\n_ZTV16Class_0002A060_2 = D_0002A060 - 8\n");
-#endif
-
 INCLUDE_RODATA("nonmatchings/premo_plugin_009598", D_0002A070);
 
 INCLUDE_RODATA("nonmatchings/premo_plugin_009598", D_0002A07C);
@@ -398,9 +392,9 @@ INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_0000B2D4);
 INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_0000B514);
 #endif
 
-Class_0002A310::Class_0002A310() {
-    this->unk4 = sceKernelCreateSema(&D_0002A274, 0x100U, 1, 1, NULL);
-
+void func_0000B604(struct Unk_func_0000B604_0 *arg0) {
+    arg0->unk0 = &D_0002A310;
+    arg0->unk4 = sceKernelCreateSema(&D_0002A274, 0x100U, 1, 1, NULL);
 }
 
 Class_0002A310::~Class_0002A310() {

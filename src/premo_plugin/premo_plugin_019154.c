@@ -103,8 +103,6 @@ INCLUDE_RODATA("nonmatchings/premo_plugin_019154", D_0002AF28);
 
 INCLUDE_RODATA("nonmatchings/premo_plugin_019154", D_0002AF40);
 
-__asm__(".globl _ZTV14Class_0002AF40\n_ZTV14Class_0002AF40 = D_0002AF40 - 8\n");
-
 INCLUDE_RODATA("nonmatchings/premo_plugin_019154", D_0002AFA0);
 
 INCLUDE_RODATA("nonmatchings/premo_plugin_019154", D_0002B000);
@@ -450,11 +448,11 @@ INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_0001B430);
 
 INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_0001B714);
 
-INCLUDE_ASM("nonmatchings/premo_plugin_019154", _ZN14Class_00021AB0D2Ev);
+INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_0001B844);
 
-INCLUDE_ASM("nonmatchings/premo_plugin_019154", _ZN14Class_00021AB0D1Ev);
+INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_0001B8E0);
 
-INCLUDE_ASM("nonmatchings/premo_plugin_019154", _ZN14Class_00021AB0D0Ev);
+INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_0001B97C);
 
 INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_0001BA20);
 
@@ -554,11 +552,11 @@ s32 func_0001CAF8(struct Unk_func_0001CAF8_0 *arg0) {
 }
 
 void func_0001CB18(s32 arg0) {
-    ((Class_00021AB0 *) (arg0 - 0x38))->Class_00021AB0::~Class_00021AB0();
+    func_0001B8E0(arg0 - 0x38);
 }
 
 void func_0001CB34(s32 arg0) {
-    _ZN14Class_00021AB0D0Ev(arg0 - 0x38);
+    func_0001B97C(arg0 - 0x38);
 }
 
 void func_0001CB50(s32 arg0) {
@@ -679,11 +677,11 @@ INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_0001CDBC);
 
 INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_0001CE28);
 
-INCLUDE_ASM("nonmatchings/premo_plugin_019154", _ZN14Class_0002B4F8D2Ev);
+INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_0001CE94);
 
-INCLUDE_ASM("nonmatchings/premo_plugin_019154", _ZN14Class_0002B4F8D1Ev);
+INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_0001CED4);
 
-INCLUDE_ASM("nonmatchings/premo_plugin_019154", _ZN14Class_0002B4F8D0Ev);
+INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_0001CF14);
 
 INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_0001CF5C);
 
@@ -753,8 +751,6 @@ INCLUDE_RODATA("nonmatchings/premo_plugin_019154", D_0002B3D0);
 
 INCLUDE_RODATA("nonmatchings/premo_plugin_019154", D_0002B3F0);
 
-__asm__(".globl _ZTV14Class_00021AB0\n_ZTV14Class_00021AB0 = D_0002B3F0 - 8\n");
-
 INCLUDE_RODATA("nonmatchings/premo_plugin_019154", D_0002B468);
 
 INCLUDE_RODATA("nonmatchings/premo_plugin_019154", D_0002B498);
@@ -766,8 +762,6 @@ __asm__(".globl _ZTV16Class_0002B4C8_2\n_ZTV16Class_0002B4C8_2 = D_0002B4C8 - 8\
 __asm__(".globl _ZTV14Class_0002B4C8\n_ZTV14Class_0002B4C8 = D_0002B4C8 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/premo_plugin_019154", D_0002B4F8);
-
-__asm__(".globl _ZTV14Class_0002B4F8\n_ZTV14Class_0002B4F8 = D_0002B4F8 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/premo_plugin_019154", D_0002B550);
 
@@ -1112,11 +1106,11 @@ INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_0001F520);
 
 INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_0001F640);
 
-INCLUDE_ASM("nonmatchings/premo_plugin_019154", _ZN14Class_0002B8F0D2Ev);
+INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_0001F760);
 
-INCLUDE_ASM("nonmatchings/premo_plugin_019154", _ZN14Class_0002B8F0D1Ev);
+INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_0001F834);
 
-INCLUDE_ASM("nonmatchings/premo_plugin_019154", _ZN14Class_0002B8F0D0Ev);
+INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_0001F908);
 
 INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_0001F9E4);
 
@@ -1266,50 +1260,50 @@ INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_0002061C);
 
 #if FW_VERSION >= 350
 void func_00020994(s32 arg0) {
-    ((Class_0002B8F0 *) (arg0 - 0x84))->Class_0002B8F0::~Class_0002B8F0();
+    func_0001F834(arg0 - 0x84);
 }
 #else
 void func_00020994(s32 arg0) {
-    ((Class_0002B8F0 *) (arg0 - 0x7C))->Class_0002B8F0::~Class_0002B8F0();
+    func_0001F834(arg0 - 0x7C);
 }
 #endif
 
 #if FW_VERSION >= 350
 void func_000209B0(s32 arg0) {
-    ((Class_0002B8F0 *) (arg0 - 0x68))->Class_0002B8F0::~Class_0002B8F0();
+    func_0001F834(arg0 - 0x68);
 }
 #else
 void func_000209B0(s32 arg0) {
-    ((Class_0002B8F0 *) (arg0 - 0x64))->Class_0002B8F0::~Class_0002B8F0();
+    func_0001F834(arg0 - 0x64);
 }
 #endif
 
 void func_000209CC(s32 arg0) {
-    ((Class_0002B8F0 *) (arg0 - 0x38))->Class_0002B8F0::~Class_0002B8F0();
+    func_0001F834(arg0 - 0x38);
 }
 
 #if FW_VERSION >= 350
 void func_000209E8(s32 arg0) {
-    _ZN14Class_0002B8F0D0Ev(arg0 - 0x84);
+    func_0001F908(arg0 - 0x84);
 }
 #else
 void func_000209E8(s32 arg0) {
-    _ZN14Class_0002B8F0D0Ev(arg0 - 0x7C);
+    func_0001F908(arg0 - 0x7C);
 }
 #endif
 
 #if FW_VERSION >= 350
 void func_00020A04(s32 arg0) {
-    _ZN14Class_0002B8F0D0Ev(arg0 - 0x68);
+    func_0001F908(arg0 - 0x68);
 }
 #else
 void func_00020A04(s32 arg0) {
-    _ZN14Class_0002B8F0D0Ev(arg0 - 0x64);
+    func_0001F908(arg0 - 0x64);
 }
 #endif
 
 void func_00020A20(s32 arg0) {
-    _ZN14Class_0002B8F0D0Ev(arg0 - 0x38);
+    func_0001F908(arg0 - 0x38);
 }
 
 void func_00020A3C(s32 arg0) {
@@ -1395,8 +1389,6 @@ s8 func_00020C04(struct Unk_func_00020C04_0 *arg0) {
 INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_00020C44);
 
 INCLUDE_RODATA("nonmatchings/premo_plugin_019154", D_0002B8F0);
-
-__asm__(".globl _ZTV14Class_0002B8F0\n_ZTV14Class_0002B8F0 = D_0002B8F0 - 8\n");
 
 #if FW_VERSION < 350
 INCLUDE_RODATA("nonmatchings/premo_plugin_019154", D_00024DA8);
@@ -1559,19 +1551,19 @@ INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_000222F4);
 INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_00022418);
 
 #if FW_VERSION >= 330
-INCLUDE_ASM("nonmatchings/premo_plugin_019154", _ZN16Class_0002C080_2D2Ev);
+INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_000224FC);
 #else
 INCLUDE_ASM("nonmatchings/premo_plugin_019154", _ZN14Class_0002C080D2Ev);
 #endif
 
 #if FW_VERSION >= 330
-INCLUDE_ASM("nonmatchings/premo_plugin_019154", _ZN16Class_0002C080_2D1Ev);
+INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_0002259C);
 #else
 INCLUDE_ASM("nonmatchings/premo_plugin_019154", _ZN14Class_0002C080D1Ev);
 #endif
 
 #if FW_VERSION >= 330
-INCLUDE_ASM("nonmatchings/premo_plugin_019154", _ZN16Class_0002C080_2D0Ev);
+INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_0002263C);
 #else
 INCLUDE_ASM("nonmatchings/premo_plugin_019154", _ZN14Class_0002C080D0Ev);
 #endif
