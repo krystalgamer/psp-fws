@@ -214,9 +214,53 @@ INCLUDE_ASM("nonmatchings/loadcore", func_00000368);
 INCLUDE_ASM("nonmatchings/loadcore", func_00000480);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/loadcore", func_00000604);
+#if FW_VERSION == 150
+SceSysCallEntryTable *func_00000604(void) {
+    SceSysCallEntryTable *ent;
 
+    if (D_000075A8 != NULL) {
+        ent = D_000075A8;
+        D_000075A8 = ent->next;
+    } else {
+        ent = sceKernelAllocHeapMemory(func_000020A0(), sizeof(SceSysCallEntryTable));
+    }
+    return ent;
+}
+#endif
+
+#if FW_VERSION == 151
+SceSysCallEntryTable *func_00000604(void) {
+    SceSysCallEntryTable *ent;
+
+    if (D_00007668 != NULL) {
+        ent = D_00007668;
+        D_00007668 = ent->next;
+    } else {
+        ent = sceKernelAllocHeapMemory(func_000020A0(), sizeof(SceSysCallEntryTable));
+    }
+    return ent;
+}
+#endif
+
+#if FW_VERSION == 152
+SceSysCallEntryTable *func_00000604(void) {
+    SceSysCallEntryTable *ent;
+
+    if (D_000076E8 != NULL) {
+        ent = D_000076E8;
+        D_000076E8 = ent->next;
+    } else {
+        ent = sceKernelAllocHeapMemory(func_00000B4C(), sizeof(SceSysCallEntryTable));
+    }
+    return ent;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
+INCLUDE_ASM("nonmatchings/loadcore", func_00000604);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/loadcore", func_00000650);
 #endif
 
@@ -822,7 +866,12 @@ INCLUDE_ASM("nonmatchings/loadcore", sceKernelSetBootCallbackLevel);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/loadcore", func_00002070);
+void func_00002070(u32 *src, u32 *dst, s32 n) {
+    s32 i;
+
+    for (i = n - 1; i >= 0; i--)
+        dst[i] = src[i];
+}
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
@@ -2710,7 +2759,27 @@ s32 func_000055E0(void *dst, s32 dstSize, u8 *src, u32 *outCrc) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/loadcore", func_000055E0);
+s32 func_000055E0(void *dst, s32 dstSize, u8 *src, u32 *outCrc) {
+    u32 trailer[2];
+    void *next;
+    s32 data;
+    s32 ret;
+
+    data = func_00005858((s32)src);
+    if (data == 0)
+        return 0x80020001;
+    if (src[2] != 8)
+        return 0x80000004;
+    ret = func_000059B0(dst, dstSize, data, &next);
+    if (ret < 0)
+        return ret;
+    func_00006584(trailer, next, 8);
+    if (ret != trailer[1])
+        return 0x80000108;
+    if (outCrc != NULL)
+        *outCrc = trailer[0];
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -2820,7 +2889,17 @@ s32 func_00005858(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
+#if FW_VERSION >= 150 && FW_VERSION < 250
+s32 func_00005B10(u8 *p) {
+    s32 ret = 1;
+    if (p[0] != 0x1F || p[1] != 0x8B) {
+        ret = 0;
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 250
 INCLUDE_ASM("nonmatchings/loadcore", func_00005B10);
 #endif
 
