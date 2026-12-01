@@ -119,6 +119,15 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* objects on the PSJS heap: class-specific operator new/delete (one copy per class) */
+class Alloc_0001CB40 {
+public:
+    static void *operator new(unsigned int size);
+    static void operator delete(void *p);
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_00040EB8 is data (vptr = label - 8 + 8) */
 class Class_00040EB8 : public paf::PhWidget {
 public:
@@ -743,6 +752,62 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV14Class_00047F50 is data (vptr = label - 8 + 8) */
+class Class_00047F50 : public Alloc_0001CB40 {
+public:
+    virtual ~Class_00047F50();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00047F68 is data (vptr = label - 8 + 8) */
+class Class_00047F68 : public Alloc_0001CB40 {
+public:
+    virtual ~Class_00047F68();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00047F80 is data (vptr = label - 8 + 8) */
+class Class_00047F80 : public Alloc_0001CB40 {
+public:
+    virtual ~Class_00047F80();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00047F98 is data (vptr = label - 8 + 8) */
+class Class_00047F98 : public Alloc_0001CB40 {
+public:
+    virtual ~Class_00047F98();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00047FB0 is data (vptr = label - 8 + 8) */
+class Class_00047FB0 : public Alloc_0001CB40 {
+public:
+    virtual ~Class_00047FB0();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00047FC8 is data (vptr = label - 8 + 8) */
+class Class_00047FC8 : public Alloc_0001CB40 {
+public:
+    virtual ~Class_00047FC8();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00047FE0 is data (vptr = label - 8 + 8) */
+class Class_00047FE0 : public Alloc_0001CB40 {
+public:
+    virtual ~Class_00047FE0();
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_0004F478 is data (vptr = label - 8 + 8) */
 class Class_0004F478 : public Class_00043B00_2 {
 public:
@@ -951,6 +1016,7 @@ typedef float f32;
 typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
+typedef struct Alloc_0001CB40 Alloc_0001CB40;
 typedef struct Class_00040E98 Class_00040E98;
 typedef struct Class_00040EB8 Class_00040EB8;
 typedef struct Class_00040F88 Class_00040F88;
@@ -1022,6 +1088,13 @@ typedef struct Class_00044FE8_4 Class_00044FE8_4;
 typedef struct Class_00045158_5 Class_00045158_5;
 typedef struct Class_00045218_4 Class_00045218_4;
 typedef struct Class_00045238 Class_00045238;
+typedef struct Class_00047F50 Class_00047F50;
+typedef struct Class_00047F68 Class_00047F68;
+typedef struct Class_00047F80 Class_00047F80;
+typedef struct Class_00047F98 Class_00047F98;
+typedef struct Class_00047FB0 Class_00047FB0;
+typedef struct Class_00047FC8 Class_00047FC8;
+typedef struct Class_00047FE0 Class_00047FE0;
 typedef struct Class_0004F478 Class_0004F478;
 typedef struct Class_0004F4C0 Class_0004F4C0;
 typedef struct Class_0004F510 Class_0004F510;
@@ -1036,6 +1109,9 @@ typedef struct PhButton PhButton;
 typedef struct PhHandler PhHandler;
 typedef struct PhSRender PhSRender;
 typedef struct PhScene PhScene;
+struct Alloc_0001CB40 {
+    void *vptr;
+};
 struct Class_00040E98 {
     void *vptr;
 };
@@ -1293,6 +1369,27 @@ struct Class_00045218_4 {
     void *vptr;
 };
 struct Class_00045238 {
+    void *vptr;
+};
+struct Class_00047F50 {
+    void *vptr;
+};
+struct Class_00047F68 {
+    void *vptr;
+};
+struct Class_00047F80 {
+    void *vptr;
+};
+struct Class_00047F98 {
+    void *vptr;
+};
+struct Class_00047FB0 {
+    void *vptr;
+};
+struct Class_00047FC8 {
+    void *vptr;
+};
+struct Class_00047FE0 {
     void *vptr;
 };
 struct Class_0004F478 {
