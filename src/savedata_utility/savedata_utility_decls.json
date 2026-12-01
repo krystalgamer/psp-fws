@@ -682,8 +682,9 @@
   "sce_paf_private_free": "M2C_UNK sce_paf_private_free();",
   "sce_paf_private_free2": "M2C_UNK sce_paf_private_free2(void *);",
   "sce_paf_private_malloc": "M2C_UNK sce_paf_private_malloc();",
+  "sce_paf_private_malloc2": "void *sce_paf_private_malloc2(unsigned int size);",
   "sce_paf_private_memalign": "M2C_UNK sce_paf_private_memalign();",
-  "sce_paf_private_memcpy": "M2C_UNK sce_paf_private_memcpy(M2C_UNK *, void *, M2C_UNK);",
+  "sce_paf_private_memcpy": "void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);",
   "sce_paf_private_memset": "M2C_UNK sce_paf_private_memset(s32, M2C_UNK, M2C_UNK);",
   "sce_paf_private_printf": "M2C_UNK sce_paf_private_printf(M2C_UNK *);",
   "sce_paf_private_qsort": "M2C_UNK sce_paf_private_qsort();"
@@ -855,6 +856,7 @@
   "Unk_vt_func_000030D4_temp_a0": "struct Unk_vt_func_000030D4_temp_a0 {\n    u8 pad0[0x10];\n    s32 (*unk10)(void **);\n};",
   "Unk_vt_func_00003520_temp_a0": "struct Unk_vt_func_00003520_temp_a0 {\n    u8 pad0[0x30];\n    M2C_UNK (*unk30)(void **);\n};",
   "Unk_vt_func_0000671C_arg0": "struct Unk_vt_func_0000671C_arg0 {\n    u8 pad0[0x10];\n    s32 (*unk10)(void **);\n};",
+  "VStr": "#ifdef __cplusplus\n/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */\nclass VStr {\npublic:\n    char *buf;\n    s32 len;\n    VStr &operator=(const VStr &o);\n};\n#endif",
   "hand_func_000001C0": "typedef float f32;",
   "hand_func_000237C8": "typedef void (*func_ptr)(void);"
  },

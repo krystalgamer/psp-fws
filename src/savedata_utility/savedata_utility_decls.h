@@ -1296,6 +1296,16 @@ struct Unk_vt_func_0000671C_arg0 {
     s32 (*unk10)(void **);
 };
 
+#ifdef __cplusplus
+/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
+class VStr {
+public:
+    char *buf;
+    s32 len;
+    VStr &operator=(const VStr &o);
+};
+#endif
+
 typedef float f32;
 
 typedef void (*func_ptr)(void);
@@ -1368,6 +1378,7 @@ typedef struct SuMem_00012A0C SuMem_00012A0C;
 typedef struct SuMem_00012A5C SuMem_00012A5C;
 typedef struct SuObj SuObj;
 typedef struct UnkPolyObj UnkPolyObj;
+typedef struct VStr VStr;
 struct Class_000119A0 {
     void *vptr;
 };
@@ -1627,6 +1638,9 @@ struct SuObj {
     void *vptr;
 };
 struct UnkPolyObj {
+    void *vptr;
+};
+struct VStr {
     void *vptr;
 };
 #endif
@@ -2421,8 +2435,9 @@ M2C_UNK sceVshCommonGui_F4D1E387(s32, s32, s32, s32, s32, s32, M2C_UNK);
 M2C_UNK sce_paf_private_free(...);
 M2C_UNK sce_paf_private_free2(void *);
 M2C_UNK sce_paf_private_malloc(...);
+void *sce_paf_private_malloc2(unsigned int size);
 M2C_UNK sce_paf_private_memalign(...);
-M2C_UNK sce_paf_private_memcpy(M2C_UNK *, void *, M2C_UNK);
+void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 M2C_UNK sce_paf_private_memset(s32, M2C_UNK, M2C_UNK);
 M2C_UNK sce_paf_private_printf(M2C_UNK *);
 M2C_UNK sce_paf_private_qsort(...);
