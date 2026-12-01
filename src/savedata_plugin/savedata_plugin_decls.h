@@ -1050,6 +1050,45 @@ struct Unk_vt_func_00010664_arg1 {
     M2C_UNK (*unkAC)(void **, s32 *, s32);
 };
 
+#ifdef __cplusplus
+struct VListNode {
+    VListNode *next;
+    VListNode *prev;
+    void *value;
+};
+#endif
+
+#ifdef __cplusplus
+/* a circular doubly linked list with a heap sentinel node (std::list-like), real name unknown */
+class VList {
+public:
+    VListNode *head;
+    s32 count;
+    VList();
+};
+#endif
+
+#ifdef __cplusplus
+/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
+class VStr {
+public:
+    char *buf;
+    s32 len;
+    VStr &operator=(const VStr &o);
+};
+#endif
+
+#ifdef __cplusplus
+/* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */
+class VWStr {
+public:
+    u16 *buf;
+    s32 len;
+    VWStr &operator=(const VWStr &o);
+    VWStr &Append(const u16 *s, s32 n);
+};
+#endif
+
 typedef float f32;
 
 typedef void (*func_ptr)(void);
@@ -1098,6 +1137,9 @@ typedef struct PhHandler PhHandler;
 typedef struct PhSRender PhSRender;
 typedef struct Str_000020C4 Str_000020C4;
 typedef struct Str_00011150 Str_00011150;
+typedef struct VList VList;
+typedef struct VStr VStr;
+typedef struct VWStr VWStr;
 struct Class_00020768 {
     void *vptr;
 };
@@ -1253,6 +1295,15 @@ struct Str_000020C4 {
     void *vptr;
 };
 struct Str_00011150 {
+    void *vptr;
+};
+struct VList {
+    void *vptr;
+};
+struct VStr {
+    void *vptr;
+};
+struct VWStr {
     void *vptr;
 };
 #endif
@@ -2015,8 +2066,9 @@ M2C_UNK sceVshCommonGui_FA1DE461(s32, M2C_UNK *, void *);
 M2C_UNK sce_paf_private_free(...);
 M2C_UNK sce_paf_private_free2(void *);
 M2C_UNK sce_paf_private_malloc(...);
+void *sce_paf_private_malloc2(unsigned int size);
 M2C_UNK sce_paf_private_memalign(...);
-M2C_UNK sce_paf_private_memcpy(M2C_UNK *, void *, M2C_UNK);
+void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 M2C_UNK sce_paf_private_memset(s32, M2C_UNK, M2C_UNK);
 M2C_UNK sce_paf_private_printf(M2C_UNK *);
 M2C_UNK sce_paf_private_qsort(...);

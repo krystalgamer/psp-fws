@@ -7122,7 +7122,20 @@ Str_0000F020::~Str_0000F020() {
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/vshmain", func_00008E90);
+VStr &VStr::Append(const char *s, s32 n) {
+    char *p = (char *) sce_paf_private_malloc2(this->len + n + 1);
+    s32 newLen = this->len + n;
+
+    sce_paf_private_memcpy(p, (void *) this->buf, this->len);
+    sce_paf_private_memcpy(p + this->len, (void *) s, n);
+    p[this->len + n] = 0;
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    this->buf = p;
+    this->len = newLen;
+    return *this;
+}
 #endif
 
 #if FW_VERSION >= 201
@@ -7132,7 +7145,20 @@ INCLUDE_ASM("nonmatchings/vshmain", func_000144CC);
 INCLUDE_ASM("nonmatchings/vshmain", func_000144FC);
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/vshmain", func_00008FA0);
+VWStr &VWStr::operator=(const VWStr &o) {
+    if (this->buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (o.len == 0) {
+        this->buf = (u16 *) &PRX_ZERO;
+        this->len = 0;
+    } else {
+        this->buf = (u16 *) sce_paf_private_malloc2((o.len + 1) << 1);
+        this->len = o.len;
+        sce_paf_private_memcpy(this->buf, o.buf, (this->len + 1) * sizeof(u16));
+    }
+    return *this;
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/vshmain", func_0001454C);
@@ -9311,7 +9337,13 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0001D29C);
 INCLUDE_ASM("nonmatchings/vshmain", func_0001D704);
 #endif
 
-INCLUDE_ASM("nonmatchings/vshmain", func_0001D350);
+VList::VList() : count(0) {
+    VListNode *node = (VListNode *) sce_paf_private_malloc2(sizeof(VListNode));
+
+    this->head = node;
+    node->next = node;
+    this->head->prev = this->head;
+}
 
 #if FW_VERSION < 201
 void func_0000F08C(void **arg0) {
@@ -9480,7 +9512,20 @@ void ***func_0000F22C(void ***arg0, void *arg1, void **arg2) {
     return arg0;
 }
 
-INCLUDE_ASM("nonmatchings/vshmain", func_0000F294);
+VWStr &VWStr::Append(const u16 *s, s32 n) {
+    u16 *p = (u16 *) sce_paf_private_malloc2((this->len + n + 1) << 1);
+    s32 newLen = this->len + n;
+
+    sce_paf_private_memcpy(p, (void *) this->buf, this->len << 1);
+    sce_paf_private_memcpy(p + this->len, (void *) s, n << 1);
+    p[this->len + n] = 0;
+    if (this->buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    this->buf = p;
+    this->len = newLen;
+    return *this;
+}
 
 void func_0000F360(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
@@ -9494,7 +9539,20 @@ void func_00010F10(s32 *arg0, s32 arg1) {
     func_00009514();
 }
 
-INCLUDE_ASM("nonmatchings/vshmain", func_00008FA0);
+VWStr &VWStr::operator=(const VWStr &o) {
+    if (this->buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (o.len == 0) {
+        this->buf = (u16 *) &PRX_ZERO;
+        this->len = 0;
+    } else {
+        this->buf = (u16 *) sce_paf_private_malloc2((o.len + 1) << 1);
+        this->len = o.len;
+        sce_paf_private_memcpy(this->buf, o.buf, (this->len + 1) * sizeof(u16));
+    }
+    return *this;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -9527,7 +9585,20 @@ INCLUDE_ASM("nonmatchings/vshmain", func_000110A0);
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/vshmain", func_0001392C);
 
-INCLUDE_ASM("nonmatchings/vshmain", func_00008FA0);
+VWStr &VWStr::operator=(const VWStr &o) {
+    if (this->buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (o.len == 0) {
+        this->buf = (u16 *) &PRX_ZERO;
+        this->len = 0;
+    } else {
+        this->buf = (u16 *) sce_paf_private_malloc2((o.len + 1) << 1);
+        this->len = o.len;
+        sce_paf_private_memcpy(this->buf, o.buf, (this->len + 1) * sizeof(u16));
+    }
+    return *this;
+}
 
 INCLUDE_ASM("nonmatchings/vshmain", func_00013A98);
 

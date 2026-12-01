@@ -2314,6 +2314,16 @@ struct Unk_func_00000F3C_temp_v0 {
     M2C_UNK (*unk4)(M2C_UNK *, M2C_UNK);
 };
 
+#ifdef __cplusplus
+/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
+class VStr {
+public:
+    char *buf;
+    s32 len;
+    VStr &Append(const char *s, s32 n);
+};
+#endif
+
 typedef float f32;
 
 typedef void (*func_ptr)(void);
@@ -2580,6 +2590,7 @@ typedef struct FixedAlloc FixedAlloc;
 typedef struct MuBuf_00001290 MuBuf_00001290;
 typedef struct PhHandler PhHandler;
 typedef struct Str_000012C0 Str_000012C0;
+typedef struct VStr VStr;
 struct Class_0005CDA0 {
     void *vptr;
 };
@@ -3539,6 +3550,9 @@ struct PhHandler {
     void *vptr;
 };
 struct Str_000012C0 {
+    void *vptr;
+};
+struct VStr {
     void *vptr;
 };
 #endif
@@ -5830,9 +5844,9 @@ s32 sceKernelTerminateDeleteThread(s32);
 M2C_UNK sceVshCommonUtil_0587F20C(M2C_UNK *, M2C_UNK, s32);
 M2C_UNK sceVshCommonUtil_8584376D(M2C_UNK *, s32);
 M2C_UNK sce_paf_private_free2(void *);
-void *sce_paf_private_malloc2(s32);
+void *sce_paf_private_malloc2(unsigned int size);
 s32 sce_paf_private_memcmp(s32, s32, s32);
-M2C_UNK sce_paf_private_memcpy(s32);
+void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 M2C_UNK sce_paf_private_memset(void *, M2C_UNK, M2C_UNK);
 s32 sce_paf_private_strcasecmp(s32, s32);
 s32 sce_paf_private_strlen(s32);

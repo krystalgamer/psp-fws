@@ -2890,7 +2890,20 @@ s32 func_00009ECC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00009EF0);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00009FD0);
+VStr &VStr::operator=(const VStr &o) {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (o.len == 0) {
+        this->buf = &PRX_ZERO;
+        this->len = 0;
+    } else {
+        this->buf = (char *) sce_paf_private_malloc2(o.len + 1);
+        this->len = o.len;
+        sce_paf_private_memcpy(this->buf, o.buf, this->len + 1);
+    }
+    return *this;
+}
 
 Class_0001FE18::~Class_0001FE18() {
 }
@@ -3834,7 +3847,20 @@ void func_0000E3E0(s32 *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000E400);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000E478);
+VWStr &VWStr::Append(const u16 *s, s32 n) {
+    u16 *p = (u16 *) sce_paf_private_malloc2((this->len + n + 1) << 1);
+    s32 newLen = this->len + n;
+
+    sce_paf_private_memcpy(p, (void *) this->buf, this->len << 1);
+    sce_paf_private_memcpy(p + this->len, (void *) s, n << 1);
+    p[this->len + n] = 0;
+    if (this->buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    this->buf = p;
+    this->len = newLen;
+    return *this;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000E544);
 
@@ -4149,7 +4175,13 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00010D5C);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000FF58);
+VList::VList() : count(0) {
+    VListNode *node = (VListNode *) sce_paf_private_malloc2(sizeof(VListNode));
+
+    this->head = node;
+    node->next = node;
+    this->head->prev = this->head;
+}
 #endif
 
 #if FW_VERSION == 103

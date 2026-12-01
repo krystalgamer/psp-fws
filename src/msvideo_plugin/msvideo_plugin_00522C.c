@@ -435,7 +435,20 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00006A94);
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00006AE4);
+VStr &VStr::Append(const char *s, s32 n) {
+    char *p = (char *) sce_paf_private_malloc2(this->len + n + 1);
+    s32 newLen = this->len + n;
+
+    sce_paf_private_memcpy(p, (void *) this->buf, this->len);
+    sce_paf_private_memcpy(p + this->len, (void *) s, n);
+    p[this->len + n] = 0;
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    this->buf = p;
+    this->len = newLen;
+    return *this;
+}
 
 VStr &VStr::operator=(const VStr &o) {
     if (this->buf != &PRX_ZERO) {
@@ -3343,7 +3356,20 @@ void func_00011680(void) {
     func_00011594(1, 0xFFFF);
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000F1CC);
+VWStr &VWStr::operator=(const VWStr &o) {
+    if (this->buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (o.len == 0) {
+        this->buf = (u16 *) &PRX_ZERO;
+        this->len = 0;
+    } else {
+        this->buf = (u16 *) sce_paf_private_malloc2((o.len + 1) << 1);
+        this->len = o.len;
+        sce_paf_private_memcpy(this->buf, o.buf, (this->len + 1) * sizeof(u16));
+    }
+    return *this;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 280

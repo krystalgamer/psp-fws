@@ -250,6 +250,24 @@ struct Unk_func_000084EC_0 {
     s32 unk4;
 };
 
+#ifdef __cplusplus
+struct VListNode {
+    VListNode *next;
+    VListNode *prev;
+    void *value;
+};
+#endif
+
+#ifdef __cplusplus
+/* a circular doubly linked list with a heap sentinel node (std::list-like), real name unknown */
+class VList {
+public:
+    VListNode *head;
+    s32 count;
+    VList();
+};
+#endif
+
 typedef float f32;
 
 typedef void (*func_ptr)(void);
@@ -266,6 +284,7 @@ typedef struct PageManager PageManager;
 typedef struct PhHandler PhHandler;
 typedef struct Str_00000E88 Str_00000E88;
 typedef struct Str_00000EA0 Str_00000EA0;
+typedef struct VList VList;
 struct Class_00011860 {
     void *vptr;
 };
@@ -299,6 +318,9 @@ struct Str_00000E88 {
     void *vptr;
 };
 struct Str_00000EA0 {
+    void *vptr;
+};
+struct VList {
     void *vptr;
 };
 #endif
@@ -624,6 +646,7 @@ M2C_UNK sceVshCommonUtil_622815DD(M2C_UNK *, M2C_UNK *);
 M2C_UNK sceVshCommonUtil_8584376D(M2C_UNK *, s32);
 M2C_UNK sce_paf_private_free(...);
 M2C_UNK sce_paf_private_free2(void *);
+void *sce_paf_private_malloc2(unsigned int size);
 M2C_UNK sce_paf_private_snprintf(M2C_UNK *, M2C_UNK, const char *);
 s32 sce_paf_private_strlen(s32);
 M2C_UNK sce_paf_private_strncpy(M2C_UNK *, s32, M2C_UNK);

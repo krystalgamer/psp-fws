@@ -1321,7 +1321,24 @@ void func_000014DC(s32 arg0, s32 arg1) {
     func_000018C8(arg0, arg1, var_v0);
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_00004EA8);
+#if FW_VERSION == 260 || FW_VERSION == 271
+INCLUDE_ASM("nonmatchings/video_plugin", _ZN4VStraSERKS_);
+#else
+VStr &VStr::operator=(const VStr &o) {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (o.len == 0) {
+        this->buf = &PRX_ZERO;
+        this->len = 0;
+    } else {
+        this->buf = (char *) sce_paf_private_malloc2(o.len + 1);
+        this->len = o.len;
+        sce_paf_private_memcpy(this->buf, o.buf, this->len + 1);
+    }
+    return *this;
+}
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 271
@@ -1887,7 +1904,24 @@ Str_00001A30::~Str_00001A30() {
     }
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_00001A60);
+#if FW_VERSION == 260 || FW_VERSION == 271 || FW_VERSION == 282 || FW_VERSION == 300 || FW_VERSION == 301 || FW_VERSION == 302 || FW_VERSION == 303 || FW_VERSION == 310 || FW_VERSION == 311 || FW_VERSION == 330 || FW_VERSION == 340 || FW_VERSION == 350 || FW_VERSION == 351 || FW_VERSION == 352
+INCLUDE_ASM("nonmatchings/video_plugin", _ZN5VWStraSERKS_);
+#else
+VWStr &VWStr::operator=(const VWStr &o) {
+    if (this->buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (o.len == 0) {
+        this->buf = (u16 *) &PRX_ZERO;
+        this->len = 0;
+    } else {
+        this->buf = (u16 *) sce_paf_private_malloc2((o.len + 1) << 1);
+        this->len = o.len;
+        sce_paf_private_memcpy(this->buf, o.buf, (this->len + 1) * sizeof(u16));
+    }
+    return *this;
+}
+#endif
 
 #if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/video_plugin", func_00002474);
@@ -1952,7 +1986,24 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00001AFC);
 #if FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin", func_00004DF0);
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_00004EA8);
+#if FW_VERSION == 260 || FW_VERSION == 271
+INCLUDE_ASM("nonmatchings/video_plugin", _ZN4VStraSERKS_);
+#else
+VStr &VStr::operator=(const VStr &o) {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (o.len == 0) {
+        this->buf = &PRX_ZERO;
+        this->len = 0;
+    } else {
+        this->buf = (char *) sce_paf_private_malloc2(o.len + 1);
+        this->len = o.len;
+        sce_paf_private_memcpy(this->buf, o.buf, this->len + 1);
+    }
+    return *this;
+}
+#endif
 
 void func_00004F3C(s32 *arg0, s32 arg1) {
     *arg0 = arg1;

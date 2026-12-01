@@ -562,12 +562,42 @@ struct Unk_vt_func_0002129C_temp_v0 {
 };
 
 #ifdef __cplusplus
+struct VListNode {
+    VListNode *next;
+    VListNode *prev;
+    void *value;
+};
+#endif
+
+#ifdef __cplusplus
+/* a circular doubly linked list with a heap sentinel node (std::list-like), real name unknown */
+class VList {
+public:
+    VListNode *head;
+    s32 count;
+    VList();
+};
+#endif
+
+#ifdef __cplusplus
 /* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
 class VStr {
 public:
     char *buf;
     s32 len;
     VStr &operator=(const VStr &o);
+    VStr &Append(const char *s, s32 n);
+};
+#endif
+
+#ifdef __cplusplus
+/* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */
+class VWStr {
+public:
+    u16 *buf;
+    s32 len;
+    VWStr &operator=(const VWStr &o);
+    VWStr &Append(const u16 *s, s32 n);
 };
 #endif
 
@@ -588,7 +618,9 @@ typedef struct PhList PhList;
 typedef struct PhXmBar PhXmBar;
 typedef struct Str_00003E3C Str_00003E3C;
 typedef struct Str_0000F020 Str_0000F020;
+typedef struct VList VList;
 typedef struct VStr VStr;
+typedef struct VWStr VWStr;
 struct Class_0002A540 {
     void *vptr;
 };
@@ -625,7 +657,13 @@ struct Str_00003E3C {
 struct Str_0000F020 {
     void *vptr;
 };
+struct VList {
+    void *vptr;
+};
 struct VStr {
+    void *vptr;
+};
+struct VWStr {
     void *vptr;
 };
 #endif
@@ -1562,10 +1600,10 @@ M2C_UNK sce_paf_private_floorf(...);
 M2C_UNK sce_paf_private_free(...);
 M2C_UNK sce_paf_private_free2(void *);
 s32 sce_paf_private_malloc(s32);
-s32 sce_paf_private_malloc2(s32);
+void *sce_paf_private_malloc2(unsigned int size);
 M2C_UNK sce_paf_private_memalign(...);
 M2C_UNK sce_paf_private_memcmp(...);
-M2C_UNK sce_paf_private_memcpy(void *, void *, s32);
+void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 M2C_UNK sce_paf_private_memset(s32, M2C_UNK, s32);
 M2C_UNK sce_paf_private_printf(const char *, s32);
 M2C_UNK sce_paf_private_qsort(...);

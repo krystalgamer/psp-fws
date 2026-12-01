@@ -1573,7 +1573,8 @@
   "sce_paf_private_fseek": "M2C_UNK sce_paf_private_fseek(s32);",
   "sce_paf_private_ftell": "M2C_UNK sce_paf_private_ftell(s32);",
   "sce_paf_private_malloc": "M2C_UNK sce_paf_private_malloc();",
-  "sce_paf_private_memcpy": "M2C_UNK sce_paf_private_memcpy(void *, s32, M2C_UNK);",
+  "sce_paf_private_malloc2": "void *sce_paf_private_malloc2(unsigned int size);",
+  "sce_paf_private_memcpy": "void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);",
   "sce_paf_private_memset": "M2C_UNK sce_paf_private_memset(void *, M2C_UNK, M2C_UNK);",
   "sce_paf_private_printf": "M2C_UNK sce_paf_private_printf(const char *);",
   "sce_paf_private_strlen": "s32 sce_paf_private_strlen(s32);",
@@ -1693,6 +1694,8 @@
   "Str_00001A30": "#ifdef __cplusplus\n/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */\nclass Str_00001A30 {\npublic:\n    char *buf;\n    ~Str_00001A30();\n};\n#endif",
   "Unk_func_00000550_temp_v0_2": "struct Unk_func_00000550_temp_v0_2 {\n    u8 pad0[0x8];\n    M2C_UNK (*unk8)(M2C_UNK);\n};",
   "Unk_func_00000B84_temp_v0": "struct Unk_func_00000B84_temp_v0 {\n    u8 pad0[0x4];\n    M2C_UNK (*unk4)(M2C_UNK *, M2C_UNK);\n};",
+  "VStr": "#ifdef __cplusplus\n/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */\nclass VStr {\npublic:\n    char *buf;\n    s32 len;\n    VStr &operator=(const VStr &o);\n};\n#endif",
+  "VWStr": "#ifdef __cplusplus\n/* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */\nclass VWStr {\npublic:\n    u16 *buf;\n    s32 len;\n    VWStr &operator=(const VWStr &o);\n};\n#endif",
   "hand_func_00001F04": "typedef float f32;",
   "hand_func_000020A0": "typedef void (*func_ptr)(void);"
  },

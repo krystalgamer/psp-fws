@@ -1943,7 +1943,20 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_000065B8);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000667C);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin", func_00006854);
+VWStr &VWStr::operator=(const VWStr &o) {
+    if (this->buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (o.len == 0) {
+        this->buf = (u16 *) &PRX_ZERO;
+        this->len = 0;
+    } else {
+        this->buf = (u16 *) sce_paf_private_malloc2((o.len + 1) << 1);
+        this->len = o.len;
+        sce_paf_private_memcpy(this->buf, o.buf, (this->len + 1) * sizeof(u16));
+    }
+    return *this;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00006878);
 
@@ -2115,7 +2128,20 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_000066F4);
 #endif
 
 #if FW_VERSION != 271
-INCLUDE_ASM("nonmatchings/savedata_plugin", func_00006854);
+VWStr &VWStr::operator=(const VWStr &o) {
+    if (this->buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (o.len == 0) {
+        this->buf = (u16 *) &PRX_ZERO;
+        this->len = 0;
+    } else {
+        this->buf = (u16 *) sce_paf_private_malloc2((o.len + 1) << 1);
+        this->len = o.len;
+        sce_paf_private_memcpy(this->buf, o.buf, (this->len + 1) * sizeof(u16));
+    }
+    return *this;
+}
 #endif
 
 #if FW_VERSION < 271

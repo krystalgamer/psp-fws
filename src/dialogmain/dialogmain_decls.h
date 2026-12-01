@@ -88,6 +88,16 @@ struct Unk_vt_func_00003FD4_temp_v0 {
     M2C_UNK (*unkB0)(void **, s32 *, M2C_UNK);
 };
 
+#ifdef __cplusplus
+/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
+class VStr {
+public:
+    char *buf;
+    s32 len;
+    VStr &operator=(const VStr &o);
+};
+#endif
+
 typedef void (*func_ptr)(void);
 
 typedef float f32;
@@ -97,6 +107,7 @@ typedef struct Rc_00005B74 Rc_00005B74;
 typedef struct RebootLock RebootLock;
 typedef struct Str_000010D4 Str_000010D4;
 typedef struct Str_000059C0 Str_000059C0;
+typedef struct VStr VStr;
 struct Rc_00005B74 {
     void *vptr;
 };
@@ -107,6 +118,9 @@ struct Str_000010D4 {
     void *vptr;
 };
 struct Str_000059C0 {
+    void *vptr;
+};
+struct VStr {
     void *vptr;
 };
 #endif
@@ -430,6 +444,7 @@ M2C_UNK sce_paf_private_floorf(...);
 M2C_UNK sce_paf_private_free(s32);
 M2C_UNK sce_paf_private_free2(void *);
 M2C_UNK sce_paf_private_malloc(...);
+void *sce_paf_private_malloc2(unsigned int size);
 M2C_UNK sce_paf_private_memalign(...);
 M2C_UNK sce_paf_private_memcmp(...);
 M2C_UNK sce_paf_private_memcpy(...);
