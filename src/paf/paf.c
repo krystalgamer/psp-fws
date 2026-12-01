@@ -269,7 +269,9 @@ INCLUDE_ASM("nonmatchings/paf", _ZN3paf9Framework9SetLocaleE6Locale);
 #endif
 
 #if FW_VERSION == 282
-void _ZN3paf9Framework9SetLocaleE6Locale(struct Unk_scePaf_6C6979F0_0 *arg0, s32 arg1) {
+void paf::Framework::SetLocale(Locale cxxp1) {
+    struct Unk_scePaf_6C6979F0_0 *arg0 = (struct Unk_scePaf_6C6979F0_0 *) this;
+    s32 arg1 = (s32) cxxp1;
     arg0->unk98 = arg1;
     scePaf_462E5873(arg1);
 }
@@ -2528,7 +2530,8 @@ INCLUDE_ASM("nonmatchings/paf", _ZN8PSJSExec28RegistFinalExecWithClearSyncEPFvPv
 
 INCLUDE_ASM("nonmatchings/paf", _ZN8PSJSExec16FinalizeExecSyncEv);
 
-s32 _ZN8PSJSExec7SuspendEPFvPvS0_S0_bES0_S0_S0_(s32 *arg0) {
+s32 PSJSExec::Suspend(void (*cxxp1)(void*, void*, void*, bool), void* cxxp2, void* cxxp3, void* cxxp4) {
+    s32 *arg0 = (s32 *) this;
     s32 temp_v0;
     s32 var_v1;
 

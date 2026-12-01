@@ -566,6 +566,9 @@ public:
 #endif
 
 #ifdef __cplusplus
+enum Locale {};
+namespace paf { enum OpResizeType {}; }
+namespace paf { class ImageExtent; }
 /* paf's array container (data, count); its inline operator[] puts the base first in the address add */
 extern "C++" {
 template <class T> class PafArray {
@@ -585,6 +588,10 @@ class PSJSContext {
 public:
     s32 GetUserData() const;
     s32 SetUserData(void*);
+    void SetHeapIsEmptyCallback(void (*)(void*), void*);
+    void SetStdOutCallback(void (*)(unsigned short const*, int, void*), void*);
+    void SetStdErrCallback(void (*)(unsigned short const*, int, void*), void*);
+    void SetExecMonitorCallback(unsigned int, bool (*)(bool, void*), void*);
 };
 class PSJSError {
 public:
@@ -615,6 +622,7 @@ public:
     s32 Instance();
     int Begin(int);
     int End(int);
+    void SetLocale(Locale);
 };
 }
 namespace paf {
@@ -625,6 +633,8 @@ public:
     s32 GetErrorType();
     s32 CopyWithEdge();
     s32 Mirror();
+    s32 Resize(paf::ImageExtent const&, paf::OpResizeType);
+    s32 SetCancelFunc(bool (*)(void*), void*);
 };
 }
 namespace paf {
@@ -674,6 +684,7 @@ public:
     int HandleSystemEvent(paf::PhEvent*);
     int KillTimerCB(int);
     int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
+    void SetDeleteCB(void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
 };
 }
 namespace paf {
@@ -700,6 +711,7 @@ public:
     void ReleaseSurface();
     void SetPrivateSurfacePool(paf::SurfacePool*);
     float GetTextWidth() const;
+    void SetColumnOffset(float);
 };
 }
 namespace paf {
@@ -729,6 +741,9 @@ public:
     void GetWidth() const;
     void GetHeight() const;
     void GetTime() const;
+    void SetVolume(float);
+    void SetLoop(float, float);
+    void Enable(int, bool);
 };
 }
 namespace paf {
@@ -738,6 +753,11 @@ public:
     void GetMotionCount() const;
     void GetCurrentMotion() const;
     void GetFrame() const;
+    void SetModel(void*, int);
+    void SetCurrentMotion(int, float);
+    void SetFrame(float);
+    void SetFrameRate(float);
+    void SetFrameLoop(float, float);
 };
 }
 namespace paf {
@@ -769,6 +789,7 @@ public:
     s32 GetStyle(int, vec4&) const;
     int GetStyle(int, int&) const;
     int SetStyle(int, int);
+    s32 SetStyle(int, bool);
 };
 }
 namespace paf {
@@ -808,6 +829,8 @@ public:
     void RemoveAllAttrs();
     int SetFontStyle(paf::PhFontStyle const&);
     void SetSize(vec4 const&);
+    s32 AddAttr(paf::PhTextAttrType, unsigned int, unsigned int);
+    s32 RemoveAttr(paf::PhTextAttrType, unsigned int, unsigned int);
 };
 }
 namespace paf {
@@ -869,6 +892,12 @@ public:
     s32 refCount;
     void DecRef();
 };
+namespace paf {
+class SyncCall {
+public:
+    s32 Call(int (*)(void*), void*);
+};
+}
 #endif
 
 #ifdef __cplusplus
@@ -959,6 +988,7 @@ public:
     int RegistExec(void (*)(void*, void*, void*, bool), void*, void*, void*, bool);
     int RegistExecTopPriority(void (*)(void*, void*, void*, bool), void*, void*, void*, bool);
     int Resume(void (*)(void*, void*, void*, bool), void*, void*, void*);
+    s32 Suspend(void (*)(void*, void*, void*, bool), void*, void*, void*);
 };
 #endif
 
@@ -5440,6 +5470,7 @@ typedef struct PhXmBar PhXmBar;
 typedef struct PhXmItem PhXmItem;
 typedef struct PhXmList PhXmList;
 typedef struct SurfaceBase SurfaceBase;
+typedef struct SyncCall SyncCall;
 typedef struct Thread Thread;
 typedef struct psjsname_impl psjsname_impl;
 typedef struct psjsstring_impl psjsstring_impl;
@@ -5808,6 +5839,9 @@ struct PhXmList {
     void *vptr;
 };
 struct SurfaceBase {
+    void *vptr;
+};
+struct SyncCall {
     void *vptr;
 };
 struct Thread {

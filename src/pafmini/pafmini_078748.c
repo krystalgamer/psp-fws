@@ -1951,7 +1951,10 @@ void func_00089EFC(struct Unk_func_00089EFC_0 *arg0) {
     }
 }
 
-s32 _ZN3paf8SyncCall4CallEPFiPvES1_(struct Unk_scePaf_EB346F51_0 *arg0, s32 arg1, s32 arg2) {
+s32 paf::SyncCall::Call(int (*cxxp1)(void*), void* cxxp2) {
+    struct Unk_scePaf_EB346F51_0 *arg0 = (struct Unk_scePaf_EB346F51_0 *) this;
+    s32 arg1 = (s32) cxxp1;
+    s32 arg2 = (s32) cxxp2;
     s32 temp_s1;
 
     sceKernelWaitEventFlag(arg0->unk0, 4U, 0x20, NULL, NULL);
