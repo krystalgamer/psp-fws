@@ -3250,9 +3250,44 @@ INCLUDE_ASM("nonmatchings/sysmem", sceKernelSearchUIDbyName);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysmem", search_UidType_By_Name);
+/* func_00005DBC (1.00), inlined from 1.50 on */
+static inline s32 nameEq(const char *s1, const char *s2) {
+    if (s1 == s2) {
+        return 1;
+    }
+    if (s1 == NULL || s2 == NULL) {
+        return 0;
+    }
+    while (*s1 == *s2++) {
+        if (*s1++ == '\0') {
+            return 1;
+        }
+    }
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/sysmem", search_UIDObj_By_Name_With_Type);
+SceSysmemUidCB *search_UidType_By_Name(const char *name) {
+    SceSysmemUidCB *cur = g_uidTypeList.root;
+    do {
+        if (nameEq(name, cur->name)) {
+            return cur;
+        }
+        cur = cur->next.next;
+    } while (cur != g_uidTypeList.root);
+    return NULL;
+}
+
+SceSysmemUidCB *search_UIDObj_By_Name_With_Type(const char *name, SceSysmemUidCB *type) {
+    SceSysmemUidCB *obj = type->PARENT0;
+    SceSysmemUidCB *cur = type;
+    while (obj != cur) {
+        if (nameEq(name, obj->name)) {
+            return obj;
+        }
+        cur = cur->PARENT0;
+    }
+    return NULL;
+}
 
 INCLUDE_ASM("nonmatchings/sysmem", func_00006C10);
 
