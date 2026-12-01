@@ -138,6 +138,8 @@ INCLUDE_ASM("nonmatchings/paf_150_gmo_context", func_00159A6C);
 
 INCLUDE_ASM("nonmatchings/paf_150_gmo_context", func_00103198);
 
+INCLUDE_ASM("nonmatchings/paf_150_gmo_context", func_001031D4);
+
 void func_00159B20( const rect *offs )
 {
  SceGmoContext *c = &D_001D77B0 ;

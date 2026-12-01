@@ -202,6 +202,8 @@ INCLUDE_ASM("nonmatchings/paf_lib3_gmo_bone", func_00154598);
 
 INCLUDE_ASM("nonmatchings/paf_lib3_gmo_bone", func_00152FC4);
 
+INCLUDE_ASM("nonmatchings/paf_lib3_gmo_bone", func_00153070);
+
 INCLUDE_ASM("nonmatchings/paf_lib3_gmo_bone", func_00154718);
 
 void func_001549BC( SceGmoBone *bone )

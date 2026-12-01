@@ -345,6 +345,8 @@ s32 func_0015EEC8(void) {
 
 INCLUDE_ASM("nonmatchings/paf_15BEBC", func_0015EED4);
 
+INCLUDE_ASM("nonmatchings/paf_15BEBC", func_0015EF04);
+
 INCLUDE_ASM("nonmatchings/paf_15BEBC", sceGuSetMatrix);
 
 INCLUDE_ASM("nonmatchings/paf_15BEBC", sceGuDrawArray);
