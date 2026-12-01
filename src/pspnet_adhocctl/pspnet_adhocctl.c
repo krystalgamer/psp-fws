@@ -1176,7 +1176,36 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00002BDC);
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00002C70);
 #endif
 
-#if FW_VERSION < 201 || FW_VERSION >= 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+int func_00002D28(const struct SceNetAdhocctlGroupName *group_name, int num, const struct SceNetEtherAddr *macs, const struct gm_param *param, int timeout, int flags)
+{
+	struct adhocctl_ctx *p = (struct adhocctl_ctx *)&D_00005BE4;
+	struct gm_request *gm = &D_00006AD8;
+	int ret;
+
+	ret = ERR_BUSY;
+	if (p->busy != 0)
+		goto end;
+	p->busy = 1;
+	if (group_name != NULL)
+		p->group_name = *group_name;
+	else
+		__builtin_memset(&p->group_name, 0, sizeof(p->group_name));
+	gm->num = num;
+	func_00004A30(gm->macs, macs, num * sizeof(struct SceNetEtherAddr));
+	gm->param = *param;
+	*(u16 *)&gm->param.data[0x2E] = 0x10;
+	sceNetAdhocAuth_lib_312BD812(&gm->param.data[0x30]);
+	gm->timeout = timeout;
+	gm->flags = flags;
+	sceKernelSetEventFlag(p->evf, 0x10);
+	ret = 0;
+end:
+	return ret;
+}
+#endif
+
+#if FW_VERSION < 150 || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00002D28);
 #endif
 
