@@ -231,6 +231,16 @@ struct Unk_func_00019D48_0 {
     s32 unk8;
 };
 
+#ifdef __cplusplus
+/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
+class VStr {
+public:
+    char *buf;
+    s32 len;
+    VStr &operator=(const VStr &o);
+};
+#endif
+
 typedef float f32;
 
 typedef void (*func_ptr)(void);
@@ -240,6 +250,7 @@ typedef struct Framework Framework;
 typedef struct PhHandler PhHandler;
 typedef struct Str_000032BC Str_000032BC;
 typedef struct Str_000032EC Str_000032EC;
+typedef struct VStr VStr;
 struct Framework {
     void *vptr;
 };
@@ -250,6 +261,9 @@ struct Str_000032BC {
     void *vptr;
 };
 struct Str_000032EC {
+    void *vptr;
+};
+struct VStr {
     void *vptr;
 };
 #endif
@@ -1310,6 +1324,8 @@ M2C_UNK sceVshCommonUtil_8584376D(M2C_UNK *, s32);
 M2C_UNK sce_paf_private_free(...);
 M2C_UNK sce_paf_private_free2(void *);
 M2C_UNK sce_paf_private_malloc(...);
+void *sce_paf_private_malloc2(unsigned int size);
+void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 M2C_UNK sce_paf_private_memset(M2C_UNK *, M2C_UNK, M2C_UNK);
 M2C_UNK sce_paf_private_sprintf(void *, M2C_UNK *, s32);
 

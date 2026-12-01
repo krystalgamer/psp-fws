@@ -1467,7 +1467,20 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_000050A0);
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000050F0);
 
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_00004F14);
+VStr &VStr::operator=(const VStr &o) {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (o.len == 0) {
+        this->buf = &PRX_ZERO;
+        this->len = 0;
+    } else {
+        this->buf = (char *) sce_paf_private_malloc2(o.len + 1);
+        this->len = o.len;
+        sce_paf_private_memcpy(this->buf, o.buf, this->len + 1);
+    }
+    return *this;
+}
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000052A8);
 
@@ -4162,7 +4175,20 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00004DF8);
 #if FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00004EC4);
 
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_00004F14);
+VStr &VStr::operator=(const VStr &o) {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (o.len == 0) {
+        this->buf = &PRX_ZERO;
+        this->len = 0;
+    } else {
+        this->buf = (char *) sce_paf_private_malloc2(o.len + 1);
+        this->len = o.len;
+        sce_paf_private_memcpy(this->buf, o.buf, this->len + 1);
+    }
+    return *this;
+}
 #endif
 
 #if FW_VERSION < 282
