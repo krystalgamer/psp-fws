@@ -843,7 +843,69 @@ void regHiveAddRef(SceRegHive *h) {
     h->openCount++;
 }
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 regLoadHive(SceRegParam *param, const char *ireg, const char *dreg, SceRegHive **hiveOut) {
+    u32 size;
+    s32 iregFd;
+    s32 written;
+    s32 dregFd;
+    SceRegIregHeader *buf;
+    SceRegHive *h;
+    s32 ret;
+
+    buf = NULL;
+    iregFd = 0;
+    dregFd = 0;
+    ret = regGetFileSize(ireg, &size);
+    if (ret != 0)
+        goto fail;
+    ret = 0x80082712;
+    buf = regAlloc(size);
+    if (buf == NULL)
+        goto fail;
+    ret = regOpenFileFd(ireg, &iregFd);
+    if (ret != 0)
+        goto fail;
+    h = regAlloc(sizeof(SceRegHive));
+    ret = 0x80082712;
+    if (h == NULL)
+        goto fail;
+    memset(h, 0, sizeof(SceRegHive));
+    ret = 0x80084E24;
+    if (regReadFile(buf, 1, size, iregFd, &written) != 0)
+        goto fail;
+    ret = func_00001EC4(buf, size);
+    if (ret != 0)
+        goto fail;
+    regClearOpenedCategories(buf);
+    ret = regOpenFileFd(dreg, &dregFd);
+    if (ret != 0)
+        goto fail;
+    h->unk0 = 0;
+    h->unk4 = 0;
+    h->openCount = 0;
+    h->iregFd = iregFd;
+    h->dregFd = dregFd;
+    h->regType = param->regType;
+    h->ireg = buf;
+    h->next = NULL;
+    *hiveOut = h;
+    return 0;
+fail:
+    if (iregFd != 0)
+        func_00006EF0(iregFd);
+    if (dregFd != 0)
+        func_00006EF0(dregFd);
+    if (hiveOut != NULL)
+        regFree(hiveOut);
+    if (buf != NULL)
+        regFree(buf);
+    *hiveOut = NULL;
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/registry", regLoadHive);
 #endif
 
@@ -960,7 +1022,31 @@ fail:
 }
 #endif
 
-#if FW_VERSION == 103 || FW_VERSION >= 282
+#if FW_VERSION == 103
+s32 regCreateHive(SceRegParam *param, const char *ireg, const char *dreg) {
+    SceRegIregHeader hdr;
+    s32 ret;
+
+    sceKernelPowerLock(0);
+    memset(&hdr, 0, sizeof(hdr));
+    func_000010B8(param, &hdr);
+    ret = func_0000140C(ireg, &hdr);
+    if (ret != 0)
+        goto fail;
+    ret = func_00001560(dreg, &hdr);
+    if (ret != 0)
+        goto fail;
+    sceKernelPowerUnlock(0);
+    return 0;
+fail:
+    regRemoveFile(ireg);
+    regRemoveFile(dreg);
+    sceKernelPowerUnlock(0);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/registry", regCreateHive);
 #endif
 
@@ -1139,7 +1225,18 @@ void regGetFileNames(s32 type, const char **ireg, const char **dreg) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/registry", func_00001CC8);
+void func_00001CC8(SceRegIregHeader *hdr) {
+    SceRegIndexEntry *e;
+    u32 i;
+    u32 n;
+
+    e = (SceRegIndexEntry *)((u8 *)hdr + hdr->entriesOffset);
+    n = hdr->entriesSize / sizeof(SceRegIndexEntry);
+    for (i = n; i != 0; i--) {
+        e->opened = NULL;
+        e++;
+    }
+}
 #endif
 
 #if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 282)

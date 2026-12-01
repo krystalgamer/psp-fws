@@ -27,7 +27,29 @@ s32 regCreateFile(const char *name) {
 fail:
     return -1;
 }
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 regCreateFile(const char *name) {
+    char *path;
+    s32 fd;
+
+    path = regAlloc(0x108);
+    if (path == NULL)
+        return 0;
+    sprintf(path, D_000066DC, D_00006F8C, name);
+    fd = sceIoOpen(path, 0x203, 0xFFF);
+    regFree(path);
+    sceIoDevctl(D_00006F8C, 0x5802, NULL, 0, NULL, 0);
+    if (fd < 0)
+        goto fail;
+    return fd;
+fail:
+    return -1;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/regio", regCreateFile);
 #endif
 

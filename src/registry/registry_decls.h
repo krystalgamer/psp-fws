@@ -158,6 +158,7 @@ s32 func_000008BC(s32 index);
 s32 func_000009F8(SceRegIndexEntry *cat);
 void func_000010B8(SceRegParam *param, SceRegIregHeader *hdr);
 s32 func_000012B0(const char *name, SceRegIregHeader *hdr);
+s32 func_0000140C(const char *name, SceRegIregHeader *hdr);
 s32 func_00001560(const char *name, SceRegIregHeader *hdr);
 s32 func_00001608(s32 fd, u32 size, s32 a, s32 b);
 #if FW_VERSION < 150
@@ -165,6 +166,7 @@ u32 func_00001E2C(const char *name, u32 size);
 #else
 u32 func_00001E2C(const char *name, u32 size, s32 *hash);
 #endif
+s32 func_00001EC4(SceRegIregHeader *hdr, u32 size);
 s32 func_00002350(SceRegIndexEntry *cat);
 s32 func_0000236C(SceRegIndexEntry *cat, s32 size);
 s32 func_00002630(s32 index, SceRegIregHeader *hdr, s32 parentIdx, s32 idx, const char *name, SceRegIndexEntry **cat);
@@ -200,7 +202,7 @@ s32 func_00006540(s32, void *);
 s32 func_00006548(s32, void *);
 s32 func_00006674(s32 arg0);
 s32 func_00006998(s32 arg0);
-s32 func_00006EF0(s32 arg0);
+s32 func_00006EF0(s32 fd);
 void *memcpy(void *, const void *, u32);
 void *memset(void *, s32, u32);
 s32 module_reboot_before(void);
