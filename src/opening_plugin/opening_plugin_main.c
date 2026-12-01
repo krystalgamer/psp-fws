@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* cflags[100]: -O2 -ffunction-sections */
 /* cflags: -Os -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -160,14 +161,14 @@ void func_0000076C(void) {
 
 #if FW_VERSION == 100
 void func_0000076C(void) {
-    s32 temp_v0;
-    void *temp_v0_2;
+    paf::View *topmenu;
+    TopMenuIface *iface;
 
-    temp_v0 = ((s32) paf::View::Find((char const*) ("topmenu_plugin")));
-    if (temp_v0 != 0) {
-        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
-        if (temp_v0_2 != NULL) {
-            M2C_FIELD(temp_v0_2, M2C_UNK (**)(M2C_UNK), 0x18)(0xA);
+    topmenu = (paf::View *) paf::View::Find("topmenu_plugin");
+    if (topmenu != NULL) {
+        iface = (TopMenuIface *) topmenu->GetInterface(1);
+        if (iface != NULL) {
+            iface->unk18(0xA);
         }
     }
 }
@@ -464,25 +465,11 @@ Str_00000EA8::~Str_00000EA8() {
     }
 }
 
-#if FW_VERSION < 282
 template <> paf::MiconRCPtr<Mp_00000F48>::MiconRCPtr(Mp_00000F48 *p) : ptr(p) {
     AddRef();
 }
 
-void func_00000E08(s32 arg0, s32 arg1) {
-    s32 var_v0;
-
-    var_v0 = 0;
-    if (arg1 != 0) {
-        var_v0 = sce_paf_private_strlen(arg1);
-    }
-    ((VStr *) arg0)->Assign((const char *) arg1, var_v0);
-}
-#else
-template <> paf::MiconRCPtr<Mp_00000F48>::MiconRCPtr(Mp_00000F48 *p) : ptr(p) {
-    AddRef();
-}
-
+#if FW_VERSION >= 282
 void func_00000EF8(s32 arg0, s32 arg1) {
     s32 var_v0;
 

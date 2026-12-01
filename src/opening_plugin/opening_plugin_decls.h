@@ -53,6 +53,12 @@ public:
 };
 #endif
 
+/* interface 1 of the "topmenu_plugin" view (function table) */
+typedef struct TopMenuIface {
+    void *unk0[6];
+    void (*unk18)(s32 arg);
+} TopMenuIface;
+
 struct Unk_func_00000790_temp_v0_2 {
     u8 pad0[0x10];
     M2C_UNK (*unk10)(M2C_UNK);
