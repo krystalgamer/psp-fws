@@ -3727,7 +3727,10 @@ s32 func_000267E8(void *arg0) {
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000267E8);
+void func_000267E8(s32 arg0) {
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+}
 #endif
 
 #if FW_VERSION == 103
