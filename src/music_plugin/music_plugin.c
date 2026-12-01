@@ -3857,7 +3857,6 @@ INCLUDE_ASM("nonmatchings/music_plugin", func_000196B4);
 
 Class_0005CE98::~Class_0005CE98() {
     func_0001992C();
-    func_00019AEC((s32) ((u8 *) this + 0x808));
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin", func_000197C8);
@@ -3886,7 +3885,16 @@ void func_00019ADC(void *arg0) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin", func_00019AEC);
+Arr_00019AEC::~Arr_00019AEC() {
+    VArrElem *p = this->data;
+
+    if (p != NULL) {
+        for (s32 i = this->count - 1; i >= 0; i--) {
+            p[i].~VArrElem();
+        }
+        sce_paf_private_free2(p);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin", func_00019B2C);
 

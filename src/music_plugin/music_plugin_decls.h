@@ -59,14 +59,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_0005CE98 is data (vptr = label - 8 + 8) */
-class Class_0005CE98 {
-public:
-    virtual ~Class_0005CE98();
-};
-#endif
-
-#ifdef __cplusplus
 /* dtor still asm/m2c (not trivial) */
 class Class_0005CF20 {
 public:
@@ -2335,6 +2327,17 @@ public:
 
 #ifdef __cplusplus
 /* an array of VArrElem (template instance; real class unknown) */
+class Arr_00019AEC {
+public:
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    ~Arr_00019AEC();
+};
+#endif
+
+#ifdef __cplusplus
+/* an array of VArrElem (template instance; real class unknown) */
 class Arr_0001AE54 {
 public:
     VArrElem *data;
@@ -2367,6 +2370,16 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV14Class_0005CE98 is data (vptr = label - 8 + 8) */
+class Class_0005CE98 {
+public:
+    u8 pad4[0x804];
+    Arr_00019AEC unk808;
+    virtual ~Class_0005CE98();
+};
+#endif
+
+#ifdef __cplusplus
 /* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
 class VStr {
 public:
@@ -2391,6 +2404,7 @@ typedef struct { s32 pad[3]; s32 *id; } MusicKObj10;
 
 #ifndef __cplusplus
 typedef struct Arr_00013558 Arr_00013558;
+typedef struct Arr_00019AEC Arr_00019AEC;
 typedef struct Arr_0001AE54 Arr_0001AE54;
 typedef struct Arr_0001AEA8 Arr_0001AEA8;
 typedef struct Arr_00035FC8 Arr_00035FC8;
@@ -2648,6 +2662,9 @@ typedef struct PhHandler PhHandler;
 typedef struct Str_000012C0 Str_000012C0;
 typedef struct VStr VStr;
 struct Arr_00013558 {
+    void *vptr;
+};
+struct Arr_00019AEC {
     void *vptr;
 };
 struct Arr_0001AE54 {
@@ -4655,7 +4672,6 @@ s32 func_0001992C(void);
 void *func_00019974(void **arg0);
 s32 func_00019A84(s32 arg0, s32 arg1);
 void func_00019ADC(void *arg0);
-s32 func_00019AEC(s32);
 void func_00019D4C(void *arg0);
 #if FW_VERSION == 100
 void func_00019D84(void *arg0);
