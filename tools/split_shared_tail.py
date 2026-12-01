@@ -132,8 +132,10 @@ def main():
         if cfgs.get(fs) is not None and fs.exists():
             old = cfgs[fs]
             have = set(re.findall(r"^(\w+) = ", old, re.M))
+            have_at = {int(a, 16) for a in re.findall(r"^\w+ = 0x([0-9A-Fa-f]+);", old, re.M)}
             new = [l for l in fs.read_text().splitlines(keepends=True)
-                   if (m := re.match(r"^(\w+) = ", l)) and m[1] not in have]
+                   if (m := re.match(r"^(\w+) = 0x([0-9A-Fa-f]+);", l)) and m[1] not in have
+                   and int(m[2], 16) not in have_at]
             fs.write_text(old.rstrip("\n") + "\n" + "".join(new))
     text = saved[owner]
     first = re.search(r"^(INCLUDE_ASM|INCLUDE_RODATA|#if|\w[\w \*]*\b\w+\(.*\)\s*\{$)", text, re.M)

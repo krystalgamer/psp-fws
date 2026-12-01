@@ -126,6 +126,7 @@ segments:
       - [0x11B638, c, paf_124B74]
       - [0x13014C, c, paf_13A4D4]
       - [0x131FB8, c, paf_13BBE8]
+      - [0x141C38, c, paf_13BBE8_d]
       - [0x142470, c, paf_14A044]
       - [0x1494B8, c, paf_200v2_gmo_callback]
       - [0x149674, c, paf_200v2_gmo_model]
