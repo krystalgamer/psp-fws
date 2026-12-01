@@ -244,7 +244,18 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00000494);
 INCLUDE_ASM("nonmatchings/savedata_utility", func_000004D8);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION < 150
+Class_000243B0::~Class_000243B0() {
+    delete unk2C;
+    delete unk20;
+    if (unk14 != NULL) {
+        unk14->mC();
+    }
+    delete unk24;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility", _ZN14Class_000243B0D2Ev);
 
 INCLUDE_ASM("nonmatchings/savedata_utility", _ZN14Class_000243B0D1Ev);

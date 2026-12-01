@@ -13,6 +13,15 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
+class SuObj {
+public:
+    virtual ~SuObj();
+    virtual void m8();
+    virtual void mC();
+};
+#endif
+
+#ifdef __cplusplus
 extern "C++" {
 namespace vsh {
     int Infobar_Close(bool);
@@ -80,6 +89,15 @@ public:
 /* vtable _ZTV14Class_0001FD00 is data (vptr = label - 8 + 8) */
 class Class_0001FD00 {
 public:
+    u8 pad4[0x10];
+    SuObj *unk14;
+    SuObj *unk18;
+    SuObj *unk1C;
+    SuObj *unk20;
+    SuObj *unk24;
+    SuObj *unk28;
+    SuObj *unk2C;
+    SuObj *unk30;
     Class_0001FD00();
     virtual ~Class_0001FD00();
 };
@@ -113,7 +131,7 @@ public:
 /* vtable _ZTV14Class_000243B0 is data (vptr = label - 8 + 8) */
 class Class_000243B0 : public Class_0001FD00 {
 public:
-    u8 pad4[0x54];
+    u8 pad34[0x24];
     s32 unk58;
     Class_000243B0();
     virtual ~Class_000243B0();
@@ -1214,6 +1232,7 @@ typedef struct Class_000279C8 Class_000279C8;
 typedef struct MessageDialog MessageDialog;
 typedef struct PhHandler PhHandler;
 typedef struct PhXmList PhXmList;
+typedef struct SuObj SuObj;
 typedef struct UnkPolyObj UnkPolyObj;
 struct Class_000119A0 {
     void *vptr;
@@ -1240,6 +1259,15 @@ struct Class_0001FC80 {
 };
 struct Class_0001FD00 {
     void *vptr;
+    u8 pad4[0x10];
+    SuObj *unk14;
+    SuObj *unk18;
+    SuObj *unk1C;
+    SuObj *unk20;
+    SuObj *unk24;
+    SuObj *unk28;
+    SuObj *unk2C;
+    SuObj *unk30;
 };
 struct Class_000202C8 {
     void *vptr;
@@ -1269,7 +1297,16 @@ struct Class_00024390 {
 };
 struct Class_000243B0 {
     void *vptr;
-    u8 pad4[0x54];
+    u8 pad4[0x10];
+    SuObj *unk14;
+    SuObj *unk18;
+    SuObj *unk1C;
+    SuObj *unk20;
+    SuObj *unk24;
+    SuObj *unk28;
+    SuObj *unk2C;
+    SuObj *unk30;
+    u8 pad34[0x24];
     s32 unk58;
 };
 struct Class_00024D50 {
@@ -1413,6 +1450,9 @@ struct PhHandler {
     void *vptr;
 };
 struct PhXmList {
+    void *vptr;
+};
+struct SuObj {
     void *vptr;
 };
 struct UnkPolyObj {
