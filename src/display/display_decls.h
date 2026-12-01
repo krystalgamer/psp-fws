@@ -38,8 +38,8 @@ typedef struct {
     s32 width;
     s32 height;
     s32 holdMode;             /* 0x7C (1.50+: 0x80) */
-#if FW_VERSION >= 150
-    s32 resumeMode;           /* 0x84 */
+#if FW_VERSION >= 102
+    s32 resumeMode;           /* 0x80 (1.50+: 0x84) */
 #endif
     s32 suspendWait;          /* vblanks to wait before allowing suspend */
     s32 modeChangeWait;       /* vblanks left of a mode change */

@@ -693,11 +693,7 @@ s32 sceDisplaySetHoldMode(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/display", func_00001378);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 102 && FW_VERSION < 282
 s32 sceDisplaySetResumeMode(s32 arg0) {
     g_display.resumeMode = arg0;
     return 0;
