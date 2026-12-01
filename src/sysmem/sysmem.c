@@ -2894,7 +2894,48 @@ s32 sceKernelCreateUIDtypeInherit(const char *parentName, const char *name, s32 
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelCreateUIDtypeInherit);
 
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelCreateUID);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+SceUID sceKernelSearchUIDbyName(const char *name, SceUID typeId) {
+    SceSysmemUidCB *uid;
+    SceSysmemUidCB *type;
+    s32 oldIntr;
+
+    if (name == NULL)
+        return 0x80020001;
+    oldIntr = suspendIntr();
+    if (typeId != 0) {
+        type = UIDCB(typeId);
+        if (typeId <= 0 || type->uid != typeId) {
+            resumeIntr(oldIntr);
+            return 0x800200CB;
+        }
+        if (type->meta->meta != g_uidTypeList.metaRoot || type->meta == g_uidTypeList.root) {
+            s32 ret;
+
+            resumeIntr(oldIntr);
+            ret = 0x800200C9; /* permuter: via a variable, so the error block stays inline */
+            return ret;
+        }
+        uid = search_UIDObj_By_Name_With_Type(name, type);
+    } else {
+        type = g_uidTypeList.root;
+        do {
+            uid = search_UIDObj_By_Name_With_Type(name, type);
+            if (uid != NULL)
+                break;
+            type = type->next.next;
+        } while (type != g_uidTypeList.root);
+    }
+    resumeIntr(oldIntr);
+    if (uid == NULL)
+        return 0x800200CD;
+    return uid->uid;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelSearchUIDbyName);
 #endif
 
@@ -3038,7 +3079,42 @@ s32 sceKernelDeleteUID(SceUID id) {
 }
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysmem", sceKernelSearchUIDbyName);
+SceUID sceKernelSearchUIDbyName(const char *name, SceUID typeId) {
+    SceSysmemUidCB *uid;
+    SceSysmemUidCB *type;
+    s32 oldIntr;
+
+    if (name == NULL)
+        return 0x80020001;
+    oldIntr = suspendIntr();
+    if (typeId != 0) {
+        type = UIDCB(typeId);
+        if (typeId <= 0 || type->uid != typeId) {
+            resumeIntr(oldIntr);
+            return 0x800200CB;
+        }
+        if (type->meta->meta != g_uidTypeList.metaRoot || type->meta == g_uidTypeList.root) {
+            s32 ret;
+
+            resumeIntr(oldIntr);
+            ret = 0x800200C9; /* permuter: via a variable, so the error block stays inline */
+            return ret;
+        }
+        uid = search_UIDObj_By_Name_With_Type(name, type);
+    } else {
+        type = g_uidTypeList.root;
+        do {
+            uid = search_UIDObj_By_Name_With_Type(name, type);
+            if (uid != NULL)
+                break;
+            type = type->next.next;
+        } while (type != g_uidTypeList.root);
+    }
+    resumeIntr(oldIntr);
+    if (uid == NULL)
+        return 0x800200CD;
+    return uid->uid;
+}
 #endif
 
 #if FW_VERSION < 350
