@@ -106,6 +106,13 @@ def main():
                 return out
             mstart = re.search(r"^(INCLUDE_ASM|INCLUDE_RODATA|#if)", text, re.M)
             prelude = re.sub(r'^#include "\w+_decls\.h"\n', "", text[:mstart.start()] if mstart else "", flags=re.M)
+
+            # compile_words has no include path for src/MOD: inline the unit's local headers
+            def inline(t, d=f.parent):
+                return re.sub(r'^#include "([\w.]+\.h)"\n',
+                              lambda h: inline((d / h[1]).read_text()) + "\n" if (d / h[1]).exists() else h[0],
+                              t, flags=re.M)
+            prelude = inline(prelude)
             cons, near = [], []
             for o in sorted(better, key=lambda o: tot[o]):
                 fails = []

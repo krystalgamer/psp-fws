@@ -152,7 +152,9 @@ void sceMeMemory_driver_A177798D(s32 arg0) {
     sceMeCore_driver_3D5F109C(0x180, arg0);
 }
 
-INCLUDE_ASM("nonmatchings/me_wrapper", sceMeMemory_driver_C86500E3);
+void sceMeMemory_driver_C86500E3(s32 arg0, s32 arg1) {
+    sceMeCore_driver_3D5F109C(0x182, arg0, arg1);
+}
 
 void sceMeMemory_driver_5AD660FA(s32 arg0) {
     sceMeCore_driver_3D5F109C(0x181, arg0);
@@ -168,7 +170,12 @@ INCLUDE_ASM("nonmatchings/me_wrapper", func_000010C8);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/me_wrapper", func_00000CF0);
+s32 func_00000CF0(u32 *arg0, s32 error) {
+    if (error == (s32)0x80000003)
+        return -1;
+    arg0[2] = error;
+    return (error == -8) ? -4 : -3;
+}
 
 INCLUDE_ASM("nonmatchings/me_wrapper", func_00000D1C);
 
@@ -204,15 +211,58 @@ INCLUDE_ASM("nonmatchings/me_wrapper", func_00000D10);
 
 INCLUDE_ASM("nonmatchings/me_wrapper", func_00000D38);
 
-INCLUDE_ASM("nonmatchings/me_wrapper", sceMeEnableFunctions);
+void sceMeEnableFunctions(s32 arg0) {
+    sceMeWrapper_driver_3D5F109C(0x185);
+}
 
-INCLUDE_ASM("nonmatchings/me_wrapper", sceMePowerControlAvcPower);
+s32 sceMePowerControlAvcPower(s32 on) {
+    u32 oldK1 = shiftK1();
+    s32 intr;
+    u32 val = *(volatile u32 *)0xBC100070;
 
-INCLUDE_ASM("nonmatchings/me_wrapper", sceMePowerControlDmacplusClock);
+    if (on != 0) {
+        if ((val & 4) == 0) {
+            sceSysconCtrlTachyonAvcPower(on);
+            intr = sceKernelCpuSuspendIntr();
+            *(volatile u32 *)0xBC100070 |= 4;
+            sceKernelCpuResumeIntr(intr);
+            sceMeWrapper_driver_3D5F109C(9);
+            sceSysregAvcResetDisable();
+        }
+    } else if ((val & 4) != 0) {
+        sceMeWrapper_driver_04AFF68E();
+        sceSysregAvcResetEnable();
+        intr = sceKernelCpuSuspendIntr();
+        *(volatile u32 *)0xBC100070 &= ~4;
+        sceKernelCpuResumeIntr(intr);
+        sceSysconCtrlTachyonAvcPower(0);
+        sceMeWrapper_driver_B97B15D7();
+    }
+    setK1(oldK1);
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/me_wrapper", sceMePowerSetCpuClockGear);
+void sceMePowerControlDmacplusClock(s32 enable) {
+    u32 oldK1 = shiftK1();
 
-INCLUDE_ASM("nonmatchings/me_wrapper", sceMePowerSetBusClockGear);
+    if (enable != 0)
+        sceMeWrapper_driver_3D5F109C(0x183);
+    else
+        sceMeWrapper_driver_3D5F109C(0x184);
+    setK1(oldK1);
+}
+
+void sceMePowerSetCpuClockGear(s32 numerator, s32 denominator) {
+    u32 oldK1 = shiftK1();
+    sceMeWrapper_driver_3D5F109C(0x186, numerator, denominator);
+    setK1(oldK1);
+}
+
+void sceMePowerSetBusClockGear(s32 numerator, s32 denominator) {
+    u32 oldK1 = shiftK1();
+    sceMeWrapper_driver_3D5F109C(0x187, numerator, denominator);
+    setK1(oldK1);
+}
 
 void sceMePowerSelectAvcClock(s32 arg0) {
     u32 temp_s0;
@@ -244,17 +294,66 @@ INCLUDE_ASM("nonmatchings/me_wrapper", func_00000D84);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/me_wrapper", sceMeEnableFunctions);
+void sceMeEnableFunctions(s32 arg0) {
+    sceMeCore_driver_3D5F109C(0x185);
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceMePowerControlAvcPower(s32 on) {
+    u32 oldK1 = shiftK1();
+    s32 intr;
+    u32 val = *(volatile u32 *)0xBC100070;
+
+    if (on != 0) {
+        if ((val & 4) == 0) {
+            sceSysconCtrlTachyonAvcPower(on);
+            intr = sceKernelCpuSuspendIntr();
+            *(volatile u32 *)0xBC100070 |= 4;
+            sceKernelCpuResumeIntr(intr);
+            sceMeCore_driver_3D5F109C(9);
+            sceSysregAvcResetDisable();
+        }
+    } else if ((val & 4) != 0) {
+        sceMeCore_driver_04AFF68E();
+        sceSysregAvcResetEnable();
+        intr = sceKernelCpuSuspendIntr();
+        *(volatile u32 *)0xBC100070 &= ~4;
+        sceKernelCpuResumeIntr(intr);
+        sceSysconCtrlTachyonAvcPower(0);
+        sceMeCore_driver_B97B15D7();
+    }
+    setK1(oldK1);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/me_wrapper", sceMePowerControlAvcPower);
 #endif
 
 #if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/me_wrapper", sceMePowerControlAvcPower);
+void sceMePowerControlDmacplusClock(s32 enable) {
+    u32 oldK1 = shiftK1();
 
-INCLUDE_ASM("nonmatchings/me_wrapper", sceMePowerControlDmacplusClock);
+    if (enable != 0)
+        sceMeCore_driver_3D5F109C(0x183);
+    else
+        sceMeCore_driver_3D5F109C(0x184);
+    setK1(oldK1);
+}
 
-INCLUDE_ASM("nonmatchings/me_wrapper", sceMePowerSetCpuClockGear);
+void sceMePowerSetCpuClockGear(s32 numerator, s32 denominator) {
+    u32 oldK1 = shiftK1();
+    sceMeCore_driver_3D5F109C(0x186, numerator, denominator);
+    setK1(oldK1);
+}
 
-INCLUDE_ASM("nonmatchings/me_wrapper", sceMePowerSetBusClockGear);
+void sceMePowerSetBusClockGear(s32 numerator, s32 denominator) {
+    u32 oldK1 = shiftK1();
+    sceMeCore_driver_3D5F109C(0x187, numerator, denominator);
+    setK1(oldK1);
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 300
@@ -499,7 +598,9 @@ INCLUDE_ASM("nonmatchings/me_wrapper", func_0000210C);
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/me_wrapper", sceMeEnableFunctions);
+void sceMeEnableFunctions(s32 arg0) {
+    sceMeCore_driver_3D5F109C(0x185);
+}
 #endif
 
 #if FW_VERSION >= 271

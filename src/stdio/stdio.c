@@ -3,8 +3,8 @@
 /* cflags[270,271]: -Os -frename-registers -mext */
 /* compiler[282,300,301,302,303,310,311,330,340]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340]: -Os -frename-registers -mext */
-/* cflags[152]: -O2 -mno-split-addresses */
-/* cflags[150]: -O2 -mno-split-addresses */
+/* cflags[152]: -O2 -frename-registers -mno-split-addresses */
+/* cflags[150]: -O2 -frename-registers -mno-split-addresses */
 /* cflags[100,102,103]: -O2 -mno-split-addresses */
 /* cflags: -Os -frename-registers */
 #include "common.h"
@@ -255,7 +255,9 @@ INCLUDE_ASM("nonmatchings/stdio", sceKernelStdioWrite);
 #if FW_VERSION < 150
 s32 sceIoClose(s32 fd);
 s32 Kprintf(const char *fmt, ...);
+#endif
 
+#if FW_VERSION < 201
 s32 sceKernelStdioClose(s32 fd) {
     static const char name[] = "sceKernelStdioClose";
     static const char fmt[] = "%s(fd %d)\n";
@@ -263,10 +265,6 @@ s32 sceKernelStdioClose(s32 fd) {
     Kprintf(fmt, name, fd);
     return sceIoClose(fd - 3);
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/stdio", sceKernelStdioClose);
 #endif
 
 #if FW_VERSION < 150
