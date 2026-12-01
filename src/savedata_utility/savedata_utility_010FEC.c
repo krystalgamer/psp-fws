@@ -3,6 +3,10 @@
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "savedata_utility_decls.h"
+
+/* the module's instance of the paf smart pointer for Rc_000156E0 (explicit specializations, defined below) */
+template <> void paf::SurfaceRCPtr<Rc_000156E0>::AddRef();
+template <> paf::SurfaceRCPtr<Rc_000156E0>::SurfaceRCPtr(Rc_000156E0 *p);
 #include "paf.h"
 
 #if FW_VERSION >= 282
@@ -1488,14 +1492,12 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00015388);
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00015404);
 
 #if FW_VERSION < 282
-void func_0000E000(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
-    func_000156E0();
+template <> paf::SurfaceRCPtr<Rc_000156E0>::SurfaceRCPtr(Rc_000156E0 *p) : ptr(p) {
+    AddRef();
 }
 #else
-void func_0001549C(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
-    func_000156E0();
+template <> paf::SurfaceRCPtr<Rc_000156E0>::SurfaceRCPtr(Rc_000156E0 *p) : ptr(p) {
+    AddRef();
 }
 #endif
 
@@ -1537,7 +1539,11 @@ VWStr &VWStr::Append(const u16 *s, s32 n) {
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_000155C8);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_000156E0);
+template <> void paf::SurfaceRCPtr<Rc_000156E0>::AddRef() {
+    if (this->ptr != 0) {
+        this->ptr->refCount++;
+    }
+}
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000E29C);
