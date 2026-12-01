@@ -21,7 +21,7 @@ s32 func_00000414(void);
 s32 func_0000041C(void);
 s32 func_00000468(s32 arg0);
 s32 func_00000614(s32 bus, s32 mode);
-s32 func_000006C0(u32 idx, u8 val);
+s32 func_000006C0(u32 idx, s32 val);
 s32 module_reboot_before(void);
 s32 module_start(void);
 void sceClockgenAudioClkDisable(void);

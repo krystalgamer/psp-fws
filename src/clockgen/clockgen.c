@@ -112,7 +112,21 @@ s32 sceClockgenGetRegValue(u32 idx) {
 INCLUDE_ASM("nonmatchings/clockgen", sceClockgenGetRegValue);
 #endif
 
-INCLUDE_ASM("nonmatchings/clockgen", sceClockgenAudioClkSetFreq);
+s32 sceClockgenAudioClkSetFreq(u32 freq) {
+    s32 mode;
+
+    switch (freq) {
+    case 44100:
+        mode = 0;
+        break;
+    case 48000:
+        mode = 1;
+        break;
+    default:
+        return 0x800001FE;
+    }
+    return func_00000614(1, mode);
+}
 
 void sceClockgenAudioClkEnable(void) {
     func_00000614(0x10, 1);
@@ -152,9 +166,45 @@ s32 func_00000468(s32 arg0) {
 INCLUDE_ASM("nonmatchings/clockgen", func_00000578);
 #endif
 
-INCLUDE_ASM("nonmatchings/clockgen", func_00000614);
+#if FW_VERSION < 310
+s32 func_00000614(s32 bus, s32 mode) {
+    s32 ret;
+    s32 old;
+    u8 regClk;
 
-INCLUDE_ASM("nonmatchings/clockgen", func_000006C0);
+    ret = sceKernelWaitSema(D_00000930.mutex, 1, NULL);
+    if (ret < 0)
+        return ret;
+    old = (u8)((volatile ClockgenContext *)&D_00000930)->curReg[1];
+    ret = (old & bus) != 0;
+    if (!mode)
+        regClk = old & ~bus;
+    else
+        regClk = old | bus;
+    if (regClk != old) {
+        ((volatile ClockgenContext *)&D_00000930)->curReg[1] = regClk;
+        func_000006C0(1, regClk);
+    }
+    sceKernelSignalSema(D_00000930.mutex, 1);
+    return ret;
+}
+#else
+INCLUDE_ASM("nonmatchings/clockgen", func_00000614);
+#endif
+
+s32 func_000006C0(u32 idx, s32 val) {
+    u8 trsm[16];
+    s32 ret;
+
+    if (idx >= 3)
+        return 0x80000102;
+    trsm[0] = idx - 0x80;
+    trsm[1] = val;
+    ret = sceI2cMasterTransmit(0xD2, trsm, 2);
+    if (ret < 0)
+        return ret;
+    return 0;
+}
 
 #if FW_VERSION >= 350
 INCLUDE_RODATA("nonmatchings/clockgen", D_00000820);

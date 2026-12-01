@@ -5,7 +5,7 @@
   "func_0000041C": "s32 func_0000041C(void);",
   "func_00000468": "s32 func_00000468(s32 arg0);",
   "func_00000614": "s32 func_00000614(s32 bus, s32 mode);",
-  "func_000006C0": "s32 func_000006C0(u32 idx, u8 val);",
+  "func_000006C0": "s32 func_000006C0(u32 idx, s32 val);",
   "module_reboot_before": "s32 module_reboot_before(void);",
   "module_start": "s32 module_start(void);",
   "sceClockgenAudioClkDisable": "void sceClockgenAudioClkDisable(void);",
