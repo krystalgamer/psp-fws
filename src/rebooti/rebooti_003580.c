@@ -1,0 +1,24 @@
+/* 1.00: this object was built by psp-0.10.4 (.comment); cc1 1.3.1 also emits movz/movn */
+/* compiler[100]: 1.3.1 */
+/* cflags[100]: -O2 */
+#include "common.h"
+#include "rebooti_decls.h"
+
+INCLUDE_ASM("nonmatchings/rebooti_003580", func_00003580);
+
+s32 func_00003698(u32 *req, s32 arg1) {
+    s32 ret = -1;
+
+    req[0] = 5;
+    req[3] = 0x42;
+    req[4] = arg1;
+    req[1] = 0;
+    req[2] = 0;
+    D_00015280 = req;
+    if (func_00003580(req, req, 7) == 0) {
+        ret = 0;
+    }
+    return ret;
+}
+
+INCLUDE_ASM("nonmatchings/rebooti_003580", func_000036F4);
