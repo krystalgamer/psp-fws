@@ -2169,3 +2169,4 @@ func_000E6BF8 = 0x000E6BF8; // type:func
 func_000ED3D0 = 0x000ED3D0; // type:func
 func_00040FCC = 0x00040FCC; // type:func
 func_000E6C04 = 0x000E6C04; // type:func
+func_000E6C10 = 0x000E6C10; // type:func
