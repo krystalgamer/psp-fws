@@ -862,9 +862,35 @@ s32 sceAudioInput(s32 arg0, s32 arg1, void *arg2) {
 INCLUDE_ASM("nonmatchings/audio", sceAudioPollInputEnd);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/audio", sceAudioInputInit);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceAudioInputInit(s32 unk0, s32 gain, s32 unk2) {
+    u32 oldK1;
+    s32 intr;
 
+    oldK1 = pspShiftK1();
+    intr = sceKernelCpuSuspendIntr();
+    g_audio.unkInput5 = 2;
+    g_audio.flags &= ~4;
+    g_audio.unkInput0 = unk0;
+    g_audio.inputGain = gain;
+    g_audio.unkInput2 = unk2;
+    g_audio.unkInput4 = 3;
+    g_audio.inputOrigSampleCnt = 0;
+    g_audio.inputCurSampleCnt = 0;
+    g_audio.inputBuf = NULL;
+    g_audio.unkInput3 = 0;
+    g_audio.inputIsWaiting = 0;
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/audio", sceAudioInputInit);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/audio", sceAudioInputInitEx);
 #endif
 
