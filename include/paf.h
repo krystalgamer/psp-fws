@@ -119,6 +119,8 @@ public:
     int GetStyle(int, int, bool&);
     int GetStyle(int, int, int&);
     int GetStyle(int, int, vec4&);
+    void SetPos_ontimer(vec4 const&, paf::PhWidget*);
+    vec4 GetPos(paf::PhWidget*, vec4 const&);
 };
 
 class View {

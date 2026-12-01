@@ -171,7 +171,14 @@ INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D7C20);
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_0007E404);
 #endif
 
-INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget14SetPos_ontimerERK4vec4PS0_);
+void paf::PhWidget::SetPos_ontimer(vec4 const &pos, paf::PhWidget *rel) {
+    if (rel != 0) {
+        *(vec4 *) ((u8 *) this + 0x220) = rel->GetPos(*(paf::PhWidget **) ((u8 *) this + 0x1CC), pos);
+    } else {
+        *(vec4 *) ((u8 *) this + 0x220) = pos;
+    }
+    func_000D89B0((s32) this, 1);
+}
 
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget6GetPosEPS0_RK4vec4);
 

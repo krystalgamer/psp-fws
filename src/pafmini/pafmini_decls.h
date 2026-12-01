@@ -3167,6 +3167,8 @@ public:
 namespace paf {
 class MiconPointee {
 public:
+    virtual ~MiconPointee();
+    s32 refCount;
     void AddRef();
     void Release();
 };

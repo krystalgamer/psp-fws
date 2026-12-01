@@ -665,7 +665,10 @@ public:
 namespace paf {
 class MiconPointee {
 public:
+    virtual ~MiconPointee();
+    s32 refCount;
     void AddRef();
+    void Release();
 };
 }
 namespace paf {
@@ -960,6 +963,8 @@ public:
     float labelOffset;                          /* 0x3AC (1.00) */
     void PlayerStart(float, float, vec4 const&);
     int ItemIndex(int i) const { i -= unk33C - focusIndex; return (i < 0 || i >= itemCount) ? -1 : i; }
+    void UpdateItems();
+    void UpdateItem(int);
 };
 }
 namespace paf {
@@ -7984,6 +7989,7 @@ s32 func_000C8EC4(void *arg0);
 void ***func_000C917C(void ***arg0, struct Unk_func_000C917C_1 *arg1, void **arg2);
 s32 func_000C9274(void *arg0, s16 arg1);
 s32 func_000C92A8(void);
+int func_000C98D8(void *, void *);
 s32 func_000C9954(s32, s32);
 void func_000C99E0(struct Unk_func_000C99E0_0 *arg0);
 M2C_UNK func_000C9B0C(s32);
@@ -7996,6 +8002,7 @@ void func_000CAADC(void);
 void func_000CAC40(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 void func_000CB824(s32 arg0);
 void func_000CB988(struct Unk_func_000CB988_0 *arg0, s32 arg1);
+void func_000CBAD0(void *);
 void func_000CBC30(struct Unk_func_000CBC30_0 *arg0, s32 arg1);
 s32 func_000CBC88(s32, s32, s32, s32, s32, s32, s32);
 void func_000CC2B4(s32 arg0);

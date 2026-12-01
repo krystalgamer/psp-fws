@@ -1114,7 +1114,22 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CB990);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CBAD0);
 
+#if FW_VERSION < 200
+int paf::MessageBox::HideDelete() {
+    s32 p = *(s32 *) ((u8 *) this + 0x90);
+
+    if (p != 0) {
+        ((paf::PhHandler *) p)->SetCallBack(0x100001, 0, 0);
+        if (*(u32 *) (*(u8 **) ((u8 *) this + 0x80) + 0x14) & 0x80) {
+            (*(paf::PhWidget **) ((u8 *) this + 0x90))->SetFocus(0, true);
+        }
+    }
+    func_000CBAD0(this);
+    return func_000C98D8(this, this);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", _ZN3paf10MessageBox10HideDeleteEv);
+#endif
 
 void func_000CBC30(struct Unk_func_000CBC30_0 *arg0, s32 arg1) {
     arg0->unkD8 = arg1;
