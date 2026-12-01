@@ -1195,19 +1195,7 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00003680);
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000336C);
 
-#if FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260 || FW_VERSION == 271 || FW_VERSION == 282 || FW_VERSION == 300 || FW_VERSION == 301 || FW_VERSION == 302 || FW_VERSION == 303 || FW_VERSION == 310 || FW_VERSION == 311 || FW_VERSION == 330 || FW_VERSION == 340 || FW_VERSION == 350 || FW_VERSION == 351 || FW_VERSION == 352
 INCLUDE_ASM("nonmatchings/netconf_plugin", _ZN5VWStr6AssignEPKt);
-#else
-void VWStr::Assign(const u16 *s) {
-    s32 n;
-
-    n = 0;
-    if (s != NULL) {
-        n = sce_paf_private_wcslen((s32) s);
-    }
-    Assign(s, n);
-}
-#endif
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000037E4);
 
@@ -2830,19 +2818,7 @@ Str_000032EC::~Str_000032EC() {
     }
 }
 
-#if FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260 || FW_VERSION == 271 || FW_VERSION == 282 || FW_VERSION == 300 || FW_VERSION == 301 || FW_VERSION == 302 || FW_VERSION == 303 || FW_VERSION == 310 || FW_VERSION == 311 || FW_VERSION == 330 || FW_VERSION == 340 || FW_VERSION == 350 || FW_VERSION == 351 || FW_VERSION == 352
 INCLUDE_ASM("nonmatchings/netconf_plugin", _ZN5VWStr6AssignEPKt);
-#else
-void VWStr::Assign(const u16 *s) {
-    s32 n;
-
-    n = 0;
-    if (s != NULL) {
-        n = sce_paf_private_wcslen((s32) s);
-    }
-    Assign(s, n);
-}
-#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -4867,9 +4843,6 @@ VWStr &VWStr::operator=(const VWStr &o) {
     return *this;
 }
 
-#if FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260 || FW_VERSION == 271 || FW_VERSION == 282 || FW_VERSION == 300 || FW_VERSION == 301 || FW_VERSION == 302 || FW_VERSION == 303 || FW_VERSION == 310 || FW_VERSION == 311 || FW_VERSION == 330 || FW_VERSION == 340 || FW_VERSION == 350 || FW_VERSION == 351 || FW_VERSION == 352
-INCLUDE_ASM("nonmatchings/netconf_plugin", _ZN5VWStr6AssignEPKt);
-#else
 void VWStr::Assign(const u16 *s) {
     s32 n;
 
@@ -4879,7 +4852,6 @@ void VWStr::Assign(const u16 *s) {
     }
     Assign(s, n);
 }
-#endif
 #endif
 
 #if FW_VERSION < 282
@@ -9261,7 +9233,16 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00009A48);
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00009BE0);
 
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_00009CE8);
+s32 func_00009CE8(s32 w, s32 entry, s32 a) {
+    char ssid[0x30];
+    s32 ret;
+
+    ret = sceNetApctlGetBSSDescEntry(entry, 1, (s32) ssid);
+    if (ret == 0) {
+        ret = func_000037E0(w, ssid, 0x21, a);
+    }
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00009D48);
 
@@ -10028,7 +10009,16 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000A228);
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000A600);
 
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000A6C4);
+s32 func_0000A6C4(s32 w, s32 a) {
+    char info[0x80];
+    s32 ret;
+
+    ret = func_00000F18(1, info);
+    if (ret == 0) {
+        ret = func_000037E0(w, info, 0x20, a);
+    }
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000A720);
 #endif
@@ -10438,7 +10428,20 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_0001662C);
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00016B70);
 
+#if FW_VERSION < 201
+s32 func_00016C30(s32 w, s32 a) {
+    char info[0x80];
+    s32 ret;
+
+    ret = sceNetApctlGetInfo(2, (s32) info);
+    if (ret == 0) {
+        ret = func_000037E0(w, info, 0x20, a);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00016C30);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000C26C);
@@ -10449,7 +10452,18 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000C6D0);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000B8DC);
+s32 func_0000B8DC(s32 w, s32 a) {
+    u8 info[0x80];
+    char str[0x20];
+    s32 ret;
+
+    ret = sceNetApctlGetInfo(1, (s32) info);
+    if (ret == 0) {
+        sceNetEtherNtostr(info, (s32) str);
+        ret = func_000037E0(w, str, 0x20, a);
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 282
@@ -10460,19 +10474,110 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00016C8C);
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00016D44);
 #endif
 
+#if FW_VERSION == 100
+s32 func_00016E6C(s32 w, s32 a) {
+    u8 info[0x80];
+    s32 ret;
+
+    ret = sceNetApctlGetInfo(5, (s32) info);
+    if (ret == 0) {
+        ret = func_00006538(w, info[0], a);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00016E6C);
+#endif
 
+#if FW_VERSION < 201
+s32 func_00016EC0(s32 w, s32 a) {
+    u8 info[0x80];
+    s32 ret;
+
+    ret = sceNetApctlGetInfo(6, (s32) info);
+    if (ret == 0) {
+        ret = func_000064AC(w, info[0], a);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00016EC0);
+#endif
 
+#if FW_VERSION < 201
+s32 func_00016F14(s32 w, s32 a) {
+    char info[0x80];
+    s32 ret;
+
+    ret = sceNetApctlGetInfo(8, (s32) info);
+    if (ret == 0) {
+        ret = func_000037E0(w, info, 0x10, a);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00016F14);
+#endif
 
+#if FW_VERSION < 201
+s32 func_00016F70(s32 w, s32 a) {
+    char info[0x80];
+    s32 ret;
+
+    ret = sceNetApctlGetInfo(9, (s32) info);
+    if (ret == 0) {
+        ret = func_000037E0(w, info, 0x10, a);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00016F70);
+#endif
 
+#if FW_VERSION < 201
+s32 func_00016FCC(s32 w, s32 a) {
+    char info[0x80];
+    s32 ret;
+
+    ret = sceNetApctlGetInfo(10, (s32) info);
+    if (ret == 0) {
+        ret = func_000037E0(w, info, 0x10, a);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00016FCC);
+#endif
 
+#if FW_VERSION < 201
+s32 func_00017028(s32 w, s32 a) {
+    char info[0x80];
+    s32 ret;
+
+    ret = sceNetApctlGetInfo(11, (s32) info);
+    if (ret == 0) {
+        ret = func_000037E0(w, info, 0x10, a);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00017028);
+#endif
 
+#if FW_VERSION < 201
+s32 func_00017084(s32 w, s32 a) {
+    char info[0x80];
+    s32 ret;
+
+    ret = sceNetApctlGetInfo(12, (s32) info);
+    if (ret == 0) {
+        ret = func_000037E0(w, info, 0x10, a);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00017084);
+#endif
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000170E0);
 
