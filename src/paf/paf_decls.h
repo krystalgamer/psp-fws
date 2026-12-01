@@ -691,6 +691,7 @@ public:
     s32 IsInherit(char const*) const;
     s32 WidgetType();
     s32 HandleFocusSwitchEvent(paf::PhEvent*);
+    int HandleFocusOutEvent(paf::PhEvent*);
 };
 }
 namespace paf {
@@ -714,6 +715,7 @@ public:
     int KillTimerCB(int);
     int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
     void SetDeleteCB(void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
+    int HandleFocusOutEvent(paf::PhEvent*);
 };
 }
 namespace paf {

@@ -4552,7 +4552,22 @@ done:
     return 0;
 }
 
+#if FW_VERSION < 201
+int paf::PhButton::HandleFocusOutEvent(paf::PhEvent *e) {
+    s8 state = *(s8 *) ((u8 *) this + 0x330);
+
+    if (state == 1) {
+        ((paf::PhHandler *) this)->DoCallBack(0x80005, e);
+    } else if (state == 2) {
+        ((paf::PhHandler *) this)->DoCallBack(0x80006, e);
+    }
+    ((paf::PhWidget *) this)->SetStyle(2, 0xD, false);
+    ((paf::PhHandler *) this)->KillTimerCB(0x1000009);
+    return ((paf::PhHandler *) this)->paf::PhHandler::HandleFocusOutEvent(e);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhButton19HandleFocusOutEventEPNS_7PhEventE);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhButton8SetFocusEPNS_7PhEventEb);
 
