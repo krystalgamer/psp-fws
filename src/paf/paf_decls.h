@@ -722,6 +722,7 @@ template <class T, int N> struct PafAt { u8 pad[N]; T f; };
 template <class T> struct PafAt<T, 0> { T f; };
 }
 typedef s32 (*PafFnII)(s32, s32);
+typedef s32 (*PafFnIII)(s32, s32, s32);
 #define M2C_AT(expr, T, N) (((PafAt<T, N> *) (expr))->f)
 /* scoped dispatch-thread suspension (inline ctor/dtor): the saved state stays on the stack */
 class PafDispatchLock {
@@ -6582,6 +6583,7 @@ extern M2C_UNK D_001750B8;
 extern M2C_UNK D_001750EC;
 extern M2C_UNK D_0017581C;
 extern M2C_UNK D_0017591C;
+extern M2C_UNK D_00175EAE;
 extern M2C_UNK D_00175EB2;
 extern u8 D_00175EDB;
 extern M2C_UNK D_00175EFC;
@@ -6668,6 +6670,7 @@ extern M2C_UNK D_00177550;
 #if FW_VERSION == 100
 extern s16 D_00177C62;
 #endif
+extern M2C_UNK D_00177C66;
 extern M2C_UNK D_00177C6E;
 #if FW_VERSION == 100
 extern s16 D_00177C72;
@@ -9082,6 +9085,7 @@ u32 func_000F31B8(void *arg0);
 s32 func_000F323C(s32 arg0, s32 arg1, s32 arg2);
 s32 func_000F32E4(s32, s32, s32);
 s32 func_000F33A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+void func_000F34BC(void);
 #if FW_VERSION == 100
 s32 func_000F3768(s32);
 #endif
@@ -9109,6 +9113,7 @@ s32 func_000F4F08(void);
 void func_000F514C(s32 arg0, s16 arg1);
 M2C_UNK func_000F5190(s32, u8, M2C_UNK);
 s32 func_000F5210(s16 arg0);
+s16 func_000F5290(u16 arg0);
 s32 func_000F52F0(s16 arg0, u8 arg1, u8 arg2);
 s32 func_000F52F4(void* arg0, void* arg1);
 s32 func_000F5380(u8 arg0, u8 arg1);
@@ -9349,6 +9354,7 @@ void func_0010410C(s32 arg0, s32 arg1, s32 arg2);
 s32 func_00104150(void *arg0);
 M2C_UNK func_001041B0(void *);
 s32 func_00104200(s32, s32, s32, s32);
+s32 func_001042D0(void *arg0);
 s32 func_0010434C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_001043CC(s32 arg0, s32 arg1);
 s32 func_00104414(s32 arg0, s32 arg1, s32 arg2);

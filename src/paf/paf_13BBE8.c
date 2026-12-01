@@ -1171,7 +1171,15 @@ INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F28FC);
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F307C);
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F34BC);
+void func_000F34BC(void) {
+    s16 sp0;
+
+    sp0 = 0;
+    while (sp0 < 4) {
+        ((u8 *) &D_00177C6E)[sp0] = ((u8 *) &D_00177C66)[sp0] = ((u8 *) &D_00175EAE)[sp0] = 0;
+        sp0 = (u16) sp0 + 1;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F3534);
 
@@ -1288,7 +1296,13 @@ s32 func_000F5210(s16 arg0) {
     return sp4;
 }
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F5290);
+s16 func_000F5290(u16 arg0) {
+    arg0 = arg0 & 0xFF;
+    if (((s16) arg0 >= 0x61) && ((s16) arg0 < 0x7B)) {
+        arg0 -= 0x20;
+    }
+    return (s16) arg0;
+}
 
 s32 func_000F52F0(s16 arg0, u8 arg1, u8 arg2) {
     s32 sp4;

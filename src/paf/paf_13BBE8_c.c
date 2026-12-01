@@ -119,7 +119,12 @@ INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_001041B0);
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00104200);
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_001042D0);
+s32 func_001042D0(void *arg0) {
+    if ((arg0 == NULL) || (M2C_AT(arg0, s32, 0x4) == -1)) {
+        return 0;
+    }
+    return M2C_AT(arg0, PafFnIII, 0x14)(M2C_AT(arg0, s32, 0x4), 0, 2);
+}
 
 s32 func_0010434C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 sp10;
