@@ -152,7 +152,9 @@ void sceMeMemory_driver_A177798D(s32 arg0) {
     sceMeCore_driver_3D5F109C(0x180, arg0);
 }
 
-INCLUDE_ASM("nonmatchings/me_wrapper", sceMeMemory_driver_C86500E3);
+void sceMeMemory_driver_C86500E3(s32 arg0, s32 arg1) {
+    sceMeCore_driver_3D5F109C(0x182, arg0, arg1);
+}
 
 void sceMeMemory_driver_5AD660FA(s32 arg0) {
     sceMeCore_driver_3D5F109C(0x181, arg0);
