@@ -177,7 +177,7 @@ void func_00000024(void);
 void func_000000AC(void);
 void func_0000015C(s32 result);
 void func_00000238(void);
-void func_0000045C(const AuthVec3 *base);
+void func_0000045C(AuthVec3 base);
 s32 func_000004B0(s32);
 void func_00000574(void);
 void func_000005B0(void);

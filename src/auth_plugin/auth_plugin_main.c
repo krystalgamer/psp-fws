@@ -348,9 +348,26 @@ INCLUDE_ASM("nonmatchings/auth_plugin_main", func_00000CC8);
 INCLUDE_ASM("nonmatchings/auth_plugin_main", func_0000118C);
 #endif
 
-#if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/auth_plugin_main", func_0000045C);
+#if FW_VERSION == 100
+// symbol: func_0000045C
+void func_0000045C(AuthVec3 base) {
+    float y = base.y - 10.0f;
+    s32 i;
 
+    for (i = 0; i < 4; i++) {
+        float x = i * 20.0f - 30.0f;
+
+        D_00001ED0[i]->SetPos(vec4(x, y, 0.0f, 1.0f));
+        D_00001EC0[i]->SetPos(vec4(x, y, 0.0f, 1.0f));
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/auth_plugin_main", func_0000045C);
+#endif
+
+#if FW_VERSION < 201
 void func_000005B0(void) {
 
 }
@@ -384,6 +401,7 @@ INCLUDE_ASM("nonmatchings/auth_plugin_main", func_000005C0);
 
 #if FW_VERSION == 100
 // symbol: func_00000758
+
 void func_00000758(void) {
     s32 old = D_00001EB8;
 
