@@ -7160,7 +7160,15 @@ VStr &VStr::Append(const char *s, s32 n) {
 INCLUDE_ASM("nonmatchings/vshmain", func_000144CC);
 #endif
 
-INCLUDE_ASM("nonmatchings/vshmain", func_000144FC);
+void VWStr::Assign(const u16 *s) {
+    s32 n;
+
+    n = 0;
+    if (s != NULL) {
+        n = sce_paf_private_wcslen((s32) s);
+    }
+    Assign(s, n);
+}
 
 #if FW_VERSION == 100
 VWStr &VWStr::operator=(const VWStr &o) {
