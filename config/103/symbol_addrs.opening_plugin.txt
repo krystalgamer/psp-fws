@@ -92,7 +92,7 @@ sce_paf_private_memcpy = 0x00001108; // type:func rom:0x1188
 sce_paf_private_strlen = 0x00001110; // type:func rom:0x1190
 sce_paf_private_snprintf = 0x00001120; // type:func rom:0x11A0
 _ZdlPv = 0x00001130; // type:func rom:0x11B0
-func_00001138 = 0x00001168; // type:func rom:0x11E8
+_ZN3paf8PhWidget13DestroyWidgetEv = 0x00001168; // type:func rom:0x11E8
 _ZN3paf12MiconPointee6AddRefEv = 0x00001170; // type:func rom:0x11F0
 _ZN3paf8PhWidget6LookAtEPS0_RK4vec4S1_S4_ = 0x000011A0; // type:func rom:0x1220
 _ZN3paf7PhModel10WidgetTypeEv = 0x000011A8; // type:func rom:0x1228
@@ -100,16 +100,16 @@ _ZN3paf7PhModel14SetPatchDivideEi = 0x000011B0; // type:func rom:0x1230
 _ZN3paf7PhModel8SetModelEPvi = 0x000011B8; // type:func rom:0x1238
 _ZN3paf7PhModel14SetFrameRepeatEi = 0x000011C0; // type:func rom:0x1240
 _ZNK3paf4View8GetModelEPKc = 0x000011D8; // type:func rom:0x1258
-func_000011B0 = 0x000011E0; // type:func rom:0x1260
+_ZN3paf4View9PlaySoundEPKc = 0x000011E0; // type:func rom:0x1260
 _ZN3paf4View4FindEPKc = 0x00001208; // type:func rom:0x1288
 _ZNK3paf4View12GetInterfaceEi = 0x00001210; // type:func rom:0x1290
-func_000011F8 = 0x00001228; // type:func rom:0x12A8
+_ZN3paf4View6UnloadEPS0_PFvPKcE = 0x00001228; // type:func rom:0x12A8
 _ZN3paf6Module12SetInterfaceEiPv = 0x00001238; // type:func rom:0x12B8
 Heap_Free = 0x00001248; // type:func rom:0x12C8
 D_00001434_v103 = 0x00001434; // rom:0x14B4
 D_00001468_v103 = 0x00001468; // rom:0x14E8
-func_00001138_v103 = 0x00001138; // type:func rom:0x11B8
-func_000011F8_v103 = 0x000011F8; // type:func rom:0x1278
+_ZN3paf9PhHandler11KillTimerCBEi = 0x00001138; // type:func rom:0x11B8
+_ZNK3paf4View6GetArgEPKc = 0x000011F8; // type:func rom:0x1278
 // shared names (tools/add_version.py) end
 
 // NID-derived names
