@@ -186,6 +186,7 @@
   "D_000060C8": "extern char D_000060C8[];",
   "D_00006100": "extern char D_00006100[];",
   "D_000062F4": "extern char D_000062F4[];",
+  "D_00006510": "extern SceModuleManagerCB D_00006510;",
   "D_00006550": "extern SceModuleManagerCB D_00006550;",
   "D_00006D34": "extern char D_00006D34[];",
   "D_00006D64": "extern char D_00006D64[];",

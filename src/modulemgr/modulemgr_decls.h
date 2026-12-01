@@ -245,6 +245,7 @@ extern char D_000060A8[];
 extern char D_000060C8[];
 extern char D_00006100[];
 extern char D_000062F4[];
+extern SceModuleManagerCB D_00006510;
 extern SceModuleManagerCB D_00006550;
 extern char D_00006D34[];
 extern char D_00006D64[];

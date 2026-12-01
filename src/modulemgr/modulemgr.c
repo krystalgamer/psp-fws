@@ -1460,11 +1460,31 @@ s32 module_bootstart(SceSize argSize, void *argp) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/modulemgr", module_bootstart);
+#if FW_VERSION == 151
+s32 module_bootstart(SceSize argSize, void *argp) {
+    SceModuleLink *list;
+    SceUID evid;
+
+    D_00006510.threadId = sceKernelCreateThread("SceKernelModmgrWorker", func_000000B8, 0x20, 0x4000, 0, NULL);
+    D_00006510.semaId = sceKernelCreateSema("SceKernelModmgr", 0, 1, 1, NULL);
+    if (D_00006510.semaId < 0) {
+        Kprintf("modulemgr.c:%s:modMgrCB.semid 0x%x\n", "ModuleMgrInit", D_00006510.semaId);
+        Kprintf(D_00006D34, D_00004D48, "ModuleMgrInit", 0x111);
+        sceKernelAssert(0, 0);
+    }
+    evid = sceKernelCreateEventFlag("SceKernelModmgr", 0, 0, NULL);
+    D_00006510.userThreadId = -1;
+    D_00006510.eventId = evid;
+    list = &D_00006510.list;
+    list->next = list;
+    list->prev = list;
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/modulemgr", module_bootstart);
+
 INCLUDE_ASM("nonmatchings/modulemgr", sceKernelLoadModuleBufferForExitGame);
 #endif
 
