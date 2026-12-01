@@ -1,7 +1,7 @@
 {
  "funcs": {
   "Kprintf": "s32 Kprintf(const char *fmt, ...);",
-  "func_0000005C": "#if FW_VERSION == 100\ns32 func_0000005C(s32);\n#endif",
+  "func_0000005C": "s32 func_0000005C(u32 addr);",
   "func_000001CC": "void func_000001CC(void *addr, u32 size);",
   "func_000001E8": "void func_000001E8(void *addr, u32 size);",
   "func_000002D0": "void func_000002D0(void *addr, u32 size);",
@@ -24,10 +24,13 @@
   "sceKernelReleaseLibcRtcFunc": "s32 sceKernelReleaseLibcRtcFunc(void);",
   "sceKernelSetGPIMask": "void sceKernelSetGPIMask(s32 arg0, s32 arg1);",
   "sceKernelSetGPOMask": "void sceKernelSetGPOMask(s32 arg0, s32 arg1);",
+  "sceKernelSm1ReferOperations": "SceSm1Ops *sceKernelSm1ReferOperations(void);",
   "sceUtilsKernelDcacheWBinvRange": "void sceUtilsKernelDcacheWBinvRange(void *addr, u32 size);",
   "u_memcpy": "void *u_memcpy(void *d, const void *s, u32 n) __asm__(\"memcpy\");"
  },
- "types": {},
+ "types": {
+  "SceSm1Ops": "typedef struct {\n    void *unk00[7];\n    u32 (*getGPI)(void);\n    void (*setGPO)(u32 mask, u32 val);\n} SceSm1Ops;"
+ },
  "vars": {
   "D_00003DE0": "extern char D_00003DE0[];",
   "D_00003DF0": "extern char D_00003DF0[];",

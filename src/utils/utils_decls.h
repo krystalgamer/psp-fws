@@ -4,6 +4,12 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct {
+    void *unk00[7];
+    u32 (*getGPI)(void);
+    void (*setGPO)(u32 mask, u32 val);
+} SceSm1Ops;
+
 extern char D_00003DE0[];
 extern char D_00003DF0[];
 extern s32 D_000046C0;
@@ -18,9 +24,7 @@ extern s32 D_00004768;
 extern s32 D_0000476C;
 
 s32 Kprintf(const char *fmt, ...);
-#if FW_VERSION == 100
-s32 func_0000005C(s32);
-#endif
+s32 func_0000005C(u32 addr);
 void func_000001CC(void *addr, u32 size);
 void func_000001E8(void *addr, u32 size);
 void func_000002D0(void *addr, u32 size);
@@ -43,6 +47,7 @@ s32 sceKernelRegisterLibcRtcFunc(s32 arg0, s32 arg1, s32 arg2);
 s32 sceKernelReleaseLibcRtcFunc(void);
 void sceKernelSetGPIMask(s32 arg0, s32 arg1);
 void sceKernelSetGPOMask(s32 arg0, s32 arg1);
+SceSm1Ops *sceKernelSm1ReferOperations(void);
 void sceUtilsKernelDcacheWBinvRange(void *addr, u32 size);
 void *u_memcpy(void *d, const void *s, u32 n) __asm__("memcpy");
 

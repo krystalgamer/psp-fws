@@ -20,27 +20,99 @@ INCLUDE_ASM("nonmatchings/utils", sceKernelIcacheInvalidateRange);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/utils", func_0000005C);
+s32 func_0000005C(u32 addr)
+{
+    return (addr & 0x80000000) && (addr != 0xFFFFFFFF);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/utils", func_000000CC);
+/* 1.50 callers inline the check */
 
-INCLUDE_ASM("nonmatchings/utils", func_0000011C);
+static __inline__ __attribute__((always_inline)) s32 isKernelAddr(u32 addr)
+{
+    return (addr & 0x80000000) && (addr != 0xFFFFFFFF);
+}
 
-INCLUDE_ASM("nonmatchings/utils", func_00000148);
+#define func_0000005C isKernelAddr
 
-INCLUDE_ASM("nonmatchings/utils", func_00000198);
+s32 func_000000CC(u32 *src, u32 *dst)
+{
+    if (!func_0000005C((u32)src))
+        return 0x80020001;
+    if (!func_0000005C((u32)dst))
+        return 0x80020001;
+    *dst = *src;
+    return 0;
+}
+
+s32 func_0000011C(s32 *dst, s32 val)
+{
+    if (!func_0000005C((u32)dst))
+        return 0x80020001;
+    *dst = val;
+    return 0;
+}
+
+s32 func_00000148(s32 *p)
+{
+    volatile s32 v;
+
+    if (!func_0000005C((u32)p))
+        return 0x80020001;
+    __asm__ __volatile__("1:\n\tll %0, 0(%2)\n\taddi %0, %0, 1\n\tsc %0, 0(%2)\n\tbeqz %0, 1b" : "=&r"(v) : "r"(v), "r"(p));
+    return 0;
+}
+
+s32 func_00000198(s32 *p)
+{
+    volatile s32 v;
+
+    if (!func_0000005C((u32)p))
+        return 0x80020001;
+    __asm__ __volatile__("1:\n\tll %0, 0(%2)\n\taddi %0, %0, -1\n\tsc %0, 0(%2)\n\tbeqz %0, 1b" : "=&r"(v) : "r"(v), "r"(p));
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/utils", func_00000070);
+s32 func_00000070(u32 *src, u32 *dst)
+{
+    if (!func_0000005C((u32)src))
+        return 0x80020001;
+    if (!func_0000005C((u32)dst))
+        return 0x80020001;
+    *dst = *src;
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/utils", func_000000D4);
+s32 func_000000D4(s32 *dst, s32 val)
+{
+    if (!func_0000005C((u32)dst))
+        return 0x80020001;
+    *dst = val;
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/utils", func_0000011C);
+s32 func_0000011C(s32 *p)
+{
+    volatile s32 v;
 
-INCLUDE_ASM("nonmatchings/utils", func_00000174);
+    if (!func_0000005C((u32)p))
+        return 0x80020001;
+    __asm__ __volatile__("1:\n\tll %0, 0(%2)\n\taddi %0, %0, 1\n\tsc %0, 0(%2)\n\tbeqz %0, 1b" : "=&r"(v) : "r"(v), "r"(p));
+    return 0;
+}
+
+s32 func_00000174(s32 *p)
+{
+    volatile s32 v;
+
+    if (!func_0000005C((u32)p))
+        return 0x80020001;
+    __asm__ __volatile__("1:\n\tll %0, 0(%2)\n\taddi %0, %0, -1\n\tsc %0, 0(%2)\n\tbeqz %0, 1b" : "=&r"(v) : "r"(v), "r"(p));
+    return 0;
+}
 
 void func_000001CC(void *addr, u32 size) {
     u32 p;
@@ -162,43 +234,189 @@ void func_00000BE4(void *addr, u32 size) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/utils", func_00000CE8);
+s32 func_00000CE8(u8 *src, u8 *dst)
+{
+    if (!func_0000005C((u32)src))
+        return 0x80020001;
+    if (!func_0000005C((u32)dst))
+        return 0x80020001;
+    *dst = *src;
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/utils", func_00000D38);
+s32 func_00000D38(u16 *src, u16 *dst)
+{
+    if (!func_0000005C((u32)src))
+        return 0x80020001;
+    if (!func_0000005C((u32)dst))
+        return 0x80020001;
+    *dst = *src;
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/utils", func_00000D88);
+s32 func_00000D88(u32 *src, u32 *dst)
+{
+    if (!func_0000005C((u32)src))
+        return 0x80020001;
+    if (!func_0000005C((u32)dst))
+        return 0x80020001;
+    *dst = *src;
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/utils", func_00000DD8);
+s32 func_00000DD8(u8 *dst, u8 val)
+{
+    if (!func_0000005C((u32)dst))
+        return 0x80020001;
+    *dst = val;
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/utils", func_00000E08);
+s32 func_00000E08(u16 *dst, u16 val)
+{
+    if (!func_0000005C((u32)dst))
+        return 0x80020001;
+    *dst = val;
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/utils", func_00000E38);
+s32 func_00000E38(u32 *dst, u32 val)
+{
+    if (!func_0000005C((u32)dst))
+        return 0x80020001;
+    *dst = val;
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/utils", func_00000E64);
 
-INCLUDE_ASM("nonmatchings/utils", func_000013B4_h);
+void func_000013B4_h(void)
+{
+    volatile u32 *prof = (volatile u32 *)0xBC400000;
+
+    puts("****< Profile clear >****\n");
+    prof[1] = 0;
+    prof[2] = 0;
+    prof[3] = 0;
+    prof[4] = 0;
+    prof[5] = 0;
+    prof[6] = 0;
+    prof[7] = 0;
+    prof[8] = 0;
+    prof[9] = 0;
+    prof[10] = 0;
+    prof[11] = 0;
+    prof[12] = 0;
+    prof[13] = 0;
+    prof[14] = 0;
+    prof[15] = 0;
+    prof[16] = 0;
+    prof[17] = 0;
+    prof[18] = 0;
+    prof[19] = 0;
+    prof[20] = 0;
+    __asm__ __volatile__("sync");
+}
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/utils", func_00000CCC);
+s32 func_00000CCC(u8 *src, u8 *dst)
+{
+    if (!func_0000005C((u32)src))
+        return 0x80020001;
+    if (!func_0000005C((u32)dst))
+        return 0x80020001;
+    *dst = *src;
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/utils", func_00000D30);
+s32 func_00000D30(u16 *src, u16 *dst)
+{
+    if (!func_0000005C((u32)src))
+        return 0x80020001;
+    if (!func_0000005C((u32)dst))
+        return 0x80020001;
+    *dst = *src;
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/utils", func_00000D94);
+s32 func_00000D94(u32 *src, u32 *dst)
+{
+    if (!func_0000005C((u32)src))
+        return 0x80020001;
+    if (!func_0000005C((u32)dst))
+        return 0x80020001;
+    *dst = *src;
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/utils", func_00000DF8);
+s32 func_00000DF8(u8 *dst, u8 val)
+{
+    if (!func_0000005C((u32)dst))
+        return 0x80020001;
+    *dst = val;
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/utils", func_00000E40);
+s32 func_00000E40(u16 *dst, u16 val)
+{
+    if (!func_0000005C((u32)dst))
+        return 0x80020001;
+    *dst = val;
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/utils", func_00000E88);
+s32 func_00000E88(u32 *dst, u32 val)
+{
+    if (!func_0000005C((u32)dst))
+        return 0x80020001;
+    *dst = val;
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/utils", func_00000ED0);
+void func_00000ED0(void)
+{
+    volatile u32 *prof = (volatile u32 *)0xBC400000;
+
+    puts("****< Profile clear >****\n");
+    prof[1] = 0;
+    prof[2] = 0;
+    prof[3] = 0;
+    prof[4] = 0;
+    prof[5] = 0;
+    prof[6] = 0;
+    prof[7] = 0;
+    prof[8] = 0;
+    prof[9] = 0;
+    prof[10] = 0;
+    prof[11] = 0;
+    prof[12] = 0;
+    prof[13] = 0;
+    prof[14] = 0;
+    prof[15] = 0;
+    prof[16] = 0;
+    prof[17] = 0;
+    prof[18] = 0;
+    prof[19] = 0;
+    prof[20] = 0;
+    __asm__ __volatile__("sync");
+}
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/utils", func_00000F50);
+void func_00000F50(void)
+{
+    puts("****< Profile ON >****\n");
+    __asm__ __volatile__("sync");
+    *(volatile u32 *)0xBC400000 = 1;
+    __asm__ __volatile__("sync");
+}
 
-INCLUDE_ASM("nonmatchings/utils", func_00000F84);
+void func_00000F84(void)
+{
+    *(volatile u32 *)0xBC400000 = 0;
+    __asm__ __volatile__("sync");
+}
 #endif
 
 #if FW_VERSION < 150
@@ -309,13 +527,36 @@ void sceKernelSetGPOMask(s32 arg0, s32 arg1) {
 void sceKernelSetGPOMask(s32 arg0, s32 arg1) {
     D_00004700 = (D_00004700 & ~arg0) | arg1;
 }
+
+u32 sceKernelGetGPI(void)
+{
+    SceSm1Ops *ops = sceKernelSm1ReferOperations();
+
+    if (ops == NULL)
+        return 0;
+    return ops->getGPI() & (u8)D_00004704;
+}
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/utils", sceKernelGetGPI);
+#endif
 
+#if FW_VERSION < 150
+void sceKernelSetGPO(u8 val)
+{
+    SceSm1Ops *ops = sceKernelSm1ReferOperations();
+
+    if (ops != NULL)
+        ops->setGPO(D_00004700, val & D_00004700);
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/utils", sceKernelSetGPO);
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/utils", sceKernelRegisterLibcRtcFunc);
 #endif
 
