@@ -602,6 +602,58 @@ struct Unk_vt_func_0002129C_temp_v0 {
 };
 
 #ifdef __cplusplus
+/* an array element type with a trivial (inlined, empty) destructor; real type unknown */
+struct VArrElem {
+    s32 v;
+    ~VArrElem() {}
+};
+#endif
+
+#ifdef __cplusplus
+/* an array of VArrElem (template instance; real class unknown) */
+class Arr_00004098 {
+public:
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    void Clear();
+};
+#endif
+
+#ifdef __cplusplus
+/* an array of VArrElem (template instance; real class unknown) */
+class Arr_000040EC {
+public:
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    void Clear();
+};
+#endif
+
+#ifdef __cplusplus
+/* an array of VArrElem (template instance; real class unknown) */
+class Arr_000049F8 {
+public:
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    ~Arr_000049F8();
+};
+#endif
+
+#ifdef __cplusplus
+/* an array of VArrElem (template instance; real class unknown) */
+class Arr_00004A38 {
+public:
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    ~Arr_00004A38();
+};
+#endif
+
+#ifdef __cplusplus
 struct VListNode {
     VListNode *next;
     VListNode *prev;
@@ -661,6 +713,10 @@ typedef float f32;
 typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
+typedef struct Arr_00004098 Arr_00004098;
+typedef struct Arr_000040EC Arr_000040EC;
+typedef struct Arr_000049F8 Arr_000049F8;
+typedef struct Arr_00004A38 Arr_00004A38;
 typedef struct Class_0002A540 Class_0002A540;
 typedef struct Class_0002ABF0 Class_0002ABF0;
 typedef struct Class_0002B928 Class_0002B928;
@@ -681,6 +737,18 @@ typedef struct VList VList;
 typedef struct VStr VStr;
 typedef struct VStrArray VStrArray;
 typedef struct VWStr VWStr;
+struct Arr_00004098 {
+    void *vptr;
+};
+struct Arr_000040EC {
+    void *vptr;
+};
+struct Arr_000049F8 {
+    void *vptr;
+};
+struct Arr_00004A38 {
+    void *vptr;
+};
 struct Class_0002A540 {
     void *vptr;
 };

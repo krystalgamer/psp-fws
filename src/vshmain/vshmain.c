@@ -1939,9 +1939,33 @@ VStr &VStr::operator=(const VStr &o) {
 
 INCLUDE_ASM("nonmatchings/vshmain", func_00004024);
 
-INCLUDE_ASM("nonmatchings/vshmain", func_00004098);
+void Arr_00004098::Clear() {
+    VArrElem *p = this->data;
 
-INCLUDE_ASM("nonmatchings/vshmain", func_000040EC);
+    if (p != NULL) {
+        for (s32 i = 0; i < this->count; i++) {
+            p[i].~VArrElem();
+        }
+        sce_paf_private_free2(p);
+        this->data = NULL;
+        this->count = 0;
+        this->capacity = 0;
+    }
+}
+
+void Arr_000040EC::Clear() {
+    VArrElem *p = this->data;
+
+    if (p != NULL) {
+        for (s32 i = 0; i < this->count; i++) {
+            p[i].~VArrElem();
+        }
+        sce_paf_private_free2(p);
+        this->data = NULL;
+        this->count = 0;
+        this->capacity = 0;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/vshmain", func_00004140);
 
@@ -2077,9 +2101,27 @@ void func_000049E8(struct Unk_func_000049E8_0 *arg0) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/vshmain", func_000049F8);
+Arr_000049F8::~Arr_000049F8() {
+    VArrElem *p = this->data;
 
-INCLUDE_ASM("nonmatchings/vshmain", func_00004A38);
+    if (p != NULL) {
+        for (s32 i = this->count - 1; i >= 0; i--) {
+            p[i].~VArrElem();
+        }
+        sce_paf_private_free2(p);
+    }
+}
+
+Arr_00004A38::~Arr_00004A38() {
+    VArrElem *p = this->data;
+
+    if (p != NULL) {
+        for (s32 i = this->count - 1; i >= 0; i--) {
+            p[i].~VArrElem();
+        }
+        sce_paf_private_free2(p);
+    }
+}
 
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/vshmain", func_00002750);
