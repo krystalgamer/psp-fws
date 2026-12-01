@@ -238,7 +238,7 @@ s32 sceMpegInit(void)
 }
 #endif
 
-#if FW_VERSION > 150 && FW_VERSION < 271
+#if FW_VERSION >= 152 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegInit);
 #endif
 
@@ -749,11 +749,26 @@ int func_00002040(void *addr)
 		return 2;
 	return -1;
 }
-#else
-INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00002040);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 152
+int func_00002040(void *addr)
+{
+	char *ver = (char *)addr + 4;
+
+	if (func_000072B0(ver, "0012", 4) == 0)
+		return 0;
+	if (func_000072B0(ver, "0013", 4) == 0)
+		return 1;
+	if (func_000072B0(ver, "0014", 4) == 0)
+		return 2;
+	return -1;
+}
+#endif
+
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00002040);
+#else
 void *func_00001310(unsigned int id, MpegSys *sys, int kind)
 {
 	int ch;
