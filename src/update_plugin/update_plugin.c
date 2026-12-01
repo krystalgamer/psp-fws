@@ -1889,7 +1889,19 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_0000353C);
 #endif
 
 #if FW_VERSION >= 250
-INCLUDE_ASM("nonmatchings/update_plugin", func_00003608);
+#if FW_VERSION == 250 || FW_VERSION == 260 || FW_VERSION == 271
+INCLUDE_ASM("nonmatchings/update_plugin", _ZN4VStr6AssignEPKc);
+#else
+void VStr::Assign(const char *s) {
+    s32 n;
+
+    n = 0;
+    if (s != NULL) {
+        n = sce_paf_private_strlen((s32) s);
+    }
+    Assign(s, n);
+}
+#endif
 
 VStr &VStr::operator=(const VStr &o) {
     if (this->buf != &PRX_ZERO) {
@@ -1955,7 +1967,19 @@ void func_000023F8(void) {
 
 INCLUDE_ASM("nonmatchings/update_plugin", func_00002414);
 
-INCLUDE_ASM("nonmatchings/update_plugin", func_00003608);
+#if FW_VERSION == 250 || FW_VERSION == 260 || FW_VERSION == 271
+INCLUDE_ASM("nonmatchings/update_plugin", _ZN4VStr6AssignEPKc);
+#else
+void VStr::Assign(const char *s) {
+    s32 n;
+
+    n = 0;
+    if (s != NULL) {
+        n = sce_paf_private_strlen((s32) s);
+    }
+    Assign(s, n);
+}
+#endif
 
 VStr &VStr::operator=(const VStr &o) {
     if (this->buf != &PRX_ZERO) {

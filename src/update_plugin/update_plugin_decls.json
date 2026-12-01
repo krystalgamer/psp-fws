@@ -151,6 +151,7 @@
   "sce_paf_private_malloc2": "void *sce_paf_private_malloc2(unsigned int size);",
   "sce_paf_private_memcpy": "void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);",
   "sce_paf_private_printf": "M2C_UNK sce_paf_private_printf(const char *);",
+  "sce_paf_private_strlen": "s32 sce_paf_private_strlen(s32);",
   "sce_paf_private_wcslen": "s32 sce_paf_private_wcslen(s32);",
   "vsh_388428D3": "M2C_UNK vsh_388428D3(s32);",
   "vsh_475ABD41": "M2C_UNK vsh_475ABD41(s32);"
@@ -173,7 +174,7 @@
   "Unk_func_00005DD4_temp_v0": "struct Unk_func_00005DD4_temp_v0 {\n    u8 pad0[0x7C];\n    s32 (*unk7C)();\n};",
   "Unk_func_00006160_0": "struct Unk_func_00006160_0 {\n    s32 unk0;\n    s32 unk4;\n    s32 unk8;\n};",
   "Unk_vt_func_0000086C_temp_v0": "struct Unk_vt_func_0000086C_temp_v0 {\n    u8 pad0[0x70];\n    M2C_UNK (*unk70)(void **, M2C_UNK, M2C_UNK);\n};",
-  "VStr": "#ifdef __cplusplus\n/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */\nclass VStr {\npublic:\n    char *buf;\n    s32 len;\n    s32 unk8;\n    VStr &operator=(const VStr &o);\n    VStr &Append(const char *s, s32 n);\n    VStr &Assign(const char *s, s32 n);\n};\n#endif",
+  "VStr": "#ifdef __cplusplus\n/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */\nclass VStr {\npublic:\n    char *buf;\n    s32 len;\n    s32 unk8;\n    VStr &operator=(const VStr &o);\n    VStr &Append(const char *s, s32 n);\n    VStr &Assign(const char *s, s32 n);\n    void Assign(const char *s);\n};\n#endif",
   "VStrArray": "#ifdef __cplusplus\n/* a growable array of VStr (vector-like), real name unknown */\nclass VStrArray {\npublic:\n    VStr *data;\n    s32 count;\n    s32 capacity;\n    void Reserve(s32 n) __asm__(\"func_00005130\");\n    void PushBack(const VStr &s);\n};\n#endif",
   "VWStr": "#ifdef __cplusplus\n/* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */\nclass VWStr {\npublic:\n    u16 *buf;\n    s32 len;\n    VWStr &operator=(const VWStr &o);\n    VWStr &Append(const u16 *s, s32 n);\n    VWStr &Assign(const u16 *s, s32 n);\n    void Assign(const u16 *s);\n};\n#endif",
   "hand_func_00002F68": "typedef float f32;",

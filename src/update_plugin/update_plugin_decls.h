@@ -152,6 +152,7 @@ public:
     VStr &operator=(const VStr &o);
     VStr &Append(const char *s, s32 n);
     VStr &Assign(const char *s, s32 n);
+    void Assign(const char *s);
 };
 #endif
 
@@ -433,6 +434,7 @@ M2C_UNK sce_paf_private_malloc(...);
 void *sce_paf_private_malloc2(unsigned int size);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 M2C_UNK sce_paf_private_printf(const char *);
+s32 sce_paf_private_strlen(s32);
 s32 sce_paf_private_wcslen(s32);
 M2C_UNK vsh_388428D3(s32);
 M2C_UNK vsh_475ABD41(s32);
