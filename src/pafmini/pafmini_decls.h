@@ -12,17 +12,6 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
-class vec4;
-extern "C++" {
-void PSJS_Free(void*);
-void *PSJS_Malloc(unsigned int);
-unsigned short const *PSJS_ClassType_Array();
-unsigned short const *PSJS_ClassType_NativeFunc();
-unsigned short const *PSJS_ClassType_ScriptFunc();
-}
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV14Class_000D1930 is data (vptr = label - 8 + 8) */
 class Class_000D1930 {
 public:
@@ -3563,6 +3552,31 @@ class PhCamera {
 public:
     void SetVirtualScreen(float, float, float);
 };
+}
+#endif
+
+#ifdef __cplusplus
+enum PSJS_EXCEPTION_TYPE {};
+enum PSJSCallType {};
+class PSJSValue;
+class PSJSContext;
+class vec4;
+extern "C++" {
+void PSJS_ExecFunc(PSJSContext const&, PSJSValue const&, PSJSValue&, int, PSJSValue*, PSJSValue*);
+void PSJS_InternalExecFunc(PSJSContext const&, PSJSValue const&, PSJSValue&, int, PSJSValue*, PSJSValue*);
+void PSJS_BuildValueImpl_Array(PSJSContext const&, int, PSJSValue*);
+void PSJS_BuildValueImpl_Error(PSJSContext const&, PSJS_EXCEPTION_TYPE, char const*);
+void PSJS_BuildValueImpl_Object(PSJSContext const&);
+void PSJS_BuildValue_TemporaryObject(PSJSContext const&);
+void PSJS_RecycleValue_TemporaryObject(PSJSContext const&, PSJSValue&);
+void PSJS_Exec(PSJSContext const&);
+void PSJS_Exec(PSJSContext const&, PSJSValue*);
+void PSJS_BuildValueImpl_NativeFunc(PSJSContext const&, bool (*)(PSJSContext const&, PSJSValue&, PSJSCallType, int, PSJSValue*, PSJSValue*), unsigned char);
+void PSJS_Free(void*);
+void *PSJS_Malloc(unsigned int);
+unsigned short const *PSJS_ClassType_Array();
+unsigned short const *PSJS_ClassType_NativeFunc();
+unsigned short const *PSJS_ClassType_ScriptFunc();
 }
 #endif
 
