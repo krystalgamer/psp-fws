@@ -34,3 +34,4 @@ sceUmdCheckMedium = 0x000005B4; // type:func
 sceUmdWaitDriveStat = 0x000005C4; // type:func
 sceUmdRegisterUMDCallBack = 0x000005D4; // type:func
 sceUmdUnRegisterUMDCallBack = 0x000005DC; // type:func
+sceUmdActivate = 0x000005BC; // type:func

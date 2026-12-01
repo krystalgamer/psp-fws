@@ -3248,7 +3248,73 @@ s32 module_start(SceSize argc, void *argp) {
 }
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION >= 151
+#if FW_VERSION == 151
+s32 module_start(SceSize argc, void *argp) {
+    s32 t;
+    s32 m;
+    s32 o;
+    s32 l;
+    s32 ret;
+
+    m = 0;
+    o = 0;
+    t = 0;
+    l = 0;
+
+    if (sceAtaIsDvdDrive() != 0)
+        g_isofsMgr.driveType = 2;
+    else
+        g_isofsMgr.driveType = 1;
+    if (isofs_parse_argument(argc, argp, &t, &m, &o, &l) != 0)
+        return 1;
+    if (isofs_setup_manager(1, m, o, l) != 0)
+        return 1;
+    ret = sceKernelCreateSema("SceIsofsMgr", 1, 1, 1, NULL);
+    if (ret < 0)
+        return 1;
+    g_isofsMgr.semaId = ret;
+    if (func_00000000() != 0)
+        return 1;
+    if (sceIoAddDrv((void *)D_00008E18) < 0)
+        return 1;
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 152
+s32 module_start(SceSize argc, void *argp) {
+    s32 t;
+    s32 m;
+    s32 o;
+    s32 l;
+    s32 ret;
+
+    m = 0;
+    o = 0;
+    t = 0;
+    l = 0;
+
+    if (sceAtaIsDvdDrive() != 0)
+        g_isofsMgr.driveType = 2;
+    else
+        g_isofsMgr.driveType = 1;
+    if (isofs_parse_argument(argc, argp, &t, &m, &o, &l) != 0)
+        return 1;
+    if (isofs_setup_manager(1, m, o, l) != 0)
+        return 1;
+    ret = sceKernelCreateSema("SceIsofsMgr", 1, 1, 1, NULL);
+    if (ret < 0)
+        return 1;
+    g_isofsMgr.semaId = ret;
+    if (func_00000000() != 0)
+        return 1;
+    if (sceIoAddDrv((void *)D_00008ED8) < 0)
+        return 1;
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 100 || FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/isofs", module_start);
 #endif
 

@@ -36,6 +36,7 @@
   "D_000023C4": "extern SceDlCtx *D_000023C4;",
   "D_000023C8": "extern s32 D_000023C8;",
   "D_000023FC": "extern s32 D_000023FC;",
+  "D_00002904": "extern s32 D_00002904;",
   "D_00003D64": "extern void *D_00003D64;",
   "D_00003D90": "extern s32 D_00003D90;"
  }

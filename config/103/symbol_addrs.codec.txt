@@ -25,16 +25,16 @@ func_00000DBC = 0x00000CCC; // type:func rom:0xD4C
 func_00000CF8 = 0x00000D88; // type:func rom:0xE08
 func_00000D5C = 0x00000DEC; // type:func rom:0xE6C
 sceKernelSm1ReferOperations = 0x00000EC8; // type:func rom:0xF48
-func_00000FC0 = 0x00000ED0; // type:func rom:0xF50
-func_00000FC8 = 0x00000ED8; // type:func rom:0xF58
+sceKernelDelayThread = 0x00000ED0; // type:func rom:0xF50
+sceKernelCreateSema = 0x00000ED8; // type:func rom:0xF58
 sceKernelDeleteSema = 0x00000EE0; // type:func rom:0xF60
 sceKernelSignalSema = 0x00000EE8; // type:func rom:0xF68
 sceKernelWaitSema = 0x00000EF0; // type:func rom:0xF70
-func_00000FE8 = 0x00000EF8; // type:func rom:0xF78
-func_00000FF0 = 0x00000F00; // type:func rom:0xF80
-func_00000FF8 = 0x00000F08; // type:func rom:0xF88
+sceGpioPortSet = 0x00000EF8; // type:func rom:0xF78
+sceGpioPortClear = 0x00000F00; // type:func rom:0xF80
+sceGpioSetPortMode = 0x00000F08; // type:func rom:0xF88
 sceI2cMasterTransmit = 0x00000F10; // type:func rom:0xF90
-func_00001008 = 0x00000F18; // type:func rom:0xF98
+sceKernelRegisterSysEventHandler = 0x00000F18; // type:func rom:0xF98
 sceKernelUnregisterSysEventHandler = 0x00000F20; // type:func rom:0xFA0
 // shared names (tools/add_version.py) end
 

@@ -211,7 +211,7 @@ s32 func_00000124(void) {
     ret = 0x8001007B;
     if (sceUmdCheckMedium() == 0)
         goto unreg;
-    ret = func_000005BC(1, "disc0:");
+    ret = sceUmdActivate(1, "disc0:");
     if (ret < 0) {
         Kprintf(D_00000864, D_00000858, ret);
         return ret;

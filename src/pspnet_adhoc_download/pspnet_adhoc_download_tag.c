@@ -73,7 +73,22 @@ s32 func_00002150(u32 size)
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_download_tag", func_00002150);
+s32 func_00002150(u32 size)
+{
+    s32 info[13];
+    void *p;
+
+    if (sceKernelTryAllocateVpl(D_00003D90, size, &p) < 0)
+        return 0;
+    info[0] = sizeof(info);
+    if (sceKernelReferVplStatus(D_00003D90, info) == 0) {
+        s32 used = info[10] - info[11];
+
+        if (D_00002904 < used)
+            D_00002904 = used;
+    }
+    return (s32)p;
+}
 #endif
 
 #if FW_VERSION < 201
