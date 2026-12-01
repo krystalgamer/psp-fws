@@ -5833,7 +5833,12 @@ INCLUDE_RODATA("nonmatchings/music_plugin", D_00084CE8);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin", func_0001E62C);
+void func_0001E62C(u8 *buf, s32 val, s32 *off, s32 n) {
+    for (n--; n >= 0; n--) {
+        buf[*off] = val >> (n * 8);
+        (*off)++;
+    }
+}
 #endif
 
 #if FW_VERSION < 152
@@ -6198,7 +6203,12 @@ INCLUDE_ASM("nonmatchings/music_plugin", func_00015DF8);
 
 INCLUDE_ASM("nonmatchings/music_plugin", func_00015E20);
 
-INCLUDE_ASM("nonmatchings/music_plugin", func_0001E62C);
+void func_0001E62C(u8 *buf, s32 val, s32 *off, s32 n) {
+    for (n--; n >= 0; n--) {
+        buf[*off] = val >> (n * 8);
+        (*off)++;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin", func_0001E668);
 

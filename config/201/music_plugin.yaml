@@ -57,6 +57,7 @@ segments:
       - { start: 0xA4, type: prxpad, order: .text }
       - [0xB0, c, music_plugin]
       - [0x1607C, c, music_plugin_0001E7E0]
+      - [0x18A10, c, music_plugin_021094]
       - [0x1BC38, c, music_plugin_00024250]
       - [0x20C1C, c, music_plugin_00029198]
       - [0x51F44, c, music_plugin_000363AC]
@@ -96,7 +97,7 @@ segments:
       - { start: 0x845D0, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - { start: 0x84604, type: prxpad, order: .rodata }
       - [0x84608, .rodata, music_plugin]
-      - [0x850C4, .rodata, music_plugin_0001E7E0]
+      - [0x850C4, .rodata, music_plugin_021094]
       - [0x855A8, .rodata, music_plugin_00024250]
       - [0x85A38, .rodata, music_plugin_00029198]
       - [0x89224, .rodata, music_plugin_00041D54]
