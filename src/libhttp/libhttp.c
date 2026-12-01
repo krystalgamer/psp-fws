@@ -6569,40 +6569,40 @@ void func_0000CD64(s32 intr) {
     sceKernelCpuResumeIntr(intr);
 }
 
-void func_0000CD80(void) {
-    sceKernelUtilsMd5Digest();
+int func_0000CD80() {
+    return sceKernelUtilsMd5Digest();
 }
 
-void func_0000CD9C(void) {
-    sceKernelUtilsMd5BlockInit();
+int func_0000CD9C() {
+    return sceKernelUtilsMd5BlockInit();
 }
 
-void func_0000CDB8(void) {
-    sceKernelUtilsMd5BlockUpdate();
+int func_0000CDB8() {
+    return sceKernelUtilsMd5BlockUpdate();
 }
 
-void func_0000CDD4(void) {
-    sceKernelUtilsMd5BlockResult();
+int func_0000CDD4() {
+    return sceKernelUtilsMd5BlockResult();
 }
 
-void func_0000CDF0(void) {
-    sceNetInetInetPton();
+int func_0000CDF0() {
+    return sceNetInetInetPton();
 }
 
-void func_0000CE0C(void) {
-    sceRtcGetCurrentTick();
+int func_0000CE0C() {
+    return sceRtcGetCurrentTick();
 }
 
-void func_0000CE28(void) {
-    sceRtcTickAddSeconds();
+int func_0000CE28() {
+    return sceRtcTickAddSeconds();
 }
 
-void func_0000CE44(void) {
-    sceRtcParseDateTime();
+int func_0000CE44() {
+    return sceRtcParseDateTime();
 }
 
-void func_0000CE60(void) {
-    sceRtcFormatRFC2822();
+int func_0000CE60() {
+    return sceRtcFormatRFC2822();
 }
 #endif
 

@@ -850,15 +850,15 @@ int func_0000C2F0(int c);
 int func_0000C9A0(SceHttpReq *request);
 s32 func_0000CD48(void); /* 1.50: sceKernelCpuSuspendIntr wrapper */
 void func_0000CD64(s32 intr); /* 1.50: sceKernelCpuResumeIntr wrapper */
-void func_0000CD80(void);
-void func_0000CD9C(void);
-void func_0000CDB8(void);
-void func_0000CDD4(void);
-void func_0000CDF0(void);
-void func_0000CE0C(void);
-void func_0000CE28(void);
-void func_0000CE44(void);
-void func_0000CE60(void);
+int func_0000CD80(); /* 1.50+: pass-through wrapper (unprototyped) */
+int func_0000CD9C(); /* 1.50+: pass-through wrapper (unprototyped) */
+int func_0000CDB8(); /* 1.50+: pass-through wrapper (unprototyped) */
+int func_0000CDD4(); /* 1.50+: pass-through wrapper (unprototyped) */
+int func_0000CDF0(); /* 1.50+: pass-through wrapper (unprototyped) */
+int func_0000CE0C(); /* 1.50+: pass-through wrapper (unprototyped) */
+int func_0000CE28(); /* 1.50+: pass-through wrapper (unprototyped) */
+int func_0000CE44(); /* 1.50+: pass-through wrapper (unprototyped) */
+int func_0000CE60(); /* 1.50+: pass-through wrapper (unprototyped) */
 int func_0000D7E4();
 int func_0000D94C();
 int func_0000D954(int *rid, void *buf, SceSize buflen);
