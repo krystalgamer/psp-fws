@@ -2733,7 +2733,12 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00012CEC);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00012D60);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00012D98);
+VMapInsertResult VMap::Insert(const VMapPair &kv) {
+    bool inserted;
+    VMapIter it = InsertNode(kv, &inserted);
+
+    return VMapInsertResult(it, inserted);
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00012DDC);
 

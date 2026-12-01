@@ -2380,6 +2380,37 @@ public:
 #endif
 
 #ifdef __cplusplus
+struct VMapNode;
+struct VMapPair;
+#endif
+
+#ifdef __cplusplus
+struct VMapIter {
+    VMapNode *node;
+    VMapIter(VMapNode *n) : node(n) {}
+    VMapIter(const VMapIter &o) : node(o.node) {}
+};
+/* pair<iterator, inserted> */
+struct VMapInsertResult {
+    VMapIter it;
+    bool inserted;
+    VMapInsertResult(const VMapIter &i, const bool &b) : it(i), inserted(b) {}
+    VMapInsertResult(const VMapInsertResult &o) : it(o.it), inserted(o.inserted) {}
+};
+#endif
+
+#ifdef __cplusplus
+/* a string-keyed binary-tree map (template instance; real name unknown) */
+class VMap {
+public:
+    VMapNode *root;
+    s32 count;
+    VMapNode *InsertNode(const VMapPair &kv, bool *inserted) __asm__("func_00018810");
+    VMapInsertResult Insert(const VMapPair &kv);
+};
+#endif
+
+#ifdef __cplusplus
 /* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
 class VStr {
 public:
@@ -2660,6 +2691,7 @@ typedef struct FixedAlloc FixedAlloc;
 typedef struct MuBuf_00001290 MuBuf_00001290;
 typedef struct PhHandler PhHandler;
 typedef struct Str_000012C0 Str_000012C0;
+typedef struct VMap VMap;
 typedef struct VStr VStr;
 struct Arr_00013558 {
     void *vptr;
@@ -3635,6 +3667,9 @@ struct PhHandler {
     void *vptr;
 };
 struct Str_000012C0 {
+    void *vptr;
+};
+struct VMap {
     void *vptr;
 };
 struct VStr {

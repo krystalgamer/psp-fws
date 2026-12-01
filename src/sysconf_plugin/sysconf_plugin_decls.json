@@ -366,6 +366,9 @@
   "Unk_func_00017AC4_0": "struct Unk_func_00017AC4_0 {\n    u8 pad0[0x4];\n    s32 unk4;\n};",
   "Unk_func_00017AE0_0": "struct Unk_func_00017AE0_0 {\n    u8 pad0[0x4];\n    s32 unk4;\n};",
   "Unk_func_00017AFC_0": "struct Unk_func_00017AFC_0 {\n    u8 pad0[0x4];\n    s32 unk4;\n};",
+  "VMap": "#ifdef __cplusplus\n/* a string-keyed binary-tree map (template instance; real name unknown) */\nclass VMap {\npublic:\n    VMapNode *root;\n    s32 count;\n    VMapNode *InsertNode(const VMapPair &kv, bool *inserted) __asm__(\"func_00002714\");\n    VMapInsertResult Insert(const VMapPair &kv);\n};\n#endif",
+  "VMapFwd": "#ifdef __cplusplus\nstruct VMapNode;\nstruct VMapPair;\n#endif",
+  "VMapInsertResult": "#ifdef __cplusplus\nstruct VMapIter {\n    VMapNode *node;\n    VMapIter(VMapNode *n) : node(n) {}\n    VMapIter(const VMapIter &o) : node(o.node) {}\n};\n/* pair<iterator, inserted> */\nstruct VMapInsertResult {\n    VMapIter it;\n    bool inserted;\n    VMapInsertResult(const VMapIter &i, const bool &b) : it(i), inserted(b) {}\n    VMapInsertResult(const VMapInsertResult &o) : it(o.it), inserted(o.inserted) {}\n};\n#endif",
   "hand_func_000067E0": "typedef float f32;",
   "hand_func_00017B7C": "typedef void (*func_ptr)(void);"
  },

@@ -580,7 +580,12 @@ INCLUDE_ASM("nonmatchings/dialogmain", func_000012D0);
 #endif
 
 #if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/dialogmain", func_00001598);
+VMapInsertResult VMap::Insert(const VMapPair &kv) {
+    bool inserted;
+    VMapIter it = InsertNode(kv, &inserted);
+
+    return VMapInsertResult(it, inserted);
+}
 #endif
 
 #if FW_VERSION >= 282

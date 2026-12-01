@@ -201,6 +201,37 @@ struct Unk_func_00017AFC_0 {
     s32 unk4;
 };
 
+#ifdef __cplusplus
+struct VMapNode;
+struct VMapPair;
+#endif
+
+#ifdef __cplusplus
+struct VMapIter {
+    VMapNode *node;
+    VMapIter(VMapNode *n) : node(n) {}
+    VMapIter(const VMapIter &o) : node(o.node) {}
+};
+/* pair<iterator, inserted> */
+struct VMapInsertResult {
+    VMapIter it;
+    bool inserted;
+    VMapInsertResult(const VMapIter &i, const bool &b) : it(i), inserted(b) {}
+    VMapInsertResult(const VMapInsertResult &o) : it(o.it), inserted(o.inserted) {}
+};
+#endif
+
+#ifdef __cplusplus
+/* a string-keyed binary-tree map (template instance; real name unknown) */
+class VMap {
+public:
+    VMapNode *root;
+    s32 count;
+    VMapNode *InsertNode(const VMapPair &kv, bool *inserted) __asm__("func_00002714");
+    VMapInsertResult Insert(const VMapPair &kv);
+};
+#endif
+
 typedef float f32;
 
 typedef void (*func_ptr)(void);
@@ -213,6 +244,7 @@ typedef struct PageManager PageManager;
 typedef struct PhHandler PhHandler;
 typedef struct Str_0000077C Str_0000077C;
 typedef struct Str_00000B48 Str_00000B48;
+typedef struct VMap VMap;
 struct Class_000187C8 {
     void *vptr;
 };
@@ -232,6 +264,9 @@ struct Str_0000077C {
     void *vptr;
 };
 struct Str_00000B48 {
+    void *vptr;
+};
+struct VMap {
     void *vptr;
 };
 #endif
