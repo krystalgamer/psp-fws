@@ -214,7 +214,16 @@ s32 func_000116A8(void *dev, s32 ms)
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/wlan_00011160", func_00011718_h);
+s32 func_00011718_h(SceWlanMac *m, s32 ms) {
+    SceWlanMlmeSync *s = m->sync;
+    u32 timeout = ms * 1000;
+    u32 bits;
+
+    if (sceKernelWaitEventFlag(s->evf34, 1, 1, &bits, (timeout != 0) ? &timeout : NULL) < 0)
+        return -1;
+    sceKernelClearEventFlag(s->evf34, ~1);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 150

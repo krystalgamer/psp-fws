@@ -9,6 +9,12 @@
 #include "common.h"
 #include "umdman_decls.h"
 
+#if FW_VERSION == 152
+#define UMD_ERR_INTR 0x1017 /* 1.52 drops the error prefix */
+#else
+#define UMD_ERR_INTR 0x80211017
+#endif
+
 #if FW_VERSION < 150
 s32 sceUmdManGpioSetup(void)
 {
@@ -6301,7 +6307,43 @@ end:
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/umdman", sceUmdExecSetCDSpeedCmd);
+s32 sceUmdExecSetCDSpeedCmd(SceUmdDrive *drive, void *param) {
+    volatile SceAtaCmdState state;
+    s32 stat;
+    s32 ret;
+    SceAtaDrive *ata;
+    s32 st;
+
+    if (drive == NULL || drive->ataDrive == NULL || param == NULL)
+        return 0x80010016;
+    ret = func_0000530C(drive);
+    if (ret != 0)
+        return ret;
+    func_00004EC8(drive->ataDrive->driveId, &stat);
+    ret = func_00004EFC(drive->ataDrive->driveId, stat);
+    if (ret != 0)
+        goto end;
+    ata = drive->ataDrive;
+    if (ata->unk8 == 0xB0)
+        goto end;
+    st = stat;
+    ret = 0x80010016;
+    if (ata != NULL)
+        goto body;
+end:
+    func_00005338(drive, ret);
+    return ret;
+body:
+    ata->cmdState = (SceAtaCmdState *)&state;
+    state.unkC = 0;
+    ata->cmdState->driveStat = st;
+    ata->byteLimit = sceAtaGetByteLimitCount(0x2000);
+    ret = sceAtaExecPacketCmd(drive->ataDrive, 1, (u16)drive->ataDrive->byteLimit, 0, 0, 0xBB, param);
+    if (ret != 0)
+        goto end;
+    ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, 0);
+    goto end;
+}
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
@@ -6640,7 +6682,33 @@ s32 func_00005E08(void) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/umdman", func_00005E08);
+s32 func_00005E08(void) {
+    u32 busy;
+    u32 stat;
+    u32 en;
+
+    sceSysregAtaBusClockEnable();
+    __asm__ volatile("sync");
+    busy = *(volatile u32 *)0xBDF00014;
+    en = *(volatile u32 *)0xBDF0001C;
+    stat = *(volatile u32 *)0xBDF00010;
+    if ((en & 1) && (stat & 0xA)) {
+        if (busy != 0) {
+            __asm__ volatile("sync");
+            return 0x1016;
+        }
+        while (1) {
+            *(volatile u32 *)0xBDF00014 |= 1;
+            busy = *(volatile u32 *)0xBDF00014;
+            if (busy == 0)
+                break;
+            sceKernelDelayThread(100);
+        }
+        sceAta_driver_E3E1EED7(0);
+    }
+    __asm__ volatile("sync");
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
@@ -6825,9 +6893,7 @@ INCLUDE_ASM("nonmatchings/umdman", func_000092A4);
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/umdman", func_000067F8);
-#endif
 
-#if FW_VERSION == 151
 s32 func_00006A84(void) {
     u8 reply[0x10];
     s32 ret;
@@ -6835,7 +6901,7 @@ s32 func_00006A84(void) {
     sceSysregAtaBusClockEnable();
     sceUmdManGetUmdDrive(0);
     if (sceUmdManGetIntrStateFlag() & 4)
-        return 0x80211017;
+        return UMD_ERR_INTR;
     func_0000763C(0xF0003);
     func_00005E08();
     ret = func_00005CE4(3);
@@ -6843,13 +6909,7 @@ s32 func_00006A84(void) {
         return ret;
     return func_00005EAC(3, reply, 0);
 }
-#endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/umdman", func_00006A84);
-#endif
-
-#if FW_VERSION == 151
 s32 func_00006B08(void) {
     u8 buf[0x20];
     u8 reply[0x10];
@@ -6858,7 +6918,7 @@ s32 func_00006B08(void) {
     sceSysregAtaBusClockEnable();
     sceUmdManGetUmdDrive(0);
     if (sceUmdManGetIntrStateFlag() & 4)
-        return 0x80211017;
+        return UMD_ERR_INTR;
     func_0000763C(0xF0003);
     ret = func_00008410(4, buf);
     if (ret != 0)
@@ -6873,10 +6933,6 @@ s32 func_00006B08(void) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/umdman", func_00006B08);
-#endif
-
 #if FW_VERSION == 151
 s32 func_00006BB8(void) {
     u8 buf[0x20];
@@ -6886,7 +6942,7 @@ s32 func_00006BB8(void) {
     sceSysregAtaBusClockEnable();
     sceUmdManGetUmdDrive(0);
     if (sceUmdManGetIntrStateFlag() & 4)
-        return 0x80211017;
+        return UMD_ERR_INTR;
     func_0000763C(0xF0003);
     ret = func_00008410(5, buf);
     if (ret != 0)
@@ -6909,7 +6965,9 @@ INCLUDE_ASM("nonmatchings/umdman", func_00006F84);
 
 #if FW_VERSION == 151
 INCLUDE_ASM("nonmatchings/umdman", func_00006C68);
+#endif
 
+#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 func_00006E30(void) {
     u8 buf[0x30];
     u8 reply[0x10];
@@ -6918,7 +6976,7 @@ s32 func_00006E30(void) {
     sceSysregAtaBusClockEnable();
     func_0000763C(0xF0003);
     if (sceUmdManGetIntrStateFlag() & 4)
-        return 0x80211017;
+        return UMD_ERR_INTR;
     ret = func_0000625C(9, 0, buf);
     if (ret != 0)
         return ret;
@@ -6927,10 +6985,6 @@ s32 func_00006E30(void) {
         return ret;
     return func_00005EAC(9, reply, 0);
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/umdman", func_00006E30);
 #endif
 
 #if FW_VERSION < 150
@@ -7619,7 +7673,19 @@ s32 func_00007954(void) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/umdman", func_00007954);
+s32 func_00007954(void) {
+    u32 v;
+    s32 again = 0; /* loop form needed for the 1.52 scheduling */
+
+    do {
+        __asm__ volatile("sync");
+        v = *(volatile u32 *)0xBDF00018 & 0x1FF;
+        __asm__ volatile("sync");
+    } while (again);
+    if (v == 0x111)
+        return 0xC0;
+    return 0xB0;
+}
 
 INCLUDE_ASM("nonmatchings/umdman", func_00007CD0);
 #endif
@@ -10302,7 +10368,26 @@ s32 func_0000C0F8(s32 arg) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/umdman", func_0000C0F8);
+s32 func_0000C66C(s32 arg);
+
+s32 func_0000C0F8(s32 arg) {
+    SceUmdDrive *drive;
+    s32 ret;
+
+    if (func_00002714() == 0) {
+        drive = (SceUmdDrive *)sceUmdManStart(arg);
+        if (drive == NULL)
+            return 0x80010016;
+        sceAtaScanDevice(drive->ataDrive);
+        sceAtaSelectDevice(drive->ataDrive->driveId);
+        func_00001BD8(1);
+    }
+    sceAta_driver_C144826E(func_00001CAC);
+    func_0000B714(arg);
+    ret = func_0000C66C(arg);
+    func_00001BD8(1);
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/umdman", func_0000C66C);
 #endif
