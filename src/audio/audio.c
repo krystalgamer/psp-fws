@@ -219,11 +219,24 @@ s32 sceAudioChRelease(u32 channel) {
 INCLUDE_ASM("nonmatchings/audio", sceAudioChRelease);
 #endif
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/audio", sceAudioGetChannelRestLength);
+#if FW_VERSION >= 150 && FW_VERSION < 260
+s32 sceAudioGetChannelRestLength(u32 chanId) {
+    s32 len;
+
+    if (chanId >= 9)
+        return 0x80260003;
+    len = 0;
+    if (g_audio.chans[chanId].buf != NULL)
+        len = g_audio.chans[chanId].curSampleCnt;
+    if (g_audio.chans[chanId].unk10 != 0)
+        len += g_audio.chans[chanId].sampleCount;
+    return len;
+}
 #endif
 
-#if FW_VERSION < 260
+#if FW_VERSION >= 260
+INCLUDE_ASM("nonmatchings/audio", sceAudioGetChannelRestLength);
+#else
 s32 sceAudioSetChannelDataLen(u32 chanId, s32 sampleCount) {
     u32 oldK1;
     s32 oldIntr;
@@ -249,11 +262,11 @@ s32 sceAudioSetChannelDataLen(u32 chanId, s32 sampleCount) {
     setK1(oldK1);
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/audio", sceAudioSetChannelDataLen);
 #endif
 
-#if FW_VERSION < 260
+#if FW_VERSION >= 260
+INCLUDE_ASM("nonmatchings/audio", sceAudioSetChannelDataLen);
+#else
 s32 sceAudioChangeChannelVolume(u32 chanId, s32 leftVol, s32 rightVol) {
     u32 oldK1;
     s32 oldIntr;
@@ -272,7 +285,9 @@ s32 sceAudioChangeChannelVolume(u32 chanId, s32 leftVol, s32 rightVol) {
     setK1(oldK1);
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/audio", sceAudioChangeChannelVolume);
 #endif
 
