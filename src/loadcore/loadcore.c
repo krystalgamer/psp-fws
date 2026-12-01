@@ -1570,10 +1570,14 @@ INCLUDE_ASM("nonmatchings/loadcore", func_00002E18);
 extern char D_00006A60[];
 #define LC_SRCFILE D_00006A60
 #define LC_LINK_LINE 0x268
+#define LC_LIB_NAME(lib) ((lib)->nameCopy)
+#define LC_LINK_NAMES(lib, stub) func_00000764((s32)&(lib)->libName, (s32)&(stub)->libName, (stub)->unk28)
 #else
 extern char D_000068A0[];
 #define LC_SRCFILE D_000068A0
 #define LC_LINK_LINE 0x232
+#define LC_LIB_NAME(lib) ((lib)->libName)
+#define LC_LINK_NAMES(lib, stub) func_00000674((s32)&(lib)->libName, (s32)&(stub)->libName)
 #endif
 
 s32 func_00002260(SceStubLibrary *stub, SceResidentLibrary *lib) {
@@ -1589,11 +1593,7 @@ s32 func_00002260(SceStubLibrary *stub, SceResidentLibrary *lib) {
                 break;
         }
         if (j == lib->stubCount) {
-            #if FW_VERSION == 152
-            Kprintf("Cannot link function 0x%08x in [%s]\n", nid, lib->nameCopy);
-#else
-            Kprintf("Cannot link function 0x%08x in [%s]\n", nid, lib->libName);
-#endif
+                        Kprintf("Cannot link function 0x%08x in [%s]\n", nid, LC_LIB_NAME(lib));
             Kprintf("continue\n");
             continue;
         }
@@ -1608,11 +1608,7 @@ s32 func_00002260(SceStubLibrary *stub, SceResidentLibrary *lib) {
         }
     }
     if ((lib->attribute & 0x4000) == 0)
-#if FW_VERSION == 152
-        func_00000764((s32)&lib->libName, (s32)&stub->libName, stub->unk28);
-#else
-        func_00000674((s32)&lib->libName, (s32)&stub->libName);
-#endif
+        LC_LINK_NAMES(lib, stub);
     stub->status = (stub->status & ~4) | 2;
     return 0;
 }
@@ -1725,7 +1721,67 @@ INCLUDE_ASM("nonmatchings/loadcore", func_00002B18);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/loadcore", func_00002528);
+s32 func_00002528(SceModule *mod, SceResidentLibraryEntryTable *ent) {
+    u32 i;
+    u32 nid;
+    u32 *info;
+
+    for (i = 0; i < ent->stubCount; i++) {
+        nid = ent->entryTable[i];
+        switch (nid) {
+        case 0xD632ACDB:
+            mod->moduleStart = ent->entryTable[ent->stubCount + ent->vStubCount + i];
+            break;
+        case 0xCEE8593C:
+            mod->moduleStop = ent->entryTable[ent->stubCount + ent->vStubCount + i];
+            break;
+        case 0xD3744BE0:
+            mod->moduleBootstart = ent->entryTable[ent->stubCount + ent->vStubCount + i];
+            break;
+        case 0x2F064FA6:
+            mod->moduleRebootBefore = ent->entryTable[ent->stubCount + ent->vStubCount + i];
+            break;
+        case 0xADF12745:
+            mod->moduleRebootPhase = ent->entryTable[ent->stubCount + ent->vStubCount + i];
+            break;
+        case 0x592743D8:
+        case 0x900DADE1:
+            break;
+        default:
+            Kprintf("loadcore.c:%s:Unknown NID 0x%08x\n", "ProcessModuleExportEnt", nid);
+            break;
+        }
+    }
+    for (i = 0; i < ent->vStubCount; i++) {
+        nid = ent->entryTable[ent->stubCount + i];
+        switch (nid) {
+        case 0x0F7C276C:
+            info = (u32 *)ent->entryTable[ent->stubCount + ent->vStubCount + ent->stubCount + i];
+            mod->moduleStartThreadPriority = info[1];
+            mod->moduleStartThreadStacksize = info[2];
+            mod->moduleStartThreadAttr = info[3];
+            break;
+        case 0xCF0CC697:
+            info = (u32 *)ent->entryTable[ent->stubCount + ent->vStubCount + ent->stubCount + i];
+            mod->moduleStopThreadPriority = info[1];
+            mod->moduleStopThreadStacksize = info[2];
+            mod->moduleStopThreadAttr = info[3];
+            break;
+        case 0xF4F4299D:
+            info = (u32 *)ent->entryTable[ent->stubCount + ent->vStubCount + ent->stubCount + i];
+            mod->moduleRebootBeforeThreadPriority = info[1];
+            mod->moduleRebootBeforeThreadStacksize = info[2];
+            mod->moduleRebootBeforeThreadAttr = info[3];
+            break;
+        case 0xF01D73A7:
+            break;
+        default:
+            Kprintf("loadcore.c:%s:Unknown NID 0x%08x\n", "ProcessModuleExportEnt", nid);
+            break;
+        }
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 150
