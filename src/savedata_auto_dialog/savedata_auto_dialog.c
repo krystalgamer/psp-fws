@@ -475,7 +475,11 @@ void func_00000518(s32 arg0) {
     ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_000208A8));
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000053C);
+Str_0000053C::~Str_0000053C() {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -1803,7 +1807,11 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_00020704);
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00003924);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00003AAC);
+Str_00003AAC::~Str_00003AAC() {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00003ADC);
 #endif
@@ -3463,11 +3471,11 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000C904);
 void func_0000CA7C(void) {
     void *sp0;
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter((Locale) (-1))))));
-    func_00003AAC(&sp0);
+    ((Str_00003AAC *) (&sp0))->~Str_00003AAC();
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back((Locale) (-1))))));
-    func_00003AAC(&sp0);
+    ((Str_00003AAC *) (&sp0))->~Str_00003AAC();
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Option((wchar_t const*) (((s32) vsh::GetString_Option((Locale) (-1))))));
-    func_00003AAC(&sp0);
+    ((Str_00003AAC *) (&sp0))->~Str_00003AAC();
 }
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000CAE4);
@@ -3838,7 +3846,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000E6B4);
 
 Class_00020010::~Class_00020010() {
     func_0000E834(this);
-    func_0000053C((s32) ((u8 *) (u8 *) this + 4));
+    ((Str_0000053C *) ((s32) ((u8 *) (u8 *) this + 4)))->~Str_0000053C();
 }
 #endif
 
@@ -4471,7 +4479,7 @@ void func_00011294(void *arg0) {
     s32 temp_v0;
     s32 temp_v1;
 
-    func_0000053C((M2C_FIELD(arg0, s32 *, 0) + (M2C_FIELD(arg0, s32 *, 4) * 0xC)) - 0xC);
+    ((Str_0000053C *) ((M2C_FIELD(arg0, s32 *, 0) + (M2C_FIELD(arg0, s32 *, 4) * 0xC)) - 0xC))->~Str_0000053C();
     temp_v1 = M2C_FIELD(arg0, s32 *, 4) - 1;
     temp_v0 = M2C_FIELD(arg0, s32 *, 8);
     M2C_FIELD(arg0, s32 *, 4) = temp_v1;
