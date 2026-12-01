@@ -789,6 +789,7 @@ int func_0000907C(char *buf, void *list, unsigned char *path, SceSize *size, Sce
 int func_000091B0(int connection_id, int method, const unsigned char *url, SceULong64 content_length);
 int func_000092D4(unsigned char *buf, u32 size, unsigned char *hostname, unsigned char *path);
 s32 func_00009300(s32);
+int func_00009638(int target_id, SceHttpReq **dst);
 void func_000097A4(SceHttpConn *con);
 s32 func_000098F0(void);
 int func_0000992C(int connection_id, int method, const unsigned char *path, SceULong64 content_length);
@@ -801,11 +802,13 @@ void func_0000A08C(s32 arg0);
 s32 func_0000A0C0();
 s32 func_0000A370(s32);
 s32 func_0000A4B4(s32);
+int func_0000A584(int target_id, SceHttpConn **dst);
 s32 func_0000A73C(void);
 s32 func_0000A774(s32, s32, s32);
 s32 func_0000A9B0(s32);
 M2C_UNK func_0000AA9C(s32);
 void func_0000AAAC(void *arg0);
+int func_0000AB3C(int target_id, SceHttpTmpl **dst);
 s32 func_0000AE54(s32);
 s32 func_0000AF34(void);
 s32 func_0000B2C0(s32);
@@ -836,8 +839,8 @@ char *func_0000C0DC(char *dst, const char *src) LIBSYM_strcpy;
 s32 func_0000C114(s32, s32, s32);
 void func_0000C1F0(_SceHttpReqHeaderList *list);
 int func_0000C2F0(int c);
-void func_0000CD48(void);
-void func_0000CD64(void);
+s32 func_0000CD48(void); /* 1.50: sceKernelCpuSuspendIntr wrapper */
+void func_0000CD64(s32 intr); /* 1.50: sceKernelCpuResumeIntr wrapper */
 void func_0000CD80(void);
 void func_0000CD9C(void);
 void func_0000CDB8(void);
