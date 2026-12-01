@@ -130,7 +130,7 @@ void paf::PhXmBar::GetFocusedItemIndex(int cxxp1) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void _ZN3paf7PhXmBar7CloseUpEiibbff(void) {
+void paf::PhXmBar::CloseUp(int cxxp1, int cxxp2, bool cxxp3, bool cxxp4, float cxxp5, float cxxp6) {
 
 }
 
@@ -206,7 +206,7 @@ void paf::PhXmBar::ShowLabel(int cxxp1, float cxxp2, float cxxp3) {
 
 }
 
-void _ZN3paf7PhXmBar8IconMoveERK4vec4ffb(void) {
+void paf::PhXmBar::IconMove(vec4 const& cxxp1, float cxxp2, float cxxp3, bool cxxp4) {
 
 }
 
@@ -488,7 +488,7 @@ void paf::PhXmBar::ShowLabel(int cxxp1, float cxxp2, float cxxp3) {
 
 }
 
-void _ZN3paf7PhXmBar8IconMoveERK4vec4ffb(void) {
+void paf::PhXmBar::IconMove(vec4 const& cxxp1, float cxxp2, float cxxp3, bool cxxp4) {
 
 }
 
@@ -576,7 +576,7 @@ void paf::PhXmBar::AnimIconStop(int cxxp1, int cxxp2) {
 void paf::PhXmBar::GetFocusedItemIndex(int cxxp1) {
 }
 
-void _ZN3paf7PhXmBar7CloseUpEiibbff(void) {
+void paf::PhXmBar::CloseUp(int cxxp1, int cxxp2, bool cxxp3, bool cxxp4, float cxxp5, float cxxp6) {
 }
 
 void paf::PhXmBar::CloseOff(int cxxp1, int cxxp2, float cxxp3, float cxxp4) {
@@ -633,7 +633,7 @@ void paf::PhXmBar::HideLabel(int cxxp1, float cxxp2, float cxxp3) {
 void paf::PhXmBar::ShowLabel(int cxxp1, float cxxp2, float cxxp3) {
 }
 
-void _ZN3paf7PhXmBar8IconMoveERK4vec4ffb(void) {
+void paf::PhXmBar::IconMove(vec4 const& cxxp1, float cxxp2, float cxxp3, bool cxxp4) {
 }
 
 void paf::PhXmBar::IconSize(int cxxp1, int cxxp2, vec4 const& cxxp3, float cxxp4, float cxxp5) {
@@ -753,7 +753,7 @@ void PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1, PSJSObject* cxxp2) {
 void PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1, psjsstring const& cxxp2) {
 }
 
-void _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextb(void) {
+void PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1, bool cxxp2) {
 }
 
 void PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1, float cxxp2) {
@@ -765,7 +765,7 @@ void PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1, int cxxp2) {
 void PSJSValueImpl::DecRef() {
 }
 
-void _ZN8PSJSExec28RegistFinalExecWithClearSyncEPFvPvS0_S0_bES0_S0_S0_(void) {
+void PSJSExec::RegistFinalExecWithClearSync(void (*cxxp1)(void*, void*, void*, bool), void* cxxp2, void* cxxp3, void* cxxp4) {
 }
 
 void _ZN8psjsnameC1ERK11PSJSContextPKti(void) {
@@ -828,7 +828,7 @@ void psjsstring_impl::compare(psjsstring_impl const* cxxp1) const {
 void _ZN10PSJSObjectdlEPv(s32 arg0) {
 }
 
-void _ZN11PSJSContext22SetHeapIsEmptyCallbackEPFvPvES0_(void) {
+void PSJSContext::SetHeapIsEmptyCallback(void (*cxxp1)(void*), void* cxxp2) {
 }
 
 void _ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b(void) {
@@ -837,13 +837,13 @@ void _ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b(void) {
 void PSJSExec::FinalizeExecSync() {
 }
 
-void _ZN8PSJSExec21RegistExecTopPriorityEPFvPvS0_S0_bES0_S0_S0_b(void) {
+void PSJSExec::RegistExecTopPriority(void (*cxxp1)(void*, void*, void*, bool), void* cxxp2, void* cxxp3, void* cxxp4, bool cxxp5) {
 }
 
 void _ZN8PSJSExec6ResumeEPFvPvS0_S0_bES0_S0_S0_(void) {
 }
 
-void _ZN8PSJSExec7SuspendEPFvPvS0_S0_bES0_S0_S0_(void) {
+void PSJSExec::Suspend(void (*cxxp1)(void*, void*, void*, bool), void* cxxp2, void* cxxp3, void* cxxp4) {
 }
 
 void PSJSValue::Assign(PSJSContext const& cxxp1, PSJSValueImpl* cxxp2) {
@@ -891,10 +891,10 @@ void _ZN11PSJSContextaSERKS_(void) {
 void _Z30PSJS_BuildValueImpl_NativeFuncRK11PSJSContextPFbS1_R9PSJSValue12PSJSCallTypeiPS2_S5_Eh(void) {
 }
 
-void _ZN11PSJSContext17SetStdOutCallbackEPFvPKtiPvES2_(void) {
+void PSJSContext::SetStdOutCallback(void (*cxxp1)(unsigned short const*, int, void*), void* cxxp2) {
 }
 
-void _ZN11PSJSContext17SetStdErrCallbackEPFvPKtiPvES2_(void) {
+void PSJSContext::SetStdErrCallback(void (*cxxp1)(unsigned short const*, int, void*), void* cxxp2) {
 }
 
 void PSJSContext::RegistMethodToObj(PSJSValue& cxxp1, PSJSAPIEntry const* cxxp2) {
@@ -912,7 +912,7 @@ void PSJSValue::SetPrototype(PSJSValue const& cxxp1) {
 void PSJSValue::IsSubClass(unsigned short const* cxxp1) const {
 }
 
-void _ZN9PSJSValue16TypeToPsjsstringE13PSJSValueType(void) {
+void PSJSValue::TypeToPsjsstring(PSJSValueType cxxp1) {
 }
 
 void _ZN10psjsvectorC1EjPf(void) {
@@ -936,7 +936,7 @@ void PSJSContext::FindGlobal(char const* cxxp1) const {
 void _ZN10psjsvectorC1EjPfPNS_12ELEMENT_TYPEE(void) {
 }
 
-void _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext13PSJSValueType(void) {
+void PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1, PSJSValueType cxxp2) {
 }
 
 void _ZN8psjsname18null_psjs_char_strE(void) {
@@ -945,7 +945,7 @@ void _ZN8psjsname18null_psjs_char_strE(void) {
 void PSJSContext::SetException(PSJSValue const& cxxp1) {
 }
 
-void _ZN11PSJSContext22SetExecMonitorCallbackEjPFbbPvES0_(void) {
+void PSJSContext::SetExecMonitorCallback(unsigned int cxxp1, bool (*cxxp2)(bool, void*), void* cxxp3) {
 }
 
 void PSJSContext::RegistGlobal(char const* cxxp1, int cxxp2) {
@@ -1174,7 +1174,9 @@ INCLUDE_ASM("nonmatchings/pafmini", func_00001790);
 #if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/pafmini", func_0000186C);
 
-void _ZN3paf9Framework9SetLocaleE6Locale(struct Unk_scePaf_6C6979F0_0 *arg0, s32 arg1) {
+void paf::Framework::SetLocale(Locale cxxp1) {
+    struct Unk_scePaf_6C6979F0_0 *arg0 = (struct Unk_scePaf_6C6979F0_0 *) this;
+    s32 arg1 = (s32) cxxp1;
     arg0->unk98 = arg1;
     scePaf_462E5873(arg1);
 }
@@ -2027,16 +2029,9 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000B0EC);
 
 INCLUDE_ASM("nonmatchings/pafmini", _ZNK3paf4View10FindWidgetEPKc);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void paf::View::SetDrawPriority(int prio) {
-    *(s32 *) ((u8 *) this + 0x1CC) = prio;
-    func_00001A4C(D_000E15A8, this, prio);
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void paf::View::SetDrawPriority(int prio) {
-    *(s32 *) ((u8 *) this + 0x1D0) = prio;
+    drawPriority = prio;
     func_00001A4C(D_000E15A8, this, prio);
 }
 #endif
@@ -2059,15 +2054,9 @@ INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View15SetEventHandlerEPKNS_18EventFu
 
 INCLUDE_ASM("nonmatchings/pafmini", _ZNK3paf4View12GetInterfaceEi);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 int paf::View::SetInterface(int id, void *p) {
-    *func_0000ADF0((u8 *) this + 0x38, &id) = p;
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-int paf::View::SetInterface(int id, void *p) {
-    *func_0000ADF0((u8 *) this + 0x3C, &id) = p;
+    *func_0000ADF0(interfaces, &id) = p;
 }
 #endif
 

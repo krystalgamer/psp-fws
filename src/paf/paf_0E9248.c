@@ -64,7 +64,8 @@ void paf::PhMicon::GetRepeat() const {
     func_000FFBEC(arg0->unk1E8);
 }
 
-void _ZN3paf7PhMicon9SetVolumeEf(struct Unk_scePaf_3DBE861F_0 *arg0) {
+void paf::PhMicon::SetVolume(float cxxp1) {
+    struct Unk_scePaf_3DBE861F_0 *arg0 = (struct Unk_scePaf_3DBE861F_0 *) this;
     func_000FFBF4(arg0->unk1E8);
 }
 
@@ -73,7 +74,8 @@ void paf::PhMicon::GetVolume() const {
     func_000FFC50(arg0->unk1E8);
 }
 
-void _ZN3paf7PhMicon7SetLoopEff(struct Unk_scePaf_A3761F27_0 *arg0) {
+void paf::PhMicon::SetLoop(float cxxp1, float cxxp2) {
+    struct Unk_scePaf_A3761F27_0 *arg0 = (struct Unk_scePaf_A3761F27_0 *) this;
     func_000FFC58(arg0->unk1E8);
 }
 
@@ -82,7 +84,10 @@ void paf::PhMicon::GetLoop() const {
     func_000FFC8C(arg0->unk1E8);
 }
 
-void _ZN3paf7PhMicon6EnableEib(struct Unk_scePaf_4129A915_0 *arg0, s32 arg1, s32 arg2) {
+void paf::PhMicon::Enable(int cxxp1, bool cxxp2) {
+    struct Unk_scePaf_4129A915_0 *arg0 = (struct Unk_scePaf_4129A915_0 *) this;
+    s32 arg1 = (s32) cxxp1;
+    s32 arg2 = (s32) cxxp2;
     func_000FFCB0(arg0->unk1E8, arg1, arg2 & 0xFF);
 }
 

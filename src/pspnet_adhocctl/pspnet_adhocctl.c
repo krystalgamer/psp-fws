@@ -1327,7 +1327,30 @@ end:
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00002138);
+int func_00002138(sceNetAdhocctlHandler handler, void *arg, int *id)
+{
+	int ret;
+	int i;
+	int locked;
+
+	ret = 0;
+	locked = func_00004EB4();
+	for (i = 0; i < 2; i++) {
+		if (D_0000638C[i].func == NULL)
+			break;
+	}
+	if (i == 2) {
+		ret = ERR_HANDLER_MAX;
+		goto end;
+	}
+	D_0000638C[i].func = handler;
+	D_0000638C[i].arg = arg;
+	D_0000638C[i].id = i;
+	*id = i;
+end:
+	func_00004F10(locked);
+	return ret;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -1347,9 +1370,28 @@ int func_0000220C(int id)
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_0000220C);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+int func_0000220C(int id)
+{
+	int ret;
+	int locked;
 
+	ret = 0;
+	locked = func_00004EB4();
+	if (D_0000638C[id].func != NULL)
+		D_0000638C[id].func = NULL;
+	else
+		ret = ERR_ID_NOT_FOUND;
+	func_00004F10(locked);
+	return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_0000220C);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 s32 func_000023B4(s32 *arg0) {
     *arg0 = D_00006400;
     return 0;
@@ -1524,11 +1566,54 @@ INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00002E70);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000024FC);
+int func_000024FC(sceNetAdhocctlHandler handler, void *arg)
+{
+	struct adhocctl_ctx *p = (struct adhocctl_ctx *)&D_00005BE4;
+	int ret;
+	int locked;
 
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_0000258C);
+	ret = 0;
+	locked = func_00004EB4();
+	if (p->unk24 != 0) {
+		ret = p->unk24;
+		goto end;
+	}
+	if (D_000063A4.func != NULL) {
+		ret = ERR_HANDLER_MAX;
+		goto end;
+	}
+	D_000063A4.func = handler;
+	D_000063A4.arg = arg;
+	D_000063A4.id = -1;
+end:
+	func_00004F10(locked);
+	return ret;
+}
 
-INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_000025E0);
+int func_0000258C(void)
+{
+	int ret;
+	int locked;
+
+	ret = 0;
+	locked = func_00004EB4();
+	if (D_000063A4.func != NULL)
+		D_000063A4.func = NULL;
+	else
+		ret = ERR_ID_NOT_FOUND;
+	func_00004F10(locked);
+	return ret;
+}
+
+int func_000025E0(int event, int error)
+{
+	int locked = func_00004EB4();
+
+	if (D_000063A4.func != NULL)
+		D_000063A4.func(event, error, D_000063A4.arg);
+	func_00004F10(locked);
+	return 0;
+}
 
 INCLUDE_ASM("nonmatchings/pspnet_adhocctl", func_00002650);
 

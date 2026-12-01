@@ -100,6 +100,27 @@ typedef struct {
     u32 len[4];
 } SceUmdSpkParam;
 
+/* D_00019AB0 (1.50): insert/eject callback slot */
+typedef struct {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+} UmdCbSlot;
+
+typedef struct UmdQItem {
+    s32 unk0;
+    s32 unk4;
+    struct UmdQItem *next;
+} UmdQItem;
+
+typedef struct {
+    s32 count;
+    s32 unk4;
+    s32 unk8;
+    UmdQItem *head;
+    UmdQItem *tail;
+} UmdQueue;
+
 struct Unk_func_0000888C_0 {
     u8 pad0[0x18];
     struct Unk_func_0000888C_temp_v0 *unk18;
@@ -187,6 +208,9 @@ extern s32 D_0000EC40;
 extern u8 D_0000EC80[];
 extern u32 D_0000FC80[5];
 extern SceUmdBlock256 D_0000FCC0;
+#if FW_VERSION == 150
+extern u8 D_0000FD5C[];
+#endif
 extern s32 D_0000FDB0;
 extern s32 D_0000FDC0;
 extern s32 D_0000FE00;
@@ -238,6 +262,9 @@ extern M2C_UNK D_0001874C;
 extern s32 D_0001878C;
 extern s32 D_000187C0;
 extern s32 D_000187C8;
+#if FW_VERSION == 150
+extern SceUmdDrive D_000187CC;
+#endif
 extern s32 D_000188D0;
 extern M2C_UNK D_00018940;
 extern M2C_UNK D_00019940;
@@ -249,8 +276,20 @@ extern s32 D_00019B38;
 extern s32 D_00019B3C;
 extern s32 D_00019B40;
 extern s32 D_00019B44;
+#if FW_VERSION == 150
+extern s32 D_00019B48;
+#endif
+#if FW_VERSION == 150
+extern s32 D_00019B4C;
+#endif
+#if FW_VERSION == 150
+extern s32 D_00019B50;
+#endif
 #if FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
 extern s32 D_00019B54;
+#endif
+#if FW_VERSION == 150
+extern s32 D_00019B58;
 #endif
 extern s32 D_00019B5C;
 extern s32 D_00019B60;
@@ -263,11 +302,17 @@ extern s32 D_00019C54;
 #if FW_VERSION == 150 || FW_VERSION == 151
 extern s32 D_00019C58;
 #endif
+#if FW_VERSION == 150
+extern s32 D_00019C5C;
+#endif
 #if FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
 extern s32 D_00019C60;
 #endif
 extern s32 D_00019C64;
 extern s32 D_00019C6C;
+#if FW_VERSION == 150
+extern s32 D_00019C70;
+#endif
 extern s32 D_00019C74;
 #if FW_VERSION == 152
 extern s32 D_0001A45C;
@@ -523,7 +568,7 @@ s32 func_0000AC10(void);
 #endif
 void func_0000AC20(s32 arg0);
 s32 func_0000AD24(s32 arg0, s32 arg1, s32 arg2);
-void func_0000AD5C(void);
+void func_0000AD5C(u32 flag);
 void func_0000AD78(void);
 s32 func_0000ADBC(void);
 s32 func_0000ADF0(s32, s32, s32);
@@ -542,7 +587,7 @@ s32 func_0000B344(void);
 s32 func_0000B378(s32, s32, s32);
 s32 func_0000B3F4(void *arg0, void *arg1);
 s32 func_0000B5A4(const SceUmdBlock256 *src);
-void func_0000B620(void);
+s32 func_0000B620(void);
 M2C_UNK *func_0000B634(void);
 void func_0000BA08(s32 arg0);
 s32 func_0000BA3C(void);
@@ -552,7 +597,11 @@ void func_0000BCE8(s32 arg0);
 s32 func_0000BCF4(void);
 s32 func_0000BF5C(void);
 void func_0000BFD0(s32 arg0);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_0000BFF0(u32 flag);
+#else
 s32 func_0000BFF0(void);
+#endif
 s32 func_0000C004(void);
 void func_0000C010(s32 arg0);
 s32 func_0000C01C(void);
@@ -590,6 +639,9 @@ s32 func_0000E0C4(void);
 s32 func_0000E2D4(void);
 #endif
 void func_0000E428(void);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_0000E430(UmdQueue *q, UmdQItem *item);
+#endif
 s32 func_0000E9D0(s32, s32);
 void func_0000EA44(void);
 void func_0000EAA0(void);
@@ -602,7 +654,19 @@ s32 func_0000FBE4(void);
 s32 func_0000FD1C(void);
 void func_0000FD4C(s32 arg0);
 s32 func_0000FD80(void);
+s32 memcmp(const void *a, const void *b, u32 n);
 s32 module_reboot_before(void);
+static inline u32 pspGetGp(void) {
+    u32 gp;
+    asm volatile("move %0, $gp" : "=r"(gp));
+    return gp;
+}
+static inline u32 pspSetGp(u32 gp) {
+    u32 old;
+    asm volatile("move %0, $gp" : "=r"(old));
+    asm volatile("move $gp, %0" : : "r"(gp));
+    return old;
+}
 s32 sceAtaAccessDataPort(SceAtaDrive *drive, u32 timeout, s32 mode, u32 size);
 s32 sceAtaAhbEnableIntr(u32 mask);
 s32 sceAtaCheckPacketCmdComplete(SceAtaDrive *drive, s32 a1);
@@ -612,11 +676,11 @@ s32 sceAtaExecPacketCmd(SceAtaDrive *drive, s32 a1, u32 byteLimit, s32 a3, s32 a
 SceAtaDrive *sceAtaGetAtaDrive(s32 id);
 u32 sceAtaGetByteLimitCount(u32 size);
 s32 sceAtaGetIntrFlag(void);
-M2C_UNK sceAtaGetIntrStateFlag();
+u32 sceAtaGetIntrStateFlag(void);
 s32 sceAtaIsDvdDrive();
 s32 sceAtaIsNormalDriveStat(s32 id);
 M2C_UNK sceAtaIsUmdDrive();
-M2C_UNK sceAtaSetIntrStateFlag();
+s32 sceAtaSetIntrStateFlag(u32 flag);
 M2C_UNK sceAtaWaitBusBusyIE();
 s32 sceAta_driver_76C0923D(u32 *stat);
 void sceAta_driver_B5982381(void);
@@ -708,7 +772,7 @@ s32 sceUmdManGetDriveMode(void);
 s32 sceUmdManGetErrorStatus(void);
 s32 sceUmdManGetFmtVersion(void);
 s32 sceUmdManGetInquiry(SceUmdDrive *drive, u8 len, void *buf);
-void sceUmdManGetIntrStateFlag(void);
+u32 sceUmdManGetIntrStateFlag(void);
 void sceUmdManGetMediaFormat(void);
 s32 sceUmdManGetPower(); /* 1.03 module_reboot_before passes 0 */
 s32 sceUmdManGetPowerOnOffStat(void);
@@ -722,10 +786,18 @@ s32 sceUmdManGpioIntrStart(void);
 void sceUmdManGpioIntrStop(void);
 void sceUmdManIsDvdDrive(void);
 void sceUmdManIsUmdDrive(void);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceUmdManLPNAssertWakeup(void);
+#else
 void sceUmdManLPNAssertWakeup(void);
+#endif
 s32 sceUmdManLPNCreateCmd(s32 cmd, SceUmdDrive *drive, void *param);
 u32 *sceUmdManLPNGetVersion(void);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceUmdManLPNNegateWakeup(void);
+#else
 void sceUmdManLPNNegateWakeup(void);
+#endif
 s32 sceUmdManLPNReadAlive(void);
 s32 sceUmdManLeptonAliveOnOff(void);
 s32 sceUmdManLeptonReset(void);

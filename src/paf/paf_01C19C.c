@@ -4,7 +4,10 @@
 #include "paf_decls.h"
 
 #if FW_VERSION < 282
-void _ZN11PSJSContext22SetHeapIsEmptyCallbackEPFvPvES0_(void **arg0, s32 arg1, s32 arg2) {
+void PSJSContext::SetHeapIsEmptyCallback(void (*cxxp1)(void*), void* cxxp2) {
+    void **arg0 = (void **) this;
+    s32 arg1 = (s32) cxxp1;
+    s32 arg2 = (s32) cxxp2;
     void *temp_a0;
 
     temp_a0 = *arg0;
@@ -22,7 +25,10 @@ INCLUDE_ASM("nonmatchings/paf_01C19C", _ZN11PSJSContext17SetStdErrCallbackEPFvPK
 #endif
 
 #if FW_VERSION == 282
-void _ZN11PSJSContext22SetHeapIsEmptyCallbackEPFvPvES0_(void **arg0, s32 arg1, s32 arg2) {
+void PSJSContext::SetHeapIsEmptyCallback(void (*cxxp1)(void*), void* cxxp2) {
+    void **arg0 = (void **) this;
+    s32 arg1 = (s32) cxxp1;
+    s32 arg2 = (s32) cxxp2;
     struct Unk_scePaf_21A0C6E0_temp_a0 *temp_a0;
 
     temp_a0 = *arg0;
@@ -32,7 +38,10 @@ void _ZN11PSJSContext22SetHeapIsEmptyCallbackEPFvPvES0_(void **arg0, s32 arg1, s
     }
 }
 
-void _ZN11PSJSContext17SetStdOutCallbackEPFvPKtiPvES2_(void **arg0, s32 arg1, s32 arg2) {
+void PSJSContext::SetStdOutCallback(void (*cxxp1)(unsigned short const*, int, void*), void* cxxp2) {
+    void **arg0 = (void **) this;
+    s32 arg1 = (s32) cxxp1;
+    s32 arg2 = (s32) cxxp2;
     struct Unk_scePaf_C1579C1D_temp_a0 *temp_a0;
 
     temp_a0 = *arg0;
@@ -42,7 +51,10 @@ void _ZN11PSJSContext17SetStdOutCallbackEPFvPKtiPvES2_(void **arg0, s32 arg1, s3
     }
 }
 
-void _ZN11PSJSContext17SetStdErrCallbackEPFvPKtiPvES2_(void **arg0, s32 arg1, s32 arg2) {
+void PSJSContext::SetStdErrCallback(void (*cxxp1)(unsigned short const*, int, void*), void* cxxp2) {
+    void **arg0 = (void **) this;
+    s32 arg1 = (s32) cxxp1;
+    s32 arg2 = (s32) cxxp2;
     struct Unk_scePaf_ED2DF238_temp_a0 *temp_a0;
 
     temp_a0 = *arg0;
@@ -58,7 +70,11 @@ INCLUDE_ASM("nonmatchings/paf_01C19C", _ZN11PSJSContext22SetExecMonitorCallbackE
 #endif
 
 #if FW_VERSION == 282
-void _ZN11PSJSContext22SetExecMonitorCallbackEjPFbbPvES0_(void **arg0, s32 arg1, s32 arg2, s32 arg3) {
+void PSJSContext::SetExecMonitorCallback(unsigned int cxxp1, bool (*cxxp2)(bool, void*), void* cxxp3) {
+    void **arg0 = (void **) this;
+    s32 arg1 = (s32) cxxp1;
+    s32 arg2 = (s32) cxxp2;
+    s32 arg3 = (s32) cxxp3;
     struct Unk_scePaf_EB5BDCE1_temp_a0 *temp_a0;
 
     temp_a0 = *arg0;
@@ -79,26 +95,31 @@ INCLUDE_ASM("nonmatchings/paf_01C19C", _Z26PSJS_BuildValueImpl_ObjectRK11PSJSCon
 INCLUDE_ASM("nonmatchings/paf_01C19C", _Z25PSJS_BuildValueImpl_ArrayRK11PSJSContextiP9PSJSValue);
 
 INCLUDE_RODATA("nonmatchings/paf_01C19C", D_0016F5D8);
+
 #if FW_VERSION == 100
 __asm__(".globl _ZTV14Class_0016F5D8\n_ZTV14Class_0016F5D8 = D_0016F5D8 - 8\n");
 #endif
 
 INCLUDE_RODATA("nonmatchings/paf_01C19C", D_0016F610);
+
 #if FW_VERSION == 100
 __asm__(".globl _ZTV14Class_0016F610\n_ZTV14Class_0016F610 = D_0016F610 - 8\n");
 #endif
 
 INCLUDE_RODATA("nonmatchings/paf_01C19C", D_0016F648);
+
 #if FW_VERSION == 100
 __asm__(".globl _ZTV14Class_0016F648\n_ZTV14Class_0016F648 = D_0016F648 - 8\n");
 #endif
 
 INCLUDE_RODATA("nonmatchings/paf_01C19C", D_0016F680);
+
 #if FW_VERSION == 100
 __asm__(".globl _ZTV14Class_0016F680\n_ZTV14Class_0016F680 = D_0016F680 - 8\n");
 #endif
 
 INCLUDE_RODATA("nonmatchings/paf_01C19C", D_0016F6B8);
+
 #if FW_VERSION == 100
 __asm__(".globl _ZTV14Class_0016F6B8\n_ZTV14Class_0016F6B8 = D_0016F6B8 - 8\n");
 #endif

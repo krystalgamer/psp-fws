@@ -2969,6 +2969,8 @@ public:
 #endif
 
 #ifdef __cplusplus
+enum Locale {};
+enum PSJSValueType {};
 /* paf's array container (data, count); its inline operator[] puts the base first in the address add */
 extern "C++" {
 template <class T> class PafArray {
@@ -2978,6 +2980,19 @@ public:
     T &operator[](int i) { return data[i]; }
     T const &operator[](int i) const { return data[i]; }
 };
+/* paf's doubly linked list (sentinel node: prev, next, value); its iterator is advanced through a
+   reference, so it lives on the stack */
+template <class T> struct PafListNode {
+    PafListNode *prev;
+    PafListNode *next;
+    T value;
+};
+template <class T> inline void PafListAdvance(PafListNode<T> *&it, int n) {
+    while (n > 0) {
+        it = it->next;
+        n--;
+    }
+}
 }
 class vec4;
 class psjsvector;
@@ -3007,6 +3022,9 @@ public:
     void SetException(PSJSValue const&);
     void RegistGlobal(char const*, int);
     void SetHeapIsEmptyCallback(void (*)(void*), void*);
+    void SetStdOutCallback(void (*)(unsigned short const*, int, void*), void*);
+    void SetStdErrCallback(void (*)(unsigned short const*, int, void*), void*);
+    void SetExecMonitorCallback(unsigned int, bool (*)(bool, void*), void*);
 };
 class PSJSError {
 public:
@@ -3017,6 +3035,9 @@ public:
     void FinalizeExecSync();
     int RegistExec(void (*)(void*, void*, void*, bool), void*, void*, void*, bool);
     int Resume(void (*)(void*, void*, void*, bool), void*, void*, void*);
+    void RegistFinalExecWithClearSync(void (*)(void*, void*, void*, bool), void*, void*, void*);
+    void RegistExecTopPriority(void (*)(void*, void*, void*, bool), void*, void*, void*, bool);
+    void Suspend(void (*)(void*, void*, void*, bool), void*, void*, void*);
 };
 class PSJSHeap {
 public:
@@ -3039,6 +3060,7 @@ public:
     void SetPrototype(PSJSValue const&);
     void IsSubClass(unsigned short const*) const;
     void ToNumber(PSJSContext const&) const;
+    void TypeToPsjsstring(PSJSValueType);
 };
 class PSJSObject {
 public:
@@ -3080,6 +3102,8 @@ public:
     void NewFromPool(PSJSContext const&, int);
     void DecRef();
     void NewFromPool(PSJSContext const&, psjsvector const&);
+    void NewFromPool(PSJSContext const&, bool);
+    void NewFromPool(PSJSContext const&, PSJSValueType);
 };
 extern "C++" {
 namespace paf {
@@ -3107,6 +3131,7 @@ public:
     s32 Instance();
     int Begin(int);
     int End(int);
+    void SetLocale(Locale);
 };
 }
 namespace paf {
@@ -3117,6 +3142,7 @@ public:
     s32 GetErrorType();
     s32 CopyWithEdge();
     s32 Mirror();
+    s32 SetCancelFunc(bool (*)(void*), void*);
 };
 }
 namespace paf {
@@ -3167,6 +3193,7 @@ public:
     int HandleSystemEvent(paf::PhEvent*);
     int KillTimerCB(int);
     int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
+    void SetDeleteCB(void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
 };
 }
 namespace paf {
@@ -3193,6 +3220,7 @@ public:
     void ReleaseSurface();
     void SetPrivateSurfacePool(paf::SurfacePool*);
     float GetTextWidth() const;
+    void SetColumnOffset(float);
 };
 }
 namespace paf {
@@ -3275,6 +3303,7 @@ public:
     s32 GetStyle(int, vec4&) const;
     int GetStyle(int, int&) const;
     int SetStyle(int, int);
+    s32 SetStyle(int, bool);
 };
 }
 namespace paf {
@@ -3311,6 +3340,8 @@ public:
     float GetTextWidth() const;
     int EraseText(unsigned int, unsigned int);
     void RemoveAllAttrs();
+    s32 AddAttr(paf::PhTextAttrType, unsigned int, unsigned int);
+    s32 RemoveAttr(paf::PhTextAttrType, unsigned int, unsigned int);
 };
 }
 namespace paf {
@@ -3344,22 +3375,64 @@ public:
     void HideLabel(int, float, float);
     void ShowLabel(int, float, float);
     void IconSize(int, int, vec4 const&, float, float);
+    void CloseUp(int, int, bool, bool, float, float);
+    void IconMove(vec4 const&, float, float, bool);
 };
 }
 namespace paf {
-class PhXmItem {
+class PhXmItem : public PhWidget {
 public:
     s32 WidgetType();
+    int FocusIn(float, float);
+    int BlinkStart(float);
+    int BlinkEnd(float);
+    int LabelScrollLoop(vec4 const&, float);
+    int LabelScrollSet(vec4 const&, float, float);
+    int SetTextAlpha(float, float, float);
+    int SetLabelAlpha(float, float, float);
+    int IconSize(vec4 const&, float, float);
+    void PlayerStart(float, float);
+    void PlayerEnd(float, float);
 };
 }
 namespace paf {
-class PhXmList {
+#if FW_VERSION >= 150
+#define PAF_XMLIST_P10 0x10
+#else
+#define PAF_XMLIST_P10 0
+#endif
+class PhXmList : public PhWidget {
 public:
     s32 WidgetType();
     s32 SetItemNum(int);
     s32 SetKeyMask(int);
     int FocusIn(float);
     int Redraw(int);
+    int SetArrowAlpha(float, float, float);
+    int ArrowMove(vec4 const&, float, float);
+    void ShowItems(float, float);
+    void HideItems(float, float);
+    void FocusLocal(float);
+    void SetLabelAlpha(float, float, float);
+    void PlayerStart(float);
+    void PlayerEnd(float);
+    void InfoEnter(float, float);
+    void InfoExit(float, float);
+    void BlinkEnd(float);
+    void BlinkStart(float);
+    void FocusGlobal(float);
+    /* layout checked for 1.00-1.52 only; the fields from 0x350 on moved by 0x10 in 1.50 */
+    u8 unk4[0x334 - 4];
+    s32 itemCount;                              /* 0x334 */
+    s32 focusIndex;                             /* 0x338 */
+    u8 unk33C[0x34C - 0x33C];
+    float unk34C;
+    u8 unk350[0x390 - 0x350 + PAF_XMLIST_P10];
+    PafListNode<paf::PhXmItem *> *items;        /* 0x390 (1.00): list sentinel */
+    u8 unk394[0x3A9 - 0x394];
+    u8 unk3A9;
+    u8 unk3AA[0x3AC - 0x3AA];
+    float labelOffset;                          /* 0x3AC (1.00) */
 };
 }
 namespace paf {
@@ -3387,6 +3460,12 @@ public:
 };
 class vec4;
 namespace paf { class PhEvent; }
+namespace paf {
+class SyncCall {
+public:
+    s32 Call(int (*)(void*), void*);
+};
+}
 #endif
 
 #ifdef __cplusplus
@@ -3689,6 +3768,7 @@ typedef struct PhXmBar PhXmBar;
 typedef struct PhXmItem PhXmItem;
 typedef struct PhXmList PhXmList;
 typedef struct SurfaceBase SurfaceBase;
+typedef struct SyncCall SyncCall;
 typedef struct Thread Thread;
 typedef struct psjsname_impl psjsname_impl;
 typedef struct psjsstring_impl psjsstring_impl;
@@ -4063,8 +4143,13 @@ struct PhXmItem {
 };
 struct PhXmList {
     void *vptr;
+    u8 pad4[0x3A5];
+    u8 unk3A9;
 };
 struct SurfaceBase {
+    void *vptr;
+};
+struct SyncCall {
     void *vptr;
 };
 struct Thread {
@@ -5884,6 +5969,8 @@ s32 func_0006AAE8(void);
 s32 func_0006AED4(void* arg0, void* arg1);
 void func_0006AF84(void);
 void func_0006AF8C(void);
+void func_0006BBD4(void *, float, float);
+void func_0006BC30(void *, float, float);
 #if FW_VERSION == 100
 void *func_0006BC8C(void *arg0, void *arg1);
 #endif
@@ -5896,6 +5983,7 @@ void func_0006BE14(struct Unk_func_0006BE14_0 *arg0);
 void func_0006BEA0(struct Unk_func_0006BEA0_0 *arg0);
 s32 func_0006BED0(s32 arg0, s32 arg1);
 s32 func_0006BEFC(void);
+void func_0006FB54(void *, float);
 void func_0006FFF4(void* arg0);
 s32 func_0007003C(void *arg0, s32 *arg1, s32 *arg2);
 void func_00070054(void *arg0);
@@ -5904,6 +5992,7 @@ s32 func_0007028C(s32);
 s32 func_00070328(void *arg0, s32 *arg1, s32 *arg2);
 s32 func_000705E0(void *arg0);
 s32 func_000706E4(s32, s32);
+void func_000707BC(void *, float, float, float);
 #if FW_VERSION == 100
 s32 func_000708DC(s32, s32);
 #endif

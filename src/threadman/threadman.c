@@ -69,9 +69,68 @@ void func_00000000(SceThreadQueue *queue, s32 waitType) {
     thread->waitRet = 0;
     thread->waitObj = NULL;
 }
-#else
-INCLUDE_ASM("nonmatchings/threadman", func_000000B0);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 282
+static inline void waitQInsertPrio(SceThread *thread, SceSysmemUidCB *cb) {
+    SceWaitQ *wq = UID_CB_TO_DATA(cb, g_threadmanInfo.uidWaitQType, SceWaitQ);
+    SceThread *head = (SceThread *)&wq->waitQueue;
+    SceThread *t;
+
+    for (t = wq->waitQueue.next; t != head; t = t->next) {
+        if (thread->currentPriority < t->currentPriority) {
+            break;
+        }
+    }
+    if (wq->unk4 != 0 && t->prev == head) {
+        t = t->next;
+    }
+    thread->prev = t->prev;
+    t->prev = thread;
+    thread->next = t;
+    thread->prev->next = thread;
+}
+
+s32 func_000000B0(SceSysmemUidCB *cb, s32 waitType, u32 attr, void *clock, s32 *timeout) {
+    SceThread *thread = g_threadmanInfo.currentThread;
+    SceWaitQ *wq = UID_CB_TO_DATA(cb, g_threadmanInfo.uidWaitQType, SceWaitQ);
+    SceThread *queue;
+    s32 ret;
+
+    thread->unk38 = 0;
+    if (timeout != NULL) {
+        ret = func_0000D994(clock, func_00000698, thread);
+        if (ret < 0) {
+            return ret;
+        }
+        thread->unk38 = ret;
+        thread->unk3C = timeout;
+    }
+    thread->status = THREAD_WAITING;
+    thread->waitType = waitType;
+    thread->waitRet = 0;
+    thread->waitObj = cb;
+    wq->numWaitThreads++;
+    if (attr & 0x100) {
+        waitQInsertPrio(thread, cb);
+    } else {
+        queue = (SceThread *)&wq->waitQueue;
+        thread->next = queue;
+        thread->prev = queue->prev;
+        queue->prev = thread;
+        thread->prev->next = thread;
+    }
+    g_threadmanInfo.nextThread = NULL;
+    func_000007F4(1, 1);
+    return thread->waitRet;
+}
+#endif
+
+#if FW_VERSION >= 282
+INCLUDE_ASM("nonmatchings/threadman", func_000000B0);
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/threadman", func_0000017C);
 #endif
 
@@ -98,14 +157,91 @@ void func_000001B4(SceThread *thread, SceSysmemUidCB *cb) {
 INCLUDE_ASM("nonmatchings/threadman", func_000001B4);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
+static inline void releaseWaitState(SceThread *thread) {
+    s32 ok;
+
+    thread->unk54 = 0;
+    if (thread->unk38 != 0) {
+        ok = func_0000BEBC(thread->unk38, thread->unk3C) == 0;
+        thutilsAssert(ok, D_0001524C, D_00014948, 0xCD);
+        thread->unk38 = 0;
+        thread->unk3C = NULL;
+    }
+    if (thread->waitObj != NULL) {
+        sceKernelCallUIDObjFunction(thread->waitObj, 0x5BD49380);
+    }
+}
+
+s32 func_00000268(SceThread *thread) {
+    SceThread *queue;
+
+    if (thread->status == THREAD_KILLED) {
+        return 0;
+    }
+    releaseWaitState(thread);
+    thread->next->prev = thread->prev;
+    thread->prev->next = thread->next;
+    if (thread->status == THREAD_WAITING_SUSPEND) {
+        queue = (SceThread *)&g_threadmanInfo.suspendedThreads;
+        thread->next = queue;
+        thread->prev = queue->prev;
+        queue->prev = thread;
+        thread->status = THREAD_SUSPEND;
+        thread->prev->next = thread;
+        return 0;
+    }
+    thread->status = THREAD_READY;
+    func_0000F034(thread);
+    return 1;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/threadman", func_00000268);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/threadman", func_00000344);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_00000344(SceThread *thread, s32 isIntr, s32 intr) {
+    SceThread *queue;
 
-INCLUDE_ASM("nonmatchings/threadman", wakeFirstWaitThread);
+    if (thread->status == THREAD_KILLED) {
+        return;
+    }
+    releaseWaitState(thread);
+    thread->next->prev = thread->prev;
+    thread->prev->next = thread->next;
+    if (thread->status == THREAD_WAITING_SUSPEND) {
+        queue = (SceThread *)&g_threadmanInfo.suspendedThreads;
+        thread->next = queue;
+        thread->prev = queue->prev;
+        queue->prev = thread;
+        thread->status = THREAD_SUSPEND;
+        thread->prev->next = thread;
+        return;
+    }
+    thread->status = THREAD_READY;
+    if (!isIntr) {
+        func_0001313C(thread, intr);
+    } else {
+        func_0000F034(thread);
+        g_threadmanInfo.nextThread = NULL;
+    }
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/threadman", func_00000344);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
+void wakeFirstWaitThread(SceSysmemUidCB *cb, s32 waitRet, s32 isIntr, s32 intr) {
+    SceWaitQ *wq = UID_CB_TO_DATA(cb, g_threadmanInfo.uidWaitQType, SceWaitQ);
+    SceThread *thread = wq->waitQueue.next;
+
+    thread->waitRet = waitRet;
+    func_00000344(thread, isIntr, intr);
+}
 #endif
 
 #if FW_VERSION < 150
@@ -288,7 +424,22 @@ INCLUDE_ASM("nonmatchings/threadman", func_00000544_v151);
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/threadman", func_00000544_v150);
+extern char D_00014948[];
+
+void func_00000544_v150(SceThread *thread) {
+    s32 ok;
+
+    thread->unk54 = 0;
+    if (thread->unk38 != 0) {
+        ok = func_0000BEBC(thread->unk38, thread->unk3C) == 0;
+        thutilsAssert(ok, D_0001524C, D_00014948, 0xCD);
+        thread->unk38 = 0;
+        thread->unk3C = NULL;
+    }
+    if (thread->waitObj != NULL) {
+        sceKernelCallUIDObjFunction(thread->waitObj, 0x5BD49380);
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282

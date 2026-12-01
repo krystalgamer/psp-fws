@@ -233,7 +233,49 @@ INCLUDE_RODATA("nonmatchings/usbstorms", D_000035E8);
 
 INCLUDE_RODATA("nonmatchings/usbstorms", D_0000360C);
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION == 102
+s32 func_00000700(void) {
+    static const char str1[] = "%serror - cannot delete thread for medium\n";
+    static const char str2[] = "%serror - cannot delete thread for command\n";
+    static const char str3[] = "%serror - cannot unregister MSCM notification\n";
+    static const char str4[] = "%serror - cannot delete event flag for command\n";
+    static const char str5[] = "%serror - cannot delete event flag for MSCM notification\n";
+    static const char str6[] = "%serror - cannot delete semaphore\n";
+    static const char str7[] = "%serror - cannot delete fpl\n";
+    if (func_00002758(D_00002D20.unk38) < 0) {
+        func_000026C0((s32 *) str1, &D_00003460);
+    }
+    if (func_00002758(D_00002D20.unk3C) >= 0) {
+
+    } else {
+        func_000026C0((s32 *) str2, &D_00003460);
+    }
+    if (D_00002D20.unkC > 0) {
+        func_00002688(D_00002D20.unkC);
+    }
+    D_00002D20.unkC = -1;
+    if (sceIoDevctl(&D_00003430, 0x0201D803, &D_00002D20.unk8, 4U, NULL, 0U) < 0) {
+        func_000026C0((s32 *) str3, &D_00003460);
+    }
+    if (func_00002700(D_00002D20.unk44) < 0) {
+        func_000026C0((s32 *) str4, &D_00003460);
+    }
+    if (func_00002700(D_00002D20.unk40) < 0) {
+        func_000026C0((s32 *) str5, &D_00003460);
+    }
+    if (func_000026E0(D_00002D20.unk48) < 0) {
+        func_000026C0((s32 *) str6, &D_00003460);
+    }
+    if (func_00002728(D_00002D20.unk4C) >= 0) {
+
+    } else {
+        func_000026C0((s32 *) str7, &D_00003460);
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/usbstorms", func_00000700);
 #endif
 
@@ -558,22 +600,25 @@ s32 func_00002030(u32 ev, s32 arg)
     }
     return 0;
 }
+
+#define UMS_MEDIUM_BIT 1
 #endif
 
-#if FW_VERSION < 201
-#if FW_VERSION == 100
-#define UMS_MEDIUM_BIT 1
-#else
+#if FW_VERSION >= 102 && FW_VERSION < 201
 #define UMS_MEDIUM_BIT 2
 #endif
-#if FW_VERSION == 102 || FW_VERSION == 103
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 /* the sceKernelDelayThread stub is unnamed in 1.02/1.03 */
 s32 func_000026D0(u32 usec);
 #define UMS_DELAY func_000026D0
-#else
+#endif
+
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 #define UMS_DELAY sceKernelDelayThread
 #endif
 
+#if FW_VERSION < 201
 static __inline__ s32 umsMediumState(void) {
     s32 stat;
     s32 ret;

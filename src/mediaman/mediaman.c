@@ -503,9 +503,17 @@ INCLUDE_ASM("nonmatchings/mediaman", func_0000198C);
 void func_0000198C(s32 arg0) {
     D_00002E20 = arg0;
 }
+
+void func_00001998(void) {
+    func_00002630(D_00002D70);
+    func_00002680(D_00002B70);
+    func_00002650(D_00002B50);
+    func_00002650(D_00002B90);
+    func_00002650(D_00002B60);
+}
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/mediaman", func_00001998);
 #endif
 
@@ -1280,7 +1288,28 @@ s32 sceUmdWaitDriveStatCB(s32 stat, u32 timeout) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/mediaman", sceUmdWaitDriveStatCB);
+s32 sceUmdWaitDriveStatCB(s32 stat, u32 timeout) {
+    u32 oldK1;
+    s32 evf;
+    s32 ret;
+    u32 bits;
+    u32 t;
+
+    oldK1 = shiftK1Noreorder();
+    evf = sceUmdGetUserEventFlagId();
+    if ((stat & 0x3B) == 0) {
+        setK1(oldK1);
+        return 0x80010016;
+    }
+    t = timeout;
+    if (timeout == 0)
+        ret = func_00002670(evf, stat, 1, &bits, NULL);
+    else
+        ret = func_00002670(evf, stat, 1, &bits, &t);
+    sceKernelClearEventFlag(evf, ~stat);
+    setK1(oldK1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150

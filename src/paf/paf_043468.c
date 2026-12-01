@@ -6,7 +6,10 @@ s32 paf::Image::GetErrorType() {
     return D_001A34E4;
 }
 
-s32 _ZN3paf5Image13SetCancelFuncEPFbPvES1_(struct Unk_scePaf_87E5F9C7_0 *arg0, s32 arg1, s32 arg2) {
+s32 paf::Image::SetCancelFunc(bool (*cxxp1)(void*), void* cxxp2) {
+    struct Unk_scePaf_87E5F9C7_0 *arg0 = (struct Unk_scePaf_87E5F9C7_0 *) this;
+    s32 arg1 = (s32) cxxp1;
+    s32 arg2 = (s32) cxxp2;
     arg0->unkA0 = arg1;
     arg0->unkA4 = arg2;
     return 1;
