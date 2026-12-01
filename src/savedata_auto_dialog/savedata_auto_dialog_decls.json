@@ -686,7 +686,8 @@
   "sce_paf_private_memcpy": "void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);",
   "sce_paf_private_memset": "M2C_UNK sce_paf_private_memset(M2C_UNK *, M2C_UNK, M2C_UNK);",
   "sce_paf_private_printf": "M2C_UNK sce_paf_private_printf(M2C_UNK *);",
-  "sce_paf_private_qsort": "M2C_UNK sce_paf_private_qsort();"
+  "sce_paf_private_qsort": "M2C_UNK sce_paf_private_qsort();",
+  "sce_paf_private_wcslen": "s32 sce_paf_private_wcslen(s32);"
  },
  "types": {
   "0_cxx_calls": "#ifdef __cplusplus\nnamespace paf {\nclass PhHandler {\npublic:\n    int KillTimerCB(int);\n    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);\n};\n}\nnamespace vsh {\nclass MessageDialog {\npublic:\n    int HideDelete();\n};\n}\nenum Locale {};\nextern \"C++\" {\nnamespace vsh {\n    int GetString_Back(Locale);\n    int GetString_Enter(Locale);\n    int GetString_Option(Locale);\n}\n}\nextern \"C++\" {\nnamespace vsh {\n    RetByValue SetButtonNavigationString_Back(wchar_t const*);\n    RetByValue SetButtonNavigationString_Enter(wchar_t const*);\n    RetByValue SetButtonNavigationString_Option(wchar_t const*);\n}\n}\n#endif",
@@ -747,7 +748,7 @@
   "VListNode": "#ifdef __cplusplus\nstruct VListNode {\n    VListNode *next;\n    VListNode *prev;\n    void *value;\n};\n#endif",
   "VStr": "#ifdef __cplusplus\n/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */\nclass VStr {\npublic:\n    char *buf;\n    s32 len;\n    s32 unk8;\n    VStr &operator=(const VStr &o);\n    VStr &Assign(const char *s, s32 n);\n};\n#endif",
   "VStrArray": "#ifdef __cplusplus\n/* a growable array of VStr (vector-like), real name unknown */\nclass VStrArray {\npublic:\n    VStr *data;\n    s32 count;\n    s32 capacity;\n    void Reserve(s32 n) __asm__(\"func_00011308\");\n    void PushBack(const VStr &s);\n};\n#endif",
-  "VWStr": "#ifdef __cplusplus\n/* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */\nclass VWStr {\npublic:\n    u16 *buf;\n    s32 len;\n    VWStr &Append(const u16 *s, s32 n);\n    VWStr &Assign(const u16 *s, s32 n);\n};\n#endif",
+  "VWStr": "#ifdef __cplusplus\n/* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */\nclass VWStr {\npublic:\n    u16 *buf;\n    s32 len;\n    VWStr &Append(const u16 *s, s32 n);\n    VWStr &Assign(const u16 *s, s32 n);\n    void Assign(const u16 *s);\n};\n#endif",
   "hand_func_000024F4": "typedef float f32;"
  },
  "vars": {

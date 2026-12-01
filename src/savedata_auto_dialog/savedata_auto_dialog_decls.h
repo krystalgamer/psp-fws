@@ -507,6 +507,7 @@ public:
     s32 len;
     VWStr &Append(const u16 *s, s32 n);
     VWStr &Assign(const u16 *s, s32 n);
+    void Assign(const u16 *s);
 };
 #endif
 
@@ -1526,6 +1527,7 @@ void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 M2C_UNK sce_paf_private_memset(M2C_UNK *, M2C_UNK, M2C_UNK);
 M2C_UNK sce_paf_private_printf(M2C_UNK *);
 M2C_UNK sce_paf_private_qsort(...);
+s32 sce_paf_private_wcslen(s32);
 
 #ifdef __cplusplus
 }

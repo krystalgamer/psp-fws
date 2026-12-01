@@ -323,3 +323,4 @@ _ZN3paf12SurfaceRCPtrI11Rc_00003B4CE6AddRefEv = 0x00003B4C; // type:func
 _ZN3paf12SurfaceRCPtrI11Rc_0000E65CE6AddRefEv = 0x0000E65C; // type:func
 _ZN5VWStr6AssignEPKti = 0x00003B6C; // type:func
 _ZN4VStr6AssignEPKci = 0x00001AF0; // type:func
+_ZN5VWStr6AssignEPKt = 0x00003ADC; // type:func

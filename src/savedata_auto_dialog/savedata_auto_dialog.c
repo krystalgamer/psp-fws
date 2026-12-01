@@ -1833,7 +1833,15 @@ Str_00003AAC::~Str_00003AAC() {
     }
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00003ADC);
+void VWStr::Assign(const u16 *s) {
+    s32 n;
+
+    n = 0;
+    if (s != NULL) {
+        n = sce_paf_private_wcslen((s32) s);
+    }
+    Assign(s, n);
+}
 #endif
 
 #if FW_VERSION == 102
