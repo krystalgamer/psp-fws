@@ -10,6 +10,29 @@
 extern "C" {
 #endif
 
+#ifdef __cplusplus
+extern "C++" {
+namespace vsh {
+    int ShowButtonNavigation_Back(bool);
+    int ShowButtonNavigation_Enter(bool);
+}
+namespace paf {
+class PhHandler {
+public:
+    int KillTimerCB(int id);
+};
+}
+}
+#if FW_VERSION == 100
+/* the module's instances of paf::SurfaceRCPtr<paf::Surface> (explicit specializations) */
+extern "C++" {
+template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
+template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p);
+template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
+}
+#endif
+#endif
+
 /* interface 1 of the system plugin view (function table) */
 typedef struct AuthSysIface {
     void *unk0[7];
@@ -18,20 +41,10 @@ typedef struct AuthSysIface {
 } AuthSysIface;
 
 #ifdef __cplusplus
-/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
-class Str_00001858 {
+/* a 3-float position (12 bytes) */
+class AuthVec3 {
 public:
-    char *buf;
-    ~Str_00001858();
-};
-#endif
-
-#ifdef __cplusplus
-/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
-class Str_000021CC {
-public:
-    char *buf;
-    ~Str_000021CC();
+    float x, y, z;
 };
 #endif
 
@@ -43,36 +56,77 @@ struct Unk_D_00002D50 {
 };
 
 #ifdef __cplusplus
+extern "C" {
+s32 sce_paf_private_strcmp(const char *a, const char *b);
+}
 /* a string-like buffer (empty = the PRX_ZERO sentinel), real name unknown */
 class VStr {
 public:
+    ~VStr();
     char *buf;
     s32 len;
+    VStr &operator=(const char *s);
     VStr &Assign(const char *s, s32 n);
+    VStr &Erase(u32 pos, u32 n) __asm__("func_00001564");
+    bool operator==(const VStr &o) const {
+        return buf[0] == o.buf[0] && sce_paf_private_strcmp(buf, o.buf) == 0;
+    }
 };
 #endif
 
 #ifdef __cplusplus
+extern "C" {
+extern char PRX_ZERO;
+}
 /* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */
 class VWStr {
 public:
+    VWStr(const u16 *s) : buf((u16 *) &PRX_ZERO), len(0) {
+        *this = s;
+    }
+    ~VWStr();
     u16 *buf;
     s32 len;
+    VWStr &operator=(const u16 *s);
     VWStr &Assign(const u16 *s, s32 n);
 };
+#endif
+
+#ifdef __cplusplus
+enum Locale {};
+extern "C++" {
+namespace vsh {
+    const wchar_t *GetString_Back(Locale locale);
+    VWStr SetButtonNavigationString_Back(const wchar_t *s);
+}
+namespace paf {
+/* a digit spinner (password entry) */
+class PhNumSpin : public PhWidget {
+public:
+    PhNumSpin(PhWidget *parent, PhAppear *appear);
+
+    u8 unk4[0x344 - 4];
+    s32 value; /* 0x344 (1.00) */
+};
+}
+}
 #endif
 
 typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
-typedef struct Str_00001858 Str_00001858;
-typedef struct Str_000021CC Str_000021CC;
+typedef struct AuthVec3 AuthVec3;
+typedef struct PhHandler PhHandler;
+typedef struct PhNumSpin PhNumSpin;
 typedef struct VStr VStr;
 typedef struct VWStr VWStr;
-struct Str_00001858 {
+struct AuthVec3 {
     void *vptr;
 };
-struct Str_000021CC {
+struct PhHandler {
+    void *vptr;
+};
+struct PhNumSpin {
     void *vptr;
 };
 struct VStr {
@@ -89,17 +143,21 @@ extern const char D_00001DD0[];
 extern s32 D_00001E18;
 extern const paf::EventFunctionEntry D_00001E1C[];
 extern u8 D_00001E58[];
-extern s32 D_00001E8C;
-extern s32 D_00001E90;
-extern M2C_UNK D_00001E98;
-extern M2C_UNK D_00001EA4;
-extern s32 D_00001EB0;
-extern s32 D_00001EB4;
+extern paf::View *D_00001E8C;
+extern paf::View *D_00001E90; /* the system plugin view */
+extern s32 D_00001E94;
+extern VStr D_00001E98;
+extern VStr D_00001EA4;
+extern void (*D_00001EB0)(s32 result, void *arg); /* the caller's completion callback */
+extern void *D_00001EB4;
+extern s32 D_00001EB8; /* the focused password digit (0..3) */
+extern paf::PhWidget *D_00001EC0[4];
+extern paf::PhNumSpin *D_00001ED0[4];
 extern func_ptr D_00002A70[];
 extern void *D_00002A80[]; /* __JCR_LIST__ */
 extern char D_00002A84[]; /* __EH_FRAME_BEGIN__ */
-extern s32 D_00002AE0;
-extern M2C_UNK D_00002AEC;
+extern const char D_00002AE0[]; /* "auth_dialog" */
+extern const char D_00002AEC[]; /* "" */
 extern func_ptr *D_00002C34; /* crtstuff p = __DTOR_LIST__ + 1 */
 extern M2C_UNK D_00002C4C;
 extern u8 D_00002C60; /* crtstuff completed */
@@ -117,29 +175,32 @@ extern void __register_frame_info(const void *begin, void *object) __attribute__
 M2C_UNK func_00000000(...);
 void func_00000024(void);
 void func_000000AC(void);
-s32 func_0000015C(s32);
+void func_0000015C(s32 result);
 void func_00000238(void);
+void func_0000045C(const AuthVec3 *base);
 s32 func_000004B0(s32);
 void func_00000574(void);
 void func_000005B0(void);
 void func_000005B8(void);
+void func_000005C0(void);
 void func_00000670(void);
+void func_00000758(void);
 void func_0000098C(void);
+void func_000009BC(s32 cancel, s32 plane);
 void func_00001034(void);
 void func_00001168(void);
+void func_00001170(paf::PhWidget *w);
 void func_0000127C(void);
 void func_00001340(void);
 void func_00001348(void);
 void func_00001454(void);
 void func_00001474(void);
-void func_00001494(s32 arg0, s32 arg1);
-void func_00001514(s32 arg0, s32 arg1);
 M2C_UNK func_000018E0(...);
 void func_00001CFC(void);
 void func_00001D7C(void);
 void func_00001DB8(void);
 void func_00001DE8(void);
-s32 func_00001DF4(s32, s32, s32, s32);
+void func_00001DF4(s32 id, void (*cb)(s32 result, void *arg), void *arg, s32 unused);
 void func_00001EBC(paf::View *view);
 void func_00002058(s32 arg0);
 M2C_UNK func_0000207C(M2C_UNK, M2C_UNK);
@@ -158,11 +219,15 @@ void func_00002658(void);
 M2C_UNK func_000026B0(...);
 s32 module_start(s32 arg0, s32 *arg1);
 s32 module_stop(void);
+const u16 *scePaf_BB3CBD19(paf::View *view, const char *name, s32 arg2);
+s32 sceVshCommonGui_1A6F3382(s32 plane, VWStr *msg, s32 type, void (*cb)(void), s32 arg4, s32 arg5, s32 arg6);
 M2C_UNK sce_paf_private_free2(void *);
 void *sce_paf_private_malloc2(unsigned int size);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
-s32 sce_paf_private_strlen(s32);
-s32 sce_paf_private_wcslen(s32);
+s32 sce_paf_private_snprintf(char *buf, u32 n, const char *fmt, ...);
+s32 sce_paf_private_strcmp(const char *a, const char *b);
+s32 sce_paf_private_strlen(const char *s);
+s32 sce_paf_private_wcslen(const u16 *s);
 
 #ifdef __cplusplus
 }

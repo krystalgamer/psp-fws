@@ -58,6 +58,7 @@ segments:
       - [0x18C, c, opening_plugin_main]
       - [0xEB8, c, opening_plugin_0E08]
       - [0xF08, c, opening_plugin_str]
+      - [0x109C, c, opening_plugin_micon]
       - [0x10D4, c, opening_plugin_crtend]
       - { start: 0x112C, type: asm, name: fini, linker_section: .fini }
       - { start: 0x1148, type: asm, name: sceStub, linker_section: .sceStub.text }

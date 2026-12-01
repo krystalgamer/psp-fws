@@ -8,5 +8,5 @@ func_00000258 = 0x00000258; // type:func
 func_000002AC = 0x000002AC; // type:func
 func_0000076C = 0x0000076C; // type:func
 func_000009B0 = 0x000009B0; // type:func
-func_00000F34 = 0x00000F64; // type:func
-func_00000F8C = 0x00000FBC; // type:func
+_ZN3paf13MovieResourceD1Ev = 0x00000F64; // type:func
+_ZN3paf13MovieResourceD0Ev = 0x00000FBC; // type:func

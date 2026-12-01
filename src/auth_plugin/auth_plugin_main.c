@@ -42,7 +42,29 @@ INCLUDE_ASM("nonmatchings/auth_plugin_main", func_0000015C_v250);
 INCLUDE_ASM("nonmatchings/auth_plugin_main", func_0000015C_v201);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+// symbol: func_0000015C
+
+void func_0000015C(s32 result) {
+    vsh::ShowButtonNavigation_Enter(false);
+    vsh::ShowButtonNavigation_Back(false);
+    D_00001E8C->PageClose(D_00002AE0);
+    if (D_00001EB0 != 0) {
+        D_00001EB0(result, D_00001EB4);
+    }
+    paf::View::Unload(D_00001E8C, 0);
+    D_00001E18 = -1;
+    D_00001E8C = 0;
+    D_00001E94 = 0;
+    D_00001E98 = D_00002AEC;
+    D_00001EA4 = D_00002AEC;
+    D_00001EB0 = 0;
+    D_00001EB4 = 0;
+    D_00001EB8 = 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/auth_plugin_main", func_0000015C);
 #endif
 
@@ -52,11 +74,11 @@ INCLUDE_ASM("nonmatchings/auth_plugin_main", func_00000238);
 
 #if FW_VERSION < 201
 void func_00000238(void) {
-    func_00001494((s32) &D_00001E98, (s32) &D_00002AEC);
-    func_00001494((s32) &D_00001EA4, (s32) &D_00002AEC);
-    ((paf::View *) (D_00001E8C))->paf::View::PageClose((char const*) (&D_00002AE0));
-    ((paf::View *) (D_00001E8C))->paf::View::PageOpen((char const*) (&D_00002AE0), 0, 0);
-    ((paf::View *) (D_00001E8C))->paf::View::PageActivate((char const*) (&D_00002AE0));
+    D_00001E98 = (const char *) &D_00002AEC;
+    D_00001EA4 = (const char *) &D_00002AEC;
+    D_00001E8C->PageClose((const char *) &D_00002AE0);
+    D_00001E8C->PageOpen((const char *) &D_00002AE0, 0, 0);
+    D_00001E8C->PageActivate((const char *) &D_00002AE0);
 }
 #endif
 
@@ -336,9 +358,48 @@ void func_000005B0(void) {
 void func_000005B8(void) {
 
 }
+#endif
 
+#if FW_VERSION == 100
+// symbol: func_000005C0
+
+void func_000005C0(void) {
+    s32 old = D_00001EB8;
+
+    if (--D_00001EB8 < 0) {
+        D_00001EB8 = 0;
+        return;
+    }
+    D_00001ED0[old]->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.0f));
+    D_00001ED0[D_00001EB8]->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    D_00001ED0[D_00001EB8]->SetFocus(0, false);
+    D_00001EC0[D_00001EB8]->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.0f));
+    D_00001EC0[old]->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/auth_plugin_main", func_000005C0);
+#endif
 
+#if FW_VERSION == 100
+// symbol: func_00000758
+void func_00000758(void) {
+    s32 old = D_00001EB8;
+
+    if (++D_00001EB8 >= 4) {
+        D_00001EB8 = 3;
+        return;
+    }
+    D_00001ED0[old]->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.0f));
+    D_00001ED0[D_00001EB8]->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    D_00001ED0[D_00001EB8]->SetFocus(0, false);
+    D_00001EC0[D_00001EB8]->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.0f));
+    D_00001EC0[old]->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/auth_plugin_main", func_00000758);
 #endif
 
@@ -346,7 +407,7 @@ INCLUDE_ASM("nonmatchings/auth_plugin_main", func_00000758);
 // symbol: func_00001034
 
 void func_00001034(void) {
-    ((paf::View *) D_00001E90)->PlaySound(D_00001C88);
+    D_00001E90->PlaySound(D_00001C88);
 }
 #else
 INCLUDE_ASM("nonmatchings/auth_plugin_main", func_00001034);
@@ -382,7 +443,7 @@ INCLUDE_ASM("nonmatchings/auth_plugin_main", func_00001448);
 
 #if FW_VERSION == 201
 void func_00002364(void) {
-    ((paf::View *) (D_00001E90))->paf::View::PlaySound((char const*) (&D_00001D38));
+    D_00001E90->PlaySound((const char *) &D_00001D38);
     func_0000015C(1);
     if (D_000032D8 != NULL) {
         M2C_FIELD(D_000032D8, s32 *, 0x1C) = 1;
@@ -450,11 +511,36 @@ INCLUDE_ASM("nonmatchings/auth_plugin_main", func_00001168);
 void func_00001168(void) {
 
 }
+#endif
 
+#if FW_VERSION == 100
+// symbol: func_00001170
+
+void func_00001170(paf::PhWidget *w) {
+    w->vfunc50(vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    ((paf::PhHandler *) w)->KillTimerCB(0x1000002);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/auth_plugin_main", func_00001170);
 #endif
 
+#if FW_VERSION == 100
+// symbol: func_00001DF4
+
+void func_00001DF4(s32 id, void (*cb)(s32 result, void *arg), void *arg, s32 unused) {
+    D_00001E98 = D_00002AEC;
+    D_00001EA4 = D_00002AEC;
+    D_00001E18 = id;
+    D_00001EB0 = cb;
+    D_00001EB4 = arg;
+    D_00001E8C->PageOpen(D_00002AE0, 0, 0);
+    D_00001E8C->PageActivate(D_00002AE0);
+}
+#else
 INCLUDE_ASM("nonmatchings/auth_plugin_main", func_00001DF4);
+#endif
 
 #if FW_VERSION == 260
 INCLUDE_RODATA("nonmatchings/auth_plugin_main", D_00002B5C);
@@ -468,13 +554,14 @@ void func_0000127C(void) {
 
 #if FW_VERSION == 100
 // symbol: func_00001EBC
+
 void func_00001EBC(paf::View *view) {
     s32 sys;
     AuthSysIface *iface;
 
-    D_00001E8C = (s32) view;
+    D_00001E8C = view;
     sys = paf::View::Find(D_00001DD0);
-    D_00001E90 = sys;
+    D_00001E90 = (paf::View *) sys;
     if (sys != 0) {
         iface = (AuthSysIface *) ((paf::View *) sys)->GetInterface(1);
         if (iface != NULL) {
@@ -541,7 +628,7 @@ void func_00001474(void) {
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-Str_00001858::~Str_00001858() {
+VStr::~VStr() {
     if (this->buf != &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
     }
@@ -561,8 +648,8 @@ void func_000021AC(void) {
     func_0000207C(0, 0xFFFF);
 }
 
-Str_000021CC::~Str_000021CC() {
-    if (this->buf != &PRX_ZERO) {
+VWStr::~VWStr() {
+    if (this->buf != (u16 *) &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
     }
 }
