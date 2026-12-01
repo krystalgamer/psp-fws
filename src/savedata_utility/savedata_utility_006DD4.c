@@ -1655,9 +1655,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00009744);
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00008BE8);
-#endif
 
-#if FW_VERSION < 282
 Class_000250E0::Class_000250E0() {
     Init();
 }
@@ -1665,9 +1663,7 @@ Class_000250E0::Class_000250E0() {
 Class_000250E0::~Class_000250E0() {
     Clear();
 }
-#endif
 
-#if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00008E24);
 #endif
 
