@@ -7673,7 +7673,19 @@ s32 func_00007954(void) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/umdman", func_00007954);
+s32 func_00007954(void) {
+    u32 v;
+    s32 again = 0; /* loop form needed for the 1.52 scheduling */
+
+    do {
+        __asm__ volatile("sync");
+        v = *(volatile u32 *)0xBDF00018 & 0x1FF;
+        __asm__ volatile("sync");
+    } while (again);
+    if (v == 0x111)
+        return 0xC0;
+    return 0xB0;
+}
 
 INCLUDE_ASM("nonmatchings/umdman", func_00007CD0);
 #endif
