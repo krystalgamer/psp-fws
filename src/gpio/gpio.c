@@ -26,7 +26,22 @@ INCLUDE_RODATA("nonmatchings/gpio", D_00000E18);
 
 INCLUDE_ASM("nonmatchings/gpio", sceGpioSetIntrMode);
 
-INCLUDE_ASM("nonmatchings/gpio", sceGpioGetIntrMode);
+s32 sceGpioGetIntrMode(u32 port) {
+    u32 m0 = (D_00000E80.intrMode0 >> port) & 1;
+    u32 m1 = (D_00000E80.intrMode1 >> port) & 1;
+    u32 m2 = (D_00000E80.intrMode2 >> port) & 1;
+
+    if (m0) {
+        if (m1)
+            return 0;
+        return 1;
+    }
+    if (m1 && m2)
+        return 4;
+    if (m1)
+        return 2;
+    return 3;
+}
 
 #if FW_VERSION < 150
 s32 module_start(void) {
