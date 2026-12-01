@@ -2083,7 +2083,9 @@ __asm__(".globl _ZTV14Class_0005DFF8\n_ZTV14Class_0005DFF8 = D_0005DFF8 - 8\n");
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002CAA4);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002CB18);
+void func_0002CB18(s32 *arg0) {
+    *arg0 = 0;
+}
 
 void func_0002CB20(s32 *arg0) {
     *arg0 = 0;
