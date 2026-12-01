@@ -83,6 +83,7 @@ char *func_00002858(const char *s, int c) LIBSYM_strrchr;
 int func_000028A0(const char *s) LIBSYM_strlen;
 char *func_00002B14(const char *s, int c) LIBSYM_strchr;
 u8 *func_00002B44(u8 *arg0, u8 *arg1) LIBSYM_strcpy;
+int lu_toupper(int c) __asm__("func_0000253C");
 s32 module_start(void);
 s32 module_stop(void);
 M2C_UNK sceKernelGetSystemTimeLow();
