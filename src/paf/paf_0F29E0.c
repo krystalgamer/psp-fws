@@ -693,6 +693,10 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F6334);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F64EC);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_0F29E0", func_0009D268);
+#endif
+
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_00099E58);
 #endif
@@ -923,9 +927,13 @@ s32 paf::PhXmList::SetKeyMask(int cxxp1) {
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FB8C8);
 
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/paf_0F29E0", func_0009EC18);
+#if FW_VERSION >= 150
+INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000A227C);
 #else
+INCLUDE_ASM("nonmatchings/paf_0F29E0", func_0009EC18);
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList16UpdateLabelColorEv);
 #endif
 

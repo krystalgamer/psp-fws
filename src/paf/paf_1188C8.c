@@ -450,6 +450,8 @@ void func_0011BFC0(struct Unk_func_0011BFC0_0 *arg0) {
 }
 
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_0011C02C);
+
+INCLUDE_ASM("nonmatchings/paf_1188C8", func_000C6F50);
 #endif
 
 #if FW_VERSION == 100

@@ -524,6 +524,22 @@ INCLUDE_ASM("nonmatchings/paf_1175E0", _ZN3paf6ThreadC2EjjPKcj);
 INCLUDE_ASM("nonmatchings/paf_1175E0", scePaf_E05F3CEF);
 #endif
 
+#if FW_VERSION == 152
+INCLUDE_RODATA("nonmatchings/paf_1175E0", D_0011FABC);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_RODATA("nonmatchings/paf_1175E0", D_0011F13C);
+#endif
+
+#if FW_VERSION == 151
+INCLUDE_RODATA("nonmatchings/paf_1175E0", D_0011D2BC);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 200
+INCLUDE_ASM("nonmatchings/paf_1175E0", func_000C36E4);
+#endif
+
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/paf_1175E0", func_000BF2C4);
 
