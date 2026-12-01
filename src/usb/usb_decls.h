@@ -419,6 +419,7 @@ M2C_UNK sceSysregUsbBusClockEnable();
 M2C_UNK sceSysregUsbClkDisable(M2C_UNK);
 M2C_UNK sceSysregUsbClkEnable(M2C_UNK);
 M2C_UNK sceSysregUsbIoDisable();
+s32 sceSysregUsbResetEnable(void);
 s32 sceUsbActivate(u32 arg0);
 s32 sceUsbBus_driver_48CCE3C1(void);
 void sceUsbBus_driver_7B87815D(void);
