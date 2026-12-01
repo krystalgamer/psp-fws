@@ -250,7 +250,23 @@ s32 func_00002970(SceAtaDrive *drive, u8 features) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/atacmd", func_000029F4);
+s32 func_000029F4(SceAtaDrive *drive, u32 cmd, void *buf, u32 arg) {
+    SceAtaCmd c;
+    s32 ret;
+    s32 i;
+    drive->protocol = 2;
+    drive->byteLimit = 0x2000;
+    ret = func_000020F8(drive, &c, buf);
+    if (ret == 0) {
+        for (i = 0; i < 3; i++) {
+            ret = func_000026D0(drive, cmd, 2, &arg);
+            if (ret == 0 && *(s8 *)buf < 0) {
+                break;
+            }
+        }
+    }
+    return ret;
+}
 
 s32 func_00002A98(SceAtaDrive *drive, u32 lba, s8 dev) {
     SceAtaCmd c;
@@ -664,7 +680,20 @@ INCLUDE_ASM("nonmatchings/atacmd", func_000030F8);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/atacmd", func_00003240);
+s32 func_00003240(u32 cmd, SceAtaDrive *drive, u8 count) {
+    SceAtaCmd c;
+    s32 ret;
+    ret = 0x800001FF;
+    if (drive != NULL) {
+        drive->protocol = 1;
+        c.tf.nsector = count;
+        ret = func_000020F8(drive, &c, NULL);
+        if (ret == 0) {
+            ret = func_000026D0(drive, cmd, 1, NULL);
+        }
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
