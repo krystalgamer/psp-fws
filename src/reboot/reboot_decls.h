@@ -470,7 +470,7 @@ extern s32 (*D_0001713C)(void);
 extern u32 D_00017140;
 extern s32 D_00017144;
 extern s32 D_00017148;
-#if FW_VERSION == 151
+#if FW_VERSION == 150 || FW_VERSION == 151
 extern s32 D_00017334;
 #endif
 extern void *D_00017344;

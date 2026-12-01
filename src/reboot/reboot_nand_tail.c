@@ -211,3 +211,68 @@ void func_00005290(u32 *p, s32 n) {
     }
 }
 #endif
+
+#if FW_VERSION == 150 || FW_VERSION == 151
+s32 func_00004B70(u32 *hdr, s32 arg1) {
+    s32 ret = 0;
+    s32 res;
+
+    if (*hdr != 0x5053507E) {
+        if (getCop0Reg22() == 0)
+            Kprintf("Cannot handle plain psp configuration file.\n");
+        res = -1;
+        ret = res;
+    } else if (D_00017334 == NULL) {
+        res = 0x8002013A;
+    } else {
+        ((s32 (*)(u32 *, s32, s32 *))D_00017334)(hdr, arg1, &ret);
+        res = ret;
+    }
+    return res;
+}
+#endif
+
+#if FW_VERSION >= 150
+INCLUDE_ASM("nonmatchings/reboot_nand_tail", func_00004BE8);
+
+INCLUDE_ASM("nonmatchings/reboot_nand_tail", func_00004E18);
+
+INCLUDE_RODATA("nonmatchings/reboot_nand_tail", D_00014FF4);
+
+INCLUDE_RODATA("nonmatchings/reboot_nand_tail", D_00015000);
+
+INCLUDE_RODATA("nonmatchings/reboot_nand_tail", D_0001500C);
+
+INCLUDE_RODATA("nonmatchings/reboot_nand_tail", D_00015050);
+
+INCLUDE_ASM("nonmatchings/reboot_nand_tail", func_00004FC4);
+
+INCLUDE_RODATA("nonmatchings/reboot_nand_tail", D_000150A4);
+
+INCLUDE_RODATA("nonmatchings/reboot_nand_tail", D_000150C4);
+
+INCLUDE_ASM("nonmatchings/reboot_nand_tail", func_0000526C);
+
+INCLUDE_RODATA("nonmatchings/reboot_nand_tail", D_00015164);
+
+INCLUDE_ASM("nonmatchings/reboot_nand_tail", func_00005518);
+
+INCLUDE_ASM("nonmatchings/reboot_nand_tail", func_000059A8);
+
+INCLUDE_ASM("nonmatchings/reboot_nand_tail", func_00005BD4);
+#endif
+
+#if FW_VERSION == 150 || FW_VERSION == 151
+s32 func_00005E10(s32 arg0) {
+    D_00017334 = arg0;
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150
+INCLUDE_ASM("nonmatchings/reboot_nand_tail", func_00005E20);
+
+INCLUDE_ASM("nonmatchings/reboot_nand_tail", func_00005EAC);
+
+INCLUDE_ASM("nonmatchings/reboot_nand_tail", func_00006298);
+#endif
