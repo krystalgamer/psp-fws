@@ -972,7 +972,16 @@ void func_00013548(void *arg0) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00013558);
+Arr_00013558::~Arr_00013558() {
+    VArrElem *p = this->data;
+
+    if (p != NULL) {
+        for (s32 i = this->count - 1; i >= 0; i--) {
+            p[i].~VArrElem();
+        }
+        sce_paf_private_free2(p);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00013598);
 
@@ -4527,7 +4536,19 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00035EA8);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00035EF0);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00035FC8);
+void Arr_00035FC8::Clear() {
+    VArrElem *p = this->data;
+
+    if (p != NULL) {
+        for (s32 i = 0; i < this->count; i++) {
+            p[i].~VArrElem();
+        }
+        sce_paf_private_free2(p);
+        this->data = NULL;
+        this->count = 0;
+        this->capacity = 0;
+    }
+}
 
 void func_0003601C(void **arg0, M2C_UNK arg1, M2C_UNK arg2) {
     M2C_FIELD(*arg0, s32 (**)(void *, s32, s32, s32), 0x24)(arg0, 0x20, arg1, arg2);

@@ -2315,6 +2315,58 @@ struct Unk_func_00000F3C_temp_v0 {
 };
 
 #ifdef __cplusplus
+/* an array element type with a trivial (inlined, empty) destructor; real type unknown */
+struct VArrElem {
+    s32 v;
+    ~VArrElem() {}
+};
+#endif
+
+#ifdef __cplusplus
+/* an array of VArrElem (template instance; real class unknown) */
+class Arr_00013558 {
+public:
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    ~Arr_00013558();
+};
+#endif
+
+#ifdef __cplusplus
+/* an array of VArrElem (template instance; real class unknown) */
+class Arr_0001AE54 {
+public:
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    void Clear();
+};
+#endif
+
+#ifdef __cplusplus
+/* an array of VArrElem (template instance; real class unknown) */
+class Arr_0001AEA8 {
+public:
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    void Clear();
+};
+#endif
+
+#ifdef __cplusplus
+/* an array of VArrElem (template instance; real class unknown) */
+class Arr_00035FC8 {
+public:
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    void Clear();
+};
+#endif
+
+#ifdef __cplusplus
 /* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
 class VStr {
 public:
@@ -2338,6 +2390,10 @@ typedef struct { s32 pad[4]; s32 *id; } MusicKObj14;
 typedef struct { s32 pad[3]; s32 *id; } MusicKObj10;
 
 #ifndef __cplusplus
+typedef struct Arr_00013558 Arr_00013558;
+typedef struct Arr_0001AE54 Arr_0001AE54;
+typedef struct Arr_0001AEA8 Arr_0001AEA8;
+typedef struct Arr_00035FC8 Arr_00035FC8;
 typedef struct Class_0005CDA0 Class_0005CDA0;
 typedef struct Class_0005CE78 Class_0005CE78;
 typedef struct Class_0005CE98 Class_0005CE98;
@@ -2591,6 +2647,18 @@ typedef struct MuBuf_00001290 MuBuf_00001290;
 typedef struct PhHandler PhHandler;
 typedef struct Str_000012C0 Str_000012C0;
 typedef struct VStr VStr;
+struct Arr_00013558 {
+    void *vptr;
+};
+struct Arr_0001AE54 {
+    void *vptr;
+};
+struct Arr_0001AEA8 {
+    void *vptr;
+};
+struct Arr_00035FC8 {
+    void *vptr;
+};
 struct Class_0005CDA0 {
     void *vptr;
 };

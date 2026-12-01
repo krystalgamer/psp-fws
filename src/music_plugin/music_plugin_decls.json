@@ -1765,6 +1765,10 @@
  "types": {
   "0_MuBuf": "#ifdef __cplusplus\n/* member buffer (freed unless it is the shared empty one): non-virtual dtor, called as D1 */\nclass MuBuf_00001290 {\npublic:\n    ~MuBuf_00001290();\n    char *buf;\n};\n#endif",
   "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int BusyIcon_Dec();\n}\n}\nnamespace vsh {\nclass FixedAlloc {\npublic:\n    int Lock(char const*);\n    int Unlock(char const*);\n    static int Instance();\n};\n}\nnamespace paf {\nclass PhHandler {\npublic:\n    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);\n};\n}\n#endif",
+  "Arr_00013558": "#ifdef __cplusplus\n/* an array of VArrElem (template instance; real class unknown) */\nclass Arr_00013558 {\npublic:\n    VArrElem *data;\n    s32 count;\n    s32 capacity;\n    ~Arr_00013558();\n};\n#endif",
+  "Arr_0001AE54": "#ifdef __cplusplus\n/* an array of VArrElem (template instance; real class unknown) */\nclass Arr_0001AE54 {\npublic:\n    VArrElem *data;\n    s32 count;\n    s32 capacity;\n    void Clear();\n};\n#endif",
+  "Arr_0001AEA8": "#ifdef __cplusplus\n/* an array of VArrElem (template instance; real class unknown) */\nclass Arr_0001AEA8 {\npublic:\n    VArrElem *data;\n    s32 count;\n    s32 capacity;\n    void Clear();\n};\n#endif",
+  "Arr_00035FC8": "#ifdef __cplusplus\n/* an array of VArrElem (template instance; real class unknown) */\nclass Arr_00035FC8 {\npublic:\n    VArrElem *data;\n    s32 count;\n    s32 capacity;\n    void Clear();\n};\n#endif",
   "Class_0005CDA0": "#ifdef __cplusplus\n/* vtable _ZTV14Class_0005CDA0 (vptr D_0005CDA0) */\nclass Class_0005CDA0 : public paf::PhWidget {\npublic:\n    virtual ~Class_0005CDA0();\n};\n#endif",
   "Class_0005CE78": "#ifdef __cplusplus\n/* vtable _ZTV14Class_0005CE78 is data (vptr = label - 8 + 8) */\nclass Class_0005CE78 {\npublic:\n    virtual ~Class_0005CE78();\n};\n#endif",
   "Class_0005CE98": "#ifdef __cplusplus\n/* vtable _ZTV14Class_0005CE98 is data (vptr = label - 8 + 8) */\nclass Class_0005CE98 {\npublic:\n    virtual ~Class_0005CE98();\n};\n#endif",
@@ -2023,6 +2027,7 @@
   "LAYOUT_201_P4": "/* class layouts: fields moved by 4 bytes from FW 201 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 201\n#define LAYOUT_201_P4 (4)\n#else\n#define LAYOUT_201_P4 0\n#endif",
   "Str_000012C0": "#ifdef __cplusplus\n/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */\nclass Str_000012C0 {\npublic:\n    char *buf;\n    ~Str_000012C0();\n};\n#endif",
   "Unk_func_00000F3C_temp_v0": "struct Unk_func_00000F3C_temp_v0 {\n    u8 pad0[0x4];\n    M2C_UNK (*unk4)(M2C_UNK *, M2C_UNK);\n};",
+  "VArrElem": "#ifdef __cplusplus\n/* an array element type with a trivial (inlined, empty) destructor; real type unknown */\nstruct VArrElem {\n    s32 v;\n    ~VArrElem() {}\n};\n#endif",
   "VStr": "#ifdef __cplusplus\n/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */\nclass VStr {\npublic:\n    char *buf;\n    s32 len;\n    VStr &Append(const char *s, s32 n);\n};\n#endif",
   "hand__ZN14Class_0005DFF8D2Ev": "typedef float f32;",
   "hand_func_00001B64": "typedef void (*func_ptr)(void);",
