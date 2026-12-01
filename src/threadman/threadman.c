@@ -6549,7 +6549,35 @@ INCLUDE_ASM("nonmatchings/threadman", func_0000EE28);
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/threadman", func_0000EE44);
 
-INCLUDE_ASM("nonmatchings/threadman", deleteUIDDeferred);
+s32 deleteUIDDeferred(SceUID uid)
+{
+    SceDeferredDelete *node = &g_threadmanInfo.deferredDelete;
+    s32 i;
+
+    while (node->count >= 8) {
+        for (i = 0; i < node->count; i++) {
+            if (node->uids[i] == uid)
+                return 0x80020198;
+        }
+        if (node->next == NULL) {
+            node->next = sceKernelAllocHeapMemory(g_threadmanInfo.heapId, sizeof(SceDeferredDelete));
+            if (node->next == NULL)
+                return 0x80020190;
+            node->next->next = NULL;
+            node->next->count = 0;
+        }
+        node = node->next;
+    }
+    for (i = 0; i < node->count; i++) {
+        if (node->uids[i] == uid)
+            return 0x80020198;
+    }
+    node->uids[node->count] = uid;
+    node->count++;
+    g_threadmanInfo.unk58C = 1;
+    g_threadmanInfo.nextThread = NULL;
+    return 0;
+}
 
 void func_0000F034(SceThread *thread) {
     u32 prio = thread->currentPriority;
@@ -7260,7 +7288,35 @@ void func_0000EE3C(void)
     }
 }
 
-INCLUDE_ASM("nonmatchings/threadman", deleteUIDDeferred);
+s32 deleteUIDDeferred(SceUID uid)
+{
+    SceDeferredDelete *node = &g_threadmanInfo.deferredDelete;
+    s32 i;
+
+    while (node->count >= 8) {
+        for (i = 0; i < node->count; i++) {
+            if (node->uids[i] == uid)
+                return 0x80020198;
+        }
+        if (node->next == NULL) {
+            node->next = sceKernelAllocHeapMemory(g_threadmanInfo.heapId, sizeof(SceDeferredDelete));
+            if (node->next == NULL)
+                return 0x80020190;
+            node->next->next = NULL;
+            node->next->count = 0;
+        }
+        node = node->next;
+    }
+    for (i = 0; i < node->count; i++) {
+        if (node->uids[i] == uid)
+            return 0x80020198;
+    }
+    node->uids[node->count] = uid;
+    node->count++;
+    g_threadmanInfo.unk58C = 1;
+    g_threadmanInfo.nextThread = NULL;
+    return 0;
+}
 
 void func_0000F034(SceThread *thread) {
     u32 prio = thread->currentPriority;
