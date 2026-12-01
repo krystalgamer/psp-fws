@@ -1018,7 +1018,23 @@ void func_000F0F90(void) {
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F0FCC);
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F1064);
+s16 func_000F1064(u16 arg0) {
+    u16 sp2;
+    sp2 = arg0;
+    if ((s16) sp2 < D_00177EA6) {
+        sp2 += 1;
+loop_2:
+        if ((s16) sp2 >= D_00177EA6) {
+        } else if (M2C_AT((((s16) sp2 * 2) + (u8 *) &D_00177EA0), s16, 0xA) != -1) {
+        } else {
+            sp2 += 1;
+            goto loop_2;
+        }
+    } else {
+        sp2 = (u16) D_00177EA6;
+    }
+    return (s16) sp2;
+}
 
 void func_000F1120(s16 arg0) {
     s32 sp4;
@@ -1084,7 +1100,32 @@ INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F3768);
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F3C08);
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F3D48);
+void func_000F3D48(void) {
+    s16 sp0;
+    u16 sp2;
+
+    sp0 = 0;
+    sp2 = 0;
+    do {
+        if (func_000F5210((s16) (*((u8 *) &D_001765E4 + sp0) << 8)) != 0) {
+            sp0 = (u16) sp0 + 1;
+            sp2 += 1;
+        }
+        sp0 = (u16) sp0 + 1;
+        sp2 += 1;
+    } while ((s16) sp2 < 0x64);
+    if ((s16) sp2 >= 0x65) {
+        sp0 = (u16) sp0 - 1;
+        *((u8 *) &D_001765E3 + sp0) = 0x20;
+    }
+    D_00176142 = (u16) sp0;
+    D_00176C78 = (u8) D_00176142;
+    D_0017664E |= 0x400;
+    D_00176CE7 = 0;
+    if (D_0017618A != 0) {
+        M2C_AT(((D_0017618A * 0xC) + (u8 *) &D_00177550), s16, 0xC) = (s16) (M2C_AT(((D_0017618A * 0xC) + (u8 *) &D_00177550), u16, 0xC) | 0x400);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F3EAC);
 
@@ -1143,7 +1184,17 @@ INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F5290);
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F52F0);
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F5380);
+s32 func_000F5380(u8 arg0, u8 arg1) {
+    s32 sp4;
+    if ((arg1 == 0xDE) && (func_000F5420(arg0) != 0)) {
+        sp4 = 1;
+    } else if ((arg1 != 0xDE) && (arg1 != 0xDF)) {
+        sp4 = 0;
+    } else {
+        sp4 = func_000F548C(arg0);
+    }
+    return sp4;
+}
 
 s32 func_000F5420(u8 arg0) {
     s32 sp4;
@@ -1246,7 +1297,20 @@ s32 func_000F5F80(void *arg0) {
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F6018);
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F6114);
+M2C_UNK func_000F6114(s32 arg0, s16 arg1, s32 arg2) {
+    s16 spC;
+    while (D_001781DE < D_001781DC) {
+        spC = func_000F6580(arg0, arg1, (M2C_UNK *) ((D_001781DE * 0x78) + (u8 *) &D_001781E4), arg2);
+        if (spC == 1) {
+            return 1;
+        }
+        if (D_001781DE == (D_001781DC - 1)) {
+            break;
+        }
+        D_001781DE = (u16) D_001781DE + 1;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F6208);
 
@@ -1285,7 +1349,23 @@ s16 func_000F6464(s32 arg0) {
     return (s16) sp4;
 }
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F64A0);
+s32 func_000F64A0(u8 *arg0, u8 *arg1, s16 arg2, s16 arg3) {
+    s16 spC;
+    for (spC = 0; ; spC++) {
+        if (spC >= arg2) {
+            break;
+        }
+        if (spC >= arg3) {
+            return 1;
+        }
+        if (*arg0 != *arg1) {
+            return (s16) (*arg0 - *arg1);
+        }
+        arg0 += 1;
+        arg1 += 1;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F6580);
 
@@ -1392,7 +1472,9 @@ INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F9B08);
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F9C60);
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000FA42C);
+void func_000FA42C(void) {
+    *((u8 *) &D_001760D2 + D_00176314) = D_00176318;
+}
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000FA464);
 
@@ -1623,7 +1705,23 @@ s32 func_001005CC(void *arg0) {
     return sp8;
 }
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_00100620);
+u8 func_00100620(s32 arg0, u32 arg1) {
+    u32 sp8;
+    u8 spC;
+    s32 sp10;
+    sp8 = 0;
+    spC = 0;
+    while (sp8 < arg1) {
+        sp10 = func_001006C0(arg0, sp8);
+        if (sp10 == 1) {
+            sp8 += 2;
+        } else {
+            sp8 += 1;
+        }
+        spC += 1;
+    }
+    return spC;
+}
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_001006C0);
 
