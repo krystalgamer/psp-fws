@@ -1216,7 +1216,35 @@ INCLUDE_ASM("nonmatchings/umd9660", func_000037EC);
 
 INCLUDE_ASM("nonmatchings/umd9660", func_000039E8);
 
-INCLUDE_ASM("nonmatchings/umd9660", func_00003B9C);
+s32 func_00003B9C(SceUmd9660Drive *drive, u32 len) {
+    SceUmdDrive *umd;
+    s32 ret;
+    s32 alarm;
+
+    if (drive == NULL || len == 0) {
+        return 0x80010016;
+    }
+    umd = drive->umdDrive;
+    if (sceKernelDipswAll() & 0x10000) {
+        return 0;
+    }
+    alarm = sceUmdManSetAlarm(10000000);
+    sceUmdMan_driver_43AA300A();
+    for (;;) {
+        ret = 0x8001006E;
+        if (sceUmdManGetCommandTimerFlag() == 1) {
+            break;
+        }
+        ret = sceUmdExecSetLockLengthCmd(umd, len);
+        if (ret == 0) {
+            break;
+        }
+        sceUmdExecReqSenseCmd(umd, umd->sense, 0x12);
+    }
+    sceUmdManCancelAlarm(alarm);
+    sceUmdMan_driver_10089E13();
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/umd9660", func_00003C88);
 
@@ -1235,9 +1263,45 @@ INCLUDE_ASM("nonmatchings/umd9660", func_000038A4);
 INCLUDE_ASM("nonmatchings/umd9660", func_000038C8);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/umd9660", func_00003A68);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_00003A68(SceUmd9660Drive *drive, u32 len) {
+    SceUmdDrive *umd;
+    s32 ret;
+    s32 alarm;
 
+    if (drive == NULL || len == 0) {
+        return 0x80010016;
+    }
+    umd = drive->umdDrive;
+    if (sceAtaIsDvdDrive() != 0) {
+        return 0;
+    }
+    alarm = sceUmdManSetAlarm(10000000);
+    for (;;) {
+        ret = 0x8001006E;
+        if (sceUmdManGetCommandTimerFlag() == 1) {
+            break;
+        }
+        ret = sceUmdExecSetLockLengthCmd(umd, len);
+        if (ret == 0) {
+            break;
+        }
+        if (ret == 0x80211020) {
+            ret = 0x80210001;
+            break;
+        }
+        sceUmdExecReqSenseCmd(umd, umd->sense, 0x12);
+    }
+    sceUmdManCancelAlarm(alarm);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/umd9660", func_00003A68);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/umd9660", func_00003B5C);
 #endif
 
@@ -1310,7 +1374,31 @@ end:
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/umd9660", func_000038F0);
+s32 func_000038F0(SceUmd9660Drive *drive, u32 len) {
+    SceUmdDrive *umd;
+    s32 ret;
+
+    ret = 0x80010016;
+    if (drive == NULL || len == 0) {
+        goto end;
+    }
+    if (len >= 120) {
+        len = 100;
+    }
+    umd = drive->umdDrive;
+    ret = 0;
+    if (!(sceKernelDipswAll() & 0x10000)) {
+        for (;;) {
+            ret = sceUmdExecSetLockLengthCmd(umd, len);
+            if (ret == 0) {
+                break;
+            }
+            sceUmdExecReqSenseCmd(umd, umd->sense, 0x12);
+        }
+    }
+end:
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 103
@@ -2137,7 +2225,24 @@ void func_000046C4(void) {
 }
 #endif
 
+#if FW_VERSION < 201
+SceUmd9660File *func_000042A0(s32 num, s32 *err) {
+    s32 i;
+
+    if ((u32)(num - 1) >= 8) {
+        *err = 0x80010016;
+        return NULL;
+    }
+    for (i = 0; i < 8; i++) {
+        D_00007000[i].drive = g_umd9660Drives;
+        D_00007000[i].state = 1;
+        D_00007000[i].iob = NULL;
+    }
+    return D_00007000;
+}
+#else
 INCLUDE_ASM("nonmatchings/umd9660", func_000042A0);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/umd9660", func_00003D24);
@@ -2612,11 +2717,23 @@ s32 sceUmd9660_driver_44EF600C(void) {
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/umd9660", func_00005420);
+u32 func_00005420(u32 lbn) {
+    s32 off;
+
+    if ((u32)D_000083AC < lbn) {
+        off = lbn - D_000083AC - 1;
+        return D_000083D0 + off;
+    }
+    return D_000083C0 + lbn;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/umd9660", func_00005498);
+s32 func_00005498(void) {
+    SceUmdLbnParam param;
+
+    return sceUmd9660ReadPvd4DVD("umd0:", &param);
+}
 #endif
 
 #if FW_VERSION == 271

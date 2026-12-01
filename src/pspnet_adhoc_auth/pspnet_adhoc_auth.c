@@ -184,7 +184,7 @@ INCLUDE_RODATA("nonmatchings/pspnet_adhoc_auth", D_0000491C);
 INCLUDE_RODATA("nonmatchings/pspnet_adhoc_auth", D_00004954);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 int _sce_pspnet_adhoc_prp_start(const char *ifname, int prio, int stack, int *params, int maxpeers, const unsigned char *key)
 {
 	int ret;
