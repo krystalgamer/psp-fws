@@ -110,6 +110,7 @@ public:
     int UpdateState();
     int GetChild(int) const;
     int DestroyWidget();
+    int LookAt(paf::PhWidget *target, vec4 const &offset, paf::PhWidget *up, vec4 const &upOffset);
     int GetStyle(int, int&);
     int SetStyle(int, int);
     int SetStyle(int, vec4 const&);

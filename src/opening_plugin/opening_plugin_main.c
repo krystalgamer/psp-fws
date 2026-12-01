@@ -70,9 +70,20 @@ INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_00003ECC);
 INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_000013E0);
 
 INCLUDE_RODATA("nonmatchings/opening_plugin_main", D_000013E4);
+#else
+// symbol: func_00000258
+
+void func_00000258(paf::PhModel *model) {
+    char name[0x40];
+
+    sce_paf_private_snprintf(name, sizeof(name), "mdl_%02d", ++D_000017E0);
+    func_000001D0(model, name);
+}
 #endif
 
+#if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000258);
+#endif
 
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_000002AC);
 
@@ -96,7 +107,20 @@ INCLUDE_ASM("nonmatchings/opening_plugin_main", func_000006D0);
 
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_000006F8);
 
+#if FW_VERSION == 100
+// symbol: func_00000720
+void func_00000720(void) {
+    D_00001780 = (D_00001780 & ~0x20) | 0x100;
+    D_00001774->DestroyWidget();
+    D_00001774 = NULL;
+    if (D_0000177C != 0) {
+        ((void (*)(s32)) D_0000177C)(1);
+        D_0000177C = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000720);
+#endif
 
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000888);
@@ -193,7 +217,25 @@ void func_00000790(void) {
 }
 #endif
 
+#if FW_VERSION == 100
+// symbol: func_000007D8
+
+void func_000007D8(void) {
+    paf::View *view;
+    OpeningIface *iface;
+
+    view = (paf::View *) paf::View::Find(D_00001468);
+    if (view != NULL) {
+        iface = (OpeningIface *) view->GetInterface(1);
+        if (iface != NULL) {
+            iface->unk24(1, 0.0f);
+            iface->unk30(0, 0.0f);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_000007D8);
+#endif
 
 #if FW_VERSION < 201
 // symbol: func_00000840
@@ -391,6 +433,7 @@ INCLUDE_ASM("nonmatchings/opening_plugin_main", func_0000093C);
 
 #if FW_VERSION < 201
 // symbol: func_00000988
+
 void func_00000988(void) {
     paf::View *view;
     OpeningIface *iface;
