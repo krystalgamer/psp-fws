@@ -41,10 +41,18 @@ typedef struct {
     s32 unkAC;
     u8 padB0[0x14];
     s32 unkC4;
+#if FW_VERSION == 100
     u8 padC8[0x24];
     u16 *vram;
     s32 unkF0;
-} SceImposeState; /* 1.00 layout (pointer D_00018648), partial */
+#elif FW_VERSION < 150
+    u8 padC8[0x34];
+    u16 *vram; /* 0xFC */
+#elif FW_VERSION < 201
+    u8 padC8[0x4C];
+    u16 *vram; /* 0x114 */
+#endif
+} SceImposeState; /* pointer D_00018648; offsets checked in 1.00, evf..fplMem/stride/vram also 1.02-1.52 */
 #define G_IMPOSE ((SceImposeState *)D_00018648)
 
 extern s32 D_0000F334;
