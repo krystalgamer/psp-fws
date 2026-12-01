@@ -409,7 +409,8 @@ typedef struct SceMbx {
 struct SceThreadContext;
 /* saved state of the syscall the thread is in (partial) */
 typedef struct SceThreadSyscallFrame {
-    u8 unk0[0xC];
+    u8 unk0[0x8];
+    u8 *sp; /* 0x08: user stack pointer */
     void *ra; /* 0x0C: user return address */
     u8 unk10[0x18 - 0x10];
     s32 unk18; /* 0x18 */

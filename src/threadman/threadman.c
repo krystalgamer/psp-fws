@@ -8058,7 +8058,34 @@ s32 sceKernelCheckThreadKernelStack(void) {
     return func_000124A0();
 }
 
-INCLUDE_ASM("nonmatchings/threadman", sceKernelCheckThreadStack);
+s32 sceKernelCheckThreadStack(void)
+{
+    SceThread *thread = g_threadmanInfo.currentThread;
+    void *ra = getRa();
+    u32 oldK1 = shiftK1Noreorder();
+    u8 *sp;
+    s32 size;
+
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0;
+    }
+    if (g_threadmanInfo.logHandler != NULL)
+        g_threadmanInfo.logHandler(0x20, ra, 0);
+    if ((s32)thread->attr >= 0) {
+        setK1(oldK1);
+        return func_000124A0();
+    }
+    sp = thread->unk100->sp;
+    size = sp - (u8 *)thread->stack;
+    if (size < 64) {
+        sceKernelCpuSuspendIntr();
+        func_0000F50C(thread, 0, (s32)sp);
+        func_000007F4(1, 1);
+    }
+    setK1(oldK1);
+    return size;
+}
 
 void func_000126C4(SceThread *thread, SceKernelSysClock *out) {
     u64 clocks = ((u64)thread->runClocksHi << 32) + thread->runClocksLow;
