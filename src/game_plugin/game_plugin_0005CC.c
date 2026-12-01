@@ -585,7 +585,31 @@ VStr &VStr::Assign(const char *s, s32 n) {
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000FE4);
 
-INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00001000);
+void VMap::Clear() {
+    VMapNode *n = First();
+
+    while (n != NULL) {
+        if (n->left != NULL) {
+            n = n->left;
+        } else if (n->right != NULL) {
+            n = n->right;
+        } else {
+            VMapNode *p = n->parent;
+            if (p != NULL) {
+                if (p->left == n) {
+                    p->left = NULL;
+                } else {
+                    p->right = NULL;
+                }
+            }
+            n->kv.~VMapPair();
+            sce_paf_private_free2(n);
+            n = p;
+        }
+    }
+    this->root = NULL;
+    this->count = 0;
+}
 
 void *func_000010AC(void **arg0) {
     void *temp_v0;
