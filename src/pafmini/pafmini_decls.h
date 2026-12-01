@@ -3193,6 +3193,7 @@ public:
     s32 IsInherit(char const*) const;
     s32 WidgetType();
     s32 HandleFocusSwitchEvent(paf::PhEvent*);
+    int HandleFocusOutEvent(paf::PhEvent*);
 };
 }
 namespace paf {
@@ -3216,12 +3217,14 @@ public:
     int KillTimerCB(int);
     int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
     void SetDeleteCB(void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
+    int HandleFocusOutEvent(paf::PhEvent*);
 };
 }
 namespace paf {
 class PhIPAddr {
 public:
     s32 WidgetType();
+    int GetValue(unsigned char*, int);
 };
 }
 namespace paf {
@@ -3459,7 +3462,9 @@ public:
     s32 itemCount;                              /* 0x334 */
     s32 focusIndex;                             /* 0x338 */
     s32 unk33C;
-    u8 unk340[0x34C - 0x340];
+    s32 unk340;
+    s32 unk344;
+    s32 unk348;
     float unk34C;
     u8 unk350[0x390 - 0x350 + PAF_XMLIST_P10];
     PafListNode<paf::PhXmItem *> *items;        /* 0x390 (1.00): list sentinel */
@@ -3467,6 +3472,7 @@ public:
     u8 unk3A9;
     u8 unk3AA[0x3AC - 0x3AA];
     float labelOffset;                          /* 0x3AC (1.00) */
+    s32 unk3B0;
     paf::PhXmItem *GetItemWidget(int);
     void PlayerStart(float, float, vec4 const&);
     int ItemIndex(int i) const { i -= unk33C - focusIndex; return (i < 0 || i >= itemCount) ? -1 : i; }
@@ -3477,6 +3483,15 @@ public:
     void SetTextAlpha(int, float, float, float);
     void SetInfoImageAlpha(float, float, float);
     void CloseOff(int, float, float);
+    void ProgressLineSet(int, float, float, float);
+    void SetValueLabelAlpha(float, float, float);
+    void UpdateItem(int);
+    void ItemScale(int, vec4 const&, float, float);
+    void SetOtherItemAlpha(float, float, float);
+    void SetOtherLabelAlpha(float, float, float);
+    void FocusOut(float);
+    void SetItemAlpha(float, float, float);
+    void SelectIn(float, float, float);
 };
 }
 namespace paf {
@@ -4191,8 +4206,13 @@ struct PhXmList {
     s32 unk330;
     u8 pad334[0x8];
     s32 unk33C;
-    u8 pad340[0x69];
+    s32 unk340;
+    s32 unk344;
+    s32 unk348;
+    u8 pad34C[0x5D];
     u8 unk3A9;
+    u8 pad3AA[0x6];
+    s32 unk3B0;
 };
 struct SurfaceBase {
     void *vptr;
@@ -4565,6 +4585,7 @@ void InputDevice_PspPad_SetAnalogHandler(s32 arg0);
 void InputDevice_PspPad_SetDigitalHandler(s32 arg0);
 void InputDevice_PspPad_Unlock(void);
 s32 Job_isCanceled(struct Unk_scePaf_75062BCF_0 *arg0);
+int PAF_Resource_DOMGetNodeChildByID(s32, s32, char const *, s32 *);
 M2C_UNK PAF_Resource_DOMGetNodeFirstChild(s32, s32);
 int PAF_Resource_DOMGetNodeNext(s32, s32 *);
 int PAF_Resource_DOMGetNodeTable(s32, s32, s32 *);
@@ -6030,6 +6051,11 @@ s32 func_0006AED4(void* arg0, void* arg1);
 void func_0006AF84(void);
 void func_0006AF8C(void);
 void func_0006B1C0(void *);
+void func_0006B418(void *, vec4 const &, float, float);
+void func_0006B448(void *, vec4 const &, float, float);
+void func_0006B478(void *, vec4 const &, float, float);
+void func_0006B4A8(void *, vec4 const &, float, float);
+void func_0006B578(void *, float, float, float);
 void func_0006B5C4(void *, float, float, float);
 void func_0006BBD4(void *, float, float);
 void func_0006BC30(void *, float, float);
@@ -6091,6 +6117,7 @@ void func_00070C04(s32 arg0, s32 arg1, s32 arg2);
 s32 func_00070C30(s32 arg0, s32 arg1);
 s32 func_00070C5C(void);
 s32 func_0007136C(void *arg0, s32 arg1, s32 arg2);
+void func_000719FC(void *, int, int, int);
 void func_00071BF0(void);
 s32 func_00071BF8(struct Unk_func_00071BF8_0 *arg0, s32 arg1, float arg2, float arg3, s32 arg4, void* arg5);
 void ***func_00071E74(void ***arg0, struct Unk_func_00071E74_1 *arg1, void **arg2);
@@ -6104,7 +6131,7 @@ s32 func_00073454(s32);
 #endif
 void func_00073494(void *arg0);
 M2C_UNK func_00073A14(s32, M2C_UNK);
-void func_00074754(void *arg0);
+void func_00074754(void *);
 s32 func_000747C0(s32, s32);
 void func_00074830(struct Unk_func_00074830_0 *arg0);
 M2C_UNK func_0007499C(s32);
@@ -6249,12 +6276,13 @@ void func_00082BE8(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 void func_00082D88(void *arg0, void *arg1, s32 arg2, void *arg3);
 #endif
 void func_00082E04(void *);
-void func_00082EBC(void);
+void func_00082EBC(s32 arg0, float a, float b, float c);
 #if FW_VERSION == 100
 void func_00083510(void *arg0, void *arg1, s32 arg2, void *arg3);
 #endif
 M2C_UNK func_00084464(M2C_UNK, M2C_UNK);
 void func_000844BC(void);
+void func_00085AE8(void *, vec4 const &, float, float);
 s32 func_000861E4(void *arg0, s32 arg1);
 void func_00086344(void *arg0);
 s32 func_00087FF4(s32, s32);
@@ -7166,13 +7194,15 @@ M2C_UNK sce_paf_private_memcpy(...);
 void *sce_paf_private_memmove(void *dst, const void *src, s32 n);
 M2C_UNK sce_paf_private_memset(...);
 void sce_paf_private_mtrim(void);
+int sce_paf_private_printf(const char *, ...);
 void sce_paf_private_qsort(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 M2C_UNK sce_paf_private_rand(...);
 M2C_UNK sce_paf_private_sinf(...);
+int sce_paf_private_sprintf(char *, const char *, ...);
 M2C_UNK sce_paf_private_sqrtf(...);
 void sce_paf_private_srand(s32 arg0);
 char *sce_paf_private_strchr(const char *s, int c);
-M2C_UNK sce_paf_private_strcpy(...);
+char *sce_paf_private_strcpy(char *, const char *);
 M2C_UNK sce_paf_private_strlen(...);
 M2C_UNK sce_paf_private_strncpy(...);
 char *sce_paf_private_strrchr(const char *s, char c);
@@ -7183,7 +7213,7 @@ s32 send_commandf(void);
 s32 send_commandi(s32, s32);
 void sinf(void);
 void sqrtf(void);
-void strcpy(void);
+char *strcpy(char *, const char *);
 void strlen(void);
 void strncpy(void);
 s32 zlibCompileFlags(void);

@@ -112,7 +112,22 @@ done:
     return 0;
 }
 
+#if FW_VERSION < 200
+int paf::PhButton::HandleFocusOutEvent(paf::PhEvent *e) {
+    s8 state = *(s8 *) ((u8 *) this + 0x330);
+
+    if (state == 1) {
+        ((paf::PhHandler *) this)->DoCallBack(0x80005, e);
+    } else if (state == 2) {
+        ((paf::PhHandler *) this)->DoCallBack(0x80006, e);
+    }
+    ((paf::PhWidget *) this)->SetStyle(2, 0xD, false);
+    ((paf::PhHandler *) this)->KillTimerCB(0x1000009);
+    return ((paf::PhHandler *) this)->paf::PhHandler::HandleFocusOutEvent(e);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf8PhButton19HandleFocusOutEventEPNS_7PhEventE);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf8PhButton8SetFocusEPNS_7PhEventEb);
 
@@ -958,7 +973,23 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E1E30);
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf8PhIPAddr8SetValueEPh);
 
+#if FW_VERSION < 270
+int paf::PhIPAddr::GetValue(unsigned char *buf, int size) {
+    char str[16];
+    int len;
+
+    func_00088810(this);
+    len = sce_paf_private_sprintf(str, "%u.%u.%u.%u", *(s32 *) ((u8 *) this + 0x338), *(s32 *) ((u8 *) this + 0x33C),
+                                  *(s32 *) ((u8 *) this + 0x340), *(s32 *) ((u8 *) this + 0x344));
+    if (len <= 0 || len >= size) {
+        return -1;
+    }
+    sce_paf_private_strcpy((char *) buf, str);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf8PhIPAddr8GetValueEPhi);
+#endif
 
 #if FW_VERSION >= 271 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf8PhIPAddr15SetShadowRenderEPNS_9PhSRenderE);

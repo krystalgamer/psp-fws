@@ -80,7 +80,8 @@ public:
     PAF_VSLOT(08); PAF_VSLOT(09); PAF_VSLOT(0A); PAF_VSLOT(0B); PAF_VSLOT(0C); PAF_VSLOT(0D);
     PAF_VSLOT(0E); PAF_VSLOT(0F); PAF_VSLOT(10); PAF_VSLOT(11); PAF_VSLOT(12); PAF_VSLOT(13);
     PAF_VSLOT(14); PAF_VSLOT(15); PAF_VSLOT(16); PAF_VSLOT(17); PAF_VSLOT(18); PAF_VSLOT(19);
-    PAF_VSLOT(1A); PAF_VSLOT(1B); PAF_VSLOT(1C); PAF_VSLOT(1D); PAF_VSLOT(1E);
+    PAF_VSLOT(1A); PAF_VSLOT(1B); PAF_VSLOT(1C); PAF_VSLOT(1D);
+    virtual int SetStyle(int, int, bool);                  /* +0x78 */
     virtual int SetStyle(int id, int style, int value);    /* +0x7C (name guessed) */
     PAF_VSLOT(20); PAF_VSLOT(21); PAF_VSLOT(22); PAF_VSLOT(23); PAF_VSLOT(24); PAF_VSLOT(25);
     PAF_VSLOT(26); PAF_VSLOT(27); PAF_VSLOT(28); PAF_VSLOT(29);
@@ -108,7 +109,6 @@ public:
     int SetStyle(int, float);
     int SetStyle(int, bool);
     int GetStyle(int, float&);
-    int SetStyle(int, int, bool);
     void RegistChild(paf::PhWidget*);
     int HandleFocusInEvent(paf::PhEvent*);
     void DrawThis();
@@ -121,6 +121,7 @@ public:
     int GetStyle(int, int, vec4&);
     void SetPos_ontimer(vec4 const&, paf::PhWidget*);
     vec4 GetPos(paf::PhWidget*, vec4 const&);
+    void ShowFade(float, bool, int);
 };
 
 class View {
@@ -169,6 +170,7 @@ public:
     u8 unk54[0x1CC - 0x54];
     s32 drawPriority;               /* 0x1CC (1.00), 0x1D0 (1.50) */
     static void Unload(paf::View*, void (*)(char const*));
+    void PlayAnimSequence(paf::PhWidget*, char const*);
 };
 
 class SurfacePool {

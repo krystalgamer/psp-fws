@@ -1029,8 +1029,8 @@ INCLUDE_ASM("nonmatchings/pafmini", strcpy);
 #endif
 
 #if FW_VERSION == 282
-void strcpy(void) {
-    sce_paf_private_strcpy();
+char *strcpy(char *dst, const char *src) {
+    return sce_paf_private_strcpy(dst, src);
 }
 #endif
 
@@ -1691,7 +1691,25 @@ void func_00005E10(s32 arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
+#if FW_VERSION < 201
+void paf::View::PlayAnimSequence(paf::PhWidget *widget, char const *name) {
+    s32 table;
+    s32 node;
+    s32 res = resource;
+
+    if (res == 0) {
+        return;
+    }
+    if (PAF_Resource_DOMGetNodeTable(res, 0x900, &table) != 0
+        || PAF_Resource_DOMGetNodeChildByID(resource, table, name, &node) != 0) {
+        sce_paf_private_printf("Error: unknown anim element - %s \n", name);
+        return;
+    }
+    func_00005D80((s32) this, (s32) widget, node);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View16PlayAnimSequenceEPNS_8PhWidgetEPKc);
+#endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View16StopAnimSequenceEPNS_8PhWidgetE);
