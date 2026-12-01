@@ -1479,7 +1479,9 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0000099C);
 
 INCLUDE_ASM("nonmatchings/vshmain", func_000009A4);
 
-INCLUDE_ASM("nonmatchings/vshmain", func_000009C4);
+void func_000009C4(void) {
+
+}
 
 INCLUDE_ASM("nonmatchings/vshmain", func_000009CC);
 
@@ -12791,7 +12793,9 @@ s32 func_00014DF4(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain", func_0001766C);
+s32 func_0001766C(void) {
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 103
