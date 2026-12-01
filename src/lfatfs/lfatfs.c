@@ -4103,7 +4103,9 @@ void func_00009034(void) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/lfatfs", func_00008C58);
+void func_00008C58(void)
+{
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
