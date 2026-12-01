@@ -6444,9 +6444,76 @@ s32 func_0000F264(void) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/threadman", sceKernelAllocateKTLS);
+#if FW_VERSION < 150
+s32 sceKernelAllocateKTLS(s32 size, void (*destructor)(void *block, void *arg), void *arg)
+{
+    void *ra = getRa();
+    u32 oldK1;
+    s32 intr;
+    s32 i;
 
+    if (sceKernelIsIntrContext())
+        return 0x80020064;
+    oldK1 = shiftK1();
+    intr = sceKernelCpuSuspendIntr();
+    for (i = 0; i < 16; i++) {
+        SceKTLSSlot *slot = &g_threadmanInfo.ktls[i];
+        if (slot->used == 0) {
+            slot->used = 1;
+            slot->size = size;
+            slot->destructor = destructor;
+            slot->arg = arg;
+            slot->count = 0;
+            if (g_threadmanInfo.logHandler != NULL)
+                g_threadmanInfo.logHandler(0x8C, ra, 4, size, destructor, arg, i);
+            sceKernelCpuResumeIntr(intr);
+            setK1(oldK1);
+            return i;
+        }
+    }
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return 0x800201C1;
+}
+#else
+INCLUDE_ASM("nonmatchings/threadman", sceKernelAllocateKTLS);
+#endif
+
+#if FW_VERSION < 150
+s32 sceKernelFreeKTLS(s32 id)
+{
+    void *ra = getRa();
+    u32 oldK1;
+    s32 intr;
+    SceKTLSSlot *slot;
+
+    if (sceKernelIsIntrContext())
+        return 0x80020064;
+    if ((u32)id >= 16)
+        return 0x800201C0;
+    oldK1 = shiftK1Noreorder();
+    intr = sceKernelCpuSuspendIntr();
+    if (g_threadmanInfo.logHandler != NULL)
+        g_threadmanInfo.logHandler(0x8D, ra, 1, id);
+    slot = &g_threadmanInfo.ktls[id];
+    if (slot->used == 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800201C0;
+    }
+    if (slot->count != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800201C2;
+    }
+    slot->used = 0;
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/threadman", sceKernelFreeKTLS);
+#endif
 
 INCLUDE_ASM("nonmatchings/threadman", sceKernelGetThreadKTLS);
 

@@ -505,9 +505,9 @@ typedef s32 (*SceThreadmanLogHandler)(s32 id, void *ra, s32 nargs, ...);
 /* block of UIDs to delete later (cleaner thread), 0x28 bytes */
 /* kernel TLS slot, 0x14 bytes */
 typedef struct SceKTLSSlot {
-    u32 unk0;
+    s32 used;
     s32 count; /* 0x04: threads holding a block */
-    u32 unk8;
+    s32 size; /* 0x08 */
     void (*destructor)(void *block, void *arg); /* 0x0C */
     void *arg; /* 0x10 */
 } SceKTLSSlot;
