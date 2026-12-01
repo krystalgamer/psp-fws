@@ -62,6 +62,25 @@ namespace vsh {
 #endif
 
 #ifdef __cplusplus
+extern "C++" {
+namespace paf {
+class MiconPointee {
+public:
+    void AddRef();
+};
+/* paf's smart pointer for MiconPointee-derived resources (layout from its AddRef/ctor) */
+template <class T> class MiconRCPtr {
+public:
+    MiconRCPtr(T *p = 0);
+    void AddRef();
+
+    T *ptr;
+};
+}
+}
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_00021038 is data (vptr = label - 8 + 8) */
 class Class_00021038 {
 public:
@@ -466,6 +485,18 @@ struct D_00023028_s {
 #define LAYOUT_271_P72 (72)
 #else
 #define LAYOUT_271_P72 0
+#endif
+
+#ifdef __cplusplus
+/* a paf::MiconPointee-derived resource held by paf::MiconRCPtr (real class unknown; AddRef func_00005B94) */
+class Mp_00005B94 : public paf::MiconPointee {
+};
+#endif
+
+#ifdef __cplusplus
+/* a paf::MiconPointee-derived resource held by paf::MiconRCPtr (real class unknown; AddRef func_00005BC4) */
+class Mp_00005BC4 : public paf::MiconPointee {
+};
 #endif
 
 #ifdef __cplusplus
@@ -1154,6 +1185,9 @@ typedef struct Class_00022B58 Class_00022B58;
 typedef struct Class_00022B58_2 Class_00022B58_2;
 typedef struct Class_00023078 Class_00023078;
 typedef struct MessageDialog MessageDialog;
+typedef struct MiconPointee MiconPointee;
+typedef struct Mp_00005B94 Mp_00005B94;
+typedef struct Mp_00005BC4 Mp_00005BC4;
 typedef struct PhAppear PhAppear;
 typedef struct PhHandler PhHandler;
 typedef struct PhSRender PhSRender;
@@ -1304,6 +1338,15 @@ struct Class_00023078 {
     s32 unkC;
 };
 struct MessageDialog {
+    void *vptr;
+};
+struct MiconPointee {
+    void *vptr;
+};
+struct Mp_00005B94 {
+    void *vptr;
+};
+struct Mp_00005BC4 {
     void *vptr;
 };
 struct PhAppear {
