@@ -9331,9 +9331,39 @@ INCLUDE_RODATA("nonmatchings/umdman", D_000100BC);
 
 INCLUDE_RODATA("nonmatchings/umdman", D_000100DC);
 
-INCLUDE_ASM("nonmatchings/umdman", func_0000A938);
+s32 func_0000A938(void) {
+    s32 intr;
+    s32 ret;
 
-INCLUDE_ASM("nonmatchings/umdman", func_0000A9F0);
+    intr = sceKernelCpuSuspendIntr();
+    ret = sceKernelDisableSubIntr(4, 0x18);
+    if (ret < 0) {
+        Kprintf(&D_0000FF9C, &D_0000FDB0, "_sceUmdManGpioIntrStop", ret);
+    }
+    ret = sceKernelDisableSubIntr(4, 0x1A);
+    if (ret < 0) {
+        Kprintf(&D_0000FF9C, &D_0000FDB0, "_sceUmdManGpioIntrStop", ret);
+    }
+    sceKernelCpuResumeIntr(intr);
+    return ret;
+}
+
+s32 func_0000A9F0(void) {
+    s32 intr;
+    s32 ret;
+
+    intr = sceKernelCpuSuspendIntr();
+    ret = sceKernelReleaseSubIntrHandler(4, 0x18);
+    if (ret < 0) {
+        Kprintf(&D_00010140, &D_0000FDB0, &D_00010128, ret);
+    }
+    ret = sceKernelReleaseSubIntrHandler(4, 0x1A);
+    if (ret < 0) {
+        Kprintf(&D_00010140, &D_0000FDB0, &D_00010128, ret);
+    }
+    sceKernelCpuResumeIntr(intr);
+    return ret;
+}
 
 void func_0000AAA8(s32 arg0) {
     func_00007AF0(~arg0 & 0xFFFF);
@@ -10141,7 +10171,21 @@ s32 func_0000BCF4(void) {
     return D_00019B40;
 }
 
-INCLUDE_ASM("nonmatchings/umdman", func_0000BD00);
+s32 func_0000BD00(void) {
+    s32 thid;
+
+    D_00019B58 = 0xD;
+    if (sceAtaIsDvdDrive() == 0)
+        return 0;
+    thid = sceKernelCreateThread("SceUmdManDvd", func_0000C000, D_00019B58, 0x800, 0x200001, NULL);
+    if (thid < 0) {
+        Kprintf(&D_00010294, &D_00010288, &D_000102C8, thid);
+        return thid;
+    }
+    D_00019B54 = thid;
+    sceKernelStartThread(thid, 0, NULL);
+    return 0;
+}
 
 s32 func_0000BDB8(s32 *info) {
     if (info == NULL)

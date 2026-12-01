@@ -230,6 +230,11 @@ extern char D_000100BC[]; /* "_sceUmdManEnableLeptonAliveIntr" */
 #endif
 extern s32 D_00010128;
 extern s32 D_00010140;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern s32 D_00010288; /* "umdman: " */
+extern s32 D_00010294; /* "%sERROR: %s: cannot create thread for DVD: 0x%x\n" */
+extern s32 D_000102C8; /* function name */
+#endif
 extern s32 D_000109C0;
 extern s32 D_00010AC0;
 extern s32 D_00010B80;
@@ -543,6 +548,9 @@ s32 func_00009F58(void);
 s32 func_00009FC4(void);
 s32 func_00009FE8(void);
 s32 func_00009FF4(s32 type, u32 a, u32 b, u32 c, u32 d, u8 *out);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_0000A024();
+#endif
 s32 func_0000A084(void);
 s32 func_0000A0B4(u32 addr0, u32 len0, u32 addr1, u32 len1, u32 addr2, u32 len2, u32 addr3, u32 len3);
 s32 func_0000A190(s32 arg0, s32 arg1, s32 arg2);
@@ -619,6 +627,9 @@ void func_0000BFD0(s32 arg0);
 s32 func_0000BFF0(u32 flag);
 #else
 s32 func_0000BFF0(void);
+#endif
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_0000C000();
 #endif
 s32 func_0000C004(void);
 void func_0000C010(s32 arg0);
