@@ -571,9 +571,33 @@ SceRegHive *regGetHive(s32 index) {
 fail:
     return NULL;
 }
+#endif
 
+#if FW_VERSION < 150
+s32 regCheckFiles(SceRegParam *param, const char *ireg, const char *dreg) {
+    u32 size;
+    s32 ret;
+
+    if ((ret = regStatFile("/registry", &size)) != 0) {
+        ret = 0x80082731;
+    } else {
+        if ((ret = regStatFile(ireg, &size)) != 0)
+            goto err;
+        if ((ret = regStatFile(dreg, &size)) != 0)
+            goto err;
+    }
+    return ret;
+err:
+    ret = 0x80082714;
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/registry", regCheckFiles);
-#else
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/registry", func_000009F8);
 
 SceRegHive *regGetHive(s32 index) {
