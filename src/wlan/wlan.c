@@ -1196,7 +1196,24 @@ s32 sceWlanGPSend(s32 arg0, void *buf, u32 size) {
     setK1(oldK1);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 271
+s32 sceWlanGPSend(s32 arg0, void *buf, u32 size) {
+    SceWlanSoftc *sc = D_000191B0;
+    s32 ret;
+    u32 oldK1 = shiftK1();
+
+    if (k1IsUserMode() && ((((u32)buf | size | ((u32)buf + size)) >> 31) ^ 1) == 0)
+        ret = 0x80410D13;
+    else
+        ret = func_00006278(sc, arg0, buf, size);
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/wlan", sceWlanGPSend);
 #endif
 
@@ -1556,7 +1573,18 @@ s32 func_00002BC8(void *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 260
+#if FW_VERSION >= 150 && FW_VERSION < 260
+s32 sceWlanSetWakeUp(void) {
+    s32 ret;
+    u32 oldK1 = shiftK1();
+
+    ret = 0x80000003;
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/wlan", sceWlanSetWakeUp);
 #endif
 
@@ -1575,11 +1603,20 @@ s32 sceWlanDrv_driver_40B0AA4A(void) {
     return ret;
 }
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/wlan", sceWlanDrv_driver_8D5F551B);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceWlanDrv_driver_8D5F551B(u32 val) {
+    SceWlanSoftc *sc = D_000191B0;
+
+    if (val & 0xFF000000)
+        return 0x80410D81;
+    M2C_FIELD(sc, u32 *, 0x2CC) = val;
+    return 0;
+}
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/wlan", sceWlanDrv_driver_8D5F551B);
+#else
 void func_00002C5C(void *ifh) {
     SceWlanSoftc *sc = sceNetGetIfhandleOpt(ifh);
     SceWlanMsg *msg = func_00008440(sc, sizeof(SceWlanMsg));
