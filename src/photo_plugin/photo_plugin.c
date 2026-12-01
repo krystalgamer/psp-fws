@@ -1042,7 +1042,9 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00003224);
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin", func_000030E0);
 
-INCLUDE_ASM("nonmatchings/photo_plugin", func_000032A4);
+void func_000032A4(void) {
+
+}
 #endif
 
 #if FW_VERSION == 100
@@ -1222,7 +1224,7 @@ VWStr &VWStr::Assign(const u16 *s, s32 n) {
     return *this;
 }
 
-#if FW_VERSION == 260 || FW_VERSION == 271 || FW_VERSION == 280 || FW_VERSION == 282 || FW_VERSION == 300 || FW_VERSION == 301 || FW_VERSION == 302 || FW_VERSION == 303 || FW_VERSION == 310 || FW_VERSION == 311 || FW_VERSION == 330 || FW_VERSION == 340 || FW_VERSION == 350 || FW_VERSION == 351 || FW_VERSION == 352
+#if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/photo_plugin", _ZN4VStr6AssignEPKci);
 #else
 VStr &VStr::Assign(const char *s, s32 n) {
