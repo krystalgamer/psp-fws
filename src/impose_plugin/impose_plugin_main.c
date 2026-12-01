@@ -1,5 +1,5 @@
 /* lang: c++ */
-/* cflags[100]: -O2 */
+/* cflags[100]: -O2 -fno-merge-constants */
 /* cflags[152]: -Os */
 /* cflags[150]: -Os */
 /* cflags[100,102,103]: -Os */
@@ -26,9 +26,21 @@ s32 module_stop(void) {
 }
 #endif
 
-#if FW_VERSION < 282 || FW_VERSION >= 350
+#if FW_VERSION < 201
+void func_0000015C(struct Unk_func_0000015C_0 *arg0) {
+    ImposeWidget *w = (ImposeWidget *) arg0;
+
+    w->unk1FE = 0;
+    w->unk1FF = 0;
+    w->UpdateCameras();
+}
+#endif
+
+#if (FW_VERSION >= 201 && FW_VERSION < 282) || FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_0000015C);
-#else
+#endif
+
+#if FW_VERSION >= 282 && FW_VERSION < 350
 void func_0000015C(struct Unk_func_0000015C_0 *arg0) {
     arg0->unk1FD = 0;
     arg0->unk1FE = 0;
@@ -36,9 +48,21 @@ void func_0000015C(struct Unk_func_0000015C_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION < 282 || FW_VERSION >= 350
+#if FW_VERSION < 201
+void func_00000180(struct Unk_func_00000180_0 *arg0) {
+    ImposeWidget *w = (ImposeWidget *) arg0;
+
+    w->unk1FE = 0;
+    w->unk1FF = 0;
+    w->UpdateCameras();
+}
+#endif
+
+#if (FW_VERSION >= 201 && FW_VERSION < 282) || FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000180);
-#else
+#endif
+
+#if FW_VERSION >= 282 && FW_VERSION < 350
 void func_00000180(struct Unk_func_00000180_0 *arg0) {
     arg0->unk1FD = 0;
     arg0->unk1FE = 0;
@@ -216,7 +240,16 @@ INCLUDE_ASM("nonmatchings/impose_plugin_main", func_000003BC);
 
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_000006B8);
 
+#if FW_VERSION < 350
+// symbol: func_0000073C
+
+void func_0000073C(paf::PhWidget *w) {
+    D_000014D0 = 0;
+    D_000014CC->PlayAnimSequence(w, D_000013EC);
+}
+#else
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_0000073C);
+#endif
 
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000770);
 
@@ -320,7 +353,19 @@ INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000A2C);
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000B5C);
 #endif
 
+#if FW_VERSION == 100
+// symbol: func_00000C04
+void func_00000C04(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
+    u32 pad[4];
+
+    sceCtrlReadBufferPositive(pad, 1);
+    if (!(pad[1] & 0x2000)) {
+        w->SetInterval(100, 33.3333f, func_00000C70, arg);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000C04);
+#endif
 
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000C70);
 
