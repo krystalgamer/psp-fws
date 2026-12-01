@@ -40,6 +40,8 @@ INCLUDE_ASM("nonmatchings/pafmini_020444", func_00040E70);
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_00040ED4);
 
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_00040F80);
+
+INCLUDE_ASM("nonmatchings/pafmini_020444", func_00040FCC);
 #endif
 
 INCLUDE_ASM("nonmatchings/pafmini_020444", png_get_PLTE);

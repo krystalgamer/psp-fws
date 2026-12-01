@@ -1427,6 +1427,8 @@ INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000E6BEC);
 
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000E6BF8);
 
+INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000E6C04);
+
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000E6C7C);
 
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000E6C88);
