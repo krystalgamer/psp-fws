@@ -56,6 +56,9 @@ struct Unk_D_00002D50 {
 };
 
 #ifdef __cplusplus
+extern "C" {
+s32 sce_paf_private_strcmp(const char *a, const char *b);
+}
 /* a string-like buffer (empty = the PRX_ZERO sentinel), real name unknown */
 class VStr {
 public:
@@ -65,6 +68,9 @@ public:
     VStr &operator=(const char *s);
     VStr &Assign(const char *s, s32 n);
     VStr &Erase(u32 pos, u32 n) __asm__("func_00001564");
+    bool operator==(const VStr &o) const {
+        return buf[0] == o.buf[0] && sce_paf_private_strcmp(buf, o.buf) == 0;
+    }
 };
 #endif
 
@@ -86,17 +92,41 @@ public:
 };
 #endif
 
+#ifdef __cplusplus
+enum Locale {};
+extern "C++" {
+namespace vsh {
+    const wchar_t *GetString_Back(Locale locale);
+    VWStr SetButtonNavigationString_Back(const wchar_t *s);
+}
+namespace paf {
+/* a digit spinner (password entry) */
+class PhNumSpin : public PhWidget {
+public:
+    PhNumSpin(PhWidget *parent, PhAppear *appear);
+
+    u8 unk4[0x344 - 4];
+    s32 value; /* 0x344 (1.00) */
+};
+}
+}
+#endif
+
 typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
 typedef struct AuthVec3 AuthVec3;
 typedef struct PhHandler PhHandler;
+typedef struct PhNumSpin PhNumSpin;
 typedef struct VStr VStr;
 typedef struct VWStr VWStr;
 struct AuthVec3 {
     void *vptr;
 };
 struct PhHandler {
+    void *vptr;
+};
+struct PhNumSpin {
     void *vptr;
 };
 struct VStr {
@@ -122,7 +152,7 @@ extern void (*D_00001EB0)(s32 result, void *arg); /* the caller's completion cal
 extern void *D_00001EB4;
 extern s32 D_00001EB8; /* the focused password digit (0..3) */
 extern paf::PhWidget *D_00001EC0[4];
-extern paf::PhWidget *D_00001ED0[4];
+extern paf::PhNumSpin *D_00001ED0[4];
 extern func_ptr D_00002A70[];
 extern void *D_00002A80[]; /* __JCR_LIST__ */
 extern char D_00002A84[]; /* __EH_FRAME_BEGIN__ */
@@ -156,6 +186,7 @@ void func_000005C0(void);
 void func_00000670(void);
 void func_00000758(void);
 void func_0000098C(void);
+void func_000009BC(s32 cancel, s32 plane);
 void func_00001034(void);
 void func_00001168(void);
 void func_00001170(paf::PhWidget *w);
@@ -188,9 +219,13 @@ void func_00002658(void);
 M2C_UNK func_000026B0(...);
 s32 module_start(s32 arg0, s32 *arg1);
 s32 module_stop(void);
+const u16 *scePaf_BB3CBD19(paf::View *view, const char *name, s32 arg2);
+s32 sceVshCommonGui_1A6F3382(s32 plane, VWStr *msg, s32 type, void (*cb)(void), s32 arg4, s32 arg5, s32 arg6);
 M2C_UNK sce_paf_private_free2(void *);
 void *sce_paf_private_malloc2(unsigned int size);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
+s32 sce_paf_private_snprintf(char *buf, u32 n, const char *fmt, ...);
+s32 sce_paf_private_strcmp(const char *a, const char *b);
 s32 sce_paf_private_strlen(const char *s);
 s32 sce_paf_private_wcslen(const u16 *s);
 
