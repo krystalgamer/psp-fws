@@ -41,10 +41,12 @@
   "scePaf_39E62C88": "M2C_UNK scePaf_39E62C88(s32, M2C_UNK *, M2C_UNK, M2C_UNK);",
   "scePaf_CD216C47": "s32 scePaf_CD216C47(s32, M2C_UNK *);",
   "scePowerCancelRequest": "M2C_UNK scePowerCancelRequest();",
+  "sce_paf_private_free2": "M2C_UNK sce_paf_private_free2(void *);",
   "sce_paf_private_strlen": "s32 sce_paf_private_strlen(s32);"
  },
  "types": {
   "Class_00001648": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00001648 is data (vptr = label - 8 + 8) */\nclass Class_00001648 {\npublic:\n    virtual ~Class_00001648();\n};\n#endif",
+  "Str_00000EA8": "#ifdef __cplusplus\n/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */\nclass Str_00000EA8 {\npublic:\n    char *buf;\n    ~Str_00000EA8();\n};\n#endif",
   "Unk_func_00000790_temp_v0_2": "struct Unk_func_00000790_temp_v0_2 {\n    u8 pad0[0x10];\n    M2C_UNK (*unk10)(M2C_UNK);\n};",
   "hand_func_00001024": "typedef void (*func_ptr)(void);"
  },
@@ -64,6 +66,7 @@
   "D_00003F04": "extern M2C_UNK D_00003F04;",
   "D_0001045C": "extern s32 D_0001045C;",
   "D_00010480": "extern s8 D_00010480;",
+  "PRX_ZERO": "extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */",
   "_Jv_RegisterClasses": "extern void _Jv_RegisterClasses(void *) __attribute__((weak));",
   "__deregister_frame_info": "extern void __deregister_frame_info(const void *begin) __attribute__((weak));",
   "__register_frame_info": "extern void __register_frame_info(const void *begin, void *object) __attribute__((weak));"

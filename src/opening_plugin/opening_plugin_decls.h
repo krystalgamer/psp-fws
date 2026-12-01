@@ -19,6 +19,15 @@ public:
 };
 #endif
 
+#ifdef __cplusplus
+/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
+class Str_00000EA8 {
+public:
+    char *buf;
+    ~Str_00000EA8();
+};
+#endif
+
 struct Unk_func_00000790_temp_v0_2 {
     u8 pad0[0x10];
     M2C_UNK (*unk10)(M2C_UNK);
@@ -28,7 +37,11 @@ typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
 typedef struct Class_00001648 Class_00001648;
+typedef struct Str_00000EA8 Str_00000EA8;
 struct Class_00001648 {
+    void *vptr;
+};
+struct Str_00000EA8 {
     void *vptr;
 };
 #endif
@@ -48,6 +61,7 @@ extern s32 D_00001804;
 extern M2C_UNK D_00003F04;
 extern s32 D_0001045C;
 extern s8 D_00010480;
+extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
 extern void _Jv_RegisterClasses(void *) __attribute__((weak));
 extern void __deregister_frame_info(const void *begin) __attribute__((weak));
 extern void __register_frame_info(const void *begin, void *object) __attribute__((weak));
@@ -90,6 +104,7 @@ M2C_UNK scePaf_37219A3B(s32, s32, M2C_UNK *);
 M2C_UNK scePaf_39E62C88(s32, M2C_UNK *, M2C_UNK, M2C_UNK);
 s32 scePaf_CD216C47(s32, M2C_UNK *);
 M2C_UNK scePowerCancelRequest(...);
+M2C_UNK sce_paf_private_free2(void *);
 s32 sce_paf_private_strlen(s32);
 
 #ifdef __cplusplus
