@@ -151,6 +151,7 @@ public:
     s32 unk8;
     VStr &operator=(const VStr &o);
     VStr &Append(const char *s, s32 n);
+    VStr &Assign(const char *s, s32 n);
 };
 #endif
 
