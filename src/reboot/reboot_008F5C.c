@@ -699,7 +699,23 @@ out:
     return ret;
 }
 #else
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000DAC0);
+s32 func_0000DAC0(void)
+{
+    s32 ret = func_0000DC4C(0, 0, 0, 0);
+
+    if (ret < 0) {
+        if (ret == 0x80010013)
+            goto out;
+        if (ret == 0x80010016)
+            goto out;
+        Kprintf("lflash.c:%s:failed: res = 0x%x\n", "test_open", ret);
+        Kprintf(D_00015B34, D_00015B54, "test_open", 0xA3B);
+        for (;;)
+            ;
+    }
+out:
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000DA8C);
 #endif
@@ -1666,7 +1682,23 @@ s32 func_000128FC(u32 ppn)
     return ret;
 }
 #else
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_000128FC);
+s32 func_000128FC(u32 ppn)
+{
+    s32 bad = 0;
+    u8 *spare = D_00018BBC;
+    s32 ret;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        ret = sceNandReadPagesRawAll(ppn, D_000189BC, D_00018BBC, 1);
+        if (ret >= 0) {
+            if (spare[5] != 0xFF)
+                bad = 1;
+            return bad != 0;
+        }
+    }
+    return ret;
+}
 
 s32 func_000128D4(void) {
     s32 i;

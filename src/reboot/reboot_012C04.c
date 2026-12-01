@@ -1,5 +1,4 @@
-/* compiler[151]: 1.6.1 */
-/* compiler[150]: 1.6.1 */
+/* compiler[150,151]: 1.5.1 */
 /* cflags[100,150,151]: -O2 -frename-registers */
 #include "common.h"
 #include "reboot_decls.h"
@@ -164,7 +163,6 @@ s32 sceSysregAudioBusClockDisable(u32 n) {
     return 0x80000102;
 }
 
-#if FW_VERSION == 100
 s32 func_000135C4(u32 mask, s32 on) {
     u32 v = *(volatile u32 *)0xBC100050;
     u32 n = v & ~mask;
@@ -175,9 +173,6 @@ s32 func_000135C4(u32 mask, s32 on) {
     *(volatile u32 *)0xBC100050 = n;
     return old;
 }
-#else
-INCLUDE_ASM("nonmatchings/reboot_012C04", func_000135C4);
-#endif
 
 s32 func_000135F0(void) {
     return func_00013AAC(2, 1);
@@ -317,7 +312,6 @@ s32 sceSysregGpioIoDisable(s32 a0) {
 
 INCLUDE_ASM("nonmatchings/reboot_012C04", func_00013A60);
 
-#if FW_VERSION == 100
 s32 func_00013AAC(u32 mask, s32 on) {
     u32 v = *(volatile u32 *)0xBC100078;
     u32 n = v & ~mask;
@@ -328,9 +322,6 @@ s32 func_00013AAC(u32 mask, s32 on) {
     *(volatile u32 *)0xBC100078 = n;
     return old;
 }
-#else
-INCLUDE_ASM("nonmatchings/reboot_012C04", func_00013AAC);
-#endif
 
 #if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/reboot_012C04", D_00016C14);
