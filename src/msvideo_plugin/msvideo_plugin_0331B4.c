@@ -67,7 +67,9 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_0002B1EC);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00028D04);
+s32 func_00028D04(void) {
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 250
@@ -153,6 +155,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_000339D8);
 
 #if FW_VERSION < 201
 // symbol: func_00033A10
+
 s32 MsvQueOwner_32F68::Post_00033A10(s32 a1) {
     CMsg msg;
 

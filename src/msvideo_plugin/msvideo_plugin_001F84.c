@@ -339,7 +339,9 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00004268);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00003928);
+void func_00003928(void) {
+
+}
 #endif
 
 #if FW_VERSION < 300
