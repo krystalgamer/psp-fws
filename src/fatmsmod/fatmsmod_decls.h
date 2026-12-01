@@ -512,6 +512,9 @@ extern s32 D_0001B0C8;
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern FatmsDrvArg D_0001B100[2];
 #endif
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern s32 D_0001B128; /* PrFILE code mode (1..5) */
+#endif
 extern s32 D_0001B248;
 extern FatmsHeapEnt D_0001B298[128];
 extern s32 D_0001B6A4;

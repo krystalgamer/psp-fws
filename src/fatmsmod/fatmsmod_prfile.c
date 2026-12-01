@@ -310,7 +310,13 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00006414);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00008230);
+s32 func_00008230(const char *s) {
+    const char *p = s;
+
+    while (p[0] != 0 || p[1] != 0)
+        p += 2;
+    return p - s;
+}
 #endif
 
 #if FW_VERSION == 271
