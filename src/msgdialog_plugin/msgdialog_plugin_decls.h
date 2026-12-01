@@ -46,6 +46,14 @@ typedef struct MsgDialogPlugin {
     s32 unk1D0;
 } MsgDialogPlugin;
 
+/* error code -> message tables (copied to the stack by func_000009E0) */
+typedef struct MsgErrCodes {
+    s32 code[12];
+} MsgErrCodes;
+typedef struct MsgErrMsgs {
+    const char *msg[14];
+} MsgErrMsgs;
+
 #ifdef __cplusplus
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
 class Str_00000414 {
@@ -109,6 +117,8 @@ extern u8 D_000012CC[];
 extern s32 D_000012F0;
 extern MsgDialogParam *D_00001310;
 extern s32 D_00001314;
+extern const MsgErrCodes D_00001324;
+extern const MsgErrMsgs D_000017B4;
 extern const u16 D_000019E0[];
 extern func_ptr *D_000019F4; /* crtstuff p = __DTOR_LIST__ + 1 */
 extern M2C_UNK D_00001A2C;
@@ -136,7 +146,7 @@ s32 func_00000444(s32 src, s32 unused, u16 *dst, s32 size);
 s32 func_000004C4(s32 a, s32 b);
 s32 func_000005F4(s32 a, s32 b);
 void func_00000998(void);
-s32 func_000009E0(s32 a, s32 b);
+s32 func_000009E0(s32 code, s32 out);
 void func_00000ADC(s32 arg0, s32 arg1);
 s32 func_00000B68(s32 arg0, s32 arg1);
 s32 func_00000B98(s32 w);
@@ -161,6 +171,7 @@ M2C_UNK sce_paf_private_free2(void *);
 void *sce_paf_private_malloc2(unsigned int size);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 u32 sce_paf_private_strlen(const char *s);
+char *sce_paf_private_strncpy(char *dst, const char *src, u32 n);
 s32 sce_paf_private_wcslen(s32);
 
 #ifdef __cplusplus

@@ -215,7 +215,31 @@ INCLUDE_ASM("nonmatchings/msgdialog_plugin_main", func_00000530);
 INCLUDE_ASM("nonmatchings/msgdialog_plugin_main", func_000006A4);
 #endif
 
+#if FW_VERSION == 100
+s32 func_000009E0(s32 code, s32 out) {
+    MsgErrCodes codes = D_00001324;
+    MsgErrMsgs msgs = D_000017B4;
+    s32 i;
+
+    for (i = 0; i < 12; i++) {
+        if (code == codes.code[i]) {
+            sce_paf_private_strncpy((char *) out, msgs.msg[i], 0x100);
+            return 0;
+        }
+    }
+    if ((u32) (code - 0x80110301) < 0x1F) {
+        sce_paf_private_strncpy((char *) out, msgs.msg[12], 0x100);
+        return 0;
+    }
+    if ((u32) (code - 0x80110381) < 0x1F) {
+        sce_paf_private_strncpy((char *) out, msgs.msg[13], 0x100);
+        return 0;
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/msgdialog_plugin_main", func_000009E0);
+#endif
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/msgdialog_plugin_main", func_000005F4);
@@ -551,6 +575,7 @@ void func_00000C0C(void) {
 
 #if FW_VERSION == 100
 // symbol: func_00000C58
+
 void func_00000C58(MsgDialogPlugin *self) {
     char buf[0x100];
     Str_00000E88 str;
