@@ -2247,7 +2247,26 @@ s32 func_00005608(SceRegCatData *d, const char *name)
 INCLUDE_ASM("nonmatchings/registry", func_00005608);
 #endif
 
+#if FW_VERSION < 103
+s32 func_00005718(SceRegCatData *d, s32 type, const char *name, s32 size)
+{
+    SceRegKeyEntry *e = (SceRegKeyEntry *)((u8 *)d + d->numEntries * 32);
+    s32 pos, num;
+
+    if (func_000059A0(d, size, &pos, &num) == NULL)
+        return 0x80082721;
+    memset(e, 0, 0x20);
+    e->type = type;
+    memcpy(e->name, name, strlen(name));
+    e->value = ((char)pos << 24) | ((char)num << 16) | (u16)size;
+    d->bitmap[d->numEntries / 8] |= 1 << (7 - d->numEntries % 8);
+    d->unk6 -= (u16)num + 1;
+    d->numEntries++;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/registry", func_00005718);
+#endif
 
 #if FW_VERSION < 271
 SceRegKeyEntry *regFindKey(SceRegIndexEntry *cat, const char *name, void **data) {
