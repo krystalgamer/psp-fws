@@ -2526,6 +2526,7 @@ extern s32 D_0002C6A0;
 extern s32 D_0002C6A8;
 extern s32 D_0002C748;
 extern s32 D_0002C760;
+extern u32 D_0002CA64[];
 extern u8 D_0002CC50[]; /* pffasttimo_ch */
 extern u8 D_0002CC74[]; /* pfslowtimo_ch */
 #if FW_VERSION == 352 || FW_VERSION == 351
