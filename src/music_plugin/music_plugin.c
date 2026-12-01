@@ -3500,7 +3500,12 @@ INCLUDE_ASM("nonmatchings/music_plugin", func_00006EB8);
 #endif
 
 #if FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/music_plugin", func_0001865C);
+VMapInsertResult VMap::Insert(const VMapPair &kv) {
+    bool inserted;
+    VMapIter it = InsertNode(kv, &inserted);
+
+    return VMapInsertResult(it, inserted);
+}
 #endif
 
 #if FW_VERSION == 103
