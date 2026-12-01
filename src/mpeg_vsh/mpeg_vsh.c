@@ -199,7 +199,26 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00000B80);
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 271)
 INCLUDE_RODATA("nonmatchings/mpeg_vsh", D_00007A30);
 
+#if FW_VERSION < 150
+const char D_00007A68[] = "SceMpegLibmpeg";
+const char D_00007A78[] = "SceMpegDmacpDemuxCh";
+const char D_00007A8C[] = "SceMpegAvc";
+const char D_00007A98[] = "SceMpegAtrac";
+
+s32 sceMpegInit(void)
+{
+	if (func_00005CC4(1, 1, (void *)D_00007A68, &D_00007F0C) != 0)
+		return 0x80618006;
+	if (func_00005CC4(1, 1, (void *)D_00007A8C, &D_00007F04) != 0)
+		return 0x80618006;
+	if (func_00005CC4(1, 1, (void *)D_00007A98, &D_00007F08) != 0)
+		return 0x80618006;
+	func_0000572C();
+	return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegInit);
+#endif
 #endif
 
 #if FW_VERSION < 201
