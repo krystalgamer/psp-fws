@@ -1235,9 +1235,45 @@ INCLUDE_ASM("nonmatchings/umd9660", func_000038A4);
 INCLUDE_ASM("nonmatchings/umd9660", func_000038C8);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/umd9660", func_00003A68);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_00003A68(SceUmd9660Drive *drive, u32 len) {
+    SceUmdDrive *umd;
+    s32 ret;
+    s32 alarm;
 
+    if (drive == NULL || len == 0) {
+        return 0x80010016;
+    }
+    umd = drive->umdDrive;
+    if (sceAtaIsDvdDrive() != 0) {
+        return 0;
+    }
+    alarm = sceUmdManSetAlarm(10000000);
+    for (;;) {
+        ret = 0x8001006E;
+        if (sceUmdManGetCommandTimerFlag() == 1) {
+            break;
+        }
+        ret = sceUmdExecSetLockLengthCmd(umd, len);
+        if (ret == 0) {
+            break;
+        }
+        if (ret == 0x80211020) {
+            ret = 0x80210001;
+            break;
+        }
+        sceUmdExecReqSenseCmd(umd, umd->sense, 0x12);
+    }
+    sceUmdManCancelAlarm(alarm);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/umd9660", func_00003A68);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/umd9660", func_00003B5C);
 #endif
 
