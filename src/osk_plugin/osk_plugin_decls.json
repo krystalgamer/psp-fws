@@ -259,6 +259,7 @@
   "LAYOUT_102_P4": "/* class layouts: fields moved by 4 bytes from FW 102 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 102\n#define LAYOUT_102_P4 (4)\n#else\n#define LAYOUT_102_P4 0\n#endif",
   "LAYOUT_103_P4": "/* class layouts: fields moved by 4 bytes from FW 103 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 103\n#define LAYOUT_103_P4 (4)\n#else\n#define LAYOUT_103_P4 0\n#endif",
   "LAYOUT_250_P8": "/* class layouts: fields moved by 8 bytes from FW 250 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 250\n#define LAYOUT_250_P8 (8)\n#else\n#define LAYOUT_250_P8 0\n#endif",
+  "Rc_00005664": "#ifdef __cplusplus\n/* a reference-counted object held by paf::SurfaceRCPtr (real class unknown; AddRef func_00005664) */\nclass Rc_00005664 {\npublic:\n    virtual ~Rc_00005664();\n    s32 refCount;\n};\n#endif",
   "Str_000053AC": "#ifdef __cplusplus\n/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */\nclass Str_000053AC {\npublic:\n    char *buf;\n    ~Str_000053AC();\n};\n#endif",
   "Str_000053DC": "#ifdef __cplusplus\n/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */\nclass Str_000053DC {\npublic:\n    char *buf;\n    ~Str_000053DC();\n};\n#endif",
   "Unk_D_0001D580": "struct Unk_D_0001D580 {\n    u8 pad0[0x10];\n    s32 unk10;\n};",
