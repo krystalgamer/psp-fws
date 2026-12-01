@@ -3979,11 +3979,51 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_000087F8);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/lfatfs", func_00008A48);
+s32 func_00008A48(void) {
+    static const char fn[] = "test_open";
+    static const char fmt[] = "lflash.c:%s:failed: res = 0x%x\n";
+    s32 isInval;
+    s32 isNoDev;
+    s32 res;
+
+    res = df_open(NULL, NULL, 0, 0);
+    if (res >= 0)
+        return res;
+    isNoDev = res == 0x80010013;
+    if (isNoDev)
+        return res;
+    isInval = res == 0x80010016;
+    if (isInval)
+        return res;
+    Kprintf(fmt, fn, res);
+    Kprintf(D_0000D874, D_0000C56C, fn, 0x929);
+    sceKernelAssert(0, 0);
+    return res;
+}
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/lfatfs", func_000089D4);
+s32 func_000089D4(void) {
+    static const char fn[] = "test_open";
+    static const char fmt[] = "lflash.c:%s:failed: res = 0x%x\n";
+    s32 isInval;
+    s32 isNoDev;
+    s32 res;
+
+    res = df_open(NULL, NULL, 0, 0);
+    if (res >= 0)
+        return res;
+    isNoDev = res == 0x80010013;
+    if (isNoDev)
+        return res;
+    isInval = res == 0x80010016;
+    if (isInval)
+        return res;
+    Kprintf(fmt, fn, res);
+    Kprintf(D_0000D874, D_0000C56C, fn, 0x926);
+    sceKernelAssert(0, 0);
+    return res;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -4267,7 +4307,33 @@ s32 func_0000881C(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/lfatfs", func_00008C34);
+#if FW_VERSION == 102
+#define RO_MODE D_0000DF38
+#else
+#define RO_MODE D_0000DFF8
+#endif
+extern s32 RO_MODE;
+extern char D_0000CC2C[];
+
+s32 test_close(void) {
+    s32 res;
+
+    res = df_close(NULL);
+    if (res < 0) {
+        Kprintf(D_0000CC2C, "test_close", res);
+        Kprintf(D_0000D874, D_0000C56C, "test_close", FW_VERSION == 102 ? 0x935 : 0x938);
+        sceKernelAssert(0, 0);
+    }
+    return res;
+}
+
+INCLUDE_RODATA("nonmatchings/lfatfs", D_0000CC2C);
+
+s32 lflash_read_only_mode(s32 mode) {
+    Kprintf("lflash.c:%s:(mode %d)\n", "lflash_read_only_mode", mode);
+    RO_MODE = mode;
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 103
@@ -4392,14 +4458,6 @@ s32 func_00008958(void) {
     sceIoAddDrv(&D_0000D72C);
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_RODATA("nonmatchings/lfatfs", D_0000CC2C);
-
-INCLUDE_RODATA("nonmatchings/lfatfs", D_0000CC44);
-
-INCLUDE_RODATA("nonmatchings/lfatfs", D_0000CC5C);
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 310

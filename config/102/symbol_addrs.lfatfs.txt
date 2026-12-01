@@ -246,3 +246,5 @@ sceKernelRegisterSysEventHandler = 0x0000BC14; // type:func
 sceKernelUnregisterSysEventHandler = 0x0000BC1C; // type:func
 sceIoIoctl = 0x0000BA8C; // type:func
 sceNandReadExtraOnly = 0x0000BBC4; // type:func
+test_close = 0x00008C34; // type:func rom:0x8CB4
+lflash_read_only_mode = 0x00008CBC; // type:func rom:0x8D3C
