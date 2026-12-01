@@ -3901,7 +3901,9 @@ s32 sceKernelRegisterSysEventHandler(SceSysEventHandler *handler) {
     resumeIntr(oldIntr);
     return 0;
 }
-#elif FW_VERSION < 201
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 /* sceKernelIsRegisterSysEventHandler, inlined from 1.50 on */
 static inline s32 isRegisterSysEventHandler(SceSysEventHandler *handler) {
     s32 oldIntr = suspendIntr();
@@ -3931,7 +3933,9 @@ s32 sceKernelRegisterSysEventHandler(SceSysEventHandler *handler) {
     resumeIntr(oldIntr);
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelRegisterSysEventHandler);
 #endif
 
@@ -4249,7 +4253,21 @@ s32 sceKernelPowerRebootStart(s32 arg0) {
 }
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 201
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 sceKernelPowerRebootStart(s32 arg0) {
+    s32 var_v0;
+
+    var_v0 = 0;
+    if (D_0000C528 == 0) {
+
+    } else {
+        var_v0 = M2C_FIELD(D_0000C528, s32 (**)(), 0x18)();
+    }
+    return var_v0;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelPowerRebootStart);
 #endif
 

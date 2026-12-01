@@ -63,3 +63,4 @@ sceKernelExitDeleteThread = 0x00001BE4; // type:func
 sceKernelGetThreadId = 0x00001BEC; // type:func
 sceKernelPowerUnlock = 0x00001BF4; // type:func
 g_vshParam = 0x000027FC; // size:0x44
+memset = 0x00001BB4; // type:func

@@ -489,7 +489,7 @@ s32 sceAudioSetVolumeOffset(s32 arg0) {
     if (arg0 >= 0) {
         var_a0 = arg0 * 6;
     }
-    func_00002A38(var_a0);
+    sceCodecSetVolumeOffset(var_a0);
     g_audio.volumeOffset = arg0 + 8;
     return 0;
 }
@@ -677,7 +677,36 @@ INCLUDE_ASM("nonmatchings/audio", audioSRCOutputDmaCb);
 INCLUDE_ASM("nonmatchings/audio", sceAudioSRCChReserve);
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/audio", func_00001CFC);
+s32 func_00001CFC(s32 vol, void *buf) {
+    u32 oldK1;
+    s32 oldIntr;
+    s32 ret;
+    u32 size;
+
+    if ((u32)vol > 0x100000)
+        return 0x8026000B;
+    oldK1 = pspShiftK1();
+    size = g_audio.srcChSampleCnt * g_audio.numChans;
+    if (k1IsUserMode() && (s32)((u32)buf | ((u32)buf + size)) < 0) {
+        setK1(oldK1);
+        return 0x80260004;
+    }
+    oldIntr = sceKernelCpuSuspendIntr();
+    ret = audioSRCOutput(vol, buf);
+    while (ret == 0x80260002) {
+        sceKernelCpuResumeIntr(oldIntr);
+        ret = sceKernelWaitEventFlag(g_audio.evFlagId[1], 1, 0x20, 0, 0);
+        if (ret < 0)
+            break;
+        oldIntr = sceKernelCpuSuspendIntr();
+        ret = audioSRCOutput(vol, buf);
+    }
+    sceKernelCpuResumeIntr(oldIntr);
+    if (ret >= 0)
+        ret = sceKernelWaitEventFlag(g_audio.evFlagId[1], 1, 0x20, 0, 0);
+    setK1(oldK1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 201
@@ -811,9 +840,28 @@ s32 sceAudioGetInputLength(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/audio", func_00002548);
+#if FW_VERSION == 103
+s32 func_00002548(void) {
+    s32 ret;
+    u32 oldK1;
+    s32 oldIntr;
+    if (g_audio.inputOrigSampleCnt == 0)
+        return 0x80260001;
+    oldK1 = pspShiftK1();
+    ret = sceKernelWaitEventFlag(g_audio.evFlagId[2], 2, 0x20, 0, 0);
+    oldIntr = sceKernelCpuSuspendIntr();
+    g_audio.inputIsWaiting = 0;
+    sceKernelCpuResumeIntr(oldIntr);
+    setK1(oldK1);
+    return ret;
+}
+#endif
 
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/audio", func_00002548);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/audio", func_000025C8);
 
 INCLUDE_ASM("nonmatchings/audio", func_00002704);

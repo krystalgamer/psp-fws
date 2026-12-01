@@ -121,3 +121,5 @@ sceUtilsGetLoadModuleJLength = 0x000061EC; // type:func
 sceUtilsGetLoadModuleLLength = 0x000061F4; // type:func
 sceUtilsGetLoadModuleMLength = 0x000061FC; // type:func
 sceUtilsGetLoadModuleNLength = 0x00006204; // type:func
+sceKernelCreateUID = 0x000061AC; // type:func
+sceKernelGetUIDcontrolBlockWithType = 0x000061BC; // type:func

@@ -211,3 +211,4 @@ g_umd9660DvdSectorBuf = 0x00008480;
 g_umd9660DvdDirBuf = 0x000084C0;
 func_00004114 = 0x00004144; // type:func
 func_00003ED4 = 0x00003F04; // type:func
+sceUmdExecSetCDSpeedCmd = 0x00005674; // type:func

@@ -2442,7 +2442,7 @@ s32 func_000052B0(SceUmd9660Drive *drive) {
     cmd.writeSpeed = 0x32C8;
     alarm = sceUmdManSetAlarm(60000000);
     for (;;) {
-        ret = func_00005674(umd, &cmd);
+        ret = sceUmdExecSetCDSpeedCmd(umd, &cmd);
         if (ret == 0) {
             break;
         }

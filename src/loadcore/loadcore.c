@@ -3001,7 +3001,7 @@ SceModule *sceKernelModuleFromUID(SceUID uid) {
     s32 ret;
 
     intr = func_0000665C();
-    ret = func_000061BC(uid, g_ModuleType, &cb);
+    ret = sceKernelGetUIDcontrolBlockWithType(uid, g_ModuleType, &cb);
     if (ret < 0) {
         mod = sceKernelFindModuleByUID(uid);
         if (mod == NULL)
@@ -3022,7 +3022,7 @@ SceModule *sceKernelModuleFromUID(SceUID uid) {
     s32 ret;
 
     intr = func_0000665C();
-    ret = func_00006284(uid, g_ModuleType, &cb);
+    ret = sceKernelGetUIDcontrolBlockWithType(uid, g_ModuleType, &cb);
     if (ret < 0) {
         mod = sceKernelFindModuleByUID(uid);
         if (mod == NULL)
@@ -3150,7 +3150,7 @@ SceModule *sceKernelCreateModule(void) {
     SceSysmemUidCB *cb;
     SceModule *mod;
 
-    func_000061AC(g_ModuleType, "module", 0, &cb);
+    sceKernelCreateUID(g_ModuleType, "module", 0, &cb);
     mod = (SceModule *)((u8 *)cb + g_ModuleType->size * 4);
     if (mod == NULL)
         return NULL;
@@ -3173,7 +3173,7 @@ SceModule *sceKernelCreateModule(void) {
     SceSysmemUidCB *cb;
     SceModule *mod;
 
-    func_00006274(g_ModuleType, "module", 0, &cb);
+    sceKernelCreateUID(g_ModuleType, "module", 0, &cb);
     mod = (SceModule *)((u8 *)cb + g_ModuleType->size * 4);
     if (mod == NULL)
         return NULL;

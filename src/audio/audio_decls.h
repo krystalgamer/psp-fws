@@ -47,10 +47,12 @@ typedef struct {
     u32 inputOrigSampleCnt;
     u32 inputCurSampleCnt;
     void *inputBuf;
-#if FW_VERSION >= 150
+#if FW_VERSION >= 103
     s16 unkInput0;
     s16 inputGain;
     s16 unkInput2;
+#endif
+#if FW_VERSION >= 150
     s16 unkInput3;
     s16 unkInput4;
     s16 unkInput5;
