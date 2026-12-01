@@ -26,6 +26,8 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_0873D4", func_0007734C);
 
 INCLUDE_RODATA("nonmatchings/music_main_plugin_0873D4", D_00097450);
 
+__asm__(".globl _ZTV14Class_00097450\n_ZTV14Class_00097450 = D_00097450 - 8\n");
+
 INCLUDE_ASM("nonmatchings/music_main_plugin_0873D4", func_00077720);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_0873D4", func_00077910);
@@ -98,11 +100,11 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_0873D4", func_0008749C);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_0873D4", func_0008766C);
 
-INCLUDE_ASM("nonmatchings/music_main_plugin_0873D4", func_000876C0);
+INCLUDE_ASM("nonmatchings/music_main_plugin_0873D4", _ZN14Class_00097D80D2Ev);
 
-INCLUDE_ASM("nonmatchings/music_main_plugin_0873D4", func_00087718);
+INCLUDE_ASM("nonmatchings/music_main_plugin_0873D4", _ZN14Class_00097D80D1Ev);
 
-INCLUDE_ASM("nonmatchings/music_main_plugin_0873D4", func_00087770);
+INCLUDE_ASM("nonmatchings/music_main_plugin_0873D4", _ZN14Class_00097D80D0Ev);
 
 s32 func_000877D0(struct Unk_func_000877D0_0 *arg0) {
     return arg0->unk30;

@@ -144,7 +144,11 @@ Class_00097B88::~Class_00097B88() {
 #if FW_VERSION != 271
 INCLUDE_RODATA("nonmatchings/music_main_plugin_09172C", D_000A27F0);
 
+__asm__(".globl _ZTV14Class_000A27F0\n_ZTV14Class_000A27F0 = D_000A27F0 - 8\n");
+
 INCLUDE_RODATA("nonmatchings/music_main_plugin_09172C", D_000A2868);
+
+__asm__(".globl _ZTV14Class_000A2868\n_ZTV14Class_000A2868 = D_000A2868 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/music_main_plugin_09172C", D_000A28D8);
 

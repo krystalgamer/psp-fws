@@ -168,11 +168,11 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_083810", func_0008521C);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_083810", func_00085378);
 
-INCLUDE_ASM("nonmatchings/music_main_plugin_083810", func_000854D4);
+INCLUDE_ASM("nonmatchings/music_main_plugin_083810", _ZN14Class_000A2000D2Ev);
 
-INCLUDE_ASM("nonmatchings/music_main_plugin_083810", func_00085578);
+INCLUDE_ASM("nonmatchings/music_main_plugin_083810", _ZN14Class_000A2000D1Ev);
 
-INCLUDE_ASM("nonmatchings/music_main_plugin_083810", func_0008561C);
+INCLUDE_ASM("nonmatchings/music_main_plugin_083810", _ZN14Class_000A2000D0Ev);
 
 s32 func_000856C8(struct Unk_func_000856C8_0 *arg0) {
     s32 var_v0;
@@ -279,6 +279,8 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_083810", func_000862DC);
 
 #if FW_VERSION == 260
 INCLUDE_RODATA("nonmatchings/music_main_plugin_083810", D_000A2000);
+
+__asm__(".globl _ZTV14Class_000A2000\n_ZTV14Class_000A2000 = D_000A2000 - 8\n");
 #endif
 
 #if FW_VERSION != 271
@@ -287,11 +289,11 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_083810", func_000864C8);
 INCLUDE_ASM("nonmatchings/music_main_plugin_083810", func_00086580);
 
 void func_000866B4(s32 arg0) {
-    func_00085578(arg0 - 4);
+    ((Class_000A2000 *) (arg0 - 4))->Class_000A2000::~Class_000A2000();
 }
 
 void func_000866D0(s32 arg0) {
-    func_0008561C(arg0 - 4);
+    _ZN14Class_000A2000D0Ev(arg0 - 4);
 }
 #endif
 
@@ -318,7 +320,7 @@ Class_00097CB8::~Class_00097CB8() {
 #endif
 
 #if FW_VERSION == 260
-INCLUDE_ASM("nonmatchings/music_main_plugin_083810", func_000867BC);
+INCLUDE_ASM("nonmatchings/music_main_plugin_083810", _ZN14Class_00097450D2Ev);
 #endif
 
 #if FW_VERSION >= 282
@@ -349,7 +351,7 @@ Class_000A2030::~Class_000A2030() {
 #endif
 
 #if FW_VERSION == 260
-INCLUDE_ASM("nonmatchings/music_main_plugin_083810", func_000868D4);
+INCLUDE_ASM("nonmatchings/music_main_plugin_083810", _ZN14Class_00097450D1Ev);
 #endif
 
 #if FW_VERSION >= 282
@@ -427,7 +429,7 @@ Class_000A20B8::~Class_000A20B8() {
 #endif
 
 #if FW_VERSION == 260
-INCLUDE_ASM("nonmatchings/music_main_plugin_083810", func_0008706C);
+INCLUDE_ASM("nonmatchings/music_main_plugin_083810", _ZN14Class_00097450D0Ev);
 #endif
 
 #if FW_VERSION >= 282

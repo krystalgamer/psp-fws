@@ -30,11 +30,11 @@ s32 func_00026DF8(struct Unk_func_00026DF8_0 *arg0) {
 INCLUDE_ASM("nonmatchings/music_main_plugin_026DBC", func_00026E34);
 
 void func_000274D4(s32 arg0) {
-    func_0002665C(arg0 - 4);
+    ((Class_0009C318 *) (arg0 - 4))->Class_0009C318::~Class_0009C318();
 }
 
 void func_000274F0(s32 arg0) {
-    func_000266F8(arg0 - 4);
+    _ZN14Class_0009C318D0Ev(arg0 - 4);
 }
 
 void func_0002750C(s32 arg0) {
@@ -104,6 +104,8 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_026DBC", func_00027E0C);
 INCLUDE_ASM("nonmatchings/music_main_plugin_026DBC", func_000280A0);
 
 INCLUDE_RODATA("nonmatchings/music_main_plugin_026DBC", D_0009C318);
+
+__asm__(".globl _ZTV14Class_0009C318\n_ZTV14Class_0009C318 = D_0009C318 - 8\n");
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_026DBC", func_000281F4);
 

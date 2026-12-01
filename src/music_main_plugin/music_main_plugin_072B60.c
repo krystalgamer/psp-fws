@@ -63,11 +63,11 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_072B60", func_00073BB0);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_072B60", func_00073C6C);
 
-INCLUDE_ASM("nonmatchings/music_main_plugin_072B60", func_00073D28);
+INCLUDE_ASM("nonmatchings/music_main_plugin_072B60", _ZN14Class_000A1628D2Ev);
 
-INCLUDE_ASM("nonmatchings/music_main_plugin_072B60", func_00073DE4);
+INCLUDE_ASM("nonmatchings/music_main_plugin_072B60", _ZN14Class_000A1628D1Ev);
 
-INCLUDE_ASM("nonmatchings/music_main_plugin_072B60", func_00073EA0);
+INCLUDE_ASM("nonmatchings/music_main_plugin_072B60", _ZN14Class_000A1628D0Ev);
 
 s32 func_00073F64(struct Unk_func_00073F64_0 *arg0) {
     s32 var_s1;

@@ -100,6 +100,8 @@ __asm__(".globl _ZTV14Class_000B2FE0\n_ZTV14Class_000B2FE0 = D_000B2FE0 - 8\n");
 INCLUDE_RODATA("nonmatchings/music_main_plugin_011BE4", D_0009B500);
 
 INCLUDE_RODATA("nonmatchings/music_main_plugin_011BE4", D_0009B510);
+
+__asm__(".globl _ZTV14Class_0009B888\n_ZTV14Class_0009B888 = D_0009B510 - 8\n");
 #endif
 
 #if FW_VERSION >= 300

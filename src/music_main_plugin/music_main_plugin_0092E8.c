@@ -108,7 +108,7 @@ void func_000094D0(M2C_UNK **arg0) {
     if (((s32) vsh::Infobar_IsOpened()) != 0) {
         vsh::Infobar_Close((bool) 0);
     }
-    func_00006DC8((s32) arg0);
+    _ZN19Class_00097DC8_v271D2Ev((s32) arg0);
 }
 #endif
 
@@ -122,7 +122,7 @@ void func_00009520(M2C_UNK **arg0) {
     if (((s32) vsh::Infobar_IsOpened()) != 0) {
         vsh::Infobar_Close((bool) 0);
     }
-    func_00006DC8((s32) arg0);
+    _ZN19Class_00097DC8_v271D2Ev((s32) arg0);
 }
 #endif
 
@@ -136,7 +136,7 @@ void func_00009570(M2C_UNK **arg0) {
     if (((s32) vsh::Infobar_IsOpened()) != 0) {
         vsh::Infobar_Close((bool) 0);
     }
-    func_00006DC8((s32) arg0);
+    _ZN19Class_00097DC8_v271D2Ev((s32) arg0);
     operator delete((void *) (arg0));
 }
 

@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "music_main_plugin_decls.h"
 
@@ -1517,11 +1519,11 @@ INCLUDE_ASM("nonmatchings/music_main_plugin", func_00006C6C);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin", func_00006C84);
 
-INCLUDE_ASM("nonmatchings/music_main_plugin", func_00006C9C);
+INCLUDE_ASM("nonmatchings/music_main_plugin", _ZN19Class_00097DC8_v271D2Ev);
 
-INCLUDE_ASM("nonmatchings/music_main_plugin", func_00006CD0);
+INCLUDE_ASM("nonmatchings/music_main_plugin", _ZN19Class_00097DC8_v271D1Ev);
 
-INCLUDE_ASM("nonmatchings/music_main_plugin", func_00006D04);
+INCLUDE_ASM("nonmatchings/music_main_plugin", _ZN19Class_00097DC8_v271D0Ev);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin", func_00006D48);
 
@@ -1851,43 +1853,11 @@ INCLUDE_RODATA("nonmatchings/music_main_plugin", D_000AF6E8);
 INCLUDE_ASM("nonmatchings/music_main_plugin", func_00003494);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin", func_00003798);
-#endif
 
-#if FW_VERSION >= 300
-void func_00003A34(struct Unk_func_00003A34_0 *arg0) {
-    arg0->unk0 = &D_00098D90;
-    ((paf::PhHandler *) (arg0->unk8))->paf::PhHandler::SetCallBack(0x100002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (0), (void*) (0));
-    _ZN19Class_00097DC8_v271D2Ev((s32) arg0);
+Class_00096E38::~Class_00096E38() {
+    ((paf::PhHandler *) (this->unk8))->paf::PhHandler::SetCallBack(0x100002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (0), (void*) (0));
 }
-#endif
 
-#if FW_VERSION == 282
-void func_00003A34(struct Unk_func_00003A34_0 *arg0) {
-    arg0->unk0 = &D_00098D90;
-    ((paf::PhHandler *) (arg0->unk8))->paf::PhHandler::SetCallBack(0x100002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (0), (void*) (0));
-    func_00006DC8((s32) arg0);
-}
-#endif
-
-#if FW_VERSION >= 300
-void func_00003A80(struct Unk_func_00003A80_0 *arg0) {
-    arg0->unk0 = &D_00098D90;
-    ((paf::PhHandler *) (arg0->unk8))->paf::PhHandler::SetCallBack(0x100002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (0), (void*) (0));
-    _ZN19Class_00097DC8_v271D2Ev((s32) arg0);
-    operator delete((void *) (arg0));
-}
-#endif
-
-#if FW_VERSION == 282
-void func_00003A80(struct Unk_func_00003A80_0 *arg0) {
-    arg0->unk0 = &D_00098D90;
-    ((paf::PhHandler *) (arg0->unk8))->paf::PhHandler::SetCallBack(0x100002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (0), (void*) (0));
-    func_00006DC8((s32) arg0);
-    operator delete((void *) (arg0));
-}
-#endif
-
-#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/music_main_plugin", func_00003AD4);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin", func_00003B20);
@@ -1939,6 +1909,8 @@ s32 func_00004360(void) {
 }
 
 INCLUDE_RODATA("nonmatchings/music_main_plugin", D_00098D90);
+
+__asm__(".globl _ZTV14Class_00096E38\n_ZTV14Class_00096E38 = D_00098D90 - 8\n");
 #endif
 
 #if FW_VERSION >= 310 && FW_VERSION < 330
@@ -2360,14 +2332,8 @@ void func_00006DB0(struct Unk_func_00006DB0_0 *arg0, s32 arg1, s32 arg2) {
     arg0->unk4 = arg1;
     arg0->unk8 = arg2;
 }
-#endif
 
-#if FW_VERSION >= 300
 INCLUDE_ASM("nonmatchings/music_main_plugin", _ZN19Class_00097DC8_v271D2Ev);
-#endif
-
-#if FW_VERSION == 282
-INCLUDE_ASM("nonmatchings/music_main_plugin", func_00006DC8);
 #endif
 
 #if FW_VERSION >= 350
@@ -2377,26 +2343,15 @@ void _ZN19Class_00097DC8_v271D1Ev(struct Unk_func_00006DFC_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 300 && FW_VERSION < 350
+#if FW_VERSION >= 282 && FW_VERSION < 350
 void _ZN19Class_00097DC8_v271D1Ev(struct Unk_func_00006DFC_0 *arg0) {
     arg0->unk0 = &D_00099DB0;
     ((paf::View *) (D_000A422C))->paf::View::PageClose((void*) (arg0->unk4));
 }
 #endif
 
-#if FW_VERSION == 282
-void func_00006DFC(struct Unk_func_00006DFC_0 *arg0) {
-    arg0->unk0 = &D_00099DB0;
-    ((paf::View *) (D_000A422C))->paf::View::PageClose((void*) (arg0->unk4));
-}
-#endif
-
-#if FW_VERSION >= 300
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/music_main_plugin", _ZN19Class_00097DC8_v271D0Ev);
-#endif
-
-#if FW_VERSION == 282
-INCLUDE_ASM("nonmatchings/music_main_plugin", func_00006E30);
 #endif
 
 #if FW_VERSION >= 350
