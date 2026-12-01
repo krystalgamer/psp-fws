@@ -152,7 +152,7 @@ func_00002D28 = 0x00003660; // type:func rom:0x3700
 func_00002E9C = 0x00003670; // type:func rom:0x3710
 func_00002EDC = 0x000036B0; // type:func rom:0x3750
 func_00002F50 = 0x00003724; // type:func rom:0x37C4
-func_00002D38 = 0x000037F4; // type:func rom:0x3894
 func_00002D60 = 0x0000381C; // type:func rom:0x38BC
 func_00002DB8 = 0x00003874; // type:func rom:0x3914
 // shared names (tools/add_version.py) end
+_ZN16Class_000037F0_2D0Ev = 0x000037F4; // type:func
