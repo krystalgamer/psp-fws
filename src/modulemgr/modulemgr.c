@@ -525,12 +525,12 @@ void func_00000378(void) {
     sceKernelLoadExecutableObject();
 }
 
-void func_00000394(void) {
-    sceKernelRegisterLibrary();
+s32 func_00000394(void *libEntry) {
+    return sceKernelRegisterLibrary(libEntry);
 }
 
-void func_000003B0(void) {
-    sceKernelRegisterLibraryForUser();
+s32 func_000003B0(void *libEntry) {
+    return sceKernelRegisterLibraryForUser(libEntry);
 }
 
 void func_000003CC(void) {
@@ -1023,11 +1023,142 @@ INCLUDE_RODATA("nonmatchings/modulemgr", D_00004E70);
 INCLUDE_RODATA("nonmatchings/modulemgr", D_00004EA4);
 
 INCLUDE_ASM("nonmatchings/modulemgr", func_00000984);
+#endif
 
-INCLUDE_ASM("nonmatchings/modulemgr", func_00000C4C);
+#if FW_VERSION == 100
+s32 func_00000C4C(SceModule *mod) {
+    u32 *cur;
+    u32 *end;
+    u32 *cur2;
+    SceResidentLibraryEntryTable *ent;
+    SceResidentLibraryEntryTable *ent2;
+    s32 ret;
+
+    if (mod->entSize != 0) {
+        cur = mod->entTop;
+        end = cur + mod->entSize / 4;
+        while (cur < end) {
+            ent = (SceResidentLibraryEntryTable *)cur;
+            if (ent->attribute & 1) {
+                if (mod->status & 0x100) {
+                    ret = func_000003B0(ent);
+                } else {
+                    ret = func_00000394(ent);
+                }
+                if (ret != 0) {
+                    Kprintf("modulemgr.c:%s:sceKernelRegisterLibrary failed 0x%x\n", "ModuleRegisterLibraries", ret);
+                    cur2 = mod->entTop;
+                    while (cur2 < cur) {
+                        ent2 = (SceResidentLibraryEntryTable *)cur2;
+                        if (ent2->attribute & 1) {
+                            func_00000474(ent2);
+                        }
+                        cur2 += ent2->len;
+                    }
+                    Kprintf(&D_00006DA0, "ModuleRegisterLibraries", ret);
+                    return ret;
+                }
+            } else if (ent->attribute < 0) {
+                func_00000984(mod, ent);
+            } else {
+                Kprintf("modulemgr.c:%s:don't auto export library [%s]: 0x%x\n", "ModuleRegisterLibraries", ent->libName, (u16)ent->attribute);
+            }
+            cur += ent->len;
+        }
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 103
+s32 func_00000C4C(SceModule *mod) {
+    u32 *cur;
+    u32 *end;
+    u32 *cur2;
+    SceResidentLibraryEntryTable *ent;
+    SceResidentLibraryEntryTable *ent2;
+    s32 ret;
+
+    if (mod->entSize != 0) {
+        cur = mod->entTop;
+        end = cur + mod->entSize / 4;
+        while (cur < end) {
+            ent = (SceResidentLibraryEntryTable *)cur;
+            if (ent->attribute & 1) {
+                if (mod->status & 0x100) {
+                    ret = func_000003B0(ent);
+                } else {
+                    ret = func_00000394(ent);
+                }
+                if (ret != 0) {
+                    Kprintf("modulemgr.c:%s:sceKernelRegisterLibrary failed 0x%x\n", "ModuleRegisterLibraries", ret);
+                    cur2 = mod->entTop;
+                    while (cur2 < cur) {
+                        ent2 = (SceResidentLibraryEntryTable *)cur2;
+                        if (ent2->attribute & 1) {
+                            func_00000474(ent2);
+                        }
+                        cur2 += ent2->len;
+                    }
+                    Kprintf(&D_00006DA0, "ModuleRegisterLibraries", ret);
+                    return ret;
+                }
+            } else if (ent->attribute < 0) {
+                func_00000984(mod, ent);
+            } else {
+                Kprintf("modulemgr.c:%s:don't auto export library [%s]: 0x%x, size 0x%x\n", "ModuleRegisterLibraries", ent->libName, (u16)ent->attribute, ent->len);
+            }
+            cur += ent->len;
+        }
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 102
+s32 func_00000C4C(SceModule *mod) {
+    u32 *cur;
+    u32 *end;
+    u32 *cur2;
+    SceResidentLibraryEntryTable *ent;
+    SceResidentLibraryEntryTable *ent2;
+    s32 ret;
+
+    if (mod->entSize != 0) {
+        cur = mod->entTop;
+        end = cur + mod->entSize / 4;
+        while (cur < end) {
+            ent = (SceResidentLibraryEntryTable *)cur;
+            if (ent->attribute & 1) {
+                if (mod->status & 0x100) {
+                    ret = func_000003B0(ent);
+                } else {
+                    ret = func_00000394(ent);
+                }
+                if (ret != 0) {
+                    func_000045D4("modulemgr.c:%s:sceKernelRegisterLibrary failed 0x%x\n", "ModuleRegisterLibraries", ret);
+                    cur2 = mod->entTop;
+                    while (cur2 < cur) {
+                        ent2 = (SceResidentLibraryEntryTable *)cur2;
+                        if (ent2->attribute & 1) {
+                            func_00000474(ent2);
+                        }
+                        cur2 += ent2->len;
+                    }
+                    func_000045D4(&D_00006DA0, "ModuleRegisterLibraries", ret);
+                    return ret;
+                }
+            } else if (ent->attribute < 0) {
+                func_00000984(mod, ent);
+            } else {
+                func_000045D4("modulemgr.c:%s:don't auto export library [%s]: 0x%x\n", "ModuleRegisterLibraries", ent->libName, (u16)ent->attribute);
+            }
+            cur += ent->len;
+        }
+    }
+    return 0;
+}
+
 s32 func_00000E1C(SceModule *mod) {
     u32 *cur;
     u32 *end;
@@ -1941,39 +2072,6 @@ SceUID sceKernelLoadModuleBufferWithApitype(void *buf, s32 flags, s32 apiType, S
 }
 #endif
 
-#if FW_VERSION == 103
-SceUID sceKernelLoadModuleBufferWithApitype(void *buf, s32 flags, s32 apiType, SceKernelLMOption *option) {
-    SceModuleMgrParam modParams;
-    s32 oldK1;
-    s32 ret;
-
-    memset(&modParams, 0, sizeof(modParams));
-    oldK1 = shiftK1Noreorder();
-    if (k1IsUserMode()) {
-        func_00004694("modulemgr.c:%s:SCE_KERNEL_ERROR_ILLEGAL_PERM_CALL\n", "sceKernelLoadModuleBufferWithApitype");
-        setK1(oldK1);
-        return 0x80020149;
-    }
-    if (option != NULL && k1IsUserMode() && (s32)((u32)option | ((u32)option + sizeof(*option))) < 0) {
-        setK1(oldK1);
-        return 0x800200D3;
-    }
-    if (sceKernelIsIntrContext()) {
-        setK1(oldK1);
-        return 0x80020064;
-    }
-    memset(&modParams, 0, sizeof(modParams));
-    modParams.modeStart = CMD_RELOCATE_MODULE;
-    modParams.apiType = apiType;
-    modParams.modeFinish = CMD_RELOCATE_MODULE;
-    modParams.fileBase = buf;
-    modParams.fd = (SceUID)buf;
-    ret = func_000026F8(&modParams, option);
-    setK1(oldK1);
-    return ret;
-}
-#endif
-
 #if FW_VERSION == 100
 s32 func_00002764(SceUID fd, s32 flags, SceKernelLMOption *option) {
     SceModuleMgrParam modParams;
@@ -1985,7 +2083,9 @@ s32 func_00002764(SceUID fd, s32 flags, SceKernelLMOption *option) {
     modParams.fileBase = NULL;
     return func_000026F8(&modParams, option);
 }
+#endif
 
+#if FW_VERSION == 100 || FW_VERSION == 103
 SceUID sceKernelLoadModuleBufferWithApitype(void *buf, s32 flags, s32 apiType, SceKernelLMOption *option) {
     SceModuleMgrParam modParams;
     s32 oldK1;
@@ -2702,7 +2802,7 @@ SceUID func_000034B8(SceSize bufSize, void *buf, s32 flags, SceKernelLMOption *o
         return 0x80020064;
     }
     if (k1IsUserMode() && func_0000480C() != 2) {
-        func_00004694("modulemgr.c:%s:This API for USBWLAN only\n", "sceKernelLoadModuleBufferUsbWlan");
+        Kprintf("modulemgr.c:%s:This API for USBWLAN only\n", "sceKernelLoadModuleBufferUsbWlan");
         setK1(oldK1);
         return 0x80020149;
     }
@@ -2715,7 +2815,7 @@ SceUID func_000034B8(SceSize bufSize, void *buf, s32 flags, SceKernelLMOption *o
     setK1(oldK1);
     return ret;
 bad:
-    func_00004694(D_00005B90, "sceKernelLoadModuleBufferUsbWlan");
+    Kprintf(D_00005B90, "sceKernelLoadModuleBufferUsbWlan");
     setK1(oldK1);
     return 0x800200D3;
 }
@@ -3014,7 +3114,7 @@ s32 func_000038D0(SceUID modId, SceUID callerModId, SceSize argSize, void *argp,
     mod = sceKernelModuleFromUID(modId);
     modParams.pMod = mod;
     if (mod != NULL && (mod->attribute & 1)) {
-        func_00004694(D_00005DE0, "StopModuleApiBody");
+        Kprintf(D_00005DE0, "StopModuleApiBody");
         return 0x80020136;
     }
     modParams.modeStart = CMD_STOP_MODULE;
@@ -3875,11 +3975,96 @@ INCLUDE_ASM("nonmatchings/modulemgr", func_00004708);
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/modulemgr", func_00003E9C);
+
+s32 func_00004058(SceModule *mod) {
+    u32 *cur;
+    u32 *end;
+    u32 *cur2;
+    SceResidentLibraryEntryTable *ent;
+    SceResidentLibraryEntryTable *ent2;
+    s32 ret;
+
+    if (mod->entSize != 0) {
+        cur = mod->entTop;
+        end = cur + mod->entSize / 4;
+        while (cur < end) {
+            ent = (SceResidentLibraryEntryTable *)cur;
+            if (ent->attribute & 1) {
+                if (mod->status & 0x100) {
+                    ret = sceKernelRegisterLibraryForUser(ent);
+                } else {
+                    ret = sceKernelRegisterLibrary(ent);
+                }
+                if (ret != 0) {
+                    Kprintf("modulemgr.c:%s:sceKernelRegisterLibrary failed 0x%x\n", "ModuleRegisterLibraries", ret);
+                    cur2 = mod->entTop;
+                    while (cur2 < cur) {
+                        ent2 = (SceResidentLibraryEntryTable *)cur2;
+                        if (ent2->attribute & 1) {
+                            sceKernelReleaseLibrary(ent2);
+                        }
+                        cur2 += ent2->len;
+                    }
+                    Kprintf("modulemgr.c:%s:failed with error 0x%08x\n", "ModuleRegisterLibraries", ret);
+                    return ret;
+                }
+            } else if (ent->attribute < 0) {
+                func_0000428C(mod, ent);
+            } else {
+                Kprintf("modulemgr.c:%s:don't auto export library [%s]: 0x%x, size 0x%x\n", "ModuleRegisterLibraries", ent->libName, (u16)ent->attribute, ent->len);
+            }
+            cur += ent->len;
+        }
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 152
+s32 func_00004058(SceModule *mod) {
+    u32 *cur;
+    u32 *end;
+    u32 *cur2;
+    SceResidentLibraryEntryTable *ent;
+    SceResidentLibraryEntryTable *ent2;
+    s32 ret;
+
+    if (mod->entSize != 0) {
+        cur = mod->entTop;
+        end = cur + mod->entSize / 4;
+        while (cur < end) {
+            ent = (SceResidentLibraryEntryTable *)cur;
+            if (ent->attribute & 1) {
+                if (mod->status & 0x100) {
+                    ret = sceKernelRegisterLibraryForUser(ent);
+                } else {
+                    ret = sceKernelRegisterLibrary(ent);
+                }
+                if (ret != 0) {
+                    Kprintf("modulemgr.c:%s:sceKernelRegisterLibrary failed 0x%x\n", "ModuleRegisterLibraries", ret);
+                    cur2 = mod->entTop;
+                    while (cur2 < cur) {
+                        ent2 = (SceResidentLibraryEntryTable *)cur2;
+                        if (ent2->attribute & 1) {
+                            sceKernelReleaseLibrary(ent2);
+                        }
+                        cur2 += ent2->len;
+                    }
+                    return ret;
+                }
+            } else if (ent->attribute < 0) {
+                func_00004A7C(mod, ent);
+            } else {
+                Kprintf("modulemgr.c:%s:don't auto export library [%s]: 0x%x, size 0x%x\n", "ModuleRegisterLibraries", ent->libName, (u16)ent->attribute, ent->len);
+            }
+            cur += ent->len;
+        }
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/modulemgr", func_00004058);
-
 s32 func_000041DC(SceModule *mod) {
     u32 *cur;
     u32 *end;

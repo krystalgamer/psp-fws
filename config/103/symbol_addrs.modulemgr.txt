@@ -116,3 +116,4 @@ memset = 0x00004784; // type:func rom:0x4804
 D_00004C90_v103 = 0x00004C90; // rom:0x4D10
 D_00005B90_v103 = 0x00005B90; // rom:0x5C10
 // shared names (tools/add_version.py) end
+Kprintf = 0x00004694; // type:func
