@@ -160,6 +160,7 @@ public:
 class MessageBox {
 public:
     int HideDelete();
+    void SetColor(float, float, float, float);
 };
 
 class PhSPrim {

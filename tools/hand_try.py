@@ -236,7 +236,7 @@ def member_symbol(body, names):
     sm = re.search(r"(?://|/\*)\s*symbol:\s*(\w+)", body)
     if sm:
         return sm[1], "symbol comment"
-    m = re.search(r"^[^\n;#(]*?\b((?:\w+::)+~?\w+)\s*\(", body, re.M) or \
+    m = re.search(r"^[^\n;#(]*?\b((?:\w+::)+(?:~?\w+|operator\s*[^\s(\w][^\s(]*))\s*\(", body, re.M) or \
         re.search(r"^(?!static\b)(?!(?:if|while|for|switch|return|else|do)\b)(?=[A-Za-z_])[^\n;#(]*?\b(\w+|operator\s*[^\s(\w][^\s(]*)\s*\(", body, re.M)
     if not m:
         return None, "C++ member definition not understood"

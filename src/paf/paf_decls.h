@@ -648,6 +648,7 @@ public:
     s32 Mirror();
     s32 Resize(paf::ImageExtent const&, paf::OpResizeType);
     s32 SetCancelFunc(bool (*)(void*), void*);
+    int UnLoad();
 };
 }
 namespace paf {
@@ -984,8 +985,16 @@ public:
     int DecRef();
     static PSJSValueImpl *NewFromPool(PSJSContext const&);
     s32 refCount;
-    s32 type;           /* 9: object */
-    PSJSObject *obj;
+    s32 type;           /* 2: bool, 4: number, 9: object */
+    union {
+        PSJSObject *obj;
+        float f;
+        bool b;
+        s32 i;
+    };
+    s32 unkC;
+    static PSJSValueImpl *NewFromPool(PSJSContext const&, float);
+    static PSJSValueImpl *NewFromPool(PSJSContext const&, bool);
 };
 /* a reference to a PSJSValueImpl (released by the inline destructor) */
 class PSJSValue {
@@ -995,6 +1004,8 @@ public:
     int IsClass(unsigned short const*) const;
     void SetAttr(psjsname const&, PSJSValue const&);
     ~PSJSValue() { if (impl) impl->DecRef(); }
+    void operator=(PSJSValueImpl*);
+    void operator=(PSJSValue const&);
 };
 /* name -> value tree (nodes: parent, left, right, psjsname, PSJSValueImpl); name guessed */
 class PSJSAttrMap {
@@ -5548,9 +5559,13 @@ typedef struct psjsname_impl psjsname_impl;
 typedef struct psjsstring_impl psjsstring_impl;
 struct Class_00126170 {
     void *vptr;
+    u8 pad4[0x8];
+    s32 unkC;
 };
 struct Class_00126230 {
     void *vptr;
+    u8 pad4[0x8];
+    s32 unkC;
 };
 struct Class_00126EC8 {
     void *vptr;
@@ -5586,77 +5601,113 @@ struct Class_0016EE58 {
 };
 struct Class_0016F100 {
     void *vptr;
+    u8 pad4[0x8];
+    s32 unkC;
 };
 struct Class_0016F138 {
     void *vptr;
+    u8 pad4[0x8];
+    s32 unkC;
 };
 struct Class_0016F170 {
     void *vptr;
+    u8 pad4[0x8];
+    s32 unkC;
 };
 struct Class_0016F1A8 {
     void *vptr;
+    u8 pad4[0x8];
+    s32 unkC;
 };
 struct Class_0016F1E0 {
     void *vptr;
+    u8 pad4[0x8];
+    s32 unkC;
 };
 struct Class_0016F218 {
     void *vptr;
+    u8 pad4[0x8];
+    s32 unkC;
 };
 struct Class_0016F288 {
     void *vptr;
+    u8 pad4[0x8];
+    s32 unkC;
 };
 struct Class_0016F2C0 {
     void *vptr;
-    u8 pad4[0x18];
+    u8 pad4[0x8];
+    s32 unkC;
+    u8 pad10[0xC];
     s32 unk1C;
     s32 unk20;
 };
 struct Class_0016F3B8 {
     void *vptr;
-    u8 pad4[0x18];
+    u8 pad4[0x8];
+    s32 unkC;
+    u8 pad10[0xC];
     s32 unk1C;
 };
 struct Class_0016F5D8 {
     void *vptr;
-    u8 pad4[0x18];
+    u8 pad4[0x8];
+    s32 unkC;
+    u8 pad10[0xC];
     s32 unk1C;
     s32 unk20;
 };
 struct Class_0016F610 {
     void *vptr;
-    u8 pad4[0x18];
+    u8 pad4[0x8];
+    s32 unkC;
+    u8 pad10[0xC];
     s32 unk1C;
     s32 unk20;
 };
 struct Class_0016F648 {
     void *vptr;
-    u8 pad4[0x18];
+    u8 pad4[0x8];
+    s32 unkC;
+    u8 pad10[0xC];
     s32 unk1C;
     s32 unk20;
 };
 struct Class_0016F680 {
     void *vptr;
-    u8 pad4[0x18];
+    u8 pad4[0x8];
+    s32 unkC;
+    u8 pad10[0xC];
     s32 unk1C;
     s32 unk20;
 };
 struct Class_0016F6B8 {
     void *vptr;
-    u8 pad4[0x18];
+    u8 pad4[0x8];
+    s32 unkC;
+    u8 pad10[0xC];
     s32 unk1C;
     s32 unk20;
 };
 struct Class_0016FCD0 {
     void *vptr;
+    u8 pad4[0x8];
+    s32 unkC;
 };
 struct Class_0016FE50 {
     void *vptr;
+    u8 pad4[0x8];
+    s32 unkC;
 };
 struct Class_0016FFC0 {
     void *vptr;
+    u8 pad4[0x8];
+    s32 unkC;
 };
 struct Class_00170570 {
     void *vptr;
+    u8 pad4[0x8];
+    s32 unkC;
 };
 struct Class_00171640 {
     void *vptr;
@@ -5812,18 +5863,24 @@ struct PSJSHeap {
 };
 struct PSJSObject {
     void *vptr;
+    u8 pad4[0x8];
+    s32 unkC;
 };
 struct PSJSPage {
     void *vptr;
 };
 struct PSJSValue {
     void *vptr;
+    u8 pad4[0x8];
+    s32 unkC;
 };
 struct PSJSValueArray {
     void *vptr;
 };
 struct PSJSValueImpl {
     void *vptr;
+    u8 pad4[0x8];
+    s32 unkC;
 };
 struct PSJSValueList {
     void *vptr;
@@ -7071,6 +7128,8 @@ s32 func_0002FC40(s32 arg0, s32 arg1);
 s32 func_0002FC54(s32 arg0, s32 arg1);
 M2C_UNK *func_0002FC88(void);
 s32 func_00030334(s32 *arg0, s32 arg1);
+void func_00030728(PSJSValueImpl *);
+void func_00030A94(s32, PSJSValueImpl *);
 void func_0003191C(struct Unk_func_0003191C_0 *arg0);
 void func_00031CC0(u32 arg0);
 s32 func_00031CDC(s32 *arg0);

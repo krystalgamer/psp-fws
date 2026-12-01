@@ -1074,7 +1074,20 @@ void func_000CB824(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", scePaf_6741C662);
 
+#if FW_VERSION < 200
+void paf::MessageBox::SetColor(float r, float g, float b, float a) {
+    s32 p = *(s32 *) ((u8 *) this + 0x88);
+
+    if (p != 0) {
+        vec4 color(r, g, b, a);
+
+        M2C_FIELD(*(void **) p, void (**)(s32, vec4 const &), 0x50)(p, color);
+        ((paf::PhHandler *) p)->KillTimerCB(0x1000002);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", _ZN3paf10MessageBox8SetColorEffff);
+#endif
 
 #if FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_00072600);
@@ -1628,9 +1641,7 @@ int paf::PhSText::SetColumnOffset(float off) {
         func_000CDBF8(this, (*((u8 *) this + 0x7C) != 0 || *((u8 *) this + 0x7D) != 0) ? 1 : 2);
     }
 }
-#endif
-
-#if FW_VERSION >= 200
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", _ZN3paf7PhSText15SetColumnOffsetEf);
 #endif
 
