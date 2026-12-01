@@ -364,7 +364,7 @@ int vshRegSysconfGetAuthPassword(void *value);
 int vshRegSysconfGetDateTimeFormat(void *date, void *time);
 int vshRegSysconfGetDisplayLanguage(void *value);
 int vshRegSysconfGetParentalLockLevel(void *value);
-int vshRegSysconfGetRegistry(u32, char const *, int, int, void *);
+int vshRegSysconfGetRegistry(u32 h, char const *path, int type, int size, void *value);
 int vshRegSysconfGetSummerTimeMode(void *value);
 int vshRegSysconfGetTimezoneArea(void *value);
 int vshRegSysconfGetUserName(void *value);

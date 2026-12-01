@@ -179,7 +179,7 @@
   "vshRegSysconfGetDateTimeFormat": "int vshRegSysconfGetDateTimeFormat(void *date, void *time);",
   "vshRegSysconfGetDisplayLanguage": "int vshRegSysconfGetDisplayLanguage(void *value);",
   "vshRegSysconfGetParentalLockLevel": "int vshRegSysconfGetParentalLockLevel(void *value);",
-  "vshRegSysconfGetRegistry": "int vshRegSysconfGetRegistry(u32, char const *, int, int, void *);",
+  "vshRegSysconfGetRegistry": "int vshRegSysconfGetRegistry(u32 h, char const *path, int type, int size, void *value);",
   "vshRegSysconfGetSummerTimeMode": "int vshRegSysconfGetSummerTimeMode(void *value);",
   "vshRegSysconfGetTimezoneArea": "int vshRegSysconfGetTimezoneArea(void *value);",
   "vshRegSysconfGetUserName": "int vshRegSysconfGetUserName(void *value);",

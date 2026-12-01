@@ -120,7 +120,51 @@ int vshRegSysconfOpenRegistry(SceRegParam *reg, u32 *h) {
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfOpenRegistry);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+int vshRegSysconfGetRegistry(u32 h, char const *path, int type, int size, void *value) {
+    char dir[0x101];
+    char name[0x101];
+    u32 cat;
+    u32 ktype;
+    u32 ksize;
+    int r;
+
+    if (path == NULL) {
+        return 0;
+    }
+    sce_paf_private_memset(dir, 0, 0x101);
+    sce_paf_private_memset(name, 0, 0x101);
+    r = func_00000168(path, dir, name);
+    if (r != 0) {
+        return r;
+    }
+    r = sceRegOpenCategory(h, dir, 2, &cat);
+    if (r != 0) {
+        return r;
+    }
+    r = sceRegGetKeyInfoByName(cat, name, &ktype, &ksize);
+    if (r == 0) {
+        if (ktype != type) {
+            goto bad;
+        }
+        if (size >= (int) ksize) {
+            r = sceRegGetKeyValueByName(cat, name, value, ksize);
+            if (r == 0) {
+                sceRegCloseCategory(cat);
+                return 0;
+            }
+        } else {
+bad:
+            sceRegCloseCategory(cat);
+            return 0x80108401;
+        }
+    }
+    sceRegCloseCategory(cat);
+    return r;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfGetRegistry);
 #endif
 
