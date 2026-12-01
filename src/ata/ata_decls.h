@@ -175,6 +175,7 @@ extern s32 D_000046E8;
 extern s32 D_000046EC;
 extern SceAtaAhbBlock D_00004700;
 extern s32 D_00004728;
+extern char D_0000510C[];
 extern M2C_UNK func_00003D3C;
 extern SceAtaDrive g_ataDrive;
 
