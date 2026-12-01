@@ -1793,11 +1793,38 @@ s32 func_0000BB3C(const u8 *end, const u8 *p) {
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000BB3C);
 #endif
 
-#if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000BBAC);
+#if FW_VERSION < 201
+s32 func_0000BBAC(const char *a, const char *b) {
+    s32 ret = -1;
+    s32 i;
+
+    for (i = 0; i < 0x103; i++, a++, b++) {
+        if (*a == '\0' && *b == '\0') {
+            ret = 0;
+            break;
+        }
+        if (*a != '\0' && *b == '\0') {
+            ret = -1;
+            break;
+        }
+        if (*a == '\0' && *b != '\0') {
+            ret = 1;
+            break;
+        }
+        if (*a != *b) {
+            if ((*a == '\\' || *b == '/') && (*a == '/' || *b == '\\'))
+                continue;
+            ret = -1;
+            break;
+        }
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000BBAC);
+
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00013A44);
 #endif
 

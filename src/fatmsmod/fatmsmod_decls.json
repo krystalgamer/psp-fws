@@ -200,7 +200,7 @@
   "func_0000BA78": "s32 func_0000BA78(void);",
   "func_0000BAF8": "void func_0000BAF8(u32 arg0);",
   "func_0000BB3C": "s32 func_0000BB3C(const u8 *end, const u8 *p);",
-  "func_0000BBAC": "s32 func_0000BBAC(s32);",
+  "func_0000BBAC": "#if FW_VERSION >= 201\ns32 func_0000BBAC(s32); /* 2.x: another function under this name */\n#else\ns32 func_0000BBAC(const char *a, const char *b);\n#endif",
   "func_0000BC38": "void func_0000BC38(s32 a0, const char *path);",
   "func_0000BC84": "void func_0000BC84(void);",
   "func_0000BCF0": "s32 func_0000BCF0(void);",

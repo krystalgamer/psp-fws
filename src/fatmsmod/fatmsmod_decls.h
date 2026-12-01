@@ -794,7 +794,11 @@ void func_0000BA44(char *end);
 s32 func_0000BA78(void);
 void func_0000BAF8(u32 arg0);
 s32 func_0000BB3C(const u8 *end, const u8 *p);
-s32 func_0000BBAC(s32);
+#if FW_VERSION >= 201
+s32 func_0000BBAC(s32); /* 2.x: another function under this name */
+#else
+s32 func_0000BBAC(const char *a, const char *b);
+#endif
 void func_0000BC38(s32 a0, const char *path);
 void func_0000BC84(void);
 s32 func_0000BCF0(void);
