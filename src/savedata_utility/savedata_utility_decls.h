@@ -38,7 +38,8 @@ public:
 class SuMem_00000464 {
 public:
     ~SuMem_00000464();
-    u8 pad[0xC];
+    char *unk0;
+    u8 pad4[0x8];
 };
 #endif
 
@@ -1600,9 +1601,6 @@ struct PhHandler {
 struct PhXmList {
     void *vptr;
 };
-struct SuMem_00000464 {
-    void *vptr;
-};
 struct SuMem_00011F6C {
     void *vptr;
 };
@@ -1709,6 +1707,7 @@ extern s32 D_00027518;
 extern s32 D_00028268;
 extern M2C_UNK D_00028288;
 extern s32 D_00028394;
+extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
 extern M2C_UNK func_00001438;
 extern M2C_UNK func_00001DE0;
 extern M2C_UNK func_00001F04;
