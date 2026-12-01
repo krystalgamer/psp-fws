@@ -286,6 +286,7 @@
  "vars": {
   "D_0000C56C": "extern char D_0000C56C[];",
   "D_0000C5B4": "extern char D_0000C5B4[];",
+  "D_0000C990": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern char D_0000C990[]; /* \"lfatfs.c:%s:sceKernelWaitSema failed 0x%08x\\n\" */\nextern char D_0000C9C0[]; /* \"LockSema\" */\n#endif",
   "D_0000CD6C": "extern char D_0000CD6C[];",
   "D_0000CD94": "extern char D_0000CD94[];",
   "D_0000CDB4": "extern char D_0000CDB4[];",
@@ -301,6 +302,7 @@
   "D_0000D354": "extern SceUID D_0000D354;",
   "D_0000D360": "extern volatile SceUID D_0000D360;",
   "D_0000D464": "extern u8 D_0000D464[256];",
+  "D_0000D604": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern s32 D_0000D604; /* unit count */\nextern UFatUnit *D_0000D608; /* unit array */\n#endif",
   "D_0000D60C": "extern void *D_0000D60C;",
   "D_0000D610": "extern void **D_0000D610;",
   "D_0000D614": "extern void *D_0000D614;",

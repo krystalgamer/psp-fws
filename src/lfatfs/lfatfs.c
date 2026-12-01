@@ -183,7 +183,24 @@ INCLUDE_RODATA("nonmatchings/lfatfs", D_0000CA28);
 INCLUDE_RODATA("nonmatchings/lfatfs", D_0000CB3C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 152
+s32 func_000005EC(void) {
+    s32 i;
+
+    for (i = 0; i < D_0000D604; i++) {
+        UFatUnit *u = &D_0000D608[i];
+
+        if (u->flags & 1) {
+            if (func_00005DC0(u) < 0)
+                Kprintf("lfatfs.c:%s:fatbuf sync error\n", "sync_all_unit");
+        }
+    }
+    func_00009150();
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", func_000005EC);
 #endif
 
@@ -536,7 +553,35 @@ INCLUDE_ASM("nonmatchings/lfatfs", module_reboot_before);
 INCLUDE_RODATA("nonmatchings/lfatfs", D_0000C990);
 
 INCLUDE_RODATA("nonmatchings/lfatfs", D_0000C9C0);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 module_reboot_phase(s32 phase) {
+    s32 ret;
+
+    switch (phase) {
+    case 2:
+        ret = sceKernelWaitSema(D_0000E094, 1, NULL);
+        if (ret < 0) {
+            Kprintf(D_0000C990, D_0000C9C0, ret);
+            Kprintf("lfatfs.c:%s:LockSema failed 0x%08x\n", "_sceLfatfsRebootPhase", ret);
+        }
+        break;
+    case 1:
+        ret = sceKernelSignalSema(D_0000E094, 1);
+        if (ret < 0) {
+            Kprintf("lfatfs.c:%s:sceKernelSignalSema failed 0x%08x\n", "UnlockSema", ret);
+            Kprintf("lfatfs.c:%s:LockSema failed 0x%08x\n", "_sceLfatfsRebootPhase", ret);
+        }
+        break;
+    case 0:
+        break;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", module_reboot_phase);
 #endif
 

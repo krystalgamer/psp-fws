@@ -381,6 +381,10 @@ struct SceIoDeviceTable {
 
 extern char D_0000C56C[];
 extern char D_0000C5B4[];
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern char D_0000C990[]; /* "lfatfs.c:%s:sceKernelWaitSema failed 0x%08x\n" */
+extern char D_0000C9C0[]; /* "LockSema" */
+#endif
 extern char D_0000CD6C[];
 extern char D_0000CD94[];
 extern char D_0000CDB4[];
@@ -399,6 +403,10 @@ extern char D_0000D264[];
 extern SceUID D_0000D354;
 extern volatile SceUID D_0000D360;
 extern u8 D_0000D464[256];
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern s32 D_0000D604; /* unit count */
+extern UFatUnit *D_0000D608; /* unit array */
+#endif
 extern void *D_0000D60C;
 extern void **D_0000D610;
 extern void *D_0000D614;
