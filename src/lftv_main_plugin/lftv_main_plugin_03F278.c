@@ -1192,11 +1192,7 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_00036BB0);
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_00036BD0);
 
-INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_00044470);
-
-void func_00044480(M2C_UNK **arg0) {
-    *arg0 = &D_00057290;
-    operator delete((void *) (arg0));
+Class_00057290_5::~Class_00057290_5() {
 }
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_00036C28);
@@ -1281,13 +1277,7 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_00037504);
 #endif
 
 #if FW_VERSION >= 282
-void func_00044470(M2C_UNK **arg0) {
-    *arg0 = &D_00057290;
-}
-
-void func_00044480(M2C_UNK **arg0) {
-    *arg0 = &D_00057290;
-    operator delete((void *) (arg0));
+Class_00057290_5::~Class_00057290_5() {
 }
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_000444A8);
@@ -1758,24 +1748,11 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_00039C70_v260);
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_00039C80);
 #endif
 
-void func_0004867C(M2C_UNK **arg0) {
-    *arg0 = &D_0005D4E8;
+Class_0005D4E8::~Class_0005D4E8() {
 }
 
-void func_0004868C(M2C_UNK **arg0) {
-    *arg0 = &D_0005D4E8;
-    operator delete((void *) (arg0));
-}
-
-void func_000486B4(struct Unk_func_000486B4_0 *arg0) {
-    arg0->unk0 = &D_0005D450;
-    arg0->unk8 = &D_00057B50;
-}
-
-void func_000486D0(struct Unk_func_000486D0_0 *arg0) {
-    arg0->unk0 = &D_0005D450;
-    arg0->unk8 = &D_00057B50;
-    operator delete((void *) (arg0));
+Class_0005D450::~Class_0005D450() {
+    this->unk8 = &D_00057B50;
 }
 
 void func_00048704(struct Unk_func_00048704_0 *arg0, s32 arg1) {
@@ -1944,7 +1921,11 @@ __asm__(".globl _ZTV14Class_0005D3B0\n_ZTV14Class_0005D3B0 = D_0005D3B0 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D450);
 
+__asm__(".globl _ZTV14Class_0005D450\n_ZTV14Class_0005D450 = D_0005D450 - 8\n");
+
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D4E8);
+
+__asm__(".globl _ZTV14Class_0005D4E8\n_ZTV14Class_0005D4E8 = D_0005D4E8 - 8\n");
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_00046590);

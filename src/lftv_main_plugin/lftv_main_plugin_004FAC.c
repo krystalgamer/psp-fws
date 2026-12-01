@@ -1,5 +1,6 @@
 /* lang: c++ */
-/* cflags: -Os */
+/* cflags: -Os -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "lftv_main_plugin_decls.h"
 
@@ -891,12 +892,6 @@ void func_00007540(struct Unk_func_00007540_0 *arg0) {
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_004FAC", func_00007564);
 
-void func_000075E0(M2C_UNK **arg0) {
-    *arg0 = &D_000576E8;
-}
-
-void func_000075F0(M2C_UNK **arg0) {
-    *arg0 = &D_000576E8;
-    operator delete((void *) (arg0));
+Class_000576E8_2::~Class_000576E8_2() {
 }
 #endif
