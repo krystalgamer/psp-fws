@@ -73,6 +73,8 @@
   "func_00002F80": "void func_00002F80(void *arg0, u32 arg1);",
   "func_0000326C": "s32 func_0000326C(void *arg0);",
   "func_000039F4": "s32 func_000039F4(s32 arg0);",
+  "func_00003AA4": "void func_00003AA4(u8 *buf, SceLoadCoreExecFileInfo *execInfo);",
+  "func_00003E78": "void func_00003E78(u8 *buf, SceLoadCoreExecFileInfo *execInfo);",
   "func_00004404": "s32 func_00004404(void);",
   "func_000046C4": "s32 func_000046C4(s32 arg0);",
   "func_00004A00": "void func_00004A00(u32 *src, u32 *dst, u32 size);",

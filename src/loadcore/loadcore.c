@@ -2054,9 +2054,38 @@ INCLUDE_ASM("nonmatchings/loadcore", func_0000440C);
 INCLUDE_ASM("nonmatchings/loadcore", func_00004630);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/loadcore", sceKernelLoadExecutableObject);
+#if FW_VERSION == 150
+static inline s32 getTagFromHeader(void *buf) {
+    if (((s32 *)buf)[0] == 0x4543537E)
+        return ((s32 *)buf)[1];
+    return 0;
+}
 
+s32 sceKernelLoadExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
+    if (getTagFromHeader(buf) != 0)
+        buf += 0x40;
+    switch (execInfo->elfType) {
+    case 3:
+        func_00003AA4(buf, execInfo);
+        return 0;
+    case 1:
+    case 2:
+        func_00003E78(buf, execInfo);
+        return 0;
+    case 0:
+    case -1:
+    default:
+        Kprintf(D_00006E0C, "sceKernelLoadExecutableObject");
+        return -1;
+    }
+}
+#endif
+
+#if FW_VERSION == 151
+INCLUDE_ASM("nonmatchings/loadcore", sceKernelLoadExecutableObject);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/loadcore", func_00003AA4);
 #endif
 
@@ -2074,7 +2103,39 @@ INCLUDE_ASM("nonmatchings/loadcore", func_00004210);
 INCLUDE_ASM("nonmatchings/loadcore", func_00004490);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+SceModule *sceKernelCreateModule(void) {
+    SceSysmemUidCB *cb;
+    SceModule *mod;
+    s32 intr;
+    s32 ret;
+
+    intr = func_0000665C();
+    ret = sceKernelCreateUID(g_ModuleType, "module", 0, &cb);
+    if (ret < 0) {
+        mod = NULL;
+        Kprintf("module.c:%s:sceKernelCreateUID failed 0x%08x\n", "sceKernelCreateModule", ret);
+    } else {
+        mod = (SceModule *)((u8 *)cb + g_ModuleType->size * 4);
+        if (mod != NULL) {
+            mod->modId = cb->uid;
+            mod->moduleStartThreadPriority = -1;
+            mod->moduleStartThreadStacksize = -1;
+            mod->moduleStartThreadAttr = -1;
+            mod->moduleStopThreadPriority = -1;
+            mod->moduleStopThreadStacksize = -1;
+            mod->moduleStopThreadAttr = -1;
+            mod->moduleRebootBeforeThreadPriority = -1;
+            mod->moduleRebootBeforeThreadStacksize = -1;
+            mod->moduleRebootBeforeThreadAttr = -1;
+        }
+    }
+    func_00006688(intr);
+    return mod;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/loadcore", sceKernelCreateModule);
 #endif
 
