@@ -26,7 +26,7 @@
   "create_query_message": "int create_query_message(enum _sce_pspnet_resolver_flag flag, const char *hostname, char *buf, size_t *buflen, u_int16_t *id);",
   "func_0000055C": "s32 func_0000055C(void);",
   "func_000005B0": "s32 func_000005B0(void);",
-  "func_0000060C": "s32 func_0000060C(s32);",
+  "func_0000060C": "int func_0000060C(int rid);",
   "func_0000065C": "s32 func_0000065C(void);",
   "func_000006B0": "s32 func_000006B0(void);",
   "func_0000070C": "s32 func_0000070C(s32);",
@@ -60,6 +60,8 @@
  },
  "types": {
   "000_dwarf": "/* devkit 0.6.0 DWARF (tools/dwarf_types.py) */\nstruct SceKernelSysClock;\nstruct SceNetInetInAddr;\nstruct SceNetInetSockaddrIn;\nstruct _sce_pspnet_resolver_ctx_list;\nstruct _sce_pspnet_resolver_dns_header;\n\ntypedef unsigned int SceUInt32;\n\ntypedef unsigned int u_int;\n\ntypedef unsigned int size_t;\n\nenum _sce_pspnet_resolver_flag {\n    _SCE_PSPNET_RESOLVER_NTOA = 0,\n    _SCE_PSPNET_RESOLVER_ATON = 1,\n} /* size 0x4 */;\n\ntypedef short unsigned int u_int16_t;\n\ntypedef unsigned char SceUChar8;\n\ntypedef unsigned int SceUInt;\n\ntypedef unsigned char u_int8_t;\n\ntypedef short unsigned int SceUShort16;\n\ntypedef char SceChar8;\n\ntypedef unsigned int u_int32_t;\n\nstruct SceNetInetInAddr {\n    SceUInt32 s_addr;\n} /* size 0x4 */;\n\nstruct _sce_pspnet_resolver_ctx_list {\n    int rid;\n    struct _sce_pspnet_resolver_ctx_list *next;\n    void *buf;\n    size_t buflen;\n    int sockid;\n    int stopped;\n    int resolving;\n} /* size 0x1C */;\n\nstruct SceKernelSysClock {\n    SceUInt low;\n    SceUInt hi;\n} /* size 0x8 */;\n\nstruct _sce_pspnet_resolver_dns_header {\n    u_int16_t id;\n    u_int8_t rd : 1;\n    u_int8_t tc : 1;\n    u_int8_t aa : 1;\n    u_int8_t opcode : 4;\n    u_int8_t qr : 1;\n    u_int8_t rcode : 4;\n    u_int8_t z : 3;\n    u_int8_t ra : 1;\n    u_int16_t qdcount;\n    u_int16_t ancount;\n    u_int16_t nscount;\n    u_int16_t arcount;\n} /* size 0xC */;\n\nstruct SceNetInetSockaddrIn {\n    SceUChar8 sin_len;\n    SceUChar8 sin_family;\n    SceUShort16 sin_port;\n    struct SceNetInetInAddr sin_addr;\n    SceChar8 sin_zero[8];\n} /* size 0x10 */;",
+  "hand_sceNetResolverStartAtoN": "struct _sce_pspnet_resolver_ctx_list *func_000005D0(int id, struct _sce_pspnet_resolver_ctx_list **prev_ptr);",
+  "hand_sceNetResolverStartNtoA": "struct _sce_pspnet_resolver_ctx_list *func_000005D0(int id, struct _sce_pspnet_resolver_ctx_list **prev_ptr);",
   "zz_get_ctx_inline": "/* _sce_pspnet_resolver_get_resolver_ctx as inlined into _sce_pspnet_resolver_delete_ctx (1.00) */\nextern s32 D_00001F78;\nstatic __inline__ __attribute__((always_inline)) struct _sce_pspnet_resolver_ctx_list *get_ctx_inline(int id, struct _sce_pspnet_resolver_ctx_list **prev_ptr)\n{\n    struct _sce_pspnet_resolver_ctx_list *e, *prev = NULL;\n\n    for (e = (struct _sce_pspnet_resolver_ctx_list *)D_00001F78; e != NULL; e = e->next) {\n        if (e->rid == id)\n            break;\n        prev = e;\n    }\n    if (prev_ptr != NULL)\n        *prev_ptr = prev;\n    return e;\n}"
  },
  "vars": {

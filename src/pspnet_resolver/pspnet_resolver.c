@@ -42,7 +42,42 @@ int sceNetResolverStartNtoA(int rid, const char *hostname, struct SceNetInetInAd
 end:
 	return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+int sceNetResolverStartNtoA(int rid, const char *hostname, struct SceNetInetInAddr *addr, u_int timeout, int retry)
+{
+	struct _sce_pspnet_resolver_ctx_list *ctx;
+	int s;
+	int ret;
+
+	ret = 0x80410405;
+	if (rid < 0)
+		goto end;
+	ret = 0x80410403;
+	if (hostname == NULL || addr == NULL)
+		goto end;
+	s = sceKernelCpuSuspendIntr();
+	ctx = func_000005D0(rid, NULL);
+	if (ctx == NULL) {
+		sceKernelCpuResumeIntr(s);
+		ret = 0x80410408;
+		goto end;
+	}
+	if (ctx->resolving > 0) {
+		sceKernelCpuResumeIntr(s);
+		ret = 0x80410409;
+		goto end;
+	}
+	ctx->resolving = 1;
+	sceKernelCpuResumeIntr(s);
+	ret = func_000007D4(ctx, 0, hostname, 0, addr, timeout, retry);
+end:
+	return ret;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pspnet_resolver", sceNetResolverStartNtoA);
 #endif
 
@@ -77,7 +112,42 @@ int sceNetResolverStartAtoN(int rid, const struct SceNetInetInAddr *addr, char *
 end:
 	return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+int sceNetResolverStartAtoN(int rid, const struct SceNetInetInAddr *addr, char *hostname, size_t hostname_len, u_int timeout, int retry)
+{
+	struct _sce_pspnet_resolver_ctx_list *ctx;
+	int s;
+	int ret;
+
+	ret = 0x80410405;
+	if (rid < 0)
+		goto end;
+	ret = 0x80410403;
+	if (hostname == NULL || addr == NULL)
+		goto end;
+	s = sceKernelCpuSuspendIntr();
+	ctx = func_000005D0(rid, NULL);
+	if (ctx == NULL) {
+		sceKernelCpuResumeIntr(s);
+		ret = 0x80410408;
+		goto end;
+	}
+	if (ctx->resolving > 0) {
+		sceKernelCpuResumeIntr(s);
+		ret = 0x80410409;
+		goto end;
+	}
+	ctx->resolving = 1;
+	sceKernelCpuResumeIntr(s);
+	ret = func_000007D4(ctx, 1, hostname, hostname_len, (void *)addr, timeout, retry);
+end:
+	return ret;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pspnet_resolver", sceNetResolverStartAtoN);
 #endif
 
@@ -235,7 +305,30 @@ struct _sce_pspnet_resolver_ctx_list * func_000005D0(int id, struct _sce_pspnet_
     return e;
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_resolver", func_0000060C);
+int func_0000060C(int rid)
+{
+    struct _sce_pspnet_resolver_ctx_list *e, *prev = NULL;
+    int intr;
+    int ret = 0;
+
+    intr = sceKernelCpuSuspendIntr();
+    if ((e = get_ctx_inline(rid, &prev)) == NULL) {
+        ret = 0x80410408;
+        goto out;
+    }
+    if (e->resolving > 0) {
+        ret = 0x80410409;
+    } else {
+        if (prev == NULL)
+            D_00001F78 = (s32)((struct _sce_pspnet_resolver_ctx_list *)D_00001F78)->next;
+        else
+            prev->next = e->next;
+        sceNetFreeInternal(e);
+    }
+out:
+    sceKernelCpuResumeIntr(intr);
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282

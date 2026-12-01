@@ -79,6 +79,10 @@ struct SceNetInetSockaddrIn {
     SceChar8 sin_zero[8];
 } /* size 0x10 */;
 
+struct _sce_pspnet_resolver_ctx_list *func_000005D0(int id, struct _sce_pspnet_resolver_ctx_list **prev_ptr);
+
+struct _sce_pspnet_resolver_ctx_list *func_000005D0(int id, struct _sce_pspnet_resolver_ctx_list **prev_ptr);
+
 /* _sce_pspnet_resolver_get_resolver_ctx as inlined into _sce_pspnet_resolver_delete_ctx (1.00) */
 extern s32 D_00001F78;
 static __inline__ __attribute__((always_inline)) struct _sce_pspnet_resolver_ctx_list *get_ctx_inline(int id, struct _sce_pspnet_resolver_ctx_list **prev_ptr)
@@ -110,7 +114,7 @@ s32 _sce_pspnet_resolver_term(void);
 int create_query_message(enum _sce_pspnet_resolver_flag flag, const char *hostname, char *buf, size_t *buflen, u_int16_t *id);
 s32 func_0000055C(void);
 s32 func_000005B0(void);
-s32 func_0000060C(s32);
+int func_0000060C(int rid);
 s32 func_0000065C(void);
 s32 func_000006B0(void);
 s32 func_0000070C(s32);
