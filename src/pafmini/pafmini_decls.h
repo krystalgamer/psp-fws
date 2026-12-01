@@ -3473,6 +3473,10 @@ public:
     void AnimIconPlay(int, float);
     void AnimIconStop(int);
     void IconSize(int, vec4 const&, float, float);
+    s32 GetExtendedItemPtr(int);
+    void SetTextAlpha(int, float, float, float);
+    void SetInfoImageAlpha(float, float, float);
+    void CloseOff(int, float, float);
 };
 }
 namespace paf {
@@ -6025,6 +6029,8 @@ s32 func_0006AAE8(void);
 s32 func_0006AED4(void* arg0, void* arg1);
 void func_0006AF84(void);
 void func_0006AF8C(void);
+void func_0006B1C0(void *);
+void func_0006B5C4(void *, float, float, float);
 void func_0006BBD4(void *, float, float);
 void func_0006BC30(void *, float, float);
 #if FW_VERSION == 100
