@@ -59,6 +59,7 @@
   "func_00005E1C": "void func_00005E1C(s32 arg0, void *arg1, u32 arg2);",
   "func_0000664C": "s32 func_0000664C(s32 arg0);",
   "func_00006720": "s32 func_00006720(s32 arg0);",
+  "func_0000756C": "#if FW_VERSION >= 150 && FW_VERSION < 201\ns32 func_0000756C(); /* UMD insert/eject callback */\n#endif",
   "func_0000770C": "s32 func_0000770C(void);",
   "func_00007718": "s32 func_00007718(void);",
   "func_00007724": "s32 func_00007724(void);",

@@ -382,6 +382,9 @@ s32 func_00005E10(void);
 void func_00005E1C(s32 arg0, void *arg1, u32 arg2);
 s32 func_0000664C(s32 arg0);
 s32 func_00006720(s32 arg0);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_0000756C(); /* UMD insert/eject callback */
+#endif
 s32 func_0000770C(void);
 s32 func_00007718(void);
 s32 func_00007724(void);
