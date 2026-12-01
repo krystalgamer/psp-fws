@@ -475,9 +475,29 @@ s32 func_00002C90(void) {
     return 1;
 }
 
-INCLUDE_ASM("nonmatchings/paf", _ZNK3paf4View8ArgumentcviEv);
+paf::View::Argument::operator int() const {
+    switch (type) {
+    case 0:
+        return value.i;
+    case 1:
+        return (int) value.f;
+    case 2:
+        return 0;
+    }
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/paf", _ZNK3paf4View8ArgumentcvfEv);
+paf::View::Argument::operator float() const {
+    switch (type) {
+    case 0:
+        return (float) value.i;
+    case 1:
+        return value.f;
+    case 2:
+        return 0.0f;
+    }
+    return 0.0f;
+}
 
 INCLUDE_ASM("nonmatchings/paf", scePaf_8860B0FD);
 

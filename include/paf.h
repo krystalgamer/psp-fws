@@ -125,6 +125,17 @@ public:
 
 class View {
 public:
+    /* an argument of a page event handler */
+    class Argument {
+    public:
+        operator int() const;
+        operator float() const;
+        s32 type;                   /* 0: int, 1: float, 2: string */
+        union {
+            s32 i;
+            float f;
+        } value;
+    };
     SurfaceRCPtr<Surface> GetTexture(const char *name) const;
     void PageOpen(char const*, int, int);
     void PageClose(char const*);
