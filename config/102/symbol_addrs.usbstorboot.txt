@@ -49,3 +49,4 @@ sceUsbstorRecvData = 0x000018C0; // type:func
 sceUsbstor_internal_489E6BF1 = 0x000018C8; // type:func
 sceUsbstor_internal_2CAFEFF1 = 0x000018D0; // type:func
 sceUsbstorGetString = 0x000018D8; // type:func
+sceSemawm_5B6C204D = 0x000018A8; // type:func
