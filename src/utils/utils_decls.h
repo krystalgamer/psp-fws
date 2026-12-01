@@ -37,12 +37,13 @@ s32 func_000026B4(void);
 void sceKernelAssert(s32 test, s32 lvl);
 s32 sceKernelGzipGetComment(s32 arg0);
 s32 sceKernelGzipGetCompressedData(s32 arg0);
-s32 sceKernelGzipGetInfo(s32, s32, s32, s32, s32, s32);
+s32 sceKernelGzipGetInfo(u8 *src, u8 **extra, u8 **name, u8 **comment, u16 *crc, u8 **data);
 s32 sceKernelGzipGetName(s32 arg0);
 s32 sceKernelRegisterLibcRtcFunc(s32 arg0, s32 arg1, s32 arg2);
 s32 sceKernelReleaseLibcRtcFunc(void);
 void sceKernelSetGPIMask(s32 arg0, s32 arg1);
 void sceKernelSetGPOMask(s32 arg0, s32 arg1);
 void sceUtilsKernelDcacheWBinvRange(void *addr, u32 size);
+void *u_memcpy(void *d, const void *s, u32 n) __asm__("memcpy");
 
 #endif

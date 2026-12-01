@@ -377,9 +377,31 @@ INCLUDE_ASM("nonmatchings/utils", sceKernelLibcTime);
 
 INCLUDE_ASM("nonmatchings/utils", sceKernelLibcGettimeofday);
 
+#if FW_VERSION < 201
+s32 sceKernelGzipDecompress(void *dst, s32 dstSize, u8 *src, u32 *outCrc) {
+    u32 trailer[2];
+    void *next;
+    s32 data;
+    s32 ret;
+
+    data = sceKernelGzipGetCompressedData((s32)src);
+    if (data == 0)
+        return 0x80020001;
+    if (src[2] != 8)
+        return 0x80000004;
+    ret = sceKernelDeflateDecompress(dst, dstSize, data, &next);
+    if (ret < 0)
+        return ret;
+    u_memcpy(trailer, next, 8);
+    if (ret != trailer[1])
+        return 0x80000108;
+    if (outCrc != NULL)
+        *outCrc = trailer[0];
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/utils", sceKernelGzipDecompress);
 
-#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/utils", sceKernelGzipGetInfo);
 
 INCLUDE_ASM("nonmatchings/utils", sceKernelGzipGetCompressedData);
@@ -398,7 +420,63 @@ s32 sceKernelGzipIsValid(u8 *p) {
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/utils", sceKernelGzipIsValid);
 #else
-INCLUDE_ASM("nonmatchings/utils", sceKernelGzipGetInfo);
+s32 sceKernelGzipGetInfo(u8 *src, u8 **extra, u8 **name, u8 **comment, u16 *crc, u8 **data) {
+    struct {
+        u16 magic;
+        u8 method;
+        u8 flags;
+        u32 mtime;
+        u8 xfl;
+        u8 os;
+        u8 pad[2];
+    } hdr;
+    u8 *p = src + 10;
+    u32 len;
+
+    if (extra != NULL)
+        *extra = NULL;
+    if (name != NULL)
+        *name = NULL;
+    if (comment != NULL)
+        *comment = NULL;
+    if (crc != NULL)
+        *crc = 0;
+    if (data != NULL)
+        *data = NULL;
+    if (src == NULL)
+        return 0x80000103;
+    u_memcpy(&hdr, src, 12);
+    if (hdr.magic != 0x8B1F)
+        return 0x80000108;
+    if (hdr.flags & 4) {
+        len = p[0] | (p[1] << 8);
+        if (extra != NULL)
+            *extra = p;
+        p += len;
+    }
+    if (hdr.flags & 8) {
+        if (name != NULL)
+            *name = p;
+        while (*p != 0)
+            p++;
+        p++;
+    }
+    if (hdr.flags & 0x10) {
+        if (comment != NULL)
+            *comment = p;
+        while (*p != 0)
+            p++;
+        p++;
+    }
+    if (hdr.flags & 2) {
+        if (crc != NULL)
+            *crc = p[0] | (p[1] << 8);
+        p += 2;
+    }
+    if (data != NULL)
+        *data = p;
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 152
