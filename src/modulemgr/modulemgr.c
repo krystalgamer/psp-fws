@@ -1967,7 +1967,47 @@ s32 start_exe_thread(SceModuleMgrParam *modParams) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/modulemgr", start_exe_thread);
+s32 start_exe_thread(SceModuleMgrParam *modParams) {
+    u8 unused[0x70];
+    s32 result;
+    u32 outBits;
+    SceUID threadId;
+    s32 ret;
+
+    if (sceKernelIsIntrContext()) {
+        Kprintf("modulemgr.c:%s:SCE_KERNEL_ERROR_ILLEGAL_CONTEXT\n", "start_exe_thread");
+        return 0x80020064;
+    }
+    threadId = sceKernelGetThreadId();
+    if (threadId < 0) {
+        Kprintf("modulemgr.c:%s:mythid = 0x%08x\n", "start_exe_thread", threadId);
+        return threadId;
+    }
+    if (threadId == modMgrCB.userThreadId) {
+        Kprintf("module managaer busy.\n");
+        return 0x80020143;
+    }
+    modParams->pResult = &result;
+    modParams->eventId = modMgrCB.eventId;
+    ret = sceKernelWaitSema(modMgrCB.semaId, 1, NULL);
+    if (ret < 0) {
+        Kprintf("modulemgr.c:%s:wresult=0x%08x for 0x%x\n", "start_exe_thread", ret, modMgrCB.semaId);
+        Kprintf(D_00006D34, D_00006D64, "start_exe_thread", 0x939);
+        sceKernelAssert(0, 0);
+        return ret;
+    }
+    ret = sceKernelStartThread(modMgrCB.threadId, sizeof(SceModuleMgrParam), modParams);
+    if (ret < 0) {
+        Kprintf("modulemgr.c:%s:sceKernelStartThread failed: 0x%08x\n", "start_exe_thread", ret);
+    } else {
+        sceKernelWaitEventFlag(modMgrCB.eventId, 1, 0x11, &outBits, NULL);
+    }
+    ret = sceKernelSignalSema(modMgrCB.semaId, 1);
+    if (ret < 0) {
+        Kprintf("modulemgr.c:%s:sceKernelSignalSema failed: 0x%08x\n", "start_exe_thread", ret);
+    }
+    return result;
+}
 #endif
 
 #if FW_VERSION == 100
