@@ -338,7 +338,8 @@ def compile_words(c_text, compiler="1.7.1", opt="-O2"):
                            capture_output=True, text=True)
         if r.returncode or "warning: implicit" in r.stderr:
             return None, r.stderr
-        r = subprocess.run([str(TOOLS / "psp-as-1.3.1"), "-EL", "-G0", "-mulsw", "-o", str(o), str(s)], capture_output=True, text=True)
+        r = subprocess.run([str(TOOLS / "psp-as-1.3.1"), *os.environ.get("HT_ASFLAGS", "").split(), "-EL", "-G0", "-mulsw", "-o", str(o), str(s)],
+                           capture_output=True, text=True)
         if r.returncode:
             return None, r.stderr
         elf = ELFFile(open(o, "rb"))

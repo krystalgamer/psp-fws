@@ -11,6 +11,8 @@ for those versions (FW numbers, ranges inclusive):
     /* compiler[100-152]: 1.5.1 */      versions 1.00 to 1.52
     /* cflags: -O2 -frename-registers */      default (-O2 if absent)
     /* cflags[100,150]: -Os */
+    /* asflags[100]: -g */                  extra psp-as flags (opt-in, none by default;
+                                             -g: no delay-slot swapping by the assembler)
 
 Without either compiler header, a module binary whose .comment names a single
 psp-gcc release we have a cc1 for (KNOWN) uses that cc1.
@@ -72,6 +74,14 @@ def setting(text, ver, mod=None):
     return _pick(text, "compiler", r"[\w.\-]+", vnum, default), _pick(text, "cflags", FLAGS, vnum, "-O2")
 
 
+def asflags(text, ver):
+    """Extra psp-as flags of a unit (opt-in `/* asflags[...]: ... */` header), '' by default."""
+    vnum = int(re.match(r"\d+", str(ver))[0]) if ver is not None else None
+    if vnum is None:
+        return ""
+    return _pick(text, "asflags", r"-[\w-]+(?: -[\w-]+)*", vnum, "")
+
+
 def is_cxx(text):
     """A `/* lang: c++ */` unit is C++, built by cc1plus."""
     return "/* lang: c++ */" in text
@@ -80,7 +90,9 @@ def is_cxx(text):
 if __name__ == "__main__":
     p = Path(sys.argv[1])
     text = p.read_text()
-    if "--cpp" in sys.argv:  # extra preprocessor flags
+    if "--as" in sys.argv:  # extra assembler flags
+        print(asflags(text, sys.argv[2]))
+    elif "--cpp" in sys.argv:  # extra preprocessor flags
         print("-D__cplusplus=1" if is_cxx(text) else "")
     else:
         c, f = setting(text, sys.argv[2], p.parent.name)

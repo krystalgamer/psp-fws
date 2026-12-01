@@ -51,7 +51,7 @@ def compiled_reloc_syms(c_text, comp, opt):
             ol = [x for x in ol if x != "-ffunction-sections"]
         subprocess.run([str(AD.TOOLS / cc), *ol, *extra, "-G0", "-quiet", str(c), "-o", str(sf)],
                        capture_output=True)
-        subprocess.run([str(AD.TOOLS / "psp-as-1.3.1"), "-EL", "-G0", "-mulsw", "-o", str(o), str(sf)],
+        subprocess.run([str(AD.TOOLS / "psp-as-1.3.1"), *os.environ.get("HT_ASFLAGS", "").split(), "-EL", "-G0", "-mulsw", "-o", str(o), str(sf)],
                        capture_output=True)
         elf = ELFFile(open(o, "rb"))
         symtab = elf.get_section_by_name(".symtab")
@@ -658,6 +658,9 @@ def main():
     else:
         os.environ["HT_NOFS"] = "1"
     comp, own = AD.Module.file_setting(srcfile)
+    if "HT_ASFLAGS" not in os.environ and srcfile.exists():  # the unit's opt-in assembler flags
+        import cc_of
+        os.environ["HT_ASFLAGS"] = cc_of.asflags(srcfile.read_text(), AD.Module.VERSION)
     if os.environ.get("HT_COMP"):  # try another compiler release with the file's flags
         comp = os.environ["HT_COMP"]
         own = comp + " " + own.split(" ", 1)[1]
