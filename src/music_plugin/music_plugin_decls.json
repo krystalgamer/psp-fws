@@ -2021,6 +2021,7 @@
   "LAYOUT_152_P12": "/* class layouts: fields moved by 12 bytes from FW 152 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 152\n#define LAYOUT_152_P12 (12)\n#else\n#define LAYOUT_152_P12 0\n#endif",
   "LAYOUT_152_P4": "/* class layouts: fields moved by 4 bytes from FW 152 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 152\n#define LAYOUT_152_P4 (4)\n#else\n#define LAYOUT_152_P4 0\n#endif",
   "LAYOUT_201_P4": "/* class layouts: fields moved by 4 bytes from FW 201 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 201\n#define LAYOUT_201_P4 (4)\n#else\n#define LAYOUT_201_P4 0\n#endif",
+  "Str_000012C0": "#ifdef __cplusplus\n/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */\nclass Str_000012C0 {\npublic:\n    char *buf;\n    ~Str_000012C0();\n};\n#endif",
   "Unk_func_00000F3C_temp_v0": "struct Unk_func_00000F3C_temp_v0 {\n    u8 pad0[0x4];\n    M2C_UNK (*unk4)(M2C_UNK *, M2C_UNK);\n};",
   "hand__ZN14Class_0005DFF8D2Ev": "typedef float f32;",
   "hand_func_00001B64": "typedef void (*func_ptr)(void);",

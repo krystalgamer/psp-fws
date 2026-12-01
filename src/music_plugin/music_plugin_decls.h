@@ -2300,6 +2300,15 @@ public:
 #define LAYOUT_201_P4 0
 #endif
 
+#ifdef __cplusplus
+/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
+class Str_000012C0 {
+public:
+    char *buf;
+    ~Str_000012C0();
+};
+#endif
+
 struct Unk_func_00000F3C_temp_v0 {
     u8 pad0[0x4];
     M2C_UNK (*unk4)(M2C_UNK *, M2C_UNK);
@@ -2570,6 +2579,7 @@ typedef struct Class_00093028 Class_00093028;
 typedef struct FixedAlloc FixedAlloc;
 typedef struct MuBuf_00001290 MuBuf_00001290;
 typedef struct PhHandler PhHandler;
+typedef struct Str_000012C0 Str_000012C0;
 struct Class_0005CDA0 {
     void *vptr;
 };
@@ -3526,6 +3536,9 @@ struct MuBuf_00001290 {
     void *vptr;
 };
 struct PhHandler {
+    void *vptr;
+};
+struct Str_000012C0 {
     void *vptr;
 };
 #endif
