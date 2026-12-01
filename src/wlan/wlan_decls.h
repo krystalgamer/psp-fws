@@ -14,6 +14,8 @@ struct D_0001925C_s {
     s32 unk18;
 };
 
+typedef struct { u16 h[3]; } SceWlanEtherAddr16;
+
 /* NetBSD 1.5 mbuf as in pspnet (partial; layout from pspnet_adhoc) */
 struct m_ext {
     u8 *ext_buf;                /* 0x30 */
