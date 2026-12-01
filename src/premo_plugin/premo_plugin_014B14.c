@@ -710,11 +710,11 @@ INCLUDE_ASM("nonmatchings/premo_plugin_014B14", func_000185D4);
 
 INCLUDE_ASM("nonmatchings/premo_plugin_014B14", func_00018640);
 
-INCLUDE_ASM("nonmatchings/premo_plugin_014B14", func_000186AC);
+INCLUDE_ASM("nonmatchings/premo_plugin_014B14", _ZN14Class_0002AF40D2Ev);
 
-INCLUDE_ASM("nonmatchings/premo_plugin_014B14", func_000186EC);
+INCLUDE_ASM("nonmatchings/premo_plugin_014B14", _ZN14Class_0002AF40D1Ev);
 
-INCLUDE_ASM("nonmatchings/premo_plugin_014B14", func_0001872C);
+INCLUDE_ASM("nonmatchings/premo_plugin_014B14", _ZN14Class_0002AF40D0Ev);
 
 INCLUDE_ASM("nonmatchings/premo_plugin_014B14", func_00018774);
 

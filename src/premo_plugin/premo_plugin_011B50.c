@@ -105,12 +105,18 @@ INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_00011E4C);
 
 INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_00011F80);
 
-INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_000120B4);
+INCLUDE_ASM("nonmatchings/premo_plugin_011B50", _ZN14Class_0002A878D2Ev);
+
+INCLUDE_ASM("nonmatchings/premo_plugin_011B50", _ZN14Class_0002A878D1Ev);
+#else
+INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_000123F0);
 #endif
 
-INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_000123F0);
-
+#if FW_VERSION >= 350
+INCLUDE_ASM("nonmatchings/premo_plugin_011B50", _ZN14Class_0002A878D0Ev);
+#else
 INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_0001272C);
+#endif
 
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_00012A70);
@@ -338,6 +344,10 @@ INCLUDE_ASM("nonmatchings/premo_plugin_011B50", func_00013F6C);
 INCLUDE_RODATA("nonmatchings/premo_plugin_011B50", D_0002A838);
 
 INCLUDE_RODATA("nonmatchings/premo_plugin_011B50", D_0002A878);
+
+#if FW_VERSION >= 350
+__asm__(".globl _ZTV14Class_0002A878\n_ZTV14Class_0002A878 = D_0002A878 - 8\n");
+#endif
 
 INCLUDE_RODATA("nonmatchings/premo_plugin_011B50", D_0002A910);
 
