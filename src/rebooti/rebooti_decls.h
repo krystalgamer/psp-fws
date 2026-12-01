@@ -569,7 +569,7 @@ s32 func_0000CF74(void);
 s32 func_0000CFD8(void *arg);
 s64 func_0000D02C(SceOff off, s32 whence);
 s32 func_0000D090(s32 a0, s32 a1);
-s32 func_0000D0E0(void);
+s32 func_0000D0E0(const void *buf, s32 size);
 s32 func_0000D0EC(s32);
 s32 func_0000D5B4(void);
 s32 func_0000E190(s32);

@@ -466,9 +466,43 @@ INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000B148);
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000B284);
 
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000B874);
+s32 func_0000B874(UFatUnit *unit, void *buf, s32 sector, s32 count) {
+    s32 ret;
 
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000B96C);
+    if (sector < 0 || count < 1 || unit->devSectors < sector + count) {
+        return 0x80010005;
+    }
+    ret = func_0000E230((SceOff)sector << unit->devShift, 0);
+    if (ret < 0) {
+        return ret;
+    }
+    ret = func_0000E294((s32)buf, count << unit->devShift);
+    if (ret < 0) {
+        Kprintf("lfatfs.c:%s:r:0x%x\n", "disk_read", ret);
+        return ret;
+    }
+    return 0;
+}
+
+s32 func_0000B96C(UFatUnit *unit, const void *buf, s32 sector, s32 count) {
+    s32 ret;
+
+    if (sector < 0 || count < 1 || unit->devSectors < sector + count) {
+        return 0x80010005;
+    }
+    if (unit->flags & 2) {
+        return 0x8001001E;
+    }
+    ret = func_0000E230((SceOff)sector << unit->devShift, 0);
+    if (ret < 0) {
+        return ret;
+    }
+    ret = func_0000E2E4(buf, count << unit->devShift);
+    if (ret >= 0) {
+        return 0;
+    }
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000BA58);
 
@@ -927,7 +961,7 @@ s32 func_0000E294(s32 a0, s32 a1) {
     return func_0000F990(D_000184C8, a0, a1);
 }
 
-s32 func_0000E2E4(void) {
+s32 func_0000E2E4(const void *buf, s32 size) {
     return 0x8001B000;
 }
 

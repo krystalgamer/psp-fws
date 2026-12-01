@@ -652,7 +652,8 @@ s32 func_0000E098(void);
 s32 func_0000E0B8(void);
 void func_0000E0E8(void);
 void func_0000E108(void);
-s32 func_0000E2E4(void);
+s64 func_0000E230(SceOff off, s32 whence);
+s32 func_0000E2E4(const void *buf, s32 size);
 s32 func_0000E2F0(s32);
 #if FW_VERSION == 100
 s32 func_0000E7B0(void);
