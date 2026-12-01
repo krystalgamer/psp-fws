@@ -1054,6 +1054,16 @@ struct Unk_func_00000B84_temp_v0 {
 };
 
 #ifdef __cplusplus
+/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
+class VStr {
+public:
+    char *buf;
+    s32 len;
+    VStr &operator=(const VStr &o);
+};
+#endif
+
+#ifdef __cplusplus
 /* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */
 class VWStr {
 public:
@@ -1163,6 +1173,7 @@ typedef struct PhSRender PhSRender;
 typedef struct PhScene PhScene;
 typedef struct Str_00001834 Str_00001834;
 typedef struct Str_00001A30 Str_00001A30;
+typedef struct VStr VStr;
 typedef struct VWStr VWStr;
 struct Alloc_0001CB40 {
     void *vptr;
@@ -1509,6 +1520,9 @@ struct Str_00001834 {
     void *vptr;
 };
 struct Str_00001A30 {
+    void *vptr;
+};
+struct VStr {
     void *vptr;
 };
 struct VWStr {
