@@ -1180,25 +1180,6 @@ INCLUDE_ASM("nonmatchings/music_plugin_0516C8", func_00057D84);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0516C8", func_00057DC4);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0516C8", _ZN14Class_00061198D2Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0516C8", _ZN14Class_00061198D1Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0516C8", _ZN14Class_00061198D0Ev);
-
-void func_00057EBC(s32 arg0) {
-    ((Class_00061198 *) (arg0 - 8))->Class_00061198::~Class_00061198();
-}
-
-void func_00057ED8(s32 arg0) {
-    ((Class_00061198 *) (arg0 - 4))->Class_00061198::~Class_00061198();
-}
-
-void func_00057EF4(s32 arg0) {
-    _ZN14Class_00061198D0Ev(arg0 - 8);
-}
-
-void func_00057F10(s32 arg0) {
-    _ZN14Class_00061198D0Ev(arg0 - 4);
+Class_00061198::~Class_00061198() {
 }
 #endif

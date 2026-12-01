@@ -688,14 +688,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_00060B50 is data (vptr = label - 8 + 8) */
-class Class_00060B50 : public Class_00060B08 {
-public:
-    virtual ~Class_00060B50();
-};
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV14Class_00060C38 is data (vptr = label - 8 + 8) */
 class Class_00060C38 {
 public:
@@ -742,6 +734,8 @@ class Class_00060D58 {
 public:
     Class_00060D58();
     virtual ~Class_00060D58();
+    virtual void d08();
+    virtual void d0C();
 };
 #endif
 
@@ -751,6 +745,22 @@ class Class_00060D70 {
 public:
     Class_00060D70();
     virtual ~Class_00060D70();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00060B50 is data (vptr = label - 8 + 8) */
+class Class_00060B50 : public Class_00060D70, public Class_00060D58, public Class_00060B08 {
+public:
+    virtual ~Class_00060B50();
+    virtual void b08();
+    virtual void b0C();
+    virtual void b10();
+    virtual void b14();
+    virtual void b18();
+    virtual void b1C();
+    virtual void b20();
+    virtual void b24();
 };
 #endif
 
@@ -947,6 +957,7 @@ public:
 class Class_00061198 : public Class_00060B50 {
 public:
     virtual ~Class_00061198();
+    virtual void e28();
 };
 #endif
 
@@ -5588,10 +5599,6 @@ void func_00057BCC(s32 **arg0);
 void func_00057BDC(s32 **arg0);
 s32 func_00057E3C(s32);
 s32 func_00057E74(s32);
-void func_00057EBC(s32 arg0);
-void func_00057ED8(s32 arg0);
-void func_00057EF4(s32 arg0);
-void func_00057F10(s32 arg0);
 void func_00057F2C(s32 **arg0);
 void func_00057F3C(s32 **arg0);
 void func_00057F4C(s32 **arg0);
