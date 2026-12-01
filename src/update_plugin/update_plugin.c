@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* cflags[100]: -O2 -fno-merge-constants -ffunction-sections */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -916,7 +917,13 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00000C8C);
 INCLUDE_RODATA("nonmatchings/update_plugin", D_000080A0);
 #endif
 
+#if FW_VERSION == 100
+void func_00000EE8(paf::PhWidget *w) {
+    w->SetInterval(2, 10.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000214C, 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/update_plugin", func_00000EE8);
+#endif
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/update_plugin", func_00000958);
@@ -2262,7 +2269,14 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00004740);
 
 INCLUDE_ASM("nonmatchings/update_plugin", func_0000493C);
 
-INCLUDE_ASM("nonmatchings/update_plugin", func_00004A80);
+s32 func_00004A80(s32 arg0, paf::PhWidget *w) {
+    s32 child = 0;
+
+    if (w != 0) {
+        child = w->GetChild(1);
+    }
+    return child;
+}
 
 INCLUDE_ASM("nonmatchings/update_plugin", func_00004AB8);
 
