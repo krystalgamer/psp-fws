@@ -633,7 +633,9 @@ s32 paf::PhHandler::HandleCommandEvent(paf::PhEvent* cxxp1) {
 #endif
 
 #if FW_VERSION < 270
-s32 _ZN3paf9PhHandler17HandleSystemEventEPNS_7PhEventE(void *self, void *arg1) {
+int paf::PhHandler::HandleSystemEvent(paf::PhEvent* cxxp1) {
+    void *self = (void *) this;
+    void *arg1 = (void *) cxxp1;
     u32 temp_a0;
 
     _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE((s32) self, 0x20000, (s32) arg1);

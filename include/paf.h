@@ -109,6 +109,12 @@ public:
     int HandleFocusInEvent(paf::PhEvent*);
     void DrawThis();
     void SetSize_ontimer(vec4 const&);
+    int SetStyle(int, int, vec4 const&);
+    int GetStyle(int, bool&);
+    int GetStyle(int, vec4&);
+    int GetStyle(int, int, bool&);
+    int GetStyle(int, int, int&);
+    int GetStyle(int, int, vec4&);
 };
 
 class View {

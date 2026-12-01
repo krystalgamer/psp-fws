@@ -1167,7 +1167,9 @@ INCLUDE_ASM("nonmatchings/paf", func_0000BAEC);
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View12StopSoundAllEv);
 
-s32 _ZNK3paf4View9GetWidgetEPv(s32 arg0, s32 arg1) {
+int paf::View::GetWidget(void* cxxp1) const {
+    s32 arg0 = (s32) this;
+    s32 arg1 = (s32) cxxp1;
     return *func_0003F340(arg1);
 }
 #else
@@ -1187,9 +1189,7 @@ void paf::View::SetDrawPriority(int prio) {
     drawPriority = prio;
     func_00001614(D_001A4E1C, this, prio);
 }
-#endif
-
-#if FW_VERSION >= 200
+#else
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View15SetDrawPriorityEi);
 #endif
 
@@ -1211,9 +1211,7 @@ INCLUDE_ASM("nonmatchings/paf", _ZNK3paf4View12GetInterfaceEi);
 int paf::View::SetInterface(int id, void *p) {
     *func_0000CA4C(interfaces, &id) = p;
 }
-#endif
-
-#if FW_VERSION >= 200
+#else
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View12SetInterfaceEiPv);
 #endif
 
