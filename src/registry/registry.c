@@ -2115,7 +2115,32 @@ INCLUDE_ASM("nonmatchings/registry", regFindKey);
 INCLUDE_ASM("nonmatchings/registry", func_0000589C);
 #endif
 
+#if FW_VERSION < 103
+void *func_000059A0(SceRegCatData *d, s32 size, s32 *pos, s32 *num)
+{
+    s32 n = (size + 31) / 32;
+    s32 k = 0;
+    s32 j;
+    s32 bit;
+
+    if (d->unk6 >= n) {
+        for (j = 0; j < n; j++) {
+            k = d->unkA - j;
+            bit = 7 - k % 8;
+            ((u8 *)d)[0xE + k / 8] |= 1 << bit;
+        }
+        d->unkA -= n;
+        *pos = k;
+        *num = n;
+        return (u8 *)d + *pos * 32;
+    }
+    *pos = -1;
+    *num = 0;
+    return NULL;
+}
+#else
 INCLUDE_ASM("nonmatchings/registry", func_000059A0);
+#endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/registry", func_00005284);
