@@ -233,7 +233,7 @@ void func_00004C88(void *arg0, s32 *arg1);
 void func_00005278(u16 *arg0, s32 arg1, s32 arg2);
 u32 func_000052C0(void *arg0, s32 arg1, u32 arg2);
 s32 func_000053A4(SysWriter *arg0, s32 arg1, s32 arg2, s32 arg3);
-s32 func_000054FC(void **, s32);
+s32 func_000054FC(SysWriter *arg0, void *arg1);
 void func_00006148(s32 arg0, s32 arg1);
 s32 func_00006450(void *arg0, void *arg1);
 void func_00006520(void *arg0);

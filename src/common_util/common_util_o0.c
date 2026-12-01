@@ -493,7 +493,105 @@ end:
 INCLUDE_ASM("nonmatchings/common_util_o0", func_000053A4);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+s32 func_000054FC(SysWriter *arg0, void *arg1) {
+    void *sp8;
+    s32 spC;
+    u32 sp10;
+    u32 sp14;
+    u32 sp18;
+    u8 sp20[0x20];
+    u32 sp40;
+    u32 sp44;
+    s32 sp48;
+    sp8 = arg1;
+    spC = 0x14;
+    if (arg1 == NULL) {
+        sp48 = 0x80120000;
+        sp48 |= 0x3;
+    } else if ((LE32(sp8, 0x0)) & 2) {
+        sp48 = 0x80120000;
+        sp48 |= 0x3;
+    } else {
+        func_00004C88(sp8, (s32 *) &sp10);
+        func_00007B88(sp20, 0, 0x20);
+        LE32(LE32(sp8, 0x4), 0x8) = (LE32(LE32(sp8, 0x4), 0x10) * 4 + (spC + 3) / 4) * 4;
+        LE32(LE32(sp8, 0x4), 0xC) = LE32(LE32(sp8, 0x4), 0x8) + ((sp10 + 3) >> 2) * 4;
+        if (arg0->fn(arg0->ctx, LE32(sp8, 0x4), spC) < spC) {
+            sp48 = 0x80120000;
+            sp48 |= 0x2;
+            goto end;
+        }
+        if (func_000053A4(arg0, (spC + 3) / 4 * 4 - spC, (s32) sp20, 0x20) < 0) {
+            sp48 = 0x80120000;
+            sp48 |= 0x2;
+            goto end;
+        }
+        for (sp14 = 0; sp14 < (u32) LE32(LE32(sp8, 0x4), 0x10); sp14 += 1) {
+            sp40 = LE32(sp8, 0x34) + sp14 * 0x10;
+            if ((u32) arg0->fn(arg0->ctx, LE32(sp40, 0x0), 0x10) < 0x10) {
+                sp48 = 0x80120000;
+                sp48 |= 0x2;
+                goto end;
+            }
+        }
+        for (sp14 = 0; sp14 < (u32) LE32(LE32(sp8, 0x4), 0x10); sp14 += 1) {
+            sp40 = LE32(sp8, 0x34) + sp14 * 0x10;
+            sp44 = func_00007D44((char *) LE32(sp40, 0x4)) + 1;
+            if ((u32) arg0->fn(arg0->ctx, LE32(sp40, 0x4), sp44) < sp44) {
+                sp48 = 0x80120000;
+                sp48 |= 0x2;
+                goto end;
+            }
+        }
+        if (func_000053A4(arg0, ((sp10 + 3) >> 2) * 4 - sp10, (s32) sp20, 0x20) < 0) {
+            sp48 = 0x80120000;
+            sp48 |= 0x2;
+            goto end;
+        }
+        sp18 = 0;
+        for (sp14 = 0; sp14 < (u32) LE32(LE32(sp8, 0x4), 0x10); sp14 += 1) {
+            sp44 = LE32(sp8, 0x34) + sp14 * 0x10;
+            if (sp18 < (u32) LE32(LE32(sp44, 0x0), 0xC)) {
+                if (func_000053A4(arg0, LE32(LE32(sp44, 0x0), 0xC) - sp18, (s32) sp20, 0x20) < 0) {
+                    sp48 = 0x80120000;
+                    sp48 |= 0x2;
+                    goto end;
+                }
+                sp18 = LE32(LE32(sp44, 0x0), 0xC);
+            }
+            sp40 = LE32(LE32(sp44, 0x0), 0x4);
+            if (LE32(sp44, 0x8) != 0) {
+                if ((u32) arg0->fn(arg0->ctx, LE32(sp44, 0x8), sp40) < sp40) {
+                    sp48 = 0x80120000;
+                    sp48 |= 0x2;
+                    goto end;
+                }
+            } else {
+                sp40 = 0;
+            }
+            sp18 += sp40;
+        }
+        if (LE32(LE32(sp8, 0x4), 0x10) != 0) {
+            sp44 = LE32(sp8, 0x34) + LE32(LE32(sp8, 0x4), 0x10) * 0x10 - 0x10;
+            sp40 = LE32(LE32(sp44, 0x0), 0xC) + LE32(LE32(sp44, 0x0), 0x8);
+            sp40 = ((sp40 + 3) >> 2) * 4;
+            if (sp18 < sp40) {
+                if (func_000053A4(arg0, sp40 - sp18, (s32) sp20, 0x20) < 0) {
+                    sp48 = 0x80120000;
+                    sp48 |= 0x2;
+                    goto end;
+                }
+            }
+        }
+        sp48 = 0;
+    }
+end:
+    return sp48;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_util_o0", func_000054FC);
 #endif
 
@@ -506,7 +604,7 @@ void sceSystemFileSaveToMemW(s32 arg0, s32 arg1, s32 arg2) {
     sp20[1] = 0;
     sp10[0] = (void *) &func_000052C0;
     sp10[1] = sp20;
-    func_000054FC(sp10, arg2);
+    func_000054FC((SysWriter *) sp10, (void *) arg2);
 }
 #endif
 
@@ -521,7 +619,7 @@ void func_00006148(s32 arg0, s32 arg1) {
     sp20 = (u16) arg0;
     sp10[0] = (void *) &func_00005278;
     sp10[1] = &sp20;
-    func_000054FC(sp10, arg1);
+    func_000054FC((SysWriter *) sp10, (void *) arg1);
 }
 #endif
 
