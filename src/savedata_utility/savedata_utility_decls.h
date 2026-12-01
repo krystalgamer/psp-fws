@@ -144,7 +144,21 @@ public:
 /* vtable _ZTV14Class_000202C8 is data (vptr = label - 8 + 8) */
 class Class_000202C8 {
 public:
+    Class_000202C8();
     virtual ~Class_000202C8();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0001FC98 is data (vptr = label - 8 + 8) */
+class Class_0001FC98 : public Class_000202C8 {
+public:
+    Class_0001FC98();
+    virtual ~Class_0001FC98();
+
+    u8 pad4[0x2C];
+    s32 unk30;
+    s8 unk34;
 };
 #endif
 
@@ -2095,8 +2109,6 @@ u32 func_0000F9CC(void *arg0, u32 arg1);
 M2C_UNK func_0000FAF4(...);
 void func_0000FBB4(void **arg0);
 void ***func_0000FC68(void ***arg0, void *arg1, void **arg2);
-void func_0000FCD0(void *arg0);
-void func_0000FD0C(void *arg0);
 void func_0000FD48(M2C_UNK **arg0);
 void func_0000FD70(M2C_UNK **arg0);
 s32 func_0000FE18(void *arg0);
@@ -2240,7 +2252,6 @@ M2C_UNK func_000156E0(...);
 s32 func_00015770(s32);
 void func_000157FC(s32 arg0);
 M2C_UNK func_00015834(s32);
-void func_000159B0(...);
 void func_00015A68(struct Unk_func_00015A68_0 *arg0);
 M2C_UNK func_00015AAC(...);
 void func_00015B24(void *arg0);
