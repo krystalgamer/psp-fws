@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* linkonce: last */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -36,7 +37,11 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_06BE1C", func_0006ACF0);
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_06BE1C", func_0006AFB4);
 
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin_06BE1C", _ZN14Class_000B4698D2Ev);
+Class_000B4698::~Class_000B4698() {
+    this->unk200 = 0;
+}
+/* back from the D0 thunk's .gnu.linkonce.t section */
+__asm__(".previous");
 #endif
 
 #if FW_VERSION == 352
@@ -48,7 +53,6 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_06BE1C", func_0006C14C);
 #endif
 
 #if FW_VERSION < 310
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin_06BE1C", _ZN14Class_000B4698D1Ev);
 #endif
 
 #if FW_VERSION == 352
@@ -56,7 +60,6 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_06BE1C", func_0006C1B8);
 #endif
 
 #if FW_VERSION < 310
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin_06BE1C", _ZN14Class_000B4698D0Ev);
 #endif
 
 #if FW_VERSION == 352
@@ -86,18 +89,12 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_06BE1C", func_0006C6F0);
 void func_0006C74C(s32 arg0) {
     func_0006C14C(arg0 - 0x3C);
 }
-#else
-void func_0006C74C(s32 arg0) {
-    ((Class_000B4698 *) (arg0 - 0x3C))->Class_000B4698::~Class_000B4698();
-}
 #endif
 
 #if FW_VERSION >= 310
 void func_0006C768(s32 arg0) {
     func_0006C1B8(arg0 - 0x3C);
 }
-#else
-void func_0006C768(s32 arg0) {
-    _ZN14Class_000B4698D0Ev(arg0 - 0x3C);
-}
 #endif
+
+/* < 3.10: the thunks _ZThn60_N14Class_000B4698D1Ev/D0Ev (linkonce, at the unit end) */

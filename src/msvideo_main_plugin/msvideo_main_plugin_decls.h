@@ -854,6 +854,8 @@ public:
 /* vtable _ZTV14Class_000B4698 is data (vptr = label - 8 + 8) */
 class Class_000B4698 : public Class_000B45B8 {
 public:
+    u8 pad40[0x1C0];
+    s32 unk200;
     virtual ~Class_000B4698();
 };
 #endif
@@ -4701,6 +4703,8 @@ struct Class_000B4618 {
 };
 struct Class_000B4698 {
     void *vptr;
+    u8 pad4[0x1FC];
+    s32 unk200;
 };
 struct Class_000B4708 {
     void *vptr;
