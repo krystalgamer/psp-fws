@@ -8970,9 +8970,22 @@ INCLUDE_ASM("nonmatchings/umdman", func_0000A664);
 void func_0000A6E4(s32 arg0) {
     D_00019ABC = arg0;
 }
+#endif
 
+#if FW_VERSION == 150
+void func_0000A6F0(void *key) {
+    if (memcmp(key, D_0000FD5C, 0x20) == 0)
+        func_0000A6E4(1);
+    else
+        func_0000A6E4(0);
+}
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/umdman", func_0000A6F0);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 u32 sceUmdManGetIntrStateFlag(void) {
     return sceAtaGetIntrStateFlag();
 }
@@ -9000,8 +9013,8 @@ s32 func_0000BF5C(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_0000BFF0(void) {
-    return sceAtaSetIntrStateFlag();
+s32 func_0000BFF0(u32 flag) {
+    return sceAtaSetIntrStateFlag(flag);
 }
 #endif
 
@@ -9177,7 +9190,15 @@ s32 func_0000AC10(void) {
 
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManRegisterInsertEjectUMDCallBack);
 
-INCLUDE_ASM("nonmatchings/umdman", sceUmdManUnRegisterInsertEjectUMDCallBack);
+s32 sceUmdManUnRegisterInsertEjectUMDCallBack(void) {
+    s32 intr = sceKernelCpuSuspendIntr();
+
+    ((UmdCbSlot *)&D_00019AB0)->unk8 = 0;
+    ((UmdCbSlot *)&D_00019AB0)->unk4 = 0;
+    ((UmdCbSlot *)&D_00019AB0)->unk0 = 0;
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
 
 s32 func_0000C1B8(void) {
     return D_00019ABC;
@@ -9446,8 +9467,8 @@ u32 sceUmdManGetIntrStateFlag(void) {
     return sceAtaGetIntrStateFlag();
 }
 
-void func_0000AD5C(void) {
-    sceAtaSetIntrStateFlag();
+void func_0000AD5C(u32 flag) {
+    sceAtaSetIntrStateFlag(flag);
 }
 
 void func_0000AD78(void) {
@@ -9805,7 +9826,19 @@ INCLUDE_ASM("nonmatchings/umdman", func_0000B904);
 
 INCLUDE_ASM("nonmatchings/umdman", func_0000B954);
 
-INCLUDE_ASM("nonmatchings/umdman", func_0000B9A4);
+s32 func_0000B9A4(s32 cmd, s32 arg) {
+    s32 ret;
+
+    if (arg != 0)
+        return 0x80010016;
+    if (cmd == 0xB0)
+        ret = func_0000C878(0);
+    else if (cmd == 0xC0)
+        ret = func_0000C0F8(0);
+    else
+        ret = 0x80010016;
+    return ret;
+}
 
 void func_0000BA08(s32 arg0) {
     s32 temp_a0;
@@ -10041,7 +10074,17 @@ void func_0000E428(void) {
 
 }
 
-INCLUDE_ASM("nonmatchings/umdman", func_0000E430);
+void func_0000E430(UmdQueue *q, UmdQItem *item) {
+    if (item != NULL) {
+        if (q->tail == NULL)
+            q->head = item;
+        else
+            q->tail->next = item;
+        q->tail = item;
+        q->count++;
+        item->next = NULL;
+    }
+}
 
 INCLUDE_RODATA("nonmatchings/umdman", D_000105AC);
 
@@ -10051,7 +10094,14 @@ INCLUDE_ASM("nonmatchings/umdman", func_0000E53C);
 
 INCLUDE_ASM("nonmatchings/umdman", func_0000E630);
 
-INCLUDE_ASM("nonmatchings/umdman", func_0000E748);
+void func_0000E748(void) {
+    if (func_00009CAC() == 1) {
+        for (;;) {
+            func_00005E08();
+            sceKernelDelayThread(1000);
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/umdman", func_0000E784);
 

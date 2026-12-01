@@ -100,6 +100,27 @@ typedef struct {
     u32 len[4];
 } SceUmdSpkParam;
 
+/* D_00019AB0 (1.50): insert/eject callback slot */
+typedef struct {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+} UmdCbSlot;
+
+typedef struct UmdQItem {
+    s32 unk0;
+    s32 unk4;
+    struct UmdQItem *next;
+} UmdQItem;
+
+typedef struct {
+    s32 count;
+    s32 unk4;
+    s32 unk8;
+    UmdQItem *head;
+    UmdQItem *tail;
+} UmdQueue;
+
 struct Unk_func_0000888C_0 {
     u8 pad0[0x18];
     struct Unk_func_0000888C_temp_v0 *unk18;
@@ -187,6 +208,9 @@ extern s32 D_0000EC40;
 extern u8 D_0000EC80[];
 extern u32 D_0000FC80[5];
 extern SceUmdBlock256 D_0000FCC0;
+#if FW_VERSION == 150
+extern u8 D_0000FD5C[];
+#endif
 extern s32 D_0000FDB0;
 extern s32 D_0000FDC0;
 extern s32 D_0000FE00;
@@ -523,7 +547,7 @@ s32 func_0000AC10(void);
 #endif
 void func_0000AC20(s32 arg0);
 s32 func_0000AD24(s32 arg0, s32 arg1, s32 arg2);
-void func_0000AD5C(void);
+void func_0000AD5C(u32 flag);
 void func_0000AD78(void);
 s32 func_0000ADBC(void);
 s32 func_0000ADF0(s32, s32, s32);
@@ -552,7 +576,11 @@ void func_0000BCE8(s32 arg0);
 s32 func_0000BCF4(void);
 s32 func_0000BF5C(void);
 void func_0000BFD0(s32 arg0);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_0000BFF0(u32 flag);
+#else
 s32 func_0000BFF0(void);
+#endif
 s32 func_0000C004(void);
 void func_0000C010(s32 arg0);
 s32 func_0000C01C(void);
@@ -590,6 +618,9 @@ s32 func_0000E0C4(void);
 s32 func_0000E2D4(void);
 #endif
 void func_0000E428(void);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_0000E430(UmdQueue *q, UmdQItem *item);
+#endif
 s32 func_0000E9D0(s32, s32);
 void func_0000EA44(void);
 void func_0000EAA0(void);
@@ -602,6 +633,7 @@ s32 func_0000FBE4(void);
 s32 func_0000FD1C(void);
 void func_0000FD4C(s32 arg0);
 s32 func_0000FD80(void);
+s32 memcmp(const void *a, const void *b, u32 n);
 s32 module_reboot_before(void);
 s32 sceAtaAccessDataPort(SceAtaDrive *drive, u32 timeout, s32 mode, u32 size);
 s32 sceAtaAhbEnableIntr(u32 mask);
@@ -616,7 +648,7 @@ u32 sceAtaGetIntrStateFlag(void);
 s32 sceAtaIsDvdDrive();
 s32 sceAtaIsNormalDriveStat(s32 id);
 M2C_UNK sceAtaIsUmdDrive();
-M2C_UNK sceAtaSetIntrStateFlag();
+s32 sceAtaSetIntrStateFlag(u32 flag);
 M2C_UNK sceAtaWaitBusBusyIE();
 s32 sceAta_driver_76C0923D(u32 *stat);
 void sceAta_driver_B5982381(void);
