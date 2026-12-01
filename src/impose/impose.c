@@ -31,8 +31,57 @@ s32 func_00000028(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 151 && FW_VERSION < 282)
+#if FW_VERSION >= 151 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/impose", func_00000028);
+#endif
+
+#if FW_VERSION == 100
+const char D_0000F2CC[] = "SceImpose";
+
+s32 func_00000028(s32 mode)
+{
+    s32 table[5] = { 24, 40, 72, 100, 0 };
+    s32 lvl;
+    s32 flag;
+
+    if (mode == 0) {
+        if (G_IMPOSE->unk84 == 0) {
+            if (++G_IMPOSE->brightLevel >= 4)
+                G_IMPOSE->brightLevel = 0;
+            if (G_IMPOSE->unk44 == 0 && G_IMPOSE->brightLevel == 3)
+                G_IMPOSE->brightLevel = 0;
+        }
+        lvl = G_IMPOSE->brightLevel;
+        flag = G_IMPOSE->unk88;
+        G_IMPOSE->brightness = table[lvl];
+        G_IMPOSE->unk84 = 0;
+        if (flag != 0) {
+            if (G_IMPOSE->unk44 == 0) {
+                if (lvl == 3)
+                    G_IMPOSE->brightness = 72;
+            }
+            G_IMPOSE->unk88 = 0;
+        }
+        if (G_IMPOSE->unk94 != 0) {
+            G_IMPOSE->unkC4 = 0;
+            G_IMPOSE->unk94 = 0;
+            sceDisplayEnable();
+        }
+    } else if (mode == 1) {
+        if (G_IMPOSE->brightness >= 25)
+            G_IMPOSE->brightness = 24;
+        G_IMPOSE->unk84 = 1;
+    } else if (mode == 2) {
+        G_IMPOSE->brightness = 0;
+        G_IMPOSE->unk84 = 1;
+        G_IMPOSE->unk94 = 1;
+        G_IMPOSE->unkC4 = sceKernelGetSystemTimeLow();
+    } else
+        return -1;
+    sceDisplaySetBrightness(G_IMPOSE->brightness, 0);
+    G_IMPOSE->unk70 |= 2;
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
@@ -120,9 +169,32 @@ INCLUDE_ASM("nonmatchings/impose", func_00000840);
 INCLUDE_ASM("nonmatchings/impose", func_00000B5C);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 270)
-INCLUDE_ASM("nonmatchings/impose", sceImposeGetParam);
+#if FW_VERSION == 100
+s32 sceImposeGetParam(s32 param)
+{
+    switch (param) {
+    case 1:
+        return G_IMPOSE->unk1C;
+    case 2:
+        return G_IMPOSE->brightLevel;
+    case 4:
+        return G_IMPOSE->unk2C;
+    case 8:
+        return G_IMPOSE->unk20;
+    case 0x10:
+        return G_IMPOSE->unk28;
+    case 0x40000000:
+        return G_IMPOSE->unk84;
+    }
+    return 0x80000107;
+}
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 270
+INCLUDE_ASM("nonmatchings/impose", sceImposeGetParam);
+#endif
+
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 270)
 INCLUDE_ASM("nonmatchings/impose", sceImposeSetParam);
 #endif
 
@@ -366,7 +438,9 @@ INCLUDE_RODATA("nonmatchings/impose", D_0000E78C);
 INCLUDE_RODATA("nonmatchings/impose", D_0000E90C);
 #endif
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/impose", D_0000F2CC);
+#endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/impose", D_0000F15C);
@@ -380,7 +454,9 @@ INCLUDE_RODATA("nonmatchings/impose", D_0000F2D8);
 INCLUDE_RODATA("nonmatchings/impose", D_0000FFE0);
 #endif
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/impose", D_0000F2E4);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/impose", D_00005370);

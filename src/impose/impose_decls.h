@@ -4,6 +4,34 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct {
+    u8 pad0[0x1C];
+    s32 unk1C;
+    s32 unk20;
+    u8 pad24[0x4];
+    s32 unk28;
+    s32 unk2C;
+    s32 brightness;
+    u8 pad34[0x10];
+    s32 unk44;
+    u8 pad48[0x10];
+    s32 unk58;
+    u8 pad5C[0xC];
+    s32 brightLevel;
+    u8 pad6C[0x4];
+    s32 unk70;
+    u8 pad74[0x10];
+    s32 unk84;
+    s32 unk88;
+    u8 pad8C[0x8];
+    s32 unk94;
+    u8 pad98[0x2C];
+    s32 unkC4;
+    u8 padC8[0x28];
+    s32 unkF0;
+} SceImposeState; /* 1.00 layout (pointer D_00018648), partial */
+#define G_IMPOSE ((SceImposeState *)D_00018648)
+
 extern s32 D_0000F334;
 extern u32 *D_0000F510;
 extern M2C_UNK D_0000F514;
