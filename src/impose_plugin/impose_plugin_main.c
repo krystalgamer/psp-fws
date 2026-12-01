@@ -182,7 +182,40 @@ INCLUDE_RODATA("nonmatchings/impose_plugin_main", D_00001450);
 
 INCLUDE_RODATA("nonmatchings/impose_plugin_main", D_0000145C);
 
+#if FW_VERSION == 100
+// symbol: func_000001A4
+void func_000001A4(void) {
+    s32 vol;
+    s32 rest;
+    ImposeWidget *w1378;
+    ImposeWidget *w1380;
+    ImposeWidget *w138C;
+    ImposeWidget *w1398;
+
+    vol = vshImposeGetParam(1);
+    w1378 = (ImposeWidget *) D_000014CC->FindWidget(D_00001378);
+    w1380 = (ImposeWidget *) D_000014CC->FindWidget(D_00001380);
+    w138C = (ImposeWidget *) D_000014CC->FindWidget(D_0000138C);
+    w1398 = (ImposeWidget *) D_000014CC->FindWidget(D_00001398);
+    w1380->vfunc58(vec4(vol * 12, 20.0f, 0.0f, 1.0f));
+    ((paf::PhHandler *) w1380)->KillTimerCB(0x1000004);
+    w1380->vfunc74(0x17, vec4(0.0f, 0.0f, vol, 1.0f));
+    rest = 30 - vol;
+    w138C->vfunc58(vec4(rest * 12, 20.0f, 0.0f, 1.0f));
+    ((paf::PhHandler *) w138C)->KillTimerCB(0x1000004);
+    w138C->vfunc74(0x17, vec4(0.0f, 0.0f, rest, 1.0f));
+    w1378->unk1FE = 1;
+    w1378->unk1FF = 1;
+    w1378->UpdateCameras();
+    w1378->SetTimeout(100, 2000.0f, (ImposeTimerCB) func_0000015C, NULL);
+    w1398->unk1FE = 0;
+    w1398->unk1FF = 0;
+    w1398->UpdateCameras();
+    ((paf::PhHandler *) w1398)->KillTimerCB(100);
+}
+#else
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_000001A4);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_000003BC_v102);
@@ -236,6 +269,7 @@ void func_000003BC_v150(s32 arg0) {
 
 #if FW_VERSION == 100
 // symbol: func_000003BC
+
 void func_000003BC(void) {
     s32 p8;
     s32 p10;
