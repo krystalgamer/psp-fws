@@ -6387,7 +6387,59 @@ ok:
 INCLUDE_ASM("nonmatchings/umdman", func_000087C4);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+s32 sceUmdManSPKStartCmd(s32 cmd) {
+    s32 n = cmd & 0xF;
+    s32 alarm;
+    s32 r;
+
+    if (n == 0 || n >= 13)
+        return 0x80211006;
+    if (sceAtaGetIntrFlag() == 1 && n == 0xA)
+        return 0x80211006;
+    alarm = sceUmdManSetAlarm(320000000);
+    sceUmdManSPKEnableIntr(0xE0073);
+    while ((r = func_00005BD0()) == 1) {
+        if (sceUmdManGetCommandTimerFlag() == r)
+            return 0x80211007;
+    }
+    sceUmdManCancelAlarm(alarm);
+    __asm__ volatile("sync");
+    D_00012C20 = n;
+    *(volatile u32 *)0xBDF00010 = n | 0x100;
+    __asm__ volatile("sync");
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 102
+s32 sceUmdManSPKStartCmd(s32 cmd) {
+    s32 n = cmd & 0xF;
+    s32 alarm;
+    s32 r;
+
+    if (n == 0 || n >= 13)
+        return 0x80211006;
+    if (sceAtaGetIntrFlag() == 1 && n == 0xA)
+        return 0x80211006;
+    alarm = sceUmdManSetAlarm(240000000);
+    sceUmdManSPKEnableIntr(0xE0073);
+    while ((r = func_00005BD0()) == 1) {
+        if (sceUmdManGetCommandTimerFlag() == r)
+            return 0x80211007;
+        sceKernelDelayThread(80);
+    }
+    sceUmdManCancelAlarm(alarm);
+    sceKernelClearEventFlag(D_00012C00, ~0x7F0);
+    __asm__ volatile("sync");
+    D_00012C20 = n;
+    *(volatile u32 *)0xBDF00010 = n | 0x100;
+    __asm__ volatile("sync");
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManSPKStartCmd);
 #endif
 
