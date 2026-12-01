@@ -18,6 +18,6 @@ func_00002058 = 0x00002058; // type:func
 func_0000207C = 0x0000207C; // type:func
 func_00002460 = 0x00002460; // type:func
 _ZN4VStr6AssignEPKci = 0x000024D8; // type:func
-func_00002584 = 0x00002584; // type:func
+_ZN5VWStr6AssignEPKti = 0x00002584; // type:func
 func_00002638 = 0x00002638; // type:func
 func_00002658 = 0x00002658; // type:func

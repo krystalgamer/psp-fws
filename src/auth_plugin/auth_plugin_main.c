@@ -558,7 +558,7 @@ void func_00001514(s32 arg0, s32 arg1) {
     if (arg1 != 0) {
         var_v0 = sce_paf_private_wcslen(arg1);
     }
-    func_00002584(arg0, arg1, var_v0);
+    ((VWStr *) arg0)->Assign((const u16 *) arg1, var_v0);
 }
 #endif
 
@@ -601,7 +601,7 @@ void func_0000227C(s32 arg0, s32 arg1) {
     if (arg1 != 0) {
         var_v0 = sce_paf_private_wcslen(arg1);
     }
-    func_00002584(arg0, arg1, var_v0);
+    ((VWStr *) arg0)->Assign((const u16 *) arg1, var_v0);
 }
 
 INCLUDE_ASM("nonmatchings/auth_plugin_main", func_000022CC);
