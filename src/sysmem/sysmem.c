@@ -842,7 +842,7 @@ INCLUDE_ASM("nonmatchings/sysmem", func_000012CC);
 INCLUDE_ASM("nonmatchings/sysmem", PartitionQueryMaxFreeMemSize);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern char D_0000DE5C[];
 void func_00001630(SceSysmemMemoryPartition *part) {
     SceSysmemCtlBlk *ctl;
@@ -865,13 +865,15 @@ void func_00001630(SceSysmemMemoryPartition *part) {
         ctl->segs[i].word8 = 0;
     }
     ctl->segs[19].next = NULL;
-    ctl->segs[0].size = part->size >> 8;
+    {
+        /* bitfield update with the Allegrex builtin: 1.50 is not built -mext */
+        u32 w = ctl->segs[0].word8;
+
+        w = __builtin_allegrex_ins(w, part->size >> 8, 2, 30);
+        ctl->segs[0].word8 = w;
+    }
     part->ctlBlkCount = 1;
 }
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/sysmem", func_00001630);
 #endif
 
 #if FW_VERSION < 150

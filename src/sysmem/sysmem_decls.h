@@ -153,8 +153,13 @@ typedef struct SceSysmemMemoryPartition {
     struct SceSysmemMemoryPartition *next; /* 0x00 */
     u32 addr; /* 0x04 */
     u32 size; /* 0x08 */
-    u32 attr : 4; /* 0x0C */
-    u32 unkC : 28;
+    union {
+        u32 wordC;
+        struct {
+            u32 attr : 4; /* 0x0C */
+            u32 unkC : 28;
+        };
+    };
     SceSysmemCtlBlk *firstCtlBlk; /* 0x10 */
     u32 ctlBlkCount; /* 0x14 */
     u32 unk18; /* 0x18 */
