@@ -5,14 +5,14 @@
 #include "auth_plugin_decls.h"
 
 #if FW_VERSION < 282
-void func_00001494(s32 arg0, s32 arg1) {
-    s32 var_v0;
+VStr &VStr::operator=(const char *s) {
+    s32 n;
 
-    var_v0 = 0;
-    if (arg1 != 0) {
-        var_v0 = sce_paf_private_strlen(arg1);
+    n = 0;
+    if (s != 0) {
+        n = sce_paf_private_strlen(s);
     }
-    ((VStr *) arg0)->Assign((const char *) arg1, var_v0);
+    return Assign(s, n);
 }
 #endif
 
@@ -25,14 +25,14 @@ Str_000021CC::~Str_000021CC() {
 #endif
 
 #if FW_VERSION < 282
-void func_00001514(s32 arg0, s32 arg1) {
-    s32 var_v0;
+VWStr &VWStr::operator=(const u16 *s) {
+    s32 n;
 
-    var_v0 = 0;
-    if (arg1 != 0) {
-        var_v0 = sce_paf_private_wcslen(arg1);
+    n = 0;
+    if (s != 0) {
+        n = sce_paf_private_wcslen(s);
     }
-    ((VWStr *) arg0)->Assign((const u16 *) arg1, var_v0);
+    return Assign(s, n);
 }
 #endif
 

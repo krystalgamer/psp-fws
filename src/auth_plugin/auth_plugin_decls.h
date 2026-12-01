@@ -48,6 +48,7 @@ class VStr {
 public:
     char *buf;
     s32 len;
+    VStr &operator=(const char *s);
     VStr &Assign(const char *s, s32 n);
 };
 #endif
@@ -58,6 +59,7 @@ class VWStr {
 public:
     u16 *buf;
     s32 len;
+    VWStr &operator=(const u16 *s);
     VWStr &Assign(const u16 *s, s32 n);
 };
 #endif
@@ -89,10 +91,10 @@ extern const char D_00001DD0[];
 extern s32 D_00001E18;
 extern const paf::EventFunctionEntry D_00001E1C[];
 extern u8 D_00001E58[];
-extern s32 D_00001E8C;
-extern s32 D_00001E90;
-extern M2C_UNK D_00001E98;
-extern M2C_UNK D_00001EA4;
+extern paf::View *D_00001E8C;
+extern paf::View *D_00001E90; /* the system plugin view */
+extern VStr D_00001E98;
+extern VStr D_00001EA4;
 extern s32 D_00001EB0;
 extern s32 D_00001EB4;
 extern func_ptr D_00002A70[];
@@ -132,8 +134,6 @@ void func_00001340(void);
 void func_00001348(void);
 void func_00001454(void);
 void func_00001474(void);
-void func_00001494(s32 arg0, s32 arg1);
-void func_00001514(s32 arg0, s32 arg1);
 M2C_UNK func_000018E0(...);
 void func_00001CFC(void);
 void func_00001D7C(void);
@@ -161,8 +161,8 @@ s32 module_stop(void);
 M2C_UNK sce_paf_private_free2(void *);
 void *sce_paf_private_malloc2(unsigned int size);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
-s32 sce_paf_private_strlen(s32);
-s32 sce_paf_private_wcslen(s32);
+s32 sce_paf_private_strlen(const char *s);
+s32 sce_paf_private_wcslen(const u16 *s);
 
 #ifdef __cplusplus
 }

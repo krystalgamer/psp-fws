@@ -52,11 +52,11 @@ INCLUDE_ASM("nonmatchings/auth_plugin_main", func_00000238);
 
 #if FW_VERSION < 201
 void func_00000238(void) {
-    func_00001494((s32) &D_00001E98, (s32) &D_00002AEC);
-    func_00001494((s32) &D_00001EA4, (s32) &D_00002AEC);
-    ((paf::View *) (D_00001E8C))->paf::View::PageClose((char const*) (&D_00002AE0));
-    ((paf::View *) (D_00001E8C))->paf::View::PageOpen((char const*) (&D_00002AE0), 0, 0);
-    ((paf::View *) (D_00001E8C))->paf::View::PageActivate((char const*) (&D_00002AE0));
+    D_00001E98 = (const char *) &D_00002AEC;
+    D_00001EA4 = (const char *) &D_00002AEC;
+    D_00001E8C->PageClose((const char *) &D_00002AE0);
+    D_00001E8C->PageOpen((const char *) &D_00002AE0, 0, 0);
+    D_00001E8C->PageActivate((const char *) &D_00002AE0);
 }
 #endif
 
@@ -346,7 +346,7 @@ INCLUDE_ASM("nonmatchings/auth_plugin_main", func_00000758);
 // symbol: func_00001034
 
 void func_00001034(void) {
-    ((paf::View *) D_00001E90)->PlaySound(D_00001C88);
+    D_00001E90->PlaySound(D_00001C88);
 }
 #else
 INCLUDE_ASM("nonmatchings/auth_plugin_main", func_00001034);
@@ -382,7 +382,7 @@ INCLUDE_ASM("nonmatchings/auth_plugin_main", func_00001448);
 
 #if FW_VERSION == 201
 void func_00002364(void) {
-    ((paf::View *) (D_00001E90))->paf::View::PlaySound((char const*) (&D_00001D38));
+    D_00001E90->PlaySound((const char *) &D_00001D38);
     func_0000015C(1);
     if (D_000032D8 != NULL) {
         M2C_FIELD(D_000032D8, s32 *, 0x1C) = 1;
@@ -472,9 +472,9 @@ void func_00001EBC(paf::View *view) {
     s32 sys;
     AuthSysIface *iface;
 
-    D_00001E8C = (s32) view;
+    D_00001E8C = view;
     sys = paf::View::Find(D_00001DD0);
-    D_00001E90 = sys;
+    D_00001E90 = (paf::View *) sys;
     if (sys != 0) {
         iface = (AuthSysIface *) ((paf::View *) sys)->GetInterface(1);
         if (iface != NULL) {
