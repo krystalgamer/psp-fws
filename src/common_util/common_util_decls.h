@@ -32,6 +32,8 @@ struct Unk_sceVshCommonUtil_98E57F6D_0 {
 
 typedef void (*func_ptr)(void);
 
+typedef struct SceRegParam { u32 regtype; char name[256]; u32 namelen; u32 unk2; u32 unk3; } SceRegParam;
+
 #ifndef __cplusplus
 typedef struct RebootLock RebootLock;
 struct RebootLock {
@@ -49,6 +51,14 @@ extern s32 D_00008BFC;
 extern s32 D_00008FE4;
 extern s32 D_00008FE8;
 extern s32 D_00008FEC;
+extern char D_0000AB54[];
+extern char D_0000AB5C[];
+extern char D_0000AB7C[];
+extern char D_0000ABA0[];
+extern char D_0000ABBC[];
+extern char D_0000ABD8[];
+extern char D_0000ABF4[];
+extern char D_0000AC14[];
 extern M2C_UNK D_0000ADD8;
 extern M2C_UNK D_0000DBFC;
 extern s32 D_0000DC2C;
@@ -106,6 +116,7 @@ M2C_UNK sceRegCloseCategory(s32);
 M2C_UNK sceRegCloseRegistry(s32);
 M2C_UNK sceRegFlushCategory(s32);
 M2C_UNK sceRegFlushRegistry(s32);
+int sceRegOpenRegistry(SceRegParam *, int, u32 *);
 s32 sceSystemFileFree(s32);
 void sceVshCommonUtil_0587F20C(void);
 void sceVshCommonUtil_0F553311(void *arg0);
@@ -133,8 +144,24 @@ void sceVshCommonUtil_E85C45FF(void *arg0);
 s32 sceVshCommonUtil_EA163CDB(void);
 void sceVshCommonUtil_F25CBB92(void);
 void sceVshCommonUtil_F6567B66(void);
+void *sce_paf_private_memset(void *, int, int);
 M2C_UNK sce_paf_private_printf(M2C_UNK *);
+char *sce_paf_private_strcpy(char *, char const *);
+int sce_paf_private_strlen(char const *);
 int vshRegSysconfCloseRegistry(u32 h, int flush);
+int vshRegSysconfGetAuthPassword(void *value);
+int vshRegSysconfGetDateTimeFormat(void *date, void *time);
+int vshRegSysconfGetDisplayLanguage(void *value);
+int vshRegSysconfGetParentalLockLevel(void *value);
+int vshRegSysconfGetRegistry(u32, char const *, int, int, void *);
+int vshRegSysconfGetSummerTimeMode(void *value);
+int vshRegSysconfGetTimezoneArea(void *value);
+int vshRegSysconfGetUserName(void *value);
+int vshRegSysconfOpenRegistry(SceRegParam *, u32 *);
+int vshRegSysconfSetAuthPassword(void *value);
+int vshRegSysconfSetDisplayLanguage(void *value);
+int vshRegSysconfSetRegistry(u32, char *, int, void *);
+int vshRegSysconfSetTimezoneOffset(void *value);
 
 #ifdef __cplusplus
 }

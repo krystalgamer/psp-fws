@@ -75,9 +75,34 @@ INCLUDE_ASM("nonmatchings/common_util", func_00000168);
 
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfInitRegistry);
+#endif
 
+#if FW_VERSION == 100
+int vshRegSysconfOpenRegistry(SceRegParam *reg, u32 *h) {
+    int r;
+
+    sce_paf_private_memset(reg, 0, sizeof(SceRegParam));
+    reg->regtype = 1;
+    sce_paf_private_strcpy(reg->name, D_0000AB54);
+    reg->namelen = sce_paf_private_strlen(D_0000AB54);
+    reg->unk2 = 1;
+    reg->unk3 = 1;
+    r = sceRegOpenRegistry(reg, 2, h);
+    if (r == (int) 0x80082714) {
+        return 0x80082714;
+    }
+    if (r != 0) {
+        return r;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfOpenRegistry);
+#endif
 
+#if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfGetRegistry);
 
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfSetRegistry);
@@ -91,9 +116,53 @@ int vshRegSysconfCloseRegistry(u32 h, int flush) {
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION == 100
+int vshRegSysconfGetAuthPassword(void *value) {
+    SceRegParam reg;
+    u32 h;
+    int r;
+
+    r = vshRegSysconfOpenRegistry(&reg, &h);
+    if (r != 0) {
+        return r;
+    }
+    r = vshRegSysconfGetRegistry(h, D_0000AB5C, 4, 4, value);
+    if (r != 0) {
+        vshRegSysconfCloseRegistry(h, 0);
+        return r;
+    }
+    vshRegSysconfCloseRegistry(h, 0);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfGetAuthPassword);
+#endif
 
+#if FW_VERSION == 100
+int vshRegSysconfSetAuthPassword(void *value) {
+    SceRegParam reg;
+    u32 h;
+    int r;
+
+    r = vshRegSysconfOpenRegistry(&reg, &h);
+    if (r != 0) {
+        return r;
+    }
+    r = vshRegSysconfSetRegistry(h, D_0000AB5C, 4, value);
+    if (r != 0) {
+        vshRegSysconfCloseRegistry(h, 0);
+        return r;
+    }
+    vshRegSysconfCloseRegistry(h, 1);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfSetAuthPassword);
 #endif
 
@@ -369,11 +438,27 @@ INCLUDE_RODATA("nonmatchings/common_util", D_0000AD18);
 INCLUDE_RODATA("nonmatchings/common_util", D_0000AE0C);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/common_util", func_00000920);
+#if FW_VERSION == 100
+int vshRegSysconfGetParentalLockLevel(void *value) {
+    SceRegParam reg;
+    u32 h;
+    int r;
+
+    r = vshRegSysconfOpenRegistry(&reg, &h);
+    if (r != 0) {
+        return r;
+    }
+    r = vshRegSysconfGetRegistry(h, D_0000AB7C, 2, 4, value);
+    if (r != 0) {
+        vshRegSysconfCloseRegistry(h, 0);
+        return r;
+    }
+    vshRegSysconfCloseRegistry(h, 0);
+    return 0;
+}
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfGetParentalLockLevel);
 #endif
 
@@ -389,27 +474,141 @@ INCLUDE_RODATA("nonmatchings/common_util", D_0000AB7C);
 INCLUDE_RODATA("nonmatchings/common_util", D_0000B820);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/common_util", func_00000920);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+int vshRegSysconfGetUserName(void *value) {
+    SceRegParam reg;
+    u32 h;
+    int r;
+
+    r = vshRegSysconfOpenRegistry(&reg, &h);
+    if (r != 0) {
+        return r;
+    }
+    r = vshRegSysconfGetRegistry(h, D_0000ABA0, 3, 128, value);
+    if (r != 0) {
+        vshRegSysconfCloseRegistry(h, 0);
+        return r;
+    }
+    vshRegSysconfCloseRegistry(h, 0);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfGetUserName);
+#endif
 
+#if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfSetUserName);
+#endif
 
+#if FW_VERSION == 100
+int vshRegSysconfGetDisplayLanguage(void *value) {
+    SceRegParam reg;
+    u32 h;
+    int r;
+
+    r = vshRegSysconfOpenRegistry(&reg, &h);
+    if (r != 0) {
+        return r;
+    }
+    r = vshRegSysconfGetRegistry(h, D_0000ABBC, 2, 4, value);
+    if (r != 0) {
+        vshRegSysconfCloseRegistry(h, 0);
+        return r;
+    }
+    vshRegSysconfCloseRegistry(h, 0);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfGetDisplayLanguage);
+#endif
 
+#if FW_VERSION == 100
+int vshRegSysconfSetDisplayLanguage(void *value) {
+    SceRegParam reg;
+    u32 h;
+    int r;
+
+    r = vshRegSysconfOpenRegistry(&reg, &h);
+    if (r != 0) {
+        return r;
+    }
+    r = vshRegSysconfSetRegistry(h, D_0000ABBC, 4, value);
+    if (r != 0) {
+        vshRegSysconfCloseRegistry(h, 0);
+        return r;
+    }
+    vshRegSysconfCloseRegistry(h, 1);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfSetDisplayLanguage);
+#endif
 
+#if FW_VERSION == 100
+int vshRegSysconfGetTimezoneArea(void *value) {
+    SceRegParam reg;
+    u32 h;
+    int r;
+
+    r = vshRegSysconfOpenRegistry(&reg, &h);
+    if (r != 0) {
+        return r;
+    }
+    r = vshRegSysconfGetRegistry(h, D_0000ABD8, 3, 48, value);
+    if (r != 0) {
+        vshRegSysconfCloseRegistry(h, 0);
+        return r;
+    }
+    vshRegSysconfCloseRegistry(h, 0);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfGetTimezoneArea);
+#endif
 
+#if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfSetTimezoneArea);
 
 INCLUDE_ASM("nonmatchings/common_util", func_00000CFC);
+#endif
 
+#if FW_VERSION == 100
+int vshRegSysconfSetTimezoneOffset(void *value) {
+    SceRegParam reg;
+    u32 h;
+    int r;
+
+    r = vshRegSysconfOpenRegistry(&reg, &h);
+    if (r != 0) {
+        return r;
+    }
+    r = vshRegSysconfSetRegistry(h, D_0000ABF4, 4, value);
+    if (r != 0) {
+        vshRegSysconfCloseRegistry(h, 0);
+        return r;
+    }
+    vshRegSysconfCloseRegistry(h, 1);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfSetTimezoneOffset);
+#endif
 
+#if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/common_util", D_0000ABA0);
 
 INCLUDE_RODATA("nonmatchings/common_util", D_0000ABBC);
@@ -437,7 +636,27 @@ INCLUDE_ASM("nonmatchings/common_util", func_00000E84);
 INCLUDE_ASM("nonmatchings/common_util", func_00000F04);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION == 100
+int vshRegSysconfGetSummerTimeMode(void *value) {
+    SceRegParam reg;
+    u32 h;
+    int r;
+
+    r = vshRegSysconfOpenRegistry(&reg, &h);
+    if (r != 0) {
+        return r;
+    }
+    r = vshRegSysconfGetRegistry(h, D_0000AC14, 2, 4, value);
+    if (r != 0) {
+        vshRegSysconfCloseRegistry(h, 0);
+        return r;
+    }
+    vshRegSysconfCloseRegistry(h, 0);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfGetSummerTimeMode);
 #endif
 
@@ -455,7 +674,34 @@ INCLUDE_RODATA("nonmatchings/common_util", D_0000B8B8);
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 INCLUDE_ASM("nonmatchings/common_util", func_00000E84);
+#endif
 
+#if FW_VERSION == 100
+int vshRegSysconfGetDateTimeFormat(void *date, void *time) {
+    SceRegParam reg;
+    u32 h;
+    int r;
+
+    r = vshRegSysconfOpenRegistry(&reg, &h);
+    if (r != 0) {
+        return r;
+    }
+    r = vshRegSysconfGetRegistry(h, "/CONFIG/DATE/date_format", 2, 4, date);
+    if (r != 0) {
+        vshRegSysconfCloseRegistry(h, 0);
+        return r;
+    }
+    r = vshRegSysconfGetRegistry(h, "/CONFIG/DATE/time_format", 2, 4, time);
+    if (r != 0) {
+        vshRegSysconfCloseRegistry(h, 0);
+        return r;
+    }
+    vshRegSysconfCloseRegistry(h, 0);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfGetDateTimeFormat);
 #endif
 
