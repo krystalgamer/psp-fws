@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "common_gui_decls.h"
 
@@ -265,6 +267,8 @@ INCLUDE_ASM("nonmatchings/common_gui_0016E8", _ZN3vsh10OptionMenu18SetTheme_Colo
 
 #if FW_VERSION == 150 || (FW_VERSION >= 201 && FW_VERSION < 282)
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_00008148);
+
+__asm__(".globl _ZTV14Class_00008148\n_ZTV14Class_00008148 = D_00008148 - 8\n");
 #endif
 
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", func_00002C7C);
@@ -275,6 +279,8 @@ INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_00007FB8);
 
 #if FW_VERSION == 152
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_00008148);
+
+__asm__(".globl _ZTV14Class_00008148\n_ZTV14Class_00008148 = D_00008148 - 8\n");
 #endif
 
 void func_00002CE8(void) {
@@ -295,29 +301,16 @@ INCLUDE_ASM("nonmatchings/common_gui_0016E8", func_000072DC);
 void func_000071F0(void) {
     func_00002C7C(0, 0xFFFF);
 }
-
-void func_00007210(M2C_UNK **arg0) {
-    *arg0 = &D_00008148;
-}
-
-void func_00007220(M2C_UNK **arg0) {
-    *arg0 = &D_00008148;
-    operator delete((void *) (arg0));
-}
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 282
 void func_000071EC(void) {
     func_00002C7C(0, 0xFFFF);
 }
+#endif
 
-void func_0000720C(M2C_UNK **arg0) {
-    *arg0 = &D_00008148;
-}
-
-void func_0000721C(M2C_UNK **arg0) {
-    *arg0 = &D_00008148;
-    operator delete((void *) (arg0));
+#if FW_VERSION >= 150 && FW_VERSION < 282
+Class_00008148::~Class_00008148() {
 }
 #endif
 
@@ -332,8 +325,7 @@ INCLUDE_ASM("nonmatchings/common_gui_0016E8", func_00002D28);
 #endif
 
 #if FW_VERSION == 282
-void func_00002D28(M2C_UNK **arg0) {
-    *arg0 = &D_000037F0;
+Class_000037F0::~Class_000037F0() {
 }
 #endif
 
@@ -343,9 +335,7 @@ INCLUDE_ASM("nonmatchings/common_gui_0016E8", func_00002E9C);
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", func_00002EDC);
 
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", func_00002F50);
-#endif
 
-#if FW_VERSION >= 282
 void func_00002D38(M2C_UNK **arg0) {
     *arg0 = &D_000037F0;
     operator delete((void *) (arg0));

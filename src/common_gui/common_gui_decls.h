@@ -7,6 +7,7 @@
 #ifdef __cplusplus
 #include "paf.h"
 #include "vsh.h"
+#pragma interface
 extern "C" {
 #endif
 
@@ -39,6 +40,22 @@ public:
     s32 GetBasePlane();
 };
 }
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000037F0 is data (vptr = label - 8 + 8) */
+class Class_000037F0 {
+public:
+    virtual ~Class_000037F0();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00008148 is data (vptr = label - 8 + 8) */
+class Class_00008148 {
+public:
+    virtual ~Class_00008148();
+};
 #endif
 
 struct Unk_func_000008A8_temp_a0 {
@@ -102,8 +119,16 @@ struct Unk_sceVshCommonGui_ACFE7BE7_temp_a0 {
 typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
+typedef struct Class_000037F0 Class_000037F0;
+typedef struct Class_00008148 Class_00008148;
 typedef struct MessageDialog MessageDialog;
 typedef struct PhList PhList;
+struct Class_000037F0 {
+    void *vptr;
+};
+struct Class_00008148 {
+    void *vptr;
+};
 struct MessageDialog {
     void *vptr;
 };
@@ -126,6 +151,10 @@ extern s32 D_00004394;
 extern M2C_UNK D_00008148;
 extern s32 D_0000826C;
 
+void _ZN14Class_000037F0D0Ev(M2C_UNK **arg0);
+void _ZN14Class_000037F0D1Ev(M2C_UNK **arg0);
+void _ZN14Class_00008148D0Ev(M2C_UNK **arg0);
+void _ZN14Class_00008148D1Ev(M2C_UNK **arg0);
 void _ZN3vsh10OptionMenu11UpdateItemsEv(void);
 s32 *_ZN3vsh10OptionMenu12ShadowRenderEv(void);
 s32 _ZN3vsh10OptionMenu6IsOpenEv(void);

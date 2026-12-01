@@ -18,3 +18,7 @@ INCLUDE_ASM("nonmatchings/common_gui_crtend", func_00002DB8);
 #if FW_VERSION >= 282
 INCLUDE_RODATA("nonmatchings/common_gui_crtend", D_000037F0);
 #endif
+
+#if FW_VERSION == 282
+__asm__(".globl _ZTV14Class_000037F0\n_ZTV14Class_000037F0 = D_000037F0 - 8\n");
+#endif

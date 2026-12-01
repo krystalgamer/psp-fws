@@ -83,3 +83,5 @@ sce_paf_private_memcpy = 0x00002F14; // type:func
 sce_paf_private_malloc2 = 0x00002F1C; // type:func
 sce_paf_private_wcslen = 0x00002F24; // type:func
 scePaf_FE575092 = 0x00002F2C; // type:func
+_ZN14Class_000037F0D1Ev = 0x00002D28; // type:func
+_ZN14Class_000037F0D0Ev = 0x00002D38; // type:func

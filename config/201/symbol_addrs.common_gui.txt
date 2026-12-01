@@ -138,8 +138,6 @@ func_00002988 = 0x00002878; // type:func rom:0x28F8
 func_00002C7C = 0x00002B6C; // type:func rom:0x2BEC
 func_00002CE8 = 0x00002BD8; // type:func rom:0x2C58
 func_000071EC = 0x00002BF8; // type:func rom:0x2C78
-func_0000720C = 0x00002C18; // type:func rom:0x2C98
-func_0000721C = 0x00002C28; // type:func rom:0x2CA8
 func_00002D60 = 0x00002C50; // type:func rom:0x2CD0
 func_00002DB8 = 0x00002CA8; // type:func rom:0x2D28
 D_00003234_v201 = 0x00003234; // rom:0x32B4
@@ -148,3 +146,5 @@ D_00003260_v201 = 0x00003260; // rom:0x32E0
 D_00003284_v201 = 0x00003284; // rom:0x3304
 D_00003768_v201 = 0x00003768;
 // shared names (tools/add_version.py) end
+_ZN14Class_00008148D1Ev = 0x00002C18; // type:func
+_ZN14Class_00008148D0Ev = 0x00002C28; // type:func
