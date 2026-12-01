@@ -237,9 +237,7 @@ INCLUDE_ASM("nonmatchings/impose", sceImposeSetStatus);
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/impose", func_00000750);
-#endif
 
-#if FW_VERSION == 102
 s32 func_00000840(s32 param, s32 value)
 {
     s32 ret = 0;
@@ -362,13 +360,7 @@ s32 func_00000840(s32 param, s32 value)
     }
     return ret;
 }
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/impose", func_00000840);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/impose", func_00000B5C);
 #endif
 
@@ -1612,7 +1604,7 @@ s32 sceAudioRoutingGetVolumeMode(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 || FW_VERSION == 103
+#if FW_VERSION >= 150
 INCLUDE_RODATA("nonmatchings/impose", D_0000F36C);
 #else
 s32 func_00002378(u32 id)
@@ -1724,7 +1716,7 @@ s32 func_00002378(u32 id)
 }
 #endif
 
-#if FW_VERSION >= 150 || FW_VERSION == 103
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/impose", func_00002378);
 #else
 s32 func_000025F0(s32 type)
@@ -1791,7 +1783,7 @@ s32 func_000025F0(s32 type)
 }
 #endif
 
-#if (FW_VERSION >= 150 && FW_VERSION < 330) || FW_VERSION == 103
+#if FW_VERSION >= 150 && FW_VERSION < 330
 INCLUDE_ASM("nonmatchings/impose", func_000025F0);
 #endif
 
@@ -2162,7 +2154,7 @@ INCLUDE_ASM("nonmatchings/impose", func_00003BE8);
 INCLUDE_ASM("nonmatchings/impose", func_000040DC);
 #endif
 
-#if FW_VERSION >= 150 || FW_VERSION == 103
+#if FW_VERSION >= 150
 INCLUDE_RODATA("nonmatchings/impose", D_0000F394);
 
 INCLUDE_RODATA("nonmatchings/impose", D_0000F3AC);
@@ -2192,11 +2184,6 @@ INCLUDE_RODATA("nonmatchings/impose", D_0000F448);
 INCLUDE_RODATA("nonmatchings/impose", D_0000F464);
 
 INCLUDE_RODATA("nonmatchings/impose", D_0000F478);
-#endif
-
-
-#if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/impose", D_000054D0);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
