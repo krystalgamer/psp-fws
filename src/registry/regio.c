@@ -107,7 +107,16 @@ INCLUDE_ASM("nonmatchings/regio", func_000066D0);
 #endif
 
 #if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/regio", regWriteFile);
+s32 regWriteFile(void *buf, s32 size, s32 count, s32 fd, s32 *nwritten) {
+    s32 len = size * count;
+    s32 n = sceIoWrite(fd, buf, len);
+
+    *nwritten = n;
+    if (n < len)
+        return -6;
+    n = sceIoIoctl(fd, 0x5001, NULL, 0, NULL, 0);
+    return __builtin_allegrex_min(n, 0);
+}
 #else
 s32 regWriteFile(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
     s32 temp_v0;
@@ -120,9 +129,24 @@ s32 regWriteFile(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION == 150
+s32 regReadFile(void *buf, s32 size, s32 count, s32 fd, s32 *nread) {
+    s32 len = size * count;
+    s32 n = sceIoRead(fd, buf, len);
+    s32 ret = 0;
+
+    *nread = n;
+    if (n < len)
+        ret = (n == 0) ? 1 : -8;
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 152
 INCLUDE_ASM("nonmatchings/regio", regReadFile);
-#else
+#endif
+
+#if FW_VERSION < 150
 s32 regReadFile(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
     s32 temp_v0;
     u32 temp_lo;

@@ -22,8 +22,14 @@ typedef struct __attribute__((packed)) SceRegCatData {
     u16 numEntries;     /* 0x08 */
     u16 unkA;           /* 0x0A: last free entry (allocated downwards) */
     u16 numKeys;        /* 0x0C */
+#if FW_VERSION >= 103
+    u8 unkE[4];         /* 0x0E */
+    u8 bitmap[8];       /* 0x12: used entries, MSB first */
+    u8 unk1A[6];        /* 0x1A */
+#else
     u8 bitmap[8];       /* 0x0E: used entries, MSB first */
     u8 unk16[10];       /* 0x16 */
+#endif
 } SceRegCatData;
 
 /* open-category list node */
@@ -75,6 +81,9 @@ typedef struct __attribute__((packed)) SceRegIregHeader {
     u8 unk0;            /* 0x00 */
     u8 magic[4];        /* 0x01: "IRFP" */
     u8 unk5[3];         /* 0x05 */
+#if FW_VERSION >= 103
+    u8 unk8[0x14];      /* 0x08 (1.03+: the fields below are 0x14 later) */
+#endif
     u32 dregSize;       /* 0x08: RegParam.unk2 << 17 */
     u32 blockSize;      /* 0x0C: RegParam.unk3 << 9 */
     u32 blockCount;     /* 0x10: dregSize / blockSize */
@@ -127,6 +136,8 @@ typedef struct {
 } SceRegVplInfo;
 
 extern char D_000066DC[];
+extern char D_00006888[];
+extern char D_00006890[];
 extern char D_00006F8C[];
 extern s32 D_00006FDC;
 extern s32 D_0000706C;
@@ -182,7 +193,7 @@ void *func_000059A0(SceRegCatData *d, s32 size, s32 *pos, s32 *num);
 s32 func_000061B4(s32 arg0);
 s32 func_00006350(s32 arg0);
 s32 func_00006358(s32 arg0, s32 size);
-s64 func_000064C0(s32, s64, s32);
+s32 func_00006500(char *, const char *, ...);
 s32 func_00006530(s32);
 s32 func_00006538(s32, s32, void **);
 s32 func_00006540(s32, void *);
@@ -237,17 +248,18 @@ s32 regLoadHive(SceRegParam *param, const char *ireg, const char *dreg, SceRegHi
 s32 regOpenFile(const char *name);
 s32 regOpenFileFd(const char *name, s32 *fd);
 s32 regOpenHive(SceRegParam *param, const char *ireg, const char *dreg, s32 *index);
-s32 regReadFile(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4);
+s32 regReadFile(void *buf, s32 size, s32 count, s32 fd, s32 *nread);
 s32 regRemoveFile(const char *name);
 void regRemoveOpenCategory(SceRegIndexEntry *cat);
 s32 regSeekFile(s32 fd, s32 offset, s32 whence);
 s32 regSetCatDirty(SceRegIndexEntry *cat);
 s32 regSetHiveDirty(s32 index);
 s32 regStatFile(const char *name, u32 *size);
-s32 regWriteFile(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4);
+s32 regWriteFile(void *buf, s32 size, s32 count, s32 fd, s32 *nwritten);
 s32 sceIoClose(s32);
 s32 sceIoDevctl(void *, s32, void *, u32, void *, u32);
 s32 sceIoGetstat(const char *, void *);
+s32 sceIoIoctl(SceUID fd, u32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen);
 s64 sceIoLseek(s32, s64, s32);
 s32 sceIoOpen(const char *, s32, s32);
 s32 sceIoRead(s32, void *, u32);
