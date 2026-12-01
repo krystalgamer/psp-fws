@@ -5,7 +5,12 @@
 #include "m2c_macros.h"
 
 typedef struct {
-    u8 pad0[0x1C];
+    s32 evfId;
+    s32 thid;
+    s32 fplId;
+    void *fplMem;
+    s32 stride;
+    u8 pad14[0x8];
     s32 unk1C;
     s32 unk20;
     u8 pad24[0x4];
@@ -16,18 +21,28 @@ typedef struct {
     s32 unk44;
     u8 pad48[0x10];
     s32 unk58;
-    u8 pad5C[0xC];
+    s32 unk5C;
+    s32 unk60;
+    u8 pad64[0x4];
     s32 brightLevel;
-    u8 pad6C[0x4];
+    s32 unk6C;
     s32 unk70;
-    u8 pad74[0x10];
+    u8 pad74[0x4];
+    s32 unk78;
+    u8 pad7C[0x8];
     s32 unk84;
     s32 unk88;
     u8 pad8C[0x8];
     s32 unk94;
-    u8 pad98[0x2C];
+    u8 pad98[0x8];
+    s32 unkA0;
+    s32 unkA4;
+    u8 padA8[0x4];
+    s32 unkAC;
+    u8 padB0[0x14];
     s32 unkC4;
-    u8 padC8[0x28];
+    u8 padC8[0x24];
+    u16 *vram;
     s32 unkF0;
 } SceImposeState; /* 1.00 layout (pointer D_00018648), partial */
 #define G_IMPOSE ((SceImposeState *)D_00018648)
@@ -38,6 +53,7 @@ extern M2C_UNK D_0000F514;
 extern s32 D_000102A4;
 extern s32 D_00012884;
 extern u32 *D_00018648;
+extern M2C_UNK D_0001864C; /* SceSysEventHandler */
 
 void func_00000000(u32 arg0);
 s32 func_00000028(s32 arg0);
@@ -94,7 +110,7 @@ s32 sceImposeGetSpecialButtonMode(void);
 s32 sceImposeGetStatus(void);
 s32 sceImposeReadSpecialButton(void);
 s32 sceImposeSetHomePopup(s32 arg0);
-s32 sceImposeSetStatus(s32);
+s32 sceImposeSetStatus(s32 status);
 s32 sceImposeSetUMDPopup(s32 arg0);
 void sceImposeSetVideoOutMode(s32 arg0, s32 arg1, s32 arg2);
 s32 sceKernelDelayThread(u32);
