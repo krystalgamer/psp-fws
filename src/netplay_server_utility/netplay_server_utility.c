@@ -1288,9 +1288,3 @@ void func_000036E8(s32 arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00003738);
 
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_0000385C);
-
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000038F0);
-
-Class_00004490_2::~Class_00004490_2() {
-    func_000005FC((s32) ((u8 *) this + 0x20));
-}
