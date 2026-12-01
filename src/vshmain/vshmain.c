@@ -1990,7 +1990,12 @@ s32 *func_000041D0(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/vshmain", func_00004208);
+VMapInsertResult VMap::Insert(const VMapPair &kv) {
+    bool inserted;
+    VMapIter it = InsertNode(kv, &inserted);
+
+    return VMapInsertResult(it, inserted);
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/vshmain", func_0000424C);
