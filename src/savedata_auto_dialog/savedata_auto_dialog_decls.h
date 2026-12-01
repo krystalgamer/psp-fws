@@ -505,6 +505,7 @@ public:
     u16 *buf;
     s32 len;
     VWStr &Append(const u16 *s, s32 n);
+    VWStr &Assign(const u16 *s, s32 n);
 };
 #endif
 
