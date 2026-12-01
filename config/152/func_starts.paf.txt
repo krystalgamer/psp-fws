@@ -427,3 +427,5 @@ func_00106770 = 0x00106770; // type:func
 func_001064DC = 0x001064DC; // type:func
 func_00106780 = 0x00106780; // type:func
 func_001064EC = 0x001064EC; // type:func
+func_00106790 = 0x00106790; // type:func
+func_001064FC = 0x001064FC; // type:func
