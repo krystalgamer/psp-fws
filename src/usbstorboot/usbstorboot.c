@@ -265,7 +265,20 @@ s32 func_00000BD8(u32 *out)
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/usbstorboot", func_00000C00);
+s32 func_00000C00(u32 *out)
+{
+    u32 k1 = shiftK1Noreorder();
+    s32 ret;
+
+    if (out == NULL || (k1IsUserMode() && (s32)out < 0)) {
+        ret = 0x80243103;
+    } else {
+        *out = D_00001F20.unk0[4];
+        ret = 0;
+    }
+    setK1(k1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 352
