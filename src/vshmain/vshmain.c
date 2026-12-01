@@ -12454,7 +12454,20 @@ void func_00023AF4(struct Unk_func_00023AF4_0 *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/vshmain", func_00023B28);
 
-INCLUDE_ASM("nonmatchings/vshmain", func_00023BB0);
+void VStrArray::PushBack(const VStr &s) {
+    VStr *p;
+
+    if (this->capacity < this->count + 1) {
+        Reserve(this->capacity + 10);
+    }
+    p = &this->data[this->count];
+    if (p != NULL) {
+        p->buf = &PRX_ZERO;
+        p->len = 0;
+        *p = s;
+    }
+    this->count++;
+}
 
 void func_00023C44(struct Unk_func_00023C44_0 *arg0) {
     s32 temp_v0;
