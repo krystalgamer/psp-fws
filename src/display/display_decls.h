@@ -145,7 +145,7 @@ s32 func_00001254(void *arg);
 s32 func_000013B4(s32 *arg0);
 s32 func_000016F4(void);
 s32 func_00001728(void);
-s32 func_00001748(void);
+s32 func_00001748();
 M2C_UNK func_00001CD0(M2C_UNK);
 s32 func_000021C8(void);
 void func_000023B8(void);

@@ -773,6 +773,32 @@ s32 func_0000118C(void) {
     sceKernelEnableIntr(0x1E);
     return 0;
 }
+#elif FW_VERSION >= 150 && FW_VERSION < 201
+extern s32 D_00002BEC;
+
+s32 func_0000118C(void) {
+    s32 i;
+    SceUID id;
+
+    g_Vblank.vcount = 0;
+    g_Vblank.subIntrMask = 0;
+    g_Vblank.unk8 = 0;
+    g_Vblank.unkC = 0;
+    g_Vblank.hcountPerFrame = 0;
+    g_Vblank.vblankStart = 0;
+    g_Vblank.evflg = 0;
+    id = sceKernelCreateEventFlag("SceDisplayVblank", 0x201, 0, NULL);
+    g_Vblank.evflg = id;
+    if (id < 0)
+        Kprintf("vblank.c:%s:g_Vblank.evflg failed 0x%08x\n", "_sceDisplayVblankInit", id);
+    sceSysregVblankIRQPolar(1);
+    func_000023B8();
+    sceKernelRegisterIntrHandler(0x1E, 1, func_00001254, NULL, &D_00002BEC);
+    for (i = 0; i < 16; i++)
+        sceKernelSetUserModeIntrHanlerAcceptable(0x1E, i, 1);
+    sceKernelEnableIntr(0x1E);
+    return 0;
+}
 #elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/display", func_0000118C);
 #endif
@@ -1023,7 +1049,7 @@ void func_000023B8(void)
     sceKernelCpuResumeIntrWithSync(intr);
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 /* the strings of the C func_0000118C end unaligned; the asm table followed an aligned .s block */
 __asm__(".section .rodata\n.align 2\n.section .text");
 #endif
@@ -1256,8 +1282,20 @@ s32 func_00001728(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/display", func_00001748);
+#endif
+
+#if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 201)
+s32 func_00001748(s32 resume) {
+    if (resume == 0) {
+        sceSysregVblankIRQPolar(1);
+        func_000023B8();
+    } else {
+        sceKernelEnableIntr(0x1E);
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100
