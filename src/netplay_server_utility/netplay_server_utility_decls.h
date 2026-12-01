@@ -146,6 +146,7 @@ public:
     s32 capacity;
     Arr_00003514(const VAlloc &a = VAlloc());
     void Reserve(int n) __asm__("func_00003524");
+    void Grow(int n) __asm__("func_00003738");
     ~Arr_00003514();
 };
 #endif

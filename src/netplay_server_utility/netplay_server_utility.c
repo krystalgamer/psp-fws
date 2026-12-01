@@ -1330,7 +1330,16 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_0000297C);
 Arr_00003514::Arr_00003514(const VAlloc &a) : data(NULL), count(0), capacity(0) {
 }
 
+#if FW_VERSION == 100
+// symbol: func_00003524
+void Arr_00003514::Reserve(int n) {
+    if (capacity < n) {
+        Grow(n);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00003524);
+#endif
 
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00003558);
 
