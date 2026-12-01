@@ -521,7 +521,8 @@ typedef struct SceHttpReq {
     s32 unk24;              /* 0x24 */
     s32 unk28;
 #if FW_VERSION >= 150
-    u8 unk2C_v150[8];      /* 1.50: 8 more bytes before status (0x34) */
+    s32 ssl_error;          /* 1.50: 0x2C (sceHttpsGetSslError) */
+    s32 ssl_detail;         /* 1.50: 0x30; status moves to 0x34 */
 #endif
     s32 status;             /* 0x2C */
     u8 unk30[0x34 - 0x30];

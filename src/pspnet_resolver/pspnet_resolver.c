@@ -507,7 +507,14 @@ INCLUDE_ASM("nonmatchings/pspnet_resolver", func_000007D4);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pspnet_resolver", func_00000DE8);
+int func_00000DE8(void)
+{
+    u16 t[4];
+
+    sceKernelGetSystemTime(t);
+    D_0000234C = t[0] ^ t[2] ^ sceKernelGetThreadId();
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 282

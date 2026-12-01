@@ -119,7 +119,7 @@ s32 func_0000065C(void);
 s32 func_000006B0(void);
 s32 func_0000070C(s32);
 int func_000007D4(struct _sce_pspnet_resolver_ctx_list *ctx, int type, const char *name, size_t namelen, void *addr, u_int timeout, int retry);
-s32 func_00000DE8(void);
+int func_00000DE8(void);
 s32 func_00000E2C(void);
 s32 func_00000F64(void);
 s32 func_00000FA8(void);
