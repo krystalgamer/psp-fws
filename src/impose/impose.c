@@ -1121,9 +1121,58 @@ INCLUDE_ASM("nonmatchings/impose", func_000015CC);
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/impose", func_00001820);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_00001BB0(void) {
+    if (G_IMPOSE->unk124_150 == 0) {
+        return 0;
+    }
+    if (sceKernelFreeFpl(G_IMPOSE->unk120_150, G_IMPOSE->unk124_150) < 0) {
+        return 0x8001000C;
+    }
+    if (sceKernelDeleteFpl(G_IMPOSE->unk120_150) < 0) {
+        return 0x8001000C;
+    }
+    G_IMPOSE->unk120_150 = 0;
+    G_IMPOSE->unk124_150 = 0;
+    G_IMPOSE->unk128_150 = 0;
+    G_IMPOSE->unk12C_150 = 0;
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/impose", func_00001BB0);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_00001C30(void) {
+    s32 n;
+    s32 i;
+    u32 *p;
+
+    if (G_IMPOSE->unk208_150 != 0) {
+        if (G_IMPOSE->unk18 != G_IMPOSE->unk20C_150) {
+            if (func_00001BB0() < 0) {
+                return;
+            }
+            n = func_00001820(G_IMPOSE->unk20C_150);
+            if (n < 0) {
+                return;
+            }
+            for (i = 0; i < n / 4; i++) {
+                ((u32 *)G_IMPOSE->vram)[i] = 0x9CE79CE7;
+            }
+        }
+        G_IMPOSE->unk208_150 = 0;
+        G_IMPOSE->unk18 = G_IMPOSE->unk20C_150;
+        G_IMPOSE->unk1C_150_0 = G_IMPOSE->unk210_150;
+    }
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/impose", func_00001C30);
 #endif
 

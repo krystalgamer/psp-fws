@@ -105,6 +105,18 @@ typedef struct {
 #endif
     u16 *vram;
     s32 unkF0[2];
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    s32 unk120_150; /* fpl id */
+    s32 unk124_150; /* fpl block */
+    s32 unk128_150;
+    s32 unk12C_150;
+    s32 unk130_150[52];
+    s32 unk200_150;
+    s32 unk204_150;
+    s32 unk208_150; /* language change pending */
+    s32 unk20C_150; /* pending language */
+    s32 unk210_150;
+#endif
 } SceImposeState; /* layout 1.00; inserts _102 (1.02/1.03), _150 (1.50-1.52) */
 #define G_IMPOSE ((SceImposeState *)D_00018648)
 
