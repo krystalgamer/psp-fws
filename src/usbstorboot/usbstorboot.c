@@ -397,7 +397,9 @@ s32 func_00001128(u8 *cdb, u8 *sense) {
     sceKernelCpuResumeIntr(intr);
     return 0;
 }
-#elif FW_VERSION < 282
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 s32 func_00001128(u8 *cdb, u8 *sense) {
     SceUsbstorBoot *sb = &D_00001F20;
     u32 size;
@@ -437,11 +439,27 @@ s32 func_00001128(u8 *cdb, u8 *sense) {
     sceKernelCpuResumeIntr(intr);
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/usbstorboot", func_00001128);
 #endif
 
-INCLUDE_ASM("nonmatchings/usbstorboot", func_00001234);
+s32 func_00001234(u8 *cdb, u8 *sense) {
+    SceUsbstorBoot *sb = &D_00001F20;
+    u32 *buf = (u32 *)sb->unk18[1];
+    if (!(sb->flags & 8)) {
+        sense[1] = 9;
+        sense[2] = 0x81;
+        sense[3] = 0;
+        return -1;
+    }
+    buf[0] = __builtin_allegrex_wsbw(sb->status);
+    buf[1] = 0;
+    if (sceUsbstorSendData(buf, 8, 1000000) < 0)
+        return -1;
+    return 0;
+}
 
 #if FW_VERSION == 100
 s32 func_000012B4(u8 *sense) {
