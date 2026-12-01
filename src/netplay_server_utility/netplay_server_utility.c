@@ -946,8 +946,8 @@ Class_00004490::Class_00004490(int n) : Class_00004490_2(n) {
 }
 
 #if FW_VERSION < 282
-void func_000019A8(void) {
-    func_0000320C();
+void func_000019A8(Class_00004490_2 *p, paf::View *view) {
+    func_0000320C(p, view);
 }
 
 void func_000019C4(Class_00004490_2 *p) {
@@ -962,8 +962,8 @@ INCLUDE_RODATA("nonmatchings/netplay_server_utility", D_00003A3C);
 #endif
 
 #if FW_VERSION >= 282
-void func_00001E34(void) {
-    func_0000320C();
+void func_00001E34(Class_00004490_2 *p, paf::View *view) {
+    func_0000320C(p, view);
 }
 
 void func_00001E50(Class_00004490_2 *p) {

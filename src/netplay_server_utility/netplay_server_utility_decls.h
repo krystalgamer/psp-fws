@@ -147,6 +147,7 @@ public:
     Arr_00003514(const VAlloc &a = VAlloc());
     void Reserve(int n) __asm__("func_00003524");
     void Grow(int n) __asm__("func_00003738");
+    void Clear() __asm__("func_00003558");
     ~Arr_00003514();
 };
 #endif
@@ -168,9 +169,9 @@ public:
     virtual int vfunc14(int arg);           /* func_000032F8 */
 
     paf::View *unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
+    s32 unk8;  /* the system_plugin view */
+    s32 unkC;  /* the topmenu_plugin view */
+    void *unk10;
     struct NsuHandler {
         void (*unk0)(s32 arg);
     } *unk14;
@@ -213,7 +214,7 @@ struct Class_00004490 {
     paf::View *unk4;
     s32 unk8;
     s32 unkC;
-    s32 unk10;
+    void *unk10;
     } *unk14;
     s32 unk18;
     s32 unk1C;
@@ -223,7 +224,7 @@ struct Class_00004490_2 {
     paf::View *unk4;
     s32 unk8;
     s32 unkC;
-    s32 unk10;
+    void *unk10;
     } *unk14;
     s32 unk18;
     s32 unk1C;
@@ -335,7 +336,7 @@ s32 func_0000186C(s32);
 void func_000018CC(void);
 M2C_UNK func_000018EC(s32, s32, s32);
 void func_0000192C(void);
-void func_000019A8(void);
+void func_000019A8(Class_00004490_2 *p, paf::View *view);
 void func_000019C4(Class_00004490_2 *p);
 s32 func_00001A3C(void *arg0);
 s32 func_00001A44(void *arg0);
@@ -348,7 +349,7 @@ void func_00001A78(u8 ok);
 void func_00001A98(void *arg0, s32 arg1);
 void func_00001AB4(void *arg0, s32 arg1);
 void func_00001AD0(void *arg0, s32 arg1);
-void func_00001E34(void);
+void func_00001E34(Class_00004490_2 *p, paf::View *view);
 void func_00001E50(Class_00004490_2 *p);
 s32 func_00001EC8(struct Unk_func_00001EC8_0 *arg0);
 s32 func_00001ED0(struct Unk_func_00001ED0_0 *arg0);
@@ -376,7 +377,7 @@ s32 func_00002A38(void);
 void func_00002C18(s32 arg0, s32 arg1, s32 arg2);
 void func_00002E64(s32 arg0, s32 arg1);
 M2C_UNK func_00002F64(...);
-M2C_UNK func_0000320C(...);
+void func_0000320C(Class_00004490_2 *p, paf::View *view);
 void func_000032A0(Class_00004490_2 *p);
 void func_000032C0(struct Unk_func_000032C0_0 *arg0);
 s32 func_000032F8(Class_00004490_2 *p, s32 arg);
