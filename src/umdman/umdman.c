@@ -8721,7 +8721,18 @@ INCLUDE_ASM("nonmatchings/umdman", sceUmdManLPNNegateWakeup);
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/umdman", func_00008D94);
+s32 func_00008D94(SceUmdDrive *drive) {
+    u8 buf[0x38];
+    s32 ret;
+
+    if (drive == NULL)
+        return 0x80010016;
+    ret = sceUmdManGetInquiry(drive, 0x38, buf);
+    if (ret != 0)
+        return ret;
+    D_00019940 = *(UmdInquiryId *)(buf + 0x24);
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -9037,7 +9048,20 @@ INCLUDE_RODATA("nonmatchings/umdman", D_0000FE28);
 
 INCLUDE_ASM("nonmatchings/umdman", func_00009EA4);
 
-INCLUDE_ASM("nonmatchings/umdman", func_00009F58);
+s32 func_00009F58(void) {
+    s32 ret;
+
+    ret = func_0000A484();
+    if (ret < 0)
+        Kprintf("%sERROR: %s: _sceUmdManUnuseUMDDetectIntr(%x)\n", &D_0000FDB0, "_sceUmdManGpioSetupTerm", ret);
+    ret = func_0000A604();
+    if (ret < 0)
+        Kprintf("%sERROR: %s: _sceUmdManUnuseLeptonWakeupIntr(%x)\n", &D_0000FDB0, "_sceUmdManGpioSetupTerm", ret);
+    ret = func_0000A574();
+    if (ret < 0)
+        Kprintf("%sERROR: %s: _sceUmdManUnuseLeptonAliveIntr(%x)\n", &D_0000FDB0, "_sceUmdManGpioSetupTerm", ret);
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/umdman", func_0000A024);
 
@@ -10049,7 +10073,30 @@ INCLUDE_ASM("nonmatchings/umdman", module_reboot_before);
 
 INCLUDE_ASM("nonmatchings/umdman", func_0000B39C);
 
-INCLUDE_ASM("nonmatchings/umdman", func_0000B500);
+s32 func_0000B500(s32 arg) {
+    func_0000BA08(0);
+    if (func_00009CAC() == 1) {
+        if (arg == 0) {
+            sceUmdClearDriveStatus(0x34);
+            func_000002AC(8);
+            func_0000DBC0(0x200, -1);
+        } else {
+            sceUmdClearDriveStatus(0x20);
+            if (sceUmdManGetReadyFlag() == 1)
+                func_000002AC(0x12);
+            else
+                func_000002AC(8);
+        }
+    } else if (arg == 1) {
+        sceUmdClearDriveStatus(0x30);
+        func_000002AC(8);
+        func_0000DBC0(0x100, -1);
+    } else {
+        sceUmdClearDriveStatus(0x30);
+        func_000002AC(8);
+    }
+    return 0;
+}
 
 s32 sceUmdManMediaPresent(s32 unused) {
     if (sceUmdManGetIntrStateFlag() & 0xD)

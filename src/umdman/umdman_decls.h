@@ -107,6 +107,11 @@ typedef struct {
     s32 unk8;
 } UmdCbSlot;
 
+/* 0x14-byte vendor/product id from the INQUIRY data (1.50: D_00019940) */
+typedef struct {
+    u8 id[0x14];
+} UmdInquiryId;
+
 typedef struct UmdQItem {
     s32 unk0;
     s32 unk4;
@@ -228,6 +233,9 @@ extern s32 D_0001002C; /* "%sERROR: %s: sceGpioSetIntrMode(%x)\n" */
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern char D_000100BC[]; /* "_sceUmdManEnableLeptonAliveIntr" */
 #endif
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern s32 D_000100DC;
+#endif
 extern s32 D_00010128;
 extern s32 D_00010140;
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -283,7 +291,11 @@ extern SceUmdDrive D_000187CC;
 #endif
 extern s32 D_000188D0;
 extern M2C_UNK D_00018940;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern UmdInquiryId D_00019940;
+#else
 extern M2C_UNK D_00019940;
+#endif
 extern s32 D_00019A78;
 extern M2C_UNK D_00019AB0;
 extern s32 D_00019ABC;
