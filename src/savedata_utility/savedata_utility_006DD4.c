@@ -997,15 +997,13 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000827C);
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00009104);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", _ZN3paf12SurfaceRCPtrINS_7SurfaceEEaSEPS1_);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00008724);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 103 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", _ZN3paf12SurfaceRCPtrINS_7SurfaceEEaSEPS1_);
 #endif
 
@@ -1921,15 +1919,9 @@ Class_000119A0::~Class_000119A0() {
 
 #if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", _ZN14Class_000119A0D2Ev);
-#endif
 
-
-#if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", _ZN14Class_000119A0D1Ev);
-#endif
 
-
-#if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", _ZN14Class_000119A0D0Ev);
 #endif
 

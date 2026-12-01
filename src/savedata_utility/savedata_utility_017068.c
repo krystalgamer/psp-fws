@@ -263,7 +263,6 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", _ZN14Class_000279C8D2Ev);
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", _ZN14Class_00025388D2Ev);
 #endif
 
-
 #if FW_VERSION >= 250 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", _ZN14Class_000279C8D1Ev);
 #endif
@@ -271,7 +270,6 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", _ZN14Class_000279C8D1Ev);
 #if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", _ZN14Class_00025388D1Ev);
 #endif
-
 
 #if FW_VERSION >= 250 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", _ZN14Class_000279C8D0Ev);

@@ -13,6 +13,36 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
+/* member objects (non-virtual dtors, called as D1 on this+offset); methods keep their func_ names */
+class SuMem_00012980 {
+public:
+    ~SuMem_00012980();
+    void Clear() __asm__("func_00012AF0");
+    u8 pad[0x10];
+};
+class SuMem_00012A0C {
+public:
+    ~SuMem_00012A0C();
+    u8 pad[0x10];
+};
+class SuMem_00012A5C {
+public:
+    ~SuMem_00012A5C();
+    void Clear() __asm__("func_00012A9C");
+};
+class SuMem_00011F6C {
+public:
+    ~SuMem_00011F6C();
+    void Clear() __asm__("func_00011FAC");
+};
+class SuMem_00000464 {
+public:
+    ~SuMem_00000464();
+    u8 pad[0xC];
+};
+#endif
+
+#ifdef __cplusplus
 class SuObj {
 public:
     virtual ~SuObj();
@@ -68,36 +98,6 @@ namespace vsh {
     RetByValue SetButtonNavigationString_Option(wchar_t const*);
 }
 }
-#endif
-
-#ifdef __cplusplus
-/* member objects (non-virtual dtors, called as D1 on this+offset); methods keep their func_ names */
-class SuMem_00012980 {
-public:
-    ~SuMem_00012980();
-    void Clear() __asm__("func_00012AF0");
-    u8 pad[0x10];
-};
-class SuMem_00012A0C {
-public:
-    ~SuMem_00012A0C();
-    u8 pad[0x10];
-};
-class SuMem_00012A5C {
-public:
-    ~SuMem_00012A5C();
-    void Clear() __asm__("func_00012A9C");
-};
-class SuMem_00011F6C {
-public:
-    ~SuMem_00011F6C();
-    void Clear() __asm__("func_00011FAC");
-};
-class SuMem_00000464 {
-public:
-    ~SuMem_00000464();
-    u8 pad[0xC];
-};
 #endif
 
 #ifdef __cplusplus
@@ -1291,6 +1291,11 @@ typedef struct Class_000279C8 Class_000279C8;
 typedef struct MessageDialog MessageDialog;
 typedef struct PhHandler PhHandler;
 typedef struct PhXmList PhXmList;
+typedef struct SuMem_00000464 SuMem_00000464;
+typedef struct SuMem_00011F6C SuMem_00011F6C;
+typedef struct SuMem_00012980 SuMem_00012980;
+typedef struct SuMem_00012A0C SuMem_00012A0C;
+typedef struct SuMem_00012A5C SuMem_00012A5C;
 typedef struct SuObj SuObj;
 typedef struct UnkPolyObj UnkPolyObj;
 struct Class_000119A0 {
@@ -1318,7 +1323,8 @@ struct Class_0001FC80 {
 };
 struct Class_0001FD00 {
     void *vptr;
-    u8 pad4[0x10];
+    u8 pad4[0xC];
+    s32 unk10;
     SuObj *unk14;
     SuObj *unk18;
     SuObj *unk1C;
@@ -1359,7 +1365,8 @@ struct Class_00024390 {
 };
 struct Class_000243B0 {
     void *vptr;
-    u8 pad4[0x10];
+    u8 pad4[0xC];
+    s32 unk10;
     SuObj *unk14;
     SuObj *unk18;
     SuObj *unk1C;
@@ -1442,6 +1449,7 @@ struct Class_00025100 {
 };
 struct Class_00025138 {
     void *vptr;
+    s32 unk4;
 };
 struct Class_00025148 {
     void *vptr;
@@ -1519,6 +1527,21 @@ struct PhHandler {
     void *vptr;
 };
 struct PhXmList {
+    void *vptr;
+};
+struct SuMem_00000464 {
+    void *vptr;
+};
+struct SuMem_00011F6C {
+    void *vptr;
+};
+struct SuMem_00012980 {
+    void *vptr;
+};
+struct SuMem_00012A0C {
+    void *vptr;
+};
+struct SuMem_00012A5C {
     void *vptr;
 };
 struct SuObj {

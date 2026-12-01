@@ -57,7 +57,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_0000E820);
 /* 2.50-2.60: the class is built -O2 but this splat TU is -Os (the real TU starts at the
    C2 ctor), so it stays asm/m2c there */
 
-#if FW_VERSION < 250
+#if FW_VERSION < 250 || FW_VERSION == 271
 Class_0001FC80::Class_0001FC80(s32 owner, s32 arg2) : Class_00025160(owner), tex(0) {
     unk28 = arg2;
     unk1C = 0;
@@ -87,9 +87,7 @@ void _ZN14Class_0001FC80C1Eii(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     ((Class_0001FC80 *) (arg0))->Class_0001FC80::LoadTexture();
 }
-#endif
 
-#if FW_VERSION >= 250 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_0001FC80D2Ev);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_0001FC80D1Ev);
@@ -97,21 +95,12 @@ INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_0001FC80D1Ev);
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_0001FC80D0Ev);
 #endif
 
-#if FW_VERSION == 271
-Class_0001FC80::Class_0001FC80(s32 owner, s32 arg2) : Class_00025160(owner), tex(0) {
-    unk28 = arg2;
-    unk1C = 0;
-    LoadTexture();
-}
-
-Class_0001FC80::~Class_0001FC80() {
-    Clear();
-}
-#else
+#if FW_VERSION != 271
 INCLUDE_RODATA("nonmatchings/savedata_utility_015C1C", D_000252B8);
+#endif
+
 #if FW_VERSION < 271
 __asm__(".globl _ZTV14Class_000252B8\n_ZTV14Class_000252B8 = D_000252B8 - 8\n");
-#endif
 #endif
 
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_0001FC8011LoadTextureEv);
@@ -298,19 +287,17 @@ INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_00016CE0);
 s32 func_0000F968(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x10);
 }
-
-INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_00016D5C);
 #endif
 
 #if FW_VERSION >= 282
 s32 func_00016D54(struct Unk_func_00016D54_0 *arg0) {
     return arg0->unk10;
 }
-
-INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_00016D5C);
 #endif
 
 #if FW_VERSION >= 250
+INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_00016D5C);
+
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_00016E94);
 #endif
 
