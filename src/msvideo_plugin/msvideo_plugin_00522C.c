@@ -483,7 +483,21 @@ VWStr &VWStr::Assign(const u16 *s, s32 n) {
     return *this;
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00006CEC);
+VStr &VStr::Assign(const char *s, s32 n) {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (s != NULL && *s != 0) {
+        this->buf = (char *) sce_paf_private_malloc2(n + 1);
+        this->len = n;
+        sce_paf_private_memcpy(this->buf, (void *) s, n);
+        this->buf[n] = 0;
+        return *this;
+    }
+    this->buf = &PRX_ZERO;
+    this->len = 0;
+    return *this;
+}
 
 void func_00006D98(struct Unk_func_00006D98_0 *arg0) {
     s32 temp_v0;

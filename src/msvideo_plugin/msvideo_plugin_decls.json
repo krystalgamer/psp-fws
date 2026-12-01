@@ -2616,7 +2616,7 @@
   "Unk_vt_func_000274B4_temp_a0": "struct Unk_vt_func_000274B4_temp_a0 {\n    u8 pad0[0x24];\n    M2C_UNK (*unk24)(void **, M2C_UNK, s32);\n};",
   "Unk_vt_func_000274B4_temp_v0": "struct Unk_vt_func_000274B4_temp_v0 {\n    u8 pad0[0x24];\n    M2C_UNK (*unk24)(void **, M2C_UNK, s32);\n};",
   "Unk_vt_func_0002C770_temp_a0": "struct Unk_vt_func_0002C770_temp_a0 {\n    u8 pad0[0x70];\n    M2C_UNK (*unk70)(void **);\n};",
-  "VStr": "#ifdef __cplusplus\n/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */\nclass VStr {\npublic:\n    char *buf;\n    s32 len;\n    VStr &operator=(const VStr &o);\n    VStr &Append(const char *s, s32 n);\n};\n#endif",
+  "VStr": "#ifdef __cplusplus\n/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */\nclass VStr {\npublic:\n    char *buf;\n    s32 len;\n    VStr &operator=(const VStr &o);\n    VStr &Append(const char *s, s32 n);\n    VStr &Assign(const char *s, s32 n);\n};\n#endif",
   "VWStr": "#ifdef __cplusplus\n/* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */\nclass VWStr {\npublic:\n    u16 *buf;\n    s32 len;\n    VWStr &operator=(const VWStr &o);\n    VWStr &Assign(const u16 *s, s32 n);\n};\n#endif",
   "hand__ZN14Class_00064400C2Eii": "typedef float f32;",
   "hand_func_0005ECE0": "typedef void (*func_ptr)(void);"
