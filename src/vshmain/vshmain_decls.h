@@ -1103,6 +1103,7 @@ M2C_UNK _ZN3paf4View16PlayAnimSequenceEPNS_8PhWidgetEPKc(s32, s32, M2C_UNK *);
 M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(s32, M2C_UNK *);
 M2C_UNK _ZN3paf7PhXmBar6RedrawEii(s32, s32, M2C_UNK, s32);
 M2C_UNK _ZN3paf8PhWidget8HideFadeEfbi(f32, s32, M2C_UNK, M2C_UNK);
+void _ZN3paf9FrameworkD1Ev(void *arg0);
 M2C_UNK _ZN3paf9PhHandler11KillTimerCBEi(s32, M2C_UNK);
 void _ZN3vsh10FixedAlloc6UnlockEPKc(struct Unk_vsh_6286E89D_0 *arg0);
 void *_ZN3vsh10FixedAlloc8InstanceEv(void);
