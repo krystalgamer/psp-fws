@@ -1242,7 +1242,45 @@ INCLUDE_ASM("nonmatchings/usb", func_00004510);
 INCLUDE_ASM("nonmatchings/usb", func_00004714);
 #endif
 
+#if FW_VERSION < 201 || FW_VERSION >= 271
+s32 func_000048A4(UsbbdHwEp *ep, s32 flag)
+{
+    s32 n = ep->rec->endpoint->busEndpointNumber;
+    UsbbdHwUnk14 *fifo = &g_usbbdHw.unk168[n];
+    u32 *p;
+    s32 i;
+    UsbbdDmaDesc *desc = (UsbbdDmaDesc *)(&ep->unk10)[ep->unk18];
+
+    if (flag != 0) {
+        p = fifo->unk10;
+    } else {
+        if (n == 0) {
+            Kprintf("usbbd ERROR : EP0 doesn't have SW FIFO\n");
+            fifo->unk8 = 0;
+            fifo->unkC = 0;
+        }
+        i = fifo->unk8;
+        if (i >= 16) {
+            Kprintf("usbbd ERROR : EP%d : overflow SW FIFO\n", n);
+            fifo->unkC = 0;
+            i = 0;
+            fifo->unk8 = 0;
+        }
+        p = fifo->unk10 + i * 2;
+    }
+    desc->bs = 0;
+    desc->rxsts = 0;
+    desc->length = 0;
+    desc->last = 1;
+    desc->buf = __builtin_allegrex_ext(*p, 0, 29);
+    (void)*(volatile u32 *)&desc->buf; /* the original reads it back */
+    *(volatile u32 *)(0xBD800214 + n * 32) = __builtin_allegrex_ext((u32)desc, 0, 29);
+    ep->flags |= 0x400;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/usb", func_000048A4);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/usb", func_00004908);
