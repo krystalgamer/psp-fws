@@ -646,12 +646,29 @@ typedef struct SceThreadmanInfo {
     u32 unk438; /* 0x438 */
     u8 unk43C[0x440 - 0x43C];
     SceUID unk440; /* 0x440: the alarm whose handler is running */
-    u8 unk444[0x5F8 - 0x444];
+    SceKTLSSlot ktls[16]; /* 0x444 */
+#if FW_VERSION < 201
+    u8 unk584[0x5C4 - 0x584];
+    SceThread *idleThread; /* 0x5C4 */
+    SceThread *cleanerThread; /* 0x5C8 */
+    s32 unk58C; /* 0x5CC */
+    SceDeferredDelete deferredDelete; /* 0x5D0 */
+#else
+    u8 unk584[0x5F8 - 0x584];
+#endif
     s32 unk5B8; /* 0x5F8 (0x5B8 in 1.00) */
     SceThreadQueue timers; /* 0x5FC */
     SceThreadQueue unk5C4; /* 0x604 */
     SceThreadQueue unk5CC; /* 0x60C */
+#if FW_VERSION < 201
+    SceThreadQueue sleepingThreads; /* 0x614 */
+    u8 unk61C[0x624 - 0x61C];
+    SceThreadQueue dormantThreads; /* 0x624 */
+    SceThreadQueue suspendedThreads; /* 0x62C */
+    u8 unk634[THREADMAN_UID_OFF - 0x634];
+#else
     u8 unk614[THREADMAN_UID_OFF - 0x614];
+#endif
 #else
     u8 unk41C[THREADMAN_UID_OFF - 0x41C];
 #endif
@@ -672,7 +689,18 @@ typedef struct SceThreadmanInfo {
     SceSysmemUidCB *uidDelayType;
     SceSysmemUidCB *uidAlarmType;
     SceSysmemUidCB *uidVTimerType;
-    u8 unkUidEnd[0x2C];
+    s32 heapId;
+#if FW_VERSION < 201
+    s32 systemStatusFlag;
+    s32 threadSwitchCount;
+    u8 unkUidEnd0[4];
+    s32 vfpuSwitchCount;
+    u8 unkUidEnd1[4];
+    u32 timerMargin;
+    u8 unkUidEnd2[0x10];
+#else
+    u8 unkUidEnd[0x28];
+#endif
     union {
         u32 size;
         SceKernelSemaInfo sema;
@@ -764,6 +792,8 @@ extern s32 D_00015BE4;
 extern s32 D_00015BE8;
 extern s32 D_00015BEC;
 extern s32 D_00015BF0;
+extern SceSysmemUidLookupFunc D_00015CB0[];
+extern SceSysmemUidLookupFunc D_00015CC8[];
 extern s32 D_00015CD4;
 extern SceSysmemUidLookupFunc D_00015CF8[];
 extern SceSysmemUidLookupFunc D_00015D10[];
@@ -820,6 +850,7 @@ s32 _sceKernelReturnFromCallback(void);
 s32 _sceKernelReturnFromTimerHandler(void);
 void func_00000000(SceThreadQueue *queue, s32 waitType);
 s32 func_000000B0(SceSysmemUidCB *cb, s32 waitType, u32 attr, void *clock, s32 *timeout);
+void func_0000017C(SceThreadQueue *queue, s32 waitType);
 void func_000001B4(SceThread *thread, SceSysmemUidCB *cb);
 void func_000001D0(SceThread *thread);
 s32 func_0000022C(s32);

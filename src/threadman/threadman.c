@@ -1647,7 +1647,23 @@ INCLUDE_RODATA("nonmatchings/threadman", D_00015458);
 INCLUDE_ASM("nonmatchings/threadman", func_00002330);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 150
+/* "WaitQ" again: one literal per original object (thsema.c, ...), merged within this file */
+const char D_000152A0[] = "WaitQ";
+
+s32 func_0000245C(void) {
+    s32 ok;
+
+    ok = sceKernelCreateUIDtypeInherit(D_000152A0, "ThreadEventHandler", 0x30, D_00015CB0, NULL,
+                                       &g_threadmanInfo.uidThreadEventHandlerType) == 0;
+    thcallbackAssert(ok, "thcallback.c", "initCallback", 0x412);
+    ok = sceKernelCreateUIDtypeInherit(D_000152A0, "Callback", 0x30, D_00015CC8, NULL, &g_threadmanInfo.uidCallbackType) == 0;
+    thcallbackAssert(ok, "thcallback.c", "initCallback", 0x413);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/threadman", func_0000245C);
 #endif
 
@@ -1896,7 +1912,47 @@ s32 sceKernelSleepThread(void) {
     setK1(oldK1);
     return thread->waitRet;
 }
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceKernelSleepThread(void) {
+    SceThread *thread;
+    s32 intr;
+    void *ra = getRa();
+    u32 oldK1 = shiftK1Noreorder();
+
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        Kprintf("thsleep.c:%s:SCE_KERNEL_ERROR_ILLEGAL_CONTEXT\n", "sceKernelSleepThread");
+        return 0x80020064;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    if (intr == 0 || g_threadmanInfo.dispatchDisabled != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        Kprintf("thsleep.c:%s:SCE_KERNEL_ERROR_CAN_NOT_WAIT\n", "sceKernelSleepThread");
+        return 0x800201A7;
+    }
+    if (g_threadmanInfo.logHandler != NULL) {
+        g_threadmanInfo.logHandler(0x2E, ra, 0);
+    }
+    func_000124A0();
+    thread = g_threadmanInfo.currentThread;
+    thread->waitRet = 0;
+    if (thread->wakeupCount != 0) {
+        thread->wakeupCount--;
+    } else {
+        func_0000017C(&g_threadmanInfo.sleepingThreads, 1);
+        g_threadmanInfo.nextThread = NULL;
+        func_000007F4(1, 1);
+    }
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return thread->waitRet;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/threadman", sceKernelSleepThread);
 #endif
 
@@ -1940,7 +1996,51 @@ s32 sceKernelSleepThreadCB(void) {
     setK1(oldK1);
     return thread->waitRet;
 }
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceKernelSleepThreadCB(void) {
+    SceThread *thread;
+    s32 intr;
+    void *ra = getRa();
+    u32 oldK1 = shiftK1Noreorder();
+
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    if (intr == 0 || g_threadmanInfo.dispatchDisabled != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800201A7;
+    }
+    if (g_threadmanInfo.logHandler != NULL) {
+        g_threadmanInfo.logHandler(0x2F, ra, 0);
+    }
+    func_000124A0();
+    thread = g_threadmanInfo.currentThread;
+    do {
+        if (thread->unk58 != 0) {
+            func_00001FC4(intr);
+        }
+        thread->waitRet = 0;
+        if (thread->wakeupCount != 0) {
+            thread->wakeupCount--;
+        } else {
+            func_0000017C(&g_threadmanInfo.sleepingThreads, 1);
+            thread->unk54 = 1;
+            g_threadmanInfo.nextThread = NULL;
+            func_000007F4(1, 1);
+        }
+    } while (thread->waitRet == 0x800201AB);
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return thread->waitRet;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/threadman", sceKernelSleepThreadCB);
 #endif
 
@@ -5058,9 +5158,7 @@ s32 func_0000A8A8(void *arg0) {
     sceKernelCallUIDObjCommonFunction();
     return M2C_FIELD(arg0, s32 *, 0xC);
 }
-#endif
 
-#if FW_VERSION < 150
 s32 func_0000A8D0(SceSysmemUidCB *cb, SceSysmemUidCB *type, s32 funcId, void *ap) {
     s32 *fpl = UID_CB_TO_DATA(cb, type, s32);
     s32 info;
@@ -5072,10 +5170,6 @@ s32 func_0000A8D0(SceSysmemUidCB *cb, SceSysmemUidCB *type, s32 funcId, void *ap
     sceKernelCallUIDObjCommonFunction(cb, type, funcId, ap);
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/threadman", func_0000A8D0);
 #endif
 
 #if FW_VERSION == 100
@@ -8739,7 +8833,7 @@ INCLUDE_ASM("nonmatchings/threadman", func_00014F74);
 INCLUDE_ASM("nonmatchings/threadman", func_00015128);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_000153A8(SceKernelSystemStatus *status, s32 intr) {
     memset(status, 0, sizeof(SceKernelSystemStatus));
     status->size = sizeof(SceKernelSystemStatus);
