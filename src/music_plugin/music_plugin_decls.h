@@ -966,6 +966,8 @@ public:
 class Class_00060EF0 : public Class_00061198 {
 public:
     virtual ~Class_00060EF0();
+    u8 padC[0x38];
+    s32 unk44;
 };
 #endif
 
@@ -974,6 +976,8 @@ public:
 class Class_00060FB8 : public Class_00061198 {
 public:
     virtual ~Class_00060FB8();
+    u8 padC[0x38];
+    s32 unk44;
 };
 #endif
 
@@ -982,6 +986,8 @@ public:
 class Class_00061028 : public Class_00061198 {
 public:
     virtual ~Class_00061028();
+    u8 padC[0x38];
+    s32 unk44;
 };
 #endif
 
@@ -5498,10 +5504,6 @@ void func_00054B50(s32 arg0, s32 arg1);
 s32 func_00054CE8(s32);
 s32 func_00054D2C(s32);
 void func_00054D84(void);
-void func_000550B8(s32 arg0);
-void func_000550D4(s32 arg0);
-void func_000550F0(s32 arg0);
-void func_0005510C(s32 arg0);
 void func_00055128(void *arg0, s32 arg1, s32 arg2);
 void func_00055134(void *arg0, s32 arg1, s32 arg2);
 void func_00055140(void);
@@ -5513,14 +5515,6 @@ void func_000557FC(void *arg0);
 s32 func_000559A8(s32);
 s32 func_000559EC(s32);
 s32 func_00055B1C(void);
-void func_00055C84(s32 arg0);
-void func_00055CA0(s32 arg0);
-void func_00055CBC(s32 arg0);
-void func_00055CD8(s32 arg0);
-void func_00055CF4(s32 arg0);
-void func_00055D10(s32 arg0);
-void func_00055D2C(s32 arg0);
-void func_00055D48(s32 arg0);
 s32 func_00055FF4(s32);
 void func_00056128(s32 arg0);
 void func_00056160(s32 arg0);
