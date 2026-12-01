@@ -12,9 +12,30 @@ INCLUDE_RODATA("nonmatchings/rebooti_003AC8", D_00012F58);
 
 INCLUDE_RODATA("nonmatchings/rebooti_003AC8", D_00012FE8);
 
-INCLUDE_RODATA("nonmatchings/rebooti_003AC8", D_00012FEC);
+s32 func_00003AD8(u32 *hdr, s32 size) {
+    s32 ret = 0;
+    s32 r;
+    s32 once;
 
-INCLUDE_ASM("nonmatchings/rebooti_003AC8", func_00003AD8);
+    if (*hdr != 0x5053507E) {
+        /* permuter */
+        once = 0;
+        do {
+            ret = size;
+        } while (once);
+        return size;
+    }
+    if (D_00015464 == NULL) {
+        Kprintf("../loadcore/loadelf.c:%s:SCE_KERNEL_ERROR_LIBRARY_NOT_YET_LINKED\n", "sceKernelCheckPspConfig");
+        return 0x8002013A;
+    }
+    r = ((s32 (*)(u32 *, s32, s32 *))D_00015464)(hdr, size, &ret);
+    if (r < 0) {
+        Kprintf("../loadcore/loadelf.c:%s:ch 0x%08x\n", "sceKernelCheckPspConfig", hdr);
+        Kprintf("../loadcore/loadelf.c:%s:0x%x and 0x%x, res %d[0x%08x]\n", "sceKernelCheckPspConfig", size, ret, r, r);
+    }
+    return ret;
+}
 
 void func_00003BB4(SceLoadCoreExecFileInfo *execInfo, s32 ret) {
     if (ret == 0) {
@@ -34,7 +55,7 @@ s32 func_00003BCC(s32 arg0, SceLoadCoreExecFileInfo *arg1, s32 *arg2) {
         if (temp_v0 >= 0) {
 
         } else {
-            Kprintf(&D_00012FEC, "PspUncompress", arg0);
+            Kprintf("../loadcore/loadelf.c:%s:ch 0x%08x\n", "PspUncompress", arg0);
             Kprintf("../loadcore/loadelf.c:%s:size 0x%x and 0x%x, res %d[0x%08x]\n", "PspUncompress", arg1->execSize, *arg2, temp_v0, temp_v0);
         }
         func_00003BB4(arg1, temp_v0);
