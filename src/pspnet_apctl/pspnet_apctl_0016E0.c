@@ -244,7 +244,36 @@ wait:
 end:
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION == 103 || FW_VERSION >= 271
+s32 func_00002480(SceNetApctlCtx *ctx) {
+    u32 bits;
+    s32 type;
+    s32 arg;
+    s32 ret;
+
+wait:
+    ret = sceKernelWaitEventFlag(ctx->evf, 0x20, 0x21, &bits, NULL);
+    if (ret < 0) {
+        goto end;
+    }
+    do {
+        ret = sceNetConfigGetIfEvent(ctx, &type, &arg);
+        if (ret == 0x80410184) {
+            goto wait;
+        }
+        if (ret < 0) {
+            goto end;
+        }
+    } while (type != 8);
+    ctx->linkUp = 0;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/pspnet_apctl_0016E0", func_00002480);
 #endif
 
