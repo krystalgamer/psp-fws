@@ -688,7 +688,10 @@ INCLUDE_ASM("nonmatchings/common_util", func_00001414);
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/common_util", func_00001450);
 
-INCLUDE_ASM("nonmatchings/common_util", func_0000148C);
+void func_0000148C(s32 arg0, s32 arg1) {
+    D_0000DC2C = arg0;
+    D_0000DC30 = arg1;
+}
 
 INCLUDE_ASM("nonmatchings/common_util", func_000014A0);
 
@@ -1170,7 +1173,7 @@ void func_00001D88(void *arg0) {
 INCLUDE_ASM("nonmatchings/common_util", func_00001D88);
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 void func_00001DD8(void *arg0) {
     s32 temp_v0;
 
@@ -1184,13 +1187,7 @@ void func_00001DD8(void *arg0) {
         sceIoClose(M2C_FIELD(arg0, s32 *, 4));
     }
 }
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/common_util", func_00001DD8);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/common_util", func_00001E28);
 
 INCLUDE_ASM("nonmatchings/common_util", func_00001EE8);
