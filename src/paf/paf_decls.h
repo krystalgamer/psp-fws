@@ -6836,6 +6836,7 @@ void func_00000480(struct Unk_func_00000480_0 *arg0);
 void func_00000490(struct Unk_func_00000490_0 *arg0);
 s32 func_00000CE0(struct Unk_func_00000CE0_0 *arg0);
 s32 func_00000DF4(struct Unk_func_00000DF4_0 *arg0);
+void func_00000F2C(struct Unk_D_001A4E1C *, void *, void (*)(char const *));
 s32 func_000010AC(s32, s32, s32);
 s32 func_00001114(s32, s32, s32, s32);
 s32 func_00001174(s32, s32, s32, s32);

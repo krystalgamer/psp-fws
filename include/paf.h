@@ -151,7 +151,7 @@ public:
     int PageRoot(char const*) const;
     static int Find(char const*);
     void * GetInterface(int) const;
-    int PageCloseAll();
+    void PageCloseAll();
     int GetString(char const*) const;
     int GetWidget(void*) const;
     int PageInactivate(void*);
@@ -168,6 +168,7 @@ public:
     s32 resource;                   /* 0x50 (1.00): PAF_Resource handle */
     u8 unk54[0x1CC - 0x54];
     s32 drawPriority;               /* 0x1CC (1.00), 0x1D0 (1.50) */
+    static void Unload(paf::View*, void (*)(char const*));
 };
 
 class SurfacePool {

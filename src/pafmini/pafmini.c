@@ -1403,7 +1403,12 @@ void _ZN3paf4View4LoadERKNS0_9InitParamEPFvPS0_E(s32 arg0, s32 arg1) {
 }
 
 #if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View6UnloadEPS0_PFvPKcE);
+void paf::View::Unload(paf::View *view, void (*cb)(char const *)) {
+#if FW_VERSION < 150
+    view->PageCloseAll();
+#endif
+    func_0000102C(D_000E15A8, view, cb);
+}
 #else
 void _ZN3paf4View6UnloadEPS0_PFvPKcE(s32 arg0, s32 arg1) {
     func_000015AC(D_000E15A8, arg0, 0, arg1);
@@ -1579,7 +1584,7 @@ void paf::View::PageClose(char const* cxxp1) {
 #endif
 
 #if FW_VERSION < 201
-int paf::View::PageCloseAll() {
+void paf::View::PageCloseAll() {
     s32 table;
     s32 node;
     s32 res = resource;
