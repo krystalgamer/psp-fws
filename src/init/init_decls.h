@@ -12,6 +12,31 @@ typedef struct {
 
 typedef struct {
     u32 size;
+    u32 unk4;
+    u32 unk8;
+    u32 unkC;
+    u32 unk10;
+    u32 unk14;
+    u32 unk18;
+    u32 unk1C;
+} SceInitVshArgs;
+
+typedef struct {
+    u32 size; /* SceKernelLoadExecVSHParam */
+    u32 args;
+    void *argp;
+    const char *key;
+    u32 vshmainArgsSize;
+    void *vshmainArgs;
+    char *configFile;
+    u32 unk4;
+    u32 flags;
+    SceInitVshArgs defArgs;
+} SceInitVshParam;
+typedef char chk_SceInitVshParam[(sizeof(SceInitVshParam) == 0x44) ? 1 : -1];
+
+typedef struct {
+    u32 size;
     u32 startAddr;
     u32 memSize;
     u32 attr;
@@ -26,6 +51,7 @@ extern s32 D_00002450;
 extern s32 D_00002520;
 extern s32 D_00002620;
 extern s32 D_00002644;
+extern SceInitVshParam g_vshParam;
 
 M2C_UNK Kprintf(const char *, ...);
 s32 func_00001208(void);
