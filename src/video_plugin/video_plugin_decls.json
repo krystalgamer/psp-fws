@@ -1690,6 +1690,8 @@
   "LAYOUT_260_P612": "/* class layouts: fields moved by 612 bytes from FW 260 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 260\n#define LAYOUT_260_P612 (612)\n#else\n#define LAYOUT_260_P612 0\n#endif",
   "LAYOUT_260_P8": "/* class layouts: fields moved by 8 bytes from FW 260 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 260\n#define LAYOUT_260_P8 (8)\n#else\n#define LAYOUT_260_P8 0\n#endif",
   "PAF_BASE_SIZE": "/* The module's classes start with a paf base object (a secondary base or the class's own fields follow it):\n   0x38 bytes in 1.00, 0x3C from 1.03 on. */\n#if FW_VERSION == 100\n#define PAF_BASE_SIZE 0x38\n#else\n#define PAF_BASE_SIZE 0x3C\n#endif",
+  "Rc_0000504C": "#ifdef __cplusplus\n/* a reference-counted object held by paf::SurfaceRCPtr (real class unknown; AddRef func_0000504C) */\nclass Rc_0000504C {\npublic:\n    virtual ~Rc_0000504C();\n    s32 refCount;\n};\n#endif",
+  "Rc_00005294": "#ifdef __cplusplus\n/* a reference-counted object held by paf::SurfaceRCPtr (real class unknown; AddRef func_00005294) */\nclass Rc_00005294 {\npublic:\n    virtual ~Rc_00005294();\n    s32 refCount;\n};\n#endif",
   "Str_00001834": "#ifdef __cplusplus\n/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */\nclass Str_00001834 {\npublic:\n    char *buf;\n    ~Str_00001834();\n};\n#endif",
   "Str_00001A30": "#ifdef __cplusplus\n/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */\nclass Str_00001A30 {\npublic:\n    char *buf;\n    ~Str_00001A30();\n};\n#endif",
   "Unk_func_00000550_temp_v0_2": "struct Unk_func_00000550_temp_v0_2 {\n    u8 pad0[0x8];\n    M2C_UNK (*unk8)(M2C_UNK);\n};",

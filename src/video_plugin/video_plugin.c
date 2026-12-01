@@ -8,6 +8,12 @@
 #include "common.h"
 #include "video_plugin_decls.h"
 
+/* the module's instance of the paf smart pointer for Rc_00005294 (explicit specializations, defined below) */
+template <> void paf::SurfaceRCPtr<Rc_00005294>::AddRef();
+
+/* the module's instance of the paf smart pointer for Rc_0000504C (explicit specializations, defined below) */
+template <> void paf::SurfaceRCPtr<Rc_0000504C>::AddRef();
+
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/video_plugin", func_00000000);
 #endif
@@ -1930,7 +1936,7 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00002474);
 #if FW_VERSION < 271
 void func_00004B8C(s32 *arg0, s32 *arg1) {
     *arg0 = *arg1;
-    func_0000504C((s32) arg0);
+    ((paf::SurfaceRCPtr<Rc_0000504C> *) arg0)->AddRef();
 }
 
 void func_00004BAC(void *arg0) {
@@ -1945,7 +1951,7 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00004C48);
 
 void func_00004D64(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
-    func_0000504C((s32) arg0);
+    ((paf::SurfaceRCPtr<Rc_0000504C> *) arg0)->AddRef();
 }
 #endif
 
@@ -2007,14 +2013,18 @@ VStr &VStr::operator=(const VStr &o) {
 
 void func_00004F3C(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
-    func_00005294((s32) arg0);
+    ((paf::SurfaceRCPtr<Rc_00005294> *) arg0)->AddRef();
 }
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_00004F5C);
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_00004FD4);
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_0000504C);
+template <> void paf::SurfaceRCPtr<Rc_0000504C>::AddRef() {
+    if (this->ptr != 0) {
+        this->ptr->refCount++;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000506C);
 #endif
@@ -2063,7 +2073,11 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00005250);
 #endif
 
 #if FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/video_plugin", func_00005294);
+template <> void paf::SurfaceRCPtr<Rc_00005294>::AddRef() {
+    if (this->ptr != 0) {
+        this->ptr->refCount++;
+    }
+}
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
