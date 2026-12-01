@@ -348,7 +348,11 @@ s32 func_0000269C(SceUmdDrive *drive, u16 *param);
 s32 func_00002714(void);
 s32 func_00002720(void);
 s32 func_00002724(SceUmdDrive *drive, u16 *param);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_0000272C(s32 v); /* 1.50: a setter under this name */
+#else
 s32 func_0000272C(void);
+#endif
 s32 func_00002738(void);
 s32 func_00002744(void);
 s32 func_00002750(void);

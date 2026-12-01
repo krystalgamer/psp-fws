@@ -966,7 +966,9 @@ INCLUDE_ASM("nonmatchings/umdman", func_00002DC0);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/umdman", func_0000272C);
+void func_0000272C(s32 v) {
+    D_0000EB80 = v;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -7223,7 +7225,11 @@ s32 func_000073D4(s32 unused, s32 *arg) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/umdman", func_0000763C);
+void func_0000763C(u32 mask) {
+    __asm__ volatile("sync");
+    *(volatile u32 *)0xBDF00028 |= mask;
+    __asm__ volatile("sync");
+}
 
 s32 func_00007660(void) {
     u8 buf[0x10];
@@ -8496,7 +8502,12 @@ s32 func_0000B5A4(const SceUmdBlock256 *src) {
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/umdman", func_0000B5A4);
+s32 func_0000B5A4(const SceUmdBlock256 *src) {
+    if (src == NULL)
+        return 0x80010016;
+    D_0000FCC0 = *src;
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201

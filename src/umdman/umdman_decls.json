@@ -46,7 +46,7 @@
   "func_00002714": "s32 func_00002714(void);",
   "func_00002720": "s32 func_00002720(void);",
   "func_00002724": "s32 func_00002724(SceUmdDrive *drive, u16 *param);",
-  "func_0000272C": "s32 func_0000272C(void);",
+  "func_0000272C": "#if FW_VERSION >= 150 && FW_VERSION < 201\nvoid func_0000272C(s32 v); /* 1.50: a setter under this name */\n#else\ns32 func_0000272C(void);\n#endif",
   "func_00002738": "s32 func_00002738(void);",
   "func_00002744": "s32 func_00002744(void);",
   "func_00002750": "s32 func_00002750(void);",
