@@ -1173,11 +1173,7 @@ INCLUDE_ASM("nonmatchings/video_main_plugin_00664C", func_000138A8);
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_00664C", func_00013904);
 
-void func_00013DF4(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0xC) = arg2;
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00051158;
-    M2C_FIELD(arg0, s32 *, 8) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+Class_00051158::Class_00051158(s32 arg1, s32 arg2) : unk4(0), unk8(arg1), unkC(arg2) {
 }
 
 Class_00051158::~Class_00051158() {
@@ -1191,7 +1187,7 @@ void *func_0003064C(s32 arg0, s32 arg1) {
     var_v0 = D_000553A8;
     if (var_v0 == 0) {
         temp_v0 = ((void *) operator new((unsigned int) (0x10)));
-        func_00013DF4(temp_v0, arg0, arg1);
+        new ((void *) (temp_v0)) Class_00051158((int) (arg0), (int) (arg1));
         D_000553A8 = (s32) temp_v0;
         var_v0 = (s32) temp_v0;
     }
