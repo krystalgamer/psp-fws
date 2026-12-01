@@ -1556,6 +1556,24 @@ struct D_00065E24_s {
 #define PAF_BASE_SIZE 0x3C
 #endif
 
+#ifdef __cplusplus
+/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
+class Str_000069E4 {
+public:
+    char *buf;
+    ~Str_000069E4();
+};
+#endif
+
+#ifdef __cplusplus
+/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
+class Str_00006A14 {
+public:
+    char *buf;
+    ~Str_00006A14();
+};
+#endif
+
 struct Unk_D_00065E04 {
     u8 pad0[0x2C];
     s32 unk2C;
@@ -3722,6 +3740,8 @@ typedef struct PhApplication PhApplication;
 typedef struct PhButton PhButton;
 typedef struct PhHandler PhHandler;
 typedef struct PhSRender PhSRender;
+typedef struct Str_000069E4 Str_000069E4;
+typedef struct Str_00006A14 Str_00006A14;
 struct Class_00047050 {
     void *vptr;
 };
@@ -4327,6 +4347,12 @@ struct PhHandler {
 struct PhSRender {
     void *vptr;
 };
+struct Str_000069E4 {
+    void *vptr;
+};
+struct Str_00006A14 {
+    void *vptr;
+};
 #endif
 
 extern M2C_UNK D_00046FE4;
@@ -4449,6 +4475,7 @@ extern s32 D_000CD734;
 extern s32 D_000CD738;
 extern s32 D_000CD750;
 extern s32 D_000CD754;
+extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
 extern s32 func_00005C64;
 extern M2C_UNK func_00006258;
 extern s32 func_000064B0;
@@ -6593,6 +6620,7 @@ M2C_UNK sceVshCommonGui_7B52F0E6(s32, s32, M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UN
 M2C_UNK sceVshCommonGui_F4D1E387(s32, s32, const char *, M2C_UNK, const char *, M2C_UNK, M2C_UNK);
 M2C_UNK sce_paf_private_calloc(M2C_UNK, s32);
 M2C_UNK sce_paf_private_free(void *);
+M2C_UNK sce_paf_private_free2(void *);
 s32 *sce_paf_private_malloc(M2C_UNK);
 M2C_UNK sce_paf_private_memset(void *, M2C_UNK, M2C_UNK);
 M2C_UNK sce_paf_private_printf(M2C_UNK *, s32);
