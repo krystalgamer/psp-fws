@@ -216,9 +216,28 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F3F90);
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F3FFC);
 #endif
 
-INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf7PhXmBar8SelectInEfff);
+void paf::PhXmBar::SelectIn(float a, float b, float c) {
+    int i;
 
-INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf7PhXmBar9SelectOutEf);
+    for (i = 0; i < *(s32 *) ((u8 *) this + 0x334); i++) {
+        if (i != *(s32 *) ((u8 *) this + 0x338)) {
+            func_000FB22C((*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i], 0.0f, a, 0.0f);
+        } else {
+            (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->SelectIn(a, b, c);
+        }
+    }
+}
+
+void paf::PhXmBar::SelectOut(float t) {
+    int i;
+
+    for (i = 0; i < *(s32 *) ((u8 *) this + 0x334); i++) {
+        if (i == *(s32 *) ((u8 *) this + 0x338)) {
+            (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->SelectOut(t);
+        }
+        func_000FB22C((*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i], 1.0f, t, 0.0f);
+    }
+}
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf7PhXmBar7CloseUpEiibbff);
@@ -282,7 +301,18 @@ void paf::PhXmBar::HideFade(float a, float b) {
     SetFade(0.0f, a, b);
 }
 
-INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf7PhXmBar7SetFadeEfff);
+void paf::PhXmBar::SetFade(float alpha, float a, float b) {
+    int i;
+
+    SetTopAlpha(alpha, a, b);
+    for (i = 0; i < *(s32 *) ((u8 *) this + 0x334); i++) {
+        if (i == *(s32 *) ((u8 *) this + 0x338)) {
+            func_000FABDC((*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i], alpha, a, b);
+        } else {
+            func_000FABDC((*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i], 0.0f, a, b);
+        }
+    }
+}
 
 void paf::PhXmBar::SetOtherItemAlpha(float a, float b, float c) {
     (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[*(s32 *) ((u8 *) this + 0x338)]->SetOtherItemAlpha(a, b, c);
@@ -909,7 +939,20 @@ void paf::PhXmList::IconSize(int i, vec4 const &v, float a, float b) {
     it->value->IconSize(v, a, b);
 }
 
+#if FW_VERSION < 200 || FW_VERSION >= 250
+void paf::PhXmList::ItemScale(int i, vec4 const &v, float a, float b) {
+    PafListNode<paf::PhXmItem *> *it;
+
+    if (i < 0 || unk330 - 1 < i) {
+        return;
+    }
+    it = items->next;
+    PafListAdvance(it, ItemIndex(i));
+    it->value->SetAnim(0x1000005, a, b, 4, v);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList9ItemScaleEiRK4vec4ff);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList10DeleteItemEif);
 
@@ -979,7 +1022,22 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F9F74);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList6RedrawEi);
 
+#if FW_VERSION < 250
+void paf::PhXmList::UpdateItem(int i) {
+    PafListNode<paf::PhXmItem *> *it;
+    int idx = ItemIndex(i);
+
+    if (idx < 0) {
+        return;
+    }
+    it = items->next;
+    PafListAdvance(it, idx);
+    scePaf_F577BC82((s32) it->value);
+    func_000FBE1C(this, 0x80004, i, 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList10UpdateItemEi);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList11UpdateItemsEv);
 
@@ -1114,7 +1172,20 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FB000);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList18SetOtherLabelAlphaEfff);
 
+#if FW_VERSION == 100 || FW_VERSION == 282
+void paf::PhXmList::SetOtherItemAlpha(float alpha, float a, float b) {
+    PafListIter<paf::PhXmItem *> it;
+    int i;
+
+    it.node = items->next;
+    for (i = 0; i < itemCount; i++) {
+        func_000F5868(*it, vec4(1.0f, 1.0f, 1.0f, alpha), a, b);
+        it++;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList17SetOtherItemAlphaEfff);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FB22C);
 

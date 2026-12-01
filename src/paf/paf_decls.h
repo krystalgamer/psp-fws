@@ -894,6 +894,8 @@ public:
     void SetTopAlpha(float, float, float);
     void SetOtherTopAlpha(float, float, float);
     void UpdateItems(int);
+    void SelectOut(float);
+    void SelectIn(float, float, float);
 };
 }
 namespace paf {
@@ -976,6 +978,9 @@ public:
     void SetItemAlpha(float, float, float);
     void ProgressLineSet(int, float, float, float);
     void SetValueLabelAlpha(float, float, float);
+    void ItemScale(int, vec4 const&, float, float);
+    void SelectOut(float);
+    void SelectIn(float, float, float);
 };
 }
 namespace paf {
@@ -8453,6 +8458,7 @@ s32 func_000F52F4(void* arg0, void* arg1);
 void func_000F53A4(void);
 void func_000F53AC(void);
 void func_000F55E0(void *);
+void func_000F5868(void *, vec4 const &, float, float);
 void func_000F5998(void *, float, float, float);
 void func_000F59E4(void *, float, float, float);
 void func_000F5FF4(void *, float, float);
@@ -8475,7 +8481,9 @@ void func_000F9F74(void *, float);
 void func_000FA414(s32 arg0);
 void func_000FA9A0(void *, vec4 const &, float, float);
 void func_000FABDC(void *, float, float, float);
+void func_000FB22C(void *, float, float, float);
 void func_000FB278(void *, float, float, float);
+void func_000FBE1C(void *, int, int, int);
 void func_000FC010(void);
 s32 func_000FC018(struct Unk_func_000FC018_0 *arg0, s32 arg1, float arg2, float arg3, s32 arg4, void* arg5);
 void ***func_000FC294(void ***arg0, struct Unk_func_000FC294_1 *arg1, void **arg2);
