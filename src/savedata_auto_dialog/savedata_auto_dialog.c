@@ -4505,7 +4505,20 @@ void func_000111CC(void *arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00011200);
+void VStrArray::PushBack(const VStr &s) {
+    VStr *p;
+
+    if (this->capacity < this->count + 1) {
+        Reserve(this->capacity + 10);
+    }
+    p = &this->data[this->count];
+    if (p != NULL) {
+        p->buf = &PRX_ZERO;
+        p->len = 0;
+        *p = s;
+    }
+    this->count++;
+}
 
 void func_00011294(void *arg0) {
     s32 temp_v0;
