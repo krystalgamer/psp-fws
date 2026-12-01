@@ -1349,13 +1349,31 @@ INCLUDE_ASM("nonmatchings/registry", func_00003318);
 
 #if FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/registry", func_000034E4);
-#endif
 
-#if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/registry", func_00003594);
+void func_00003594(s32 unused, SceRegIndexEntry *cat, SceRegIregHeader *hdr)
+{
+    s32 i;
+
+    for (i = 0; i < cat->unkC; i++) {
+        func_00003340(hdr, cat->blocks[i]);
+        func_0000377C(cat, cat->blocks[i]);
+    }
+    memset(cat->opened->buf, 0, cat->unkC << 9);
+    regFree(cat->opened->buf);
+    regFree(cat->opened);
+    memset(cat, 0, sizeof(SceRegIndexEntry));
+    cat->unk6 = 0xFFFF;
+    cat->blocks[0] = 0xFFFF;
+    cat->blocks[1] = 0xFFFF;
+    cat->blocks[2] = 0xFFFF;
+    cat->blocks[3] = 0xFFFF;
+    cat->unk34 = 0xFFFF;
+}
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/registry", func_00003594);
+
 INCLUDE_ASM("nonmatchings/registry", func_000034D0);
 #endif
 
