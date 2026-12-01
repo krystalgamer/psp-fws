@@ -4,6 +4,8 @@
 #include "common.h"
 #include "dialogmain_decls.h"
 
+template <> paf::SurfaceRCPtr<Rc_00005B74> &paf::SurfaceRCPtr<Rc_00005B74>::operator=(Rc_00005B74 *p);
+
 /* the module's instance of the paf smart pointer for Rc_00005B74 (explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<Rc_00005B74>::AddRef();
 
@@ -1909,7 +1911,16 @@ void func_00005A40(s32 *arg0, s32 *arg1) {
 #endif
 
 #if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/dialogmain", func_00005A60);
+template <> paf::SurfaceRCPtr<Rc_00005B74> &paf::SurfaceRCPtr<Rc_00005B74>::operator=(Rc_00005B74 *p) {
+    if (this->ptr != p) {
+        if (this->ptr != 0 && --this->ptr->refCount <= 0) {
+            delete this->ptr;
+        }
+        this->ptr = p;
+        AddRef();
+    }
+    return *this;
+}
 
 INCLUDE_ASM("nonmatchings/dialogmain", func_00005AD8);
 
